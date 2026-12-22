@@ -101,6 +101,8 @@ def elotolt_strongok(con, strongok, bdb=True):
         for s, t in _in(con, 'SELECT strong, teljes_szocikk FROM bdb WHERE strong IN ', ' ORDER BY rowid', uj):
             if d['bdb_en'][s] is None:               # az egyedi lekérdezés (`fetchone`) az első sort adja
                 d['bdb_en'][s] = (t,)
+        for s, t in _szakasz_szovegek(con, uj).items():          # a gondozott szakasztábla elsőbbsége (l. `bdb_angol`)
+            d['bdb_en'][s] = (t,)
     uj = [s for s in st if s not in d['bdb_hu']] if bdb else []
     if uj:
         for s in uj:
@@ -715,12 +717,28 @@ def strong_van(con, s):
     return False
 
 
+def _szakasz_szovegek(con, strongok):
+    """{strong: angol szócikkszöveg} a gondozott `bdb_szakaszok` táblából (sorszám szerint `jel` + `szoveg`, egy szóközzel); csak azoknak,
+    akiknek van sora. Üres, ha a tábla hiányzik (régebbi adatbázis)."""
+    ki = defaultdict(list)
+    try:
+        for s, jel, szoveg in _in(con, 'SELECT strong, jel, szoveg FROM bdb_szakaszok WHERE strong IN ',
+                                  ' ORDER BY strong, CAST(sorszam AS INTEGER)', strongok):
+            ki[s].extend(t for t in (jel, szoveg) if t)
+    except sqlite3.OperationalError:
+        return {}
+    return {s: ' '.join(t) for s, t in ki.items()}
+
+
 def bdb_angol(con, s):
+    """A BDB-szócikk angol szövege: ha a Strongnak van sora a gondozott `bdb_szakaszok` táblában, abból (a javítások ott vannak);
+    különben a nyers `bdb` tábla."""
     d = _el()
     if d is not None and s in d['bdb_en']:                       # F235: előtöltve (elotolt_strongok)
         r = d['bdb_en'][s]
     else:
-        r = con.execute('SELECT teljes_szocikk FROM bdb WHERE strong=?', (s,)).fetchone()
+        t = _szakasz_szovegek(con, [s]).get(s)
+        r = (t,) if t is not None else con.execute('SELECT teljes_szocikk FROM bdb WHERE strong=?', (s,)).fetchone()
     return r[0] if r else None
 
 

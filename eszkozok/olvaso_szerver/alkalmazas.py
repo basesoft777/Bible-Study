@@ -58,7 +58,6 @@ def elomelegit(app, utak=ELOMELEGITO_UTAK):
 
     def fut():
         try:
-            blokkok.bdb_rovidites.betolt_javitasok()      # DT-F235a (a): a BDB-javítótábla egyszeri betöltése (szálbiztos; az első kérés megvárja, nem olvassa be másodszor)
             c = app.test_client()
             for ut in utak:
                 c.get(ut)

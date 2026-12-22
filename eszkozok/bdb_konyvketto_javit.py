@@ -10,8 +10,8 @@ nyitva hagyta (`naplok/F34_M0_felmeres.md`, „M1-es opció”). A fordítás ez
 A javítás egy helyen, a forrásban történik (pozícióhoz kötött törlés), és onnan halad tovább:
   1. az angol forrás: a hivatkozás előtti kettőzött könyvszó törlése (a `MARAD` lista kivételével: személynév vagy
      tartalmi szó, pl. „friend of Job Job 2:11”, „in late Psalms Psa 149:1”);
-  2. a szakasz-nézet javítótáblája (`adat/bdb_forras_javitas.tsv`) a `bdb_jelolt/forras_javit.py` újrafuttatásával
-     magától követi (a `hivatkozas` sorok a TSV ↔ JSON eltérésből jönnek);
+  2. a szakaszszöveg a gondozott `adat/bdb_szakaszok.tsv` (`szakasz_bemenet.szakaszok`): ott a javítás közvetlenül,
+     `eredet` jelöléssel történik (ez az eszköz a táblát nem írja);
   3. a magyar fordítás (`adat/forditasok.tsv` BDB-sorai): ugyanazon a helyen a kettőzött könyvszó törlése, és a
      `forras_hash` frissítése a változott angol szövegre — fizetős újrafordítás nélkül (a minta: `bdb_psi_javit.py`,
      DT-F34c). Csak az a sor kap új hash-t, amelynek régi hash-e a régi angol szövegé volt (friss sor);
@@ -20,7 +20,7 @@ Csere-napló: `naplok/LXXBDB_konyvketto_csere.tsv`. Kapu: `ellenoriz.py` 47. sza
 
 Futtatás a repó gyökeréből:
     python eszkozok/bdb_konyvketto_javit.py            # száraz: mit cserélne
-    python eszkozok/bdb_konyvketto_javit.py --ir       # forrás + javítótábla + fordítás + napló
+    python eszkozok/bdb_konyvketto_javit.py --ir       # forrás + fordítás + napló
 I/O: split('\\t') / '\\t'.join (csv modul nélkül); írás előtt sor-összevetés.
 """
 import argparse
@@ -28,7 +28,6 @@ import collections
 import hashlib
 import os
 import re
-import subprocess
 import sys
 
 if hasattr(sys.stdout, 'reconfigure'):
@@ -40,8 +39,6 @@ GYOKER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FORRAS = os.path.join(GYOKER, 'konkordancia', 'BDB_teljes_unabridged.tsv')
 FORD = os.path.join(GYOKER, 'adat', 'forditasok.tsv')
 NAPLO = os.path.join(GYOKER, 'naplok', 'LXXBDB_konyvketto_csere.tsv')
-FJ_ARGS = ['--ts', '2026-10-18', '--ts-heber-sorrend', '2026-11-01', '--ts-atiras', '2026-11-03',
-           '--ts-hivatkozott-vers', '2026-11-10', '--ts-tanu', '2026-11-10']
 
 REF = ('Gen|Exod|Lev|Num|Deut|Josh|Judg|Ruth|1Sam|2Sam|1Kin|2Kin|1Chr|2Chr|Ezra|Neh|Esth?|Job|Psa|Prov|Eccl|Song|Isa|'
        'Jer|Lam|Ezek|Dan|Hosea|Joel|Amos|Obad|Jonah|Mic|Nah|Hab|Zeph|Hag|Zech|Mal')
@@ -223,11 +220,6 @@ def main():
         f_sorok[i] = '\t'.join(p[:-1] + [t])
     with open(FORRAS, 'w', encoding='utf-8', newline='') as f:
         f.write('\n'.join(f_sorok))
-    # 2. a szakasz-nézet javítótáblája
-    r = subprocess.run([sys.executable, os.path.join(GYOKER, 'eszkozok', 'bdb_jelolt', 'forras_javit.py')] + FJ_ARGS,
-                       cwd=GYOKER, capture_output=True, text=True, encoding='utf-8')
-    if r.returncode:
-        sys.exit('forras_javit.py hiba:\n' + r.stderr[-2000:])
     uj_sz = szakasz_hashek(erintett)
     uj_en = {p[0]: sha1(t) for p, t, _j in en_uj.values()}
     # 3. fordítás + hash

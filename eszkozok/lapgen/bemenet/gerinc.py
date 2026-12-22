@@ -15,7 +15,6 @@ a szakasz jele a szakasz kulcsából itt képződik (`Gerinc.jel`), a példahely
 """
 import re
 
-import bdb_rovidites
 import bdb_tagolas
 import szotari_glossza
 from thayer_jelolt import thayer_bemenet
@@ -283,7 +282,7 @@ class Szocikk:
 class Gerinc:
     """A szótári gerinc indexei egy munkamenetben. A `_` kezdetű mezők a nyers táblasorok."""
 
-    def __init__(self, b, cimke, bdb_sz, bdb_hu, bdb_vj, th_vj, bdb_en, zarojel, tahot, cella_alakok, konyvek):
+    def __init__(self, b, cimke, bdb_sz, bdb_hu, bdb_vj, th_vj, bdb_en, tahot, cella_alakok, konyvek):
         self._b, self._cimke, self._bdb_sz, self._bdb_hu = b, cimke, bdb_sz, bdb_hu
         self._konyvek = konyvek
         self._cella_alakok = cella_alakok
@@ -292,7 +291,7 @@ class Gerinc:
             if not nyers or not _cella_alak_egyezik(nyers, alak.ertek):
                 raise GerincHiba('B65: a(z) %s cellakezdő alakja („%s”) nem a címke („%s”) cellakezdő alakja: a kettő '
                                  'csak a kezdő névelőben és a kezdőbetűben térhet el' % (kulcs, alak.ertek, nyers))
-        self._bdb_vj, self._th_vj, self._bdb_en, self._zarojel, self._tahot = bdb_vj, th_vj, bdb_en, zarojel, tahot
+        self._bdb_vj, self._th_vj, self._bdb_en, self._tahot = bdb_vj, th_vj, bdb_en, tahot
         self._kezdet, self._poz_ok, self._vj_strong, self._fa = {}, {}, None, {}
         self._fejek = None
         self._nyersjel = {}    # a nyersjel-kapu találatai Strongonként (D43: kiadásban BUKÁS, munkában figyelmeztetés)
@@ -635,13 +634,12 @@ class Gerinc:
     def kartya_fa(self, strong_kod):
         """A Strong BDB-szócikkei és az elnyelt szakaszok (a régi `bdb_gerinc_szocikkek`): ([{'bdb_id', 'fej',
         'szakaszok'}], {kulcs: a szövegét hordozó kulcs}); a szakasz (kulcs, jel, magyar szöveg, angol szöveg,
-        kategória), a javítótábla (B78) cseréivel és a megjelenítés előtti zárójel-javítással, a nyersjel-kapuval. A
+        kategória), a nyersjel-kapuval (a forrás javításai az adatban vannak). A
         szövegek a bemeneti rétegen belül maradnak: a kártya szövegét a `bemenet.kartya` szegmentált idézetként adja
         tovább."""
         if strong_kod not in self._fa:
             hu = self._bdb_hu_javitott(strong_kod)
-            fa = bdb_tagolas.szocikkek(self._bdb_sz.get(strong_kod, []), hu, szakasz_jel,
-                                       lambda t: bdb_rovidites.zarojel_javit(t, strong_kod, self._zarojel))
+            fa = bdb_tagolas.szocikkek(self._bdb_sz.get(strong_kod, []), hu, szakasz_jel)
             sorok = sorted(((k, r.get('szoveg_hu') or '') for k, r in hu.items()), key=lambda x: int(x[0]))
             self._nyersjel[('BDB', strong_kod)] = nyersjel_hibak(
                 'BDB', strong_kod, sorok,
@@ -782,17 +780,12 @@ def b16_szakasz_cimkek(b):
 
 
 def b17_bdb_szakaszok(b):
-    """B17 — a BDB szakaszai Strong-számonként, és a forrás zárójel-javításai (a megjelenítés előtt
-    kötelezően alkalmazva): (szakaszok, javítások)."""
-    szakasz_ut, javitas_ut = b._utvonalak('B17')
+    """B17 — a BDB szakaszai Strong-számonként (a gondozott tábla; a forrás javításai benne vannak)."""
+    szakasz_ut, = b._utvonalak('B17')
     szakaszok = {}
     for r in _sorok(b, 'B17', ('strong', 'bdb_id', 'sorszam', 'utvonal', 'jel', 'szoveg'), szakasz_ut):
         szakaszok.setdefault(r['strong'], []).append(r)
-    b._szoveg('B17', utvonal=javitas_ut)   # az olvasás naplózása; a javítótáblát a közös javító modul értelmezi
-    teljes = b._teljes_utvonal(javitas_ut)
-    return szakaszok, bdb_rovidites.zarojel_javitasok(teljes), (
-        bdb_rovidites.atiras_javitasok(teljes), bdb_rovidites.sorrend_javitasok(teljes),
-        bdb_rovidites.betu_javitasok(teljes))
+    return szakaszok
 
 
 def b18_bdb_szakasz_hu(b):
@@ -882,10 +875,9 @@ GERINC_KULCS = 'gerinc'
 def gerinc(b):
     """A szótári gerinc a munkamenethez."""
     def epit():
-        szakaszok, zarojel, javitasok = b17_bdb_szakaszok(b)
+        szakaszok = b17_bdb_szakaszok(b)
         g = Gerinc(b, b16_szakasz_cimkek(b), szakaszok, b18_bdb_szakasz_hu(b), b19_bdb_vers_jelentes(b),
-                   b21_thayer_vers_jelentes(b), b22_bdb_teljes(b), zarojel, b08_tahot(b),
+                   b21_thayer_vers_jelentes(b), b22_bdb_teljes(b), b08_tahot(b),
                    cimke_cellaalakok(b), b63_konyvek(b))
-        g.javitasok = javitasok
         return g
     return b.egyszer(GERINC_KULCS, epit)

@@ -148,7 +148,7 @@ class ListaTeszt(unittest.TestCase):
                 f.write(b'strong\tsorszam\r\nH0001\t1\r\n')
             lista = os.path.join(d, 'lista.tsv')
             with open(lista, 'w', encoding='utf-8') as f:
-                f.write('# x bdb_forras_javitas.tsv@%s (sha)\nkulcs\n' % adat.forras_sha(forras))
+                f.write('# x bdb_forras_jelolt.tsv@%s (sha)\nkulcs\n' % adat.forras_sha(forras))
             self.assertTrue(adat.lista_friss(lista, forras)[0])
             # a forras valtozik -> elavult; a sorvegek (CRLF/LF) nem szamitanak
             with open(forras, 'wb') as f:
@@ -240,8 +240,8 @@ class EloreKizarasTeszt(unittest.TestCase):
                 for alak in ('אבג דהו', 'זחט יכל', 'מנס עפצ'):
                     f.write('\t'.join(sor(alak)) + '\n')
             kezi = {adat._csontvaz('מנס עפצ')[0].strip()}
-            n, gepi, k = adat.epit_l11(forras, ki, kezi=kezi)      # kizar_elore alapbol False: a ~2 perces gepezet nem fut
-            self.assertEqual((n, gepi, k), (2, 0, 1))
+            n, k = adat.epit_l11(forras, ki, kezi=kezi)
+            self.assertEqual((n, k), (2, 1))
             with open(ki, encoding='utf-8') as f:
                 kulcsok = {x.split('\t')[0] for x in f if not x.startswith('#') and not x.startswith('kulcs')}
             self.assertEqual(len(kulcsok), 2)

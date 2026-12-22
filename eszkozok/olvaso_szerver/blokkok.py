@@ -993,34 +993,13 @@ def _bdb_cimszo(K):
 _CIMKE_RE = re.compile(r'(<[^>]*>)')
 
 
-def _heber_sorrend(t, strong):
-    """A kártya héber javítása a rövidítőjel áthelyezése előtt: a Biblia által igazolt sorrend-csere a forrás alakján, utána a
-    pe/mem és rés/dálet betűjavítás MÉG a rafe-maqqéf feloldása előtt (a javítótábla kulcsa a rafés forrásalak: `אֶתמִּֿיהָ`;
-    a feloldás után `אֶת־מִּיהָ` két token, és nem illeszkedik: H0127 4Móz 16:30, F231 #20), végül a közös
-    `heber_sorrend_javit` (maqqéf, betűjavítás; a sorrend-csere másodszor már nem talál)."""
-    t = bdb_rovidites.betu_javit(bdb_rovidites._sorrend_csere(t, strong), strong)
-    return bdb_rovidites.heber_sorrend_javit(t, strong)
-
-
-def _rovidites(K, html, magyar=False):
+def _rovidites(K, html):
     """A BDB egybetűs rövidítései (׳י → י׳) <abbr class="rovidites">-ként a kész, escape-elt blokk-HTML szövegrészeiben (N-F131x; a jelölő
     közös a lexikon-generátorral: `eszkozok/bdb_rovidites.py`). A címkék (és attribútumaik) érintetlenek; a jelölő csak héber betűt és
     geres jelet fog meg, a cím escape-elve kerül be, így injekció nem lehet. `tabindex`: érintésre, fókuszra is megjelenik a feloldás;
-    hivatkozáson (a vázlat <a>-ján) belül nincs, ott a koppintás a hivatkozásé, a feloldás a `title`. `magyar`: a blokk a magyar
-    fordítást mutatja (a torz átírás magyar alakja, B3)."""
+    hivatkozáson (a vázlat <a>-ján) belül nincs, ott a koppintás a hivatkozásé, a feloldás a `title`."""
     cimszo, kezdo = _bdb_cimszo(K)
-    d = _bdb_adat(K)
-    alias = d.get('alias') if isinstance(d, dict) else None
-    strong = alias['tabla_strong'] if alias else getattr(K, 'strong', '')
-    # DT-F131z: a Biblia által igazolt héber sorrend-javítás (szövegrészenként), majd a futam utáni szám izolálása (LRM);
-    # előtte a digitalizálásban elveszett zárójel és a torz átírás (F123.GENKOR, B3)
-    reszek = _CIMKE_RE.split(str(html))
-    # F231 (#20, N176): a pe/mem betűjavítás a maqqef-feloldás ELŐTT is lefut (a rafe-maqqéffel egy tokenben álló forrásalakra); a
-    # közös `heber_sorrend_javit` változatlan, a második futás idempotens
-    html = bdb_rovidites.izolal(''.join(r if i % 2 else bdb_rovidites.heber_sorrend_javit(
-                                            bdb_rovidites.betu_javit(bdb_rovidites.atiras_javit(bdb_rovidites.zarojel_javit(r, strong), strong,
-                                                                                                magyar=magyar), strong), strong)
-                                        for i, r in enumerate(reszek)))
+    html = bdb_rovidites.izolal(str(html))     # a futam utáni szám izolálása (LRM); a szöveg javításai az adatban vannak
     ki, linkben = [], False
     for i, r in enumerate(_CIMKE_RE.split(html)):
         if i % 2:
@@ -1077,79 +1056,6 @@ def _alap_jelentes(alap):
     return bdb_szelet.alap_jelentes(alap)
 
 
-_HIV_JAVITAS = None
-
-
-def _hiv_javitasok():
-    """F231 (#19): a BDB hivatkozás-javításai (`adat/bdb_forras_javitas.tsv`, `hivatkozas` / `javitva`, 412 sor): {Strong: [(sorszám,
-    hányadik egész-token előfordulás, forrás alak, javított alak)]}. A szakasztábla (a nyers JSON) ezeket nem tartalmazza, ezért a
-    kártya angol eredetije javítás nélkül a régi alakot mutatná."""
-    global _HIV_JAVITAS
-    if _HIV_JAVITAS is None:
-        ki = defaultdict(list)
-        with open(bdb_rovidites.JAVITAS_UT, encoding='utf-8') as f:
-            fej = None
-            for sor in f:
-                if sor.startswith('#'):
-                    continue
-                m = sor.rstrip('\n').split('\t')
-                if fej is None:
-                    fej = m
-                    continue
-                d = dict(zip(fej, m))
-                if d.get('hiba') == 'hivatkozas' and d.get('allapot') == 'javitva':
-                    ki[d['strong']].append((d['sorszam'], int(d['elofordulas']), d['forras_alak'], d['javitott_alak']))
-        _HIV_JAVITAS = dict(ki)
-    return _HIV_JAVITAS
-
-
-def bdb_hiv_javit(sorok, strong):
-    """A szakasztábla soraira a hivatkozás-javítások (a `bdb_jelolt/forras_javit.py` `strong_nezet` szabálya: a sorok `jel` + `szoveg`
-    alakja egy szóközzel összefűzve; az `elofordulas` a forrás alak hányadik egész-token előfordulása ebben). Csak ott cserél, ahol a
-    hely a megadott sorba esik és a forrás alak ott áll; a sorokat másolja. (új sorok, alkalmazott, kihagyott)."""
-    jav = _hiv_javitasok().get(strong)
-    if not jav:
-        return sorok, 0, 0
-    sorok = [dict(r) for r in sorok]
-    darabok, hatar, p = [], [], 0
-    for x in sorok:
-        t = ' '.join(y for y in (x.get('jel') or '', x.get('szoveg') or '') if y)
-        if not t:
-            continue
-        if darabok:
-            p += 1
-        hatar.append((p, p + len(t), x))
-        darabok.append(t)
-        p += len(t)
-    nezet = ' '.join(darabok)
-    cserek, kihagy = defaultdict(list), 0
-    for sorszam, hanyadik, regi, uj in jav:
-        poz = [m.start() for m in re.finditer(r'(?<!\S)' + re.escape(regi) + r'(?!\S)', nezet)]
-        if hanyadik < 1 or hanyadik > len(poz):
-            kihagy += 1
-            continue
-        hol = poz[hanyadik - 1]
-        sor = next(((a, x) for a, b, x in hatar if a <= hol < b), None)
-        if not sor or str(sor[1].get('sorszam')) != str(sorszam):
-            kihagy += 1
-            continue
-        a, x = sor
-        off = hol - a - (len(x['jel']) + 1 if x.get('jel') else 0)
-        if off < 0 or (x.get('szoveg') or '')[off:off + len(regi)] != regi:
-            kihagy += 1
-            continue
-        cserek[id(x)].append((off, regi, uj, x))
-    db = 0
-    for lista in cserek.values():
-        x = lista[0][3]
-        t = x['szoveg']
-        for off, regi, uj, _x in sorted(lista, key=lambda c: -c[0]):
-            t = t[:off] + uj + t[off + len(regi):]
-            db += 1
-        x['szoveg'] = t
-    return sorok, db, kihagy
-
-
 def _bdb_bontas(K):
     """A BDB-szócikk tagolása a szakasztáblából (F182, F33; SEMA 2.30): a `bdb_tagolas.szeletelo_alak` fája — ugyanaz a tábla, amelyből
     a 2.29 jelentéspontja (DT726) és a lexikon-generátor 4.2-es kártyája épül (egy szabály, egy hely). A csomópont szövege a magyar bontás
@@ -1162,7 +1068,6 @@ def _bdb_bontas(K):
         sorok = q.bdb_szakasz_sorok(K.con, forras_strong)
         if not sorok:
             return None
-        sorok = bdb_hiv_javit(sorok, forras_strong)[0]       # F231 (#19): a hivatkozás-javítások az angol szövegben is
         hu_sorok = (q.bdb_szakasz_hu_sorok(K.con, forras_strong) or {}) if d['hu'] else {}
         hu = bool(d['hu']) and any(r.get('szoveg_hu') for r in hu_sorok.values())
         cim = next((r['szoveg'] for r in sorok if r.get('utvonal') == 'cim'), '')
@@ -1762,7 +1667,7 @@ def _szk_inline(cx, s, dom, cimke):
     hivatkozásokkal (a vers helye kiemelve)."""
     vj, talalt = cx['vj'], cx['talalt']
     cx.setdefault('szovegek', []).append(s or '')
-    t = szokartya_szoveg.olvasoi(s or '', magyar=cx.get('hu', True), elotte=cx.get('sorrend'))
+    t = szokartya_szoveg.olvasoi(s or '', magyar=cx.get('hu', True))
     return vj.szoveg(t, talalt, dom, cimke) if vj.van else _jeles(t, talalt)
 
 
@@ -1906,11 +1811,11 @@ def _szk_apparatus(cx, doms, szovegek):
                       Markup('<li><span class="szk-app-fajta">%s</span> %s</li>') % (f, t) for f, t in elemek))
 
 
-def _szk_angol(en, talalt=None, sorrend=None):
+def _szk_angol(en, talalt=None):
     if not en:
         return Markup('')
     return Markup('<details class="szk-en"><summary>%s</summary><p class="szk-en-szoveg" lang="en">%s</p></details>') % (
-        F('szk.angol_eredeti'), _jeles(szokartya_szoveg.olvasoi(en, magyar=False, elotte=sorrend), talalt))
+        F('szk.angol_eredeti'), _jeles(szokartya_szoveg.olvasoi(en, magyar=False), talalt))
 
 
 def _szk_en_terkep(en_fa):
@@ -1940,11 +1845,11 @@ def _szk_glossza(cx, n, tn, jel, al, cimke):
     sajat = jel if not al else '%s.%s' % (jel, al)
     gl = szotari_glossza.bdb_olvasoi_glossza(('%s %s' % (tn, sajat)).strip(), kezi, n['szoveg']) or ''
     if gl == 'szemben':         # „szemben עֶרֶב …” (H1242 1.e): a cím az olvasói alak „ellentétben: X” része, a héber szóval
-        m = re.match(r'\s*(%s)' % re.escape(F('szk.ellentetben', szo='')) + r'\s*\S+', szokartya_szoveg.olvasoi(n['szoveg'] or '', elotte=cx.get('sorrend')))
+        m = re.match(r'\s*(%s)' % re.escape(F('szk.ellentetben', szo='')) + r'\s*\S+', szokartya_szoveg.olvasoi(n['szoveg'] or ''))
         gl = m.group(0).strip() if m else gl
     if gl:
         return gl, kezi, False
-    return szokartya_szoveg.elso_tagmondat(szokartya_szoveg.olvasoi(n['szoveg'] or '', magyar=cx.get('hu', True), elotte=cx.get('sorrend'))), kezi, True
+    return szokartya_szoveg.elso_tagmondat(szokartya_szoveg.olvasoi(n['szoveg'] or '', magyar=cx.get('hu', True))), kezi, True
 
 
 def _szk_meta(cx, nid, n, kezi):
@@ -2046,7 +1951,7 @@ def _szk_torzsek(cx, tl, elotag, cimke):
             cx.setdefault('glosszak', {})[jid] = gl
             meta, szint, van_mot = _szk_meta(cx, jid, j, kezi)
             szov = _szk_szoveg(cx, j['szoveg'], jid, cimke)
-            also = _szk_apparatus(cx, [jid], [j['szoveg']]) + _szk_szamozas(cx, jid) + _szk_angol(cx['en'].get((elotag, ti, j['jel'] or 'x%d' % i, '')), cx['talalt'], cx.get('sorrend'))
+            also = _szk_apparatus(cx, [jid], [j['szoveg']]) + _szk_szamozas(cx, jid) + _szk_angol(cx['en'].get((elotag, ti, j['jel'] or 'x%d' % i, '')), cx['talalt'])
             alok = Markup('')
             for s in j['al']:
                 sid = _jel_id(elotag, ti, j['jel'], s['jel'])
@@ -2054,7 +1959,7 @@ def _szk_torzsek(cx, tl, elotag, cimke):
                 cx.setdefault('glosszak', {})[sid] = sgl
                 smeta, sszint, s_mot = _szk_meta(cx, sid, s, skezi)
                 van_mot = van_mot or s_mot
-                salso = _szk_apparatus(cx, [sid], [s['szoveg']]) + _szk_szamozas(cx, sid) + _szk_angol(cx['en'].get((elotag, ti, j['jel'], s['jel'])), cx['talalt'], cx.get('sorrend'))
+                salso = _szk_apparatus(cx, [sid], [s['szoveg']]) + _szk_szamozas(cx, sid) + _szk_angol(cx['en'].get((elotag, ti, j['jel'], s['jel'])), cx['talalt'])
                 alok += Markup('<li id="%s" data-jel="%s." class="szk-alpont%s"><p class="szk-alcim"><span class="szk-jelszam">%s.</span>'
                                '%s%s</p>%s<div class="szk-also">%s</div></li>') % (
                     sid, s['jel'], ' bdb-itt' if sszint else '', s['jel'], _szk_cim(sgl, spot), smeta,
@@ -2106,15 +2011,12 @@ def _r_bdb_egyszeru(d, K):
         (F('szk.allapot_forditva', datum=meta.rpartition(', ')[2]) if meta else F('szk.allapot_forditva_rovid')) if hu else F('szk.allapot_angol'))
     if d['alias']:
         ki += _alias_megj(d['alias'])
-    _st = d['alias']['tabla_strong'] if d.get('alias') else getattr(K, 'strong', '')
-    sorrend = lambda t: _heber_sorrend(t, _st)                                 # noqa: E731
-    ki += Markup('<p class="szk-szoveg jsz">%s</p>') % _jeles(szokartya_szoveg.olvasoi(_sor_kulcs_nelkul(hu or en), magyar=bool(hu),
-                                                                                        elotte=sorrend), talalt)
+    ki += Markup('<p class="szk-szoveg jsz">%s</p>') % _jeles(szokartya_szoveg.olvasoi(_sor_kulcs_nelkul(hu or en), magyar=bool(hu)), talalt)
     if hu and en:
-        ki += _szk_angol(_sor_kulcs_nelkul(en), talalt, sorrend)
+        ki += _szk_angol(_sor_kulcs_nelkul(en), talalt)
     if talalt:
         ki += Markup('<details class="szk-jelmagyarazat"><summary>%s</summary>%s</details>') % (F('szk.jelmagyarazat'), _jelmagyarazat_html(talalt))
-    return _rovidites(K, Markup('<div class="szk" data-nezet="olvaso">%s</div>') % ki, magyar=bool(hu))
+    return _rovidites(K, Markup('<div class="szk" data-nezet="olvaso">%s</div>') % ki)
 
 
 def _r_bdb_apparatus(d, K):
@@ -2134,8 +2036,6 @@ def _r_bdb_apparatus(d, K):
     cx = {'vj': vj, 'talalt': talalt, 'cimkek': d.get('cimkek') or {}, 'lxx': d.get('lxx') or {}, 'lem': d.get('lem') or {},
           'nyelvtani': d.get('nyelvtani') or set(), 'motiv': motiv, 'en': _szk_en_terkep(d.get('en_fa')),
           'nezet': d.get('nezet') or 'szo', 'hu': bool(hu)}
-    _st = d['alias']['tabla_strong'] if d.get('alias') else getattr(K, 'strong', '')
-    cx['sorrend'] = lambda t: _heber_sorrend(t, _st)                           # a Biblia által igazolt sorrend a rövidítőjel előtt
     ki = Markup('<span class="allapot%s" data-modell="%s">%s</span>') % (
         '' if hu else ' folyamat', (d['meta'] or '') if hu else '',
         F('szk.allapot_forditva', datum=(d['meta'] or '').rpartition(', ')[2]) if hu else F('szk.allapot_angol'))
@@ -2152,7 +2052,7 @@ def _r_bdb_apparatus(d, K):
     if a['alap']:
         cx.setdefault('szovegek', []).append(a['alap'])
         lemma += Markup('<p class="szk-alap jsz">%s</p>') % vj.szoveg(
-            szokartya_szoveg.olvasoi(re.sub(r'\s+([.,;])', r'\1', _NEMI_JEL.sub(' ', a['alap'])), magyar=bool(hu), elotte=cx['sorrend']), talalt)
+            szokartya_szoveg.olvasoi(re.sub(r'\s+([.,;])', r'\1', _NEMI_JEL.sub(' ', a['alap'])), magyar=bool(hu)), talalt)
     tagolatlan = not any(t['jelentesek'] for t in a['torzsek']) and not a.get('szakaszok')
     lenyilo = Markup('')
     if a.get('alaktan') and not tagolatlan:
@@ -2179,7 +2079,7 @@ def _r_bdb_apparatus(d, K):
         c = vj.szakasz_cimke.get(k)
         sz_t, sz_tj = _szk_torzsek(cx, x['torzsek'], 'bdb-s%d' % k, c)
         ny = Markup('<ul class="lista">%s</ul>') % Markup('').join(Markup('<li>%s</li>') % _szk_inline(cx, n, None, c) for n in x['nyelvi']) if x['nyelvi'] else Markup('')
-        alap = szokartya_szoveg.olvasoi(x['alap'] or '', magyar=bool(hu), elotte=cx['sorrend'])
+        alap = szokartya_szoveg.olvasoi(x['alap'] or '', magyar=bool(hu))
         teljes_alap = _szk_szoveg(cx, x['alap'], None, c) if len(alap) > 80 else Markup('')     # a 80 jel fölötti rész se vesszen el
         if alap and len(alap) <= 80:
             cx.setdefault('szovegek', []).append(x['alap'])
@@ -2207,8 +2107,8 @@ def _r_bdb_apparatus(d, K):
         ki += Markup('<details class="szk-teljes"%s><summary>%s</summary>%s%s</details>') % (
             Markup(' open') if nyitva else '', F('szk.teljes_szoveg'),
             Markup('<p class="megj">%s</p>') % F('szk.teljes_nyitva') if nyitva else '',
-            _szoveg(szokartya_szoveg.olvasoi(_sor_kulcs_nelkul(d['hu_nyers']), elotte=cx['sorrend'])))
-    return _rovidites(K, Markup('<div class="szk" data-nezet="olvaso">%s</div>') % ki, magyar=bool(hu))
+            _szoveg(szokartya_szoveg.olvasoi(_sor_kulcs_nelkul(d['hu_nyers']))))
+    return _rovidites(K, Markup('<div class="szk" data-nezet="olvaso">%s</div>') % ki)
 
 
 def _f_lxx_tobblet(K):
@@ -2236,7 +2136,7 @@ def _r_bdb_angol(d, K):
     alias = _alias_megj(d['alias']) if d['alias'] else Markup('')
     en = _rovidites(K, _szoveg(_sor_kulcs_nelkul(d['en']))) if d['en'] else Markup('')
     if d['hu']:
-        return alias + _rovidites(K, _szoveg(_sor_kulcs_nelkul(d['hu'])), magyar=True) + (
+        return alias + _rovidites(K, _szoveg(_sor_kulcs_nelkul(d['hu']))) + (
             Markup('<details class="angol-eredeti"><summary>Angol eredeti</summary>%s</details>') % en if en else Markup(''))
     return alias + en
 

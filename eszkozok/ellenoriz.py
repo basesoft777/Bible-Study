@@ -913,8 +913,7 @@ def _teljes_szocikk(adat_dir, sor, cache):
 
 
 # F128 (DT-F128a (a), DT-F128b (1), DT-F128g (a)): a BDB szakaszonkenti `sz<sorszam>`
-# soranak forrasszovege az adat/bdb_szakaszok.tsv szakasza az adat/bdb_forras_javitas.tsv
-# `hivatkozas` / `javitva` javitasaval, pe/mem csere nelkul -- a fordito bemenete
+# soranak forrasszovege az adat/bdb_szakaszok.tsv szakasza (a gondozott tabla szovege) -- a fordito bemenete
 # (eszkozok/bdb_jelolt/szakasz_bemenet.py), az adat_dir tablaibol.
 _SZAKASZ_JSZ = re.compile(r'^sz(\d+)$')
 _TAGSOR_JSZ = re.compile(r'^sz\d+~\d+$')  # F186, DT-F186f: az összevont szakasz megőrzött tagsora (SEMA 2.14)
@@ -961,13 +960,12 @@ def _szakaszok_strongra(adat_dir, strong, cache, szotar='BDB'):
             cache[(szotar, strong)] = None if szak is None else {x['sorszam']: x['szoveg'] for x in szak}
         return cache[(szotar, strong)]
     tabla = os.path.join(adat_dir, 'bdb_szakaszok.tsv')
-    jav = os.path.join(adat_dir, 'bdb_forras_javitas.tsv')
-    if not (os.path.exists(tabla) and os.path.exists(jav)):
+    if not os.path.exists(tabla):
         return None
     if 'sb' not in cache:
         cache['sb'] = _szakasz_bemenet()
     if ('sz', strong) not in cache:
-        szak = cache['sb'].szakaszok(strong, tabla, jav)
+        szak = cache['sb'].szakaszok(strong, tabla)
         cache[('sz', strong)] = None if szak is None else {x['sorszam']: x['szoveg'] for x in szak}
     return cache[('sz', strong)]
 
@@ -1785,15 +1783,14 @@ def osszesito(sorok):
 
 def szabaly26_bdb_szakasz_hu(adat_dir):
     """F123.BDBILL, DT-F123z (SERTES, gatol): a generalt `bdb_szakasz_hu.tsv` (SEMA 2.32) torzse egyezzen azzal, amit a
-    `hu_illeszt.py` a mai `bdb_szakaszok.tsv` + `forditasok.tsv` + `bdb_forras_javitas.tsv`-bol ad: minden BDB-forditasu
+    `hu_illeszt.py` a mai `bdb_szakaszok.tsv` + `forditasok.tsv`-bol ad: minden BDB-forditasu
     Strongnak legyen sora, a szakaszos forditas a sajat `sz<n>` sorabol (DT-F123y), elavult hash es fols sor nelkul. A
     fejlec (a bemenetek hash-e) es a `proveniencia` `ts=` resze nem szamit. Javitas: `python eszkozok/bdb_jelolt/hu_illeszt.py
     --ts <nap>` (determinisztikus, koltsegmentes). Az ok: a tabla 2026-10-18 utan 7 416 Strongnal hianyzott, 98-nal elavult
     volt, es ez a lapon csendben angol szoveget / idegen szakaszt adott (naplok/F123_BDBILL_meres.md)."""
     cim = '26. A BDB-szakaszfordítás táblája naprakész (bdb_szakasz_hu.tsv)'
-    if not all(os.path.exists(os.path.join(adat_dir, f)) for f in ('bdb_szakaszok.tsv', 'forditasok.tsv',
-                                                                     'bdb_forras_javitas.tsv')):
-        return Sor(cim, 'KÉZI', megjegyzes='hiányzik a szakasztábla, a fordítások vagy a javítótábla')
+    if not all(os.path.exists(os.path.join(adat_dir, f)) for f in ('bdb_szakaszok.tsv', 'forditasok.tsv')):
+        return Sor(cim, 'KÉZI', megjegyzes='hiányzik a szakasztábla vagy a fordítások')
     import importlib.util
     ut = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bdb_jelolt', 'hu_illeszt.py')
     spec = importlib.util.spec_from_file_location('hu_illeszt_e26', ut)
