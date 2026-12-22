@@ -56,8 +56,13 @@ Keresési hiba volt, mind a 13-hoz van Macula- és TAHOT-tanú. A gépi keresés
 
 Az adat, a napló, a teszt és a számlálók rendben; 6 eltérés, mind e jelentés szövegében vagy az utánkövetésben. Lent javítva.
 
+## A végső vak minta (`vak_minta_jelentes.md`)
+
+Új, független Opus-ítélő: 150 sorból 150 jó, 0 hiba. Mind a 100 élő cserénél külön vizsgálta, hogy hibás volt-e a régi alak: valódi megfelelést egyiknél sem talált. Az ítéleteket ő írta be a `naplok/MINOSEG_meres/vak_sece.tsv`-be.
+
 ## Korlátok és nyitott pontok
 
+- **Kódolás, nyitott:** 12 új elem שׁ/שׂ betűje bontott alakú (U+05E9 + pont), a SECE_G többi elemében egybeírt (U+FB2A, U+FB2B). A két alak kanonikusan egyenértékű, a javítótáblában is a bontott állt, ezért a cikk nem változik; nyers, normalizálás nélküli összevetésnél viszont eltér. Érintett: G0161, G0163, G0447, G0994, G1282, G2062, G2380, G2896, G2933, G2983, G3727, G4907. Az egységesítés külön, alaki tétel.
 - A görög–héber párosítást a legtöbb sornál csak a Macula mondja ki; a TAHOT a héber szót igazolja (D62 6.).
 - Sok jónak ítélt sor egyetlen Macula-tokenen áll.
 - A betöltő (`szotari.py` B82) és az üres tábla megmaradt; a törlésük a KI26.1.
