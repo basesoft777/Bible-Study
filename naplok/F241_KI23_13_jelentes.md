@@ -119,5 +119,6 @@ Egy kör, Opus-ellenőrrel (`fuggetlen-ellenor`, külön kontextus), saját mér
 - A Macula-táblák `karoli` oszlopa a régi táblából készült, nincs újragenerálva.
 - **A javítás előtt is bukó tesztek:** `teszt_szakasz_cimke_levezet` (`test_alvil_72`, `test_istentiszt_33`), `teszt_bdb_vers_jelentes` (`test_karoli_f85_es_tahot`, `test_regi_oszlopok_bajtra_azonosak`), `teszt_szerepmatrix` (6), `teszt_sqlite_epit` (`test_11`).
 - **Nem futott:** a teljes kapu és a lapgenerálás (a gyűjtő-PR-é).
+- **A gyors kapun várt bukás, a gyűjtő-PR rendezi:** E56 F1 (elavult lapmérés) és F3 (a versmegfeleltető tábla a lapszámláló bemenete, ezért az alap újramérése is kell). Mindkettő négy lap újragenerálását kéri.
 
 *(proveniencia: scope=teljes ÓSZ, 23 204 Károli-vers | forras=naplok/BEOLVASZTAS/versszam/versszam_meres.py, versszam_naplo.py; eszkozok/azonossag/minta.py --szamozas; a 31 hely ítélete manual | ts=2026-12-22)*
