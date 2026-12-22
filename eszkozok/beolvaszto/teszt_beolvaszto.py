@@ -2014,6 +2014,86 @@ def test_w13_hianyzo_hash():
         assert 'elavult: x.tsv' not in ki and B.fajl_bajtok(f) == elotte, ki
 
 
+def _atcimkezett(g, elso, tanu, commitolt=True):
+    """TAHOT, 1Móz 1:1: A sor H0001, B sor H0002, azonos glosszával; l1 beírja az `elso` cserét, l2 eltolja a címkéket
+    (B: H0002 -> H0003, A: H0001 -> H0002)."""
+    tabla = 'konkordancia/TAHOT_kivonat.tsv'
+    ut = os.path.join(g, *tabla.split('/'))
+    sorok = B.fajl_bajtok(ut).decode('utf-8').split('\n')
+    ki = []
+    for x in sorok[1:3]:
+        m = x.split('\t')
+        m[1], m[5] = 'H000%d' % (len(ki) + 1), 'in'
+        ki.append('\t'.join(m))
+    with open(ut, 'wb') as f:
+        f.write('\n'.join([sorok[0]] + ki + sorok[3:]).encode('utf-8'))
+    commit(g)
+    var(*beolvaszt(g, [elso], '--ir'))
+    commit(g)
+    csere = [cs(a, b, tabla=tabla, k='Igehely=1Móz 1:1|Strong-szám=%s' % a, mezo='Rövid jelentés', tanuk=tanu)
+             for a, b in (('H0002', 'H0003'), ('H0001', 'H0002'))]
+    szotok = [m.split('\t')[4] for m in ki]
+    for r, sz in zip(csere, reversed(szotok)):
+        r.update(k='', kulcs='Igehely=1Móz 1:1|Szótő=%s' % sz, mezo='Strong-szám')
+    var(*beolvaszt(g, csere, '--ir', lanc='l2'))
+    if commitolt:
+        commit(g)
+    return tabla
+
+
+CIMKE_TANU = 'KAROLI::1Móz 1:1::igazol::Kezdetben ;; BDB::H0001::igazol::angol'
+
+
+def test_v14_atcimkezett_kulcs_visszavonas():
+    """A régi kulcs ma egy másik sorra illik: a visszavonás után is mindkét lánc mérhető és visszavonható."""
+    with ideiglenes_repo() as g:
+        elso = cs('in', 'IN', tabla='konkordancia/TAHOT_kivonat.tsv', k='Igehely=1Móz 1:1|Strong-szám=H0002',
+                  mezo='Rövid jelentés', tanuk=CIMKE_TANU)
+        _atcimkezett(g, elso, CIMKE_TANU)
+        mer(g, 'l1', 'l2')
+        vissza(g, 'l1-00001')
+        mer(g, 'l1', 'l2')
+        vissza(g, 'l2-00002')
+        vissza(g, 'l2-00001')
+        mer(g, 'l1', 'l2')
+
+
+def test_v15_atcimkezett_kulcs_uj_csere():
+    """Átcímkézett tábla után a meglévő láncba adott csere nem íródhat a kulcs régi sorába: megáll; új lánccal a mai sorba
+    megy. Nem commitolt átcímkézésnél új lánccal is megáll."""
+    o = B.CSERE_OSZLOPOK + ('cella_hash',)
+    for commitolt in (True, False):
+        with ideiglenes_repo() as g:
+            tabla = _atcimkezett(g, cs('beta', 'BETA'), CIMKE_TANU, commitolt)
+            k_uj, k_b = 'Igehely=1Móz 1:1|Strong-szám=H0002', 'Igehely=1Móz 1:1|Strong-szám=H0003'
+            r = cs('in', 'IN', tabla=tabla, k=k_uj, mezo='Rövid jelentés', tanuk=CIMKE_TANU,
+                   cella_hash=B.cella_hash('in'))
+            elotte = pillanat(g)
+            for oszlopok in (o, B.CSERE_OSZLOPOK):
+                for lanc in ('l1',) if commitolt else ('l1', 'l3'):
+                    kod, ki = cli(g, 'beolvaszt', csere_fajl(g, [r], oszlopok=oszlopok), '--lanc', lanc, '--ir')
+                    var(kod, ki, 2)
+                    assert 'a kulcs oszlopát idegen lánc átírta (l2-0000' in ki and pillanat(g) == elotte, ki
+                    assert ('előbb commitold' in ki) == (not commitolt), ki
+            if commitolt:
+                var(*beolvaszt(g, [r], '--ir', lanc='l3'))
+                assert cella(g, tabla, k_uj, 'Rövid jelentés') == 'IN' and cella(g, tabla, k_b, 'Rövid jelentés') == 'in'
+                mer(g, 'l1', 'l2', 'l3')
+
+
+def test_v16_nem_commitolt_meglevo_lanc():
+    """Meglévő láncnál a commit után új láncnév kell: a tanács ezt is mondja, és a tanácsolt út járható."""
+    with ideiglenes_repo() as g:
+        var(*beolvaszt(g, [cs('masik', 'MASIK', k=kulcs('G0001', 'sz2'))], '--ir', lanc='l2'))
+        var(*beolvaszt(g, [cs('beta', 'BETA')], '--ir'))
+        kod, ki = beolvaszt(g, [cs('gamma', 'GAMMA')], '--ir', lanc='l2')
+        var(kod, ki, 2)
+        assert 'előbb commitold; utána a csere új láncnévvel' in ki and 'l1-00001' in ki, ki
+        commit(g)
+        var(*beolvaszt(g, [cs('gamma', 'GAMMA')], '--ir', lanc='l3'))
+        mer(g, 'l1', 'l2', 'l3')
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv[:1] == ['--terv']:

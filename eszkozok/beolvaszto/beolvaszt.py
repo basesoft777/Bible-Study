@@ -585,8 +585,9 @@ class Allapot:
         self.gyoker = None
         self.naplo_rel = None       # a saját napló útja a repóban, ha szabványos helyen áll
         self.regi_azonok = set()    # a saját napló meglévő sorai (a most készülők nélkül)
-        self.nem_commitolt = False  # a saját napló alapja a HEAD: az idegen maradék nincs commitolva
+        self.head = None            # a HEAD commitja: ami az idegen naplóból ott nem áll, nincs commitolva
         self.tovabbi = {}           # {naplóút: lánc}: a figyelembe vett további láncok
+        self.szarm_index = {}       # származtatott sor azonosítója -> a fordítástábla sorindexe
 
     def _forditas_sorok(self, tabla, i):
         t = self.tablak.tabla(tabla)
@@ -618,8 +619,9 @@ class Allapot:
             mas_mezo = ('a `%s` mezőt írta; a `jel` és a `szoveg` a közös `forras_hash` miatt egy egység'
                         % '`, `'.join(irt))
         jegyzet = ' (az idegen lánc %s)' % mas_mezo if mas_mezo else ''
-        if self.nem_commitolt:
-            raise Hiba('%s%s: %s' % (fej, jegyzet, _nem_commitolt_szoveg(hatasok)))
+        fuggo = self._nem_commitolt(hatasok)
+        if fuggo:
+            raise Hiba('%s%s: %s' % (fej, jegyzet, _nem_commitolt_szoveg(fuggo, self.regi_azonok)))
         parhuzamos = self._parhuzamos(egyseg, hatasok)
         if parhuzamos:
             raise Hiba('%s%s: párhuzamos ágakon írt cella (%s): egyik lánc sem vonhatja vissza; a javítás új '
@@ -633,6 +635,30 @@ class Allapot:
             szoveg += ('; a(z) %s sor egy korábbi cserét vont vissza, ezt a cellát ez a lánc nem írhatja: új láncnévvel '
                        'adandó be' % ', '.join(vissza))
         raise Hiba(szoveg)
+
+    def _nem_commitolt(self, hatasok):
+        """Azok a hatások, amelyeknek van a HEAD-ben még nem álló sora."""
+        def bent(h):
+            rel = os.path.relpath(h.ut, self.gyoker).replace(os.sep, '/')
+            return {s['azon'] for s in _alapbeli_sorok(self.gyoker, self.head, rel)}
+        return [h for h in hatasok if any(s['azon'] not in bent(h) for s in h.sorok)]
+
+    def kulcs_atirva(self, r):
+        """Hiba, ha az új csere kulcsa olyan sorra illik (a lánc állapotában vagy a mai táblában), amelynek egyik
+        kulcsoszlopát idegen lánc átírta: a két állapotban ugyanaz a kulcs más-más sort jelenthet."""
+        if not self.idegen:
+            return
+        k, tabla = kulcs_bont(r['kulcs']), r['tabla']
+        sorok = set(self.tablak.tabla(tabla).keres_mind(k)) | set(self.munka.tabla(tabla).keres_mind(k))
+        hatasok = [h for i in sorted(sorok) for o in k for h in self.idegen.get((tabla, i, o), ())]
+        if not hatasok:
+            return
+        szoveg = '%s: a kulcs oszlopát idegen lánc átírta (%s), ezért a kulcs nem egyértelmű; ' % (
+            r['kulcs'], ', '.join(sorted({a for h in hatasok for a in h.elo + h.vissza})))
+        fuggo = self._nem_commitolt(hatasok)
+        if fuggo:
+            raise Hiba(szoveg + _nem_commitolt_szoveg(fuggo, self.regi_azonok))
+        raise Hiba(szoveg + 'új láncnévvel, a mai kulccsal adandó be')
 
     def _parhuzamos(self, egyseg, hatasok):
         """A saját és az idegen sorok, ha a két lánc párhuzamosan írta a cellát: a saját lánc egy élő sora az idegen
@@ -661,8 +687,9 @@ class Allapot:
         if idegen:
             azonok = ', '.join(sorted({a for x in idegen for a in x.elo + x.vissza}))
             if h == cella_hash(self.munka.tabla(tabla).cella(i, mezo)):
-                if self.nem_commitolt:
-                    raise Hiba(_nem_commitolt_szoveg(idegen))
+                fuggo = self._nem_commitolt(idegen)
+                if fuggo:
+                    raise Hiba(_nem_commitolt_szoveg(fuggo, self.regi_azonok))
                 raise Hiba('a `cella_hash` az idegen lánc (%s) utáni mai szövegre szól: ez a lánc nem írhatja; új '
                            'láncnévvel adandó be' % azonok)
             return 'elavult: a cellát idegen lánc az alap után átírta: %s' % azonok
@@ -854,7 +881,7 @@ class Allapot:
                 raise Hiba('%s: a származtatott sor kulcsa nem egyértelmű: %s' % (FORDITASOK, kulcs_szoveg))
             self._ir((FORDITASOK, j, 'forras_hash'), cel)
             ki.append({'tabla': FORDITASOK, 'kulcs': kulcs_szoveg, 'mezo': 'forras_hash', 'pozicio': '0',
-                       'regi': regi, 'uj': cel, 'vonatkozik': sor['azon']})
+                       'regi': regi, 'uj': cel, 'vonatkozik': sor['azon'], '_index': j})
         return ki
 
     def elavult_hashek(self):
@@ -996,11 +1023,12 @@ def cserek_alkalmazasa(allapot, cserek, lanc, kezdo, jegyzek=None, kapu=True, ne
     for r in cserek:
         hely = '%s %s. sor' % (nev, r.get('_sor', '?'))
         h = sor_hash(r) if elavulas else ''
+        try:
+            allapot.kulcs_atirva(r)
+            ok = allapot.elavult(r, h, kezdet) if h else None
+        except Hiba as e:
+            raise Hiba('%s: %s' % (hely, e))
         if h:
-            try:
-                ok = allapot.elavult(r, h, kezdet)
-            except Hiba as e:
-                raise Hiba('%s: %s' % (hely, e))
             if ok:
                 elutasitott.append((r, ok))
                 continue
@@ -1119,6 +1147,7 @@ def visszajatssz(allapot, sorok):
             if x is None or x['fajta'] != 'szarmaztatott' or any(
                     x[o] != d[o] for o in ('tabla', 'kulcs', 'mezo', 'pozicio', 'regi', 'uj', 'vonatkozik')):
                 raise Hiba('%s: a várt származtatott sor hiányzik vagy eltér (%s)' % (s['azon'], d['kulcs']))
+            allapot.szarm_index[x['azon']] = d['_index']
         i += 1 + len(vart)
     return allapot
 
@@ -1136,16 +1165,34 @@ def _sajat_visszajatszas(gyoker, naplo):
     return visszajatssz(Allapot(Tablak(gyoker, git_olvaso(gyoker, naplo.alap))), naplo.sorok)
 
 
-def _sorindex(allapot, s):
-    """Az idegen naplósor táblasorának indexe a saját lánca visszajátszott állapotából."""
-    if s['fajta'] == 'szarmaztatott':
-        return allapot.tablak.tabla(s['tabla']).keres(s['kulcs'])
-    return allapot.sorok[s['azon'] if s['fajta'] == 'csere' else s['vonatkozik']][1][1]
+_SORINDEX_CACHE = {}
 
 
-def _nem_commitolt_szoveg(hatasok):
-    return ('a(z) %s lánc sorai nincsenek commitolva: előbb commitold'
-            % ', '.join(sorted({h.lanc for h in hatasok})))
+def _sorindexek(gyoker, naplo):
+    """{azon: táblasor-index} egy lánc minden sorára, a saját visszajátszásából: a kulcs abban az állapotban érvényes,
+    amelyben a sor íródott; a mai táblában (kulcsoszlop átírása után) másik sorra is illhet."""
+    kulcs = (os.path.abspath(gyoker), naplo.alap, hashlib.sha1(naplo.bajtok).hexdigest())
+    if kulcs not in _SORINDEX_CACHE:
+        try:
+            a = _sajat_visszajatszas(gyoker, naplo)
+        except Hiba as e:
+            raise Hiba('idegen lánc: %s: visszajátszás: %s' % (naplo.lanc, e))
+        ki = dict(a.szarm_index)
+        for s in naplo.sorok:
+            if s['fajta'] != 'szarmaztatott':
+                ki[s['azon']] = a.sorok[s['azon'] if s['fajta'] == 'csere' else s['vonatkozik']][1][1]
+        _SORINDEX_CACHE[kulcs] = ki
+    return _SORINDEX_CACHE[kulcs]
+
+
+def _nem_commitolt_szoveg(hatasok, meglevo):
+    """`meglevo`: a saját láncnak már van sora, tehát az alapja a commit után sem tartalmazza az idegen sorokat."""
+    szoveg = ('a(z) %s lánc sorai nincsenek commitolva: előbb commitold'
+              % ', '.join(sorted({h.lanc for h in hatasok})))
+    if meglevo:
+        szoveg += ('; utána a csere új láncnévvel adható be, visszavonáshoz pedig előbb az idegen sor vonandó vissza (%s)'
+                   % ', '.join(sorted({a for h in hatasok for a in h.elo + h.vissza})))
+    return szoveg
 
 
 def _tovabbi_lancok(idegen, sajat_utak=()):
@@ -1154,14 +1201,14 @@ def _tovabbi_lancok(idegen, sajat_utak=()):
             if not any(_azonos_ut(h.ut, x) for x in sajat_utak)}
 
 
-def _lanc_kornyezet(allapot, gyoker, naplo_ut, alap, meglevo_sorok):
+def _lanc_kornyezet(allapot, gyoker, naplo_ut, meglevo_sorok):
     """Az ütközés-üzenetekhez: a saját napló helye és meglévő sorai, és hogy az idegen maradék commitolva van-e."""
     allapot.gyoker = gyoker
     szabvanyos = next((x for x in szabvanyos_naplok(gyoker) if _azonos_ut(x, naplo_ut)), None)
     if szabvanyos:
         allapot.naplo_rel = os.path.relpath(szabvanyos, gyoker).replace(os.sep, '/')
     allapot.regi_azonok = {s['azon'] for s in meglevo_sorok}
-    allapot.nem_commitolt = bool(allapot.idegen) and commit_sha(gyoker, 'HEAD') == alap
+    allapot.head = commit_sha(gyoker, 'HEAD') if allapot.idegen else None
 
 
 def szabvanyos_naplok(gyoker):
@@ -1177,10 +1224,9 @@ def _alapbeli_sorok(gyoker, sha, rel):
     return _GIT_CACHE[kulcs]
 
 
-def idegen_hatasok(gyoker, naplo_ut, alap, nevek, tablak):
+def idegen_hatasok(gyoker, naplo_ut, alap, nevek):
     """{(tábla, sorindex, mező): [Hatas]}: a többi szabványos helyű napló `alap` utáni, nem nulla hatású sorai a `nevek`
-    táblák cellái szerint. A sor kulcsa a `tablak` állapotán oldódik fel; ha ott nem pontosan egy sorra illik (közben
-    kulcsoszlopot írtak át), az idegen lánc saját visszajátszott állapota adja a sorindexet."""
+    táblák cellái szerint. A sorindexet mindig az idegen lánc saját visszajátszása adja (`_sorindexek`)."""
     ki = {}
     for ut in szabvanyos_naplok(gyoker):
         if _azonos_ut(ut, naplo_ut):
@@ -1193,20 +1239,11 @@ def idegen_hatasok(gyoker, naplo_ut, alap, nevek, tablak):
         azon_sor = {s['azon']: s for s in maradek}
         visszavont = {s['vonatkozik'] for s in maradek if s['fajta'] == 'visszavonas'}
         regiek = {s['azon'] for s in elotag}
-        cellak, sajat = {}, None
+        cellak = {}
         for s in maradek:
             if s['tabla'] not in nevek:
                 continue
-            try:
-                talalat = tablak.tabla(s['tabla']).keres_mind(kulcs_bont(s['kulcs']))
-                if len(talalat) == 1:
-                    i = talalat[0]
-                else:
-                    sajat = sajat or _sajat_visszajatszas(gyoker, n)
-                    i = _sorindex(sajat, s)
-            except Hiba as e:
-                raise Hiba('a(z) %s lánc naplója, %s: %s' % (n.lanc, s['azon'], e))
-            cellak.setdefault((s['tabla'], i, s['mezo']), []).append(s)
+            cellak.setdefault((s['tabla'], _sorindexek(gyoker, n)[s['azon']], s['mezo']), []).append(s)
         for ck, sorok in cellak.items():
             szarmaztatott = sorok[0]['fajta'] == 'szarmaztatott'
             kivaltok = [azon_sor[s['vonatkozik']] for s in sorok if s['vonatkozik'] in azon_sor] \
@@ -1326,8 +1363,8 @@ def ellenoriz_eredmeny(e):
         ut = os.path.abspath(t.ut(rel))
         return (e.fajlok[ut][1] if ut in e.fajlok else fajl_bajtok(ut)) or b''
 
-    a.idegen = idegen_hatasok(e.gyoker, e.naplo_ut, uj.alap, nevek, a.tablak)     # a naplók frissen olvasva
-    _lanc_kornyezet(a, e.gyoker, e.naplo_ut, uj.alap, elozo.sorok)
+    a.idegen = idegen_hatasok(e.gyoker, e.naplo_ut, uj.alap, nevek)     # a naplók frissen olvasva
+    _lanc_kornyezet(a, e.gyoker, e.naplo_ut, elozo.sorok)
     for s in e.uj_sorok:
         a.utkozes(s)
     vart = varhato_tablak(a.tablak, Tablak(e.gyoker, kapott), a.idegen, nevek)
@@ -1441,10 +1478,10 @@ def _alapbol(gyoker, naplo, naplo_ut, tablak_nevei):
     allapot = visszajatssz(Allapot(Tablak(gyoker, git_olvaso(gyoker, naplo.alap))), naplo.sorok)
     munka = Tablak(gyoker)
     nevek = osszevetendo(tablak_nevei | naplo.tablak())
-    allapot.idegen = idegen_hatasok(gyoker, naplo_ut, naplo.alap, nevek, allapot.tablak)
+    allapot.idegen = idegen_hatasok(gyoker, naplo_ut, naplo.alap, nevek)
     allapot.alap_tablak = Tablak(gyoker, git_olvaso(gyoker, naplo.alap))
     allapot.munka = munka
-    _lanc_kornyezet(allapot, gyoker, naplo_ut, naplo.alap, naplo.sorok)
+    _lanc_kornyezet(allapot, gyoker, naplo_ut, naplo.sorok)
     egyezik_vagy_hiba(varhato_tablak(allapot.tablak, munka, allapot.idegen, nevek), munka, nevek)
     allapot.eredeti = {}
     allapot.hash_kimaradt = []
@@ -1585,7 +1622,7 @@ def visszajatszas(gyoker, naplo_utak):
         for u, n in zip(naplo_utak, naplok):
             a = _sajat_visszajatszas(gyoker, n)
             sajat, munka = osszevetendo(n.tablak()), Tablak(gyoker)
-            idegen = idegen_hatasok(gyoker, u, n.alap, sajat, a.tablak)
+            idegen = idegen_hatasok(gyoker, u, n.alap, sajat)
             egyezik_vagy_hiba(varhato_tablak(a.tablak, munka, idegen, sajat), munka, sajat)
             allapotok.append(a)
             mind |= sajat

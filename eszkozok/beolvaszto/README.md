@@ -43,6 +43,7 @@ A hash a cella teljes szövegének SHA-1-e (UTF-8, normalizálás nélkül, 40 k
 - Már beírt, élő cserével azonos sor is `elavult`, ha a hash-e nem a mai szövegre szól; a mai szövegre szóló hash-sel és hash nélkül az egész fájl megáll, mint eddig. Ha a szöveg egy másik előfordulásáról van szó, a `regi` és az `uj` hosszabb környezettel adandó meg (ugyanazzal a hash-sel bemegy).
 - Az alaki sor ismételhető, ezért régi hash-sel csak akkor `elavult`, ha azonos élő csere van, és a `regi` darabszáma a cellában sem az `elofordulas` n-je; különben bemegy (második, azonos alaki csere).
 - Ha a hash-es sor táblasora eltűnt (a kulcs 0 sorra illik), a sor akkor is `elavult`, ha a cseréje már naplóban áll; a több sorra illő kulcs hibája megnevezi a csere-fájlt és a sort.
+- Ha a kulcs olyan sorra illik, amelynek kulcsoszlopát idegen lánc az alap után átírta (pl. átcímkézett Strong-szám), az új csere hash-sel és hash nélkül is megáll: ugyanaz a kulcs a két állapotban más sort jelenthet. Új láncnévvel, a mai kulccsal adandó be. Visszavonni és mérni ilyenkor is lehet.
 - Ha a hash az idegen lánc utáni mai szövegre szól, a sor nem elavult, de ez a lánc nem írhatja: hiba, új láncnévvel adandó be (nem commitolt idegen láncnál: előbb azt kell commitolni).
 - Érvényes hash mellett nem illő `regi` listahiba (hiba). Hash nélküli sor úgy viselkedik, mint eddig; a CLI egy sorban kiírja, hány ilyen jött.
 - A `--terv` módban a `cella_hash` elhagyható záró oszlop; ha a fájl bármely sora hordoz hash-t, minden sorban kell (a `nyitott` és `elvetve` sorokban is), a mappa feldolgozása előtti cellához mérve; az elavult ítélet hiba. Hash nélküli fájlra egy figyelmeztető sor jön.
@@ -91,7 +92,7 @@ Visszavonni, hozzáfűzni és mérni akkor is lehet, ha közben más lánc írta
 
 A megállás két esetben mást tanácsol:
 
-- Ha a saját napló `alap` commitja a `HEAD`, az idegen sorok nincsenek commitolva: előbb commitolni kell őket (sem visszavonás, sem új láncnév nem kell).
+- Ha az ütköző idegen sorok a `HEAD`-ben még nem állnak, nincsenek commitolva: előbb commitolni kell őket (új láncnál más nem kell; ha a láncnak már van sora, a commit után a csere új láncnévvel adandó be, visszavonáshoz pedig előbb az idegen sor vonandó vissza).
 - Ha a saját lánc egy élő sora ugyanazon a cellán az idegen lánc `alap` commitjának naplójában nincs benne, a két lánc párhuzamosan (külön ágon) írta: egyik sem vonhatja vissza, a javítás új láncnévvel adandó be.
 
 Az idegen napló sorának kulcsa a mérő lánc állapotán oldódik fel; ha ott nem pontosan egy sorra illik (közben egy lánc kulcsoszlopot írt át), az idegen lánc saját visszajátszott állapota adja a sort.
