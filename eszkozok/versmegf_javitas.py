@@ -19,7 +19,12 @@ igehely_kjv ≠ Károli-szám, kitöltött igehely_mt ≠ Károli-szám (új kom
 F146 (DT398): a `forras=macula_mt_f146` sorokban a KEZI a Károli = KJV ≠ MT esetet is jelenti (a Jóel 2:28–3:21 → MT 3:1–4:21):
 kitöltött igehely_mt ≠ Károli-szám, az igehely_kjv lehet a Károli-szám. Az F146-soroknak saját fejléc-jegyzetük van.
 
-Önállóan: python eszkozok/versmegf_javitas.py   (csak mér: a repó tábláján a javítás hatása; nem ír)
+F241 (KI23.13): a `forras=ket_tanu_f241` sorok a két szövegtanús versszám-mérés (naplok/BEOLVASZTAS/versszam/) eredményei:
+KEZI, kitöltött igehely_mt ≠ Károli-szám, az igehely_kjv nem üres (lehet a Károli-szám). Őr a `javit()`-ban: F241-es sor a
+már létező táblasor igehely_kjv-jét NEM változtathatja meg (HalmazOrHiba). Saját fejléc-jegyzetük van.
+
+Önállóan: python eszkozok/versmegf_javitas.py          (csak mér: a repó tábláján a javítás hatása; nem ír)
+          python eszkozok/versmegf_javitas.py --ir     (a táblát ténylegesen írja: utf-8, LF, záró sorvég; idempotens)
 Írás '\\t'.join, olvasás split('\\t') (a csv modul tilos).
 """
 import os
@@ -37,12 +42,15 @@ TABLA = os.path.join(ROOT, 'konkordancia', 'Karoli_versmegfeleltetes.tsv')
 JAVITAS = os.path.join(ROOT, 'konkordancia', 'Karoli_versmegfeleltetes_javitas.tsv')
 FORRAS = 'szoveg_osszevetes_f117'
 FORRAS_F146 = 'macula_mt_f146'
+FORRAS_F241 = 'ket_tanu_f241'
 # Rögzített időbélyeg: a SZABÁLY dátuma (a DT-F117a–e döntéseié), nem a futásé; így a generátor kimenete determinisztikus.
 TS = '2026-10-18'
 TS_F146 = '2026-10-28'   # a DT398 dátuma
+TS_F241 = '2026-12-22'   # az F241 KI23.13 mérés dátuma
 JEGYZET_ELO = '# F117 javítás'
 JEGYZET_F146 = '# F146 javítás'
-JEGYZETEK = (JEGYZET_ELO, JEGYZET_F146)
+JEGYZET_F241 = '# F241 javítás'
+JEGYZETEK = (JEGYZET_ELO, JEGYZET_F146, JEGYZET_F241)
 FEJ = ['igehely_karoli', 'igehely_kjv', 'igehely_mt', 'osztaly', 'forras', 'megjegyzes']
 _VERS = re.compile(r'^(.+) (\d+:\d+)$')
 
@@ -128,10 +136,12 @@ def betolt(path=JAVITAS):
             assert m, 'igehely: %r' % kk
             kar = m.group(2)
             assert kk not in out, 'kettős kulcs: %s' % kk
-            assert forras in (FORRAS, FORRAS_F146), '%s: forras=%s' % (kk, forras)
+            assert forras in (FORRAS, FORRAS_F146, FORRAS_F241), '%s: forras=%s' % (kk, forras)
             assert kjv and ';' not in kjv, '%s: igehely_kjv=%r' % (kk, kjv)
             assert prov.startswith('scope='), '%s: proveniencia' % kk
-            if osz == 'KJV':
+            if forras == FORRAS_F241:
+                assert osz == 'KEZI' and mt and mt != kar, '%s: KEZI-szabály (F241)' % kk
+            elif osz == 'KJV':
                 assert kjv == kar and mt == '', '%s: KJV-szabály' % kk
             elif osz == 'MT':
                 assert mt == kar and kjv != kar, '%s: MT-szabály' % kk
@@ -163,6 +173,9 @@ def javit(lines, javitas=None, ts=TS, naplo=print):
     stat = Counter()
     for k, (kjv, mt, osz, forras, megj) in jav.items():
         sor = '\t'.join([k, kjv, mt, osz, forras, megj])
+        if forras == FORRAS_F241 and k in regi and regi[k].split('\t')[1] != kjv:
+            raise HalmazOrHiba('F241-sor megváltoztatná az igehely_kjv-t: %s (%r -> %r)'
+                               % (k, regi[k].split('\t')[1], kjv))
         if k in regi:
             stat['felulir' if regi[k] != sor else 'valtozatlan'] += 1
         else:
@@ -188,9 +201,17 @@ def javit(lines, javitas=None, ts=TS, naplo=print):
             'akkor is, ha a Károli-szám = a KJV-szám ≠ az MT-szám; az igehely_mt a TAHOT↔Macula-MT mérésből (naplok/F146_mt_felmeres.tsv); '
             'forras=%s | forras=eszkozok/versmegf_javitas.py | ts=%s (a szabály dátuma, nem a futásé)'
             % (_fejezetek(f146), len(f146), FORRAS_F146, TS_F146))
+    f241 = {k: v for k, v in jav.items() if v[3] == FORRAS_F241}
+    if f241:
+        jegyzetek.append(
+            JEGYZET_F241 + ' (KI23.13, D60): az ÓSZ igehely_mt két szövegtanús mérése (TAHOT és KJV-Strong ↔ Macula-MT) a '
+            'verziózott kézi bemenetből (konkordancia/Karoli_versmegfeleltetes_javitas.tsv, %d sor, mind KEZI kitöltött '
+            'igehely_mt-vel); az igehely_kjv nem változik; összevont versnél a cellában az első MT-vers; a mérés és a kézi '
+            'ítélet: naplok/BEOLVASZTAS/versszam/; forras=%s | forras=eszkozok/versmegf_javitas.py | ts=%s (a szabály '
+            'dátuma, nem a futásé)' % (len(f241), FORRAS_F241, TS_F241))
     ki = fejsorok + jegyzetek + ['\t'.join(FEJ)] + uj_adat
     halmaz_or(lines, ki, jav.keys())       # a valódi halmaz-őr a kész kimeneten (F117.8 (8))
-    naplo('javítás (F117+F146): felülír %d, pótol %d, változatlan %d | tábla: %d -> %d adatsor' % (
+    naplo('javítás (F117+F146+F241): felülír %d, pótol %d, változatlan %d | tábla: %d -> %d adatsor' % (
         stat['felulir'], stat['potol'], stat['valtozatlan'], len(regi), len(uj_adat)))
     pv = [l for l in uj_adat if ';' in l.split('\t')[1]]
     assert not pv, '`;`-os igehely_kjv a táblában: %s' % pv[:3]
@@ -203,9 +224,28 @@ def rows(path):
     return data.split('\n')
 
 
-if __name__ == '__main__':
+def ir(path, sorok):
+    """A tábla kiírása: utf-8, LF, záró sorvég."""
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n'.join(sorok) + '\n')
+
+
+def main(argv):
+    ismeretlen = [a for a in argv if a != '--ir']
+    if ismeretlen:
+        sys.exit('ismeretlen kapcsoló: %s' % ' '.join(ismeretlen))
     sorok = rows(TABLA)
     if sorok and sorok[-1] == '':
         sorok = sorok[:-1]
     uj = javit(sorok)
-    print('mérés: %d -> %d sor (nem ír)' % (len(sorok), len(uj)))
+    if '--ir' not in argv:
+        print('mérés: %d -> %d sor (nem ír)' % (len(sorok), len(uj)))
+    elif uj == sorok:
+        print('a tábla már a javított állapotban van (%d sor), nem írtam' % len(uj))
+    else:
+        ir(TABLA, uj)
+        print('írva: %d -> %d sor' % (len(sorok), len(uj)))
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

@@ -3,9 +3,10 @@
 Két rész: (1) szintetikus táblán a felülírás, a pótlás, a rendezés, a halmaz-őr és a bemenet-ellenőrzés;
 (2) a repó generált tábláján (a KK4 kimenetén) a javított sorok — egy pótolt fejezet, egy KEZI-pár, a Dán 3:31,
 egy D-eltolás, egy D′-szomszéd, egy változatlan sor és egy KEZI + igehely_mt sor, valamint a Jóel F146-sorai
-(DT398) — és az idempotencia.
+(DT398), a két szövegtanús F241-sorok — és az idempotencia; (3) láncpróba a kész táblán a Macula `ref`-jei szerint.
 """
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -126,6 +127,32 @@ class Szintetikus(unittest.TestCase):
             V.betolt(p)
 
 
+    def test_bemenet_f241_kezi(self):
+        # F241: KEZI, kitöltött mt ≠ Károli-szám; az igehely_kjv lehet a Károli-szám is
+        for kk, kjv, mt in (('Mal 4:1', '4:1', '3:19'), ('Préd 9:1', '8:16', '8:16')):
+            p = self._bemenet('%s\t%s\t%s\tKEZI\t%s\t-\tscope=gepi' % (kk, kjv, mt, V.FORRAS_F241))
+            self.assertEqual(V.betolt(p)[kk][:3], (kjv, mt, 'KEZI'))
+
+    def test_bemenet_f241_negativ(self):
+        for kjv, mt, osz in (('4:1', '', 'KEZI'), ('4:1', '4:1', 'KEZI'), ('', '3:19', 'KEZI'),
+                             ('4:1', '3:19', 'MT'), ('4:1', '3:19', 'KJV')):
+            p = self._bemenet('Mal 4:1\t%s\t%s\t%s\t%s\t-\tscope=gepi' % (kjv, mt, osz, V.FORRAS_F241))
+            with self.assertRaises(AssertionError, msg=(kjv, mt, osz)):
+                V.betolt(p)
+
+    def test_f241_kjv_or(self):
+        # az F241-sor a már létező táblasor igehely_kjv-jét nem változtathatja meg; a pótlás és az azonos kjv átmegy
+        rossz = {'Jón 2:1': ('1:17', '1:17', 'KEZI', V.FORRAS_F241, '-')}
+        with self.assertRaises(V.HalmazOrHiba):
+            V.javit(self.ALAP, javitas=rossz, naplo=_csendes)
+        jo = {'Jón 2:1': ('2:1', '1:17', 'KEZI', V.FORRAS_F241, '-'),
+              'Jón 2:3': ('2:2', '2:2', 'KEZI', V.FORRAS_F241, 'potolt: nincs_sor')}
+        uj = V.javit(self.ALAP, javitas=jo, naplo=_csendes)
+        self.assertIn('Jón 2:1\t2:1\t1:17\tKEZI\t%s\t-' % V.FORRAS_F241, uj)
+        self.assertEqual(sum(1 for l in uj if l.startswith(V.JEGYZET_F241)), 1)
+        self.assertEqual(V.javit(uj, javitas=jo, naplo=_csendes), uj)
+
+
 class GeneraltTabla(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -167,9 +194,10 @@ class GeneraltTabla(unittest.TestCase):
 
     def test_javitas_halmaz_teljes(self):
         jav = V.betolt()
-        self.assertEqual(len(jav), 436)   # + 64: F241.Z16 (Jób 41, 4Móz 30, Hós 12)
+        self.assertEqual(len(jav), 1360)   # 346 F117 + 90 F146 (26 + F241.Z16: 64) + 924 F241 KI23.13
         self.assertEqual(sum(1 for v in jav.values() if v[3] == V.FORRAS), 346)
         self.assertEqual(sum(1 for v in jav.values() if v[3] == V.FORRAS_F146), 90)
+        self.assertEqual(sum(1 for v in jav.values() if v[3] == V.FORRAS_F241), 924)
         for k, (kjv, mt, osz, forras, megj) in jav.items():
             self.assertEqual(self.t[k][1:6], [kjv, mt, osz, forras, megj], k)
 
@@ -213,6 +241,98 @@ class GeneraltTabla(unittest.TestCase):
         self.assertEqual(self.t['Ézs 8:22'][1:5], ['8:22', '', 'KJV', 'szamlalas'])
         for fej, n in (('Jób 41:', 34), ('4Móz 30:', 16), ('Hós 12:', 14)):
             self.assertEqual(sum(1 for k in self.t if k.startswith(fej) and self.t[k][4] == V.FORRAS_F146), n, fej)
+
+    def test_f241_ertekek(self):
+        for k, mt in (('Mal 4:1', '3:19'), ('Ézs 9:1', '8:23'), ('Ézs 9:2', '9:1'), ('Ézs 9:20', '9:19'),
+                      ('1Krón 6:1', '5:27'), ('1Krón 6:16', '6:1'), ('4Móz 13:34', '13:33'), ('Préd 9:12', '9:10')):
+            self.assertEqual(self.sor(k)[1:], [mt, 'KEZI', V.FORRAS_F241], k)
+        self.assertEqual(self.sor('4Móz 13:1'), ['12:16', '12:16', 'KEZI', V.FORRAS_F241])
+
+    def test_f241_potolt_sorok(self):
+        for k in ('4Móz 13:1', 'Jób 39:1', 'Jób 39:2', 'Jób 39:3', 'Préd 2:1', 'Préd 9:1', 'Préd 9:2', 'Préd 12:1',
+                  'Préd 12:2'):
+            self.assertEqual(self.sor(k)[2:], ['KEZI', V.FORRAS_F241], k)
+            self.assertIn('potolt: nincs_sor', self.t[k][5], k)
+
+    def test_ures_igazolt(self):
+        # minden üres igehely_mt-jű sor igazoltan azonos, egyedül a nyitott Neh 7:68 nem
+        p = os.path.join(V.ROOT, 'naplok', 'BEOLVASZTAS', 'versszam', 'ures_igazolt.tsv')
+        with open(p, encoding='utf-8') as f:
+            sorok = [s.rstrip('\n') for s in f if s.strip() and not s.startswith('#')]
+        self.assertEqual(sorok[0], 'igehely_karoli')
+        ig = sorok[1:]
+        self.assertEqual(len(ig), len(set(ig)))
+        ures = {k for k, p_ in self.t.items() if not p_[2]}
+        self.assertEqual(sorted(ures - set(ig)), ['Neh 7:68'])
+        self.assertEqual(sorted(set(ig) - ures), [])
+
+
+class Lancproba(unittest.TestCase):
+    """A kész tábla MT-oszlopa (üres = Károli-szám) könyvenként, Károli-sorrendben a Macula lineáris versindexén +1-gyel
+    lép; a kivételek pontos listája: az összevont Károli-versek átugrott második MT-verse és a nyitott Neh 7:68."""
+
+    # Károli-vers, amelynél a lépés nem +1 (a megelőző vers MT-verse után): (lépés, átugrott MT-versek)
+    KIVETEL = {
+        'Hós 2:1': (2, ['2:3']),          # Hós 1:11 = MT 2:2+2:3
+        'Hós 12:1': (2, ['12:1']),        # Hós 11:11 = MT 11:11+12:1
+        'Jób 17:1': (2, ['17:1']),        # Jób 16:22 = MT 16:22+17:1
+        'Jób 37:1': (2, ['37:1']),        # Jób 36:33 = MT 36:33+37:1
+        '1Krón 12:5': (2, ['12:5']),      # 1Krón 12:4 = MT 12:4+12:5
+        '4Móz 26:2': (2, ['26:1']),       # 4Móz 26:1 = MT 25:19+26:1
+        '4Móz 30:1': (2, ['30:1']),       # 4Móz 29:39 = MT 29:39+30:1
+        'Péld 12:1': (2, ['12:1']),       # Péld 11:31 = MT 11:31+12:1
+        'Préd 3:1': (2, ['2:26']),        # Préd 2:26 = MT 2:25+2:26
+        'Ézs 10:1': (2, ['9:20']),        # Ézs 9:20 = MT 9:19+9:20
+        'Neh 7:69': (0, []),              # Neh 7:68 (lovak) nincs a WLC-ben: üres, nyitott; MT 7:68 = Károli 7:69
+    }
+
+    def test_lanc(self):
+        konk = os.path.dirname(V.TABLA)
+        t = tabla_dict()
+        konyvek = {k.rsplit(' ', 1)[0] for k in t}
+        kar = {}
+        with open(os.path.join(konk, 'Karoli_1908.tsv'), encoding='utf-8') as f:
+            for s in f:
+                m = re.match(r'^(.+) (\d+):(\d+)\t', s)
+                if m and m.group(1) in konyvek:
+                    kar.setdefault(m.group(1), []).append((int(m.group(2)), int(m.group(3))))
+        self.assertEqual(sum(len(v) for v in kar.values()), len(t))
+        mt = {}
+        for fn in sorted(os.listdir(konk)):
+            if not (fn.startswith('Macula_heber_') and fn.endswith('.tsv')):
+                continue
+            fej, konyv, versek, elozo_ref = None, None, set(), None
+            with open(os.path.join(konk, fn), encoding='utf-8') as f:
+                for s in f:
+                    if s.startswith('#'):
+                        continue
+                    p = s.split('\t', 3)          # xml_id, ref, karoli, ...
+                    if fej is None:
+                        fej = p[:3]
+                        self.assertEqual(fej, ['xml_id', 'ref', 'karoli'])
+                        continue
+                    ref = p[1].partition('!')[0]
+                    if ref != elozo_ref:
+                        elozo_ref = ref
+                        c, v = ref.split(' ')[1].split(':')
+                        versek.add((int(c), int(v)))
+                    if konyv is None and p[2]:
+                        konyv = p[2].split(';')[0].rsplit(' ', 1)[0]   # csak fájl -> könyv
+            mt[konyv] = sorted(versek)
+        sertes = {}
+        for konyv, versek in sorted(kar.items()):
+            ix = {v: i for i, v in enumerate(mt[konyv])}
+            elozo = -1
+            for c, v in sorted(versek):
+                k = '%s %d:%d' % (konyv, c, v)
+                ertek = t[k][2] or '%d:%d' % (c, v)
+                i = ix.get(tuple(int(x) for x in ertek.split(':')))
+                self.assertIsNotNone(i, '%s: az MT %s nincs a Maculában' % (k, ertek))
+                if i - elozo != 1:
+                    sertes[k] = (i - elozo, ['%d:%d' % m for m in mt[konyv][elozo + 1:i]])
+                elozo = i
+            self.assertEqual(elozo, len(mt[konyv]) - 1, '%s: a könyv vége nem fedett' % konyv)
+        self.assertEqual(sertes, self.KIVETEL)
 
 
 if __name__ == '__main__':
