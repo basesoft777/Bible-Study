@@ -66,6 +66,7 @@ PR_MINTA = re.compile(r'PR\s*#(\d+)')
 AG_MINTA = re.compile(r'ág\s+(claude/[\w./-]+)')
 CSOPORT_MINTA = re.compile(r'ütközési csoport:\s*([A-Za-z0-9]+)')
 LAPGEN_MINTA = re.compile(r'lapgen:\s*igen')
+TERV_MINTA = re.compile(r'naplok/[^\s;,]*TERV[^\s;,]*\.md')
 
 
 class TablaHiba(Exception):
@@ -625,6 +626,12 @@ def effort_szamol(s, szerep_sor_, szerzodes=None):
     return effort
 
 
+def terv_fajl(s):
+    """A lépés tervfájlja: a `hivatkozas` mező első `naplok/…TERV….md` eleme; ennek híján a szál konstans terve."""
+    m = TERV_MINTA.search(s.get('hivatkozas', ''))
+    return m.group(0) if m else SZALAK[s['szal']]['terv']
+
+
 def indito_mezok(f, s, szerepek, cimzett, most, szerzodesek=None, kozos=None, keszenlet=False, task_sorok=None):
     """A start_session mezői szótárban (orkesztrátor/szerkesztő szerepre nincs: azokat a hívó külön kezeli)."""
     szal, lepes, szerep = s['szal'], s['lepes'], s['szerep']
@@ -658,10 +665,11 @@ def indito_mezok(f, s, szerepek, cimzett, most, szerzodesek=None, kozos=None, ke
     ]
     sorok += szerzodes_sorok(szerep, szerz, kozos)
     sorok += task_sorok or []   # a Szerződés blokk után: a task-szintű kimenet
-    sorok.append('Menet: a kódolás alágensben, kifejezett model: sonnet; ellenőrzés kockázat szerint (D44; .claude/commands/pr-kor.md 3.): '
+    sorok.append('Menet: a kódolás alágensben, kifejezett model: sonnet; az ellenőrzési rend a terv szerint (%s; D46 4.): '
+                 'ellenőrzés kockázat szerint (D44; .claude/commands/pr-kor.md 3.): '
                  'dokumentum/konfiguráció → csak CI és gépi kapuk; adat → Sonnet-ellenőr mintával (kb. 20 sor és a forrás); '
                  'kód, kapu, generátor → Opus-ellenőr (fuggetlen-ellenor, model: opus) a diffre és konkrét kérdésekre; vegyes diffnél a szigorúbb; '
-                 'ELTÉRÉS-nél javítókör, a körkorlát az /elteres K-szabálya.')
+                 'csomagonként egy kör, újraellenőrzés nincs, az ELTÉRÉS javítását teszt vagy számláló igazolja.' % terv_fajl(s))
     if 'hibaokok' in s['kesz_merce']:
         sorok.append('Az okhoz tartozó adat/hibaokok.tsv sor (előtte/utána szám, számláló, proveniencia) a PR utolsó commitjában.')
     if lapgen == 'igen':
