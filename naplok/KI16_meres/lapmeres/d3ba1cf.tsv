@@ -1,4 +1,4 @@
-# fej=a53a74800f7ffe843cdf354411ea057934b1282b | scope=HAMART-001, ISTENTISZT-001, TEREMT-001, ANTROP-001 | forras=python eszkozok/lap_hibaszam.py --meres (eszkozok/ki16_szamlalo/{generator,adat,proza}.py) | ts=2026-12-22T20:24:03Z
+# fej=d3ba1cfe3e8db8ca3c4443d51356848370354d56 | scope=HAMART-001, ISTENTISZT-001, TEREMT-001, ANTROP-001 | forras=python eszkozok/lap_hibaszam.py --meres (eszkozok/ki16_szamlalo/{generator,adat,proza}.py) | ts=2026-12-22T20:31:16Z
 lap	sor	ok_id	idezet
 HAMART-001	738	K-INDOK	álása a jó földről Jeroboám bűne miatt: a „föld színéről” fordulat itt a szövetségi rendben áll: egy királyi ház vagy a nép bűne miatti
 HAMART-001	740	K-INDOK	itele a földjéről Jeroboám bűnei miatt: a „föld színéről” fordulat itt a szövetségi rendben áll: egy királyi ház vagy a nép bűne miatti
