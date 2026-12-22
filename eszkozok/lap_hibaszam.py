@@ -731,7 +731,8 @@ def kesz_okok(root, zart=None, ki18=False, ref=None):
 
 
 # ----------------------------------------------------------------------------- F3 mérőváltozásnál: az alap újramérése
-MERO_BEMENETEK = ('konkordancia/TAHOT_kivonat.tsv', 'konkordancia/Konyv_normalizalo_tabla.tsv')   # amit az adat.py olvas
+MERO_BEMENETEK = ('konkordancia/TAHOT_kivonat.tsv', 'konkordancia/Konyv_normalizalo_tabla.tsv',
+                  'konkordancia/Karoli_versmegfeleltetes.tsv')   # amit az adat.py olvas
 ALAP_UJRA_FEJ_RX = re.compile(r'^# alap_fej=([0-9a-f]{40}) \| mero=([0-9a-f]{64}) \| lap_sha256=(\S+)')
 
 

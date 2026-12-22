@@ -336,6 +336,40 @@ class Ki167Tanuk(unittest.TestCase):
         # hivatkozas nelkul nem eldontheto: nem talalat
         self.assertFalse(okok('  > Qal perfectum אָרוֺתִיהָ וְאָרוֺתִ֫י, majd', 'L11-SORREND'))
 
+    # ---- Opus 4-8. (2026-12-22): valodi peldak
+    def test_l11_javitott_kulcs_orokli_a_tanut(self):
+        # 4: a pe_mem utani kulcsok tanu-verssel; a helyes sorrend a tanu-versben es a sorrendet igazolo versben nem talalat
+        for sor in ('  > ראש פתנים 5Móz 32:33, Jób 20:16', '  > ימי הפורים Eszt 9:28'):
+            self.assertFalse(okok(sor, 'L11-SORREND'), sor)
+        with open(adat.L11_LISTA, encoding='utf-8') as f:
+            ures = [x for x in f if not x.startswith(('#', 'kulcs')) and x.rstrip('\n').split('\t')[3:] == ['valodi_sorrend', '']]
+        self.assertEqual(ures, [])
+
+    def test_vershiv_heber_szamozas_job_41(self):
+        # 5: a (MT) Jób 41:13 a Karoli Jób 41:21
+        self.assertFalse(okok('  > נַפְשׁוֺ גֶּחָלִים תְּלַהֵט Jób 41:13', 'BDB-VERSHIV'))
+
+    def test_vershiv_tartomany_lista_es_ismeretlen_konyv(self):
+        # 6: tartomany / lista minden verse szamit; a Sir szama nem orokli az elozo konyvet
+        for ref in ('65:11-15', '65:11, 15'):
+            self.assertFalse(okok('  > Ézs 40:26, vö. %s (שֵׁם אַחֵר (sém achér))' % ref, 'BDB-VERSHIV'), ref)
+        self.assertTrue(okok('  > Ézs 40:26, vö. 65:3-8 (שֵׁם אַחֵר (sém achér))', 'BDB-VERSHIV'))
+        self.assertEqual([x[2] for x in adat._refek('Ézs 40:26; Sir 3:4; 5:6; 1Móz 2:7')], ['Ézs 40:26', '1Móz 2:7'])
+
+    def test_l12_qere_perpetuum(self):
+        # 7a: a TAHOT ketivje (הִוא) a qere היא: nem hiba
+        self.assertFalse(okok('  > הָאָרֶץ הַהִיא 1Móz 2:12', 'L12-BETUCSERE'))
+        self.assertIn('היא', adat._halmaz('1Móz 3:12'))
+        self.assertFalse(okok('  > הִיא נָתְנָה 1Móz 3:12', 'L12-BETUCSERE'))
+
+    def test_l12_rogzitett_alak_egyszer_szamol(self):
+        # 7b: a rogzitett listan allo alak hivatkozott, horgonyos futamban egyszer szamolodik
+        self.assertEqual(len(okok('  > יְהוָה עְבָאוֺת 1Sám 1:3', 'L12-BETUCSERE')), 1)
+
+    def test_l11_a_hivatkozas_lanc_tovabbi_tagjai(self):
+        # 8: a tanu utani Préd 8:11 (megforditva) talalat
+        self.assertEqual(len(okok('  > רעה מַעֲשֵׂה 1Móz 40:17; Préd 8:11', 'L11-SORREND')), 1)
+
     def test_l11_epito_javitasok_es_tanu(self):
         fej = ['strong', 'sorszam', 'bdb_id', 'hiba', 'szo_sorszam', 'elofordulas', 'forras_alak', 'javitott_alak',
                'allapot', 'indok', 'proveniencia', 'tanu']
