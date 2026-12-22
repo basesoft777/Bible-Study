@@ -427,6 +427,24 @@ class Horgony(unittest.TestCase):
         self.assertEqual(szavak('כְּלָלָה', 'קְלָלָה'), ['כְּלָלָה'])
 
 
+class Minosegor(unittest.TestCase):
+    """A minőségőr-eredmény kötelező: csak a kiírt OK és a 0 kód együtt jó."""
+
+    def itel(self, kod):
+        with tempfile.TemporaryDirectory() as d:
+            ut = os.path.join(d, 'm.py')
+            with open(ut, 'w', encoding='utf-8') as f:
+                f.write('import sys\n' + kod)
+            return T.minosegor('l', d, ut)
+
+    def test_eredmeny(self):
+        self.assertTrue(self.itel("assert sys.argv[1:4] == ['ellenoriz', '--lanc', 'l']\nprint('MINŐSÉGŐR: OK')")[0])
+        self.assertFalse(self.itel("print('MINŐSÉGŐR: SÉRÜL (1 mérce)'); sys.exit(1)")[0])
+        self.assertFalse(self.itel("print('minden rendben')")[0])                 # 0 kód, de nincs eredménysor
+        self.assertFalse(self.itel("print('MINŐSÉGŐR: OK'); sys.exit(2)")[0])
+        self.assertFalse(T.minosegor('l', '.', 'nincs_ilyen.py')[0])
+
+
 @unittest.skipUnless('--vegig' in sys.argv, 'lassú, valódi renderelővel: --vegig')
 class VegpontokKozott(unittest.TestCase):
     """A c666ad894 kivonatának ideiglenes másolatán, valódi megjelenítőkkel."""
@@ -501,6 +519,28 @@ class VegpontokKozott(unittest.TestCase):
         kod, ki = self.fut([('adat/bdb_szakaszok.tsv', 'H0349', '2Kin 6:13', 'Exod 6:13')])
         print(ki)
         self.assertNotEqual(kod, 0, ki)
+
+
+@unittest.skipUnless('--vegig' in sys.argv, 'lassú, valódi renderelővel: --vegig')
+class SeceFoproba(unittest.TestCase):
+    """A teljes `--negy-szam sece` a minőségőrrel, ideiglenes git-klónon (a KI22.2 mércéje)."""
+
+    def fut(self, *kapcsolok):
+        import subprocess
+        r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'foproba.py'), 'sece']
+                           + list(kapcsolok), capture_output=True, env=dict(os.environ, PYTHONIOENCODING='utf-8'))
+        return r.returncode, r.stdout.decode('utf-8', 'replace') + r.stderr.decode('utf-8', 'replace')
+
+    def test_zold(self):
+        kod, ki = self.fut()
+        self.assertEqual(kod, 0, ki)
+        self.assertIn('MINŐSÉGŐR: OK', ki)
+
+    def test_hianyzo_minoseg_eredmeny_bukik(self):
+        kod, ki = self.fut('--minta-nelkul')
+        self.assertEqual(kod, 1, ki)
+        self.assertIn('angol 107/107', ki)          # a négy szám jó, csak a minőségőr buktat
+        self.assertIn('minőségőr: BUKÁS', ki)
 
 
 def _kapu_hash(gyoker, rel):     # a lapgen frissességi kapujának sorvég-normalizált sha256-a

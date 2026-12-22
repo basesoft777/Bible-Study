@@ -14,7 +14,9 @@ Modell: a terv, az ellenőrzés és az utójavítás `claude-opus-5-6`; a kód n
 | Ismert rossz helyek a javítótáblából | `minta.py --rossz` | 595-ből 592 angol R, magyar R, cikk J, olvasó R; 3 helyen a cikk is R (lent) |
 | Jó helyek, véletlen minta | `minta.py --jo 241` | 500-ból 496 mind a négy rétegben J |
 | Jó helyek, másik mag | `minta.py --jo 31337` | 500-ból 492 mind a négy rétegben J (a `fa522863d` előtt mérve; az a módosítás ezt az utat nem érinti) |
-| SECE-lánc, mind a 107 javítás beírva | `foproba.py sece` | adat, cikk, olvasó 107/107, kód 0 |
+| SECE-lánc, mind a 107 javítás beírva, a minőségőrrel | `foproba.py sece` | adat, cikk, olvasó 107/107; MINŐSÉGŐR: OK; kód 0 |
+| Ugyanez vak minta nélkül | `foproba.py sece --minta-nelkul` | a négy szám jó, a minőségőr buktat, kód 1 |
+| SECE-lánc a KI23.1 beolvasztójával és naplójával | `foproba.py sece --beolvaszto` | a két tanúval igazolható 94 csere: 94/94; MINŐSÉGŐR: OK; kód 0 |
 | SECE-lánc, egy sor kihagyva | `foproba.py sece --kihagy 40` | 106/107 mindhárom rétegben, a hely megnevezve, kód 1 |
 | Thayer-lánc, 708 javítósor | `foproba.py thayer` | magyar 708/708; cikk 692/704 (4 nem jelenik meg); olvasó 686/708; kód 1 (lent) |
 
@@ -38,17 +40,17 @@ A második oszlopban a szám a Károliban is létező vers, ezért gépileg nem 
 
 ## Leletek más taskoknak
 
-1. **KI23.2:** a főpróba szerint a lánc zárható, ha a javítótábla sorai az adattal együtt kikerülnek. A minőségőr nélkül a parancs 1-gyel lép ki.
+1. **KI23.2:** a főpróba szerint a lánc zárható, ha a javítótábla sorai az adattal együtt kikerülnek, és a kivett sorok a lánc kiegészítő naplójában állnak (különben a minőségőr M2 mércéje bukik). A 107 sorból 94-hez talált a gépi keresés két tanút (Macula és TAHOT ugyanazon versében); a maradék 13-hoz a gazdának kell tanút hoznia.
 2. **Minden BDB- és Thayer-lánc:** ha a javított helyhez még él a `szotar_hu_javitas` sora, a lapgenerátor „elavult javítósor” hibával megáll, és a cikk `H`.
-3. **KI23.4:** a terv 1932 eltérő Thayer-szakaszt vár, a mért érték 2046: 1916 helyen más a szöveg, 130 helyen a cikk elhagyja a szakaszt. A főpróba 22 olyan elírást jelzett, amely az angolban is áll (pl. „Verfiuchung”, G2671), ezért a magyar javítása önmagában nem elég.
+3. **KI23.4:** a terv 1932 eltérő Thayer-szakaszt vár, a mért érték 2046. A két szám összefér: 1916 helyen más a szöveg; a cikk 130 szakaszt hagy el, ebből 16-nak a szövege is más (1916 + 16 = 1932), 114 azonos szövegű, de a cikkben nem látszik. A főpróba 22 olyan elírást jelzett, amely az angolban is áll (pl. „Verfiuchung”, G2671), ezért a magyar javítása önmagában nem elég.
 4. **KI23.4, lap:** a G4098 kártyáján a javítás és a takarítás után is „Mt 13:5,;” marad.
 5. **KI23.5:** a `szotar_hu_javitas` H1097-sora („4Móz 14:16” → „Ez 14:16”) valószínűleg téves: a BDB mondata „(in Num 14:16 מִבִּלְתִּי)”, tehát egy másik szóalakot idéz. Nem javítottam.
 6. **KI23.6:** a BDB 11 540 eltérésében benne van a lap Károli-számozása is; a 0 eltéréshez ezt a közös modulnak kezelnie kell.
 
 ## Korlátok
 
-- **A minőségőr (KI22.14) nincs bekötve.** A hívás megvan (`teszt_azonossag.minosegor`, `--lanc <lánc>`), a hiánya buktat, ezért a `--negy-szam` ma mindig 1-gyel lép ki.
-- **A KI23.1 beolvasztójának saját naplóján a mérő még nem futott.** A főpróbák naplóját a mérő szkriptje készíti, a KI23.1 közölt formájában. Valódi renderelővel a SECE, a Thayer és két BDB-eset (H0423, H0349) futott; LSJ, törlő és visszavont csere csak egységteszttel.
+- **A főpróbák vak mintájában az ítélet gépi „jo”:** a bekötést igazolják, a javítások tartalmát nem.
+- **Mi futott valódi renderelővel:** a SECE, a Thayer és két BDB-eset (H0423, H0349); LSJ, törlő és visszavont csere csak egységteszttel.
 - **Helyes javítás is kaphat `H`-t:** a teljes Thayer-főpróbán 11 ilyen cikkhely maradt (pl. G0321, G2853, G5037, G0240), mert a lap a környezetet is átírja, vagy ugyanott több javítás fut. Ezeket a lánc gazdája kézzel nézi meg.
 - Ahol a napló nem a BDB, Thayer, SECE vagy LSJ szövegét írja (`versszam`, `karoli_alak`, `homonim`, a `tobbi` egy része), nincs mérő: az ilyen sor bukás.
 - A kiadott lapot a mérő nem méri. A tanú (TAHOT, TAGNT) csak jelzés.

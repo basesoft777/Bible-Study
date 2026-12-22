@@ -42,8 +42,10 @@ származtatott sor nem hely. A cellát a napló `alap` commitjából játssza vi
 - Mind a négy réteg mért, akkor is, ha a napló egy nyelvet ír: a másik nyelvben a régi hivatkozás (szövegcserénél a
   kivett szó) nem maradhat.
 - Ha a hely az `alap` megjelenítésében sem jelent meg: `-`, okkal. Kimenet rétegenként `jó/mért` és a `-` okai.
-- Bukás: bármely `R` vagy `H`, hiányzó vagy üres napló, naplóhiba, nincs bekötött minőségőr
-  (`eszkozok/minoseg/teszt_minoseg.py`).
+- A négy szám mellett lefut a minőségőr (`eszkozok/minoseg/minoseg.py ellenoriz --lanc <LÁNC>`, KI22.14). Előtte a
+  lánc vak mintája kell: `minoseg.py minta --lanc <LÁNC> --iro NÉV`, és az ítéletek nem az írótól.
+- Bukás: bármely `R` vagy `H`, hiányzó vagy üres napló, naplóhiba, sérülő mérce, hiányzó minőségőr-eredmény.
+- `python eszkozok/azonossag/foproba.py sece`: a teljes parancs főpróbája ideiglenes git-klónon.
 - A `forditasok` BDB-sora elfogadott hely (az olvasó teljes szövege innen jön; a cikk `-`).
 
 ## Mit nem mér, ismert korlátok

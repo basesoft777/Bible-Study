@@ -134,13 +134,22 @@ def helymod(negyesek, allapot_nev):
     return 2 if 'H' in volt else 1 if 'R' in volt else 0
 
 
-def minosegor(lanc):
-    """(rendben-e, üzenet). Egy helyen, hogy átköthető legyen."""
-    ut = os.path.join(REPO, 'eszkozok', 'minoseg', 'teszt_minoseg.py')
-    if not os.path.exists(ut):
-        return False, 'minőségőr: nincs bekötve'
-    r = subprocess.run([sys.executable, ut, '--lanc', lanc], env=dict(os.environ, PYTHONIOENCODING='utf-8'))
-    return r.returncode == 0, 'minőségőr: %s' % ('rendben' if r.returncode == 0 else 'HIBA (%d)' % r.returncode)
+MINOSEGOR = os.path.join('eszkozok', 'minoseg', 'minoseg.py')
+
+
+def minosegor(lanc, gyoker=REPO, parancs=None):
+    """(rendben-e, üzenet): a minőségőr (KI22.14) ellenőrzése a láncra, a mért fán. Csak a kiírt „MINŐSÉGŐR: OK” és a 0
+    kód együtt jó; a hiányzó eszköz, eredmény, alap vagy vak minta bukás."""
+    ut = parancs or os.path.join(REPO, MINOSEGOR)
+    if not os.path.isfile(ut):
+        return False, 'minőségőr: nincs eredmény (hiányzik: %s)' % MINOSEGOR.replace(os.sep, '/')
+    r = subprocess.run([sys.executable, ut, 'ellenoriz', '--lanc', lanc, '--gyoker', gyoker], capture_output=True,
+                       env=dict(os.environ, PYTHONIOENCODING='utf-8'))
+    ki = (r.stdout.decode('utf-8', 'replace') + r.stderr.decode('utf-8', 'replace')).rstrip()
+    eredmeny = [x for x in ki.split('\n') if x.startswith('MINŐSÉGŐR: ')]
+    jo = r.returncode == 0 and eredmeny == ['MINŐSÉGŐR: OK']
+    return jo, '%s\nminőségőr: %s' % (ki, 'rendben' if jo else 'BUKÁS (kód %d%s)' % (
+        r.returncode, '' if eredmeny else ', nincs eredménysor'))
 
 
 def alap_mero(sha):
@@ -148,7 +157,7 @@ def alap_mero(sha):
     return lambda f: mero(allapot.gyoker(sha), f)
 
 
-def negy_szam(lanc, elobb=None, gyoker=REPO, mero_fn=None, minoseg=minosegor, olvaso_gyar=None, fajlok=None,
+def negy_szam(lanc, elobb=None, gyoker=REPO, mero_fn=None, minoseg=None, olvaso_gyar=None, fajlok=None,
               alap_mero_gyar=alap_mero):
     rendben = True
     if elobb:
@@ -163,7 +172,7 @@ def negy_szam(lanc, elobb=None, gyoker=REPO, mero_fn=None, minoseg=minosegor, ol
                                alap_mero_gyar)
     for x in sorok:
         print(x)
-    m_jo, uzenet = minoseg(lanc)
+    m_jo, uzenet = (minoseg or (lambda l: minosegor(l, gyoker)))(lanc)
     print(uzenet)
     return 0 if rendben and jo and m_jo else 1
 
