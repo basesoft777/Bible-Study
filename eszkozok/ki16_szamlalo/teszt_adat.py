@@ -36,6 +36,13 @@ def okok(szoveg, ok=None):
     return [t for t in adat.talalatok('X-001', nfc(szoveg)) if ok is None or t[0] == ok]
 
 
+# a vizsgalista azon L12 sorai, amelyeket a szamlalo a hivatkozott TAHOT-versen ellenoriz (a lapbol vett kivonat)
+VERSSZINTU_SOR = {
+    'H22': '  > רע אושׁ\u200e 1Sám 30:22',
+    'I18': '  > ezért az istentisztelet helyéről שָׁם מאת־שְׁמִי אַוְּכִּיר אֲשֶׁר בְּכָל־הַמָּקוֺם\u200e 2Móz 20:24 (Gi 20:21)',
+}
+
+
 def sorok(ok):
     return [x for x in adat.vizsgalista(VIZSGALISTA) if x[0] == ok]
 
@@ -52,6 +59,8 @@ def szintetikus(ok, lelet, idezet):
                 '- %s — nevét, nevén: 1Móz 4:26, Sof 3:9\n' % idezet)
     if ok == 'USZ-ONOMA':
         return '| ἐπικαλέω | x · 4/4 | %s | 1Móz 4:26 |' % idezet
+    if ok == 'L12-BETUCSERE' and lelet in VERSSZINTU_SOR:      # versszintu ok: a valodi futam + hivatkozas kell
+        return VERSSZINTU_SOR[lelet]
     return '  > föld mint anyag %s 1Móz 2:7; így az állatok' % idezet
 
 
@@ -248,6 +257,158 @@ class EloreKizarasTeszt(unittest.TestCase):
             self.assertFalse(os.path.exists(os.path.join(d, 'l11_kizart_elore.tsv')))
 
 
+class Ki167Tanuk(unittest.TestCase):
+    """KI16.7-M: a kibontas (naplok/F241_KI16_jelentes.md) 6 helye es a 2 igazolt tovabbi L11-hely tanukent; a lapbol vett
+    kivonatok (F241 KI16.7 elonezet, f056c0b); minden tanu mellett a helyes alak ikerteszt. Hatokor: lap."""
+
+    def test_vershiv_ezs_65_11(self):
+        # ISTENTISZT 769: a (שֵׁם אַחֵר) futam az Ezs 65:15-ben all, nem a 65:11-ben
+        sor = 'בְּשֵׁם (besém) + ל szerkezettel Ézs 40:26, vö. 65:11 (שֵׁם אַחֵר (sém achér)), Zsolt 147:4 (שֵׁמוֺת (sémót)), Ruth 4:17'
+        self.assertEqual([t[0] for t in okok(sor, 'BDB-VERSHIV')], ['BDB-VERSHIV'])
+        # a helyes hivatkozas es a hivatkozas nelkuli futam nem talalat
+        self.assertFalse(okok(sor.replace('65:11', '65:15'), 'BDB-VERSHIV'))
+        self.assertFalse(okok('  > vö. 65:11 (שֵׁמוֺת (sémót))', 'BDB-VERSHIV'))
+
+    def test_vershiv_ritka_futam_es_szamozasi_elteres(self):
+        # gyakori egyszavas futam (עשה): egy versszam nem bizonyit
+        self.assertFalse(okok('  > עָשָׂה 5Móz 26:16', 'BDB-VERSHIV'))
+        # a +1 vers eltérés (Eng./Heb. számozás): a futam az 1Móz 32:8-ban áll, a lap 32:7-et ír: nem hiba
+        self.assertFalse(okok('  > וַיַּחַץ אֶת־הָעָם 1Móz 32:7', 'BDB-VERSHIV'))
+        # ismeretlen vers: nem eldontheto, nem talalat
+        self.assertFalse(okok('  > שֵׁם אַחֵר Ézs 99:11', 'BDB-VERSHIV'))
+
+    def test_vershiv_regi_ket_hely_tovabbra_is_talalat(self):
+        # a kodba irt ket mondat helyett: Gen 32:8 versszintu; a (+ ... igeje) mondat marad (nincs mellette heber futam)
+        self.assertTrue(okok('  > שִׁמְךָ\u200e 1Móz 32:8 (héber számozás: 32:9) és máshol', 'BDB-VERSHIV'))
+        self.assertTrue(okok('  > declar. = romlottan cselekedni, Ézs 1:4; 5Móz 4:28 (+ a cselekedet igéje), 2Krón 27:2', 'BDB-VERSHIV'))
+        self.assertFalse(okok('  > שִׁמְךָ\u200e 1Móz 32:30 (héber számozás: 32:30)', 'BDB-VERSHIV'))
+
+    def test_l12_he_het(self):
+        # HAMART 1602: וִיפֵהַ (ה) a Zsolt 27:12-ben וִיפֵחַ (ח)
+        sor = 'עֵדֵי ח׳ Zsolt 35:11; עֵדֵי שֶׁקֶר וִיפֵהַ חָמָס\u200e 27:12; שׂנאת ח׳\u200e 25:19'
+        self.assertEqual([t[0] for t in okok(sor, 'L12-BETUCSERE')], ['L12-BETUCSERE'])
+        self.assertFalse(okok(sor.replace('וִיפֵהַ', 'וִיפֵחַ'), 'L12-BETUCSERE'))
+
+    def test_l12_bet_kaf_onmagaban_letezo_szo(self):
+        # HAMART 1649: a בְּאֵשׁ onmagaban letezo szo; a Zsolt 118:12-ben כְּאֵשׁ all
+        sor = 'בְּאֵשׁ קוֺצִים Zsolt 118:12'
+        self.assertEqual([t[0] for t in okok(sor, 'L12-BETUCSERE')], ['L12-BETUCSERE'])
+        self.assertFalse(okok(sor.replace('בְּאֵשׁ', 'כְּאֵשׁ'), 'L12-BETUCSERE'))
+        # horgony nelkul (egyetlen szavas futam) nem talalat: a versszamnak a szora kell vonatkoznia
+        self.assertFalse(okok('  > בְּאֵשׁ Zsolt 118:12', 'L12-BETUCSERE'))
+
+    def test_l12_betoldott_mem(self):
+        # ISTENTISZT 831: מאת־שְׁמִי az 2Moz 20:24-ben אֶת־שְׁמִי (a betoldott מ)
+        sor = 'בְּכָל־הַמָּקוֺם אֲשֶׁר אַזְכִּיר מאת־שְׁמִי שָׁם\u200e 2Móz 20:24 (Gi 20:21)'
+        self.assertEqual([t[0] for t in okok(sor, 'L12-BETUCSERE')], ['L12-BETUCSERE'])
+        self.assertFalse(okok(sor.replace('מאת־', 'את־'), 'L12-BETUCSERE'))
+        # a telepitett lista nem fut: a lista nelkuli szavakat a vers dont (a מ-vel eleve szereplo szo marad)
+        self.assertFalse(okok('  > מֵאֵת יְהוָה 2Móz 20:24', 'L12-BETUCSERE'))
+
+    def test_l12_a_regi_lista_alakjai_versszinten(self):
+        # a 11 alakos lista helyett: ezek a hivatkozott versben megtalalhatok
+        self.assertTrue(okok('  > לְעֹלָם שְּׁמִי וֶה\u200e 2Móz 3:15', 'L12-BETUCSERE'))
+        self.assertTrue(okok('  > אֲוַמֵּר לְשִׁמְךָ\u200e 2Sám 22:50', 'L12-BETUCSERE'))
+        self.assertTrue(okok('  > רָעַתרעתכם מפגי Hós 10:15', 'L12-BETUCSERE'))
+
+    def test_l11_pe_mem_a_kulcs_javitas_utan(self):
+        # HAMART 1756: a kulcs a forras_alak-bol („רעה ממני”) epul; a lapon a javitott „מפני” all
+        sor = 'רעה מַעֲשֵׂה Préd 8:11; אהב רעה Mik 3:2 (ketív); שׁוּב מרעה Jer 18:8; 23:14; 44:5; מ רעה ׳בִּעֵר Bír 20:13 (l. II. רַע\u200e 3); רָעָה מִפְּנֵי Jer 7:12; 44:3'
+        self.assertIn('רעה מפני', [x for x in self._kulcsok()])
+        tal = okok('  > רָעָה מִפְּנֵי Jer 7:12; 44:3', 'L11-SORREND')
+        self.assertEqual(len(tal), 1)
+        # HAMART 1567: ח בעד ׳כפּר (a forras „כמּר”, a lapon a javitott pe)
+        self.assertEqual(len(okok('ח בעד ׳כפּר (kpr)\u200e 2Móz 32:30', 'L11-SORREND')), 1)
+
+    def test_l11_valodi_sorrend_vershez_kotott(self):
+        # a „רעה מַעֲשֵׂה” sorrendje az 1Moz 40:17-ben igazolt (tanu); a Pred 8:11-ben nem
+        self.assertEqual(len(okok('  > רעה מַעֲשֵׂה Préd 8:11; x', 'L11-SORREND')), 1)
+        self.assertFalse(okok('  > רעה מַעֲשֵׂה\u200e 1Móz 40:17', 'L11-SORREND'))
+        # hivatkozas nelkul a regi kizaras marad (nem eldontheto)
+        self.assertFalse(okok('  > a futam רעה מַעֲשֵׂה szerepel', 'L11-SORREND'))
+
+    def test_l11_irasjeles_kulcs_a_hivatkozott_versben_megforditva(self):
+        # HAMART 1488: a forrasban „ארותיה וארותי,” (irasjeles futam); a Mal 2:2-ben megforditva all
+        sor = 'Qal perfectum אָרוֺתִיהָ וְאָרוֺתִ֫י, Mal 2:2'
+        self.assertEqual(len(okok(sor, 'L11-SORREND')), 1)
+        # ugyanez a futam a vers sorrendjeben: nem talalat
+        self.assertFalse(okok('  > Qal perfectum וְאָרוֺתִ֫י אָרוֺתִיהָ, Mal 2:2', 'L11-SORREND'))
+        # hivatkozas nelkul nem eldontheto: nem talalat
+        self.assertFalse(okok('  > Qal perfectum אָרוֺתִיהָ וְאָרוֺתִ֫י, majd', 'L11-SORREND'))
+
+    # ---- Opus 4-8. (2026-12-22): valodi peldak
+    def test_l11_javitott_kulcs_orokli_a_tanut(self):
+        # 4: a pe_mem utani kulcsok tanu-verssel; a helyes sorrend a tanu-versben es a sorrendet igazolo versben nem talalat
+        for sor in ('  > ראש פתנים 5Móz 32:33, Jób 20:16', '  > ימי הפורים Eszt 9:28'):
+            self.assertFalse(okok(sor, 'L11-SORREND'), sor)
+        with open(adat.L11_LISTA, encoding='utf-8') as f:
+            ures = [x for x in f if not x.startswith(('#', 'kulcs')) and x.rstrip('\n').split('\t')[3:] == ['valodi_sorrend', '']]
+        self.assertEqual(ures, [])
+
+    def test_vershiv_heber_szamozas_job_41(self):
+        # 5: a (MT) Jób 41:13 a Karoli Jób 41:21
+        self.assertFalse(okok('  > נַפְשׁוֺ גֶּחָלִים תְּלַהֵט Jób 41:13', 'BDB-VERSHIV'))
+
+    def test_vershiv_tartomany_lista_es_ismeretlen_konyv(self):
+        # 6: tartomany / lista minden verse szamit; a Sir szama nem orokli az elozo konyvet
+        for ref in ('65:11-15', '65:11, 15'):
+            self.assertFalse(okok('  > Ézs 40:26, vö. %s (שֵׁם אַחֵר (sém achér))' % ref, 'BDB-VERSHIV'), ref)
+        self.assertTrue(okok('  > Ézs 40:26, vö. 65:3-8 (שֵׁם אַחֵר (sém achér))', 'BDB-VERSHIV'))
+        self.assertEqual([x[2] for x in adat._refek('Ézs 40:26; Sir 3:4; 5:6; 1Móz 2:7')], ['Ézs 40:26', '1Móz 2:7'])
+
+    def test_l12_qere_perpetuum(self):
+        # 7a: a TAHOT ketivje (הִוא) a qere היא: nem hiba
+        self.assertFalse(okok('  > הָאָרֶץ הַהִיא 1Móz 2:12', 'L12-BETUCSERE'))
+        self.assertIn('היא', adat._halmaz('1Móz 3:12'))
+        self.assertFalse(okok('  > הִיא נָתְנָה 1Móz 3:12', 'L12-BETUCSERE'))
+
+    def test_l12_rogzitett_alak_egyszer_szamol(self):
+        # 7b: a rogzitett listan allo alak hivatkozott, horgonyos futamban egyszer szamolodik
+        self.assertEqual(len(okok('  > יְהוָה עְבָאוֺת 1Sám 1:3', 'L12-BETUCSERE')), 1)
+
+    def test_l11_a_hivatkozas_lanc_tovabbi_tagjai(self):
+        # 8: a tanu utani Préd 8:11 (megforditva) talalat
+        self.assertEqual(len(okok('  > רעה מַעֲשֵׂה 1Móz 40:17; Préd 8:11', 'L11-SORREND')), 1)
+
+    def test_l11_epito_javitasok_es_tanu(self):
+        fej = ['strong', 'sorszam', 'bdb_id', 'hiba', 'szo_sorszam', 'elofordulas', 'forras_alak', 'javitott_alak',
+               'allapot', 'indok', 'proveniencia', 'tanu']
+        nem_dont = 'a héber Biblia nem dönt (egyik alak sem áll, vagy kevés az anyag): x'
+
+        def sor(hiba, fa, ja, allapot, indok=''):
+            return ['H0001', '1', 'BDB1', hiba, '', '1', fa, ja, allapot, indok, 'p', '']
+        sorok = [
+            sor('heber_sorrend', 'אבג דהמ', '', 'jelolt_marad', nem_dont),
+            sor('pe_mem', 'דהמ', 'דהפ', 'javitva'),
+            sor('heber_sorrend', 'זחט יכל', '', 'valodi_sorrend', 'a héber Biblia a forrás alakját igazolja (TAHOT 1Móz 40:17), x'),
+            sor('heber_sorrend', 'מנס עפצ', '', 'jelolt_marad', 'írásjel vagy sziglum a futamban: gépi javítás nincs'),
+            sor('heber_sorrend', 'אבג לא', '', 'jelolt_marad', 'írásjel vagy sziglum a futamban: gépi javítás nincs'),
+            sor('heber_sorrend', 'אבג לא', '', 'jelolt_marad', nem_dont),
+        ]
+        with tempfile.TemporaryDirectory() as d:
+            forras, ki = os.path.join(d, 'f.tsv'), os.path.join(d, 'l.tsv')
+            with open(forras, 'w', encoding='utf-8', newline='\n') as f:
+                f.write('\t'.join(fej) + '\n')
+                for r in sorok:
+                    f.write('\t'.join(r) + '\n')
+            adat.epit_l11(forras, ki, kezi=set())
+            with open(ki, encoding='utf-8') as f:
+                lista = {x.split('\t')[0]: x.rstrip('\n').split('\t') for x in f if not x.startswith(('#', 'kulcs'))}
+        # (1) a szoszintu javitas utan is: a csere elotti es a javitott kulcs
+        kulcs = lambda x: adat._csontvaz(x)[0]      # noqa: E731  (a ד -> ר osszevonas miatt)
+        self.assertIn(kulcs('אבג דהמ'), lista)
+        self.assertIn(kulcs('אבג דהפ'), lista)
+        # (2) a valodi_sorrend kulcsa a tanu-verssel, nem kizarva
+        self.assertEqual(lista['זחט יכל'][3:], ['valodi_sorrend', '1Móz 40:17'])
+        # (3) irasjeles kulcs: ket teljes szo kell; a sziglumos/1 szavas nem; a szigorubb (versellenorzes nelkuli) osztaly gyoz
+        self.assertEqual(lista['מנס עפצ'][3], 'irasjel')
+        self.assertEqual(lista['אבג לא'][3], 'egyik_alak_sem')
+
+    def _kulcsok(self):
+        with open(adat.L11_LISTA, encoding='utf-8') as f:
+            return [x.split('\t')[0] for x in f if not x.startswith(('#', 'kulcs'))]
+
+
 class ProbaTeszt(unittest.TestCase):
     def test_i26_1444_kivetel(self):
         lista = [('USZ-ONOMA', 'ISTENTISZT-001', 'I26', [1442, 1444], 'x')]
@@ -352,7 +513,7 @@ class OkKapcsolo(unittest.TestCase):
             self.assertTrue(all(s.split('\t')[0] == ok for s in sorok[:-1]), ok)
             egyes += n
         self.assertEqual(egyes, modulosszeg)
-        self.assertEqual(modulosszeg, 55)
+        self.assertEqual(modulosszeg, 64)    # KI16.7-M: 55 + 9 (a versszintu es kulcs-javitasi talalatok a KI14-lapon)
 
 
 if __name__ == '__main__':
