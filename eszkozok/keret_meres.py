@@ -30,9 +30,11 @@ Task-szintű mérés (`--taskok`, F241 KU12.4): sessionenként ÉS alágensenké
     karakterszáma / 4 (a háttérben futó alágens jelentése csak az értesítésben érkezik);
   - `ar_egyenertek`: a fenti listaár-súlyozás (USD a listaáron); az azonos `message.id` csak egyszer számít, a korábban
     kezdődő egységé (az elágaztatott session a szülő üzeneteit másolja).
-Task-hozzárendelés: a session címének `SZÁL TASK` mintája → az ág neve (`claude/f241-ki16-5-…` → 241 KI16.5) → az első
-prompt `F241 KI16.6` mintája → ISMERETLEN; a `hozzarendeles` mező a forrást mondja (cim/ag/prompt/ismeretlen). Az
-alágens a szülő session címét és ágát használja; a `szerep` a címből (alágensnél az `agentType` a `*.meta.json`-ból).
+Task-hozzárendelés: a session címének `SZÁL TASK` mintája → az ág neve (`claude/f241-ki16-5-…` → 241 KI16.5) → ISMERETLEN;
+az alágens a szülő címét és ágát örökli (`orokolt`), de a saját első promptjában álló létező, pontosabb task (`F241 KI16.6`)
+elsőbbséget kap (`prompt`). Minden út csak létező lépésre vagy taskra mutat (`adat/terv_taskok.tsv` `szal`+`task`,
+`adat/terv_lepesek.tsv` `szal`+`lepes`); a nem létező azonosító után a következő út jön. A `hozzarendeles` mező a
+forrást mondja (cim/ag/orokolt/prompt/ismeretlen). A `szerep` a címből (alágensnél az `agentType` a `*.meta.json`-ból).
 `--osszevet <tsv>` a tárolt mérést újraszámolja ugyanazokra a sessionökre, eltérésnél listáz és 1-gyel lép ki.
 
 Használat:
@@ -607,20 +609,95 @@ def cimek_olvas(ut):
     return cimek, alias, []
 
 
-def task_hozzarendel(cim, agak, elso_prompt):
-    """(szal, azonosito, honnan): a cím `SZÁL TASK` mintája → az ág neve → az (alágens) első promptja → ISMERETLEN.
-    A promptot csak alágensnél kell megadni (a session első promptja vezérlő szöveg, a benne említett task téves lenne)."""
-    m = CIM_TASK.search(cim or '')
-    if m:
-        return m.group(1), m.group(2), 'cim'
+def ismert_azonositok(gyoker):
+    """((taskok, lepesek), hibak): a létező task-ok `(szal, task)` és lépések `(szal, lepes)` kulcsai az
+    `adat/terv_taskok.tsv`-ből és az `adat/terv_lepesek.tsv`-ből (split('\\t'), a `#` sorok kihagyva; az első
+    nem-komment sor a fejléc). A hozzárendelés csak ezekre mutathat."""
+    kimenet, hibak = [], []
+    for nev, oszlop in (('terv_taskok.tsv', 'task'), ('terv_lepesek.tsv', 'lepes')):
+        ut = os.path.join(gyoker, 'adat', nev)
+        try:
+            with open(ut, encoding='utf-8', newline='') as f:
+                nyers = f.read().replace('\r\n', '\n').split('\n')
+        except OSError as e:
+            hibak.append('%s: nem olvasható (%s)' % (nev, e))
+            kimenet.append(set())
+            continue
+        sorok = [x for x in nyers if x.strip() and not x.startswith('#')]
+        fej = sorok[0].lstrip('\ufeff').split('\t') if sorok else []
+        if fej[:2] != ['szal', oszlop]:
+            hibak.append('%s: a fejléc első két oszlopa nem `szal`, `%s`' % (nev, oszlop))
+            kimenet.append(set())
+            continue
+        kimenet.append({(m[0], m[1]) for m in (x.split('\t') for x in sorok[1:]) if len(m) >= 2})
+    return (kimenet[0], kimenet[1]), hibak
+
+
+def _ismert_e(szal, azon, ismert, csak_task=False):
+    """A `(szal, azonosito)` létező task vagy lépés-e; a `KU12.1–KU12.3` tartomány akkor, ha minden tagja az."""
+    taskok, lepesek = ismert
+    resz = [x for x in re.split(r'[–—]', azon) if x]
+    if not resz:
+        return False
+    return all((szal, x) in taskok or (not csak_task and (szal, x) in lepesek) for x in resz)
+
+
+def _cim_jelolt(cim, ismert):
+    for m in CIM_TASK.finditer(cim or ''):
+        if _ismert_e(m.group(1), m.group(2), ismert):
+            return m.group(1), m.group(2)
+    return None
+
+
+def _ag_jelolt(agak, ismert):
     for ag in sorted(agak or {}, key=lambda a: (-agak[a], a)):
         m = AG_TASK.search(ag)
         if m:
             azon = m.group(2).upper() + ('.' + m.group(3) if m.group(3) else '')
-            return m.group(1), azon, 'ag'
-    m = PROMPT_TASK.search((elso_prompt or '')[:2000])
-    if m:
-        return m.group(1), m.group(2), 'prompt'
+            if _ismert_e(m.group(1), azon, ismert):
+                return m.group(1), azon
+    return None
+
+
+def _prompt_jelolt(prompt, ismert, csak_task=False):
+    for m in PROMPT_TASK.finditer((prompt or '')[:2000]):
+        if _ismert_e(m.group(1), m.group(2), ismert, csak_task):
+            return m.group(1), m.group(2)
+    return None
+
+
+def _lepes_elotag(azon):
+    return re.split(r'[.–—]', azon)[0]
+
+
+def task_hozzarendel(cim, agak, elso_prompt, ismert, alagens=False):
+    """(szal, azonosito, honnan): csak létező lépésre vagy taskra mutat (`ismert` = (taskok, lepesek)); ha egy út
+    azonosítója nem létezik, a következő útra lép.
+
+    Session: a cím `SZÁL TASK` mintája (`cim`) → az ág neve (`ag`) → ISMERETLEN; a session első promptja vezérlő
+    szöveg, a benne említett task téves lenne.
+    Alágens (a `cim` és az `agak` a szülő session adata): a saját első promptjában álló, létező, pontosabb task
+    (a szülőtől örökölt lépésszintű azonosítónak a finomítása, vagy ha nincs örökölt) → a szülőtől örökölt cím/ág
+    (`orokolt`) → a prompt létező lépése (`prompt`) → ISMERETLEN."""
+    orokolt = None
+    j = _cim_jelolt(cim, ismert)
+    if j:
+        orokolt = j + ('cim',)
+    else:
+        j = _ag_jelolt(agak, ismert)
+        if j:
+            orokolt = j + ('ag',)
+    if not alagens:
+        return orokolt or (ISMERETLEN, ISMERETLEN, 'ismeretlen')
+    pt = _prompt_jelolt(elso_prompt, ismert, csak_task=True)
+    if pt and (orokolt is None or ((orokolt[0], orokolt[1]) not in ismert[0]        # lépés vagy tartomány, nem egy task
+                                   and pt[0] == orokolt[0] and _lepes_elotag(pt[1]) == _lepes_elotag(orokolt[1]))):
+        return pt[0], pt[1], 'prompt'
+    if orokolt:
+        return orokolt[0], orokolt[1], 'orokolt'
+    pl = _prompt_jelolt(elso_prompt, ismert)
+    if pl:
+        return pl[0], pl[1], 'prompt'
     return ISMERETLEN, ISMERETLEN, 'ismeretlen'
 
 
@@ -642,13 +719,15 @@ def _idopont(ts):
     return (ts or '')[:19] + 'Z' if ts else '-'
 
 
-def task_meres(nyers, suly, cimek=None):
+def task_meres(nyers, suly, cimek=None, ismert=None):
     """(sorok, statisztika): a task-szintű mérés sorai (a tesztelhető mag: nincs benne fájlolvasás).
 
     Az azonos `message.id` csak egyszer számít: a korábban kezdődő egység viszi (a session-elágaztatás a szülő
-    üzeneteit másolja). Az alágens a szülő session címét és ágát használja a hozzárendeléshez, saját első promptja
-    a harmadik út. A hozzá nem rendelhető egység ISMERETLEN sor."""
+    üzeneteit másolja). Az alágens a szülő session címét és ágát örökli (`orokolt`), a saját első promptjában álló
+    létező, pontosabb task elsőbbséget kap. A hozzárendelés csak a `ismert` = (taskok, lepesek) kulcsokra mutat
+    (alapértelmezés: üres, vagyis minden ISMERETLEN). A hozzá nem rendelhető egység ISMERETLEN sor."""
     cimek = cimek or {}
+    ismert = ismert or (set(), set())
     szulok = {e['sid']: e for e in nyers if e['tipus'] == 'session'}
     sorrend = sorted((e for e in nyers if e['uzenetek']),
                      key=lambda e: (min(m['ts'] for m in e['uzenetek']), e['ut']))
@@ -666,7 +745,7 @@ def task_meres(nyers, suly, cimek=None):
         agak = dict(szulo.get('ag') or {})
         if not agak and kieg.get('ag'):
             agak = {kieg['ag']: 1}
-        szal, azon, honnan = task_hozzarendel(cim, agak, e['elso_prompt'] if e['tipus'] == 'alagens' else None)
+        szal, azon, honnan = task_hozzarendel(cim, agak, e['elso_prompt'], ismert, e['tipus'] == 'alagens')
         csucs, betajolas, osszes, egyseg_ossz = 0, None, 0, 0.0
         modellek = {}
         for m in sajat:
@@ -804,6 +883,8 @@ def task_main(a, het):
             hibak.append('a(z) %s `local_` azonosító nincs a --cimek tábla 5. oszlopában (nem fordítható át átirat-azonosítóra)' % v)
     suly, _mm, _pontok, tablahibak = tablak_olvas(a.gyoker)
     hibak += tablahibak
+    ismert, ismert_hibak = ismert_azonositok(a.gyoker)
+    hibak += ismert_hibak
     tarolt = None
     if a.osszevet:
         tarolt, tarolt_het, h = task_tsv_olvas(a.osszevet)
@@ -817,7 +898,7 @@ def task_main(a, het):
         return 2
     gyokerek = a.gyokerek or [os.path.join(os.path.expanduser('~'), '.claude', 'projects')]
     nyers, fajl_db = task_beolvas(gyokerek, het, valasztok, a.cim_szuro, cimek, alias)
-    sorok, stat = task_meres(nyers, suly, cimek)
+    sorok, stat = task_meres(nyers, suly, cimek, ismert)
     print('hét: %s; %d átirat-fájl; %s' % (het.isoformat(), fajl_db, task_szoveg(sorok, stat)))
     if a.osszevet:
         elt = task_osszevet(tarolt, sorok)

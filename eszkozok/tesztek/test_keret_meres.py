@@ -277,31 +277,68 @@ def cim_sor(sid, cim):
     return {'type': 'custom-title', 'customTitle': cim, 'sessionId': sid}
 
 
+ISMERT = ({('241', x) for x in ['KI16.%d' % n for n in range(1, 10)] + ['KU12.%d' % n for n in range(1, 9)] + ['KI18.1']},
+          {('241', x) for x in ('KI13', 'KI16', 'KI17', 'KI18', 'KU11', 'KU12')})
+
+
 class TaskHozzarendelTest(unittest.TestCase):
+    def h(self, cim=None, agak=None, prompt=None, alagens=False):
+        return K.task_hozzarendel(cim, agak or {}, prompt, ISMERT, alagens)
+
     def test_cim_szal_task_minta(self):
-        self.assertEqual(K.task_hozzarendel('Gazda (241 KI16.5) · indult 2026-12-21', {}, None), ('241', 'KI16.5', 'cim'))
-        self.assertEqual(K.task_hozzarendel('Gazda (241 KI16)', {}, None), ('241', 'KI16', 'cim'))
-        self.assertEqual(K.task_hozzarendel('Gazda (241 KU12.1–KU12.3) · indult', {}, None), ('241', 'KU12.1–KU12.3', 'cim'))
+        self.assertEqual(self.h('Gazda (241 KI16.5) · indult 2026-12-21'), ('241', 'KI16.5', 'cim'))
+        self.assertEqual(self.h('Gazda (241 KI16)'), ('241', 'KI16', 'cim'))              # a lépés-szintű cím marad
+        self.assertEqual(self.h('Gazda (241 KU12.1–KU12.3) · indult'), ('241', 'KU12.1–KU12.3', 'cim'))
+        self.assertEqual(self.h('Gazda (241 KU12.1–KU12.99)')[2], 'ismeretlen')           # a tartomány minden tagja létezzen
 
     def test_ag_neve(self):
-        self.assertEqual(K.task_hozzarendel(None, {'claude/f241-ki16-5-alapmeres': 3}, None), ('241', 'KI16.5', 'ag'))
-        self.assertEqual(K.task_hozzarendel('Kapitány (F241)', {'claude/f241-ki16-5a-ok-kapcsolo': 1}, None), ('241', 'KI16.5a', 'ag'))
-        self.assertEqual(K.task_hozzarendel(None, {'claude/f241-ku12-4-meres': 1}, None), ('241', 'KU12.4', 'ag'))
+        self.assertEqual(self.h(agak={'claude/f241-ki16-5-alapmeres': 3}), ('241', 'KI16.5', 'ag'))
+        self.assertEqual(self.h('Kapitány (F241)', {'claude/f241-ku12-4-meres': 1}), ('241', 'KU12.4', 'ag'))
         # a leggyakoribb illeszkedő ág nyer; a nem task-alakú ág nem számít
-        self.assertEqual(K.task_hozzarendel(None, {'main': 9, 'claude/f241-ki16-4-kapu': 2, 'claude/f241-ki16-1-generator': 1}, None),
+        self.assertEqual(self.h(agak={'main': 9, 'claude/f241-ki16-4-kapu': 2, 'claude/f241-ki16-1-generator': 1}),
                          ('241', 'KI16.4', 'ag'))
-        self.assertEqual(K.task_hozzarendel(None, {'claude/f241-kapitany-kesz-ki16': 1, 'main': 2}, None)[2], 'ismeretlen')
+        self.assertEqual(self.h(agak={'claude/f241-kapitany-kesz-ki16': 1, 'main': 2})[2], 'ismeretlen')
+        # a nem létező azonosítójú ág kimarad, a következő illeszkedő jön
+        self.assertEqual(self.h(agak={'claude/f241-ki16-5a-ok-kapcsolo': 5, 'claude/f241-ki16-4-kapu': 1}), ('241', 'KI16.4', 'ag'))
 
-    def test_prompt(self):
-        self.assertEqual(K.task_hozzarendel(None, {}, 'Feladat: F241 KI16.6 — a javítás'), ('241', 'KI16.6', 'prompt'))
-        self.assertEqual(K.task_hozzarendel(None, {}, 'döntés F241-D50 (kötőjeles) nem task')[2], 'ismeretlen')
+    def test_nem_letezo_azonosito_a_kovetkezo_utra_lep(self):
+        self.assertEqual(self.h('Gazda (241 D50)', {'claude/f241-ki16-5-x': 1}), ('241', 'KI16.5', 'ag'))
+        self.assertEqual(self.h('Gazda (241 kontextus)', {'main': 1})[2], 'ismeretlen')
+        self.assertEqual(self.h('Gazda (999 KI16.5)')[2], 'ismeretlen')                   # a szál is számít
+
+    def test_a_prompt_ut_nem_rendel_dontesszamra_ismert_taskra_igen(self):
+        self.assertEqual(self.h(prompt='alap: F241 D50 döntés', alagens=True), (K.ISMERETLEN, K.ISMERETLEN, 'ismeretlen'))
+        self.assertEqual(self.h(prompt='F241 D46 és F241 D50', alagens=True)[2], 'ismeretlen')
+        self.assertEqual(self.h(prompt='Feladat: F241 KU12.1 — a kész parancs', alagens=True), ('241', 'KU12.1', 'prompt'))
+        self.assertEqual(self.h(prompt='F241 D50 szerint: F241 KU12.1', alagens=True), ('241', 'KU12.1', 'prompt'))
+        self.assertEqual(self.h(prompt='a F241 KU11 lépés', alagens=True), ('241', 'KU11', 'prompt'))     # lépés is jó
+        # a session első promptja nem út
+        self.assertEqual(self.h(prompt='Feladat: F241 KU12.1')[2], 'ismeretlen')
+
+    def test_a_sajat_task_megelozi_az_orokolt_lepest(self):
+        self.assertEqual(self.h('Gazda (241 KI16)', prompt='Feladat: F241 KI16.5', alagens=True), ('241', 'KI16.5', 'prompt'))
+        self.assertEqual(self.h(agak={'claude/f241-ki16': 1}, prompt='F241 KI16.6', alagens=True), ('241', 'KI16.6', 'prompt'))
+        self.assertEqual(self.h('Gazda (241 KU12.1–KU12.3)', prompt='F241 KU12.2', alagens=True), ('241', 'KU12.2', 'prompt'))
+        # más lépés taskja, lépés-szintű saját említés, ill. task-szintű örökölt azonosító: az örökölt marad
+        self.assertEqual(self.h('Gazda (241 KI16)', prompt='előzmény: F241 KU12.4', alagens=True), ('241', 'KI16', 'orokolt'))
+        self.assertEqual(self.h('Gazda (241 KI16)', prompt='F241 KI16 lelet', alagens=True), ('241', 'KI16', 'orokolt'))
+        self.assertEqual(self.h('Mérő (241 KI16.5)', prompt='F241 KI16.6', alagens=True), ('241', 'KI16.5', 'orokolt'))
+        self.assertEqual(self.h('Gazda (241 KI16)', prompt='F241 D50', alagens=True), ('241', 'KI16', 'orokolt'))
 
     def test_ismeretlen(self):
-        self.assertEqual(K.task_hozzarendel('Valami cím', {'main': 1}, 'nincs itt semmi'), (K.ISMERETLEN, K.ISMERETLEN, 'ismeretlen'))
+        self.assertEqual(self.h('Valami cím', {'main': 1}, 'nincs itt semmi', True), (K.ISMERETLEN, K.ISMERETLEN, 'ismeretlen'))
 
-    def test_a_cim_elsobbseget_elvez_az_ag_es_a_prompt_folott(self):
-        self.assertEqual(K.task_hozzarendel('Mérő (241 KI16.5)', {'claude/f241-ki16-4-kapu': 5}, 'F241 KU11 x'), ('241', 'KI16.5', 'cim'))
-        self.assertEqual(K.task_hozzarendel(None, {'claude/f241-ki16-4-kapu': 5}, 'F241 KU11 x'), ('241', 'KI16.4', 'ag'))
+    def test_a_cim_elsobbseget_elvez_az_ag_folott(self):
+        self.assertEqual(self.h('Mérő (241 KI16.5)', {'claude/f241-ki16-4-kapu': 5}), ('241', 'KI16.5', 'cim'))
+
+    def test_ismert_azonositok_a_repo_tablaibol_es_hiba(self):
+        (taskok, lepesek), hibak = K.ismert_azonositok(K.REPO)
+        self.assertEqual(hibak, [])
+        self.assertIn(('241', 'KU12.4'), taskok)
+        self.assertIn(('241', 'KI16'), lepesek)
+        self.assertNotIn(('241', 'D50'), taskok | lepesek)
+        with tempfile.TemporaryDirectory() as ures:
+            self.assertEqual(len(K.ismert_azonositok(ures)[1]), 2)
 
     def test_szerep(self):
         self.assertEqual(K.szerep_cimbol('Gazda (241 KI16) · indult'), 'Gazda')
@@ -315,7 +352,7 @@ class TaskHozzarendelTest(unittest.TestCase):
 class TaskMeresTest(Alap):
     def meres(self, fajlok, cimek=None):
         nyers = [K.beolvas_egyseg(ut, HET) for ut in fajlok]
-        return K.task_meres(nyers, SULY, cimek)
+        return K.task_meres(nyers, SULY, cimek, ISMERT)
 
     def sor(self, sorok, session):
         talalat = [s for s in sorok if s['session'] == session]
@@ -379,7 +416,7 @@ class TaskMeresTest(Alap):
         sorok = self.meres([a, s])[0]
         al = self.sor(sorok, 'sess-a/agent-x1')
         self.assertEqual((al['tipus'], al['szerep'], al['modell']), ('alagens', 'kodolo-sonnet', 'claude-sonnet-5-5'))
-        self.assertEqual((al['szal'], al['azonosito'], al['hozzarendeles']), ('241', 'KI16.5', 'cim'))     # a szülő címe az első út
+        self.assertEqual((al['szal'], al['azonosito'], al['hozzarendeles']), ('241', 'KI16.5', 'orokolt'))     # a szülő taskja marad
         self.assertEqual((al['csucs'], al['betajolas']), ('500', '500'))
         self.assertEqual(self.sor(sorok, 'sess-a')['tipus'], 'session')
 
@@ -400,6 +437,15 @@ class TaskMeresTest(Alap):
         self.assertEqual(self.sor(sorok, 'sess-a')['hozzarendeles'], 'ismeretlen')
         # az ISMERETLEN sorok összege nem vész el
         self.assertAlmostEqual(sum(float(s['ar_egyenertek']) for s in sorok), (1000 + 2000 + 3000) * 20 / 1e6, places=4)
+
+    def test_alagens_sajat_taskja_a_lepes_szintu_szulo_folott(self):
+        a = self.atirat('p1/sess-a.jsonl', [cim_sor('sess-a', 'Gazda (241 KI16)'), asszisztens('m1', '2026-11-15T10:00:00.000Z', u=usage(out=1000))])
+        s = self.atirat('p1/sess-a/subagents/agent-k.jsonl', [felhasznalo('Feladat: F241 KI16.5'),
+                                                               asszisztens('m2', '2026-11-15T10:01:00.000Z', u=usage(out=1000))])
+        sorok = self.meres([a, s])[0]
+        self.assertEqual((self.sor(sorok, 'sess-a')['azonosito'], self.sor(sorok, 'sess-a')['hozzarendeles']), ('KI16', 'cim'))
+        al = self.sor(sorok, 'sess-a/agent-k')
+        self.assertEqual((al['azonosito'], al['hozzarendeles']), ('KI16.5', 'prompt'))
 
     def test_ag_ut_cim_nelkul(self):
         a = self.atirat('p1/sess-a.jsonl', [asszisztens('m1', '2026-11-15T10:00:00.000Z', u=usage(out=1000), ag='claude/f241-ki16-5-alapmeres')])
