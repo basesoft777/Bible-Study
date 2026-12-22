@@ -448,6 +448,26 @@ class FoltKapuTeszt(unittest.TestCase):
         self.jelentes(1, 0)
         self.assertIn('foltszáma (M=0)', self.fut(jelentes=False)[0][2])     # a kézi (manual) sor is folt
 
+    def test_gep_irta_sor_nem_folt(self):
+        # a `scope=…` provenienciájú (generált) javítósor nem kézi: M=0 mellett is átmegy
+        self.hozzafuz(THAYER, thayer_sor('G0002', '1', '7').replace('\tmanual', '\tscope=x | forras=y | ts=2026-12-22'))
+        self.ok('OK1')
+        self.kot(THAYER, 'G0002|1|7', 'OK1')
+        self.jelentes(1, 0)
+        self.assertEqual(self.fut(jelentes=False), [])
+
+    def test_e49_git_hibanal_bukik(self):
+        import unittest.mock
+        import szabalyok as SZ
+        self.ir('adat/masik.tsv', 'a\n1\n')
+        fej = self.commit('fej')
+        FK._OLVASOTT.clear()
+        eredeti = FK.git
+        with unittest.mock.patch.object(FK, 'git', lambda root, *a: None if 'diff' in a else eredeti(root, *a)):
+            t = SZ.e49_folt_kapu(self.alap, fej, 'pull_request', root=self.root)
+        self.assertEqual(len(t), 1)
+        self.assertIn('a kapu nem mérhet', t[0].reszlet)
+
     def test_nulla_talalat_nem_teljes_okkal(self):
         self.ok('OK-L', allapot='nyitott', hatokor='lap')
         self.ok('OK-T', allapot='nyitott')
