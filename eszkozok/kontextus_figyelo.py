@@ -26,6 +26,12 @@ jelez: a felmérést, olvasást, elemzést alügynök végezze, a sessionlista s
 karakterben a `PARDES_VALASZ_KUSZOB` környezeti változóból (alap 40000); hibás vagy nem pozitív érték esetén az alap. Ha a
 kontextus-küszöb is jelez ugyanabban a hívásban, a két szöveg egy `additionalContext`-ben követi egymást.
 
+Nagy alügynök-válasz (F241 D54, KU ay (3); KU12.7): az `Agent` (és a régi `Task`) eszköz `tool_response`-a, ha hosszabb
+4000 karakternél, külön jelzést kap: az alügynök teljes jelentése fájlba menjen, a gazdához legfeljebb 5 sor jöjjön vissza,
+köztük a jelentésfájl útvonala. A küszöb karakterben a `PARDES_ALAGENS_VALASZ_KUSZOB` környezeti változóból (alap 4000); hibás
+vagy nem pozitív érték esetén az alap. Más eszközre ez a küszöb nem vonatkozik. Az általános nagy-válasz jelzés (40000) ettől
+független: 40000 fölötti alügynök-válasznál mindkét szöveg jön, egy `additionalContext`-ben.
+
 Kisebb tömörítési ablak (DT-F296k; a szerkesztő, 2026-12-13: „Kezelnünk kell az eltérő kontextus ablakot is. A gazdák handoffja
 jól működött egy auto compactal nem kellene tudást vesziteni”): a hook az átiratból kiolvassa a session modelljét (az utolsó
 asszisztens-üzenet `message.model` mezője), és ebből a tömörítési ablakot: `CLAUDE_CODE_AUTO_COMPACT_WINDOW` környezeti
@@ -75,6 +81,9 @@ CSERE_KUSZOB = 300000  # alapérték; felülírja a PARDES_CSERE_KUSZOB
 KUSZOB_VALTOZO = 'PARDES_CSERE_KUSZOB'
 VALASZ_KUSZOB = 40000  # alapérték karakterben; felülírja a PARDES_VALASZ_KUSZOB (DT-F241ia/ib)
 VALASZ_VALTOZO = 'PARDES_VALASZ_KUSZOB'
+ALAGENS_KUSZOB = 4000  # alapérték karakterben; felülírja a PARDES_ALAGENS_VALASZ_KUSZOB (F241 D54, KU12.7)
+ALAGENS_VALTOZO = 'PARDES_ALAGENS_VALASZ_KUSZOB'
+ALAGENS_ESZKOZOK = ('Agent', 'Task')
 OLVASOTT_FAROK = 600000  # bájt az átirat végéről
 ABLAK_TABLA = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kontextus_ablak.json')
 ALAP_ABLAK = 400000  # ha a tábla sem olvasható
@@ -451,6 +460,21 @@ def valasz_uzenet(hossz):
             'sessionlista szűrve, nagy fájlból a kellő szakasz (MUNKAMENET.md „Az integrátor munkarendje”, „Keret”).' % hossz)
 
 
+def alagens_kuszob():
+    """Az alügynök-válasz határa karakterben: a PARDES_ALAGENS_VALASZ_KUSZOB, ha pozitív egész; különben az alap (4000)."""
+    nyers = os.environ.get(ALAGENS_VALTOZO, '').strip()
+    try:
+        ertek = int(nyers)
+    except ValueError:
+        return ALAGENS_KUSZOB
+    return ertek if ertek > 0 else ALAGENS_KUSZOB
+
+
+def alagens_uzenet(hossz):
+    return ('Nagy alügynök-válasz (%d karakter): az alügynök a teljes jelentését fájlba írja, a hívóhoz legfeljebb 5 sor '
+            'jön vissza, köztük a jelentésfájl útvonala (F241 D54).' % hossz)
+
+
 def kontextus_jelzes(bemenet):
     """A kontextus-küszöb jelzése (szöveg) vagy None; a küszöbállapotot is frissíti."""
     atirat = bemenet.get('transcript_path')
@@ -488,6 +512,8 @@ def futtat(bemenet):
     if jelzes:
         reszek.append(jelzes)
     hossz = valasz_hossz(bemenet)
+    if bemenet.get('tool_name') in ALAGENS_ESZKOZOK and hossz > alagens_kuszob():
+        reszek.append(alagens_uzenet(hossz))
     if hossz > valasz_kuszob():
         reszek.append(valasz_uzenet(hossz))
     if not reszek:

@@ -629,6 +629,8 @@ jobs:
           python eszkozok/teszt_inditas_fugges_or.py
           python eszkozok/teszt_terv_taskok.py
           python eszkozok/tesztek/test_keret_meres.py
+          # F241-KU14.1 (D54): a Workflow taskonkenti jovahagyasa (hook, szkript Node-ban, a vegrehajtas mezo)
+          python eszkozok/teszt_workflow_szetosztas.py
       - name: F280 ismetlo teszt
         run: python eszkozok/teszt_f280_ismetlo.py
       - name: F280 gyoker teszt

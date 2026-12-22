@@ -312,7 +312,7 @@ class KimenetTeszt(Alap):
         f, m = self.mezok([sor('K1')], 'K1')
         self.assertEqual(m['title'], 'Gazda (241 K1) · indult 2026-12-19 14:05')
         self.assertIsNone(CIM.vizsgal(m['title']))
-        self.assertEqual(m['model'], 'claude-opus-5-5')
+        self.assertEqual(m['model'], 'claude-opus-5-6')
         self.assertEqual((m['effort'], m['context'], m['use_worktree']), ('medium', 'fresh', False))
         szerepek, ablakok = MSZ.betolt()
         uzenet, _ = MSZ.vizsgal(m['title'], m['model'], szerepek, ablakok, m['effort'], m['context'])
@@ -324,7 +324,7 @@ class KimenetTeszt(Alap):
 
     def test_kodolo_sonnet(self):
         f, m = self.mezok([sor('K1', szerep='kódoló')], 'K1')
-        self.assertEqual(m['model'], 'claude-sonnet-5-5')
+        self.assertEqual(m['model'], 'claude-sonnet-5-6')
         self.assertTrue(m['title'].startswith('Kódoló (241 K1)'))
 
     def test_prompt_sorrend_es_tartalom(self):
@@ -337,7 +337,7 @@ class KimenetTeszt(Alap):
         p = m['prompt'].split('\n')
         self.assertTrue(p[0].startswith('alap: a szerkesztő, 2026-12-19: „Igen, elfogadom”'))
         self.assertIn('a lépés: 241 K3 (adat/terv_lepesek.tsv).', p[0])
-        self.assertTrue(p[1].startswith('Szerep: gazda, kért modell claude-opus-5-5 — '))
+        self.assertTrue(p[1].startswith('Szerep: gazda, kért modell claude-opus-5-6 — '))
         self.assertTrue(p[2].startswith('Címzett: minden KÉRDÉS/ÁLLAPOT/KÉSZ ide megy: local_x.'))
         self.assertIn('új worktree a D: alatt, origin/main-ről: git worktree add -b claude/f241-k3 "D:\\Claude\\Bible-Study\\f241-k3" origin/main', p[3])
         self.assertTrue(p[4].startswith('241 K3 — Függés: main-en kell:'))
@@ -685,6 +685,12 @@ class ValodiTablaTeszt(unittest.TestCase):
                     elif uzenet is not None:
                         self.assertIn('táblai függése nem teljesült', uzenet, (t['task'], mind))
                     self.assertIsNone(CIM.vizsgal(m['title']))
+                    egyeb = [x['task'] for x in sorok if x['gazda'] == gazda and x['task'] not in mind] or [mind[-1]]
+                    hosszu = T.taskindito_mezok(f, s, gazda, mind, sorok, szerepek, CIMZETT, MOST, keszenlet,
+                                                {'csere_pont': mind[-1], 'utod': egyeb})
+                    self.assertIn('Csere-pont (becslés)', hosszu['prompt'])
+                    legnagyobb = max(legnagyobb, len(hosszu['prompt']))
+                    self.assertLessEqual(len(hosszu['prompt']), H.PROMPT_MAX, (t['task'], mind, len(hosszu['prompt'])))
             self.assertEqual([x for x in f.figyelmeztetesek if 'promptja' in x], [])
         if vizsgalt:
             sys.stderr.write('taskindító a valódi táblán: %d prompt, a legnagyobb %d karakter\n' % (vizsgalt, legnagyobb))
@@ -752,7 +758,7 @@ class CsoportTeszt(TaskAlap):
         m = gazda['mezok']
         self.assertEqual(sorted(m), sorted(['title', 'model', 'effort', 'context', 'use_worktree', 'prompt', 'background']))
         self.assertEqual(m['title'], 'Gazda (241 K1.1–K1.4) · indult 2026-12-19 12:00')
-        self.assertEqual((m['model'], m['context'], m['use_worktree']), ('claude-opus-5-5', 'fresh', False))
+        self.assertEqual((m['model'], m['context'], m['use_worktree']), ('claude-opus-5-6', 'fresh', False))
         self.assertIsNone(CIM.vizsgal(m['title']))
         szerepek, ablakok = MSZ.betolt()
         self.assertIsNone(MSZ.vizsgal(m['title'], m['model'], szerepek, ablakok, m['effort'], m['context'])[0])
@@ -760,7 +766,7 @@ class CsoportTeszt(TaskAlap):
                                           '241 K1.1,K1.2,K1.3,K1.4. Állapot: python eszkozok/terv_futtat.py allapot 241.')
         p = m['prompt'].split('\n')
         self.assertEqual(len(p), 10)
-        kezdetek = ['alap: a szerkesztő, 2026-12-19: ', 'Szerep: gazda, kért modell claude-opus-5-5 — ',
+        kezdetek = ['alap: a szerkesztő, 2026-12-19: ', 'Szerep: gazda, kért modell claude-opus-5-6 — ',
                     'Címzett: minden KÉRDÉS/ÁLLAPOT/KÉSZ ide megy: %s.' % CIMZETT, 'Munkafa: taskonként új ág origin/main-ről, ',
                     '241 K1 — Függés: main-en kell: semmi; lapot generál: nem; ütközik: nem.',
                     'Feladat: python eszkozok/terv_futtat.py brief 241 K1.1,K1.2,K1.3,K1.4 — futtasd', 'Menet: ', 'Merge nem a tiéd: ',
@@ -961,6 +967,227 @@ class EroforrasTeszt(TaskAlap):
         _, _, mezok = self.elo_inditas(g, keszenlet=True, hamis=Hamis(prok={1: {'state': 'OPEN'}}))
         rec = self.lepes(mezok, 'K2')
         self.assertEqual(rec['taskok']['szabad'], ['K2.1'])
+
+
+class CserePontTeszt(TaskAlap):
+    """KU12.6: mért betájolás gazdánként, kontextus-becslés, csere-pont és az utód indítása."""
+
+    FEJLEC = ('szal', 'azonosito', 'session', 'tipus', 'szerep', 'modell', 'csucs', 'betajolas', 'osszes', 'alagens_jelentes',
+              'ar_egyenertek', 'kezdet', 'veg', 'hozzarendeles')
+    ALAP_MERES = (('Gazda', '119000'), ('Gazda', '121000'), ('Mérő', '120000'), ('Kapitány', '400000'))
+
+    def meres_sor(self, szerep, betajolas, szal='241', tipus='session'):
+        return '\t'.join([szal, 'K1', 'x', tipus, szerep, 'claude-opus-5-5', '1', betajolas, '1', '0', '0.1', '-', '-', 'prompt'])
+
+    def mgyoker(self, becslesek, gazda='gazda', meres=ALAP_MERES, sorok=None, tasks=None):
+        """K1.1, K1.2, …: láncba fűzött taskok a megadott becslésekkel; `meres=None`: nincs mérés-fájl."""
+        tasks = tasks or [task_sor('K1.%d' % n, gazda=gazda, becsles=b, fugg='K1.%d' % (n - 1) if n > 1 else '')
+                          for n, b in enumerate(becslesek, 1)]
+        g = self.tgyoker(tasks, sorok)
+        if meres is not None:
+            os.makedirs(os.path.join(g, 'naplok', 'KU12_meres'))
+            sorai = [self.meres_sor(sz, b) for sz, b in meres]
+            sorai += [self.meres_sor('Gazda', '900000', szal='999'), self.meres_sor('Gazda', '900000', tipus='alagens'),
+                      self.meres_sor('Gazda', '-')]   # egyik sem számít
+            with open(os.path.join(g, *T.MERES_TABLA.split('/')), 'w', encoding='utf-8', newline='\n') as fi:
+                fi.write('# GENERÁLT: teszt\n' + '\t'.join(self.FEJLEC) + '\n' + '\n'.join(sorai) + '\n')
+        return g
+
+    def sor_(self, prompt, kezdet):
+        talalat = [x for x in prompt.split('\n') if x.startswith(kezdet)]
+        self.assertEqual(len(talalat), 1, prompt)
+        return talalat[0]
+
+    def test_kuszob_alatt_nincs_csere(self):
+        f, szoveg, mezok = self.inditas(self.mgyoker(['67k', '68k:K1']))
+        r, = self.lepes(mezok)['taskindito']
+        b = r['becsles']
+        self.assertEqual((b['betajolas'], b['osszes'], b['gazdae'], b['utod'], b['csere_pont']), (120, 255, ['K1.1', 'K1.2'], [], None))
+        self.assertIn('#### Gazda: K1.1–K1.2\nKontextus-becslés: betájolás 120k (mért, 2 Gazda-session, medián) + K1.1 67k + '
+                      'K1.2 68k = 255k; küszöb 300k: csere-pont nincs.\n`title`:', szoveg)
+        self.assertNotIn('Csere-pont', r['mezok']['prompt'])
+        self.assertEqual([x for x in f.figyelmeztetesek if 'becsl' in x], [])
+
+    def test_opus_gazda_a_folyamatban_levot_befejezi(self):
+        g = self.mgyoker(['100k', '150k', '67k', '67k'])
+        _, szoveg, mezok = self.inditas(g)
+        r, = self.lepes(mezok)['taskindito']
+        b = r['becsles']
+        self.assertEqual((b['gazdae'], b['utod'], b['csere_pont'], b['osszes']), (['K1.1', 'K1.2'], ['K1.3', 'K1.4'], 'K1.2', 504))
+        m = r['mezok']
+        self.assertIn('(241 K1.1–K1.2)', m['title'])
+        self.assertIn('brief 241 K1.1,K1.2 — ', self.sor_(m['prompt'], 'Feladat:'))
+        for resz in (m['prompt'], m['background'], m['title']):
+            self.assertNotIn('K1.3,', resz)
+            self.assertNotIn('K1.3)', resz)
+        self.assertEqual(self.sor_(m['prompt'], 'Kontextus:'),
+                         'Kontextus: 300 ezer token után a folyamatban lévő taskot befejezed, utána átadó a repóba; az utódot az '
+                         'indító indítja. Csere-pont (becslés): a K1.2 után; az utódé: K1.3–K1.4.')
+        self.assertIn('= 504k; küszöb 300k: csere-pont a K1.2 után (370k); az utódé: K1.3, K1.4 — mezői: szabad --taskok --keszenlet.',
+                      szoveg)
+        self.assertEqual(len(self.lepes(mezok)['taskindito']), 1)
+        self.assertIsNone(H.vizsgal(m['prompt'], g))
+
+    def test_sonnet_gazda_azonnal_atad(self):
+        _, _, mezok = self.inditas(self.mgyoker(['100k', '150k', '67k', '67k'], gazda='mérő'))
+        r, = self.lepes(mezok)['taskindito']
+        b = r['becsles']
+        self.assertEqual((b['betajolas_forras'], b['gazdae'], b['utod']),
+                         ('mért, 1 Mérő-session, medián', ['K1.1'], ['K1.2', 'K1.3', 'K1.4']))
+        self.assertEqual(self.sor_(r['mezok']['prompt'], 'Kontextus:'),
+                         'Kontextus: 300 ezer tokennél azonnal átadó a repóba, új taskot nem kezdesz; az utódot az indító indítja. '
+                         'Csere-pont (becslés): a K1.1 után; az utódé: K1.2–K1.4.')
+
+    def test_keszobertekek_es_elso_task(self):
+        k = {'a': 180, 'b': 1}
+        self.assertEqual(T.csere_pont(120, ['a', 'b'], k, 'sonnet')['utod'], ['b'])     # 300k-nál végződik: a gazdáé
+        self.assertEqual(T.csere_pont(120, ['a', 'b'], k, 'opus')['utod'], ['b'])       # 300k-nál kezdődne: az utódé
+        self.assertEqual(T.csere_pont(119, ['a', 'b'], k, 'opus')['utod'], [])
+        nagy = T.csere_pont(120, ['a', 'b'], {'a': 261, 'b': 67}, 'sonnet')
+        self.assertEqual((nagy['gazdae'], nagy['utod'], nagy['elso_atlep']), (['a'], ['b'], True))
+        self.assertIn('az első task egymagában átlépi a küszöböt', T.becsles_sor(dict(nagy, betajolas_forras='x')))
+        self.assertEqual([T.becsles_k(x) for x in ('67k', '261k:KI16.5', '-', '', 'sok')],
+                         [(67, False), (261, False), (0, False), (0, True), (0, True)])
+
+    def test_hibas_becsles_figyelmeztet(self):
+        f, szoveg, mezok = self.inditas(self.mgyoker(['sok', '-']))
+        self.assertEqual(self.lepes(mezok)['taskindito'][0]['becsles']['osszes'], 120)
+        self.assertEqual([x for x in f.figyelmeztetesek if 'hibás kontextus_becsles' in x],
+                         ['K1.1: hibás kontextus_becsles („sok”), 0-nak számolva'])
+        self.assertIn('K1.1: hibás', szoveg.split('\n')[0])
+
+    def test_keszenlet_szabad_lepesre_csak_az_utod(self):
+        g = self.mgyoker(['100k', '150k', '67k', '67k'])
+        f, szoveg, mezok = self.inditas(g, keszenlet=True)
+        rec = self.lepes(mezok)
+        r, = rec['taskindito']
+        self.assertEqual((r['utod_e'], r['utana'], r['taskok'], r['becsles']['osszes']), (True, 'K1.2', ['K1.3', 'K1.4'], 254))
+        m = r['mezok']
+        self.assertEqual(m['prompt'].split('\n')[-1], T.KESZENLET_SOR)
+        self.assertIn('brief 241 K1.3,K1.4 — ', m['prompt'])
+        self.assertIsNone(H.vizsgal(m['prompt'], g))
+        self.assertIn('#### Gazda (utód, a K1.2 után): K1.3–K1.4\nKontextus-becslés: betájolás 120k', szoveg)
+        self.assertIn('set_session_effort', szoveg)
+        self.assertEqual([x for x in f.figyelmeztetesek if 'utód-becslése' in x], [])
+
+    def test_keszenlet_csere_pont_nelkul_nincs_utod(self):
+        _, szoveg, mezok = self.inditas(self.mgyoker(['67k', '68k']), keszenlet=True)
+        self.assertEqual(mezok, [])
+        self.assertIn('Nincs készenléti lépés.', szoveg)
+
+    def test_keszenleti_lepes_gazda_es_utod(self):
+        tasks = [task_sor('K2.1', becsles='200k'), task_sor('K2.2', becsles='67k', fugg='K2.1')]
+        g = self.mgyoker([], sorok=[sor('K1', hiv='PR #1'), sor('K2', fugg='K1')], tasks=tasks)
+        _, _, mezok = self.inditas(g, offline=False, keszenlet=True, hamis=Hamis(prok={1: {'state': 'OPEN'}}),
+                                   taskpr=lambda: [], taskag=lambda: [])
+        gazda, utod = self.lepes(mezok, 'K2')['taskindito']
+        self.assertEqual((gazda.get('utod_e'), gazda['becsles']['gazdae'], utod['utod_e'], utod['taskok']),
+                         (None, ['K2.1'], True, ['K2.2']))
+        for r in (gazda, utod):
+            self.assertTrue(r['mezok']['prompt'].endswith(T.KESZENLET_SOR))
+            self.assertIsNone(H.vizsgal(r['mezok']['prompt'], g))
+
+    def test_tul_hosszu_utod_egy_figyelmeztetes_egy_utod(self):
+        f, _, mezok = self.inditas(self.mgyoker(['150k'] * 5), keszenlet=True)
+        r, = self.lepes(mezok)['taskindito']
+        self.assertEqual(r['taskok'], ['K1.3', 'K1.4', 'K1.5'])
+        self.assertEqual(len([x for x in f.figyelmeztetesek if 'utód-becslése' in x]), 1)
+
+    def test_szerep_nelkuli_meres_a_szal_minden_sessionje(self):
+        g = self.mgyoker(['67k'], meres=(('Kapitány', '100100'), ('Ellenőr', '110000')))
+        _, _, mezok = self.inditas(g)
+        b = self.lepes(mezok)['taskindito'][0]['becsles']
+        self.assertEqual((b['betajolas'], b['betajolas_forras']), (106, 'mért, a szál minden sessionje: 2 session, medián'))
+
+    def test_meres_nelkul_nem_szamolhato(self):
+        f, szoveg, mezok = self.inditas(self.mgyoker(['200k', '200k'], meres=None))
+        r, = self.lepes(mezok)['taskindito']
+        self.assertEqual((r['becsles']['osszes'], r['becsles']['csere_pont'], r['becsles']['gazdae']), (None, None, ['K1.1', 'K1.2']))
+        self.assertIn('Kontextus-becslés: nem számolható', szoveg)
+        self.assertNotIn('Csere-pont', r['mezok']['prompt'])
+        self.assertEqual(len([x for x in f.figyelmeztetesek if 'nincs mért betájolás' in x]), 1)
+
+    def keszek(self, *kesz):
+        """100k/150k/67k/67k opus terv; a `kesz` taskok `kesz` állapotúak."""
+        becslesek = ['100k', '150k', '67k', '67k']
+        return self.mgyoker([], tasks=[task_sor('K1.%d' % n, becsles=b, fugg='K1.%d' % (n - 1) if n > 1 else '',
+                                                allapot='kesz' if 'K1.%d' % n in kesz else 'nyitott')
+                                       for n, b in enumerate(becslesek, 1)])
+
+    def beolvadtak(self, g, *taskok, keszenlet=False):
+        """A `taskok` PR-ja beolvadt, a táblában még `nyitott` (a kész-jelölés előtt)."""
+        prok = [{'number': 100 + i, 'state': 'MERGED', 'headRefName': 'claude/f241-%s-x' % x.lower().replace('.', '-'),
+                 'headRefOid': 'f%d' % i, 'mergedAt': FRISS} for i, x in enumerate(taskok)]
+        return self.inditas(g, offline=False, keszenlet=keszenlet, taskpr=lambda: prok, taskag=lambda: [])
+
+    def test_kesz_task_nem_szamit_a_becslesbe(self):
+        # KU12.8: a kész gazda-taskok nincsenek a mostani gazda becslésében (a 877k-s álösszeg oka)
+        _, _, mezok = self.inditas(self.keszek('K1.1', 'K1.2'))
+        r, = self.lepes(mezok)['taskindito']
+        self.assertEqual(([t for t, _, _ in r['becsles']['sorok']], r['becsles']['csere_pont'], r['becsles']['osszes']),
+                         (['K1.3', 'K1.4'], None, r['becsles']['betajolas'] + 134))
+        # a teljes tervben (a kész taskokkal) a K1.3–K1.4 utód: a nem tiltó jelző megmarad (K2a)
+        self.assertEqual(r['keszenleti_utod'], 'K1.2')
+
+    def test_kesz_gazda_utan_keszenleti_utod_jelzes(self):
+        _, szoveg, mezok = self.inditas(self.keszek('K1.1', 'K1.2'))
+        r, = self.lepes(mezok)['taskindito']
+        self.assertEqual((r['taskok'] + r['lanc'], r['keszenleti_utod'], r['becsles']['csere_pont']),
+                         (['K1.3', 'K1.4'], 'K1.2', None))
+        self.assertIn('Készenléti utód: ha a csere-pont (K1.2) utódja készenlétben fut, jel (SendMessage), ne indíts; '
+                      'csak ha nincs, indítsd.\n`title`:', szoveg)
+        self.assertIn('brief 241 K1.3,K1.4 — ', r['mezok']['prompt'])
+        self.assertNotIn('Csere-pont', r['mezok']['prompt'])
+
+    def test_elso_inditas_nem_keszenleti_utod(self):
+        _, szoveg, mezok = self.inditas(self.keszek())
+        self.assertNotIn('keszenleti_utod', self.lepes(mezok)['taskindito'][0])
+        self.assertNotIn('Készenléti utód:', szoveg)
+
+    def test_keszenlet_beolvadt_gazda_utan_egy_rekord(self):
+        _, _, mezok = self.beolvadtak(self.keszek(), 'K1.1', 'K1.2', keszenlet=True)
+        r, = self.lepes(mezok)['taskindito']
+        self.assertEqual((r['utod_e'], r['taskok']), (True, ['K1.3', 'K1.4']))
+
+    def futo(self, g, task, keszenlet=True):
+        ag = 'claude/f241-%s-x' % task.lower().replace('.', '-')
+        return self.inditas(g, offline=False, keszenlet=keszenlet, taskpr=lambda: [],
+                            taskag=lambda: [{'nev': ag, 'utolso': FRISS}])
+
+    def test_keszenlet_futo_gazda_mellett_is_kiadja_az_utodot(self):
+        g = self.keszek()
+        _, szoveg, mezok = self.futo(g, 'K1.1')
+        r, = self.lepes(mezok)['taskindito']
+        self.assertEqual((r['utod_e'], r['utana'], r['taskok']), (True, 'K1.2', ['K1.3', 'K1.4']))
+        self.assertTrue(r['mezok']['prompt'].endswith(T.KESZENLET_SOR))
+        self.assertIsNone(H.vizsgal(r['mezok']['prompt'], g))
+        self.assertIn('#### Gazda (utód, a K1.2 után): K1.3–K1.4\n', szoveg)
+
+    def test_futo_utod_task_nem_kerul_utod_rekordba(self):
+        _, _, mezok = self.futo(self.keszek(), 'K1.3')
+        r, = self.lepes(mezok)['taskindito']
+        self.assertEqual(r['taskok'], ['K1.4'])
+
+    def test_indito_mezok_kontextus_szerepenkent(self):
+        for szerep, resz in (('gazda', 'a folyamatban lévő tervlépést befejezed'), ('mérő', 'azonnal átadó a repóba, új lépést nem kezdesz')):
+            f, _ = self.fut([sor('K1', szerep=szerep)], offline=True)
+            _, mezok = T.szabad_kimenet(f, CIMZETT, MOST, None)
+            self.assertIn(resz, self.sor_(mezok[0]['mezok']['prompt'], 'Kontextus:'), szerep)
+
+    def test_a_valodi_tabla_becslese(self):
+        ki = io.StringIO()
+        with redirect_stdout(ki):
+            self.assertEqual(T.main(['szabad', '241', '--offline', '--json', '--taskok', '--cimzett', CIMZETT]), 0)
+        for x in json.loads(ki.getvalue())['szabad']:
+            for r in x.get('taskindito', []):
+                if not r['mezok']:
+                    continue
+                b = r['becsles']
+                self.assertEqual(b['osszes'], b['betajolas'] + sum(k for _, k, _ in b['sorok']))
+                self.assertLessEqual(set(r['taskok'] + r['lanc']), set(b['gazdae'] + b['utod']))   # a terv-csoport a bővebb
+                self.assertLessEqual(len(r['mezok']['prompt']), H.PROMPT_MAX)
+                if x['lepes'] == 'KU12':
+                    sys.stderr.write('\n' + T.becsles_sor(b) + '\n')
 
 
 class CimzettTeszt(TaskAlap):
@@ -1210,6 +1437,46 @@ class BriefTeszt(TaskAlap):
         self.assertEqual(kod, 0, hiba)
         self.assertIn('Task-szerződés (KU12.3)', ki)
         self.assertIn('Alágens: kodolo-sonnet (Agent, subagent_type: kodolo-sonnet, model: sonnet, effort: high)', ki)
+
+
+class AlapSorTeszt(Alap):
+    """Az `alap:` sor a lépés saját szerkesztői mondatából (a kapitány kérése, 2026-12-22; a KU12 9.4 lelete)."""
+
+    IRANYITAS = ('# x\n\n### D7 — valami (a szerkesztő, 2026-12-01)\n- **Döntés** (a szerkesztő, szó szerint: „Rövid mondat.”): x\n'
+                 '### D8 — hosszú (a szerkesztő, 2026-12-02)\n- **Előzmény:** nincs idézet\n- **Döntés** (szó szerint: „%s”)\n'
+                 '### D9 — idézet nélkül (a szerkesztő, 2026-12-03)\n- semmi\n' % ('Első mondat itt áll. ' + 'Hosszú szöveg ' * 20))
+
+    def f(self, hiv):
+        g = self.gyoker([sor('K1', hiv=hiv)])
+        os.makedirs(os.path.join(g, 'naplok'), exist_ok=True)
+        with open(os.path.join(g, 'naplok', 'F241_IRANYITAS.md'), 'w', encoding='utf-8') as fi:
+            fi.write(self.IRANYITAS)
+        f = T.Futtato(g, '241', offline=True, most=MOST)
+        return f, f.sor_szerint['K1']
+
+    def test_hivatkozas_idezete_elobb(self):
+        f, s = self.f('D7; a szerkesztő, 2026-12-22: „Igen, így legyen”')
+        self.assertEqual(T.alap_szoveg(f, s), 'a szerkesztő, 2026-12-22: „Igen, így legyen”')
+
+    def test_d_tetel_szo_szerinti_mondata(self):
+        f, s = self.f('D7; naplok/X_TERV.md')
+        self.assertEqual(T.alap_szoveg(f, s), 'a szerkesztő, 2026-12-01: „Rövid mondat.” (naplok/F241_IRANYITAS.md D7)')
+
+    def test_hosszu_idezet_mondathataron_vagva(self):
+        f, s = self.f('D8')
+        a = T.alap_szoveg(f, s)
+        self.assertTrue(a.startswith('a szerkesztő, 2026-12-02: „Első mondat itt áll. …”'), a)
+
+    def test_tartalek_a_szal_mondata(self):
+        for hiv in ('', 'DT1046', 'D9', 'D99', 'F241-D53'):
+            f, s = self.f(hiv)
+            self.assertEqual(T.alap_szoveg(f, s), T.SZALAK['241']['idezet'], hiv)
+
+    def test_a_prompt_alap_sora(self):
+        f, s = self.f('D7')
+        f.szamol_mind()
+        _, mezok = T.szabad_kimenet(f, CIMZETT, MOST, None)
+        self.assertTrue(mezok[0]['mezok']['prompt'].startswith('alap: a szerkesztő, 2026-12-01: „Rövid mondat.”'))
 
 
 if __name__ == '__main__':

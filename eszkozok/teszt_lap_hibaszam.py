@@ -276,6 +276,157 @@ class T3No(Alap):
         self.assertEqual(buk, [])
 
 
+class T3MeroValt(Alap):
+    """F3 mérőváltozásnál (KI16.7-M): a fejet az alap új mérővel újramért számához mérjük; három eset."""
+
+    def _alap_rejtett(self):
+        """Alap: a HAMART-001 lapon egy `REJTETT` sor, amelyet a régi mérő nem lát; mérés, main-re olvasztás."""
+        self.ok = LH.OKOK_RETEG['generator'][0]
+        r = self.r
+        r.lapok_ir(ALAP_HIBAK)
+        r.lap('HAMART-001', ALAP_HIBAK['HAMART-001'], extra='\nREJTETT %s' % self.ok)
+        r.fej_ir()
+        LH.meres(r.dir, r.lapok, 'HEAD', mero_konyvtar=r.mero, ts=TS)
+        r.commit('alapmérés')
+        r.alapra_olvaszt()
+
+    def _javitott_mero(self):
+        """A mérő javul: a `REJTETT <ok>` sort is találatnak számolja (HAMART: +1)."""
+        r = self.r
+        r.ir('eszkozok/ki16_szamlalo/generator.py', (CSONK % (LH.OKOK_RETEG['generator'],)).replace(
+            "        if s.startswith('HIBA ')", "        if s.startswith('REJTETT ') and s[8:] in OK_IDK:\n            ki.append((s[8:], n, s))\n"
+            "        if s.startswith('HIBA ')"))
+        r.commit('javított mérő')
+
+    def _mer_fejen(self, extra_hiba=False):
+        r = self.r
+        r.lapok_ir(ALAP_HIBAK)
+        r.lap('HAMART-001', ALAP_HIBAK['HAMART-001'], extra='\nREJTETT %s' % self.ok)
+        if extra_hiba:   # a lap tényleg romlott: egy új HIBA-sor
+            r.lap('ISTENTISZT-001', ALAP_HIBAK['ISTENTISZT-001'] + ('NEV-DOMAIN',))
+        r.fej_ir()
+        LH.meres(r.dir, r.lapok, 'HEAD', mero_konyvtar=r.mero, ts=TS)
+
+    def _ujramer(self):
+        # az alap lapjai a lapok mappájában: a fej lapjai előtt kell futnia
+        return LH.alap_ujramer(self.r.dir, self.r.lapok, alap='main', fej='HEAD', mero_konyvtar=self.r.mero)
+
+    def test_valtozatlan_mero_a_regi_osszehasonlitas(self):
+        self._alap_rejtett()
+        self.assertEqual(LH.mero_hash(self.r.dir, 'main'), LH.mero_hash(self.r.dir, 'HEAD'))
+        hibak = dict(ALAP_HIBAK, **{'ISTENTISZT-001': ('NEV-DOMAIN', 'NEV-DOMAIN')})
+        self.r.ir('adat/be.tsv', 'id\tertek\n1\tc\n')
+        self.r.commit('lapbemenet')
+        self.r.mer(hibak)
+        buk, _ = self.r.kapu()
+        self.assertEqual(feltetelek(buk), ['F3'])
+        self.assertNotIn('→ alap (új mérő)', buk[0][3])
+
+    def test_zold_a_meres_javulasa_nem_romlas(self):
+        self._alap_rejtett()
+        self._javitott_mero()
+        self.assertNotEqual(LH.mero_hash(self.r.dir, 'main'), LH.mero_hash(self.r.dir, 'HEAD'))
+        self.r.lapok_ir(ALAP_HIBAK)
+        self.r.lap('HAMART-001', ALAP_HIBAK['HAMART-001'], extra='\nREJTETT %s' % self.ok)
+        ut = self._ujramer()
+        self._mer_fejen()
+        self.r.commit('mérés és alap-újramérés')
+        sorok = [x.split('\t') for x in self.r.olvas(ut).split('\n')[2:] if x]
+        self.assertIn([self.ok, 'HAMART-001', '2', '3'], sorok)   # régi mérő 2 (a KI-ATLAG-ból), új mérő 3, ha az ok KI-ATLAG
+        buk, _ = self.r.kapu()
+        self.assertEqual(buk, [])
+
+    def test_bukik_a_valodi_romlas_a_javitott_mero_mellett_is(self):
+        self._alap_rejtett()
+        self._javitott_mero()
+        self.r.lapok_ir(ALAP_HIBAK)
+        self.r.lap('HAMART-001', ALAP_HIBAK['HAMART-001'], extra='\nREJTETT %s' % self.ok)
+        self._ujramer()
+        self._mer_fejen(extra_hiba=True)
+        self.r.commit('mérés')
+        buk, _ = self.r.kapu()
+        self.assertEqual(feltetelek(buk), ['F3'])
+        self.assertIn('alap (régi mérő)', buk[0][3])
+        self.assertIn('alap (új mérő)', buk[0][3])
+
+    def test_bukik_sikertelen_ujrameres_nincs_fajl(self):
+        self._alap_rejtett()
+        self._javitott_mero()
+        self._mer_fejen()
+        self.r.commit('mérés újramérés nélkül')
+        buk, _ = self.r.kapu()
+        self.assertEqual(feltetelek(buk), ['F3'])
+        self.assertIn('nincs alap-újramérés', buk[0][3])
+
+    def test_bukik_kezzel_emelt_uj_mero_szam(self):
+        """Opus 1.: az `alap_*.tsv` új-mérős számát a gép írta találatlistával vetjük össze."""
+        self._alap_rejtett()
+        self._javitott_mero()
+        self.r.lapok_ir(ALAP_HIBAK)
+        self.r.lap('HAMART-001', ALAP_HIBAK['HAMART-001'], extra='\nREJTETT %s' % self.ok)
+        ut = self._ujramer()
+        self._mer_fejen(extra_hiba=True)   # valódi romlás: ISTENTISZT +1
+        szoveg = self.r.olvas(ut).split('\n')
+        for i, sor in enumerate(szoveg):
+            m = sor.split('\t')
+            if m[:2] == ['NEV-DOMAIN', 'ISTENTISZT-001']:
+                szoveg[i] = '\t'.join(m[:3] + [str(int(m[3]) + 1)])   # kézzel emelt szám a romlás eltakarására
+        self.r.ir(ut, '\n'.join(szoveg))
+        self.r.commit('hamisított újramérés')
+        buk, _ = self.r.kapu()
+        self.assertEqual(feltetelek(buk), ['F3'])
+        self.assertIn('találatlistában', buk[0][3])
+
+    def test_bukik_hianyzo_talalatlista(self):
+        self._alap_rejtett()
+        self._javitott_mero()
+        self.r.lapok_ir(ALAP_HIBAK)
+        self.r.lap('HAMART-001', ALAP_HIBAK['HAMART-001'], extra='\nREJTETT %s' % self.ok)
+        self._ujramer()
+        os.remove(os.path.join(self.r.dir, *LH.alap_ujra_lista_ut(
+            LH.tabla_ertelmez(self.r.olvas(LH.TABLA))[0][(LH.OKOK[0], LH.LAPOK[0])][1]['fej'], LH.mero_hash(self.r.dir, 'HEAD')).split('/')))
+        self._mer_fejen()
+        self.r.commit('lista nélkül')
+        buk, _ = self.r.kapu()
+        self.assertEqual(feltetelek(buk), ['F3'])
+
+    def test_a_mero_hash_fedi_a_mero_bemeneteit(self):
+        """Opus 2.: a TAHOT-kivonat és a könyvnév-tábla változása mérőváltozás."""
+        self.r.ir('konkordancia/TAHOT_kivonat.tsv', 'a\n')
+        self.r.commit('tahot')
+        h0 = LH.mero_hash(self.r.dir, 'HEAD')
+        self.r.ir('konkordancia/TAHOT_kivonat.tsv', 'b\n')
+        self.r.commit('tahot javítva')
+        self.assertNotEqual(h0, LH.mero_hash(self.r.dir, 'HEAD'))
+        self.r.ir('konkordancia/Konyv_normalizalo_tabla.tsv', 'x\n')
+        h1 = LH.mero_hash(self.r.dir, 'HEAD')
+        self.r.commit('könyvtábla')
+        self.assertNotEqual(h1, LH.mero_hash(self.r.dir, 'HEAD'))
+
+    def test_az_ujramer_megall_ha_a_fej_nem_a_head(self):
+        """Opus 3.: `--fej X` esetén a hash X-é, a számot a munkafa adná: megáll."""
+        self._alap_rejtett()
+        self._javitott_mero()
+        self.r.lapok_ir(ALAP_HIBAK)
+        self.r.lap('HAMART-001', ALAP_HIBAK['HAMART-001'], extra='\nREJTETT %s' % self.ok)
+        with self.assertRaises(ValueError):
+            LH.alap_ujramer(self.r.dir, self.r.lapok, alap='main', fej='main', mero_konyvtar=self.r.mero)
+
+    def test_az_ujramer_megall_ha_nem_az_alap_lapjait_kapja(self):
+        self._alap_rejtett()
+        self._javitott_mero()
+        self.r.lapok_ir(ALAP_HIBAK)   # a REJTETT sor nélkül: más sha256
+        with self.assertRaises(ValueError):
+            self._ujramer()
+
+    def test_az_ujramer_megall_ha_a_mero_azonos(self):
+        self._alap_rejtett()
+        self.r.lapok_ir(ALAP_HIBAK)
+        self.r.lap('HAMART-001', ALAP_HIBAK['HAMART-001'], extra='\nREJTETT %s' % self.ok)
+        with self.assertRaises(ValueError):
+            self._ujramer()
+
+
 class T4KeszOk(Alap):
     def test_bukik_zart_ok_maradt(self):
         self.r.mer(ALAP_HIBAK)

@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-22",
-   "commit": "3cfbd15d0"
+   "commit": "9b3a232c3"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7609,6 +7609,16 @@
      "🟢"
     ],
     "sor": 1163
+   },
+   {
+    "id": "DT1236",
+    "feladat": "F241-KU14.1: Workflow csak a terv taskjára, a szerkesztő taskonkénti jóváhagyásával; a task-tábla `vegrehajtas` és `tartalom` oszlopa",
+    "kerdes": "A Workflow-engedély eddig fix szabály volt (csak nagy olvasó átnézés, 60% heti keret alatt), a KU13 pedig egyetlen mért próbára adott igent; a szerkesztő taskonkénti döntést kért, a tervező javaslatára. A D48 szerint egy elszaladt futás 137 hívás és kb. 5,2 M token volt, ezért a korlátok kemények.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1164
    }
   ],
   "javasolt": [],
@@ -10621,6 +10631,26 @@
     ],
     "sor": 1142,
     "oszlopszam": 9,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT-szám",
+    "feladat": "Feladat",
+    "kerdes": "Döntés",
+    "allapot": "ellenorizendo",
+    "jelek": [],
+    "sor": 1165,
+    "oszlopszam": 4,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT-F167M1",
+    "feladat": "KI16.7-M: E56 F3 mérőváltozásnál",
+    "kerdes": "Ha a mérő az alap óta változott (`mero_hash`: `eszkozok/ki16_szamlalo/`, `naplok/KI16_meres/` adatfájljai, a TAHOT-kivonat, a könyvnév-tábla és a Károli-versmegfeleltetés), az F3 a fejet az alap lapjain az új mérővel újramért számhoz hasonlítja (`lap_hibaszam.py --alap-ujramer`; a gép írta `lapmeres/alap_*.tsv` és `_lista.tsv`); hiányzó vagy hibás újramérés: BUKÁS. A mérés javulása nem a lap romlása; a kimenet „alap (régi mérő) → alap (új mérő) → fej”.",
+    "allapot": "ellenorizendo",
+    "jelek": [],
+    "sor": 1166,
+    "oszlopszam": 4,
     "fejlec_oszlopszam": 8
    }
   ],
