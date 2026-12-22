@@ -12,7 +12,8 @@ A kivételek: `adat/lap_hibaszam_kivetelek.tsv` (SEMA 2.106), döntéssel.
 A kapu megbukik (a terv 5. pontja), ha
   F1 elavult a mérés: a mért fej óta lapbemenet (vagy a mérő) változott; vagy nincs mérés, pedig lap változhatott;
   F2 kézi a szám: a tábla száma nem egyezik a gép írta találatlistával (vagy a lapon újraszámolt számmal / sha256-tal);
-  F3 nő a szám: bármely (ok, lap) száma nagyobb, mint az alapon;
+  F3 nő a szám: bármely (ok, lap) száma nagyobb, mint az alapon; ha a mérő az alap óta változott, az alap lapjainak az új
+     mérővel újramért számához mérünk (`--alap-ujramer`; nincs vagy hibás újramérés: BUKÁS), a mérés javulása nem romlás;
   F4 kint maradt egy kész ok: a két kiadandó lapon (HAMART-001, ISTENTISZT-001) a kész ok találata nem 0, és kivétel
      sem takarja (a kivétel nem nulla: a lap állapota KIVÉTEL, nem KÉSZ; 0-s számú pár kivétele felesleges, az is F4);
   F5 nincs indoka a kivételnek: a kivétel DT-száma nincs a döntések közt, és a szerkesztő „…” idézett mondata sem áll;
@@ -81,6 +82,7 @@ KIJARAT = ('python eszkozok/lap_hibaszam.py --meres --elonezet-gyoker <a fej né
 TABLA_OSZLOPOK = ('ok_id', 'lap', 'szam', 'fej', 'lap_sha256', 'proveniencia')
 KIVETEL_OSZLOPOK = ('ok_id', 'lap', 'db', 'dontes', 'szerkeszto_idezet', 'indok', 'proveniencia')
 LISTA_OSZLOPOK = ('lap', 'sor', 'ok_id', 'idezet')
+ALAP_UJRA_OSZLOPOK = ('ok_id', 'lap', 'szam_regi_mero', 'szam_uj_mero')
 
 LAPOK_KIADANDO = ('HAMART-001', 'ISTENTISZT-001')
 LAPOK_NEM_NO = ('TEREMT-001', 'ANTROP-001')
@@ -727,6 +729,89 @@ def kesz_okok(root, zart=None, ki18=False, ref=None):
     return ki
 
 
+
+# ----------------------------------------------------------------------------- F3 mérőváltozásnál: az alap újramérése
+ALAP_UJRA_FEJ_RX = re.compile(r'^# alap_fej=([0-9a-f]{40}) \| mero=([0-9a-f]{64}) \| lap_sha256=(\S+)')
+
+
+def mero_hash(root, ref):
+    """A mérő (mero_e: a számlálók és az adatuk, tesztek nélkül) sha256-ja a `ref` commitban; None, ha nem számolható.
+    Két ref mérője pontosan akkor azonos, ha a hash egyezik."""
+    fajlok = set()
+    for mappa in (MERO_MAPPA.rstrip('/'), MERO_ADAT_MAPPA.rstrip('/')):
+        ki = git(root, 'ls-tree', '-r', '--name-only', ref, '--', mappa)
+        if ki is None:
+            return None
+        fajlok |= {utvonal(x) for x in ki.split('\n') if x.strip()}
+    h = hashlib.sha256()
+    for f in sorted(x for x in fajlok if mero_e(x)):
+        t = olvas(root, f, ref)
+        if t is None:
+            return None
+        h.update(f.encode('utf-8') + b'\0' + t.encode('utf-8') + b'\0')
+    return h.hexdigest()
+
+
+def alap_ujra_ut(alap_tabla_fej, mero):
+    return '%s/alap_%s_%s.tsv' % (LISTA_MAPPA, alap_tabla_fej[:7], mero[:7])
+
+
+def alap_ujra_ertelmez(szoveg):
+    """(fej, mero, {lap: sha}, {(ok, lap): (régi, új)}, hibák) a gép írta alap-újramérés fájlból."""
+    sorok = (szoveg or '').replace('\r\n', '\n').split('\n')
+    m = ALAP_UJRA_FEJ_RX.match(sorok[0]) if sorok else None
+    if not m:
+        return None, None, {}, {}, ['a fejléc (`# alap_fej=… | mero=… | lap_sha256=…`) hibás']
+    shak = {}
+    for x in m.group(3).split(','):
+        l, _, v = x.partition(':')
+        shak[l] = v
+    hibak, szamok = [], {}
+    if len(sorok) < 2 or sorok[1].split('\t') != list(ALAP_UJRA_OSZLOPOK):
+        hibak.append('az oszlopfejléc hibás')
+    for sor in sorok[2:]:
+        if not sor.strip():
+            continue
+        m2 = sor.split('\t')
+        if len(m2) != 4 or m2[0] not in OKOK or m2[1] not in LAPOK or not m2[2].isdigit() or not m2[3].isdigit():
+            hibak.append('hibás sor: %r' % sor[:60])
+            continue
+        szamok[(m2[0], m2[1])] = (int(m2[2]), int(m2[3]))
+    if not hibak and len(szamok) != len(OKOK) * len(LAPOK):
+        hibak.append('nem teljes: %d pár az 56-ból' % len(szamok))
+    return m.group(1), m.group(2), shak, szamok, hibak
+
+
+def alap_ujra_ellenorzes(root, alap, fej_hash, alap_sorok):
+    """F3 mérőváltozásnál: ({(ok, lap): (régi, új)}, None) vagy (None, hiba). A „nem tudom” nem zöld."""
+    fejek = {d['fej'] for (_, d) in alap_sorok.values()}
+    if len(fejek) != 1:
+        return None, 'az alap táblája nem egyetlen mért fejre szól: az alap nem mérhető újra'
+    afej = next(iter(fejek))
+    mh = mero_hash(root, fej_hash)
+    if mh is None:
+        return None, 'a fej mérője nem hash-elhető'
+    ut = alap_ujra_ut(afej, mh)
+    sz = olvas(root, ut, fej_hash)
+    if sz is None:
+        return None, ('a mérő az alap (%s) óta változott, és nincs alap-újramérés (%s): az alap száma az új mérővel nem ismert. '
+                      'Kijárat: python eszkozok/lap_hibaszam.py --alap-ujramer --alap-elonezet-gyoker <az alap lapjainak mappája> '
+                      '--alap %s --fej HEAD, majd a fájl commitja' % (alap, ut, alap))
+    f, mero, shak, szamok, hibak = alap_ujra_ertelmez(sz)
+    if hibak:
+        return None, 'az alap-újramérés (%s) hibás: %s' % (ut, '; '.join(hibak[:2]))
+    if f != afej or mero != mh:
+        return None, 'az alap-újramérés (%s) fejléce nem az alap mért fejére (%s) és a fej mérőjére szól' % (ut, afej[:7])
+    for l in LAPOK:
+        tsha = next((d['lap_sha256'] for (o, ll), (_, d) in alap_sorok.items() if ll == l), None)
+        if shak.get(l) != tsha:
+            return None, 'az alap-újramérés (%s) lapja (%s) nem az alap mért lapja' % (ut, l)
+    for k, (_, d) in alap_sorok.items():
+        if d['szam'].isdigit() and k in szamok and szamok[k][0] != int(d['szam']):
+            return None, 'az alap-újramérés (%s) régi száma (%s, %s) nem az alap táblájáé' % (ut, k[0], k[1])
+    return szamok, None
+
+
 # ----------------------------------------------------------------------------- a kapu
 def ellenoriz(root=None, alap='origin/main', fej='HEAD', valtozott=None, zart=None, ki18=False,
               elonezet=None, egyezes=None, kotelezo=True, mero_konyvtar=None):
@@ -856,11 +941,31 @@ def ellenoriz(root=None, alap='origin/main', fej='HEAD', valtozott=None, zart=No
                 b('F1', TABLA, 0, 'a mért fej (%s) óta lapbemenet vagy mérő változott (%s%s): újramérés kell. Kijárat: %s'
                   % (tabla_fej[:7], ', '.join(uj[:3]), ', …' if len(uj) > 3 else '', KIJARAT))
 
-    # F3: nő a szám
+    # F3: nő a szám. Ha a mérő az alapon és a fejen azonos, a fejet az alap tábla-számához mérjük; ha a mérő változott
+    # (mérő-PR), az alap számát az alap lapjain az új mérővel újramérték (`--alap-ujramer`), és a fejet ehhez mérjük:
+    # a mérés javulása nem a lap romlása. Nincs vagy hibás újramérés: BUKÁS („nem tudom” sosem zöld).
+    ujra, ujra_vart = {}, False
+    if alap_sorok and alap is not None:
+        _ah, _fh = mero_hash(root, alap), mero_hash(root, fej_hash)
+        if _ah is None or _fh is None:
+            b('F3', TABLA, 0, 'a mérő hash-e nem számolható (alap: %s): az F3 nem mérhető' % alap)
+        elif _ah != _fh:
+            ujra_vart = True
+            ujra, _hiba = alap_ujra_ellenorzes(root, alap, fej_hash, alap_sorok)
+            if _hiba:
+                b('F3', TABLA, 0, _hiba)
+                ujra = {}
     for (o, l), (n, d) in sorted(sorok.items()):
         a = alap_sorok.get((o, l))
-        if a and d['szam'].isdigit() and a[1]['szam'].isdigit() and int(d['szam']) > int(a[1]['szam']):
-            b('F3', TABLA, n, 'a (%s, %s) száma nőtt: %s → %s (alap: %s)' % (o, l, a[1]['szam'], d['szam'], alap))
+        if a and d['szam'].isdigit() and a[1]['szam'].isdigit():
+            if (o, l) in ujra:
+                regi_a, uj_a = ujra[(o, l)]
+                if int(d['szam']) > uj_a:
+                    b('F3', TABLA, n, 'a (%s, %s) száma nőtt: alap (régi mérő) %d → alap (új mérő) %d → fej %s; a mérés javulása %d, '
+                                      'a lap romlása %d (alap: %s)' % (o, l, regi_a, uj_a, d['szam'], uj_a - regi_a,
+                                                                       int(d['szam']) - uj_a, alap))
+            elif int(d['szam']) > int(a[1]['szam']) and not ujra_vart:
+                b('F3', TABLA, n, 'a (%s, %s) száma nőtt: %s → %s (alap: %s)' % (o, l, a[1]['szam'], d['szam'], alap))
 
     # F4: kint maradt egy kész ok; az állapot
     allapot = {}
@@ -978,6 +1083,57 @@ def meres(root, gyoker, fej='HEAD', mero_konyvtar=None, ts=None):
     return TABLA, lut
 
 
+def alap_ujramer(root, gyoker, alap='origin/main', fej='HEAD', mero_konyvtar=None):
+    """Az alap lapjainak újramérése a fej mérőjével (F3, ha a mérő az alap óta változott). Az alap lapjai a `gyoker` mappában
+    állnak, és sha256-juk egyezik az alap táblájának mért lapjaival (különben megáll). Írja: `alap_ujra_ut(…)`. Visszaad: az út."""
+    fej_hash, alap_hash = rev(root, fej), rev(root, alap)
+    if fej_hash is None or alap_hash is None:
+        raise ValueError('az alap (%s) vagy a fej (%s) nem oldható fel' % (alap, fej))
+    ah, fh = mero_hash(root, alap_hash), mero_hash(root, fej_hash)
+    if ah is None or fh is None:
+        raise ValueError('a mérő hash-e nem számolható')
+    if ah == fh:
+        raise ValueError('a mérő az alap és a fej közt azonos: nincs mit újramérni')
+    if git(root, 'status', '--porcelain', '--', MERO_MAPPA, MERO_ADAT_MAPPA, ':!' + LISTA_MAPPA, ':!' + VIZSGALISTA) not in ('', None):
+        raise ValueError('a mérő fájljai nincsenek commitolva: a hash a fej commitjára szól; előbb commitolj')
+    asz = git(root, 'show', '%s:%s' % (alap_hash, TABLA))
+    if asz is None:
+        raise ValueError('az alap táblája nem olvasható')
+    asorok, ahibak = tabla_ertelmez(asz)
+    if ahibak or tabla_teljesseg(asorok):
+        raise ValueError('az alap táblája hibás vagy nem teljes')
+    fejek = {d['fej'] for (_, d) in asorok.values()}
+    if len(fejek) != 1:
+        raise ValueError('az alap táblája nem egyetlen mért fejre szól')
+    afej = next(iter(fejek))
+    modulok, hianyok = mero_betolt(mero_konyvtar)
+    if hianyok:
+        raise ValueError('a mérő nem teljes: ' + '; '.join('%s: %s' % h for h in hianyok))
+    szamok, shak = {}, {}
+    for lap in LAPOK:
+        p = lap_ut(gyoker, lap)
+        if p is None:
+            raise ValueError('a %s lap nincs meg a mappában (%s)' % (lap, gyoker))
+        shak[lap] = sha256_fajl(p)
+        tsha = next(d['lap_sha256'] for (o, l), (_, d) in asorok.items() if l == lap)
+        if shak[lap] != tsha:
+            raise ValueError('a %s lap sha256-ja (%s) nem az alap mért lapja (%s): nem az alap lapjait kaptam'
+                             % (lap, shak[lap][:12], tsha[:12]))
+        for o, _s, _i in lapot_mer(modulok, lap, lap_szoveg(p)):
+            szamok[(o, lap)] = szamok.get((o, lap), 0) + 1
+    ts = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    sorok = ['# alap_fej=%s | mero=%s | lap_sha256=%s | forras=python eszkozok/lap_hibaszam.py --alap-ujramer (az alap lapjai, a fej mérője) | ts=%s'
+             % (afej, fh, ','.join('%s:%s' % (l, shak[l]) for l in LAPOK), ts), '\t'.join(ALAP_UJRA_OSZLOPOK)]
+    for o in OKOK:
+        for lap in LAPOK:
+            sorok.append('\t'.join((o, lap, asorok[(o, lap)][1]['szam'], str(szamok.get((o, lap), 0)))))
+    ut = alap_ujra_ut(afej, fh)
+    os.makedirs(os.path.join(root, *LISTA_MAPPA.split('/')), exist_ok=True)
+    with open(os.path.join(root, *ut.split('/')), 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n'.join(sorok) + '\n')
+    return ut
+
+
 # ----------------------------------------------------------------------------- CLI
 def kiir(buk, allapot):
     for felt, fajl, sor, u in buk:
@@ -995,9 +1151,11 @@ def main(argv=None):
     mod.add_argument('--kapu', action='store_true', help='a hét bukási feltétel (terv 5. pont)')
     mod.add_argument('--ki18-kapu', action='store_true', help='a KI18 előfeltétele: mind a 14 ok kész a két kiadandó lapon')
     mod.add_argument('--meres', action='store_true', help='a négy lap mérése; írja a táblát és a találatlistát')
+    mod.add_argument('--alap-ujramer', action='store_true', help='F3 mérőváltozásnál: az alap lapjainak újramérése a fej mérőjével')
     ap.add_argument('--alap', default='origin/main')
     ap.add_argument('--fej', default='HEAD')
     ap.add_argument('--elonezet-gyoker', help='a mért lapok mappája (lexikon/<ID>_TUDOMANYOS.md)')
+    ap.add_argument('--alap-elonezet-gyoker', help='(--alap-ujramer) az alap mért lapjainak mappája')
     ap.add_argument('--zart', default='', help='vesszős ok-lista: ezekre kötelező a 0 vagy a kivétel')
     ap.add_argument('--egyezes', help='(--ki18-kapu) a KI18-lapok mappája: sha256-egyezés a mérttel')
     ap.add_argument('--mero-konyvtar', help=argparse.SUPPRESS)
@@ -1017,6 +1175,16 @@ def main(argv=None):
             print('HIBA: %s' % e, file=sys.stderr)
             return 1
         print('írva: %s, %s' % (t, l))
+        return 0
+    if a.alap_ujramer:
+        if not a.alap_elonezet_gyoker:
+            ap.error('az --alap-ujramer mellé --alap-elonezet-gyoker kell')
+        try:
+            u = alap_ujramer(ROOT, a.alap_elonezet_gyoker, a.alap, a.fej, a.mero_konyvtar)
+        except ValueError as e:
+            print('HIBA: %s' % e, file=sys.stderr)
+            return 1
+        print('írva: %s' % u)
         return 0
     if rev(ROOT, a.alap) is None:
         print('HIBA: az alap (%s) nem oldható fel' % a.alap, file=sys.stderr)
