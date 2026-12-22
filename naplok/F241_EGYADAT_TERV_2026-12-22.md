@@ -535,7 +535,7 @@ Memóriában futó szimuláció, 61 csomópont: 40 hullám, **0 indíthatatlan, 
 | Mai | Új |
 |---|---|
 | DT1163, N296: az olvasó nyers Thayert mutat | a javítottat |
-| SEMA 2.34, 2.38, 2.73, 2.75, 2.77, DT333, DT650, DT-F218q: a javítás külön tábla vagy kód | az adatban |
+| SEMA 2.34, 2.38, 2.73, 2.75, 2.77, DT333, DT650, DT875: a javítás külön tábla vagy kód | az adatban |
 | DT1204, K39, K42, K46: futó normalizáló | az eredménye az adatban; DT1159 (0 glosszaváltozás) marad |
 | `IRANY.md`: egy lépés = egy PR a mainre; merge csak zöld CI-vel | a gyűjtőágra a helyi gyors kapu elég; a mainre teljes kapu és CI |
 | KI16.7: hat ok | két ok zárja; a többi láncban |

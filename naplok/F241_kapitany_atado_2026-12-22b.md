@@ -16,8 +16,8 @@
 | Szál | Session | Állás |
 |---|---|---|
 | mérő, `claude/f241-ki16-7-mero` | local_c0e4a7fe | a kód kész, 10 commit nincs pusholva; a helyi gépsorban 12:45 óta vár; utána push, PR, Opus-kör |
-| kapu, #1378 (`359bed37c`) | local_897d48e6, megállt | a mérőre vár; átadója az ágon: `naplok/F241_KI16K_atado2_2026-12-22.md`. Utód kell: main beolvasztása, egy engedélyezett mérés, teljes `push_elott` |
-| BDB, `claude/f241-bdb-egyreteg` (`cd1ebe1f3`) | local_ab6a3f3a, megállt | a KI23.9 bemenete; `naplok/F241_BDB_egyreteg_atado3_2026-12-22.md`, `…_atado4_…`, `…_opus_kor_…` |
+| kapu, #1378 (`359bed37c`) | local_897d48e6, megállt | a mérőre vár; átadója az ágon: `naplok/F241_KI16K_atado2_2026-12-22.md`. Utód kell: main beolvasztása, egy engedélyezett mérés, teljes `push_elott` | <!-- atado-tortenet -->
+| BDB, `claude/f241-bdb-egyreteg` (`cd1ebe1f3`) | local_ab6a3f3a, megállt | a KI23.9 bemenete; `naplok/F241_BDB_egyreteg_diagnozis_2026-12-22.md`, `…_kotesek_…`, `…_opus_kor_…` |
 | #1355 | local_52894e18, megállt | áll; a K-INDOK és az USZ-ONOMA része a KI16.7, a 34 kézi sor a KI24.2 bemenete |
 | #1349 (`6df296884`) | ugyanő | **nem olvad be:** előbb az adat, a próza utána; a tartalma a KI16.8 bemenete |
 | `claude/f241-hatar-teszt` | Sonnet-alágens | a main-en bukó `BdbJelekFeloldasa` tesztjavítása; a gépsorban vár, PR még nincs |
