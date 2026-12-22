@@ -123,3 +123,39 @@ F241 KI16.6 (PR #1357), e725f3c92..49d4ca579 · modell: Opus 5.5 (claude-opus-5-
   - (b) Tudatos döntés: a meghatározás nélküli tartomány-pont SablonHibát ad (`kartya_lap.py:338-339` → `md/kartya.py:_tartomany_pont`), ahogy a DT1231 előírja. Mind a 9 lexikonlap be van fagyasztva (`adat/lap_befagyasztas.tsv`), ezért ma nem áll le tőle generálás; egy későbbi lap újraírásakor viszont megállíthatja a generálást.
 - **Táblasorok (Δ):** hibaokok 46→46, lap_hibaszam 56→56, lapgen_sablonok 1185→1190 (+5), olvasoi_nevtabla 337→337. Mind 10 alatt; a konkordancia/ nem változott.
 - **A1–A6:** a diffben nincs tanulmány- vagy forrásréteg, az A3–A5 nem alkalmazható. E12–E15: 0 találat. E35: 31 JELENTES; a nyílt magot a main-en az Action generálja, ez várt.
+
+## Független ellenőrzés — KI16.8, 1. ellenőrzés
+
+*Az ellenőr (`fuggetlen-ellenor`, Opus 5.5) jelentése szó szerint, a #1349-en (3cfbd15d0..34d25b65e). Besorolás: az 1. tétel tényhiba volt, javítva a kapitány döntésével (2026-12-22; ténykorrekció, a határt nem érinti). Az 1Kir 18:24 mondata a felszólítás tartalmát nevezi meg, nem a címzettjét: „a más isten nevének segítségül hívására szóló felszólításért”; ugyanígy a NAPLO-sor, a D7-minta napló és a DT-F241kpa. A 2. tétel (proveniencia) javítva. A javító a két motívumfájlt teljesen elolvasta. Újramérés a 9730fe7 fejen (VPS): PROZA-TENY 0 mind a négy lapon, E56 ZÖLD. Újraellenőrzés nincs (D46 4.).*
+
+ELTÉRÉS: 2 tétel
+F241 KI16.8 (PR #1349), `3cfbd15d0..34d25b65e`. Modell: claude-opus-5-5, a kért Opus-ellenőr. Kódos diff nincs (`git diff --stat -- eszkozok/` üres), ezért a code-review nem futott. CI: a 51022545262 és az 51022545282 futás a 34d25b65e head-re szól, mindkettő success.
+
+1. ELTÉRÉS (közepes), `motivumok/ISTENTISZT-001.md:57`: az új mondat szerint a BDB az 1Kir 18:24-et „a Baál prófétáihoz szóló felszólításért” idézi. A szöveg szerint Illés a 22–24. versben a néphez beszél: Károli 1Kir 18:22 „Akkor monda Illés a népnek”, a 23. vers a prófétákat harmadik személyben említi („ők válaszszák”), a 24. versre „az egész sokaság” felel. A prófétákhoz csak a 25. vers szól („monda Illés a Baál prófétáinak”). A mondat tehát éppen azt a pontatlanságot hozza be, amelyet a PRÓZA-TÉNY javít. Ugyanez a szó áll a NAPLO-sorban (:7), a D7-mintában és a DT-F241kpa-ban is.
+ - Bizonyíték: `python eszkozok/lekerdez.py karoli "1Kir 18:22"`, ugyanez a 23. és a 25. versre.
+ - Javaslat: „a másik félnek szóló felszólításért („hívjátok segítségül a ti istenteknek nevét”)”, vagy „a nép előtt elhangzó felszólításért”.
+2. ELTÉRÉS (közepes), `motivumok/ISTENTISZT-001.md:57`: az új bekezdés két lekérdezésből vett állítást hoz proveniencia-sor nélkül: a Károli-idézetet (`Karoli_1908.tsv`) és a BDB 4. jelentésének „קרא בשׁ׳ א׳” olvasatát (`konkordancia/BDB_teljes_unabridged.tsv:7501`). A szakasz meglévő proveniencia-sorának (a fájl 77. sora) forrása csak `adat/bdb_vers_jelentes.tsv`. Ez sérti a CLAUDE.md 1. szabályát, és A1-eltérés is. A HAMART-ágban ugyanez rendben van, ott új proveniencia-sor került a bekezdés alá.
+ - Javaslat: proveniencia-sor a bekezdés alá, `forras=konkordancia/Karoli_1908.tsv` és `forras=konkordancia/BDB_teljes_unabridged.tsv` (B47-alak).
+
+Rendben levő pontok:
+- A HAMART-001 két száma igaz. A `adat/jeloltek.tsv` 735. sora 571 versről, a 736. sora 71 versről szól. A blokklistát (`naplok/F123_teljesseg_HAMART-001_blokkok.tsv`, halo=nf63e) megszámoltam (`git show … | awk … sort -u | uniq -c`): a H7451 blokkban 571, a H7043 blokkban 71 egyedi vers áll. A proveniencia-sor alakja jó (`motivumok/HAMART-001.md:153`).
+- A BDB-állítás igaz. A H8034 szócikk 4. jelentése „of false gods … בְשׁ ׳קָרָא ׳א 1Kin 18:24-25, 26”. A 3. jelentés (a szócikkben a 4587. karaktertől) az 1Kir 18-ból csak a 18:31-et hozza, a 18:24–26-ot nem; ezt a szócikk sorában a „1Kin 18” előfordulásainak listázásával néztem meg. A `adat/bdb_vers_jelentes.tsv` 150058. sora: H8034, 1Kir 18:24, -/4.
+- A Károli-idézet szó szerint egyezik (`lekerdez.py karoli "1Kir 18:24"`). Az „ugyanott húzza meg a határt … a név után álló szónál” mondat a BDB 3. és 4. jelentésének tagolásából levezethető, ez értelmezés.
+- A lap más helyével nincs ellentmondás. A BDB-kártya (a lap 808. sora) szerint az 1Kir 18:24 jelentéspontja „nem azonosítható biztosan”. Az új mondat ezt nem cáfolja: a motívum szava Illés hívásában áll, az pedig nem tartozhat a „hamis istenekről” jelentéshez. A 49. és a 65. sor (a qara 2.c jelentése, illetve a LXX) összhangban van vele.
+- Számlálás és E56:
+ - `proza.py --elonezet D:/Claude/scratch-ki16-8-1dbf515e/lap --ok PROZA-TENY`: OSSZES 0. Az alap165 lapján ugyanez 2 (a HAMART-on 1, az ISTENTISZT-en 1).
+ - `lap_hibaszam.py --kapu … --zart PROZA-TENY`: E56 ZÖLD, a PROZA-TENY mind a négy lapon KÉSZ.
+ - Korlát: a számláló csak a régi megfogalmazást keresi (`proza.py:117`), az 1. tételt nem méri.
+- E51: a `szamlalo_pontossag.py --meres naplok/K54_meres/PROZA-TENY__2026-12-22_ki168.tsv --sor PROZA-TENY` kimenete „- -”, egyezik a sorral. A sor alakja a KI16.6 kész okainak sorait követi.
+- A mérőt a diff nem írja: az `eszkozok/` és a régi `PROZA-TENY__2026-12-21.tsv` diffje üres (E56 F6).
+- A `adat/hibaokok.tsv` PROZA-TENY sora: utana 0, állapot `kesz`. Apró megjegyzések, nem ELTÉRÉS: a második proveniencia-tag `forras=` mezőjében helyőrző áll („<a fej lapjai>”), és a ts=2026-12-21 eltér a mérőfájl 2026-12-22-es nevétől.
+- Lapdiff: az alap165-höz mérve nem csak a két bekezdés és a ts-sorok változtak. Más eltérés is van: „Logosz-lexikon” → „Biblia-Lexikon”, BDB → OSHL az eredet-sorokban, a LXX-mondatok, az átlag 36 → 38, a Jóel 2:32 tokenje. A commitlista alapján ezek a közben beolvadt KI16.6/16.7-ből jönnek (`git log 131b0d7b..3cfbd15d0`, 58 commit). E PR lapbemenete csak a két motívumfájl és a `dontesek/uj`, lapgent pedig nem futtathattam. Ezért az, hogy „csak a két bekezdés változott”, a lap szintjén NEM ELLENŐRIZHETŐ.
+- A1–A6 és a kötelező lista:
+ - A1: ELTÉRÉS, l. 2. tétel.
+ - A2: nincs érintett nyitott tétel.
+ - A3–A5: nincs érintett tartalom (Remez, Sod és nevesített tanító nem változik).
+ - A6: a CI zöld.
+ - A táblák sorszám-Δ-ja (`git diff --numstat`) mindháromnál 0: `adat/hibaokok.tsv` 1/1, `adat/lap_hibaszam.tsv` 56/56, `adat/szamlalo_meresek.tsv` 1/1. Kiszűrt vagy törölt sor nincs.
+ - A ⛔ pontokat a végrehajtó betartotta: a határ nem változik, a lapot kézzel nem szerkesztette, a döntés helyőrzős (DT-F241kpa).
+
+A javításhoz a próza gazdája kell; a mondat a DT-F241kpa-ban jóváhagyott alakot követi, ezért az integrátor döntése is.

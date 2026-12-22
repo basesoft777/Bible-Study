@@ -46,10 +46,11 @@ class Bontas(unittest.TestCase):
 
     def test_a_kezi_forrassor_helyen_olvasoi_forrassor(self):
         """A kézi forrássor helyén az olvasói forrássor: a nevezett adatbemenetek az első előfordulás rendjében, ismétlés
-        nélkül; a nyers sor megjegyzésben, változatlanul. A HAMART-001 három résében 1 + 2 + 3 forrássor."""
+        nélkül; a nyers sor megjegyzésben, változatlanul. A HAMART-001 három résében 1 + 2 + 4 forrássor (F241-KI16.8: a
+        „Két szó, amely kikerült” bekezdés saját proveniencia-sora, `adat/jeloltek.tsv`, B04)."""
         vart = {SZ.szamit_miert_fontos: (1, [('B07', 'B55', 'B08')]),
                 SZ.szamit_ertelmezes: (2, [('B08', 'B07'), ('B08',)]),
-                SZ.szamit_modszertan: (3, [('B08', 'B09', 'B07', 'B55', 'B19', 'B21'), ('B09',), ('B08', 'B07')])}
+                SZ.szamit_modszertan: (4, [('B08', 'B09', 'B07', 'B55', 'B19', 'B21'), ('B04',), ('B09',), ('B08', 'B07')])}
         for szamit, (db, bemenetek) in vart.items():
             m = szamit(_Korny(HAMART))
             forrasok = [e for e in m.elemek if e.fajta is ResElemFajta.FORRAS]

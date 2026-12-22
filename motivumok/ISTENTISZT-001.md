@@ -4,6 +4,8 @@
 
 【NAPLO: F273 ISTENTISZT-001 prózai S1-hely (2026-12-07, claude-opus-5-5, a teljes forrás elolvasása után; az integrátor jóváhagyott mintája szerint, DT1111): a „Görög fordítás szavai” bekezdés a 49 görög megfelelőt a héber szó „Megfelelők a másik nyelven” pontjára vezeti vissza, nem a generált (elcsúszó) pontszámra (M9). A Kolofon 1. kiadásának változásjegyzéke: `adat/kiadasok.tsv`, `naplok/F273_jelentes.md`.】
 
+【NAPLO: F241 KI16.8 ISTENTISZT-001 PRÓZA-TÉNY (2026-12-21, claude-opus-5-5, a teljes forrás elolvasása után; D53, a KI15 I22 lelete): a név szavának (H8034) bekezdése nem mondja, hogy a BDB az Úr nevét hívó 1Kir 18:24-et a hamis istenekhez sorolja: a szótár a 4. jelentésnél (`konkordancia/BDB_teljes_unabridged.tsv`, H8034: „בְשׁ ׳קָרָא ׳א 1Kin 18:24-25, 26”) a vers első felét, a más isten nevének segítségül hívására szóló felszólítást idézi (a 18:22–24-ben Illés a néphez beszél, a Baál prófétáihoz a 18:25-ben; az Opus-kör lelete, a kapitány döntése, 2026-12-22). Határ nem változik.】
+
 ## Kivonat
 
 <!-- RÉS-KEZDET: kivonat -->
@@ -52,7 +54,7 @@ Ha a név nem hangzik el, a segélykiáltás a tágabb körbe tartozik; az Újsz
 
 #### H8034 — שֵׁם (sém) · BDB
 
-**Jelentősége:** a név szavánál a BDB külön jelentésként tárgyalja a nevet mint Isten megjelölését, és ennek első helyeként a formulát hozza: az 1Móz 4:26-ot, ahol a szótár magyarázata szerint a nevet az istentiszteletben használják. A Kármel-hegyi jelenet verseit (1Kir 18:24-26) egy másik jelentés alá teszi: a név a hamis istenekről. A szótár tagolása így hasonló határt rajzol meg, mint a motívum a név után álló szóval (az Úr neve vagy egy másik isten neve), de nem ugyanott: az Úr nevét hívó 1Kir 18:24-et is a hamis istenekhez sorolja, a motívum pedig a Baál nevével álló 1Kir 18:25-26-ot ellenpontként, kimondott kivételként benne tartja.
+**Jelentősége:** a név szavánál a BDB külön jelentésként tárgyalja a nevet mint Isten megjelölését, és ennek első helyeként a formulát hozza: az 1Móz 4:26-ot, ahol a szótár magyarázata szerint a nevet az istentiszteletben használják. A Kármel-hegyi jelenet verseit (1Kir 18:24-26) egy másik jelentés alá teszi: a név a hamis istenekről. Az 1Kir 18:24-et a más isten nevének segítségül hívására szóló felszólításért idézi („hívjátok segítségül a ti istenteknek nevét”), nem Illés ugyanott álló mondatáért, amelyben az Úr nevét hívja. A szótár tagolása így ugyanott húzza meg a határt, mint a motívum: a név után álló szónál (az Úr neve vagy egy másik isten neve). A különbség az, hogy a motívum a Baál nevével álló 1Kir 18:25-26-ot ellenpontként, kimondott kivételként benne tartja.
 
 #### G1941 — ἐπικαλέω (epikaleó) · Thayer
 
@@ -72,7 +74,7 @@ Ha a név nem hangzik el, a segélykiáltás a tágabb körbe tartozik; az Újsz
 
 <!-- ADAT-HIV: lexikon_hivatkozasok.tsv | szotar=SECE_H; strong=H8034; entry_id=H8034; jelentes_szam=részlet -->
 
-*Proveniencia: scope=H7121 Qal 2.c, Qal 3.b; H8034 3, 4 (a BDB két jelentése és idézett helyei) | forras=adat/bdb_vers_jelentes.tsv + a 4.2 pont | ts=2026-11-12 · a Thayer 5. jelentése: scope=G1941 sz5 | forras=adat/thayer_vers_jelentes.tsv + a 4.2 pont | ts=2026-11-12 · a görög megfelelők száma: scope=H7121 | forras=adat/lexikon_hivatkozasok.tsv (SECE_H) | n=49 | ts=2026-11-12 · a görög fordítás a 16 versen: scope=adat/visszhang_megfelelok.tsv (ISTENTISZT-001, lxx) + az 5. szakasz Összesítése | forras=split('\t') | n=16 (egyező 12, szócsalád 3, hiányzik 1) | ts=2026-11-12*
+*Proveniencia: scope=H7121 Qal 2.c, Qal 3.b; H8034 3, 4 (a BDB két jelentése és idézett helyei) | forras=adat/bdb_vers_jelentes.tsv + a 4.2 pont | ts=2026-11-12 · a Thayer 5. jelentése: scope=G1941 sz5 | forras=adat/thayer_vers_jelentes.tsv + a 4.2 pont | ts=2026-11-12 · a görög megfelelők száma: scope=H7121 | forras=adat/lexikon_hivatkozasok.tsv (SECE_H) | n=49 | ts=2026-11-12 · a görög fordítás a 16 versen: scope=adat/visszhang_megfelelok.tsv (ISTENTISZT-001, lxx) + az 5. szakasz Összesítése | forras=split('\t') | n=16 (egyező 12, szócsalád 3, hiányzik 1) | ts=2026-11-12 · az 1Kir 18:24 a H8034 4. jelentésében és a Károli szövege: scope=H8034 4; 1Kir 18:22–25 | forras=konkordancia/BDB_teljes_unabridged.tsv, konkordancia/Karoli_1908.tsv | ts=2026-12-22*
 
 <!-- RÉS-VÉGE: miert_fontos -->
 
