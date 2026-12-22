@@ -933,12 +933,16 @@ def gazda_becsles(f, gazda, taskok, sor_szerint, szerepek):
     return csere_pont(meres[0], taskok, becslesek, _szerep_csalad(gazda, szerepek), meres[1])
 
 
-def terv_csere_pont(f, s, gazda, sorok, szerepek):
-    """A csere-pont az indítás TERVÉBŐL: a gazda minden taskja a lépésben (állapottól függetlenül, az `elvetve` nem), a
-    tábla sorrendjében; így az élő állapot (kesz, fut, beolvadt) nem tolja el a pontot, és az utód a gazda futása
-    közben is kiadható. A `s` lépés taskjai a `sorok`."""
+def terv_csere_pont(f, s, gazda, sorok, szerepek, kesz_is=False):
+    """A csere-pont az indítás TERVÉBŐL: a gazda nem kész, nem elvetett taskjai a lépésben (élő állapottól függetlenül:
+    a `fut` és a még nem kész-jelölt `beolvadt` task is), a tábla sorrendjében; így a gazda futása nem tolja el a
+    pontot, és az utód közben is kiadható. A `kesz` és az `elvetve` task nem számít (KU12.8: a kész munka nincs a mostani
+    gazda becslésében; a régi, több gazdára szétosztott csomag különben 877k-s álösszeget adott). `kesz_is`: a teljes terv a
+    kész taskokkal, csak a nem tiltó `Készenléti utód:` jelzőhöz (a kész gazda-taskok után induló lánc utód-e). A `s` lépés
+    taskjai a `sorok`."""
     sor_szerint = {t['task']: t for t in sorok}
-    taskok = [t['task'] for t in sorok if t['gazda'] == gazda and t['allapot'] != 'elvetve']
+    kizart = ('elvetve',) if kesz_is else ('kesz', 'elvetve')
+    taskok = [t['task'] for t in sorok if t['gazda'] == gazda and t['allapot'] not in kizart]
     return gazda_becsles(f, gazda, taskok, sor_szerint, szerepek)
 
 
@@ -1152,8 +1156,10 @@ def taskindito(f, s, tabla, halmaz_sorok, szerepek, cimzett, most, keszenlet=Fal
         if not csak_utod and (sajat or not keszenlet):
             r['becsles'] = terv
             r['indulo'] = sajat or mind
-            if not sajat:
-                r['keszenleti_utod'] = True
+            van_kesz = any(t['gazda'] == gazda and t['allapot'] == 'kesz' for t in sorok)
+            teljes = terv_csere_pont(f, s, gazda, sorok, szerepek, kesz_is=True) if sajat and van_kesz else terv
+            if teljes['csere_pont'] and all(x in teljes['utod'] for x in r['indulo']):
+                r['keszenleti_utod'] = teljes['csere_pont']
             r['mezok'] = taskindito_mezok(f, s, gazda, r['indulo'], sorok, szerepek, cimzett, most, keszenlet,
                                           terv if sajat else None)
             r['set_session_effort'] = r['mezok']['effort']
@@ -1413,7 +1419,7 @@ def szabad_kimenet(f, cimzett, most, hash_, keszenlet=False, taskok=False):
                 ki.append(becsles_sor(b, r.get('utod_e', False)))
                 if r.get('keszenleti_utod'):
                     ki.append('Készenléti utód: ha a csere-pont (%s) utódja készenlétben fut, jel (SendMessage), ne indíts; '
-                              'csak ha nincs, indítsd.' % b['csere_pont'])
+                              'csak ha nincs, indítsd.' % r['keszenleti_utod'])
                 _mezok_blokk(ki, r['mezok'])
                 ki.append('Indítás után: mcp__ccd_session_mgmt__set_session_effort, effort: %s (az új session id-jére).' % r['set_session_effort'])
             mezok.append({'lepes': s['lepes'], 'szerep': s['szerep'], 'mezok': None, 'taskok': kep, 'taskindito': inditasok})
