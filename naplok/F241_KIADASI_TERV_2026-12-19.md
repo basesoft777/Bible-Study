@@ -4,7 +4,7 @@
 
 **Mért lelet:** 24 lépés a kiadásig (KI0–KI21, KI1b, KI2b): 2 kész, 6 fut, 16 vár vagy nyitott. A becsülhető kritikus út kb. 16–20 session-óra (×1,7-tel), 5 lépés nem becsülhető. 9 kiadás utáni, már döntött tétel (KU1–KU9). 22 ellentmondás vagy lyuk, ebből 8 a szerkesztő döntését kéri. A legnagyobb lyuk: **a D39 nincs a main-en**, csak egy helyi, pusholatlan ágon.
 
-*scope=a lent nevezett források a 2026-12-19 kb. 16:40 CET-i állapotban (origin/main `4dc58eeca`, a #1282 és a DT1220 után) | forras=`CLAUDE.md`, `IRANY.md`, `naplok/F241_IRANYITAS.md` D19–D38 és „Nyitott kérdések” (origin/main), a D39 a `claude/f241-d39-sorrend` ágról (`e8d083423`, helyi, nincs push), `adat/terv_lepesek.tsv`, `adat/SEMA.md` 2.79, `eszkozok/ellenorzes/szabalyok.py` E45, `naplok/F241_C5_LISTA_2026-12-14.md`, `naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md`, `naplok/F241_KULSO_FELADATOK_OSSZESITO_2026-12-19.md`, `naplok/F241_orkesztrator_atado_2026-12-19.md`, `gh pr list`, `git log`, `git branch -r`, `list_sessions` | ts=2026-12-19T16:40+01:00*
+*scope=a lent nevezett források a 2026-12-19 kb. 16:40 CET-i állapotban (origin/main `4dc58eeca`, a #1282 és a DT1220 után) | forras=`CLAUDE.md`, `IRANY.md`, `naplok/F241_IRANYITAS.md` D19–D38 és „Nyitott kérdések” (origin/main), a D39 a `claude/f241-d39-sorrend` ágról (`e8d083423`, helyi, nincs push), `adat/terv_lepesek.tsv`, `adat/SEMA.md` 2.79, `eszkozok/ellenorzes/szabalyok.py` E45, `archivum/F241_C5_LISTA_2026-12-14.md`, `naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md`, `naplok/F241_KULSO_FELADATOK_OSSZESITO_2026-12-19.md`, `naplok/F241_orkesztrator_atado_2026-12-19.md`, `gh pr list`, `git log`, `git branch -r`, `list_sessions` | ts=2026-12-19T16:40+01:00*
 
 *Csak olvasó tervező írta (claude-opus-5-5). Kódot, adatot, követett fájlt nem írt. Új külső modelles kört nem javasol (a szerkesztő, 2026-12-19: „egyszeri alkalom volt. és igy végtelen történet lesz”). Új hibakeresést sem nyit, csak a D39 egyszeri kettős átolvasását. Tartalmi kérdést (határ, lapmondat) nem dönt el, csak megjelöl.*
 
@@ -203,7 +203,7 @@
 - **becslés:** 1 → 1,7. Ez a terv becslése (futtatás kb. 0,5 óra + a prózaítélet), nem mérés.
 
 **KI19 — A C5-lista frissítése.**
-- **bemenet:** `naplok/F241_C5_LISTA_2026-12-14.md`; a KI18 eltéréslistája; a KI3–KI17 lapváltozásai.
+- **bemenet:** `archivum/F241_C5_LISTA_2026-12-14.md`; a KI18 eltéréslistája; a KI3–KI17 lapváltozásai.
 - **függ:** KI18.
 - **kész-mérce:** minden ⏳ sor lezárva. Minden olvasó által látható változás forrással: a bevitel, a #1267/#1269, a próza, a B40, a KI16 okai. A TEREMT-001 (D32) és az ANTROP-001 (D38) kikerül. A C5-T1 (D32) és a C5-H2 (D31 (C), `c9abf4325`) döntöttként szerepel. A nyitott kérdések ajánlással: C5-H1, C5-H3 (b), C5-I1, C5-I2, C5-K1 és az újak. A számok a KI18-ból jönnek.
 - **lapgen:** nem. **ki dönt:** G (C5-előkészítő); a formai/tartalmi besorolás O-é (D25 (3)).
