@@ -257,7 +257,8 @@ for _n, (_s, _sz, _a, _b, _v) in enumerate(VALODI, 1):
 
 
 def jeloltkereses(k, cella, p, q):
-    """(módszer, jelöltek, rés) a magyar rés angol párján, a mért függvényekkel; módszer None, ha nincs angol pár."""
+    """(módszer, jelöltek, rés) a magyar rés angol párján, a mért függvényekkel; módszer None, ha nincs angol pár,
+    'nincs', ha lefutott, de üres, 'egyik_sem', ha egyik módszer sem alkalmazható."""
     en = SZAKASZ[k]
     res = res_parosit(en, cella, p, q)
     if res is None:
@@ -272,7 +273,9 @@ def jeloltkereses(k, cella, p, q):
         return 'idezetes', [M.VL[i] for i in g], m
     if f:
         return 'felsorolasos', [M.VL[i] for i in f], m
-    return ('idezetes' if g else 'nincs'), [M.VL[i] for i in sorted(g or [])], m
+    if g:
+        return 'idezetes', [M.VL[i] for i in sorted(g)], m
+    return ('nincs' if g is not None or f is not None else 'egyik_sem'), [], m
 
 
 def elveszett_elem():
@@ -315,6 +318,9 @@ def elveszett_elem():
             tanuk = ket_tanu(jeloltek[0], strong, 'nem_dont',
                              elso_alak(jeloltek[0], strong, gorog_szavak(SZAKASZ[k][:rm.start()])))
             merleg['idézetes egyetlen'] += 1
+        elif modszer == 'egyik_sem':
+            szoveg = 'egyik módszer sem alkalmazható (a rés környezete nem felismert hivatkozás vagy görög kifejezés)'
+            merleg['egyik módszer sem alkalmazható'] += 1
         elif not jeloltek:
             szoveg = 'nincs jelölt'
             merleg['nincs jelölt'] += 1
@@ -334,9 +340,18 @@ def elveszett_elem():
 
         if jel is not None:
             uj = hibas[:m.start()] + ', [%s];' % jel + hibas[m.end():]
+            # a fajta a mérés szabálya szerint: puszta hivatkozás után, ha a rés előtt közvetlenül igehely áll
+            if M.refz.search(SZAKASZ[k][:rm.start()].rstrip(' ,')):
+                fajta = 'puszta'
+                arany = '651/662 = 98,3%, bővebben 1105/1121 a puszta hivatkozás utáni fajtán'
+            else:
+                fajta = 'megjegyzes'
+                arany = '13/15, bővebben 21/23 a megjegyzés utáni fajtán'
+            merleg['kikövetkeztetett, %s után' % fajta] += 1
+            vak = 'egyezik, de nem kizárólagos (több köztes jelölt)' if n == 676 else 'egyezik'
             indok = ('B78 %d. sor; kikovetkeztetett; módszer: felsorolasos_azonos_fejezet, 664/677 = 98,1%% a teljes '
-                     'anyagon; 13/15, bővebb anyagon 21/23 a megjegyzés utáni fajtán; vak ítélő: egyezik; a látszó '
-                     'jelölés szövege a szerkesztőé (D62 5.); a szerkesztő döntése, 2026-12-22: „Maradjon nyitva”' % n)
+                     'anyagon; %s; a vak ítélő: %s; a látszó jelölés szövege a szerkesztőé (D62 5.); a szerkesztő '
+                     'döntése, 2026-12-22: „Maradjon nyitva”' % (n, arany, vak))
         else:
             pontos, idezet = angol_res(strong, cella, p, q)
             tanuk = (tanuk or []) + [tetel('THAYER', strong, 'nem_dont', idezet)]
@@ -344,6 +359,7 @@ def elveszett_elem():
                      'áll; %s.' % (n, szoveg))
         ki.append(sor(n, 'elveszett_elem', hibas, uj, elofordulas(cella, hibas, p0), ok, dontes, tanuk, indok))
     assert len(ki) == 151, len(ki)
+    assert (merleg['kikövetkeztetett, megjegyzes után'], merleg['kikövetkeztetett, puszta után']) == (13, 2), merleg
     hianyzo = ['%s sz%s %s' % (s, sz, v) for s, sz, a, _b, v in VALODI if (s, 'sz' + sz, a) not in felhasznalt]
     return ki, merleg, hianyzo
 
@@ -438,6 +454,28 @@ def kotott_sorrend():
         ki.append(sor(n, 'kotott_sorrend', regi, uj, elof, ok, dontes, tanuk, indok))
     assert (len(ki), nem) == (66, 33), (len(ki), nem)
     return ki
+
+
+def tablarend_fuggo():
+    """A `kotott_sorrend`-en kívüli, táblarendtől függő sorok: (amelynek a hibás alakja a nyersben többször áll,
+    amelynek egy ilyen sor előtt kell lefutnia)."""
+    fugg, elozo = set(), set()
+    for k, v in CSOPORT.items():
+        for j, n in enumerate(v):
+            for i in range(j):                            # az i. előző nélkül a sor elakad vagy többször áll
+                szoveg = CELLA[k]
+                for q, m in enumerate(v[:j]):
+                    if q != i:
+                        szoveg = szoveg.replace(B78[m][3], B78[m][4], 1)
+                if szoveg.count(B78[n][3]) != 1:
+                    fugg.add(n)
+                    elozo.add(v[i])
+    kotott = kotott_sorok()
+    tobbszor = sorted(fugg - kotott)
+    elotte = sorted(elozo - kotott - fugg)          # ami maga is többször áll, az az első csoportban van
+    assert (len(tobbszor), len(elotte)) == (11, 13), (tobbszor, elotte)
+    assert all(CELLA[B78[n][1], B78[n][2]].count(B78[n][3]) > 1 for n in tobbszor), tobbszor
+    return tobbszor, elotte
 
 
 # ---------------------------------------------------------------------------
@@ -575,6 +613,10 @@ def main(argv):
                 f.write(uj)
         print('%s: %d sor, %s' % (nev, len(sorok), dict(collections.Counter(r['dontes'] for r in sorok))))
     print('elveszett_elem jelöltek:', dict(merleg))
+    tobbszor, elotte = tablarend_fuggo()
+    print('táblarendtől függő, a 66-on kívül: %d sor' % (len(tobbszor) + len(elotte)))
+    print('  a hibás alak a nyersben többször áll (%d): %s' % (len(tobbszor), tobbszor))
+    print('  egy ilyen sor előtt kell lefutnia (%d): %s' % (len(elotte), elotte))
     print('a 15 valódi résből B78-sor nélkül vagy nem rendelhető:', hianyzo or 'nincs')
     return 1 if elteres else 0
 
