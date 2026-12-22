@@ -11,14 +11,15 @@ Modell: a terv, az ellenőrzés és az utójavítás `claude-opus-5-6`; az első
 | Rögzített próbahelyek | 17 | mind egyezik |
 | Ismert rossz helyek: `adat/szotar_hu_javitas.tsv`, minden igehely → igehely sor | 595 | 594 a várt mintát adja (angol R, magyar R, cikk J, olvasó R); 1 nem (H3372, l. a korlátoknál) |
 | Jó helyek, véletlen minta a `bdb_vers_jelentes` és a `thayer_vers_jelentes` táblából (mag: 241) | 500 | 496 mind a négy rétegben J |
-| Ugyanaz, másik maggal (31337) | 500 | 492 mind a négy rétegben J |
+| Ugyanaz, másik maggal (31337) | 500 | 493 mind a négy rétegben J |
 
 A két `?` a próbahely-listán: a 3. sor (H8034) cikkben R, a 8. sor (SECE G2671) cikkben J.
 
-A jó helyek 12 eltérése (`H`, tehát jelzett, nem elfogadott hely):
+A jó helyek 11 eltérése (`H`, tehát jelzett, nem elfogadott hely):
 - **7 helyen csak a cikk hiányos.** A megnézett okok: a javítótábla átírta a hivatkozást (H1097, H6680), illetve a lapgenerátor elhagyja a Thayer-fej 2. és későbbi szakaszát (G2274). A többi négyet (G0966, H6340, G4906, G5342) nem néztem végig.
-- **3 helyen az angol szakasztáblában nem áll a hely** (H4196, H5997), illetve a „Phi 1:22” Filemon-hivatkozás a szövegben Filippinek olvasható (G3578): ez az ismert Filemon-hiba.
-- **H6205 (2Móz 20:21): oka nem tisztázott.**
+- **2 helyen az angol szakasztáblában nem áll a hely** (H4196, H5997); a magyarban, a cikkben és az olvasóban igen.
+- **G3578 (Filem 1:22):** a szövegben „Phi 1:22” áll, ami Filippinek olvasható: ez az ismert Filemon-hiba, a jelzés helyes.
+- **H6205 (2Móz 20:21): a mérő korlátja.** A szöveg „Exod 20:18 (Gi; van d. H. 20:21)”; a „H.” kiadásjel megszakítja a könyv öröklését, ezért a hely kétes.
 
 ## Leletek más taskoknak
 
