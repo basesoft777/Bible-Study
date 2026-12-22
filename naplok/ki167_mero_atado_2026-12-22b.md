@@ -1,9 +1,9 @@
 # KI16.7-M — mérő-gazda átadó, 2. (2026-12-22, a Sonnet 5.5 gazda 1. cseréje; D45)
 
-Szerep: mérő-gazda; kért modell claude-sonnet-5-5 (első lépés: modell-ellenőrzés). Címzett: a kiadás-kapitány, **local_e0ec1327-3526-477d-8b1c-6af763f3dffd**. Munkafa `D:\Claude\Bible-Study\f241-ki16-7-mero-9b0cdb`, ág `claude/f241-ki16-7-mero` (PR még NINCS, push még NINCS). Olvasd előbb: `naplok/ki167_mero_atado_2026-12-22.md` (1. átadó), a `naplok/F241_KI16_jelentes.md` „KI16.7-M” szakasza, a brief (`…\side-session-notes\local_6d5da992-e3c7-4d6f-9096-937cfdd20c81\KI16_7_mero_res_brief.md`).
+Szerep: mérő-gazda; kért modell claude-sonnet-5-5 (első lépés: modell-ellenőrzés). Címzett: a kiadás-kapitány, **local_e0ec1327-3526-477d-8b1c-6af763f3dffd**. Munkafa `D:\Claude\Bible-Study\f241-ki16-7-mero-9b0cdb`, ág `claude/f241-ki16-7-mero` (PR még NINCS, push még NINCS). Olvasd előbb: `naplok/ki167_mero_atado_2026-12-22.md` (1. átadó), a `naplok/F241_KI16_jelentes.md` „KI16.7-M” szakasza, a brief (`…\side-session-notes\local_6d5da992-e3c7-4d6f-9096-937cfdd20c81\KI16_7_mero_res_brief.md`). <!-- atado-tortenet -->
 
 ## Mi kész (commitolva helyben)
-- Mérő (1. átadó): versszintű TAHOT-ellenőrzés, L11-kulcs; 42 teszt (`teszt_adat.py`), `teszt_generator.py` 53, `teszt_proza.py` 26.
+- Mérő (1. átadó): versszintű TAHOT-ellenőrzés, L11-kulcs; 42 teszt (`teszt_adat.py`), `teszt_generator.py` 53, `teszt_proza.py` 26. <!-- atado-tortenet -->
 - E56 F3 mérőváltozásnál (kapitányi döntés: az (a) változat): `lap_hibaszam.py`: `mero_hash` (mérőfájlok + `MERO_BEMENETEK`: TAHOT_kivonat, Konyv_normalizalo_tabla), `--alap-ujramer` (írja `naplok/KI16_meres/lapmeres/alap_<alapfej7>_<mero7>.tsv` ÉS a gép írta `…_lista.tsv`-t; a kapu a kettőt veti össze), `--fej` csak HEAD. Opus 1–3. kész. `teszt_lap_hibaszam.py` T3MeroValt 10 teszt OK (a teljes fájl 105+ teszt, ~9 perc: háttérben futtasd).
 - Opus 9–11. részben: jelentés 9 hely; `dontesek/uj/claude-f241-ki16-7-mero.md` (DT-F167M1); E56-leírás + SEMA 3.11 újragenerálva.
 
