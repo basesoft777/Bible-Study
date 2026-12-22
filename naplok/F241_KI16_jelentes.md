@@ -123,3 +123,70 @@ F241 KI16.6 (PR #1357), e725f3c92..49d4ca579 · modell: Opus 5.5 (claude-opus-5-
   - (b) Tudatos döntés: a meghatározás nélküli tartomány-pont SablonHibát ad (`kartya_lap.py:338-339` → `md/kartya.py:_tartomany_pont`), ahogy a DT1231 előírja. Mind a 9 lexikonlap be van fagyasztva (`adat/lap_befagyasztas.tsv`), ezért ma nem áll le tőle generálás; egy későbbi lap újraírásakor viszont megállíthatja a generálást.
 - **Táblasorok (Δ):** hibaokok 46→46, lap_hibaszam 56→56, lapgen_sablonok 1185→1190 (+5), olvasoi_nevtabla 337→337. Mind 10 alatt; a konkordancia/ nem változott.
 - **A1–A6:** a diffben nincs tanulmány- vagy forrásréteg, az A3–A5 nem alkalmazható. E12–E15: 0 találat. E35: 31 JELENTES; a nyílt magot a main-en az Action generálja, ez várt.
+
+## Független ellenőrzés — KI16.7, 1. ellenőrzés (Opus-kör és Sonnet-minta)
+
+*Az ellenőr (`fuggetlen-ellenor`, Opus 5.5) és a D44 Sonnet-mintája szó szerint, a #1355-ön (6050369ec..98c375527). A besorolás a kapitány döntéseivel (2026-12-22):*
+- *Technikai leletek, javítva (ea47bd523): az E5 (az ÚSZ 1041 újraítélve, a kivételsor provenienciája), az E6 (SEMA 11 → 13), az E7 (a pontozás-lazítás szűkítése) és a Sonnet 1. leletének sorszámhibája.*
+- *Az E1 (az olvasó javítási sorrendje): külön OLVASO-GYORS PR, a KI16.8 után.*
+- *Az E2, E3, E4 és a Sonnet 1–3. lelete (a lapon látható hibák): a szerkesztő, 2026-12-22, szó szerint: „igen, előbb a számlálók rését javítsa”. Az álnegatív-kibontás 6 helyet talált, mind számlálórés, új ok nincs (`szamlalo-ellenor`). A rés javítása külön mérő-PR, a #1355 előtt. A kézi sorok besorolásáról a tervező eljárása dönt (TARTÁS: új kézi sor és kivételsor addig nincs).*
+- *A Sonnet 4. lelete (`jeloltek.tsv:693`, a motívumhatár mondata): a D7-minta a szerkesztő előtt (DT938).*
+- *Újraellenőrzés nincs (D46 4.).*
+
+**Az Opus-kör:**
+
+ELTÉRÉS: 7 tétel
+F241 KI16.7 (PR #1355), `6050369ec..98c375527`. Szint: teljes (`feladatok.py szint 241` → `SZINT #241 teljes 2 kör`). Modell: claude-opus-5-5. A fejléc `model` mezőjét nem látom, ezért az egyezés NEM ELLENŐRIZHETŐ. Fájlt csak a scratchpadba írtam (diffek, tesztkimenet), a repóba nem.
+
+| pont | eredmény | fájl:sor | parancs / indok |
+|---|---|---|---|
+| CI | NEM ELLENŐRIZHETŐ → helyben futtattam | – | `gh run view 51009794158`: a headSha egyezik, de az `ellenorzes` futás `skipped` (a PR nem draft). Helyben: `futtat.py --valtozott <29 fájl> --diff-alap 6050369ec --diff-fej 98c375527`, az E28-at a 4 lapra szűkítve (`PARDES_E28_CSAK`). HIBA 0, az E28, E29, E49 és E56 0 találat; csak JELENTES/FIGYELMEZTETÉS (E25, E27, E30, E34, E35 nyílt mag, E36, E51). |
+| E56 | OK | adat/lap_hibaszam.tsv | `lap_hibaszam.py --kapu --alap origin/main --elonezet-gyoker …f056c0b0 --zart <6 ok>` → `E56: ZÖLD`. A négy lap sha256-ja egyezik a táblával. A hat ok a HAMART és az ISTENTISZT lapon 0, kivéve L11 HAMART 7 / ISTENTISZT 2 és ÚSZ ISTENTISZT 1, ezek KIVÉTEL. TEREMT L11 4→4, ANTROP 1→1, egyik sem nőtt. |
+| E56 F6 | OK | eszkozok/ki16_szamlalo/ | `git diff --stat` erre a mappára: üres, a diff nem írja a mérőt. |
+| D7-minták | OK | lapdiff (ki16-6 → ki16-7) | `git diff --no-index --word-diff`. ÚSZ 1.1 B, 1.2 A és 1.3 B, K-INDOK H5, H6 B (2+3 vers) és I6 A szó szerint a minta szövegével. TEREMT és ANTROP: csak ts-sorok. |
+| TAHOT-minta (13 hely) | OK | TAHOT_kivonat.tsv | Read: :170316, :170993–4, :420053–5, :324906, :340475, :185912–6, :367681–2, :422659, :100865, :437417, :42720–4, :301306–9 – egyeznek. `scan H7843 5Móz 4:28` n=0, 4:25 n=1; `scan H8034 1Móz 32:9` n=0, 32:28 n=1; `scan H6440 1Kir 14:15` n=0, 2Kir 17:23 n=1; `karoli 2Kir 17:23` igazolja „az ő földéből”. |
+| DT-ksa…ksi, kivételsorok | OK (2 megjegyzéssel, l. 5.) | dontesek/uj/f241-ki16-7-adat.md; lap_hibaszam_kivetelek.tsv:3–5 | A kulcspárok és darabszámok egyeznek a lapméréssel. A `bdb_forras_javitas.tsv` diffje: 19 `heber_sorrend` jelolt_marad→javitva, +13 `betucsere_kezi`, +2 `hivatkozas_kezi`. |
+| Táblák Δ | OK | adat/*.tsv | `--numstat`: bdb_forras_javitas +15, javitosor_ok +19, szotar_hu_javitas +4, lap_hibaszam_kivetelek +3, elutasitasi_okok/nyilt_kodkonyv/olvasoi_nevtabla +1, a többi 0. A +15 és a +19 bontása a javitosor_ok-ban (Thayer 2, BDB-HIV 4, L12 13). |
+| Tesztek | OK | – | teszt_bont 80 OK; teszt_szotari_gerinc 106 OK; teszt_f280_g1 39 OK; teszt_kartya 1 FAIL (BdbJelekFeloldasa, a jelzett ismert hiba); teszt_nyilt_mag 4 FAIL (lezart_kiadas, nincs_lyuk, 0_bukas, nincs_feloldatlan_dt) – megfelel a jelzett 3+1-nek, a main-en nem futtattam. `teszt_futtat.py --diff 6050369ec`: rc=0, a teszt_szintek is ZÖLD, 3 ISMERT HELYI. |
+| code-review | 1 lelet, igazolva | l. 1. | `/code-review medium 1355`. |
+| A1–A6 | OK | – | A kézi sorok proveniencia-sora `manual`, a TAHOT fájl:sor az indokban (A1). Az A3–A6 tárgyában tanulmány és Remez/Sod nincs a diffben. |
+
+ELTÉRÉS-ek, súlyosság szerint:
+1. **Az olvasóban a javított szórend nem jelenik meg.** Hely: `eszkozok/olvaso_szerver/blokkok.py:1020-1022`. A `_rovidites` előbb a `betu_javit`-ot futtatja, utána a `heber_sorrend_javit`-ot. A `_sorrend_csere` pontos egyezést keres (`bdb_rovidites.py:361-365`), és a betűjavítás után a forrásfutam már nincs meg. Ezért az új `betucsere_kezi` tokenek és a res_dalet kioltják az új kézi sorrend-sorokat: H0127 sz5/6, H7451 sz5/14/26, H8034 sz8/9. A lap helyes, mert a `heber_sorrend_javit` a sorrendet cseréli előbb. A SEMA 2.31 viszont azt mondja, hogy a sor az olvasóban is érvényes. Kódolvasással igazoltam, a szervert nem futtattam. Javaslat: a `_rovidites`-ben a `_sorrend_csere` fusson a `betu_javit` előtt, ahogy a `blokkok.py:1001` és a `kartya.py:445` csinálja.
+2. **Ismert hamis versszám marad az ISTENTISZT-001 lapon.** A lapon: „vö. 65:11 (שֵׁם אַחֵר)”. `scan H7121 --szakasz "Ézs 65:11"` n=0, 65:15 n=1; a forrás `BDB_teljes_unabridged.tsv:6660` „compare 65:11”. A végrehajtó ezt csak egy indokba írta be (`forras_javit.py` KEZI_JELOLT H7121 sz32): nincs javítva, nincs kivétel, nem ment tovább senkihez. Javaslat: KEZI_HIVATKOZAS-sor 65:11→65:15 (a H27 mintájára), vagy a szerkesztő elé.
+3. **A javított futamokban betű- és szóhiba maradt, és a TAHOT-tanú ellentmond nekik.**
+   - H6975 sz3: a lapon „בְּאֵשׁ קוֺצִים Zsolt 118:12”, a TAHOT `:301307` szerint כְּ (H9004).
+   - H8034 sz8: a lapon „…אַזְכִּיר מאת־שְׁמִי שָׁם 2Móz 20:24”. A TAHOT `:42720–42724` szerint אֶת áll, és שָׁם nincs a versben; a שָׁם-ot csak a `BDB.lexicon:1630` hordozza.
+   Javaslat: ב→כ `betucsere_kezi`-sor a ksc mércéjével; a 20:24-es futam név szerint a KU6-ba.
+4. **A HAMART-001 lapon két sorrendhiba a számlálón kívül marad.** Ezek a PR előtt is így voltak, és a lapra kerülnek.
+   - `bdb_forras_javitas.tsv:41748` (H7451 sz26 „רָעָה מִמְּנֵי”, jelolt_marad; a pe_mem javítása miatt a számláló nem látja). A lapon „רָעָה מִפְּנֵי Jer 7:12”, a TAHOT `:350706–8` szerint מִ פְּנֵי רָעַת.
+   - `:41744` („רעה מַעֲשֵׂה”, téves valodi_sorrend). A lapon „Préd 8:11”, a TAHOT `:319066–8` szerint מַעֲשֵׂה הָרָעָה.
+   Javaslat: a Jer 7:12 kapjon kézi sort a ksa mércéjével; a számláló lefedettségi rése menjen a KU6-ba.
+5. **Az ÚSZ-ONOMA E51-sora elavult ítéletre épül.** Hely: `naplok/K54_meres/USZ-ONOMA__2026-12-22_ki167.tsv:4`. Az 1041-es sorra az alap „VALÓDI” ítéletét viszi át („változatlanul áll”), pedig fölötte az 1.2 A szerint megváltozott a hatókörmondat, és szerinte a „név (16)” már nem hamis. Ebből jön a `szamlalo_meresek.tsv` 1.00-s pontossága. A kivételsor (`lap_hibaszam_kivetelek.tsv:5`) proveniencia-sora az L11 kivételfájljára mutat, és a szerkesztő sablonokra mondott idézetét használja; a kivétel döntését viszont a kapitány hozta (DT-F241ksg). Javaslat: az 1041-es helyet újra kell ítélni, a proveniencia-sort javítani.
+6. **A SEMA darabszáma elavult.** `adat/SEMA.md:1458` szerint „11 sor (… H7121 2, H8034 4)”, a táblában 13 van (Grep: `\tbetucsere_kezi\t` → 13; H7121 3, H8034 5). Javaslat: átírni 13-ra.
+7. **A tesztlazítás többet enged át, mint a H22.** `teszt_bont.py:301-306`: a lazítás minden `manual` heber_sorrend-sorra vonatkozik, a régi KEZI_HEBER_SORREND-sorokra is. A kihagyott U+0591–U+05C7 tartomány a maqqéfet (U+05BE) és a sín/sín pontot (U+05C1/2) is magában foglalja; ugyanez áll a `forras_javit.py:89-92` `csak_pontozas`-ára. Javaslat: a lazítás csak a (H7451, 14) sorra szóljon, vagy a 05BE, 05C1 és 05C2 maradjon ki a kihagyott tartományból.
+
+Mellékes: a PR-leírás elavult. Még „11 sor”-t és nyitott H22/831-kérdést ír, ezeket a DT-ksf, ksh és ksi már lezárta.
+
+**A Sonnet-minta (D44):**
+
+MINTA: 61 sor, 4 hibás vagy kétes (teljes ellenőrzés a kért körökben, ezért a Random(167) mintavétel nem kellett; repóba nem írtam, a `git status` tiszta)
+
+1. `adat/bdb_forras_javitas.tsv:20849` (H2555 Zsolt 27:12) HIBÁS az indok két sorszáma: `עדי :291636` valójában :291638 (:291636 = בִ), `יפח :291640` valójában :291641 (:291640 = וִ). A szórend jó.
+   Ugyanitt a javított alakban betűhiba marad: וִיפֵהַ, a TAHOT :291641 szerint יפֵחַ (ה/ח).
+2. `adat/bdb_forras_javitas.tsv:39756` (H6975 Zsolt 118:12) KÉTES: a szórend jó, de בְּאֵשׁ marad, pedig a TAHOT :301307–301308 כְּ + אֵשׁ (ב/כ). A lapon a hibás alak látszik.
+3. `adat/bdb_forras_javitas.tsv:44001` (H8034 2Móz 20:24) KÉTES: a lapon „מאת־שְׁמִי … שָׁם” lesz, a TAHOT :42723–42724 אֶת שְׁמִי (fölös מ), és שָׁם nincs a versben. Az indok ezt csak a BDB.lexiconra alapozza.
+   Az 1–3. betűhibái a BDB.lexiconban is így állnak (forráshibák, nem a PR hozta be őket).
+4. `adat/jeloltek.tsv:693` (ISTENTISZT-001, 1Móz 41:52) HIBÁS általánosítás: az új indok szerint a motívumhoz az tartozik, ahol „a קָרָא után” áll a בְּשֵׁם és יְהוָה. A felvett Zsolt 116:4, 13, 17-ben a בְּשֵׁם a קָרָא ELŐTT áll, a felvett 1Kir 18:25–26-ban pedig nincs יְהוָה (`adat/elofordulasok.tsv` × TAHOT). A 41:52 kizárása és a 21 vers száma helyes.
+
+Helyes:
+- `betucsere_kezi`: 13/13. A forrásalak áll a `bdb_szakaszok.tsv` megfelelő (strong, sorszam) sorában, a javított alak egyezik a megadott TAHOT-sorral, és a megjelenítési láncban (`heber_sorrend_javit` + `betu_javit`) érvényesül. A 47269-nél versbeli tanú nincs, ezt az indok ki is mondja.
+- Kézi `heber_sorrend`: 19 sorból 16 rendben (szórend, forrásalak, alkalmazás); a másik három az 1–3. tétel.
+- BDB-VERSHIV: 2/2 `hivatkozas_kezi` és 2/2 `szotar_hu_javitas`. H7843 áll az 5Móz 4:25-ben, a 4:28-ban nem. H8034 áll a Károli 32:28-ban (= MT 32:29), a Károli 32:8-ban (= MT 32:9) nem. A `bdb_vers_jelentes` átkulcsolása egyezik.
+- K-INDOK: `jeloltek.tsv:660–661` egyezik a Károlival és a TAHOT-tal. `elutasitasi_okok.tsv` 3/3 rendben; a „lánc szava nem áll” állítás a Jer 12:11, 14:2, Ámós 1:2 és Hós 10:5 versben igaz.
+- `javitosor_ok.tsv`: 19/19. Az új javítósorok (15 + 4) mind kötve vannak; `folt_kapu.ellenoriz(6050369ec, 98c375527)` = `[]` (E49 tiszta).
+
+Megjegyzés, nem számoltam hibának:
+- `bdb_forras_javitas.tsv:40210`: a BDB „65:11” hivatkozása javítatlan marad; az indok maga mondja, hogy a kifejezés a 65:15-ben áll.
+- A Hós 10:5 „a föld gyásza …” címkét kap, holott a saját indoka szerint „nem a föld gyászol” (a régi címkénél is így volt).
+- Nem ellenőriztem a két THAYER-OCR sort (nem volt a kért körökben).
