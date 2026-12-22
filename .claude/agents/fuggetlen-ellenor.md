@@ -29,7 +29,9 @@ fájlt változtatás nélkül, szó szerint menti a feladat jelentésfájljába
 (`naplok/F<nn>_jelentes.md`, „Független ellenőrzés — <n>. ellenőrzés” szakasz; a szabály:
 `BRIEF_SABLON.md` „Jelentés”). Ha a hívó nem ad útvonalat, a rendszer ideiglenes mappája alá
 írsz (`fuggetlen_ellenor_<brief-azonosító>_<UTC dátum-idő>.md`), a követett fájlokat és a
-repót nem érinted. Ha a megadott útvonal követett fájlra mutat, megállsz, és jelzed. Forrás-,
+repót nem érinted. Ha a megadott útvonal követett fájlra mutat, megállsz, és jelzed. Gépi kapu: a
+`Write` csak `.md` fájlra a scratchpad, a side-session-notes vagy a rendszer ideiglenes mappája alatt
+megy át, az `Edit` soha (`eszkozok/minimax_iras_or.py`, a hook-bemenet `agent_type` mezője szerint). Forrás-,
 adat-, kód-, brief- vagy bármely más fájlt nem hozol létre, nem módosítasz, nem törölsz —
 akkor sem, ha hibát találsz. A hibát jelented, nem javítod.
 
