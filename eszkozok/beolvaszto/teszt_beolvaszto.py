@@ -71,7 +71,7 @@ def terv_ellenoriz(mappa, gyoker=GYOKER):
     for ut in fajlok:
         nev = os.path.basename(ut)
         try:
-            sorok = B.tsv_sorok(B.fajl_bajtok(ut), TERV_OSZLOPOK, nev, zaro=('cella_hash',))
+            sorok = B.tsv_sorok(B.fajl_bajtok(ut), TERV_OSZLOPOK, nev, zaro=('regi_proba', 'cella_hash'))
         except B.Hiba as e:
             hibak.append(str(e))
             continue
@@ -262,9 +262,12 @@ def kulcs(strong, sz, szotar='Thayer'):
     return 'szotar=%s|strong=%s|jelentes_szam=%s|mezo=forditas_hu' % (szotar, strong, sz)
 
 
+REGI_PROV = 'scope=teszt | forras=teszt | ts=2026-12-22'       # eddig készült sor: `regi_proba` nem kell
+
+
 def cs(regi, uj, elof='1/1', tanuk=JO_TANU, tabla='adat/forditasok.tsv', k=None, mezo='forditas_hu', **tobbi):
     return dict(tabla=tabla, kulcs=k or kulcs('G0001', 'sz1'), mezo=mezo, elofordulas=elof, regi=regi, uj=uj,
-                ok='teszt', tanuk=tanuk, indok='teszt', proveniencia='manual', **tobbi)
+                ok='teszt', tanuk=tanuk, indok='teszt', **dict(dict(proveniencia=REGI_PROV), **tobbi))
 
 
 def csere_fajl(gyoker, sorok, nev='csere.tsv', oszlopok=B.CSERE_OSZLOPOK):
@@ -571,6 +574,10 @@ def test_h_thayer_proba():
     assert (kapu['javasolt'], kapu['bement'], kapu['elutasitva']) == (1541, 1541, 0), kapu
     assert (kapu['szakasz'], kapu['b78_nem_illik_utana'], kapu['glossza_valtozna']) == (1153, 20, 194), kapu
     assert kapu['visszajatszas_egyezik'] and kapu['visszavonas_eredeti'], kapu
+    _s, et = thayer_proba.alaki_meres(GYOKER, ('et_torles',))
+    assert (et['javasolt'], et['bement'], et['elutasitva'], et['szakasz']) == (403, 403, 0, 259), et
+    assert (et['b78_nem_illik_utana'], et['glossza_valtozna']) == (403, 0), et
+    assert et['visszajatszas_egyezik'] and et['visszavonas_eredeti'], et
 
 
 def test_i_valodi_jegyzek():
@@ -1365,7 +1372,7 @@ def test_v4_kezi_atiras_idegen_lanc_mellett():
             with open(tabla, 'wb') as f:
                 f.write(regi)
         # az l1 sora az l2 alapjában áll: utólag meghamisítva az l2 minden művelete megáll
-        regi = _atir(naplo_ut(g), 'teszt\tmanual', 'mas\tmanual')
+        regi = _atir(naplo_ut(g), 'teszt\tscope=teszt', 'mas\tscope=teszt')
         elotte = pillanat(g)
         kod, ki = cli(g, 'utomeres', naplo_ut(g, 'l2'))
         assert kod == 1 and 'l1 lánc' in ki and 'nem előtagja' in ki, ki
@@ -2456,6 +2463,113 @@ def test_z3_geres_valodi_adat():
                 elter.append(j.cella(i, 'strong'))
     # a számok a BDB-lánc (KI23.5) előtti adatra érvényesek
     assert (hely, szakasz, lep, elter) == (9251, 5675, 8947, ['H4984', 'H4984']), (hely, szakasz, lep, elter)
+
+
+def _sece_repo(g):
+    """A KI23.2 három valódi sora (naplok/BEOLVASZTAS/sece/naplo.tsv, sece-00024, -00026, -00001) a valódi SECE-,
+    TAHOT- és Macula-sorokkal."""
+    versek = {'1Kir 21:8', 'Jer 29:2', 'Ézs 5:9', 'Ez 36:2', 'Jób 31:30', '1Móz 1:1'}
+
+    def masol(rel, oszlop, jo):
+        t = B.Tablak(GYOKER).tabla(rel)
+        _ir(g, rel, ['\t'.join(t.fej)] + [t.sorok[i].rstrip('\r') for i in t.adat_sorok() if t.cella(i, oszlop) in jo])
+    masol('konkordancia/SECE_G_teljes.tsv', 'Strong_padded', {'G1658', 'G2048', 'G2671'})
+    masol('konkordancia/TAHOT_kivonat.tsv', 'Igehely', versek)
+    for konyv in ('Kiralyok_1', 'Jeremias', 'Ezsaias', 'Ezekiel', 'Job'):
+        masol('konkordancia/Macula_heber_%s.tsv' % konyv, 'karoli', versek)
+    shutil.copyfile(os.path.join(GYOKER, 'adat', 'lxx_strong_javitas.tsv'), _ir(g, 'adat/lxx_strong_javitas.tsv', []))
+    commit(g)
+
+    def sor(strong, hely, regi, uj, **t):
+        tanuk = ' ;; '.join('%s::%s::igazol::%s' % x for x in (('MACULA_HEBER', hely, uj), ('TAHOT', hely, uj),
+                                                               ('MACULA_HEBER', hely, strong)))
+        return cs(regi, uj, tabla='konkordancia/SECE_G_teljes.tsv', k='Strong_padded=' + strong, mezo='Teljes_szocikk',
+                  tanuk=tanuk, **t)
+    return (sor('G1658', '1Kir 21:8', '\ufb2b\u05b7\u05e8', '\u05d7\u05b9\u05e8'), sor('G2048', 'Ézs 5:9', '\u05d1\u05b8\u05bc\u05de\u05b8\u05d4', '\u05e9\u05b7\u05c1\u05de\u05b8\u05bc\u05d4'),
+            sor('G2671', 'Jób 31:30', '\u05e2\u05b8\u05dc\u05b8\u05d4', '\u05d0\u05b8\u05dc\u05b8\u05d4'))
+
+
+def test_q1_regi_proba():
+    """A régi alak próbája: csak igazoltan hibás alak írható át; a gép a megnézett helyeken maga is keres, a Strong
+    nélküli Macula-soroknál is. Az eddig készült sor mező nélkül, változatlanul megy."""
+    o = B.CSERE_OSZLOPOK + ('regi_proba',)
+    with ideiglenes_repo() as g:
+        g1658, g2048, jo = _sece_repo(g)
+        elotte = pillanat(g)
+
+        def be(r, proba=None, ir='--ir', lanc='l1'):
+            r = dict(r, **({} if proba is None else {'regi_proba': proba}))
+            return cli(g, 'beolvaszt', csere_fajl(g, [r], oszlopok=B.CSERE_OSZLOPOK if proba is None else o),
+                       '--lanc', lanc, ir)
+        esetek = [
+            (g1658, 'hibas::1Kir 21:8; Jer 29:2::gepi', 'regi_alak_valos'),         # a שַׂר ott áll, görög párja üres
+            (g1658, 'nem_eldontheto::Jer 29:2::gepi', 'regi_proba_nem_hibas'),      # gépi találat nélkül is bukik
+            (g1658, 'nem_eldontheto::1Kir 21:8::gepi', 'regi_proba_nem_hibas'),
+            (g2048, 'hibas::Ez 36:2::gepi', 'regi_alak_valos'),                     # Strong nélküli Macula-sor
+            (g2048, 'valos_hely::Ez 36:2::gepi', 'regi_proba_nem_hibas'),
+            (jo, '', 'regi_proba_hianyzik'),
+            (jo, 'hibas::::gepi', 'regi_proba_alak'), (jo, 'hibas::-::gepi', 'regi_proba_alak'),
+            (jo, 'hibas', 'regi_proba_alak'), (jo, 'jo::Jób 31:30::gepi', 'regi_proba_alak'),
+            (jo, 'hibas::Jób 31:30::nem_keresheto:', 'regi_proba_alak'),
+            (jo, 'hibas::Jób 31:30::nem_keresheto: nem néztem', 'regi_proba_alak'),    # géppel kereshető volna
+            (jo, 'hibas::Jób 99:1::gepi', 'regi_proba_alak')]                          # nem létező hely
+        for r, proba, vart in esetek:
+            kod, ki = be(r, proba)
+            var(kod, ki, 1)
+            assert vart + '=1' in ki and pillanat(g) == elotte, (proba, ki)
+        # új sor mező nélkül: elutasítva; az eddigi (ts ≤ 2026-12-22) sor ma is bemegy
+        for prov in ('manual', 'scope=x | ts=2026-12-23', 'scope=x | ts=2026-12-22 | ts=2027-01-01', 'scope=x'):
+            kod, ki = be(dict(jo, proveniencia=prov))
+            assert kod == 1 and 'regi_proba_hianyzik=1' in ki, (prov, ki)
+        # a --terv mód is ugyanezt adja
+        mappa = os.path.join(os.path.dirname(g), 'terv')
+        os.makedirs(mappa)
+        for proba, vart in ((esetek[0][1], 'regi_alak_valos'), ('hibas::1Kir 21:8::gepi', '')):
+            csere_fajl(g, [dict(g1658, regi_proba=proba, dontes='csere', csoport='x')], os.path.join('terv', 't.tsv'),
+                       TERV_OSZLOPOK + ('regi_proba',))
+            rendben, ki = terv_ellenoriz(mappa, g)
+            assert rendben == (not vart) and vart in '\n'.join(ki), ki
+        # a jó sor átmegy; a napló oszlopai nem változnak, a próba az `indok`-ban áll
+        var(*be(dict(jo, proveniencia='manual'), 'hibas::Jób 31:30::gepi'))
+        n = B.Naplo.olvas(naplo_ut(g))
+        assert n.sorok[0]['indok'] == 'teszt | régi alak próbája: hibas::Jób 31:30::gepi', n.sorok
+        mer(g, 'l1')
+        # nem héber régi alak: a mező mondja ki, hogy nem kereshető
+        kod, ki = be(cs('beta', 'BETA', proveniencia='manual'), 'hibas::1Móz 1:1::gepi', lanc='l2')
+        assert kod == 1 and 'regi_proba_alak=1' in ki, ki
+        var(*be(cs('beta', 'BETA', proveniencia='manual'), 'hibas::G0001 sz1::nem_keresheto: magyar szöveg', lanc='l2'))
+
+
+def test_q2_regi_lista_valtozatlan():
+    """A `regi_proba` nélküli eddigi lista naplója és táblája bájtra ugyanaz, mint a mező bevezetése előtt; a mező nélküli
+    napló visszajátszható és mérhető."""
+    with ideiglenes_repo() as g:
+        *_x, jo = _sece_repo(g)
+        var(*beolvaszt(g, [jo], '--ir'))
+        s = B.Naplo.olvas(naplo_ut(g)).sorok
+        assert tuple(s[0]) == B.NAPLO_OSZLOPOK and s[0]['indok'] == 'teszt' and len(s) == 1, s
+        # a napló régi sora akkor is mérhető, ha a mai kapun új sorként próba kellene hozzá
+        regi = _atir(naplo_ut(g), REGI_PROV, 'manual')
+        assert regi
+        mer(g, 'l1')
+        var(*cli(g, 'visszajatszas', naplo_ut(g)))
+        vissza(g, 'l1-00001')
+        mer(g, 'l1')
+
+
+def test_q3_regi_alak_kereses():
+    """A gépi keresés határai: ékezet és holam-írásmód nem számít, a magánhangzó igen; több szó sorrendben."""
+    j = B.Jegyzek.betolt(GYOKER)
+
+    def van(regi, hely):
+        t = B.regi_alak_helyen(regi, hely, j)
+        return t and t[0]
+    assert van(BRESIT, '1Móz 1:1') and van('ראשית', '1Móz 1:1') and van('אֱלֹהִים', '1Móz 1:1')
+    assert van('בָּמָה', 'Ez 36:2') and van('שַׂר', 'Jer 29:2') and not van('שַׁר', 'Jer 29:2')
+    assert van('שָׂרֵי יְהוּדָה', 'Jer 29:2') and van('יְהוּדָה שָׂרֵי', 'Jer 29:2') is False
+    assert van('הַשָּׁמַיִם,', '1Móz 1:1')
+    for regi, hely in (('Gen 1:1', '1Móz 1:1'), ('בנה Gen', '1Móz 1:1'), ('שַׂר', 'H0001/5'), ('beta', '1Móz 1:1')):
+        assert B.regi_alak_helyen(regi, hely, j) is None, regi
 
 
 def main(argv=None):

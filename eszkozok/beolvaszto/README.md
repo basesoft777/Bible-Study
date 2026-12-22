@@ -62,6 +62,19 @@ Tanúság csak a `tanuk.tsv` `idezet_oszlopok` mezőjében felsorolt oszlop (met
 
 Okkódok: `tanu_nelkul`, `egytanus`, `nincs_szerkesztett`, `ellentmondo`, `tanu_ismeretlen`, `idezet_nincs_meg`, `alak_hibas`; az elavulás-őré `elavult`; a mért tanúé lent.
 
+## A régi alak próbája (`regi_proba`)
+
+Új tartalmi cserénél kötelező záró oszlop (a `cella_hash` előtt): megnézte-e valaki, hogy a **régi** alak nem valódi-e. A tanúk csak az új alakot igazolják; a KI23.2-ben ezért 14 cserét vissza kellett vonni. Alakja: `<eredmény>::<hely; hely>::<keresés>`, pl. `hibas::Jób 31:30; Jób 31:28::gepi`.
+
+- Eredmény: `hibas`, `valos_hely` vagy `nem_eldontheto`. Beírni csak a `hibas` sort lehet.
+- Helyek: a megnézett bibliai helyek (vagy más forráshely), `;`-vel. Minden olyan hely ide való, ahol a régi alak valódi megfelelő lehet, nem csak a csere saját tanúhelye.
+- Keresés: `gepi`, vagy ahol géppel nem kereshető, `nem_keresheto: <miért>`. Géppel az a héber `regi` kereshető, amelynek helye a TAHOT-ban vagy a Maculában megvan; ilyenkor a `nem_keresheto` nem fogadható el.
+
+A kapu a kereshető régi alakot maga is megkeresi a megadott helyek teljes versében, a Strong nélküli Macula-soroknál is (egy szó: szótő, morféma vagy egész szó, pontozással; több szó: mássalhangzóval, sorrendben), és találatnál elutasít. Okkódok: `regi_proba_hianyzik`, `regi_proba_alak`, `regi_proba_nem_hibas`, `regi_alak_valos`.
+
+- Nem kell az alaki sorhoz (vegyes listában `-`), és a 2026-12-22-ig (`proveniencia`, `ts=`) készült sorhoz; a `manual` vagy dátum nélküli sor újnak számít. A naplót, a visszajátszást és az utómérést a mező nem érinti; az új sor próbája a napló `indok` mezőjének végére kerül.
+- **Korlát:** a gép csak a megadott helyeken keres; azt, hogy a helyek listája teljes-e, nem látja. A vers más szavára eső találat is elutasít: a KI23.2 száz élő sorából öt ilyen volna.
+
 ## Mért tanú (D62)
 
 A szerkesztő döntése (2026-12-22: „elég”; „ha 98% elér ez "smoke-visszakövetés" szerintem elfogadhatjuk atnúnak”): egy gépi visszakövető módszer tanú, ha a mért találati aránya legalább 98%. A módszerek jegyzéke a `mert_tanuk.tsv`; egy sor egy módszer egy hibafajtára. Tanútétel: `NÉV@98.7::hely::igazol::idézet`, ahol az arány a hibafajtán mért arány, egy tizedesre lefelé kerekítve (`fajta_helyes / fajta_osszes`), az idézet pedig a módszer soronkénti eredménytáblájában (`ut`) áll a `hely` alatt.
@@ -90,7 +103,7 @@ A mért tanú gépi, nem szerkesztett, és alapból a két tanú egyike. **Magá
 A szerkesztő döntése (2026-12-22: „mehet igy”): a géppel újraszámolható, tisztán alaki javítás tanú nélkül bemehet; tartalmi cseréhez továbbra is két tanú kell. A `tanuk` mező ilyenkor `ALAKI::<szabály>`, más tétel nem állhat mellette. A szabályok zárt listája az `alaki_szabalyok.py`, szabályonkénti hatókörrel (`HATOKOR`):
 
 - `adat/forditasok.tsv`, `szotar=Thayer`, `forditas_hu`: `nevalak`, `idezojel` (egy csere a teljes külső idézőjelpár), `zarojel_szokoz`, `et_torles` (az `[ET]` jel és az előtte álló egy szóköz törlése; D62 7.). Az `et_torles` cseréjének `regi` mezője pontosan ` [ET]`, az `uj` üres.
-- `adat/bdb_szakaszok.tsv`, `szoveg`: `geres_hely` (a héber futam első szava elé került ׳ a szó végére; D62 7.). A futam belsejében tilos: a „ד ׳בנה” sorban a jel a ד rövidítéséé. A csere pontosan egy szó (`׳בנה` → `בנה׳`). 2026-12-22-én 9251 helyen, 5675 szakaszban lép; a KI23.10 `heber_sorrend` / `jelolt_marad` soraiból 8947-ben, és ebből 8945-ben a javaslattal egyezik (a két H4984-sor kihagyásjele tér el).
+- `adat/bdb_szakaszok.tsv`, `szoveg`: `geres_hely` (a héber futam első szava elé került ׳ a szó végére; D62 7.). A futam belsejében tilos: a „ד ׳בנה” sorban a jel a ד rövidítéséé. A csere pontosan egy szó (`׳בנה` → `בנה׳`). Az `adat/bdb_szakaszok.tsv` 9251 helyén, 5675 szakaszában lép; az `adat/bdb_forras_javitas.tsv` `heber_sorrend` / `jelolt_marad` soraiból 8947-ben, és ebből 8945-ben a javaslattal egyezik, a két H4984-sor kihagyásjele tér el (`scope=bdb_szakaszok.szoveg | forras=teszt_beolvaszto.py test_z3_geres_valodi_adat | ts=2026-12-22`).
 
 A beolvasztó a cella akkori szövegéből maga számolja újra a szabályt, és csak a helyre és bájtra azonos cserét engedi be; a visszajátszás és az utómérés ugyanezt minden alaki naplósoron megismétli. Okkódok: `alaki_ismeretlen`, `alaki_hatokor`, `alaki_nem_szabaly`.
 
@@ -102,9 +115,9 @@ Nem alaki, bár a lapgen ma szabályból végzi, ezért két tanút kér:
 
 A meglévő szabály nem módosítható, ha már napló hivatkozik rá, mert az utómérése bukna; új viselkedés új szabálynévvel kerül be. Azonos alaki csere később is beadható (a már átírt helyre a szabály nem ad szerkesztést). Tartalmi sor nem vonható vissza, amíg a cellában utána írt alaki sor él.
 
-A Thayer mai 3866 cseréjéből 2443 alaki (idézőjel 1798 jel, névalak 637, zárójel-szóköz 8), 1423 tartalmi (B78 708, árva „>” 342, héber szórend 316, kétséges névalak 53, héber betűs idézőjelpár 4 jel). A mai adaton, a tartalmi sorok nélkül 1541 alaki csere menne be 1153 szakaszban (az idézőjelpár itt egy csere).
+A Thayer mai 3866 cseréjéből 2443 alaki (idézőjel 1798 jel, névalak 637, zárójel-szóköz 8), 1423 tartalmi (B78 708, árva „>” 342, héber szórend 316, kétséges névalak 53, héber betűs idézőjelpár 4 jel). A mai adaton, a tartalmi sorok nélkül 1541 alaki csere menne be 1153 szakaszban (az idézőjelpár itt egy csere). Az `et_torles` ezen felül, külön mérve 403 csere 259 szakaszban (`scope=Thayer forditas_hu | forras=thayer_proba.py | ts=2026-12-22`); mind a 259 szakasz angol forrásában ugyanannyi `[ET]` áll.
 
-**A Thayer-lánc (KI23.4) előtt rendezendő:** az alaki cserék után 20 B78-sor `hibas_alak`-ja nem illeszkedik, és a lapgen ott megállna; 194 szakaszban megváltozna az olvasói glossza, mert a kiválasztó csak a „…” idézetet ismeri jelentésnek.
+**A Thayer-lánc (KI23.4) előtt rendezendő:** az alaki cserék után 20 B78-sor `hibas_alak`-ja nem illeszkedik, és a lapgen ott megállna; az `et_torles` után további 403 (ezek ma ugyanazt a jelet törlik, tehát vele együtt kerülnek ki); 194 szakaszban megváltozna az olvasói glossza, mert a kiválasztó csak a „…” idézetet ismeri jelentésnek.
 
 ## Napló
 
