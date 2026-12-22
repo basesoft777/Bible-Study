@@ -15,8 +15,10 @@ Egy szótári hibahelyre négy réteget mér a valódi megjelenítő függvénye
 - Az ismeretlen könyvű vagy bizonytalan alakú hely (tartomány belseje, „és” utáni vers, latin betűhöz tapadt szám,
   „1Móz 24,11”, a `ma` szórészletként) kétes, tehát `H`.
 - „(héber számozás: f:v)” jelölésnél a hely azonossága a héber szám.
-- A cikk Károli-számozású: ha a Károli-szám a tábla vagy a `helyes` szerint eltér, és a cikk a héber számot jelölés
-  nélkül írja, `R` (a többi rétegben a héber szám a jó).
+- A cikk Károli-számozású. A héber számhoz tartozó Károli-számot a `Karoli_versmegfeleltetes.tsv` kitöltött
+  `igehely_mt` mezője adja: ha a cikk mást ír (a héber számot jelölés nélkül, vagy rossz Károli-számot), `R`.
+  Ahol a mező üres, `J` csak akkor lehet, ha a TAHOT a kiírt számon igazolja a szócikk szavát; különben `H`. A
+  Macula `karoli` oszlopa nem forrás, mert részben ebből a hiányos táblából készült.
 - Ha a `ma` az alapállapot egyik nyers rétegében sem állt: minden réteg `H` (elírás?).
 - Jó helynél a TAHOT/TAGNT tanú jelzés (az okban), nem ítélet.
 

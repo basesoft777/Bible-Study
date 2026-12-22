@@ -349,15 +349,66 @@ class Javitokor(unittest.TestCase):
         self.assertEqual({x[0] for x in itelet.ertekel(h, alap, mert, {}).values()}, {'H'})
 
     def test_h0056_karoli_szabaly(self):
+        """A szabály három esete, és a hiányzó pár: soha nem néma."""
         h = itelet.Hely('BDB', 'H0056', '1Sám 3:26', 'Ézs 3:26')
         k = {('Ézs', 3, 26): {(3, 27)}}
-        self.assertTrue(itelet.karoli_hiba(h, 'kapuk Ézs 3:26; föld Ézs 24:4', k))      # jelöletlen héber
-        self.assertFalse(itelet.karoli_hiba(h, 'kapuk Ézs 3:27', k))                    # Károli-szám
-        self.assertFalse(itelet.karoli_hiba(h, 'kapuk Ézs 3:27 (héber számozás: 3:26)', k))
-        self.assertFalse(itelet.karoli_hiba(h, 'kapuk Ézs 3:26', {('Ézs', 3, 26): {(3, 26)}}))
-        self.assertFalse(itelet.karoli_hiba(h, 'kapuk Ézs 3:26', {}))
+        self.assertEqual(itelet.karoli_hiba(h, 'kapuk Ézs 3:26; föld Ézs 24:4', k), 'R')     # jelöletlen héber
+        self.assertIsNone(itelet.karoli_hiba(h, 'kapuk Ézs 3:27', k))                        # Károli-szám
+        self.assertIsNone(itelet.karoli_hiba(h, 'kapuk Ézs 3:27 (héber számozás: 3:26)', k))
+        self.assertIsNone(itelet.karoli_hiba(h, 'kapuk Ézs 3:26', {('Ézs', 3, 26): {(3, 26)}}))
+        self.assertEqual(itelet.karoli_hiba(h, 'kapuk Ézs 3:26', {('Ézs', 3, 26): set()}), 'H')   # ismeretlen pár
+        self.assertEqual(itelet.karoli_hiba(h, 'kapuk Ézs 3:28 (héber számozás: 3:26)', k), 'R')   # rossz Károli-szám
+        self.assertIsNone(itelet.karoli_hiba(h, 'kapuk Ézs 3:26', {}))                       # Újszövetség: nincs bejegyzés
         zarojel = itelet.Hely('BDB', 'H0056', '1Sám 3:26', 'Ézs 3:26 (Károli 3:27)')
-        self.assertTrue(itelet.karoli_hiba(zarojel, 'kapuk Ézs 3:26', None))
+        self.assertEqual(itelet.karoli_hiba(zarojel, 'kapuk Ézs 3:26', None), 'R')
+
+    def test_hianyos_versmegfeleltetes(self):
+        """A vak próba lelete: a tábla `igehely_mt` mezője több könyvnél üres. Üres cellánál jó csak az lehet, amit a
+        TAHOT a kiírt számon igazol; különben nem mérhető."""
+        def cikk(helyes, celok, szoveg, versek=()):
+            h = itelet.Hely('BDB', 'H0001', '1Móz 50:40', helyes)
+            nyers = {'t': '1Móz 50:40'}
+            kesz = {'t': helyes}
+            return itelet.ertekel(h, {'angol': nyers, 'magyar': nyers, 'cikk': nyers, 'olvaso': {'hu': '', 'en': ''}},
+                                  {'angol': kesz, 'magyar': kesz, 'cikk': {'t': szoveg}, 'olvaso': {'hu': helyes, 'en': ''}},
+                                  {}, celok, versek)['cikk'][0]
+        ismert, ures = {('Mal', 3, 19): {(4, 1)}}, {('Mal', 3, 19): set()}
+        self.assertEqual(cikk('Mal 3:19', ismert, 'Mal 3:19'), 'R')
+        self.assertEqual(cikk('Mal 3:19', ismert, 'Mal 4:1 (héber számozás: 3:19)'), 'J')
+        self.assertEqual(cikk('Mal 3:19', ismert, 'Mal 4:1'), 'J')                             # a Károli-szám
+        self.assertEqual(cikk('Mal 3:19', ures, 'Mal 3:19'), 'H')
+        self.assertEqual(cikk('Mal 3:19', ures, 'Mal 3:19', ['Mal 4:1']), 'H')
+        self.assertEqual(cikk('Mal 3:19', ures, 'Mal 4:1 (héber számozás: 3:19)', ['Mal 4:1']), 'J')
+        self.assertEqual(cikk('Mal 3:19', ures, 'Mal 4:2 (héber számozás: 3:19)', ['Mal 4:1']), 'H')
+        self.assertEqual(cikk('Mal 1:3', {('Mal', 1, 3): set()}, 'Mal 1:3', ['Mal 1:3']), 'J')  # azonos szám, igazolva
+
+    def test_a_macula_karoli_oszlopa_nem_forras(self):
+        """A Macula `karoli` oszlopa a hiányos táblából is készült: a mérő nem olvashatja."""
+        import meres
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'konkordancia'))
+            for nev, sz in (('Karoli_versmegfeleltetes', 'igehely_karoli\tigehely_kjv\tigehely_mt\nMal 4:1\t4:1\t\n'
+                                                         'Ézs 3:27\t\t3:26\n'),
+                            ('Macula_heber_Mal', 'ref\tkaroli\tallapot\nMAL 3:19!1\tMal 4:1\trendben\n'),
+                            ('TAHOT_kivonat', 'Igehely\tStrong-szám\nMal 4:1\tH0001\nÉzs 3:27\tH0056a\n'),
+                            ('BDB_strong_alias', 'masodlagos_strong\ttabla_strong\n')):
+                with open(os.path.join(d, 'konkordancia', nev + '.tsv'), 'w', encoding='utf-8') as f:
+                    f.write(sz)
+            fa = meres.Fa.__new__(meres.Fa)
+            fa.gy, fa._tablak, fa._cs = d, {}, {}
+            parok, versek = fa.karoli([{'szotar': 'BDB', 'strong': 'H0056',
+                                        'hivek': [['Mal', 3, 19], ['Ézs', 3, 26], ['Mt', 1, 1]]}])
+        self.assertEqual(parok, {'BDB|H0056|Mal 3:19': [], 'BDB|H0056|Ézs 3:26': ['3:27']})
+        self.assertEqual(versek, {'H0056': ['Ézs 3:27']})
+
+    def test_sece_ketszer_allo_elem(self):
+        """G3474: a hibás elem kétszer áll, a lapgenerátor a javítottat ismétlés nélkül egyszer írja ki."""
+        h = itelet.Hely('SECE', 'G3474', 'שָׂכַל', 'סָכָל')
+        rossz = {'t': 'Hebrew: נָבָל, שָׂכַל, שָׂכַל Derivation: x'}
+        x = {'x': 'nincs'}
+        ki = itelet.ertekel(h, {'angol': rossz, 'magyar': x, 'cikk': x, 'olvaso': rossz},
+                            {'angol': rossz, 'magyar': x, 'cikk': {'lista': ['נָבָל', 'סָכָל']}, 'olvaso': rossz}, {})
+        self.assertEqual((ki['angol'][0], ki['cikk'][0], ki['olvaso'][0]), ('R', 'J', 'R'))
 
     def test_lanc_karoli_a_cikkben(self):
         kod, ki = self.lanc('kapuk 1Sám 3:26 ott', '1Sám', 'Ézs', karoli={'BDB|H0001|Ézs 3:26': ['3:27']})

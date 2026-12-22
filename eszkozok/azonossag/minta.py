@@ -61,6 +61,8 @@ def szamozas(lista):
               '(ebből a nyers magyarban nem áll: %d)'
               % (nev, '' if szavak is None else ' (%d szó)' % len(szavak), len(biztos), len({x[0] for x in biztos}),
                  len(kettos), sum(1 for x in kettos if not x[6])))
+        ism = [x for x in e['ismeretlen'] if szavak is None or x[0] in szavak]
+        print('  jelöletlen szám üres `igehely_mt` mellett, amelyet a TAHOT sem igazol (nem mérhető): %d' % len(ism))
     print('ismeretlen könyvű, ezért nem számolt, eltérő számú hely: %d' % e['ketes'])
     if lista:
         with open(lista, 'w', encoding='utf-8', newline='') as f:

@@ -91,6 +91,10 @@ def tsv(ut):
     return fej, ki
 
 
+# a táblák egy része a Siralmakat „Sir”-nek rövidíti; a BDB szövegében a „Sir” a Sirák könyve
+_MT_KONYV = {'Sir': 'JSir'}
+
+
 class Fa:
     """A `--gyoker` fa: nyers táblák, lapgen-függvények, olvasó-adatbázis; lustán."""
 
@@ -317,27 +321,55 @@ class Fa:
 
     # --- héber -> Károli ---
     def mt_karoli(self):
-        """{(könyv, "f:v" héber): {"f:v" a Károliban}} a versmegfeleltetésből."""
+        """{(könyv, "f:v" héber): {"f:v" a Károliban}} a versmegfeleltetés kitöltött `igehely_mt` mezőiből. A tábla
+        hiányos: ahol üres, a pár nem ismert. A Macula `karoli` oszlopa nem forrás, mert részben ebből a táblából
+        készült (`eszkozok/f17/macula_kk.py`)."""
         if 'mt' not in self._cs:
-            mt = {}
+            mt, konyvek = {}, set()
             for r in self.tabla('konkordancia/Karoli_versmegfeleltetes.tsv'):
+                konyv, kar = r['igehely_karoli'].rsplit(' ', 1)
                 if r.get('igehely_mt'):
-                    konyv, kar = r['igehely_karoli'].rsplit(' ', 1)
-                    mt.setdefault((konyv, r['igehely_mt']), set()).add(kar)
-            self._cs['mt'] = mt
+                    mt.setdefault((_MT_KONYV.get(konyv, konyv), r['igehely_mt']), set()).add(kar)
+            for vers in self.tahot():
+                konyv = vers.rsplit(' ', 1)[0]
+                konyvek.add(_MT_KONYV.get(konyv, konyv))
+            self._cs['mt'], self._cs['mt_konyvek'] = mt, konyvek
         return self._cs['mt']
 
+    def tahot(self):
+        """{Károli-vers: a héber szavak Strong-számai} a TAHOT-ból."""
+        if 'tahot' not in self._cs:
+            d = {}
+            for r in self.tabla('konkordancia/TAHOT_kivonat.tsv'):
+                m = re.match(r'H\d+', r['Strong-szám'])
+                d.setdefault(r['Igehely'], set()).add(m.group(0) if m else r['Strong-szám'])
+            self._cs['tahot'] = d
+        return self._cs['tahot']
+
+    def szo_versei(self, strong):
+        """A Károli-számozású versek („könyv f:v”), amelyekben a TAHOT szerint a szócikk szava (vagy aliasa) áll."""
+        if 'szo_versei' not in self._cs:
+            d = {}
+            for vers, szavak in self.tahot().items():
+                konyv, fv = vers.rsplit(' ', 1)
+                for x in szavak:
+                    d.setdefault(x, []).append('%s %s' % (_MT_KONYV.get(konyv, konyv), fv))
+            self._cs['szo_versei'] = d
+        return sorted({v for x in self.alias(strong) for v in self._cs['szo_versei'].get(x, ())})
+
     def karoli(self, helyek):
-        """{"SZOTAR|STRONG|könyv f:v": ["f:v", ...]}: a BDB héber számainak Károli-számai a tábla szerint."""
-        ki = {}
+        """({"SZOTAR|STRONG|könyv f:v": ["f:v", ...]}, {strong: a szó Károli-versei}) a BDB ószövetségi helyeire; üres
+        lista: a tábla cellája üres, a pár nem ismert. Az Újszövetségnél nincs bejegyzés."""
+        ki, versek = {}, {}
         for h in helyek:
             if h['szotar'] != 'BDB':
                 continue
+            versek[h['strong']] = self.szo_versei(h['strong'])
             for k, f, v in h['hivek']:
-                cel = self.mt_karoli().get((k, '%d:%d' % (f, v)))
-                if cel:
+                cel = self.mt_karoli().get((k, '%d:%d' % (f, v)), set())
+                if k in self._cs['mt_konyvek']:
                     ki['BDB|%s|%s %d:%d' % (h['strong'], k, f, v)] = sorted(cel)
-        return ki
+        return ki, versek
 
     # --- számozás-számláló ---
     def szamozas(self):
@@ -350,7 +382,7 @@ class Fa:
             for c in celok:
                 if c != hiv:
                     kepek.setdefault(konyv, set()).add(c)
-        sorok, hibak, ketes = [], [], 0
+        sorok, hibak, ketes, ismeretlen = [], [], 0, []
         strongok = sorted(self.csoport('adat/bdb_szakasz_hu.tsv', 'strong'))
         for st in strongok:
             c = self.cikk('BDB', st)
@@ -358,6 +390,7 @@ class Fa:
                 hibak.append([st, c.get('h') or c.get('x')])
                 continue
             nyers = self.magyar('BDB', st).get('t', '')
+            szoe = set(self.szo_versei(st))
             nyers_h = {(h.konyv, h.fej, h.vers) for h in elemzo.hivatkozasok(nyers)}
             for h in elemzo.hivatkozasok(c['t']):
                 if h.eredeti:
@@ -368,28 +401,25 @@ class Fa:
                     ketes += bool(cel and hiv not in cel)
                     continue
                 cel = mt.get((h.konyv, hiv))
+                if not cel and h.konyv in self._cs['mt_konyvek'] and '%s %s' % (h.konyv, hiv) not in szoe:
+                    ismeretlen.append([st, h.konyv, h.fej, h.vers])
                 if cel and hiv not in cel:
                     sorok.append([st, h.konyv, h.fej, h.vers, sorted(cel), hiv in kepek.get(h.konyv, ()),
                                   (h.konyv, h.fej, h.vers) in nyers_h])
-        return {'strongok': len(strongok), 'sorok': sorok, 'hibak': hibak, 'ketes': ketes}
+        return {'strongok': len(strongok), 'sorok': sorok, 'hibak': hibak, 'ketes': ketes, 'ismeretlen': ismeretlen}
 
     # --- tanú ---
     def tanuk(self, helyek):
         """{"SZOTAR|STRONG|könyv f:v": 'igen' / 'nem' / 'nincs ilyen vers'}: TAHOT (H) / TAGNT (G), Károli-számozás;
         a BDB maszoréta száma a versmegfeleltetéssel is."""
         jelolt = {}
-        mt = None
+        vissza = {v: k for k, v in _MT_KONYV.items()}
         for h in helyek:
             for k, f, v in h['hivek']:
                 versek = {'%s %d:%d' % (k, f, v)}
                 if h['szotar'] == 'BDB':
-                    if mt is None:
-                        mt = {}
-                        for r in self.tabla('konkordancia/Karoli_versmegfeleltetes.tsv'):
-                            if r.get('igehely_mt'):
-                                konyv = r['igehely_karoli'].rsplit(' ', 1)[0]
-                                mt.setdefault((konyv, r['igehely_mt']), set()).add(r['igehely_karoli'])
-                    versek |= mt.get((k, '%d:%d' % (f, v)), set())
+                    versek |= {'%s %s' % (k, x) for x in self.mt_karoli().get((k, '%d:%d' % (f, v)), ())}
+                versek = {vissza.get(x.rsplit(' ', 1)[0], x.rsplit(' ', 1)[0]) + ' ' + x.rsplit(' ', 1)[1] for x in versek}
                 jelolt['%s|%s|%s %d:%d' % (h['szotar'], h['strong'], k, f, v)] = (h['strong'], versek)
         ki = {}
         for betu, rel in (('H', 'konkordancia/TAHOT_kivonat.tsv'), ('G', 'konkordancia/TAGNT_kivonat.tsv')):
@@ -487,7 +517,7 @@ def main():
         ki['retegek'] = {'%s|%s' % (h['szotar'], h['strong']): fa.retegek(h['szotar'], h['strong'])
                          for h in feladat['helyek']}
         ki['tanu'] = fa.tanuk(feladat['helyek'])
-        ki['karoli'] = fa.karoli(feladat['helyek'])
+        ki['karoli'], ki['szo_versei'] = fa.karoli(feladat['helyek'])
     kimenet.write(json.dumps(ki, ensure_ascii=False))
 
 

@@ -16,6 +16,7 @@ sys.stderr.reconfigure(encoding='utf-8')
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import elemzo  # noqa: E402
+import itelet  # noqa: E402
 
 NAPLO_MAPPA = 'naplok/BEOLVASZTAS'
 NAPLO_CIM = '# BEOLVASZTÁSI NAPLÓ'
@@ -566,15 +567,15 @@ def negy_szam(gyoker, lanc, mero, olvaso_gyar=None, fajlok=None, alap_mero_gyar=
         szamok = {n: [0, 0, collections.Counter()] for n in ('angol', 'magyar', 'cikk', 'olvaso')}
         hibak = []
 
-        def jegyez(nev, h, itelet, ok):
-            if itelet == '-':
+        def jegyez(nev, h, jegy, ok):
+            if jegy == '-':
                 szamok[nev][2][ok] += 1
                 return
             szamok[nev][1] += 1
-            if itelet == 'J':
+            if jegy == 'J':
                 szamok[nev][0] += 1
             else:
-                hibak.append('%s %s %s %s: %s %s' % (nev, h.azon, h.szotar, h.strong, itelet, ok))
+                hibak.append('%s %s %s %s: %s %s' % (nev, h.azon, h.szotar, h.strong, jegy, ok))
 
         for h in hl:
             c = cellak[h.cella]
@@ -638,10 +639,10 @@ def negy_szam(gyoker, lanc, mero, olvaso_gyar=None, fajlok=None, alap_mero_gyar=
                 if h.szotar == 'BDB':
                     hivek = elemzo.hivatkozasok(r['t'])
                     for k, f, v in sorted(uj):
-                        cel = karoli.get((h.strong, k, f, v))
-                        if cel and (f, v) not in cel and any(
-                                x.konyv == k and (x.fej, x.vers) == (f, v) and not x.eredeti for x in hivek):
-                            e = ('R', 'jelölés nélküli héber szám, a Károliban más vers: %s %d:%d' % (k, f, v))
+                        jel = itelet.szam_hiba((k, f, v), karoli.get((h.strong, k, f, v)), hivek,
+                                               eredmeny.get('szo_versei', {}).get(h.strong, ()))
+                        if jel and e[0] != 'R':
+                            e = (jel, '%s: %s %d:%d' % (itelet.KAROLI_HIBA[jel], k, f, v))
                 jegyez('cikk', h, *e)
             # olvasó
             r = retegek['olvaso']

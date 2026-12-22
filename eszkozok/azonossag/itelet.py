@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 """Az ítélet egy helyre: (szótár, strong, ma, helyes) a négy rétegen. Ítéletek: R rossz, J jó, H hiányzik vagy nem
 mérhető (mindig bukás), - nem értelmezhető. Tiszta függvények: a rétegszövegeket a mérő adja."""
+import copy
 import os
 import sys
 
@@ -109,18 +110,47 @@ def ma_nem_allt(hely, alap):
     return bool(ertekek) and not any(e[0] or e[2] for e in ertekek)
 
 
-def karoli_hiba(hely, szoveg, karoli):
-    """A cikk Károli-számozású: ha a `helyes` Károli-száma eltér a hébertől, és a cikk a héber számot jelölés nélkül
-    írja, az rossz. `karoli`: {(könyv, fej, vers) héber: {(fej, vers) a Károliban}}. A `helyes` „(Károli f:v)” része
-    felülírja a táblát; azonos vagy hiányzó megfelelésnél a szabály nem jelez."""
+KAROLI_HIBA = {'R': 'a cikk száma a Károliban más vers (jelölés nélküli héber szám, vagy rossz Károli-szám)',
+               'H': 'a Károli-szám nem ismert (üres `igehely_mt`), és a TAHOT ezen a számon nem igazolja a szót'}
+
+
+def szam_hiba(hiv, celok, hivek, szo_versei=()):
+    """A cikk Károli-számozású. `hiv`: (könyv, fej, vers) héber számmal; `celok`: a Károli-számai {(fej, vers)} a
+    versmegfeleltetésből; üres: a pár nem ismert; None: nincs eltérő számozás (Újszövetség). `szo_versei`: a szócikk
+    szavának Károli-versei a TAHOT-ban („könyv f:v”).
+    Ismert párnál 'R', ha a cikk más számot ír (a héber számot jelölés nélkül, vagy jelöléssel rossz Károli-számot).
+    Ismeretlen párnál 'H', ha a kiírt számon a TAHOT nem igazolja a szót. Rendben: None."""
+    if celok is None:
+        return None
+    kiirt = {(h.fej, h.vers) for h in hivek if h.konyv == hiv[0] and
+             (tuple(hiv[1:]) in h.eredeti if h.eredeti else (h.fej, h.vers) == tuple(hiv[1:]))}
+    if celok:
+        return 'R' if kiirt - set(celok) else None
+    versek = set(szo_versei)
+    return 'H' if any('%s %d:%d' % ((hiv[0],) + x) not in versek for x in kiirt) else None
+
+
+def karoli_hiba(hely, szoveg, karoli, szo_versei=()):
+    """`szam_hiba` a `helyes` helyre; a `helyes` „(Károli f:v)” része felülírja a forrást. `karoli`: {(könyv, fej, vers)
+    héber: {(fej, vers) a Károliban}}."""
     if hely.szotar != 'BDB' or not hely.helyes_hiv:
-        return False
-    konyv, fej, vers = hely.helyes_hiv[0]
-    cel = {(f, v) for _k, f, v in hely.helyes_hiv[1:]} or (karoli or {}).get((konyv, fej, vers))
-    if not cel or (fej, vers) in cel:
-        return False
-    return any(h.konyv == konyv and (h.fej, h.vers) == (fej, vers) and not h.eredeti
-               for h in elemzo.hivatkozasok(szoveg))
+        return None
+    hiv = tuple(hely.helyes_hiv[0])
+    celok = {(f, v) for _k, f, v in hely.helyes_hiv[1:]} or (karoli or {}).get(hiv)
+    return szam_hiba(hiv, celok, elemzo.hivatkozasok(szoveg), szo_versei)
+
+
+def karoli_alakkal(hely, karoli):
+    """A hely másolata, amelynek a `helyes`-e a Károli-számaival is egyezik (a jó helyé is, ott a `ma` ugyanaz)."""
+    if hely.szotar != 'BDB' or not hely.helyes_hiv:
+        return hely
+    konyv = hely.helyes_hiv[0][0]
+    uj = copy.copy(hely)
+    uj.helyes_hiv = hely.helyes_hiv + [(konyv,) + c for c in sorted((karoli or {}).get(tuple(hely.helyes_hiv[0])) or ())
+                                       if (konyv,) + c not in map(tuple, hely.helyes_hiv)]
+    if hely.jo:
+        uj.ma_hiv = uj.helyes_hiv
+    return uj
 
 
 def itel(hely, fo, elvart, mas=None, tanu=None):
@@ -165,9 +195,9 @@ def _fo_mas(reteg, nyers_magyar, szotar):
     return reteg['t'], None
 
 
-def ertekel(hely, alap, mert, tanu, karoli=None):
+def ertekel(hely, alap, mert, tanu, karoli=None, szo_versei=()):
     """{réteg: (ítélet, ok)}. `alap`: a rögzített állapot rétegei (az elvárt darabszámhoz), `mert`: a mért rétegek,
-    `tanu`: {(könyv, fej, vers): 'igen'/'nem'/'nincs ilyen vers'}, `karoli`: lásd `karoli_hiba`."""
+    `tanu`: {(könyv, fej, vers): 'igen'/'nem'/'nincs ilyen vers'}, `karoli`, `szo_versei`: lásd `szam_hiba`."""
     nyers_hu = alap['magyar'].get('t')
     nyers_en = alap['angol'].get('t')
     tanu_ma = tanu_eredmeny(hely.ma_hiv, tanu)
@@ -186,9 +216,15 @@ def ertekel(hely, alap, mert, tanu, karoli=None):
             continue
         nyers, masik = (nyers_en, nyers_hu) if nev == 'angol' or nyers_hu is None else (nyers_hu, nyers_en)
         fo, mas = _fo_mas(r, nyers_hu, hely.szotar)
-        ki[nev] = itel(hely, fo, elvart_darab(hely, nyers, masik), mas, tanu_ma if hely.jo else None)
-        if nev == 'cikk' and 't' in r and karoli_hiba(hely, r['t'], karoli):
-            ki[nev] = ('R', 'jelölés nélküli héber szám, a Károliban más vers')
+        # a megfelelő-listát a lapgenerátor ismétlés nélkül írja ki: a kétszer álló elem egyszer várt
+        elvart = 1 if 'lista' in r else elvart_darab(hely, nyers, masik)
+        # a cikkben a `helyes` Károli-száma is jó alak (a héber számot jelölés nélkül a `karoli_hiba` fogja meg)
+        celhely = karoli_alakkal(hely, karoli) if nev == 'cikk' else hely
+        ki[nev] = itel(celhely, fo, elvart, mas, tanu_ma if hely.jo else None)
+        if nev == 'cikk' and 't' in r and ki[nev][0] != 'R':
+            jel = karoli_hiba(hely, r['t'], karoli, szo_versei)
+            if jel:
+                ki[nev] = (jel, KAROLI_HIBA[jel])
     return ki
 
 

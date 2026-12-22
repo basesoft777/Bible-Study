@@ -57,9 +57,10 @@ def mer_helyek(helyek, allapot_nev):
         karoli = {}
         for c in h.hiv_kulcsok():
             e = mert['karoli'].get('%s|%s %d:%d' % ((k,) + tuple(c)))
-            if e:
+            if e is not None:
                 karoli[tuple(c)] = {tuple(map(int, x.split(':'))) for x in e}
-        it = itelet.ertekel(h, alap['retegek'][k], mert['retegek'][k], tanu, karoli)
+        it = itelet.ertekel(h, alap['retegek'][k], mert['retegek'][k], tanu, karoli,
+                            mert.get('szo_versei', {}).get(h.strong, ()))
         ki.append((h, it, mert['retegek'][k], tanu))
     return ki
 
