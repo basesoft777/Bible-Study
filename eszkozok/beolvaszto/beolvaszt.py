@@ -1455,6 +1455,10 @@ def kulcs_erintkezes(tablak, cserek, nev='csere'):
         talalt = ind.get(tuple(k[o] for o in oszlopok))
         if talalt:
             iro, oszlop = talalt
+            if r['mezo'] in k:
+                raise Hiba('%s %s. sor: a sor a saját kulcsának `%s` oszlopát írja át, ezért a kulcs az átírás után nem erre '
+                           'a sorra illik; a sort olyan oszlopokkal kell megadni, amelyeket a csere nem ír: %s'
+                           % (r.get('_fajl', nev), r.get('_sor', '?'), r['mezo'], r['kulcs']))
             raise Hiba('%s %s. sor: a kulcs `%s` oszlopát ugyanitt a(z) %s %s. sor írja át, ezért a kulcs nem egyértelmű; '
                        'a kulcsoszlopot átíró cserék külön fájlban (és külön `--terv` mappában) adandók be, a többi '
                        'csere utánuk, a mai kulccsal: %s'

@@ -2794,6 +2794,20 @@ def test_x4_mar_beirt_beszurt_sor_utan():
                 assert 'már be van írva (l1-00001)' in ki and pillanat(g) == elotte, ki
 
 
+def test_x5_sajat_kulcsot_iro_sor():
+    """A saját kulcsoszlopát átíró sor egymagában is megáll, a teendőt megnevező üzenettel; állandó kulccsal bemegy."""
+    with ideiglenes_repo() as g:
+        tabla, allando = _ket_cimke(g)
+        r = cs('H0002', 'H0003', tabla=tabla, k=_strong('H0002'), mezo='Strong-szám', tanuk=CIMKE_TANU)
+        elotte = pillanat(g)
+        kod, ki = beolvaszt(g, [r], '--ir')
+        var(kod, ki, 2)
+        assert 'a saját kulcsának `Strong-szám` oszlopát' in ki and 'külön fájlban' not in ki, ki
+        assert pillanat(g) == elotte
+        var(*beolvaszt(g, [dict(r, kulcs=allando['B'])], '--ir'))
+        mer(g, 'l1')
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv[:1] == ['--terv']:
