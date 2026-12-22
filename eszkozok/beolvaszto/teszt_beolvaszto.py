@@ -67,7 +67,7 @@ def terv_ellenoriz(mappa, gyoker=GYOKER):
     jegyzek = B.Jegyzek.betolt(gyoker)
     allapot, elotte = B.Allapot(B.Tablak(gyoker)), B.Tablak(gyoker)     # `elotte`: a mappa előtti állapot
     hibak, csoportok, ossz = [], collections.defaultdict(collections.Counter), 0
-    figyelmeztetes = []
+    figyelmeztetes, terv_cserek = [], []
     for ut in fajlok:
         nev = os.path.basename(ut)
         try:
@@ -90,6 +90,8 @@ def terv_ellenoriz(mappa, gyoker=GYOKER):
             hely = '%s %d. sor' % (nev, r['_sor'])
             dontes = r['dontes']
             csoportok[r['csoport']][dontes] += 1
+            if dontes == 'csere':
+                terv_cserek.append(dict(r, _fajl=nev))
             if h is None:
                 continue
             if kotelezo:
@@ -122,6 +124,10 @@ def terv_ellenoriz(mappa, gyoker=GYOKER):
                 hibak.append('%s: ismeretlen `dontes`: %r' % (hely, dontes))
     if not ossz:
         hibak.append('0 sor a mappában')
+    try:
+        B.kulcs_erintkezes(elotte, terv_cserek)         # a teljes mappára, fájlhatáron át is
+    except B.Hiba as e:
+        hibak.append(str(e))
     ki = ['csoport %s: %s' % (cs or '(üres)', ', '.join('%s=%d' % x for x in sorted(c.items())))
           for cs, c in sorted(csoportok.items())]
     ki += figyelmeztetes + ['HIBA ' + h for h in hibak[:100]]
@@ -2092,6 +2098,103 @@ def test_v16_nem_commitolt_meglevo_lanc():
         commit(g)
         var(*beolvaszt(g, [cs('gamma', 'GAMMA')], '--ir', lanc='l3'))
         mer(g, 'l1', 'l2', 'l3')
+
+
+def _ket_cimke(g):
+    """TAHOT, 1Móz 1:1: A sor H0001, B sor H0002, mindkettő glosszája `in`; -> (tábla, {A, B: Szótő szerinti kulcs})."""
+    tabla = 'konkordancia/TAHOT_kivonat.tsv'
+    ut = os.path.join(g, *tabla.split('/'))
+    sorok = B.fajl_bajtok(ut).decode('utf-8').split('\n')
+    allando = {}
+    for i, nev in ((1, 'A'), (2, 'B')):
+        m = sorok[i].split('\t')
+        m[1], m[5] = 'H000%d' % i, 'in'
+        sorok[i] = '\t'.join(m)
+        allando[nev] = 'Igehely=1Móz 1:1|Szótő=%s' % m[4]
+    with open(ut, 'wb') as f:
+        f.write('\n'.join(sorok).encode('utf-8'))
+    commit(g)
+    return tabla, allando
+
+
+def _strong(szam):
+    return 'Igehely=1Móz 1:1|Strong-szám=%s' % szam
+
+
+def test_x1_kulcsoszlop_egy_fajlban():
+    """Ha a fájl egy kulcsoszlopot is átír, a rá épülő kulcsú sor megáll: különben a B sorra készült csere az A sorba
+    íródna, érvényes hash-sel, zöld utóméréssel."""
+    with ideiglenes_repo() as g:
+        tabla, allando = _ket_cimke(g)
+
+        def atir(nev, a, b, **t):
+            return cs(a, b, tabla=tabla, k=allando[nev], mezo='Strong-szám', **dict(dict(tanuk=CIMKE_TANU), **t))
+
+        def glossza(kulcs_, **t):
+            return cs('in', 'IN', tabla=tabla, k=kulcs_, mezo='Rövid jelentés', tanuk=CIMKE_TANU, **t)
+        b3, a2 = atir('B', 'H0002', 'H0003'), atir('A', 'H0001', 'H0002')
+        elotte = pillanat(g)
+        bukik = [
+            [b3, a2, glossza(_strong('H0002'))],                    # a fájl előtti kulcs, amely utána az A sorra illik
+            [b3, a2, glossza(_strong('H0003'))],                    # az átírás utáni kulcs
+            [glossza(_strong('H0002')), b3, a2],                    # a sorrend nem számít
+            [a2, glossza('Strong-szám=H0002|Szótő=' + allando['A'].split('=')[-1])],
+            [dict(b3, tanuk=''), glossza(_strong('H0002'))],        # az elutasított átíró sor is számít
+        ]
+        o = B.CSERE_OSZLOPOK + ('cella_hash',)
+        for sorok in bukik:
+            hash_sel = [dict(r, cella_hash=_ch('in' if r['mezo'] != 'Strong-szám' else r['regi'])) for r in sorok]
+            for oszlopok, s in ((B.CSERE_OSZLOPOK, sorok), (o, hash_sel)):
+                kod, ki = cli(g, 'beolvaszt', csere_fajl(g, s, oszlopok=oszlopok), '--lanc', 'l1', '--ir',
+                              '--elutasitott', os.path.join(os.path.dirname(g), 'elut.tsv'))
+                var(kod, ki, 2)
+                assert 'a kulcs `Strong-szám` oszlopát ugyanitt' in ki and 'külön fájlban' in ki, ki
+                assert pillanat(g) == elotte
+            # a --terv mód a teljes mappára, fájlhatáron át is
+            mappa = os.path.join(os.path.dirname(g), 'terv')
+            shutil.rmtree(mappa, ignore_errors=True)
+            os.makedirs(mappa)
+            for n, r in enumerate(hash_sel):
+                csere_fajl(g, [dict(r, tanuk=CIMKE_TANU, dontes='csere', csoport='x')],
+                           os.path.join('terv', '%d.tsv' % n), TERV_OSZLOPOK + ('cella_hash',))
+            rendben, ki = terv_ellenoriz(mappa, g)
+            assert not rendben and 'ugyanitt a(z)' in '\n'.join(ki), ki
+        # nem érintkező kulcs mehet; a két fájlra bontott út a szándékolt sorba ír
+        var(*beolvaszt(g, [b3, glossza(_strong('H0001'))], '--ir'))
+        assert cella(g, tabla, allando['A'], 'Rövid jelentés') == 'IN'
+        var(*beolvaszt(g, [glossza(_strong('H0003'))], '--ir'))
+        assert cella(g, tabla, allando['B'], 'Rövid jelentés') == 'IN'
+        mer(g, 'l1')
+
+
+def test_x2_atirt_kulcs_ujra_beadva():
+    """A már beírt (hash-sel elavult) átíró sor kiesik, de a vele beadott, régi kulcsú sort akkor is megállítja."""
+    with ideiglenes_repo() as g:
+        tabla, allando = _ket_cimke(g)
+        r = [cs(a, b, tabla=tabla, k=allando[nev], mezo='Strong-szám', tanuk=CIMKE_TANU, cella_hash=_ch(a))
+             for nev, a, b in (('B', 'H0002', 'H0003'), ('A', 'H0001', 'H0002'))]
+        var(*hbeolvaszt(g, r, '--ir'))
+        elotte = pillanat(g)
+        kod, ki = hbeolvaszt(g, r + [cs('in', 'IN', tabla=tabla, k=_strong('H0002'), mezo='Rövid jelentés',
+                                        tanuk=CIMKE_TANU, cella_hash=_ch('in'))], '--ir')
+        var(kod, ki, 2)
+        assert 'ugyanitt' in ki and pillanat(g) == elotte, ki
+
+
+def test_x3_mar_beirt_masik_sorban():
+    """Átcímkézés után a másik sor azonos szövegű, jogos cseréje nem „már be van írva”; a valódi ismétlés igen."""
+    with ideiglenes_repo() as g:
+        r = cs('in', 'IN', tabla='konkordancia/TAHOT_kivonat.tsv', k=_strong('H0002'), mezo='Rövid jelentés',
+               tanuk=CIMKE_TANU)
+        tabla = _atcimkezett(g, r, CIMKE_TANU)              # l1 a B sort írta, utána a H0002 az A sor kulcsa
+        assert cella(g, tabla, _strong('H0002'), 'Rövid jelentés') == 'in'
+        o = B.CSERE_OSZLOPOK + ('cella_hash',)
+        var(*cli(g, 'beolvaszt', csere_fajl(g, [dict(r, cella_hash=_ch('in'))], oszlopok=o), '--lanc', 'l3', '--ir'))
+        assert cella(g, tabla, _strong('H0002'), 'Rövid jelentés') == 'IN'
+        mer(g, 'l1', 'l2', 'l3')
+        kod, ki = beolvaszt(g, [r], '--ir', lanc='l3')
+        var(kod, ki, 2)
+        assert 'már be van írva (l3-00001)' in ki, ki
 
 
 def main(argv=None):

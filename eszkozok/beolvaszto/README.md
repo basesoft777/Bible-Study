@@ -48,6 +48,8 @@ A hash a cella teljes szövegének SHA-1-e (UTF-8, normalizálás nélkül, 40 k
 - Érvényes hash mellett nem illő `regi` listahiba (hiba). Hash nélküli sor úgy viselkedik, mint eddig; a CLI egy sorban kiírja, hány ilyen jött.
 - A `--terv` módban a `cella_hash` elhagyható záró oszlop; ha a fájl bármely sora hordoz hash-t, minden sorban kell (a `nyitott` és `elvetve` sorokban is), a mappa feldolgozása előtti cellához mérve; az elavult ítélet hiba. Hash nélküli fájlra egy figyelmeztető sor jön.
 
+**Kulcsoszlopot átíró csere külön fájlba való.** Ha egy fájl átír egy oszlopot (pl. Strong-szám), és egy másik sorának kulcsa ezt az oszlopot használja úgy, hogy az átírás előtt vagy után az átírt sorra illik, az egész fájl megáll (hiba, a sorrendtől függetlenül); a `--terv` ugyanezt a teljes mappára nézi. Az átírás után a többi csere a mai kulccsal, külön fájlban adandó be. **Korlát:** az átírás előtt készült, külön beadott régi listát a gép nem ismeri fel, mert a `cella_hash` a cella szövegét igazolja, a sor azonosságát nem. Kulcsoszlopot író lánc után a korábban készült listák kulcsait újra kell készíteni.
+
 Javítható táblák: `adat/bdb_*`, `adat/thayer_*`, `adat/forditasok.tsv`, `adat/kulso/lxx_bridge.tsv`, `konkordancia/{SECE_,LSJ_,Karoli_,TAHOT,TAGNT,LXX_,Macula_}*.tsv`.
 
 ## Tanúk
@@ -95,7 +97,7 @@ A megállás két esetben mást tanácsol:
 - Ha az ütköző idegen sorok a `HEAD`-ben még nem állnak, nincsenek commitolva: előbb commitolni kell őket (új láncnál más nem kell; ha a láncnak már van sora, a commit után a csere új láncnévvel adandó be, visszavonáshoz pedig előbb az idegen sor vonandó vissza).
 - Ha a saját lánc egy élő sora ugyanazon a cellán az idegen lánc `alap` commitjának naplójában nincs benne, a két lánc párhuzamosan (külön ágon) írta: egyik sem vonhatja vissza, a javítás új láncnévvel adandó be.
 
-Az idegen napló sorának kulcsa a mérő lánc állapotán oldódik fel; ha ott nem pontosan egy sorra illik (közben egy lánc kulcsoszlopot írt át), az idegen lánc saját visszajátszott állapota adja a sort.
+Az idegen napló sorának tábla-sorát mindig az idegen lánc saját visszajátszása adja: a kulcs abban az állapotban érvényes, amelyben a sor íródott. A „már be van írva” ítélet is erre a sorra szól, nem a kulcs szövegére.
 
 ## Visszajátszás és utómérés
 

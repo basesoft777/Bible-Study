@@ -23,6 +23,7 @@ import collections
 import datetime
 import glob
 import hashlib
+import itertools
 import json
 import os
 import re
@@ -1010,6 +1011,53 @@ def azonosito(lanc, n):
     return '%s-%05d' % (lanc, n)
 
 
+def kulcs_erintkezes(tablak, cserek, nev='csere'):
+    """Hiba, ha egy csere kulcsa olyan oszlopot használ, amelyet ugyanezen cserék egyike ír, és a kulcs az átírás előtti
+    vagy utáni állapotban az átírt sorra illik: ugyanaz a kulcs a két állapotban két külön sort jelenthet, és azonos
+    cellaszövegnél a `cella_hash` sem véd. A sorok sorrendje és a tanúkapu ítélete nem számít. `tablak`: a cserék előtti
+    állapot (nem változik)."""
+    kulcsok = [kulcs_bont(r['kulcs']) for r in cserek]
+    irt = {(r['tabla'], r['mezo']) for r in cserek}
+    fuggok = [(r, k) for r, k in zip(cserek, kulcsok) if any((r['tabla'], o) in irt for o in k)]
+    if not fuggok:
+        return
+    fuggo_oszlopok = {(r['tabla'], o) for r, k in fuggok for o in k}
+    ertekek, irok = {}, {}      # (tábla, sorindex) -> {átírt kulcsoszlop: a cella értékei}, ill. {oszlop: az író csere}
+    for r, k in zip(cserek, kulcsok):
+        if (r['tabla'], r['mezo']) not in fuggo_oszlopok:
+            continue
+        t = tablak.tabla(r['tabla'])
+        if any(o not in t.oszlop for o in list(k) + [r['mezo']]):
+            continue                                            # a hiányzó oszlopot a feldolgozás jelzi
+        for i in t.keres_mind(k):
+            halmaz = ertekek.setdefault((r['tabla'], i), {}).setdefault(r['mezo'], {t.cella(i, r['mezo'])})
+            # a régi és az új alak is; a visszafelé cserélt a már beírt, újra beadott átírásé
+            for x in sorted(halmaz):
+                for a, b in ((r['regi'], r['uj']), (r['uj'], r['regi'])):
+                    halmaz |= {x[:p] + b + x[p + len(a):] for p in (elofordulasok(x, a) if a else ())}
+            irok.setdefault((r['tabla'], i), {}).setdefault(r['mezo'], r)
+    index = {}                  # (tábla, kulcsoszlopok) -> {kulcsértékek: az író csere}
+    for r, k in fuggok:
+        oszlopok = tuple(sorted(k))
+        ind = index.get((r['tabla'], oszlopok))
+        if ind is None:
+            ind = index[r['tabla'], oszlopok] = {}
+            t = tablak.tabla(r['tabla'])
+            for (tabla, i), atirt in ertekek.items():
+                kozos = [o for o in oszlopok if o in atirt]
+                if tabla == r['tabla'] and kozos and all(o in t.oszlop for o in oszlopok):
+                    for x in itertools.product(*(sorted(atirt[o]) if o in atirt else [t.cella(i, o)] for o in oszlopok)):
+                        ind.setdefault(x, (irok[tabla, i][kozos[0]], kozos[0]))
+        talalt = ind.get(tuple(k[o] for o in oszlopok))
+        if talalt:
+            iro, oszlop = talalt
+            raise Hiba('%s %s. sor: a kulcs `%s` oszlopát ugyanitt a(z) %s %s. sor írja át, ezért a kulcs nem egyértelmű; '
+                       'a kulcsoszlopot átíró cserék külön fájlban (és külön `--terv` mappában) adandók be, a többi '
+                       'csere utánuk, a mai kulccsal: %s'
+                       % (r.get('_fajl', nev), r.get('_sor', '?'), oszlop, iro.get('_fajl', nev), iro.get('_sor', '?'),
+                          r['kulcs']))
+
+
 def cserek_alkalmazasa(allapot, cserek, lanc, kezdo, jegyzek=None, kapu=True, nev='csere', elavulas=True,
                       beirt_alaki=None):
     """A cserék sorban. -> (új naplósorok, [(csere-sor, ok-szöveg)] elutasítottak). `kapu=False` csak a próbamódé;
@@ -1020,6 +1068,7 @@ def cserek_alkalmazasa(allapot, cserek, lanc, kezdo, jegyzek=None, kapu=True, ne
     uj_sorok, elutasitott, kezdet = [], [], {}       # kezdet: cellakulcs -> a cella e fájl előtt
     for r in cserek:
         csere_ellenoriz(r, nev)
+    kulcs_erintkezes(allapot.tablak, cserek, nev)
     for r in cserek:
         hely = '%s %s. sor' % (nev, r.get('_sor', '?'))
         h = sor_hash(r) if elavulas else ''
@@ -1497,14 +1546,29 @@ def _csere_azonossag(s):
 
 
 def mar_beirt(gyoker, naplo, naplo_ut):
-    """{csere-azonosság: azon} minden élő cserére, ebben a naplóban és a többi lánc szabványos helyű naplójában."""
+    """{csere-azonosság: [(azon, napló)]} minden élő cserére, ebben a naplóban és a többi lánc szabványos helyű
+    naplójában."""
     ki = {}
     for n in [naplo] + [Naplo.olvas(u) for u in szabvanyos_naplok(gyoker) if not _azonos_ut(u, naplo_ut)]:
         halott = {s['vonatkozik'] for s in n.sorok if s['fajta'] == 'visszavonas'}
         for s in n.sorok:
             if s['fajta'] == 'csere' and s['azon'] not in halott:
-                ki[_csere_azonossag(s)] = s['azon']
+                ki.setdefault(_csere_azonossag(s), []).append((s['azon'], n))
     return ki
+
+
+def _azonos_sorban(gyoker, jeloltek, tabla, kulcs):
+    """A `mar_beirt` jelöltjei közül annak azonosítója, amelyik a kulcs mai sorát írta; None, ha mind másik sort (a
+    kulcsoszlop átírása után ugyanaz a kulcs másik sorra is illhet). Ha a sor nem állapítható meg (a kulcs nem egy sorra
+    illik, vagy a napló nem játszható vissza), a kulcs szövegének egyezése számít."""
+    sorok = tabla.keres_mind(kulcs_bont(kulcs)) if all(o in tabla.oszlop for o in kulcs_bont(kulcs)) else ()
+    for azon, n in reversed(jeloltek):
+        try:
+            if len(sorok) != 1 or _sorindexek(gyoker, n)[azon] == sorok[0]:
+                return azon
+        except Hiba:
+            return azon
+    return None
 
 
 def _mai_cella(tablak, r):
@@ -1544,7 +1608,8 @@ def beolvaszt_keszit(gyoker, csere_ut, lanc, naplo_ut=None, alap=None, elutasito
     utmutatas = ('Ha a szöveg egy másik előfordulásáról van szó, a `regi` és az `uj` hosszabb környezettel adandó '
                  'meg')
     for r in cserek:
-        azon = beirt.get(_csere_azonossag(r))
+        jeloltek = beirt.get(_csere_azonossag(r))
+        azon = _azonos_sorban(gyoker, jeloltek, mai.tabla(r['tabla']), r['kulcs']) if jeloltek else None
         if azon is None:
             continue
         hely = '%s %s. sor' % (os.path.basename(csere_ut), r['_sor'])
@@ -1568,6 +1633,7 @@ def beolvaszt_keszit(gyoker, csere_ut, lanc, naplo_ut=None, alap=None, elutasito
         if not alaki:
             raise Hiba('%s: ez a csere már be van írva (%s). %s' % (hely, azon, utmutatas))
     allapot, munka = _alapbol(gyoker, naplo, naplo_ut, {r['tabla'] for r in cserek})
+    kulcs_erintkezes(allapot.tablak, cserek, os.path.basename(csere_ut))    # a már beírt, kieső sorokkal együtt
     kiesett_sorok = {r['_sor'] for r, _ok in kiesett}
     uj_sorok, elutasitott = cserek_alkalmazasa(allapot, [r for r in cserek if r['_sor'] not in kiesett_sorok], lanc,
                                               len(naplo.sorok) + 1, jegyzek, kapu=True, nev=os.path.basename(csere_ut),
