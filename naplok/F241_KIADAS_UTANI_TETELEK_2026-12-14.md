@@ -358,7 +358,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **javítási terv:** ha a szerkesztő a C5-T1 (a)-t választja (ajánlás): a TEREMT-001 első kiadása külön, lektorral; C5-T2 szerint a próza gazdája javít.
 - **mérce/számláló:** `python eszkozok/d23_szamlalok.py --ok LAPON-BELUL-ELLENTMOND`: TEREMT 896 → 0; kiadas-sor a `kiadasok.tsv`-ben.
 - **döntés-hivatkozás:** DT816 (befagyasztás); C5-T1 eldöntve (D32): TEREMT-001 nem része ennek a kiadásnak; C5-T2 csak a későbbi első kiadás előtt releváns.
-- **forrás:** `naplok/F241_C5_LISTA_2026-12-14.md` 1., 5.3; `naplok/F241_orkesztrator_atado_2026-12-14_delelott.md` 1., 5.
+- **forrás:** `archivum/F241_C5_LISTA_2026-12-14.md` 1., 5.3; `naplok/F241_orkesztrator_atado_2026-12-14_delelott.md` 1., 5.
 
 ## af) C5-H3 (b): a hamis párhuzam példái kánoni rendben mind az 1Móz 1-ből jönnek
 - **ok-azonosító:** nincs (jóváhagyott példakorlát, D25).
@@ -369,7 +369,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **javítási terv:** a C5-lista ajánlása: a példák maradnak a jóváhagyott példakorláttal; a kiválasztás változtatása új kérés, „most nem kell”.
 - **mérce/számláló:** nincs.
 - **döntés-hivatkozás:** D25 (példakorlát); C5-H3 (a szerkesztő elé megy, (b) ajánlás: nem most).
-- **forrás:** `naplok/F241_C5_LISTA_2026-12-14.md` 5.1 C5-H3, 2.1 H11.
+- **forrás:** `archivum/F241_C5_LISTA_2026-12-14.md` 5.1 C5-H3, 2.1 H11.
 
 ## ag) F241-K56 — a csere alapmódjának hatékonysága (három csere mérése)
 - **ok-azonosító:** nincs (folyamat).
