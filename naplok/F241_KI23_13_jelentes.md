@@ -97,6 +97,7 @@ A kétértelműek közül 8 a korábban biztosnak vett 39-ből került át, 6 ú
 - `eszkozok/tsk_kulcs.py`: csak a docstring.
 - `adat/bdb_vers_jelentes.tsv`: generátorral újraírva; 162 054 sorból 8 változik, mind Neh 7:68, és a fejléc. Más tábla nem rögzíti a versmegfeleltetés hash-ét (a `thayer_vers_jelentes.tsv` sem).
 - `adat/hibaokok.tsv`: egy új sor; ez a jelentés.
+- `adat/szamlalo_meresek.tsv` (egy sor) és `naplok/K54_meres/VERSSZAM-MT-HIANY__2026-12-22.tsv`: az új hibaok kötelező mérése (E51). A 925 → 1-et az ellenőr a szerző számlálójával ismételte meg; független mérése a 924 javított versre szól.
 - `naplok/MINOSEG_meres/vak_versszam.tsv`: a minőségőr kötelező vak mintája.
 
 ## 6. Független ellenőrzés
