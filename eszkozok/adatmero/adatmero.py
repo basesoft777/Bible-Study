@@ -730,7 +730,7 @@ class Meres:
                        'egyedi_szakasz': len({(s['strong'], s['szakasz']) for s in l}), 'jelolt': c['jelolt'],
                        'nem_hiba': c['nem_hiba'], 'nyitott': c['nyitott'], 'besorolt': c['besorolt'],
                        'megjegyzes': megj.get(jel, '')})
-        for nev in tb.SZABALYOK_BESOROL + (tb.SZABALY_JELOL,):
+        for nev in tb.SZABALYOK_BESOROL + tb.JELOLO_SZABALYOK:
             l = [s for s in sorok if s['tanu'].endswith('szabaly: ' + nev)]
             c = collections.Counter(s['allapot'] for s in l)
             ki.append({'jel': 'szabaly/' + nev, 'sorok': len(l), 'egyedi_strong': len({s['strong'] for s in l}),

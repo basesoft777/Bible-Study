@@ -121,8 +121,36 @@ def hivatkozas_osztaly(r, ts, lemmak, lxx, usz_konyvek):
 # Szabály szerinti besorolás (F241 KI23.14, D61). A sor nem törlődik: `besorolt` állapotot és a `tanu` mezőben a
 # szabály nevét kapja. A mért pontosság: naplok/THAYER_BELSO_meres/SZABALY_naplo.md. A szomszéd vers kb. fele véletlen,
 # ezért az csak megjegyzés, az állapot `jelolt` marad. Görög alakra nincs szabály.
+# A `strong_nincs_tagnt` csak akkor sorol be, ha a címszó a hivatkozott versben lemmaként vagy szóalakként áll; egyik
+# szabály sem sorol be, ha a szakaszban a hely verse egy „Macc”/„Esdr” sorszámával olvadt egybe („15:2 Macc. 7:9”).
 SZABALYOK_BESOROL = ('lxx_igazolt', 'zsoltar_szamozas', 'strong_nincs_tagnt')
 SZABALY_JELOL = 'szomszed_vers'
+SZABALY_OLVADT = 'konyvszam_olvadt'
+SZABALY_CIMSZO_NINCS = 'strong_nincs_tagnt_cimszo_nincs'
+JELOLO_SZABALYOK = (SZABALY_JELOL, SZABALY_OLVADT, SZABALY_CIMSZO_NINCS)
+
+
+def konyvszam_olvadt(hely, szoveg):
+    """Igaz, ha a szakaszban a hely fejezet:verse után elválasztó nélkül „Macc” vagy „Esdr” áll (az „1 Macc.” egyese
+    versszám lett)."""
+    m = re.search(r' (\d+):(\d+)$', hely)
+    return bool(m) and re.search(r'(?<!\d)%s:%s\s*(?:Macc|Esdr)' % m.groups(), szoveg) is not None
+
+
+def cimszo(szoveg):
+    """A címsor görög címszavának normalizált alakjai: az első szó, és több szónál az egybeírt alak."""
+    szavak = [gorog_norm(x) for x in GOROG_RX.findall(unicodedata.normalize('NFC', szoveg))]
+    return {szavak[0], ''.join(szavak)} if szavak else set()
+
+
+def tagnt_szavak(tar, gy):
+    """{vers: {normalizált lemma(részek) és szóalak}} a TAGNT_kivonat-ból."""
+    ki = collections.defaultdict(set)
+    for r in _sorok(tar, _konk(gy, 'TAGNT_kivonat.tsv'))[1:]:
+        if len(r) > 4:
+            for x in [r[2]] + re.split(r'[+,]', r[4]):
+                ki[r[0]].update(gorog_norm(w) for w in GOROG_RX.findall(unicodedata.normalize('NFC', x)))
+    return ki
 
 
 def _eltol(vers, fejezet, v):
@@ -135,8 +163,12 @@ def _lxx_ben(vers, strong, lemmak, lxx):
     return bool(l) and (int(strong[1:]) in l[0] or bool(lemmak.get(strong, set()) & l[1]))
 
 
-def szabaly_besorolas(osztaly, strong, hely, ts, tagnt_strongok, lemmak, lxx):
-    """(állapot, szabálynév vagy ''). `tagnt_strongok`: a TAGNT-ben bárhol álló Strong-számok halmaza."""
+def szabaly_besorolas(osztaly, strong, hely, ts, tagnt_strongok, lemmak, lxx, cim=frozenset(), szavak=None,
+                      szoveg=''):
+    """(állapot, szabálynév vagy ''). `tagnt_strongok`: a TAGNT-ben bárhol álló Strong-számok halmaza; `cim`: a
+    szócikk címszavának alakjai; `szavak`: a `tagnt_szavak` eredménye; `szoveg`: a hivatkozó szakasz szövege."""
+    if konyvszam_olvadt(hely, szoveg):
+        return 'jelolt', SZABALY_OLVADT
     if osztaly == 'nem_usz_hiv/osz_lxx_ott':
         return 'besorolt', 'lxx_igazolt'
     if osztaly == 'nem_usz_hiv/osz_lxx_nincs_ott' and hely.startswith('Zsolt ') and _lxx_ben(
@@ -144,7 +176,9 @@ def szabaly_besorolas(osztaly, strong, hely, ts, tagnt_strongok, lemmak, lxx):
         return 'besorolt', 'zsoltar_szamozas'
     if osztaly == 'usz_hiv_szo_nincs':
         if strong not in tagnt_strongok:
-            return 'besorolt', 'strong_nincs_tagnt'
+            if cim & (szavak or {}).get(hely, set()):
+                return 'besorolt', 'strong_nincs_tagnt'
+            return 'jelolt', SZABALY_CIMSZO_NINCS
         if any(strong in ts.get(_eltol(hely, 0, d), ()) for d in (-1, 1)):
             return 'jelolt', SZABALY_JELOL
     return 'jelolt', ''
@@ -272,6 +306,13 @@ def meres(tar, gy, folt):
     vt = vers_hivatkozasok(tar, gy)
 
     tagnt_strongok = set().union(*ts.values()) if ts else set()
+    szavak = tagnt_szavak(tar, gy)
+    zsz = szakaszok(tar, gy)
+    szovegek = {(r['strong'], r['sorszam']): r['szoveg'] for r in zsz}
+    cimek = collections.defaultdict(set)         # egy szócikknek több címsora is lehet (G2504: κἀγώ, κἀμέ, κἀμοί)
+    for r in zsz:
+        if r['utvonal'] == 'cim':
+            cimek[r['strong']] |= cimszo(r['szoveg'])
     igazolt = 0
     for r in vt:
         o = hivatkozas_osztaly(r, ts, lemmak, lxx, usz)
@@ -281,7 +322,8 @@ def meres(tar, gy, folt):
         hely = r['karoli_vers'] or '%s %s:%s' % (r['konyv'], r['fejezet'], r['vers'])
         kulcs = '%s sz%s #%s %s' % (r['strong'], r['szakasz'], r['sorszam'], hely)
         tanu = 'TAGNT: %d Strong a versben' % len(ts[r['karoli_vers']]) if r['karoli_vers'] in ts else ''
-        allapot, nev = szabaly_besorolas(o, r['strong'], hely, ts, tagnt_strongok, lemmak, lxx)
+        allapot, nev = szabaly_besorolas(o, r['strong'], hely, ts, tagnt_strongok, lemmak, lxx, cimek.get(r['strong'], set()),
+                                      szavak, szovegek.get((r['strong'], r['szakasz']), ''))
         if nev:
             tanu = '; '.join(x for x in (tanu, 'szabaly: ' + nev) if x)
         ki.append(_sor(o, r['strong'], 'sz' + r['szakasz'], kulcs, hely, hely, allapot,
@@ -291,7 +333,6 @@ def meres(tar, gy, folt):
 
     ismert = ismert_gorog(tar, gy)
     extra['ismert_gorog_alak'] = len(ismert)
-    zsz = szakaszok(tar, gy)
     ossz = 0
     for r in zsz:
         sz = 'sz' + r['sorszam']

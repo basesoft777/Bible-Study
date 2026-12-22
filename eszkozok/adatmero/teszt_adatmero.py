@@ -117,7 +117,8 @@ def proba_szabalyok():
     # KI23.14: a négy szabály
     ts_ = {'Mt 1:2': {'G0001'}}
     lxx_ = {'Zsolt 23:1': ({7}, set())}
-    b = lambda o, st, hely: tb.szabaly_besorolas(o, st, hely, ts_, {'G0001'}, {}, lxx_)
+    b = lambda o, st, hely, sz='': tb.szabaly_besorolas(o, st, hely, ts_, {'G0001'}, {}, lxx_, tb.cimszo('G9999 — δοῦλος'),
+                                                        {'Mt 1:1': {'δουλοσ'}}, sz)
     allit(b('nem_usz_hiv/osz_lxx_ott', 'G0007', 'Zsolt 22:1') == ('besorolt', 'lxx_igazolt'), 'szabály: LXX igazolt')
     allit(b('nem_usz_hiv/osz_lxx_nincs_ott', 'G0007', 'Zsolt 22:1') == ('besorolt', 'zsoltar_szamozas'),
           'szabály: zsoltár eggyel később')
@@ -125,6 +126,12 @@ def proba_szabalyok():
     allit(b('nem_usz_hiv/osz_lxx_nincs_ott', 'G0007', 'Jer 22:1') == ('jelolt', ''), 'szabály: csak zsoltár')
     allit(b('usz_hiv_szo_nincs', 'G9999', 'Mt 1:1') == ('besorolt', 'strong_nincs_tagnt'), 'szabály: Strong nincs')
     allit(b('usz_hiv_szo_nincs', 'G0001', 'Mt 1:1') == ('jelolt', 'szomszed_vers'), 'szabály: szomszéd csak jelöl')
+    allit(b('usz_hiv_szo_nincs', 'G9999', 'Mt 1:7') == ('jelolt', 'strong_nincs_tagnt_cimszo_nincs'),
+          'szabály: a címszó nincs a versben')
+    allit(b('nem_usz_hiv/osz_lxx_ott', 'G0007', '1Móz 15:2', 'Gen 15:2 Macc. 7:9') == ('jelolt', 'konyvszam_olvadt'),
+          'szabály: olvadt könyvszám nem besorolható')
+    allit(b('nem_usz_hiv/osz_lxx_ott', 'G0007', '1Móz 15:2', 'Gen 15:2; 2 Macc. 7:9')[0] == 'besorolt',
+          'szabály: elválasztott Macc besorolható')
     allit(b('usz_hiv_szo_nincs', 'G0001', 'Mt 1:9') == ('jelolt', ''), 'szabály: nem szomszéd')
     allit(b('gorog_ismeretlen', 'G9999', 'x') == ('jelolt', ''), 'szabály: görög alakra nincs')
 
