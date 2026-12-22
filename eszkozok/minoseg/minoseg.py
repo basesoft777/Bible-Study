@@ -78,8 +78,6 @@ KULCSOSZLOPOK = {
     'adat/bdb_forras_javitas.tsv': ('strong', 'sorszam', 'hiba', 'szo_sorszam', 'elofordulas', 'forras_alak'),
     'adat/bdb_igehely_javitas.tsv': ('strong', 'forras_hivatkozas'),
     'adat/sece_betucsere_itelet.tsv': ('strong', 'sece_alak'), 'adat/sece_javitas.tsv': ('strong', 'forras_alak'),
-    'adat/sece_homonim_alsor.tsv': ('gorog_strong', 'heber_strong'),
-    'adat/kulso/lxx_bridge.tsv': ('hebrew_strong', 'greek_strong'),
     'adat/kapcsolatok.tsv': ('forras_igehely', 'cel_igehely'),
 }
 # A napló-kulcs legkisebb mélysége (különben egy `BDB` sor az egész tábla felét fedné).
