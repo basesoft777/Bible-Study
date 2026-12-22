@@ -1960,26 +1960,45 @@ def _csere_azonossag(s):
 
 
 def mar_beirt(gyoker, naplo, naplo_ut):
-    """{csere-azonosság: [(azon, napló)]} minden élő cserére, ebben a naplóban és a többi lánc szabványos helyű
+    """{csere-azonosság: [(azon, napló, a napló útja)]} minden élő cserére, ebben a naplóban és a többi lánc szabványos helyű
     naplójában."""
     ki = {}
-    for n in [naplo] + [Naplo.olvas(u) for u in szabvanyos_naplok(gyoker) if not _azonos_ut(u, naplo_ut)]:
+    for n, ut in [(naplo, naplo_ut)] + [(Naplo.olvas(u), u) for u in szabvanyos_naplok(gyoker)
+                                        if not _azonos_ut(u, naplo_ut)]:
         halott = {s['vonatkozik'] for s in n.sorok if s['fajta'] == 'visszavonas'}
         for s in n.sorok:
             if s['fajta'] == 'csere' and s['azon'] not in halott:
-                ki.setdefault(_csere_azonossag(s), []).append((s['azon'], n))
+                ki.setdefault(_csere_azonossag(s), []).append((s['azon'], n, ut))
     return ki
 
 
-def _azonos_sorban(gyoker, jeloltek, tabla, kulcs):
+def _csak_naplozott(gyoker, naplo, naplo_ut, rel, latott):
+    """Hiba, ha a munkafa táblája nem pontosan a napló alapja + a naplózott sorok: naplón kívüli módosítás (beszúrt vagy
+    törölt sor) után a visszajátszás sorindexe nem a mai sorra mutat. `latott`: az egy futáson belüli eredmények."""
+    kulcs = naplo.lanc, rel
+    if kulcs not in latott:
+        try:
+            munka, nevek = Tablak(gyoker), {rel}
+            idegen = idegen_hatasok(gyoker, naplo_ut, naplo.alap, nevek)
+            egyezik_vagy_hiba(varhato_tablak(_sajat_visszajatszas(gyoker, naplo).tablak, munka, idegen, nevek), munka, nevek)
+            latott[kulcs] = None
+        except Hiba as e:
+            latott[kulcs] = e
+    if latott[kulcs]:
+        raise latott[kulcs]
+
+
+def _azonos_sorban(gyoker, jeloltek, tabla, kulcs, latott):
     """A `mar_beirt` jelöltjei közül annak azonosítója, amelyik a kulcs mai sorát írta; None, ha mind másik sort (a
     kulcsoszlop átírása után ugyanaz a kulcs másik sorra is illhet). Ha a sor nem állapítható meg (a kulcs nem egy sorra
-    illik, vagy a napló nem játszható vissza), a kulcs szövegének egyezése számít."""
+    illik, a napló nem játszható vissza, vagy a táblát naplón kívül is módosították), a kulcs szövegének egyezése
+    számít."""
     sorok = tabla.keres_mind(kulcs_bont(kulcs)) if all(o in tabla.oszlop for o in kulcs_bont(kulcs)) else ()
-    for azon, n in reversed(jeloltek):
+    for azon, n, ut in reversed(jeloltek):
         try:
             if len(sorok) != 1 or _sorindexek(gyoker, n)[azon] == sorok[0]:
                 return azon
+            _csak_naplozott(gyoker, n, ut, tabla.nev, latott)
         except Hiba:
             return azon
     return None
@@ -2018,12 +2037,12 @@ def beolvaszt_keszit(gyoker, csere_ut, lanc, naplo_ut=None, alap=None, elutasito
     else:
         naplo = Naplo.uj(lanc, commit_sha(gyoker, alap or 'HEAD'))
     beirt = mar_beirt(gyoker, naplo, naplo_ut)
-    kiesett, mai, beirt_alaki = [], Tablak(gyoker), {}
+    kiesett, mai, beirt_alaki, latott = [], Tablak(gyoker), {}, {}
     utmutatas = ('Ha a szöveg egy másik előfordulásáról van szó, a `regi` és az `uj` hosszabb környezettel adandó '
                  'meg')
     for r in cserek:
         jeloltek = beirt.get(_csere_azonossag(r))
-        azon = _azonos_sorban(gyoker, jeloltek, mai.tabla(r['tabla']), r['kulcs']) if jeloltek else None
+        azon = _azonos_sorban(gyoker, jeloltek, mai.tabla(r['tabla']), r['kulcs'], latott) if jeloltek else None
         if azon is None:
             continue
         hely = '%s %s. sor' % (os.path.basename(csere_ut), r['_sor'])

@@ -2768,6 +2768,32 @@ def test_r3_sajat_hely_es_ketes_strong():
     assert baj('שָׁפַט', susan, 'G2919', JO_TANU, kezi) == 'regi_alak_valos'          # az egyértelmű pár tiltás marad
 
 
+def test_x4_mar_beirt_beszurt_sor_utan():
+    """Naplón kívül beszúrt vagy törölt sor után a sorindex nem azonosít: a már beírt csere új láncon sem írható be
+    kétszer. Más sorra, a naplózott állapotban továbbra is mehet (`test_x3`)."""
+    for ujsor in (True, False):
+        with ideiglenes_repo() as g:
+            r = cs('beta', 'beta x')
+            var(*beolvaszt(g, [r], '--ir'))
+            commit(g)
+            ut = os.path.join(g, *F_.split('/'))
+            sorok = B.fajl_bajtok(ut).decode('utf-8').split('\n')
+            i = next(i for i, x in enumerate(sorok) if x.startswith('szotar\t')) + 1
+            assert 'beta x' in sorok[i]
+            minta = sorok[i].replace('G0001', 'G0000').replace('beta x', 'mas')
+            sorok[i:i] = [minta, minta.replace('G0000', 'G0009')] if ujsor else [minta]
+            if not ujsor:                                       # a sorok száma változatlan, a helyük nem
+                del sorok[i + 2]
+            with open(ut, 'wb') as f:
+                f.write('\n'.join(sorok).encode('utf-8'))
+            commit(g)
+            elotte = pillanat(g)
+            for lanc in ('l2', 'l3'):
+                kod, ki = beolvaszt(g, [r], '--ir', lanc=lanc)
+                var(kod, ki, 2)
+                assert 'már be van írva (l1-00001)' in ki and pillanat(g) == elotte, ki
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv[:1] == ['--terv']:
