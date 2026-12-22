@@ -187,5 +187,40 @@ class MinimaxIras(unittest.TestCase):
         self.assertEqual(json.loads(r.stdout.decode('utf-8'))['hookSpecificOutput']['permissionDecision'], 'deny')
 
 
+class EllenorIras(unittest.TestCase):
+    """KU12.7, B-kör K5a: a fuggetlen-ellenor csak a jelentésfájlt írja (Write, .md, scratchpad / side-session-notes / temp)."""
+
+    def fut(self, ut, eszkoz='Write', agent_type='fuggetlen-ellenor', cim='Gazda (241 KU12) · indult 2026-12-22 10:00'):
+        return mi.feldolgoz(be(eszkoz, cim, tool_input={'file_path': ut}, cwd='D:/Claude/Bible-Study/f241',
+                               agent_id='ag1', agent_type=agent_type))
+
+    def test_jelentesfajl_engedett(self):
+        import tempfile
+        for ut in ('C:\\Users\\bases\\AppData\\Local\\Claude-Data\\x\\side-session-notes\\local_1\\KU12_B_ellenor.md',
+                   'C:\\Users\\bases\\AppData\\Local\\Temp\\claude\\s\\1\\scratchpad\\fuggetlen_ellenor_1381_1.md',
+                   os.path.join(tempfile.gettempdir(), 'fuggetlen_ellenor_F241_20261222.md')):
+            self.assertIsNone(self.fut(ut), ut)
+
+    def test_mas_ut_es_edit_tiltott(self):
+        for ut in ('naplok/F241_jelentes.md', 'eszkozok/x.py', 'adat/x.tsv', 'CLAUDE.md',
+                   'C:\\Users\\bases\\AppData\\Local\\Claude-Data\\x\\side-session-notes\\local_1\\x.py',
+                   'D:/Claude/Bible-Study/f241/scratchpad_x/../eszkozok/y.md'):
+            u = self.fut(ut)
+            self.assertIsNotNone(u, ut)
+            self.assertIn('fuggetlen-ellenor', u)
+        self.assertIsNotNone(self.fut('C:\\Users\\x\\side-session-notes\\l\\r.md', eszkoz='Edit'))
+
+    def test_mas_alagens_es_fo_session_at(self):
+        self.assertIsNone(self.fut('eszkozok/x.py', agent_type='kodolo-sonnet'))
+        self.assertIsNone(self.fut('eszkozok/x.py', agent_type=None))
+
+    def test_hook_kimenet_deny(self):
+        r = subprocess.run([sys.executable, os.path.join(GYOKER, 'minimax_iras_or.py')],
+                           input=be('Write', 'Gazda · x', tool_input={'file_path': 'eszkozok/x.py'}, agent_id='a', agent_type='fuggetlen-ellenor'),
+                           capture_output=True)
+        self.assertEqual(r.returncode, 0)
+        self.assertIn('"deny"', r.stdout.decode('utf-8'))
+
+
 if __name__ == '__main__':
     unittest.main()

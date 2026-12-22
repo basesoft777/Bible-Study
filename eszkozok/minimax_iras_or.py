@@ -10,6 +10,8 @@ a MiniMax munkája nem vehető vissza, ezért a MiniMax-gazda sessionben (a cím
 `nyitott/uj/*.md`, a repó gyökerében az `F<nn>_*_BRIEF.md` brief-fejléc), a scratchpad és a `side-session-notes` mappát. Minden más út elutasítva
 (JSON `permissionDecision: deny`, 0-s kilépés). A kapu az alágensek hívására is érvényes. FIGYELEM: a `Bash`/`PowerShell` útján való írást (átirányítás, sed, python) a hook nem fedi.
 Más szerepnél, ismeretlen címnél és értelmezhetetlen bemenetnél átenged.
+Második kapu (F241 KU12.7, B-kör K5a): a `fuggetlen-ellenor` alágens (a hook-bemenet `agent_type` mezője) csak `Write`-tal és csak
+`.md` jelentésfájlt írhat a scratchpad, a side-session-notes vagy a rendszer ideiglenes mappája alatt; minden más `Edit`/`Write` elutasítva.
 A cím az átiratból jön (`custom-title`); ha a cím még nincs beállítva, a kapu nem tud szerepet, és átenged (ez a megbízható út határa).
 
 Kézi próba:
@@ -19,6 +21,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
@@ -36,6 +39,10 @@ IRAT_TILTOTT_MAPPA = ('/.claude/', '/eszkozok/', '/adat/', '/konkordancia/', '/m
 UZENET = ('A MiniMax-gazda sessionben a kódot és az adatot a MiniMax írja (a munkája nem vehető vissza), te csak a mércét: tesztfájlt, '
           'mérő TSV-t (`naplok/**/*.tsv`), a saját iratot (`naplok/**/*.md`, `dontesek/uj/*.md`, `nyitott/uj/*.md`, `F<nn>_*_BRIEF.md`), a scratchpad és a side-session-notes mappát. Ez az út nem az: `%s` '
           '(a szerkesztő, 2026-12-20: „ebből legyen szabály”).')
+# KU12.7 (B-kör K5a): az alágens típusa a hook-bemenet `agent_type` mezőjéből (a .claude/agents/<név>.md `name`-je)
+ELLENOR_AGENSEK = ('fuggetlen-ellenor',)
+ELLENOR_UZENET = ('A fuggetlen-ellenor csak a jelentésfájlt írja, egyetlen Write-tal: `.md` fájlt a scratchpad, a side-session-notes '
+                  'vagy a rendszer ideiglenes mappája alatt; Edit nincs. Ez az út nem az: `%s` (F241 KU12.7, .claude/agents/fuggetlen-ellenor.md).')
 
 
 def utnorm(ut, cwd=None):
@@ -65,6 +72,24 @@ def engedett(ut, cwd=None):
     return bool(SAJAT_IRAT.search(k))
 
 
+def ellenor_engedett(ut, cwd=None):
+    """Az ellenőr jelentésfájlja: `.md` a scratchpad, a side-session-notes vagy a rendszer ideiglenes mappája alatt."""
+    k = utnorm(ut, cwd).lower()
+    if not k.endswith('.md'):
+        return False
+    tmp = utnorm(tempfile.gettempdir()).lower().rstrip('/') + '/'
+    return any(m in k for m in ENGEDETT_MAPPA) or k.startswith(tmp)
+
+
+def ellenor_tiltas(bemenet, ut):
+    """KU12.7 (B-kör K5a): a fuggetlen-ellenor alágens csak a jelentésfájlt írja, `Write`-tal; `Edit` nincs. None: átenged."""
+    if bemenet.get('agent_type') not in ELLENOR_AGENSEK:
+        return None
+    if bemenet.get('tool_name') == 'Write' and ellenor_engedett(ut, bemenet.get('cwd')):
+        return None
+    return ELLENOR_UZENET % ut
+
+
 def feldolgoz(nyers):
     try:
         bemenet = json.loads(nyers or b'{}')
@@ -74,6 +99,9 @@ def feldolgoz(nyers):
         ut = eszkoz.get('file_path') if isinstance(eszkoz, dict) else None
         if not isinstance(ut, str) or not ut.strip():
             return None
+        tiltas = ellenor_tiltas(bemenet, ut)
+        if tiltas:
+            return tiltas
         if not sz.minimax_gazda_e(sz.cim(bemenet)) or engedett(ut, bemenet.get('cwd')):
             return None
         return UZENET % ut
