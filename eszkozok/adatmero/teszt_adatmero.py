@@ -204,11 +204,22 @@ def proba_tablak(m, ideig):
         fr, sr = adatsorok(regi)
         fu, su = adatsorok(uj)
         if fr != fu:
-            print('  bemenet változott: %s/%s nem vetendő össze (a táblát újra kell írni: --ir)' % (mappa, nev))
-            continue
+            # okonként: csak annak az oknak a sorai maradnak ki, amelynek a saját bemenete változott
+            regi_h = {r[0]: r[-1] for r in adatsorok(os.path.join(REPO, A.ADAT_MAPPA, 'osszesito.tsv'))[1][1:]}
+            valtozott = {ok for ok in regi_h if m.ok_hash(ok) != regi_h[ok]}
+            print('  RÉSZLEGES: %s/%s, változott bemenetű okok, nem összevetve (a tábla elavult, --ir kell): %s' % (
+                mappa, nev, ', '.join(sorted(valtozott)) or '-'))
+            if mappa == A.THAYER_MAPPA:
+                if 'THAYER-OCR' in valtozott:
+                    continue
+            else:
+                sr, su = ([r for r in s if r[0] not in valtozott] for s in (sr, su))
         allit(sr == su, '%s/%s: a commitolt sorok egyeznek az újraszámolttal (%d / %d)' % (mappa, nev, len(sr), len(su)))
     with open(os.path.join(REPO, A.THAYER_MAPPA, 'MERHETETLEN.md'), encoding='utf-8') as f:
-        allit(f.read() == m.merhetetlen, 'a MERHETETLEN.md egyezik az újraszámolttal')
+        egyezik = f.read() == m.merhetetlen
+        if m.ok_hash('THAYER-OCR') == {r[0]: r[-1] for r in adatsorok(
+                os.path.join(REPO, A.ADAT_MAPPA, 'osszesito.tsv'))[1][1:]}.get('THAYER-OCR'):
+            allit(egyezik, 'a MERHETETLEN.md egyezik az újraszámolttal')
 
 
 # --- (e) olvasásszámláló -------------------------------------------------------------------------------------------
@@ -286,8 +297,17 @@ def proba_ellenorzok(ideig):
     itelet_eset('rossz_strong_sora', [dict(jo, kulcs='G0002|sz1')], True)
     itelet_eset('rossz_tanuszoveg', [dict(jo, tanu_szoveg='nincs ilyen')], True)
     itelet_eset('szkennelt_tanu', [dict(jo, tanu_fajl='konkordancia/Thayer_teljes.tsv')], True)
-    allit(itelet.szkennelt('adat/bdb_szakaszok.tsv') and not itelet.szkennelt('konkordancia/TAHOT_kivonat.tsv'),
-          'a saját BDB-szöveg nem tanú, a TAHOT az')
+    for nem in ('adat/bdb_szakaszok.tsv', 'naplok/ADATMERO_meres/jeloltek.tsv', 'motivumok/HAMART-001.md',
+                'konkordancia/BDB_teljes_unabridged.tsv', 'konkordancia/lexikonok_nyers/Thayer.lexicon'):
+        allit(not itelet.tanu_e(nem), 'nem tanú: ' + nem)
+    allit(itelet.tanu_e('konkordancia/TAHOT_kivonat.tsv') and itelet.tanu_e('konkordancia/Macula_heber_Genezis.tsv'),
+          'a TAHOT és a Macula tanú')
+    itelet_eset('ismeretlen_ok', [dict(jo, ok_id='NINCS-ILYEN')], True)
+    itelet_eset('ures_tanu_szoveg', [dict(jo, tanu_szoveg=' ')], True)
+    itelet_eset('javaslat_azonos', [dict(jo, javaslat=jo['forras_alak'])], True)
+    ki = itelet_eset('ket_kulon_ok', [jo, dict(jo, kez='B', ok_id='L12-BETUCSERE')], False)
+    allit('(beírható): 0' in ki, '--itelet: két különböző ok ítélete nem egymás második keze')
+    itelet_eset('kez_szokozzel', [jo, dict(jo, kez=jo['kez'] + ' ')], True)
     itelet_eset('hiba_javaslat_nelkul', [dict(jo, javaslat='')], True)
     itelet_eset('hiba_tanu_nelkul', [dict(jo, tanu_fajl='', tanu_hely='', tanu_szoveg='')], True)
     itelet_eset('nyitott_tanuk_nelkul', [dict(jo, itelet='nyitott')], True)
@@ -313,6 +333,11 @@ def proba_ellenorzok(ideig):
 
     tetel_eset('jo', [tj], False)
     tetel_eset('rossz_bizonyitek', [dict(tj, bizonyitek='nincs')], True)
+    tetel_eset('ures_strong', [dict(tj, strong='')], True)
+    tetel_eset('rossz_strong', [dict(tj, strong='G1')], True)
+    tetel_eset('nincs_kulcs', [dict(tj, kulcs='G9999')], True)
+    tetel_eset('rovid_bizonyitek', [dict(tj, bizonyitek=' ')], True)
+    tetel_eset('csak_fejlec', [], True)
     tetel_eset('rossz_fajta', [dict(tj, fajta='egyeb')], True)
     tetel_eset('rossz_allapot', [dict(tj, allapot='talan')], True)
     tetel_eset('ismetlodo', [tj, tj], True)
@@ -327,9 +352,18 @@ def proba_kilepes():
         with contextlib.redirect_stdout(elnyelo()):
             rc = A.main(['--ok', okok, '--elonezet', ''])
         allit(rc == kod, '--ok %s: kilépés %s (várt %d)' % (okok, rc, kod))
+    for argv in (['--ok', ','], ['--ok', ' '], ['--ok', ''], ['--itelet', ''], ['--tetelek', ''],
+                 ['--ok', 'PROZA-TENY', '--gyoker', tempfile.gettempdir()], ['--itelet', 'x', '--ok', 'PROZA-TENY']):
+        with contextlib.redirect_stdout(elnyelo()), contextlib.redirect_stderr(elnyelo()):
+            try:
+                rc = A.main(argv)
+            except SystemExit as e:
+                rc = e.code
+        allit(rc == 2, 'rossz hívás %s: kilépés %s (várt 2)' % (argv, rc))
     # A későbbi taskok ezt a fájlt hívják kapcsolóval: a kapcsoló nem veszhet el (hamis zöld).
     korny = {k: v for k, v in os.environ.items() if k != 'ADATMERO_ELONEZET'}
-    for kapcs, kod in ((['--ok', 'PROZA-TENY'], 1), (['--ok', 'KI-ATLAG'], 3), (['--itelet', 'nincs-ilyen-mappa'], 1),
+    for kapcs, kod in ((['--ok', 'PROZA-TENY'], 1), (['--ok', 'KI-ATLAG'], 3),
+                       (['--ok', 'S9-USZ-EGYELEMU'], 3), (['--itelet', 'nincs-ilyen-mappa'], 1),
                        (['--tetelek', 'nincs-ilyen-mappa'], 1)):
         rc = subprocess.run([sys.executable, os.path.abspath(__file__)] + kapcs, cwd=REPO, env=korny,
                             capture_output=True).returncode
@@ -374,6 +408,10 @@ def main():
                 allit(m.tar.ellenoriz_sertetlenseg() == [], 'a gyorsítótár sorait senki nem írta át')
                 print('  olvasott fájl: %d, gyorsítótár-bejegyzés: %d; teljes mérés: %.1f s' % (
                     len(m.szamlalo.db), m.tar.tarolt_darab(), meres_ido))
+    with open(os.path.join(REPO, 'adat', 'hibaokok.tsv'), encoding='utf-8') as f:
+        okok = [x.split('\t')[0] for x in f if x.strip() and not x.startswith('#')][1:]
+    allit(okok and not set(okok) - set(A.MINDEN_OK), 'a hibaokok.tsv minden oka a regiszterben: %s' % sorted(
+        set(okok) - set(A.MINDEN_OK)))
     print('kilépési kódok')
     proba_kilepes()
     print('%d eset, %d bukás; futásidő %.1f s' % (ESETEK[0], len(HIBAK), time.perf_counter() - t0))

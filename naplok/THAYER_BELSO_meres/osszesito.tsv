@@ -24,3 +24,4 @@ heber_alak	134	105	107	0	133	1	ítélettábla: 125 sor (nem_hiba + nem_eldonthet
 heber_alak/ismeretlen	127	99	100	0	126	1		scope=THAYER-OCR:heber_alak/ismeretlen | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-22
 heber_alak/fordított	6	5	6	0	6	0		scope=THAYER-OCR:heber_alak/fordított | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-22
 heber_alak/maqaf-vég	1	1	1	0	1	0		scope=THAYER-OCR:heber_alak/maqaf-vég | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-22
+ismert_alak	2	1	1	0	0	0		scope=THAYER-OCR:ismert_alak | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-22

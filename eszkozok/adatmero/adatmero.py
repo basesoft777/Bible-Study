@@ -44,7 +44,7 @@ import thayer_belso as tb  # noqa: E402
 FEJLEC = ['ok_id', 'jel', 'szotar', 'strong', 'szakasz', 'kulcs', 'alak', 'hely', 'allapot', 'biro', 'tanu',
           'proveniencia']
 OSSZ_FEJLEC = ['ok_id', 'forras', 'meres', 'hiba', 'jelolt', 'nyitott', 'nem_hiba', 'kivetel', 'elavult_kivetel',
-               'reszletezve', 'megjegyzes', 'proveniencia']
+               'reszletezve', 'megjegyzes', 'bemenet_hash', 'proveniencia']
 THAYER_OSSZ_FEJLEC = ['jel', 'sorok', 'egyedi_strong', 'egyedi_szakasz', 'jelolt', 'nem_hiba', 'nyitott',
                       'megjegyzes', 'proveniencia']
 PROV = 'eszkozok/adatmero/adatmero.py (fejléc)'
@@ -56,7 +56,7 @@ _BDB_HU = ['adat/bdb_szakasz_hu.tsv', 'adat/szotar_hu_javitas.tsv', 'adat/hibaok
 _TH_HU = ['adat/forditasok.tsv', 'adat/szotar_hu_javitas.tsv', 'eszkozok/lapgen/bemenet/thayer_normalizalo.py',
           'adat/hibaok_kivetel.tsv']
 _MAC_H = ['konkordancia/Macula_heber_*.tsv']
-_KONYV = ['konkordancia/TAHOT_kivonat.tsv', 'konkordancia/BDB_strong_alias.tsv'] + _MAC_H
+_KONYV = ['konkordancia/Konyv_normalizalo_tabla.tsv', 'konkordancia/TAHOT_kivonat.tsv', 'konkordancia/BDB_strong_alias.tsv'] + _MAC_H
 _VJ = ['adat/thayer_vers_jelentes.tsv', 'konkordancia/TAGNT_kivonat.tsv']
 _THSZ = ['adat/thayer_szakaszok.tsv']
 _GOROG = ['konkordancia/' + f for f in tb.GOROG_FORRASOK] + ['konkordancia/LXX_OS/*.tsv']
@@ -69,26 +69,32 @@ BEMENETEK = {
     'BDB-ROVIDITES-NYERS': _BDB_HU, 'BDB-ZAROJEL': _BDB_HU,
     'SECE-HEBER-BETUCSERE': ['konkordancia/SECE_G_teljes.tsv', 'adat/sece_javitas.tsv', 'adat/sece_betucsere_itelet.tsv',
                              'adat/lxx_strong_javitas.tsv', 'konkordancia/Macula_gorog.tsv'] + _MAC_H,
-    'KAROLI-SZOTARI-ALAK': ['adat/elofordulasok.tsv', 'adat/szoto/karoli_szotari_alak.tsv'],
+    'KAROLI-SZOTARI-ALAK': ['adat/elofordulasok.tsv', 'adat/szoto/karoli_szotari_alak.tsv', 'adat/szoto/gyakori_alakok.tsv',
+                            'adat/szoto/karoli_lexikon.tsv'],
     'BDB-HIVATKOZAS-STRONG-NINCS': _BDB_HU + _KONYV + ['konkordancia/Karoli_versmegfeleltetes.tsv'],
     'pontcim': ['adat/bdb_szakasz_hu.tsv', 'adat/szotar_szakasz_cimke.tsv', 'adat/pontcim_itelet.tsv'],
     'sece_homonim': ['adat/glosszak_heber_hu.tsv', 'konkordancia/SECE_G_teljes.tsv', 'konkordancia/TBESH.txt',
-                     'adat/sece_homonim_alsor.tsv', 'adat/sece_homonim_itelet.tsv'] + _MAC_H,
+                     'adat/sece_homonim_alsor.tsv', 'adat/sece_homonim_itelet.tsv', 'adat/lxx_strong_javitas.tsv'] + _MAC_H,
     'L11-SORREND': ['adat/bdb_forras_javitas.tsv'],
     'L12-BETUCSERE': ['adat/bdb_forras_javitas.tsv', 'konkordancia/BDB_teljes_unabridged.tsv'],
-    'BDB-VERSHIV': ['adat/bdb_szakasz_hu.tsv'],
+    'BDB-VERSHIV': _BDB_HU + _KONYV + ['konkordancia/Karoli_versmegfeleltetes.tsv'],
     'K-INDOK': ['adat/jeloltek.tsv', 'adat/elutasitasi_okok.tsv'],
     'PROZA-TENY': ['motivumok/*.md'],
     'SECE-HOMONIM-G1311-H2254': ['adat/sece_homonim_alsor.tsv', 'adat/glosszak_heber_hu.tsv'],
     'SECE-HOMONIM-ALSOR': ['adat/sece_homonim_alsor.tsv', 'adat/glosszak_heber_hu.tsv'],
     'szotari_jel': ['adat/forditasok.tsv', 'adat/szotar_hu_javitas.tsv', 'eszkozok/olvaso_szerver/konfig/bdb_jelek.tsv'],
     'gondolatjel_nem_jelentes': ['adat/bdb_szakasz_hu.tsv', 'adat/szotar_szakasz_cimke.tsv'],
-    'GK27-HIANY-ELFEDES': ['adat/kiadasok.tsv'],
+    'GK27-HIANY-ELFEDES': ['adat/kiadasok.tsv', 'adat/lapgen_bemenetek.tsv'],
     'HU-ILLESZT-SZEMELYJEL': ['adat/bdb_szakasz_hu.tsv', 'adat/bdb_szakaszok.tsv'],
     'HEBER-SORREND-MAGYAR-ATRENDEZ': ['adat/bdb_szakasz_hu.tsv', 'adat/bdb_forras_javitas.tsv',
                                       'adat/szotar_hu_javitas.tsv'],
     'S9-USZ-EGYELEMU': ['adat/lapgen_sablonok.tsv', 'eszkozok/lapgen/megjelenites/md/hatastortenet.py'],
-    'BDB-GLOSSZA-ELSO-ALANY': ['adat/bdb_szakasz_hu.tsv', 'adat/bdb_szakaszok.tsv', 'adat/szotar_szakasz_cimke.tsv'],
+    'BDB-GLOSSZA-ELSO-ALANY': ['adat/bdb_szakasz_hu.tsv', 'adat/bdb_szakaszok.tsv', 'adat/szotar_szakasz_cimke.tsv'] + [
+        'adat/%s.tsv' % x for x in ('bdb_forras_javitas', 'bdb_vers_jelentes', 'lapgen_bemenetek', 'olvasoi_nevtabla',
+                                    'szotar_hu_javitas', 'thayer_vers_jelentes')] + [
+        'konkordancia/%s.tsv' % x for x in ('BDB_teljes_unabridged', 'Karoli_1908', 'Karoli_KH_MEK_konyvaliasok',
+                                            'Karoli_versmegfeleltetes', 'Konyv_normalizalo_tabla',
+                                            'OSHL_lexikalis_index', 'Strong_szotar', 'TAHOT_kivonat')],
     'BDB-MAQQEF-ALEF': ['adat/bdb_szakaszok.tsv'],
     'THAYER-OCR:usz_hiv_szo_nincs': _VJ,
     'THAYER-OCR:nem_usz_hiv': _VJ + ['konkordancia/LXX_OS/*.tsv', 'konkordancia/Konyv_normalizalo_tabla.tsv'],
@@ -96,6 +102,7 @@ BEMENETEK = {
     'THAYER-OCR:kieso_elem': _THSZ,
     'THAYER-OCR:zarojel_paratlan': _THSZ + ['adat/forditasok.tsv', 'adat/szotar_hu_javitas.tsv'],
     'THAYER-OCR:filemon_filippi': _VJ,
+    'THAYER-OCR:ismert_alak': _TH_HU,
     'THAYER-OCR:heber_alak': _TH_HU + _THSZ + _MAC_H + ['adat/thayer_ocr_itelet.tsv'],
 }
 
@@ -103,6 +110,8 @@ BEMENETEK = {
 FOLT_OKOK = ('BDB-KONYVFELOLDAS', 'THAYER-FORRAS-OCR', 'THAYER-NEVALAK-ANGOL', 'THAYER-ZAROJEL-SZETES', 'THAYER-SZORA',
              'THAYER-IDEZOJEL-ANGOL', 'BDB-ROVIDITES-NYERS', 'BDB-ZAROJEL', 'SECE-HEBER-BETUCSERE',
              'KAROLI-SZOTARI-ALAK', 'BDB-HIVATKOZAS-STRONG-NINCS')
+for _ok in FOLT_OKOK:      # a kivétellista minden folt-ok bemenete
+    BEMENETEK[_ok] = BEMENETEK[_ok] + [x for x in ('adat/hibaok_kivetel.tsv',) if x not in BEMENETEK[_ok]]
 # hibaokok-azonosító -> hibaok_szamlalo.REGISZTER kulcs
 HIBAOK = collections.OrderedDict([
     ('pontcim', 'pontcim'), ('sece_homonim', 'sece_homonim'),
@@ -114,10 +123,12 @@ HIBAOK = collections.OrderedDict([
     # a regiszterben van, a hibaokok.tsv-ben nincs
     ('pontcim_marker', 'pontcim_marker'), ('pontcim_lap_jelolt', 'pontcim_lap_jelolt'),
 ])
+# Két oldalon mérhető okok: a táblaoldal lap nélkül is szám, a lapoldalhoz előnézet kell.
+KETOLDALU = ('sece_homonim_alsor', 's9_usz_egyelemu', 'sece_homonim_g1311_h2254', 'szotari_jel')
 D23_OKOK = ('SZAKASZLISTA-HIANY', 'HELYSZAM-ESETSZAM-EGYEZES', 'FUNKCIO-BEZART-MELYSEG', 'LAPON-BELUL-ELLENTMOND',
             'KATEGORIA-NEM-LEXEMA-ELLENTMOND', 'UNIVERZALIS-ALLITAS-SABLON', 'BDB-ROVIDITES-MAGYARAZAT',
             'VERSSZAM-ELIRAS-IDEZET', 'MOTIVUM-HIV-AZONOSITO')
-# Az L12 tizenegy megerősített hibás alakja (KI16.2, a ki16_szamlalo/adat.py 23692f109-es állapota). Itt rögzítve: a
+# Az L12 megerősített hibás alakjai (KI16.2: tizenegy, a ki16_szamlalo/adat.py 23692f109-es állapota). Itt rögzítve: a
 # lapmérő azóta versszinten, a lap szövegén keresi őket, a teljes adaton a szó szerinti alak a mérce.
 L12_ISMERT = (
     'אושׁ',
@@ -131,9 +142,15 @@ L12_ISMERT = (
     'עְבָאוֺת',
     'עָשָׂח',
     'מפגי',
+    # a KI16.7-M körben megerősített alakok (ki16_szamlalo/adat.py docstring), a nyers BDB írásmódjával
+    'וִיפֵהַ',        # H2555, Zsolt 27:12, וִיפֵחַ helyett
+    'מאתשְֿׁמִי',     # H8034, 2Móz 20:24, betoldott מ
 )
 L12_ISMERT_RX = re.compile('(?<![\u0590-\u05ff])(?:' + '|'.join(
     re.escape(unicodedata.normalize('NFC', a)) for a in L12_ISMERT) + ')(?![\u0590-\u05ff])')
+
+# A Thayer ismert, megerősített hibái (KI15 H11, H12; a KI16.2 `_THAYER` listája).
+THAYER_ISMERT = ('γῆ κατάρας ἐγγύς, Isten közelében', 'szemben εὐλογία szóval: átkozottnak lenni', 'Verfiuchung')
 
 KI16_ADAT = ('THAYER-OCR', 'L11-SORREND', 'L12-BETUCSERE', 'BDB-VERSHIV')
 KI16_LAP = ('KI-ATLAG', 'EREDET-SZURO', 'F-TART', 'OSHL-BDB', 'LXX-TOCSALAD', 'LXX-TOKEN', 'NEV-DOMAIN', 'K-INDOK',
@@ -318,14 +335,20 @@ class Meres:
         megj = []
         if H.CSOPORT_SOROK.get(kulcs):
             megj += H.CSOPORT_SOROK[kulcs]
-        if kulcs in ('sece_homonim_alsor', 's9_usz_egyelemu', 'sece_homonim_g1311_h2254', 'szotari_jel'):
-            megj.append('lapoldal %s' % ('mérve: %s' % lap_db if lap_db is not None else 'nincs mérve (LAP_KELL)'))
+        ketoldalu = kulcs in KETOLDALU
+        if ketoldalu:
+            megj.append('lapoldal %s; táblaoldal: %s' % (
+                'mérve: %s' % lap_db if lap_db is not None else 'nincs mérve (LAP_KELL)', tabla_db))
         if ok.startswith('pontcim_'):
             megj.append('nincs a hibaokok.tsv-ben (regiszterbeli ok)')
         o = _ossz(ok, 'hibaok_szamlalo.py:' + kulcs, [], reszletezve='nem', megjegyzes='; '.join(megj), hiba=tabla_db,
                   jelolt='', nyitott='', nem_hiba='', kivetel='', elavult_kivetel='')
         if H.NYITOTT.get(kulcs):
             o['nyitott'] = len(H.NYITOTT[kulcs])
+        if ketoldalu and lap_db is None:
+            o['meres'] = 'TABLA_MERT'      # a szám csak a táblaoldal; a --ok 0 csak lapelőnézettel adható
+        elif ketoldalu:
+            o['hiba'] = (tabla_db or 0) + lap_db
         return [], o
 
     def _pontcim(self):
@@ -417,6 +440,8 @@ class Meres:
     def _proza_forras(self):
         sorok = []
         fajlok = sorted(glob.glob(os.path.join(self.gy, 'motivumok', '*.md')))
+        if not fajlok:
+            raise FileNotFoundError('nincs motivumok/*.md a mért fában: %s' % self.gy)
         for ut in fajlok:
             lap = os.path.splitext(os.path.basename(ut))[0]
             with open(ut, encoding='utf-8') as f:
@@ -495,7 +520,9 @@ class Meres:
         # az ismert alakok adatoldali alakja: a lap a héber számozást átírja („1Móz 32:8 (héber számozás: 32:9)”), az
         # adatban még a héber szám áll
         mintak = (self.KA._VERSHIV[0],
-                  re.compile(re.escape(unicodedata.normalize('NFC', 'שִׁמְךָ')) + '[\u200e\u200f\\s]*1Móz 32:9'))
+                  re.compile(re.escape(unicodedata.normalize('NFC', 'שִׁמְךָ')) + '[\u200e\u200f\\s]*1Móz 32:9'),
+                  # H7121 sz32: helyesen Ézs 65:15 (KI16.7-M; a lapon „vö. 65:11 (שֵׁם אַחֵר …”)
+                  re.compile(r'vö\. 65:11 \(' + re.escape(unicodedata.normalize('NFC', 'אַחֵר שֵׁם'))))
         sorok = []
         for i, d in self._szamozott('adat', 'bdb_szakasz_hu.tsv'):
             szoveg = unicodedata.normalize('NFC', d.get('szoveg_hu', ''))
@@ -510,12 +537,27 @@ class Meres:
                             megjegyzes='ismert alakok; a jelöltek a BDB-HIVATKOZAS-STRONG-NINCS sorai (%d, a '
                                        'jeloltek.tsv-ben, itt nem ismételve)' % n)
 
+    def _thayer_ismert(self):
+        """Az ismert, megerősített Thayer-hibák (G2671; `ki16_szamlalo/adat.py` `_THAYER`) a javított magyar szövegen."""
+        sorok = []
+        for (strong, sz), hu in self.F.thayer_hu(self.gy).items():
+            szoveg = unicodedata.normalize('NFC', hu)
+            for alak in THAYER_ISMERT:
+                for m in re.finditer(re.escape(unicodedata.normalize('NFC', alak)), szoveg):
+                    sorok.append(_sor('THAYER-OCR', 'ismert_alak', 'Thayer', strong, sz,
+                                      '%s %s ismert @%d %s' % (strong, sz, m.start(), alak), alak,
+                                      'adat/forditasok.tsv', 'hiba', szoveg[max(0, m.start() - 30):m.end() + 20],
+                                      'THAYER_ISMERT (megerősített alak)'))
+        return sorok
+
     def _thayer(self):
         sorok, extra = tb.meres(self.tar, self.gy, self.F)
         self.thayer_extra = extra
         self.merhetetlen = tb.merhetetlen(sorok, self.tar, self.gy)
+        sorok += self._thayer_ismert()
         o = _ossz('THAYER-OCR', 'adatmero/thayer_belso.py', sorok,
-                  megjegyzes='a hat belső jel; sorok: naplok/THAYER_BELSO_meres/jeloltek.tsv')
+                  megjegyzes='a hat belső jel (jelölt) és az ismert, megerősített alakok (hiba); sorok: '
+                             'naplok/THAYER_BELSO_meres/jeloltek.tsv; géppel nem mérhető: THAYER-HELYTELEN-SZO-JELOLETLEN')
         return sorok, o
 
     # --- futtatás ----------------------------------------------------------------------------------------------
@@ -545,6 +587,12 @@ class Meres:
             self.eredmeny[ok] = self._mer_egyet(ok)
             self.ido[ok] = time.perf_counter() - t
         return self.eredmeny
+
+    def ok_hash(self, ok):
+        """Az ok összes bemenetének ujjlenyomata (az összesítő `bemenet_hash` oszlopa); nem deklarált bemenetnél üres."""
+        kulcsok = [k for k in BEMENETEK if k == ok or k.startswith(ok + ':')]
+        return '+'.join(self.bemenet_hash(k) for k in kulcsok) if len(kulcsok) == 1 else hashlib.sha256(
+            ''.join(self.bemenet_hash(k) for k in kulcsok).encode('ascii')).hexdigest()[:12] if kulcsok else ''
 
     # --- ujjlenyomatok, sorok, táblák -------------------------------------------------------------------------
     def bemenet_hash(self, kulcs):
@@ -646,7 +694,8 @@ class Meres:
         tabla(os.path.join(a, 'jeloltek.tsv'), 'minden ok a Thayer belső jelei nélkül', forras_a, FEJLEC,
               self.sorok_adatmero(), lambda s: s['strong'] or s['ok_id'])
         tabla(os.path.join(a, 'osszesito.tsv'), 'minden ok', forras_a, OSSZ_FEJLEC,
-              [self.eredmeny[ok][1] for ok in MINDEN_OK if ok in self.eredmeny], lambda s: s['ok_id'])
+              [dict(self.eredmeny[ok][1], bemenet_hash=self.ok_hash(ok)) for ok in MINDEN_OK if ok in self.eredmeny],
+              lambda s: s['ok_id'])
         tabla(os.path.join(t, 'jeloltek.tsv'), 'a teljes Thayer-szakaszanyag', forras_t, FEJLEC,
               self.sorok_thayer(), lambda s: s['strong'] or s['ok_id'])
         tabla(os.path.join(t, 'osszesito.tsv'), 'a teljes Thayer-szakaszanyag', forras_t, THAYER_OSSZ_FEJLEC,
@@ -671,7 +720,7 @@ class Meres:
             if egyseg == 'kulcs_nyitott':
                 return len({(s['strong'], s['szakasz'], s['alak']) for s in l if s['allapot'] == 'nyitott'})
             return len(l)
-        if o['meres'] != 'MERT':
+        if o['meres'] == 'LAP_KELL':
             return o['meres']
         return o[jel]
 
@@ -679,11 +728,11 @@ class Meres:
 def _nyomtat(m, okok):
     for ok in okok:
         sorok, o = m.eredmeny[ok]
-        if o['meres'] != 'MERT':
+        if o['meres'] == 'LAP_KELL':
             print('%s: %s (%s)' % (ok, o['meres'], o['megjegyzes']))
             continue
-        print('%s: hiba=%s jelolt=%s nyitott=%s nem_hiba=%s kivetel=%s  [%s] %.1f s' % (
-            ok, o['hiba'], o['jelolt'], o['nyitott'], o['nem_hiba'], o['kivetel'], o['forras'], m.ido[ok]))
+        print('%s: %shiba=%s jelolt=%s nyitott=%s nem_hiba=%s kivetel=%s  [%s] %.1f s' % (
+            ok, '' if o['meres'] == 'MERT' else o['meres'] + ' ', o['hiba'], o['jelolt'], o['nyitott'], o['nem_hiba'], o['kivetel'], o['forras'], m.ido[ok]))
         if o['megjegyzes']:
             print('    ' + o['megjegyzes'])
 
@@ -697,16 +746,25 @@ def main(argv=None):
     ap.add_argument('--itelet', help='ítélettábla-mappa ellenőrzése')
     ap.add_argument('--tetelek', help='tételtábla-mappa ellenőrzése')
     a = ap.parse_args(argv)
-    if a.itelet or a.tetelek:
+    for nev in ('ok', 'itelet', 'tetelek'):
+        v = getattr(a, nev)
+        if v is not None and not v.replace(',', '').strip():
+            ap.error('a --%s értéke üres: nincs mit mérni' % nev)
+    if a.itelet is not None or a.tetelek is not None:
+        if a.ok is not None or a.ir:
+            ap.error('a --itelet / --tetelek mellett a --ok és az --ir nem futna le')
         kod = 0
-        if a.itelet:
+        if a.itelet is not None:
             kod |= itelet.ellenoriz_itelet(a.itelet, a.gyoker)
-        if a.tetelek:
+        if a.tetelek is not None:
             kod |= itelet.ellenoriz_tetelek(a.tetelek, a.gyoker)
         return kod
+    if os.path.realpath(a.gyoker) != os.path.realpath(REPO):
+        # több régi számláló a saját repójából is olvas: másik fán kevert, jelzés nélküli mérés lenne
+        ap.error('másik fát a saját eszkozok/adatmero/adatmero.py-jával mérj; a --gyoker csak --itelet / --tetelek mellett él')
     okok = None
     ismeretlen = []
-    if a.ok:
+    if a.ok is not None:
         if a.ir:
             ap.error('az --ir a teljes mérés táblái írja, --ok mellett tiltott')
         kert = [x.strip() for x in a.ok.split(',') if x.strip()]
@@ -731,7 +789,7 @@ def main(argv=None):
     if tobbszor or sert:
         print('HIBA: %s %s' % (sorted(tobbszor)[:5], sert[:5]), file=sys.stderr)
         return 4
-    if a.ok:
+    if a.ok is not None:
         return 3 if (ismeretlen or lap_kell) else (1 if hibak else 0)
     return 0
 

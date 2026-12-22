@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """thayer_belso.py -- F241 KI22.1: a hat Thayer-belső jel (`THAYER-OCR`) a teljes Thayer-szakaszanyagon.
 
-A bíró mindig szerkesztett adat (TAGNT, TAHOT, Macula, LXX, LSJ, Károli); a szkennelt szöveg (Sefaria,
+A bíró mindig szerkesztett adat (TAGNT, Macula, LXX, LSJ, SBLGNT); a szkennelt szöveg (Sefaria,
 Thayer.lexicon) nem. A jelek a tervező lekérdezéseit követik (KI22_1_tervezoi_kod); a zárójel a
 `nyersjel_meres.py` szabálya, a héber alak a `folt_szamlalo.py` `thayer_ocr_jeloltek` szabálya (importtal).
 
@@ -358,14 +358,15 @@ def merhetetlen(sorok, tar, gy):
         '## Mit mér a hat jel ezen a szakaszon', '',
         *reszek, *tabla, '',
         '## Miért nem látja egyik jel sem', '',
-        'Minden jel egy szerkesztett adattal (TAGNT, TAHOT, Macula, LXX, LSJ, Károli) összevethető **azonosítót** vagy '
+        'Minden jel egy szerkesztett adattal (TAGNT, Macula, LXX, LSJ, SBLGNT) összevethető **azonosítót** vagy '
         '**formát** vizsgál: hivatkozást, görög vagy héber betűs szót, írásjelet, zárójelet. A felcserélt angol szó '
-        'egyiket sem sérti; a helyes szöveget csak a nyomtatott Thayer adná, az pedig nincs a repóban, a digitális '
-        'forrás (Thayer.lexicon, Sefaria) pedig szkennelt, ezért nem bíró.',
+        'egyiket sem sérti, ezért a jelek egyike sem szól rá. A digitális forrás (Thayer.lexicon) ugyanaz a szkennelt '
+        'szöveg, ezért nem bíró.',
         '',
         '## Mi következik belőle', '',
         '- A `THAYER-OCR` nulla találata nem jelenti, hogy a Thayer-szöveg hibátlan: erre a fajtára nincs gépi mérce.',
-        '- A fajta csak olvasó ellenőrzéssel (a nyomtatott Thayer oldalképe vagy független, nem szkennelt angol '
-        'szöveg) zárható le; addig név szerinti, nyitott tétel.',
+        '- A fajta géppel nem kereshető, egy-egy ismert hely mégis javítható szkennelt szöveg nélkül: a G2671 szavai a mai '
+        'szövegben megvannak, csak elcsúsztak, és a helyes rendet a Zsid 6:8 görög szövege igazolja (terv, 3.2 lista 4. pont).',
+        '- Az ismert helyek a táblában `ismert_alak` jellel, `hiba` állapottal állnak; a többi ilyen hely ismeretlen.',
         '- A mért jeleket nem szabad úgy olvasni, hogy lefedik ezt a fajtát: a fenti tábla a G2671 szakaszán mutatja.',
         '']) + '\n'

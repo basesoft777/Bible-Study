@@ -20,11 +20,12 @@
 
 ## Miért nem látja egyik jel sem
 
-Minden jel egy szerkesztett adattal (TAGNT, TAHOT, Macula, LXX, LSJ, Károli) összevethető **azonosítót** vagy **formát** vizsgál: hivatkozást, görög vagy héber betűs szót, írásjelet, zárójelet. A felcserélt angol szó egyiket sem sérti; a helyes szöveget csak a nyomtatott Thayer adná, az pedig nincs a repóban, a digitális forrás (Thayer.lexicon, Sefaria) pedig szkennelt, ezért nem bíró.
+Minden jel egy szerkesztett adattal (TAGNT, Macula, LXX, LSJ, SBLGNT) összevethető **azonosítót** vagy **formát** vizsgál: hivatkozást, görög vagy héber betűs szót, írásjelet, zárójelet. A felcserélt angol szó egyiket sem sérti, ezért a jelek egyike sem szól rá. A digitális forrás (Thayer.lexicon) ugyanaz a szkennelt szöveg, ezért nem bíró.
 
 ## Mi következik belőle
 
 - A `THAYER-OCR` nulla találata nem jelenti, hogy a Thayer-szöveg hibátlan: erre a fajtára nincs gépi mérce.
-- A fajta csak olvasó ellenőrzéssel (a nyomtatott Thayer oldalképe vagy független, nem szkennelt angol szöveg) zárható le; addig név szerinti, nyitott tétel.
+- A fajta géppel nem kereshető, egy-egy ismert hely mégis javítható szkennelt szöveg nélkül: a G2671 szavai a mai szövegben megvannak, csak elcsúsztak, és a helyes rendet a Zsid 6:8 görög szövege igazolja (terv, 3.2 lista 4. pont).
+- Az ismert helyek a táblában `ismert_alak` jellel, `hiba` állapottal állnak; a többi ilyen hely ismeretlen.
 - A mért jeleket nem szabad úgy olvasni, hogy lefedik ezt a fajtát: a fenti tábla a G2671 szakaszán mutatja.
 

@@ -8,14 +8,19 @@ Minden szótári forrást egyszer olvas, és a meglévő számlálók szabályai
 ```
 python eszkozok/adatmero/adatmero.py                 # teljes mérés, összesítő a kimenetre
 python eszkozok/adatmero/adatmero.py --ir            # a táblák írása
-python eszkozok/adatmero/adatmero.py --ok A,B        # kilépés: 0 nincs hiba, 1 hiba, 3 LAP_KELL vagy ismeretlen ok
+python eszkozok/adatmero/adatmero.py --ok A,B        # kilépés: 0 nincs hiba, 1 hiba, 2 rossz hívás, 3 LAP_KELL, TABLA_MERT vagy ismeretlen ok
 python eszkozok/adatmero/adatmero.py --itelet <mappa> | --tetelek <mappa>
 python eszkozok/adatmero/teszt_adatmero.py
 ```
 
-`--gyoker` az adat gyökere; `--elonezet <mappa>` (vagy `ADATMERO_ELONEZET`): a kész lapok (`lexikon/<ID>_TUDOMANYOS.md`)
+`--gyoker` csak `--itelet` / `--tetelek` mellett él: másik fát a saját `adatmero.py`-jával kell mérni. `--elonezet <mappa>` (vagy `ADATMERO_ELONEZET`): a kész lapok (`lexikon/<ID>_TUDOMANYOS.md`)
 mappája a lapot olvasó okokhoz. Lap nélkül az ok `LAP_KELL`: a számok üresek, ez nem 0 és nem siker. Kivétel: `PROZA-TENY`
-(a `motivumok/*.md` forráson) és `K-INDOK` (a `jeloltek.tsv` elutasított sorain).
+(a `motivumok/*.md` forráson) és `K-INDOK` (a `jeloltek.tsv` elutasított sorain). `TABLA_MERT`: négy kétoldalú ok
+(`szotari_jel`, `S9-USZ-EGYELEMU`, `SECE-HOMONIM-ALSOR`, `SECE-HOMONIM-G1311-H2254`), amelynek lap nélkül csak a táblaoldala
+szám.
+
+A jelölt nem hiba, ezért a 0-s kilépés nem jelenti, hogy nincs jelölt: a számuk a kimenetben áll. Az L12, a BDB-VERSHIV és a
+THAYER-OCR `hiba` sorai az ismert, megerősített alakok; a lista alsó korlát, nem teljes hibaszám.
 
 Ha a kilépés 4, egy fájlt kétszer olvasott vagy a gyorsítótár sorait átírta valaki.
 
@@ -43,9 +48,11 @@ jelöltek, a hibaszám az ítélettáblából jön.
 
 - `--itelet`: `kulcs, ok_id, forras_fajl, forras_alak, itelet, javaslat, tanu_fajl, tanu_hely, tanu_szoveg,
   megnezett_tanuk, kez, modell, proveniencia` (`itelet`: `hiba|nem_hiba|nyitott`). A `tanu_hely`: `sor:<n>`, `a|b`
-  (mindkét mező a sorban), vagy egy mező pontos értéke.
+  (mindkét mező a sorban), vagy egy mező pontos értéke. A tanú csak a `TANU_FAJLOK` szerkesztett adata lehet. „Beírható”: két
+  különböző `kez`, azonos `ok_id`, `kulcs`, `hiba` ítélet és javaslat.
 - `--tetelek`: `tetel, cikk, strong, fajta, allapot, fajl, kulcs, bizonyitek, proveniencia` (`fajta`:
-  `adat|generator|proza`; `allapot`: `kesz|nyitott`).
+  `adat|generator|proza`; `allapot`: `kesz|nyitott`; `strong`: `H1234` vagy `-`). A `bizonyitek` a `fajl` azon sorában áll,
+  amelyikben a `kulcs`.
 
 ## Mérhetetlen fajta
 

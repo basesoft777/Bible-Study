@@ -7,7 +7,9 @@ hiányzó mappa, ill. adatsor nélküli ellenőrzés: bukás. A `forras_fajl`, `
 relatív.
 
 `tanu_hely` formái: `sor:<n>` (a fájl n. sora); `a|b` (a sor minden elem szerepel mezőként); egyébként a sor valamely
-mezője pontosan ez. A tanú nem szkennelt forrás (Sefaria, a saját BDB- és Thayer-szöveg, lexikonok_nyers, a fordítások).
+mezője pontosan ez. A tanú csak szerkesztett adat lehet (`TANU_FAJLOK`), a szkennelt
+és a saját, származtatott szöveg nem. Egy sor azonosítója az `ok_id` és a `kulcs` együtt; a `kez` szóköz és kis-nagybetű
+nélkül számít.
 """
 import collections
 import glob
@@ -26,7 +28,11 @@ TETEL_FEJLEC = ['tetel', 'cikk', 'strong', 'fajta', 'allapot', 'fajl', 'kulcs', 
 ITELETEK = ('hiba', 'nem_hiba', 'nyitott')
 FAJTAK = ('adat', 'generator', 'proza')
 TETEL_ALLAPOT = ('kesz', 'nyitott')
-_SZKENNELT = ('sefaria', 'thayer', 'bdb', 'lexikonok_nyers', 'forditasok')
+# A szerkesztett adatok (terv, 3.2 lista 3. pont); más fájl nem tanú.
+TANU_FAJLOK = re.compile(r'^konkordancia/(?:TAHOT_kivonat|TAGNT_kivonat|TAGNT_valtozatok|SBLGNT_apparatus|Macula_gorog|'
+                         r'Macula_heber_\w+|LXX_OS/[^/]+|LSJ_teljes|TBESH|TBESG|Karoli_1908|Karoli_KH_MEK|'
+                         r'Karoli_versmegfeleltetes)\.(?:tsv|txt)$')
+MIN_IDEZET = 2      # a szóköz nélkül számolt legrövidebb elfogadott idézet
 
 
 class Fajlok:
@@ -65,9 +71,17 @@ def _hely_sorai(sorok, hely):
     return [s for s in sorok if hely in s.split('\t')]
 
 
-def szkennelt(rel):
-    r = rel.replace('\\', '/').lower()
-    return any(x in r for x in _SZKENNELT)
+def tanu_e(rel):
+    return bool(TANU_FAJLOK.match(rel.replace('\\', '/')))
+
+
+def _rovid(s):
+    return len(re.sub(r'\s', '', s)) < MIN_IDEZET
+
+
+def _okok():
+    import adatmero      # itt, mert az adatmero is importálja ezt a modult
+    return set(adatmero.MINDEN_OK)
 
 
 def _tablak(mappa, fejlec):
@@ -95,6 +109,8 @@ def _tablak(mappa, fejlec):
                 hibak.append('%s:%d: %d mező (kell %d)' % (nev, i, len(m), len(fejlec)))
                 continue
             sorok.append((nev, i, dict(zip(fejlec, m))))
+        if len(s) == 1:
+            hibak.append('%s: csak fejléc, nincs adatsor' % nev)
     if not sorok and not hibak:
         hibak.append('nincs adatsor')
     return sorok, hibak
@@ -112,7 +128,7 @@ def _jelent(nev, hibak, extra):
 def ellenoriz_itelet(mappa, gyoker):
     sorok, hibak = _tablak(mappa, ITELET_FEJLEC)
     fajlok = Fajlok(gyoker)
-    latott, csoport = set(), collections.defaultdict(list)
+    latott, csoport, okok = set(), collections.defaultdict(list), _okok()
     for nev, i, r in sorok:
         hol = '%s:%d (%s)' % (nev, i, r['kulcs'])
 
@@ -124,10 +140,14 @@ def ellenoriz_itelet(mappa, gyoker):
                 hiba('üres %s' % m)
         if r['itelet'] not in ITELETEK:
             hiba('ismeretlen ítélet %r' % r['itelet'])
-        if (r['kulcs'], r['kez']) in latott:
-            hiba('ismétlődő (kulcs, kez)')
-        latott.add((r['kulcs'], r['kez']))
-        csoport[r['kulcs']].append(r)
+        if r['ok_id'] not in okok:
+            hiba('ismeretlen ok_id %r' % r['ok_id'])
+        r['kez'] = r['kez'].strip().lower()
+        azon = (r['ok_id'], r['kulcs'].strip())
+        if azon + (r['kez'],) in latott:
+            hiba('ismétlődő (ok_id, kulcs, kez)')
+        latott.add(azon + (r['kez'],))
+        csoport[azon].append(r)
         fs = fajlok.sorok(r['forras_fajl']) if r['forras_fajl'] else None
         rx = _strong_rx(r['kulcs'])
         if r['forras_fajl'] and fs is None:
@@ -140,13 +160,17 @@ def ellenoriz_itelet(mappa, gyoker):
         if r['itelet'] == 'hiba':
             if not r['javaslat'].strip():
                 hiba('hiba ítélethez javaslat kell')
+            elif r['javaslat'].strip() == r['forras_alak'].strip():
+                hiba('a javaslat azonos a hibás alakkal')
             if not (r['tanu_fajl'] and r['tanu_hely'] and r['tanu_szoveg']):
                 hiba('hiba ítélethez tanú kell (tanu_fajl, tanu_hely, tanu_szoveg)')
         if r['itelet'] == 'nyitott' and not r['megnezett_tanuk'].strip():
             hiba('nyitott ítélethez megnezett_tanuk kell')
         if r['tanu_fajl'] or r['tanu_hely'] or r['tanu_szoveg']:
-            if r['tanu_fajl'] and szkennelt(r['tanu_fajl']):
-                hiba('a tanú szkennelt forrás: %s' % r['tanu_fajl'])
+            if r['tanu_fajl'] and not tanu_e(r['tanu_fajl']):
+                hiba('a tanú nem szerkesztett adat (TANU_FAJLOK): %s' % r['tanu_fajl'])
+            if r['tanu_szoveg'] and _rovid(r['tanu_szoveg']):
+                hiba('a tanu_szoveg üres vagy túl rövid')
             ts = fajlok.sorok(r['tanu_fajl']) if r['tanu_fajl'] else None
             if ts is None:
                 hiba('a tanu_fajl nem létezik vagy üres: %r' % r['tanu_fajl'])
@@ -174,9 +198,13 @@ def ellenoriz_tetelek(mappa, gyoker):
         def hiba(u):
             hibak.append('%s: %s' % (hol, u))
 
-        for m in ('tetel', 'cikk', 'fajl', 'bizonyitek', 'proveniencia'):
+        for m in ('tetel', 'cikk', 'strong', 'fajl', 'kulcs', 'bizonyitek', 'proveniencia'):
             if not r[m].strip():
                 hiba('üres %s' % m)
+        if r['strong'].strip() and r['strong'] != '-' and not re.match(r'^[GH]\d{4}[A-Z]?$', r['strong']):
+            hiba('hibás strong %r (G/H + 4 jegy, vagy „-”, ha a tétel nem szóhoz kötött)' % r['strong'])
+        if r['bizonyitek'].strip() and _rovid(r['bizonyitek']):
+            hiba('a bizonyitek túl rövid')
         if r['fajta'] not in FAJTAK:
             hiba('ismeretlen fajta %r' % r['fajta'])
         if r['allapot'] not in TETEL_ALLAPOT:
@@ -187,7 +215,11 @@ def ellenoriz_tetelek(mappa, gyoker):
         fs = fajlok.sorok(r['fajl']) if r['fajl'] else None
         if fs is None:
             hiba('a fajl nem létezik: %r' % r['fajl'])
-        elif r['bizonyitek'] and r['bizonyitek'] not in '\n'.join(fs):
-            hiba('a bizonyitek nem áll a fajl-ban')
+        else:
+            hol_all = [n for n, s in enumerate(fs) if r['kulcs'] in s]
+            if r['kulcs'].strip() and not hol_all:
+                hiba('a kulcs nem áll a fajl-ban')
+            elif not any(r['bizonyitek'] in fs[n] for n in hol_all):
+                hiba('a bizonyitek nem áll a fajl kulcs szerinti sorában')
     kesz = sum(1 for _n, _i, r in sorok if r['allapot'] == 'kesz')
     return _jelent('tetelek', hibak, ['tételek: %d; kész: %d; nyitott: %d' % (len(sorok), kesz, len(sorok) - kesz)])
