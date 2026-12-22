@@ -1568,26 +1568,70 @@ def e26_helyorzo_definiciok(ref):
     return ki
 
 
+# A helyorzo-keresesek kozos forrasa: refenkent (feloldott commit) egyetlen `git grep` (2026-12-22).
+_E26_HELYORZO_ALAK = re.compile(r'(?:DT|N|D)-F\d+[a-z]*')
+_E26_SZO = re.compile(r'[A-Za-z0-9-]+')                     # a helyorzo-hatar: ennek teljes (maximalis) futama
+_E26_GREP_REKORD = re.compile(r'([^\0]*)\0(\d+)\0([^\n]*)\n?')  # `git grep -z`: ref:fajl NUL sor NUL szoveg
+_E26_HASZNALAT_GYORSTAR = {}                                 # (ROOT, commit) -> {helyorzo: [(fajl, sorszam)]}
+
+
+def _e26_grep_sorok(ref, kapcsolok):
+    """A ref .md/.tsv fajljain futo `git grep -z` talalatai: [(fajl, sorszam, szoveg)]; ures lista, ha nincs
+    talalat; None, ha a kereses elbukott (ezt a hivo nem tarolja). A `-z` NUL-lal valasztja el a fajlnevet, igy
+    a nevben allo `:<szam>:` nem csuszik a szovegbe."""
+    try:
+        ki = subprocess.check_output(
+            ['git', 'grep', '-z', '-n', '-I'] + kapcsolok + [ref, '--', '*.md', '*.tsv'],
+            cwd=ROOT, stderr=subprocess.DEVNULL).decode('utf-8', errors='replace')
+    except subprocess.CalledProcessError as hiba:
+        return [] if hiba.returncode == 1 else None
+    except OSError:
+        return None
+    return [(m.group(1)[len(ref) + 1:], int(m.group(2)), m.group(3)) for m in _E26_GREP_REKORD.finditer(ki)]
+
+
+def _e26_grep_talalatok(rekord):
+    """Egy `git grep` talalat -> [(fajl, sorszam)] a kizart fajlok, mappak es a kihagy-jeloles nelkul."""
+    fajl, szam, szoveg = rekord
+    szoveg = (szoveg.splitlines() or [''])[0]        # a kihagy-jeloles a sor elso (pl. U+2028 elotti) szakaszaban szamit
+    if (fajl in _E26_KIZART_FAJL or _E26_KIHAGY in szoveg
+            or fajl.startswith(('konkordancia/', 'generalt_proba/', 'beerkezo/'))):
+        return []
+    return [(fajl, szam)]
+
+
+def _e26_hasznalat_index(commit):
+    """{helyorzo: [(fajl, sorszam)]} a commit minden helyorzos sorabol, egy keresessel; None, ha elbukott."""
+    kulcs = (ROOT, commit)
+    if kulcs not in _E26_HASZNALAT_GYORSTAR:
+        sorok = _e26_grep_sorok(commit, ['-F', '-e', 'DT-F', '-e', 'N-F', '-e', 'D-F'])
+        if sorok is None:
+            return None
+        index = {}
+        for rekord in sorok:
+            nevek = {n for n in _E26_SZO.findall(rekord[2]) if _E26_HELYORZO_ALAK.fullmatch(n)}
+            if nevek:
+                talalat = _e26_grep_talalatok(rekord)
+                for nev in nevek:
+                    index.setdefault(nev, []).extend(talalat)
+        _E26_HASZNALAT_GYORSTAR[kulcs] = index
+    return _E26_HASZNALAT_GYORSTAR[kulcs]
+
+
 def e26_helyorzo_hasznalat(ref, helyorzo):
     """A ref fa .md/.tsv fajljaiban hol all a helyorzo (barmilyen alakban; a KIZART fajlok, a kihagy-jeloles
     sorok es a generalt/nyers mappak nelkul): [(fajl, sorszam)]. Ez az, amit a szamkiosztas atirna."""
     try:
-        ki = subprocess.check_output(
-            ['git', 'grep', '-n', '-I', '-E', r'(^|[^A-Za-z0-9-])%s($|[^A-Za-z0-9-])' % re.escape(helyorzo),
-             ref, '--', '*.md', '*.tsv'], cwd=ROOT, stderr=subprocess.DEVNULL).decode('utf-8', errors='replace')
+        commit = subprocess.check_output(
+            ['git', 'rev-parse', '--verify', '-q', '%s^{commit}' % ref],
+            cwd=ROOT, stderr=subprocess.DEVNULL).decode('ascii').strip()
     except (subprocess.CalledProcessError, OSError):
         return []
-    talalat = []
-    for sor in ki.splitlines():
-        m = re.match(r'^[^:]*:(.+?):(\d+):(.*)$', sor)      # ref:fajl:sor:szoveg
-        if not m:
-            continue
-        fajl, szam, szoveg = m.group(1), int(m.group(2)), m.group(3)
-        if (fajl in _E26_KIZART_FAJL or _E26_KIHAGY in szoveg
-                or fajl.startswith(('konkordancia/', 'generalt_proba/', 'beerkezo/'))):
-            continue
-        talalat.append((fajl, szam))
-    return talalat
+    if not _E26_HELYORZO_ALAK.fullmatch(helyorzo):       # mas alaku keresoszo: sajat kereses, tarolas nelkul
+        minta = r'(^|[^A-Za-z0-9-])%s($|[^A-Za-z0-9-])' % re.escape(helyorzo)
+        return [t for r in _e26_grep_sorok(commit, ['-E', '-e', minta]) or [] for t in _e26_grep_talalatok(r)]
+    index = _e26_hasznalat_index(commit)
+    return list(index.get(helyorzo, ())) if index else []
 
 
 def e26_helyorzo_fajlok(ref):
