@@ -3493,6 +3493,8 @@ A tábla üres, csak fejléccel indul; hogy mely lépések kapnak taskot és mik
 | `fugg` | vesszős task-azonosítók ugyanabban a szálban; másik lépés taskjára is mutathat |
 | `kontextus_becsles` | (KU12.5) a task becsült hozzájárulása a gazda kontextusához, ezer tokenben; `Nk`, `Nk:TASK` vagy `-` (l. lent) |
 | `gep_eroforras` | (KU12.5) a task kizárólagos gép-erőforrása: `-`, `vps-lapgen` vagy `c-lemez` (nehéz helyi futás, pl. a teljes `test_szabalyok.py`) |
+| `vegrehajtas` | (KU14.1) a végrehajtás módja: `gazda`, a tervező javaslata (`javaslat:workflow…`) vagy a szerkesztő jóváhagyta Workflow (`workflow…` idézettel; l. lent) |
+| `tartalom` | (KU14.1, a kiadási kapitány specifikációja) miből vesz a task olyan számot, verset, jelentést vagy ítéletet, amely elavul, ha a forrás később változik: `-` vagy útvonallista (l. lent) |
 
 **`kontextus_becsles` (KU12.5).** Az alap a gazda oldali **növekmény**, nem a csúcs: a mérési napló (2.107) `session` sorának
 `csucs − betajolas` értéke ×1,7 (a kapitány technikai döntése, 2026-12-22, DT920: a növekmény az alap, nem a csúcs; ez eltér a
@@ -3508,6 +3510,10 @@ amelynek erőforrását a szál egy `fut` / `ismeretlen` állapotú taskja (KU12
 (`vps-lapgen`), vagy ugyanabban a kimenetben egy már kiadott task tartja: `vár: <task> (erőforrás vps-lapgen (<foglaló>))`. Egy
 gazda láncában ugyanaz az erőforrás sorban fut (egy session). Készenlétben a lépés várt függése nem foglaló.
 
+**`vegrehajtas` (KU14.1, D54).** A tervező a terv írásakor taskonként javasolja a végrehajtás módját, a szerkesztő taskonként jóváhagyja vagy elveti (a szerkesztő, 2026-12-22: „Szerintem igy kellene: a worflow már nem fix. A Tervező amikor felépíti a tervet tesz erre javaslatot. És én arra a feldatra jóváhagyom vagy nem.”). Alakok: `gazda` (a gazda maga, háttér-alágensekkel; alapérték); `javaslat:<mód> lepes=N alagens=N perc=N keret=NM` (a tervező javaslata, döntés még nincs; idézet nem áll benne); `<mód> lepes=N alagens=N perc=N keret=NM „<a szerkesztő mondata szó szerint>” (ÉÉÉÉ-HH-NN)` (jóváhagyva; az idézet legalább 8 karakter). A `<mód>` `workflow` (kódoló részek is) vagy `workflow-olvaso` (csak olvasó részek). A korlátok: `lepes` a szkript fázisai, `alagens` az összes alágens-hívás, `perc` a falidő (a gazda háttér-időzítővel állítja le), `keret` a futás előtti tokenforgalom-becslés millióban (cache-olvasással; a futás utáni mérés, `keret_meres.py --taskok --ki naplok/KU14_meres/task_kontextus.tsv`, ehhez mér). Kemény plafon: `lepes` ≤ 4, `alagens` ≤ 10, `perc` ≤ 120, `keret` ≤ 20M. Elvetésnél az érték `gazda`, az elvetés mondata a `hivatkozas`-ba kerül. A Workflow egyetlen szkriptje `eszkozok/workflow/task_szetosztas.js`; a `eszkozok/workflow_jovahagyas_or.py` PreToolUse-hook minden más Workflow-indítást elutasít (a jóváhagyást az `origin/main` táblájából olvassa, a munkafából nem; másolt szkript, inline szkript, mentett név, repón belüli vagy relatív jelentésmappa, `gazda` vagy `javaslat:` sor, nem `nyitott` task, más mód, a sorbelinél nagyobb korlát); kijárat csak a szerkesztő saját kérésére: a `PARDES_WORKFLOW_SZABAD=1` környezeti változó, amelyet csak ő állít. A mező bontója (`vegrehajtas_bont`) a hookban áll, a kapu ugyanazt hívja.
+
+**`tartalom` (KU14.1).** Nem a futáshoz olvasott fájlok teljes listája, csak a tartalmi forrás, amelynek változása a task termékét elavulttá teszi (`naplok/F241_EGYADAT_TERV_2026-12-22.md` 8. pont). `-`: a termék gépi és újrafuttatható, vagy nincs tartalmi forrása. Különben vesszővel, szóköz nélkül elválasztott repón belüli utak az `irhato` szabályai szerint (a `/`-re végződő elem mappa; glob, abszolút út, `\` és `..` nincs). A nem létező út nem hiba (a forrás egy korábbi task terméke lehet), és a saját `irhato`-val való átfedés sem. A sorrendőrző szabály (B `irhato`-ja és A `tartalom`-ja metszi egymást → A csak B után) nem ennek az oszlopnak a kapuja, hanem a kiadási kapitány külön taskja.
+
 **Kulcs:** (`szal`, `task`). **Függésgráf:** a taskok `fugg`-je, és a lépésszint tranzitív öröklése (ha a tervtáblában S-ből a `fugg`-láncon
 F elérhető, S minden taskja F minden taskjától függ, task nélküli köztes lépésen át is). **Betöltő:** `eszkozok/terv_futtat.py`: a `szabad` a taskkal bíró szabad lépésnél kiírja a párhuzam-halmazt
 (mohón, a tábla sorrendjében, átfedő írható út nélkül) és taskonként a `Task-szerződés (<task>)` blokkot (a `Termék:` után `Modell/effort:` és `Indok:` sorral); a `kesz <szál> <task>` a
@@ -3516,8 +3522,8 @@ egyetlen `KÉSZ`/`NEM` sort ír. **Kapu:** E45 (`e45_taskok`): hibás fejléc, t
 üres `leiras`/`termek`, hibás `modell_effort`, üres `indok`, üres vagy nem `python` ellenőrző, hibás írható út, önmagára, nem létezőre mutató vagy körös `fugg`, nem kész
 előfeltételű `kesz`, és két `nyitott` task átfedő írható útja függésgráfbeli sorrend nélkül: HIBA. KU12.5: hibás alakú, 300k
 fölötti, a mért növekménynél kisebb vagy nem mért alapra hivatkozó (mérési napló vagy `session` sor nélküli) `kontextus_becsles`,
-`-` nem kész, nem elvetett, nem `kulso:` soron, és ismeretlen `gep_eroforras`: HIBA; a párhuzam-halmazt a kapu nem nézi.
-**Teszt:** `eszkozok/teszt_terv_taskok.py`, a futtatóra `eszkozok/teszt_terv_futtat.py`. A tábla `split('\t')`-bel olvasandó.
+`-` nem kész, nem elvetett, nem `kulso:` soron, és ismeretlen `gep_eroforras`: HIBA; KU14.1: hibás `vegrehajtas` (ismeretlen mód, hiányzó vagy plafon fölötti korlát, `javaslat:` idézettel, jóváhagyott `workflow*` idézet és dátum nélkül), és hibás `tartalom` (üres mező, `-` más elemmel, üres elem, szóköz az elem szélén, glob, abszolút út, `\`, `..`, ismétlődő elem): HIBA; a párhuzam-halmazt a kapu nem nézi.
+**Teszt:** `eszkozok/teszt_terv_taskok.py`, a futtatóra `eszkozok/teszt_terv_futtat.py`, a hookra és a szkriptre `eszkozok/teszt_workflow_szetosztas.py`. A tábla `split('\t')`-bel olvasandó.
 
 ### 2.105 `lap_hibaszam.tsv` — a KI16 tizennégy okának száma a kész lapon (F241-KI16.4, D53, 2026-12-21)
 
