@@ -7,18 +7,17 @@ fazis: folyamat
 munka: ertelmezo
 modell: opus
 sav: CONTENT
-allapot: lezarva
+allapot: nem_indult
 ag: claude/f292-hamart-javito-kiadas
 alap: c4fdaf44
 merce_vakfolt: az S1-ítélet az F286 olvasójáé és három alágensé, élő lekéréssel; a nem S1 új helyeket (F286) ez a feladat nem javítja
 szerkeszto_szava: „de a hamart már úgyis ki lett adva” / „Igen, soron kívül” (2026-12-09, chat az integrátoron át)
 ad: a kiadott HAMART-001 lapon nincs igazolt hamis S1 állítás; javító kiadás változásjegyzékkel a kolofonban
-kovetkezo: "lezárva"
+kovetkezo: "beolvadt a gazda-lánc okonkénti menetébe (F241 D19); a kiadás (C5) a menet végén, a szerkesztő nézésével"
 olvas: [naplok/F286_jelentes.md, naplok/F286_olvasoi_talalatok.tsv, naplok/F291_jelentes.md, naplok/F241_IRANYITAS.md, lexikon/HAMART-001_TUDOMANYOS.md, lexikon/HAMART-001_KIZARASOK.md, motivumok/HAMART-001.md, .claude/commands/kiadas.md, .claude/commands/lap-javit.md, eszkozok/lapgen/TERKEP.md, tematikus_lezart/HAMART-001*, tematikus_lezart/naplok/HAMART-001*]
 ir: [naplok/F292_jelentes.md, naplok/F292_kerdes.md, motivumok/HAMART-001.md, eszkozok/lapgen/, eszkozok/lapgen/tesztek/, adat/, lexikon/HAMART-001_TUDOMANYOS.md, lexikon/HAMART-001_KIZARASOK.md, dontesek/uj/f292-hamart-javito-kiadas.md]
 fugg: [291]
 nem_fugg: []
-lezarva_osszegzes: "KU6-takarítás (2026-12-22): összevonva: F292_HAMART_JAVITO_KIADAS_BRIEF.md: a menet a D19 okonkénti javításba olvadt; a kiadás a 241 KI18–KI21 (HAMART-001 3. kiadás, adat/terv_lepesek.tsv:66, nyitott). A kiadott lap addig befagyasztva (adat/lap_befagyasztas.tsv)."
 ---
 
 # A kiadott HAMART-001 javító kiadása (soron kívül)

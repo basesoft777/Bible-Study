@@ -7,14 +7,13 @@ fazis: 2
 modell: opus
 sav: CONTENT
 munka: ertelmezo
-allapot: lezarva
+allapot: nem_indult
 ad: az ISTENTISZT-001 2/b rése csak prózát tartalmaz; a jelentőség-bekezdések a `miert_fontos` rés `#### H7121`, `#### H8034`, `#### G0994` alszakaszaiban állnak; a G0994-megjegyzés javítva (F05 K12)
-kovetkezo: "lezárva"
+kovetkezo: befagyasztva a #11 1. lépcsőjéig (DT74 (3): a régi forrásréteg és az éles lexikon nem bővül a régi szerkezet szerint); a #9 után, a közös fájl miatt a #55 után; a Strong-szerinti alszakaszok a #78 vázához igazítandók
 fugg: [9]
 olvas: [tematikus_lezart/ISTENTISZT-001*, tematikus_lezart/naplok/ISTENTISZT-001*, motivumok/ISTENTISZT-001.md, archivum/ISTENTISZT-001/Segitsegul_hivni_az_Urat_tematikus.md, archivum/ISTENTISZT-001/Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md, lexikon/, F05_SZOTAR_BRIEF.md]
 ir: [motivumok/ISTENTISZT-001.md]
 forras: F05_SZOTAR_BRIEF.md#S2.6 — ISTENTISZT-001 2/b a tanulmányban (S12)
-lezarva_osszegzes: "KU6-takarítás (2026-12-22): túlhaladott: Az ISTENTISZT-001 szótári részét az F194 új cikk és az új lapgenerátor váltotta (Strong-szavankénti 4. szakasz a friss lapon); a régi forrásréteg nem bővül (DT74 (3), DT816)."
 ---
 
 # F70_SZOTAR_S26_BRIEF — csonk
