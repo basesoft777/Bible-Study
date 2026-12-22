@@ -358,6 +358,60 @@ class T3MeroValt(Alap):
         self.assertEqual(feltetelek(buk), ['F3'])
         self.assertIn('nincs alap-újramérés', buk[0][3])
 
+    def test_bukik_kezzel_emelt_uj_mero_szam(self):
+        """Opus 1.: az `alap_*.tsv` új-mérős számát a gép írta találatlistával vetjük össze."""
+        self._alap_rejtett()
+        self._javitott_mero()
+        self.r.lapok_ir(ALAP_HIBAK)
+        self.r.lap('HAMART-001', ALAP_HIBAK['HAMART-001'], extra='\nREJTETT %s' % self.ok)
+        ut = self._ujramer()
+        self._mer_fejen(extra_hiba=True)   # valódi romlás: ISTENTISZT +1
+        szoveg = self.r.olvas(ut).split('\n')
+        for i, sor in enumerate(szoveg):
+            m = sor.split('\t')
+            if m[:2] == ['NEV-DOMAIN', 'ISTENTISZT-001']:
+                szoveg[i] = '\t'.join(m[:3] + [str(int(m[3]) + 1)])   # kézzel emelt szám a romlás eltakarására
+        self.r.ir(ut, '\n'.join(szoveg))
+        self.r.commit('hamisított újramérés')
+        buk, _ = self.r.kapu()
+        self.assertEqual(feltetelek(buk), ['F3'])
+        self.assertIn('találatlistában', buk[0][3])
+
+    def test_bukik_hianyzo_talalatlista(self):
+        self._alap_rejtett()
+        self._javitott_mero()
+        self.r.lapok_ir(ALAP_HIBAK)
+        self.r.lap('HAMART-001', ALAP_HIBAK['HAMART-001'], extra='\nREJTETT %s' % self.ok)
+        self._ujramer()
+        os.remove(os.path.join(self.r.dir, *LH.alap_ujra_lista_ut(
+            LH.tabla_ertelmez(self.r.olvas(LH.TABLA))[0][(LH.OKOK[0], LH.LAPOK[0])][1]['fej'], LH.mero_hash(self.r.dir, 'HEAD')).split('/')))
+        self._mer_fejen()
+        self.r.commit('lista nélkül')
+        buk, _ = self.r.kapu()
+        self.assertEqual(feltetelek(buk), ['F3'])
+
+    def test_a_mero_hash_fedi_a_mero_bemeneteit(self):
+        """Opus 2.: a TAHOT-kivonat és a könyvnév-tábla változása mérőváltozás."""
+        self.r.ir('konkordancia/TAHOT_kivonat.tsv', 'a\n')
+        self.r.commit('tahot')
+        h0 = LH.mero_hash(self.r.dir, 'HEAD')
+        self.r.ir('konkordancia/TAHOT_kivonat.tsv', 'b\n')
+        self.r.commit('tahot javítva')
+        self.assertNotEqual(h0, LH.mero_hash(self.r.dir, 'HEAD'))
+        self.r.ir('konkordancia/Konyv_normalizalo_tabla.tsv', 'x\n')
+        h1 = LH.mero_hash(self.r.dir, 'HEAD')
+        self.r.commit('könyvtábla')
+        self.assertNotEqual(h1, LH.mero_hash(self.r.dir, 'HEAD'))
+
+    def test_az_ujramer_megall_ha_a_fej_nem_a_head(self):
+        """Opus 3.: `--fej X` esetén a hash X-é, a számot a munkafa adná: megáll."""
+        self._alap_rejtett()
+        self._javitott_mero()
+        self.r.lapok_ir(ALAP_HIBAK)
+        self.r.lap('HAMART-001', ALAP_HIBAK['HAMART-001'], extra='\nREJTETT %s' % self.ok)
+        with self.assertRaises(ValueError):
+            LH.alap_ujramer(self.r.dir, self.r.lapok, alap='main', fej='main', mero_konyvtar=self.r.mero)
+
     def test_az_ujramer_megall_ha_nem_az_alap_lapjait_kapja(self):
         self._alap_rejtett()
         self._javitott_mero()
