@@ -1,8 +1,9 @@
 # Rögzített próbahelyek a négy szám mérőjéhez (KI22.2; F241 D56, terv 3.4). Kézi lista, a kapitány írja (local_e0ec1327, 2026-12-22); a KI22.2 szerzője nem módosíthatja. Állapot: c666ad894. Érték: R = ott ma rossz, J = ott ma jó, - = nem értelmezhető, ? = nem mért.
 # Forrás: a tervező mérése (EGYSEGES_terv_valtozas_3_4). A `cikk_lap_nelkul` J értékei a javítótáblából következtetettek, nem futással mértek; a KI22.2 első futása igazolja.
 # Javítás (a kapitány, local_67e23cdb, 2026-12-22): a 13. és a 14. sor jónak volt jelölve, de a c666ad894 `adat/bdb_szakaszok.tsv` 195. sorában 1Sam 33:9 és 1Sam 24:4 áll; a KI22.2 gazdája jelezte, a kapitány saját lekérdezéssel igazolta. Pótlásul két jó hely: 16., 17. sor (angol, magyar, lap, TAHOT egyezik).
+# Javítás (a kapitány, local_b10cb128, 2026-12-22): az 1. sor cikkértéke R; a Karoli_versmegfeleltetes.tsv szerint a Károli Ézs 3:27 a héber 3:26; a KI22.2 gazdája jelezte, a kapitány saját lekérdezéssel igazolta.
 sorszam	fajta	szotar	strong	ma	helyes	tanu	angol	magyar	cikk_lap_nelkul	kiadott_lap	olvaso	megjegyzes
-1	rossz	BDB	H0056	1Sám 3:26	Ézs 3:26 (Károli 3:27)	TAHOT, Macula	R	R	J	R	R	HAMART 1375. sor; a mérő mindkét számot várja
+1	rossz	BDB	H0056	1Sám 3:26	Ézs 3:26 (Károli 3:27)	TAHOT, Macula	R	R	R	R	R	HAMART 1375. sor; a mérő mindkét számot várja; a cikk Károli-számozású, a jelöletlen héber 3:26 rossz versre mutat; javítva J-ről (2026-12-22)
 2	rossz	BDB	H7843	Péld 57:1	Zsolt 57:1	TAHOT (a feliratban, H0516)	R	R	J	R	R	HAMART 1835. sor
 3	rossz	BDB	H8034	1Móz 26:35	1Móz 26:25	TAHOT	R	R	?	R	R	ISTENTISZT 805., 134. sor; a lap jelzi
 4	rossz	BDB	H0423	1Móz 24:11	1Móz 24:41	TAHOT	R	R	J	R	R	HAMART 1464. sor
