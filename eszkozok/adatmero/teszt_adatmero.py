@@ -8,7 +8,8 @@
 (c) a régi számlálók külön folyamatban futtatott CLI-je ugyanazt a számot adja (legfeljebb 3 folyamat + a mérés);
 (d) a commitolt táblák sorai egyeznek az újraszámolttal (ha a bemenet nem változott);
 (e) olvasásszámláló (egy fájl sem kétszer; a gyorsítótár sorai sértetlenek);
-(f) a két ellenőrző mód (`--itelet`, `--tetelek`) a hibás táblákon bukik, a jón átmegy.
+(f) a két ellenőrző mód (`--itelet`, `--tetelek`) a hibás táblákon bukik, a jón átmegy;
+(g) egy ok-nál a kimenet utolsó sora `ÉRTÉK: <n>`, egyébként nincs ilyen sor.
 
 Futtatás: python eszkozok/adatmero/teszt_adatmero.py   (kilépés 0 = zöld)
 Kapcsolóval (`--ok A,B`, `--itelet <mappa>`, `--tetelek <mappa>`, `--elonezet <mappa>`) nem az önteszt fut, hanem a kért
@@ -38,6 +39,7 @@ for _p in (ESZKOZOK, ITT):
 
 import adatmero as A  # noqa: E402
 import itelet  # noqa: E402
+import szamlalo_pontossag  # noqa: E402
 import tar as tarmod  # noqa: E402
 import thayer_belso as tb  # noqa: E402
 
@@ -111,6 +113,49 @@ def proba_szabalyok():
     allit(not F.heber_ismeretlen('וקללה', alakok), 'héber: előtaggal ismert')
     allit(tb.heber_alak_allapot(None) == 'jelolt' and tb.heber_alak_allapot('NEM_HIBA') == 'nem_hiba'
           and tb.heber_alak_allapot('NYITOTT') == 'nyitott', 'héber: az ítélet állapota')
+
+
+    # L11: a két jel szabálya
+    jav = 'a héber Biblia nem dönt: gépi javítás nincs (DT445); a szabály javaslata: '
+    for nev, alak, javaslat, jel in (
+            ('egy szó', '׳שׁ', 'שׁ׳', 'geres_helyzet'),
+            ('geressel egybeírt két elem, fordított sorrend', 'י׳ע', 'ע׳י', 'heber_sorrend'),
+            ('csak sziglumok', 'ᵑ9 ᵑ7', 'ᵑ7 ᵑ9', 'sziglum_helyzet'),
+            ('egy szó és sziglum', 'וַיְדַבֵּר ᵑ0', 'ᵑ0 וַיְדַבֵּר', 'sziglum_helyzet'),
+            ('több szó, sziglum, azonos szórend', 'ᵐ5 ׳ד הַקָּדִים', 'ד ᵐ5׳ הַקָּדִים', 'sziglum_helyzet'),
+            ('sziglum, de fordított szórend', 'אָבִי בֵּית ᵐ5', 'ᵐ5 בֵּית אָבִי', 'heber_sorrend'),
+            ('két szó, azonos betűsorrendű javaslat', '׳א גדולה', 'א׳ גדולה', 'geres_helyzet'),
+            ('fordított szórend', 'אָבִי בֵּית', 'בֵּית אָבִי', 'heber_sorrend'),
+            ('makkeffel határolt két szó, fordítva', 'אָבִי־בֵּית', 'בֵּית אָבִי', 'heber_sorrend'),
+            ('szórend geressel', 'מּ ׳אֵת', 'אֵת מּ׳', 'heber_sorrend')):
+        allit(A.l11_jel(alak, jav + javaslat) == jel, 'L11 %s: %s' % (nev, jel))
+    allit(A.l11_jel('אָבִי בֵּית', 'nincs benne javaslat') == 'heber_sorrend', 'L11 javaslat nélkül, két szó')
+    allit(A.l11_jel('אָבִי', '') == 'geres_helyzet', 'L11 javaslat nélkül, egy szó')
+    allit(A.l11_jel('תִּפְצָרָה׳צ', jav + 'צ׳תִּפְצָרָה') == 'heber_sorrend', 'L11 geressel egybeírt két szó, '
+                                                                        'fordított sorrend')
+    allit(A.l11_jel('׳וָאֲאַבּ', jav + 'וָאֲאַבּ׳') == 'geres_helyzet', 'L11 egy rövidítés')
+    allit(A.l11_jel('שֶׁקֶל שָׁקַל,', jav + 'שָׁקַל, שֶׁקֶל') == 'heber_sorrend', 'L11 csak pontozásban eltérő '
+                                                                          'szópár cseréje')
+    allit(A.l11_jel('וֶלֶד וָלָד,', jav + 'וָלָד, וֶלֶד') == 'heber_sorrend', 'L11 pontozott szópár, vesszővel')
+    allit(A.l11_jel('׳א מַיִם', jav + 'א׳ מַיִם') == 'geres_helyzet', 'L11 pontozott sor, csak a geres mozdul')
+
+
+def proba_l11_elo(m):
+    c = {}
+    for s in m.eredmeny['L11-SORREND'][0]:
+        c[s['jel']] = c.get(s['jel'], 0) + 1
+    allit(set(c) == {'heber_sorrend', 'geres_helyzet', 'sziglum_helyzet'} and sum(c.values()) == 19269,
+          'L11: a három jel összege 19269: %s' % c)
+
+
+def proba_illesztes(m):
+    """Az ILLESZTES-ELVESZETT értéke a leltar saját `--ertek lapgen_pelda` száma."""
+    p = subprocess.run([sys.executable, 'eszkozok/illesztes/leltar.py', '--ertek', 'lapgen_pelda'], cwd=REPO,
+                       capture_output=True, text=True, encoding='utf-8', timeout=900)
+    leltar = szamlalo_pontossag.szamlalo_kimenet_ertelmez(p.stdout)
+    sorok, o = m.eredmeny['ILLESZTES-ELVESZETT']
+    allit(leltar is not None and leltar[0] == o['hiba'] == len(sorok) == A._ertek('ILLESZTES-ELVESZETT', sorok, o),
+          'ILLESZTES-ELVESZETT: ÉRTÉK = a leltar száma (%s / %s)' % (o['hiba'], leltar))
 
 
 # --- (c) régi számlálók külön folyamatban --------------------------------------------------------------------------
@@ -370,6 +415,43 @@ def proba_kilepes():
         allit(rc == kod, 'teszt_adatmero.py %s: kilépés %s (várt %d)' % (' '.join(kapcs), rc, kod))
 
 
+# --- (g) az ÉRTÉK-sor ----------------------------------------------------------------------------------------------
+def _ok_kimenet(okok):
+    ki = elnyelo()
+    with contextlib.redirect_stdout(ki), contextlib.redirect_stderr(elnyelo()):
+        A.main(['--ok', okok, '--elonezet', ''])
+    ki.flush()
+    return ki.buffer.getvalue().decode('utf-8')
+
+
+def proba_ertek_sor():
+    s = _ok_kimenet('PROZA-TENY')
+    m = re.search(r'^PROZA-TENY: hiba=(\d+) ', s, re.M)
+    allit(m is not None and s.splitlines()[-1] == 'ÉRTÉK: ' + m.group(1), 'ÉRTÉK: az utolsó sor az ok hibaszáma')
+    allit(m is not None and szamlalo_pontossag.szamlalo_kimenet_ertelmez(s) == (int(m.group(1)), 0),
+          'ÉRTÉK: a szamlalo_kimenet_ertelmez a hibaszámot adja: %s' % (
+              szamlalo_pontossag.szamlalo_kimenet_ertelmez(s),))
+
+    with open(os.path.join(REPO, 'adat', 'bdb_forras_javitas.tsv'), encoding='utf-8') as f:
+        sorok = [x.rstrip('\r\n').split('\t') for x in f if x.strip() and not x.startswith('#')]
+    darab = sum(1 for d in (dict(zip(sorok[0], r)) for r in sorok[1:])
+                if d['allapot'] == 'jelolt_marad' and d['hiba'] == 'heber_sorrend'
+                and A.l11_jel(d['forras_alak'], d['indok']) == 'heber_sorrend')
+    s = _ok_kimenet('L11-SORREND')
+    allit(darab and s.splitlines()[-1] == 'ÉRTÉK: %d' % darab, 'ÉRTÉK: L11-nél a heber_sorrend darab (%d): %r' % (
+        darab, s.splitlines()[-1]))
+    allit(szamlalo_pontossag.szamlalo_kimenet_ertelmez(s)[0] == darab, 'ÉRTÉK: L11 a számlálóértelmezőn át')
+
+    for okok in ('KI-ATLAG', 'S9-USZ-EGYELEMU', 'NINCS-ILYEN', 'L11-SORREND,PROZA-TENY', 'PROZA-TENY,NINCS-ILYEN'):
+        allit('ÉRTÉK:' not in _ok_kimenet(okok), 'nincs ÉRTÉK-sor: --ok %s' % okok)
+    eredeti = tarmod.Tar.ellenoriz_sertetlenseg
+    tarmod.Tar.ellenoriz_sertetlenseg = lambda self: ['próba']
+    try:
+        allit('ÉRTÉK:' not in _ok_kimenet('PROZA-TENY'), 'nincs ÉRTÉK-sor a 4-es ágon')
+    finally:
+        tarmod.Tar.ellenoriz_sertetlenseg = eredeti
+
+
 def main():
     t0 = time.perf_counter()
     print('(a) szabálypróbák')
@@ -399,6 +481,8 @@ def main():
                         allit(nyitott['nyitott'] == m.eredmeny[ok][1]['nyitott'],
                               'régi számláló nyitott %s: %s, mérő: %s' % (ok, nyitott['nyitott'],
                                                                           m.eredmeny[ok][1]['nyitott']))
+                proba_l11_elo(m)
+                proba_illesztes(m)
                 print('(b) referencia')
                 proba_referencia(m, regi)
                 print('(d) commitolt táblák')
@@ -414,6 +498,8 @@ def main():
         set(okok) - set(A.MINDEN_OK)))
     print('kilépési kódok')
     proba_kilepes()
+    print('(g) ÉRTÉK-sor')
+    proba_ertek_sor()
     print('%d eset, %d bukás; futásidő %.1f s' % (ESETEK[0], len(HIBAK), time.perf_counter() - t0))
     for h in HIBAK:
         print('  BUKÁS: ' + h)

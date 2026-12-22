@@ -1,0 +1,8 @@
+# modell: claude-sonnet-5-6 (szamlalo-ellenor utasítás szerint, F241-KI22.6) | a teljes adaton, nem lapon: a „lap” a forrásfájl, a „sor” a fájlbeli sorszám | 2026-12-22 | main 46148146e
+lap	sor	csoport	itelet	reteg	bizonyitek
+adat/bdb_szakasz_hu.tsv	29965	BDB-VERSHIV	VALÓDI	adat	`vö. 65:11 (אַחֵר שֵׁם`: TAHOT Ézs 65:11-ben nincs sem שֵׁם, sem אַחֵר; Ézs 65:15: יִקְרָא שֵׁם אַחֵר; a hiba a nyers BDB-ben is (konkordancia/BDB_teljes_unabridged.tsv:6660 „compare 65:11”)
+adat/bdb_szakasz_hu.tsv	33128	BDB-VERSHIV	VALÓDI	adat	`5Móz 4:28 (+ a cselekedet igéje)`: TAHOT 5Móz 4:28 nem tartalmaz שחת-ot; 4:25: וְהִשְׁחַתֶּם וַעֲשִׂיתֶם פֶּסֶל; a nyers BDB (:7327) „Deut 4:28” hibás
+adat/bdb_szakasz_hu.tsv	33915	BDB-VERSHIV	VALÓDI	adat	`שִׁמְךָ 1Móz 32:9`: a TAHOT (Károli/angol számozás) 32:9-ben nincs שִׁמְךָ, 32:28-ban áll (héber 32:29); a nyers BDB „Gen 32:9” (:7501) hibás
+adat/bdb_szakasz_hu.tsv	33128	BDB-VERSHIV	MEGTALÁLT	adat	ismert hely (KI15 H27): TAHOT 5Móz 4:25 a helyes; a hely a találatok között (H7843 sz9)
+adat/bdb_szakasz_hu.tsv	33915	BDB-VERSHIV	MEGTALÁLT	adat	ismert hely (KI15 I17): TAHOT 32:28 a helyes; a hely a találatok között (H8034 sz2)
+adat/bdb_szakasz_hu.tsv	29965	BDB-VERSHIV	MEGTALÁLT	adat	ismert hely (K54, ISTENTISZT-001:769): TAHOT Ézs 65:15 a helyes; a hely a találatok között (H7121 sz32)
