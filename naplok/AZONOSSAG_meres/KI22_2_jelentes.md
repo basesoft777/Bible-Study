@@ -1,39 +1,55 @@
 # 241 KI22.2: azonosságpróba és a négy szám, jelentés (2026-12-22)
 
-**Mért lelet:** a cikk és az olvasó magyar szótári szövege ma 13 586 szakaszon tér el (Thayer 2046, BDB 11 540). A 17 rögzített próbahelyen 0 az eltérés.
+**Mért lelet:** a cikk és az olvasó magyar szótári szövege ma 13 586 szakaszon tér el (Thayer 2046, BDB 11 540). A 17 rögzített próbahelyen 0 az eltérés; a 107 SECE-javítás teljes főpróbája átment.
 
-Modell: a terv, az ellenőrzés és az utójavítás `claude-opus-5-6`; az első kódváltozat `claude-sonnet-5-6` (alágens). Állapot, ha más nincs írva: `c666ad894`.
+Modell: a terv, az ellenőrzés és az utójavítás `claude-opus-5-6`; a kód nagy része `claude-sonnet-5-6` (alágens). Állapot, ha más nincs írva: `c666ad894`.
+
+**Ellenőrzés:** egy független ellenőri kör futott (`KI22_2_ellenor.md`, szó szerint), 8 eltéréssel. Mind a 8 javítva, az ellenpéldák egységtesztként állnak. Második kör nem futott, a kapitány döntése szerint (D46 4.); a javítást a tesztek és a főpróbák igazolják.
 
 ## Próbák
 
-| Próba | Minta | Eredmény |
+| Próba | Parancs | Eredmény |
 |---|---|---|
-| Rögzített próbahelyek | 17 | mind egyezik |
-| Ismert rossz helyek: `adat/szotar_hu_javitas.tsv`, minden igehely → igehely sor | 595 | 594 a várt mintát adja (angol R, magyar R, cikk J, olvasó R); 1 nem (H3372, l. a korlátoknál) |
-| Jó helyek, véletlen minta a `bdb_vers_jelentes` és a `thayer_vers_jelentes` táblából (mag: 241) | 500 | 496 mind a négy rétegben J |
-| Ugyanaz, másik maggal (31337) | 500 | 493 mind a négy rétegben J |
+| Rögzített próbahelyek | `teszt_azonossag.py --probahelyek naplok/F241_EGYADAT_probahelyek.tsv` | 17-ből 17 egyezik, kód 0 |
+| Ismert rossz helyek a javítótáblából | `minta.py --rossz` | 595-ből 592 angol R, magyar R, cikk J, olvasó R; 3 helyen a cikk is R (lent) |
+| Jó helyek, véletlen minta | `minta.py --jo 241` | 500-ból 496 mind a négy rétegben J |
+| Jó helyek, másik mag | `minta.py --jo 31337` | 500-ból 492 mind a négy rétegben J (a `fa522863d` előtt mérve; az a módosítás ezt az utat nem érinti) |
+| SECE-lánc, mind a 107 javítás beírva | `foproba.py sece` | adat, cikk, olvasó 107/107, kód 0 |
+| SECE-lánc, egy sor kihagyva | `foproba.py sece --kihagy 40` | 106/107 mindhárom rétegben, a hely megnevezve, kód 1 |
+| Thayer-lánc, 708 javítósor | `foproba.py thayer` | magyar 708/708; cikk 692/704 (4 nem jelenik meg); olvasó 686/708; kód 1 (lent) |
 
-A két `?` a próbahely-listán: a 3. sor (H8034) cikkben R, a 8. sor (SECE G2671) cikkben J.
+A próbahely-lista két `?` értéke: a 3. sor (H8034) cikkben R, a 8. sor (SECE G2671) cikkben J.
 
-A jó helyek 11 eltérése (`H`, tehát jelzett, nem elfogadott hely):
-- **7 helyen csak a cikk hiányos.** A megnézett okok: a javítótábla átírta a hivatkozást (H1097, H6680), illetve a lapgenerátor elhagyja a Thayer-fej 2. és későbbi szakaszát (G2274). A többi négyet (G0966, H6340, G4906, G5342) nem néztem végig.
-- **2 helyen az angol szakasztáblában nem áll a hely** (H4196, H5997); a magyarban, a cikkben és az olvasóban igen.
-- **G3578 (Filem 1:22):** a szövegben „Phi 1:22” áll, ami Filippinek olvasható: ez az ismert Filemon-hiba, a jelzés helyes.
-- **H6205 (2Móz 20:21): a mérő korlátja.** A szöveg „Exod 20:18 (Gi; van d. H. 20:21)”; a „H.” kiadásjel megszakítja a könyv öröklését, ezért a hely kétes.
+A 3 rossz hely, ahol a cikk is R: H3372 (a hibás hivatkozás a szócikkben máshol jogosan is áll, a `--hely` ezt nem különbözteti meg); H0056 és H6340 (jelöletlen héber szám, a következő pont).
+
+A jó helyek eltérései mind `H`: a mérő jelezte, nem fogadta el őket. A megnézett okok: a javítótábla átírta a hivatkozást (H1097, H6680); a lapgenerátor elhagyja a Thayer-fej 2. és későbbi szakaszát (G2274); az angol szakasztáblában nincs ott a hely (H4196, H5997); „Phi 1:22” a Filemon helyett (G3578, ismert hiba); a „H.” kiadásjel, illetve a „^” megszakítja az olvasást (H6205, H7549: a mérő korlátja). Négynek az okát nem néztem végig: G0966, H6340 (Eszt 3:3), G4906, G5342.
+
+## Károli-számozás a cikkben (a kapitány kérte)
+
+`minta.py --szamozas`: hány BDB-hivatkozás áll a cikk szövegében jelölés nélküli héber számmal, ahol a `Karoli_versmegfeleltetes.tsv` más Károli-számot ad.
+
+| Kör | Biztosan héber szám | Károli-számként is olvasható |
+|---|---|---|
+| Minden BDB-szócikk (8090) | 3 | 6 |
+| HAMART-001 kártyái (10 szó) | 0 | 1 (H0056, Ézs 3:26) |
+| ISTENTISZT-001 kártyái (2 szó) | 0 | 0 |
+
+A második oszlopban a szám a Károliban is létező vers, ezért gépileg nem dönthető el, hogy melyik számozás. Két további, ismeretlen könyvű hely nincs beszámolva. **Javítás nem történt; külön tétel.**
 
 ## Leletek más taskoknak
 
-1. **KI23.4:** a terv 1932 eltérő Thayer-szakaszt vár, a mért érték 2046. Az eltérés 1916 helyen más szöveg, 130 helyen pedig a cikkben nincs meg a szakasz: a `thayer_fa` a fejnek csak az első sorát viszi tovább.
-2. **KI23.6:** a BDB eltéréseiben benne van a lap Károli-számozása is („18:33 (héber számozás: 19:1)”), tehát a 0 csak akkor érhető el, ha az olvasó is így mutatja, vagy a közös modul ezt leválasztja.
-3. **KI23.5:** a `szotar_hu_javitas` H1097-sora („4Móz 14:16” → „Ez 14:16”) valószínűleg téves. A BDB mondata „(in Num 14:16 מִבִּלְתִּי)”, tehát épp egy másik szóalakot idéz. Nem javítottam.
+1. **KI23.2:** a főpróba szerint a lánc zárható, ha a javítótábla sorai az adattal együtt kikerülnek. A minőségőr nélkül a parancs 1-gyel lép ki.
+2. **Minden BDB- és Thayer-lánc:** ha a javított helyhez még él a `szotar_hu_javitas` sora, a lapgenerátor „elavult javítósor” hibával megáll, és a cikk `H`.
+3. **KI23.4:** a terv 1932 eltérő Thayer-szakaszt vár, a mért érték 2046: 1916 helyen más a szöveg, 130 helyen a cikk elhagyja a szakaszt. A főpróba 22 olyan elírást jelzett, amely az angolban is áll (pl. „Verfiuchung”, G2671), ezért a magyar javítása önmagában nem elég.
+4. **KI23.4, lap:** a G4098 kártyáján a javítás és a takarítás után is „Mt 13:5,;” marad.
+5. **KI23.5:** a `szotar_hu_javitas` H1097-sora („4Móz 14:16” → „Ez 14:16”) valószínűleg téves: a BDB mondata „(in Num 14:16 מִבִּלְתִּי)”, tehát egy másik szóalakot idéz. Nem javítottam.
+6. **KI23.6:** a BDB 11 540 eltérésében benne van a lap Károli-számozása is; a 0 eltéréshez ezt a közös modulnak kezelnie kell.
 
 ## Korlátok
 
-- **A lánc-mód (`--negy-szam`) valódi naplón nincs kipróbálva**, mert a KI23.1 naplója még nem létezik. Egységtesztek fedik, a KI23.1 közölt formája szerint.
-- **A minőségőr (KI22.14) nincs bekötve:** a hívás megvan (`minosegor`), a hiánya buktat, ezért a lánc-mód ma mindig 1-gyel lép ki.
-- Azokra a láncokra, amelyek nem a BDB, Thayer, SECE vagy LSJ szövegét írják (`versszam`, `karoli_alak`, `homonim`, `tobbi` egy része), nincs mérő: a napló ilyen sora bukás.
-- Ha a hibás hivatkozás a szócikkben máshol jogosan is áll (H3372), a `--hely` a javítás után is R.
-- Ha a megjelenítés átírja a csere környezetét, a lánc-mód H-t ad, nem hamis J-t.
-- A kiadott lapot a mérő nem méri.
-- A tanú (TAHOT, TAGNT) csak jelzés: a szótár olyan verset is idéz, amelyben a szó maga nem áll (az első 250-es BDB-mintában 27).
+- **A minőségőr (KI22.14) nincs bekötve.** A hívás megvan (`teszt_azonossag.minosegor`, `--lanc <lánc>`), a hiánya buktat, ezért a `--negy-szam` ma mindig 1-gyel lép ki.
+- **A KI23.1 beolvasztójának saját naplóján a mérő még nem futott.** A főpróbák naplóját a mérő szkriptje készíti, a KI23.1 közölt formájában. Valódi renderelővel a SECE, a Thayer és két BDB-eset (H0423, H0349) futott; LSJ, törlő és visszavont csere csak egységteszttel.
+- **Helyes javítás is kaphat `H`-t:** a teljes Thayer-főpróbán 11 ilyen cikkhely maradt (pl. G0321, G2853, G5037, G0240), mert a lap a környezetet is átírja, vagy ugyanott több javítás fut. Ezeket a lánc gazdája kézzel nézi meg.
+- Ahol a napló nem a BDB, Thayer, SECE vagy LSJ szövegét írja (`versszam`, `karoli_alak`, `homonim`, a `tobbi` egy része), nincs mérő: az ilyen sor bukás.
+- A kiadott lapot a mérő nem méri. A tanú (TAHOT, TAGNT) csak jelzés.
 - A rögzített állapot kivonata a gép ideiglenes mappájában marad (`azonossag_<sha>`, kb. 440 MB).
