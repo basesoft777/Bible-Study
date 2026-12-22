@@ -549,6 +549,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **döntés-hivatkozás:** a szerkesztő, 2026-12-21: „Kiadás utánra. A terven maradunk.”; a felvételre: „Kiadás utáni tételek”.
 - **forrás:** a kapitány (2026-12-21 este), a KI16-gazdák indítása; `naplok/F241_IRANYITAS.md` D46 4.
 - **előrehozva:** a szerkesztő, 2026-12-21: „Most csináljuk meg. A tervező tervezze meg Teams kivitelezésre. Ahogy az előző menetet is. A végrehajtást egy másik Kapitány intézi.”; „minden tételét”. Hely: KU12 (`naplok/F241_KU12_TERV_2026-12-21.md`; `naplok/F241_IRANYITAS.md` D54), task: KU12.2.
+- **lezárva** (2026-12-22): KU12.2 (#1370); a hook a tervlépésnél a Menet-sorban a terv útját kéri (élesben is elutasított egy indítást).
 
 ## aw) A `terv-futtat` skill taskindító módja a task-tábla soraiból
 - **ok-azonosító:** nincs (eszközhiány).
@@ -570,6 +571,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **döntés-hivatkozás:** a szerkesztő kérdése, 2026-12-21: „Javaslatod új skillre vagy agenetr?”; a felvételre: „Kiadás utáni tételek”.
 - **forrás:** a kapitány (2026-12-21 este).
 - **előrehozva:** a szerkesztő, 2026-12-21: „Most csináljuk meg. A tervező tervezze meg Teams kivitelezésre. Ahogy az előző menetet is. A végrehajtást egy másik Kapitány intézi.”; „minden tételét”. Hely: KU12 (`naplok/F241_KU12_TERV_2026-12-21.md`; `naplok/F241_IRANYITAS.md` D54), task: KU12.3.
+- **lezárva** (2026-12-22): KU12.3 (#1372), javítás #1385; mért: kézi pótlás 4 → 1, hook-elutasítás 1 → 0, a leghosszabb indító prompt 6057 → 1457 karakter (`naplok/F241_KU12_jelentes.md`).
 
 ## ax) `terv_futtat.py kesz --pr <szám>`: a kész-jelölés alapja és munkafája magától
 - **ok-azonosító:** nincs (eszközhiány).
@@ -586,6 +588,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** a kapitány (2026-12-21 este), a KI16.3 kész-jelölése.
 - **kiegészítés (2026-12-21, éjjel):** a `kesz` a munkafa-változást is számolja, így a beolvasztás utáni táblapótlás (`irhato`) maga is „írhatón kívül” NEM-et ad; kézi kerülő: `git update-index --skip-worktree adat/terv_taskok.tsv` a leválasztott worktree-ben.
 - **előrehozva:** a szerkesztő, 2026-12-21: „Most csináljuk meg. A tervező tervezze meg Teams kivitelezésre. Ahogy az előző menetet is. A végrehajtást egy másik Kapitány intézi.”; „minden tételét”. Hely: KU12 (`naplok/F241_KU12_TERV_2026-12-21.md`; `naplok/F241_IRANYITAS.md` D54), task: KU12.1.
+- **lezárva** (2026-12-22): KU12.1 (#1369); a `kesz --pr` a beolvadt PR-ra kézi alap nélkül fut.
 
 ## ay) Kontextusbecslés, gépi erőforrás és a taskon belüli szétosztás a task-táblában; token-mérés
 - **ok-azonosító:** nincs (eszközhiány).
@@ -604,6 +607,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **döntés-hivatkozás:** a szerkesztő, 2026-12-21: „Most csináljuk meg.”; „minden tételét”; a terv jóváhagyása és a KU13 igenje: „Elfogadom a tervet. Mehet végrehajtásra a kapitánynak. Most a 60% keret felett is , mivel van két ingyen reszet.” (D54).
 - **előrehozva:** egyből a KU12-be és a KU14-be került (`naplok/F241_KU12_TERV_2026-12-21.md`).
 - **forrás:** a tervező (Plan, xhigh) KU12-terve, 2026-12-21; a kapitány.
+- **lezárva** (2026-12-22): KU12.4 (#1371), KU12.5 (#1374), KU12.6 (#1381), KU12.7 (#1382), KU12.8 (#1383), KU14.1 (#1386: Workflow taskonkénti jóváhagyással; mért próba nincs, a szerkesztő: „nincs mért próba.”).
 
 ## az) A `hibaokok.tsv` `lanc_pont` értékkészletében nincs forrásréteg-érték
 - **ok-azonosító:** PROZA-TENY.
