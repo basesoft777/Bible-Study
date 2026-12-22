@@ -270,6 +270,7 @@ def kulcs(strong, sz, szotar='Thayer'):
 
 
 REGI_PROV = 'scope=teszt | forras=teszt | ts=2026-12-22'       # az ilyen sor régi listán áll (`_regi_listara`)
+ZART_EREDETI = B.ZART_REGI_LISTAK
 REGI_LISTA = 'regi_teszt.tsv'            # a tesztrepó gitje nem követi (`repo_epit`)
 
 
@@ -280,8 +281,9 @@ def _regi_listara(gyoker, sorok):
     if uj:
         meglevo = (olvas(gyoker, REGI_LISTA) or b'').decode('utf-8').split('\n')[1:-1]
         ut = _ir(gyoker, REGI_LISTA, [_sor(*B.REGI_AZONOSSAG + ('dontes',))] + list(dict.fromkeys(meglevo + uj)))
-        _ir(gyoker, B.REGI_LISTAK_UT, [_sor('fajl', 'sha1', 'megjegyzes'), _sor(
-            REGI_LISTA, hashlib.sha1(B.fajl_bajtok(ut)).hexdigest(), 'teszt')])
+        sha = hashlib.sha1(B.fajl_bajtok(ut)).hexdigest()
+        _ir(gyoker, B.REGI_LISTAK_UT, [_sor('fajl', 'sha1', 'megjegyzes'), _sor(REGI_LISTA, sha, 'teszt')])
+        B.ZART_REGI_LISTAK |= {(REGI_LISTA, sha)}               # csak a tesztfolyamatban; a valódi lista: ZART_EREDETI
 
 
 def cs(regi, uj, elof='1/1', tanuk=JO_TANU, tabla='adat/forditasok.tsv', k=None, mezo='forditas_hu', **tobbi):
@@ -390,10 +392,13 @@ def test_a_tanukapu():
 def test_b_ket_fuggetlen_tanu():
     with ideiglenes_repo() as g:
         elotte = pillanat(g)
-        kod, ki = beolvaszt(g, [cs('beta', 'BETA')], folyamat=True)
+        # valódi folyamatban a tesztek régi listája nem él: a sor próbával megy
+        ut = csere_fajl(g, [cs('beta', 'BETA', regi_proba='hibas::G0001 sz1::nem_keresheto: magyar szöveg')],
+                        oszlopok=B.CSERE_OSZLOPOK + ('regi_proba',))
+        kod, ki = cli(g, 'beolvaszt', ut, '--lanc', 'l1', folyamat=True, regi_lista=False)
         var(kod, ki)
         assert pillanat(g) == elotte, 'a próba írt'
-        kod, ki = beolvaszt(g, [cs('beta', 'BETA')], '--ir', folyamat=True)
+        kod, ki = cli(g, 'beolvaszt', ut, '--lanc', 'l1', '--ir', folyamat=True, regi_lista=False)
         var(kod, ki)
         utana = pillanat(g)
         valtozott = {p.replace(os.sep, '/') for p in set(elotte) | set(utana) if elotte.get(p) != utana.get(p)}
@@ -2806,6 +2811,22 @@ def test_x5_sajat_kulcsot_iro_sor():
         assert pillanat(g) == elotte
         var(*beolvaszt(g, [dict(r, kulcs=allando['B'])], '--ir'))
         mer(g, 'l1')
+
+
+def test_q6_zart_lista_a_kodban():
+    """A `regi_listak.tsv` bővítése vagy hash-ének átírása nem ad mentességet: csak a kódban álló három lista számít."""
+    t = B.Tablak(GYOKER).tabla(B.REGI_LISTAK_UT)
+    assert {(t.cella(i, 'fajl'), t.cella(i, 'sha1')) for i in t.adat_sorok()} == set(ZART_EREDETI) and len(ZART_EREDETI) == 3
+    with ideiglenes_repo() as g:
+        r = cs('beta', 'BETA', proveniencia='manual')
+        for fajl in ('naplok/THAYER_DONTESEK/glossza.tsv', 'uj_lista.tsv'):
+            ut = _ir(g, fajl, [_sor(*B.REGI_AZONOSSAG + ('dontes',)), _sor(*[r[o] for o in B.REGI_AZONOSSAG] + ['csere'])])
+            _ir(g, B.REGI_LISTAK_UT, [_sor('fajl', 'sha1', 'megjegyzes'),
+                                      _sor(fajl, hashlib.sha1(B.fajl_bajtok(ut)).hexdigest(), 'x')])
+            elotte = pillanat(g)
+            kod, ki = cli(g, 'beolvaszt', csere_fajl(g, [r]), '--lanc', 'l1', '--ir', regi_lista=False)
+            var(kod, ki, 2)
+            assert 'a felsorolás zárt' in ki and pillanat(g) == elotte, ki
 
 
 def main(argv=None):

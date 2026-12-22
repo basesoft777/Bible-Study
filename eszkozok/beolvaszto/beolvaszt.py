@@ -54,6 +54,11 @@ HASH_MEZOK = ('szoveg', 'jel')
 CSERE_OSZLOPOK = ('tabla', 'kulcs', 'mezo', 'elofordulas', 'regi', 'uj', 'ok', 'tanuk', 'indok', 'proveniencia')
 CSERE_ZARO = ('regi_proba', 'cella_hash', 'okkod')     # elhagyható záró oszlopok, ebben a sorrendben
 REGI_LISTAK_UT = 'eszkozok/beolvaszto/regi_listak.tsv'     # zárt lista: csak ezek soraihoz nem kell `regi_proba`
+# A `regi_listak.tsv` csak ezeket sorolhatja fel; a zárt lista a tábla átírásával nem bővíthető.
+ZART_REGI_LISTAK = frozenset((
+    ('naplok/THAYER_DONTESEK/elveszett_elem.tsv', '1b090685c12935abd5994fafa7fbff77c09e1c68'),
+    ('naplok/THAYER_DONTESEK/glossza.tsv', 'b617ae16c2d64f3d119dca30eaab4da904b41275'),
+    ('naplok/THAYER_DONTESEK/kotott_sorrend.tsv', 'bac4131adeadb53b9e72284123087b5a2fa32182')))
 REGI_AZONOSSAG = ('tabla', 'kulcs', 'mezo', 'elofordulas', 'regi', 'uj', 'tanuk')
 PROBA_EREDMENYEK = ('hibas', 'valos_hely', 'nem_eldontheto')
 HEBER_TANUK = ('TAHOT', 'MACULA_HEBER')             # a régi alak próbája ezek versszövegében keres
@@ -547,6 +552,9 @@ class Jegyzek:
             self._regi = set()
             bajtok = fajl_bajtok(os.path.join(self.gyoker, *REGI_LISTAK_UT.split('/')))
             for r in tsv_sorok(bajtok, ('fajl', 'sha1', 'megjegyzes'), REGI_LISTAK_UT) if bajtok is not None else ():
+                if (r['fajl'], r['sha1']) not in ZART_REGI_LISTAK:
+                    raise Hiba('%s %d. sor: a felsorolás zárt, új lista nem vehető fel: %s'
+                               % (os.path.basename(REGI_LISTAK_UT), r['_sor'], r['fajl']))
                 lista = fajl_bajtok(os.path.join(self.gyoker, *r['fajl'].split('/')))
                 if lista is None or hashlib.sha1(_lf(lista)).hexdigest() != r['sha1']:
                     continue
