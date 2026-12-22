@@ -189,6 +189,7 @@ VART_NYITOTT = [
     'G3306: עָרַךְ ~ ארך',
     'G3778: עַז ~ אז',
     'G3860: עָנָה ~ אנה',
+    'G4133: עִם ~ אם',  # KI23.2: visszaállított elem, név szerint nyitott
     'G4160: יָאַל ~ יעל',
     'G4360: גָּאַל ~ געל',
     'G4863: עָצָר ~ אצר',
@@ -197,13 +198,13 @@ VART_NYITOTT = [
 
 @unittest.skipUnless(os.path.isfile(os.path.join(GYOKER, 'konkordancia', 'SECE_G_teljes.tsv')), 'nincs konkordancia')
 class ElloAdatTeszt(unittest.TestCase):
-    """A repó adatán: a 171 név szerint nyitott tételből pontosan a 38 engedett párú marad nyitott; hiba (ok None) 0."""
+    """A repó adatán: a 171 név szerint nyitott tételből pontosan a 38 engedett párú marad nyitott, és a KI23.2-ben visszaállított G4133; hiba (ok None) 0."""
 
     @classmethod
     def setUpClass(cls):
         cls.jeloltek = FS.sece_betucsere_jeloltek(GYOKER)
 
-    def test_t6_nyitott_pontosan_a_38(self):
+    def test_t6_nyitott_pontosan_a_39(self):
         nyitott = sorted(j for j, ok in self.jeloltek if ok == 'NYITOTT')
         self.assertEqual(nyitott, sorted(VART_NYITOTT))
 
