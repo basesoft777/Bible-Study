@@ -6,16 +6,20 @@ cserének helyre és bájtra azonosnak kell lennie a szabály egyik szerkesztés
 tartalmi, és két független tanút kér (D56).
 
 Szabályok (hatókör: `adat/forditasok.tsv`, szotar=Thayer, mezo=forditas_hu):
-  nevalak         antik szerzőnév angol vagy régi alakja a projekt magyar alakjára (K39, DT1160), a védett helyek nélkül
+  nevalak         antik szerzőnév angol vagy régi alakja a projekt magyar alakjára (K39, DT1160), a védett helyek nélkül;
+                  Sophocles és Homer nincs benne (l. lent)
   idezojel        páros '…' / `…' idézet „…”-re, beágyazva »…«-re (K46); egy csere a teljes külső pár
   zarojel_szokoz  a szóközös „( x )” zárójel „(x)”-re (K42)
 
 NEM alaki, ezért két tanút kér, bár a lapgen normalizálója ma szabályból végzi:
+  Sophocles és Homer névalakja, és a „… to <név>” (Lex. to Xenophon, Index to Aristotle): az adatban modern szerző (E. A.
+  Sophocles) és modern műcím (Nagelsbach, Homer. Theol.) is áll így, a szövegkörnyezet dönti el, melyik;
+  a héber betűt tartalmazó idézőjelpár: a `'` az átírás jele is lehet (`'ayin ע`);
   az árva „>” törlése (K42): többször elveszett hivatkozás mellett áll, a hiány nyoma lehet;
   a héber futam megfordítása (T4): a szórend tartalmi állítás.
 
-A szabályok a `lapgen/bemenet/thayer_normalizalo.py` másolatai: az a modul a Thayer-lánccal (KI23.4) megszűnik, a naplók
-utómérése viszont ezután is újraszámolja a szabályt. Amíg mindkettő él, a teszt a teljes Thayer-adaton egyezteti őket.
+A szabályok a `lapgen/bemenet/thayer_normalizalo.py` szűkített másolatai: az a modul a Thayer-lánccal (KI23.4) megszűnik, a naplók
+utómérése viszont ezután is újraszámolja a szabályt. Amíg mindkettő él, a teszt a teljes Thayer-adaton egyezteti őket (alaki szerkesztés csak az lehet, amit a lapgen is ad).
 Meglévő szabály nem módosítható, mert a rá hivatkozó naplósorok utómérése bukna: új viselkedés új szabálynévvel kerül be.
 """
 import re
@@ -28,6 +32,7 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 JEL = 'ALAKI::'                     # a napló és a csere `tanuk` mezője: ALAKI::<szabály>
 _GOROG = re.compile('[Ͱ-Ͽἀ-῿]')
+_HEBER = re.compile('[\u0590-\u05ff\ufb1d-\ufb4f]')
 
 
 # --- névalak ----------------------------------------------------------------------------------------------------------
@@ -37,7 +42,6 @@ _GOROG = re.compile('[Ͱ-Ͽἀ-῿]')
 # szerző`); a régi magyar alakok (`Aelianus`, `Strabó`/`Strabón`, `Pindaros`) a DT1160 szerint.
 NEVSOROK = (
     (('Aeschylus',), 'Aiszkhülosz', 'Aiszkhülosztól', 'Aiszkhülosznál'),
-    (('Sophocles',), 'Szophoklész', 'Szophoklésztől', 'Szophoklésznél'),
     (('Euripides',), 'Euripidész', 'Euripidésztől', 'Euripidésznél'),
     (('Diodorus',), 'Diodórosz', 'Diodórosztól', 'Diodórosznál'),
     (('Aelian', 'Aelianus'), 'Ailianosz', 'Ailianosztól', 'Ailianosznál'),
@@ -47,7 +51,6 @@ NEVSOROK = (
     (('Theophrastus',), 'Theophrasztosz', 'Theophrasztosztól', 'Theophrasztosznál'),
     (('Pindar', 'Pindaros'), 'Pindarosz', 'Pindarosztól', 'Pindarosznál'),
     (('Hesiod',), 'Hésziodosz', 'Hésziodosztól', 'Hésziodosznál'),
-    (('Homer',), 'Homérosz', 'Homérosztól', 'Homérosznál'),
     (('Polybius',), 'Polübiosz', 'Polübiosztól', 'Polübiosznál'),
     (('Lucian',), 'Lukianosz', 'Lukianosztól', 'Lukianosznál'),
     (('Thucydides',), 'Thuküdidész', 'Thuküdidésztől', 'Thuküdidésznél'),
@@ -67,9 +70,9 @@ for _alakok, _magyar, _tol, _nal in NEVSOROK:
         for _rag in _RAGOK[1]:
             NEVALAKOK[_a + _rag] = _nal
 # a modern szótár (E. A. Sophocles, Ebeling Lex. Homer, …) címe és szerzője védett: a számláló (`folt_szamlalo`
-# `NEVALAK_RX`) ugyanezt a védelmet használja (egy forrás)
-NEV_VEDELEM_ELOTTE = r"(?<!Lex\. )(?<!Lexicon )"
-NEV_VEDELEM_UTANA = r"(?!'?s? ?,? ?(?:Lexicon|Glossary|Lex\b|Gloss))(?! \(Lexicon)(?! professzor)(?! pedig Lex)"
+# `NEVALAK_RX`) a lapgen védelmét használja; itt a „to <név>” és a kötőjeles rag is védett
+NEV_VEDELEM_ELOTTE = r"(?<!Lex\. )(?<!Lexicon )(?<! to )"
+NEV_VEDELEM_UTANA = r"(?!'?s? ?,? ?(?:Lexicon|Glossary|Lex\b|Gloss))(?! \(Lexicon)(?! professzor)(?! pedig Lex)(?!-)"
 _NEV_RX = re.compile(r"%s\b(%s)\b%s" % (NEV_VEDELEM_ELOTTE, '|'.join(sorted(NEVALAKOK, key=len, reverse=True)),
                                         NEV_VEDELEM_UTANA))
 
@@ -178,8 +181,9 @@ def _idezojel(t):
     uj, ki, veg = idezojel(t), [], -1
     for o, c in sorted(idezojel_parok(t)[0]):
         if o > veg:
-            ki.append((o, c + 1, uj[o:c + 1]))
             veg = c
+            if not _HEBER.search(t[o:c + 1]):
+                ki.append((o, c + 1, uj[o:c + 1]))
     return ki
 
 
@@ -198,6 +202,12 @@ def szerkesztesek(szabaly, t):
 def szabaly_szerint(szabaly, t, p, regi, uj):
     """Igaz, ha a csere (hely, régi, új) bájtra a szabály egyik szerkesztése ezen a szövegen."""
     return (p, p + len(regi), uj) in szerkesztesek(szabaly, t) and t[p:p + len(regi)] == regi
+
+
+def hatokorben(sor):
+    """Igaz, ha a sor a szabályok hatókörében áll: a Thayer magyar szövege a fordítástáblában."""
+    return sor['tabla'] == 'adat/forditasok.tsv' and sor['mezo'] == 'forditas_hu' \
+        and 'szotar=Thayer' in sor['kulcs'].split('|')
 
 
 def szabaly_neve(tanuk):

@@ -44,9 +44,17 @@ A szerkesztő döntése (2026-12-22: „mehet igy”): a géppel újraszámolhat
 
 A beolvasztó a cella akkori szövegéből maga számolja újra a szabályt, és csak a helyre és bájtra azonos cserét engedi be; a visszajátszás és az utómérés ugyanezt minden alaki naplósoron megismétli. Okkódok: `alaki_ismeretlen`, `alaki_hatokor`, `alaki_nem_szabaly`.
 
-Nem alaki, bár a lapgen ma szabályból végzi: az árva „>” törlése (a hiány nyoma lehet) és a héber futam megfordítása (a szórend tartalmi). A meglévő szabály nem módosítható, mert a rá hivatkozó napló utómérése bukna; új viselkedés új szabálynévvel kerül be.
+Nem alaki, bár a lapgen ma szabályból végzi, ezért két tanút kér:
 
-A Thayer mai 3866 cseréjéből 2500 alaki (idézőjel 1802 jel, névalak 690, zárójel-szóköz 8), 1366 tartalmi (B78 708, árva „>” 342, héber szórend 316). A mai adaton, a tartalmi sorok nélkül 1596 alaki csere menne be 1184 szakaszban (az idézőjelpár itt egy csere); utána 63 B78-sor `hibas_alak`-ja már nem illeszkedne, ezeket a Thayer-láncban a megváltozott szövegre kell átírni.
+- **Sophocles és Homer névalakja, és a „… to <név>”** (53 hely): az adatban a modern E. A. Sophocles és modern műcím is áll így (G4521 sz6, G3756 sz2, G2443 sz10 és sz15; G2316 sz3, G2588 sz6; G2309 sz8, G1967 sz2). A lapgen ezeket ma ókori szerzőre írja át: ott is hiba.
+- **Héber betűt tartalmazó idézőjelpár** (2 hely, G1007 sz2, G1048 sz2): a `'` az ayin átírásjele.
+- **Az árva „>” törlése**: a hiány nyoma lehet. **A héber futam megfordítása**: a szórend tartalmi.
+
+A meglévő szabály nem módosítható, ha már napló hivatkozik rá, mert az utómérése bukna; új viselkedés új szabálynévvel kerül be. Azonos alaki csere később is beadható (a már átírt helyre a szabály nem ad szerkesztést). Tartalmi sor nem vonható vissza, amíg a cellában utána írt alaki sor él.
+
+A Thayer mai 3866 cseréjéből 2443 alaki (idézőjel 1798 jel, névalak 637, zárójel-szóköz 8), 1423 tartalmi (B78 708, árva „>” 342, héber szórend 316, kétséges névalak 53, héber betűs idézőjelpár 4 jel). A mai adaton, a tartalmi sorok nélkül 1541 alaki csere menne be 1153 szakaszban (az idézőjelpár itt egy csere).
+
+**A Thayer-lánc (KI23.4) előtt rendezendő:** az alaki cserék után 20 B78-sor `hibas_alak`-ja nem illeszkedik, és a lapgen ott megállna; 194 szakaszban megváltozna az olvasói glossza, mert a kiválasztó csak a „…” idézetet ismeri jelentésnek.
 
 ## Napló
 

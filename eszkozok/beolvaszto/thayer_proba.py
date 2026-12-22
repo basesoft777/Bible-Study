@@ -189,8 +189,7 @@ def meres(gyoker=B.GYOKER):
 
 
 def _alaki_e(t, p, regi, uj):
-    """A csere alaki szabálya a `t` szövegen; None: tartalmi. A lapgen jelenkénti idézőjel- és szóköz-cseréje annak a
-    szabályszerkesztésnek a része, amelynek a belsejében ugyanazt a jelet ugyanarra cseréli."""
+    """A csere alaki szabálya a `t` szövegen; None: tartalmi."""
     for nev in A.SZABALYOK:
         if A.szabaly_szerint(nev, t, p, regi, uj):
             return nev
@@ -204,7 +203,10 @@ def alaki_meres(gyoker=B.GYOKER):
     _jav, b78 = _b78(gyoker, szotar_javitas)
     tablak = B.Tablak(gyoker)
     f, elo, _elavult = _szakaszok(tablak)
-    sorok, kapu, csak_alaki, b78_utana = collections.Counter(), collections.Counter(), [], []
+    from szotari_glossza import thayer_glossza as glossza
+    sorok, kapu, csak_alaki = collections.Counter(), collections.Counter(), []
+    sz = tablak.tabla('adat/thayer_szakaszok.tsv')
+    jelek = {(sz.cella(i, 'strong'), 'sz' + sz.cella(i, 'sorszam')): sz.cella(i, 'jel') for i in sz.adat_sorok()}
     for i in elo:
         kulcs, nyers = _kulcs(f, i), f.cella(i, 'forditas_hu')
         b78_sorok = b78.get(('Thayer', f.cella(i, 'strong'), f.cella(i, 'jelentes_szam')), [])
@@ -215,12 +217,17 @@ def alaki_meres(gyoker=B.GYOKER):
             nev = _alaki_e(t, p, hibas, javitott)
             sorok['B78 → alaki: %s' % nev if nev else 'tartalmi: B78 kézi javítósor'] += 1
             t = t[:p] + javitott + t[p + len(hibas):]
-        for nev, elotte in (('zarojel_szokoz', t), ('nevalak', tn.szetesett_jel(t)),
-                            ('idezojel', tn.nevalak(tn.szetesett_jel(t)))):
-            szerk = A.szerkesztesek(nev, elotte)
-            jelek = sum(1 for s, e, uj in szerk for a, b in zip(elotte[s:e], uj) if a != b) if nev == 'idezojel' else \
-                2 * len(szerk) if nev == 'zarojel_szokoz' else len(szerk)
-            sorok['alaki: %s' % nev] += jelek
+        jel1 = tn.szetesett_jel(t)
+        jel2 = tn.nevalak(jel1)
+        nevek = sum(1 for x in tn._NEV_RX.finditer(jel1))
+        alaki_nev = len(A.szerkesztesek('nevalak', jel1))
+        idezo = sum(1 for a, b in zip(jel2, tn.idezojel(jel2)) if a != b)
+        alaki_idezo = sum(1 for s, e, uj in A.szerkesztesek('idezojel', jel2) for a, b in zip(jel2[s:e], uj) if a != b)
+        sorok['alaki: zarojel_szokoz'] += 2 * len(A.szerkesztesek('zarojel_szokoz', t))
+        sorok['alaki: nevalak'] += alaki_nev
+        sorok['alaki: idezojel'] += alaki_idezo
+        sorok['tartalmi: kétséges névalak (Sophocles, Homer, „to <név>”)'] += nevek - alaki_nev
+        sorok['tartalmi: idézőjelpár héber betűvel'] += idezo - alaki_idezo
         sorok['tartalmi: árva „>” törlése'] += t.count('>') - tn.szetesett_jel(t).count('>')
         utana = tn.idezojel(tn.nevalak(tn.szetesett_jel(t)))
         sorok['tartalmi: héber szórend'] += len(tn.heber_sorrend_szerkesztesek(utana))
@@ -237,7 +244,13 @@ def alaki_meres(gyoker=B.GYOKER):
                 csak_alaki.append(r)
                 t = t[:s] + uj + t[e:]
         kapu['szakasz'] += int(t != nyers)
-        b78_utana += [t.count(h) != 1 for h, _j, _a in b78_sorok]
+        jel = jelek.get((f.cella(i, 'strong'), f.cella(i, 'jelentes_szam')), '')
+        kapu['glossza_valtozna'] += int(t != nyers and glossza(jel, '', nyers) != glossza(jel, '', t))
+        for hibas, javitott, _azon in b78_sorok:            # sorban, ahogy a lapgen alkalmazza
+            if t.count(hibas) == 1:
+                t = t.replace(hibas, javitott)
+            else:
+                kapu['b78_nem_illik_utana'] += 1
     jegyzek = B.Jegyzek.betolt(gyoker)
     allapot = B.Allapot(B.Tablak(gyoker))
     uj_sorok, elut = B.cserek_alkalmazasa(allapot, csak_alaki, 'proba', 1, jegyzek, kapu=True)
@@ -253,7 +266,6 @@ def alaki_meres(gyoker=B.GYOKER):
         n += len(B.visszavonas_sorok(allapot, s, n + 1, 'próba'))
     kapu['visszavonas_eredeti'] = int(allapot.tablak.tabla(B.FORDITASOK).bajtok()
                                       == B.fajl_bajtok(tablak.ut(B.FORDITASOK)))
-    kapu['b78_nem_illik_utana'] = sum(b78_utana)
     return sorok, kapu
 
 
@@ -289,9 +301,10 @@ def main(argv=None):
     print('csak az alaki szabályok, a valódi kapun, a mai adaton: %d csere, bement %d, elutasítva %d, %d szakasz (%s)'
           % (kapu['javasolt'], kapu['bement'], kapu['elutasitva'], kapu['szakasz'],
              ', '.join('%s %d' % (x, kapu['szabaly:' + x]) for x in A.SZABALYOK)))
-    print('  visszajátszás egyezik: %s; mind visszavonva az eredeti: %s; utána nem illeszkedő B78-sor: %d'
+    print('  visszajátszás egyezik: %s; mind visszavonva az eredeti: %s; utána nem illeszkedő B78-sor: %d; '
+          'megváltozó olvasói glossza: %d'
           % ('igen' if kapu['visszajatszas_egyezik'] else 'NEM', 'igen' if kapu['visszavonas_eredeti'] else 'NEM',
-             kapu['b78_nem_illik_utana']))
+             kapu['b78_nem_illik_utana'], kapu['glossza_valtozna']))
     return 0
 
 

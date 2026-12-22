@@ -485,7 +485,7 @@ def tanu_itelet(sor, jegyzek, gyoker):
         # tanú nélküli alaki csere: a zárt listán áll-e; magát a cserét a `lep` számolja újra a cella szövegéből
         if szabaly not in ALAKI.SZABALYOK:
             return False, 'alaki_ismeretlen: %s' % mezo[:80]
-        if sor['tabla'] != FORDITASOK or sor['mezo'] != 'forditas_hu' or tabla_csalad(sor['tabla'], sor['kulcs']) != 'thayer':
+        if not ALAKI.hatokorben(sor):
             return False, 'alaki_hatokor: %s %s' % (sor['tabla'], sor['mezo'])
         return True, 'rendben'
     tetelek = tanu_bont(mezo)
@@ -605,6 +605,13 @@ class Allapot:
         sor, ck, _kivett = self.sorok[azon]
         if azon in self.visszavont:
             raise Hiba('%s: már vissza van vonva' % azon)
+        if ALAKI.szabaly_neve(sor['tanuk']) is None:
+            # az alaki sor az akkori cellaszövegből számolódott: a tartalmi alapja nem húzható ki alóla
+            sorrend = list(self.sorok)
+            rajta = [a for a in sorrend[sorrend.index(azon) + 1:] if self.sorok[a][1] == ck and a not in self.visszavont
+                     and ALAKI.szabaly_neve(self.sorok[a][0]['tanuk']) is not None]
+            if rajta:
+                raise Hiba('%s: későbbi alaki sor épül a cellára; előbb vond vissza: %s' % (azon, ', '.join(rajta)))
         cella = self.cellak[ck]
         h = cella.hely(azon, len(sor['uj']))
         if h is None:
@@ -632,7 +639,7 @@ class Allapot:
             raise Hiba('%s: a %d. karakternél nem a `regi` áll (%s %s %s)'
                        % (sor['azon'], p, tabla, sor['kulcs'], mezo))
         szabaly = ALAKI.szabaly_neve(sor['tanuk']) if sor['fajta'] == 'csere' else None
-        if szabaly is not None and (szabaly not in ALAKI.SZABALYOK
+        if szabaly is not None and (szabaly not in ALAKI.SZABALYOK or not ALAKI.hatokorben(sor)
                                     or not ALAKI.szabaly_szerint(szabaly, szoveg, p, regi, uj)):
             raise Hiba('%s: a csere nem az `%s` alaki szabály eredménye' % (sor['azon'], szabaly))
         tortenet = None
@@ -1195,7 +1202,8 @@ def beolvaszt_keszit(gyoker, csere_ut, lanc, naplo_ut=None, alap=None, elutasito
         naplo = Naplo.uj(lanc, commit_sha(gyoker, alap or 'HEAD'))
     beirt = mar_beirt(gyoker, naplo, naplo_ut)
     for r in cserek:
-        if _csere_azonossag(r) in beirt:
+        # alaki csere ismételhető: a szabály a már átírt helyre nem ad szerkesztést, kettőzni nem tud
+        if ALAKI.szabaly_neve(r['tanuk']) is None and _csere_azonossag(r) in beirt:
             raise Hiba('%s %s. sor: ez a csere már be van írva (%s). Ha a szöveg egy másik előfordulásáról van szó, a '
                        '`regi` és az `uj` hosszabb környezettel adandó meg' % (
                            os.path.basename(csere_ut), r['_sor'], beirt[_csere_azonossag(r)]))
