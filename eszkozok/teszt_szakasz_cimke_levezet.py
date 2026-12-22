@@ -110,15 +110,22 @@ class Levezetes(unittest.TestCase):
 
     def test_macula_mt_nelkuli_vers(self):
         # ELLENOR_F148 2.: ahol a versmegfeleltetés nem ad MT-t, a Károli fejezet:vers csak akkor MT, ha a Macula
-        # saját `karoli` oszlopa is azt adja (Mik 5:1: az MT 5:1 a Maculában Károli 5:2 → nincs morfológia)
-        mk = SL.MaculaKaroli({('MIC', '5:1'): {'q'}, ('XYZ', '1:1'): {'q'}}, {'Mik': 'MIC', 'Xyz': 'XYZ'},
-                             {('MIC', '5:1'): 'Mik 5:2', ('XYZ', '1:1'): 'Xyz 1:1'})
-        self.assertIsNone(mk.get('Mik 5:1'))
+        # saját `karoli` oszlopa is azt adja. A ma is MT nélküli eset a Neh 7:68 (a lovak verse a Macula szövegében
+        # nincs meg; az MT 7:68 a Károli 7:69 tevéi, KI23.13) → nincs morfológia
+        mk = SL.MaculaKaroli({('NEH', '7:68'): {'q'}, ('XYZ', '1:1'): {'q'}}, {'Neh': 'NEH', 'Xyz': 'XYZ'},
+                             {('NEH', '7:68'): 'Neh 7:68;Neh 7:69', ('XYZ', '1:1'): 'Xyz 1:1'})
+        self.assertFalse(SL._versmegf().get('Neh 7:68'))
+        self.assertIsNone(mk.get('Neh 7:68'))
         self.assertEqual(mk.get('Xyz 1:1'), {'q'})
 
     def test_valodi_mik_5_1(self):
-        self.assertFalse(SL._versmegf().get('Mik 5:1'))  # a tábla itt nem ad MT-t
-        self.assertIsNone(SL.macula_torzsek('H3318').get('Mik 5:1'))
+        # KI23.13: Károli Mik 5:1 („Seregelj hát egybe, seregek leánya!”) = MT 4:14. Tanú: a TAHOT Mik 5:1 és a KJV
+        # Mic 5:1 Strong-szavai (H1413, H1416, H4692, H7626, H3895) egyaránt a Macula MIC 4:14 verséé
+        # (naplok/BEOLVASZTAS/versszam/meres.tsv)
+        self.assertEqual(SL._versmegf().get('Mik 5:1'), '4:14')
+        torzsek = SL.macula_torzsek('H3318')
+        self.assertIsNone(torzsek.get('Mik 5:1'))      # az MT 4:14-ben nincs H3318
+        self.assertEqual(torzsek.get('Mik 5:2'), {'q'})  # az MT 5:1-ben van („származik”)
 
     def test_j6_minosito(self):
         ut, js = SL.levezet_sor(adat(), sor('1Móz 4:26', '2.c (tagadva)'), set())

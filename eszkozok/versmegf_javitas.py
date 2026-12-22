@@ -19,6 +19,13 @@ igehely_kjv ≠ Károli-szám, kitöltött igehely_mt ≠ Károli-szám (új kom
 F146 (DT398): a `forras=macula_mt_f146` sorokban a KEZI a Károli = KJV ≠ MT esetet is jelenti (a Jóel 2:28–3:21 → MT 3:1–4:21):
 kitöltött igehely_mt ≠ Károli-szám, az igehely_kjv lehet a Károli-szám. Az F146-soroknak saját fejléc-jegyzetük van.
 
+F241 (KI23.13): a versszám-javítás (`forras=ket_tanu_f241`) NEM a javítótáblában él, hanem kizárólag a fő táblában, a
+naplok/BEOLVASZTAS/versszam/naplo.tsv csere-naplóval. A `naplo_or(sorok)` a kész táblát ellenőrzi (tábla = javítótábla +
+napló): (a) a javítótábla minden sora áll, kivéve amit élő naplósor ír; (b) minden élő (vissza nem vont) naplósor `uj`
+értéke áll a cellában; (c) a `ket_tanu_f241` sorok halmaza pontosan a napló élő verseié. A `javit()` éles hívása
+(javitas=None) a halmaz-őr után a kimeneten hívja: a KK4-lánc (naplok/KAROLI_KK4_tabla_veglegesit.py) újrafuttatása a
+napló sorai nélkül írás ELŐTT megáll, nem ír vissza némán régi számot.
+
 Önállóan: python eszkozok/versmegf_javitas.py   (csak mér: a repó tábláján a javítás hatása; nem ír)
 Írás '\\t'.join, olvasás split('\\t') (a csv modul tilos).
 """
@@ -35,6 +42,8 @@ if hasattr(sys.stderr, 'reconfigure'):
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TABLA = os.path.join(ROOT, 'konkordancia', 'Karoli_versmegfeleltetes.tsv')
 JAVITAS = os.path.join(ROOT, 'konkordancia', 'Karoli_versmegfeleltetes_javitas.tsv')
+NAPLO = os.path.join(ROOT, 'naplok', 'BEOLVASZTAS', 'versszam', 'naplo.tsv')
+FORRAS_F241 = 'ket_tanu_f241'
 FORRAS = 'szoveg_osszevetes_f117'
 FORRAS_F146 = 'macula_mt_f146'
 # Rögzített időbélyeg: a SZABÁLY dátuma (a DT-F117a–e döntéseié), nem a futásé; így a generátor kimenete determinisztikus.
@@ -145,8 +154,46 @@ def betolt(path=JAVITAS):
     return out
 
 
+def _naplo_elo(path):
+    """-> {igehely_karoli: {mező: uj}} a napló élő (vissza nem vont) `csere` sorai és származtatottaik szerint."""
+    with open(path, encoding='utf-8') as f:
+        sorok = [s.rstrip('\n').split('\t') for s in f if s.strip() and not s.startswith('#')]
+    fej = sorok[0]
+    sorok = [dict(zip(fej, p)) for p in sorok[1:]]
+    halott = {s['vonatkozik'] for s in sorok if s['fajta'] == 'visszavonas'}
+    elo, ki = set(), {}
+    for s in sorok:
+        if s['fajta'] == 'csere' and s['azon'] not in halott:
+            elo.add(s['azon'])
+        elif not (s['fajta'] == 'szarmaztatott' and s['vonatkozik'] in elo):
+            continue
+        ki.setdefault(s['kulcs'].partition('=')[2], {})[s['mezo']] = s['uj']
+    return ki
+
+
+def naplo_or(sorok, path=None, javitas=None):
+    """A napló-őr a kész táblán (sorvég nélküli sorok): tábla = javítótábla + napló. Eltérésnél HalmazOrHiba."""
+    path = NAPLO if path is None else path
+    if not os.path.exists(path):
+        raise HalmazOrHiba('hiányzik a versszám-napló: %s' % path)
+    elo = _naplo_elo(path)
+    jav = betolt() if javitas is None else javitas
+    _fej, _oszlop, adat = _bont(sorok)
+    adat = {k: ln.split('\t') for k, ln in adat.items()}
+    hibas = {k for k, v in jav.items() if k not in elo and adat.get(k, [])[1:6] != list(v)}                      # (a)
+    hibas |= {k for k, cellak in elo.items()
+              if k not in adat or any(adat[k][FEJ.index(m)] != u for m, u in cellak.items())}                    # (b)
+    hibas |= {k for k, p in adat.items() if p[4] == FORRAS_F241} ^ set(elo)                                      # (c)
+    if hibas:
+        raise HalmazOrHiba(
+            'napló-őr: a tábla eltér a javítótábla + versszám-napló állapottól %d versnél (%s …). A régi versszámok '
+            'visszaírása tilos; a sor (a generáló lánc átállása) a KI23.3-é. Napló: naplok/BEOLVASZTAS/versszam/naplo.tsv'
+            % (len(hibas), ', '.join(sorted(hibas)[:5])))
+    return len(elo)
+
+
 def javit(lines, javitas=None, ts=TS, naplo=print):
-    """A tábla sorai (sorvég nélkül) -> az új sorok listája. Halmaz-őrrel."""
+    """A tábla sorai (sorvég nélkül) -> az új sorok listája. Halmaz-őrrel; éles hívásnál (javitas=None) napló-őrrel."""
     jav = betolt() if javitas is None else javitas
     fejsorok, oszlop, _ = _bont(lines)     # belső üres sor: UresSorHiba (nem hagyjuk el szó nélkül)
     assert oszlop is not None and oszlop.split('\t') == FEJ, 'a tábla fejléce: %r' % oszlop
@@ -190,6 +237,8 @@ def javit(lines, javitas=None, ts=TS, naplo=print):
             % (_fejezetek(f146), len(f146), FORRAS_F146, TS_F146))
     ki = fejsorok + jegyzetek + ['\t'.join(FEJ)] + uj_adat
     halmaz_or(lines, ki, jav.keys())       # a valódi halmaz-őr a kész kimeneten (F117.8 (8))
+    if javitas is None:
+        naplo_or(ki, javitas=jav)          # F241: a javítótáblán kívül élő versszám-javítás nem veszhet el
     naplo('javítás (F117+F146): felülír %d, pótol %d, változatlan %d | tábla: %d -> %d adatsor' % (
         stat['felulir'], stat['potol'], stat['valtozatlan'], len(regi), len(uj_adat)))
     pv = [l for l in uj_adat if ';' in l.split('\t')[1]]
