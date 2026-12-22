@@ -15,6 +15,10 @@ táblából ellenőrizzen”) a sor a lépésre hivatkozik a `Függés:` jelző 
 szerepel (az élő PR-állapotot a `eszkozok/terv_futtat.py` adja: a „KIx kész (élő …)” alakot elfogadja). Készenléti indításnál (a prompt
 tartalmaz „Várj a kapitány jelére” sort) a függés teljesülését nem vizsgálja, a lépés létezését és nem-kész voltát igen. Hivatkozás nélküli
 `Függés:` sor a fenti szabály szerint marad (a tervlépés nem kötelező).
+Menet-sor tervlépésnél (F241 D54, a KU12 terve `naplok/F241_KU12_TERV_2026-12-21.md` 4. pont KU12.2; mért kár: #1351–#1353, 3 fölösleges
+újraellenőrzés): ha a prompt `Függés:` sora tervlépésre hivatkozik, kell egy `Menet:` kezdetű sor is, amely a terv saját ellenőrzési rendjére
+hivatkozik (`naplok/…md` tervútvonal; F241 D46 4.), és az általános `/elteres` K-sora (`a körkorlát az /elteres K-szabálya`, `/elteres K=2`)
+nincs benne. Hivatkozás nélküli `Függés:` sornál nem fut (ott a gazda-indit.md 7. pont (b) esete érvényes); a táblaolvasás előtt fut, tábla nélkül is.
 Hibánál elutasít (JSON `permissionDecision: deny`, 0-s kilépés), magyar üzenettel.
 
 Hosszkorlát (F241-NEGY-KAPU, a szerkesztő, 2026-12-20: „ebből legyen szabály”): a `prompt` 1500 karakter fölött elutasítva
@@ -123,6 +127,31 @@ def terv_hiba(elotag, tartalom, tabla, keszenlet):
     return None
 
 
+MENET_SOR = re.compile(r'^[\s\d.)*\-`>]*Menet\s*:')
+MENET_UT = re.compile(r'naplok/[^\s`\'"”;,()]+\.md')
+MENET_K = re.compile(r'/elteres`?\s+K(?:-szab|\s*=|\b)')
+MENET_UZENET = ('A gazdaindító prompt nem felel meg a szabálynak (.claude/commands/gazda-indit.md 7. pont, tervlépés): %s. '
+                'Tervlépésnél a Menet-sor a terv saját ellenőrzési rendjére hivatkozik (naplok/…md tervútvonal; F241 D46 4.), '
+                'az /elteres K-sora nem áll benne.')
+
+
+def menet_hiba(prompt):
+    """Tervlépés-hivatkozású `Függés:` sornál a `Menet:` sor vizsgálata: None vagy a hibaszöveg."""
+    talalatok = [s[:m.start()] for s in prompt.splitlines() for m in [FUGGES_JELZO.search(s)] if m]
+    if not any(TERVSOR.search(e) for e in talalatok):
+        return None
+    menetek = [s for s in prompt.splitlines() if MENET_SOR.match(s)]
+    if not menetek:
+        ok = 'hiányzik a Menet: sor'
+    elif not any(MENET_UT.search(s) for s in menetek):
+        ok = 'a Menet: sorban nincs naplok/…md tervútvonal'
+    elif any(MENET_K.search(s) for s in menetek):
+        ok = 'a Menet: sorban az /elteres K-sora áll'
+    else:
+        return None
+    return MENET_UZENET % ok
+
+
 def gazdaindito(prompt):
     for sor in prompt.splitlines():
         if sor.strip():
@@ -144,6 +173,9 @@ def vizsgal(prompt, gyoker=None):
         for t in sorok:
             hianyzo += [n for n in sor_hianyzo(t) if n not in hianyzo]
         if not hianyzo:
+            mh = menet_hiba(prompt)
+            if mh:
+                return mh
             tabla = None
             if any(TERVSOR.search(e) for e, _ in talalatok):
                 tabla = tabla_sorok(gyoker or GYOKER)

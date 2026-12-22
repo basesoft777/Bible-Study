@@ -147,8 +147,10 @@ class TervSorTabla(unittest.TestCase):
         with open(os.path.join(self.g, 'adat', 'terv_lepesek.tsv'), 'w', encoding='utf-8', newline='\n') as f:
             f.write('# t\n' + self.FEJ + '\n'.join(sorok) + '\n')
 
-    def prompt(self, lepes, main_en='semmi'):
-        return ALAP + '241 %s — Függés: main-en kell: %s; lapot generál: nem; ütközik: nem.\n' % (lepes, main_en)
+    MENET_JO = 'Menet: a terv rendje szerint (naplok/F241_KIADASI_TERV_2026-12-19.md; D46 4.).\n'
+
+    def prompt(self, lepes, main_en='semmi', menet=MENET_JO):
+        return ALAP + '241 %s — Függés: main-en kell: %s; lapot generál: nem; ütközik: nem.\n' % (lepes, main_en) + menet
 
     def test_jo(self):
         self.assertIsNone(ff.vizsgal(self.prompt('KI2', 'KI1 kész (PR #1 MERGED)'), self.g))
@@ -188,6 +190,55 @@ class TervSorTabla(unittest.TestCase):
         for x in mezok:
             if x['mezok']:
                 self.assertIsNone(ff.vizsgal(x['mezok']['prompt']), x['lepes'])
+        szoveg, mezok = T.szabad_kimenet(f, 'local_x', __import__('datetime').datetime(2026, 12, 19, 12, 0), None, keszenlet=True)
+        for x in mezok:
+            if x['mezok']:
+                self.assertIsNone(ff.vizsgal(x['mezok']['prompt']), x['lepes'])
+
+
+class TervMenet(TervSorTabla):
+    """Tervlépésnél a `Menet:` sor a terv saját ellenőrzési rendjére hivatkozik, az /elteres K-sora nélkül (F241-KU12.2)."""
+    REGI = ('Menet: a kódolás alágensben, kifejezett model: sonnet; független ellenőr Opus (fuggetlen-ellenor, model: opus) a base..head diffre; '
+            'ELTÉRÉS-nél javítókör, utána újraellenőrzés a különbségre; a körkorlát az /elteres K-szabálya.\n')
+
+    def test_jo_menet(self):
+        self.assertIsNone(ff.vizsgal(self.prompt('KI2'), self.g))
+
+    def test_menet_nelkul(self):
+        self.assertIn('hiányzik a Menet: sor', ff.vizsgal(self.prompt('KI2', menet=''), self.g))
+
+    def test_menet_utvonal_nelkul(self):
+        u = ff.vizsgal(self.prompt('KI2', menet='Menet: a kódolás alágensben, model: sonnet.\n'), self.g)
+        self.assertIn('nincs naplok/…md tervútvonal', u)
+
+    def test_regi_altalanos_sor_es_k_alak(self):
+        self.assertIn('/elteres K-sora', ff.vizsgal(self.prompt('KI2', menet=self.REGI), self.g))
+        self.assertIn('/elteres K-sora', ff.vizsgal(self.prompt('KI2', menet=self.REGI.replace('K-szabálya', 'K=2')), self.g))
+        m = 'Menet: a terv rendje (naplok/F241_KIADASI_TERV_2026-12-19.md); a `/elteres` K-sora szerint.\n'
+        self.assertIn('/elteres K-sora', ff.vizsgal(self.prompt('KI2', menet=m), self.g))
+
+    def test_hivatkozas_nelkuli_sor_regi_menettel_at(self):
+        self.assertIsNone(ff.vizsgal(ALAP + JO + self.REGI, self.g))
+
+    def test_keszenleti_prompt_menet_nelkul(self):
+        p = self.prompt('KI3', 'KI2 fut (PR #2)', menet='') + 'Várj a kapitány jelére; addig csak olvasol.\n'
+        self.assertIn('hiányzik a Menet: sor', ff.vizsgal(p, self.g))
+
+    def test_tabla_nelkuli_gyoker_is_ellenorzi(self):
+        self.assertIn('hiányzik a Menet: sor', ff.vizsgal(self.prompt('KI2', menet=''), tempfile.mkdtemp()))
+        self.assertIsNone(ff.vizsgal(self.prompt('KI2'), tempfile.mkdtemp()))
+
+    def test_szamozott_backtickes_menet(self):
+        m = '7. `Menet: a terv rendje szerint (naplok/F241_KU12_TERV_2026-12-21.md; D46 4.)`\n'
+        self.assertIsNone(ff.vizsgal(self.prompt('KI2', menet=m), self.g))
+
+    def test_futtato_tervfajl_valasztasa(self):
+        import terv_futtat as T
+        s = {'szal': '241', 'hivatkozas': 'ág claude/x; naplok/F241_KU12_TERV_2026-12-21.md, „KU12.2” pont'}
+        self.assertEqual(T.terv_fajl(s), 'naplok/F241_KU12_TERV_2026-12-21.md')
+        s = {'szal': '241', 'hivatkozas': 'PR #5'}
+        self.assertEqual(T.terv_fajl(s), T.SZALAK['241']['terv'])
+
 
 if __name__ == '__main__':
     unittest.main()
