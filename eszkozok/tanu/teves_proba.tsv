@@ -1,0 +1,35 @@
+# F241 KI22.9 regressziós próba: az ellenőr (2026-12-22) hibásnak talált sorai; egyikük sem lehet beirhato=igen.
+# igehely: kulcs = régi hely; szorend: kulcs = sorszam
+lista	strong	kulcs
+igehely	H0183	5Móz 5:18
+igehely	H7794	5Móz 5:18
+igehely	H6965	1Kir 8:29
+igehely	H6965	Ez 41:11
+igehely	H7967	Neh 3:15
+igehely	H7723	Hós 5:11
+igehely	H3045	Hós 13:14
+igehely	H2389	2Móz 31:11
+igehely	H3117	Hag 1:18
+igehely	H1330	Jer 8:13
+igehely	H1438	Zsolt 7:5
+igehely	H8144	4Móz 4:3
+igehely	H4829	Ézs 34:14
+igehely	H6913	2Móz 32:23
+igehely	H4191	5Móz 9:10
+igehely	H4191	4Móz 17:35
+igehely	H1616	1Móz 15:16
+igehely	H8384	Neh 8:13
+igehely	H4818	Bír 4:13
+igehely	H5262	4Móz 28:33
+igehely	H5656	2Krón 31:31
+igehely	H0517	Ruth 2:24
+igehely	H2645	Zsolt 3:8
+igehely	H3426	Zsolt 14:22
+igehely	H0622	Hab 1:15
+igehely	H7760	1Móz 45:7
+szorend	H4410	2
+szorend	H3651	14
+szorend	H7676	7
+szorend	H5973	8
+szorend	H4296	2
+szorend	H7896	9
