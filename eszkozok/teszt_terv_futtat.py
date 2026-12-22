@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """terv_futtat.py tesztjei: állapot (kész / fut / élő kész / vár / szabad / szerkesztői döntés / elvetve), indító mezők,
-a Függés-sor regexei, ismeretlen szál, offline mód. Ideiglenes gyökér, hamisított gh/git-réteg."""
+a Függés-sor regexei, ismeretlen szál, offline mód; a taskindító mód (`szabad --taskok`) és a `brief` parancs (KU12.3).
+Ideiglenes gyökér, hamisított gh/git-réteg; a taskindító integrációs próbája a valódi `adat/` táblákra fut."""
 
 import datetime
 import io
@@ -13,6 +14,7 @@ import sys
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
+from unittest import mock
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -595,6 +597,449 @@ class CliTeszt(Alap):
         kod, ki, _ = self.hiv('allapot', '241', '--offline')
         self.assertEqual(kod, 0)
         self.assertIn('KI3', ki)
+
+
+# ---------------------------------------------------------------------------
+# KU12.3: taskindító mód és brief
+# ---------------------------------------------------------------------------
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TASK_FEJ = '\t'.join(T.TASK_OSZLOPOK)
+CIMZETT = 'local_047eee65-f6a2-4cb8-9bcb-4957e1d02f42'   # a valódi session-azonosító hossza: a prompt-hossz próbája ezzel megy
+
+
+def task_sor(task, gazda='gazda', fugg='', irhato=None, allapot='nyitott', modell_effort='sonnet/medium', szal='241'):
+    irhato = 'eszkozok/%s.py' % task.replace('.', '_') if irhato is None else irhato
+    return '\t'.join([szal, task, 'Egy task %s.' % task, 'Van termék.', allapot, '', gazda, modell_effort, 'Mert pontos.',
+                      'python ell.py', irhato, fugg])
+
+
+class TaskAlap(Alap):
+    def tgyoker(self, tasks, sorok=None, agensek=()):
+        g = self.gyoker(sorok or [sor('K1')])
+        with open(os.path.join(g, 'adat', 'terv_taskok.tsv'), 'w', encoding='utf-8', newline='\n') as fi:
+            fi.write('# teszt\n' + TASK_FEJ + '\n' + ''.join(s + '\n' for s in tasks))
+        for nev in agensek:
+            os.makedirs(os.path.join(g, '.claude', 'agents'), exist_ok=True)
+            with open(os.path.join(g, '.claude', 'agents', nev + '.md'), 'w', encoding='utf-8') as fi:
+                fi.write('x\n')
+        return g
+
+    def inditas(self, g, offline=True, keszenlet=False, taskpr=None, taskag=None, hamis=None):
+        hamis = hamis or Hamis()
+        f = T.Futtato(g, '241', offline=offline, gh=hamis.gh, ag=hamis.ag, ghlista=hamis.lista, most=MOST, taskpr=taskpr, taskag=taskag)
+        f.szamol_mind()
+        szoveg, mezok = T.szabad_kimenet(f, CIMZETT, MOST, None, keszenlet=keszenlet, taskok=True)
+        return f, szoveg, mezok
+
+    def lepes(self, mezok, nev='K1'):
+        r = [x for x in mezok if x['lepes'] == nev]
+        self.assertEqual(len(r), 1, [x['lepes'] for x in mezok])
+        return r[0]
+
+    def hiv(self, *args):
+        ki, hiba = io.StringIO(), io.StringIO()
+        with redirect_stdout(ki), redirect_stderr(hiba):
+            kod = T.main(list(args))
+        return kod, ki.getvalue(), hiba.getvalue()
+
+
+def hook(m):
+    return H.feldolgoz(json.dumps({'tool_name': H.ESZKOZ, 'tool_input': {'title': m['title'], 'prompt': m['prompt']}}).encode('utf-8'))
+
+
+class ValodiTablaTeszt(unittest.TestCase):
+    """Integráció: a valódi task-tábla minden nyitott sorára a taskindító promptot a hook átengedi."""
+
+    def test_minden_nyitott_task_promptja_a_hatar_alatt_es_a_hookon_atmegy(self):
+        tabla = T.task_tabla_olvas(REPO)
+        lepesek = {(s['szal'], s['lepes']): s for s in T.tabla_olvas(REPO)}
+        szerepek = T.szerepek_olvas(REPO)
+        futtatok, legnagyobb, vizsgalt = {}, 0, 0
+        for t in tabla:
+            if t['allapot'] in ('kesz', 'elvetve'):
+                continue
+            szal, lepes = t['szal'], T._task_lepese(t['task'])
+            s = lepesek.get((szal, lepes))
+            if s is None or s['allapot'] in ('kesz', 'elvetve') or szal not in T.SZALAK or t['gazda'].startswith('kulso:'):
+                continue
+            f = futtatok.get(szal)
+            if f is None:
+                f = futtatok[szal] = T.Futtato(REPO, szal, offline=True, most=MOST)
+                f.szamol_mind()
+            sorok = [x for x in tabla if x['szal'] == szal and T._task_lepese(x['task']) == lepes]
+            halmaz = {'szabad': [t['task']], 'var': {x['task']: '' for x in sorok if x['allapot'] == 'nyitott' and x is not t}}
+            (gazda, csoport, lanc), = T.task_csoportok(tabla, halmaz, sorok, {})
+            mind_egy_gazda = [x['task'] for x in sorok if x['allapot'] == 'nyitott' and x['gazda'] == gazda]
+            alakok = [[t['task']], [x['task'] for x in sorok if x['task'] in csoport + lanc], mind_egy_gazda]
+            for mind in alakok:
+                for keszenlet in (False, True):
+                    m = T.taskindito_mezok(f, s, gazda, mind, sorok, szerepek, CIMZETT, MOST, keszenlet)
+                    vizsgalt += 1
+                    legnagyobb = max(legnagyobb, len(m['prompt']))
+                    self.assertLessEqual(len(m['prompt']), H.PROMPT_MAX, (t['task'], mind, len(m['prompt'])))
+                    uzenet = hook(m)
+                    if keszenlet or f.allapot(lepes)['kod'] == 'szabad':
+                        self.assertIsNone(uzenet, (t['task'], mind, uzenet))
+                    elif uzenet is not None:
+                        self.assertIn('táblai függése nem teljesült', uzenet, (t['task'], mind))
+                    self.assertIsNone(CIM.vizsgal(m['title']))
+            self.assertEqual([x for x in f.figyelmeztetesek if 'promptja' in x], [])
+        if vizsgalt:
+            sys.stderr.write('taskindító a valódi táblán: %d prompt, a legnagyobb %d karakter\n' % (vizsgalt, legnagyobb))
+
+    def test_a_valodi_tabla_taskok_kimenete_offline(self):
+        ki = io.StringIO()
+        with redirect_stdout(ki):
+            self.assertEqual(T.main(['szabad', '241', '--offline', '--json', '--taskok', '--cimzett', CIMZETT]), 0)
+        adat = json.loads(ki.getvalue())
+        self.assertEqual([x for x in adat['figyelmeztetesek'] if 'promptja' in x], [])
+        for x in adat['szabad']:
+            for r in x.get('taskindito', []):
+                if r['mezok']:
+                    self.assertIsNone(hook(r['mezok']), (x['lepes'], r['gazda']))
+
+
+class Ki16RegresszioTeszt(TaskAlap):
+    """A mért eset: a `241 KI16` lépésszintű promptja a határ fölött volt (6057 karakter); a taskindító alatta marad."""
+
+    def test_ki16_minden_task_nyitott(self):
+        def adatsorok(rel):
+            with open(os.path.join(REPO, 'adat', rel), encoding='utf-8') as fi:
+                return [x for x in fi.read().split('\n') if x and not x.startswith('#')][1:]
+
+        ki16 = [x.split('\t') for x in adatsorok('terv_taskok.tsv')]
+        ki16 = [x for x in ki16 if x[0] == '241' and x[1].startswith('KI16.')]
+        for x in ki16:
+            x[4], x[5] = 'nyitott', ''
+        lepesek = [x.split('\t') for x in adatsorok('terv_lepesek.tsv')]
+        for x in lepesek:
+            if x[1] == 'KI16':
+                x[3] = 'nyitott'
+            elif x[1] == 'KI15':
+                x[3] = 'kesz'
+        g = self.tgyoker(['\t'.join(x) for x in ki16], ['\t'.join(x) for x in lepesek if x[0] == '241' and x[1] in ('KI15', 'KI16')])
+        kod, ki, hiba = self.hiv('szabad', '241', '--offline', '--json', '--cimzett', CIMZETT, '--gyoker', g)
+        self.assertEqual(kod, 0, hiba)
+        regi = self.lepes(json.loads(ki)['szabad'], 'KI16')
+        self.assertGreater(len(regi['mezok']['prompt']), H.PROMPT_MAX)   # a regressziós minta: a régi út elutasítódna
+        self.assertIsNotNone(hook(regi['mezok']))
+        kod, ki, hiba = self.hiv('szabad', '241', '--offline', '--json', '--taskok', '--cimzett', CIMZETT, '--gyoker', g)
+        self.assertEqual(kod, 0, hiba)
+        uj = self.lepes(json.loads(ki)['szabad'], 'KI16')
+        self.assertIsNone(uj['mezok'])
+        self.assertTrue(uj['taskindito'])
+        for r in uj['taskindito']:
+            self.assertLessEqual(len(r['mezok']['prompt']), H.PROMPT_MAX, r['gazda'])
+            self.assertIsNone(hook(r['mezok']), r['gazda'])
+
+
+class CsoportTeszt(TaskAlap):
+    def alap_taskok(self):
+        return [task_sor('K1.1'), task_sor('K1.2', fugg='K1.1'), task_sor('K1.3', fugg='K1.2'), task_sor('K1.4'),
+                task_sor('K1.5', gazda='kulso:minimax')]
+
+    def test_csoport_lanc_es_kulso(self):
+        g = self.tgyoker(self.alap_taskok())
+        f, szoveg, mezok = self.inditas(g)
+        rec = self.lepes(mezok)
+        self.assertIsNone(rec['mezok'])
+        gazda, kulso = rec['taskindito']
+        self.assertEqual((gazda['gazda'], gazda['taskok'], gazda['lanc']), ('gazda', ['K1.1', 'K1.4'], ['K1.2', 'K1.3']))
+        self.assertEqual((kulso['gazda'], kulso['taskok'], kulso['lanc'], kulso['mezok'], kulso['set_session_effort']),
+                         ('kulso:minimax', ['K1.5'], [], None, None))
+        m = gazda['mezok']
+        self.assertEqual(sorted(m), sorted(['title', 'model', 'effort', 'context', 'use_worktree', 'prompt', 'background']))
+        self.assertEqual(m['title'], 'Gazda (241 K1.1–K1.4) · indult 2026-12-19 12:00')
+        self.assertEqual((m['model'], m['context'], m['use_worktree']), ('claude-opus-5-5', 'fresh', False))
+        self.assertIsNone(CIM.vizsgal(m['title']))
+        szerepek, ablakok = MSZ.betolt()
+        self.assertIsNone(MSZ.vizsgal(m['title'], m['model'], szerepek, ablakok, m['effort'], m['context'])[0])
+        self.assertEqual(m['background'], 'A 241 K1 lépés taskjai (K1.1–K1.4). Teljes brief: python eszkozok/terv_futtat.py brief '
+                                          '241 K1.1,K1.2,K1.3,K1.4. Állapot: python eszkozok/terv_futtat.py allapot 241.')
+        p = m['prompt'].split('\n')
+        self.assertEqual(len(p), 10)
+        kezdetek = ['alap: a szerkesztő, 2026-12-19: ', 'Szerep: gazda, kért modell claude-opus-5-5 — ',
+                    'Címzett: minden KÉRDÉS/ÁLLAPOT/KÉSZ ide megy: %s.' % CIMZETT, 'Munkafa: taskonként új ág origin/main-ről, ',
+                    '241 K1 — Függés: main-en kell: semmi; lapot generál: nem; ütközik: nem.',
+                    'Feladat: python eszkozok/terv_futtat.py brief 241 K1.1,K1.2,K1.3,K1.4 — futtasd', 'Menet: ', 'Merge nem a tiéd: ',
+                    'Kontextus: 300 ezer token', 'Megállás: ']
+        for x, kezdet in zip(p, kezdetek):
+            self.assertTrue(x.startswith(kezdet), (x, kezdet))
+        self.assertIn('a lépés: 241 K1 (adat/terv_lepesek.tsv).', p[0])
+        self.assertIn('claude/f241-k1-1-…, …; új worktree a D: alatt (D:\\Claude\\Bible-Study\\f241-k1-1)', p[3])
+        self.assertIn('(naplok/F241_KIADASI_TERV_2026-12-19.md; D46 4.)', p[6])
+        self.assertNotIn('/elteres', m['prompt'])
+        self.assertIsNone(H.vizsgal(m['prompt'], g))
+        self.assertIn('Taskok — párhuzamosan: K1.1, K1.4, K1.5; vár: K1.2 (K1.1), K1.3 (K1.2)', szoveg)
+        self.assertIn('Külső gazda (minimax): K1.5 — sablonok/KULSO_FELADAT_SABLON.md szerint.', szoveg)
+        self.assertIn('#### Gazda: K1.1–K1.4', szoveg)
+
+    def test_lanc_nem_viszi_mas_gazda_utodjat_es_atfedot(self):
+        tasks = self.alap_taskok() + [
+            task_sor('K1.6', fugg='K1.5'),                                   # más (külső) gazdától függ
+            task_sor('K1.7', irhato='eszkozok/K1_5.py'),                     # átfed a külső csoport taskjával
+            task_sor('K1.8', irhato='eszkozok/K1_1.py'),                     # átfed a saját csoport taskjával: sorban viszi
+            task_sor('K1.9', gazda='mérő', fugg='K1.1'),                     # más gazda láncszeme nem lesz
+        ]
+        _, _, mezok = self.inditas(self.tgyoker(tasks))
+        gazda = self.lepes(mezok)['taskindito'][0]
+        self.assertEqual((gazda['taskok'], gazda['lanc']), (['K1.1', 'K1.4'], ['K1.2', 'K1.3', 'K1.8']))
+        self.assertIn('(241 K1.1–K1.4, K1.8)', gazda['mezok']['title'])
+
+    def test_felirat(self):
+        self.assertEqual(T.taskok_felirat(['KU12.1']), 'KU12.1')
+        self.assertEqual(T.taskok_felirat(['KU12.1', 'KU12.2', 'KU12.3']), 'KU12.1–KU12.3')
+        self.assertEqual(T.taskok_felirat(['KU12.1', 'KU12.4']), 'KU12.1, KU12.4')
+        self.assertEqual(T.taskok_felirat(['KU12.8', 'KU14.9']), 'KU12.8, KU14.9')
+
+    def test_claude_ala_iras_a_sajat_session_worktree(self):
+        _, _, mezok = self.inditas(self.tgyoker([task_sor('K1.1', irhato='.claude/commands/x.md')]))
+        p = self.lepes(mezok)['taskindito'][0]['mezok']['prompt']
+        self.assertIn('claude/f241-k1-1-…; a .claude/ alá írás miatt a saját session-worktree-dben; a fő munkafában', p)
+
+    def test_hosszu_prompt_figyelmeztet_nem_vag(self):
+        hosszu = [sor('K0', allapot='kesz', hiv=', '.join('PR #%d' % n for n in range(1000, 1200))), sor('K1', fugg='K0')]
+        f, szoveg, mezok = self.inditas(self.tgyoker([task_sor('K1.1')], hosszu))
+        m = self.lepes(mezok)['taskindito'][0]['mezok']
+        self.assertGreater(len(m['prompt']), H.PROMPT_MAX)
+        self.assertIn('a(z) K1.1 promptja %d karakter, a határ %d' % (len(m['prompt']), H.PROMPT_MAX), f.figyelmeztetesek)
+        self.assertIn('promptja', szoveg.split('\n')[0])
+
+    def test_task_nelkuli_lepes_a_taskok_modban_is_lepesszintu(self):
+        g = self.tgyoker([], [sor('K1'), sor('S1', szerep='szerkesztő')])
+        f = T.Futtato(g, '241', offline=True, most=MOST)
+        f.szamol_mind()
+        self.assertEqual(T.szabad_kimenet(f, 'local_x', MOST, None, taskok=True), T.szabad_kimenet(f, 'local_x', MOST, None))
+
+    def test_keszenlet_a_prompt_vegen(self):
+        g = self.tgyoker([task_sor('K2.1')], [sor('K1', hiv='PR #1'), sor('K2', fugg='K1')])
+        h = Hamis(prok={1: {'state': 'OPEN'}})
+        _, szoveg, mezok = self.inditas(g, offline=False, keszenlet=True, hamis=h, taskpr=lambda: [], taskag=lambda: [])
+        m = self.lepes(mezok, 'K2')['taskindito'][0]['mezok']
+        self.assertEqual(m['prompt'].split('\n')[-1], T.KESZENLET_SOR)
+        self.assertIsNone(H.vizsgal(m['prompt'], g))
+        # szabad task nélkül (minden task a futó lépés taskjára vár) a lépésszintű készenléti indítás marad
+        g = self.tgyoker([task_sor('K1.1'), task_sor('K2.1', fugg='K1.1')], [sor('K1', hiv='PR #1'), sor('K2', fugg='K1')])
+        _, _, mezok = self.inditas(g, offline=False, keszenlet=True, hamis=Hamis(prok={1: {'state': 'OPEN'}}),
+                                   taskpr=lambda: [], taskag=lambda: [])
+        rec = self.lepes(mezok, 'K2')
+        self.assertNotIn('taskindito', rec)
+        self.assertTrue(rec['mezok']['prompt'].endswith(T.KESZENLET_SOR))
+
+
+class EffortTeszt(TaskAlap):
+    def effort(self, tasks, g=None):
+        _, _, mezok = self.inditas(g or self.tgyoker(tasks))
+        r = self.lepes(mezok)['taskindito'][0]
+        self.assertEqual(r['set_session_effort'], r['mezok']['effort'])
+        return r['mezok']['effort']
+
+    def test_csak_a_session_modelljenek_effortja_szamit(self):
+        self.assertEqual(self.effort([task_sor('K1.1', modell_effort='opus/high'), task_sor('K1.2', modell_effort='sonnet/max')]), 'high')
+        self.assertEqual(self.effort([task_sor('K1.1', modell_effort='sonnet/max'), task_sor('K1.2', modell_effort='sonnet/high')]), 'medium')
+        # a lánc taskja is beleszámít
+        self.assertEqual(self.effort([task_sor('K1.1'), task_sor('K1.2', fugg='K1.1', modell_effort='opus/xhigh')]), 'xhigh')
+        # a mérő (sonnet) gazdánál a sonnet-task effortja a session effortja
+        self.assertEqual(self.effort([task_sor('K1.1', gazda='mérő', modell_effort='sonnet/high')]), 'high')
+
+    def test_effort_min_ervenyesul(self):
+        tasks = [task_sor('K1.1', modell_effort='opus/low')]
+        self.assertEqual(self.effort(tasks), 'low')
+        g = self.tgyoker(tasks)
+        ut = os.path.join(g, 'eszkozok', 'modell_szerepek.json')
+        with open(ut, encoding='utf-8') as fi:
+            adat = json.load(fi)
+        for x in adat['szerepek']:
+            if 'gazda' in x['kulcsszavak']:
+                x['effort_min'] = 'high'
+        with open(ut, 'w', encoding='utf-8') as fi:
+            json.dump(adat, fi, ensure_ascii=False)
+        self.assertEqual(self.effort(tasks, g), 'high')
+
+    def test_set_session_effort_sor_es_json_kulcs(self):
+        g = self.tgyoker([task_sor('K1.1', modell_effort='opus/high')])
+        kod, ki, _ = self.hiv('szabad', '241', '--offline', '--taskok', '--cimzett', 'local_q', '--gyoker', g)
+        self.assertEqual(kod, 0)
+        self.assertIn('Indítás után: mcp__ccd_session_mgmt__set_session_effort, effort: high (az új session id-jére).', ki)
+        kod, ki, _ = self.hiv('szabad', '241', '--offline', '--json', '--taskok', '--cimzett', 'local_q', '--gyoker', g)
+        self.assertEqual(self.lepes(json.loads(ki)['szabad'])['taskindito'][0]['set_session_effort'], 'high')
+
+
+class CimzettTeszt(TaskAlap):
+    def futtat(self, env, *extra):
+        g = self.tgyoker([task_sor('K1.1')])
+        with mock.patch.dict(os.environ):
+            os.environ.pop('CLAUDE_CODE_HOST_SESSION_ID', None)
+            os.environ.update(env)
+            kod, ki, hiba = self.hiv('szabad', '241', '--offline', '--gyoker', g, *extra)
+        self.assertEqual(kod, 0, hiba)
+        return ki
+
+    def test_kornyezetbol(self):
+        ki = self.futtat({'CLAUDE_CODE_HOST_SESSION_ID': 'local_teszt'}, '--taskok')
+        self.assertIn('Címzett: minden KÉRDÉS/ÁLLAPOT/KÉSZ ide megy: local_teszt.', ki)
+        self.assertNotIn('<CÍMZETT>', ki)
+
+    def test_a_kapcsolo_erosebb_a_kornyezetnel(self):
+        ki = self.futtat({'CLAUDE_CODE_HOST_SESSION_ID': 'local_teszt'}, '--taskok', '--cimzett', 'local_k')
+        self.assertIn('ide megy: local_k.', ki)
+        self.assertNotIn('local_teszt', ki)
+
+    def test_kornyezet_nelkul_helyorzo_figyelmeztetessel(self):
+        ki = self.futtat({}, '--taskok')
+        self.assertIn('Címzett: minden KÉRDÉS/ÁLLAPOT/KÉSZ ide megy: <CÍMZETT>.', ki)
+        self.assertTrue(ki.startswith('FIGYELMEZTETÉS:'))
+        self.assertIn('nincs --cimzett', ki.split('\n')[0])
+
+    def test_a_regi_ut_nem_olvassa_a_kornyezetet(self):
+        ki = self.futtat({'CLAUDE_CODE_HOST_SESSION_ID': 'local_teszt'})
+        self.assertIn('<CÍMZETT>', ki)
+        self.assertNotIn('local_teszt', ki)
+
+
+class EloTaskTeszt(TaskAlap):
+    def pr(self, szam, ag, allapot):
+        return {'number': szam, 'state': allapot, 'headRefName': ag, 'mergedAt': None}
+
+    def test_fut_beolvadt_ag_es_fuggo(self):
+        tasks = [task_sor('K1.1'), task_sor('K1.2'), task_sor('K1.3', fugg='K1.2'), task_sor('K1.4'), task_sor('K1.5'),
+                 task_sor('K1.6'), task_sor('K1.7'), task_sor('K1.10')]
+        hivasok = []
+
+        def taskpr():
+            hivasok.append('pr')
+            return [self.pr(5, 'claude/f241-k1-1-kesz-pr', 'OPEN'), self.pr(7, 'claude/f241-k1-2', 'MERGED'),
+                    self.pr(8, 'claude/f241-k1-7-x', 'CLOSED')]
+
+        def taskag():
+            hivasok.append('ag')
+            return [{'nev': 'claude/f241-k1-4-munka', 'utolso': FRISS}, {'nev': 'claude/f241-k1-5-regi', 'utolso': REGI},
+                    {'nev': 'claude/f241-k1-10-x', 'utolso': FRISS}, {'nev': 'claude/f241-k1-7-x', 'utolso': REGI},
+                    {'nev': 'claude/f241-k1-6x', 'utolso': FRISS}]
+
+        _, szoveg, mezok = self.inditas(self.tgyoker(tasks), offline=False, taskpr=taskpr, taskag=taskag)
+        kep = self.lepes(mezok)['taskok']
+        self.assertEqual(kep['fut'], {'K1.1': 'PR #5', 'K1.4': 'ág, PR nélkül', 'K1.10': 'ág, PR nélkül'})
+        self.assertEqual(kep['beolvadt'], {'K1.2': 'PR #7; kesz --pr 7'})
+        self.assertEqual(kep['szabad'], ['K1.5', 'K1.6', 'K1.7'])   # régi ág, nem illő ágnév, lezárt PR: a táblai állapot
+        self.assertEqual(kep['var'], {'K1.3': 'K1.2'})               # a beolvadt, nem `kesz` task függője vár
+        r, = self.lepes(mezok)['taskindito']
+        self.assertEqual((r['taskok'], r['lanc']), (['K1.5', 'K1.6', 'K1.7'], []))
+        self.assertIn('fut: K1.1 (PR #5), K1.4 (ág, PR nélkül), K1.10 (ág, PR nélkül); beolvadt: K1.2 (PR #7; kesz --pr 7)', szoveg)
+        self.assertEqual(hivasok.count('pr'), 1)
+        self.assertEqual(hivasok.count('ag'), 1)
+
+    def test_minden_task_fut(self):
+        _, szoveg, mezok = self.inditas(self.tgyoker([task_sor('K1.1')]), offline=False,
+                                        taskpr=lambda: [self.pr(5, 'claude/f241-k1-1', 'OPEN')], taskag=lambda: [])
+        rec = self.lepes(mezok)
+        self.assertEqual((rec['mezok'], rec['taskindito']), (None, []))
+        self.assertIn('Nincs indítandó task a lépésben.', szoveg)
+
+    def test_gh_es_git_hiba_figyelmeztet(self):
+        f, szoveg, mezok = self.inditas(self.tgyoker([task_sor('K1.1')]), offline=False, taskpr=lambda: None, taskag=lambda: None)
+        fej = szoveg.split('\n')[0]
+        self.assertIn('a gh pr list hibázott', fej)
+        self.assertIn('a git for-each-ref hibázott', fej)
+        self.assertEqual(self.lepes(mezok)['taskok']['szabad'], ['K1.1'])
+
+    def test_offline_nem_hiv(self):
+        def hiba():
+            raise AssertionError('offline módban nincs élő lekérdezés')
+
+        _, _, mezok = self.inditas(self.tgyoker([task_sor('K1.1')]), offline=True, taskpr=hiba, taskag=hiba)
+        self.assertEqual(self.lepes(mezok)['taskok']['szabad'], ['K1.1'])
+
+    def test_gh_lista_feldolgozasa(self):
+        with mock.patch.object(T, '_futtat', return_value=(0, '[{"number": 3, "state": "OPEN", "headRefName": "claude/x"}]')) as fu:
+            self.assertEqual(T.gh_task_prok(REPO), [{'number': 3, 'state': 'OPEN', 'headRefName': 'claude/x'}])
+        self.assertEqual(fu.call_args[0][0][:3], ['gh', 'pr', 'list'])
+        for rossz in ((1, ''), (0, 'nem json'), None):
+            with mock.patch.object(T, '_futtat', return_value=rossz):
+                self.assertIsNone(T.gh_task_prok(REPO))
+
+
+class AgListaGitTeszt(unittest.TestCase):
+    git = AgInfoGitTeszt.git
+
+    def test_tavoli_es_helyi_ag_idovel(self):
+        g = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, g, True)
+        self.git(g, 'init', '-q', '-b', 'main')
+        self.git(g, 'commit', '-q', '--allow-empty', '-m', 'c1')
+        self.git(g, 'branch', 'claude/f241-k1-1-helyi')
+        self.git(g, 'update-ref', 'refs/remotes/origin/claude/f241-k1-2-tavoli', 'main')
+        lista_ = T.ag_lista_mind(g)
+        nevek = {a['nev'] for a in lista_}
+        self.assertLessEqual({'main', 'claude/f241-k1-1-helyi', 'claude/f241-k1-2-tavoli'}, nevek)
+        self.assertTrue(all(isinstance(a['utolso'], datetime.datetime) and a['utolso'].tzinfo for a in lista_))
+
+
+class BriefTeszt(TaskAlap):
+    def tasks(self):
+        return [task_sor('K1.1', modell_effort='sonnet/high'), task_sor('K1.2', fugg='K1.1', modell_effort='opus/medium'),
+                task_sor('K1.3', gazda='kulso:minimax'), task_sor('K2.1')]
+
+    def brief(self, g, *extra):
+        kod, ki, hiba = self.hiv('brief', '241', *extra, '--gyoker', g)
+        self.assertEqual(kod, 0, hiba)
+        return ki
+
+    def test_szoveg(self):
+        g = self.tgyoker(self.tasks(), [sor('K1'), sor('K2', fugg='K1')], agensek=('kodolo-sonnet',))
+        ki = self.brief(g, 'K1.2,K1.1,K1.3')
+        p = ki.rstrip('\n').split('\n')
+        self.assertEqual(p[0], '# Brief: 241 K1.1–K1.3 (a táblából; adat/terv_taskok.tsv, adat/terv_lepesek.tsv)')
+        self.assertIn('K1: Egy lépés. Második mondat. · Kész-mérce: mérce · Terv: naplok/F241_KIADASI_TERV_2026-12-19.md', p)
+        self.assertEqual(p.count('Szerződés (gazda):'), 1)
+        self.assertLess(p.index('Task-szerződés (K1.1)'), p.index('Task-szerződés (K1.2)'))   # a tábla sorrendjében
+        blokk = ki.split('Task-szerződés (K1.1)', 1)[1].split('Task-szerződés (', 1)[0]
+        for sor_ in ('Termék: Van termék.', 'Modell/effort: sonnet/high', 'Indok: Mert pontos.', 'Ellenőrző: python ell.py',
+                     'Írható: eszkozok/K1_1.py', 'Függ: semmi', 'Leírás: Egy task K1.1.',
+                     'Kész: python eszkozok/terv_futtat.py kesz 241 K1.1 --pr N'):
+            self.assertIn(sor_ + '\n', blokk)
+        self.assertIn('Alágens: kodolo-sonnet (Agent, subagent_type: kodolo-sonnet, model: sonnet, effort: high); a teljes jelentés '
+                      'fájlba (a közös jegyzetmappába, K1.1_jelentes.md), a gazdához legfeljebb 5 sor.', blokk)
+        self.assertIn('A gazda maga végzi.', ki.split('Task-szerződés (K1.2)', 1)[1].split('Task-szerződés (', 1)[0])
+        self.assertIn('Külső gazda (minimax) végzi.', ki)
+
+    def test_json_es_tobb_lepes(self):
+        g = self.tgyoker(self.tasks(), [sor('K1'), sor('K2', fugg='K1')], agensek=('kodolo-sonnet',))
+        adat = json.loads(self.brief(g, 'K1.1,K2.1', '--json'))
+        self.assertEqual((adat['szal'], adat['lepes']['lepes'], [x['lepes'] for x in adat['lepesek']]), ('241', 'K1', ['K1', 'K2']))
+        self.assertEqual(sorted(adat['szerzodes']), ['gazda'])
+        self.assertIn('merge', adat['szerzodes']['gazda']['tilos'])
+        egy, ketto = adat['taskok']
+        self.assertEqual((egy['task'], egy['irhato'], egy['kesz_parancs']),
+                         ('K1.1', 'eszkozok/K1_1.py', 'python eszkozok/terv_futtat.py kesz 241 K1.1 --pr N'))
+        self.assertEqual((egy['alagens']['model'], egy['alagens']['effort'], egy['alagens']['subagent_type']), ('sonnet', 'high', 'kodolo-sonnet'))
+        self.assertEqual(ketto['task'], 'K2.1')
+
+    def test_alagens_visszaesik(self):
+        for agensek, vart in ((('vegrehajto-sonnet',), 'vegrehajto-sonnet'), ((), 'general-purpose')):
+            g = self.tgyoker(self.tasks(), [sor('K1'), sor('K2', fugg='K1')], agensek=agensek)
+            self.assertIn('Alágens: %s (Agent, subagent_type: %s, model: sonnet' % (vart, vart), self.brief(g, 'K1.1'))
+
+    def test_hibas_hivas_2(self):
+        g = self.tgyoker(self.tasks())
+        kod, ki, hiba = self.hiv('brief', '241', 'K1.1,K9.9', '--gyoker', g)
+        self.assertEqual((kod, ki), (2, ''))
+        self.assertIn('Ismeretlen task: 241 K9.9', hiba)
+        self.assertEqual(self.hiv('brief', '241', '--gyoker', g)[0], 2)
+        self.assertEqual(self.hiv('brief', '999', 'K1.1', '--gyoker', g)[0], 2)
+        self.assertEqual(self.hiv('brief', '241', 'K2.1', '--gyoker', g)[0], 2)   # a K2 lépés nincs a tervtáblában
+        self.assertEqual(self.hiv('allapot', '241', '--taskok', '--gyoker', g)[0], 2)
+
+    def test_nem_hiv_elo_lekerdezest(self):
+        g = self.tgyoker(self.tasks())
+        with mock.patch.object(T, '_futtat', side_effect=AssertionError('a brief nem hív gh-t és git-et')):
+            self.brief(g, 'K1.1')
+
+    def test_a_valodi_tabla(self):
+        kod, ki, hiba = self.hiv('brief', '241', 'KU12.3')
+        self.assertEqual(kod, 0, hiba)
+        self.assertIn('Task-szerződés (KU12.3)', ki)
+        self.assertIn('Alágens: kodolo-sonnet (Agent, subagent_type: kodolo-sonnet, model: sonnet, effort: high)', ki)
 
 
 if __name__ == '__main__':
