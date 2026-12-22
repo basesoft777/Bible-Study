@@ -1,6 +1,6 @@
 # F241 — egységes adatjavítási terv (2026-12-22)
 
-*Négy részből áll, együtt egy terv. Ütközésnél a sorrend: 0/b (3.3), 0/a (3.2), I. (3.1), II. (3). **A II. rész A) és B) táblája már minden módosítást tartalmaz: végrehajtani azt kell.** Összeépítette a kapitány (local_8bf486e4), tartalmi átírás nélkül. Állapot: **elfogadva** (a szerkesztő, 2026-12-22: „Igen, elfogadom a tervet, mehet a repóba”); utána a 3.3 változás épült be, a szerkesztő észrevételére („szeritem az majdnem felesleges feledat”). Végrehajtás nem indult.*
+*Öt részből áll, együtt egy terv. Ütközésnél a sorrend: 0/c (3.4), 0/b (3.3), 0/a (3.2), I. (3.1), II. (3). **A végrehajtandó sorok az `adat/terv_taskok.tsv`-ben és az `adat/terv_lepesek.tsv`-ben állnak; a II. rész A) és B) táblája a 3.3 állapota.** Összeépítette a kapitány (local_8bf486e4), tartalmi átírás nélkül. Állapot: **elfogadva** (a szerkesztő, 2026-12-22: „Igen, elfogadom a tervet, mehet a repóba”); utána a 3.3 változás épült be, a szerkesztő észrevételére („szeritem az majdnem felesleges feledat”). Végrehajtás nem indult.*
 
 **A szerkesztő döntései, 2026-12-22, szó szerint: „ezek elfogadva”, az 1. pont utóbb módosítva.**
 1. Szkennelt szövegből nem javítunk, a nyomtatott Thayer nem töltődik le („de ezek ugyanúgy scenneltek: valószinű több a hiba nem kevesebb”; „Ettől nem javulás várható hanem rosszabb adatminőség”).
@@ -9,6 +9,76 @@
 4. A nyomtatott könyv saját tévedését jelöljük, nem javítjuk; csak ha bizonyított.
 5. A versszámozás javítása a kiadás után megy.
 6. Fizetős külső visszakövetés most nincs.
+
+# 0/c. rész
+
+# Változáslista 3.4: a négy szám mérője és a próbahelyek
+
+*A tervező (Claude Opus 5.6, `claude-opus-5-6`), 2026-12-22. Fájlt nem írtam. A próbahelyeket a main adatán (`c666ad894`), a kiadott lapokon és a helyi olvasó-adatbázison ellenőriztem.*
+
+**A szerkesztőnek:** a mérő eddig is benne volt a tervben, de ezt a mérőt is egy modell írja, és semmi nem ellenőrizte, hogy jól mér. Mostantól csak akkor kész, ha az itt felsorolt, ma ismert hibákat mind megtalálja, a jó helyekre pedig nem jelez.
+
+**Két pontosítás a javasolt helyekhez**
+- **H0056:** a BDB szerint Ézs 3:26, a Károliban ez **3:27** (a szó a TAHOT Károli-számozású kivonatában is ott áll). A mérő mindkét számot várja, különben jónak venne egy rossz versre mutató hivatkozást.
+- **A négy hely ma nem egyformán rossz.** A lapgenerátor négy próbahelyet futás közben már javít, ezért ott a „cikk” szám ma is jó, miközben az adat, az olvasó és a kiadott lap hibás. Ezt a különbséget a mérőnek látnia kell.
+
+## 1. Próbahelyek
+R = ma rossz, J = ma jó, – = nem értelmezhető.
+
+| # | Hely | Ma rossz | Helyes | Tanú | Angol | Magyar | Cikk, lap nélkül | Kiadott lap | Olvasó |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | BDB H0056 | 1Sám 3:26 (nincs ilyen vers) | Ézs 3:26, Károli 3:27 | TAHOT, Macula | R | R | J | R (HAMART 1375. sor) | R |
+| 2 | BDB H7843 | Péld 57:1 (nincs ilyen fejezet) | Zsolt 57:1 | TAHOT: „al-tashét” a feliratban, H0516 számon | R | R | J | R (HAMART 1835.) | R |
+| 3 | BDB H8034 | 26:35 | 26:25 (1Móz) | TAHOT: a szó csak a 26:25-ben áll | R | R | nem mértem | R, de a lap jelzi (ISTENTISZT 805., 134.) | R |
+| 4 | BDB H0423 | 24:11 | 24:41 (1Móz) | TAHOT: a szó csak a 24:41-ben áll | R | R | J | R (HAMART 1464.) | R |
+| 5 | Thayer G2671 | Verfiuchung | Verfluchung | német szó, felismerési hiba | R | R | J | R (HAMART 1132.) | R |
+| 6 | Thayer G0890 | Phi 1:11, Fil 1:11 | Filem 1:11 | TAGNT: a szó a Filem 1:11-ben áll, a Fil 1:11-ben nem | R | R | – | – | R |
+| 7 | Thayer G1214 | Phi 1:24, Fil 1:24 | Filem 1:24 | TAGNT, ugyanígy | R | R | – | – | R |
+| 8 | SECE G2671 | עָלָה | אָלָה | Macula: 2 hely a H0423-mal, a H5927-tel egy sem | R | – | nem mértem | nem találtam meg | R |
+| 9 | SECE G0092 | חָמַם | חָמָס | Macula 2Sám 22:49; két egyező ítélet | R | – | – | – | R |
+| 10 | LSJ G0153 | „This entry is a name…” helykitöltő szöveg | a Perseus szócikke (αἰσχύνω) | Perseus-LSJ | R | – | – | – | **J** |
+
+- **„–” okkal:** a SECE és az LSJ sornál a magyar számot nem értelmeztem, mert az angol–görög–héber adat javul; a 6., 7., 9. és 10. szó nem szava a két kiadandó cikknek.
+- **Az olvasó oszlopa** a BDB- és Thayer-soroknál az olvasót tápláló táblák értéke. Az angol BDB-nél az olvasó futás közben is cserél; a megjelenített alakot a mérőnek a megjelenítő függvényből kell vennie. A helyi adatbázis 12-13-i.
+- **A 10. sor** azért kell, mert ott az adat rossz, az olvasó jó: a mérő ne vegye egynek a kettőt.
+
+**Jó helyek, amelyekre nem jelezhet:** H8034 1Móz 13:4 és 21:33 (a 3. hely mellett állnak); H0056 Ézs 33:9 és 24:4; H0423 1Móz 24:41.
+
+## 2. Hogy a mérő ne magát igazolja
+1. A lista a `naplok/F241_EGYADAT_probahelyek.tsv` fájlba kerül, a kapitány írja. A KI22.2 `irhato` mezőjében nincs benne, a mérő szerzője nem módosíthatja.
+2. A teszt a `c666ad894` rögzített állapotán fut, ezért később is érvényes: ott minden „R” helyen hibát kell jeleznie, a jó helyeken nem.
+3. **Vakpróba:** a kész mérőt a kapitány öt további hellyel próbálja ki a 455 igazolt igehelyből, amelyeket a szerző nem ismer. Ha egyet elvét, a task nem kész.
+
+## 3. Módosuló tasksorok
+
+| Task | Mező | Új érték |
+|---|---|---|
+| KI22.2 | termek | „Láncanként négy szám és a minőségőr eredménye; hiányzó vagy eltérő számnál bukik. A rögzített próbahelyeken az ismert hibát mind jelzi, a jó helyeket nem; az öt vak hely is egyezik.” |
+| KI22.2 | ellenorzo | `python eszkozok/azonossag/teszt_azonossag.py --probahelyek naplok/F241_EGYADAT_probahelyek.tsv` |
+| KI23.2, .3, .4, .5, .7, .9, .11, KI24.2 | termek, vége | „; a cikk száma a megjelenítő függvényekből, lap nélkül.” |
+| KI24.3 | termek, vége | „; a próbahelyek és a naplózott helyek a kész gépi lapon ugyanazt adják, mint lap nélkül.” |
+| KI26.3 | termek, vége | „; ugyanez a visszaigazolás a végső mérésen, az olvasó friss adatbázisán is.” |
+| KI18.1 | termek, vége | „; ugyanez az egyetlen végleges lapon.” |
+| KU15.1 | ellenorzo | `python eszkozok/azonossag/teszt_azonossag.py --negy-szam versszam --elobb eszkozok/versmegf_javitas.py` |
+| KU16.1 | termek, vége | „; négy szám: a két szótári szám nem értelmezhető, mert a Károli-szótári alak nem szótárszöveg.” |
+| KU16.1 | ellenorzo | `python eszkozok/azonossag/teszt_azonossag.py --negy-szam karoli_alak --elobb eszkozok/teszt_folt_szamlalo.py` |
+| KU18.1 | termek, vége | „; a homonim-alsorokra négy szám.” |
+| KU18.1 | ellenorzo | `python eszkozok/azonossag/teszt_azonossag.py --negy-szam homonim --elobb eszkozok/teszt_hibaok_szamlalo.py` |
+
+- **KU18.1: igen, kell,** de csak a `sece_homonim_alsor.tsv` miatt, mert az adat. A mondatsablon nem adat; azt a lap mérője és a próza-egyeztetés fedi.
+- **`--elobb`:** előbb a régi ellenőrzőt futtatja, és annak hibájánál is bukik. Azért kell, mert egy task csak egy ellenőrző parancsot kaphat. A KI22.2 része.
+- **A beszámolóban** a cikk száma mindig így álljon: „lap nélkül mérve”, a KI24.3 után „kész lapon visszaigazolva”.
+
+`irhato`, `fugg` és `tartalom` nem változik, ezért a körmentesség ellenőrzése érvényben marad.
+
+**Nem ellenőriztem:** a „lap nélkül” oszlop J értékeit futással; a javítótábla sorából következtettem rájuk. A KI22.2 első futása igazolja.
+
+### Critical Files for Implementation
+- C:\Users\bases\Desktop\Bible-Study\naplok\F241_EGYADAT_TERV_2026-12-22.md
+- C:\Users\bases\Desktop\Bible-Study\adat\bdb_szakaszok.tsv
+- C:\Users\bases\Desktop\Bible-Study\adat\forditasok.tsv
+- C:\Users\bases\Desktop\Bible-Study\adat\szotar_hu_javitas.tsv
+- C:\Users\bases\Desktop\Bible-Study\eszkozok\olvaso_szerver\blokkok.py
 
 # 0/b. rész
 

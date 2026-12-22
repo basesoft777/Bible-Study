@@ -57,7 +57,8 @@ OSZLOPOK = ('szal', 'lepes', 'leiras', 'allapot', 'hivatkozas', 'sorrend', 'fugg
 # a task-tábla (KU11): egy sor egy task egy tervlépésen belül; a kulcs (szal, task), a task `<lépés>.<n>`
 TASK_TABLA = 'adat/terv_taskok.tsv'
 TASK_OSZLOPOK = ('szal', 'task', 'leiras', 'termek', 'allapot', 'hivatkozas', 'gazda', 'modell_effort', 'indok',
-                'ellenorzo', 'irhato', 'fugg', 'kontextus_becsles', 'gep_eroforras')
+                'ellenorzo', 'irhato', 'fugg', 'kontextus_becsles', 'gep_eroforras', 'vegrehajtas',
+                 'tartalom')
 EROFORRASOK = ('vps-lapgen', 'c-lemez')   # KU12.5: kizárólagos gép-erőforrás (`gep_eroforras`; `-`: nincs): a halmazban egy task
 LAPGEN_EROFORRAS = 'vps-lapgen'           # amit egy futó `lapgen: igen` lépés foglal
 CSERE_KUSZOB_K = 300                      # KU12.6: ezer token; MUNKAMENET.md „Lépéshatári átadás”, a #1365 táblája; F241-D53
@@ -68,11 +69,12 @@ SZALAK = {
     '241': {
         'idezet': 'a szerkesztő, 2026-12-19: „Igen, elfogadom” (a kiadásig vezető terv, naplok/F241_IRANYITAS.md D40)',
         'terv': 'naplok/F241_KIADASI_TERV_2026-12-19.md',
+        'iranyitas': 'naplok/F241_IRANYITAS.md',   # a D-tételek helye: a lépés saját szerkesztői mondata innen jön
     },
 }
 
 # a modell_szerepek.json `ajanlott` családneve -> a start_session `model` mezőjének teljes neve
-MODELL_NEVEK = {'opus': 'claude-opus-5-5', 'sonnet': 'claude-sonnet-5-5', 'haiku': 'claude-haiku-5-5'}
+MODELL_NEVEK = {'opus': 'claude-opus-5-6', 'sonnet': 'claude-sonnet-5-6', 'haiku': 'claude-haiku-5-5'}
 EFFORT_SORREND = ('low', 'medium', 'high', 'xhigh', 'max')
 
 KESZENLET_SOR = 'Várj a kapitány jelére; addig csak olvasol.'
@@ -772,7 +774,9 @@ def _task_mezosorok(t):
             'Indok: %s' % t['indok'],
             'Ellenőrző: %s' % t['ellenorzo'],
             'Írható: %s' % (', '.join(_ut_lista(t['irhato'])) or '—'),
-            'Függ: %s' % (', '.join(_ut_lista(t['fugg'])) or 'semmi')]
+            'Függ: %s' % (', '.join(_ut_lista(t['fugg'])) or 'semmi')] + (
+        # KU14.1 (D54): a nem `gazda` végrehajtás a szerződés része; a Workflow-t a workflow_jovahagyas_or.py hook kapuzza
+        ['Végrehajtás: %s' % t['vegrehajtas']] if t.get('vegrehajtas', 'gazda') not in ('', 'gazda') else [])
 
 
 # ---------------------------------------------------------------------------
@@ -787,6 +791,60 @@ def effort_szamol(s, szerep_sor_, szerzodes=None):
     if minimum in EFFORT_SORREND and EFFORT_SORREND.index(minimum) > EFFORT_SORREND.index(effort):
         effort = minimum
     return effort
+
+
+IDEZET_MINTA = re.compile(r'a szerkesztő, (\d{4}-\d{2}-\d{2}): „([^”]+)”')
+D_MINTA = re.compile(r'(?<![\w-])D(\d+)\b')
+ALAP_IDEZET_MAX = 110   # a szó szerinti mondatból ennyi karakterig, mondathatáron; a prompt hosszkorlátja miatt
+
+
+def _rovid_idezet(szoveg):
+    """A szó szerinti idézet első mondata(i) legfeljebb ALAP_IDEZET_MAX karakterig; vágásnál `…` jelzi."""
+    szoveg = ' '.join(szoveg.split())
+    if len(szoveg) <= ALAP_IDEZET_MAX:
+        return szoveg
+    vege = max((m.end() for m in re.finditer(r'[.!?](?=\s)', szoveg[:ALAP_IDEZET_MAX + 1])), default=0)
+    return (szoveg[:vege] if vege else szoveg[:ALAP_IDEZET_MAX].rsplit(' ', 1)[0]) + ' …'
+
+
+def d_tetel_idezet(gyoker, iranyitas, szam):
+    """(dátum, idézet) a `### D<szam> — … (a szerkesztő, <dátum>)` tétel első `szó szerint: „…”` mondatából; None, ha nincs."""
+    try:
+        with open(os.path.join(gyoker, *iranyitas.split('/')), encoding='utf-8') as fi:
+            sorok = fi.read().split('\n')
+    except (OSError, UnicodeDecodeError):
+        return None
+    fej = re.compile(r'###\s+D%s\s+—' % szam)
+    for i, sor_ in enumerate(sorok):
+        if not fej.match(sor_):
+            continue
+        datum = re.search(r'(\d{4}-\d{2}-\d{2})\)\s*$', sor_)
+        for x in sorok[i + 1:]:
+            if x.startswith('### '):
+                break
+            m = re.search(r'szó szerint[^„]{0,40}„([^”]+)”', x)
+            if m and datum:
+                return datum.group(1), m.group(1)
+        return None
+    return None
+
+
+def alap_szoveg(f, s):
+    """Az `alap:` sor idézete a lépés saját szerkesztői mondatából: (1) a `hivatkozas` mező `a szerkesztő, <dátum>: „…”`
+    idézete; (2) az első D-hivatkozás tételének szó szerinti mondata a szál irányítási naplójából; (3) ennek híján a szál
+    konstans (D40) mondata."""
+    konst = SZALAK[s['szal']]
+    hiv = s.get('hivatkozas', '')
+    m = IDEZET_MINTA.search(hiv)
+    if m:
+        return 'a szerkesztő, %s: „%s”' % (m.group(1), _rovid_idezet(m.group(2)))
+    iranyitas = konst.get('iranyitas')
+    d = D_MINTA.search(hiv)
+    if iranyitas and d:
+        talalt = d_tetel_idezet(f.gyoker, iranyitas, d.group(1))
+        if talalt:
+            return 'a szerkesztő, %s: „%s” (%s D%s)' % (talalt[0], _rovid_idezet(talalt[1]), iranyitas, d.group(1))
+    return konst['idezet']
 
 
 def terv_fajl(s):
@@ -818,7 +876,7 @@ def indito_mezok(f, s, szerepek, cimzett, most, szerzodesek=None, kozos=None, ke
     lapgen = 'igen' if LAPGEN_MINTA.search(s['kesz_merce']) else 'nem'
     leiras = s['leiras'] if s['leiras'][-1:] in '.!?…' else s['leiras'] + '.'
     sorok = [
-        'alap: %s; a lépés: %s %s (%s).' % (konst['idezet'], szal, lepes, TABLA),
+        'alap: %s; a lépés: %s %s (%s).' % (alap_szoveg(f, s), szal, lepes, TABLA),
         'Szerep: %s, kért modell %s — első lépés a CLAUDE.md modell-ellenőrzése.' % (szerep, model),
         'Címzett: minden KÉRDÉS/ÁLLAPOT/KÉSZ ide megy: %s. Az üzenet alakja: MUNKAMENET.md „Alágens-brief, visszajelzés és üzenet az '
         'orkesztrátornak”; a tartalmi kérdés az indítóé.' % cimzett,
@@ -933,12 +991,16 @@ def gazda_becsles(f, gazda, taskok, sor_szerint, szerepek):
     return csere_pont(meres[0], taskok, becslesek, _szerep_csalad(gazda, szerepek), meres[1])
 
 
-def terv_csere_pont(f, s, gazda, sorok, szerepek):
-    """A csere-pont az indítás TERVÉBŐL: a gazda minden taskja a lépésben (állapottól függetlenül, az `elvetve` nem), a
-    tábla sorrendjében; így az élő állapot (kesz, fut, beolvadt) nem tolja el a pontot, és az utód a gazda futása
-    közben is kiadható. A `s` lépés taskjai a `sorok`."""
+def terv_csere_pont(f, s, gazda, sorok, szerepek, kesz_is=False):
+    """A csere-pont az indítás TERVÉBŐL: a gazda nem kész, nem elvetett taskjai a lépésben (élő állapottól függetlenül:
+    a `fut` és a még nem kész-jelölt `beolvadt` task is), a tábla sorrendjében; így a gazda futása nem tolja el a
+    pontot, és az utód közben is kiadható. A `kesz` és az `elvetve` task nem számít (KU12.8: a kész munka nincs a mostani
+    gazda becslésében; a régi, több gazdára szétosztott csomag különben 877k-s álösszeget adott). `kesz_is`: a teljes terv a
+    kész taskokkal, csak a nem tiltó `Készenléti utód:` jelzőhöz (a kész gazda-taskok után induló lánc utód-e). A `s` lépés
+    taskjai a `sorok`."""
     sor_szerint = {t['task']: t for t in sorok}
-    taskok = [t['task'] for t in sorok if t['gazda'] == gazda and t['allapot'] != 'elvetve']
+    kizart = ('elvetve',) if kesz_is else ('kesz', 'elvetve')
+    taskok = [t['task'] for t in sorok if t['gazda'] == gazda and t['allapot'] not in kizart]
     return gazda_becsles(f, gazda, taskok, sor_szerint, szerepek)
 
 
@@ -1078,7 +1140,7 @@ def taskindito_mezok(f, s, gazda, mind, sorok, szerepek, cimzett, most, keszenle
     if csere and csere['csere_pont']:
         kontextus += ' Csere-pont (becslés): a %s után; az utódé: %s.' % (csere['csere_pont'], taskok_felirat(csere['utod']))
     sorok_ = [
-        'alap: %s; a lépés: %s %s (%s).' % (SZALAK[szal]['idezet'], szal, lepes, TABLA),
+        'alap: %s; a lépés: %s %s (%s).' % (alap_szoveg(f, s), szal, lepes, TABLA),
         'Szerep: %s, kért modell %s — első lépés a CLAUDE.md modell-ellenőrzése.' % (gazda, model),
         'Címzett: minden KÉRDÉS/ÁLLAPOT/KÉSZ ide megy: %s.' % cimzett,
         'Munkafa: taskonként új ág origin/main-ről, egymásra rakva: %s-…%s; %s; a fő munkafában nem szerkesztesz.'
@@ -1152,8 +1214,10 @@ def taskindito(f, s, tabla, halmaz_sorok, szerepek, cimzett, most, keszenlet=Fal
         if not csak_utod and (sajat or not keszenlet):
             r['becsles'] = terv
             r['indulo'] = sajat or mind
-            if not sajat:
-                r['keszenleti_utod'] = True
+            van_kesz = any(t['gazda'] == gazda and t['allapot'] == 'kesz' for t in sorok)
+            teljes = terv_csere_pont(f, s, gazda, sorok, szerepek, kesz_is=True) if sajat and van_kesz else terv
+            if teljes['csere_pont'] and all(x in teljes['utod'] for x in r['indulo']):
+                r['keszenleti_utod'] = teljes['csere_pont']
             r['mezok'] = taskindito_mezok(f, s, gazda, r['indulo'], sorok, szerepek, cimzett, most, keszenlet,
                                           terv if sajat else None)
             r['set_session_effort'] = r['mezok']['effort']
@@ -1413,7 +1477,7 @@ def szabad_kimenet(f, cimzett, most, hash_, keszenlet=False, taskok=False):
                 ki.append(becsles_sor(b, r.get('utod_e', False)))
                 if r.get('keszenleti_utod'):
                     ki.append('Készenléti utód: ha a csere-pont (%s) utódja készenlétben fut, jel (SendMessage), ne indíts; '
-                              'csak ha nincs, indítsd.' % b['csere_pont'])
+                              'csak ha nincs, indítsd.' % r['keszenleti_utod'])
                 _mezok_blokk(ki, r['mezok'])
                 ki.append('Indítás után: mcp__ccd_session_mgmt__set_session_effort, effort: %s (az új session id-jére).' % r['set_session_effort'])
             mezok.append({'lepes': s['lepes'], 'szerep': s['szerep'], 'mezok': None, 'taskok': kep, 'taskindito': inditasok})
