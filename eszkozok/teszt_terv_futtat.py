@@ -1439,5 +1439,45 @@ class BriefTeszt(TaskAlap):
         self.assertIn('Alágens: kodolo-sonnet (Agent, subagent_type: kodolo-sonnet, model: sonnet, effort: high)', ki)
 
 
+class AlapSorTeszt(Alap):
+    """Az `alap:` sor a lépés saját szerkesztői mondatából (a kapitány kérése, 2026-12-22; a KU12 9.4 lelete)."""
+
+    IRANYITAS = ('# x\n\n### D7 — valami (a szerkesztő, 2026-12-01)\n- **Döntés** (a szerkesztő, szó szerint: „Rövid mondat.”): x\n'
+                 '### D8 — hosszú (a szerkesztő, 2026-12-02)\n- **Előzmény:** nincs idézet\n- **Döntés** (szó szerint: „%s”)\n'
+                 '### D9 — idézet nélkül (a szerkesztő, 2026-12-03)\n- semmi\n' % ('Első mondat itt áll. ' + 'Hosszú szöveg ' * 20))
+
+    def f(self, hiv):
+        g = self.gyoker([sor('K1', hiv=hiv)])
+        os.makedirs(os.path.join(g, 'naplok'), exist_ok=True)
+        with open(os.path.join(g, 'naplok', 'F241_IRANYITAS.md'), 'w', encoding='utf-8') as fi:
+            fi.write(self.IRANYITAS)
+        f = T.Futtato(g, '241', offline=True, most=MOST)
+        return f, f.sor_szerint['K1']
+
+    def test_hivatkozas_idezete_elobb(self):
+        f, s = self.f('D7; a szerkesztő, 2026-12-22: „Igen, így legyen”')
+        self.assertEqual(T.alap_szoveg(f, s), 'a szerkesztő, 2026-12-22: „Igen, így legyen”')
+
+    def test_d_tetel_szo_szerinti_mondata(self):
+        f, s = self.f('D7; naplok/X_TERV.md')
+        self.assertEqual(T.alap_szoveg(f, s), 'a szerkesztő, 2026-12-01: „Rövid mondat.” (naplok/F241_IRANYITAS.md D7)')
+
+    def test_hosszu_idezet_mondathataron_vagva(self):
+        f, s = self.f('D8')
+        a = T.alap_szoveg(f, s)
+        self.assertTrue(a.startswith('a szerkesztő, 2026-12-02: „Első mondat itt áll. …”'), a)
+
+    def test_tartalek_a_szal_mondata(self):
+        for hiv in ('', 'DT1046', 'D9', 'D99', 'F241-D53'):
+            f, s = self.f(hiv)
+            self.assertEqual(T.alap_szoveg(f, s), T.SZALAK['241']['idezet'], hiv)
+
+    def test_a_prompt_alap_sora(self):
+        f, s = self.f('D7')
+        f.szamol_mind()
+        _, mezok = T.szabad_kimenet(f, CIMZETT, MOST, None)
+        self.assertTrue(mezok[0]['mezok']['prompt'].startswith('alap: a szerkesztő, 2026-12-01: „Rövid mondat.”'))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=1)
