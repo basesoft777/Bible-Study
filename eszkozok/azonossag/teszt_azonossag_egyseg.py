@@ -482,6 +482,26 @@ class Javitokor(unittest.TestCase):
                                                            'v.12:22), így')], [None, None, None, 18, 22, 23])
         self.assertEqual(kiadas('(van d. H. 1Krón 12:40)')[0][2], ())                                  # nincs párja
 
+        # a kiadásnév utáni pontosvessző, több név, és a már átszámolt fő számmal egyenlő szám
+        for sz in ('1Krón 12:40 (héber számozás: 12:41) (Baer; v.12:40 van d. H)',
+                   '1Krón 12:40 (héber számozás: 12:41) (Baer Ginsb; v.12:40 van d. H.)',
+                   '1Krón 12:40 (héber számozás: 12:41) (Baer, v.12:40 van d. H)',
+                   '1Krón 12:40 (héber számozás: 12:41) (Gi; van d. H. Baer 12:40)',
+                   '1Krón 12:40 (héber számozás: 12:41) (E; Gi 12:40) = 5Móz 5:18'):
+            self.assertEqual(kiadas(sz)[1][2], ('1Krón', 12, 41, 12, 40), sz)
+            self.assertIsNone(itelet.karoli_hiba(itelet.Hely('BDB', 'H1', '2Sám 12:40', '1Krón 12:40'), sz,
+                                                 {('1Krón', 12, 40): {(12, 39)}, ('1Krón', 12, 41): {(12, 40)}}), sz)
+        for sz in ('1Krón 12:41 (Baer; v.12:40 van d. H)', '1Krón 12:41 (Baer Ginsb; v.12:40 van d. H)'):   # az ellenpár
+            self.assertEqual(itelet.karoli_hiba(itelet.Hely('BDB', 'H1', '2Sám 12:40', '1Krón 12:40'), sz,
+                                                {('1Krón', 12, 40): {(12, 39)}, ('1Krón', 12, 41): {(12, 44)}}), 'R', sz)
+        self.assertEqual([x[2] and x[2][2] for x in kiadas('1Sám 24:5; 24:7 (Gi; v.24:4; v.24:6 van d. H. Baer); 25:1')],
+                         [None, None, 5, 7, None])
+        self.assertEqual(kiadas('1Sám 24:11 (van d. H. Baer; 24:10 Gi), 5Móz 1:1')[1][2], ('1Sám', 24, 11, 24, 11))
+        self.assertEqual(kiadas('Józs 7:2 és máshol; vö. Baer 1Móz 12:8')[1][2], None)                         # utalás
+        self.assertEqual(kiadas('1Sám 24:15 (Gi; 24:16. v. van d. H. Baer)')[1][2], ('1Sám', 24, 15, 24, 15))
+        self.assertEqual([x[2] for x in kiadas('עָשׂוֺ 1Móz 7:5 (4:18 van d. H. עָשׂוּ)')], [None, None])       # más fejezet
+        self.assertEqual([x[2] for x in kiadas('Jób 32:22 (Ginsb; Jób 32:22 van d. H. Baer)')], [None, None])  # szövegváltozat
+
         def itel(szoveg, karoli, helyes='1Krón 12:40'):
             return itelet.karoli_hiba(itelet.Hely('BDB', 'H6778', '2Sám 12:40', helyes), szoveg, karoli)
         par = {('1Krón', 12, 40): {(12, 39)}, ('1Krón', 12, 41): {(12, 40)}}

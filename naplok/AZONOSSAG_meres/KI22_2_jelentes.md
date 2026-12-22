@@ -31,7 +31,7 @@ A próbahely-lista két `?` értéke: a 3. sor (H8034) cikkben R, a 8. sor (SECE
 - **2. kör:** 7 helyből 2 hamis J, ugyanott. Ok: az üres mezőnél a szócikk szavának jelenléte igazolta a számot, de eltolt fejezetben a szó mindkét versben állhat.
 - **A mai szabály:** kitöltött mező (ha a vers szövege mást mond, H) → a KI23.13 `ures_igazolt.tsv` listája → a héber vers egész szókészlete a TAHOT-ban → különben H. A Macula `karoli` oszlopa nem forrás.
 - **Az olvasó „Versszámozás: … = Károli …” megjegyzése** hamis J-t adhatott volna, ha a hivatkozás a szövegből kiesik. Kizárva, teszttel.
-- **3. kör:** 52 helyen hamis J nincs. Mellékes: téves R a „van d. H.” (van der Hooght kiadása) melletti számoknál (H6778), mert a mérő ezeket is héber számnak vette. Javítva: ez a szám Károli-számként mérendő, a mellette álló fő hivatkozás párja szerint. A teljes adat 75 ilyen számából 69 rendben, 6 nem dönthető el, R nincs. Az előző fejhez képest az 595-ös mintán csak a H6778, az 500-ason csak a H6205 változott, mindkettő jóra.
+- **3. kör:** 52 helyen hamis J nincs. Mellékes: téves R a „van d. H.” (van der Hooght kiadása) melletti számoknál (H6778), mert a mérő ezeket is héber számnak vette. Javítva: ez a szám Károli-számként mérendő, a mellette álló fő hivatkozás párja szerint. A szabály a kiadásnév előtti és utáni, a vesszős és pontosvesszős, a több kiadásnevet felsoroló alakra, valamint Baer és Ginsburg saját számaira is áll. A „van d. H.”-t említő szócikkekben 99 ilyen szám van: 90 rendben, 9 nem dönthető el, R nincs; a teljes adaton 120. Az előző fejhez képest az 595-ös mintán csak a H6778, az 500-ason csak a H6205 változott, mindkettő jóra.
 
 ## Károli-számozás a cikkben (a kapitány kérte)
 
@@ -39,7 +39,7 @@ A próbahely-lista két `?` értéke: a 3. sor (H8034) cikkben R, a 8. sor (SECE
 
 | Kör | Biztosan héber szám | Károli-számként is létező vers | Nem mérhető (a pár nem ismert) |
 |---|---|---|---|
-| Minden BDB-szócikk (8090) | 39 | 226 | 9895 |
+| Minden BDB-szócikk (8090) | 39 | 224 | 9897 |
 | HAMART-001 kártyái (10 szó) | 0 | 6 | 98 |
 | ISTENTISZT-001 kártyái (2 szó) | 0 | 0 | 26 |
 

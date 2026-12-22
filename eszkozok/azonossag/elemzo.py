@@ -118,18 +118,24 @@ def normalizal(szoveg):
     return re.sub(r'\s+', ' ', _IRANYJEL.sub('', s)).strip()
 
 
-# „van d. H.”: a van der Hooght-féle kiadás eltérő versszáma („1Chr 12:37 (van d. H. v.12:36)”, „(Baer, v.12:5 van d. H)”)
-_KIADAS = re.compile(r'\b[Vv](?:an|\.) ?d\. ?H\b\.?')
-_KIADAS_KOZ = re.compile(r'[\s.,]*(?:v\.)?\s*$')         # a jelölés és az első szám közt
-_KIADAS_TOVABB = re.compile(r'[\s.,;]*(?:v\.)?\s*$')     # a csoport további számai közt
-_KIADAS_UTANA = re.compile(r',?\s*[Vv](?:an|\.) ?d\. ?H\b(?![\s.,]*(?:v\.)?\s*(?:(?:%s)\.?\s*)?\d)' % _KONYV_RX)
+# Más bibliakiadás eltérő versszáma: „1Chr 12:37 (van d. H. v.12:36)”, „(Baer; v.12:5 van d. H)”, „(Gi; van d. H. Baer
+# 32:15)”, „(van d. H. Baer; 24:10 Gi)”. van d. H. = van der Hooght, Gi/Ginsb = Ginsburg.
+_VDH = r'\b[Vv](?:an|\.) ?d\. ?H\b'
+_KIADAS_NEVEK = ('Baer', 'Bear', 'Gi', 'Ginsb', 'Ginsburg')
+_KIADAS_NEV = r'(?:%s|\b(?:%s)\b)' % (_VDH, '|'.join(_KIADAS_NEVEK))
+_KIADAS = re.compile(_KIADAS_NEV + r'\.?')
+_KIADAS_KOZ = re.compile(r'[\s.,]*(?:%s[\s.,]*)*(?:v\.)?\s*$' % _KIADAS_NEV)       # a jelölés és az első szám közt
+_KIADAS_TOVABB = re.compile(r'[\s.,;]*(?:v\.)?\s*$')                               # a csoport további számai közt
+_NINCS_SZAM = r'(?![\s.,]*(?:%s[\s.,]*)*(?:v\.)?\s*(?:(?:%s)\.?\s*)?\d+:\d)' % (_KIADAS_NEV, _KONYV_RX)
+_KIADAS_UTANA = re.compile(r'[.,]?\s*(?:v\.\s*)?%s%s' % (_KIADAS_NEV, _NINCS_SZAM))
+_VDH_UTANA = re.compile(r',?\s*%s%s' % (_VDH, _NINCS_SZAM))
 _KIADAS_VEGE = re.compile(r'\b[Vv](?:an|\.) ?d\. ?H$')
 
 
 def _kiadas_jelol(s, hivek):
-    """A „van d. H.” számai a `kiadas` mezővel: a fő hivatkozás (könyv, héber fej, vers, kiírt fej, vers), amelynek a
+    """A más kiadás számai a `kiadas` mezővel: a fő hivatkozás (könyv, héber fej, vers, kiírt fej, vers), amelynek a
     másik számát adják; `()`: nem párosítható. A többi helyen None."""
-    ki, fo, csoport = list(hivek), [], []
+    ki, fo, csoport, biztos = list(hivek), [], [], [True]
     jelek = [m.end() for m in _KIADAS.finditer(s)]
 
     def zar():
@@ -138,7 +144,10 @@ def _kiadas_jelol(s, hivek):
             h = ki[i]
             jo = f is not None and f.konyv is not None and f.konyv == h.konyv and abs(f.fej - h.fej) <= 1
             heber = sorted(f.eredeti)[0] if jo and f.eredeti else (f.fej, f.vers) if jo else None
-            ki[i] = h._replace(kiadas=(f.konyv,) + heber + (f.fej, f.vers) if jo else ())
+            if jo or biztos[0]:
+                ki[i] = h._replace(kiadas=(f.konyv,) + heber + (f.fej, f.vers) if jo else ())
+            else:                       # „vö. Baer 1Móz 12:8”: párosítatlan szám Baer vagy Ginsburg neve után utalás
+                fo.append(h)
         csoport.clear()
     if not jelek:
         return ki
@@ -147,11 +156,26 @@ def _kiadas_jelol(s, hivek):
         eleje = h.kezd - (len(nev.group(0)) if nev else 0)
         elozo = [ki[csoport[-1]].veg] if csoport else [e for e in jelek if e <= eleje][-1:]
         if elozo and elozo[0] <= eleje and (_KIADAS_TOVABB if csoport else _KIADAS_KOZ).fullmatch(s[elozo[0]:eleje]):
+            if not csoport:             # csak a van d. H. jelölés biztos pár nélkül is
+                biztos[0] = bool(re.search(_VDH + r'[^()\d]*$', s[max(0, eleje - 40):eleje]))
             csoport.append(i)
             continue
         zar()
+        biztos[0] = True
+        # a szám után álló jelölés: a zárójelben a fő hivatkozással azonos fejezet száma, a zárójel korábbi számaival
+        # együtt; zárójelen kívül csak a van d. H., közeli számmal (a „17:14 van d. H; …” szövegváltozat, nem szám)
+        nyit = s.rfind('(', 0, h.kezd)
+        if nyit >= 0 and ')' not in s[nyit:h.kezd] and _KIADAS_UTANA.match(s, h.veg):
+            elozok = [n for n in range(i) if hivek[n].kezd > nyit and ki[n].kiadas is None]
+            kinn = [x for x in fo if x.kezd < nyit]
+            f = kinn[-1] if kinn else None
+            if f and f.konyv == h.konyv and f.fej == h.fej and (f.eredeti or f.vers != h.vers):
+                fo[:] = kinn
+                csoport.extend([n for n in elozok if hivek[n].konyv == h.konyv and hivek[n].fej == h.fej] + [i])
+                zar()
+                continue
         f = fo[-1] if fo else None
-        if (f and _KIADAS_UTANA.match(s, h.veg) and f.konyv == h.konyv and f.fej == h.fej
+        if (f and _VDH_UTANA.match(s, h.veg) and f.konyv == h.konyv and f.fej == h.fej
                 and 0 < abs(f.vers - h.vers) <= 3):
             csoport.append(i)
             zar()
@@ -185,7 +209,8 @@ def hivatkozasok(szoveg, kezdo=None):
                 ki.append(Hiv(None, int(v.group(1)), int(v.group(2)), v.start(1), v.end(2), set(), jelolt))
         elif m.group('ismeretlen'):
             nev = m.group('ismeretlen')
-            kiadasjel = nev == 'H' and _KIADAS_VEGE.search(s[max(0, m.start() - 12):m.start() + 1])
+            kiadasjel = nev in _KIADAS_NEVEK or (
+                nev == 'H' and _KIADAS_VEGE.search(s[max(0, m.start() - 12):m.start() + 1]))
             if nev not in _NEM_KONYV and not _NEV.match(nev) and not kiadasjel:
                 konyv = None
         else:
