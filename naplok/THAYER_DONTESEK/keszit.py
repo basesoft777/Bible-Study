@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """F241-KI23.10: a három Thayer-döntéstábla determinisztikus generátora (a B78 sorai a nyers magyar cellára vetítve).
 
-  elveszett_elem.tsv  a B78 eltüntetné a hiány nyomát: minden üres helyre látható „[…]” jelölés (mind nyitott)
+  elveszett_elem.tsv  a B78 eltüntetné a hiány nyomát: minden üres helyre látható „[…]” jelölés, a kikövetkeztetett helyeken „[<vers>]” (mind nyitott)
   kotott_sorrend.tsv  a táblabeli sorrendhez kötött B78-sorok sorrendfüggetlen alakban
   glossza.tsv         a `thayer_fej_glossza`-t elmozdító B78-sorok
 
@@ -22,28 +22,18 @@ sys.dont_write_bytecode = True
 
 ITT = os.path.dirname(os.path.abspath(__file__))
 GYOKER = os.path.dirname(os.path.dirname(ITT))
-sys.path[:0] = [os.path.join(GYOKER, 'eszkozok'), os.path.join(GYOKER, 'eszkozok', 'beolvaszto')]
+sys.path[:0] = [ITT, os.path.join(GYOKER, 'eszkozok'), os.path.join(GYOKER, 'eszkozok', 'beolvaszto')]
 
 import beolvaszt as B  # noqa: E402
+import mer_modszer as M  # noqa: E402
 import szotari_glossza as SG  # noqa: E402
 import thayer_proba as TP  # noqa: E402
 
 OSZLOPOK = B.CSERE_OSZLOPOK + ('dontes', 'csoport')
 FEJ = ('# GENERÁLT: naplok/THAYER_DONTESEK/keszit.py — F241-KI23.10 döntéstábla; kézzel nem szerkesztendő '
        '(oszlopok: eszkozok/beolvaszto/teszt_beolvaszto.py TERV_OSZLOPOK).')
-GOROG = '[Ͱ-Ͽἀ-῿᾽’\']+'
-# angol könyvnév-rövidítés nem kell: a jelöltkeresés a magyar cellán dolgozik
-UJSZ = dict(zip('Mat Mar Luk Joh Act Rom 1Co 2Co Gal Eph Phi Col 1Th 2Th 1Ti 2Ti Tit Phm Heb Jam 1Pe 2Pe 1Jo 2Jo '
-                '3Jo Jud Rev'.split(),
-                'Mt Mk Luk Ján ApCsel Róm 1Kor 2Kor Gal Ef Fil Kol 1Thessz 2Thessz 1Tim 2Tim Tit Filem Zsid Jak '
-                '1Pét 2Pét 1Ján 2Ján 3Ján Júd Jel'.split()))
-
-
-def nrm(s):
-    s = ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if not unicodedata.combining(c)).replace('ς', 'σ')
-    return re.sub('[^α-ω]', '', s)
-
-
+GOROG = M.GR
+nrm = M.nrm
 def tsv(rel):
     with open(os.path.join(GYOKER, *rel.split('/')), encoding='utf-8') as f:
         sorok = [x.rstrip('\n').rstrip('\r') for x in f.read().split('\n') if x and not x.startswith('#')]
@@ -64,23 +54,10 @@ class Tanu:
                 self.versek.setdefault(v, []).append((nrm(r[b]), r[b], r[c]))
                 for s in re.findall(r'G\d+', r[c]):
                     self.strongok[v].add('G%04d' % int(s[1:]))
-        self.index = collections.defaultdict(set)
-        for v, w in self.versek.items():
-            for x in w:
-                self.index[x[0]].add(v)
-
-    def kifejezes(self, szavak):
-        jelolt = set.intersection(*[self.index.get(w, set()) for w in szavak])
-        n = len(szavak)
-        return {v for v in jelolt
-                if any([x[0] for x in self.versek[v][i:i + n]] == szavak for i in range(len(self.versek[v]) - n + 1))}
-
 
 TAGNT = Tanu('konkordancia/TAGNT_kivonat.tsv', 'Igehely', 'Ragozott alak', 'Strong-szám')
 MACULA = Tanu('konkordancia/Macula_gorog.tsv', 'karoli', 'szo', 'strong')
-REND = {v: i for i, v in enumerate(TAGNT.versek)}
 MINDKETTO = [v for v in TAGNT.versek if v in MACULA.versek]
-KONYVEK = {v.rsplit(' ', 1)[0] for v in TAGNT.versek}
 JEGYZEK = B.Jegyzek.betolt(GYOKER)
 
 _fej, _sorok = tsv('konkordancia/Thayer_teljes.tsv')
@@ -189,29 +166,8 @@ def sor(n, csoport, regi, uj, elof, ok, dontes, tanuk, indok):
 # ---------------------------------------------------------------------------
 # elveszett_elem
 # ---------------------------------------------------------------------------
-_KONYV = r'(?:[1-5] ?)?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]+'
-_FAROK = r'(?:\s?[-–,]\s?\d+(?![\d:]|\s?(?:Móz|Sám|Kir|Krón|Kor|Thessz|Tim|Pét|Ján)))*(?:kk?\.)?'
-_HIV = re.compile(r'(?:(?<![\w])(?P<k>%s) )?(?<![\d:])(?P<f>\d+):(?P<v>\d+)(?P<t>%s)' % (_KONYV, _FAROK))
-_ZAROJEL = r'\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)'
-
-
-def hivatkozasok(szoveg):
-    """[(kezdet, vég, könyv vagy None, fejezet, [versek], 'k.' jel)]; a könyv nélküli folytatás örököl."""
-    ki, konyv, veg = [], None, None
-    for m in _HIV.finditer(szoveg):
-        k = m['k']
-        if k is None and veg is not None and re.fullmatch(r'[;,>\s]*', szoveg[veg:m.start()]):
-            k = konyv
-        versek = [int(m['v'])]
-        for jel, szam in re.findall(r'([-–,])\s?(\d+)', m['t']):
-            versek += range(versek[-1] + 1, int(szam) + 1) if jel != ',' else [int(szam)]
-        ki.append((m.start(), m.end(), k, int(m['f']), versek, m['t'].endswith('.')))
-        konyv, veg = k, m.end()
-    return ki
-
-
 def gorog_szavak(elotte):
-    m = re.search(r'((?:%s\s+)+%s)$' % (GOROG, GOROG), elotte)
+    m = M.frz.search(elotte)
     return [w for w in (nrm(x) for x in m[1].split()) if w] if m else []
 
 
@@ -222,38 +178,6 @@ def elso_alak(vers, strong, szavak):
                    for x in t.versek[vers]) for t in (TAGNT, MACULA)):
             return w
     return None
-
-
-def jelolt_gorog(elotte, strong):
-    szavak = gorog_szavak(elotte)
-    if len(szavak) < 2:
-        return None
-    ki = TAGNT.kifejezes(szavak) & MACULA.kifejezes(szavak)
-    return sorted((v for v in ki if strong in TAGNT.strongok[v] and strong in MACULA.strongok[v]), key=REND.get)
-
-
-def jelolt_felsorolas(cella, p, q, strong):
-    """A rés (cella[p:q]) előtti és utáni igehely közötti versek; None, ha a feltétel nem áll."""
-    elotte = cella[:p].rstrip()
-    zar = re.search(r'\s*%s$' % _ZAROJEL, elotte)
-    if zar:
-        elotte = elotte[:zar.start()]
-    mind = hivatkozasok(cella)
-    elott = [h for h in hivatkozasok(elotte) if h[1] == len(elotte)]
-    if not elott or elott[0][2] is None:
-        return None
-    m = re.match(r'[\s;,]*', cella[q:])
-    u = _HIV.match(cella, q + m.end())
-    if not u:
-        return None
-    a = '%s %d:%d' % (elott[0][2], elott[0][3], elott[0][4][-1])
-    z = '%s %d:%d' % (u['k'] or elott[0][2], int(u['f']), int(u['v']))
-    if a not in REND or z not in REND or REND[a] >= REND[z]:
-        return None
-    idezett = {'%s %d:%d' % (h[2], h[3], v) for h in mind if h[2]
-               for v in h[4] + ([h[4][-1] + 1] if h[5] else [])}
-    return [v for v in MINDKETTO if REND[a] < REND[v] < REND[z] and strong in TAGNT.strongok[v]
-            and strong in MACULA.strongok[v] and v not in idezett]
 
 
 _RES = re.compile(r', ?;(?: ?;)*')
@@ -282,10 +206,9 @@ def idezet_resz(szoveg, a, b):
     return max(reszek, key=len).strip()
 
 
-def angol_res(strong, cella, p, q):
-    """(pontos, idézet): az angol szócikk ugyanazon rése (a környező számok és görög/héber szavak egyezése alapján,
-    egyértelmű legjobb, legalább 2 egyező jegy), különben a rés környékének egy ott meglévő részlete."""
-    en = THAYER[strong]
+def res_parosit(en, cella, p, q):
+    """A magyar rés (cella[p:q]) angol párja `en`-ben: (kezdet, vég), ha a környező számok és görög/héber szavak
+    egyezése egyértelmű legjobbat ad (legalább 2 egyező jegy); különben None."""
     elotte = [j[0] for j in jegyek(cella[:p])][::-1]
     utana = [j[0] for j in jegyek(cella[q:q + 80])]
     pontok = []
@@ -295,9 +218,19 @@ def angol_res(strong, cella, p, q):
         pontok.append((egyezo(elotte, e) + egyezo(utana, u), m.start(), m.end()))
     pontok.sort(reverse=True)
     if pontok and pontok[0][0] >= 2 and (len(pontok) == 1 or pontok[1][0] < pontok[0][0]):
-        return True, idezet_resz(en, pontok[0][1] - 30, pontok[0][2] + 12)
+        return pontok[0][1], pontok[0][2]
+    return None
+
+
+def angol_res(strong, cella, p, q):
+    """(pontos, idézet): az angol szócikk ugyanazon rése (`res_parosit`), különben a rés környékének egy ott meglévő
+    részlete (THAYER-tanúidézethez)."""
+    en = THAYER[strong]
+    talalt = res_parosit(en, cella, p, q)
+    if talalt:
+        return True, idezet_resz(en, talalt[0] - 30, talalt[1] + 12)
     angol = jegyek(en)
-    elotte = elotte[:12]
+    elotte = [j[0] for j in jegyek(cella[:p])][::-1][:12]
     for n in (3, 2, 1):                                   # a réshez legközelebbi, az angolban egyszer álló jegysor
         for i in range(len(elotte) - n + 1):
             minta = elotte[i:i + n][::-1]
@@ -307,8 +240,43 @@ def angol_res(strong, cella, p, q):
     raise AssertionError('nincs idézhető angol részlet a rés környékén: %s %r' % (strong, cella[max(0, p - 80):q + 40]))
 
 
+SZAKASZ = {(r[M.st], 'sz' + r[M.so]): r[M.si] for r in M.Z}
+VALODI = M.valodi_resek()
+assert [('%s sz%s %s' % (s, n, v)) for s, n, _a, _b, v in VALODI] == [
+    'G1039 sz2 Jel 18:16', 'G2078 sz5 Jel 1:17', 'G2094 sz2 Zsid 3:17', 'G2296 sz2 Mt 9:33', 'G2296 sz2 Luk 1:63',
+    'G3326 sz20 Jel 7:9', 'G3854 sz2 ApCsel 10:33', 'G4071 sz2 Mk 4:32', 'G4127 sz4 Jel 9:20',
+    'G4334 sz3 Mt 26:73', 'G4540 sz4 ApCsel 8:9', 'G4605 sz2 Mk 7:31', 'G4930 sz2 Mt 13:49',
+    'G5040 sz2 1Ján 3:18', 'G5552 sz2 Jel 9:20'], VALODI
+# (strong, szakasz, angol kezdet) -> (vers, a vak ítélő egyezik)
+_VAK_ITELET, _VAK_GEPI = M.vak_tabla('vak_itelet.tsv'), M.vak_tabla('vak_gepi.tsv')
+EGYETLEN = {}
+for _n, (_s, _sz, _a, _b, _v) in enumerate(VALODI, 1):
+    _id = 'B%02d' % _n
+    assert _VAK_GEPI[_id][0] == _v
+    EGYETLEN[_s, 'sz' + _sz, _a] = _v, _VAK_ITELET[_id][0] == _v
+
+
+def jeloltkereses(k, cella, p, q):
+    """(módszer, jelöltek, rés) a magyar rés angol párján, a mért függvényekkel; módszer None, ha nincs angol pár."""
+    en = SZAKASZ[k]
+    res = res_parosit(en, cella, p, q)
+    if res is None:
+        return None, [], None
+    m = M.RES.match(en, res[0])
+    elo, uto = en[:m.start()], en[m.end():]
+    mar = {M.o(x) for x in M.ref.finditer(en)}
+    g = M.modI(k[0], elo, mar)
+    f = M.modF(k[0], elo, uto, mar)
+    assert not (g and f and len(g) == 1 and len(f) == 1), (k, p)
+    if g and len(g) == 1:
+        return 'idezetes', [M.VL[i] for i in g], m
+    if f:
+        return 'felsorolasos', [M.VL[i] for i in f], m
+    return ('idezetes' if g else 'nincs'), [M.VL[i] for i in sorted(g or [])], m
+
+
 def elveszett_elem():
-    ki, merleg = [], collections.Counter()
+    ki, merleg, felhasznalt = [], collections.Counter(), {}
     for n, r in B78.items():
         if 'elveszett elem' not in r[6]:
             continue
@@ -322,46 +290,62 @@ def elveszett_elem():
         uj = hibas[:m.start()] + ',' + ' […];' * darab + hibas[m.end():]
         p, q = p0 + m.start(), p0 + m.end()
 
-        modszer, jeloltek = 'görög kifejezés', jelolt_gorog(cella[:p].rstrip(), strong)
-        if jeloltek is None:
-            modszer, jeloltek = 'felsorolás', jelolt_felsorolas(cella, p, q, strong)
-        jeloltek = jeloltek or []
-        egyetlen = len(jeloltek) == 1 and not (modszer == 'felsorolás' and darab > 1)
-        if egyetlen:
-            szoveg = 'egyetlen jelölt: %s (%s)' % (jeloltek[0], modszer)
-            merleg['egyetlen (I)' if modszer == 'görög kifejezés' else 'egyetlen (F)'] += 1
-            idezettek = {'%s %d:%d' % (h[2], h[3], v) for h in hivatkozasok(cella) if h[2] for v in h[4]}
-            if jeloltek[0] in idezettek:
-                szoveg += ', de a szakasz ezt a verset máshol már hivatkozza'
-                merleg['ebből a szakaszban már hivatkozott'] += 1
-            if darab > 1:
-                szoveg += ' az első hiányzó elemre'
-        elif 2 <= len(jeloltek) <= 5:
-            szoveg = '%d jelölt: %s (%s)' % (len(jeloltek), ', '.join(jeloltek), modszer)
-            merleg['2–5'] += 1
-        elif jeloltek:
-            szoveg = 'több jelölt (%d db, %s): nem dönthető el' % (len(jeloltek), modszer)
-            if len(jeloltek) == 1:
-                szoveg = 'több elem veszett el, egyetlen jelölt nem adható (%s)' % modszer
-            merleg['több'] += 1
-        else:
+        modszer, jeloltek, rm = jeloltkereses(k, cella, p, q)
+        dontes, ok, tanuk, jel = 'nyitott', 'tartalmi:elveszett_elem', None, None
+        kettos = darab > 1 or (rm is not None and rm[1].count(';') > 1)
+        kulcs = (strong, k[1], rm.start()) if rm is not None else None
+        if modszer is None:
+            szoveg = 'a rés az angol szakaszban nem rendelhető egyértelműen, jelölt nem adható'
+            merleg['nincs angol pár'] += 1
+        elif kulcs in EGYETLEN and not kettos:
+            vers, egyezik = EGYETLEN[kulcs]
+            assert jeloltek == [vers] and egyezik and modszer == 'felsorolasos', (n, jeloltek, vers)
+            assert kulcs not in felhasznalt, ('két B78-sor ugyanarra az angol résre', n, felhasznalt[kulcs])
+            felhasznalt[kulcs] = n
+            ok, jel = 'tartalmi:elveszett_elem:kikovetkeztetett', vers
+            tanuk = ket_tanu(vers, strong, 'nem_dont')
+            merleg['kikövetkeztetett (felsorolasos_azonos_fejezet)'] += 1
+        elif modszer == 'idezetes' and len(jeloltek) == 1:
+            szoveg = 'egyetlen jelölt: %s; idezetes módszer, 87,3%%, 98%% alatt' % jeloltek[0]
+            if M.ordv[jeloltek[0]] in {M.o(x) for x in M.ref.finditer(SZAKASZ[k])}:
+                szoveg += '; a szakasz ezt a verset máshol már hivatkozza'
+                merleg['idézetes egyetlen, már hivatkozott'] += 1
+            if kettos:
+                szoveg += '; csak az első hiányzó elemre'
+            tanuk = ket_tanu(jeloltek[0], strong, 'nem_dont',
+                             elso_alak(jeloltek[0], strong, gorog_szavak(SZAKASZ[k][:rm.start()])))
+            merleg['idézetes egyetlen'] += 1
+        elif not jeloltek:
             szoveg = 'nincs jelölt'
-            merleg['nincs'] += 1
+            merleg['nincs jelölt'] += 1
+        else:
+            nev = 'idézetes, címszó-szűrés nélkül' if modszer == 'idezetes' else 'felsorolásos'
+            miert = ''
+            if kettos:
+                miert = ', kettős rés'
+            elif modszer == 'felsorolasos' and len(jeloltek) == 1:
+                miert = ', más fejezet'
+            if len(jeloltek) <= 5:
+                szoveg = 'nem egyértelmű (%s%s), jelöltek: %s' % (nev, miert, ', '.join(jeloltek))
+                merleg['listázott jelöltek' + miert] += 1
+            else:
+                szoveg = 'nem egyértelmű (%s%s): %d jelölt' % (nev, miert, len(jeloltek))
+                merleg['5-nél több jelölt'] += 1
 
-        tanuk = []
-        if egyetlen:
-            szavak = gorog_szavak(cella[:p].rstrip()) if modszer == 'görög kifejezés' else []
-            tanuk = ket_tanu(jeloltek[0], strong, 'nem_dont', elso_alak(jeloltek[0], strong, szavak))
-        pontos, idezet = angol_res(strong, cella, p, q)
-        merleg['angol rés' if pontos else 'angol környék'] += 1
-        if pontos or not egyetlen:
-            tanuk.append(tetel('THAYER', strong, 'nem_dont', idezet))
-        indok = ('B78 %d. sor: a törölt vessző a hiány egyetlen nyoma, ezért marad, és a hiányzó elem helyén „[…]” áll; '
-                 '%s.' % (n, szoveg))
-        ki.append(sor(n, 'elveszett_elem', hibas, uj, elofordulas(cella, hibas, p0), 'tartalmi:elveszett_elem',
-                      'nyitott', tanuk, indok))
+        if jel is not None:
+            uj = hibas[:m.start()] + ', [%s];' % jel + hibas[m.end():]
+            indok = ('B78 %d. sor; kikovetkeztetett; módszer: felsorolasos_azonos_fejezet, 664/677 = 98,1%% a teljes '
+                     'anyagon; 13/15, bővebb anyagon 21/23 a megjegyzés utáni fajtán; vak ítélő: egyezik; a látszó '
+                     'jelölés szövege a szerkesztőé (D62 5.); a szerkesztő döntése, 2026-12-22: „Maradjon nyitva”' % n)
+        else:
+            pontos, idezet = angol_res(strong, cella, p, q)
+            tanuk = (tanuk or []) + [tetel('THAYER', strong, 'nem_dont', idezet)]
+            indok = ('B78 %d. sor: a törölt vessző a hiány egyetlen nyoma, ezért marad, és a hiányzó elem helyén „[…]” '
+                     'áll; %s.' % (n, szoveg))
+        ki.append(sor(n, 'elveszett_elem', hibas, uj, elofordulas(cella, hibas, p0), ok, dontes, tanuk, indok))
     assert len(ki) == 151, len(ki)
-    return ki, merleg
+    hianyzo = ['%s sz%s %s' % (s, sz, v) for s, sz, a, _b, v in VALODI if (s, 'sz' + sz, a) not in felhasznalt]
+    return ki, merleg, hianyzo
 
 
 # ---------------------------------------------------------------------------
@@ -432,10 +416,9 @@ def kotott_sorrend():
         dontes = 'nyitott'
         if '[ET]' in r[3]:
             assert r[3].replace(' [ET]', '') == r[4], n
-            ok = 'alaki-javaslat:et_jel'
+            ok = 'alaki:et_jel'
             tanuk = [tetel('THAYER', strong, 'nem_dont', '[ET]')]
-            mi = ('tisztán gépi törlés, de nincs a D59 zárt szabálylistáján, a jel az angol digitális szövegben is áll, '
-                  'és a TAGNT, a Macula és az LSJ erről nem szól')
+            mi = 'alaki; a KI23.12 veszi fel a beolvasztó listájára (D62 7.)'
         else:
             ok = 'tartalmi:zarojel'
             if n == 883:
@@ -574,7 +557,7 @@ def bajtok(sorok):
 
 
 def main(argv):
-    el, merleg = elveszett_elem()
+    el, merleg, hianyzo = elveszett_elem()
     halmazok = {'elveszett_elem': el, 'kotott_sorrend': kotott_sorrend(), 'glossza': glossza()}
     fajlsorok = [{int(re.search(r'javitas\.tsv (\d+)\. sor', r['proveniencia'])[1]) for r in v}
                  for v in halmazok.values()]
@@ -592,6 +575,7 @@ def main(argv):
                 f.write(uj)
         print('%s: %d sor, %s' % (nev, len(sorok), dict(collections.Counter(r['dontes'] for r in sorok))))
     print('elveszett_elem jelöltek:', dict(merleg))
+    print('a 15 valódi résből B78-sor nélkül vagy nem rendelhető:', hianyzo or 'nincs')
     return 1 if elteres else 0
 
 
