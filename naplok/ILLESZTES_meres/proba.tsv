@@ -3,15 +3,24 @@ fuggveny	egyseg	vart	tenyleges	hiany	megjegyzes	proveniencia
 Gerinc._sor_kezdetek	szakasz	36621	27799	8822	15 karakternél rövidebb, nem keresett: 7880; keresett, de nem talált: 942	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
 _bdb_sor_kezdetek	szakasz	36621	27799	8822	a Gerinc változatának párja (régi generátor)	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
 Gerinc.pelda_szocikk	hivatkozás	162054	160659	1395	minden példahelysor	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+Gerinc.pelda_kulcs	azonosított hivatkozás	160659	159492	1167	minden példahelysor; a hiány: a kulcs nem létező szakaszra mutat	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
 Gerinc.pelda_szocikk	hivatkozás	160570	159204	1366	a lapgen bemenete, b19-szűréssel	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+Gerinc.pelda_kulcs	azonosított hivatkozás	159204	158043	1161	a lapgen bemenete, b19-szűréssel; a hiány: a kulcs nem létező szakaszra mutat	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
 SzotarHuJavitas.javit	javítósor (BDB)	1121	1121	0	a javítósor a nyers magyar szövegben pontosan egyszer áll	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
 SzotarHuJavitas.javit	javítósor (Thayer)	708	708	0	a javítósor a nyers magyar szövegben pontosan egyszer áll	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
 lekerdezesek.thayer_javitas	beszúrás	15	15	0	olvasó, angol Thayer	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
 thayer_bemenet.javitott_szoveg	szakasz	15	15	0	lapgen (B20); a várt a javítótábla `javitva` sorainak száma	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
 hu_illeszt.strong_illeszt	jelölős sor	5275	5156	119	horgonnyal: 109; elakadt: 10; Strong a szakasztáblán kívül: 9	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
-hu_illeszt.szocikkfej_horgony	szócikkfej-sor	440	261	179	a második és további szócikk feje a magyar szövegben	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+hu_illeszt.szocikkfej_horgony	szócikkfej-sor	264	261	3	a második és további szócikk jelölő nélküli feje a magyar szövegben	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+hu_illeszt.szocikkhatar_kezi	kézi határ	0	0	0	a tábla ma üres; nem illeszthető tételnél a futás megáll	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
 TablaPont.keres	hivatkozás	162054	161713	341	a nem talált a `jp_illesztes` kétes jelzést kapja	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
-hivatkozas_javit	kézi javítás	28	28	0	a futás megállt volna, ha nem illeszthető	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
-kartya.kiemel	(Strong, MT-vers) pár	135006	134511	495	csak a magyar szöveggel bíró Strongok	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+hivatkozas_javit	kézi javítás	28	28	0	a lapgenben nem illeszthető tételnél a futás megáll	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+kartya.kiemel	hivatkozás a saját magyar szakaszában	131644	130502	1142	azonos kulcsú magyar szakasz nélkül (nem hívódik rá, okuk nincs szétválogatva): 26399	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
 kartya._gj_jelolt	gondolatjeles kezdet	4423	4395	28	az üres jelölt részben szándékos (utalás, használati leírás); nem minden hiány hiba	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
 lekerdezesek.szovegbe_igazit	Károli-szó	599367	599367	0	vers nélküli szó (a versszöveg nincs a Károli_1908-ban): 0	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+Gerinc.tartomanyban	idézetcsoport (fejezet, szakasz, alak)	135311	100288	35023	nulla találatú: 33042 (benne a szakaszszöveg nélküli `tagolatlan` útvonal); a feltétel másolata, nem hívás	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+bdb_tartomanyban	idézetcsoport (fejezet, szakasz, alak)	135311	100288	35023	nulla találatú: 33042 (benne a szakaszszöveg nélküli `tagolatlan` útvonal); a feltétel másolata, nem hívás	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+bdb_rovidites.atiras_javit	javítópár	33	33	0	nincs az angolban: 0; nincs a magyarban: 13 (a zárójel angol és magyar alakja külön sor)	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+bdb_rovidites._sorrend_csere	javítópár	16681	16681	0	nincs az angolban: 0; nincs a magyarban: 3 (a zárójel angol és magyar alakja külön sor)	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+bdb_rovidites.betu_javit	javítópár	3646	3638	8	nincs az angolban: 8; nincs a magyarban: 8 (a zárójel angol és magyar alakja külön sor)	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+bdb_rovidites.zarojel_javit	javítópár	4	4	0	nincs az angolban: 2; nincs a magyarban: 2 (a zárójel angol és magyar alakja külön sor)	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22

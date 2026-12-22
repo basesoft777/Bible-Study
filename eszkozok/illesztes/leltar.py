@@ -18,8 +18,11 @@ import collections
 import datetime
 import inspect
 import os
+import re
 import subprocess
 import sys
+import types
+import unicodedata
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -58,10 +61,20 @@ def angol_bdb(ref=None):
     return {r['Strong_padded']: r['Teljes_szocikk'] for r in tsv('konkordancia/BDB_teljes_unabridged.tsv', ref)}
 
 
+NINCS = 'nincs-szakasz'
+
+
+def letezik(v):
+    """Igaz, ha a `gerinc_pelda` értéke létező szakaszra mutató kulcs."""
+    return bool(v) and v[0] != NINCS
+
+
 def gerinc_pelda(bdb_sz, bdb_en, vj_sorok, mind=True):
     """A lapgen példahely-útja (`Gerinc.pelda_szocikk` + `pelda_kulcs`) minden példahelysorra, a lapgen saját
     függvényeivel. `mind=False`: a `b19_bdb_vers_jelentes` szűrése (a lapgen ezt kapja: nem kiszűrt, van Károli-vers);
-    `mind=True`: minden sor. -> {(strong, sorszam): szakaszkulcs vagy None}"""
+    `mind=True`: minden sor. -> {(strong, sorszam): None (a szócikk nem azonosítható), a szakaszkulcs, vagy
+    `(NINCS, szakaszkulcs)`, ha a `pelda_kulcs` a szakasztáblában nem létező szakaszra mutat (a hivatkozás saját útvonalára
+    esik vissza; a `tagolatlan`, a fej és a cím kivételével)}"""
     from lapgen.bemenet import gerinc as G
     vj = {}
     for r in vj_sorok:
@@ -74,16 +87,22 @@ def gerinc_pelda(bdb_sz, bdb_en, vj_sorok, mind=True):
     for (st, _v), sorok in vj.items():
         for r in sorok:
             bdb_id, _ok = g.pelda_szocikk(st, r)
-            ki[(st, r['sorszam'])] = None if bdb_id is None else g.pelda_kulcs(st, bdb_id, r)
+            kulcs = None if bdb_id is None else g.pelda_kulcs(st, bdb_id, r)
+            if (kulcs is not None and r['utvonal'] not in (G._UT_TAGOLATLAN, G._UT_FEJ, G._UT_CIM)
+                    and g._sor_utvonal(st, bdb_id, G.utvonal_vag(r['utvonal'])) is None):
+                kulcs = (NINCS, kulcs)
+            ki[(st, r['sorszam'])] = kulcs
     return ki
 
 
 def osszevet_hozzarendeles(alap, uj):
-    """(elveszett hivatkozás, kapott hivatkozás, {(strong, szakaszkulcs): (alapszám, 0)} a nullára eső szakaszok)."""
-    elveszett = sum(1 for k, v in alap.items() if v and not uj.get(k))
+    """(elveszett hivatkozás, kapott hivatkozás, {(strong, szakaszkulcs): (alapszám, 0)} a nullára eső szakaszok).
+    Elveszett: a szócikke nem azonosítható többé, vagy a létező szakasza szűnt meg."""
+    elveszett = sum(1 for k, v in alap.items()
+                    if v and (not uj.get(k) or (letezik(v) and not letezik(uj.get(k)))))
     kapott = sum(1 for k, v in alap.items() if not v and uj.get(k))
-    a = collections.Counter((k[0], v) for k, v in alap.items() if v)
-    u = collections.Counter((k[0], v) for k, v in uj.items() if v)
+    a = collections.Counter((k[0], v) for k, v in alap.items() if letezik(v))
+    u = collections.Counter((k[0], v) for k, v in uj.items() if letezik(v))
     nullara = {k: (n, 0) for k, n in a.items() if not u.get(k)}
     return elveszett, kapott, nullara
 
@@ -113,6 +132,7 @@ def proba():
     import bdb_vers_jelentes as BV
     import lekerdezesek as LK
     import thayer_bemenet as TB
+    import bdb_rovidites as BR
 
     bdb_sz_sorok = tsv('adat/bdb_szakaszok.tsv')
     bdb_sz = csoportosit(bdb_sz_sorok)
@@ -139,12 +159,13 @@ def proba():
     add('_bdb_sor_kezdetek', LG._bdb_sor_kezdetek, 'nema', 'szakasz', len(bdb_sz_sorok), talalt2,
         'a Gerinc változatának párja (régi generátor)')
 
-    # 3. a példahely szócikke
+    # 3. a példahely szócikke és szakaszkulcsa
     for mind, nev in ((True, 'minden példahelysor'), (False, 'a lapgen bemenete, b19-szűréssel')):
         h = gerinc_pelda(bdb_sz, bdb_en, vj_sorok, mind)
-        add('Gerinc.pelda_szocikk', G.Gerinc.pelda_szocikk, 'nema', 'hivatkozás', len(h),
-            sum(1 for v in h.values() if v), nev)
-
+        azonos = sum(1 for v in h.values() if v)
+        add('Gerinc.pelda_szocikk', G.Gerinc.pelda_szocikk, 'nema', 'hivatkozás', len(h), azonos, nev)
+        add('Gerinc.pelda_kulcs', G.Gerinc.pelda_kulcs, 'nema', 'azonosított hivatkozás', azonos,
+            sum(1 for v in h.values() if letezik(v)), nev + '; a hiány: a kulcs nem létező szakaszra mutat')
     # 4. a B78 javítótábla: minden sor pontosan egyszer illeszkedjen
     bdb_hu = {(r['strong'], r['sorszam']): r['szoveg_hu'] for r in hu_sorok}
     th_hu = {}
@@ -200,14 +221,32 @@ def proba():
         'lapgen (B20); a várt a javítótábla `javitva` sorainak száma')
 
     # 7. a magyar BDB-szöveg szakaszra bontása
-    hi_sorok, stat, sor_stat, nincs, n = HI.general('próba')
+    keresett_h, talalt_h = set(), set()
+    horgony_eredeti = HI.szocikkfej_horgony
+
+    def horgony(sorok, eredmeny, hu):
+        keresett = [i for i, (x, e) in enumerate(zip(sorok, eredmeny))
+                    if e[0] == 'jelolo_nelkul' and e[2] is None and i >= 2 and x.get('bdb_id')
+                    and x['bdb_id'] != sorok[i - 1].get('bdb_id')]      # a függvény saját feltétele
+        horgony_eredeti(sorok, eredmeny, hu)
+        for i in keresett:
+            k = (sorok[i]['strong'], sorok[i]['sorszam'])
+            keresett_h.add(k)
+            if eredmeny[i][2] is not None:
+                talalt_h.add(k)
+    HI.szocikkfej_horgony = horgony
+    try:
+        hi_sorok, stat, sor_stat, nincs, n = HI.general('próba')
+    finally:
+        HI.szocikkfej_horgony = horgony_eredeti
     jelolos = sum(v for k, v in sor_stat.items() if k in ('illeszkedik', 'horgonnyal', 'elakad'))
     add('hu_illeszt.strong_illeszt', HI.strong_illeszt, 'nema', 'jelölős sor', jelolos, sor_stat.get('illeszkedik', 0),
         'horgonnyal: %d; elakadt: %d; Strong a szakasztáblán kívül: %d' % (sor_stat.get('horgonnyal', 0),
                                                                           sor_stat.get('elakad', 0), len(nincs)))
-    fej = [r for r in hi_sorok if r[5] == 'fej' and r[7] == 'jelolo_nelkul' and r[1] not in ('1', '2')]
-    add('hu_illeszt.szocikkfej_horgony', HI.szocikkfej_horgony, 'nema', 'szócikkfej-sor', len(fej),
-        sum(1 for r in fej if r[8]), 'a második és további szócikk feje a magyar szövegben')
+    add('hu_illeszt.szocikkfej_horgony', horgony_eredeti, 'nema', 'szócikkfej-sor', len(keresett_h), len(talalt_h),
+        'a második és további szócikk jelölő nélküli feje a magyar szövegben')
+    add('hu_illeszt.szocikkhatar_kezi', HI.szocikkhatar_kezi, 'hangos', 'kézi határ', len(HI.SZOCIKKHATAR_KEZI),
+        len(HI.SZOCIKKHATAR_KEZI), 'a tábla ma üres; nem illeszthető tételnél a futás megáll')
 
     # 8. a vers -> jelentés tábla pozíciói
     stat_k = collections.Counter()
@@ -218,27 +257,64 @@ def proba():
         stat_k['vart'] += 1
         stat_k['talalt'] += bool(r[1])
         return r
+    kezi = BV.kezi_hivatkozas_javitasok()
+    stat_j = collections.Counter()
+    javit_eredeti = BV.hivatkozas_javit
+
+    def javit(strong, hiv, javitasok):
+        for j in javitasok:                   # egyenként: a nem illeszthető tétel számlálva, nem állítja meg a mérést
+            try:
+                hiv = javit_eredeti(strong, hiv, [j])
+                stat_j['talalt'] += 1
+            except SystemExit:
+                pass
+        return hiv
     BV.TablaPont.keres = keres
+    BV.hivatkozas_javit = javit
     try:
         BV.general('próba')
     finally:
         BV.TablaPont.keres = eredeti
+        BV.hivatkozas_javit = javit_eredeti
     add('TablaPont.keres', eredeti, 'nema', 'hivatkozás', stat_k['vart'], stat_k['talalt'],
         'a nem talált a `jp_illesztes` kétes jelzést kapja')
-    kezi = BV.kezi_hivatkozas_javitasok()
-    add('hivatkozas_javit', BV.hivatkozas_javit, 'hangos', 'kézi javítás', sum(len(v) for v in kezi.values()),
-        sum(len(v) for v in kezi.values()), 'a futás megállt volna, ha nem illeszthető')
+    add('hivatkozas_javit', javit_eredeti, 'hangos', 'kézi javítás', sum(len(v) for v in kezi.values()),
+        stat_j['talalt'], 'a lapgenben nem illeszthető tételnél a futás megáll')
 
-    # 9. a lapon a célvers kiemelése a magyar szakaszszövegben
-    hu_st = collections.defaultdict(list)
+    # 9. a lapon a célvers kiemelése a hivatkozás saját magyar szakaszában (a valódi `kiemel`, mint a kibontott ágon)
+    szak_kulcs = {(r['strong'], r['sorszam']): (r['bdb_id'], r['utvonal']) for r in bdb_sz_sorok}
+    hu_szakasz = collections.defaultdict(list)
     for r in hu_sorok:
-        hu_st[r['strong']].append(r['szoveg_hu'])
-    celok = {(r['strong'], r['mt_vers']) for r in vj_sorok if r['szurt'] != '1' and r['mt_vers'] and r['strong'] in hu_st}
-    talaltak = {}
-    for st in {k[0] for k in celok}:
-        talaltak[st] = {'%s %s:%s' % (kv, fj, v) for _a, _b, kv, fj, v in K.hivatkozasok(' '.join(hu_st[st])) if kv}
-    add('kartya.kiemel', K.kiemel, 'nema', '(Strong, MT-vers) pár', len(celok),
-        sum(1 for st, v in celok if v in talaltak[st]), 'csak a magyar szöveggel bíró Strongok')
+        k = szak_kulcs.get((r['strong'], r['sorszam']))
+        if k and r['szoveg_hu']:
+            hu_szakasz[(r['strong'], k)].append(r['szoveg_hu'])
+    kulcsok = gerinc_pelda(bdb_sz, bdb_en, vj_sorok, False)
+    celok = collections.defaultdict(list)
+    for r in vj_sorok:
+        k = kulcsok.get((r['strong'], r['sorszam']))
+        if letezik(k) and r['szurt'] != '1' and r['mt_vers'] and r['karoli_vers']:
+            celok[(r['strong'], k)].append((r['mt_vers'], r['sorszam']))
+
+    class _Jelolt:
+        def __init__(self, szoveg):
+            self._sz = szoveg
+
+        def szoveg(self):
+            return self._sz
+
+        def burkol(self, *a):
+            pass
+    van = nincs_c = nincs_szakasz = 0
+    for k, c in celok.items():
+        if k not in hu_szakasz:
+            nincs_szakasz += len(c)
+            continue
+        talalt_c, hianyzik = K.kiemel(_Jelolt(' '.join(hu_szakasz[k])), c, set(),
+                                      lambda v: types.SimpleNamespace(kod=v))
+        van += len(talalt_c)
+        nincs_c += len(hianyzik)
+    add('kartya.kiemel', K.kiemel, 'nema', 'hivatkozás a saját magyar szakaszában', van + nincs_c, van,
+        'azonos kulcsú magyar szakasz nélkül (nem hívódik rá, okuk nincs szétválogatva): %d' % nincs_szakasz)
 
     # 10. a kártya-glossza a gondolatjel után
     jel = gj = 0
@@ -268,6 +344,67 @@ def proba():
         hiany += s.hiany
     add('lekerdezesek.szovegbe_igazit', LK.szovegbe_igazit, 'nema', 'Károli-szó', ossz, ossz - hiany,
         'vers nélküli szó (a versszöveg nincs a Károli_1908-ban): %d' % vers_nelkul)
+
+    # 12. a verstartomány: az azonos `nyers`-ű sorok és a `nyers` előfordulásai egy szakaszban (a függvény feltételének
+    # másolata a fejezet teljes sorkészletére; maga a függvény a nem egyezőt szó nélkül kihagyja)
+    g = object.__new__(G.Gerinc)
+    vj = {}
+    for r in vj_sorok:
+        if r['szurt'] != '1' and r['karoli_vers']:
+            vj.setdefault((r['strong'], r['karoli_vers']), []).append(r)
+    g._bdb_sz, g._bdb_en, g._bdb_vj = bdb_sz, bdb_en, vj
+    g._kezdet, g._vj_strong, g._poz_ok = {}, None, {}
+    csoport = collections.Counter()
+    for (st, kv), sorok in vj.items():
+        m = G._VERS_RX.match(kv)
+        if not m:
+            continue
+        for r in sorok:
+            if r.get('vers_feloldas') == 'azonos' and r['utvonal'] not in (G._UT_FEJ, G._UT_CIM):
+                b, _ok = g.pelda_szocikk(st, r)
+                if b is not None:
+                    csoport[(st, m.group(1), m.group(2), b, G.utvonal_vag(r['utvonal']), r['nyers'])] += 1
+    szovegek = {}
+    jo = nulla = 0
+    for (st, _kv, _f, b, vag, nyers), db in csoport.items():
+        if (st, b, vag) not in szovegek:
+            szovegek[(st, b, vag)] = ' '.join(' '.join(x for x in (sz.get('jel'), sz.get('szoveg')) if x)
+                                              for sz in bdb_sz.get(st, [])
+                                              if sz['bdb_id'] == b and G.utvonal_vag(sz['utvonal']) == vag)
+        n_e = len(re.findall(r'(?<![\w:])' + re.escape(nyers) + r'(?![\d])', szovegek[(st, b, vag)]))
+        jo += n_e == db
+        nulla += n_e == 0
+    for nev, fv in (('Gerinc.tartomanyban', G.Gerinc.tartomanyban), ('bdb_tartomanyban', LG.bdb_tartomanyban)):
+        add(nev, fv, 'nema', 'idézetcsoport (fejezet, szakasz, alak)', len(csoport), jo,
+            'nulla találatú: %d (benne a szakaszszöveg nélküli `tagolatlan` útvonal); a feltétel másolata, nem hívás' % nulla)
+
+    # 13. a forrásjavítások (a B78 néma párja): a tábla alakja megvan-e a Strong angol vagy magyar szövegében
+    en_sz, hu_sz = collections.defaultdict(str), collections.defaultdict(str)
+    for st, t in list(bdb_en.items()) + list(th_en.items()):
+        en_sz[BR._strong_kulcs(st)] += ' ' + t
+    for r in hu_sorok:
+        hu_sz[BR._strong_kulcs(r['strong'])] += ' ' + r['szoveg_hu']
+    for (st, _k), t in th_hu.items():
+        hu_sz[BR._strong_kulcs(st)] += ' ' + t
+    for nev, fv, tabla, kw in (
+            ('bdb_rovidites.atiras_javit', BR.atiras_javit, BR.atiras_javitasok(), {}),
+            ('bdb_rovidites._sorrend_csere', BR._sorrend_csere, BR.sorrend_javitasok(), {}),
+            ('bdb_rovidites.betu_javit', BR.betu_javit, BR.betu_javitasok(), {}),
+            ('bdb_rovidites.zarojel_javit', BR.zarojel_javit, BR.zarojel_javitasok(), {})):
+        vart = tal = nincs_en = nincs_hu = 0
+        for st, parok in tabla.items():
+            for par in (parok.items() if isinstance(parok, dict) else parok):
+                egy = {st: {par[0]: par[1]} if isinstance(parok, dict) else [par]}
+                e = unicodedata.normalize('NFC', en_sz[st])
+                h = unicodedata.normalize('NFC', hu_sz[st])
+                van_e = fv(en_sz[st], st, javitasok=egy) != en_sz[st] or fv(e, st, javitasok=egy) != e
+                van_h = fv(hu_sz[st], st, javitasok=egy) != hu_sz[st] or fv(h, st, javitasok=egy) != h
+                vart += 1
+                tal += van_e or van_h
+                nincs_en += not van_e
+                nincs_hu += not van_h
+        add(nev, fv, 'nema', 'javítópár', vart, tal,
+            'nincs az angolban: %d; nincs a magyarban: %d (a zárójel angol és magyar alakja külön sor)' % (nincs_en, nincs_hu))
     return ki
 
 
@@ -302,7 +439,7 @@ def main():
         print('elveszett hivatkozás: %d; kapott: %d; nullára eső szakasz: %d' % (elveszett, kapott, len(nullara)))
         for (st, k), (n, _) in sorted(nullara.items(), key=lambda x: -x[1][0])[:20]:
             print('  %s %s %s: %d -> 0' % (st, k[0], k[1], n))
-        return 1 if elveszett else 0
+        return 1 if elveszett or nullara else 0
     sorok = proba()
     kiir(sorok)
     for s in sorok:
