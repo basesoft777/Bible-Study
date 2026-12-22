@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-22",
-   "commit": "3f577f6e5"
+   "commit": "9b3a232c3"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -10631,6 +10631,26 @@
     ],
     "sor": 1142,
     "oszlopszam": 9,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT-szám",
+    "feladat": "Feladat",
+    "kerdes": "Döntés",
+    "allapot": "ellenorizendo",
+    "jelek": [],
+    "sor": 1165,
+    "oszlopszam": 4,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT-F167M1",
+    "feladat": "KI16.7-M: E56 F3 mérőváltozásnál",
+    "kerdes": "Ha a mérő az alap óta változott (`mero_hash`: `eszkozok/ki16_szamlalo/`, `naplok/KI16_meres/` adatfájljai, a TAHOT-kivonat, a könyvnév-tábla és a Károli-versmegfeleltetés), az F3 a fejet az alap lapjain az új mérővel újramért számhoz hasonlítja (`lap_hibaszam.py --alap-ujramer`; a gép írta `lapmeres/alap_*.tsv` és `_lista.tsv`); hiányzó vagy hibás újramérés: BUKÁS. A mérés javulása nem a lap romlása; a kimenet „alap (régi mérő) → alap (új mérő) → fej”.",
+    "allapot": "ellenorizendo",
+    "jelek": [],
+    "sor": 1166,
+    "oszlopszam": 4,
     "fejlec_oszlopszam": 8
    }
   ],

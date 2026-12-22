@@ -31,16 +31,22 @@ Károli-párosítás). Így a HAMART-001 javítóköre nem töri el a tesztet.
     hibás fejlécű blokk és a hibás pont kimarad; a hiányos blokk meglévő szövege marad), a motívum-környezet a
     blokkok egyetlen motívumából (több motívumnál `--motivum` kell, a más motívum blokkja kimarad), az idézetpróba a
     prózán és a blokk saját versén, a jelentés forrás-leírása (a motívum-mód szövege változatlan), a CLI kizárásai.
+16. KI22.12: a próza-frissesség (`adat/proza_forras.tsv`) ideiglenes mappában, konkordancia-betöltés nélkül: friss /
+    változott / eltűnt sor, hiányzó tábla és fájl, tábla- és kulcshibák, az író (`--frissesseg-ir`), a `kapu()` és a
+    `main` végponti próbája.
 
 Futtatás: python eszkozok/teszt_proza_allitas.py
 """
+import hashlib
 import io
 import os
 import re
 import shutil
 import sys
 import tempfile
+import types
 import unittest
+from unittest import mock
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -892,6 +898,348 @@ class F239_U4b(unittest.TestCase):
         # felsorolás nélkül a szám továbbra is a csoport egészére szól: ELTÉR
         sz = uj_sorok(tehom_ell(['A mélység a motívum két ószövetségi helyén a halál közelsége.']), 'szám')
         self.assertEqual([s.itelet for s in sz], ['ELTÉR'])
+
+
+class Frissesseg(unittest.TestCase):
+    """KI22.12: a próza-frissesség; a `kapu()` próbáiban a motívum-ellenőrzés helyett üres eredmény áll (gyors)."""
+
+    ALLITAS = 'A lap szerint a föld megtelt erőszakkal, és ez két helyen áll.'
+    ADAT = '# generálva: 2026-01-01\nid\tigehely\tertek\nX-001\t1Móz 6:11\ta=1\nX-001\tEz 8:17\tb\nX-002\tEz 7:23\tc\n'
+    FEJ = 'id\tallitas\tforrasfajl\tkulcs'
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self._ir('motivumok/X-001.md', 'A lap szerint a föld megtelt\nerőszakkal, és   ez két helyen áll.\n'
+                 '# Cím\nMásik mondat.\n')
+        self._ir('adat/forras.tsv', self.ADAT)
+        self.tabla = os.path.join(self.tmp, 'adat', 'proza_forras.tsv')
+
+    def _ut(self, rel):
+        return os.path.join(self.tmp, *rel.split('/'))
+
+    def _ir(self, rel, szoveg):
+        os.makedirs(os.path.dirname(self._ut(rel)), exist_ok=True)
+        with open(self._ut(rel), 'w', encoding='utf-8', newline='') as f:
+            f.write(szoveg)
+
+    def _bajtok(self):
+        with open(self.tabla, 'rb') as f:
+            return f.read()
+
+    def _sor(self, kulcs='id=X-001', rel='adat/forras.tsv', allitas=None, mid='X-001'):
+        return '\t'.join([mid, allitas or self.ALLITAS, rel, kulcs])
+
+    def _iro(self, *sorok, fej=None):
+        self._ir('be.tsv', '\n'.join([fej or self.FEJ] + list(sorok)) + '\n')
+        ki = io.StringIO()
+        return P.frissesseg_ir(self._ut('be.tsv'), gyoker=self.tmp, kimenet=ki), ki.getvalue()
+
+    def _mer(self, motivumok=('X-001',)):
+        ki = io.StringIO()
+        return P.frissesseg(motivumok, self.tmp, self.tabla, kimenet=ki)[0], ki.getvalue()
+
+    def _kesz(self, *sorok):
+        kod, ki = self._iro(*(sorok or [self._sor()]))
+        self.assertEqual(kod, 0, ki)
+
+    def _stub(self):
+        ell = types.SimpleNamespace(sorok=[])
+        return mock.patch.object(P, 'futtat', return_value=(ell, None, types.SimpleNamespace(szavak={'x': 1}), 0))
+
+    def _kapu(self, **kw):
+        ki = io.StringIO()
+        with self._stub():
+            n = P.kapu(self._ut('motivumok'), self._ut('nincs.tsv'), ki, gyoker=self.tmp, **kw)
+        return n, ki.getvalue()
+
+    def test_valtozatlan_zold(self):
+        self._kesz(self._sor(), self._sor('*'), self._sor('*', 'motivumok/X-001.md'),
+                   self._sor('id=X-001 & ertek=a=1'))
+        hibak, ki = self._mer()
+        self.assertEqual(hibak, 0, ki)
+        self.assertIn('X-001: 4 állítás-sor friss', ki)
+        self.assertNotIn('NINCS MÉRVE', ki)
+
+    def test_hash_alakja(self):
+        self._kesz(self._sor('id=X-002'))
+        vart = hashlib.sha256('id\tigehely\tertek\nX-002\tEz 7:23\tc'.encode('utf-8')).hexdigest()
+        self.assertIn(vart.encode(), self._bajtok())
+
+    def test_valtozott_sor_bukik(self):
+        self._kesz()
+        self._ir('adat/forras.tsv', self.ADAT.replace('a=1', 'a=2'))
+        hibak, ki = self._mer()
+        self.assertEqual(hibak, 1)
+        self.assertIn('újra egyeztetendő', ki)
+        self.assertIn('**HIBA** X-001', ki)
+        self.assertIn('id=X-001', ki)
+
+    def test_nem_szamito_valtozasok(self):
+        self._kesz()
+        # nem kulcsolt sor, átrendezés, `#` sor és a sorvégi \r nem változás
+        sorok = self.ADAT.replace('2026-01-01', '2027-02-02').replace('\tc\n', '\tmás\n').split('\n')
+        sorok[2], sorok[3] = sorok[3], sorok[2]
+        self._ir('adat/forras.tsv', '\r\n'.join(sorok))
+        self.assertEqual(self._mer()[0], 0)
+        # a többszörösség viszont igen
+        self._ir('adat/forras.tsv', self.ADAT + 'X-001\tEz 8:17\tb\n')
+        self.assertEqual(self._mer()[0], 1)
+
+    def test_eltunt_sor_es_hianyzo_fajl(self):
+        self._kesz(self._sor('id=X-002'))
+        self._ir('adat/forras.tsv', self.ADAT.replace('X-002\tEz 7:23\tc\n', ''))
+        hibak, ki = self._mer()
+        self.assertEqual(hibak, 1)
+        self.assertIn('a forrássor eltűnt', ki)
+        os.remove(self._ut('adat/forras.tsv'))
+        hibak, ki = self._mer()
+        self.assertEqual(hibak, 1)
+        self.assertIn('hiányzó forrásfájl', ki)
+
+    def test_arva_allitas_es_hianyzo_motivum(self):
+        self._kesz()
+        self._ir('motivumok/X-001.md', 'Átírt mondat.\n')
+        hibak, ki = self._mer()
+        self.assertEqual(hibak, 1)
+        self.assertIn('árva állítás', ki)
+        os.remove(self._ut('motivumok/X-001.md'))
+        self.assertIn('hiányzó motívumforrás', self._mer()[1])
+
+    def test_nincs_tabla(self):
+        n, ki = self._kapu(tabla_ut=self.tabla)
+        self.assertEqual(n, 0)
+        self.assertIn('FRISSESSÉG: NINCS MÉRVE — nincs adat/proza_forras.tsv', ki)
+        zaro = ki.strip().split('\n')[-1]
+        self.assertIn('NINCS MÉRVE', zaro)
+        self.assertNotIn('friss', zaro.replace('próza-frissesség NINCS MÉRVE', ''))
+        self.assertNotIn('rendben', ki)
+
+    def test_sajat_mappa_nem_meri_a_valodit(self):
+        self._ir('adat/proza_forras.tsv', 'rossz\n')
+        n, ki = self._kapu()
+        self.assertEqual(n, 0)
+        self.assertIn('NINCS MÉRVE', ki)
+
+    def test_ures_tabla_es_sor_nelkuli_motivum(self):
+        self._ir('adat/proza_forras.tsv', '# m\n' + self.FEJ + '\thash\n')
+        hibak, ki = self._mer()
+        self.assertEqual(hibak, 0)
+        self.assertIn('X-001: FRISSESSÉG NINCS MÉRVE', ki)
+        os.remove(self.tabla)
+        self._kesz()
+        hibak, ki = self._mer(('X-001', 'X-003'))
+        self.assertEqual(hibak, 0)
+        self.assertIn('X-003: FRISSESSÉG NINCS MÉRVE', ki)
+        self.assertNotIn('X-001: FRISSESSÉG NINCS', ki)
+
+    def test_tabla_hibak_mind_kiirva(self):
+        h = 'a' * 64
+        jo = self._sor()
+        sorok = [self.FEJ + '\thash', jo + '\t' + h, jo + '\t' + h, jo, self._sor(allitas=' ') + '\t' + h,
+                 self._sor('id=X-002') + '\t' + h.upper()]
+        rosszak = [('nincs=1', 'ismeretlen oszlop'), ('id', 'értelmezhetetlen'), ('id=Z', 'a forrássor eltűnt')]
+        sorok += [self._sor(k) + '\t' + h for k, _ in rosszak]
+        utak = ['/etc/passwd', '../x.tsv', 'adat\\forras.tsv', 'C:/x.tsv']
+        sorok += [self._sor(rel=u) + '\t' + h for u in utak]
+        sorok += [self._sor('id=X-001', 'motivumok/X-001.md') + '\t' + h]
+        self._ir('adat/proza_forras.tsv', '\n'.join(sorok) + '\n')
+        hibak, ki = self._mer()
+        self.assertEqual(hibak, len(sorok) - 1, ki)
+        for ok in ['ismételt kulcs', 'rossz mezőszám', 'üres mező', 'rossz alakú hash', 'eltérő hash',
+                   'csak .tsv forrásnál'] + [o for _, o in rosszak]:
+            self.assertIn(ok, ki)
+        self.assertEqual(ki.count('rossz út'), len(utak))
+
+    def test_fejlec_es_kodolas_hiba(self):
+        for tartalom in ('', '# csak megjegyzés\n', self.FEJ + '\n'):
+            self._ir('adat/proza_forras.tsv', tartalom)
+            hibak, ki = self._mer()
+            self.assertEqual(hibak, 1)
+            self.assertIn('fejléc', ki)
+        with open(self.tabla, 'wb') as f:
+            f.write(b'\xff\xfe')
+        self.assertIn('nem UTF-8', self._mer()[1])
+        os.remove(self.tabla)
+        self._kesz()
+        with open(self._ut('adat/forras.tsv'), 'wb') as f:
+            f.write(b'\xff\xfe')
+        hibak, ki = self._mer()
+        self.assertEqual(hibak, 1)
+        self.assertIn('nem UTF-8', ki)
+
+    def test_iro_letrehoz_es_csak_a_megnevezettet_irja(self):
+        kod, ki = self._iro(self._sor(), self._sor('id=X-002'))
+        self.assertEqual(kod, 0)
+        self.assertEqual(ki.count('új: '), 2)
+        eredeti = self._bajtok()
+        self.assertTrue(eredeti.startswith(b'# '))
+        self.assertIn(b'--frissesseg-ir', eredeti.split(b'\n')[0])
+        self.assertNotIn(b'\r', eredeti)
+        self.assertIn('változatlan: ', self._iro(self._sor())[1])
+        self.assertEqual(self._bajtok(), eredeti)
+        self._ir('adat/forras.tsv', self.ADAT.replace('a=1', 'a=2').replace('\tc\n', '\td\n'))
+        kod, ki = self._iro(self._sor())
+        self.assertEqual(kod, 0)
+        self.assertRegex(ki, r'frissítve: .* \([0-9a-f]{12} → [0-9a-f]{12}\)')
+        uj = self._bajtok().split(b'\n')
+        regi = eredeti.split(b'\n')
+        self.assertEqual([i for i, (a, b) in enumerate(zip(regi, uj)) if a != b], [2])
+        self.assertEqual(len(regi), len(uj))
+        hibak, ki = self._mer()
+        self.assertEqual(hibak, 1)              # a meg nem nevezett elavult sor elavult marad
+        self.assertIn('id=X-002', ki)
+
+    def test_iro_hibara_semmit_nem_ir(self):
+        self._kesz()
+        eredeti = self._bajtok()
+        jo = self._sor('id=X-002')
+        esetek = [
+            ([jo, self._sor(allitas='Nincs ilyen mondat.')], None, 'árva állítás'),
+            ([jo, self._sor(rel='adat/nincs.tsv')], None, 'hiányzó forrásfájl'),
+            ([jo, self._sor('id=Z')], None, 'a forrássor eltűnt'),
+            ([jo, jo], None, 'ismételt kulcs'),
+            ([jo, jo + '\t' + 'a' * 64], None, 'rossz mezőszám'),
+            ([jo + '\t' + 'a' * 64], self.FEJ + '\thash', 'hash oszlop'),
+        ]
+        for sorok, fej, ok in esetek:
+            kod, ki = self._iro(*sorok, fej=fej)
+            self.assertEqual(kod, 1, ok)
+            self.assertIn(ok, ki)
+            self.assertIn('semmit nem írtam', ki)
+            self.assertEqual(self._bajtok(), eredeti, ok)
+        adatsor = eredeti.split(b'\n')[2] + b'\n'
+        for romlott in (eredeti + adatsor, eredeti + b'rovid\tsor\n', b'rossz\n'):
+            with open(self.tabla, 'wb') as f:
+                f.write(romlott)
+            self.assertEqual(self._iro(jo)[0], 1)
+            self.assertEqual(self._bajtok(), romlott)
+        self.assertEqual(sorted(os.listdir(self._ut('adat'))), ['forras.tsv', 'proza_forras.tsv'])
+
+    def test_kapu_es_main_vegpont(self):
+        self._kesz()
+        n, ki = self._kapu(tabla_ut=self.tabla)
+        self.assertEqual(n, 0, ki)
+        self.assertIn('frissességi hiba: 0', ki.strip().split('\n')[-1])
+        self._ir('be.tsv', self.FEJ + '\n' + self._sor('id=X-002') + '\n')
+
+        def fut(*argv):
+            ki = io.StringIO()
+            with mock.patch.object(P, 'ROOT', self.tmp), mock.patch.object(sys, 'stdout', ki), self._stub():
+                # a kapu() `kimenet` alapértéke a definíciókor kötött: az átirányításhoz át kell adni
+                eredeti = P.kapu
+                with mock.patch.object(P, 'kapu', lambda **kw: eredeti(kimenet=ki, **kw)):
+                    return P.main(list(argv)), ki.getvalue()
+
+        self.assertEqual(fut('--frissesseg-ir', self._ut('be.tsv'))[0], 0)
+        self.assertEqual(fut('--kapu')[0], 0)
+        self.assertEqual(fut('--kapu', '--frissesseg-tabla', self.tabla)[0], 0)
+        self._ir('adat/forras.tsv', self.ADAT.replace('a=1', 'próbaváltozás'))
+        kod, ki = fut('--kapu')
+        self.assertEqual(kod, 1)
+        self.assertIn('E41 HIBA: 0 ELTÉR-sor; frissességi hiba: 1', ki)
+        n, ki = self._kapu(tabla_ut=self.tabla)
+        self.assertEqual(n, 1)
+        hiba = io.StringIO()
+        for argv in (['X-001', '--frissesseg-ir', 'x'], ['--kapu', '--frissesseg-ir', 'x'],
+                     ['--tanulmany', 'y', '--frissesseg-ir', 'x'], ['X-001', '--frissesseg-tabla', 'x']):
+            with mock.patch.object(sys, 'stderr', hiba), self.assertRaises(SystemExit):
+                P.main(argv)
+
+    def test_nem_tsv_atrendezes_bukik(self):
+        self._kesz(self._sor('*', 'motivumok/X-001.md'))
+        self.assertEqual(self._mer()[0], 0)
+        with open(self._ut('motivumok/X-001.md'), encoding='utf-8') as f:
+            sorok = f.read().rstrip('\n').split('\n')
+        self._ir('motivumok/X-001.md', '\n'.join(sorok[2:] + sorok[:2]) + '\n')
+        hibak, ki = self._mer()
+        self.assertEqual(hibak, 1, ki)
+        self.assertIn('újra egyeztetendő', ki)
+
+    def _all(self, forras, allitas):
+        self._ir('motivumok/X-001.md', forras)
+        try:
+            P.Frissesseg(self.tmp, self._ut('motivumok')).allitas_all('X-001', allitas)
+        except P.FrissHiba as h:
+            self.assertIn('árva állítás', str(h))
+            return False
+        return True
+
+    def test_megjegyzes_nem_szamit(self):
+        self.assertFalse(self._all('Más.\n<!-- régi:\nA föld megtelt.\n-->\n', 'A föld megtelt.'))
+        self.assertFalse(self._all('<!-- A föld megtelt. -->\n', 'A föld megtelt.'))
+        self.assertTrue(self._all('A föld <!-- jegyzet\nkét sorban --> megtelt.\n', 'A föld megtelt.'))
+        self.assertTrue(self._all('<!-- A --> A föld megtelt. <!-- B -->\n', 'A föld megtelt.'))
+
+    def test_szohatar(self):
+        for forras in ('Ez áll 57 helyen.', 'Ez áll 5 700 helyen.', 'Ez áll 5\u00a0700 helyen.', 'Ez áll 5,7 helyen.',
+                       'Ez áll 5.7 helyen.', 'Ez megáll 5 helyen.', 'Ez áll 5a alatt.'):
+            self.assertFalse(self._all(forras, 'áll 5'), forras)
+        for forras in ('Ez áll 5.', 'Ez áll 5, és más is.', 'Ez (áll 5) helyen.', 'Ez áll 57, de itt áll 5.', 'áll 5'):
+            self.assertTrue(self._all(forras, 'áll 5'), forras)
+        for forras in ('Ez 1 12 helyen.', 'Ez 1,12 helyen.', 'Ez 112 helyen.'):
+            self.assertFalse(self._all(forras, '12 helyen'), forras)
+        self.assertTrue(self._all('Lásd az 1. 12 helyen.', '12 helyen'))
+        self.assertFalse(self._all('A törvény.', 'törv'))
+
+    def test_kikommentelt_adatsor(self):
+        self._ir('adat/forras.tsv', self.ADAT + '# kikommentelt\tforrás\tsor\n')
+        self._kesz()
+        self.assertEqual(self._mer()[0], 0)      # a forrástábla `#` sora nem számít
+        with open(self.tabla, 'ab') as f:
+            f.write(b'# sima megjegyzes\n')
+        self.assertEqual(self._mer()[0], 0)
+        with open(self.tabla, 'ab') as f:
+            f.write(('#' + self._sor('id=X-002') + '\t' + 'a' * 64 + '\n').encode('utf-8'))
+        eredeti = self._bajtok()
+        hibak, ki = self._mer()
+        self.assertEqual(hibak, 1, ki)
+        self.assertIn('kikommentelt adatsor', ki)
+        self.assertIn('id=X-002', ki)
+        kod, ki = self._iro(self._sor('id=X-002'))
+        self.assertEqual(kod, 1)
+        self.assertIn('kikommentelt adatsor', ki)
+        self.assertEqual(self._bajtok(), eredeti)
+
+    def test_ures_argumentum(self):
+        for argv in (['--kapu', '--frissesseg-tabla', ''], ['--frissesseg-ir', ''], ['--frissesseg-ir', '', '--kapu'],
+                     ['--frissesseg-ir', 'x', '--frissesseg-tabla', '']):
+            hiba = io.StringIO()
+            with mock.patch.object(P, 'kapu', return_value=0) as kapu, \
+                    mock.patch.object(P, 'frissesseg_ir', return_value=0) as iro, \
+                    mock.patch.object(sys, 'stderr', hiba), self.assertRaises(SystemExit, msg=argv):
+                P.main(argv)
+            self.assertIn('üres érték', hiba.getvalue(), argv)
+            self.assertFalse(kapu.called or iro.called, argv)
+
+    def test_onhivatkozas(self):
+        self._kesz()
+        eredeti = self._bajtok()
+        for rel in ('adat/proza_forras.tsv', 'adat/./proza_forras.tsv'):
+            kod, ki = self._iro(self._sor('*', rel))
+            self.assertEqual(kod, 1)
+            self.assertIn('önhivatkozás', ki)
+            self.assertEqual(self._bajtok(), eredeti)
+        with open(self.tabla, 'ab') as f:
+            f.write((self._sor('*', 'adat/proza_forras.tsv') + '\t' + 'a' * 64 + '\n').encode('utf-8'))
+        hibak, ki = self._mer()
+        self.assertEqual(hibak, 1, ki)
+        self.assertIn('önhivatkozás', ki)
+        # az új (még nem létező) táblára hivatkozó első sor is önhivatkozás, nem „hiányzó forrásfájl”
+        os.remove(self.tabla)
+        self.assertIn('önhivatkozás', self._iro(self._sor('*', 'adat/proza_forras.tsv'))[1])
+
+    def test_kapu_osszeg(self):
+        self._kesz()
+        self._ir('adat/forras.tsv', self.ADAT.replace('a=1', 'a=2'))
+        sor = types.SimpleNamespace(itelet='ELTÉR', tipus='szám', bizonyitek='b', allitas='a', vers='v',
+                                    egyseg=types.SimpleNamespace(hely='h'))
+        eredm = (types.SimpleNamespace(sorok=[sor]), None, types.SimpleNamespace(szavak={'x': 1}), 1)
+        ki = io.StringIO()
+        with mock.patch.object(P, 'futtat', return_value=eredm):
+            n = P.kapu(self._ut('motivumok'), self._ut('nincs.tsv'), ki, gyoker=self.tmp, tabla_ut=self.tabla)
+        self.assertEqual(n, 2)
+        self.assertIn('E41 HIBA: 1 ELTÉR-sor; frissességi hiba: 1', ki.getvalue().strip().split('\n')[-1])
 
 
 class Lektor(unittest.TestCase):
