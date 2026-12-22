@@ -79,6 +79,8 @@ BEMENETEK = {
     'sece_homonim': ['adat/glosszak_heber_hu.tsv', 'konkordancia/SECE_G_teljes.tsv', 'konkordancia/TBESH.txt',
                      'adat/sece_homonim_alsor.tsv', 'adat/sece_homonim_itelet.tsv', 'adat/lxx_strong_javitas.tsv'] + _MAC_H,
     'L11-SORREND': ['adat/bdb_forras_javitas.tsv'],
+    'ILLESZTES-ELVESZETT': ['adat/bdb_szakaszok.tsv', 'konkordancia/BDB_teljes_unabridged.tsv',
+                            'adat/bdb_vers_jelentes.tsv'],
     'L12-BETUCSERE': ['adat/bdb_forras_javitas.tsv', 'konkordancia/BDB_teljes_unabridged.tsv'],
     'BDB-VERSHIV': _BDB_HU + _KONYV + ['konkordancia/Karoli_versmegfeleltetes.tsv'],
     'K-INDOK': ['adat/jeloltek.tsv', 'adat/elutasitasi_okok.tsv'],
@@ -158,9 +160,13 @@ THAYER_ISMERT = ('γῆ κατάρας ἐγγύς, Isten közelében', 'szemben
 KI16_ADAT = ('THAYER-OCR', 'L11-SORREND', 'L12-BETUCSERE', 'BDB-VERSHIV')
 KI16_LAP = ('KI-ATLAG', 'EREDET-SZURO', 'F-TART', 'OSHL-BDB', 'LXX-TOCSALAD', 'LXX-TOKEN', 'NEV-DOMAIN', 'K-INDOK',
             'USZ-ONOMA', 'PROZA-TENY')
-MINDEN_OK = FOLT_OKOK + tuple(HIBAOK) + D23_OKOK + KI16_ADAT + KI16_LAP
-# Az `ÉRTÉK:` sorba itt a jelölt is számít: az ok meghatározása szerint minden jelolt_marad szórendsor egy előfordulás.
-ERTEK_JELOLTTEL = ('L11-SORREND',)
+ILLESZTES_OKOK = ('ILLESZTES-ELVESZETT',)
+MINDEN_OK = FOLT_OKOK + tuple(HIBAOK) + D23_OKOK + KI16_ADAT + KI16_LAP + ILLESZTES_OKOK
+# Az `ÉRTÉK:` sorba itt az adott jelű jelölt is számít. Az L11 a fordított szórendről szól: a `geres_helyzet` jelű sor
+# jelölt marad, de nem szórendhiba.
+ERTEK_JELOLT_JEL = {'L11-SORREND': 'heber_sorrend'}
+# A heber_sorrend.py javaslata a `forras_javit.py` indokának a végén áll.
+L11_JAVASLAT = 'a szabály javaslata: '
 
 BIRO = {
     'BDB-KONYVFELOLDAS': 'Macula+TAHOT', 'THAYER-FORRAS-OCR': 'Macula_heber', 'SECE-HEBER-BETUCSERE': 'Macula_heber+gorog',
@@ -171,6 +177,23 @@ BIRO = {
 
 class LapKell(Exception):
     """A méréshez kész lap kell."""
+
+
+def _heber_szavak(s):
+    """A szóközzel, makkeffel vagy geressel határolt tokenek héber betűsora (a héber betű nélküli token kimarad).
+    A geres a rövidítés vége, tehát az egybeírt „szó׳x” két szó."""
+    tokenek = re.split('[\\s\u05be\u05f3]+', unicodedata.normalize('NFD', s))
+    return [b for b in (''.join(c for c in t if '\u05d0' <= c <= '\u05ea') for t in tokenek) if b]
+
+
+def l11_jel(forras_alak, indok):
+    """`geres_helyzet`: kevesebb mint két héber szó, vagy a javaslat héber betűsora a forrásévval azonos (csak a geres
+    vagy a szóköz mozdul); minden más `heber_sorrend`."""
+    szavak = _heber_szavak(forras_alak)
+    _e, van, javaslat = indok.partition(L11_JAVASLAT)
+    if len(szavak) < 2 or (van and ''.join(_heber_szavak(javaslat)) == ''.join(szavak)):
+        return 'geres_helyzet'
+    return 'heber_sorrend'
 
 
 def _cellak(x):
@@ -486,7 +509,7 @@ class Meres:
         fej = s[0][1]
         return [(i, dict(zip(fej, r))) for i, r in s[1:]]
 
-    def _forras_javitas(self, ok, hibak):
+    def _forras_javitas(self, ok, hibak, jel=lambda d: d['hiba']):
         sorok, latott = [], collections.Counter()
         for i, d in self._szamozott('adat', 'bdb_forras_javitas.tsv'):
             if d['allapot'] != 'jelolt_marad' or d['hiba'] not in hibak:
@@ -495,14 +518,18 @@ class Meres:
             latott[kulcs] += 1
             if latott[kulcs] > 1:      # ugyanaz az alak a szakaszban többször: a kulcs egyedi maradjon (ítélettáblához)
                 kulcs += ' #%d' % latott[kulcs]
-            sorok.append(_sor(ok, d['hiba'], 'BDB', d['strong'], 'sz' + d['sorszam'], kulcs, d['forras_alak'],
+            sorok.append(_sor(ok, jel(d), 'BDB', d['strong'], 'sz' + d['sorszam'], kulcs, d['forras_alak'],
                               'adat/bdb_forras_javitas.tsv:%d' % i, 'jelolt', d.get('indok', '')[:80], 'TAHOT'))
         return sorok
 
     def _l11(self):
-        sorok = self._forras_javitas('L11-SORREND', ('heber_sorrend',))
+        sorok = self._forras_javitas('L11-SORREND', ('heber_sorrend',),
+                                     lambda d: l11_jel(d['forras_alak'], d.get('indok', '')))
+        c = collections.Counter(s['jel'] for s in sorok)
         return sorok, _ossz('L11-SORREND', 'adat/bdb_forras_javitas.tsv', sorok,
-                            megjegyzes='heber_sorrend · jelolt_marad, teljes hatókör')
+                            megjegyzes='heber_sorrend · jelolt_marad, teljes hatókör; jel: heber_sorrend %d (ez az ÉRTÉK), '
+                                       'geres_helyzet %d (egy héber szó, vagy csak a geres/szóköz mozdul: nem '
+                                       'szórendhiba)' % (c['heber_sorrend'], c['geres_helyzet']))
 
     def _l12(self):
         sorok = self._forras_javitas('L12-BETUCSERE', ('pe_mem', 'res_dalet', 'atiras'))
@@ -565,6 +592,23 @@ class Meres:
                              'naplok/THAYER_BELSO_meres/jeloltek.tsv; géppel nem mérhető: THAYER-HELYTELEN-SZO-JELOLETLEN')
         return sorok, o
 
+    def _illesztes(self):
+        """A leltar `nem_azonositott` függvénye a lapgen bemenetén (b19-szűréssel). A fájlokat a `tar` alól olvasva adja
+        át, a mért gyökérből."""
+        L = importlib.import_module('illesztes.leltar')
+
+        def sorai(rel):
+            with open(os.path.join(self.gy, *rel.split('/')), encoding='utf-8', newline='') as f:
+                return L.tsv(szoveg=f.read())
+
+        bdb_sz_ut, bdb_en_ut, vj_ut = BEMENETEK['ILLESZTES-ELVESZETT']
+        bdb_en = {r['Strong_padded']: r['Teljes_szocikk'] for r in sorai(bdb_en_ut)}
+        talalatok = L.nem_azonositott(L.csoportosit(sorai(bdb_sz_ut)), bdb_en, sorai(vj_ut))
+        sorok = [_sor('ILLESZTES-ELVESZETT', '', 'BDB', st, '', '%s %s: %s' % (st, sorszam, hiv), hiv, vj_ut, 'hiba')
+                 for st, sorszam, hiv in talalatok]
+        return sorok, _ossz('ILLESZTES-ELVESZETT', 'illesztes/leltar.py:nem_azonositott', sorok,
+                            megjegyzes='nem azonosított szócikkű példahivatkozás a lapgen bemenetén (b19-szűréssel)')
+
     # --- futtatás ----------------------------------------------------------------------------------------------
     def _mer_egyet(self, ok):
         try:
@@ -582,6 +626,8 @@ class Meres:
                 return self._vershiv()
             if ok == 'THAYER-OCR':
                 return self._thayer()
+            if ok in ILLESZTES_OKOK:
+                return self._illesztes()
             return self._ki16_lap(ok)
         except LapKell as e:
             return [], _ossz(ok, 'lapot olvasó ok', [], meres='LAP_KELL', reszletezve='nem', megjegyzes=str(e))
@@ -742,11 +788,12 @@ def _nyomtat(m, okok):
             print('    ' + o['megjegyzes'])
 
 
-def _ertek(ok, o):
-    """Az `ÉRTÉK:` sor száma az ok összesítőjéből; None, ha nincs teljes mérés."""
+def _ertek(ok, sorok, o):
+    """Az `ÉRTÉK:` sor száma az ok eredményéből; None, ha nincs teljes mérés."""
     if o['meres'] != 'MERT' or o['hiba'] is None:
         return None
-    return o['hiba'] + (o['jelolt'] if ok in ERTEK_JELOLTTEL else 0)
+    jel = ERTEK_JELOLT_JEL.get(ok)
+    return o['hiba'] + sum(1 for s in sorok if s['allapot'] == 'jelolt' and s['jel'] == jel)
 
 
 def main(argv=None):
@@ -803,7 +850,7 @@ def main(argv=None):
         print('HIBA: %s %s' % (sorted(tobbszor)[:5], sert[:5]), file=sys.stderr)
         return 4
     if len(kert) == 1 and okok:
-        ertek = _ertek(okok[0], m.eredmeny[okok[0]][1])
+        ertek = _ertek(okok[0], *m.eredmeny[okok[0]])
         if ertek is not None:
             print('ÉRTÉK: %d' % ertek)      # mindig az utolsó kimeneti sor
     if a.ok is not None:
