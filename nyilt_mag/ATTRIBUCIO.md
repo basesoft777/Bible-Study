@@ -1,6 +1,6 @@
 # Forrásmegjelölés és licencek / Attribution and licences
 
-<!-- GENERÁLT: a Logosz-lexikon nyílt adatmagjának exportja, a projekt adataiból generálva; kézzel nem szerkesztendő. -->
+<!-- GENERÁLT: a Biblia-Lexikon nyílt adatmagjának exportja, a projekt adataiból generálva; kézzel nem szerkesztendő. -->
 
 ## Magyarul
 

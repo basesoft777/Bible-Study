@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Ha az adatokat használja, kérjük, ezt az adatkészletet idézze. / If you use the data, please cite this dataset."
 type: dataset
-title: "Logosz-lexikon — nyílt adatmag: bibliai motívumok / Logosz Lexikon — open data core: biblical motifs"
+title: "Biblia-Lexikon — nyílt adatmag: bibliai motívumok / Bible Lexicon — open data core: biblical motifs"
 authors:
   - family-names: "Demeter"
     given-names: "Tamás"
@@ -50,11 +50,11 @@ references:
         given-names: "Tamás"
     doi: "10.5281/zenodo.24141950"
   - type: generic
-    title: "Logosz-lexikon / Logosz Lexikon"
+    title: "Biblia-Lexikon / Bible Lexicon"
     authors:
       - family-names: "Demeter"
         given-names: "Tamás"
-    url: "https://logoszlexikon.hu"
+    url: "https://biblialex.org"
     abstract: >-
       A lexikon, önálló mű: értelmező szövege, a szótárak magyar fordítása és a
       kötet. Minden jog fenntartva. (English) The lexicon, a separate work: its

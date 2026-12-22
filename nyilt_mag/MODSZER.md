@@ -1,6 +1,6 @@
 # Módszer — a motívum-adatmag
 
-*Logosz-lexikon — nyílt adatmag · adatállapot: 2026-12-13 · DOI: 10.5281/zenodo.24141612*
+*Biblia-Lexikon — nyílt adatmag · adatállapot: 2026-12-13 · DOI: 10.5281/zenodo.24141612*
 
 ## 1. Mi ez az adatkészlet
 

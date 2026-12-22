@@ -1,8 +1,8 @@
 # Excluded, with reasons: an open dataset of biblical motifs
 
-*Announcement draft · Logosz Lexikon — open data core · DOI: 10.5281/zenodo.24141612*
+*Announcement draft · Bible Lexicon — open data core · DOI: 10.5281/zenodo.24141612*
 
-When does a verse belong to a biblical motif, and when does it not? The Logosz Lexikon releases the data layer of its motif
+When does a verse belong to a biblical motif, and when does it not? The Bible Lexicon releases the data layer of its motif
 research under an open licence. These data record not only where a motif occurs, but also which passages we examined
 and why we left them out.
 

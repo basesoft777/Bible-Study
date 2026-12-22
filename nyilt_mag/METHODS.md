@@ -1,6 +1,6 @@
 # Methods — the motif data core
 
-*Logosz Lexikon — open data core · data state: 2026-12-13 · DOI: 10.5281/zenodo.24141612*
+*Bible Lexicon — open data core · data state: 2026-12-13 · DOI: 10.5281/zenodo.24141612*
 
 ## 1. What this dataset is
 

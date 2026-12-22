@@ -1,8 +1,8 @@
-# Logosz Lexikon — open data core: biblical motifs
+# Bible Lexicon — open data core: biblical motifs
 
-<!-- GENERATED: export of the Logosz Lexikon open data core, generated from the project data; do not edit by hand. -->
+<!-- GENERATED: export of the Bible Lexicon open data core, generated from the project data; do not edit by hand. -->
 
-An open dataset of biblical motifs: the defining and excluding features of the motifs, their occurrences on the words of the Hebrew and Greek text, the passages examined but excluded with reasons, the relations between passages, and the decision log. One of the open data cores of the Logosz Lexikon. *Magyar változat: `OLVASSEL.md`.*
+An open dataset of biblical motifs: the defining and excluding features of the motifs, their occurrences on the words of the Hebrew and Greek text, the passages examined but excluded with reasons, the relations between passages, and the decision log. One of the open data cores of the Bible Lexicon. *Magyar változat: `OLVASSEL.md`.*
 
 - **Licence:** CC BY 4.0 (`LICENSE`); the `cc_by_sa_reteg/` directory is under a separate licence, CC BY-SA 4.0. Attribution of the third-party data used, and the excluded sources: `ATTRIBUCIO.md`.
 - **DOI:** 10.5281/zenodo.24141612 — release identifier and content hash: `RELEASE.txt`.
@@ -82,9 +82,9 @@ The open data core is the data layer of the lexicon; the lexicon itself (its int
 
 ## Citation and place of publication
 
-**Cite as:** Demeter Tamás (ORCID: 0009-0005-9254-9731): Logosz Lexikon — open data core: biblical motifs. DOI: 10.5281/zenodo.24141612. Citation metadata: `CITATION.cff`.
+**Cite as:** Demeter Tamás (ORCID: 0009-0005-9254-9731): Bible Lexicon — open data core: biblical motifs. DOI: 10.5281/zenodo.24141612. Citation metadata: `CITATION.cff`.
 
-The canonical place of publication of the package: `https://doi.org/10.5281/zenodo.24141612`. A version is identified by the release identifier (`RELEASE.txt`: the date of the data state and the content hash), not by a development repository or a commit. The website of the lexicon: `https://logoszlexikon.hu`.
+The canonical place of publication of the package: `https://doi.org/10.5281/zenodo.24141612`. A version is identified by the release identifier (`RELEASE.txt`: the date of the data state and the content hash), not by a development repository or a commit. The website of the lexicon: `https://biblialex.org`.
 
 ## Related datasets
 

@@ -1,8 +1,8 @@
-# Logosz-lexikon — nyílt adatmag: bibliai motívumok
+# Biblia-Lexikon — nyílt adatmag: bibliai motívumok
 
-<!-- GENERÁLT: a Logosz-lexikon nyílt adatmagjának exportja, a projekt adataiból generálva; kézzel nem szerkesztendő. -->
+<!-- GENERÁLT: a Biblia-Lexikon nyílt adatmagjának exportja, a projekt adataiból generálva; kézzel nem szerkesztendő. -->
 
-Bibliai motívumok nyílt adatkészlete: a motívumok meghatározó és kizáró jegyei, előfordulásaik a héber és görög szöveg szavain, a megvizsgált, de kizárt helyek okkal, az igehely-kapcsolatok és a döntésnapló. A Logosz-lexikon nyílt adatmagjainak egyike. *English version: `README.md`.*
+Bibliai motívumok nyílt adatkészlete: a motívumok meghatározó és kizáró jegyei, előfordulásaik a héber és görög szöveg szavain, a megvizsgált, de kizárt helyek okkal, az igehely-kapcsolatok és a döntésnapló. A Biblia-Lexikon nyílt adatmagjainak egyike. *English version: `README.md`.*
 
 - **Licenc:** CC BY 4.0 (`LICENSE`); a `cc_by_sa_reteg/` könyvtár külön, CC BY-SA 4.0 licenc alatt áll. A felhasznált külső adatok forrásmegjelölése és a kizárt források: `ATTRIBUCIO.md`.
 - **DOI:** 10.5281/zenodo.24141612 — a kiadás azonosítója és a tartalmi hash: `KIADAS.txt`.
@@ -82,9 +82,9 @@ A nyílt adatmag a lexikon adatrétege: motívumok, előfordulások, kizárások
 
 ## Idézés és közzétételi hely
 
-**Idézd így:** Demeter Tamás (ORCID: 0009-0005-9254-9731): Logosz-lexikon — nyílt adatmag: bibliai motívumok. DOI: 10.5281/zenodo.24141612. Az idézési adatok: `CITATION.cff`.
+**Idézd így:** Demeter Tamás (ORCID: 0009-0005-9254-9731): Biblia-Lexikon — nyílt adatmag: bibliai motívumok. DOI: 10.5281/zenodo.24141612. Az idézési adatok: `CITATION.cff`.
 
-A csomag kanonikus közzétételi helye: `https://doi.org/10.5281/zenodo.24141612`. A változatot a kiadás azonosítója jelöli (`KIADAS.txt`: az adatállapot dátuma és a tartalmi hash), nem egy fejlesztői tár vagy commit. A lexikon honlapja: `https://logoszlexikon.hu`.
+A csomag kanonikus közzétételi helye: `https://doi.org/10.5281/zenodo.24141612`. A változatot a kiadás azonosítója jelöli (`KIADAS.txt`: az adatállapot dátuma és a tartalmi hash), nem egy fejlesztői tár vagy commit. A lexikon honlapja: `https://biblialex.org`.
 
 ## Kapcsolódó adatkészletek
 

@@ -7,8 +7,8 @@
    "eszkozok/feladatterkep_kartyak.tsv"
   ],
   "belyeg": {
-   "datum": "2026-12-21",
-   "commit": "8ab7afc53"
+   "datum": "2026-12-22",
+   "commit": "c48edaa1a"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7559,6 +7559,46 @@
      "🟢"
     ],
     "sor": 1158
+   },
+   {
+    "id": "DT1231",
+    "feladat": "A KI16.6 három új lapmondata: F-TART, LXX-TOCSALAD, OSHL-BDB (F241-KI16.6; 2026-12-21)",
+    "kerdes": "A KI15 H16, I10, I16 (a tartományban idézett vers „jelentésponthoz nem köthető”, holott a BDB a tartományt egy ponton idézi), H34, H35 (a 9. szakasz LXX-alapvonala tőcsaládot számol, a mondat egy lemmánál „ez a szó”-t mond) és H29 (az OSHL gyöke „A BDB szerint” áll) lelete. Mehet-e a `KI16_6_D7_mintak.md` A változata, ill. az OSHL saját forrásneve?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1159
+   },
+   {
+    "id": "DT1232",
+    "feladat": "A lexikon neve és domainje a lapon és a nyílt magban (NEV-DOMAIN; F241-KI16.6; a DT899 névrészét váltja; 2026-12-22)",
+    "kerdes": "A „Hogyan idézd” és minden lapra, nyílt magba kerülő cím a „Logosz-lexikon” / logoszlexikon.hu alakot írta. Mi a név és a domain, és hol javul?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1160
+   },
+   {
+    "id": "DT1233",
+    "feladat": "Az LXX-TOCSALAD két végrehajtási kérdése: az egytagú tőcsalád és a ritka sáv (F241-KI16.6; 2026-12-21)",
+    "kerdes": "A DT1231 A változata a tőcsalád-számot a szócsalád-mondattal adja. (1) Mi álljon, ha a tőcsalád egyetlen lemmából áll, és az a cella szava (HAMART γῆ, TEREMT ἄβυσσος)? (2) Maradhat-e a sablontáblában a ritka sáv tőcsalád-mondata (`s9.lxx.ritka.tocsalad`), amelynek szövegét a D7-minta nem adta meg, és amely ma egyik lapon sem fut?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1161
+   },
+   {
+    "id": "DT1234",
+    "feladat": "A lexikon neve a Károli-adatkészletekben (NEV-DOMAIN hatóköre; F241-KI16.6; 2026-12-21)",
+    "kerdes": "Az Opus-ellenőr 4. lelete: a `karoli_strong_export.py` és a `karoli_modern_export.py` a nyílt mag nevét (`nyilt_mag_export.LEXIKON_CIM_HU/EN`) olvassa, így a NEV-DOMAIN a DOI-val lefoglalt Károli-adatkészletek (24141884, 24141950) metaadatát is átnevezné a következő exportnál; a DT1232 csak a lapot és a nyílt magot nevezi meg. Átnyúlhat-e a névcsere a Károli-csomagokra?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1162
    }
   ],
   "javasolt": [],

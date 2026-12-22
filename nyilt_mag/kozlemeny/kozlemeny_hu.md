@@ -1,8 +1,8 @@
 # Kizárva, okkal: bibliai motívumok nyílt adatkészlete
 
-*Közlemény-tervezet · Logosz-lexikon — nyílt adatmag · DOI: 10.5281/zenodo.24141612*
+*Közlemény-tervezet · Biblia-Lexikon — nyílt adatmag · DOI: 10.5281/zenodo.24141612*
 
-Mikor tartozik egy vers egy bibliai motívumhoz, és mikor nem? A Logosz-lexikon szabad licenccel közreadja motívumkutatásának
+Mikor tartozik egy vers egy bibliai motívumhoz, és mikor nem? A Biblia-Lexikon szabad licenccel közreadja motívumkutatásának
 adatrétegét. Ez az adat nemcsak azt rögzíti, hol fordul elő egy motívum, hanem azt is, mely helyeket vizsgáltuk meg,
 és miért hagytuk ki őket.
 

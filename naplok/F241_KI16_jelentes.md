@@ -89,14 +89,14 @@ F241 KI16.6 (PR #1357), e725f3c92..49d4ca579 · modell: Opus 5.5 (claude-opus-5-
    - A térkép 1191 sablonkulcsot és `s9(171)`-et ír, a tábla viszont 1190 sort ad (1185 → 1191 → 1190; `git show <rev>:adat/lapgen_sablonok.tsv | wc`).
    - Ok: a 42a3be9e8 kivette a `s9.lxx.ritka.tocsalad` sort, a térkép ezután nem frissült.
    - Javaslat: `python eszkozok/lapgen_terkep.py --ir`, majd commit.
-3. A név a szerkesztőre vár: `dontesek/uj/f241-ki16-6-generator.md:2` (DT-F241kgb) „Biblia-Lexikon”-t rögzít.
+3. A név a szerkesztőre vár: `dontesek/uj/f241-ki16-6-generator.md:2` (DT1232) „Biblia-Lexikon”-t rögzít.
    - Ez ütközik a DT899 (a) ponttal (`DONTESEK.md:867`). Ott a név „**Biblialex**”, a szerkesztő szó szerint: „biblialex / és nem bibleex”. Az N220 (`NYITOTT_FELADATOK.md:1040`) is nyitva maradt.
-   - A DT-F241kgb nem hivatkozik a DT899-re. Az általa idézett szerkesztői mondat („mehet, indítsd a két gazdát”) nem tartalmaz nevet. A „Biblia-Lexikon” csak a kapitány összefoglalójában áll (`naplok/F241_IRANYITAS.md:473`).
-   - Javaslat: a szerkesztő mondja ki a nevet szó szerint. A DT-F241kgb ezután rögzítse, hogy a DT899 névrészét váltja, és az N220 frissüljön.
+   - A DT1232 nem hivatkozik a DT899-re. Az általa idézett szerkesztői mondat („mehet, indítsd a két gazdát”) nem tartalmaz nevet. A „Biblia-Lexikon” csak a kapitány összefoglalójában áll (`naplok/F241_IRANYITAS.md:473`).
+   - Javaslat: a szerkesztő mondja ki a nevet szó szerint. A DT1232 ezután rögzítse, hogy a DT899 névrészét váltja, és az N220 frissüljön.
 4. A névcsere túlnyúlik a döntésen, a Károli-adatkészletekre is (a code-review lelete, igazolva).
    - A `eszkozok/karoli_strong_export.py:59-60,80-82,409-410` és a `karoli_modern_export.py:57-58` a `NM.LEXIKON_CIM_HU/EN`-t olvassa.
    - A commitolt `nyilt_karoli_modern/CITATION.cff:32` és `data/*.tsv` fejléce még „Logosz” (`git grep -i logosz -- nyilt_karoli_*`).
-   - A következő export átnevezi a DOI-val lefoglalt adatkészleteket (24141884, 24141950). A DT-F241kgb csak a lapot és a nyílt magot nevezi meg.
+   - A következő export átnevezi a DOI-val lefoglalt adatkészleteket (24141884, 24141950). A DT1232 csak a lapot és a nyílt magot nevezi meg.
    - Javaslat: döntés a hatókörről, vagy a Károli-csomagok külön állandót kapnak.
 5. Alacsony súlyú: a PR a `naplok/KI16_meres/lapmeres/624167c.tsv`-t (a KI16.5 alapmérés találatlistája) átnevezte és felülírta `580e01e.tsv`-re (`git diff -M`: rename, 1+/19−).
    - A `lap_hibaszam.py` ezt nem igényli (csak a `lista_ut(fej)`-et írja, törölni nem töröl).
@@ -105,7 +105,7 @@ F241 KI16.6 (PR #1357), e725f3c92..49d4ca579 · modell: Opus 5.5 (claude-opus-5-
 **Ami rendben van**
 - **Kapu:** `lap_hibaszam.py --kapu --alap origin/main --elonezet-gyoker D:/Claude/scratch-ki16 --zart <7 ok>` → a hét ok mind a négy lapon KÉSZ, „E56: ZÖLD”. Az `adat/lap_hibaszam.tsv` hét × négy sora 0, fej=580e01eca.
 - **Lapdiff** (`git diff --no-index --word-diff` a scratch-ki16-alap165 és a scratch-ki16 között): csak a hét ok mondatai változtak, mellette a ts-hashek.
-  - F-TART (H1372, I702, I808) és LXX-TOCSALAD (H3050, H3052): szó szerint a D7 A-változat. A tartományban kötőjel áll, ahogy a DT-F241kga előírja („a lap kötőjele”). A H3047-es sorban is megjelennek a tagok (ἐπικατάρατος, καταράομαι, κατάρα); ezt a D7 A-változat előre jelezte.
+  - F-TART (H1372, I702, I808) és LXX-TOCSALAD (H3050, H3052): szó szerint a D7 A-változat. A tartományban kötőjel áll, ahogy a DT1231 előírja („a lap kötőjele”). A H3047-es sorban is megjelennek a tagok (ἐπικατάρατος, καταράομαι, κατάρα); ezt a D7 A-változat előre jelezte.
   - KI-ATLAG: 1840/49 → 38, 599/20 → 30, 1740/11 → 158; a TEREMT-lapon (144/43) küszöb alatt nincs mondat. A számlálót a lap 1.3-as „Megvizsgált versek összesen” sora adja.
   - LXX-TOKEN: `lekerdez.py scan H7121 --szakasz "Jóel 2:32"` → 2 előfordulás, a H8034 → 1. Az יִקְרָא a formula tokenje, helyes.
   - EREDET-SZURO: „Thayer szerint: κατά, ἄρα”. OSHL-BDB: „Az OSHL szerint” mind a 11 helyen.
@@ -120,6 +120,6 @@ F241 KI16.6 (PR #1357), e725f3c92..49d4ca579 · modell: Opus 5.5 (claude-opus-5-
   - A `teszt_futtat.py --diff`-et nem futtattam (az olvasó-szervert a diff nem érinti): ez NEM ELLENŐRIZHETŐ.
 - **code-review (medium), további két lelet:**
   - (a) Elvetve: a `kartya.py:869-871` `if tart:` miatt üres tartománylista nem kerülhet be, így a `_tartomany_helyek` ValueError-ja nem következik be.
-  - (b) Tudatos döntés: a meghatározás nélküli tartomány-pont SablonHibát ad (`kartya_lap.py:338-339` → `md/kartya.py:_tartomany_pont`), ahogy a DT-F241kga előírja. Mind a 9 lexikonlap be van fagyasztva (`adat/lap_befagyasztas.tsv`), ezért ma nem áll le tőle generálás; egy későbbi lap újraírásakor viszont megállíthatja a generálást.
+  - (b) Tudatos döntés: a meghatározás nélküli tartomány-pont SablonHibát ad (`kartya_lap.py:338-339` → `md/kartya.py:_tartomany_pont`), ahogy a DT1231 előírja. Mind a 9 lexikonlap be van fagyasztva (`adat/lap_befagyasztas.tsv`), ezért ma nem áll le tőle generálás; egy későbbi lap újraírásakor viszont megállíthatja a generálást.
 - **Táblasorok (Δ):** hibaokok 46→46, lap_hibaszam 56→56, lapgen_sablonok 1185→1190 (+5), olvasoi_nevtabla 337→337. Mind 10 alatt; a konkordancia/ nem változott.
 - **A1–A6:** a diffben nincs tanulmány- vagy forrásréteg, az A3–A5 nem alkalmazható. E12–E15: 0 találat. E35: 31 JELENTES; a nyílt magot a main-en az Action generálja, ez várt.
