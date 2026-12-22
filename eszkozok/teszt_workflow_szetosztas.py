@@ -104,7 +104,7 @@ class HookTeszt(unittest.TestCase):
              'args': {'szal': '241', 'task': task, 'mod': mod,
                       'korlat': korlat if korlat is not None else {'lepes': 3, 'alagens': 6, 'perc': 90, 'keret': 8}}}
         b.update(tobb)
-        return W.vizsgal(b, self.mappa)
+        return W.vizsgal(b, self.mappa, {})
 
     def elutasit(self, resz, **kw):
         u = self.hivas(**kw)
@@ -121,7 +121,7 @@ class HookTeszt(unittest.TestCase):
         b = {'scriptPath': 'eszkozok/workflow/task_szetosztas.js',
              'args': json.dumps({'szal': '241', 'task': 'X1.1', 'mod': 'workflow',
                                  'korlat': {'lepes': 3, 'alagens': 6, 'perc': 90, 'keret': 8}})}
-        self.assertIsNone(W.vizsgal(b, self.mappa), 'a JSON-szövegként kapott args is olvasható')
+        self.assertIsNone(W.vizsgal(b, self.mappa, {}), 'a JSON-szövegként kapott args is olvasható')
 
     def test_szkript(self):
         self.elutasit('vetett szkript', scriptPath='', script='export const meta = {}')
@@ -130,9 +130,9 @@ class HookTeszt(unittest.TestCase):
         self.elutasit('vetett szkript', scriptPath=None)
 
     def test_args(self):
-        self.assertIn('`szal` és `task`', W.vizsgal({'scriptPath': W.SZKRIPT}, self.mappa))
-        self.assertIn('`szal` és `task`', W.vizsgal({'scriptPath': W.SZKRIPT, 'args': '{nem json'}, self.mappa))
-        self.assertIn('`szal` és `task`', W.vizsgal({'scriptPath': W.SZKRIPT, 'args': {'szal': '241'}}, self.mappa))
+        self.assertIn('`szal` és `task`', W.vizsgal({'scriptPath': W.SZKRIPT}, self.mappa, {}))
+        self.assertIn('`szal` és `task`', W.vizsgal({'scriptPath': W.SZKRIPT, 'args': '{nem json'}, self.mappa, {}))
+        self.assertIn('`szal` és `task`', W.vizsgal({'scriptPath': W.SZKRIPT, 'args': {'szal': '241'}}, self.mappa, {}))
 
     def test_sor(self):
         self.elutasit('nincs az adat/terv_taskok.tsv-ben', task='X9.9')
@@ -156,12 +156,27 @@ class HookTeszt(unittest.TestCase):
         os.remove(os.path.join(self.mappa, 'adat', 'terv_taskok.tsv'))
         self.elutasit('nem olvasható')
 
+    def test_kijarat(self):
+        """A szerkesztő kijárata: `PARDES_WORKFLOW_SZABAD=1` mindent átenged; más érték nem."""
+        b = {'script': 'export const meta = {}'}
+        self.assertEqual(W.KIJARAT_VALTOZO, 'PARDES_WORKFLOW_SZABAD')
+        self.assertIsNone(W.vizsgal(b, self.mappa, {'PARDES_WORKFLOW_SZABAD': '1'}))
+        for ertek in ('0', '', 'igen', 'true'):
+            self.assertIsNotNone(W.vizsgal(b, self.mappa, {'PARDES_WORKFLOW_SZABAD': ertek}), ertek)
+        hook = os.path.join(GYOKER, 'eszkozok', 'workflow_jovahagyas_or.py')
+        bemenet = json.dumps({'tool_name': 'Workflow', 'tool_input': b})
+        kornyezet = dict(os.environ, PARDES_WORKFLOW_SZABAD='1')
+        r = subprocess.run([sys.executable, hook], input=bemenet, capture_output=True, text=True, encoding='utf-8', env=kornyezet)
+        self.assertEqual((r.returncode, r.stdout), (0, ''))
+
     def test_main(self):
         """A hook a stdin JSON-jából olvas; más eszköz és értelmezhetetlen bemenet átmegy, elutasításnál deny JSON."""
         hook = os.path.join(GYOKER, 'eszkozok', 'workflow_jovahagyas_or.py')
 
         def fut(bemenet):
-            r = subprocess.run([sys.executable, hook], input=bemenet, capture_output=True, text=True, encoding='utf-8')
+            kornyezet = {k: v for k, v in os.environ.items() if k != 'PARDES_WORKFLOW_SZABAD'}
+            r = subprocess.run([sys.executable, hook], input=bemenet, capture_output=True, text=True, encoding='utf-8',
+                               env=kornyezet)
             self.assertEqual(r.returncode, 0, r.stderr)
             return r.stdout
         self.assertEqual(fut('nem json'), '')

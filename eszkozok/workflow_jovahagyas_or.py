@@ -15,6 +15,9 @@ Claude Code PreToolUse-hook a `Workflow` eszközre. Átengedi, ha mind igaz, kü
      szó szerinti idézetével és dátumával;
   4. az `args.mod` a sorbeli mód, és az `args.korlat` minden értéke (lepes, alagens, perc, keret) megvan és legfeljebb a sorbeli.
 Értelmezhetetlen hookbemenet átmegy (a hook nem akaszthatja a sessiont); a tábla hiánya vagy hibás fejléce elutasítás.
+Kijárat (a szerkesztő, 2026-12-22: „Igen, mind a négy”, a kapitány (1) ajánlására): a szerkesztő saját közvetlen kérésére
+(ultracode) a `PARDES_WORKFLOW_SZABAD=1` környezeti változó minden ellenőrzést kikapcsol. Csak a szerkesztő állítja; session,
+gazda vagy alágens nem. A változó neve a `KIJARAT_VALTOZO` paraméter.
 
 A `vegrehajtas` alakja (a `vegrehajtas_bont` a kapu, E45T, és e hook közös bontója):
     gazda
@@ -37,6 +40,7 @@ ESZKOZ = 'Workflow'
 SZKRIPT = 'eszkozok/workflow/task_szetosztas.js'
 TABLA = ('adat', 'terv_taskok.tsv')
 GYOKER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+KIJARAT_VALTOZO = 'PARDES_WORKFLOW_SZABAD'   # `1`: a szerkesztő saját kérése, a kapu nem fut (csak a szerkesztő állítja)
 MODOK = ('workflow', 'workflow-olvaso')
 KORLATOK = ('lepes', 'alagens', 'perc', 'keret')
 PLAFON = {'lepes': 4, 'alagens': 10, 'perc': 120, 'keret': 20}   # a kemény plafon; a keret millió tokenben (`8M`)
@@ -120,8 +124,11 @@ def _args(bemenet):
     return a if isinstance(a, dict) else None
 
 
-def vizsgal(bemenet, gyoker=GYOKER):
-    """A Workflow-hívás bemenete (`tool_input`) alapján None (átmegy) vagy az elutasítás szövege."""
+def vizsgal(bemenet, gyoker=GYOKER, kornyezet=None):
+    """A Workflow-hívás bemenete (`tool_input`) alapján None (átmegy) vagy az elutasítás szövege. `kornyezet`: a környezeti
+    változók (alapból `os.environ`); a `KIJARAT_VALTOZO`=`1` átenged."""
+    if (os.environ if kornyezet is None else kornyezet).get(KIJARAT_VALTOZO, '').strip() == '1':
+        return None
     if bemenet.get('name') or bemenet.get('script'):
         return 'Workflow csak a vetett szkripttel indulhat (`scriptPath`: %s), inline `script` és mentett `name` nem. %s' % (SZKRIPT, SZABALY)
     ut = str(bemenet.get('scriptPath') or '').replace('\\', '/')
