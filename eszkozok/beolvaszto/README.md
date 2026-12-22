@@ -64,16 +64,25 @@ Okkódok: `tanu_nelkul`, `egytanus`, `nincs_szerkesztett`, `ellentmondo`, `tanu_
 
 ## A régi alak próbája (`regi_proba`)
 
-Új tartalmi cserénél kötelező záró oszlop (a `cella_hash` előtt): megnézte-e valaki, hogy a **régi** alak nem valódi-e. A tanúk csak az új alakot igazolják; a KI23.2-ben ezért 14 cserét vissza kellett vonni. Alakja: `<eredmény>::<hely; hely>::<keresés>`, pl. `hibas::Jób 31:30; Jób 31:28::gepi`.
+Új tartalmi cserénél kötelező záró oszlop (a `cella_hash` előtt): megnézte-e valaki, hogy a **régi** alak nem valódi-e. A tanúk csak az új alakot igazolják; a KI23.2-ben ezért 14 cserét vissza kellett vonni. Alakja: `<eredmény>::<hely; hely>::<keresés>`, pl. `hibas::Jób 31:30; Jób 31:28::gepi`; kézi ítéletnél a végén `::kezi: <ki> | <ÉÉÉÉ-HH-NN> | <miért>`.
 
-- Eredmény: `hibas`, `valos_hely` vagy `nem_eldontheto`. Beírni csak a `hibas` sort lehet.
+- Eredmény: `hibas`, `valos_hely` vagy `nem_eldontheto`. Beírni a `hibas` sort lehet, a `nem_eldontheto` sort csak megnevezett kézi ítélettel.
 - Helyek: a megnézett bibliai helyek (vagy más forráshely), `;`-vel. Minden olyan hely ide való, ahol a régi alak valódi megfelelő lehet, nem csak a csere saját tanúhelye.
 - Keresés: `gepi`, vagy ahol géppel nem kereshető, `nem_keresheto: <miért>`. Géppel az a héber `regi` kereshető, amelynek helye a TAHOT-ban vagy a Maculában megvan; ilyenkor a `nem_keresheto` nem fogadható el.
 
-A kapu a kereshető régi alakot maga is megkeresi a megadott helyek teljes versében, a Strong nélküli Macula-soroknál is (egy szó: szótő, morféma vagy egész szó, pontozással; több szó: mássalhangzóval, sorrendben), és találatnál elutasít. Okkódok: `regi_proba_hianyzik`, `regi_proba_alak`, `regi_proba_nem_hibas`, `regi_alak_valos`.
+A kapu maga is keres, két körben (egy szó: szótő, morféma vagy egész szó, pontozással; több szó, csak a 2. körben: mássalhangzóval, sorrendben):
 
-- Nem kell az alaki sorhoz (vegyes listában `-`), és a 2026-12-22-ig (`proveniencia`, `ts=`) készült sorhoz; a `manual` vagy dátum nélküli sor újnak számít. A naplót, a visszajátszást és az utómérést a mező nem érinti; az új sor próbája a napló `indok` mezőjének végére kerül.
-- **Korlát:** a gép csak a megadott helyeken keres; azt, hogy a helyek listája teljes-e, nem látja. A vers más szavára eső találat is elutasít: a KI23.2 száz élő sorából öt ilyen volna.
+1. Görög szócikknél (a kulcsban `G…`) a görög szó **összes** Macula-párjában, a lista helyeitől függetlenül. A Strong nélküli Macula-sor görög szavát az `LXX_OS` azonosítja. Találat: `regi_alak_valos`, a régi alak valódi megfelelő; kézi ítélettel sem írható át.
+2. A megadott helyek teljes versében. Ha a régi alak ott a vers bármely szavában áll: `regi_proba_nem_eldontheto`; beírni `nem_eldontheto` eredménnyel és kézi ítélettel lehet.
+
+További okkódok: `regi_proba_hianyzik`, `regi_proba_alak`, `regi_proba_nem_hibas`.
+
+- Nem kell az alaki sorhoz (vegyes listában `-`): azt a kapu a cella szövegéből maga számolja újra, a címke nem számít. Nem kell a `regi_listak.tsv`-ben név szerint, hash-sel felsorolt régi listák `csere` soraihoz sem; ez a felsorolás zárt. A naplót, a visszajátszást és az utómérést a mező nem érinti; az új sor próbája a napló `indok` mezőjének végére kerül.
+- **Korlát:** amit a Macula nem párosít, azt a gép csak akkor látja, ha a lista a helyet megadja. A KI23.2 14 visszavont sorából kettőt fog meg magától: sece-00023 (G1588, Jób 37:11) és sece-00026 (G2048, Ez 36:2). A többi tizenkettő géppel nem fogható meg:
+  - a régi alak valódi vagy valószínű, de a Macula a héber szót nem párosítja a görög szóval: sece-00022 (G1410, Jer 5:4), sece-00024 (G1658, Jer 29:2), sece-00045 (G4128, Zsolt 10:4), sece-00050 (G4383, Jer 9:25, 25:23, 49:32); a sece-00046-nál (G4133, 5Móz 32:39) párosítja, de más szótővel (עִמָּד);
+  - a régi alak hibás, az új nem igazolt: sece-00060 (G0093), sece-00080 (G2309), sece-00091 (G3474);
+  - csak az indok volt téves, a csere változatlanul újra bement: sece-00038 (G3310), sece-00066 (G0877), sece-00073 (G1587), sece-00105 (G4745).
+- A KI23.2 száz élő sorából az 1. körben egy sem akad fenn. A 2. körben, a saját tanúhelyükkel, öt nem eldönthető: sece-00008, sece-00009, sece-00043, sece-00064, sece-00082.
 
 ## Mért tanú (D62)
 

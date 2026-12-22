@@ -1,0 +1,5 @@
+# A `regi_proba` mező bevezetése (2026-12-22) előtt készült csere-listák ZÁRT felsorolása: csak az itt álló fájlok `dontes=csere` soraihoz nem kell a régi alak próbája. Új sor nem vehető fel. sha1: a fájl LF-sorvégű bájtjaié; ha a fájl változik vagy hiányzik, a mentesség megszűnik.
+fajl	sha1	megjegyzes
+naplok/THAYER_DONTESEK/elveszett_elem.tsv	1b090685c12935abd5994fafa7fbff77c09e1c68	KI23.10
+naplok/THAYER_DONTESEK/glossza.tsv	b617ae16c2d64f3d119dca30eaab4da904b41275	KI23.10
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	bac4131adeadb53b9e72284123087b5a2fa32182	KI23.10
