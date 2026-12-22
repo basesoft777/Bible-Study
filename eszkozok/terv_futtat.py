@@ -18,7 +18,8 @@ Használat:
 A szál elhagyható: alapértéke az egyetlen szál, amelynek van nem kész, nem elvetett, szerepes sora (több: felsorolás, kilépés 2).
 
 A `szabad --taskok` gazdánként egy indítást ad (`title`, `model`, `effort`, `context`, `use_worktree`, `background` és egy legfeljebb
-`inditas_fugges_or.PROMPT_MAX` karakteres `prompt`); a task élő állapota az ágból és a PR-ból jön (`fut`, `beolvadt`: nem szabad). A
+`inditas_fugges_or.PROMPT_MAX` karakteres `prompt`); a task élő állapota az ágból és a PR-ból jön (`fut`, `beolvadt`, gh/git hibánál
+`ismeretlen`: nem szabad; a `fut` / `ismeretlen` task írható útja foglalt). A
 `brief` a teljes task-szerződést a táblákból adja (gh és fetch nélkül); a task-tábla az egyetlen forrás (KU12.3).
 
 A `kesz --pr N[,N]` a PR-ok diffjének uniójára és a merge-commit tiszta worktree-jére ítél (KU12.1); a `--merge SHA[,SHA]` ugyanez
@@ -127,15 +128,25 @@ def gh_beolvadt_prok(ag, gyoker=GYOKER):
         return None
 
 
-def gh_task_prok(gyoker=GYOKER):
-    """Minden PR [{'number', 'state', 'headRefName', 'mergedAt'}] egyetlen hívásban; None, ha a hívás hibázott."""
-    r = _futtat(['gh', 'pr', 'list', '--state', 'all', '--json', 'number,state,headRefName,mergedAt', '--limit', '300'], gyoker, idokorlat=60)
+def _gh_pr_lista(szuro, gyoker):
+    """`gh pr list --state all` a szűrővel: [{'number', 'state', 'headRefName', 'mergedAt'}]; None, ha a hívás hibázott."""
+    r = _futtat(['gh', 'pr', 'list', '--state', 'all', '--json', 'number,state,headRefName,mergedAt'] + szuro, gyoker, idokorlat=60)
     if r is None or r[0] != 0:
         return None
     try:
         return [dict(x, number=int(x['number'])) for x in json.loads(r[1])]
     except (ValueError, KeyError, TypeError):
         return None
+
+
+def gh_task_prok(gyoker=GYOKER):
+    """A legutóbbi 300 PR egyetlen hívásban (gyorsító); ami ebből kimarad, azt ágonként a `gh_ag_prok` pótolja."""
+    return _gh_pr_lista(['--limit', '300'], gyoker)
+
+
+def gh_ag_prok(ag, gyoker=GYOKER):
+    """Az ág fejű összes PR; None, ha a hívás hibázott."""
+    return _gh_pr_lista(['--head', ag], gyoker)
 
 
 def ag_lista_mind(gyoker=GYOKER):
@@ -317,7 +328,8 @@ def szerep_sor(szerep, szerepek):
 # Állapotszámítás
 # ---------------------------------------------------------------------------
 class Futtato:
-    def __init__(self, gyoker, szal, offline=False, gh=None, ag=None, ghlista=None, most=None, taskpr=None, taskag=None):
+    def __init__(self, gyoker, szal, offline=False, gh=None, ag=None, ghlista=None, most=None, taskpr=None, taskag=None,
+                 taskagpr=None):
         self.gyoker = gyoker
         self.szal = szal
         self.offline = offline
@@ -326,6 +338,7 @@ class Futtato:
         self._ghlista = ghlista or (lambda a: gh_beolvadt_prok(a, gyoker))
         self._taskpr = taskpr or (lambda: gh_task_prok(gyoker))
         self._taskag = taskag or (lambda: ag_lista_mind(gyoker))
+        self._taskagpr = taskagpr or (lambda a: gh_ag_prok(a, gyoker))
         self._task_gyorsitotar = {}
         self.most = most or datetime.datetime.now(datetime.timezone.utc)
         self._lista_gyorsitotar = {}
@@ -448,8 +461,9 @@ class Futtato:
         return self._task_gyorsitotar[kulcs]
 
     def task_elo(self, task):
-        """None, vagy {'kod': 'fut'|'beolvadt', 'reszlet'}. A task ága a `task_ag_elotag`, utána `-` vagy a név vége.
-        Sorrend: nyitott PR, beolvadt PR, PR nélkül friss ág; egyébként (és offline) None: a táblai állapot érvényes."""
+        """None, vagy {'kod': 'fut'|'beolvadt'|'ismeretlen', 'reszlet'}. A task ága a `task_ag_elotag`, utána `-` vagy a név vége.
+        Sorrend: nyitott PR, beolvadt PR, PR nélkül friss ág; egyébként (és offline) None: a táblai állapot érvényes.
+        gh/git hiba: `ismeretlen` (nem szabad). A létező task-ág, amelyhez a PR-listában nincs PR, ágonként kérdez rá."""
         if self.offline:
             return None
         elotag = task_ag_elotag(self.szal, task)
@@ -457,16 +471,26 @@ class Futtato:
         def illik(nev):
             return nev == elotag or nev.startswith(elotag + '-')
 
-        prok = self._egyszer('pr', self._taskpr, 'a gh pr list hibázott: a taskok PR-állapota ismeretlen') or []
+        prok = self._egyszer('pr', self._taskpr, 'a gh pr list hibázott: a taskok PR-állapota ismeretlen')
+        agak = self._egyszer('ag', self._taskag, 'a git for-each-ref hibázott: a taskok ágállapota ismeretlen')
+        if prok is None or agak is None:
+            mi = '/'.join(n for n, v in (('gh', prok), ('git', agak)) if v is None)
+            return {'kod': 'ismeretlen', 'reszlet': '%s-hiba' % mi}
         prok = [p for p in prok if illik(p.get('headRefName') or '')]
+        sajat = [a for a in agak if illik(a['nev'])]
+        for nev in sorted({a['nev'] for a in sajat} - {p.get('headRefName') for p in prok}):
+            potlas = self._egyszer('pr ' + nev, lambda: self._taskagpr(nev),
+                                   'a gh pr list hibázott az ágnál (%s): a task PR-állapota ismeretlen' % nev)
+            if potlas is None:
+                return {'kod': 'ismeretlen', 'reszlet': 'gh-hiba: ág %s' % nev}
+            prok += potlas
         nyitott = sorted(p['number'] for p in prok if p.get('state') == 'OPEN')
         if nyitott:
             return {'kod': 'fut', 'reszlet': 'PR %s' % ', '.join('#%s' % n for n in nyitott)}
         beolvadt = sorted(p['number'] for p in prok if p.get('state') == 'MERGED')
         if beolvadt:
             return {'kod': 'beolvadt', 'reszlet': 'PR %s; kesz --pr %s' % (', '.join('#%s' % n for n in beolvadt), ','.join(str(n) for n in beolvadt))}
-        agak = self._egyszer('ag', self._taskag, 'a git for-each-ref hibázott: a taskok ágállapota ismeretlen') or []
-        if any(self.friss(a['utolso']) for a in agak if illik(a['nev'])):
+        if any(self.friss(a['utolso']) for a in sajat):
             return {'kod': 'fut', 'reszlet': 'ág, PR nélkül'}
         return None
 
@@ -628,16 +652,25 @@ def _task_lepese(task):
     return m.group(1) if m else None
 
 
-def task_halmaz(tabla, szal, lepes):
+def _task_atfed(a, b):
+    """Két task-sor írható útjainak átfedése."""
+    return any(_ut_atfed(u, v) for u in _ut_lista(a['irhato']) for v in _ut_lista(b['irhato']))
+
+
+def task_halmaz(tabla, szal, lepes, elo=None):
     """A lépés taskjainak {'szabad', 'var', 'kesz'} képe és a lépés task-sorai; None, ha a lépésnek nincs taskja.
 
     Egy nyitott task akkor szabad, ha minden fugg-je kesz (másik lépés taskja is lehet). A szabad taskokból a tábla
     sorrendjében, mohón épül a párhuzam-halmaz: a task bekerül, ha az írható útjai nem fedik a már bent lévőkét;
-    különben átfedés: <task>. A kesz taskok a kesz listába kerülnek, az elvetve taskok sehol nem szerepelnek."""
+    különben átfedés: <task>. A kesz taskok a kesz listába kerülnek, az elvetve taskok sehol nem szerepelnek.
+    Az `elo` ({task: task_elo}) `fut` / `ismeretlen` taskjainak írható útja foglalt: a vele átfedő, nem élő szabad task
+    a var-ba kerül (átfedés: <task> (fut))."""
     sorok = [t for t in tabla if t['szal'] == szal and _task_lepese(t['task']) == lepes]
     if not sorok or all(t['allapot'] == 'elvetve' for t in sorok):
         return None   # nincs task, vagy minden taskja `elvetve`: a lépés úgy jelenik meg, mintha nem volna taskja
     allapot = {(t['szal'], t['task']): t['allapot'] for t in tabla}
+    elo = elo or {}
+    foglalt = _foglalt_taskok(sorok, elo)
     szabad, var, kesz, bent = [], {}, [], []
     for t in sorok:
         if t['allapot'] == 'elvetve':
@@ -649,14 +682,23 @@ def task_halmaz(tabla, szal, lepes):
         if akadaly is not None:
             var[t['task']] = akadaly
             continue
-        utak = _ut_lista(t['irhato'])
-        utkozo = next((b['task'] for b in bent if any(_ut_atfed(u, v) for u in utak for v in _ut_lista(b['irhato']))), None)
+        if t['task'] not in elo:
+            fut = next((x for x in foglalt if _task_atfed(t, x)), None)
+            if fut is not None:
+                var[t['task']] = 'átfedés: %s (%s)' % (fut['task'], elo[fut['task']]['kod'])
+                continue
+        utkozo = next((b['task'] for b in bent if _task_atfed(t, b)), None)
         if utkozo is not None:
             var[t['task']] = 'átfedés: %s' % utkozo
             continue
         bent.append(t)
         szabad.append(t['task'])
     return {'szabad': szabad, 'var': var, 'kesz': kesz}, sorok
+
+
+def _foglalt_taskok(sorok, elo):
+    """A nyitott, élő `fut` / `ismeretlen` task-sorok: az írható útjuk foglalt."""
+    return [t for t in sorok if t['allapot'] == 'nyitott' and elo.get(t['task'], {}).get('kod') in ('fut', 'ismeretlen')]
 
 
 def task_prompt_sorok(halmaz, sorok, szal):
@@ -802,12 +844,16 @@ def task_csoportok(tabla, halmaz, sorok, elo):
 
     A csoport a párhuzam-halmaz taskjai a `gazda` szerint. A lánc ugyanannak a lépésnek azok a `nyitott`, nem szabad, nem
     élő taskjai, amelyeknek ugyanaz a gazdája, és minden nem-`kesz` függése a csoportban vagy a láncban van (bővülésig);
-    az átfedés miatt váró task csak akkor, ha az átfedő task is a csoportban vagy a láncban van."""
+    az átfedés miatt váró task csak akkor, ha az átfedő task is a csoportban vagy a láncban van.
+    Nem kerül a láncba, amelynek írható útja átfed egy MÁS csoportba induló (szabad vagy lánc-) taskéval, illetve egy
+    `fut` / `ismeretlen` taskéval: a `halmaz['var']`-beli oka ekkor `átfedés: <task>` (a kapott dict módosul)."""
     sor_szerint = {t['task']: t for t in sorok}
     allapot = {(t['szal'], t['task']): t['allapot'] for t in tabla}
     csoportok = {}
     for task in halmaz['szabad']:
         csoportok.setdefault(sor_szerint[task]['gazda'], []).append(task)
+    foglalt = _foglalt_taskok(sorok, elo)
+    indulo = {task: gazda for gazda, csoport in csoportok.items() for task in csoport}   # task -> gazda; a láncokkal bővül
     ki = []
     for gazda, csoport in csoportok.items():
         tagok = set(csoport)
@@ -823,9 +869,17 @@ def task_csoportok(tabla, halmaz, sorok, elo):
                     csatolhato = ok[len('átfedés: '):] in tagok
                 else:
                     csatolhato = all(x in tagok for x in _ut_lista(t['fugg']) if allapot.get((t['szal'], x)) != 'kesz')
-                if csatolhato:
-                    tagok.add(task)
-                    bovult = True
+                if not csatolhato:
+                    continue
+                utkozo = next((n for n, g in indulo.items() if g != gazda and _task_atfed(t, sor_szerint[n])), None)
+                if utkozo is None:
+                    utkozo = next(('%s (%s)' % (x['task'], elo[x['task']]['kod']) for x in foglalt if _task_atfed(t, x)), None)
+                if utkozo is not None:
+                    halmaz['var'][task] = 'átfedés: %s' % utkozo
+                    continue
+                tagok.add(task)
+                indulo[task] = gazda
+                bovult = True
         ki.append((gazda, csoport, [t['task'] for t in sorok if t['task'] in tagok and t['task'] not in csoport]))
     return ki
 
@@ -876,7 +930,7 @@ def taskindito_mezok(f, s, gazda, mind, sorok, szerepek, cimzett, most, keszenle
 
 
 def taskindito(f, s, tabla, halmaz_sorok, szerepek, cimzett, most, keszenlet=False):
-    """(a taskok képe {szabad, var, kesz, fut, beolvadt}, az indítások listája) egy lépésre."""
+    """(a taskok képe {szabad, var, kesz, fut, beolvadt, ismeretlen}, az indítások listája) egy lépésre."""
     halmaz, sorok = halmaz_sorok
     elo = {}
     for t in sorok:
@@ -884,6 +938,8 @@ def taskindito(f, s, tabla, halmaz_sorok, szerepek, cimzett, most, keszenlet=Fal
             e = f.task_elo(t['task'])
             if e:
                 elo[t['task']] = e
+    if elo:   # a párhuzam-halmaz az élő (foglalt) utakkal újraszámolva
+        halmaz = task_halmaz(tabla, s['szal'], s['lepes'], elo)[0]
     szurt = {'szabad': [x for x in halmaz['szabad'] if x not in elo], 'var': halmaz['var']}
     inditasok = []
     for gazda, csoport, lanc in task_csoportok(tabla, szurt, sorok, elo):
@@ -897,16 +953,16 @@ def taskindito(f, s, tabla, halmaz_sorok, szerepek, cimzett, most, keszenlet=Fal
             r['set_session_effort'] = r['mezok']['effort']
         inditasok.append(r)
     kep = {'szabad': szurt['szabad'], 'var': {k: v for k, v in halmaz['var'].items() if k not in elo}, 'kesz': halmaz['kesz']}
-    for kod in ('fut', 'beolvadt'):
+    for kod in ('fut', 'beolvadt', 'ismeretlen'):
         kep[kod] = {k: e['reszlet'] for k, e in elo.items() if e['kod'] == kod}
     return kep, inditasok
 
 
 def taskok_sor(kep):
-    """A `Taskok —` összesítő sor a `--taskok` mód szöveges kimenetében (a `fut` és a `beolvadt` rész csak ha van)."""
+    """A `Taskok —` összesítő sor a `--taskok` mód szöveges kimenetében (a `fut`, `beolvadt`, `ismeretlen` rész csak ha van)."""
     reszek = ['párhuzamosan: %s' % (', '.join(kep['szabad']) or '—'),
               'vár: %s' % (', '.join('%s (%s)' % kv for kv in kep['var'].items()) or '—')]
-    for kod in ('fut', 'beolvadt'):
+    for kod in ('fut', 'beolvadt', 'ismeretlen'):
         if kep[kod]:
             reszek.append('%s: %s' % (kod, ', '.join('%s (%s)' % kv for kv in kep[kod].items())))
     return 'Taskok — %s' % '; '.join(reszek)
@@ -1070,7 +1126,8 @@ def szabad_kimenet(f, cimzett, most, hash_, keszenlet=False, taskok=False):
             if hs is None:
                 continue
             kep, inditasok = taskindito(f, s, tasktabla, hs, szerepek, cimzett, most, keszenlet)
-            if inditasok or not keszenlet:   # készenlétben szabad task nélkül a lépésszintű indítás marad
+            # készenlétben szabad task nélkül a lépésszintű indítás marad, ismeretlen task-állapotnál nem
+            if inditasok or not keszenlet or kep['ismeretlen']:
                 inditok[s['lepes']] = (kep, inditasok)
     ki = []
     if f.figyelmeztetesek:

@@ -624,9 +624,10 @@ class TaskAlap(Alap):
                 fi.write('x\n')
         return g
 
-    def inditas(self, g, offline=True, keszenlet=False, taskpr=None, taskag=None, hamis=None):
+    def inditas(self, g, offline=True, keszenlet=False, taskpr=None, taskag=None, hamis=None, taskagpr=None):
         hamis = hamis or Hamis()
-        f = T.Futtato(g, '241', offline=offline, gh=hamis.gh, ag=hamis.ag, ghlista=hamis.lista, most=MOST, taskpr=taskpr, taskag=taskag)
+        f = T.Futtato(g, '241', offline=offline, gh=hamis.gh, ag=hamis.ag, ghlista=hamis.lista, most=MOST, taskpr=taskpr, taskag=taskag,
+                      taskagpr=taskagpr or (lambda a: []))
         f.szamol_mind()
         szoveg, mezok = T.szabad_kimenet(f, CIMZETT, MOST, None, keszenlet=keszenlet, taskok=True)
         return f, szoveg, mezok
@@ -941,7 +942,79 @@ class EloTaskTeszt(TaskAlap):
         fej = szoveg.split('\n')[0]
         self.assertIn('a gh pr list hibázott', fej)
         self.assertIn('a git for-each-ref hibázott', fej)
-        self.assertEqual(self.lepes(mezok)['taskok']['szabad'], ['K1.1'])
+        rec = self.lepes(mezok)
+        self.assertEqual((rec['taskok']['szabad'], rec['taskok']['ismeretlen'], rec['taskindito']), ([], {'K1.1': 'gh/git-hiba'}, []))
+
+    def test_gh_hiba_ismeretlen_nem_szabad(self):
+        tasks = [task_sor('K1.1'), task_sor('K1.2', fugg='K1.1')]
+        for taskpr, taskag, ok, figy in ((lambda: None, lambda: [], 'gh-hiba', 'a gh pr list hibázott'),
+                                         (lambda: [], lambda: None, 'git-hiba', 'a git for-each-ref hibázott')):
+            _, szoveg, mezok = self.inditas(self.tgyoker(tasks), offline=False, taskpr=taskpr, taskag=taskag)
+            rec = self.lepes(mezok)
+            self.assertEqual((rec['taskok']['szabad'], rec['taskok']['var'], rec['taskindito']), ([], {}, []), ok)
+            self.assertEqual(rec['taskok']['ismeretlen'], {'K1.1': ok, 'K1.2': ok})
+            self.assertEqual(szoveg.split('\n')[0].count(figy), 1)
+            self.assertIn('párhuzamosan: —; vár: —; ismeretlen: K1.1 (%s), K1.2 (%s)' % (ok, ok), szoveg)
+            self.assertNotIn('`prompt`', szoveg)
+
+    def test_keszenletben_ismeretlen_task_nem_indit(self):
+        g = self.tgyoker([task_sor('K2.1')], [sor('K1', hiv='PR #1'), sor('K2', fugg='K1')])
+        _, _, mezok = self.inditas(g, offline=False, keszenlet=True, hamis=Hamis(prok={1: {'state': 'OPEN'}}),
+                                   taskpr=lambda: None, taskag=lambda: [])
+        rec = self.lepes(mezok, 'K2')
+        self.assertEqual((rec['mezok'], rec['taskindito']), (None, []))
+
+    def test_listabol_kimaradt_pr_agankent_potolva(self):
+        tasks = [task_sor('K1.1'), task_sor('K1.2'), task_sor('K1.3'), task_sor('K1.4')]
+        agak = [{'nev': 'claude/f241-k1-%d' % n, 'utolso': REGI} for n in (1, 2, 3)] * 2   # távoli és helyi ref
+        hivasok = []
+
+        def taskagpr(nev):
+            hivasok.append(nev)
+            n = int(nev[-1])
+            return None if n == 3 else [self.pr(n, nev, 'MERGED' if n == 1 else 'OPEN')]
+
+        _, szoveg, mezok = self.inditas(self.tgyoker(tasks), offline=False, taskpr=lambda: [], taskag=lambda: agak, taskagpr=taskagpr)
+        kep = self.lepes(mezok)['taskok']
+        self.assertEqual(kep['beolvadt'], {'K1.1': 'PR #1; kesz --pr 1'})
+        self.assertEqual(kep['fut'], {'K1.2': 'PR #2'})
+        self.assertEqual(kep['ismeretlen'], {'K1.3': 'gh-hiba: ág claude/f241-k1-3'})
+        self.assertEqual(kep['szabad'], ['K1.4'])
+        self.assertEqual(sorted(hivasok), ['claude/f241-k1-%d' % n for n in (1, 2, 3)])
+        self.assertIn('a gh pr list hibázott az ágnál (claude/f241-k1-3)', szoveg.split('\n')[0])
+
+    def test_lanctag_nem_fedhet_mas_csoportot(self):
+        tasks = [task_sor('K1.1'), task_sor('K1.2', fugg='K1.1', irhato='eszkozok/K1_3.py'), task_sor('K1.3', gazda='kulso:x'),
+                 task_sor('K1.4', fugg='K1.2')]
+        _, szoveg, mezok = self.inditas(self.tgyoker(tasks))
+        rec = self.lepes(mezok)
+        self.assertEqual((rec['taskindito'][0]['taskok'], rec['taskindito'][0]['lanc']), (['K1.1'], []))
+        self.assertEqual(rec['taskok']['var'], {'K1.2': 'átfedés: K1.3', 'K1.4': 'K1.2'})
+        self.assertIn('K1.2 (átfedés: K1.3)', szoveg)
+
+    def test_ket_csoport_lanca_nem_fedheti_egymast(self):
+        tasks = [task_sor('K1.1'), task_sor('K1.2', gazda='mérő'),
+                 task_sor('K1.3', fugg='K1.1', irhato='eszkozok/kozos.py'),
+                 task_sor('K1.4', gazda='mérő', fugg='K1.2', irhato='eszkozok/kozos.py')]
+        _, _, mezok = self.inditas(self.tgyoker(tasks))
+        rec = self.lepes(mezok)
+        self.assertEqual([r['lanc'] for r in rec['taskindito']], [['K1.3'], []])
+        self.assertEqual(rec['taskok']['var']['K1.4'], 'átfedés: K1.3')
+
+    def test_futo_task_utja_foglalt(self):
+        # a futó task a táblában a szabad előtt és után; a lánctag sem fedheti
+        tasks = [task_sor('K1.1', irhato='eszkozok/kozos.py'), task_sor('K1.2', irhato='eszkozok/kozos.py'),
+                 task_sor('K1.3', fugg='K1.5', irhato='eszkozok/kozos.py'), task_sor('K1.4', irhato='eszkozok/kozos.py'),
+                 task_sor('K1.5')]
+        _, szoveg, mezok = self.inditas(self.tgyoker(tasks), offline=False, taskpr=lambda: [],
+                                        taskag=lambda: [{'nev': 'claude/f241-k1-2', 'utolso': FRISS}])
+        rec = self.lepes(mezok)
+        self.assertEqual(rec['taskok']['szabad'], ['K1.5'])
+        self.assertEqual(rec['taskok']['var'], {'K1.1': 'átfedés: K1.2 (fut)', 'K1.3': 'átfedés: K1.2 (fut)',
+                                                'K1.4': 'átfedés: K1.2 (fut)'})
+        r, = rec['taskindito']
+        self.assertEqual((r['taskok'], r['lanc']), (['K1.5'], []))
+        self.assertIn('K1.4 (átfedés: K1.2 (fut))', szoveg)
 
     def test_offline_nem_hiv(self):
         def hiba():
