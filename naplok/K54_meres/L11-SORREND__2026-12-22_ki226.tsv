@@ -1,35 +1,35 @@
-# modell: claude-sonnet-5-6 (szamlalo-ellenor utasítás szerint, F241-KI22.6) | a szűkített számláló (heber_sorrend) teljes adaton: 30 pontossági sor (seed=20261223) és az ismert helyek teljessége; „lap” a forrásfájl, „sor” a fájlbeli sorszám | 2026-12-22 | main 46148146e
+# modell: claude-sonnet-5-6 (szamlalo-ellenor utasítás szerint, F241-KI22.6) | a szűkített számláló (heber_sorrend) teljes adaton: 30 pontossági sor (seed=20261224) és az ismert helyek teljessége; „lap” a forrásfájl, „sor” a fájlbeli sorszám | 2026-12-22
 lap	sor	csoport	itelet	reteg	bizonyitek
-adat/bdb_forras_javitas.tsv	45289	L11-SORREND	VALÓDI	adat	TAHOT: 1Móz 1:31 «יוֹם הַשִּׁשִּׁי»; a szövegben «הַשִּׁשִּׁי (הַ)יוֺם», fordítva.
-adat/bdb_forras_javitas.tsv	15203	L11-SORREND	VALÓDI	adat	TAHOT: 2Móz 18:10, Ruth 4:14 «בָּרוּךְ יְהוָה»; a szövegben י׳ áll a בָּרוּךְ előtt, fordítva.
-adat/bdb_forras_javitas.tsv	17702	L11-SORREND	VALÓDI	adat	TAHOT: 5Móz 19:10 «וְהָיָה עָלֶיךָ דָּמִים»; a szövegben az első két szó felcserélt. A helyes olvasat nem a teljes megfordítás (a BDB.lexicon és a javaslat «דָּמִים וְהָיָה עָלָיךָ» alakja is rossz).
-adat/bdb_forras_javitas.tsv	17574	L11-SORREND	VALÓDI	adat	TAHOT: Ézs 6:5 «אוֹי לִי» (az אוֹי megelőzi a לְ-t); a szövegben «לְ אוֺי», fordítva.
-adat/bdb_forras_javitas.tsv	18666	L11-SORREND	VALÓDI	adat	TAHOT: 2Kir 1:2, 8:8 «מֵחֳלִי זֶה»; a szövegben «זֶה חֳלִי», fordítva.
-adat/bdb_forras_javitas.tsv	22305	L11-SORREND	VALÓDI	adat	TAHOT: Jón 3:7 «מִטַּעַם הַמֶּלֶךְ וּגְדֹלָיו»; a szövegben a három elem fordított sorrendben.
-adat/bdb_forras_javitas.tsv	28854	L11-SORREND	VALÓDI	adat	TAHOT: Eszt 1:4 «עֹשֶׁר כְּבוֹד מַלְכוּתוֹ» (מ׳ = מַלְכוּת); a szövegben «מ׳ בְּבוֺד עשֶׁר», fordítva (a ב/כ betűcsere külön hiba).
-adat/bdb_forras_javitas.tsv	45655	L11-SORREND	VALÓDI	adat	TAHOT: 1Kir 10:15 «הָרֹכְלִים», 2Krón 9:14 «הַסֹּחֲרִים»; a kettévágott רִכְּ|לִים darabjai fordított sorrendben állnak («לִים רִכְּ»).
-adat/bdb_forras_javitas.tsv	12489	L11-SORREND	VALÓDI	adat	nyelvtan: a kérdő הֲ … וְאִם szerkezetben a הֲ áll elöl (vö. TAHOT 2Sám 24:13 «הֲתָבוֹא … אִם»); a szövegben «וְאִם … הֲ». A BDB.lexicon «הֲ … וְאִם».
-adat/bdb_forras_javitas.tsv	33263	L11-SORREND	VALÓDI	adat	BDB.lexicon: a címszó «נְתַנְיָ֫הוּ, נְתַנְיָה»; a szövegben fordítva, a vessző a második alak után áll, ami a sorrendcserét mutatja.
-adat/bdb_forras_javitas.tsv	13633	L11-SORREND	VALÓDI	adat	BDB.lexicon: «מֵאוֺתְךָ, מֵאוֺתוֺ» (és ugyanott «אִתִּי, אִתְּךָ, אִתְּכֶם» személy szerinti sorrend); a szövegben fordítva, a vessző a második alak után áll.
-adat/bdb_forras_javitas.tsv	30392	L11-SORREND	VALÓDI	adat	TAHOT: 3Móz 13:12 «לְכָל מַרְאֵה עֵינֵי הַכֹּהֵן»; a szövegben «הַכֹּהֵן עֵינֵי לְכָל־מ׳», fordítva.
-adat/bdb_forras_javitas.tsv	45315	L11-SORREND	VALÓDI	adat	TAHOT: Ézs 51:17 «מִיַּד יְהוָה»; a szövegben י׳ áll a מִיַּד előtt, fordítva.
-adat/bdb_forras_javitas.tsv	13277	L11-SORREND	VALÓDI	adat	TAHOT: 1Móz 8:4 «הָרֵי אֲרָרָט» (א׳ = אֲרָרָט); a szövegben «א׳ הָרֵי», fordítva (a status constructus elöl áll).
-adat/bdb_forras_javitas.tsv	15826	L11-SORREND	VALÓDI	adat	TAHOT: Jób 10:11 «עוֹר וּבָשָׂר … וּבַעֲצָמוֹת»; a szövegben az עצמות került az élre (a «בשׂר,,» kettős vessző is ezt mutatja). A helyes olvasat nem a teljes megfordítás («בשׂר, עור, עצמות» sem egyezik a verssel).
-adat/bdb_forras_javitas.tsv	44133	L11-SORREND	VALÓDI	adat	TAHOT: 2Móz 17:14 «מִתַּחַת הַשָּׁמָיִם» (a וגו׳ az idézet után áll); a szövegben «וגו׳ מִתַּחַת», fordítva. BDB.lexicon egyezik.
-adat/bdb_forras_javitas.tsv	45948	L11-SORREND	VALÓDI	adat	TAHOT: Ez 43:10 «תָּכְנִית»; a kettévágott תָּכְּ|נִיתוֺ darabjai fordítva állnak («נִיתוֺ תָּכְּ»). BDB.lexicon egyezik.
-adat/bdb_forras_javitas.tsv	45782	L11-SORREND	VALÓDI	adat	TAHOT: Zsolt 66:17 «וְרוֹמַם תַּחַת לְשׁוֹנִי» (ת׳ = תַּחַת); a szövegben ת׳ a וְרוֺמַם elé került. A helyes olvasat «וְרוֺמַם ת׳ לְשֹׁנוֺ»; a BDB.lexicon teljes megfordítása itt nem jó.
-adat/bdb_forras_javitas.tsv	46646	L11-SORREND	VALÓDI	adat	BDB.lexicon: «יוּבַל ל» (Hós 10:6), és a szakasz azonos listája ige + ל alakú (itt is fordítva: «לכרמים נשׁכימה», vö. TAHOT Én 7:12 «נַשְׁכִּימָה לַכְּרָמִים»). A vers szórendje (לְאַשּׁוּר יוּבָל) ezt a párt nem dönti el.
-adat/bdb_forras_javitas.tsv	12724	L11-SORREND	VALÓDI	adat	BDB.lexicon: «(for אִינְהוֺן, אִינְהֵין)», hímnem–nőnem rendben; a szövegben fordítva, a vessző a második alak után áll.
-adat/bdb_forras_javitas.tsv	29821	L11-SORREND	VALÓDI	adat	TAHOT: Bír 7:13 «וַיַּהַפְכֵהוּ לְמַעְלָה»; a szövegben «למ׳ ויהפכחו», fordítva (a ח/ה betűhiba külön ügy).
-adat/bdb_forras_javitas.tsv	33417	L11-SORREND	VALÓDI	adat	TAHOT: Józs 2:5 «וַיְהִי הַשַּׁעַר לִסְגּוֹר»; a szövegben «הַשּׁ׳ וַיְהִי לִסְגֹּר», az első két elem felcserélt.
-adat/bdb_forras_javitas.tsv	15725	L11-SORREND	VALÓDI	adat	BDB.lexicon: «(עָלָה, יָצָא or — late — נָפַל)»; a szövegben «יָצָא עָלָה,», a vessző helye (az «or» előtt) a sorrendcserét mutatja. TAHOT nem dönti el.
-adat/bdb_forras_javitas.tsv	22874	L11-SORREND	VALÓDI	adat	BDB.lexicon: «compare אֶלְחָנָן חֲנַנְאֵל»; a szövegben fordítva. Egyetlen tanú (TAHOT, nyelvtan nem dönt); ugyanebben a szakaszban a címszópár («יוֺחָנָן יְהוֺחָנָן,») is bizonyítottan fordított a vessző alapján.
-adat/bdb_forras_javitas.tsv	27568	L11-SORREND	VALÓDI	adat	TAHOT: Én 8:4 «מַה תָּעִירוּ וּמַה תְּעֹרְרוּ»; a szövegben fordítva.
-adat/bdb_forras_javitas.tsv	39174	L11-SORREND	VALÓDI	adat	TAHOT: 1Móz 31:50 «אֱלֹהִים עֵד» (א׳ = אֱלֹהִים, a וגו׳ a végén); a szövegben «א׳ וגו׳ עֵד», az utolsó két elem felcserélt. A helyes olvasat «א׳ עֵד וגו׳», nem a teljes megfordítás.
-adat/bdb_forras_javitas.tsv	30979	L11-SORREND	VALÓDI	adat	BDB.lexicon: «שׁפט מ׳» (1Kir 3:28); a szomszédos tétel «עשׂה מ׳» (TAHOT 1Kir 3:28 «לַעֲשׂוֹת מִשְׁפָּט») ugyanígy fordítva áll a szövegben. A vers «הַמִּשְׁפָּט אֲשֶׁר שָׁפַט» szórendje ezt a párt magában nem dönti el.
-adat/bdb_forras_javitas.tsv	45779	L11-SORREND	ÁLPOZITÍV	-	TAHOT: Én 4:11, Zsolt 10:7, Jób 20:12 «תַּחַת לָשׁוֹן» (ת׳ = תַּחַת, a címszó); a szövegben a ת áll elöl, utána הַלָּשׁוֺן, ez a helyes szórend, csak a geres helye csúszott. A javaslat és a BDB.lexicon («הַלָּשׁוֺן ת») rontaná.
-adat/bdb_forras_javitas.tsv	12194	L11-SORREND	VALÓDI	adat	TAHOT: 3Móz 4:12 «אֶל מִחוּץ לַמַּחֲנֶה» (אֶל־מִחוּץ + לְ); a szövegben «לְ׳ אֶלמִֿחוּץ», fordítva.
-adat/bdb_forras_javitas.tsv	17300	L11-SORREND	VALÓDI	adat	TAHOT: Dán 2:43 «הֵא כְדִי»; a szövegben «דִי כְּ הֵא», fordítva.
+adat/bdb_forras_javitas.tsv	18209	L11-SORREND	VALÓDI	adat	TAHOT: Zsolt 34:3 'ba-JHVH titallel nafsi' (בַּיהוָה תִּתְהַלֵּל נַפְשִׁי): helyes 'בי׳ תִּתְהַלֵּל נַפְשִׁי'; a forrásban נַפְשִׁי áll elöl, תִּתְהַלֵּל a végén.
+adat/bdb_forras_javitas.tsv	36016	L11-SORREND	VALÓDI	adat	TAHOT: 3Móz 20:4 'הַעְלֵם יַעְלִימוּ': helyes 'הַעְלֵם יַע׳ וגו׳'; a forrásban יַע megelőzi a הַעְלֵם-et.
+adat/bdb_forras_javitas.tsv	43393	L11-SORREND	VALÓDI	adat	BDB.lexicon: 'ellipsis of יָד, פָּנִים, or לֵב': a forrásban 'מָּנִים יָד,,' – felcserélt elemek, kettőzött vessző (a מ/פ betűhiba külön ügy).
+adat/bdb_forras_javitas.tsv	44952	L11-SORREND	VALÓDI	adat	TAHOT: Sir 1:14 'נִשְׂקַד עֹל פְּשָׁעַי': helyes 'נִשְׂקַד עֹל פ׳'; a forrás fordított. BDB.lexicon ugyanígy.
+adat/bdb_forras_javitas.tsv	28507	L11-SORREND	VALÓDI	adat	BDB.lexicon: 'מִכְמָס, מִכְמָשׂ see כמס' (a כמס alatti címszó is מִכְמָס = מִכְמָשׂ): a forrásban 'מִכְמָשׂ מִכְמָס,' – felcserélt, elcsúszott vessző.
+adat/bdb_forras_javitas.tsv	12624	L11-SORREND	VALÓDI	adat	BDB.lexicon: 'read probably for אִמְרוּ, אַשְׁרֵי' (TAHOT Ézs 3:11 = MT 3:10: אִמְרוּ a meglévő szó, tehát ez a lecserélendő): a forrásban 'for אַשְׁרֵי אִמְרוּ,' fordított.
+adat/bdb_forras_javitas.tsv	30711	L11-SORREND	VALÓDI	adat	BDB.lexicon: 'מְשׁוֺאָה, מְשֹׁאָה see II. שׁוא', a II. שׁוא alatti címszó sorrendje is ez: a forrásban 'מְשֹׁאָה מְשׁוֺאָה,' fordított.
+adat/bdb_forras_javitas.tsv	45060	L11-SORREND	VALÓDI	adat	TAHOT: 4Móz 21:18 'נְדִיבֵי הָעָם': a forrásban 'הָעָם נְדִיֹב' fordított. BDB.lexicon: 'נְדִיֹב הָעָם'.
+adat/bdb_forras_javitas.tsv	22126	L11-SORREND	VALÓDI	adat	TAHOT: Péld 18:5 'שְׂאֵת פְּנֵי רָשָׁע': a forrásban 'שׂאת רשׁע פני' – רשׁע és פני felcserélve.
+adat/bdb_forras_javitas.tsv	11119	L11-SORREND	VALÓDI	adat	BDB.lexicon: 'as זֶה, דָּא, דִּי, etc.': a forrásban 'דִּי דָּא, זֶה,,' – a háromelemű felsorolás megfordítva, kettőzött vessző.
+adat/bdb_forras_javitas.tsv	10895	L11-SORREND	VALÓDI	adat	BDB.lexicon: 'suffix אֲבוֺתַי (אֲבֹתַי, אֲבוֺתָ֑י)': a forrásban '(אֲבוֺתָ֑י אֲבֹתַי,)' – felcserélt elemek, elcsúszott vessző.
+adat/bdb_forras_javitas.tsv	24394	L11-SORREND	VALÓDI	adat	TAHOT: Neh 13:23 'הֹשִׁיבוּ נָשִׁים אַשְׁדֳּדִיּוֹת': a forrás a teljes hármast fordítva adja. BDB.lexicon helyes sorrendű.
+adat/bdb_forras_javitas.tsv	16062	L11-SORREND	VALÓDI	adat	TAHOT: Jób 1:3 sorrendje צֹאן … בָקָר … אֲתוֹנוֹת, vagyis 'צאן, בקר, אתנות' (BDB.lexicon is): a forrásban 'אתנות בקר, צאן,' fordított.
+adat/bdb_forras_javitas.tsv	25926	L11-SORREND	VALÓDI	adat	TAHOT: Ez 21:14 (MT 21:19) 'הַךְ כַּף אֶל כָּף': helyes 'הִכָּה כַּף אֶל כַּף' (BDB.lexicon is); a forrás fordított.
+adat/bdb_forras_javitas.tsv	30236	L11-SORREND	VALÓDI	adat	TAHOT: 1Móz 43:15, Józs 24:4 'יָרְדוּ מִצְרַיִם': helyes ige + 'מצרימה'; a forrásban a helynév áll elöl (a יָדַד/ירד betűhiba külön ügy).
+adat/bdb_forras_javitas.tsv	30125	L11-SORREND	VALÓDI	adat	TAHOT: 5Móz 6:25 'לַעֲשׂוֹת אֶת כָּל הַמִּצְוָה': helyes 'עשׂ׳ המ׳'; a forrásban 'המ ׳עשׂח' fordított. BDB.lexicon is így.
+adat/bdb_forras_javitas.tsv	44000	L11-SORREND	VALÓDI	adat	TAHOT: 5Móz 12:5 'לָשׂוּם אֶת שְׁמוֹ שָׁם', 12:11 'לְשַׁכֵּן שְׁמוֹ שָׁם': helyes 'אֶת־שְׁמוֺ שָׁם'; a forrás fordított. BDB.lexicon is így.
+adat/bdb_forras_javitas.tsv	24294	L11-SORREND	VALÓDI	adat	BDB.lexicon: 'Mandean עת, עית, לאיית': a forrásban 'לאיית עית, עת,,' – a felsorolás megfordítva, kettőzött vessző.
+adat/bdb_forras_javitas.tsv	46706	L11-SORREND	VALÓDI	adat	TAHOT: 5Móz 22:14 'מָצָאתִי לָהּ', 1Sám 13:22 'וַתִּמָּצֵא לְשָׁאוּל': az ige megelőzi a ל-t, helyes 'מצא לְ' (BDB.lexicon is); a forrás fordított.
+adat/bdb_forras_javitas.tsv	25991	L11-SORREND	VALÓDI	adat	TAHOT: 3Móz 17:11 'כִּי הַדָּם הוּא בַּנֶּפֶשׁ יְכַפֵּר': a forrás a teljes mondatot fordítva adja. BDB.lexicon helyes sorrendű.
+adat/bdb_forras_javitas.tsv	19653	L11-SORREND	VALÓDI	adat	BDB.lexicon: 'with accusative שׂק, שׂקים' (egyes, majd többes): a forrásban 'שׂקים שׂק,' – felcserélt, elcsúszott vessző.
+adat/bdb_forras_javitas.tsv	39384	L11-SORREND	VALÓDI	adat	nyelvtan: arámi szerkezet 'לקבל זנה זי' (elöljáró + mutató névmás + vonatkozó), BDB.lexicon is így: a forrásban 'זי זנה לקבל' fordított.
+adat/bdb_forras_javitas.tsv	31332	L11-SORREND	VALÓDI	adat	TAHOT: Zsolt 89:39 'זָנַחְתָּ וַתִּמְאָס': helyes 'זָנַח, מָאַס' (BDB.lexicon is); a forrásban 'מָאַס זָנַח,' fordított.
+adat/bdb_forras_javitas.tsv	18932	L11-SORREND	VALÓDI	adat	TAHOT: Jer 15:4 'וּנְתַתִּים לְזַעֲוָה': helyes 'וּנְתַתִּים לְז׳ וגו׳'; a forrásban לְז megelőzi (a sor a 2. előfordulás, 24:9, ugyanaz a szórend).
+adat/bdb_forras_javitas.tsv	19296	L11-SORREND	VALÓDI	adat	nyelvtan: birtokos szerkezet: 'begotten in Babylon' = זְרוּעַ בָּבֶל (part. constr. + helynév), BDB.lexicon is: a forrásban 'בָּבֶל זְרוּעַ' fordított.
+adat/bdb_forras_javitas.tsv	41029	L11-SORREND	VALÓDI	adat	TAHOT: Ézs 51:1 'מְבַקְשֵׁי יְהוָה': helyes 'מְבַקְשֵׁי י׳'; a forrásban 'י ׳מְבַקְשֵׁי' fordított.
+adat/bdb_forras_javitas.tsv	45274	L11-SORREND	VALÓDI	adat	TAHOT: 2Krón 29:17 'וּבְיוֹם שִׁשָּׁה עָשָׂר': helyes 'יוֺם שׁ׳ ע׳'; a forrásban שׁ megelőzi a יוֺם-ot (a lapon 29:27 hivatkozás áll, a vers a 29:17).
+adat/bdb_forras_javitas.tsv	12945	L11-SORREND	VALÓDI	adat	nyelvtan: status constructus: 'edge or brink of water' = ספר מים, BDB.lexicon is: a forrásban 'מים ספר' fordított.
+adat/bdb_forras_javitas.tsv	19702	L11-SORREND	VALÓDI	adat	TAHOT: Zsolt 103:5 'תִּתְחַדֵּשׁ כַּנֶּשֶׁר נְעוּרָיְכִי': a forrásban נְעוּרָ֑יְכִי és כַּנֶּשֶׁר felcserélve. BDB.lexicon helyes sorrendű.
+adat/bdb_forras_javitas.tsv	31007	L11-SORREND	VALÓDI	adat	TAHOT: Jer 21:12 'דִּינוּ לַבֹּקֶר מִשְׁפָּט וְהַצִּילוּ': helyes 'דין מ׳ והציל' (BDB.lexicon is); a forrásban מ és דין felcserélve.
 adat/bdb_forras_javitas.tsv	11169	L11-SORREND	MEGTALÁLT	generátor	ismert hely (KI15 H17, HAMART-001:1394): TAHOT 1Móz 2:7: עָפָר מִן הָאֲדָמָה; a forrás `מִןהָֿא ׳עָפָד` fordított; a hely a teljes listában `jelolt` sorként áll
 adat/bdb_forras_javitas.tsv	11176	L11-SORREND	MEGTALÁLT	generátor	ismert hely (KI15 H18, HAMART-001:1398): TAHOT 1Móz 1:25: רֶמֶשׂ הָאֲדָמָה; a forrás `הָא ׳רֶמֶס` fordított; a hely a teljes listában `jelolt` sorként áll
 adat/bdb_forras_javitas.tsv	41669	L11-SORREND	MEGTALÁLT	generátor	ismert hely (KI15 H20, HAMART-001:1709): TAHOT 1Sám 29:7: רָע בְּעֵינֵי סַרְנֵי פְלִשְׁתִּים; a forrás a tükörsorrend; a hely a teljes listában `jelolt` sorként áll
