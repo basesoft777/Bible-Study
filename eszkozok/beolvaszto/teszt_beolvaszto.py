@@ -2,12 +2,15 @@
 """A közös beolvasztó ellenőrzője (F241-KI23.1).
 
   python eszkozok/beolvaszto/teszt_beolvaszto.py                   minden teszt
+  python eszkozok/beolvaszto/teszt_beolvaszto.py TESZTNEV [...]    csak a megnevezettek (párhuzamos futtatáshoz)
   python eszkozok/beolvaszto/teszt_beolvaszto.py --terv MAPPA      a mappa csere-terveinek ellenőrzése (KI23.10)
 
 A tesztek ideiglenes git-repóban, kis táblákkal, a valódi motorral és CLI-vel futnak; a repót nem írják.
 `--terv`: a mappa `*.tsv` fájljai a csere-oszlopok + `dontes` (csere / elvetve / nyitott) és `csoport`. A `csere`
 sorok átmennek a tanúkapun és a mai adatra illeszkednek (szárazon, fájlnév- és sorrendben egymásra épülve); a
 `nyitott` és `elvetve` sornak van `indok`-a, a `nyitott` `tanuk` mezője legalább egy megnézett tanút nevez meg.
+Elhagyható záró oszlop a `cella_hash` (ennek híján a `proveniencia` `cella_sha1=` értéke): ha a fájl bármely sora
+hordoz hash-t, mindegyiknek kell, és a mappa előtti cellára kell illenie.
 """
 import collections
 import contextlib
@@ -44,26 +47,59 @@ JO_TANU = 'TAHOT::1Móz 1:1::igazol::%s ;; KAROLI::1Móz 1:1::igazol::Kezdetben 
 # ---------------------------------------------------------------------------
 # A --terv mód
 # ---------------------------------------------------------------------------
+def _elavult_itelet(elotte, r, h):
+    """A `--terv` mód elavulás-őre a mappa feldolgozása előtti táblákhoz mérve: a hiba leírása vagy None."""
+    if not h:
+        return 'üres `cella_hash` (hash-t hordozó fájlban minden sorban kell)'
+    B.tabla_csalad(r['tabla'], r['kulcs'])
+    t = elotte.tabla(r['tabla'])
+    talalat = t.keres_mind(B.kulcs_bont(r['kulcs']))
+    if len(talalat) == 1 and B.cella_hash(t.cella(talalat[0], r['mezo'])) == h:
+        return None
+    return 'elavult ítélet, újraolvasandó: %s %s %s' % (r['tabla'], r['kulcs'], r['mezo'])
+
+
 def terv_ellenoriz(mappa, gyoker=GYOKER):
     """(rendben-e, a kimenet sorai)."""
     fajlok = sorted(glob.glob(os.path.join(glob.escape(mappa), '*.tsv')))
     if not fajlok:
         return False, ['BUKÁS: nincs *.tsv a mappában: %s' % mappa]
     jegyzek = B.Jegyzek.betolt(gyoker)
-    allapot = B.Allapot(B.Tablak(gyoker))
+    allapot, elotte = B.Allapot(B.Tablak(gyoker)), B.Tablak(gyoker)     # `elotte`: a mappa előtti állapot
     hibak, csoportok, ossz = [], collections.defaultdict(collections.Counter), 0
+    figyelmeztetes = []
     for ut in fajlok:
         nev = os.path.basename(ut)
         try:
-            sorok = B.tsv_sorok(B.fajl_bajtok(ut), TERV_OSZLOPOK, nev)
+            sorok = B.tsv_sorok(B.fajl_bajtok(ut), TERV_OSZLOPOK, nev, zaro=('cella_hash',))
         except B.Hiba as e:
             hibak.append(str(e))
             continue
+        hashek = []
         for r in sorok:
+            try:
+                hashek.append(B.sor_hash(r))
+            except B.Hiba as e:
+                hibak.append('%s %d. sor: %s' % (nev, r['_sor'], e))
+                hashek.append(None)
+        kotelezo = any('cella_hash' in r for r in sorok) or any(h != '' for h in hashek)
+        if sorok and not kotelezo:
+            figyelmeztetes.append('figyelmeztetés: %s: nincs cella-hash, az elavulás nem ellenőrizhető' % nev)
+        for r, h in zip(sorok, hashek):
             ossz += 1
             hely = '%s %d. sor' % (nev, r['_sor'])
             dontes = r['dontes']
             csoportok[r['csoport']][dontes] += 1
+            if h is None:
+                continue
+            if kotelezo:
+                try:
+                    baj = _elavult_itelet(elotte, r, h)
+                except B.Hiba as e:
+                    baj = str(e)
+                if baj:
+                    hibak.append('%s: %s' % (hely, baj))
+                    continue
             if dontes == 'csere':
                 try:
                     B.csere_ellenoriz(r, nev)
@@ -71,7 +107,7 @@ def terv_ellenoriz(mappa, gyoker=GYOKER):
                     if not jo:
                         hibak.append('%s: tanúkapu: %s' % (hely, ok))
                         continue
-                    _uj, elut = B.cserek_alkalmazasa(allapot, [r], 'terv', ossz, jegyzek, nev=nev)
+                    _uj, elut = B.cserek_alkalmazasa(allapot, [r], 'terv', ossz, jegyzek, nev=nev, elavulas=False)
                     hibak += ['%s: tanúkapu: %s' % (hely, ok) for _r, ok in elut]
                 except B.Hiba as e:
                     hibak.append('%s: %s' % (hely, e))
@@ -88,7 +124,7 @@ def terv_ellenoriz(mappa, gyoker=GYOKER):
         hibak.append('0 sor a mappában')
     ki = ['csoport %s: %s' % (cs or '(üres)', ', '.join('%s=%d' % x for x in sorted(c.items())))
           for cs, c in sorted(csoportok.items())]
-    ki += ['HIBA ' + h for h in hibak[:100]]
+    ki += figyelmeztetes + ['HIBA ' + h for h in hibak[:100]]
     ki.append('%d sor, %d hiba: %s' % (ossz, len(hibak), 'RENDBEN' if not hibak else 'BUKÁS'))
     return not hibak, ki
 
@@ -1170,6 +1206,894 @@ def test_s_naplo_vedelem():
         assert pillanat(g) == elotte
 
 
+# ---------------------------------------------------------------------------
+# Visszavonás későbbi lánc után (KI23.12)
+# ---------------------------------------------------------------------------
+F_ = B.FORDITASOK
+SZ_ = 'adat/thayer_szakaszok.tsv'
+H_OSZLOPOK = B.CSERE_OSZLOPOK + ('cella_hash',)
+
+
+def _ch(szoveg):
+    """A cella-hash független orákuluma."""
+    return hashlib.sha1(szoveg.encode('utf-8')).hexdigest()
+
+
+def commit(g):
+    _git(g, 'add', '-A')
+    _git(g, 'commit', '-q', '--allow-empty', '-m', 'lepes')
+
+
+def ford(g, strong='G0001', sz='sz1', szotar='Thayer', mezo='forditas_hu'):
+    return cella(g, F_, kulcs(strong, sz, szotar), mezo)
+
+
+def vissza(g, azon, vart=0):
+    n = naplo_ut(g, azon.rsplit('-', 1)[0])
+    kod, ki = cli(g, 'visszavon', n, azon, '--indok', 'x', '--ir')
+    var(kod, ki, vart)
+    return ki
+
+
+def mer(g, *lancok):
+    """Utómérés naplónként és együtt is zöld."""
+    utak = [naplo_ut(g, x) for x in lancok]
+    for u in utak:
+        var(*cli(g, 'utomeres', u))
+    var(*cli(g, 'utomeres', *utak))
+    var(*cli(g, 'visszajatszas', *reversed(utak)))
+
+
+def test_v1_visszavonas_kesobbi_lancok_utan():
+    with ideiglenes_repo() as g:
+        sz2, g2, bdb = kulcs('G0001', 'sz2'), kulcs('G0002', 'sz1'), kulcs('H0001', 'sz1', 'BDB')
+        var(*beolvaszt(g, [cs('beta', 'BETA'), cs('gamma', 'GAMMA')], '--ir'))
+        commit(g)
+        var(*beolvaszt(g, [cs('masik', 'MASIK', k=sz2), cs('kezi', 'KEZI', mezo='allapot')], '--ir', lanc='l2'))
+        commit(g)
+        var(*beolvaszt(g, [cs('elavult', 'ELAVULT', k=g2), cs('magyar', 'MAGYAR', k=bdb)], '--ir', lanc='l3'))
+        commit(g)
+        vissza(g, 'l1-00001')
+        assert ford(g) == ALFA.replace('gamma', 'GAMMA'), ford(g)
+        allas = ford(g, mezo='allapot'), ford(g, sz='sz2'), ford(g, 'G0002'), ford(g, 'H0001', szotar='BDB')
+        assert allas == ('KEZI', 'MASIK szoveg', 'ELAVULT forditas', 'bdb MAGYAR'), allas
+        mer(g, 'l1', 'l2', 'l3')
+        commit(g)
+        var(*beolvaszt(g, [cs('szoveg', 'SZOVEG', k=sz2)], '--ir', lanc='l2'))
+        vissza(g, 'l2-00001')
+        assert ford(g, sz='sz2') == 'masik SZOVEG'
+        mer(g, 'l1', 'l2', 'l3')
+
+
+def test_v2_ugyanaz_a_cella():
+    sz2 = kulcs('G0001', 'sz2')
+    with ideiglenes_repo() as g:
+        eredeti = olvas(g, F_)
+        var(*beolvaszt(g, [cs('beta', 'BETA')], '--ir'))
+        commit(g)
+        var(*beolvaszt(g, [cs('gamma', 'GAMMA')], '--ir', lanc='l2'))
+        commit(g)
+        elotte = pillanat(g)
+        ki = vissza(g, 'l1-00001', vart=2)
+        assert 'későbbi lánc írta ugyanezt a cellát; előbb vond vissza: l2-00001' in ki, ki
+        # a `regi` az idegen lánc utáni szövegre szólna: ütközést kell jelezni, nem `regi`-hibát
+        for sor in (cs('delta', 'DELTA'), cs('GAMMA', 'G')):
+            kod, ki = beolvaszt(g, [sor], '--ir')
+            var(kod, ki, 2)
+            assert 'előbb vond vissza: l2-00001' in ki, ki
+        assert pillanat(g) == elotte
+        vissza(g, 'l2-00001')
+        vissza(g, 'l1-00001')
+        assert olvas(g, F_) == eredeti
+        mer(g, 'l1', 'l2')
+    # az idegen lánc csak egy korábbi cseréjét vonta vissza: nincs élő sora, új láncnév kell
+    with ideiglenes_repo() as g:
+        var(*beolvaszt(g, [cs('beta', 'BETA')], '--ir', lanc='l2'))
+        commit(g)
+        var(*beolvaszt(g, [cs('masik', 'MASIK', k=sz2)], '--ir'))
+        commit(g)
+        vissza(g, 'l2-00001')
+        commit(g)
+        elotte = pillanat(g)
+        kod, ki = beolvaszt(g, [cs('gamma', 'G')], '--ir')
+        var(kod, ki, 2)
+        assert 'l2-00002' in ki and 'új láncnévvel' in ki and 'előbb vond vissza' not in ki, ki
+        assert pillanat(g) == elotte
+        var(*beolvaszt(g, [cs('gamma', 'G')], '--ir', lanc='l3'))
+        mer(g, 'l1', 'l2', 'l3')
+
+
+def _szakasz_csere(regi, uj, sz, mezo='szoveg'):
+    return cs(regi, uj, tabla=SZ_, k='strong=G0001|sorszam=%s' % sz, mezo=mezo)
+
+
+def test_v3_szakasztabla():
+    hsh = lambda g, sz: ford(g, sz=sz, mezo='forras_hash')
+    with ideiglenes_repo() as g:
+        eredeti = olvas(g, F_), olvas(g, SZ_)
+        var(*beolvaszt(g, [_szakasz_csere('second', 'SECOND', 2)], '--ir'))
+        commit(g)
+        var(*beolvaszt(g, [_szakasz_csere('first', 'FIRST', 1)], '--ir', lanc='l2'))
+        commit(g)
+        vissza(g, 'l1-00001')
+        assert (hsh(g, 'sz1'), hsh(g, 'sz2')) == (_h('', 'FIRST section'), _h('1.', 'second section'))
+        mer(g, 'l1', 'l2')
+        vissza(g, 'l2-00001')
+        assert (olvas(g, F_), olvas(g, SZ_)) == eredeti
+        mer(g, 'l1', 'l2')
+    # egy szakasz `szoveg` és `jel` mezője közös hash-t ad: egy egység
+    with ideiglenes_repo() as g:
+        eredeti = olvas(g, F_), olvas(g, SZ_)
+        var(*beolvaszt(g, [_szakasz_csere('second', 'SECOND', 2)], '--ir'))
+        commit(g)
+        var(*beolvaszt(g, [_szakasz_csere('1.', '2.', 2, 'jel')], '--ir', lanc='l2'))
+        commit(g)
+        elotte = pillanat(g)
+        ki = vissza(g, 'l1-00001', vart=2)
+        assert 'előbb vond vissza: l2-00001' in ki and pillanat(g) == elotte, ki
+        kod, ki = beolvaszt(g, [_szakasz_csere('section', 'SECTION', 2)], '--ir')
+        var(kod, ki, 2)
+        assert 'előbb vond vissza: l2-00001' in ki and pillanat(g) == elotte, ki
+        vissza(g, 'l2-00001')
+        vissza(g, 'l1-00001')
+        assert (olvas(g, F_), olvas(g, SZ_)) == eredeti
+        mer(g, 'l1', 'l2')
+
+
+def test_v4_kezi_atiras_idegen_lanc_mellett():
+    with ideiglenes_repo() as g:
+        var(*beolvaszt(g, [cs('beta', 'BETA')], '--ir'))
+        commit(g)
+        var(*beolvaszt(g, [cs('masik', 'MASIK', k=kulcs('G0001', 'sz2'))], '--ir', lanc='l2'))
+        commit(g)
+        mer(g, 'l1', 'l2')
+        tabla = os.path.join(g, 'adat', 'forditasok.tsv')
+        for a, b, resz in (('elavult forditas', 'kezzel atirt', 'kulcs'), ('MASIK szoveg', 'kezzel atirt', 'l2-00001'),
+                           ('BETA', 'Beta', 'kulcs')):
+            regi = _atir(tabla, a, b)
+            elotte = pillanat(g)
+            kod, ki = cli(g, 'utomeres', naplo_ut(g))
+            assert kod == 1 and resz in ki, (a, ki)
+            vissza(g, 'l1-00001', vart=2)
+            assert pillanat(g) == elotte
+            with open(tabla, 'wb') as f:
+                f.write(regi)
+        # az l1 sora az l2 alapjában áll: utólag meghamisítva az l2 minden művelete megáll
+        regi = _atir(naplo_ut(g), 'teszt\tmanual', 'mas\tmanual')
+        elotte = pillanat(g)
+        kod, ki = cli(g, 'utomeres', naplo_ut(g, 'l2'))
+        assert kod == 1 and 'l1 lánc' in ki and 'nem előtagja' in ki, ki
+        ki = vissza(g, 'l2-00001', vart=2)
+        assert 'nem előtagja' in ki and pillanat(g) == elotte, ki
+        with open(naplo_ut(g), 'wb') as f:
+            f.write(regi)
+        mer(g, 'l1', 'l2')
+
+
+def test_v5_parhuzamos_agak():
+    with ideiglenes_repo() as g:
+        eredeti = olvas(g, F_)
+        _git(g, 'checkout', '-q', '-b', 'a')
+        var(*beolvaszt(g, [cs('beta', 'BETA')], '--ir'))
+        commit(g)
+        _git(g, 'checkout', '-q', 'main')
+        _git(g, 'checkout', '-q', '-b', 'b')
+        var(*beolvaszt(g, [cs('elavult', 'ELAVULT', k=kulcs('G0002', 'sz1'))], '--ir', lanc='l2'))
+        commit(g)
+        _git(g, 'checkout', '-q', 'a')
+        _git(g, 'merge', '-q', '--no-ff', '-m', 'merge b', 'b')
+        mer(g, 'l1', 'l2')
+        vissza(g, 'l1-00001')
+        mer(g, 'l1', 'l2')
+        vissza(g, 'l2-00001')
+        assert olvas(g, F_) == eredeti
+        mer(g, 'l1', 'l2')
+
+
+def test_v6_nem_commitolt_sorok():
+    sz2 = kulcs('G0001', 'sz2')
+    with ideiglenes_repo() as g:
+        eredeti = olvas(g, F_)
+        var(*beolvaszt(g, [cs('beta', 'BETA')], '--ir'))
+        commit(g)
+        var(*beolvaszt(g, [cs('masik', 'MASIK', k=sz2)], '--ir', lanc='l2'))
+        mer(g, 'l1', 'l2')
+        vissza(g, 'l1-00001')
+        assert (ford(g), ford(g, sz='sz2')) == (ALFA, 'MASIK szoveg')
+        var(*beolvaszt(g, [cs('gamma', 'GAMMA')], '--ir'))
+        mer(g, 'l1', 'l2')
+        vissza(g, 'l2-00001')
+        vissza(g, 'l1-00003')
+        assert olvas(g, F_) == eredeti
+        mer(g, 'l1', 'l2')
+    with ideiglenes_repo() as g:
+        eredeti = olvas(g, F_)
+        var(*beolvaszt(g, [cs('beta', 'BETA')], '--ir'))
+        var(*beolvaszt(g, [cs('masik', 'MASIK', k=sz2)], '--ir', lanc='l2'))
+        vissza(g, 'l1-00001')
+        mer(g, 'l1', 'l2')
+        vissza(g, 'l2-00001')
+        assert olvas(g, F_) == eredeti
+
+
+@contextlib.contextmanager
+def _linearis_tortenet():
+    """Csak előre haladó történetben, ami egyszer őse volt a HEAD-nek, az is marad: az ős-ellenőrzés git-hívása egyszer
+    fut (a valódi ellenőrzést a `test_q` méri)."""
+    valodi, ose = B.alap_ellenoriz, set()
+
+    def alap(gyoker, sha):
+        if (gyoker, sha) not in ose:
+            valodi(gyoker, sha)
+            ose.add((gyoker, sha))
+    B.alap_ellenoriz = alap
+    try:
+        yield
+    finally:
+        B.alap_ellenoriz = valodi
+
+
+def test_v7_harom_lanc_fuzz():
+    """Rögzített magú véletlen beolvasztás, visszavonás, commit három lánccal: minden lépés vagy tisztán megáll, vagy
+    utána minden napló utómérése zöld; élő sorok nélkül a táblák az eredetiek."""
+    rnd = random.Random(2312)
+    lancok = ('l1', 'l2', 'l3')
+    cellak = [(F_, kulcs('G0001', 'sz1'), 'forditas_hu'), (F_, kulcs('G0001', 'sz2'), 'forditas_hu'),
+              (F_, kulcs('G0002', 'sz1'), 'forditas_hu'), (SZ_, 'strong=G0001|sorszam=1', 'szoveg'),
+              (SZ_, 'strong=G0001|sorszam=2', 'szoveg'), (SZ_, 'strong=G0001|sorszam=2', 'jel'),
+              (SZ_, 'strong=G0002|sorszam=1', 'szoveg')]
+    m = collections.Counter()
+    for _kor in range(3):
+        with ideiglenes_repo() as g, _linearis_tortenet():
+            eredeti = olvas(g, F_), olvas(g, SZ_)
+
+            def naplok():
+                return [naplo_ut(g, x) for x in lancok if os.path.exists(naplo_ut(g, x))]
+
+            def elok():
+                ki = []
+                for u in naplok():
+                    sorok = B.Naplo.olvas(u).sorok
+                    halott = {s['vonatkozik'] for s in sorok if s['fajta'] == 'visszavonas'}
+                    ki += [s['azon'] for s in sorok if s['fajta'] == 'csere' and s['azon'] not in halott]
+                return ki
+
+            def lep(fajta, futtat):
+                elotte = pillanat(g)
+                kod, ki = futtat()
+                if kod:
+                    assert pillanat(g) == elotte, ki
+                    assert 'Traceback' not in ki, ki
+                    m['megallt'] += 1
+                    m['utkozes'] += int('későbbi lánc' in ki)
+                    return False
+                m[fajta] += 1
+                if naplok():
+                    var(*cli(g, 'utomeres', *naplok()))
+                return True
+
+            def visszavonas(azon):
+                return lep('visszavonas', lambda: cli(g, 'visszavon', naplo_ut(g, azon.rsplit('-', 1)[0]), azon,
+                                                      '--indok', 'x', '--ir'))
+
+            for _ in range(16):
+                v = rnd.random()
+                if v < 0.2:
+                    commit(g)
+                    m['commit'] += 1
+                elif v < 0.45 and elok():
+                    visszavonas(rnd.choice(elok()))
+                else:
+                    rel, k, mezo = rnd.choice(cellak)
+                    szoveg = cella(g, rel, k, mezo)
+                    if not szoveg:
+                        continue
+                    p = rnd.randrange(len(szoveg))
+                    regi = szoveg[p:p + rnd.randint(1, 3)]
+                    uj = ''.join(rnd.choice('xyz') for _ in range(rnd.randint(1, 2)))
+                    if regi == uj:
+                        continue
+                    pozik = B.elofordulasok(szoveg, regi)
+                    sor = cs(regi, uj, elof='%d/%d' % (pozik.index(p) + 1, len(pozik)), tabla=rel, k=k, mezo=mezo)
+                    lanc = rnd.choice(lancok)
+                    lep('csere', lambda: beolvaszt(g, [sor], '--ir', lanc=lanc))
+            while elok():
+                sorban = rnd.sample(elok(), len(elok()))
+                assert any(visszavonas(x) for x in sorban), ('elakadt a visszavonás', sorban)
+            assert (olvas(g, F_), olvas(g, SZ_)) == eredeti
+    assert m['csere'] >= 15 and m['visszavonas'] >= 15 and m['utkozes'] >= 3 and m['commit'] >= 5, m
+
+
+# ---------------------------------------------------------------------------
+# Elavulás-őr (KI23.12)
+# ---------------------------------------------------------------------------
+def hbeolvaszt(g, sorok, *args, lanc='l1'):
+    """Beolvasztás `cella_hash` oszlopos csere-fájlból."""
+    return cli(g, 'beolvaszt', csere_fajl(g, sorok, 'h.tsv', H_OSZLOPOK), '--lanc', lanc, *args)
+
+
+def test_w1_egy_elavult_sor():
+    with ideiglenes_repo() as g:
+        elotte = pillanat(g)
+        sorok = [cs('beta', 'BETA', cella_hash=_ch(ALFA)),
+                 cs('masik', 'MASIK', k=kulcs('G0001', 'sz2'), cella_hash=_ch('masik szoveg')),
+                 cs('elavult', 'ELAVULT', k=kulcs('G0002', 'sz1'), tanuk='', cella_hash=_ch('mas szoveg'))]
+        kod, ki = hbeolvaszt(g, sorok, '--ir')
+        var(kod, ki, 1)
+        assert 'elavult=1' in ki and 'tanu_nelkul' not in ki and pillanat(g) == elotte, ki
+        elut = os.path.join(os.path.dirname(g), 'elut.tsv')
+        kod, ki = hbeolvaszt(g, sorok, '--ir', '--elutasitott', elut)
+        var(kod, ki, 1)
+        assert 'elavult=1' in ki, ki
+        assert (ford(g), ford(g, sz='sz2'), ford(g, 'G0002')) == (ALFA.replace('beta', 'BETA'), 'MASIK szoveg',
+                                                                  'elavult forditas')
+        assert len(B.Naplo.olvas(naplo_ut(g)).sorok) == 2
+        with open(elut, encoding='utf-8') as f:
+            assert '\telavult: ' in f.read()
+
+
+def test_w2_azonos_kiindulo_hash():
+    h0 = _ch(ALFA)
+    with ideiglenes_repo() as g:
+        var(*hbeolvaszt(g, [cs('beta', 'b1', cella_hash=h0), cs('b1', 'b2', cella_hash=h0),
+                            cs('b2', 'b3', cella_hash=h0)], '--ir'))
+        assert ford(g) == ALFA.replace('beta', 'b3')
+        mer(g, 'l1')
+    with ideiglenes_repo() as g:
+        elotte = pillanat(g)
+        kod, ki = hbeolvaszt(g, [cs('beta', 'b1', cella_hash=h0),
+                                 cs('b1', 'b2', cella_hash=_ch(ALFA.replace('beta', 'b1')))], '--ir')
+        var(kod, ki, 1)
+        assert 'elavult=1' in ki and pillanat(g) == elotte, ki
+
+
+def test_w3_folytatas_idegen_lanc_es_eltunt_sor():
+    h0, sz2 = _ch(ALFA), kulcs('G0001', 'sz2')
+    with ideiglenes_repo() as g:
+        var(*hbeolvaszt(g, [cs('beta', 'BETA', cella_hash=h0)], '--ir'))
+        var(*hbeolvaszt(g, [cs('gamma', 'GAMMA', cella_hash=_ch(ford(g)))], '--ir'))        # a mai szöveg hash-e
+        var(*hbeolvaszt(g, [cs('delta', 'DELTA', cella_hash=h0)], '--ir'))                  # az alap hash-e
+        assert ford(g) == ALFA.replace('beta', 'BETA').replace('gamma', 'GAMMA').replace('delta', 'DELTA')
+        commit(g)
+        var(*beolvaszt(g, [cs('masik', 'MASIK', k=sz2)], '--ir', lanc='l2'))
+        commit(g)
+        elotte = pillanat(g)
+        kod, ki = hbeolvaszt(g, [cs('szoveg', 'SZOVEG', k=sz2, cella_hash=_ch('masik szoveg'))], '--ir')
+        var(kod, ki, 1)
+        assert 'elavult=1' in ki and 'l2-00001' in ki, ki
+        mai = [cs('szoveg', 'SZOVEG', k=sz2, cella_hash=_ch('MASIK szoveg'))]
+        kod, ki = hbeolvaszt(g, mai, '--ir')
+        var(kod, ki, 2)
+        assert 'új láncnévvel' in ki and 'l2-00001' in ki and pillanat(g) == elotte, ki
+        var(*hbeolvaszt(g, mai, '--ir', lanc='l3'))
+        mer(g, 'l1', 'l2', 'l3')
+        # a sor azóta eltűnt a táblából
+        ut = os.path.join(g, 'adat', 'forditasok.tsv')
+        sorok = B.fajl_bajtok(ut).split(b'\n')
+        with open(ut, 'wb') as f:
+            f.write(b'\n'.join(x for x in sorok if not x.startswith(b'BDB\t')))
+        commit(g)
+        bdb = kulcs('H0001', 'sz1', 'BDB')
+        kod, ki = hbeolvaszt(g, [cs('bdb', 'x', k=bdb, cella_hash=_ch('bdb magyar'))], '--ir', lanc='l4')
+        var(kod, ki, 1)
+        assert 'elavult=1' in ki and 'eltűnt' in ki, ki
+        var(*beolvaszt(g, [cs('bdb', 'x', k=bdb)], '--ir', lanc='l4'), vart=2)              # hash nélkül Hiba marad
+
+
+def test_w4_elutasitott_es_hibas_alak():
+    h0 = _ch(ALFA)
+    with ideiglenes_repo() as g:
+        elut = os.path.join(os.path.dirname(g), 'elut.tsv')
+        var(*hbeolvaszt(g, [cs('beta', 'BETA', tanuk='', cella_hash=h0)], '--ir', '--elutasitott', elut), vart=1)
+        with open(elut, encoding='utf-8') as f:
+            szoveg = f.read()
+        fej, sor = szoveg.split('\n')[1:3]
+        assert tuple(fej.split('\t')) == H_OSZLOPOK + ('okkod',) and sor.split('\t')[-2] == h0, szoveg
+        with open(elut, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(szoveg.replace('\tteszt\t\tteszt\t', '\tteszt\t%s\tteszt\t' % JO_TANU))
+        var(*cli(g, 'beolvaszt', elut, '--lanc', 'l1', '--ir'))
+        assert ford(g) == ALFA.replace('beta', 'BETA')
+        elotte = pillanat(g)
+        for rossz in ('ABC', h0.upper(), h0[:39]):
+            kod, ki = hbeolvaszt(g, [cs('gamma', 'G', cella_hash=rossz)], '--ir')
+            var(kod, ki, 2)
+            assert 'hexa' in ki and pillanat(g) == elotte, ki
+        # érvényes hash mellett a nem illő `regi` listahiba
+        kod, ki = hbeolvaszt(g, [cs('nincsilyen', 'x', cella_hash=_ch(ford(g)))], '--ir')
+        var(kod, ki, 2)
+        assert 'nem 1-szer' in ki and pillanat(g) == elotte, ki
+        # hash nélkül (hiányzó oszlop vagy üres érték) a mai viselkedés, egy jelzősorral
+        kod, ki = beolvaszt(g, [cs('gamma', 'G')], '--ir')
+        var(kod, ki)
+        assert 'cella_hash nélkül jött: 1 sor' in ki, ki
+        kod, ki = hbeolvaszt(g, [cs('delta', 'D', cella_hash='')], '--ir')
+        var(kod, ki)
+        assert 'cella_hash nélkül jött: 1 sor' in ki, ki
+
+
+def test_w5_terv_hash():
+    with ideiglenes_repo() as g:
+        elotte, h0 = pillanat(g), _ch(ALFA)
+
+        def terv(nev, sorok, oszlopok=TERV_OSZLOPOK + ('cella_hash',)):
+            mappa = os.path.join(os.path.dirname(g), nev)
+            os.makedirs(mappa, exist_ok=True)
+            csere_fajl(g, sorok, os.path.join(nev, 't.tsv'), oszlopok)
+            rendben, ki = terv_ellenoriz(mappa, g)
+            return rendben, '\n'.join(ki)
+
+        def s(regi, uj, dontes, h=h0, **tobbi):
+            return dict(cs(regi, uj, **tobbi), dontes=dontes, csoport='A', cella_hash=h)
+        nyitott = s('x', 'y', 'nyitott', tanuk='KAROLI::1Móz 1:1::nem_dont::x')
+        # a hash a mappa feldolgozása előtti állapotra szól: az egymásra épülő sorok is zöldek
+        rendben, ki = terv('jo', [s('beta', 'BETA', 'csere'), s('BETA g', 'B g', 'csere'), nyitott,
+                                  s('x', 'y', 'elvetve')])
+        assert rendben, ki
+        for sor in (dict(nyitott, cella_hash='0' * 40), s('x', 'y', 'elvetve', '0' * 40),
+                    s('beta', 'BETA', 'csere', '0' * 40)):
+            rendben, ki = terv('regi', [sor])
+            assert not rendben and 'elavult ítélet, újraolvasandó' in ki, ki
+        rendben, ki = terv('ures', [s('beta', 'BETA', 'csere'), s('x', 'y', 'elvetve', '')])
+        assert not rendben and '2. sor' not in ki and '3. sor: üres `cella_hash`' in ki, ki
+        rendben, ki = terv('nelkul', [s('beta', 'BETA', 'csere')], TERV_OSZLOPOK)
+        assert rendben and 'nincs cella-hash' in ki, ki
+        assert pillanat(g) == elotte
+
+
+def test_w6_hash_parancs():
+    with ideiglenes_repo() as g:
+        mappa = os.path.dirname(g)
+        oszlopok = B.CSERE_OSZLOPOK + ('okkod',)
+        f = csere_fajl(g, [cs('beta', 'BETA', okkod=''),
+                           cs('masik', 'MASIK', k=kulcs('G0001', 'sz2'), okkod='')], 'k.tsv', oszlopok)
+        bajtok = b'# megjegyzes\n' + B.fajl_bajtok(f)
+        with open(f, 'wb') as fajl:
+            fajl.write(bajtok)
+
+        def olvasott(ut):
+            sorok = [x.split('\t') for x in B.fajl_bajtok(ut).decode('utf-8').split('\n') if x]
+            assert sorok[0] == ['# megjegyzes'] and tuple(sorok[1]) == B.CSERE_OSZLOPOK + ('cella_hash', 'okkod'), sorok
+            return [x[-2] for x in sorok[2:]]
+        kod, ki = cli(g, 'hash', f)
+        var(kod, ki)
+        assert 'sor: 2' in ki and '--ki nélkül' in ki and B.fajl_bajtok(f) == bajtok, ki
+        kesz = os.path.join(mappa, 'kesz.tsv')
+        var(*cli(g, 'hash', f, '--ki', kesz))
+        assert olvasott(kesz) == [_ch(ALFA), _ch('masik szoveg')]
+        var(*beolvaszt(g, [cs('gamma', 'G')], '--ir'))
+        alap, mai = os.path.join(mappa, 'alap.tsv'), os.path.join(mappa, 'mai.tsv')
+        var(*cli(g, 'hash', f, '--ref', 'HEAD', '--ki', alap))
+        var(*cli(g, 'hash', f, '--ki', mai))
+        assert olvasott(alap)[0] == _ch(ALFA) and olvasott(mai)[0] == _ch(ALFA.replace('gamma', 'G'))
+        # meglévő oszlopot nem ír felül: az eltérő sort felsorolja
+        regi = B.fajl_bajtok(kesz)
+        kod, ki = cli(g, 'hash', kesz, '--ki', kesz)
+        var(kod, ki, 1)
+        assert '3. sor' in ki and '4. sor' not in ki and 'eltérő (elavult): 1' in ki and B.fajl_bajtok(kesz) == regi, ki
+        var(*cli(g, 'hash', mai))
+        commit(g)
+        var(*cli(g, 'beolvaszt', mai, '--lanc', 'l2', '--ir'))
+        assert 'BETA' in ford(g) and ford(g, sz='sz2') == 'MASIK szoveg'
+        rossz = _ir(mappa, 'rossz.tsv', [_sor('tabla', 'kulcs'), _sor(F_, kulcs('G0001', 'sz1'))])
+        var(*cli(g, 'hash', rossz), vart=2)
+
+
+def test_w7_proveniencia_hash():
+    h0, sz2 = _ch(ALFA), kulcs('G0001', 'sz2')
+    prov = lambda h: 'manual | cella_sha1=%s | ts=2026-12-22' % h
+    p = lambda h, **tobbi: dict(cs('beta', 'BETA', **tobbi), proveniencia=prov(h))
+    with ideiglenes_repo() as g:
+        elotte = pillanat(g)
+        kod, ki = beolvaszt(g, [p('0' * 40)], '--ir')
+        var(kod, ki, 1)
+        assert 'elavult=1' in ki and pillanat(g) == elotte, ki
+        kod, ki = hbeolvaszt(g, [p('0' * 40, cella_hash=h0)], '--ir')
+        var(kod, ki, 2)
+        assert 'eltérnek' in ki and pillanat(g) == elotte, ki
+        for rossz in ('XYZ', h0.upper(), h0[:39], ''):
+            kod, ki = beolvaszt(g, [p(rossz)], '--ir')
+            var(kod, ki, 2)
+            assert 'hexa' in ki and pillanat(g) == elotte, (rossz, ki)
+
+        # --terv: ha a fájl egy sora hordoz hash-t, mindegyiknek kell
+        def terv(sorok):
+            mappa = os.path.join(os.path.dirname(g), 'terv')
+            os.makedirs(mappa, exist_ok=True)
+            csere_fajl(g, [dict(r, dontes='csere', csoport='A') for r in sorok], os.path.join('terv', 't.tsv'),
+                       TERV_OSZLOPOK)
+            rendben, ki_ = terv_ellenoriz(mappa, g)
+            return rendben, '\n'.join(ki_)
+        masik = cs('masik', 'MASIK', k=sz2)
+        rendben, ki = terv([p(h0), dict(masik, proveniencia=prov(_ch('masik szoveg')))])
+        assert rendben and 'nincs cella-hash' not in ki, ki
+        rendben, ki = terv([p(h0), masik])
+        assert not rendben and 'üres `cella_hash`' in ki, ki
+        rendben, ki = terv([p('0' * 40)])
+        assert not rendben and 'elavult ítélet, újraolvasandó' in ki, ki
+        rendben, ki = terv([p('XYZ')])
+        assert not rendben and 'hexa' in ki, ki
+
+        # a `hash` parancs a proveniencia értékét viszi az oszlopba, nem számol frisset
+        f = csere_fajl(g, [p('0' * 40), masik], 'k.tsv')
+        kesz = os.path.join(os.path.dirname(g), 'kesz.tsv')
+        kod, ki = cli(g, 'hash', f, '--ki', kesz)
+        var(kod, ki, 1)
+        assert 'eltérő (elavult): 1' in ki and '2. sor' in ki, ki
+        sorok = [x.split('\t') for x in B.fajl_bajtok(kesz).decode('utf-8').split('\n') if x]
+        assert [x[-1] for x in sorok[1:]] == ['0' * 40, _ch('masik szoveg')], sorok
+
+        # a naplóba a proveniencia változatlanul megy át
+        kod, ki = beolvaszt(g, [p(h0)], '--ir')
+        var(kod, ki)
+        assert 'cella_hash nélkül' not in ki, ki
+        assert B.Naplo.olvas(naplo_ut(g)).sorok[0]['proveniencia'] == prov(h0)
+        mer(g, 'l1')
+
+
+def test_w8_mar_beirt_sor_hash_sel():
+    """A már beírt cserével azonos, a régi szövegre szóló sor `elavult`, a fájl többi sora bemegy; a mai szövegre szóló
+    hash-sel és hash nélkül az egész fájl megáll, mint eddig."""
+    with ideiglenes_repo() as g:
+        k2, o = kulcs('G0001', 'sz2'), B.CSERE_OSZLOPOK + ('cella_hash',)
+        regi = B.cella_hash(cella(g, 'adat/forditasok.tsv', kulcs('G0001', 'sz1'), 'forditas_hu'))
+        masik = cs('masik', 'MASIK', k=k2, cella_hash=B.cella_hash('masik szoveg'))
+        var(*beolvaszt(g, [cs('beta', 'BETA')], '--ir'))
+        for h in (B.cella_hash(cella(g, 'adat/forditasok.tsv', kulcs('G0001', 'sz1'), 'forditas_hu')), ''):
+            elotte = pillanat(g)
+            kod, ki = cli(g, 'beolvaszt', csere_fajl(g, [cs('beta', 'BETA', cella_hash=h), masik], oszlopok=o),
+                          '--lanc', 'l2', '--ir')
+            var(kod, ki, 2)
+            assert 'már be van írva (l1-00001)' in ki and pillanat(g) == elotte, ki
+        kod, ki = cli(g, 'beolvaszt', csere_fajl(g, [cs('beta', 'BETA', cella_hash=regi), masik], oszlopok=o),
+                      '--lanc', 'l2', '--ir', '--elutasitott', os.path.join(g, 'elut.tsv'))
+        var(kod, ki, 1)
+        assert 'elavult=1' in ki and 'csere: 1' in ki, ki
+        assert cella(g, 'adat/forditasok.tsv', k2, 'forditas_hu') == 'MASIK szoveg'
+        var(*cli(g, 'utomeres', naplo_ut(g), naplo_ut(g, 'l2')))
+
+
+def test_v8_kozben_irt_idegen_lanc():
+    """Az elkészítés és a kiírás között beíró másik lánc: a kiírás előtti friss ellenőrzés megállít."""
+    with ideiglenes_repo() as g:
+        var(*beolvaszt(g, [cs('beta', 'BETA')], '--ir'))
+        _git(g, 'add', '-A')
+        _git(g, 'commit', '-qm', 'l1')
+        e = B.visszavon_keszit(g, naplo_ut(g), 'l1-00001', 'x')
+        var(*beolvaszt(g, [cs('gamma', 'GAMMA')], '--ir', lanc='l2'))
+        elotte = pillanat(g)
+        _hiba_varhato(lambda: B.iras(e), 'l2-00001')
+        assert pillanat(g) == elotte
+
+
+# ---------------------------------------------------------------------------
+# A KI23.12 ellenőri körének javításai
+# ---------------------------------------------------------------------------
+def _allit(kimenet_par, vart, *reszek):
+    """A CLI-hívás kilépési kódja és a kimenet részei."""
+    kod, ki = kimenet_par
+    var(kod, ki, vart)
+    for x in reszek:
+        assert x in ki, (x, ki)
+    return ki
+
+
+def test_v9_kulcsoszlop_idegen_lanc():
+    """Ha egy lánc a másik kulcsában álló oszlopot írta át, mindkét lánc mérhető és visszavonható marad."""
+    tabla = 'konkordancia/TAHOT_kivonat.tsv'
+    tanu = 'KAROLI::1Móz 1:1::igazol::Kezdetben ;; BDB::H0001::igazol::angol'
+    k_strong = 'Igehely=1Móz 1:1|Strong-szám=H7225'
+    for commitolt in (True, False):
+        with ideiglenes_repo() as g:
+            eredeti = olvas(g, tabla)
+            k_szoto = 'Igehely=1Móz 1:1|Szótő=%s' % cella(g, tabla, k_strong, 'Szótő')
+            var(*beolvaszt(g, [cs('beginning', 'start', tabla=tabla, k=k_strong, mezo='Angol tükörfordítás',
+                                  tanuk=tanu)], '--ir'))
+            if commitolt:
+                commit(g)
+            var(*beolvaszt(g, [cs('H7225', 'H7226', tabla=tabla, k=k_szoto, mezo='Strong-szám', tanuk=tanu)], '--ir',
+                           lanc='l2'))
+            commit(g)
+            mer(g, 'l1', 'l2')
+            vissza(g, 'l1-00001')
+            mer(g, 'l1', 'l2')
+            vissza(g, 'l2-00001')
+            assert olvas(g, tabla) == eredeti
+            mer(g, 'l1', 'l2')
+
+
+def _parhuzamos(g, s1, s2, vegso):
+    """l1 az `a`, l2 a `b` ágon ugyanabból az alapból, majd merge; ütközésnél a G0001 sz1 cellába a `vegso` kerül."""
+    alap = olvas(g, F_)
+    _git(g, 'checkout', '-q', '-b', 'a')
+    var(*beolvaszt(g, [s1], '--ir'))
+    commit(g)
+    _git(g, 'checkout', '-q', 'main')
+    _git(g, 'checkout', '-q', '-b', 'b')
+    var(*beolvaszt(g, [s2], '--ir', lanc='l2'))
+    commit(g)
+    _git(g, 'checkout', '-q', 'a')
+    r = subprocess.run(['git', '-C', g, '-c', 'user.name=teszt', '-c', 'user.email=teszt@example.invalid',
+                        '-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=nincs', 'merge', '-q', '--no-ff', '-m',
+                        'merge b', 'b'], capture_output=True)
+    if r.returncode:
+        with open(os.path.join(g, 'adat', 'forditasok.tsv'), 'wb') as f:
+            f.write(alap.replace(ALFA.encode('utf-8'), vegso.encode('utf-8')))
+        commit(g)
+
+
+def test_v10_parhuzamos_agak_azonos_cella():
+    """Párhuzamos ágakon írt cellát egyik lánc sem von vissza: az üzenet ezt mondja, nem küldi őket egymásra."""
+    par = 'párhuzamos ágakon írt cella (l1-00001, l2-00001): egyik lánc sem vonhatja vissza'
+    for vegso, uj1, s2 in ((ALFA.replace('beta', 'BETA').replace('gamma', 'GAMMA'), 'BETA', ('gamma', 'GAMMA')),
+                           (ALFA.replace('beta', 'B').replace('gamma', 'GAMMA'), 'B', ('gamma', 'GAMMA')),
+                           (ALFA.replace('beta', 'BETA'), 'BETA', ('beta', 'BETA'))):
+        with ideiglenes_repo() as g:
+            _parhuzamos(g, cs('beta', uj1), cs(*s2), vegso)
+            assert ford(g) == vegso, ford(g)
+            elotte = pillanat(g)
+            m1, m2 = (cli(g, 'utomeres', naplo_ut(g, x)) for x in ('l1', 'l2'))
+            if s2 == ('beta', 'BETA'):
+                _allit(m1, 1, 'nem áll elő', 'párhuzamos ágakon')
+                _allit(m2, 1, 'nem áll elő', 'párhuzamos ágakon')
+                for azon in ('l1-00001', 'l2-00001'):
+                    ki = vissza(g, azon, vart=2)
+                    assert 'párhuzamos ágakon' in ki and 'előbb vond vissza' not in ki, ki
+            elif uj1 == 'BETA':
+                var(*m1)
+                var(*m2)
+                for azon in ('l1-00001', 'l2-00001'):
+                    ki = vissza(g, azon, vart=2)
+                    assert par in ki and 'előbb vond vissza' not in ki, ki
+                ki = _allit(beolvaszt(g, [cs('delta', 'D')], '--ir'), 2, par)
+                assert 'előbb vond vissza' not in ki, ki
+            else:
+                _allit(m1, 1, 'nem áll elő', 'párhuzamos ágakon')
+                var(*m2)
+                ki = vissza(g, 'l2-00001', vart=2)
+                assert par in ki, ki
+            assert pillanat(g) == elotte
+            var(*beolvaszt(g, [cs('epsilon', 'EPS')], '--ir', lanc='l3'))         # új láncnévvel javítható
+            var(*cli(g, 'utomeres', naplo_ut(g, 'l3')))
+
+
+def _hamis_naplo(g, sor):
+    """Kézzel írt, egysoros idegen napló a HEAD alapra."""
+    ut = naplo_ut(g, 'hamis')
+    os.makedirs(os.path.dirname(ut))
+    teljes = dict(dict.fromkeys(B.NAPLO_OSZLOPOK, ''), azon='hamis-00001', lanc='hamis', tabla=F_,
+                  kulcs=kulcs('G0001', 'sz2'), pozicio='0', indok='x', proveniencia='manual')
+    teljes.update(sor)
+    with open(ut, 'wb') as f:
+        f.write(B.Naplo.uj('hamis', _git(g, 'rev-parse', 'HEAD')).bovitve([teljes]).bajtok)
+
+
+def test_v11_idegen_lanc_tanuja():
+    """A figyelembe vett idegen láncot az utómérés is ellenőrzi, és minden parancs felsorolja."""
+    tabla_ut = lambda g: os.path.join(g, 'adat', 'forditasok.tsv')
+    sor = 'figyelembe vett további láncok: l2'
+    with ideiglenes_repo() as g:
+        ki = _allit(beolvaszt(g, [cs('beta', 'BETA')], '--ir'), 0)
+        assert 'további láncok' not in ki, ki
+        commit(g)
+        ki = _allit(beolvaszt(g, [cs('masik', 'MASIK', k=kulcs('G0001', 'sz2'))], '--ir', lanc='l2'), 0)
+        assert 'további láncok' not in ki, ki                       # l2 alapjában az l1 már benne van
+        for parancs in ('utomeres', 'visszajatszas'):
+            _allit(cli(g, parancs, naplo_ut(g)), 0, sor)
+            ki = _allit(cli(g, parancs, naplo_ut(g), naplo_ut(g, 'l2')), 0)
+            assert 'további láncok' not in ki, ki
+        assert 'csere: 1, ' in cli(g, 'utomeres', naplo_ut(g))[1]
+        _allit(beolvaszt(g, [cs('gamma', 'GAMMA')], '--ir'), 0, sor)
+        _allit(cli(g, 'visszavon', naplo_ut(g), 'l1-00001', '--indok', 'x', '--ir'), 0, sor)
+    with ideiglenes_repo() as g:
+        var(*beolvaszt(g, [cs('beta', 'BETA')], '--ir'))
+        commit(g)
+        _hamis_naplo(g, dict(fajta='csere', mezo='forditas_hu', regi='masik', uj='HAMIS'))
+        _atir(tabla_ut(g), 'masik szoveg', 'HAMIS szoveg')
+        _allit(cli(g, 'utomeres', naplo_ut(g)), 1, 'idegen lánc: hamis-00001: tanúkapu: tanu_nelkul',
+               'figyelembe vett további láncok: hamis', 'csere: 1, ', 'tanúkapun bukott: 0')
+    with ideiglenes_repo() as g:
+        var(*beolvaszt(g, [cs('beta', 'BETA')], '--ir'))
+        commit(g)
+        h = _h('1.', 'second section')
+        _hamis_naplo(g, dict(fajta='szarmaztatott', mezo='forras_hash', regi=h, uj='0' * 40))
+        _atir(tabla_ut(g), h, '0' * 40)
+        _allit(cli(g, 'utomeres', naplo_ut(g)), 1, 'idegen lánc: hamis: visszajátszás:', 'kiváltó nélkül')
+
+
+def test_w9_masodik_elofordulas():
+    """A hash-es második előfordulás megkapja az útmutatást, és hosszabb környezettel bemegy."""
+    h = _ch(ALFA)
+    with ideiglenes_repo() as g:
+        elut = os.path.join(os.path.dirname(g), 'elut.tsv')
+        var(*hbeolvaszt(g, [cs('alfa', 'ALFA', '1/2', cella_hash=h), cs('alfa', 'ALFA', tanuk='', cella_hash=h)],
+                        '--ir', '--elutasitott', elut), vart=1)
+        elotte = pillanat(g)
+        _allit(hbeolvaszt(g, [cs('alfa', 'ALFA', cella_hash=h)], '--ir'), 1, 'elavult: ez a csere már be van írva',
+               'másik előfordulásáról', 'hosszabb környezettel')
+        assert pillanat(g) == elotte
+        var(*hbeolvaszt(g, [cs('alfa delta', 'ALFA delta', cella_hash=h)], '--ir'))
+        assert ford(g) == 'ALFA beta gamma ALFA delta epsilon', ford(g)
+
+
+def test_w10_hash_ki_nem_ir_felul():
+    with ideiglenes_repo() as g:
+        var(*beolvaszt(g, [cs('gamma', 'G')], '--ir'))
+        f = csere_fajl(g, [cs('beta', 'B')])
+        for cel in (os.path.join(g, 'adat', 'forditasok.tsv'), naplo_ut(g), f):
+            elotte, fajl = pillanat(g), B.fajl_bajtok(cel)
+            _allit(cli(g, 'hash', f, '--ki', cel), 2, 'nem ír felül')
+            assert pillanat(g) == elotte and B.fajl_bajtok(cel) == fajl
+        uj = os.path.join(os.path.dirname(g), 'uj.tsv')
+        var(*cli(g, 'hash', f, '--ki', uj))
+        assert os.path.exists(uj)
+
+
+def test_w11_eltunt_sor_beirt_csere():
+    """Már beírt cserével azonos sor, amelynek a táblasora eltűnt: `elavult`, a többi megy; több sorra illő kulcs a
+    fájlnévvel és a sorszámmal áll meg."""
+    bdb, h = kulcs('H0001', 'sz1', 'BDB'), _ch('bdb magyar')
+    with ideiglenes_repo() as g:
+        r = cs('bdb', 'BDB', k=bdb, cella_hash=h)
+        var(*hbeolvaszt(g, [r], '--ir'))
+        commit(g)
+        ut = os.path.join(g, 'adat', 'forditasok.tsv')
+        sorok = B.fajl_bajtok(ut).split(b'\n')
+        with open(ut, 'wb') as f:
+            f.write(b'\n'.join(sorok[:-1] + [x for x in sorok if x.startswith(b'BDB\t')] + sorok[-1:]))
+        commit(g)
+        elotte = pillanat(g)
+        _allit(hbeolvaszt(g, [r], '--ir', lanc='l4'), 2, 'h.tsv 2. sor', '2 sorra illik')
+        assert pillanat(g) == elotte
+        with open(ut, 'wb') as f:
+            f.write(b'\n'.join(x for x in sorok if not x.startswith(b'BDB\t')))
+        commit(g)
+        elut = os.path.join(os.path.dirname(g), 'elut.tsv')
+        _allit(hbeolvaszt(g, [r, cs('beta', 'BETA', cella_hash=_ch(ALFA))], '--ir', '--elutasitott', elut,
+                          lanc='l4'), 1, 'elavult=1', 'a sor eltűnt')
+        assert ford(g) == ALFA.replace('beta', 'BETA')
+
+
+def test_w12_beirt_alaki_sor():
+    """A már beírt alaki sor újra beadva `elavult`, a többi megy; a jogos második alaki csere bemegy."""
+    szoveg = "az 'egy' meg 'egy' szo"
+    with ideiglenes_repo() as g:
+        _atir(os.path.join(g, 'adat', 'forditasok.tsv'), ALFA, szoveg)
+        commit(g)
+        alaki = lambda elof: cs("'egy'", '„egy”', elof, tanuk='ALAKI::idezojel', cella_hash=_ch(szoveg))
+        elut = os.path.join(os.path.dirname(g), 'elut.tsv')
+        var(*hbeolvaszt(g, [alaki('1/2')], '--ir'))
+        _allit(hbeolvaszt(g, [alaki('1/2'), cs('szo', 'SZO', cella_hash=_ch(ford(g)))], '--ir', '--elutasitott', elut),
+               1, 'elavult=1', 'elavult: ez a csere már be van írva (l1-00001)', 'csere: 1, ')
+        assert ford(g) == "az „egy” meg 'egy' SZO", ford(g)
+        var(*hbeolvaszt(g, [alaki('1/1')], '--ir'))                       # a második, azonos alaki csere
+        assert ford(g) == 'az „egy” meg „egy” SZO', ford(g)
+        os.remove(elut)
+        _allit(hbeolvaszt(g, [alaki('1/1'), cs('meg', 'MEG', cella_hash=_ch(ford(g)))], '--ir', '--elutasitott', elut),
+               1, 'elavult=1', 'csere: 1, ')
+        assert ford(g) == 'az „egy” MEG „egy” SZO', ford(g)
+        var(*cli(g, 'utomeres', naplo_ut(g)))
+
+
+def test_v12_nem_commitolt_idegen():
+    """Nem commitolt idegen lánc mellett a tanács a commit: se új láncnév, se visszavonás."""
+    uzenet = 'a(z) l1 lánc sorai nincsenek commitolva: előbb commitold'
+    with ideiglenes_repo() as g:
+        var(*beolvaszt(g, [cs('beta', 'BETA')], '--ir'))
+        elotte = pillanat(g)
+        sorok = [cs('gamma', 'G', cella_hash=_ch(ford(g)))]                 # a mai szöveg hash-e
+        for par in (hbeolvaszt(g, sorok, '--ir', lanc='l2'), beolvaszt(g, [cs('gamma', 'G')], '--ir', lanc='l3')):
+            ki = _allit(par, 2, uzenet)
+            assert 'új láncnévvel' not in ki and 'előbb vond vissza' not in ki, ki
+        assert pillanat(g) == elotte
+        commit(g)
+        var(*beolvaszt(g, [cs('gamma', 'G')], '--ir', lanc='l2'))
+
+
+def test_v13_jel_szoveg_egyseg():
+    """A szakasz másik mezőjét író idegen lánc: az üzenet azt a mezőt nevezi meg, és mondja, hogy egy egység."""
+    jel, szoveg = ('1.', '2.', 'jel'), ('second', 'SECOND', 'szoveg')
+    for idegen, sajat, hash_alap in ((jel, szoveg, 'second section'), (szoveg, jel, '1.')):
+        with ideiglenes_repo() as g:
+            var(*beolvaszt(g, [cs('beta', 'BETA')], '--ir'))
+            commit(g)
+            var(*beolvaszt(g, [_szakasz_csere(idegen[0], idegen[1], 2, idegen[2])], '--ir', lanc='l2'))
+            commit(g)
+            elotte = pillanat(g)
+            sorok = [dict(_szakasz_csere(sajat[0], sajat[1], 2, sajat[2]), cella_hash=_ch(hash_alap)),
+                     cs('masik', 'MASIK', k=kulcs('G0001', 'sz2'), cella_hash=_ch('masik szoveg'))]
+            ki = _allit(hbeolvaszt(g, sorok, '--ir', '--elutasitott', os.path.join(g, 'elut.tsv')), 2,
+                        'a `%s` mezőt írta' % idegen[2], 'egy egység', 'előbb vond vissza: l2-00001')
+            assert 'írta ugyanezt a cellát' not in ki and pillanat(g) == elotte, ki
+
+
+def test_w13_hianyzo_hash():
+    with ideiglenes_repo() as g:
+        f = csere_fajl(g, [cs('beta', 'B', cella_hash='')], 'x.tsv', H_OSZLOPOK)
+        elotte = B.fajl_bajtok(f)
+        ki = _allit(cli(g, 'hash', f), 1, 'hiányzó hash: x.tsv 2. sor', 'eltérő (elavult): 0, hiányzó hash: 1')
+        assert 'elavult: x.tsv' not in ki and B.fajl_bajtok(f) == elotte, ki
+
+
+def _atcimkezett(g, elso, tanu, commitolt=True):
+    """TAHOT, 1Móz 1:1: A sor H0001, B sor H0002, azonos glosszával; l1 beírja az `elso` cserét, l2 eltolja a címkéket
+    (B: H0002 -> H0003, A: H0001 -> H0002)."""
+    tabla = 'konkordancia/TAHOT_kivonat.tsv'
+    ut = os.path.join(g, *tabla.split('/'))
+    sorok = B.fajl_bajtok(ut).decode('utf-8').split('\n')
+    ki = []
+    for x in sorok[1:3]:
+        m = x.split('\t')
+        m[1], m[5] = 'H000%d' % (len(ki) + 1), 'in'
+        ki.append('\t'.join(m))
+    with open(ut, 'wb') as f:
+        f.write('\n'.join([sorok[0]] + ki + sorok[3:]).encode('utf-8'))
+    commit(g)
+    var(*beolvaszt(g, [elso], '--ir'))
+    commit(g)
+    csere = [cs(a, b, tabla=tabla, k='Igehely=1Móz 1:1|Strong-szám=%s' % a, mezo='Rövid jelentés', tanuk=tanu)
+             for a, b in (('H0002', 'H0003'), ('H0001', 'H0002'))]
+    szotok = [m.split('\t')[4] for m in ki]
+    for r, sz in zip(csere, reversed(szotok)):
+        r.update(k='', kulcs='Igehely=1Móz 1:1|Szótő=%s' % sz, mezo='Strong-szám')
+    var(*beolvaszt(g, csere, '--ir', lanc='l2'))
+    if commitolt:
+        commit(g)
+    return tabla
+
+
+CIMKE_TANU = 'KAROLI::1Móz 1:1::igazol::Kezdetben ;; BDB::H0001::igazol::angol'
+
+
+def test_v14_atcimkezett_kulcs_visszavonas():
+    """A régi kulcs ma egy másik sorra illik: a visszavonás után is mindkét lánc mérhető és visszavonható."""
+    with ideiglenes_repo() as g:
+        elso = cs('in', 'IN', tabla='konkordancia/TAHOT_kivonat.tsv', k='Igehely=1Móz 1:1|Strong-szám=H0002',
+                  mezo='Rövid jelentés', tanuk=CIMKE_TANU)
+        _atcimkezett(g, elso, CIMKE_TANU)
+        mer(g, 'l1', 'l2')
+        vissza(g, 'l1-00001')
+        mer(g, 'l1', 'l2')
+        vissza(g, 'l2-00002')
+        vissza(g, 'l2-00001')
+        mer(g, 'l1', 'l2')
+
+
+def test_v15_atcimkezett_kulcs_uj_csere():
+    """Átcímkézett tábla után a meglévő láncba adott csere nem íródhat a kulcs régi sorába: megáll; új lánccal a mai sorba
+    megy. Nem commitolt átcímkézésnél új lánccal is megáll."""
+    o = B.CSERE_OSZLOPOK + ('cella_hash',)
+    for commitolt in (True, False):
+        with ideiglenes_repo() as g:
+            tabla = _atcimkezett(g, cs('beta', 'BETA'), CIMKE_TANU, commitolt)
+            k_uj, k_b = 'Igehely=1Móz 1:1|Strong-szám=H0002', 'Igehely=1Móz 1:1|Strong-szám=H0003'
+            r = cs('in', 'IN', tabla=tabla, k=k_uj, mezo='Rövid jelentés', tanuk=CIMKE_TANU,
+                   cella_hash=B.cella_hash('in'))
+            elotte = pillanat(g)
+            for oszlopok in (o, B.CSERE_OSZLOPOK):
+                for lanc in ('l1',) if commitolt else ('l1', 'l3'):
+                    kod, ki = cli(g, 'beolvaszt', csere_fajl(g, [r], oszlopok=oszlopok), '--lanc', lanc, '--ir')
+                    var(kod, ki, 2)
+                    assert 'a kulcs oszlopát idegen lánc átírta (l2-0000' in ki and pillanat(g) == elotte, ki
+                    assert ('előbb commitold' in ki) == (not commitolt), ki
+            if commitolt:
+                var(*beolvaszt(g, [r], '--ir', lanc='l3'))
+                assert cella(g, tabla, k_uj, 'Rövid jelentés') == 'IN' and cella(g, tabla, k_b, 'Rövid jelentés') == 'in'
+                mer(g, 'l1', 'l2', 'l3')
+
+
+def test_v16_nem_commitolt_meglevo_lanc():
+    """Meglévő láncnál a commit után új láncnév kell: a tanács ezt is mondja, és a tanácsolt út járható."""
+    with ideiglenes_repo() as g:
+        var(*beolvaszt(g, [cs('masik', 'MASIK', k=kulcs('G0001', 'sz2'))], '--ir', lanc='l2'))
+        var(*beolvaszt(g, [cs('beta', 'BETA')], '--ir'))
+        kod, ki = beolvaszt(g, [cs('gamma', 'GAMMA')], '--ir', lanc='l2')
+        var(kod, ki, 2)
+        assert 'előbb commitold; utána a csere új láncnévvel' in ki and 'l1-00001' in ki, ki
+        commit(g)
+        var(*beolvaszt(g, [cs('gamma', 'GAMMA')], '--ir', lanc='l3'))
+        mer(g, 'l1', 'l2', 'l3')
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv[:1] == ['--terv']:
@@ -1185,10 +2109,12 @@ def main(argv=None):
             rendben, ki = False, ['BUKÁS: %s' % e]
         print('\n'.join(ki))
         return 0 if rendben else 1
-    if argv:
-        print('ismeretlen kapcsoló: %s' % ' '.join(argv), file=sys.stderr)
+    mind = {n: f for n, f in sorted(globals().items()) if n.startswith('test_') and callable(f)}
+    ismeretlen = [x for x in argv if x not in mind]
+    if ismeretlen:
+        print('ismeretlen kapcsoló vagy tesztnév: %s' % ' '.join(ismeretlen), file=sys.stderr)
         return 2
-    tesztek = [(n, f) for n, f in sorted(globals().items()) if n.startswith('test_') and callable(f)]
+    tesztek = [(n, f) for n, f in mind.items() if not argv or n in argv]
     bukott = 0
     for nev, f in tesztek:
         try:

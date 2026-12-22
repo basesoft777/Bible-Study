@@ -3,13 +3,17 @@
 """Az illesztési leltár és próba tesztje (F241, KI22.13).
 
 A H7451 esete a `minta/` rögzített részletén fut (a main 23692f109 és a BDB-ág cd1ebe1f3 H7451-sorai), ezért
-akkor is érvényes marad, ha az adat változik vagy az ág megszűnik. A minta a mai illesztő viselkedését rögzíti: ha a
+akkor is érvényes marad, ha az adat változik vagy az ág megszűnik.
+Az `--ertek lapgen_pelda` számlálót ugyanezen a mintán az `Ertek` védi (utolsó sor, a `proba()` hiánya, nincs fájlírás). A minta a mai illesztő viselkedését rögzíti: ha a
 lapgen illesztője javul (KI23.9), a `[0, 0, 0, 0]` elvárást vele együtt kell átírni. Az élő adatot a `H7451Elo` védi.
 """
 import collections
+import contextlib
+import io
 import os
 import sys
 import unittest
+from unittest import mock
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -53,6 +57,56 @@ class H7451(unittest.TestCase):
         _h, u = szakaszszamok('h7451_szakaszok_bdbag.tsv', False)
         self.assertEqual([23, 32, 48, 41], [a[k] for k in NEGY])
         self.assertEqual([0, 0, 0, 0], [u[k] for k in NEGY])
+
+
+class Ertek(unittest.TestCase):
+    """Az `--ertek lapgen_pelda` számláló a rögzített mintán."""
+
+    FAJLOK = {'adat/bdb_szakaszok.tsv': 'h7451_szakaszok_alap.tsv',
+              'adat/bdb_vers_jelentes.tsv': 'h7451_vers_jelentes.tsv'}
+
+    def adatok(self):
+        return (L.csoportosit(minta('h7451_szakaszok_alap.tsv')),
+                {r['Strong_padded']: r['Teljes_szocikk'] for r in minta('h7451_bdb_angol.tsv')},
+                minta('h7451_vers_jelentes.tsv'))
+
+    def futtat(self, *kapcsolok):
+        """(kilépési kód, stdout) a mintán; a `kiir` hívása vagy bármely írásra nyitás hiba."""
+        szak, en, vj = self.adatok()
+        sorok = {'adat/bdb_szakaszok.tsv': [r for l in szak.values() for r in l], 'adat/bdb_vers_jelentes.tsv': vj}
+        nyit = open
+
+        def csak_olvas(fajl, mode='r', *a, **kw):
+            self.assertFalse(set(mode) & set('wax+'), 'írás: %s' % fajl)
+            return nyit(fajl, mode, *a, **kw)
+        ki = io.StringIO()
+        with mock.patch.object(L, 'tsv', lambda rel: sorok[rel]), mock.patch.object(L, 'angol_bdb', lambda: en), \
+                mock.patch.object(L, 'kiir', side_effect=AssertionError('kiir')), \
+                mock.patch('builtins.open', csak_olvas), \
+                mock.patch.object(sys, 'argv', ['leltar.py'] + list(kapcsolok)), contextlib.redirect_stdout(ki):
+            kod = L.main()
+        return kod, ki.getvalue()
+
+    def test_utolso_sor_es_a_proba_hianya(self):
+        import szamlalo_pontossag as SZ
+        h = L.gerinc_pelda(*self.adatok(), False)
+        hiany = len(h) - sum(1 for v in h.values() if v)      # a `proba()` pelda_szocikk sorának vart - tenyleges
+        self.assertEqual(22, hiany)
+        kod, ki = self.futtat('--ertek', 'lapgen_pelda')
+        self.assertEqual(1, kod)
+        self.assertEqual('ÉRTÉK: %d' % hiany, ki.rstrip('\n').split('\n')[-1])
+        self.assertEqual(hiany, SZ.szamlalo_kimenet_ertelmez(ki)[0])
+
+    def test_a_talalatok_visszakovethetok(self):
+        h = L.gerinc_pelda(*self.adatok(), False)
+        t = L.nem_azonositott(*self.adatok())
+        self.assertEqual({k for k, v in h.items() if not v}, {(st, sorszam) for st, sorszam, _h in t})
+        self.assertTrue(all(hiv for _st, _s, hiv in t))
+
+    def test_az_osszevettel_egyutt_tiltott(self):
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as h:
+            self.futtat('--ertek', 'lapgen_pelda', '--osszevet', 'a', 'b')
+        self.assertEqual(2, h.exception.code)
 
 
 class H7451Elo(unittest.TestCase):

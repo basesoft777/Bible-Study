@@ -453,6 +453,28 @@ class KeszTeszt(Gyokeres):
         self.assertIn('NEM 241 KI10.1', sor)
         self.assertIn('írhatón kívül: adat/hibaokok.tsv', sor)
 
+    def test_kotott_ok_allapota(self):
+        # KI16-K: a `--zart` / `--ok` listájú task csak a kötött okok kész állapotával KÉSZ, zöld ellenőrzővel sem másképp
+        g = self.repo()
+        self.vaz_ir(g, tasks=[task_sor('KI10.1', 'eszkozok/a.py,adat/', ellenorzo='python ell.py --zart OK-A,OK-B')])
+        self.git(g, 'add', '-A')
+        self.git(g, 'commit', '-q', '-m', 'kötött task')
+        self.valtoztat(g, 'eszkozok/a.py')
+        okok = '# x\nok_id\tallapot\nOK-A\tkesz\n%s'
+        for b_sor, kesz, resz in (('OK-B\tnyitott\n', False, 'nem kész ok: OK-B (nyitott)'), ('', False, 'OK-B (nincs sora)'),
+                                  ('OK-B\tegyedi\n', True, '2 ok kész')):
+            with self.subTest(b=b_sor):
+                self.ir(g, 'adat/hibaokok.tsv', okok % b_sor)
+                kod, ki, hiba = self.kesz(g, 'KI10.1')
+                self.assertEqual(kod, 0 if kesz else 1, (ki, hiba))
+                self.assertTrue(self.egy_sor(ki).startswith('KÉSZ' if kesz else 'NEM'), ki)
+                self.assertIn(resz, ki)
+
+    def test_kotott_okok_kiolvasasa(self):
+        self.assertEqual(T.kotott_okok('python x.py --kapu --zart A-1,B_2 --alap m'), ['A-1', 'B_2'])
+        self.assertEqual(T.kotott_okok('python x.py --ok A-1 --ok=C'), ['A-1', 'C'])
+        self.assertEqual(T.kotott_okok('python x.py --okos A --ki18-kapu'), [])
+
     def test_t5b_ellenorzo_bukik(self):
         g = self.repo()
         self.valtoztat(g, 'eszkozok/a.py')

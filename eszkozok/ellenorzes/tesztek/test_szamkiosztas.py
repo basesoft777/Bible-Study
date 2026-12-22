@@ -9,6 +9,7 @@ Futtatas a repo gyokerebol:
 """
 
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -186,6 +187,125 @@ class SzamkiosztasTeszt(unittest.TestCase):
 def _git(gy, *args):
     subprocess.check_call(('git', '-c', 'user.email=t@t', '-c', 'user.name=t') + args, cwd=gy,
                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+class HasznalatKeresesTeszt(unittest.TestCase):
+    """e26_helyorzo_hasznalat: a refenkent egyszeri kereses ugyanazt adja, mint a korabbi helyorzonkenti."""
+
+    HELYORZOK = ('DT-F1', 'DT-F1a', 'DT-F1ab', 'DT-F12', 'N-F1', 'D-F1', 'DT-F9', 'DT-F1z2', 'DT-F', 'N-F2x',
+                 'DT-F7')
+
+    def setUp(self):
+        self.gy = tempfile.mkdtemp(prefix='e26_kereses_')
+        self.addCleanup(shutil.rmtree, self.gy, True)
+        self.addCleanup(setattr, SZ, 'ROOT', SZ.ROOT)
+        SZ.ROOT = self.gy
+        SZ._E26_HASZNALAT_GYORSTAR.clear()
+        _git(self.gy, 'init', '-q')
+
+    def _commit(self, fajlok):
+        for nev, tartalom in fajlok.items():
+            ut = os.path.join(self.gy, nev)
+            os.makedirs(os.path.dirname(ut), exist_ok=True)
+            with open(ut, 'wb') as f:
+                f.write(tartalom if isinstance(tartalom, bytes) else tartalom.encode('utf-8'))
+        _git(self.gy, 'add', '-A')
+        _git(self.gy, 'commit', '-q', '-m', 'c')
+
+    def _regi(self, ref, helyorzo):
+        """Az origin/main (2026-12-22) fuggvenyenek masolata, csak osszevetesre."""
+        try:
+            ki = subprocess.check_output(
+                ['git', '-c', 'core.quotePath=false',       # az uj `-z` sem idezi az ekezetes fajlnevet
+                 'grep', '-n', '-I', '-E', r'(^|[^A-Za-z0-9-])%s($|[^A-Za-z0-9-])' % re.escape(helyorzo),
+                 ref, '--', '*.md', '*.tsv'], cwd=self.gy, stderr=subprocess.DEVNULL).decode('utf-8', errors='replace')
+        except (subprocess.CalledProcessError, OSError):
+            return []
+        talalat = []
+        for sor in ki.splitlines():
+            m = re.match(r'^[^:]*:(.+?):(\d+):(.*)$', sor)
+            if not m:
+                continue
+            fajl, szam, szoveg = m.group(1), int(m.group(2)), m.group(3)
+            if (fajl in SZ._E26_KIZART_FAJL or SZ._E26_KIHAGY in szoveg
+                    or fajl.startswith(('konkordancia/', 'generalt_proba/', 'beerkezo/'))):
+                continue
+            talalat.append((fajl, szam))
+        return talalat
+
+    def _egyezik(self, ref):
+        for h in self.HELYORZOK:
+            with self.subTest(ref=ref, helyorzo=h):
+                self.assertEqual(SZ.e26_helyorzo_hasznalat(ref, h), self._regi(ref, h))
+
+    def test_elek_es_egyezes_a_regivel(self):
+        self._commit({
+            'a.md': ('DT-F1 eleje\nvege DT-F1a\nDT-F1ab\n(DT-F1, DT-F1a; DT-F1ab) DT-F1\n'
+                     'xDT-F1 DT-F1-2 -DT-F1 DT-F1- 9DT-F1 DT-F1z2\néDT-F12é _N-F1_ D-F1.\nDT-F9 szamkiosztas-kihagy\n'
+                     'DT-F9\u2028DT-F7 szamkiosztas-kihagy\nDT-F7 \x0c N-F2x\n'),
+            'crlf.tsv': 'a\tDT-F1\r\nDT-F12\r\n',
+            'z/mélyebb név.md': 'DT-F1\n',
+            'nincs_sorveg.md': 'N-F1',
+            'egyeb.txt': 'DT-F1\n',
+            'bin.md': b'\x00DT-F1\n',
+            'konkordancia/k.tsv': 'DT-F1\n',
+            'generalt_proba/g.md': 'DT-F1\n',
+            'beerkezo/b.md': 'DT-F1\n',
+            'al/konkordancia/k.md': 'DT-F1\n',
+            'F30_SZAMOZAS_BRIEF.md': 'DT-F1\n',
+            'adat/szamkiosztas_naplo.tsv': 'DT-F1\n',
+        })
+        self._egyezik('HEAD')
+        hely = SZ.e26_helyorzo_hasznalat('HEAD', 'DT-F1')
+        self.assertEqual([x for x in hely if x[0] == 'a.md'], [('a.md', 1), ('a.md', 4)])
+        self.assertIn(('al/konkordancia/k.md', 1), hely)
+        self.assertEqual({f for f, _ in hely} & {'konkordancia/k.tsv', 'generalt_proba/g.md', 'beerkezo/b.md',
+                                                 'F30_SZAMOZAS_BRIEF.md', 'adat/szamkiosztas_naplo.tsv',
+                                                 'bin.md', 'egyeb.txt'}, set())
+
+    def test_hibas_ref_ures(self):
+        self._commit({'a.md': 'DT-F1\n'})
+        self.assertEqual(SZ.e26_helyorzo_hasznalat('nincs-ilyen', 'DT-F1'), [])
+        self.assertEqual(self._regi('nincs-ilyen', 'DT-F1'), [])
+
+    def test_ket_ref_nem_keveredik_es_a_mozgo_ag_frissul(self):
+        self._commit({'a.md': 'DT-F1\n'})
+        _git(self.gy, 'branch', 'regi_ag')
+        _git(self.gy, 'checkout', '-q', '-b', 'mozgo')
+        self.assertEqual(SZ.e26_helyorzo_hasznalat('mozgo', 'DT-F1'), [('a.md', 1)])
+        self._commit({'a.md': 'semmi\nDT-F1\nDT-F12\n'})
+        self.assertEqual(SZ.e26_helyorzo_hasznalat('mozgo', 'DT-F1'), [('a.md', 2)])
+        self.assertEqual(SZ.e26_helyorzo_hasznalat('regi_ag', 'DT-F1'), [('a.md', 1)])
+        self.assertEqual(SZ.e26_helyorzo_hasznalat('regi_ag', 'DT-F12'), [])
+        self._egyezik('mozgo')
+        self._egyezik('regi_ag')
+
+    def test_kettospontos_fajlnev_neve_nem_talalat(self):
+        """A `git grep` fajlnevben allo `:<szam>:` reszt es az utana allo helyorzot nem veheti tartalomnak.
+        Windowson ilyen nevu fajl nem hozhato letre a lemezen, ezert a fa git-objektumokbol epul."""
+        self._commit({'a.md': 'semmi\n'})
+
+        def git_ki(bemenet, *args):
+            return subprocess.check_output(['git', '-c', 'user.email=t@t', '-c', 'user.name=t'] + list(args),
+                                           cwd=self.gy, input=bemenet).decode('ascii').strip()
+
+        blob = git_ki(b'DT-F1\n', 'hash-object', '-w', '--stdin')
+        fa = git_ki(('100644 blob %s\te:7:DT-F12.md\n' % blob).encode('ascii'), 'mktree')
+        commit = git_ki(b'', 'commit-tree', fa, '-m', 'k')
+        self.assertEqual(SZ.e26_helyorzo_hasznalat(commit, 'DT-F12'), [])
+        self.assertEqual(SZ.e26_helyorzo_hasznalat(commit, 'DT-F1'), [('e:7:DT-F12.md', 1)])
+
+    def test_refenkent_egy_kereses_es_a_valtozas_nem_szivarog(self):
+        self._commit({'a.md': 'DT-F1 DT-F12\n'})
+        hivasok = []
+        eredeti = SZ._e26_grep_sorok
+        self.addCleanup(setattr, SZ, '_e26_grep_sorok', eredeti)
+        SZ._e26_grep_sorok = lambda *a: hivasok.append(a) or eredeti(*a)
+        elso = SZ.e26_helyorzo_hasznalat('HEAD', 'DT-F1')
+        elso.append(('x', 0))
+        SZ.e26_helyorzo_hasznalat('HEAD', 'DT-F12')
+        self.assertEqual(SZ.e26_helyorzo_hasznalat('HEAD', 'DT-F1'), [('a.md', 1)])
+        self.assertEqual(len(hivasok), 1)
 
 
 class E26Teszt(unittest.TestCase):

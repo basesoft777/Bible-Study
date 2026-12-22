@@ -1,0 +1,13 @@
+# GENERÁLT: naplok/THAYER_DONTESEK/mer_modszer.py — F241-KI23.10 módszermérés; kézzel nem szerkesztendő.
+modszer	helyek	jo	arany	ci_also	ci_felso	megjegyzes	proveniencia
+felsorolasos	690	665	96.4	94.7	97.5	fejezet-szűkítés nélkül	scope=F241-KI23.10 meres | forras=adat/thayer_szakaszok.tsv × konkordancia/TAGNT_kivonat.tsv × konkordancia/Macula_gorog.tsv | ts=2026-12-22
+felsorolasos_azonos_fejezet	677	664	98.1	96.7	98.9	a jelölt a megelőző igehely fejezetében	scope=F241-KI23.10 meres | forras=adat/thayer_szakaszok.tsv × konkordancia/TAGNT_kivonat.tsv × konkordancia/Macula_gorog.tsv | ts=2026-12-22
+felsorolasos_azonos_fejezet	662	651	98.3	97.0	99.1	ebből puszta hivatkozás után	scope=F241-KI23.10 meres | forras=adat/thayer_szakaszok.tsv × konkordancia/TAGNT_kivonat.tsv × konkordancia/Macula_gorog.tsv | ts=2026-12-22
+felsorolasos_azonos_fejezet	15	13	86.7	62.1	96.3	ebből zárójeles megjegyzés után	scope=F241-KI23.10 meres | forras=adat/thayer_szakaszok.tsv × konkordancia/TAGNT_kivonat.tsv × konkordancia/Macula_gorog.tsv | ts=2026-12-22
+felsorolasos_azonos_fejezet	23	21	91.3	73.2	97.6	bővebb anyag (, és ; tagolás), megjegyzés után	scope=F241-KI23.10 meres | forras=adat/thayer_szakaszok.tsv × konkordancia/TAGNT_kivonat.tsv × konkordancia/Macula_gorog.tsv | ts=2026-12-22
+felsorolasos_azonos_fejezet	1121	1105	98.6	97.7	99.1	bővebb anyag (, és ; tagolás), puszta után	scope=F241-KI23.10 meres | forras=adat/thayer_szakaszok.tsv × konkordancia/TAGNT_kivonat.tsv × konkordancia/Macula_gorog.tsv | ts=2026-12-22
+felsorolasos_mas_fejezet	13	1	7.7	1.4	33.3	a jelölt más fejezetben	scope=F241-KI23.10 meres | forras=adat/thayer_szakaszok.tsv × konkordancia/TAGNT_kivonat.tsv × konkordancia/Macula_gorog.tsv | ts=2026-12-22
+idezetes	964	842	87.3	85.1	89.3	egyetlen jelölt	scope=F241-KI23.10 meres | forras=adat/thayer_szakaszok.tsv × konkordancia/TAGNT_kivonat.tsv × konkordancia/Macula_gorog.tsv | ts=2026-12-22
+felsorolasos+idezetes	0	0				mindkét módszer egyetlen jelöltet ad	scope=F241-KI23.10 meres | forras=adat/thayer_szakaszok.tsv × konkordancia/TAGNT_kivonat.tsv × konkordancia/Macula_gorog.tsv | ts=2026-12-22
+felsorolasos_azonos_fejezet	50	49	98.0	89.5	99.6	vak ítélő, ismert helyek mintája, eltér: A35	scope=F241-KI23.10 vak | forras=naplok/THAYER_DONTESEK/meres/vak_gepi.tsv × vak_itelet.tsv | ts=2026-12-22
+felsorolasos_azonos_fejezet	15	15	100.0	79.6	100.0	vak ítélő, valódi rések	scope=F241-KI23.10 vak | forras=naplok/THAYER_DONTESEK/meres/vak_gepi.tsv × vak_itelet.tsv | ts=2026-12-22

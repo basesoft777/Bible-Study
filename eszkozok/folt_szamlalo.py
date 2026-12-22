@@ -890,9 +890,11 @@ OKOK = collections.OrderedDict([
 KIVETEL_TABLA = os.path.join('adat', 'hibaok_kivetel.tsv')
 
 
-def kivetelek(gy, ok_id):
-    """A kivétellista (`adat/hibaok_kivetel.tsv`, SEMA 2.93) kulcsai az adott okra: a nyers forrásban álló, szándékosan nem
-    javított találatok azonosítói (a számláló találat-azonosítójával pontosan egyezők). Hiányzó tábla: nincs kivétel."""
+def kivetelek(gy, ok_id, igazolt=True):
+    """A kivétellista (`adat/hibaok_kivetel.tsv`, SEMA 2.93) kulcsai az adott okra (a számláló találat-azonosítójával pontosan
+    egyezők). `igazolt=True`: csak az igazolt `forras-egyedi` sorok (`osztaly`, kitöltött `besorolta`), ezek kerülnek ki a fő
+    értékből külön számként; `igazolt=False`: a többi, besorolatlan sor, amely a fő értékben marad (KI16-K; a szerkesztő,
+    2026-12-22: „Szerintem ez a cél megkerülése.”: a kivétel nem nulláz). Hiányzó tábla: nincs kivétel."""
     ut = os.path.join(gy, KIVETEL_TABLA)
     if not os.path.isfile(ut):
         return set()
@@ -900,8 +902,13 @@ def kivetelek(gy, ok_id):
     if not sorok:
         return set()
     fej = sorok[0]
-    i_ok, i_k = fej.index('ok_id'), fej.index('kulcs')
-    return {s[i_k] for s in sorok[1:] if len(s) > i_k and s[i_ok] == ok_id}
+    ki = set()
+    for s in sorok[1:]:
+        d = dict(zip(fej, s))
+        jo = d.get('osztaly', '') == 'forras-egyedi' and d.get('besorolta', '').strip() not in ('', '-')
+        if d.get('ok_id') == ok_id and 'kulcs' in d and jo == igazolt:
+            ki.add(d['kulcs'])
+    return ki
 
 
 def kivetel_szetvalaszt(talalat, kulcsok):
@@ -938,12 +945,16 @@ def main():
     gy = os.path.abspath(a.gyoker)
     nyers = ok_karoli_szotari_alak(gy, teljes=True) if a.teljes else OKOK[a.ok](gy)
     talalat, kivett, elavult = kivetel_szetvalaszt(nyers, kivetelek(gy, a.ok))
+    besorolatlan_kulcsok = kivetelek(gy, a.ok, igazolt=False)
+    _fo, besorolatlan, elavult_b = kivetel_szetvalaszt(nyers, besorolatlan_kulcsok)
+    elavult = sorted(set(elavult) | set(elavult_b))
     for t in talalat[:a.peldak]:
         print('  ' + t)
     if NORMALIZALO_ALLAPOT:
         print(NORMALIZALO_ALLAPOT)
     # A kivételes és az elavult sor a záró szám ELŐTT áll: a `folt_kapu.py --futtat` az utolsó egész számot olvassa.
     print('kivétel (adat/hibaok_kivetel.tsv): %d' % len(kivett))
+    print('besorolatlan kivétel (a fő értékben marad): %d' % len(besorolatlan))
     if elavult:
         print('elavult kivétel: %d' % len(elavult))
         for k in elavult[:a.peldak]:

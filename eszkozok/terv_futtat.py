@@ -1696,6 +1696,41 @@ def _fa_commit(celok, gyoker):
     return None
 
 
+def kotott_okok(ellenorzo):
+    """A taskhoz kötött hibaokok: az ellenőrző parancs `--zart OK,OK` és `--ok OK` értékei (KI16-K)."""
+    ki = []
+    for m in re.finditer(r'(?:^|\s)--(?:zart|ok)[ =]([^\s]+)', ellenorzo or ''):
+        ki += [x.strip() for x in m.group(1).split(',') if x.strip()]
+    return list(dict.fromkeys(ki))
+
+
+def ok_itelet(ellenorzo, gyoker):
+    """(szöveg, rendben): a taskhoz kötött okok állapota a `gyoker` `adat/hibaokok.tsv`-jében (KI16-K; a szerkesztő, 2026-12-22:
+    „Igen, add át”: a kész-jelölés az ok állapotát olvassa, nem a lapét). Kötött ok nélkül ('', True): a szabály változatlan.
+    A hiányzó tábla vagy ok nem kész."""
+    okok = kotott_okok(ellenorzo)
+    if not okok:
+        return '', True
+    allapotok, fej = {}, None
+    try:
+        with open(os.path.join(gyoker, 'adat', 'hibaokok.tsv'), encoding='utf-8') as f:
+            for s in f.read().replace('\r\n', '\n').split('\n'):
+                if not s or s.startswith('#'):
+                    continue
+                m = s.split('\t')
+                if fej is None:
+                    fej = m
+                    continue
+                d = dict(zip(fej, m))
+                allapotok[d.get('ok_id')] = d.get('allapot', '')
+    except OSError:
+        pass
+    nem = [o for o in okok if allapotok.get(o) not in ('kesz', 'egyedi')]
+    if nem:
+        return ' · nem kész ok: %s' % ', '.join('%s (%s)' % (o, allapotok.get(o) or 'nincs sora') for o in nem), False
+    return ' · %d ok kész' % len(okok), True
+
+
 def kesz_pr_parancs(szal, task, alap, idokorlat, gyoker, pr, merge):
     """A `kesz --pr` / `--merge` ág: a célpontok diffjeinek uniója és az ellenőrző a mért fa tiszta worktree-jében.
     Kilépési kód: 0 KÉSZ, 1 NEM, 2 hiba."""
@@ -1740,6 +1775,7 @@ def kesz_pr_parancs(szal, task, alap, idokorlat, gyoker, pr, merge):
             print('A worktree nem hozható létre: %s' % hely, file=sys.stderr)
             return 2
         allapot, kimenet = ellenorzo_futtat(sor['ellenorzo'], hely, idokorlat)
+        ok_szoveg, okok_keszek = ok_itelet(sor['ellenorzo'], hely)
     finally:
         if hely is not None:
             _git(['worktree', 'remove', '--force', hely], gyoker, idokorlat=120)
@@ -1748,12 +1784,12 @@ def kesz_pr_parancs(szal, task, alap, idokorlat, gyoker, pr, merge):
             _git(['worktree', 'prune'], gyoker)
     if allapot != '0' and kimenet:   # bukáskor a kimenet utolsó 20 sora a stderr-re
         print('\n'.join(kimenet.replace('\r\n', '\n').rstrip('\n').split('\n')[-20:]), file=sys.stderr)
-    kesz_ = allapot == '0' and mind_irhato
+    kesz_ = allapot == '0' and mind_irhato and okok_keszek
     if merge:
         veg = 'merge %s' % ','.join(j[:7] for j, _a, _b, _c in celok)
     else:
         veg = 'PR #%s' % ',#'.join(j for j, _a, _b, _c in celok)
-    print('%s %s %s · ellenőrző %s · %s · fa %s · %s' % ('KÉSZ' if kesz_ else 'NEM', szal, task, allapot, harmadik, fa[:7], veg))
+    print('%s %s %s · ellenőrző %s%s · %s · fa %s · %s' % ('KÉSZ' if kesz_ else 'NEM', szal, task, allapot, ok_szoveg, harmadik, fa[:7], veg))
     return 0 if kesz_ else 1
 
 
@@ -1779,10 +1815,11 @@ def kesz_parancs(szal, task, alap, idokorlat, gyoker):
     engedett = engedett_utak(tabla, szal, sor)
     harmadik, mind_irhato = irhatosag_itelet(utak, sajat, engedett)
     allapot, kimenet = ellenorzo_futtat(sor['ellenorzo'], gyoker, idokorlat)
+    ok_szoveg, okok_keszek = ok_itelet(sor['ellenorzo'], gyoker)
     if allapot != '0' and kimenet:   # bukáskor a kimenet utolsó 20 sora a stderr-re
         print('\n'.join(kimenet.replace('\r\n', '\n').rstrip('\n').split('\n')[-20:]), file=sys.stderr)
-    kesz_ = allapot == '0' and mind_irhato
-    print('%s %s %s · ellenőrző %s · %s · alap %s' % ('KÉSZ' if kesz_ else 'NEM', szal, task, allapot, harmadik, base[:7]))
+    kesz_ = allapot == '0' and mind_irhato and okok_keszek
+    print('%s %s %s · ellenőrző %s%s · %s · alap %s' % ('KÉSZ' if kesz_ else 'NEM', szal, task, allapot, ok_szoveg, harmadik, base[:7]))
     return 0 if kesz_ else 1
 
 
