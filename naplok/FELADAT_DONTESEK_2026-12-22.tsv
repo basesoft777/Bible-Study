@@ -1,0 +1,24 @@
+# A szétszórt nyitott feladatok szerkesztői döntései (2026-12-22); alap: dad5838965f409ac01ca61256988411f99e0393b; forrás: a szerkesztő választása a döntési lapon, ill. „Igen. A táblában lévő ajánlásokat elfogadtam” (chat) a hat átnézett tételre
+azonosito	nev	forras	dontes	megjegyzes	szerkeszto_szava
+NY35		NYITOTT_FELADATOK.md:35	kell		
+NY72	N-F131f	NYITOTT_FELADATOK.md:72	kell	az olvasó újraírásának követelménye	Ez az olvasó server feladata
+NY73	N-F131g	NYITOTT_FELADATOK.md:73	kell	az olvasó újraírásának követelménye	Ez az olvasó server feladata
+NY82	N-F132a	NYITOTT_FELADATOK.md:82	osszevonva	NY106 (N-F123d); a hiba nyitva marad a KIRALY-001 lap újraírásáig	
+NY104	N-F148e	NYITOTT_FELADATOK.md:104	kell		
+NY106	N-F123d	NYITOTT_FELADATOK.md:106	kell	a KIRALY-001 lap újraírásáig vár	
+NY213	N-F11f	NYITOTT_FELADATOK.md:213	nem_kell		
+NY252		NYITOTT_FELADATOK.md:252	tulhaladott	a rokon motívumnak saját táblája van (DT277), a formula a lap elején áll	Nem tudom milyen előny mellet vettük fel
+NY258	N-F12c	NYITOTT_FELADATOK.md:258	kell		
+NY264	N-F12i	NYITOTT_FELADATOK.md:264	kell		
+NY509	N25	NYITOTT_FELADATOK.md:509	kell		
+NY826	N-F123ta	NYITOTT_FELADATOK.md:826	kell		
+NY895	N138	NYITOTT_FELADATOK.md:895	kesz	a váltás megtörtént (#185, DT726)	Nem tudom milyen megfontolásból vettük fel
+NY915	N165	NYITOTT_FELADATOK.md:915	kell		
+NY1008	N197	NYITOTT_FELADATOK.md:1008	kell		
+NY1039	N219	NYITOTT_FELADATOK.md:1039	kell		
+NY1167	N-F152b	NYITOTT_FELADATOK.md:1167	kell		
+NY1171	N-F152f	NYITOTT_FELADATOK.md:1171	kell	egy szűk tétel a kiadás után: kettős kereszthivatkozás, egyforma „Értelmezési szint” oszlop, kétszer leírt PaRDeS-magyarázat	
+F237	#237	FELADATOK.md:26	kell		
+F10	#10	FELADATOK.md:47	tulhaladott	a lapok egyenként, saját kiadásukkal zárulnak; az LD008 (Préd 9:10) átmegy az ALVIL-001 munkájához (KU3)	
+GY-f	f)	F241_KIADAS_UTANI_TETELEK:71	kell		
+GY-ab	ab)	F241_KIADAS_UTANI_TETELEK:319	nem_kell	a mai mondat igaz; a KU9 elvethető	
