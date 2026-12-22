@@ -613,7 +613,7 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 
 ### D68 — a KI23.2 lezárása és a KI23.11 bővítése (a kapitány, 2026-12-23)
 - **KI23.2** írható fájljai közé: `naplok/MINOSEG_meres/vak_sece.tsv`; kész a #1440-nel (gyűjtőági PR, a mainre a gyűjtő-PR viszi).
-- **KI23.11** írható fájljai közé: `adat/sece_homonim_itelet.tsv`, `adat/hibaokok.tsv`; függ a KI23.12-től is. A leírása a KI23.2 és a KI22.3 hagyatékával bővült: a G0246–H0758 és a G2549–H7451 homonim ítélete; a G2928 árva ítéletsora; a G2309, G3474, G4133 és G1658 nyitott eleme; a G0402 és a G2192 kihagyott jelöltje; 12 új héber elem שׁ/שׂ kódolásának igazítása a fájl többi részéhez. Kapitányi döntés, 2026-12-23.
+- **KI23.11** írható fájljai közé: `adat/sece_homonim_itelet.tsv` (az `adat/hibaokok.tsv` kimaradt: az E45 szerint ütközik a KI23.9-cel); függ a KI23.12-től is. A leírása a KI23.2 és a KI22.3 hagyatékával bővült: a G0246–H0758 és a G2549–H7451 homonim ítélete; a G2928 árva ítéletsora; a G2309, G3474, G4133 és G1658 nyitott eleme; a G0402 és a G2192 kihagyott jelöltje; 12 új héber elem שׁ/שׂ kódolásának igazítása a fájl többi részéhez. Kapitányi döntés, 2026-12-23.
 
 ## Nyitott kérdések
 
