@@ -55,10 +55,10 @@ def mer_helyek(helyek, allapot_nev):
             if e:
                 tanu[c] = e
         karoli = {}
-        for c in h.hiv_kulcsok():
-            e = mert['karoli'].get('%s|%s %d:%d' % ((k,) + tuple(c)))
-            if e is not None:
-                karoli[tuple(c)] = {tuple(map(int, x.split(':'))) for x in e}
+        for kulcs, szamok in mert['karoli'].items():
+            if kulcs.startswith(k + '|'):
+                konyv, fv = kulcs[len(k) + 1:].rsplit(' ', 1)
+                karoli[(konyv,) + tuple(map(int, fv.split(':')))] = {tuple(map(int, x.split(':'))) for x in szamok}
         it = itelet.ertekel(h, alap['retegek'][k], mert['retegek'][k], tanu, karoli)
         ki.append((h, it, mert['retegek'][k], tanu))
     return ki

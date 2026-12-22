@@ -135,12 +135,12 @@ def eszkoz(*nev):
 def beolvasztoval(m, sha):
     """A SECE-javítások a KI23.1 beolvasztóján át: tanú a Macula és a TAHOT ugyanazon verse. Visszaad: a beírt sorok."""
     macula, tahot = {}, {}
-    for nev in sorted(os.listdir(os.path.join(m.gy, 'konkordancia'))):
-        if nev.startswith('Macula_heber_') and nev.endswith('.tsv'):
-            for r in m.tabla('konkordancia/' + nev):
-                if r.get('gorog_strong') and r.get('karoli'):
-                    macula.setdefault((r['gorog_strong'].lstrip('G').zfill(4), elemzo.normalizal(r['lemma'])),
-                                      []).append(r['karoli'])
+    # a Macula görög Strongja csak a javítósegéden át olvasható (`ellenoriz.py` 44. szabály)
+    sys.path.insert(0, eszkoz())
+    import lxx_strong_javitas as LXJ
+    for r, gorog, _javitva in LXJ.macula_tokenek(os.path.join(m.gy, 'konkordancia'), LXJ.javitasok(m.gy)):
+        if gorog and r.get('karoli'):
+            macula.setdefault((gorog.lstrip('G').zfill(4), elemzo.normalizal(r['lemma'])), []).append(r['karoli'])
     for r in m.tabla('konkordancia/TAHOT_kivonat.tsv'):
         tahot.setdefault(r['Igehely'], set()).add(elemzo.normalizal(r['Szótő']))
     ki, sorok = [], []

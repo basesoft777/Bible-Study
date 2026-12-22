@@ -114,19 +114,35 @@ KAROLI_HIBA = {'R': 'a cikk száma a Károliban más vers (jelölés nélküli h
                'H': 'a héber szám Károli-párja nem ismert: a tábla cellája üres vagy vitatott, és a vers szövege nem dönt'}
 
 
-def szam_hiba(hiv, celok, hivek):
+def szam_hiba(hiv, celok, hivek, karoli=None):
     """A cikk Károli-számozású. `hiv`: (könyv, fej, vers) héber számmal; `celok`: a Károli-számai {(fej, vers)}
-    (`meres.Fa.karoli_szamai`); üres: a pár nem ismert; None: nincs eltérő számozás (Újszövetség).
+    (`meres.Fa.karoli_szamai`); üres: a pár nem ismert; None: nincs eltérő számozás (Újszövetség). `karoli`: ugyanez a
+    szócikk többi helyére, a másik kiadás számaihoz.
     'R', ha a cikk más számot ír (a héber számot jelölés nélkül, vagy jelöléssel rossz Károli-számot); 'H', ha a pár nem
     ismert, és a hely a cikkben áll; None: rendben. A szócikk szava önmagában nem igazol számot: eltolt számozású
     fejezetben mindkét versben állhat."""
-    if celok is None:
-        return None
-    kiirt = {(h.fej, h.vers) for h in hivek if h.konyv == hiv[0] and
-             (tuple(hiv[1:]) in h.eredeti if h.eredeti else (h.fej, h.vers) == tuple(hiv[1:]))}
+    helyek = [h for h in hivek if h.konyv == hiv[0] and
+              (tuple(hiv[1:]) in h.eredeti if h.eredeti else (h.fej, h.vers) == tuple(hiv[1:]))]
+    masik = [kiadas_hiba(h, karoli) for h in helyek if h.kiadas is not None]
+    hibak = set(masik)
+    fo = [h for h in helyek if h.kiadas is None]
+    if celok is not None and fo:
+        if not celok:
+            hibak.add('H')
+        elif {(h.fej, h.vers) for h in fo} - set(celok):
+            # ha a mellette idézett másik kiadás száma a jó Károli-szám, a hely vegyes, nem rossz
+            parja = {(h.fej, h.vers) for h in hivek if h.kiadas and h.kiadas[:3] == tuple(hiv)}
+            hibak.add('H' if parja & set(celok) else 'R')
+    return 'R' if 'R' in hibak else 'H' if 'H' in hibak else None
+
+
+def kiadas_hiba(h, karoli):
+    """A „van d. H.” utáni szám nem héber számozású: Károli-számként mérendő, a mellette álló fő hivatkozás Károli-párja
+    szerint. None, ha a két idézett szám egyike a Károli-szám; 'R', ha egyik sem; 'H', ha nem dönthető el."""
+    celok = (karoli or {}).get(h.kiadas[:3]) if h.kiadas else None
     if not celok:
-        return 'H' if kiirt else None
-    return 'R' if kiirt - set(celok) else None
+        return 'H'
+    return None if {(h.fej, h.vers), h.kiadas[3:]} & set(celok) else 'R'
 
 
 def karoli_hiba(hely, szoveg, karoli):
@@ -136,7 +152,7 @@ def karoli_hiba(hely, szoveg, karoli):
         return None
     hiv = tuple(hely.helyes_hiv[0])
     celok = {(f, v) for _k, f, v in hely.helyes_hiv[1:]} or (karoli or {}).get(hiv)
-    return szam_hiba(hiv, celok, elemzo.hivatkozasok(szoveg))
+    return szam_hiba(hiv, celok, elemzo.hivatkozasok(szoveg), karoli)
 
 
 def karoli_alakkal(hely, karoli):

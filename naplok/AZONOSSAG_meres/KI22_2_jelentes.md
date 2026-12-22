@@ -11,8 +11,8 @@ Modell: a terv, az ellenőrzés és az utójavítás `claude-opus-5-6`; a kód n
 | Próba | Parancs | Eredmény |
 |---|---|---|
 | Rögzített próbahelyek | `teszt_azonossag.py --probahelyek naplok/F241_EGYADAT_probahelyek.tsv` | 17-ből 17 egyezik, kód 0 |
-| Ismert rossz helyek a javítótáblából | `minta.py --rossz` | 595-ből 537 angol R, magyar R, cikk J, olvasó R; 42 helyen a cikk H; 16 helyen a cikk is R (lent) |
-| Jó helyek, véletlen minta | `minta.py --jo 31337` | 500-ból 479 mind a négy rétegben J; a többi H, téves R nincs |
+| Ismert rossz helyek a javítótáblából | `minta.py --rossz` | 595-ből 538 angol R, magyar R, cikk J, olvasó R; 42 helyen a cikk H; 15 helyen a cikk is R (lent) |
+| Jó helyek, véletlen minta | `minta.py --jo 31337` | 500-ból 480 mind a négy rétegben J; a többi H, téves R nincs |
 | SECE-lánc, mind a 107 javítás beírva, a minőségőrrel | `foproba.py sece` | adat, cikk, olvasó 107/107; MINŐSÉGŐR: OK; kód 0 |
 | Ugyanez vak minta nélkül | `foproba.py sece --minta-nelkul` | a négy szám jó, a minőségőr buktat, kód 1 |
 | SECE-lánc a KI23.1 beolvasztójával és naplójával | `foproba.py sece --beolvaszto` | a két tanúval igazolható 94 csere: 94/94; MINŐSÉGŐR: OK; kód 0 |
@@ -22,8 +22,8 @@ Modell: a terv, az ellenőrzés és az utójavítás `claude-opus-5-6`; a kód n
 A próbahely-lista két `?` értéke: a 3. sor (H8034) cikkben R, a 8. sor (SECE G2671) cikkben J.
 
 - **A 42 H a cikkben:** a héber szám Károli-párja nem ismert: a versmegfeleltető tábla cellája üres vagy vitatott, és a vers szövege sem dönt (rövid vers, vagy ismétlődő szomszédos versek). A táblát a KI23.13 tölti ki; utána ezek mérhetők.
-- **A 16 hely, ahol a cikk is R:** 15 helyen a cikk a javított hivatkozást jelöletlen héber számmal írja, és a Károliban az más vers (H0056 Ézs 3:26, H0926 Préd 5:1, H1272 1Sám 21:11, H1300 Ez 21:15, H5197 Ez 21:2, H6340 Jóel 3:3, H6440 4Móz 17:3 és 17:5, H6778 1Krón 12:40, H7131 4Móz 17:14, H7200 1Móz 32:31, H7307 Préd 2:17, H8539 Préd 5:7, H2086 Mal 3:19, H3318 4Móz 17:23). A 16. a H3372: a hibás hivatkozás a szócikkben máshol jogosan is áll, a `--hely` ezt nem különbözteti meg.
-- **A 21 nem J jó hely:** 13 az ismeretlen Károli-pár miatt; a többi megnézett oka: a javítótábla átírta a hivatkozást (H6340), az angol szakasztáblában nincs ott a hely (H4196, H5997), „Phi 1:22” a Filemon helyett (G3578, ismert hiba), a „H.” kiadásjel és a „^” megszakítja az olvasást (H6205, H7549: a mérő korlátja). A G4906 és a G5342 okát nem néztem végig.
+- **A 15 hely, ahol a cikk is R:** 14 helyen a cikk a javított hivatkozást jelöletlen héber számmal írja, és a Károliban az más vers (H0056 Ézs 3:26, H0926 Préd 5:1, H1272 1Sám 21:11, H1300 Ez 21:15, H5197 Ez 21:2, H6340 Jóel 3:3, H6440 4Móz 17:3 és 17:5, H7131 4Móz 17:14, H7200 1Móz 32:31, H7307 Préd 2:17, H8539 Préd 5:7, H2086 Mal 3:19, H3318 4Móz 17:23). A 15. a H3372: a hibás hivatkozás a szócikkben máshol jogosan is áll, a `--hely` ezt nem különbözteti meg.
+- **A 20 nem J jó hely:** 13 az ismeretlen Károli-pár miatt; a többi megnézett oka: a javítótábla átírta a hivatkozást (H6340), az angol szakasztáblában nincs ott a hely (H4196, H5997), „Phi 1:22” a Filemon helyett (G3578, ismert hiba), a „^” megszakítja az olvasást (H7549: a mérő korlátja). A G4906 és a G5342 okát nem néztem végig.
 
 ## Vak próba (a kapitányé)
 
@@ -31,7 +31,7 @@ A próbahely-lista két `?` értéke: a 3. sor (H8034) cikkben R, a 8. sor (SECE
 - **2. kör:** 7 helyből 2 hamis J, ugyanott. Ok: az üres mezőnél a szócikk szavának jelenléte igazolta a számot, de eltolt fejezetben a szó mindkét versben állhat.
 - **A mai szabály:** kitöltött mező (ha a vers szövege mást mond, H) → a KI23.13 `ures_igazolt.tsv` listája → a héber vers egész szókészlete a TAHOT-ban → különben H. A Macula `karoli` oszlopa nem forrás.
 - **Az olvasó „Versszámozás: … = Károli …” megjegyzése** hamis J-t adhatott volna, ha a hivatkozás a szövegből kiesik. Kizárva, teszttel.
-- A 3. kör eredménye a PR-ban áll.
+- **3. kör:** 52 helyen hamis J nincs. Mellékes: téves R a „van d. H.” (van der Hooght kiadása) melletti számoknál (H6778), mert a mérő ezeket is héber számnak vette. Javítva: ez a szám Károli-számként mérendő, a mellette álló fő hivatkozás párja szerint. A teljes adat 75 ilyen számából 69 rendben, 6 nem dönthető el, R nincs. Az előző fejhez képest az 595-ös mintán csak a H6778, az 500-ason csak a H6205 változott, mindkettő jóra.
 
 ## Károli-számozás a cikkben (a kapitány kérte)
 
@@ -39,9 +39,9 @@ A próbahely-lista két `?` értéke: a 3. sor (H8034) cikkben R, a 8. sor (SECE
 
 | Kör | Biztosan héber szám | Károli-számként is létező vers | Nem mérhető (a pár nem ismert) |
 |---|---|---|---|
-| Minden BDB-szócikk (8090) | 41 | 273 | 9900 |
+| Minden BDB-szócikk (8090) | 39 | 226 | 9895 |
 | HAMART-001 kártyái (10 szó) | 0 | 6 | 98 |
-| ISTENTISZT-001 kártyái (2 szó) | 0 | 1 | 26 |
+| ISTENTISZT-001 kártyái (2 szó) | 0 | 0 | 26 |
 
 A második oszlopban a jelöletlen szám a Károliban is létező vers, ezért az olvasó rossz versre jut, de gépileg nem zárható ki, hogy a lap már átszámolta. A „nem mérhető” oszlop miatt az első kettő alsó becslés; a KI23.13 után újramérendő. **Javítás nem történt; a cikk számozása külön tétel.**
 

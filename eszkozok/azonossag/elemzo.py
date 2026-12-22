@@ -17,7 +17,7 @@ sys.stderr.reconfigure(encoding='utf-8')
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # `jelolt`: ismeretlen könyvnél (konyv=None) az utolsó ismert könyv, amelyhez a hely tartozhat
-Hiv = collections.namedtuple('Hiv', 'konyv fej vers kezd veg eredeti jelolt', defaults=(None,))
+Hiv = collections.namedtuple('Hiv', 'konyv fej vers kezd veg eredeti jelolt kiadas', defaults=(None, None))
 
 # angol alakok könyvenként (a STEPBible- és magyar alakokat a Konyv_normalizalo_tabla adja); a számozott könyvek alapalakja
 _EGYSZERU = {
@@ -118,6 +118,49 @@ def normalizal(szoveg):
     return re.sub(r'\s+', ' ', _IRANYJEL.sub('', s)).strip()
 
 
+# „van d. H.”: a van der Hooght-féle kiadás eltérő versszáma („1Chr 12:37 (van d. H. v.12:36)”, „(Baer, v.12:5 van d. H)”)
+_KIADAS = re.compile(r'\b[Vv](?:an|\.) ?d\. ?H\b\.?')
+_KIADAS_KOZ = re.compile(r'[\s.,]*(?:v\.)?\s*$')         # a jelölés és az első szám közt
+_KIADAS_TOVABB = re.compile(r'[\s.,;]*(?:v\.)?\s*$')     # a csoport további számai közt
+_KIADAS_UTANA = re.compile(r',?\s*[Vv](?:an|\.) ?d\. ?H\b(?![\s.,]*(?:v\.)?\s*(?:(?:%s)\.?\s*)?\d)' % _KONYV_RX)
+_KIADAS_VEGE = re.compile(r'\b[Vv](?:an|\.) ?d\. ?H$')
+
+
+def _kiadas_jelol(s, hivek):
+    """A „van d. H.” számai a `kiadas` mezővel: a fő hivatkozás (könyv, héber fej, vers, kiírt fej, vers), amelynek a
+    másik számát adják; `()`: nem párosítható. A többi helyen None."""
+    ki, fo, csoport = list(hivek), [], []
+    jelek = [m.end() for m in _KIADAS.finditer(s)]
+
+    def zar():
+        parok = fo[-len(csoport):] if len(fo) >= len(csoport) else [None] * len(csoport)
+        for i, f in zip(csoport, parok):
+            h = ki[i]
+            jo = f is not None and f.konyv is not None and f.konyv == h.konyv and abs(f.fej - h.fej) <= 1
+            heber = sorted(f.eredeti)[0] if jo and f.eredeti else (f.fej, f.vers) if jo else None
+            ki[i] = h._replace(kiadas=(f.konyv,) + heber + (f.fej, f.vers) if jo else ())
+        csoport.clear()
+    if not jelek:
+        return ki
+    for i, h in enumerate(hivek):
+        nev = re.search(r'(?:%s)\.?\s*$' % _KONYV_RX, s[max(0, h.kezd - 25):h.kezd])
+        eleje = h.kezd - (len(nev.group(0)) if nev else 0)
+        elozo = [ki[csoport[-1]].veg] if csoport else [e for e in jelek if e <= eleje][-1:]
+        if elozo and elozo[0] <= eleje and (_KIADAS_TOVABB if csoport else _KIADAS_KOZ).fullmatch(s[elozo[0]:eleje]):
+            csoport.append(i)
+            continue
+        zar()
+        f = fo[-1] if fo else None
+        if (f and _KIADAS_UTANA.match(s, h.veg) and f.konyv == h.konyv and f.fej == h.fej
+                and 0 < abs(f.vers - h.vers) <= 3):
+            csoport.append(i)
+            zar()
+            continue
+        fo.append(h)
+    zar()
+    return ki
+
+
 def hivatkozasok(szoveg, kezdo=None):
     """[Hiv] a szöveg (normalizált alakjának) minden igehelyére, a könyv és a vers-folytatás öröklésével. Amit az
     elemző nem tud biztosan besorolni, az ismeretlen könyvű (`konyv=None`, `jelolt`: a lehetséges könyv). `kezdo`: a
@@ -128,7 +171,7 @@ def hivatkozasok(szoveg, kezdo=None):
     while True:
         m = _TOKEN.search(s, poz)
         if not m:
-            return ki
+            return _kiadas_jelol(s, ki)
         poz = m.end()
         if m.group('kar'):
             if ki:
@@ -142,7 +185,8 @@ def hivatkozasok(szoveg, kezdo=None):
                 ki.append(Hiv(None, int(v.group(1)), int(v.group(2)), v.start(1), v.end(2), set(), jelolt))
         elif m.group('ismeretlen'):
             nev = m.group('ismeretlen')
-            if nev not in _NEM_KONYV and not _NEV.match(nev):
+            kiadasjel = nev == 'H' and _KIADAS_VEGE.search(s[max(0, m.start() - 12):m.start() + 1])
+            if nev not in _NEM_KONYV and not _NEV.match(nev) and not kiadasjel:
                 konyv = None
         else:
             i = m.start()

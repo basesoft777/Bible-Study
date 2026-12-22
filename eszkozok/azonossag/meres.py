@@ -433,6 +433,11 @@ class Fa:
             self._cs['tahot'] = d
         return self._cs['tahot']
 
+    def kiadas_fo_helyei(self, strong):
+        """A cikkben a „van d. H.” számok mellett álló fő hivatkozások [(könyv, héber fej, vers)]."""
+        elemzo = sys.modules.get('elemzo_sajat') or sys.modules['elemzo']
+        return sorted({h.kiadas[:3] for h in elemzo.hivatkozasok(self.cikk('BDB', strong).get('t', '')) if h.kiadas})
+
     def karoli(self, helyek):
         """{"SZOTAR|STRONG|könyv f:v": ["f:v", ...]} a BDB ószövetségi helyeire (`karoli_szamai`); üres lista: a pár nem
         ismert. Az Újszövetségnél nincs bejegyzés."""
@@ -441,7 +446,7 @@ class Fa:
             if h['szotar'] != 'BDB':
                 continue
             self.mt_karoli()
-            for k, f, v in h['hivek']:
+            for k, f, v in list(h['hivek']) + self.kiadas_fo_helyei(h['strong']):
                 if k in self._cs['mt_konyvek']:
                     ki['BDB|%s|%s %d:%d' % (h['strong'], k, f, v)] = sorted(self.karoli_szamai(k, '%d:%d' % (f, v)))
         return ki
@@ -457,7 +462,7 @@ class Fa:
             for c in self.karoli_szamai(konyv, hiv):
                 if c != hiv:
                     kepek.setdefault(konyv, set()).add(c)
-        sorok, hibak, ketes, ismeretlen = [], [], 0, []
+        sorok, hibak, ketes, ismeretlen, kiadas = [], [], 0, [], 0
         strongok = sorted(self.csoport('adat/bdb_szakasz_hu.tsv', 'strong'))
         for st in strongok:
             c = self.cikk('BDB', st)
@@ -467,6 +472,9 @@ class Fa:
             nyers = self.magyar('BDB', st).get('t', '')
             nyers_h = {(h.konyv, h.fej, h.vers) for h in elemzo.hivatkozasok(nyers)}
             for h in elemzo.hivatkozasok(c['t']):
+                if h.kiadas is not None:           # másik kiadás száma, nem jelöletlen héber szám
+                    kiadas += 1
+                    continue
                 if h.eredeti:
                     continue
                 hiv = '%d:%d' % (h.fej, h.vers)
@@ -480,7 +488,7 @@ class Fa:
                 if cel and hiv not in cel:
                     sorok.append([st, h.konyv, h.fej, h.vers, sorted(cel), hiv in kepek.get(h.konyv, ()),
                                   (h.konyv, h.fej, h.vers) in nyers_h])
-        return {'strongok': len(strongok), 'sorok': sorok, 'hibak': hibak, 'ketes': ketes, 'ismeretlen': ismeretlen}
+        return {'strongok': len(strongok), 'sorok': sorok, 'hibak': hibak, 'ketes': ketes, 'ismeretlen': ismeretlen, 'kiadas': kiadas}
 
     # --- tanú ---
     def tanuk(self, helyek):

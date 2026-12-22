@@ -22,6 +22,8 @@ Egy szótári hibahelyre négy réteget mér a valódi megjelenítő függvénye
   3. üres mezőnél a vers szövege: az a Károli-vers a TAHOT-ban, amelyben a héber vers Strong-számainak (Macula `ref` és
      `strong`) legalább 80%-a áll, ha a többi verset legalább 30 százalékponttal megelőzi. Különben a pár nem ismert.
   A szócikk egyetlen szava nem igazol számot. A Macula `karoli` oszlopa nem forrás.
+- A „van d. H.” (van der Hooght kiadása) melletti szám nem héber számozású: Károli-számként mérendő, a mellette álló fő
+  hivatkozás párja szerint. `R` csak akkor, ha a két idézett szám egyike sem a Károli-szám; ha nem dönthető el, `H`.
 - Az olvasó „Versszámozás: … = Károli …” megjegyzése nem a szócikk szövege: a mérő nem számolja.
 - Ha a `ma` az alapállapot egyik nyers rétegében sem állt: minden réteg `H` (elírás?).
 - Jó helynél a TAHOT/TAGNT tanú jelzés (az okban), nem ítélet.

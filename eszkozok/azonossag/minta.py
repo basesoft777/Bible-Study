@@ -63,6 +63,7 @@ def szamozas(lista):
                  len(kettos), sum(1 for x in kettos if not x[6])))
         ism = [x for x in e['ismeretlen'] if szavak is None or x[0] in szavak]
         print('  jelöletlen szám, amelynek a Károli-párja nem ismert (nem mérhető): %d' % len(ism))
+    print('másik kiadás („van d. H.”) száma, külön szabály szerint, itt nem számolva: %d' % e['kiadas'])
     print('ismeretlen könyvű, ezért nem számolt, eltérő számú hely: %d' % e['ketes'])
     if lista:
         with open(lista, 'w', encoding='utf-8', newline='') as f:

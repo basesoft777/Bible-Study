@@ -639,7 +639,8 @@ def negy_szam(gyoker, lanc, mero, olvaso_gyar=None, fajlok=None, alap_mero_gyar=
                 if h.szotar == 'BDB':
                     hivek = elemzo.hivatkozasok(r['t'])
                     for k, f, v in sorted(uj):
-                        jel = itelet.szam_hiba((k, f, v), karoli.get((h.strong, k, f, v)), hivek)
+                        jel = itelet.szam_hiba((k, f, v), karoli.get((h.strong, k, f, v)), hivek,
+                                               {x[1:]: c for x, c in karoli.items() if x[0] == h.strong})
                         if jel and e[0] != 'R':
                             e = (jel, '%s: %s %d:%d' % (itelet.KAROLI_HIBA[jel], k, f, v))
                 jegyez('cikk', h, *e)

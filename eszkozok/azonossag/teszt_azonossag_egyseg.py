@@ -464,6 +464,34 @@ class Javitokor(unittest.TestCase):
         with self.assertRaises(ValueError):
             parok('igehely_karoli\nMal 1:3\nhibás sor\n')
 
+    def test_van_d_h_szama(self):
+        """A 3. vak próba lelete (H6778): a „van d. H.” utáni szám egy másik kiadásé, nem jelöletlen héber szám."""
+        def kiadas(sz):
+            return [(h.fej, h.vers, h.kiadas) for h in elemzo.hivatkozasok(sz)]
+        cikk = '1Krón 12:40 (héber számozás: 12:41) (van d. H. 1Krón 12:40).'
+        self.assertEqual(kiadas(cikk), [(12, 40, None), (12, 40, ('1Krón', 12, 41, 12, 40))])
+        self.assertEqual(kiadas('1Chr 12:37 (van d. H. v.12:36), 19:18')[1:], [(12, 36, ('1Krón', 12, 37, 12, 37)),
+                                                                             (19, 18, None)])
+        self.assertEqual([x[2] and x[2][2] for x in kiadas('1Chr 12:24; 12:39 (van d. H. v.12:23; v.12:38) 29:1')],
+                         [None, None, 24, 39, None])
+        self.assertEqual(kiadas('1Krón 12:6 (Baer, v.12:5 van d. H)')[1][2], ('1Krón', 12, 6, 12, 6))
+        self.assertEqual([x[2] for x in kiadas('5Móz 25:19; 2Móz 17:14 van d. H; 3:15')], [None] * 3)   # szövegváltozat
+        self.assertEqual([x[2] for x in kiadas('Ezsd 4:8 (van d. H. רָא-); Dán 5:1')], [None, None])
+        self.assertEqual(kiadas('2Móz 20:18 (Gi; van d. H. 20:21), 1Kir 8:12')[1], (20, 21, ('2Móz', 20, 18, 20, 18)))
+        self.assertEqual([x[2] and x[2][2] for x in kiadas('1Krón 12:18; v.12:22; v.12:23, van d. H. v.12:17; v.12:21; '
+                                                           'v.12:22), így')], [None, None, None, 18, 22, 23])
+        self.assertEqual(kiadas('(van d. H. 1Krón 12:40)')[0][2], ())                                  # nincs párja
+
+        def itel(szoveg, karoli, helyes='1Krón 12:40'):
+            return itelet.karoli_hiba(itelet.Hely('BDB', 'H6778', '2Sám 12:40', helyes), szoveg, karoli)
+        par = {('1Krón', 12, 40): {(12, 39)}, ('1Krón', 12, 41): {(12, 40)}}
+        self.assertIsNone(itel(cikk, par))                                                   # jó hely: nem R
+        self.assertEqual(itel(cikk, {('1Krón', 12, 40): {(12, 39)}, ('1Krón', 12, 41): set()}), 'H')
+        rossz = {('1Krón', 12, 40): {(12, 39)}, ('1Krón', 12, 41): {(12, 44)}}
+        self.assertEqual(itel('1Krón 12:41 (van d. H. 1Krón 12:40)', rossz), 'R')            # egyik szám sem jó
+        self.assertEqual(itel('1Krón 12:40; 5Móz 1:1', par), 'R')                            # jelöletlen héber szám: marad
+        self.assertEqual(itel('1Krón 12:41 (van d. H. 12:40)', par, '1Krón 12:41'), 'H')     # vegyes: a párja a jó
+
     def test_sece_ketszer_allo_elem(self):
         """G3474: a hibás elem kétszer áll, a lapgenerátor a javítottat ismétlés nélkül egyszer írja ki."""
         h = itelet.Hely('SECE', 'G3474', 'שָׂכַל', 'סָכָל')
