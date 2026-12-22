@@ -13,7 +13,8 @@ Alparancsok (a repó gyökeréből):
   python eszkozok/tanu/tanu.py hash        a tanúarchívum sha256-listája → naplok/TANU_ARCHIVUM/hash_helyi.tsv
   python eszkozok/tanu/tanu.py hash-tavoli --ssh biblialex-vps --ut '~/tanu_archivum/pardes_tanu'  → hash_vps.tsv
   python eszkozok/tanu/tanu.py hash-osszevet
-Az alap-commit (`--alap`, alapból ALAP) a mért adat: a BDB új alapja. Adatot nem ír, az archívumból csak olvas.
+Az alap-commit (`--alap`, alapból ALAP) a mért adat: a BDB új alapja. A Sefaria szövege a követett listákba nem kerül
+(csak a lenyomata); a betű szerinti idézet: `--idezettel <repón kívüli mappa>`. Adatot nem ír, az archívumból csak olvas.
 TSV: split('\\t') / '\\t'.join, csv modul nélkül.
 """
 import argparse
@@ -40,6 +41,7 @@ MERES = os.path.join(REPO, 'naplok', 'TANU_meres')
 ARCH_KI = os.path.join(REPO, 'naplok', 'TANU_ARCHIVUM')
 LISTA652 = 'naplok/BDB_ANGOL_IGEHELY_MARADEK_2026-12-22.tsv'
 JELOLT = 'adat/bdb_forras_jelolt.tsv'
+SZAKASZOK = 'adat/bdb_szakaszok.tsv'
 KIEGESZITO = os.path.join(D, 'kiegeszito_igehely.tsv')
 
 VEGSO = str.maketrans('ךםןףץ', 'כמנפצ')
@@ -90,6 +92,17 @@ def tsv_ir(ut, fejlec_megjegyzes, oszlopok, sorok):
             f.write('\t'.join(ertek) + '\n')
 
 
+IDEZETTEL = False
+
+
+def idezet_ki(szoveg):
+    """A Sefaria szövege a repóba nem kerül (LICENC.txt 5.): a követett listában csak a lenyomata áll; a betű szerinti
+    idézet a `--idezettel` futás repón kívüli kimenetében."""
+    if IDEZETTEL:
+        return szoveg
+    return 'sha256:' + hashlib.sha256(szoveg.encode('utf-8')).hexdigest()[:16]
+
+
 def tanu_tetel(nev, hely, itelet, idezet):
     return '%s::%s::%s::%s' % (nev, hely, itelet, re.sub(r'[\t\r\n]+', ' ', idezet))
 
@@ -131,19 +144,73 @@ def sefaria_betolt(cache=CACHE):
     return dict(ki)
 
 
-def sefaria_hivatkozasok(bejegyzesek, ref_versek):
-    """{magyar MT-vers: (fájlnév, a link látható szövege)} az összes bejegyzés data-ref linkjéből."""
-    ki = {}
+CV_RX = re.compile(r'(\d+):(\d+)')
+
+
+def sefaria_linkek(bejegyzesek, ref_versek):
+    """[[link, …] szócikkenként]: link = (fájlnév, versek, adat-c:v, látható c:v | None, idézet), a szövegbeli sorrendben."""
+    ki = []
     for nev, htmlek in bejegyzesek:
+        lista = []
         for h in htmlek:
             for m in LINK_RX.finditer(h):
-                idezet = CIMKE_RX.sub('', m.group(2)).strip()
+                versek = ref_versek(m.group(1))
+                if not versek:
+                    continue
+                latszik = CIMKE_RX.sub('', m.group(2)).strip()
+                cv = CV_RX.search(latszik)
+                idezet = latszik
                 if len(idezet) < 4:
                     # a puszta versszám nem idézet: a látható előzményével együtt
                     idezet = (CIMKE_RX.sub('', h[:m.start()])[-16:] + idezet).strip()
-                for v in ref_versek(m.group(1)):
-                    ki.setdefault(v, (nev, idezet))
+                t = _vers_bont(versek[0])
+                lista.append((nev, versek, (t[1], t[2]), (int(cv.group(1)), int(cv.group(2))) if cv else None, idezet))
+        ki.append(lista)
     return ki
+
+
+def _illik_cv(cv, link):
+    return cv in (link[2], link[3])
+
+
+def _ponton(mi, i, linkek, j):
+    """A `linkek[j]` ugyanazon a ponton áll-e, mint a mi `mi[i]` hivatkozásunk: mindkét oldali szomszéd egyezik (egy
+    többlet-link megengedett); szélső helyen a meglévő oldal két szomszédja."""
+    def oldal(d, k):
+        return any(0 <= j + d * x < len(linkek) and _illik_cv(mi[i + d * k], linkek[j + d * x]) for x in (k, k + 1))
+    bal, jobb = i - 1 >= 0, i + 1 < len(mi)
+    if bal and jobb:
+        return oldal(-1, 1) and oldal(1, 1)
+    if not bal and not jobb:
+        return len(linkek) == 1
+    d = -1 if bal else 1
+    return oldal(d, 1) and (not 0 <= i + 2 * d < len(mi) or oldal(d, 2))
+
+
+def _konyv(vers):
+    return vers.rsplit(' ', 1)[0]
+
+
+def sefaria_a_ponton(mi, celok, szocikkek, uj, regi):
+    """→ (ítélet, link | None). `mi`: a mi szócikkünk hivatkozásainak (fejezet, vers) sora; `celok`: a javítandó hivatkozás
+    indexei benne. igazol: a Sefaria ugyanazon a ponton az új helyet idézi; cafol: a régit; mas: harmadikat; nem_dont: a
+    pont nem azonosítható vagy nem egyértelmű."""
+    u, r = _vers_bont(uj), _vers_bont(regi)
+    if not u or not r:
+        return 'nem_dont', None
+    itelet = {}
+    for i in celok:
+        for linkek in szocikkek:
+            for j, link in enumerate(linkek):
+                if not _ponton(mi, i, linkek, j):
+                    continue
+                uj_itt = uj in link[1] and link[3] in (None, (u[1], u[2]))
+                regi_itt = (r[1], r[2]) in (link[2], link[3]) and _konyv(link[1][0]) == r[0]
+                fajta = 'igazol' if uj_itt and not regi_itt else 'cafol' if regi_itt and not uj_itt else 'mas'
+                itelet.setdefault(fajta, link)
+    if len(itelet) != 1:
+        return 'nem_dont', None
+    return next(iter(itelet.items()))
 
 
 def sefaria_futamok(bejegyzesek):
@@ -164,20 +231,20 @@ def sefaria_futamok(bejegyzesek):
 
 # ------------------------------------------------------------------ igehely
 
-def igehely_itel(sef_refs, uj, regi, biblia_uj, biblia_regi):
-    """Tiszta ítéletfüggvény → (sefaria, biblia, osztaly). `sef_refs`: a Sefaria által idézett versek halmaza."""
-    su, sr = uj in sef_refs, bool(regi) and regi in sef_refs
-    sef = 'igazol' if su and not sr else 'cafol' if sr and not su else 'nem_dont'
+def igehely_itel(sef, biblia_uj, biblia_regi):
+    """Tiszta ítéletfüggvény → (biblia, osztaly). `sef`: a Sefaria ítélete a javítandó ponton."""
     bib = 'igazol' if biblia_uj and not biblia_regi else 'cafol' if biblia_regi and not biblia_uj else 'nem_dont'
     if sef == 'igazol' and bib == 'igazol':
         osz = 'ket_tanu'
-    elif sr and not su and not biblia_uj:
-        osz = 'gyanus_magyar'
-    elif {sef, bib} == {'igazol', 'cafol'}:
+    elif sef == 'cafol' and bib == 'igazol':
         osz = 'ellentmondo'
+    elif sef == 'cafol':
+        osz = 'gyanus_magyar'
+    elif sef == 'mas':
+        osz = 'mas_helyet_idez'
     else:
         osz = 'vegyes'
-    return sef, bib, osz
+    return bib, osz
 
 
 def _vers_bont(s):
@@ -194,7 +261,7 @@ class Biblia:
         import bdb_szelet as B
         import bdb_vers_jelentes as V
         import bdb_sefaria_tanu as ST
-        self.V, self.ref_versek = V, ST.ref_versek
+        self.V, self.B, self.ref_versek = V, B, ST.ref_versek
         self.K = B._konyvtabla()
         _en, _lem, _bid, vm_k, vm_mt, elv, tahot, f85 = V.betolt()
         self.versek, _, self.mt2k = self.K.macula_betolt()
@@ -204,6 +271,10 @@ class Biblia:
             m = re.match(r'^H0*(\d+)', d.get('Strong-szám', ''))
             if m:
                 self.alakok[(d['Igehely'], int(m.group(1)))].append(d['Ragozott alak'])
+
+    def hivatkozas_sor(self, szakaszok):
+        """[(sorszam, (fejezet, vers))] a szócikk szakaszaiból, sorrendben."""
+        return [(n, (h['c'], h['v'])) for n, sz in szakaszok for h in self.B.hivatkozasok(sz)]
 
     def karoli_kulcs(self, hely):
         """A magyar MT-vers Károli-kulcsa (a tanúk kulcsa), vagy None."""
@@ -241,27 +312,32 @@ def igehely_bemenet(alap):
     return sorok
 
 
-def igehely(alap, cache=CACHE, bib=None, sef=None, bemenet=None):
+def szakaszok_betolt(alap):
+    ki = collections.defaultdict(list)
+    for s in tsv_szoveg(szoveg_git(alap, SZAKASZOK)):
+        ki[s['strong']].append((s['sorszam'], s['szoveg']))
+    return ki
+
+
+def igehely(alap, cache=CACHE, bib=None, sef=None, bemenet=None, szakaszok=None):
     bib = bib or Biblia()
     sef = sef if sef is not None else sefaria_betolt(cache)
+    szakaszok = szakaszok or szakaszok_betolt(alap)
     ki = []
     for s in bemenet or igehely_bemenet(alap):
         st = s['strong']
-        refs = sefaria_hivatkozasok(sef.get(nem_szam(st), []), bib.ref_versek)
+        mi_sor = bib.hivatkozas_sor(szakaszok.get(st, []))
+        mi = [cv for _n, cv in mi_sor]
+        r = _vers_bont(s['regi'])
+        celok = [i for i, (n, cv) in enumerate(mi_sor) if r and cv == (r[1], r[2]) and s['sorszam'] in (n, '-')]
+        sv, link = sefaria_a_ponton(mi, celok, sefaria_linkek(sef.get(nem_szam(st), []), bib.ref_versek), s['uj'], s['regi'])
         bu, ku, au = bib.vers(st, s['uj'])
         br, kr, ar = bib.vers(st, s['regi'])
-        sv, bv, osz = igehely_itel(set(refs), s['uj'], s['regi'], bu, br)
-        if not sef.get(nem_szam(st)):
-            osz = 'vegyes'
-        tanuk = []
-        if sv == 'igazol':
-            nev, latszik = refs[s['uj']]
-            tanuk.append(tanu_tetel('SEFARIA_BDB', nev, 'igazol', latszik))
-        elif sv == 'cafol':
-            nev, latszik = refs[s['regi']]
-            tanuk.append(tanu_tetel('SEFARIA_BDB', nev, 'cafol', latszik))
+        bv, osz = igehely_itel(sv, bu, br)
+        if link:
+            tanuk = [tanu_tetel('SEFARIA_BDB', link[0], 'nem_dont' if sv == 'mas' else sv, idezet_ki(link[4]))]
         else:
-            tanuk.append(tanu_tetel('SEFARIA_BDB', '-', 'nem_dont', '-'))
+            tanuk = [tanu_tetel('SEFARIA_BDB', '-', 'nem_dont', '-')]
         if bv == 'igazol':
             tanuk.append(tanu_tetel('TAHOT', ku, 'igazol', au))
         elif bv == 'cafol':
@@ -280,9 +356,13 @@ IGEHELY_OSZLOPOK = ['forras', 'strong', 'sorszam', 'angol_alak', 'regi', 'uj', '
 
 # ------------------------------------------------------------------ szórend
 
+KIHAGYAS = '֗֗֗'
+SZELSO = '.,;:׃ '
+
+
 def jelolt_szavak(alak):
-    """[(váz, eredeti, rövidítés?)], vagy None, ha a futam belsejében írásjel/sziglum áll."""
-    a = unicodedata.normalize('NFD', alak).strip().rstrip('.,;:׃ ')
+    """[(váz, eredeti, rövidítés?)], vagy None, ha a futam belsejében írásjel/sziglum áll. A szavak bájtra eredetiek."""
+    a = alak.strip().rstrip(SZELSO)
     if not HOSSZU_HEB.match(a) or '׃' in a or '׀' in a:
         return None
     return [(vaz(w), w, GERES in w) for w in re.split('[ ־]+', a) if vaz(w)]
@@ -302,19 +382,46 @@ def rendek(szavak, futamok):
     return ki
 
 
-def atrendez(szavak, rend, tanu_szavak=()):
-    """Az eredeti (pontozott) szavak a tanú rendjében; azonos váznál az eredeti sorrendjük marad. A szó elé csúszott
-    rövidítésjel a végére kerül, ha a tanúban ugyanez a szó a végén viseli."""
-    keszlet = collections.defaultdict(collections.deque)
-    for v, w, _r in szavak:
-        keszlet[v].append(w)
-    ki = []
-    for i, v in enumerate(rend):
-        w = keszlet[v].popleft()
-        if w.startswith(GERES) and i < len(tanu_szavak) and tanu_szavak[i].endswith(GERES):
-            w = w[1:] + GERES
-        ki.append(w)
-    return ' '.join(ki)
+def atrendez(mai_alak, rend, tanu_szavak):
+    """→ (új alak, akadály). Az eredeti szavak a tanú rendjében. Kötőjel csak ott marad, ahol a mai pár egymás mellett
+    marad; a rövidítésjel a tanú szavának végén álló jelet követi. Akadály: `kotojel` (a mai kötés elveszne),
+    `rovidites_jel` (a jelek száma eltér, vagy nincs hova tenni)."""
+    a = mai_alak.strip()
+    torzs = a.rstrip(SZELSO)
+    veg = a[len(torzs):]
+    darabok = re.split('([ ־]+)', torzs)
+    szavak, kotott = [], []
+    for k in range(0, len(darabok), 2):
+        if vaz(darabok[k]):
+            if szavak:
+                kotott.append('־' in darabok[k - 1])
+            szavak.append(darabok[k])
+    sorban = collections.defaultdict(collections.deque)
+    for i, w in enumerate(szavak):
+        sorban[vaz(w)].append(i)
+    index = [sorban[v].popleft() for v in rend]
+    akadaly = ''
+    ki = [szavak[i] for i in index]
+    if sum(w.count(GERES) for w in ki) != sum(w.count(GERES) for w in tanu_szavak):
+        akadaly = 'rovidites_jel'
+    else:
+        for n, w in enumerate(ki):
+            jel = tanu_szavak[n].count(GERES)
+            if w.count(GERES) != jel or (jel and not w.endswith(GERES)):
+                if jel and not tanu_szavak[n].endswith(GERES):
+                    akadaly = 'rovidites_jel'
+                    break
+                ki[n] = w.replace(GERES, '') + GERES * jel
+    if sum(kotott) != sum(kotott[i] for n, i in enumerate(index[:-1]) if index[n + 1] == i + 1):
+        akadaly = akadaly or 'kotojel'
+    uj = ki[0]
+    for n in range(1, len(ki)):
+        i = index[n - 1]
+        uj += ('־' if index[n] == i + 1 and kotott[i] else ' ') + ki[n]
+    return uj + veg, akadaly
+
+
+PREFIXUM = {'', 'ו', 'ה', 'ב', 'כ', 'ל', vaz('מ'), 'ש'}
 
 
 class Sorrend:
@@ -338,7 +445,8 @@ class Sorrend:
         for k, szavak in self.versek.items():
             for i, morf in enumerate(szavak):
                 n = len(morf)
-                szoros = {vaz(''.join(morf[j:])) for j in range(n)} - {''}
+                szoros = {vaz(''.join(morf[j:])) for j in range(n)
+                          if all(vaz(m) in PREFIXUM for m in morf[:j])} - {''}
                 laza = {vaz(''.join(morf[j:m])) for j in range(n) for m in range(j + 1, n + 1)} - {''}
                 for tag, formak in ((False, szoros), (True, laza)):
                     self.alak[tag][(k, i)] = formak
@@ -423,6 +531,9 @@ def szorend(alap, cache=CACHE, sef=None, sorrend=None, jeloltek=None, bib=None):
     ki = []
     for s in jeloltek:
         st = s['strong']
+        if KIHAGYAS in s['forras_alak']:
+            szaml['kihagyas'] += 1
+            continue
         szavak = jelolt_szavak(s['forras_alak'])
         if szavak is None:
             szaml['irasjel'] += 1
@@ -452,12 +563,18 @@ def szorend(alap, cache=CACHE, sef=None, sorrend=None, jeloltek=None, bib=None):
         szaml['biblia_' + bib] += 1
         nev, idezet = tr[rend]
         if num not in idezett:
-            refs = sefaria_hivatkozasok(sef[num], bib_o.ref_versek)
+            refs = {v for linkek in sefaria_linkek(sef[num], bib_o.ref_versek) for link in linkek for v in link[1]}
             idezett[num] = {k for k in map(bib_o.karoli_kulcs, refs) if k}
         sajat = sorrend.versekben(szavak, rend, idezett[num]) if bt else None
         bt = sajat or bt
-        uj = atrendez(szavak, rend, re.split('[ ־]+', idezet))
-        tanuk = [tanu_tetel('SEFARIA_BDB', nev, 'igazol', idezet)]
+        uj, akadaly = atrendez(s['forras_alak'], rend, [w for w in re.split('[ ־]+', idezet) if vaz(w)])
+        if bib != 'igazol':
+            akadaly = ''
+        elif not sajat:
+            akadaly = 'nem_idezett'
+        if akadaly:
+            szaml['akadaly_' + akadaly] += 1
+        tanuk = [tanu_tetel('SEFARIA_BDB', nev, 'igazol', idezet_ki(idezet))]
         if bib == 'igazol':
             tanuk.append(tanu_tetel('MACULA_HEBER', bt[0], 'igazol', bt[1]))
         elif bib == 'cafol':
@@ -467,13 +584,13 @@ def szorend(alap, cache=CACHE, sef=None, sorrend=None, jeloltek=None, bib=None):
         ki.append({'strong': st, 'sorszam': s['sorszam'], 'bdb_id': s['bdb_id'], 'szo_sorszam': s['szo_sorszam'],
                    'elofordulas': s['elofordulas'], 'mai_alak': s['forras_alak'], 'tanu_alak': uj, 'biblia': bib,
                    'biblia_idezett': 'igen' if bib == 'igazol' and sajat else 'nem' if bib == 'igazol' else '-',
-                   'beirhato': 'igen' if bib == 'igazol' else 'nem', 'tanuk': ' ;; '.join(tanuk),
+                   'akadaly': akadaly, 'beirhato': 'igen' if bib == 'igazol' and not akadaly else 'nem', 'tanuk': ' ;; '.join(tanuk),
                    'proveniencia': 'scope=%s | forras=eszkozok/tanu/tanu.py szorend (alap=%s) | ts=%s' % (st, alap[:9], TS)})
     return ki, szaml
 
 
 SZOREND_OSZLOPOK = ['strong', 'sorszam', 'bdb_id', 'szo_sorszam', 'elofordulas', 'mai_alak', 'tanu_alak', 'biblia', 'biblia_idezett',
-                    'beirhato',
+                    'akadaly', 'beirhato',
                     'tanuk', 'proveniencia']
 
 
@@ -542,14 +659,22 @@ def main(argv=None):
     p.add_argument('parancs', choices=['igehely', 'szorend', 'hash', 'hash-tavoli', 'hash-osszevet'])
     p.add_argument('--alap', default=ALAP)
     p.add_argument('--ts', default=TS)
+    p.add_argument('--idezettel', metavar='MAPPA', help='betű szerinti Sefaria-idézetekkel, repón KÍVÜLI mappába')
     p.add_argument('--gyoker', default=ARCHIVUM)
     p.add_argument('--ssh', default='biblialex-vps')
     p.add_argument('--ut', default='~/tanu_archivum/pardes_tanu')
     a = p.parse_args(argv)
     TS = a.ts
+    global IDEZETTEL
+    meres = MERES
+    if a.idezettel:
+        meres = os.path.abspath(a.idezettel)
+        if meres.startswith(REPO + os.sep) or meres == REPO:
+            raise SystemExit('--idezettel: a Sefaria-szöveg a repóba nem írható')
+        IDEZETTEL = True
     if a.parancs == 'igehely':
         sorok = igehely(a.alap)
-        tsv_ir(os.path.join(MERES, 'igehely.tsv'),
+        tsv_ir(os.path.join(meres, 'igehely.tsv'),
                ['F241 KI22.9 — kéttanús BDB-igehely-lista. Beírható csak a `beirhato=igen` sor; fogyasztó (KI23.5) nem írhat mást.'],
                IGEHELY_OSZLOPOK, sorok)
         for forras in ('lista652', 'kiegeszito'):
@@ -558,7 +683,7 @@ def main(argv=None):
                   'sefaria/biblia', dict(collections.Counter((s['sefaria'], s['biblia']) for s in r)))
     elif a.parancs == 'szorend':
         sorok, szaml = szorend(a.alap)
-        tsv_ir(os.path.join(MERES, 'szorend.tsv'),
+        tsv_ir(os.path.join(meres, 'szorend.tsv'),
                ['F241 KI22.9 — kéttanús BDB-szórend-lista (a Sefaria más rendet ad). Beírható csak a `beirhato=igen` sor.',
                 'A többi osztály darabszáma: ' + ', '.join('%s=%d' % kv for kv in sorted(szaml.items()))],
                SZOREND_OSZLOPOK, sorok)
@@ -580,7 +705,7 @@ def main(argv=None):
         for nev, lista in (('hiányzik', hianyzik), ('többlet', tobblet), ('eltérő', elter)):
             for k in lista[:20]:
                 print(' ', nev, k)
-        return 1 if hianyzik or elter or not x else 0
+        return 1 if hianyzik or tobblet or elter or not x else 0
     return 0
 
 
