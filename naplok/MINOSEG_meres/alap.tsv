@@ -1,0 +1,6 @@
+kulcs	ertek	proveniencia
+alap_commit	23692f10971202c46d49ac696ec043c09ecccaaa	scope=23692f109712 | forras=eszkozok/minoseg/minoseg.py rogzit | ts=2026-12-22
+igazolt_hely_BDB	121249	scope=23692f109712 | forras=eszkozok/minoseg/minoseg.py rogzit | ts=2026-12-22
+igazolt_hely_Thayer	52082	scope=23692f109712 | forras=eszkozok/minoseg/minoseg.py rogzit | ts=2026-12-22
+ismert_alak_héber (BDB)	89983/103759 (86.7231%)	scope=23692f109712 | forras=eszkozok/minoseg/minoseg.py rogzit | ts=2026-12-22
+ismert_alak_görög (Thayer)	84146/95588 (88.0299%)	scope=23692f109712 | forras=eszkozok/minoseg/minoseg.py rogzit | ts=2026-12-22

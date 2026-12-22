@@ -1,0 +1,183 @@
+#!/usr/bin/env python
+"""A minőségőr (minoseg.py) tesztje: próbarepó ideiglenes mappában, minden mércére jó és rossz eset; a végén a valódi
+repó: az alap és a HEAD között nincs adatváltozás esetén a futás 0.
+
+Hívás: python eszkozok/minoseg/teszt_minoseg.py
+"""
+import io
+import os
+import subprocess
+import sys
+import tempfile
+from contextlib import redirect_stderr, redirect_stdout
+
+ITT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, ITT)
+
+import minoseg  # noqa: E402
+
+sys.stdout.reconfigure(encoding='utf-8')
+sys.stderr.reconfigure(encoding='utf-8')
+
+HIBAK = []
+
+BDB = 'adat/bdb_szakaszok.tsv'
+BVT = 'adat/bdb_vers_jelentes.tsv'
+ALAP = {
+    BDB: '# GENERÁLT: x\nstrong\tsorszam\tszoveg\tproveniencia\n'
+         'H0001\t1\tאבג דהו szöveg\tscope=H0001 | ts=2026-01-01\nH0002\t1\tאבג\tscope=H0002 | ts=2026-01-01\n',
+    BVT: 'strong\tsorszam\tkaroli_vers\tszurt\nH0001\t1\t1Móz 1:1\t0\nH0002\t1\t1Móz 1:2\t0\n',
+    'adat/thayer_szakaszok.tsv': 'strong\tsorszam\tszoveg\nG0001\t1\tλόγος\n',
+    'adat/thayer_vers_jelentes.tsv': 'strong\tsorszam\tkaroli_vers\nG0001\t1\tMt 1:1\n',
+    'adat/hibaokok.tsv': 'ok\tallapot\nA\tnyitott\n',
+    'konkordancia/TAHOT_kivonat.tsv': 'Igehely\tStrong-szám\n1Móz 1:1\tH0001\n1Móz 1:2\tH0002\n',
+    'konkordancia/TAGNT_kivonat.tsv': 'Igehely\tStrong-szám\tRagozott alak\tSzótő\nMt 1:1\tG0001\tλόγος\tλόγος\n',
+    'konkordancia/Macula_heber_Genezis.tsv': 'xml_id\tszo\tlemma\no11\tאבג\tאבג\no21\tדהו\tדהו\n',
+}
+
+
+def ir(gy, ut, szoveg):
+    t = os.path.join(gy, ut)
+    os.makedirs(os.path.dirname(t), exist_ok=True)
+    with io.open(t, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(szoveg)
+
+
+def git(gy, *a):
+    subprocess.run(['git', '-C', gy, '-c', 'user.name=t', '-c', 'user.email=t@t'] + list(a), check=True,
+                   capture_output=True)
+
+
+def repo(tmp, nev):
+    gy = os.path.join(tmp, nev)
+    for ut, sz in ALAP.items():
+        ir(gy, ut, sz)
+    git(gy, 'init', '-q')
+    git(gy, 'add', '.')
+    git(gy, 'commit', '-qm', 'alap')
+    return gy
+
+
+def fut(gy, *argv):
+    ki = io.StringIO()
+    with redirect_stdout(ki), redirect_stderr(ki):
+        kod = minoseg.main(list(argv) + ['--gyoker', gy])
+    return kod, ki.getvalue()
+
+
+def var(nev, felt, reszlet=''):
+    print('%s %s' % ('OK  ' if felt else 'HIBA', nev))
+    if not felt:
+        HIBAK.append(nev)
+        print(reszlet)
+
+
+def csere(gy, ut, mit, mire):
+    ir(gy, ut, ALAP[ut].replace(mit, mire, 1))
+
+
+def naplo(gy, *sorai):
+    ir(gy, 'naplok/BEOLVASZTAS/proba/n.tsv', 'fajl\tkulcs\tindok\telveszett_vers\tiro\n' + ''.join(s + '\n' for s in sorai))
+
+
+def itel(gy, itelet='jo', itelo='ellenor'):
+    ut = minoseg.minta_ut(gy, 'proba')
+    with io.open(ut, encoding='utf-8') as f:
+        ls = f.read().split('\n')
+    for i in range(1, len(ls)):
+        if ls[i]:
+            m = ls[i].split('\t')
+            m[4], m[5] = itelet, itelo
+            ls[i] = '\t'.join(m)
+    ir(gy, 'naplok/MINOSEG_meres/vak_proba.tsv', '\n'.join(ls))
+
+
+def main():
+    with tempfile.TemporaryDirectory() as tmp:
+        gy = repo(tmp, 'a')
+        kod, ki = fut(gy, 'ellenoriz')
+        var('alap nélkül nem futtatható (2)', kod == 2, ki)
+        kod, ki = fut(gy, 'rogzit')
+        var('rogzit', kod == 0 and 'igazolt_hely_BDB: 2' in ki, ki)
+        kod, ki = fut(gy, 'ellenoriz')
+        var('változatlan adat: 0', kod == 0, ki)
+
+        csere(gy, BDB, 'ts=2026-01-01', 'ts=2026-02-02')
+        csere(gy, 'adat/hibaokok.tsv', 'nyitott', 'kesz')
+        kod, ki = fut(gy, 'ellenoriz')
+        var('ts= és nyilvántartó tábla változása nem számít', kod == 0, ki)
+
+        csere(gy, BDB, 'szöveg', 'javított')
+        kod, ki = fut(gy, 'ellenoriz', '--lanc', 'proba')
+        var('M2: naplón kívüli változás', kod == 1 and 'M2 bájtazonosság: HIBA' in ki, ki)
+        naplo(gy, '%s\tH0001\tok\t\tiro1' % BDB)
+        kod, ki = fut(gy, 'ellenoriz', '--lanc', 'proba')
+        var('M4: minta nélkül bukik', kod == 1 and 'M2 bájtazonosság: OK' in ki and 'M4 vak minta: HIBA' in ki, ki)
+        kod, ki = fut(gy, 'minta', '--lanc', 'proba')
+        var('minta elkészül', kod == 0, ki)
+        kod, ki = fut(gy, 'ellenoriz', '--lanc', 'proba')
+        var('M4: ítélet nélkül bukik', kod == 1, ki)
+        itel(gy, itelo='iro1')
+        kod, ki = fut(gy, 'ellenoriz', '--lanc', 'proba')
+        var('M4: az író nem ítélhet', kod == 1 and 'maga az író' in ki, ki)
+        itel(gy, itelet='hiba')
+        kod, ki = fut(gy, 'ellenoriz', '--lanc', 'proba')
+        var('M4: hiba ítélet bukik', kod == 1, ki)
+        itel(gy)
+        kod, ki = fut(gy, 'ellenoriz', '--lanc', 'proba')
+        var('naplózott, ítélt változás: 0', kod == 0, ki)
+        kod, ki = fut(gy, 'minta', '--lanc', 'proba')
+        var('a kész mintát nem írja felül (2)', kod == 2, ki)
+        csere(gy, BDB, 'szöveg', 'másként')
+        kod, ki = fut(gy, 'ellenoriz', '--lanc', 'proba')
+        var('M4: elavult minta bukik', kod == 1 and 'nem a mai adatra' in ki, ki)
+
+        gy = repo(tmp, 'b')
+        fut(gy, 'rogzit')
+        ir(gy, BDB, ALAP[BDB].split('H0001')[0] + 'H0002' + ALAP[BDB].split('H0002', 1)[1]
+           + 'H0001' + ALAP[BDB].split('H0001', 1)[1].split('H0002')[0])
+        kod, ki = fut(gy, 'ellenoriz')
+        var('M2: puszta sorcsere is bukik', kod == 1 and 'nem bájtazonos' in ki, ki)
+
+        gy = repo(tmp, 'c')
+        fut(gy, 'rogzit')
+        csere(gy, BVT, '1Móz 1:2', '1Móz 9:9')
+        naplo(gy, '%s\tH0002\tok\t\t' % BVT)
+        kod, ki = fut(gy, 'ellenoriz')
+        var('M1: igazolt hely veszett', kod == 1 and 'M1 igazolt hely: HIBA' in ki, ki)
+        naplo(gy, '%s\tH0002\ttéves hely\t1Móz 1:2\t' % BVT)
+        kod, ki = fut(gy, 'ellenoriz')
+        var('M1: naplózott okkal elfogadott', 'M1 igazolt hely: OK' in ki, ki)
+
+        gy = repo(tmp, 'd')
+        fut(gy, 'rogzit')
+        csere(gy, BDB, 'אבג דהו', 'אבג קרש')
+        naplo(gy, '%s\tH0001\tok\t\t' % BDB)
+        kod, ki = fut(gy, 'ellenoriz')
+        var('M3: ismert arány csökkent', kod == 1 and 'M3 arány: HIBA' in ki, ki)
+
+        csere(gy, BDB, 'אבג דהו', 'דהו אבג')
+        kod, ki = fut(gy, 'ellenoriz')
+        var('M5: igazolatlan szórend', kod == 1 and 'M5 szórend: HIBA' in ki and 'szórendcsere-sor: 1' in ki, ki)
+
+        gy = repo(tmp, 'e')
+        fut(gy, 'rogzit')
+        ir(gy, 'adat/uj.tsv', 'a\tb\n1\t2\n')
+        kod, ki = fut(gy, 'ellenoriz')
+        var('M2: új, naplózatlan adatfájl', kod == 1, ki)
+        kod, ki = fut(gy, 'rogzit')
+        var('rogzit nem rögzít eltérő adaton (2)', kod == 2, ki)
+
+    valodi = minoseg.REPO
+    kod, ki = fut(valodi, 'ellenoriz', '--alap', 'HEAD')
+    if kod != 0 and minoseg.valtozott_fajlok(valodi, 'HEAD'):
+        print('KIHAGYVA valódi repó: nem commitolt adatváltozás van')
+    else:
+        var('valódi repó a HEAD ellen: 0', kod == 0, ki)
+
+    print('MIND OK' if not HIBAK else 'HIBA: %d' % len(HIBAK))
+    return 1 if HIBAK else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
