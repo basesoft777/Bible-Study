@@ -53,7 +53,9 @@ OSZLOPOK = ('szal', 'lepes', 'leiras', 'allapot', 'hivatkozas', 'sorrend', 'fugg
 # a task-tábla (KU11): egy sor egy task egy tervlépésen belül; a kulcs (szal, task), a task `<lépés>.<n>`
 TASK_TABLA = 'adat/terv_taskok.tsv'
 TASK_OSZLOPOK = ('szal', 'task', 'leiras', 'termek', 'allapot', 'hivatkozas', 'gazda', 'modell_effort', 'indok',
-                'ellenorzo', 'irhato', 'fugg')
+                'ellenorzo', 'irhato', 'fugg', 'kontextus_becsles', 'gep_eroforras')
+EROFORRASOK = ('vps-lapgen', 'c-lemez')   # KU12.5: kizárólagos gép-erőforrás (`gep_eroforras`; `-`: nincs): a halmazban egy task
+LAPGEN_EROFORRAS = 'vps-lapgen'           # amit egy futó `lapgen: igen` lépés foglal
 
 # Szálanként konstans: a szerkesztő jóváhagyása és a terv fájlja (új szál: új sor, a szerkesztő szavával).
 SZALAK = {
@@ -494,6 +496,24 @@ class Futtato:
             return {'kod': 'fut', 'reszlet': 'ág, PR nélkül'}
         return None
 
+    # --- foglalt gép-erőforrások (KU12.5) ---
+    def eroforras_foglalok(self, tabla, kiveve=()):
+        """{erőforrás: foglaló}: a szál élő `fut` / `ismeretlen` taskjai és a futó `lapgen: igen` lépések (vps-lapgen).
+        A `kiveve` lépések (a task saját lépése; készenlétben a várt függései is) taskjai, illetve lépése nem foglal."""
+        ki = {}
+        for t in tabla:
+            r = t['gep_eroforras']
+            if t['szal'] != self.szal or t['allapot'] != 'nyitott' or r not in EROFORRASOK or r in ki or _task_lepese(t['task']) in kiveve:
+                continue
+            e = self.task_elo(t['task'])
+            if e and e['kod'] in ('fut', 'ismeretlen'):
+                ki[r] = t['task']
+        for s in self.sorok:
+            if (s['lepes'] not in kiveve and LAPGEN_MINTA.search(s['kesz_merce'])
+                    and self.allapot(s['lepes'])['kod'] in ('fut', 'ismeretlen')):
+                ki.setdefault(LAPGEN_EROFORRAS, s['lepes'])
+        return ki
+
     # --- egy lépés állapota ---
     def allapot(self, lepes, verem=()):
         if lepes in self._allapot:
@@ -657,20 +677,23 @@ def _task_atfed(a, b):
     return any(_ut_atfed(u, v) for u in _ut_lista(a['irhato']) for v in _ut_lista(b['irhato']))
 
 
-def task_halmaz(tabla, szal, lepes, elo=None):
+def task_halmaz(tabla, szal, lepes, elo=None, foglaltak=None):
     """A lépés taskjainak {'szabad', 'var', 'kesz'} képe és a lépés task-sorai; None, ha a lépésnek nincs taskja.
 
     Egy nyitott task akkor szabad, ha minden fugg-je kesz (másik lépés taskja is lehet). A szabad taskokból a tábla
     sorrendjében, mohón épül a párhuzam-halmaz: a task bekerül, ha az írható útjai nem fedik a már bent lévőkét;
     különben átfedés: <task>. A kesz taskok a kesz listába kerülnek, az elvetve taskok sehol nem szerepelnek.
     Az `elo` ({task: task_elo}) `fut` / `ismeretlen` taskjainak írható útja foglalt: a vele átfedő, nem élő szabad task
-    a var-ba kerül (átfedés: <task> (fut))."""
+    a var-ba kerül (átfedés: <task> (fut)).
+    KU12.5: kizárólagos erőforrásból (`gep_eroforras`) egy task kerül a halmazba; a `foglaltak` ({erőforrás: foglaló}:
+    futó task vagy `lapgen: igen` lépés) és a lépés élő taskjai által tartott erőforrás nem adható ki: erőforrás <e> (<foglaló>)."""
     sorok = [t for t in tabla if t['szal'] == szal and _task_lepese(t['task']) == lepes]
     if not sorok or all(t['allapot'] == 'elvetve' for t in sorok):
         return None   # nincs task, vagy minden taskja `elvetve`: a lépés úgy jelenik meg, mintha nem volna taskja
     allapot = {(t['szal'], t['task']): t['allapot'] for t in tabla}
     elo = elo or {}
     foglalt = _foglalt_taskok(sorok, elo)
+    tartja = _eroforras_tartok(foglaltak, foglalt)
     szabad, var, kesz, bent = [], {}, [], []
     for t in sorok:
         if t['allapot'] == 'elvetve':
@@ -691,6 +714,11 @@ def task_halmaz(tabla, szal, lepes, elo=None):
         if utkozo is not None:
             var[t['task']] = 'átfedés: %s' % utkozo
             continue
+        eroforras = t['gep_eroforras']
+        if eroforras in EROFORRASOK and t['task'] not in elo:
+            if tartja.setdefault(eroforras, t['task']) != t['task']:
+                var[t['task']] = 'erőforrás %s (%s)' % (eroforras, tartja[eroforras])
+                continue
         bent.append(t)
         szabad.append(t['task'])
     return {'szabad': szabad, 'var': var, 'kesz': kesz}, sorok
@@ -699,6 +727,15 @@ def task_halmaz(tabla, szal, lepes, elo=None):
 def _foglalt_taskok(sorok, elo):
     """A nyitott, élő `fut` / `ismeretlen` task-sorok: az írható útjuk foglalt."""
     return [t for t in sorok if t['allapot'] == 'nyitott' and elo.get(t['task'], {}).get('kod') in ('fut', 'ismeretlen')]
+
+
+def _eroforras_tartok(foglaltak, foglalt):
+    """{erőforrás: foglaló}: a kívülről kapott foglalók, majd a lépés élő `fut` / `ismeretlen` task-sorai."""
+    ki = dict(foglaltak or {})
+    for t in foglalt:
+        if t['gep_eroforras'] in EROFORRASOK:
+            ki.setdefault(t['gep_eroforras'], t['task'])
+    return ki
 
 
 def task_prompt_sorok(halmaz, sorok, szal):
@@ -839,20 +876,23 @@ def _szerep_csalad(szerep, szerepek):
     return (szerep_sor(szerep, szerepek) or {}).get('ajanlott', ['opus'])[0]
 
 
-def task_csoportok(tabla, halmaz, sorok, elo):
+def task_csoportok(tabla, halmaz, sorok, elo, foglaltak=None):
     """[(gazda, csoport-taskok, lánc-taskok)] a tábla sorrendjében.
 
     A csoport a párhuzam-halmaz taskjai a `gazda` szerint. A lánc ugyanannak a lépésnek azok a `nyitott`, nem szabad, nem
     élő taskjai, amelyeknek ugyanaz a gazdája, és minden nem-`kesz` függése a csoportban vagy a láncban van (bővülésig);
     az átfedés miatt váró task csak akkor, ha az átfedő task is a csoportban vagy a láncban van.
     Nem kerül a láncba, amelynek írható útja átfed egy MÁS csoportba induló (szabad vagy lánc-) taskéval, illetve egy
-    `fut` / `ismeretlen` taskéval: a `halmaz['var']`-beli oka ekkor `átfedés: <task>` (a kapott dict módosul)."""
+    `fut` / `ismeretlen` taskéval: a `halmaz['var']`-beli oka ekkor `átfedés: <task>` (a kapott dict módosul).
+    KU12.5: nem kerül a láncba az sem, amelynek a `gep_eroforras`-át kívülről (`foglaltak`), futó task vagy más
+    csoportba induló task tartja: az oka `erőforrás <e> (<foglaló>)`. Ugyanazon csoporton belül a lánc sorban futtatja."""
     sor_szerint = {t['task']: t for t in sorok}
     allapot = {(t['szal'], t['task']): t['allapot'] for t in tabla}
     csoportok = {}
     for task in halmaz['szabad']:
         csoportok.setdefault(sor_szerint[task]['gazda'], []).append(task)
     foglalt = _foglalt_taskok(sorok, elo)
+    tartja = _eroforras_tartok(foglaltak, foglalt)
     indulo = {task: gazda for gazda, csoport in csoportok.items() for task in csoport}   # task -> gazda; a láncokkal bővül
     ki = []
     for gazda, csoport in csoportok.items():
@@ -877,6 +917,13 @@ def task_csoportok(tabla, halmaz, sorok, elo):
                 if utkozo is not None:
                     halmaz['var'][task] = 'átfedés: %s' % utkozo
                     continue
+                eroforras = t['gep_eroforras']
+                if eroforras in EROFORRASOK:
+                    tarto = tartja.get(eroforras) or next((n for n, g in indulo.items()
+                                                           if g != gazda and sor_szerint[n]['gep_eroforras'] == eroforras), None)
+                    if tarto is not None:
+                        halmaz['var'][task] = 'erőforrás %s (%s)' % (eroforras, tarto)
+                        continue
                 tagok.add(task)
                 indulo[task] = gazda
                 bovult = True
@@ -929,7 +976,7 @@ def taskindito_mezok(f, s, gazda, mind, sorok, szerepek, cimzett, most, keszenle
             'prompt': prompt, 'background': background}
 
 
-def taskindito(f, s, tabla, halmaz_sorok, szerepek, cimzett, most, keszenlet=False):
+def taskindito(f, s, tabla, halmaz_sorok, szerepek, cimzett, most, keszenlet=False, foglaltak=None):
     """(a taskok képe {szabad, var, kesz, fut, beolvadt, ismeretlen}, az indítások listája) egy lépésre."""
     halmaz, sorok = halmaz_sorok
     elo = {}
@@ -939,10 +986,10 @@ def taskindito(f, s, tabla, halmaz_sorok, szerepek, cimzett, most, keszenlet=Fal
             if e:
                 elo[t['task']] = e
     if elo:   # a párhuzam-halmaz az élő (foglalt) utakkal újraszámolva
-        halmaz = task_halmaz(tabla, s['szal'], s['lepes'], elo)[0]
+        halmaz = task_halmaz(tabla, s['szal'], s['lepes'], elo, foglaltak)[0]
     szurt = {'szabad': [x for x in halmaz['szabad'] if x not in elo], 'var': halmaz['var']}
     inditasok = []
-    for gazda, csoport, lanc in task_csoportok(tabla, szurt, sorok, elo):
+    for gazda, csoport, lanc in task_csoportok(tabla, szurt, sorok, elo, foglaltak):
         mind = [t['task'] for t in sorok if t['task'] in csoport or t['task'] in lanc]
         r = {'gazda': gazda, 'taskok': csoport, 'lanc': lanc, 'mezok': None, 'set_session_effort': None}
         if gazda.startswith('kulso:'):
@@ -1118,17 +1165,32 @@ def szabad_kimenet(f, cimzett, most, hash_, keszenlet=False, taskok=False):
     f.figyelmeztetesek += szerzodes_elteresek(szerzodesek, szerepek, erintett)
     # a --taskok indításai a fejléc előtt készülnek el: a figyelmeztetéseik (élő állapot, hosszú prompt) a fejlécbe kerülnek
     inditok = {}
+    kiosztott = {}   # KU12.5: az ebben a kimenetben már kiadott erőforrások (több lépés is indulhat egyszerre)
+
+    def foglalok(s):
+        kiveve = {s['lepes']}
+        if keszenlet:   # a várt (még futó) függés erőforrása a merge-re felszabadul
+            kiveve.update(_ut_lista(s['fugg']))
+        return dict(f.eroforras_foglalok(tasktabla, kiveve), **kiosztott)
+
+    def kioszt(taskok_):
+        for t in tasktabla:
+            if t['szal'] == f.szal and t['task'] in taskok_ and t['gep_eroforras'] in EROFORRASOK:
+                kiosztott.setdefault(t['gep_eroforras'], t['task'])
+
     if taskok:
         for s in szabad:
             if s['szerep'] in ('szerkesztő', 'orkesztrátor') or not (keszenlet or f.allapot(s['lepes'])['kod'] == 'szabad'):
                 continue
-            hs = task_halmaz(tasktabla, s['szal'], s['lepes'])
-            if hs is None:
-                continue
-            kep, inditasok = taskindito(f, s, tasktabla, hs, szerepek, cimzett, most, keszenlet)
+            if task_halmaz(tasktabla, s['szal'], s['lepes']) is None:
+                continue   # nincs task: az élő lekérdezés (foglalók) sem kell
+            foglaltak = foglalok(s)
+            hs = task_halmaz(tasktabla, s['szal'], s['lepes'], foglaltak=foglaltak)
+            kep, inditasok = taskindito(f, s, tasktabla, hs, szerepek, cimzett, most, keszenlet, foglaltak)
             # készenlétben szabad task nélkül a lépésszintű indítás marad, ismeretlen task-állapotnál nem
             if inditasok or not keszenlet or kep['ismeretlen']:
                 inditok[s['lepes']] = (kep, inditasok)
+                kioszt([t for r in inditasok for t in r['taskok'] + r['lanc']])
     ki = []
     if f.figyelmeztetesek:
         ki.append('FIGYELMEZTETÉS: ' + '; '.join(dict.fromkeys(f.figyelmeztetesek)))
@@ -1170,7 +1232,10 @@ def szabad_kimenet(f, cimzett, most, hash_, keszenlet=False, taskok=False):
             mezok.append({'lepes': s['lepes'], 'szerep': s['szerep'], 'mezok': None, 'taskok': kep, 'taskindito': inditasok})
         else:
             # csak a szabad lépés taskjai jelennek meg (a nem szabad lépésé sehol)
-            halmaz = task_halmaz(tasktabla, s['szal'], s['lepes']) if f.allapot(s['lepes'])['kod'] == 'szabad' else None
+            halmaz = None
+            if f.allapot(s['lepes'])['kod'] == 'szabad' and task_halmaz(tasktabla, s['szal'], s['lepes']) is not None:
+                halmaz = task_halmaz(tasktabla, s['szal'], s['lepes'], foglaltak=foglalok(s))
+                kioszt(halmaz[0]['szabad'])
             m = indito_mezok(f, s, szerepek, cimzett, most, szerzodesek, kozos, keszenlet,
                              task_prompt_sorok(halmaz[0], halmaz[1], s['szal']) if halmaz else None)
             rekord = {'lepes': s['lepes'], 'szerep': s['szerep'], 'mezok': m}
