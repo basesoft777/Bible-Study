@@ -118,7 +118,7 @@ def terv_ellenoriz(mappa, gyoker=GYOKER):
                     hibak.append('%s: üres `indok`' % hely)
                 if dontes == 'nyitott':
                     tetelek = B.tanu_bont(r['tanuk'])
-                    if not tetelek or any(t[0] not in jegyzek.tanuk for t in tetelek):
+                    if not tetelek or any(jegyzek.tetel_tanuja(t[0])[0] is None for t in tetelek):
                         hibak.append('%s: a `nyitott` sor `tanuk` mezője nem nevez meg megnézett tanút' % hely)
             else:
                 hibak.append('%s: ismeretlen `dontes`: %r' % (hely, dontes))
@@ -2195,6 +2195,267 @@ def test_x3_mar_beirt_masik_sorban():
         kod, ki = beolvaszt(g, [r], '--ir', lanc='l3')
         var(kod, ki, 2)
         assert 'már be van írva (l3-00001)' in ki, ki
+
+
+BSZ_ = 'adat/bdb_szakaszok.tsv'
+BSZ_K = 'strong=H0001|sorszam=1'
+G_ = '\u05f3'
+BDB_SZOVEG = 'father %sבנה Gen 1:1, ד %sבנה end' % (G_, G_)
+
+
+def _bdb_repo(g):
+    """A tesztrepóba BDB-szakasztábla kerül, a fordítássor hash-e a szakaszé."""
+    _ir(g, BSZ_, [_sor('strong', 'sorszam', 'jel', 'szoveg'), _sor('H0001', '1', '', BDB_SZOVEG),
+                  _sor('H0001', '2', '', 'other section')])
+    _atir(os.path.join(g, *F_.split('/')), _h('', 'bdb section'), _h('', BDB_SZOVEG))
+
+
+def _mert_repo(g, *sorok, naplo='mérés: 990/1000; fajta 595/600; vak 50/50; gyenge 13/15; 97/100; 49/49; 48/50'):
+    """Mért módszerek jegyzéke, mérési naplóval, szkripttel és eredménytáblával; a sorok az alapsortól térnek el."""
+    if not os.path.exists(os.path.join(g, *BSZ_.split('/'))):
+        _bdb_repo(g)
+    _ir(g, 'naplok/M/naplo.md', [naplo])
+    _ir(g, 'naplok/M/szkript.py', ['# teszt'])
+    _ir(g, 'naplok/M/eredmeny.tsv', [_sor('kulcs', 'alak')] + [_sor(k, 'section') for k in (BSZ_K, 'h1')])
+    alap = dict(nev='M1', csalad='m1', magaban='nem', magaban_eleg='-', tabla=BSZ_, mezo='szoveg', hibafajta='teszt',
+                jel='-', kuszob='98', ut='naplok/M/eredmeny.tsv', kulcs_oszlop='kulcs', idezet_oszlopok='alak',
+                szkript='naplok/M/szkript.py', meres_naplo='naplok/M/naplo.md', helyes='990', osszes='1000',
+                fajta_helyes='595', fajta_osszes='600', vak_helyes='50', vak_osszes='50', megjegyzes='teszt')
+    _ir(g, B.MERT_UT, [_sor(*B.MERT_OSZLOPOK)] + [_sor(*(dict(alap, **s)[o] for o in B.MERT_OSZLOPOK)) for s in sorok])
+
+
+KAROLI_T = 'KAROLI::1Móz 1:1::igazol::Kezdetben'
+MAGABAN = dict(magaban='igen', magaban_eleg='D62: teszt | 2026-12-22 | „elég”')
+
+
+def _itelet(g, tanuk, **t):
+    return B.tanu_itelet(dict(cs('father', 'FATHER', tabla=BSZ_, k=BSZ_K, mezo='szoveg', tanuk=tanuk), **t),
+                         B.Jegyzek.betolt(g), g)
+
+
+def _okkod(g, tanuk, **t):
+    return B.okkod(_itelet(g, tanuk, **t)[1])
+
+
+def test_y1_mert_tanu():
+    """A mért tanú a két tanú egyike; mérés, vak minta, 98% (a hibafajtán is), arány és hatókör nélkül elutasítva."""
+    jo = 'M1@99.1::h1::igazol::section'
+    ketto = jo + ' ;; ' + KAROLI_T
+    with ideiglenes_repo() as g:
+        _mert_repo(g, {})
+        assert _itelet(g, ketto) == (True, 'rendben'), _itelet(g, ketto)
+        assert _okkod(g, jo) == 'egytanus'                                          # magában nem elég
+        assert _okkod(g, jo + ' ;; SECE_H::H0001::igazol::angol') == 'nincs_szerkesztett'
+        assert _okkod(g, ketto.replace('section', 'nincs ilyen')) == 'idezet_nincs_meg'
+        assert _okkod(g, ketto + ' ;; TAHOT::1Móz 1:1::cafol::x') == 'ellentmondo'
+        assert _okkod(g, ketto.replace('igazol', 'cafol', 1)) == 'ellentmondo'
+        for arany in ('M1', 'M1@', 'M1@99.2', 'M1@99', 'M1@99.17'):                 # 595/600 = 99,16…%, lefelé
+            assert _okkod(g, ketto.replace('M1@99.1', arany)) == 'mert_arany', arany
+        for rossz in ('M9@99.1', 'KAROLI@99.1'):
+            assert _okkod(g, ketto.replace('M1@99.1', rossz)) == 'tanu_ismeretlen', rossz
+        for t in (dict(ok='mas'), dict(mezo='jel'), dict(tabla='adat/bdb_mas.tsv')):
+            assert _okkod(g, ketto, **t) == 'mert_hatokor', t
+        # végig a CLI-n: írás, utómérés, és a jegyzék későbbi átírása a naplót is elbuktatja
+        commit(g)
+        var(*beolvaszt(g, [cs('father', 'FATHER', tabla=BSZ_, k=BSZ_K, mezo='szoveg', tanuk=ketto)], '--ir'))
+        mer(g, 'l1')
+        _mert_repo(g, dict(fajta_helyes='13', fajta_osszes='15'))
+        kod, ki = cli(g, 'utomeres', naplo_ut(g))
+        assert kod == 1 and 'mert_arany_alacsony' in ki, ki
+        # hiányzó mérés
+        for t in [{o: '-'} for o in ('ut', 'szkript', 'meres_naplo')] + \
+                [{a: '-', b: '-'} for a, b in B.MERT_SZAMPAROK] + \
+                [dict(szkript='naplok/M/nincs.py'), dict(ut='naplok/M/nincs.tsv'), dict(meres_naplo='naplok/M/x.md'),
+                 dict(helyes='991'), dict(fajta_helyes='594'), dict(vak_helyes='49'), dict(helyes='99', osszes='100')]:
+            _mert_repo(g, t)
+            assert _okkod(g, ketto) == 'mert_nincs_meres', (t, _itelet(g, ketto))
+        # a teljes anyagon jó, a hibafajtán 13/15: elutasítva; és fordítva is
+        for t in (dict(fajta_helyes='13', fajta_osszes='15'), dict(helyes='97', osszes='100')):
+            _mert_repo(g, t)
+            assert _okkod(g, ketto) == 'mert_arany_alacsony', t
+        for t in (dict(vak_helyes='49', vak_osszes='49'), dict(vak_helyes='48', vak_osszes='50')):
+            _mert_repo(g, t)
+            assert _okkod(g, ketto) == 'mert_vak', t
+        _mert_repo(g, dict(jel='kikovetkeztetett'))
+        assert _okkod(g, ketto) == 'mert_jel' and _itelet(g, ketto, indok='kikovetkeztetett: x')[0]
+        # a határ: pontosan 98% elég, egy hellyel kevesebb nem
+        for db, vart in ((588, 'rendben'), (587, 'mert_arany_alacsony')):
+            _mert_repo(g, dict(fajta_helyes=str(db)), naplo='990/1000 50/50 %d/600' % db)
+            assert _okkod(g, ketto.replace('99.1', '98.0')) == vart, db
+
+
+def test_y2_ket_gyenge_modszer():
+    """Két 98% alatti módszer magától nem adódik össze; az együttes sor a saját mért számpárjával tanú."""
+    with ideiglenes_repo() as g:
+        gyenge = dict(fajta_helyes='13', fajta_osszes='15')
+        _mert_repo(g, dict(gyenge, nev='GY1', csalad='gy1'), dict(gyenge, nev='GY2', csalad='gy2'),
+                   dict(nev='GY1_GY2', csalad='gy'))
+        egyik, masik = 'GY1@86.6::h1::igazol::section', 'GY2@86.6::h1::igazol::section'
+        for t in (egyik + ' ;; ' + masik, egyik + ' ;; ' + masik + ' ;; ' + KAROLI_T):
+            assert _okkod(g, t) == 'mert_arany_alacsony', t
+        assert _itelet(g, 'GY1_GY2@99.1::h1::igazol::section ;; ' + KAROLI_T)[0]
+
+
+def test_y3_magaban_eleg():
+    """Egyetlen mért tanú csak kimondott szerkesztői döntéssel, a BDB-n elég; mérés, vak minta és `cafol` itt is köt."""
+    egy = 'M1@99.1::%s::igazol::section' % BSZ_K
+    with ideiglenes_repo() as g:
+        _mert_repo(g, MAGABAN)
+        assert _itelet(g, egy) == (True, 'rendben'), _itelet(g, egy)
+        assert _itelet(g, egy, kulcs='sorszam=1|strong=H0001')[0]
+        # az eredménytábla egy másik helye nem jogosít erre a sorra
+        assert _okkod(g, egy.replace(BSZ_K, 'h1')) == 'mert_hatokor'
+        assert _okkod(g, egy, kulcs='strong=H0001|sorszam=2') == 'mert_hatokor'
+        assert _okkod(g, egy, ok='mas') == 'mert_hatokor'
+        assert _okkod(g, egy + ' ;; TAHOT::1Móz 1:1::cafol::x') == 'ellentmondo'
+        assert _okkod(g, egy.replace('section', 'nincs ilyen')) == 'idezet_nincs_meg'
+        _mert_repo(g, dict(MAGABAN, vak_helyes='49', vak_osszes='49'))
+        assert _okkod(g, egy) == 'mert_vak'
+        _mert_repo(g, dict(MAGABAN, fajta_helyes='13', fajta_osszes='15'))
+        assert _okkod(g, egy) == 'mert_arany_alacsony'
+        # küszöb nélküli sor (a BDB verses tanúja): a mérés akkor is kötelező
+        _mert_repo(g, dict(MAGABAN, kuszob='-', fajta_helyes='13', fajta_osszes='15'))
+        assert _itelet(g, egy.replace('99.1', '86.6'))[0]
+        _mert_repo(g, dict(MAGABAN, kuszob='-', fajta_helyes='-', fajta_osszes='-'))
+        assert _okkod(g, egy) == 'mert_nincs_meres'
+        # hibás jegyzéksor: a jegyzék be sem töltődik
+        for t, resz in ((dict(magaban='igen'), 'szerkesztői döntésre'),
+                        (dict(MAGABAN, magaban_eleg='D62: teszt'), 'szerkesztői döntésre'),
+                        (dict(MAGABAN, magaban='nem'), 'szerkesztői döntésre'),
+                        (dict(MAGABAN, tabla=F_, mezo='forditas_hu'), 'csak a BDB'),
+                        (dict(kuszob='-'), 'a küszöb 98'), (dict(kuszob='90'), 'a küszöb 98'),
+                        (dict(nev='TAHOT'), 'foglalt név'), (dict(hibafajta='a,b'), 'egyetlen hibafajta'),
+                        (dict(helyes='1001'), 'hibás számpár'), (dict(vak_osszes='-'), 'hibás számpár'),
+                        (dict(ut='../x.tsv'), 'a repó gyökeréhez'), (dict(jel=''), 'üres mező'),
+                        (dict(idezet_oszlopok='kulcs'), 'nem idézhető')):
+            _mert_repo(g, t)
+            _hiba_varhato(lambda: B.Jegyzek.betolt(g), resz)
+
+
+def test_y4_valodi_mert_jegyzek():
+    """Az öt valódi sor: mérés nélkül elutasít, magában elég csak a BDB szakasztábláján; Thayer-sor nincs."""
+    j = B.Jegyzek.betolt(GYOKER)
+    mert = {n: t for n, t in j.tanuk.items() if t.get('mert')}
+    assert {'BDB_VERS_SZOREND', 'BDB_VERS_IGEHELY', 'BDB_VERS_BETU', 'SEFARIA_BDB_SZOREND', 'SEFARIA_BDB_BETU'} <= set(mert)
+    for nev, t in mert.items():
+        assert t['magaban'] == 'nem' or (t['tabla'], t['mezo']) == (BSZ_, 'szoveg'), nev
+        assert 'thayer' not in t['tabla'] and (t['kuszob'] == '-') == nev.startswith('BDB_VERS_'), nev
+        if t['fajta_osszes'] == '-':
+            s = cs('a', 'b', tabla=t['tabla'], k=BSZ_K, mezo=t['mezo'],
+                   tanuk='%s@99.0::%s::igazol::xx' % (nev, BSZ_K))
+            assert B.okkod(B.tanu_itelet(dict(s, ok=t['hibafajta']), j, GYOKER)[1]) == 'mert_nincs_meres', nev
+    assert mert['SEFARIA_BDB_SZOREND']['csalad'] == j.tanuk['SEFARIA_BDB']['csalad']
+
+
+def test_y5_heber_szoveg_egy_csalad():
+    """TAHOT és Macula a héber szövegre egy tanú, a görög–héber párosításra kettő; egy tanú két oszlopa sem kettő."""
+    with ideiglenes_repo() as g:
+        _ir(g, 'konkordancia/Macula_heber_teszt.tsv', [
+            _sor('karoli', 'szo', 'strong', 'lemma', 'gloss', 'gorog_lxx', 'gorog_strong'),
+            _sor('1Móz 1:1', BRESIT, 'H7225', 'רֵאשִׁית', 'beginning', 'ἀρχῇ', 'G0746')])
+        _ir(g, 'adat/lxx_strong_javitas.tsv', B.fajl_bajtok(os.path.join(GYOKER, 'adat', 'lxx_strong_javitas.tsv'))
+            .decode('utf-8').replace('\r\n', '\n').rstrip('\n').split('\n'))
+        _bdb_repo(g)
+        t_szo, t_strong = 'TAHOT::1Móz 1:1::igazol::' + BRESIT, 'TAHOT::1Móz 1:1::igazol::H7225'
+        m = 'MACULA_HEBER::1Móz 1:1::igazol::'
+        for tanuk, vart in ((t_szo + ' ;; ' + m + BRESIT, 'egytanus'),
+                            (t_szo + ' ;; ' + m + 'רֵאשִׁית', 'egytanus'),
+                            (t_szo + ' ;; ' + t_strong, 'egytanus'),
+                            (t_szo + ' ;; ' + m + 'G0746', 'rendben'),
+                            (t_szo + ' ;; ' + m + BRESIT + ' ;; ' + KAROLI_T, 'rendben'),
+                            (t_szo + ' ;; ' + KAROLI_T, 'rendben'),
+                            (m + BRESIT + ' ;; ' + KAROLI_T, 'rendben')):
+            assert _okkod(g, tanuk) == vart, (tanuk, _itelet(g, tanuk))
+
+
+def test_z1_et_torles():
+    ET = 'ALAKI::et_torles'
+    assert A.szerkesztesek('et_torles', 'uo. 59, 3 [ET] ὁ; 5 [ET]; x[ET]') == [(9, 14, ''), (19, 24, ''), (27, 31, '')]
+    for t in ('x [ET]y', '5[ET]3', '[ ET ]', '[et]'):
+        assert not A.szerkesztesek('et_torles', t), t
+    with ideiglenes_repo() as g:
+        _atir(os.path.join(g, *F_.split('/')), ALFA, 'alfa 5, 3 [ET] beta [ET]; x')
+        _bdb_repo(g)
+        commit(g)
+        elotte = pillanat(g)
+        for r, vart in ((cs(' [ET]', '', '1/2', tanuk=ET, k=kulcs('H0001', 'sz1', 'BDB')), 'alaki_hatokor'),
+                        (cs('father', '', tanuk=ET, tabla=BSZ_, k=BSZ_K, mezo='szoveg'), 'alaki_hatokor'),
+                        (cs('3 [ET]', '', tanuk=ET), 'alaki_nem_szabaly'),              # más törlés is
+                        (cs(' [ET] beta', ' béta', tanuk=ET), 'alaki_nem_szabaly'),
+                        (cs('[ET]', '', '1/2', tanuk=ET), 'alaki_nem_szabaly')):        # kettős szóköz maradna
+            kod, ki = beolvaszt(g, [r], '--ir')
+            var(kod, ki, 1)
+            assert vart + '=1' in ki and pillanat(g) == elotte, (r, ki)
+        var(*beolvaszt(g, [cs(' [ET]', '', '1/2', tanuk=ET), cs(' [ET]', '', '1/1', tanuk=ET)], '--ir'))
+        assert ford(g) == 'alfa 5, 3 beta; x', ford(g)
+        mer(g, 'l1')
+        for azon in ('l1-00001', 'l1-00002'):
+            vissza(g, azon)
+        assert olvas(g, F_) == elotte[os.path.join(*F_.split('/'))]
+
+
+def test_z2_geres_hely():
+    """A ׳ csak a futam első szaván kerül a szó végére; tartalmi eltérés alaki úton nem mehet be; a szakasz hash-e
+    alaki sorral is követve, visszavonás után bájtra az eredeti."""
+    GH = 'ALAKI::geres_hely'
+    rossz, jo = G_ + 'בנה', 'בנה' + G_
+    assert [x[2] for x in A.szerkesztesek('geres_hely', BDB_SZOVEG)] == [jo]
+    for t in ('ד %s' % rossz, '\u1d505 %s' % rossz, '\u1d510 %s' % rossz, rossz + '(x', rossz + '[x', rossz + "'", rossz + G_, jo):
+        assert not A.szerkesztesek('geres_hely', t), t
+    assert A.szerkesztesek('geres_hely', rossz) and A.szerkesztesek('geres_hely', 'ד Gen 5 ' + rossz)
+    with ideiglenes_repo() as g:
+        _bdb_repo(g)
+        commit(g)
+        elotte = pillanat(g)
+
+        def r(regi, uj, elof='1/1', **t):
+            return cs(regi, uj, elof, **dict(dict(tabla=BSZ_, k=BSZ_K, mezo='szoveg', tanuk=GH), **t))
+        for sor, vart in ((r(rossz, jo, '2/2'), 'alaki_nem_szabaly'),                                # a futam belsejében
+                          (r('ד ' + rossz, 'ד ' + jo), 'alaki_nem_szabaly'),
+                          (r('ד ' + rossz, 'בנה ד' + G_), 'alaki_nem_szabaly'),                       # szórend is
+                          (r(rossz, 'בנא' + G_, '1/2'), 'alaki_nem_szabaly'),                         # mássalhangzó is
+                          (r(rossz, 'בנה', '1/2'), 'alaki_nem_szabaly'),                              # a jel eltűnne
+                          (r('father', 'FATHER'), 'alaki_nem_szabaly'),
+                          (cs('beta', 'b', tanuk=GH), 'alaki_hatokor'),
+                          (cs('second', 's', tabla=SZ_, k='strong=G0001|sorszam=2', mezo='szoveg', tanuk=GH),
+                           'alaki_hatokor')):
+            kod, ki = beolvaszt(g, [sor], '--ir')
+            var(kod, ki, 1)
+            assert vart + '=1' in ki and pillanat(g) == elotte, (sor, ki)
+        k_ford = kulcs('H0001', 'sz1', 'BDB')
+        var(*beolvaszt(g, [r(rossz, jo, '1/2')], '--ir'))
+        uj = 'father %s Gen 1:1, ד %s end' % (jo, rossz)
+        assert cella(g, BSZ_, BSZ_K, 'szoveg') == uj and cella(g, F_, k_ford, 'forras_hash') == _h('', uj)
+        mer(g, 'l1')
+        vissza(g, 'l1-00001')
+        assert cella(g, F_, k_ford, 'forras_hash') == _h('', BDB_SZOVEG)
+        assert all(olvas(g, x) == elotte[os.path.join(*x.split('/'))] for x in (BSZ_, F_))
+        mer(g, 'l1')
+
+
+def test_z3_geres_valodi_adat():
+    """A szabály a teljes BDB-n: a mért helyszám, ismételve nem lép; a KI22 szórend-javaslataival egyezik (a két
+    H4984-sor kihagyásjel-szóköze kivételével), és csak a ׳ helye változik."""
+    t = B.Tablak(GYOKER).tabla(BSZ_)
+    hely = szakasz = 0
+    for i in t.adat_sorok():
+        szoveg = uj = t.cella(i, 'szoveg')
+        e = A.szerkesztesek('geres_hely', szoveg)
+        for s, v, x in reversed(e):
+            uj = uj[:s] + x + uj[v:]
+        hely, szakasz = hely + len(e), szakasz + bool(e)
+        assert uj.replace(G_, '') == szoveg.replace(G_, '') and not A.szerkesztesek('geres_hely', uj), i
+    j = B.Tablak(GYOKER).tabla('adat/bdb_forras_javitas.tsv')
+    lep, elter = 0, []
+    for i in j.adat_sorok():
+        if j.cella(i, 'hiba') == 'heber_sorrend' and j.cella(i, 'allapot') == 'jelolt_marad':
+            e = A.szerkesztesek('geres_hely', j.cella(i, 'forras_alak'))
+            szavak = re.split('[ ()\\[\\]\u05be,.;]+', j.cella(i, 'indok').split('a szabály javaslata: ', 1)[-1])
+            lep += bool(e)
+            if not all(x in szavak for _s, _v, x in e):
+                elter.append(j.cella(i, 'strong'))
+    # a számok a BDB-lánc (KI23.5) előtti adatra érvényesek
+    assert (hely, szakasz, lep, elter) == (9251, 5675, 8947, ['H4984', 'H4984']), (hely, szakasz, lep, elter)
 
 
 def main(argv=None):

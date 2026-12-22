@@ -5,11 +5,15 @@ Ami itt szerepel, tanú nélkül mehet be a közös beolvasztón, mert a gép a 
 cserének helyre és bájtra azonosnak kell lennie a szabály egyik szerkesztésével (`szabaly_szerint`). Minden más csere
 tartalmi, és két független tanút kér (D56).
 
-Szabályok (hatókör: `adat/forditasok.tsv`, szotar=Thayer, mezo=forditas_hu):
+Szabályok (a hatókör szabályonként a `HATOKOR` táblában; a Thayer hatóköre: `adat/forditasok.tsv`, szotar=Thayer,
+mezo=forditas_hu):
   nevalak         antik szerzőnév angol vagy régi alakja a projekt magyar alakjára (K39, DT1160), a védett helyek nélkül;
                   Sophocles és Homer nincs benne (l. lent)
   idezojel        páros '…' / `…' idézet „…”-re, beágyazva »…«-re (K46); egy csere a teljes külső pár
   zarojel_szokoz  a szóközös „( x )” zárójel „(x)”-re (K42)
+  et_torles       az „[ET]” szerkesztői jel és az előtte álló egy szóköz törlése (D62 7.; a szerkesztő, 2026-12-22)
+  geres_hely      a BDB angol szövegében (`adat/bdb_szakaszok.tsv`, szoveg) a héber futam ELSŐ szava elé került ׳ jel a szó
+                  végére (D62 7.); a futam belsejében tilos, mert ott a jel az előző rövidítésé („ד ׳בנה”)
 
 NEM alaki, ezért két tanút kér, bár a lapgen normalizálója ma szabályból végzi:
   Sophocles és Homer névalakja, és a „… to <név>” (Lex. to Xenophon, Index to Aristotle): az adatban modern szerző (E. A.
@@ -191,7 +195,42 @@ def _zarojel_szokoz(t):
     return [(m.start(), m.end(), '(%s)' % m.group(1)) for m in _ZAROJEL_SZOKOZ_RX.finditer(t)]
 
 
-SZABALYOK = {'nevalak': _nevalak, 'idezojel': _idezojel, 'zarojel_szokoz': _zarojel_szokoz}
+def _et_torles(t):
+    """Az `[ET]` és az előtte álló egy szóköz; nem lép, ha a törlés két betűt vagy számot tapasztana össze."""
+    ki = []
+    for m in re.finditer(r' ?\[ET\]', t):
+        if not (t[:m.start()][-1:].isalnum() and t[m.end():m.end() + 1].isalnum()):
+            ki.append((m.start(), m.end(), ''))
+    return ki
+
+
+GERES = '\u05f3'
+_HB = '\u0590-\u05f2\ufb1d-\ufb4f'                             # héber betű vagy jel, a geres nélkül
+_GERES_SZO_RX = re.compile('%s([\u05d0-\u05ea\ufb1d-\ufb4f][%s]*)(?![%s%s\'(\\[])' % (GERES, _HB, _HB, GERES))
+_SZIGLUM_VEG_RX = re.compile('[\u1d00-\u1dbf][0-9]?$')          # felső indexes sziglum: ᵐ5, ᵑ0
+_HEBER_UTAN_RX = re.compile('[%s%s]([^%s%s]*)$' % (_HB, GERES, _HB, GERES))
+
+
+def _geres_hely(t):
+    """A szó elé került ׳ a szó végére, csak a héber futam első szaván: előtte vagy nincs héber a szövegben, vagy az
+    utolsó héber jel óta latin betű vagy számjegy áll. Nem lép felső indexes sziglum után, és ha a szót közvetlenül
+    `(`, `[`, aposztróf vagy újabb ׳ követi (ott a jel helye nem egyértelmű)."""
+    ki = []
+    for m in _GERES_SZO_RX.finditer(t):
+        elotte = t[:m.start()].rstrip()
+        heber = _HEBER_UTAN_RX.search(elotte)
+        if _SZIGLUM_VEG_RX.search(elotte) or heber and not re.search('[A-Za-z0-9]', heber.group(1)):
+            continue
+        ki.append((m.start(), m.end(), m.group(1) + GERES))
+    return ki
+
+
+SZABALYOK = {'nevalak': _nevalak, 'idezojel': _idezojel, 'zarojel_szokoz': _zarojel_szokoz, 'et_torles': _et_torles,
+             'geres_hely': _geres_hely}
+# szabály -> (tábla, mező, a kulcs kötelező tagja vagy None)
+_THAYER_HU = ('adat/forditasok.tsv', 'forditas_hu', 'szotar=Thayer')
+HATOKOR = {'nevalak': _THAYER_HU, 'idezojel': _THAYER_HU, 'zarojel_szokoz': _THAYER_HU, 'et_torles': _THAYER_HU,
+           'geres_hely': ('adat/bdb_szakaszok.tsv', 'szoveg', None)}
 
 
 def szerkesztesek(szabaly, t):
@@ -204,10 +243,10 @@ def szabaly_szerint(szabaly, t, p, regi, uj):
     return (p, p + len(regi), uj) in szerkesztesek(szabaly, t) and t[p:p + len(regi)] == regi
 
 
-def hatokorben(sor):
-    """Igaz, ha a sor a szabályok hatókörében áll: a Thayer magyar szövege a fordítástáblában."""
-    return sor['tabla'] == 'adat/forditasok.tsv' and sor['mezo'] == 'forditas_hu' \
-        and 'szotar=Thayer' in sor['kulcs'].split('|')
+def hatokorben(szabaly, sor):
+    """Igaz, ha a sor a szabály hatókörében áll (`HATOKOR`)."""
+    tabla, mezo, kulcstag = HATOKOR[szabaly]
+    return sor['tabla'] == tabla and sor['mezo'] == mezo and (kulcstag is None or kulcstag in sor['kulcs'].split('|'))
 
 
 def szabaly_neve(tanuk):

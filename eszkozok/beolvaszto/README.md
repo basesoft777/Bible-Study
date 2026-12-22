@@ -58,11 +58,39 @@ Mező: tételek ` ;; ` jellel, egy tétel `NEV::hely::itelet::idezet`, az ítél
 
 Tanúság csak a `tanuk.tsv` `idezet_oszlopok` mezőjében felsorolt oszlop (metaadat nem): `név+` szóoszlop, a hely sorai összefűzve is kereshetők; `=név` csak teljes cellaegyezés (Strong-számok, kereszthivatkozás; az összetett `G2532+G1473` egy tagja is); jelölő nélkül egy cellán belül. Hiányzó megadott oszlop hiba. Az `LXX_PAROK`-nál csak a görög Strong tanúság: a héber Strong és a hely a TAHOT-ból készül. A Macula `karoli` oszlopa `;`-vel tagolt lista, minden tagja hely; a görög Strongja a javítósegéden át olvasódik (`eszkozok/lxx_strong_javitas.py`, F240 L1), ezért az ismert hibás címke nem tanú, és a javított sem (a javítás az LXX_OS-re támaszkodik, az LXX-tanútól nem független). Ha a javítótábla (`adat/lxx_strong_javitas.tsv`) a KI23.3-ban megszűnik, ez az olvasás is kikerül. A mappa típusú tanúnál a `hely` puszta `.json` fájlnév a tanúmappában. Hiányzó fájl vagy mappa: elutasítás.
 
-Okkódok: `tanu_nelkul`, `egytanus`, `nincs_szerkesztett`, `ellentmondo`, `tanu_ismeretlen`, `idezet_nincs_meg`, `alak_hibas`; az elavulás-őré `elavult`.
+**Közös héber szöveg (D62 6.).** A TAHOT és a Macula ugyanazt a héber szöveget tagolja, ezért a héber szavakra egy tanú. A `tanuk.tsv` `kozos_csalad` mezője (`heber_szoveg:Ragozott alak,Szótő`, ill. `heber_szoveg:szo,lemma`) mondja meg, mely oszlop a közös szöveg: ha az idézet ott (is) megtalálható, a tétel a közös családé. Két tétel akkor független, ha a jegyzékbeli és a közös családjuk is más. TAHOT héber szó + Macula héber szó: `egytanus`; TAHOT héber szó + Macula `gorog_strong`: kettő; ugyanannak a tanúnak két oszlopa: egy.
+
+Okkódok: `tanu_nelkul`, `egytanus`, `nincs_szerkesztett`, `ellentmondo`, `tanu_ismeretlen`, `idezet_nincs_meg`, `alak_hibas`; az elavulás-őré `elavult`; a mért tanúé lent.
+
+## Mért tanú (D62)
+
+A szerkesztő döntése (2026-12-22: „elég”; „ha 98% elér ez "smoke-visszakövetés" szerintem elfogadhatjuk atnúnak”): egy gépi visszakövető módszer tanú, ha a mért találati aránya legalább 98%. A módszerek jegyzéke a `mert_tanuk.tsv`; egy sor egy módszer egy hibafajtára. Tanútétel: `NÉV@98.7::hely::igazol::idézet`, ahol az arány a hibafajtán mért arány, egy tizedesre lefelé kerekítve (`fajta_helyes / fajta_osszes`), az idézet pedig a módszer soronkénti eredménytáblájában (`ut`) áll a `hely` alatt.
+
+A gép soronként ellenőrzi, és az első hibánál elutasít:
+
+| okkód | mikor |
+|---|---|
+| `mert_hatokor` | a csere táblája, mezője vagy `ok` mezője nem a jegyzéksor `tabla`, `mezo`, `hibafajta` értéke; magában elég tanúnál az is, ha a `hely` nem a javított sor kulcsa |
+| `mert_nincs_meres` | hiányzik az eredménytábla, a szkript, a mérési napló vagy bármelyik számpár, vagy a mérési naplóban a számpár nem áll szó szerint (`651/662`, szóköz nélkül) |
+| `mert_vak` | a vak minta 50 helynél kisebb, vagy 98% alatti |
+| `mert_arany_alacsony` | a teljes anyagon **vagy** a hibafajtán mért arány 98% alatti (`kuszob` = `-` sornál nem vizsgált) |
+| `mert_arany` | a tételben álló arány hiányzik vagy eltér |
+| `mert_jel` | a jegyzék `jel` szava (pl. `kikovetkeztetett`) hiányzik az `indok`-ból |
+
+A mért tanú gépi, nem szerkesztett, és alapból a két tanú egyike. **Magában csak ott elég**, ahol a jegyzéksor `magaban` mezője `igen`, és a `magaban_eleg` a szerkesztő döntésére hivatkozik (`<döntés> | <dátum> | „<szó szerint>”`; enélkül a jegyzék be sem töltődik); ilyen sor ma csak a BDB tábláján lehet: a BDB idézett verse (`BDB_VERS_*`, a BDB eldöntetlen helyein, küszöb nélkül) és a Sefaria BDB-szövege (`SEFARIA_BDB_*`, 98%). A Thayer kiesett igehelyeire nincs mért tanú: azok nyitva maradnak. Bármely tanú `cafol` ítélete a magában elég sort is kizárja.
+
+- Két 98% alatti módszer nem adódik össze. Az együttes egyezésük külön jegyzéksor, saját névvel és az egyező helyeken együtt mért számpárral.
+- A `BDB_VERS_*` a héber szöveg családjába tartozik (a TAHOT-tal és a Maculával együtt egy tanú), a `SEFARIA_BDB_*` a `SEFARIA_BDB`-ével azonosba.
+- Az öt jegyzéksor mérés nélkül áll (`-`), ezért ma mind `mert_nincs_meres`-sel elutasít. A mérést a módszert használó lánc írja be, a repóban naplózott számokkal.
+- Az eredménytáblába csak az a hely kerülhet, amelyre a módszer szól (a `BDB_VERS_*`-nál az eldöntetlen helyek): azt, hogy egy hely eldöntetlen, a gép nem látja.
+- Bevezetett sor mérése nem módosítható, mert a rá hivatkozó naplósorok utómérése bukna: új mérés új névvel jön.
 
 ## Alaki osztály: csere tanú nélkül
 
-A szerkesztő döntése (2026-12-22: „mehet igy”): a géppel újraszámolható, tisztán alaki javítás tanú nélkül bemehet; tartalmi cseréhez továbbra is két tanú kell. A `tanuk` mező ilyenkor `ALAKI::<szabály>`, más tétel nem állhat mellette. A szabályok zárt listája az `alaki_szabalyok.py`: `nevalak`, `idezojel` (egy csere a teljes külső idézőjelpár), `zarojel_szokoz`. Hatókör: `adat/forditasok.tsv`, `szotar=Thayer`, `forditas_hu`.
+A szerkesztő döntése (2026-12-22: „mehet igy”): a géppel újraszámolható, tisztán alaki javítás tanú nélkül bemehet; tartalmi cseréhez továbbra is két tanú kell. A `tanuk` mező ilyenkor `ALAKI::<szabály>`, más tétel nem állhat mellette. A szabályok zárt listája az `alaki_szabalyok.py`, szabályonkénti hatókörrel (`HATOKOR`):
+
+- `adat/forditasok.tsv`, `szotar=Thayer`, `forditas_hu`: `nevalak`, `idezojel` (egy csere a teljes külső idézőjelpár), `zarojel_szokoz`, `et_torles` (az `[ET]` jel és az előtte álló egy szóköz törlése; D62 7.). Az `et_torles` cseréjének `regi` mezője pontosan ` [ET]`, az `uj` üres.
+- `adat/bdb_szakaszok.tsv`, `szoveg`: `geres_hely` (a héber futam első szava elé került ׳ a szó végére; D62 7.). A futam belsejében tilos: a „ד ׳בנה” sorban a jel a ד rövidítéséé. A csere pontosan egy szó (`׳בנה` → `בנה׳`). 2026-12-22-én 9251 helyen, 5675 szakaszban lép; a KI23.10 `heber_sorrend` / `jelolt_marad` soraiból 8947-ben, és ebből 8945-ben a javaslattal egyezik (a két H4984-sor kihagyásjele tér el).
 
 A beolvasztó a cella akkori szövegéből maga számolja újra a szabályt, és csak a helyre és bájtra azonos cserét engedi be; a visszajátszás és az utómérés ugyanezt minden alaki naplósoron megismétli. Okkódok: `alaki_ismeretlen`, `alaki_hatokor`, `alaki_nem_szabaly`.
 
