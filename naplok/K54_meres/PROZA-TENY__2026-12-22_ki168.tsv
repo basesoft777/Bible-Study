@@ -1,0 +1,5 @@
+# Modell: claude-opus-5-5 (a KI16 javító gazda utódja, gépi mérés a mért lapokon). Fej: 1dbf515e0e0c3e99df507e260a33c1154141286b (a lapok `FEJ`-je); a lapok: VPS, gépsor (lapgen_gyors_proba.py); 2026-12-21.
+# Számláló: 0 (naplok/KI16_meres/lapmeres/1dbf515.tsv). Pontossági halmaz üres, n=0. Az ok 2 ismert helye (az alapmérés találatlistája) a mai számlálón nem illeszkedik: k=0, teljesség nem értelmezett (kész ok).
+lap	sor	csoport	itelet	reteg	bizonyitek
+HAMART-001	3145	PROZA-TENY	NEM IGAZOLT	próza	ÁLNEGATÍV mód; ismert hely: az alapmérés (KI16.5, 624167c) HAMART-001:3145 találata „573, illetve 71 vers”; a mai lapon (FEJ 1dbf515e0) a számláló (eszkozok/ki16_szamlalo, --ok PROZA-TENY) 0; a régi szöveg a lapon már nem áll (javult)
+ISTENTISZT-001	1086	PROZA-TENY	NEM IGAZOLT	próza	ÁLNEGATÍV mód; ismert hely: az alapmérés (KI16.5, 624167c) ISTENTISZT-001:1086 találata „Úr nevét hívó 1Kir 18:24-et is a hamis istenekhez”; a mai lapon (FEJ 1dbf515e0) a számláló (eszkozok/ki16_szamlalo, --ok PROZA-TENY) 0; a régi szöveg a lapon már nem áll (javult)
