@@ -544,10 +544,11 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **A kapitány gyors mérése** (tájékoztató; a számokat a KI23.14 méri újra): 4056 hely az LXX-ben igazolt; 343 zsoltárhely egy zsoltárral későbbi számon igazolt; 638 hely a TAGNT-ben nem szereplő Strong-számú szócikké; 446 hely szomszéd versben áll (ennek kb. a fele véletlen is lehet). A görög alakokra szabály nem dönt, ott tanú kell.
 
 ### D62 — mért módszer mint tanú, és a BDB közvetett tanúi (a szerkesztő, 2026-12-22)
-- **Döntés** (szó szerint; a BDB eldöntetlen helyeire, a kérdésre, hogy elég-e a közvetett tanú, ahol más nem dönt: „elég”; a Thayer kiesett igehelyeinek 98%-os visszakövetésére: „ha 98% elér ez "smoke-visszakövetés" szerintem elfogadhatjuk atnúnak”; a kérdésre: „A 98%-ot elérő módszer egyedül is elég ennél a két csoportnál?” (a Thayer 151 kiesett igehelye; a Sefaria BDB-szövege, 2612 sor): „elég”). A D56 tanú-pontját és a D59-et ennyiben pontosítja.
+- **Döntés** (szó szerint; a BDB eldöntetlen helyeire, a kérdésre, hogy elég-e a közvetett tanú, ahol más nem dönt: „elég”; a Thayer kiesett igehelyeinek 98%-os visszakövetésére: „ha 98% elér ez "smoke-visszakövetés" szerintem elfogadhatjuk atnúnak”; a kérdésre: „A 98%-ot elérő módszer egyedül is elég ennél a két csoportnál?” (a Thayer 151 kiesett igehelye; a Sefaria BDB-szövege, 2612 sor): „elég”; utána, a Thayer 15 pótolható igehelyéről: „Maradjon nyitva”). A D56 tanú-pontját és a D59-et ennyiben pontosítja.
 - **A szabály** (a kapitány megfogalmazása a fenti mondatok alapján):
   1. **Mért tanú:** egy gépi visszakövető módszer tanúnak számít, ha a mért találati aránya legalább 98%, a javítandókkal azonos fajtájú, ismert jó helyeken mérve, a teljes hozzáférhető anyagon (nem részmintán). A mérés, a darabszám és a szkript a naplóban áll; a módszer neve és aránya soronként a tanú-mezőben.
-     **Egyedül is elég** két csoportnál, a szerkesztő kimondott szavára: a Thayer 151 kiesett igehelyénél és a Sefaria BDB-szövegénél (2612 sor: 2592 szórend, 20 betűcsere); a többi feltétel (98% a teljes ép anyagon, vak minta, ellentmondásnál nyitva marad) itt is áll. Más táblára és hibafajtára a mért tanú alapból a két tanú egyike.
+     **Egyedül is elég** a szerkesztő kimondott szavára a Sefaria BDB-szövegénél (2612 sor: 2592 szórend, 20 betűcsere); a többi feltétel (98% a teljes ép anyagon, vak minta, ellentmondásnál nyitva marad) itt is áll. Más táblára és hibafajtára a mért tanú alapból a két tanú egyike.
+     **A Thayer 151 kiesett igehelye mind nyitott, pótlás nincs** (az „elég” utáni pontosítás): a 151-ből csak 15 volna pótolható, és ezen a hiányfajtán a mért arány 13/15. A kapitány ebből vett szabálya: a 98% az írandó sorok fajtáján is teljesüljön, ne csak a teljes ép anyagon.
   2. 98% alatti módszer magában nem tanú; két ilyen egyezése sem az, hacsak az egyező helyeken együtt mért arány el nem éri a 98%-ot.
   3. Bármely más tanú ellentmondása kizár: a sor név szerint nyitott marad.
   4. Írás előtt módszerenként legalább 50 soros vak minta, független ítélővel; 98% alatt a módszer kiesik.
@@ -556,7 +557,7 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
   7. Alaki (D59) szabály, tanú nélkül: a Thayer `[ET]` jelének törlése (62 sor), és a BDB-ben a ׳ helye (8491 sor), ha a gép bájtra újraszámolja.
 - **A mérés** (`naplok/KOZVETETT_TANU_meres/JELENTES.md`): a 19 269 szórend-jelzésből 9038 valódi szórend-kérdés, 8619 csak a ׳ jel helye. Közvetett tanúval írható 4048 szórend, 408 (+44) igehely és 38 betűcsere; ebből két tanúval 1314 szórend, 408 igehely és 9 betűcsere. A tanúk ellentmondanak 128 szórendnél és 126 igehelynél; ezek nem íródnak be.
 - **A Sefaria BDB-szövege** a szerkesztő kimondott döntése szerint magában is elég tanú ennél a 2612 sornál, ha a vak minta igazolja; a mért tévedése ismert jó szórend-soron 44/13 681 = 0,32%. Ugyanannak a műnek másik gépi szövege: a gépi hibára tanú, a mű saját tévedésére nem.
-- **Végrehajtás:** KI23.12 (a tanúkapu), KI23.5 (BDB), KI23.4 (Thayer).
+- **Végrehajtás:** KI23.12 (a tanúkapu), KI23.5 (BDB), KI23.4 (Thayer; a kiesett igehelyek név szerint nyitva).
 
 ## Nyitott kérdések
 
