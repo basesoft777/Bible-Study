@@ -1,0 +1,68 @@
+# fej=edb7711ddc329d9d50c2fea7c67ed513fa23685d | scope=HAMART-001, ISTENTISZT-001, TEREMT-001, ANTROP-001 | forras=python eszkozok/lap_hibaszam.py --meres (eszkozok/ki16_szamlalo/{generator,adat,proza}.py) | ts=2026-12-22T16:21:40Z
+lap	sor	ok_id	idezet
+HAMART-001	738	K-INDOK	álása a jó földről Jeroboám bűne miatt: a „föld színéről” fordulat itt a szövetségi rendben áll: egy királyi ház vagy a nép bűne miatti
+HAMART-001	740	K-INDOK	itele a földjéről Jeroboám bűnei miatt: a „föld színéről” fordulat itt a szövetségi rendben áll: egy királyi ház vagy a nép bűne miatti
+HAMART-001	795	K-INDOK	sése[3] | A föld gyásza vagy pusztulása megnevezett bűn és a lánc szava nélkül: Határeset: a föld (adámá) gyászol, de
+HAMART-001	1095	THAYER-OCR	γῆ κατάρας ἐγγύς, Isten közelében
+HAMART-001	1095	THAYER-OCR	szemben εὐλογία szóval: átkozottnak lenni
+HAMART-001	1394	L11-SORREND	מִן־הָא ׳עָפָר
+HAMART-001	1394	L11-SORREND	הָאֲדֻמָּה בַּמְּעָרָה
+HAMART-001	1398	L11-SORREND	הָא ׳רֶמֶס
+HAMART-001	1489	L11-SORREND	אָרוֺתִיהָ וְאָרוֺתִ֫י,
+HAMART-001	1561	L11-SORREND	בח ׳הלך
+HAMART-001	1561	L11-SORREND	ח על ׳יסף
+HAMART-001	1561	L11-SORREND	ח ׳אחר הלך
+HAMART-001	1568	L11-SORREND	ח בעד ׳כפּר
+HAMART-001	1603	L11-SORREND	ח נְאוֺת ׳מַחֲשַׁכֵּי־אֶרֶץ מָֽלְאו
+HAMART-001	1603	L11-SORREND	חָמָס וִיפֵהַ שֶׁקֶר עֵדֵי
+HAMART-001	1603	L12-BETUCSERE	חָמָס וִיפֵהַ שֶׁקֶר עֵדֵי‎ 27:12
+HAMART-001	1650	L11-SORREND	קוֺצִים בְּאֵש
+HAMART-001	1650	L12-BETUCSERE	קוֺצִים בְּאֵשׁ Zsolt 118:12
+HAMART-001	1709	L11-SORREND	פְלשְׁתִּים סַרְנֵי בְּעֵינֵי רָ֔ע עָשָׂח
+HAMART-001	1709	L12-BETUCSERE	ְנֵי בְּעֵינֵי רָ֔ע עָשָׂח (pelstím
+HAMART-001	1718	L11-SORREND	רע אוש
+HAMART-001	1718	L12-BETUCSERE	רע אושׁ‎ 1Sám 30:22
+HAMART-001	1724	L11-SORREND	הָרָע הַלֵּב
+HAMART-001	1728	L11-SORREND	הרע (כ)דבר עשׂה
+HAMART-001	1728	L11-SORREND	הרעות עשׂה
+HAMART-001	1757	L11-SORREND	רעה מַעֲשֵׂה
+HAMART-001	1757	L11-SORREND	רעה אהב
+HAMART-001	1757	L11-SORREND	מרעה שׁוּב
+HAMART-001	1757	L11-SORREND	מ רעה ׳בִּעֵר
+HAMART-001	1757	L11-SORREND	רָעָה מִפְּנֵי
+HAMART-001	1757	L11-SORREND	רָעַתרעתכם מפגי
+HAMART-001	1757	L12-BETUCSERE	רָעַתרעתכם מפגי Hós 10:15
+HAMART-001	1813	BDB-VERSHIV	5Móz 4:28 (+ a cselekedet igéje)
+HAMART-001	1813	L11-SORREND	עֲלִילָה הִתְעִיבוּ ׳הִש
+HAMART-001	3145	PROZA-TENY	573, illetve 71 vers
+ISTENTISZT-001	409	K-INDOK	ezetben: a קָרָא (kárá) és a שֵׁם (sém) egy versben áll, de nem egy szerkezetben: a hívás nem a névre irányul. (a) Ezért
+ISTENTISZT-001	709	L12-BETUCSERE	án), a Korán; arámi קְלרא, hívni st
+ISTENTISZT-001	714	L12-BETUCSERE	zám consecutivummal וְקָרָזת (vekárázt
+ISTENTISZT-001	753	L12-BETUCSERE	felolvasni, gyakran בְּאָוְבֵי, ritkábba
+ISTENTISZT-001	769	BDB-VERSHIV	65:11 (אַחֵר שֵׁם
+ISTENTISZT-001	769	L11-SORREND	אַחֵר שֵׁם
+ISTENTISZT-001	817	BDB-VERSHIV	שִׁמְךָ‎ 1Móz 32:8
+ISTENTISZT-001	831	L11-SORREND	שָׁם מאת־שְׁמִי אַוְּכִּיר אֲשֶׁר בְּכָל־הַמָּקוֺם
+ISTENTISZT-001	831	L11-SORREND	שָׁם אֶת־שְׁמו
+ISTENTISZT-001	831	L11-SORREND	לוֺ עָשָׁה
+ISTENTISZT-001	831	L11-SORREND	לְעֹלָם שְּׁמִי וֶה
+ISTENTISZT-001	831	L11-SORREND	שְׁמֶ֑ךָ יֹדְעֵי
+ISTENTISZT-001	831	L11-SORREND	אֲוַמֵּר לְשִׁמְך
+ISTENTISZT-001	831	L11-SORREND	׳חָבוּלי שְׁמוֺ כְּבוֺד
+ISTENTISZT-001	831	L11-SORREND	בִשׁ ׳קָרָנו
+ISTENTISZT-001	831	L12-BETUCSERE	3 (P); י׳ שְׁמוֺ׳(א עְבָאוֺת) Ámós 4:1
+ISTENTISZT-001	831	L12-BETUCSERE	tb. (בֵּרַח הוֺדָה, הִןכִּיר, חִלֵּל,
+ISTENTISZT-001	831	L12-BETUCSERE	שָׁם מאת־שְׁמִי אַוְּכִּיר אֲשֶׁר בְּכָל־הַמָּקוֺם‎ 2Móz 20:24
+ISTENTISZT-001	831	L12-BETUCSERE	שָׁם מאת־שְׁמִי אַוְּכִּיר אֲשֶׁר בְּכָל־הַמָּקוֺם‎ 2Móz 20:24
+ISTENTISZT-001	831	L12-BETUCSERE	לְעֹלָם שְּׁמִי וֶה‎ 2Móz 3:15
+ISTENTISZT-001	831	L12-BETUCSERE	אֲוַמֵּר לְשִׁמְךָ‎ 2Sám 22:50
+ISTENTISZT-001	884	USZ-ONOMA	שֵׁם (sém) a motívum 16 ószövetségi versében áll; a szónak a motívumban nincs újszövetségi párja,
+ISTENTISZT-001	1041	USZ-ONOMA	- **név** (16) — nevét, nevén: 1Móz 4:26, 1Móz 12:8, 1Móz 13:4, 1Móz 21:33, 1Móz
+ISTENTISZT-001	1086	PROZA-TENY	Úr nevét hívó 1Kir 18:24-et is a hamis istenekhez
+ISTENTISZT-001	1442	USZ-ONOMA	nincs a fordulat szavát érintő változat
+TEREMT-001	785	L11-SORREND	ת מַעְיְנוֺת ׳רַבָּה
+TEREMT-001	785	L11-SORREND	ת ׳מִשְׁפָּטֶיךָ רַבָּה
+TEREMT-001	785	L11-SORREND	כְּהַרְרֵי צִדְקָֽתְךָ אֵל
+TEREMT-001	785	L11-SORREND	הַיָּם מֵי
+TEREMT-001	797	L11-SORREND	ובהר בבקעה יוצאים
+ANTROP-001	907	L11-SORREND	נפשׁ ובכל לבב בכל
