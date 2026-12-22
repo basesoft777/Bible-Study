@@ -1,0 +1,17 @@
+# GENERÁLT: eszkozok/illesztes/leltar.py
+fuggveny	egyseg	vart	tenyleges	hiany	megjegyzes	proveniencia
+Gerinc._sor_kezdetek	szakasz	36621	27799	8822	15 karakternél rövidebb, nem keresett: 7880; keresett, de nem talált: 942	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+_bdb_sor_kezdetek	szakasz	36621	27799	8822	a Gerinc változatának párja (régi generátor)	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+Gerinc.pelda_szocikk	hivatkozás	162054	160659	1395	minden példahelysor	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+Gerinc.pelda_szocikk	hivatkozás	160570	159204	1366	a lapgen bemenete, b19-szűréssel	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+SzotarHuJavitas.javit	javítósor (BDB)	1121	1121	0	a javítósor a nyers magyar szövegben pontosan egyszer áll	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+SzotarHuJavitas.javit	javítósor (Thayer)	708	708	0	a javítósor a nyers magyar szövegben pontosan egyszer áll	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+lekerdezesek.thayer_javitas	beszúrás	15	15	0	olvasó, angol Thayer	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+thayer_bemenet.javitott_szoveg	szakasz	15	15	0	lapgen (B20); a várt a javítótábla `javitva` sorainak száma	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+hu_illeszt.strong_illeszt	jelölős sor	5275	5156	119	horgonnyal: 109; elakadt: 10; Strong a szakasztáblán kívül: 9	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+hu_illeszt.szocikkfej_horgony	szócikkfej-sor	440	261	179	a második és további szócikk feje a magyar szövegben	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+TablaPont.keres	hivatkozás	162054	161713	341	a nem talált a `jp_illesztes` kétes jelzést kapja	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+hivatkozas_javit	kézi javítás	28	28	0	a futás megállt volna, ha nem illeszthető	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+kartya.kiemel	(Strong, MT-vers) pár	135006	134511	495	csak a magyar szöveggel bíró Strongok	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+kartya._gj_jelolt	gondolatjeles kezdet	4423	4395	28	az üres jelölt részben szándékos (utalás, használati leírás); nem minden hiány hiba	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+lekerdezesek.szovegbe_igazit	Károli-szó	599367	599367	0	vers nélküli szó (a versszöveg nincs a Károli_1908-ban): 0	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
