@@ -5,6 +5,7 @@
 A megfeleltetés (a napló formája, tábla -> szótár és nyelv) itt van egy helyen.
 """
 import collections
+import difflib
 import os
 import re
 import subprocess
@@ -196,6 +197,80 @@ class Cella:
             kor += 1
 
 
+    def horgony(self, g):
+        """A hely bemérése a környező szavakkal, ha a megjelenítő a keretet átírja: (bal szavak, jobb szavak, a köztük
+        álló szöveg a végállapotban, a kivett, a beírt részlet). A szavak listája a cella szélén rövidebb lehet."""
+        s, a, b = self.szoveg, g[0], g[1]
+        bal = list(_HORGONYSZO.finditer(s, 0, a))
+        bal = [m for m in bal if m.end() < a or not s[a:a + 1].isalpha()][-HORGONY_SZO:]
+        jobb = [m for m in _HORGONYSZO.finditer(s, b) if m.start() > b or not s[max(0, b - 1):b].isalpha()][:HORGONY_SZO]
+        kezd = bal[-1].end() if bal else 0
+        veg = jobb[0].start() if jobb else len(s)
+        return ([m.group(0) for m in bal], [m.group(0) for m in jobb], tomor(s[kezd:veg]), tomor(g[2]), tomor(s[a:b]))
+
+
+HORGONY_SZO = 3
+_HORGONYSZO = re.compile(r'[A-Za-zÀ-ɏ]{3,}')
+
+
+def tomor(szoveg):
+    """Szóközök nélkül, megjelenített alakban: az írásjelcserék összevetéséhez."""
+    return re.sub(r'\s+', '', megjelenitett(szoveg))
+
+
+_IDEZOJEL = str.maketrans({c: "'" for c in '„”“‘’‚"»«'})
+
+
+def _takart(t):
+    """A lap írásjel-takarítása (üres zárójel, kettőzött elválasztó) utáni alak, a tömör szövegen."""
+    t = re.sub(r'\(\)', '', t)
+    return re.sub(r'[,;.]+(?=\))', '', re.sub(r'[,;.]*([,;.])', r'\1', t)).rstrip(',;.')
+
+
+def horgony_itelet(horgony, reszek):
+    """(ítélet, ok) a környező szavakkal bemért helyen. `-` csak akkor, ha a környező szavak sem állnak a szövegben."""
+    bal, jobb, vart, kivett, beirt = horgony
+    if not bal and not jobb:
+        return 'H', 'a helynek nincs bemérhető környezete'
+    koz = r'[^A-Za-zÀ-ɏ]*(?:[A-Za-zÀ-ɏ]{1,2}(?![A-Za-zÀ-ɏ])[^A-Za-zÀ-ɏ]*)*'
+
+    def minta(szavak):
+        return koz.join(re.escape(w) for w in szavak)
+    talalt, lat = [], False
+    for r in reszek:
+        t = megjelenitett(r)
+        if bal and jobb:
+            rx = r'(?<![A-Za-zÀ-ɏ])%s(?P<hely>.{0,%d}?)(?<![A-Za-zÀ-ɏ])%s(?![A-Za-zÀ-ɏ])' % (
+                minta(bal), 2 * len(vart) + 60, minta(jobb))
+        elif bal:
+            rx = r'(?<![A-Za-zÀ-ɏ])%s(?P<hely>[^\n]{0,%d})' % (minta(bal), 2 * len(vart) + 60)
+        else:
+            rx = r'(?P<hely>.{0,%d}?)(?<![A-Za-zÀ-ɏ])%s(?![A-Za-zÀ-ɏ])' % (len(vart) + 4, minta(jobb))
+        talalt += [tomor(m.group('hely')) for m in re.finditer(rx, t)]
+        lat = lat or any(sz and re.search(r'(?<![A-Za-zÀ-ɏ])%s(?![A-Za-zÀ-ɏ])' % minta(sz), t) for sz in (bal, jobb))
+    if not talalt:
+        return ('H', 'a hely környezete látszik, a hely nem mérhető be') if lat else ('-', 'nem jelenik meg')
+    if len(set(talalt)) > 1:
+        return 'H', 'a környező szavak több helyre illenek'
+    t = talalt[0]
+    if t == vart:
+        return 'J', ''
+    # az idézőjelet a lap egységesíti; ha maga a csere is csak idézőjel, a különbség megmarad
+    if kivett.translate(_IDEZOJEL) != beirt.translate(_IDEZOJEL):
+        t, vart, kivett, beirt = (x.translate(_IDEZOJEL) for x in (t, vart, kivett, beirt))
+        if t == vart:
+            return 'J', ''
+    if kivett and t.count(kivett) > vart.count(kivett):
+        return 'R', 'a kivett részlet a helyén még áll: %r; ott: %r, várt: %r' % (kivett, t, vart)
+    if not re.search(r'\w', kivett + beirt) and _takart(t) == _takart(vart):
+        return 'J', ''              # írásjelcsere: a kivett nincs ott, a többi különbség a lap takarítása
+    if (beirt and t.count(beirt) < vart.count(beirt)) or not (kivett or beirt):
+        return 'H', 'a beírt részlet a helyén nem látszik: %r; ott: %r, várt: %r' % (beirt, t, vart)
+    if kivett and kivett in vart:       # a kivett részlet máshol jogosan is áll: a darabszám nem bizonyít
+        return 'H', 'a megjelenítő átírja a környezetet, a csere nem igazolható: %r' % t
+    return 'J', ''
+
+
 def megjelenitett(szoveg):
     """Összevetéshez: NFC, irányjelek, jelölés nélkül, egyszeres szóközökkel."""
     s = re.sub(r'<[^>]+>', '', szoveg.replace('\\n', ' '))
@@ -274,8 +349,11 @@ def hiv_valtozas(cella_alap, cella_veg, g):
 _BETUSOR = re.compile(r'[^\W\d_]+(?:[\u0300-\u036f\u0591-\u05c7]+[^\W\d_]*)*')
 
 
+_LATIN = re.compile(r'[A-Za-zÀ-ɏ]+$')
+
+
 def kivett_szavak(cella_veg, g):
-    """A csere által kivett szavak (legalább 4 betű, vagy nem latin)."""
+    """A csere által kivett szavak, amelyek a másik nyelvben is hibának számítanak: nem latin szó, vagy elírás."""
     a, b, eredeti = g[0], g[1], g[2]
     i, j = a, b
     while i > 0 and not cella_veg[i - 1].isspace():
@@ -285,8 +363,12 @@ def kivett_szavak(cella_veg, g):
 
     def szavak(s):
         return collections.Counter(_BETUSOR.findall(megjelenitett(s)))
-    kivett = szavak(cella_veg[i:a] + eredeti + cella_veg[b:j]) - szavak(cella_veg[i:j])
-    return [w for w in kivett if len(w) >= 4 or not re.match(r'[A-Za-zÀ-ɏ]+$', w)]
+    elotte, utana = szavak(cella_veg[i:a] + eredeti + cella_veg[b:j]), szavak(cella_veg[i:j])
+    kivett, beirt = elotte - utana, utana - elotte
+    # latin betűs szó csak elírás-javításként vethető össze a másik nyelvvel (Verfiuchung → Verfluchung): a fordítás
+    # (Aeschylus → Aiszkhülosz) régi szava az angolban jogosan áll
+    return [w for w in kivett if not _LATIN.match(w) or
+            (len(w) >= 4 and any(difflib.SequenceMatcher(None, w.lower(), x.lower()).ratio() >= 0.8 for x in beirt))]
 
 
 def _db_hiv(reszek, c):
@@ -424,7 +506,7 @@ def _reszek(reteg, nyelv, szotar):
     return [reteg['en']] if nyelv == 'angol' else hu
 
 
-def _sajat_nyelv(keretek, ma, alap):
+def _sajat_nyelv(keretek, ma, alap, horgony):
     """(ítélet, ok) egy megjelenített rétegen a csere nyelvén; `ma`, `alap`: szövegrészek (alap: None, ha hibás)."""
     if keretek == (None, None):
         return 'H', 'nem egyértelmű hely'
@@ -433,9 +515,13 @@ def _sajat_nyelv(keretek, ma, alap):
         return 'R', 'az előtte-alak áll: %r' % ((keretek[0] or keretek[1])[0],)
     if e == 'J':
         return 'J', ''
-    if alap is not None and keret_itelet(keretek, alap) is None:
+    e, ok = horgony_itelet(horgony, ma)
+    if e != '-':
+        return e, ok
+    if alap is not None and keret_itelet(keretek, alap) is None and horgony_itelet(horgony, alap)[0] == '-':
         return '-', 'nem jelenik meg'
-    return 'H', 'egyik alak sem található: %r' % ((keretek[0] or keretek[1]),)
+    return 'H', 'egyik alak sem található, a hely az alapállapotban megjelent, vagy az nem mérhető: %r' % (
+        (keretek[0] or keretek[1]),)
 
 
 def negy_szam(gyoker, lanc, mero, olvaso_gyar=None, fajlok=None, alap_mero_gyar=None):
@@ -545,7 +631,7 @@ def negy_szam(gyoker, lanc, mero, olvaso_gyar=None, fajlok=None, alap_mero_gyar=
                     jegyez('cikk', h, 'R' if rossz else 'H' if hiany else 'J', 'lista: %s %s' % (rossz, hiany))
             else:
                 if L == 'magyar':
-                    e = _sajat_nyelv(keretek, [r['t']], _reszek(a_cikk, L, h.szotar))
+                    e = _sajat_nyelv(keretek, [r['t']], _reszek(a_cikk, L, h.szotar), c.horgony(h.csoport))
                 else:
                     e = masik_nyelv([r['t']], _reszek(a_cikk, 'magyar', h.szotar), levett, uj, szavak,
                                     varhatok.get((h.szotar, h.strong, 'magyar'), varhato))
@@ -563,7 +649,8 @@ def negy_szam(gyoker, lanc, mero, olvaso_gyar=None, fajlok=None, alap_mero_gyar=
             if 'h' in r:
                 jegyez('olvaso', h, 'H', r['h'])
             else:
-                e = _sajat_nyelv(keretek, _reszek(r, L, h.szotar), _reszek(a_olv, L, h.szotar))
+                e = _sajat_nyelv(keretek, _reszek(r, L, h.szotar), _reszek(a_olv, L, h.szotar),
+                                 c.horgony(h.csoport))
                 if h.szotar not in ('SECE', 'LSJ') and any(x.strip() for x in _reszek(r, M, h.szotar)):
                     e = _rosszabb(e, masik_nyelv(_reszek(r, M, h.szotar), _reszek(a_olv, M, h.szotar), levett, uj,
                                                  szavak, varhato_M))

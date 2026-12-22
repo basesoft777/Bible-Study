@@ -390,6 +390,43 @@ class Parancssor(unittest.TestCase):
             T.mer_helyek = eredeti
 
 
+class Horgony(unittest.TestCase):
+    """A megjelenítő átírja a keretet: a hely a környező szavakkal mérődik be."""
+
+    def itel(self, elotte, regi, uj, utana, *reszek):
+        c = naplo.Cella(elotte + regi + utana)
+        c.lep(len(elotte), regi, uj, 'x')
+        return naplo.horgony_itelet(c.horgony(c.csoportok[0]), list(reszek))[0]
+
+    def test_szomszedos_jelet_a_lap_is_javit(self):
+        t = ('szent levele [ET] Barnabás levele 2, 2', ' [ET]', '', '; később másutt olvasható')
+        self.assertEqual(self.itel(*t, 'szent levele Barnabás levele 2, 2; később másutt olvasható'), 'J')
+        self.assertEqual(self.itel(*t, 'szent levele Barnabás levele 2, 2 [ET]; később másutt olvasható'), 'R')
+
+    def test_minusz_csak_ha_a_kornyezet_sincs_ott(self):
+        t = ('alma körte ', '[ET]', '', ' szilva barack')
+        self.assertEqual(self.itel(*t, 'egészen más szöveg'), '-')
+        self.assertEqual(self.itel(*t, 'alma körte valami más'), 'H')
+
+    def test_irasjel_takaritas(self):
+        t = ('Lukács evangéliuma 18:21; 21:()', ', ;', ';', ' azután pedig')
+        self.assertEqual(self.itel(*t, 'Lukács evangéliuma 18:21; 21: azután pedig'), 'J')
+        self.assertEqual(self.itel(*t, 'Lukács evangéliuma 18:21; 21:, ; azután pedig'), 'R')
+
+    def test_csak_idezojel_csere_nem_tunik_el(self):
+        t = ('ez egy ', "'szó'", '„szó”', ' ebben lássuk')
+        self.assertNotEqual(self.itel(*t, "ez egy (x) 'szó' ebben lássuk"), 'J')
+
+    def test_forditas_nem_eliras(self):
+        def szavak(regi, uj):
+            c = naplo.Cella('x ' + regi + ' y')
+            c.lep(2, regi, uj, 'x')
+            return naplo.kivett_szavak(c.szoveg, c.csoportok[0])
+        self.assertEqual(szavak('Aeschylus', 'Aiszkhülosz'), [])
+        self.assertEqual(szavak('Verfiuchung', 'Verfluchung'), ['Verfiuchung'])
+        self.assertEqual(szavak('כְּלָלָה', 'קְלָלָה'), ['כְּלָלָה'])
+
+
 @unittest.skipUnless('--vegig' in sys.argv, 'lassú, valódi renderelővel: --vegig')
 class VegpontokKozott(unittest.TestCase):
     """A c666ad894 kivonatának ideiglenes másolatán, valódi megjelenítőkkel."""
