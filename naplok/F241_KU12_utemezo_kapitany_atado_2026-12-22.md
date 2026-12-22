@@ -1,6 +1,6 @@
 # Az ütemező-kapitány átadója (F241 KU12–KU14, 2026-12-22)
 
-Írta az ütemező-kapitány (local_047eee65, claude-opus-5-5, medium), a 300 ezres kontextusküszöb után, a csomag lezárásakor. Terv: `naplok/F241_KU12_TERV_2026-12-21.md`; döntések: `naplok/F241_IRANYITAS.md` D54; zárójelentés: `naplok/F241_KU12_jelentes.md`; a G3 átadója: `naplok/f241_ku12_g3_atado_2026-12-22.md`; a KU14.1-é: `naplok/KU14_meres/KU14_1_atado.md`.
+Írta az ütemező-kapitány (local_047eee65, claude-opus-5-5, medium), a 300 ezres kontextusküszöb után, a csomag lezárásakor. Terv: `naplok/F241_KU12_TERV_2026-12-21.md`; döntések: `naplok/F241_IRANYITAS.md` D54; zárójelentés: `naplok/F241_KU12_jelentes.md`; a G3 átadója: `naplok/f241_ku12_g3_atado_2026-12-22.md`; a KU14.1-é: `naplok/KU14_meres/KU14_1_atado.md`. <!-- atado-tortenet -->
 
 ## Állapot
 - A KU12 (KU12.1–KU12.8) és a KU14 (KU14.1) kész, a tervtáblában és a task-táblában `kesz`. A KU14.2 nem került a táblába (a szerkesztő: „nincs mért próba.”).
