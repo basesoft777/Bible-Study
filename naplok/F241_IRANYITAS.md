@@ -601,6 +601,11 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 
   A mérés folyamatban.
 
+### D66 — hatókörbővítés a KI23.13-nál és a KI23.2-nél (a kapitány, 2026-12-22)
+- **KI23.13** írható fájljai közé: `adat/bdb_vers_jelentes.tsv` (újragenerálás a javított versmegfeleltetéssel); `adat/hibaokok.tsv` és `naplok/K54_meres/VERSSZAM-MT-HIANY__2026-12-22.tsv` (a VERSSZAM-MT-HIANY sora és kötelező mérése); `adat/szamlalo_meresek.tsv` (a mérés sora); `eszkozok/teszt_szakasz_cimke_levezet.py` (egy várt érték); `eszkozok/tsk_kulcs.py` (docstring); `naplok/F241_KI23_13_jelentes.md` (jelentés).
+- **KI23.2** írható fájljai közé: `eszkozok/lapgen/tesztek/teszt_sece_javitas.py` és `eszkozok/teszt_folt_kapu.py` (a javítások az adatba kerülnek, a két teszt elvárt állapota változik; a védelem nem gyengülhet); `naplok/F241_KI23_2_jelentes.md` (jelentés). Mind a 107 SECE-sor beírható; a „13 sor nyitva” korábbi kapitányi utasítás keresési hibán alapult.
+- **KI23.5 és KI23.9** írható fájljai közé: `eszkozok/beolvaszto/mert_tanuk.tsv` (a mért tanúk jegyzéke, D62).
+
 ## Nyitott kérdések
 
 | azonosító | dátum | kérdező (ág) | kérdés (röviden; a teljes szöveg az ágon) | állapot | válasz |
