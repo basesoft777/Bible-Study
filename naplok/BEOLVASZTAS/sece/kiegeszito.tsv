@@ -106,3 +106,13 @@ adat/sece_javitas.tsv	G4766|יָצָא	a javítás az adatba került (KI23.2)	cl
 adat/sece_javitas.tsv	G5166|עָרָה	a javítás az adatba került (KI23.2)	claude-opus-5-6
 adat/sece_javitas.tsv	G5442|נָתַר	a javítás az adatba került (KI23.2)	claude-opus-5-6
 adat/sece_javitas.tsv	G5622|יָאַל	a javítás az adatba került (KI23.2)	claude-opus-5-6
+adat/sece_betucsere_itelet.tsv	G1410|יָאַל	a visszaállított elem ítélete a két független kéz szerint (KI23.2)	claude-opus-5-6
+adat/sece_betucsere_itelet.tsv	G1588|בְּרִי	a visszaállított elem ítélete a két független kéz szerint (KI23.2)	claude-opus-5-6
+adat/sece_betucsere_itelet.tsv	G1658|שַׂר	a visszaállított elem ítélete a két független kéz szerint (KI23.2)	claude-opus-5-6
+adat/sece_betucsere_itelet.tsv	G2048|בָּמָה	a visszaállított elem ítélete a két független kéz szerint (KI23.2)	claude-opus-5-6
+adat/sece_betucsere_itelet.tsv	G2309|עָוָה	a visszaállított elem ítélete a két független kéz szerint (KI23.2)	claude-opus-5-6
+adat/sece_betucsere_itelet.tsv	G3474|שָׂכַל	a visszaállított elem ítélete a két független kéz szerint (KI23.2)	claude-opus-5-6
+adat/sece_betucsere_itelet.tsv	G4128|גֹּבַהּ	a visszaállított elem ítélete a két független kéz szerint (KI23.2)	claude-opus-5-6
+adat/sece_betucsere_itelet.tsv	G4133|עִם	a visszaállított elem ítélete a két független kéz szerint (KI23.2)	claude-opus-5-6
+adat/sece_betucsere_itelet.tsv	G4383|פֵּאָה	a visszaállított elem ítélete a két független kéz szerint (KI23.2)	claude-opus-5-6
+adat/licencek.tsv	SECE_G	a javított SECE_G_teljes.tsv új sha256 értéke (KI23.2)	claude-opus-5-6
