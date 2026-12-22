@@ -522,6 +522,10 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Kikerül:** a laponkénti „régi → új” változáslista és a C5-H1, C5-H3 (b), C5-I1, C5-I2, C5-K1 külön kérdése. A C5-I1 (határ-bekezdés) helyére a fél oldal rámutat.
 - **Terv:** a KI19 és a KI20 mércéje eszerint módosult. A régi lista: `archivum/F241_C5_LISTA_2026-12-14.md`; a D26 összevont C5-je (egyszer, nem PR-onként) változatlan.
 
+### D58 — éjszakai menet (a szerkesztő, 2026-12-22)
+- **Döntés** (szó szerint: „Éjszaka automata üzemmód kell. Tehát a gazdáknak és a kapitányoknak auto meg kell nyilniuk . Auto = maguktól -nem tudok jóváhagyást adni , csak most előre”; „Ha lehet több vps-en induljon”; „Ha a feltételek készek , induljon a feladat.”; a kérdésre, hogy mehet-e a KI22.3 Workflow-futása (kb. 4,3 USD listaáron, előfizetésből), az E26 ellenőrzés gyorsítása külön PR-ban, és a kapitány cseréje az utódjára: „mehet”).
+- **Végrehajtás:** a KI22.3 (helyi), a KI22.11, a KI22.6 és a KI23.2 (VPS) várakozó módban fut; az utóbbi hármat az app csak a szerkesztő kapitányi sessionben írt szavára („induljon a többi us”) engedte elindítani, tehát a további éjszakai indításhoz is ott írt szó kell; az E26-gyorsítás alágensben készül; az új szálak alapból a VPS-en.
+
 ## Nyitott kérdések
 
 | azonosító | dátum | kérdező (ág) | kérdés (röviden; a teljes szöveg az ágon) | állapot | válasz |
