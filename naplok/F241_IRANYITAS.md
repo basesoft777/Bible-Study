@@ -606,6 +606,11 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **KI23.2** írható fájljai közé: `eszkozok/lapgen/tesztek/teszt_sece_javitas.py` és `eszkozok/teszt_folt_kapu.py` (a javítások az adatba kerülnek, a két teszt elvárt állapota változik; a védelem nem gyengülhet); `naplok/F241_KI23_2_jelentes.md` (jelentés). Mind a 107 SECE-sor beírható; a „13 sor nyitva” korábbi kapitányi utasítás keresési hibán alapult.
 - **KI23.5 és KI23.9** írható fájljai közé: `eszkozok/beolvaszto/mert_tanuk.tsv` (a mért tanúk jegyzéke, D62).
 
+### D67 — hatókörbővítés a KI22.17-nél és a KI23.2-nél (a kapitány, 2026-12-22)
+- **KI22.17** írható fájljai közé: `adat/SEMA.md`. A SEMA.md 2.105–2.106 bekezdését írhatja, csak a kész kódhoz igazítva, új szabály nélkül; a KI23.9 ezért utána jön (`fugg`).
+- **KI23.2** írható fájljai közé: `adat/sece_betucsere_itelet.tsv`, `adat/licencek.tsv` és `eszkozok/teszt_ki_sece_betucsere.py` (a visszaállított SECE-sorok ítéletei és a licenctábla hash-e).
+- **KI23.2** eredménye: a 107 sorból 100 csere él, 7 sor eredeti alakon, mert a tanúkapu a régi alak helyességét nem vizsgálta; ezért minden cserélő láncban kötelező a régi alak próbája. Kapitányi döntés, 2026-12-22.
+
 ## Nyitott kérdések
 
 | azonosító | dátum | kérdező (ág) | kérdés (röviden; a teljes szöveg az ágon) | állapot | válasz |
