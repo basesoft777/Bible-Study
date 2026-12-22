@@ -59,7 +59,7 @@ Közvetlen írás nincs (CLAUDE.md 2. szabály). A javítás egy `adat/jeloltek.
 ### 3.c Forrásadat (BDB/Thayer-konverzió)
 
 A javítás a meglévő javítótáblán át megy, nem a fordítás vagy a lap szövegébe:
-- BDB: `adat/bdb_forras_javitas.tsv` (SEMA 2.31) — generált tábla; a kézi bemenete az `eszkozok/bdb_jelolt/forras_javit.py` `KEZI` / `KEZI_HIVATKOZAS` listája, a hibaosztályok a 2.31 szerint; a fejezetszám-hibáké a `bdb_igehely_javitas.tsv` (2.23);
+- BDB: `adat/bdb_forras_javitas.tsv` (SEMA 2.31) — generált tábla; a kézi bemenete az `adat/bdb_forras_kezi.tsv` (SEMA 2.107; `osztaly`, új sor csak `forras-egyedi`, E49), a hibaosztályok a 2.31 szerint; a fejezetszám-hibáké a `bdb_igehely_javitas.tsv` (2.23);
 - Thayer: `adat/thayer_forras_javitas.tsv` (2.38), `eszkozok/thayer_jelolt/forras_javit.py`.
 
 **Érintett Strongok felmérése:** ugyanaz a hibaosztály más Strongnál is előfordul-e (a szkript `--meres` kimenete), és mely lapok mutatják az érintett Strongokat. Ha a hiba egyik meglévő hibaosztályba sem illik, nem foltozol: ez generátor-hiba (3.d).

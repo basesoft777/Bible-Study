@@ -4713,6 +4713,8 @@ SZABALY_LEIRAS['E48'] = ('a diffben érintett átadó (`naplok/*atado*`, kis- é
 # és az nincs okhoz kötve (`adat/javitosor_ok.tsv`), vagy az oka (`adat/hibaokok.tsv`) számláló, `utana` vagy
 # proveniencia nélkül áll, vagy `egyedi`, de a számláló több előfordulást mért, mint ahány sor hozzá kötött.
 # Hatály: a kapu merge-e utáni új sorok (a base-ben álló kulcs nem új); a számlálót a kapu nem futtatja.
+# KI16-K (a szerkesztő, 2026-12-22: „Védjük ki!”): a számláló hatóköre, a kézi tábla osztálya, a meglévő sor módosítása és
+# a jelentés első sora is (`folt_kapu.vizsgalat`); a JELZÉS-eket csak a CLI írja ki.
 
 def _folt_kapu_modul():
     eszkozok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -4771,7 +4773,11 @@ FAJLSZINTU_SZABALYOK.add('E49')
 SZABALY_LEIRAS['E49'] = ('folt-kapu: a leltározott javítótábla vagy kódbeli javítószótár új sora (új kulcsa) csak okhoz kötve '
                          '(`adat/javitosor_ok.tsv`) mehet be, az ok (`adat/hibaokok.tsv`) kitöltött számlálóval, `utana` értékkel '
                          'és provenienciával; `egyedi` oknál a számláló `elotte` értéke legfeljebb a kötött sorok száma. Hatály: '
-                         'a kapu merge-e utáni új sorok; a számlálót csak a `python eszkozok/folt_kapu.py --futtat` futtatja (F294)')
+                         'a kapu merge-e utáni új sorok; a számlálót csak a `python eszkozok/folt_kapu.py --futtat` futtatja (F294). '
+                         'KI16-K: a `kesz`/`egyedi` ok számlálója `teljes` hatókörű; a meglévő sor javító mezőjének módosítása is '
+                         'kötésköteles; a kézi tábla (`adat/bdb_forras_kezi.tsv`) új, módosult vagy átsorolt sora csak `forras-egyedi`, '
+                         '`teljes` hatókörű okhoz kötve (a régi `rendszer` sor JELZÉS); a hibajavító diff jelentésének első sora '
+                         '„Hibajavítás (ok): N; folt (kézi sor/kivétel): M”, a „0 találat” csak `teljes` hatókörrel')
 SZINT['E50'] = 'HIBA'
 FAJLSZINTU_SZABALYOK.add('E50')
 SZABALY_LEIRAS['E50'] = ('szerkesztői-idézet-őr: a védett szabályfájlokból (`CLAUDE.md`, `IRANY.md`, `MUNKAMENET.md`, `CSAPDAK.md`, '
