@@ -363,66 +363,100 @@ class Javitokor(unittest.TestCase):
         self.assertEqual(itelet.karoli_hiba(zarojel, 'kapuk Ézs 3:26', None), 'R')
 
     def test_hianyos_versmegfeleltetes(self):
-        """A vak próba lelete: a tábla `igehely_mt` mezője több könyvnél üres. Üres cellánál jó csak az lehet, amit a
-        TAHOT a kiírt számon igazol; különben nem mérhető."""
-        def cikk(helyes, celok, szoveg, versek=()):
+        """A vak próba lelete: a tábla `igehely_mt` mezője több könyvnél üres. Ismeretlen párnál a cikk száma nem
+        mérhető, akárhogyan írja."""
+        def cikk(helyes, celok, szoveg):
             h = itelet.Hely('BDB', 'H0001', '1Móz 50:40', helyes)
             nyers = {'t': '1Móz 50:40'}
             kesz = {'t': helyes}
             return itelet.ertekel(h, {'angol': nyers, 'magyar': nyers, 'cikk': nyers, 'olvaso': {'hu': '', 'en': ''}},
                                   {'angol': kesz, 'magyar': kesz, 'cikk': {'t': szoveg}, 'olvaso': {'hu': helyes, 'en': ''}},
-                                  {}, celok, versek)['cikk'][0]
+                                  {}, celok)['cikk'][0]
         ismert, ures = {('Mal', 3, 19): {(4, 1)}}, {('Mal', 3, 19): set()}
         self.assertEqual(cikk('Mal 3:19', ismert, 'Mal 3:19'), 'R')
         self.assertEqual(cikk('Mal 3:19', ismert, 'Mal 4:1 (héber számozás: 3:19)'), 'J')
         self.assertEqual(cikk('Mal 3:19', ismert, 'Mal 4:1'), 'J')                             # a Károli-szám
         self.assertEqual(cikk('Mal 3:19', ures, 'Mal 3:19'), 'H')
-        self.assertEqual(cikk('Mal 3:19', ures, 'Mal 3:19', ['Mal 4:1']), 'H')
-        self.assertEqual(cikk('Mal 3:19', ures, 'Mal 4:1 (héber számozás: 3:19)', ['Mal 4:1']), 'J')
-        self.assertEqual(cikk('Mal 3:19', ures, 'Mal 4:2 (héber számozás: 3:19)', ['Mal 4:1']), 'H')
-        self.assertEqual(cikk('Mal 1:3', {('Mal', 1, 3): set()}, 'Mal 1:3', ['Mal 1:3']), 'J')  # azonos szám, igazolva
+        self.assertEqual(cikk('Mal 3:19', ures, 'Mal 4:1 (héber számozás: 3:19)'), 'H')
+        self.assertEqual(cikk('Mal 3:19', ismert, 'Mal 4:2 (héber számozás: 3:19)'), 'R')
+        self.assertEqual(cikk('Mal 1:3', {('Mal', 1, 3): {(1, 3)}}, 'Mal 1:3'), 'J')
 
-    def test_a_macula_karoli_oszlopa_nem_forras(self):
-        """A Macula `karoli` oszlopa a hiányos táblából is készült: a mérő nem olvashatja."""
+    def fa(self, d, tabla, macula, tahot, ures=None):
+        """Kis mérőfa: tábla, Macula, TAHOT; a `Fa` a valódi olvasóival."""
         import meres
+        os.makedirs(os.path.join(d, 'konkordancia'))
+        fajlok = {'konkordancia/Karoli_versmegfeleltetes.tsv': 'igehely_karoli\tigehely_kjv\tigehely_mt\n' + tabla,
+                  'konkordancia/Macula_heber_X.tsv': 'ref\tkaroli\tallapot\tstrong\n' + macula,
+                  'konkordancia/TAHOT_kivonat.tsv': 'Igehely\tStrong-szám\n' + tahot,
+                  'konkordancia/Konyv_normalizalo_tabla.tsv': 'STEPBible-rövidítés\tMagyar rövidítés\nMal\tMal\n'
+                                                              'Isa\tÉzs\nLam\tJSir\n',
+                  'konkordancia/BDB_strong_alias.tsv': 'masodlagos_strong\ttabla_strong\n'}
+        if ures is not None:
+            fajlok[meres.URES_IGAZOLT] = ures
+        for rel, sz in fajlok.items():
+            os.makedirs(os.path.dirname(os.path.join(d, rel)), exist_ok=True)
+            with open(os.path.join(d, rel), 'w', encoding='utf-8') as f:
+                f.write(sz)
+        fa = meres.Fa.__new__(meres.Fa)
+        fa.gy, fa._tablak, fa._cs = d, {}, {}
+        return fa
+
+    @staticmethod
+    def szoveg(minta, vers, szavak):
+        return ''.join(minta % ((vers, i) if minta.count('%') == 2 else (vers, n, i))
+                       for n, i in enumerate(szavak, 1))
+
+    def test_eltolt_fejezet_a_szo_mindket_versben(self):
+        """A második vak próba lelete: eltolt számozásnál a szócikk szava (H0056) a héber f:v és a Károli f:v versben is
+        áll; az egyszavas igazolás jónak vette. A vers egész szókészlete dönt."""
+        mac, tah = 'MAL %s!%d\tMal 9:9\trendben\tH%04d\n', 'Mal %s\tH%04d\n'
+        macula = (self.szoveg(mac, '3:19', [56, 11, 12, 13]) + self.szoveg(mac, '1:3', [21, 22, 23, 24])
+                  + self.szoveg(mac, '2:5', [31, 32, 33, 34]))
+        tahot = (self.szoveg(tah, '3:19', [56, 41, 42, 43]) + self.szoveg(tah, '4:1', [56, 11, 12, 13])
+                 + self.szoveg(tah, '1:3', [21, 22, 23, 24]) + self.szoveg(tah, '2:5', [31, 32, 51, 52])
+                 + self.szoveg(tah, '2:6', [33, 34, 53, 54]))
         with tempfile.TemporaryDirectory() as d:
-            os.makedirs(os.path.join(d, 'konkordancia'))
-            for nev, sz in (('Karoli_versmegfeleltetes', 'igehely_karoli\tigehely_kjv\tigehely_mt\nMal 4:1\t4:1\t\n'
-                                                         'Ézs 3:27\t\t3:26\n'),
-                            ('Macula_heber_Mal', 'ref\tkaroli\tallapot\nMAL 3:19!1\tMal 4:1\trendben\n'),
-                            ('TAHOT_kivonat', 'Igehely\tStrong-szám\nMal 4:1\tH0001\nÉzs 3:27\tH0056a\n'),
-                            ('BDB_strong_alias', 'masodlagos_strong\ttabla_strong\n')):
-                with open(os.path.join(d, 'konkordancia', nev + '.tsv'), 'w', encoding='utf-8') as f:
-                    f.write(sz)
-            fa = meres.Fa.__new__(meres.Fa)
-            fa.gy, fa._tablak, fa._cs = d, {}, {}
-            parok, versek = fa.karoli([{'szotar': 'BDB', 'strong': 'H0056',
-                                        'hivek': [['Mal', 3, 19], ['Ézs', 3, 26], ['Mt', 1, 1]]}])
-        self.assertEqual(parok, {'BDB|H0056|Mal 3:19': [], 'BDB|H0056|Ézs 3:26': ['3:27']})
-        self.assertEqual(versek, {'H0056': ['Ézs 3:27']})
+            fa = self.fa(d, 'Mal 4:1\t4:1\t\nMal 1:3\t1:3\t\nMal 2:5\t2:5\t\n', macula, tahot)
+            ki = fa.karoli([{'szotar': 'BDB', 'strong': 'H0056', 'hivek': [
+                ['Mal', 3, 19], ['Mal', 1, 3], ['Mal', 2, 5], ['Mt', 1, 1]]}])
+        self.assertEqual(ki, {'BDB|H0056|Mal 3:19': ['4:1'], 'BDB|H0056|Mal 1:3': ['1:3'], 'BDB|H0056|Mal 2:5': []})
+        h = itelet.Hely('BDB', 'H0056', 'Mal 9:19', 'Mal 3:19')
+        self.assertEqual(itelet.karoli_hiba(h, 'Mal 3:19', {('Mal', 3, 19): {(4, 1)}}), 'R')
+
+    def test_kitoltott_cella_es_a_szoveg_ellentmondasa(self):
+        mac, tah = 'ISA %s!%d\tÉzs 9:9\trendben\tH%04d\n', 'Ézs %s\tH%04d\n'
+        macula = self.szoveg(mac, '9:1', [1, 2, 3, 4]) + self.szoveg(mac, '3:26', [5, 6, 7, 8])
+        tahot = self.szoveg(tah, '9:2', [1, 2, 3, 4]) + self.szoveg(tah, '3:27', [5, 6, 7, 8])
+        with tempfile.TemporaryDirectory() as d:
+            fa = self.fa(d, 'Ézs 9:1\t\t9:1\nÉzs 3:27\t\t3:26\nÉzs 5:2\t\t5:1\n', macula, tahot)
+            ki = fa.karoli([{'szotar': 'BDB', 'strong': 'H0001', 'hivek': [['Ézs', 9, 1], ['Ézs', 3, 26], ['Ézs', 5, 1]]}])
+        self.assertEqual(ki, {'BDB|H0001|Ézs 9:1': [], 'BDB|H0001|Ézs 3:26': ['3:27'], 'BDB|H0001|Ézs 5:1': ['5:2']})
+
+    def test_szoveg_dont(self):
+        import meres
+        sz = {'H1', 'H2', 'H3', 'H4', 'H5'}
+        self.assertEqual(meres.szoveg_dont(sz, {'1:1': sz, '1:2': {'H1', 'H2'}}), '1:1')
+        self.assertIsNone(meres.szoveg_dont(sz, {'1:1': sz, '1:2': {'H1', 'H2', 'H3', 'H4'}}))   # kis előny
+        self.assertIsNone(meres.szoveg_dont(sz, {'1:1': {'H1', 'H2', 'H3'}}))                    # kevés egyezés
+        self.assertIsNone(meres.szoveg_dont({'H1', 'H2'}, {'1:1': sz}))                          # túl rövid vers
+
+    def test_olvaso_szamozasi_megjegyzes_nem_talalat(self):
+        """Az olvasó „= Károli …” megjegyzése nem bizonyítja, hogy a javított hely a szövegben áll."""
+        import meres
+        r = meres.szetvalaszt('<p>így 1Krón 2:5</p><p class="megj szk-szamozas">Versszámozás: 2Krón 2:6 = Károli '
+                              '2Krón 2:7</p>')
+        self.assertNotIn('2:7', r['hu'] + r['en'] + r['teljes'])
+        h = itelet.Hely('BDB', 'H0001', '1Krón 2:6', '2Krón 2:6')
+        self.assertEqual(itelet.itel(h, r['hu'], 1)[0], 'H')
 
     def test_ures_igazolt_fajl(self):
         """A KI23.13 listája: a benne álló versnél az üres cella azonos szám; fájl nélkül a pár nem ismert."""
-        import meres
-
         def parok(tartalom):
             with tempfile.TemporaryDirectory() as d:
-                os.makedirs(os.path.join(d, 'konkordancia'))
-                for nev, sz in (('Karoli_versmegfeleltetes', 'igehely_karoli\tigehely_kjv\tigehely_mt\nMal 1:3\t1:3\t\n'
-                                                             'Mal 1:4\t1:4\t\nMal 4:1\t4:1\t3:19\nSir 1:2\t1:2\t\n'),
-                                ('TAHOT_kivonat', 'Igehely\tStrong-szám\nMal 1:3\tH0001\nSir 1:2\tH0001\n'),
-                                ('BDB_strong_alias', 'masodlagos_strong\ttabla_strong\n')):
-                    with open(os.path.join(d, 'konkordancia', nev + '.tsv'), 'w', encoding='utf-8') as f:
-                        f.write(sz)
-                if tartalom is not None:
-                    ut = os.path.join(d, meres.URES_IGAZOLT)
-                    os.makedirs(os.path.dirname(ut))
-                    with open(ut, 'w', encoding='utf-8') as f:
-                        f.write(tartalom)
-                fa = meres.Fa.__new__(meres.Fa)
-                fa.gy, fa._tablak, fa._cs = d, {}, {}
+                fa = self.fa(d, 'Mal 1:3\t1:3\t\nMal 1:4\t1:4\t\nMal 4:1\t4:1\t3:19\nSir 1:2\t1:2\t\n', '',
+                             'Mal 1:3\tH0001\nSir 1:2\tH0001\n', tartalom)
                 ki = fa.karoli([{'szotar': 'BDB', 'strong': 'H0056', 'hivek': [
-                    ['Mal', 1, 3], ['Mal', 1, 4], ['Mal', 3, 19], ['JSir', 1, 2]]}])[0]
+                    ['Mal', 1, 3], ['Mal', 1, 4], ['Mal', 3, 19], ['JSir', 1, 2]]}])
                 return [ki['BDB|H0056|' + v] for v in ('Mal 1:3', 'Mal 1:4', 'Mal 3:19', 'JSir 1:2')]
         self.assertEqual(parok(None), [[], [], ['4:1'], []])
         self.assertEqual(parok('igehely_karoli\nMal 1:3\nMal 3:19\nSir 1:2\n'), [['1:3'], [], ['4:1'], ['1:2']])

@@ -15,11 +15,14 @@ Egy szótári hibahelyre négy réteget mér a valódi megjelenítő függvénye
 - Az ismeretlen könyvű vagy bizonytalan alakú hely (tartomány belseje, „és” utáni vers, latin betűhöz tapadt szám,
   „1Móz 24,11”, a `ma` szórészletként) kétes, tehát `H`.
 - „(héber számozás: f:v)” jelölésnél a hely azonossága a héber szám.
-- A cikk Károli-számozású. A héber számhoz tartozó Károli-számot a `Karoli_versmegfeleltetes.tsv` kitöltött
-  `igehely_mt` mezője adja: ha a cikk mást ír (a héber számot jelölés nélkül, vagy rossz Károli-számot), `R`.
-  Ahol a mező üres, de a vers a `naplok/BEOLVASZTAS/versszam/ures_igazolt.tsv`-ben áll (a KI23.13 írja), a szám
-  azonos. A többi üres cellánál `J` csak akkor lehet, ha a TAHOT a kiírt számon igazolja a szócikk szavát; különben `H`. A
-  Macula `karoli` oszlopa nem forrás, mert részben ebből a hiányos táblából készült.
+- A cikk Károli-számozású: ha a héber szám Károli-párja más, és a cikk a héber számot jelölés nélkül (vagy jelöléssel
+  rossz Károli-számot) írja, `R`; ha a pár nem ismert, `H`. A pár forrása, ebben a sorrendben:
+  1. a `Karoli_versmegfeleltetes.tsv` kitöltött `igehely_mt` mezője; ha a vers szövege mást mond, a pár vitatott (`H`);
+  2. a `naplok/BEOLVASZTAS/versszam/ures_igazolt.tsv` (a KI23.13 írja): az üres mező igazoltan azonos szám;
+  3. üres mezőnél a vers szövege: az a Károli-vers a TAHOT-ban, amelyben a héber vers Strong-számainak (Macula `ref` és
+     `strong`) legalább 80%-a áll, ha a többi verset legalább 30 százalékponttal megelőzi. Különben a pár nem ismert.
+  A szócikk egyetlen szava nem igazol számot. A Macula `karoli` oszlopa nem forrás.
+- Az olvasó „Versszámozás: … = Károli …” megjegyzése nem a szócikk szövege: a mérő nem számolja.
 - Ha a `ma` az alapállapot egyik nyers rétegében sem állt: minden réteg `H` (elírás?).
 - Jó helynél a TAHOT/TAGNT tanú jelzés (az okban), nem ítélet.
 

@@ -29,12 +29,17 @@ _TELJES_OSZTALY = 'szk-teljes'
 _EN_OSZTALY = {'szk-en', 'szk-en-szoveg', 'angol-eredeti', 'angol-sor', 'angol-kis'}
 
 
+# „Versszámozás: … 2Krón 2:6 = Károli 2Krón 2:7”: a vers-jelentés táblából készült megjegyzés, nem a szócikk szövege; a
+# benne álló szám nem bizonyítja, hogy a hely a szövegben ott áll
+_JEGYZET_OSZTALY = 'szk-szamozas'
+
+
 class _Szet(HTMLParser):
     """HTML -> (magyar kártya, angol eredeti, a magyar teljes szöveg második kiírása)."""
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.verem, self.hu, self.en, self.teljes = [], [], [], []
+        self.verem, self.hu, self.en, self.teljes, self.jegyzet = [], [], [], [], []
 
     def _tores(self):
         for x in (self.hu, self.en, self.teljes):
@@ -48,6 +53,8 @@ class _Szet(HTMLParser):
             hova = 'en'
         elif _TELJES_OSZTALY in osztaly:
             hova = 'teljes'
+        if _JEGYZET_OSZTALY in osztaly:
+            hova = 'jegyzet'
         if tag in _BLOKK:
             self._tores()
         if tag not in _URES_TAG:
@@ -63,7 +70,7 @@ class _Szet(HTMLParser):
 
     def handle_data(self, data):
         hovak = [h for _t, h in self.verem if h]
-        getattr(self, 'en' if 'en' in hovak else 'teljes' if 'teljes' in hovak else 'hu').append(data)
+        getattr(self, 'jegyzet' if 'jegyzet' in hovak else 'en' if 'en' in hovak else 'teljes' if 'teljes' in hovak else 'hu').append(data)
 
 
 def szetvalaszt(h):
@@ -97,6 +104,18 @@ _MT_KONYV = {'Sir': 'JSir'}
 
 # a KI23.13 írja: Károli-versek, amelyeknél az üres `igehely_mt` igazoltan azonos számot jelent (egy oszlop)
 URES_IGAZOLT = 'naplok/BEOLVASZTAS/versszam/ures_igazolt.tsv'
+
+
+def szoveg_dont(szavak, versek, kuszob=0.8, elony=0.3):
+    """A héber vers Strong-számai (`szavak`) melyik Károli-versben állnak (`versek`: szám -> Strong-halmaz): a legjobb
+    vers száma, ha a szavak legalább `kuszob` része ott áll, és a második legjobbat `elony`-nyel megelőzi; különben
+    None."""
+    if len(szavak) < 3 or not versek:
+        return None
+    rend = sorted(((len(szavak & w) / len(szavak), x) for x, w in versek.items()), reverse=True)
+    if rend[0][0] < kuszob or (len(rend) > 1 and rend[0][0] - rend[1][0] < elony):
+        return None
+    return rend[0][1]
 
 
 class Fa:
@@ -359,8 +378,50 @@ class Fa:
         return self._cs['ures']
 
     def karoli_szamai(self, konyv, fv):
-        """A héber szám Károli-számai: a tábla kitöltött cellája, üres cellánál az igazoltan azonos szám; különben üres."""
-        return self.mt_karoli().get((konyv, fv)) or ({fv} if (konyv, fv) in self.ures_igazolt() else set())
+        """A héber szám Károli-számai: (1) a tábla kitöltött cellája, ha a vers szövege nem mond mást; (2) az igazoltan
+        azonos szám (`URES_IGAZOLT`); (3) üres cellánál a szöveg döntése (`szoveg_dont`). Üres halmaz: nem ismert."""
+        t = self.mt_karoli().get((konyv, fv))
+        if not t and (konyv, fv) in self.ures_igazolt():
+            return {fv}
+        x = self.szoveg_szama(konyv, fv)
+        if t:
+            return t if x is None or x in t else set()
+        return {x} if x else set()
+
+    def heber_versek(self):
+        """{(könyv, "f:v" héber): a vers Strong-számai} a Macula `ref` és `strong` oszlopából (a `karoli` nélkül)."""
+        if 'heber' not in self._cs:
+            kod = {r['STEPBible-rövidítés'].upper(): r['Magyar rövidítés']
+                   for r in self.tabla('konkordancia/Konyv_normalizalo_tabla.tsv')}
+            d = {}
+            for nev in sorted(os.listdir(os.path.join(self.gy, 'konkordancia'))):
+                if nev.startswith('Macula_heber_') and nev.endswith('.tsv'):
+                    fej, sorok = tsv(os.path.join(self.gy, 'konkordancia', nev))
+                    i_r, i_s = fej.index('ref'), fej.index('strong')
+                    for x in sorok:
+                        if re.match(r'H\d{4}', x[i_s]):
+                            k, fv = x[i_r].split('!')[0].split(' ')
+                            d.setdefault((kod[k], fv), set()).add(x[i_s][:5])
+            self._cs['heber'] = d
+        return self._cs['heber']
+
+    def szoveg_szama(self, konyv, fv):
+        """Az a Károli-szám, amelyen a TAHOT-ban a héber vers szavai állnak, vagy None, ha a szöveg nem dönt."""
+        k = (konyv, fv)
+        memo = self._cs.setdefault('szoveg_szama', {})
+        if k not in memo:
+            if 'konyv_versek' not in self._cs:
+                d = {}
+                for vers, szavak in self.tahot().items():
+                    kk, x = vers.rsplit(' ', 1)
+                    d.setdefault(_MT_KONYV.get(kk, kk), {}).setdefault(int(x.split(':')[0]), {})[x] = {
+                        w[:5] for w in szavak}
+                self._cs['konyv_versek'] = d
+            fejezetek = self._cs['konyv_versek'].get(konyv, {})
+            fej = int(fv.split(':')[0])
+            memo[k] = szoveg_dont(self.heber_versek().get(k, set()),
+                                  {x: sz for f in (fej - 1, fej, fej + 1) for x, sz in fejezetek.get(f, {}).items()})
+        return memo[k]
 
     def tahot(self):
         """{Károli-vers: a héber szavak Strong-számai} a TAHOT-ból."""
@@ -372,30 +433,18 @@ class Fa:
             self._cs['tahot'] = d
         return self._cs['tahot']
 
-    def szo_versei(self, strong):
-        """A Károli-számozású versek („könyv f:v”), amelyekben a TAHOT szerint a szócikk szava (vagy aliasa) áll."""
-        if 'szo_versei' not in self._cs:
-            d = {}
-            for vers, szavak in self.tahot().items():
-                konyv, fv = vers.rsplit(' ', 1)
-                for x in szavak:
-                    d.setdefault(x, []).append('%s %s' % (_MT_KONYV.get(konyv, konyv), fv))
-            self._cs['szo_versei'] = d
-        return sorted({v for x in self.alias(strong) for v in self._cs['szo_versei'].get(x, ())})
-
     def karoli(self, helyek):
-        """({"SZOTAR|STRONG|könyv f:v": ["f:v", ...]}, {strong: a szó Károli-versei}) a BDB ószövetségi helyeire; üres
-        lista: a tábla cellája üres, a pár nem ismert. Az Újszövetségnél nincs bejegyzés."""
-        ki, versek = {}, {}
+        """{"SZOTAR|STRONG|könyv f:v": ["f:v", ...]} a BDB ószövetségi helyeire (`karoli_szamai`); üres lista: a pár nem
+        ismert. Az Újszövetségnél nincs bejegyzés."""
+        ki = {}
         for h in helyek:
             if h['szotar'] != 'BDB':
                 continue
-            versek[h['strong']] = self.szo_versei(h['strong'])
+            self.mt_karoli()
             for k, f, v in h['hivek']:
-                cel = self.karoli_szamai(k, '%d:%d' % (f, v))
                 if k in self._cs['mt_konyvek']:
-                    ki['BDB|%s|%s %d:%d' % (h['strong'], k, f, v)] = sorted(cel)
-        return ki, versek
+                    ki['BDB|%s|%s %d:%d' % (h['strong'], k, f, v)] = sorted(self.karoli_szamai(k, '%d:%d' % (f, v)))
+        return ki
 
     # --- számozás-számláló ---
     def szamozas(self):
@@ -404,8 +453,8 @@ class Fa:
         import elemzo_sajat as elemzo
         mt = self.mt_karoli()
         kepek = {}
-        for (konyv, hiv), celok in mt.items():
-            for c in celok:
+        for konyv, hiv in set(mt) | set(self.heber_versek()):
+            for c in self.karoli_szamai(konyv, hiv):
                 if c != hiv:
                     kepek.setdefault(konyv, set()).add(c)
         sorok, hibak, ketes, ismeretlen = [], [], 0, []
@@ -416,18 +465,17 @@ class Fa:
                 hibak.append([st, c.get('h') or c.get('x')])
                 continue
             nyers = self.magyar('BDB', st).get('t', '')
-            szoe = set(self.szo_versei(st))
             nyers_h = {(h.konyv, h.fej, h.vers) for h in elemzo.hivatkozasok(nyers)}
             for h in elemzo.hivatkozasok(c['t']):
                 if h.eredeti:
                     continue
                 hiv = '%d:%d' % (h.fej, h.vers)
                 if h.konyv is None:
-                    cel = mt.get((h.jelolt, hiv))
+                    cel = self.karoli_szamai(h.jelolt, hiv) if h.jelolt else None
                     ketes += bool(cel and hiv not in cel)
                     continue
                 cel = self.karoli_szamai(h.konyv, hiv)
-                if not cel and h.konyv in self._cs['mt_konyvek'] and '%s %s' % (h.konyv, hiv) not in szoe:
+                if not cel and h.konyv in self._cs['mt_konyvek']:
                     ismeretlen.append([st, h.konyv, h.fej, h.vers])
                 if cel and hiv not in cel:
                     sorok.append([st, h.konyv, h.fej, h.vers, sorted(cel), hiv in kepek.get(h.konyv, ()),
@@ -444,7 +492,7 @@ class Fa:
             for k, f, v in h['hivek']:
                 versek = {'%s %d:%d' % (k, f, v)}
                 if h['szotar'] == 'BDB':
-                    versek |= {'%s %s' % (k, x) for x in self.mt_karoli().get((k, '%d:%d' % (f, v)), ())}
+                    versek |= {'%s %s' % (k, x) for x in self.karoli_szamai(k, '%d:%d' % (f, v))}
                 versek = {vissza.get(x.rsplit(' ', 1)[0], x.rsplit(' ', 1)[0]) + ' ' + x.rsplit(' ', 1)[1] for x in versek}
                 jelolt['%s|%s|%s %d:%d' % (h['szotar'], h['strong'], k, f, v)] = (h['strong'], versek)
         ki = {}
@@ -543,7 +591,7 @@ def main():
         ki['retegek'] = {'%s|%s' % (h['szotar'], h['strong']): fa.retegek(h['szotar'], h['strong'])
                          for h in feladat['helyek']}
         ki['tanu'] = fa.tanuk(feladat['helyek'])
-        ki['karoli'], ki['szo_versei'] = fa.karoli(feladat['helyek'])
+        ki['karoli'] = fa.karoli(feladat['helyek'])
     kimenet.write(json.dumps(ki, ensure_ascii=False))
 
 

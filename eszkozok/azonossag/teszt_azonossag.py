@@ -59,8 +59,7 @@ def mer_helyek(helyek, allapot_nev):
             e = mert['karoli'].get('%s|%s %d:%d' % ((k,) + tuple(c)))
             if e is not None:
                 karoli[tuple(c)] = {tuple(map(int, x.split(':'))) for x in e}
-        it = itelet.ertekel(h, alap['retegek'][k], mert['retegek'][k], tanu, karoli,
-                            mert.get('szo_versei', {}).get(h.strong, ()))
+        it = itelet.ertekel(h, alap['retegek'][k], mert['retegek'][k], tanu, karoli)
         ki.append((h, it, mert['retegek'][k], tanu))
     return ki
 
