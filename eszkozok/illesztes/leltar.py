@@ -9,6 +9,10 @@ darabszámot írja ki. A sorszám a futás idején a kódból olvasott `def` sor
 
     python eszkozok/illesztes/leltar.py                      # naplok/ILLESZTES_meres/{leltar,proba}.tsv
     python eszkozok/illesztes/leltar.py --osszevet ALAP UJ   # a példahely-hozzárendelés két adatállapot között
+    python eszkozok/illesztes/leltar.py --ertek lapgen_pelda # egy számláló, fájlírás nélkül
+
+Az `--ertek lapgen_pelda` a lapgen bemenetén (b19-szűréssel) azokat a példahivatkozásokat számolja, amelyeknek a
+szócikkét a lapgen nem azonosítja; az utolsó sora `ÉRTÉK: <n>`, a kilépési kód n > 0 esetén 1.
 
 Az `--osszevet` a lánc utánpróbája: `ALAP` és `UJ` git-ref vagy `munkafa`; a `adat/bdb_szakaszok.tsv` onnan jön, a többi
 bemenet a munkafából. Kimenet: a hivatkozás elveszti / kapja a szócikkét, és a nullára eső szakaszok.
@@ -69,12 +73,9 @@ def letezik(v):
     return bool(v) and v[0] != NINCS
 
 
-def gerinc_pelda(bdb_sz, bdb_en, vj_sorok, mind=True):
-    """A lapgen példahely-útja (`Gerinc.pelda_szocikk` + `pelda_kulcs`) minden példahelysorra, a lapgen saját
-    függvényeivel. `mind=False`: a `b19_bdb_vers_jelentes` szűrése (a lapgen ezt kapja: nem kiszűrt, van Károli-vers);
-    `mind=True`: minden sor. -> {(strong, sorszam): None (a szócikk nem azonosítható), a szakaszkulcs, vagy
-    `(NINCS, szakaszkulcs)`, ha a `pelda_kulcs` a szakasztáblában nem létező szakaszra mutat (a hivatkozás saját útvonalára
-    esik vissza; a `tagolatlan`, a fej és a cím kivételével)}"""
+def pelda_azonositas(bdb_sz, bdb_en, vj_sorok, mind=True):
+    """A lapgen szócikk-azonosítása (`Gerinc.pelda_szocikk`) minden példahelysorra. `mind`: mint a `gerinc_pelda`-nál.
+    -> (Gerinc, {(strong, sorszam): (példahelysor, bdb_id vagy None)})"""
     from lapgen.bemenet import gerinc as G
     vj = {}
     for r in vj_sorok:
@@ -86,12 +87,33 @@ def gerinc_pelda(bdb_sz, bdb_en, vj_sorok, mind=True):
     ki = {}
     for (st, _v), sorok in vj.items():
         for r in sorok:
-            bdb_id, _ok = g.pelda_szocikk(st, r)
-            kulcs = None if bdb_id is None else g.pelda_kulcs(st, bdb_id, r)
-            if (kulcs is not None and r['utvonal'] not in (G._UT_TAGOLATLAN, G._UT_FEJ, G._UT_CIM)
-                    and g._sor_utvonal(st, bdb_id, G.utvonal_vag(r['utvonal'])) is None):
-                kulcs = (NINCS, kulcs)
-            ki[(st, r['sorszam'])] = kulcs
+            ki[(st, r['sorszam'])] = (r, g.pelda_szocikk(st, r)[0])
+    return g, ki
+
+
+def nem_azonositott(bdb_sz, bdb_en, vj_sorok, mind=False):
+    """Azok a példahivatkozások, amelyeknek a szócikkét a lapgen nem azonosítja -> [(strong, sorszam, hivatkozás)].
+    Alapértéke (`mind=False`) a lapgen b19-szűrt bemenete."""
+    _g, azon = pelda_azonositas(bdb_sz, bdb_en, vj_sorok, mind)
+    return [(st, sorszam, r['karoli_vers'] or r['mt_vers']) for (st, sorszam), (r, bdb_id) in azon.items()
+            if bdb_id is None]
+
+
+def gerinc_pelda(bdb_sz, bdb_en, vj_sorok, mind=True):
+    """A lapgen példahely-útja (`Gerinc.pelda_szocikk` + `pelda_kulcs`) minden példahelysorra, a lapgen saját
+    függvényeivel. `mind=False`: a `b19_bdb_vers_jelentes` szűrése (a lapgen ezt kapja: nem kiszűrt, van Károli-vers);
+    `mind=True`: minden sor. -> {(strong, sorszam): None (a szócikk nem azonosítható), a szakaszkulcs, vagy
+    `(NINCS, szakaszkulcs)`, ha a `pelda_kulcs` a szakasztáblában nem létező szakaszra mutat (a hivatkozás saját útvonalára
+    esik vissza; a `tagolatlan`, a fej és a cím kivételével)}"""
+    from lapgen.bemenet import gerinc as G
+    g, azon = pelda_azonositas(bdb_sz, bdb_en, vj_sorok, mind)
+    ki = {}
+    for (st, sorszam), (r, bdb_id) in azon.items():
+        kulcs = None if bdb_id is None else g.pelda_kulcs(st, bdb_id, r)
+        if (kulcs is not None and r['utvonal'] not in (G._UT_TAGOLATLAN, G._UT_FEJ, G._UT_CIM)
+                and g._sor_utvonal(st, bdb_id, G.utvonal_vag(r['utvonal'])) is None):
+            kulcs = (NINCS, kulcs)
+        ki[(st, sorszam)] = kulcs
     return ki
 
 
@@ -459,8 +481,16 @@ def kiir(sorok):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('--osszevet', nargs=2, metavar=('ALAP', 'UJ'))
+    mod = ap.add_mutually_exclusive_group()
+    mod.add_argument('--osszevet', nargs=2, metavar=('ALAP', 'UJ'))
+    mod.add_argument('--ertek', choices=['lapgen_pelda'], help='egy számláló, fájlírás nélkül')
     a = ap.parse_args()
+    if a.ertek:
+        n = len(nem_azonositott(csoportosit(tsv('adat/bdb_szakaszok.tsv')), angol_bdb(),
+                                tsv('adat/bdb_vers_jelentes.tsv')))
+        print('nem azonosított szócikkű példahivatkozás a lapgen bemenetén (b19-szűréssel)')
+        print('ÉRTÉK: %d' % n)
+        return 1 if n else 0
     if a.osszevet:
         vj = tsv('adat/bdb_vers_jelentes.tsv')
         en = angol_bdb()

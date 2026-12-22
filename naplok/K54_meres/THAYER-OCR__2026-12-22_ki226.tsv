@@ -1,0 +1,6 @@
+# modell: claude-sonnet-5-6 (szamlalo-ellenor utasítás szerint, F241-KI22.6) | a teljes adaton, nem lapon: a „lap” a forrásfájl, a „sor” a fájlbeli sorszám | 2026-12-22 | main 46148146e
+lap	sor	csoport	itelet	reteg	bizonyitek
+adat/forditasok.tsv	8053	THAYER-OCR	VALÓDI	adat	`γῆ κατάρας ἐγγύς, Isten közelében`: TAGNT Zsid 6:8 κατάρας (a curse) ἐγγύς (near to), θεός nincs a versben; a nyers konkordancia/Thayer_teljes.tsv:2627 „near by God” (a „near to a curse” helyén), a fordítás ezt viszi; a találatlista sorszámot nem ad, a sort a fájlban kerestem
+adat/forditasok.tsv	8053	THAYER-OCR	NEM ELDÖNTHETŐ	-	`szemben εὐλογία szóval: átkozottnak lenni`: a nyers „opposed to εὐλογία to being cursed (which see)” szó szerinti fordítása; a Thayer.lexicon ugyanez a szkennelt szöveg, a nyomtatott Thayer nincs a repóban, az elcsúszás (MERHETETLEN.md) rekonstrukció, nem adat; sorszám a fájlban keresve
+adat/forditasok.tsv	8053	THAYER-OCR	MEGTALÁLT	adat	ismert hely (KI15 H11): TAGNT Zsid 6:8 szerint a hiba áll; a hely a találatok között (G2671 sz2)
+adat/forditasok.tsv	8053	THAYER-OCR	NEM IGAZOLT	-	ismert hely (KI15 H12): a hely a találatok között áll, de a hiba a repó adatából nem igazolható (hiányzik a nyomtatott Thayer); a teljességbe nem számít
