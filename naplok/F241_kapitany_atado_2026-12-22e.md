@@ -1,9 +1,9 @@
 # F241 — kapitányi átadó (2026-12-22, 18:00)
 
-*Szerep: orkesztrátor, a terv kapitánya (D41); kért modell `claude-opus-5-6`, effort medium (D42). Írta a local_088f545b kapitány, 300 ezer tokennél. A csere a szerkesztő szavára történik; addig ez a session vezet. Az előző átadó: `naplok/F241_kapitany_atado_2026-12-22d.md`; itt csak az azóta változott, a tervtáblában nem álló ügyek állnak.*
+*Szerep: orkesztrátor, a terv kapitánya (D41); kért modell `claude-opus-5-6`, effort medium (D42). Írta a local_088f545b kapitány, 300 ezer tokennél. A csere a szerkesztő szavára történik; addig ez a session vezet. Döntések: `naplok/F241_IRANYITAS.md` D56, D57.*
 
 ## Ma beolvadt
-#1396 (előző átadó), #1400 (D57: a változáslista helyett fél oldal), #1395 (KI22.12; a `kesz` jelölése hátravan).
+#1400 (D57: a változáslista helyett fél oldal), #1395 (KI22.12; a `kesz` jelölése hátravan).
 
 ## Nyitott PR-ok (18:00)
 | PR | Task, session | Állás |
@@ -25,6 +25,13 @@ PR nélkül: KI22.1 (local_57b6bb1b), KI22.2 (local_63252a8d). KI22.8 (local_cc6
 ## A szerkesztőre vár
 - Mehet-e külön PR-ban az E26 gyorsítása (kérdés feltéve, válasz még nincs). `eszkozok/ellenorzes/szabalyok.py` `e26_helyorzo_hasznalat`: minden helyőrző-előfordulásra új `git grep` a teljes main-en. A `claude/feladat-allapotok` ágon 722 keresés, 302 különböző helyőrző, kb. 3 óra a VPS-en, egyenként kb. 6 mag. Egy közös keresés a helyi gépen 3,7 mp.
 - A csere szava.
+
+## Tartós tudnivalók
+- Merge a kapitányé: zöld CI, lezárt ellenőri kör, zöld teljes kapu, `python eszkozok/merge_kesz.py <PR>`; dokumentum-PR-on a CI adja a teljes kaput. Utána a `python eszkozok/terv_futtat.py szabad 241 --taskok` szerint felszabaduló taskok indulnak (D56), külön sorrend-kérdés nélkül; más session jelzésére csak kártya tehető ki.
+- A #1349 nem olvad be (a tartalma a KI16.8 bemenete). A KI16.6 nem jelölhető késznek: a KI23.6-ra vár.
+- KI22.3: a KI22.1 után, előtte a szerkesztő Workflow-jóváhagyása kell.
+- A `terv_futtat.py` indító szövege a D40-re és a régi kiadási tervre mutat: a D56-ot és a `naplok/F241_EGYADAT_TERV_2026-12-22.md`-t kézzel kell beírni. A `start_session` prompt legfeljebb 1500 karakter.
+- A briefek a közös jegyzetmappában (`local_e0ec1327…`), a VPS-en a `~/.pardes/briefek/` alatt; a KI16-mért lapok: `D:/Claude/scratch-ki16`.
 
 ## Buktatók
 - **A VPS-sessionök üzenete nem ér ide** (F277, `CSAPDAK.md`): a KI22.12 KÉSZ-e is elveszett. Figyelni: `python eszkozok/vps_uzenet_or.py --kezdo`, utána háttérben `--var`; vagy `list_events`.
