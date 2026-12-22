@@ -3,9 +3,9 @@
 # sha256(verse_pairs.jsonl)=3a91c571f1f32545f78397a256fdfa5124bcbcbc42902411a8a93209dcb2e985
 # proveniencia: forras=KAROLI_KULCS_BRIEF.md KK4 (2. menet) | ts=2026-09-25
 # F91 javítás (DT-F91a, A1; DT-F91c): a feliratos zsoltárok (63) igehely_kjv oszlopa az LXX_OS Károli-kulcsú etalonból; felirat-versek (v <= d) üres KJV, megjegyzés "felirat"; ahol egy Károli-versben több KJV-vers áll (Zsolt 13:6), az első KJV-vers, `;`-os érték nincs; forras=lxx_os_etalon_f91 | forras=eszkozok/f91_versmegf_javit.py | ts=2026-10-14 (a szabály dátuma, nem a futásé)
+# F241 javítás (KI23.13, D60): az ÓSZ igehely_mt két szövegtanús mérése (forras=ket_tanu_f241 sorok); összevont versnél az első MT-vers (kivétel: Ézs 64:1, l. itelet.tsv); a csere-napló: naplok/BEOLVASZTAS/versszam/naplo.tsv (alkalmazó és visszavonó: versszam_naplo.py); kézzel nem szerkesztendő | ts=2026-12-22
 # F117 javítás (DT-F117a–e): az A–D′ osztályú táblahibák javítása a verziózott kézi bemenetből (konkordancia/Karoli_versmegfeleltetes_javitas.tsv, 346 sor: KJV 104, MT 68, KEZI 174); a Károli↔KJV pár a versenkénti szöveg-összevetésből (naplok/F117_itelet.tsv), az igehely_mt a TAHOT↔Macula-MT levezetésből (naplok/F117_mt_levezetes.tsv); ÚJ KOMBINÁCIÓ (DT-F117e): osztaly=KEZI kitöltött igehely_mt-vel = a Károli-szám eltér a KJV-től és az MT-től is; forras=szoveg_osszevetes_f117 | forras=eszkozok/versmegf_javitas.py | ts=2026-10-18 (a szabály dátuma, nem a futásé)
 # F146 javítás (DT398; F241.Z16: a Jób 41, a 4Móz 30 és a Hós 12 versszámozása): a Károli = KJV ≠ MT fejezetek MT-megfeleltetése (4Móz 30: 16 sor, Hós 12: 14 sor, Jób 41: 34 sor, Jóel 2: 5 sor, Jóel 3: 21 sor) a verziózott kézi bemenetből (konkordancia/Karoli_versmegfeleltetes_javitas.tsv, 90 sor, mind KEZI); ÚJ ESET: osztaly=KEZI kitöltött igehely_mt-vel akkor is, ha a Károli-szám = a KJV-szám ≠ az MT-szám; az igehely_mt a TAHOT↔Macula-MT mérésből (naplok/F146_mt_felmeres.tsv); forras=macula_mt_f146 | forras=eszkozok/versmegf_javitas.py | ts=2026-10-28 (a szabály dátuma, nem a futásé)
-# F241 javítás (KI23.13, D60): az ÓSZ igehely_mt két szövegtanús mérése (TAHOT és KJV-Strong ↔ Macula-MT) a verziózott kézi bemenetből (konkordancia/Karoli_versmegfeleltetes_javitas.tsv, 924 sor, mind KEZI kitöltött igehely_mt-vel); az igehely_kjv nem változik; összevont versnél a cellában az első MT-vers; a mérés és a kézi ítélet: naplok/BEOLVASZTAS/versszam/; forras=ket_tanu_f241 | forras=eszkozok/versmegf_javitas.py | ts=2026-12-22 (a szabály dátuma, nem a futásé)
 igehely_karoli	igehely_kjv	igehely_mt	osztaly	forras	megjegyzes
 1Kir 10:1	10:1		KJV	szamlalas	
 1Kir 10:10	10:10		KJV	szamlalas	
@@ -1570,7 +1570,7 @@ igehely_karoli	igehely_kjv	igehely_mt	osztaly	forras	megjegyzes
 1Krón 6:15	6:15	5:41	KEZI	ket_tanu_f241	elozo: 6:15||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 1Krón 6:16	6:16	6:1	KEZI	ket_tanu_f241	elozo: 6:16||KJV|szamlalas| · kézi ítélet (naplok/BEOLVASZTAS/versszam/itelet.tsv): azonos szövegű vers: 6:1 = 6:16; a TAHOT és a Macula H1647/H1648 jelölése fordított; a sorrend dönt: 6:3–15 = MT 5:29–41, 6:17– = MT 6:2–
 1Krón 6:17	6:17	6:2	KEZI	ket_tanu_f241	elozo: 6:17||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
-1Krón 6:18	6:18	6:3	KEZI	ket_tanu_f241	elozo: 6:18||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
+1Krón 6:18	6:18	6:3	KEZI	ket_tanu_f241	elozo: 6:18||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad (TAHOT: közrefogott; KJV-Strong: közrefogott)
 1Krón 6:19	6:19	6:4	KEZI	ket_tanu_f241	elozo: 6:19||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 1Krón 6:2	6:2	5:28	KEZI	ket_tanu_f241	elozo: 6:2||KJV|szamlalas| · kézi ítélet (naplok/BEOLVASZTAS/versszam/itelet.tsv): MT 5:28 és 6:3 azonos szavú; a sorrend dönt
 1Krón 6:20	6:20	6:5	KEZI	ket_tanu_f241	elozo: 6:20||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
@@ -1598,7 +1598,7 @@ igehely_karoli	igehely_kjv	igehely_mt	osztaly	forras	megjegyzes
 1Krón 6:40	6:40	6:25	KEZI	ket_tanu_f241	elozo: 6:40||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 1Krón 6:41	6:41	6:26	KEZI	ket_tanu_f241	elozo: 6:41||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 1Krón 6:42	6:42	6:27	KEZI	ket_tanu_f241	elozo: 6:42||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
-1Krón 6:43	6:43	6:28	KEZI	ket_tanu_f241	elozo: 6:43||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
+1Krón 6:43	6:43	6:28	KEZI	ket_tanu_f241	elozo: 6:43||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad (TAHOT: közrefogott; KJV-Strong: közrefogott)
 1Krón 6:44	6:44	6:29	KEZI	ket_tanu_f241	elozo: 6:44||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 1Krón 6:45	6:45	6:30	KEZI	ket_tanu_f241	elozo: 6:45||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 1Krón 6:46	6:46	6:31	KEZI	ket_tanu_f241	elozo: 6:46||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
@@ -1627,7 +1627,7 @@ igehely_karoli	igehely_kjv	igehely_mt	osztaly	forras	megjegyzes
 1Krón 6:67	6:67	6:52	KEZI	ket_tanu_f241	elozo: 6:67||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 1Krón 6:68	6:68	6:53	KEZI	ket_tanu_f241	elozo: 6:68||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 1Krón 6:69	6:69	6:54	KEZI	ket_tanu_f241	elozo: 6:69||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
-1Krón 6:7	6:7	5:33	KEZI	ket_tanu_f241	elozo: 6:7||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
+1Krón 6:7	6:7	5:33	KEZI	ket_tanu_f241	elozo: 6:7||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad (TAHOT: közvetlen; KJV-Strong: közrefogott)
 1Krón 6:70	6:70	6:55	KEZI	ket_tanu_f241	elozo: 6:70||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 1Krón 6:71	6:71	6:56	KEZI	ket_tanu_f241	elozo: 6:71||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 1Krón 6:72	6:72	6:57	KEZI	ket_tanu_f241	elozo: 6:72||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
@@ -4181,7 +4181,7 @@ igehely_karoli	igehely_kjv	igehely_mt	osztaly	forras	megjegyzes
 2Kir 12:2	12:2	12:3	KEZI	ket_tanu_f241	elozo: 12:2||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 2Kir 12:20	12:20	12:21	KEZI	ket_tanu_f241	elozo: 12:20||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 2Kir 12:21	12:21	12:22	KEZI	ket_tanu_f241	elozo: 12:21||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
-2Kir 12:3	12:3	12:4	KEZI	ket_tanu_f241	elozo: 12:3||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
+2Kir 12:3	12:3	12:4	KEZI	ket_tanu_f241	elozo: 12:3||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad (TAHOT: közrefogott; KJV-Strong: közrefogott)
 2Kir 12:4	12:4	12:5	KEZI	ket_tanu_f241	elozo: 12:4||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 2Kir 12:5	12:5	12:6	KEZI	ket_tanu_f241	elozo: 12:5||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 2Kir 12:6	12:6	12:7	KEZI	ket_tanu_f241	elozo: 12:6||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
@@ -6820,7 +6820,7 @@ igehely_karoli	igehely_kjv	igehely_mt	osztaly	forras	megjegyzes
 2Móz 8:28	8:28	8:24	KEZI	ket_tanu_f241	elozo: 8:28||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 2Móz 8:29	8:29	8:25	KEZI	ket_tanu_f241	elozo: 8:29||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 2Móz 8:3	8:3	7:28	KEZI	ket_tanu_f241	elozo: 8:3||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
-2Móz 8:30	8:30	8:26	KEZI	ket_tanu_f241	elozo: 8:30||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
+2Móz 8:30	8:30	8:26	KEZI	ket_tanu_f241	elozo: 8:30||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad (TAHOT: közrefogott; KJV-Strong: közrefogott)
 2Móz 8:31	8:31	8:27	KEZI	ket_tanu_f241	elozo: 8:31||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 2Móz 8:32	8:32	8:28	KEZI	ket_tanu_f241	elozo: 8:32||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 2Móz 8:4	8:4	7:29	KEZI	ket_tanu_f241	elozo: 8:4||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
@@ -8290,7 +8290,7 @@ igehely_karoli	igehely_kjv	igehely_mt	osztaly	forras	megjegyzes
 3Móz 5:7	5:7		KJV	szamlalas	
 3Móz 5:8	5:8		KJV	szamlalas	
 3Móz 5:9	5:9		KJV	szamlalas	
-3Móz 6:1	6:1	5:20	KEZI	ket_tanu_f241	elozo: 6:1||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
+3Móz 6:1	6:1	5:20	KEZI	ket_tanu_f241	elozo: 6:1||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad (TAHOT: közrefogott; KJV-Strong: közrefogott)
 3Móz 6:10	6:10	6:3	KEZI	ket_tanu_f241	elozo: 6:10||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 3Móz 6:11	6:11	6:4	KEZI	ket_tanu_f241	elozo: 6:11||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 3Móz 6:12	6:12	6:5	KEZI	ket_tanu_f241	elozo: 6:12||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
@@ -8300,13 +8300,13 @@ igehely_karoli	igehely_kjv	igehely_mt	osztaly	forras	megjegyzes
 3Móz 6:16	6:16	6:9	KEZI	ket_tanu_f241	elozo: 6:16||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 3Móz 6:17	6:17	6:10	KEZI	ket_tanu_f241	elozo: 6:17||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 3Móz 6:18	6:18	6:11	KEZI	ket_tanu_f241	elozo: 6:18||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
-3Móz 6:19	6:19	6:12	KEZI	ket_tanu_f241	elozo: 6:19||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
+3Móz 6:19	6:19	6:12	KEZI	ket_tanu_f241	elozo: 6:19||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad (TAHOT: közrefogott; KJV-Strong: közrefogott)
 3Móz 6:2	6:2	5:21	KEZI	ket_tanu_f241	elozo: 6:2||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 3Móz 6:20	6:20	6:13	KEZI	ket_tanu_f241	elozo: 6:20||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 3Móz 6:21	6:21	6:14	KEZI	ket_tanu_f241	elozo: 6:21||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 3Móz 6:22	6:22	6:15	KEZI	ket_tanu_f241	elozo: 6:22||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 3Móz 6:23	6:23	6:16	KEZI	ket_tanu_f241	elozo: 6:23||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
-3Móz 6:24	6:24	6:17	KEZI	ket_tanu_f241	elozo: 6:24||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
+3Móz 6:24	6:24	6:17	KEZI	ket_tanu_f241	elozo: 6:24||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad (TAHOT: közrefogott; KJV-Strong: közrefogott)
 3Móz 6:25	6:25	6:18	KEZI	ket_tanu_f241	elozo: 6:25||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 3Móz 6:26	6:26	6:19	KEZI	ket_tanu_f241	elozo: 6:26||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 3Móz 6:27	6:27	6:20	KEZI	ket_tanu_f241	elozo: 6:27||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
@@ -8318,7 +8318,7 @@ igehely_karoli	igehely_kjv	igehely_mt	osztaly	forras	megjegyzes
 3Móz 6:5	6:5	5:24	KEZI	ket_tanu_f241	elozo: 6:5||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 3Móz 6:6	6:6	5:25	KEZI	ket_tanu_f241	elozo: 6:6||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 3Móz 6:7	6:7	5:26	KEZI	ket_tanu_f241	elozo: 6:7||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
-3Móz 6:8	6:8	6:1	KEZI	ket_tanu_f241	elozo: 6:8||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
+3Móz 6:8	6:8	6:1	KEZI	ket_tanu_f241	elozo: 6:8||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad (TAHOT: közrefogott; KJV-Strong: közrefogott)
 3Móz 6:9	6:9	6:2	KEZI	ket_tanu_f241	elozo: 6:9||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 3Móz 7:1	7:1		KJV	szamlalas	
 3Móz 7:10	7:10		KJV	szamlalas	
@@ -8515,7 +8515,7 @@ igehely_karoli	igehely_kjv	igehely_mt	osztaly	forras	megjegyzes
 4Móz 13:17	13:16	13:16	KEZI	ket_tanu_f241	elozo: 13:16||KEZI|kezi|raw=13:16 · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 4Móz 13:18	13:17	13:17	KEZI	ket_tanu_f241	elozo: 13:17||KEZI|kezi|raw=13:17 · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 4Móz 13:19	13:18	13:18	KEZI	ket_tanu_f241	elozo: 13:18||KEZI|kezi|raw=13:18 · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
-4Móz 13:2	13:1	13:1	KEZI	ket_tanu_f241	elozo: 13:1||KEZI|kezi|raw=13:1 · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
+4Móz 13:2	13:1	13:1	KEZI	ket_tanu_f241	elozo: 13:1||KEZI|kezi|raw=13:1 · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad (TAHOT: közrefogott; KJV-Strong: közrefogott)
 4Móz 13:20	13:19	13:19	KEZI	ket_tanu_f241	elozo: 13:19||KEZI|kezi|raw=13:19 · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 4Móz 13:21	13:20	13:20	KEZI	ket_tanu_f241	elozo: 13:20||KEZI|kezi|raw=13:20 · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 4Móz 13:22	13:21	13:21	KEZI	ket_tanu_f241	elozo: 13:21||KEZI|kezi|raw=13:21 · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
@@ -8653,7 +8653,7 @@ igehely_karoli	igehely_kjv	igehely_mt	osztaly	forras	megjegyzes
 4Móz 16:33	16:33		KJV	szamlalas	
 4Móz 16:34	16:34		KJV	szamlalas	
 4Móz 16:35	16:35		KJV	szamlalas	
-4Móz 16:36	16:36	17:1	KEZI	ket_tanu_f241	elozo: 16:36||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
+4Móz 16:36	16:36	17:1	KEZI	ket_tanu_f241	elozo: 16:36||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad (TAHOT: közrefogott; KJV-Strong: közrefogott)
 4Móz 16:37	16:37	17:2	KEZI	ket_tanu_f241	elozo: 16:37||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 4Móz 16:38	16:38	17:3	KEZI	ket_tanu_f241	elozo: 16:38||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 4Móz 16:39	16:39	17:4	KEZI	ket_tanu_f241	elozo: 16:39||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
@@ -8662,7 +8662,7 @@ igehely_karoli	igehely_kjv	igehely_mt	osztaly	forras	megjegyzes
 4Móz 16:41	16:41	17:6	KEZI	ket_tanu_f241	elozo: 16:41||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 4Móz 16:42	16:42	17:7	KEZI	ket_tanu_f241	elozo: 16:42||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 4Móz 16:43	16:43	17:8	KEZI	ket_tanu_f241	elozo: 16:43||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
-4Móz 16:44	16:44	17:9	KEZI	ket_tanu_f241	elozo: 16:44||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
+4Móz 16:44	16:44	17:9	KEZI	ket_tanu_f241	elozo: 16:44||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad (TAHOT: közrefogott; KJV-Strong: közrefogott)
 4Móz 16:45	16:45	17:10	KEZI	ket_tanu_f241	elozo: 16:45||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 4Móz 16:46	16:46	17:11	KEZI	ket_tanu_f241	elozo: 16:46||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 4Móz 16:47	16:47	17:12	KEZI	ket_tanu_f241	elozo: 16:47||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
@@ -8674,7 +8674,7 @@ igehely_karoli	igehely_kjv	igehely_mt	osztaly	forras	megjegyzes
 4Móz 16:7	16:7		KJV	szamlalas	
 4Móz 16:8	16:8		KJV	szamlalas	
 4Móz 16:9	16:9		KJV	szamlalas	
-4Móz 17:1	17:1	17:16	KEZI	ket_tanu_f241	elozo: 17:1||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
+4Móz 17:1	17:1	17:16	KEZI	ket_tanu_f241	elozo: 17:1||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad (TAHOT: közrefogott; KJV-Strong: közrefogott)
 4Móz 17:10	17:10	17:25	KEZI	ket_tanu_f241	elozo: 17:10||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 4Móz 17:11	17:11	17:26	KEZI	ket_tanu_f241	elozo: 17:11||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 4Móz 17:12	17:12	17:27	KEZI	ket_tanu_f241	elozo: 17:12||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
@@ -10249,7 +10249,7 @@ igehely_karoli	igehely_kjv	igehely_mt	osztaly	forras	megjegyzes
 5Móz 29:11	29:11	29:10	KEZI	ket_tanu_f241	elozo: 29:11||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 5Móz 29:12	29:12	29:11	KEZI	ket_tanu_f241	elozo: 29:12||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 5Móz 29:13	29:13	29:12	KEZI	ket_tanu_f241	elozo: 29:13||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
-5Móz 29:14	29:14	29:13	KEZI	ket_tanu_f241	elozo: 29:14||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
+5Móz 29:14	29:14	29:13	KEZI	ket_tanu_f241	elozo: 29:14||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad (TAHOT: közvetlen; KJV-Strong: közrefogott)
 5Móz 29:15	29:15	29:14	KEZI	ket_tanu_f241	elozo: 29:15||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 5Móz 29:16	29:16	29:15	KEZI	ket_tanu_f241	elozo: 29:16||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 5Móz 29:17	29:17	29:16	KEZI	ket_tanu_f241	elozo: 29:17||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
@@ -12156,7 +12156,7 @@ Ez 20:41	20:41		KJV	szamlalas
 Ez 20:42	20:42		KJV	szamlalas	
 Ez 20:43	20:43		KJV	szamlalas	
 Ez 20:44	20:44		KJV	szamlalas	
-Ez 20:45	20:45	21:1	KEZI	ket_tanu_f241	elozo: 20:45||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
+Ez 20:45	20:45	21:1	KEZI	ket_tanu_f241	elozo: 20:45||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad (TAHOT: közrefogott; KJV-Strong: közrefogott)
 Ez 20:46	20:46	21:2	KEZI	ket_tanu_f241	elozo: 20:46||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 Ez 20:47	20:47	21:3	KEZI	ket_tanu_f241	elozo: 20:47||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 Ez 20:48	20:48	21:4	KEZI	ket_tanu_f241	elozo: 20:48||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
@@ -12166,7 +12166,7 @@ Ez 20:6	20:6		KJV	szamlalas
 Ez 20:7	20:7		KJV	szamlalas	
 Ez 20:8	20:8		KJV	szamlalas	
 Ez 20:9	20:9		KJV	szamlalas	
-Ez 21:1	21:1	21:6	KEZI	ket_tanu_f241	elozo: 21:1||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
+Ez 21:1	21:1	21:6	KEZI	ket_tanu_f241	elozo: 21:1||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad (TAHOT: közrefogott; KJV-Strong: közrefogott)
 Ez 21:10	21:10	21:15	KEZI	ket_tanu_f241	elozo: 21:10||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 Ez 21:11	21:11	21:16	KEZI	ket_tanu_f241	elozo: 21:11||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 Ez 21:12	21:12	21:17	KEZI	ket_tanu_f241	elozo: 21:12||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
@@ -12175,7 +12175,7 @@ Ez 21:14	21:14	21:19	KEZI	ket_tanu_f241	elozo: 21:14||KJV|szamlalas| · F241: a 
 Ez 21:15	21:15	21:20	KEZI	ket_tanu_f241	elozo: 21:15||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 Ez 21:16	21:16	21:21	KEZI	ket_tanu_f241	elozo: 21:16||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 Ez 21:17	21:17	21:22	KEZI	ket_tanu_f241	elozo: 21:17||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
-Ez 21:18	21:18	21:23	KEZI	ket_tanu_f241	elozo: 21:18||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
+Ez 21:18	21:18	21:23	KEZI	ket_tanu_f241	elozo: 21:18||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad (TAHOT: közrefogott; KJV-Strong: közrefogott)
 Ez 21:19	21:19	21:24	KEZI	ket_tanu_f241	elozo: 21:19||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 Ez 21:2	21:2	21:7	KEZI	ket_tanu_f241	elozo: 21:2||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 Ez 21:20	21:20	21:25	KEZI	ket_tanu_f241	elozo: 21:20||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
@@ -12196,7 +12196,7 @@ Ez 21:4	21:4	21:9	KEZI	ket_tanu_f241	elozo: 21:4||KJV|szamlalas| · F241: a két
 Ez 21:5	21:5	21:10	KEZI	ket_tanu_f241	elozo: 21:5||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 Ez 21:6	21:6	21:11	KEZI	ket_tanu_f241	elozo: 21:6||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 Ez 21:7	21:7	21:12	KEZI	ket_tanu_f241	elozo: 21:7||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
-Ez 21:8	21:8	21:13	KEZI	ket_tanu_f241	elozo: 21:8||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
+Ez 21:8	21:8	21:13	KEZI	ket_tanu_f241	elozo: 21:8||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad (TAHOT: közrefogott; KJV-Strong: közrefogott)
 Ez 21:9	21:9	21:14	KEZI	ket_tanu_f241	elozo: 21:9||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 Ez 22:1	22:1		KJV	szamlalas	
 Ez 22:10	22:10		KJV	szamlalas	
@@ -15875,7 +15875,7 @@ Jób 3:6	3:6		KJV	szamlalas
 Jób 3:7	3:7		KJV	szamlalas	
 Jób 3:8	3:8		KJV	szamlalas	
 Jób 3:9	3:9		KJV	szamlalas	
-Jób 40:1	40:6	40:6	KEZI	ket_tanu_f241	elozo: 40:6||KEZI|kezi|raw=40:6 · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
+Jób 40:1	40:6	40:6	KEZI	ket_tanu_f241	elozo: 40:6||KEZI|kezi|raw=40:6 · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad (TAHOT: közrefogott; KJV-Strong: közrefogott)
 Jób 40:10	40:15	40:15	KEZI	ket_tanu_f241	elozo: 40:15||KEZI|kezi|raw=40:15 · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 Jób 40:11	40:16	40:16	KEZI	ket_tanu_f241	elozo: 40:16||KEZI|kezi|raw=40:16 · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 Jób 40:12	40:17	40:17	KEZI	ket_tanu_f241	elozo: 40:17||KEZI|kezi|raw=40:17 · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
@@ -15886,7 +15886,7 @@ Jób 40:16	40:21	40:21	KEZI	ket_tanu_f241	elozo: 40:21||KEZI|kezi|raw=40:21 · F
 Jób 40:17	40:22	40:22	KEZI	ket_tanu_f241	elozo: 40:22||KEZI|kezi|raw=40:22 · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 Jób 40:18	40:23	40:23	KEZI	ket_tanu_f241	elozo: 40:23||KEZI|kezi|raw=40:23 · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 Jób 40:19	40:24	40:24	KEZI	ket_tanu_f241	elozo: 40:24||KEZI|kezi|raw=40:24 · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
-Jób 40:2	40:7	40:7	KEZI	ket_tanu_f241	elozo: 40:7||KEZI|kezi|raw=40:7 · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
+Jób 40:2	40:7	40:7	KEZI	ket_tanu_f241	elozo: 40:7||KEZI|kezi|raw=40:7 · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad (TAHOT: közrefogott; KJV-Strong: közrefogott)
 Jób 40:3	40:8	40:8	KEZI	ket_tanu_f241	elozo: 40:8||KEZI|kezi|raw=40:8 · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 Jób 40:4	40:9	40:9	KEZI	ket_tanu_f241	elozo: 40:9||KEZI|kezi|raw=40:9 · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 Jób 40:5	40:10	40:10	KEZI	ket_tanu_f241	elozo: 40:10||KEZI|kezi|raw=40:10 · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
@@ -17381,7 +17381,7 @@ Neh 7:64	7:64		KJV	szamlalas
 Neh 7:65	7:65		KJV	szamlalas	
 Neh 7:66	7:66		KJV	szamlalas	
 Neh 7:67	7:67		KJV	szamlalas	
-Neh 7:68	7:68		KJV	szamlalas	
+Neh 7:68	7:68		KEZI	ket_tanu_f241	elozo: 7:68||KJV|szamlalas| · NYITOTT: a vers (lovak, öszvérek) a Macula WLC-szövegében nincs meg; az MT 7:68 a Károli 7:69; az üres igehely_mt itt nem azonosat jelent (naplok/BEOLVASZTAS/versszam/itelet.tsv)
 Neh 7:69	7:69	7:68	KEZI	ket_tanu_f241	elozo: 7:69||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad
 Neh 7:7	7:7		KJV	szamlalas	
 Neh 7:70	7:70	7:69	KEZI	ket_tanu_f241	elozo: 7:70||KJV|szamlalas| · F241: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad

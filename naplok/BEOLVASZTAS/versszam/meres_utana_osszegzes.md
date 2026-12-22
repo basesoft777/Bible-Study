@@ -1,4 +1,4 @@
-# proveniencia: scope=ÓSZ, 23204 Károli-vers (a megfeleltetés-tábla sorai és a benne hiányzók a 9 ismert hiányból) | forras=TAHOT_kivonat.tsv + KJV_Strongs_teljes.tsv + Macula_heber_*.tsv (ref, strong) + Karoli_versmegfeleltetes.tsv (sha256=bcac4686f2976f9707eb1fde9a228cc4abe5398cbc48152382d674471b0e99b6) + Karoli_1908.tsv + Konyv_normalizalo_tabla.tsv + naplok/F146_mt_felmeres.tsv + itelet.tsv | eszkoz=naplok/BEOLVASZTAS/versszam/versszam_meres.py | ts=2026-12-22
+# proveniencia: scope=ÓSZ, 23204 Károli-vers (a megfeleltetés-tábla sorai és a benne hiányzók a 9 ismert hiányból) | forras=TAHOT_kivonat.tsv + KJV_Strongs_teljes.tsv + Macula_heber_*.tsv (ref, strong) + Karoli_versmegfeleltetes.tsv (sha256=f6f93dbc8232353ea5c37b8d8c4bf2c04025c14c21d902f8242571adc1ebbcdc) + Karoli_1908.tsv + Konyv_normalizalo_tabla.tsv + naplok/F146_mt_felmeres.tsv + itelet.tsv | eszkoz=naplok/BEOLVASZTAS/versszam/versszam_meres.py | ts=2026-12-22
 
 # Versszám-mérés: összegzés
 
@@ -93,7 +93,7 @@ Küszöbök: közvetlen ≥ 0.30 és előny ≥ 0.15; közrefogott rés ≤ 25, 
 - 1Sám 20:43 (mai 21:1; A 21:1 kozvetlen; B 20:42 kozvetlen; ellenpróba -) · ítélet: 21:1 (marad) — a KJV 20:42 a két vers együtt
 - 2Kir 3:5 (mai 3:5; A 3:5 kozrefogott; B 1:1 kozvetlen; ellenpróba -) · ítélet: 3:5 (marad) — a B tanú az 1:1 ismétlődő mondatára dőlt
 - Neh 7:68 (mai 7:68; A - nem_dont; B - nem_dont; ellenpróba -) · ítélet: üres (nyitott) — a „Lovaik hétszázharminczhat” vers a Macula WLC-szövegében nincs; MT 7:68 = a Károli 7:69 tevéi; az üres itt NEM azonosat jelent
-- Ézs 64:1 (mai 64:1; A 63:19 osszevonas; B 63:19 kozvetlen; ellenpróba 64:1) · ítélet: 64:1 (marad) — a Károli az MT 63:19 második felét és a 64:1-et hozza; a 63:19 első fele a Károli 63:19; meglévő döntés DT-F117c (2)
+- Ézs 64:1 (mai 64:1; A 63:19 osszevonas; B 63:19 kozvetlen; ellenpróba 64:1) · ítélet: 64:1 (marad) — a Károli 64:1 = MT 63:19b + 64:1 (7 + 12 héber szó); a 64:1 marad, mert a 63:19 a Károli 63:19-é; ez kimondott kivétel az „első MT-vers” szabály alól; a DT-F117c (2) csak a KJV-párról szól
 
 ## Eltérés az F146-tól (a f146 fájl mt_jaccard értéke ≠ itteni döntés): 12
 

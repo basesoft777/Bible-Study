@@ -1,4 +1,4 @@
-# proveniencia: scope=ÓSZ, 23204 Károli-vers (a megfeleltetés-tábla sorai és a benne hiányzók a 9 ismert hiányból) | forras=TAHOT_kivonat.tsv + KJV_Strongs_teljes.tsv + Macula_heber_*.tsv (ref, strong) + Karoli_versmegfeleltetes.tsv (sha256=bcac4686f2976f9707eb1fde9a228cc4abe5398cbc48152382d674471b0e99b6) + Karoli_1908.tsv + Konyv_normalizalo_tabla.tsv + naplok/F146_mt_felmeres.tsv + itelet.tsv | eszkoz=naplok/BEOLVASZTAS/versszam/versszam_meres.py | ts=2026-12-22
+# proveniencia: scope=ÓSZ, 23204 Károli-vers (a megfeleltetés-tábla sorai és a benne hiányzók a 9 ismert hiányból) | forras=TAHOT_kivonat.tsv + KJV_Strongs_teljes.tsv + Macula_heber_*.tsv (ref, strong) + Karoli_versmegfeleltetes.tsv (sha256=f6f93dbc8232353ea5c37b8d8c4bf2c04025c14c21d902f8242571adc1ebbcdc) + Karoli_1908.tsv + Konyv_normalizalo_tabla.tsv + naplok/F146_mt_felmeres.tsv + itelet.tsv | eszkoz=naplok/BEOLVASZTAS/versszam/versszam_meres.py | ts=2026-12-22
 igehely_karoli	igehely_kjv	igehely_mt_mai	osztaly	forras	kategoria	a_mt	a_szint	a_pont	a_masodik	b_mt	b_szint	b_pont	b_masodik	osszevonas	ellenproba_mt	f146_mt	megj
 1Kir 4:21	4:21	5:1	KEZI	ket_tanu_f241	mindketto_mai	5:1	kozvetlen	1.000	5:4=0.129	5:1	kozvetlen	0.862	5:10=0.073		5:1	5:1	
 1Kir 4:22	4:22	5:2	KEZI	ket_tanu_f241	mindketto_mai	5:2	kozvetlen	1.000	6:2=0.162	5:2	kozvetlen	0.956	6:2=0.166		5:2	5:2	
@@ -1492,7 +1492,7 @@ Neh 4:20	4:20	4:14	KEZI	ket_tanu_f241	mindketto_mai	4:14	kozvetlen	1.000	4:9=0.1
 Neh 4:21	4:21	4:15	KEZI	ket_tanu_f241	mindketto_mai	4:15	kozvetlen	0.961	4:10=0.192	4:15	kozvetlen	0.822	4:10=0.206		4:15	4:15	
 Neh 4:22	4:22	4:16	KEZI	ket_tanu_f241	mindketto_mai	4:16	kozvetlen	0.935	4:10=0.158	4:16	kozvetlen	0.877	4:17=0.131		4:16	4:16	
 Neh 4:23	4:23	4:17	KEZI	ket_tanu_f241	mindketto_mai	4:17	kozvetlen	0.892	4:16=0.114	4:17	kozvetlen	0.730	4:16=0.127		4:17	4:17	
-Neh 7:68	7:68		KJV	szamlalas	egyik_sem		nem_dont	0.325	7:67=0.279		nem_dont	0.325	7:67=0.279			7:67	A legjobb 7:68=0.325 | B legjobb 7:68=0.325
+Neh 7:68	7:68		KEZI	ket_tanu_f241	egyik_sem		nem_dont	0.325	7:67=0.279		nem_dont	0.325	7:67=0.279			7:67	A legjobb 7:68=0.325 | B legjobb 7:68=0.325
 Neh 7:69	7:69	7:68	KEZI	ket_tanu_f241	mindketto_mai	7:68	kozvetlen	1.000	7:67=0.250	7:68	kozvetlen	1.000	7:67=0.250		7:68	7:68	lánc: Neh 7:68 → Neh 7:69: MT 7:68 → 7:68, lépés 0
 Neh 7:70	7:70	7:69	KEZI	ket_tanu_f241	mindketto_mai	7:69	kozvetlen	0.976	7:70=0.363	7:69	kozvetlen	0.976	7:70=0.363		7:69	7:69	
 Neh 7:71	7:71	7:70	KEZI	ket_tanu_f241	mindketto_mai	7:70	kozvetlen	0.967	7:71=0.442	7:70	kozvetlen	0.967	7:71=0.442			7:70	

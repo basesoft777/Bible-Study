@@ -1,7 +1,7 @@
 """F241 (KI23.13): a megfeleltetés-tábla régi és új állapotának összevetése (oszloponként, és a tsk_kulcs leképezései).
 
 Futtatás: python naplok/BEOLVASZTAS/versszam/elotte_utana.py [<régi tábla útja>]
-Útvonal nélkül a régi tábla a git HEAD-beli. Csak olvas (a HEAD-beli táblát ideiglenes fájlba menti, majd törli).
+Útvonal nélkül a régi tábla a napló alapjáé (ALAP). Csak olvas (az alap-táblát ideiglenes fájlba menti, majd törli).
 """
 import os
 import subprocess
@@ -16,6 +16,7 @@ sys.dont_write_bytecode = True
 ITT = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(ITT)))
 REL = 'konkordancia/Karoli_versmegfeleltetes.tsv'
+ALAP = 'c4d20be550e54bd626a1459f6803895a1d177405'
 sys.path.insert(0, os.path.join(ROOT, 'eszkozok'))
 import tsk_kulcs as T  # noqa: E402
 
@@ -63,7 +64,7 @@ def main():
     if len(sys.argv) > 1:
         osszevet(sys.argv[1])
         return
-    regi = subprocess.run(['git', '-C', ROOT, 'show', 'HEAD:' + REL], capture_output=True, check=True).stdout
+    regi = subprocess.run(['git', '-C', ROOT, 'show', '%s:%s' % (ALAP, REL)], capture_output=True, check=True).stdout
     with tempfile.TemporaryDirectory() as d:
         ut = os.path.join(d, 'regi.tsv')
         with open(ut, 'wb') as f:

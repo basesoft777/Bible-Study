@@ -39,6 +39,7 @@ def main():
            '# proveniencia: scope=ÓSZ, %d üres sorból %d igazolt | forras=Karoli_versmegfeleltetes.tsv (sha256=%s) + mérés '
            '(TAHOT_kivonat.tsv, KJV_Strongs_teljes.tsv, Macula_heber_*.tsv) + itelet.tsv | '
            'eszkoz=naplok/BEOLVASZTAS/versszam/ures_igazolt.py | ts=%s' % (len(ures), len(ig), sha, M.TS),
+           '# az összevont verseknél az azonosság csak az első MT-versre áll, a lista: osszevont_versek.tsv',
            'igehely_karoli']
     with open(KIMENET, 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(fej + ig) + '\n')

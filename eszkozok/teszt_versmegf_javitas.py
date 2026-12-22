@@ -3,13 +3,15 @@
 Két rész: (1) szintetikus táblán a felülírás, a pótlás, a rendezés, a halmaz-őr és a bemenet-ellenőrzés;
 (2) a repó generált tábláján (a KK4 kimenetén) a javított sorok — egy pótolt fejezet, egy KEZI-pár, a Dán 3:31,
 egy D-eltolás, egy D′-szomszéd, egy változatlan sor és egy KEZI + igehely_mt sor, valamint a Jóel F146-sorai
-(DT398), a két szövegtanús F241-sorok — és az idempotencia; (3) láncpróba a kész táblán a Macula `ref`-jei szerint.
+(DT398) — és az idempotencia; (3) F241 (KI23.13): a versszám-javítás értékei, láncpróbája, az üres sorok igazolása, az
+összevont versek listája, a napló-őr (pozitív és negatív), a csere-napló visszajátszása és visszavonása.
 """
 import os
 import re
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -18,6 +20,11 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import versmegf_javitas as V  # noqa: E402
+
+VERSSZAM = os.path.join(V.ROOT, 'naplok', 'BEOLVASZTAS', 'versszam')
+sys.path.insert(0, VERSSZAM)
+sys.dont_write_bytecode = True
+import versszam_naplo as N  # noqa: E402
 
 FEJ = '\t'.join(V.FEJ)
 
@@ -127,32 +134,6 @@ class Szintetikus(unittest.TestCase):
             V.betolt(p)
 
 
-    def test_bemenet_f241_kezi(self):
-        # F241: KEZI, kitöltött mt ≠ Károli-szám; az igehely_kjv lehet a Károli-szám is
-        for kk, kjv, mt in (('Mal 4:1', '4:1', '3:19'), ('Préd 9:1', '8:16', '8:16')):
-            p = self._bemenet('%s\t%s\t%s\tKEZI\t%s\t-\tscope=gepi' % (kk, kjv, mt, V.FORRAS_F241))
-            self.assertEqual(V.betolt(p)[kk][:3], (kjv, mt, 'KEZI'))
-
-    def test_bemenet_f241_negativ(self):
-        for kjv, mt, osz in (('4:1', '', 'KEZI'), ('4:1', '4:1', 'KEZI'), ('', '3:19', 'KEZI'),
-                             ('4:1', '3:19', 'MT'), ('4:1', '3:19', 'KJV')):
-            p = self._bemenet('Mal 4:1\t%s\t%s\t%s\t%s\t-\tscope=gepi' % (kjv, mt, osz, V.FORRAS_F241))
-            with self.assertRaises(AssertionError, msg=(kjv, mt, osz)):
-                V.betolt(p)
-
-    def test_f241_kjv_or(self):
-        # az F241-sor a már létező táblasor igehely_kjv-jét nem változtathatja meg; a pótlás és az azonos kjv átmegy
-        rossz = {'Jón 2:1': ('1:17', '1:17', 'KEZI', V.FORRAS_F241, '-')}
-        with self.assertRaises(V.HalmazOrHiba):
-            V.javit(self.ALAP, javitas=rossz, naplo=_csendes)
-        jo = {'Jón 2:1': ('2:1', '1:17', 'KEZI', V.FORRAS_F241, '-'),
-              'Jón 2:3': ('2:2', '2:2', 'KEZI', V.FORRAS_F241, 'potolt: nincs_sor')}
-        uj = V.javit(self.ALAP, javitas=jo, naplo=_csendes)
-        self.assertIn('Jón 2:1\t2:1\t1:17\tKEZI\t%s\t-' % V.FORRAS_F241, uj)
-        self.assertEqual(sum(1 for l in uj if l.startswith(V.JEGYZET_F241)), 1)
-        self.assertEqual(V.javit(uj, javitas=jo, naplo=_csendes), uj)
-
-
 class GeneraltTabla(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -194,10 +175,9 @@ class GeneraltTabla(unittest.TestCase):
 
     def test_javitas_halmaz_teljes(self):
         jav = V.betolt()
-        self.assertEqual(len(jav), 1360)   # 346 F117 + 90 F146 (26 + F241.Z16: 64) + 924 F241 KI23.13
+        self.assertEqual(len(jav), 436)   # + 64: F241.Z16 (Jób 41, 4Móz 30, Hós 12)
         self.assertEqual(sum(1 for v in jav.values() if v[3] == V.FORRAS), 346)
         self.assertEqual(sum(1 for v in jav.values() if v[3] == V.FORRAS_F146), 90)
-        self.assertEqual(sum(1 for v in jav.values() if v[3] == V.FORRAS_F241), 924)
         for k, (kjv, mt, osz, forras, megj) in jav.items():
             self.assertEqual(self.t[k][1:6], [kjv, mt, osz, forras, megj], k)
 
@@ -254,10 +234,33 @@ class GeneraltTabla(unittest.TestCase):
             self.assertEqual(self.sor(k)[2:], ['KEZI', V.FORRAS_F241], k)
             self.assertIn('potolt: nincs_sor', self.t[k][5], k)
 
+    def test_f241_neh_7_68_nyitott(self):
+        # az üres igehely_mt itt nem azonosat jelent: KEZI osztály, NYITOTT megjegyzés
+        self.assertEqual(self.sor('Neh 7:68'), ['7:68', '', 'KEZI', V.FORRAS_F241])
+        self.assertIn('NYITOTT', self.t['Neh 7:68'][5])
+        import lexikon_general as LG
+        LG._versmegf_cache = None
+        mt, ok = LG.karoli_mt_vers('Neh 7:68')
+        self.assertIsNone(mt)
+        self.assertIn('nincs megadva', ok)
+
+    def test_f241_kjv_valtozatlan(self):
+        # a naplózott versek igehely_kjv-je = az `elozo:` első mezője; pótoltnál a naplóban beírt KJV-pár
+        sorok = N.naplo_bont(N.olvas(N.NAPLO))[1]
+        beirt = {N.vers(s): s['uj'] for s in sorok if s['mezo'] == 'igehely_kjv'}
+        n = 0
+        for k, p in self.t.items():
+            if p[4] != V.FORRAS_F241:
+                continue
+            m = re.match(r'^elozo: ([^|]*)\|', p[5])
+            self.assertTrue(m or p[5].startswith('potolt: nincs_sor'), k)
+            self.assertEqual(p[1], m.group(1) if m else beirt[k], k)
+            n += 1
+        self.assertEqual(n, len(N.elo_cserek(sorok)))
+
     def test_ures_igazolt(self):
         # minden üres igehely_mt-jű sor igazoltan azonos, egyedül a nyitott Neh 7:68 nem
-        p = os.path.join(V.ROOT, 'naplok', 'BEOLVASZTAS', 'versszam', 'ures_igazolt.tsv')
-        with open(p, encoding='utf-8') as f:
+        with open(os.path.join(VERSSZAM, 'ures_igazolt.tsv'), encoding='utf-8') as f:
             sorok = [s.rstrip('\n') for s in f if s.strip() and not s.startswith('#')]
         self.assertEqual(sorok[0], 'igehely_karoli')
         ig = sorok[1:]
@@ -265,6 +268,108 @@ class GeneraltTabla(unittest.TestCase):
         ures = {k for k, p_ in self.t.items() if not p_[2]}
         self.assertEqual(sorted(ures - set(ig)), ['Neh 7:68'])
         self.assertEqual(sorted(set(ig) - ures), [])
+
+    def test_osszevont_versek(self):
+        # a lista az Ézs 64:1 kivételével pontosan a láncpróba átugrott második MT-versei
+        with open(os.path.join(VERSSZAM, 'osszevont_versek.tsv'), encoding='utf-8') as f:
+            sorok = [s.rstrip('\n').split('\t') for s in f if s.strip() and not s.startswith('#')][1:]
+        d = {p[0]: p[1:4] for p in sorok}
+        self.assertEqual(d.pop('Ézs 64:1'), ['63:19', '64:1', ''])
+        for k, (elso, _masodik, cella) in d.items():
+            self.assertEqual(self.t[k][2], cella, k)
+            self.assertEqual(cella or k.rsplit(' ', 1)[1], elso, k)
+        self.assertEqual(sorted((k.rsplit(' ', 1)[0], v[1]) for k, v in d.items()),
+                         sorted((k.rsplit(' ', 1)[0], m[0]) for k, (_l, m) in Lancproba.KIVETEL.items() if m))
+
+
+class NaploOr(unittest.TestCase):
+    """F241: tábla = javítótábla + versszám-napló."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.sorok = tabla_sorok()
+        cls.alap_sha, cls.naplo = N.naplo_bont(N.olvas(N.NAPLO))
+
+    def _modosit(self, kulcs, mezo, ertek):
+        ki = []
+        for l in self.sorok:
+            p = l.split('\t')
+            if p[0] == kulcs:
+                p[V.FEJ.index(mezo)] = ertek
+                l = '\t'.join(p)
+            ki.append(l)
+        self.assertNotEqual(ki, self.sorok)
+        return ki
+
+    def _alap_sorok(self):
+        """Az alap-tábla sorai a naplóból visszaszámolva (git-előzmény nélkül): a KK4-lánc mai kimenete."""
+        fej, adat = [], {}
+        for l in self.sorok:
+            if l.startswith('#') or l.startswith('igehely_karoli\t'):
+                if not l.startswith('# F241 javítás'):
+                    fej.append(l)
+            else:
+                adat[l.split('\t')[0]] = l.split('\t')
+        for s in reversed(self.naplo):
+            k = N.vers(s)
+            self.assertEqual(adat[k][V.FEJ.index(s['mezo'])], s['uj'], s['azon'])
+            adat[k][V.FEJ.index(s['mezo'])] = s['regi']
+        return fej + ['\t'.join(adat[k]) for k in sorted(adat) if adat[k][0]]
+
+    def test_pozitiv(self):
+        self.assertEqual(V.naplo_or(self.sorok), len(N.elo_cserek(self.naplo)))
+
+    def test_regi_ertek_visszairva(self):
+        with self.assertRaisesRegex(V.HalmazOrHiba, 'Mal 4:1'):
+            V.naplo_or(self._modosit('Mal 4:1', 'igehely_mt', ''))
+
+    def test_potolt_sor_torolve(self):
+        with self.assertRaisesRegex(V.HalmazOrHiba, 'Préd 9:1'):
+            V.naplo_or([l for l in self.sorok if not l.startswith('Préd 9:1\t')])
+
+    def test_idegen_f241_sor(self):
+        with self.assertRaisesRegex(V.HalmazOrHiba, '1Móz 1:1'):
+            V.naplo_or(self._modosit('1Móz 1:1', 'forras', V.FORRAS_F241))
+
+    def test_javitotabla_sora_elirva(self):
+        with self.assertRaisesRegex(V.HalmazOrHiba, 'Hós 14:1'):
+            V.naplo_or(self._modosit('Hós 14:1', 'igehely_mt', '14:2'))
+
+    def test_kk4_ujrafuttatas_megall(self):
+        alap = self._alap_sorok()
+        with self.assertRaisesRegex(V.HalmazOrHiba, 'visszaírása tilos'):
+            V.javit(alap, naplo=_csendes)
+
+    def test_javit_hivja_az_oroket(self):
+        with mock.patch.object(V, 'halmaz_or') as h, mock.patch.object(V, 'naplo_or') as n:
+            ki = V.javit(self.sorok, naplo=_csendes)
+        h.assert_called_once()
+        n.assert_called_once()
+        self.assertEqual(n.call_args[0][0], ki)
+
+    def test_visszavonas_proba(self):
+        # egy meglévő és egy pótolt soron, memóriában: a fájlok nem változnak
+        elott = (N.olvas(N.NAPLO), N.olvas(V.TABLA))
+        cserek = N.elo_cserek(self.naplo)
+        for vers, potolt in (('Mal 4:1', False), ('Préd 9:1', True)):
+            uj = N.visszavonas_sorok(self.naplo, cserek[vers], 'próba')
+            adat = {l.split('\t')[0]: l.split('\t') for l in self.sorok
+                    if not l.startswith('#') and not l.startswith('igehely_karoli\t')}
+            N.alkalmaz(adat, uj)
+            alap = {l.split('\t')[0]: l.split('\t') for l in self._alap_sorok() if not l.startswith('#')}
+            self.assertEqual(vers not in adat, potolt, vers)
+            self.assertEqual(adat.get(vers), alap.get(vers), vers)
+            self.assertNotIn(vers, N.elo_cserek(self.naplo + uj))
+            with self.assertRaises(N.Hiba):
+                N.visszavonas_sorok(self.naplo + uj, cserek[vers], 'kétszer')
+        self.assertEqual((N.olvas(N.NAPLO), N.olvas(V.TABLA)), elott)
+
+    def test_visszajatszas_bajtra(self):
+        try:
+            alap = N.git_fajl(self.alap_sha, N.TABLA_REL)
+        except N.Hiba as e:
+            self.skipTest('nincs meg az alap commit: %s' % e)
+        self.assertIsNone(N.elteres(N.visszajatszas(alap, self.naplo), N.olvas(V.TABLA)))
 
 
 class Lancproba(unittest.TestCase):

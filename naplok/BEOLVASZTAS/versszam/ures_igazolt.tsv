@@ -1,5 +1,6 @@
 # az üres igehely_mt-jű, igazoltan azonos számozású Károli-versek (a Neh 7:68 és a többi nyitott kimarad)
-# proveniencia: scope=ÓSZ, 20329 üres sorból 20328 igazolt | forras=Karoli_versmegfeleltetes.tsv (sha256=bcac4686f2976f9707eb1fde9a228cc4abe5398cbc48152382d674471b0e99b6) + mérés (TAHOT_kivonat.tsv, KJV_Strongs_teljes.tsv, Macula_heber_*.tsv) + itelet.tsv | eszkoz=naplok/BEOLVASZTAS/versszam/ures_igazolt.py | ts=2026-12-22
+# proveniencia: scope=ÓSZ, 20329 üres sorból 20328 igazolt | forras=Karoli_versmegfeleltetes.tsv (sha256=f6f93dbc8232353ea5c37b8d8c4bf2c04025c14c21d902f8242571adc1ebbcdc) + mérés (TAHOT_kivonat.tsv, KJV_Strongs_teljes.tsv, Macula_heber_*.tsv) + itelet.tsv | eszkoz=naplok/BEOLVASZTAS/versszam/ures_igazolt.py | ts=2026-12-22
+# az összevont verseknél az azonosság csak az első MT-versre áll, a lista: osszevont_versek.tsv
 igehely_karoli
 1Kir 1:1
 1Kir 1:2
