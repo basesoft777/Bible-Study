@@ -1,0 +1,18 @@
+# Rögzített próbahelyek a négy szám mérőjéhez (KI22.2; F241 D56, terv 3.4). Kézi lista, a kapitány írja (local_e0ec1327, 2026-12-22); a KI22.2 szerzője nem módosíthatja. Állapot: c666ad894. Érték: R = ott ma rossz, J = ott ma jó, - = nem értelmezhető, ? = nem mért.
+# Forrás: a tervező mérése (EGYSEGES_terv_valtozas_3_4). A `cikk_lap_nelkul` J értékei a javítótáblából következtetettek, nem futással mértek; a KI22.2 első futása igazolja.
+sorszam	fajta	szotar	strong	ma	helyes	tanu	angol	magyar	cikk_lap_nelkul	kiadott_lap	olvaso	megjegyzes
+1	rossz	BDB	H0056	1Sám 3:26	Ézs 3:26 (Károli 3:27)	TAHOT, Macula	R	R	J	R	R	HAMART 1375. sor; a mérő mindkét számot várja
+2	rossz	BDB	H7843	Péld 57:1	Zsolt 57:1	TAHOT (a feliratban, H0516)	R	R	J	R	R	HAMART 1835. sor
+3	rossz	BDB	H8034	1Móz 26:35	1Móz 26:25	TAHOT	R	R	?	R	R	ISTENTISZT 805., 134. sor; a lap jelzi
+4	rossz	BDB	H0423	1Móz 24:11	1Móz 24:41	TAHOT	R	R	J	R	R	HAMART 1464. sor
+5	rossz	Thayer	G2671	Verfiuchung	Verfluchung	német szó, felismerési hiba	R	R	J	R	R	HAMART 1132. sor
+6	rossz	Thayer	G0890	Fil 1:11	Filem 1:11	TAGNT	R	R	-	-	R	az angolban Phi 1:11
+7	rossz	Thayer	G1214	Fil 1:24	Filem 1:24	TAGNT	R	R	-	-	R	az angolban Phi 1:24
+8	rossz	SECE	G2671	עָלָה	אָלָה	Macula (H0423)	R	-	?	?	R	
+9	rossz	SECE	G0092	חָמַם	חָמָס	Macula 2Sám 22:49; két egyező ítélet	R	-	-	-	R	
+10	rossz	LSJ	G0153	This entry is a name…	αἰσχύνω (a Perseus szócikke)	Perseus-LSJ	R	-	-	-	J	az adat rossz, az olvasó jó
+11	jo	BDB	H8034	1Móz 13:4	1Móz 13:4	TAHOT	J	J	J	J	J	nem jelezhet
+12	jo	BDB	H8034	1Móz 21:33	1Móz 21:33	TAHOT	J	J	J	J	J	nem jelezhet
+13	jo	BDB	H0056	Ézs 33:9	Ézs 33:9	TAHOT	J	J	J	J	J	nem jelezhet
+14	jo	BDB	H0056	Ézs 24:4	Ézs 24:4	TAHOT	J	J	J	J	J	nem jelezhet
+15	jo	BDB	H0423	1Móz 24:41	1Móz 24:41	TAHOT	J	J	J	J	J	nem jelezhet
