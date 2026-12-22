@@ -1,0 +1,26 @@
+# GENERÁLT: eszkozok/adatmero/adatmero.py --ir — kézzel nem szerkesztendő (F241 KI22.1; l. eszkozok/adatmero/README.md).
+# forras: adat/thayer_vers_jelentes.tsv@2e81ba488c03 + konkordancia/TAGNT_kivonat.tsv@9575b06a9046 + konkordancia/LXX_OS/*.tsv(61)@a3b3b7c00b89 + konkordancia/Konyv_normalizalo_tabla.tsv@048f17e2b086 + adat/thayer_szakaszok.tsv@5d95a053cd94 + konkordancia/Macula_gorog.tsv@a1444051ccb0 + konkordancia/LSJ_teljes.tsv@1c1eb879fcae + konkordancia/SBLGNT_apparatus.tsv@63f3af16a91b + konkordancia/TAGNT_valtozatok.tsv@c7261e19591f + adat/forditasok.tsv@1a89c206efd7 + adat/szotar_hu_javitas.tsv@df5442e14f29 + eszkozok/lapgen/bemenet/thayer_normalizalo.py@b98d231d00c1 + adat/hibaok_kivetel.tsv@8468f3e0fc26 + konkordancia/Macula_heber_*.tsv(39)@e9f02b27a475 + adat/thayer_ocr_itelet.tsv@2049dc65c8e1
+# proveniencia: scope=a teljes Thayer-szakaszanyag | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-22
+jel	sorok	egyedi_strong	egyedi_szakasz	jelolt	nem_hiba	nyitott	megjegyzes	proveniencia
+usz_hiv_szo_nincs	3425	1087	1575	3425	0	0	a 64679 hivatkozásból 55503 igazolt	scope=THAYER-OCR:usz_hiv_szo_nincs | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-22
+nem_usz_hiv	5751	1894	2379	5751	0	0	alosztályok: a jel/alosztály sorokban	scope=THAYER-OCR:nem_usz_hiv | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-22
+nem_usz_hiv/osz_lxx_nincs_ott	1592	874	988	1592	0	0		scope=THAYER-OCR:nem_usz_hiv/osz_lxx_nincs_ott | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-22
+nem_usz_hiv/osz_lxx_ott	4056	1544	1893	4056	0	0		scope=THAYER-OCR:nem_usz_hiv/osz_lxx_ott | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-22
+nem_usz_hiv/karoli_szam_nincs_szo_ott	18	16	17	18	0	0		scope=THAYER-OCR:nem_usz_hiv/karoli_szam_nincs_szo_ott | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-22
+nem_usz_hiv/apokrif	3	1	1	3	0	0		scope=THAYER-OCR:nem_usz_hiv/apokrif | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-22
+nem_usz_hiv/karoli_hely_nincs	22	22	22	22	0	0		scope=THAYER-OCR:nem_usz_hiv/karoli_hely_nincs | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-22
+nem_usz_hiv/osz_lxx_nem_merheto	59	50	51	59	0	0		scope=THAYER-OCR:nem_usz_hiv/osz_lxx_nem_merheto | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-22
+nem_usz_hiv/karoli_szam_nincs_szo_nincs	1	1	1	1	0	0		scope=THAYER-OCR:nem_usz_hiv/karoli_szam_nincs_szo_nincs | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-22
+gorog_ismeretlen	6345	3028	3734	6345	0	0	a 84045 görög szóból (3+ betű); ismert alak a bíró-forrásokban: 110342	scope=THAYER-OCR:gorog_ismeretlen | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-22
+kieso_elem	580	396	456	580	0	0	a 17220 szakaszban; az első öt minta (see_zaro, nyito_irasjel, szam_ures nem része)	scope=THAYER-OCR:kieso_elem | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-22
+kieso_elem/ures_zarojel	358	272	300	358	0	0		scope=THAYER-OCR:kieso_elem/ures_zarojel | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-22
+kieso_elem/ket_vesszo	25	25	25	25	0	0		scope=THAYER-OCR:kieso_elem/ket_vesszo | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-22
+kieso_elem/vesszo_pontosvesszo	156	125	138	156	0	0		scope=THAYER-OCR:kieso_elem/vesszo_pontosvesszo | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-22
+kieso_elem/cf_irasjel	20	18	18	20	0	0		scope=THAYER-OCR:kieso_elem/cf_irasjel | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-22
+kieso_elem/cf_zaro	21	21	21	21	0	0		scope=THAYER-OCR:kieso_elem/cf_zaro | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-22
+zarojel_paratlan	598	486	546	598	0	0	egy sor egy nyersjel-találat; a „szó” az egyedi_strong; a 5426 szócikkből; {'forrasban_is': 470, 'csak_forditasban': 16}	scope=THAYER-OCR:zarojel_paratlan | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-22
+filemon_filippi	134	104	114	134	0	0	114 szakasz; ebből a magyar szövegben nincs „Filem”: 107 szakasz, 125 hivatkozás	scope=THAYER-OCR:filemon_filippi | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-22
+heber_alak	134	105	107	0	133	1	ítélettábla: 125 sor (nem_hiba + nem_eldontheto); egy ítélet több találatot is lezárhat	scope=THAYER-OCR:heber_alak | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-22
+heber_alak/ismeretlen	127	99	100	0	126	1		scope=THAYER-OCR:heber_alak/ismeretlen | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-22
+heber_alak/fordított	6	5	6	0	6	0		scope=THAYER-OCR:heber_alak/fordított | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-22
+heber_alak/maqaf-vég	1	1	1	0	1	0		scope=THAYER-OCR:heber_alak/maqaf-vég | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-22

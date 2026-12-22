@@ -1,0 +1,48 @@
+# Kézzel rögzített várt számok (F241 KI22.1): a teszt (b) lépése ezekkel veti össze a mérést. A forrás a `honnan`
+# oszlop; a `bemenet_hash` a mért bemenetek ujjlenyomata. Változott bemenetnél a sor az élő régi számlálóval vetendő össze.
+ok_id	jel	egyseg	vart	honnan	bemenet_hash
+THAYER-OCR	usz_hiv_szo_nincs	sor	3425	KI22.1 kódoló-brief, Thayer-tábla	de816c37c034
+THAYER-OCR	hivatkozas_osszes	sor	64679	KI22.1 kódoló-brief, Thayer-tábla	de816c37c034
+THAYER-OCR	hivatkozas_igazolt	sor	55503	KI22.1 kódoló-brief, Thayer-tábla	de816c37c034
+THAYER-OCR	nem_usz_hiv	sor	5751	KI22.1 kódoló-brief, Thayer-tábla	8c5d377db546
+THAYER-OCR	gorog_ismeretlen	sor	6345	KI22.1 kódoló-brief, Thayer-tábla	a2806d445600
+THAYER-OCR	gorog_ismeretlen	szakasz	3734	KI22.1 kódoló-brief, Thayer-tábla	a2806d445600
+THAYER-OCR	kieso_elem	sor	580	KI22.1 kódoló-brief, Thayer-tábla	aea8e8c8928c
+THAYER-OCR	kieso_elem	szakasz	456	KI22.1 kódoló-brief, Thayer-tábla	aea8e8c8928c
+THAYER-OCR	zarojel_paratlan	strong	486	KI22.1 kódoló-brief, Thayer-tábla („szó”)	3503d4c54f25
+THAYER-OCR	filemon_filippi	sor	134	KI22.1 kódoló-brief, Thayer-tábla	de816c37c034
+THAYER-OCR	heber_alak	kulcs	125	KI22.1 kódoló-brief, Thayer-tábla (megítélt alakkulcs; a nyitott benne van: thayer_ocr_itelet.tsv 124 nem_hiba + 1 nem_eldontheto)	d7cdde1f9fe8
+THAYER-OCR	heber_alak	kulcs_nyitott	1	KI22.1 kódoló-brief, Thayer-tábla	d7cdde1f9fe8
+BDB-KONYVFELOLDAS	hiba	sor	0	adat/hibaokok.tsv utana	26c9acdfd0ee
+THAYER-FORRAS-OCR	hiba	sor	0	adat/hibaokok.tsv utana	d7cdde1f9fe8
+THAYER-FORRAS-OCR	nyitott	sor	1	élő régi számláló (folt_szamlalo.py, 2026-12-22)	d7cdde1f9fe8
+THAYER-NEVALAK-ANGOL	hiba	sor	0	adat/hibaokok.tsv utana	340e76587965
+THAYER-ZAROJEL-SZETES	hiba	sor	0	adat/hibaokok.tsv utana	340e76587965
+THAYER-SZORA	hiba	sor	0	adat/hibaokok.tsv utana	340e76587965
+THAYER-IDEZOJEL-ANGOL	hiba	sor	0	adat/hibaokok.tsv utana	340e76587965
+BDB-ROVIDITES-NYERS	hiba	sor	0	adat/hibaokok.tsv utana	d4d951e85ce6
+BDB-ZAROJEL	hiba	sor	0	adat/hibaokok.tsv utana	d4d951e85ce6
+SECE-HEBER-BETUCSERE	hiba	sor	1	adat/hibaokok.tsv utana	c91789a79a54
+SECE-HEBER-BETUCSERE	nyitott	sor	38	élő régi számláló (folt_szamlalo.py, 2026-12-22)	c91789a79a54
+KAROLI-SZOTARI-ALAK	hiba	sor	1004	adat/hibaokok.tsv utana	88199ede1e4a
+BDB-HIVATKOZAS-STRONG-NINCS	jelolt	sor	7183	élő régi számláló (folt_szamlalo.py, 2026-12-22); a hibaokok.tsv utana=7184 a 2026-12-20-i 040f9f6cd javítás (H7121 2Sám 18:16→18:18) előtti	5362d6809134
+pontcim	jelolt	sor	681	KI22.1 kódoló-brief, ismert lelet	a6d5a0cd768f
+pontcim	hiba	sor	90	adat/hibaokok.tsv utana	a6d5a0cd768f
+pontcim	nyitott	sor	231	élő régi számláló (hibaok_szamlalo.py, 2026-12-22)	a6d5a0cd768f
+sece_homonim	hiba	sor	1	adat/hibaokok.tsv utana	e1b4329bb54c
+sece_homonim	nyitott	sor	14	élő régi számláló (hibaok_szamlalo.py, 2026-12-22)	e1b4329bb54c
+SECE-HOMONIM-G1311-H2254	hiba	sor	0	adat/hibaokok.tsv utana	1bb1f18c0609
+SECE-HOMONIM-ALSOR	hiba	sor	0	adat/hibaokok.tsv utana	1bb1f18c0609
+szotari_jel	hiba	sor	0	adat/hibaokok.tsv utana	f8698519fb18
+gondolatjel_nem_jelentes	hiba	sor	0	adat/hibaokok.tsv utana	bf46fdbcc49e
+GK27-HIANY-ELFEDES	hiba	sor	0	adat/hibaokok.tsv utana	a9c221c45d81
+HU-ILLESZT-SZEMELYJEL	hiba	sor	0	adat/hibaokok.tsv utana	f0bca8065a7b
+HEBER-SORREND-MAGYAR-ATRENDEZ	hiba	sor	0	adat/hibaokok.tsv utana	6df5cefa2f4b
+S9-USZ-EGYELEMU	hiba	sor	0	adat/hibaokok.tsv utana	f12c2f2f5309
+BDB-GLOSSZA-ELSO-ALANY	hiba	sor	31	adat/hibaokok.tsv utana	de52d3c9625d
+BDB-MAQQEF-ALEF	hiba	sor	0	adat/hibaokok.tsv utana	9d0b958228fb
+L11-SORREND	jelolt	sor	19269	KI22.1 kódoló-brief	310f6c15384f
+L12-BETUCSERE	jelolt	sor	470	KI22.1 kódoló-brief (333+134+3)	38fce857d807
+BDB-VERSHIV	hiba	sor	2	adat/hibaokok.tsv utana	2bc34b3fbc4a
+K-INDOK	hiba	sor	4	adat/hibaokok.tsv utana	66c87adb8c89
+PROZA-TENY	hiba	sor	2	adat/hibaokok.tsv utana	5ac4cfd20dfd
