@@ -1402,10 +1402,18 @@ a `SEFARIA_TANU` kapcsolóval (bekapcsolva); az összevetés szabálya egy helye
 előtagja („Hiph.” ~ „Hiph'il”, az átírás ékezetei nélkül); a 2.29 kifejezetten törzs nélküli számozott pontja (`-/<n>`) a Sefaria-törzzsel eltérés. Szám: mindkét oldalon azonos, a hiány is (a `fej` ↔ „1.” eltérés). Betű: ha mindkettő megadja, azonos. A
 nagybetűs csoport és a zárójeles szint nem számít (a 2.29 `tanu_elter` mintája). A mérés: `naplok/F197_jelentes.md`.
 
-### 2.30 `bdb_szakaszok.tsv` — a BDB jelölt szövegrétege, szakaszonként (F107, FELADATOK #107, DT225, DT227)
+### 2.30 `bdb_szakaszok.tsv` — a BDB saját forrásadata, szakaszonként (F107, FELADATOK #107, DT225, DT227; F241-BDB1)
 
-**Generált** (`python eszkozok/bdb_jelolt/bont.py --ts <nap>`; kézzel nem szerkeszthető; azonos bemenettel és `--ts`-sel bájtra
-azonos, a `--ellenoriz` és az `eszkozok/bdb_jelolt/teszt_bont.py` ellenőrzi). A BDB-szócikkek tagolása (cím, fej, jelentéspont,
+**Gondozott forrás (F241-BDB1, a szerkesztő, 2026-12-22: „Most javító rétegeket tartunk karban. Ez meg kell szüntetni.”).** A projekt
+saját BDB-forrásadata: a javítás **közvetlenül ebben a táblában** történik, commitban, a sor `eredet` mezőjével; javítóréteg nincs, minden
+fogyasztó (nézet, fordítás bemenete, lapgen, olvasó, SQLite) ezt a szöveget olvassa, ráillesztés nélkül. A nyers forrást
+(`konkordancia/lexikonok_nyers/`) csak az import (`eszkozok/bdb_jelolt/bont.py`) olvassa; új nyers kiadásnál az import háromutas
+egyesítéssel viszi rá a változást (alap: az előző import, a sajátunk: ez a tábla), ütközésnél megáll. A 2026-12-22-i egyszeri beolvasztás
+(`eszkozok/bdb_jelolt/beolvaszt.py`): a `bdb_forras_javitas.tsv` (2.31) 25 094 `javitva`/`kezi` sora (és 90 alak szerinti kiterjesztés,
+a megjelenítés szabálya); a javítások okkal az import-naplóban (`naplok/BDB_BEOLVASZTAS_2026-12-22.tsv`), amelyet fogyasztó nem olvas.
+Az első két sor `# GONDOZOTT FORRÁS …` és `# import-alap: …` (a nyers fájlok és a kód hash-e az utolsó importkor), a harmadik a fejléc.
+Az alábbi leírás a tagolásra (az import szabályaira) a régi alakjában érvényes. Korábban **generált** volt
+(`python eszkozok/bdb_jelolt/bont.py --ts <nap>`). A BDB-szócikkek tagolása (cím, fej, jelentéspont,
 alpont, alcímszó, `section`/`remarks`) **adatként**, a nyers forrás jelölőiből, nem a sima szövegből visszafejtve. Forrás (DT225 (c),
 felhasználó, 2026-10-18): **a szöveg és a bekezdés-tagolás** a `konkordancia/lexikonok_nyers/DictBDB.json`-ból (közkincs, DT225 (i));
 **a `bdb_id`, a szócikkhatár és a `section`/`remarks` osztály** a `konkordancia/lexikonok_nyers/BDB.lexicon`-ból, illesztéssel — a lexikon
@@ -1426,12 +1434,13 @@ találatból nem lehet közvetlenül study-sor (CLAUDE.md 2. szabály).
 | `jelolo` | `cim` \| `fej` \| `point` (félkövér szerkezeti fejjel nyíló bekezdés) \| `bekezdes` (fej nélküli bekezdés a szócikk belsejében: az útvonal az előzőé) \| `alcimszo` \| `section` / `remarks` (a lexikon osztálya; elsőbbséget kap a `point` előtt, az útvonal és a `jel` ilyenkor is a fejet írja le) |
 | `jel` | a bekezdés elején álló félkövér fej a forrás alakjában (`1`, `2. a.`, `Hiph`il A.`, `II.`); üres, ha nincs |
 | `gyakorisag` | a bekezdés `<sub>` számai vesszővel, a forrás sorrendjében (a gyakoriságszám; a `_convert_bdb.py` ezt `_N` alakban a szövegbe írta) |
-| `szoveg` | a bekezdés sima szövege a `jel` után, a `_convert_bdb.py` tisztításával, egy eltéréssel: a `<sub>` kimarad. **A nyers JSON szövege, javítás nélkül** (a `bdb_forras_javitas.tsv` javításai NEM alkalmazódnak; l. lent) |
+| `szoveg` | a bekezdés sima szövege a `jel` után, a `_convert_bdb.py` tisztításával, egy eltéréssel: a `<sub>` kimarad. **A javított szöveg** (F241-BDB1: a nyers JSON szövege a beolvasztott javításokkal; a javított sor `eredet`-e `javitott:…`) |
 | `illesztes` | a Strong illesztési kategóriája (a `bont.py` docstringje): `egyezik` (az első bekezdés szócikk-kezdet, és minden szegmens szólefedése mindkét irányban ≥ 0,90) \| `szocikk_resze` (a JSON-szegmens ≥ 0,90-re a szócikkben, de a szócikk más Strongok részét is hordozza; `bdb_id` kitöltve) \| `reszleges` \| `sikertelen` \| `csonk` (a JSON-elem csak a cím folytatása) |
 | `forras` | `DictBDB.json:<JSON-kulcs>#<blokkindex>`; a blokk a bontó blokkja: a bekezdésen belüli (és a bekezdés végi) valódi félkövér fej új blokkot nyit (DT229 (a) (3)), ezért egy JSON-bekezdés több blokk is lehet |
 | `forras_hash` | a bekezdés nyers HTML-jének SHA-256-ja, 16 jegy (az elavulás jele) |
 | `proveniencia` | `scope=<Strong> \| forras=bdb_jelolt/bont.py (fejléc) \| ts=<nap>`; a bemenetek és a kód hash-e a `# forras:` fejlécsorban (a 2.29 mintája) |
 | `belso_fejek` | F185 (DT727 (a), orkesztrátori döntés, 2026-11-10): a bekezdés **közepén** álló, félkövér nélküli fejek (a sort nem vágják; a `sorszam` és a rá kulcsolt fordítások változatlanok): `<eltolás a szoveg-ben>\|<jel>\|<útvonal>`, `;`-vel elválasztva; az útvonal a fej utáni állapot, a következő sorok ebből öröklődnek, a sor `utvonal`-a a sor eleji állapot. Csak a sorrendben várt fej (a következő betű / szám; „1” törzsállapotban, „a” számállapotban), írásjel után, utaló vagy rövidítő szó nélkül; a mid-bekezdés törzsnév mondatvég vagy „—” után, héber alak vagy alaktani szó előtt; a kereszthivatkozással tapadt betűfej („3b, c. c.”); és a 2.31 `jelolo_hianyzik` kézi sorai a horgony-sorban. Üres: nincs ilyen fej |
+| `eredet` | F241-BDB1: a sor szövegének eredete: `nyers` (az import szövege, javítás nélkül) \| `javitott:<osztály>[,<osztály>…]` (a sorba beolvasztott javítások osztályai, ábécérendben: `hivatkozas` (F34/F46 hivatkozás-javítás), `hivatkozas_kezi` (kézi vers- és könyvnév-javítás, DT381 (a)), `pe_mem`, `res_dalet`, `betu` (a pe/mem, ill. rés/dálet betűjavítás alak szerint kiterjesztve), `heber_sorrend` (a Biblia által igazolt héber szórend, DT445), `atiras`, `zarojel`, `jelolo_hianyzik` (szerkezeti: a forrásban hiányzó jelölő)); a javítás oka az import-naplóban és a git-történetben. Új javítás: a `szoveg` szerkesztése és az osztály felvétele ugyanabban a commitban |
 
 Kulcs: `strong` + `sorszam` (egyedi; a `strong` + `bdb_id` + `utvonal` a jelöletlen bekezdések miatt nem egyedi — a DT190 kulcsához ez döntendő).
 Állapot (F107.29, 2026-10-18): 36 621 sor; illesztés: `egyezik` 7 916, `szocikk_resze` 30, `reszleges` 94, `sikertelen` 15, `csonk` 35 Strong. A fej-felismerés szabályai (DT229 (a)): a fejet közvetlenül „)”, „,”, „;”, „]” követi → hivatkozás, nem fej; a homonima-szakasz (`szakasz`); a bekezdésen belüli fej (előtte „.”, „—”, „:”, „;” vagy „,”, utána nem „)”, „,”, „;”, „.”, „]”, törzsnév után nem szám; a bekezdés végén csak ha a következő blokk fejjel nyit); a szóköz nélküli kombinált fej („1.a.”) két token A negyedik szabály (DT230 (a), F107.29): a JSON blokk eleji feje hivatkozás, ha a `BDB.lexicon` ugyanazon szócikkében ugyanez a fej a szövegen belül, hivatkozó szó után áll; a fejsorbeli törzsnév („verb Pa`el”) a törzsállapot. Mérés (F107.29): aranyminta 411 / 425 (96,7%), a `forras_hiba` nélkül 411 / 416 (98,8%, elfogadva: DT233; a maradék: N-F107c), seed-101 9 / 13 (9 / 10), korpusz 85,4% (`naplok/F107_BDB_JELOLT_SZOVEG_naplo.md` 2.3, 4.5, 4.8).
