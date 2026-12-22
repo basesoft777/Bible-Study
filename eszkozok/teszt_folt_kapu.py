@@ -6,7 +6,9 @@ teszt_folt_kapu.py -- F294: a folt-kapu (E49, `eszkozok/folt_kapu.py`) tesztje i
 Ismerten jó és ismerten rossz eset: új javítósor ok nélkül (bukik), okhoz kötve számlálóval (átmegy), hiányos ok
 (bukik), `egyedi` ok több előfordulással (bukik) és pontos számmal (átmegy), meglévő sor módosítása (nem új sor),
 új kódbeli szótárkulcs (bukik / átmegy), hívással épített kivételszótár, sémahibák, a számláló futtatása (`--futtat`
-logikája), és az E49 bekötése a `szabalyok.py`-ba. Futtatás: python eszkozok/teszt_folt_kapu.py
+logikája), és az E49 bekötése a `szabalyok.py`-ba. KI16-K: a `kesz`/`egyedi` ↔ `teljes` hatókör, a meglévő sor javító
+mezőjének és a kódbeli értéknek a módosítása, a befagyasztott leltár (új tábla, új kódbeli szótár, KEZI-sor, levett tábla),
+a két kivételtábla (osztály, besorolta, hatókör, régi sor) és a jelentés első sora („Hibajavítás (ok)”, szakasz-első sor, foltszám, „0 találat”). Futtatás: python eszkozok/teszt_folt_kapu.py
 """
 import os
 import shutil
@@ -74,13 +76,19 @@ class FoltKapuTeszt(unittest.TestCase):
         self.git('commit', '-q', '-m', uzenet)
         return self.git('rev-parse', 'HEAD').strip()
 
-    def ok(self, ok_id, szamlalo='python -c "print(0)"', elotte='3', utana='0', allapot='kesz', prov='scope=x | forras=y | ts=2026-12-10'):
-        self.hozzafuz(FK.HIBAOKOK, '\t'.join([ok_id, 'leírás', 'generator', szamlalo, elotte, utana, allapot, prov]))
+    def ok(self, ok_id, szamlalo='python -c "print(0)"', elotte='3', utana='0', allapot='kesz', prov='scope=x | forras=y | ts=2026-12-10',
+           hatokor='teljes'):
+        self.hozzafuz(FK.HIBAOKOK, '\t'.join([ok_id, 'leírás', 'generator', szamlalo, hatokor, elotte, utana, allapot, prov]))
 
     def kot(self, tabla, kulcs, ok_id):
         self.hozzafuz(FK.JAVITOSOR_OK, '\t'.join([tabla, kulcs, ok_id]))
 
-    def fut(self):
+    def jelentes(self, n=1, m=9, ut='naplok/F1_jelentes.md'):
+        self.ir(ut, '# F1 jelentés\n\n**Hibajavítás (ok):** %d; folt (kézi sor/kivétel): %d\n\nRészletek.\n' % (n, m))
+
+    def fut(self, jelentes=True):
+        if jelentes:
+            self.jelentes()
         fej = self.commit('fej')
         return FK.ellenoriz(self.alap, fej, self.root)
 
@@ -157,7 +165,9 @@ class FoltKapuTeszt(unittest.TestCase):
 
     def test_uj_kodbeli_szotar_minden_kulcsa_uj(self):
         self.ir(KOD, "_MINTA_JAVITAS = {('G0001', 'a'): 'b'}\n_UJ_KIVETEL = frozenset({'p', 'q'})\n")
-        self.assertEqual(len(self.fut()), 2)
+        h = [u for _f, _n, u in self.fut()]
+        self.assertEqual(len(h), 3, h)      # a két kötetlen kulcs és maga az új szótár (befagyasztott leltár)
+        self.assertTrue(any('új kódbeli javítószótár: _UJ_KIVETEL' in u for u in h))
 
     def test_hivasos_kivetelszotar(self):
         self.ir(HIBRID, "KIVETEL = {}\n\ndef _k(to, *alakok, ige=False):\n    pass\n\n_k('mond', 'monda', 'mondék')\n")
@@ -178,8 +188,9 @@ class FoltKapuTeszt(unittest.TestCase):
         self.assertIn('ismeretlen ok_id', uzenetek)
 
     def test_ervenytelen_ertekek(self):
-        self.hozzafuz(FK.HIBAOKOK, '\t'.join(['OK3', 'l', 'lap', 'cmd', 'sok', '0', 'talan', 'p']))
+        self.hozzafuz(FK.HIBAOKOK, '\t'.join(['OK3', 'l', 'lap', 'cmd', 'mind', 'sok', '0', 'talan', 'p']))
         uzenetek = ' '.join(u for _f, _n, u in self.fut())
+        self.assertIn('szamlalo_hatokor', uzenetek)
         self.assertIn('lanc_pont', uzenetek)
         self.assertIn('allapot', uzenetek)
         self.assertIn('elotte', uzenetek)
@@ -198,6 +209,7 @@ class FoltKapuTeszt(unittest.TestCase):
     def test_e49_bekotes(self):
         import szabalyok as SZ
         self.hozzafuz(THAYER, thayer_sor('G0002', '1', '7'))
+        self.jelentes()
         fej = self.commit('fej')
         t = SZ.e49_folt_kapu(self.alap, fej, 'pull_request', root=self.root)
         self.assertEqual([(x.szabaly, x.fajl) for x in t], [('E49', THAYER)])
@@ -205,6 +217,270 @@ class FoltKapuTeszt(unittest.TestCase):
         self.assertEqual(SZ.SZINT['E49'], 'HIBA')
         self.assertIn('E49', SZ.SZABALY_LEIRAS)
         self.assertIn('E49', SZ.FAJLSZINTU_SZABALYOK)
+
+    # --- KI16-K: a számláló hatóköre (1.)
+    def test_kesz_csak_teljes_hatokorrel(self):
+        self.ok('OK1', allapot='kesz', hatokor='lap')
+        self.ok('OK2', allapot='egyedi', elotte='0', hatokor='lista')
+        self.ok('OK3', allapot='nyitott', hatokor='lista')
+        self.ok('OK4', allapot='kesz', hatokor='teljes')
+        h = [u for _f, _n, u in self.fut()]
+        self.assertEqual(len(h), 2, h)
+        self.assertTrue(h[0].startswith('OK1: `kesz` állapot csak `teljes`'))
+        self.assertTrue(h[1].startswith('OK2: `egyedi` állapot csak `teljes`'))
+
+    # --- KI16-K: a meglévő sor módosítása (3.)
+    def test_meglevo_sor_javito_mezojenek_modositasa_kotesköteles(self):
+        sor = thayer_sor('G0001', '1', '5').replace('\tb\t', '\tB\t')
+        self.ir(THAYER, '# komment\n%s\n%s\n' % (THAYER_FEJ, sor))
+        h = self.fut()
+        self.assertEqual(len(h), 1, h)
+        self.assertIn('módosult javítósor ok nélkül', h[0][2])
+        self.ok('OK1')
+        self.kot(THAYER, 'G0001|1|5', 'OK1')
+        self.assertEqual(self.fut(), [])
+
+    def test_kodbeli_ertek_modositasa_kotesköteles(self):
+        self.ir(KOD, "_MINTA_JAVITAS = {('G0001', 'a'): 'c'}\nMAS = {'x': 1}\n")
+        h = self.fut()
+        self.assertEqual(len(h), 1, h)
+        self.assertIn('módosult', h[0][2])
+
+    # --- KI16-K: a befagyasztott leltár (8.)
+    def test_uj_javitotabla_bukik(self):
+        for ut in ('adat/uj_forras_javitas.tsv', 'adat/bdb_forras_kezi.tsv', 'konkordancia/kezi_potlas.json'):
+            with self.subTest(ut=ut):
+                self.ir(ut, 'a\tb\n1\t2\n')
+                h = self.fut()
+                self.assertEqual([x[0] for x in h], [ut], h)
+                self.assertIn('befagyasztva', h[0][2])
+                os.remove(os.path.join(self.root, *ut.split('/')))
+
+    def test_nem_javitotabla_atmegy(self):
+        for ut in ('adat/masik.tsv', 'adat/javitosor_naplo.tsv', 'adat/kezirat.tsv', 'eszkozok/tesztek/a_javitas.tsv'):
+            self.ir(ut, 'a\tb\n1\t2\n')
+        self.assertEqual(self.fut(), [])
+
+    def test_uj_kodbeli_szotar_lapgenen_kivul_bukik(self):
+        self.ir('eszkozok/mas.py', "KEZI_HELYEK = {'a': 'b'}\nX_JAVITASOK: dict = {'c': 'd'}\nJAVITAS_UT = 'adat/x.tsv'\n"
+                "KEZI_FEJLEC = ['a']\nMAS = {'e': 1}\n")
+        self.ir('eszkozok/teszt_mas.py', "KEZI_HELYEK = {'a': 'b'}\n")
+        h = [u for _f, _n, u in self.fut()]
+        self.assertEqual(len(h), 2, h)
+        self.assertIn('KEZI_HELYEK', h[0])
+        self.assertIn('X_JAVITASOK', h[1])
+
+    def test_kezi_lista_befagyasztva(self):
+        kod = 'KEZI = []\nKEZI_HIVATKOZAS = [%s]\n'
+        self.ir(FK.KEZI_FORRAS_KOD, kod % "('H1', '1:1', '1:2'), ('H2', '2:1', '2:2')")
+        self.alap = self.commit('alap-kezi')
+        self.ir(FK.KEZI_FORRAS_KOD, kod % "('H1', '1:1', '1:2')")     # a levétel (beolvasztás) rendben
+        self.assertEqual(self.fut(), [])
+        self.ir(FK.KEZI_FORRAS_KOD, kod % "('H1', '1:1', '1:9'), ('H2', '2:1', '2:2'), ('H3', '3:1', '3:2')")
+        h = [u for _f, _n, u in self.fut()]
+        self.assertEqual(len(h), 2, h)       # egy módosult, egy új
+        self.assertTrue(all('KEZI_HIVATKOZAS' in u for u in h))
+
+    def test_leltarrol_levett_elo_tabla_bukik(self):
+        kapu = 'eszkozok/folt_kapu.py'
+        self.ir(kapu, "LELTAR_TABLAK = {'%s': ('strong',)}\n" % THAYER)
+        self.alap = self.commit('alap-leltar')
+        self.ir(kapu, 'LELTAR_TABLAK = {}\n')
+        h = self.fut()
+        self.assertEqual(len(h), 1, h)
+        self.assertIn('lekerült a leltárról', h[0][2])
+        os.remove(os.path.join(self.root, *THAYER.split('/')))
+        self.assertEqual(self.fut(), [])
+
+    def test_megkerulo_kodalakok_buknak(self):
+        for ertek in ("(('a', 'b'),)", "dict(a='b')", "{k: 1 for k in 'ab'}", "json.loads('{}')", "[1] + [2]"):
+            with self.subTest(ertek=ertek):
+                self.ir('eszkozok/mas.py', 'X_JAVITAS = %s\n' % ertek)
+                self.assertEqual(len(self.fut()), 1)
+        self.ir('eszkozok/mas.py', "import os\nJAVITAS = os.path.join('adat', 'x.tsv')\nJAVITAS_TIPUSOK = {'a'}\nKEZI_ALLAPOT = {'a': 1}\n")
+        self.assertEqual(self.fut(), [])
+
+    def test_kezi_lista_mas_bovitese_bukik(self):
+        self.ir(FK.KEZI_FORRAS_KOD, 'KEZI = [1]\n')
+        self.alap = self.commit('alap-kezi')
+        for bovites in ('KEZI += [2]', 'KEZI.append(2)', 'KEZI = [1] + [2]', 'KEZI_UJ = ((1,),)'):
+            with self.subTest(bovites=bovites):
+                self.ir(FK.KEZI_FORRAS_KOD, 'KEZI = [1]\n%s\n' % bovites)
+                self.assertEqual(len(self.fut()), 1)
+
+    def test_javitasok_tabla_es_atnevezes_bukik(self):
+        self.ir('adat/uj_javitasok.tsv', 'a\n1\n')
+        self.assertEqual(len(self.fut()), 1)
+        os.remove(os.path.join(self.root, 'adat', 'uj_javitasok.tsv'))
+        self.git('mv', THAYER, 'adat/thayer_forrasok.tsv')
+        h = self.fut()
+        self.assertEqual(len(h), 1, h)
+        self.assertIn('átnevezve', h[0][2])
+
+    def test_git_hiba_nem_zold(self):
+        import unittest.mock
+        self.ir('adat/uj_javitas.tsv', 'a\n1\n')
+        fej = self.commit('fej')
+        eredeti = FK.git
+        for parancs in ('diff', 'ls-tree', 'show'):
+            with self.subTest(parancs=parancs), unittest.mock.patch.object(
+                    FK, 'git', lambda root, *a, p=parancs: None if p in a else eredeti(root, *a)):
+                FK._OLVASOTT.clear()
+                self.assertRaises(FK.GitHiba, FK.ellenoriz, self.alap, fej, self.root)
+
+    def test_uj_oszlop_nem_modositas(self):
+        self.ir(THAYER, '# komment\n%s\teredet\n%s\tnyers\n' % (THAYER_FEJ, thayer_sor('G0001', '1', '5')))
+        self.assertEqual(self.fut(), [])
+
+    def test_ismetlodo_kulcs_bukik(self):
+        self.hozzafuz(THAYER, thayer_sor('G0001', '1', '5', indok='más'))
+        h = self.fut()
+        self.assertEqual(len(h), 1, h)
+        self.assertIn('kétszer álló kulcs', h[0][2])
+
+    def test_hivasos_szotar_tove_is_modositas(self):
+        self.ir(HIBRID, "KIVETEL = {}\n\ndef _k(to, *alakok, ige=False):\n    pass\n\n_k('mondik', 'monda')\n")
+        h = self.fut()
+        self.assertEqual(len(h), 1, h)
+        self.assertIn('módosult', h[0][2])
+
+    # --- KI16-K: a kivételtáblák (9.) és a kész-feltétel
+    KIV_FEJ = 'ok_id\tkulcs\tindok\tdontes_ref\tosztaly\tbesorolta\tproveniencia'
+
+    def kiv(self, *sorok):
+        self.ir(FK.KIVETEL_TABLA, '\n'.join((self.KIV_FEJ,) + sorok) + '\n')
+
+    def kiv_fut(self, osztaly='forras-egyedi', besorolta='fuggetlen-ellenor', m=1, **ok):
+        ok.setdefault('elotte', '1')
+        self.ok('OK1', **ok)
+        self.kiv('OK1\tK1\ti\tDT1\t%s\t%s\tmanual' % (osztaly, besorolta))
+        self.jelentes(0, m)
+        return [u for _f, _n, u in self.fut(jelentes=False)]
+
+    def test_kivetel_igazolt_atmegy(self):
+        self.assertEqual(self.kiv_fut(), [])
+
+    def test_ketszer_allo_kivetelkulcs_bukik(self):
+        self.ok('OK1', allapot='nyitott', utana='1', elotte='1')
+        self.kiv('OK1\tK1\ti\tDT1\t-\t-\tmanual')
+        self.alap = self.commit('alap')
+        self.kiv('OK1\tK1\ti\tDT1\t-\t-\tmanual', 'OK1\tK1\ti\tDT1\tforras-egyedi\te\tmanual')
+        h = [u for _f, _n, u in self.fut()]
+        self.assertEqual(len(h), 1, h)
+        self.assertIn('kétszer álló kulcs', h[0])
+
+    def test_lapkivetel_sajat_db_szamit(self):
+        self.ok('OK1', elotte='2')
+        self.ir(FK.LAP_KIVETEL_TABLA, 'ok_id\tlap\tdb\tosztaly\tbesorolta\nOK1\tL\t2\tforras-egyedi\te\n')
+        self.assertEqual(self.fut(), [])
+
+    def test_kivetel_rendszer_bukik(self):
+        self.assertTrue(any('`rendszer` osztállyal' in u for u in self.kiv_fut(osztaly='rendszer', allapot='nyitott')))
+
+    def test_kivetel_osztaly_nelkul_bukik(self):
+        self.assertTrue(any('érvénytelen osztállyal' in u for u in self.kiv_fut(osztaly='-', allapot='nyitott')))
+
+    def test_kivetel_besorolta_nelkul_bukik(self):
+        self.assertTrue(any('`besorolta` nélkül' in u for u in self.kiv_fut(besorolta='-', allapot='nyitott')))
+
+    def test_kivetel_listas_okkal_bukik(self):
+        self.assertTrue(any('álnegatív-próba' in u for u in self.kiv_fut(allapot='nyitott', hatokor='lista')))
+
+    def test_kivetel_tobbhelyes_bukik(self):
+        self.assertTrue(any('nem egyedi' in u for u in self.kiv_fut(elotte='5', allapot='nyitott')))
+
+    def test_kivetel_foltszam_nelkul_bukik(self):
+        self.assertTrue(any('foltszáma (M=0)' in u for u in self.kiv_fut(m=0)))
+
+    def test_regi_kivetel_jelzes_de_kesz_okkal_hiba(self):
+        self.ir(FK.KIVETEL_TABLA, 'ok_id\tkulcs\tindok\tdontes_ref\tproveniencia\nOK1\tK1\ti\tDT1\tmanual\n')
+        self.ok('OK1', allapot='nyitott', utana='1')
+        self.alap = self.commit('alap-regi')
+        self.kiv('OK1\tK1\ti\tDT1\t-\t-\tmanual')      # a két új oszlop a régi sorra: nem új kivétel
+        h, j = FK.vizsgalat(self.alap, self.commit('fej'), self.root)
+        self.assertEqual(h, [])
+        self.assertIn('1 régi kivételsor', j[0][2])
+        self.ir(FK.HIBAOKOK, '# komment\n%s\n' % OK_FEJ)
+        self.ok('OK1', allapot='kesz')
+        uz = [u for _f, _n, u in FK.vizsgalat(self.alap, self.commit('fej2'), self.root)[0]]
+        self.assertEqual(len(uz), 1, uz)
+        self.assertIn('nem igazolt `forras-egyedi`', uz[0])
+
+    def test_kesz_maradekkal_bukik(self):
+        self.ok('OK1', utana='4')
+        h = [u for _f, _n, u in self.fut()]
+        self.assertEqual(len(h), 1, h)
+        self.assertIn('4 javítatlan maradékkal', h[0])
+
+    # --- KI16-K: a jelentés első sora (4.)
+    def test_jelentes_sor_hianyzik(self):
+        self.hozzafuz(THAYER, thayer_sor('G0002', '1', '7'))
+        self.ok('OK1')
+        self.kot(THAYER, 'G0002|1|7', 'OK1')
+        h = [u for _f, _n, u in self.fut(jelentes=False)]
+        self.assertEqual(len(h), 1, h)
+        self.assertIn('Hibajavítás (ok)', h[0])
+
+    def test_jelentes_szakasz_elso_sora_eleg(self):
+        self.hozzafuz(THAYER, thayer_sor('G0002', '1', '7'))
+        self.ok('OK1')
+        self.kot(THAYER, 'G0002|1|7', 'OK1')
+        self.ir('naplok/F9_jelentes.md', '# F9\n\nRégi szöveg.\n\n## 2. kör\n\nHibajavítás (ok): 1; folt (kézi sor/kivétel): 1\n')
+        self.assertEqual(self.fut(jelentes=False), [])
+
+    def test_jelentes_nem_elso_sor_nem_eleg(self):
+        self.hozzafuz(THAYER, thayer_sor('G0002', '1', '7'))
+        self.ok('OK1')
+        self.kot(THAYER, 'G0002|1|7', 'OK1')
+        self.ir('naplok/F9_jelentes.md', '# F9\n\nElőbb más.\nHibajavítás (ok): 1; folt (kézi sor/kivétel): 0\n')
+        self.assertEqual(len(self.fut(jelentes=False)), 1)
+
+    def test_jelentes_regi_sora_es_kezi_foltszam(self):
+        self.jelentes(1, 9)
+        self.alap = self.commit('alap-jelentes')
+        self.hozzafuz(THAYER, thayer_sor('G0002', '1', '7'))
+        self.ok('OK1')
+        self.kot(THAYER, 'G0002|1|7', 'OK1')
+        self.hozzafuz('naplok/F1_jelentes.md', 'Még egy mondat.')
+        h = [u for _f, _n, u in self.fut(jelentes=False)]
+        self.assertEqual(len(h), 1, h)
+        self.assertIn('Hibajavítás (ok)', h[0])
+        self.jelentes(1, 0)
+        self.assertIn('foltszáma (M=0)', self.fut(jelentes=False)[0][2])     # a kézi (manual) sor is folt
+
+    def test_gep_irta_sor_nem_folt(self):
+        # a `scope=…` provenienciájú (generált) javítósor nem kézi: M=0 mellett is átmegy
+        self.hozzafuz(THAYER, thayer_sor('G0002', '1', '7').replace('\tmanual', '\tscope=x | forras=y | ts=2026-12-22'))
+        self.ok('OK1')
+        self.kot(THAYER, 'G0002|1|7', 'OK1')
+        self.jelentes(1, 0)
+        self.assertEqual(self.fut(jelentes=False), [])
+
+    def test_e49_git_hibanal_bukik(self):
+        import unittest.mock
+        import szabalyok as SZ
+        self.ir('adat/masik.tsv', 'a\n1\n')
+        fej = self.commit('fej')
+        FK._OLVASOTT.clear()
+        eredeti = FK.git
+        with unittest.mock.patch.object(FK, 'git', lambda root, *a: None if 'diff' in a else eredeti(root, *a)):
+            t = SZ.e49_folt_kapu(self.alap, fej, 'pull_request', root=self.root)
+        self.assertEqual(len(t), 1)
+        self.assertIn('a kapu nem mérhet', t[0].reszlet)
+
+    def test_nulla_talalat_nem_teljes_okkal(self):
+        self.ok('OK-L', allapot='nyitott', hatokor='lap')
+        self.ok('OK-T', allapot='nyitott')
+        self.ir('naplok/F2_jelentes.md', '# F2\n\nOK-T: 0 találat.\nOK-L a két lapon 0 találat.\nOK-L: 10 találat.\n')
+        h = [u for _f, _n, u in self.fut(jelentes=False)]
+        self.assertEqual(len(h), 1, h)
+        self.assertIn('OK-L', h[0])
+
+    def test_valodi_kiveteltablak(self):
+        # a repó mai kivételtáblái: ép séma, a régi sorok jelzések, kész okhoz nem tartozik besorolatlan sor
+        okok, _k, db, _h = FK.ok_tablak(FK.ROOT, None)
+        h, _j, uj = FK.kivetel_vizsgalat(FK.ROOT, None, None, okok, db)
+        self.assertEqual((h, uj), ([], 0))
 
     def test_valodi_leltar_kulcsoszlopai(self):
         # a repó mai táblái tartalmazzák a leltár kulcsoszlopait (különben a kapu némán semmit nem látna)
