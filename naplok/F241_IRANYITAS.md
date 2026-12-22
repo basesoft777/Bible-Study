@@ -531,6 +531,18 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Végrehajtás:** a KI23.1 követő PR-ja építi be a közös beolvasztóba: zárt szabálylista, a beolvasztó maga számolja újra a cserét; a kétséges szabály tartalminak számít. A Thayer 3866 cseréjének besorolása ebből jön (KI23.10, KI23.4).
 - **Keret** (szó szerint, a „90% fölött új szál nem indul” sorra: „indulhat , tudom majd resetelni a keretet”): a heti 90%-os indítási korlát megszűnt; a KI23.9, a KI23.10 és a KI23.3 várakozó módban indul.
 
+### D60 — versszámozás a kiadás előtt, és a kötegelt írás kisebb csomagja (a szerkesztő, 2026-12-22)
+- **Döntés** (szó szerint, a hiányos Károli–héber versmegfeleltető táblára: „ezt is fel kell venni ebbe a javitó körbe”; a kötegelésről: „te dem kell visszairni mindnet egyszerre , kötegelve is mehet”; a tervező bevonására: „A tervező agánsnek is küld el véleményezésre , mert változtat atervben”; a kérdésre, hogy mehet-e a tervező kisebb csomagja a versszámozással: „Mehet”). A tervező véleménye változtatás nélkül: `naplok/F241_VERSSZAMOZAS_ES_KOTEG_velemeny_2026-12-22.md`.
+- **Versszámozás:** a terv 5. döntése (versszámozás a kiadás után) megszűnt; a KI23.13 a KI23.9 elé kerül, a KU15.1 a maradéké. Két tanú: a KJV Strong-szavai és a TAHOT; a Macula Károli-oszlopa nem független tanú, mert részben ebből a hiányos táblából készült. A Károli–Strong adat a JOHD-beküldésig nem változik.
+- **Kötegelt írás, a kisebb csomag:** új task a KI23.12 (visszavonás későbbi lánc után is, a forráscella hash-e a csere-listában); a KI23.11 előrébb kerül (a KI22.3 és a KI23.2 után); a KI23.10 csak a KI22.1-re vár.
+- **Gyűjtőág:** `claude/f241-egyadat-gyujto`; a lapbemenetet író láncok ide mennek, az eszköz- és naplótaskok a mainre.
+- **Nyitva, a KI23.3 előtt (a szerkesztőé):** az LSJ 292 szócikkének egyetlen tanúja a Perseus, a tábla saját forrása; visszaállítható-e belőle kivételként?
+
+### D61 — a Thayer-jelzések szabály szerinti besorolása (a szerkesztő, 2026-12-22)
+- **Döntés** (szó szerint, a kapitány javaslatára, „ezt a négy szabályt a Thayer-diagnózis (KI23.10) után, külön kis mérőtaskként érdemes felvenni”: „Menjen”). Előzmény: a szerkesztő kérdése: „De mintázat csak van benne?”.
+- **Végrehajtás:** új task a KI23.14 (a KI22.6 és a KI23.10 után); adatot nem ír, csak a jelzéseket sorolja be; a KI24.1 megvárja.
+- **A kapitány gyors mérése** (tájékoztató; a számokat a KI23.14 méri újra): 4056 hely az LXX-ben igazolt; 343 zsoltárhely egy zsoltárral későbbi számon igazolt; 638 hely a TAGNT-ben nem szereplő Strong-számú szócikké; 446 hely szomszéd versben áll (ennek kb. a fele véletlen is lehet). A görög alakokra szabály nem dönt, ott tanú kell.
+
 ## Nyitott kérdések
 
 | azonosító | dátum | kérdező (ág) | kérdés (röviden; a teljes szöveg az ágon) | állapot | válasz |

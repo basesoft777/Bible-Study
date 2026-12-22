@@ -7,7 +7,7 @@
 2. Az első Workflow-próba a KI22.3 (szűkítve kb. 4,3 USD listaáron), előfizetésből; a futás jóváhagyása taskonként a szerkesztőé.
 3. Ha egy kiesett szó nem pótolható, a hiány látszik; a szövegét a szerkesztő hagyja jóvá mintán.
 4. A nyomtatott könyv saját tévedését jelöljük, nem javítjuk; csak ha bizonyított.
-5. A versszámozás javítása a kiadás után megy.
+5. A versszámozás javítása a kiadás után megy. (Felülírva: D60.)
 6. Fizetős külső visszakövetés most nincs.
 
 # 0/c. rész
