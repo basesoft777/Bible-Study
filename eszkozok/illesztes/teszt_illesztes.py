@@ -97,8 +97,56 @@ class Seged(unittest.TestCase):
         self.assertEqual(1, s.hiany)
 
 
+class MeroSegedek(unittest.TestCase):
+    def test_horgony_csak_uj_szocikknel(self):
+        sorok = [{'bdb_id': 'a'}, {'bdb_id': 'a'}, {'bdb_id': 'a'}, {'bdb_id': 'b'}]
+        e = [['jelolo_nelkul', '', None] for _ in sorok]
+        self.assertEqual([3], L.horgony_keresett(sorok, e))
+
+    def test_kezi_javitas_a_nem_illeszthetot_nem_szamolja(self):
+        def javit(_st, hiv, j):
+            if j[0] == 'rossz':
+                raise SystemExit('nem illeszthető')
+            return hiv
+        talalt = []
+        L.javit_egyenkent(javit, 'H1', [], ['jo', 'rossz'], talalt)
+        self.assertEqual(['jo'], talalt)
+
+    def test_kiemel_a_valodi_fuggvennyel(self):
+        from lapgen.bemenet import kartya as K
+        celok = {('H1', 'k'): [('1Móz 1:1', '1'), ('1Móz 9:9', '2')], ('H1', 'mas'): [('1Móz 1:1', '3')]}
+        self.assertEqual((1, 1, 1), L.kiemel_merese(K.kiemel, celok, {('H1', 'k'): ['lásd 1Móz 1:1.']}))
+
+    def test_alak_elofordulas(self):
+        self.assertEqual(1, L.alak_elofordulas('1Kin 18:24-25; 1Kin 18:245', '18:24'))
+
+    def test_javitopar_merese(self):
+        def fv(szoveg, st, javitasok):
+            for a, b in javitasok[st]:
+                szoveg = szoveg.replace(a, b)
+            return szoveg
+        self.assertEqual((2, 1, 1, 2), L.javitopar_merese(fv, {'H1': [('x', 'y'), ('q', 'w')]}, {'H1': 'x'}, {}))
+
+
 class Kimenet(unittest.TestCase):
     """A commitolt próba: minden sorban a tényleges nem haladja meg a várt számot, és a leltár minden függvénye benne van."""
+
+    def test_a_leltarban_a_potolt_illesztok(self):
+        with open(os.path.join(L.KI_MAPPA, 'leltar.tsv'), encoding='utf-8') as f:
+            nevek = {r['fuggveny'] for r in L.tsv(szoveg=f.read())}
+        for nev in ('Gerinc.pelda_kulcs', 'Gerinc.tartomanyban', 'bdb_tartomanyban', 'bdb_rovidites.atiras_javit',
+                    'bdb_rovidites._sorrend_csere', 'bdb_rovidites.betu_javit', 'bdb_rovidites.zarojel_javit',
+                    'hu_illeszt.szocikkhatar_kezi'):
+            self.assertIn(nev, nevek)
+
+    def test_a_readme_minden_nema_hianyt_kimond(self):
+        with open(os.path.join(L.KI_MAPPA, 'README.md'), encoding='utf-8') as f:
+            readme = f.read().replace(' ', '').replace('\u00a0', '')
+        with open(os.path.join(L.KI_MAPPA, 'proba.tsv'), encoding='utf-8') as f:
+            proba = L.tsv(szoveg=f.read())
+        # a 119 jelölős sor a README-ben 10 (elakad) + 109 (horgonnyal) bontásban áll
+        hianyok = {r['hiany'] for r in proba if int(r['hiany']) and r['fuggveny'] != 'hu_illeszt.strong_illeszt'}
+        self.assertEqual([], sorted(h for h in hianyok | {'10', '109'} if h not in readme))
 
     def test_proba_tsv(self):
         def olvas(nev):

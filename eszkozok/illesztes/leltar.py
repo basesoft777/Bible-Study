@@ -118,6 +118,72 @@ class _SzamlaloStr(str):
         return r
 
 
+def horgony_keresett(sorok, eredmeny):
+    """Azok a sorindexek, amelyekre a `szocikkfej_horgony` keres (a függvény saját feltétele, a hívás előtti `eredmeny`-en)."""
+    return [i for i, (x, e) in enumerate(zip(sorok, eredmeny))
+            if e[0] == 'jelolo_nelkul' and e[2] is None and i >= 2 and x.get('bdb_id')
+            and x['bdb_id'] != sorok[i - 1].get('bdb_id')]
+
+
+def javit_egyenkent(javit, strong, hiv, javitasok, talalt):
+    """A kézi hivatkozás-javítások tételenként: a nem illeszthető (`SystemExit`) nem kerül a `talalt` listába."""
+    for j in javitasok:
+        try:
+            hiv = javit(strong, hiv, [j])
+            talalt.append(j)
+        except SystemExit:
+            pass
+    return hiv
+
+
+class _Jelolt:
+    """A `kartya.kiemel`-nek szánt szöveg, jelölés nélkül."""
+
+    def __init__(self, szoveg):
+        self._sz = szoveg
+
+    def szoveg(self):
+        return self._sz
+
+    def burkol(self, *a):
+        pass
+
+
+def kiemel_merese(kiemel, celok, hu_szakasz):
+    """A valódi `kiemel` a hivatkozás saját magyar szakaszán -> (talált, nem talált, azonos kulcsú szakasz nélkül)."""
+    van = nincs = szakasz_nelkul = 0
+    for k, c in celok.items():
+        if k not in hu_szakasz:
+            szakasz_nelkul += len(c)
+            continue
+        talalt, hianyzik = kiemel(_Jelolt(' '.join(hu_szakasz[k])), c, set(), lambda v: types.SimpleNamespace(kod=v))
+        van += len(talalt)
+        nincs += len(hianyzik)
+    return van, nincs, szakasz_nelkul
+
+
+def alak_elofordulas(szoveg, nyers):
+    """A `tartomanyban` feltétele: a `nyers` előfordulásainak száma a szakaszszövegben."""
+    return len(re.findall(r'(?<![\w:])' + re.escape(nyers) + r'(?![\d])', szoveg))
+
+
+def javitopar_merese(fv, tabla, en_sz, hu_sz):
+    """Egy forrásjavító függvény a tábla minden párjára -> (pár, megvan, nincs az angolban, nincs a magyarban)."""
+    vart = talalt = nincs_en = nincs_hu = 0
+    for st, parok in tabla.items():
+        for par in (parok.items() if isinstance(parok, dict) else parok):
+            egy = {st: {par[0]: par[1]} if isinstance(parok, dict) else [par]}
+            van = []
+            for szoveg in (en_sz.get(st, ''), hu_sz.get(st, '')):
+                n = unicodedata.normalize('NFC', szoveg)
+                van.append(fv(szoveg, st, javitasok=egy) != szoveg or fv(n, st, javitasok=egy) != n)
+            vart += 1
+            talalt += any(van)
+            nincs_en += not van[0]
+            nincs_hu += not van[1]
+    return vart, talalt, nincs_en, nincs_hu
+
+
 def _hely(fv):
     fv = inspect.unwrap(fv)
     fajl = os.path.relpath(inspect.getsourcefile(fv), GYOKER).replace('\\', '/')
@@ -225,9 +291,7 @@ def proba():
     horgony_eredeti = HI.szocikkfej_horgony
 
     def horgony(sorok, eredmeny, hu):
-        keresett = [i for i, (x, e) in enumerate(zip(sorok, eredmeny))
-                    if e[0] == 'jelolo_nelkul' and e[2] is None and i >= 2 and x.get('bdb_id')
-                    and x['bdb_id'] != sorok[i - 1].get('bdb_id')]      # a függvény saját feltétele
+        keresett = horgony_keresett(sorok, eredmeny)
         horgony_eredeti(sorok, eredmeny, hu)
         for i in keresett:
             k = (sorok[i]['strong'], sorok[i]['sorszam'])
@@ -258,17 +322,11 @@ def proba():
         stat_k['talalt'] += bool(r[1])
         return r
     kezi = BV.kezi_hivatkozas_javitasok()
-    stat_j = collections.Counter()
+    talalt_j = []
     javit_eredeti = BV.hivatkozas_javit
 
     def javit(strong, hiv, javitasok):
-        for j in javitasok:                   # egyenként: a nem illeszthető tétel számlálva, nem állítja meg a mérést
-            try:
-                hiv = javit_eredeti(strong, hiv, [j])
-                stat_j['talalt'] += 1
-            except SystemExit:
-                pass
-        return hiv
+        return javit_egyenkent(javit_eredeti, strong, hiv, javitasok, talalt_j)
     BV.TablaPont.keres = keres
     BV.hivatkozas_javit = javit
     try:
@@ -279,7 +337,7 @@ def proba():
     add('TablaPont.keres', eredeti, 'nema', 'hivatkozás', stat_k['vart'], stat_k['talalt'],
         'a nem talált a `jp_illesztes` kétes jelzést kapja')
     add('hivatkozas_javit', javit_eredeti, 'hangos', 'kézi javítás', sum(len(v) for v in kezi.values()),
-        stat_j['talalt'], 'a lapgenben nem illeszthető tételnél a futás megáll')
+        len(talalt_j), 'a lapgenben nem illeszthető tételnél a futás megáll')
 
     # 9. a lapon a célvers kiemelése a hivatkozás saját magyar szakaszában (a valódi `kiemel`, mint a kibontott ágon)
     szak_kulcs = {(r['strong'], r['sorszam']): (r['bdb_id'], r['utvonal']) for r in bdb_sz_sorok}
@@ -295,24 +353,7 @@ def proba():
         if letezik(k) and r['szurt'] != '1' and r['mt_vers'] and r['karoli_vers']:
             celok[(r['strong'], k)].append((r['mt_vers'], r['sorszam']))
 
-    class _Jelolt:
-        def __init__(self, szoveg):
-            self._sz = szoveg
-
-        def szoveg(self):
-            return self._sz
-
-        def burkol(self, *a):
-            pass
-    van = nincs_c = nincs_szakasz = 0
-    for k, c in celok.items():
-        if k not in hu_szakasz:
-            nincs_szakasz += len(c)
-            continue
-        talalt_c, hianyzik = K.kiemel(_Jelolt(' '.join(hu_szakasz[k])), c, set(),
-                                      lambda v: types.SimpleNamespace(kod=v))
-        van += len(talalt_c)
-        nincs_c += len(hianyzik)
+    van, nincs_c, nincs_szakasz = kiemel_merese(K.kiemel, celok, hu_szakasz)
     add('kartya.kiemel', K.kiemel, 'nema', 'hivatkozás a saját magyar szakaszában', van + nincs_c, van,
         'azonos kulcsú magyar szakasz nélkül (nem hívódik rá, okuk nincs szétválogatva): %d' % nincs_szakasz)
 
@@ -371,7 +412,7 @@ def proba():
             szovegek[(st, b, vag)] = ' '.join(' '.join(x for x in (sz.get('jel'), sz.get('szoveg')) if x)
                                               for sz in bdb_sz.get(st, [])
                                               if sz['bdb_id'] == b and G.utvonal_vag(sz['utvonal']) == vag)
-        n_e = len(re.findall(r'(?<![\w:])' + re.escape(nyers) + r'(?![\d])', szovegek[(st, b, vag)]))
+        n_e = alak_elofordulas(szovegek[(st, b, vag)], nyers)
         jo += n_e == db
         nulla += n_e == 0
     for nev, fv in (('Gerinc.tartomanyban', G.Gerinc.tartomanyban), ('bdb_tartomanyban', LG.bdb_tartomanyban)):
@@ -391,18 +432,7 @@ def proba():
             ('bdb_rovidites._sorrend_csere', BR._sorrend_csere, BR.sorrend_javitasok(), {}),
             ('bdb_rovidites.betu_javit', BR.betu_javit, BR.betu_javitasok(), {}),
             ('bdb_rovidites.zarojel_javit', BR.zarojel_javit, BR.zarojel_javitasok(), {})):
-        vart = tal = nincs_en = nincs_hu = 0
-        for st, parok in tabla.items():
-            for par in (parok.items() if isinstance(parok, dict) else parok):
-                egy = {st: {par[0]: par[1]} if isinstance(parok, dict) else [par]}
-                e = unicodedata.normalize('NFC', en_sz[st])
-                h = unicodedata.normalize('NFC', hu_sz[st])
-                van_e = fv(en_sz[st], st, javitasok=egy) != en_sz[st] or fv(e, st, javitasok=egy) != e
-                van_h = fv(hu_sz[st], st, javitasok=egy) != hu_sz[st] or fv(h, st, javitasok=egy) != h
-                vart += 1
-                tal += van_e or van_h
-                nincs_en += not van_e
-                nincs_hu += not van_h
+        vart, tal, nincs_en, nincs_hu = javitopar_merese(fv, tabla, en_sz, hu_sz)
         add(nev, fv, 'nema', 'javítópár', vart, tal,
             'nincs az angolban: %d; nincs a magyarban: %d (a zárójel angol és magyar alakja külön sor)' % (nincs_en, nincs_hu))
     return ki
