@@ -584,6 +584,23 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Az első adatmérés helye** (a szerkesztő: „csak javaslatként”): a KU22.1 leírásában javaslat, hogy a mérés a teljes scan és az LXX-híd (B4) után, a jelöltek minősítése (B5) előtt fusson. Szabály nem lett belőle; a D63 „próza előtt” szövege áll.
 - **Ugyanitt:** a D62 mondata a 15 pótolható Thayer-helyről helyesbítve (13 megjegyzés után, 2 puszta hivatkozás után).
 
+### D65 — a szűk hatókörű számlálók taskjai és a Thayer-jelző (a szerkesztő, 2026-12-22)
+- **Döntés** (szó szerint; a kérdésre: „Bekerülhet a három új mérési feladat a kiadás elé?”, ugyanott közölve, hogy egy nem generálható lap név szerint, okkal kimaradhat a mérésből: „Mehet”; a kérdésre: „Letölthetem a nigelmsipa adattárából a thayer_lexicon.csv fájlt (5,1 MB), és használhatjuk jelzőnek, a TAGNT igazolásával?”: „igen”).
+- **A szűk hatókörű számlálók:** a KI16-K új `szamlalo_hatokor` szabálya szerint a 14 okból csak az L11 teljes hatókörű. A KI22.6 mércéje ezért: mind a 14 ok számlálója kötve, valós hatókörrel jelölve; a szűk ok nyitott, és név szerint a KI22.16–KI22.18, a KI23.14 vagy a KI16.8 zárja. A kapu nem lazul: a `--ki18-kapu` addig bukik.
+- **Bekerült** (a Tervező bontása), mind a kiadás előtt:
+  1. KI22.16: általános szabály az L12-BETUCSERE és a BDB-VERSHIV okra a teljes BDB-n; a KI24.1 előtt;
+  2. KI22.17: a nyolc lapfüggő ok mérője minden generálható lapra; a KI24.3 előtt. A nem generálható lap név és ok szerint kimarad a mérésből;
+  3. KI22.18: a K-INDOK ítélete a `jeloltek.tsv` minden elutasított sorára; a KI16.7 előtt.
+
+  A THAYER-OCR a KI23.14-ben, a PROZA-TENY a KI16.8-ban zárul; a lefedett okok hatókörét a KI24.2 írja `teljes`-re.
+- **A Thayer-jelző szabálya** (a kapitány megfogalmazása a szerkesztő szava alapján; a D62 „pótlás nincs” pontját a kiesett Thayer-elemekre ennyiben módosítja):
+  1. a gépi felismerésű szöveg csak jelez; igehely csak a szerkesztett szövegadat (TAGNT) igazolásával írható;
+  2. a 98% a kontrollon és az írandó sorok fajtáján is teljesüljön;
+  3. a fájl nem kerül a repóba;
+  4. a beírás a KI23.4-ben történik; ami nem igazolt, nyitott marad, látható jellel.
+
+  A mérés folyamatban.
+
 ## Nyitott kérdések
 
 | azonosító | dátum | kérdező (ág) | kérdés (röviden; a teljes szöveg az ágon) | állapot | válasz |
