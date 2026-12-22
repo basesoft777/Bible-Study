@@ -70,6 +70,16 @@ a `10_PaRDeS_U3_proza_prompt_sablon.md`-re hivatkozik. A régi formájú forrás
 kimarad, és a kimenet ezt soronként kimondja (az ELTÉR-sorainak száma tájékoztatásul áll, nem gátol). A mérés és az ok:
 `naplok/F200_HIBA_SZINT_MERES.md`.
 
+**KI22.12 (próza-frissesség, az E41 része):** az `adat/proza_forras.tsv` (`id, allitas, forrasfajl, kulcs, hash`) egy
+prózaállítást a mögötte álló adatsorokhoz köt: a `kulcs` `*` (az egész fájl) vagy `oszlop=érték & …` (csak `.tsv`).
+A `hash` sha256: `.tsv` forrásnál a fejlécsor és a talált (a `*` kulcsnál: minden nem `#`, nem üres) sorok, rendezve —
+a sorrend és a `#` sor változása nem jelez; más fájlnál (`*`) minden nem üres sor, a fájl sorrendjében (a `#` is). A
+`--kapu` a motívumsorok után külön szakaszban méri: a változott vagy eltűnt forrássor („újra egyeztetendő”), az árva
+állítás (a mondat a `motivumok/<ID>.md` `<!-- … -->` megjegyzésein kívül, szóhatáron már nem áll), az önmagára a táblára
+hivatkozó sor, a kikommentelt (tabot tartalmazó `#`) adatsor és a hibás tábla HIBA; a hiányzó tábla és a sor nélküli új
+formájú motívum „NINCS MÉRVE” (nem bukik). Korlát: a táblából hiányzó állítást a kapu nem jelzi, ha a motívumnak más sora
+van. A hash-t kézzel nem írjuk: `--frissesseg-ir <bemenet.tsv>` (`id, allitas, forrasfajl, kulcs`) számolja, és csak a megnevezett sorokhoz nyúl.
+
 `--lektor <fájl>`: összevetés egy lektori kérdéslistával (`naplok/KIADAS_<ID>_lektor.md` szerkezet): a pontossági
 tételek (a „Mi a gond” sor az 1. vagy a 4. kérdést nevezi) közül hányat fog meg gépileg, hányat tesz kézi listára,
 hányat nem lát. Ez a jelentés első sora.
@@ -91,6 +101,8 @@ SEMA 2.20): csak bizonyítékként és jelzésként áll, ítélet nem épül r�
 
 CLI:
     python eszkozok/proza_allitas.py --kapu                       # E41 (a CI-ben): minden új formájú forrás, ELTÉR = 1
+    python eszkozok/proza_allitas.py --frissesseg-ir <bemenet.tsv>   # KI22.12: hash írása a megnevezett sorokra
+    python eszkozok/proza_allitas.py --kapu --frissesseg-tabla <út>  # alapértelmezés: adat/proza_forras.tsv
     python eszkozok/proza_allitas.py HAMART-001
     python eszkozok/proza_allitas.py HAMART-001 --lektor naplok/KIADAS_HAMART-001_lektor.md
     python eszkozok/proza_allitas.py HAMART-001 --kimenet <fájl> --szigoru
@@ -98,6 +110,7 @@ CLI:
 """
 import argparse
 import datetime
+import hashlib
 import os
 import re
 import sys
@@ -2071,9 +2084,303 @@ def uj_formaju(forras, szk):
     return bool(szk.szavak) or U3_JELOLES in forras
 
 
-def kapu(mappa=None, elof_ut=T_ELOF, kimenet=sys.stdout):
-    """E41 (HIBA): az új formájú kézi forrásokon az ELTÉR-sor hiba. Visszatér: az ELTÉR-sorok száma az új formájúakon."""
-    mappa = mappa or os.path.join(ROOT, 'motivumok')
+# ---------------------------------------------------------------------------
+# KI22.12: próza-frissesség (`adat/proza_forras.tsv`) — az E41 része
+# ---------------------------------------------------------------------------
+FRISS_TABLA = 'adat/proza_forras.tsv'
+FRISS_BEMENET_FEJ = ['id', 'allitas', 'forrasfajl', 'kulcs']
+FRISS_FEJ = FRISS_BEMENET_FEJ + ['hash']
+FRISS_HASH = re.compile(r'[0-9a-f]{64}')
+FRISS_MEGJEGYZES = ('# Próza-frissesség (241 KI22.12, E41). Írja: eszkozok/proza_allitas.py --frissesseg-ir; '
+                    'a hash-t kézzel nem írjuk.')
+
+
+class FrissHiba(ValueError):
+    """Egy frissesség-sor vagy a tábla hibája (a szövege az ok)."""
+
+
+def _egy_szokoz(s):
+    return ' '.join(s.split())
+
+
+def _szohataron(reszlet, szoveg):
+    """A `reszlet` szóhatáron áll-e a `szoveg`-ben (bármelyik előfordulása); számjeggyel kezdődő / végződő részletnél a
+    `.`, `,` vagy szóköz mögötti további számjegy is ugyanaz a szám („áll 5” nem egyezik az „áll 5 700”-zal)."""
+    minta = r'(?<!\w)%s(?!\w)' % re.escape(reszlet)
+    if reszlet[:1].isdigit():
+        minta = r'(?<!\d[., ])' + minta
+    if reszlet[-1:].isdigit():
+        minta += r'(?![., ]\d)'
+    return re.search(minta, szoveg) is not None
+
+
+def _olvas(ut, kodolas='utf-8-sig'):
+    """A fájl szövege sorvég-átalakítás nélkül; hiányzó, olvashatatlan vagy nem UTF-8 fájl: FrissHiba."""
+    try:
+        with open(ut, 'r', encoding=kodolas, newline='') as f:
+            return f.read()
+    except UnicodeDecodeError:
+        raise FrissHiba('a fájl nem UTF-8: %s' % ut)
+    except (OSError, ValueError) as h:
+        raise FrissHiba('a fájl nem olvasható: %s (%s)' % (ut, getattr(h, 'strerror', None) or h))
+
+
+def _tabla_sorok(szoveg, fejlec):
+    """(sorok, adat, kikommentelt): a `split('\\n')` sorai (a `\\r` megmarad), az adatsorok [(index, mezők)] a fejléc
+    után, és a fejléc utáni, tabot tartalmazó '#' sorok (kikommentelt adatsor, ugyanígy). A többi '#' és az üres sor
+    kimarad; rossz vagy hiányzó fejléc: FrissHiba."""
+    sorok = szoveg.split('\n')
+    adat, kikommentelt, fej = [], [], False
+    for i, sor in enumerate(sorok):
+        s = sor.rstrip('\r').lstrip('\ufeff')
+        if not s.strip():
+            continue
+        if s.startswith('#'):
+            if fej and '\t' in s:
+                kikommentelt.append((i, s.lstrip('# ').split('\t')))
+            continue
+        if not fej:
+            if s.split('\t') != fejlec:
+                if fejlec == FRISS_BEMENET_FEJ and 'hash' in s.split('\t'):
+                    raise FrissHiba('a bemenetben nem állhat hash oszlop (a hash-t a gép számolja)')
+                raise FrissHiba('rossz fejléc (a várt: %s)' % ', '.join(fejlec))
+            fej = True
+            continue
+        adat.append((i, s.split('\t')))
+    if not fej:
+        raise FrissHiba('hiányzó fejléc (a várt: %s)' % ', '.join(fejlec))
+    return sorok, adat, kikommentelt
+
+
+class Frissesseg:
+    """A forrásfájlok olvasása (futásonként egyszer) és egy sor hash-e."""
+
+    def __init__(self, gyoker, mappa, tabla_ut=None):
+        self.gyoker, self.mappa = gyoker, mappa
+        self.tabla = os.path.realpath(tabla_ut) if tabla_ut else None
+        self._szoveg = {}    # út -> szöveg | FrissHiba
+        self._sorok = {}     # út -> (fejlécsor | None, oszlopok, sorok, mezőkre bontott sorok)
+        self._proza = {}     # id -> a motívumforrás egyszóközös szövege
+
+    def szoveg(self, ut):
+        if ut not in self._szoveg:
+            try:
+                self._szoveg[ut] = _olvas(ut)
+            except FrissHiba as h:
+                self._szoveg[ut] = h
+        if isinstance(self._szoveg[ut], FrissHiba):
+            raise self._szoveg[ut]
+        return self._szoveg[ut]
+
+    def allitas_all(self, mid, allitas):
+        if mid not in self._proza:
+            ut = os.path.join(self.mappa, mid + '.md')
+            if '/' in mid or '\\' in mid or not os.path.isfile(ut):
+                raise FrissHiba('hiányzó motívumforrás: motivumok/%s.md' % mid)
+            self._proza[mid] = _egy_szokoz(re.sub(r'<!--.*?-->', ' ', self.szoveg(ut), flags=re.S))
+        if not _szohataron(_egy_szokoz(allitas), self._proza[mid]):
+            raise FrissHiba('árva állítás: a mondat nincs a motivumok/%s.md-ben' % mid)
+
+    def _forras(self, rel):
+        if '\\' in rel or rel.startswith('/') or re.match(r'[A-Za-z]:', rel) or '..' in rel.split('/'):
+            raise FrissHiba('rossz út (repó-relatív, „/” elválasztó, „..” nélkül)')
+        ut = os.path.join(self.gyoker, *rel.split('/'))
+        if os.path.realpath(ut) == self.tabla:
+            raise FrissHiba('önhivatkozás: a forrásfájl maga a frissesség-tábla')
+        if ut not in self._sorok:
+            if not os.path.isfile(ut):
+                raise FrissHiba('hiányzó forrásfájl')
+            sorok = [s.rstrip('\r\n') for s in self.szoveg(ut).split('\n')]
+            if rel.lower().endswith('.tsv'):
+                sorok = [s for s in sorok if s.strip() and not s.startswith('#')]
+                fej, sorok = (sorok[0], sorok[1:]) if sorok else (None, [])
+                oszlopok = fej.split('\t') if fej is not None else []
+                self._sorok[ut] = (fej, oszlopok, sorok, [s.split('\t') for s in sorok])
+            else:
+                self._sorok[ut] = (None, None, [s for s in sorok if s.strip()], None)
+        return self._sorok[ut]
+
+    def hash(self, rel, kulcs):
+        fej, oszlopok, sorok, mezok = self._forras(rel)
+        if kulcs != '*':
+            if oszlopok is None:
+                raise FrissHiba('rossz kulcs: feltételes kulcs csak .tsv forrásnál állhat')
+            feltetelek = []
+            for tag in kulcs.split(' & '):
+                oszlop, jel, ertek = tag.partition('=')
+                if not jel or not oszlop:
+                    raise FrissHiba('rossz kulcs: értelmezhetetlen feltétel: „%s”' % tag)
+                if oszlop not in oszlopok:
+                    raise FrissHiba('rossz kulcs: ismeretlen oszlop: „%s”' % oszlop)
+                feltetelek.append((oszlopok.index(oszlop), ertek))
+            sorok = [s for s, m in zip(sorok, mezok)
+                     if all((m[i] if i < len(m) else '') == v for i, v in feltetelek)]
+        if not sorok:
+            raise FrissHiba('a forrássor eltűnt (0 talált sor): újra egyeztetendő')
+        # .tsv: az átrendezés nem változás; más fájlnál a sorrend is tartalom
+        darabok = [fej] + sorted(sorok) if oszlopok is not None else sorok
+        return hashlib.sha256('\n'.join(darabok).encode('utf-8')).hexdigest()
+
+    def szamol(self, mezok, latott):
+        """Egy sor (id, állítás, forrásfájl, kulcs[, hash]) alaki és forrás-próbái; visszatér: a számolt hash."""
+        kulcsszam = len(FRISS_BEMENET_FEJ)
+        if any(not m.strip() for m in mezok):
+            raise FrissHiba('üres mező')
+        kulcs = tuple(mezok[:kulcsszam])
+        if kulcs in latott:
+            raise FrissHiba('ismételt kulcs (id + állítás + forrásfájl + kulcs)')
+        latott.add(kulcs)
+        if len(mezok) > kulcsszam and not FRISS_HASH.fullmatch(mezok[kulcsszam]):
+            raise FrissHiba('rossz alakú hash (64 kisbetűs hex jegy)')
+        mid, allitas, rel, felt = kulcs
+        self.allitas_all(mid, allitas)
+        return self.hash(rel, felt)
+
+
+def _sor_hiba(sorszam, mezok, ok):
+    mid, allitas, rel, kulcs = (list(mezok) + [''] * 4)[:4]
+    return '  - **HIBA** %s | sor %d | „%s” | %s | %s | %s\n' % (mid or '–', sorszam, rovid(allitas, 80), rel or '–',
+                                                                kulcs or '–', ok)
+
+
+def frissesseg(motivumok=(), gyoker=None, tabla_ut=None, mappa=None, kimenet=None):
+    """A frissesség-szakasz kiírása. `motivumok`: az új formájú motívumok (sor nélkül „NINCS MÉRVE”). `tabla_ut` None:
+    nincs tábla megadva — a `kapu()` adja meg a valódit; itt nincs alapértelmezés, hogy az ideiglenes mappával hívó
+    (teszt) ne a valódi táblát mérje. Visszatér: (hibák száma, a mért sorok száma, a nem mért motívumok száma)."""
+    gyoker = gyoker or ROOT
+    mappa = mappa or os.path.join(gyoker, 'motivumok')
+    kimenet = kimenet or sys.stdout
+    kimenet.write('\n### Próza-frissesség (KI22.12)\n\n')
+    if tabla_ut is None or not os.path.exists(tabla_ut):
+        nev = FRISS_TABLA if tabla_ut is None else os.path.relpath(tabla_ut, gyoker).replace(os.sep, '/')
+        kimenet.write('FRISSESSÉG: NINCS MÉRVE — nincs %s%s\n' % (
+            nev, ' megadva (saját motívummappánál a tábla csak megadva mérődik)' if tabla_ut is None else ''))
+        return 0, 0, len(motivumok)
+    try:
+        _, adat, kikommentelt = _tabla_sorok(_olvas(tabla_ut), FRISS_FEJ)
+    except FrissHiba as h:
+        kimenet.write('  - **HIBA** %s: %s\n' % (os.path.basename(tabla_ut), h))
+        return 1, 0, len(motivumok)
+    fr, latott, hibak, szamok = Frissesseg(gyoker, mappa, tabla_ut), set(), 0, {}
+    for i, mezok in kikommentelt:
+        hibak += 1
+        kimenet.write(_sor_hiba(i + 1, mezok, 'kikommentelt adatsor (törlendő vagy visszaállítandó)'))
+    for i, mezok in adat:
+        friss = szamok.setdefault(mezok[0], [0, 0])   # id -> [friss, hibás]
+        try:
+            if len(mezok) != len(FRISS_FEJ):
+                raise FrissHiba('rossz mezőszám (%d, a várt %d)' % (len(mezok), len(FRISS_FEJ)))
+            if fr.szamol(mezok, latott) != mezok[4]:
+                raise FrissHiba('eltérő hash, a forrássor megváltozott: újra egyeztetendő')
+            friss[0] += 1
+        except FrissHiba as h:
+            friss[1] += 1
+            hibak += 1
+            kimenet.write(_sor_hiba(i + 1, mezok, h))
+    for mid, (jo, rossz) in sorted(szamok.items()):
+        kimenet.write('- %s: %d állítás-sor friss%s\n' % (mid or '–', jo, ', %d hibás' % rossz if rossz else ''))
+    if not adat and not kikommentelt:
+        kimenet.write('FRISSESSÉG: NINCS MÉRVE — a tábla üres (csak fejléc)\n')
+    nem_mert = [m for m in motivumok if m not in szamok]
+    for mid in nem_mert:
+        kimenet.write('- %s: FRISSESSÉG NINCS MÉRVE — nincs sora a táblában\n' % mid)
+    return hibak, len(adat), len(nem_mert)
+
+
+def frissesseg_ir(bemenet_ut, tabla_ut=None, gyoker=None, mappa=None, kimenet=None):
+    """`--frissesseg-ir`: a bemenet (`id, allitas, forrasfajl, kulcs`) sorainak hash-e gépből. Csak a megnevezett sorok
+    változnak (a többi bájtra azonos); bármely hibánál semmit nem ír. Visszatér: kilépőkód (0 / 1)."""
+    gyoker = gyoker or ROOT
+    mappa = mappa or os.path.join(gyoker, 'motivumok')
+    tabla_ut = tabla_ut or os.path.join(gyoker, *FRISS_TABLA.split('/'))
+    kimenet = kimenet or sys.stdout
+    hibak = []
+    try:
+        _, bemenet, _ = _tabla_sorok(_olvas(bemenet_ut), FRISS_BEMENET_FEJ)
+    except FrissHiba as h:
+        bemenet, hibak = [], ['  - **HIBA** bemenet: %s\n' % h]
+    if os.path.exists(tabla_ut):
+        try:
+            # 'utf-8' (nem -sig) és sorvég-átalakítás nélkül: az érintetlen sorok bájtra azonosak maradnak
+            sorok, meglevo, kikommentelt = _tabla_sorok(_olvas(tabla_ut, 'utf-8'), FRISS_FEJ)
+            hibak += ['  - **HIBA** tábla, sor %d: kikommentelt adatsor\n' % (i + 1) for i, _ in kikommentelt]
+        except FrissHiba as h:
+            sorok, meglevo = [], []
+            hibak.append('  - **HIBA** tábla: %s\n' % h)
+    else:
+        sorok, meglevo = [FRISS_MEGJEGYZES, '\t'.join(FRISS_FEJ), ''], []
+    hely = {}
+    for i, mezok in meglevo:
+        if len(mezok) != len(FRISS_FEJ):
+            hibak.append('  - **HIBA** tábla, sor %d: rossz mezőszám (%d)\n' % (i + 1, len(mezok)))
+        elif tuple(mezok[:4]) in hely:
+            hibak.append('  - **HIBA** tábla, sor %d: ismételt kulcs\n' % (i + 1))
+        else:
+            hely[tuple(mezok[:4])] = (i, mezok[4])
+    fr, latott, uj_hashek = Frissesseg(gyoker, mappa, tabla_ut), set(), []
+    for i, mezok in bemenet:
+        try:
+            if len(mezok) != len(FRISS_BEMENET_FEJ):
+                raise FrissHiba('rossz mezőszám (%d, a várt %d)' % (len(mezok), len(FRISS_BEMENET_FEJ)))
+            uj_hashek.append((tuple(mezok), fr.szamol(mezok, latott)))
+        except FrissHiba as h:
+            hibak.append(_sor_hiba(i + 1, mezok, h))
+    if hibak:
+        kimenet.write(''.join(hibak))
+        kimenet.write('FRISSESSÉG-ÍRÓ: %d hiba; semmit nem írtam.\n' % len(hibak))
+        return 1
+    ujak, erintett, hozzaadott, jelentes_sorok = list(sorok), set(), [], []
+    for kulcs, h in uj_hashek:
+        nev = '%s | „%s” | %s | %s' % (kulcs[0], rovid(kulcs[1], 60), kulcs[2], kulcs[3])
+        if kulcs not in hely:
+            hozzaadott.append('\t'.join(kulcs + (h,)))
+            jelentes_sorok.append('új: %s' % nev)
+            continue
+        i, regi = hely[kulcs]
+        if regi == h:
+            jelentes_sorok.append('változatlan: %s' % nev)
+            continue
+        veg = '\r' if sorok[i].endswith('\r') else ''
+        mezok = sorok[i].rstrip('\r').split('\t')
+        mezok[4] = h
+        ujak[i] = '\t'.join(mezok) + veg
+        erintett.add(i)
+        jelentes_sorok.append('frissítve: %s (%s → %s)' % (nev, regi[:12], h[:12]))
+    if erintett or hozzaadott:
+        if any(a != b for i, (a, b) in enumerate(zip(sorok, ujak)) if i not in erintett) or len(sorok) != len(ujak):
+            kimenet.write('FRISSESSÉG-ÍRÓ: egy érintetlen sor megváltozott volna; semmit nem írtam.\n')
+            return 1
+        if hozzaadott:
+            if ujak[-1] == '':
+                ujak.pop()
+            ujak += hozzaadott + ['']
+        ideiglenes = '%s.tmp.%d' % (tabla_ut, os.getpid())
+        try:
+            with open(ideiglenes, 'w', encoding='utf-8', newline='') as f:
+                f.write('\n'.join(ujak))
+            if os.path.exists(tabla_ut):
+                os.chmod(ideiglenes, os.stat(tabla_ut).st_mode & 0o7777)
+            os.replace(ideiglenes, tabla_ut)
+        except OSError as h:
+            kimenet.write('FRISSESSÉG-ÍRÓ: a tábla nem írható (%s); semmit nem írtam.\n' % h)
+            return 1
+        finally:
+            if os.path.exists(ideiglenes):
+                os.remove(ideiglenes)
+    kimenet.write(''.join(x + '\n' for x in jelentes_sorok))
+    return 0
+
+
+def kapu(mappa=None, elof_ut=T_ELOF, kimenet=sys.stdout, tabla_ut=None, gyoker=None):
+    """E41 (HIBA): az új formájú kézi forrásokon az ELTÉR-sor hiba, és (KI22.12) a próza-frissesség hibája is.
+    A frissesség táblája: `tabla_ut`; ha nincs megadva, a valódi (`<gyoker>/adat/proza_forras.tsv`) — de csak akkor, ha
+    a `mappa` sincs megadva: a saját (ideiglenes) mappával hívó a valódi táblát nem méri, a kimenet „NINCS MÉRVE”.
+    Visszatér: az ELTÉR-sorok (az új formájúakon) és a frissességi hibák összege."""
+    gyoker = gyoker or ROOT
+    if tabla_ut is None and mappa is None:
+        tabla_ut = os.path.join(gyoker, *FRISS_TABLA.split('/'))
+    mappa = mappa or os.path.join(gyoker, 'motivumok')
+    uj_formajuak = []
     kimenet.write('## Próza-állítás kapu (E41, HIBA)\n\n*Az ELTÉR-sor (gépi ítélet) HIBA az új formájú kézi forrásokon; '
                   'a kézi lista (⚑) és a „kézi” sorok jelentés. A régi formájú forrás kimarad (N-F200c).*\n\n')
     hibak = 0
@@ -2092,6 +2399,7 @@ def kapu(mappa=None, elof_ut=T_ELOF, kimenet=sys.stdout):
                           'NAPLÓ-sor): nem mérve; tájékoztatásul ELTÉR %d, egyezik %d\n' % (mid, len(elterek), egyezik))
             continue
         hibak += len(elterek)
+        uj_formajuak.append(mid)
         kimenet.write('- %s: új formájú; ELTÉR %d, egyezik %d, kézi sor %d\n' % (
             mid, len(elterek), egyezik, sum(1 for s in ell.sorok if s.itelet == 'kézi' and s.tipus not in UJ_FAJTAK)))
         for s in elterek:
@@ -2101,10 +2409,20 @@ def kapu(mappa=None, elof_ut=T_ELOF, kimenet=sys.stdout):
             if s.tipus in UJ_FAJTAK and JELENTES_JEL in s.bizonyitek:
                 kimenet.write('  - JELENTÉS %s | %s | „%s” | %s\n' % (
                     mid, s.egyseg.hely, rovid(s.allitas, 120).replace('\n', ' '), rovid(s.bizonyitek, 240)))
-    kimenet.write('\n%s\n' % ('E41: nincs ELTÉR-sor az új formájú forrásokon.' if not hibak else
-                              'E41 HIBA: %d ELTÉR-sor; a hely, az állítás, a vers és a bizonyíték fent áll — a '
-                              'forrás javul (vagy az eszköz, teszttel), a gépi ítélet nem írható felül.' % hibak))
-    return hibak
+    friss_hibak, mert, nem_mert = frissesseg(uj_formajuak, gyoker, tabla_ut, mappa, kimenet)
+    if not mert and not friss_hibak:
+        friss = 'a próza-frissesség NINCS MÉRVE'
+    else:
+        friss = 'frissességi hiba: %d' % friss_hibak
+        if nem_mert:
+            friss += ', %d új formájú motívumon a frissesség NINCS MÉRVE' % nem_mert
+    if not hibak and not friss_hibak:
+        kimenet.write('\nE41: nincs ELTÉR-sor az új formájú forrásokon; %s.\n' % friss)
+    else:
+        kimenet.write('\nE41 HIBA: %d ELTÉR-sor; %s; a részletek fent — a forrás javul (vagy az eszköz, teszttel), a gépi '
+                      'ítélet nem írható felül; a frissességi hibánál az állítás újra egyeztetendő, utána '
+                      '`--frissesseg-ir`.\n' % (hibak, friss))
+    return hibak + friss_hibak
 
 
 def main_tanulmany(a):
@@ -2143,6 +2461,10 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('id', nargs='?', help='motívum-azonosító, pl. HAMART-001 (`--kapu` nélkül kötelező)')
     ap.add_argument('--kapu', action='store_true', help='E41: minden új formájú forrás; ELTÉR-sorra 1-es kilépőkód')
+    ap.add_argument('--frissesseg-ir', metavar='BEMENET',
+                    help='KI22.12: a bemenet (id, allitas, forrasfajl, kulcs) sorainak hash-e a frissesség-táblába')
+    ap.add_argument('--frissesseg-tabla', metavar='ÚT',
+                    help='a frissesség-tábla (--kapu, --frissesseg-ir; alapértelmezés: adat/proza_forras.tsv)')
     ap.add_argument('--forras', help='a kézi forrás útja (alapértelmezés: motivumok/<ID>.md)')
     ap.add_argument('--lektor', help='lektori kérdéslista az összevetéshez (naplok/KIADAS_<ID>_lektor.md szerkezet)')
     ap.add_argument('--kimenet', help='a jelentés útja (alapértelmezés: naplok/ALLITAS_<ID>.md)')
@@ -2153,10 +2475,18 @@ def main(argv=None):
                     help='a tanulmány-mód motívum-környezete (alapértelmezés: a blokkok egyetlen motívuma; több '
                          'blokkmotívumnál kötelező, a futás motívumonként megy)')
     a = ap.parse_args(argv)
+    if a.frissesseg_ir == '' or a.frissesseg_tabla == '':
+        ap.error('a --frissesseg-ir és a --frissesseg-tabla nem kaphat üres értéket')
+    if a.frissesseg_ir is not None:
+        if a.id or a.kapu or a.tanulmany or a.motivum:
+            ap.error('a --frissesseg-ir mellett nem áll motívum-azonosító, --kapu, --tanulmany és --motivum')
+        return frissesseg_ir(a.frissesseg_ir, a.frissesseg_tabla)
     if a.kapu:
         if a.tanulmany or a.motivum or a.id:
             ap.error('a --kapu mellett nem áll motívum-azonosító, --tanulmany és --motivum')
-        return 1 if kapu() else 0
+        return 1 if kapu(tabla_ut=a.frissesseg_tabla) else 0
+    if a.frissesseg_tabla is not None:
+        ap.error('a --frissesseg-tabla csak a --kapu és a --frissesseg-ir mellett áll')
     if a.tanulmany:
         if a.id or a.forras:
             ap.error('a --tanulmany mellett nem áll motívum-azonosító és --forras')
