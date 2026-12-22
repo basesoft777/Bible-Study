@@ -479,6 +479,15 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **A terv jóváhagyása** (a szerkesztő, szó szerint: „Elfogadom a tervet. Mehet végrehajtásra a kapitánynak. Most a 60% keret felett is , mivel van két ingyen reszet.”): a terv `naplok/F241_KU12_TERV_2026-12-21.md`; a lépések KU12 (8 task, Workflow nélkül), KU13 (a Workflow-engedély), KU14 (KU14.1, Workflow-val).
 - **A KU13 válasza** (ugyanez a mondat): **igen** a Workflow-ra a KU14.1 mért próbájához, és a próba a 60%-os heti keret fölött is futhat. A futás előtti keretbecslés és a lépés-, alágens- és időkorlát ettől még kötelező. A `MUNKAMENET.md` „Keret” Workflow-mondata (csak olvasó átnézés, 60% fölött nincs) erre az egy próbára nem vonatkozik; a végleges szabályt a KU14.1 mérése után a szerkesztő mondja ki (a KU14.1 terméke).
 - **Alkalmazás:** a taskok az `adat/terv_taskok.tsv`-ben (KU12.1–KU12.8, KU14.1), a lépések az `adat/terv_lepesek.tsv`-ben (KU12, KU13 kész, KU14). Ellenőrzés a D46 4. szerint, csomagonként egy Opus-kör (A: KU12.1–12.3; B: KU12.4–12.7; a KU14.1 külön); a D48 MiniMax-köre helyett Opus, mert a MiniMax-keret elfogyott. Lapgen nincs, C5 nem érintett. A halasztás feloldása: `dontesek/uj/f241-ku12-terv.md`.
+- **Végrehajtás, 2026-12-22 (az ütemező-kapitány):**
+  - Az A csomag (KU12.1–KU12.3; #1369, #1370, #1372) és a KU12.4 (#1371) beolvadt. A `kesz --pr` a main-en mind a négy taskra KÉSZ, kézi alap nélkül; a terv 9.2-es próbája (`kesz 241 KI16.3 --pr 1353`) is KÉSZ.
+  - Az A csomag Opus-köre ELTÉRÉS: 3 tétel volt, a gazda mindhármat javította, teszttel igazolva, újraellenőrzés nélkül (D46 4.).
+  - A `szabad --taskok` leghosszabb promptja mérve 1348 karakter (előtte 6057).
+  - A KU12.4 alapmérése: a KI16 első gazdájának csúcsa 612k, a KU11 gazdájáé 232k; a 97 sorból 29 ISMERETLEN.
+- **Technikai döntések (DT920, az ütemező-kapitány, 2026-12-22):**
+  - A KU12.5 `kontextus_becsles` alapja a gazda oldali növekmény (csúcs − betájolás) ×1,7, legfeljebb 300k, nem a terv szerinti csúcs; a „mértnél kisebb” HIBA a növekményhez mér; az alágens saját csúcsa nem alap. Ok: a mért gazda-csúcsok 231–612k, ezek ×1,7-e 300k fölé esik, és a KU12.6 a betájolást külön adja hozzá, így a csúcs-alap kétszer számítaná. A jóváhagyott tervfájl változatlan; az eltérést a KU12.5 jelentése mondja ki.
+  - A #1371 (KU12.4) a B-kör előtt beolvadt, mert a KU12.5 függ tőle. A #1368 (KU12.7: a `fuggetlen-ellenor` egy jelentésfájlra korlátozott írásjogot kap; hook-küszöb) a B-kör után megy be.
+  - Az egymásra rakott PR-ok bázisát a kapitány kézzel állította main-re, mert a `merge_kesz.py` nem törli a bázis-ágat.
 
 ## Nyitott kérdések
 
