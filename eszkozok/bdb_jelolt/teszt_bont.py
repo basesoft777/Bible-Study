@@ -298,9 +298,11 @@ class Javitas(unittest.TestCase):
                 self.assertNotRegex(s['forras_alak'], r'[,;.:0-9A-Za-z]')
                 if s['proveniencia'] != 'manual':
                     self.assertIn('TAHOT', s['indok'])
-                if s['proveniencia'] == 'manual':
-                    # a kézi sor a szavak sorrendjén túl csak pontozást pótolhat (F241-KI16.7 H22, DT-F241ksh)
-                    vaz = lambda x: sorted(c for c in x.replace(' ', '') if not ('\u0591' <= c <= '\u05c7'))
+                if (s['strong'], s['sorszam']) == ('H7451', '14'):
+                    # a H22 kézi sora a szavak sorrendjén túl egy magánhangzó-pontot pótol (F241-KI16.7, DT-F241ksh); a
+                    # maqqéf és a sín/szín pont nem hagyható ki (az Opus-kör 7. lelete)
+                    vaz = lambda x: sorted(c for c in x.replace(' ', '')
+                                           if not ('\u0591' <= c <= '\u05c7') or c in '\u05be\u05c1\u05c2')
                     self.assertEqual(vaz(s['forras_alak']), vaz(s['javitott_alak']))
                 else:
                     self.assertEqual(sorted(s['forras_alak'].replace(' ', '')), sorted(s['javitott_alak'].replace(' ', '')))

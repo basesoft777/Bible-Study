@@ -84,9 +84,11 @@ def norm(szo):
 
 
 def csak_pontozas(szo):
-    """A szó mássalhangzó-váza (minden nikkud és kantilláció nélkül, a sín/sín pontja is ki): két alak ezen egyezik, ha
-    csak pontozásban tér el (a KEZI_JELOLT_HEBER_SORREND kézi alakjának ellenőrzése)."""
-    return ''.join(c for c in unicodedata.normalize('NFD', szo) if not ('\u0591' <= c <= '\u05c7'))
+    """A szó mássalhangzó-váza (magánhangzó-pontok és kantilláció nélkül): két alak ezen egyezik, ha
+    csak pontozásban tér el (a KEZI_JELOLT_HEBER_SORREND kézi alakjának ellenőrzése). A maqqéf és a sín/szín pontja
+    marad (betű- és szóhatár; F241-KI16.7, az Opus-kör 7. lelete)."""
+    return ''.join(c for c in unicodedata.normalize('NFD', szo)
+                   if not ('\u0591' <= c <= '\u05c7') or c in '\u05be\u05c1\u05c2')
 
 
 def mem_dagesh_helyek(nfd):
@@ -338,7 +340,7 @@ KEZI_JELOLT_HEBER_SORREND = [
     ('H0127', '6', 'הָא ׳רֶמֶס', 'רֶמֶס הָא׳',
      'kézi döntés: a TAHOT 1Móz 1:25 versében a javított szórend áll (TAHOT_kivonat.tsv רמש :491, אדמה :493), a BDB.lexicon (BDB109) is ebben a sorrendben (mássalhangzóváz szerint); a rövidített הָא׳ = הָאֲדָמָה'),
     ('H2555', '2', 'חָמָס וִיפֵהַ שֶׁקֶר עֵדֵי', 'עֵדֵי שֶׁקֶר וִיפֵהַ חָמָס',
-     'kézi döntés: a TAHOT Zsolt 27:12 versében a javított szórend áll (TAHOT_kivonat.tsv עדי :291636, שקר :291639, יפח :291640, חמס :291642), a BDB.lexicon (BDB2873) is ebben a sorrendben'),
+     'kézi döntés: a TAHOT Zsolt 27:12 versében a javított szórend áll (TAHOT_kivonat.tsv עדי :291638, שקר :291639, יפח :291641, חמס :291642), a BDB.lexicon (BDB2873) is ebben a sorrendben'),
     ('H6975', '3', 'קוֺצִים בְּאֵשׁ', 'בְּאֵשׁ קוֺצִים',
      'kézi döntés: a TAHOT Zsolt 118:12 versében a javított szórend áll (TAHOT_kivonat.tsv אש :301308, קוצים :301309), a BDB.lexicon (BDB7382) is ebben a sorrendben'),
     ('H7451', '5', 'פְלשְׁתִּים סַרְנֵי בְּעֵינֵי רָ֔ע עָשָׂח', 'עָשָׂח רָ֔ע בְּעֵינֵי סַרְנֵי פְלשְׁתִּים',
