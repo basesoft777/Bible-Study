@@ -10,6 +10,9 @@ hívja, gyorsítótárazott olvasóval (`tar.py`). A lapot olvasó okok lap nél
     python eszkozok/adatmero/adatmero.py --ok L11-SORREND,...   egy-egy ok (kilépés: 0 nincs hiba, 1 hiba, 3 LAP_KELL/ismeretlen)
     ... --gyoker <mappa> (az adat gyökere) · --elonezet <mappa> (vagy ADATMERO_ELONEZET: a lapot olvasó okokhoz)
     python eszkozok/adatmero/adatmero.py --itelet <mappa> | --tetelek <mappa>   ítélet- és tételtábla-ellenőrzés
+
+Egyetlen ismert, `MERT` ok `--ok`-kal kérve: a kimenet utolsó sora `ÉRTÉK: <n>` (ezt veszi mért értéknek a
+`szamlalo_pontossag.py` és a `folt_kapu.py --futtat`).
 """
 import argparse
 import collections
@@ -156,6 +159,8 @@ KI16_ADAT = ('THAYER-OCR', 'L11-SORREND', 'L12-BETUCSERE', 'BDB-VERSHIV')
 KI16_LAP = ('KI-ATLAG', 'EREDET-SZURO', 'F-TART', 'OSHL-BDB', 'LXX-TOCSALAD', 'LXX-TOKEN', 'NEV-DOMAIN', 'K-INDOK',
             'USZ-ONOMA', 'PROZA-TENY')
 MINDEN_OK = FOLT_OKOK + tuple(HIBAOK) + D23_OKOK + KI16_ADAT + KI16_LAP
+# Az `ÉRTÉK:` sorba itt a jelölt is számít: az ok meghatározása szerint minden jelolt_marad szórendsor egy előfordulás.
+ERTEK_JELOLTTEL = ('L11-SORREND',)
 
 BIRO = {
     'BDB-KONYVFELOLDAS': 'Macula+TAHOT', 'THAYER-FORRAS-OCR': 'Macula_heber', 'SECE-HEBER-BETUCSERE': 'Macula_heber+gorog',
@@ -737,6 +742,13 @@ def _nyomtat(m, okok):
             print('    ' + o['megjegyzes'])
 
 
+def _ertek(ok, o):
+    """Az `ÉRTÉK:` sor száma az ok összesítőjéből; None, ha nincs teljes mérés."""
+    if o['meres'] != 'MERT' or o['hiba'] is None:
+        return None
+    return o['hiba'] + (o['jelolt'] if ok in ERTEK_JELOLTTEL else 0)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--ok', help='vesszővel elválasztott ok-azonosítók')
@@ -763,6 +775,7 @@ def main(argv=None):
         # több régi számláló a saját repójából is olvas: másik fán kevert, jelzés nélküli mérés lenne
         ap.error('másik fát a saját eszkozok/adatmero/adatmero.py-jával mérj; a --gyoker csak --itelet / --tetelek mellett él')
     okok = None
+    kert = []
     ismeretlen = []
     if a.ok is not None:
         if a.ir:
@@ -789,6 +802,10 @@ def main(argv=None):
     if tobbszor or sert:
         print('HIBA: %s %s' % (sorted(tobbszor)[:5], sert[:5]), file=sys.stderr)
         return 4
+    if len(kert) == 1 and okok:
+        ertek = _ertek(okok[0], m.eredmeny[okok[0]][1])
+        if ertek is not None:
+            print('ÉRTÉK: %d' % ertek)      # mindig az utolsó kimeneti sor
     if a.ok is not None:
         return 3 if (ismeretlen or lap_kell) else (1 if hibak else 0)
     return 0

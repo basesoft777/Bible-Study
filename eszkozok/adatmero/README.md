@@ -13,6 +13,9 @@ python eszkozok/adatmero/adatmero.py --itelet <mappa> | --tetelek <mappa>
 python eszkozok/adatmero/teszt_adatmero.py
 ```
 
+Ha `--ok` pontosan egy ismert, `MERT` okot kér, a kimenet utolsó sora `ÉRTÉK: <n>` (a `hiba` száma, `L11-SORREND`-nél a
+`jelolt` + `hiba`); ezt olvassa a `szamlalo_pontossag.py` és a `folt_kapu.py --futtat`.
+
 `--gyoker` csak `--itelet` / `--tetelek` mellett él: másik fát a saját `adatmero.py`-jával kell mérni. `--elonezet <mappa>` (vagy `ADATMERO_ELONEZET`): a kész lapok (`lexikon/<ID>_TUDOMANYOS.md`)
 mappája a lapot olvasó okokhoz. Lap nélkül az ok `LAP_KELL`: a számok üresek, ez nem 0 és nem siker. Kivétel: `PROZA-TENY`
 (a `motivumok/*.md` forráson) és `K-INDOK` (a `jeloltek.tsv` elutasított sorain). `TABLA_MERT`: négy kétoldalú ok
