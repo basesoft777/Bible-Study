@@ -2558,10 +2558,10 @@ def test_q1_regi_proba():
             (g1658, 'nem_eldontheto::1Kir 21:8::gepi', 'regi_proba_nem_hibas'),
             # a gép maga találja meg a Strong nélküli Macula-párt (Ez 36:2), a lista más helyet ad meg; kézi ítélet sem elég
             (g2048, 'hibas::Ézs 5:9::gepi', 'regi_alak_valos'),
-            (g2048, 'nem_eldontheto::Ézs 5:9::gepi::kezi: X | 2026-12-23 | mert', 'regi_alak_valos'),
+            (g2048, 'nem_eldontheto::Ézs 5:9::gepi::kezi: X | 2026-12-23 | a vers másik szava', 'regi_alak_valos'),
             (g1658, 'nem_eldontheto::Jer 29:2::gepi::kezi: X | 2026-12-23', 'regi_proba_alak'),
-            (g1658, 'nem_eldontheto::Jer 29:2::gepi::kezi:  | 2026-12-23 | mert', 'regi_proba_alak'),
-            (g1658, 'hibas::Jer 29:2::gepi::kezi: X | 2026-12-23 | mert', 'regi_proba_alak'),
+            (g1658, 'nem_eldontheto::Jer 29:2::gepi::kezi:  | 2026-12-23 | a vers másik szava', 'regi_proba_alak'),
+            (g1658, 'hibas::Jer 29:2::gepi::kezi: X | 2026-12-23 | a vers másik szava', 'regi_proba_alak'),
             (jo, '', 'regi_proba_hianyzik'),
             (jo, 'hibas::::gepi', 'regi_proba_alak'), (jo, 'hibas::-::gepi', 'regi_proba_alak'),
             (jo, 'hibas', 'regi_proba_alak'), (jo, 'jo::Jób 31:30::gepi', 'regi_proba_alak'),
@@ -2573,7 +2573,7 @@ def test_q1_regi_proba():
             var(kod, ki, 1)
             assert vart + '=1' in ki and pillanat(g) == elotte, (proba, ki)
         # megnevezett kézi ítélettel a nem eldönthető sor is bemehet
-        var(*be(g1658, 'nem_eldontheto::Jer 29:2::gepi::kezi: X | 2026-12-23 | mert', ir='--gyoker=' + g))
+        var(*be(g1658, 'nem_eldontheto::Jer 29:2::gepi::kezi: X | 2026-12-23 | a vers másik szava', ir='--gyoker=' + g))
         # új sor mező nélkül: elutasítva, akkor is, ha a zárt lista napján (2026-12-22) készült
         for prov in ('manual', 'scope=x | ts=2026-12-22', 'scope=x | ts=2026-12-23', 'scope=x'):
             kod, ki = be(dict(jo, proveniencia=prov))
@@ -2677,6 +2677,95 @@ def test_q3_regi_alak_kereses():
     assert van('הַשָּׁמַיִם,', '1Móz 1:1')
     for regi, hely in (('Gen 1:1', '1Móz 1:1'), ('בנה Gen', '1Móz 1:1'), ('שַׂר', 'H0001/5'), ('beta', '1Móz 1:1')):
         assert B.regi_alak_helyen(regi, hely, j) is None, regi
+
+
+def test_r1_valtozo_szo():
+    """A próba a cellában ténylegesen eltűnő héber szót nézi: a `regi` szűkítése (részszó), bővítése változatlan szomszéddal
+    vagy latin környezettel nem kerüli ki."""
+    v = B.valtozo_heber
+    bama, sama, harav = SECE_VISSZAVONT[3][3], SECE_VISSZAVONT[3][4], 'חָרַב'
+    cella_ = 'Hebrew: %s, %s, x' % (bama, harav)
+    for regi, uj in ((bama, sama), (bama[:-1], sama[:-1]), (bama[1:], 'א' + bama[1:]), ('Hebrew: ' + bama, 'Greek: ' + sama),
+                     (bama + ', ' + harav, sama + ', ' + harav), (cella_, cella_.replace(bama, sama)), (bama + ', ', '')):
+        szavak, _sor_ = v(cella_, cella_.index(regi), regi, uj)
+        assert szavak == B._heber_szavak(bama), (regi, uj, szavak)
+    # a régi szó hátrébb írva sem marad észrevétlen
+    assert B._heber_szavak(bama)[0] in v(cella_, 8, bama + ', ' + harav, sama + ', ' + harav + ' ' + bama)[0]
+    assert v(cella_, 0, 'Hebrew: ', 'Héber: ') == ([], '')                          # héber szó nem változik
+    assert v(cella_, cella_.index('x'), 'x', 'y') == ([], '')
+    assert v('a %s (b) %s c' % (bama, harav), 0, 'a %s (b) %s' % (bama, harav), 'a %s (b) %s' % (harav, bama)) == \
+        ([], ' '.join(B._heber_szavak(bama + ' ' + harav)))                         # átrendezés: a szósor
+    assert v(bama, 0, bama, bama + ' ' + harav) == ([], B._heber_szavak(bama)[0])   # beszúrás
+    o = B.CSERE_OSZLOPOK + ('regi_proba',)
+    with ideiglenes_repo() as g:
+        g1658, g2048, _jo = _sece_repo(g)
+        c = cella(g, 'konkordancia/SECE_G_teljes.tsv', 'Strong_padded=G1658', 'Teljes_szocikk')
+        latin = c[c.index('Hebrew'):c.index(g1658['regi'])]
+        elotte = pillanat(g)
+        for r, bal, jobb, proba, vart in (
+                (g2048, '', '', 'hibas::Ézs 5:9::gepi', 'regi_alak_valos'),
+                (g2048, '', ', ' + harav, 'hibas::Ézs 5:9::gepi', 'regi_alak_valos'),
+                (g2048, 'Hebrew: ', '', 'hibas::Ézs 5:9::gepi', 'regi_alak_valos'),
+                (g2048, 'Hebrew: ', '', 'hibas::x::nem_keresheto: vegyes szöveg', 'regi_alak_valos'),
+                (g1658, latin, '', 'hibas::Jer 29:2::nem_keresheto: vegyes szöveg',
+                 'regi_proba_nem_eldontheto'),
+                (g1658, latin, '', 'hibas::Jer 29:2::gepi', 'regi_proba_nem_eldontheto')):
+            for vag in (0, 1) if not jobb else (0,):
+                regi, uj = bal + r['regi'] + jobb, bal + r['uj'] + jobb
+                if vag:
+                    regi, uj = regi[:-1], uj + '\u05d0'                             # részszó: az utolsó betű nélkül
+                kod, ki = cli(g, 'beolvaszt', csere_fajl(g, [dict(r, regi=regi, uj=uj, regi_proba=proba)], oszlopok=o),
+                              '--lanc', 'l1', '--ir')
+                assert kod == 1 and vart + '=1' in ki and pillanat(g) == elotte, (regi, uj, proba, ki)
+
+
+def test_r2_helyek_es_kezi_itelet():
+    """Héber régi alaknál a hely létező igehely, a `nem_keresheto` csak kézi ítélettel megy; a kézi ítéletben név, valós
+    nap és érdemi indok áll."""
+    o = B.CSERE_OSZLOPOK + ('regi_proba',)
+    kezi = 'nem_eldontheto::Jer 29:2::gepi::kezi: %s'
+    with ideiglenes_repo() as g:
+        g1658, _g2048, _jo = _sece_repo(g)
+        elotte = pillanat(g)
+
+        def be(proba, vart):
+            kod, ki = cli(g, 'beolvaszt', csere_fajl(g, [dict(g1658, regi_proba=proba)], oszlopok=o), '--lanc', 'l1')
+            assert (kod == 0 if vart == 'rendben' else kod == 1 and vart + '=1' in ki), (proba, ki)
+            assert pillanat(g) == elotte
+        for hely in ('nincs', 'semmi', '?', 'n/a', '.', '1Móz 1:1; xx', '1Móz 1:1', '1Móz 99:1'):
+            be('hibas::%s::nem_keresheto: x' % hely, 'regi_proba_alak')
+        for hely in ('nincs', '1Móz 1:1; xx', '1Kir 21:8; 1Móz 99:1'):
+            be('hibas::%s::gepi' % hely, 'regi_proba_alak')
+            for ker in ('gepi', 'nem_keresheto: a szótár szava'):
+                be('nem_eldontheto::%s::%s::kezi: X | 2026-12-23 | a vers másik szava' % (hely, ker), 'regi_proba_alak')
+        be('nem_eldontheto::1Móz 1:1::nem_keresheto: a szótár szava::kezi: X | 2026-12-23 | a vers másik szava', 'rendben')
+        for x in ('- | 0000-99-99 | -', 'gep | 2026-12-23 | .', '12 | 2026-12-23 | a vers másik szava',
+                  'X | 2026-02-30 | a vers másik szava', 'X | 0001-01-01 | a vers másik szava',
+                  'X | 2999-01-01 | a vers másik szava', 'X | 2026-12-23 | mert', 'X | 2026-12-23 | mert mert mert',
+                  'X | 2026-12-23 | 1 2 3 4', 'X | 2026-12-23'):
+            be(kezi % x, 'regi_proba_alak')
+        be(kezi % 'X | 2026-12-23 | a vers másik szava', 'rendben')
+
+
+def test_r3_sajat_hely_es_ketes_strong():
+    """A sor saját TAHOT- és Macula-helyét a gép maga nézi meg; a többértelmű görög szó Macula-párja nem végleges tiltás."""
+    j = B.Jegyzek.betolt(GYOKER)
+
+    def baj(regi, uj, strong, tanuk, proba):
+        r = cs(regi, uj, tabla='konkordancia/SECE_G_teljes.tsv', k='Strong_padded=' + strong, mezo='Teljes_szocikk',
+               tanuk=tanuk, regi_proba=proba)
+        return B.okkod(B.regi_proba_baj(r, j) or 'rendben')
+    kezi = 'nem_eldontheto::1Móz 1:1::gepi::kezi: X | 2026-12-23 | a vers másik szava'
+    for _azon, strong, hely, regi, uj in SECE_MAS_SZO:
+        for nev in B.HEBER_TANUK:
+            tanuk = 'KAROLI::x::igazol::y ;; %s::%s::igazol::%s' % (nev, hely, uj)
+            assert baj(regi, uj, strong, tanuk, 'hibas::1Móz 1:1::gepi') == 'regi_proba_nem_eldontheto', (strong, nev)
+            assert baj(regi, uj, strong, tanuk, kezi) == 'rendben', strong
+    # G2919 (κρίνω, ítél): a Hós 14:6 κρίνον (liliom) alakja κρίνω is lehet
+    susan = 'שׁוּשַׁן'
+    assert baj(susan, 'שָׁפַט', 'G2919', JO_TANU, 'hibas::1Móz 1:1::gepi') == 'regi_proba_nem_eldontheto'
+    assert baj(susan, 'שָׁפַט', 'G2919', JO_TANU, kezi) == 'rendben'
+    assert baj('שָׁפַט', susan, 'G2919', JO_TANU, kezi) == 'regi_alak_valos'          # az egyértelmű pár tiltás marad
 
 
 def main(argv=None):
