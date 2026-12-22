@@ -312,7 +312,7 @@ class KimenetTeszt(Alap):
         f, m = self.mezok([sor('K1')], 'K1')
         self.assertEqual(m['title'], 'Gazda (241 K1) · indult 2026-12-19 14:05')
         self.assertIsNone(CIM.vizsgal(m['title']))
-        self.assertEqual(m['model'], 'claude-opus-5-5')
+        self.assertEqual(m['model'], 'claude-opus-5-6')
         self.assertEqual((m['effort'], m['context'], m['use_worktree']), ('medium', 'fresh', False))
         szerepek, ablakok = MSZ.betolt()
         uzenet, _ = MSZ.vizsgal(m['title'], m['model'], szerepek, ablakok, m['effort'], m['context'])
@@ -324,7 +324,7 @@ class KimenetTeszt(Alap):
 
     def test_kodolo_sonnet(self):
         f, m = self.mezok([sor('K1', szerep='kódoló')], 'K1')
-        self.assertEqual(m['model'], 'claude-sonnet-5-5')
+        self.assertEqual(m['model'], 'claude-sonnet-5-6')
         self.assertTrue(m['title'].startswith('Kódoló (241 K1)'))
 
     def test_prompt_sorrend_es_tartalom(self):
@@ -337,7 +337,7 @@ class KimenetTeszt(Alap):
         p = m['prompt'].split('\n')
         self.assertTrue(p[0].startswith('alap: a szerkesztő, 2026-12-19: „Igen, elfogadom”'))
         self.assertIn('a lépés: 241 K3 (adat/terv_lepesek.tsv).', p[0])
-        self.assertTrue(p[1].startswith('Szerep: gazda, kért modell claude-opus-5-5 — '))
+        self.assertTrue(p[1].startswith('Szerep: gazda, kért modell claude-opus-5-6 — '))
         self.assertTrue(p[2].startswith('Címzett: minden KÉRDÉS/ÁLLAPOT/KÉSZ ide megy: local_x.'))
         self.assertIn('új worktree a D: alatt, origin/main-ről: git worktree add -b claude/f241-k3 "D:\\Claude\\Bible-Study\\f241-k3" origin/main', p[3])
         self.assertTrue(p[4].startswith('241 K3 — Függés: main-en kell:'))
@@ -758,7 +758,7 @@ class CsoportTeszt(TaskAlap):
         m = gazda['mezok']
         self.assertEqual(sorted(m), sorted(['title', 'model', 'effort', 'context', 'use_worktree', 'prompt', 'background']))
         self.assertEqual(m['title'], 'Gazda (241 K1.1–K1.4) · indult 2026-12-19 12:00')
-        self.assertEqual((m['model'], m['context'], m['use_worktree']), ('claude-opus-5-5', 'fresh', False))
+        self.assertEqual((m['model'], m['context'], m['use_worktree']), ('claude-opus-5-6', 'fresh', False))
         self.assertIsNone(CIM.vizsgal(m['title']))
         szerepek, ablakok = MSZ.betolt()
         self.assertIsNone(MSZ.vizsgal(m['title'], m['model'], szerepek, ablakok, m['effort'], m['context'])[0])
@@ -766,7 +766,7 @@ class CsoportTeszt(TaskAlap):
                                           '241 K1.1,K1.2,K1.3,K1.4. Állapot: python eszkozok/terv_futtat.py allapot 241.')
         p = m['prompt'].split('\n')
         self.assertEqual(len(p), 10)
-        kezdetek = ['alap: a szerkesztő, 2026-12-19: ', 'Szerep: gazda, kért modell claude-opus-5-5 — ',
+        kezdetek = ['alap: a szerkesztő, 2026-12-19: ', 'Szerep: gazda, kért modell claude-opus-5-6 — ',
                     'Címzett: minden KÉRDÉS/ÁLLAPOT/KÉSZ ide megy: %s.' % CIMZETT, 'Munkafa: taskonként új ág origin/main-ről, ',
                     '241 K1 — Függés: main-en kell: semmi; lapot generál: nem; ütközik: nem.',
                     'Feladat: python eszkozok/terv_futtat.py brief 241 K1.1,K1.2,K1.3,K1.4 — futtasd', 'Menet: ', 'Merge nem a tiéd: ',

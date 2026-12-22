@@ -73,7 +73,7 @@ SZALAK = {
 }
 
 # a modell_szerepek.json `ajanlott` családneve -> a start_session `model` mezőjének teljes neve
-MODELL_NEVEK = {'opus': 'claude-opus-5-5', 'sonnet': 'claude-sonnet-5-5', 'haiku': 'claude-haiku-5-5'}
+MODELL_NEVEK = {'opus': 'claude-opus-5-6', 'sonnet': 'claude-sonnet-5-6', 'haiku': 'claude-haiku-5-5'}
 EFFORT_SORREND = ('low', 'medium', 'high', 'xhigh', 'max')
 
 KESZENLET_SOR = 'Várj a kapitány jelére; addig csak olvasol.'
