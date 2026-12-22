@@ -6,14 +6,15 @@ tipus: feladat
 fazis: folyamat
 modell: opus
 sav: SERVER
-allapot: nem_indult
+allapot: lezarva
 ad: a versnézetben a héber szócsempék írott szó szerint csoportosítva (keret, a teljes szó a keret tetején, az elemek külön kártyán; az alapszó kártyáján nem áll nem létező alak); a felmérés 16–23. és 25. tervezési pontja vásznon eldöntve és megvalósítva; a 29–32. alacsony súlyú pont DESIGN-APRO-ként
-kovetkezo: "a #231 (olvasó egyben, 2026-11-22) fedi; a maradék a #231 lezárása után nézendő"
+kovetkezo: "lezárva"
 munka: folyamat
 olvas: [eszkozok/olvaso_szerver/lekerdezesek.py]
 ir: [eszkozok/olvaso_szerver/blokkok.py, eszkozok/olvaso_szerver/szocsoport.py, eszkozok/olvaso_szerver/sablonok/, eszkozok/olvaso_szerver/statikus/, eszkozok/olvaso_szerver/teszt_szocsoport.py]
 fugg: [231]
 nem_fugg: [236]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad"
 ---
 
 # F233_OLVASO_SZOCSOPORT_DESIGN_BRIEF.md — Szócsoport és tervezési pontok

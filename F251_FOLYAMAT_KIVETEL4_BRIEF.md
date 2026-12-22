@@ -7,16 +7,17 @@ fazis: folyamat
 munka: folyamat
 modell: opus
 sav: SYSTEMS
-allapot: fut
+allapot: lezarva
 alap: origin/main
 merce_vakfolt: a tesztsor-kapu csak a futás bukásneveit veti össze az ismert listával, azt nem, hogy egy listás teszt más okból bukik-e (a minta szűkíti); a code-review kapu a jelentés szakaszának meglétét méri, nem a lelet-kezelés minőségét; a leltár név szerint egyeztet, tartalom szerint nem
 szerkeszto_szava: „menjen” / „mehet!” / „de ezeket a folyamatainba épitsük be” (2026-12-01, chat; IRANY.md negyedik kivétel)
 ad: a lapgen-tesztsorban új bukás megállítja a push-t (alapvonal: adat-lista); a gazda a kódot Explore alágenssel olvassa, a nehéz kör PR-ján a független ellenőr előtt `/code-review high` fut, a jelentésben gépileg mért szakasszal; a jegyzetmappákban maradt tartalmi fájlok a `naplok/`-ban; a leltár-szkript a cseréknél jelzi, ha valami kint maradt
-kovetkezo: három kis PR (1: tesztsor-kapu; 2: Explore + code-review a folyamatban; 3: jegyzetfájlok + leltár-szkript), mindegyiken /code-review high és független ellenőr, merge-kérés az integrátornak
+kovetkezo: "lezárva"
 olvas: [IRANY.md, MUNKAMENET.md, eszkozok/ismert_helyi_kapu.py, eszkozok/push_elott.py, eszkozok/lapgen/tesztek/futtat.py, .claude/commands/kovetkezo.md, BRIEF_SABLON.md]
 ir: [eszkozok/lapgen_teszt_kapu.py, eszkozok/teszt_lapgen_teszt_kapu.py, adat/lapgen_ismert_bukasok.tsv, adat/terv_lepesek.tsv, adat/SEMA.md, eszkozok/push_elott.py, .github/workflows/ellenorzes.yml, MUNKAMENET.md, CSAPDAK.md, .claude/commands/kovetkezo.md, BRIEF_SABLON.md, eszkozok/feladatok.py, eszkozok/teszt_feladatok.py, eszkozok/jegyzet_leltar.py, eszkozok/teszt_jegyzet_leltar.py, adat/jegyzet_leltar_kivetelek.tsv, naplok/, naplok/F251_jelentes.md]
 fugg: []
 nem_fugg: [292, 294]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: Belső folyamat, a mai célhoz közvetlenül nem ad."
 ---
 
 # F251_FOLYAMAT_KIVETEL4_BRIEF.md — A negyedik kivétel négy része

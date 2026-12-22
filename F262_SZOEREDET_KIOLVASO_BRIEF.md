@@ -7,15 +7,16 @@ fazis: folyamat
 munka: folyamat
 modell: sonnet
 sav: SYSTEMS
-allapot: fut
+allapot: lezarva
 alap: c572d028
 merce_vakfolt: a gépi teszt azt védi, hogy a kiolvasó a táblák mai tartalmából a mért számokat adja és nem ítél; azt nem, hogy egy kutató a forrásonként külön sorokból jól olvassa ki, mi a szó valódi eredete (a Strong és az OSHL néha ellentmond, és a címke csak „közös gyök”), és a görög lemma-kötés a homonim szavakat egybeteheti
 szerkeszto_szava: „Minden együtt / két gépes” (2026-12-04, chat; DT1042; az indításra: „Igen, indítsd”)
 ad: egy közös, determinisztikus kiolvasó függvény a szó eredetére (`eszkozok/szo_eredet.py`) és egy külön `lekerdez.py eredet <Strong>` alparancs, amely forrásonként külön sorban adja a Strong-származtatást, az OSHL-gyököt és -családot (héber), a Strong-, Thayer-, LSJ-eredetet és a lemma szerint kötött családot (görög), minden futásnál proveniencia-sorral
-kovetkezo: független ellenőr, majd PR és merge-kérés az integrátornak
+kovetkezo: "lezárva"
 olvas: [eszkozok/strong_util.py]
 ir: [eszkozok/szo_eredet.py, eszkozok/lekerdez.py, eszkozok/teszt_szo_eredet.py, naplok/F262_jelentes.md]
 fugg: []
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): elkészült: eszkozok/szo_eredet.py létezik, eszkozok/lekerdez.py:434 cmd_eredet; PR #1015 (237a6576c). A brief és a FELADATOK.md állapotmezője elavult."
 ---
 
 # F262_SZOEREDET_KIOLVASO_BRIEF.md — A szó eredetének közös kiolvasója

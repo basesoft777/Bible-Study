@@ -3,7 +3,7 @@ feladat: 270
 cim: A hibafajtánkénti javítás második köre: a 4. szakasz számokat felmondó mondatai, részmérés-ponttal (241 Z20, 2. kör)
 kod: HIBAFAJTA2
 tipus: feladat
-allapot: dontesre_var
+allapot: lezarva
 ag: claude/f270-hibafajta2
 fazis: folyamat
 munka: folyamat
@@ -13,11 +13,12 @@ alap: b9aca513
 merce_vakfolt: a kapu és a lap újraolvasása csak a javított hibafajtákat méri; hogy a javított mondat más motívum lapján vagy más értékosztályban új hibát szül-e, azt a kapuk más motívumokon csak jelzik, az olvasó nem látja; a részmérés-pont után a maradék 14 fajta addig változatlan hibás marad a lapon, amíg az integrátor a folytatásról nem dönt
 szerkeszto_szava: „a generátor javitási módszere kell” / „Igen, így” / „a generátornál nem, tudom elfogadni hogy ilyen hosszú a folyamat” / „Mehet a Z20 a gazdának” (2026-12-06, chat az integrátoron át)
 ad: a 4. szakasz számokat felmondó mondatainak 27 súlyos (S1) helye közül az első szakasz 7 hibafajtájának 13 helye eltűnik a három lapról, mindegyik a kész lapot néző saját kapujával; a lapon a Siralmak „JSir” alakban jelenik meg; a jelentés a megállási ponthoz (Z21) kész mérést ad arról, hogy a maradék 14 fajtához a mondatfajtánkénti javítás vagy a táblára cserélés (Z22) a rövidebb út
-kovetkezo: "Te: a PR lapnézése (a 4.14 új száma mindhárom lapon) és merge; utána a K12 adatlépés (külön)"
+kovetkezo: "lezárva"
 olvas: [naplok/F267_jelentes.md, naplok/F267_hibafajtak.tsv, naplok/F267_olvasoi_talalatok.tsv, naplok/F269_jelentes.md, naplok/F241_IRANYITAS.md, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv, eszkozok/lapgen/hibafajta.py, konkordancia/Konyv_normalizalo_tabla.tsv, eszkozok/szotari_glossza.py, adat/visszaeses_elfogadas.tsv]
 ir: [eszkozok/lapgen/, adat/lapgen_sablonok.tsv, eszkozok/lapgen/tesztek/, eszkozok/lapgen/TERKEP.md, adat/visszaeses_elfogadas.tsv, konkordancia/Konyv_normalizalo_tabla.tsv]
 fugg: [269]
 nem_fugg: [291, 292]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): elkészült: PR #1076 (bbb78f910) beolvadt; naplok/F270_jelentes.md: a 13 S1-hely javult. A lap szerkesztői nézése az összevont C5-be (241 KI20) tartozik. A brief és a FELADATOK.md állapotmezője elavult."
 ---
 
 # A hibafajtánkénti javítás második köre (241 Z20, 2. kör)

@@ -7,16 +7,17 @@ fazis: folyamat
 munka: folyamat
 modell: sonnet
 sav: SYSTEMS
-allapot: nem_indult
+allapot: lezarva
 alap: 4e8cece0
 merce_vakfolt: a lehozott napló zónaeltérése az ablak szélét csúsztathatja, és a két gép egyidejű terhelését nem méri
 szerkeszto_szava: „Kell megoldás hogy javaslat , feladat ne essen ki” / „Igen, most” (2026-12-05, chat az integrátoron át; az első mondat 2026-12-03-i)
 ad: az integrátor napi akadály-szemléje (F253) a helyi gép mellett a VPS gépsor-naplóját is látja, így a két gép várakozásai egy jelentésben, külön sorban állnak; az átadókat kis- és nagybetűs névvel is számolja
-kovetkezo: tesztek, push_elott, PR, független ellenőr
+kovetkezo: "lezárva"
 olvas: [eszkozok/akadaly_szemle.py, eszkozok/gepsor.py, naplok/F253_jelentes.md, MUNKAMENET.md]
 ir: [eszkozok/akadaly_szemle.py, eszkozok/teszt_akadaly_szemle.py, naplok/F258_jelentes.md]
 fugg: []
 nem_fugg: [257, 265]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: Belső felügyelet."
 ---
 
 # F258_VPS_GEPSOR_NAPLO_BRIEF — A két gép akadály-szemléje

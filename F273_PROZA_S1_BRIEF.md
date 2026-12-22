@@ -3,7 +3,7 @@ feladat: 273
 cim: A három próbalap kézi prózájának súlyos (S1) hibahelyei a forrásrétegben (241 Z20, 3. kör)
 kod: PROZA_S1
 tipus: feladat
-allapot: dontesre_var
+allapot: lezarva
 ag: claude/proza-s1-bee183
 fazis: folyamat
 munka: ertelmezo
@@ -13,11 +13,12 @@ alap: b3220321
 merce_vakfolt: a mérés csak azt nézi, hogy a 23 hely kifejezése eltűnt-e a friss lapról; hogy az átírt mondat a lap más helyén új ellentmondást szül-e, azt csak a hibafajta-kapuk és a független ellenőr látja, friss olvasó nem olvassa újra a lapot
 szerkeszto_szava: „párhuzamosan” / „Igen, maradjon kizárva” (2026-12-07, chat az integrátoron át; a második a Mt 7:16-ról)
 ad: a három próbalap kézi prózájának (és kézi adatmezőinek) 23 súlyos helye közül a mai lapon meglévők javulnak a forrásban, és a friss lapon eltűnnek; ami a generátor oka, az leírva a gazdának megy
-kovetkezo: "Te: a PR lapnézése (C5: a kiadott HAMART-001 lap 29 lapjavítás-sora, naplok/F273_jelentes.md 5. szakasz) és merge"
+kovetkezo: "lezárva"
 olvas: [naplok/F267_jelentes.md, naplok/F267_hibafajtak.tsv, naplok/F267_olvasoi_talalatok.tsv, naplok/F241_IRANYITAS.md, adat/SEMA.md, adat/olvasoi_indoklasok.tsv, adat/elutasitasi_okok.tsv, tematikus_lezart/HAMART-001*, tematikus_lezart/naplok/HAMART-001*, tematikus_lezart/TEREMT-001*, tematikus_lezart/naplok/TEREMT-001*, tematikus_lezart/ISTENTISZT-001*, tematikus_lezart/naplok/ISTENTISZT-001*]
 ir: [motivumok/HAMART-001.md, motivumok/TEREMT-001.md, motivumok/ISTENTISZT-001.md, adat/olvasoi_indoklasok.tsv, adat/jeloltek.tsv, adat/elofordulasok.tsv, adat/kapcsolatok.tsv, adat/kiadasok.tsv, dontesek/uj/proza-s1-bee183.md, naplok/F273_jelentes.md, naplok/F273_atado.md, adat/lap_javitasok.tsv, lexikon/HAMART-001_TUDOMANYOS.md, lexikon/HAMART-001_KIZARASOK.md, eszkozok/lapgen/tesztek/teszt_dontes.py, eszkozok/lapgen/alakosztaly.py]
 fugg: [267]
 nem_fugg: [123, 239, 241, 292]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): elkészült: PR #1086 (e82e4a749) beolvadt; naplok/F273_jelentes.md: 23/23 prózai S1 javítva. A lapnézés az összevont C5 (241 KI20). A brief és a FELADATOK.md állapotmezője elavult."
 ---
 
 # A három próbalap kézi prózájának súlyos hibahelyei (241 Z20, 3. kör)

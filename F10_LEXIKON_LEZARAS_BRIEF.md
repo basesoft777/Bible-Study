@@ -7,12 +7,13 @@ fazis: 2
 modell: opus
 sav: CONTENT
 munka: ertelmezo
-allapot: nem_indult
+allapot: lezarva
 ad: "mind a 8 éles lexikonlap lezárva az új modell szerint: motívumonként a Feed 9 kapuja zöld (eszkozok/muhely_allapot.py; a 9. az olvasói kapu, DT547), a felhasználó vizuális átnézése rögzítve, az adat/kiadasok.tsv-ben áll az 1. kiadás sora, a motivumok.tsv verziója emelve, és a lexikon/[ID]_TUDOMANYOS.md kolofonja a kiadást mutatja; az LD008 feloldva (DT245); zárómérés és zárónapló a 8 lap állapotával"
-kovetkezo: "a #123 motívumonkénti lezárásai után indul (az ISTENTISZT-001 lezárva: 1. kiadás, 2026-11-02; a hét másik lapot a #123 új cikk-menete zárja le, U6 + C5, DT546); első lépés a P előfeltétel-ellenőrzés, utána L0 és a zárómérés"
+kovetkezo: "lezárva"
 olvas: [MUNKAMENET.md, sablonok/6_PaRDeS_lexikon_oldal_sablon.md, sablonok/9_PaRDeS_motivum_forras_sablon.md, adat/SEMA.md, adat/kiadasok.tsv, adat/motivumok.tsv, adat/lxx_dontesek.tsv, adat/elofordulasok.tsv, adat/funkcio_kapcsolok.tsv, F123_MIGRACIO2_BRIEF.md, F156_MUHELY_FEED_STASH_BRIEF.md, naplok/MUHELY_FEED_STASH_naplo.md, naplok/ISTENTISZT_TERV_HATRALEK_zaras.md, naplok/F08_zaras.md, naplok/LXX_BRIDGE_naplo.md, eszkozok/muhely_allapot.py, eszkozok/general.py, eszkozok/ellenoriz.py, eszkozok/ellenorzes/e28_migralt_nezetek.tsv, lexikon/, motivumok/]
 ir: [adat/lxx_dontesek.tsv, naplok/LEXIKON_LEZARAS_meres.md, naplok/ELLENOR_F10.md, naplok/F10_zaras.md]
 fugg: [8, 9, 11, 113, 123]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): túlhaladott: a lapok egyenként, saját kiadásukkal zárulnak; az LD008 (Préd 9:10) átmegy az ALVIL-001 munkájához (KU3)"
 ---
 
 # F10_LEXIKON_LEZARAS_BRIEF.md — 8 lexikonoldal lezárása

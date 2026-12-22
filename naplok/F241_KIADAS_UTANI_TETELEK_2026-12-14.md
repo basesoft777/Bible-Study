@@ -9,6 +9,7 @@
 A „nem mérve” = a jelentésben nincs szám; ide semmi nem került kitalálva. A „#1243” a `claude/f241-hu-illeszt-szemelyjel` ág; a két D20-felmérés a mainen még nincs, olvasás: `git show origin/claude/f241-hu-illeszt-szemelyjel:<út>`.
 
 ## a) HEBER-SORREND-MAGYAR-ATRENDEZ
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, elkészült: adat/hibaokok.tsv HEBER-SORREND-MAGYAR-ATRENDEZ: utana=0, kész (2026-12-20); azonos N304-gyel.
 - **ok-azonosító:** `HEBER-SORREND-MAGYAR-ATRENDEZ` (a #1243-on; a mainen a `hibaokok.tsv`-ben még nincs (kiegészítés, 2026-12-19: a mainen az `adat/hibaokok.tsv` 30. sorában szerepel)).
 - **mi a hiba:** a BDB-kártya magyar szövegében a héber szavak sorrendje a forrásé marad, mert a megjelenítési csere nem talál: az olvasó fordított sorrendű héber szópárt lát. 16 829 javított `heber_sorrend` sorból 64-nél nem jut el a javítás a magyar szövegig.
 - **mért kiterjedés:** 49 nyitott (48 átrendezett + 1 lánc: H5769/14), plusz 15 beágyazott (szándékos kihagyás, nem hiba). 4 sor C1-vezérlő karakter miatt: H0637/8, H1980/17, H8034/5, H9000/5. Példák az átrendezettekre: H0637/8, H0702/6, H0784/4, H1980/17. A H7655 sz4 nem hiba (a megjelenítés cserél).
@@ -47,6 +48,7 @@ A „nem mérve” = a jelentésben nincs szám; ide semmi nem került kitalálv
 - **forrás:** `naplok/F241_K54_ujrameres_1_jelentes.md`, `naplok/F241_K54_rendezes_jelentes.md`.
 
 ## d) SECE-HEBER-BETUCSERE
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, elkészült: adat/sece_javitas.tsv: mind a négy VALÓDI (G0455, G5166, G0880, G3474) bent van; KI4 (PR #1282, DT1220) 226→171, utána 50 további javítás (d1960bfb5). A maradék az aq) tétel (GY-aq).
 - **ok-azonosító:** `SECE-HEBER-BETUCSERE` (nyitott; a mért találat 338, ebből 226 `nem_eldontheto`).
 - **mi a hiba:** a SECE görög–héber megfeleltetésben a héber szó egy betűben tér el attól a szótól, amelyhez a Macula a görög szót illeszti (κατάρα: עָלָה az אָלָה helyett); az olvasó a szótári háttérben téves héber szót lát.
 - **mért kiterjedés:** pontosság 0,36 (n=20 a 226-ból; seed 241): VALÓDI 4, ÁLPOZITÍV 7, NEM ELDÖNTHETŐ 9. A 4 VALÓDI javítás a `sece_javitas.tsv`-be: G0455 קרא→קרע, G5166 ערה→ארה, G0880 עלם→אלם, G3474 שכל→סכל. 3 szűkítés: névmási toldalék a Macula-oldalon; azonos Strong (írásváltozat); szótő-azonos listaelem (a lista más alakban már tartalmazza). 226 `nem_eldontheto`. A 2026-12-11-i 796 jelölt nem igazolt hiba, forrás-összehasonlítási rés (10/796 minta).
@@ -58,6 +60,7 @@ A „nem mérve” = a jelentésben nincs szám; ide semmi nem került kitalálv
 - **forrás:** `naplok/F241_K54_ujrameres_1_jelentes.md`, `naplok/F241_D20_SECE_HEBER_BETUCSERE_mintaveteles_megallapitas_2026-12-11.md`.
 
 ## e) K54-kapu bukó módra váltása és az „elfogadott pontosság” sorok
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: Belső ellenőrzés, lapot nem érint.
 - **ok-azonosító:** nincs ok (folyamattétel; a K54 kapu: `eszkozok/szamlalo_pontossag.py`).
 - **mi a hiba:** a kapu ma figyelmeztető módban fut, ezért a 0,8 alatti számláló nem akadályoz semmit; a pontatlan számláló félrevezetheti a javítót.
 - **mért kiterjedés:** a 25 okból bukó módban ma 5-ön lenne HIBA (SECE-HEBER-BETUCSERE 0,36, KAROLI-SZOTARI-ALAK, pontcim 0,67 (kiegészítés, 2026-12-19: pontcim: ma 0,28, DT1215 szerint elfogadva), gondolatjel_nem_jelentes, VERSSZAM-ELIRAS-IDEZET), 1-en figyelmeztetés, 19-en jelzés (a #1244-kor 9 volt). *Kiegészítés (2026-12-19): az első újramérés 25 okból 5 HIBA-állapotot adott (a hivatkozott jelentésben rögzített akkori scope). Ma az `adat/hibaokok.tsv` 29 okot tartalmaz; a pontcím új pontossága 0,28, elfogadva (DT1215), a gondolatjel négy korábbi ismert helye a #1266 után javított. A mai HIBA/figyelmeztetés/jelzés darabszám ebből az egykori összesítésből nem következik.*
@@ -80,6 +83,7 @@ A „nem mérve” = a jelentésben nincs szám; ide semmi nem került kitalálv
 - **forrás:** D31-jegyzet („Ötlet, nem munka, a kiadás után”); a kód.
 
 ## g) H7502 rövidítésfeloldó — folyamatban
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, összevonva: Ugyanaz, mint N310 (N310), amely ma kész (F241-D20-PONTCIM B78-sor).
 - **ok-azonosító:** nincs önálló (a rövidítésfeloldó tábla hibája).
 - **mi a hiba:** a H7502 kártyáján a „Pf. 1 s.” rövidítés „south” értelemben oldódik fel; az olvasó téves jelentést vagy téves rövidítést lát.
 - **mért kiterjedés:** egy ismert hely (H7502); a kiterjedés-ellenőrzést a pontcím-utód 2 méri, folyamatban. Strong-lista: nem mérve.
@@ -91,6 +95,7 @@ A „nem mérve” = a jelentésben nincs szám; ide semmi nem került kitalálv
 - **forrás:** a pontcím-utód 2 jelentése (még nincs `naplok/` fájl).
 
 ## h) Név szerint nyitott maradékok
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, összevonva: Ugyanaz a négy elem, mint N311 (N311).
 Négy külön ok, egy-egy név szerint nyitott elemmel.
 
 | ok | elem | mi a hiba | döntés | forrás/hely |
@@ -106,6 +111,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **mérce/számláló:** `python eszkozok/folt_szamlalo.py --ok <ok>` és `python eszkozok/d23_szamlalok.py --ok <ok>`; a „nyitott” oszlop a név szerint nyitottakat adja.
 
 ## i) Üzemeltetés
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: Csak tárhely, a mai célhoz nem ad semmit.
 - **ok-azonosító:** nincs (üzemeltetési tétel).
 - **mi a hiba:** a VPS-en a régi DB-fájl lemezt foglal: `/home/biblialex/pardes/pardes.db.2026-12-03` (1,1 GB). A kiszolgáló az újraépített DB-t használja.
 - **mért kiterjedés:** 1 fájl, 1,1 GB; a következő `/takaritas`-ban a D23-gazda utód session archiválható (a szabály javítva).
@@ -117,6 +123,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** a D31-jegyzet; `/takaritas` skill.
 
 ## j) N303 — régi helyőrzők a `.py` fájlokban
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: Belső rendrakás, az olvasó nem látja.
 - **ok-azonosító:** nincs ok (folyamattétel; a `NYITOTT_FELADATOK.md`-ben N303).
 - **mi a hiba:** `.py` fájlokban régi `DT-F…`/`N-F…` helyőrzők maradtak, köztük kiosztott, de át nem írt nevek (a helyőrzőnevek újrahasznosulnak: tévesen idegen döntésre mutathatnak).
 - **mért kiterjedés:** 508 `.py` fájl, ebből 493 az `eszkozok/ellenorzes/` mappán kívül (F296, 2026-12-13).
@@ -128,6 +135,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** `NYITOTT_FELADATOK.md` N303.
 
 ## k) A generátor célzott felkommentezése (JÓVÁHAGYOTT, a kiadás után)
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, összevonva: Ugyanaz, mint az N314 (N314): a generátor célzott felkommentezése, D31.
 - **ok-azonosító:** nincs (jóváhagyott munka, nem hiba).
 - **mi a hiba:** nem hiba; hiányzik a kód és az ok összekötése, ezért a következő gazdának az okot a kódban újra kell keresnie. A szerkesztő jóváhagyása, 2026-12-14, a „Induljon a generátor célzott felkommentezése a kiadás után?” kérdésre: „Igen, a kiadás után”.
 - **mért kiterjedés:** nem mérve (a szabály- és szűrőfüggvények száma az első lépés).
@@ -139,6 +147,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** ez a fájl; D31 (`naplok/F241_IRANYITAS.md`).
 
 ## l) BDB-ZAROJEL-MEGJELENITES — félbehagyott (WIP), kiadás utánra halasztva
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md l): a hat küszöbös lapon 0 látható páratlan zárójel a mai generátoron; a hatás a mai olvasó szókártyáin lehet. Az ág (claude/f241-bdb-zarojel-megjelenites) nincs beolvasztva; a terv KU7 sora.
 - **ok-azonosító:** `BDB-ZAROJEL-MEGJELENITES` (a mérő: `python eszkozok/d23_szamlalok.py --ok BDB-ZAROJEL-MEGJELENITES`, csak az ág kódjában; a `hibaokok.tsv`-ben nincs sora; a `BDB-ZAROJEL` ok kész: 598 → 0, ez a megjelenítési réteg külön tétel).
 - **mi a hiba:** a BDB forrásbeli páratlan zárójelei (a DT1156 kivétellistás 519 hely) a megjelenített kártyán egyetlen megjelenítési szabállyal kiegyenlítendők. A kör az ágon félig készült; az ellenőr 8 eltérése közül 7 javítva/mérve, az 1. (OCR-záró, a lezárás távolsága) döntésre vár.
 - **mért kiterjedés:** a hat küszöbös lap megjelenített BDB-kártyáin **0** látható páratlan zárójel a mai generátoron, előtte és utána is (a négy generálható lap szövege betűre azonos). A commitolt (régebbi generálású) HAMART-lapon 2 (1425 H0127, 1574 H2403). ALVIL-001 és TEREMT-002: a mainen sem generálható (B47). A teljes adaton a kiegyenlítés után **559 lezárás marad 457 Strongon**; a „(”-től a szegmens végéig mért távolság medián 157, max 4116 karakter, 152 darab 300 felett; 116 OCR-nyitó (102 Strong) érintetlen; a szakaszhatár 37 Strongon vágja szét a párt (az ellenőr 51-et jelzett, a különbség nincs vizsgálva).
@@ -150,6 +159,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** `git show origin/claude/f241-bdb-zarojel-megjelenites:naplok/F241_BDB_ZAROJEL_megjelenites_allapot_2026-12-14.md` (ág feje `97b3a12e9`, PR nincs); `naplok/F241_orkesztrator_atado_2026-12-14_delelott.md` „Frissítés”; `naplok/F241_IRANYITAS.md` D31 („BDB páratlan zárójel”).
 
 ## m) `test_repo_szintu_regresszioor` a mainen bukik
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: Ugyanazt a fahibát az ar) tétel kezeli.
 - **ok-azonosító:** nincs (tesztbukás; a `adat/ismert_helyi_bukasok.tsv`-ben nincs sora).
 - **mi a hiba:** az `eszkozok/teszt_bdb_tagolas.py` `test_repo_szintu_regresszioor` a mainen is bukik („946 > 440”); a bukás nincs az ismert helyi bukások között, tehát a push-előtti kapu nem tudja, hogy örökölt.
 - **mért kiterjedés:** 946 fán kívüli pont (mért: 440); nem egyértelmű 5328 (mért: 5368)
@@ -161,6 +171,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** a `claude/f241-bdb-zarojel-megjelenites` ág állapotfájlja, 4. „Talált hiba”; `naplok/F241_orkesztrator_atado_2026-12-14_delelott.md` „Frissítés”.
 
 ## n) KAROLI-SZOTARI-ALAK maradék: a kiejtő magánhangzós tőváltók (N315 (b))
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, elkészült: adat/szoto/karoli_szotari_alak.tsv: vétkei, vétkét, vétkek->vétek, titkát->titok, barmok->barom; a tizenegy tőcsaládra futtatott szűrés csak más szótőt (vétkezik, titkol, dolgozik) talált eltérőnek. 6237b632c, PR #1280 (2026-12-19).
 - **ok-azonosító:** `KAROLI-SZOTARI-ALAK` (az ok nyitott; a számláló 18 → a #1237 után, N315 (a) része a #1254-ig mért 18/18 pontosság); a maradék az N315 (b).
 - **mi a hiba:** a Károli-szótövező a magánhangzó-kiejtő tőváltók ragozott alakját nem a szótári alakra viszi (vétkei, vétkét, vétkek, vétkeket, titkát, barmok → helyesen vétek, titok, barom); a számláló ezt a leírása szerint nem látja (vak).
 - **mért kiterjedés:** a (b) osztály tőillesztéssel 167 sor (vétek 58, barom 48, haszon 11, lepel 10, titok 10, féreg 9, ajak 6, tegez 6, dolog 4, sátor 4, tízezer 1), soronként nem ellenőrizve; a számláló teljessége 0/6
@@ -172,6 +183,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** `NYITOTT_FELADATOK.md` N315; `naplok/F241_K54_karoli_jelentes.md` („Teljesség”, „Bővítési javaslat”).
 
 ## o) gondolatjel_nem_jelentes: „kész”, de a számláló vak
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: A friss mérés szerint elkészült.
 **Nem kiadás utáni rész:** a kiadás előtt a pontcím-gazda sorában (o: a gondolatjel köre); ez a tétel csak a kiadás utáni maradékot rögzíti.
 - **ok-azonosító:** `gondolatjel_nem_jelentes` (`adat/hibaokok.tsv`: 12 → 0, `kesz` (kiegészítés, 2026-12-19: 7 → 0, `kesz` (új mérő, #1266 után))).
 - **mi a hiba:** a BDB-szakasz tartalék-glosszáinak gondolatjeles ága nem-jelentés szót, zárójeles vagy nyelvtani alakot ad glosszának; a „kész” állapot hamis, mert a kész ok ismert helyei ma is állnak. (kiegészítés, 2026-12-19: a korábbi négy ismert hely a #1266 után javított, a friss mérés a kész állapotot igazolja.)
@@ -196,6 +208,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** `adat/hibaokok.tsv` `pontcim` sor; `naplok/F241_orkesztrator_atado_2026-12-14_delelott.md` 2. és 4.; `naplok/F241_D20_HU_ILLESZT_SZEMELYJEL_megallapitas_2026-12-14.md` „Pontcím-számláló” (a #1243 ágán); a jegyzet `pontcim_gazda_jelentes_2026-12-13.md`.
 
 ## q) VERSSZAM-ELIRAS-IDEZET: a számláló nem látja az örökölt `bdb_vers_jelentes.tsv` sorokat
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: A hibás sor nem jut a lapra, az új kiadás rendezi.
 - **ok-azonosító:** `VERSSZAM-ELIRAS-IDEZET` (nyitott; a H7121 Hós 4:4 név szerint a h)-ban).
 - **mi a hiba:** a H0423 „24:11 +” (helyesen 24:41) örökölt sora az `adat/bdb_vers_jelentes.tsv` 7114. sorában ma is áll; a számláló csak a BDB-szócikk fejét nézi, azt a B78 után javítottnak veszi, ezért az örökölt sort nem látja.
 - **mért kiterjedés:** teljesség 0/1 (kis minta); a friss lapon a hely helyes („24:41 +”); a 6 többi ismert hely javított; a befagyasztott HAMART-lap 1464. sora („24:11 +”) kizárva.
@@ -207,6 +220,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** `naplok/F241_K54_ujrameres_2_jelentes.md` („Javaslat (egy sor, nem munka)” és az ok táblasora).
 
 ## r) HELYSZAM-ESETSZAM-EGYEZES: a számláló vakfoltja a 4.5 mondatalakra
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: Ma nincs mögötte hiba.
 - **ok-azonosító:** `HELYSZAM-ESETSZAM-EGYEZES` (`kesz`, 4 → 0).
 - **mi a hiba:** a számláló (c) mintája a 4.5 „N helyén, M ószövetségi versében” alakot nem illeszti, tehát ott egy jövőbeli számeltérést nem látna.
 - **mért kiterjedés:** ma 0 találat, a 17 ismert hely javított; a vakfolt „ma nem takar el hibát”. Teljesség 0/0 (a K54 jelzése).
@@ -218,6 +232,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** `naplok/F241_K54_ujrameres_1_jelentes.md` (HELYSZAM sor, „Vakfolt”).
 
 ## s) SECE-HOMONIM-ALSOR: a mérő hibás és a `--lap-kimenet` összeomlik
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: Mérőeszköz hibája, a friss lap jó.
 - **ok-azonosító:** `SECE-HOMONIM-ALSOR` (`kesz`, 4 → 0).
 - **mi a hiba:** (1) a `hibaok_szamlalo.py --ok sece_homonim_alsor --lap-kimenet` RuntimeError-ral áll meg a 4 lapos előnézeten (a K54 kapu-kérdés 3); (2) a mérő TSV (`__friss` 6. sora) ÁLNEGATÍV-ot ír a befagyasztott ANTROP-lapra, a kapu-döntés 4 szerint viszont „nem mérhető” (E2).
 - **mért kiterjedés:** 1 ismert hely (ÁLNEGATÍV 1/1); 1 RuntimeError.
@@ -229,6 +244,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** `naplok/F241_K54_bekotes_jelentes.md` („Nyitva, nem ennek a körnek a része”, E2); `naplok/jegyzetek_2026-12-14/local_795138f1-4f20-4234-8977-5fdb74366796/K54_K57_TERV.md` „kapu-kérdései” 3., 4.
 
 ## t) K54-kapu: két kis súlyú, igazolt, nem javított megjegyzés
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: Kis kockázat, belső ellenőrzés.
 - **ok-azonosító:** nincs (a K54 kapu, `eszkozok/szamlalo_pontossag.py`; rokon: e)).
 - **mi a hiba:** (1) a CI-ben ki nem értékelhető ref (RuntimeError) esetén a (B) diff-rész kimarad; (2) az `egyedi` állapotú okra egyik állapotszabály sem vonatkozik; a mód a PR fejéből jön (az E44 és az ellenőr véd ellene).
 - **mért kiterjedés:** (1) a CI `fetch-depth: 0`, a kockázat „kicsi” (nem mérve szám); (2) ma nincs `egyedi` állapotú ok.
@@ -240,6 +256,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** `naplok/F241_K54_bekotes_jelentes.md` („Független ellenőrzés … ELTÉRÉS 3 tétel”, utolsó pont).
 
 ## u) H7451 4.5-ös Strong-glossza: „nyomorúság: kár” a melléknévi tokeneknél is
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: Nem minősült hibának, csak ötlet.
 - **ok-azonosító:** nincs (a sece_homonim c) halasztott pontjától külön, az orkesztrátor „külön méri”).
 - **mi a hiba:** a H7451 4.5-ös Strong-glosszája („nyomorúság: kár”) a melléknévi tokeneknél is megjelenik.
 - **mért kiterjedés:** nem mérve (a forrásban nincs szám).
@@ -251,6 +268,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** `naplok/F241_K54_ujrameres_1_jelentes.md` „Halasztva a C5 utáni záró körbe”, 3. pont.
 
 ## v) N296 — a Thayer-normalizáló bekötése az olvasó-szerverbe
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad
 - **ok-azonosító:** nincs (folyamat-, bekötési tétel).
 - **mi a hiba:** a Thayer-normalizáló (DT1158/ab/ac/ad, K39/K42/K46) a lapgenben fut, az olvasó-szerver még a nyers Thayer-szöveget mutatja.
 - **mért kiterjedés:** nem mérve.
@@ -262,6 +280,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** `NYITOTT_FELADATOK.md` N296; `naplok/jegyzetek_2026-12-14/local_3067497c-3492-4566-a4d7-d23553ad0de3/SPEC_thayer_normalizalo.md` 320. sor.
 
 ## w) N298 — Thayer K40: 8 szórend-sor csak részben igazolt
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, összevonva: Ugyanaz a 8 sor, mint N298 (N298), amelyet a DT1204 szabályalapú szórendje túlhaladott.
 - **ok-azonosító:** nincs (a THAYER-FORRAS-OCR szórend-körének maradéka).
 - **mi a hiba:** G0190 sz4, G1067 sz2, G1303 sz6, G2212 sz4, G3152 sz2, G3788 sz2, G4369 sz4, G4750 sz3 szórend-javítása a Maculából csak részben igazolt (a G1067 az idióma-szokásra épül).
 - **mért kiterjedés:** 8 sor.
@@ -273,6 +292,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** `NYITOTT_FELADATOK.md` N298.
 
 ## x) N299 — K45 olvasói doboz: két mondat egymás után
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad
 - **ok-azonosító:** nincs (olvasói megjelenítés).
 - **mi a hiba:** ha a szó nyelvtani, és a szótár a verset jelentéspontba is sorolja (H3605 Józs 8:24, G1722 Gal 4:19), a doboz a két mondatot egymás után írja.
 - **mért kiterjedés:** 2 ismert hely a forrásban; a teljes szám nem mérve.
@@ -284,6 +304,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** `NYITOTT_FELADATOK.md` N299.
 
 ## y) N300 — a közös `pardes.db` újraépítése
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: Üzemeltetés, lapra nincs hatása.
 - **ok-azonosító:** nincs (üzemeltetés).
 - **mi a hiba:** a közös `pardes.db` (épült 2026-11-22) nélkülözi a `vers_szabaly_pont` és `vers_nyelvtani_lista` táblát és a két `ix_vers_szabaly_pont` indexet; ezért a `teszt_tervor.py` `test_sema_egyezik_az_adatbazissal`, a `teszt_tetelmerce.py` `test_t22` és a VPS-kapu „olvasó bekötés-összevetés” lépése piros a helyi/VPS gépen.
 - **mért kiterjedés:** 2 teszt és 1 kapulépés; a D31 szerint a VPS-DB (12-03) újraépítve, gépi őr (`db_friss_or.py`) készül (#1248); a helyi gép és az N300 szövege: nem mérve (az N300 sora még nyitott).
@@ -295,6 +316,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** `NYITOTT_FELADATOK.md` N300; `naplok/F241_IRANYITAS.md` D31 „VPS-DB”.
 
 ## z) K57 (c): a B19 referencia átállítása az új kiadott lapra
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, összevonva: adat/terv_lepesek.tsv KU1 („K57 (c): a B19 referenciája az új kiadott HAMART-lapra”, kiadás utáni lista z), F241-K57; függ: KI21).
 - **ok-azonosító:** nincs (folyamat; F241-K57).
 - **mi a hiba:** nem hiba; a kiadás után a lapszintű regresszió referenciáját az új kiadott lapra kell állítani (`--kiadas` mód), különben a hash-őr a régi referenciához mér.
 - **mért kiterjedés:** 1 lépés (HAMART-001; a C5-lista 2 kiadott lapot nevez: HAMART-001, ISTENTISZT-001).
@@ -306,6 +328,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** `naplok/jegyzetek_2026-12-14/local_795138f1-4f20-4234-8977-5fdb74366796/K54_K57_TERV.md` (2) (c) és „Közös sorrend”; `naplok/F241_IRANYITAS.md` K57 sor.
 
 ## aa) Görög nyelvtani lista — jóváhagyott, megvalósítása nem igazolt
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md aa): csak az olvasó versnézetét érinti, lapot nem; az olvasó újraíródik.
 - **ok-azonosító:** nincs (jóváhagyott munka, nem hiba).
 - **mi a hiba:** nem hiba; 6 szó glossza-bővítése (κατά „szerint, ellen, -nként”; ἐπί bővítés; περί „-ról, felől, -ért”; ἀλλά „hanem, de”; καί „és, is”; ἐν „-ban/-ben; által, -val”), és a διά és ὑπό eset szerinti szétválasztása (tárgyeset → Thayer-pont, `Macula_gorog.tsv` morfológia).
 - **mért kiterjedés:** 6 szó + 2 szétválasztás; lefedettség „~84,8 → 84,4%” (a forrás szóhasználatával). A mainen a keresett commit-nyom (görög/nyelvtani/glossza) nincs: a megvalósítás nem igazolt.
@@ -317,6 +340,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** `naplok/F241_IRANYITAS.md` D25 „Görög nyelvtani lista”.
 
 ## ab) F241-K33 — a 9.7 LXX-sorváltozat (ISTENTISZT, kárá)
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: a mai mondat igaz; a KU9 elvethető
 - **ok-azonosító:** nincs (új lapmondat, D7).
 - **mi a hiba:** nem hiba; a mintaív 9.7-e (I:1411/I:1435, kárá) új, pont nélküli LXX-sorváltozatot kér, és a cellában három görög szó áll (ἐπικαλέω, καλέω, βοάω).
 - **mért kiterjedés:** 1 lapmondat; a kárá LXX-cellájában 15/16 (a forrás szerint).
@@ -328,6 +352,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** `naplok/F241_IRANYITAS.md` „Nyitott kérdések” F241-K33; `naplok/F285_kerdes.md` F241-K33; `naplok/F285_jelentes.md` 40. sor.
 
 ## ac) F241-K53 — TEREMT-002 B76: kézi olvasói mondat
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: Ez a lap nincs a mai célok között.
 - **ok-azonosító:** nincs.
 - **mi a hiba:** a TEREMT-002 a B76-on áll; kézi olvasói mondat kell (F283); próza, a lap befagyasztott.
 - **mért kiterjedés:** nem mérve.
@@ -339,6 +364,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** `naplok/F241_IRANYITAS.md` „Nyitott kérdések” F241-K53.
 
 ## ad) F241-K52 — árva munkafák törlése (üzemeltetés)
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: Takarítás, a célhoz nem ad semmit.
 - **ok-azonosító:** nincs (üzemeltetés; rokon: i)).
 - **mi a hiba:** árva munkafák: `thayer-a10` (adag710), `competent-murdock`, `f275-sablon-osztalykapu`; a `betu-szin-valaszto` megtartandó (a távoli ág meglétét ellenőrizni). A törlés a szerkesztő szavát kéri.
 - **mért kiterjedés:** 3 munkafa; a mai állapot nem mérve (a sor 2026-12-12-i; a munkafa-lista az átadó szerint 45).
@@ -350,6 +376,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** `naplok/F241_IRANYITAS.md` „Nyitott kérdések” F241-K52.
 
 ## ae) TEREMT-001: nulláról újraírás és első kiadás (C5-T1 (a) esetén)
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, összevonva: Ugyanaz, mint az F239 (TEREMT-001 cikk nulláról és 1. kiadás, U7).
 - **ok-azonosító:** nincs (lap-tétel; TEREMT-001 küszöbös lap).
 - **mi a hiba:** nem hiba; a TEREMT-001 sosem jelent meg (nincs `kiadasok.tsv`-sora), a DT816 szerint új cikként, nulláról készül újra; a kézi próza 4.10–4.11 ellentmond a lap generált adatának (TEREMT 896, a h)-ban).
 - **mért kiterjedés:** 1 lap; 1 nyitott ellentmondás (TEREMT 896).
@@ -361,6 +388,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** `naplok/F241_C5_LISTA_2026-12-14.md` 1., 5.3; `naplok/F241_orkesztrator_atado_2026-12-14_delelott.md` 1., 5.
 
 ## af) C5-H3 (b): a hamis párhuzam példái kánoni rendben mind az 1Móz 1-ből jönnek
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: Nem téves, a változtatás új kérés volna.
 - **ok-azonosító:** nincs (jóváhagyott példakorlát, D25).
 - **mi a hiba:** a hamis párhuzam példái (HAMART-001 4.11: 1Móz 1:1, 1:2, 1:10…) kánoni rendben mind az 1Móz 1-ből jönnek, ami a szóalapú motívumnál „semmitmondó”.
 - **mért kiterjedés:** a HAMART 4.11 hamis párhuzam darabszáma 2310 → 2289; a példák száma és a kiválasztás nem mérve.
@@ -372,6 +400,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** `naplok/F241_C5_LISTA_2026-12-14.md` 5.1 C5-H3, 2.1 H11.
 
 ## ag) F241-K56 — a csere alapmódjának hatékonysága (három csere mérése)
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: Belső folyamatmérés.
 - **ok-azonosító:** nincs (folyamat).
 - **mi a hiba:** nem hiba; a repóbeli átadó és a `handoff:handoff` mutató alapmódjának hatékonyságát három csere mérésével kell ellenőrizni.
 - **mért kiterjedés:** két mért utód-sor áll (D29: ~125 ezer token, 0 kérdés, 3 pótolt tény; D30: ~131 ezer token, 0 kérdés, 3 pótolt tény; a délelőtti utód: ~131 ezer az első érdemi lépésig, 0 kérdés). A harmadik csere mérése a 3. csere után.
@@ -383,6 +412,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** `naplok/F241_IRANYITAS.md` „Nyitott kérdések” F241-K56; D29, D30 „K56” sorok.
 
 ## ah) H0259 domén-sorrend nem determinisztikus az olvasóban
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad
 - **ok-azonosító:** nincs (olvasó-szerver; hibaok-sor nem mérve).
 - **mi a hiba:** az olvasóban a /1Moz/1/5 oldalon a H0259 Quantity és Frequency sora futásonként más sorrendben jelenik meg; az olvasói mérce tesztje csak figyelmeztet.
 - **mért kiterjedés:** nem mérve (egy oldalon észlelve: /1Moz/1/5).
@@ -394,6 +424,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** a #1260 jelentése; `naplok/F241_IRANYITAS.md` D33.
 
 ## ai) teszt_ellenor_modell_or.py nem fut a CI-ben
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: Belső tesztlefedettség.
 - **ok-azonosító:** nincs (CI-lefedettség).
 - **mi a hiba:** a `teszt_ellenor_modell_or.py` teszt nem fut a CI-ben (korábbi hiány; a #1258 ellenőri megjegyzése).
 - **mért kiterjedés:** egy teszt; további nem mérve.
@@ -405,6 +436,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** a #1258 ellenőri megjegyzése; D33.
 
 ## aj) merge_kesz.py közvetlen hívásának kapuja
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: Munkarendi szabály, a lapokra nem hat.
 - **ok-azonosító:** nincs (folyamat, DT1071).
 - **mi a hiba:** a DT1071 szerint a `merge_kesz.py`-t alügynök hívja, de gépi kapu a közvetlen hívásra nincs; az orkesztrátor 3 közvetlen hívása átlépte (a #1258 B része).
 - **mért kiterjedés:** 3 közvetlen hívás (az átirat-ellenőrzés szerint).
@@ -438,6 +470,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** a pontcím-gazda és a #1266 ellenőrének jelentése; `naplok/F241_pontcim_glossza_1243_allapot_2026-12-14.md` (az ágon).
 
 ## am) a lapi pontcím-kapu nem fut a CI-ben
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: Belső kapu; maga a romlás külön tétel.
 - **ok-azonosító:** nincs (szabályhiány, CI-lefedettség).
 - **mi a hiba:** a lapi pontcím-kapu (`pontcim_mero.py --lapi --kapu`) nem fut a CI-ben, ezért a #1243 regressziója nem bukott el.
 - **mért kiterjedés:** egy kapu; további nem mérve.
@@ -460,12 +493,14 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** hibaok-kereső (Sonnet), 2026-12-15; a két olvasói átolvasás (`naplok/KULSO_CODEX_ANTROP-001_atolvasas_2026-12-14.md` 43., 51. sor).
 
 ## ao) a `proza_allitas.py` álpozitívja a tagadott szójelenlétre
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: Egy hamis riasztás, nem akadályoz.
 - **ok-azonosító:** nincs (új).
 - **mi a hiba:** a „föld szava … nem a lánc szava” fordulatból a föld lánc-szavának (adámá, H0127) jelenlétét olvassa ki, és ELTÉR-t ad egy olyan versre, amelyben a mondat épp a hiányát mondja ki (Zsolt 74:20, a K106 jóváhagyott első alakja).
 - **érinti-e a küszöbös lapokat:** nem blokkoló; az állításlista egy hamis jelzése.
 - **forrás:** `naplok/F241_KI12_jelentes.md` „Követő”; felvétel: a kapitány, 2026-12-20.
 
 ## ap) az elfogadott pontosságok lejárata (E51)
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, összevonva: adat/terv_lepesek.tsv KU6 (e → KI13 jelölt; a maradék teendő a lista ap) pontjában áll): a pontcim sorban az adat/szamlalo_meresek.tsv-ben ma sincs lejárat, két ok lejárata 241/KU6; a regex már javítva (szamlalo_pontossag.py:111).
 - **ok-azonosító:** `pontcim`, `BDB-GLOSSZA-ELSO-ALANY`, `SECE-HEBER-BETUCSERE`, `BDB-HIVATKOZAS-STRONG-NINCS`.
 - **mi a hiba:** nem hiba. Az E51 ezeken az okokon a küszöb alatti pontosságot elfogadva kezeli (pontcim 0,28, DT1215; a másik három 0,39 / 0,18 / 0,16, DT1226), lejárattal. A pontcim elfogadásának nincs lejárata, ezért a kapu FIGYELMEZTETÉST ad rá.
 - **teendő a KU6-ban:** (1) a pontcim `elfogadva` mezőjébe a lejárat (`lejárat: <szál>/<lépés>` vagy `N<szám>`), friss mérő TSV-vel (SEMA 2.101, diff-szabály); (2) a másik három ok lejárata `241/KU6`: a KU6 lezárása előtt a szűkítés (a KI16 családlistáján) elkészül, vagy új döntés kell, különben a KU6 lezárásakor az E51 HIBÁT ad.
@@ -501,6 +536,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** PR #1340; felvétel: a MiniMax-gazda, 2026-12-21.
 
 ## as) VERSSZAM: a fő BDB-ág MT-kulccsal keres a Károli-kulcsú TAHOT-ban
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: Csak elméleti kockázat egy mérőben.
 - **ok-azonosító:** `VERSSZAM-ELIRAS-IDEZET` (látens; a #1340 újraellenőrzése).
 - **mi a hiba:** a `eszkozok/d23_szamlalok.py` fő `bajos`-ciklusa (kb. 578. sor) a BDB-fej MT-versét a Károli-kulcsú TAHOT-ban keresi. Ahol az MT és a Károli számozás eltér, álpozitívot vagy álnegatívot adhat. Az örökölt ágat a #1340 már Károli-versre tette, a fő ágat nem.
 - **mért kiterjedés:** a három alaplap 13 Strongján ma csak a H7121 Hós 4:4-et adja, és az valódi; a teljes táblán nem mérve.
@@ -523,6 +559,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** PR #1340, újraellenőrzés; felvétel: a MiniMax-gazda, 2026-12-21.
 
 ## au) VERSSZAM: a 2.29 `poz` koordinátája +2-vel eltolódhat (H7225)
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: Nulla téves eredmény.
 - **ok-azonosító:** `VERSSZAM-ELIRAS-IDEZET` (látens).
 - **mi a hiba:** a fej-hatókör szabálya (`poz < a fejrész hossza`) a 2.29 `poz` mezőjét a nyers BDB-szöveghez méri.
   - 2003 sorban egyezik, 6 sorban (mind H7225) +2-vel elcsúszik, valószínűleg a `lapit` miatt.
@@ -535,6 +572,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** PR #1340, újraellenőrzés; felvétel: a MiniMax-gazda, 2026-12-21.
 
 ## av) A gazdaindító váz tervlépésnél az általános `/elteres` K-sort írja a terv ellenőrzési rendje helyett
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: Már egy másik feladat viszi.
 - **ok-azonosító:** nincs (folyamathiba; nem lapszöveg-ok).
 - **mi a hiba:** a `.claude/commands/gazda-indit.md` 7. pontja minden indításra ugyanazt a menetsort adja („újraellenőrzés a különbségre; a körkorlát az /elteres K-szabálya”).
   - Jóváhagyott terv lépésénél a terv saját ellenőrzési rendje az irányadó. Itt ez a `naplok/F241_KI16_TERV_2026-12-21.md` 6. pontja és a D46 4.: egy kör, újraellenőrzés nélkül, a bizonyíték a teszt és a számláló.
@@ -551,6 +589,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **előrehozva:** a szerkesztő, 2026-12-21: „Most csináljuk meg. A tervező tervezze meg Teams kivitelezésre. Ahogy az előző menetet is. A végrehajtást egy másik Kapitány intézi.”; „minden tételét”. Hely: KU12 (`naplok/F241_KU12_TERV_2026-12-21.md`; `naplok/F241_IRANYITAS.md` D54), task: KU12.2.
 
 ## aw) A `terv-futtat` skill taskindító módja a task-tábla soraiból
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: Már egy másik feladat viszi.
 - **ok-azonosító:** nincs (eszközhiány).
 - **mi a hiba:** a `.claude/commands/terv-futtat.md` és az `eszkozok/terv_futtat.py szabad` lépésszinten adja az indító mezőket. A task-tábla (`adat/terv_taskok.tsv`: `modell_effort`, `ellenorzo`, `irhato`, `fugg`) viszont egy gazda teljes indításához elég adatot hordoz. A 2026-12-21-i KI16-indításnál a kapitány kézzel állította össze a briefet. Négy hiba lett belőle:
   - az általános menetsor került a briefbe (av);
@@ -572,6 +611,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **előrehozva:** a szerkesztő, 2026-12-21: „Most csináljuk meg. A tervező tervezze meg Teams kivitelezésre. Ahogy az előző menetet is. A végrehajtást egy másik Kapitány intézi.”; „minden tételét”. Hely: KU12 (`naplok/F241_KU12_TERV_2026-12-21.md`; `naplok/F241_IRANYITAS.md` D54), task: KU12.3.
 
 ## ax) `terv_futtat.py kesz --pr <szám>`: a kész-jelölés alapja és munkafája magától
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: Már egy másik feladat viszi.
 - **ok-azonosító:** nincs (eszközhiány).
 - **mi a hiba:** a `kesz` parancs a munkafa és az `--alap` (alapból `origin/main`) különbségét veti össze a task `irhato` mezőjével.
   - A fő munkafából futtatva a nem követett régi fájlok „írhatón kívül” bukást adnak.
@@ -588,6 +628,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **előrehozva:** a szerkesztő, 2026-12-21: „Most csináljuk meg. A tervező tervezze meg Teams kivitelezésre. Ahogy az előző menetet is. A végrehajtást egy másik Kapitány intézi.”; „minden tételét”. Hely: KU12 (`naplok/F241_KU12_TERV_2026-12-21.md`; `naplok/F241_IRANYITAS.md` D54), task: KU12.1.
 
 ## ay) Kontextusbecslés, gépi erőforrás és a taskon belüli szétosztás a task-táblában; token-mérés
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: Már más feladatok viszik.
 - **ok-azonosító:** nincs (eszközhiány).
 - **mi a hiba:** a task-tábla nem mondja meg, mennyi kontextust visz egy task, és hogy kizárólagos gépi erőforrást (VPS-lapgen, nehéz helyi futás) használ-e.
   - A gazda csere-pontját és a párhuzamosan indítható taskokat ezért a kapitány fejből becsli.
@@ -606,6 +647,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** a tervező (Plan, xhigh) KU12-terve, 2026-12-21; a kapitány.
 
 ## az) A `hibaokok.tsv` `lanc_pont` értékkészletében nincs forrásréteg-érték
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: Belső besorolás, egyetlen sor.
 - **ok-azonosító:** PROZA-TENY.
 - **mi a hiba:** a SEMA 2.88 értékkészlete (`nyers` · `konverzio` · `tabla` · `generator`) a forrásprózában álló hibát nem tudja jelölni; a PROZA-TENY sora ezért `generator`, a `leiras` végén megjegyzéssel.
 - **mért kiterjedés:** 1 ok-sor.
@@ -616,6 +658,7 @@ Négy külön ok, egy-egy név szerint nyitott elemmel.
 - **forrás:** a KI16.5 mérő-gazda kérdése (#1360).
 
 ## ba) Az E56 kapunak nincs kijárata hibás alap-táblánál
+- **állapot (2026-12-22, KU6-takarítás):** lezárva, nem lesz rá szükség: Ma nulla eset.
 - **ok-azonosító:** nincs (kapu).
 - **mi a hiba:** hibás alap-tábla vagy hibás `kesz` esetén a javító PR is ugyanahhoz az alaphoz mérődik (`eszkozok/lap_hibaszam.py`, a #1359 Opus-körének E7-e).
 - **mért kiterjedés:** ma 0 eset (az alap-tábla hibátlan).

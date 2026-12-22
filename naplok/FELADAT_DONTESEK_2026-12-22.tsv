@@ -1,677 +1,677 @@
 # A szétszórt nyitott feladatok szerkesztői döntései (2026-12-22); alap: dad5838965f409ac01ca61256988411f99e0393b; forrás: a szerkesztő választása a döntési lapon, ill. „Igen. A táblában lévő ajánlásokat elfogadtam” (chat) a hat átnézett tételre | 2. kör: „Csak egy fület néztem át. A többin is elfogadom a javaslatokat - ahol mást nem jelöltem. Az olvasó felület kérdései szerintem törlendőek. Mert az újraírás mellet döntöttünk.” (chat, 2026-12-22); atnezes = nem volt javaslat, átnézés és ajánlás kell
-azonosito	nev	forras	dontes	megjegyzes	szerkeszto_szava
-NY26		NYITOTT_FELADATOK.md:26	nem_kell		elfogadott javaslat
-NY31		NYITOTT_FELADATOK.md:31	atnezes		
-NY32		NYITOTT_FELADATOK.md:32	atnezes		
-NY33		NYITOTT_FELADATOK.md:33	nem_kell		elfogadott javaslat
-NY35		NYITOTT_FELADATOK.md:35	kell		
-NY38		NYITOTT_FELADATOK.md:38	nem_kell		elfogadott javaslat
-NY51	N-F147a	NYITOTT_FELADATOK.md:51	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY52	N-F147b	NYITOTT_FELADATOK.md:52	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY55	N-F149b	NYITOTT_FELADATOK.md:55	kell		elfogadott javaslat
-NY57	N-F156b	NYITOTT_FELADATOK.md:57	kell		elfogadott javaslat
-NY58	N85	NYITOTT_FELADATOK.md:58	kell		elfogadott javaslat
-NY59	N87	NYITOTT_FELADATOK.md:59	kell		elfogadott javaslat
-NY60	N86	NYITOTT_FELADATOK.md:60	kell		elfogadott javaslat
-NY67	N-F94j	NYITOTT_FELADATOK.md:67	atnezes		
-NY68	N-F94k	NYITOTT_FELADATOK.md:68	atnezes		
-NY69	N-F131c	NYITOTT_FELADATOK.md:69	atnezes		
-NY70	N-F131d	NYITOTT_FELADATOK.md:70	nem_kell		elfogadott javaslat
-NY71	N-F131e	NYITOTT_FELADATOK.md:71	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY72	N-F131f	NYITOTT_FELADATOK.md:72	kell	az olvasó újraírásának követelménye	Ez az olvasó server feladata
-NY73	N-F131g	NYITOTT_FELADATOK.md:73	kell	az olvasó újraírásának követelménye	Ez az olvasó server feladata
-NY74	N-F131f	NYITOTT_FELADATOK.md:74	kell		elfogadott javaslat
-NY75	N-F131g	NYITOTT_FELADATOK.md:75	kell		elfogadott javaslat
-NY77	N-F131v	NYITOTT_FELADATOK.md:77	nem_kell		elfogadott javaslat
-NY78	N-F131w	NYITOTT_FELADATOK.md:78	kell		elfogadott javaslat
-NY81	N-F146a	NYITOTT_FELADATOK.md:81	atnezes		
-NY82	N-F132a	NYITOTT_FELADATOK.md:82	osszevonva	NY106 (N-F123d); a hiba nyitva marad a KIRALY-001 lap újraírásáig	
-NY83	N-F142a	NYITOTT_FELADATOK.md:83	atnezes		
-NY85	N-F55a	NYITOTT_FELADATOK.md:85	atnezes		
-NY87	N-F55b	NYITOTT_FELADATOK.md:87	kell		elfogadott javaslat
-NY89	N-F55c	NYITOTT_FELADATOK.md:89	kell		elfogadott javaslat
-NY93	N59	NYITOTT_FELADATOK.md:93	kell		elfogadott javaslat
-NY97	N61	NYITOTT_FELADATOK.md:97	atnezes		
-NY100	N-F148a	NYITOTT_FELADATOK.md:100	atnezes		
-NY101	N-F148b	NYITOTT_FELADATOK.md:101	atnezes		
-NY102	N-F148c	NYITOTT_FELADATOK.md:102	kell		elfogadott javaslat
-NY103	N-F148d	NYITOTT_FELADATOK.md:103	nem_kell		elfogadott javaslat
-NY104	N-F148e	NYITOTT_FELADATOK.md:104	kell		
-NY105	N-F123c	NYITOTT_FELADATOK.md:105	kell		elfogadott javaslat
-NY106	N-F123d	NYITOTT_FELADATOK.md:106	kell	a KIRALY-001 lap újraírásáig vár	
-NY108	N-F127b	NYITOTT_FELADATOK.md:108	nem_kell		elfogadott javaslat
-NY111	N-F119a	NYITOTT_FELADATOK.md:111	nem_kell		elfogadott javaslat
-NY113	N-F76d	NYITOTT_FELADATOK.md:113	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY115	N-F76f	NYITOTT_FELADATOK.md:115	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY116	N-F76g	NYITOTT_FELADATOK.md:116	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY117	N-F76h	NYITOTT_FELADATOK.md:117	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY118	N-F76j	NYITOTT_FELADATOK.md:118	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY119	N-F76i	NYITOTT_FELADATOK.md:119	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY120	N-F76k	NYITOTT_FELADATOK.md:120	atnezes		
-NY121	N-F76l	NYITOTT_FELADATOK.md:121	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY122	N-F76m	NYITOTT_FELADATOK.md:122	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY123	N-F76n	NYITOTT_FELADATOK.md:123	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY124	N-F76a	NYITOTT_FELADATOK.md:124	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY125	N-F76q	NYITOTT_FELADATOK.md:125	nem_kell		elfogadott javaslat
-NY126	N-F11d	NYITOTT_FELADATOK.md:126	nem_kell		elfogadott javaslat
-NY128	N-F76b	NYITOTT_FELADATOK.md:128	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY129	N-F93a	NYITOTT_FELADATOK.md:129	nem_kell		elfogadott javaslat
-NY130	N-F93b	NYITOTT_FELADATOK.md:130	atnezes		
-NY131	N-F93c	NYITOTT_FELADATOK.md:131	nem_kell		elfogadott javaslat
-NY132	N-F89a	NYITOTT_FELADATOK.md:132	kell		elfogadott javaslat
-NY133	N-F91b	NYITOTT_FELADATOK.md:133	atnezes		
-NY134	N-F91a	NYITOTT_FELADATOK.md:134	atnezes		
-NY135	N-F94h	NYITOTT_FELADATOK.md:135	atnezes		
-NY136	N-F94g	NYITOTT_FELADATOK.md:136	atnezes		
-NY137	N-F94f	NYITOTT_FELADATOK.md:137	nem_kell		elfogadott javaslat
-NY139	N-F94a	NYITOTT_FELADATOK.md:139	nem_kell		elfogadott javaslat
-NY141	N-F94c	NYITOTT_FELADATOK.md:141	kell		elfogadott javaslat
-NY142	N-F94d	NYITOTT_FELADATOK.md:142	nem_kell		elfogadott javaslat
-NY143	N-F92a	NYITOTT_FELADATOK.md:143	nem_kell		elfogadott javaslat
-NY144	N-F97a	NYITOTT_FELADATOK.md:144	nem_kell		elfogadott javaslat
-NY145	N-F99c	NYITOTT_FELADATOK.md:145	nem_kell		elfogadott javaslat
-NY147	N-F99b	NYITOTT_FELADATOK.md:147	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY148	N-F99d	NYITOTT_FELADATOK.md:148	kell		elfogadott javaslat
-NY149	N-F99e	NYITOTT_FELADATOK.md:149	kell		elfogadott javaslat
-NY150	N-F79b	NYITOTT_FELADATOK.md:150	atnezes		
-NY152	N-F87a	NYITOTT_FELADATOK.md:152	kell		elfogadott javaslat
-NY153	N-F87b	NYITOTT_FELADATOK.md:153	atnezes		
-NY154	N-F87c	NYITOTT_FELADATOK.md:154	kell		elfogadott javaslat
-NY155	N-F80a	NYITOTT_FELADATOK.md:155	nem_kell		elfogadott javaslat
-NY156	N-F23a	NYITOTT_FELADATOK.md:156	nem_kell		elfogadott javaslat
-NY157	N-F23b	NYITOTT_FELADATOK.md:157	atnezes		
-NY158	N-F23c	NYITOTT_FELADATOK.md:158	atnezes		
-NY159	N-F65b	NYITOTT_FELADATOK.md:159	kell		elfogadott javaslat
-NY162	N-F22e	NYITOTT_FELADATOK.md:162	nem_kell		elfogadott javaslat
-NY163	N-F22f	NYITOTT_FELADATOK.md:163	nem_kell		elfogadott javaslat
-NY164	N-F65a	NYITOTT_FELADATOK.md:164	atnezes		
-NY165	N-F61a	NYITOTT_FELADATOK.md:165	nem_kell		elfogadott javaslat
-NY167	N-F54a	NYITOTT_FELADATOK.md:167	nem_kell		elfogadott javaslat
-NY168	N-F62a	NYITOTT_FELADATOK.md:168	kell		elfogadott javaslat
-NY169	N-F62b	NYITOTT_FELADATOK.md:169	nem_kell		elfogadott javaslat
-NY170	N-F62c	NYITOTT_FELADATOK.md:170	nem_kell		elfogadott javaslat
-NY171	N-F63a	NYITOTT_FELADATOK.md:171	kell		elfogadott javaslat
-NY172	N-F63b	NYITOTT_FELADATOK.md:172	kell		elfogadott javaslat
-NY173	N-F63c	NYITOTT_FELADATOK.md:173	kell		elfogadott javaslat
-NY174	N-F63d	NYITOTT_FELADATOK.md:174	atnezes		
-NY177	N-F85b	NYITOTT_FELADATOK.md:177	kell		elfogadott javaslat
-NY179	N-F85e	NYITOTT_FELADATOK.md:179	nem_kell		elfogadott javaslat
-NY181	N-F85f	NYITOTT_FELADATOK.md:181	kell		elfogadott javaslat
-NY185	N-F85a	NYITOTT_FELADATOK.md:185	kell		elfogadott javaslat
-NY189	N-F09a	NYITOTT_FELADATOK.md:189	kell		elfogadott javaslat
-NY191	N-F09b	NYITOTT_FELADATOK.md:191	nem_kell		elfogadott javaslat
-NY193	N-F09c	NYITOTT_FELADATOK.md:193	kell		elfogadott javaslat
-NY195	N-F09d	NYITOTT_FELADATOK.md:195	nem_kell		elfogadott javaslat
-NY197	N-F09e	NYITOTT_FELADATOK.md:197	nem_kell		elfogadott javaslat
-NY202	N-F114a	NYITOTT_FELADATOK.md:202	atnezes		
-NY203	N-F114b	NYITOTT_FELADATOK.md:203	kell		elfogadott javaslat
-NY204	N-F117b	NYITOTT_FELADATOK.md:204	nem_kell		elfogadott javaslat
-NY205	N-F117c	NYITOTT_FELADATOK.md:205	atnezes		
-NY206	N-F117a	NYITOTT_FELADATOK.md:206	kell		elfogadott javaslat
-NY207	N-F120a	NYITOTT_FELADATOK.md:207	kell		elfogadott javaslat
-NY208	N-F120b	NYITOTT_FELADATOK.md:208	nem_kell		elfogadott javaslat
-NY209	N-F120c	NYITOTT_FELADATOK.md:209	nem_kell		elfogadott javaslat
-NY210	N-F117d	NYITOTT_FELADATOK.md:210	nem_kell		elfogadott javaslat
-NY211	N-F118a	NYITOTT_FELADATOK.md:211	atnezes		
-NY212	N-F11d	NYITOTT_FELADATOK.md:212	kell		elfogadott javaslat
-NY213	N-F11f	NYITOTT_FELADATOK.md:213	nem_kell		
-NY214	N-F107a	NYITOTT_FELADATOK.md:214	kell		elfogadott javaslat
-NY215	N-F107b	NYITOTT_FELADATOK.md:215	nem_kell		elfogadott javaslat
-NY216	N-F107c	NYITOTT_FELADATOK.md:216	atnezes		
-NY218	N-F09h	NYITOTT_FELADATOK.md:218	nem_kell		elfogadott javaslat
-NY222	N-F113a	NYITOTT_FELADATOK.md:222	atnezes		
-NY223	N-F112a	NYITOTT_FELADATOK.md:223	nem_kell		elfogadott javaslat
-NY225	N-F72a	NYITOTT_FELADATOK.md:225	kell		elfogadott javaslat
-NY237		NYITOTT_FELADATOK.md:237	kell		elfogadott javaslat
-NY239		NYITOTT_FELADATOK.md:239	kell		elfogadott javaslat
-NY240		NYITOTT_FELADATOK.md:240	atnezes		
-NY241		NYITOTT_FELADATOK.md:241	nem_kell		elfogadott javaslat
-NY242		NYITOTT_FELADATOK.md:242	nem_kell		elfogadott javaslat
-NY243		NYITOTT_FELADATOK.md:243	nem_kell		elfogadott javaslat
-NY244		NYITOTT_FELADATOK.md:244	kell		elfogadott javaslat
-NY245		NYITOTT_FELADATOK.md:245	kell		elfogadott javaslat
-NY246		NYITOTT_FELADATOK.md:246	atnezes		
-NY247		NYITOTT_FELADATOK.md:247	atnezes		
-NY248		NYITOTT_FELADATOK.md:248	nem_kell		elfogadott javaslat
-NY249		NYITOTT_FELADATOK.md:249	nem_kell		elfogadott javaslat
-NY250		NYITOTT_FELADATOK.md:250	kell		elfogadott javaslat
-NY251		NYITOTT_FELADATOK.md:251	atnezes		
-NY252		NYITOTT_FELADATOK.md:252	tulhaladott	a rokon motívumnak saját táblája van (DT277), a formula a lap elején áll	Nem tudom milyen előny mellet vettük fel
-NY253	N5	NYITOTT_FELADATOK.md:253	atnezes		
-NY255		NYITOTT_FELADATOK.md:255	atnezes		
-NY256	N-F12a	NYITOTT_FELADATOK.md:256	kell		elfogadott javaslat
-NY257	N-F12b	NYITOTT_FELADATOK.md:257	kell		elfogadott javaslat
-NY258	N-F12c	NYITOTT_FELADATOK.md:258	kell		
-NY259	N-F12d	NYITOTT_FELADATOK.md:259	nem_kell		elfogadott javaslat
-NY261	N-F12f	NYITOTT_FELADATOK.md:261	kell		elfogadott javaslat
-NY262	N-F12g	NYITOTT_FELADATOK.md:262	kell		elfogadott javaslat
-NY263	N-F12h	NYITOTT_FELADATOK.md:263	kell		elfogadott javaslat
-NY264	N-F12i	NYITOTT_FELADATOK.md:264	kell		
-NY266	N7	NYITOTT_FELADATOK.md:266	nem_kell		elfogadott javaslat
-NY277	N8	NYITOTT_FELADATOK.md:277	nem_kell		elfogadott javaslat
-NY283	N9	NYITOTT_FELADATOK.md:283	nem_kell		elfogadott javaslat
-NY290	N10	NYITOTT_FELADATOK.md:290	nem_kell		elfogadott javaslat
-NY299	N11	NYITOTT_FELADATOK.md:299	nem_kell		elfogadott javaslat
-NY307	N12	NYITOTT_FELADATOK.md:307	nem_kell		elfogadott javaslat
-NY328	N14	NYITOTT_FELADATOK.md:328	nem_kell		elfogadott javaslat
-NY353	N15	NYITOTT_FELADATOK.md:353	nem_kell		elfogadott javaslat
-NY399	N16	NYITOTT_FELADATOK.md:399	nem_kell		elfogadott javaslat
-NY417	N17	NYITOTT_FELADATOK.md:417	atnezes		
-NY447	N18	NYITOTT_FELADATOK.md:447	nem_kell		elfogadott javaslat
-NY461	N19	NYITOTT_FELADATOK.md:461	nem_kell		elfogadott javaslat
-NY478	N20	NYITOTT_FELADATOK.md:478	nem_kell		elfogadott javaslat
-NY483	N21	NYITOTT_FELADATOK.md:483	kell		elfogadott javaslat
-NY489	N22	NYITOTT_FELADATOK.md:489	kell		elfogadott javaslat
-NY497	N23	NYITOTT_FELADATOK.md:497	nem_kell		elfogadott javaslat
-NY503	N24	NYITOTT_FELADATOK.md:503	nem_kell		elfogadott javaslat
-NY509	N25	NYITOTT_FELADATOK.md:509	kell		
-NY516	N26	NYITOTT_FELADATOK.md:516	nem_kell		elfogadott javaslat
-NY530	N45	NYITOTT_FELADATOK.md:530	atnezes		
-NY532	N28	NYITOTT_FELADATOK.md:532	nem_kell		elfogadott javaslat
-NY538	N31	NYITOTT_FELADATOK.md:538	nem_kell		elfogadott javaslat
-NY547	N32	NYITOTT_FELADATOK.md:547	kell		elfogadott javaslat
-NY558	N33	NYITOTT_FELADATOK.md:558	kell		elfogadott javaslat
-NY569	N35	NYITOTT_FELADATOK.md:569	atnezes		
-NY579	N36	NYITOTT_FELADATOK.md:579	nem_kell		elfogadott javaslat
-NY591	N37	NYITOTT_FELADATOK.md:591	nem_kell		elfogadott javaslat
-NY616	N39	NYITOTT_FELADATOK.md:616	kell		elfogadott javaslat
-NY629	N40	NYITOTT_FELADATOK.md:629	kell		elfogadott javaslat
-NY635	N41	NYITOTT_FELADATOK.md:635	kell		elfogadott javaslat
-NY644	N42	NYITOTT_FELADATOK.md:644	kell		elfogadott javaslat
-NY653	N-F33a	NYITOTT_FELADATOK.md:653	kell		elfogadott javaslat
-NY654	N-F33b	NYITOTT_FELADATOK.md:654	atnezes		
-NY655	N43	NYITOTT_FELADATOK.md:655	nem_kell		elfogadott javaslat
-NY663	N44	NYITOTT_FELADATOK.md:663	nem_kell		elfogadott javaslat
-NY672	N46	NYITOTT_FELADATOK.md:672	atnezes		
-NY685	N-F08a	NYITOTT_FELADATOK.md:685	kell		elfogadott javaslat
-NY693	N-F08b	NYITOTT_FELADATOK.md:693	kell		elfogadott javaslat
-NY701	N-F46a	NYITOTT_FELADATOK.md:701	kell		elfogadott javaslat
-NY724	N-F46b	NYITOTT_FELADATOK.md:724	kell		elfogadott javaslat
-NY731	N47	NYITOTT_FELADATOK.md:731	nem_kell		elfogadott javaslat
-NY738	N-F21	NYITOTT_FELADATOK.md:738	kell		elfogadott javaslat
-NY744	N-F22a	NYITOTT_FELADATOK.md:744	atnezes		
-NY747	N-F22b	NYITOTT_FELADATOK.md:747	nem_kell		elfogadott javaslat
-NY751	N-F17a	NYITOTT_FELADATOK.md:751	atnezes		
-NY754	N-F17b	NYITOTT_FELADATOK.md:754	nem_kell		elfogadott javaslat
-NY757	N-F35a	NYITOTT_FELADATOK.md:757	nem_kell		elfogadott javaslat
-NY760	N-F41a	NYITOTT_FELADATOK.md:760	kell		elfogadott javaslat
-NY762	N-F41b	NYITOTT_FELADATOK.md:762	nem_kell		elfogadott javaslat
-NY764	N-F41d	NYITOTT_FELADATOK.md:764	atnezes		
-NY767	N-F41g	NYITOTT_FELADATOK.md:767	atnezes		
-NY769	N-F41h	NYITOTT_FELADATOK.md:769	atnezes		
-NY772	N-F38a	NYITOTT_FELADATOK.md:772	nem_kell		elfogadott javaslat
-NY775	N-F38b	NYITOTT_FELADATOK.md:775	nem_kell		elfogadott javaslat
-NY778	N-F38c	NYITOTT_FELADATOK.md:778	nem_kell		elfogadott javaslat
-NY781	N53	NYITOTT_FELADATOK.md:781	atnezes		
-NY784	N-F53d	NYITOTT_FELADATOK.md:784	nem_kell		elfogadott javaslat
-NY787	N48	NYITOTT_FELADATOK.md:787	nem_kell		elfogadott javaslat
-NY789	N49	NYITOTT_FELADATOK.md:789	nem_kell		elfogadott javaslat
-NY791	N50	NYITOTT_FELADATOK.md:791	nem_kell		elfogadott javaslat
-NY793	N51	NYITOTT_FELADATOK.md:793	nem_kell		elfogadott javaslat
-NY795	N54	NYITOTT_FELADATOK.md:795	kell		elfogadott javaslat
-NY798	N78	NYITOTT_FELADATOK.md:798	nem_kell		elfogadott javaslat
-NY799	N79	NYITOTT_FELADATOK.md:799	nem_kell		elfogadott javaslat
-NY800	N80	NYITOTT_FELADATOK.md:800	nem_kell		elfogadott javaslat
-NY801	N81	NYITOTT_FELADATOK.md:801	kell		elfogadott javaslat
-NY802	N82	NYITOTT_FELADATOK.md:802	nem_kell		elfogadott javaslat
-NY804	N84	NYITOTT_FELADATOK.md:804	nem_kell		elfogadott javaslat
-NY805	N85	NYITOTT_FELADATOK.md:805	nem_kell		elfogadott javaslat
-NY806	N86	NYITOTT_FELADATOK.md:806	atnezes		
-NY807	N87	NYITOTT_FELADATOK.md:807	nem_kell		elfogadott javaslat
-NY808	N88	NYITOTT_FELADATOK.md:808	kell		elfogadott javaslat
-NY809	N89	NYITOTT_FELADATOK.md:809	kell		elfogadott javaslat
-NY810	N90	NYITOTT_FELADATOK.md:810	kell		elfogadott javaslat
-NY811	N91	NYITOTT_FELADATOK.md:811	kell		elfogadott javaslat
-NY812	N92	NYITOTT_FELADATOK.md:812	nem_kell		elfogadott javaslat
-NY813	N93	NYITOTT_FELADATOK.md:813	atnezes		
-NY814	N94	NYITOTT_FELADATOK.md:814	atnezes		
-NY815	N95	NYITOTT_FELADATOK.md:815	nem_kell		elfogadott javaslat
-NY816	N96	NYITOTT_FELADATOK.md:816	nem_kell		elfogadott javaslat
-NY817	N97	NYITOTT_FELADATOK.md:817	nem_kell		elfogadott javaslat
-NY818	N98	NYITOTT_FELADATOK.md:818	nem_kell		elfogadott javaslat
-NY819	N111	NYITOTT_FELADATOK.md:819	kell		elfogadott javaslat
-NY820	N112	NYITOTT_FELADATOK.md:820	kell		elfogadott javaslat
-NY821	N113	NYITOTT_FELADATOK.md:821	kell		elfogadott javaslat
-NY822	N114	NYITOTT_FELADATOK.md:822	kell		elfogadott javaslat
-NY823	N115	NYITOTT_FELADATOK.md:823	kell		elfogadott javaslat
-NY824	N-F181a	NYITOTT_FELADATOK.md:824	kell		elfogadott javaslat
-NY825	N-F123jc	NYITOTT_FELADATOK.md:825	kell		elfogadott javaslat
-NY826	N-F123ta	NYITOTT_FELADATOK.md:826	kell		
-NY827	N-F123tb	NYITOTT_FELADATOK.md:827	kell		elfogadott javaslat
-NY828	N-F123tc	NYITOTT_FELADATOK.md:828	nem_kell		elfogadott javaslat
-NY829	N-F163a	NYITOTT_FELADATOK.md:829	nem_kell		elfogadott javaslat
-NY830	N-F163b	NYITOTT_FELADATOK.md:830	nem_kell		elfogadott javaslat
-NY831	N-F163c	NYITOTT_FELADATOK.md:831	atnezes		
-NY832	N-F170a	NYITOTT_FELADATOK.md:832	nem_kell		elfogadott javaslat
-NY833	N-F170b	NYITOTT_FELADATOK.md:833	nem_kell		elfogadott javaslat
-NY834	N-F172a	NYITOTT_FELADATOK.md:834	kell		elfogadott javaslat
-NY835	N-F172b	NYITOTT_FELADATOK.md:835	kell		elfogadott javaslat
-NY836	N-F172c	NYITOTT_FELADATOK.md:836	nem_kell		elfogadott javaslat
-NY837	N-F170c	NYITOTT_FELADATOK.md:837	atnezes		
-NY838	N-F170d	NYITOTT_FELADATOK.md:838	nem_kell		elfogadott javaslat
-NY839	N-F170e	NYITOTT_FELADATOK.md:839	nem_kell		elfogadott javaslat
-NY840	N-F170f	NYITOTT_FELADATOK.md:840	nem_kell		elfogadott javaslat
-NY841	N-F176a	NYITOTT_FELADATOK.md:841	kell		elfogadott javaslat
-NY842	N-F176b	NYITOTT_FELADATOK.md:842	kell		elfogadott javaslat
-NY843	N-F176c	NYITOTT_FELADATOK.md:843	nem_kell		elfogadott javaslat
-NY844	N-F179a	NYITOTT_FELADATOK.md:844	nem_kell		elfogadott javaslat
-NY845	N-F123ha	NYITOTT_FELADATOK.md:845	atnezes		
-NY846	N-F123hb	NYITOTT_FELADATOK.md:846	nem_kell		elfogadott javaslat
-NY847	N116	NYITOTT_FELADATOK.md:847	nem_kell		elfogadott javaslat
-NY848	N-F178a	NYITOTT_FELADATOK.md:848	kell		elfogadott javaslat
-NY849	N-F178b	NYITOTT_FELADATOK.md:849	kell		elfogadott javaslat
-NY850	N-F177a	NYITOTT_FELADATOK.md:850	kell		elfogadott javaslat
-NY853	N-F166b	NYITOTT_FELADATOK.md:853	nem_kell		elfogadott javaslat
-NY854	N99	NYITOTT_FELADATOK.md:854	kell		elfogadott javaslat
-NY858	N103	NYITOTT_FELADATOK.md:858	kell		elfogadott javaslat
-NY859	N104	NYITOTT_FELADATOK.md:859	kell		elfogadott javaslat
-NY860	N105	NYITOTT_FELADATOK.md:860	nem_kell		elfogadott javaslat
-NY861	N106	NYITOTT_FELADATOK.md:861	kell		elfogadott javaslat
-NY863	N-F184b	NYITOTT_FELADATOK.md:863	nem_kell		elfogadott javaslat
-NY864	N-F184c	NYITOTT_FELADATOK.md:864	nem_kell		elfogadott javaslat
-NY865	N-F184d	NYITOTT_FELADATOK.md:865	nem_kell		elfogadott javaslat
-NY866	N107	NYITOTT_FELADATOK.md:866	kell		elfogadott javaslat
-NY867	N108	NYITOTT_FELADATOK.md:867	kell		elfogadott javaslat
-NY868	N109	NYITOTT_FELADATOK.md:868	kell		elfogadott javaslat
-NY869	N110	NYITOTT_FELADATOK.md:869	nem_kell		elfogadott javaslat
-NY872	N-F181d	NYITOTT_FELADATOK.md:872	kell		elfogadott javaslat
-NY874	N119	NYITOTT_FELADATOK.md:874	kell		elfogadott javaslat
-NY877	N122	NYITOTT_FELADATOK.md:877	kell		elfogadott javaslat
-NY878	N123	NYITOTT_FELADATOK.md:878	atnezes		
-NY881	N125	NYITOTT_FELADATOK.md:881	atnezes		
-NY882	N126	NYITOTT_FELADATOK.md:882	kell		elfogadott javaslat
-NY883	N127	NYITOTT_FELADATOK.md:883	nem_kell		elfogadott javaslat
-NY885	N129	NYITOTT_FELADATOK.md:885	nem_kell		elfogadott javaslat
-NY886	N130	NYITOTT_FELADATOK.md:886	nem_kell		elfogadott javaslat
-NY887	N131	NYITOTT_FELADATOK.md:887	nem_kell		elfogadott javaslat
-NY888	N132	NYITOTT_FELADATOK.md:888	nem_kell		elfogadott javaslat
-NY889	N133	NYITOTT_FELADATOK.md:889	nem_kell		elfogadott javaslat
-NY890	N134	NYITOTT_FELADATOK.md:890	nem_kell		elfogadott javaslat
-NY891	N135	NYITOTT_FELADATOK.md:891	nem_kell		elfogadott javaslat
-NY892	N136	NYITOTT_FELADATOK.md:892	nem_kell		elfogadott javaslat
-NY893	N137	NYITOTT_FELADATOK.md:893	kell		elfogadott javaslat
-NY895	N138	NYITOTT_FELADATOK.md:895	kesz	a váltás megtörtént (#185, DT726)	Nem tudom milyen megfontolásból vettük fel
-NY896	N139	NYITOTT_FELADATOK.md:896	kell		elfogadott javaslat
-NY897	N140	NYITOTT_FELADATOK.md:897	nem_kell		elfogadott javaslat
-NY899	N142	NYITOTT_FELADATOK.md:899	kell		elfogadott javaslat
-NY900	N-F191a	NYITOTT_FELADATOK.md:900	atnezes		
-NY901	N-F191b	NYITOTT_FELADATOK.md:901	kell		elfogadott javaslat
-NY903	N-F191d	NYITOTT_FELADATOK.md:903	atnezes		
-NY904	N144	NYITOTT_FELADATOK.md:904	nem_kell		elfogadott javaslat
-NY905	N145	NYITOTT_FELADATOK.md:905	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY906	N146	NYITOTT_FELADATOK.md:906	kell		elfogadott javaslat
-NY908	N148	NYITOTT_FELADATOK.md:908	nem_kell		elfogadott javaslat
-NY909	N149	NYITOTT_FELADATOK.md:909	kell		elfogadott javaslat
-NY910	N150	NYITOTT_FELADATOK.md:910	nem_kell		elfogadott javaslat
-NY911	N151	NYITOTT_FELADATOK.md:911	nem_kell		elfogadott javaslat
-NY912	N152	NYITOTT_FELADATOK.md:912	atnezes		
-NY913	N156	NYITOTT_FELADATOK.md:913	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY915	N165	NYITOTT_FELADATOK.md:915	kell		
-NY916	N-F196b	NYITOTT_FELADATOK.md:916	kell		elfogadott javaslat
-NY917	N-F196c	NYITOTT_FELADATOK.md:917	atnezes		
-NY918	N-F196d	NYITOTT_FELADATOK.md:918	nem_kell		elfogadott javaslat
-NY921	N-F183c	NYITOTT_FELADATOK.md:921	kell		elfogadott javaslat
-NY922	N-F197a	NYITOTT_FELADATOK.md:922	nem_kell		elfogadott javaslat
-NY923	N-F197b	NYITOTT_FELADATOK.md:923	nem_kell		elfogadott javaslat
-NY924	N157	NYITOTT_FELADATOK.md:924	atnezes		
-NY925	N158	NYITOTT_FELADATOK.md:925	kell		elfogadott javaslat
-NY926	N-F200a	NYITOTT_FELADATOK.md:926	kell		elfogadott javaslat
-NY927	N-F200b	NYITOTT_FELADATOK.md:927	kell		elfogadott javaslat
-NY928	N-F200c	NYITOTT_FELADATOK.md:928	nem_kell		elfogadott javaslat
-NY929	N-F200d	NYITOTT_FELADATOK.md:929	atnezes		
-NY930	N-F204a	NYITOTT_FELADATOK.md:930	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY932	N-F206b	NYITOTT_FELADATOK.md:932	kell		elfogadott javaslat
-NY933	N-F207a	NYITOTT_FELADATOK.md:933	kell		elfogadott javaslat
-NY934	N-F207b	NYITOTT_FELADATOK.md:934	kell		elfogadott javaslat
-NY935	N-F207c	NYITOTT_FELADATOK.md:935	kell		elfogadott javaslat
-NY936	N-F207d	NYITOTT_FELADATOK.md:936	kell		elfogadott javaslat
-NY937	N-F207e	NYITOTT_FELADATOK.md:937	atnezes		
-NY938	N-F174a	NYITOTT_FELADATOK.md:938	kell		elfogadott javaslat
-NY939	N-F174b	NYITOTT_FELADATOK.md:939	nem_kell		elfogadott javaslat
-NY940	N159	NYITOTT_FELADATOK.md:940	nem_kell		elfogadott javaslat
-NY941	N160	NYITOTT_FELADATOK.md:941	nem_kell		elfogadott javaslat
-NY942	N161	NYITOTT_FELADATOK.md:942	kell		elfogadott javaslat
-NY943	N162	NYITOTT_FELADATOK.md:943	atnezes		
-NY944	N163	NYITOTT_FELADATOK.md:944	nem_kell		elfogadott javaslat
-NY945	N164	NYITOTT_FELADATOK.md:945	nem_kell		elfogadott javaslat
-NY946	N165	NYITOTT_FELADATOK.md:946	nem_kell		elfogadott javaslat
-NY947	N166	NYITOTT_FELADATOK.md:947	kell		elfogadott javaslat
-NY948	N167	NYITOTT_FELADATOK.md:948	kell		elfogadott javaslat
-NY949	N168	NYITOTT_FELADATOK.md:949	kell		elfogadott javaslat
-NY950	N169	NYITOTT_FELADATOK.md:950	nem_kell		elfogadott javaslat
-NY952	N170	NYITOTT_FELADATOK.md:952	nem_kell		elfogadott javaslat
-NY953	N-F203a	NYITOTT_FELADATOK.md:953	nem_kell		elfogadott javaslat
-NY954	N-F203b	NYITOTT_FELADATOK.md:954	kell		elfogadott javaslat
-NY955	N-F203c	NYITOTT_FELADATOK.md:955	nem_kell		elfogadott javaslat
-NY956	N-F203d	NYITOTT_FELADATOK.md:956	nem_kell		elfogadott javaslat
-NY957	N-F203e	NYITOTT_FELADATOK.md:957	kell		elfogadott javaslat
-NY958	N-F175a	NYITOTT_FELADATOK.md:958	nem_kell		elfogadott javaslat
-NY959	N-F175b	NYITOTT_FELADATOK.md:959	atnezes		
-NY960	N-F175c	NYITOTT_FELADATOK.md:960	kell		elfogadott javaslat
-NY961	N171	NYITOTT_FELADATOK.md:961	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY962	N172	NYITOTT_FELADATOK.md:962	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY963	N173	NYITOTT_FELADATOK.md:963	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY964	N174	NYITOTT_FELADATOK.md:964	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY965	N175	NYITOTT_FELADATOK.md:965	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY966	N176	NYITOTT_FELADATOK.md:966	kell		elfogadott javaslat
-NY967	N177	NYITOTT_FELADATOK.md:967	nem_kell		elfogadott javaslat
-NY968	N-F212a	NYITOTT_FELADATOK.md:968	kell		elfogadott javaslat
-NY969	N-F212b	NYITOTT_FELADATOK.md:969	kell		elfogadott javaslat
-NY970	N-F212c	NYITOTT_FELADATOK.md:970	kell		elfogadott javaslat
-NY971	N178	NYITOTT_FELADATOK.md:971	kell		elfogadott javaslat
-NY972	N-F216a	NYITOTT_FELADATOK.md:972	nem_kell		elfogadott javaslat
-NY973	N179	NYITOTT_FELADATOK.md:973	kell		elfogadott javaslat
-NY974	N180	NYITOTT_FELADATOK.md:974	kell		elfogadott javaslat
-NY976	N181	NYITOTT_FELADATOK.md:976	kell		elfogadott javaslat
-NY977	N182	NYITOTT_FELADATOK.md:977	kell		elfogadott javaslat
-NY978	N183	NYITOTT_FELADATOK.md:978	kell		elfogadott javaslat
-NY979	N184	NYITOTT_FELADATOK.md:979	kell		elfogadott javaslat
-NY981	N185	NYITOTT_FELADATOK.md:981	kell		elfogadott javaslat
-NY982	N186	NYITOTT_FELADATOK.md:982	kell		elfogadott javaslat
-NY983	N-F177a	NYITOTT_FELADATOK.md:983	atnezes		
-NY984	N-F175d	NYITOTT_FELADATOK.md:984	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY985	N-F175e	NYITOTT_FELADATOK.md:985	nem_kell		elfogadott javaslat
-NY986	N-F220a	NYITOTT_FELADATOK.md:986	kell		elfogadott javaslat
-NY987	N-F220b	NYITOTT_FELADATOK.md:987	nem_kell		elfogadott javaslat
-NY988	N-F220c	NYITOTT_FELADATOK.md:988	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY989	N-F220d	NYITOTT_FELADATOK.md:989	kell		elfogadott javaslat
-NY990	N-F220e	NYITOTT_FELADATOK.md:990	nem_kell		elfogadott javaslat
-NY991	N-F220f	NYITOTT_FELADATOK.md:991	kell		elfogadott javaslat
-NY992	N-F220g	NYITOTT_FELADATOK.md:992	atnezes		
-NY993	N-F220h	NYITOTT_FELADATOK.md:993	nem_kell		elfogadott javaslat
-NY994	N-F223a	NYITOTT_FELADATOK.md:994	atnezes		
-NY995	N-F223b	NYITOTT_FELADATOK.md:995	nem_kell		elfogadott javaslat
-NY996	N-F223c	NYITOTT_FELADATOK.md:996	kell		elfogadott javaslat
-NY997	N-F223d	NYITOTT_FELADATOK.md:997	nem_kell		elfogadott javaslat
-NY998	N-F175f	NYITOTT_FELADATOK.md:998	kell		elfogadott javaslat
-NY999	N187	NYITOTT_FELADATOK.md:999	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY1000	N188	NYITOTT_FELADATOK.md:1000	nem_kell		elfogadott javaslat
-NY1001	N189	NYITOTT_FELADATOK.md:1001	nem_kell		elfogadott javaslat
-NY1002	N190	NYITOTT_FELADATOK.md:1002	nem_kell		elfogadott javaslat
-NY1003	N191	NYITOTT_FELADATOK.md:1003	kell		elfogadott javaslat
-NY1004	N192	NYITOTT_FELADATOK.md:1004	kell		elfogadott javaslat
-NY1005	N193	NYITOTT_FELADATOK.md:1005	nem_kell		elfogadott javaslat
-NY1006	N194	NYITOTT_FELADATOK.md:1006	kell		elfogadott javaslat
-NY1007	N195	NYITOTT_FELADATOK.md:1007	nem_kell		elfogadott javaslat
-NY1008	N197	NYITOTT_FELADATOK.md:1008	kell		
-NY1009	N198	NYITOTT_FELADATOK.md:1009	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY1010	N199	NYITOTT_FELADATOK.md:1010	kell		elfogadott javaslat
-NY1011	N-F225a	NYITOTT_FELADATOK.md:1011	nem_kell		elfogadott javaslat
-NY1012	N-F217a	NYITOTT_FELADATOK.md:1012	nem_kell		elfogadott javaslat
-NY1013	N-F217b	NYITOTT_FELADATOK.md:1013	nem_kell		elfogadott javaslat
-NY1014	N-F217d	NYITOTT_FELADATOK.md:1014	kell		elfogadott javaslat
-NY1015	N201	NYITOTT_FELADATOK.md:1015	atnezes		
-NY1016	N202	NYITOTT_FELADATOK.md:1016	nem_kell		elfogadott javaslat
-NY1017	N203	NYITOTT_FELADATOK.md:1017	atnezes		
-NY1018	N204	NYITOTT_FELADATOK.md:1018	kell		elfogadott javaslat
-NY1019	N208	NYITOTT_FELADATOK.md:1019	kell		elfogadott javaslat
-NY1020	N209	NYITOTT_FELADATOK.md:1020	nem_kell		elfogadott javaslat
-NY1021	N210	NYITOTT_FELADATOK.md:1021	kell		elfogadott javaslat
-NY1022	N211	NYITOTT_FELADATOK.md:1022	atnezes		
-NY1023	N212	NYITOTT_FELADATOK.md:1023	nem_kell		elfogadott javaslat
-NY1024	N213	NYITOTT_FELADATOK.md:1024	kell		elfogadott javaslat
-NY1025	N214	NYITOTT_FELADATOK.md:1025	nem_kell		elfogadott javaslat
-NY1026	N215	NYITOTT_FELADATOK.md:1026	kell		elfogadott javaslat
-NY1027	N216	NYITOTT_FELADATOK.md:1027	nem_kell		elfogadott javaslat
-NY1028	N-F175Ba	NYITOTT_FELADATOK.md:1028	nem_kell		elfogadott javaslat
-NY1029	N-F175Ka	NYITOTT_FELADATOK.md:1029	nem_kell		elfogadott javaslat
-NY1030	N-F175Aa	NYITOTT_FELADATOK.md:1030	nem_kell		elfogadott javaslat
-NY1031	N-F175Ab	NYITOTT_FELADATOK.md:1031	nem_kell		elfogadott javaslat
-NY1032	N-F175Ma	NYITOTT_FELADATOK.md:1032	atnezes		
-NY1033	N-F175Mb	NYITOTT_FELADATOK.md:1033	atnezes		
-NY1034	N-F175Mc	NYITOTT_FELADATOK.md:1034	atnezes		
-NY1035	N-F175Md	NYITOTT_FELADATOK.md:1035	nem_kell		elfogadott javaslat
-NY1036	N-F175Me	NYITOTT_FELADATOK.md:1036	atnezes		
-NY1037	N217	NYITOTT_FELADATOK.md:1037	nem_kell		elfogadott javaslat
-NY1038	N218	NYITOTT_FELADATOK.md:1038	kell		elfogadott javaslat
-NY1039	N219	NYITOTT_FELADATOK.md:1039	kell		
-NY1040	N220	NYITOTT_FELADATOK.md:1040	kell		elfogadott javaslat
-NY1041	N-F232a	NYITOTT_FELADATOK.md:1041	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY1042	N-F232b	NYITOTT_FELADATOK.md:1042	nem_kell		elfogadott javaslat
-NY1043	N-F232c	NYITOTT_FELADATOK.md:1043	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY1044	N-F232d	NYITOTT_FELADATOK.md:1044	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY1045	N-F232e	NYITOTT_FELADATOK.md:1045	kell		elfogadott javaslat
-NY1046	N-F236a	NYITOTT_FELADATOK.md:1046	nem_kell		elfogadott javaslat
-NY1047	N221	NYITOTT_FELADATOK.md:1047	kell		elfogadott javaslat
-NY1048	N223	NYITOTT_FELADATOK.md:1048	kell		elfogadott javaslat
-NY1049	N224	NYITOTT_FELADATOK.md:1049	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY1050	N225	NYITOTT_FELADATOK.md:1050	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY1051	N226	NYITOTT_FELADATOK.md:1051	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY1052	N227	NYITOTT_FELADATOK.md:1052	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY1053	N228	NYITOTT_FELADATOK.md:1053	atnezes		
-NY1054	N229	NYITOTT_FELADATOK.md:1054	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY1055	N230	NYITOTT_FELADATOK.md:1055	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY1056	N231	NYITOTT_FELADATOK.md:1056	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY1057	N232	NYITOTT_FELADATOK.md:1057	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY1058	N233	NYITOTT_FELADATOK.md:1058	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY1059	N234	NYITOTT_FELADATOK.md:1059	kell		elfogadott javaslat
-NY1060	N235	NYITOTT_FELADATOK.md:1060	kell		elfogadott javaslat
-NY1061	N236	NYITOTT_FELADATOK.md:1061	kell		elfogadott javaslat
-NY1062	N241	NYITOTT_FELADATOK.md:1062	kell		elfogadott javaslat
-NY1063	N242	NYITOTT_FELADATOK.md:1063	kell		elfogadott javaslat
-NY1064	N243	NYITOTT_FELADATOK.md:1064	kell		elfogadott javaslat
-NY1065	N244	NYITOTT_FELADATOK.md:1065	kell		elfogadott javaslat
-NY1066	N245	NYITOTT_FELADATOK.md:1066	kell		elfogadott javaslat
-NY1068	N247	NYITOTT_FELADATOK.md:1068	kell		elfogadott javaslat
-NY1069	N248	NYITOTT_FELADATOK.md:1069	kell		elfogadott javaslat
-NY1070	N249	NYITOTT_FELADATOK.md:1070	kell		elfogadott javaslat
-NY1071	N250	NYITOTT_FELADATOK.md:1071	kell		elfogadott javaslat
-NY1072	N251	NYITOTT_FELADATOK.md:1072	kell		elfogadott javaslat
-NY1073	N252	NYITOTT_FELADATOK.md:1073	kell		elfogadott javaslat
-NY1074	N253	NYITOTT_FELADATOK.md:1074	atnezes		
-NY1075	N254	NYITOTT_FELADATOK.md:1075	kell		elfogadott javaslat
-NY1076	N255	NYITOTT_FELADATOK.md:1076	atnezes		
-NY1077	N256	NYITOTT_FELADATOK.md:1077	kell		elfogadott javaslat
-NY1078	N257	NYITOTT_FELADATOK.md:1078	kell		elfogadott javaslat
-NY1079	N258	NYITOTT_FELADATOK.md:1079	kell		elfogadott javaslat
-NY1080	N259	NYITOTT_FELADATOK.md:1080	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY1081	N260	NYITOTT_FELADATOK.md:1081	kell		elfogadott javaslat
-NY1082	N261	NYITOTT_FELADATOK.md:1082	kell		elfogadott javaslat
-NY1083	N262	NYITOTT_FELADATOK.md:1083	kell		elfogadott javaslat
-NY1084	N263	NYITOTT_FELADATOK.md:1084	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY1085	N264	NYITOTT_FELADATOK.md:1085	kell		elfogadott javaslat
-NY1086	N265	NYITOTT_FELADATOK.md:1086	kell		elfogadott javaslat
-NY1087	N268	NYITOTT_FELADATOK.md:1087	kell		elfogadott javaslat
-NY1088	N269	NYITOTT_FELADATOK.md:1088	kell		elfogadott javaslat
-NY1089	N270	NYITOTT_FELADATOK.md:1089	atnezes		
-NY1091	N271	NYITOTT_FELADATOK.md:1091	nem_kell		elfogadott javaslat
-NY1092	N272	NYITOTT_FELADATOK.md:1092	kell		elfogadott javaslat
-NY1093	N273	NYITOTT_FELADATOK.md:1093	nem_kell		elfogadott javaslat
-NY1094	N274	NYITOTT_FELADATOK.md:1094	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY1095	N275	NYITOTT_FELADATOK.md:1095	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY1096	N276	NYITOTT_FELADATOK.md:1096	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY1097	N277	NYITOTT_FELADATOK.md:1097	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY1098	N278	NYITOTT_FELADATOK.md:1098	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY1099	N279	NYITOTT_FELADATOK.md:1099	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY1100	N280	NYITOTT_FELADATOK.md:1100	kell		elfogadott javaslat
-NY1101	N281	NYITOTT_FELADATOK.md:1101	nem_kell		elfogadott javaslat
-NY1102	N282	NYITOTT_FELADATOK.md:1102	nem_kell		elfogadott javaslat
-NY1103	N283	NYITOTT_FELADATOK.md:1103	nem_kell		elfogadott javaslat
-NY1104	N284	NYITOTT_FELADATOK.md:1104	kell		elfogadott javaslat
-NY1105	N285	NYITOTT_FELADATOK.md:1105	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY1106	N286	NYITOTT_FELADATOK.md:1106	nem_kell		elfogadott javaslat
-NY1107	N287	NYITOTT_FELADATOK.md:1107	kell		elfogadott javaslat
-NY1108	N288	NYITOTT_FELADATOK.md:1108	nem_kell		elfogadott javaslat
-NY1109	N289	NYITOTT_FELADATOK.md:1109	kell		elfogadott javaslat
-NY1110	N290	NYITOTT_FELADATOK.md:1110	atnezes		
-NY1111	N291	NYITOTT_FELADATOK.md:1111	kell		elfogadott javaslat
-NY1112	N292	NYITOTT_FELADATOK.md:1112	nem_kell		elfogadott javaslat
-NY1113	N293	NYITOTT_FELADATOK.md:1113	kell		elfogadott javaslat
-NY1114	N294	NYITOTT_FELADATOK.md:1114	kell		elfogadott javaslat
-NY1115	N295	NYITOTT_FELADATOK.md:1115	kell		elfogadott javaslat
-NY1116	N296	NYITOTT_FELADATOK.md:1116	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY1117	N297	NYITOTT_FELADATOK.md:1117	kell		elfogadott javaslat
-NY1118	N298	NYITOTT_FELADATOK.md:1118	atnezes		
-NY1119	N299	NYITOTT_FELADATOK.md:1119	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY1120	N300	NYITOTT_FELADATOK.md:1120	nem_kell		elfogadott javaslat
-NY1121	N301	NYITOTT_FELADATOK.md:1121	nem_kell		elfogadott javaslat
-NY1122	N302	NYITOTT_FELADATOK.md:1122	nem_kell		elfogadott javaslat
-NY1123	N303	NYITOTT_FELADATOK.md:1123	nem_kell		elfogadott javaslat
-NY1124	N304	NYITOTT_FELADATOK.md:1124	kell		elfogadott javaslat
-NY1125	N305	NYITOTT_FELADATOK.md:1125	kell		elfogadott javaslat
-NY1126	N306	NYITOTT_FELADATOK.md:1126	kell		elfogadott javaslat
-NY1127	N307	NYITOTT_FELADATOK.md:1127	kell		elfogadott javaslat
-NY1128	N308	NYITOTT_FELADATOK.md:1128	nem_kell		elfogadott javaslat
-NY1129	N309	NYITOTT_FELADATOK.md:1129	nem_kell		elfogadott javaslat
-NY1130	N310	NYITOTT_FELADATOK.md:1130	kell		elfogadott javaslat
-NY1131	N311	NYITOTT_FELADATOK.md:1131	kell		elfogadott javaslat
-NY1132	N312	NYITOTT_FELADATOK.md:1132	atnezes		
-NY1133	N313	NYITOTT_FELADATOK.md:1133	nem_kell		elfogadott javaslat
-NY1134	N314	NYITOTT_FELADATOK.md:1134	kell		elfogadott javaslat
-NY1135	N315	NYITOTT_FELADATOK.md:1135	kell		elfogadott javaslat
-NY1136	N316	NYITOTT_FELADATOK.md:1136	kell		elfogadott javaslat
-NY1137	N317	NYITOTT_FELADATOK.md:1137	kell		elfogadott javaslat
-NY1138	N318	NYITOTT_FELADATOK.md:1138	kell		elfogadott javaslat
-NY1139	N319	NYITOTT_FELADATOK.md:1139	nem_kell		elfogadott javaslat
-NY1140	N320	NYITOTT_FELADATOK.md:1140	kell		elfogadott javaslat
-NY1149		NYITOTT_FELADATOK.md:1149	nem_kell		elfogadott javaslat
-NY1150		NYITOTT_FELADATOK.md:1150	atnezes		
-NY1151		NYITOTT_FELADATOK.md:1151	nem_kell		elfogadott javaslat
-NY1152		NYITOTT_FELADATOK.md:1152	atnezes		
-NY1153		NYITOTT_FELADATOK.md:1153	nem_kell		elfogadott javaslat
-NY1154		NYITOTT_FELADATOK.md:1154	nem_kell		elfogadott javaslat
-NY1155		NYITOTT_FELADATOK.md:1155	nem_kell		elfogadott javaslat
-NY1159		NYITOTT_FELADATOK.md:1159	kell		elfogadott javaslat
-NY1160	N-F124a	NYITOTT_FELADATOK.md:1160	nem_kell		elfogadott javaslat
-NY1161	N-F124c	NYITOTT_FELADATOK.md:1161	nem_kell		elfogadott javaslat
-NY1162	N-F150a	NYITOTT_FELADATOK.md:1162	nem_kell		elfogadott javaslat
-NY1164	N-F160a	NYITOTT_FELADATOK.md:1164	nem_kell		elfogadott javaslat
-NY1165	N-F160b	NYITOTT_FELADATOK.md:1165	nem_kell		elfogadott javaslat
-NY1166	N-F152a	NYITOTT_FELADATOK.md:1166	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-NY1167	N-F152b	NYITOTT_FELADATOK.md:1167	kell		
-NY1168	N-F152c	NYITOTT_FELADATOK.md:1168	kell		elfogadott javaslat
-NY1169	N-F152d	NYITOTT_FELADATOK.md:1169	nem_kell		elfogadott javaslat
-NY1170	N-F152e	NYITOTT_FELADATOK.md:1170	atnezes		
-NY1171	N-F152f	NYITOTT_FELADATOK.md:1171	kell	egy szűk tétel a kiadás után: kettős kereszthivatkozás, egyforma „Értelmezési szint” oszlop, kétszer leírt PaRDeS-magyarázat	
-NY1172	N-F152g	NYITOTT_FELADATOK.md:1172	nem_kell		elfogadott javaslat
-NY1173		NYITOTT_FELADATOK.md:1173	nem_kell		elfogadott javaslat
-NY1174		NYITOTT_FELADATOK.md:1174	nem_kell		elfogadott javaslat
-NY1175		NYITOTT_FELADATOK.md:1175	atnezes		
-NY1176		NYITOTT_FELADATOK.md:1176	nem_kell		elfogadott javaslat
-NY1177		NYITOTT_FELADATOK.md:1177	kell		elfogadott javaslat
-NY1178		NYITOTT_FELADATOK.md:1178	atnezes		
-NY1179		NYITOTT_FELADATOK.md:1179	nem_kell		elfogadott javaslat
-NY1180		NYITOTT_FELADATOK.md:1180	nem_kell		elfogadott javaslat
-F7	#7	FELADATOK.md:18	kell		elfogadott javaslat
-F48	#48	FELADATOK.md:19	atnezes		
-F81	#81	FELADATOK.md:20	atnezes		
-F106	#106	FELADATOK.md:21	nem_kell		elfogadott javaslat
-F123	#123	FELADATOK.md:22	kell		elfogadott javaslat
-F133	#133	FELADATOK.md:23	nem_kell		elfogadott javaslat
-F138	#138	FELADATOK.md:24	atnezes		
-F154	#154	FELADATOK.md:25	kell		elfogadott javaslat
-F237	#237	FELADATOK.md:26	kell		
-F239	#239	FELADATOK.md:27	kell		elfogadott javaslat
-F101	#101	FELADATOK.md:33	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-F134	#134	FELADATOK.md:34	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-F135	#135	FELADATOK.md:35	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-F137	#137	FELADATOK.md:36	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-F139	#139	FELADATOK.md:37	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-F10	#10	FELADATOK.md:47	tulhaladott	a lapok egyenként, saját kiadásukkal zárulnak; az LD008 (Préd 9:10) átmegy az ALVIL-001 munkájához (KU3)	
-F13	#13	FELADATOK.md:48	nem_kell		elfogadott javaslat
-F59	#59	FELADATOK.md:49	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-F70	#70	FELADATOK.md:50	atnezes		
-F129	#129	FELADATOK.md:51	nem_kell		elfogadott javaslat
-F153	#153	FELADATOK.md:52	kell		elfogadott javaslat
-F25	#25	FELADATOK.md:58	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-F147	#147	FELADATOK.md:59	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-F281	#281	FELADATOK.md:60	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-F86	#86	FELADATOK.md:66	nem_kell		elfogadott javaslat
-F52	#52	FELADATOK.md:76	nem_kell		elfogadott javaslat
-F156	#156	FELADATOK.md:77	nem_kell		elfogadott javaslat
-F157	#157	FELADATOK.md:78	atnezes		
-F228	#228	FELADATOK.md:79	atnezes		
-F229	#229	FELADATOK.md:80	nem_kell		elfogadott javaslat
-F243	#243	FELADATOK.md:81	nem_kell		elfogadott javaslat
-F245	#245	FELADATOK.md:82	nem_kell		elfogadott javaslat
-F246	#246	FELADATOK.md:83	nem_kell		elfogadott javaslat
-F249	#249	FELADATOK.md:84	nem_kell		elfogadott javaslat
-F251	#251	FELADATOK.md:85	nem_kell		elfogadott javaslat
-F256	#256	FELADATOK.md:86	nem_kell		elfogadott javaslat
-F257	#257	FELADATOK.md:87	nem_kell		elfogadott javaslat
-F258	#258	FELADATOK.md:88	nem_kell		elfogadott javaslat
-F260	#260	FELADATOK.md:89	nem_kell		elfogadott javaslat
-F262	#262	FELADATOK.md:90	kell		elfogadott javaslat
-F263	#263	FELADATOK.md:91	kell		elfogadott javaslat
-F264	#264	FELADATOK.md:92	nem_kell		elfogadott javaslat
-F265	#265	FELADATOK.md:93	nem_kell		elfogadott javaslat
-F275	#275	FELADATOK.md:94	kell		elfogadott javaslat
-F277	#277	FELADATOK.md:95	nem_kell		elfogadott javaslat
-F279	#279	FELADATOK.md:96	nem_kell		elfogadott javaslat
-F295	#295	FELADATOK.md:97	nem_kell		elfogadott javaslat
-F74	#74	FELADATOK.md:103	nem_kell		elfogadott javaslat
-F75	#75	FELADATOK.md:104	atnezes		
-F171	#171	FELADATOK.md:105	atnezes		
-F173	#173	FELADATOK.md:106	kell		elfogadott javaslat
-F205	#205	FELADATOK.md:107	atnezes		
-F240	#240	FELADATOK.md:108	kell		elfogadott javaslat
-F270	#270	FELADATOK.md:110	kell		elfogadott javaslat
-F273	#273	FELADATOK.md:111	kell		elfogadott javaslat
-F274	#274	FELADATOK.md:112	kell		elfogadott javaslat
-F278	#278	FELADATOK.md:113	kell		elfogadott javaslat
-F280	#280	FELADATOK.md:114	kell		elfogadott javaslat
-F282	#282	FELADATOK.md:115	kell		elfogadott javaslat
-F284	#284	FELADATOK.md:116	kell		elfogadott javaslat
-F285	#285	FELADATOK.md:117	kell		elfogadott javaslat
-F286	#286	FELADATOK.md:118	kell		elfogadott javaslat
-F291	#291	FELADATOK.md:119	kell		elfogadott javaslat
-F292	#292	FELADATOK.md:120	kell		elfogadott javaslat
-F122	#122	FELADATOK.md:126	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-F164	#164	FELADATOK.md:127	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-F233	#233	FELADATOK.md:128	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-F234	#234	FELADATOK.md:129	nem_kell		elfogadott javaslat
-F235	#235	FELADATOK.md:130	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-F236	#236	FELADATOK.md:131	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-GY-a	a)	F241_KIADAS_UTANI_TETELEK:11	kell		elfogadott javaslat
-GY-b	b)	F241_KIADAS_UTANI_TETELEK:22	kell		elfogadott javaslat
-GY-c	c)	F241_KIADAS_UTANI_TETELEK:33	atnezes		
-GY-d	d)	F241_KIADAS_UTANI_TETELEK:49	atnezes		
-GY-e	e)	F241_KIADAS_UTANI_TETELEK:60	nem_kell		elfogadott javaslat
-GY-f	f)	F241_KIADAS_UTANI_TETELEK:71	kell		
-GY-g	g)	F241_KIADAS_UTANI_TETELEK:82	kell		elfogadott javaslat
-GY-h	h)	F241_KIADAS_UTANI_TETELEK:93	kell		elfogadott javaslat
-GY-i	i)	F241_KIADAS_UTANI_TETELEK:108	nem_kell		elfogadott javaslat
-GY-j	j)	F241_KIADAS_UTANI_TETELEK:119	nem_kell		elfogadott javaslat
-GY-k	k)	F241_KIADAS_UTANI_TETELEK:130	kell		elfogadott javaslat
-GY-l	l)	F241_KIADAS_UTANI_TETELEK:141	atnezes		
-GY-m	m)	F241_KIADAS_UTANI_TETELEK:152	nem_kell		elfogadott javaslat
-GY-n	n)	F241_KIADAS_UTANI_TETELEK:163	kell		elfogadott javaslat
-GY-o	o)	F241_KIADAS_UTANI_TETELEK:174	nem_kell		elfogadott javaslat
-GY-p	p)	F241_KIADAS_UTANI_TETELEK:186	kell		elfogadott javaslat
-GY-q	q)	F241_KIADAS_UTANI_TETELEK:198	nem_kell		elfogadott javaslat
-GY-r	r)	F241_KIADAS_UTANI_TETELEK:209	nem_kell		elfogadott javaslat
-GY-s	s)	F241_KIADAS_UTANI_TETELEK:220	nem_kell		elfogadott javaslat
-GY-t	t)	F241_KIADAS_UTANI_TETELEK:231	nem_kell		elfogadott javaslat
-GY-u	u)	F241_KIADAS_UTANI_TETELEK:242	nem_kell		elfogadott javaslat
-GY-v	v)	F241_KIADAS_UTANI_TETELEK:253	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-GY-w	w)	F241_KIADAS_UTANI_TETELEK:264	atnezes		
-GY-x	x)	F241_KIADAS_UTANI_TETELEK:275	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-GY-y	y)	F241_KIADAS_UTANI_TETELEK:286	nem_kell		elfogadott javaslat
-GY-z	z)	F241_KIADAS_UTANI_TETELEK:297	kell		elfogadott javaslat
-GY-aa	aa)	F241_KIADAS_UTANI_TETELEK:308	atnezes		
-GY-ab	ab)	F241_KIADAS_UTANI_TETELEK:319	nem_kell	a mai mondat igaz; a KU9 elvethető	
-GY-ac	ac)	F241_KIADAS_UTANI_TETELEK:330	nem_kell		elfogadott javaslat
-GY-ad	ad)	F241_KIADAS_UTANI_TETELEK:341	nem_kell		elfogadott javaslat
-GY-ae	ae)	F241_KIADAS_UTANI_TETELEK:352	kell		elfogadott javaslat
-GY-af	af)	F241_KIADAS_UTANI_TETELEK:363	nem_kell		elfogadott javaslat
-GY-ag	ag)	F241_KIADAS_UTANI_TETELEK:374	nem_kell		elfogadott javaslat
-GY-ah	ah)	F241_KIADAS_UTANI_TETELEK:385	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
-GY-ai	ai)	F241_KIADAS_UTANI_TETELEK:396	nem_kell		elfogadott javaslat
-GY-aj	aj)	F241_KIADAS_UTANI_TETELEK:407	nem_kell		elfogadott javaslat
-GY-ak	ak)	F241_KIADAS_UTANI_TETELEK:418	kell		elfogadott javaslat
-GY-al	al)	F241_KIADAS_UTANI_TETELEK:429	kell		elfogadott javaslat
-GY-am	am)	F241_KIADAS_UTANI_TETELEK:440	nem_kell		elfogadott javaslat
-GY-an	an)	F241_KIADAS_UTANI_TETELEK:451	kell		elfogadott javaslat
-GY-ao	ao)	F241_KIADAS_UTANI_TETELEK:462	nem_kell		elfogadott javaslat
-GY-ap	ap)	F241_KIADAS_UTANI_TETELEK:468	kell		elfogadott javaslat
-GY-aq	aq)	F241_KIADAS_UTANI_TETELEK:478	kell		elfogadott javaslat
-GY-ar	ar)	F241_KIADAS_UTANI_TETELEK:490	kell		elfogadott javaslat
-GY-as	as)	F241_KIADAS_UTANI_TETELEK:503	nem_kell		elfogadott javaslat
-GY-at	at)	F241_KIADAS_UTANI_TETELEK:513	kell		elfogadott javaslat
-GY-au	au)	F241_KIADAS_UTANI_TETELEK:525	nem_kell		elfogadott javaslat
-GY-av	av)	F241_KIADAS_UTANI_TETELEK:537	nem_kell		elfogadott javaslat
-GY-aw	aw)	F241_KIADAS_UTANI_TETELEK:553	nem_kell		elfogadott javaslat
-GY-ax	ax)	F241_KIADAS_UTANI_TETELEK:574	nem_kell		elfogadott javaslat
-GY-ay	ay)	F241_KIADAS_UTANI_TETELEK:590	nem_kell		elfogadott javaslat
-GY-az	az)	F241_KIADAS_UTANI_TETELEK:608	nem_kell		elfogadott javaslat
-GY-ba	ba)	F241_KIADAS_UTANI_TETELEK:618	nem_kell		elfogadott javaslat
+azonosito	nev	forras	elso_dontes	vegso_itelet	bizonyitek_vagy_ok	szerkeszto_szava
+NY26		NYITOTT_FELADATOK.md:26	nem_kell	nem_kell	Keresési finomítás, a mai lapokhoz és cikkekhez nem kell.	elfogadott javaslat
+NY31		NYITOTT_FELADATOK.md:31	atnezes	tulhaladott	DT899 és DT1232: biblialex.org, „Biblia-Lexikon”; DT990 és IRANY.md „Az olvasó újraírása”: statikus mag + vékony API. A Hugo/pilóta-terv helyébe ezek léptek; a lapot az új lapgen adja.	
+NY32		NYITOTT_FELADATOK.md:32	atnezes	nem_kell	Az adat/motivumok.tsv 9 motívuma közt nincs „Én vagyok”; a feldolgozás nem indult. Új motívum nem része a mércének (két lap kiadása, majd TEREMT/ALVIL/ANTROP); új ID-ről csak a szerkesztő dönthet (DT938).	
+NY33		NYITOTT_FELADATOK.md:33	nem_kell	nem_kell	Leállított kísérlet, a mai célhoz nem ad semmit.	elfogadott javaslat
+NY35		NYITOTT_FELADATOK.md:35	kell	kell	Elavult forrásnevek látszhatnak, de a törzscikkek sorsa kérdéses.	
+NY38		NYITOTT_FELADATOK.md:38	nem_kell	nem_kell	Forrásbővítés, a mai lapokhoz nem szükséges.	elfogadott javaslat
+NY51	N-F147a	NYITOTT_FELADATOK.md:51	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY52	N-F147b	NYITOTT_FELADATOK.md:52	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY55	N-F149b	NYITOTT_FELADATOK.md:55	kell	kesz	DT1225 + HEBER-SORREND-MAGYAR-ATRENDEZ (adat/hibaokok.tsv: utana=0, kesz, ts=2026-12-20; merge 78b90e7e6, #1299); H1980/17 és H4828/2 kézi B78-sor (adat/szotar_hu_javitas.tsv), a C1-vezérlős alakot a _sorrend_csere tűri	elfogadott javaslat
+NY57	N-F156b	NYITOTT_FELADATOK.md:57	kell	tulhaladott	adat/kiadasok.tsv ISTENTISZT-001 1. kiadás: a 2026.11.04-i lektori javítással vált véglegessé (C5-lista 18. sor: átnézve 11.04); a 11.02-i KH-kihagyás (DT556) a jóváhagyott 1. kiadás előtti, a 2. kiadás változásjegyzéke a C5-listából jön (241 KI19/KI21).	elfogadott javaslat
+NY58	N85	NYITOTT_FELADATOK.md:58	kell	tulhaladott	adat/kiadasok.tsv ISTENTISZT-001 1. kiadás: a 2026.11.04-i lektori javítással vált véglegessé (C5-lista 18. sor: átnézve 11.04); a 11.02-i olvasói-kapu csere az 1. kiadásban már benne van; a 2. kiadás új generátorral készül (DT835, KI19).	elfogadott javaslat
+NY59	N87	NYITOTT_FELADATOK.md:59	kell	tulhaladott	adat/kiadasok.tsv ISTENTISZT-001 1. kiadás: a 2026.11.04-i lektori javítással vált véglegessé (C5-lista 18. sor: átnézve 11.04); a 11.03-i sablon-javítás az 1. kiadás előtti; a 2. kiadás változásjegyzéke: 241 KI19.	elfogadott javaslat
+NY60	N86	NYITOTT_FELADATOK.md:60	kell	tulhaladott	F241.2 új generátor (eszkozok/general.py:1968), 241 KI18; a friss 4 lapon a torz átírás (®°, †or) 0 találat; a régi lapok cseréje ezzel megoldott; kiejtés: DT430. TEREMT-002 és ALVIL-001 alakegysége a nulláról írásnál dől el; HODIT/KIRALY/MENNY küszöb alatt (DT1036).	elfogadott javaslat
+NY67	N-F94j	NYITOTT_FELADATOK.md:67	atnezes	kell	adat/szoto/karoli_szotari_alak.tsv: ma is folyjon->folyjon, háljon->hálj, csapkodják és elszakítják önmaga szótári alakja; a gyűljenek->gyűlik már rendben. A 72 sort nem néztem meg egyenként.	
+NY68	N-F94k	NYITOTT_FELADATOK.md:68	atnezes	kell	adat/szoto/karoli_szotari_alak.tsv: dicsérjétek->dicsérik (modell_ellenorizetlen), ts=2026-12-19.	
+NY69	N-F131c	NYITOTT_FELADATOK.md:69	atnezes	tulhaladott	adat/thayer_vers_jelentes.tsv (F132.5, aee13555e; G1941-re 45 sor) a hozzárendelést géppel adja; a friss ISTENTISZT-lap 530-540. sora a G1941-et 5 pontra bontja és a helyeket az 5. ponthoz köti	
+NY70	N-F131d	NYITOTT_FELADATOK.md:70	nem_kell	nem_kell	Belső ellenőrző minta, a mai célhoz nem ad.	elfogadott javaslat
+NY71	N-F131e	NYITOTT_FELADATOK.md:71	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY72	N-F131f	NYITOTT_FELADATOK.md:72	kell	kell	az olvasó újraírásának követelménye	Ez az olvasó server feladata
+NY73	N-F131g	NYITOTT_FELADATOK.md:73	kell	kell	az olvasó újraírásának követelménye	Ez az olvasó server feladata
+NY74	N-F131f	NYITOTT_FELADATOK.md:74	kell	kesz	adat/bdb_szakasz_hu.tsv újragenerálva: ma 8090 Strong / 36 621 sor (utoljára e1f675d48, F241-D20, 2026-12-14); elakad 10 sor	elfogadott javaslat
+NY75	N-F131g	NYITOTT_FELADATOK.md:75	kell	kesz	adat/bdb_szakasz_hu.tsv kategoria: 29 311 sor "szakasz" (a szakaszonkénti fordítás határa szerint, hu_illeszt.py:474), elakad csak 10 (mind H9004); H4843, H6293, H2091, H3092 nem elakad	elfogadott javaslat
+NY77	N-F131v	NYITOTT_FELADATOK.md:77	nem_kell	nem_kell	A lapokon látszó rész kész, a teljes tábla most nem kell.	elfogadott javaslat
+NY78	N-F131w	NYITOTT_FELADATOK.md:78	kell	kesz	DT430 gépi kiejtés (eszkozok/heber_kiejtes.py); friss ISTENTISZT/HAMART lapon a פְּשָׁט, רֶמֶז, דְּרַשׁ, סוֹד, שְׁאוֹל 0 találat (a kézi próza az új cikkben átíródott); a maradék héber szavak mellett, ill. a táblák külön oszlopában áll kiejtés (durva szkript). ALVIL-001 nulláról készül.	elfogadott javaslat
+NY81	N-F146a	NYITOTT_FELADATOK.md:81	atnezes	kell	konkordancia/Karoli_versmegfeleltetes.tsv: Mal 4:1, Neh 4:1, 1Krón 6:1, 2Móz 8:1, 5Móz 13:1, Préd 5:1 ma is KJV/szamlalas, üres igehely_mt; Ézs 9 eltolt. Részben javult (90 macula_mt_f146 sor, DT-F241z16; DT1057). DT1072: a maradék és a KEZI sorok a próbalap utáni adat-PR-ba. A TSK és a BDB kulcsolása ebből a táblából megy (B34).	
+NY82	N-F132a	NYITOTT_FELADATOK.md:82	osszevonva	osszevonva	N-F123d (N-F123d); a hiba nyitva marad a KIRALY-001 lap újraírásáig	
+NY83	N-F142a	NYITOTT_FELADATOK.md:83	atnezes	kell	eszkozok/lekerdez.py:137-172 és nave_bontas.py:33 ma is a Sir = Siralmak feltevéssel él (F28 DT25 (d) csak a scope-olvasást kezeli); a friss ANTROP-lapon a "Sir 3:18" (Sirák) változatlan, a hiba csak az eszközben jelentkezik	
+NY85	N-F55a	NYITOTT_FELADATOK.md:85	atnezes	tulhaladott	tematikus_lezart/Konnyu_ellenorzes_4_lezart_tanulmany.md:127,197,228,321 ma is „NEM ELLENŐRIZHETŐ”. Munkajelentés a régi tanulmányokról; a helyét a nulláról, teljes TAHOT-ból írt cikkek veszik át (F194 ISTENTISZT, F239 TEREMT-001, DT816); a Rafeus-ág küszöb alatti (DT1036).	
+NY87	N-F55b	NYITOTT_FELADATOK.md:87	kell	kesz	adat/auditok.tsv:414-415: HAMART-001 A5 lxx-hid sor Zsolt 14:1 és 53:2 (ts=2026-11-10), a DT258 szerinti teljes auditlefedéssel.	elfogadott javaslat
+NY89	N-F55c	NYITOTT_FELADATOK.md:89	kell	kesz	Friss HAMART-001_TUDOMANYOS.md: LXX_kivonat 0 találat; a modszertan rés forrása ma motivumok/HAMART-001.md (adat/res_forras.tsv:68), F123 új cikk; a régi szöveg az archivum/-ban maradt.	elfogadott javaslat
+NY93	N59	NYITOTT_FELADATOK.md:93	kell	kell	adat/lxx_dontesek.tsv: HAMART-001 6, TEREMT-002 6, ISTENTISZT-001 4 sor; TEREMT-001, ALVIL-001, ANTROP-001 egy sincs; motívumonkénti lefedettség-mérés csak az ISTENTISZT-001-re van rögzítve. A HAMART-ra nem futtattam lxx-hid összevetést.	elfogadott javaslat
+NY97	N61	NYITOTT_FELADATOK.md:97	atnezes	tulhaladott	Róm 10:14 ma nem előfordulás: adat/jeloltek.tsv elutasítva (név nélküli forma), a friss ISTENTISZT-lap 444. sora a kizártak közt hozza. A kérdés (jelezze-e az Előfordulások szakasz) tárgytalan; a döntés a jeloltek.tsv-ben (2026-11-01, „Igen, (b)”).	
+NY100	N-F148a	NYITOTT_FELADATOK.md:100	atnezes	tulhaladott	F241 lapgen: eszkozok/lapgen/szamitas/szocikkek.py fejléce (GK-15, T5) tételesen listázza a fordítás-állapotot (forditas_allapot), kiadási módban a kapu megáll; a négy friss lapon 0 „fordításra vár”. A tétel a régi generátor forditas_ehhez() hívására épült.	
+NY101	N-F148b	NYITOTT_FELADATOK.md:101	atnezes	osszevonva	N-F117a (N-F117a: a Macula karoli oszlop újragenerálása). Ma: Macula_heber_Ezsaias.tsv ISA 64:6 -> Ézs 64:7, a mai tábla szerint Ézs 64:6.	
+NY102	N-F148c	NYITOTT_FELADATOK.md:102	kell	tulhaladott	Az új generátor (eszkozok/lapgen, F241.2) nem olvassa a funkcio_kapcsolok SZOTARI_GERINC sorait (grep: csak tesztben, a B53 tábláját más célra); a kivétel csak a régi lexikon_general.py-t érinti. A tábla ma HODIT, KIRALY, MENNY, TEREMT-001 sorát tartja kivételnek.	elfogadott javaslat
+NY103	N-F148d	NYITOTT_FELADATOK.md:103	nem_kell	nem_kell	Archív eszköz, csak újrafuttatáskor számít.	elfogadott javaslat
+NY104	N-F148e	NYITOTT_FELADATOK.md:104	kell	kell	Apró szépítés, a lapgenerátor lezárásakor olcsó.	
+NY105	N-F123c	NYITOTT_FELADATOK.md:105	kell	tulhaladott	241 KI18 újragenerálás, F241.2: a friss 4 lapon projekt-adat 0, TAHOT a forrástáblában (HAMART 3250. sor), STEPBible-attribúció laponként 1. A maradék 3 régi lap küszöb alatti (DT1036).	elfogadott javaslat
+NY106	N-F123d	NYITOTT_FELADATOK.md:106	kell	kell	a KIRALY-001 lap újraírásáig vár	
+NY108	N-F127b	NYITOTT_FELADATOK.md:108	nem_kell	nem_kell	Belső ellenőrzés, a lapokat nem érinti.	elfogadott javaslat
+NY111	N-F119a	NYITOTT_FELADATOK.md:111	nem_kell	nem_kell	Belső technikai gond.	elfogadott javaslat
+NY113	N-F76d	NYITOTT_FELADATOK.md:113	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY115	N-F76f	NYITOTT_FELADATOK.md:115	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY116	N-F76g	NYITOTT_FELADATOK.md:116	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY117	N-F76h	NYITOTT_FELADATOK.md:117	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY118	N-F76j	NYITOTT_FELADATOK.md:118	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY119	N-F76i	NYITOTT_FELADATOK.md:119	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY120	N-F76k	NYITOTT_FELADATOK.md:120	atnezes	kell	f22/versosszevonas.tsv Préd 2:26 sora ma is áll, a tokensorrend nincs javítva. A hatás a mai olvasó héber kifejezéskeresése és vers-lapja (megszűnő felület, hamis: True); a lapgen a token_karoli sorrendet nem olvassa (B54 csak parok).	
+NY121	N-F76l	NYITOTT_FELADATOK.md:121	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY122	N-F76m	NYITOTT_FELADATOK.md:122	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY123	N-F76n	NYITOTT_FELADATOK.md:123	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY124	N-F76a	NYITOTT_FELADATOK.md:124	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY125	N-F76q	NYITOTT_FELADATOK.md:125	nem_kell	nem_kell	Belső rendezettség, a célhoz nem ad.	elfogadott javaslat
+NY126	N-F11d	NYITOTT_FELADATOK.md:126	nem_kell	nem_kell	Az ellenőrzés oldalán már megoldott.	elfogadott javaslat
+NY128	N-F76b	NYITOTT_FELADATOK.md:128	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY129	N-F93a	NYITOTT_FELADATOK.md:129	nem_kell	nem_kell	Ritka névadat, a mai célhoz nem ad.	elfogadott javaslat
+NY130	N-F93b	NYITOTT_FELADATOK.md:130	atnezes	kell	eszkozok/lekerdez.py: az F93 62 alapszámára nincs jelzés (a naplok/F93_alapszamok.tsv-t nem olvassa); naplok/F93_jelentes.md:99 nyitva. Az olvasói fele az újraírás miatt kiesik.	
+NY131	N-F93c	NYITOTT_FELADATOK.md:131	nem_kell	nem_kell	Egyetlen névadatot érintő technikai kérdés.	elfogadott javaslat
+NY132	N-F89a	NYITOTT_FELADATOK.md:132	kell	tulhaladott	Beolvadt a #123-ba (DT496), azt az F241 új generátora és KI18 fedi; a friss lapokon projekt-adat 0.	elfogadott javaslat
+NY133	N-F91b	NYITOTT_FELADATOK.md:133	atnezes	kell	konkordancia/Nave_basokant.tsv utolsó változása 2026-09-30 (5ec2af156), az F91 óta nem generálódott újra; a drift tisztázására commit vagy DT nincs. A lapgen Nave-blokkot olvas (eszkozok/lapgen/bemenet/nave.py).	
+NY134	N-F91a	NYITOTT_FELADATOK.md:134	atnezes	nem_kell	konkordancia/LXX_versificacios_terkep.tsv: ma is 7 „Psa.Psa.” sor. A lapgen nem olvassa (csak lxx_os_import.py és sqlite_epit.py, felülbíráló sorokkal); a hiba az olvasó-adatbázis oldalán marad, lapon nem jelenik meg.	
+NY135	N-F94h	NYITOTT_FELADATOK.md:135	atnezes	kell	adat/szoto/karoli_szotari_alak.tsv: mosta->most, áldotta->áldott, alája/körüle igei jeggyel (mult.alanyi.E3). A regies_jegy-et a lapgen nem olvassa; a lemmahiba a B55 táblán át a lapot érinti.	
+NY136	N-F94g	NYITOTT_FELADATOK.md:136	atnezes	osszevonva	N320 (N320) és az adat/hibaokok.tsv KAROLI-SZOTARI-ALAK nyitott oka: a ritka alakok gyengeségét azóta ez követi (DT1170, DT1224; PR #1280).	
+NY137	N-F94f	NYITOTT_FELADATOK.md:137	nem_kell	nem_kell	Keresési finomítás, az új olvasónál aktuális.	elfogadott javaslat
+NY139	N-F94a	NYITOTT_FELADATOK.md:139	nem_kell	nem_kell	Keresési finomítás, az új olvasónál aktuális.	elfogadott javaslat
+NY141	N-F94c	NYITOTT_FELADATOK.md:141	kell	osszevonva	F173 (Strong-konvenció átváltó tábla). Ma: TAHOT_kivonat.tsv 1Móz 1:4, 1:10, 1:12 H2895 („be pleasing”), Macula GEN 1:4!6 H2896; adat/karoli_strong/parok_1Moz.tsv jó->H2895. Konvencióeltérés a két forrás közt.	elfogadott javaslat
+NY142	N-F94d	NYITOTT_FELADATOK.md:142	nem_kell	nem_kell	Keresési gond; a mai olvasóra nem költünk, a lapokhoz nem ad.	elfogadott javaslat
+NY143	N-F92a	NYITOTT_FELADATOK.md:143	nem_kell	nem_kell	Belső kódrend, teszt őrzi az egyezést.	elfogadott javaslat
+NY144	N-F97a	NYITOTT_FELADATOK.md:144	nem_kell	nem_kell	Belső naplózási gond, a lapokat nem érinti.	elfogadott javaslat
+NY145	N-F99c	NYITOTT_FELADATOK.md:145	nem_kell	nem_kell	A mai olvasó próbakódjának tesztje; az olvasó úgyis újraíródik.	elfogadott javaslat
+NY147	N-F99b	NYITOTT_FELADATOK.md:147	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY148	N-F99d	NYITOTT_FELADATOK.md:148	kell	kell	adat/bdb_vers_jelentes.tsv: H0705, H1581 (2), H2543, H5483, H6505, H7651 ma is Neh 7:68 -> Neh 7:68 (azonos); a Károli 7:68 a lovak-öszvérek, a tevék-szamarak 7:69. A két friss lapon nem szerepel.	elfogadott javaslat
+NY149	N-F99e	NYITOTT_FELADATOK.md:149	kell	kell	adat/bdb_vers_jelentes.tsv: 1Krón 12 254 nem szűrt sorából 102, 5Móz 5 181-ből 76 Strongja nincs a megadott Károli-versen (TAHOT). ÉLŐ HIBA a friss HAMART-001 lapon: „1Krón 12:16 (héber számozás: 12:17)”, holott a chámász a Károli 1Krón 12:17-ben áll (TAHOT H2555; bdb_vers_jelentes.tsv 49491. sor).	elfogadott javaslat
+NY150	N-F79b	NYITOTT_FELADATOK.md:150	atnezes	kell	Karoli_1908.tsv: Róm 3:31, Jób 36:34, Jób 17:16 ma sincs; a forrástáblák (TIPNR, BSB, KJV, TAGNT) megfeleltetése nem változott. Az építés mérését nem futtattam újra; a két friss lapon e versek nem szerepelnek.	
+NY152	N-F87a	NYITOTT_FELADATOK.md:152	kell	kell	adat/lxx_dontesek.tsv LD008 ma is „nyitott” (Préd 9:10), pedig az elofordulasok.tsv-ben már nincs Préd 9:10 kulcs: feloldható.	elfogadott javaslat
+NY153	N-F87b	NYITOTT_FELADATOK.md:153	atnezes	nem_kell	adat/elofordulasok.tsv:5 a KIRALY-001 2Móz 19:6 sora; a KIRALY-001 küszöb alatti lap (DT1036), a hiba csak ott áll.	
+NY154	N-F87c	NYITOTT_FELADATOK.md:154	kell	kesz	TEREMT-001 Hab 3:10: adat/elofordulasok.tsv 62. sor karoli_szo=hullám, H8415 (F239, 2026-11-23); parok Hab 3:10 hullám->H8415. A Zak 6:13 KIRALY-001, küszöb alatti (DT1036).	elfogadott javaslat
+NY155	N-F80a	NYITOTT_FELADATOK.md:155	nem_kell	nem_kell	Nincs teendő a fordításon, csak tájékoztatás.	elfogadott javaslat
+NY156	N-F23a	NYITOTT_FELADATOK.md:156	nem_kell	nem_kell	A döntés megvan és a migrációs feladat viszi.	elfogadott javaslat
+NY157	N-F23b	NYITOTT_FELADATOK.md:157	atnezes	nem_kell	A friss lapok blokkfejében licenc-jelölés van, közös fizetős/zárt szűrőt a lapgenben nem láttam; a #86 feed és az E29 nem része a mércének, a HAMART/ISTENTISZT kiadást nem érinti.	
+NY158	N-F23c	NYITOTT_FELADATOK.md:158	atnezes	tulhaladott	A döntés megvan: IRANY.md „Külső lépések (a repó privátra váltása előtt ... „privát lesz”)”, a szerkesztő, 2026-11-30. A váltás a szerkesztő lépése; gh repo view ma még PUBLIC.	
+NY159	N-F65b	NYITOTT_FELADATOK.md:159	kell	tulhaladott	241 KI18 (új generátor): friss 4 lapon tartalom-alapú 0, a címke olvasói (biztos · a vers tartalma alapján).	elfogadott javaslat
+NY162	N-F22e	NYITOTT_FELADATOK.md:162	nem_kell	nem_kell	Hiányzó, nem hamis párosítás; a mai cél motívumait nem segíti.	elfogadott javaslat
+NY163	N-F22f	NYITOTT_FELADATOK.md:163	nem_kell	nem_kell	Két vers hiánya, a mai célhoz nem ad.	elfogadott javaslat
+NY164	N-F65a	NYITOTT_FELADATOK.md:164	atnezes	tulhaladott	A teljes Károli-Strong párosítás (#22, adat/karoli_strong/parok_*, DT-F22a-tól) váltotta a kivonatot; a lapgen a B54 parok táblát olvassa, a konkordancia/Karoli_Strong_kivonat.tsv nem bemenet (adat/lapgen_bemenetek.tsv).	
+NY165	N-F61a	NYITOTT_FELADATOK.md:165	nem_kell	nem_kell	Belső ellenőrzés, a lapokhoz nem ad.	elfogadott javaslat
+NY167	N-F54a	NYITOTT_FELADATOK.md:167	nem_kell	nem_kell	Az üres eredmény jelölt, nem hamis; a mai motívumoknak nem sürgős.	elfogadott javaslat
+NY168	N-F62a	NYITOTT_FELADATOK.md:168	kell	kell	eszkozok/tw_import.py:69-74 ma is levágja az ötjegyű G-kód utolsó jegyét; eszkozok/emeles.py:75 STRONG_TOKEN ^[GH]\d{1,4} változatlan (a lexikon_general-ág archív lesz)	elfogadott javaslat
+NY169	N-F62b	NYITOTT_FELADATOK.md:169	nem_kell	nem_kell	Régi tanulmányok betöltése, a mai célhoz nem ad.	elfogadott javaslat
+NY170	N-F62c	NYITOTT_FELADATOK.md:170	nem_kell	nem_kell	Formai hiba egy régi tanulmányban.	elfogadott javaslat
+NY171	N-F63a	NYITOTT_FELADATOK.md:171	kell	nem_kell	adat/jeloltek.tsv:516-517: 2Pét 3:10, 3:12 elutasítva (DT544). Egyedül a KIRALY-001 1Pét 2:9 maradt „nyitva” (586. sor): küszöb alatti lap (DT1036).	elfogadott javaslat
+NY172	N-F63b	NYITOTT_FELADATOK.md:172	kell	kesz	Az ANTROP-001 új cikke a teljesség-méréssel elkészült (DT586): adat/jeloltek.tsv 33 ANTROP-001 sor, és a friss ANTROP-001_KIZARASOK.md a kizárt helyeket okkal hozza.	elfogadott javaslat
+NY173	N-F63c	NYITOTT_FELADATOK.md:173	kell	kesz	adat/jeloltek.tsv:400-401 Jób 16:18, 31:38 elutasítva; HAMART-001-nek nincs „nyitva” sora (DT544, DT683). A maradék 14 nyitott sor a HODIT-001-é, küszöb alatti (DT1036).	elfogadott javaslat
+NY174	N-F63d	NYITOTT_FELADATOK.md:174	atnezes	nem_kell	eszkozok/lekerdez.py:829: a kollokacio ma is egyversű. Kutatóeszköz-bővítés; a kiváltó esetek (ISTENTISZT lezárva, MENNY küszöb alatti, DT1036) nem adnak a mércéhez.	
+NY177	N-F85b	NYITOTT_FELADATOK.md:177	kell	kell	Macula_heber_Ezsaias.tsv: ISA 3:1 -> Ézs 3:1, ISA 9:1 -> Ézs 9:1, ma is KJV-számozás (Károli Ézs 3:1 = MT 2:22 a megfeleltető tábla szerint). A bdb_vers_jelentes a Maculát olvassa (F85 kivétellistával).	elfogadott javaslat
+NY179	N-F85e	NYITOTT_FELADATOK.md:179	nem_kell	nem_kell	Védőzár már van rá; a mai célhoz nem ad.	elfogadott javaslat
+NY181	N-F85f	NYITOTT_FELADATOK.md:181	kell	kell	Az átnézésnek nem találtam nyomát; részben fedte DT457 (BSB) és F87 (ALVIL), a többi tábla nincs igazoltan végignézve (pl. LD008, bdb_vers_jelentes még hibás helyei).	elfogadott javaslat
+NY185	N-F85a	NYITOTT_FELADATOK.md:185	kell	osszevonva	N-F146a (N-F146a kifejezetten tartalmazza az Ézs 9:1–19-et). Ma: Karoli_versmegfeleltetes.tsv Ézs 9:1 -> mt 9:1 (MT|tvtms), holott a Károli 9:1 szövege az MT 8:23.	elfogadott javaslat
+NY189	N-F09a	NYITOTT_FELADATOK.md:189	kell	kesz	a friss HAMART-, ISTENTISZT-, TEREMT-, ANTROP-lapon a "fordításra vár" 0 találat (scratch-ki16-7-f056c0b0/lap/lexikon)	elfogadott javaslat
+NY191	N-F09b	NYITOTT_FELADATOK.md:191	nem_kell	nem_kell	Vegyes bővítések, a mai célhoz nem szükségesek.	elfogadott javaslat
+NY193	N-F09c	NYITOTT_FELADATOK.md:193	kell	tulhaladott	241 KI18 (új generátor): friss 4 lapon Cremer 0; a repó lexikon/ Cremer-sora a törzscikkekben HODIT/KIRALY/MENNY (küszöb alatt, DT1036) és a régi ISTENTISZT/ALVIL lapon van, ezeket az újragenerálás váltja.	elfogadott javaslat
+NY195	N-F09d	NYITOTT_FELADATOK.md:195	nem_kell	nem_kell	Lezárult.	elfogadott javaslat
+NY197	N-F09e	NYITOTT_FELADATOK.md:197	nem_kell	nem_kell	Csak megfigyelés, nem befolyásolja a lapot.	elfogadott javaslat
+NY202	N-F114a	NYITOTT_FELADATOK.md:202	atnezes	kell	konkordancia/Karoli_versmegfeleltetes.tsv ma is csak ÓSZ; eszkozok/tsk_kulcs.py az ÚSZ-en azonosságot ad (DT197 (b) kimondott korlát). Hatás kicsi: 8 vers; a tartalmi eltolódás nincs mérve.	
+NY203	N-F114b	NYITOTT_FELADATOK.md:203	kell	kell	eszkozok/lapgen/bemenet/kereszthiv.py:147-149: a tartomány-igehelyre a gyűjtemény nem ad utalást; friss HAMART 6. szakasz maga írja: 1Móz 4:10-11, Ézs 24:5-6, Hós 4:1-3, Sof 1:2-3, Gal 3:13-14, Zsid 6:7-8 kereszthivatkozásait nem vizsgálja.	elfogadott javaslat
+NY204	N-F117b	NYITOTT_FELADATOK.md:204	nem_kell	nem_kell	Kevés hiányzó hivatkozás, nem hamis tartalom.	elfogadott javaslat
+NY205	N-F117c	NYITOTT_FELADATOK.md:205	atnezes	osszevonva	N-F146a (DT1072: a KEZI sorok szöveges igazolása). A teljes KJV-szöveg ma már a repóban van (konkordancia/KJV_teljes_szoveg.tsv), a 28 ítélet újraellenőrzésének nem találtam nyomát.	
+NY206	N-F117a	NYITOTT_FELADATOK.md:206	kell	kell	A Macula karoli oszlop (ISA 64:6 -> 64:7) és Jób 17:1 (üres) a javított tábla óta nem generálódott újra; a BSB-rész (N-F120b) csak az olvasó adatbázisát érinti.	elfogadott javaslat
+NY207	N-F120a	NYITOTT_FELADATOK.md:207	kell	kell	konkordancia/Karoli_versmegfeleltetes.tsv: Jób 39:1 és Préd 9:2 ma sincs sor; 4Móz 13:2 -> 13:1 KEZI üres igehely_mt-vel.	elfogadott javaslat
+NY208	N-F120b	NYITOTT_FELADATOK.md:208	nem_kell	nem_kell	Hiány az olvasóban, a mai motívumokhoz nem kell.	elfogadott javaslat
+NY209	N-F120c	NYITOTT_FELADATOK.md:209	nem_kell	nem_kell	A mai olvasó tesztjei; az olvasó újraíródik.	elfogadott javaslat
+NY210	N-F117d	NYITOTT_FELADATOK.md:210	nem_kell	nem_kell	Kevés hiányzó hivatkozás, a mai motívumokhoz alig ad.	elfogadott javaslat
+NY211	N-F118a	NYITOTT_FELADATOK.md:211	atnezes	kesz	eszkozok/ellenorzes/szabalyok.py:2113-2121 és 2195-2199: _e27_elo_iro, a nyitott feladat ir mezője által írt, még nem létező útvonal csak FIGYELMEZTETES; commit c18ceee14 (F156.2, 2026-11-01-es dátum).	
+NY212	N-F11d	NYITOTT_FELADATOK.md:212	kell	kesz	F241.2: a friss HAMART/ISTENTISZT előfordulás- és szótári blokk forrása adat/bdb_szakaszok.tsv + bdb_szakasz_hu.tsv, nem a lexikon_hivatkozasok kézi kivágásai.	elfogadott javaslat
+NY213	N-F11f	NYITOTT_FELADATOK.md:213	nem_kell	nem_kell	Kényelmi elem a lapon; kell-e, az ízlés dolga.	
+NY214	N-F107a	NYITOTT_FELADATOK.md:214	kell	osszevonva	N122: a maradék 94 hely ott követve (független ellenőr)	elfogadott javaslat
+NY215	N-F107b	NYITOTT_FELADATOK.md:215	nem_kell	nem_kell	A szótárfordítási feladat átvette.	elfogadott javaslat
+NY216	N-F107c	NYITOTT_FELADATOK.md:216	atnezes	osszevonva	N109 (H3176, H0834 ugyanaz); a 98,8%-ot DT233 elfogadta, a H2939 és H7626 maradék nem javítható a forrásból	
+NY218	N-F09h	NYITOTT_FELADATOK.md:218	nem_kell	nem_kell	Csak egy belső leírófájl maradt, az olvasó nem látja.	elfogadott javaslat
+NY222	N-F113a	NYITOTT_FELADATOK.md:222	atnezes	nem_kell	eszkozok/render_diff_osztalyoz.py-nak a saját tesztjén kívül nincs hívója (grep eszkozok/, .github); a régi generátor migrációs diffjeihez készült, a lapgen saját regresszióval mér (eszkozok/lapgen/regresszio.py).	
+NY223	N-F112a	NYITOTT_FELADATOK.md:223	nem_kell	nem_kell	Folyamatfinomítás, a mai célhoz nem ad.	elfogadott javaslat
+NY225	N-F72a	NYITOTT_FELADATOK.md:225	kell	kell	eszkozok/bdb_strong_potlas.py:686-700: az alias() a két alias-táblát ma is 'w' módban, csak az alias_szetvalogat() kimenetéből írja; a BDB_strong_alias.tsv-ben 164 sor bdb_aram_beemeles.py --m2 eredetű.	elfogadott javaslat
+NY237		NYITOTT_FELADATOK.md:237	kell	nem_kell	HODIT-001 küszöb alatti (DT1036); törzscikk a repó lexikon/ mappájában már csak HODIT/KIRALY/MENNY. A hiba küszöb alatti lapon áll.	elfogadott javaslat
+NY239		NYITOTT_FELADATOK.md:239	kell	kesz	Lezart_tematikus_tanulmanyok_index.md:17 ma tartalmazza a Jel 1:18-at (6 fő előfordulás); a generált index is (F4.5, 3728e767d).	elfogadott javaslat
+NY240		NYITOTT_FELADATOK.md:240	atnezes	tulhaladott	32 sor Gyök-eltérés ma is mérhető, de a kivonatot a teljes párosítás (adat/karoli_strong/, #22) és a közvetlenül olvasott Strong_szotar.tsv (B42) váltotta; a kivonat nem lapbemenet.	
+NY241		NYITOTT_FELADATOK.md:241	nem_kell	nem_kell	A lélek/szellem cikk nulláról készül.	elfogadott javaslat
+NY242		NYITOTT_FELADATOK.md:242	nem_kell	nem_kell	A három érintett motívum cikke nulláról készül.	elfogadott javaslat
+NY243		NYITOTT_FELADATOK.md:243	nem_kell	nem_kell	Új motívum nincs a mai célban.	elfogadott javaslat
+NY244		NYITOTT_FELADATOK.md:244	kell	tulhaladott	adat/auditok.tsv:258 (H7585+H8415, 2026-11-02); a tehóm teljes anyagát az F239 új cikke nézte át. A H4103 nem a tehóm lexéma: a TEREMT-001 negatív kritériuma (adat/motivumok.tsv) a tehóm/abüsszosz lexémán kívülit kizárja.	elfogadott javaslat
+NY245		NYITOTT_FELADATOK.md:245	kell	tulhaladott	DT643 (2026-11-08): a nevesített tanítói rész a lapról kikerült a felhasználó jóváhagyásával; DT1034: a tanítói ág az új generátorból is kikerül.	elfogadott javaslat
+NY246		NYITOTT_FELADATOK.md:246	atnezes	tulhaladott	A 8 motívum cikke nulláról készül háromhálós teljesség-méréssel, TSK-val, minden jelölt a jeloltek.tsv-n át (F123_MIGRACIO2_BRIEF.md, DT548; DT816).	
+NY247		NYITOTT_FELADATOK.md:247	atnezes	kesz	Mind a tíz felsorolt szkriptben ma van __main__ őr és argparse; commit dc3c4b87c (KB1, 2026-09-27).	
+NY248		NYITOTT_FELADATOK.md:248	nem_kell	nem_kell	Nincs élő hiba.	elfogadott javaslat
+NY249		NYITOTT_FELADATOK.md:249	nem_kell	nem_kell	Az új adattábla már a helyes besorolást viszi.	elfogadott javaslat
+NY250		NYITOTT_FELADATOK.md:250	kell	tulhaladott	F241.2 új generátor: a jelentés a BDB/Thayer/UBS adatból jön; a friss 4 lapon Nincs jelentés-hivatkozás 0; ALVIL/ANTROP/TEREMT nulláról, HODIT/MENNY küszöb alatt.	elfogadott javaslat
+NY251		NYITOTT_FELADATOK.md:251	atnezes	kesz	Az adat/*.tsv-ben ma nincs „2.c (tagadva)” és „2.c (rokon)” érték (keresés 0 találat); az F87.3 (98f22fc66) és a későbbi elofordulasok-javítások után.	
+NY252		NYITOTT_FELADATOK.md:252	tulhaladott	tulhaladott	a rokon motívumnak saját táblája van (DT277), a formula a lap elején áll	Nem tudom milyen előny mellet vettük fel
+NY253	N5	NYITOTT_FELADATOK.md:253	atnezes	tulhaladott	adat/licencek.tsv: az MCGED jogállása ma rögzített (nem kereskedelmi, F33, DT-F33j). A friss HAMART- és ISTENTISZT-lap forrástáblájában nincs MCGED és studybible LXX-kivonat (grep 0 találat).	
+NY255		NYITOTT_FELADATOK.md:255	atnezes	kesz	adat/elofordulasok.tsv:11: a KIRALY-001 Zsid 7:1-28 Strong-mezője G5010+G0540+G0282, proveniencia: „G0813→G0540: DT337 (a)”.	
+NY256	N-F12a	NYITOTT_FELADATOK.md:256	kell	osszevonva	L11-SORREND ok (adat/hibaokok.tsv, nyitott, javítása KI16.6-KI16.8, adat/terv_lepesek.tsv 241:KI16): a H8414/H0922 9 jelolt_marad sora ma is megvan; a "49:19" a bdb_szakasz_hu H8414/4 sorában áll, a friss TEREMT-lapon 0 találat	elfogadott javaslat
+NY257	N-F12b	NYITOTT_FELADATOK.md:257	kell	nem_kell	teszt_szotari_gerinc javítva (c9e7b934b, 106 teszt OK, CI-ben), a teszt_bont három bukása javítva (#1235: 8988e325d, 9c1ae7895). A maradék teszt_szerepmatrix a lexikon_general.py-t teszteli, amely archívumba megy (futtatni nem futtattam).	elfogadott javaslat
+NY258	N-F12c	NYITOTT_FELADATOK.md:258	kell	kell	Megjelenítési elv, a te döntésed.	
+NY259	N-F12d	NYITOTT_FELADATOK.md:259	nem_kell	nem_kell	Belső formai gond, az olvasónak nem ad semmit.	elfogadott javaslat
+NY261	N-F12f	NYITOTT_FELADATOK.md:261	kell	tulhaladott	Régi generátor (lexikon_general.epit_uj_fajl); az új eszkozok/lapgen/fo.py:238-242 a teljes fájlt írja ki, címmel együtt.	elfogadott javaslat
+NY262	N-F12g	NYITOTT_FELADATOK.md:262	kell	tulhaladott	A régi gerinc-kód hibája; az új eszkozok/lapgen/bemenet/gerinc.py a tagolatlan szócikket külön kezeli, a technikai üzenet a lapgenben nincs (grep 0), friss lapokon 0. H0922 (TEREMT-002) régi lapja még a repóban áll, nem a mércében.	elfogadott javaslat
+NY263	N-F12h	NYITOTT_FELADATOK.md:263	kell	tulhaladott	F241.2 új lapszerkezet: a friss lapokon nincs Rokon szavak szakasz (grep 0), így rokon szó nélküli hiányjelölés sem kell. Melléklelet: ISTENTISZT friss lap 616. sora a felsorolt rokon szó LSJ-szócikkére (καλέω) hivatkozik, ami a lapon nem áll.	elfogadott javaslat
+NY264	N-F12i	NYITOTT_FELADATOK.md:264	kell	kell	A lap alakjáról szóló döntés.	
+NY266	N7	NYITOTT_FELADATOK.md:266	nem_kell	nem_kell	Ma nincs látható hatása.	elfogadott javaslat
+NY277	N8	NYITOTT_FELADATOK.md:277	nem_kell	nem_kell	Belső kódszépítés.	elfogadott javaslat
+NY283	N9	NYITOTT_FELADATOK.md:283	nem_kell	nem_kell	Elkészült.	elfogadott javaslat
+NY290	N10	NYITOTT_FELADATOK.md:290	nem_kell	nem_kell	Elkészült.	elfogadott javaslat
+NY299	N11	NYITOTT_FELADATOK.md:299	nem_kell	nem_kell	A mai célhoz nem ad semmit.	elfogadott javaslat
+NY307	N12	NYITOTT_FELADATOK.md:307	nem_kell	nem_kell	Elkészült.	elfogadott javaslat
+NY328	N14	NYITOTT_FELADATOK.md:328	nem_kell	nem_kell	Elkészült.	elfogadott javaslat
+NY353	N15	NYITOTT_FELADATOK.md:353	nem_kell	nem_kell	Elkészült.	elfogadott javaslat
+NY399	N16	NYITOTT_FELADATOK.md:399	nem_kell	nem_kell	Elkészült.	elfogadott javaslat
+NY417	N17	NYITOTT_FELADATOK.md:417	atnezes	tulhaladott	A lapgenerátor az LXX_OS-ből olvas (LEXV2_2), a HAMART-001 lxx-hid auditja 2026-11-10-én újrafutott (auditok.tsv:414-427). A TEREMT-002 régi B4 sorai audit-történet; az új cikk (F123, DT816) új lekérdezéssel készül.	
+NY447	N18	NYITOTT_FELADATOK.md:447	nem_kell	nem_kell	Az ANTROP-001 cikke úgyis nulláról készül.	elfogadott javaslat
+NY461	N19	NYITOTT_FELADATOK.md:461	nem_kell	nem_kell	Küszöb alatti motívum, nem foglalkozunk vele.	elfogadott javaslat
+NY478	N20	NYITOTT_FELADATOK.md:478	nem_kell	nem_kell	Belső formai eltérés.	elfogadott javaslat
+NY483	N21	NYITOTT_FELADATOK.md:483	kell	kesz	konkordancia/Karoli_Strong_kivonat.tsv Gen.1.2 ma H8414+H0922; commit 4ecb612d7 (KB3: 26 sor nullázva).	elfogadott javaslat
+NY489	N22	NYITOTT_FELADATOK.md:489	kell	kesz	konkordancia/Karoli_KH_javitott.tsv (B72): mind az öt Isa.34.11 sor „kiesik” (mek_ures_vers), a lapgen csak a megerősítetteket veszi; a MEK szerint a versnek nincs KH-ja, pótolni nincs mit.	elfogadott javaslat
+NY497	N23	NYITOTT_FELADATOK.md:497	nem_kell	nem_kell	Belső rend, a mai célhoz nem kell.	elfogadott javaslat
+NY503	N24	NYITOTT_FELADATOK.md:503	nem_kell	nem_kell	Belső napló formai gondja.	elfogadott javaslat
+NY509	N25	NYITOTT_FELADATOK.md:509	kell	kell	Lapszöveget is érinthet, de nem a mostani kiadások tárgya.	
+NY516	N26	NYITOTT_FELADATOK.md:516	nem_kell	nem_kell	Belső munkamód, az olvasónak nem ad semmit.	elfogadott javaslat
+NY530	N45	NYITOTT_FELADATOK.md:530	atnezes	kell	A konkordancia/Nave_basokant.tsv-t a lapgen olvassa (szamitas/szotari_nave.py; HAMART-lap 2160. sor körül Nave-témák). A maradék töredékekre javító menetet nem találtam (DT29 óta); a sorokat egyenként nem néztem újra.	
+NY532	N28	NYITOTT_FELADATOK.md:532	nem_kell	nem_kell	A témát a Károli-kulcs feladat vette át.	elfogadott javaslat
+NY538	N31	NYITOTT_FELADATOK.md:538	nem_kell	nem_kell	Elkészült.	elfogadott javaslat
+NY547	N32	NYITOTT_FELADATOK.md:547	kell	tulhaladott	241 KI18 (új generátor, egyetlen végleges generálás); friss lapokon Cremer 0; törzscikk csak küszöb alatti motívumhoz maradt (DT1036).	elfogadott javaslat
+NY558	N33	NYITOTT_FELADATOK.md:558	kell	kesz	.github/workflows/ellenorzes.yml:66 a PR-en futtatja a generalt_nezetek.py --ir-t (F217), mellette E28/E29 (szabalyok.py:2280-2320) és a lapgen hash_or_kapu a push_elott.py-ban.	elfogadott javaslat
+NY569	N35	NYITOTT_FELADATOK.md:569	atnezes	nem_kell	az új generátor a Mounce-szótárt nem olvassa (eszkozok/lapgen/tesztek/teszt_kolofon.py:228), a tétel feltétele (Mounce-átírás megjelenítése) csak a megszűnő régi generátornál állt	
+NY579	N36	NYITOTT_FELADATOK.md:579	nem_kell	nem_kell	Tesztadat, lapra nem kerül.	elfogadott javaslat
+NY591	N37	NYITOTT_FELADATOK.md:591	nem_kell	nem_kell	Belső karbantartás, most nem ad eredményt.	elfogadott javaslat
+NY616	N39	NYITOTT_FELADATOK.md:616	kell	kesz	eszkozok/heber_kiejtes.py:8 és 175 (R1: ס és שׂ = sz, vav = v); adat/kiejtes_kivetelek.tsv DT430: H3678 "kisszé"	elfogadott javaslat
+NY629	N40	NYITOTT_FELADATOK.md:629	kell	kesz	a friss HAMART-lapon a H2403 kiejtése "chattát" (33 hely), "chattáá" 0 találat; a régi jelölt-sor az adat/kiejtes_kivetelek.tsv-ben a חַטָּאָה alak saját kiejtése	elfogadott javaslat
+NY635	N41	NYITOTT_FELADATOK.md:635	kell	tulhaladott	DT-F131y / N-F131w: a lap kiejtését a pontozott szövegből az eszkozok/heber_kiejtes.py adja; a spirantize() csak a régi jelöltgyártóban fut (heber_kiejtes_jeloltek.py:219)	elfogadott javaslat
+NY644	N42	NYITOTT_FELADATOK.md:644	kell	kesz	eszkozok/lapgen/bemenet/szavak.py:205-225 (b10_lemmak): van rögzített szabály, a pontos Strong-kulcs, különben az alapszám első sora	elfogadott javaslat
+NY653	N-F33a	NYITOTT_FELADATOK.md:653	kell	kesz	A friss 4 lapon LN:/GK: 0; eszkozok/lapgen/bemenet/szotari.py:269-270 a SECE szócikkből csak a Hebrew:/Greek: mezőt veszi ki (F241.2).	elfogadott javaslat
+NY654	N-F33b	NYITOTT_FELADATOK.md:654	atnezes	nem_kell	A lapgen kereskedelmi módot nem ismer; a mai lapok forrástáblájában MCGED és ETCBC (nem kereskedelmi) nem áll. A két kiadáshoz és a három új motívumhoz nem ad.	
+NY655	N43	NYITOTT_FELADATOK.md:655	nem_kell	nem_kell	Belső ellenőrzési finomítás.	elfogadott javaslat
+NY663	N44	NYITOTT_FELADATOK.md:663	nem_kell	nem_kell	Nincs vele teendő.	elfogadott javaslat
+NY672	N46	NYITOTT_FELADATOK.md:672	atnezes	osszevonva	N-F146a (hiányzó megfeleltető sorok). Ma: ECC 5:1, PSA 13:1 Macula karoli üres, Préd 5:1 igehely_mt üres; a 4Móz 30 már javult (DT1057).	
+NY685	N-F08a	NYITOTT_FELADATOK.md:685	kell	kesz	adat/elofordulasok.tsv:115: ALVIL-001 Préd 9:12 (F87.3, 98f22fc66).	elfogadott javaslat
+NY693	N-F08b	NYITOTT_FELADATOK.md:693	kell	kell	A régi felirat eltűnt (friss lapokon kutatói azonosítás függőben 0), de HAMART 1Móz 4:10, Ézs 24:5, Hós 4:1-2 soraiban héber kulcsszó — mellett A megfelelő nincs megállapítva áll (adat/lapgen_sablonok.tsv:612, s5.itelet.fuggoben), és az összesítő is ide számolja; adat/lxx_dontesek.tsv: nincs_heber_kulcsszo. Új mondat a szerkesztő jóváhagyását kéri.	elfogadott javaslat
+NY701	N-F46a	NYITOTT_FELADATOK.md:701	kell	tulhaladott	DT1155, DT1202: BDB-KONYVFELOLDAS számláló utana=0 (1 név szerint nyitott: H5462), az egyedi cél nélküli helyek kivétellistán; a kézi lista 779 sorából 711 alak még áll az angol forrásban, de a magyar szöveget a B78/forrásjavítás kezeli; a maradék mérés: BDB-HIVATKOZAS-STRONG-NINCS (kiadás utáni, D39)	elfogadott javaslat
+NY724	N-F46b	NYITOTT_FELADATOK.md:724	kell	kesz	F73.1 (54bd5adae) javította a H5674-et és a KEZI3-at; naplok/ELLENOR_F73.md:39: teszt_bdb_zaras.py 21/21 OK (d676c356e).	elfogadott javaslat
+NY731	N47	NYITOTT_FELADATOK.md:731	nem_kell	nem_kell	Belső nyilvántartás.	elfogadott javaslat
+NY738	N-F21	NYITOTT_FELADATOK.md:738	kell	kesz	Karoli_versmegfeleltetes.tsv Zsolt 18:2 -> kjv 18:1 (lxx_os_etalon_f91; F91.6, 8be008286); a többi könyvet az F117 szöveg-összevetése javította részben, a maradék az N-F41a/N-F146a tárgya.	elfogadott javaslat
+NY744	N-F22a	NYITOTT_FELADATOK.md:744	atnezes	kell	parok_1Moz.tsv 1Móz 16:11: meghallá csak H8085, a név szavához nincs második kötés; javítómenet nem futott. A JOHD-beküldésig a párosítás nem módosítható.	
+NY747	N-F22b	NYITOTT_FELADATOK.md:747	nem_kell	nem_kell	Lezárva.	elfogadott javaslat
+NY751	N-F17a	NYITOTT_FELADATOK.md:751	atnezes	osszevonva	N-F117a (Macula karoli újragenerálása a javított táblából); ma JOB 17:1 karoli üres, a táblában Jób 17:1 már van.	
+NY754	N-F17b	NYITOTT_FELADATOK.md:754	nem_kell	nem_kell	Alacsony prioritású, a célhoz nem ad semmit.	elfogadott javaslat
+NY757	N-F35a	NYITOTT_FELADATOK.md:757	nem_kell	nem_kell	Belső takarítás.	elfogadott javaslat
+NY760	N-F41a	NYITOTT_FELADATOK.md:760	kell	kell	konkordancia/Karoli_versmegfeleltetes.tsv: 20 831 KJV|szamlalas sor ma is a Károli-szám másolata; a TSK (KJV-kulcs) ezen az oszlopon át kerül a lapra.	elfogadott javaslat
+NY762	N-F41b	NYITOTT_FELADATOK.md:762	nem_kell	nem_kell	Megelőző ellenőrzés, a mai célhoz nem kell.	elfogadott javaslat
+NY764	N-F41d	NYITOTT_FELADATOK.md:764	atnezes	kell	NYITOTT_FELADATOK.md: a döntés megvan (DT-F41b: MT), a megvalósítás maga az N-F41g és N-F41h (N-F41g, N-F41h).	
+NY767	N-F41g	NYITOTT_FELADATOK.md:767	atnezes	nem_kell	konkordancia/BSB_Strongs.tsv 7. oszlop: ma is 223 „kjv” sor (Jób 41). Sorszinten jelölt, a lapgen nem olvassa; csak az angol olvasó-adat és a DB érinti.	
+NY769	N-F41h	NYITOTT_FELADATOK.md:769	atnezes	nem_kell	konkordancia/BSB_Strongs.tsv: ma is 17 659 „ellenorizetlen” sor. A jelölés nem állít hibát, a lapgen nem olvassa a táblát; a mércéhez nem ad.	
+NY772	N-F38a	NYITOTT_FELADATOK.md:772	nem_kell	nem_kell	Elkészült.	elfogadott javaslat
+NY775	N-F38b	NYITOTT_FELADATOK.md:775	nem_kell	nem_kell	Lezártnak jelölve.	elfogadott javaslat
+NY778	N-F38c	NYITOTT_FELADATOK.md:778	nem_kell	nem_kell	Elkészült.	elfogadott javaslat
+NY781	N53	NYITOTT_FELADATOK.md:781	atnezes	nem_kell	ötlet (külön gyökcsoport-adat), a lapok és a szótárhibák mércéjéhez nem ad; döntés nincs, a brief (#38) lezárva	
+NY784	N-F53d	NYITOTT_FELADATOK.md:784	nem_kell	nem_kell	Belső feladattérkép.	elfogadott javaslat
+NY787	N48	NYITOTT_FELADATOK.md:787	nem_kell	nem_kell	A mai célhoz nem ad semmit.	elfogadott javaslat
+NY789	N49	NYITOTT_FELADATOK.md:789	nem_kell	nem_kell	Jelölt hiány, a mai célhoz nem kell.	elfogadott javaslat
+NY791	N50	NYITOTT_FELADATOK.md:791	nem_kell	nem_kell	Kis, jelölt hiány; a célhoz nem kell.	elfogadott javaslat
+NY793	N51	NYITOTT_FELADATOK.md:793	nem_kell	nem_kell	Elkészült.	elfogadott javaslat
+NY795	N54	NYITOTT_FELADATOK.md:795	kell	kell	naplok/F241_KI16_gazda_atado_2026-12-21.md:42: „a teszt_bdb_adatblokk.py 2 bukása (a mainen is)”. A teszt nincs a CI-ben; nem futtattam.	elfogadott javaslat
+NY798	N78	NYITOTT_FELADATOK.md:798	nem_kell	nem_kell	Egyszeri átállás volt, a lapokhoz nem ad semmit.	elfogadott javaslat
+NY799	N79	NYITOTT_FELADATOK.md:799	nem_kell	nem_kell	Belső munkaszervezési gond, nem bizonyított baj.	elfogadott javaslat
+NY800	N80	NYITOTT_FELADATOK.md:800	nem_kell	nem_kell	Egyszeri utóellenőrzés egy régi átálláshoz.	elfogadott javaslat
+NY801	N81	NYITOTT_FELADATOK.md:801	kell	kesz	naplok/F202_jelentes.md:87: teszt_bont.py 79/79 zöld (2026-11-11, a Determinizmus.test_ellenoriz-szel; adat/bdb_szakaszok.tsv: ba7c58416); a 8988e325d (12-14) sem sorol fel bont-bukást. Most nem futtattam.	elfogadott javaslat
+NY802	N82	NYITOTT_FELADATOK.md:802	nem_kell	nem_kell	Belső teszthiba, a tétel nem mond lapra ható következményt.	elfogadott javaslat
+NY804	N84	NYITOTT_FELADATOK.md:804	nem_kell	nem_kell	Átmeneti teendő volt, az ANTROP-001 cikke amúgy is nulláról készül.	elfogadott javaslat
+NY805	N85	NYITOTT_FELADATOK.md:805	nem_kell	nem_kell	Kis költségű finomítás, a mai célhoz nem ad.	elfogadott javaslat
+NY806	N86	NYITOTT_FELADATOK.md:806	atnezes	nem_kell	a friss lapokon "fordításra vár" 0; a hosszú Thayer- és BDB-szócikkek magyarul vannak, a tW/TBESH/LSJ teljes fordítása nem kell a mércéhez	
+NY807	N87	NYITOTT_FELADATOK.md:807	nem_kell	nem_kell	Csak a mai olvasót érinti, arra már nem költünk.	elfogadott javaslat
+NY808	N88	NYITOTT_FELADATOK.md:808	kell	kesz	(1) az olvasó feloldja a {L:} jelölést (eszkozok/olvaso_szerver/lekerdezesek.py:588-593, F230; DT805), az új generátor UBS-definíciót nem ír ki, a friss lapokon 0 "{L:"; (3) a G1944 mindkét UBS-kulcsa fordított (adat/forditasok.tsv); (2) prompt-javaslat, hatás nélkül	elfogadott javaslat
+NY809	N89	NYITOTT_FELADATOK.md:809	kell	kell	a "°" torz átírások osztályára azóta nincs javítás (adat/bdb_forras_javitas.tsv atiras: 40 javitva, 3 marad, csak "®"); a négy friss lapon nem jelenik meg	elfogadott javaslat
+NY810	N90	NYITOTT_FELADATOK.md:810	kell	kell	adat/forditasok.tsv H7585 BDB: 2 "Seól", 0 "Seol"; eszkozok/bdb_rovidites.py:179 ATIRAS_MAGYAR "Seól"-t ad, adat/terminologia.tsv "Seol"-t (DT409, Károli); az ALVIL-001 lapnál jön elő	elfogadott javaslat
+NY811	N91	NYITOTT_FELADATOK.md:811	kell	kell	H2609 [*–néns®], H6573 fra-s®nhana, H7848 šond®t ma is áll a magyar fordításban (adat/forditasok.tsv sz2); a javítótáblában 3 atiras jelolt_marad	elfogadott javaslat
+NY812	N92	NYITOTT_FELADATOK.md:812	nem_kell	nem_kell	A cikk nulláról készül, a BDB-hibák más tételekben is szerepelnek.	elfogadott javaslat
+NY813	N93	NYITOTT_FELADATOK.md:813	atnezes	osszevonva	motivumok/ANTROP-001.md:107,111 ma is INAKTÍV. A nevesített tanítói rész a lapról kikerült (DT643); a szakirodalmi rész az ANTROP-001 nulláról való újraírásáé: 241 KU5 (D35, D38).	
+NY814	N94	NYITOTT_FELADATOK.md:814	atnezes	szerkeszto	motivumok/ANTROP-001.md:69,152 a héber párt háttérként hozza; adat/jeloltek.tsv: a rúah–nefes versek blokkban elutasítva. Motívumhatár (DT938). · Kérdés: A léleknek és szellemnek szentelt cikkbe előfordulásként bekerüljenek-e azok az ószövetségi versek, ahol a héber rúah és nefes áll együtt (pl. Jób 7:11, Ézs 26:9), vagy maradjanak háttérnek? · Ajánlás: Maradjanak háttérnek: a mai határ a görög szópárt kéri, a héber előzményt a cikk már elmondja.	
+NY815	N95	NYITOTT_FELADATOK.md:815	nem_kell	nem_kell	Az ALVIL-001 cikke nulláról készül.	elfogadott javaslat
+NY816	N96	NYITOTT_FELADATOK.md:816	nem_kell	nem_kell	Az ANTROP-001 cikke nulláról készül.	elfogadott javaslat
+NY817	N97	NYITOTT_FELADATOK.md:817	nem_kell	nem_kell	A régi kiadás akadálya; a cikk nulláról készül.	elfogadott javaslat
+NY818	N98	NYITOTT_FELADATOK.md:818	nem_kell	nem_kell	A tétel végén a kézi sorok kivezetve.	elfogadott javaslat
+NY819	N111	NYITOTT_FELADATOK.md:819	kell	kesz	F202.1-2 (C1, ba7c58416, 7a85f13dd): a szócikkhatár horgony lett; a maradék 4 sor / 3 Strong az N167, a H7585 és H8034 nincs köztük	elfogadott javaslat
+NY820	N112	NYITOTT_FELADATOK.md:820	kell	kell	adat/bdb_vers_jelentes.tsv bdb_id oszlopa ma is OSHL-azonosító-lista (pl. H2416 "h.cd.ab,h.cd.ac,..."), a 2.30 szócikkhatára nincs átvéve	elfogadott javaslat
+NY821	N113	NYITOTT_FELADATOK.md:821	kell	kell	adat/bdb_szakaszok.tsv: ma is ismétlődik útvonal egy szócikken belül (pl. H5920 BDB6085 I -/1/-, H0834 -/1/-); a bont.py 2026-11-11 óta nem változott	elfogadott javaslat
+NY822	N114	NYITOTT_FELADATOK.md:822	kell	kell	eszkozok/teszt_szakasz_cimke_levezet.py:233-240 ma is 33, ill. 72 sort vár; adat/elofordulasok.tsv: ISTENTISZT-001 20, ALVIL-001 74. A teszt_szotari_gerinc rész kész (c9e7b934b).	elfogadott javaslat
+NY823	N115	NYITOTT_FELADATOK.md:823	kell	tulhaladott	A régi generátor 1. kiadású lapjának mérése; az új generátor lapja váltja, 241 KI21 feltétele a kiadási módú 0 BUKÁS (KI18).	elfogadott javaslat
+NY824	N-F181a	NYITOTT_FELADATOK.md:824	kell	tulhaladott	241 KI14/KI18: HAMART és TEREMT új generátorral készül (friss lapon kézi/generált címjelölés 0); HODIT, KIRALY, MENNY küszöb alatti (DT1036).	elfogadott javaslat
+NY825	N-F123jc	NYITOTT_FELADATOK.md:825	kell	kell	eszkozok/olvasoi_kapu.py: az ell_belso és az ell_angol ma is .search()-öt használ (blokkonként, mintánként egy találat); a BDB_JEL ág is.	elfogadott javaslat
+NY826	N-F123ta	NYITOTT_FELADATOK.md:826	kell	kell	Megjelenési ízlés kérdése.	
+NY827	N-F123tb	NYITOTT_FELADATOK.md:827	kell	kesz	eszkozok/lapgen/szamitas/kizart.py:172-185 (F269, HF02): a csoportos sor a csoport kánoni első versén áll, ha a tagok igazoltak, így az itt csak az első szerepel mondat igaz; egyversnyi csoportnál nem íródik ki.	elfogadott javaslat
+NY828	N-F123tc	NYITOTT_FELADATOK.md:828	nem_kell	nem_kell	Belső munkafájl, olvasó nem látja.	elfogadott javaslat
+NY829	N-F163a	NYITOTT_FELADATOK.md:829	nem_kell	nem_kell	Nem nyilvános szöveg, a mai célhoz nem kell.	elfogadott javaslat
+NY830	N-F163b	NYITOTT_FELADATOK.md:830	nem_kell	nem_kell	Nem nyilvános közlemény, közzététel előtt elég.	elfogadott javaslat
+NY831	N-F163c	NYITOTT_FELADATOK.md:831	atnezes	tulhaladott	F241 új kolofonja (eszkozok/lapgen/szamitas/kolofon.py): a friss lapokon Szerzőség, Módszertani elvek (Hays), Hatókör áll, a 70. sor a PARDES_RECEPCIOS_KERET.md-re hivatkozik. A kozlemeny/-ben HELYŐRZŐ már csak egy fejléc-megjegyzésben van (MI_NYILATKOZAT.md:5); az MI_NYILATKOZAT külön nincs belinkelve.	
+NY832	N-F170a	NYITOTT_FELADATOK.md:832	nem_kell	nem_kell	Beadás előtt javítható, most nem cél.	elfogadott javaslat
+NY833	N-F170b	NYITOTT_FELADATOK.md:833	nem_kell	nem_kell	A számokat kikerülték, a mai célhoz nem ad.	elfogadott javaslat
+NY834	N-F172a	NYITOTT_FELADATOK.md:834	kell	osszevonva	F173 (forrás-tételei: N-F172a–c). Ma: parok Péld 3:18 Életnek->H6086, fája->H2416 továbbra is felcserélve.	elfogadott javaslat
+NY835	N-F172b	NYITOTT_FELADATOK.md:835	kell	osszevonva	F173 ((a) lépés: szomszédos-token utófeldolgozás).	elfogadott javaslat
+NY836	N-F172c	NYITOTT_FELADATOK.md:836	nem_kell	nem_kell	Az adatközleményhez kell, az most nem cél.	elfogadott javaslat
+NY837	N-F170c	NYITOTT_FELADATOK.md:837	atnezes	nem_kell	A nyílt mag ma is Károli-számozású kulcsot visz; az átkulcsolás licencdöntést kíván (Karoli_versmegfeleltetes: minden jog fenntartva). A mércéhez nem ad.	
+NY838	N-F170d	NYITOTT_FELADATOK.md:838	nem_kell	nem_kell	Formai gond a nyílt csomagban.	elfogadott javaslat
+NY839	N-F170e	NYITOTT_FELADATOK.md:839	nem_kell	nem_kell	Apró hiba a döntésnaplóban, közzététel előtt javítható.	elfogadott javaslat
+NY840	N-F170f	NYITOTT_FELADATOK.md:840	nem_kell	nem_kell	A következő nyilvános kiadásig ráér.	elfogadott javaslat
+NY841	N-F176a	NYITOTT_FELADATOK.md:841	kell	nem_kell	A friss HAMART lap Vulgata (Clementina), közkincs megjelölést ad (3260. sor), évszám nélkül; ez nem hamis (adat/licencek.tsv:62 hordozza az eBible-megjelölést). A Glossa-rész lezárva (DT774).	elfogadott javaslat
+NY842	N-F176b	NYITOTT_FELADATOK.md:842	kell	kesz	Friss HAMART rokon nyelvi táblája a H6093-nál azt írja: a szócikk nem közöl azonosítható BDB-adatot, és az עָצַב ige adatait adja; nincs rokon írás állítás nem szerepel. H1863 a táblában nem áll.	elfogadott javaslat
+NY843	N-F176c	NYITOTT_FELADATOK.md:843	nem_kell	nem_kell	Belső tesztlefedés, kis haszon.	elfogadott javaslat
+NY844	N-F179a	NYITOTT_FELADATOK.md:844	nem_kell	nem_kell	Csak akkor számít, ha a régi betöltőt még futtatják.	elfogadott javaslat
+NY845	N-F123ha	NYITOTT_FELADATOK.md:845	atnezes	szerkeszto	A friss HAMART-lapon „A föld elvesztése” nyitott kérdés (1.5 és 11. szakasz); a szövetségi földvesztés 10 verse kizárva (152. és 737. sor). Az 1Móz 3:23 és 4:14 már előfordulás. Motívumhatár (DT683, DT938). · Kérdés: A bűn következményeit követő cikkbe bekerüljenek-e azok a helyek, ahol Izrael veszti el a földet, ahogy Ádám és Káin kiűzetett, vagy maradjon ez a lapon nyitott kérdésként? · Ajánlás: Maradjon nyitott kérdés és a helyek kizárva: a fordulat közös, de az 1Mózesre visszautaló kapocs hiányzik; a mostani kiadást ne tartsa fel.	
+NY846	N-F123hb	NYITOTT_FELADATOK.md:846	nem_kell	nem_kell	Látható hatása nincs, a következő újragenerálás hozza.	elfogadott javaslat
+NY847	N116	NYITOTT_FELADATOK.md:847	nem_kell	nem_kell	Lezárva.	elfogadott javaslat
+NY848	N-F178a	NYITOTT_FELADATOK.md:848	kell	kesz	friss HAMART-lap (scratch-ki16-7, HTML-megjegyzések nélkül): nincs „Peshat-mag” címke és „láncvers” szöveg; az új eszkozok/lapgen írja a lapot (#218a). A (3)-(5) folyamat- és doksi-maradékot (ismétlés-küszöb, DT648, MUNKAMENET-gerinc) nem néztem, a lapot nem érinti.	elfogadott javaslat
+NY849	N-F178b	NYITOTT_FELADATOK.md:849	kell	kell	friss HAMART-lap: Vulgata 4:12 sor megvan (9. szakasz, *is*); Targum 8:21 חוֹבֵי; „chattáá” 0 találat; az adámá/sáchat LXX-sorok kitöltve; adat/visszhang_megfelelok.tsv:92 (LXX 8:21) második kézzel. Maradék: az asszír qalâlu sor (:123) ellenőrzés nélkül, ezért nem renderel; a 3:19 második γῆ és a határ-ellenőrzés frissítése külön nem ellenőrizve (KI15 teljes átolvasás lefedte a lapot).	elfogadott javaslat
+NY850	N-F177a	NYITOTT_FELADATOK.md:850	kell	kesz	eszkozok/lapgen/bemenet/kereszthiv.py:10,207-246: az új generátor a Karoli_KH_javitott tábla „megerositett” sorait használja; DT650. A commitolt lexikon/ lapok a KI21-ig a régiek. Az azonos számú nyílt közzétételi tétel (NYITOTT:983) más, nincs benne ebben.	elfogadott javaslat
+NY853	N-F166b	NYITOTT_FELADATOK.md:853	nem_kell	nem_kell	Csak helyi kényelmetlenség.	elfogadott javaslat
+NY854	N99	NYITOTT_FELADATOK.md:854	kell	kesz	friss HAMART-lap, H2403 BDB-kártya: az 1 „bűn”, a bűnáldozat a 4. és 4.a-c alatt áll; a tábla-hiba F185 óta javítva (NYITOTT:854 kiegészítés, DT734). Az új generátorban a „nem szomszédos azonos kulcs” kaput nem kerestem végig.	elfogadott javaslat
+NY858	N103	NYITOTT_FELADATOK.md:858	kell	kell	részben javult (F185.1, 2de35402e: H2471 "d." megvan); H4994-nél a 4.c fej ma is hiányzik, H5920-nak -/-/- útvonala van	elfogadott javaslat
+NY859	N104	NYITOTT_FELADATOK.md:859	kell	kell	adat/bdb_szakaszok.tsv H6920 sorai ma is a Cóar-szócikket hordozzák, H6820-nak 0 sora van	elfogadott javaslat
+NY860	N105	NYITOTT_FELADATOK.md:860	nem_kell	nem_kell	Apró teszthiba, ugyanez egy másik tételben is szerepel.	elfogadott javaslat
+NY861	N106	NYITOTT_FELADATOK.md:861	kell	kesz	F185.1 (2de35402e): adat/bdb_szakaszok.tsv H5117 Hiph'il.B/2 külön törzs, H3318 Qal/1/a-h és Hiph'il külön	elfogadott javaslat
+NY863	N-F184b	NYITOTT_FELADATOK.md:863	nem_kell	nem_kell	Belső dokumentációs apróság.	elfogadott javaslat
+NY864	N-F184c	NYITOTT_FELADATOK.md:864	nem_kell	nem_kell	Szabályelrendezés, a mai célhoz nem ad.	elfogadott javaslat
+NY865	N-F184d	NYITOTT_FELADATOK.md:865	nem_kell	nem_kell	Belső dokumentációs rendrakás.	elfogadott javaslat
+NY866	N107	NYITOTT_FELADATOK.md:866	kell	osszevonva	#129 BDB_KIADAS (egységesítés, F129_BDB_KIADAS_BRIEF.md); a #38 lezárva (allapot: lezarva), a "következő adag" nincs; a hat alak ma sincs az adat/terminologia.tsv-ben	elfogadott javaslat
+NY867	N108	NYITOTT_FELADATOK.md:867	kell	kesz	friss HAMART-lap, 4. szakasz: minden <summary> glosszát is mutat (pl. „1. – 3. (3 szakasz): rossz, szorongattatás…”, H6975 „2. — tövis, átvitt értelemben”); az új eszkozok/lapgen írja.	elfogadott javaslat
+NY868	N109	NYITOTT_FELADATOK.md:868	kell	kell	teszt_bdb_vers_jelentes.py:492-493 ma is 20 hiány / 18 rossz szülő felső korlát; adat/bdb_szakaszok.tsv H0559 Qal számozott 1. pontja, H3176 két számozatlan jelentése ma sem bomlik	elfogadott javaslat
+NY869	N110	NYITOTT_FELADATOK.md:869	nem_kell	nem_kell	Apró teszthiba, ugyanaz egy másik tételben is áll.	elfogadott javaslat
+NY872	N-F181d	NYITOTT_FELADATOK.md:872	kell	kesz	nyilt_mag/ISMERT_HIBAK.md 1. szakasza ma a javított (MEK-kel összevetett) KH-táblát írja le; commit 40a298ade (F208.10), 14be9f415 (F208.11).	elfogadott javaslat
+NY874	N119	NYITOTT_FELADATOK.md:874	kell	kell	a csere ma is alak szerint megy (bdb_rovidites._sorrend_csere); adat/bdb_forras_javitas.tsv-ben 42 Strong+alak egyszerre javitva és jelolt_marad, köztük H0127 és H7121 (lapon lévő szavak)	elfogadott javaslat
+NY877	N122	NYITOTT_FELADATOK.md:877	kell	kell	adat/bdb_forras_javitas.tsv pe_mem: 4046 javitva, 333 jelolt_marad, 2402 valodi_mem; a friss HAMART-lapon 0 hibás forrás-alak (a lap strongjain 1 maradék, H7843 rövidítés-töredék), a maradék lapon kívüli	elfogadott javaslat
+NY878	N123	NYITOTT_FELADATOK.md:878	atnezes	kell	eszkozok/thayer_jelolt/bont.py-ban nincs záró jegyzet útvonal; a Thayer-bontó F203.1 és HF56 óta ezt nem érintette	
+NY881	N125	NYITOTT_FELADATOK.md:881	atnezes	kell	adat/thayer_szakaszok.tsv G1994: 8 -/2/b, 9 -/2/c, 10 -/2/b (az arany szerint a 9. -/2/a lenne), a K1e nyitott	
+NY882	N126	NYITOTT_FELADATOK.md:882	kell	kell	F203.1 után a K5 (latin "a." a görög alfa helyén, G1519) nyitott; azóta a thayer bont.py csak a G5356-ot és a G1473-at javította	elfogadott javaslat
+NY883	N127	NYITOTT_FELADATOK.md:883	nem_kell	nem_kell	Belső nyilvántartási gond, az ANTROP-001 nulláról készül.	elfogadott javaslat
+NY885	N129	NYITOTT_FELADATOK.md:885	nem_kell	nem_kell	Belső dokumentumrend, a mai célhoz nem ad.	elfogadott javaslat
+NY886	N130	NYITOTT_FELADATOK.md:886	nem_kell	nem_kell	A repóban már van jelzés; ez csak kényelem.	elfogadott javaslat
+NY887	N131	NYITOTT_FELADATOK.md:887	nem_kell	nem_kell	Belső ellenőrzési finomítás, az olvasó nem látja.	elfogadott javaslat
+NY888	N132	NYITOTT_FELADATOK.md:888	nem_kell	nem_kell	Belső tesztlefedettség; a zár-teszt azóta már bekerült.	elfogadott javaslat
+NY889	N133	NYITOTT_FELADATOK.md:889	nem_kell	nem_kell	Régi folyamatmérés, a lapokhoz nem ad.	elfogadott javaslat
+NY890	N134	NYITOTT_FELADATOK.md:890	nem_kell	nem_kell	Ritka belső határeset.	elfogadott javaslat
+NY891	N135	NYITOTT_FELADATOK.md:891	nem_kell	nem_kell	Ritka eset, kettős futást nem okoz.	elfogadott javaslat
+NY892	N136	NYITOTT_FELADATOK.md:892	nem_kell	nem_kell	Elméleti hiány, konkrét kár nincs.	elfogadott javaslat
+NY893	N137	NYITOTT_FELADATOK.md:893	kell	kell	(2) javítva: a H2403 a friss HAMART-lapon 4.a-c a 4. pont alatt; (1) ma is áll: "1.a — ember ellen (5 hivatkozás)" alatt egy hely és "…" (HAMART_TUDOMANYOS H2403 kártya)	elfogadott javaslat
+NY895	N138	NYITOTT_FELADATOK.md:895	kesz	kesz	a váltás megtörtént (#185, DT726)	Nem tudom milyen megfontolásból vettük fel
+NY896	N139	NYITOTT_FELADATOK.md:896	kell	kesz	A négy friss lapon nincs „Külön meghatározás nélkül”; friss HAMART-lap: H2403 1.f és H7451 6. a szócikk szövegének elejével jelenik meg (eszkozok/lapgen, #218a).	elfogadott javaslat
+NY897	N140	NYITOTT_FELADATOK.md:897	nem_kell	nem_kell	Mérőeszköz hibája, a tábla sora maga helyes.	elfogadott javaslat
+NY899	N142	NYITOTT_FELADATOK.md:899	kell	kell	a seed-103 gépi hibáira azóta nincs szabályjavítás (bont.py utoljára F202.2, ba7c58416, az a szócikkhatár); csak a H7585 egy helye kapott tételes felülírást (jp_kezi)	elfogadott javaslat
+NY900	N-F191a	NYITOTT_FELADATOK.md:900	atnezes	nem_kell	konkordancia/Tanu_rabbinikus_index.tsv a meglévő motívumok (köztük ALVIL, ANTROP, TEREMT) igehelyeit fedi; a mércében nincs új motívum, a teljes Tanakh ezért nem kell.	
+NY901	N-F191b	NYITOTT_FELADATOK.md:901	kell	osszevonva	N-F114a (ugyanaz az ÚSZ-megfeleltetési hiány). A Tanu_atyak_index nincs az adat/lapgen_bemenetek.tsv-ben.	elfogadott javaslat
+NY903	N-F191d	NYITOTT_FELADATOK.md:903	atnezes	nem_kell	A friss lapok 9. szakasza rabbinikus és egyházi tanút már hoz; a középkori zsidó kommentárok külön kinyerése a két kiadandó lap mércéjéhez nem tartozik.	
+NY904	N144	NYITOTT_FELADATOK.md:904	nem_kell	nem_kell	A mostani lapokat nem érinti.	elfogadott javaslat
+NY905	N145	NYITOTT_FELADATOK.md:905	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY906	N146	NYITOTT_FELADATOK.md:906	kell	kesz	a friss HAMART-lapon a 8 helyből 7 eltűnt (B78/forrásjavítás, DT1155, #1283); a Jób 14:23 maradt, jelölve, kivétellistán egyedi cél hiányában (adat/hibaok_kivetel.tsv:567)	elfogadott javaslat
+NY908	N148	NYITOTT_FELADATOK.md:908	nem_kell	nem_kell	A motívumok teljes folyamatával magától elintéződik.	elfogadott javaslat
+NY909	N149	NYITOTT_FELADATOK.md:909	kell	kell	friss HAMART-lap 4.K3 (kb. 2226. sor): „15 szava közül 2 szónak van” kulcsszava (adámá, árar); a chámász kimarad, miközben 4.K2 szócsaládként „erőszak (9)”-et mutat. A kulcsszó még szótári alakonként számol (eszkozok/lapgen/szamitas/szotari_karoli.py).	elfogadott javaslat
+NY910	N150	NYITOTT_FELADATOK.md:910	nem_kell	nem_kell	Segédeszköz felirata, nem a lap hibája.	elfogadott javaslat
+NY911	N151	NYITOTT_FELADATOK.md:911	nem_kell	nem_kell	Elkészült.	elfogadott javaslat
+NY912	N152	NYITOTT_FELADATOK.md:912	atnezes	nem_kell	A friss HAMART-lap az „A »vég« formulája” kérdést nyitott kérdésként hozza; a tétel maga is csak a szerkesztő kérésére teendő (új motívum, DT938).	
+NY913	N156	NYITOTT_FELADATOK.md:913	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY915	N165	NYITOTT_FELADATOK.md:915	kell	kell	Csak akkor éri meg, ha az új generátorban még így van.	
+NY916	N-F196b	NYITOTT_FELADATOK.md:916	kell	nem_kell	HODIT-001, KIRALY-001, MENNY-001 küszöb alatti, megszűnő régi lap (DT1036). A TEREMT-001-hez az új generátor friss lapja már elkészült (scratch-ki16-7), a régi lap számai nem maradnak.	elfogadott javaslat
+NY917	N-F196c	NYITOTT_FELADATOK.md:917	atnezes	nem_kell	A lapgen a számait az adatból számolja, és a kapuk a lapmodellen futnak (88e6caa50, F241.3); a szabad próza állításait az F2 állítás-ellenőr nézi (DT879). A katalógus bővítése nem ad a mércéhez.	
+NY918	N-F196d	NYITOTT_FELADATOK.md:918	nem_kell	nem_kell	Apró dokumentum-igazítás.	elfogadott javaslat
+NY921	N-F183c	NYITOTT_FELADATOK.md:921	kell	osszevonva	adat/visszhang_tanuk.tsv ma: HAMART-001 10, ISTENTISZT-001 2, TEREMT-001 16 sor. Ami hátra van (ALVIL, ANTROP, TEREMT-002), az a lap saját folyamata: F123 (NY/F123), ALVIL-ra 241 KU3.	elfogadott javaslat
+NY922	N-F197a	NYITOTT_FELADATOK.md:922	nem_kell	nem_kell	Bekapcsolva és lemérve.	elfogadott javaslat
+NY923	N-F197b	NYITOTT_FELADATOK.md:923	nem_kell	nem_kell	Mérés, amely a lapra nem tesz számot.	elfogadott javaslat
+NY924	N157	NYITOTT_FELADATOK.md:924	atnezes	nem_kell	A nyilt_mag/visszhang_megfelelok.tsv-ben ma sincs bdb-sor (grep 0 találat). Közkincs, a felvétel nem hiba és a mércéhez nem ad.	
+NY925	N158	NYITOTT_FELADATOK.md:925	kell	kell	adat/licencek.tsv és nyilt_mag/forrasok_es_licencek.tsv: OpenAlex/Crossref sor nincs (grep 0). A friss HAMART-lap 3122., 3126. és ISTENTISZT-lap 1485. sora mindkettőt megnevezi, a Kolofon forrástáblájában nem szerepelnek.	elfogadott javaslat
+NY926	N-F200a	NYITOTT_FELADATOK.md:926	kell	tulhaladott	Új generátor (#218a) és a két lap teljes átolvasása (F241 KI15, D52/D53; a leletek a KI16-ban). friss HAMART-lap: nincs „Peshat-mag”, nincs „a lap prózája” tanú; a Jel 22:3 a 9. szakaszban megnevezve.	elfogadott javaslat
+NY927	N-F200b	NYITOTT_FELADATOK.md:927	kell	kesz	A menet rögzítve: MUNKAMENET.md:99 (C-a: F2, az allitas-ellenor subagent, kimenet naplok/ALLITAS_<ID>_itelet.md), .claude/commands/kiadas.md:17; F224, DT879.	elfogadott javaslat
+NY928	N-F200c	NYITOTT_FELADATOK.md:928	nem_kell	nem_kell	Az új cikkek formájával magától megoldódik.	elfogadott javaslat
+NY929	N-F200d	NYITOTT_FELADATOK.md:929	atnezes	kesz	DT853 (a próza-állítás kapu HIBA-szintre emelve); eszkozok/ellenorzes/szabalyok.py:3456: E41 HIBA.	
+NY930	N-F204a	NYITOTT_FELADATOK.md:930	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY932	N-F206b	NYITOTT_FELADATOK.md:932	kell	kell	.claude/commands/lap-javit.md-ben nincs társ-példány keresés (adat/*.tsv, nyilt_mag), és eszköz sincs rá; naplok/F206_jelentes.md:210 nyitott.	elfogadott javaslat
+NY933	N-F207a	NYITOTT_FELADATOK.md:933	kell	kell	adat/bdb_szakaszok.tsv-ben ma is 0 H4725 sor; teszt_pilot_aranymintaval.py:348 BDB_TAGOLAS_HIANYZIK	elfogadott javaslat
+NY934	N-F207b	NYITOTT_FELADATOK.md:934	kell	kesz	c9e7b934b (F241-D20): a teszt_szotari_gerinc számolt várt értékkel a mai adatot követi, 106 teszt OK, CI-be kötve.	elfogadott javaslat
+NY935	N-F207c	NYITOTT_FELADATOK.md:935	kell	nem_kell	Megszűnő felület: eszkozok/teszt_szotari_gerinc.py:31 a régi lexikon_general-t teszteli, amely archívumba megy (N248 (4), F241.13). Az új lapon a BDB-kártyát a lapgen írja.	elfogadott javaslat
+NY936	N-F207d	NYITOTT_FELADATOK.md:936	kell	nem_kell	az alap_jelentes csak az olvasó szólapja és a pilot használja (olvaso_szerver/blokkok.py:1070, olvaso_pilot/adat.py:457), az új generátor nem; a hiba a megszűnő (újraíródó) felületen áll	elfogadott javaslat
+NY937	N-F207e	NYITOTT_FELADATOK.md:937	atnezes	nem_kell	Az elavult helyi DB az olvasó tesztjeit érinti, a felület újraíródik. A sémaeltérést az eszkozok/db_friss_or.py már jelzi (az adat korát nem). hamis=True: a hiba a megszűnő felületen áll.	
+NY938	N-F174a	NYITOTT_FELADATOK.md:938	kell	kesz	adat/licencek.tsv karoli_modern sora ma „CC BY 4.0 (a saját rész...) + Károli 1908 (közkincs)”; commit 7b15573b9 (F208.4).	elfogadott javaslat
+NY939	N-F174b	NYITOTT_FELADATOK.md:939	nem_kell	nem_kell	Belső védelem, a mai célhoz nem ad.	elfogadott javaslat
+NY940	N159	NYITOTT_FELADATOK.md:940	nem_kell	nem_kell	Nem sürgős kényelmi elem.	elfogadott javaslat
+NY941	N160	NYITOTT_FELADATOK.md:941	nem_kell	nem_kell	Folyamatmérés, a lapokhoz nem ad.	elfogadott javaslat
+NY942	N161	NYITOTT_FELADATOK.md:942	kell	kell	friss HAMART-lap, rokon nyelvi tábla: a chattát sora ma is azt írja, hogy a חָטָא ige rokon alakjait a felsorolás nem tartalmazza; adat/visszhang_megfelelok.tsv-ben nincs H2398 sor.	elfogadott javaslat
+NY943	N162	NYITOTT_FELADATOK.md:943	atnezes	tulhaladott	Az új generátor a B43 Károli-KH-t a B72 MEK-javított táblán át olvassa (adat/lapgen_bemenetek.tsv B72; #177, HN-10); a régi szerkezetű lapok és a régi generátor archívumba mennek.	
+NY944	N163	NYITOTT_FELADATOK.md:944	nem_kell	nem_kell	Belső napló formai hibája.	elfogadott javaslat
+NY945	N164	NYITOTT_FELADATOK.md:945	nem_kell	nem_kell	Dokumentum-pontosítás, a lapot nem változtatja.	elfogadott javaslat
+NY946	N165	NYITOTT_FELADATOK.md:946	nem_kell	nem_kell	Elkészült.	elfogadott javaslat
+NY947	N166	NYITOTT_FELADATOK.md:947	kell	kell	adat/bdb_vers_jelentes.tsv H7451 szakasz csak "" (296) és "II" (96), a harmadik szócikk (8034, רָעָה) ugyanazon a címkén; a friss HAMART-lap 3 H7451-szócikket mutat	elfogadott javaslat
+NY948	N167	NYITOTT_FELADATOK.md:948	kell	kell	a hu_illeszt.py-t 2026-11-11 óta csak a személyjel-szabály érintette (F241-D20), a szócikkhatár 4 maradék sora (H3651, H9003, H3754) nem kapott javítást; tesztet nem futtattam	elfogadott javaslat
+NY949	N168	NYITOTT_FELADATOK.md:949	kell	kesz	a gépi felismerés megvan: folt_szamlalo.py --ok BDB-HIVATKOZAS-STRONG-NINCS (#1283, b639fabce; adat/hibaokok.tsv), a 7184 találat besorolása kiadás utáni (D39)	elfogadott javaslat
+NY950	N169	NYITOTT_FELADATOK.md:950	nem_kell	nem_kell	Tesztkarbantartás, tartalmat nem érint.	elfogadott javaslat
+NY952	N170	NYITOTT_FELADATOK.md:952	nem_kell	nem_kell	Kényelmi fejlesztés.	elfogadott javaslat
+NY953	N-F203a	NYITOTT_FELADATOK.md:953	nem_kell	nem_kell	Drága mérés, a korábbi vak szám 196/200.	elfogadott javaslat
+NY954	N-F203b	NYITOTT_FELADATOK.md:954	kell	kesz	a 38 érintett strong minden mai Thayer-szakaszának van nem elavult fordítássora (adat/thayer_szakaszok.tsv × adat/forditasok.tsv, 0 hiány); a friss HAMART-lapon nincs hamis "c" pont	elfogadott javaslat
+NY955	N-F203c	NYITOTT_FELADATOK.md:955	nem_kell	nem_kell	Egy későbbi tétel szerint a fordítás azóta elkészült.	elfogadott javaslat
+NY956	N-F203d	NYITOTT_FELADATOK.md:956	nem_kell	nem_kell	Csak a szónézetet érinti, az olvasó később jön.	elfogadott javaslat
+NY957	N-F203e	NYITOTT_FELADATOK.md:957	kell	kesz	eszkozok/thayer_jelolt/forditas.py:230 és 292: beir --potol (az érvényes, azonos forrású sor marad); commit bbc4aad8b (F7.A10).	elfogadott javaslat
+NY958	N-F175a	NYITOTT_FELADATOK.md:958	nem_kell	nem_kell	Belső védelem, a mai célhoz nem ad.	elfogadott javaslat
+NY959	N-F175b	NYITOTT_FELADATOK.md:959	atnezes	kesz	eszkozok/karoli_modern_export.py:46 a közös nevelo modult használja (N-F175b), nevelo_javit a szövegeken; a nyilt_karoli_modern/ alatt „a(z)” 0 találat.	
+NY960	N-F175c	NYITOTT_FELADATOK.md:960	kell	osszevonva	N220 (N220). Ma is: nyilt_karoli_strong/CITATION.cff:33 és nyilt_karoli_modern/CITATION.cff:32 „Logosz-lexikon”, a mag CITATION.cff-je „Biblia-Lexikon”. DT1234: a Károli-csomagok átnevezése külön tétel, az N220 alatt.	elfogadott javaslat
+NY961	N171	NYITOTT_FELADATOK.md:961	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY962	N172	NYITOTT_FELADATOK.md:962	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY963	N173	NYITOTT_FELADATOK.md:963	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY964	N174	NYITOTT_FELADATOK.md:964	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY965	N175	NYITOTT_FELADATOK.md:965	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY966	N176	NYITOTT_FELADATOK.md:966	kell	nem_kell	eszkozok/bdb_rovidites.py:343-350 (heber_sorrend_javit) ma is „אֶת־מִּיהָ 4Móz 16:30”-at ad (lefuttatva), de ezt csak a mai olvasó (blokkok.py:1002,1020) és a régi lexikon_general.py:4658 hívja (mindkettő megszűnik). Az új generátor friss HAMART-lapján „אֶת־פִּיהָ 4Móz 16:30” áll (kartya.py:437 futam_javit). hamis=True: a hiba csak a megszűnő felületen van.	elfogadott javaslat
+NY967	N177	NYITOTT_FELADATOK.md:967	nem_kell	nem_kell	Elkészült és lemérve.	elfogadott javaslat
+NY968	N-F212a	NYITOTT_FELADATOK.md:968	kell	kell	A leltár a régi generátorra szólt; a lapot az új generátor írja (#218a), a két lapot teljesen átolvasták (F241 KI15, D52/D53). A „kinyerés még nem történt meg” mondat nincs a friss lapokon. A C3 és C9 maradékot az N248 (2) viszi; a többi tételt egyenként nem mértem újra.	elfogadott javaslat
+NY969	N-F212b	NYITOTT_FELADATOK.md:969	kell	nem_kell	test_G7 javítva (teszt_olvasoi_kapu.py:439-441), a HAMART határ-teszt javítva (94e3d5fd9, F0.30). Marad a teszt_lexikon_adatres.py:372 (manual-t vár, adat/kiadasok.tsv: claude-opus-5-5): a megszűnő lexikon_general.py tesztje (hamis=True, megszűnő kódon).	elfogadott javaslat
+NY970	N-F212c	NYITOTT_FELADATOK.md:970	kell	kesz	(1) a lábjegyzet ma „keresés a καταφθείρω (kataftheiró) szóra” (friss HAMART-lap 3. szakasz); (2) az LXX-egyezés a modellen mér (eszkozok/lapgen/tesztek/teszt_lxx.py, GK-04); (3) az ISTENTISZT-001 új szerkezetű lapot kapott (N-F194h lezárva, DT834).	elfogadott javaslat
+NY971	N178	NYITOTT_FELADATOK.md:971	kell	kesz	F218.12.24 (336d8f03a, GK-N178/HN-12): az új generátor Thayer-kártyája a javított forrásból olvas. A maradék (lexikon_general.py Thayer-olvasása, fordit.py/emeles.py) archívumba menő vagy lezárt fordítási út.	elfogadott javaslat
+NY972	N-F216a	NYITOTT_FELADATOK.md:972	nem_kell	nem_kell	Valószínűleg régi helyi teszthiba.	elfogadott javaslat
+NY973	N179	NYITOTT_FELADATOK.md:973	kell	tulhaladott	A friss ISTENTISZT-001 lapon és a kizárási fájlban 0 „felhasználó döntése” szöveg: a generátor olvasói alakot ad (DT675 utáni kezelés). Az adat/jeloltek.tsv indoklás-mezőiben a belső szavak megvannak, de lapon nem látszanak.	elfogadott javaslat
+NY974	N180	NYITOTT_FELADATOK.md:974	kell	kell	eszkozok/teljesseg_meres.py:80-98 és 157-162: a J-versek csak a sor saját igehelyéből épülnek, a blokk-tagok nem számítanak.	elfogadott javaslat
+NY976	N181	NYITOTT_FELADATOK.md:976	kell	kell	A számozási átvezetés a Vulgatára elkészült (eszkozok/visszhang/megfelelo_kinyer.py:104, F239 U4b), de a Targum ága csak Onkelost olvas (:93-96). adat/visszhang_megfelelok.tsv: 6 Targum és 3 Vulgata ISTENTISZT-sor ellenőrzés nélkül; a friss lap 9. szakasza: „hat vershez itt nincs ellenőrzött adat”.	elfogadott javaslat
+NY977	N182	NYITOTT_FELADATOK.md:977	kell	kesz	adat/visszhang_megfelelok.tsv: az ISTENTISZT-001 ószövetségi LXX-sorai kitöltve és ellenőrzöttek (15 alakkal, 1 indokoltan alak nélkül). Csak 4 újszövetségi üres sor maradt, ezek nem renderelődnek. A kitöltő commitot nem kerestem meg.	elfogadott javaslat
+NY978	N183	NYITOTT_FELADATOK.md:978	kell	kell	eszkozok/visszhang/megfelelo_kinyer.py:360-371: csak a kinyeres=='kezi' LXX-sor marad meg, a modell-sorok újrafuttatáskor törlődnek.	elfogadott javaslat
+NY979	N184	NYITOTT_FELADATOK.md:979	kell	kell	konkordancia/Glossa_Ordinaria.tsv: a „Tribulationem et dolorem” ma is a Zsolt 114:4 kulcson áll (a Vulgatában 114:3); utolsó módosítás F183.8. Teljes mérés nincs. A visszhang_tanuk-ban nincs Zsolt 114–116 sor, a kiadandó lapon nem látszik.	elfogadott javaslat
+NY981	N185	NYITOTT_FELADATOK.md:981	kell	kell	eszkozok/lapgen/konfig.py:140 ROKON_NYELVEK-ben ma sincs föníciai, nabateus, palmürai; adat/visszhang_megfelelok.tsv:193,194,196 (H7121) ellenőrzött sorai hiányoznak az friss ISTENTISZT-lap rokon nyelvi táblájából. A bevezető mondat már általános, az a fele kész.	elfogadott javaslat
+NY982	N186	NYITOTT_FELADATOK.md:982	kell	kesz	friss ISTENTISZT-lap: a megnevezett hibaminták (Mérés:;, kollokacio, negativ_kriterium, fölérendelt fogalom, invokáló, hivatkozas_kezi, kettőzött „A formula nincs a versben” címke) nem fordulnak elő; az új generátor írja (#218a), KI15 átolvasta. Azt, hogy tesztesetként rögzítve vannak-e, nem néztem.	elfogadott javaslat
+NY983	N-F177a	NYITOTT_FELADATOK.md:983	atnezes	nem_kell	DT848 eldöntötte: nyílt. A nyilt_karoli_strong/data alatt ma sincs KH-tábla, tehát a megvalósítás hátravan, de a mércéhez nem ad; a Károli-csomagot a JOHD-beküldésig nem érdemes bővíteni.	
+NY984	N-F175d	NYITOTT_FELADATOK.md:984	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY985	N-F175e	NYITOTT_FELADATOK.md:985	nem_kell	nem_kell	A szövegjavítás kész, a maradék külön tételben él.	elfogadott javaslat
+NY986	N-F220a	NYITOTT_FELADATOK.md:986	kell	nem_kell	naplok/ATTEKINTO_TISZTITAS_2026-11-15.md említi; azóta a BDB-magyar hibáit okonként, számlálóval javítják (adat/hibaokok.tsv, F294/F241-D20). A külön Mz-zárás (terminológia, szúrópróba) a mércéhez nem ad.	elfogadott javaslat
+NY987	N-F220b	NYITOTT_FELADATOK.md:987	nem_kell	nem_kell	Belső apróság.	elfogadott javaslat
+NY988	N-F220c	NYITOTT_FELADATOK.md:988	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY989	N-F220d	NYITOTT_FELADATOK.md:989	kell	osszevonva	N220 (N220, közlemények helyőrzői). A név ismert: nyilt_mag/CITATION.cff „Demeter Tamás”, adat/olvasoi_nevtabla.tsv szerzo sora. Helyőrző már csak a gyökér CITATION.cff-ben áll (szerző és cím, 5 sor).	elfogadott javaslat
+NY990	N-F220e	NYITOTT_FELADATOK.md:990	nem_kell	nem_kell	Formai apróság régi dokumentumban.	elfogadott javaslat
+NY991	N-F220f	NYITOTT_FELADATOK.md:991	kell	osszevonva	adat/terv_lepesek.tsv 241 KI21: az ISTENTISZT-001 2. kiadásának adat/kiadasok.tsv sora a kész-mérce része (KI20 szerkesztői nézés után).	elfogadott javaslat
+NY992	N-F220g	NYITOTT_FELADATOK.md:992	atnezes	szerkeszto	A friss lapok „Hogyan idézd” bekezdése a https://doi.org/10.5281/zenodo.24141612 címre küldi az olvasót; a repóban lefoglalt (piszkozat) DOI-ként szerepel (eszkozok/lexikon_general.py:685). Hogy a feltöltés megtörtént-e, nem ellenőriztem. · Kérdés: A két lap azt írja az olvasónak, hogy az adatok a Zenodón elérhetők: fel van már töltve a nyílt adatcsomag, vagy a lapkiadás előtt töltöd fel? · Ajánlás: A lapkiadás (KI21) előtt töltsd fel, vagy ha már megvan, zárjuk a tételt; különben a lapon nem működő hivatkozás állhat.	
+NY993	N-F220h	NYITOTT_FELADATOK.md:993	nem_kell	nem_kell	Bevált belső eszköz utólagos ellenőrzése.	elfogadott javaslat
+NY994	N-F223a	NYITOTT_FELADATOK.md:994	atnezes	szerkeszto	nyilt_mag/MODSZER.md:74 ma is „A bizonyosság (megbizhatosag) 233 esetben magas, 18 esetben közepes”; KODKONYV.md:626 a kapcsolatok bizonyossag oszlopa. · Kérdés: A nyílt adatcsomagban a „bizonyosság” szó a kapcsolat erősségét és a Károli-szó azonosítását is jelöli: átnevezzük valamelyiket, vagy maradjon? · Ajánlás: A kapcsolatnál maradjon (szerkesztői ítélet), a Károli-szónál a mondat legyen „az azonosítás megbízhatósága”; csak szövegjavítás, oszlopnév nem változik.	
+NY995	N-F223b	NYITOTT_FELADATOK.md:995	nem_kell	nem_kell	Csak sebesség, kis nyereség.	elfogadott javaslat
+NY996	N-F223c	NYITOTT_FELADATOK.md:996	kell	kell	Ma is: nyilt_mag/kizarasok.tsv 228, beepitesi_dontesek.tsv 25 sorában „nincs fordítás”; visszhang_megfelelok.tsv:143-ban LXX_OS zsargon. A kaput nem futtattam, a mai BUKÁS-szám ismeretlen (a 150-es mérés 2026-11-15-i; a kapu a „nincs fordítás”-t csak figyelmeztetésnek veszi).	elfogadott javaslat
+NY997	N-F223d	NYITOTT_FELADATOK.md:997	nem_kell	nem_kell	Belső ellenőrzés téves riasztása, olvasót nem érint.	elfogadott javaslat
+NY998	N-F175f	NYITOTT_FELADATOK.md:998	kell	kell	nyilt_mag/CITATION.cff:9 és nyilt_mag_export.py:52-54 a verzió-DOI-t viszi (24141612, 24141884, 24141950), a Károli-csomagok a concept DOI-t (24141611/883/949). A friss lapok Kolofonja is a 24141884-et írja (forrás: adat/olvasoi_nevtabla.tsv:220).	elfogadott javaslat
+NY999	N187	NYITOTT_FELADATOK.md:999	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1000	N188	NYITOTT_FELADATOK.md:1000	nem_kell	nem_kell	Belső nyilvántartási kérdés, a tartalmat nem érinti.	elfogadott javaslat
+NY1001	N189	NYITOTT_FELADATOK.md:1001	nem_kell	nem_kell	A MENNY küszöb alatti, nem foglalkozunk vele.	elfogadott javaslat
+NY1002	N190	NYITOTT_FELADATOK.md:1002	nem_kell	nem_kell	Csak a belső hibanapló bejegyzése maradt.	elfogadott javaslat
+NY1003	N191	NYITOTT_FELADATOK.md:1003	kell	kell	adat/nyilt_angol.tsv HAMART-001 negativ_kriterium (2026-11-11) forras_hu-ja eltér az adat/motivumok.tsv mai szövegétől, tehát az angol elavult. A másik fele (új kiadás-sor) a KI21-ben benne van (adat/kiadasok.tsv ma 1. és 2. kiadás).	elfogadott javaslat
+NY1004	N192	NYITOTT_FELADATOK.md:1004	kell	kesz	eszkozok/lapgen/bemenet/kartya.py:445-447 és eszkozok/bdb_rovidites.py:465: a betűjavítás adatvezérelt (adat/bdb_forras_javitas.tsv, Strong-kulcs), motívumtól függetlenül fut; motívumkapcsoló az új generátorban nincs.	elfogadott javaslat
+NY1005	N193	NYITOTT_FELADATOK.md:1005	nem_kell	nem_kell	Belső rendrakás, teszt őrzi.	elfogadott javaslat
+NY1006	N194	NYITOTT_FELADATOK.md:1006	kell	osszevonva	DT1043 (portolatlan ágak; az LSJ-kártya külön N194-tétel, javaslat: akkor, ha ⭐ 3+ motívum lapja megbukik rajta). A hamis mondat eltűnt: az friss ISTENTISZT-lap 616. sora ma „Ez a szócikk az LSJ-szótár anyagát nem dolgozza fel…”. Az ág ma is megáll (eszkozok/lapgen/szamitas/szocikkek.py:503-510), de egyik friss lapot sem érinti.	elfogadott javaslat
+NY1007	N195	NYITOTT_FELADATOK.md:1007	nem_kell	nem_kell	Belső egységesítés, ma nincs érintett sor.	elfogadott javaslat
+NY1008	N197	NYITOTT_FELADATOK.md:1008	kell	kell	A mintalapokon ma nincs látható ellentmondás; a te döntésed.	
+NY1009	N198	NYITOTT_FELADATOK.md:1009	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1010	N199	NYITOTT_FELADATOK.md:1010	kell	osszevonva	N234 (ugyanaz a GK-04 hely_egyseg kapu); eszkozok/lapgen/tesztek/teszt_vaz.py:96 a teszt ma is csak ott szerepel.	elfogadott javaslat
+NY1011	N-F225a	NYITOTT_FELADATOK.md:1011	nem_kell	nem_kell	A mai olvasót már nem fejlesztjük.	elfogadott javaslat
+NY1012	N-F217a	NYITOTT_FELADATOK.md:1012	nem_kell	nem_kell	Belső kapu szigorítása, a lapot nem változtatja.	elfogadott javaslat
+NY1013	N-F217b	NYITOTT_FELADATOK.md:1013	nem_kell	nem_kell	Munkaszervezési részlet, ma is működik.	elfogadott javaslat
+NY1014	N-F217d	NYITOTT_FELADATOK.md:1014	kell	kell	Ma is közvetlen hívó: eszkozok/lap_javit_proba.py:63 és glossza_lexikon_forditas.py:224 (general.py --cel lexikon_regi), lexikon_ket_ut_meres.py:52, muhely_allapot.py. A lexikon_general.py archiválásakor ezek eltörnek, a /lap-javit próbája ma a régi lapot generálja.	elfogadott javaslat
+NY1015	N201	NYITOTT_FELADATOK.md:1015	atnezes	nem_kell	Az új összevetések ma JELENTÉS-sorként látszanak (eszkozok/proza_allitas.py --kapu); a HIBA-szintre emelés feltétele (két 2. kiadás téves riasztás nélkül) még nem teljesült, az emelés a mércéhez nem ad.	
+NY1016	N202	NYITOTT_FELADATOK.md:1016	nem_kell	nem_kell	Belső tesztlefedettség.	elfogadott javaslat
+NY1017	N203	NYITOTT_FELADATOK.md:1017	atnezes	osszevonva	DT881: a független F2-mérés a következő új motívum cikkírásakor fut (terv: KU3-KU5); a hamis riasztás mérése és a .claude/agents/allitas-ellenor.md „Ami nem hiba” listája (42-46. sor) azzal együtt dől el.	
+NY1018	N204	NYITOTT_FELADATOK.md:1018	kell	kell	MUNKAMENET.md:102 (C-h: a próza C-w UTÁN) ellentmond a 115. sornak és a sablonok/10 előfeltételének (a próza ELŐTT); a 82. sor maga is N204-re hivatkozik.	elfogadott javaslat
+NY1019	N208	NYITOTT_FELADATOK.md:1019	kell	kell	adat/jeloltek.tsv: egyenes idézőjeles indoklás ALVIL-001 50, TEREMT-001 34, ANTROP-001 7; eszkozok/lapgen/bemenet/kereszthiv.py:68 ezeken megáll, hacsak nincs olvasói alak (adat/olvasoi_indoklasok.tsv: HAMART 73, TEREMT 16, ISTENTISZT 10, ALVIL 0). A TEREMT és ANTROP friss lap elkészült, az ALVIL nem.	elfogadott javaslat
+NY1020	N209	NYITOTT_FELADATOK.md:1020	nem_kell	nem_kell	Belső adatrendezés, a lap nem változik.	elfogadott javaslat
+NY1021	N210	NYITOTT_FELADATOK.md:1021	kell	nem_kell	A lapon nem látszik: a friss lapok 7. táblája nagybetűvel kezdi a Funkció-cellát (eszkozok/lapgen/szoveg.py:722). Az adatban ma is 35 kisbetűs cella (adat/kapcsolatok.tsv) és 2 (motivum_kapcsolatok.tsv), kapu nélkül; a mércéhez nem ad.	elfogadott javaslat
+NY1022	N211	NYITOTT_FELADATOK.md:1022	atnezes	nem_kell	a KJV-tanú (#228) maga is kiesett; a párosítás hibáit a #173 viszi	
+NY1023	N212	NYITOTT_FELADATOK.md:1023	nem_kell	nem_kell	A tétel szerint lezárva.	elfogadott javaslat
+NY1024	N213	NYITOTT_FELADATOK.md:1024	kell	kell	adat/bdb_vers_jelentes.tsv (--ts 2026-11-10) ma is 2594 jp_tanu_sefaria jelzést tartalmaz (N213 idején 2546); a tipizálás nem történt meg. Az új generátor is olvassa (lapgen/bemenet/gerinc.py).	elfogadott javaslat
+NY1025	N214	NYITOTT_FELADATOK.md:1025	nem_kell	nem_kell	Ma egy ilyen lap van, azon helyes a mondat.	elfogadott javaslat
+NY1026	N215	NYITOTT_FELADATOK.md:1026	kell	kesz	friss ISTENTISZT-lap 9. szakasz: „a formula azon 15 ószövetségi versében…, a 13 ellenőrzött latin versből 12-ben”, az 1Kir 18:24 szerepel a görög oszlop listájában; a javaslat szerinti alak.	elfogadott javaslat
+NY1027	N216	NYITOTT_FELADATOK.md:1027	nem_kell	nem_kell	Belső adatszerkezet, a lap ma helyesen mutatja.	elfogadott javaslat
+NY1028	N-F175Ba	NYITOTT_FELADATOK.md:1028	nem_kell	nem_kell	Nem változtat semmin, 30 napig volt lekérhető.	elfogadott javaslat
+NY1029	N-F175Ka	NYITOTT_FELADATOK.md:1029	nem_kell	nem_kell	Későbbi adatverzió mérése, a mai célhoz nem ad.	elfogadott javaslat
+NY1030	N-F175Aa	NYITOTT_FELADATOK.md:1030	nem_kell	nem_kell	Későbbi adatverzió, a mai célon kívül.	elfogadott javaslat
+NY1031	N-F175Ab	NYITOTT_FELADATOK.md:1031	nem_kell	nem_kell	Későbbi adatverzió, a mai célhoz nem kell.	elfogadott javaslat
+NY1032	N-F175Ma	NYITOTT_FELADATOK.md:1032	atnezes	nem_kell	NYITOTT_FELADATOK.md: kézi aranystandard az 1.2 méréséhez; a későbbi módszertani cikk és az 1.2-es adatverzió előkészítése, a mércéhez nem ad. IRANY.md: a JOHD-cikk az 1.1-et írja le.	
+NY1033	N-F175Mb	NYITOTT_FELADATOK.md:1033	atnezes	nem_kell	NYITOTT_FELADATOK.md: proveniencia és ablációk az 1.2 futásaihoz; a későbbi módszertani cikk és az 1.2-es adatverzió előkészítése, a mércéhez nem ad. IRANY.md: a JOHD-cikk az 1.1-et írja le.	
+NY1034	N-F175Mc	NYITOTT_FELADATOK.md:1034	atnezes	nem_kell	NYITOTT_FELADATOK.md: szivárgási próbák és hibatipológia a módszertani cikkhez; a későbbi módszertani cikk és az 1.2-es adatverzió előkészítése, a mércéhez nem ad. IRANY.md: a JOHD-cikk az 1.1-et írja le.	
+NY1035	N-F175Md	NYITOTT_FELADATOK.md:1035	nem_kell	nem_kell	Modellkísérlet, a mai célhoz nem ad.	elfogadott javaslat
+NY1036	N-F175Me	NYITOTT_FELADATOK.md:1036	atnezes	nem_kell	NYITOTT_FELADATOK.md: mérés a Clear Bible angol kézi aranyán; a későbbi módszertani cikk és az 1.2-es adatverzió előkészítése, a mércéhez nem ad. IRANY.md: a JOHD-cikk az 1.1-et írja le.	
+NY1037	N217	NYITOTT_FELADATOK.md:1037	nem_kell	nem_kell	Nem sürgős, a mai lapok zöldek.	elfogadott javaslat
+NY1038	N218	NYITOTT_FELADATOK.md:1038	kell	kell	motivumok/HAMART-001.md:81, motivumok/ISTENTISZT-001.md:93 ma is forras=split, a tábla a scope-ban; konfig.py:36 KEZI_FORRAS_OLVASASI_MOD él, így a lap „Forrás:” sora ezeknél a táblát nem nevezi meg. A többtagú szerzőnév (bemenet/szakirodalom.py:45) feltételes hiba.	elfogadott javaslat
+NY1039	N219	NYITOTT_FELADATOK.md:1039	kell	kell	Az időzítést és a szöveget te döntöd el.	
+NY1040	N220	NYITOTT_FELADATOK.md:1040	kell	kell	A lapon és a nyílt magban kész (DT1232, PR #1357). Ma még régi: nyilt_karoli_strong/README.md:4 és :94, a két Károli CITATION.cff; a gyökér CITATION.cff helyőrzős. A GitHub-szervezet, a Zenodo-leírás és az átirányítás a szerkesztő lépése.	elfogadott javaslat
+NY1041	N-F232a	NYITOTT_FELADATOK.md:1041	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1042	N-F232b	NYITOTT_FELADATOK.md:1042	nem_kell	nem_kell	Apró leírás a mai olvasóhoz.	elfogadott javaslat
+NY1043	N-F232c	NYITOTT_FELADATOK.md:1043	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1044	N-F232d	NYITOTT_FELADATOK.md:1044	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1045	N-F232e	NYITOTT_FELADATOK.md:1045	kell	szerkeszto	a csoportos elfogadás kizárta, de külön szerkesztői irány vagy jogi kérdés: licenckérdés a nyilvános repóban	elfogadott javaslat
+NY1046	N-F236a	NYITOTT_FELADATOK.md:1046	nem_kell	nem_kell	Belső ütemezés, a mai olvasóhoz.	elfogadott javaslat
+NY1047	N221	NYITOTT_FELADATOK.md:1047	kell	kesz	eszkozok/lapgen/szamitas/kolofon.py:358-370: kiadás módban a szerző átnézés-sorának lap_commit-ja vagy csak generált változás (a kézi bemenetek lenyomata azonos) elég; lapgen/bemenet/jovahagyas.py.	elfogadott javaslat
+NY1048	N223	NYITOTT_FELADATOK.md:1048	kell	kesz	friss HAMART-lap Kolofon: a forrástáblában és az előírt megjelölések között ott a TBESH, TBESG, Strong-szótár, MACULA, SBLGNT-apparátus, javított Károli-KH, MEK 00161; licenckapu: eszkozok/lapgen/szamitas/kolofon.py:12 (N223).	elfogadott javaslat
+NY1049	N224	NYITOTT_FELADATOK.md:1049	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1050	N225	NYITOTT_FELADATOK.md:1050	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1051	N226	NYITOTT_FELADATOK.md:1051	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1052	N227	NYITOTT_FELADATOK.md:1052	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1053	N228	NYITOTT_FELADATOK.md:1053	atnezes	nem_kell	N228: kiosztatlan ötletlista (dStrong, licencleltár, TEHMC/TEGMC); a két elfogadott rész külön ment (DT914, F231). A HAMART/ISTENTISZT kiadáshoz és a BDB/Thayer/Károli hibákhoz nem ad.	
+NY1054	N229	NYITOTT_FELADATOK.md:1054	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1055	N230	NYITOTT_FELADATOK.md:1055	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1056	N231	NYITOTT_FELADATOK.md:1056	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1057	N232	NYITOTT_FELADATOK.md:1057	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1058	N233	NYITOTT_FELADATOK.md:1058	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1059	N234	NYITOTT_FELADATOK.md:1059	kell	kell	eszkozok/lapgen/tesztek/teszt_vaz.py:95-96: a hely_egyseg kapu ma sincs az új generátorban; az N248 (2) (F241.11) a kiadás utánra ütemezi. Az N199 ide tartozik.	elfogadott javaslat
+NY1060	N235	NYITOTT_FELADATOK.md:1060	kell	kesz	eszkozok/lapgen/alakosztaly.py:66: az N235 két tétele (H7451, H7043) az F273-ban javult (DT-F273f, PR #1086, e82e4a749), kikerült az ismert-listáról; a friss HAMART-lapon a „blokkjának mintájára” fordulat nem található.	elfogadott javaslat
+NY1061	N236	NYITOTT_FELADATOK.md:1061	kell	kesz	eszkozok/lapgen/bemenet/vizsgalt.py:137-230: a régi jeloles_oka minden ága leképezve (DT1028); kis aránynál nincs arány-mondat (megjelenites/md/kizart.py:147, D32 (B)). A HiányHiba csak valóban ismeretlen alakra maradt.	elfogadott javaslat
+NY1062	N241	NYITOTT_FELADATOK.md:1062	kell	kell	eszkozok/lxx_versszintu_import.py:32 (beégetett 26 elemű HEBER_TOKENEK) és :79 (datetime.now) ma is áll; tesztek/teszt_bemenet.py:221 a B18/B19/B21 régi hash-körét várja. A B36/B38 csak lefedettségi kaput kapott (bemenet/frissesseg.py:13-14). N248 (2) F241.11-ként is hivatkozza.	elfogadott javaslat
+NY1063	N242	NYITOTT_FELADATOK.md:1063	kell	kell	Az A és B tételek kikerültek (DT1135; eszkozok/lapgen/alakosztaly.py:68 csak a D tételt tartja). A D cella (adat/kapcsolatok.tsv, 1Móz 4:26 – 2Móz 33:19, „azonos H7121+H8034 pár”) a friss ISTENTISZT-lapon nem jelenik meg, tehát olvasói hiba nincs.	elfogadott javaslat
+NY1064	N243	NYITOTT_FELADATOK.md:1064	kell	osszevonva	Az átállás első eredménye (ISTENTISZT 2. kiadás) a 241 KI21 (adat/terv_lepesek.tsv:66); a maradék (archiválás, TORZSCIKK, nyilt_mag_export) az N248 (N248) listája. eszkozok/lexikon_general.py ma még áll.	elfogadott javaslat
+NY1065	N244	NYITOTT_FELADATOK.md:1065	kell	kesz	465f9c717 (F241.5): a 32 hiányzó fordítás pótolva; a friss ISTENTISZT-001 lapon 0 „fordításra vár”.	elfogadott javaslat
+NY1066	N245	NYITOTT_FELADATOK.md:1066	kell	osszevonva	Ugyanaz a hiba, mint N176 (N176): a régi heber_sorrend_javit, amelyet csak a mai olvasó és a régi generátor hív; az új kartya.futam_javit a maqqéf-feloldás előtt és után is javít (kartya.py:437-447). Primer: N176 (ott nem_kell).	elfogadott javaslat
+NY1068	N247	NYITOTT_FELADATOK.md:1068	kell	kesz	adat/lxx_strong_javitas.tsv:3: πρωι G5459→G4404 (F240.1, f91b715ef). A fogyasztók a javító modulon át olvasnak (bdb_adatblokk.py, sqlite_epit.py, olvaso_pilot/adat.py); a nyers lxx_bridge.tsv szándékosan változatlan.	elfogadott javaslat
+NY1069	N248	NYITOTT_FELADATOK.md:1069	kell	kell	eszkozok/lexikon_general.py ma is a helyén, archivum/ alatt nincs; a terv_lepesek.tsv KI/KU lépései között az F241.11–F241.15 nem szerepel. D18 szerint a kiadás utáni munka.	elfogadott javaslat
+NY1070	N249	NYITOTT_FELADATOK.md:1070	kell	kell	eszkozok/lxx_os_import.py:1171 ma is strip_accents-kulccsal keres; konkordancia/LXX_OS/exodus.tsv: 2Móz 15:5 πόντος → 4195 (Pontusz). ellenoriz.py 46. szabály csak plafont tart. A friss TEREMT-lapon a pontosz link nélkül áll.	elfogadott javaslat
+NY1071	N250	NYITOTT_FELADATOK.md:1071	kell	nem_kell	LSJ nem tartozik a mérce BDB/Thayer/Károli köréhez; a friss lapokon nincs LSJ-kártya (lapgen/szamitas/szocikkek.py:497-509: nincs portolva, saját LSJ-s szónál BemenetHiba), a négy friss lap legenerálódott. A hibás/csonka LSJ-adat ma az olvasó felületén látszik (hamis=True: megszűnő felület). Az LSJ-kártya portolása akkor kell, ha egy új motívum szava elakad rajta.	elfogadott javaslat
+NY1072	N251	NYITOTT_FELADATOK.md:1072	kell	osszevonva	H2518 (Neh 8:4) és H6981 (2Chr 31:14) javítva a BDB_teljes_unabridged.tsv-ben (59ade93e1, F0.81 B5). Egyedül a H4673 „Josh 4:3” fej-jelölése maradt, ez az N257 (N257) 1. pontja.	elfogadott javaslat
+NY1073	N252	NYITOTT_FELADATOK.md:1073	kell	nem_kell	A Sefaria-visszaállítás a szigorúan illeszthető helyekre megtörtént (F0.81 B6, DT1018, eszkozok/bdb_sefaria_csere.py); az angol BDB-ben ma 2475 […] maradt, ezekre nincs biztos forrás. BDB-kiadványhoz tartozik, a mércéhez nem ad; a két lapot érintő kivétel külön tétel (N264).	elfogadott javaslat
+NY1074	N253	NYITOTT_FELADATOK.md:1074	atnezes	tulhaladott	DT1156 és adat/hibaokok.tsv BDB-ZAROJEL: 598 → 0 (kész; 519 forrásbeli páratlan zárójel eldöntött nem-hiba, fefd6c3d7); a Thayer/BDB maradék igazolható része N295 (N295). A Batch-sorok külön mintaolvasása nem ad a mércéhez.	
+NY1075	N254	NYITOTT_FELADATOK.md:1075	kell	kell	naplok/F0.81_jelentes.md 19. sor: 51 Filemon-sor nem eldönthető maradt „Fil 1:N” alatt (130 → 134 sor átkulcsolva); adat/thayer_vers_jelentes.tsv-t azóta ez ügyben commit nem változtatta (N254 nyitva).	elfogadott javaslat
+NY1076	N255	NYITOTT_FELADATOK.md:1076	atnezes	kell	A visszavont beszúrások maradékát a szakasz-szintű besorolás (aef797634, F0.81 D: 1390 szakaszhatár, 46 fordítási hiba) és a BDB-ZAROJEL 598 → 0 (DT1156, adat/hibaokok.tsv) lefedi; a Thayer igazolható maradéka N295 (N295). A Thayer teljes zárójelszámát ma nem mértem újra.	
+NY1077	N256	NYITOTT_FELADATOK.md:1077	kell	kesz	cdc6eba58/1eb9ff17d (F0.81, N256) és #1169: a tapadt jelentésszámok javítva („3 2Chr 29:12”). Az egyetlen maradék a H7969 „20 32Ki 12:7”, külön tétel (N294).	elfogadott javaslat
+NY1078	N257	NYITOTT_FELADATOK.md:1078	kell	kell	A (2) rész kész (f449d7c8f). Az (1) ma is fennáll: adat/bdb_vers_jelentes.tsv H4673 „Josh 4:3” két sora (poz 122 és 251) utvonal=fej, bizonyossag=biztos.	elfogadott javaslat
+NY1079	N258	NYITOTT_FELADATOK.md:1079	kell	kell	Az (1) rész kész (02e8a5aa6: „2 2Chr 31:14”). A (2) ma is fennáll: adat/bdb_jp_sefaria.tsv H2518/29 „Neh 4:8” és H6981/3 „2Krón 31:4” elavult sorai; a H6981 31:14 sora ezért ketes:jp_illesztes.	elfogadott javaslat
+NY1080	N259	NYITOTT_FELADATOK.md:1080	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1081	N260	NYITOTT_FELADATOK.md:1081	kell	kesz	eszkozok/lapgen/megjelenites/md/kizart.py:147: legfeljebb KIZART_ATLAG_HATAR aránynál nincs arány-mondat (D32, a szerkesztő: (B)); a friss TEREMT-001-lap elkészült.	elfogadott javaslat
+NY1082	N261	NYITOTT_FELADATOK.md:1082	kell	kesz	eszkozok/olvasoi_kapu.py:286-303 és 371-372: szakirodalom_nelkul() kiveszi a műcímeket (N-F239b); commit 88e6caa50 (F241.3).	elfogadott javaslat
+NY1083	N262	NYITOTT_FELADATOK.md:1083	kell	tulhaladott	F241-D19/D20 (okonkénti javítás gépi számlálóval) és D53/KI16: adat/lap_hibaszam.tsv KI-ATLAG TEREMT-001 = 0; a friss TEREMT-lap látható szövegében nincs „a(z)”, „Sept.”, „Pontusz”. A 112 tételt egyenként nem vetettem össze; a TEREMT-kiadás 3/b olvasása és a KU4 fedi.	elfogadott javaslat
+NY1084	N263	NYITOTT_FELADATOK.md:1084	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1085	N264	NYITOTT_FELADATOK.md:1085	kell	kell	eszkozok/bdb_sefaria_csere.py:42-45 KIVETEL ma is H0127 és H7843; a friss HAMART-001 lapon „arab […], bőr” áll. A HAMART 3. kiadása (KI18/KI21) most jön, ez az utolsó alkalom a végleges generálás előtt.	elfogadott javaslat
+NY1086	N265	NYITOTT_FELADATOK.md:1086	kell	kell	Ma is „Tyndale Brief Lexicon ...”: adat/nyilt_kodkonyv.tsv:97, nyilt_mag/kodkonyv.tsv:126. A lapon javítva (eszkozok/lapgen/tesztek/teszt_eleje.py:224 tiltja); a lexikon_general.py:5781 archiválandó.	elfogadott javaslat
+NY1087	N268	NYITOTT_FELADATOK.md:1087	kell	nem_kell	eszkozok/teszt_kesz_lap_hamart.py:752 a repó régi lexikon/HAMART lapját méri (ott 2026.11.11–2026.12.09 áll, a teszt 11–13-at vár), tehát ma is bukna; a lexikon_general.py-hoz tartozó, CI-ben nem futó teszt.	elfogadott javaslat
+NY1088	N269	NYITOTT_FELADATOK.md:1088	kell	bizonytalan	Javító commit, DT és KIADAS-ra vonatkozó kódsor a push_elott.py-ban nincs; a nyilt_mag/KIADAS.txt ma ki van töltve. A reprodukáláshoz teljes kapufutás kellene, amelyet nem futtathattam.	elfogadott javaslat
+NY1089	N270	NYITOTT_FELADATOK.md:1089	atnezes	szerkeszto	naplok/F255_fable_javaslatok_bizonyitek_nelkul.md: a sorok S/G/L/I/O/K jelűek, nagyrészt statikus olvasó, VPS és folyamat; DT vagy terv-lépés a döntésükre nincs. · Kérdés: Egy külső modell 46 javaslata vár döntésre, többségük a mai olvasóról, a szerverről és a munkafolyamatról szól; elvethetjük őket egyben? · Ajánlás: Igen: az olvasós és folyamatos sorok elvetve egy sorral (az olvasó újraíródik); külön csak a fiók- és közlési tételek maradjanak (K12, K13 kulcsszűkítés, I7 Zenodo), az I8 a JOHD-beküldésig az adatzár mellett.	
+NY1091	N271	NYITOTT_FELADATOK.md:1091	nem_kell	nem_kell	A mai célhoz közvetlenül nem ad semmit.	elfogadott javaslat
+NY1092	N272	NYITOTT_FELADATOK.md:1092	kell	kell	motivumok/TEREMT-001.md és a friss TEREMT-001 lap: sem הום, sem H1949, a tehóm gyökének két levezetése (DT1039) nincs benne. A homonima-indok szabályhelye és kapuja (DT1038) terv-lépésként nem szerepel.	elfogadott javaslat
+NY1093	N273	NYITOTT_FELADATOK.md:1093	nem_kell	nem_kell	Apró formai kockázat, csak újrafuttatáskor.	elfogadott javaslat
+NY1094	N274	NYITOTT_FELADATOK.md:1094	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1095	N275	NYITOTT_FELADATOK.md:1095	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1096	N276	NYITOTT_FELADATOK.md:1096	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1097	N277	NYITOTT_FELADATOK.md:1097	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1098	N278	NYITOTT_FELADATOK.md:1098	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1099	N279	NYITOTT_FELADATOK.md:1099	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1100	N280	NYITOTT_FELADATOK.md:1100	kell	kell	adat/hibaokok.tsv BDB-KONYVFELOLDAS 640 → 0 (1 nyitott: H5462; DT1155, DT1202); H0056 (Ézs 3:26, F241-D19-BDBHIV) és H7843 (Zsolt 57:1) javítva a B78-ban (adat/szotar_hu_javitas.tsv). A teljes BDB további mérését a BDB-HIVATKOZAS-STRONG-NINCS számláló vette át.	elfogadott javaslat
+NY1101	N281	NYITOTT_FELADATOK.md:1101	nem_kell	nem_kell	Az olvasó újraépítésének sorában indul.	elfogadott javaslat
+NY1102	N282	NYITOTT_FELADATOK.md:1102	nem_kell	nem_kell	Belső nyilvántartási pontatlanság.	elfogadott javaslat
+NY1103	N283	NYITOTT_FELADATOK.md:1103	nem_kell	nem_kell	Belső tesztgond.	elfogadott javaslat
+NY1104	N284	NYITOTT_FELADATOK.md:1104	kell	kell	eszkozok/lapgen/bemenet/nyelvi_hatter.py:257-258: minden nem héber írású alak ugyanazt a kiejtés-mezőt kapja. Ma nincs érintett sor, de az új motívumok visszhang-kinyerése hozhat ilyet.	elfogadott javaslat
+NY1105	N285	NYITOTT_FELADATOK.md:1105	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1106	N286	NYITOTT_FELADATOK.md:1106	nem_kell	nem_kell	A mai lapokon az eset nem fordul elő.	elfogadott javaslat
+NY1107	N287	NYITOTT_FELADATOK.md:1107	kell	kell	DT1122: a kapu az első nulláról írt motívum generálásakor épül; eszkozok/lapgen_bemenet_kapu.py ma nincs. A mérce TEREMT/ALVIL/ANTROP nulláról.	elfogadott javaslat
+NY1108	N288	NYITOTT_FELADATOK.md:1108	nem_kell	nem_kell	A TEREMT-002 most nincs soron.	elfogadott javaslat
+NY1109	N289	NYITOTT_FELADATOK.md:1109	kell	kesz	F286 záró friss olvasás a három lapon (PR #1158, 29ed286ae), majd KI15 teljes átolvasás a HAMART- és ISTENTISZT-lapon (adat/terv_lepesek.tsv:60, kesz; naplok/F241_KI15_besorolas_2026-12-21.md). A leletek javítása a KI16–KI21.	elfogadott javaslat
+NY1110	N290	NYITOTT_FELADATOK.md:1110	atnezes	nem_kell	Folyamatterv („csak vegyük fel tervként”); indítás a szerkesztő szavára. A lapokhoz és a szótári adathoz nem ad; a task-tábla (KU11, KU12) egy részét más úton fedi.	
+NY1111	N291	NYITOTT_FELADATOK.md:1111	kell	kell	A blokklista (naplok/F123_HAMART2_u1_blokkok.py) a lapgen B06 bemenete; a négy helyet DT1134 kezelte, a többi csoportsor versenkénti mérésének nem találtam nyomát.	elfogadott javaslat
+NY1112	N292	NYITOTT_FELADATOK.md:1112	nem_kell	nem_kell	Csak belső költséget érint.	elfogadott javaslat
+NY1113	N293	NYITOTT_FELADATOK.md:1113	kell	kell	adat/bdb_szakasz_hu.tsv H1788 sz3 ma is „H1788 sorozat: l. fent.”, az angol sz3 (adat/bdb_szakaszok.tsv) a „pygarg, a kind of antelope…” szöveg.	elfogadott javaslat
+NY1114	N294	NYITOTT_FELADATOK.md:1114	kell	kell	A magyar H7969 ma is „20 32Kir 12:7 2-szer” (adat/bdb_szakasz_hu.tsv), a nyers BDB_teljes_unabridged.tsv „20 32Ki 12:7”; B78-sor nincs rá.	elfogadott javaslat
+NY1115	N295	NYITOTT_FELADATOK.md:1115	kell	kell	Ma is több a „(” mint a „)”: Thayer G1757 sz2, G2422 sz2, G3718 sz4, G4813 sz2 (adat/forditasok.tsv); BDB H2706 sz20, H6999 sz12 (adat/bdb_szakasz_hu.tsv). A H4197 már kiegyensúlyozott.	elfogadott javaslat
+NY1116	N296	NYITOTT_FELADATOK.md:1116	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1117	N297	NYITOTT_FELADATOK.md:1117	kell	kell	A 8 helyből 7 javítva (DT1202), H5462 nyitott (DT1166). Ma is fennáll a két láncolt: adat/bdb_vers_jelentes.tsv H1369 „10:17” → 2Móz 10:17 és H5591 „, 12” → Jóel 1:12, mindkettő „biztos”.	elfogadott javaslat
+NY1118	N298	NYITOTT_FELADATOK.md:1118	atnezes	tulhaladott	DT1204 (T4–T5): a Thayer-normalizáló egy szabállyal fordítja a héber futamokat a forrásból, a K40 133 megfordító B78-sora kivezetve; az adat/szotar_hu_javitas.tsv-ben a G0190, G1067, G1303, G3152, G3788, G4369 szórendsor már nincs (G2212 sz4 és G4750 sz3 külön, megtartott sor).	
+NY1119	N299	NYITOTT_FELADATOK.md:1119	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1120	N300	NYITOTT_FELADATOK.md:1120	nem_kell	nem_kell	Belső tesztgond.	elfogadott javaslat
+NY1121	N301	NYITOTT_FELADATOK.md:1121	nem_kell	nem_kell	Belső tesztgond.	elfogadott javaslat
+NY1122	N302	NYITOTT_FELADATOK.md:1122	nem_kell	nem_kell	Egy későbbi tétel szerint a bővítés egy része már megvan.	elfogadott javaslat
+NY1123	N303	NYITOTT_FELADATOK.md:1123	nem_kell	nem_kell	Egy későbbi tétel ugyanezt viszi.	elfogadott javaslat
+NY1124	N304	NYITOTT_FELADATOK.md:1124	kell	kesz	adat/hibaokok.tsv HEBER-SORREND-MAGYAR-ATRENDEZ: 49 → 0, kész (2026-12-20, DT445, DT1225); a naplok/K54_meres mérése szerint 4 futam kézi B78-sort kapott.	elfogadott javaslat
+NY1125	N305	NYITOTT_FELADATOK.md:1125	kell	osszevonva	Ugyanaz, mint GY-b (BDB-GLOSSZA-ELSO-ALANY); a mai állás ott: 122 → 31 nyitott (adat/hibaokok.tsv).	elfogadott javaslat
+NY1126	N306	NYITOTT_FELADATOK.md:1126	kell	kell	adat/hibaokok.tsv sece_homonim: nyitott, utana=1 (G0639|H6565). Kész: G2342/G2934 → H2416C sorok, G0092/G0093 nem_hiba (2026-12-19). Hátra: a G0639 hiba, az „animal”-glossza, a nev-ág.	elfogadott javaslat
+NY1127	N307	NYITOTT_FELADATOK.md:1127	kell	kesz	adat/sece_javitas.tsv: G0455, G5166, G0880, G3474 javítva; a számláló szűkítve (pontosság 0,94, adat/hibaokok.tsv SECE-HEBER-BETUCSERE, 2026-12-20/21). A később talált maradék külön KU6-tétel (aq).	elfogadott javaslat
+NY1128	N308	NYITOTT_FELADATOK.md:1128	nem_kell	nem_kell	Belső kapu, az olvasónak közvetlenül nem ad.	elfogadott javaslat
+NY1129	N309	NYITOTT_FELADATOK.md:1129	nem_kell	nem_kell	Ötlet, nem hiba.	elfogadott javaslat
+NY1130	N310	NYITOTT_FELADATOK.md:1130	kell	kesz	adat/szotar_hu_javitas.tsv H7502 sz5 (F241-D20-PONTCIM): „1. a heverő déli oldala” → „1. egyes szám, a heverőről”. Saját keresés: nincs más BDB-szakasz, ahol az angol „1 s.” mellett magyar „dél” áll.	elfogadott javaslat
+NY1131	N311	NYITOTT_FELADATOK.md:1131	kell	kell	H5462 (BDB-KONYVFELOLDAS, DT1166) és H7121 Hós 4:4 (VERSSZAM-ELIRAS-IDEZET utana=1; a magyar ma is „4:4 és máshol”) nyitott az adat/hibaokok.tsv-ben. G3474 Thayer: nincs eldöntő forrás; TEREMT 896: a TEREMT-001 újraírásával megszűnik.	elfogadott javaslat
+NY1132	N312	NYITOTT_FELADATOK.md:1132	atnezes	szerkeszto	Végleges törlés a VPS-en; a gépet nem néztem meg. A régi olvasó adatbázisáról van szó. · Kérdés: A szerveren álló régi, 1,1 GB-os adatbázis-másolat (2026-12-03-i) törölhető? · Ajánlás: Igen: az adatbázis a repó adatából bármikor újraépíthető.	
+NY1133	N313	NYITOTT_FELADATOK.md:1133	nem_kell	nem_kell	Belső rendrakás.	elfogadott javaslat
+NY1134	N314	NYITOTT_FELADATOK.md:1134	kell	kell	Jóváhagyott, a kiadás utánra (D31; terv_lepesek.tsv KU6). Célzott kör nem futott: az eszkozok/lapgen kódban szórványos DT-hivatkozás van, az ok_id-kötés nem teljes.	elfogadott javaslat
+NY1135	N315	NYITOTT_FELADATOK.md:1135	kell	kesz	adat/szoto/karoli_szotari_alak.tsv (ts=2026-12-19; 6237b632c, PR #1280): a felsorolt -alom/-elem alakok és a vétkei, titkát, barmok, haszon, féreg, ajak, tegez, sátor alakok a helyes szótári alakot adják; karj nem lett karáj.	elfogadott javaslat
+NY1136	N316	NYITOTT_FELADATOK.md:1136	kell	osszevonva	adat/visszhang_megfelelok.tsv: 0 ALVIL-001 sor; a kivonat kész (naplok/ALVIL_visszhang_kivonat_2026-12-20.md). Terv-lépés 241 KU3 (B38/B39, visszhang a 15 versre).	elfogadott javaslat
+NY1137	N317	NYITOTT_FELADATOK.md:1137	kell	osszevonva	adat/visszhang_tanuk.tsv: 0 ALVIL-001 sor. Terv-lépés 241 KU3 (kiadás után, költségbecsléssel).	elfogadott javaslat
+NY1138	N318	NYITOTT_FELADATOK.md:1138	kell	kesz	adat/vitatott_forrasok.tsv: ISTENTISZT-001 sorai (F241-B40, ccdaae4e5); a friss lap mindkét vitatott pontja alatt „Szakirodalom” sor áll.	elfogadott javaslat
+NY1139	N319	NYITOTT_FELADATOK.md:1139	nem_kell	nem_kell	A mai lapokon nem okoz gondot.	elfogadott javaslat
+NY1140	N320	NYITOTT_FELADATOK.md:1140	kell	kell	adat/szoto/karoli_szotari_alak.tsv ma is: lánczot, Girzeusokat, unokákat, utczára, terítsék, elfeledték önmaga szótári alakja, űzzenek->űzze; adat/szamlalo_meresek.tsv KAROLI-SZOTARI-ALAK teljesség 0,24 (DT1224: kiadás utánra).	elfogadott javaslat
+NY1149		NYITOTT_FELADATOK.md:1149	nem_kell	nem_kell	Elkészült és lezárult.	elfogadott javaslat
+NY1150		NYITOTT_FELADATOK.md:1150	atnezes	tulhaladott	Az új lapok versszövegét a generátor közvetlenül a konkordancia/Karoli_1908.tsv-ből veszi (lapgen_bemenetek B07), nem a régi tanulmányokból; a tanulmányok visszamenőleges hitelesítése a mércéhez nem ad. A régi idézeteket nem vetettem össze.	
+NY1151		NYITOTT_FELADATOK.md:1151	nem_kell	nem_kell	A mai célhoz nem ad semmit.	elfogadott javaslat
+NY1152		NYITOTT_FELADATOK.md:1152	atnezes	nem_kell	H8655, H7504 a HODIT-001 jelöltjei (küszöb alatti, DT1036); a H4103-at a TEREMT-001 lexikai negatív kritériuma kizárja. Az adat/jeloltek.tsv-ben egyik sincs.	
+NY1153		NYITOTT_FELADATOK.md:1153	nem_kell	nem_kell	Elavult módszerhez kötött.	elfogadott javaslat
+NY1154		NYITOTT_FELADATOK.md:1154	nem_kell	nem_kell	A gyakorlatban már eldőlt.	elfogadott javaslat
+NY1155		NYITOTT_FELADATOK.md:1155	nem_kell	nem_kell	Csak figyelendő, nincs teendő.	elfogadott javaslat
+NY1159		NYITOTT_FELADATOK.md:1159	kell	tulhaladott	A számozás a Károli-kiadásé: f22/versosszevonas.tsv (Jób 16:22 = TAHOT 16:22+17:1, DT92, DT220) és Karoli_versmegfeleltetes.tsv (Jób 17:1 -> MT 17:2, F117; Préd 9:3 -> 9:1, KEZI). A hiányzó Préd 9:1–2 sort az N-F120a követi. A Karoli_adatminosegi_anomaliak.tsv „NEM JAVITVA” jelzése elavult.	elfogadott javaslat
+NY1160	N-F124a	NYITOTT_FELADATOK.md:1160	nem_kell	nem_kell	A mai célhoz nem ad semmit.	elfogadott javaslat
+NY1161	N-F124c	NYITOTT_FELADATOK.md:1161	nem_kell	nem_kell	Későbbi ötlet.	elfogadott javaslat
+NY1162	N-F150a	NYITOTT_FELADATOK.md:1162	nem_kell	nem_kell	Elvégezve.	elfogadott javaslat
+NY1164	N-F160a	NYITOTT_FELADATOK.md:1164	nem_kell	nem_kell	A MENNY-001 küszöb alatti, nem foglalkozunk vele.	elfogadott javaslat
+NY1165	N-F160b	NYITOTT_FELADATOK.md:1165	nem_kell	nem_kell	Csak a gépi szűrést gyorsítaná.	elfogadott javaslat
+NY1166	N-F152a	NYITOTT_FELADATOK.md:1166	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1167	N-F152b	NYITOTT_FELADATOK.md:1167	kell	kell	Lapszerkezeti kérdés, a te ízlésed dönt.	
+NY1168	N-F152c	NYITOTT_FELADATOK.md:1168	kell	tulhaladott	Az ISTENTISZT-001 prózáját az F194 új cikk nulláról írta meg; a mai lap 8. szakasza a kapcsolódó motívumokat hozza, a motivumok/ISTENTISZT-001.md:99 a „mindenki” gondolatot, a Jóel 2:32–Róm 10:13 lánc a lapon áll. A régi bekezdéslista a régi szerkezetre szólt.	elfogadott javaslat
+NY1169	N-F152d	NYITOTT_FELADATOK.md:1169	nem_kell	nem_kell	A mérő már megvan, a többi belső finomítás.	elfogadott javaslat
+NY1170	N-F152e	NYITOTT_FELADATOK.md:1170	atnezes	tulhaladott	DT546 (a motívumok új cikkként, nulláról írt prózával) és DT933 (a szerkesztő jóváhagyása a prózára és a döntésekre, C-v, adat/lap_atnezesek.tsv): a „kész” feltétele a próza; a C-w lépés (#125) megvan.	
+NY1171	N-F152f	NYITOTT_FELADATOK.md:1171	kell	kell	egy szűk tétel a kiadás után: kettős kereszthivatkozás, egyforma „Értelmezési szint” oszlop, kétszer leírt PaRDeS-magyarázat	
+NY1172	N-F152g	NYITOTT_FELADATOK.md:1172	nem_kell	nem_kell	Belső sablonrendezés, a mai cikkekhez és lapokhoz nem ad.	elfogadott javaslat
+NY1173		NYITOTT_FELADATOK.md:1173	nem_kell	nem_kell	Szó szerint megismétli a következő, frissebb tételt.	elfogadott javaslat
+NY1174		NYITOTT_FELADATOK.md:1174	nem_kell	nem_kell	Döntés született: a címsorból gépileg olvassák ki.	elfogadott javaslat
+NY1175		NYITOTT_FELADATOK.md:1175	atnezes	kesz	DT593 (a): a H7451/H7043 függő 651 vers kikerült a HAMART gerincéből, a blokk-kizárás a jeloltek.tsv-ben áll; ANTROP: DT503 (b). KIRALY, MENNY küszöb alatti (DT1036).	
+NY1176		NYITOTT_FELADATOK.md:1176	nem_kell	nem_kell	Az előző hasonló tétel ismétlése, ott már döntés van.	elfogadott javaslat
+NY1177		NYITOTT_FELADATOK.md:1177	kell	nem_kell	adat/elofordulasok.tsv:11 G5010+G0540+G0282 (DT337 (a)). A tematikus_lezart/Melkizedek_tematikus.md-ben a G0813 még megtalálható: küszöb alatti motívum (DT1036).	elfogadott javaslat
+NY1178		NYITOTT_FELADATOK.md:1178	atnezes	kesz	adat/elofordulasok.tsv: 1Kor 2:14 G4151+G5591, 2:15 G4152, Luk 1:46 G5590, 1:47 G4151 a strong mezőben, a gerinc_elem G4151+G5590 (DT502 (a)).	
+NY1179		NYITOTT_FELADATOK.md:1179	nem_kell	nem_kell	Csak formai gond, a mai célhoz nem ad.	elfogadott javaslat
+NY1180		NYITOTT_FELADATOK.md:1180	nem_kell	nem_kell	A terv már megvalósítás alatt van, külön teendő nincs.	elfogadott javaslat
+F7	#7	FELADATOK.md:18	kell	kesz	F07_THAYER_ELES_BRIEF.md: A1–A10 és D2 kész, mind az 5426 Strong kesz; független ellenőr naplok/ELLENOR_F07_A10_D2.md, javítókör kész. Csak a brief adminisztratív lezárása (Mz) van hátra; a költségtúllépés már jelezve.	elfogadott javaslat
+F48	#48	FELADATOK.md:19	atnezes	nem_kell	A 6 régi KJV/ASV fájl ma is a konkordancia/-ban van, az adat/datasetek.tsv is hivatkozza; az eszkozok/lapgen nem olvassa (grep 0). A két kiadáshoz és az új motívumokhoz nem ad.	
+F81	#81	FELADATOK.md:20	atnezes	nem_kell	FELADATOK.md:20 ⬜. Az új cikkek teljesség-mérése már Károli-szavas hálót is futtat (DT548); az ujjlenyomat új jelölteket hozna, ami a két kiadáshoz és a három új cikkhez nem előfeltétel.	
+F106	#106	FELADATOK.md:21	nem_kell	nem_kell	Új tartalom próbája, nem hibajavítás és nem mai cél.	elfogadott javaslat
+F123	#123	FELADATOK.md:22	kell	kell	FELADATOK.md:22 ⛔. A friss lapok közt nincs ALVIL-001; ANTROP újraírása 241 KU5. A hatókör szűkült: HAMART kész, TEREMT-001 = F239, KIRALY/MENNY/HODIT küszöb alatti (DT1036).	elfogadott javaslat
+F133	#133	FELADATOK.md:23	nem_kell	nem_kell	Belső tesztgond, olvasói tartalmat nem érint.	elfogadott javaslat
+F138	#138	FELADATOK.md:24	atnezes	kell	A brief (F138_ALAPJELENTES_JAVITAS_BRIEF.md) a mai olvasó szó-lapjának fejlécét javítja (blokkok.alapjelentes); a négy friss lapon nincs „LORD”. hamis=True: a hiba a megszűnő felületen látszik. A TAHOT_kivonat/Strong_szotar „LORD” adata az új olvasó tervébe vehető át.	
+F154	#154	FELADATOK.md:25	kell	kell	adat/forditasok.tsv egyik BDB H7585 sora és az adat/bdb_szakasz_hu.tsv ma is „Péld 25:11”-et ad, „Péld 15:11” nincs; B78-sor nincs rá. Az ALVIL-001 nulláról írásakor a lapra kerülne.	elfogadott javaslat
+F237	#237	FELADATOK.md:26	kell	kell	Az olvasót szolgálja; az újraírás idejétől függ.	
+F239	#239	FELADATOK.md:27	kell	kell	FELADATOK.md:27 ▶: U6 kész, a szerkesztő nézésére vár; F239_TEREMT001_CIKK_BRIEF.md: U7 ⛔ 1. kiadás a 218c után. adat/lap_javitasok.tsv-ben még nincs TEREMT-001 sor.	elfogadott javaslat
+F101	#101	FELADATOK.md:33	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+F134	#134	FELADATOK.md:34	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+F135	#135	FELADATOK.md:35	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+F137	#137	FELADATOK.md:36	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+F139	#139	FELADATOK.md:37	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+F10	#10	FELADATOK.md:47	tulhaladott	tulhaladott	a lapok egyenként, saját kiadásukkal zárulnak; az LD008 (Préd 9:10) átmegy az ALVIL-001 munkájához (KU3)	
+F13	#13	FELADATOK.md:48	nem_kell	szerkeszto	a csoportos elfogadás kizárta, de külön szerkesztői irány vagy jogi kérdés: a tanulmányok folytatása az 1Móz 17-től	elfogadott javaslat
+F59	#59	FELADATOK.md:49	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+F70	#70	FELADATOK.md:50	atnezes	tulhaladott	Az ISTENTISZT-001 szótári részét az F194 új cikk és az új lapgenerátor váltotta (Strong-szavankénti 4. szakasz a friss lapon); a régi forrásréteg nem bővül (DT74 (3), DT816).	
+F129	#129	FELADATOK.md:51	nem_kell	szerkeszto	a csoportos elfogadás kizárta, de külön szerkesztői irány vagy jogi kérdés: a BDB-kiadvány: IRANY.md „Bevétel”	elfogadott javaslat
+F153	#153	FELADATOK.md:52	kell	szerkeszto	F153_THAYER_KAROLI_TELJES_BRIEF.md: allapot=megallt; a 2. ellenőri kör után 1 tétel javítva (F153.19), újraellenőrzés nincs, a zárás a szerkesztőre vár. · Kérdés: A magyar Thayer-szócikkeket a teljes Újszövetség Károli-szóhasználatával újraellenőriztük, egy utolsó javítás nem kapott külön ellenőrzést: lezárhatjuk így? · Ajánlás: Igen, zárjuk újabb ellenőrzés nélkül; a későbbi Thayer-hibákat az okonkénti számlálók fogják meg.	elfogadott javaslat
+F25	#25	FELADATOK.md:58	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+F147	#147	FELADATOK.md:59	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+F281	#281	FELADATOK.md:60	nem_kell	szerkeszto	a csoportos elfogadás kizárta, de külön szerkesztői irány vagy jogi kérdés: kísérleti olvasófelület: az IRANY.md 2. szála	elfogadott javaslat
+F86	#86	FELADATOK.md:66	nem_kell	szerkeszto	a csoportos elfogadás kizárta, de külön szerkesztői irány vagy jogi kérdés: előfizetés: a szerkesztő korábbi döntései épülnek rá	elfogadott javaslat
+F52	#52	FELADATOK.md:76	nem_kell	nem_kell	Belső tervkarbantartás.	elfogadott javaslat
+F156	#156	FELADATOK.md:77	nem_kell	nem_kell	Áttekintő eszköz, a lapokhoz és cikkekhez nem ad.	elfogadott javaslat
+F157	#157	FELADATOK.md:78	atnezes	kesz	naplok/LEKTOR_FELULET_naplo.md M0–M9; eszkozok/lektor_kerdesek.py, eszkozok/lektor_felulet/epit.py; MUNKAMENET.md:103 (C-l) használja (DT516, „Kiadó”). Csak a brief fejléce maradt „megállt” állapotban.	
+F228	#228	FELADATOK.md:79	atnezes	nem_kell	FELADATOK.md: #228 nem indult, #48, #240, #292 után; csak jelöltlista az 1.2 adatverzióhoz, a Károli–Strong adat a JOHD-beküldésig amúgy sem változhat. A két lap kiadásához és a három új cikkhez nem ad.	
+F229	#229	FELADATOK.md:80	nem_kell	nem_kell	Belső kényelmi funkció.	elfogadott javaslat
+F243	#243	FELADATOK.md:81	nem_kell	nem_kell	Belső karcsúsítás, a mai célhoz közvetlenül nem ad.	elfogadott javaslat
+F245	#245	FELADATOK.md:82	nem_kell	nem_kell	Belső tesztkényelem.	elfogadott javaslat
+F246	#246	FELADATOK.md:83	nem_kell	nem_kell	Belső munkaszervezés.	elfogadott javaslat
+F249	#249	FELADATOK.md:84	nem_kell	nem_kell	Belső biztosíték, olvasói tartalmat nem ad.	elfogadott javaslat
+F251	#251	FELADATOK.md:85	nem_kell	nem_kell	Belső folyamat, a mai célhoz közvetlenül nem ad.	elfogadott javaslat
+F256	#256	FELADATOK.md:86	nem_kell	nem_kell	Belső kényelem.	elfogadott javaslat
+F257	#257	FELADATOK.md:87	nem_kell	nem_kell	Belső sebességmérés.	elfogadott javaslat
+F258	#258	FELADATOK.md:88	nem_kell	nem_kell	Belső felügyelet.	elfogadott javaslat
+F260	#260	FELADATOK.md:89	nem_kell	nem_kell	Belső keretmérés.	elfogadott javaslat
+F262	#262	FELADATOK.md:90	kell	kesz	eszkozok/szo_eredet.py létezik, eszkozok/lekerdez.py:434 cmd_eredet; PR #1015 (237a6576c). A brief és a FELADATOK.md állapotmezője elavult.	elfogadott javaslat
+F263	#263	FELADATOK.md:91	kell	kesz	PR #1018 (9669db7bb); naplok/F263_jelentes.md; a friss lapokon megjelennek az eredetsorok (pl. ANTROP-001_TUDOMANYOS.md:693). A brief és a FELADATOK.md állapotmezője elavult.	elfogadott javaslat
+F264	#264	FELADATOK.md:92	nem_kell	nem_kell	Belső folyamatszabály.	elfogadott javaslat
+F265	#265	FELADATOK.md:93	nem_kell	nem_kell	Belső kényelem.	elfogadott javaslat
+F275	#275	FELADATOK.md:94	kell	kesz	PR #1081 (f2283daf3); .github/workflows/sablon_osztalykapu.yml; naplok/F275_jelentes.md; a D23-ban is használták (0190f823a). A brief és a FELADATOK.md állapotmezője elavult.	elfogadott javaslat
+F277	#277	FELADATOK.md:95	nem_kell	nem_kell	Belső üzenetkezelés.	elfogadott javaslat
+F279	#279	FELADATOK.md:96	nem_kell	nem_kell	Belső hibavédelem.	elfogadott javaslat
+F295	#295	FELADATOK.md:97	nem_kell	nem_kell	A te szavaidat védi, de a mai célhoz nem ad.	elfogadott javaslat
+F74	#74	FELADATOK.md:103	nem_kell	nem_kell	Formai javítás régi anyagon.	elfogadott javaslat
+F75	#75	FELADATOK.md:104	atnezes	kell	FELADATOK.md:104 ⬜, a régi tanulmányok javítása nem indult; a DT61 öt vita-esete nincs lezárva a sorban. Nem lapgen-bemenet, de a tanulmányok ma is olvashatók. A leleteket egyenként nem néztem újra.	
+F171	#171	FELADATOK.md:105	atnezes	nem_kell	FELADATOK.md:105: megállt; a kézirat-bekezdés kész (kozlemeny/data_paper/kezirat_hu.md:106, kezirat_en.md:77), a nyilt_mag OLVASSEL-bekezdés hiányzik. Közlemény-munka, a mércéhez nem ad.	
+F173	#173	FELADATOK.md:106	kell	kell	FELADATOK.md #173 nem indult (csonk brief); Péld 3:18 pár ma is felcserélve, Róm 1:12 Azaz->δέ. A parok tábla lapbemenet (B54). Indítás a JOHD-beküldés után (IRANY.md).	elfogadott javaslat
+F205	#205	FELADATOK.md:107	atnezes	nem_kell	FELADATOK.md:107 ⛔: M0–M3 kész, csak az M5 (SEMA és sablonszabály) van hátra; folyamat-eszköz, a lapokhoz és a szótári adatihoz nem ad.	
+F240	#240	FELADATOK.md:108	kell	kesz	A négy javítás a main-en: f91b715ef (L1/L2), 64337edd5 (L3), 70293e2ec (L5), 4ab187d98 (L7), 81565bf6f (L8); kapuk: ellenoriz.py 44–50. A brief fejléce („fut”) elavult.	elfogadott javaslat
+F270	#270	FELADATOK.md:110	kell	kesz	PR #1076 (bbb78f910) beolvadt; naplok/F270_jelentes.md: a 13 S1-hely javult. A lap szerkesztői nézése az összevont C5-be (241 KI20) tartozik. A brief és a FELADATOK.md állapotmezője elavult.	elfogadott javaslat
+F273	#273	FELADATOK.md:111	kell	kesz	PR #1086 (e82e4a749) beolvadt; naplok/F273_jelentes.md: 23/23 prózai S1 javítva. A lapnézés az összevont C5 (241 KI20). A brief és a FELADATOK.md állapotmezője elavult.	elfogadott javaslat
+F274	#274	FELADATOK.md:112	kell	kesz	PR #1091 (fe8f6e039) beolvadt; naplok/F274_jelentes.md: a B38 elavult sorai cserélve. A brief és a FELADATOK.md állapotmezője elavult.	elfogadott javaslat
+F278	#278	FELADATOK.md:113	kell	kesz	PR #1104 (41ca0d452) beolvadt; naplok/F278_jelentes.md: 10/10 hely eltűnt. A brief és a FELADATOK.md állapotmezője elavult.	elfogadott javaslat
+F280	#280	FELADATOK.md:114	kell	kesz	G1+G9 és G2: PR #1123, #1136 (naplok/F280_jelentes.md); a mintaív többi csoportja F284 (#1151) és F285 (#1156). A maradék hibákat a D19/D20 és a KI16 okonkénti menete vette át. A brief és a FELADATOK.md állapotmezője elavult.	elfogadott javaslat
+F282	#282	FELADATOK.md:115	kell	kesz	PR #1143 (9d20704f1); eszkozok/lapgen_helyszam.py és teszt_lapgen_helyszam.py a CI-ben (ellenorzes.yml:637). A brief és a FELADATOK.md állapotmezője elavult.	elfogadott javaslat
+F284	#284	FELADATOK.md:116	kell	kesz	PR #1151 (583b0add0) beolvadt; naplok/F284_jelentes.md; a G7 az F285-be került (DT1136). A brief és a FELADATOK.md állapotmezője elavult.	elfogadott javaslat
+F285	#285	FELADATOK.md:117	kell	kesz	PR #1156 (c8237d4e4) beolvadt (DT1142, a küszöb alatti hozammal); naplok/F285_jelentes.md. A brief és a FELADATOK.md állapotmezője elavult.	elfogadott javaslat
+F286	#286	FELADATOK.md:118	kell	kesz	PR #1158 (29ed286ae); naplok/F286_jelentes.md és F286_olvasoi_talalatok.tsv. A brief és a FELADATOK.md állapotmezője elavult.	elfogadott javaslat
+F291	#291	FELADATOK.md:119	kell	kesz	PR #1163 (efffb6b12) beolvadt; naplok/F291_jelentes.md; a maradék az F241-D19 okonkénti menetébe ment. A brief és a FELADATOK.md állapotmezője elavult.	elfogadott javaslat
+F292	#292	FELADATOK.md:120	kell	osszevonva	F292_HAMART_JAVITO_KIADAS_BRIEF.md: a menet a D19 okonkénti javításba olvadt; a kiadás a 241 KI18–KI21 (HAMART-001 3. kiadás, adat/terv_lepesek.tsv:66, nyitott). A kiadott lap addig befagyasztva (adat/lap_befagyasztas.tsv).	elfogadott javaslat
+F122	#122	FELADATOK.md:126	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+F164	#164	FELADATOK.md:127	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+F233	#233	FELADATOK.md:128	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+F234	#234	FELADATOK.md:129	nem_kell	nem_kell	Főleg a mai olvasót és a régi generátort érinti.	elfogadott javaslat
+F235	#235	FELADATOK.md:130	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+F236	#236	FELADATOK.md:131	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+GY-a	a)	F241_KIADAS_UTANI_TETELEK:11	kell	kesz	adat/hibaokok.tsv HEBER-SORREND-MAGYAR-ATRENDEZ: utana=0, kész (2026-12-20); azonos N304-gyel.	elfogadott javaslat
+GY-b	b)	F241_KIADAS_UTANI_TETELEK:22	kell	kell	adat/hibaokok.tsv BDB-GLOSSZA-ELSO-ALANY: 122 → 31 nyitott (2026-12-20); a H8074 kész (KI11). A 31-re elfogadott pontosság (0,39) lejárata 241/KU6.	elfogadott javaslat
+GY-c	c)	F241_KIADAS_UTANI_TETELEK:33	atnezes	kell	adat/hibaokok.tsv sece_homonim: 82→1, nyitott. A H2416 B81-sorok megvannak (adat/sece_homonim_alsor.tsv:71-72), G0092/G0093 ítélete már nem_hiba; a G0639|H6565 számolt hiba maradt.	
+GY-d	d)	F241_KIADAS_UTANI_TETELEK:49	atnezes	kesz	adat/sece_javitas.tsv: mind a négy VALÓDI (G0455, G5166, G0880, G3474) bent van; KI4 (PR #1282, DT1220) 226→171, utána 50 további javítás (d1960bfb5). A maradék az aq) tétel (GY-aq).	
+GY-e	e)	F241_KIADAS_UTANI_TETELEK:60	nem_kell	nem_kell	Belső ellenőrzés, lapot nem érint.	elfogadott javaslat
+GY-f	f)	F241_KIADAS_UTANI_TETELEK:71	kell	kell	Nem hiba, hanem minőségi ötlet a kiadás utánra.	
+GY-g	g)	F241_KIADAS_UTANI_TETELEK:82	kell	osszevonva	Ugyanaz, mint N310 (N310), amely ma kész (F241-D20-PONTCIM B78-sor).	elfogadott javaslat
+GY-h	h)	F241_KIADAS_UTANI_TETELEK:93	kell	osszevonva	Ugyanaz a négy elem, mint N311 (N311).	elfogadott javaslat
+GY-i	i)	F241_KIADAS_UTANI_TETELEK:108	nem_kell	nem_kell	Csak tárhely, a mai célhoz nem ad semmit.	elfogadott javaslat
+GY-j	j)	F241_KIADAS_UTANI_TETELEK:119	nem_kell	nem_kell	Belső rendrakás, az olvasó nem látja.	elfogadott javaslat
+GY-k	k)	F241_KIADAS_UTANI_TETELEK:130	kell	osszevonva	Ugyanaz, mint az N314 (N314): a generátor célzott felkommentezése, D31.	elfogadott javaslat
+GY-l	l)	F241_KIADAS_UTANI_TETELEK:141	atnezes	nem_kell	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md l): a hat küszöbös lapon 0 látható páratlan zárójel a mai generátoron; a hatás a mai olvasó szókártyáin lehet. Az ág (claude/f241-bdb-zarojel-megjelenites) nincs beolvasztva; a terv KU7 sora.	
+GY-m	m)	F241_KIADAS_UTANI_TETELEK:152	nem_kell	nem_kell	Ugyanazt a fahibát az ar) tétel kezeli.	elfogadott javaslat
+GY-n	n)	F241_KIADAS_UTANI_TETELEK:163	kell	kesz	adat/szoto/karoli_szotari_alak.tsv: vétkei, vétkét, vétkek->vétek, titkát->titok, barmok->barom; a tizenegy tőcsaládra futtatott szűrés csak más szótőt (vétkezik, titkol, dolgozik) talált eltérőnek. 6237b632c, PR #1280 (2026-12-19).	elfogadott javaslat
+GY-o	o)	F241_KIADAS_UTANI_TETELEK:174	nem_kell	nem_kell	A friss mérés szerint elkészült.	elfogadott javaslat
+GY-p	p)	F241_KIADAS_UTANI_TETELEK:186	kell	kell	adat/hibaokok.tsv pontcim: nyitott, utana=90 (a tételfájl kiegészítése szerint 231 név szerint nyitott, pontosság 0,28, elfogadva DT1215).	elfogadott javaslat
+GY-q	q)	F241_KIADAS_UTANI_TETELEK:198	nem_kell	nem_kell	A hibás sor nem jut a lapra, az új kiadás rendezi.	elfogadott javaslat
+GY-r	r)	F241_KIADAS_UTANI_TETELEK:209	nem_kell	nem_kell	Ma nincs mögötte hiba.	elfogadott javaslat
+GY-s	s)	F241_KIADAS_UTANI_TETELEK:220	nem_kell	nem_kell	Mérőeszköz hibája, a friss lap jó.	elfogadott javaslat
+GY-t	t)	F241_KIADAS_UTANI_TETELEK:231	nem_kell	nem_kell	Kis kockázat, belső ellenőrzés.	elfogadott javaslat
+GY-u	u)	F241_KIADAS_UTANI_TETELEK:242	nem_kell	nem_kell	Nem minősült hibának, csak ötlet.	elfogadott javaslat
+GY-v	v)	F241_KIADAS_UTANI_TETELEK:253	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+GY-w	w)	F241_KIADAS_UTANI_TETELEK:264	atnezes	osszevonva	Ugyanaz a 8 sor, mint N298 (N298), amelyet a DT1204 szabályalapú szórendje túlhaladott.	
+GY-x	x)	F241_KIADAS_UTANI_TETELEK:275	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+GY-y	y)	F241_KIADAS_UTANI_TETELEK:286	nem_kell	nem_kell	Üzemeltetés, lapra nincs hatása.	elfogadott javaslat
+GY-z	z)	F241_KIADAS_UTANI_TETELEK:297	kell	osszevonva	adat/terv_lepesek.tsv KU1 („K57 (c): a B19 referenciája az új kiadott HAMART-lapra”, kiadás utáni lista z), F241-K57; függ: KI21).	elfogadott javaslat
+GY-aa	aa)	F241_KIADAS_UTANI_TETELEK:308	atnezes	nem_kell	naplok/F241_KIADAS_UTANI_TETELEK_2026-12-14.md aa): csak az olvasó versnézetét érinti, lapot nem; az olvasó újraíródik.	
+GY-ab	ab)	F241_KIADAS_UTANI_TETELEK:319	nem_kell	nem_kell	a mai mondat igaz; a KU9 elvethető	
+GY-ac	ac)	F241_KIADAS_UTANI_TETELEK:330	nem_kell	nem_kell	Ez a lap nincs a mai célok között.	elfogadott javaslat
+GY-ad	ad)	F241_KIADAS_UTANI_TETELEK:341	nem_kell	nem_kell	Takarítás, a célhoz nem ad semmit.	elfogadott javaslat
+GY-ae	ae)	F241_KIADAS_UTANI_TETELEK:352	kell	osszevonva	Ugyanaz, mint az F239 (TEREMT-001 cikk nulláról és 1. kiadás, U7).	elfogadott javaslat
+GY-af	af)	F241_KIADAS_UTANI_TETELEK:363	nem_kell	nem_kell	Nem téves, a változtatás új kérés volna.	elfogadott javaslat
+GY-ag	ag)	F241_KIADAS_UTANI_TETELEK:374	nem_kell	nem_kell	Belső folyamatmérés.	elfogadott javaslat
+GY-ah	ah)	F241_KIADAS_UTANI_TETELEK:385	nem_kell	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+GY-ai	ai)	F241_KIADAS_UTANI_TETELEK:396	nem_kell	nem_kell	Belső tesztlefedettség.	elfogadott javaslat
+GY-aj	aj)	F241_KIADAS_UTANI_TETELEK:407	nem_kell	nem_kell	Munkarendi szabály, a lapokra nem hat.	elfogadott javaslat
+GY-ak	ak)	F241_KIADAS_UTANI_TETELEK:418	kell	kell	A B47-ág (0c23dd65b) nincs a main-ben; F241-K53 (var): TEREMT-002 a B76-on áll; adat/olvasoi_indoklasok.tsv-ben nincs 1Sám 12:21 sor; a KU3 az ALVIL-ból csak a láncot és a visszhangot viszi, az ismétlés-kaput nem. Generátort nem futtattam.	elfogadott javaslat
+GY-al	al)	F241_KIADAS_UTANI_TETELEK:429	kell	kell	A javítás WIP-ága (origin/claude/f241-pontcim-glossza-1243) nincs a main-ben; a 6 rosszabbra változott glosszát ma nem mértem újra (pontcim_mero.py --lapi nem futott).	elfogadott javaslat
+GY-am	am)	F241_KIADAS_UTANI_TETELEK:440	nem_kell	nem_kell	Belső kapu; maga a romlás külön tétel.	elfogadott javaslat
+GY-an	an)	F241_KIADAS_UTANI_TETELEK:451	kell	kell	adat/visszhang_megfelelok.tsv és visszhang_tanuk.tsv: 0 ANTROP-001 sor; a friss ANTROP-001_TUDOMANYOS.md:1283-1289 a bevezető után tábla nélkül áll; a KU3 csak az ALVIL visszhangját viszi.	elfogadott javaslat
+GY-ao	ao)	F241_KIADAS_UTANI_TETELEK:462	nem_kell	nem_kell	Egy hamis riasztás, nem akadályoz.	elfogadott javaslat
+GY-ap	ap)	F241_KIADAS_UTANI_TETELEK:468	kell	osszevonva	adat/terv_lepesek.tsv KU6 (e → KI13 jelölt; a maradék teendő a lista ap) pontjában áll): a pontcim sorban az adat/szamlalo_meresek.tsv-ben ma sincs lejárat, két ok lejárata 241/KU6; a regex már javítva (szamlalo_pontossag.py:111).	elfogadott javaslat
+GY-aq	aq)	F241_KIADAS_UTANI_TETELEK:478	kell	kell	adat/sece_javitas.tsv: a felsorolt szavak közül G0444, G1157, G1529, G1614, G2597, G3708, G4531 sora hiányzik; a G0402 egyetlen sora más szópár (נום→נוס). A két kiadandó lapot a tétel szerint nem érinti.	elfogadott javaslat
+GY-ar	ar)	F241_KIADAS_UTANI_TETELEK:490	kell	kell	adat/ismert_helyi_bukasok.tsv / 99b9ac364: test_repo_szintu_regresszioor ismert bukás (946 > 440); eszkozok/bdb_tagolas.py azóta nem változott. A kapitány döntése: KI21 után, mert a lapot is érintheti.	elfogadott javaslat
+GY-as	as)	F241_KIADAS_UTANI_TETELEK:503	nem_kell	nem_kell	Csak elméleti kockázat egy mérőben.	elfogadott javaslat
+GY-at	at)	F241_KIADAS_UTANI_TETELEK:513	kell	kell	eszkozok/d23_szamlalok.py (szamol_versszam, a vers_jelentes-ág): „or not karoli ... continue” ma is némán ugorja az üres karoli_vers sort; adat/bdb_vers_jelentes.tsv:35853 (H1969 Ez 29:40) nem_letezo_vers.	elfogadott javaslat
+GY-au	au)	F241_KIADAS_UTANI_TETELEK:525	nem_kell	nem_kell	Nulla téves eredmény.	elfogadott javaslat
+GY-av	av)	F241_KIADAS_UTANI_TETELEK:537	nem_kell	nem_kell	Már egy másik feladat viszi.	elfogadott javaslat
+GY-aw	aw)	F241_KIADAS_UTANI_TETELEK:553	nem_kell	nem_kell	Már egy másik feladat viszi.	elfogadott javaslat
+GY-ax	ax)	F241_KIADAS_UTANI_TETELEK:574	nem_kell	nem_kell	Már egy másik feladat viszi.	elfogadott javaslat
+GY-ay	ay)	F241_KIADAS_UTANI_TETELEK:590	nem_kell	nem_kell	Már más feladatok viszik.	elfogadott javaslat
+GY-az	az)	F241_KIADAS_UTANI_TETELEK:608	nem_kell	nem_kell	Belső besorolás, egyetlen sor.	elfogadott javaslat
+GY-ba	ba)	F241_KIADAS_UTANI_TETELEK:618	nem_kell	nem_kell	Ma nulla eset.	elfogadott javaslat

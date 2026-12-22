@@ -7,15 +7,16 @@ fazis: folyamat
 modell: opus
 sav: SYSTEMS
 munka: folyamat
-allapot: brief_kell
+allapot: lezarva
 alap: PR #1002 merge-e után
 merce_vakfolt: a szkript futása nem mutatja meg, hogy a sessionök valóban ezt használják-e a kézi push helyett
 szerkeszto_szava: „A próbalap után” (2026-12-02, chat, az integrátor átadója szerint)
 ad: a push előtti kapu, a push és a draft PR nyitása (első sor: Mérce · Állapot · Következő · Akadály) egy közös szkriptből fut, nem sessionönként kézzel
-kovetkezo: "brief kell az ANTROP-001 próbalap után (a #241 lépése, PR #1002 merge-e); forrás: az integrátori átadó „a próbalap utánra” listája, F255"
+kovetkezo: "lezárva"
 olvas: [eszkozok/push_elott.py, .claude/commands/kovetkezo.md, MUNKAMENET.md]
 ir: [eszkozok/push_pr.py]
 nem_fugg: [294]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: Belső kényelem."
 ---
 
 # F256_PUSH_PR_SZKRIPT_BRIEF — csonk

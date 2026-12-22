@@ -7,14 +7,15 @@ fazis: folyamat
 modell: sonnet
 sav: SYSTEMS
 munka: folyamat
-allapot: brief_kell
+allapot: lezarva
 alap: PR #1002 merge-e után
 merce_vakfolt: az ISMERETLEN arány csökkenése nem fogja meg, ha egy session rossz sávba kerül
 szerkeszto_szava: „Kell megoldás hogy javaslat , feladat ne essen ki” (2026-12-03, chat, az integrátoron át)
 ad: a heti keretfogyás sávonkénti mérésében (`keret_meres.py`) kisebb lesz az ISMERETLEN sáv, így a heti beosztás a valós sávarányokból számol
-kovetkezo: "brief kell az ANTROP-001 próbalap után (a #241 lépése, PR #1002 merge-e); forrás: az integrátori átadó „a próbalap utánra” listája, F255"
+kovetkezo: "lezárva"
 olvas: [eszkozok/keret_meres.py, adat/keret_munkamappa.tsv, eszkozok/heti_beosztas.py]
 ir: [eszkozok/keret_meres.py, adat/keret_munkamappa.tsv]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: Belső keretmérés."
 ---
 
 # F260_KERET_ISMERETLEN_BRIEF — csonk

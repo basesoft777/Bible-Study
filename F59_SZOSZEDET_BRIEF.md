@@ -7,13 +7,14 @@ fazis: 2
 modell: opus
 sav: CONTENT
 munka: ertelmezo
-allapot: nem_indult
+allapot: lezarva
 ad: egy repóban tárolt, tételenként jóváhagyott magyarázó tábla (adat/szoszedet.tsv) az olvasói nézet szakszavaihoz és blokkjaihoz; minden sor „szerkesztői szöveg” jelölésű, forrás- vagy hivatkozásmezővel, és csak a felhasználó jóváhagyása után jelenhet meg
-kovetkezo: /kovetkezo; ⛔ a tervezet után (tételenkénti jóváhagyás)
+kovetkezo: "lezárva"
 olvas: [adat/SEMA.md, adat/datasetek.tsv, adat/licencek.tsv, ADATVAGYON_TERV.md, MUNKATERV.md]
 ir: [adat/szoszedet.tsv, adat/SEMA.md]
 fugg: [58]
 nem_fugg: [52]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad"
 ---
 
 # F59_SZOSZEDET_BRIEF.md — Olvasói szószedet

@@ -7,16 +7,17 @@ fazis: folyamat
 munka: folyamat
 modell: sonnet
 sav: SYSTEMS
-allapot: nem_indult
+allapot: lezarva
 alap: 4e8cece0
 merce_vakfolt: a kapu a hivatkozás alakját méri (egy másik átadó fájlneve vagy „n. átadó” munkautasításként), azt nem, hogy a saját szövegű átadó tartalmilag teljes-e
 szerkeszto_szava: „Igen, most” (2026-12-05, chat az integrátoron át; a három gépi javítás indítására)
 ad: az új gazda egyetlen átadót olvas, nem egy egyre hosszabb láncot: a gépi kapu elbuktatja azt az átadót, amely korábbi átadóra utal munkautasításként
-kovetkezo: tesztek, push_elott, PR, független ellenőr
+kovetkezo: "lezárva"
 olvas: [MUNKAMENET.md, CSAPDAK.md, eszkozok/ellenorzes/szabalyok.py, naplok/F241_Z16_ATADO_7.md]
 ir: [eszkozok/ellenorzes/szabalyok.py, eszkozok/ellenorzes/tesztek, dontesek/uj/folyamat-harom-08378c.md, naplok/F264_jelentes.md]
 fugg: []
 nem_fugg: [123, 239, 240, 241, 245, 246, 249, 250, 251, 257, 258, 265, 294]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: Belső folyamatszabály."
 ---
 
 # F264_ATADO_ONALLO_BRIEF.md — Az átadó önálló
