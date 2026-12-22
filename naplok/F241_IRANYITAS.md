@@ -501,6 +501,10 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **A tervhez tartozó döntések** („ezek elfogadva”): az első Workflow-próba a KI22.3 (a szűkítés után kb. 4,3 USD listaáron, előfizetésből; a futást taskonként a szerkesztő hagyja jóvá); a pótolhatatlan kieső szó hiánya látszik, a szövege mintával a szerkesztőé; a mű saját, bizonyított tévedését jelöljük; a versszámozás a kiadás után; fizetős külső visszakövetés most nincs.
 - **Merge-út:** közös gyűjtőág („ha nincs jobb”; a tervező mérése szerint nincs), a mainre két nagy PR.
 - **Ütemezés:** „közben az ütemező kapjon eslőbséget”: a KU12.6, KU12.7 és KU14.1 a kiadás elé kerül; a tervsorok a KU14.1 új oszlopa után mennek a tasktáblába, a végrehajtás akkor indul.
+- **Indítás (a szerkesztő, 2026-12-22):** „Ha a feltételek készek , induljon a feladat.” A terv taskjai külön sorrend-kérdés nélkül indulnak, amint a `fugg` mezőjük kész. Külön szava kell továbbra is: Workflow taskonként (KI22.3, KI24.1, KU17.1), C5, motívumhatár, új ID, végleges törlés, külső közlés, pénz.
+- **Nincs külön mért próba (a szerkesztő, 2026-12-22: „nincs mért próba.”):** a KI22.3 rendes feladat, a futás mérése a zárásához tartozik.
+- **A mérő mérője (terv 3.4; a szerkesztő kérdésére, 2026-12-22: „de ezt nem örzi mérő a tervben_?”):** a KI22.2 csak akkor kész, ha a `naplok/F241_EGYADAT_probahelyek.tsv` tíz ma rossz helyét mind jelzi, az öt jót nem, és a kapitány öt, a szerzőnek ismeretlen vak helyén is egyezik. A listát a kapitány írja.
+- **A KU6-takarítás négy laplelete (a kapitány besorolása):** H2555 1Krón 12:17: KI24.2; H2403 Jer 16:10: KI23.5; „arab […]” (N264): KI23.9; csupasz Strong-számok (N242): KI23.
 
 ## Nyitott kérdések
 
