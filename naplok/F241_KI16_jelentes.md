@@ -265,7 +265,7 @@ A „próba” ideiglenes git-repó a rendszer temp mappájában, a `teszt_folt_
    - `hibaokok`: új `szamlalo_hatokor`, 21 `allapot`, 2 `utana`, 46 bővített `proveniencia`;
    - `szamlalo_meresek`: 2 `meres` és 2 `proveniencia`;
    - `hibaok_kivetel`: két új oszlop, mind `-`, és a fejmegjegyzés.
-5. Megállási pont: a `--ki18-kapu` 13-ról 27-re nőtt, ez a megállás feltétele volt. A kapitány döntését a `DT-F241foltkapu` rögzíti; a menetbeli egyeztetést nem láttam.
+5. Megállási pont: a `--ki18-kapu` 13-ról 27-re nőtt, ez a megállás feltétele volt. A kapitány döntését a `DT1237` rögzíti; a menetbeli egyeztetést nem láttam.
 
 ### Mit nem ellenőriztem
 - A két SECE-HOMONIM-számláló és a `ki16_szamlalo` (14 ok) kódját nem olvastam végig; a hatókörüket a tábla indoka és a leírás alapján néztem. A `d23_szamlalok.py`-nál csak a három lapos `LAPOK` állandót igazoltam.
