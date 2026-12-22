@@ -285,6 +285,24 @@ class NevDomain(unittest.TestCase):
         self.assertEqual(sorok_ok(t, 'NEV-DOMAIN'), [])
 
 
+    def test_szabaly_pozitiv(self):
+        jo = ('**Hogyan idézd.** D: *Biblia-Lexikon*, „x” (X-001), 1. kiadás, https://biblialex.org/X-001/1. Adat: '
+              'https://doi.org/10.5281/zenodo.1.\n')
+        for sz in (jo.replace('*Biblia-Lexikon*', '*Bible Lexikon*'), jo.replace('*Biblia-Lexikon*', '*Bibliai Szótár*'),
+                   jo.replace('https://biblialex.org/', 'https://example.org/'), jo.replace('biblialex.org', 'bibliaLex.hu'),
+                   jo.replace('https://doi.org/', 'https://zenodo.org/'), 'lásd: szolex.com\n', '[x](http://www.biblialex.org/a)\n',
+                   'írj: info@biblia-lexikon.hu\n'):
+            self.assertEqual(sorok_ok(sz, 'NEV-DOMAIN'), [1], sz)
+        self.assertEqual(sorok_ok('logoszlexikon.hu és Logosz-lexikon és szolex.com\n', 'NEV-DOMAIN'), [1])   # soronként egy
+
+    def test_szabaly_negativ(self):
+        for sz in ('**Hogyan idézd.** D: *Bible Lexicon*, „x”, https://biblialex.org/X-001, https://doi.org/10.1/x.\n',
+                   '**Hogyan hivatkozz:** lásd a „Hogyan idézd” bekezdést.\n',
+                   'a *lexikon* szó és https://en.wiktionary.org/wiki/lex, a TBESG_lexicon.tsv és lexikon.md fájl\n',
+                   '*Bibliai Szótár*, https://example.org/ (nem a hivatkozási bekezdés)\n'):
+            self.assertEqual(sorok_ok(sz, 'NEV-DOMAIN'), [], sz)
+
+
 class Interfesz(unittest.TestCase):
     def test_ok_idk_es_alak(self):
         self.assertEqual(len(G.OK_IDK), 7)
