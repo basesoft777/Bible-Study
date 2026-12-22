@@ -91,6 +91,9 @@ class HookTeszt(unittest.TestCase):
                     ('241', 'X1.3', 'nyitott', 'javaslat:workflow lepes=3 alagens=6 perc=90 keret=8M'),
                     ('241', 'X1.4', 'kesz', JOVA), ('241', 'X1.5', 'nyitott', OLVASO),
                     ('241', 'X1.6', 'nyitott', 'workflow lepes=3')])
+        self.szkript = os.path.join(self.mappa, *W.SZKRIPT.split('/'))
+        self.jelmappa = tempfile.mkdtemp() + os.sep   # a jelentések helye: a repón (self.mappa) kívül
+        self.addCleanup(shutil.rmtree, self.jelmappa, True)
 
     def tearDown(self):
         shutil.rmtree(self.mappa, ignore_errors=True)
@@ -100,11 +103,11 @@ class HookTeszt(unittest.TestCase):
             f.write('# próba\n' + '\t'.join(fej) + '\n' + ''.join('\t'.join(s) + '\n' for s in sorok))
 
     def hivas(self, task='X1.1', mod='workflow', korlat=None, **tobb):
-        b = {'scriptPath': 'D:/x/eszkozok/workflow/task_szetosztas.js',
-             'args': {'szal': '241', 'task': task, 'mod': mod,
+        b = {'scriptPath': self.szkript,
+             'args': {'szal': '241', 'task': task, 'mod': mod, 'mappa': self.jelmappa,
                       'korlat': korlat if korlat is not None else {'lepes': 3, 'alagens': 6, 'perc': 90, 'keret': 8}}}
         b.update(tobb)
-        return W.vizsgal(b, self.mappa, {})
+        return W.vizsgal(b, self.mappa, {}, None)   # ref=None: a munkafa táblája (a git-forrás külön teszt)
 
     def elutasit(self, resz, **kw):
         u = self.hivas(**kw)
@@ -116,23 +119,33 @@ class HookTeszt(unittest.TestCase):
         self.assertIsNone(self.hivas())
         self.assertIsNone(self.hivas(korlat={'lepes': 2, 'alagens': 4, 'perc': 30, 'keret': 3}))
         self.assertIsNone(self.hivas(task='X1.5', mod='workflow-olvaso', korlat={'lepes': 2, 'alagens': 4, 'perc': 60, 'keret': 5}))
-        self.assertIsNone(self.hivas(scriptPath='eszkozok\\workflow\\task_szetosztas.js'))
+        self.assertIsNone(self.hivas(scriptPath='eszkozok/workflow/task_szetosztas.js'))   # relatív: a cwd (alap: a gyökér)
+        if os.sep == '\\':
+            self.assertIsNone(self.hivas(scriptPath='eszkozok\\workflow\\task_szetosztas.js'))
         self.assertIsNone(self.hivas(resumeFromRunId='wf_abcdef'))
         b = {'scriptPath': 'eszkozok/workflow/task_szetosztas.js',
-             'args': json.dumps({'szal': '241', 'task': 'X1.1', 'mod': 'workflow',
+             'args': json.dumps({'szal': '241', 'task': 'X1.1', 'mod': 'workflow', 'mappa': self.jelmappa,
                                  'korlat': {'lepes': 3, 'alagens': 6, 'perc': 90, 'keret': 8}})}
-        self.assertIsNone(W.vizsgal(b, self.mappa, {}), 'a JSON-szövegként kapott args is olvasható')
+        self.assertIsNone(W.vizsgal(b, self.mappa, {}, None), 'a JSON-szövegként kapott args is olvasható')
 
     def test_szkript(self):
         self.elutasit('vetett szkript', scriptPath='', script='export const meta = {}')
         self.elutasit('vetett szkript', name='review-changes')
         self.elutasit('vetett szkript', scriptPath='C:/tmp/sajat.js')
         self.elutasit('vetett szkript', scriptPath=None)
+        # E2 (az 1. ellenőrzés): azonos végű másolat máshol nem megy át
+        self.elutasit('vetett szkript', scriptPath='D:/x/eszkozok/workflow/task_szetosztas.js')
+        masik = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, masik, True)
+        self.elutasit('vetett szkript', scriptPath=os.path.join(masik, *W.SZKRIPT.split('/')))
+        b = {'scriptPath': W.SZKRIPT, 'args': {'szal': '241', 'task': 'X1.1', 'mod': 'workflow',
+                                               'korlat': {'lepes': 3, 'alagens': 6, 'perc': 90, 'keret': 8}}}
+        self.assertIn('vetett szkript', W.vizsgal(b, self.mappa, {}, None, cwd=masik))   # relatív út más cwd-ben
 
     def test_args(self):
-        self.assertIn('`szal` és `task`', W.vizsgal({'scriptPath': W.SZKRIPT}, self.mappa, {}))
-        self.assertIn('`szal` és `task`', W.vizsgal({'scriptPath': W.SZKRIPT, 'args': '{nem json'}, self.mappa, {}))
-        self.assertIn('`szal` és `task`', W.vizsgal({'scriptPath': W.SZKRIPT, 'args': {'szal': '241'}}, self.mappa, {}))
+        self.assertIn('`szal` és `task`', W.vizsgal({'scriptPath': W.SZKRIPT}, self.mappa, {}, None))
+        self.assertIn('`szal` és `task`', W.vizsgal({'scriptPath': W.SZKRIPT, 'args': '{nem json'}, self.mappa, {}, None))
+        self.assertIn('`szal` és `task`', W.vizsgal({'scriptPath': W.SZKRIPT, 'args': {'szal': '241'}}, self.mappa, {}, None))
 
     def test_sor(self):
         self.elutasit('nincs az adat/terv_taskok.tsv-ben', task='X9.9')
@@ -150,11 +163,59 @@ class HookTeszt(unittest.TestCase):
         self.elutasit('lepes hiányzik', korlat={'lepes': True, 'alagens': 6, 'perc': 90, 'keret': 8})
         self.elutasit('`args.korlat` hiányzik', korlat='sok')
 
+    def test_mappa(self):
+        """E1 (az 1. ellenőrzés): a jelentések mappája abszolút és a repón kívüli."""
+        hivas = lambda m: W.vizsgal({'scriptPath': self.szkript, 'args': {
+            'szal': '241', 'task': 'X1.1', 'mod': 'workflow', 'mappa': m,
+            'korlat': {'lepes': 3, 'alagens': 6, 'perc': 90, 'keret': 8}}}, self.mappa, {}, None)
+        self.assertIsNone(hivas(self.jelmappa))
+        self.assertIn('repón belül', hivas(os.path.join(self.mappa, 'naplok', 'KU14_meres') + os.sep))
+        self.assertIn('repón belül', hivas(self.mappa))
+        self.assertIn('abszolút', hivas('naplok/KU14_meres/'))
+        self.assertIn('abszolút', hivas(None))
+
     def test_tabla_hiba(self):
         self.tabla([('241', 'X1.1', 'nyitott')], fej=('szal', 'task', 'allapot'))
         self.elutasit('nincs `vegrehajtas` oszlop')
         os.remove(os.path.join(self.mappa, 'adat', 'terv_taskok.tsv'))
         self.elutasit('nem olvasható')
+
+    def test_git_forras(self):
+        """E3 (az 1. ellenőrzés): a jóváhagyás forrása az `origin/main` tábla; a munkafa commitolatlan sora nem jóváhagyás."""
+        if not shutil.which('git'):
+            self.skipTest('git nincs')
+
+        def git(*a):
+            r = subprocess.run(['git', '-C', self.mappa, '-c', 'user.name=teszt', '-c', 'user.email=teszt@pelda.invalid'] + list(a),
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+        git('init', '-q')
+        self.tabla([('241', 'X1.1', 'nyitott', 'gazda')])
+        git('add', 'adat/terv_taskok.tsv')
+        git('commit', '-q', '-m', 'alap')
+        git('update-ref', 'refs/remotes/origin/main', 'HEAD')
+        self.tabla([('241', 'X1.1', 'nyitott', JOVA)])   # csak a munkafában jóváhagyva
+        b = {'scriptPath': self.szkript, 'args': {'szal': '241', 'task': 'X1.1', 'mod': 'workflow', 'mappa': self.jelmappa,
+                                                  'korlat': {'lepes': 3, 'alagens': 6, 'perc': 90, 'keret': 8}}}
+        self.assertIn('`gazda`', W.vizsgal(b, self.mappa, {}))
+        git('commit', '-q', '-am', 'jóváhagyás')
+        self.assertIn('`gazda`', W.vizsgal(b, self.mappa, {}), 'a helyi commit sem elég, csak az origin/main')
+        git('update-ref', 'refs/remotes/origin/main', 'HEAD')
+        self.assertIsNone(W.vizsgal(b, self.mappa, {}))
+        self.assertIn('nem olvasható', W.vizsgal(b, self.mappa, {}, 'origin/nincs-ilyen'))
+
+    def test_zarva_bukik(self):
+        """E5 (az 1. ellenőrzés): a hook belső hibája (pl. OSError) elutasítás, nem átengedés."""
+        import io
+        from unittest import mock
+        ki = io.StringIO()
+        bemenet = io.StringIO(json.dumps({'tool_name': 'Workflow', 'tool_input': {'scriptPath': W.SZKRIPT}}))
+        with mock.patch.object(W, 'vizsgal', side_effect=PermissionError('zárolt')), \
+                mock.patch.object(sys, 'stdin', bemenet), mock.patch.object(sys, 'stdout', ki):
+            self.assertEqual(W.main(['hook']), 0)
+        d = json.loads(ki.getvalue())['hookSpecificOutput']
+        self.assertEqual(d['permissionDecision'], 'deny')
+        self.assertIn('PermissionError', d['permissionDecisionReason'])
 
     def test_kijarat(self):
         """A szerkesztő kijárata: `PARDES_WORKFLOW_SZABAD=1` mindent átenged; más érték nem."""
@@ -281,7 +342,7 @@ class SzkriptTeszt(unittest.TestCase):
         ki = self.fut(self.args(szamlalo='mérd a KX számlálót'))
         self.assertEqual(ki['fazisok'], ['Részek', 'Számláló', 'Opus-kör'])
         self.assertEqual(ki['hivasok'][2]['opts'].get('agentType'), 'szamlalo-ellenor')
-        self.assertIn('C:/jel/X1.1/szamlalo.md', ki['hivasok'][2]['prompt'])
+        self.assertIn('C:/jel/X1.1/szamlalo.tsv', ki['hivasok'][2]['prompt'])
 
     def test_olvaso(self):
         reszek = [{'id': 'a', 'feladat': 'olvasd', 'irhato': []}, {'id': 'b', 'feladat': 'olvasd', 'irhato': [], 'modell': 'haiku'}]
@@ -309,6 +370,7 @@ class SzkriptTeszt(unittest.TestCase):
         self.hibas('reszek üres', reszek=[])
         self.hibas('ismeretlen mód', mod='gazda')
         self.hibas('args.mappa', mappa='C:/jel')
+        self.hibas('abszolút út', mappa='naplok/KU14_meres/')
         self.hibas('args.alap hiányzik', alap='')
 
 

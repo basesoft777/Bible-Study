@@ -8,13 +8,17 @@ erre javaslatot. És én arra a feldatra jóváhagyom vagy nem.”; „Igen, íg
 (`adat/terv_taskok.tsv`, SEMA 2.104) `vegrehajtas` mezője a tervező javaslata és a szerkesztő taskonkénti jóváhagyása.
 Claude Code PreToolUse-hook a `Workflow` eszközre. Átengedi, ha mind igaz, különben elutasít (JSON `permissionDecision: deny`,
 0-s kilépés, magyar üzenettel):
-  1. a hívás a vetett szkriptet futtatja (`scriptPath` = `eszkozok/workflow/task_szetosztas.js`), nem inline `script`-et
-     és nem mentett `name`-et;
-  2. az `args`-ban `szal` és `task` áll, és a (szal, task) sor `nyitott` az `adat/terv_taskok.tsv`-ben;
+  1. a hívás a vetett szkriptet futtatja: a `scriptPath` (relatívnál a hívás `cwd`-jéhez képest) feloldva pontosan e repó
+     `eszkozok/workflow/task_szetosztas.js`-e, nem másolat; nem inline `script` és nem mentett `name`;
+  2. az `args`-ban `szal` és `task` áll, és a (szal, task) sor `nyitott` az `adat/terv_taskok.tsv` `origin/main`-beli
+     állapotában (a jóváhagyás doku-PR-ral jut a main-re; a munkafa commitolatlan sora nem jóváhagyás);
   3. a sor `vegrehajtas`-a jóváhagyott `workflow` / `workflow-olvaso` (nem `gazda`, nem `javaslat:`), a szerkesztő
      szó szerinti idézetével és dátumával;
-  4. az `args.mod` a sorbeli mód, és az `args.korlat` minden értéke (lepes, alagens, perc, keret) megvan és legfeljebb a sorbeli.
-Értelmezhetetlen hookbemenet átmegy (a hook nem akaszthatja a sessiont); a tábla hiánya vagy hibás fejléce elutasítás.
+  4. az `args.mod` a sorbeli mód, és az `args.korlat` minden értéke (lepes, alagens, perc, keret) megvan és legfeljebb a sorbeli;
+  5. az `args.mappa` (a jelentések helye) abszolút út a repón kívül (a jelentés ne jelenjen meg a munkafa változásai közt, és
+     a szamlalo-ellenor csak repón kívül ír).
+Értelmezhetetlen hookbemenet átmegy (a hook nem akaszthatja a sessiont); a tábla hiánya, hibás fejléce, a git hibája és a
+hook bármely belső hibája elutasítás (a kapu zárva bukik).
 Kijárat (a szerkesztő, 2026-12-22: „Igen, mind a négy”, a kapitány (1) ajánlására): a szerkesztő saját közvetlen kérésére
 (ultracode) a `PARDES_WORKFLOW_SZABAD=1` környezeti változó minden ellenőrzést kikapcsol. Csak a szerkesztő állítja; session,
 gazda vagy alágens nem. A változó neve a `KIJARAT_VALTOZO` paraméter.
@@ -31,6 +35,7 @@ Kézi próba:
 import json
 import os
 import re
+import subprocess
 import sys
 
 sys.stdout.reconfigure(encoding='utf-8')
@@ -40,6 +45,7 @@ ESZKOZ = 'Workflow'
 SZKRIPT = 'eszkozok/workflow/task_szetosztas.js'
 TABLA = ('adat', 'terv_taskok.tsv')
 GYOKER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MAIN_REF = 'origin/main'   # a jóváhagyás forrása: a main-re beolvadt tábla
 KIJARAT_VALTOZO = 'PARDES_WORKFLOW_SZABAD'   # `1`: a szerkesztő saját kérése, a kapu nem fut (csak a szerkesztő állítja)
 MODOK = ('workflow', 'workflow-olvaso')
 KORLATOK = ('lepes', 'alagens', 'perc', 'keret')
@@ -95,13 +101,32 @@ def vegrehajtas_bont(ertek):
     return ki
 
 
-def task_sor(gyoker, szal, task):
-    """A (szal, task) sor szótárként; None, ha nincs; ValueError hiányzó táblára vagy hibás fejlécre. split('\\t'), nem csv."""
+def tabla_szoveg(gyoker, ref=MAIN_REF):
+    """A task-tábla szövege: `ref`-nél a `git show <ref>:adat/terv_taskok.tsv`, `ref=None`-nál a munkafa fájlja.
+    ValueError minden olvasási hibára (a hívó elutasít)."""
+    rel = '/'.join(TABLA)
+    if ref:
+        try:
+            r = subprocess.run(['git', '-C', gyoker, 'show', '%s:%s' % (ref, rel)], capture_output=True, timeout=15)
+        except (OSError, subprocess.SubprocessError) as e:
+            raise ValueError('a git nem futott (%s)' % e)
+        if r.returncode != 0:
+            raise ValueError('nincs %s a(z) %s-en' % (rel, ref))
+        try:
+            return r.stdout.decode('utf-8')
+        except UnicodeDecodeError:
+            raise ValueError('a %s nem UTF-8' % rel)
     ut = os.path.join(gyoker, *TABLA)
-    if not os.path.isfile(ut):
-        raise ValueError('nincs %s' % '/'.join(TABLA))
-    with open(ut, encoding='utf-8', newline='') as f:
-        sorok = [x for x in f.read().replace('\r\n', '\n').split('\n') if x and not x.startswith('#')]
+    try:
+        with open(ut, encoding='utf-8', newline='') as f:
+            return f.read()
+    except (OSError, UnicodeDecodeError) as e:
+        raise ValueError('nincs vagy nem olvasható a %s (%s)' % (rel, e.__class__.__name__))
+
+
+def task_sor(gyoker, szal, task, ref=MAIN_REF):
+    """A (szal, task) sor szótárként; None, ha nincs; ValueError olvasási hibára vagy hibás fejlécre. split('\\t'), nem csv."""
+    sorok = [x for x in tabla_szoveg(gyoker, ref).replace('\r\n', '\n').split('\n') if x and not x.startswith('#')]
     fej = sorok[0].split('\t') if sorok else []
     if 'vegrehajtas' not in fej or 'szal' not in fej or 'task' not in fej:
         raise ValueError('a %s fejlécében nincs `vegrehajtas` oszlop' % '/'.join(TABLA))
@@ -124,26 +149,33 @@ def _args(bemenet):
     return a if isinstance(a, dict) else None
 
 
-def vizsgal(bemenet, gyoker=GYOKER, kornyezet=None):
+def _azonos_ut(a, b):
+    return os.path.normcase(os.path.realpath(a)) == os.path.normcase(os.path.realpath(b))
+
+
+def vizsgal(bemenet, gyoker=GYOKER, kornyezet=None, ref=MAIN_REF, cwd=None):
     """A Workflow-hívás bemenete (`tool_input`) alapján None (átmegy) vagy az elutasítás szövege. `kornyezet`: a környezeti
-    változók (alapból `os.environ`); a `KIJARAT_VALTOZO`=`1` átenged."""
+    változók (alapból `os.environ`); a `KIJARAT_VALTOZO`=`1` átenged. `ref`: a tábla forrása (None: a munkafa, csak teszt).
+    `cwd`: a hívás munkakönyvtára a relatív `scriptPath`-hoz (alapból a `gyoker`)."""
     if (os.environ if kornyezet is None else kornyezet).get(KIJARAT_VALTOZO, '').strip() == '1':
         return None
     if bemenet.get('name') or bemenet.get('script'):
         return 'Workflow csak a vetett szkripttel indulhat (`scriptPath`: %s), inline `script` és mentett `name` nem. %s' % (SZKRIPT, SZABALY)
-    ut = str(bemenet.get('scriptPath') or '').replace('\\', '/')
-    if not (ut == SZKRIPT or ut.endswith('/' + SZKRIPT)):
-        return 'Workflow csak a vetett szkripttel indulhat (`scriptPath`: %s; kapott: %r). %s' % (SZKRIPT, ut, SZABALY)
+    ut = str(bemenet.get('scriptPath') or '')
+    teljes = ut if os.path.isabs(ut) else os.path.join(cwd or gyoker, ut)
+    if not ut or not _azonos_ut(teljes, os.path.join(gyoker, *SZKRIPT.split('/'))):
+        return ('Workflow csak e repó vetett szkriptjével indulhat (`scriptPath`: %s; kapott: %r; másolat nem). %s'
+                % (os.path.join(gyoker, *SZKRIPT.split('/')), ut, SZABALY))
     a = _args(bemenet)
     if a is None or not str(a.get('szal') or '').strip() or not str(a.get('task') or '').strip():
         return 'Az `args`-ban `szal` és `task` kell (a task-tábla sora, amelyre a szerkesztő a Workflow-t jóváhagyta). %s' % SZABALY
     szal, task = str(a['szal']).strip(), str(a['task']).strip()
     try:
-        d = task_sor(gyoker, szal, task)
+        d = task_sor(gyoker, szal, task, ref)
     except ValueError as e:
         return 'A task-tábla nem olvasható (%s). %s' % (e, SZABALY)
     if d is None:
-        return 'A %s %s task nincs az adat/terv_taskok.tsv-ben. %s' % (szal, task, SZABALY)
+        return 'A %s %s task nincs az adat/terv_taskok.tsv-ben (%s). %s' % (szal, task, ref or 'munkafa', SZABALY)
     if d.get('allapot') != 'nyitott':
         return 'A %s %s task állapota `%s`, nem `nyitott`. %s' % (szal, task, d.get('allapot'), SZABALY)
     v = vegrehajtas_bont(d.get('vegrehajtas'))
@@ -159,6 +191,12 @@ def vizsgal(bemenet, gyoker=GYOKER, kornyezet=None):
     k = a.get('korlat')
     if not isinstance(k, dict):
         return 'Az `args.korlat` hiányzik (lepes, alagens, perc, keret; legfeljebb a sorbeliek). %s' % SZABALY
+    mappa = a.get('mappa')
+    if not isinstance(mappa, str) or not os.path.isabs(mappa):
+        return 'Az `args.mappa` abszolút út kell (a jelentések helye, a repón kívül). %s' % SZABALY
+    gy, mp = os.path.normcase(os.path.realpath(gyoker)), os.path.normcase(os.path.realpath(mappa))
+    if mp == gy or mp.startswith(gy.rstrip(os.sep) + os.sep):
+        return 'Az `args.mappa` (%s) a repón belül van; a jelentések a repón kívülre mennek. %s' % (mappa, SZABALY)
     tullep = []
     for nev in KORLATOK:
         ertek = k.get(nev)
@@ -181,7 +219,11 @@ def main(argv):
             return 0
     if not isinstance(bemenet, dict) or bemenet.get('tool_name') != ESZKOZ or not isinstance(bemenet.get('tool_input'), dict):
         return 0
-    uzenet = vizsgal(bemenet['tool_input'])
+    try:
+        cwd = bemenet.get('cwd') if isinstance(bemenet.get('cwd'), str) else None
+        uzenet = vizsgal(bemenet['tool_input'], cwd=cwd)
+    except Exception as e:   # a kapu zárva bukik: belső hibánál elutasít
+        uzenet = 'A Workflow-kapu hibája (%s: %s); a hívás elutasítva. %s' % (e.__class__.__name__, e, SZABALY)
     if uzenet:
         sys.stdout.write(json.dumps({'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'permissionDecision': 'deny',
                                                             'permissionDecisionReason': uzenet}}, ensure_ascii=False))

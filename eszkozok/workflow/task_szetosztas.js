@@ -18,7 +18,8 @@ export const meta = {
 //   brief               a `terv_futtat.py brief <szál> <task> --json` kimenete (objektum)
 //   reszek              [{id, feladat, irhato: [út…], modell?}]: a gazda bontása; az írható utak nem fedhetik egymást
 //   szamlalo            opcionális: a szamlalo-ellenor feladata (szöveg; a kimeneti TSV útját is ő adja)
-//   mappa               a jelentések mappája (abszolút út, `/`-re vagy `\`-re végződik); minden alágens ide ír
+//   mappa               a jelentések mappája: abszolút út a repón kívül (a hook ellenőrzi), `/`-re vagy `\`-re végződik;
+//                       minden alágens ide ír (a fuggetlen-ellenor Write-jogát a KU12.7, #1368 adja: a merge utána jön)
 //   alap                a git-alap, amelyhez az Opus-kör a munkafa változását méri
 // Kimenet: egyetlen összesítő sor (szöveg). A teljes jelentések a mappában.
 
@@ -43,6 +44,7 @@ function ellenoriz(a) {
   for (const k of ['szal', 'task', 'mod', 'mappa', 'alap']) if (typeof a[k] !== 'string' || !a[k].trim()) HIBA('az args.' + k + ' hiányzik')
   if (!MODOK.includes(a.mod)) HIBA('ismeretlen mód: ' + a.mod + ' (' + MODOK.join(', ') + ')')
   if (!/[\\/]$/.test(a.mappa)) HIBA('az args.mappa `/`-re vagy `\\`-re végződjön')
+  if (!/^([A-Za-z]:[\\/]|\/)/.test(a.mappa)) HIBA('az args.mappa abszolút út legyen (a repón kívül)')
   const k = a.korlat || {}
   for (const n of Object.keys(PLAFON)) {
     if (!Number.isInteger(k[n]) || k[n] < 1) HIBA('a korlat.' + n + ' pozitív egész kell')
@@ -134,7 +136,7 @@ if (args.szamlalo) {
   szamlalo = await agent([
     'A ' + cim + ' task számlálójának független mérése (F241 D54, KU14.1).',
     args.szamlalo,
-    'A teljes jelentésed a(z) ' + args.mappa + 'szamlalo.md fájlba írd; a válaszod a strukturált kimenet.',
+    'A kimeneti TSV-d (az egyetlen fájl, amelyet írsz, a repón kívül): ' + args.mappa + 'szamlalo.tsv; a válaszod a strukturált kimenet (a fájl útja ez a TSV).',
   ].join('\n'), { label: 'szamlalo', phase: 'Számláló', schema: RESZ_SEMA, agentType: 'szamlalo-ellenor' })
 }
 
