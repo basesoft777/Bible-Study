@@ -1114,11 +1114,26 @@ class CserePontTeszt(TaskAlap):
                                                 allapot='kesz' if 'K1.%d' % n in kesz else 'nyitott')
                                        for n, b in enumerate(becslesek, 1)])
 
+    def beolvadtak(self, g, *taskok, keszenlet=False):
+        """A `taskok` PR-ja beolvadt, a táblában még `nyitott` (a kész-jelölés előtt)."""
+        prok = [{'number': 100 + i, 'state': 'MERGED', 'headRefName': 'claude/f241-%s-x' % x.lower().replace('.', '-'),
+                 'headRefOid': 'f%d' % i, 'mergedAt': FRISS} for i, x in enumerate(taskok)]
+        return self.inditas(g, offline=False, keszenlet=keszenlet, taskpr=lambda: prok, taskag=lambda: [])
+
+    def test_kesz_task_nem_szamit_a_becslesbe(self):
+        # KU12.8: a kész gazda-taskok nincsenek a mostani gazda becslésében (a 877k-s álösszeg oka)
+        _, _, mezok = self.inditas(self.keszek('K1.1', 'K1.2'))
+        r, = self.lepes(mezok)['taskindito']
+        self.assertEqual(([t for t, _, _ in r['becsles']['sorok']], r['becsles']['csere_pont'], r['becsles']['osszes']),
+                         (['K1.3', 'K1.4'], None, r['becsles']['betajolas'] + 134))
+        # a teljes tervben (a kész taskokkal) a K1.3–K1.4 utód: a nem tiltó jelző megmarad (K2a)
+        self.assertEqual(r['keszenleti_utod'], 'K1.2')
+
     def test_kesz_gazda_utan_keszenleti_utod_jelzes(self):
         _, szoveg, mezok = self.inditas(self.keszek('K1.1', 'K1.2'))
         r, = self.lepes(mezok)['taskindito']
         self.assertEqual((r['taskok'] + r['lanc'], r['keszenleti_utod'], r['becsles']['csere_pont']),
-                         (['K1.3', 'K1.4'], True, 'K1.2'))
+                         (['K1.3', 'K1.4'], 'K1.2', None))
         self.assertIn('Készenléti utód: ha a csere-pont (K1.2) utódja készenlétben fut, jel (SendMessage), ne indíts; '
                       'csak ha nincs, indítsd.\n`title`:', szoveg)
         self.assertIn('brief 241 K1.3,K1.4 — ', r['mezok']['prompt'])
@@ -1129,8 +1144,8 @@ class CserePontTeszt(TaskAlap):
         self.assertNotIn('keszenleti_utod', self.lepes(mezok)['taskindito'][0])
         self.assertNotIn('Készenléti utód:', szoveg)
 
-    def test_keszenlet_kesz_gazda_utan_egy_rekord(self):
-        _, _, mezok = self.inditas(self.keszek('K1.1', 'K1.2'), keszenlet=True)
+    def test_keszenlet_beolvadt_gazda_utan_egy_rekord(self):
+        _, _, mezok = self.beolvadtak(self.keszek(), 'K1.1', 'K1.2', keszenlet=True)
         r, = self.lepes(mezok)['taskindito']
         self.assertEqual((r['utod_e'], r['taskok']), (True, ['K1.3', 'K1.4']))
 
@@ -1149,7 +1164,7 @@ class CserePontTeszt(TaskAlap):
         self.assertIn('#### Gazda (utód, a K1.2 után): K1.3–K1.4\n', szoveg)
 
     def test_futo_utod_task_nem_kerul_utod_rekordba(self):
-        _, _, mezok = self.futo(self.keszek('K1.1', 'K1.2'), 'K1.3')
+        _, _, mezok = self.futo(self.keszek(), 'K1.3')
         r, = self.lepes(mezok)['taskindito']
         self.assertEqual(r['taskok'], ['K1.4'])
 
