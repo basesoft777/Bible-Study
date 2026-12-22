@@ -8,8 +8,8 @@ Parancsok (mindegyiknél `--gyoker` a repó gyökere):
   utomeres NAPLO [NAPLO ...]
 
 A napló alapértelmezett helye: `<gyoker>/naplok/BEOLVASZTAS/<lánc>/naplo.tsv`.
-Alapértelmezés a próba (semmit nem ír). Tanú nélküli csere nem kerülhet adatba: a tanúkapu megkerülésére nincs
-kapcsoló; a próbamódú eredmény (`ProbaEredmeny`) nem írható ki (`iras` Hiba). Az `iras` a kiírás előtt az új
+Alapértelmezés a próba (semmit nem ír). Tanú nélküli tartalmi csere nem kerülhet adatba: a tanúkapu megkerülésére nincs
+kapcsoló; tanú nélkül csak az `alaki_szabalyok.py` géppel újraszámolt cseréje megy be (`ALAKI::<szabály>`); a próbamódú eredmény (`ProbaEredmeny`) nem írható ki (`iras` Hiba). Az `iras` a kiírás előtt az új
 csere-sorok tanúkapuját és a teljes napló visszajátszását újra lefuttatja. TSV: split / join, csv modul nélkül.
 Kilépési kód: 0 rendben, 1 elutasított sor (`--elutasitott` mellett is) vagy bukott ellenőrzés, 2 szerkezeti hiba
 (semmi nem íródott).
@@ -34,6 +34,10 @@ if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
 ITT = os.path.dirname(os.path.abspath(__file__))
+if ITT not in sys.path:
+    sys.path.insert(0, ITT)
+import alaki_szabalyok as ALAKI  # noqa: E402
+
 GYOKER = os.path.dirname(os.path.dirname(ITT))
 JEGYZEK_UT = 'eszkozok/beolvaszto/tanuk.tsv'
 NAPLO_MAPPA = 'naplok/BEOLVASZTAS'
@@ -50,7 +54,7 @@ ELUT_CIM = '# ELUTASÍTOTT CSERÉK'
 TANU_FAJTAK = ('szerkesztett', 'gepi', 'szkennelt')
 ITELETEK = ('igazol', 'cafol', 'nem_dont')
 OKKODOK = ('tanu_nelkul', 'egytanus', 'nincs_szerkesztett', 'ellentmondo', 'tanu_ismeretlen', 'idezet_nincs_meg',
-           'alak_hibas')
+           'alak_hibas', 'alaki_ismeretlen', 'alaki_hatokor', 'alaki_nem_szabaly')
 _PROV_RX = re.compile(r'^(?:manual\b|scope=)')
 _LANC_RX = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.-]*')
 _ELOF_RX = re.compile(r'(\d+)/(\d+)')
@@ -476,6 +480,14 @@ def tanu_itelet(sor, jegyzek, gyoker):
     mezo = sor.get('tanuk') or ''
     if not mezo.strip():
         return False, 'tanu_nelkul'
+    szabaly = ALAKI.szabaly_neve(mezo)
+    if szabaly is not None:
+        # tanú nélküli alaki csere: a zárt listán áll-e; magát a cserét a `lep` számolja újra a cella szövegéből
+        if szabaly not in ALAKI.SZABALYOK:
+            return False, 'alaki_ismeretlen: %s' % mezo[:80]
+        if sor['tabla'] != FORDITASOK or sor['mezo'] != 'forditas_hu' or tabla_csalad(sor['tabla'], sor['kulcs']) != 'thayer':
+            return False, 'alaki_hatokor: %s %s' % (sor['tabla'], sor['mezo'])
+        return True, 'rendben'
     tetelek = tanu_bont(mezo)
     if tetelek is None:
         return False, 'alak_hibas: %s' % mezo[:80]
@@ -619,6 +631,10 @@ class Allapot:
         if p > len(szoveg) or szoveg[p:p + len(regi)] != regi:
             raise Hiba('%s: a %d. karakternél nem a `regi` áll (%s %s %s)'
                        % (sor['azon'], p, tabla, sor['kulcs'], mezo))
+        szabaly = ALAKI.szabaly_neve(sor['tanuk']) if sor['fajta'] == 'csere' else None
+        if szabaly is not None and (szabaly not in ALAKI.SZABALYOK
+                                    or not ALAKI.szabaly_szerint(szabaly, szoveg, p, regi, uj)):
+            raise Hiba('%s: a csere nem az `%s` alaki szabály eredménye' % (sor['azon'], szabaly))
         tortenet = None
         if hash_elott is not None:
             tortenet = self._szakasz_tortenet(sor['lanc'], tabla, i, szotar)
@@ -865,6 +881,11 @@ def cserek_alkalmazasa(allapot, cserek, lanc, kezdo, jegyzek=None, kapu=True, ne
             mar = allapot.sajat_eredmenyen(ck, pozik[k - 1], r)
             if mar:
                 raise Hiba('ez a csere már be van írva (%s); kétszer beadva kettőzné a szöveget' % mar)
+            szabaly = ALAKI.szabaly_neve(r.get('tanuk') or '')
+            if kapu and szabaly is not None and not ALAKI.szabaly_szerint(szabaly, szoveg, pozik[k - 1], r['regi'], r['uj']):
+                elutasitott.append((r, 'alaki_nem_szabaly: a csere nem a(z) %s szabály eredménye; tartalmi cseréhez két tanú '
+                                       'kell' % szabaly))
+                continue
             sor = {o: r.get(o, '') for o in ('tabla', 'kulcs', 'mezo', 'regi', 'uj', 'ok', 'tanuk', 'indok',
                                              'proveniencia')}
             sor.update(azon=azonosito(lanc, kezdo + len(uj_sorok)), lanc=lanc, fajta='csere',
@@ -1237,6 +1258,7 @@ def utomeres(gyoker, naplo_utak):
             szamok[s['fajta']] += 1
             if s['fajta'] != 'csere':
                 continue
+            szamok['alaki'] += int(ALAKI.szabaly_neve(s['tanuk']) is not None)
             if s['azon'] in visszavontak:
                 szamok['visszavont_csere'] += 1
                 continue
@@ -1328,9 +1350,9 @@ def main(argv=None):
             return 0
         szamok, hibak, nevek = utomeres(gyoker, a.naplo)
         print('összevetett táblák: %s' % (', '.join(nevek) or '- (a visszajátszás nem futott le)'))
-        print('csere: %d, ebből visszavont: %d, visszavonás: %d, származtatott: %d, változott cella: %d, '
+        print('csere: %d, ebből visszavont: %d, alaki (tanú nélkül, szabályból): %d, visszavonás: %d, származtatott: %d, változott cella: %d, '
               'tanúkapun bukott: %d, tanú elleni ellentmondás: %d'
-              % (szamok['csere'], szamok['visszavont_csere'], szamok['visszavonas'], szamok['szarmaztatott'],
+              % (szamok['csere'], szamok['visszavont_csere'], szamok['alaki'], szamok['visszavonas'], szamok['szarmaztatott'],
                  szamok['valtozott_cella'], szamok['tanu_bukott'], szamok['ellentmondas']))
         for h in hibak[:50]:
             print('HIBA', h)

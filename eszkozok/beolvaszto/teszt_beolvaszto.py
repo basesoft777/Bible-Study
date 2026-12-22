@@ -30,6 +30,7 @@ if hasattr(sys.stderr, 'reconfigure'):
 ITT = os.path.dirname(os.path.abspath(__file__))
 if ITT not in sys.path:
     sys.path.insert(0, ITT)
+import alaki_szabalyok as A  # noqa: E402
 import beolvaszt as B  # noqa: E402
 
 GYOKER = B.GYOKER
@@ -69,7 +70,8 @@ def terv_ellenoriz(mappa, gyoker=GYOKER):
                     if not jo:
                         hibak.append('%s: tanúkapu: %s' % (hely, ok))
                         continue
-                    B.cserek_alkalmazasa(allapot, [r], 'terv', ossz, jegyzek, nev=nev)
+                    _uj, elut = B.cserek_alkalmazasa(allapot, [r], 'terv', ossz, jegyzek, nev=nev)
+                    hibak += ['%s: tanúkapu: %s' % (hely, ok) for _r, ok in elut]
                 except B.Hiba as e:
                     hibak.append('%s: %s' % (hely, e))
             elif dontes in ('elvetve', 'nyitott'):
@@ -517,6 +519,12 @@ def test_h_thayer_proba():
     assert (m['elavult'], m['elavult_elter']) == (49, 7), (m['elavult'], m['elavult_elter'])
     assert m['visszajatszas_egyezik'] and m['visszavonas_eredeti'] and m['visszavont_szakasz'] >= 200
     assert m['kapu_atment'] == 0 and okok == {'tanu_nelkul': m['csere']}, okok
+    sorok, kapu = thayer_proba.alaki_meres(GYOKER)
+    assert sorok == {'alaki: idezojel': 1802, 'alaki: nevalak': 690, 'alaki: zarojel_szokoz': 8,
+                     'tartalmi: B78 kézi javítósor': 708, 'tartalmi: héber szórend': 316,
+                     'tartalmi: árva „>” törlése': 342} and sum(sorok.values()) == m['csere'], sorok
+    assert (kapu['javasolt'], kapu['bement'], kapu['elutasitva']) == (1596, 1596, 0), kapu
+    assert kapu['visszajatszas_egyezik'] and kapu['visszavonas_eredeti'], kapu
 
 
 def test_i_valodi_jegyzek():
@@ -754,6 +762,106 @@ def test_t_ketszer_beadott_csere():
         var(*beolvaszt(g, sor, '--ir'))
         assert cella(g, 'adat/forditasok.tsv', kulcs('G0001', 'sz1'), 'forditas_hu').count('beta x') == 1
         var(*cli(g, 'utomeres', naplo_ut(g)))
+
+
+ALAKI_SZOVEG = "az ( Aeschylus ) és 'egy 'belso' szo' 5; E. A. Sophocles, Lexicon; Homer 7> vege"
+
+
+def _alaki_repo(g):
+    """A mintarepó G0001 sz1 cellája az alaki próbaszöveggel, commitolva."""
+    _atir(os.path.join(g, 'adat', 'forditasok.tsv'), cella(g, 'adat/forditasok.tsv', kulcs('G0001', 'sz1'), 'forditas_hu'),
+          ALAKI_SZOVEG)
+    _git(g, 'commit', '-qam', 'alaki')
+
+
+def test_u_alaki_osztaly():
+    """Tanú nélkül csak a zárt lista géppel újraszámolt cseréje megy be; a napló a szabályt soronként rögzíti."""
+    with ideiglenes_repo() as g:
+        _alaki_repo(g)
+        eredeti = olvas(g, 'adat/forditasok.tsv')
+        jo = [cs('( Aeschylus )', '(Aeschylus)', tanuk='ALAKI::zarojel_szokoz'),
+              cs('Aeschylus', 'Aiszkhülosz', tanuk='ALAKI::nevalak'),
+              cs("'egy 'belso' szo'", '„egy »belso« szo”', tanuk='ALAKI::idezojel')]
+        var(*beolvaszt(g, jo, '--ir'))
+        szoveg = lambda: cella(g, 'adat/forditasok.tsv', kulcs('G0001', 'sz1'), 'forditas_hu')
+        assert szoveg() == 'az (Aiszkhülosz) és „egy »belso« szo” 5; E. A. Sophocles, Lexicon; Homer 7> vege', szoveg()
+        n = naplo_ut(g)
+        assert [(s['fajta'], s['tanuk']) for s in B.Naplo.olvas(n).sorok] == [
+            ('csere', 'ALAKI::' + x) for x in ('zarojel_szokoz', 'nevalak', 'idezojel')]
+        kod, ki = cli(g, 'utomeres', n)
+        var(kod, ki)
+        assert 'alaki (tanú nélkül, szabályból): 3' in ki, ki
+        # visszavonás: előbb a ráépülő sor
+        for azon in ('l1-00002', 'l1-00003', 'l1-00001'):
+            var(*cli(g, 'visszavon', n, azon, '--indok', 'x', '--ir'))
+        assert olvas(g, 'adat/forditasok.tsv') == eredeti
+        var(*cli(g, 'utomeres', n))
+
+
+def test_u2_tartalmi_sor_az_alaki_osztalyban():
+    """Tartalmi eltérést is hordozó, más helyű vagy hatókörön kívüli sor az alaki osztályon nem megy be."""
+    T_ = 'adat/thayer_szakaszok.tsv'
+    rossz = [
+        (cs('Homer 7', 'Homérosz 8', tanuk='ALAKI::nevalak'), 'alaki_nem_szabaly'),          # a szám is változna
+        (cs('Homer 7', 'Homérosz 7', tanuk='ALAKI::nevalak'), 'alaki_nem_szabaly'),          # nem a szabály szerkesztése
+        (cs('Homer', 'Hésziodosz', tanuk='ALAKI::nevalak'), 'alaki_nem_szabaly'),            # másik szerző
+        (cs('Sophocles', 'Szophoklész', tanuk='ALAKI::nevalak'), 'alaki_nem_szabaly'),       # védett hely: modern szótár
+        (cs("'egy 'belso' szo'", '„egy »belso« szó”', tanuk='ALAKI::idezojel'), 'alaki_nem_szabaly'),
+        (cs("'egy 'belso' szo'", '„egy »belso« szo”', tanuk='ALAKI::nevalak'), 'alaki_nem_szabaly'),
+        (cs('7>', '7', tanuk='ALAKI::zarojel_szokoz'), 'alaki_nem_szabaly'),                 # az árva „>” tartalmi
+        (cs('7>', '7', tanuk='ALAKI::szetesett_jel'), 'alaki_ismeretlen'),
+        (cs('Homer', 'Homérosz', tanuk='ALAKI::'), 'alaki_ismeretlen'),
+        (cs('Homer', 'Homérosz', tanuk='ALAKI::nevalak ;; ' + JO_TANU), 'alaki_ismeretlen'),
+        (cs('Homer', 'Homérosz', tanuk=JO_TANU + ' ;; ALAKI::nevalak'), 'alak_hibas'),
+        (cs('second', 'SECOND', tabla=T_, k='strong=G0001|sorszam=2', mezo='szoveg', tanuk='ALAKI::nevalak'),
+         'alaki_hatokor')]
+    with ideiglenes_repo() as g:
+        _alaki_repo(g)
+        elotte = pillanat(g)
+        for r, okkod in rossz:
+            kod, ki = beolvaszt(g, [r], '--ir')
+            var(kod, ki, 1)
+            assert '%s=1' % okkod in ki and pillanat(g) == elotte, (r['regi'], r['tanuk'], ki)
+        # a naplóba kézzel írt tartalmi sor alaki jelzéssel: a visszajátszás és az utómérés is elbukik
+        var(*beolvaszt(g, [cs('Homer', 'Homérosz', tanuk='ALAKI::nevalak')], '--ir'))
+        n = naplo_ut(g)
+        _atir(n, 'Homérosz', 'Hésziodosz')
+        _atir(os.path.join(g, 'adat', 'forditasok.tsv'), 'Homérosz', 'Hésziodosz')
+        for parancs in ('visszajatszas', 'utomeres'):
+            kod, ki = cli(g, parancs, n)
+            assert kod == 1 and 'nem az `nevalak` alaki szabály eredménye' in ki, (parancs, ki)
+        # a --terv mód is elutasítja
+        mappa = os.path.join(os.path.dirname(g), 'terv')
+        os.makedirs(mappa)
+        csere_fajl(g, [dict(cs('5;', '6;', tanuk='ALAKI::nevalak'), dontes='csere', csoport='x')],
+                   os.path.join('terv', 't.tsv'), TERV_OSZLOPOK)
+        jo, ki = terv_ellenoriz(mappa, g)
+        assert not jo and 'alaki_nem_szabaly' in '\n'.join(ki), ki
+
+
+def test_u3_szabalyok_a_lapgennel_egyeznek():
+    """A teljes Thayer-adaton a szabályok ugyanazt adják, mint a lapgen normalizálója; betűt és számot csak a névalak
+    cserél."""
+    ut = os.path.join(GYOKER, 'eszkozok')
+    if ut not in sys.path:
+        sys.path.insert(0, ut)
+    from lapgen.bemenet import thayer_normalizalo as tn
+    f = B.Tablak(GYOKER).tabla(B.FORDITASOK)
+    db = collections.Counter()
+    for i in f.adat_sorok():
+        if f.cella(i, 'szotar') != 'Thayer' or f.cella(i, 'mezo') != 'forditas_hu':
+            continue
+        t = f.cella(i, 'forditas_hu')
+        for nev, lapgen in (('nevalak', tn.nevalak), ('idezojel', tn.idezojel),
+                            ('zarojel_szokoz', lambda x: tn._ZAROJEL_SZOKOZ_RX.sub(r'(\1)', x))):
+            uj = t
+            for s, e, x in reversed(A.szerkesztesek(nev, t)):
+                uj = uj[:s] + x + uj[e:]
+                db[nev] += 1
+            assert uj == lapgen(t), (nev, i)
+            if nev != 'nevalak':
+                assert [c for c in uj if c.isalnum()] == [c for c in t if c.isalnum()], (nev, i)
+    assert db['nevalak'] > 600 and db['idezojel'] > 800 and db['zarojel_szokoz'], db
 
 
 def test_n_mappa_ut():

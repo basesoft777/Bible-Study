@@ -1,6 +1,6 @@
 # Közös adat-beolvasztó (F241-KI23.1)
 
-Tanúkapus cserék a kanonikus táblákban, csak bővülő naplóval, visszajátszással és visszavonással. Tanú nélküli csere nem kerülhet adatba; a kapu megkerülésére nincs kapcsoló.
+Tanúkapus cserék a kanonikus táblákban, csak bővülő naplóval, visszajátszással és visszavonással. Tanú nélküli csere nem kerülhet adatba; a kapu megkerülésére nincs kapcsoló. Egyetlen kivétel a géppel újraszámolt alaki osztály (lent).
 
 ## Parancsok
 
@@ -37,6 +37,16 @@ Mező: tételek ` ;; ` jellel, egy tétel `NEV::hely::itelet::idezet`, az ítél
 Tanúság csak a `tanuk.tsv` `idezet_oszlopok` mezőjében felsorolt oszlop (metaadat nem): `név+` szóoszlop, a hely sorai összefűzve is kereshetők; `=név` csak teljes cellaegyezés (Strong-számok, kereszthivatkozás; az összetett `G2532+G1473` egy tagja is); jelölő nélkül egy cellán belül. Hiányzó megadott oszlop hiba. Az `LXX_PAROK`-nál csak a görög Strong tanúság: a héber Strong és a hely a TAHOT-ból készül. A Macula `karoli` oszlopa `;`-vel tagolt lista, minden tagja hely; a görög Strongja a javítósegéden át olvasódik (`eszkozok/lxx_strong_javitas.py`, F240 L1), ezért az ismert hibás címke nem tanú, és a javított sem (a javítás az LXX_OS-re támaszkodik, az LXX-tanútól nem független). Ha a javítótábla (`adat/lxx_strong_javitas.tsv`) a KI23.3-ban megszűnik, ez az olvasás is kikerül. A mappa típusú tanúnál a `hely` puszta `.json` fájlnév a tanúmappában. Hiányzó fájl vagy mappa: elutasítás.
 
 Okkódok: `tanu_nelkul`, `egytanus`, `nincs_szerkesztett`, `ellentmondo`, `tanu_ismeretlen`, `idezet_nincs_meg`, `alak_hibas`.
+
+## Alaki osztály: csere tanú nélkül
+
+A szerkesztő döntése (2026-12-22: „mehet igy”): a géppel újraszámolható, tisztán alaki javítás tanú nélkül bemehet; tartalmi cseréhez továbbra is két tanú kell. A `tanuk` mező ilyenkor `ALAKI::<szabály>`, más tétel nem állhat mellette. A szabályok zárt listája az `alaki_szabalyok.py`: `nevalak`, `idezojel` (egy csere a teljes külső idézőjelpár), `zarojel_szokoz`. Hatókör: `adat/forditasok.tsv`, `szotar=Thayer`, `forditas_hu`.
+
+A beolvasztó a cella akkori szövegéből maga számolja újra a szabályt, és csak a helyre és bájtra azonos cserét engedi be; a visszajátszás és az utómérés ugyanezt minden alaki naplósoron megismétli. Okkódok: `alaki_ismeretlen`, `alaki_hatokor`, `alaki_nem_szabaly`.
+
+Nem alaki, bár a lapgen ma szabályból végzi: az árva „>” törlése (a hiány nyoma lehet) és a héber futam megfordítása (a szórend tartalmi). A meglévő szabály nem módosítható, mert a rá hivatkozó napló utómérése bukna; új viselkedés új szabálynévvel kerül be.
+
+A Thayer mai 3866 cseréjéből 2500 alaki (idézőjel 1802 jel, névalak 690, zárójel-szóköz 8), 1366 tartalmi (B78 708, árva „>” 342, héber szórend 316). A mai adaton, a tartalmi sorok nélkül 1596 alaki csere menne be 1184 szakaszban (az idézőjelpár itt egy csere); utána 63 B78-sor `hibas_alak`-ja már nem illeszkedne, ezeket a Thayer-láncban a megváltozott szövegre kell átírni.
 
 ## Napló
 
