@@ -7,11 +7,18 @@
 - **„szólj, ha elindult az első feladat”** (a szerkesztő, 2026-12-22): az első indításkor jelezni kell.
 - **„nincs mért próba.”** (a szerkesztő, 2026-12-22): a KU14.2 kikerült, a KI22.3 rendes Workflow-s feladat, a mérés a zárásához tartozik.
 
-## Az út az első indításig
-1. **#1388** (lapmérés a main fején): bent, merge 5d8f8315.
-2. **#1386** (KU14.1, az ütemezőé; a #1384 helyett): a #1388 után beolvasztja a maint; a beolvadást ő jelzi.
-3. **A 37 tasksor PR-ja:** munkafa `D:\Claude\Bible-Study\f241-egyadat-tasksorok`; a beíró szkript a jegyzetmappában: `local_8bf486e4…/tasksorok_be.py <munkafa>`. A próbán az E45 0 találatot adott. A PR-ba kerül még: a D56 kiegészítése, ez az átadó, és a KU-sorok egyeztetése a KU6 gyűjtőlistájának 43 lezárt tételével.
-4. Előfeltétel nélkül indul: KI22.1, KI22.2, KI22.12, KI22.13, KI22.14, KI23.1. A KI22.9 a KU12.7 `kesz` jelölésére vár (az ütemezőé); a KI22.8 a KI16.5-ére.
+## Ki mit intéz (a szerkesztő, 2026-12-22: „ezeket még te intézed , a felaatot új kapitány inditja”)
+- **Az előd (local_e0ec1327):** a #1386 (KU14.1, az ütemezőé) beolvadásának kivárása és a #1389 (a 37 tasksor) beolvasztása. Utána jelez, és nem irányít tovább.
+- **Az új kapitány:** a jelzés után az indítások. Az előd jelzéséig csak olvas.
+
+## Az új kapitány első lépései
+1. `python eszkozok/terv_futtat.py szabad 241 --taskok` a friss main-en; előtte a függések élő ellenőrzése.
+2. Előfeltétel nélkül indítható: KI22.1, KI22.2, KI22.12, KI22.13, KI22.14, KI23.1. Az indító mezőket a futtató adja; a modell `claude-opus-5-6` / `claude-sonnet-5-6`. **Az első indításkor szólni kell a szerkesztőnek.**
+3. A KI22.9 a KU12.7 `kesz` jelölésére vár (kértem az ütemezőtől), a KI22.8 a KI16.5-ére (beolvadt: #1360, újramérve: #1388; a jelölés hiányzik).
+4. A KI22.2 zárásához a kapitány dolga a vakpróba: öt további hely a 455 igazolt igehelyből, amelyet a task szerzője nem ismer (terv 3.4, 2. pont).
+5. A KI22.3 indítása előtt a szerkesztő Workflow-jóváhagyása kell; a mondata doku-PR-ral kerül a sorába.
+6. A KU6 PR-ja után a KU-sorok egyeztetése a gyűjtőlista 43 lezárt tételével.
+7. A beíró szkript kész, újra nem kell futtatni.
 
 ## Élő szálak
 | Szál | Session | Állás |
