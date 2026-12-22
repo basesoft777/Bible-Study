@@ -16,11 +16,11 @@ python eszkozok/beolvaszto/teszt_beolvaszto.py
 python eszkozok/beolvaszto/teszt_beolvaszto.py --terv MAPPA [--gyoker MAPPA]
 ```
 
-Kilépési kód: 0 rendben; 1 elutasított sor vagy bukott ellenőrzés; 2 szerkezeti hiba (semmi nem íródott).
+Kilépési kód: 0 rendben; 1 elutasított sor (`--elutasitott` mellett is, a többi sor beíródik) vagy bukott ellenőrzés; 2 szerkezeti hiba (semmi nem íródott).
 
 ## Csere-TSV
 
-Oszlopok: `tabla, kulcs, mezo, elofordulas, regi, uj, ok, tanuk, indok, proveniencia`.
+Oszlopok: `tabla, kulcs, mezo, elofordulas, regi, uj, ok, tanuk, indok, proveniencia`; a végén elfogadott, figyelmen kívül hagyott `okkod` oszlop, ezért az `--elutasitott` fájl javítás után közvetlenül beadható.
 
 - `kulcs`: `oszlop=érték|oszlop=érték`, pontosan egy sorra illik. A `adat/forditasok.tsv` kulcsában kell a `szotar=BDB` vagy `szotar=Thayer`.
 - `elofordulas`: `k/n`; a `regi` a cella akkori szövegében pontosan n-szer áll (átfedőn számolva), a k-adik cserélődik.
@@ -31,7 +31,9 @@ Javítható táblák: `adat/bdb_*`, `adat/thayer_*`, `adat/forditasok.tsv`, `ada
 
 ## Tanúk
 
-Mező: tételek ` ;; ` jellel, egy tétel `NEV::hely::itelet::idezet`, az ítélet `igazol` / `cafol` / `nem_dont`. A nevek a `tanuk.tsv`-ben. Elfogadás: nincs `cafol`; a számító `igazol` tételek (nem szkennelt, nem a tábla családja, nem maga a javított tábla) legalább két családból jönnek, köztük legalább egy `szerkesztett`; minden számító idézet megtalálható a tanú fájljában a `hely` alatt (NFC, szóközök nélkül, legalább 2 karakter). A kulcsoszlop és a `proveniencia` oszlop szövege nem tanúság. Hiányzó fájl vagy mappa: elutasítás.
+Mező: tételek ` ;; ` jellel, egy tétel `NEV::hely::itelet::idezet`, az ítélet `igazol` / `cafol` / `nem_dont`. A nevek a `tanuk.tsv`-ben. Elfogadás: nincs `cafol`; a számító `igazol` tételek (nem szkennelt, nem a tábla családja, nem maga a javított tábla) legalább két családból jönnek, köztük legalább egy `szerkesztett`; minden számító idézet megtalálható a tanú fájljában a `hely` alatt (NFC, szóközök nélkül, legalább 2 karakter).
+
+Tanúság csak a `tanuk.tsv` `idezet_oszlopok` mezőjében felsorolt oszlop (metaadat nem): `név+` szóoszlop, a hely sorai összefűzve is kereshetők; `=név` csak teljes cellaegyezés (Strong-számok); jelölő nélkül egy cellán belül. Hiányzó megadott oszlop hiba. Az `LXX_PAROK`-nál csak a görög Strong tanúság: a héber Strong és a hely a TAHOT-ból készül. A Macula `karoli` oszlopa `;`-vel tagolt lista, minden tagja hely. A mappa típusú tanúnál a `hely` puszta `.json` fájlnév a tanúmappában. Hiányzó fájl vagy mappa: elutasítás.
 
 Okkódok: `tanu_nelkul`, `egytanus`, `nincs_szerkesztett`, `ellentmondo`, `tanu_ismeretlen`, `idezet_nincs_meg`, `alak_hibas`.
 
@@ -41,11 +43,15 @@ Alapértelmezett helye: `<gyoker>/naplok/BEOLVASZTAS/<lánc>/naplo.tsv`. Első s
 
 `azon, lanc, fajta, tabla, kulcs, mezo, pozicio, regi, uj, ok, tanuk, indok, proveniencia, vonatkozik`
 
-`fajta`: `csere` / `visszavonas` / `szarmaztatott`. A napló csak bővül. A `szarmaztatott` sor a `forditasok.tsv` `forras_hash`-ét követi, ha egy szakasz `szoveg` vagy `jel` mezője változik, és a régi hash a szakasz SHA-1-e volt; a motor állítja elő, bemenetként nem adható meg.
+`fajta`: `csere` / `visszavonas` / `szarmaztatott`. A napló csak bővül. A `szarmaztatott` sor a `forditasok.tsv` `forras_hash`-ét követi, ha egy szakasz `szoveg` vagy `jel` mezője változik; a motor állítja elő, bemenetként nem adható meg. Cserénél a hash akkor frissül, ha a régi érték a szakasz SHA-1-e volt. Visszavonás után a hash az, ami a lánc kiinduló állapotából csak az élő (vissza nem vont) cseréket sorban alkalmazva állna elő.
 
 ## Visszavonás
 
 Csak `csere` sor vonható vissza, egyszer. A hely a későbbi naplósorokon át a mai szövegre vetül; ha későbbi élő sor átfedi, a parancs megáll és megnevezi, mit kell előbb visszavonni. Tanú nem kell hozzá.
+
+## Visszajátszás és utómérés
+
+Az összevetett táblák a napló táblái; ha szakasztábla van köztük, a `forditasok.tsv` is, akkor is, ha a napló nem írta. A kimenet felsorolja őket. A napló `alap` commitja a `HEAD` őse kell legyen (beolvasztásnál, hozzáfűzésnél, visszavonásnál, visszajátszásnál és utómérésnél is). Több napló időrendben adandó meg; az első alapjáról indul. Az utómérés a tanúkaput csak az élő cseréken futtatja, a visszavontakat külön számolja.
 
 ## Gyűjtőág: kész-jelölés
 
@@ -54,9 +60,18 @@ A láncok saját ágon dolgoznak, a gyűjtőágba `--no-ff` merge-dzsel mennek. 
 ## Korlátok
 
 - A kapu azt ellenőrzi, hogy az idézet ott áll a tanúnál, azt nem, hogy a cserét alátámasztja. A tartalmi ítélet a csere-terv készítőjéé és az ellenőré.
-- A származtatott hash a tábla `(jel, szoveg)` alakjára számol. Ahol a fordítás a javítóréteg szövegére készült (`*_forras_javitas.tsv`; 2026-12-22-én BDB 2309, Thayer 15 szakasz), előbb a javítóréteg sorait kell beolvasztani: utána a hash magától egyezik. Ami a csere után sem egyezik, azt a parancs „FIGYELEM” sorban megszámolja.
-- A Thayer-próba várt számai (17 220 / 1932) a Thayer-lánc (KI23.4) előtti adatra érvényesek; a lánc után a `test_h` várt értékét át kell írni.
+- A `SEFARIA_BDB` egy fájlja hat szótár szócikkeit hordozhatja: csak a `BDB Dictionary` és a `BDB Aramaic Dictionary` szócikk `headword` és `definition` mezője tanúság. A `PARDES_TANU_BDB` környezeti változó átirányítja.
+- A származtatott hash a tábla `(jel, szoveg)` alakjára számol. Ahol a fordítás a javítóréteg szövegére készült (`*_forras_javitas.tsv`; 2026-12-22-én BDB 2309, Thayer 15 szakasz), a javítóréteg sorainak beolvasztása után a hash magától egyezik. A „FIGYELEM” sor azokat számolja, ahol a hash nem a mai szakaszé: vagy elavult a fordítás, vagy a javítóréteg sorai még nem mind olvadtak be.
 - A `visszavon` és a hozzáfűző `beolvaszt` akkor fut, ha a munkafa érintett táblái = alap commit + ez a napló. Ha közben másik lánc is módosította ugyanazt a táblát, megáll.
 - A `bdb_szakaszok.tsv` és a `thayer_szakaszok.tsv` generált: az újragenerálás a beolvasztott cserét felülírja. `javitassal` Thayer-soron a `sor_poz` előtti módosítás megtöri a javítótábla `elotte` igazolását.
-- Thayer-beolvasztás a lapgennel együtt megy: a beolvasztott szövegre a B78 sorai már nem illenek (a lapgen megáll), és a `heber_sorrend` másodszor visszafordítaná a futamot.
-- A `SEFARIA_BDB` tanú repón kívüli mappa; a `PARDES_TANU_BDB` környezeti változó átirányítja.
+
+## A BDB-lánc teendői
+
+- A beolvasztott `bdb_forras_javitas.tsv` sor utána hibát ad (`eszkozok/bdb_jelolt/szakasz_bemenet.py:119–122`, „a hivatkozás-javítás nem alkalmazható”), ezért a javítótábla sora ugyanabban a láncban kerül ki.
+- A `bdb_szakasz_hu.tsv` újraépítendő (`python eszkozok/bdb_jelolt/hu_illeszt.py --ts <nap>`; `eszkozok/ellenoriz.py` 26. szabály, gátló).
+
+## A Thayer-lánc teendői
+
+- A beolvasztás a lapgennel együtt megy: a beolvasztott szövegre a B78 sorai már nem illenek (a lapgen megáll), és a `heber_sorrend` másodszor visszafordítaná a futamot.
+- A `thayer_proba.py` 2026-12-22-i mérése: a lap és az olvasó 1932 szakaszban tér el; ebből 16 nem jut a lapra (mind egy szócikk második vagy további `fej` szakasza, amelyet a `thayer_fa` kihagy; `cim` szakasz nincs köztük), a lapon ténylegesen 1916 tér el.
+- A próba várt számai (17 220 / 1932 / 1916) a Thayer-lánc (KI23.4) előtti adatra érvényesek; a lánc után a `test_h` várt értékét át kell írni.

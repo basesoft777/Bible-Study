@@ -4,7 +4,7 @@ soronkénti csereként, próbamódban. Fájlt nem ír.
 
   python eszkozok/beolvaszto/thayer_proba.py [--gyoker MAPPA]
 
-Mér: hány szakaszban tér el a lap szövege az olvasóétól (a nyers cellától); hányban egyezik a beolvasztott szöveg
+Mér: hány szakaszban tér el a lap szövege az olvasóétól (a nyers cellától), ebből hány nem jut a lapra; hányban egyezik a beolvasztott szöveg
 bájtra a lapéval; a többi változatlan-e; a próbanapló visszajátszása ugyanazt adja-e; a visszavonások az eredetit
 adják-e; és a valódi tanúkapun ma hány sor menne be.
 """
@@ -34,6 +34,20 @@ def _lapgen(gyoker):
         sys.path.insert(0, ut)
     from lapgen.bemenet import szotar_javitas, thayer_normalizalo
     return szotar_javitas, thayer_normalizalo
+
+
+def _thayer_fa(gyoker, strongok):
+    """{(strong, sz<n>): magyar lapszöveg} a lapgen valódi szócikkfájából."""
+    from lapgen import bemenet
+    from lapgen.bemenet import gerinc, ubs
+    b = bemenet.Bemenet(gyoker)
+    g, forditasok = gerinc.gerinc(b), ubs.b14_forditasok(b)
+    ki = {}
+    for strong in strongok:
+        szocikk = g.thayer_fa(strong, forditasok)[0][0]
+        for x in ([szocikk['fej']] if szocikk['fej'] else []) + szocikk['szakaszok']:
+            ki[strong, x[4]] = x[2]
+    return ki
 
 
 def _b78(gyoker, szotar_javitas):
@@ -126,6 +140,22 @@ def meres(gyoker=B.GYOKER):
         if lapon != nyers:
             m['elavult_elter'] += 1
 
+    # ami a lapra jut: a valódi `Gerinc.thayer_fa` (a `cim` szakaszt kihagyja, a `fej` szakaszok közül az elsőt tartja)
+    sz = eredeti.tabla('adat/thayer_szakaszok.tsv')
+    utvonal = {(sz.cella(i, 'strong'), 'sz' + sz.cella(i, 'sorszam')): sz.cella(i, 'utvonal') for i in sz.adat_sorok()}
+    lapra = _thayer_fa(gyoker, sorted({st for st, _k in utvonal}))
+    for i in elo:
+        k = (f.cella(i, 'strong'), f.cella(i, 'jelentes_szam'))
+        if i in lap:
+            if k in lapra:
+                m['elter_lapon'] += 1
+            else:
+                m['elter_cim' if utvonal[k] == 'cim' else 'elter_tovabbi_fej'] += 1
+        if k in lapra:
+            m['lapra'] += 1
+            nyers = f.cella(i, 'forditas_hu')
+            m['lapra_egyezik'] += int(str(lapra[k] or '') == lap.get(i, nyers))
+
     proba = B.alkalmaz(B.Tablak(gyoker), cserek, lanc='proba', proba=True)
     m['csere'] = len(cserek)
     uj = proba.allapot.tablak.tabla(B.FORDITASOK)
@@ -142,12 +172,7 @@ def meres(gyoker=B.GYOKER):
     for s in reversed(proba.sorok):
         if s['fajta'] != 'csere':
             continue
-        n += 1
-        sor = {o: s[o] for o in ('lanc', 'tabla', 'kulcs', 'mezo', 'ok')}
-        sor.update(azon=B.azonosito(s['lanc'], n), fajta='visszavonas', regi=s['uj'], uj=s['regi'],
-                   pozicio=str(allapot.visszavonas_helye(s['azon'])[0]), tanuk='', indok='próba',
-                   proveniencia='manual', vonatkozik=s['azon'])
-        allapot.lep(sor)
+        n += len(B.visszavonas_sorok(allapot, s, n + 1, 'próba'))
         m['visszavont_sor'] += 1
     m['visszavont_szakasz'] = len(lap)
     m['visszavonas_eredeti'] = int(uj.bajtok() == B.fajl_bajtok(eredeti.ut(B.FORDITASOK)))
@@ -173,6 +198,9 @@ def main(argv=None):
         return 2
     print('szakasz (nem elavult): %d' % m['szakasz'])
     print('a lap eltér az olvasótól: %d' % m['elter'])
+    print('  ebből a lapra nem jut: cím (`cim`) %d, további fej (`fej`) %d; a lapon ténylegesen eltér: %d'
+          % (m['elter_cim'], m['elter_tovabbi_fej'], m['elter_lapon']))
+    print('  a `thayer_fa` szövege egyezik a próbáéval: %d / %d lapra jutó szakasz' % (m['lapra_egyezik'], m['lapra']))
     print('a beolvasztott szöveg bájtra a lapé: %d / %d' % (m['egyezik'], m['elter']))
     print('a többi szakasz változatlan: %d / %d' % (m['tobbi_valtozatlan'], m['tobbi']))
     print('csereszám: %d' % m['csere'])
