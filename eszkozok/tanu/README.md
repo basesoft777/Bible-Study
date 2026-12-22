@@ -29,6 +29,9 @@ commitról): a Sefaria szócikkében egyetlen, a maitól eltérő rend áll; a M
 a mai nincs (a mai rend a toldalék leválasztásával sem). Beírható csak, ha az igazoló verset a szócikk idézi, egynél több a
 teljes szó, és nincs `akadaly` (`nem_idezett`, `kotojel`, `rovidites_jel`). Kihagyásjeles futam nem mérhető.
 
+**A terv 202 soros halmaza:** `python eszkozok/tanu/terv202.py` újraméri a terv módszerével (teljes szócikk, teljes
+megfordítás; TAHOT a szócikk verseiben), és a `naplok/TANU_meres/szorend_202.tsv`-be írja a közös, kiesett és új sorokat.
+
 **Regressziós próba:** `teves_proba.tsv` (az ellenőr által hibásnak talált sorok); egyikük sem lehet beírható.
 
 ## Alap és korlátok

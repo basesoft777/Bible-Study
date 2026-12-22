@@ -124,6 +124,20 @@ def teszt_kimenet():
     return osztalyok
 
 
+def teszt_terv202(osztalyok):
+    """A szorend_202.tsv (terv202.py) a mai szórendlistára vonatkozik: közös + új = beírható, közös + kiesett = 202."""
+    ut = os.path.join(T.MERES, 'szorend_202.tsv')
+    if not os.path.exists(ut):
+        HIBAK.append('hiányzik: ' + ut)
+        return
+    mezok = ('strong', 'sorszam', 'bdb_id', 'szo_sorszam', 'elofordulas', 'mai_alak')
+    sorok = _olvas(ut)
+    halmaz = lambda *h: sorted(tuple(s[m] for m in mezok) for s in sorok if s['halmaz'] in h)
+    beirhato = sorted(tuple(s[m] for m in mezok) for s in osztalyok.get('szorend', []) if s['beirhato'] == 'igen')
+    all_(halmaz('kozos', 'uj') == beirhato, 'szorend_202: a közös + új nem a beírható lista')
+    all_(len(halmaz('kozos', 'kiesett')) == 202, 'szorend_202: a közös + kiesett nem 202')
+
+
 def teszt_archivum():
     ut_h = os.path.join(T.ARCH_KI, 'hash_helyi.tsv')
     ut_v = os.path.join(T.ARCH_KI, 'hash_vps.tsv')
@@ -187,6 +201,7 @@ def main():
     osztalyok = teszt_kimenet()
     hashek = teszt_archivum()
     teszt_probak(osztalyok)
+    teszt_terv202(osztalyok)
     teszt_forras(osztalyok, hashek)
     for nev, r in osztalyok.items():
         print(nev, len(r), 'sor, beírható', collections.Counter(s['beirhato'] for s in r)['igen'])
