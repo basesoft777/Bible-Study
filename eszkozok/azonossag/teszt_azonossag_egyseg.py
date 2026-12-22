@@ -12,6 +12,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import allapot  # noqa: E402
 import elemzo  # noqa: E402
 import itelet  # noqa: E402
 import naplo  # noqa: E402
@@ -49,6 +50,8 @@ class Elemzo(unittest.TestCase):
         self.assertEqual(helyek('ᵑ7^Jer 3:4; De^Job 34:36'), [(None, 3, 4), (None, 34, 36)])
 
     def test_tartomany_es_tapadt_konyv(self):
+        def helyek(s):            # a tartomány belseje és vége kétes (konyv=None): itt csak a biztos helyek
+            return [(h.konyv, h.fej, h.vers) for h in elemzo.hivatkozasok(s) if h.konyv]
         self.assertEqual(helyek('1Kin 7:29-30, 36 of'), [('1Kir', 7, 29), ('1Kir', 7, 36)])
         self.assertEqual(helyek('Gen 3:1-5, 2Chr 10:19'), [('1Móz', 3, 1), ('2Krón', 10, 19)])
         self.assertEqual(helyek('Judah2Chr 2:6; xGen 1:1')[0], ('2Krón', 2, 6))
@@ -135,11 +138,13 @@ def sor(azon, pozicio, regi, uj, fajta='csere', vonatkozik='', tabla=TABLA, kulc
 class Lanc(unittest.TestCase):
     CELLA = ALAP.split('\n')[1].split('\t')[2]
 
-    def fut(self, sorok, mai, cikk=None, olvaso=None, minoseg=(True, 'ok'), elobb=None, nyers_naplo=None):
+    def fut(self, sorok, mai, cikk=None, olvaso=None, minoseg=(True, 'ok'), elobb=None, nyers_naplo=None,
+            angol='', olvaso_en='', alap_cella=None, karoli=None):
         with tempfile.TemporaryDirectory() as d:
             os.makedirs(os.path.join(d, 'adat'))
             with open(os.path.join(d, TABLA), 'w', encoding='utf-8', newline='') as f:
                 f.write('strong\tsorszam\tszoveg_hu\nH0001\t1\t%s\n' % mai)
+            alap = ALAP if alap_cella is None else 'strong\tsorszam\tszoveg_hu\nH0001\t1\t%s\n' % alap_cella
             fajlok = []
             if sorok is not None:
                 ut = os.path.join(d, 'n.tsv')
@@ -150,12 +155,23 @@ class Lanc(unittest.TestCase):
                             + ''.join('\t'.join(s[o] for o in naplo.NAPLO_OSZLOPOK) + '\n' for s in sorok))
                 fajlok = [ut]
 
+            def reteg(hu, c, o, en):
+                return {'retegek': {'BDB|H0001': {'angol': {'t': angol}, 'magyar': {'t': hu},
+                                                  'cikk': {'t': c}, 'olvaso': {'hu': o, 'en': en}}}}
+
             def mero(_f):
-                return {'retegek': {'BDB|H0001': {'angol': {'t': ''}, 'magyar': {'t': mai},
-                                                  'cikk': {'t': cikk or mai}, 'olvaso': {'hu': olvaso or mai, 'en': ''}}}}
+                e = reteg(mai, mai if cikk is None else cikk, mai if olvaso is None else olvaso, olvaso_en)
+                e['karoli'] = karoli or {}
+                return e
+
+            regi = alap.split('\n')[1].split('\t')[2]
+
+            def alap_mero(_f):
+                return reteg(regi, regi, regi, olvaso_en)
             ki = io.StringIO()
             with contextlib.redirect_stdout(ki), contextlib.redirect_stderr(io.StringIO()):
-                kod = T.negy_szam('l', elobb, d, mero, lambda _l: minoseg, lambda _s: (lambda _r: ALAP), fajlok)
+                kod = T.negy_szam('l', elobb, d, mero, lambda _l: minoseg, lambda _s: (lambda _r: alap), fajlok,
+                                 lambda _s: alap_mero)
             return kod, ki.getvalue()
 
     def csere(self, regi, uj, azon='l-00001'):
@@ -165,7 +181,7 @@ class Lanc(unittest.TestCase):
         uj = self.CELLA.replace('1Kir 50:1', '1Móz 50:1')
         kod, ki = self.fut([self.csere('1Kir', '1Móz')], uj)
         self.assertEqual(kod, 0, ki)
-        for x in ('magyar 1/1', 'cikk (lap nélkül mérve) 1/1', 'olvasó 1/1', 'angol -'):
+        for x in ('magyar 1/1', 'cikk (lap nélkül mérve) 1/1', 'olvasó 1/1', 'angol 0/0; `-` 1'):
             self.assertIn(x, ki)
 
     def test_be_nem_irt_sor(self):
@@ -246,5 +262,237 @@ class Lanc(unittest.TestCase):
         self.assertIn('magyar 1/1', ki)
 
 
+class Javitokor(unittest.TestCase):
+    """Az ellenőr ellenpéldái (KI22_2_ellenor.md) és a javítókör 1–21. pontja."""
+
+    fut = Lanc.fut
+
+    def lanc(self, cella, regi, uj, **kw):
+        """Egy csere a `cella` szövegében; a mai cella a javított, ha nincs `mai`."""
+        mai = kw.pop('mai', cella.replace(regi, uj, 1))
+        s = sor('l-00001', cella.index(regi), regi, uj)
+        return self.fut([s], mai, alap_cella=cella, **kw)
+
+    def test_a1_hivatkozas_es_szocsere_egyutt(self):
+        c = 'az atya, 1Kir 50:1 helyen'
+        rossz = 'az atya, 1Móz 50:1 helyen'
+        kod, ki = self.lanc(c, 'atya, 1Kir', 'apa, 1Móz', cikk=rossz, olvaso=rossz)
+        self.assertEqual(kod, 1, ki)
+        self.assertEqual(self.lanc(c, 'atya, 1Kir', 'apa, 1Móz')[0], 0)
+
+    def test_a2_hianyzo_szakasz(self):
+        kod, ki = self.lanc('atya', 'atya', 'apa', cikk='egészen más, apa sincs itt', olvaso='más')
+        self.assertEqual(kod, 1, ki)
+
+    def test_a3_rossz_peldany(self):
+        c = 'egyik szakasz 1Kir 50:1 vége itt; a másik rész 1Kir 50:1 marad'
+        rossz = c.replace('1Kir 50:1 marad', '1Móz 50:1 marad')
+        kod, ki = self.lanc(c, '1Kir', '1Móz', cikk=rossz, olvaso=rossz)
+        self.assertEqual(kod, 1, ki)
+
+    def test_a4_torlo_csere_hianyzo_szakasz(self):
+        kod, ki = self.lanc('lásd még 1Kir 50:1 és sok szó', ' 1Kir 50:1', '', cikk='valami más', olvaso='valami más')
+        self.assertEqual(kod, 1, ki)
+
+    def test_a5_hozzairas_a_cella_vegen(self):
+        kod, ki = self.lanc('egy két három', 'három', 'három négy')
+        self.assertEqual(kod, 0, ki)
+
+    def test_a6_csak_magyar_az_olvaso_angolja_rossz(self):
+        kod, ki = self.lanc('lásd 1Kir 50:1 ott', '1Kir', '1Móz', angol='see 1Ki 50:1', olvaso_en='see 1Ki 50:1')
+        self.assertEqual(kod, 1, ki)
+        self.assertEqual(self.lanc('lásd 1Kir 50:1 ott', '1Kir', '1Móz', angol='see Gen 50:1',
+                                   olvaso_en='see Gen 50:1')[0], 0)
+
+    def test_h0349_csak_az_egyik_nyelv(self):
+        """Ha a másik nyelvben a régi marad, a lánc nem zárható."""
+        kod, ki = self.lanc('arámi אֵיכָא, hol? vö. csak 2Kir 6:13 Kt Én 1:7', '2Kir 6:13', '2Móz 6:13',
+                            angol='only 2Kin 6:13 Kt Song 1:7', olvaso_en='only 2Kin 6:13 Kt Song 1:7')
+        self.assertEqual(kod, 1, ki)
+
+    def test_h3372_a_regi_mashol_jogosan_all(self):
+        c = 'első 1Kir 50:1 dicséret; második rész 1Kir 50:1 marad'
+        uj = c.replace('1Kir', '1Móz', 1)
+        s = sor('l-00001', c.index('1Kir'), '1Kir', '1Móz')
+        kod, ki = self.fut([s], uj, alap_cella=c, olvaso=uj)
+        self.assertEqual(kod, 0, ki)
+
+    def test_alakok_b2(self):
+        h = itelet.Hely('BDB', 'H0423', '1Móz 24:11', '1Móz 24:41')
+        jo = '1Móz 24:41; '
+        for szoveg, vart in (('שֵׁם24:11', 'R'), ('1Móz24:11', 'R'), ('v.24:11', 'R'), ('24:3b, 11', 'R'),
+                             ('24:3 és 11', 'H'), ('24:9-11', 'H'), ('24:3, 11 Isten szava', 'H'), ('1Móz 24,11', 'H')):
+            self.assertEqual(itelet.itel(h, jo + szoveg, 1)[0], vart, szoveg)
+
+    def test_h0197_heber_betuhoz_tapadt(self):
+        h = itelet.Hely('BDB', 'H0197', '2Krón 15:8', '2Krón 8:12')
+        t = '2Chr 29:7, ׳א יהוה 29:17; 8:12 (altar in front of); ׳א יהוה15:8 (id.), compare'
+        self.assertEqual(itelet.itel(h, t, 1)[0], 'R')
+
+    def test_betus_vers_es_nem_hely(self):
+        self.assertEqual(helyek('Gen 39:3b, 13; 53f, 56; 3kk., 5')[:2], [('1Móz', 39, 3), ('1Móz', 39, 13)])
+        self.assertEqual(helyek('Gen 12:34:56'), [])
+
+    def test_b3_szoreszlet(self):
+        h = itelet.Hely('Thayer', 'G2671', 'Verfiuchung', 'Verfluchung')
+        for t in ('Verfluchung és Verfiuchungot', 'Verfluchung és verfiuchung'):
+            self.assertEqual(itelet.itel(h, t, 1)[0], 'H', t)
+
+    def test_b4_heber_szam_az_azonossag(self):
+        h = itelet.Hely('BDB', 'H0001', 'Zsolt 51:3', 'Zsolt 51:5')
+        self.assertEqual(itelet.itel(h, 'Zsolt 51:3 (héber számozás: 51:5)', 1)[0], 'J')
+
+    def test_elirt_ma(self):
+        h = itelet.Hely('BDB', 'H0423', '1Móz 24:12', '1Móz 24:41')
+        alap = {'angol': {'t': 'Gen 24:11; 24:41'}, 'magyar': {'t': '1Móz 24:11; 24:41'}}
+        mert = dict(alap, cikk={'t': '1Móz 24:41'}, olvaso={'hu': '1Móz 24:41', 'en': ''})
+        self.assertEqual({x[0] for x in itelet.ertekel(h, alap, mert, {}).values()}, {'H'})
+
+    def test_h0056_karoli_szabaly(self):
+        h = itelet.Hely('BDB', 'H0056', '1Sám 3:26', 'Ézs 3:26')
+        k = {('Ézs', 3, 26): {(3, 27)}}
+        self.assertTrue(itelet.karoli_hiba(h, 'kapuk Ézs 3:26; föld Ézs 24:4', k))      # jelöletlen héber
+        self.assertFalse(itelet.karoli_hiba(h, 'kapuk Ézs 3:27', k))                    # Károli-szám
+        self.assertFalse(itelet.karoli_hiba(h, 'kapuk Ézs 3:27 (héber számozás: 3:26)', k))
+        self.assertFalse(itelet.karoli_hiba(h, 'kapuk Ézs 3:26', {('Ézs', 3, 26): {(3, 26)}}))
+        self.assertFalse(itelet.karoli_hiba(h, 'kapuk Ézs 3:26', {}))
+        zarojel = itelet.Hely('BDB', 'H0056', '1Sám 3:26', 'Ézs 3:26 (Károli 3:27)')
+        self.assertTrue(itelet.karoli_hiba(zarojel, 'kapuk Ézs 3:26', None))
+
+    def test_lanc_karoli_a_cikkben(self):
+        kod, ki = self.lanc('kapuk 1Sám 3:26 ott', '1Sám', 'Ézs', karoli={'BDB|H0001|Ézs 3:26': ['3:27']})
+        self.assertEqual(kod, 1, ki)
+
+    def test_forditasok_bdb_elfogadott(self):
+        s = sor('l-00001', 0, 'egy', 'két', tabla=naplo.FORDITASOK, kulcs='szotar=BDB|strong=H0001')
+        hl = naplo.helyek([dict(s, mezo='forditas_hu')],
+                          lambda _r: 'szotar\tstrong\tforditas_hu\nBDB\tH0001\tegy\n')[1]
+        self.assertEqual((hl[0].szotar, hl[0].nyelv), ('BDB', 'magyar'))
+
+
+class Parancssor(unittest.TestCase):
+    def test_tiltott_kombinaciok(self):
+        for argv in (['--elobb', 'x.py', '--hely', 'BDB', 'H0001', 'a', 'b'], ['--elobb', 'x.py'],
+                     ['--lista', 'x', '--negy-szam', 'l'], ['--negy-szam', 'l', '--probahelyek', 'x']):
+            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as e:
+                T.main(argv)
+            self.assertNotEqual(e.exception.code, 0)
+
+    def test_hely_kilepokod(self):
+        eredeti = T.mer_helyek
+        try:
+            for itelet_, kod in (('JJ-J', 0), ('JRJJ', 1), ('RHJJ', 2)):
+                it = dict(zip(itelet.RETEGEK, [(x, '') for x in itelet_]))
+                T.mer_helyek = lambda h, _a: [(h[0], it, {n: {'x': ''} for n in itelet.RETEGEK}, {})]
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(T.helymod([('BDB', 'H0001', 'a', 'b')], 'munkafa'), kod)
+        finally:
+            T.mer_helyek = eredeti
+
+
+@unittest.skipUnless('--vegig' in sys.argv, 'lassú, valódi renderelővel: --vegig')
+class VegpontokKozott(unittest.TestCase):
+    """A c666ad894 kivonatának ideiglenes másolatán, valódi megjelenítőkkel."""
+
+    TABLAK = ('adat/bdb_szakaszok.tsv', 'adat/bdb_szakasz_hu.tsv', 'adat/forditasok.tsv')
+
+    def fut(self, cserek, elavult_javitosor=None):
+        import shutil
+        sha = allapot.teljes_sha('c666ad894')
+        forras = allapot.gyoker(sha)
+        olv = naplo.git_olvaso(allapot.REPO, sha)
+        with tempfile.TemporaryDirectory() as d:
+            cel = os.path.join(d, 'fa')
+            shutil.copytree(forras, cel)
+            sorok = []
+            regi_hashek = {rel: _kapu_hash(cel, rel) for rel in self.TABLAK}
+            for n, (tabla, strong, regi, uj) in enumerate(cserek, 1):
+                mezo = {'adat/bdb_szakaszok.tsv': 'szoveg', 'adat/bdb_szakasz_hu.tsv': 'szoveg_hu',
+                        'adat/forditasok.tsv': 'forditas_hu'}[tabla]
+                with open(os.path.join(cel, tabla), encoding='utf-8', newline='') as f:
+                    sz = f.read().split('\n')
+                fej = next(x for x in sz if x and not x.startswith('#')).rstrip('\r').split('\t')
+                for i, x in enumerate(sz):
+                    r = dict(zip(fej, x.rstrip('\r').split('\t')))
+                    if r.get('strong') == strong and regi in r.get(mezo, '') and r.get('szotar', 'BDB') == 'BDB':
+                        kulcs = ('strong=%s|sorszam=%s' % (strong, r['sorszam']) if 'sorszam' in r else
+                                 '|'.join('%s=%s' % (o, r[o]) for o in ('szotar', 'strong', 'entry_id',
+                                                                       'jelentes_szam', 'mezo')))
+                        p = r[mezo].index(regi)
+                        m = x.rstrip('\r').split('\t')
+                        m[fej.index(mezo)] = r[mezo][:p] + uj + r[mezo][p + len(regi):]
+                        sz[i] = '\t'.join(m) + ('\r' if x.endswith('\r') else '')
+                        sorok.append(['v-%05d' % n, 'v', 'csere', tabla, kulcs, mezo, str(p), regi, uj, 'ok', '', 'i',
+                                      'manual', ''])
+                        break
+                else:
+                    raise AssertionError('nincs ilyen hely: %s %s %s' % (tabla, strong, regi))
+                with open(os.path.join(cel, tabla), 'w', encoding='utf-8', newline='') as f:
+                    f.write('\n'.join(sz))
+            # a generált táblák fejléc-lenyomata: a lapgen frissességi kapuja elutasítaná a módosított forrást
+            if elavult_javitosor:           # a beolvasztott hely javítósora (B78) elavul: a másolatból kimarad
+                ut = os.path.join(cel, 'adat', 'szotar_hu_javitas.tsv')
+                with open(ut, 'rb') as f:
+                    sz = f.read().split(b'\n')
+                marad = [x for x in sz if x.split(b'\t')[1:4] != [a.encode() for a in elavult_javitosor]]
+                assert len(marad) < len(sz), 'nincs ilyen javítósor'
+                with open(ut, 'wb') as f:
+                    f.write(b'\n'.join(marad))
+            _lenyomatok(cel, {r: h for r, h in regi_hashek.items() if r in {x[0] for x in cserek}})
+            ut = os.path.join(d, 'naplo.tsv')
+            with open(ut, 'w', encoding='utf-8', newline='') as f:
+                f.write('%s | lanc=v | alap=%s\n%s\n' % (naplo.NAPLO_CIM, sha, '\t'.join(naplo.NAPLO_OSZLOPOK))
+                        + ''.join('\t'.join(x) + '\n' for x in sorok))
+            ki = io.StringIO()
+            with contextlib.redirect_stdout(ki):
+                kod = T.negy_szam('v', None, cel, None, lambda _l: (True, 'ok'), lambda _s: olv, [ut])
+            return kod, ki.getvalue()
+
+    def test_h0423_mindket_nyelven(self):
+        regi, uj = '24:11 + (4', '24:41 + (4'
+        cserek = [(t, 'H0423', regi, uj) for t in self.TABLAK]
+        # a hely javítósora a mai adaton megvan: amíg marad, a cikk nem renderelhető, és a lánc nem zárható
+        kod, ki = self.fut(cserek)
+        print(ki)
+        self.assertEqual(kod, 1, ki)
+        self.assertIn('javítósor elavult', ki)
+        kod, ki = self.fut(cserek, elavult_javitosor=('H0423', '2', '24:11 +'))
+        print(ki)
+        self.assertEqual(kod, 0, ki)
+
+    def test_h0349_csak_angolul(self):
+        kod, ki = self.fut([('adat/bdb_szakaszok.tsv', 'H0349', '2Kin 6:13', 'Exod 6:13')])
+        print(ki)
+        self.assertNotEqual(kod, 0, ki)
+
+
+def _kapu_hash(gyoker, rel):     # a lapgen frissességi kapujának sorvég-normalizált sha256-a
+    import hashlib
+    with open(os.path.join(gyoker, rel), 'rb') as f:
+        return hashlib.sha256(f.read().replace(b'\r\n', b'\n')).hexdigest()[:12]
+
+
+def _lenyomatok(gyoker, regi_hashek):
+    """A módosított forrásra épülő generált táblák fejlécében a forrás-lenyomat frissítése, láncban (csak az
+    ideiglenes másolaton). `regi_hashek`: {a módosított tábla: a módosítás előtti lenyomata}; csak a pontosan arra
+    mutató hivatkozás cserélődik, ezért a lánc véges."""
+    sor_kell = sorted(regi_hashek.items())
+    while sor_kell:
+        rel, regi = sor_kell.pop(0)
+        uj_tag = '%s@%s' % (rel, _kapu_hash(gyoker, rel))
+        for nev in sorted(os.listdir(os.path.join(gyoker, 'adat'))):
+            if not nev.endswith('.tsv') or 'adat/' + nev == rel:
+                continue
+            ut = os.path.join(gyoker, 'adat', nev)
+            with open(ut, 'rb') as f:
+                sz = f.read()
+            if ('%s@%s' % (rel, regi)).encode() not in sz:
+                continue
+            elozo = _kapu_hash(gyoker, 'adat/' + nev)
+            with open(ut, 'wb') as f:
+                f.write(sz.replace(('%s@%s' % (rel, regi)).encode(), uj_tag.encode()))
+            sor_kell.append(('adat/' + nev, elozo))
+
+
 if __name__ == '__main__':
-    unittest.main()
+    unittest.main(argv=[a for a in sys.argv if a != '--vegig'])

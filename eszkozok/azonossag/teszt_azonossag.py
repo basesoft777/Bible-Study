@@ -54,7 +54,12 @@ def mer_helyek(helyek, allapot_nev):
             e = mert['tanu'].get('%s|%s %d:%d' % ((k,) + tuple(c)))
             if e:
                 tanu[c] = e
-        it = itelet.ertekel(h, alap['retegek'][k], mert['retegek'][k], tanu)
+        karoli = {}
+        for c in h.hiv_kulcsok():
+            e = mert['karoli'].get('%s|%s %d:%d' % ((k,) + tuple(c)))
+            if e:
+                karoli[tuple(c)] = {tuple(map(int, x.split(':'))) for x in e}
+        it = itelet.ertekel(h, alap['retegek'][k], mert['retegek'][k], tanu, karoli)
         ki.append((h, it, mert['retegek'][k], tanu))
     return ki
 
@@ -109,24 +114,24 @@ def probahelyek(ut, allapot_nev):
 
 def helymod(negyesek, allapot_nev):
     helyek = [itelet.Hely(*n) for n in negyesek]
-    h_volt = False
+    volt = set()
     for h, it, ret, tanu in mer_helyek(helyek, allapot_nev):
         print('== %s %s: ma=%r helyes=%r [állapot: %s]' % (h.szotar, h.strong, h.ma, h.helyes, allapot_nev))
         a, b = tanu_szoveg(h, tanu)
         print('  tanu_ma: %s; tanu_helyes: %s' % (a, b))
         for nev in itelet.RETEGEK:
             ertek, ok = it[nev]
-            h_volt = h_volt or ertek == 'H'
+            volt.add(ertek)
             print('  %-7s %s  (%s)' % (CIMEK[nev], ertek, ok))
             r = ret[nev]
             if 'x' in r or 'h' in r:
                 continue
             reszek = [('lista', r['lista'])] if 'lista' in r else \
-                [(k, r[k]) for k in ('t', 'hu', 'en') if k in r]
+                [(k, r[k]) for k in ('t', 'hu', 'en', 'teljes') if k in r]
             for k, sz in reszek:
                 for sor in itelet.kornyezet(h, sz):
                     print('      [%s] %s' % (k, sor))
-    return 1 if h_volt else 0
+    return 2 if 'H' in volt else 1 if 'R' in volt else 0
 
 
 def minosegor(lanc):
@@ -138,7 +143,13 @@ def minosegor(lanc):
     return r.returncode == 0, 'minőségőr: %s' % ('rendben' if r.returncode == 0 else 'HIBA (%d)' % r.returncode)
 
 
-def negy_szam(lanc, elobb=None, gyoker=REPO, mero_fn=None, minoseg=minosegor, olvaso_gyar=None, fajlok=None):
+def alap_mero(sha):
+    """Mérő a napló `alap` commitjának fáján (csak ha kell)."""
+    return lambda f: mero(allapot.gyoker(sha), f)
+
+
+def negy_szam(lanc, elobb=None, gyoker=REPO, mero_fn=None, minoseg=minosegor, olvaso_gyar=None, fajlok=None,
+              alap_mero_gyar=alap_mero):
     rendben = True
     if elobb:
         r = subprocess.run([sys.executable, elobb], capture_output=True,
@@ -148,7 +159,8 @@ def negy_szam(lanc, elobb=None, gyoker=REPO, mero_fn=None, minoseg=minosegor, ol
         if r.returncode:
             print('--elobb HIBA (%d)' % r.returncode)
             rendben = False
-    jo, sorok = naplo.negy_szam(gyoker, lanc, mero_fn or (lambda f: mero(gyoker, f)), olvaso_gyar, fajlok)
+    jo, sorok = naplo.negy_szam(gyoker, lanc, mero_fn or (lambda f: mero(gyoker, f)), olvaso_gyar, fajlok,
+                               alap_mero_gyar)
     for x in sorok:
         print(x)
     m_jo, uzenet = minoseg(lanc)
@@ -189,6 +201,13 @@ def main(argv=None):
     p.add_argument('--allapot', default=ALAP_ALLAPOT)
     p.add_argument('--lista', metavar='FÁJL')
     a = p.parse_args(argv)
+    modok = [n for n, v in (('--probahelyek', a.probahelyek), ('--hely', a.hely), ('--negy-szam', a.negy_szam)) if v]
+    if len(modok) > 1:
+        p.error('egyszerre egy mód adható: %s' % ', '.join(modok))
+    if a.elobb and not a.negy_szam:
+        p.error('az --elobb csak a --negy-szam mellett használható')
+    if a.lista and modok:
+        p.error('a --lista csak az azonosságpróbánál (mód nélkül) használható')
     t = time.time()
     try:
         if a.probahelyek:

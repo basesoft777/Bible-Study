@@ -88,10 +88,17 @@ _TOKEN = re.compile(
     r'(?P<kar>\(\s*héber számozás:\s*(?P<hc>\d{1,3}):(?P<hv>\d{1,3})\s*\))'
     r'|(?:(?<![%(b)s])|(?<!\d)(?=[1-5]))(?P<konyv>%(k)s)(?![%(b)s])\.?(?=\s*\d)'
     r'|(?<![%(b)s0-9])(?P<ismeretlen>\^?[A-ZÀ-ÖØ-Þ][%(b)s\'`]*)\.?\s*(?=\d{1,3}:\d)'
-    r'|(?<![\w:.])(?P<c>\d{1,3}):(?P<v>\d{1,3})(?!\d|:\d)'
+    r'|(?<!\d)(?<!\d:)(?P<c>\d{1,3}):(?P<v>\d{1,3})(?!\d|:\d)'
     % {'b': _BETU, 'k': _KONYV_RX})
-_FOLYT = re.compile(r'(?:\s*[-–]\s*\d{1,3}(?![\d:]))?\s*,\s*(\d{1,3})(?![\d:%s])(?!\s*[A-ZÀ-ÖØ-Þ][%s]{2})' % (_BETU, _BETU))
-_KONYV_ELOTAG = re.compile(r'\s*,\s*(?:%s)(?![%s])' % (_KONYV_RX, _BETU))
+# betűs vers utótagja („24:3b”, „53f”, „3kk.”); a „11t.” (darabszám) nem ilyen
+_UTOTAG = re.compile(r'(?:ff|kk|[a-fk])(?![%s])\.?' % _BETU)
+_TARTOMANY = re.compile(r'\s*[-–]\s*(\d{1,3})(?![\d:])')
+_FOLYT = re.compile(r'\s*,\s*(\d{1,3})(?![\d:])')
+_ES = re.compile(r'\s*(?:és|and|&)\s*(\d{1,3})(?![\d:])')
+_NAGY_SZO = re.compile(r'\s*[A-ZÀ-ÖØ-Þ][%s]+' % _BETU)
+_VESSZOS = re.compile(r'\s*(\d{1,3}),(\d{1,3})(?![\d:,])')
+_KONYV_ELOTAG = re.compile(r'\s*(?:,|és|and|&)\s*(?:%s)(?![%s])' % (_KONYV_RX, _BETU))
+_LATIN = re.compile('[%s]' % _BETU)
 _IRANYJEL = re.compile('[‎‏‪-‮⁦-⁩­]')
 
 
@@ -111,11 +118,13 @@ def normalizal(szoveg):
     return re.sub(r'\s+', ' ', _IRANYJEL.sub('', s)).strip()
 
 
-def hivatkozasok(szoveg):
-    """[Hiv] a szöveg (normalizált alakjának) minden igehelyére, a könyv és a vers-folytatás öröklésével."""
+def hivatkozasok(szoveg, kezdo=None):
+    """[Hiv] a szöveg (normalizált alakjának) minden igehelyére, a könyv és a vers-folytatás öröklésével. Amit az
+    elemző nem tud biztosan besorolni, az ismeretlen könyvű (`konyv=None`, `jelolt`: a lehetséges könyv). `kezdo`: a
+    szöveg elején érvényes könyv."""
     s = normalizal(szoveg)
-    ki, konyv, jelolt = [], None, None
-    poz = 0
+    ki, konyv, jelolt = [], kezdo, kezdo
+    poz, konyv_veg = 0, None
     while True:
         m = _TOKEN.search(s, poz)
         if not m:
@@ -127,19 +136,57 @@ def hivatkozasok(szoveg):
         elif m.group('konyv'):
             konyv = None if _sigla(s, m.start()) else ALAKOK[m.group('konyv')]
             jelolt = konyv or jelolt
+            konyv_veg = m.end()
+            v = _VESSZOS.match(s, m.end())
+            if v:           # „1Móz 24,11”
+                ki.append(Hiv(None, int(v.group(1)), int(v.group(2)), v.start(1), v.end(2), set(), jelolt))
         elif m.group('ismeretlen'):
             nev = m.group('ismeretlen')
             if nev not in _NEM_KONYV and not _NEV.match(nev):
                 konyv = None
         else:
+            i = m.start()
             fej, vers = int(m.group('c')), int(m.group('v'))
-            ki.append(Hiv(konyv, fej, vers, m.start(), m.end(), set(), jelolt))
-            while not _KONYV_ELOTAG.match(s, poz):
-                f = _FOLYT.match(s, poz)
-                if not f:
-                    break
-                ki.append(Hiv(konyv, fej, int(f.group(1)), f.start(1), f.end(1), set(), jelolt))
-                poz = f.end()
+            # latin betűhöz tapadt szám nem biztos hely, kivéve közvetlenül a könyvnév után
+            tapadt = bool(i and _LATIN.match(s[i - 1])) and not (
+                konyv_veg is not None and konyv_veg <= i and not s[konyv_veg:i].strip(' .'))
+            k = None if tapadt else konyv
+            ki.append(Hiv(k, fej, vers, i, m.end(), set(), jelolt))
+            poz = _folytatas(s, m.end(), ki, k, fej, vers, jelolt)
+
+
+def _folytatas(s, poz, ki, konyv, fej, vers, jelolt):
+    """A verset követő utótag, tartomány, vesszős és „és”-es folytatás; a kétes elemek ismeretlen könyvűek."""
+    while True:
+        u = _UTOTAG.match(s, poz)
+        if u:
+            poz = u.end()
+        t = _TARTOMANY.match(s, poz)
+        if t:
+            veg = int(t.group(1))
+            if 0 < veg - vers <= 200:
+                ki.extend(Hiv(None, fej, n, t.start(1), t.end(1), set(), jelolt) for n in range(vers + 1, veg + 1))
+            poz = t.end()
+            u = _UTOTAG.match(s, poz)
+            if u:
+                poz = u.end()
+        if _KONYV_ELOTAG.match(s, poz):
+            return poz
+        f = _FOLYT.match(s, poz)
+        es = None if f else _ES.match(s, poz)
+        m = f or es
+        if not m:
+            return poz
+        veg = m.end()
+        u = _UTOTAG.match(s, veg)
+        if u:
+            veg = u.end()
+        elif _LATIN.match(s[veg:veg + 1]):
+            return poz          # „11t.”: darabszám, nem vers
+        vers = int(m.group(1))
+        ketes = bool(es) or bool(_NAGY_SZO.match(s, veg))
+        ki.append(Hiv(None if ketes else konyv, fej, vers, m.start(1), m.end(1), set(), jelolt))
+        poz = m.end()
 
 
 _EGY_HIV = re.compile(r'^\s*(?P<k>%s)\.?\s*(?P<c>\d{1,3}):(?P<v>\d{1,3})\s*(?:\(\s*Károli\s+(?P<kc>\d{1,3}):(?P<kv>\d{1,3})\s*\))?\s*$'
@@ -158,17 +205,24 @@ def cel_hivatkozas(alak):
     return ki
 
 
-def szamol(hivek, celok, kizart=()):
+def azonositok(h):
+    """A hely azonossága: a „(héber számozás: …)” jelölésű helyé a héber szám, a többié a kiírt."""
+    return h.eredeti or {(h.fej, h.vers)}
+
+
+def szamol(hivek, celok, kizart=(), helyes=False):
     """(hányszor áll a célok valamelyike, hány ismeretlen könyvű hely lehet a cél: a szám egyezik, és az
-    utolsó ismert könyv is, vagy nincs ilyen). `kizart`: az itt
-    felsorolt célokra illő helyek nem számítanak (a `ma` helye nem lehet egyben `helyes`)."""
+    utolsó ismert könyv is, vagy nincs ilyen). Héber számozás jelölésnél a `ma` csak a héber számmal egyezhet; a
+    `helyes` (`helyes=True`) mindkét számmal, ha a héber szám nem a `kizart` (a `ma`)."""
     celok, kizart = set(celok), set(kizart)
     db = ketes = 0
     for h in hivek:
-        alakok = {(h.fej, h.vers)} | h.eredeti
+        alakok = azonositok(h)
         sajat = {(h.konyv, f, v) for f, v in alakok}
         if sajat & kizart:
             continue
+        if helyes:
+            sajat = sajat | {(h.konyv, h.fej, h.vers)}
         if sajat & celok:
             db += 1
         elif h.konyv is None and any((h.jelolt in (None, k)) and (f, v) in alakok for k, f, v in celok):

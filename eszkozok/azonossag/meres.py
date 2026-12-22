@@ -7,6 +7,7 @@ Feladat: {"helyek": [{"szotar", "strong", "hivek": [[könyv, fej, vers], ...]}]}
 """
 import argparse
 import html
+import importlib.util
 import json
 import os
 import re
@@ -24,27 +25,33 @@ _IRANYJEL = re.compile('[‎‏‪-‮⁦-⁩]')
 _BLOKK = {'p', 'div', 'li', 'details', 'summary', 'h1', 'h2', 'h3', 'h4', 'ol', 'ul', 'table', 'tr', 'td', 'th', 'br',
           'nav', 'dl', 'dt', 'dd'}
 _URES_TAG = {'br', 'hr', 'img', 'wbr', 'input', 'meta'}
+_TELJES_OSZTALY = 'szk-teljes'
 _EN_OSZTALY = {'szk-en', 'szk-en-szoveg', 'angol-eredeti', 'angol-sor', 'angol-kis'}
 
 
 class _Szet(HTMLParser):
-    """HTML -> (magyar/egyéb szöveg, angol eredeti szöveg)."""
+    """HTML -> (magyar kártya, angol eredeti, a magyar teljes szöveg második kiírása)."""
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.verem, self.hu, self.en = [], [], []
+        self.verem, self.hu, self.en, self.teljes = [], [], [], []
 
-    def _angol(self):
-        return any(a for _t, a in self.verem)
+    def _tores(self):
+        for x in (self.hu, self.en, self.teljes):
+            x.append('\n')
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
-        angol = a.get('lang') == 'en' or bool(_EN_OSZTALY & set((a.get('class') or '').split()))
+        osztaly = set((a.get('class') or '').split())
+        hova = None
+        if a.get('lang') == 'en' or _EN_OSZTALY & osztaly:
+            hova = 'en'
+        elif _TELJES_OSZTALY in osztaly:
+            hova = 'teljes'
         if tag in _BLOKK:
-            self.hu.append('\n')
-            self.en.append('\n')
+            self._tores()
         if tag not in _URES_TAG:
-            self.verem.append((tag, angol))
+            self.verem.append((tag, hova))
 
     def handle_endtag(self, tag):
         for i in range(len(self.verem) - 1, -1, -1):
@@ -52,18 +59,18 @@ class _Szet(HTMLParser):
                 del self.verem[i:]
                 break
         if tag in _BLOKK:
-            self.hu.append('\n')
-            self.en.append('\n')
+            self._tores()
 
     def handle_data(self, data):
-        (self.en if self._angol() else self.hu).append(data)
+        hovak = [h for _t, h in self.verem if h]
+        getattr(self, 'en' if 'en' in hovak else 'teljes' if 'teljes' in hovak else 'hu').append(data)
 
 
 def szetvalaszt(h):
     p = _Szet()
     p.feed(str(h))
     p.close()
-    return {'hu': ''.join(p.hu), 'en': ''.join(p.en)}
+    return {'hu': ''.join(p.hu), 'en': ''.join(p.en), 'teljes': ''.join(p.teljes)}
 
 
 def tsv(ut):
@@ -89,6 +96,9 @@ class Fa:
 
     def __init__(self, gyoker):
         self.gy = gyoker
+        spec = importlib.util.spec_from_file_location('elemzo_sajat', os.path.join(_SAJAT, 'elemzo.py'))
+        sys.modules['elemzo_sajat'] = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sys.modules['elemzo_sajat'])
         sys.path[:] = [p for p in sys.path if os.path.abspath(p or '.') != _SAJAT]
         sys.path[:0] = [os.path.join(gyoker, 'eszkozok'), os.path.join(gyoker, 'eszkozok', 'olvaso_szerver')]
         os.chdir(gyoker)
@@ -305,6 +315,64 @@ class Fa:
         return {'angol': biztos(self.angol), 'magyar': biztos(self.magyar),
                 'cikk': self.cikk(szotar, strong), 'olvaso': self.olvaso(szotar, strong)}
 
+    # --- héber -> Károli ---
+    def mt_karoli(self):
+        """{(könyv, "f:v" héber): {"f:v" a Károliban}} a versmegfeleltetésből."""
+        if 'mt' not in self._cs:
+            mt = {}
+            for r in self.tabla('konkordancia/Karoli_versmegfeleltetes.tsv'):
+                if r.get('igehely_mt'):
+                    konyv, kar = r['igehely_karoli'].rsplit(' ', 1)
+                    mt.setdefault((konyv, r['igehely_mt']), set()).add(kar)
+            self._cs['mt'] = mt
+        return self._cs['mt']
+
+    def karoli(self, helyek):
+        """{"SZOTAR|STRONG|könyv f:v": ["f:v", ...]}: a BDB héber számainak Károli-számai a tábla szerint."""
+        ki = {}
+        for h in helyek:
+            if h['szotar'] != 'BDB':
+                continue
+            for k, f, v in h['hivek']:
+                cel = self.mt_karoli().get((k, '%d:%d' % (f, v)))
+                if cel:
+                    ki['BDB|%s|%s %d:%d' % (h['strong'], k, f, v)] = sorted(cel)
+        return ki
+
+    # --- számozás-számláló ---
+    def szamozas(self):
+        """A cikk BDB-szövegében jelölés nélkül álló héber számok, ahol a tábla más Károli-számot ad. Soronként:
+        [strong, könyv, f, v, Károli-számok, Károli-számként is értelmes, a nyers magyarban áll]."""
+        import elemzo_sajat as elemzo
+        mt = self.mt_karoli()
+        kepek = {}
+        for (konyv, hiv), celok in mt.items():
+            for c in celok:
+                if c != hiv:
+                    kepek.setdefault(konyv, set()).add(c)
+        sorok, hibak, ketes = [], [], 0
+        strongok = sorted(self.csoport('adat/bdb_szakasz_hu.tsv', 'strong'))
+        for st in strongok:
+            c = self.cikk('BDB', st)
+            if 't' not in c:
+                hibak.append([st, c.get('h') or c.get('x')])
+                continue
+            nyers = self.magyar('BDB', st).get('t', '')
+            nyers_h = {(h.konyv, h.fej, h.vers) for h in elemzo.hivatkozasok(nyers)}
+            for h in elemzo.hivatkozasok(c['t']):
+                if h.eredeti:
+                    continue
+                hiv = '%d:%d' % (h.fej, h.vers)
+                if h.konyv is None:
+                    cel = mt.get((h.jelolt, hiv))
+                    ketes += bool(cel and hiv not in cel)
+                    continue
+                cel = mt.get((h.konyv, hiv))
+                if cel and hiv not in cel:
+                    sorok.append([st, h.konyv, h.fej, h.vers, sorted(cel), hiv in kepek.get(h.konyv, ()),
+                                  (h.konyv, h.fej, h.vers) in nyers_h])
+        return {'strongok': len(strongok), 'sorok': sorok, 'hibak': hibak, 'ketes': ketes}
+
     # --- tanú ---
     def tanuk(self, helyek):
         """{"SZOTAR|STRONG|könyv f:v": 'igen' / 'nem' / 'nincs ilyen vers'}: TAHOT (H) / TAGNT (G), Károli-számozás;
@@ -413,10 +481,13 @@ def main():
     ki = {}
     if feladat.get('azonossag'):
         ki['azonossag'] = fa.azonossag()
+    elif feladat.get('szamozas'):
+        ki['szamozas'] = fa.szamozas()
     else:
         ki['retegek'] = {'%s|%s' % (h['szotar'], h['strong']): fa.retegek(h['szotar'], h['strong'])
                          for h in feladat['helyek']}
         ki['tanu'] = fa.tanuk(feladat['helyek'])
+        ki['karoli'] = fa.karoli(feladat['helyek'])
     kimenet.write(json.dumps(ki, ensure_ascii=False))
 
 

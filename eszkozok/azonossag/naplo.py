@@ -154,10 +154,15 @@ class Cella:
         self.csoportok = tobbi + [[kezd, vege + d, ''.join(eredeti), azonok]]
         self.szoveg = self.szoveg[:p] + uj + self.szoveg[veg:]
 
-    def alakok(self, g, kor=2):
-        """(előtte-alak, utána-alak): a módosított szakasz egész szavakra, két oldalt `kor` szóval bővítve, amíg az
-        utána-alak a mai, az előtte-alak az alap-cellában egyértelmű. A keret szövege a végállapoté."""
+    def alakok(self, g, elotag='', utotag=''):
+        """(szó szerinti, jel-sorozat) keretpár a módosított szakaszhoz, mindkettő (előtte, utána) vagy None. A keret
+        addig bővül, amíg az utána-alak a Strong teljes várt szövegében (`elotag` + a mai cella + `utotag`)
+        egyértelmű, és az előtte-alak ott az utána-alakon kívül nem áll. A keret szövege a végállapoté."""
         s, a, b = self.szoveg, g[0], g[1]
+        egesz = elotag + s + utotag
+        egesz_lit, egesz_jel = megjelenitett(egesz), jelek(egesz)
+        lit = jel = None
+        kor = 2
         while True:
             i, j = a, b
             while i > 0 and not s[i - 1].isspace():
@@ -175,33 +180,84 @@ class Cella:
                     j += 1
             utana = s[i:j]
             elotte = s[i:a] + g[2] + s[b:j]
-            if (i == 0 and j == len(s)) or (s.count(utana) == 1 and self.alap.count(elotte) <= 1):
-                return elotte, utana
+            if lit is None:
+                e, u = megjelenitett(elotte), megjelenitett(utana)
+                ut_h = _helyek_szovegben(u, egesz_lit)
+                if len(ut_h) == 1 and not _kivul(_helyek_szovegben(e, egesz_lit), ut_h):
+                    lit = (e, u)
+            if jel is None:
+                konyv = _konyv_vegen(elotag + s[:i])
+                e, u = jelek(elotte, konyv), jelek(utana, konyv)
+                ut_h = _helyek_sorban(u, egesz_jel)
+                if e != u and len(ut_h) == 1 and not _kivul(_helyek_sorban(e, egesz_jel), ut_h):
+                    jel = (e, u)
+            if (lit and jel) or (i == 0 and j == len(s)):
+                return lit, jel
             kor += 1
 
 
 def megjelenitett(szoveg):
     """Összevetéshez: NFC, irányjelek, jelölés nélkül, egyszeres szóközökkel."""
-    s = re.sub(r'<[^>]+>', '', szoveg)
+    s = re.sub(r'<[^>]+>', '', szoveg.replace('\\n', ' '))
     return elemzo.normalizal(re.sub(r'[*`_^]', '', s))
 
 
-def _benne(keret, szoveg):
-    """Az alak egész szavakként áll-e (mindkét oldalon megjelenített alakban)."""
-    k, s = megjelenitett(keret), megjelenitett(szoveg)
-    return bool(k) and re.search(r'(?<![^\s])%s(?![^\s])' % re.escape(k), s) is not None
+_JEGYZET = re.compile(r'\(\s*héber számozás:[^)]*\)|\(a Károli-fordításban[^)]*\)')
+_SZO = re.compile(r'[A-Za-zÀ-ɏ]{3,}')
 
 
-def keret_itelet(elotte, utana, szoveg):
-    """J: az utána-alak áll, az előtte-alak nem; R: az előtte-alak áll; H: egyik sem."""
-    if megjelenitett(elotte) == megjelenitett(utana):
-        return 'H', 'a csere a megjelenített alakban nem látszik'
-    e, u = _benne(elotte, szoveg), _benne(utana, szoveg)
-    if e:
-        return 'R', 'az előtte-alak áll: %r' % elotte
-    if u:
-        return 'J', ''
-    return 'H', 'egyik alak sem található: %r / %r' % (elotte, utana)
+def jelek(szoveg, kezdo=None):
+    """A megjelenítés átalakításaira érzéketlen jel-sorozat: latin betűs szavak (legalább 3 betű) és igehelyek."""
+    s = megjelenitett(szoveg)
+    ki = [(m.start(), (m.group(0).lower(),)) for m in _SZO.finditer(_JEGYZET.sub(lambda m: ' ' * len(m.group(0)), s))]
+    for h in elemzo.hivatkozasok(s, kezdo):
+        for f, v in sorted(elemzo.azonositok(h)):
+            ki.append((h.kezd, ('#', h.konyv, f, v)))
+    return [x for _p, x in sorted(ki, key=lambda x: x[0])]
+
+
+def _konyv_vegen(szoveg):
+    h = elemzo.hivatkozasok(megjelenitett(szoveg))
+    return h[-1].konyv if h else None
+
+
+def _helyek_szovegben(keret, szoveg):
+    """Az alak egész szavas előfordulásai (átfedők is); mindkettő `megjelenitett` alakban."""
+    if not keret:
+        return []
+    return [(m.start(1), m.end(1)) for m in re.finditer(r'(?<!\S)(?=(%s)(?!\S))' % re.escape(keret), szoveg)]
+
+
+def _helyek_sorban(keret, sor):
+    n = len(keret)
+    if not n:
+        return []
+    return [(i, i + n) for i in range(len(sor) - n + 1) if sor[i:i + n] == keret]
+
+
+def _kivul(elotte, utana):
+    """Az előtte-alak azon találatai, amelyek nem egy utána-alak találatán belül vannak."""
+    return [x for x in elotte if not any(c <= x[0] and x[1] <= d for c, d in utana)]
+
+
+def keret_itelet(keretek, reszek):
+    """'R' (az előtte-alak áll), 'J' (csak az utána-alak), None (egyik sem) a megjelenített szövegrészeken; előbb szó
+    szerint, majd jel-sorozattal."""
+    lit, jel = keretek
+    for keret, alakit, keres in ((lit, megjelenitett, _helyek_szovegben), (jel, jelek, _helyek_sorban)):
+        if not keret or keret[0] == keret[1]:
+            continue
+        e_volt = u_volt = False
+        for r in reszek:
+            x = alakit(r)
+            u = keres(keret[1], x)
+            u_volt = u_volt or bool(u)
+            e_volt = e_volt or bool(_kivul(keres(keret[0], x), u))
+        if e_volt:
+            return 'R'
+        if u_volt:
+            return 'J'
+    return None
 
 
 def hiv_valtozas(cella_alap, cella_veg, g):
@@ -215,20 +271,69 @@ def hiv_valtozas(cella_alap, cella_veg, g):
     return set((x - y)), set((y - x))
 
 
-def hiv_itelet(levett, uj, varhato, szoveg):
-    """A hivatkozást változtató csere a megjelenített szövegben, a végállapot nyers rétegéből várt darabszámokkal."""
-    hivek = elemzo.hivatkozasok(szoveg)
-    vart = elemzo.hivatkozasok(varhato)
+_BETUSOR = re.compile(r'[^\W\d_]+(?:[\u0300-\u036f\u0591-\u05c7]+[^\W\d_]*)*')
+
+
+def kivett_szavak(cella_veg, g):
+    """A csere által kivett szavak (legalább 4 betű, vagy nem latin)."""
+    a, b, eredeti = g[0], g[1], g[2]
+    i, j = a, b
+    while i > 0 and not cella_veg[i - 1].isspace():
+        i -= 1
+    while j < len(cella_veg) and not cella_veg[j].isspace():
+        j += 1
+
+    def szavak(s):
+        return collections.Counter(_BETUSOR.findall(megjelenitett(s)))
+    kivett = szavak(cella_veg[i:a] + eredeti + cella_veg[b:j]) - szavak(cella_veg[i:j])
+    return [w for w in kivett if len(w) >= 4 or not re.match(r'[A-Za-zÀ-ɏ]+$', w)]
+
+
+def _db_hiv(reszek, c):
+    e = [elemzo.szamol(elemzo.hivatkozasok(r), [c]) for r in reszek] or [(0, 0)]
+    return max(x[0] for x in e), max(x[1] for x in e)
+
+
+def _db_szo(reszek, szo):
+    return max((len(elemzo.szo_helyek(megjelenitett(r), szo)) for r in reszek), default=0)
+
+
+def masik_nyelv(reszek, alap_reszek, levett, uj, szavak, varhato):
+    """(ítélet, ok) azon a szövegen, amelynek nyelvét a csere nem írja: a régi nem állhat többször, mint a javított
+    nyelv várt szövegében (`varhato`); `J` csak akkor, ha a hely ott látszik. `alap_reszek`: ugyanez a réteg az
+    alapállapotban (None: nem renderelhető)."""
+    if not (levett or uj):
+        for w in szavak:
+            if _db_szo(reszek, w) > _db_szo([varhato], w):
+                return 'R', 'a kivett szó a másik nyelvben még áll: %r' % w
+        return '-', 'szövegcsere, a másik nyelv szövege más'
     for c in levett:
-        n, ketes = elemzo.szamol(hivek, [c])
-        if n > elemzo.szamol(vart, [c])[0]:
+        n, ketes = _db_hiv(reszek, c)
+        if n > _db_hiv([varhato], c)[0]:
             return 'R', 'a régi hivatkozás %s %d:%d még áll' % c
         if ketes:
-            return 'H', 'kétes: ismeretlen könyvű %d:%d' % c[1:]
-    for c in uj:
-        if elemzo.szamol(hivek, [c])[0] < elemzo.szamol(vart, [c])[0]:
-            return 'H', 'az új hivatkozás %s %d:%d nem áll' % c
-    return 'J', ''
+            return 'H', 'kétes: %d:%d ismeretlen könyvvel áll' % c[1:]
+    if uj and all(_db_hiv(reszek, c)[0] >= max(1, _db_hiv([varhato], c)[0]) for c in uj):
+        return 'J', ''
+    if alap_reszek is None:
+        return 'H', 'a hely nem látszik, és az alapállapot nem mérhető'
+    eltunt = any(_db_hiv(reszek, c)[0] < _db_hiv(alap_reszek, c)[0] for c in levett)
+    if eltunt and all(_db_hiv(reszek, c)[0] > _db_hiv(alap_reszek, c)[0] for c in uj):
+        return 'J', ''
+    if levett and not any(_db_hiv(alap_reszek, c)[0] for c in levett):
+        return '-', 'a hely a másik nyelvben nem jelenik meg'
+    if not any(_db_hiv(alap_reszek, c)[0] for c in set(levett) | set(uj)):
+        return '-', 'a hely a másik nyelvben nem jelenik meg'
+    if not uj:
+        return '-', 'törlés: a megmaradt hivatkozás a másik nyelvben nem azonosítható'
+    return 'H', 'az új hivatkozás nem látszik, pedig a hely az alapállapotban megjelent'
+
+
+_REND = {'R': 3, 'H': 2, 'J': 1, '-': 0}
+
+
+def _rosszabb(x, y):
+    return y if _REND[y[0]] > _REND[x[0]] else x
 
 
 class Hely:
@@ -253,9 +358,8 @@ def helyek(sorok, olvaso):
             raise NaploHiba('%s: nincs mérő ehhez: tábla %r, mező %r' % (r['azon'], r['tabla'], r['mezo']))
         szotar, nyelv, st_oszlop = TABLAK[(r['tabla'], r['mezo'])]
         szotar = szotar or kulcs.get('szotar')
-        if r['tabla'] == FORDITASOK and szotar != 'Thayer':
-            raise NaploHiba('%s: nincs mérő a %r fordítás-sorhoz (a BDB magyar rétege a bdb_szakasz_hu.tsv)'
-                            % (r['azon'], szotar))
+        if r['tabla'] == FORDITASOK and szotar not in ('BDB', 'Thayer'):
+            raise NaploHiba('%s: nincs mérő a %r fordítás-sorhoz' % (r['azon'], szotar))
         strong = kulcs.get(st_oszlop) or ''
         if re.fullmatch(r'[HG]\d{1,3}', strong):
             strong = strong[0] + strong[1:].zfill(4)
@@ -308,11 +412,37 @@ def naplo_fajlok(gyoker, lanc):
     return [ut] if os.path.isfile(ut) else []
 
 
-def negy_szam(gyoker, lanc, mero, olvaso_gyar=None, fajlok=None):
-    """(rendben-e, kimeneti sorok). `mero`: feladat -> {'retegek': ...} a mai fán; `olvaso_gyar`: sha -> (rel -> szöveg)."""
+def _reszek(reteg, nyelv, szotar):
+    """A megjelenített réteg szövegrészei egy nyelven; None, ha a réteg nem renderelhető."""
+    if reteg is None or 'h' in reteg or 'x' in reteg:
+        return None
+    if 't' in reteg:
+        return [reteg['t']]
+    hu = [reteg['hu']] + ([reteg['teljes']] if reteg.get('teljes', '').strip() else [])
+    if szotar in ('SECE', 'LSJ'):
+        return ['\n'.join(hu + [reteg['en']])]
+    return [reteg['en']] if nyelv == 'angol' else hu
+
+
+def _sajat_nyelv(keretek, ma, alap):
+    """(ítélet, ok) egy megjelenített rétegen a csere nyelvén; `ma`, `alap`: szövegrészek (alap: None, ha hibás)."""
+    if keretek == (None, None):
+        return 'H', 'nem egyértelmű hely'
+    e = keret_itelet(keretek, ma)
+    if e == 'R':
+        return 'R', 'az előtte-alak áll: %r' % ((keretek[0] or keretek[1])[0],)
+    if e == 'J':
+        return 'J', ''
+    if alap is not None and keret_itelet(keretek, alap) is None:
+        return '-', 'nem jelenik meg'
+    return 'H', 'egyik alak sem található: %r' % ((keretek[0] or keretek[1]),)
+
+
+def negy_szam(gyoker, lanc, mero, olvaso_gyar=None, fajlok=None, alap_mero_gyar=None):
+    """(rendben-e, kimeneti sorok). `mero`: feladat -> {'retegek': ...} a mai fán; `olvaso_gyar`: sha -> (rel ->
+    szöveg); `alap_mero_gyar`: sha -> mérő az `alap` commit fáján (nélküle a „nem jelenik meg” nem igazolható: H)."""
     olvaso_gyar = olvaso_gyar or (lambda sha: git_olvaso(gyoker, sha))
     fajlok = naplo_fajlok(gyoker, lanc) if fajlok is None else fajlok
-    ki = []
     if not fajlok:
         return False, ['hiányzó napló: %s/%s/naplo.tsv' % (NAPLO_MAPPA, lanc)]
     try:
@@ -326,33 +456,79 @@ def negy_szam(gyoker, lanc, mero, olvaso_gyar=None, fajlok=None):
         cellak, hl, alap_tablak = helyek(sorok, olvaso_gyar(alap))
         if not hl:
             return False, ['nincs élő csere a naplóban (N = 0)']
-        kell = sorted({(h.szotar, h.strong) for h in hl})
-        mert = mero({'helyek': [{'szotar': s, 'strong': st, 'hivek': []} for s, st in kell]})['retegek']
+        valt = {h.azon: hiv_valtozas(cellak[h.cella].alap, cellak[h.cella].szoveg, h.csoport) for h in hl}
+        kell = collections.defaultdict(set)
+        for h in hl:
+            kell[(h.szotar, h.strong)] |= valt[h.azon][1]
+        feladat = {'helyek': [{'szotar': s, 'strong': st, 'hivek': sorted(v)} for (s, st), v in sorted(kell.items())]}
+        eredmeny = mero(feladat)
+        mert = eredmeny['retegek']
+        karoli = {}
+        for k, v in eredmeny.get('karoli', {}).items():
+            _szotar, strong, hiv = k.split('|')
+            konyv, cv = hiv.rsplit(' ', 1)
+            karoli[(strong, konyv) + tuple(map(int, cv.split(':')))] = {tuple(map(int, x.split(':'))) for x in v}
+        alap_mert = alap_mero_gyar(alap)(feladat)['retegek'] if alap_mero_gyar else {}
+
+        # a Strong várt szövege nyelvenként: a csere forrástáblája (BDB magyarnál elsőbb a szakasztábla)
+        forras = {}
+        for h in sorted(hl, key=lambda h: h.tabla == FORDITASOK):
+            forras.setdefault((h.szotar, h.strong, h.nyelv), h)
+        varhatok = {k: vart_szoveg(cellak, alap_tablak, h) for k, h in forras.items()}
+
         mai_tablak = {}
-        szamok = {n: [0, 0] for n in ('angol', 'magyar', 'cikk', 'olvaso')}
+        szamok = {n: [0, 0, collections.Counter()] for n in ('angol', 'magyar', 'cikk', 'olvaso')}
         hibak = []
 
-        def jegyez(nev, hely, itelet, ok):
+        def jegyez(nev, h, itelet, ok):
+            if itelet == '-':
+                szamok[nev][2][ok] += 1
+                return
             szamok[nev][1] += 1
             if itelet == 'J':
                 szamok[nev][0] += 1
             else:
-                hibak.append('%s %s %s %s: %s %s' % (nev, hely.azon, hely.szotar, hely.strong, itelet, ok))
+                hibak.append('%s %s %s %s: %s %s' % (nev, h.azon, h.szotar, h.strong, itelet, ok))
 
         for h in hl:
             c = cellak[h.cella]
-            elotte, utana = c.alakok(h.csoport)
+            kulcs = '%s|%s' % (h.szotar, h.strong)
+            retegek, alapr = mert[kulcs], alap_mert.get(kulcs)
+            levett, uj = valt[h.azon]
+            szavak = kivett_szavak(c.szoveg, h.csoport)
+            L = h.nyelv
+            M = 'magyar' if L == 'angol' else 'angol'
+            sajat = vart_szoveg(cellak, alap_tablak, h)
+            i = sajat.find(c.szoveg)
+            keretek = c.alakok(h.csoport, sajat[:max(i, 0)], sajat[i + len(c.szoveg):] if i >= 0 else '')
+            varhato = varhatok[(h.szotar, h.strong, L)]
+            varhato_M = varhatok.get((h.szotar, h.strong, M), varhato)
+            # a csere nyelvének nyers rétege: a mai cella
             try:
-                jegyez(h.nyelv, h, *keret_itelet(elotte, utana, mai_cella(gyoker, mai_tablak, h)))
-            except NaploHiba as e:
-                jegyez(h.nyelv, h, 'H', str(e))
-            retegek = mert['%s|%s' % (h.szotar, h.strong)]
-            levett, uj = hiv_valtozas(c.alap, c.szoveg, h.csoport)
-            varhato = vart_szoveg(cellak, alap_tablak, h)
+                cella = mai_cella(gyoker, mai_tablak, h)
+                if keretek == (None, None):
+                    jegyez(L, h, 'H', 'nem egyértelmű hely')
+                else:
+                    e = keret_itelet(keretek, [cella])
+                    jegyez(L, h, e or 'H', '' if e == 'J' else 'a mai cella: %r' % (keretek[0] or keretek[1],))
+            except NaploHiba as x:
+                jegyez(L, h, 'H', str(x))
+            # a másik nyelv nyers rétege
+            r = retegek[M]
+            if 'x' in r:
+                jegyez(M, h, '-', r['x'])
+            elif 'h' in r:
+                jegyez(M, h, '-' if alapr and 'h' in alapr[M] else 'H', r['h'])
+            else:
+                jegyez(M, h, *masik_nyelv([r['t']], _reszek(alapr and alapr[M], M, h.szotar), levett, uj, szavak,
+                                          varhato_M))
             # cikk
             r = retegek['cikk']
-            if 'x' in r or (h.nyelv == 'angol' and h.szotar != 'SECE'):
-                pass
+            a_cikk = alapr and alapr['cikk']
+            if 'x' in r:
+                jegyez('cikk', h, '-', r['x'])
+            elif h.tabla == FORDITASOK and h.szotar == 'BDB':
+                jegyez('cikk', h, '-', 'a cikk a bdb_szakasz_hu-t olvassa')
             elif 'h' in r:
                 jegyez('cikk', h, 'H', r['h'])
             elif h.szotar == 'SECE':
@@ -360,31 +536,51 @@ def negy_szam(gyoker, lanc, mero, olvaso_gyar=None, fajlok=None):
                 u_l = elemzo.sece_elemek(c.szoveg, h.strong)
                 if e_l is None or u_l is None:
                     jegyez('cikk', h, 'H', 'nincs megfelelő-lista')
-                elif e_l != u_l:
+                elif e_l == u_l:
+                    jegyez('cikk', h, '-', 'a csere a megfelelő-listán kívüli')
+                else:
                     lista = [elemzo.normalizal(x) for x in r['lista']]
                     rossz = [x for x in e_l if x not in u_l and x in lista]
                     hiany = [x for x in u_l if x not in e_l and x not in lista]
                     jegyez('cikk', h, 'R' if rossz else 'H' if hiany else 'J', 'lista: %s %s' % (rossz, hiany))
-            elif levett or uj:
-                jegyez('cikk', h, *hiv_itelet(levett, uj, varhato, r['t']))
             else:
-                jegyez('cikk', h, *keret_itelet(elotte, utana, r['t']))
+                if L == 'magyar':
+                    e = _sajat_nyelv(keretek, [r['t']], _reszek(a_cikk, L, h.szotar))
+                else:
+                    e = masik_nyelv([r['t']], _reszek(a_cikk, 'magyar', h.szotar), levett, uj, szavak,
+                                    varhatok.get((h.szotar, h.strong, 'magyar'), varhato))
+                if h.szotar == 'BDB':
+                    hivek = elemzo.hivatkozasok(r['t'])
+                    for k, f, v in sorted(uj):
+                        cel = karoli.get((h.strong, k, f, v))
+                        if cel and (f, v) not in cel and any(
+                                x.konyv == k and (x.fej, x.vers) == (f, v) and not x.eredeti for x in hivek):
+                            e = ('R', 'jelölés nélküli héber szám, a Károliban más vers: %s %d:%d' % (k, f, v))
+                jegyez('cikk', h, *e)
             # olvasó
             r = retegek['olvaso']
+            a_olv = alapr and alapr['olvaso']
             if 'h' in r:
                 jegyez('olvaso', h, 'H', r['h'])
-            elif levett or uj:
-                szoveg = r['en' if h.nyelv == 'angol' else 'hu']
-                if h.szotar in ('SECE', 'LSJ'):
-                    szoveg = r['hu'] + '\n' + r['en']
-                jegyez('olvaso', h, *hiv_itelet(levett, uj, varhato, szoveg))
             else:
-                jegyez('olvaso', h, *keret_itelet(elotte, utana, r['hu'] + '\n' + r['en']))
+                e = _sajat_nyelv(keretek, _reszek(r, L, h.szotar), _reszek(a_olv, L, h.szotar))
+                if h.szotar not in ('SECE', 'LSJ') and any(x.strip() for x in _reszek(r, M, h.szotar)):
+                    e = _rosszabb(e, masik_nyelv(_reszek(r, M, h.szotar), _reszek(a_olv, M, h.szotar), levett, uj,
+                                                 szavak, varhato_M))
+                jegyez('olvaso', h, *e)
+
         rendben = not hibak
+        ki = []
         for nev, cim in (('angol', 'angol'), ('magyar', 'magyar'), ('cikk', 'cikk (lap nélkül mérve)'),
                          ('olvaso', 'olvasó')):
-            jo, n = szamok[nev]
-            ki.append('%s %d/%d' % (cim, jo, n) if n else '%s - (a naplóban nincs ide tartozó hely)' % cim)
+            jo, n, okok = szamok[nev]
+            sor = '%s %d/%d' % (cim, jo, n)
+            if okok:
+                sor += '; `-` %d: %s' % (sum(okok.values()), ', '.join('%s (%d)' % x for x in sorted(okok.items())))
+            elif not n:
+                rendben = False
+                sor += '; nem mért és nincs ok'
+            ki.append(sor)
         return rendben, ki + hibak
     except NaploHiba as e:
         return False, ['naplóhiba: %s' % e]
