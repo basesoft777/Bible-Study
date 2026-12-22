@@ -57,7 +57,8 @@ OSZLOPOK = ('szal', 'lepes', 'leiras', 'allapot', 'hivatkozas', 'sorrend', 'fugg
 # a task-tábla (KU11): egy sor egy task egy tervlépésen belül; a kulcs (szal, task), a task `<lépés>.<n>`
 TASK_TABLA = 'adat/terv_taskok.tsv'
 TASK_OSZLOPOK = ('szal', 'task', 'leiras', 'termek', 'allapot', 'hivatkozas', 'gazda', 'modell_effort', 'indok',
-                'ellenorzo', 'irhato', 'fugg', 'kontextus_becsles', 'gep_eroforras')
+                'ellenorzo', 'irhato', 'fugg', 'kontextus_becsles', 'gep_eroforras', 'vegrehajtas',
+                 'tartalom')
 EROFORRASOK = ('vps-lapgen', 'c-lemez')   # KU12.5: kizárólagos gép-erőforrás (`gep_eroforras`; `-`: nincs): a halmazban egy task
 LAPGEN_EROFORRAS = 'vps-lapgen'           # amit egy futó `lapgen: igen` lépés foglal
 CSERE_KUSZOB_K = 300                      # KU12.6: ezer token; MUNKAMENET.md „Lépéshatári átadás”, a #1365 táblája; F241-D53
@@ -773,7 +774,9 @@ def _task_mezosorok(t):
             'Indok: %s' % t['indok'],
             'Ellenőrző: %s' % t['ellenorzo'],
             'Írható: %s' % (', '.join(_ut_lista(t['irhato'])) or '—'),
-            'Függ: %s' % (', '.join(_ut_lista(t['fugg'])) or 'semmi')]
+            'Függ: %s' % (', '.join(_ut_lista(t['fugg'])) or 'semmi')] + (
+        # KU14.1 (D54): a nem `gazda` végrehajtás a szerződés része; a Workflow-t a workflow_jovahagyas_or.py hook kapuzza
+        ['Végrehajtás: %s' % t['vegrehajtas']] if t.get('vegrehajtas', 'gazda') not in ('', 'gazda') else [])
 
 
 # ---------------------------------------------------------------------------
