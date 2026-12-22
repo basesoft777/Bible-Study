@@ -167,6 +167,8 @@ MINDEN_OK = FOLT_OKOK + tuple(HIBAOK) + D23_OKOK + KI16_ADAT + KI16_LAP + ILLESZ
 ERTEK_JELOLT_JEL = {'L11-SORREND': 'heber_sorrend'}
 # A heber_sorrend.py javaslata a `forras_javit.py` indokának a végén áll.
 L11_JAVASLAT = 'a szabály javaslata: '
+# A BDB szigluma-jelei (ᵐ5, ᵑ0…, ⅏): a helye azt jelöli, melyik szóra vonatkozik a jegyzet, ezért vakon nem írható.
+L11_SZIGLUMOK = 'ᵐᵑ⅏'
 
 BIRO = {
     'BDB-KONYVFELOLDAS': 'Macula+TAHOT', 'THAYER-FORRAS-OCR': 'Macula_heber', 'SECE-HEBER-BETUCSERE': 'Macula_heber+gorog',
@@ -199,7 +201,7 @@ def l11_jel(forras_alak, indok):
     szavak = _heber_szavak(forras_alak)
     _e, van, javaslat = indok.partition(L11_JAVASLAT)
     if len(szavak) < 2 or (van and _heber_jelsor(javaslat) == _heber_jelsor(forras_alak)):
-        return 'geres_helyzet'
+        return 'sziglum_helyzet' if any(c in L11_SZIGLUMOK for c in forras_alak) else 'geres_helyzet'
     return 'heber_sorrend'
 
 
@@ -535,8 +537,9 @@ class Meres:
         c = collections.Counter(s['jel'] for s in sorok)
         return sorok, _ossz('L11-SORREND', 'adat/bdb_forras_javitas.tsv', sorok,
                             megjegyzes='heber_sorrend · jelolt_marad, teljes hatókör; jel: heber_sorrend %d (ez az ÉRTÉK), '
-                                       'geres_helyzet %d (egy héber szó, vagy csak a geres/szóköz mozdul: nem '
-                                       'szórendhiba)' % (c['heber_sorrend'], c['geres_helyzet']))
+                                       'geres_helyzet %d (egy héber szó, vagy csak a geres/szóköz mozdul), sziglum_helyzet %d (ugyanez, de a '
+                                       'sorban sziglum áll; a helye vakon nem írható); az utóbbi kettő nem szórendhiba, '
+                                       'de nyitott jelölt' % (c['heber_sorrend'], c['geres_helyzet'], c['sziglum_helyzet']))
 
     def _l12(self):
         sorok = self._forras_javitas('L12-BETUCSERE', ('pe_mem', 'res_dalet', 'atiras'))

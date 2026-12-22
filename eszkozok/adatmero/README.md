@@ -16,8 +16,10 @@ python eszkozok/adatmero/teszt_adatmero.py
 Ha `--ok` pontosan egy ismert, `MERT` okot kér, a kimenet utolsó sora `ÉRTÉK: <n>` (a `hiba` száma, `L11-SORREND`-nél a
 `heber_sorrend` jelű jelöltek + `hiba`); ezt olvassa a `szamlalo_pontossag.py` és a `folt_kapu.py --futtat`.
 
-Az `L11-SORREND` sorainak jele `geres_helyzet`, ha a forrásalakban kettőnél kevesebb héber szó áll, vagy a javaslat héber
-betűsora a forrásévval azonos (nem szórendhiba), különben `heber_sorrend`. Az `ILLESZTES-ELVESZETT` sorai az
+Az `L11-SORREND` sorainak három jele van: `heber_sorrend` (legalább két elem sorrendje kérdéses; ez az `ÉRTÉK`); ha a
+forrásalakban kettőnél kevesebb héber szó áll, vagy a javaslat héber betű- és pontozássora a forrásévval azonos (nem
+szórendhiba), akkor `geres_helyzet`, ill. ha a sorban sziglum (`ᵐ`, `ᵑ`, `⅏`) áll, `sziglum_helyzet` (a sziglum helye
+vakon nem írható). A `geres_helyzet` és a `sziglum_helyzet` sora nyitott jelölt, nem kivétel. Az `ILLESZTES-ELVESZETT` sorai az
 `eszkozok/illesztes/leltar.py` `nem_azonositott` találatai (lapgen-bemenet, b19-szűréssel), `hiba` állapottal.
 
 `--gyoker` csak `--itelet` / `--tetelek` mellett él: másik fát a saját `adatmero.py`-jával kell mérni. `--elonezet <mappa>` (vagy `ADATMERO_ELONEZET`): a kész lapok (`lexikon/<ID>_TUDOMANYOS.md`)
@@ -27,7 +29,7 @@ mappája a lapot olvasó okokhoz. Lap nélkül az ok `LAP_KELL`: a számok üres
 szám.
 
 A jelölt nem hiba, ezért a 0-s kilépés nem jelenti, hogy nincs jelölt: a számuk a kimenetben áll. Az L12, a BDB-VERSHIV és a
-THAYER-OCR `hiba` sorai az ismert, megerősített alakok; a lista alsó korlát, nem teljes hibaszám.
+THAYER-OCR `hiba` sorai az ismert alakok találatai (nem mind igazolt: a KI22.6 mérésében az L12 16 sorából 1 álpozitív, a THAYER-OCR 2 sorából 1 nem eldönthető); a lista nem teljes hibaszám.
 
 Ha a kilépés 4, egy fájlt kétszer olvasott vagy a gyorsítótár sorait átírta valaki.
 

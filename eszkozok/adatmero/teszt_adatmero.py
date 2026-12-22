@@ -120,7 +120,10 @@ def proba_szabalyok():
     for nev, alak, javaslat, jel in (
             ('egy szó', '׳שׁ', 'שׁ׳', 'geres_helyzet'),
             ('geressel egybeírt két elem, fordított sorrend', 'י׳ע', 'ע׳י', 'heber_sorrend'),
-            ('csak sziglumok', 'ᵑ9 ᵑ7', 'ᵑ7 ᵑ9', 'geres_helyzet'),
+            ('csak sziglumok', 'ᵑ9 ᵑ7', 'ᵑ7 ᵑ9', 'sziglum_helyzet'),
+            ('egy szó és sziglum', 'וַיְדַבֵּר ᵑ0', 'ᵑ0 וַיְדַבֵּר', 'sziglum_helyzet'),
+            ('több szó, sziglum, azonos szórend', 'ᵐ5 ׳ד הַקָּדִים', 'ד ᵐ5׳ הַקָּדִים', 'sziglum_helyzet'),
+            ('sziglum, de fordított szórend', 'אָבִי בֵּית ᵐ5', 'ᵐ5 בֵּית אָבִי', 'heber_sorrend'),
             ('két szó, azonos betűsorrendű javaslat', '׳א גדולה', 'א׳ גדולה', 'geres_helyzet'),
             ('fordított szórend', 'אָבִי בֵּית', 'בֵּית אָבִי', 'heber_sorrend'),
             ('makkeffel határolt két szó, fordítva', 'אָבִי־בֵּית', 'בֵּית אָבִי', 'heber_sorrend'),
@@ -141,8 +144,8 @@ def proba_l11_elo(m):
     c = {}
     for s in m.eredmeny['L11-SORREND'][0]:
         c[s['jel']] = c.get(s['jel'], 0) + 1
-    allit(set(c) == {'heber_sorrend', 'geres_helyzet'} and sum(c.values()) == 19269,
-          'L11: a két jel összege 19269: %s' % c)
+    allit(set(c) == {'heber_sorrend', 'geres_helyzet', 'sziglum_helyzet'} and sum(c.values()) == 19269,
+          'L11: a három jel összege 19269: %s' % c)
 
 
 def proba_illesztes(m):
