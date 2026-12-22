@@ -121,6 +121,9 @@ def ir(ut, gyoker, sorok, jegy, ki_mappa):
           '- A mérő a darabszámot a szócikkben nézi, nem az idézet helyét (KI22.2 korlát). Ha a `ma` az alapállapot '
           '(c666ad894) nyers rétegében sem állt, minden réteg H.',
           '- A kiadott lapot, a vers-nézetet és a keresést a mérő nem méri.',
+          '- %d sorban az olvasó sem a `ma`, sem a `helyes` alakot nem mutatja felismerhetően (többnyire héber szórend, '
+          'az olvasó futás közbeni átrendezése miatt): a réteg H.' % sum(
+              1 for s in sorok if 'olvaso: sem a `ma`' in s.indok),
           '- Az ítéletérték-megfeleltetés a `profilok.tsv`-ben áll; a `valószínű` és az egy kézzel látott tétel '
           '(`nem_igazolt`) mért, és csak akkor `bevitt`, ha minden réteg J.', '',
           '## 9. Kérdések a kapitánynak', '']
@@ -155,16 +158,18 @@ def kerdesek(gyoker, sorok, jegy):
     mf = fajl_sorszam(gyoker, jegy, ['F178_', 'F194_', 'F239_U1b'])
     jm = fajl_sorszam(gyoker, jegy, ['JELOLTEK_RETRO', 'jelolt_sorok', 'N14_hamart', 'T1_TEREMT', 'adat/jeloltek'])
     f172 = fajl_sorszam(gyoker, jegy, ['f172/'])
+    reszben = sum(1 for s in sorok if s.osztaly == 'hianyzo' and s.alfaj == 'reszben')
+    adat_jo = sum(1 for s in sorok if s.osztaly == 'hianyzo' and s.alfaj == 'nem_merheto' and s.adat == 'J')
     return [
         '1. **Hatókör — új motívumadat átnézése** (F178/F194/F239_U1b, %d tábla, %d sor) és **motívum-jelöltdöntés** (%d tábla, '
         '%d sor) kizárva: nem hibajavítás-ítélet. Kell-e ezekre is „ítélet → adat” elszámolás?' % (mf + jm),
-        '2. **F172 illesztés-minta** (%d tábla, %d sor, a `helyes=N` sorok valódi illesztési hibák lehetnek) kizárva, '
+        '2. **F172 illesztés-minta** (%d f172-tábla, összesen %d sor; a `helyes=N` sorok valódi illesztési hibák lehetnek) kizárva, '
         'mintamérésként. Javítandó-e, vagy marad mérés?' % f172,
         '3. **`valószínű` BDB-sorok** (maradek_2: %d sor a mérés szerint nincs teljesen bent) `nem_igazolt`, mert a D56 '
         'kéttanús szabálya; a terv KU17.1-re sorolja. Jó ez így?' % val,
-        '4. **Kéttanús ellentmondás**: %d korábban jóváhagyottnak (`hiba`) vett BDB-sor a későbbi kéttanús mérés szerint '
-        'ellentmondásos (kimaradt: `ellentmondas`); köztük a %d `gyanus_magyar` (a terv szerint „vissza” kell állítani). '
-        'Ezek a KI23.5 hatókörében vannak-e?' % (ell, tm),
+        '4. **Ellentmondások**: %d korábban `hiba` BDB-sort egy későbbi ítélet cáfol vagy vitat (kimaradt: `ellentmondas`); '
+        'ezen felül a kéttanús tábla %d `gyanus_magyar` sora maga is `ellentmondas` (a terv szerint a magyar javítást '
+        '„vissza” kell állítani). Ezek a KI23.5 hatókörében vannak-e?' % (ell, tm),
         '5. **Nincs mérő**: pontcím (%d sor) és a számláló-ítéletek (%d sor) elszámolatlan „nem mérhető”. Kell-e '
         'pontcím-mérő a KI22.2-be, vagy a KI26.1 kapu kivételt kap a lap/sor-szintű ítéletekre? A kapu különben '
         'ezeken bukik.' % (pont, szam),
@@ -175,4 +180,10 @@ def kerdesek(gyoker, sorok, jegy):
         'nevezték át, mert a Codex írta őket. Törölhetők-e a helyi régi nevűek?',
         '8. **`l12_sorok.tsv`** ítéletoszlop nélkül: a JELENTES 38 írható betűcseréjét valakinek soronként meg kell '
         'jelölnie, mielőtt elszámolható.',
+        '9. **Mit jelentsen a KI26.1-ben a „be nem vitt”?** A javítások a nyers angol adattáblát nem írják át, ezért a '
+        'javítórétegben bent lévő tétel `részben` (%d sor), és `bevitt` adatjavítás gyakorlatilag nincs. A `részben` '
+        'elfogadott állapot-e, vagy a nyers réteg javítása a cél?' % reszben,
+        '10. **Adat jó, megjelenítés nem mért**: %d sorban az adattábla már a javított értéket tartalmazza (glossza, '
+        'Károli-lemma, versmegfeleltetés, B81), de nincs mérő a cikkre és az olvasóra, ezért `nem_merheto`. Kell-e mérő, '
+        'vagy elég az adat-ellenőrzés?' % adat_jo,
     ]

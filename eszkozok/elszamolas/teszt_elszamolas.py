@@ -99,7 +99,7 @@ def szintetikus():
         def mero(sorok):
             return {s.azon(): (list(retegek.get(s.strong, '----')), '') for s in sorok if E.merheto(s)}
         sorok = E.szamol(d, jegy, prof, mero=mero)
-        kap = {(s.tabla[-13], s.strong): (s.osztaly, s.alfaj) for s in sorok}
+        kap = {(s.tabla.split('KULSO_')[1][0], s.strong): (s.osztaly, s.alfaj) for s in sorok}
         vart = {('a', 'H0001'): ('bevitt', ''), ('a', 'H0002'): ('hianyzo', 'reszben'),
                 ('a', 'H0003'): ('hianyzo', 'nincs_bevive'), ('a', 'H0004'): ('hianyzo', 'nem_merheto'),
                 ('a', 'H0005'): ('kimaradt', 'nem_hiba'), ('a', 'H0006'): ('bevitt', ''),
@@ -179,7 +179,7 @@ def valodi_tarolt(sorok, tarolt):
     def keres(tabla, strong, ma):
         return [r for r in tarolt if r['tabla'].endswith(tabla) and r['strong'] == strong and r['ma'] == ma]
     for tabla, strong, ma, vart in (
-            ('sece_betucsere_itelet.tsv', 'G0093', 'אַוָּה', ('kimaradt', 'felulirta')),
+            ('sece_besorolas/dontesek.tsv', 'G0093', 'אַוָּה', ('kimaradt', 'felulirta')),
             ('KULSO_CODEX_SECE_elso_kez_betucsere_itelet_2026-12-15.tsv', 'G0093', 'אַוָּה', ('kimaradt', 'felulirta')),
             ('THAYER_DONTESEK/elveszett_elem.tsv', 'G0080', ', ;', ('kimaradt', 'eldontetlen'))):
         r = keres(tabla, strong, ma)
