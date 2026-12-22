@@ -103,18 +103,20 @@ def ir(ut, gyoker, sorok, jegy, ki_mappa):
     bdb = [s for s in sorok if s.lanc in BDB_LANCOK and s.osztaly in ('bevitt', 'hianyzo')]
     ego = collections.Counter('bevitt' if v[0] == 'bevitt' else v[1] for v in egy.values() if v[2] in BDB_LANCOK)
     br = collections.Counter((s.osztaly, s.alfaj) for s in bdb)
-    tanu = [s for s in bdb if '/TANU_meres/' in s.tabla]
+    tanu = [s for s in bdb if '/TANU_meres/' in s.tabla and s.elofajta == 'hiba']
     tr = collections.Counter((s.osztaly, s.alfaj) for s in tanu)
+    tanu_egyeb = sum(1 for s in bdb if '/TANU_meres/' in s.tabla and s.elofajta != 'hiba')
     L += ['', '## 6. BDB (a KI23.5 bemenete)', '', prov % 'bdb_igehely és bdb_szorend lánc, bevitt + hianyzo', '',
           'BDB-láncok: %d bevitelre való sor; részben (javítórétegben bent, a nyers adat rossz) %d, nincs bevíve %d, nem '
           'mérhető %d, bevitt %d. Egyedi helyen: részben %d, nincs bevíve %d, nem mérhető %d, bevitt %d.'
           % (len(bdb), br[('hianyzo', 'reszben')], br[('hianyzo', 'nincs_bevive')], br[('hianyzo', 'nem_merheto')],
              br[('bevitt', '')] + br[('bevitt', E.ADATBAN)], ego['reszben'], ego['nincs_bevive'], ego['nem_merheto'],
              ego['bevitt']), '',
-          'Ebből a KI22.9 kéttanús lista (`TANU_meres/`, a D56 szerint beírható sorok) %d sora: részben %d, nincs bevíve '
-          '%d, nem mérhető %d, bevitt %d. A soronkénti lista: `sorok.tsv`, `osztaly=hianyzo`, `ok=nincs_bevive`.'
+          'Ebből a KI22.9 kéttanús lista (`TANU_meres/`) beírhatónak ítélt (D56) sora %d: részben %d, nincs bevíve %d, '
+          'nem mérhető %d, bevitt %d. (A lista nem beírható sorai közül %d van javítórétegben bent.) A soronkénti lista: '
+          '`sorok.tsv`, `osztaly=hianyzo`, `ok=nincs_bevive`.'
           % (len(tanu), tr[('hianyzo', 'reszben')], tr[('hianyzo', 'nincs_bevive')], tr[('hianyzo', 'nem_merheto')],
-             tr[('bevitt', '')] + tr[('bevitt', E.ADATBAN)]), '',
+             tr[('bevitt', '')] + tr[('bevitt', E.ADATBAN)], tanu_egyeb), '',
           '## 7. Táblánként', '', 'Teljes oszlopkészlet (alfajok, okkódok, rétegenkénti J/R/H/-): `osszesito.tsv`.', '']
     cs = collections.OrderedDict((j['fajl'], []) for j in elsz)
     for s in sorok:
@@ -188,12 +190,14 @@ def gyujto_szakasz(ki_mappa, prov):
     with open(ut, encoding='utf-8') as f:
         fej = f.readline().lstrip('# ').strip()
     gs = E.tsv_dict(ut)
-    at = collections.Counter(('%s/%s' % (g['fo_osztaly'], g['fo_ok']), '%s/%s' % (g['gyujto_osztaly'], g['gyujto_ok']))
+    at = collections.Counter(('%s/%s' % (g['fo_osztaly'], g['fo_ok']), '%s/%s' % (g['gyujto_osztaly'], g['gyujto_ok']),
+                              ''.join(g['fo_' + n] for n in E.RETEGEK), ''.join(g['gyujto_' + n] for n in E.RETEGEK))
                              for g in gs)
     return ['', '## Gyűjtőág (külön; a fő szám a main-é)', '',
             'A versszámozás-lánc (KI23.13) csak a gyűjtőágon van. A BDB-láncok mérendő sorai ott is mérve: %s. A lánc '
             'saját ítélettáblája (`naplok/BEOLVASZTAS/versszam/itelet.tsv`) nincs a mainen, nincs elszámolva.' % fej, ''] \
-        + tabla(['osztály a mainen', 'osztály a gyűjtőágon', 'sor'], [[a, b, n] for (a, b), n in at.most_common()])
+        + tabla(['osztály a mainen', 'osztály a gyűjtőágon', 'rétegek a mainen (angol, magyar, cikk, olvasó)',
+                 'rétegek a gyűjtőágon', 'sor'], [list(k) + [n] for k, n in at.most_common(20)])
 
 
 def kerdesek(gyoker, sorok, jegy):

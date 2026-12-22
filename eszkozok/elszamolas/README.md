@@ -82,5 +82,7 @@ ellenőrzi, hogy a számláló látja őket. Új felismerési hibánál előszö
 - A „-” csak ott áll, ahol a réteg az adatot nem jeleníti meg (LSJ a cikkben, magyar nyelvű javítás az angolban,
   generátor-/próza-lelet az adatrétegekben).
 - A mérő a darabszámot a szócikkben nézi, a kiadott lapot nem méri (KI22.2 korlátai).
+- A nyers héber BDB a maqafot rafe-jellel kódolja: a maqafos `ma` alak a nyers rétegben nem található (H).
+- Az LXX-címke ítéletek adatellenőrzése a `konkordancia/LXX_OS` (lemma, Strong) párjait nézi (N249).
 - A K54 (számláló) ítéletek lap/sor kulcsa a lap változásával elcsúszhat, ezért duplikátum maradhat.
 - A K47 / tm7 minták `R`/`H`/`N` jele `rossz`/`helyes`/`nem eldönthető` olvasattal szerepel (a táblákban nincs jelmagyarázat).

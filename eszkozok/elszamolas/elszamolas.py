@@ -427,11 +427,31 @@ def adat_glossza(s, ctx):
     return 'H', 'a glossza se a régi, se a javasolt: %s' % van, None
 
 
+def lxx_os_parok(ctx):
+    """{(lemma, Strong-szám)} a konkordancia/LXX_OS tábláiból."""
+    if 'lxx' not in ctx._m:
+        d, mappa = set(), ctx.ut('konkordancia/LXX_OS')
+        for nev in sorted(os.listdir(mappa)) if os.path.isdir(mappa) else []:
+            if nev.endswith('.tsv'):
+                fej, sorok = tsv_tabla(os.path.join(mappa, nev))
+                if 'lemma' not in fej or 'strong' not in fej:      # összesítő tábla a mappában
+                    continue
+                i_l, i_s = fej.index('lemma'), fej.index('strong')
+                d.update((m[i_l], m[i_s]) for _n, m in sorok if len(m) > max(i_l, i_s))
+        ctx._m['lxx'] = d
+    return ctx._m['lxx']
+
+
 def adat_lxx_strong(s, ctx):
-    d = {(r.get('hibas_strong'), r.get('helyes_strong')) for r in ctx.tabla('adat/lxx_strong_javitas.tsv')}
-    if (s.ma, s.helyes) in d:
-        return 'J', 'van javítósor %s -> %s' % (s.ma, s.helyes), None
-    return 'R', 'nincs javítósor %s -> %s' % (s.ma, s.helyes), None
+    """`lxx_os_hiba`: az LXX_OS ad rossz Strong-számot (N249); a javítás az LXX_OS-ban látszik."""
+    d = lxx_os_parok(ctx)
+    lemma = s.cellak.get('lxx_os_lemma', '')
+    if not d or not lemma:
+        return 'H', 'az LXX_OS vagy a lemma nem olvasható', None
+    rossz = (lemma, s.ma.lstrip('G').lstrip('0'))
+    if rossz in d:
+        return 'R', 'az LXX_OS-ban a %s lemma még %s' % (lemma, s.ma), None
+    return 'J', 'az LXX_OS-ban a %s lemma már nem %s' % (lemma, s.ma), None
 
 
 def adat_karoli_vers(s, ctx):
@@ -990,9 +1010,12 @@ def main(argv=None):
     if a.gyujto:
         sha, parok = gyujto_meres(sorok, jegy, prof, a.gyujto, naplo=lambda m: print(m, flush=True))
         elter = [[f.tabla, cella(f.sorkulcs()), f.osztaly, f.alfaj] + list(f.retegek) + [g.osztaly, g.alfaj]
-                 + list(g.retegek) for f, g in parok if (f.osztaly, f.alfaj) != (g.osztaly, g.alfaj)]
+                 + list(g.retegek) for f, g in parok
+                 if (f.osztaly, f.alfaj, list(f.retegek)) != (g.osztaly, g.alfaj, list(g.retegek))]
+        osztaly = sum(1 for f, g in parok if (f.osztaly, f.alfaj) != (g.osztaly, g.alfaj))
         ir_tsv(os.path.join(ki, 'gyujto.tsv'), [
-            ['# gyűjtőág: %s %s; mért sor: %d; eltérő osztályú: %d' % (a.gyujto, sha[:9], len(parok), len(elter))],
+            ['# gyűjtőág: %s %s; mért sor: %d; eltérő osztályú: %d; eltérő osztályú vagy rétegű: %d'
+             % (a.gyujto, sha[:9], len(parok), osztaly, len(elter))],
             ['tabla', 'sorkulcs', 'fo_osztaly', 'fo_ok', 'fo_angol', 'fo_magyar', 'fo_cikk', 'fo_olvaso',
              'gyujto_osztaly', 'gyujto_ok', 'gyujto_angol', 'gyujto_magyar', 'gyujto_cikk', 'gyujto_olvaso']] + elter)
     import proba
