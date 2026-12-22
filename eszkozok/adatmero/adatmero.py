@@ -47,8 +47,8 @@ import thayer_belso as tb  # noqa: E402
 FEJLEC = ['ok_id', 'jel', 'szotar', 'strong', 'szakasz', 'kulcs', 'alak', 'hely', 'allapot', 'biro', 'tanu',
           'proveniencia']
 OSSZ_FEJLEC = ['ok_id', 'forras', 'meres', 'hiba', 'jelolt', 'nyitott', 'nem_hiba', 'kivetel', 'elavult_kivetel',
-               'reszletezve', 'megjegyzes', 'bemenet_hash', 'proveniencia']
-THAYER_OSSZ_FEJLEC = ['jel', 'sorok', 'egyedi_strong', 'egyedi_szakasz', 'jelolt', 'nem_hiba', 'nyitott',
+               'besorolt', 'reszletezve', 'megjegyzes', 'bemenet_hash', 'proveniencia']
+THAYER_OSSZ_FEJLEC = ['jel', 'sorok', 'egyedi_strong', 'egyedi_szakasz', 'jelolt', 'nem_hiba', 'nyitott', 'besorolt',
                       'megjegyzes', 'proveniencia']
 PROV = 'eszkozok/adatmero/adatmero.py (fejléc)'
 ADAT_MAPPA = os.path.join('naplok', 'ADATMERO_meres')
@@ -219,9 +219,9 @@ def _ossz(ok, forras, sorok, meres='MERT', reszletezve='igen', megjegyzes='', el
     c = collections.Counter(s['allapot'] for s in sorok)
     r = {'ok_id': ok, 'forras': forras, 'meres': meres, 'hiba': c['hiba'], 'jelolt': c['jelolt'],
          'nyitott': c['nyitott'], 'nem_hiba': c['nem_hiba'], 'kivetel': c['kivetel'], 'elavult_kivetel': elavult,
-         'reszletezve': reszletezve, 'megjegyzes': megjegyzes}
+         'besorolt': c['besorolt'], 'reszletezve': reszletezve, 'megjegyzes': megjegyzes}
     if meres != 'MERT':
-        for k in ('hiba', 'jelolt', 'nyitott', 'nem_hiba', 'kivetel', 'elavult_kivetel'):
+        for k in ('hiba', 'jelolt', 'nyitott', 'nem_hiba', 'kivetel', 'elavult_kivetel', 'besorolt'):
             r[k] = ''
     r.update(felul)
     return r
@@ -728,7 +728,15 @@ class Meres:
             c = collections.Counter(s['allapot'] for s in l)
             ki.append({'jel': jel, 'sorok': len(l), 'egyedi_strong': len({s['strong'] for s in l}),
                        'egyedi_szakasz': len({(s['strong'], s['szakasz']) for s in l}), 'jelolt': c['jelolt'],
-                       'nem_hiba': c['nem_hiba'], 'nyitott': c['nyitott'], 'megjegyzes': megj.get(jel, '')})
+                       'nem_hiba': c['nem_hiba'], 'nyitott': c['nyitott'], 'besorolt': c['besorolt'],
+                       'megjegyzes': megj.get(jel, '')})
+        for nev in tb.SZABALYOK_BESOROL + (tb.SZABALY_JELOL,):
+            l = [s for s in sorok if s['tanu'].endswith('szabaly: ' + nev)]
+            c = collections.Counter(s['allapot'] for s in l)
+            ki.append({'jel': 'szabaly/' + nev, 'sorok': len(l), 'egyedi_strong': len({s['strong'] for s in l}),
+                       'egyedi_szakasz': len({(s['strong'], s['szakasz']) for s in l}), 'jelolt': c['jelolt'],
+                       'nem_hiba': c['nem_hiba'], 'nyitott': c['nyitott'], 'besorolt': c['besorolt'],
+                       'megjegyzes': 'a sorok a jelek soraiban is szerepelnek (nem adandó hozzá)'})
         return ki
 
     def ir(self, ts=None, cel=None):
@@ -794,6 +802,8 @@ def _nyomtat(m, okok):
             continue
         print('%s: %shiba=%s jelolt=%s nyitott=%s nem_hiba=%s kivetel=%s  [%s] %.1f s' % (
             ok, '' if o['meres'] == 'MERT' else o['meres'] + ' ', o['hiba'], o['jelolt'], o['nyitott'], o['nem_hiba'], o['kivetel'], o['forras'], m.ido[ok]))
+        if o['besorolt']:
+            print('    besorolt=%s (szabály szerint, a sor megmaradt)' % o['besorolt'])
         if o['megjegyzes']:
             print('    ' + o['megjegyzes'])
 

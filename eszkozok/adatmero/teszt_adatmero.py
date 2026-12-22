@@ -114,6 +114,20 @@ def proba_szabalyok():
     allit(tb.heber_alak_allapot(None) == 'jelolt' and tb.heber_alak_allapot('NEM_HIBA') == 'nem_hiba'
           and tb.heber_alak_allapot('NYITOTT') == 'nyitott', 'héber: az ítélet állapota')
 
+    # KI23.14: a négy szabály
+    ts_ = {'Mt 1:2': {'G0001'}}
+    lxx_ = {'Zsolt 23:1': ({7}, set())}
+    b = lambda o, st, hely: tb.szabaly_besorolas(o, st, hely, ts_, {'G0001'}, {}, lxx_)
+    allit(b('nem_usz_hiv/osz_lxx_ott', 'G0007', 'Zsolt 22:1') == ('besorolt', 'lxx_igazolt'), 'szabály: LXX igazolt')
+    allit(b('nem_usz_hiv/osz_lxx_nincs_ott', 'G0007', 'Zsolt 22:1') == ('besorolt', 'zsoltar_szamozas'),
+          'szabály: zsoltár eggyel később')
+    allit(b('nem_usz_hiv/osz_lxx_nincs_ott', 'G0007', 'Zsolt 23:1') == ('jelolt', ''), 'szabály: zsoltár nincs')
+    allit(b('nem_usz_hiv/osz_lxx_nincs_ott', 'G0007', 'Jer 22:1') == ('jelolt', ''), 'szabály: csak zsoltár')
+    allit(b('usz_hiv_szo_nincs', 'G9999', 'Mt 1:1') == ('besorolt', 'strong_nincs_tagnt'), 'szabály: Strong nincs')
+    allit(b('usz_hiv_szo_nincs', 'G0001', 'Mt 1:1') == ('jelolt', 'szomszed_vers'), 'szabály: szomszéd csak jelöl')
+    allit(b('usz_hiv_szo_nincs', 'G0001', 'Mt 1:9') == ('jelolt', ''), 'szabály: nem szomszéd')
+    allit(b('gorog_ismeretlen', 'G9999', 'x') == ('jelolt', ''), 'szabály: görög alakra nincs')
+
 
     # L11: a két jel szabálya
     jav = 'a héber Biblia nem dönt: gépi javítás nincs (DT445); a szabály javaslata: '

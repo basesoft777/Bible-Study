@@ -7,7 +7,8 @@ Thayer.lexicon) nem. A jelek a tervező lekérdezéseit követik (KI22_1_tervezo
 `nyersjel_meres.py` szabálya, a héber alak a `folt_szamlalo.py` `thayer_ocr_jeloltek` szabálya (importtal).
 
 Jelek: usz_hiv_szo_nincs, nem_usz_hiv/<alosztály>, gorog_ismeretlen, kieso_elem/<minta>, zarojel_paratlan,
-filemon_filippi, heber_alak/<típus>. Minden találat `jelolt`, kivéve amit ítélettábla lezárt.
+filemon_filippi, heber_alak/<típus>. Minden találat `jelolt`, kivéve amit ítélettábla lezárt vagy a
+`szabaly_besorolas` `besorolt` állapotba tett (a sor megmarad).
 
 A tiszta függvények (`hivatkozas_osztaly`, `gorog_tokenek`, `gorog_ismeretlen`, `kieso_talalatok`,
 `zarojel_paratlan`, `filemon_jelolt`, `heber_alak_allapot`) kis, mesterséges bemeneten is próbálhatók.
@@ -115,6 +116,38 @@ def hivatkozas_osztaly(r, ts, lemmak, lxx, usz_konyvek):
     if int(st[1:]) in strongok or lemmak.get(st, set()) & tovek:
         return 'nem_usz_hiv/osz_lxx_ott'
     return 'nem_usz_hiv/osz_lxx_nincs_ott'
+
+
+# Szabály szerinti besorolás (F241 KI23.14, D61). A sor nem törlődik: `besorolt` állapotot és a `tanu` mezőben a
+# szabály nevét kapja. A mért pontosság: naplok/THAYER_BELSO_meres/SZABALY_naplo.md. A szomszéd vers kb. fele véletlen,
+# ezért az csak megjegyzés, az állapot `jelolt` marad. Görög alakra nincs szabály.
+SZABALYOK_BESOROL = ('lxx_igazolt', 'zsoltar_szamozas', 'strong_nincs_tagnt')
+SZABALY_JELOL = 'szomszed_vers'
+
+
+def _eltol(vers, fejezet, v):
+    m = re.match(r'(.+) (\d+):(\d+)$', vers)
+    return '%s %d:%d' % (m.group(1), int(m.group(2)) + fejezet, int(m.group(3)) + v) if m else ''
+
+
+def _lxx_ben(vers, strong, lemmak, lxx):
+    l = lxx.get(vers)
+    return bool(l) and (int(strong[1:]) in l[0] or bool(lemmak.get(strong, set()) & l[1]))
+
+
+def szabaly_besorolas(osztaly, strong, hely, ts, tagnt_strongok, lemmak, lxx):
+    """(állapot, szabálynév vagy ''). `tagnt_strongok`: a TAGNT-ben bárhol álló Strong-számok halmaza."""
+    if osztaly == 'nem_usz_hiv/osz_lxx_ott':
+        return 'besorolt', 'lxx_igazolt'
+    if osztaly == 'nem_usz_hiv/osz_lxx_nincs_ott' and hely.startswith('Zsolt ') and _lxx_ben(
+            _eltol(hely, 1, 0), strong, lemmak, lxx):
+        return 'besorolt', 'zsoltar_szamozas'
+    if osztaly == 'usz_hiv_szo_nincs':
+        if strong not in tagnt_strongok:
+            return 'besorolt', 'strong_nincs_tagnt'
+        if any(strong in ts.get(_eltol(hely, 0, d), ()) for d in (-1, 1)):
+            return 'jelolt', SZABALY_JELOL
+    return 'jelolt', ''
 
 
 # --- beolvasás -----------------------------------------------------------------------------------------------------
@@ -238,6 +271,7 @@ def meres(tar, gy, folt):
     usz = usz_konyvek(tar, gy)
     vt = vers_hivatkozasok(tar, gy)
 
+    tagnt_strongok = set().union(*ts.values()) if ts else set()
     igazolt = 0
     for r in vt:
         o = hivatkozas_osztaly(r, ts, lemmak, lxx, usz)
@@ -247,7 +281,10 @@ def meres(tar, gy, folt):
         hely = r['karoli_vers'] or '%s %s:%s' % (r['konyv'], r['fejezet'], r['vers'])
         kulcs = '%s sz%s #%s %s' % (r['strong'], r['szakasz'], r['sorszam'], hely)
         tanu = 'TAGNT: %d Strong a versben' % len(ts[r['karoli_vers']]) if r['karoli_vers'] in ts else ''
-        ki.append(_sor(o, r['strong'], 'sz' + r['szakasz'], kulcs, hely, hely, 'jelolt',
+        allapot, nev = szabaly_besorolas(o, r['strong'], hely, ts, tagnt_strongok, lemmak, lxx)
+        if nev:
+            tanu = '; '.join(x for x in (tanu, 'szabaly: ' + nev) if x)
+        ki.append(_sor(o, r['strong'], 'sz' + r['szakasz'], kulcs, hely, hely, allapot,
                        'TAGNT_kivonat' if o == 'usz_hiv_szo_nincs' else 'TAGNT_kivonat+LXX_OS', tanu))
     extra['hivatkozas_osszes'] = len(vt)
     extra['hivatkozas_igazolt'] = igazolt
