@@ -235,8 +235,8 @@ class SzkriptTeszt(unittest.TestCase):
         self.assertEqual(ki['hivasok'], [], 'hibánál egyetlen alágens sem indul')
 
     def test_meta_literal(self):
-        with open(SZKRIPT, encoding='utf-8') as f:
-            szoveg = f.read()
+        with open(SZKRIPT, encoding='utf-8', newline='') as f:
+            szoveg = f.read().replace('\r\n', '\n')
         self.assertTrue(szoveg.startswith('export const meta = {'))
         meta = szoveg.split('\n}\n', 1)[0]
         for tilos in ('${', '...', 'Date', 'Math.random'):
