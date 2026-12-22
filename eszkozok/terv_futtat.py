@@ -68,11 +68,12 @@ SZALAK = {
     '241': {
         'idezet': 'a szerkesztő, 2026-12-19: „Igen, elfogadom” (a kiadásig vezető terv, naplok/F241_IRANYITAS.md D40)',
         'terv': 'naplok/F241_KIADASI_TERV_2026-12-19.md',
+        'iranyitas': 'naplok/F241_IRANYITAS.md',   # a D-tételek helye: a lépés saját szerkesztői mondata innen jön
     },
 }
 
 # a modell_szerepek.json `ajanlott` családneve -> a start_session `model` mezőjének teljes neve
-MODELL_NEVEK = {'opus': 'claude-opus-5-5', 'sonnet': 'claude-sonnet-5-5', 'haiku': 'claude-haiku-5-5'}
+MODELL_NEVEK = {'opus': 'claude-opus-5-6', 'sonnet': 'claude-sonnet-5-6', 'haiku': 'claude-haiku-5-5'}
 EFFORT_SORREND = ('low', 'medium', 'high', 'xhigh', 'max')
 
 KESZENLET_SOR = 'Várj a kapitány jelére; addig csak olvasol.'
@@ -789,6 +790,60 @@ def effort_szamol(s, szerep_sor_, szerzodes=None):
     return effort
 
 
+IDEZET_MINTA = re.compile(r'a szerkesztő, (\d{4}-\d{2}-\d{2}): „([^”]+)”')
+D_MINTA = re.compile(r'(?<![\w-])D(\d+)\b')
+ALAP_IDEZET_MAX = 110   # a szó szerinti mondatból ennyi karakterig, mondathatáron; a prompt hosszkorlátja miatt
+
+
+def _rovid_idezet(szoveg):
+    """A szó szerinti idézet első mondata(i) legfeljebb ALAP_IDEZET_MAX karakterig; vágásnál `…` jelzi."""
+    szoveg = ' '.join(szoveg.split())
+    if len(szoveg) <= ALAP_IDEZET_MAX:
+        return szoveg
+    vege = max((m.end() for m in re.finditer(r'[.!?](?=\s)', szoveg[:ALAP_IDEZET_MAX + 1])), default=0)
+    return (szoveg[:vege] if vege else szoveg[:ALAP_IDEZET_MAX].rsplit(' ', 1)[0]) + ' …'
+
+
+def d_tetel_idezet(gyoker, iranyitas, szam):
+    """(dátum, idézet) a `### D<szam> — … (a szerkesztő, <dátum>)` tétel első `szó szerint: „…”` mondatából; None, ha nincs."""
+    try:
+        with open(os.path.join(gyoker, *iranyitas.split('/')), encoding='utf-8') as fi:
+            sorok = fi.read().split('\n')
+    except (OSError, UnicodeDecodeError):
+        return None
+    fej = re.compile(r'###\s+D%s\s+—' % szam)
+    for i, sor_ in enumerate(sorok):
+        if not fej.match(sor_):
+            continue
+        datum = re.search(r'(\d{4}-\d{2}-\d{2})\)\s*$', sor_)
+        for x in sorok[i + 1:]:
+            if x.startswith('### '):
+                break
+            m = re.search(r'szó szerint[^„]{0,40}„([^”]+)”', x)
+            if m and datum:
+                return datum.group(1), m.group(1)
+        return None
+    return None
+
+
+def alap_szoveg(f, s):
+    """Az `alap:` sor idézete a lépés saját szerkesztői mondatából: (1) a `hivatkozas` mező `a szerkesztő, <dátum>: „…”`
+    idézete; (2) az első D-hivatkozás tételének szó szerinti mondata a szál irányítási naplójából; (3) ennek híján a szál
+    konstans (D40) mondata."""
+    konst = SZALAK[s['szal']]
+    hiv = s.get('hivatkozas', '')
+    m = IDEZET_MINTA.search(hiv)
+    if m:
+        return 'a szerkesztő, %s: „%s”' % (m.group(1), _rovid_idezet(m.group(2)))
+    iranyitas = konst.get('iranyitas')
+    d = D_MINTA.search(hiv)
+    if iranyitas and d:
+        talalt = d_tetel_idezet(f.gyoker, iranyitas, d.group(1))
+        if talalt:
+            return 'a szerkesztő, %s: „%s” (%s D%s)' % (talalt[0], _rovid_idezet(talalt[1]), iranyitas, d.group(1))
+    return konst['idezet']
+
+
 def terv_fajl(s):
     """A lépés tervfájlja: a `hivatkozas` mező első `naplok/…TERV….md` eleme; ennek híján a szál konstans terve."""
     m = TERV_MINTA.search(s.get('hivatkozas', ''))
@@ -818,7 +873,7 @@ def indito_mezok(f, s, szerepek, cimzett, most, szerzodesek=None, kozos=None, ke
     lapgen = 'igen' if LAPGEN_MINTA.search(s['kesz_merce']) else 'nem'
     leiras = s['leiras'] if s['leiras'][-1:] in '.!?…' else s['leiras'] + '.'
     sorok = [
-        'alap: %s; a lépés: %s %s (%s).' % (konst['idezet'], szal, lepes, TABLA),
+        'alap: %s; a lépés: %s %s (%s).' % (alap_szoveg(f, s), szal, lepes, TABLA),
         'Szerep: %s, kért modell %s — első lépés a CLAUDE.md modell-ellenőrzése.' % (szerep, model),
         'Címzett: minden KÉRDÉS/ÁLLAPOT/KÉSZ ide megy: %s. Az üzenet alakja: MUNKAMENET.md „Alágens-brief, visszajelzés és üzenet az '
         'orkesztrátornak”; a tartalmi kérdés az indítóé.' % cimzett,
@@ -1082,7 +1137,7 @@ def taskindito_mezok(f, s, gazda, mind, sorok, szerepek, cimzett, most, keszenle
     if csere and csere['csere_pont']:
         kontextus += ' Csere-pont (becslés): a %s után; az utódé: %s.' % (csere['csere_pont'], taskok_felirat(csere['utod']))
     sorok_ = [
-        'alap: %s; a lépés: %s %s (%s).' % (SZALAK[szal]['idezet'], szal, lepes, TABLA),
+        'alap: %s; a lépés: %s %s (%s).' % (alap_szoveg(f, s), szal, lepes, TABLA),
         'Szerep: %s, kért modell %s — első lépés a CLAUDE.md modell-ellenőrzése.' % (gazda, model),
         'Címzett: minden KÉRDÉS/ÁLLAPOT/KÉSZ ide megy: %s.' % cimzett,
         'Munkafa: taskonként új ág origin/main-ről, egymásra rakva: %s-…%s; %s; a fő munkafában nem szerkesztesz.'
