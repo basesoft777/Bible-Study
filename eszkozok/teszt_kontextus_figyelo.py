@@ -396,6 +396,45 @@ class KuszobTeszt(unittest.TestCase):
         finally:
             os.environ.pop(kf.VALASZ_VALTOZO, None)
 
+    def test_alagens_valasz(self):
+        """F241 D54 (KU12.7): Agent/Task válasz 4000 karakter fölött jelez, alatta nem; más eszköz nem; az env felülírja."""
+        os.environ.pop(kf.ALAGENS_VALTOZO, None)
+        os.environ.pop(kf.VALASZ_VALTOZO, None)
+
+        def ctx(eszkoz, hossz):
+            ki = kf.futtat({'tool_name': eszkoz, 'tool_response': 'a' * hossz, 'hook_event_name': 'PostToolUse'})
+            return json.loads(ki)['hookSpecificOutput']['additionalContext'] if ki else None
+        try:
+            self.assertEqual(kf.alagens_kuszob(), 4000)
+            self.assertIsNone(ctx('Agent', 4000))
+            self.assertIn('Nagy alügynök-válasz (4001 karakter)', ctx('Agent', 4001))
+            self.assertIn('Nagy alügynök-válasz (5000 karakter)', ctx('Task', 5000))
+            # nem szöveges válasz JSON-szerializálva
+            ki = kf.futtat({'tool_name': 'Agent', 'tool_response': {'k': 'b' * 5000}})
+            self.assertIn('Nagy alügynök-válasz', json.loads(ki)['hookSpecificOutput']['additionalContext'])
+            # nem alügynök eszköz: 4000 fölött, 40000 alatt nincs jelzés
+            self.assertIsNone(ctx('Bash', 5000))
+            self.assertIsNone(ctx('Read', 39000))
+            self.assertIsNone(kf.futtat({'tool_response': 'a' * 5000}))  # tool_name nélkül sem
+            # 40000 fölött az általános jelzés változatlan, alügynöknél mindkettő egy üzenetben
+            self.assertIn('Nagy eszközválasz (40001', ctx('Bash', 40001))
+            kettos = ctx('Agent', 40001)
+            self.assertIn('Nagy alügynök-válasz', kettos)
+            self.assertIn('Nagy eszközválasz', kettos)
+            # az env felülírja
+            os.environ[kf.ALAGENS_VALTOZO] = '100'
+            self.assertEqual(kf.alagens_kuszob(), 100)
+            self.assertIsNone(ctx('Agent', 100))
+            self.assertIn('(101 karakter)', ctx('Agent', 101))
+            os.environ[kf.ALAGENS_VALTOZO] = '10000'
+            self.assertIsNone(ctx('Agent', 9999))
+            # hibás vagy nem pozitív érték: alap
+            for hibas in ('', 'abc', '0', '-5', '1.5e3'):
+                os.environ[kf.ALAGENS_VALTOZO] = hibas
+                self.assertEqual(kf.alagens_kuszob(), 4000, hibas)
+        finally:
+            os.environ.pop(kf.ALAGENS_VALTOZO, None)
+
     def test_valasz_es_kontextus_egy_uzenetben(self):
         with tempfile.TemporaryDirectory() as d:
             sid = 'teszt-vk-%d' % os.getpid()
