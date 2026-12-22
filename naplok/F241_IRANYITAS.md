@@ -524,7 +524,7 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 
 ### D58 — éjszakai menet (a szerkesztő, 2026-12-22)
 - **Döntés** (szó szerint: „Éjszaka automata üzemmód kell. Tehát a gazdáknak és a kapitányoknak auto meg kell nyilniuk . Auto = maguktól -nem tudok jóváhagyást adni , csak most előre”; „Ha lehet több vps-en induljon”; „Ha a feltételek készek , induljon a feladat.”; a kérdésre, hogy mehet-e a KI22.3 Workflow-futása (kb. 4,3 USD listaáron, előfizetésből), az E26 ellenőrzés gyorsítása külön PR-ban, és a kapitány cseréje az utódjára: „mehet”).
-- **Végrehajtás:** a KI22.3 (helyi), a KI22.11, a KI22.6 és a KI23.2 (VPS) várakozó módban fut; az utóbbi hármat az app csak a szerkesztő kapitányi sessionben írt szavára („induljon a többi us”) engedte elindítani, tehát a további éjszakai indításhoz is ott írt szó kell; az E26-gyorsítás alágensben készül; az új szálak alapból a VPS-en.
+- **Végrehajtás:** a KI22.3 (helyi), a KI22.11, a KI22.6 és a KI23.2 (VPS) várakozó módban fut; az utóbbi hármat az app csak a szerkesztő kapitányi sessionben írt szavára („induljon a többi us”) engedte elindítani, tehát a további éjszakai indításhoz is ott írt szó kell; az E26-gyorsítás alágensben készül; az új szálak alapból a VPS-en. A KI22.3 egyszeri Workflow-futását a szerkesztő a „KI22.3 Workflow mehet” mondattal hagyta jóvá (2026-12-22); második futás nem indítható.
 
 ## Nyitott kérdések
 
