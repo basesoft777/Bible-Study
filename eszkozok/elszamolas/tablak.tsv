@@ -1,0 +1,707 @@
+fajl	besorolas	profil	rang	szulo	iteletsor	ok
+adat/dontes_hatas.tsv	kizart					projekt- és szerkesztői döntések naplója, nem adatítélet
+adat/jeloltek.tsv	kizart					motívum- és témajelölt-döntés (saját kapuval, jelolt.py), nem javításítélet
+adat/karoli_modern/helyesiras_hunspell.tsv	kizart					gépi helyesírás-minősítés (hunspell), nem ítélet
+adat/lap_befagyasztas.tsv	kizart					nyilvántartás (lap-befagyasztás, hibaszám-kivétel, sablonmondat), nem ítélet
+adat/lap_hibaszam_kivetelek.tsv	kizart					nyilvántartás (lap-befagyasztás, hibaszám-kivétel, sablonmondat), nem ítélet
+adat/lapgen_sablonok.tsv	kizart					nyilvántartás (lap-befagyasztás, hibaszám-kivétel, sablonmondat), nem ítélet
+adat/lxx_dontesek.tsv	kizart					projekt- és szerkesztői döntések naplója, nem adatítélet
+adat/pontcim_itelet.tsv	elszamolt	pont_adat	30			
+adat/sece_betucsere_itelet.tsv	elszamolt	sece_alap	15			
+adat/sece_homonim_itelet.tsv	elszamolt	hom_alap	25			
+adat/tematikus_temak.tsv	kizart					motívum- és témajelölt-döntés (saját kapuval, jelolt.py), nem javításítélet
+adat/thayer_aranyminta.tsv	kizart					vak aranyminta az illesztő mércéje, nem javítólista
+adat/thayer_ocr_itelet.tsv	elszamolt	thayer_ocr	10			
+f172/ellenor/bemenet/kulso_1Móz_7.txt	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/ellenor/bemenet/kulso_2Kir_10.txt	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/ellenor/bemenet/kulso_ApCsel_12.txt	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/ellenor/bemenet/kulso_Ez_43.txt	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/ellenor/bemenet/kulso_Jel_19.txt	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/ellenor/bemenet/kulso_Péld_3.txt	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/ellenor/bemenet/kulso_Róm_1.txt	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/ellenor/valasz/kulso_1Móz_7.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/ellenor/valasz/kulso_2Kir_10.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/ellenor/valasz/kulso_ApCsel_12.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/ellenor/valasz/kulso_Ez_43.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/ellenor/valasz/kulso_Jel_19.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/ellenor/valasz/kulso_Péld_3.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/ellenor/valasz/kulso_Róm_1.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/itelet_par.tsv	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso/elteres_itelet.tsv	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso/kulso_eredmeny.tsv	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/KODKONYV.md	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/batchek.tsv	kizart					futás- és költségnapló
+f172/kulso_biralo/diagnosztika_gemini.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/egyezes.tsv	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/elteresek.tsv	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/futasnaplo.tsv	kizart					futás- és költségnapló
+f172/kulso_biralo/futtatas.txt	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini/valasz/koteg_001.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/elvetett/koteg_004_7T093858.txt	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/elvetett/koteg_015_7T093858.txt	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/elvetett/koteg_016_7T093858.txt	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/elvetett/koteg_022_7T093858.txt	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/elvetett/koteg_024_7T093858.txt	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/elvetett/koteg_036_7T093858.txt	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/elvetett/koteg_041_7T093858.txt	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/elvetett/koteg_069_7T093858.txt	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/itelet_par.tsv	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/meres_eredmeny.tsv	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_001.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_002.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_003.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_004.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_005.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_006.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_007.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_008.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_009.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_010.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_011.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_012.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_013.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_014.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_015.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_016.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_017.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_018.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_019.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_020.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_021.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_022.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_023.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_024.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_025.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_026.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_027.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_028.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_029.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_030.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_031.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_032.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_033.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_034.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_035.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_036.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_037.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_038.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_039.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_040.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_041.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_042.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_043.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_044.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_045.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_046.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_047.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_048.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_049.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_050.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_051.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_052.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_053.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_054.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_055.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_056.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_057.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_058.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_059.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_060.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_061.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_062.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_063.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_064.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_065.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_066.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_067.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_068.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_069.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_070.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_071.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gemini_azonnali/valasz/koteg_072.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/itelet_par.tsv	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/meres_eredmeny.tsv	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_001.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_002.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_003.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_004.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_005.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_006.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_007.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_008.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_009.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_010.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_011.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_012.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_013.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_014.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_015.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_016.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_017.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_018.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_019.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_020.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_021.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_022.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_023.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_024.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_025.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_026.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_027.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_028.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_029.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_030.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_031.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_032.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_033.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_034.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_035.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_036.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_037.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_038.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_039.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_040.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_041.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_042.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_043.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_044.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_045.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_046.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_047.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_048.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_049.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_050.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_051.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_052.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_053.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_054.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_055.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_056.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_057.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_058.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_059.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_060.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_061.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_062.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_063.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_064.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_065.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_066.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_067.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_068.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_069.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_070.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_071.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/gpt_azonnali/valasz/koteg_072.json	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/harom_biralo_itelet.tsv	kizart					Károli–Strong illesztés pontosságának mintamérése (F172: modellbírálók egy illesztési futást értékelnek); nem javítólista
+f172/kulso_biralo/harom_biralo_itelet.tsv.sha256	kizart					segédfájl (nézet vagy ellenőrzőösszeg), nem ítélettábla
+naplok/ALLITAS_ANTROP-001_itelet.md	elszamolt	allitas_antrop	10			
+naplok/ALLITAS_ANTROP-001_itelet_javitas.md	elszamolt	allitas_antrop	20			
+naplok/ALLITAS_TEREMT-001_itelet.md	elszamolt	allitas_teremt	10			
+naplok/BDB_HEBER_JELOLT_itelet.tsv	elszamolt	szorend_jelolt	10			
+naplok/BDB_MARADEK_2026-12-10_jelentes.md	kizart					összefoglaló jelentés (számok, soronkénti ítélet nélkül)
+naplok/BDB_MARADEK_koltseg.tsv	kizart					költségnapló
+naplok/BDB_SZAKASZ_HU_JAVITAS_naplo.md	nem_gepi				15	illesztőhiba-ítélet szabad szövegben (F144, lezárt javítás naplója)
+naplok/BDB_SZELETELO_M2_seed100_iteletek.md	kizart					a szeletelő-kód mintaellenőrzése, nem adatítélet
+naplok/BDB_SZELETELO_M2_seed101_iteletek.md	kizart					a szeletelő-kód mintaellenőrzése, nem adatítélet
+naplok/BDB_SZELETELO_M2_seed102_iteletek.md	kizart					a szeletelő-kód mintaellenőrzése, nem adatítélet
+naplok/BIBLE_MCP_KUTATAS/kulso_eszkozok_felmeres.md	kizart					külső eszközök felmérése, nem adatítélet
+naplok/CREMER_O06_ellenorzes/ATNEZES_01.md	kizart					Cremer-OCR munkaállomány (a szótár még nincs az adatban és a lapon); az ítéletcellák üresek
+naplok/CREMER_O06_ellenorzes/ATNEZES_02.md	kizart					Cremer-OCR munkaállomány (a szótár még nincs az adatban és a lapon); az ítéletcellák üresek
+naplok/CREMER_O06_ellenorzes/ATNEZES_03.md	kizart					Cremer-OCR munkaállomány (a szótár még nincs az adatban és a lapon); az ítéletcellák üresek
+naplok/CREMER_O06_ellenorzes/ATNEZES_04.md	kizart					Cremer-OCR munkaállomány (a szótár még nincs az adatban és a lapon); az ítéletcellák üresek
+naplok/CREMER_O06_ellenorzes/ATNEZES_05.md	kizart					Cremer-OCR munkaállomány (a szótár még nincs az adatban és a lapon); az ítéletcellák üresek
+naplok/CREMER_O06_ellenorzes/ATNEZES_06.md	kizart					Cremer-OCR munkaállomány (a szótár még nincs az adatban és a lapon); az ítéletcellák üresek
+naplok/CREMER_O06_ellenorzes/ATNEZES_07.md	kizart					Cremer-OCR munkaállomány (a szótár még nincs az adatban és a lapon); az ítéletcellák üresek
+naplok/CREMER_O06_ellenorzes/ATNEZES_08.md	kizart					Cremer-OCR munkaállomány (a szótár még nincs az adatban és a lapon); az ítéletcellák üresek
+naplok/CREMER_O06_ellenorzes/ATNEZES_09.md	kizart					Cremer-OCR munkaállomány (a szótár még nincs az adatban és a lapon); az ítéletcellák üresek
+naplok/CREMER_O06_ellenorzes/ATNEZES_10.md	kizart					Cremer-OCR munkaállomány (a szótár még nincs az adatban és a lapon); az ítéletcellák üresek
+naplok/CREMER_O06_ellenorzes/ATNEZES_11.md	kizart					Cremer-OCR munkaállomány (a szótár még nincs az adatban és a lapon); az ítéletcellák üresek
+naplok/CREMER_O06_ellenorzes/ATNEZES_12.md	kizart					Cremer-OCR munkaállomány (a szótár még nincs az adatban és a lapon); az ítéletcellák üresek
+naplok/CREMER_O06_ellenorzes/ATNEZES_13.md	kizart					Cremer-OCR munkaállomány (a szótár még nincs az adatban és a lapon); az ítéletcellák üresek
+naplok/CREMER_O06_ellenorzes/sorok.tsv	kizart					Cremer-OCR munkaállomány (a szótár még nincs az adatban és a lapon); az ítéletcellák üresek
+naplok/CREMER_O1_csere.tsv	kizart					Cremer-OCR munkaállomány (a szótár még nincs az adatban és a lapon); az ítéletcellák üresek
+naplok/CREMER_O1_probafutas_i/CREMER_O1_csere.tsv	kizart					Cremer-OCR munkaállomány (a szótár még nincs az adatban és a lapon); az ítéletcellák üresek
+naplok/CREMER_O1_probafutas_ii/CREMER_O1_csere.tsv	kizart					Cremer-OCR munkaállomány (a szótár még nincs az adatban és a lapon); az ítéletcellák üresek
+naplok/ELLENOR_KAROLI_ELTERES_ITELET.md	kizart					lezárt feladat jelentése; a sorok a KAROLI_ELLENORZES_elteresek táblában
+naplok/F070_MINTAOLVASAS_2026-11-30.md	elszamolt	f070_minta	10			
+naplok/F070_nyersjel_maradek.tsv	elszamolt	f070_nyers	10			
+naplok/F102_BDB_SZELETELO_JAVITAS_naplo.md	kizart					a szeletelő-kód mintaellenőrzése, nem adatítélet
+naplok/F105_naplo.md	kizart					vak kitöltés a modellpontosság méréséhez, nem javítólista
+naplok/F105_vak_kitolto_1.tsv	kizart					vak kitöltés a modellpontosság méréséhez, nem javítólista
+naplok/F105_vak_kitolto_2.tsv	kizart					vak kitöltés a modellpontosság méréséhez, nem javítólista
+naplok/F105_vak_maqqef_kitolto_1.tsv	kizart					vak kitöltés a modellpontosság méréséhez, nem javítólista
+naplok/F105_vak_maqqef_kitolto_2.tsv	kizart					vak kitöltés a modellpontosság méréséhez, nem javítólista
+naplok/F117_itelet.tsv	elszamolt	karoli_vers	10			
+naplok/F117_meres.md	kizart					mérés-, felmérés- vagy kódellenőrzési jelentés, nem javítandó adatsorok ítélete
+naplok/F117_minta.md	kizart					mérés-, felmérés- vagy kódellenőrzési jelentés, nem javítandó adatsorok ítélete
+naplok/F117_szoveg_osszevetes.tsv	kizart					gépi versmegfeleltetés-összevetés; a kézi ítélet az F117_itelet táblában
+naplok/F11_S2_attoltes.tsv	kizart					motívumadat kitöltése / hatóköre, nem javításítélet
+naplok/F11_T3_kitoltes.tsv	kizart					motívumadat kitöltése / hatóköre, nem javításítélet
+naplok/F121_ALVIL_forditas_bukottak.tsv	elszamolt	glossza_bukott_alvil	10			
+naplok/F121_GLOSSZA_FORDITAS_bukottak.tsv	elszamolt	glossza_bukott	10			
+naplok/F123_ALVIL_E4_bdb_hatokor.tsv	kizart					motívumadat kitöltése / hatóköre, nem javításítélet
+naplok/F123_U1_HAMART-001_jelolt_sorok.tsv	kizart					motívumadat kitöltése / hatóköre, nem javításítélet
+naplok/F126_meres.md	kizart					mérés-, felmérés- vagy kódellenőrzési jelentés, nem javítandó adatsorok ítélete
+naplok/F127_B4_dontes_ir.py	kizart					szkript (kód), nem ítélettábla
+naplok/F12_lxx_dontesek.py	kizart					szkript (kód), nem ítélettábla
+naplok/F130_TANITOI_KERESES_ISTENTISZT_naplo.md	kizart					mérés-, felmérés- vagy kódellenőrzési jelentés, nem javítandó adatsorok ítélete
+naplok/F152_k1k5_dontes_ir.py	kizart					szkript (kód), nem ítélettábla
+naplok/F152_lezaras_dontes_ir.py	kizart					szkript (kód), nem ítélettábla
+naplok/F161_GLOSSZA_LANC_naplo.md	kizart					mérés-, felmérés- vagy kódellenőrzési jelentés, nem javítandó adatsorok ítélete
+naplok/F178_lemma_megerosites.tsv	kizart					új motívumanyag (tanú/megfelelő) felvételének átnézése (jo/elvet), nem hibajavítás-ítélet
+naplok/F178_visszhang_atnezes.tsv	kizart					új motívumanyag (tanú/megfelelő) felvételének átnézése (jo/elvet), nem hibajavítás-ítélet
+naplok/F181_szuroproba.md	elszamolt	karoli_xref	10			
+naplok/F182_kapcsolat_dontes.py	kizart					szkript (kód), nem ítélettábla
+naplok/F182_kapcsolat_jeloltek.tsv	kizart					motívumkapcsolat és -glossza átnézése, nem javításítélet
+naplok/F183_glossza_atnezes.tsv	kizart					motívumkapcsolat és -glossza átnézése, nem javításítélet
+naplok/F186_jelentes.md	kizart					mérés-, felmérés- vagy kódellenőrzési jelentés, nem javítandó adatsorok ítélete
+naplok/F194_bdb_rokon_atnezes.tsv	kizart					új motívumanyag (tanú/megfelelő) felvételének átnézése (jo/elvet), nem hibajavítás-ítélet
+naplok/F194_glossza_atnezes.tsv	kizart					új motívumanyag (tanú/megfelelő) felvételének átnézése (jo/elvet), nem hibajavítás-ítélet
+naplok/F194_glossza_tanu_atnezes.tsv	kizart					új motívumanyag (tanú/megfelelő) felvételének átnézése (jo/elvet), nem hibajavítás-ítélet
+naplok/F194_lxx_atnezes.tsv	kizart					új motívumanyag (tanú/megfelelő) felvételének átnézése (jo/elvet), nem hibajavítás-ítélet
+naplok/F194_megfelelok_atnezes.tsv	kizart					új motívumanyag (tanú/megfelelő) felvételének átnézése (jo/elvet), nem hibajavítás-ítélet
+naplok/F194_tanuk_atnezes.tsv	kizart					új motívumanyag (tanú/megfelelő) felvételének átnézése (jo/elvet), nem hibajavítás-ítélet
+naplok/F197_proba_kulcs.tsv	elszamolt	f197	10			
+naplok/F200_HIBA_SZINT_MERES.md	kizart					mérés-, felmérés- vagy kódellenőrzési jelentés, nem javítandó adatsorok ítélete
+naplok/F212_dontesek.tsv	kizart					projekt- és szerkesztői döntések naplója, nem adatítélet
+naplok/F21P_arany_v3_dontes.md	kizart					projekt- és szerkesztői döntések naplója, nem adatítélet
+naplok/F224_proba/F2_HAMART_1.md	kizart					az állítás-ellenőr módszerpróbája (F224), a mért próza-állapot elavult
+naplok/F224_proba/F2_HAMART_1_2kor.md	kizart					az állítás-ellenőr módszerpróbája (F224), a mért próza-állapot elavult
+naplok/F224_proba/F2_HAMART_1_opus.md	kizart					az állítás-ellenőr módszerpróbája (F224), a mért próza-állapot elavult
+naplok/F224_proba/F2_HAMART_2.md	kizart					az állítás-ellenőr módszerpróbája (F224), a mért próza-állapot elavult
+naplok/F224_proba/F2_HAMART_2_2kor.md	kizart					az állítás-ellenőr módszerpróbája (F224), a mért próza-állapot elavult
+naplok/F224_proba/F2_HAMART_2_opus.md	kizart					az állítás-ellenőr módszerpróbája (F224), a mért próza-állapot elavult
+naplok/F224_proba/F2_ISTENTISZT.md	kizart					az állítás-ellenőr módszerpróbája (F224), a mért próza-állapot elavult
+naplok/F224_proba/F2_ISTENTISZT_2kor.md	kizart					az állítás-ellenőr módszerpróbája (F224), a mért próza-állapot elavult
+naplok/F224_proba/F2_ISTENTISZT_opus.md	kizart					az állítás-ellenőr módszerpróbája (F224), a mért próza-állapot elavult
+naplok/F224_proba/F2_ISTENTISZT_opus2.md	kizart					az állítás-ellenőr módszerpróbája (F224), a mért próza-állapot elavult
+naplok/F224_proba/bemenet/meres_2026-11-15/F2_ham_1.md	kizart					az állítás-ellenőr módszerpróbája (F224), a mért próza-állapot elavult
+naplok/F224_proba/bemenet/meres_2026-11-15/F2_ham_2.md	kizart					az állítás-ellenőr módszerpróbája (F224), a mért próza-állapot elavult
+naplok/F224_proba/bemenet/meres_2026-11-15/F2_ist.md	kizart					az állítás-ellenőr módszerpróbája (F224), a mért próza-állapot elavult
+naplok/F231_dontesek.md	kizart					projekt- és szerkesztői döntések naplója, nem adatítélet
+naplok/F239_U1_TEREMT-001_jelolt_sorok.tsv	kizart					motívum-jelölt döntés (jeloltek-folyamat), nem javításítélet
+naplok/F239_U1b_glossza_atnezes.tsv	kizart					új motívumanyag (tanú/megfelelő) felvételének átnézése (jo/elvet), nem hibajavítás-ítélet
+naplok/F239_U1b_hcf_atnezes.tsv	kizart					új motívumanyag (tanú/megfelelő) felvételének átnézése (jo/elvet), nem hibajavítás-ítélet
+naplok/F239_U1b_lxx_atnezes.tsv	kizart					új motívumanyag (tanú/megfelelő) felvételének átnézése (jo/elvet), nem hibajavítás-ítélet
+naplok/F239_U1b_megfelelok_atnezes.tsv	kizart					új motívumanyag (tanú/megfelelő) felvételének átnézése (jo/elvet), nem hibajavítás-ítélet
+naplok/F239_U1b_vitatott_atnezes.tsv	kizart					új motívumanyag (tanú/megfelelő) felvételének átnézése (jo/elvet), nem hibajavítás-ítélet
+naplok/F239_U2_dontesek_ir.py	kizart					szkript (kód), nem ítélettábla
+naplok/F239_U2_jelolt_dontes.py	kizart					szkript (kód), nem ítélettábla
+naplok/F239_U2_szerkesztoi_dontes.py	kizart					szkript (kód), nem ítélettábla
+naplok/F239_dontesek.md	kizart					projekt- és szerkesztői döntések naplója, nem adatítélet
+naplok/F240_dontesek.md	kizart					projekt- és szerkesztői döntések naplója, nem adatítélet
+naplok/F241_BDB_kihagyott_2026-12-19.tsv	elszamolt	bdb_kihagyott	70			
+naplok/F241_D20_B17_glossza_nelkul_leltar_2026-12-11.tsv	kizart					leltár (besorolas mező üres): a pontcím-ítélet bemenete
+naplok/F241_D20_forras_maradek_2026-12-12.md	kizart					összefoglaló jelentés (számok, soronkénti ítélet nélkül)
+naplok/F241_D20_sece_homonim_parok_itelet_2026-12-12.tsv	elszamolt	hom_parok12	10			
+naplok/F241_D20_team_jegyzetek/FORRAS_MARADEK_BRIEF.md	kizart					brief, nem ítélet
+naplok/F241_D20_team_jegyzetek/K47_elveszo_glosszak.tsv	elszamolt	gloss_elveszo	10			
+naplok/F241_D20_team_jegyzetek/K47_gondolatjel_glossza_minta.tsv	elszamolt	gloss_elveszo	10			
+naplok/F241_D20_team_jegyzetek/b81_fuggetlen_itelet.tsv	elszamolt	hom_b81f	20			
+naplok/F241_D20_team_jegyzetek/glosszajavitas/itelet_minta.tsv	elszamolt	glossza_minta	10			
+naplok/F241_D20_team_jegyzetek/glosszajavitas/itelet_minta2.tsv	elszamolt	glossza_minta	10			
+naplok/F241_D20_team_jegyzetek/glosszajavitas/itelet_minta3.tsv	elszamolt	glossza_minta	10			
+naplok/F241_D20_team_jegyzetek/pontcim/itelet_001_080.tsv	szulo			naplok/F241_D20_team_jegyzetek/pontcim/itelet_vegleges.tsv#strong,sorszam		sávonkénti ítélet, a végleges táblában összevonva
+naplok/F241_D20_team_jegyzetek/pontcim/itelet_081_160.tsv	szulo			naplok/F241_D20_team_jegyzetek/pontcim/itelet_vegleges.tsv#strong,sorszam		sávonkénti ítélet, a végleges táblában összevonva
+naplok/F241_D20_team_jegyzetek/pontcim/itelet_161_240.tsv	szulo			naplok/F241_D20_team_jegyzetek/pontcim/itelet_vegleges.tsv#strong,sorszam		sávonkénti ítélet, a végleges táblában összevonva
+naplok/F241_D20_team_jegyzetek/pontcim/itelet_241_320.tsv	szulo			naplok/F241_D20_team_jegyzetek/pontcim/itelet_vegleges.tsv#strong,sorszam		sávonkénti ítélet, a végleges táblában összevonva
+naplok/F241_D20_team_jegyzetek/pontcim/itelet_321_400.tsv	szulo			naplok/F241_D20_team_jegyzetek/pontcim/itelet_vegleges.tsv#strong,sorszam		sávonkénti ítélet, a végleges táblában összevonva
+naplok/F241_D20_team_jegyzetek/pontcim/itelet_401_478.tsv	szulo			naplok/F241_D20_team_jegyzetek/pontcim/itelet_vegleges.tsv#strong,sorszam		sávonkénti ítélet, a végleges táblában összevonva
+naplok/F241_D20_team_jegyzetek/pontcim/itelet_uj_vegleges.tsv	elszamolt	pont_vegleges	20			
+naplok/F241_D20_team_jegyzetek/pontcim/itelet_vegleges.tsv	elszamolt	pont_vegleges	20			
+naplok/F241_D20_team_jegyzetek/pontcim/kereszt_001_080.tsv	elszamolt	pont_kereszt	10			
+naplok/F241_D20_team_jegyzetek/pontcim/kereszt_081_160.tsv	elszamolt	pont_kereszt	10			
+naplok/F241_D20_team_jegyzetek/pontcim/kereszt_161_240.tsv	elszamolt	pont_kereszt	10			
+naplok/F241_D20_team_jegyzetek/pontcim/kereszt_241_320.tsv	elszamolt	pont_kereszt	10			
+naplok/F241_D20_team_jegyzetek/pontcim/kereszt_321_400.tsv	elszamolt	pont_kereszt	10			
+naplok/F241_D20_team_jegyzetek/pontcim/kereszt_401_478.tsv	elszamolt	pont_kereszt	10			
+naplok/F241_D20_team_jegyzetek/pontcim/uj_itelet_001_073.tsv	szulo			naplok/F241_D20_team_jegyzetek/pontcim/itelet_uj_vegleges.tsv#strong,sorszam		sávonkénti ítélet, a végleges táblában összevonva
+naplok/F241_D20_team_jegyzetek/pontcim/uj_itelet_074_146.tsv	szulo			naplok/F241_D20_team_jegyzetek/pontcim/itelet_uj_vegleges.tsv#strong,sorszam		sávonkénti ítélet, a végleges táblában összevonva
+naplok/F241_D20_team_jegyzetek/pontcim/uj_itelet_147_219.tsv	szulo			naplok/F241_D20_team_jegyzetek/pontcim/itelet_uj_vegleges.tsv#strong,sorszam		sávonkénti ítélet, a végleges táblában összevonva
+naplok/F241_D20_team_jegyzetek/pontcim/uj_itelet_220_292.tsv	szulo			naplok/F241_D20_team_jegyzetek/pontcim/itelet_uj_vegleges.tsv#strong,sorszam		sávonkénti ítélet, a végleges táblában összevonva
+naplok/F241_D20_team_jegyzetek/pontcim/uj_itelet_293_364.tsv	szulo			naplok/F241_D20_team_jegyzetek/pontcim/itelet_uj_vegleges.tsv#strong,sorszam		sávonkénti ítélet, a végleges táblában összevonva
+naplok/F241_D20_team_jegyzetek/pontcim/uj_kereszt_001_073.tsv	elszamolt	pont_kereszt	10			
+naplok/F241_D20_team_jegyzetek/pontcim/uj_kereszt_074_146.tsv	elszamolt	pont_kereszt	10			
+naplok/F241_D20_team_jegyzetek/pontcim/uj_kereszt_147_219.tsv	elszamolt	pont_kereszt	10			
+naplok/F241_D20_team_jegyzetek/pontcim/uj_kereszt_220_292.tsv	elszamolt	pont_kereszt	10			
+naplok/F241_D20_team_jegyzetek/pontcim/uj_kereszt_293_364.tsv	elszamolt	pont_kereszt	10			
+naplok/F241_D20_team_jegyzetek/sece_besorolas/dontesek.tsv	elszamolt	sece_besorolas	10			
+naplok/F241_D20_team_jegyzetek/sece_betucsere/minta.tsv	elszamolt	sece_minta	10			
+naplok/F241_D20_team_jegyzetek/szotari_jel/minta_itelettel.tsv	elszamolt	szotari_jel	10			
+naplok/F241_D20_team_jegyzetek/tm7_veletlen_minta.tsv	elszamolt	gloss_elveszo	10			
+naplok/F241_EGYADAT_TERV_2026-12-22.md	kizart					terv (csomag-összesítő tábla), nem ítélet
+naplok/F241_EGYADAT_probahelyek.tsv	elszamolt	probahely	10			
+naplok/F241_ISTENTISZT_B40_atnezes.tsv	kizart					próza-átnézés, nem adatítélet
+naplok/F241_K54_heber_maradek_jelentes.md	kizart					összefoglaló jelentés (számok, soronkénti ítélet nélkül)
+naplok/F241_KI15_besorolas_2026-12-21.md	elszamolt	lap_lelet	20			
+naplok/F241_KI15_minimax_osszevetes_2026-12-21.md	elszamolt	lap_lelet	10			
+naplok/F241_SZAMLALO_SZUKITES_SECE_171_itelet.tsv	elszamolt	sece_szamlalo	60			
+naplok/F241_THAYER_T4_elteres_2026-12-14.tsv	kizart					kódlépés régi↔új kimenetének eltérés-besorolása, nem javításítélet
+naplok/F241_dontesek.md	kizart					projekt- és szerkesztői döntések naplója, nem adatítélet
+naplok/F241_pontcim_kivetelek.tsv	kizart					generátorváltozás hatásának minősítése (régi↔új kimenet), nem adatítélet
+naplok/F241_pontcim_lapi_jelentes_2026-12-14.md	kizart					generátorváltozás hatásának minősítése (régi↔új kimenet), nem adatítélet
+naplok/F241_pontcim_lapi_valtozasok.tsv	kizart					generátorváltozás hatásának minősítése (régi↔új kimenet), nem adatítélet
+naplok/F241_sece_homonim_parok_itelet_2026-12-13.tsv	elszamolt	hom_parok13	30			
+naplok/F241_sece_homonim_szukites_2026-12-13.tsv	elszamolt	hom_szukites	35			
+naplok/F243_dontesek.md	kizart					projekt- és szerkesztői döntések naplója, nem adatítélet
+naplok/F267_jelentes.md	kizart					mérés-, felmérés- vagy kódellenőrzési jelentés, nem javítandó adatsorok ítélete
+naplok/F267_kerdes.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/F268_KULSO_BESOROLAS_2026-12-08/naplo.tsv	kizart					költségnapló
+naplok/F268_dontesi_lista.md	kizart					projekt- és szerkesztői döntések naplója, nem adatítélet
+naplok/F271_dontesek.md	kizart					projekt- és szerkesztői döntések naplója, nem adatítélet
+naplok/F280_jelentes.md	kizart					mérés-, felmérés- vagy kódellenőrzési jelentés, nem javítandó adatsorok ítélete
+naplok/F286_jelentes.md	szulo			naplok/F286_olvasoi_talalatok.tsv		összefoglaló; a soronkénti ítélet a szülő táblában
+naplok/F286_olvasoi_talalatok.tsv	elszamolt	olvaso_talalat	10			
+naplok/F293_S1_fuggetlen_itelet_2026-12-12.tsv	elszamolt	f293	10			
+naplok/F34_M2_csere.tsv	elszamolt	f34	10			
+naplok/F34_M2_maradek.tsv	elszamolt	f34	5			
+naplok/F90_karoli_dontesek.tsv	kizart					projekt- és szerkesztői döntések naplója, nem adatítélet
+naplok/FORRAS_FJ2_szamozas.tsv	kizart					motívum LXX-számozás javaslat, nem hibaítélet
+naplok/GLOSSZA_FORDITAS_ige_kozos_DTF140c.tsv	elszamolt	glossza	20			
+naplok/GLOSSZA_FORDITAS_minta2_ige_DTF140c.tsv	elszamolt	glossza	15			
+naplok/GLOSSZA_FORDITAS_minta_DTF140c.tsv	elszamolt	glossza	10			
+naplok/GLOSSZA_FORDITAS_testver_DTF140d.tsv	elszamolt	glossza	30			
+naplok/GRAMM_KOTOSZOK_M0.md	kizart					mérés-, felmérés- vagy kódellenőrzési jelentés, nem javítandó adatsorok ítélete
+naplok/INTEGRATOR_DONTESEK_218c.md	kizart					projekt- és szerkesztői döntések naplója, nem adatítélet
+naplok/INTEGRATOR_Z13_B_DONTESEK_2026-12-01.md	kizart					projekt- és szerkesztői döntések naplója, nem adatítélet
+naplok/JELOLTEK_RETRO_ALVIL-001_sorok.tsv	kizart					motívum-jelölt döntés (jeloltek-folyamat), nem javításítélet
+naplok/JELOLTEK_RETRO_HAMART-001_sorok.tsv	kizart					motívum-jelölt döntés (jeloltek-folyamat), nem javításítélet
+naplok/JELOLTEK_RETRO_HODIT-001_sorok.tsv	kizart					motívum-jelölt döntés (jeloltek-folyamat), nem javításítélet
+naplok/JELOLTEK_RETRO_ISTENTISZT-001_sorok.tsv	kizart					motívum-jelölt döntés (jeloltek-folyamat), nem javításítélet
+naplok/JELOLTEK_RETRO_KIRALY-001_sorok.tsv	kizart					motívum-jelölt döntés (jeloltek-folyamat), nem javításítélet
+naplok/JELOLTEK_RETRO_MENNY-001_sorok.tsv	kizart					motívum-jelölt döntés (jeloltek-folyamat), nem javításítélet
+naplok/JELOLTEK_RETRO_TEREMT-001_sorok.tsv	kizart					motívum-jelölt döntés (jeloltek-folyamat), nem javításítélet
+naplok/K54_meres/BDB-GLOSSZA-ELSO-ALANY__2026-12-20.tsv	elszamolt	szamlalo	20			
+naplok/K54_meres/BDB-HIVATKOZAS-STRONG-NINCS__2026-12-20.tsv	elszamolt	szamlalo	20			
+naplok/K54_meres/BDB-KONYVFELOLDAS.tsv	elszamolt	szamlalo	1			
+naplok/K54_meres/BDB-KONYVFELOLDAS__2026-12-14.tsv	elszamolt	szamlalo	14			
+naplok/K54_meres/BDB-MAQQEF-ALEF__2026-12-20.tsv	elszamolt	szamlalo	20			
+naplok/K54_meres/BDB-ROVIDITES-MAGYARAZAT.tsv	elszamolt	szamlalo	1			
+naplok/K54_meres/BDB-ROVIDITES-NYERS.tsv	elszamolt	szamlalo	1			
+naplok/K54_meres/BDB-ROVIDITES-NYERS__friss.tsv	elszamolt	szamlalo	13			
+naplok/K54_meres/BDB-VERSHIV__2026-12-21.tsv	elszamolt	szamlalo	21			
+naplok/K54_meres/BDB-VERSHIV__2026-12-22.tsv	elszamolt	szamlalo	22			
+naplok/K54_meres/BDB-ZAROJEL.tsv	elszamolt	szamlalo	1			
+naplok/K54_meres/BDB-ZAROJEL__2026-12-14.tsv	elszamolt	szamlalo	14			
+naplok/K54_meres/EREDET-SZURO__2026-12-21.tsv	elszamolt	szamlalo	21			
+naplok/K54_meres/EREDET-SZURO__2026-12-21_ki166.tsv	elszamolt	szamlalo	21			
+naplok/K54_meres/F-TART__2026-12-21.tsv	elszamolt	szamlalo	21			
+naplok/K54_meres/F-TART__2026-12-21_ki166.tsv	elszamolt	szamlalo	21			
+naplok/K54_meres/FUNKCIO-BEZART-MELYSEG.tsv	elszamolt	szamlalo	1			
+naplok/K54_meres/GK27-HIANY-ELFEDES__2026-12-14.tsv	elszamolt	szamlalo	14			
+naplok/K54_meres/HEBER-SORREND-MAGYAR-ATRENDEZ__2026-12-19.tsv	elszamolt	szamlalo	19			
+naplok/K54_meres/HEBER-SORREND-MAGYAR-ATRENDEZ__2026-12-20.tsv	elszamolt	szamlalo	20			
+naplok/K54_meres/HELYSZAM-ESETSZAM-EGYEZES.tsv	elszamolt	szamlalo	1			
+naplok/K54_meres/HELYSZAM-ESETSZAM-EGYEZES__2026-12-14.tsv	elszamolt	szamlalo	14			
+naplok/K54_meres/HU-ILLESZT-SZEMELYJEL__2026-12-18.tsv	elszamolt	szamlalo	18			
+naplok/K54_meres/K-INDOK__2026-12-21.tsv	elszamolt	szamlalo	21			
+naplok/K54_meres/KAROLI-SZOTARI-ALAK.tsv	elszamolt	szamlalo	1			
+naplok/K54_meres/KAROLI-SZOTARI-ALAK__2026-12-14.tsv	elszamolt	szamlalo	14			
+naplok/K54_meres/KATEGORIA-NEM-LEXEMA-ELLENTMOND.tsv	elszamolt	szamlalo	1			
+naplok/K54_meres/KI-ATLAG__2026-12-21.tsv	elszamolt	szamlalo	21			
+naplok/K54_meres/KI-ATLAG__2026-12-21_ki166.tsv	elszamolt	szamlalo	21			
+naplok/K54_meres/L11-SORREND__2026-12-21.tsv	elszamolt	szamlalo	21			
+naplok/K54_meres/L11-SORREND__2026-12-22.tsv	elszamolt	szamlalo	22			
+naplok/K54_meres/L12-BETUCSERE__2026-12-21.tsv	elszamolt	szamlalo	21			
+naplok/K54_meres/L12-BETUCSERE__2026-12-22.tsv	elszamolt	szamlalo	22			
+naplok/K54_meres/LAPON-BELUL-ELLENTMOND.tsv	elszamolt	szamlalo	1			
+naplok/K54_meres/LXX-TOCSALAD__2026-12-21.tsv	elszamolt	szamlalo	21			
+naplok/K54_meres/LXX-TOCSALAD__2026-12-21_ki166.tsv	elszamolt	szamlalo	21			
+naplok/K54_meres/LXX-TOKEN__2026-12-21.tsv	elszamolt	szamlalo	21			
+naplok/K54_meres/LXX-TOKEN__2026-12-21_ki166.tsv	elszamolt	szamlalo	21			
+naplok/K54_meres/MOTIVUM-HIV-AZONOSITO__2026-12-14.tsv	elszamolt	szamlalo	14			
+naplok/K54_meres/NEV-DOMAIN__2026-12-21.tsv	elszamolt	szamlalo	21			
+naplok/K54_meres/NEV-DOMAIN__2026-12-21_ki166.tsv	elszamolt	szamlalo	21			
+naplok/K54_meres/OSHL-BDB__2026-12-21.tsv	elszamolt	szamlalo	21			
+naplok/K54_meres/OSHL-BDB__2026-12-21_ki166.tsv	elszamolt	szamlalo	21			
+naplok/K54_meres/PROZA-TENY__2026-12-21.tsv	elszamolt	szamlalo	21			
+naplok/K54_meres/S9-USZ-EGYELEMU__2026-12-14.tsv	elszamolt	szamlalo	14			
+naplok/K54_meres/SECE-HEBER-BETUCSERE.tsv	elszamolt	sece_szamlalo	5			
+naplok/K54_meres/SECE-HEBER-BETUCSERE__2026-12-14.tsv	elszamolt	sece_szamlalo	16			
+naplok/K54_meres/SECE-HEBER-BETUCSERE__2026-12-20.tsv	elszamolt	sece_szamlalo	55			
+naplok/K54_meres/SECE-HEBER-BETUCSERE__javitokor_2026-12-21.tsv	elszamolt	sece_szamlalo	70			
+naplok/K54_meres/SECE-HEBER-BETUCSERE__szukites_2026-12-20.tsv	elszamolt	sece_szamlalo	56			
+naplok/K54_meres/SECE-HOMONIM-ALSOR.tsv	elszamolt	hom_szamlalo	14			
+naplok/K54_meres/SECE-HOMONIM-ALSOR__friss.tsv	elszamolt	hom_szamlalo	15			
+naplok/K54_meres/SECE-HOMONIM-G1311-H2254.tsv	elszamolt	hom_szamlalo	16			
+naplok/K54_meres/SECE-HOMONIM-G1311-H2254__friss.tsv	elszamolt	hom_szamlalo	17			
+naplok/K54_meres/SZAKASZLISTA-HIANY.tsv	elszamolt	szamlalo	1			
+naplok/K54_meres/THAYER-FORRAS-OCR.tsv	elszamolt	szamlalo	1			
+naplok/K54_meres/THAYER-FORRAS-OCR__2026-12-14.tsv	elszamolt	szamlalo	14			
+naplok/K54_meres/THAYER-IDEZOJEL-ANGOL.tsv	elszamolt	szamlalo	1			
+naplok/K54_meres/THAYER-NEVALAK-ANGOL.tsv	elszamolt	szamlalo	1			
+naplok/K54_meres/THAYER-OCR__2026-12-21.tsv	elszamolt	szamlalo	21			
+naplok/K54_meres/THAYER-SZORA.tsv	elszamolt	szamlalo	1			
+naplok/K54_meres/THAYER-SZORA__friss.tsv	elszamolt	szamlalo	13			
+naplok/K54_meres/THAYER-ZAROJEL-SZETES.tsv	elszamolt	szamlalo	1			
+naplok/K54_meres/UNIVERZALIS-ALLITAS-SABLON.tsv	elszamolt	szamlalo	1			
+naplok/K54_meres/USZ-ONOMA__2026-12-21.tsv	elszamolt	szamlalo	21			
+naplok/K54_meres/VERSSZAM-ELIRAS-IDEZET.tsv	elszamolt	szamlalo	1			
+naplok/K54_meres/VERSSZAM-ELIRAS-IDEZET__2026-12-14.tsv	elszamolt	szamlalo	14			
+naplok/K54_meres/gondolatjel_nem_jelentes.tsv	elszamolt	szamlalo	1			
+naplok/K54_meres/gondolatjel_nem_jelentes__2026-12-14.tsv	elszamolt	szamlalo	14			
+naplok/K54_meres/pontcim.tsv	elszamolt	szamlalo	1			
+naplok/K54_meres/pontcim__2026-12-14.tsv	elszamolt	szamlalo	14			
+naplok/K54_meres/sece_homonim.tsv	elszamolt	hom_szamlalo	5			
+naplok/K54_meres/sece_homonim__2026-12-14.tsv	elszamolt	hom_szamlalo	12			
+naplok/K54_meres/szotari_jel.tsv	elszamolt	szamlalo	1			
+naplok/KAROLI_ELLENORZES_M3_minta.md	kizart					mérés-, felmérés- vagy kódellenőrzési jelentés, nem javítandó adatsorok ítélete
+naplok/KAROLI_ELLENORZES_elteresek.tsv	elszamolt	karoli_strong	10			
+naplok/KAROLI_ELTERES_ITELET_M0.md	kizart					lezárt feladat jelentése; a sorok a KAROLI_ELLENORZES_elteresek táblában
+naplok/KAROLI_ELTERES_ITELET_zaras.md	kizart					lezárt feladat jelentése; a sorok a KAROLI_ELLENORZES_elteresek táblában
+naplok/KAROLI_KK7_fejezet_dontes.tsv	kizart					projekt- és szerkesztői döntések naplója, nem adatítélet
+naplok/KJV_STRONG_LICENC_FELMERES_2026-12-07.md	kizart					mérés-, felmérés- vagy kódellenőrzési jelentés, nem javítandó adatsorok ítélete
+naplok/KOZVETETT_TANU_meres/JELENTES.md	szulo			naplok/KOZVETETT_TANU_meres/l11_dontes.tsv		összefoglaló; a sorok a mappa tábláiban
+naplok/KOZVETETT_TANU_meres/hiv_sorok.tsv	elszamolt	bdb_kozvetett_hiv	80			
+naplok/KOZVETETT_TANU_meres/l11_dontes.tsv	elszamolt	szorend_l11	30			
+naplok/KOZVETETT_TANU_meres/l11_ellentmondo.tsv	szulo			naplok/KOZVETETT_TANU_meres/l11_dontes.tsv#strong,sorszam,elof=elofordulas,mai		az l11_dontes részhalmaza
+naplok/KOZVETETT_TANU_meres/l11_irhato.tsv	szulo			naplok/KOZVETETT_TANU_meres/l11_dontes.tsv#strong,sorszam,elof=elofordulas,mai		az l11_dontes „csere” részhalmaza
+naplok/KOZVETETT_TANU_meres/l12_sorok.tsv	nem_gepi				467	tanúolvasatok ítéletoszlop nélkül; a JELENTES szerinti 38 írható betűcsere soronként nincs megjelölve
+naplok/KOZVETETT_TANU_meres/valodi_sorrend_gyanus.tsv	kizart					átadó vagy gyanúlista, ítéletoszlop nélkül
+naplok/KULSO_ATNEZES_2026-11-25/dont_sablon.py	kizart					szkript (kód), nem ítélettábla
+naplok/KULSO_ATNEZES_2026-11-25/dont_sablon2.py	kizart					szkript (kód), nem ítélettábla
+naplok/KULSO_ATNEZES_2026-11-25/ellenoriz_sablon.py	kizart					szkript (kód), nem ítélettábla
+naplok/KULSO_ATNEZES_2026-11-25/futtat.py	kizart					szkript (kód), nem ítélettábla
+naplok/KULSO_ATNEZES_2026-11-25/futtat_batch.py	kizart					szkript (kód), nem ítélettábla
+naplok/KULSO_ATNEZES_2026-11-25/futtat_batch2.py	kizart					szkript (kód), nem ítélettábla
+naplok/KULSO_ATNEZES_2026-11-25/futtat_batch3.py	kizart					szkript (kód), nem ítélettábla
+naplok/KULSO_ATNEZES_2026-11-25/futtat_batch4.py	kizart					szkript (kód), nem ítélettábla
+naplok/KULSO_ATNEZES_2026-11-25/futtat_olvaso.py	kizart					szkript (kód), nem ítélettábla
+naplok/KULSO_ATNEZES_2026-11-25/gyoker2_batch_nrwYABkk/gyoker2_1.txt	kizart					külső kódátnézés nyers válasza / véleménye (F-architektúra), nem adatítélet
+naplok/KULSO_ATNEZES_2026-11-25/gyoker3_batch_TcVD5kwL/gyoker3_1.txt	kizart					külső kódátnézés nyers válasza / véleménye (F-architektúra), nem adatítélet
+naplok/KULSO_ATNEZES_2026-11-25/kapuleltar_batch_PmJt7doV/kapuleltar_1.txt	kizart					külső kódátnézés nyers válasza / véleménye (F-architektúra), nem adatítélet
+naplok/KULSO_ATNEZES_2026-11-25/karcs_diff_batch_bn8B3dYL/karcs_diff_1.txt	kizart					külső kódátnézés nyers válasza / véleménye (F-architektúra), nem adatítélet
+naplok/KULSO_ATNEZES_2026-11-25/karcsusitas_batch_JFbbZ2mR/karcsusitas_1.txt	kizart					külső kódátnézés nyers válasza / véleménye (F-architektúra), nem adatítélet
+naplok/KULSO_ATNEZES_2026-11-25/kod_kimenet_2026-11-25T07-53-05.md	kizart					külső kódátnézés nyers válasza / véleménye (F-architektúra), nem adatítélet
+naplok/KULSO_ATNEZES_2026-11-25/masodik_szem_batch_8OX6FITr/masodik_szem_2.txt	kizart					külső kódátnézés nyers válasza / véleménye (F-architektúra), nem adatítélet
+naplok/KULSO_ATNEZES_2026-11-25/masodik_szem_batch_RCOzxUd7/masodik_szem_1.txt	kizart					külső kódátnézés nyers válasza / véleménye (F-architektúra), nem adatítélet
+naplok/KULSO_ATNEZES_2026-11-25/masodik_szem_batch_RCOzxUd7_ures/masodik_szem_1.txt	kizart					külső kódátnézés nyers válasza / véleménye (F-architektúra), nem adatítélet
+naplok/KULSO_ATNEZES_2026-11-25/meres_batch_Aw9wr14j/meres_2.txt	kizart					külső kódátnézés nyers válasza / véleménye (F-architektúra), nem adatítélet
+naplok/KULSO_ATNEZES_2026-11-25/meres_batch_Aw9wr14j/meres_3.txt	kizart					külső kódátnézés nyers válasza / véleménye (F-architektúra), nem adatítélet
+naplok/KULSO_ATNEZES_2026-11-25/meres_batch_Aw9wr14j/meres_4.txt	kizart					külső kódátnézés nyers válasza / véleménye (F-architektúra), nem adatítélet
+naplok/KULSO_ATNEZES_2026-11-25/meres_batch_Aw9wr14j/meres_5.txt	kizart					külső kódátnézés nyers válasza / véleménye (F-architektúra), nem adatítélet
+naplok/KULSO_ATNEZES_2026-11-25/meres_batch_pnPQZd0C/meres_1.txt	kizart					külső kódátnézés nyers válasza / véleménye (F-architektúra), nem adatítélet
+naplok/KULSO_ATNEZES_2026-11-25/meres_eredmeny_alap.tsv	kizart					külső kódátnézés segédtáblája (sablonmondat-döntés, összevetés), nem adatítélet
+naplok/KULSO_ATNEZES_2026-11-25/olvaso_gemini_batch_aUzJb2cb/olvaso_gemini_1.txt	kizart					külső kódátnézés nyers válasza / véleménye (F-architektúra), nem adatítélet
+naplok/KULSO_ATNEZES_2026-11-25/olvaso_grok_azonnali/olvaso_grok_1.txt	kizart					külső kódátnézés nyers válasza / véleménye (F-architektúra), nem adatítélet
+naplok/KULSO_ATNEZES_2026-11-25/olvaso_sol_batch_V36pxlIy/olvaso_sol_1.txt	kizart					külső kódátnézés nyers válasza / véleménye (F-architektúra), nem adatítélet
+naplok/KULSO_ATNEZES_2026-11-25/osszevet.py	kizart					szkript (kód), nem ítélettábla
+naplok/KULSO_ATNEZES_2026-11-25/prompt_gyoker2.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_ATNEZES_2026-11-25/prompt_kapuleltar.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_ATNEZES_2026-11-25/prompt_karcsusitas.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_ATNEZES_2026-11-25/prompt_kodatnezes.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_ATNEZES_2026-11-25/prompt_masodik_velemeny.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_ATNEZES_2026-11-25/prompt_meresi_lista.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_ATNEZES_2026-11-25/prompt_olvaso_architektura.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_ATNEZES_2026-11-25/prompt_sablontabla.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_ATNEZES_2026-11-25/sablon_batch_Z0IidNGV/sablon_1.txt	kizart					külső kódátnézés nyers válasza / véleménye (F-architektúra), nem adatítélet
+naplok/KULSO_ATNEZES_2026-11-25/sablon_batch_Z0IidNGV/sablon_2.txt	kizart					külső kódátnézés nyers válasza / véleménye (F-architektúra), nem adatítélet
+naplok/KULSO_ATNEZES_2026-11-25/sablon_batch_Z0IidNGV/sablon_3.txt	kizart					külső kódátnézés nyers válasza / véleménye (F-architektúra), nem adatítélet
+naplok/KULSO_ATNEZES_2026-11-25/sablon_batch_Z0IidNGV/sablon_4.txt	kizart					külső kódátnézés nyers válasza / véleménye (F-architektúra), nem adatítélet
+naplok/KULSO_ATNEZES_2026-11-25/sablon_dontes.html	kizart					segédfájl (nézet vagy ellenőrzőösszeg), nem ítélettábla
+naplok/KULSO_ATNEZES_2026-11-25/sablon_dontes.tsv	kizart					külső kódátnézés segédtáblája (sablonmondat-döntés, összevetés), nem adatítélet
+naplok/KULSO_ATNEZES_2026-11-25/sablon_dontes_v2.tsv	kizart					külső kódátnézés segédtáblája (sablonmondat-döntés, összevetés), nem adatítélet
+naplok/KULSO_ATNEZES_2026-11-25/sablon_ellenorzes.tsv	kizart					külső kódátnézés segédtáblája (sablonmondat-döntés, összevetés), nem adatítélet
+naplok/KULSO_ATNEZES_2026-11-25/valtozott_lista.txt	kizart					külső kódátnézés nyers válasza / véleménye (F-architektúra), nem adatítélet
+naplok/KULSO_ATNEZES_2026-11-25/velemeny_kimenet_2026-11-25T07-52-26.md	kizart					külső kódátnézés nyers válasza / véleménye (F-architektúra), nem adatítélet
+naplok/KULSO_ATNEZES_2026-11-25/velemeny_osszevetes.tsv	kizart					külső kódátnézés segédtáblája (sablonmondat-döntés, összevetés), nem adatítélet
+naplok/KULSO_CLAUDEAPI_BDB_masodik_kez_1_2026-12-16.tsv	elszamolt	bdb_masodik	20			
+naplok/KULSO_CLAUDEAPI_BDB_masodik_kez_2026-12-16.md	szulo			naplok/KULSO_CLAUDEAPI_BDB_masodik_kez_vegso_2026-12-16.tsv		összefoglaló; a soronkénti ítélet a szülő táblában
+naplok/KULSO_CLAUDEAPI_BDB_masodik_kez_2_2026-12-16.tsv	elszamolt	bdb_masodik	30			
+naplok/KULSO_CLAUDEAPI_BDB_masodik_kez_kerdes_2026-12-16.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_CLAUDEAPI_BDB_masodik_kez_vegso_2026-12-16.tsv	elszamolt	bdb_masodik	40			
+naplok/KULSO_CLAUDEAPI_allitas_harmadik_2026-12-16.md	nem_gepi				13	harmadik próza-ítélet (13 lefutott tétel: 6 igazolt, 5 hamis, 2 vitatott), folyó szövegben
+naplok/KULSO_CLAUDEAPI_allitas_harmadik_kerdes_2026-12-16.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_CODEX_ALLITAS_HAMART-001_elomeres_2026-12-16.md	nem_gepi				139	állításonkénti próza-ítélet felsorolásban (139 tétel: 9 hamis, 20 vitatott, 8 nem eldönthető); nincs tsv párja
+naplok/KULSO_CODEX_ALLITAS_ISTENTISZT-001_elomeres_2026-12-16.md	nem_gepi				77	állításonkénti próza-ítélet felsorolásban (77 tétel: 4 hamis, 4 vitatott, 13 nem eldönthető); nincs tsv párja
+naplok/KULSO_CODEX_ALLITAS_elomeres_osszesito_2026-12-16.md	kizart					összesítő; a tételek a két elomeres.md fájlban (nem gépi)
+naplok/KULSO_CODEX_ANTROP-001_atolvasas_2026-12-14.md	elszamolt	atolvasas	10			
+naplok/KULSO_CODEX_KI16-4-kapu_2026-12-21.md	kizart					kód- vagy tervvélemény / számláló-mérés összefoglalója, nem adatítélet
+naplok/KULSO_CODEX_SECE_2026-12-16.md	szulo			naplok/KULSO_CODEX_SECE_itelet_2026-12-16.tsv		összefoglaló; a soronkénti ítélet a szülő táblában
+naplok/KULSO_CODEX_SECE_elso_kez_betucsere_2026-12-15.md	szulo			naplok/KULSO_CODEX_SECE_elso_kez_betucsere_itelet_2026-12-15.tsv		összefoglaló; a soronkénti ítélet a szülő táblában
+naplok/KULSO_CODEX_SECE_elso_kez_betucsere_itelet_2026-12-15.tsv	elszamolt	sece_elso	20			
+naplok/KULSO_CODEX_SECE_elso_kez_betucsere_kerdes_2026-12-15.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_CODEX_SECE_elso_kez_homonim_2026-12-16.md	szulo			naplok/KULSO_CODEX_SECE_elso_kez_homonim_itelet_2026-12-16.tsv		összefoglaló; a soronkénti ítélet a szülő táblában
+naplok/KULSO_CODEX_SECE_elso_kez_homonim_itelet_2026-12-16.tsv	elszamolt	hom_codex	40			
+naplok/KULSO_CODEX_SECE_itelet_2026-12-16.tsv	elszamolt	sece_harmadik	40			
+naplok/KULSO_CODEX_SECE_maradek_kerdes_2026-12-17.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_CODEX_SECE_tanuk_2026-12-16.tsv	kizart					tanúgyűjtés, ítélet nélkül; az ítélet az itelet táblában
+naplok/KULSO_CODEX_allitas_dosszie_kerdes_2026-12-18.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_CODEX_allitas_elomeres_kerdes_2026-12-16.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_CODEX_alvil_lanc_2026-12-18.md	kizart					motívumtartalom-vélemény (ALVIL lánc és visszhang), nem adatjavítás-ítélet
+naplok/KULSO_CODEX_alvil_lanc_2_lehetosegek_2026-12-18.md	kizart					motívumtartalom-vélemény (ALVIL lánc és visszhang), nem adatjavítás-ítélet
+naplok/KULSO_CODEX_alvil_lanc_kerdes_2026-12-18.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_CODEX_dok_adat_konzisztencia_kerdes_2026-12-18.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_CODEX_k54_meresek_2026-12-18.md	kizart					kód- vagy tervvélemény / számláló-mérés összefoglalója, nem adatítélet
+naplok/KULSO_CODEX_k54_meresek_kerdes_2026-12-18.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_CODEX_k54_meresek_sorok_2026-12-18.tsv	kizart					kód- vagy tervvélemény / számláló-mérés összefoglalója, nem adatítélet
+naplok/KULSO_CODEX_k54_szamlalojavitas_2026-12-18.md	kizart					kód- vagy tervvélemény / számláló-mérés összefoglalója, nem adatítélet
+naplok/KULSO_CODEX_karoli_1_alap_2026-12-16.tsv	kizart					jelölt-alaplista (helyes_jelolt), ítélet nélkül; az ítélet a 4. lépés ellenőrző tábláiban
+naplok/KULSO_CODEX_karoli_4_ellenorzes_2026-12-16.tsv	elszamolt	karoli_4	10			
+naplok/KULSO_CODEX_karoli_4kor_2026-12-17.diff	kizart					kódfolt (diff), nem ítélet
+naplok/KULSO_CODEX_karoli_4kor_2026-12-17.md	szulo			naplok/KULSO_CODEX_karoli_4kor_4_ellenorzes_2026-12-17.tsv		összefoglaló; a soronkénti ítélet a szülő táblában
+naplok/KULSO_CODEX_karoli_4kor_4_ellenorzes_2026-12-17.tsv	elszamolt	karoli_4kor	40			
+naplok/KULSO_CODEX_karoli_4kor_kerdes_2026-12-17.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_CODEX_karoli_4kor_maradek_2026-12-17.tsv	kizart					maradéklista (alak, család), ítéletoszlop nélkül (KU16.1 bemenete)
+naplok/KULSO_CODEX_karoli_5kor_2026-12-17.diff	kizart					kódfolt (diff), nem ítélet
+naplok/KULSO_CODEX_karoli_5kor_2026-12-17.md	szulo			naplok/KULSO_CODEX_karoli_5kor_4_ellenorzes_2026-12-17.tsv		összefoglaló; a soronkénti ítélet a szülő táblában
+naplok/KULSO_CODEX_karoli_5kor_2_okok_2026-12-17.tsv	kizart					okelemzés a maradékra, nem soronkénti adatítélet
+naplok/KULSO_CODEX_karoli_5kor_4_ellenorzes_2026-12-17.tsv	elszamolt	karoli_5kor	50			
+naplok/KULSO_CODEX_karoli_5kor_kerdes_2026-12-17.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_CODEX_karoli_bevitel_2026-12-18.diff	kizart					kódfolt (diff), nem ítélet
+naplok/KULSO_CODEX_karoli_bevitel_2026-12-18.md	szulo			naplok/KULSO_CODEX_karoli_bevitel_2026-12-18_E51_meres.tsv		összefoglaló; a soronkénti ítélet a szülő táblában
+naplok/KULSO_CODEX_karoli_bevitel_2026-12-18_E51_bemenet.json	kizart					a bevitel előtte/utána mérési kimenete (E51), nem ítélettábla
+naplok/KULSO_CODEX_karoli_bevitel_2026-12-18_E51_meres.tsv	elszamolt	szamlalo	18			
+naplok/KULSO_CODEX_karoli_bevitel_2026-12-18_E51_talalatlista.txt	kizart					a bevitel előtte/utána mérési kimenete (E51), nem ítélettábla
+naplok/KULSO_CODEX_karoli_bevitel_2026-12-18_elotte_teljes.txt	kizart					a bevitel előtte/utána mérési kimenete (E51), nem ítélettábla
+naplok/KULSO_CODEX_karoli_bevitel_2026-12-18_utana_teljes.txt	kizart					a bevitel előtte/utána mérési kimenete (E51), nem ítélettábla
+naplok/KULSO_CODEX_karoli_bevitel_kerdes_2026-12-18.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_CODEX_karoli_ragos_1_csaladok_2026-12-16.tsv	kizart					jelölt-alaplista (helyes_jelolt), ítélet nélkül; az ítélet a 4. lépés ellenőrző tábláiban
+naplok/KULSO_CODEX_karoli_ragos_2026-12-16.diff	kizart					kódfolt (diff), nem ítélet
+naplok/KULSO_CODEX_karoli_ragos_2026-12-16.md	szulo			naplok/KULSO_CODEX_karoli_ragos_4_ellenorzes_2026-12-16.tsv		összefoglaló; a soronkénti ítélet a szülő táblában
+naplok/KULSO_CODEX_karoli_ragos_4_ellenorzes_2026-12-16.tsv	elszamolt	karoli_ragos	20			
+naplok/KULSO_CODEX_karoli_ragos_kerdes_2026-12-16.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_CODEX_karoli_szotari_alak_2026-12-16.diff	kizart					kódfolt (diff), nem ítélet
+naplok/KULSO_CODEX_karoli_szotari_alak_2026-12-16.md	szulo			naplok/KULSO_CODEX_karoli_4_ellenorzes_2026-12-16.tsv		összefoglaló; a soronkénti ítélet a szülő táblában
+naplok/KULSO_CODEX_karoli_szotari_alak_kerdes_2026-12-16.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_CODEX_karoli_tovalto_1_csaladok_2026-12-16.tsv	kizart					jelölt-alaplista (helyes_jelolt), ítélet nélkül; az ítélet a 4. lépés ellenőrző tábláiban
+naplok/KULSO_CODEX_karoli_tovalto_2026-12-16.diff	kizart					kódfolt (diff), nem ítélet
+naplok/KULSO_CODEX_karoli_tovalto_2026-12-16.md	szulo			naplok/KULSO_CODEX_karoli_tovalto_4_ellenorzes_2026-12-16.tsv		összefoglaló; a soronkénti ítélet a szülő táblában
+naplok/KULSO_CODEX_karoli_tovalto_4_ellenorzes_2026-12-16.tsv	elszamolt	karoli_4	30			
+naplok/KULSO_CODEX_karoli_tovalto_kerdes_2026-12-16.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_CODEX_kivetel_1_bemenetek_2026-12-17.tsv	kizart					bemenetlista, ítélet nélkül
+naplok/KULSO_CODEX_kivetel_2026-12-17.md	szulo			naplok/KULSO_CODEX_kivetel_2_besorolas_2026-12-17.tsv		összefoglaló; a soronkénti ítélet a szülő táblában
+naplok/KULSO_CODEX_kivetel_2_besorolas_2026-12-17.tsv	elszamolt	kivetel2	10			
+naplok/KULSO_CODEX_kivetel_3_masodik_2026-12-17.tsv	elszamolt	kivetel3	20			
+naplok/KULSO_CODEX_kivetel_4_tervezet_2026-12-17.tsv	kizart					kivételsor-tervezet, ítéletoszlop nélkül; az ítélet a 2. és 3. táblában
+naplok/KULSO_CODEX_kivetel_javaslat_kerdes_2026-12-17.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_CODEX_konzisztencia_1_allitasok_2026-12-18.tsv	kizart					állításlista, ítélet a 2_itelet táblában
+naplok/KULSO_CODEX_konzisztencia_2026-12-18.md	szulo			naplok/KULSO_CODEX_konzisztencia_2_itelet_2026-12-18.tsv		összefoglaló; a soronkénti ítélet a szülő táblában
+naplok/KULSO_CODEX_konzisztencia_2_itelet_2026-12-18.tsv	elszamolt	dok_itelet	10			
+naplok/KULSO_CODEX_konzisztencia_4_javaslat_2026-12-18.tsv	elszamolt	dok_javaslat	20			
+naplok/KULSO_CODEX_olvaso_terv_2026-12-15.md	kizart					kód- vagy tervvélemény / számláló-mérés összefoglalója, nem adatítélet
+naplok/KULSO_CODEX_olvaso_terv_kerdes_2026-12-15.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_CODEX_pontcim_2026-12-14.md	kizart					kód- vagy tervvélemény / számláló-mérés összefoglalója, nem adatítélet
+naplok/KULSO_DEEPSEEK_ALVIL_lanc_2026-12-16.tsv	kizart					motívumtartalom-vélemény (ALVIL lánc és visszhang), nem adatjavítás-ítélet
+naplok/KULSO_DEEPSEEK_ALVIL_visszhang_2026-12-16.md	kizart					motívumtartalom-vélemény (ALVIL lánc és visszhang), nem adatjavítás-ítélet
+naplok/KULSO_DEEPSEEK_ALVIL_visszhang_kerdes_2026-12-16.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_DEEPSEEK_ALVIL_visszhang_kinyert_2026-12-16.tsv	kizart					motívumtartalom-vélemény (ALVIL lánc és visszhang), nem adatjavítás-ítélet
+naplok/KULSO_DEEPSEEK_ANTROP-001_ellenorzolista_2026-12-15.md	kizart					generátorhiba-ellenőrzőlista, nem adatítélet
+naplok/KULSO_DEEPSEEK_ANTROP-001_ellenorzolista_kerdes_2026-12-15.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_DEEPSEEK_BDB_maradek_1_kalibracio_2026-12-16.tsv	elszamolt	bdb_kalibracio	15			
+naplok/KULSO_DEEPSEEK_BDB_maradek_2026-12-16.md	szulo			naplok/KULSO_DEEPSEEK_BDB_maradek_2_itelet_2026-12-16.tsv		összefoglaló; a soronkénti ítélet a szülő táblában
+naplok/KULSO_DEEPSEEK_BDB_maradek_2_itelet_2026-12-16.tsv	elszamolt	bdb_maradek2	50			
+naplok/KULSO_DEEPSEEK_BDB_maradek_3_javitosor_jeloltek_2026-12-16.tsv	elszamolt	bdb_javitosor	60			
+naplok/KULSO_DEEPSEEK_BDB_maradek_kerdes_2026-12-16.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_DEEPSEEK_BDB_rosszhely_2026-12-16.md	szulo			naplok/KULSO_DEEPSEEK_BDB_rosszhely_jeloltek_2026-12-16.tsv		összefoglaló; a soronkénti ítélet a szülő táblában
+naplok/KULSO_DEEPSEEK_BDB_rosszhely_jeloltek_2026-12-16.tsv	elszamolt	bdb_rosszhely	10			
+naplok/KULSO_DEEPSEEK_BDB_versszam_2026-12-15.md	szulo			naplok/KULSO_DEEPSEEK_BDB_versszam_jeloltek_2026-12-15.tsv		összefoglaló; a soronkénti ítélet a szülő táblában
+naplok/KULSO_DEEPSEEK_BDB_versszam_jeloltek_2026-12-15.tsv	elszamolt	bdb_versszam	10			
+naplok/KULSO_DEEPSEEK_BDB_versszam_kerdes_2026-12-15.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_DEEPSEEK_heber_sorrend_1_alap_2026-12-16.tsv	kizart					jelöltlista (kiinduló mérés), ítélet a 2_osztaly táblában
+naplok/KULSO_DEEPSEEK_heber_sorrend_2026-12-16.md	szulo			naplok/KULSO_DEEPSEEK_heber_sorrend_2_osztaly_2026-12-16.tsv		összefoglaló; a soronkénti ítélet a szülő táblában
+naplok/KULSO_DEEPSEEK_heber_sorrend_2_osztaly_2026-12-16.tsv	elszamolt	szorend_osztaly	20			
+naplok/KULSO_DEEPSEEK_heber_sorrend_3_kod_2026-12-16.diff	kizart					kódfolt (diff), nem ítélet
+naplok/KULSO_DEEPSEEK_heber_sorrend_kerdes_2026-12-16.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_DEEPSEEK_kapu_gyorsitas_1_szivargas_2026-12-17.tsv	kizart					kapu- és CI-kódvélemény vagy -bizonyíték, nem adatítélet
+naplok/KULSO_DEEPSEEK_kapu_gyorsitas_2026-12-17.diff	kizart					kódfolt (diff), nem ítélet
+naplok/KULSO_DEEPSEEK_kapu_gyorsitas_2026-12-17.md	kizart					kapu- és CI-kódvélemény vagy -bizonyíték, nem adatítélet
+naplok/KULSO_DEEPSEEK_kapu_gyorsitas_kerdes_2026-12-17.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_DEEPSEEK_ket_kapu_2026-12-16.diff	kizart					kódfolt (diff), nem ítélet
+naplok/KULSO_DEEPSEEK_ket_kapu_2_2026-12-16.diff	kizart					kódfolt (diff), nem ítélet
+naplok/KULSO_DEEPSEEK_ket_kapu_2_bizonyitek_2026-12-16.tsv	kizart					kapu- és CI-kódvélemény vagy -bizonyíték, nem adatítélet
+naplok/KULSO_DEEPSEEK_ket_kapu_2_eredmeny_2026-12-16.md	kizart					kapu- és CI-kódvélemény vagy -bizonyíték, nem adatítélet
+naplok/KULSO_DEEPSEEK_ket_kapu_2_kerdes_2026-12-16.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_DEEPSEEK_ket_kapu_eredmeny_2026-12-16.md	kizart					kapu- és CI-kódvélemény vagy -bizonyíték, nem adatítélet
+naplok/KULSO_DEEPSEEK_ket_kapu_kerdes_2026-12-16.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_DEEPSEEK_magyar_proba_1_flash_2026-12-16.tsv	kizart					modellpróba; a KULSO_FELADATOK_OSSZESITO szerint a hibás próbaterv miatt nem mérvadó
+naplok/KULSO_DEEPSEEK_magyar_proba_1_morfologia_2026-12-16.tsv	kizart					modellpróba; a KULSO_FELADATOK_OSSZESITO szerint a hibás próbaterv miatt nem mérvadó
+naplok/KULSO_DEEPSEEK_magyar_proba_1_pro_2026-12-16.tsv	kizart					modellpróba; a KULSO_FELADATOK_OSSZESITO szerint a hibás próbaterv miatt nem mérvadó
+naplok/KULSO_DEEPSEEK_magyar_proba_2026-12-16.md	kizart					modellpróba; a KULSO_FELADATOK_OSSZESITO szerint nem mérvadó
+naplok/KULSO_DEEPSEEK_magyar_proba_2_allitas_2026-12-16.tsv	kizart					a próba állításlistája, ítélet a párfájlban
+naplok/KULSO_DEEPSEEK_magyar_proba_2_itelet_2026-12-16.md	kizart					modellpróba; a KULSO_FELADATOK_OSSZESITO szerint nem mérvadó
+naplok/KULSO_DEEPSEEK_magyar_proba_kerdes_2026-12-16.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_JAVITASI_MODSZER_2026-12-05/OSSZEVETES.md	kizart					módszer- és tervvélemény, nem adatítélet
+naplok/KULSO_JAVITASI_MODSZER_2026-12-05/argon_kerdes3.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_JAVITASI_MODSZER_2026-12-05/argon_kerdes4.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_JAVITASI_MODSZER_2026-12-05/astra_kerdes3.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_JAVITASI_MODSZER_2026-12-05/astra_kerdes4.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_JAVITASI_MODSZER_2026-12-05/codex_kerdes3.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_JAVITASI_MODSZER_2026-12-05/codex_kerdes4.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_JAVITASI_MODSZER_2026-12-05/futtat.py	kizart					szkript (kód), nem ítélettábla
+naplok/KULSO_JAVITASI_MODSZER_2026-12-05/gemini_kerdes2.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_JAVITASI_MODSZER_2026-12-05/gemini_kimenet.md	kizart					módszer- és tervvélemény, nem adatítélet
+naplok/KULSO_JAVITASI_MODSZER_2026-12-05/kerdes2.py	kizart					szkript (kód), nem ítélettábla
+naplok/KULSO_JAVITASI_MODSZER_2026-12-05/kerdes3.py	kizart					szkript (kód), nem ítélettábla
+naplok/KULSO_JAVITASI_MODSZER_2026-12-05/kerdes4.py	kizart					szkript (kód), nem ítélettábla
+naplok/KULSO_JAVITASI_MODSZER_2026-12-05/naplo.tsv	kizart					módszer- és tervvélemény, nem adatítélet
+naplok/KULSO_JAVITASI_MODSZER_2026-12-05/sol_kerdes2.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_JAVITASI_MODSZER_2026-12-05/sol_kimenet.md	kizart					módszer- és tervvélemény, nem adatítélet
+naplok/KULSO_MINIMAX_SECE_maradek_kerdes_2026-12-16.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_MINIMAX_ellenor_proba_2026-12-20.md	kizart					kapu- és CI-kódvélemény vagy -bizonyíték, nem adatítélet
+naplok/KULSO_MODSZER_2026-12-09/OSSZEVETES.md	kizart					módszer- és tervvélemény, nem adatítélet
+naplok/KULSO_MODSZER_2026-12-09/argon_valasz.md	kizart					módszer- és tervvélemény, nem adatítélet
+naplok/KULSO_MODSZER_2026-12-09/astra_valasz.md	kizart					módszer- és tervvélemény, nem adatítélet
+naplok/KULSO_MODSZER_2026-12-09/codex_valasz.md	kizart					módszer- és tervvélemény, nem adatítélet
+naplok/KULSO_MODSZER_2026-12-09/fable_valasz.md	kizart					módszer- és tervvélemény, nem adatítélet
+naplok/KULSO_MODSZER_2026-12-09/kerdes.md	kizart					kérdés-/promptfájl, nem ítélet
+naplok/KULSO_MODSZER_2026-12-09/kerdes.py	kizart					szkript (kód), nem ítélettábla
+naplok/KULSO_MODSZER_2026-12-09/naplo.tsv	kizart					módszer- és tervvélemény, nem adatítélet
+naplok/KULSO_SECE_betucsere_masodik_kez_2026-12-16.md	szulo			naplok/KULSO_SECE_betucsere_masodik_kez_2026-12-16.tsv		összefoglaló; a soronkénti ítélet a szülő táblában
+naplok/KULSO_SECE_betucsere_masodik_kez_2026-12-16.tsv	elszamolt	sece_masodik	30			
+naplok/LEKTOR_DONTESEK.tsv	kizart					projekt- és szerkesztői döntések naplója, nem adatítélet
+naplok/LSJ_B_DONTESEK_2026-11-24.tsv	elszamolt	lsj	10			
+naplok/LXXBDB_konyvketto_csere.tsv	elszamolt	lxxbdb_konyv	10			
+naplok/LXXBDB_lxx_jeloltek.tsv	elszamolt	lxx_strong	10			
+naplok/LXXBDB_meres.md	kizart					mérés-, felmérés- vagy kódellenőrzési jelentés, nem javítandó adatsorok ítélete
+naplok/MOTIVUM_FORRAS_parositas.tsv	kizart					motívum–forrás párosítás, nem ítélet
+naplok/N14_hamart_jeloltek_munkalap.tsv	kizart					motívum-jelölt döntés (jeloltek-folyamat), nem javításítélet
+naplok/NORMALIZALAS_TERV_2026-12-03.md	kizart					mérés-, felmérés- vagy kódellenőrzési jelentés, nem javítandó adatsorok ítélete
+naplok/OLVASOI_KONKORDANCIA_pilot_osszevetes.md	kizart					mérés-, felmérés- vagy kódellenőrzési jelentés, nem javítandó adatsorok ítélete
+naplok/OLVASO_ALAPNEZET_M4.md	kizart					mérés-, felmérés- vagy kódellenőrzési jelentés, nem javítandó adatsorok ítélete
+naplok/S1_TBESH_kiszurt_elemzes.md	kizart					mérés-, felmérés- vagy kódellenőrzési jelentés, nem javítandó adatsorok ítélete
+naplok/SABLONSOR_JOVAHAGYAS_MERES_2026-12-09.tsv	kizart					sablonmondat-jóváhagyások, nem adatítélet
+naplok/SZOTAR_S2_elavult_szuropr.md	kizart					mérés-, felmérés- vagy kódellenőrzési jelentés, nem javítandó adatsorok ítélete
+naplok/SZOTAR_kiejtes_tesztkeszlet_tiszta.tsv	kizart					tesztkészlet
+naplok/T1_TEREMT002_jeloltek_munkalap.tsv	kizart					motívum-jelölt döntés (jeloltek-folyamat), nem javításítélet
+naplok/TANU_meres/atado_2026-12-22.md	kizart					átadó vagy gyanúlista, ítéletoszlop nélkül
+naplok/TANU_meres/igehely.tsv	elszamolt	bdb_tanu_igehely	90			
+naplok/TANU_meres/jelentes.md	szulo			naplok/TANU_meres/igehely.tsv		összefoglaló; a sorok az igehely/szorend táblákban
+naplok/TANU_meres/szorend.tsv	elszamolt	szorend_tanu	90			
+naplok/TANU_meres/szorend_202.tsv	elszamolt	szorend_202	40			
+naplok/TERV_INTEGRACIO_dontesi_lista.md	kizart					projekt- és szerkesztői döntések naplója, nem adatítélet
+naplok/THAYER_DONTESEK/JELENTES.md	szulo			naplok/THAYER_DONTESEK/glossza.tsv		összefoglaló; a sorok a mappa három ítélettáblájában
+naplok/THAYER_DONTESEK/elveszett_elem.tsv	elszamolt	thayer_dontes	10			
+naplok/THAYER_DONTESEK/glossza.tsv	elszamolt	thayer_dontes	10			
+naplok/THAYER_DONTESEK/keszit.py	kizart					szkript (kód), nem ítélettábla
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	elszamolt	thayer_dontes	10			
+naplok/THAYER_DONTESEK/mer_modszer.py	kizart					szkript (kód), nem ítélettábla
+naplok/THAYER_DONTESEK/meres/modszer_meres.tsv	kizart					a jelölő módszer pontosságmérése (vak minta), nem javítólista
+naplok/THAYER_DONTESEK/meres/tevesztesek.tsv	kizart					a jelölő módszer pontosságmérése (vak minta), nem javítólista
+naplok/THAYER_DONTESEK/meres/vak_feladat.tsv	kizart					a jelölő módszer pontosságmérése (vak minta), nem javítólista
+naplok/THAYER_DONTESEK/meres/vak_gepi.tsv	kizart					a jelölő módszer pontosságmérése (vak minta), nem javítólista
+naplok/THAYER_DONTESEK/meres/vak_itelet.tsv	kizart					a jelölő módszer pontosságmérése (vak minta), nem javítólista
+naplok/THAYER_DONTESEK/teszt_keszit.py	kizart					szkript (kód), nem ítélettábla
+naplok/THAYER_ELES_dontesek.md	kizart					projekt- és szerkesztői döntések naplója, nem adatítélet
+naplok/VERSMEGF_MT_JAVITAS_naplo.md	nem_gepi				12	versmegfeleltetés-ítélet szabad szövegben (F146, lezárt javítás naplója)
+naplok/ZSOLTAR_UJRAELLENORZES_helyek.tsv	elszamolt	zsoltar	10			
+naplok/f243_kesz_diff_dontesek.md	kizart					projekt- és szerkesztői döntések naplója, nem adatítélet
+naplok/f3_4_dontesek.tsv	kizart					projekt- és szerkesztői döntések naplója, nem adatítélet
+naplok/jegyzetek_2026-12-14/local_3067497c-3492-4566-a4d7-d23553ad0de3/INTEGRATOR_DONTESEK_IRANYITASBA_2026-12-12.md	kizart					munkajegyzet / kódátnézés-vélemény / döntésnapló, nem adatítélet
+naplok/jegyzetek_2026-12-14/local_4ac5f7b6-3bf7-4f5b-9013-303c45477db9/INTEGRATOR_9b379ab5_dontesek_2026-12-10.md	kizart					munkajegyzet / kódátnézés-vélemény / döntésnapló, nem adatítélet
+naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e2f9183e3/KULSO_CODEX_kiadasi_mod_1226_2026-12-14.md	kizart					munkajegyzet / kódátnézés-vélemény / döntésnapló, nem adatítélet
+naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e2f9183e3/KULSO_CODEX_pontcim_1224_2026-12-13.md	kizart					munkajegyzet / kódátnézés-vélemény / döntésnapló, nem adatítélet
+naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e2f9183e3/KULSO_CODEX_pontcim_1224_valasz.md	kizart					munkajegyzet / kódátnézés-vélemény / döntésnapló, nem adatítélet
+naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e2f9183e3/ORKESZTRATOR2_DONTESEK_D29_2026-12-13.md	kizart					munkajegyzet / kódátnézés-vélemény / döntésnapló, nem adatítélet
+naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e2f9183e3/ORKESZTRATOR2_DONTESEK_D29_folytatas_2026-12-14.md	kizart					munkajegyzet / kódátnézés-vélemény / döntésnapló, nem adatítélet
+naplok/jegyzetek_2026-12-14/local_5886a615-00e7-47ec-93b6-ab5fe401e826/ORKESZTRATOR3_DONTESEK_D30_2026-12-14.md	kizart					munkajegyzet / kódátnézés-vélemény / döntésnapló, nem adatítélet
+naplok/jegyzetek_2026-12-14/local_795138f1-4f20-4234-8977-5fdb74366796/ORKESZTRATOR_DONTESEK_IRANYITASBA_2026-12-13.md	kizart					munkajegyzet / kódátnézés-vélemény / döntésnapló, nem adatítélet
+naplok/jegyzetek_2026-12-14/local_8d008b55-e57d-44d4-ad18-0e17a96cbea6/maradek64.txt	kizart					munkajegyzet / kódátnézés-vélemény / döntésnapló, nem adatítélet
+naplok/ki167_mero_ellenor/ki167_mero_meres.tsv	elszamolt	szamlalo	22			
+naplok/koordinacio-mag-7eb7fa_dontesek.md	kizart					projekt- és szerkesztői döntések naplója, nem adatítélet
+naplok/kulso_atnezes/TEREMT001_generatorhibak_mechanizmus.tsv	kizart					generátorhiba-mechanizmus besorolás (kódelemzés), nem adatítélet
+naplok/kulso_atnezes/futtat_batch5.py	kizart					szkript (kód), nem ítélettábla
+naplok/kulso_atnezes/meres.py	kizart					szkript (kód), nem ítélettábla
+naplok/kulso_atnezes/meres_ellenorzott.tsv	kizart					generátorhiba-mechanizmus besorolás (kódelemzés), nem adatítélet
+naplok/plusz-adatblokk-felmeres-7125ca_dontesek.md	kizart					projekt- és szerkesztői döntések naplója, nem adatítélet
