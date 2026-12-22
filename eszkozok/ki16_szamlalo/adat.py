@@ -123,7 +123,7 @@ USZ-ONOMA (adat/lapgen_sablonok.tsv:622,917; eszkozok/lapgen/szamitas/szotari_ka
   szukitett mondat); `**név**` sor UJSZ-i igehellyel.
 
 Hasznalat: python eszkozok/ki16_szamlalo/adat.py --elonezet <mappa> [--lap HAMART-001 ...] [--tsv <ki>]
-           [--proba-ki15 <ki15_leletek.tsv>] | --epit-l11 (a kulcslista ujraepitese)
+           [--proba-ki15 <ki15_leletek.tsv>] | --epit-l11 [--forras <tsv>] (a kulcslista ujraepitese)
 """
 import argparse
 import hashlib
@@ -980,15 +980,20 @@ def epit_l11(forras=FORRAS_JAVITAS, ki=L11_LISTA, elore=None, kezi=None, kizar_e
             if kj != k:
                 felvesz(kj, strong, sorszam, oszt, forras_k=k)
     sha = forras_sha(forras)
+    forras_nev = os.path.abspath(forras)
+    if forras_nev.startswith(REPO + os.sep):      # repon beluli forras: a repohoz viszonyitott ut; kivul: csak a fajlnev
+        forras_nev = os.path.relpath(forras_nev, REPO).replace(os.sep, '/')
+    else:
+        forras_nev = os.path.basename(forras_nev)
     os.makedirs(os.path.dirname(ki), exist_ok=True)
     with open(ki, 'w', encoding='utf-8', newline='\n') as f:
         f.write('# KI16.2: az L11-SORREND rogzitett kulcslistaja (a generalo: eszkozok/ki16_szamlalo/adat.py --epit-l11). '
-                'Forras: adat/%s@%s (sha256 az elso 12 hex, sorveg-normalizalva), `heber_sorrend` / '
+                'Forras: %s@%s (sha256 az elso 12 hex, sorveg-normalizalva), `heber_sorrend` / '
                 '`jelolt_marad` es `valodi_sorrend` sorok (KI16.7-M: a szoszintu `javitva` cserek utan is; a valodi_sorrend '
                 'tanu-versevel; az irasjeles futamok `irasjel` osztalyban); >= 2 szo; kizarva: egybetus rovidites, a '
                 'javitva sorok javitott alakja, es a kulcsok, amelyek a hivatkozott TAHOT-versben a lap sorrendjeben allnak '
                 '(l11_kizart_elore.tsv). Kulcs = csontvaz (magan- es kozjel, maqaf, rafe nelkul, D -> R osszevonva). '
-                'Kezzel nem szerkesztendo.\n' % (os.path.basename(forras), sha))
+                'Kezzel nem szerkesztendo.\n' % (forras_nev, sha))
         f.write('kulcs\tstrong\tsorszam\toszt\tkivetel_vers\n')
         for k in sorted(kulcsok):
             f.write('\t'.join((k,) + kulcsok[k]) + '\n')

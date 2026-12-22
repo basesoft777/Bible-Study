@@ -232,6 +232,11 @@ class LevalasztasTeszt(unittest.TestCase):
             adat.L11_LISTA = regi
         self.assertGreater(sum(len(x) for x in idx.values()), 0)
 
+    def test_az_eles_lista_gepi_kizaras_nelkul_epult(self):
+        # a gépi „előre álló” kizárás (--kizar-elore) alapból ki; ha azzal épülne a lista, mellé írná ezt a fájlt.
+        # Adattól független őr: konkrét kulcsok meglétét nem kéri számon (egy adatjavítás jogosan törölheti őket).
+        self.assertFalse(os.path.exists(os.path.join(os.path.dirname(ELES_LISTA), 'l11_kizart_elore.tsv')))
+
     def test_forras_csak_az_epitovel(self):
         with self.assertRaises(SystemExit) as c:
             OkKapcsolo._fut(['--elonezet', ELONEZET, '--forras', 'x.tsv'])
@@ -251,7 +256,8 @@ class LevalasztasTeszt(unittest.TestCase):
                 rc, _out, err = OkKapcsolo._fut(['--epit-l11', '--forras', forras])
                 self.assertEqual(rc, 0, err)
                 with open(adat.L11_LISTA, encoding='utf-8') as f:
-                    self.assertIn('Forras: adat/uj_tabla.tsv@%s ' % adat.forras_sha(forras), f.readline())
+                    # a repón kívüli forrásnak csak a fájlneve kerül a fejlécbe: hamis `adat/` utat nem rögzít
+                    self.assertIn('Forras: uj_tabla.tsv@%s ' % adat.forras_sha(forras), f.readline())
             finally:
                 adat.L11_LISTA = regi
 
@@ -519,6 +525,11 @@ class TisztasagTeszt(unittest.TestCase):
 @unittest.skipUnless(os.path.isfile(os.path.join(ELONEZET, 'lexikon', 'HAMART-001_TUDOMANYOS.md')),
                      'a KI14-lap nincs a gepen (%s)' % ELONEZET)
 class ValodiLapTeszt(unittest.TestCase):
+    def setUp(self):
+        regi = adat._L11_IDX
+        adat._L11_IDX = _ELES['idx']      # a valódi lapot az éles listával mérjük
+        self.addCleanup(setattr, adat, '_L11_IDX', regi)
+
     def test_vizsgalista_minden_sora_megtalalt(self):
         tal = {}
         for lap in adat.LAPOK:
