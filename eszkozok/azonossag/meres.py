@@ -1,0 +1,424 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""A mérő külön folyamatként: `meres.py --gyoker DIR`, a feladatok JSON-ban a stdin-en, az eredmény JSON-ban a
+kimeneten. A megjelenítő függvényeket MINDIG a `--gyoker` fájából importálja.
+
+Feladat: {"helyek": [{"szotar", "strong", "hivek": [[könyv, fej, vers], ...]}]} vagy {"azonossag": true}.
+"""
+import argparse
+import html
+import json
+import os
+import re
+import sqlite3
+import sys
+import unicodedata
+from html.parser import HTMLParser
+
+sys.stdout.reconfigure(encoding='utf-8')
+sys.stderr.reconfigure(encoding='utf-8')
+
+_SAJAT = os.path.dirname(os.path.abspath(__file__))
+_IRANYJEL = re.compile('[‎‏‪-‮⁦-⁩]')
+
+_BLOKK = {'p', 'div', 'li', 'details', 'summary', 'h1', 'h2', 'h3', 'h4', 'ol', 'ul', 'table', 'tr', 'td', 'th', 'br',
+          'nav', 'dl', 'dt', 'dd'}
+_URES_TAG = {'br', 'hr', 'img', 'wbr', 'input', 'meta'}
+_EN_OSZTALY = {'szk-en', 'szk-en-szoveg', 'angol-eredeti', 'angol-sor', 'angol-kis'}
+
+
+class _Szet(HTMLParser):
+    """HTML -> (magyar/egyéb szöveg, angol eredeti szöveg)."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.verem, self.hu, self.en = [], [], []
+
+    def _angol(self):
+        return any(a for _t, a in self.verem)
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        angol = a.get('lang') == 'en' or bool(_EN_OSZTALY & set((a.get('class') or '').split()))
+        if tag in _BLOKK:
+            self.hu.append('\n')
+            self.en.append('\n')
+        if tag not in _URES_TAG:
+            self.verem.append((tag, angol))
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.verem) - 1, -1, -1):
+            if self.verem[i][0] == tag:
+                del self.verem[i:]
+                break
+        if tag in _BLOKK:
+            self.hu.append('\n')
+            self.en.append('\n')
+
+    def handle_data(self, data):
+        (self.en if self._angol() else self.hu).append(data)
+
+
+def szetvalaszt(h):
+    p = _Szet()
+    p.feed(str(h))
+    p.close()
+    return {'hu': ''.join(p.hu), 'en': ''.join(p.en)}
+
+
+def tsv(ut):
+    """(fejléc, sorok) a `#` elősorok nélkül."""
+    fej, ki = None, []
+    with open(ut, encoding='utf-8-sig', newline='') as f:
+        szoveg = f.read()
+    for x in szoveg.split('\n'):
+        x = x.rstrip('\r')
+        if not x or x.startswith('#'):
+            continue
+        m = x.split('\t')
+        if fej is None:
+            fej = m
+            continue
+        m += [''] * (len(fej) - len(m))
+        ki.append(m)
+    return fej, ki
+
+
+class Fa:
+    """A `--gyoker` fa: nyers táblák, lapgen-függvények, olvasó-adatbázis; lustán."""
+
+    def __init__(self, gyoker):
+        self.gy = gyoker
+        sys.path[:] = [p for p in sys.path if os.path.abspath(p or '.') != _SAJAT]
+        sys.path[:0] = [os.path.join(gyoker, 'eszkozok'), os.path.join(gyoker, 'eszkozok', 'olvaso_szerver')]
+        os.chdir(gyoker)
+        self._tablak, self._lap, self._con, self._cs = {}, None, None, {}
+
+    def tabla(self, rel):
+        if rel not in self._tablak:
+            fej, sorok = tsv(os.path.join(self.gy, rel))
+            self._tablak[rel] = [dict(zip(fej, s)) for s in sorok]
+        return self._tablak[rel]
+
+    def csoport(self, rel, oszlop):
+        k = (rel, oszlop)
+        if k not in self._cs:
+            d = {}
+            for r in self.tabla(rel):
+                d.setdefault(r[oszlop], []).append(r)
+            self._cs[k] = d
+        return self._cs[k]
+
+    # --- alias ---
+    def alias(self, strong):
+        """A BDB-alias Strongjai mindkét irányban."""
+        ki = [strong]
+        for r in self.tabla('konkordancia/BDB_strong_alias.tsv'):
+            if r['masodlagos_strong'] == strong:
+                ki.append(r['tabla_strong'])
+            elif r['tabla_strong'] == strong:
+                ki.append(r['masodlagos_strong'])
+        return ki
+
+    def bdb_strong(self, strong):
+        """A BDB-szakasztábla kulcsa (alias esetén a tábla-Strong)."""
+        d = self.csoport('adat/bdb_szakaszok.tsv', 'strong')
+        if strong in d:
+            return strong
+        for r in self.tabla('konkordancia/BDB_strong_alias.tsv'):
+            if r['masodlagos_strong'] == strong and r['tabla_strong'] in d:
+                return r['tabla_strong']
+        return strong
+
+    # --- nyers rétegek ---
+    def angol(self, szotar, strong):
+        if szotar == 'BDB':
+            sorok = self.csoport('adat/bdb_szakaszok.tsv', 'strong').get(self.bdb_strong(strong))
+        elif szotar == 'Thayer':
+            sorok = self.csoport('adat/thayer_szakaszok.tsv', 'strong').get(strong)
+        else:
+            rel = ('konkordancia/LSJ_teljes.tsv' if szotar == 'LSJ'
+                   else 'konkordancia/SECE_%s_teljes.tsv' % strong[0])
+            sorok = self.csoport(rel, 'Strong_padded').get(strong)
+            return {'t': '\n'.join(r['Teljes_szocikk'] for r in sorok)} if sorok else {'h': 'nincs angol szócikk'}
+        if not sorok:
+            return {'h': 'nincs angol szakasz'}
+        return {'t': '\n'.join(r['szoveg'] for r in sorted(sorok, key=lambda r: int(r['sorszam'])))}
+
+    def magyar(self, szotar, strong):
+        if szotar == 'BDB':
+            sorok = self.csoport('adat/bdb_szakasz_hu.tsv', 'strong').get(self.bdb_strong(strong))
+            if not sorok:
+                return {'h': 'nincs magyar szakasz'}
+            return {'t': '\n'.join(r['szoveg_hu'] for r in sorted(sorok, key=lambda r: int(r['sorszam'])))}
+        if szotar == 'Thayer':
+            d = self.csoport('adat/forditasok.tsv', 'strong')
+            sorok = []
+            for st in dict.fromkeys((strong, strong[0] + str(int(strong[1:])))):
+                sorok += [r for r in d.get(st, []) if r['szotar'] == 'Thayer' and r['mezo'] == 'forditas_hu'
+                          and re.fullmatch(r'sz\d+', r['jelentes_szam']) and r['allapot'] != 'elavult']
+            if not sorok:
+                return {'h': 'nincs magyar fordítás'}
+            return {'t': '\n'.join(r['forditas_hu'] for r in sorted(sorok, key=lambda r: int(r['jelentes_szam'][2:])))}
+        return {'x': 'a %s-nak nincs magyar rétege' % szotar}
+
+    # --- cikk (lapgen) ---
+    def lap(self):
+        if self._lap is None:
+            from lapgen import bemenet
+            from lapgen.bemenet import gerinc as G, kartya as K, kartya_lap as KL, szotari as SZ, ubs as U
+            from lapgen.szoveg import Strong
+
+            class Kk:
+                pass
+            b = bemenet.Bemenet(self.gy)
+            k = Kk()
+            k.b, k.g = b, G.gerinc(b)
+            k.forditasok = U.b14_forditasok(b)
+            self._lap = dict(k=k, b=b, g=k.g, K=K, KL=KL, SZ=SZ, Strong=Strong,
+                             karoli=bemenet.b07_karoli(b).halmaz())
+        return self._lap
+
+    def terkep(self, strong):
+        """A lapgen `karoli_terkep`-e, a teljes példahely-tábla helyett a Strong soraival (ugyanaz a függvény)."""
+        g = self.lap()['g']
+        if 'vj_strong' not in self._cs:
+            d = {}
+            for sorok in g._bdb_vj.values():
+                for r in sorok:
+                    d.setdefault(r['strong'], []).append(r)
+            self._cs['vj_strong'] = d
+        eredeti = g._bdb_vj
+        g._bdb_vj = {0: self._cs['vj_strong'].get(strong, [])}
+        try:
+            return g.karoli_terkep(strong)
+        finally:
+            g._bdb_vj = eredeti
+
+    def lap_bdb(self, strong, szoveg, terkep=None):
+        """A lap-lánc egy magyar BDB-szakaszra."""
+        L = self.lap()
+        s, K = L['Strong'](strong), L['K']
+        bek = K.Bekezdes([L['KL']._jelolt(L['k'], s, szoveg)])
+        K.forrasjavitas(bek, strong, L['g'].javitasok)
+        K.izolal(bek)
+        K.karoli_szamozas(bek, self.terkep(strong) if terkep is None else terkep, L['karoli'], L['b'], s)
+        K.takaritas(bek)
+        K.belso_jelek_torlese(bek)
+        return bek.szoveg()
+
+    def cikk(self, szotar, strong):
+        if szotar == 'LSJ':
+            return {'x': 'az LSJ nincs a cikkben'}
+        try:
+            L = self.lap()
+            if szotar == 'SECE':
+                lista = L['SZ'].b28_sece(L['b'])._megfelelok.get(strong)
+                return {'lista': [str(x) for x in lista]} if lista else {'h': 'a SECE-ben nincs megfelelő-lista'}
+            K, KL = L['K'], L['KL']
+            if szotar == 'BDB':
+                st = self.bdb_strong(strong)
+                fa = L['g'].kartya_fa(st)[0]
+            else:
+                st, fa = strong, L['g'].thayer_fa(strong, L['k'].forditasok)[0]
+            s, ki = L['Strong'](st), []
+            for sz in fa:
+                for x in ([sz['fej']] if sz['fej'] else []) + list(sz['szakaszok']):
+                    if not x[2]:
+                        continue
+                    if szotar == 'BDB':
+                        ki.append(self.lap_bdb(st, x[2]))
+                    else:
+                        bek = K.Bekezdes([KL._jelolt(L['k'], s, x[2], 'Thayer')])
+                        K.takaritas(bek)
+                        K.belso_jelek_torlese(bek)
+                        ki.append(bek.szoveg())
+            return {'t': '\n'.join(ki)} if ki else {'h': 'a cikkben nincs magyar szöveg'}
+        except Exception as e:  # a hiba H, soha nem néma J
+            return {'h': 'lapgen: %s: %s' % (type(e).__name__, str(e)[:300])}
+
+    # --- olvasó ---
+    def con(self):
+        if self._con is not None:
+            return self._con
+        import lsj_forras_javit as LJ
+        con = sqlite3.connect(':memory:')
+
+        def tab(nev, rel):
+            fej, sorok = tsv(os.path.join(self.gy, rel))
+            oszl = [o.lower() for o in fej]
+            if 'strong_padded' in oszl and 'strong' not in oszl:
+                oszl[oszl.index('strong_padded')] = 'strong'
+            if nev == 'lsj':
+                sorok = LJ.alkalmaz(sorok, fej.index('Strong_padded'), fej.index('Teljes_szocikk'),
+                                    LJ.betolt(os.path.join(self.gy, LJ.TABLA)))[0]
+            con.execute('create table %s (%s)' % (nev, ','.join('"%s" TEXT' % o for o in oszl)))
+            con.executemany('insert into %s values (%s)' % (nev, ','.join('?' * len(fej))),
+                            [s[:len(fej)] for s in sorok])
+            if 'strong' in oszl:
+                con.execute('create index ix_%s on %s(strong)' % (nev, nev))
+
+        for n in ('bdb_szakaszok', 'bdb_szakasz_hu', 'bdb_vers_jelentes', 'forditasok', 'thayer_szakaszok',
+                  'thayer_vers_jelentes', 'szotar_szakasz_cimke', 'thayer_forras_javitas', 'grammatikai_strongok'):
+            tab(n, 'adat/%s.tsv' % n)
+        for n, r in (('bdb', 'BDB_teljes_unabridged'), ('thayer', 'Thayer_teljes'), ('sece_g', 'SECE_G_teljes'),
+                     ('sece_h', 'SECE_H_teljes'), ('lsj', 'LSJ_teljes'), ('bdb_alias', 'BDB_strong_alias')):
+            tab(n, 'konkordancia/%s.tsv' % r)
+        self._con = con
+        return con
+
+    def kontext(self, strong):
+        import oldalak
+
+        class Kozos:
+            slug, nyelvtani, licenc = {}, set(), {}
+        return oldalak.Kontekst(self.con(), Kozos(), strong=strong)
+
+    def olvaso(self, szotar, strong):
+        try:
+            import blokkok
+            kk = self.kontext(strong)
+            if szotar == 'BDB':
+                d = blokkok._f_bdb_apparatus(kk)
+                r = blokkok._r_bdb_apparatus
+            elif szotar == 'Thayer':
+                d = blokkok._f_magyar_gorog(kk)
+                r = blokkok._r_magyar_gorog
+            elif szotar == 'SECE':
+                d = (blokkok._f_sece_g if strong[0] == 'G' else blokkok._f_sece_h)(kk)
+                r = blokkok._r_szoveg
+            else:
+                d = blokkok._f_lsj(kk)
+                r = blokkok._r_lsj
+            if not d:
+                return {'h': 'az olvasó erre a szóra nem ad blokkot'}
+            return szetvalaszt(r(d, kk))
+        except Exception as e:
+            return {'h': 'olvasó: %s: %s' % (type(e).__name__, str(e)[:300])}
+
+    def retegek(self, szotar, strong):
+        def biztos(f):
+            try:
+                return f(szotar, strong)
+            except Exception as e:
+                return {'h': '%s: %s' % (type(e).__name__, str(e)[:300])}
+        return {'angol': biztos(self.angol), 'magyar': biztos(self.magyar),
+                'cikk': self.cikk(szotar, strong), 'olvaso': self.olvaso(szotar, strong)}
+
+    # --- tanú ---
+    def tanuk(self, helyek):
+        """{"SZOTAR|STRONG|könyv f:v": 'igen' / 'nem' / 'nincs ilyen vers'}: TAHOT (H) / TAGNT (G), Károli-számozás;
+        a BDB maszoréta száma a versmegfeleltetéssel is."""
+        jelolt = {}
+        mt = None
+        for h in helyek:
+            for k, f, v in h['hivek']:
+                versek = {'%s %d:%d' % (k, f, v)}
+                if h['szotar'] == 'BDB':
+                    if mt is None:
+                        mt = {}
+                        for r in self.tabla('konkordancia/Karoli_versmegfeleltetes.tsv'):
+                            if r.get('igehely_mt'):
+                                konyv = r['igehely_karoli'].rsplit(' ', 1)[0]
+                                mt.setdefault((konyv, r['igehely_mt']), set()).add(r['igehely_karoli'])
+                    versek |= mt.get((k, '%d:%d' % (f, v)), set())
+                jelolt['%s|%s|%s %d:%d' % (h['szotar'], h['strong'], k, f, v)] = (h['strong'], versek)
+        ki = {}
+        for betu, rel in (('H', 'konkordancia/TAHOT_kivonat.tsv'), ('G', 'konkordancia/TAGNT_kivonat.tsv')):
+            kell = {k: v for k, v in jelolt.items() if v[0][0] == betu}
+            if not kell:
+                continue
+            versek = set().union(*(v[1] for v in kell.values()))
+            szavak = {}
+            fej, sorok = tsv(os.path.join(self.gy, rel))
+            i, s = fej.index('Igehely'), fej.index('Strong-szám')
+            for sor in sorok:
+                if sor[i] in versek:
+                    m = re.match(r'[HG]\d+', sor[s])
+                    szavak.setdefault(sor[i], set()).add(m.group(0) if m else sor[s])
+            for k, (strong, vs) in kell.items():
+                megvan = [v for v in vs if v in szavak]
+                strongok = set(self.alias(strong))
+                ki[k] = ('nincs ilyen vers' if not megvan
+                         else 'igen' if any(strongok & szavak[v] for v in megvan) else 'nem')
+        return ki
+
+    # --- azonosságpróba ---
+    def azonossag(self):
+        import blokkok
+        import bdb_tagolas
+        import lekerdezesek as q
+        L = self.lap()
+        # a „^” a felső index jelölése (az olvasó <sup>-ként mutatja): jelölés, nem szöveg
+        sima = lambda t: _IRANYJEL.sub('', unicodedata.normalize('NFC', t)).replace('^', '')
+        thayer = []
+        con = self.con()
+        for st in sorted(self.csoport('adat/thayer_szakaszok.tsv', 'strong')):
+            olv = {}
+            for _s, jsz, fh, _m in q.magyar_gorog(con, st):
+                if re.fullmatch(r'sz\d+', jsz or ''):
+                    olv[jsz] = fh
+            # a címsort egyik réteg sem mutatja
+            for r in self.csoport('adat/thayer_szakaszok.tsv', 'strong')[st]:
+                if r['utvonal'] == 'cim':
+                    olv.pop('sz' + r['sorszam'], None)
+            try:
+                fa = L['g'].thayer_fa(st, L['k'].forditasok)[0][0]
+                lap = {x[4]: x[2] for x in ([fa['fej']] if fa['fej'] else []) + fa['szakaszok']}
+            except Exception as e:
+                thayer.append([st, '*', 'hiba: %s' % e, ''])
+                continue
+            for k in sorted(set(lap) | set(olv), key=lambda k: int(k[2:])):
+                if (lap.get(k) or '') != (olv.get(k) or ''):
+                    thayer.append([st, k, lap.get(k) or '', olv.get(k) or ''])
+        bdb = []
+        hu = self.csoport('adat/bdb_szakasz_hu.tsv', 'strong')
+        sz = self.csoport('adat/bdb_szakaszok.tsv', 'strong')
+
+        def lapos(fa):
+            return {x[0]: x[2] for s in fa for x in ([s['fej']] if s['fej'] else []) + s['szakaszok'] if x[2]}
+        for st in sorted(hu):
+            try:
+                terkep = self.terkep(st)
+                kk = self.kontext(st)
+                lapfa = lapos(L['g'].kartya_fa(st)[0])
+                nyers = {r['sorszam']: r for r in hu[st]}
+                olvfa = lapos(bdb_tagolas.szocikkek(sz.get(st, []), nyers, lambda u: u)[0])
+                for k in sorted(set(lapfa) | set(olvfa)):
+                    a = b = ''
+                    try:
+                        if k in lapfa:
+                            a = sima(re.sub(r'<[^>]+>', '', self.lap_bdb(st, lapfa[k], terkep)))
+                        if k in olvfa:
+                            h = blokkok._rovidites(kk, str(html.escape(blokkok._heber_sorrend(olvfa[k], st))),
+                                                   magyar=True)
+                            b = sima(html.unescape(re.sub(r'<[^>]+>', '', str(h))))
+                    except Exception as e:
+                        a, b = 'hiba: %s: %s' % (type(e).__name__, str(e)[:200]), None
+                    if a != b:
+                        bdb.append([st, '/'.join(k), a, b or ''])
+            except Exception as e:
+                bdb.append([st, '*', 'hiba: %s: %s' % (type(e).__name__, str(e)[:200]), ''])
+        return {'Thayer': thayer, 'BDB': bdb}
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--gyoker', required=True)
+    a = p.parse_args()
+    feladat = json.loads(sys.stdin.buffer.read().decode('utf-8'))
+    fa = Fa(os.path.abspath(a.gyoker))
+    kimenet = sys.stdout
+    sys.stdout = sys.stderr          # a megjelenítő kód esetleges kiírása ne rontsa a JSON-t
+    ki = {}
+    if feladat.get('azonossag'):
+        ki['azonossag'] = fa.azonossag()
+    else:
+        ki['retegek'] = {'%s|%s' % (h['szotar'], h['strong']): fa.retegek(h['szotar'], h['strong'])
+                         for h in feladat['helyek']}
+        ki['tanu'] = fa.tanuk(feladat['helyek'])
+    kimenet.write(json.dumps(ki, ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    main()
