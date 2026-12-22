@@ -11,7 +11,12 @@ tanúcsalád, megáll, megnevezi a sorokat, és nem ír semmit. Adatot nem ír; 
 
 `--kihagy`: soronként `strong<TAB>forras_alak`, ezek kimaradnak. `--ki` a `naplok/BEOLVASZTAS/sece/` alá nem mutathat
 (a minőségőr ott minden TSV-t naplónak olvas). `--jelentes`: soronként a választott tanúhely és az egyezés módja
-(`pontos`: a javított alak a TAHOT Szótővel az `elemzo.normalizal` szerint egyezik; különben `kezi`).
+(`pontos`: a javított alak a TAHOT Szótővel az `elemzo.normalizal` szerint egyezik; különben `kezi`). Csak mássalhangzóban
+egyező tanúszóval a sor megáll, hacsak nincs a `MASSALHANGZOS` listán.
+
+A futás alapja a 8ff35640a (ott a javítótábla teli). A végső adat ettől eltér: 10 csere vissza van vonva, a G0093 `אַוָּה`
+eleme külön, `עַוָּה` alakkal ment be (naplo.tsv, vak_itelet.tsv, masodik_kez.md). A tanúkapu és ez a szkript azt nem nézi,
+hogy a RÉGI alak valódi megfelelő-e: azt a két független kéz ítélte meg.
 """
 import argparse
 import datetime
@@ -40,6 +45,8 @@ LXX = 'konkordancia/LXX_versszintu_parok.tsv'
 OSZLOPOK = ['tabla', 'kulcs', 'mezo', 'elofordulas', 'regi', 'uj', 'ok', 'tanuk', 'indok', 'proveniencia', 'cella_hash']
 # Eltérő versszámozás: a Macula `karoli` verse → a TAHOT verse ugyanarra a szóra.
 VERS_ELTERES = {('G0455', 'Ézs 63:19'): 'Ézs 64:1'}
+# Csak mássalhangzóban egyező tanúszó (2. szint) név szerint fogadható el: a מֹוט és a מוֹט csak a holam helyében más.
+MASSALHANGZOS = {'G2827'}
 
 
 def tsv(rel):
@@ -63,6 +70,11 @@ def kulcsok(szo):
     b = ''.join(c for c in a if not ('\u0591' <= c <= '\u05af' or c in '\u05bd\u05be\u05c0\u05c3/\\'))
     c = ''.join(x for x in unicodedata.normalize('NFD', b) if unicodedata.category(x).startswith('L'))
     return a, b, c
+
+
+def alap_alak(szo):
+    """A szó betűi, pontozása és hangsúlyjelei, szóhatár- és írásjel nélkül."""
+    return ''.join(c for c in unicodedata.normalize('NFD', szo) if '\u0591' <= c <= '\u05ea' and c not in '\u05be\u05c0\u05c3')
 
 
 def szint(javitott, szoto, alak):
@@ -112,7 +124,9 @@ def jeloltek(sorok):
                     # a két forrás felszíni alakjának mássalhangzós eltérése (pl. Jób 10:22 héjjel/nélkül) nem kizáró,
                     # csak hátrébb sorol: a szót a héber Strong és a javított alak azonosítja
                     mas_alak = kulcsok(t['Ragozott alak'])[2] != kulcsok(m['szo'])[2]
-                    kulcs = (not pontos, tt[0], mt[0], mas_alak, not van_lxx, rend[tvers], m['ref'])
+                    # ha a szó a versben többször áll, a Macula-token hangsúlyjelre azonos előfordulása az idézendő
+                    mas_elofordulas = alap_alak(t['Ragozott alak']) != alap_alak(m['szo'])
+                    kulcs = (not pontos, tt[0], mt[0], mas_alak, not van_lxx, rend[tvers], m['ref'], mas_elofordulas)
                     if legjobb is None or kulcs < legjobb['kulcs']:
                         legjobb = {'kulcs': kulcs, 'm': m, 't': t, 'mvers': vers, 'tvers': tvers, 'midezet': mt[2],
                                    'tidezet': tt[2], 'lxx': van_lxx, 'mod': 'pontos' if pontos else 'kezi', 'mas_alak': mas_alak,
@@ -176,6 +190,9 @@ def main():
             hiany.append('%s %s: nincs ilyen listaelem a Hebrew: mezőben' % (g, regi))
             continue
         m, t = p['m'], p['t']
+        if max(p['szintek']) == 2 and g not in MASSALHANGZOS:
+            hiany.append('%s %s -> %s: a tanú csak mássalhangzóban egyezik' % (g, regi, uj))
+            continue
         tanuk = [('MACULA_HEBER', p['mvers'], p['midezet']), ('TAHOT', p['tvers'], p['tidezet']),
                  ('MACULA_HEBER', p['mvers'], g)]
         if p['lxx']:
