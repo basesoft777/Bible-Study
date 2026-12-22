@@ -156,6 +156,7 @@ STATIKUS_TESZTEK = [
     'eszkozok/teszt_terv_futtat.py',
     'eszkozok/teszt_inditas_fugges_or.py',
     'eszkozok/teszt_terv_taskok.py',
+    'eszkozok/tesztek/test_keret_meres.py',
     'eszkozok/teszt_lap_hibaszam.py',
 ]
 STATIKUS_HIVASOK = [

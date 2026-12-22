@@ -10,6 +10,7 @@ A tesztfájl a MÉRCE: a megvalósítás nem módosíthatja. Osztályok és tesz
                    „igen / ezzel teljes a terv”, F241 D53)
   KeszTeszt        T4 `kesz` KÉSZ, T5 `kesz` NEM
   KeszPrTeszt      KU12.1: kesz --pr/--merge (beolvadt PR, nyitott PR, unió, írhatón kívül)
+  E45TBecslesTeszt KU12.5: a `kontextus_becsles` és `gep_eroforras` oszlop, a mérési TSV és a valódi tábla
   SzabadTaskTeszt  T6 `szabad`: párhuzam-halmaz és task-szerződés
   ValtozatlanTeszt T7a task nélküli kimenet változatlan
 A T7b (élő kimenet-összevetés) és a T8 (meglévő tesztek) élőben, a kapitánynál fut.
@@ -43,8 +44,10 @@ import szabalyok as SZ  # noqa: E402
 
 TASKTABLA = 'adat/terv_taskok.tsv'
 TASK_OSZLOPOK = ('szal', 'task', 'leiras', 'termek', 'allapot', 'hivatkozas', 'gazda', 'modell_effort', 'indok',
-                'ellenorzo', 'irhato', 'fugg')
+                'ellenorzo', 'irhato', 'fugg', 'kontextus_becsles', 'gep_eroforras')
 TASK_FEJ = '\t'.join(TASK_OSZLOPOK)
+MERES_FEJ = '\t'.join(['szal', 'azonosito', 'session', 'tipus', 'szerep', 'modell', 'csucs', 'betajolas', 'osszes',
+                       'alagens_jelentes', 'ar_egyenertek', 'kezdet', 'veg', 'hozzarendeles'])
 TERV_FEJ = '\t'.join(T.OSZLOPOK)
 MOST = datetime.datetime(2026, 12, 20, 12, 0, tzinfo=datetime.timezone.utc)
 
@@ -67,8 +70,14 @@ def alap_terv(ki11_fugg='KI3'):
 
 
 def task_sor(task, irhato, fugg='', allapot='nyitott', hiv='', gazda='gazda', ellenorzo='python ell.py',
-             leiras='Egy task.', termek='Van egy termék.', szal='241', modell_effort='sonnet/medium', indok='Mert pontosan körülhatárolt kódírás.'):
-    return '\t'.join([szal, task, leiras, termek, allapot, hiv, gazda, modell_effort, indok, ellenorzo, irhato, fugg])
+             leiras='Egy task.', termek='Van egy termék.', szal='241', modell_effort='sonnet/medium', indok='Mert pontosan körülhatárolt kódírás.',
+             becsles='67k', eroforras='-'):
+    return '\t'.join([szal, task, leiras, termek, allapot, hiv, gazda, modell_effort, indok, ellenorzo, irhato, fugg,
+                      becsles, eroforras])
+
+
+def meres_sor(azonosito, csucs, betajolas, szal='241', tipus='session'):
+    return '\t'.join([szal, azonosito, 's1', tipus, 'Gazda', 'm', str(csucs), str(betajolas), '1', '0', '0.1', '-', '-', 'cim'])
 
 
 def tabla_szoveg(sorok, fejlec=TASK_FEJ):
@@ -259,6 +268,78 @@ class E45TTeszt(Gyokeres):
         self.assertIn('fejléc', h[0])
 
 # ---------------------------------------------------------------------------
+class E45TBecslesTeszt(Gyokeres):
+    """KU12.5: a `kontextus_becsles` (`Nk`, `Nk:TASK`, `-`) és a `gep_eroforras` kapuja."""
+
+    MERES = [meres_sor('KI16.5', 336700, 182999), meres_sor('KI16.5', 167776, 130949),   # növekmény: 154k és 37k
+             meres_sor('KU11', 231533, 112678),                                           # 119k
+             meres_sor('KU9', 900000, 1000, tipus='alagens'),                             # az alágens nem becslési alap
+             meres_sor('KU8', 500000, '-'),                                               # nincs betájolás
+             meres_sor('KU7', 100000, 50000, szal='999')]                                 # másik szál
+
+    def hibak(self, tasks, meres=MERES, fejlec=TASK_FEJ):
+        g = self.gyoker(tasks=tasks, fejlec=fejlec)
+        if meres is not None:
+            self.ir(g, 'naplok/KU12_meres/task_kontextus.tsv', '# GENERÁLT: teszt\n' + MERES_FEJ + '\n' + ''.join(s + '\n' for s in meres))
+        return [x.reszlet for x in SZ.e45_terv_lepesek(root=g) if x.fajl == TASKTABLA]
+
+    def egy_hiba(self, task, minta, **kw):
+        h = self.hibak([task], **kw)
+        self.assertEqual(len(h), 1, h)
+        self.assertIn(minta, h[0])
+        return h[0]
+
+    def sor(self, **kw):
+        return task_sor('KI10.1', 'eszkozok/a.py', **kw)
+
+    def test_tizennegy_oszlopos_fejlec(self):
+        self.assertEqual(len(SZ.E45T_OSZLOPOK), 14)
+        self.assertEqual(tuple(SZ.E45T_OSZLOPOK), tuple(T.TASK_OSZLOPOK))
+        self.assertEqual(tuple(SZ.E45T_OSZLOPOK), TASK_OSZLOPOK)
+        self.assertEqual(self.hibak([self.sor()]), [])
+        regi = '\t'.join(TASK_OSZLOPOK[:12])   # a KU12.5 előtti 12 oszlop
+        self.assertIn('fejléc', self.egy_hiba(self.sor(), 'fejléc', fejlec=regi))
+
+    def test_hibas_alak(self):
+        for ert in ('', '67', 'k', '0k', '067k', '-67k', '67K', '67k:', '1.5k', '67 k', '67k:KU 11', '--'):
+            self.egy_hiba(self.sor(becsles=ert), 'kontextus_becsles')
+
+    def test_plafon(self):
+        self.assertEqual(self.hibak([self.sor(becsles='300k')]), [])
+        self.egy_hiba(self.sor(becsles='301k'), '300k fölött')
+        self.egy_hiba(self.sor(becsles='301k:KU11'), '300k fölött')
+
+    def test_kotojel(self):
+        self.egy_hiba(self.sor(becsles='-'), 'kulso:')
+        self.assertEqual(self.hibak([self.sor(becsles='-', allapot='kesz', hiv='PR #1')]), [])
+        self.assertEqual(self.hibak([self.sor(becsles='-', allapot='elvetve', hiv='DT1001')]), [])
+        self.assertEqual(self.hibak([self.sor(becsles='-', gazda='kulso:minimax', modell_effort='-')]), [])
+
+    def test_nem_mert_alap(self):
+        for ert in ('200k:KU99', '200k:KU9', '200k:KU8', '200k:KU7'):   # nincs, csak alágens, betájolás nélkül, másik szál
+            self.egy_hiba(self.sor(becsles=ert), 'nem mért alapra hivatkozik')
+        self.egy_hiba(self.sor(becsles='200k:KU11'), 'hiányzik', meres=None)
+        self.assertEqual(self.hibak([self.sor(becsles='67k')], meres=None), [])   # hivatkozás nélkül nem kell TSV
+
+    def test_mertnel_kisebb(self):
+        self.egy_hiba(self.sor(becsles='100k:KI16.5'), 'a mértnél kisebb')
+        self.egy_hiba(self.sor(becsles='153k:KI16.5'), '154k')   # 153 701 token felfelé kerekítve 154k
+        self.assertEqual(self.hibak([self.sor(becsles='154k:KI16.5')]), [])
+        self.assertEqual(self.hibak([self.sor(becsles='119k:KU11')]), [])
+        self.egy_hiba(self.sor(becsles='118k:KU11'), 'a mértnél kisebb')
+
+    def test_gep_eroforras(self):
+        for ert in ('-', 'vps-lapgen', 'c-lemez'):
+            self.assertEqual(self.hibak([self.sor(eroforras=ert)]), [], ert)
+        for ert in ('', 'vps', 'gpu', 'c-lemez,vps-lapgen'):
+            self.egy_hiba(self.sor(eroforras=ert), 'gep_eroforras')
+
+    def test_a_valodi_tabla_hiba_nelkul(self):
+        gyoker = os.path.dirname(ITT)
+        self.assertEqual([x.reszlet for x in SZ.e45_terv_lepesek(root=gyoker) if x.fajl == TASKTABLA], [])
+
+
+# ---------------------------------------------------------------------------
 ELL_PY = """import os, sys, time
 m = ''
 if os.path.exists('ell_mod.txt'):
@@ -338,6 +419,28 @@ class KeszTeszt(Gyokeres):
         sor = self.egy_sor(ki)
         self.assertIn('NEM 241 KI10.1', sor)
         self.assertIn('írhatón kívül: adat/hibaokok.tsv', sor)
+
+    def test_kotott_ok_allapota(self):
+        # KI16-K: a `--zart` / `--ok` listájú task csak a kötött okok kész állapotával KÉSZ, zöld ellenőrzővel sem másképp
+        g = self.repo()
+        self.vaz_ir(g, tasks=[task_sor('KI10.1', 'eszkozok/a.py,adat/', ellenorzo='python ell.py --zart OK-A,OK-B')])
+        self.git(g, 'add', '-A')
+        self.git(g, 'commit', '-q', '-m', 'kötött task')
+        self.valtoztat(g, 'eszkozok/a.py')
+        okok = '# x\nok_id\tallapot\nOK-A\tkesz\n%s'
+        for b_sor, kesz, resz in (('OK-B\tnyitott\n', False, 'nem kész ok: OK-B (nyitott)'), ('', False, 'OK-B (nincs sora)'),
+                                  ('OK-B\tegyedi\n', True, '2 ok kész')):
+            with self.subTest(b=b_sor):
+                self.ir(g, 'adat/hibaokok.tsv', okok % b_sor)
+                kod, ki, hiba = self.kesz(g, 'KI10.1')
+                self.assertEqual(kod, 0 if kesz else 1, (ki, hiba))
+                self.assertTrue(self.egy_sor(ki).startswith('KÉSZ' if kesz else 'NEM'), ki)
+                self.assertIn(resz, ki)
+
+    def test_kotott_okok_kiolvasasa(self):
+        self.assertEqual(T.kotott_okok('python x.py --kapu --zart A-1,B_2 --alap m'), ['A-1', 'B_2'])
+        self.assertEqual(T.kotott_okok('python x.py --ok A-1 --ok=C'), ['A-1', 'C'])
+        self.assertEqual(T.kotott_okok('python x.py --okos A --ki18-kapu'), [])
 
     def test_t5b_ellenorzo_bukik(self):
         g = self.repo()

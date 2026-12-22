@@ -39,50 +39,6 @@ GYOKER = os.path.dirname(os.path.dirname(ITT))
 TABLA = os.path.join(GYOKER, 'adat', 'bdb_szakaszok.tsv')
 LEX_UT = os.path.join(GYOKER, 'konkordancia', 'lexikonok_nyers', 'BDB.lexicon')
 KI_UT = os.path.join(GYOKER, 'adat', 'bdb_forras_javitas.tsv')
-# F241 KI16-K (a szerkesztő, 2026-12-22: „de akkor az adatban kellene javitani”): a kézi sorok (KEZI, KEZI_HIVATKOZAS,
-# KEZI_SZOVEG, KEZI_HEBER_SORREND) nem a kódban, hanem a kézi forrásrétegbeli `adat/bdb_forras_kezi.tsv`-ben állnak (SEMA 2.107;
-# `osztaly`: forras-egyedi / rendszer, kapu: E49). A listák alakja (tuple-ök sorrendje) változatlan, a kimenet bájtra azonos.
-KEZI_UT = os.path.join(GYOKER, 'adat', 'bdb_forras_kezi.tsv')
-KEZI_FEJLEC = ['lista', 'strong', 'horgony', 'hiba', 'forras_alak', 'javitott_alak', 'vers', 'osztaly', 'indok']
-# lista -> a tuple mezői (a régi kódbeli listák alakja)
-KEZI_MEZOK = {
-    'KEZI': ('strong', 'horgony', 'hiba', 'forras_alak', 'javitott_alak', 'indok'),
-    'KEZI_HIVATKOZAS': ('strong', 'horgony', 'forras_alak', 'javitott_alak', 'indok'),
-    'KEZI_SZOVEG': ('strong', 'horgony', 'hiba', 'forras_alak', 'javitott_alak', 'indok'),
-    'KEZI_HEBER_SORREND': ('strong', 'forras_alak', 'vers', 'indok'),
-}
-
-
-def kezi_tabla(ut=None):
-    """A kézi tábla sorai dict-ként, a fájl sorrendjében (split('\\t'), csv nélkül; a `#` sorok megjegyzések)."""
-    with open(ut or KEZI_UT, encoding='utf-8', newline='') as f:
-        sorok = [s.rstrip('\r') for s in f.read().split('\n') if s.strip() and not s.startswith('#')]
-    fej = sorok[0].split('\t')
-    if fej != KEZI_FEJLEC:
-        raise SystemExit('HIBA: a %s fejléce eltér: %s' % (ut or KEZI_UT, '\t'.join(KEZI_FEJLEC)))
-    ki = []
-    for s in sorok[1:]:
-        m = s.split('\t')
-        if len(m) != len(fej):
-            raise SystemExit('HIBA: a %s sora nem %d mezős: %r' % (ut or KEZI_UT, len(fej), s[:80]))
-        ki.append(dict(zip(fej, m)))
-    return ki
-
-
-def kezi_lista(nev, ut=None):
-    """A régi kódbeli lista alakja: [(mező, …)] a `lista` == nev sorokból, a tábla sorrendjében."""
-    if nev not in KEZI_MEZOK:
-        raise ValueError(nev)
-    return [tuple(r[m] for m in KEZI_MEZOK[nev]) for r in kezi_tabla(ut) if r['lista'] == nev]
-
-
-def __getattr__(nev):
-    """A régi modulszintű nevek (`forras_javit.KEZI` …) lustán, a táblából: az importáló (olvasó, lapgen) nem olvassa a táblát."""
-    if nev in KEZI_MEZOK:
-        return kezi_lista(nev)
-    raise AttributeError(nev)
-
-
 
 MEM, PE, DAG = 'מ', 'פ', 'ּ'
 HEBER_SZO = re.compile(r'[֐-׿]+')
@@ -347,7 +303,14 @@ BDB_EN_UT = os.path.join(GYOKER, 'konkordancia', 'BDB_teljes_unabridged.tsv')
 VJ_UT = os.path.join(GYOKER, 'adat', 'bdb_vers_jelentes.tsv')
 FUTAM_RE = re.compile(r'[֑-ׇא-״יִ-ﭏ]+(?: [֑-ׇא-״יִ-ﭏ]+)+')
 # (strong, forrás alak, hivatkozott vers, indok): a DT445 `valodi_sorrend` sora, amelyet a hivatkozott vers cáfol (F105)
-# a KEZI_HEBER_SORREND sorai: adat/bdb_forras_kezi.tsv (lista=KEZI_HEBER_SORREND; lusta betöltés: `kezi_lista`, ill. a modul `__getattr__`-ja)
+KEZI_HEBER_SORREND = [
+    ('H2638', 'ח לֵֿב׳אָדָם', 'Péld 17:18',
+     'a hivatkozott vers (Péld 17:18, „אָדָם חֲסַר־לֵב”) a javított szórendet adja; a DT445 bármely-vers-próbája a forrás alakját '
+     'a Sir 4:7-ben találta, a rövidítés 8 betűs résével (véletlen egyezés), ezért lett valodi_sorrend'),
+    ('H3801', 'קֹדֶשׁ׳כּ בַּֿד', '3Móz 16:4',
+     'a hivatkozott vers (3Móz 16:4, „כְּתֹנֶת־בַּד קֹדֶשׁ”) a javított szórendet adja; a DT445 bármely-vers-próbája a forrás '
+     'alakját a 3Móz 23:8-ban találta, a rövidítés 8 betűs résével (véletlen egyezés), ezért lett valodi_sorrend'),
+]
 # F0.81 BDB-maradék (2026-12-10, DT445 B): a külső modell (`eszkozok/bdb_heber_jelolt_itelet.py`, naplok/BDB_HEBER_JELOLT_itelet.tsv)
 # ítélete JELÖLT; `javitva` csak itt, és csak ha a generátor a megnevezett TAHOT-versben maga is igazolja (itelet_versen == helyes:
 # a javasolt alak a vers vázában egybefüggően áll, a forrásé nem). (strong, forrás alak) -> a modell által megnevezett vers.
@@ -386,7 +349,7 @@ def heber_sorrend_sorok(stat, ts, ts_vers=None):
     lex = HS.lexikon_csoportok(LEX_UT)
     bib = HS.Biblia(TAHOT_UT)
     hv = HS.HivatkozottVers(BDB_EN_UT, VJ_UT, bdb_szelet.lapit)
-    kezi = {(s, unicodedata.normalize('NFC', a)): (v, i) for s, a, v, i in kezi_lista('KEZI_HEBER_SORREND')}
+    kezi = {(s, unicodedata.normalize('NFC', a)): (v, i) for s, a, v, i in KEZI_HEBER_SORREND}
     prov_vers = ('scope=%s | forras=bdb_jelolt/forras_javit.py (fejléc): heber_sorrend.py R_hib + hivatkozott-vers-próba '
                  '(TAHOT a bdb_vers_jelentes.tsv Károli-versén; F105) | ts=%s')
     sorok_kulcs = collections.OrderedDict()
@@ -746,7 +709,36 @@ def hivatkozas_sorok(stat, ts):
 # proveniencia `manual`. A `sorszam` a szakasztábla azon sora, amelynek `jel`+`szoveg`-e a horgonyt tartalmazza (az első);
 # a `forras_alak` a nyers JSON rövid részlete, a `javitott_alak` a várt szerkezet (útvonal).
 # (strong, horgony, hiba, forras_alak, javitott_alak, indok)
-# a KEZI sorai: adat/bdb_forras_kezi.tsv (lista=KEZI; lusta betöltés: `kezi_lista`, ill. a modul `__getattr__`-ja)
+KEZI = [
+    ('H0559', 'Qal Perfect', 'jelolo_hianyzik', '— Qal <i>Perfect</i> ׳א Gen 3:1', 'Qal',
+     'a „Qal” törzsnév sima szöveg (nem félkövér) a DictBDB.json-ban és a BDB.lexicon-ban is; a törzsszint ezért a táblában '
+     'nem nyílik meg (aranyminta: Qal, Qal/1–4; seed-101 M102)'),
+    ('H0559', 'Say (subject God', 'jelolo_hianyzik', 'April, 1887, 263</sup>.1<i>Say</i>', 'Qal/1',
+     'az „1” a DictBDB.json-ban sima szöveg a lapszám után; a BDB.lexicon ugyanitt jelöl: <div class="section"><p>1. Say '
+     '(a JSON hibája, a lexikon igazolja; seed-101 M102)'),
+    ('H0539', 'as abstract noun see', 'jelolo_hianyzik', 'see אֵמֻן. Niph`al נֶאֱמַן Prov 11:13', "Niph'al",
+     'a „Niph`al” törzsnév sima szöveg mindkét forrásban (seed-101 M117)'),
+    ('H0539', 'carried by a nurse', 'jelolo_hianyzik', 'Deut 28:59. 1.<i>carried</i>', "Niph'al/1",
+     'az „1.” jelöletlen mindkét forrásban (a lexikonban „28:59. 1. carried”, a 2. pont már <div class="point">) (seed-101 M117)'),
+    ('H3318', 'go or come out or forth', 'jelolo_hianyzik', '— </p><p><b>1</b> <i>go</i> or <i>come out</i>', 'Qal/1',
+     'a „Qal” törzsnév az első törzs előtt mindkét forrásban hiányzik (lexikon: „— <div class="point"><b>1.</b> go or come '
+     'out”) (seed-101 M162)'),
+    ('H4900', 'trail seed', 'hamis_jelolo', 'compare </p><p><b>Niph`al 6.</b> <i>trail</i>', 'Qal/6',
+     'a „compare Niph`al” hivatkozás törzsneve a 6. jelentés félkövér fejébe olvadt mindkét forrásban (lexikon: '
+     '„compare </div><div class="point"><b>Niph`al 6.</b>”); a 6–7. jelentés a Qal-é (aranyminta: Qal/6, Qal/7)'),
+    ('H1242', 'figurative of bright joy', 'hamis_jelolo', '<b>d.</b> above, &amp; below </p><p><b>2. g.</b>', '-/1/g',
+     'a „2.” a g. alpont fejében téves mindkét forrásban (lexikon: <div class="point"><b>2. g.</b>); a g–h alpont az 1. '
+     'jelentésé, a 2. jelentés később következik („morrow, next day”) (aranyminta: -/1/g, -/1/h)'),
+    # F107 javítókör (ELLENOR_F107 szúrópróba, 2026-10-18): mindkettő a DictBDB.json-ban ÉS a BDB.lexicon-ban igazolva
+    ('H6440', '= presence, person', 'hamis_jelolo', '— See further below </p><p><b>7. 2. a.</b> = <i>presence, person</i>', '-/2/a',
+     'a „See further below 7” hivatkozás „7.”-e a 2. jelentés a. alpontjának félkövér fejébe olvadt mindkét forrásban (lexikon: '
+     '„See further below </div><div class="point"><b>7. 2. a.</b>”); az útvonal (-/2/a, I. szakasz) helyes, a „7.” a fejben hamis'),
+    ('H6440', '(a) in the face of, mostly', 'hamis_jelolo', 'see II. אֵת <b>4a. 3.</b> בִּפְנֵי: <i>(a) in the face of</i>', '-/3',
+     'a „see II. אֵת 4a” hivatkozás „4a.”-ja a II. szakasz 3. jelentésének (בִּפְנֵי) fejébe olvadt mindkét forrásban (lexikon: '
+     '„see II. אֵת </div><div class="point"><b>4 a. 3.</b> בִּפְנֵי”); a JSON-ban a fej a bekezdés közepén, héber szó után áll, ezért a '
+     'tábla nem nyit szakaszt: a II/3 csomópont hiányzik (aranyminta: II -/3; a szakaszt figyelmen kívül hagyó összevető ezt az I/3-mal '
+     'fedte, l. napló, Javítókör)'),
+]
 
 
 # DT381 (a) (felhasználó, 2026-10-28): kézi hivatkozás-javítás (`hivatkozas_kezi`). A BDB forrásszövege (a DictBDB.json és a
@@ -755,7 +747,87 @@ def hivatkozas_sorok(stat, ts):
 # `forras_alak` hányadik egész-token előfordulása a Strong nézet-szövegében. A szöveg-nézet (nezet_general.py, szakasz_bemenet.py)
 # NEM alkalmazza (a fordító bemenete változatlan); a 2.29 kinyerője (olvaso_szerver/bdb_vers_jelentes.py) olvassa, és a feloldott
 # verset javítja. (strong, horgony, forras_alak, javitott_alak, indok)
-# a KEZI_HIVATKOZAS sorai: adat/bdb_forras_kezi.tsv (lista=KEZI_HIVATKOZAS; lusta betöltés: `kezi_lista`, ill. a modul `__getattr__`-ja)
+KEZI_HIVATKOZAS = [
+    ('H8034', 'in worship, so 12:8; 13:4; 21:33; 26:35', '26:35', '26:25',
+     'a BDB „call with … the name ׳י in worship, so 12:8; 13:4; 21:33; 26:35” sora (1Móz) a 26:35-öt idézi; ott a שֵׁם nem áll '
+     '(Ézsau feleségei), a TAHOT szerint az 1Móz 26:25-ben áll a קָרָא mellett (H7121 + H8034), és a szövegkörnyezet (oltárt épít, '
+     'segítségül hívja az Úr nevét) a 12:8; 13:4; 21:33 formulája: sajtóhiba a forrásban, 26:35 → 26:25 (DT381 (a))'),
+    # F123 (felhasználó, 2026-10-29, a #123 ALVIL-001 ciklusában): a H7585 3/b pontja „׳שׁ וַאֲבַדּוֺן Prov 25:11”
+    ('H7585', 'Prov 25:11, see', '25:11', '15:11',
+     'a BDB „׳שׁ וַאֲבַדּוֺן Prov 25:11” sora a Péld 25:11-et idézi; ott a שְׁאוֹל nem áll (aranyalma ezüst tányéron), a TAHOT '
+     'szerint a „Seól és Abaddón” párosa a Péld 15:11-ben áll (H7585 + H0011), és a BDB a 27:20-at (a pár másik helyét) a '
+     'szócikk 1. pontjában külön idézi: sajtóhiba a forrásban, 25:11 → 15:11 (a DT381 (a) mintájára)'),
+    # F12 (DT-F12b (1), az orkesztrátor döntése a felhasználó 2026-11-02-i felhatalmazásával): a H8414 2. pontja
+    ('H8414', 'worthlessness 49:19', '49:19', '49:4',
+     'a BDB „worthlessness 49:19 ׳לְת כִלֵּיתִי כֹּחִי וְהֶבֶל” sora (Ézs) a 49:19-et idézi; ott a תֹּהוּ nem áll (a TAHOT '
+     'Ézs 49:19 versében nincs H8414-token), a TAHOT szerint az idézett „לְתֹהוּ וְהֶבֶל כֹּחִי כִלֵּיתִי” az Ézs 49:4-ben áll '
+     '(H8414), és a heber_sorrend sor is a TAHOT Ézs 49:4 versével igazolja a szórendet: sajtóhiba a forrásban, '
+     '49:19 → 49:4 (a DT381 (a) mintájára)'),
+    # F202.4 (N102): a H1004 5.c pontja „דָּוִד בֵּית … 1Kin 12:19 2Chr 10:19, 2 Chronicles 10:20; 2 Chronicles 10:26; 13:2; 14:8;
+    # 2Kin 17:21” — a BDB nyomtatott alakja „1 K 12:19 = 2 Ch 10:19, 1 K 12:20, 26; 13:2; 14:8”: a forrás a „1 K” könyvnevet
+    # 2Krónikának, a 12. fejezetet 10.-nek írta (a 2Krón 10-ben 19 vers van). A javított alak a könyvet is megnevezi.
+    ('H1004', '2 Chronicles 10:20', '10:20', '1Kir 12:20',
+     'a BDB „2 Chronicles 10:20” sora nem létező verset idéz (a 2Krón 10-ben 19 vers van); a „Dávid háza” (H1004 + H1732) a TAHOT '
+     'szerint az 1Kir 12:20-ban áll, és a hely a „1Kin 12:19 = 2Chr 10:19” párhuzam folytatása: könyvnév- és fejezethiba a '
+     'forrásban, 2Krón 10:20 → 1Kir 12:20 (a DT381 (a) mintájára)'),
+    ('H1004', '2 Chronicles 10:26', '10:26', '1Kir 12:26',
+     'a BDB „2 Chronicles 10:26” sora nem létező verset idéz; a „Dávid háza” a TAHOT szerint az 1Kir 12:26-ban áll: könyvnév- és '
+     'fejezethiba a forrásban, 2Krón 10:26 → 1Kir 12:26'),
+    ('H1004', '2 Chronicles 10:26; 13:2', '13:2', '1Kir 13:2',
+     'a „13:2” a hibás „2 Chronicles” könyvnevet örökli; a TAHOT szerint a „Dávid háza” az 1Kir 13:2-ben áll, a 2Krón 13:2-ben a '
+     'H1004 nem áll: 2Krón 13:2 → 1Kir 13:2'),
+    ('H1004', '13:2; 14:8', '14:8', '1Kir 14:8',
+     'a „14:8” a hibás „2 Chronicles” könyvnevet örökli; a TAHOT szerint a „Dávid háza” az 1Kir 14:8-ban áll, a 2Krón 14:8-ban a '
+     'H1004 nem áll: 2Krón 14:8 → 1Kir 14:8'),
+    # F241-D20 (D20-KONYVFELOLDAS, az integrátor, 2026-12-13): a BDB-KONYVFELOLDAS 34 maradékából a 15 hivatkozás, amelynek idézete (angol szöveg vagy
+    # héber alak a hivatkozás mellett) egyezik a célvers szövegével ÉS a számozás (MT ↔ Károli) igazolt; a javított alak MT-számozású.
+    ('H0215', 'makes path shine behind him Job 42:24', '42:24', '41:24',
+     'a BDB „which makes path shine behind him Job 42:24” sora a Jób 42:24-et idézi; a Jób 42-ben 17 vers van; az angol idézet az MT Jób 41:24 versével egyezik (Macula: אחרי ויאיר נתיב; KJV Job 41:32 „He maketh a path to shine after him”), a számozás az MT↔Károli megfeleltetés szerint igazolt (MT 41:24 = Károli Jób 41:32, a TAHOT ugyanott hordozza): sajtóhiba a forrásban, 42:24 → 41:24 (MT-számozás; D20-KONYVFELOLDAS)'),
+    ('H1369', 'Exod 9:16; 10:17', '9:16', 'Préd 9:16',
+     'a BDB „strength … Exod 9:16; 10:17” sora a 2Móz 9:16-ot idézi; ott a „strength” nem áll; az MT Préd 9:16 „טובה חכמה מגבורה” (KJV Eccl 9:16 „Wisdom is better than strength”), és a lánc „10:17” tagja is a Préd 10:17 (ב־גבורה); a számozás igazolt (MT Préd 9:16 = Károli Préd 9:18, a TAHOT ugyanott hordozza): könyvnév-hiba a forrásban, Exod → Eccl (D20-KONYVFELOLDAS; a „10:17” folytatás e mechanizmussal nem javítható)'),
+    ('H1389', 'Josh 4:18; Amos 9:13', '4:18', 'Jóel 4:18',
+     'a BDB „hill” szócikk hivatkozásai a próféták sorrendjében állnak (Hosea 4:13; 10:8; Josh 4:18; Amos 9:13); a Józs 4:18-ban „hill” nem áll, az MT Jóel 4:18 viszont „והגבעות תלכנה חלב” (KJV Joel 3:18 „the hills shall flow with milk”); a számozás igazolt (MT Jóel 4:18 = Károli Jóel 3:18, a TAHOT ugyanott hordozza): könyvnév-hiba a forrásban, Josh → Joel (MT-számozás; D20-KONYVFELOLDAS)'),
+    ('H2530', 'ח ׳לֶחֶם Deut 10:3', '10:3', 'Dán 10:3',
+     'a BDB „ח ׳לֶחֶם Deut 10:3” sora az 5Móz 10:3-at idézi; ott „לחם חמדות” nem áll, az MT Dán 10:3 viszont „לחם חמדות לא אכלתי”; a számozás azonos (MT = Károli Dán 10:3): könyvnév-hiba a forrásban, Deut → Dan (D20-KONYVFELOLDAS)'),
+    ('H3032', 'אֶלֿ גוֺרָל יַדוּ Josh 4:3', '4:3', 'Jóel 4:3',
+     'a BDB „אֶלֿ גוֺרָל יַדוּ Josh 4:3” sora a Józs 4:3-at idézi; ott „ידו גורל” nem áll, az MT Jóel 4:3 viszont „ואל עמי ידו גורל”; a számozás igazolt (MT Jóel 4:3 = Károli Jóel 3:3, a TAHOT ugyanott hordozza): könyvnév-hiba a forrásban, Josh → Joel (MT-számozás; D20-KONYVFELOLDAS)'),
+    ('H3603', '2Kin 9:14 18t.', '9:14', '1Kir 9:14',
+     'a BDB „זָהָבּ׳כ 2Sam 12:30; 2Kin 9:14 18t.” sora a 2Kir 9:14-et idézi; ott „ככר זהב” nem áll, az MT 1Kir 9:14 viszont „מאה ועשרים ככר זהב”; a számozás azonos (MT = Károli 1Kir 9:14): könyvnév-hiba a forrásban, 2Kin → 1Kin (D20-KONYVFELOLDAS)'),
+    ('H3808', 'Genesis 13:19 Is not the whole land before thee', '13:19', '13:9',
+     'a BDB „Genesis 13:19 Is not the whole land before thee ?” sora a 13:19-et idézi; az 1Móz 13-ban 18 vers van; az angol idézet szó szerint az 1Móz 13:9 (KJV „Is not the whole land before thee?”), a számozás azonos: számjegyhiba a forrásban, 13:19 → 13:9 (D20-KONYVFELOLDAS)'),
+    ('H4103', '1Sam 22:5 (|| מְבוּכָה מְבוּסָה', '22:5', 'Ézs 22:5',
+     'a BDB „מ ׳יוֺם 1Sam 22:5 (|| מְבוּכָה מְבוּסָה,)” sora az 1Sám 22:5-öt idézi; ott „מבוסה”, „מבוכה” nem áll, az MT Ézs 22:5 viszont „כי יום מהומה ומבוסה ומבוכה”; a számozás azonos (MT = Károli Ézs 22:5): könyvnév-hiba a forrásban, 1Sam → Isa (D20-KONYVFELOLDAS)'),
+    ('H4480', '1Ki 32:47 מִכֶּם רֵק', '32:47', '5Móz 32:47',
+     'a BDB „1Ki 32:47 מִכֶּם רֵק” sora az „1Ki 32:47”-et idézi; az 1Kir-nek nincs 32. fejezete; az idézet az MT 5Móz 32:47 versével egyezik („כי לא דבר רק הוא מכם”), a számozás azonos: könyvnév-hiba a forrásban, 1Ki → Deut (D20-KONYVFELOLDAS)'),
+    ('H5193', '2Sam 17:10 = 1Chr 17:9', '17:10', '7:10',
+     'a BDB „plant, figurative = establish … with accusative 2Sam 17:10 = 1Chr 17:9” sora a 2Sám 17:10-et idézi; ott „plant” nem áll; a megjelölt párhuzamban (1Krón 17:9: „ונטעתי הו”) és a 2Sám 7:10-ben („ונטעתי ו”, KJV „and will plant them”) ugyanaz az ige áll; a számozás azonos: számjegyhiba a forrásban, 17:10 → 7:10 (D20-KONYVFELOLDAS)'),
+    ('H5352', 'נִקֵּיתִי Josh 4:21', '4:21', 'Jóel 4:21',
+     'a BDB „Piel Perfect1singular נִקֵּיתִי Josh 4:21” sora a Józs 4:21-et idézi; ott „נקיתי” nem áll, az MT Jóel 4:21 viszont „ונקיתי דמם לא נקיתי”; a számozás igazolt (MT Jóel 4:21 = Károli Jóel 3:21, a TAHOT ugyanott hordozza): könyvnév-hiba a forrásban, Josh → Joel (MT-számozás; D20-KONYVFELOLDAS)'),
+    ('H5591', 'בְּסַעַר Amos 1:14 and Joel 1:4, 12', '1:4', 'Jón 1:4',
+     'a BDB „see also סוּפָה בְּיוֺם בְּסַעַר Amos 1:14 and Joel 1:4, 12” sora a Jóel 1:4-et idézi; a „tempest” (סער) ott nem áll, a Jón 1:4 viszont „ויהי סער גדול בים” (KJV „a mighty tempest”), és a „12” folytatás is a Jón 1:12 („הסער הגדול הזה”); a számozás azonos: könyvnév-hiba a forrásban, Joel → Jonah (D20-KONYVFELOLDAS; a „12” folytatás e mechanizmussal nem javítható)'),
+    ('H6605', 'חוֺתָם פִתּוּחֵי מְפֻתָּחֹת Exod 39:9', '39:9', '39:6',
+     'a BDB „חוֺתָם פִתּוּחֵי מְפֻתָּחֹת Exod 39:9” sora a 2Móz 39:9-et idézi; ott az idézet nem áll, az MT 2Móz 39:6 viszont „מפתחת פתוחי חותם”; a számozás azonos: számjegyhiba a forrásban, 39:9 → 39:6 (D20-KONYVFELOLDAS)'),
+    ('H7043', 'homin. Exod 21:27', '21:27', '21:17',
+     'a BDB „curse (properly make contemptible): 1 with accusative of person homin. Exod 21:27” sora a 2Móz 21:27-et idézi; ott „curse” nem áll, az MT 2Móz 21:17 viszont „ומקלל אביו ואמו” (KJV „he that curseth his father or his mother”); a számozás azonos: számjegyhiba a forrásban, 21:27 → 21:17 (D20-KONYVFELOLDAS)'),
+    # F241 (BDB-KONYVFELOLDAS, DT1165 (a) kiterjesztése, az orkesztrátor, 2026-12-14): a hibás hely nem létezik vagy a Maculában (MT) egyetlen
+    # egykarakteres változata van, és a szakasz idézett jegye (alak, nyelvtani jegy, szerkezet, együtt álló lexéma, tartomány) csak ott áll.
+    # A H5462 (Préd 12:14 → 12:4) a DT1166 szerint nem eldönthető: nem kerül ide; a H7760 „Job 40:40” megkettőzött hivatkozás, törlése
+    # csak a magyar szövegben (B78) lehetséges, a kézi lista nem enged üres célt.
+    ('H3063', 'Joel 4:30', '4:30', '4:20',
+     'a BDB „territory land of Judah, feminine Isa 7:6; Jer 23:6 = 33:16; Joel 4:30” sora a Jóel 4:30-at idézi; a Jóel 4-ben 21 vers van; a nőnemű egyeztetés (Macula: תֵּשֵׁב Vqi3fs, יהוּדָה H3063) csak az MT Jóel 4:20-ban áll, a számjegy egykarakteres változata: számjegyhiba a forrásban, 4:30 → 4:20 (MT-számozás; DT1165 (a) kiterjesztése)'),
+    ('H4480', '1 Samuel 24:28', '24:28', '14:28',
+     'a BDB „a man (or one) of . . . (so Num 25:6; 1 Samuel 24:28 +” sora az 1Sám 24:28-at idézi; az 1Sám 24-ben nincs 28. vers; az „אִישׁ מִן” szerkezet (Macula: אִישׁ H0376 + מֵ H4480) az egykarakteres változat, az 1Sám 14:28 versében áll: számjegyhiba a forrásban, 24:28 → 14:28 (DT1165 (a) kiterjesztése)'),
+    ('H5186', '2 Samuel 9:15', '9:15', '19:15',
+     'a BDB „Imperfect יַטֶּה Isa 31:3, וַיַּט 2 Samuel 9:15” sora a 2Sám 9:15-öt idézi; a 2Sám 9-ben 13 vers van; az idézett „וַיַּט” (Macula: H5186 Vhw3ms) csak a 2Sám 19:15-ben áll: számjegyhiba a forrásban, 9:15 → 19:15 (DT1165 (a) kiterjesztése)'),
+    ('H5930', 'Exod 29:28', '29:28', '29:18',
+     'a BDB „A ram was offered by Aaron and his sons Exod 29:28” sora a 2Móz 29:28-at idézi; ott a H5930 nem áll; a „kos” (H0352) és az „égőáldozat” (H5930) együtt csak a 2Móz 29:18-ban áll (Macula: אַיִל H0352 + עֹלָה H5930), egykarakteres változat: számjegyhiba a forrásban, 29:28 → 29:18 (DT1165 (a) kiterjesztése)'),
+    ('H7725', 'Leviticus 5:33', '5:33', '5:23',
+     'a BDB „Leviticus 5:33 (P)” sora a 3Móz 5:33-at idézi; a 3Móz 5-ben 26 vers van; a H7725 a 3Móz 5-ben csak az 5:23-ban áll, Hifil (Macula: הֵשִׁיב Vhq3ms), a szakasz Hifil pontja: számjegyhiba a forrásban, 5:33 → 5:23 (DT1165 (a) kiterjesztése)'),
+    ('H8319', 'Lev 2:15-16', '2:15', 'JSir 2:15',
+     'a BDB „Aramaic שְׁרֵיק id. ᵑ7 Lev 2:15-16” sora a 3Móz 2:15-16-ot idézi (a targumi tartomány); a H8319 a Maculában a JSir 2:15-ben és 2:16-ban áll (שָׁרְקוּ Vqp3cp mindkét versben), a 3Móz 2:15-ben nem; a javított alak a tartomány első versét hordozza, a „-16” a forrás szövegében marad: könyvnév-hiba a forrásban, Lev → Lam (DT1165 (a) kiterjesztése)'),
+    ('H7121', '2Sam 18:16.', '18:16', '18:18',
+     'a BDB „with ל of thing + עַלאשֵׁם 2Sam 18:16.” (Qal/6/g) sora a 2Sám 18:16-ot idézi; ott a H7121 nem áll; a TAHOT szerint a קָרָא + עַל + שֵׁם a 2Sám 18:18-ban áll (TAHOT_kivonat.tsv 2Sám 18:18: H7121, H5921, H8034): számjegyhiba a forrásban, 18:16 → 18:18 (F241-KI16-B0-10, a kapitány döntése, 2026-12-20)'),
+]
 
 
 def kezi_hivatkozas_sorok(stat):
@@ -763,7 +835,7 @@ def kezi_hivatkozas_sorok(stat):
     for r in tabla_sorok():
         tabla.setdefault(r['strong'], []).append(r)
     ki = []
-    for st, horgony, forras_alak, javitott, indok in kezi_lista('KEZI_HIVATKOZAS'):
+    for st, horgony, forras_alak, javitott, indok in KEZI_HIVATKOZAS:
         nezet, hatar = strong_nezet(tabla.get(st, []))
         h = next((h for h in hatar if horgony in nezet[h[0]:h[1]]), None)
         if h is None:
@@ -787,13 +859,33 @@ def kezi_hivatkozas_sorok(stat):
 # cserél. Egy sor = egy alak: az angol forrásszövegé, vagy — a zárójelnél, ahol a fordítás más szöveg — a magyar fordításé (az
 # `indok` megnevezi); a `sorszam` a horgonyt (az angol részszöveget) hordozó táblasor. (strong, horgony, hiba, forras_alak,
 # javitott_alak, indok)
-# a KEZI_SZOVEG sorai: adat/bdb_forras_kezi.tsv (lista=KEZI_SZOVEG; lusta betöltés: `kezi_lista`, ill. a modul `__getattr__`-ja)
+KEZI_SZOVEG = [
+    ('H7121', "'†or°¹n", 'atiras', "'†or°¹n", 'Qorʾân',
+     'a „read aloud, recite (the \'†or°¹n)” a Korán átírása a betűkészlet torz kódjával (a „†” a Q/Ḳ, a „°” az álef, a „¹” a '
+     'hosszú â); a BDB.lexicon ugyanígy torz, de másutt a „Qoran” alakot hordozza (4×), és a forrás a Korán-helyeket „Qor”-ral '
+     'idézi (pl. BDB55 „Qor 2:82”); a magyar fordításban „Korán” (bdb_rovidites.ATIRAS_MAGYAR)'),
+    ('H7121', '†or°a¹n', 'atiras', '†or°a¹n', 'Qorʾân',
+     'ugyanannak a szónak („the †or°a¹n”, a kiesett arab főnév fordítása) második torz alakja; l. az előző sort'),
+    ('H2416', 'Leµi', 'atiras', 'Leµi', 'Leḥi',
+     'a „rightly read לֶ֫חְיָה to Leµi, compare Judg 15:9” a Lehi helynév átírása a torz „µ” (ḥ) kóddal; a BDB.lexicon a helynevet '
+     'másutt „Lehi” alakban hordozza (3×), és a Bír 15:9 Lehit nevezi meg; a magyar fordításban „Lehi”'),
+    ('H7121', 'be read aloud compare Qal 4)', 'zarojel', 'be read aloud compare Qal 4)', 'be read aloud (compare Qal 4)',
+     'angol forrásszöveg: a „(compare Qal 4)” nyitó zárójele a digitalizálásban elveszett (a DictBDB.json-ban és a BDB.lexicon-ban '
+     'is „compare Qal 4 ):”); a párhuzamos a. és c. pont „(compare Qal 3)”, „(compare Qal 5” alakja'),
+    ('H7121', 'be read aloud compare Qal 4)', 'zarojel', 'felolvastatni vö. Qal 4)', 'felolvastatni (vö. Qal 4)',
+     'a magyar fordítás ugyanezen helye (l. az előző sort)'),
+    ('H7121', 'be summoned (compare Qal 5:', 'zarojel', 'be summoned (compare Qal 5:', 'be summoned (compare Qal 5):',
+     'angol forrásszöveg: a „(compare Qal 5)” záró zárójele a digitalizálásban elveszett (a DictBDB.json-ban és a BDB.lexicon-ban '
+     'is „(compare Qal 5 : Isa 31:4”); a párhuzamos a., b. és d. pont a hivatkozást zárójelben zárja'),
+    ('H7121', 'be summoned (compare Qal 5:', 'zarojel', 'megidéztetni (vö. Qal 5:', 'megidéztetni (vö. Qal 5):',
+     'a magyar fordítás ugyanezen helye (l. az előző sort)'),
+]
 
 
 def kezi_szoveg_sorok(stat):
     sorok = tabla_sorok()
     ki = []
-    for st, horgony, hiba, forras_alak, javitott, indok in kezi_lista('KEZI_SZOVEG'):
+    for st, horgony, hiba, forras_alak, javitott, indok in KEZI_SZOVEG:
         r = next((x for x in sorok if x['strong'] == st and horgony in x['szoveg']), None)
         if r is None:
             raise SystemExit('HIBA: a kézi szövegsor horgonya nem található: %s %r' % (st, horgony))
@@ -805,7 +897,7 @@ def kezi_szoveg_sorok(stat):
 def kezi_sorok(stat):
     sorok = tabla_sorok()
     ki = []
-    for st, horgony, hiba, forras_alak, javitott, indok in kezi_lista('KEZI'):
+    for st, horgony, hiba, forras_alak, javitott, indok in KEZI:
         r = next((x for x in sorok if x['strong'] == st and horgony in (x['jel'] + ' ' + x['szoveg'])), None)
         if r is None:
             raise SystemExit('HIBA: a kézi sor horgonya nem található: %s %r' % (st, horgony))
@@ -821,11 +913,9 @@ def fajl_szoveg(sorok, ts, ts_heber=None, ts_atiras=None, ts_vers=None, ts_tanu=
               + ' --sefaria-cache <a repón kívüli Sefaria-gyorsítótár; nélküle a rögzített Sefaria-ítéletek maradnak>'),
            '# forras: adat/bdb_szakaszok.tsv@%s + konkordancia/lexikonok_nyers/BDB.lexicon@%s (csak igazolás és darabhatár) + '
            'konkordancia/lexikonok_nyers/DictBDB.json@%s + konkordancia/TAHOT_kivonat.tsv@%s (heber_sorrend) + '
-           'konkordancia/BDB_teljes_unabridged.tsv@%s + adat/bdb_vers_jelentes.tsv@%s (adatsorok, a fejléc nélkül; heber_sorrend, hivatkozott vers; F105) + '
-           'adat/bdb_forras_kezi.tsv@%s (a kézi sorok; KI16-K) + kód@%s'
+           'konkordancia/BDB_teljes_unabridged.tsv@%s + adat/bdb_vers_jelentes.tsv@%s (adatsorok, a fejléc nélkül; heber_sorrend, hivatkozott vers; F105) + kód@%s'
            % (sha256_fajl(TABLA)[:12], sha256_fajl(LEX_UT)[:12], sha256_fajl(JSON_UT)[:12], sha256_fajl(TAHOT_UT)[:12],
-              sha256_fajl(BDB_EN_UT)[:12], sha256_adatsorok(VJ_UT)[:12], sha256_fajl(KEZI_UT)[:12],
-              kod_hash()[:12]),
+              sha256_fajl(BDB_EN_UT)[:12], sha256_adatsorok(VJ_UT)[:12], kod_hash()[:12]),
            '\t'.join(FEJLEC)]
     return '\n'.join(fej + ['\t'.join(s) for s in sorok]) + '\n'
 

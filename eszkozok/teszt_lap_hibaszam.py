@@ -302,8 +302,17 @@ class T4KeszOk(Alap):
         self.assertEqual(buk, [])
 
 
-def kivetel_sor(ok, lap, db, dontes='DT-F241kikapu', idezet='-', indok='a hely nem hiba ezen a lapon'):
-    return '\t'.join((ok, lap, str(db), dontes, idezet, indok, 'manual'))
+def kivetel_sor(ok, lap, db, dontes='DT-F241kikapu', idezet='-', indok='a hely nem hiba ezen a lapon',
+                osztaly='forras-egyedi', besorolta='fuggetlen-ellenor', jeloles=None):
+    # a csonk lapon a találat sora („HIBA <OK>”) maga a jelölés
+    return '\t'.join((ok, lap, str(db), dontes, idezet, indok, osztaly, besorolta, 'HIBA ' + ok if jeloles is None else jeloles, 'manual'))
+
+
+def hibaok_teljes(kiveve=()):
+    """A 14 ok sora teljes hatókörrel (a `kiveve` okoké `lap`)."""
+    return ('ok_id\tleiras\tlanc_pont\tszamlalo\tszamlalo_hatokor\telotte\tutana\tallapot\tproveniencia\n'
+            + ''.join('%s\tx\tgenerator\tpython x\t%s\t1\t1\tnyitott\tmanual\n' % (o, 'lap' if o in kiveve else 'teljes')
+                      for o in LH.OKOK))
 
 
 class T5Kivetel(Alap):
@@ -336,6 +345,24 @@ class T5Kivetel(Alap):
         self.kivetel(kivetel_sor('KI-ATLAG', 'HAMART-001', 2, dontes='-', idezet='„ez a hely maradhat így a lapon”'))
         buk, _ = self.r.kapu(zart=['KI-ATLAG'])
         self.assertEqual(buk, [])
+
+
+    def test_bukik_nem_igazolt_osztaly(self):
+        self.r.mer(ALAP_HIBAK)
+        for kw in ({'osztaly': 'rendszer'}, {'osztaly': '-'}, {'besorolta': '-'}, {'besorolta': ''}):
+            with self.subTest(**kw):
+                self.kivetel(kivetel_sor('KI-ATLAG', 'HAMART-001', 2, dontes='DT1240', **kw))
+                self.assertEqual(feltetelek(self.r.kapu(zart=['KI-ATLAG'])[0]), ['F4', 'F5'])
+
+    def test_bukik_ures_jeloles(self):
+        self.r.mer(ALAP_HIBAK)
+        self.kivetel(kivetel_sor('KI-ATLAG', 'HAMART-001', 2, dontes='DT1240', jeloles=''))
+        self.assertEqual(feltetelek(self.r.kapu(zart=['KI-ATLAG'])[0]), ['F4', 'F7'])
+
+    def test_bukik_a_lapon_jeloletlen(self):
+        self.r.mer(ALAP_HIBAK)
+        self.kivetel(kivetel_sor('KI-ATLAG', 'HAMART-001', 2, dontes='DT1240', jeloles='[a forrás hibája]'))
+        self.assertEqual(feltetelek(self.r.kapu(zart=['KI-ATLAG'], elonezet=self.r.lapok)[0]), ['F9'])
 
 
 class T6MeroEsJavitas(Alap):
@@ -433,6 +460,7 @@ class T8ZoldUt(Alap):
         # alapmérés a main-en; a javító PR csökkent, kivétellel zár, a KI18 sha-egyezéssel nyit
         self.alapmeres()
         self.r.ir('adat/be.tsv', 'id\tertek\n1\tjavitva\n')
+        self.r.ir(LH.HIBAOKOK, hibaok_teljes())
         self.r.commit('javítás')
         hibak = {'HAMART-001': ('KI-ATLAG',), 'ISTENTISZT-001': (), 'TEREMT-001': ('F-TART',), 'ANTROP-001': ('K-INDOK',)}
         self.r.mer(hibak)
@@ -450,7 +478,19 @@ class T8ZoldUt(Alap):
         buk, _ = self.r.kapu(ki18=True, egyezes=self.r.lapok)
         self.assertEqual(feltetelek(buk), ['EGYEZES'])
 
+    def test_ki18_szuk_hatokor_es_lap_nelkuli_kivetel(self):
+        self.r.ir(LH.HIBAOKOK, hibaok_teljes(kiveve=('LXX-TOKEN',)))
+        self.r.ir(LH.KIVETELEK, '\t'.join(LH.KIVETEL_OSZLOPOK) + '\n' + kivetel_sor('KI-ATLAG', 'HAMART-001', 1, dontes='DT1240') + '\n')
+        self.r.commit('okok és kivétel')
+        self.r.mer({'HAMART-001': ('KI-ATLAG',)})
+        buk, _ = self.r.kapu(ki18=True, egyezes=self.r.lapok)
+        self.assertEqual([(x[0], 'LXX-TOKEN' in x[3]) for x in buk], [('F8', True)])
+        self.assertEqual(feltetelek(self.r.kapu(ki18=True)[0]), ['F8', 'F9'])    # lap nélkül a jelölés nem igazolható
+        self.assertEqual(self.r.kapu()[0], [])                                   # a hatókör csak a KI18 feltétele
+
     def test_ki18_bukik_nyitott_okkal(self):
+        self.r.ir(LH.HIBAOKOK, hibaok_teljes())
+        self.r.commit('teljes hatókör')
         self.r.mer(ALAP_HIBAK)
         buk, _ = self.r.kapu(ki18=True)
         self.assertEqual(feltetelek(buk), ['F4'])

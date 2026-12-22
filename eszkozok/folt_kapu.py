@@ -8,20 +8,24 @@ tábla); javítósor csak okhoz kötve, számlálóval igazolva; laponkénti fol
 
 Mit néz a kapu (base..head, a változott állapotra):
   1. a leltározott javítótáblákban (`LELTAR_TABLAK`) és kódbeli javítószótárakban (`kod_szotarak`) a base-hez képest
-     ÚJ kulcsot (új sort, ill. új szótárkulcsot); a meglévő sor módosítása nem új sor;
+     ÚJ kulcsot (új sort, ill. új szótárkulcsot);
   2. minden új kulcsnak sora kell az `adat/javitosor_ok.tsv`-ben (`tabla`, `kulcs`, `ok_id`);
   3. az ok az `adat/hibaokok.tsv`-ben áll, kitöltött számlálóval (`szamlalo`), `utana` értékkel és provenienciával;
   4. `egyedi` állapotú oknál a számláló `elotte` értéke legfeljebb az okhoz kötött javítósorok száma (a hiba máshol
      nem fordul elő: ez a feltétele annak, hogy egy-egy sor elég legyen);
   5. a két tábla sémája (SEMA 2.88, 2.89) a fej-állapotban mindig;
-KI16-K (a szerkesztő, 2026-12-22: „Védjük ki!”; `adat/SEMA.md` 2.88, 2.89, 2.107):
-  6. a `kesz` és az `egyedi` ok számlálója `teljes` hatókörű (`szamlalo_hatokor`; a fej-állapotban mindig);
+KI16-K (a szerkesztő, 2026-12-22: „Védjük ki!”; „Igen, mehet” az egyrétegű forrásra; `adat/SEMA.md` 2.88, 2.89, 2.93, 2.106):
+  6. a `kesz` és az `egyedi` ok számlálója `teljes` hatókörű (`szamlalo_hatokor`); a `kesz` ok maradéka (`utana`) 0, és minden
+     kivételsora igazolt `forras-egyedi` (a fej-állapotban mindig);
   7. a meglévő sor módosítása (a javítást hordozó mezőkben; a kísérő mezők nélkül: `KISERO_OSZLOPOK`) is kötésköteles;
-  8. a kézi tábla (`adat/bdb_forras_kezi.tsv`) új, módosult vagy átsorolt sora csak `forras-egyedi`, `teljes` hatókörű okhoz
-     kötve; a régi `rendszer` sor JELZÉS (a CLI írja ki); a base-ben még nem álló táblát a `forras_javit.py` listáiból olvassa;
-  9. a hibajavító diffben (új vagy módosult kulcs) a változott `naplok/F*_jelentes.md` fájl- vagy szakasz-első sora
-     „Hibajavítás (ok): N; folt (kézi sor/kivétel): M”, M legalább az új kézi sorok és kivételsorok száma; a hozzáadott
-     sorban a „0 találat” nem állhat nem `teljes` hatókörű ok azonosítójával.
+  8. a javítóréteg leltára befagyasztva (`fagyasztas_vizsgalat`): új `*_javitas*` / `*_kezi*` tábla, új kódbeli
+     javítószótár, a `forras_javit.py` KEZI-listáinak új vagy módosult sora HIBA (a javítás a forrásadatban áll); tábla
+     csak akkor kerülhet le a leltárról, ha a fájlja is megszűnt (beolvadt a forrásadatba);
+  9. a két kivételtábla (`KIVETEL_TABLAK`) új, módosult vagy átsorolt sora csak `forras-egyedi`, kitöltött `besorolta`-val,
+     `teljes` hatókörű okhoz, amelynek `elotte` értéke legfeljebb a hozzá kötött sorok száma; a régi, besorolatlan sor JELZÉS;
+ 10. a hibajavító diffben (új vagy módosult kulcs, új kivétel) a változott `naplok/F*_jelentes.md` fájl- vagy szakasz-első
+     sora „Hibajavítás (ok): N; folt (kézi sor/kivétel): M”, M legalább az új kivételsorok száma; a hozzáadott sorban a
+     „0 találat” nem állhat nem `teljes` hatókörű ok azonosítójával.
 Hatály: a kapu merge-e utáni új sorok. A régi sorokat nem kell visszamenőleg bekötni (a base-ben már álló kulcs nem új).
 A számlálót a kapu nem futtatja (lassú lehet); a `--futtat` kapcsoló lefuttatja, és az utolsó kiírt egész számot az
 `utana` értékkel veti össze.
@@ -61,32 +65,30 @@ HATOKOROK = ('teljes', 'lap', 'lista')
 TELJES_HATOKORU_ALLAPOTOK = ('kesz', 'egyedi')
 KULCS_ELVALASZTO = '|'
 
-# KI16-K: a kézi forráshiba-sorok táblája (SEMA 2.107; korábban a `forras_javit.py` négy kódba írt listája). `osztaly`:
-# `forras-egyedi` (a nyers forrás egyedi digitalizálási hibája, független tanúval, és a teljes forrásra futó osztályszámláló
-# szerint máshol nincs ilyen, vagy a többi hely mérve és nyitott) · `rendszer` (feldolgozói/sorrendi szabályhiba, többhelyes
-# hiba, számláló-rés: a feldolgozó javul, nem kézi sor). Új, módosult vagy átsorolt sor csak `forras-egyedi` lehet, és
-# okhoz kötve, `teljes` hatókörű számlálóval; a régi `rendszer` sor átmenetileg JELZÉS (a sorsukról a kapitány dönt).
-KEZI_TABLA = 'adat/bdb_forras_kezi.tsv'
-KEZI_OSZLOPOK = ('lista', 'strong', 'horgony', 'hiba', 'forras_alak', 'javitott_alak', 'vers', 'osztaly', 'indok')
-KEZI_KULCS = ('lista', 'strong', 'horgony', 'forras_alak')
+# KI16-K: a kivételsor osztálya. `forras-egyedi`: a nyers forrás egyedi digitalizálási hibája, független tanúval, és a teljes
+# forrásra futó számláló szerint máshol nincs ilyen; az osztályt a független ellenőr adja (`besorolta`), nem a javító.
+# `rendszer`: feldolgozói vagy többhelyes hiba (a feldolgozó javul, nem kivétel). `-`: a KI16-K előtti, besorolatlan sor.
 OSZTALYOK = ('forras-egyedi', 'rendszer')
-# A tábla előtti állapot (rendszerindítás): ahol a ref-nél a tábla még nincs, a sorai a `forras_javit.py` kódbeli listáiból
-# (AST, literál) épülnek, `osztaly` nélkül -- így az átköltöztetett sor nem új, a megváltozott viszont igen.
+BESOROLATLAN = '-'
+# A `forras_javit.py` kódba írt kézi listái (befagyasztva): új vagy módosult soruk HIBA, a javítás a forrásadatban áll.
 KEZI_FORRAS_KOD = 'eszkozok/bdb_jelolt/forras_javit.py'
-KEZI_KOD_MEZOK = {
-    'KEZI': ('strong', 'horgony', 'hiba', 'forras_alak', 'javitott_alak', 'indok'),
-    'KEZI_HIVATKOZAS': ('strong', 'horgony', 'forras_alak', 'javitott_alak', 'indok'),
-    'KEZI_SZOVEG': ('strong', 'horgony', 'hiba', 'forras_alak', 'javitott_alak', 'indok'),
-    'KEZI_HEBER_SORREND': ('strong', 'forras_alak', 'vers', 'indok'),
-}
-KEZI_KOD_ALLANDO = {'KEZI_HIVATKOZAS': {'hiba': 'hivatkozas_kezi'}, 'KEZI_HEBER_SORREND': {'hiba': 'heber_sorrend'}}
+KEZI_LISTAK = ('KEZI', 'KEZI_HIVATKOZAS', 'KEZI_SZOVEG', 'KEZI_HEBER_SORREND')
+# A befagyasztott leltár (KI16-K): a javítótábla és a kódbeli javítószótár névmintája.
+FAGYASZTOTT_KONYVTARAK = ('adat/', 'konkordancia/', 'eszkozok/', 'f22/')
+FAGYASZTOTT_TABLA_RX = re.compile(r'(?:^|_)(?:javitas|kezi)(?:[_.]|$)[^/]*$', re.IGNORECASE)
+FAGYASZTOTT_KIT = ('.tsv', '.csv', '.json', '.jsonl', '.txt')
+FAGYASZTOTT_KOD_RX = re.compile(r'^_?(?:[A-Z0-9_]*_)?(?:JAVITAS(?:OK)?|KEZI)(?:_[A-Z0-9_]*)?$')
+FAGYASZTOTT_KOD_KIHAGY_RX = re.compile(r'_(?:OSZLOPOK|FEJLEC|FEJ|MEZOK|RX|UT|TIPUS)$')   # séma- és útállandó, nem javítás
 # A „meglévő sor módosítása” (KI16-K 3.) a javítást hordozó mezőkre számít; a kísérő mezők (indok, proveniencia, dátum,
 # hivatkozás, osztály) változása nem új javítás (az `osztaly` átsorolását a kézi tábla szabálya külön méri).
 KISERO_OSZLOPOK = frozenset(('indok', 'indoklas', 'megjegyzes', 'proveniencia', 'datum', 'tetel', 'dontes_ref', 'forras',
                              'tanu', 'modul_hash', 'osztaly'))
-# A kivétel is folt (KI16-K 4.): a jelentés első sorának M-je az új kézi sorok és kivételsorok száma legalább.
+# A kivétel is folt (KI16-K): külön szám, nem nulla. A két kivételtábla és kulcsa. A
+# `bemenet_teljesseg_kivetelek.tsv` kapu-kivétel (DT1222), nem hibajavítás: nem tartozik ide.
 KIVETEL_TABLA = 'adat/hibaok_kivetel.tsv'
 KIVETEL_KULCS = ('ok_id', 'kulcs')
+LAP_KIVETEL_TABLA = 'adat/lap_hibaszam_kivetelek.tsv'
+KIVETEL_TABLAK = {KIVETEL_TABLA: KIVETEL_KULCS, LAP_KIVETEL_TABLA: ('ok_id', 'lap')}
 # KI16-K 4. (szabályhely: `BRIEF_SABLON.md` „Jelentés”): a hibajavító diff jelentésének (a diffben változott
 # `naplok/F*_jelentes.md`) első sora, a fájl vagy egy szakasz első tartalmi sora.
 JELENTES_GLOB_RX = re.compile(r'^naplok/F[^/]*_jelentes\.md$')
@@ -108,7 +110,6 @@ LELTAR_TABLAK = {
     'konkordancia/Karoli_versmegfeleltetes_javitas.tsv': ('igehely_karoli', 'igehely_kjv'),
     'adat/sece_homonim_alsor.tsv': ('gorog_strong', 'heber_strong'),  # B81
     'adat/sece_javitas.tsv': ('strong', 'forras_alak'),  # B82 (a szotari.py `_SECE_JAVITAS` szótárából, F241-D20)
-    KEZI_TABLA: KEZI_KULCS,  # KI16-K: a forras_javit.py volt kódbeli kézi listái (SEMA 2.107)
 }
 # Kódbeli javítószótárak: az `eszkozok/lapgen/` (a tesztek nélkül) modulszintű `*_JAVITAS*` / `*_KIVETEL*` nevű dict-,
 # set- vagy frozenset-literálja; a tábla neve a javitosor_ok-ban `<fájl>:<név>`.
@@ -192,55 +193,45 @@ def tabla_kulcsai(szoveg, oszlopok):
     return dict((k, v[0]) for k, v in tabla_tartalma(szoveg, oszlopok).items())
 
 
-# ----------------------------------------------------------------------------- a kézi tábla (KI16-K)
-def kezi_kod_sorai(forras):
-    """A `forras_javit.py` négy kódbeli listájának sorai (a tábla előtti állapot) dict-ként, `osztaly` nélkül."""
+# ----------------------------------------------------------------------------- a kézi listák és a kivételtáblák (KI16-K)
+def _modul_ertekek(forras):
+    """[(név, értékcsomópont)] a modulszintű (annotált is) értékadásokból."""
     try:
         fa = ast.parse(forras or '')
     except SyntaxError:
         return []
-    listak = {}
-    for st in fa.body:
-        if (isinstance(st, ast.Assign) and len(st.targets) == 1 and isinstance(st.targets[0], ast.Name)
-                and st.targets[0].id in KEZI_KOD_MEZOK and isinstance(st.value, ast.List)):
-            try:
-                listak[st.targets[0].id] = ast.literal_eval(st.value)
-            except ValueError:
-                continue
     ki = []
-    for nev in KEZI_KOD_MEZOK:
-        for t in listak.get(nev, []):
-            d = dict.fromkeys(KEZI_OSZLOPOK, '')
-            d.update(KEZI_KOD_ALLANDO.get(nev, {}))
-            d.update(zip(KEZI_KOD_MEZOK[nev], t))
-            d['lista'] = nev
-            ki.append(d)
+    for st in fa.body:
+        if isinstance(st, ast.Assign):
+            ki += [(c.id, st.value) for c in st.targets if isinstance(c, ast.Name)]
+        elif isinstance(st, ast.AnnAssign) and isinstance(st.target, ast.Name) and st.value is not None:
+            ki.append((st.target.id, st.value))
     return ki
 
 
-def kezi_tabla_szovege(root, ref):
-    """A kézi tábla szövege a ref-nél; ha a tábla ott még nincs, a kódbeli listákból épített TSV (rendszerindítás)."""
-    szoveg = fajl_refnel(root, ref, KEZI_TABLA)
-    if szoveg is not None:
-        return szoveg
-    sorok = kezi_kod_sorai(fajl_refnel(root, ref, KEZI_FORRAS_KOD))
-    if not sorok:
-        return None
-    return '\n'.join(['\t'.join(KEZI_OSZLOPOK)] + ['\t'.join(d[o] for o in KEZI_OSZLOPOK) for d in sorok]) + '\n'
+def kezi_kod_sorai(forras):
+    """{(lista, a sor szövege): sorszám} a `forras_javit.py` kódba írt kézi listáiból."""
+    ki = {}
+    for nev, ertek in _modul_ertekek(forras):
+        if nev in KEZI_LISTAK and isinstance(ertek, (ast.List, ast.Tuple)):
+            for e in ertek.elts:
+                ki.setdefault((nev, ast.dump(e)), e.lineno)
+    return ki
 
 
-def tabla_szovege(root, ref, ut):
-    return kezi_tabla_szovege(root, ref) if ut == KEZI_TABLA else fajl_refnel(root, ref, ut)
-
-
-def kezi_sorok(root, ref):
-    """{kulcs: (sorszám, dict)} a kézi tábla soraiból a ref-nél."""
-    fej, sorok = tsv_sorok(tabla_szovege(root, ref, KEZI_TABLA))
+def kivetel_sorok(root, ref, ut):
+    """({kulcs: (sorszám, dict)}, fejléc) egy kivételtáblából a ref-nél."""
+    fej, sorok = tsv_sorok(fajl_refnel(root, ref, ut))
     ki = {}
     for n, r in sorok:
-        d = dict(zip(fej, [x.strip() for x in r]))
-        ki.setdefault(KULCS_ELVALASZTO.join(d.get(o, '') for o in KEZI_KULCS), (n, d))
-    return ki
+        d = dict((o, r[i].strip() if i < len(r) else '') for i, o in enumerate(fej))
+        ki.setdefault(KULCS_ELVALASZTO.join(d.get(o, '') for o in KIVETEL_TABLAK[ut]), (n, d))
+    return ki, fej
+
+
+def igazolt_kivetel(d):
+    """Igazolt-e a kivételsor: `forras-egyedi`, és a besorolója nevezett."""
+    return d.get('osztaly', '') == 'forras-egyedi' and d.get('besorolta', '').strip() not in ('', BESOROLATLAN)
 
 
 # ----------------------------------------------------------------------------- kódbeli szótárak (AST)
@@ -334,7 +325,7 @@ def leltar_tartalma(root, ref):
     ki, hibak = {}, []
     for ut, oszlopok in LELTAR_TABLAK.items():
         try:
-            ki[ut] = tabla_tartalma(tabla_szovege(root, ref, ut), oszlopok)
+            ki[ut] = tabla_tartalma(fajl_refnel(root, ref, ut), oszlopok)
         except ValueError as e:
             hibak.append((ut, 0, str(e)))
             ki[ut] = {}
@@ -392,6 +383,9 @@ def ok_tablak(root, ref):
                 for o in ('elotte', 'utana'):
                     if d[o] and (_egesz(d[o]) is None or _egesz(d[o]) < 0):
                         hibak.append((HIBAOKOK, n, '%s: a(z) %s nem nemnegatív egész (%r)' % (d['ok_id'], o, d[o])))
+                if d['allapot'] == 'kesz' and _egesz(d['utana']) not in (0, None):
+                    hibak.append((HIBAOKOK, n, '%s: `kesz` állapot %s javítatlan maradékkal: a kész ok maradéka 0, különben '
+                                  '`nyitott` (CSAPDAK „Az ok javul, nem a lap”)' % (d['ok_id'], d['utana'])))
                 okok[d['ok_id']] = d
     szoveg = fajl_refnel(root, ref, JAVITOSOR_OK)
     if szoveg is None:
@@ -441,60 +435,130 @@ def uj_kulcsok(root, alap, fej):
     return [(t, k, n) for t, k, n, _m in v], h
 
 
-def kezi_vizsgalat(root, alap, fej, okok, kotesek):
-    """(hibák, jelzések, új/módosult kézi sorok száma) a kézi táblára (KI16-K 2.)."""
-    hibak, jelzesek = [], []
-    szoveg = fajl_refnel(root, fej, KEZI_TABLA)
-    if szoveg is None:
-        return hibak, jelzesek, 0
-    fejlec, _s = tsv_sorok(szoveg)
-    if tuple(fejlec) != KEZI_OSZLOPOK:
-        return [(KEZI_TABLA, 0, 'a fejléc eltér a várttól: %s' % '\t'.join(KEZI_OSZLOPOK))], jelzesek, 0
-    regi = kezi_sorok(root, alap)
-    uj_db, rendszer_regi = 0, []
-    for k, (n, d) in sorted(kezi_sorok(root, fej).items(), key=lambda x: x[1][0]):
-        if d['osztaly'] not in OSZTALYOK:
-            hibak.append((KEZI_TABLA, n, '%s: érvénytelen osztaly (%r; %s)' % (k, d['osztaly'], '|'.join(OSZTALYOK))))
+def _javitotabla_e(ut):
+    nev = os.path.basename(ut)
+    return (ut.startswith(FAGYASZTOTT_KONYVTARAK) and nev.lower().endswith(FAGYASZTOTT_KIT) and '/tesztek/' not in ut
+            and FAGYASZTOTT_TABLA_RX.search(nev) is not None)
+
+
+def _javitoszotarak(forras, ut):
+    """{név: sorszám}: a modul gyűjtemény-értékű, javítószótár-nevű állandói (a `KOD_KIZART` nélkül)."""
+    ki = {}
+    for nev, ertek in _modul_ertekek(forras):
+        lapgen = ut.startswith(KOD_KONYVTAR) and KOD_NEV_RX.match(nev)
+        if (ut, nev) in KOD_KIZART or FAGYASZTOTT_KOD_KIHAGY_RX.search(nev) or not (lapgen or FAGYASZTOTT_KOD_RX.match(nev)):
             continue
-        r = regi.get(k)
-        tart = tuple((o, d.get(o, '')) for o in KEZI_OSZLOPOK if o not in KISERO_OSZLOPOK)
-        if r is None:
-            mi = 'új'
-        elif tuple((o, r[1].get(o, '')) for o in KEZI_OSZLOPOK if o not in KISERO_OSZLOPOK) != tart:
-            mi = 'módosult'
-        elif r[1].get('osztaly', '') not in ('', d['osztaly']):
-            mi = 'átsorolt'
-        else:
-            if d['osztaly'] == 'rendszer':
-                rendszer_regi.append(k)
+        if isinstance(ertek, (ast.Dict, ast.List, ast.Set)) or _literal_elemek(ertek) is not None:
+            ki[nev] = ertek.lineno
+    return ki
+
+
+def _leltar_kodbol(forras):
+    """A `LELTAR_TABLAK` kulcsai egy folt_kapu.py-forrásból (a szöveg-literál kulcsok)."""
+    for nev, ertek in _modul_ertekek(forras):
+        if nev == 'LELTAR_TABLAK' and isinstance(ertek, ast.Dict):
+            return {k.value for k in ertek.keys if isinstance(k, ast.Constant) and isinstance(k.value, str)}
+    return set()
+
+
+def valtozott_fajlok(root, alap, fej):
+    """A base és a fej (None: a munkakönyvtár, a nem követett fájlokkal) közt változott utak."""
+    ki = (git(root, '-c', 'core.quotepath=false', 'diff', '--name-only', '--no-renames', alap, *([fej] if fej else [])) or '').split('\n')
+    if fej is None:
+        ki += (git(root, '-c', 'core.quotepath=false', 'ls-files', '--others', '--exclude-standard') or '').split('\n')
+    return sorted({u.strip() for u in ki if u.strip()})
+
+
+def fagyasztas_vizsgalat(root, alap, fej):
+    """KI16-K 8.: hibák, ha a diff új javítóréteget hoz (tábla, kódbeli szótár, KEZI-sor), vagy a leltárról élő táblát vesz le."""
+    hibak = []
+    miert = ('javítóréteg nincs: a javítás a forrásadatban áll, a nyerset csak az import olvassa (CSAPDAK „Az ok javul, nem a lap”)')
+    for ut in valtozott_fajlok(root, alap, fej):
+        teszt = os.path.basename(ut).startswith(('teszt_', 'test_')) or '/tesztek/' in ut
+        if _javitotabla_e(ut):
+            if fajl_refnel(root, alap, ut) is None and fajl_refnel(root, fej, ut) is not None:
+                hibak.append((ut, 0, 'új javítótábla; a leltár befagyasztva -- ' + miert))
+        elif ut.startswith('eszkozok/') and ut.endswith('.py') and not teszt:
+            uj = fajl_refnel(root, fej, ut)
+            if uj is None:
+                continue
+            regi = fajl_refnel(root, alap, ut)
+            regi_nevek = _javitoszotarak(regi, ut)
+            for nev, n in sorted(_javitoszotarak(uj, ut).items(), key=lambda x: x[1]):
+                if nev not in regi_nevek:
+                    hibak.append((ut, n, 'új kódbeli javítószótár: %s; a leltár befagyasztva -- %s' % (nev, miert)))
+            if ut == KEZI_FORRAS_KOD:
+                regi_sorok = kezi_kod_sorai(regi)
+                for (nev, k), n in sorted(kezi_kod_sorai(uj).items(), key=lambda x: x[1]):
+                    if (nev, k) not in regi_sorok:
+                        hibak.append((ut, n, 'új vagy módosult sor a %s kézi listában; a lista befagyasztva -- %s' % (nev, miert)))
+    sajat = 'eszkozok/folt_kapu.py'
+    regi_leltar = _leltar_kodbol(fajl_refnel(root, alap, sajat))
+    uj_kod = fajl_refnel(root, fej, sajat)
+    if regi_leltar and uj_kod is not None:
+        for ut in sorted(regi_leltar - _leltar_kodbol(uj_kod)):
+            if fajl_refnel(root, fej, ut) is not None:
+                hibak.append((sajat, 0, 'a %s lekerült a leltárról, de a tábla él: csak a forrásadatba olvasztás után, a fájl '
+                              'megszűnésével kerülhet le' % ut))
+    return hibak
+
+
+def kivetel_vizsgalat(root, alap, fej, okok, kotott_db):
+    """(hibák, jelzések, új/módosult/átsorolt kivételsorok száma) a két kivételtáblára (KI16-K 9.)."""
+    hibak, jelzesek, uj_db = [], [], 0
+    forras_db = {}
+    for _k, (_n, d) in kivetel_sorok(root, fej, KIVETEL_TABLA)[0].items():
+        forras_db[d.get('ok_id', '')] = forras_db.get(d.get('ok_id', ''), 0) + 1
+    for ut in KIVETEL_TABLAK:
+        if fajl_refnel(root, fej, ut) is None:
             continue
-        uj_db += 1
-        if d['osztaly'] == 'rendszer':
-            hibak.append((KEZI_TABLA, n, '%s kézi sor `rendszer` osztállyal: %s -- a feldolgozói vagy többhelyes hibát a '
-                          'feldolgozóban (szabály, tábla) javítsd, ne kézi sorral (CSAPDAK „Az ok javul, nem a lap”)' % (mi, k)))
+        sorok, fejlec = kivetel_sorok(root, fej, ut)
+        hiany = [o for o in KIVETEL_TABLAK[ut] + ('osztaly', 'besorolta') if o not in fejlec]
+        if hiany:
+            hibak.append((ut, 0, 'hiányzó oszlop: %s (SEMA 2.93, 2.106)' % ', '.join(hiany)))
             continue
-        kotes = kotesek.get((KEZI_TABLA, k))
-        ok = okok.get(kotes[0]) if kotes else None
-        if ok is None:
-            hibak.append((KEZI_TABLA, n, '%s `forras-egyedi` kézi sor ok nélkül: %s -- köss okhoz a %s-ben; a (c) feltétel '
-                          '(máshol nincs ilyen) a `teljes` hatókörű számlálóval igazolható' % (mi, k, JAVITOSOR_OK)))
-        elif ok['szamlalo_hatokor'] != 'teljes':
-            hibak.append((KEZI_TABLA, n, '%s `forras-egyedi` kézi sor (%s) oka (%s) nem `teljes` hatókörű számlálóval áll '
-                          '(`%s`): kézi sor előtt álnegatív-próba a teljes forráson (CSAPDAK „Az ok javul, nem a lap”)'
-                          % (mi, k, kotes[0], ok['szamlalo_hatokor'])))
-    if rendszer_regi:
-        jelzesek.append((KEZI_TABLA, 0, 'átmeneti: %d régi kézi sor `rendszer` osztályú (a feldolgozóban javítandó; a '
-                         'sorsukról a kapitány dönt), pl. %s' % (len(rendszer_regi), ', '.join(rendszer_regi[:3]))))
+        regi = kivetel_sorok(root, alap, ut)[0]
+        besorolatlan = {}
+        for k, (n, d) in sorted(sorok.items(), key=lambda x: x[1][0]):
+            ok = okok.get(d['ok_id'])
+            igazolt = igazolt_kivetel(d)
+            if ok is not None and ok['allapot'] == 'kesz' and not igazolt:
+                hibak.append((ut, n, 'a `kesz` ok (%s) kivétele nem igazolt `forras-egyedi`: %s -- a kivétel nem nulla, az ok '
+                              '`nyitott`' % (d['ok_id'], k)))
+            r = regi.get(k)
+            if r is None:
+                mi = 'új'
+            elif any(r[1].get(o, '') != d[o] for o in fejlec if o not in KISERO_OSZLOPOK and o in r[1] and o != 'besorolta'):
+                mi = 'módosult'
+            elif (r[1].get('osztaly') or BESOROLATLAN, r[1].get('besorolta') or BESOROLATLAN) != (d['osztaly'], d['besorolta']):
+                mi = 'átsorolt'
+            else:
+                if not igazolt:
+                    besorolatlan[d['ok_id']] = besorolatlan.get(d['ok_id'], 0) + 1
+                continue
+            uj_db += mi != 'átsorolt'
+            if d['osztaly'] not in OSZTALYOK:
+                hibak.append((ut, n, '%s kivételsor érvénytelen osztállyal (%r; %s): %s' % (mi, d['osztaly'], '|'.join(OSZTALYOK), k)))
+            elif not igazolt and d['osztaly'] == 'forras-egyedi':
+                hibak.append((ut, n, '%s kivételsor `besorolta` nélkül: %s -- az osztályt a független ellenőr adja, nem a javító' % (mi, k)))
+            elif d['osztaly'] == 'rendszer':
+                if mi != 'átsorolt':
+                    hibak.append((ut, n, '%s kivételsor `rendszer` osztállyal: %s -- a feldolgozói vagy többhelyes hiba nem '
+                                  'kivétel, az okán javul' % (mi, k)))
+            elif ok is None:
+                hibak.append((ut, n, '%s kivételsor ismeretlen okkal: %s (nincs sora a %s-ben)' % (mi, k, HIBAOKOK)))
+            elif ok['szamlalo_hatokor'] != 'teljes':
+                hibak.append((ut, n, '%s kivételsor (%s) oka nem `teljes` hatókörű számlálóval áll (`%s`): előbb álnegatív-próba a '
+                              'teljes forráson' % (mi, k, ok['szamlalo_hatokor'])))
+            else:
+                elotte, db = _egesz(ok['elotte']), kotott_db.get(d['ok_id'], 0) + forras_db.get(d['ok_id'], 0)
+                if elotte is None or elotte > db:
+                    hibak.append((ut, n, '%s `forras-egyedi` kivételsor (%s), de az ok számlálója %s előfordulást mért, és csak %d '
+                                  'sor kötött hozzá: a hiba máshol is áll, nem egyedi' % (mi, k, ok['elotte'] or '-', db)))
+        if besorolatlan:
+            jelzesek.append((ut, 0, 'átmeneti: %d régi kivételsor igazolt `forras-egyedi` osztály nélkül (%s); az okuk nem lehet `kesz`'
+                             % (sum(besorolatlan.values()), ', '.join('%s: %d' % x for x in sorted(besorolatlan.items())))))
     return hibak, jelzesek, uj_db
-
-
-def kivetel_uj_db(root, alap, fej):
-    try:
-        a = tabla_kulcsai(fajl_refnel(root, alap, KIVETEL_TABLA), KIVETEL_KULCS)
-        f = tabla_kulcsai(fajl_refnel(root, fej, KIVETEL_TABLA), KIVETEL_KULCS)
-    except ValueError:
-        return 0
-    return len(set(f) - set(a))
 
 
 def _hozzaadott_sorok(root, alap, fej, ut):
@@ -531,7 +595,7 @@ def szakasz_elso_sorai(szoveg):
 def jelentes_vizsgalat(root, alap, fej, okok, folt_db, javitas_volt):
     """KI16-K 4.: hibák a diffben változott jelentésekre. (a) Ha a diff javítósort hoz vagy módosít, egy változott
     `naplok/F*_jelentes.md` fájl vagy szakasz első tartalmi sora „Hibajavítás (ok): N; folt (kézi sor/kivétel): M”,
-    és M legalább az új kézi sorok és kivételsorok száma; (b) a „0 találat” hozzáadott sorban nem állhat nem `teljes`
+    és M legalább az új vagy módosult kivételsorok száma; (b) a „0 találat” hozzáadott sorban nem állhat nem `teljes`
     hatókörű ok azonosítójával."""
     hibak = []
     jelentesek = valtozott_jelentesek(root, alap, fej)
@@ -557,8 +621,8 @@ def jelentes_vizsgalat(root, alap, fej, okok, folt_db, javitas_volt):
                       'a diff javítósort hoz vagy módosít, de a diffben változott jelentés (naplok/F*_jelentes.md) egyik fájl- '
                       'vagy szakasz-első sora sem „**Hibajavítás (ok):** N; folt (kézi sor/kivétel): M” (BRIEF_SABLON „Jelentés”)'))
     elif max(m for _u, _n, m in sorok) < folt_db:
-        hibak.append((sorok[0][0], 0, 'a jelentés első sorának foltszáma (M=%d) kevesebb, mint a diff új vagy módosult kézi '
-                      'sorainak és új kivételsorainak száma (%d)' % (max(m for _u, _n, m in sorok), folt_db)))
+        hibak.append((sorok[0][0], 0, 'a jelentés első sorának foltszáma (M=%d) kevesebb, mint a diff új vagy módosult '
+                      'kivételsorainak száma (%d)' % (max(m for _u, _n, m in sorok), folt_db)))
     return hibak
 
 
@@ -593,9 +657,10 @@ def vizsgalat(alap, fej, root=None):
             elif elotte > db:
                 hibak.append((fajl, n, 'az egyedi ok (%s) számlálója %d előfordulást mért, de csak %d javítósor kötött hozzá: '
                               'a hiba máshol is áll, nem egyedi -- javítsd az okán (generátor, tábla)' % (ok_id, elotte, db)))
-    kh, jelzesek, kezi_db = kezi_vizsgalat(root, alap, fej, okok, kotesek)
+    hibak += fagyasztas_vizsgalat(root, alap, fej)
+    kh, jelzesek, kivetel_db = kivetel_vizsgalat(root, alap, fej, okok, kotott_db)
     hibak += kh
-    hibak += jelentes_vizsgalat(root, alap, fej, okok, kezi_db + kivetel_uj_db(root, alap, fej), bool(valtozott))
+    hibak += jelentes_vizsgalat(root, alap, fej, okok, kivetel_db, bool(valtozott) or kivetel_db > 0)
     return hibak, jelzesek
 
 

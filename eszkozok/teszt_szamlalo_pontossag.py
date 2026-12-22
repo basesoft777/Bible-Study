@@ -238,6 +238,18 @@ class Allapot(FixtureAlap):
         self.assertTrue(any('nyitott ok 0-s számlálóval' in u and 'K54 kapu-döntés 2' in u
                             for u in self._szint(t, SP.HIBA)))
 
+    def test_nyitott_nulla_szuk_hatokorrel_jelzes(self):
+        # KI16-K: a listás vagy lapra szűkített számláló 0-ja nem igazol kész állapotot, a nyitott ok ott helyes
+        fej = OK_FEJ + ('szamlalo_hatokor',)
+        for hatokor, hiba in (('lap', False), ('lista', False), ('teljes', True), ('', True)):
+            with self.subTest(hatokor=hatokor):
+                fajlok = self._fajlok([ok_sor(utana='0')], [mrow(meres='naplok/m.tsv n=0', pontossag='-')], meres_tsv())
+                fajlok['adat/hibaokok.tsv'] = '\n'.join('\t'.join(s) for s in (fej, ok_sor(utana='0') + (hatokor,))) + '\n'
+                self._ir(fajlok)
+                t = SP.allapot_ellenorzes(self.root)
+                self.assertEqual(any('nyitott ok 0-s' in u for u in self._szint(t, SP.HIBA)), hiba)
+                self.assertEqual(any('nem igazolja a kész állapotot' in u for u in self._szint(t, SP.JELZES)), not hiba)
+
     def test_nyitott_nulla_nyitott_nullaval_hiba(self):
         t = self._allapot([ok_sor(utana='0')], [mrow(nyitott='0')], meres_tsv())
         self.assertTrue(any('nyitott ok 0-s számlálóval' in u for u in self._szint(t, SP.HIBA)))

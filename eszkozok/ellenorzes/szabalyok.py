@@ -4131,10 +4131,14 @@ E45_DONTES = re.compile(r'\bDT\d+\b|\bDT-F\d+[a-z]?\b|[„"][^”"]{8,}[”"]')
 
 E45T_TABLA = 'adat/terv_taskok.tsv'   # KU11: a tervlépések task-táblája (egy sor egy task egy tervlépésen belül)
 E45T_OSZLOPOK = ('szal', 'task', 'leiras', 'termek', 'allapot', 'hivatkozas', 'gazda', 'modell_effort', 'indok',
-                 'ellenorzo', 'irhato', 'fugg')
+                 'ellenorzo', 'irhato', 'fugg', 'kontextus_becsles', 'gep_eroforras')
 E45T_MODELL_EFFORT = re.compile(r'^(opus|sonnet|haiku)/(low|medium|high|xhigh|max)$')   # `<modell>/<effort>`; `-` csak `kulso:` gazdánál
 E45T_TASK = re.compile(r'^[A-Z]{1,3}\d+[a-z]?\.\d{1,2}$')   # `<lépés>.<n>`, pl. `KI10.1`
 E45T_KULSO = re.compile(r'^kulso:\S+$')   # `kulso:<név>` gazda
+E45T_BECSLES = re.compile(r'^([1-9][0-9]*)k(?::([^\s:]+))?$')   # KU12.5: `Nk` (becslés) vagy `Nk:TASK` (mért hivatkozás)
+E45T_BECSLES_MAX = 300   # ezer token: a `kontextus_becsles` plafonja
+E45T_EROFORRASOK = ('-', 'vps-lapgen', 'c-lemez')   # `gep_eroforras`: a task kizárólagos gép-erőforrása
+E45T_MERES = 'naplok/KU12_meres/task_kontextus.tsv'   # a mérési napló (SEMA 2.107): a `Nk:TASK` alapja
 
 def _e45_sorok(szoveg, oszlopok=None):
     """[(sorszám, {oszlop: érték})] az adatsorokból; split('\\t'), nem csv. Hibás fejléc: None."""
@@ -4291,6 +4295,32 @@ def _e45t_kozos_utak(utak1, utak2):
     return ki
 
 
+def _e45t_mert_novekmeny(root):
+    """{(szal, azonosito): mért növekmény ezer tokenben, felfelé kerekítve} a mérési TSV `session` soraiból
+    (a legnagyobb `csucs - betajolas`); None, ha a TSV hiányzik. split('\\t'), nem csv; a `#` sorok és a fejléc kimaradnak."""
+    ut = os.path.join(root, *E45T_MERES.split('/'))
+    if not os.path.isfile(ut):
+        return None
+    with open(ut, encoding='utf-8', newline='') as f:
+        sorok = [x for x in f.read().replace('\r\n', '\n').split('\n') if x and not x.startswith('#')]
+    fej = sorok[0].split('\t') if sorok else []
+    try:
+        helyek = [fej.index(o) for o in ('szal', 'azonosito', 'tipus', 'csucs', 'betajolas')]
+    except ValueError:
+        return {}   # hibás fejléc: egyetlen hivatkozás sem mért
+    ki = {}
+    for x in sorok[1:]:
+        m = x.split('\t')
+        if len(m) <= max(helyek):
+            continue
+        szal, azon, tipus, csucs, betajolas = (m[i].strip() for i in helyek)
+        if tipus != 'session' or not csucs.isdigit() or not betajolas.isdigit():
+            continue
+        novekmeny = -(-(int(csucs) - int(betajolas)) // 1000)
+        ki[(szal, azon)] = max(novekmeny, ki.get((szal, azon), novekmeny))
+    return ki
+
+
 def e45_taskok(root, terv_sorok, lepes_allapot, ki):
     """KU11 (E45T): az `adat/terv_taskok.tsv` task-tábla kapuja. `terv_sorok`: a terv_lepesek.tsv sorai
     ([(sorszám, {oszlop: érték})]), `lepes_allapot`: {(szal, lepes): allapot}. A hiányzó tábla nem hiba.
@@ -4299,6 +4329,9 @@ def e45_taskok(root, terv_sorok, lepes_allapot, ki):
     állapot; `kesz`/`elvetve` hivatkozás nélkül; `elvetve` döntés nélkül; üres `leiras`/`termek`; érvénytelen `gazda`;
     hibás `modell_effort`; üres `indok`; hibás `ellenorzo`; hibás `irhato`; önmagára mutató, nem létező vagy körös `fugg`; `kesz` task nem `kesz`
     előfeltétellel; két `nyitott` task átfedő írható útja, ha a függésgráfban egyik sem éri el a másikat.
+    KU12.5: hibás alakú vagy 300k fölötti `kontextus_becsles`; `-` nem `kesz` / `elvetve` és nem `kulso:` soron; `Nk:TASK`
+    mérés nélkül (nincs `session` sor, vagy nincs mérési TSV) vagy a mért növekménynél kisebb N; ismeretlen
+    `gep_eroforras`. A párhuzam-halmazt a kapu nem nézi (a futtató dolga).
     """
     def hiba(sor, uzenet):
         ki.append(Talalat('E45', SZINT['E45'], E45T_TABLA, sor, uzenet))
@@ -4330,6 +4363,7 @@ def e45_taskok(root, terv_sorok, lepes_allapot, ki):
         ervenyes.append((n, kulcs, lepes, d))
         lepes_taskok.setdefault((szal, lepes), []).append(kulcs)
     szerepek = _e45_szerepek(root)
+    mert = _e45t_mert_novekmeny(root)
     for n, kulcs, lepes, d in ervenyes:
         cim = '%s/%s' % kulcs
         allapot = d['allapot'].strip()
@@ -4353,6 +4387,29 @@ def e45_taskok(root, terv_sorok, lepes_allapot, ki):
                     % (cim, me))
         if not d['indok'].strip():
             hiba(n, '%s: az `indok` üres (egy olvasói mondat: miért ez a modell és effort)' % cim)
+        becsles = d['kontextus_becsles'].strip()
+        if becsles == '-':
+            if allapot not in ('kesz', 'elvetve') and not E45T_KULSO.match(gazda):
+                hiba(n, '%s: a `kontextus_becsles` `-` csak `kesz` / `elvetve` soron vagy `kulso:` gazdánál állhat' % cim)
+        else:
+            b = E45T_BECSLES.match(becsles)
+            if not b:
+                hiba(n, '%s: hibás `kontextus_becsles` (%r; `Nk`, `Nk:TASK` vagy `-`)' % (cim, becsles))
+            elif int(b.group(1)) > E45T_BECSLES_MAX:
+                hiba(n, '%s: a `kontextus_becsles` (%s) %dk fölött van' % (cim, becsles, E45T_BECSLES_MAX))
+            elif b.group(2):
+                alap = (kulcs[0], b.group(2))
+                if mert is None:
+                    hiba(n, '%s: a `kontextus_becsles` (%s) mérésre hivatkozik, de a %s hiányzik' % (cim, becsles, E45T_MERES))
+                elif alap not in mert:
+                    hiba(n, '%s: a `kontextus_becsles` (%s) nem mért alapra hivatkozik (a %s-ben nincs `session` sora a %s szálon)'
+                            % (cim, becsles, E45T_MERES, kulcs[0]))
+                elif int(b.group(1)) < mert[alap]:
+                    hiba(n, '%s: a `kontextus_becsles` (%s) a mértnél kisebb (a %s mért növekménye %dk)'
+                            % (cim, becsles, b.group(2), mert[alap]))
+        eroforras = d['gep_eroforras'].strip()
+        if eroforras not in E45T_EROFORRASOK:
+            hiba(n, '%s: hibás `gep_eroforras` (%r; %s)' % (cim, eroforras, ', '.join(E45T_EROFORRASOK)))
         import shlex   # a kapu ugyanúgy bontja az ellenőrzőt, mint a futtató (`terv_futtat.py`)
         ell_szoveg = d['ellenorzo'].strip()
         try:
@@ -4543,6 +4600,7 @@ SZABALY_LEIRAS['E45'] = ('a futó szálak terv- és záró-lista-lépései (`ada
                          'az `adat/terv_bemenetek.tsv` (F249): a (szal, lepes) nincs a lépés-táblában, a bemenet nem repón '
                          'belüli létező útvonal, vagy a nem `kesz`/`elvetve` lépés bemenet-sora a mainhez képest eltűnt vagy üres: HIBA; '
                          'az `adat/terv_taskok.tsv` (KU11): hibás fejléc, task-alak vagy lépés, kettős kulcs, hibás `modell_effort`, üres `indok`, üres vagy nem `python` ellenőrző, '
+                         'hibás alakú, 300k fölötti, a mért növekménynél kisebb vagy nem mért alapra hivatkozó `kontextus_becsles`, `-` nyitott, nem `kulso:` soron, ismeretlen `gep_eroforras`, '
                          'hibás írható út, önmagára, nem létezőre mutató vagy körös `fugg`, és két `nyitott` task átfedő írható útja '
                          'függésgráfbeli sorrend nélkül: HIBA')
 
@@ -4713,8 +4771,8 @@ SZABALY_LEIRAS['E48'] = ('a diffben érintett átadó (`naplok/*atado*`, kis- é
 # és az nincs okhoz kötve (`adat/javitosor_ok.tsv`), vagy az oka (`adat/hibaokok.tsv`) számláló, `utana` vagy
 # proveniencia nélkül áll, vagy `egyedi`, de a számláló több előfordulást mért, mint ahány sor hozzá kötött.
 # Hatály: a kapu merge-e utáni új sorok (a base-ben álló kulcs nem új); a számlálót a kapu nem futtatja.
-# KI16-K (a szerkesztő, 2026-12-22: „Védjük ki!”): a számláló hatóköre, a kézi tábla osztálya, a meglévő sor módosítása és
-# a jelentés első sora is (`folt_kapu.vizsgalat`); a JELZÉS-eket csak a CLI írja ki.
+# KI16-K (a szerkesztő, 2026-12-22: „Védjük ki!”): a számláló hatóköre, a befagyasztott leltár, a kivételtáblák, a meglévő
+# sor módosítása és a jelentés első sora is (`folt_kapu.vizsgalat`); a JELZÉS-eket csak a CLI írja ki.
 
 def _folt_kapu_modul():
     eszkozok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -4775,9 +4833,10 @@ SZABALY_LEIRAS['E49'] = ('folt-kapu: a leltározott javítótábla vagy kódbeli
                          'és provenienciával; `egyedi` oknál a számláló `elotte` értéke legfeljebb a kötött sorok száma. Hatály: '
                          'a kapu merge-e utáni új sorok; a számlálót csak a `python eszkozok/folt_kapu.py --futtat` futtatja (F294). '
                          'KI16-K: a `kesz`/`egyedi` ok számlálója `teljes` hatókörű; a meglévő sor javító mezőjének módosítása is '
-                         'kötésköteles; a kézi tábla (`adat/bdb_forras_kezi.tsv`) új, módosult vagy átsorolt sora csak `forras-egyedi`, '
-                         '`teljes` hatókörű okhoz kötve (a régi `rendszer` sor JELZÉS); a hibajavító diff jelentésének első sora '
-                         '„Hibajavítás (ok): N; folt (kézi sor/kivétel): M”, a „0 találat” csak `teljes` hatókörrel')
+                         'kötésköteles; a `kesz` ok maradéka 0; a leltár befagyasztva: új `*_javitas*` / `*_kezi*` tábla, új kódbeli '
+                         'javítószótár és a `forras_javit.py` KEZI-listáinak új sora HIBA; a két kivételtábla új sora csak igazolt '
+                         '`forras-egyedi`, `teljes` hatókörű okhoz (a régi besorolatlan sor JELZÉS); a hibajavító diff jelentésének első '
+                         'sora „Hibajavítás (ok): N; folt (kézi sor/kivétel): M”, a „0 találat” csak `teljes` hatókörrel')
 SZINT['E50'] = 'HIBA'
 FAJLSZINTU_SZABALYOK.add('E50')
 SZABALY_LEIRAS['E50'] = ('szerkesztői-idézet-őr: a védett szabályfájlokból (`CLAUDE.md`, `IRANY.md`, `MUNKAMENET.md`, `CSAPDAK.md`, '
@@ -4823,7 +4882,7 @@ SZINT['E51'] = 'HIBA'
 FAJLSZINTU_SZABALYOK.add('E51')
 SZABALY_LEIRAS['E51'] = ('számláló-pontossági kapu: a fej-állapot minden okára (`adat/hibaokok.tsv`) van mérés '
                          '(`adat/szamlalo_meresek.tsv`), a mérés találatszáma és tárolt hányadosai egyeznek, a pontosság és a '
-                         'teljesség a küszöb (0,8, n>=10) alatt HIBA (az `elfogadva` mezőben a mért értékhez kötött, döntésre hivatkozó elfogadott pontosság: JELZÉS; rossz alak, hiányzó DT vagy eltérő érték HIBA, a változott elfogadás friss mérést kíván); a nyitott ok 0-s számlálóval és 0 név szerint nyitott tétellel (a találatszám utana+nyitott), a kész ok >0 vagy ismert '
+                         'teljesség a küszöb (0,8, n>=10) alatt HIBA (az `elfogadva` mezőben a mért értékhez kötött, döntésre hivatkozó elfogadott pontosság: JELZÉS; rossz alak, hiányzó DT vagy eltérő érték HIBA, a változott elfogadás friss mérést kíván); a nyitott ok `teljes` hatókörű 0-s számlálóval és 0 név szerint nyitott tétellel (a találatszám utana+nyitott; `lap` / `lista` hatókörnél JELZÉS), a kész ok >0 vagy ismert '
                          'helyét ma is mutató számlálóval HIBA, a kész ok 0/0 teljessége nem értelmezett (jelzés); a mérő TSV `[BEFAGYASZTOTT]` előtagú sora nem számít (lapjának a `adat/lap_befagyasztas.tsv`-ben kell állnia); a `nyitott` egész vagy `-` (a mért érték már tartalmazza a név szerint nyitottat: találatszám = utana); a diffben a '
                          'hatályos ok mérő TSV-je friss. Mód: `adat/kapu_modok.tsv` `szamlalo_pontossag` (F241-K54)')
 
@@ -5206,8 +5265,9 @@ SZABALY_LEIRAS['E56'] = ('lapszintű hibaszám kapu (F241-KI16.4, D53): ha a dif
                          'kijárat: `--meres` a saját fejre); F2 a szám nem a gép írta találatlistáé; F3 bármely (ok, lap) száma '
                          'nőtt a `futtat.py` diff-alapjához képest; F4 kész ok a két kiadandó lapon (HAMART-001, ISTENTISZT-001) '
                          'találattal, kivétel nélkül; F5 a kivétel DT-száma nincs a döntések közt, vagy sem DT-száma, sem érvényes '
-                         'szerkesztői idézete nincs; F6 mérő és lapbemenet egy PR-ban; F7 hibás séma (`adat/lap_hibaszam.tsv`, '
-                         '`adat/lap_hibaszam_kivetelek.tsv`, SEMA 2.105–2.106)')
+                         'szerkesztői idézete nincs, vagy nem igazolt `forras-egyedi`; F6 mérő és lapbemenet egy PR-ban; F7 hibás séma (`adat/lap_hibaszam.tsv`, '
+                         '`adat/lap_hibaszam_kivetelek.tsv`, SEMA 2.105–2.106); F9 a kivétel nincs a lapon jelölve; csak a `--ki18-kapu`: F8 '
+                         'nem `teljes` hatókörű a számláló')
 
 
 if __name__ == '__main__':

@@ -18,6 +18,11 @@ A kapu megbukik (a terv 5. pontja), ha
   F5 nincs indoka a kivételnek: a kivétel DT-száma nincs a döntések közt, és a szerkesztő „…” idézett mondata sem áll;
   F6 egy PR-ban a mérő és a javítás: ugyanaz a diff írja a mérőt és a lapbemenetet;
   F7 hibás a séma.
+KI16-K (a szerkesztő, 2026-12-22: „Igen, add át”): a kivétel nem vonódik le a hibaszámból, külön számként áll, és csak igazolt
+`forras-egyedi` hibára vehető fel (`osztaly`, `besorolta`; különben F5). További feltételek:
+  F8 nem teljes a mérés (csak `--ki18-kapu`): a 14 ok valamelyikének számlálója nem `teljes` hatókörű (`adat/hibaokok.tsv`);
+  F9 jelöletlen a kivétel: a `jeloles` szövege nem áll a lapon legalább annyiszor, ahány találatot a kivétel takar; a
+     `--ki18-kapu`-nál lap nélkül (`--egyezes` / `--elonezet-gyoker`) nem igazolható, az is F9.
 A „nem tudom” állapot sosem zöld: nincs mérés, feloldhatatlan ref, hiányzó lap vagy számláló BUKÁS.
 
 Lapbemenet (F1, F6; tág definíció, a szűkítés KU6-jelölt): `eszkozok/lapgen/` (tesztek és .md nélkül), a lapkód
@@ -79,7 +84,8 @@ KIJARAT = ('python eszkozok/lap_hibaszam.py --meres --elonezet-gyoker <a fej né
            'majd a tábla (adat/lap_hibaszam.tsv) és a találatlista (naplok/KI16_meres/lapmeres/) commitja')
 
 TABLA_OSZLOPOK = ('ok_id', 'lap', 'szam', 'fej', 'lap_sha256', 'proveniencia')
-KIVETEL_OSZLOPOK = ('ok_id', 'lap', 'db', 'dontes', 'szerkeszto_idezet', 'indok', 'proveniencia')
+KIVETEL_OSZLOPOK = ('ok_id', 'lap', 'db', 'dontes', 'szerkeszto_idezet', 'indok', 'osztaly', 'besorolta', 'jeloles',
+                   'proveniencia')
 LISTA_OSZLOPOK = ('lap', 'sor', 'ok_id', 'idezet')
 
 LAPOK_KIADANDO = ('HAMART-001', 'ISTENTISZT-001')
@@ -134,6 +140,8 @@ FELTETELEK = {
     'F5': 'nincs indoka a kivételnek',
     'F6': 'egy PR-ban a mérő és a javítás',
     'F7': 'hibás a séma',
+    'F8': 'nem teljes hatókörű mérés',
+    'F9': 'jelöletlen a kivétel',
     'EGYEZES': 'a KI18-lap nem a mért lap',
 }
 
@@ -657,6 +665,13 @@ def kivetel_ertelmez(szoveg, dt_ismert=None):
         if not d['indok'].strip():
             hibak.append(('F7', n, 'az `indok` üres'))
             jo = False
+        if len(d['jeloles'].strip()) < 3:
+            hibak.append(('F7', n, 'a `jeloles` üres: a lapon maradó kivételt az olvasónak jelölni kell, a jelölés szó szerinti szövegével'))
+            jo = False
+        if d['osztaly'].strip() != 'forras-egyedi' or d['besorolta'].strip() in ('', '-'):
+            hibak.append(('F5', n, 'a (%s, %s) kivétel nem igazolt `forras-egyedi` (osztaly=%r, besorolta=%r): az osztályt a '
+                                   'független ellenőr adja' % (d['ok_id'], d['lap'], d['osztaly'], d['besorolta'])))
+            jo = False
         if not PROV_RX.match(d['proveniencia']):
             hibak.append(('F7', n, 'a `proveniencia` nem `manual` és nem `scope=… | forras=… | ts=…`'))
             jo = False
@@ -725,6 +740,16 @@ def kesz_okok(root, zart=None, ki18=False, ref=None):
             if len(m) > max(i_ok, i_all) and m[i_ok] in OKOK and m[i_all].strip() == 'kesz':
                 ki.add(m[i_ok])
     return ki
+
+
+def nem_teljes_okok(root, ref):
+    """[(ok, hatókör)]: a 14 ok közül azok, amelyek számlálója a ref `adat/hibaokok.tsv`-je szerint nem `teljes` hatókörű."""
+    hat = {}
+    t = tsv(olvas(root, HIBAOKOK, ref))
+    if t and 'ok_id' in t[0][1] and 'szamlalo_hatokor' in t[0][1]:
+        i_ok, i_h = t[0][1].index('ok_id'), t[0][1].index('szamlalo_hatokor')
+        hat = {m[i_ok]: m[i_h].strip() for _n, m in t[1:] if len(m) > max(i_ok, i_h)}
+    return [(o, hat.get(o) or 'nincs megadva') for o in OKOK if hat.get(o) != 'teljes']
 
 
 # ----------------------------------------------------------------------------- a kapu
@@ -879,6 +904,25 @@ def ellenoriz(root=None, alap='origin/main', fej='HEAD', valtozott=None, zart=No
                 b('F4', TABLA, n, 'a kész ok (%s) a kiadandó %s lapon %d találatot mutat%s' % (
                     o, l, szam, ', több, mint a kivétel (%s)' % k[1]['db'] if k else ', és nincs rá kivétel'))
 
+    # F8/F9 (KI16-K): a mérés hatóköre és a kivétel jelölése
+    if ki18:
+        for o, h in nem_teljes_okok(root, fej_hash):
+            b('F8', HIBAOKOK, 0, 'a(z) %s számlálójának hatóköre `%s`, nem `teljes`: a „nem tudom” nem zöld' % (o, h))
+    lapmappa = egyezes or elonezet
+    for (o, l), a_ in sorted(allapot.items()):
+        if a_ != 'KIVÉTEL':
+            continue
+        kn, kd = kiv[(o, l)]
+        p = lap_ut(lapmappa, l) if lapmappa else None
+        if p is None:
+            if ki18:
+                b('F9', KIVETELEK, kn, 'a (%s, %s) kivétel jelölése lap nélkül nem igazolható: add meg a lapok mappáját (--egyezes)' % (o, l))
+            continue
+        db = lap_szoveg(p).count(unicodedata.normalize('NFC', kd['jeloles'].strip()))
+        if db < int(sorok[(o, l)][1]['szam']):
+            b('F9', KIVETELEK, kn, 'a (%s, %s) kivétel %s találatából a lapon %d jelölt (`%s`): néma kivétel nincs'
+              % (o, l, sorok[(o, l)][1]['szam'], db, kd['jeloles'].strip()))
+
     # a lapon újraszámolt szám és sha256 (`--elonezet-gyoker`, a `kesz` a kapitány gépén)
     if elonezet:
         _tfejek = {d['fej'] for (_, d) in sorok.values()}
@@ -979,13 +1023,18 @@ def meres(root, gyoker, fej='HEAD', mero_konyvtar=None, ts=None):
 
 
 # ----------------------------------------------------------------------------- CLI
-def kiir(buk, allapot):
+def kiir(buk, allapot, szamok=None):
     for felt, fajl, sor, u in buk:
         print('BUKÁS [%s %s] %s%s: %s' % (felt, FELTETELEK.get(felt, ''), fajl, ':%d' % sor if sor else '', u))
     if allapot:
         print('lap\t' + '\t'.join(LAPOK))
         for o in OKOK:
             print(o + '\t' + '\t'.join(allapot.get((o, l), '-') for l in LAPOK))
+    if szamok:
+        for l in LAPOK:
+            kivett = sum(n for (o, l2), n in szamok.items() if l2 == l and allapot.get((o, l)) == 'KIVÉTEL')
+            ossz = sum(n for (o, l2), n in szamok.items() if l2 == l)
+            print('%s: hibaszám %d (ebből javítatlan %d, igazolt kivétel %d)' % (l, ossz, ossz - kivett, kivett))
     print('E56: %s' % ('BUKÁS (%d)' % len(buk) if buk else 'ZÖLD'))
 
 
@@ -993,7 +1042,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description='F241-KI16.4: a lapszintű hibaszám kapuja (E56).')
     mod = ap.add_mutually_exclusive_group(required=True)
     mod.add_argument('--kapu', action='store_true', help='a hét bukási feltétel (terv 5. pont)')
-    mod.add_argument('--ki18-kapu', action='store_true', help='a KI18 előfeltétele: mind a 14 ok kész a két kiadandó lapon')
+    mod.add_argument('--ki18-kapu', action='store_true', help='a KI18 előfeltétele: a két kiadandó lapon mind a 14 ok 0 vagy igazolt, jelölt kivétel, teljes hatókörű méréssel')
     mod.add_argument('--meres', action='store_true', help='a négy lap mérése; írja a táblát és a találatlistát')
     ap.add_argument('--alap', default='origin/main')
     ap.add_argument('--fej', default='HEAD')
@@ -1024,7 +1073,8 @@ def main(argv=None):
     buk, allapot = ellenoriz(ROOT, alap=a.alap, fej=a.fej, zart=zart, ki18=a.ki18_kapu,
                              elonezet=a.elonezet_gyoker, egyezes=a.egyezes, kotelezo=True,
                              mero_konyvtar=a.mero_konyvtar)
-    kiir(buk, allapot)
+    sorok, _h = tabla_ertelmez(olvas(ROOT, TABLA, rev(ROOT, a.fej)))
+    kiir(buk, allapot, {k: int(d['szam']) for k, (_n, d) in sorok.items() if d['szam'].isdigit()})
     return 1 if buk else 0
 
 
