@@ -32,7 +32,8 @@ ALAP = {
     'adat/hibaokok.tsv': 'ok\tallapot\nA\tnyitott\n',
     'konkordancia/TAHOT_kivonat.tsv': 'Igehely\tStrong-szám\n1Móz 1:1\tH0001\n1Móz 1:2\tH0002\n',
     'konkordancia/TAGNT_kivonat.tsv': 'Igehely\tStrong-szám\tRagozott alak\tSzótő\nMt 1:1\tG0001\tλόγος\tλόγος\n',
-    'konkordancia/Macula_heber_Genezis.tsv': 'xml_id\tszo\tlemma\no11\tאבג\tאבג\no21\tדהו\tדהו\n',
+    'konkordancia/Macula_heber_Genezis.tsv': 'xml_id\tref\tszo\tlemma\no11\tGEN 1:1!1\tאבג\tאבג\n'
+                                            'o21\tGEN 1:1!2\tדהו\tדהו\n',
 }
 
 
@@ -125,10 +126,39 @@ def uj_repo(tmp, nev, extra=None):
     return gy
 
 
+def maculai(*szavak):
+    """Próba-Macula: (vers, szó) párokból, soronként egy szó."""
+    return 'xml_id\tref\tszo\tlemma\n' + ''.join('o%d1\tGEN %s!%d\t%s\t%s\n' % (i, v, i, w, w)
+                                                for i, (v, w) in enumerate(szavak, 1))
+
+
+def egesz_szo(tmp):
+    """A kapitány példája: H7451 „רעה מַעֲשֵׂה” az 1Móz 40:17 „פַּרְעֹה מַעֲשֵׂה” szavaira részszóként egyezne."""
+    fej = 'strong\tsorszam\tszoveg\n'
+    m = maculai(('40:17', 'פַּרְעֹה'), ('40:17', 'מַעֲשֵׂה'), ('40:18', 'אבג'))
+
+    def proba(nev, regi, uj):
+        gy = uj_repo(tmp, nev, {BDB: fej + 'H7451\t1\t%s\n' % regi, 'konkordancia/Macula_heber_Genezis.tsv': m})
+        valt(gy, BDB, fej + 'H7451\t1\t%s\n' % uj)
+        naplo(gy, BDB + '\tH7451')
+        return fut(gy, 'ellenoriz', '--lanc', 'proba')[1]
+
+    ki = proba('w1', 'מַעֲשֵׂה רעה', 'רעה מַעֲשֵׂה')
+    var('W1: részszó (רעה a פַּרְעֹה-ban) nem igazol', 'M5 szórend: HIBA' in ki, ki)
+    ki = proba('w2', 'מַעֲשֵׂה פַּרְעֹה', 'פַּרְעֹה מַעֲשֵׂה')
+    var('W2: egész szavak igazolnak', 'M5 szórend: OK' in ki and 'szórendcsere-sor: 1' in ki, ki)
+    # U+FB2B (előkomponált szin): a szó nem eshet ketté, a csere ugyanúgy látszik és igazolható
+    elo = 'מַעֲ\ufb2bֵה'
+    ki = proba('w3', elo + ' פַּרְעֹה', 'פַּרְעֹה ' + elo)
+    var('W3: előkomponált betű nem vágja ketté a szót', 'M5 szórend: OK' in ki and 'szórendcsere-sor: 1' in ki, ki)
+    ki = proba('w4', 'אבג מַעֲשֵׂה', 'מַעֲשֵׂה אבג')
+    var('W4: vershatáron átnyúló pár nem igazol', 'M5 szórend: HIBA' in ki, ki)
+
+
 def ellenori_leletek(tmp):
     """A független ellenőri kör 9 lelete (241 KI22.14, D46 4.): mindegyikre a hibás eset."""
     fej = 'strong\tsorszam\tszoveg\n'
-    macula = 'xml_id\tszo\tlemma\no11\tאבג\tאבג\no21\tדהו\tדהו\no31\tקרש\tקרש\n'
+    macula = maculai(('1:1', 'אבג'), ('1:1', 'דהו'), ('1:1', 'קרש'))
 
     # 1: szórendcsere akkor is, ha a sorban más héber szó is változik
     gy = uj_repo(tmp, 'l1', {BDB: fej + 'H0001\t1\tדהו קרש\n', 'konkordancia/Macula_heber_Genezis.tsv': macula})
@@ -138,7 +168,7 @@ def ellenori_leletek(tmp):
     var('L1: M5 a kísérő szóváltozás mellett is', 'M5 szórend: HIBA' in ki and 'szórendcsere-sor: 1' in ki, ki)
 
     # 2: a fordított rendet is igazoló Macula: nem dönthető, kötelezően a mintában
-    ket = 'xml_id\tszo\tlemma\no11\tדהו\tדהו\no21\tקרש\tקרש\no31\tדהו\tדהו\n'
+    ket = maculai(('1:1', 'דהו'), ('1:1', 'קרש'), ('1:1', 'דהו'))
     sok = ''.join('H%04d\t1\tszöveg\n' % i for i in range(2, 600))
     gy = uj_repo(tmp, 'l2', {BDB: fej + 'H0001\t1\tדהו קרש\n' + sok, 'konkordancia/Macula_heber_Genezis.tsv': ket})
     valt(gy, BDB, fej + 'H0001\t1\tקרש דהו\n' + sok.replace('szöveg', 'uj'))
@@ -350,6 +380,7 @@ def main():
         var('rogzit nem rögzít eltérő adaton (2)', kod == 2, ki)
 
         ellenori_leletek(tmp)
+        egesz_szo(tmp)
 
     valodi = minoseg.REPO
     kod, ki = fut(valodi, 'ellenoriz', '--alap', 'HEAD')

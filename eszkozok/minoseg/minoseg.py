@@ -23,7 +23,8 @@ Mércék (naplok/F241_EGYADAT_TERV_2026-12-22.md, 5. pont):
                      Macula és LSJ-címszó alakjaiban ismertek aránya nem csökkenhet.
   M4 vak minta     — láncanként, a lánc saját naplója szerinti változásokból: legfeljebb 150 sor, ezen felül legfeljebb
                      150 szórendcsere-sor és minden nem dönthető szórendcsere; nem az ítéli, aki írta; 0 `hiba`.
-  M5 szórend       — minden beírt héber szórendcsere új szomszéd szópárját a Macula igazolja (mind, nem minta); ha a
+  M5 szórend       — minden beírt héber szórendcsere új szomszéd szópárját a Macula EGÉSZ SZAVAKKAL, egy versen
+                     belül igazolja (mind, nem minta; a `valodi_sorrend` sorok nem tanúk); ha a
                      fordított rendet is igazolja, a sor „nem dönthető”, és kötelezően a vak mintába kerül.
 
 Napló (bemenet; `naplok/BEOLVASZTAS/<lánc>/*.tsv`), fejléces TSV, kétféle alakban:
@@ -47,6 +48,7 @@ import random
 import re
 import subprocess
 import sys
+import unicodedata
 
 ITT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(ITT))
@@ -92,6 +94,8 @@ SZARMAZTATOTT = {
 ATSZAMOZHATO = ('adat/bdb_vers_jelentes.tsv', 'adat/thayer_vers_jelentes.tsv')
 VT = {'BDB': ('adat/bdb_vers_jelentes.tsv', 'konkordancia/TAHOT_kivonat.tsv'),
       'Thayer': ('adat/thayer_vers_jelentes.tsv', 'konkordancia/TAGNT_kivonat.tsv')}
+# A szót kettévágó jelek a héber szavakon belül (CGJ, geresh, irányjelek, hibás vezérlőkarakterek).
+SZOTORO_RX = re.compile('[\u034f\u05f3\u200c-\u200f\x80-\x9f]')
 GOROG_RX = re.compile('[\u0370-\u03ff\u1f00-\u1fff]{2,}')
 TS_RX = re.compile(rb'ts=\d{4}-\d{2}-\d{2}')
 
@@ -417,10 +421,37 @@ def gorog_alakok(gy):
     return alakok
 
 
+def heber_szoveg(szoveg):
+    """A héber szavak egyben: az NFC felbontja az előkomponált alakokat (U+FB2A `שׁ`, U+FB2B `שׂ`), amelyeknél a
+    szótördelő különben kettévágná a szót, és a töredék egyezne."""
+    return SZOTORO_RX.sub('', unicodedata.normalize('NFC', szoveg))
+
+
+def macula_versparok(gy):
+    """Az egy VERSEN belül szomszédos egész héber szavak (mássalhangzós) párjai a Maculából; a szó a morfémák
+    összevonása. Részszó nem egyezhet, és a vershatáron átnyúló szomszédság nem igazolás."""
+    parok = set()
+    kd = os.path.join(gy, 'konkordancia')
+    for nev in sorted(os.listdir(kd)):
+        if not nev.startswith('Macula_heber_'):
+            continue
+        szavak, elozo = [], None     # [[vers, szó]]
+        for r in tablazat(mai_bajt(gy, 'konkordancia/' + nev)):
+            jel, vers = r['xml_id'][:-1], r['ref'].split('!')[0]
+            szo = folt_szamlalo.massalhangzo(r['szo'])
+            if jel == elozo:
+                szavak[-1][1] += szo
+            else:
+                szavak.append([vers, szo])
+                elozo = jel
+        parok.update((a, b) for (va, a), (vb, b) in zip(szavak, szavak[1:]) if va == vb)
+    return parok
+
+
 def arany_heber(bajt, alakok):
     ossz = ismert = 0
     for r in tablazat(bajt):
-        for t in folt_szamlalo._heber_tokenek(r.get('szoveg', '')):
+        for t in folt_szamlalo._heber_tokenek(heber_szoveg(r.get('szoveg', ''))):
             t = folt_szamlalo.massalhangzo(t)
             if len(t) > 2:
                 ossz += 1
@@ -447,7 +478,7 @@ def arany_meres(gy, ref):
     ki = {}
     for (nev, ut), fv, alakok in zip(ARANYOK, (arany_heber, arany_gorog), (heber[0], gorog)):
         ki[nev] = (fv(alap_bajt(gy, ref, ut), alakok), fv(mai_bajt(gy, ut), alakok))
-    return ki, heber
+    return ki
 
 
 def szazalek(p):
@@ -464,7 +495,7 @@ def arany_ellenoriz(meres):
 def egysegek(szoveg):
     """(a héber szavak a szöveg sorrendjében, Counter a futamon belüli szomszéd szópárokról; a maqaf is szomszédság)."""
     tokenek, parok = [], collections.Counter()
-    for f in folt_szamlalo.heber_futamok(szoveg):
+    for f in folt_szamlalo.heber_futamok(heber_szoveg(szoveg)):
         sor = [t for toks, _k, _v in f for t in toks]
         tokenek.extend(sor)
         parok.update(zip(sor, sor[1:]))
@@ -656,8 +687,8 @@ def mind_meres(gy, ref, naplo_dirok, lanc):
     bajt_hibak, valtozasok, nem_mert = bajt_ellenoriz(gy, ref, naplo_kulcsok(nsorok))
     elemek = valtozott_elemek(valtozasok, atszamozas(gy, valtozasok))
     helyek = igazolt_meres(gy, ref)
-    aranyok, (_alakok, parok) = arany_meres(gy, ref)
-    csere, nem_dontheto, szorend_hibak = szorend_ellenoriz(valtozasok, parok)
+    aranyok = arany_meres(gy, ref)
+    csere, nem_dontheto, szorend_hibak = szorend_ellenoriz(valtozasok, macula_versparok(gy))
     mercek = (('M1 igazolt hely', igazolt_ellenoriz(helyek, nsorok)), ('M2 bájtazonosság', bajt_hibak),
               ('M3 arány', arany_ellenoriz(aranyok)),
               ('M4 vak minta', minta_ellenoriz(gy, lanc, elemek, nsorok, csere, nem_dontheto)),
@@ -693,7 +724,7 @@ def rogzit(gy, a):
                 return 1
             elfogadott = ' '.join(a.elfogad.split())
     helyek = igazolt_meres(gy, ref)
-    aranyok, _ = arany_meres(gy, ref)
+    aranyok = arany_meres(gy, ref)
     prov = 'scope=%s | forras=eszkozok/minoseg/minoseg.py rogzit | ts=%s' % (ref[:12], datetime.date.today().isoformat())
     ki = ['kulcs\tertek\tproveniencia', 'alap_commit\t%s\t%s' % (ref, prov)]
     ki += ['igazolt_hivatkozas_%s\t%d\t%s' % (s, sum(r.values()), prov) for s, (r, _u) in helyek.items()]
@@ -722,7 +753,7 @@ def minta_parancs(gy, a):
     sajat = lanc_elemek(elemek, nsorok).get(a.lanc)
     if not sajat:
         raise NemFuttathato('a(z) „%s” láncnak nincs naplózott változása' % a.lanc)
-    csere, nem_dontheto, _sh = szorend_ellenoriz(valtozasok, folt_szamlalo._macula_heber(gy)[1])
+    csere, nem_dontheto, _sh = szorend_ellenoriz(valtozasok, macula_versparok(gy))
     valasztott = minta_valaszt(a.lanc, sajat, csere, nem_dontheto)
     ut = minta_keszit(gy, a.lanc, valasztott, ' '.join((a.iro or '').split()))
     print('vak minta: %d sor a lánc %d megváltozott sorából -> %s' % (len(valasztott), len(sajat), os.path.relpath(ut, gy)))

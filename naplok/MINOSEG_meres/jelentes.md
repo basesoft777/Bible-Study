@@ -1,6 +1,6 @@
 # 241 KI22.14 — minőségőr
 
-Lelet a `23692f109` alapon: a Biblia 146 023 BDB- és 55 489 Thayer-hivatkozást igazol; az ismert alakok aránya héber 86,7231%, görög 88,0299%. A független ellenőri kör 9 eltérést talált (7 hamis OK, 2 hamis HIBA), mind a 9-et javítottam, esetenként teszttel.
+Lelet a `23692f109` alapon: a Biblia 146 023 BDB- és 55 489 Thayer-hivatkozást igazol; az ismert alakok aránya héber 89,5572%, görög 88,0299%. A független ellenőri kör 9 eltérést talált (7 hamis OK, 2 hamis HIBA), mind a 9-et javítottam, esetenként teszttel.
 
 Proveniencia: `scope=23692f109712 | forras=eszkozok/minoseg/minoseg.py rogzit | ts=2026-12-22` (a számok: `alap.tsv`).
 
@@ -43,17 +43,21 @@ A terv 5. pontjának mérőszkriptjét a repóban nem találtam.
 |---|---|---|
 | Igazolt BDB-hivatkozás | 138 355 | 146 023 |
 | Igazolt Thayer-hivatkozás | 55 503 | 55 489 |
-| Héber ismert alak | 86,4% | 86,7% |
+| Héber ismert alak | 86,4% | 89,6% |
 | Görög ismert alak | 92,45% | 88,0% |
 
 Az őr a lánc előtti és utáni értéket ugyanazzal a szabállyal méri. A BDB-nél a 7 668 hivatkozásos eltérés okát nem derítettem ki.
+
+## Szóegyezés (a kapitány kérése)
+
+M5 csak egész szavas, egy versen belüli párt fogad el (teszt: W1–W4, H7451 „רעה מַעֲשֵׂה”). A `bdb_forras_javitas` `valodi_sorrend` sorai nem tanúk. Talált hiba: az előkomponált U+FB2A/U+FB2B betűnél a `folt_szamlalo.py` szótördelője kettévágja a héber szót; az őr NFC-vel kikerüli, a `folt_szamlalo.py` (fájlkörön kívül) változatlan.
 
 ## Amit az őr nem lát
 
 - M1 a `bdb_vers_jelentes` / `thayer_vers_jelentes` táblából mér. Ha egy lánc a szöveget írja, de a táblát nem generálja újra, az M1 nem jelez.
 - M1 szócikkenként és versenként darabot számol: ha ugyanazon a Strongon belül egy hivatkozás helyet cserél egy másikkal, nem jelez.
 - M3 összesített arány: egy javított szó elfedhet egy elrontottat.
-- M5 a Macula szomszédos szópárjait ismeri, az idézett verset nem nézi: a mindkét rendben igazolt csere a vak mintára marad. Versen átnyúló vagy nem bibliai fordulat új rendje HIBA.
+- M5 a Macula egy versen belüli, egész szavas szomszédpárjait ismeri, az idézett verset nem nézi: a mindkét rendben igazolt csere a vak mintára marad. Versen átnyúló vagy nem bibliai fordulat új rendje HIBA.
 - `#fejlec`-nél az új oszlop tartalmát, a törölt oszlop elvesztését nem méri.
 - M4 a korábbi láncok mintájánál csak a meglétet és az ítéletet nézi, a frissességet nem.
 - A teszt nincs bekötve a `push_elott.py`-ba és a CI-ba (a fájlkörön kívül van).
