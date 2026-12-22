@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-22",
-   "commit": "9b3a232c3"
+   "commit": "8be75c647"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7619,6 +7619,16 @@
      "🟢"
     ],
     "sor": 1164
+   },
+   {
+    "id": "DT1237",
+    "feladat": "F241-KI16-K: a kész-feltétel, a kivétel és a javítóréteg (E49, E51, E56)",
+    "kerdes": "Mért kár (KI16): a hibajavítás foltozásba csúszott. 20 `kesz` ok számlálója listás vagy lapra szűkített volt; a BDB-ZAROJEL 519 kivétellel állt `kesz`-en; 46 kézi javítósor állt a kódban.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1167
    }
   ],
   "javasolt": [],

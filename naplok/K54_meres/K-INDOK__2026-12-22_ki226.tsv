@@ -1,0 +1,10 @@
+# modell: claude-sonnet-5-6 (szamlalo-ellenor utasítás szerint, F241-KI22.6) | a teljes adaton, nem lapon: a „lap” a forrásfájl, a „sor” a fájlbeli sorszám | 2026-12-22 | main 46148146e
+lap	sor	csoport	itelet	reteg	bizonyitek
+adat/jeloltek.tsv	660	K-INDOK	VALÓDI	adat	`a „föld színéről” fordulat itt a szövetségi rendben áll` (1Kir 14:15-16): TAHOT 14:15: מֵעַל הָאֲדָמָה הַטּוֹבָה, nincs פְּנֵי; 14:16-ban sincs; a fordulat csak 13:34-ben áll (מֵעַל פְּנֵי הָאֲדָמָה, :659); az indok másolat
+adat/jeloltek.tsv	661	K-INDOK	VALÓDI	adat	ugyanaz a mondat (2Kir 17:22-23): TAHOT 17:23: מֵעַל פָּנָיו és מֵעַל אַדְמָתוֹ, „föld színéről” nincs; másolat a :659-ből
+adat/jeloltek.tsv	693	K-INDOK	VALÓDI	adat	`egy versben áll, de nem egy szerkezetben`: TAHOT 1Móz 41:52: וְאֵת שֵׁם הַשֵּׁנִי קָרָא אֶפְרָיִם, a שֵׁם a קָרָא tárgya (névadás), egy szerkezetben áll; a címke (elutasitasi_okok.tsv) az első versre hamis
+adat/jeloltek.tsv	927	K-INDOK	VALÓDI	adat	címke „megnevezett bűn és a lánc szava nélkül” (Jóel 1:10): TAHOT Jóel 1:10: אָבְלָה אֲדָמָה (H0127), amely a :659 scope lánc-lexémái között áll; a „lánc szava nélkül” hamis (elutasitasi_okok.tsv, a minta a „nem nevez meg bűnt” ágon illeszkedett)
+adat/jeloltek.tsv	660	K-INDOK	MEGTALÁLT	adat	ismert hely (KI15 H5, HAMART-001:738): a hiba ma is áll, a találatok között
+adat/jeloltek.tsv	661	K-INDOK	MEGTALÁLT	adat	ismert hely (KI15 H5, HAMART-001:740): a hiba ma is áll, a találatok között
+adat/jeloltek.tsv	693	K-INDOK	MEGTALÁLT	adat	ismert hely (KI15 I6, ISTENTISZT-001:409): a hiba ma is áll, a találatok között
+adat/jeloltek.tsv	927	K-INDOK	MEGTALÁLT	adat	ismert hely (K54 H6, HAMART-001:795): a hiba ma is áll, a találatok között

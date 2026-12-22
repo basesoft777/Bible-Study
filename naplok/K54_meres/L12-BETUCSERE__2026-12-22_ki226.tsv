@@ -1,0 +1,32 @@
+# modell: claude-sonnet-5-6 (szamlalo-ellenor utasítás szerint, F241-KI22.6) | a teljes adaton, nem lapon: a „lap” a forrásfájl, a „sor” a fájlbeli sorszám | 2026-12-22 | main 46148146e
+lap	sor	csoport	itelet	reteg	bizonyitek
+konkordancia/BDB_teljes_unabridged.tsv	347	L12-BETUCSERE	ÁLPOZITÍV	-	`אושׁ` (H0374): a „אושׁ אישׁ, (Stem assumed in Thes for אִישׁ …)” BDB-gyökbejegyzés valódi héber gyökalak; a BDB.lexicon ugyanígy hozza (BDB388: „אישׁ, אושׁ (Stem assumed …)”); nem betűcsere
+konkordancia/BDB_teljes_unabridged.tsv	2398	L12-BETUCSERE	VALÓDI	adat	`וִיפֵהַ` (H2555): TAHOT Zsolt 27:12: וִיפֵחַ חָמָס; ה áll ח helyett
+konkordancia/BDB_teljes_unabridged.tsv	6052	L12-BETUCSERE	VALÓDI	adat	`וֶה` (H6471): TAHOT 4Móz 14:22: זֶה עֶשֶׂר פְּעָמִים; ו áll ז helyett
+konkordancia/BDB_teljes_unabridged.tsv	6254	L12-BETUCSERE	VALÓDI	adat	`וֶה` (H6680): TAHOT 2Móz 16:16: זֶה הַדָּבָר; ו áll ז helyett
+konkordancia/BDB_teljes_unabridged.tsv	6660	L12-BETUCSERE	VALÓDI	adat	`קְלרא` (H7121, arámi): az arámi alak קְרָא (TAHOT קְרָא); betoldott ל
+konkordancia/BDB_teljes_unabridged.tsv	6660	L12-BETUCSERE	VALÓDI	adat	`וְקָרָזת`: TAHOT Ézs 7:14: וְקָרָאת; ז áll א helyett
+konkordancia/BDB_teljes_unabridged.tsv	6660	L12-BETUCSERE	VALÓDI	adat	`בְּאָוְבֵי`: a BDB „read aloud, often בְּאָוְבֵי” a TAHOT-ban בְּאָזְנֵי (Jer 36:6); ו/ב áll ז/נ helyett
+konkordancia/BDB_teljes_unabridged.tsv	6966	L12-BETUCSERE	VALÓDI	adat	`עָשָׂח` (1Sám 29:7): TAHOT תַעֲשֶׂה (עשה); ח áll ה helyett
+konkordancia/BDB_teljes_unabridged.tsv	6966	L12-BETUCSERE	VALÓDI	adat	`אושׁ` (H7451, „רע אושׁ 1Sam 30:22”): TAHOT 1Sám 30:22: אִישׁ רָע; ו áll י helyett
+konkordancia/BDB_teljes_unabridged.tsv	6966	L12-BETUCSERE	VALÓDI	adat	`מפגי` (Hós 10:15): TAHOT מִפְּנֵי; ג áll נ helyett
+konkordancia/BDB_teljes_unabridged.tsv	7501	L12-BETUCSERE	VALÓDI	adat	`מאתשְֿׁמִי` (2Móz 20:24): TAHOT אֶת שְׁמִי; betoldott מ az את elé (nem betűcsere, de hibás alak)
+konkordancia/BDB_teljes_unabridged.tsv	7501	L12-BETUCSERE	VALÓDI	adat	`אַוְּכִּיר`: TAHOT 2Móz 20:24: אַזְכִּיר; ו áll ז helyett
+konkordancia/BDB_teljes_unabridged.tsv	7501	L12-BETUCSERE	VALÓDI	adat	`וֶה` (H8034): TAHOT 2Móz 3:15: זֶה שְּׁמִי לְעֹלָם; ו áll ז helyett
+konkordancia/BDB_teljes_unabridged.tsv	7501	L12-BETUCSERE	VALÓDI	adat	`עְבָאוֺת`: TAHOT Ámós 4:13: צְבָאוֹת; ע áll צ helyett
+konkordancia/BDB_teljes_unabridged.tsv	7501	L12-BETUCSERE	VALÓDI	adat	`הִןכִּיר`: a várt הִזְכִּיר (a ן szó közben nem lehet végleges alak); ן áll ז helyett
+konkordancia/BDB_teljes_unabridged.tsv	7501	L12-BETUCSERE	VALÓDI	adat	`אֲוַמֵּר`: TAHOT 2Sám 22:50: אֲזַמֵּר; ו áll ז helyett
+konkordancia/BDB_teljes_unabridged.tsv	6966	L12-BETUCSERE	MEGTALÁLT	adat	ismert hely (KI15 H22, HAMART-001:1718): `רע אושׁ`, TAHOT 1Sám 30:22 אִישׁ; a hely a `hiba` sorok között áll
+konkordancia/BDB_teljes_unabridged.tsv	6660	L12-BETUCSERE	MEGTALÁLT	adat	ismert hely (KI15 I11, ISTENTISZT-001:709): `קְלרא`; a hely a `hiba` sorok között áll
+konkordancia/BDB_teljes_unabridged.tsv	6660	L12-BETUCSERE	MEGTALÁLT	adat	ismert hely (KI15 I12, ISTENTISZT-001:714): `וְקָרָזת`; a hely a `hiba` sorok között áll
+konkordancia/BDB_teljes_unabridged.tsv	7501	L12-BETUCSERE	MEGTALÁLT	adat	ismert hely (KI15 I18, ISTENTISZT-001:831): `אַוְּכִּיר`; a hely a `hiba` sorok között áll
+konkordancia/BDB_teljes_unabridged.tsv	6966	L12-BETUCSERE	MEGTALÁLT	adat	ismert hely (K54, HAMART-001:1757): `מפגי`; a hely a `hiba` sorok között áll
+konkordancia/BDB_teljes_unabridged.tsv	6660	L12-BETUCSERE	MEGTALÁLT	adat	ismert hely (K54, ISTENTISZT-001:753): `בְּאָוְבֵי`; a hely a `hiba` sorok között áll
+konkordancia/BDB_teljes_unabridged.tsv	7501	L12-BETUCSERE	MEGTALÁLT	adat	ismert hely (K54, ISTENTISZT-001:831): `אֲוַמֵּר`; a hely a `hiba` sorok között áll
+konkordancia/BDB_teljes_unabridged.tsv	7501	L12-BETUCSERE	MEGTALÁLT	adat	ismert hely (K54, ISTENTISZT-001:831): `וֶה`; a hely a `hiba` sorok között áll
+konkordancia/BDB_teljes_unabridged.tsv	7501	L12-BETUCSERE	MEGTALÁLT	adat	ismert hely (K54, ISTENTISZT-001:831): `הִןכִּיר`; a hely a `hiba` sorok között áll
+konkordancia/BDB_teljes_unabridged.tsv	7501	L12-BETUCSERE	MEGTALÁLT	adat	ismert hely (K54, ISTENTISZT-001:831): `עְבָאוֺת`; a hely a `hiba` sorok között áll
+konkordancia/BDB_teljes_unabridged.tsv	6966	L12-BETUCSERE	MEGTALÁLT	adat	ismert hely (K54, HAMART-001:1709): `עָשָׂח`; a hely a `hiba` sorok között áll
+konkordancia/BDB_teljes_unabridged.tsv	2398	L12-BETUCSERE	MEGTALÁLT	adat	ismert hely (K54, HAMART-001:1603): `וִיפֵהַ`; a hely a `hiba` sorok között áll
+konkordancia/BDB_teljes_unabridged.tsv	7501	L12-BETUCSERE	MEGTALÁLT	adat	ismert hely (K54, ISTENTISZT-001:831): `מאתשְֿׁמִי`; a hely a `hiba` sorok között áll
+konkordancia/BDB_teljes_unabridged.tsv	6527	L12-BETUCSERE	ÁLNEGATÍV	adat	ismert hely (K54, HAMART-001:1650): `קוֺצִים בְּאֵשׁ` (H6975), TAHOT Zsolt 118:12: כְּאֵשׁ קוֹצִים, ב áll כ helyett; a hiba ma is áll, de nincs az L12 listában (az L12 csak a megerősített alakok zárt listáját ismeri, ez nincs benne)
