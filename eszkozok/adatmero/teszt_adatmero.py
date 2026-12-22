@@ -11,6 +11,8 @@
 (f) a két ellenőrző mód (`--itelet`, `--tetelek`) a hibás táblákon bukik, a jón átmegy.
 
 Futtatás: python eszkozok/adatmero/teszt_adatmero.py   (kilépés 0 = zöld)
+Kapcsolóval (`--ok A,B`, `--itelet <mappa>`, `--tetelek <mappa>`, `--elonezet <mappa>`) nem az önteszt fut, hanem a kért
+mérés vagy táblaellenőrzés, az `adatmero.py` kilépési kódjával: ezt hívják a későbbi taskok ellenőrzői.
 """
 import concurrent.futures
 import contextlib
@@ -325,6 +327,13 @@ def proba_kilepes():
         with contextlib.redirect_stdout(elnyelo()):
             rc = A.main(['--ok', okok, '--elonezet', ''])
         allit(rc == kod, '--ok %s: kilépés %s (várt %d)' % (okok, rc, kod))
+    # A későbbi taskok ezt a fájlt hívják kapcsolóval: a kapcsoló nem veszhet el (hamis zöld).
+    korny = {k: v for k, v in os.environ.items() if k != 'ADATMERO_ELONEZET'}
+    for kapcs, kod in ((['--ok', 'PROZA-TENY'], 1), (['--ok', 'KI-ATLAG'], 3), (['--itelet', 'nincs-ilyen-mappa'], 1),
+                       (['--tetelek', 'nincs-ilyen-mappa'], 1)):
+        rc = subprocess.run([sys.executable, os.path.abspath(__file__)] + kapcs, cwd=REPO, env=korny,
+                            capture_output=True).returncode
+        allit(rc == kod, 'teszt_adatmero.py %s: kilépés %s (várt %d)' % (' '.join(kapcs), rc, kod))
 
 
 def main():
@@ -374,4 +383,4 @@ def main():
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    sys.exit(A.main(sys.argv[1:]) if sys.argv[1:] else main())

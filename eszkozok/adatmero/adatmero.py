@@ -117,6 +117,24 @@ HIBAOK = collections.OrderedDict([
 D23_OKOK = ('SZAKASZLISTA-HIANY', 'HELYSZAM-ESETSZAM-EGYEZES', 'FUNKCIO-BEZART-MELYSEG', 'LAPON-BELUL-ELLENTMOND',
             'KATEGORIA-NEM-LEXEMA-ELLENTMOND', 'UNIVERZALIS-ALLITAS-SABLON', 'BDB-ROVIDITES-MAGYARAZAT',
             'VERSSZAM-ELIRAS-IDEZET', 'MOTIVUM-HIV-AZONOSITO')
+# Az L12 tizenegy megerősített hibás alakja (KI16.2, a ki16_szamlalo/adat.py 23692f109-es állapota). Itt rögzítve: a
+# lapmérő azóta versszinten, a lap szövegén keresi őket, a teljes adaton a szó szerinti alak a mérce.
+L12_ISMERT = (
+    'אושׁ',
+    'קְלרא',
+    'וְקָרָזת',
+    'אַוְּכִּיר',
+    'בְּאָוְבֵי',
+    'אֲוַמֵּר',
+    'וֶה',
+    'הִןכִּיר',
+    'עְבָאוֺת',
+    'עָשָׂח',
+    'מפגי',
+)
+L12_ISMERT_RX = re.compile('(?<![\u0590-\u05ff])(?:' + '|'.join(
+    re.escape(unicodedata.normalize('NFC', a)) for a in L12_ISMERT) + ')(?![\u0590-\u05ff])')
+
 KI16_ADAT = ('THAYER-OCR', 'L11-SORREND', 'L12-BETUCSERE', 'BDB-VERSHIV')
 KI16_LAP = ('KI-ATLAG', 'EREDET-SZURO', 'F-TART', 'OSHL-BDB', 'LXX-TOCSALAD', 'LXX-TOKEN', 'NEV-DOMAIN', 'K-INDOK',
             'USZ-ONOMA', 'PROZA-TENY')
@@ -460,14 +478,14 @@ class Meres:
         sorok = self._forras_javitas('L12-BETUCSERE', ('pe_mem', 'res_dalet', 'atiras'))
         jeloltek = len(sorok)
         c = collections.Counter(s['jel'] for s in sorok)
-        rx = self.KA._L12_RE
+        rx = L12_ISMERT_RX
         for i, d in self._szamozott('konkordancia', 'BDB_teljes_unabridged.tsv'):
             szoveg = unicodedata.normalize('NFC', d.get('Teljes_szocikk', ''))
             for m in rx.finditer(szoveg):
                 sorok.append(_sor('L12-BETUCSERE', 'ismert_alak', 'BDB', d['Strong_padded'], '',
                                   '%s @%d %s' % (d['Strong_padded'], m.start(), m.group(0)), m.group(0),
                                   'konkordancia/BDB_teljes_unabridged.tsv:%d' % i, 'hiba',
-                                  szoveg[max(0, m.start() - 30):m.end() + 20], 'ki16_szamlalo/adat.py rögzített alakok'))
+                                  szoveg[max(0, m.start() - 30):m.end() + 20], 'L12_ISMERT (megerősített alak)'))
         return sorok, _ossz('L12-BETUCSERE', 'adat/bdb_forras_javitas.tsv + BDB teljes szöveg', sorok,
                             megjegyzes='jelölt: %s = %d; ismert, megerősített alak a BDB teljes szövegén: %d (hiba)' % (
                                 ', '.join('%s %d' % (k, c[k]) for k in ('pe_mem', 'res_dalet', 'atiras')), jeloltek,
