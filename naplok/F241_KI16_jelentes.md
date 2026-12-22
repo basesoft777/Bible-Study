@@ -123,3 +123,17 @@ F241 KI16.6 (PR #1357), e725f3c92..49d4ca579 · modell: Opus 5.5 (claude-opus-5-
   - (b) Tudatos döntés: a meghatározás nélküli tartomány-pont SablonHibát ad (`kartya_lap.py:338-339` → `md/kartya.py:_tartomany_pont`), ahogy a DT1231 előírja. Mind a 9 lexikonlap be van fagyasztva (`adat/lap_befagyasztas.tsv`), ezért ma nem áll le tőle generálás; egy későbbi lap újraírásakor viszont megállíthatja a generálást.
 - **Táblasorok (Δ):** hibaokok 46→46, lap_hibaszam 56→56, lapgen_sablonok 1185→1190 (+5), olvasoi_nevtabla 337→337. Mind 10 alatt; a konkordancia/ nem változott.
 - **A1–A6:** a diffben nincs tanulmány- vagy forrásréteg, az A3–A5 nem alkalmazható. E12–E15: 0 találat. E35: 31 JELENTES; a nyílt magot a main-en az Action generálja, ez várt.
+
+## KI16-K — a foltozás kivédése (kapu-PR, 2026-12-22)
+
+**Hibajavítás (ok):** 0; folt (kézi sor/kivétel): 0
+
+**Mért lelet:** 27 hiba a `--ki18-kapu`-n az új kész-feltétellel (a main-en 13): F1 elavult mérés 1, F4 javítatlan találat 12, F8 szűk hatókörű számláló 14. A 14-ből 6 `lap`, 8 `lista`. A kapitány döntése (2026-12-22): a kapu szigorú marad, a 14 számláló bővítése külön feladat.
+
+modell: claude-opus-5-5 → claude-opus-5-6 menet közben, a szerkesztő alapértelmezés-váltása szerint.
+
+- **Számok az új feltétellel:** a BDB-ZAROJEL `kesz` → `nyitott`, maradék 519; a BDB-KONYVFELOLDAS maradéka 0 → 201 (198 kivételsor). A többi 8 `kesz` ok számlálója újramérve 0, kivétel nélkül.
+- **Nem mért:** az 519 és a 200 visszaszámított találat pontossága (E51 `n=0`, ill. `n=1`); a `hibaokok.tsv` KI16-on kívüli okai laponként; hogy a nyers forrást csak az import olvassa-e.
+- **Az előd mérésének kiegészítése:** a 20 újranyitott okból 19 az E51-en bukott volna („nyitott ok 0-s számlálóval”); a szűk hatókörű számláló 0-ja ott most jelzés.
+- **Elutasított út:** a `bdb_forras_kezi.tsv` (új javítóréteg) visszavonva; a `forras_javit.py` és a két generált tábla a main-nel azonos.
+- **Ismert akadály:** a diff a `hibaokok.tsv`-t (B83, lapbemenet) írja, ezért az E56 F1 az újramérésig bukik.
