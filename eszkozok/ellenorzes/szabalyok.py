@@ -4850,6 +4850,8 @@ SZABALY_LEIRAS['E48'] = ('a diffben érintett átadó (`naplok/*atado*`, kis- é
 # és az nincs okhoz kötve (`adat/javitosor_ok.tsv`), vagy az oka (`adat/hibaokok.tsv`) számláló, `utana` vagy
 # proveniencia nélkül áll, vagy `egyedi`, de a számláló több előfordulást mért, mint ahány sor hozzá kötött.
 # Hatály: a kapu merge-e utáni új sorok (a base-ben álló kulcs nem új); a számlálót a kapu nem futtatja.
+# KI16-K (a szerkesztő, 2026-12-22: „Védjük ki!”): a számláló hatóköre, a befagyasztott leltár, a kivételtáblák, a meglévő
+# sor módosítása és a jelentés első sora is (`folt_kapu.vizsgalat`); a JELZÉS-eket csak a CLI írja ki.
 
 def _folt_kapu_modul():
     eszkozok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -4865,7 +4867,11 @@ def e49_folt_kapu(base_ref, head_ref, esemeny='', root=None):
     if not base_ref or not head_ref or esemeny == 'push':
         return []
     FK = _folt_kapu_modul()
-    return [Talalat('E49', SZINT['E49'], f, n, u) for f, n, u in FK.ellenoriz(base_ref, head_ref, root)]
+    try:
+        hibak = FK.ellenoriz(base_ref, head_ref, root)
+    except FK.GitHiba as e:
+        return [Talalat('E49', SZINT['E49'], 'eszkozok/folt_kapu.py', 0, 'a kapu nem mérhet: %s' % e)]
+    return [Talalat('E49', SZINT['E49'], f, n, u) for f, n, u in hibak]
 
 
 # ---------------------------------------------------------------------------
@@ -4908,7 +4914,12 @@ FAJLSZINTU_SZABALYOK.add('E49')
 SZABALY_LEIRAS['E49'] = ('folt-kapu: a leltározott javítótábla vagy kódbeli javítószótár új sora (új kulcsa) csak okhoz kötve '
                          '(`adat/javitosor_ok.tsv`) mehet be, az ok (`adat/hibaokok.tsv`) kitöltött számlálóval, `utana` értékkel '
                          'és provenienciával; `egyedi` oknál a számláló `elotte` értéke legfeljebb a kötött sorok száma. Hatály: '
-                         'a kapu merge-e utáni új sorok; a számlálót csak a `python eszkozok/folt_kapu.py --futtat` futtatja (F294)')
+                         'a kapu merge-e utáni új sorok; a számlálót csak a `python eszkozok/folt_kapu.py --futtat` futtatja (F294). '
+                         'KI16-K: a `kesz`/`egyedi` ok számlálója `teljes` hatókörű; a meglévő sor javító mezőjének módosítása is '
+                         'kötésköteles; a `kesz` ok maradéka 0; a leltár befagyasztva: új `*_javitas*` / `*_kezi*` tábla, új kódbeli '
+                         'javítószótár és a `forras_javit.py` KEZI-listáinak új sora HIBA; a két kivételtábla új sora csak igazolt '
+                         '`forras-egyedi`, `teljes` hatókörű okhoz (a régi besorolatlan sor JELZÉS); a hibajavító diff jelentésének első '
+                         'sora „Hibajavítás (ok): N; folt (kézi sor/kivétel): M”, a „0 találat” csak `teljes` hatókörrel')
 SZINT['E50'] = 'HIBA'
 FAJLSZINTU_SZABALYOK.add('E50')
 SZABALY_LEIRAS['E50'] = ('szerkesztői-idézet-őr: a védett szabályfájlokból (`CLAUDE.md`, `IRANY.md`, `MUNKAMENET.md`, `CSAPDAK.md`, '
@@ -4954,7 +4965,7 @@ SZINT['E51'] = 'HIBA'
 FAJLSZINTU_SZABALYOK.add('E51')
 SZABALY_LEIRAS['E51'] = ('számláló-pontossági kapu: a fej-állapot minden okára (`adat/hibaokok.tsv`) van mérés '
                          '(`adat/szamlalo_meresek.tsv`), a mérés találatszáma és tárolt hányadosai egyeznek, a pontosság és a '
-                         'teljesség a küszöb (0,8, n>=10) alatt HIBA (az `elfogadva` mezőben a mért értékhez kötött, döntésre hivatkozó elfogadott pontosság: JELZÉS; rossz alak, hiányzó DT vagy eltérő érték HIBA, a változott elfogadás friss mérést kíván); a nyitott ok 0-s számlálóval és 0 név szerint nyitott tétellel (a találatszám utana+nyitott), a kész ok >0 vagy ismert '
+                         'teljesség a küszöb (0,8, n>=10) alatt HIBA (az `elfogadva` mezőben a mért értékhez kötött, döntésre hivatkozó elfogadott pontosság: JELZÉS; rossz alak, hiányzó DT vagy eltérő érték HIBA, a változott elfogadás friss mérést kíván); a nyitott ok `teljes` hatókörű 0-s számlálóval és 0 név szerint nyitott tétellel (a találatszám utana+nyitott; `lap` / `lista` hatókörnél JELZÉS), a kész ok >0 vagy ismert '
                          'helyét ma is mutató számlálóval HIBA, a kész ok 0/0 teljessége nem értelmezett (jelzés); a mérő TSV `[BEFAGYASZTOTT]` előtagú sora nem számít (lapjának a `adat/lap_befagyasztas.tsv`-ben kell állnia); a `nyitott` egész vagy `-` (a mért érték már tartalmazza a név szerint nyitottat: találatszám = utana); a diffben a '
                          'hatályos ok mérő TSV-je friss. Mód: `adat/kapu_modok.tsv` `szamlalo_pontossag` (F241-K54)')
 
@@ -5339,8 +5350,9 @@ SZABALY_LEIRAS['E56'] = ('lapszintű hibaszám kapu (F241-KI16.4, D53): ha a dif
                          'újramért számhoz: `lapmeres/alap_*.tsv` és gép írta `_lista.tsv`-je, `lap_hibaszam.py --alap-ujramer`; '
                          'hiányzó vagy hibás újramérés: HIBA); F4 kész ok a két kiadandó lapon (HAMART-001, ISTENTISZT-001) '
                          'találattal, kivétel nélkül; F5 a kivétel DT-száma nincs a döntések közt, vagy sem DT-száma, sem érvényes '
-                         'szerkesztői idézete nincs; F6 mérő és lapbemenet egy PR-ban; F7 hibás séma (`adat/lap_hibaszam.tsv`, '
-                         '`adat/lap_hibaszam_kivetelek.tsv`, SEMA 2.105–2.106)')
+                         'szerkesztői idézete nincs, vagy nem igazolt `forras-egyedi`; F6 mérő és lapbemenet egy PR-ban; F7 hibás séma (`adat/lap_hibaszam.tsv`, '
+                         '`adat/lap_hibaszam_kivetelek.tsv`, SEMA 2.105–2.106); F9 a kivétel nincs a lapon jelölve; csak a `--ki18-kapu`: F8 '
+                         'nem `teljes` hatókörű a számláló')
 
 
 if __name__ == '__main__':
