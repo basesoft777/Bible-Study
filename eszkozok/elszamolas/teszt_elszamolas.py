@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """A KI22.11 elszámolás tesztje: (a) teljesség, (b) a táblák újraparszolása a tárolt sorok.tsv-vel, (c) szintetikus és
-rontási próbák, (d) valódi próbahelyek a rögzített c666ad894 állapoton. `--teljes`: a teljes újramérés és a tárolt
+rontási próbák, (d) valódi próbahelyek a rögzített c666ad894 állapoton, (e) független próba (proba.tsv, git-történetből). `--teljes`: a teljes újramérés és a tárolt
 rétegértékek összevetése (percek). Helyi fájltól nem függ."""
 import argparse
 import collections
 import os
-import re
 import shutil
 import sys
 import tempfile
@@ -17,6 +16,7 @@ sys.stderr.reconfigure(encoding='utf-8')
 ITT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ITT)
 import elszamolas as E  # noqa: E402
+import proba as P  # noqa: E402
 
 HIBAK = []
 
@@ -179,57 +179,11 @@ def szintetikus():
         shutil.rmtree(d, ignore_errors=True)
 
 
-# (e) független próba: javítások, amelyekről a git-történetből (proba.tsv `bizonyitek`) tudható, hogy az adatban
-# vannak; a számlálónak látnia kell őket. Az adatállapot a rögzített PROBA_ALLAPOT, így a későbbi javítás nem érinti.
-PROBA_ALLAPOT = '035ef16e7'
-RANG = {'bevitt/': 6, 'bevitt/' + E.ADATBAN: 5, 'hianyzo/reszben': 4, 'hianyzo/nincs_bevive': 3, 'hianyzo/nem_merheto': 2}
-
-
-def proba_kulcs_egyezik(s, p):
-    norm = E.kulcs_norm
-    if p['lanc'] != s.lanc:
-        return False
-    if s.lanc == 'karoli_lemma':
-        return (s.ma, s.helyes) == (p['ma'], p['helyes'])
-    if s.lanc == 'homonim':
-        heber = s.cellak.get('heber_strong') or (re.findall(r'H\d+', s.cellak.get('sor', '')) or [''])[0]
-        return (s.strong, heber) == (p['strong'], p['ma'])
-    if s.lanc == 'glossza':
-        return (s.strong, s.cellak.get('entry_id'), s.helyes) == (p['strong'], p['ma'], p['helyes'])
-    if s.lanc == 'lsj':
-        return s.strong == p['strong']
-    return (s.strong, norm(s.ma), norm(s.helyes)) == (p['strong'], norm(p['ma']), norm(p['helyes']))
-
-
-def proba_merj(jegy, prof):
-    """[(próbasor, legjobb osztály/alfaj a kulcs összes ítéletsorán)]."""
-    import allapot
-    probak = E.tsv_dict(os.path.join(ITT, 'proba.tsv'))
-    sorok = E.beolvasas(E.REPO, jegy, prof)
-    talalt = [[s for s in sorok if proba_kulcs_egyezik(s, p)] for p in probak]
-    valasztott = list({s.azon(): s for ss in talalt for s in ss}.values())
-    ctx = E.Kornyezet(allapot.gyoker(PROBA_ALLAPOT))
-    E.adat_merj(valasztott, ctx)
-    E.javitoreteg_merj(valasztott, ctx)
-    E.rangsorol(valasztott, E.negyreteg_meres(valasztott, allapot_nev=PROBA_ALLAPOT))
-    ki = []
-    for p, ss in zip(probak, talalt):
-        osztalyok = ['%s/%s' % (s.osztaly, s.alfaj) for s in ss]
-        legjobb = max(osztalyok, key=lambda o: RANG.get(o, 0)) if osztalyok else 'nincs ítéletsor'
-        ki.append((p, legjobb))
-    return ki
-
-
-def proba_jo(p, kapott):
-    if p['jelleg'] == 'kontroll':                     # független forrás szerint nincs bent: nem lehet se bevitt, se részben
-        return kapott == p['vart']
-    return RANG.get(kapott, 0) >= RANG[p['vart']]
-
-
+# (e) független próba: javítások, amelyekről a git-történetből tudható, hogy az adatban vannak (proba.py)
 def proba(jegy, prof):
-    ered = proba_merj(jegy, prof)
+    ered = P.merj(jegy, prof)
     all_(len(ered) >= 20 and len({p['lanc'] for p, _k in ered}) >= 5, 'próba: kevesebb mint 20 sor vagy 5 lánc')
-    rossz = [(p['lanc'], p['strong'], p['ma'], p['vart'], k) for p, k in ered if not proba_jo(p, k)]
+    rossz = [(p['lanc'], p['strong'], p['ma'], p['vart'], k) for p, k in ered if not P.jo(p, k)]
     all_(not rossz, 'független próba: %d/%d sor nem látszik, pl. %s' % (len(rossz), len(ered), rossz[:4]))
 
 

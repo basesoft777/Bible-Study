@@ -65,3 +65,4 @@ f293	f293	itelet	IGAZOLT => hiba || HAMIS => nem_hiba || NEM ELDÖNTHETŐ => eld
 zsoltar	zsoltar	itelet_M1	modosul => hiba || visszavonando => hiba || megall => nem_hiba || nem_erintett => nem_hiba					hely_id	nincs	-,-,H,H				
 szotari_jel	szotari_jel	itelet	b => nem_hiba || c => nem_hiba		strong				nincs	H,H,H,H				a jelentés szerint a mintán 0/80 valódi hiba (b: álpozitív, c: szerző-sziglum)
 probahely	probahely	fajta	rossz => hiba || jo => nem_hiba	szotar	strong	ma	helyes		negyreteg					a KI22.2 próbahelyei; saját lánc, nem ír felül mást
+sece_ki223	sece_betu	@ki223	ketszer_hiba => hiba || kez_nem_hiba => ellentmondas || nincs_egyezes => ellentmondas || nyitott => eldontetlen || homonim => eldontetlen	=SECE	kulcs~^(G\d+)	forras_alak	javaslat	st:kulcs~^(G\d+) ; forras_alak	negyreteg					KI22.3 második olvasat: hiba csak, ha minden kéz hiba, azonos javaslattal

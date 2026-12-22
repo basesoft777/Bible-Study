@@ -27,12 +27,14 @@ def tabla(fej, sorok):
 
 def szamok(ss):
     o = collections.Counter(s.osztaly for s in ss)
-    a = collections.Counter(s.alfaj for s in ss if s.osztaly == 'hianyzo')
-    return [len(ss), o['bevitt'], o['hianyzo'], a['nincs_bevive'], a['reszben'], a['nem_merheto'], o['kimaradt'],
-            len(ss) - o['bevitt'] - o['hianyzo'] - o['kimaradt']]
+    a = collections.Counter((s.osztaly, s.alfaj) for s in ss)
+    return [len(ss), o['bevitt'] + o['hianyzo'], a[('bevitt', '')], a[('bevitt', E.ADATBAN)], o['hianyzo'],
+            a[('hianyzo', 'nincs_bevive')], a[('hianyzo', 'reszben')], a[('hianyzo', 'nem_merheto')], o['kimaradt'],
+            sum(map(E.bent_de_kimaradt, ss)), len(ss) - o['bevitt'] - o['hianyzo'] - o['kimaradt']]
 
 
-SZAMFEJ = ['ítélet', 'bevitt', 'hiányzó', 'ebből nincs bevíve', 'részben', 'nem mérhető', 'kimaradt', 'maradék']
+SZAMFEJ = ['ítélet', 'bevitelre', 'bevitt (teljesen mért)', 'bevitt (adatban, megj. nem mért)', 'hiányzó',
+           'ebből nincs bevíve', 'részben', 'nem mérhető', 'kimaradt', 'kimaradt, de bent', 'maradék']
 
 
 def ir(ut, gyoker, sorok, jegy, ki_mappa):
@@ -41,25 +43,33 @@ def ir(ut, gyoker, sorok, jegy, ki_mappa):
     prov = '`scope=%s | forras=eszkozok/elszamolas/elszamolas.py (tablak.tsv, profilok.tsv), mérő: eszkozok/azonossag ' \
            '(alap c666ad894, mért: %s) | ts=%s`' % ('%s', sha, ts)
     o = collections.Counter(s.osztaly for s in sorok)
-    a = collections.Counter(s.alfaj for s in sorok if s.osztaly == 'hianyzo')
+    a = collections.Counter((s.osztaly, s.alfaj) for s in sorok)
     k = collections.Counter(s.alfaj for s in sorok if s.osztaly == 'kimaradt')
     egy = E.egyedi(sorok)
-    ea = collections.Counter(v[1] or v[0] for v in egy.values())
+    ea = collections.Counter((v[0], v[1]) for v in egy.values())
+    bevitelre = o['bevitt'] + o['hianyzo']
+    ebent = sum(n for (os_, _al), n in ea.items() if os_ == 'bevitt')
+    ereszben = ea[('hianyzo', 'reszben')]
     elsz = [j for j in jegy if j['besorolas'] == 'elszamolt']
     ng = [j for j in jegy if j['besorolas'] == 'nem_gepi']
     bes = collections.Counter(j['besorolas'] for j in jegy)
     maradek = len(sorok) - o['bevitt'] - o['hianyzo'] - o['kimaradt']
     L = ['# KI22.11 — elszámolás: ítélet → adat → cikk → olvasó', '',
-         '**Mért lelet:** %d ítéletsor %d táblában — bevitt %d, hiányzó %d (nincs bevíve %d, részben %d, nem mérhető %d), '
-         'okkal kimaradt %d, maradék %d; egyedi (kulcs szerinti) hibahely: %d, ebből bevitt %d, hiányzó %d.'
-         % (len(sorok), len(elsz), o['bevitt'], o['hianyzo'], a['nincs_bevive'], a['reszben'], a['nem_merheto'],
-            o['kimaradt'], maradek, len(egy), ea['bevitt'], len(egy) - ea['bevitt']), '',
+         '**Mért lelet:** %d bevitelre való ítéletsorból (bevitt + hiányzó) bevitt %d (teljesen mért %d, adatban bent, de a '
+         'megjelenítés nem mért %d), hiányzó %d (részben, azaz javítórétegben bent %d; nincs bevíve %d; nem mérhető %d). '
+         'Egyedi (kulcs szerinti) hely: %d bevitelre, ebből bevitt %d, részben %d, nincs bevíve %d, nem mérhető %d.'
+         % (bevitelre, o['bevitt'], a[('bevitt', '')], a[('bevitt', E.ADATBAN)], o['hianyzo'], a[('hianyzo', 'reszben')],
+            a[('hianyzo', 'nincs_bevive')], a[('hianyzo', 'nem_merheto')], len(egy), ebent, ereszben,
+            ea[('hianyzo', 'nincs_bevive')], ea[('hianyzo', 'nem_merheto')]), '',
          prov % 'a tablak.tsv minden elszámolt táblája', '',
-         '`bevitt` = minden értelmezhető réteg J, az angol nyers adat is. A nyers adattáblát a javítások nem írják át: ami '
-         'csak javítórétegben (B78, forrásjavítás-tábla, lapgen) van bent, az `részben`, nem `bevitt`.', '',
-         'A mért adat: a `%s` commit (az ág alapja; a saját ág csak `eszkozok/elszamolas/` és `naplok/ELSZAMOLAS_meres/` '
-         'fájlokat ad hozzá). Az eszköz adatot nem ír, ítéletet nem bírál felül. A négy réteg a KI22.2 mérőé; a cikk a '
-         'lapgen függvényeivel, lap nélkül mérve.' % sha, '',
+         'Összes ítéletsor: %d, %d elszámolt táblában; okkal kimaradt %d (nem hiba, nem igazolt, felülírt stb.: nem hiányzó '
+         'sor); maradék %d.' % (len(sorok), len(elsz), o['kimaradt'], maradek), '',
+         '`bevitt (teljesen mért)` = minden értelmezhető réteg J, az angol nyers adat is. `bevitt (adatban, megjelenítés nem '
+         'mért)` = az adatban mérten ott a javítás, de a cikkre / olvasóra nincs mérő vagy H. A nyers adattáblát a javítások '
+         'többsége nem írja át: ami csak javítórétegben (B78, forrásjavítás-tábla, lapgen) van bent, az `részben`.', '',
+         'A mért adat: a `%s` commit (origin/main, az ágba olvasztva; a saját ág csak `eszkozok/elszamolas/` és '
+         '`naplok/ELSZAMOLAS_meres/` fájlokat ad hozzá). Az eszköz adatot nem ír, ítéletet nem bírál felül. A négy réteg a '
+         'KI22.2 mérőé; a cikk a lapgen függvényeivel, lap nélkül mérve.' % sha, '',
          '## 1. Nem gépi ítéletfájlok (nincs benne a fenti számokban)', '',
          'Soronkénti ítéletet hordoznak, de nem parszolhatók vagy nincs ítéletoszlopuk. Becsült sorszám: %d.'
          % sum(int(j['iteletsor']) for j in ng), '']
@@ -74,13 +84,13 @@ def ir(ut, gyoker, sorok, jegy, ki_mappa):
         lancok.setdefault(s.lanc, []).append(s)
     egyl = collections.defaultdict(collections.Counter)
     for v in egy.values():
-        egyl[v[2]][v[1] or v[0]] += 1
+        egyl[v[2]]['bevitt_adatban' if v[1] == E.ADATBAN else v[1] or v[0]] += 1
     L += tabla(['lánc'] + SZAMFEJ, [[l] + szamok(ss) for l, ss in sorted(lancok.items(), key=lambda x: -len(x[1]))]
                + [['**összesen**'] + szamok(sorok)])
     L += ['', 'Egyedi hibahelyek (a bevitt és hiányzó sorok kulcsonként, a legrosszabb osztállyal; ugyanaz a hely több '
           'táblában egyszer):', '']
-    L += tabla(['lánc', 'egyedi', 'bevitt', 'nincs bevíve', 'részben', 'nem mérhető'],
-               [[l, sum(c.values()), c['bevitt'], c['nincs_bevive'], c['reszben'], c['nem_merheto']]
+    L += tabla(['lánc', 'egyedi', 'bevitt (teljes)', 'bevitt (adatban)', 'részben', 'nincs bevíve', 'nem mérhető'],
+               [[l, sum(c.values()), c['bevitt'], c['bevitt_adatban'], c['reszben'], c['nincs_bevive'], c['nem_merheto']]
                 for l, c in sorted(egyl.items(), key=lambda x: -sum(x[1].values()))])
     L += ['', '## 4. Kimaradt okonként', '']
     L += tabla(['okkód', 'sor'], [[x, k[x]] for x in E.OKKODOK])
@@ -90,28 +100,27 @@ def ir(ut, gyoker, sorok, jegy, ki_mappa):
         c = collections.Counter(s.retegek[i] for s in sorok if s.osztaly in ('bevitt', 'hianyzo'))
         ret.append([nev, c['J'], c['R'], c['H'], c['-']])
     L += tabla(['réteg', 'J', 'R', 'H', '- (nem jeleníti meg)'], ret)
-    bdb = [s for s in sorok if s.lanc in BDB_LANCOK and s.osztaly == 'hianyzo' and s.fajta == 'hiba']
-    ego = {key: v for key, v in egy.items() if v[2] in BDB_LANCOK}
-    ang = collections.Counter(s.retegek[0] for s in bdb)
-    L += ['', '## 6. BDB (a KI23.5 bemenete)', '', prov % 'bdb_igehely és bdb_szorend lánc, hianyzo, fajta=hiba', '',
-          'Igazolt, de a négy rétegen nem teljes BDB-sor: %d; egyedi hely: %d (ebből nincs bevíve %d, részben %d, nem '
-          'mérhető %d). Az angol nyers réteg szerint a hiányzó sorok közül %d R, %d J, %d H. A soronkénti lista: '
-          '`sorok.tsv`, `osztaly=hianyzo` és `tabla` a BDB-láncoké.'
-          % (len(bdb), sum(1 for v in ego.values() if v[0] == 'hianyzo'),
-             sum(1 for v in ego.values() if v[1] == 'nincs_bevive'), sum(1 for v in ego.values() if v[1] == 'reszben'),
-             sum(1 for v in ego.values() if v[1] == 'nem_merheto'), ang['R'], ang['J'], ang['H']), '']
+    bdb = [s for s in sorok if s.lanc in BDB_LANCOK and s.osztaly in ('bevitt', 'hianyzo')]
+    ego = collections.Counter('bevitt' if v[0] == 'bevitt' else v[1] for v in egy.values() if v[2] in BDB_LANCOK)
+    br = collections.Counter((s.osztaly, s.alfaj) for s in bdb)
     tanu = [s for s in bdb if '/TANU_meres/' in s.tabla]
-    L += ['Ebből a KI22.9 kéttanús lista (`TANU_meres/`, a D56 szerint beírható sorok) hiányzó sora: %d (igehely %d, '
-          'szórend %d; nincs bevíve %d, részben %d, nem mérhető %d). A többi korábbi ítéletekből jön (két kéz, '
-          'horgony-tanú, közvetett kéttanú); ezek közül a KI23.5 hatóköre a kapitány döntése (9. szakasz).'
-          % (len(tanu), sum(1 for s in tanu if s.lanc == 'bdb_igehely'), sum(1 for s in tanu if s.lanc == 'bdb_szorend'),
-             sum(1 for s in tanu if s.alfaj == 'nincs_bevive'), sum(1 for s in tanu if s.alfaj == 'reszben'),
-             sum(1 for s in tanu if s.alfaj == 'nem_merheto')), '',
+    tr = collections.Counter((s.osztaly, s.alfaj) for s in tanu)
+    L += ['', '## 6. BDB (a KI23.5 bemenete)', '', prov % 'bdb_igehely és bdb_szorend lánc, bevitt + hianyzo', '',
+          'BDB-láncok: %d bevitelre való sor; részben (javítórétegben bent, a nyers adat rossz) %d, nincs bevíve %d, nem '
+          'mérhető %d, bevitt %d. Egyedi helyen: részben %d, nincs bevíve %d, nem mérhető %d, bevitt %d.'
+          % (len(bdb), br[('hianyzo', 'reszben')], br[('hianyzo', 'nincs_bevive')], br[('hianyzo', 'nem_merheto')],
+             br[('bevitt', '')] + br[('bevitt', E.ADATBAN)], ego['reszben'], ego['nincs_bevive'], ego['nem_merheto'],
+             ego['bevitt']), '',
+          'Ebből a KI22.9 kéttanús lista (`TANU_meres/`, a D56 szerint beírható sorok) %d sora: részben %d, nincs bevíve '
+          '%d, nem mérhető %d, bevitt %d. A soronkénti lista: `sorok.tsv`, `osztaly=hianyzo`, `ok=nincs_bevive`.'
+          % (len(tanu), tr[('hianyzo', 'reszben')], tr[('hianyzo', 'nincs_bevive')], tr[('hianyzo', 'nem_merheto')],
+             tr[('bevitt', '')] + tr[('bevitt', E.ADATBAN)]), '',
           '## 7. Táblánként', '', 'Teljes oszlopkészlet (alfajok, okkódok, rétegenkénti J/R/H/-): `osszesito.tsv`.', '']
     cs = collections.OrderedDict((j['fajl'], []) for j in elsz)
     for s in sorok:
         cs[s.tabla].append(s)
     L += tabla(['tábla'] + SZAMFEJ, [[f] + szamok(ss) for f, ss in cs.items()])
+    L += proba_szakasz(ki_mappa, prov) + gyujto_szakasz(ki_mappa, prov)
     L += ['', '## 8. Korlátok', '',
           '- „nem mérhető” jelentése: vagy a tábla nem ad (strong, ma, helyes) hármast (lap/sor szintű számláló-, próza-, '
           'pontcím-ítélet), vagy a rétegre nincs mérő (Károli-lemma, glossza-fordítás, B81-alsor, LXX-címke, '
@@ -124,6 +133,10 @@ def ir(ut, gyoker, sorok, jegy, ki_mappa):
           '- %d sorban az olvasó sem a `ma`, sem a `helyes` alakot nem mutatja felismerhetően (többnyire héber szórend, '
           'az olvasó futás közbeni átrendezése miatt): a réteg H.' % sum(
               1 for s in sorok if 'olvaso: sem a `ma`' in s.indok),
+          '- %d sorban a `ma` az alapállapot nyers adatában nem áll (a nyers héberben a maqaf rafe-jellel kódolt, ill. a '
+          'tábla `ma` alakja nem az adaté), ezért mind a négy réteg H; korábbi (12-11-i) alapállapot sem segít. A '
+          'javítótáblák ellenőrzése ezeknél is fut.' % sum(1 for s in sorok if 'alapállapotban sem állt' in s.indok),
+          '- A `javítótáblában bent` jel adat-tény (a sor a javítótáblában áll), nem a megjelenítés mérése.',
           '- Az ítéletérték-megfeleltetés a `profilok.tsv`-ben áll; a `valószínű` és az egy kézzel látott tétel '
           '(`nem_igazolt`) mért, és csak akkor `bevitt`, ha minden réteg J.', '',
           '## 9. Kérdések a kapitánynak', '']
@@ -147,6 +160,42 @@ def fajl_sorszam(gyoker, jegy, mintak):
     return fajlok, db
 
 
+def proba_szakasz(ki_mappa, prov):
+    ut = os.path.join(ki_mappa, 'proba.tsv')
+    if not os.path.isfile(ut):
+        return []
+    ps = E.tsv_dict(ut)
+    e = sum(1 for p in ps if p['latszik_elotte'] == 'igen')
+    u = sum(1 for p in ps if p['latszik_utana'] == 'igen')
+    import proba
+    return ['', '## Próba: látja-e a számláló a független forrásból bent lévő javításokat?', '',
+            prov % 'proba.tsv: a javító commitok diffjéből vett %d sor (mag 11), közte 2 kontroll' % len(ps), '',
+            '**%d sorból a javítás előtt %d, utána %d látszik a vártnak megfelelően.** Az adatállapot a próbánál rögzített '
+            '(`%s`). „Látszik”: a kulcs legjobb osztálya a várt vagy jobb; a kontrolloknál pontosan a várt (nincs bent).'
+            % (len(ps), e, u, proba.PROBA_ALLAPOT), '',
+            'A felismerési hibák okai: (1) az adatban bent lévő, de nem mérhető megjelenítésű javítás „hiányzó” volt; (2) a '
+            'javítótáblás javítás „nincs bevíve” lett, ha a cikk rétege nem volt mérhető; (3) a `mar_kezelt` sorok '
+            'mérés nélkül maradtak ki; (4) a kettőzött könyvnevű `ma` (`Dan Dan 3:28`) „nem teljes hivatkozás” volt.', ''] \
+        + tabla(['lánc', 'Strong', 'ma', 'helyes', 'előtte', 'utána', 'bizonyíték'],
+                [[p['lanc'] + (' (kontroll)' if p['jelleg'] == 'kontroll' else ''), p['strong'], p['ma'], p['helyes'],
+                  p['elotte'], p['utana'], p['bizonyitek']] for p in ps])
+
+
+def gyujto_szakasz(ki_mappa, prov):
+    ut = os.path.join(ki_mappa, 'gyujto.tsv')
+    if not os.path.isfile(ut):
+        return []
+    with open(ut, encoding='utf-8') as f:
+        fej = f.readline().lstrip('# ').strip()
+    gs = E.tsv_dict(ut)
+    at = collections.Counter(('%s/%s' % (g['fo_osztaly'], g['fo_ok']), '%s/%s' % (g['gyujto_osztaly'], g['gyujto_ok']))
+                             for g in gs)
+    return ['', '## Gyűjtőág (külön; a fő szám a main-é)', '',
+            'A versszámozás-lánc (KI23.13) csak a gyűjtőágon van. A BDB-láncok mérendő sorai ott is mérve: %s. A lánc '
+            'saját ítélettáblája (`naplok/BEOLVASZTAS/versszam/itelet.tsv`) nincs a mainen, nincs elszámolva.' % fej, ''] \
+        + tabla(['osztály a mainen', 'osztály a gyűjtőágon', 'sor'], [[a, b, n] for (a, b), n in at.most_common()])
+
+
 def kerdesek(gyoker, sorok, jegy):
     import re
     nem_ig = collections.Counter(s.tabla for s in sorok if s.osztaly == 'kimaradt' and s.alfaj == 'nem_igazolt')
@@ -159,7 +208,16 @@ def kerdesek(gyoker, sorok, jegy):
     jm = fajl_sorszam(gyoker, jegy, ['JELOLTEK_RETRO', 'jelolt_sorok', 'N14_hamart', 'T1_TEREMT', 'adat/jeloltek'])
     f172 = fajl_sorszam(gyoker, jegy, ['f172/'])
     reszben = sum(1 for s in sorok if s.osztaly == 'hianyzo' and s.alfaj == 'reszben')
-    adat_jo = sum(1 for s in sorok if s.osztaly == 'hianyzo' and s.alfaj == 'nem_merheto' and s.adat == 'J')
+    adat_jo = sum(1 for s in sorok if s.osztaly == 'bevitt' and s.alfaj == E.ADATBAN)
+    import elemzo
+    tanu_konyv = []
+    ut = os.path.join(gyoker, 'naplok/TANU_meres/igehely.tsv')
+    for r in (E.tsv_dict(ut) if os.path.isfile(ut) else []):
+        a, m = elemzo.cel_hivatkozas(r['angol_alak']), elemzo.cel_hivatkozas(r['regi'])
+        if a and m and a[0][0] != m[0][0]:
+            tanu_konyv.append(r['strong'])
+    maqaf = sum(1 for s in sorok if s.tabla.endswith('szorend.tsv') and 'alapállapotban sem állt' in s.indok)
+    bent_el = sum(1 for s in sorok if s.alfaj == 'ellentmondas' and E.bent_de_kimaradt(s))
     return [
         '1. **Hatókör — új motívumadat átnézése** (F178/F194/F239_U1b, %d tábla, %d sor) és **motívum-jelöltdöntés** (%d tábla, '
         '%d sor) kizárva: nem hibajavítás-ítélet. Kell-e ezekre is „ítélet → adat” elszámolás?' % (mf + jm),
@@ -169,7 +227,8 @@ def kerdesek(gyoker, sorok, jegy):
         'kéttanús szabálya; a terv KU17.1-re sorolja. Jó ez így?' % val,
         '4. **Ellentmondások**: %d korábban `hiba` BDB-sort egy későbbi ítélet cáfol vagy vitat (kimaradt: `ellentmondas`); '
         'ezen felül a kéttanús tábla %d `gyanus_magyar` sora maga is `ellentmondas` (a terv szerint a magyar javítást '
-        '„vissza” kell állítani). Ezek a KI23.5 hatókörében vannak-e?' % (ell, tm),
+        '„vissza” kell állítani). Az `ellentmondas` sorok közül %d javítása már bent van (javítótáblában vagy adatban). Ezek '
+        'a KI23.5 hatókörében vannak-e?' % (ell, tm, bent_el),
         '5. **Nincs mérő**: pontcím (%d sor) és a számláló-ítéletek (%d sor) elszámolatlan „nem mérhető”. Kell-e '
         'pontcím-mérő a KI22.2-be, vagy a KI26.1 kapu kivételt kap a lap/sor-szintű ítéletekre? A kapu különben '
         'ezeken bukik.' % (pont, szam),
@@ -181,9 +240,13 @@ def kerdesek(gyoker, sorok, jegy):
         '8. **`l12_sorok.tsv`** ítéletoszlop nélkül: a JELENTES 38 írható betűcseréjét valakinek soronként meg kell '
         'jelölnie, mielőtt elszámolható.',
         '9. **Mit jelentsen a KI26.1-ben a „be nem vitt”?** A javítások a nyers angol adattáblát nem írják át, ezért a '
-        'javítórétegben bent lévő tétel `részben` (%d sor), és `bevitt` adatjavítás gyakorlatilag nincs. A `részben` '
-        'elfogadott állapot-e, vagy a nyers réteg javítása a cél?' % reszben,
-        '10. **Adat jó, megjelenítés nem mért**: %d sorban az adattábla már a javított értéket tartalmazza (glossza, '
-        'Károli-lemma, versmegfeleltetés, B81), de nincs mérő a cikkre és az olvasóra, ezért `nem_merheto`. Kell-e mérő, '
-        'vagy elég az adat-ellenőrzés?' % adat_jo,
+        'javítórétegben bent lévő tétel `részben` (%d sor). A `részben` elfogadott állapot-e, vagy a nyers réteg javítása '
+        'a cél?' % reszben,
+        '10. **Adatban bent, megjelenítés nem mért**: %d sor. Kell-e mérő ezekre, vagy a KI26.1 elfogadja az alfajt?'
+        % adat_jo,
+        '11. **A `TANU_meres/igehely.tsv` `regi` oszlopa %d sorban más könyvet ír, mint az `angol_alak`** (%s; pl. '
+        'Lam helyett Jób). Itt az elszámolás az angol alakot használja; a KI23.5 ne a `regi` oszlopot keresse.'
+        % (len(tanu_konyv), ', '.join(sorted(set(tanu_konyv)))),
+        '12. **A mérő nem látja a maqafos héber `ma` alakot** a nyers BDB-ben (%d szórend-sor H): a KI22.2 mérőjének '
+        'javítása kell-e?' % maqaf,
     ]

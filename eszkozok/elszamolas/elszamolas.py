@@ -238,6 +238,17 @@ def fuggveny(nev, sor, ctx, extra):
     if nev == 'vers_eltolas':                        # a KJV-megfelelő a Károli-számmal azonos-e
         k, j = sor.get('igehely_karoli', '').rsplit(' ', 1)[-1], sor.get('itelet_kjv', '').strip()
         return 'nincs' if not j else 'azonos' if j == k else 'eltolt'
+    if nev == 'ki223':                        # KI22.3: a kulcs összes olvasata együtt
+        if sor.get('ok_id') != 'SECE-HEBER-BETUCSERE':
+            return 'homonim'                  # a két homonim-sor egyike sem igazolt (JELOLT_ITELET/README.md)
+        kezek = [r for r in ctx.tabla('naplok/JELOLT_ITELET/sece_itelet.tsv') if r['kulcs'] == sor['kulcs']]
+        if any(r['itelet'] == 'nem_hiba' for r in kezek):
+            return 'kez_nem_hiba'
+        if any(r['itelet'] != 'hiba' for r in kezek):
+            return 'nyitott'
+        if len(kezek) < 2 or len({r['javaslat'] for r in kezek}) != 1:
+            return 'nincs_egyezes'
+        return 'ketszer_hiba'
     if nev == 'sece_helyes':
         v = ctx.sece_javitott(extra.get('strong', ''), extra.get('ma', ''))
         if v:
@@ -608,7 +619,7 @@ def hely_vagy_ok(s):
         return None, str(e)[:120]
 
 
-def negyreteg_meres(sorok, allapot_nev='munkafa', adag=400, naplo=None):
+def negyreteg_meres(sorok, allapot_nev='munkafa', adag=400, naplo=None, mert_gyoker=None):
     """{sor-azonosító: ([4 ítélet], indok)} a mérendő sorokra; a mérő a KI22.2 (teszt_azonossag.mero, itelet.ertekel)."""
     import allapot
     import teszt_azonossag as TA
@@ -624,8 +635,9 @@ def negyreteg_meres(sorok, allapot_nev='munkafa', adag=400, naplo=None):
             helyek.append((s, h))
     strongok = sorted({(h.szotar, h.strong) for _s, h in helyek})
     alap_gy = allapot.gyoker(TA.ALAP_ALLAPOT)
-    mert_gy = allapot.gyoker(allapot_nev)
-    azonos = allapot_nev != 'munkafa' and allapot.teljes_sha(allapot_nev) == allapot.teljes_sha(TA.ALAP_ALLAPOT)
+    mert_gy = mert_gyoker or allapot.gyoker(allapot_nev)
+    azonos = not mert_gyoker and allapot_nev != 'munkafa' \
+        and allapot.teljes_sha(allapot_nev) == allapot.teljes_sha(TA.ALAP_ALLAPOT)
     for i in range(0, len(strongok), adag):
         t0 = time.time()
         resz = set(strongok[i:i + adag])
@@ -744,6 +756,45 @@ def szamol(gyoker, jegyzek_sorok, prof, mero=None, ctx=None):
     mert = (mero or negyreteg_meres)(sorok)
     rangsorol(sorok, mert)
     return sorok
+
+
+# --- a gyűjtőág fáján (csak összevetés; a fő szám a mért fáé) ---
+def gyujto_fa(ref):
+    """A mérőnek kellő fájlok és a naplok/BEOLVASZTAS/ (ott a héber–Károli párosítás igazolt üres sorai) a `ref`
+    commitból egy ideiglenes mappába."""
+    import io
+    import tarfile
+    import tempfile
+    import fnmatch
+    import allapot
+    sha = allapot.teljes_sha(ref)
+    fajlok = subprocess.run(['git', '-C', REPO, '-c', 'core.quotepath=off', 'ls-tree', '-r', '--name-only', sha],
+                            capture_output=True, check=True).stdout.decode('utf-8').split('\n')
+    mintak = [m for m in list(allapot.MINTAK) + ['naplok/BEOLVASZTAS']
+              if any(f == m or f.startswith(m + '/') or fnmatch.fnmatchcase(f, m) for f in fajlok)]
+    d = tempfile.mkdtemp(prefix='elszamolas_gyujto_')
+    tar = subprocess.run(['git', '-C', REPO, 'archive', '--format=tar', sha, '--'] + mintak, capture_output=True,
+                         check=True).stdout
+    with tarfile.open(fileobj=io.BytesIO(tar)) as t:
+        t.extractall(d, filter='data')
+    return d, sha
+
+
+def gyujto_meres(sorok, jegyzek_sorok, prof, ref, naplo=None):
+    """A BDB-láncok mérendő sorai a `ref` fáján; (sha, [(sor, gyűjtőági osztály, alfaj, rétegek)])."""
+    import shutil
+    d, sha = gyujto_fa(ref)
+    try:
+        ctx = Kornyezet(REPO)
+        uj = beolvasas(REPO, jegyzek_sorok, prof, ctx)
+        uj = [s for s in uj if s.lanc in ('bdb_igehely', 'bdb_szorend') and s.fajta in MERT_FAJTA]
+        gctx = Kornyezet(d)
+        javitoreteg_merj(uj, gctx)
+        rangsorol(uj, negyreteg_meres(uj, naplo=naplo, mert_gyoker=d))
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+    fo = {s.azon(): s for s in sorok}
+    return sha, [(fo[s.azon()], s) for s in uj]
 
 
 # --- jegyzék-ellenőrzés ---
@@ -918,6 +969,7 @@ def main(argv=None):
     p.add_argument('--profilok', default=os.path.join(ITT, 'profilok.tsv'))
     p.add_argument('--ki', help='kimeneti mappa (alap: %s)' % KI_MAPPA)
     p.add_argument('--helyi', metavar='MAPPA', help='a helyi, követetlen fájlok is (csak név és darab kerül a repóba)')
+    p.add_argument('--gyujto', metavar='REF', help='a BDB-sorok összevetése egy másik ág fáján (külön kimenet)')
     a = p.parse_args(argv)
     jegy, prof = jegyzek(a.jegyzek), profilok(a.profilok)
     hibak = jegyzek_hibak(a.gyoker, jegy, prof)
@@ -935,6 +987,16 @@ def main(argv=None):
     if a.helyi:
         import helyi
         helyi.futtat(a.helyi, a.gyoker, jegy, prof, ctx, ki)
+    if a.gyujto:
+        sha, parok = gyujto_meres(sorok, jegy, prof, a.gyujto, naplo=lambda m: print(m, flush=True))
+        elter = [[f.tabla, cella(f.sorkulcs()), f.osztaly, f.alfaj] + list(f.retegek) + [g.osztaly, g.alfaj]
+                 + list(g.retegek) for f, g in parok if (f.osztaly, f.alfaj) != (g.osztaly, g.alfaj)]
+        ir_tsv(os.path.join(ki, 'gyujto.tsv'), [
+            ['# gyűjtőág: %s %s; mért sor: %d; eltérő osztályú: %d' % (a.gyujto, sha[:9], len(parok), len(elter))],
+            ['tabla', 'sorkulcs', 'fo_osztaly', 'fo_ok', 'fo_angol', 'fo_magyar', 'fo_cikk', 'fo_olvaso',
+             'gyujto_osztaly', 'gyujto_ok', 'gyujto_angol', 'gyujto_magyar', 'gyujto_cikk', 'gyujto_olvaso']] + elter)
+    import proba
+    proba.ir(os.path.join(ki, 'proba.tsv'), proba.merj(jegy, prof))
     import jelentes
     jelentes.ir(os.path.join(ki, 'JELENTES.md'), a.gyoker, sorok, jegy, ki)
     o = collections.Counter(s.osztaly for s in sorok)
