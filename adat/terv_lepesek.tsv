@@ -83,7 +83,7 @@ szal	lepes	leiras	allapot	hivatkozas	sorrend	fugg	kesz_merce	szerep
 241	KI24	Tanúval igazolt javaslatok a küszöbös cikkek szavaira, majd az adat egy merge-ben a mainre.	nyitott				a két cikk szavain az L11, L12, BDB-VERSHIV, THAYER-OCR 0 vagy igazolt kivétel	gazda
 241	KI25	A két kiadandó cikken látszó régi generátor-tételek.	nyitott				a KI22.7 listájáról 0 látszik	gazda
 241	KI26	Zárás: kapuk, üres táblák törlése, generátor és próza a mainre, jelentés, végső mérés.	nyitott				javítótábla 0; a próbasértés bukik; a --ki18-kapu 0-val lép ki	gazda
-241	KU15	Versszámozás: 892 eltérés, 547 kézi és 93 azonossági sor.	nyitott		kiadas_utan	KI21	igazolatlan sor 0	gazda
+241	KU15	A versszámozás maradéka a KI23.13 után (D60).	nyitott		kiadas_utan	KI21	igazolatlan sor 0	gazda
 241	KU16	A Károli-szótövező maradéka.	nyitott		kiadas_utan	KU15	1004 → 0 vagy név szerint nyitott	gazda
 241	KU19	A többi adatlánc: TBESG, TBESH, LXX, kiejtés, TIPNR, Nave, SECE-maradék.	nyitott		kiadas_utan	KU16	láncanként számláló és elszámolt maradék	gazda
 241	KU17	A tanú által el nem döntött jelöltek, zárójelek, kieső elemek.	nyitott		kiadas_utan	KU19	minden jelölt javítva, elvetve vagy nyitott a megnézett tanúkkal	gazda

@@ -503,7 +503,7 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Elfogadva** (szó szerint: „Igen, elfogadom a tervet, mehet a repóba”): `naplok/F241_EGYADAT_TERV_2026-12-22.md`; a bemenete a szerkesztő mondataival: `naplok/F241_EGYADAT_BEMENET_2026-12-22.md`. Lépések: KI22–KI26 a kiadás előtt, KU15–KU20 utána.
 - **A cél:** „Ne legyen rossz adatom. Ne legyen rosz adat a motuvum cikken. Ne ezernyi javitóréteget kelljen karban tartani.” Cikkre szabott réteg nincs. A réteg technikai módja nem szerkesztői kérdés; a terv az adatba írást választja.
 - **Sorrend, állandó szabály:** előbb az adat, a próza utána („ezért kellene először az adatott javitani, mert változik és hibás lesz a próza”; „mert mindig igaz lesz”). Átolvasandó lap egyszer, a teljes adatváltozás után („De ne generáljuk újra és újra ellenúrizendő lapokat, mig az adatváltozás végig nem megy”). A #1349 ezért nem olvad be.
-- **Tanú:** szkennelt szövegből nem javítunk („Ettől nem javulás várható hanem rosszabb adatminőség”). Adatba csak két független tanúval igazolt csere írható, az egyik szerkesztett adat; láncanként minőségőr. (Pontosítva: D59.)
+- **Tanú:** szkennelt szövegből nem javítunk („Ettől nem javulás várható hanem rosszabb adatminőség”). Adatba csak két független tanúval igazolt csere írható, az egyik szerkesztett adat; láncanként minőségőr. (Pontosítva: D59, D62.)
 - **A tervhez tartozó döntések** („ezek elfogadva”): az első Workflow-próba a KI22.3 (a szűkítés után kb. 4,3 USD listaáron, előfizetésből; a futást taskonként a szerkesztő hagyja jóvá); a pótolhatatlan kieső szó hiánya látszik, a szövege mintával a szerkesztőé; a mű saját, bizonyított tévedését jelöljük; a versszámozás a kiadás után; fizetős külső visszakövetés most nincs.
 - **Merge-út:** közös gyűjtőág („ha nincs jobb”; a tervező mérése szerint nincs), a mainre két nagy PR.
 - **Ütemezés:** „közben az ütemező kapjon eslőbséget”: a KU12.6, KU12.7 és KU14.1 a kiadás elé kerül; a tervsorok a KU14.1 új oszlopa után mennek a tasktáblába, a végrehajtás akkor indul.
@@ -530,6 +530,34 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Döntés** (szó szerint: „mehet igy”; a jóváhagyott javaslat: „a géppel újraszámolható, tisztán alaki javítások bemehetnek-e tanú nélkül (én ezt javaslom), miközben a tartalmi cserékhez továbbra is két tanú kell”): a géppel újraszámolható, tisztán alaki javítás (például névalak, idézőjel) tanú nélkül bemehet az adatba, külön osztályként; a tartalmi cseréhez továbbra is két független tanú kell, az egyik szerkesztett adat. A D56 tanú-pontját ennyiben pontosítja.
 - **Végrehajtás:** a KI23.1 követő PR-ja építi be a közös beolvasztóba: zárt szabálylista, a beolvasztó maga számolja újra a cserét; a kétséges szabály tartalminak számít. A Thayer 3866 cseréjének besorolása ebből jön (KI23.10, KI23.4).
 - **Keret** (szó szerint, a „90% fölött új szál nem indul” sorra: „indulhat , tudom majd resetelni a keretet”): a heti 90%-os indítási korlát megszűnt; a KI23.9, a KI23.10 és a KI23.3 várakozó módban indul.
+
+### D60 — versszámozás a kiadás előtt, és a kötegelt írás kisebb csomagja (a szerkesztő, 2026-12-22)
+- **Döntés** (szó szerint, a hiányos Károli–héber versmegfeleltető táblára: „ezt is fel kell venni ebbe a javitó körbe”; a kötegelésről: „te dem kell visszairni mindnet egyszerre , kötegelve is mehet”; a tervező bevonására: „A tervező agánsnek is küld el véleményezésre , mert változtat atervben”; a kérdésre, hogy mehet-e a tervező kisebb csomagja a versszámozással: „Mehet”). A tervező véleménye változtatás nélkül: `naplok/F241_VERSSZAMOZAS_ES_KOTEG_velemeny_2026-12-22.md`.
+- **Versszámozás:** a terv 5. döntése (versszámozás a kiadás után) megszűnt; a KI23.13 a KI23.9 elé kerül, a KU15.1 a maradéké. Két tanú: a KJV Strong-szavai és a TAHOT; a Macula Károli-oszlopa nem független tanú, mert részben ebből a hiányos táblából készült. A Károli–Strong adat a JOHD-beküldésig nem változik.
+- **Kötegelt írás, a kisebb csomag:** új task a KI23.12 (visszavonás későbbi lánc után is, a forráscella hash-e a csere-listában); a KI23.11 előrébb kerül (a KI22.3 és a KI23.2 után); a KI23.10 csak a KI22.1-re vár.
+- **Gyűjtőág:** `claude/f241-egyadat-gyujto`; a lapbemenetet író láncok ide mennek, az eszköz- és naplótaskok a mainre.
+- **Nyitva, a KI23.3 előtt (a szerkesztőé):** az LSJ 292 szócikkének egyetlen tanúja a Perseus, a tábla saját forrása; visszaállítható-e belőle kivételként?
+
+### D61 — a Thayer-jelzések szabály szerinti besorolása (a szerkesztő, 2026-12-22)
+- **Döntés** (szó szerint, a kapitány javaslatára, „ezt a négy szabályt a Thayer-diagnózis (KI23.10) után, külön kis mérőtaskként érdemes felvenni”: „Menjen”). Előzmény: a szerkesztő kérdése: „De mintázat csak van benne?”.
+- **Végrehajtás:** új task a KI23.14 (a KI22.6 és a KI23.10 után); adatot nem ír, csak a jelzéseket sorolja be; a KI24.1 megvárja.
+- **A kapitány gyors mérése** (tájékoztató; a számokat a KI23.14 méri újra): 4056 hely az LXX-ben igazolt; 343 zsoltárhely egy zsoltárral későbbi számon igazolt; 638 hely a TAGNT-ben nem szereplő Strong-számú szócikké; 446 hely szomszéd versben áll (ennek kb. a fele véletlen is lehet). A görög alakokra szabály nem dönt, ott tanú kell.
+
+### D62 — mért módszer mint tanú, és a BDB közvetett tanúi (a szerkesztő, 2026-12-22)
+- **Döntés** (szó szerint; a BDB eldöntetlen helyeire, a kérdésre, hogy elég-e a közvetett tanú, ahol más nem dönt: „elég”; a Thayer kiesett igehelyeinek 98%-os visszakövetésére: „ha 98% elér ez "smoke-visszakövetés" szerintem elfogadhatjuk atnúnak”; a kérdésre: „A 98%-ot elérő módszer egyedül is elég ennél a két csoportnál?” (a Thayer 151 kiesett igehelye; a Sefaria BDB-szövege, 2612 sor): „elég”; utána, a Thayer 15 pótolható igehelyéről: „Maradjon nyitva”). A D56 tanú-pontját és a D59-et ennyiben pontosítja.
+- **A szabály** (a kapitány megfogalmazása a fenti mondatok alapján):
+  1. **Mért tanú:** egy gépi visszakövető módszer tanúnak számít, ha a mért találati aránya legalább 98%, a javítandókkal azonos fajtájú, ismert jó helyeken mérve, a teljes hozzáférhető anyagon (nem részmintán). A mérés, a darabszám és a szkript a naplóban áll; a módszer neve és aránya soronként a tanú-mezőben.
+     **Egyedül is elég** a szerkesztő kimondott szavára a Sefaria BDB-szövegénél (2612 sor: 2592 szórend, 20 betűcsere); a többi feltétel (98% a teljes ép anyagon, vak minta, ellentmondásnál nyitva marad) itt is áll. Más táblára és hibafajtára a mért tanú alapból a két tanú egyike.
+     **A Thayer 151 kiesett igehelye mind nyitott, pótlás nincs** (az „elég” utáni pontosítás): a 151-ből csak 15 volna pótolható, és ezen a hiányfajtán a mért arány 13/15. A kapitány ebből vett szabálya: a 98% az írandó sorok fajtáján is teljesüljön, ne csak a teljes ép anyagon.
+  2. 98% alatti módszer magában nem tanú; két ilyen egyezése sem az, hacsak az egyező helyeken együtt mért arány el nem éri a 98%-ot.
+  3. Bármely más tanú ellentmondása kizár: a sor név szerint nyitott marad.
+  4. Írás előtt módszerenként legalább 50 soros vak minta, független ítélővel; 98% alatt a módszer kiesik.
+  5. Ahol a szöveg kikövetkeztetett (a forrásban semmi nem áll), a naplóban `kikovetkeztetett` jel; a lapon látszó jelölés szövege a szerkesztőé.
+  6. A TAHOT és a Macula a héber szöveg szavaira egy tanú (közös szöveg); a görög–héber párosításra kettő.
+  7. Alaki (D59) szabály, tanú nélkül: a Thayer `[ET]` jelének törlése (62 sor), és a BDB-ben a ׳ helye (8491 sor), ha a gép bájtra újraszámolja.
+- **A mérés** (`naplok/KOZVETETT_TANU_meres/JELENTES.md`): a 19 269 szórend-jelzésből 9038 valódi szórend-kérdés, 8619 csak a ׳ jel helye. Közvetett tanúval írható 4048 szórend, 408 (+44) igehely és 38 betűcsere; ebből két tanúval 1314 szórend, 408 igehely és 9 betűcsere. A tanúk ellentmondanak 128 szórendnél és 126 igehelynél; ezek nem íródnak be.
+- **A Sefaria BDB-szövege** a szerkesztő kimondott döntése szerint magában is elég tanú ennél a 2612 sornál, ha a vak minta igazolja; a mért tévedése ismert jó szórend-soron 44/13 681 = 0,32%. Ugyanannak a műnek másik gépi szövege: a gépi hibára tanú, a mű saját tévedésére nem.
+- **Végrehajtás:** KI23.12 (a tanúkapu), KI23.5 (BDB), KI23.4 (Thayer; a kiesett igehelyek név szerint nyitva).
 
 ## Nyitott kérdések
 
