@@ -12,9 +12,12 @@ A szabad lépést és az indító mezőket ez a szkript számolja (`.claude/comm
 Használat:
     python eszkozok/terv_futtat.py allapot [<szál>] [--mind] [--offline] [--json]
     python eszkozok/terv_futtat.py szabad  [<szál>] [--cimzett <session-id>] [--offline] [--json]
-    python eszkozok/terv_futtat.py kesz <szál> <task> [--alap <ref>] [--idokorlat <mp>]
+    python eszkozok/terv_futtat.py kesz <szál> <task> [--alap <ref>] [--idokorlat <mp>] [--pr N[,N]]
 
 A szál elhagyható: alapértéke az egyetlen szál, amelynek van nem kész, nem elvetett, szerepes sora (több: felsorolás, kilépés 2).
+
+A `kesz --pr N[,N]` a PR-ok diffjének uniójára és a merge-commit tiszta worktree-jére ítél (KU12.1); a `--merge SHA[,SHA]` ugyanez
+gh nélkül (tesztre).
 
 Kilépési kód: 0 siker; 2 hibás argumentum, ismeretlen szál vagy hibás tábla.
 Alapból csak a `szerep` mezővel bíró (gráfként kezelt) sorok látszanak; a régi sorok (üres szerep) csak `--mind`-del, és
@@ -26,9 +29,11 @@ import json
 import os
 import re
 import shlex
+import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
@@ -82,6 +87,18 @@ def _futtat(args, cwd, idokorlat=30):
 def gh_pr_allapot(szam, gyoker=GYOKER):
     """{'state', 'mergedAt', 'commits', 'updatedAt'} vagy None (a hívás hibázott)."""
     r = _futtat(['gh', 'pr', 'view', str(szam), '--json', 'state,mergedAt,commits,updatedAt'], gyoker)
+    if r is None or r[0] != 0:
+        return None
+    try:
+        adat = json.loads(r[1])
+    except ValueError:
+        return None
+    return adat if isinstance(adat, dict) else None
+
+
+def gh_pr_cel(szam, gyoker=GYOKER):
+    """{'state', 'mergeCommit', 'headRefOid'} vagy None (a hívás hibázott)."""
+    r = _futtat(['gh', 'pr', 'view', str(szam), '--json', 'state,mergeCommit,headRefOid'], gyoker)
     if r is None or r[0] != 0:
         return None
     try:
@@ -872,6 +889,156 @@ def ellenorzo_futtat(ellenorzo, gyoker, idokorlat):
     return str(p.returncode), ki.decode('utf-8', errors='replace')
 
 
+def irhatosag_itelet(utak, sajat, engedett):
+    """(a kimenet harmadik szegmense, mind írható-e): a változott utak halmaza a task írható fájljaihoz mérve."""
+    kivul = sorted(u for u in utak if not any(_ut_fedi(u, e) for e in engedett))
+    sajatban = [u for u in utak if any(_ut_fedi(u, e) for e in sajat)]
+    if kivul:
+        return 'írhatón kívül: %s' % ', '.join(kivul), False
+    if not sajatban:
+        return 'a saját írható fájl nem változott', False
+    return '%d változott fájl, mind írható' % len(utak), True
+
+
+def kesz_fa_hely():
+    """A tiszta ellenőrző-worktree szülőkönyvtára: TERV_KESZ_FA_HELY; Windowson, ha van, D:\\Claude\\Bible-Study\\_kesz_fa; különben a temp."""
+    kornyezet = os.environ.get('TERV_KESZ_FA_HELY')
+    if kornyezet:
+        return kornyezet
+    if os.name == 'nt' and os.path.isdir(r'D:\Claude\Bible-Study'):
+        return r'D:\Claude\Bible-Study\_kesz_fa'
+    return tempfile.gettempdir()
+
+
+def _van_commit(sha, gyoker):
+    r = _git(['cat-file', '-e', '%s^{commit}' % sha], gyoker)
+    return r is not None and r[0] == 0
+
+
+def _commit_hash(ref, gyoker):
+    r = _git(['rev-parse', '--verify', '-q', '%s^{commit}' % ref], gyoker)
+    return r[1].strip() if r is not None and r[0] == 0 and r[1].strip() else None
+
+
+def _szamok(ertek):
+    """Vesszős lista elemei, üres elemek nélkül."""
+    return [x.strip() for x in (ertek or '').split(',') if x.strip()]
+
+
+def kesz_celpontok(pr, merge, alap, gyoker):
+    """([(felirat, a diff két vége A, B, a mért fa commitja)], hibaüzenet): a `--pr` és `--merge` célpontjai.
+    A felirat a PR-szám vagy a merge SHA; hiba esetén az első elem None."""
+    celok = []   # (jelolo, A, B, fa_commit)
+    if merge:
+        for sha in _szamok(merge):
+            if not _van_commit(sha, gyoker):
+                return None, 'A merge-commit nem található: %s' % sha
+            teljes = _commit_hash(sha, gyoker)
+            szulo = _commit_hash('%s^1' % sha, gyoker)
+            if not teljes or not szulo:
+                return None, 'A merge-commit nem olvasható: %s' % sha
+            celok.append((teljes, szulo, teljes, teljes))
+        return celok, None
+    for szam in _szamok(pr):
+        adat = gh_pr_cel(szam, gyoker)
+        if not isinstance(adat, dict):
+            return None, 'A PR #%s nem olvasható / lezárt, nem beolvadt' % szam
+        allapot = adat.get('state')
+        mc = adat.get('mergeCommit')
+        oid = mc.get('oid') if isinstance(mc, dict) else None
+        fej = adat.get('headRefOid')
+        if allapot == 'MERGED' and oid:
+            cel = oid
+        elif allapot == 'OPEN' and fej:
+            cel = fej
+        else:
+            return None, 'A PR #%s nem olvasható / lezárt, nem beolvadt' % szam
+        if not _van_commit(cel, gyoker):
+            _git(['fetch', '-q', 'origin', 'main', 'pull/%s/head' % szam], gyoker, idokorlat=300)
+            if not _van_commit(cel, gyoker):
+                return None, 'A PR #%s commitja helyben nincs meg: %s' % (szam, cel)
+        teljes = _commit_hash(cel, gyoker)
+        if allapot == 'MERGED':
+            a = _commit_hash('%s^1' % cel, gyoker)
+        else:
+            mb = _git(['merge-base', alap, cel], gyoker)
+            a = mb[1].strip() if mb is not None and mb[0] == 0 else None
+        if not teljes or not a:
+            return None, 'A PR #%s diffjének alapja nem oldható fel (alap: %s)' % (szam, alap)
+        celok.append((szam, a, teljes, teljes))
+    return celok, None
+
+
+def _fa_commit(celok, gyoker):
+    """A célpont-commit, amelynek minden más célpont-commit őse; None, ha nincs ilyen."""
+    for _j, _a, _b, c in celok:
+        if all(c == d or (lambda r: r is not None and r[0] == 0)(_git(['merge-base', '--is-ancestor', d, c], gyoker))
+               for _j2, _a2, _b2, d in celok):
+            return c
+    return None
+
+
+def kesz_pr_parancs(szal, task, alap, idokorlat, gyoker, pr, merge):
+    """A `kesz --pr` / `--merge` ág: a célpontok diffjeinek uniója és az ellenőrző a mért fa tiszta worktree-jében.
+    Kilépési kód: 0 KÉSZ, 1 NEM, 2 hiba."""
+    if not szal or not task:
+        print('A kesz parancs alakja: kesz <szál> <task>', file=sys.stderr)
+        return 2
+    try:
+        tabla = task_tabla_olvas(gyoker)
+    except TablaHiba as e:
+        print('Hibás tábla: %s' % e, file=sys.stderr)
+        return 2
+    sor = next((t for t in tabla if t['szal'] == szal and t['task'] == task), None)
+    if sor is None:
+        print('Ismeretlen task: %s %s' % (szal, task), file=sys.stderr)
+        return 2
+    celok, hiba = kesz_celpontok(pr, merge, alap, gyoker)
+    if celok is not None and not celok:
+        hiba = 'Nincs célpont: a --pr / --merge értéke üres'
+    if hiba:
+        print(hiba, file=sys.stderr)
+        return 2
+    utak = set()
+    for _j, a, b, _c in celok:
+        r = _git(['diff', '--name-only', '--no-renames', a, b], gyoker)
+        if r is None or r[0] != 0:
+            print('A diff nem olvasható: %s..%s' % (a[:7], b[:7]), file=sys.stderr)
+            return 2
+        utak.update(x.strip() for x in r[1].split('\n') if x.strip())
+    fa = _fa_commit(celok, gyoker)
+    if fa is None:
+        print('A PR-ok nem egy vonalon', file=sys.stderr)
+        return 2
+    harmadik, mind_irhato = irhatosag_itelet(utak, _ut_lista(sor['irhato']), engedett_utak(tabla, szal, sor))
+    hely = None
+    try:
+        szulo = kesz_fa_hely()
+        os.makedirs(szulo, exist_ok=True)
+        hely = tempfile.mkdtemp(prefix='kesz-', dir=szulo)
+        os.rmdir(hely)   # a `git worktree add` üres vagy nem létező célt kér
+        r = _git(['worktree', 'add', '--detach', hely, fa], gyoker, idokorlat=300)
+        if r is None or r[0] != 0:
+            print('A worktree nem hozható létre: %s' % hely, file=sys.stderr)
+            return 2
+        allapot, kimenet = ellenorzo_futtat(sor['ellenorzo'], hely, idokorlat)
+    finally:
+        if hely is not None:
+            _git(['worktree', 'remove', '--force', hely], gyoker, idokorlat=120)
+            if os.path.exists(hely):
+                shutil.rmtree(hely, ignore_errors=True)
+            _git(['worktree', 'prune'], gyoker)
+    if allapot != '0' and kimenet:   # bukáskor a kimenet utolsó 20 sora a stderr-re
+        print('\n'.join(kimenet.replace('\r\n', '\n').rstrip('\n').split('\n')[-20:]), file=sys.stderr)
+    kesz_ = allapot == '0' and mind_irhato
+    if merge:
+        veg = 'merge %s' % ','.join(j[:7] for j, _a, _b, _c in celok)
+    else:
+        veg = 'PR #%s' % ',#'.join(j for j, _a, _b, _c in celok)
+    print('%s %s %s · ellenőrző %s · %s · fa %s · %s' % ('KÉSZ' if kesz_ else 'NEM', szal, task, allapot, harmadik, fa[:7], veg))
+    return 0 if kesz_ else 1
+
+
 def kesz_parancs(szal, task, alap, idokorlat, gyoker):
     """A kesz parancs: az ellenőrző lefuttatása és a diff írhatósága. Kilépési kód: 0 KÉSZ, 1 NEM, 2 hiba."""
     if not szal or not task:
@@ -892,14 +1059,7 @@ def kesz_parancs(szal, task, alap, idokorlat, gyoker):
         return 2
     sajat = _ut_lista(sor['irhato'])
     engedett = engedett_utak(tabla, szal, sor)
-    kivul = sorted(u for u in utak if not any(_ut_fedi(u, e) for e in engedett))
-    sajatban = [u for u in utak if any(_ut_fedi(u, e) for e in sajat)]
-    if kivul:
-        harmadik, mind_irhato = 'írhatón kívül: %s' % ', '.join(kivul), False
-    elif not sajatban:
-        harmadik, mind_irhato = 'a saját írható fájl nem változott', False
-    else:
-        harmadik, mind_irhato = '%d változott fájl, mind írható' % len(utak), True
+    harmadik, mind_irhato = irhatosag_itelet(utak, sajat, engedett)
     allapot, kimenet = ellenorzo_futtat(sor['ellenorzo'], gyoker, idokorlat)
     if allapot != '0' and kimenet:   # bukáskor a kimenet utolsó 20 sora a stderr-re
         print('\n'.join(kimenet.replace('\r\n', '\n').rstrip('\n').split('\n')[-20:]), file=sys.stderr)
@@ -916,6 +1076,9 @@ def main(argv=None):
     ap.add_argument('task', nargs='?', default=None, help='a task azonosítója, lépés.n alakban (csak kesz)')
     ap.add_argument('--cimzett', default=None, help='a session-id, ahová a KÉRDÉS/ÁLLAPOT/KÉSZ megy (szabad)')
     ap.add_argument('--alap', default='origin/main', help='a diff alapja (kesz)')
+    ap.add_argument('--pr', default=None,
+                    help='PR-szám(ok) vesszővel; a mért diff a PR-ok diffjeinek uniója, az ellenőrző a merge-commit tiszta worktree-jében fut (kesz)')
+    ap.add_argument('--merge', default=None, help='tesztre: merge-commit SHA(-k) vesszővel (kesz, gh nélkül)')
     ap.add_argument('--idokorlat', type=int, default=900, help='az ellenőrző időkorlátja másodpercben (kesz)')
     ap.add_argument('--offline', action='store_true', help='nem hív gh-t és git-et')
     ap.add_argument('--json', action='store_true')
@@ -926,6 +1089,11 @@ def main(argv=None):
         a = ap.parse_args(argv)
     except SystemExit as e:
         return 2 if e.code else 0
+    if a.pr is not None and a.merge is not None:
+        print('A --pr és a --merge egymást kizárja', file=sys.stderr)
+        return 2
+    if a.parancs == 'kesz' and (a.pr is not None or a.merge is not None):
+        return kesz_pr_parancs(a.szal, a.task, a.alap, a.idokorlat, a.gyoker, a.pr, a.merge)
     if a.parancs == 'kesz':   # nem hív gh-t, nem fetchel, a táblát nem írja
         return kesz_parancs(a.szal, a.task, a.alap, a.idokorlat, a.gyoker)
     if a.szal is None:

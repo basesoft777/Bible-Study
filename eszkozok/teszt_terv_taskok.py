@@ -9,6 +9,7 @@ A tesztfájl a MÉRCE: a megvalósítás nem módosíthatja. Osztályok és tesz
                    T3c modell_effort/indok/régi fejléc (a mérce bővítése új követelményre: a szerkesztő, 2026-12-21:
                    „igen / ezzel teljes a terv”, F241 D53)
   KeszTeszt        T4 `kesz` KÉSZ, T5 `kesz` NEM
+  KeszPrTeszt      KU12.1: kesz --pr/--merge (beolvadt PR, nyitott PR, unió, írhatón kívül)
   SzabadTaskTeszt  T6 `szabad`: párhuzam-halmaz és task-szerződés
   ValtozatlanTeszt T7a task nélküli kimenet változatlan
 A T7b (élő kimenet-összevetés) és a T8 (meglévő tesztek) élőben, a kapitánynál fut.
@@ -386,6 +387,144 @@ class KeszTeszt(Gyokeres):
         kod, ki, hiba = self.kesz(g, 'KI10.9')
         self.assertEqual(kod, 2, (ki, hiba))
         self.assertEqual(ki, '')
+
+
+class KeszPrTeszt(KeszTeszt):
+    """KU12.1: `kesz --pr N[,N]` / `--merge SHA[,SHA]`: a célpontok diffjeinek uniója, az ellenőrző a mért fa tiszta worktree-jében."""
+
+    def setUp(self):
+        self.fahely = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.fahely, True)
+        regi = os.environ.get('TERV_KESZ_FA_HELY')
+        os.environ['TERV_KESZ_FA_HELY'] = self.fahely
+        if regi is None:
+            self.addCleanup(os.environ.pop, 'TERV_KESZ_FA_HELY', None)
+        else:
+            self.addCleanup(os.environ.__setitem__, 'TERV_KESZ_FA_HELY', regi)
+
+    def sha(self, g, ref='HEAD'):
+        return subprocess.check_output(['git', 'rev-parse', ref], cwd=g).decode().strip()
+
+    def beolvaszt(self, g, ag, *relutak):
+        """Ágon commitol, majd no-ff merge a main-re; a merge-commit SHA-ja."""
+        self.git(g, 'checkout', '-q', '-b', ag, 'main')
+        self.valtoztat(g, *relutak)
+        self.git(g, 'add', '-A')
+        self.git(g, 'commit', '-q', '-m', ag)
+        self.git(g, 'checkout', '-q', 'main')
+        self.git(g, 'merge', '-q', '--no-ff', '-m', 'merge ' + ag, ag)
+        return self.sha(g)
+
+    def gh_csere(self, adat):
+        orig = T.gh_pr_cel
+        T.gh_pr_cel = lambda szam, gyoker=T.GYOKER: adat.get(str(szam))
+        self.addCleanup(setattr, T, 'gh_pr_cel', orig)
+
+    def test_beolvadt_kesz(self):
+        g = self.repo()
+        s = self.beolvaszt(g, 'ag1', 'eszkozok/a.py', 'naplok/x.md')
+        self.valtoztat(g, 'adat/szemet.tsv', 'adat/hibaokok.tsv')   # követetlen és munkafa-változás: nem számít
+        kod, ki, hiba = self.kesz(g, 'KI10.1', '--merge', s)
+        self.assertEqual(kod, 0, (ki, hiba))
+        self.assertEqual(self.egy_sor(ki), 'KÉSZ 241 KI10.1 · ellenőrző 0 · 2 változott fájl, mind írható · fa %s · merge %s' % (s[:7], s[:7]))
+
+    def test_nem_irhato_nem(self):
+        g = self.repo()
+        s = self.beolvaszt(g, 'ag1', 'eszkozok/a.py', 'adat/hibaokok.tsv')
+        kod, ki, hiba = self.kesz(g, 'KI10.1', '--merge', s)
+        self.assertEqual(kod, 1, (ki, hiba))
+        self.assertIn('írhatón kívül: adat/hibaokok.tsv', self.egy_sor(ki))
+
+    def test_unio_es_mert_fa(self):
+        g = self.repo()
+        s1 = self.beolvaszt(g, 'ag1', 'eszkozok/a.py')
+        s2 = self.beolvaszt(g, 'ag2', 'adat/hibaokok.tsv')
+        kod, ki, hiba = self.kesz(g, 'KI10.1', '--merge', '%s,%s' % (s1, s2))
+        self.assertEqual(kod, 1, (ki, hiba))
+        sor = self.egy_sor(ki)
+        self.assertIn('írhatón kívül: adat/hibaokok.tsv', sor)
+        self.assertTrue(sor.endswith(' · fa %s · merge %s,%s' % (s2[:7], s1[:7], s2[:7])), sor)
+        kod, ki, hiba = self.kesz(g, 'KI10.1', '--merge', s1)
+        self.assertEqual(kod, 0, (ki, hiba))
+        # sorrendfüggetlen: a fa a leszármazott
+        kod, ki, hiba = self.kesz(g, 'KI10.1', '--merge', '%s,%s' % (s2, s1))
+        self.assertIn(' · fa %s · merge %s,%s' % (s2[:7], s2[:7], s1[:7]), ki)
+
+    def test_nem_egy_vonalon(self):
+        g = self.repo()
+        self.git(g, 'checkout', '-q', '-b', 'a1', 'main')
+        self.valtoztat(g, 'eszkozok/a.py')
+        self.git(g, 'add', '-A'); self.git(g, 'commit', '-q', '-m', 'a1')
+        self.git(g, 'checkout', '-q', 'main')
+        self.git(g, 'checkout', '-q', '-b', 'a2', 'main')
+        self.valtoztat(g, 'naplok/y.md')
+        self.git(g, 'add', '-A'); self.git(g, 'commit', '-q', '-m', 'a2')
+        self.git(g, 'checkout', '-q', 'main')
+        self.git(g, 'merge', '-q', '--no-ff', '-m', 'm1', 'a1')
+        s1 = self.sha(g)
+        self.git(g, 'reset', '-q', '--hard', 'HEAD^')
+        self.git(g, 'merge', '-q', '--no-ff', '-m', 'm2', 'a2')
+        s2 = self.sha(g)
+        kod, ki, hiba = self.kesz(g, 'KI10.1', '--merge', '%s,%s' % (s1, s2))
+        self.assertEqual(kod, 2, (ki, hiba))
+        self.assertIn('nem egy vonalon', hiba)
+
+    def test_ellenorzo_a_mert_fan_fut(self):
+        g = self.repo()
+        s = self.beolvaszt(g, 'ag1', 'eszkozok/a.py')
+        self.ir(g, 'ell_mod.txt', 'exit 3')   # ignorált: a worktree-ben nincs meg
+        kod, ki, hiba = self.kesz(g, 'KI10.1', '--merge', s)
+        self.assertEqual(kod, 0, (ki, hiba))
+        self.assertIn('ellenőrző 0', ki)
+        # ugyanez a régi úton (a munkafában) bukik
+        self.git(g, 'checkout', '-q', 'ag1')
+        kod, ki, hiba = self.kesz(g, 'KI10.1')
+        self.assertEqual(kod, 1, (ki, hiba))
+        self.assertIn('ellenőrző 3', ki)
+
+    def test_worktree_takaritas(self):
+        g = self.repo()
+        s = self.beolvaszt(g, 'ag1', 'eszkozok/a.py')
+        self.ir(g, 'ell_mod.txt', 'exit 3')
+        self.kesz(g, 'KI10.1', '--merge', s)
+        self.assertEqual(os.listdir(self.fahely), [])
+        lista = subprocess.check_output(['git', 'worktree', 'list', '--porcelain'], cwd=g).decode()
+        self.assertEqual(lista.count('worktree '), 1, lista)
+
+    def test_nyitott_pr(self):
+        g = self.repo()
+        self.git(g, 'checkout', '-q', '-b', 'nyitott', 'main')
+        self.valtoztat(g, 'eszkozok/a.py')
+        self.git(g, 'add', '-A'); self.git(g, 'commit', '-q', '-m', 'nyitott')
+        fej = self.sha(g)
+        self.git(g, 'checkout', '-q', 'main')
+        self.valtoztat(g, 'adat/hibaokok.tsv')   # a main közben írhatón kívül változik: nem számít
+        self.git(g, 'add', '-A'); self.git(g, 'commit', '-q', '-m', 'main halad')
+        self.gh_csere({'77': {'state': 'OPEN', 'headRefOid': fej, 'mergeCommit': None}})
+        kod, ki, hiba = self.kesz(g, 'KI10.1', '--pr', '77')
+        self.assertEqual(kod, 0, (ki, hiba))
+        sor = self.egy_sor(ki)
+        self.assertTrue(sor.endswith(' · fa %s · PR #77' % fej[:7]), sor)
+        self.assertIn('1 változott fájl, mind írható', sor)
+
+    def test_beolvadt_pr_es_lezart(self):
+        g = self.repo()
+        s = self.beolvaszt(g, 'ag1', 'eszkozok/a.py')
+        self.gh_csere({'78': {'state': 'MERGED', 'mergeCommit': {'oid': s}},
+                       '79': {'state': 'CLOSED', 'mergeCommit': None, 'headRefOid': s}})
+        kod, ki, hiba = self.kesz(g, 'KI10.1', '--pr', '78')
+        self.assertEqual(kod, 0, (ki, hiba))
+        self.assertTrue(self.egy_sor(ki).endswith(' · fa %s · PR #78' % s[:7]), ki)
+        kod, ki, hiba = self.kesz(g, 'KI10.1', '--pr', '79')
+        self.assertEqual((kod, ki), (2, ''))
+        self.assertIn('#79', hiba)
+        kod, ki, hiba = self.kesz(g, 'KI10.1', '--pr', '80')   # gh nem ad adatot
+        self.assertEqual((kod, ki), (2, ''))
+
+    def test_kizaras(self):
+        g = self.repo()
+        kod, ki, hiba = self.kesz(g, 'KI10.1', '--pr', '1', '--merge', 'x')
+        self.assertEqual((kod, ki), (2, ''))
 
 
 # ---------------------------------------------------------------------------
