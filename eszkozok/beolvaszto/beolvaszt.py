@@ -388,7 +388,8 @@ class Jegyzek:
         return self._index[nev]
 
     def _macula_gorog_strong(self, bontott):
-        """A Macula görög Strongjai a javítósegéden át (F240 L1): az ismert hibás címke nem lehet tanúság."""
+        """A Macula görög Strongjai a javítósegéden át (F240 L1). Az ismert hibás címke nem tanúság; a javított sem, mert a
+        javítósorok az LXX_OS-re támaszkodnak, tehát az LXX-tanútól nem függetlenek."""
         if self._lxx_jav is None:
             ut = os.path.join(GYOKER, 'eszkozok')
             if ut not in sys.path:
@@ -402,7 +403,9 @@ class Jegyzek:
         ki = []
         for fej, m in bontott:
             d = dict(zip(fej, m))
-            ki.append(LXJ.javit(d.get('gorog_lxx', ''), d.get('gorog_strong', ''), jt)[0])
+            strong, javitva = LXJ.javit(d.get('gorog_lxx', ''), d.get('gorog_strong', ''), jt)
+            if not javitva:
+                ki.append(strong)
         return ki
 
     def idezet_megvan(self, nev, hely, idezet):
@@ -1130,6 +1133,22 @@ def naplo_alapertelmezett(gyoker, lanc):
     return os.path.join(gyoker, *NAPLO_MAPPA.split('/'), lanc, 'naplo.tsv')
 
 
+def _csere_azonossag(s):
+    return s['tabla'], tuple(sorted(kulcs_bont(s['kulcs']).items())), s['mezo'], s['regi'], s['uj']
+
+
+def mar_beirt(gyoker, naplo, naplo_ut):
+    """{csere-azonosság: azon} minden élő cserére, ebben a naplóban és a többi lánc szabványos helyű naplójában."""
+    ki = {}
+    tobbi = glob.glob(os.path.join(glob.escape(gyoker), *NAPLO_MAPPA.split('/'), '*', 'naplo.tsv'))
+    for n in [naplo] + [Naplo.olvas(u) for u in sorted(tobbi) if not _azonos_ut(u, naplo_ut)]:
+        halott = {s['vonatkozik'] for s in n.sorok if s['fajta'] == 'visszavonas'}
+        for s in n.sorok:
+            if s['fajta'] == 'csere' and s['azon'] not in halott:
+                ki[_csere_azonossag(s)] = s['azon']
+    return ki
+
+
 def beolvaszt_keszit(gyoker, csere_ut, lanc, naplo_ut=None, alap=None, elutasitott_ut=None):
     if not _LANC_RX.fullmatch(lanc):
         raise Hiba('hibás láncnév: %r' % lanc)
@@ -1153,6 +1172,12 @@ def beolvaszt_keszit(gyoker, csere_ut, lanc, naplo_ut=None, alap=None, elutasito
             raise Hiba('az --alap eltér a meglévő napló alapjától (%s)' % naplo.alap)
     else:
         naplo = Naplo.uj(lanc, commit_sha(gyoker, alap or 'HEAD'))
+    beirt = mar_beirt(gyoker, naplo, naplo_ut)
+    for r in cserek:
+        if _csere_azonossag(r) in beirt:
+            raise Hiba('%s %s. sor: ez a csere már be van írva (%s). Ha a szöveg egy másik előfordulásáról van szó, a '
+                       '`regi` és az `uj` hosszabb környezettel adandó meg' % (
+                           os.path.basename(csere_ut), r['_sor'], beirt[_csere_azonossag(r)]))
     allapot, munka = _alapbol(gyoker, naplo, {r['tabla'] for r in cserek})
     uj_sorok, elutasitott = cserek_alkalmazasa(allapot, cserek, lanc, len(naplo.sorok) + 1, jegyzek,
                                               kapu=True, nev=os.path.basename(csere_ut))

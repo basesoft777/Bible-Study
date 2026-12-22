@@ -691,10 +691,10 @@ def test_m_tanu_oszlopok():
         _ir(g, 'konkordancia/Karoli_KH_MEK.tsv', [
             _sor('igehely', 'kapcsolodo', 'mek_alak', 'proveniencia'), _sor('Gen.1.1', 'Act.14.15', 'Csel. 14,15.', 'x')])
         j = B.Jegyzek.betolt(g)
-        # a Macula ismert hibás görög Strongja nem tanúság, a javított igen; javítótábla nélkül Hiba
+        # a Macula javítótáblás görög Strongja nem tanúság; javítótábla nélkül Hiba
         assert j.idezet_megvan('MACULA_HEBER', '1Móz 1:1', 'G0001')
-        assert j.idezet_megvan('MACULA_HEBER', '1Móz 1:3', 'G0071')
-        assert not j.idezet_megvan('MACULA_HEBER', '1Móz 1:3', 'G0033')
+        for strong in ('G0033', 'G0071'):          # a hibás és a javított címke sem (a javítás az LXX_OS-ből jön)
+            assert not j.idezet_megvan('MACULA_HEBER', '1Móz 1:3', strong), strong
         os.remove(jt)
         _hiba_varhato(lambda: B.Jegyzek.betolt(g).idezet_megvan('MACULA_HEBER', '1Móz 1:3', 'G0071'), 'javítótáblája')
         # összetett Strong: a tagja elfogadott, a töredéke nem; a kereszthivatkozás csak egészben
@@ -732,10 +732,23 @@ def test_t_ketszer_beadott_csere():
         kod, ki = beolvaszt(g, sor, '--ir')
         var(kod, ki, 2)
         assert 'már be van írva (l1-00001)' in ki and pillanat(g) == elotte, ki
-        # az `alfa` kétszer áll a cellában: a második előfordulás ugyanazzal a cserével külön javítható
-        var(*beolvaszt(g, [cs('alfa', 'alfa y', '1/2')], '--ir'))
-        var(*beolvaszt(g, [cs('alfa', 'alfa y', '2/2')], '--ir'))
-        assert cella(g, 'adat/forditasok.tsv', kulcs('G0001', 'sz1'), 'forditas_hu').count('alfa y') == 2
+        # ugyanaz a fájl másik láncnévvel sem megy be
+        kod, ki = cli(g, 'beolvaszt', csere_fajl(g, sor), '--lanc', 'l2', '--ir')
+        var(kod, ki, 2)
+        assert 'már be van írva (l1-00001)' in ki and pillanat(g) == elotte, ki
+        # az `alfa` kétszer áll a cellában: egy fájlban mindkettő javítható, külön beadásban csak környezettel
+        ketto = [cs('alfa', 'alfa y', '1/2'), cs('alfa', 'alfa y', '2/2')]
+        var(*beolvaszt(g, ketto, '--ir'))
+        szoveg = lambda: cella(g, 'adat/forditasok.tsv', kulcs('G0001', 'sz1'), 'forditas_hu')
+        assert szoveg().count('alfa y') == 2
+        var(*beolvaszt(g, ketto[1:], '--ir'), vart=2)
+        # egymásra épülő sorpár és a beírt–eredeti szöveg határára eső törlés: újra beadva megáll
+        for par in ([cs('gamma', 'gamma p'), cs('gamma p', 'gamma p q')], [cs('delta epsilon', 'delta')]):
+            var(*beolvaszt(g, par, '--ir'))
+            elotte = pillanat(g)
+            var(*beolvaszt(g, par, '--ir'), vart=2)
+            assert pillanat(g) == elotte
+        assert szoveg().count('gamma p q') == 1
         # visszavonás után ugyanaz a csere újra beadható
         var(*cli(g, 'visszavon', naplo_ut(g), 'l1-00001', '--indok', 'x', '--ir'))
         var(*beolvaszt(g, sor, '--ir'))
