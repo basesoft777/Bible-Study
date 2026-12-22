@@ -58,8 +58,10 @@ L11-SORREND (adat/bdb_forras_javitas.tsv: `heber_sorrend` / `jelolt_marad` sorok
   l11_kizart_elore.tsv; a repoban a gepi kizartak fajlja torolve). (5b) KIZARAS csak az EXPLICIT, kezzel igazolt lista
   (l11_kizart_kezi.tsv: kulcs, vers, miert): `בח ׳דבק` (2Kir 3:3), `׳וְשׁ אַרְצָה` (1Moz 38:9), `׳מש מטה` (Peld 15:24),
   `׳הש רים` (Jer 49:9) -- a sorrend a hivatkozott versben a lap sorrendje, csak a rovidites-jel (׳) csuszott el.
-  (6) A kulcslista fejlecebe rogzitett forras-sha-t a `lista_friss()` veti ossze a forrassal; elavulasnal a CLI
-  figyelmeztet es 3-as kilepesi kodot ad (a `talalatok` tiszta marad).
+  (6) KI22.8, levalasztas a javitotablakrol: a kulcslista ROGZITETT PILLANATKEP, a meres bemenete. Sem a `talalatok`,
+  sem a CLI nem olvassa a javitotablat, es nem veti ossze a listaval: adatvaltozas a mert szamot es a tesztet nem
+  erinti. A fejlec forras-sha-ja csak proveniencia. A listat adatlanc NEM irja (mero-fajl: az E56 F6 nem engedi egy
+  PR-ban a lapbemenettel); ujraepiteni mero-feladat (KI26.3): `--epit-l11`, atnevezett tablanal `--forras <ut>`.
   Kizart alpozitiv: (1) az `irasjel vagy sziglum a futamban` sorok (felsorolasok, pl. `שְׁמָא שֵׁם,`: a sorrend
   jelentestelen); (2) az egy szavas / egybetus rovidites-sorok (`׳א`, `׳י`); (3) minden kulcs, amely egy `javitva` sor
   javitott alakja vagy egy `valodi_sorrend` sor forras_alakja (ott a „megforditott” alak a helyes sorrend); (4) a
@@ -121,7 +123,7 @@ USZ-ONOMA (adat/lapgen_sablonok.tsv:622,917; eszkozok/lapgen/szamitas/szotari_ka
   szukitett mondat); `**név**` sor UJSZ-i igehellyel.
 
 Hasznalat: python eszkozok/ki16_szamlalo/adat.py --elonezet <mappa> [--lap HAMART-001 ...] [--tsv <ki>]
-           [--proba-ki15 <ki15_leletek.tsv>] | --epit-l11 (a kulcslista ujraepitese)
+           [--proba-ki15 <ki15_leletek.tsv>] | --epit-l11 [--forras <tsv>] (a kulcslista ujraepitese)
 """
 import argparse
 import hashlib
@@ -736,25 +738,6 @@ def forras_sha(forras=FORRAS_JAVITAS):
     return hashlib.sha256(adat_b).hexdigest()[:12]
 
 
-_SHA_FEJ = re.compile(r'bdb_forras_javitas\.tsv@([0-9a-f]{12})')
-
-
-def lista_friss(lista=L11_LISTA, forras=FORRAS_JAVITAS):
-    """(friss, uzenet): a kulcslista fejlecebe rogzitett sha egyezik-e a forrassal. A `talalatok` ettol fuggetlen (tiszta);
-    a CLI kiirja a figyelmeztetest, es nem 0-val lep ki, ha a lista elavult (ujraepites: --epit-l11)."""
-    if not os.path.isfile(lista):
-        return False, 'hianyzik az L11 kulcslista: %s' % lista
-    with open(lista, encoding='utf-8') as f:
-        m = _SHA_FEJ.search(f.readline())
-    if not m:
-        return False, 'az L11 kulcslista fejlecebol hianyzik a forras sha-ja'
-    mostani = forras_sha(forras)
-    if m.group(1) != mostani:
-        return False, ('az L11 kulcslista elavult: a fejlecben %s, a(z) %s mostani sha-ja %s; futtasd: python '
-                       'eszkozok/ki16_szamlalo/adat.py --epit-l11' % (m.group(1), os.path.basename(forras), mostani))
-    return True, 'az L11 kulcslista friss (%s)' % mostani
-
-
 def _norm_betuk(t):
     """Csak heber betuk (NFD-ben, a pontok nelkul); ד -> ר (mint a kulcs). A vegso alakot es a פ/מ-t SZANDEKOSAN nem vonja
     ossze: a szukitett illesztes ne illeszkedjen veletlenul (pl. a `המ` rovidites a `הם` morfemara)."""
@@ -997,15 +980,20 @@ def epit_l11(forras=FORRAS_JAVITAS, ki=L11_LISTA, elore=None, kezi=None, kizar_e
             if kj != k:
                 felvesz(kj, strong, sorszam, oszt, forras_k=k)
     sha = forras_sha(forras)
+    forras_nev = os.path.abspath(forras)
+    if forras_nev.startswith(REPO + os.sep):      # repon beluli forras: a repohoz viszonyitott ut; kivul: csak a fajlnev
+        forras_nev = os.path.relpath(forras_nev, REPO).replace(os.sep, '/')
+    else:
+        forras_nev = os.path.basename(forras_nev)
     os.makedirs(os.path.dirname(ki), exist_ok=True)
     with open(ki, 'w', encoding='utf-8', newline='\n') as f:
         f.write('# KI16.2: az L11-SORREND rogzitett kulcslistaja (a generalo: eszkozok/ki16_szamlalo/adat.py --epit-l11). '
-                'Forras: adat/bdb_forras_javitas.tsv@%s (sha256 az elso 12 hex, sorveg-normalizalva), `heber_sorrend` / '
+                'Forras: %s@%s (sha256 az elso 12 hex, sorveg-normalizalva), `heber_sorrend` / '
                 '`jelolt_marad` es `valodi_sorrend` sorok (KI16.7-M: a szoszintu `javitva` cserek utan is; a valodi_sorrend '
                 'tanu-versevel; az irasjeles futamok `irasjel` osztalyban); >= 2 szo; kizarva: egybetus rovidites, a '
                 'javitva sorok javitott alakja, es a kulcsok, amelyek a hivatkozott TAHOT-versben a lap sorrendjeben allnak '
                 '(l11_kizart_elore.tsv). Kulcs = csontvaz (magan- es kozjel, maqaf, rafe nelkul, D -> R osszevonva). '
-                'Kezzel nem szerkesztendo.\n' % sha)
+                'Kezzel nem szerkesztendo.\n' % (forras_nev, sha))
         f.write('kulcs\tstrong\tsorszam\toszt\tkivetel_vers\n')
         for k in sorted(kulcsok):
             f.write('\t'.join((k,) + kulcsok[k]) + '\n')
@@ -1082,7 +1070,9 @@ def main(argv=None):
     ap.add_argument('--tsv', help='a talalatok TSV-je: lap, sor, ok_id, idezet')
     ap.add_argument('--proba-ki15', help='a vizsgalista (ki15_leletek.tsv): MEGTALALT / ALNEGATIV')
     ap.add_argument('--ok', help='csak ennek az oknak a sorai és összege (az utolsó kiírt egész az ok összege a vizsgált lapokon); ismeretlen azonosítóra hibával (2) áll meg; a --proba-ki15-tel együtt tiltott (2)')
-    ap.add_argument('--epit-l11', action='store_true', help='az L11 kulcslista ujraepitese az adat/bdb_forras_javitas.tsv-bol')
+    ap.add_argument('--epit-l11', action='store_true',
+                    help='az L11 kulcslista ujraepitese (mero-feladat, KI26.3; adatlanc nem futtatja)')
+    ap.add_argument('--forras', help='az --epit-l11 forrastablaja (alap: adat/bdb_forras_javitas.tsv)')
     ap.add_argument('--kizar-elore', action='store_true',
                     help='az --epit-l11-hez: a gepi „elore allo” kizaras (alapbol KI; mert hibaarany a modulfejben)')
     a = ap.parse_args(argv)
@@ -1091,8 +1081,10 @@ def main(argv=None):
     if a.ok is not None and a.ok not in OK_IDK:
         print('HIBA: ismeretlen ok: %s (a modul okai: %s)' % (a.ok, ', '.join(OK_IDK)), file=sys.stderr)
         return 2
+    if a.forras and not a.epit_l11:
+        ap.error('a --forras csak az --epit-l11-gyel használható')
     if a.epit_l11:
-        n, kiesett, kezi = epit_l11(kizar_elore=a.kizar_elore)
+        n, kiesett, kezi = epit_l11(a.forras or FORRAS_JAVITAS, L11_LISTA, kizar_elore=a.kizar_elore)
         print('L11 kulcsok: %d (gepi elore-kizaras: %d%s; kezi kizaras: %d) -> %s'
               % (n, kiesett, '' if a.kizar_elore else ' (alapbol ki)', kezi, os.path.relpath(L11_LISTA, REPO)))
         return 0
@@ -1129,10 +1121,6 @@ def main(argv=None):
                                               ('\t' + megj) if megj else ''))
         print('PROBA\t%d sor\t%s' % (len(ered), 'MIND MEGTALÁLT' if mind else 'VAN ÁLNEGATÍV'))
         rc = 0 if mind else 1
-    friss, uzenet = lista_friss()
-    if not friss:
-        print('FIGYELMEZTETES: %s' % uzenet, file=sys.stderr)
-        rc = rc or 3
     return rc
 
 
