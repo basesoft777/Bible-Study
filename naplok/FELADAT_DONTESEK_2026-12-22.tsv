@@ -1,24 +1,677 @@
-# A szétszórt nyitott feladatok szerkesztői döntései (2026-12-22); alap: dad5838965f409ac01ca61256988411f99e0393b; forrás: a szerkesztő választása a döntési lapon, ill. „Igen. A táblában lévő ajánlásokat elfogadtam” (chat) a hat átnézett tételre
+# A szétszórt nyitott feladatok szerkesztői döntései (2026-12-22); alap: dad5838965f409ac01ca61256988411f99e0393b; forrás: a szerkesztő választása a döntési lapon, ill. „Igen. A táblában lévő ajánlásokat elfogadtam” (chat) a hat átnézett tételre | 2. kör: „Csak egy fület néztem át. A többin is elfogadom a javaslatokat - ahol mást nem jelöltem. Az olvasó felület kérdései szerintem törlendőek. Mert az újraírás mellet döntöttünk.” (chat, 2026-12-22); atnezes = nem volt javaslat, átnézés és ajánlás kell
 azonosito	nev	forras	dontes	megjegyzes	szerkeszto_szava
+NY26		NYITOTT_FELADATOK.md:26	nem_kell		elfogadott javaslat
+NY31		NYITOTT_FELADATOK.md:31	atnezes		
+NY32		NYITOTT_FELADATOK.md:32	atnezes		
+NY33		NYITOTT_FELADATOK.md:33	nem_kell		elfogadott javaslat
 NY35		NYITOTT_FELADATOK.md:35	kell		
+NY38		NYITOTT_FELADATOK.md:38	nem_kell		elfogadott javaslat
+NY51	N-F147a	NYITOTT_FELADATOK.md:51	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY52	N-F147b	NYITOTT_FELADATOK.md:52	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY55	N-F149b	NYITOTT_FELADATOK.md:55	kell		elfogadott javaslat
+NY57	N-F156b	NYITOTT_FELADATOK.md:57	kell		elfogadott javaslat
+NY58	N85	NYITOTT_FELADATOK.md:58	kell		elfogadott javaslat
+NY59	N87	NYITOTT_FELADATOK.md:59	kell		elfogadott javaslat
+NY60	N86	NYITOTT_FELADATOK.md:60	kell		elfogadott javaslat
+NY67	N-F94j	NYITOTT_FELADATOK.md:67	atnezes		
+NY68	N-F94k	NYITOTT_FELADATOK.md:68	atnezes		
+NY69	N-F131c	NYITOTT_FELADATOK.md:69	atnezes		
+NY70	N-F131d	NYITOTT_FELADATOK.md:70	nem_kell		elfogadott javaslat
+NY71	N-F131e	NYITOTT_FELADATOK.md:71	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
 NY72	N-F131f	NYITOTT_FELADATOK.md:72	kell	az olvasó újraírásának követelménye	Ez az olvasó server feladata
 NY73	N-F131g	NYITOTT_FELADATOK.md:73	kell	az olvasó újraírásának követelménye	Ez az olvasó server feladata
+NY74	N-F131f	NYITOTT_FELADATOK.md:74	kell		elfogadott javaslat
+NY75	N-F131g	NYITOTT_FELADATOK.md:75	kell		elfogadott javaslat
+NY77	N-F131v	NYITOTT_FELADATOK.md:77	nem_kell		elfogadott javaslat
+NY78	N-F131w	NYITOTT_FELADATOK.md:78	kell		elfogadott javaslat
+NY81	N-F146a	NYITOTT_FELADATOK.md:81	atnezes		
 NY82	N-F132a	NYITOTT_FELADATOK.md:82	osszevonva	NY106 (N-F123d); a hiba nyitva marad a KIRALY-001 lap újraírásáig	
+NY83	N-F142a	NYITOTT_FELADATOK.md:83	atnezes		
+NY85	N-F55a	NYITOTT_FELADATOK.md:85	atnezes		
+NY87	N-F55b	NYITOTT_FELADATOK.md:87	kell		elfogadott javaslat
+NY89	N-F55c	NYITOTT_FELADATOK.md:89	kell		elfogadott javaslat
+NY93	N59	NYITOTT_FELADATOK.md:93	kell		elfogadott javaslat
+NY97	N61	NYITOTT_FELADATOK.md:97	atnezes		
+NY100	N-F148a	NYITOTT_FELADATOK.md:100	atnezes		
+NY101	N-F148b	NYITOTT_FELADATOK.md:101	atnezes		
+NY102	N-F148c	NYITOTT_FELADATOK.md:102	kell		elfogadott javaslat
+NY103	N-F148d	NYITOTT_FELADATOK.md:103	nem_kell		elfogadott javaslat
 NY104	N-F148e	NYITOTT_FELADATOK.md:104	kell		
+NY105	N-F123c	NYITOTT_FELADATOK.md:105	kell		elfogadott javaslat
 NY106	N-F123d	NYITOTT_FELADATOK.md:106	kell	a KIRALY-001 lap újraírásáig vár	
+NY108	N-F127b	NYITOTT_FELADATOK.md:108	nem_kell		elfogadott javaslat
+NY111	N-F119a	NYITOTT_FELADATOK.md:111	nem_kell		elfogadott javaslat
+NY113	N-F76d	NYITOTT_FELADATOK.md:113	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY115	N-F76f	NYITOTT_FELADATOK.md:115	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY116	N-F76g	NYITOTT_FELADATOK.md:116	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY117	N-F76h	NYITOTT_FELADATOK.md:117	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY118	N-F76j	NYITOTT_FELADATOK.md:118	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY119	N-F76i	NYITOTT_FELADATOK.md:119	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY120	N-F76k	NYITOTT_FELADATOK.md:120	atnezes		
+NY121	N-F76l	NYITOTT_FELADATOK.md:121	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY122	N-F76m	NYITOTT_FELADATOK.md:122	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY123	N-F76n	NYITOTT_FELADATOK.md:123	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY124	N-F76a	NYITOTT_FELADATOK.md:124	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY125	N-F76q	NYITOTT_FELADATOK.md:125	nem_kell		elfogadott javaslat
+NY126	N-F11d	NYITOTT_FELADATOK.md:126	nem_kell		elfogadott javaslat
+NY128	N-F76b	NYITOTT_FELADATOK.md:128	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY129	N-F93a	NYITOTT_FELADATOK.md:129	nem_kell		elfogadott javaslat
+NY130	N-F93b	NYITOTT_FELADATOK.md:130	atnezes		
+NY131	N-F93c	NYITOTT_FELADATOK.md:131	nem_kell		elfogadott javaslat
+NY132	N-F89a	NYITOTT_FELADATOK.md:132	kell		elfogadott javaslat
+NY133	N-F91b	NYITOTT_FELADATOK.md:133	atnezes		
+NY134	N-F91a	NYITOTT_FELADATOK.md:134	atnezes		
+NY135	N-F94h	NYITOTT_FELADATOK.md:135	atnezes		
+NY136	N-F94g	NYITOTT_FELADATOK.md:136	atnezes		
+NY137	N-F94f	NYITOTT_FELADATOK.md:137	nem_kell		elfogadott javaslat
+NY139	N-F94a	NYITOTT_FELADATOK.md:139	nem_kell		elfogadott javaslat
+NY141	N-F94c	NYITOTT_FELADATOK.md:141	kell		elfogadott javaslat
+NY142	N-F94d	NYITOTT_FELADATOK.md:142	nem_kell		elfogadott javaslat
+NY143	N-F92a	NYITOTT_FELADATOK.md:143	nem_kell		elfogadott javaslat
+NY144	N-F97a	NYITOTT_FELADATOK.md:144	nem_kell		elfogadott javaslat
+NY145	N-F99c	NYITOTT_FELADATOK.md:145	nem_kell		elfogadott javaslat
+NY147	N-F99b	NYITOTT_FELADATOK.md:147	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY148	N-F99d	NYITOTT_FELADATOK.md:148	kell		elfogadott javaslat
+NY149	N-F99e	NYITOTT_FELADATOK.md:149	kell		elfogadott javaslat
+NY150	N-F79b	NYITOTT_FELADATOK.md:150	atnezes		
+NY152	N-F87a	NYITOTT_FELADATOK.md:152	kell		elfogadott javaslat
+NY153	N-F87b	NYITOTT_FELADATOK.md:153	atnezes		
+NY154	N-F87c	NYITOTT_FELADATOK.md:154	kell		elfogadott javaslat
+NY155	N-F80a	NYITOTT_FELADATOK.md:155	nem_kell		elfogadott javaslat
+NY156	N-F23a	NYITOTT_FELADATOK.md:156	nem_kell		elfogadott javaslat
+NY157	N-F23b	NYITOTT_FELADATOK.md:157	atnezes		
+NY158	N-F23c	NYITOTT_FELADATOK.md:158	atnezes		
+NY159	N-F65b	NYITOTT_FELADATOK.md:159	kell		elfogadott javaslat
+NY162	N-F22e	NYITOTT_FELADATOK.md:162	nem_kell		elfogadott javaslat
+NY163	N-F22f	NYITOTT_FELADATOK.md:163	nem_kell		elfogadott javaslat
+NY164	N-F65a	NYITOTT_FELADATOK.md:164	atnezes		
+NY165	N-F61a	NYITOTT_FELADATOK.md:165	nem_kell		elfogadott javaslat
+NY167	N-F54a	NYITOTT_FELADATOK.md:167	nem_kell		elfogadott javaslat
+NY168	N-F62a	NYITOTT_FELADATOK.md:168	kell		elfogadott javaslat
+NY169	N-F62b	NYITOTT_FELADATOK.md:169	nem_kell		elfogadott javaslat
+NY170	N-F62c	NYITOTT_FELADATOK.md:170	nem_kell		elfogadott javaslat
+NY171	N-F63a	NYITOTT_FELADATOK.md:171	kell		elfogadott javaslat
+NY172	N-F63b	NYITOTT_FELADATOK.md:172	kell		elfogadott javaslat
+NY173	N-F63c	NYITOTT_FELADATOK.md:173	kell		elfogadott javaslat
+NY174	N-F63d	NYITOTT_FELADATOK.md:174	atnezes		
+NY177	N-F85b	NYITOTT_FELADATOK.md:177	kell		elfogadott javaslat
+NY179	N-F85e	NYITOTT_FELADATOK.md:179	nem_kell		elfogadott javaslat
+NY181	N-F85f	NYITOTT_FELADATOK.md:181	kell		elfogadott javaslat
+NY185	N-F85a	NYITOTT_FELADATOK.md:185	kell		elfogadott javaslat
+NY189	N-F09a	NYITOTT_FELADATOK.md:189	kell		elfogadott javaslat
+NY191	N-F09b	NYITOTT_FELADATOK.md:191	nem_kell		elfogadott javaslat
+NY193	N-F09c	NYITOTT_FELADATOK.md:193	kell		elfogadott javaslat
+NY195	N-F09d	NYITOTT_FELADATOK.md:195	nem_kell		elfogadott javaslat
+NY197	N-F09e	NYITOTT_FELADATOK.md:197	nem_kell		elfogadott javaslat
+NY202	N-F114a	NYITOTT_FELADATOK.md:202	atnezes		
+NY203	N-F114b	NYITOTT_FELADATOK.md:203	kell		elfogadott javaslat
+NY204	N-F117b	NYITOTT_FELADATOK.md:204	nem_kell		elfogadott javaslat
+NY205	N-F117c	NYITOTT_FELADATOK.md:205	atnezes		
+NY206	N-F117a	NYITOTT_FELADATOK.md:206	kell		elfogadott javaslat
+NY207	N-F120a	NYITOTT_FELADATOK.md:207	kell		elfogadott javaslat
+NY208	N-F120b	NYITOTT_FELADATOK.md:208	nem_kell		elfogadott javaslat
+NY209	N-F120c	NYITOTT_FELADATOK.md:209	nem_kell		elfogadott javaslat
+NY210	N-F117d	NYITOTT_FELADATOK.md:210	nem_kell		elfogadott javaslat
+NY211	N-F118a	NYITOTT_FELADATOK.md:211	atnezes		
+NY212	N-F11d	NYITOTT_FELADATOK.md:212	kell		elfogadott javaslat
 NY213	N-F11f	NYITOTT_FELADATOK.md:213	nem_kell		
+NY214	N-F107a	NYITOTT_FELADATOK.md:214	kell		elfogadott javaslat
+NY215	N-F107b	NYITOTT_FELADATOK.md:215	nem_kell		elfogadott javaslat
+NY216	N-F107c	NYITOTT_FELADATOK.md:216	atnezes		
+NY218	N-F09h	NYITOTT_FELADATOK.md:218	nem_kell		elfogadott javaslat
+NY222	N-F113a	NYITOTT_FELADATOK.md:222	atnezes		
+NY223	N-F112a	NYITOTT_FELADATOK.md:223	nem_kell		elfogadott javaslat
+NY225	N-F72a	NYITOTT_FELADATOK.md:225	kell		elfogadott javaslat
+NY237		NYITOTT_FELADATOK.md:237	kell		elfogadott javaslat
+NY239		NYITOTT_FELADATOK.md:239	kell		elfogadott javaslat
+NY240		NYITOTT_FELADATOK.md:240	atnezes		
+NY241		NYITOTT_FELADATOK.md:241	nem_kell		elfogadott javaslat
+NY242		NYITOTT_FELADATOK.md:242	nem_kell		elfogadott javaslat
+NY243		NYITOTT_FELADATOK.md:243	nem_kell		elfogadott javaslat
+NY244		NYITOTT_FELADATOK.md:244	kell		elfogadott javaslat
+NY245		NYITOTT_FELADATOK.md:245	kell		elfogadott javaslat
+NY246		NYITOTT_FELADATOK.md:246	atnezes		
+NY247		NYITOTT_FELADATOK.md:247	atnezes		
+NY248		NYITOTT_FELADATOK.md:248	nem_kell		elfogadott javaslat
+NY249		NYITOTT_FELADATOK.md:249	nem_kell		elfogadott javaslat
+NY250		NYITOTT_FELADATOK.md:250	kell		elfogadott javaslat
+NY251		NYITOTT_FELADATOK.md:251	atnezes		
 NY252		NYITOTT_FELADATOK.md:252	tulhaladott	a rokon motívumnak saját táblája van (DT277), a formula a lap elején áll	Nem tudom milyen előny mellet vettük fel
+NY253	N5	NYITOTT_FELADATOK.md:253	atnezes		
+NY255		NYITOTT_FELADATOK.md:255	atnezes		
+NY256	N-F12a	NYITOTT_FELADATOK.md:256	kell		elfogadott javaslat
+NY257	N-F12b	NYITOTT_FELADATOK.md:257	kell		elfogadott javaslat
 NY258	N-F12c	NYITOTT_FELADATOK.md:258	kell		
+NY259	N-F12d	NYITOTT_FELADATOK.md:259	nem_kell		elfogadott javaslat
+NY261	N-F12f	NYITOTT_FELADATOK.md:261	kell		elfogadott javaslat
+NY262	N-F12g	NYITOTT_FELADATOK.md:262	kell		elfogadott javaslat
+NY263	N-F12h	NYITOTT_FELADATOK.md:263	kell		elfogadott javaslat
 NY264	N-F12i	NYITOTT_FELADATOK.md:264	kell		
+NY266	N7	NYITOTT_FELADATOK.md:266	nem_kell		elfogadott javaslat
+NY277	N8	NYITOTT_FELADATOK.md:277	nem_kell		elfogadott javaslat
+NY283	N9	NYITOTT_FELADATOK.md:283	nem_kell		elfogadott javaslat
+NY290	N10	NYITOTT_FELADATOK.md:290	nem_kell		elfogadott javaslat
+NY299	N11	NYITOTT_FELADATOK.md:299	nem_kell		elfogadott javaslat
+NY307	N12	NYITOTT_FELADATOK.md:307	nem_kell		elfogadott javaslat
+NY328	N14	NYITOTT_FELADATOK.md:328	nem_kell		elfogadott javaslat
+NY353	N15	NYITOTT_FELADATOK.md:353	nem_kell		elfogadott javaslat
+NY399	N16	NYITOTT_FELADATOK.md:399	nem_kell		elfogadott javaslat
+NY417	N17	NYITOTT_FELADATOK.md:417	atnezes		
+NY447	N18	NYITOTT_FELADATOK.md:447	nem_kell		elfogadott javaslat
+NY461	N19	NYITOTT_FELADATOK.md:461	nem_kell		elfogadott javaslat
+NY478	N20	NYITOTT_FELADATOK.md:478	nem_kell		elfogadott javaslat
+NY483	N21	NYITOTT_FELADATOK.md:483	kell		elfogadott javaslat
+NY489	N22	NYITOTT_FELADATOK.md:489	kell		elfogadott javaslat
+NY497	N23	NYITOTT_FELADATOK.md:497	nem_kell		elfogadott javaslat
+NY503	N24	NYITOTT_FELADATOK.md:503	nem_kell		elfogadott javaslat
 NY509	N25	NYITOTT_FELADATOK.md:509	kell		
+NY516	N26	NYITOTT_FELADATOK.md:516	nem_kell		elfogadott javaslat
+NY530	N45	NYITOTT_FELADATOK.md:530	atnezes		
+NY532	N28	NYITOTT_FELADATOK.md:532	nem_kell		elfogadott javaslat
+NY538	N31	NYITOTT_FELADATOK.md:538	nem_kell		elfogadott javaslat
+NY547	N32	NYITOTT_FELADATOK.md:547	kell		elfogadott javaslat
+NY558	N33	NYITOTT_FELADATOK.md:558	kell		elfogadott javaslat
+NY569	N35	NYITOTT_FELADATOK.md:569	atnezes		
+NY579	N36	NYITOTT_FELADATOK.md:579	nem_kell		elfogadott javaslat
+NY591	N37	NYITOTT_FELADATOK.md:591	nem_kell		elfogadott javaslat
+NY616	N39	NYITOTT_FELADATOK.md:616	kell		elfogadott javaslat
+NY629	N40	NYITOTT_FELADATOK.md:629	kell		elfogadott javaslat
+NY635	N41	NYITOTT_FELADATOK.md:635	kell		elfogadott javaslat
+NY644	N42	NYITOTT_FELADATOK.md:644	kell		elfogadott javaslat
+NY653	N-F33a	NYITOTT_FELADATOK.md:653	kell		elfogadott javaslat
+NY654	N-F33b	NYITOTT_FELADATOK.md:654	atnezes		
+NY655	N43	NYITOTT_FELADATOK.md:655	nem_kell		elfogadott javaslat
+NY663	N44	NYITOTT_FELADATOK.md:663	nem_kell		elfogadott javaslat
+NY672	N46	NYITOTT_FELADATOK.md:672	atnezes		
+NY685	N-F08a	NYITOTT_FELADATOK.md:685	kell		elfogadott javaslat
+NY693	N-F08b	NYITOTT_FELADATOK.md:693	kell		elfogadott javaslat
+NY701	N-F46a	NYITOTT_FELADATOK.md:701	kell		elfogadott javaslat
+NY724	N-F46b	NYITOTT_FELADATOK.md:724	kell		elfogadott javaslat
+NY731	N47	NYITOTT_FELADATOK.md:731	nem_kell		elfogadott javaslat
+NY738	N-F21	NYITOTT_FELADATOK.md:738	kell		elfogadott javaslat
+NY744	N-F22a	NYITOTT_FELADATOK.md:744	atnezes		
+NY747	N-F22b	NYITOTT_FELADATOK.md:747	nem_kell		elfogadott javaslat
+NY751	N-F17a	NYITOTT_FELADATOK.md:751	atnezes		
+NY754	N-F17b	NYITOTT_FELADATOK.md:754	nem_kell		elfogadott javaslat
+NY757	N-F35a	NYITOTT_FELADATOK.md:757	nem_kell		elfogadott javaslat
+NY760	N-F41a	NYITOTT_FELADATOK.md:760	kell		elfogadott javaslat
+NY762	N-F41b	NYITOTT_FELADATOK.md:762	nem_kell		elfogadott javaslat
+NY764	N-F41d	NYITOTT_FELADATOK.md:764	atnezes		
+NY767	N-F41g	NYITOTT_FELADATOK.md:767	atnezes		
+NY769	N-F41h	NYITOTT_FELADATOK.md:769	atnezes		
+NY772	N-F38a	NYITOTT_FELADATOK.md:772	nem_kell		elfogadott javaslat
+NY775	N-F38b	NYITOTT_FELADATOK.md:775	nem_kell		elfogadott javaslat
+NY778	N-F38c	NYITOTT_FELADATOK.md:778	nem_kell		elfogadott javaslat
+NY781	N53	NYITOTT_FELADATOK.md:781	atnezes		
+NY784	N-F53d	NYITOTT_FELADATOK.md:784	nem_kell		elfogadott javaslat
+NY787	N48	NYITOTT_FELADATOK.md:787	nem_kell		elfogadott javaslat
+NY789	N49	NYITOTT_FELADATOK.md:789	nem_kell		elfogadott javaslat
+NY791	N50	NYITOTT_FELADATOK.md:791	nem_kell		elfogadott javaslat
+NY793	N51	NYITOTT_FELADATOK.md:793	nem_kell		elfogadott javaslat
+NY795	N54	NYITOTT_FELADATOK.md:795	kell		elfogadott javaslat
+NY798	N78	NYITOTT_FELADATOK.md:798	nem_kell		elfogadott javaslat
+NY799	N79	NYITOTT_FELADATOK.md:799	nem_kell		elfogadott javaslat
+NY800	N80	NYITOTT_FELADATOK.md:800	nem_kell		elfogadott javaslat
+NY801	N81	NYITOTT_FELADATOK.md:801	kell		elfogadott javaslat
+NY802	N82	NYITOTT_FELADATOK.md:802	nem_kell		elfogadott javaslat
+NY804	N84	NYITOTT_FELADATOK.md:804	nem_kell		elfogadott javaslat
+NY805	N85	NYITOTT_FELADATOK.md:805	nem_kell		elfogadott javaslat
+NY806	N86	NYITOTT_FELADATOK.md:806	atnezes		
+NY807	N87	NYITOTT_FELADATOK.md:807	nem_kell		elfogadott javaslat
+NY808	N88	NYITOTT_FELADATOK.md:808	kell		elfogadott javaslat
+NY809	N89	NYITOTT_FELADATOK.md:809	kell		elfogadott javaslat
+NY810	N90	NYITOTT_FELADATOK.md:810	kell		elfogadott javaslat
+NY811	N91	NYITOTT_FELADATOK.md:811	kell		elfogadott javaslat
+NY812	N92	NYITOTT_FELADATOK.md:812	nem_kell		elfogadott javaslat
+NY813	N93	NYITOTT_FELADATOK.md:813	atnezes		
+NY814	N94	NYITOTT_FELADATOK.md:814	atnezes		
+NY815	N95	NYITOTT_FELADATOK.md:815	nem_kell		elfogadott javaslat
+NY816	N96	NYITOTT_FELADATOK.md:816	nem_kell		elfogadott javaslat
+NY817	N97	NYITOTT_FELADATOK.md:817	nem_kell		elfogadott javaslat
+NY818	N98	NYITOTT_FELADATOK.md:818	nem_kell		elfogadott javaslat
+NY819	N111	NYITOTT_FELADATOK.md:819	kell		elfogadott javaslat
+NY820	N112	NYITOTT_FELADATOK.md:820	kell		elfogadott javaslat
+NY821	N113	NYITOTT_FELADATOK.md:821	kell		elfogadott javaslat
+NY822	N114	NYITOTT_FELADATOK.md:822	kell		elfogadott javaslat
+NY823	N115	NYITOTT_FELADATOK.md:823	kell		elfogadott javaslat
+NY824	N-F181a	NYITOTT_FELADATOK.md:824	kell		elfogadott javaslat
+NY825	N-F123jc	NYITOTT_FELADATOK.md:825	kell		elfogadott javaslat
 NY826	N-F123ta	NYITOTT_FELADATOK.md:826	kell		
+NY827	N-F123tb	NYITOTT_FELADATOK.md:827	kell		elfogadott javaslat
+NY828	N-F123tc	NYITOTT_FELADATOK.md:828	nem_kell		elfogadott javaslat
+NY829	N-F163a	NYITOTT_FELADATOK.md:829	nem_kell		elfogadott javaslat
+NY830	N-F163b	NYITOTT_FELADATOK.md:830	nem_kell		elfogadott javaslat
+NY831	N-F163c	NYITOTT_FELADATOK.md:831	atnezes		
+NY832	N-F170a	NYITOTT_FELADATOK.md:832	nem_kell		elfogadott javaslat
+NY833	N-F170b	NYITOTT_FELADATOK.md:833	nem_kell		elfogadott javaslat
+NY834	N-F172a	NYITOTT_FELADATOK.md:834	kell		elfogadott javaslat
+NY835	N-F172b	NYITOTT_FELADATOK.md:835	kell		elfogadott javaslat
+NY836	N-F172c	NYITOTT_FELADATOK.md:836	nem_kell		elfogadott javaslat
+NY837	N-F170c	NYITOTT_FELADATOK.md:837	atnezes		
+NY838	N-F170d	NYITOTT_FELADATOK.md:838	nem_kell		elfogadott javaslat
+NY839	N-F170e	NYITOTT_FELADATOK.md:839	nem_kell		elfogadott javaslat
+NY840	N-F170f	NYITOTT_FELADATOK.md:840	nem_kell		elfogadott javaslat
+NY841	N-F176a	NYITOTT_FELADATOK.md:841	kell		elfogadott javaslat
+NY842	N-F176b	NYITOTT_FELADATOK.md:842	kell		elfogadott javaslat
+NY843	N-F176c	NYITOTT_FELADATOK.md:843	nem_kell		elfogadott javaslat
+NY844	N-F179a	NYITOTT_FELADATOK.md:844	nem_kell		elfogadott javaslat
+NY845	N-F123ha	NYITOTT_FELADATOK.md:845	atnezes		
+NY846	N-F123hb	NYITOTT_FELADATOK.md:846	nem_kell		elfogadott javaslat
+NY847	N116	NYITOTT_FELADATOK.md:847	nem_kell		elfogadott javaslat
+NY848	N-F178a	NYITOTT_FELADATOK.md:848	kell		elfogadott javaslat
+NY849	N-F178b	NYITOTT_FELADATOK.md:849	kell		elfogadott javaslat
+NY850	N-F177a	NYITOTT_FELADATOK.md:850	kell		elfogadott javaslat
+NY853	N-F166b	NYITOTT_FELADATOK.md:853	nem_kell		elfogadott javaslat
+NY854	N99	NYITOTT_FELADATOK.md:854	kell		elfogadott javaslat
+NY858	N103	NYITOTT_FELADATOK.md:858	kell		elfogadott javaslat
+NY859	N104	NYITOTT_FELADATOK.md:859	kell		elfogadott javaslat
+NY860	N105	NYITOTT_FELADATOK.md:860	nem_kell		elfogadott javaslat
+NY861	N106	NYITOTT_FELADATOK.md:861	kell		elfogadott javaslat
+NY863	N-F184b	NYITOTT_FELADATOK.md:863	nem_kell		elfogadott javaslat
+NY864	N-F184c	NYITOTT_FELADATOK.md:864	nem_kell		elfogadott javaslat
+NY865	N-F184d	NYITOTT_FELADATOK.md:865	nem_kell		elfogadott javaslat
+NY866	N107	NYITOTT_FELADATOK.md:866	kell		elfogadott javaslat
+NY867	N108	NYITOTT_FELADATOK.md:867	kell		elfogadott javaslat
+NY868	N109	NYITOTT_FELADATOK.md:868	kell		elfogadott javaslat
+NY869	N110	NYITOTT_FELADATOK.md:869	nem_kell		elfogadott javaslat
+NY872	N-F181d	NYITOTT_FELADATOK.md:872	kell		elfogadott javaslat
+NY874	N119	NYITOTT_FELADATOK.md:874	kell		elfogadott javaslat
+NY877	N122	NYITOTT_FELADATOK.md:877	kell		elfogadott javaslat
+NY878	N123	NYITOTT_FELADATOK.md:878	atnezes		
+NY881	N125	NYITOTT_FELADATOK.md:881	atnezes		
+NY882	N126	NYITOTT_FELADATOK.md:882	kell		elfogadott javaslat
+NY883	N127	NYITOTT_FELADATOK.md:883	nem_kell		elfogadott javaslat
+NY885	N129	NYITOTT_FELADATOK.md:885	nem_kell		elfogadott javaslat
+NY886	N130	NYITOTT_FELADATOK.md:886	nem_kell		elfogadott javaslat
+NY887	N131	NYITOTT_FELADATOK.md:887	nem_kell		elfogadott javaslat
+NY888	N132	NYITOTT_FELADATOK.md:888	nem_kell		elfogadott javaslat
+NY889	N133	NYITOTT_FELADATOK.md:889	nem_kell		elfogadott javaslat
+NY890	N134	NYITOTT_FELADATOK.md:890	nem_kell		elfogadott javaslat
+NY891	N135	NYITOTT_FELADATOK.md:891	nem_kell		elfogadott javaslat
+NY892	N136	NYITOTT_FELADATOK.md:892	nem_kell		elfogadott javaslat
+NY893	N137	NYITOTT_FELADATOK.md:893	kell		elfogadott javaslat
 NY895	N138	NYITOTT_FELADATOK.md:895	kesz	a váltás megtörtént (#185, DT726)	Nem tudom milyen megfontolásból vettük fel
+NY896	N139	NYITOTT_FELADATOK.md:896	kell		elfogadott javaslat
+NY897	N140	NYITOTT_FELADATOK.md:897	nem_kell		elfogadott javaslat
+NY899	N142	NYITOTT_FELADATOK.md:899	kell		elfogadott javaslat
+NY900	N-F191a	NYITOTT_FELADATOK.md:900	atnezes		
+NY901	N-F191b	NYITOTT_FELADATOK.md:901	kell		elfogadott javaslat
+NY903	N-F191d	NYITOTT_FELADATOK.md:903	atnezes		
+NY904	N144	NYITOTT_FELADATOK.md:904	nem_kell		elfogadott javaslat
+NY905	N145	NYITOTT_FELADATOK.md:905	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY906	N146	NYITOTT_FELADATOK.md:906	kell		elfogadott javaslat
+NY908	N148	NYITOTT_FELADATOK.md:908	nem_kell		elfogadott javaslat
+NY909	N149	NYITOTT_FELADATOK.md:909	kell		elfogadott javaslat
+NY910	N150	NYITOTT_FELADATOK.md:910	nem_kell		elfogadott javaslat
+NY911	N151	NYITOTT_FELADATOK.md:911	nem_kell		elfogadott javaslat
+NY912	N152	NYITOTT_FELADATOK.md:912	atnezes		
+NY913	N156	NYITOTT_FELADATOK.md:913	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
 NY915	N165	NYITOTT_FELADATOK.md:915	kell		
+NY916	N-F196b	NYITOTT_FELADATOK.md:916	kell		elfogadott javaslat
+NY917	N-F196c	NYITOTT_FELADATOK.md:917	atnezes		
+NY918	N-F196d	NYITOTT_FELADATOK.md:918	nem_kell		elfogadott javaslat
+NY921	N-F183c	NYITOTT_FELADATOK.md:921	kell		elfogadott javaslat
+NY922	N-F197a	NYITOTT_FELADATOK.md:922	nem_kell		elfogadott javaslat
+NY923	N-F197b	NYITOTT_FELADATOK.md:923	nem_kell		elfogadott javaslat
+NY924	N157	NYITOTT_FELADATOK.md:924	atnezes		
+NY925	N158	NYITOTT_FELADATOK.md:925	kell		elfogadott javaslat
+NY926	N-F200a	NYITOTT_FELADATOK.md:926	kell		elfogadott javaslat
+NY927	N-F200b	NYITOTT_FELADATOK.md:927	kell		elfogadott javaslat
+NY928	N-F200c	NYITOTT_FELADATOK.md:928	nem_kell		elfogadott javaslat
+NY929	N-F200d	NYITOTT_FELADATOK.md:929	atnezes		
+NY930	N-F204a	NYITOTT_FELADATOK.md:930	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY932	N-F206b	NYITOTT_FELADATOK.md:932	kell		elfogadott javaslat
+NY933	N-F207a	NYITOTT_FELADATOK.md:933	kell		elfogadott javaslat
+NY934	N-F207b	NYITOTT_FELADATOK.md:934	kell		elfogadott javaslat
+NY935	N-F207c	NYITOTT_FELADATOK.md:935	kell		elfogadott javaslat
+NY936	N-F207d	NYITOTT_FELADATOK.md:936	kell		elfogadott javaslat
+NY937	N-F207e	NYITOTT_FELADATOK.md:937	atnezes		
+NY938	N-F174a	NYITOTT_FELADATOK.md:938	kell		elfogadott javaslat
+NY939	N-F174b	NYITOTT_FELADATOK.md:939	nem_kell		elfogadott javaslat
+NY940	N159	NYITOTT_FELADATOK.md:940	nem_kell		elfogadott javaslat
+NY941	N160	NYITOTT_FELADATOK.md:941	nem_kell		elfogadott javaslat
+NY942	N161	NYITOTT_FELADATOK.md:942	kell		elfogadott javaslat
+NY943	N162	NYITOTT_FELADATOK.md:943	atnezes		
+NY944	N163	NYITOTT_FELADATOK.md:944	nem_kell		elfogadott javaslat
+NY945	N164	NYITOTT_FELADATOK.md:945	nem_kell		elfogadott javaslat
+NY946	N165	NYITOTT_FELADATOK.md:946	nem_kell		elfogadott javaslat
+NY947	N166	NYITOTT_FELADATOK.md:947	kell		elfogadott javaslat
+NY948	N167	NYITOTT_FELADATOK.md:948	kell		elfogadott javaslat
+NY949	N168	NYITOTT_FELADATOK.md:949	kell		elfogadott javaslat
+NY950	N169	NYITOTT_FELADATOK.md:950	nem_kell		elfogadott javaslat
+NY952	N170	NYITOTT_FELADATOK.md:952	nem_kell		elfogadott javaslat
+NY953	N-F203a	NYITOTT_FELADATOK.md:953	nem_kell		elfogadott javaslat
+NY954	N-F203b	NYITOTT_FELADATOK.md:954	kell		elfogadott javaslat
+NY955	N-F203c	NYITOTT_FELADATOK.md:955	nem_kell		elfogadott javaslat
+NY956	N-F203d	NYITOTT_FELADATOK.md:956	nem_kell		elfogadott javaslat
+NY957	N-F203e	NYITOTT_FELADATOK.md:957	kell		elfogadott javaslat
+NY958	N-F175a	NYITOTT_FELADATOK.md:958	nem_kell		elfogadott javaslat
+NY959	N-F175b	NYITOTT_FELADATOK.md:959	atnezes		
+NY960	N-F175c	NYITOTT_FELADATOK.md:960	kell		elfogadott javaslat
+NY961	N171	NYITOTT_FELADATOK.md:961	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY962	N172	NYITOTT_FELADATOK.md:962	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY963	N173	NYITOTT_FELADATOK.md:963	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY964	N174	NYITOTT_FELADATOK.md:964	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY965	N175	NYITOTT_FELADATOK.md:965	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY966	N176	NYITOTT_FELADATOK.md:966	kell		elfogadott javaslat
+NY967	N177	NYITOTT_FELADATOK.md:967	nem_kell		elfogadott javaslat
+NY968	N-F212a	NYITOTT_FELADATOK.md:968	kell		elfogadott javaslat
+NY969	N-F212b	NYITOTT_FELADATOK.md:969	kell		elfogadott javaslat
+NY970	N-F212c	NYITOTT_FELADATOK.md:970	kell		elfogadott javaslat
+NY971	N178	NYITOTT_FELADATOK.md:971	kell		elfogadott javaslat
+NY972	N-F216a	NYITOTT_FELADATOK.md:972	nem_kell		elfogadott javaslat
+NY973	N179	NYITOTT_FELADATOK.md:973	kell		elfogadott javaslat
+NY974	N180	NYITOTT_FELADATOK.md:974	kell		elfogadott javaslat
+NY976	N181	NYITOTT_FELADATOK.md:976	kell		elfogadott javaslat
+NY977	N182	NYITOTT_FELADATOK.md:977	kell		elfogadott javaslat
+NY978	N183	NYITOTT_FELADATOK.md:978	kell		elfogadott javaslat
+NY979	N184	NYITOTT_FELADATOK.md:979	kell		elfogadott javaslat
+NY981	N185	NYITOTT_FELADATOK.md:981	kell		elfogadott javaslat
+NY982	N186	NYITOTT_FELADATOK.md:982	kell		elfogadott javaslat
+NY983	N-F177a	NYITOTT_FELADATOK.md:983	atnezes		
+NY984	N-F175d	NYITOTT_FELADATOK.md:984	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY985	N-F175e	NYITOTT_FELADATOK.md:985	nem_kell		elfogadott javaslat
+NY986	N-F220a	NYITOTT_FELADATOK.md:986	kell		elfogadott javaslat
+NY987	N-F220b	NYITOTT_FELADATOK.md:987	nem_kell		elfogadott javaslat
+NY988	N-F220c	NYITOTT_FELADATOK.md:988	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY989	N-F220d	NYITOTT_FELADATOK.md:989	kell		elfogadott javaslat
+NY990	N-F220e	NYITOTT_FELADATOK.md:990	nem_kell		elfogadott javaslat
+NY991	N-F220f	NYITOTT_FELADATOK.md:991	kell		elfogadott javaslat
+NY992	N-F220g	NYITOTT_FELADATOK.md:992	atnezes		
+NY993	N-F220h	NYITOTT_FELADATOK.md:993	nem_kell		elfogadott javaslat
+NY994	N-F223a	NYITOTT_FELADATOK.md:994	atnezes		
+NY995	N-F223b	NYITOTT_FELADATOK.md:995	nem_kell		elfogadott javaslat
+NY996	N-F223c	NYITOTT_FELADATOK.md:996	kell		elfogadott javaslat
+NY997	N-F223d	NYITOTT_FELADATOK.md:997	nem_kell		elfogadott javaslat
+NY998	N-F175f	NYITOTT_FELADATOK.md:998	kell		elfogadott javaslat
+NY999	N187	NYITOTT_FELADATOK.md:999	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1000	N188	NYITOTT_FELADATOK.md:1000	nem_kell		elfogadott javaslat
+NY1001	N189	NYITOTT_FELADATOK.md:1001	nem_kell		elfogadott javaslat
+NY1002	N190	NYITOTT_FELADATOK.md:1002	nem_kell		elfogadott javaslat
+NY1003	N191	NYITOTT_FELADATOK.md:1003	kell		elfogadott javaslat
+NY1004	N192	NYITOTT_FELADATOK.md:1004	kell		elfogadott javaslat
+NY1005	N193	NYITOTT_FELADATOK.md:1005	nem_kell		elfogadott javaslat
+NY1006	N194	NYITOTT_FELADATOK.md:1006	kell		elfogadott javaslat
+NY1007	N195	NYITOTT_FELADATOK.md:1007	nem_kell		elfogadott javaslat
 NY1008	N197	NYITOTT_FELADATOK.md:1008	kell		
+NY1009	N198	NYITOTT_FELADATOK.md:1009	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1010	N199	NYITOTT_FELADATOK.md:1010	kell		elfogadott javaslat
+NY1011	N-F225a	NYITOTT_FELADATOK.md:1011	nem_kell		elfogadott javaslat
+NY1012	N-F217a	NYITOTT_FELADATOK.md:1012	nem_kell		elfogadott javaslat
+NY1013	N-F217b	NYITOTT_FELADATOK.md:1013	nem_kell		elfogadott javaslat
+NY1014	N-F217d	NYITOTT_FELADATOK.md:1014	kell		elfogadott javaslat
+NY1015	N201	NYITOTT_FELADATOK.md:1015	atnezes		
+NY1016	N202	NYITOTT_FELADATOK.md:1016	nem_kell		elfogadott javaslat
+NY1017	N203	NYITOTT_FELADATOK.md:1017	atnezes		
+NY1018	N204	NYITOTT_FELADATOK.md:1018	kell		elfogadott javaslat
+NY1019	N208	NYITOTT_FELADATOK.md:1019	kell		elfogadott javaslat
+NY1020	N209	NYITOTT_FELADATOK.md:1020	nem_kell		elfogadott javaslat
+NY1021	N210	NYITOTT_FELADATOK.md:1021	kell		elfogadott javaslat
+NY1022	N211	NYITOTT_FELADATOK.md:1022	atnezes		
+NY1023	N212	NYITOTT_FELADATOK.md:1023	nem_kell		elfogadott javaslat
+NY1024	N213	NYITOTT_FELADATOK.md:1024	kell		elfogadott javaslat
+NY1025	N214	NYITOTT_FELADATOK.md:1025	nem_kell		elfogadott javaslat
+NY1026	N215	NYITOTT_FELADATOK.md:1026	kell		elfogadott javaslat
+NY1027	N216	NYITOTT_FELADATOK.md:1027	nem_kell		elfogadott javaslat
+NY1028	N-F175Ba	NYITOTT_FELADATOK.md:1028	nem_kell		elfogadott javaslat
+NY1029	N-F175Ka	NYITOTT_FELADATOK.md:1029	nem_kell		elfogadott javaslat
+NY1030	N-F175Aa	NYITOTT_FELADATOK.md:1030	nem_kell		elfogadott javaslat
+NY1031	N-F175Ab	NYITOTT_FELADATOK.md:1031	nem_kell		elfogadott javaslat
+NY1032	N-F175Ma	NYITOTT_FELADATOK.md:1032	atnezes		
+NY1033	N-F175Mb	NYITOTT_FELADATOK.md:1033	atnezes		
+NY1034	N-F175Mc	NYITOTT_FELADATOK.md:1034	atnezes		
+NY1035	N-F175Md	NYITOTT_FELADATOK.md:1035	nem_kell		elfogadott javaslat
+NY1036	N-F175Me	NYITOTT_FELADATOK.md:1036	atnezes		
+NY1037	N217	NYITOTT_FELADATOK.md:1037	nem_kell		elfogadott javaslat
+NY1038	N218	NYITOTT_FELADATOK.md:1038	kell		elfogadott javaslat
 NY1039	N219	NYITOTT_FELADATOK.md:1039	kell		
+NY1040	N220	NYITOTT_FELADATOK.md:1040	kell		elfogadott javaslat
+NY1041	N-F232a	NYITOTT_FELADATOK.md:1041	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1042	N-F232b	NYITOTT_FELADATOK.md:1042	nem_kell		elfogadott javaslat
+NY1043	N-F232c	NYITOTT_FELADATOK.md:1043	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1044	N-F232d	NYITOTT_FELADATOK.md:1044	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1045	N-F232e	NYITOTT_FELADATOK.md:1045	kell		elfogadott javaslat
+NY1046	N-F236a	NYITOTT_FELADATOK.md:1046	nem_kell		elfogadott javaslat
+NY1047	N221	NYITOTT_FELADATOK.md:1047	kell		elfogadott javaslat
+NY1048	N223	NYITOTT_FELADATOK.md:1048	kell		elfogadott javaslat
+NY1049	N224	NYITOTT_FELADATOK.md:1049	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1050	N225	NYITOTT_FELADATOK.md:1050	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1051	N226	NYITOTT_FELADATOK.md:1051	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1052	N227	NYITOTT_FELADATOK.md:1052	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1053	N228	NYITOTT_FELADATOK.md:1053	atnezes		
+NY1054	N229	NYITOTT_FELADATOK.md:1054	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1055	N230	NYITOTT_FELADATOK.md:1055	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1056	N231	NYITOTT_FELADATOK.md:1056	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1057	N232	NYITOTT_FELADATOK.md:1057	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1058	N233	NYITOTT_FELADATOK.md:1058	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1059	N234	NYITOTT_FELADATOK.md:1059	kell		elfogadott javaslat
+NY1060	N235	NYITOTT_FELADATOK.md:1060	kell		elfogadott javaslat
+NY1061	N236	NYITOTT_FELADATOK.md:1061	kell		elfogadott javaslat
+NY1062	N241	NYITOTT_FELADATOK.md:1062	kell		elfogadott javaslat
+NY1063	N242	NYITOTT_FELADATOK.md:1063	kell		elfogadott javaslat
+NY1064	N243	NYITOTT_FELADATOK.md:1064	kell		elfogadott javaslat
+NY1065	N244	NYITOTT_FELADATOK.md:1065	kell		elfogadott javaslat
+NY1066	N245	NYITOTT_FELADATOK.md:1066	kell		elfogadott javaslat
+NY1068	N247	NYITOTT_FELADATOK.md:1068	kell		elfogadott javaslat
+NY1069	N248	NYITOTT_FELADATOK.md:1069	kell		elfogadott javaslat
+NY1070	N249	NYITOTT_FELADATOK.md:1070	kell		elfogadott javaslat
+NY1071	N250	NYITOTT_FELADATOK.md:1071	kell		elfogadott javaslat
+NY1072	N251	NYITOTT_FELADATOK.md:1072	kell		elfogadott javaslat
+NY1073	N252	NYITOTT_FELADATOK.md:1073	kell		elfogadott javaslat
+NY1074	N253	NYITOTT_FELADATOK.md:1074	atnezes		
+NY1075	N254	NYITOTT_FELADATOK.md:1075	kell		elfogadott javaslat
+NY1076	N255	NYITOTT_FELADATOK.md:1076	atnezes		
+NY1077	N256	NYITOTT_FELADATOK.md:1077	kell		elfogadott javaslat
+NY1078	N257	NYITOTT_FELADATOK.md:1078	kell		elfogadott javaslat
+NY1079	N258	NYITOTT_FELADATOK.md:1079	kell		elfogadott javaslat
+NY1080	N259	NYITOTT_FELADATOK.md:1080	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1081	N260	NYITOTT_FELADATOK.md:1081	kell		elfogadott javaslat
+NY1082	N261	NYITOTT_FELADATOK.md:1082	kell		elfogadott javaslat
+NY1083	N262	NYITOTT_FELADATOK.md:1083	kell		elfogadott javaslat
+NY1084	N263	NYITOTT_FELADATOK.md:1084	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1085	N264	NYITOTT_FELADATOK.md:1085	kell		elfogadott javaslat
+NY1086	N265	NYITOTT_FELADATOK.md:1086	kell		elfogadott javaslat
+NY1087	N268	NYITOTT_FELADATOK.md:1087	kell		elfogadott javaslat
+NY1088	N269	NYITOTT_FELADATOK.md:1088	kell		elfogadott javaslat
+NY1089	N270	NYITOTT_FELADATOK.md:1089	atnezes		
+NY1091	N271	NYITOTT_FELADATOK.md:1091	nem_kell		elfogadott javaslat
+NY1092	N272	NYITOTT_FELADATOK.md:1092	kell		elfogadott javaslat
+NY1093	N273	NYITOTT_FELADATOK.md:1093	nem_kell		elfogadott javaslat
+NY1094	N274	NYITOTT_FELADATOK.md:1094	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1095	N275	NYITOTT_FELADATOK.md:1095	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1096	N276	NYITOTT_FELADATOK.md:1096	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1097	N277	NYITOTT_FELADATOK.md:1097	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1098	N278	NYITOTT_FELADATOK.md:1098	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1099	N279	NYITOTT_FELADATOK.md:1099	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1100	N280	NYITOTT_FELADATOK.md:1100	kell		elfogadott javaslat
+NY1101	N281	NYITOTT_FELADATOK.md:1101	nem_kell		elfogadott javaslat
+NY1102	N282	NYITOTT_FELADATOK.md:1102	nem_kell		elfogadott javaslat
+NY1103	N283	NYITOTT_FELADATOK.md:1103	nem_kell		elfogadott javaslat
+NY1104	N284	NYITOTT_FELADATOK.md:1104	kell		elfogadott javaslat
+NY1105	N285	NYITOTT_FELADATOK.md:1105	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1106	N286	NYITOTT_FELADATOK.md:1106	nem_kell		elfogadott javaslat
+NY1107	N287	NYITOTT_FELADATOK.md:1107	kell		elfogadott javaslat
+NY1108	N288	NYITOTT_FELADATOK.md:1108	nem_kell		elfogadott javaslat
+NY1109	N289	NYITOTT_FELADATOK.md:1109	kell		elfogadott javaslat
+NY1110	N290	NYITOTT_FELADATOK.md:1110	atnezes		
+NY1111	N291	NYITOTT_FELADATOK.md:1111	kell		elfogadott javaslat
+NY1112	N292	NYITOTT_FELADATOK.md:1112	nem_kell		elfogadott javaslat
+NY1113	N293	NYITOTT_FELADATOK.md:1113	kell		elfogadott javaslat
+NY1114	N294	NYITOTT_FELADATOK.md:1114	kell		elfogadott javaslat
+NY1115	N295	NYITOTT_FELADATOK.md:1115	kell		elfogadott javaslat
+NY1116	N296	NYITOTT_FELADATOK.md:1116	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1117	N297	NYITOTT_FELADATOK.md:1117	kell		elfogadott javaslat
+NY1118	N298	NYITOTT_FELADATOK.md:1118	atnezes		
+NY1119	N299	NYITOTT_FELADATOK.md:1119	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+NY1120	N300	NYITOTT_FELADATOK.md:1120	nem_kell		elfogadott javaslat
+NY1121	N301	NYITOTT_FELADATOK.md:1121	nem_kell		elfogadott javaslat
+NY1122	N302	NYITOTT_FELADATOK.md:1122	nem_kell		elfogadott javaslat
+NY1123	N303	NYITOTT_FELADATOK.md:1123	nem_kell		elfogadott javaslat
+NY1124	N304	NYITOTT_FELADATOK.md:1124	kell		elfogadott javaslat
+NY1125	N305	NYITOTT_FELADATOK.md:1125	kell		elfogadott javaslat
+NY1126	N306	NYITOTT_FELADATOK.md:1126	kell		elfogadott javaslat
+NY1127	N307	NYITOTT_FELADATOK.md:1127	kell		elfogadott javaslat
+NY1128	N308	NYITOTT_FELADATOK.md:1128	nem_kell		elfogadott javaslat
+NY1129	N309	NYITOTT_FELADATOK.md:1129	nem_kell		elfogadott javaslat
+NY1130	N310	NYITOTT_FELADATOK.md:1130	kell		elfogadott javaslat
+NY1131	N311	NYITOTT_FELADATOK.md:1131	kell		elfogadott javaslat
+NY1132	N312	NYITOTT_FELADATOK.md:1132	atnezes		
+NY1133	N313	NYITOTT_FELADATOK.md:1133	nem_kell		elfogadott javaslat
+NY1134	N314	NYITOTT_FELADATOK.md:1134	kell		elfogadott javaslat
+NY1135	N315	NYITOTT_FELADATOK.md:1135	kell		elfogadott javaslat
+NY1136	N316	NYITOTT_FELADATOK.md:1136	kell		elfogadott javaslat
+NY1137	N317	NYITOTT_FELADATOK.md:1137	kell		elfogadott javaslat
+NY1138	N318	NYITOTT_FELADATOK.md:1138	kell		elfogadott javaslat
+NY1139	N319	NYITOTT_FELADATOK.md:1139	nem_kell		elfogadott javaslat
+NY1140	N320	NYITOTT_FELADATOK.md:1140	kell		elfogadott javaslat
+NY1149		NYITOTT_FELADATOK.md:1149	nem_kell		elfogadott javaslat
+NY1150		NYITOTT_FELADATOK.md:1150	atnezes		
+NY1151		NYITOTT_FELADATOK.md:1151	nem_kell		elfogadott javaslat
+NY1152		NYITOTT_FELADATOK.md:1152	atnezes		
+NY1153		NYITOTT_FELADATOK.md:1153	nem_kell		elfogadott javaslat
+NY1154		NYITOTT_FELADATOK.md:1154	nem_kell		elfogadott javaslat
+NY1155		NYITOTT_FELADATOK.md:1155	nem_kell		elfogadott javaslat
+NY1159		NYITOTT_FELADATOK.md:1159	kell		elfogadott javaslat
+NY1160	N-F124a	NYITOTT_FELADATOK.md:1160	nem_kell		elfogadott javaslat
+NY1161	N-F124c	NYITOTT_FELADATOK.md:1161	nem_kell		elfogadott javaslat
+NY1162	N-F150a	NYITOTT_FELADATOK.md:1162	nem_kell		elfogadott javaslat
+NY1164	N-F160a	NYITOTT_FELADATOK.md:1164	nem_kell		elfogadott javaslat
+NY1165	N-F160b	NYITOTT_FELADATOK.md:1165	nem_kell		elfogadott javaslat
+NY1166	N-F152a	NYITOTT_FELADATOK.md:1166	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
 NY1167	N-F152b	NYITOTT_FELADATOK.md:1167	kell		
+NY1168	N-F152c	NYITOTT_FELADATOK.md:1168	kell		elfogadott javaslat
+NY1169	N-F152d	NYITOTT_FELADATOK.md:1169	nem_kell		elfogadott javaslat
+NY1170	N-F152e	NYITOTT_FELADATOK.md:1170	atnezes		
 NY1171	N-F152f	NYITOTT_FELADATOK.md:1171	kell	egy szűk tétel a kiadás után: kettős kereszthivatkozás, egyforma „Értelmezési szint” oszlop, kétszer leírt PaRDeS-magyarázat	
+NY1172	N-F152g	NYITOTT_FELADATOK.md:1172	nem_kell		elfogadott javaslat
+NY1173		NYITOTT_FELADATOK.md:1173	nem_kell		elfogadott javaslat
+NY1174		NYITOTT_FELADATOK.md:1174	nem_kell		elfogadott javaslat
+NY1175		NYITOTT_FELADATOK.md:1175	atnezes		
+NY1176		NYITOTT_FELADATOK.md:1176	nem_kell		elfogadott javaslat
+NY1177		NYITOTT_FELADATOK.md:1177	kell		elfogadott javaslat
+NY1178		NYITOTT_FELADATOK.md:1178	atnezes		
+NY1179		NYITOTT_FELADATOK.md:1179	nem_kell		elfogadott javaslat
+NY1180		NYITOTT_FELADATOK.md:1180	nem_kell		elfogadott javaslat
+F7	#7	FELADATOK.md:18	kell		elfogadott javaslat
+F48	#48	FELADATOK.md:19	atnezes		
+F81	#81	FELADATOK.md:20	atnezes		
+F106	#106	FELADATOK.md:21	nem_kell		elfogadott javaslat
+F123	#123	FELADATOK.md:22	kell		elfogadott javaslat
+F133	#133	FELADATOK.md:23	nem_kell		elfogadott javaslat
+F138	#138	FELADATOK.md:24	atnezes		
+F154	#154	FELADATOK.md:25	kell		elfogadott javaslat
 F237	#237	FELADATOK.md:26	kell		
+F239	#239	FELADATOK.md:27	kell		elfogadott javaslat
+F101	#101	FELADATOK.md:33	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+F134	#134	FELADATOK.md:34	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+F135	#135	FELADATOK.md:35	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+F137	#137	FELADATOK.md:36	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+F139	#139	FELADATOK.md:37	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
 F10	#10	FELADATOK.md:47	tulhaladott	a lapok egyenként, saját kiadásukkal zárulnak; az LD008 (Préd 9:10) átmegy az ALVIL-001 munkájához (KU3)	
+F13	#13	FELADATOK.md:48	nem_kell		elfogadott javaslat
+F59	#59	FELADATOK.md:49	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+F70	#70	FELADATOK.md:50	atnezes		
+F129	#129	FELADATOK.md:51	nem_kell		elfogadott javaslat
+F153	#153	FELADATOK.md:52	kell		elfogadott javaslat
+F25	#25	FELADATOK.md:58	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+F147	#147	FELADATOK.md:59	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+F281	#281	FELADATOK.md:60	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+F86	#86	FELADATOK.md:66	nem_kell		elfogadott javaslat
+F52	#52	FELADATOK.md:76	nem_kell		elfogadott javaslat
+F156	#156	FELADATOK.md:77	nem_kell		elfogadott javaslat
+F157	#157	FELADATOK.md:78	atnezes		
+F228	#228	FELADATOK.md:79	atnezes		
+F229	#229	FELADATOK.md:80	nem_kell		elfogadott javaslat
+F243	#243	FELADATOK.md:81	nem_kell		elfogadott javaslat
+F245	#245	FELADATOK.md:82	nem_kell		elfogadott javaslat
+F246	#246	FELADATOK.md:83	nem_kell		elfogadott javaslat
+F249	#249	FELADATOK.md:84	nem_kell		elfogadott javaslat
+F251	#251	FELADATOK.md:85	nem_kell		elfogadott javaslat
+F256	#256	FELADATOK.md:86	nem_kell		elfogadott javaslat
+F257	#257	FELADATOK.md:87	nem_kell		elfogadott javaslat
+F258	#258	FELADATOK.md:88	nem_kell		elfogadott javaslat
+F260	#260	FELADATOK.md:89	nem_kell		elfogadott javaslat
+F262	#262	FELADATOK.md:90	kell		elfogadott javaslat
+F263	#263	FELADATOK.md:91	kell		elfogadott javaslat
+F264	#264	FELADATOK.md:92	nem_kell		elfogadott javaslat
+F265	#265	FELADATOK.md:93	nem_kell		elfogadott javaslat
+F275	#275	FELADATOK.md:94	kell		elfogadott javaslat
+F277	#277	FELADATOK.md:95	nem_kell		elfogadott javaslat
+F279	#279	FELADATOK.md:96	nem_kell		elfogadott javaslat
+F295	#295	FELADATOK.md:97	nem_kell		elfogadott javaslat
+F74	#74	FELADATOK.md:103	nem_kell		elfogadott javaslat
+F75	#75	FELADATOK.md:104	atnezes		
+F171	#171	FELADATOK.md:105	atnezes		
+F173	#173	FELADATOK.md:106	kell		elfogadott javaslat
+F205	#205	FELADATOK.md:107	atnezes		
+F240	#240	FELADATOK.md:108	kell		elfogadott javaslat
+F270	#270	FELADATOK.md:110	kell		elfogadott javaslat
+F273	#273	FELADATOK.md:111	kell		elfogadott javaslat
+F274	#274	FELADATOK.md:112	kell		elfogadott javaslat
+F278	#278	FELADATOK.md:113	kell		elfogadott javaslat
+F280	#280	FELADATOK.md:114	kell		elfogadott javaslat
+F282	#282	FELADATOK.md:115	kell		elfogadott javaslat
+F284	#284	FELADATOK.md:116	kell		elfogadott javaslat
+F285	#285	FELADATOK.md:117	kell		elfogadott javaslat
+F286	#286	FELADATOK.md:118	kell		elfogadott javaslat
+F291	#291	FELADATOK.md:119	kell		elfogadott javaslat
+F292	#292	FELADATOK.md:120	kell		elfogadott javaslat
+F122	#122	FELADATOK.md:126	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+F164	#164	FELADATOK.md:127	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+F233	#233	FELADATOK.md:128	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+F234	#234	FELADATOK.md:129	nem_kell		elfogadott javaslat
+F235	#235	FELADATOK.md:130	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+F236	#236	FELADATOK.md:131	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+GY-a	a)	F241_KIADAS_UTANI_TETELEK:11	kell		elfogadott javaslat
+GY-b	b)	F241_KIADAS_UTANI_TETELEK:22	kell		elfogadott javaslat
+GY-c	c)	F241_KIADAS_UTANI_TETELEK:33	atnezes		
+GY-d	d)	F241_KIADAS_UTANI_TETELEK:49	atnezes		
+GY-e	e)	F241_KIADAS_UTANI_TETELEK:60	nem_kell		elfogadott javaslat
 GY-f	f)	F241_KIADAS_UTANI_TETELEK:71	kell		
+GY-g	g)	F241_KIADAS_UTANI_TETELEK:82	kell		elfogadott javaslat
+GY-h	h)	F241_KIADAS_UTANI_TETELEK:93	kell		elfogadott javaslat
+GY-i	i)	F241_KIADAS_UTANI_TETELEK:108	nem_kell		elfogadott javaslat
+GY-j	j)	F241_KIADAS_UTANI_TETELEK:119	nem_kell		elfogadott javaslat
+GY-k	k)	F241_KIADAS_UTANI_TETELEK:130	kell		elfogadott javaslat
+GY-l	l)	F241_KIADAS_UTANI_TETELEK:141	atnezes		
+GY-m	m)	F241_KIADAS_UTANI_TETELEK:152	nem_kell		elfogadott javaslat
+GY-n	n)	F241_KIADAS_UTANI_TETELEK:163	kell		elfogadott javaslat
+GY-o	o)	F241_KIADAS_UTANI_TETELEK:174	nem_kell		elfogadott javaslat
+GY-p	p)	F241_KIADAS_UTANI_TETELEK:186	kell		elfogadott javaslat
+GY-q	q)	F241_KIADAS_UTANI_TETELEK:198	nem_kell		elfogadott javaslat
+GY-r	r)	F241_KIADAS_UTANI_TETELEK:209	nem_kell		elfogadott javaslat
+GY-s	s)	F241_KIADAS_UTANI_TETELEK:220	nem_kell		elfogadott javaslat
+GY-t	t)	F241_KIADAS_UTANI_TETELEK:231	nem_kell		elfogadott javaslat
+GY-u	u)	F241_KIADAS_UTANI_TETELEK:242	nem_kell		elfogadott javaslat
+GY-v	v)	F241_KIADAS_UTANI_TETELEK:253	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+GY-w	w)	F241_KIADAS_UTANI_TETELEK:264	atnezes		
+GY-x	x)	F241_KIADAS_UTANI_TETELEK:275	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+GY-y	y)	F241_KIADAS_UTANI_TETELEK:286	nem_kell		elfogadott javaslat
+GY-z	z)	F241_KIADAS_UTANI_TETELEK:297	kell		elfogadott javaslat
+GY-aa	aa)	F241_KIADAS_UTANI_TETELEK:308	atnezes		
 GY-ab	ab)	F241_KIADAS_UTANI_TETELEK:319	nem_kell	a mai mondat igaz; a KU9 elvethető	
+GY-ac	ac)	F241_KIADAS_UTANI_TETELEK:330	nem_kell		elfogadott javaslat
+GY-ad	ad)	F241_KIADAS_UTANI_TETELEK:341	nem_kell		elfogadott javaslat
+GY-ae	ae)	F241_KIADAS_UTANI_TETELEK:352	kell		elfogadott javaslat
+GY-af	af)	F241_KIADAS_UTANI_TETELEK:363	nem_kell		elfogadott javaslat
+GY-ag	ag)	F241_KIADAS_UTANI_TETELEK:374	nem_kell		elfogadott javaslat
+GY-ah	ah)	F241_KIADAS_UTANI_TETELEK:385	nem_kell	az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad	elfogadott javaslat
+GY-ai	ai)	F241_KIADAS_UTANI_TETELEK:396	nem_kell		elfogadott javaslat
+GY-aj	aj)	F241_KIADAS_UTANI_TETELEK:407	nem_kell		elfogadott javaslat
+GY-ak	ak)	F241_KIADAS_UTANI_TETELEK:418	kell		elfogadott javaslat
+GY-al	al)	F241_KIADAS_UTANI_TETELEK:429	kell		elfogadott javaslat
+GY-am	am)	F241_KIADAS_UTANI_TETELEK:440	nem_kell		elfogadott javaslat
+GY-an	an)	F241_KIADAS_UTANI_TETELEK:451	kell		elfogadott javaslat
+GY-ao	ao)	F241_KIADAS_UTANI_TETELEK:462	nem_kell		elfogadott javaslat
+GY-ap	ap)	F241_KIADAS_UTANI_TETELEK:468	kell		elfogadott javaslat
+GY-aq	aq)	F241_KIADAS_UTANI_TETELEK:478	kell		elfogadott javaslat
+GY-ar	ar)	F241_KIADAS_UTANI_TETELEK:490	kell		elfogadott javaslat
+GY-as	as)	F241_KIADAS_UTANI_TETELEK:503	nem_kell		elfogadott javaslat
+GY-at	at)	F241_KIADAS_UTANI_TETELEK:513	kell		elfogadott javaslat
+GY-au	au)	F241_KIADAS_UTANI_TETELEK:525	nem_kell		elfogadott javaslat
+GY-av	av)	F241_KIADAS_UTANI_TETELEK:537	nem_kell		elfogadott javaslat
+GY-aw	aw)	F241_KIADAS_UTANI_TETELEK:553	nem_kell		elfogadott javaslat
+GY-ax	ax)	F241_KIADAS_UTANI_TETELEK:574	nem_kell		elfogadott javaslat
+GY-ay	ay)	F241_KIADAS_UTANI_TETELEK:590	nem_kell		elfogadott javaslat
+GY-az	az)	F241_KIADAS_UTANI_TETELEK:608	nem_kell		elfogadott javaslat
+GY-ba	ba)	F241_KIADAS_UTANI_TETELEK:618	nem_kell		elfogadott javaslat
