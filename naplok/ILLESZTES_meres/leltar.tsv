@@ -1,0 +1,23 @@
+# GENERÁLT: eszkozok/illesztes/leltar.py
+fuggveny	fajl	sor	viselkedes	proveniencia
+Gerinc._sor_kezdetek	eszkozok/lapgen/bemenet/gerinc.py	359	nema	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+_bdb_sor_kezdetek	eszkozok/lexikon_general.py	3359	nema	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+Gerinc.pelda_szocikk	eszkozok/lapgen/bemenet/gerinc.py	410	nema	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+Gerinc.pelda_kulcs	eszkozok/lapgen/bemenet/gerinc.py	468	nema	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+SzotarHuJavitas.javit	eszkozok/lapgen/bemenet/szotar_javitas.py	44	hangos	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+lekerdezesek.thayer_javitas	eszkozok/olvaso_szerver/lekerdezesek.py	957	hangos	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+thayer_bemenet.javitott_szoveg	eszkozok/thayer_jelolt/thayer_bemenet.py	106	hangos	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+hu_illeszt.strong_illeszt	eszkozok/bdb_jelolt/hu_illeszt.py	243	nema	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+hu_illeszt.szocikkfej_horgony	eszkozok/bdb_jelolt/hu_illeszt.py	422	nema	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+hu_illeszt.szocikkhatar_kezi	eszkozok/bdb_jelolt/hu_illeszt.py	557	hangos	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+TablaPont.keres	eszkozok/olvaso_szerver/bdb_vers_jelentes.py	360	nema	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+hivatkozas_javit	eszkozok/olvaso_szerver/bdb_vers_jelentes.py	457	hangos	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+kartya.kiemel	eszkozok/lapgen/bemenet/kartya.py	405	nema	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+kartya._gj_jelolt	eszkozok/lapgen/bemenet/kartya.py	197	nema	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+lekerdezesek.szovegbe_igazit	eszkozok/olvaso_szerver/lekerdezesek.py	278	nema	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+Gerinc.tartomanyban	eszkozok/lapgen/bemenet/gerinc.py	472	nema	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+bdb_tartomanyban	eszkozok/lexikon_general.py	3470	nema	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+bdb_rovidites.atiras_javit	eszkozok/bdb_rovidites.py	205	nema	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+bdb_rovidites._sorrend_csere	eszkozok/bdb_rovidites.py	392	nema	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+bdb_rovidites.betu_javit	eszkozok/bdb_rovidites.py	465	nema	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22
+bdb_rovidites.zarojel_javit	eszkozok/bdb_rovidites.py	194	nema	scope=eszkozok/illesztes | forras=leltar.py | ts=2026-12-22

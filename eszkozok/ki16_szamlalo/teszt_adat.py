@@ -7,6 +7,7 @@ teszt_adat.py -- a KI16.2 `adat.py` tesztje (python eszkozok/ki16_szamlalo/teszt
 (b) negativ: okonkent legalabb egy jo (nem hibas) mondat NEM talalat;
 (c) a valodi KI14-lapon a vizsgalista minden sora MEGTALALT (a lap hianyaban: skip).
 """
+import builtins
 import contextlib
 import io
 import os
@@ -26,6 +27,56 @@ import adat  # noqa: E402
 
 VIZSGALISTA = os.path.join(adat.REPO, 'naplok', 'KI16_meres', 'ki15_leletek.tsv')
 ELONEZET = os.environ.get('KI16_ELONEZET', 'D:/Claude/scratch-ki14/lap')
+ELES_LISTA = adat.L11_LISTA
+
+# KI22.8: a számláló-tesztek nem az éles L11-listát olvassák, hanem ezt a rögzített kivonatot (kulcs, strong, sorszam, oszt,
+# kivetel_vers): így a lista újraépítése (KI26.3) vagy egy adatjavítás nem buktatja őket. Az illesztés szabályát nézik,
+# nem a lista tartalmát.
+ROGZITETT_SOROK = (
+    'אומר לשמך\tH8034\t9\tegyik_alak_sem\t',
+    'אחר שם\tH7121\t32\tmindket_alak\t',
+    'ארותיה וארותי,\tH0779\t3\tirasjel\t',
+    'הא ׳רמס\tH0127\t6\tegyik_alak_sem\t',
+    'המלך ׃חי ארני חי\tH2416\t4\tegyik_alak_sem\t',
+    'הרע הלב\tH7451\t15\tegyik_alak_sem\t',
+    'ח בער ׳כפר\tH2403\t8\tegyik_alak_sem\t',
+    'ימאסו מים כמו\tH3988\t10\tegyik_alak_sem\t',
+    'ימי הפורים\tH2143\t8\tvalodi_sorrend\tEszt 9:28',
+    'כל תחת השמים\tH8478\t10\tegyik_alak_sem\t',
+    'לעלם שמי וה\tH8034\t9\tegyik_alak_sem\t',
+    'מ רעה ׳בער\tH7451\t26\tegyik_alak_sem\t',
+    'מןהא ׳עפר\tH0127\t5\tegyik_alak_sem\t',
+    'על העביר\tH8593\t3\tegyik_alak_sem\t',
+    'פלשתים סרני בעיני רע עשח\tH7451\t5\tegyik_alak_sem\t',
+    'צר לא\tH6862\t3\tmindket_alak\t',
+    'ראש פתנים\tH6620\t2\tvalodi_sorrend\t5Móz 32:33',
+    'רע אוש\tH7451\t14\tegyik_alak_sem\t',
+    'רעה ממני\tH7451\t26\tegyik_alak_sem\t',
+    'רעה מעשה\tH7451\t26\tvalodi_sorrend\t1Móz 40:17',
+    'רעה מפני\tH7451\t26\tegyik_alak_sem\t',
+    'רעתרעתכם מפגי\tH7451\t26\tegyik_alak_sem\t',
+    'שם מאתשמי אוכיר אשר בכלהמקום\tH8034\t8\tegyik_alak_sem\t',
+    'שמח לב\tH6094\t2\tmindket_alak\t',
+)
+_ELES = {}
+_TMP = None
+
+
+def setUpModule():
+    global _TMP
+    _TMP = tempfile.TemporaryDirectory()
+    ut = os.path.join(_TMP.name, 'l11.tsv')
+    with open(ut, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('# rögzített tesztkivonat\nkulcs\tstrong\tsorszam\toszt\tkivetel_vers\n')
+        f.write(''.join(x + '\n' for x in ROGZITETT_SOROK))
+    _ELES.update(lista=adat.L11_LISTA, idx=adat._L11_IDX)
+    adat.L11_LISTA = ut
+    adat._L11_IDX = adat._l11_betolt()
+
+
+def tearDownModule():
+    adat.L11_LISTA, adat._L11_IDX = _ELES['lista'], _ELES['idx']
+    _TMP.cleanup()
 
 
 def nfc(s):
@@ -145,30 +196,70 @@ class NegativTeszt(unittest.TestCase):
                               'USZ-ONOMA'))
 
 
-class ListaTeszt(unittest.TestCase):
-    def test_a_lista_friss(self):
-        friss, uzenet = adat.lista_friss()
-        self.assertTrue(friss, uzenet)
+class LevalasztasTeszt(unittest.TestCase):
+    """KI22.8: a lista rögzített pillanatkép; a mérés a javítótáblát nem olvassa, adatváltozás nem buktat."""
 
-    def test_elavult_lista(self):
+    def _lap(self, d):
+        os.makedirs(os.path.join(d, 'lexikon'))
+        with open(os.path.join(d, 'lexikon', 'HAMART-001_TUDOMANYOS.md'), 'w', encoding='utf-8') as f:
+            f.write('  > צר לא Ézs 63:9\n')
+
+    def test_a_meres_nem_olvas_adattablat(self):
+        nyitott, eredeti = [], builtins.open
+
+        def figyel(ut, *a, **k):
+            nyitott.append(os.path.abspath(str(ut)))
+            return eredeti(ut, *a, **k)
         with tempfile.TemporaryDirectory() as d:
-            forras = os.path.join(d, 'forras.tsv')
-            with open(forras, 'wb') as f:
-                f.write(b'strong\tsorszam\r\nH0001\t1\r\n')
-            lista = os.path.join(d, 'lista.tsv')
-            with open(lista, 'w', encoding='utf-8') as f:
-                f.write('# x bdb_forras_javitas.tsv@%s (sha)\nkulcs\n' % adat.forras_sha(forras))
-            self.assertTrue(adat.lista_friss(lista, forras)[0])
-            # a forras valtozik -> elavult; a sorvegek (CRLF/LF) nem szamitanak
-            with open(forras, 'wb') as f:
-                f.write(b'strong\tsorszam\nH0001\t1\n')
-            self.assertTrue(adat.lista_friss(lista, forras)[0])
-            with open(forras, 'wb') as f:
-                f.write(b'strong\tsorszam\nH0002\t1\n')
-            friss, uzenet = adat.lista_friss(lista, forras)
-            self.assertFalse(friss)
-            self.assertIn('elavult', uzenet)
-            self.assertFalse(adat.lista_friss(os.path.join(d, 'nincs.tsv'), forras)[0])
+            self._lap(d)
+            builtins.open = figyel
+            try:
+                rc, out, err = OkKapcsolo._fut(['--elonezet', d, '--lap', 'HAMART-001'])
+            finally:
+                builtins.open = eredeti
+        self.assertEqual(rc, 0, err)
+        self.assertIn('L11-SORREND\tHAMART-001\t1', out)
+        self.assertEqual(err, '')
+        adattabla = os.path.join(adat.REPO, 'adat') + os.sep
+        self.assertEqual([x for x in nyitott if x.startswith(adattabla)], [])
+
+    def test_az_eles_lista_betoltheto(self):
+        regi = adat.L11_LISTA
+        adat.L11_LISTA = ELES_LISTA
+        try:
+            idx = adat._l11_betolt()
+        finally:
+            adat.L11_LISTA = regi
+        self.assertGreater(sum(len(x) for x in idx.values()), 0)
+
+    def test_az_eles_lista_gepi_kizaras_nelkul_epult(self):
+        # a gépi „előre álló” kizárás (--kizar-elore) alapból ki; ha azzal épülne a lista, mellé írná ezt a fájlt.
+        # Adattól független őr: konkrét kulcsok meglétét nem kéri számon (egy adatjavítás jogosan törölheti őket).
+        self.assertFalse(os.path.exists(os.path.join(os.path.dirname(ELES_LISTA), 'l11_kizart_elore.tsv')))
+
+    def test_forras_csak_az_epitovel(self):
+        with self.assertRaises(SystemExit) as c:
+            OkKapcsolo._fut(['--elonezet', ELONEZET, '--forras', 'x.tsv'])
+        self.assertEqual(c.exception.code, 2)
+
+    def test_epito_mas_nevu_forrasbol(self):
+        fej = ['strong', 'sorszam', 'bdb_id', 'hiba', 'szo_sorszam', 'elofordulas', 'forras_alak', 'javitott_alak',
+               'allapot', 'indok', 'proveniencia', 'tanu']
+        sor = ['H0001', '1', 'BDB1', 'heber_sorrend', '', '1', 'אבג דהו', '', 'jelolt_marad',
+               'a héber Biblia nem dönt (egyik alak sem áll, vagy kevés az anyag): x', 'p', '']
+        regi = adat.L11_LISTA
+        with tempfile.TemporaryDirectory() as d:
+            forras, adat.L11_LISTA = os.path.join(d, 'uj_tabla.tsv'), os.path.join(d, 'l.tsv')
+            try:
+                with open(forras, 'w', encoding='utf-8', newline='\n') as f:
+                    f.write('\t'.join(fej) + '\n' + '\t'.join(sor) + '\n')
+                rc, _out, err = OkKapcsolo._fut(['--epit-l11', '--forras', forras])
+                self.assertEqual(rc, 0, err)
+                with open(adat.L11_LISTA, encoding='utf-8') as f:
+                    # a repón kívüli forrásnak csak a fájlneve kerül a fejlécbe: hamis `adat/` utat nem rögzít
+                    self.assertIn('Forras: uj_tabla.tsv@%s ' % adat.forras_sha(forras), f.readline())
+            finally:
+                adat.L11_LISTA = regi
 
 
 class EloreKizarasTeszt(unittest.TestCase):
@@ -212,8 +303,8 @@ class EloreKizarasTeszt(unittest.TestCase):
         for r in sorok[1:]:
             self.assertEqual(len(r), 3)
             self.assertTrue(all(x.strip() for x in r))
-        # a kezi kulcsok nincsenek a kulcslistaban, es a lapon nem talalatok
-        with open(adat.L11_LISTA, encoding='utf-8') as f:
+        # a kezi kulcsok nincsenek az eles kulcslistaban, es a lapon nem talalatok
+        with open(ELES_LISTA, encoding='utf-8') as f:
             lista = {x.split('\t')[0] for x in f if not x.startswith('#')}
         self.assertFalse(kulcsok & lista)
         self.assertFalse(okok('  > בח ׳דבק 2Kir 3:3; ׳וְשׁ אַרְצָה 1Móz 38:9; ׳מש מטה Péld 15:24; ׳הש רים Jer 49:9', 'L11-SORREND'))
@@ -226,13 +317,10 @@ class EloreKizarasTeszt(unittest.TestCase):
             with self.assertRaises(ValueError):
                 adat.kezi_kizart(ut)
 
-    def test_valodi_forditott_futamok_a_listaban_vannak(self):
-        # a mero 13 erosen hibas kizarasa: alapbol nincs gepi kizaras, ezek a kulcsok a listaban allnak (es a lapon talalatok)
-        with open(adat.L11_LISTA, encoding='utf-8') as f:
-            lista = {x.split('\t')[0] for x in f if not x.startswith('#')}
+    def test_valodi_forditott_futamok_talalatok(self):
+        # a mero 13 erosen hibas kizarasa: valodi forditott futamok, a lapon talalatok (a gepi kizaras alapbol ki:
+        # test_epito_alapbol_csak_kezi_kizarast_alkalmaz)
         for sor in ('המלך ׃חי ארני חי', 'צר לא', 'כל תחת השמים', 'ימאסו מים כמו', 'על העביר'):
-            kulcs = adat._csontvaz(nfc(sor))[0].strip()
-            self.assertIn(kulcs, lista, sor)
             self.assertTrue(okok('  > ' + sor + ' 1Móz 1:1', 'L11-SORREND'), sor)
 
     def test_epito_alapbol_csak_kezi_kizarast_alkalmaz(self):
@@ -314,7 +402,6 @@ class Ki167Tanuk(unittest.TestCase):
     def test_l11_pe_mem_a_kulcs_javitas_utan(self):
         # HAMART 1756: a kulcs a forras_alak-bol („רעה ממני”) epul; a lapon a javitott „מפני” all
         sor = 'רעה מַעֲשֵׂה Préd 8:11; אהב רעה Mik 3:2 (ketív); שׁוּב מרעה Jer 18:8; 23:14; 44:5; מ רעה ׳בִּעֵר Bír 20:13 (l. II. רַע\u200e 3); רָעָה מִפְּנֵי Jer 7:12; 44:3'
-        self.assertIn('רעה מפני', [x for x in self._kulcsok()])
         tal = okok('  > רָעָה מִפְּנֵי Jer 7:12; 44:3', 'L11-SORREND')
         self.assertEqual(len(tal), 1)
         # HAMART 1567: ח בעד ׳כפּר (a forras „כמּר”, a lapon a javitott pe)
@@ -341,7 +428,7 @@ class Ki167Tanuk(unittest.TestCase):
         # 4: a pe_mem utani kulcsok tanu-verssel; a helyes sorrend a tanu-versben es a sorrendet igazolo versben nem talalat
         for sor in ('  > ראש פתנים 5Móz 32:33, Jób 20:16', '  > ימי הפורים Eszt 9:28'):
             self.assertFalse(okok(sor, 'L11-SORREND'), sor)
-        with open(adat.L11_LISTA, encoding='utf-8') as f:
+        with open(ELES_LISTA, encoding='utf-8') as f:
             ures = [x for x in f if not x.startswith(('#', 'kulcs')) and x.rstrip('\n').split('\t')[3:] == ['valodi_sorrend', '']]
         self.assertEqual(ures, [])
 
@@ -404,10 +491,6 @@ class Ki167Tanuk(unittest.TestCase):
         self.assertEqual(lista['מנס עפצ'][3], 'irasjel')
         self.assertEqual(lista['אבג לא'][3], 'egyik_alak_sem')
 
-    def _kulcsok(self):
-        with open(adat.L11_LISTA, encoding='utf-8') as f:
-            return [x.split('\t')[0] for x in f if not x.startswith(('#', 'kulcs'))]
-
 
 class ProbaTeszt(unittest.TestCase):
     def test_i26_1444_kivetel(self):
@@ -442,6 +525,11 @@ class TisztasagTeszt(unittest.TestCase):
 @unittest.skipUnless(os.path.isfile(os.path.join(ELONEZET, 'lexikon', 'HAMART-001_TUDOMANYOS.md')),
                      'a KI14-lap nincs a gepen (%s)' % ELONEZET)
 class ValodiLapTeszt(unittest.TestCase):
+    def setUp(self):
+        regi = adat._L11_IDX
+        adat._L11_IDX = _ELES['idx']      # a valódi lapot az éles listával mérjük
+        self.addCleanup(setattr, adat, '_L11_IDX', regi)
+
     def test_vizsgalista_minden_sora_megtalalt(self):
         tal = {}
         for lap in adat.LAPOK:
@@ -499,6 +587,9 @@ class OkKapcsolo(unittest.TestCase):
 
     @unittest.skipUnless(os.path.isfile(os.path.join(ELONEZET, 'lexikon', 'HAMART-001_TUDOMANYOS.md')), 'a KI14-lap nincs a gépen (%s)' % ELONEZET)
     def test_okonkenti_osszegek_osszege_a_modulosszeg(self):
+        regi = adat._L11_IDX
+        adat._L11_IDX = _ELES['idx']      # a KI14-lap száma az éles listára szól
+        self.addCleanup(setattr, adat, '_L11_IDX', regi)
         _rc, ki, _e = self._fut(['--elonezet', ELONEZET])
         modulosszeg = [int(s.split('\t')[-1]) for s in ki.splitlines() if s.upper().startswith(('OSSZES', 'ÖSSZES'))][-1]
         egyes = 0
@@ -513,7 +604,9 @@ class OkKapcsolo(unittest.TestCase):
             self.assertTrue(all(s.split('\t')[0] == ok for s in sorok[:-1]), ok)
             egyes += n
         self.assertEqual(egyes, modulosszeg)
-        self.assertEqual(modulosszeg, 64)    # KI16.7-M: 55 + 9 (a versszintu es kulcs-javitasi talalatok a KI14-lapon)
+        with open(ELES_LISTA, encoding='utf-8') as f:
+            if '@7946cbacf784 ' in f.readline():     # a 64 ehhez a listához mért: újraépítés után nem kötelez
+                self.assertEqual(modulosszeg, 64)    # KI16.7-M: 55 + 9
 
 
 if __name__ == '__main__':
