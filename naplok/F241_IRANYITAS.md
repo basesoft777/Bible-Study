@@ -511,6 +511,8 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Nincs külön mért próba (a szerkesztő, 2026-12-22: „nincs mért próba.”):** a KI22.3 rendes feladat, a futás mérése a zárásához tartozik.
 - **A mérő mérője (terv 3.4; a szerkesztő kérdésére, 2026-12-22: „de ezt nem örzi mérő a tervben_?”):** a KI22.2 csak akkor kész, ha a `naplok/F241_EGYADAT_probahelyek.tsv` tíz ma rossz helyét mind jelzi, az öt jót nem, és a kapitány öt, a szerzőnek ismeretlen vak helyén is egyezik. A listát a kapitány írja.
 - **A KU6-takarítás négy laplelete (a kapitány besorolása):** H2555 1Krón 12:17: KI24.2; H2403 Jer 16:10: KI23.5; „arab […]” (N264): KI23.9; csupasz Strong-számok (N242): KI23.
+- **Két gép, két gépsor (a szerkesztő, 2026-12-22: „A szabály az volt a VPS-re is osztunk munkát.”; „És két gépsor van , a vps és a lokal”):** a taskok a helyi gép és a VPS között oszlanak meg, nem csak a kapuk; a teljes kapu azon a gépen fut, amelyik előbb szabad, a lapgen-tesztsort is futtató kapu a VPS-en.
+- **A próbahely-lista javítása (a kapitány, 2026-12-22):** a 13. és a 14. sor (H0056, Ézs 33:9 és 24:4) a rögzített állapoton rossz, nem jó; pótlás: Jóel 1:10, Jer 4:28.
 
 ## Nyitott kérdések
 
