@@ -134,6 +134,148 @@ modell: claude-opus-5-5 → claude-opus-5-6 menet közben, a szerkesztő alapér
 
 - **Számok az új feltétellel:** a BDB-ZAROJEL `kesz` → `nyitott`, maradék 519; a BDB-KONYVFELOLDAS maradéka 0 → 201 (198 kivételsor). A többi 8 `kesz` ok számlálója újramérve 0, kivétel nélkül.
 - **Nem mért:** az 519 és a 200 visszaszámított találat pontossága (E51 `n=0`, ill. `n=1`); a `hibaokok.tsv` KI16-on kívüli okai laponként; hogy a nyers forrást csak az import olvassa-e.
-- **Az előd mérésének kiegészítése:** a 20 újranyitott okból 19 az E51-en bukott volna („nyitott ok 0-s számlálóval”); a szűk hatókörű számláló 0-ja ott most jelzés.
+- **Az előd mérésének kiegészítése:** a 20 újranyitott okból mind a 20 az E51-en bukott volna („nyitott ok 0-s számlálóval”); a szűk hatókörű számláló 0-ja ott most jelzés.
+- **Tesztbukások oka:** a `ki16_szamlalo/teszt_adat.py` három bukását (köztük a K-INDOK és a CLI-kód) az előd diffje okozta, a visszavont javítótábla-fejléc; a visszavonás óta 31 teszt zöld. A `bdb_jelolt/teszt_bont.py` `test_hivatkozas_kezi` az előd mérése szerint a main-en is bukik (a H7121 sora hiányzik a várt listából); itt nem futott újra.
+- **Következmény a taskokra:** a KI16.6, KI16.7 és KI16.8 a mai számlálókkal nem lehet KÉSZ, mert a 14 ok egyikének számlálója sem teljes hatókörű; a kapitány döntése szerint ez így marad (lásd a javítókört).
 - **Elutasított út:** a `bdb_forras_kezi.tsv` (új javítóréteg) visszavonva; a `forras_javit.py` és a két generált tábla a main-nel azonos.
 - **Ismert akadály:** a diff a `hibaokok.tsv`-t (B83, lapbemenet) írja, ezért az E56 F1 az újramérésig bukik.
+
+## Független ellenőrzés — KI16-K, 1. ellenőrzés
+
+ELTÉRÉS: 15 tétel
+
+Brief: `KI16K_utod_szukitett_brief.md` (vele a `KI16_folt_kapu_brief.md` 2. kiegészítésének 2. és 4. pontja, valamint a 3. kiegészítés). Tartomány: `34f7f5bc7..698da7eeb`, PR #1378. Szint: teljes.
+Modell: claude-opus-5-6 (kért: `opus`, a `.claude/agents/fuggetlen-ellenor.md` 5. sora szerint). A `/code-review medium` lefutott. Csak azt vettem át belőle, amit saját próbával vagy a kód olvasásával igazoltam.
+
+A „próba” ideiglenes git-repó a rendszer temp mappájában, a `teszt_folt_kapu.py`, ill. a `teszt_lap_hibaszam.py` saját vázával. Követett fájl nem változott (`git status --short`: üres).
+
+### Leletek, súlyosság szerint
+
+**Fontos**
+
+1. **A befagyasztás más kódalakkal megkerülhető** — `eszkozok/folt_kapu.py:78`, `:212-219`, `:444-453`.
+   - Eset: ezeknél az E49 0 hibát ad.
+     - Új szótár: `X_JAVITAS = (('a','b'),)`, `dict(a='b')`, dict-comprehension, `json.loads(…)`.
+     - A `forras_javit.py`-ban: `KEZI += […]`, `KEZI.append(…)`, `KEZI = […] + […]`, `KEZI_UJ = ((…),)`.
+     - Új tábla: `adat/uj_javitasok.tsv`, `adat/javitasok_bdb.tsv`.
+     - Leltározott tábla átnevezése a névmintán kívülre.
+   - Bizonyíték: próba. A kontrollesetek (lista-literál, `adat/uj_javitas.tsv`) 1-1 hibát adnak. A SEMA 2.89 a névmintán kívüli nevet és az `update()`-et kimondja, a fenti kódalakokat nem.
+   - Javaslat:
+     - A névmintás állandó bármely értékkel legyen HIBA, kivéve a szöveg- és számliterált és a kihagyott neveket.
+     - A KEZI-neveken az `AugAssign` és az `append`/`extend`/`insert` hívás is legyen HIBA.
+     - A regex fogadja a `javitasok` alakot; az `adat/lap_javitasok.tsv` legyen név szerint kizárva.
+     - Leltározott tábla eltűnésekor a kapu nézze az átnevezést (`-M`).
+
+2. **Kétszer álló kivételkulccsal a kivétel mégis nulláz** — `eszkozok/folt_kapu.py:228` (`setdefault`: csak az első sor számít), `eszkozok/folt_szamlalo.py:905-911` (minden sort olvas).
+   - Eset: a meglévő `BDB-ZAROJEL / H0001 / - / -` sor mellé új sor kerül ugyanazzal a kulccsal, `forras-egyedi` osztállyal és kitöltött `besorolta`-val. Az E49 csak a régi sort látja, a számláló az újat igazoltnak veszi, és kiveszi a fő értékből. Így az 519 soronként 0-ra vihető.
+   - Bizonyíték: a „3 kétszer álló kivételkulcs” próba 0 hibát ad, jelentéssor nélkül is; a számláló oldala kódolvasás. A mai táblában nincs ismétlődő kulcs (717 sor).
+   - Javaslat: az ismétlődő kulcs legyen HIBA a két kivételtáblában és a `tabla_tartalma`-ban is.
+
+3. **Régi „Hibajavítás (ok)” sor is kielégíti a kaput** — `eszkozok/folt_kapu.py:613-618`.
+   - Eset: a függvény a változott jelentés minden szakaszát nézi, nem csak a diffben hozzáadott sort. A `naplok/F241_KI16_jelentes.md` most kap ilyen sort. Egy későbbi PR, amely javítósort hoz, és ebben a fájlban bármit módosít, új jelentéssor nélkül is zöld.
+   - Bizonyíték: 1. próba, 0 hiba.
+   - Javaslat: csak a `_hozzaadott_sorok` között álló sor számítson.
+
+4. **Az M a kézi sorokat nem méri** — `eszkozok/folt_kapu.py:663`, `BRIEF_SABLON.md:94`.
+   - Eset: 30 új, okhoz kötött Thayer-javítósor mellett a „folt: 0” átmegy. A `BRIEF_SABLON.md` szerint M az új vagy módosult kézi sorok **és** kivételsorok száma. A gépi rész csak a kivételt méri; ezt a sablon ki is mondja, de a szabály fele így védtelen.
+   - Bizonyíték: 2. próba, 0 hiba.
+   - Javaslat: a küszöb `len(valtozott) + kivetel_db` legyen, a tesztek jelentéssorával együtt.
+
+5. **A két SEMA-visszavonás közül az egyik elmaradt** — `adat/SEMA.md:1458`.
+   - Eset: a szöveg ma „a 2.107 kézi tábla `KEZI_SZOVEG` soraiból”, a main-en „a `forras_javit.py` `KEZI_SZOVEG` listájából”. Ilyen tábla nincs, a 2.107 ma a `task_kontextus.tsv` naplója.
+   - Bizonyíték: `git show 34f7f5bc7:adat/SEMA.md` és a fej 1458. sora összevetve.
+   - Javaslat: a sor vissza a main szövegére.
+
+**Közepes**
+
+6. **A KI16.6, a KI16.7 és a KI16.8 a mai számlálókkal nem lehet KÉSZ** — `eszkozok/terv_futtat.py:1456-1480`, `adat/terv_taskok.tsv:8-10`.
+   - Eset: a `--zart` lista mind a 14 oka `lap` vagy `lista` hatókörű, ezért az E49 szerint nem lehet `kesz`. Az `ok_itelet` tehát zöld ellenőrzővel is NEM-et ad. A taskok kész-feltétele viszont a két lapon mért 0 vagy a kivétel, és a 3. kiegészítés 6. pontja szerint a lap `nyitott` okkal is kiadható.
+   - Bizonyíték: `ok_itelet` a három task listájával: mindháromszor `False`. A `kesz` és a `--pr`/`--merge` ág egyformán hívja, ott nincs eltérés.
+   - A kód a brief szövegét követi („a hozzá kötött hibaok állapotát olvassa”), de a következményt a jelentés nem mondja ki.
+   - Mellékesen: a kisbetűs számlálónevet (`--ok heber_sorrend_magyar_atrendez`) „nincs sora”-ként kezeli, az idézőjeles listát rosszul bontja. Mai taskot egyik sem érint.
+   - Javaslat: a kapitány döntsön. Vagy a 14 számláló bővítése a három task feltétele, vagy a lapszintű task a lapszámot olvassa.
+
+7. **Az igazolt kivétel útja zárva** — `eszkozok/folt_kapu.py:509-511`, `:554-557`.
+   - Eset (a): egy szabályos lapkivétel (`db`=1, az ok `elotte`=1) HIBA, mert a lap-kivételtábla saját sora nem számít a kötött sorok közé.
+   - Eset (b): a BDB-ZAROJEL egyetlen sora sem sorolható át. Az `elotte` 598, a kötött sor 519 + 6 = 525, mert a generátorban már javított helyek is „máshol álló” hibának számítanak.
+   - Bizonyíték: 4. és 5. próba, 1-1 hiba; a 6 kötés az `adat/javitosor_ok.tsv`-ből. A brief betűjét („`elotte` legfeljebb a kötött sorok száma”) a kód teljesíti.
+   - Javaslat: a lapkivétel `db`-je számítson bele, és a mérce a mai maradék legyen, ne az `elotte`.
+
+8. **Az F9 néma kivételt is átenged** — `eszkozok/lap_hibaszam.py:911-923`.
+   - Eset: két ok kivétele ugyanazt a `jeloles` szöveget adja meg, és mindkettő ugyanazokat az előfordulásokat számolja magának. A `jeloles` lehet maga a hibás szöveg is; a teszt csonkja így működik (`teszt_lap_hibaszam.py`, `kivetel_sor`).
+   - Bizonyíték: próba. A PROZA-TENY kivétele `jeloles`=`HIBA KI-ATLAG`-gal, saját jelölés nélkül: 0 bukás, állapot KIVÉTEL.
+   - Javaslat: laponként és jelölésenként összegzett darabszám, és a `jeloles` ne egyezhessen a találatlista idézetével.
+
+9. **Git-hiba némán zöld lehet** — `eszkozok/folt_kapu.py:128-132`, `:154`, `:466`, `:568`, `:576`.
+   - Eset: ha csak a `git diff` hibázik, az új `*_javitas*` tábla HIBA-ja eltűnik. Ha a `ls-tree` vagy egy tábla `show` lekérése hibázik, az új javítósor HIBA-ja tűnik el.
+   - Bizonyíték: 13. és 13b. próba. A kontroll 3 hibájából az érintettek hiányoznak. A feloldhatatlan alap- vagy fej-ref viszont hangosan bukik (13c, 13d).
+   - Javaslat: a `diff` és a `ls-tree` hibája legyen kivétel, ill. HIBA. A `show`-nál a „nincs ilyen fájl” váljon el a git-hibától.
+
+10. **Álpozitív: oszlopbővítés és ártatlan állandó** — `eszkozok/folt_kapu.py:182-187`, `:427`, `:80-81`.
+    - Eset (a): egy leltározott tábla új oszlopa (pl. `eredet`) minden sort „módosult, ok nélkül” hibává tesz.
+    - Eset (b): a `JAVITAS_TIPUSOK = {…}` és a `HEBER_KEZI_ALLAPOT = {…}` „új javítószótár”.
+    - Bizonyíték: 10. és 12. próba.
+    - **A párhuzamos `claude/f241-bdb-egyreteg` ágat (85f5058c9) ez ma nem állítja meg:** a `fagyasztas_vizsgalat` 0 hibát ad rá, a törölt táblára 0 kötés mutat, az `eredet` nem leltározott táblában áll. Az ágon egy új B78-sor (H8415) okhoz kötetlen; ezt a régi szabály is jelezné.
+    - Javaslat: csak a mindkét oldalon meglévő oszlopokat vesse össze (a kivételtábláknál már így van), és bővüljön a kihagyott nevek listája.
+
+**Alacsony**
+
+11. **A `_k(tő, alak)` tövének cseréje láthatatlan** — `eszkozok/folt_kapu.py:293`. A 9. próba (`'mond'` → `'mondik'`) 0 hibát ad. Az `adat/SEMA.md` 2.89 szerint „a kódbeli szótárban az érték változása is módosítás”. Javaslat: a tő kerüljön a tárolt tartalomba.
+
+12. **A SEMA 2.89 önmagának ellentmond** — `adat/SEMA.md:3107` körül. A befagyasztás után is áll: „új tábla a leltárba kerül, ugyanabban a PR-ban”, holott az új tábla HIBA. Javaslat: a zárójeles mondat törlése.
+
+13. **Téves szám a jelentésben** — `naplok/F241_KI16_jelentes.md:137`. „A 20 újranyitott okból 19 az E51-en bukott volna”; a mérés szerint mind a 20. Bizonyíték: `allapot_ellenorzes_reszletes` a hatókörmező elrejtésével 20 „nyitott ok 0-s számlálóval” HIBA, a fejen 20 jelzés. Javaslat: 19 → 20.
+
+14. **A felmérés ellentmond magának** — `naplok/F241_KI16K_felmeres_2026-12-22.md`, 1. és 2. szakasz. Az 1. szakasz a BDB-KONYVFELOLDAS-t `lista` hatókörűnek mondja, és a kód ezt igazolja (`folt_szamlalo.py:250-255`: az F46-napló soraiból indul). A 2. szakasz 24 `KEZI_HIVATKOZAS`-sort részben azért sorol `forras-egyedi`-be, mert ennek a számlálója „teljes”. Az osztályt a beolvasztó szál viszi tovább. Javaslat: a (c) feltétel újraítélése a 24 sorra, vagy megjegyzés.
+
+15. **A brief egyik kérdésére nincs válasz** — `naplok/F241_KI16_jelentes.md`, KI16-K szakasz. A brief kérte kibontani, hogy a `ki16_szamlalo/teszt_adat.py` K-INDOK- és CLI-bukását ez a diff okozza-e. A fejen ma `python -B eszkozok/ki16_szamlalo/teszt_adat.py`: 31 teszt, OK. A jelentés ezt nem írja le, és a `teszt_bont.py` ismert bukását sem említi. Javaslat: egy mondat.
+
+### Pontonként
+
+| pont | eredmény | fájl:sor | parancs / indok |
+|---|---|---|---|
+| 0. modell | OK | `naplok/F241_KI16_jelentes.md:133` | A menet közbeni modellváltást a jelentés kimondja; új `modell` mező nincs a diffben. |
+| Visszavonás: `bdb_forras_kezi.tsv`, `forras_javit.py`, `bdb_forras_javitas.tsv`, `bdb_vers_jelentes.tsv` | OK | — | `git diff --stat 34f7f5bc7 698da7eeb -- <4 út>`: üres; `git ls-tree`: a kézi tábla nincs. |
+| Visszavonás: SEMA | ELTÉRÉS | `adat/SEMA.md:1458` | 5. lelet |
+| `szamlalo_hatokor`, 20 `kesz` → `nyitott` | OK | `adat/hibaokok.tsv` | Saját összevetés: 16 `teljes`, 13 `lap`, 17 `lista`; 20 + a BDB-ZAROJEL újranyitva; 8 `kesz` maradt, mind `teljes`. |
+| A módosítás kötése az E49-ben | ELTÉRÉS | `folt_kapu.py:293`, `:427` | 10. és 11. lelet |
+| A leltár befagyasztása | ELTÉRÉS | `folt_kapu.py:472` | 1. és 9. lelet |
+| 2. kiegészítés 2. pont (kivételtáblák) | ELTÉRÉS | `folt_kapu.py:506` | 2. és 7. lelet; a régi 717 sor jelzés, nem bukás. |
+| 2. kiegészítés 4. pont, a jelentés első sora | ELTÉRÉS | `folt_kapu.py:595` | 3. és 4. lelet; a KI18.1 táblánkénti kimutatása a `BRIEF_SABLON.md`-ben áll. |
+| 3. kiegészítés: a kivétel nem nulláz | OK | `folt_szamlalo.py:893` | BDB-ZAROJEL: 519, BDB-KONYVFELOLDAS: 201, igazolt kivétel 0 és 0. |
+| E56 F5, F8, hibaszám | OK | `lap_hibaszam.py:665-752`, `:1026` | `--ki18-kapu --alap 34f7f5bc7`: 27 bukás (F1 1, F4 12, F8 14); HAMART 29, ISTENTISZT 23 javítatlan, kivétel 0. |
+| E56 F9 | ELTÉRÉS | `lap_hibaszam.py:911` | 8. lelet; lap nélkül a `--ki18-kapu` helyesen bukik (kódolvasás és meglévő teszt). |
+| E51 új jelzéságazata | OK | `szamlalo_pontossag.py:479` | Csak `lap`/`lista` és 0/0 esetén jelzés; a `teljes` és az üres hatókör HIBA marad. |
+| `terv_futtat kesz` | ELTÉRÉS | `terv_futtat.py:1456` | 6. lelet |
+| CSAPDAK-mondatok, KU-tétel | OK | `CSAPDAK.md:120-122` | Mind a négy kért mondat áll, a KU-tétel felvéve; a darabszámok (717, 519, 16/13/17, 20) egyeznek a táblákkal. |
+| Határeset: `szotari_jel` = `lista` | OK | `adat/hibaokok.tsv` | Hét rögzített szigla; a leírás kimondja, hogy a többi jelet (Dl, Zim, Lzb …) nem méri. A „gyengébb számít” szabály szerint `lista`. |
+| Határeset: BDB-MAQQEF-ALEF = `teljes` | OK | `hibaok_szamlalo.py:1177` | Álnegatív-próba a teljes `bdb_szakaszok.tsv`-n, kb. 35 gyakori pontozott előtagszóval (עד, בן, מן, כי, לא, בית …): csak valódi szavak jöttek (pl. הָרִאשֹׁן, לְבָאוֺת), kihagyott hiba nem. A listán kívüli előtagra nem bizonyíték. |
+| A1 | OK | — | A nem mért állítások (519 és 200 pontossága) a jelentésben jelölve. |
+| A2 | OK | — | A felvett KU-tétel okai a táblában ma is `nyitott` állapotúak. |
+| A3–A5 | nem alkalmazható | — | Tanulmány- és motívumréteg nincs a diffben. |
+| A6 (E12–E15) | NEM ELLENŐRIZHETŐ | — | A CI-naplóból csak a HIBA-sorokat néztem. |
+| CI (51036260151, a fejre szól) | piros | `adat/lap_hibaszam.tsv` | Az `e2_e37` jobban egyetlen HIBA-sor: E56 F1 (ismert). A tesztek, az E1 és a generálás zöld. |
+
+**Kötelező lista**
+1. Törölt vagy kiszűrt sor: 0.
+2. Kulcstartomány: a kulcsok és a sorrend azonosak a `hibaokok`, a `hibaok_kivetel` és a `szamlalo_meresek` táblában.
+3. A „main-nel azonos” állítás a négy visszavont fájlra igaz, a SEMA-ra nem.
+4. Sorszám Δ: `hibaokok` 46→46, `hibaok_kivetel` 717→717, `szamlalo_meresek` 46→46, `lap_hibaszam_kivetelek` 0→0; bontási napló nem kell. Változott mezők:
+   - `hibaokok`: új `szamlalo_hatokor`, 21 `allapot`, 2 `utana`, 46 bővített `proveniencia`;
+   - `szamlalo_meresek`: 2 `meres` és 2 `proveniencia`;
+   - `hibaok_kivetel`: két új oszlop, mind `-`, és a fejmegjegyzés.
+5. Megállási pont: a `--ki18-kapu` 13-ról 27-re nőtt, ez a megállás feltétele volt. A kapitány döntését a `DT-F241foltkapu` rögzíti; a menetbeli egyeztetést nem láttam.
+
+### Mit nem ellenőriztem
+- A két SECE-HOMONIM-számláló és a `ki16_szamlalo` (14 ok) kódját nem olvastam végig; a hatókörüket a tábla indoka és a leírás alapján néztem. A `d23_szamlalok.py`-nál csak a három lapos `LAPOK` állandót igazoltam.
+- Az 519 és a 201 találat tartalmi helyességét, valamint a 46 kézi sor besorolását a forrásokban.
+- A `teszt_bont.py`-t nem futtattam, és a main-en egyetlen tesztet sem. A main 13 hibáját a fej F1 + F4 számából következtettem.
+- Az E49-et a `bdb-egyreteg` és a kapu-PR valódi összeolvasztásán; az ág fejét csak a függvényekkel, külön mértem.
+- A CSAPDAK történeti adatait (d59682016, 2026-10-28; a #1355 34 sora; 4396 jelölt).
+- Lapot nem generáltam, a lapok tartalmát nem olvastam.
+
+### Javítás — KI16-K, 1. kör (2026-12-22)
+
+- **Javítva (13):** 1. (minden gyűjtemény-érték, a KEZI-listák más bővítése, a `*javitasok*` név és az átnevezés is HIBA), 2., 3., 4. (M a `manual` és a kódbeli sorokat is számolja, a gép írta sort nem), 5., 8., 9. (git-hibánál a kapu bukik), 10., 11., 12., 13., 14. (fenntartás a felmérésben), 15.
+- **Részben (1):** 7. (a) javítva: a lapkivétel `db`-je a kötött sorok közé számít. A (b) döntése (a kapitány, 2026-12-22): a szabály marad; a BDB-ZAROJEL `nyitott`, 519 maradékkal, igazolt kivétel nincs. Indok: az `elotte`-mérce a szerkesztő jóváhagyta szöveg, és az ok gyökérjavítása KU-tétel.
+- **Döntéssel lezárva, kódváltozás nélkül (1):** 6. (a kapitány, 2026-12-22): a KI16.6, KI16.7 és KI16.8 nem lehet kész, amíg a kötött okok számlálója nem teljes hatókörű. Indok: ez egyezik a szigorú `--ki18-kapu`-val; a függések rendezése az egységes tervé, nem ennek a PR-nak a része.

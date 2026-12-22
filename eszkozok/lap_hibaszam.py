@@ -908,7 +908,7 @@ def ellenoriz(root=None, alap='origin/main', fej='HEAD', valtozott=None, zart=No
     if ki18:
         for o, h in nem_teljes_okok(root, fej_hash):
             b('F8', HIBAOKOK, 0, 'a(z) %s számlálójának hatóköre `%s`, nem `teljes`: a „nem tudom” nem zöld' % (o, h))
-    lapmappa = egyezes or elonezet
+    lapmappa, jelolesek = egyezes or elonezet, {}
     for (o, l), a_ in sorted(allapot.items()):
         if a_ != 'KIVÉTEL':
             continue
@@ -918,10 +918,15 @@ def ellenoriz(root=None, alap='origin/main', fej='HEAD', valtozott=None, zart=No
             if ki18:
                 b('F9', KIVETELEK, kn, 'a (%s, %s) kivétel jelölése lap nélkül nem igazolható: add meg a lapok mappáját (--egyezes)' % (o, l))
             continue
-        db = lap_szoveg(p).count(unicodedata.normalize('NFC', kd['jeloles'].strip()))
-        if db < int(sorok[(o, l)][1]['szam']):
-            b('F9', KIVETELEK, kn, 'a (%s, %s) kivétel %s találatából a lapon %d jelölt (`%s`): néma kivétel nincs'
-              % (o, l, sorok[(o, l)][1]['szam'], db, kd['jeloles'].strip()))
+        jel = unicodedata.normalize('NFC', kd['jeloles'].strip())
+        jelolesek.setdefault((l, jel), []).append((o, kn, int(sorok[(o, l)][1]['szam'])))
+        if any(len(m) == len(LISTA_OSZLOPOK) and m[0] == l and m[3].strip() == jel for _n, m in tsv(lszoveg)):
+            b('F9', KIVETELEK, kn, 'a (%s, %s) kivétel `jeloles`-e maga a talált hibás szöveg, nem jelölés: `%s`' % (o, l, jel))
+    for (l, jel), tetelek in sorted(jelolesek.items()):     # a közös jelölés darabszáma a kivételek közt oszlik meg
+        kell, db = sum(x[2] for x in tetelek), lap_szoveg(lap_ut(lapmappa, l)).count(jel)
+        if db < kell:
+            b('F9', KIVETELEK, tetelek[0][1], 'a %s lapon a `%s` jelölés %d helyen áll, a kivételek (%s) %d találatot takarnak: '
+              'néma kivétel nincs' % (l, jel, db, ', '.join(x[0] for x in tetelek), kell))
 
     # a lapon újraszámolt szám és sha256 (`--elonezet-gyoker`, a `kesz` a kapitány gépén)
     if elonezet:

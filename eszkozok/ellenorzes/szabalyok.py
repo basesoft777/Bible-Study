@@ -4788,7 +4788,11 @@ def e49_folt_kapu(base_ref, head_ref, esemeny='', root=None):
     if not base_ref or not head_ref or esemeny == 'push':
         return []
     FK = _folt_kapu_modul()
-    return [Talalat('E49', SZINT['E49'], f, n, u) for f, n, u in FK.ellenoriz(base_ref, head_ref, root)]
+    try:
+        hibak = FK.ellenoriz(base_ref, head_ref, root)
+    except FK.GitHiba as e:
+        return [Talalat('E49', SZINT['E49'], 'eszkozok/folt_kapu.py', 0, 'a kapu nem mérhet: %s' % e)]
+    return [Talalat('E49', SZINT['E49'], f, n, u) for f, n, u in hibak]
 
 
 # ---------------------------------------------------------------------------

@@ -97,7 +97,7 @@ class Repo:
         p = os.path.join(self.lapok, 'lexikon', '%s_TUDOMANYOS.md' % lap_id)
         os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p, 'w', encoding='utf-8', newline='\n') as f:
-            f.write('# %s\n\nSzöveg.%s\n' % (lap_id, extra) + ''.join('HIBA %s\n' % o for o in hibak))
+            f.write('# %s\n\nSzöveg.%s\n' % (lap_id, extra) + ''.join('HIBA %s\nJELÖLT %s\n' % (o, o) for o in hibak))
 
     def lapok_ir(self, hibak=None):
         hibak = hibak or {}
@@ -304,8 +304,8 @@ class T4KeszOk(Alap):
 
 def kivetel_sor(ok, lap, db, dontes='DT-F241kikapu', idezet='-', indok='a hely nem hiba ezen a lapon',
                 osztaly='forras-egyedi', besorolta='fuggetlen-ellenor', jeloles=None):
-    # a csonk lapon a találat sora („HIBA <OK>”) maga a jelölés
-    return '\t'.join((ok, lap, str(db), dontes, idezet, indok, osztaly, besorolta, 'HIBA ' + ok if jeloles is None else jeloles, 'manual'))
+    # a csonk lapon minden találat mellett ott áll a jelölés („JELÖLT <OK>”)
+    return '\t'.join((ok, lap, str(db), dontes, idezet, indok, osztaly, besorolta, 'JELÖLT ' + ok if jeloles is None else jeloles, 'manual'))
 
 
 def hibaok_teljes(kiveve=()):
@@ -363,6 +363,15 @@ class T5Kivetel(Alap):
         self.r.mer(ALAP_HIBAK)
         self.kivetel(kivetel_sor('KI-ATLAG', 'HAMART-001', 2, dontes='DT1240', jeloles='[a forrás hibája]'))
         self.assertEqual(feltetelek(self.r.kapu(zart=['KI-ATLAG'], elonezet=self.r.lapok)[0]), ['F9'])
+
+
+    def test_bukik_kozos_jeloles_es_a_hiba_mint_jeloles(self):
+        self.r.mer(ALAP_HIBAK)      # HAMART-001: KI-ATLAG 2, PROZA-TENY 1; a KI-ATLAG jelölése 2 helyen áll
+        self.kivetel(kivetel_sor('KI-ATLAG', 'HAMART-001', 2, dontes='-', idezet='„ez a hely maradhat így a lapon”') + '\n'
+                     + kivetel_sor('PROZA-TENY', 'HAMART-001', 1, dontes='-', idezet='„ez a hely maradhat így a lapon”', jeloles='JELÖLT KI-ATLAG'))
+        self.assertEqual(feltetelek(self.r.kapu(elonezet=self.r.lapok)[0]), ['F9'])
+        self.kivetel(kivetel_sor('KI-ATLAG', 'HAMART-001', 2, dontes='DT1240', jeloles='HIBA KI-ATLAG'))
+        self.assertEqual(feltetelek(self.r.kapu(elonezet=self.r.lapok)[0]), ['F9'])
 
 
 class T6MeroEsJavitas(Alap):
