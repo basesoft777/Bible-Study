@@ -41,7 +41,6 @@ adat/szotar_hu_javitas.tsv	BDB|H0926|6|2Móz 5:1	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H0935|3|1Móz 30:88	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H0954|6|Ez 8:22	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H0957|2|2Móz 29:19	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1004|17|2Krón 10:26	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H1046|3|1Krón 11:27	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H1061|2|Neh 3:12	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H1097|10|4Móz 14:16	BDB-KONYVFELOLDAS
@@ -382,48 +381,7 @@ adat/szotar_hu_javitas.tsv	BDB|H7723|3|vö. נשׂא 1b	BDB-ZAROJEL
 adat/szotar_hu_javitas.tsv	BDB|H4955|2|mint az (fűszerek) égetései; vö. √	BDB-ZAROJEL
 adat/szotar_hu_javitas.tsv	Thayer|G0647|sz4|a helyen, We egy ilyennek a másolata.	szotari_jel
 adat/szotar_hu_javitas.tsv	Thayer|G3857|sz2|Delitzsch, We lag das Paradies?	szotari_jel
-adat/szotar_hu_javitas.tsv	BDB|H3063|11|Jóel 4:30	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4480|20|1Sám 24:28	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5186|13|2Sám 9:15	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5930|2|2Móz 29:28	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7725|50|3Móz 5:33	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H7760|7|40:4; Jób 40:40,	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H8319|2|3Móz 2:15-16	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0215|7|Jób 42:24	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1369|3|2Móz 9:16	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1389|5|Józs 4:18	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H2530|9|5Móz 10:3	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3032|3|Józs 4:3	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3603|10|2Kir 9:14	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3808|18|1Móz 13:19	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4103|4|1Sám 22:5	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4480|36|1Kir 32:47	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5193|5|2Sám 17:10	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5352|9|Józs 4:21	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5591|2|Jóel 1:4	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6605|12|2Móz 39:9	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7043|13|2Móz 21:27	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H3063|11|BDB3477||1|4:30	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H4480|20|||1|24:28	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H5186|13|BDB5153||1|9:15	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H5930|3|BDB6072||1|29:28	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H7725|50|BDB8502||1|5:33	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H7655|4|BDB9929||1|3:19	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H8319|2|BDB9046||1|2:15	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H0215|7|BDB236||1|42:24	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H1369|3|BDB1466||1|9:16	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H1389|5|BDB1452||1|4:18	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H2530|9|BDB2842||1|10:3	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H3032|3|BDB3439||1|4:3	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H3603|10|BDB4211||1|9:14	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H3808|18|BDB4266||1|13:19	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H4103|4|BDB2135||3|22:5	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H4480|36|||1|32:47	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H5193|5|BDB5163||2|17:10	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H5352|9|BDB5364||1|4:21	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H5591|2|BDB5664||1|1:4	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H6605|12|BDB6876||1|39:9	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H7043|13|BDB7448||1|21:27	BDB-KONYVFELOLDAS
 adat/sece_javitas.tsv	G0093|רָאָה	SECE-HEBER-BETUCSERE
 adat/sece_javitas.tsv	G0161|שִׁבְעָה	SECE-HEBER-BETUCSERE
 adat/sece_javitas.tsv	G0163|שָׁבַע	SECE-HEBER-BETUCSERE
@@ -546,8 +504,6 @@ adat/sece_homonim_alsor.tsv	G1122|H5608	sece_homonim
 adat/sece_homonim_alsor.tsv	G5604|H2256	sece_homonim
 adat/szotar_hu_javitas.tsv	BDB|H0423|2|24:11 +	VERSSZAM-ELIRAS-IDEZET
 eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB7254|Qal/-/-	pontcim
-adat/szotar_hu_javitas.tsv	BDB|H6340|7|I, II. מַּח l. פחח.	pontcim
-adat/szotar_hu_javitas.tsv	BDB|H6626|3|kenyér ׃מִנְתָה מִּתִּים אֹתָהּ מָּתוֺת esetén	pontcim
 adat/szotar_hu_javitas.tsv	BDB|H7502|5|1. a heverő déli oldala	pontcim
 adat/szotar_hu_javitas.tsv	BDB|H7649|5|megelégelte a bajt	pontcim
 adat/sece_javitas.tsv	G0064|צוּר	SECE-HEBER-BETUCSERE
@@ -934,6 +890,3 @@ eszkozok/szoto/hibrid.py:KIVETEL	levének	KAROLI-SZOTARI-ALAK
 adat/szotar_hu_javitas.tsv	BDB|H1984|24|קָדְשׁוֺ בְּשֵׁם követi	HEBER-SORREND-MAGYAR-ATRENDEZ
 adat/szotar_hu_javitas.tsv	BDB|H4828|2|מֵרָעָה-t (יָסֻר)	HEBER-SORREND-MAGYAR-ATRENDEZ
 adat/szotar_hu_javitas.tsv	BDB|H1980|17|az י י׳אֲרוֺן ׳ ládájáról) 1Sám 6:8	HEBER-SORREND-MAGYAR-ATRENDEZ
-adat/szotar_hu_javitas.tsv	BDB|H5769|14|ע עד ׳חק 2Móz 12:24	HEBER-SORREND-MAGYAR-ATRENDEZ
-adat/bdb_forras_javitas.tsv	H7121|33|BDB7550||1|18:16	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7121|33|2Sám 18:16	BDB-HIVATKOZAS-STRONG-NINCS
