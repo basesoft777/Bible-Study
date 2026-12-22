@@ -488,6 +488,10 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
   - A KU12.5 `kontextus_becsles` alapja a gazda oldali növekmény (csúcs − betájolás) ×1,7, legfeljebb 300k, nem a terv szerinti csúcs; a „mértnél kisebb” HIBA a növekményhez mér; az alágens saját csúcsa nem alap. Ok: a mért gazda-csúcsok 231–612k, ezek ×1,7-e 300k fölé esik, és a KU12.6 a betájolást külön adja hozzá, így a csúcs-alap kétszer számítaná. A jóváhagyott tervfájl változatlan; az eltérést a KU12.5 jelentése mondja ki.
   - A #1371 (KU12.4) a B-kör előtt beolvadt, mert a KU12.5 függ tőle. A #1368 (KU12.7: a `fuggetlen-ellenor` egy jelentésfájlra korlátozott írásjogot kap; hook-küszöb) a B-kör után megy be.
   - Az egymásra rakott PR-ok bázisát a kapitány kézzel állította main-re, mert a `merge_kesz.py` nem törli a bázis-ágat.
+- **A Workflow taskonként, a szerkesztő jóváhagyásával (a szerkesztő, 2026-12-22):** „Szerintem igy kellene: a worflow már nem fix. A Tervező amikor felépíti a tervet tesz erre javaslatot. És én arra a feldatra jóváhagyom vagy nem.”; a kapitány javaslatára (gépi oszlop és kapu, mérés minden Workflow-s task után, a kemény korlátok fixek): „Igen, így legyen, írd be a KU14.1-be”.
+  - A KU14.1 ezért nem egyszeri próba, amelyből egy egész rendszerre szóló szabály születik, hanem maga a szabály. A task-tábla `vegrehajtas` oszlopa (`gazda` · `workflow` · `workflow-olvaso`) a tervező javaslata a terv írásakor, keretbecsléssel és lépés-, alágens- és időkorláttal; a szerkesztő taskonként jóváhagyja vagy elveti, a jóváhagyás szó szerint a sorba kerül; hook állítja meg a jóváhagyás nélküli Workflow-indítást.
+  - A mérés az első jóváhagyott, nem KU12-típusú (nehéz) taskon fut, mert a KU12 kis kódtaskjainak számai más munkatípusra nem vihetők át (a szerkesztő, 2026-12-22: „a számok a most futó munka tipusból jönnek”).
+  - A KU13 válasza (igen, a 60%-os heti keret fölött is) erre a taskonkénti jóváhagyásra szűkül; a futás előtti keretbecslés és a korlátok kötelezők maradnak. A `MUNKAMENET.md` „Keret” Workflow-mondatát a KU14.1 írja át.
 
 ## Nyitott kérdések
 
