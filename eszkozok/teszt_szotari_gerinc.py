@@ -1071,7 +1071,8 @@ class F185BetuJavitas(unittest.TestCase):
     def test_h0127_blokk_magyar_bekapcsolva(self):
         # F182 (2. fázis, F25): a kapcsoló motívumhalmaz; a HAMART-001 lapján bekapcsolva
         szov = self._blokk('HAMART-001')
-        self.assertIn('(מִן־הָא ׳עָפָר)', szov)            # a HAMART-001 1606. sorának esete (rés/dálet)
+        # a HAMART-001 1606. sorának esete (rés/dálet); F241-KI16.7 L11-SORREND (DT-F241ksa): a szórend is javítva
+        self.assertIn('(עָפָר מִן־הָא׳)', szov)
         self.assertNotIn('עָפָד', szov)
         self.assertIn('vö. még פְּנֵי הָא׳', szov)           # a 1616. sor esete (pe/mem)
         self.assertNotIn('מְּנֵי', szov)

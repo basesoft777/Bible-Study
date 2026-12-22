@@ -415,7 +415,7 @@ def _sorrend_csere(szoveg, strong, javitasok=None, nyom=None):
 
 # ---------------------------------------------------------------- betűjavítás (F185 P4: pe/mem, rés/dálet)
 # A `adat/bdb_forras_javitas.tsv` `pe_mem` és `res_dalet` / `javitva` sorai (a digitalizálás betűhibája: dagesses mem a pe
-# helyett, rés ↔ dálet), megjelenítéskor, MINDKÉT nyelvre: az angol forrásszövegben és a magyar fordítás (#38) héber tokenjeiben
+# helyett, rés ↔ dálet; F241-KI16.7: a kézi `betucsere_kezi` sorok is), megjelenítéskor, MINDKÉT nyelvre: az angol forrásszövegben és a magyar fordítás (#38) héber tokenjeiben
 # is (a fordítás a hibás alakot szó szerint átvette; a `forditasok.tsv` nem íródik át). Pontos héber tokenre (betűk és
 # pontozás, NFD; a rövidítő geres nem a token része), Strongonként; a tábla a forrásbeli helyet (`sorszam`, `szo_sorszam`) a
 # magyar szövegre nem hordozza, ezért egy alak csak akkor cserélődik, ha a Strongban minden előfordulása javított (ha ugyanaz az
@@ -441,7 +441,7 @@ def betu_javitasok(ut=None):
 
 
 def _betu_szamol(ut):
-    jav, tilt = {}, {}
+    jav, tilt, kezi = {}, {}, {}
     try:
         with open(ut or JAVITAS_UT, encoding='utf-8') as f:
             sorok = [x.rstrip('\n').split('\t') for x in f if not x.startswith('#')]
@@ -450,6 +450,12 @@ def _betu_szamol(ut):
     fej = sorok[0] if sorok else []
     for x in sorok[1:]:
         d = dict(zip(fej, x))
+        if d.get('hiba') == 'betucsere_kezi':
+            # F241-KI16.7 (DT-F241ksc): a kézi betűcsere-sor a pe_mem / res_dalet tiltólistája fölött áll
+            if d.get('allapot') == 'javitva' and d.get('javitott_alak'):
+                kezi.setdefault(d['strong'], {})[unicodedata.normalize('NFD', d.get('forras_alak', '')).strip('׳')] = \
+                    unicodedata.normalize('NFD', d['javitott_alak']).strip('׳')
+            continue
         if d.get('hiba') not in ('pe_mem', 'res_dalet'):
             continue
         a = unicodedata.normalize('NFD', d.get('forras_alak', '')).strip('׳')
@@ -458,8 +464,11 @@ def _betu_szamol(ut):
                 unicodedata.normalize('NFD', d['javitott_alak']).strip('׳'))
         else:
             tilt.setdefault(d['strong'], set()).add(a)
-    return {st: {a: next(iter(b)) for a, b in t.items() if len(b) == 1 and a not in tilt.get(st, set())}
-            for st, t in jav.items()}
+    ki = {st: {a: next(iter(b)) for a, b in t.items() if len(b) == 1 and a not in tilt.get(st, set())}
+          for st, t in jav.items()}
+    for st, t in kezi.items():
+        ki.setdefault(st, {}).update(t)
+    return ki
 
 
 def betu_javit(szoveg, strong, javitasok=None):

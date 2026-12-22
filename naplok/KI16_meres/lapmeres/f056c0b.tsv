@@ -1,0 +1,19 @@
+# fej=f056c0b090defac68bf8d5a5135abe6420e8ff61 | scope=HAMART-001, ISTENTISZT-001, TEREMT-001, ANTROP-001 | forras=python eszkozok/lap_hibaszam.py --meres (eszkozok/ki16_szamlalo/{generator,adat,proza}.py) | ts=2026-12-22T08:20:10Z
+lap	sor	ok_id	idezet
+HAMART-001	1393	L11-SORREND	הָאֲדֻמָּה בַּמְּעָרָה
+HAMART-001	1560	L11-SORREND	בח ׳הלך
+HAMART-001	1560	L11-SORREND	ח על ׳יסף
+HAMART-001	1560	L11-SORREND	ח ׳אחר הלך
+HAMART-001	1602	L11-SORREND	ח נְאוֺת ׳מַחֲשַׁכֵּי־אֶרֶץ מָֽלְאו
+HAMART-001	1756	L11-SORREND	מ רעה ׳בִּעֵר
+HAMART-001	1812	L11-SORREND	עֲלִילָה הִתְעִיבוּ ׳הִש
+HAMART-001	3144	PROZA-TENY	573, illetve 71 vers
+ISTENTISZT-001	831	L11-SORREND	׳חָבוּלי שְׁמוֺ כְּבוֺד
+ISTENTISZT-001	831	L11-SORREND	בִשׁ ׳קָרָנו
+ISTENTISZT-001	1041	USZ-ONOMA	- **név** (16) — nevét, nevén: 1Móz 4:26, 1Móz 12:8, 1Móz 13:4, 1Móz 21:33, 1Móz
+ISTENTISZT-001	1086	PROZA-TENY	Úr nevét hívó 1Kir 18:24-et is a hamis istenekhez
+TEREMT-001	785	L11-SORREND	ת מַעְיְנוֺת ׳רַבָּה
+TEREMT-001	785	L11-SORREND	כְּהַרְרֵי צִדְקָֽתְךָ אֵל
+TEREMT-001	785	L11-SORREND	הַיָּם מֵי
+TEREMT-001	797	L11-SORREND	ובהר בבקעה יוצאים
+ANTROP-001	907	L11-SORREND	נפשׁ ובכל לבב בכל
