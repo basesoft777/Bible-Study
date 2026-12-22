@@ -116,12 +116,13 @@ USZ-ONOMA (adat/lapgen_sablonok.tsv:622,917; eszkozok/lapgen/szamitas/szotari_ka
   (`s4.p6.szo.nincs_par(.helyek)`, `.ures(.helyek)`) mind `nincs ujszovetsegi parja` + `,` / `.` veggel: a `.ures` valtozat
   (`... nincs ujszovetsegi parja. Ezek gorog forditasat ...`) a ", ezert egyezes nem varhato" nelkul ugyanazt a hamis
   allitast irja -> szinten talalat (a `שֵׁם (sém)` szora kotve).
-  Szabaly (KI22.17, adatbol; `formula_hianyos_szamol`): a lap motivuma formula-hianyos, ha azonossag_tipusa formulaikus, az
-  OSZ-sorok leggyakoribb tobbtagu strong-kombinacioja k tagu, van UJSZ-i sora, es mindegyikben k-nal kevesebb a strong.
-  Formula-hianyos lapon lelet: (1) a `... a motívum N ószövetségi versében áll; a szónak a motívumban nincs újszövetségi
-  párja` mondat barmely szora, ha N >= a formulat hordozo OSZ-sorok szama; (2) a `- **szó** (n) — …` sor, ha n >= ez a szam,
-  a Karoli-szavak blokk mas soraban van UJSZ-i igehely, ebben nincs; (3) a `nincs a fordulat szavát érintő változat` mondat.
-  Kizart alpozitiv: a nem formula-hianyos motivum lapja (pl. a HAMART-lap igaz mondatai); a ritkabb szo (N < formula-sorok);
+  Szabaly (KI22.17, adatbol; `formula_motivumok_szamol`): a lap motivuma formula-motivum, ha azonossag_tipusa formulaikus, van
+  tobbtagu OSZ-strong-kombinacioja es van UJSZ-i sora (az UJSZ-i sorok strong-szamaitol fuggetlenul). A formula-sorok szama:
+  a leggyakoribb tobbtagu kombinaciot hordozo OSZ-sorok. Formula-motivum lapjan lelet: (1) a `... a motívum N ószövetségi
+  versében áll; a szónak a motívumban nincs újszövetségi párja` mondat barmely szora, ha N*2 > formula-sorok; (2) a
+  `- **szó** (n) — …` sor, ha n*2 > formula-sorok, a Karoli-szavak blokk mas soraban van UJSZ-i igehely, ebben nincs; (3) a
+  `nincs a fordulat szavát érintő változat` mondat (kuszob nelkul).
+  Kizart alpozitiv: a nem formula-motivum lapja (pl. a HAMART-lap igaz mondatai); a ritkabb szo (N*2 <= formula-sorok);
   `nincs az itt vizsgalt szot erinto valtozat` (a szukitett mondat); `**szó**` sor UJSZ-i igehellyel.
 
 Hasznalat: python eszkozok/ki16_szamlalo/adat.py --elonezet <mappa> [--lap HAMART-001 ...] [--tsv <ki>]
@@ -681,32 +682,30 @@ def _sorok_oszlopokkal(szoveg, nev, kell):
     return [dict(zip(s[0], m)) for m in s[1:]]
 
 
-def formula_hianyos_szamol(motivumok_szoveg, elofordulas_szoveg):
-    """{motivum-id: a formulat hordozo OSZ-sorok szama} a formula-hianyos motivumokra; ValueError, ha a tabla hibas."""
+def formula_motivumok_szamol(motivumok_szoveg, elofordulas_szoveg):
+    """{motivum-id: a formulat hordozo OSZ-sorok szama} a formula-motivumokra; ValueError, ha a tabla hibas."""
     motivumok = _sorok_oszlopokkal(motivumok_szoveg, 'motivumok.tsv', ('id', 'azonossag_tipusa'))
     elof = _sorok_oszlopokkal(elofordulas_szoveg, 'elofordulasok.tsv', ('id', 'igehely', 'strong'))
     ki = {}
     for m in motivumok:
         if m.get('azonossag_tipusa', '').strip() != 'formulaikus':
             continue
-        oszov, uszov = {}, []
+        oszov, uszov = {}, False
         for r in elof:
             if r.get('id') != m['id']:
                 continue
-            tagok = tuple(sorted(x.strip() for x in r.get('strong', '').split('+') if x.strip()))
             if _UJSZ_KONYV.match(r.get('igehely', '').strip()):
-                uszov.append(len(tagok))
-            elif len(tagok) > 1:
+                uszov = True
+                continue
+            tagok = tuple(sorted(x.strip() for x in r.get('strong', '').split('+') if x.strip()))
+            if len(tagok) > 1:
                 oszov[tagok] = oszov.get(tagok, 0) + 1
-        if not oszov or not uszov:
-            continue
-        db, k = max((n, len(t)) for t, n in oszov.items())
-        if all(x < k for x in uszov):
-            ki[m['id']] = db
+        if oszov and uszov:
+            ki[m['id']] = max(oszov.values())
     return ki
 
 
-def _formula_hianyos():
+def _formula_motivumok():
     """A levezetes a REPO tablaibol, lustan, egyszer; hianyzo tabla: ValueError (nem 0 talalat)."""
     global _FORMULA
     if _FORMULA is None:
@@ -717,7 +716,7 @@ def _formula_hianyos():
                     szovegek.append(f.read())
             except OSError as e:
                 raise ValueError('USZ-ONOMA: nem olvashato: %s (%s)' % (ut, e))
-        _FORMULA = formula_hianyos_szamol(*szovegek)
+        _FORMULA = formula_motivumok_szamol(*szovegek)
     return _FORMULA
 
 
@@ -728,7 +727,7 @@ def _db(s):
 def talalatok(lap_id, szoveg):
     """(ok_id, sor_szam (1-tol), idezet) -- a lap teljes szovegere. Fajlt csak olvas, lustan (TAHOT, motivum-tablak)."""
     sorok = [_TAG.sub('', x) for x in _nfc(szoveg).split('\n')]
-    formula = _formula_hianyos().get(lap_id)      # None: nem formula-hianyos, nincs USZ-ONOMA
+    formula = _formula_motivumok().get(lap_id)      # None: nem formula-motivum, nincs USZ-ONOMA
     ki = []
     for n, plain in enumerate(sorok, 1):
         # K-INDOK
@@ -766,7 +765,7 @@ def talalatok(lap_id, szoveg):
         if formula is None:
             continue
         for m in _USZ_NEV.finditer(plain):
-            if _db(m.group(1)) >= formula:
+            if _db(m.group(1)) * 2 > formula:
                 ki.append(('USZ-ONOMA', n, _kivag(plain, m.start(), m.end())))
         for t in _USZ_MONDATOK:
             a = plain.find(t)
@@ -775,7 +774,7 @@ def talalatok(lap_id, szoveg):
     # USZ-ONOMA 2: a `**nev** (n)` sor, ha a Karoli-szavak blokk mas soraiban van UJSZ-i igehely, a `nev` sorban nincs
     for n, plain in enumerate(sorok, 1):
         ms = _USZ_NEV_SOR.match(plain)
-        if formula is None or not ms or _db(ms.group(1)) < formula:
+        if formula is None or not ms or _db(ms.group(1)) * 2 <= formula:
             continue
         a = n - 1
         while a - 1 >= 0 and sorok[a - 1].startswith('- **'):

@@ -199,36 +199,51 @@ class NegativTeszt(unittest.TestCase):
 
 
 MOTIVUMOK_PROBA = 'id\tazonossag_tipusa\nA-1\tformulaikus\nB-1\tlexikai\nC-1\tformulaikus\nD-1\tformulaikus\n'
-ELOF_PROBA = ('id\tigehely\tstrong\n' + ''.join('%s\t1Móz %d:1\tH1+H2\n' % (m, i) for m in ('A-1', 'B-1', 'C-1', 'D-1') for i in (1, 2, 3))
+ELOF_PROBA = ('id\tigehely\tstrong\n' + ''.join('%s\t1Móz %d:1\tH1+H2\n' % (m, i) for m in ('A-1', 'B-1', 'C-1') for i in (1, 2, 3, 4))
+              + ''.join('D-1\t1Móz %d:1\tH1+H2\n' % i for i in (1, 2, 3, 4))
               + 'A-1\t1Móz 9:1\tH1\nA-1\tRóm 10:13\tG1\nB-1\tRóm 10:13\tG1\nC-1\tRóm 10:13\tG1+G2\n')
 
 
 class UszSzabalyTeszt(unittest.TestCase):
-    """KI22.17: a formula-hiányosság az adatból; bármely formulatag szavára, nem csak a שֵׁם-re."""
+    """KI22.17: a formula-motívum az adatból; bármely formulatag szavára, nem csak a שֵׁם-re."""
 
     def setUp(self):
         self.addCleanup(setattr, adat, '_FORMULA', adat._FORMULA)
-        adat._FORMULA = adat.formula_hianyos_szamol(MOTIVUMOK_PROBA, ELOF_PROBA)
+        adat._FORMULA = adat.formula_motivumok_szamol(MOTIVUMOK_PROBA, ELOF_PROBA)
 
     def mondat(self, n, helyek=''):
         return ('A קָרָא (kárá) a motívum %s%s ószövetségi versében áll; a szónak a motívumban nincs újszövetségi párja, '
                 'ezért egyezés nem várható.' % (helyek, n))
 
     def test_levezetes(self):
-        # A-1 formula-hiányos (3 sor); B-1 nem formulaikus; C-1 ÚSZ-ben is kéttagú; D-1-nek nincs ÚSZ-sora
-        self.assertEqual(adat._FORMULA, {'A-1': 3})
+        # A-1, C-1: formulaikus, van ÚSZ-sora (a strong-számoktól függetlenül); B-1 nem formulaikus; D-1-nek nincs ÚSZ-sora
+        self.assertEqual(adat._FORMULA, {'A-1': 4, 'C-1': 4})
 
     def test_pozitiv(self):
-        for sz in (self.mondat(3), self.mondat(4, '3 helyén, '), 'x nincs a fordulat szavát érintő változat y',
-                   '- **hív** (3) — hívni: 1Móz 1:1, Róm 10:13\n- **szó** (3) — 1Móz 1:1\n'):
-            self.assertEqual(len(okok(sz, 'USZ-ONOMA', 'A-1')), 1, sz)
+        for sz in (self.mondat(3), self.mondat(4, '4 helyén, '), 'x nincs a fordulat szavát érintő változat y',
+                   '- **hív** (4) — hívni: 1Móz 1:1, Róm 10:13\n- **szó** (3) — 1Móz 1:1\n'):
+            for lap in ('A-1', 'C-1'):
+                self.assertEqual(len(okok(sz, 'USZ-ONOMA', lap)), 1, sz)
 
     def test_negativ(self):
-        blokk = '- **hív** (3) — hívni: 1Móz 1:1, Róm 10:13\n- **ritka** (2) — 1Móz 1:1\n'
-        for sz in (self.mondat(2), self.mondat(2, '3 helyén, '), blokk):
+        # küszöb: N*2 > 4, a 2 még nem
+        blokk = '- **hív** (4) — hívni: 1Móz 1:1, Róm 10:13\n- **kiált** (2) — 1Móz 1:1\n'
+        for sz in (self.mondat(2), self.mondat(2, '2 helyén, '), blokk):
             self.assertEqual(okok(sz, 'USZ-ONOMA', 'A-1'), [], sz)
-        for lap in ('B-1', 'C-1', 'D-1', 'NINCS-001'):
+        for lap in ('B-1', 'D-1', 'NINCS-001'):
             self.assertEqual(okok(self.mondat(30) + '\nnincs a fordulat szavát érintő változat', 'USZ-ONOMA', lap), [], lap)
+
+    def test_az_adatjavitas_nem_nemitja_el(self):
+        adat._FORMULA = adat.formula_motivumok_szamol(MOTIVUMOK_PROBA, ELOF_PROBA.replace('\tG1\n', '\tG1+G2\n'))
+        self.assertEqual(len(okok(self.mondat(4), 'USZ-ONOMA', 'A-1')), 1)
+
+    def test_eles_kuszob_tizenot_igen_ketto_nem(self):
+        adat._FORMULA = None
+        m = self.mondat
+        for sz in (m(15), '- **hív** (18) — Róm 10:13\n- **név** (15) — 1Móz 1:1\n'):
+            self.assertEqual(len(okok(sz, 'USZ-ONOMA')), 1, sz)
+        for sz in (m(8), '- **hív** (18) — Róm 10:13\n- **kiált** (2) — 1Móz 1:1\n'):
+            self.assertEqual(okok(sz, 'USZ-ONOMA'), [], sz)
 
     def test_hianyzo_adat_hangos_hiba(self):
         for attr in ('MOTIVUMOK_UT', 'ELOFORDULAS_UT'):
@@ -237,11 +252,11 @@ class UszSzabalyTeszt(unittest.TestCase):
         with self.assertRaises(ValueError):
             adat.talalatok('A-1', 'x')
         with self.assertRaises(ValueError):
-            adat.formula_hianyos_szamol('id\n1\n', ELOF_PROBA)
+            adat.formula_motivumok_szamol('id\n1\n', ELOF_PROBA)
 
     def test_eles_adat(self):
         adat._FORMULA = None
-        self.assertEqual(adat._formula_hianyos(), {'ISTENTISZT-001': 16})
+        self.assertEqual(adat._formula_motivumok(), {'ISTENTISZT-001': 16})
 
 
 class LevalasztasTeszt(unittest.TestCase):
