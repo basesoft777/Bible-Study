@@ -217,6 +217,24 @@ class TervMenet(TervSorTabla):
         m = 'Menet: a terv rendje (naplok/F241_KIADASI_TERV_2026-12-19.md); a `/elteres` K-sora szerint.\n'
         self.assertIn('/elteres K-sora', ff.vizsgal(self.prompt('KI2', menet=m), self.g))
 
+    def test_tagado_emlites_atmegy(self):
+        for k in ('az /elteres K-sora itt nem áll', '(az /elteres K-sora nélkül)', 'az `/elteres` K-sora itt nem érvényes'):
+            m = 'Menet: a terv rendje (naplok/F241_KU12_TERV_2026-12-21.md; D46 4.); %s.\n' % k
+            self.assertIsNone(ff.vizsgal(self.prompt('KI2', menet=m), self.g), k)
+
+    def test_gazda_indit_7a_szovege_atmegy(self):
+        with open(os.path.join(ff.GYOKER, '.claude', 'commands', 'gazda-indit.md'), encoding='utf-8') as f:
+            pont = next(s for s in f.read().splitlines() if s.startswith('7. Menet'))
+        a = pont[pont.index('(a)') + 3:pont.index('(b)')]
+        self.assertIn('K-sora itt nem áll', a)
+        self.assertIsNone(ff.vizsgal(self.prompt('KI2', menet='Menet: %s\n' % a), self.g))
+
+    def test_tagadas_mellett_valodi_k_sor_hiba(self):
+        for k in ('/elteres K=2', '/elteres K = 2', 'újraellenőrzés nélkül a körkorlát az /elteres K-szabálya',
+                  'az /elteres K-sora itt nem áll; a körkorlát /elteres K=2'):
+            m = 'Menet: a terv rendje (naplok/F241_KU12_TERV_2026-12-21.md); %s.\n' % k
+            self.assertIn('/elteres K-sora', ff.vizsgal(self.prompt('KI2', menet=m), self.g) or '', k)
+
     def test_hivatkozas_nelkuli_sor_regi_menettel_at(self):
         self.assertIsNone(ff.vizsgal(ALAP + JO + self.REGI, self.g))
 

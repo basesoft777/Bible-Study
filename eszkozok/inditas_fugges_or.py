@@ -18,7 +18,7 @@ tartalmaz „Várj a kapitány jelére” sort) a függés teljesülését nem v
 Menet-sor tervlépésnél (F241 D54, a KU12 terve `naplok/F241_KU12_TERV_2026-12-21.md` 4. pont KU12.2; mért kár: #1351–#1353, 3 fölösleges
 újraellenőrzés): ha a prompt `Függés:` sora tervlépésre hivatkozik, kell egy `Menet:` kezdetű sor is, amely a terv saját ellenőrzési rendjére
 hivatkozik (`naplok/…md` tervútvonal; F241 D46 4.), és az általános `/elteres` K-sora (`a körkorlát az /elteres K-szabálya`, `/elteres K=2`)
-nincs benne. Hivatkozás nélküli `Függés:` sornál nem fut (ott a gazda-indit.md 7. pont (b) esete érvényes); a táblaolvasás előtt fut, tábla nélkül is.
+nincs benne; a tagadó említés („K-sora itt nem áll”, „K-sora nélkül”, „nem érvényes”) nem számít K-sornak. Hivatkozás nélküli `Függés:` sornál nem fut (ott a gazda-indit.md 7. pont (b) esete érvényes); a táblaolvasás előtt fut, tábla nélkül is.
 Hibánál elutasít (JSON `permissionDecision: deny`, 0-s kilépés), magyar üzenettel.
 
 Hosszkorlát (F241-NEGY-KAPU, a szerkesztő, 2026-12-20: „ebből legyen szabály”): a `prompt` 1500 karakter fölött elutasítva
@@ -129,7 +129,9 @@ def terv_hiba(elotag, tartalom, tabla, keszenlet):
 
 MENET_SOR = re.compile(r'^[\s\d.)*\-`>]*Menet\s*:')
 MENET_UT = re.compile(r'naplok/[^\s`\'"”;,()]+\.md')
-MENET_K = re.compile(r'/elteres`?\s+K(?:-szab|\s*=|\b)')
+MENET_K = re.compile(r'/elteres`?\s+K(?:\s*=\s*\d*|-\w*|\b)')
+# a közvetlenül az említés után álló tagadás / kizárás: ez nem K-sor („az /elteres K-sora itt nem áll”, „… K-sora nélkül”)
+MENET_K_TAGADAS = re.compile(r'(?:\s+itt)?\s+(?:nem\s+(?:áll|érvényes)|nélkül)\b')
 MENET_UZENET = ('A gazdaindító prompt nem felel meg a szabálynak (.claude/commands/gazda-indit.md 7. pont, tervlépés): %s. '
                 'Tervlépésnél a Menet-sor a terv saját ellenőrzési rendjére hivatkozik (naplok/…md tervútvonal; F241 D46 4.), '
                 'az /elteres K-sora nem áll benne.')
@@ -145,7 +147,7 @@ def menet_hiba(prompt):
         ok = 'hiányzik a Menet: sor'
     elif not any(MENET_UT.search(s) for s in menetek):
         ok = 'a Menet: sorban nincs naplok/…md tervútvonal'
-    elif any(MENET_K.search(s) for s in menetek):
+    elif any(not MENET_K_TAGADAS.match(s, m.end()) for s in menetek for m in MENET_K.finditer(s)):
         ok = 'a Menet: sorban az /elteres K-sora áll'
     else:
         return None
