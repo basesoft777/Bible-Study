@@ -538,6 +538,11 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Gyűjtőág:** `claude/f241-egyadat-gyujto`; a lapbemenetet író láncok ide mennek, az eszköz- és naplótaskok a mainre.
 - **Nyitva, a KI23.3 előtt (a szerkesztőé):** az LSJ 292 szócikkének egyetlen tanúja a Perseus, a tábla saját forrása; visszaállítható-e belőle kivételként?
 
+### D61 — a Thayer-jelzések szabály szerinti besorolása (a szerkesztő, 2026-12-22)
+- **Döntés** (szó szerint, a kapitány javaslatára, „ezt a négy szabályt a Thayer-diagnózis (KI23.10) után, külön kis mérőtaskként érdemes felvenni”: „Menjen”). Előzmény: a szerkesztő kérdése: „De mintázat csak van benne?”.
+- **Végrehajtás:** új task a KI23.14 (a KI22.6 és a KI23.10 után); adatot nem ír, csak a jelzéseket sorolja be; a KI24.1 megvárja.
+- **A kapitány gyors mérése** (tájékoztató; a számokat a KI23.14 méri újra): 4056 hely az LXX-ben igazolt; 343 zsoltárhely egy zsoltárral későbbi számon igazolt; 638 hely a TAGNT-ben nem szereplő Strong-számú szócikké; 446 hely szomszéd versben áll (ennek kb. a fele véletlen is lehet). A görög alakokra szabály nem dönt, ott tanú kell.
+
 ## Nyitott kérdések
 
 | azonosító | dátum | kérdező (ág) | kérdés (röviden; a teljes szöveg az ágon) | állapot | válasz |
