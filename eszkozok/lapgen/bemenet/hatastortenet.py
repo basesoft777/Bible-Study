@@ -395,3 +395,28 @@ def lxx_alapvonal(b, heber, csalad, lanc_versek):
         return None, 0
     van = sum(1 for gs in kivul if any(szavak_be.gorog_alak_tovek(lemma[g]) & csalad for g in gs if lemma.get(g)))
     return van / len(kivul), len(kivul)
+
+
+def lxx_tocsalad_tagok(b, heber, csalad, lanc_versek):
+    """F241-KI16.6 LXX-TOCSALAD (DT-F241kga): az `lxx_alapvonal` számának tőcsaládja a láncon kívüli versekben
+    ténylegesen álló lemmáival, versszámuk szerint csökkenő, egyenlőnél kódpont szerinti rendben (B35 forrásszövegként).
+    Ugyanaz a halmaz és ugyanaz a tő-feltétel, mint az alapvonalé; egy versben egy lemma egyszer számít."""
+    versek = szotari_be.b36_lxx_parok(b).versek(heber)
+    if not versek:
+        return ()
+    lemma = szotari_be.lxx_lemmak(b)
+    lanc = {v.kod for v in lanc_versek}
+    db, strong = {}, {}
+    for v, gs in versek.items():
+        if v in lanc:
+            continue
+        a_versben = {}
+        for g in sorted(set(gs)):
+            l = lemma.get(g)
+            if l and szavak_be.gorog_alak_tovek(l) & csalad:
+                a_versben.setdefault(unicodedata.normalize('NFC', l.strip()), g)
+        for kulcs, g in a_versben.items():
+            db[kulcs] = db.get(kulcs, 0) + 1
+            strong.setdefault(kulcs, g)
+    rend = sorted(db, key=lambda x: (-db[x], x))
+    return tuple(b.forrasszoveg('B35', 'lemma', x, Strong(strong[x])) for x in rend)

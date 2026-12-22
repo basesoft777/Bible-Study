@@ -76,6 +76,21 @@ class ZarojelSzuro(unittest.TestCase):
         self.assertEqual(self.szuro(z, 'ψυχή', frozenset({'ψυχω'})), ['ψύχω'])
         self.assertIsNone(self.szuro(z, 'ψυχή', frozenset({'πνεω'})))
 
+    def test_and_kotesu_eredet_glosszaval_megerositessel(self):
+        """F241-KI16.6 EREDET-SZURO (H14): a Thayer κατάρα-feje „(κατά and ἄρα, cf. German …)”: az „and” is köt a zárójel
+        elején, ha a Strong-származtatás pontosan ezt a két szót adja; megerősítés nélkül, más szóval, „or”-ral, vagy ha
+        a szó saját alakja is benne van, nem megy át."""
+        z = 'κατά and ἄρα, cf. German Verfiuchung,Verwünschung (cf. κατά, III. 4)'
+        meg = frozenset({be.norm_gorog('κατα'), be.norm_gorog('αρα')})
+        self.assertEqual(self.szuro(z, 'κατάρα', meg), ['κατά', 'ἄρα'])
+        self.assertIsNone(self.szuro(z, 'κατάρα'))
+        self.assertIsNone(self.szuro(z, 'κατάρα', frozenset({be.norm_gorog('κατα')})))
+        self.assertIsNone(self.szuro('κατά or ἄρα, cf. German', 'κατάρα', meg))
+        self.assertIsNone(self.szuro(z, 'κατά', meg))
+        a = _allitasok('G2671')
+        self.assertEqual([unicodedata.normalize('NFC', x) for x in _szoveg(a[Forras.THAYER]).split(', ')],
+                         [unicodedata.normalize('NFC', 'κατά'), unicodedata.normalize('NFC', 'ἄρα')])
+
     def test_az_egesz_strong_gorog_tabla_tisztan_szurve(self):
         """Mérés a teljes görög táblán: minden átengedett alak Strong-címszó, és egyik sem a szó saját alakja."""
         import szo_eredet as k
@@ -98,10 +113,23 @@ class BemenetAllitasok(unittest.TestCase):
     def test_heber_h2416_es_h5315(self):
         for strong, from_, gyok in (('H2416', 'חָיָה', 'חיה'), ('H5315', 'נָפַשׁ', 'נפשׁ')):
             a = _allitasok(strong)
-            self.assertEqual(set(a), {Forras.STRONG, Forras.BDB_GYOK})
+            self.assertEqual(set(a), {Forras.STRONG, Forras.OSHL_GYOK})
             self.assertEqual(_szoveg(a[Forras.STRONG]), unicodedata.normalize('NFC', from_), strong)
-            self.assertEqual(_szoveg(a[Forras.BDB_GYOK]), gyok, strong)
-            self.assertEqual(a[Forras.STRONG].kulcsok, a[Forras.BDB_GYOK].kulcsok, strong)
+            self.assertEqual(_szoveg(a[Forras.OSHL_GYOK]), gyok, strong)
+            self.assertEqual(a[Forras.STRONG].kulcsok, a[Forras.OSHL_GYOK].kulcsok, strong)
+
+    def test_az_oshl_gyoke_nem_a_bdb_neven_all(self):
+        """F241-KI16.6 OSHL-BDB (H29): az אֲדָמָה (H0127) OSHL-gyöke (אדם) az OSHL nevén áll, nem „A BDB szerint”; a BDB
+        feje (√דם) más. A szócikkfejből jött gyök (שֵׁם, „ismeretlen”) a BDB nevén marad."""
+        a = _allitasok('H0127')
+        self.assertNotIn(Forras.BDB_GYOK, a)
+        self.assertEqual(_szoveg(a[Forras.OSHL_GYOK]), 'אדם')
+        a = _allitasok('H8034')
+        self.assertNotIn(Forras.OSHL_GYOK, a)
+        self.assertEqual(_szoveg(a[Forras.BDB_GYOK]), 'ismeretlen')
+        from lapgen.megjelenites.md import szocikkek as md_sz
+        self.assertEqual(md_sz._EREDET_ALLITAS[sz.Forras.OSHL_GYOK], 's4.p8.eredet.oshl_gyok')
+        self.assertTrue(kozos.sablon_mondat('s4.p8.eredet.oshl_gyok').startswith('Az OSHL szerint'))
 
     def test_gorog_g4151_es_g5590(self):
         a = _allitasok('G4151')
@@ -115,8 +143,8 @@ class BemenetAllitasok(unittest.TestCase):
     def test_tehom_eltero_gyok(self):
         a = _allitasok('H8415')
         self.assertEqual(_szoveg(a[Forras.STRONG]), 'הוּם')
-        self.assertEqual(_szoveg(a[Forras.BDB_GYOK]), 'תהם')
-        self.assertNotEqual(a[Forras.STRONG].kulcsok, a[Forras.BDB_GYOK].kulcsok)
+        self.assertEqual(_szoveg(a[Forras.OSHL_GYOK]), 'תהם')
+        self.assertNotEqual(a[Forras.STRONG].kulcsok, a[Forras.OSHL_GYOK].kulcsok)
 
     def test_a_strong_szam_nem_all_a_lapon(self):
         """Az olvasói kapu BELSO tiltja a Strong-számot a szó mellett: az állítás szövege csak a szótári alak."""

@@ -122,6 +122,9 @@ class Kartya:
     # F241-K55 (D23): a lap többverses helyének az a verse, amelyet a szótár nem idéz, miközben a hely másik versét
     # idézi: (a hely, a vers); nem külön hely, a mondat a tartományt nevezi
     nem_idezett_tartomanyban: Tuple[Tuple[Igehely, Igehely], ...] = ()
+    # F241-KI16.6 F-TART: a tartományban idézett versek a tartománnyal és a pont nevével:
+    # (vers, Tartomany, PontNev, a tartomány igehelye)
+    tartomany_pontok: Tuple[Tuple[Igehely, object, PontNev, Igehely], ...] = ()
 
 
 # --- segédek -------------------------------------------------------------------------------------------------
@@ -315,8 +318,20 @@ def _olvasoi(k, strong, fa, p, hiv_db, szotar=SZOTAR_BDB):
             nevsor.append(dataclasses.replace(nev, bizonytalan=okok))
         helyein.append(HelyCsoport(tuple(k.igehely(v) for v in csop[kulcs]), tuple(nevsor)))
     pont_nelkul = [v for v in dict.fromkeys(pont_nelkul) if v not in pontok]
+    # F241-KI16.6 F-TART (DT-F241kga): a tartományban idézett vers a tartomány jelentéspontjával (a kártya saját
+    # pontneve, ugyanaz, mint a „Helyein” csoportjaié; a két kulcs a záró `/-` nélkül vethető össze (a példahely-tábla
+    # `-/4`, a szakasztábla `-/4/-`); híján a pont jele, meghatározás nélkül: erre a megjelenítő nem ír mondatot, megáll)
+    vagott = {(kk[0], gerinc_be.utvonal_vag(kk[1])): nev for kk, nev in nevek.items()}
+
+    def _tart_nev(t):
+        nev = vagott.get((t.kulcs[0], gerinc_be.utvonal_vag(t.kulcs[1])))
+        return nev or PontNev('szakasz', jel=g.jel(szotar, strong.kod, t.kulcs, prozai=True))
+    # a tartomány igehelye (a lap kötőjeles alakja: `Sof 1:2-3`) itt, a bemeneten áll össze (GK-08a: a számításban nincs
+    # szövegátírás)
+    tart_pontok = tuple((k.igehely(v), t, _tart_nev(t), Igehely('%s-%d' % (t.kezdo_vers.kod, t.veg)))
+                        for v, lista in p.tartomanyban for t in lista)
     return (tuple(sorok), tuple(helyein), tuple(k.igehely(v) for v in p.nem_idezett),
-            tuple(k.igehely(v) for v, _t in p.tartomanyban), tuple(k.igehely(v) for v in pont_nelkul))
+            tuple(k.igehely(v) for v, _t in p.tartomanyban), tuple(k.igehely(v) for v in pont_nelkul), tart_pontok)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -928,7 +943,7 @@ def bdb_kartya(k, strong, kut_kulcsok, versek, cimszo, kut_versek=None):
         elem.bek.kesz = True
         K.takaritas(elem.bek)
         K.belso_jelek_torlese(elem.bek)
-    olvasoi, helyein, nem_idezett, tartomanyban, pont_nelkul = _olvasoi(k, strong, fa, p, hiv_db)
+    olvasoi, helyein, nem_idezett, tartomanyban, pont_nelkul, tart_pontok = _olvasoi(k, strong, fa, p, hiv_db)
     megj = []
     for vers, tartomanyok in p.tartomanyban:
         for t in tartomanyok:
@@ -938,7 +953,7 @@ def bdb_kartya(k, strong, kut_kulcsok, versek, cimszo, kut_versek=None):
             megj.append((k.igehely(vers), t, g.jel(SZOTAR_BDB, st, t.kulcs, prozai=True)))
     nem_idezett, nem_tart = tartomany_bontas(k, nem_idezett, versek)
     return Kartya(strong, SZOTAR_BDB, olvasoi, helyein, nem_idezett, tartomanyban, pont_nelkul, tuple(app),
-                  tuple(megj), nem_idezett_tartomanyban=nem_tart)
+                  tuple(megj), nem_idezett_tartomanyban=nem_tart, tartomany_pontok=tart_pontok)
 
 
 def thayer_kartya(k, strong, kut_kulcsok, versek):
@@ -968,10 +983,12 @@ def thayer_kartya(k, strong, kut_kulcsok, versek):
         elem.bek.kesz = True
         K.takaritas(elem.bek)
         K.belso_jelek_torlese(elem.bek)
-    olvasoi, helyein, nem_idezett, tartomanyban, pont_nelkul = _olvasoi(k, strong, fa, p, hiv_db, SZOTAR_THAYER)
+    olvasoi, helyein, nem_idezett, tartomanyban, pont_nelkul, tart_pontok = _olvasoi(k, strong, fa, p, hiv_db,
+                                                                                      SZOTAR_THAYER)
     nem_idezett, nem_tart = tartomany_bontas(k, nem_idezett, versek)
     return Kartya(strong, SZOTAR_THAYER, olvasoi, helyein, nem_idezett, tartomanyban, pont_nelkul, tuple(app), (),
-                  tuple(sorted(elavult, key=lambda x: int(x[2:]))), nem_idezett_tartomanyban=nem_tart)
+                  tuple(sorted(elavult, key=lambda x: int(x[2:]))), nem_idezett_tartomanyban=nem_tart,
+                  tartomany_pontok=tart_pontok)
 
 
 def kiejtes_menet(kartyak, latott, kiejto, bdb_jelek):

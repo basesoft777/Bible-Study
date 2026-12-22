@@ -1,0 +1,4 @@
+# Modell: claude-opus-5-5 (a KI16 javító gazda utódja, gépi mérés a mért lapokon). Fej: 580e01eca7f49f2234162b65c2e5768c2855f273 (a lapok `FEJ`-je); a lapok: VPS, gépsor (lapgen_gyors_proba.py); 2026-12-21.
+# Számláló: 0 (naplok/KI16_meres/lapmeres/580e01e.tsv). Pontossági halmaz üres, n=0. Az ok 1 ismert helye (az alapmérés találatlistája) a mai számlálón nem illeszkedik: k=0, teljesség nem értelmezett (kész ok).
+lap	sor	csoport	itelet	reteg	bizonyitek
+HAMART-001	2107	OSHL-BDB	NEM IGAZOLT	generátor	ÁLNEGATÍV mód; ismert hely: az alapmérés (KI16.5, origin/ma) HAMART-001:2107 találata „A BDB szerint a gyöke: אדם”; a mai lapon (FEJ 580e01eca) a számláló (eszkozok/ki16_szamlalo, --ok OSHL-BDB) 0; a régi szöveg a lapon már nem áll (javult)

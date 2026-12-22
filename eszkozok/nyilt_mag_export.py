@@ -41,17 +41,18 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 GYOKER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # A központi keretezés (cím, GENERÁLT-fejléc) a lexikon címét, a szerzőt és a közzétételi helyet hordozza. A szerkesztői
-# döntés (2026-11-11): a lexikon címe „Logosz Lexikon”, a szerző Demeter Tamás (ORCID), a nyílt adatmag lefoglalt DOI-ja,
-# a Károli–Strong-adatkészlet DOI-ja, a kanonikus domain logoszlexikon.hu. A „PaRDeS-szint” oszlop és a tartalmi
-# említések maradnak (2026-11-08).
-LEXIKON_CIM_HU = 'Logosz-lexikon'
-LEXIKON_CIM_EN = 'Logosz Lexikon'
+# döntés (2026-11-11): a szerző Demeter Tamás (ORCID), a nyílt adatmag lefoglalt DOI-ja, a Károli–Strong-adatkészlet
+# DOI-ja. A lexikon neve és domainje (szerkesztői döntés, F241 D53, 2026-12-21; F241-KI16.6 NEV-DOMAIN): „Biblia-Lexikon”,
+# angolul „Bible Lexicon”, a kanonikus domain biblialex.org. A „PaRDeS-szint” oszlop és a tartalmi említések maradnak
+# (2026-11-08).
+LEXIKON_CIM_HU = 'Biblia-Lexikon'
+LEXIKON_CIM_EN = 'Bible Lexicon'
 SZERZO = 'Demeter Tamás'
 ORCID = '0009-0005-9254-9731'
 DOI_MAG = '10.5281/zenodo.24141612'
 DOI_KAROLI_STRONG = '10.5281/zenodo.24141884'
 DOI_KAROLI_MODERN = '10.5281/zenodo.24141950'     # a modernizált Károli – Strong lefoglalt DOI-ja (F174, 2026-11-11)
-DOMAIN = 'logoszlexikon.hu'
+DOMAIN = 'biblialex.org'
 KANONIKUS_HELY = 'https://doi.org/' + DOI_MAG
 NYERS_HELYORZO = re.compile(r'\[A LEXIKON CÍME\]|\[HELYŐRZŐ[^\]]*\]|<[A-Z_]+_URL>')
 FEJLEC = ('# GENERÁLT: %s nyílt magjának exportja (CC BY 4.0), a projekt adataiból generálva — kézzel nem '

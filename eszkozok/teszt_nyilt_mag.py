@@ -275,16 +275,21 @@ class Negativ(Alap):
             self.assertTrue(bukasok(f, 'HELYORZO'), nyers)
 
     def test_cim_hu_es_en(self):
-        self.assertEqual(('Logosz-lexikon', 'Logosz Lexikon'), (E.LEXIKON_CIM_HU, E.LEXIKON_CIM_EN))
-        self.assertIn('# Logosz-lexikon — nyílt adatmag', self.fajlok['OLVASSEL.md'])
-        self.assertIn('# Logosz Lexikon — open data core', self.fajlok['README.md'])
-        self.assertNotIn('Logosz Lexikon', self.fajlok['OLVASSEL.md'])
+        # a név és a domain: szerkesztői döntés (F241 D53, 2026-12-21; F241-KI16.6 NEV-DOMAIN)
+        self.assertEqual(('Biblia-Lexikon', 'Bible Lexicon'), (E.LEXIKON_CIM_HU, E.LEXIKON_CIM_EN))
+        self.assertIn('# Biblia-Lexikon — nyílt adatmag', self.fajlok['OLVASSEL.md'])
+        self.assertIn('# Bible Lexicon — open data core', self.fajlok['README.md'])
+        self.assertNotIn('Bible Lexicon', self.fajlok['OLVASSEL.md'])
+        for rel, tartalom in self.fajlok.items():   # a régi név és domain sehol (a λόγος átírása nem a név)
+            szoveg = (tartalom if isinstance(tartalom, str) else '').lower()
+            for regi in ('logosz-lexikon', 'logosz lexikon', 'logoszlexikon'):
+                self.assertNotIn(regi, szoveg, (rel, regi))
 
     def test_cim_szerzo_doi_megvan(self):
         self.assertEqual([], bukasok(self.fajlok, 'HELYORZO'))
         for rel in ('OLVASSEL.md', 'README.md'):
             for kell in (E.LEXIKON_CIM_HU if rel == 'OLVASSEL.md' else E.LEXIKON_CIM_EN, 'Demeter Tamás', '0009-0005-9254-9731', '10.5281/zenodo.24141612',
-                         '10.5281/zenodo.24141884', 'logoszlexikon.hu'):
+                         '10.5281/zenodo.24141884', 'biblialex.org'):
                 self.assertIn(kell, self.fajlok[rel], (rel, kell))
         self.assertIn('10.5281/zenodo.24141612', self.fajlok['KIADAS.txt'])
         self.assertIn('10.5281/zenodo.24141612', self.fajlok['RELEASE.txt'])
@@ -666,7 +671,7 @@ class EgysegesKeszlet(Alap):
     def test_nevelo_szabaly(self):
         self.assertEqual('az', E.SZ.nevelo('1Móz 9:25'))
         self.assertEqual('a', E.SZ.nevelo('2Kir 1:1'))
-        self.assertEqual('a Logosz-lexikon', E.SZ.nevelos('Logosz-lexikon'))
+        self.assertEqual('a Biblia-Lexikon', E.SZ.nevelos('Biblia-Lexikon'))
         for rel, t in self.fajlok.items():
             self.assertNotRegex('\n'.join(t.split('\n')[:4]), r'\b[Aa]\(z\)', rel)
         self.assertEqual([], bukasok(self.fajlok, 'NEVELO'))

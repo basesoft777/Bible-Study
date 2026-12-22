@@ -134,15 +134,16 @@ def _hely(ny, s):
 def olvasoi(ny, m, keret):
     """A szakasz olvasói bekezdése. A vizsgált versek számai és bontása az 1.3 pont táblájában állnak, ide hivatkozás
     kerül (Z13 O20); a leggyakoribb okok a lent álló ok-táblában, a felvetés forrásai „A jelölés forrása” sorban.
-    A leleten túli minősítés (átlag, határ) önálló mondat, „Következtetés:” címke nélkül (Z13 O32, D55 6.)."""
-    vizsgalt = m.egyen + m.csoport + m.nyitva
+    A leleten túli minősítés (átlag, határ) önálló mondat, „Következtetés:” címke nélkül (Z13 O32, D55 6.).
+    Az átlag az 1.3 „Megvizsgált versek összesen” számából (a bent maradt versekkel) számol, ugyanabból a
+    mezőből, amelyet az 1.3 tábla kiír (F241-KI16.6 KI-ATLAG)."""
     elutasitva = m.egyen + m.csoport
     szakasz = keret.rend.sorszam(dontesi_ut.AZONOSITO)
     horgony = cim_horgony(ny.s('cim.alpont', szakasz=szakasz, alpont=dontesi_ut.ALPONT_KIESETT,
                                cim=ny.s('cim.dontesi_ut.kiesett')))
     reszek = [ny.s('k3.olv.hivatkozas', szakasz=szakasz, alpont=dontesi_ut.ALPONT_KIESETT, horgony=horgony)]
     if m.helyek:
-        arany = vizsgalt / m.helyek
+        arany = m.vizsgalt / m.helyek
         if round(arany) > konfig.KIZART_ATLAG_HATAR:   # alatta nincs arány-mondat (D32, a szerkesztő: (B))
             reszek.append(ny.s('k3.kov.atlag', x=round(arany)))
     if m.okok and elutasitva:

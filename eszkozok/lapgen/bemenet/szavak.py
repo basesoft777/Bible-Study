@@ -263,11 +263,15 @@ class Kiejtes:
                 return n - 1
         return None
 
-    def ragozott(self, versek, strong, karoli_szo=None, utolso=False):
+    def ragozott(self, versek, strong, karoli_szo=None, utolso=False, kozel=()):
         """A szó alakja és kiejtése a megadott verseken (T4): az az előfordulás, amelyhez a `karoli_szo` a
         párosításban kötődik (a versek rendjében az első ilyen); párosítás híján az első előfordulás az első
         olyan versben, amelyben a szó áll (`utolso`: a vers utolsó előfordulása, a régi `kiejtes_ehhez` szabálya
-        az 5. szakaszban). None, ha a szó egyik versben sem áll."""
+        az 5. szakaszban). `kozel` (Strong-számok, a motívum többi szava): ha a szó a versben többször áll, és
+        ezek közül valamelyik is áll benne, az ehhez legközelebbi előfordulás a motívum szava (egyenlő távolságnál
+        az `utolso` szerinti: a két formulás vers, 1Móz 4:26 és 1Kir 18:24, így a régi választásnál marad), nem a
+        távoli (F241-KI16.6 LXX-TOKEN: Jóel 2:32 „יִקְרָא בְּשֵׁם”, nem a vers végi „קֹרֵא”). None, ha a szó egyik
+        versben sem áll."""
         heber = strong.kod.startswith(_HEBER_ELOTAG)
         szoveg = self._tahot if heber else self._tagnt
         valasztott = None
@@ -279,7 +283,11 @@ class Kiejtes:
                 break
             helyek = [k for k, s in enumerate(sorok) if s[0] == strong.kod]
             if helyek and valasztott is None:
-                valasztott = (vers, helyek[-1] if utolso else helyek[0])
+                tars = [k for k, s in enumerate(sorok) if s[0] in kozel] if len(helyek) > 1 and kozel else []
+                if tars:
+                    valasztott = (vers, min(helyek, key=lambda k: (min(abs(k - t) for t in tars), -k if utolso else k)))
+                else:
+                    valasztott = (vers, helyek[-1] if utolso else helyek[0])
         for vers, i in ((valasztott,) if valasztott is not None else ()):
             sorok = szoveg.sorok(vers.kod)
             if not heber:

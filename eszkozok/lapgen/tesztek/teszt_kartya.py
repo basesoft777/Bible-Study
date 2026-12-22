@@ -685,12 +685,16 @@ class HelyeinCimke(unittest.TestCase):
         from lapgen import bemenet
         cls.ny = bemenet.nyelv(bemenet.Bemenet(kozos.GYOKER))
 
-    def _sor(self, helyein=(), nem_idezett=(), tartomanyban=(), pont_nelkul=(), nem_idezett_tartomanyban=()):
+    def _sor(self, helyein=(), nem_idezett=(), tartomanyban=(), pont_nelkul=(), nem_idezett_tartomanyban=(),
+             tartomany_helyek=None):
         import types
         from lapgen.megjelenites.md import kartya as md_kartya
         from lapgen.megjelenites.md.iro import Lapiro
+        if tartomany_helyek is None:
+            tartomany_helyek = tuple(self._tartomany(v) for v in tartomanyban)
         k = types.SimpleNamespace(helyein=helyein, nem_idezett=nem_idezett, tartomanyban=tartomanyban,
-                                  pont_nelkul=pont_nelkul, nem_idezett_tartomanyban=nem_idezett_tartomanyban)
+                                  pont_nelkul=pont_nelkul, nem_idezett_tartomanyban=nem_idezett_tartomanyban,
+                                  tartomany_helyek=tartomany_helyek)
         iro = Lapiro()
         md_kartya._helyein(iro, self.ny, k)
         return iro.kesz()[0].szoveg
@@ -708,11 +712,33 @@ class HelyeinCimke(unittest.TestCase):
         self.assertNotIn('egyiket sem idézi', sor)
         self.assertIn('A szótár idézi a verset', sor)
 
+    @staticmethod
+    def _tartomany(vers, tartomany='1Móz 2:6-7', jel='4.', glossza='a föld színe', szocikk=0):
+        from lapgen.szamitas.kartya import PontFajta, PontNev, TagoltGlossza, TartomanyHely
+        from lapgen.szoveg import Igehely, proza, Kezi
+        nev = PontNev(PontFajta.SZAKASZ, szocikk, False, proza(Kezi(jel, 'teszt')), False,
+                      TagoltGlossza((proza(Kezi(glossza, 'teszt')),)) if glossza is not None else None)
+        return TartomanyHely((vers,), Igehely(tartomany), nev)
+
     def test_csak_tartomanyban(self):
         sor = self._sor(tartomanyban=(_igehely('1Móz 2:7'),))
         self.assertTrue(sor.startswith('**A motívum helyein:**'), sor)
         self.assertNotIn('egyiket sem idézi', sor)
         self.assertIn('verstartomány', sor)
+
+    def test_tartomany_a_pontjaval_ki16_6(self):
+        """F241-KI16.6 F-TART (DT-F241kga, a szerkesztő: „Igen, mindhárom”): a tartomány (a lap kötőjelével) és a
+        pontja megnevezve, a régi „jelentésponthoz nem köthető” helyett; több szócikknél a szócikk is."""
+        v = _igehely('1Móz 2:7')
+        sor = self._sor(tartomanyban=(v,), tartomany_helyek=(self._tartomany(v),))
+        self.assertIn('Csak az 1Móz 2:6-7 verstartomány részeként idézi, a 4. pontnál (a föld színe): 1Móz 2:7.', sor)
+        self.assertNotIn('jelentésponthoz nem köthető', sor)
+        sor = self._sor(tartomanyban=(v,), tartomany_helyek=(self._tartomany(v, jel='Qal 2.c', glossza='hívni',
+                                                                              szocikk=1),))
+        self.assertIn('az első szócikk Qal 2.c pontjánál (hívni): 1Móz 2:7.', sor)
+        from lapgen.szoveg import SablonHiba
+        with self.assertRaises(SablonHiba):    # meghatározás nélküli pontra nincs jóváhagyott mondat
+            self._sor(tartomanyban=(v,), tartomany_helyek=(self._tartomany(v, glossza=None),))
 
     def test_csak_nem_idezett_megtartja_az_ures_sort(self):
         sor = self._sor(nem_idezett=(_igehely('1Móz 2:7'),))

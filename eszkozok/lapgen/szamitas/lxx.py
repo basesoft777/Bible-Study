@@ -200,7 +200,11 @@ class _Szamito:
         return any(x in self.gorog for x in eq) or bool(self.sece.csaladi_megfelelok(h, self.heberek, self.gorog))
 
     def heber_szo(self, vers, strong):
-        sz = self.f.kiejtes.ragozott((vers,), strong, utolso=True)
+        """A héber szó ragozott alakja a versben. Ha a szó többször áll, a motívum másik héber szavához legközelebbi
+        előfordulás (a formula tokenje; F241-KI16.6 LXX-TOKEN, I23); ilyen szó híján a régi `kiejtes_ehhez`
+        szabálya (a vers utolsó előfordulása: a régi index felülírásából eredt, nem szándékos választás)."""
+        kozel = tuple(h.kod for h in self.heberek if h != strong)
+        sz = self.f.kiejtes.ragozott((vers,), strong, utolso=True, kozel=kozel)
         if sz is None:
             return None
         return Kulcsszo(idezet(sz.alak), idezet(sz.kiejtes) if sz.kiejtes is not None else None)

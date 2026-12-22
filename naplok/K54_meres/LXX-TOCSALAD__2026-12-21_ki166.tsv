@@ -1,0 +1,5 @@
+# Modell: claude-opus-5-5 (a KI16 javító gazda utódja, gépi mérés a mért lapokon). Fej: 580e01eca7f49f2234162b65c2e5768c2855f273 (a lapok `FEJ`-je); a lapok: VPS, gépsor (lapgen_gyors_proba.py); 2026-12-21.
+# Számláló: 0 (naplok/KI16_meres/lapmeres/580e01e.tsv). Pontossági halmaz üres, n=0. Az ok 2 ismert helye (az alapmérés találatlistája) a mai számlálón nem illeszkedik: k=0, teljesség nem értelmezett (kész ok).
+lap	sor	csoport	itelet	reteg	bizonyitek
+HAMART-001	3050	LXX-TOCSALAD	NEM IGAZOLT	generátor	ÁLNEGATÍV mód; ismert hely: az alapmérés (KI16.5, origin/ma) HAMART-001:3050 találata „חַטָּאת (chattát): Septuaginta: a vizsgált verseken kívüli 266 versből 252 versben (95%) i”; a mai lapon (FEJ 580e01eca) a számláló (eszkozok/ki16_szamlalo, --ok LXX-TOCSALAD) 0; a régi szöveg a lapon már nem áll (javult)
+HAMART-001	3052	LXX-TOCSALAD	NEM IGAZOLT	generátor	ÁLNEGATÍV mód; ismert hely: az alapmérés (KI16.5, origin/ma) HAMART-001:3052 találata „חָמָס (chámász): Septuaginta: a vizsgált verseken kívüli 56 versből 26 versben (46%) is ez”; a mai lapon (FEJ 580e01eca) a számláló (eszkozok/ki16_szamlalo, --ok LXX-TOCSALAD) 0; a régi szöveg a lapon már nem áll (javult)

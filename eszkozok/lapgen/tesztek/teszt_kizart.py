@@ -15,7 +15,7 @@ import unittest
 
 import kozos
 from kozos import MINTALAPOK
-from lapgen import bemenet, fo
+from lapgen import bemenet, fo, konfig
 from lapgen.bemenet import vizsgalt as vizsgalt_be
 from lapgen.bemenet.jegyzek import BemenetHiba
 from lapgen.ertekek import JelolesFajta, VizsgaltCsoport, VizsgaltJegyzetFajta
@@ -107,6 +107,28 @@ class Szamlalok(unittest.TestCase):
         forrasok[0] = (forrasok[0][0], forrasok[0][1] + 1)
         with self.assertRaises(SZ.KapuHiba):
             SZ.kapu(dataclasses.replace(modell, forrasok=tuple(forrasok)))
+
+    def test_az_atlag_az_1_3_megvizsgalt_szamabol(self):
+        """KI-ATLAG (F241-KI16.6, H4/I5): az „átlagosan N vizsgált vers” a 1.3 tábla „Megvizsgált versek összesen”
+        számából (a bent maradt versekkel) számol, ugyanabból a mezőből; nem a kizárt versek összegéből."""
+        from types import SimpleNamespace
+        from lapgen.megjelenites.md import kizart as md_kizart
+        from lapgen.szamitas import vizsgalat
+        from lapgen.szoveg import kiiras
+        ny = bemenet.nyelv(bemenet.Bemenet(kozos.GYOKER))
+        keret = SimpleNamespace(rend=SimpleNamespace(sorszam=lambda _azon: 1))
+        for azonosito in MINTALAPOK:
+            korny = _Korny(azonosito)
+            modell, v = SZ.szamit(korny), vizsgalat.szamit(korny)
+            self.assertEqual(modell.vizsgalt, v.osszes, azonosito)
+            self.assertGreater(v.bent, 0, azonosito)
+            szoveg = kiiras(md_kizart.olvasoi(ny, modell, keret)).szoveg
+            x = round(v.osszes / modell.helyek)
+            if x > konfig.KIZART_ATLAG_HATAR:
+                self.assertIn('átlagosan %d vizsgált vers' % x, szoveg, azonosito)
+            kizartbol = round((modell.egyen + modell.csoport + modell.nyitva) / modell.helyek)
+            if kizartbol != x:
+                self.assertNotIn('átlagosan %d vizsgált vers' % kizartbol, szoveg, azonosito)
 
     def test_az_okok_tablaja_versszam_szerint(self):
         for azonosito in MINTALAPOK:

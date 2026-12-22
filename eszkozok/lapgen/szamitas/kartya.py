@@ -165,6 +165,15 @@ class Megjegyzes:
 
 
 @dataclasses.dataclass(frozen=True)
+class TartomanyHely:
+    """F241-KI16.6 F-TART (DT-F241kga): a szótár a verse(ke)t csak egy verstartomány részeként idézi, egy ponton.
+    `tartomany`: a tartomány igehelye (a lap kötőjeles alakjában: `Sof 1:2-3`); `pont`: a tartomány pontjának neve."""
+    versek: Tuple[Igehely, ...]
+    tartomany: Igehely
+    pont: PontNev
+
+
+@dataclasses.dataclass(frozen=True)
 class UbsElem:
     kod: Lathato
     szoveg: Szoveg
@@ -184,6 +193,7 @@ class Kartya:
     forras: Optional[Proveniencia] = None    # a görög kártya forrássora (megjegyzésbe)
     # F241-K55 (D23): a lap többverses helyének nem idézett verse (a hely, a vers), ha a hely másik versét a szótár idézi
     nem_idezett_tartomanyban: Tuple[Tuple[Igehely, Igehely], ...] = ()
+    tartomany_helyek: Tuple[TartomanyHely, ...] = ()     # a `tartomanyban` versei tartományonként és pontonként
 
 
 # --- a bemenet eredményéből a lapmodell ----------------------------------------------------------------------------
@@ -272,6 +282,23 @@ def thayer_forras(forditasok):
     return prov('forrás: `{}`, `sz<n>` sorok, #142; DT373', forditasok.utvonal())
 
 
+def _tartomany_helyek(k):
+    """A tartományban idézett versek (tartomány, pont) szerint csoportosítva, az első előfordulás rendjében; minden
+    `tartomanyban` vers pontosan egy csoportban (különben a mondat hiányos vagy kettőzött volna)."""
+    csop, rend = {}, []
+    for vers, t, nev, tart in k.tartomany_pontok:
+        kulcs = (tart.kod, t.kulcs)
+        if kulcs not in csop:
+            csop[kulcs] = (tart, _pont(nev), [])
+            rend.append(kulcs)
+        if vers not in csop[kulcs][2]:
+            csop[kulcs][2].append(vers)
+    ki = tuple(TartomanyHely(tuple(csop[x][2]), csop[x][0], csop[x][1]) for x in rend)
+    if sorted({v.kod for h in ki for v in h.versek}) != sorted({v.kod for v in k.tartomanyban}):
+        raise ValueError('%s: a tartományban idézett versek és a tartomány-pontok nem egyeznek' % k.strong.kod)
+    return ki
+
+
 def modell(b, k, ubs=None, forras=None):
     """A bemenet kártyájából (`bemenet.kartya_lap.Kartya`) a lapmodell."""
     return Kartya(
@@ -282,7 +309,8 @@ def modell(b, k, ubs=None, forras=None):
         apparatus=tuple(_app(b, e) for e in k.apparatus),
         megjegyzes=tuple(Megjegyzes(vers, _l(jel), t.kezdo_vers, t.veg, _l(t.nyers), _l(t.folytatas_idezet))
                          for vers, t, jel in k.megjegyzes),
-        ubs=ubs, forras=forras, nem_idezett_tartomanyban=k.nem_idezett_tartomanyban)
+        ubs=ubs, forras=forras, nem_idezett_tartomanyban=k.nem_idezett_tartomanyban,
+        tartomany_helyek=_tartomany_helyek(k))
 
 
 def ubs_sor(f, strong):

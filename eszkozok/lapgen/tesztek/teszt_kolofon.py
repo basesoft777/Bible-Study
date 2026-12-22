@@ -95,6 +95,35 @@ class _Alap(unittest.TestCase):
         cls.lap = _lap(cls.korny, cls.modell)
 
 
+class NevDomain(_Alap):
+    """F241-KI16.6 NEV-DOMAIN (szerkesztői döntés, F241 D53, 2026-12-21): a „Hogyan idézd” minden lapon a
+    „Biblia-Lexikon” nevet és a biblialex.org domaint írja, egy helyről (a névtábla `kiadasi_adat` sorai; a régi
+    generátor és a nyílt mag konstansai ugyanezek); a lapgen bemenetei közt a régi név és domain nem áll."""
+
+    def test_a_hogyan_idezd_az_uj_nevvel_es_domainnel(self):
+        nevek = _nevek('kiadasi_adat')
+        self.assertEqual((nevek['lexikon_cim'], nevek['kanonikus_alap']), ('Biblia-Lexikon', 'https://biblialex.org'))
+        import lexikon_general as LG
+        import nyilt_mag_export as NM
+        self.assertEqual((LG.LEXIKON_CIM_HU, LG.KANONIKUS_ALAP_URL), ('Biblia-Lexikon', 'https://biblialex.org'))
+        self.assertEqual((NM.LEXIKON_CIM_HU, NM.LEXIKON_CIM_EN, NM.DOMAIN),
+                         ('Biblia-Lexikon', 'Bible Lexicon', 'biblialex.org'))
+        self.assertIn('*Biblia-Lexikon*', self.lap)
+        self.assertIn('https://biblialex.org/%s' % self.AZONOSITO, self.lap)
+
+    def test_a_regi_nev_nem_all_a_lapgen_bemenetein(self):
+        regiek = ('logosz-lexikon', 'logosz lexikon', 'logoszlexikon')
+        utak = [os.path.join(kozos.GYOKER, 'adat', 'lapgen_sablonok.tsv'),
+                os.path.join(kozos.GYOKER, 'adat', 'olvasoi_nevtabla.tsv')]
+        for gyoker, _d, fajlok in os.walk(kozos.LAPGEN):
+            utak += [os.path.join(gyoker, f) for f in fajlok if f.endswith('.py') and f != 'teszt_kolofon.py']
+        for ut in utak:
+            with open(ut, encoding='utf-8') as f:
+                szoveg = f.read().lower()
+            for regi in regiek:
+                self.assertNotIn(regi, szoveg, (ut, regi))
+
+
 class Forrastabla(_Alap):
     def test_gk07_a_sorok_az_olvasasokbol(self):
         """GK-07 (DT901): a forrástábla nevei pontosan a számozott szakaszok olvasott bemeneteinek fájlnevei (a jegyzék

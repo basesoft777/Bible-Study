@@ -74,6 +74,18 @@ class Osszevetes(unittest.TestCase):
         self.assertEqual((s.itelet, s.gorog.fajta), (LX.Itelet.MINUSZ, LX.GorogFajta.MINUSZ))
         self.assertEqual(s.lxx, LX.LxxHely(115, 8, True))
 
+    def test_a_formula_tokenje_all_nem_a_vers_utolso_alakja(self):
+        """F241-KI16.6 LXX-TOKEN (I23): a Jóel 2:32 két קָרָא-alakjából a formuláé (יִקְרָא בְּשֵׁם), nem a vers végi
+        קֹרֵא; a két formulás versben (1Móz 4:26, 1Kir 18:24) a választás a régi marad (a motívumszó, egyenlő
+        távolságnál az utolsó: לִקְרֹא, אֶקְרָא)."""
+        m = modell('ISTENTISZT-001')
+
+        def alak(vers):
+            return lxx_be.ekezet_nelkul(re.sub('[\u0591-\u05c7]', '', kiiras(_sor(m, vers).heber.alak).szoveg))
+        self.assertEqual(alak('Jóel 2:32'), 'יקרא')
+        self.assertEqual(alak('1Móz 4:26'), 'לקרא')
+        self.assertEqual(alak('1Kir 18:24'), 'אקרא')
+
     def test_ekezet_nelkuli_kulcs(self):
         self.assertEqual(lxx_be.ekezet_nelkul('Ἐπικατάρατος'), 'επικαταρατος')
         self.assertEqual(lxx_be.lxx_vers('Psalms (LXX) 13:1'), (13, 1))

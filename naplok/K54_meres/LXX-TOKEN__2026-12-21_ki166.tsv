@@ -1,0 +1,4 @@
+# Modell: claude-opus-5-5 (a KI16 javító gazda utódja, gépi mérés a mért lapokon). Fej: 580e01eca7f49f2234162b65c2e5768c2855f273 (a lapok `FEJ`-je); a lapok: VPS, gépsor (lapgen_gyors_proba.py); 2026-12-21.
+# Számláló: 0 (naplok/KI16_meres/lapmeres/580e01e.tsv). Pontossági halmaz üres, n=0. Az ok 1 ismert helye (az alapmérés találatlistája) a mai számlálón nem illeszkedik: k=0, teljesség nem értelmezett (kész ok).
+lap	sor	csoport	itelet	reteg	bizonyitek
+ISTENTISZT-001	1122	LXX-TOKEN	NEM IGAZOLT	generátor	ÁLNEGATÍV mód; ismert hely: az alapmérés (KI16.5, origin/ma) ISTENTISZT-001:1122 találata „Jóel 2:32”; a mai lapon (FEJ 580e01eca) a számláló (eszkozok/ki16_szamlalo, --ok LXX-TOKEN) 0; a hely sora a lapon szó szerint marad; a hibás állítás a lap más pontján javult, a számláló már nem számolja

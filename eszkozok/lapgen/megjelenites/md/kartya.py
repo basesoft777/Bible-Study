@@ -8,7 +8,7 @@ from lapgen.ertekek import FeloldasFajta, JelFajta
 from lapgen.megjelenites.md import iro as I
 from lapgen.megjelenites.md import keret as K
 from lapgen.szamitas.kartya import AppFajta, OlvasoiFajta, PontFajta, Tartalom
-from lapgen.szoveg import prov
+from lapgen.szoveg import SablonHiba, prov
 
 _SZOCIKK_KULCS = {1: 's4.p2.szocikk.1', 2: 's4.p2.szocikk.2', 3: 's4.p2.szocikk.3', 4: 's4.p2.szocikk.4',
                   5: 's4.p2.szocikk.5', 6: 's4.p2.szocikk.6'}
@@ -155,13 +155,31 @@ def _helyein(iro, ny, kartya):
         reszek = [ny.s('s4.p2.helyein.ures')]
     for kulcs, versek in (('nem_idezi', kartya.nem_idezett), ('tartomany', kartya.tartomanyban),
                           ('pont_nelkul', kartya.pont_nelkul)):
-        if versek:
+        if kulcs == 'tartomany':
+            # F241-KI16.6 F-TART (DT-F241kga): a tartomány és a pontja megnevezve, tartományonként és pontonként
+            reszek.extend(ny.s('s4.p2.helyein.tartomany', tartomany=h.tartomany, pont=_tartomany_pont(ny, h.pont),
+                               versek=_versek(ny, h.versek)) for h in kartya.tartomany_helyek)
+        elif versek:
             reszek.append(ny.s(ny.kulcs('s4.p2.helyein', kulcs), versek=_versek(ny, versek)))
         if kulcs == 'nem_idezi':   # F241-K55 (D23): a tartomány nem idézett verse a tartomány nevével
             reszek.extend(ny.s('s4.p2.helyein.nem_idezi.tartomany', tartomany=h, vers=v.vers)
                           for h, v in kartya.nem_idezett_tartomanyban)
     iro.sor(*reszek)
     iro.ures()
+
+
+def _tartomany_pont(ny, nev):
+    """A tartomány pontja a „Csak … verstartomány részeként idézi” mondatban (DT-F241kga): „a 4. pontnál
+    (glossza)”, több szócikknél „az első szócikk 4. pontjánál (glossza)”. Más pontfajtára (a szócikk egésze, csak
+    alakként) és meghatározás nélküli pontra nincs jóváhagyott mondat: nem esik csendben más alakra."""
+    if nev.fajta is not PontFajta.SZAKASZ or nev.glossza is None:
+        raise SablonHiba('s4.p2.helyein.tartomany: a(z) %s pontnak (%s%s) nincs jóváhagyott mondata'
+                         % (repr(nev.jel) if nev.jel is not None else '?', nev.fajta.value,
+                            ', meghatározás nélkül' if nev.glossza is None else ''))
+    if nev.szocikk_sorszam:
+        return ny.s('s4.p2.helyein.tartomany.pont.szocikkel', jel=nev.jel, glossza=_gl(ny, nev.glossza),
+                    szocikk=_szocikk_nev(ny, nev.szocikk_sorszam, nev.szocikk_arami))
+    return ny.s('s4.p2.helyein.tartomany.pont', jel=nev.jel, glossza=_gl(ny, nev.glossza))
 
 
 def _futam(iro, ny, oc, szo_fn):

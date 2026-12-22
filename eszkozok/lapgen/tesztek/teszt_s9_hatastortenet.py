@@ -25,6 +25,7 @@ from lapgen.bemenet import hatastortenet as HB
 from lapgen.bemenet import lxx as lxx_be
 from lapgen.bemenet import nyelvi_hatter as nyelvi_hatter_be
 from lapgen.bemenet.jegyzek import BemenetHiba
+from lapgen.szoveg import SablonHiba
 from lapgen.ertekek import ForrasAllapot, TanuForras
 from lapgen.megjelenites.md import hatastortenet as MD
 from lapgen.megjelenites.md.iro import MEGJEGYZES
@@ -103,6 +104,26 @@ class Szamok(unittest.TestCase):
         self.assertEqual(alap, [(40, 48, HS.Sav.SZOKASOS, True), HS.LxxFajta.NEM_MERHETO,
                                 (188, 197, HS.Sav.SZOKASOS, False), (252, 266, HS.Sav.SZOKASOS, False),
                                 HS.LxxFajta.ELTERES, (26, 56, HS.Sav.GYAKORI, False)])
+
+    def test_hamart_lxx_tocsalad_tagok(self):
+        """F241-KI16.6 LXX-TOCSALAD (DT-F241kga, a szerkesztő: „Igen, mindhárom”): a szám a tőcsaládé, a mondat a
+        szócsaládot mondja, a tagokkal versszámuk szerint (chattát: ἁμαρτία 243, ἁμαρτάνω 31, ἁμάρτημα 11; chámász: ἀδικία
+        13, ἄδικος 11, ἀδικέω 2, ἀδίκημα 1); ha a láncon kívüli tőcsalád csak a cella saját szava (adámá: γῆ), a régi,
+        igaz „ez a szó áll” mondat marad."""
+        import unicodedata
+        n = ny()
+        lxx = [s.mondatok[-1].lxx for s in modell(HAMART).osz.sorok]
+        mondatok = [szoveg(MD._mondat(n, m)) for m in lxx if m.alapvonal]
+        nfc = [unicodedata.normalize('NFC', x) for x in mondatok]
+        self.assertIn(unicodedata.normalize('NFC', 'Septuaginta: a vizsgált verseken kívüli 266 versből 252 versben (95%) '
+                      'áll e szó szócsaládja (ἁμαρτία, ἁμαρτάνω, ἁμάρτημα); ez a szokásos fordítás, ezért itt nem jelez '
+                      'különleges szóválasztást.'), nfc)
+        self.assertIn(unicodedata.normalize('NFC', 'Septuaginta: a vizsgált verseken kívüli 56 versből 26 versben (46%) '
+                      'áll e szó szócsaládja (ἀδικία, ἄδικος, ἀδικέω, ἀδίκημα); gyakori, de nem kizárólagos fordítás.'), nfc)
+        self.assertIn('197 versből 188 versben (95%) is ez a szó áll', ' '.join(nfc))
+        self.assertNotIn('252 versben (95%) is ez a szó áll', ' '.join(nfc))
+        self.assertNotIn('26 versben (46%) is ez a szó áll', ' '.join(nfc))
+
 
     def test_hamart_ujszovetsegi_tabla_es_tanuk(self):
         u = modell(HAMART).usz
@@ -462,6 +483,11 @@ class Mondatok(unittest.TestCase):
         self.assertEqual(szoveg(MD._mondat(n, m)), '**Septuaginta: a vizsgált verseken kívüli 10 versből csak 2 '
                                                    'versben (20%) áll ez a szó; itt tehát a máshol szokásostól eltérő '
                                                    'szóválasztás figyelhető meg.**')
+        # a ritka sáv tőcsalád-mondata nincs jóváhagyva (a kapitány, 2026-12-21): SablonHiba, nem csendes alak
+        m = HS.LxxMondat(HS.LxxFajta.ALAPVONAL, None, 0, 0, 0,
+                         HS.Alapvonal(HS.Sav.RITKA, 20, 10, 2, (('x', 'x'),)), True)
+        with self.assertRaises(SablonHiba):
+            MD._mondat(n, m)
 
 
 class MuCimRomaiSzam(unittest.TestCase):
