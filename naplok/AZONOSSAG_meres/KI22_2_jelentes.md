@@ -22,7 +22,7 @@ A próbahely-lista két `?` értéke: a 3. sor (H8034) cikkben R, a 8. sor (SECE
 
 A 3 rossz hely, ahol a cikk is R: H3372 (a hibás hivatkozás a szócikkben máshol jogosan is áll, a `--hely` ezt nem különbözteti meg); H0056 és H6340 (jelöletlen héber szám, a következő pont).
 
-A jó helyek eltérései mind `H`: a mérő jelezte, nem fogadta el őket. A megnézett okok: a javítótábla átírta a hivatkozást (H1097, H6680); a lapgenerátor elhagyja a Thayer-fej 2. és későbbi szakaszát (G2274); az angol szakasztáblában nincs ott a hely (H4196, H5997); „Phi 1:22” a Filemon helyett (G3578, ismert hiba); a „H.” kiadásjel, illetve a „^” megszakítja az olvasást (H6205, H7549: a mérő korlátja). Négynek az okát nem néztem végig: G0966, H6340 (Eszt 3:3), G4906, G5342.
+A jó helyek eltérései mind `H`: a mérő jelezte, nem fogadta el őket. A megnézett okok: a javítótábla átírta a hivatkozást (H1097, H6680, H6340); a lapgenerátor elhagyja a Thayer-fej 2. és későbbi szakaszát (G2274); az angol szakasztáblában nincs ott a hely (H4196, H5997); „Phi 1:22” a Filemon helyett (G3578, ismert hiba); a „H.” kiadásjel, illetve a „^” megszakítja az olvasást (H6205, H7549: a mérő korlátja). Háromnak az okát nem néztem végig: G0966, G4906, G5342.
 
 ## Károli-számozás a cikkben (a kapitány kérte)
 
