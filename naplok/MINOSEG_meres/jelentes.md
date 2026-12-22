@@ -14,19 +14,22 @@ Kilépési kód: 0 = minden mérce teljesül · 1 = sérül (vagy a vak minta hi
 
 1. A lánc előtt, ha a main mért adata a rögzítés óta lánctól függetlenül változott: `rogzit`. Ha a régi alaphoz képest valamelyik mérce sérül, csak `--elfogad "indok"`-kal rögzít.
 2. A lánc naplót ír: `naplok/BEOLVASZTAS/<lánc>/*.tsv`.
-3. `minta --lanc <lánc>`: a `vak_<lánc>.tsv` `itelet` (`jo` / `hiba`) és `itelo` mezőjét nem az író tölti ki.
+3. `minta --lanc <lánc> --iro <író>`: a `vak_<lánc>.tsv` `itelet` (`jo` / `hiba`) és `itelo` mezőjét nem az író tölti ki.
 4. `ellenoriz --lanc <lánc>`. Ha a lánc a minta után még ír, a mintát törölni és újrasorsolni kell.
 
-## Naplóalak (a KI23.1 beolvasztójának)
+## Naplóalak
+
+A közös beolvasztó (KI23.1) `naplo.tsv`-jét az őr közvetlenül olvassa (`tabla`, `kulcs` = `oszlop=érték|…`). Az alakot a `claude/f241-ki23-1-beolvaszto` ág `5a4ca57e8` fejéről vettem; az ág még nincs beolvasztva. A generált `bdb_vers_jelentes`, `bdb_szakasz_hu`, `thayer_vers_jelentes` sorai a forrásban naplózott Strongokra naplózottnak számítanak.
+
+Kiegészítő fájl ugyanabban a mappában (amit a beolvasztó nem ír):
 
 | Oszlop | Tartalom |
 |---|---|
 | `fajl` | repó-relatív út |
-| `kulcs` | a tábla kulcsoszlopai `\|`-jellel; a kulcs eleje is jó |
-| `iro` | kötelező; az `itelo` nem lehet ugyanaz |
+| `kulcs` | a tábla kulcsoszlopai `\|`-jellel (`KULCSOSZLOPOK`); a kulcs eleje is jó |
 | `indok`, `elveszett_vers` | igazolt hivatkozás elvesztésénél, hivatkozásonként egy sor |
 
-Kulcsok: a `minoseg.py` `KULCSOSZLOPOK` táblája. A `forditasok`: `szotar|strong|jelentes_szam|entry_id|mezo`; a `szotar`-ral kezdődő táblákon legalább `szotar|strong` kell. Fejléc-változás: `#fejlec`. Törölt tábla: `#torolt`.
+Fejléc-változás: `#fejlec`. Törölt tábla: `#torolt`. Az író: a beolvasztó naplójában nincs `iro` oszlop, ezért `minta --lanc <lánc> --iro <név>`.
 
 ## Mi mért
 

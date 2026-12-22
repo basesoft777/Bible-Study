@@ -191,6 +191,14 @@ def ellenori_leletek(tmp):
     naplo(gy, BDB + '\tH0001\t\t\t-')
     kod, ki = sima_lanc(gy)
     var('L6: üres `iro` HIBA', kod == 1 and 'nincs `iro`' in ki, ki)
+    os.remove(minoseg.minta_ut(gy, 'proba'))
+    fut(gy, 'minta', '--lanc', 'proba', '--iro', 'gazda')
+    itel(gy, itelo='Gazda')
+    kod, ki = fut(gy, 'ellenoriz', '--lanc', 'proba')
+    var('L6: a `--iro` író sem ítélhet', kod == 1 and 'maga az író' in ki, ki)
+    itel(gy)
+    kod, ki = fut(gy, 'ellenoriz', '--lanc', 'proba')
+    var('L6: `minta --iro` pótolja a naplót', kod == 0, ki)
 
     # 7: a `szotar`-ral kezdődő tábla: pontos kulcs elfogadva, `BDB` egymagában nem fed
     hu = 'adat/szotar_hu_javitas.tsv'
@@ -241,6 +249,28 @@ def ellenori_leletek(tmp):
     csere(gy, BDB, 'szöveg', 'megint')
     kod, ki = fut(gy, 'ellenoriz', '--lanc', 'proba')
     var('L10: az alap előtti napló nem érvényes', 'M2 bájtazonosság: HIBA' in ki, ki)
+
+
+    beolvaszto_naplo(tmp)
+
+
+def beolvaszto_naplo(tmp):
+    """A közös beolvasztó (KI23.1) naplóalakja és a generált tábla."""
+    hu = 'adat/bdb_szakasz_hu.tsv'
+    husz = 'strong\tsorszam\tszoveg_hu\nH0001\t1\ta\nH0002\t1\ta\n'
+    gy = uj_repo(tmp, 'b1', {hu: husz})
+    csere(gy, BDB, 'szöveg', 'uj')
+    valt(gy, hu, husz.replace('H0001\t1\ta', 'H0001\t1\tb'))
+    ir(gy, 'naplok/BEOLVASZTAS/proba/naplo.tsv', '# BEOLVASZTÁSI NAPLÓ | lanc=proba\n'
+       'azon\tlanc\tfajta\ttabla\tkulcs\tmezo\tindok\n'
+       '1\tproba\tcsere\t%s\tstrong=H0001|sorszam=1\tszoveg\tok\n' % BDB)
+    fut(gy, 'minta', '--lanc', 'proba', '--iro', 'gazda')
+    itel(gy)
+    kod, ki = fut(gy, 'ellenoriz', '--lanc', 'proba')
+    var('B1: beolvasztó-napló és a generált tábla sora elfogadva', kod == 0 and 'megváltozott kulcs: 2' in ki, ki)
+    valt(gy, hu, husz.replace('H0002\t1\ta', 'H0002\t1\tb'))
+    kod, ki = fut(gy, 'ellenoriz', '--lanc', 'proba')
+    var('B2: nem naplózott Strong generált sora HIBA', 'M2 bájtazonosság: HIBA' in ki, ki)
 
 
 def main():
