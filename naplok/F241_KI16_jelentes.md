@@ -138,6 +138,7 @@ modell: claude-opus-5-5 → claude-opus-5-6 menet közben, a szerkesztő alapér
 - **Tesztbukások oka:** a `ki16_szamlalo/teszt_adat.py` három bukását (köztük a K-INDOK és a CLI-kód) az előd diffje okozta, a visszavont javítótábla-fejléc; a visszavonás óta 31 teszt zöld. A `bdb_jelolt/teszt_bont.py` `test_hivatkozas_kezi` az előd mérése szerint a main-en is bukik (a H7121 sora hiányzik a várt listából); itt nem futott újra.
 - **Következmény a taskokra:** a KI16.6, KI16.7 és KI16.8 a mai számlálókkal nem lehet KÉSZ, mert a 14 ok egyikének számlálója sem teljes hatókörű; a kapitány döntése szerint ez így marad (lásd a javítókört).
 - **Elutasított út:** a `bdb_forras_kezi.tsv` (új javítóréteg) visszavonva; a `forras_javit.py` és a két generált tábla a main-nel azonos.
+- **A #1397 beolvasztása után (f1579c888):** a `--ki18-kapu` ma is 27 (F1 1, F4 12, F8 14); a két kiadandó lap hibaszáma a javított mérővel HAMART-001 35, ISTENTISZT-001 25 (előtte 29 és 23).
 - **Ismert akadály:** a diff a `hibaokok.tsv`-t (B83, lapbemenet) írja, ezért az E56 F1 az újramérésig bukik.
 
 ## Független ellenőrzés — KI16-K, 1. ellenőrzés
