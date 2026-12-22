@@ -680,8 +680,28 @@ def test_m_tanu_oszlopok():
     with ideiglenes_repo() as g:
         _ir(g, 'konkordancia/Macula_heber_X.tsv', [
             '# GENERÁLT: teszt', _sor('ref', 'karoli', 'szo', 'lemma', 'strong', 'gloss', 'gorog_lxx', 'gorog_strong'),
-            _sor('GEN 1:1', '1Móz 1:1;1Móz 1:2', 'abc', 'def', 'H0001', 'ghi', 'jkl', 'G0001')])
+            _sor('GEN 1:1', '1Móz 1:1;1Móz 1:2', 'abc', 'def', 'H0001', 'ghi', 'jkl', 'G0001'),
+            _sor('GEN 1:3', '1Móz 1:3', 'abc', 'def', 'H0001', 'ghi', 'hibas', 'G0033')])
+        jt = _ir(g, 'adat/lxx_strong_javitas.tsv', [
+            _sor('alak_norm', 'hibas_strong', 'helyes_strong', 'ok', 'indok', 'proveniencia'),
+            _sor('hibas', 'G0033', 'G0071', 'teszt', 'teszt', 'manual')])
+        _ir(g, 'konkordancia/TAGNT_kivonat.tsv', [
+            _sor('Igehely', 'Strong-szám', 'Ragozott alak', 'Szótő', 'Rövid jelentés', 'Angol tükörfordítás'),
+            _sor('Mt 2:8', 'G2532+G1473', 'κἀγὼ', 'κἀγώ', 'and I', 'I also')])
+        _ir(g, 'konkordancia/Karoli_KH_MEK.tsv', [
+            _sor('igehely', 'kapcsolodo', 'mek_alak', 'proveniencia'), _sor('Gen.1.1', 'Act.14.15', 'Csel. 14,15.', 'x')])
         j = B.Jegyzek.betolt(g)
+        # a Macula ismert hibás görög Strongja nem tanúság, a javított igen; javítótábla nélkül Hiba
+        assert j.idezet_megvan('MACULA_HEBER', '1Móz 1:1', 'G0001')
+        assert j.idezet_megvan('MACULA_HEBER', '1Móz 1:3', 'G0071')
+        assert not j.idezet_megvan('MACULA_HEBER', '1Móz 1:3', 'G0033')
+        os.remove(jt)
+        _hiba_varhato(lambda: B.Jegyzek.betolt(g).idezet_megvan('MACULA_HEBER', '1Móz 1:3', 'G0071'), 'javítótáblája')
+        # összetett Strong: a tagja elfogadott, a töredéke nem; a kereszthivatkozás csak egészben
+        assert j.idezet_megvan('TAGNT', 'Mt 2:8', 'G1473') and j.idezet_megvan('TAGNT', 'Mt 2:8', 'G2532+G1473')
+        assert not j.idezet_megvan('TAGNT', 'Mt 2:8', 'G147')
+        assert j.idezet_megvan('KAROLI_MEK', 'Gen.1.1', 'Act.14.15')
+        assert not j.idezet_megvan('KAROLI_MEK', 'Gen.1.1', 'Act.14.1')
         for hely in ('1Móz 1:1', '1Móz 1:2'):
             assert j.idezet_megvan('MACULA_HEBER', hely, 'abc'), hely
         assert not j.idezet_megvan('MACULA_HEBER', '1Móz 1:1;1Móz 1:2', 'abc')
@@ -703,11 +723,33 @@ def test_m_tanu_oszlopok():
         assert 'nincs `Szótő` oszlop' in ki and pillanat(g) == elotte, ki
 
 
+def test_t_ketszer_beadott_csere():
+    """A kétszer beadott csere (`regi` az `uj` része) nem kettőzi a szöveget; a jogos ismétlés bemegy."""
+    with ideiglenes_repo() as g:
+        sor = [cs('beta', 'beta x')]
+        var(*beolvaszt(g, sor, '--ir'))
+        elotte = pillanat(g)
+        kod, ki = beolvaszt(g, sor, '--ir')
+        var(kod, ki, 2)
+        assert 'már be van írva (l1-00001)' in ki and pillanat(g) == elotte, ki
+        # az `alfa` kétszer áll a cellában: a második előfordulás ugyanazzal a cserével külön javítható
+        var(*beolvaszt(g, [cs('alfa', 'alfa y', '1/2')], '--ir'))
+        var(*beolvaszt(g, [cs('alfa', 'alfa y', '2/2')], '--ir'))
+        assert cella(g, 'adat/forditasok.tsv', kulcs('G0001', 'sz1'), 'forditas_hu').count('alfa y') == 2
+        # visszavonás után ugyanaz a csere újra beadható
+        var(*cli(g, 'visszavon', naplo_ut(g), 'l1-00001', '--indok', 'x', '--ir'))
+        var(*beolvaszt(g, sor, '--ir'))
+        assert cella(g, 'adat/forditasok.tsv', kulcs('G0001', 'sz1'), 'forditas_hu').count('beta x') == 1
+        var(*cli(g, 'utomeres', naplo_ut(g)))
+
+
 def test_n_mappa_ut():
     with ideiglenes_repo() as g:
+        # BDB-szócikk alakú tartalom: a szótárszűrő átengedné, csak az út ellenőrzése állíthatja meg
+        titkos = '[{"parent_lexicon": "BDB Dictionary", "headword": "titkos szoveg"}]'
         for nev in ('a..json', '.x.json', 'a b.json'):
-            _ir(g, 'sefaria/' + nev, ['["titkos szoveg"]'])
-        _ir(g, 'kivul.json', ['["titkos szoveg"]'])
+            _ir(g, 'sefaria/' + nev, [titkos])
+        _ir(g, 'kivul.json', [titkos])
         regi = os.environ.get('PARDES_TANU_BDB')
         os.environ['PARDES_TANU_BDB'] = os.path.join(g, 'sefaria')
         valodi = os.path.realpath
@@ -838,6 +880,9 @@ def test_p_hash_fuzz():
                 continue
             pozik = B.elofordulasok(szoveg, regi)
             r = cs(regi, uj, elof='%d/%d' % (pozik.index(p) + 1, len(pozik)), tabla=T_, k=k, mezo=mezo)
+            if allapot.sajat_eredmenyen(allapot.cellakulcs(r), p, r):     # kétszer beadott csere: a motor elutasítja
+                m['ismetelt'] += 1
+                continue
             uj_sorok, _e = B.cserek_alkalmazasa(allapot, [r], 'f', len(sorok) + 1, kapu=False)
             sorok.extend(uj_sorok)
             m['csere'] += 1
@@ -850,6 +895,7 @@ def test_p_hash_fuzz():
         for rel in (T_, F_):
             assert ujra.tablak.tabla(rel).bajtok() == alap[rel], (kor, rel)
     assert m['visszavonas_szarmaztatott'] > 200 and m['visszavonas'] > 1000 and m['orakulum'] > 1000, m
+    assert m['csere'] > 3000 and m['ismetelt'] < m['csere'] / 10, m
 
 
 def test_q_alap_es_hatokor():

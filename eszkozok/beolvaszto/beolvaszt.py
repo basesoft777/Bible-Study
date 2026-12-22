@@ -299,6 +299,7 @@ class Jegyzek:
     def __init__(self, tanuk, gyoker):
         self.tanuk, self.gyoker = tanuk, gyoker
         self._index = {}
+        self._lxx_jav = None
 
     @classmethod
     def betolt(cls, gyoker):
@@ -386,6 +387,24 @@ class Jegyzek:
             self._index[nev] = (index, fejek)
         return self._index[nev]
 
+    def _macula_gorog_strong(self, bontott):
+        """A Macula görög Strongjai a javítósegéden át (F240 L1): az ismert hibás címke nem lehet tanúság."""
+        if self._lxx_jav is None:
+            ut = os.path.join(GYOKER, 'eszkozok')
+            if ut not in sys.path:
+                sys.path.insert(0, ut)
+            import lxx_strong_javitas as LXJ
+            try:
+                self._lxx_jav = LXJ, LXJ.javitasok(self.gyoker)
+            except FileNotFoundError as e:
+                raise Hiba('a Macula görög Strongjának javítótáblája nem olvasható: %s' % e)
+        LXJ, jt = self._lxx_jav
+        ki = []
+        for fej, m in bontott:
+            d = dict(zip(fej, m))
+            ki.append(LXJ.javit(d.get('gorog_lxx', ''), d.get('gorog_strong', ''), jt)[0])
+        return ki
+
     def idezet_megvan(self, nev, hely, idezet):
         """Az idézet gépi megkeresése a tanú fájljában a `hely` alatt; bármi hiányzik: False (hibára zár)."""
         keresett = _norm(idezet)
@@ -400,8 +419,11 @@ class Jegyzek:
             bontott = [(fejek[ut], s.rstrip('\r').split('\t')) for ut, s in sorok]
             for oszlop, jelolo in self.oszlopok(nev):
                 cellak = [m[fej.index(oszlop)] for fej, m in bontott if fej.index(oszlop) < len(m)]
+                if oszlop == 'gorog_strong' and t['csalad'] == 'macula':
+                    cellak = self._macula_gorog_strong(bontott)
                 if jelolo == '=':
-                    talalt = any(keresett == _norm(c) for c in cellak)
+                    # az összetett Strong-cella (`G2532+G1473`) minden tagja teljes cella
+                    talalt = any(keresett in [_norm(c)] + [_norm(x) for x in c.split('+')] for c in cellak)
                 elif jelolo == '+':
                     talalt = keresett in _norm(''.join(cellak))
                 else:
@@ -718,6 +740,19 @@ class Allapot:
         f = self.tablak.tabla(FORDITASOK)
         return sorted({x for x in self.hash_kimaradt if f.cella(x[2], 'forras_hash') != self._szakasz_hash(x[0], x[1])})
 
+    def sajat_eredmenyen(self, ck, p, sor):
+        """Az az élő naplósor, amely ugyanez a csere, és amelynek a beírt szövegére esne a [p, p+len(regi)) rész; None,
+        ha nincs. Kétszer beadott csere-fájlnál (`regi` az `uj` része) ez kettőzné a szöveget."""
+        cella = self.cellak.get(ck)
+        poz, veg = 0, p + len(sor['regi'])
+        for azon, _o, n in (cella.darabok if cella else ()):
+            if azon and poz <= p and veg <= poz + n:
+                x = self.sorok[azon][0]
+                if (x['regi'], x['uj']) == (sor['regi'], sor['uj']):
+                    return azon
+            poz += n
+        return None
+
     def valtozott_cellak(self):
         return [k for k, v in self.eredeti.items() if self.cellaertek(k) != v]
 
@@ -824,6 +859,9 @@ def cserek_alkalmazasa(allapot, cserek, lanc, kezdo, jegyzek=None, kapu=True, ne
             if len(pozik) != n:
                 raise Hiba('a `regi` %d-szer áll a cellában, nem %d-szer%s' % (
                     len(pozik), n, ' (lehet, hogy egy korábbi elutasított sorra épül)' if elutasitott else ''))
+            mar = allapot.sajat_eredmenyen(ck, pozik[k - 1], r)
+            if mar:
+                raise Hiba('ez a csere már be van írva (%s); kétszer beadva kettőzné a szöveget' % mar)
             sor = {o: r.get(o, '') for o in ('tabla', 'kulcs', 'mezo', 'regi', 'uj', 'ok', 'tanuk', 'indok',
                                              'proveniencia')}
             sor.update(azon=azonosito(lanc, kezdo + len(uj_sorok)), lanc=lanc, fajta='csere',
