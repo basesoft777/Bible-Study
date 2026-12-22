@@ -1,0 +1,16 @@
+# Tanújegyzék a közös beolvasztóhoz (F241-KI23.1). fajta: szerkesztett | gepi (csak második tanú) | szkennelt (soha nem tanú). csalad: a függetlenség egysége.
+nev	fajta	csalad	tipus	ut	kulcs_oszlop	megjegyzes
+TAHOT	szerkesztett	stepbible	tsv	konkordancia/TAHOT_kivonat.tsv	Igehely	STEPBible héber, soronként egy szó
+TAGNT	szerkesztett	stepbible	tsv	konkordancia/TAGNT_kivonat.tsv	Igehely	STEPBible görög, soronként egy szó
+MACULA_HEBER	szerkesztett	macula	tsv	konkordancia/Macula_heber_*.tsv	karoli	Macula héber, soronként egy szó
+MACULA_GOROG	szerkesztett	macula	tsv	konkordancia/Macula_gorog.tsv	karoli	Macula görög, soronként egy szó
+LSJ	szerkesztett	perseus	tsv	konkordancia/LSJ_teljes.tsv	Strong_padded	Liddell-Scott-Jones
+KAROLI	szerkesztett	karoli	tsv	konkordancia/Karoli_1908.tsv	Igehely	Károli 1908
+KAROLI_MEK	szerkesztett	karoli_mek	tsv	konkordancia/Karoli_KH_MEK.tsv	igehely	Károli kereszthivatkozások, MEK
+LXX_PAROK	szerkesztett	lxx	tsv	konkordancia/LXX_versszintu_parok.tsv	igehely	LXX versszintű párok
+BDB	gepi	bdb	tsv	konkordancia/BDB_teljes_unabridged.tsv	Strong_padded	digitalizált BDB-szöveg
+THAYER	gepi	thayer	tsv	konkordancia/Thayer_teljes.tsv	Strong_padded	digitalizált Thayer-szöveg
+SECE_H	gepi	sece	tsv	konkordancia/SECE_H_teljes.tsv	Strong_padded	SECE héber
+SECE_G	gepi	sece	tsv	konkordancia/SECE_G_teljes.tsv	Strong_padded	SECE görög
+SEFARIA_BDB	gepi	sefaria_bdb	mappa	D:/pardes_tanu/bdb/api	-	repón kívüli Sefaria-archívum; PARDES_TANU_BDB felülírja; hely = fájlnév
+THAYER_1889	szkennelt	thayer	-	-	-	szkennelt kiadás: soha nem tanú (D56)

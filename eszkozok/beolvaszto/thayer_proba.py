@@ -1,0 +1,190 @@
+#!/usr/bin/env python
+"""Thayer száraz próba (F241-KI23.1): a lapgen olvasási útja (B78 javítósorok, majd normalizáló) a közös motorral,
+soronkénti csereként, próbamódban. Fájlt nem ír.
+
+  python eszkozok/beolvaszto/thayer_proba.py [--gyoker MAPPA]
+
+Mér: hány szakaszban tér el a lap szövege az olvasóétól (a nyers cellától); hányban egyezik a beolvasztott szöveg
+bájtra a lapéval; a többi változatlan-e; a próbanapló visszajátszása ugyanazt adja-e; a visszavonások az eredetit
+adják-e; és a valódi tanúkapun ma hány sor menne be.
+"""
+import argparse
+import collections
+import os
+import re
+import sys
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
+ITT = os.path.dirname(os.path.abspath(__file__))
+if ITT not in sys.path:
+    sys.path.insert(0, ITT)
+import beolvaszt as B  # noqa: E402
+
+_SZ_RX = re.compile(r'sz\d+')
+_ELAVULT_RX = re.compile(r'sz\d+(~\d+)?')     # az elavult tagsor kulcsa `sz<n>~<m>` (F203)
+
+
+def _lapgen(gyoker):
+    ut = os.path.join(gyoker, 'eszkozok')
+    if ut not in sys.path:
+        sys.path.insert(0, ut)
+    from lapgen.bemenet import szotar_javitas, thayer_normalizalo
+    return szotar_javitas, thayer_normalizalo
+
+
+def _b78(gyoker, szotar_javitas):
+    """A B78 Thayer-sorai a lapgen `SzotarHuJavitas` alakjában."""
+    sorok = collections.OrderedDict()
+    bajtok = B.fajl_bajtok(os.path.join(gyoker, 'adat', 'szotar_hu_javitas.tsv'))
+    for r in B.tsv_sorok(bajtok, szotar_javitas.OSZLOPOK, 'szotar_hu_javitas.tsv'):
+        if r['szotar'] == 'Thayer':
+            sorok.setdefault(('Thayer', r['strong'], r['kulcs']), []).append(
+                (r['hibas_alak'], r['javitott_alak'], 'sor %d' % r['_sor']))
+    return szotar_javitas.SzotarHuJavitas(sorok), sorok
+
+
+def _csere(kulcs, t, p, regi, uj, ok):
+    pozik = B.elofordulasok(t, regi)
+    return {'tabla': B.FORDITASOK, 'kulcs': kulcs, 'mezo': 'forditas_hu',
+            'elofordulas': '%d/%d' % (pozik.index(p) + 1, len(pozik)), 'regi': regi, 'uj': uj, 'ok': ok,
+            'tanuk': '', 'indok': 'száraz próba', 'proveniencia': 'manual'}
+
+
+def _cserek(kulcs, nyers, b78_sorok, tn):
+    """A szakasz cserélői az akkori szövegben számolt `elofordulas`-sal: B78, normalizáló, héber sorrend."""
+    ki, t = [], nyers
+    for hibas, javitott, _azon in b78_sorok:
+        p = t.find(hibas)
+        ki.append(_csere(kulcs, t, p, hibas, javitott, 'B78'))
+        t = t[:p] + javitott + t[p + len(hibas):]
+    for fuggveny, ok in ((tn.szerkesztesek, 'normalizalo'), (tn.heber_sorrend_szerkesztesek, 'heber_sorrend')):
+        elozo, delta = t, 0
+        for s, e, uj in fuggveny(elozo):
+            p = s + delta
+            regi = t[p:e + delta]
+            if regi == uj:
+                continue
+            ki.append(_csere(kulcs, t, p, regi, uj, ok))
+            t = t[:p] + uj + t[p + len(regi):]
+            delta += len(uj) - len(regi)
+    return ki
+
+
+def _szakaszok(tablak):
+    """(tábla, nem elavult, elavult) sorindexek: Thayer, forditas_hu, sz<n>."""
+    f = tablak.tabla(B.FORDITASOK)
+    elo, elavult = [], []
+    for i in f.adat_sorok():
+        if f.cella(i, 'szotar') != 'Thayer' or f.cella(i, 'mezo') != 'forditas_hu':
+            continue
+        if f.cella(i, 'allapot') == 'elavult':
+            if _ELAVULT_RX.fullmatch(f.cella(i, 'jelentes_szam')):
+                elavult.append(i)
+        elif _SZ_RX.fullmatch(f.cella(i, 'jelentes_szam')):
+            elo.append(i)
+    return f, elo, elavult
+
+
+def _kulcs(f, i):
+    return '|'.join('%s=%s' % (o, f.cella(i, o)) for o in ('szotar', 'strong', 'entry_id', 'jelentes_szam', 'mezo'))
+
+
+def meres(gyoker=B.GYOKER):
+    szotar_javitas, tn = _lapgen(gyoker)
+    jav, b78 = _b78(gyoker, szotar_javitas)
+    eredeti = B.Tablak(gyoker)
+    f, elo, elavult = _szakaszok(eredeti)
+
+    def lapszoveg(strong, kulcs_, nyers):
+        hu = jav.javit('Thayer', strong, kulcs_, nyers) if nyers else None
+        return str(tn.normalizal(hu)) if hu else (hu or '')
+
+    m = collections.Counter()
+    cserek, lap = [], {}
+    for i in elo:
+        strong, sz, nyers = f.cella(i, 'strong'), f.cella(i, 'jelentes_szam'), f.cella(i, 'forditas_hu')
+        lapon = lapszoveg(strong, sz, nyers)
+        m['szakasz'] += 1
+        if lapon != nyers:
+            m['elter'] += 1
+            lap[i] = lapon
+            cserek.extend(_cserek(_kulcs(f, i), nyers, b78.get(('Thayer', strong, sz), []), tn))
+    for i in elavult:
+        strong, sz, nyers = f.cella(i, 'strong'), f.cella(i, 'jelentes_szam'), f.cella(i, 'forditas_hu')
+        m['elavult'] += 1
+        try:
+            lapon = lapszoveg(strong, sz, nyers)
+        except Exception as e:                       # a B78 sor az elavult szövegre nem illik
+            if type(e).__name__ != 'BemenetHiba':
+                raise
+            m['elavult_b78_nem_illik'] += 1
+            lapon = str(tn.normalizal(nyers))
+        if lapon != nyers:
+            m['elavult_elter'] += 1
+
+    proba = B.alkalmaz(B.Tablak(gyoker), cserek, lanc='proba', proba=True)
+    m['csere'] = len(cserek)
+    uj = proba.allapot.tablak.tabla(B.FORDITASOK)
+    m['egyezik'] = sum(1 for i, t in lap.items() if uj.cella(i, 'forditas_hu') == t)
+    masok = [i for i in elo if i not in lap]
+    m['tobbi'] = len(masok)
+    m['tobbi_valtozatlan'] = sum(1 for i in masok if uj.cella(i, 'forditas_hu') == f.cella(i, 'forditas_hu'))
+
+    vissza = B.visszajatssz(B.Allapot(B.Tablak(gyoker)), proba.sorok)
+    m['visszajatszas_egyezik'] = int(vissza.tablak.tabla(B.FORDITASOK).bajtok() == uj.bajtok())
+
+    allapot = proba.allapot
+    n = len(proba.sorok)
+    for s in reversed(proba.sorok):
+        if s['fajta'] != 'csere':
+            continue
+        n += 1
+        sor = {o: s[o] for o in ('lanc', 'tabla', 'kulcs', 'mezo', 'ok')}
+        sor.update(azon=B.azonosito(s['lanc'], n), fajta='visszavonas', regi=s['uj'], uj=s['regi'],
+                   pozicio=str(allapot.visszavonas_helye(s['azon'])[0]), tanuk='', indok='próba',
+                   proveniencia='manual', vonatkozik=s['azon'])
+        allapot.lep(sor)
+        m['visszavont_sor'] += 1
+    m['visszavont_szakasz'] = len(lap)
+    m['visszavonas_eredeti'] = int(uj.bajtok() == B.fajl_bajtok(eredeti.ut(B.FORDITASOK)))
+
+    jegyzek = B.Jegyzek.betolt(gyoker)
+    okok = collections.Counter()
+    for r in cserek:
+        jo, ok = B.tanu_itelet(r, jegyzek, gyoker)
+        m['kapu_atment'] += int(jo)
+        if not jo:
+            okok[B.okkod(ok)] += 1
+    return m, okok
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description='Thayer száraz próba (nem ír).')
+    ap.add_argument('--gyoker', default=B.GYOKER)
+    a = ap.parse_args(argv)
+    try:
+        m, okok = meres(os.path.abspath(a.gyoker))
+    except B.Hiba as e:
+        print('HIBA: %s' % e, file=sys.stderr)
+        return 2
+    print('szakasz (nem elavult): %d' % m['szakasz'])
+    print('a lap eltér az olvasótól: %d' % m['elter'])
+    print('a beolvasztott szöveg bájtra a lapé: %d / %d' % (m['egyezik'], m['elter']))
+    print('a többi szakasz változatlan: %d / %d' % (m['tobbi_valtozatlan'], m['tobbi']))
+    print('csereszám: %d' % m['csere'])
+    print('a próbanapló visszajátszása egyezik: %s' % ('igen' if m['visszajatszas_egyezik'] else 'NEM'))
+    print('visszavonva: %d sor, %d szakasz; az eredeti áll vissza: %s'
+          % (m['visszavont_sor'], m['visszavont_szakasz'], 'igen' if m['visszavonas_eredeti'] else 'NEM'))
+    print('elavult sorok (nincs a mérésben): %d, ebből eltérne: %d (B78 nem illik: %d)'
+          % (m['elavult'], m['elavult_elter'], m['elavult_b78_nem_illik']))
+    print('a valódi tanúkapun ma bemenne: %d / %d; elutasítás: %s'
+          % (m['kapu_atment'], m['csere'], ', '.join('%s=%d' % x for x in sorted(okok.items())) or '-'))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
