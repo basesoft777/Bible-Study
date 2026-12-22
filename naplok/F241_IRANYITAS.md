@@ -559,6 +559,17 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **A Sefaria BDB-szövege** a szerkesztő kimondott döntése szerint magában is elég tanú ennél a 2612 sornál, ha a vak minta igazolja; a mért tévedése ismert jó szórend-soron 44/13 681 = 0,32%. Ugyanannak a műnek másik gépi szövege: a gépi hibára tanú, a mű saját tévedésére nem.
 - **Végrehajtás:** KI23.12 (a tanúkapu), KI23.5 (BDB), KI23.4 (Thayer; a kiesett igehelyek név szerint nyitva).
 
+### D63 — minden adathiba-kapu az új cikkekre is érvényes (a szerkesztő, 2026-12-22)
+- **Döntés** (szó szerint: „Vedd fel”; „Minden kapu / adathiba kapu érvényes legyen az új cikkere is. Szerintem ennek igy kell lenni.”; az ANTROP idejére: „igen . legyen taskokra előre minden megtervezve , ha most nem korai”).
+- **A szabály** (a kapitány megfogalmazása a fenti mondatok és a tervező véleménye alapján):
+  1. A kapuk és a mérők cikklistája adatból jön (lexikonlapok, motívumforrások és a megadott azonosító), nem kézi felsorolásból.
+  2. A mérce minden héber és görög szóra 0 vagy igazolt, jelölt kivétel; „csak nem nőhet” mérce új cikknél sincs. Az ismeretlen vagy nem mért cikk bukik.
+  3. A tanúval el nem dönthető hibánál az adat nem változik, a hiba név szerint nyitott, és a kiadás áll, amíg a szerkesztő tételesen nem dönt. Kivételt gép vagy modell nem vehet fel.
+  4. A mérés kétszer fut le: az írás elején (a motívum szavaira, a próza előtt) és a kiadás előtt (a kész lap minden szavára).
+- **ANTROP-001:** a teljes kiadás utáni adatjavítás után indul (KU5, a KU18 és a KU21 után), és a kapu éles vizsgája: ha olvasáskor a kapu által elvétett adathiba kerül elő, a KU21.1 újranyílik.
+- **Végrehajtás:** új lépés a KU21 és új task a KU21.1, közvetlenül a kiadás után; a KU15 (és vele a további kiadás utáni adatlánc) megvárja. A KU20 három cikké szűkül, mert az ANTROP a KU5. A kiadás utáni lépések taskbontása a Tervezőnél készül, külön PR-ban.
+- **Ugyanitt:** a KI22.9 kész (#1415); a KI23.5 leírása a D62-höz és a KI22.9 listájához igazítva.
+
 ## Nyitott kérdések
 
 | azonosító | dátum | kérdező (ág) | kérdés (röviden; a teljes szöveg az ágon) | állapot | válasz |
