@@ -19,7 +19,9 @@ A szál elhagyható: alapértéke az egyetlen szál, amelynek van nem kész, nem
 
 A `szabad --taskok` gazdánként egy indítást ad (`title`, `model`, `effort`, `context`, `use_worktree`, `background` és egy legfeljebb
 `inditas_fugges_or.PROMPT_MAX` karakteres `prompt`); a task élő állapota az ágból és a PR-ból jön (`fut`, `beolvadt`, gh/git hibánál
-`ismeretlen`: nem szabad; a `fut` / `ismeretlen` task írható útja foglalt). A
+`ismeretlen`: nem szabad; a `fut` / `ismeretlen` task írható útja foglalt). Gazdánként kontextus-becslést ad (mért betájolás + a
+taskok `kontextus_becsles`-e, küszöb 300k; KU12.6): csere-pontnál a gazda mezői csak az előtte álló taskokra készülnek, az utód
+indítását a `--keszenlet --taskok` adja. A
 `brief` a teljes task-szerződést a táblákból adja (gh és fetch nélkül); a task-tábla az egyetlen forrás (KU12.3).
 
 A `kesz --pr N[,N]` a PR-ok diffjének uniójára és a merge-commit tiszta worktree-jére ítél (KU12.1); a `--merge SHA[,SHA]` ugyanez
@@ -32,11 +34,13 @@ Alapból csak a `szerep` mezővel bíró (gráfként kezelt) sorok látszanak; a
 import argparse
 import datetime
 import json
+import math
 import os
 import re
 import shlex
 import shutil
 import signal
+import statistics
 import subprocess
 import sys
 import tempfile
@@ -56,6 +60,8 @@ TASK_OSZLOPOK = ('szal', 'task', 'leiras', 'termek', 'allapot', 'hivatkozas', 'g
                 'ellenorzo', 'irhato', 'fugg', 'kontextus_becsles', 'gep_eroforras')
 EROFORRASOK = ('vps-lapgen', 'c-lemez')   # KU12.5: kizárólagos gép-erőforrás (`gep_eroforras`; `-`: nincs): a halmazban egy task
 LAPGEN_EROFORRAS = 'vps-lapgen'           # amit egy futó `lapgen: igen` lépés foglal
+CSERE_KUSZOB_K = 300                      # KU12.6: ezer token; MUNKAMENET.md „Lépéshatári átadás”, a #1365 táblája; F241-D53
+MERES_TABLA = 'naplok/KU12_meres/task_kontextus.tsv'   # KU12.4: mért kontextus sessionenként (SEMA 2.107)
 
 # Szálanként konstans: a szerkesztő jóváhagyása és a terv fájlja (új szál: új sor, a szerkesztő szavával).
 SZALAK = {
@@ -342,6 +348,7 @@ class Futtato:
         self._taskag = taskag or (lambda: ag_lista_mind(gyoker))
         self._taskagpr = taskagpr or (lambda a: gh_ag_prok(a, gyoker))
         self._task_gyorsitotar = {}
+        self._meres_gyorsitotar = None
         self.most = most or datetime.datetime.now(datetime.timezone.utc)
         self._lista_gyorsitotar = {}
         self.figyelmeztetesek = []
@@ -564,6 +571,12 @@ class Futtato:
         """Minden lépés állapota előre (a gh/git-figyelmeztetések a kimenet elejére kerülnek)."""
         for s in self.sorok:
             self.allapot(s['lepes'])
+
+    def meres(self):
+        """A mérés-tábla sorai, futásonként egyszer olvasva."""
+        if self._meres_gyorsitotar is None:
+            self._meres_gyorsitotar = meres_olvas(self.gyoker)
+        return self._meres_gyorsitotar
 
     # --- nézetek ---
     def lathato(self, mind=False):
@@ -828,7 +841,9 @@ def indito_mezok(f, s, szerepek, cimzett, most, szerzodesek=None, kozos=None, ke
     fedett = 'hatókörbővítés' in (szerz or {}).get('tilos', '')
     sorok += [
         'Merge nem a tiéd: zöld CI és RENDBEN után KÉSZ az indítónak, a PR-ral.',
-        'Kontextus: 300 ezer token után a folyamatban lévő tervlépést befejezed (PR kész, KÉSZ elküldve), utána átadó a repóba; az utódot az indító indítja.',
+        'Kontextus: 300 ezer token után a folyamatban lévő tervlépést befejezed (PR kész, KÉSZ elküldve), utána átadó a repóba; az utódot az indító indítja.'
+        if csalad == 'opus' else
+        'Kontextus: 300 ezer tokennél azonnal átadó a repóba, új lépést nem kezdesz; az utódot az indító indítja.',
         'Megállás: a terv tartalmának bármely változtatása (lépés, sorrend, függés, kész-mérce) a szerkesztőé — eltérést nem javítasz, hanem '
         'jelzed; %skiadott lap (C5).' % ('' if fedett else 'hatókörbővítés; tartalmi döntés; '),
     ]
@@ -839,6 +854,111 @@ def indito_mezok(f, s, szerepek, cimzett, most, szerzodesek=None, kozos=None, ke
                   % (szal, ', '.join(futo) or 'nincs', szal))
     return {'title': cim, 'model': model, 'effort': effort, 'context': 'fresh', 'use_worktree': False,
             'prompt': '\n'.join(sorok), 'background': background}
+
+
+# ---------------------------------------------------------------------------
+# Mért betájolás és csere-pont (KU12.6)
+# ---------------------------------------------------------------------------
+def meres_olvas(gyoker):
+    """A mérés-tábla sorai szótárként (oszlopok név szerint a fejlécből); hiányzó vagy olvashatatlan fájlra üres lista."""
+    try:
+        with open(os.path.join(gyoker, *MERES_TABLA.split('/')), encoding='utf-8-sig') as fi:
+            sorok = [x.rstrip('\r') for x in fi.read().split('\n')]
+    except (OSError, UnicodeDecodeError):
+        return []
+    sorok = [x for x in sorok if x.strip() and not x.startswith('#')]
+    if not sorok:
+        return []
+    fej = sorok[0].split('\t')
+    return [dict(zip(fej, x.split('\t'))) for x in sorok[1:]]
+
+
+def betajolas_meres(gyoker, szal, gazda, sorok=None):
+    """(a betájolás ezer tokenben, felfelé kerekítve; a forrás felirata) a szál `session` sorainak mediánjából: a gazda
+    szerepének sorai, ennek híján a szál minden sessionje. None, ha nincs mérés."""
+    sorok = meres_olvas(gyoker) if sorok is None else sorok
+    mind = [(r.get('szerep', '').lower(), int(r['betajolas'])) for r in sorok
+            if r.get('szal') == szal and r.get('tipus') == 'session' and r.get('betajolas', '').isdigit()]
+    ertekek = [v for szerep, v in mind if szerep == gazda.lower()]
+    if ertekek:
+        forras = 'mért, %d %s-session, medián' % (len(ertekek), gazda[:1].upper() + gazda[1:])
+    elif mind:
+        ertekek = [v for _, v in mind]
+        forras = 'mért, a szál minden sessionje: %d session, medián' % len(ertekek)
+    else:
+        return None
+    return int(math.ceil(statistics.median(ertekek) / 1000.0)), forras
+
+
+def becsles_k(ertek):
+    """(a task becslése ezer tokenben, hibás-e) a `kontextus_becsles` mezőből: `Nk` és `Nk:TASK` → N; `-` → 0."""
+    ertek = (ertek or '').strip()
+    m = re.match(r'(\d+)k(?::[\w.]+)?$', ertek)
+    if m:
+        return int(m.group(1)), False
+    return 0, ertek != '-'
+
+
+def csere_pont(betajolas_k, taskok, becslesek, csalad, forras=''):
+    """A gazda és az utód task-listája a küszöb (CSERE_KUSZOB_K) szerint; `taskok` az indítási sorrendben, `becslesek`
+    {task: ezer token}. Opus: a folyamatban lévő taskot befejezi (a gazdáé, ami a küszöb alatt KEZDŐDIK); más család
+    (Sonnet): azonnal átad (a gazdáé, ami a küszöbig BEFEJEZŐDIK). Az első task mindig a gazdáé (`elso_atlep`)."""
+    osszeg, sorok, gazdae = betajolas_k, [], []
+    for i, task in enumerate(taskok):
+        k = becslesek.get(task, 0)
+        kezdet, osszeg = osszeg, osszeg + k
+        sorok.append((task, k, osszeg))
+        belefer = kezdet < CSERE_KUSZOB_K if csalad == 'opus' else osszeg <= CSERE_KUSZOB_K
+        if len(gazdae) == i and (belefer or i == 0):
+            gazdae.append(task)
+    utod = list(taskok[len(gazdae):])
+    elso = bool(taskok) and not (betajolas_k < CSERE_KUSZOB_K if csalad == 'opus' else sorok[0][2] <= CSERE_KUSZOB_K)
+    return {'betajolas': betajolas_k, 'betajolas_forras': forras, 'sorok': sorok, 'osszes': osszeg, 'kuszob': CSERE_KUSZOB_K,
+            'gazdae': gazdae, 'utod': utod, 'csere_pont': gazdae[-1] if utod else None, 'elso_atlep': elso}
+
+
+def gazda_becsles(f, gazda, taskok, sor_szerint, szerepek):
+    """A gazda (vagy utód) becslése a `taskok` listára; mérés nélkül nincs összeg és csere-pont, figyelmeztetéssel."""
+    becslesek = {}
+    for t in taskok:
+        k, hibas = becsles_k(sor_szerint[t]['kontextus_becsles'])
+        if hibas:
+            f.figyelmeztetesek.append('%s: hibás kontextus_becsles („%s”), 0-nak számolva' % (t, sor_szerint[t]['kontextus_becsles']))
+        becslesek[t] = k
+    meres = betajolas_meres(f.gyoker, f.szal, gazda, f.meres())
+    if meres is None:
+        f.figyelmeztetesek.append('nincs mért betájolás (%s): a kontextus-becslés nem számolható' % MERES_TABLA)
+        return {'betajolas': None, 'betajolas_forras': '', 'sorok': [(t, becslesek[t], None) for t in taskok], 'osszes': None,
+                'kuszob': CSERE_KUSZOB_K, 'gazdae': list(taskok), 'utod': [], 'csere_pont': None, 'elso_atlep': False}
+    return csere_pont(meres[0], taskok, becslesek, _szerep_csalad(gazda, szerepek), meres[1])
+
+
+def terv_csere_pont(f, s, gazda, sorok, szerepek):
+    """A csere-pont az indítás TERVÉBŐL: a gazda minden taskja a lépésben (állapottól függetlenül, az `elvetve` nem), a
+    tábla sorrendjében; így az élő állapot (kesz, fut, beolvadt) nem tolja el a pontot, és az utód a gazda futása
+    közben is kiadható. A `s` lépés taskjai a `sorok`."""
+    sor_szerint = {t['task']: t for t in sorok}
+    taskok = [t['task'] for t in sorok if t['gazda'] == gazda and t['allapot'] != 'elvetve']
+    return gazda_becsles(f, gazda, taskok, sor_szerint, szerepek)
+
+
+def becsles_sor(b, utod_e=False):
+    """A `Kontextus-becslés:` sor a szöveges kimenetben."""
+    if b['betajolas'] is None:
+        return 'Kontextus-becslés: nem számolható (nincs mérés: %s).' % MERES_TABLA
+    tagok = ''.join(' + %s %dk' % (t, k) for t, k, _ in b['sorok'])
+    sor_ = 'Kontextus-becslés: betájolás %dk (%s)%s = %dk; küszöb %dk: ' % (
+        b['betajolas'], b['betajolas_forras'], tagok, b['osszes'], b['kuszob'])
+    if b['csere_pont'] is None:
+        sor_ += 'csere-pont nincs'
+    else:
+        kumulalt = next(o for t, _, o in b['sorok'] if t == b['csere_pont'])
+        sor_ += 'csere-pont a %s után (%dk); az utódé: %s — %s' % (
+            b['csere_pont'], kumulalt, ', '.join(b['utod']),
+            'további utódot a futtató nem ad ki' if utod_e else 'mezői: szabad --taskok --keszenlet')
+    if b['elso_atlep']:
+        sor_ += ' (az első task egymagában átlépi a küszöböt: a gazdáé marad)'
+    return sor_ + '.'
 
 
 # ---------------------------------------------------------------------------
@@ -931,8 +1051,9 @@ def task_csoportok(tabla, halmaz, sorok, elo, foglaltak=None):
     return ki
 
 
-def taskindito_mezok(f, s, gazda, mind, sorok, szerepek, cimzett, most, keszenlet=False):
-    """Egy gazda-csoport (a lánccal együtt: `mind`, a tábla sorrendjében) start_session mezői; a prompt legfeljebb PROMPT_MAX."""
+def taskindito_mezok(f, s, gazda, mind, sorok, szerepek, cimzett, most, keszenlet=False, csere=None):
+    """Egy gazda-csoport (a lánccal együtt: `mind`, a tábla sorrendjében) start_session mezői; a prompt legfeljebb PROMPT_MAX.
+    A `csere` (a `csere_pont` eredménye) csere-pontnál a Kontextus-sor végére kerül; a `mind` ilyenkor a gazda taskjai."""
     szal, lepes = s['szal'], s['lepes']
     sor_szerint = {t['task']: t for t in sorok}
     csalad = _szerep_csalad(gazda, szerepek)
@@ -950,6 +1071,12 @@ def taskindito_mezok(f, s, gazda, mind, sorok, szerepek, cimzett, most, keszenle
     else:
         hely = 'új worktree a D: alatt (D:\\Claude\\Bible-Study\\%s)' % elotag.rsplit('/', 1)[-1]
     lapgen = 'igen' if LAPGEN_MINTA.search(s['kesz_merce']) else 'nem'
+    if csalad == 'opus':
+        kontextus = 'Kontextus: 300 ezer token után a folyamatban lévő taskot befejezed, utána átadó a repóba; az utódot az indító indítja.'
+    else:
+        kontextus = 'Kontextus: 300 ezer tokennél azonnal átadó a repóba, új taskot nem kezdesz; az utódot az indító indítja.'
+    if csere and csere['csere_pont']:
+        kontextus += ' Csere-pont (becslés): a %s után; az utódé: %s.' % (csere['csere_pont'], taskok_felirat(csere['utod']))
     sorok_ = [
         'alap: %s; a lépés: %s %s (%s).' % (SZALAK[szal]['idezet'], szal, lepes, TABLA),
         'Szerep: %s, kért modell %s — első lépés a CLAUDE.md modell-ellenőrzése.' % (gazda, model),
@@ -962,7 +1089,7 @@ def taskindito_mezok(f, s, gazda, mind, sorok, szerepek, cimzett, most, keszenle
         'a terv szerint (%s; D46 4.), kockázat szerint (D44).' % terv_fajl(s),
         'Merge nem a tiéd: zöld CI és az ellenőri kör után KÉSZ az indítónak, a PR-okkal; kész-jelölés: python eszkozok/terv_futtat.py '
         'kesz %s <TASK> --pr N.' % szal,
-        'Kontextus: 300 ezer token után a folyamatban lévő taskot befejezed, utána átadó a repóba; az utódot az indító indítja.',
+        kontextus,
         'Megállás: hatókörbővítés; a terv eltérése a kódtól; tartalmi döntés; kiadott lap (C5).',
     ]
     if keszenlet:
@@ -976,8 +1103,12 @@ def taskindito_mezok(f, s, gazda, mind, sorok, szerepek, cimzett, most, keszenle
             'prompt': prompt, 'background': background}
 
 
-def taskindito(f, s, tabla, halmaz_sorok, szerepek, cimzett, most, keszenlet=False, foglaltak=None):
-    """(a taskok képe {szabad, var, kesz, fut, beolvadt, ismeretlen}, az indítások listája) egy lépésre."""
+def taskindito(f, s, tabla, halmaz_sorok, szerepek, cimzett, most, keszenlet=False, foglaltak=None, csak_utod=False):
+    """(a taskok képe {szabad, var, kesz, fut, beolvadt, ismeretlen}, az indítások listája) egy lépésre.
+    A csere-pont a terv-csoportból jön (`terv_csere_pont`). A gazda mezői csak a `gazdae` taskokra készülnek; ha az
+    indításban már csak utód-task van, a rekord `keszenleti_utod` (készenlétben nincs ilyen rekord). `keszenlet` mellett
+    `utod_e` rekord az utód még nem `kesz` / élő taskjaira, akkor is, ha a gazdának már van ága vagy PR-ja.
+    `csak_utod` (szabad lépés a készenléti módban): csak az utód-rekordok maradnak."""
     halmaz, sorok = halmaz_sorok
     elo = {}
     for t in sorok:
@@ -988,17 +1119,54 @@ def taskindito(f, s, tabla, halmaz_sorok, szerepek, cimzett, most, keszenlet=Fal
     if elo:   # a párhuzam-halmaz az élő (foglalt) utakkal újraszámolva
         halmaz = task_halmaz(tabla, s['szal'], s['lepes'], elo, foglaltak)[0]
     szurt = {'szabad': [x for x in halmaz['szabad'] if x not in elo], 'var': halmaz['var']}
-    inditasok = []
+    sor_szerint = {t['task']: t for t in sorok}
+    inditasok, utodos = [], set()
+
+    def utod_rekord(gazda, terv):
+        utodos.add(gazda)
+        if not (keszenlet or csak_utod):
+            return
+        utod = [x for x in terv['utod'] if sor_szerint[x]['allapot'] != 'kesz' and x not in elo]
+        if not utod:
+            return
+        ub = gazda_becsles(f, gazda, utod, sor_szerint, szerepek)
+        if ub['csere_pont']:
+            f.figyelmeztetesek.append('a(z) %s utód-becslése is átlépi a küszöböt (%dk): a %s után újabb átadás várható'
+                                      % (taskok_felirat(utod), ub['osszes'], ub['csere_pont']))
+        m = taskindito_mezok(f, s, gazda, utod, sorok, szerepek, cimzett, most, True)
+        inditasok.append({'gazda': gazda, 'taskok': utod, 'lanc': [], 'mezok': m, 'set_session_effort': m['effort'],
+                          'becsles': ub, 'utod_e': True, 'utana': terv['csere_pont']})
+
     for gazda, csoport, lanc in task_csoportok(tabla, szurt, sorok, elo, foglaltak):
         mind = [t['task'] for t in sorok if t['task'] in csoport or t['task'] in lanc]
         r = {'gazda': gazda, 'taskok': csoport, 'lanc': lanc, 'mezok': None, 'set_session_effort': None}
         if gazda.startswith('kulso:'):
             r['kulso_sor'] = ('Külső gazda (%s): %s — sablonok/KULSO_FELADAT_SABLON.md szerint.'
                               % (gazda[len('kulso:'):], taskok_felirat(mind)))
-        else:
-            r['mezok'] = taskindito_mezok(f, s, gazda, mind, sorok, szerepek, cimzett, most, keszenlet)
+            if not csak_utod:
+                inditasok.append(r)
+            continue
+        terv = terv_csere_pont(f, s, gazda, sorok, szerepek)
+        sajat = [x for x in mind if x in terv['gazdae']]
+        # ha a gazda részéből nincs indítandó, az indítás a csere-pont utódjáé; készenlétben ezt az utód-rekord adja
+        if not csak_utod and (sajat or not keszenlet):
+            r['becsles'] = terv
+            r['indulo'] = sajat or mind
+            if not sajat:
+                r['keszenleti_utod'] = True
+            r['mezok'] = taskindito_mezok(f, s, gazda, r['indulo'], sorok, szerepek, cimzett, most, keszenlet,
+                                          terv if sajat else None)
             r['set_session_effort'] = r['mezok']['effort']
-        inditasok.append(r)
+            inditasok.append(r)
+        utod_rekord(gazda, terv)
+    # a már elindult (kesz vagy élő taskos) gazda utódja akkor is kiadható, ha a gazdának nincs mit indítani
+    if keszenlet or csak_utod:
+        for t in sorok:
+            gazda = t['gazda']
+            if gazda in utodos or gazda.startswith('kulso:') or t['allapot'] == 'elvetve':
+                continue
+            if t['allapot'] == 'kesz' or t['task'] in elo:
+                utod_rekord(gazda, terv_csere_pont(f, s, gazda, sorok, szerepek))
     kep = {'szabad': szurt['szabad'], 'var': {k: v for k, v in halmaz['var'].items() if k not in elo}, 'kesz': halmaz['kesz']}
     for kod in ('fut', 'beolvadt', 'ismeretlen'):
         kep[kod] = {k: e['reszlet'] for k, e in elo.items() if e['kod'] == kod}
@@ -1173,7 +1341,7 @@ def szabad_kimenet(f, cimzett, most, hash_, keszenlet=False, taskok=False):
             kiveve.update(_ut_lista(s['fugg']))
         return dict(f.eroforras_foglalok(tasktabla, kiveve), **kiosztott)
 
-    def kioszt(taskok_):
+    def kioszt(taskok_):   # az utód-rekord nem foglal: ugyanaz a gazda-lánc
         for t in tasktabla:
             if t['szal'] == f.szal and t['task'] in taskok_ and t['gep_eroforras'] in EROFORRASOK:
                 kiosztott.setdefault(t['gep_eroforras'], t['task'])
@@ -1190,7 +1358,19 @@ def szabad_kimenet(f, cimzett, most, hash_, keszenlet=False, taskok=False):
             # készenlétben szabad task nélkül a lépésszintű indítás marad, ismeretlen task-állapotnál nem
             if inditasok or not keszenlet or kep['ismeretlen']:
                 inditok[s['lepes']] = (kep, inditasok)
-                kioszt([t for r in inditasok for t in r['taskok'] + r['lanc']])
+                kioszt([t for r in inditasok if not r.get('utod_e') for t in r['taskok'] + r['lanc']])
+    if taskok and keszenlet:   # KU12.6: a szabad taskos lépésekből csak az utód indítása (a gazda a sima `szabad --taskok`-kal indul)
+        for s in f.lathato():
+            if s['szerep'] in ('szerkesztő', 'orkesztrátor') or f.allapot(s['lepes'])['kod'] != 'szabad':
+                continue
+            if task_halmaz(tasktabla, s['szal'], s['lepes']) is None:
+                continue
+            foglaltak = foglalok(s)
+            hs = task_halmaz(tasktabla, s['szal'], s['lepes'], foglaltak=foglaltak)
+            kep, inditasok = taskindito(f, s, tasktabla, hs, szerepek, cimzett, most, keszenlet, foglaltak, csak_utod=True)
+            if inditasok:
+                inditok[s['lepes']] = (kep, inditasok)
+                szabad.append(s)
     ki = []
     if f.figyelmeztetesek:
         ki.append('FIGYELMEZTETÉS: ' + '; '.join(dict.fromkeys(f.figyelmeztetesek)))
@@ -1225,8 +1405,15 @@ def szabad_kimenet(f, cimzett, most, hash_, keszenlet=False, taskok=False):
                     ki.append(r['kulso_sor'])
                     continue
                 gazda = r['gazda']
-                mind = sorted(r['taskok'] + r['lanc'], key=lambda x: int(x.rsplit('.', 1)[1]))   # egy lépés taskjai: sorszám szerint
-                ki.append('#### %s: %s' % (gazda[:1].upper() + gazda[1:], taskok_felirat(mind)))
+                b = r['becsles']
+                if r.get('utod_e'):
+                    ki.append('#### %s (utód, a %s után): %s' % (gazda[:1].upper() + gazda[1:], r['utana'], taskok_felirat(r['taskok'])))
+                else:
+                    ki.append('#### %s: %s' % (gazda[:1].upper() + gazda[1:], taskok_felirat(r['indulo'])))
+                ki.append(becsles_sor(b, r.get('utod_e', False)))
+                if r.get('keszenleti_utod'):
+                    ki.append('Készenléti utód: ha a csere-pont (%s) utódja készenlétben fut, jel (SendMessage), ne indíts; '
+                              'csak ha nincs, indítsd.' % b['csere_pont'])
                 _mezok_blokk(ki, r['mezok'])
                 ki.append('Indítás után: mcp__ccd_session_mgmt__set_session_effort, effort: %s (az új session id-jére).' % r['set_session_effort'])
             mezok.append({'lepes': s['lepes'], 'szerep': s['szerep'], 'mezok': None, 'taskok': kep, 'taskindito': inditasok})
