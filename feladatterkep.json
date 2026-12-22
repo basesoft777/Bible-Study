@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-22",
-   "commit": "3cfbd15d0"
+   "commit": "b722ff0db"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7609,6 +7609,16 @@
      "🟢"
     ],
     "sor": 1163
+   },
+   {
+    "id": "DT1236",
+    "feladat": "F241-KU14.1: Workflow csak a terv taskjára, a szerkesztő taskonkénti jóváhagyásával; a task-tábla `vegrehajtas` és `tartalom` oszlopa",
+    "kerdes": "A Workflow-engedély eddig fix szabály volt (csak nagy olvasó átnézés, 60% heti keret alatt), a KU13 pedig egyetlen mért próbára adott igent; a szerkesztő taskonkénti döntést kért, a tervező javaslatára. A D48 szerint egy elszaladt futás 137 hívás és kb. 5,2 M token volt, ezért a korlátok kemények.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1164
    }
   ],
   "javasolt": [],
