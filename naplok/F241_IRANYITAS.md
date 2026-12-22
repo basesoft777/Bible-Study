@@ -503,7 +503,7 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Elfogadva** (szó szerint: „Igen, elfogadom a tervet, mehet a repóba”): `naplok/F241_EGYADAT_TERV_2026-12-22.md`; a bemenete a szerkesztő mondataival: `naplok/F241_EGYADAT_BEMENET_2026-12-22.md`. Lépések: KI22–KI26 a kiadás előtt, KU15–KU20 utána.
 - **A cél:** „Ne legyen rossz adatom. Ne legyen rosz adat a motuvum cikken. Ne ezernyi javitóréteget kelljen karban tartani.” Cikkre szabott réteg nincs. A réteg technikai módja nem szerkesztői kérdés; a terv az adatba írást választja.
 - **Sorrend, állandó szabály:** előbb az adat, a próza utána („ezért kellene először az adatott javitani, mert változik és hibás lesz a próza”; „mert mindig igaz lesz”). Átolvasandó lap egyszer, a teljes adatváltozás után („De ne generáljuk újra és újra ellenúrizendő lapokat, mig az adatváltozás végig nem megy”). A #1349 ezért nem olvad be.
-- **Tanú:** szkennelt szövegből nem javítunk („Ettől nem javulás várható hanem rosszabb adatminőség”). Adatba csak két független tanúval igazolt csere írható, az egyik szerkesztett adat; láncanként minőségőr.
+- **Tanú:** szkennelt szövegből nem javítunk („Ettől nem javulás várható hanem rosszabb adatminőség”). Adatba csak két független tanúval igazolt csere írható, az egyik szerkesztett adat; láncanként minőségőr. (Pontosítva: D59.)
 - **A tervhez tartozó döntések** („ezek elfogadva”): az első Workflow-próba a KI22.3 (a szűkítés után kb. 4,3 USD listaáron, előfizetésből; a futást taskonként a szerkesztő hagyja jóvá); a pótolhatatlan kieső szó hiánya látszik, a szövege mintával a szerkesztőé; a mű saját, bizonyított tévedését jelöljük; a versszámozás a kiadás után; fizetős külső visszakövetés most nincs.
 - **Merge-út:** közös gyűjtőág („ha nincs jobb”; a tervező mérése szerint nincs), a mainre két nagy PR.
 - **Ütemezés:** „közben az ütemező kapjon eslőbséget”: a KU12.6, KU12.7 és KU14.1 a kiadás elé kerül; a tervsorok a KU14.1 új oszlopa után mennek a tasktáblába, a végrehajtás akkor indul.
@@ -525,6 +525,11 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 ### D58 — éjszakai menet (a szerkesztő, 2026-12-22)
 - **Döntés** (szó szerint: „Éjszaka automata üzemmód kell. Tehát a gazdáknak és a kapitányoknak auto meg kell nyilniuk . Auto = maguktól -nem tudok jóváhagyást adni , csak most előre”; „Ha lehet több vps-en induljon”; „Ha a feltételek készek , induljon a feladat.”; a kérdésre, hogy mehet-e a KI22.3 Workflow-futása (kb. 4,3 USD listaáron, előfizetésből), az E26 ellenőrzés gyorsítása külön PR-ban, és a kapitány cseréje az utódjára: „mehet”).
 - **Végrehajtás:** a KI22.3 (helyi), a KI22.11, a KI22.6 és a KI23.2 (VPS) várakozó módban fut; az utóbbi hármat az app csak a szerkesztő kapitányi sessionben írt szavára („induljon a többi us”) engedte elindítani, tehát a további éjszakai indításhoz is ott írt szó kell; az E26-gyorsítás alágensben készül; az új szálak alapból a VPS-en. A KI22.3 egyszeri Workflow-futását a szerkesztő a „KI22.3 Workflow mehet” mondattal hagyta jóvá (2026-12-22); második futás nem indítható.
+
+### D59 — alaki javítás tanú nélkül, és a keretkorlát feloldása (a szerkesztő, 2026-12-22)
+- **Döntés** (szó szerint: „mehet igy”; a jóváhagyott javaslat: „a géppel újraszámolható, tisztán alaki javítások bemehetnek-e tanú nélkül (én ezt javaslom), miközben a tartalmi cserékhez továbbra is két tanú kell”): a géppel újraszámolható, tisztán alaki javítás (például névalak, idézőjel) tanú nélkül bemehet az adatba, külön osztályként; a tartalmi cseréhez továbbra is két független tanú kell, az egyik szerkesztett adat. A D56 tanú-pontját ennyiben pontosítja.
+- **Végrehajtás:** a KI23.1 követő PR-ja építi be a közös beolvasztóba: zárt szabálylista, a beolvasztó maga számolja újra a cserét; a kétséges szabály tartalminak számít. A Thayer 3866 cseréjének besorolása ebből jön (KI23.10, KI23.4).
+- **Keret** (szó szerint, a „90% fölött új szál nem indul” sorra: „indulhat , tudom majd resetelni a keretet”): a heti 90%-os indítási korlát megszűnt; a KI23.9, a KI23.10 és a KI23.3 várakozó módban indul.
 
 ## Nyitott kérdések
 
