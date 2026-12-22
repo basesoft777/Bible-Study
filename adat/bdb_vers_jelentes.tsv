@@ -1,5 +1,5 @@
 # GENERÁLT: eszkozok/olvaso_szerver/bdb_vers_jelentes.py --ts 2026-11-10 — kézzel nem szerkesztendő (F99 M2; séma: adat/SEMA.md 2.29).
-# forras: konkordancia/BDB_teljes_unabridged.tsv@26fdacd0c107 + Macula_heber_*.tsv (39 fájl)@cd5307d181c7 (MT-versek, MT→Károli) + Karoli_versmegfeleltetes.tsv@31c176a62525 + Karoli_1908.tsv@49335bbcc77d (Károli-versek; az Ézs 3 eltolásának forrása is, DT179) + naplok/F85_macula_elvetve.tsv@03be2dac2de8 + naplok/F85_esetlista.tsv@901567590faf (DT173) + OSHL_lexikalis_index.tsv@5a1d48582b61 (bdb_id) + Strong_szotar.tsv@5d0fd9d91d7e (lemma) + TAHOT_kivonat.tsv@4c876f570aad (DT173, DT176; az Ézs 3 eltolásának megerősítése, DT179) + adat/bdb_forras_javitas.tsv@7946cbacf784 (a hivatkozas_kezi sorok, DT381 (a)) + adat/bdb_szakaszok.tsv@443623981345 (a jelentéspont forrása: a szakasztábla, F185); kód: bdb_szelet.py+bdb_vers_jelentes.py+bdb_konyv_javit.py+normalizal.py+bdb_sefaria_tanu.py@e62d6fcb61a4+57a3e60d0805+a9c1bc357803+1af7d1c404f2+d264ac3d19f5 (LF-re normalizált tartalom; DT172: a kód-hash csak itt áll, a sorok proveniencia-mezője erre a fejlécre hivatkozik); szabály: DT166, DT173, DT174, DT175, DT176, DT179, DT167 + F103 (csoport) + F185 (a szakasztábla és a sorbelső fejek; bizonyosság: P2) + F197 harmadik tanú BEKAPCSOLVA: adat/bdb_jp_sefaria.tsv@fb52df5c6b5c (Sefaria BDB; eltérés → ketes, egyezésnél változatlan, F197)
+# forras: konkordancia/BDB_teljes_unabridged.tsv@26fdacd0c107 + Macula_heber_*.tsv (39 fájl)@cd5307d181c7 (MT-versek, MT→Károli) + Karoli_versmegfeleltetes.tsv@bcac4686f297 + Karoli_1908.tsv@49335bbcc77d (Károli-versek; az Ézs 3 eltolásának forrása is, DT179) + naplok/F85_macula_elvetve.tsv@03be2dac2de8 + naplok/F85_esetlista.tsv@901567590faf (DT173) + OSHL_lexikalis_index.tsv@5a1d48582b61 (bdb_id) + Strong_szotar.tsv@5d0fd9d91d7e (lemma) + TAHOT_kivonat.tsv@4c876f570aad (DT173, DT176; az Ézs 3 eltolásának megerősítése, DT179) + adat/bdb_forras_javitas.tsv@7946cbacf784 (a hivatkozas_kezi sorok, DT381 (a)) + adat/bdb_szakaszok.tsv@443623981345 (a jelentéspont forrása: a szakasztábla, F185); kód: bdb_szelet.py+bdb_vers_jelentes.py+bdb_konyv_javit.py+normalizal.py+bdb_sefaria_tanu.py@e62d6fcb61a4+57a3e60d0805+a9c1bc357803+1af7d1c404f2+d264ac3d19f5 (LF-re normalizált tartalom; DT172: a kód-hash csak itt áll, a sorok proveniencia-mezője erre a fejlécre hivatkozik); szabály: DT166, DT173, DT174, DT175, DT176, DT179, DT167 + F103 (csoport) + F185 (a szakasztábla és a sorbelső fejek; bizonyosság: P2) + F197 harmadik tanú BEKAPCSOLVA: adat/bdb_jp_sefaria.tsv@fb52df5c6b5c (Sefaria BDB; eltérés → ketes, egyezésnél változatlan, F197)
 strong	bdb_id	sorszam	poz	nyers	konyv_feloldas	mt_vers	karoli_vers	vers_feloldas	szakasz	resz	utvonal	okkod	szurt	csoport	csoport_jel	proveniencia	bizonyossag
 H0001	a.ae.ab	1	165	Gen 44:19	kiirt	1Móz 44:19	1Móz 44:19	azonos			fej		0			scope=H0001 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H0001	a.ae.ab	2	195	17:4	orokolt	1Móz 17:4	1Móz 17:4	azonos			fej		0			scope=H0001 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
@@ -11885,7 +11885,7 @@ H0705	t.al.ad	63	1591	Neh 7:15	kiirt	Neh 7:15	Neh 7:15	azonos			-/2/c		0			scope
 H0705	t.al.ad	64	1601	Ezra 2:34	kiirt	Ezsd 2:34	Ezsd 2:34	azonos			-/2/c		0			scope=H0705 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H0705	t.al.ad	65	1613	Neh 7:36	kiirt	Neh 7:36	Neh 7:36	azonos			-/2/c		0			scope=H0705 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H0705	t.al.ad	66	1623	Ezra 2:66	kiirt	Ezsd 2:66	Ezsd 2:66	azonos			-/2/c		0			scope=H0705 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H0705	t.al.ad	67	1635	Neh 7:68	kiirt	Neh 7:68	Neh 7:68	azonos			-/2/c	tobb_karoli_vers	0			scope=H0705 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H0705	t.al.ad	67	1635	Neh 7:68	kiirt	Neh 7:68	Neh 7:68	atkulcsolt_bizonytalan			-/2/c	tobb_karoli_vers	0			scope=H0705 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H0705	t.al.ad	68	1668	7:13	orokolt	Neh 7:13	Neh 7:13	azonos			-/2/c		0			scope=H0705 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H0705	t.al.ad	69	1674	, 29	folytatas	Neh 7:29	Neh 7:29	azonos			-/2/c		0			scope=H0705 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H0705	t.al.ad	70	1678	, 44	folytatas	Neh 7:44	Neh 7:44	azonos			-/2/c		0			scope=H0705 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
@@ -28317,7 +28317,7 @@ H1581	c.cj.ag	25	1030	1Chr 5:21	kiirt	1Krón 5:21	1Krón 5:21	azonos			-/1		0			
 H1581	c.cj.ag	26	1041	27:30	orokolt	1Krón 27:30	1Krón 27:30	azonos			-/1		0			scope=H1581 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H1581	c.cj.ag	27	1060	2Chr 14:14	kiirt	2Krón 14:14	2Krón 14:15	atkulcsolt			-/1		0			scope=H1581 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H1581	c.cj.ag	28	1080	Ezra 2:67	kiirt	Ezsd 2:67	Ezsd 2:67	azonos			-/1		0			scope=H1581 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H1581	c.cj.ag	29	1118	Neh 7:68	kiirt	Neh 7:68	Neh 7:68	azonos			-/1	tobb_karoli_vers	0			scope=H1581 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H1581	c.cj.ag	29	1118	Neh 7:68	kiirt	Neh 7:68	Neh 7:68	atkulcsolt_bizonytalan			-/1	tobb_karoli_vers	0			scope=H1581 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H1581	c.cj.ag	30	1128	Job 1:3	kiirt	Jób 1:3	Jób 1:3	azonos			-/1		0			scope=H1581 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H1581	c.cj.ag	31	1165	1:17	orokolt	Jób 1:17	Jób 1:17	azonos			-/1		0			scope=H1581 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H1581	c.cj.ag	32	1171	42:12	orokolt	Jób 42:12	Jób 42:12	azonos			-/1		0			scope=H1581 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
@@ -28327,7 +28327,7 @@ H1581	c.cj.ag	35	1212	Zech 14:15	kiirt	Zak 14:15	Zak 14:15	azonos			-/1		0			sco
 H1581	c.cj.ag	36	1273	Exod 9:3	kiirt	2Móz 9:3	2Móz 9:3	azonos			-/1		0			scope=H1581 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H1581	c.cj.ag	37	1295	Zech 14:15	kiirt	Zak 14:15	Zak 14:15	azonos			-/1		0			scope=H1581 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H1581	c.cj.ag	38	1327	Ezra 2:67	kiirt	Ezsd 2:67	Ezsd 2:67	azonos			-/1		0			scope=H1581 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H1581	c.cj.ag	39	1339	Neh 7:68	kiirt	Neh 7:68	Neh 7:68	azonos			-/1	tobb_karoli_vers	0			scope=H1581 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H1581	c.cj.ag	39	1339	Neh 7:68	kiirt	Neh 7:68	Neh 7:68	atkulcsolt_bizonytalan			-/1	tobb_karoli_vers	0			scope=H1581 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H1581	c.cj.ag	40	1390	Gen 24:10	kiirt	1Móz 24:10	1Móz 24:10	azonos			-/2		0			scope=H1581 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H1581	c.cj.ag	41	1408	24:11	orokolt	1Móz 24:11	1Móz 24:11	azonos			-/2		0			scope=H1581 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H1581	c.cj.ag	42	1415	24:14	orokolt	1Móz 24:14	1Móz 24:14	azonos			-/2		0			scope=H1581 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
@@ -49164,7 +49164,7 @@ H2543	h.dq.ab	50	1341	22:19	orokolt	1Sám 22:19	1Sám 22:19	azonos	II		-/1		0			
 H2543	h.dq.ab	51	1348	27:9	orokolt	1Sám 27:9	1Sám 27:9	azonos	II		-/1		0			scope=H2543 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H2543	h.dq.ab	52	1354	1Chr 5:21	kiirt	1Krón 5:21	1Krón 5:21	azonos	II		-/1		0			scope=H2543 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H2543	h.dq.ab	53	1365	Ezra 2:67	kiirt	Ezsd 2:67	Ezsd 2:67	azonos	II		-/1		0			scope=H2543 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H2543	h.dq.ab	54	1377	Neh 7:68	kiirt	Neh 7:68	Neh 7:68	azonos	II		-/1	tobb_karoli_vers	0			scope=H2543 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H2543	h.dq.ab	54	1377	Neh 7:68	kiirt	Neh 7:68	Neh 7:68	atkulcsolt_bizonytalan	II		-/1	tobb_karoli_vers	0			scope=H2543 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H2543	h.dq.ab	55	1394	Zech 14:15	kiirt	Zak 14:15	Zak 14:15	azonos	II		-/1		0			scope=H2543 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H2543	h.dq.ab	56	1417	Gen 32:5	kiirt	1Móz 32:5	1Móz 32:4	atkulcsolt	II		-/1		0			scope=H2543 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H2543	h.dq.ab	57	1486	34:28	orokolt	1Móz 34:28	1Móz 34:28	azonos	II		-/1		0			scope=H2543 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
@@ -105182,7 +105182,7 @@ H5483	o.as.ae,o.as.af	81	2082	Neh 3:28	kiirt	Neh 3:28	Neh 3:28	azonos	II		-/2		0
 H5483	o.as.ae,o.as.af	82	2100	2Kin 11:16	kiirt	2Kir 11:16	2Kir 11:16	azonos	II		-/2		0			scope=H5483 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H5483	o.as.ae,o.as.af	83	2111	2Chr 23:15	kiirt	2Krón 23:15	2Krón 23:15	azonos	II		-/2		0			scope=H5483 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H5483	o.as.ae,o.as.af	84	2153	Ezra 2:56	kiirt	Ezsd 2:56	Ezsd 2:56	azonos	II		-/2		0			scope=H5483 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H5483	o.as.ae,o.as.af	85	2165	Neh 7:68	kiirt	Neh 7:68	Neh 7:68	azonos	II		-/2	tobb_karoli_vers	0			scope=H5483 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H5483	o.as.ae,o.as.af	85	2165	Neh 7:68	kiirt	Neh 7:68	Neh 7:68	atkulcsolt_bizonytalan	II		-/2	tobb_karoli_vers	0			scope=H5483 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H5483	o.as.ae,o.as.af	86	2243	Job 39:19	kiirt	Jób 39:19	Jób 39:22	atkulcsolt	II		-/2		0			scope=H5483 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H5483	o.as.ae,o.as.af	87	2287	Amos 6:12	kiirt	Ámós 6:12	Ámós 6:12	azonos	II		-/2		0			scope=H5483 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H5483	o.as.ae,o.as.af	88	2298	Jer 5:8	kiirt	Jer 5:8	Jer 5:8	azonos	II		-/2		0			scope=H5483 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
@@ -123725,7 +123725,7 @@ H6505	q.cu.ab	2	66	18:9	orokolt	2Sám 18:9	2Sám 18:9	azonos			tagolatlan		0			s
 H6505	q.cu.ab	3	107	13:29	orokolt	2Sám 13:29	2Sám 13:29	azonos			tagolatlan		0			scope=H6505 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H6505	q.cu.ab	4	131	1Kin 10:25	kiirt	1Kir 10:25	1Kir 10:25	azonos			tagolatlan		0			scope=H6505 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H6505	q.cu.ab	5	157	Ezra 2:66	kiirt	Ezsd 2:66	Ezsd 2:66	azonos			tagolatlan		0			scope=H6505 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H6505	q.cu.ab	6	169	Neh 7:68	kiirt	Neh 7:68	Neh 7:68	azonos			tagolatlan	tobb_karoli_vers	0			scope=H6505 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H6505	q.cu.ab	6	169	Neh 7:68	kiirt	Neh 7:68	Neh 7:68	atkulcsolt_bizonytalan			tagolatlan	tobb_karoli_vers	0			scope=H6505 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H6505	q.cu.ab	7	236	2Sam 13:29	kiirt	2Sám 13:29	2Sám 13:29	azonos			tagolatlan		0			scope=H6505 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H6505	q.cu.ab	8	258	18:9	orokolt	2Sám 18:9	2Sám 18:9	azonos			tagolatlan		0			scope=H6505 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H6505	q.cu.ab	9	312	Zech 14:15	kiirt	Zak 14:15	Zak 14:15	azonos			tagolatlan		0			scope=H6505 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
@@ -123737,7 +123737,7 @@ H6505	q.cu.ab	14	411	Ezek 27:14	kiirt	Ez 27:14	Ez 27:14	azonos			tagolatlan		0		
 H6505	q.cu.ab	15	464	2Kin 5:17	kiirt	2Kir 5:17	2Kir 5:17	azonos			tagolatlan		0			scope=H6505 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H6505	q.cu.ab	16	513	1Chr 12:40	kiirt	1Krón 12:40	1Krón 12:39	atkulcsolt			tagolatlan		0			scope=H6505 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H6505	q.cu.ab	17	554	Ezra 2:66	kiirt	Ezsd 2:66	Ezsd 2:66	azonos			tagolatlan		0			scope=H6505 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
-H6505	q.cu.ab	18	566	Neh 7:68	kiirt	Neh 7:68	Neh 7:68	azonos			tagolatlan	tobb_karoli_vers	0			scope=H6505 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
+H6505	q.cu.ab	18	566	Neh 7:68	kiirt	Neh 7:68	Neh 7:68	atkulcsolt_bizonytalan			tagolatlan	tobb_karoli_vers	0			scope=H6505 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H6505	q.cu.ab	19	590	Psa 32:9	kiirt	Zsolt 32:9	Zsolt 32:9	azonos			tagolatlan		0			scope=H6505 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H6506	q.cu.ac	1	68	1Kin 1:33	kiirt	1Kir 1:33	1Kir 1:33	azonos			tagolatlan		0			scope=H6506 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
 H6506	q.cu.ac	2	109	1:38	orokolt	1Kir 1:38	1Kir 1:38	azonos			tagolatlan		0			scope=H6506 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	biztos
@@ -143203,7 +143203,7 @@ H7651	v.av.aa	56	2223	Gen 7:11	kiirt	1Móz 7:11	1Móz 7:11	azonos			-/2/b		0			s
 H7651	v.av.aa	57	2233	8:4	orokolt	1Móz 8:4	1Móz 8:4	azonos			-/2/b		0			scope=H7651 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	ketes:jp_tanu_elter
 H7651	v.av.aa	58	2280	Jer 32:9	kiirt	Jer 32:9	Jer 32:9	azonos			-/2/b		0			scope=H7651 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	ketes:jp_tanu_elter
 H7651	v.av.aa	59	2337	Judg 8:26	kiirt	Bír 8:26	Bír 8:26	azonos			-/3		0			scope=H7651 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	ketes:jp_tanu_elter
-H7651	v.av.aa	60	2357	Neh 7:68	kiirt	Neh 7:68	Neh 7:68	azonos			-/3	tobb_karoli_vers	0			scope=H7651 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	ketes:jp_tanu_elter
+H7651	v.av.aa	60	2357	Neh 7:68	kiirt	Neh 7:68	Neh 7:68	atkulcsolt_bizonytalan			-/3	tobb_karoli_vers	0			scope=H7651 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	ketes:jp_tanu_elter
 H7651	v.av.aa	61	2423	1Kin 20:30	kiirt	1Kir 20:30	1Kir 20:30	azonos			-/4		0			scope=H7651 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	ketes:jp_tanu_elter
 H7651	v.av.aa	62	2462	20:15	orokolt	1Kir 20:15	1Kir 20:15	azonos			-/4		0			scope=H7651 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	ketes:jp_tanu_elter
 H7651	v.av.aa	63	2498	Num 1:31	kiirt	4Móz 1:31	4Móz 1:31	azonos			-/4		0			scope=H7651 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-11-10	ketes:jp_tanu_elter
