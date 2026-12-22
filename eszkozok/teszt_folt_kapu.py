@@ -33,6 +33,13 @@ OK_FEJ = '\t'.join(FK.HIBAOK_OSZLOPOK)
 KOT_FEJ = '\t'.join(FK.JAVITOSOR_OSZLOPOK)
 KOD = 'eszkozok/lapgen/bemenet/minta.py'
 HIBRID = 'eszkozok/szoto/hibrid.py'
+SECE = 'adat/sece_javitas.tsv'
+SECE_FEJ = 'strong\tforras_alak\tjavitott_alak\tindoklas\tproveniencia'
+# A leltár ma indokoltan üres táblái (név -> ok). Ide csak olyan tábla kerülhet, amelynek minden javítása beolvadt a
+# forrásadatba; ha újra sor kerül bele, a valódi leltár tesztje bukik, és a nevet innen ki kell venni.
+URES_TABLAK = {
+    SECE: 'mind a 107 javítása (KI23.2) beolvadt a konkordancia/SECE_G_teljes.tsv-be',
+}
 
 
 def thayer_sor(strong, sorszam, poz, indok='x'):
@@ -486,8 +493,34 @@ class FoltKapuTeszt(unittest.TestCase):
         # a repó mai táblái tartalmazzák a leltár kulcsoszlopait (különben a kapu némán semmit nem látna)
         kulcsok, hibak = FK.leltar_kulcsai(FK.ROOT, None)
         self.assertEqual(hibak, [])
-        for ut in FK.LELTAR_TABLAK:
-            self.assertTrue(kulcsok[ut], ut)
+        self.assertLessEqual(set(URES_TABLAK), set(FK.LELTAR_TABLAK))
+        for ut, oszlopok in FK.LELTAR_TABLAK.items():
+            if ut not in URES_TABLAK:
+                self.assertTrue(kulcsok[ut], ut)
+                continue
+            self.assertEqual(kulcsok[ut], {}, '%s: a névvel üresnek vett táblában sor áll' % ut)
+            # hiányzó fájlnál vagy fejlécnél a leltar_kulcsai hiba nélkül üreset ad, ezért a fejléc itt ellenőrzött
+            szoveg = FK.fajl_refnel(FK.ROOT, None, ut)
+            self.assertIsNotNone(szoveg, ut)
+            fej, _sorok = FK.tsv_sorok(szoveg)
+            self.assertLessEqual(set(oszlopok), set(fej), ut)
+
+    def _ures_sece_alap(self):
+        self.ir(SECE, '# komment\n%s\n' % SECE_FEJ)
+        self.alap = self.commit('üres sece-tábla')
+
+    def test_csak_fejleces_javitotabla_tiszta(self):
+        self._ures_sece_alap()
+        self.assertEqual(self.fut(), [])
+
+    def test_ures_javitotablaba_irt_uj_sor_ok_nelkul_bukik(self):
+        self._ures_sece_alap()
+        self.hozzafuz(SECE, 'G0001\ta\tb\tok\tmanual')
+        h = self.fut()
+        self.assertEqual(len(h), 1, h)
+        self.assertEqual(h[0][0], SECE)
+        self.assertIn('ok nélkül', h[0][2])
+        self.assertIn('G0001|a', h[0][2])
 
 
 if __name__ == '__main__':
