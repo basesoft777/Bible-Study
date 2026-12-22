@@ -4131,7 +4131,7 @@ E45_DONTES = re.compile(r'\bDT\d+\b|\bDT-F\d+[a-z]?\b|[„"][^”"]{8,}[”"]')
 
 E45T_TABLA = 'adat/terv_taskok.tsv'   # KU11: a tervlépések task-táblája (egy sor egy task egy tervlépésen belül)
 E45T_OSZLOPOK = ('szal', 'task', 'leiras', 'termek', 'allapot', 'hivatkozas', 'gazda', 'modell_effort', 'indok',
-                 'ellenorzo', 'irhato', 'fugg', 'kontextus_becsles', 'gep_eroforras')
+                 'ellenorzo', 'irhato', 'fugg', 'kontextus_becsles', 'gep_eroforras', 'vegrehajtas')
 E45T_MODELL_EFFORT = re.compile(r'^(opus|sonnet|haiku)/(low|medium|high|xhigh|max)$')   # `<modell>/<effort>`; `-` csak `kulso:` gazdánál
 E45T_TASK = re.compile(r'^[A-Z]{1,3}\d+[a-z]?\.\d{1,2}$')   # `<lépés>.<n>`, pl. `KI10.1`
 E45T_KULSO = re.compile(r'^kulso:\S+$')   # `kulso:<név>` gazda
@@ -4332,9 +4332,13 @@ def e45_taskok(root, terv_sorok, lepes_allapot, ki):
     KU12.5: hibás alakú vagy 300k fölötti `kontextus_becsles`; `-` nem `kesz` / `elvetve` és nem `kulso:` soron; `Nk:TASK`
     mérés nélkül (nincs `session` sor, vagy nincs mérési TSV) vagy a mért növekménynél kisebb N; ismeretlen
     `gep_eroforras`. A párhuzam-halmazt a kapu nem nézi (a futtató dolga).
+    KU14.1 (D54): hibás `vegrehajtas` (a `workflow_jovahagyas_or.vegrehajtas_bont` szerint: ismeretlen mód, hiányzó vagy
+    plafon fölötti korlát, `javaslat:` idézettel, jóváhagyott `workflow*` idézet és dátum nélkül).
     """
     def hiba(sor, uzenet):
         ki.append(Talalat('E45', SZINT['E45'], E45T_TABLA, sor, uzenet))
+
+    vegrehajtas_bont = _e19_modul('workflow_jovahagyas_or', 'workflow_jovahagyas_or.py').vegrehajtas_bont
 
     ut = os.path.join(root, *E45T_TABLA.split('/'))
     if not os.path.isfile(ut):
@@ -4410,6 +4414,9 @@ def e45_taskok(root, terv_sorok, lepes_allapot, ki):
         eroforras = d['gep_eroforras'].strip()
         if eroforras not in E45T_EROFORRASOK:
             hiba(n, '%s: hibás `gep_eroforras` (%r; %s)' % (cim, eroforras, ', '.join(E45T_EROFORRASOK)))
+        vegre = vegrehajtas_bont(d['vegrehajtas'])
+        if vegre['hibak']:
+            hiba(n, '%s: hibás `vegrehajtas`: %s' % (cim, '; '.join(vegre['hibak'])))
         import shlex   # a kapu ugyanúgy bontja az ellenőrzőt, mint a futtató (`terv_futtat.py`)
         ell_szoveg = d['ellenorzo'].strip()
         try:

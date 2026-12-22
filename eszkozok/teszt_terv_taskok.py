@@ -44,7 +44,7 @@ import szabalyok as SZ  # noqa: E402
 
 TASKTABLA = 'adat/terv_taskok.tsv'
 TASK_OSZLOPOK = ('szal', 'task', 'leiras', 'termek', 'allapot', 'hivatkozas', 'gazda', 'modell_effort', 'indok',
-                'ellenorzo', 'irhato', 'fugg', 'kontextus_becsles', 'gep_eroforras')
+                'ellenorzo', 'irhato', 'fugg', 'kontextus_becsles', 'gep_eroforras', 'vegrehajtas')
 TASK_FEJ = '\t'.join(TASK_OSZLOPOK)
 MERES_FEJ = '\t'.join(['szal', 'azonosito', 'session', 'tipus', 'szerep', 'modell', 'csucs', 'betajolas', 'osszes',
                        'alagens_jelentes', 'ar_egyenertek', 'kezdet', 'veg', 'hozzarendeles'])
@@ -71,9 +71,9 @@ def alap_terv(ki11_fugg='KI3'):
 
 def task_sor(task, irhato, fugg='', allapot='nyitott', hiv='', gazda='gazda', ellenorzo='python ell.py',
              leiras='Egy task.', termek='Van egy termék.', szal='241', modell_effort='sonnet/medium', indok='Mert pontosan körülhatárolt kódírás.',
-             becsles='67k', eroforras='-'):
+             becsles='67k', eroforras='-', vegrehajtas='gazda'):
     return '\t'.join([szal, task, leiras, termek, allapot, hiv, gazda, modell_effort, indok, ellenorzo, irhato, fugg,
-                      becsles, eroforras])
+                      becsles, eroforras, vegrehajtas])
 
 
 def meres_sor(azonosito, csucs, betajolas, szal='241', tipus='session'):
@@ -292,8 +292,8 @@ class E45TBecslesTeszt(Gyokeres):
     def sor(self, **kw):
         return task_sor('KI10.1', 'eszkozok/a.py', **kw)
 
-    def test_tizennegy_oszlopos_fejlec(self):
-        self.assertEqual(len(SZ.E45T_OSZLOPOK), 14)
+    def test_tizenot_oszlopos_fejlec(self):
+        self.assertEqual(len(SZ.E45T_OSZLOPOK), 15)   # KU14.1: a 15. a `vegrehajtas`
         self.assertEqual(tuple(SZ.E45T_OSZLOPOK), tuple(T.TASK_OSZLOPOK))
         self.assertEqual(tuple(SZ.E45T_OSZLOPOK), TASK_OSZLOPOK)
         self.assertEqual(self.hibak([self.sor()]), [])
@@ -337,6 +337,25 @@ class E45TBecslesTeszt(Gyokeres):
     def test_a_valodi_tabla_hiba_nelkul(self):
         gyoker = os.path.dirname(ITT)
         self.assertEqual([x.reszlet for x in SZ.e45_terv_lepesek(root=gyoker) if x.fajl == TASKTABLA], [])
+
+    def test_vegrehajtas(self):
+        """KU14.1 (D54): a `vegrehajtas` (`gazda`, `javaslat:workflow…`, jóváhagyott `workflow…` idézettel) kapuja."""
+        jo = ('gazda', 'javaslat:workflow lepes=3 alagens=6 perc=90 keret=8M',
+              'javaslat:workflow-olvaso lepes=2 alagens=4 perc=60 keret=5M',
+              'workflow lepes=3 alagens=6 perc=90 keret=8M „Igen, ez a task mehet Workflow-val” (2026-12-22)')
+        for ert in jo:
+            self.assertEqual(self.hibak([self.sor(vegrehajtas=ert)]), [], ert)
+        rossz = (('', 'ismeretlen érték'), ('gazda ', None), ('Workflow', 'ismeretlen érték'),
+                 ('workflow lepes=3 alagens=6 perc=90 keret=8M', 'idézetét'),
+                 ('javaslat:workflow lepes=3 alagens=6 perc=90', 'hiányzik a `keret`'),
+                 ('javaslat:workflow lepes=5 alagens=6 perc=90 keret=8M', 'plafon'),
+                 ('javaslat:workflow lepes=3 alagens=6 perc=90 keret=8M „Igen, ez a task mehet” (2026-12-22)', 'nincs idézet'))
+        for ert, minta in rossz:
+            if minta is None:   # a mező körüli szóköz a táblában levágva: érvényes
+                self.assertEqual(self.hibak([self.sor(vegrehajtas=ert)]), [], ert)
+                continue
+            h = self.egy_hiba(self.sor(vegrehajtas=ert), 'vegrehajtas')
+            self.assertIn(minta, h)
 
 
 # ---------------------------------------------------------------------------
