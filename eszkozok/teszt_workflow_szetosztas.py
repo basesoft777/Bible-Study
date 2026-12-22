@@ -173,6 +173,10 @@ class HookTeszt(unittest.TestCase):
         self.assertIn('repón belül', hivas(self.mappa))
         self.assertIn('abszolút', hivas('naplok/KU14_meres/'))
         self.assertIn('abszolút', hivas(None))
+        # KU12.7 (#1382): a fuggetlen-ellenor csak scratchpad / side-session-notes / temp alá ír
+        self.assertIn('side-session-notes', hivas('Q:/nem-temp/ellenorzes/' if os.name == 'nt' else '/srv/nem-temp/ellenorzes/'))
+        self.assertIsNone(hivas('C:/Users/x/AppData/Local/Claude-Data/side-session-notes/local_1/KU14/'
+                                if os.name == 'nt' else '/home/x/side-session-notes/local_1/KU14/'))
 
     def test_tabla_hiba(self):
         self.tabla([('241', 'X1.1', 'nyitott')], fej=('szal', 'task', 'allapot'))

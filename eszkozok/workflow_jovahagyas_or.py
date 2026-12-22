@@ -197,6 +197,12 @@ def vizsgal(bemenet, gyoker=GYOKER, kornyezet=None, ref=MAIN_REF, cwd=None):
     gy, mp = os.path.normcase(os.path.realpath(gyoker)), os.path.normcase(os.path.realpath(mappa))
     if mp == gy or mp.startswith(gy.rstrip(os.sep) + os.sep):
         return 'Az `args.mappa` (%s) a repón belül van; a jelentések a repón kívülre mennek. %s' % (mappa, SZABALY)
+    # KU12.7 (#1382): a fuggetlen-ellenor csak a scratchpad, a side-session-notes vagy a rendszer ideiglenes mappája alá ír
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import minimax_iras_or
+    if not minimax_iras_or.ellenor_engedett(os.path.join(mappa, 'ellenor.md')):
+        return ('Az `args.mappa` (%s) nem a scratchpad, a side-session-notes vagy a rendszer ideiglenes mappája alatt van; '
+                'a fuggetlen-ellenor csak oda írhat (KU12.7, `eszkozok/minimax_iras_or.py`). %s' % (mappa, SZABALY))
     tullep = []
     for nev in KORLATOK:
         ertek = k.get(nev)

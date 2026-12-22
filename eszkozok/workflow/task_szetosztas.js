@@ -19,7 +19,8 @@ export const meta = {
 //   reszek              [{id, feladat, irhato: [út…], modell?}]: a gazda bontása; az írható utak nem fedhetik egymást
 //   szamlalo            opcionális: a szamlalo-ellenor feladata (szöveg; a kimeneti TSV útját is ő adja)
 //   mappa               a jelentések mappája: abszolút út a repón kívül (a hook ellenőrzi), `/`-re vagy `\`-re végződik;
-//                       minden alágens ide ír (a fuggetlen-ellenor Write-jogát a KU12.7, #1368 adja: a merge utána jön)
+//                       minden alágens ide ír; a scratchpad, a side-session-notes vagy a rendszer ideiglenes mappája alatt
+//                       (a fuggetlen-ellenor Write-jogát a KU12.7, #1382 csak oda engedi; a hook ellenőrzi)
 //   alap                a git-alap, amelyhez az Opus-kör a munkafa változását méri
 // Kimenet: egyetlen összesítő sor (szöveg). A teljes jelentések a mappában.
 
