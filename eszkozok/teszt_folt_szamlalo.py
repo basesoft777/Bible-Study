@@ -279,7 +279,10 @@ class KonyvfeloldasNyitottTeszt(unittest.TestCase):
     """F241 (DT1165 (a) kiterjesztése, DT1166): a 7 javított tétel kiesik a számlálóból, a H5462 név szerint nyitott."""
 
     def test_nulla_hiba_egy_nyitott(self):
-        fo, kivett, _ = FS.kivetel_szetvalaszt(FS.ok_bdb_konyvfeloldas(GYOKER), FS.kivetelek(GYOKER, 'BDB-KONYVFELOLDAS'))
+        # KI16-K: a 198 besorolatlan kivételsor nem nulláz, a 201 találat a fő értékben marad; más hiba nincs
+        nyers = FS.ok_bdb_konyvfeloldas(GYOKER)
+        self.assertEqual(FS.kivetelek(GYOKER, 'BDB-KONYVFELOLDAS'), set())
+        fo, kivett, _ = FS.kivetel_szetvalaszt(nyers, FS.kivetelek(GYOKER, 'BDB-KONYVFELOLDAS', igazolt=False))
         self.assertEqual((fo, len(kivett)), ([], 201))
         self.assertEqual(FS.nyitott_bdb_konyvfeloldas(GYOKER), ['H5462 Eccl 12:14'])
         self.assertIn('BDB-KONYVFELOLDAS', FS.NYITOTT)
@@ -312,20 +315,24 @@ class KivetelTeszt(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             os.makedirs(os.path.join(d, 'adat'))
             with open(os.path.join(d, 'adat', 'hibaok_kivetel.tsv'), 'w', encoding='utf-8', newline='') as f:
-                f.write('# fejmegjegyzés\nok_id\tkulcs\tindok\tdontes_ref\tproveniencia\n'
-                        'X-OK\tH0001\ti\td\tp\nY-OK\tH0002\ti\td\tp\nX-OK\tH0003 1Ki 5:1\ti\td\tp\n')
+                f.write('# fejmegjegyzés\nok_id\tkulcs\tindok\tdontes_ref\tosztaly\tbesorolta\tproveniencia\n'
+                        'X-OK\tH0001\ti\td\tforras-egyedi\te\tp\nY-OK\tH0002\ti\td\tforras-egyedi\te\tp\n'
+                        'X-OK\tH0003 1Ki 5:1\ti\td\tforras-egyedi\te\tp\nX-OK\tH0004\ti\td\t-\t-\tp\n'
+                        'X-OK\tH0005\ti\td\tforras-egyedi\t-\tp\nX-OK\tH0006\ti\td\trendszer\te\tp\n')
             self.assertEqual(FS.kivetelek(d, 'X-OK'), {'H0001', 'H0003 1Ki 5:1'})
+            self.assertEqual(FS.kivetelek(d, 'X-OK', igazolt=False), {'H0004', 'H0005', 'H0006'})
             self.assertEqual(FS.kivetelek(d, 'Z-OK'), set())
         self.assertEqual(FS.kivetelek(os.path.join(GYOKER, 'nincs_ilyen'), 'X-OK'), set())
 
     def test_valos_adat_zarojel_kivetel_kiiras_es_nincs_elavult(self):
         import subprocess
-        k = FS.kivetelek(GYOKER, 'BDB-ZAROJEL')
+        k = FS.kivetelek(GYOKER, 'BDB-ZAROJEL', igazolt=False)
         self.assertIn('H4984', k)
         ki = subprocess.run([sys.executable, os.path.join(ESZKOZOK, 'folt_szamlalo.py'), '--ok', 'BDB-ZAROJEL'],
                             capture_output=True, text=True, encoding='utf-8').stdout.split('\n')
-        self.assertTrue(any(s.startswith('kivétel (adat/hibaok_kivetel.tsv): ') and int(s.rsplit(' ', 1)[1]) > 0 for s in ki), ki)
+        self.assertTrue(any(s.startswith('besorolatlan kivétel (a fő értékben marad): ') and int(s.rsplit(' ', 1)[1]) > 0 for s in ki), ki)
         self.assertFalse(any(s.startswith('elavult kivétel') for s in ki), ki)
+        self.assertGreaterEqual(int([s for s in ki if s.strip()][-1]), len(k))    # a kivétel nem nullázza a fő értéket
         self.assertEqual(int([s for s in ki if s.strip()][-1]), int([s for s in ki if s.startswith('BDB-ZAROJEL: ')][0].rsplit(' ', 1)[1]))
 
 

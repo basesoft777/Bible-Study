@@ -476,6 +476,10 @@ def allapot_ellenorzes_reszletes(root=None, ref=None, kuszob=KUSZOB, min_n=MIN_N
         ny = nyitott_ertek(m) if m else 0
         if utana is None:
             uj(HIBA, HIBAOKOK, o_sor, 'a számláló értéke nem egész (%r)' % r.get('utana', ''))
+        elif allapot == NYITOTT and utana == 0 and ny == 0 and r.get('szamlalo_hatokor', '') in ('lap', 'lista'):
+            # KI16-K: a szűk számláló 0-ja nem igazol kész állapotot, ezért az ok nyitott marad; itt a 0 várt érték
+            uj(JELZES, HIBAOKOK, o_sor, 'nyitott ok, a `%s` hatókörű számláló 0-ja nem igazolja a kész állapotot (E49)'
+               % r['szamlalo_hatokor'])
         elif allapot == NYITOTT and utana == 0 and ny == 0:
             uj(HIBA, HIBAOKOK, o_sor, 'nyitott ok 0-s számlálóval: a számláló vak, vagy az állapot elavult '
                                       '(K54 kapu-döntés 2)')

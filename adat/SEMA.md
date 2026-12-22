@@ -3065,16 +3065,18 @@ helye: `CSAPDAK.md` „Az ok javul, nem a lap”.
 | `leiras` | egy mondat: mi a hiba, és hol keletkezik |
 | `lanc_pont` | `nyers` · `konverzio` · `tabla` · `generator` |
 | `szamlalo` | a futtatható parancs (a repó gyökeréből), amely az ok összes előfordulását számolja; az utolsó kiírt egész szám a mért érték |
+| `szamlalo_hatokor` | a számláló hatóköre (KI16-K, 2026-12-22): `teljes` (általános szabály a teljes forráson/adaton: minden sor, ill. minden motívum minden lapja) · `lap` (általános szabály, de csak kijelölt lapokon, előnézeten) · `lista` (az ismert hibás alakok, helyek, mondatok rögzített listája, akár a teljes adaton); vegyes számlálónál a gyengébb |
 | `elotte` | a számláló értéke a javítás előtt (nemnegatív egész) |
 | `utana` | a számláló értéke a javítás után (nemnegatív egész; a javítósorral javított, de a forrásban álló hibát a számláló a javítás utáni kimeneten méri) |
-| `allapot` | `nyitott` (az ok még él, a javítás folyik) · `kesz` (az ok javítva) · `egyedi` (a hiba csak a kötött sorokon áll: `elotte` ≤ a kötött sorok száma) |
+| `allapot` | `nyitott` (az ok még él, a javítás folyik) · `kesz` (az ok javítva: teljes hatókörű számláló, a javítatlan maradék, `utana`, 0; a kivétel külön szám, 2.93) · `egyedi` (a hiba csak a kötött sorokon áll: `elotte` ≤ a kötött sorok száma); a `kesz` és az `egyedi` csak `teljes` hatókörrel |
 | `proveniencia` | `scope=… \| forras=… \| ts=…` vagy `manual` |
 
-Az első sor `#` megjegyzés. **Kulcs:** `ok_id`. **Kapu:** E49 (`eszkozok/folt_kapu.py`; a fej-állapotban a séma mindig, az új
-javítósor okának kitöltöttsége a diffre). A számlálót a kapu nem futtatja; a `python eszkozok/folt_kapu.py --futtat [--minden]`
+Az első sor `#` megjegyzés. **Kulcs:** `ok_id`. **Kapu:** E49 (`eszkozok/folt_kapu.py`; a fej-állapotban a séma és a
+`kesz`/`egyedi` ↔ `teljes` hatókör mindig, az új vagy módosult javítósor okának kitöltöttsége a diffre). A számlálót a kapu nem futtatja; a `python eszkozok/folt_kapu.py --futtat [--minden]`
 lefuttatja, és az `utana` értékkel veti össze. **Mit nem mér:** hogy a számláló valóban az ok minden előfordulását számolja-e (a
 parancs helyessége a beíró felelőssége, a független ellenőr nézi); a régi, a kapu előtti javítósorokat.
-A számláló mért pontossága és teljessége külön táblában áll (2.101, E51); a `hibaokok.tsv` sémája nem változik.
+A számláló mért pontossága és teljessége külön táblában áll (2.101, E51). A `szamlalo_hatokor` a KI16-K óta áll (a szerkesztő,
+2026-12-22: „Védjük ki!”); a meglévő 46 sor értékét a számlálók kódja adja, okonként indokkal a `proveniencia` végén.
 
 ### 2.89 `javitosor_ok.tsv` — a javítósor és az oka (F294, 2026-12-10)
 
@@ -3093,9 +3095,16 @@ A mai leltár: a `szotar_hu_javitas` (B78), `thayer_forras_javitas`, `bdb_forras
 `eszkozok/lapgen/` modulszintű `*_JAVITAS*`/`*_KIVETEL*` szótárai (a `HASH_OR_KIVETEL` kapu-kivétel, kizárva); a
 `karoli_szotari_alak` kivételei (`eszkozok/szoto/hibrid.py` `KIVETEL`, a `_k(…)` hívások alakjai). Nem tartozik ide a prózajavítás
 (`lap_javitasok.tsv`, /lap-javit) és a generált `Karoli_KH_javitott.tsv`. **Kapu (E49):** a diff (base..head) új kulcsa a leltárban
-csak itt kötve mehet be; a meglévő sor módosítása nem új sor, a kulcsoszlop módosítása új kulcs. **Hatály:** a kapu merge-e utáni új
+csak itt kötve mehet be; a kulcsoszlop módosítása új kulcs. A meglévő sor módosítása is kötésköteles (KI16-K), ha a javítást
+hordozó mezője változik; a kísérő mezők (`indok`, `indoklas`, `megjegyzes`, `proveniencia`, `datum`, `tetel`, `dontes_ref`,
+`forras`, `tanu`, `modul_hash`, `osztaly`; `folt_kapu.KISERO_OSZLOPOK`) változása nem; a kódbeli szótárban az érték változása
+is módosítás.
+**A leltár befagyasztva (KI16-K; a szerkesztő, 2026-12-22: „Ez meg kell szüntetni.”).** HIBA az új `*_javitas*` / `*_kezi*`
+adatfájl (`adat/`, `konkordancia/`, `eszkozok/`, `f22/`), az új kódbeli javítószótár (`eszkozok/`: `*JAVITAS*`, `*KEZI*`; a lapgenben
+`*KIVETEL*` is) és a `forras_javit.py` négy `KEZI` listájának új vagy módosult sora. Egy tábla csak akkor kerülhet le a
+`LELTAR_TABLAK`-ról, ha a fájlja is megszűnt (beolvadt a forrásadatba). A leltározott tábla átnevezése és a kétszer álló kulcs is HIBA. A névmintán kívüli nevű javítóréteget a kapu nem látja. **Hatály:** a kapu merge-e utáni új
 sorok; a régi sorokat nem kell visszamenőleg bekötni. **Mit nem mér:** a modulszinten kívül (függvényben, `update()`-tel) bővített
-szótárt; a leltáron kívüli új javítótáblát (új tábla a leltárba kerül, ugyanabban a PR-ban).
+szótárt; a leltáron kívüli új javítótáblát.
 
 ### 2.90 `kovetelmenyek.tsv` — forrásigénytől a bizonyítékig (F296, 2026-12-10)
 
@@ -3176,8 +3185,10 @@ A Macula saját al-azonosítója (pl. `2254a`, `2256b`, `2416d`) más betűrends
 **Kézi** tábla (DT1155, DT1156). Azok a számláló-találatok, amelyek **nem javíthatók** (a hiba a nyers forrásban áll, vagy a
 javítás helye nem állapítható meg), de nem is álpozitívok: a számláló a fő értékből kiveszi őket, és **külön sorban** kiírja
 (`kivétel (adat/hibaok_kivetel.tsv): <n>`; az elavult kivétel, amelyhez nincs találat: `elavult kivétel: <n>`; mindkettő a záró szám
-előtt, mert a `folt_kapu.py --futtat` az utolsó egész számot olvassa). A kivétel **nem nulla**: amíg az oknak van kivétele, a
-`hibaokok.tsv` `allapot`-a `nyitott`, nem `kesz`. A bizonyított álpozitív (a szűkítés) nem ide, hanem a számlálóba kerül.
+előtt, mert a `folt_kapu.py --futtat` az utolsó egész számot olvassa). **A kivétel nem nulla (KI16-K, 2026-12-22):** csak az
+igazolt `forras-egyedi` sor kerül ki a fő értékből; a besorolatlan sor a fő értékben marad (`besorolatlan kivétel … : <n>`), és az
+oka nem lehet `kesz`. Kapu: E49; új vagy módosult sor csak `forras-egyedi`, nevezett `besorolta`-val, `teljes` hatókörű okhoz, amelynek
+`elotte` értéke legfeljebb a hozzá kötött javító- és kivételsorok száma; a régi 717 besorolatlan sor JELZÉS. A bizonyított álpozitív (a szűkítés) nem ide, hanem a számlálóba kerül.
 
 | Oszlop | Tartalom |
 |---|---|
@@ -3185,6 +3196,8 @@ előtt, mert a `folt_kapu.py --futtat` az utolsó egész számot olvassa). A kiv
 | `kulcs` | a számláló találat-azonosítója pontosan, ahogy a kiírás adja (pl. `H0734` a `BDB-ZAROJEL`-nél, `H0303 Judges 1:37` a `BDB-KONYVFELOLDAS`-nál: a `strong` és a `forras_alak`) |
 | `indok` | mért indok: miért nem javítható (pl. a nyers angol BDB-szakasz is páratlan, a zárójelszámokkal; nincs egyedi javítási cél) |
 | `dontes_ref` | a kivételt jóváhagyó döntés (pl. `DT1156 (F241-K43)`) |
+| `osztaly` | `forras-egyedi` (a nyers forrás egyedi digitalizálási hibája, független tanúval, és a teljes forrásra futó számláló szerint máshol nincs ilyen) · `rendszer` (feldolgozói vagy többhelyes hiba: nem kivétel, az okán javul) · `-` (a KI16-K előtti, besorolatlan sor) |
+| `besorolta` | ki adta az osztályt: a független ellenőr (pl. `fuggetlen-ellenor, 2026-12-22`), nem a javító; `-`, ha besorolatlan |
 | `proveniencia` | `scope=… \| forras=… \| ts=…` vagy `manual` |
 
 Az első sor `#` megjegyzés. **Kulcs:** `ok_id` + `kulcs`. A kulcs pontos egyezést jelent; több azonos azonosítójú találat (a
@@ -3395,7 +3408,7 @@ számláló találatain; `teljesseg` = MEGTALÁLT / (MEGTALÁLT + ÁLNEGATÍV) a
 NEM ELDÖNTHETŐ; `k` = MEGTALÁLT + ÁLNEGATÍV. Küszöb: 0,8 és n (k) ≥ 10 (a szerkesztő, 2026-12-13: „Igen, mehet így”).
 
 **Kulcs:** `ok_id`. **Kapu (E51, `eszkozok/szamlalo_pontossag.py`).** (A) a fej-állapot minden okára: 1. `utana` egész;
-2. nyitott ok nem lehet 0-s számlálóval (a számláló vak, vagy az állapot elavult; K54 kapu-döntés 2), kivéve ha `nyitott` > 0 (JELZÉS: „hiba 0, n név szerint nyitott (következetes, D22)”); 3. kész ok nem lehet
+2. nyitott ok nem lehet 0-s számlálóval (a számláló vak, vagy az állapot elavult; K54 kapu-döntés 2), kivéve ha `nyitott` > 0 (JELZÉS: „hiba 0, n név szerint nyitott (következetes, D22)”), vagy ha a `szamlalo_hatokor` `lap` / `lista` (JELZÉS: a szűk számláló 0-ja nem igazol kész állapotot; KI16-K); 3. kész ok nem lehet
 `utana` > 0, és `nyitott` > 0-val FIGYELMEZTETÉS („kész ok név szerint nyitott tétellel”); a `nyitott` nemnegatív egész (különben HIBA); 4. az oknak van mérés-sora; 5. a `meres` alakja jó, a mérő TSV létezik és olvasható; 6. az okhoz a saját csoport
 sorai számítanak (módonként); 7. a pontossági sorok száma = `n=` (különben `utana + nyitott`), az `n=` nem nagyobb `utana + nyitott`-nál (különben a
 mérés elavult); 8. a tárolt hányadosok = az újraszámoltak; 9. a pontosság < 0,8: n ≥ 10 esetén HIBA, kisebb mintán
@@ -3613,6 +3626,9 @@ sorok `#` megjegyzések.
 | `dontes` | a kivételt jóváhagyó döntés: `DT<n>` vagy ágon `DT-F<n><betűk>`; ha nincs, `-` |
 | `szerkeszto_idezet` | a szerkesztő szó szerinti mondata „…” idézőjelben; ha nincs, `-`. Gépileg csak az alak ellenőrizhető (a szó szerintiség nem): az idézőjelen belül legalább 15 nem szóköz jel és legalább 3 szó |
 | `indok` | miért maradhat a hely a lapon (nem üres) |
+| `osztaly` | csak `forras-egyedi` (2.93; különben F5) |
+| `besorolta` | az osztályt adó független ellenőr (nem üres, nem `-`; különben F5) |
+| `jeloles` | a jelölés szó szerinti szövege a lapon, amelyből az olvasó látja a kivételt; nem lehet maga a talált hibás szöveg; annyiszor áll a lapon, ahány találatot takar, a közös jelölésen a kivételek osztoznak (különben F9) |
 | `proveniencia` | `manual` vagy `scope=… \| forras=… \| ts=…` |
 
 **Kulcs:** (`ok_id`, `lap`). **Kapu:** E56, F5 a kivétel, amelynek DT-száma létezik, de a döntés sorában nem áll az
@@ -3622,6 +3638,11 @@ ok és a lap azonosítója (tárgyidegen döntés), vagy amelynek `dontes`-ében
 proveniencia, a kétszer álló kulcs, a nem `-` és nem csak DT-számokból álló `dontes` és a nem `-` és nem egyetlen
 „…” idézetből álló `szerkeszto_idezet`. Az idézet gépi minimuma: legalább 15 nem szóköz jel és 3 legalább kétbetűs szó.
 A hibás sor semmit nem takar.
+
+**A `--ki18-kapu` (KI16-K; a szerkesztő, 2026-12-22: „Igen, add át”)** akkor zöld, ha a két kiadandó lapon a javítatlan hibaszám 0,
+minden kivétel igazolt és a lapon jelölt (F9; lap nélkül nem igazolható), és mind a 14 ok számlálója `teljes` hatókörű (F8). Ha
+az ok a teljes forráson nem 0, de a lapon igen, az ok `nyitott`, a lap ettől kiadható. **Mit nem mér:** a `hibaokok.tsv` többi oka
+laponként nem mért, ezért a kapu nem ítél róluk.
 
 ### 2.107 `naplok/KU12_meres/task_kontextus.tsv` — a task-szintű mérési napló (F241-KU12.4, 2026-12-22)
 
@@ -4005,14 +4026,14 @@ kanonikus helyén áll (`CLAUDE.md`, „Ezt olvasd”); ez a lista az azonosít�
 | E46 | HIBA | a lapgenerátor gépi modultérképe (`eszkozok/lapgen/TERKEP.md`, F250) egyezik a `python eszkozok/lapgen_terkep.py` kimenetével: a hiányzó vagy elavult térkép HIBA, az üzenet a javító parancsot adja (`--ir`) | `eszkozok/ellenorzes/szabalyok.py` |
 | E47 | HIBA | a küszöb-tábla (`adat/lap_kuszob.tsv`) egyezik az `eszkozok/kuszob.py` mai adatból számolt értékével: minden lexikonlapos motívumnak van sora (fő előfordulás, elérte-e a ⭐ 3+ küszöböt, proveniencia); az eltérés HIBA, az üzenet kimondja: küszöb alatti motívumért nem készül munka | `eszkozok/ellenorzes/szabalyok.py` |
 | E48 | HIBA | a diffben érintett átadó (`naplok/*atado*`, kis- és nagybetűvel) nem utalhat korábbi átadóra munkautasításként (másik átadó fájlneve, „a 6. átadó”, „az előző átadó”): az átadó önálló; a jelentésre és a döntésfájlra hivatkozni szabad (F264) | `eszkozok/ellenorzes/szabalyok.py` |
-| E49 | HIBA | folt-kapu: a leltározott javítótábla vagy kódbeli javítószótár új sora (új kulcsa) csak okhoz kötve (`adat/javitosor_ok.tsv`) mehet be, az ok (`adat/hibaokok.tsv`) kitöltött számlálóval, `utana` értékkel és provenienciával; `egyedi` oknál a számláló `elotte` értéke legfeljebb a kötött sorok száma. Hatály: a kapu merge-e utáni új sorok; a számlálót csak a `python eszkozok/folt_kapu.py --futtat` futtatja (F294) | `eszkozok/ellenorzes/szabalyok.py` |
+| E49 | HIBA | folt-kapu: a leltározott javítótábla vagy kódbeli javítószótár új sora (új kulcsa) csak okhoz kötve (`adat/javitosor_ok.tsv`) mehet be, az ok (`adat/hibaokok.tsv`) kitöltött számlálóval, `utana` értékkel és provenienciával; `egyedi` oknál a számláló `elotte` értéke legfeljebb a kötött sorok száma. Hatály: a kapu merge-e utáni új sorok; a számlálót csak a `python eszkozok/folt_kapu.py --futtat` futtatja (F294). KI16-K: a `kesz`/`egyedi` ok számlálója `teljes` hatókörű; a meglévő sor javító mezőjének módosítása is kötésköteles; a `kesz` ok maradéka 0; a leltár befagyasztva: új `*_javitas*` / `*_kezi*` tábla, új kódbeli javítószótár és a `forras_javit.py` KEZI-listáinak új sora HIBA; a két kivételtábla új sora csak igazolt `forras-egyedi`, `teljes` hatókörű okhoz (a régi besorolatlan sor JELZÉS); a hibajavító diff jelentésének első sora „Hibajavítás (ok): N; folt (kézi sor/kivétel): M”, a „0 találat” csak `teljes` hatókörrel | `eszkozok/ellenorzes/szabalyok.py` |
 | E50 | HIBA | szerkesztői-idézet-őr: a védett szabályfájlokból (`CLAUDE.md`, `IRANY.md`, `MUNKAMENET.md`, `CSAPDAK.md`, `DONTESEK.md`, `naplok/F*_IRANYITAS.md`, a briefek) a szerkesztőhöz kötött „…” idézet nem esik ki és nem változik; csak akkor szabad, ha szó szerint, teljes egészében megmarad másik fájlban, és a régi hely hivatkozik rá (F295) | `eszkozok/ellenorzes/szabalyok.py` |
-| E51 | HIBA | számláló-pontossági kapu: a fej-állapot minden okára (`adat/hibaokok.tsv`) van mérés (`adat/szamlalo_meresek.tsv`), a mérés találatszáma és tárolt hányadosai egyeznek, a pontosság és a teljesség a küszöb (0,8, n>=10) alatt HIBA (az `elfogadva` mezőben a mért értékhez kötött, döntésre hivatkozó elfogadott pontosság: JELZÉS; rossz alak, hiányzó DT vagy eltérő érték HIBA, a változott elfogadás friss mérést kíván); a nyitott ok 0-s számlálóval és 0 név szerint nyitott tétellel (a találatszám utana+nyitott), a kész ok >0 vagy ismert helyét ma is mutató számlálóval HIBA, a kész ok 0/0 teljessége nem értelmezett (jelzés); a mérő TSV `[BEFAGYASZTOTT]` előtagú sora nem számít (lapjának a `adat/lap_befagyasztas.tsv`-ben kell állnia); a `nyitott` egész vagy `-` (a mért érték már tartalmazza a név szerint nyitottat: találatszám = utana); a diffben a hatályos ok mérő TSV-je friss. Mód: `adat/kapu_modok.tsv` `szamlalo_pontossag` (F241-K54) | `eszkozok/ellenorzes/szabalyok.py` |
+| E51 | HIBA | számláló-pontossági kapu: a fej-állapot minden okára (`adat/hibaokok.tsv`) van mérés (`adat/szamlalo_meresek.tsv`), a mérés találatszáma és tárolt hányadosai egyeznek, a pontosság és a teljesség a küszöb (0,8, n>=10) alatt HIBA (az `elfogadva` mezőben a mért értékhez kötött, döntésre hivatkozó elfogadott pontosság: JELZÉS; rossz alak, hiányzó DT vagy eltérő érték HIBA, a változott elfogadás friss mérést kíván); a nyitott ok `teljes` hatókörű 0-s számlálóval és 0 név szerint nyitott tétellel (a találatszám utana+nyitott; `lap` / `lista` hatókörnél JELZÉS), a kész ok >0 vagy ismert helyét ma is mutató számlálóval HIBA, a kész ok 0/0 teljessége nem értelmezett (jelzés); a mérő TSV `[BEFAGYASZTOTT]` előtagú sora nem számít (lapjának a `adat/lap_befagyasztas.tsv`-ben kell állnia); a `nyitott` egész vagy `-` (a mért érték már tartalmazza a név szerint nyitottat: találatszám = utana); a diffben a hatályos ok mérő TSV-je friss. Mód: `adat/kapu_modok.tsv` `szamlalo_pontossag` (F241-K54) | `eszkozok/ellenorzes/szabalyok.py` |
 | E52 | HIBA | a B19 regresszió engedélytáblája (`naplok/F218_elteres_engedely.tsv`) az újraalapozás után okhoz kötött: a fejléc a régi vagy pontosan az új séma (`id fajl szakasz ok_id kotes regi uj elvart_db dontes_ref proveniencia`); az újban a `kotes` `minta` vagy `ok` (a `sor` megszűnt), az `ok_id` az `adat/hibaokok.tsv`-ben áll, az `elvart_db` nemnegatív egész, a `dontes_ref` nem üres, a proveniencia alakja érvényes (SEMA 2.99; F241-K57) | `eszkozok/ellenorzes/szabalyok.py` |
 | E53 | HIBA | szabálymaradék-kapu (D44): az új vagy változott döntésfájl (`dontesek/uj/*.md`) `Régi alak: „…”` sorában bejelentett régi szöveg a PR utáni `CLAUDE.md`, `MUNKAMENET.md`, `IRANY.md`, `.claude/commands/*.md` állapotban sehol nem áll (kivétel csak a „…” idézeten belüli előfordulás: történeti idézet); bejelentés nélkül, de szabályfájlból törölt sorral FIGYELMEZTETÉS | `eszkozok/ellenorzes/szabalyok.py` |
 | E54 | HIBA | vitatott-forrás lenyomat-kapu (D44): az `adat/vitatott_forrasok.tsv` az `origin/main`-hez képest új, vagy `osszefoglalo`/`ellenorzes` mezőjében változott sorának, ha az `ellenorzes` nem üres, az `ellenorzes` mezője `[összefoglaló-lenyomat: <8 hex>]` jelölést hordoz, amely az `osszefoglalo` UTF-8 SHA-256-jának első 8 jegye (`eszkozok/vitatott_lenyomat.py`); a változatlan régi sor mentes (SEMA 2.58) | `eszkozok/ellenorzes/szabalyok.py` |
 | E55 | HIBA | MiniMax-jelölés kapu (F241-NEGY-KAPU): a MiniMax-feladatnak jelölt PR-ban (`minimax` címke vagy a leírás első sora `MiniMax-feladat`) a kódot (`eszkozok/**/*.py`, tesztfájlokon kívül) vagy adatsort (`adat/**/*.tsv`, `konkordancia/**/*.tsv`) érintő commit üzenete `Co-Authored-By: MiniMax-M4` sort hordoz; a Claude-commit csak a mérce fájljain (tesztek, `naplok/**/*.tsv`) lehet | `eszkozok/ellenorzes/szabalyok.py` |
-| E56 | HIBA | lapszintű hibaszám kapu (F241-KI16.4, D53): ha a diff lapbemenetet (tág: `eszkozok/lapgen/`, a lapkód és importjai, `motivumok/`, `konkordancia/`, az `adat/lapgen_bemenetek.tsv` aktív útjai, a lapkód említette `adat/` fájl), mérőt (`eszkozok/ki16_szamlalo/`, `naplok/KI16_meres/` adatfájljai) vagy a kapu fájljait (a két tábla, `adat/hibaokok.tsv`, `lapmeres/`) érinti, HIBA: F1 a mért fej óta lapbemenet vagy mérő változott, vagy nincs mérés, pedig lap változhatott (a KI16.5 előtt: „a KI16.5 alapmérés hiányzik”; kijárat: `--meres` a saját fejre); F2 a szám nem a gép írta találatlistáé; F3 bármely (ok, lap) száma nőtt a `futtat.py` diff-alapjához képest (ha a mérő az alap óta változott, az alap lapjain az új mérővel újramért számhoz: `lapmeres/alap_*.tsv` és gép írta `_lista.tsv`-je, `lap_hibaszam.py --alap-ujramer`; hiányzó vagy hibás újramérés: HIBA); F4 kész ok a két kiadandó lapon (HAMART-001, ISTENTISZT-001) találattal, kivétel nélkül; F5 a kivétel DT-száma nincs a döntések közt, vagy sem DT-száma, sem érvényes szerkesztői idézete nincs; F6 mérő és lapbemenet egy PR-ban; F7 hibás séma (`adat/lap_hibaszam.tsv`, `adat/lap_hibaszam_kivetelek.tsv`, SEMA 2.105–2.106) | `eszkozok/ellenorzes/szabalyok.py` |
+| E56 | HIBA | lapszintű hibaszám kapu (F241-KI16.4, D53): ha a diff lapbemenetet (tág: `eszkozok/lapgen/`, a lapkód és importjai, `motivumok/`, `konkordancia/`, az `adat/lapgen_bemenetek.tsv` aktív útjai, a lapkód említette `adat/` fájl), mérőt (`eszkozok/ki16_szamlalo/`, `naplok/KI16_meres/` adatfájljai) vagy a kapu fájljait (a két tábla, `adat/hibaokok.tsv`, `lapmeres/`) érinti, HIBA: F1 a mért fej óta lapbemenet vagy mérő változott, vagy nincs mérés, pedig lap változhatott (a KI16.5 előtt: „a KI16.5 alapmérés hiányzik”; kijárat: `--meres` a saját fejre); F2 a szám nem a gép írta találatlistáé; F3 bármely (ok, lap) száma nőtt a `futtat.py` diff-alapjához képest (ha a mérő az alap óta változott, az alap lapjain az új mérővel újramért számhoz: `lapmeres/alap_*.tsv` és gép írta `_lista.tsv`-je, `lap_hibaszam.py --alap-ujramer`; hiányzó vagy hibás újramérés: HIBA); F4 kész ok a két kiadandó lapon (HAMART-001, ISTENTISZT-001) találattal, kivétel nélkül; F5 a kivétel DT-száma nincs a döntések közt, vagy sem DT-száma, sem érvényes szerkesztői idézete nincs, vagy nem igazolt `forras-egyedi`; F6 mérő és lapbemenet egy PR-ban; F7 hibás séma (`adat/lap_hibaszam.tsv`, `adat/lap_hibaszam_kivetelek.tsv`, SEMA 2.105–2.106); F9 a kivétel nincs a lapon jelölve; csak a `--ki18-kapu`: F8 nem `teljes` hatókörű a számláló | `eszkozok/ellenorzes/szabalyok.py` |
 <!-- GENERÁLT-VÉGE: szabalyok.py --kapulista -->
 
 ---
