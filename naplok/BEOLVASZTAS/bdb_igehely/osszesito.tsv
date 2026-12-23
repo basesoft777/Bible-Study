@@ -1,0 +1,13 @@
+# proveniencia: scope=csoportonkénti számok | forras=adat/bdb_szakaszok.tsv@dbda6a53cfde + adat/forditasok.tsv@d33ee735832b + adat/bdb_vers_jelentes.tsv@0c97644a8648 + adat/bdb_forras_jelolt.tsv@4509eb0e65fa | ts=2026-12-23
+csoport	leiras	irhato	ebbol_ki239_listan	magyar_par	magyar_mar_jo	nincs_magyar	nyitott
+SZ2	szórend, két tanú	1216	5	1215	1	0	7
+SZS	szórend, csak a Sefaria	2570	13	2570	0	0	18
+SZV	szórend, csak az idézett vers	143	1	143	0	0	1
+IG2	igehely, két tanú	1059	357	663	396	0	7
+IG2H	igehely, két tanú, a kiírt héber szóval	11	0	11	0	0	0
+IG2SZ	igehely, két tanú, szomszédos vers	150	28	118	32	0	5
+IG44	igehely, egy tanú (D86)	0	0	0	0	0	60
+KISERO	kísérő könyvnév (öröklés megőrzése)	16	0	0	0	16	0
+BT2	betűcsere, két tanú	4	0	4	0	0	1
+BTS	betűcsere, csak a Sefaria	13	0	13	0	0	4
+BTV	betűcsere, csak az idézett vers	1	0	1	0	0	0

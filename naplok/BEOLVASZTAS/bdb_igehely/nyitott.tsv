@@ -1,0 +1,105 @@
+# proveniencia: scope=tanúval bíró, de nem írható cserék név szerint (a tanú nélküli jelöltek: *_osszes.tsv) | forras=adat/bdb_szakaszok.tsv@dbda6a53cfde + adat/forditasok.tsv@d33ee735832b + adat/bdb_vers_jelentes.tsv@0c97644a8648 + adat/bdb_forras_jelolt.tsv@4509eb0e65fa | ts=2026-12-23
+csoport	strong	sorszam	hanyadik	regi	uj	ok	tanuk	indok
+IG44	H0002	5	1	Dan 2:33	Dan 2:23	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Dán 2:23::igazol::אֲבָהָתִ֗י	egy tanú: a kiírt héber szó: Dán 2:33 → Dán 2:23
+IG44	H0244	3	1	Num 16:16	Num 26:16	nincs egyenkénti ítélet (D86)	MACULA_HEBER::4Móz 26:16::igazol::לְאָזְנִ֕י	egy tanú: a kiírt héber szó: 4Móz 16:16 → 4Móz 26:16
+IG44	H0509	2	1	Judg 16:6	Judg 16:16	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Bír 16:16::igazol::וַתְּאַֽלֲצֵ֑הוּ	egy tanú: a kiírt héber szó: Bír 16:6 → Bír 16:16
+IG44	H0585	2	1	Job 3:4	Job 3:24	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Jób 3:24::igazol::אַנְחָתִ֣י	egy tanú: a kiírt héber szó: Jób 3:4 → Jób 3:24
+IG44	H0739	4	1	1Chr 11:26	1Chr 11:22	nincs egyenkénti ítélet (D86)	MACULA_HEBER::1Krón 11:22::igazol::אֲרִיאֵל֙	egy tanú: a kiírt héber szó: 1Krón 11:26 → 1Krón 11:22
+IG44	H0852	2	1	4:33	3:33	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Dán 3:33::igazol::אָת֨וֹהִי֙	egy tanú: a kiírt héber szó: Dán 4:33 → Dán 3:33
+IG44	H0988	7	1	6:3	6:8	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Ezsd 6:8::igazol::לְבַטָּלָֽא	egy tanú: a kiírt héber szó: Ezsd 6:3 → Ezsd 6:8
+IG44	H1327	2	1	Isa 7:9	Isa 7:19	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Ézs 7:19::igazol::הַבַּתּ֔וֹת	egy tanú: a kiírt héber szó: Ézs 7:9 → Ézs 7:19
+IG44	H1469	2	1	Gen 15:2	Gen 15:9	nincs egyenkénti ítélet (D86)	MACULA_HEBER::1Móz 15:9::igazol::וְגוֹזָֽל	egy tanú: a kiírt héber szó: 1Móz 15:2 → 1Móz 15:9
+IG44	H1720	2	1	Isa 21:3	Isa 21:13	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Ézs 21:13::igazol::דְּדָנִֽים	egy tanú: a kiírt héber szó: Ézs 21:3 → Ézs 21:13
+IG44	H1870	6	1	43:20	40:20	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Ez 40:20::igazol::דֶּ֣רֶךְ	egy tanú: a kiírt héber szó: Ez 43:20 → Ez 40:20
+IG44	H1870	6	1	43:24	40:24	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Ez 40:24::igazol::דֶּ֣רֶךְ	egy tanú: a kiírt héber szó: Ez 43:24 → Ez 40:24
+IG44	H1984	8	1	Proverbs 31:38	Proverbs 31:28	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Péld 31:28::igazol::וַֽיְהַֽלְלָהּ	egy tanú: a kiírt héber szó: Péld 31:38 → Péld 31:28
+IG44	H2105	2	1	1Chr 4:29	1Chr 4:20	nincs egyenkénti ítélet (D86)	MACULA_HEBER::1Krón 4:20::igazol::זוֹחֵ֖ת	egy tanú: a kiírt héber szó: 1Krón 4:29 → 1Krón 4:20
+IG44	H2167	4	1	131:1	138:1	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Zsolt 138:1::igazol::אֲזַמְּרֶֽךָּ	egy tanú: a kiírt héber szó: Zsolt 131:1 → Zsolt 138:1
+IG44	H2286	3	1	Ezra 2:47	Ezra 2:45	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Ezsd 2:45::igazol::חֲגָבָ֖ה	egy tanú: a kiírt héber szó: Ezsd 2:47 → Ezsd 2:45
+IG44	H2778	8	1	Lev 19:26	Lev 19:20	nincs egyenkénti ítélet (D86)	MACULA_HEBER::3Móz 19:20::igazol::נֶחֱרֶ֣פֶת	egy tanú: a kiírt héber szó: 3Móz 19:26 → 3Móz 19:20
+IG44	H2973	3	1	Isa 19:3	Isa 19:13	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Ézs 19:13::igazol::נֽוֹאֲלוּ֙	egy tanú: a kiírt héber szó: Ézs 19:3 → Ézs 19:13
+IG44	H3190	12	1	Deut 5:25	Deut 5:28	nincs egyenkénti ítélet (D86)	MACULA_HEBER::5Móz 5:28::igazol::הֵיטִ֖יבוּ	egy tanú: a kiírt héber szó: 5Móz 5:25 → 5Móz 5:28
+IG44	H3365	3	1	1Sam 16:21	1Sam 26:21	nincs egyenkénti ítélet (D86)	MACULA_HEBER::1Sám 26:21::igazol::יָקְרָ֥ה	egy tanú: a kiírt héber szó: 1Sám 16:21 → 1Sám 26:21
+IG44	H3403	2	1	1Chr 11:40	1Chr 11:46	nincs egyenkénti ítélet (D86)	MACULA_HEBER::1Krón 11:46::igazol::וִירִיבַ֥י	egy tanú: a kiírt héber szó: 1Krón 11:40 → 1Krón 11:46
+IG44	H3575	2	1	2Kin 17:4	2Kin 17:24	nincs egyenkénti ítélet (D86)	MACULA_HEBER::2Kir 17:24::igazol::וּ֠מִכּוּ֠תָה	egy tanú: a kiírt héber szó: 2Kir 17:4 → 2Kir 17:24
+IG44	H3666	2	1	Jer 10:7	Jer 10:17	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Jer 10:17::igazol::כִּנְעָתֵ֑ךְ	egy tanú: a kiírt héber szó: Jer 10:7 → Jer 10:17
+IG44	H4069	2	1	Exod 18:19	Exod 18:14	nincs egyenkénti ítélet (D86)	MACULA_HEBER::2Móz 18:14::igazol::מַדּ֗וּעַ	egy tanú: a kiírt héber szó: 2Móz 18:19 → 2Móz 18:14
+IG44	H4211	2	1	Joel 4:1	Joel 4:10	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Jóel 4:10::igazol::וּמַזְמְרֹֽתֵיכֶ֖ם	egy tanú: a kiírt héber szó: Jóel 4:1 → Jóel 4:10
+IG44	H4480	3	1	14:2	14:12	nincs egyenkénti ítélet (D86)	MACULA_HEBER::2Móz 14:12::igazol::מִמֶּ֖נּוּ	egy tanú: a kiírt héber szó: 2Móz 14:2 → 2Móz 14:12
+IG44	H4480	21	1	28:18	28:11	nincs egyenkénti ítélet (D86)	MACULA_HEBER::1Móz 28:11::igazol::מֵאַבְנֵ֣י	egy tanú: a kiírt héber szó: 1Móz 28:18 → 1Móz 28:11
+IG44	H4686	5	1	31:8	31:3	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Zsolt 31:3::igazol::מְצוּד֗וֹת	egy tanú: a kiírt héber szó: Zsolt 31:8 → Zsolt 31:3
+IG44	H4777	2	1	Josh 22:24	Josh 22:22	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Józs 22:22::igazol::בְּמֶ֤רֶד	egy tanú: a kiírt héber szó: Józs 22:24 → Józs 22:22
+IG44	H4831	2	1	Josh 19:1	Josh 19:11	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Józs 19:11::igazol::וּמַרְעֲלָ֖ה	egy tanú: a kiírt héber szó: Józs 19:1 → Józs 19:11
+IG44	H4871	5	1	Psa 18:7	Psa 18:17	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Zsolt 18:17::igazol::יַֽ֝מְשֵׁ֗נִי	egy tanú: a kiírt héber szó: Zsolt 18:7 → Zsolt 18:17
+IG44	H4924	2	1	Gen 27:23	Gen 27:28	nincs egyenkénti ítélet (D86)	MACULA_HEBER::1Móz 27:28::igazol::וּמִשְׁמַנֵּ֖י	egy tanú: a kiírt héber szó: 1Móz 27:23 → 1Móz 27:28
+IG44	H4971	3	1	Exod 5:3	Exod 5:8	nincs egyenkénti ítélet (D86)	MACULA_HEBER::2Móz 5:8::igazol::מַתְכֹּ֨נֶת	egy tanú: a kiírt héber szó: 2Móz 5:3 → 2Móz 5:8
+IG44	H5083	3	1	Ezek 16:23	Ezek 16:33	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Ez 16:33::igazol::נְדָנַ֨יִךְ֙	egy tanú: a kiírt héber szó: Ez 16:23 → Ez 16:33
+IG44	H5116	3	1	1Chr 17:1	1Chr 17:7	nincs egyenkénti ítélet (D86)	MACULA_HEBER::1Krón 17:7::igazol::הַנָּוֶ֔ה	egy tanú: a kiírt héber szó: 1Krón 17:1 → 1Krón 17:7
+IG44	H5188	2	1	Isa 3:16	Isa 3:19	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Ézs 3:19::igazol::הַנְּטִיפ֥וֹת	egy tanú: a kiírt héber szó: Ézs 3:16 → Ézs 3:19
+IG44	H5216	3	1	1Kin 11:26	1Kin 11:36	nincs egyenkénti ítélet (D86)	MACULA_HEBER::1Kir 11:36::igazol::נִ֣יר	egy tanú: a kiírt héber szó: 1Kir 11:26 → 1Kir 11:36
+IG44	H5311	2	1	Isaiah 3:30	Isaiah 30:30	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Ézs 30:30::igazol::נֶ֥פֶץ	egy tanú: a kiírt héber szó: Ézs 3:30 → Ézs 30:30
+IG44	H5568	3	1	Psa 119:20	Psa 119:120	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Zsolt 119:120::igazol::סָמַ֣ר	egy tanú: a kiírt héber szó: Zsolt 119:20 → Zsolt 119:120
+IG44	H5683	2	1	Josh 19:38	Josh 19:28	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Józs 19:28::igazol::וְעֶבְרֹ֥ן	egy tanú: a kiírt héber szó: Józs 19:38 → Józs 19:28
+IG44	H6408	2	1	Neh 12:7	Neh 12:17	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Neh 12:17::igazol::פִּלְטָֽי	egy tanú: a kiírt héber szó: Neh 12:7 → Neh 12:17
+IG44	H6424	2	1	Psa 78:20	Psa 78:50	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Zsolt 78:50::igazol::יְפַלֵּ֥ס	egy tanú: a kiírt héber szó: Zsolt 78:20 → Zsolt 78:50
+IG44	H6589	4	1	Ezek 16:23	Ezek 16:25	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Ez 16:25::igazol::וַתְּפַשְּׂקִ֥י	egy tanú: a kiírt héber szó: Ez 16:23 → Ez 16:25
+IG44	H6607	2	1	1Kin 17:20	1Kin 17:10	nincs egyenkénti ítélet (D86)	MACULA_HEBER::1Kir 17:10::igazol::פֶּ֣תַח	egy tanú: a kiírt héber szó: 1Kir 17:20 → 1Kir 17:10
+IG44	H6800	5	1	Prov 11:9	Prov 11:2	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Péld 11:2::igazol::צְנוּעִ֥ים	egy tanú: a kiírt héber szó: Péld 11:9 → Péld 11:2
+IG2SZ	H7121	4	1	Jer 4:6	Jer 4:5	a magyar pár nyitott: több magyar cella	SEFARIA_BDB::140a9f4e1dc1bc19aa1e4750fe225b1b.json::igazol::(ugyanazon a ponton) ;; MACULA_HEBER::Jer 4:5::igazol::קִרְא֤וּ	két tanú, a szó a mai szám szomszédjában áll: Jer 4:6 → Jer 4:5
+IG2	H7121	6	1	3:5	Psa 3:5	a magyar pár nyitott: több magyar cella	SEFARIA_BDB::140a9f4e1dc1bc19aa1e4750fe225b1b.json::igazol::(ugyanazon a ponton) ;; MACULA_HEBER::Zsolt 3:5::igazol::אֶקְרָ֑א	két tanú: Hós 3:5 → Zsolt 3:5
+IG2SZ	H7121	6	1	Job 14:14	Job 12:4	a magyar pár nyitott: több magyar cella	SEFARIA_BDB::140a9f4e1dc1bc19aa1e4750fe225b1b.json::igazol::(ugyanazon a ponton) ;; MACULA_HEBER::Jób 12:4::igazol::קֹרֵ֣א	két tanú, a szó a mai szám szomszédjában áll: Jób 14:14 → Jób 12:4
+IG2SZ	H7121	15	1	Jonah 1:3	Jonah 1:2	a magyar pár nyitott: több magyar cella	SEFARIA_BDB::140a9f4e1dc1bc19aa1e4750fe225b1b.json::igazol::(ugyanazon a ponton) ;; MACULA_HEBER::Jón 1:2::igazol::וּקְרָ֣א	két tanú, a szó a mai szám szomszédjában áll: Jón 1:3 → Jón 1:2
+IG2SZ	H7121	20	1	14:16	14:15	a magyar pár nyitott: több magyar cella	SEFARIA_BDB::140a9f4e1dc1bc19aa1e4750fe225b1b.json::igazol::(ugyanazon a ponton) ;; MACULA_HEBER::Bír 14:15::igazol::קְרָאתֶ֥ם	két tanú, a szó a mai szám szomszédjában áll: Bír 14:16 → Bír 14:15
+IG2	H7121	23	1	Isa 52:2	Isa 50:2	a magyar pár nyitott: több magyar cella	SEFARIA_BDB::140a9f4e1dc1bc19aa1e4750fe225b1b.json::igazol::(ugyanazon a ponton) ;; MACULA_HEBER::Ézs 50:2::igazol::קָרָֽאתִי֮	két tanú: Ézs 52:2 → Ézs 50:2
+IG2SZ	H7121	23	1	Num 1:17	Num 1:16	a magyar pár nyitott: több magyar cella	SEFARIA_BDB::140a9f4e1dc1bc19aa1e4750fe225b1b.json::igazol::(ugyanazon a ponton) ;; MACULA_HEBER::4Móz 1:16::igazol::קְרוּאֵ֣י	két tanú, a szó a mai szám szomszédjában áll: 4Móz 1:17 → 4Móz 1:16
+IG2	H7121	42	1	Deut 3:18	Deut 3:13	a magyar pár nyitott: több magyar cella	SEFARIA_BDB::140a9f4e1dc1bc19aa1e4750fe225b1b.json::igazol::(ugyanazon a ponton) ;; MACULA_HEBER::5Móz 3:13::igazol::יִקָּרֵ֖א	két tanú: 5Móz 3:18 → 5Móz 3:13
+IG44	H7131	3	1	Deut 20:8	Deut 20:3	nincs egyenkénti ítélet (D86)	MACULA_HEBER::5Móz 20:3::igazol::קְרֵבִ֥ים	egy tanú: a kiírt héber szó: 5Móz 20:8 → 5Móz 20:3
+IG44	H7235	4	1	Deut 11:31	Deut 11:21	nincs egyenkénti ítélet (D86)	MACULA_HEBER::5Móz 11:21::igazol::יִרְבּ֤וּ	egy tanú: a kiírt héber szó: 5Móz 11:31 → 5Móz 11:21
+IG44	H7235	22	1	2Kin 10:8	2Kin 10:18	nincs egyenkénti ítélet (D86)	MACULA_HEBER::2Kir 10:18::igazol::הַרְבֵּֽה	egy tanú: a kiírt héber szó: 2Kir 10:8 → 2Kir 10:18
+IG44	H7385	2	1	Isa 46:4	Isa 49:4	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Ézs 49:4::igazol::לְרִ֣יק	egy tanú: a kiírt héber szó: Ézs 46:4 → Ézs 49:4
+IG44	H7453	2	1	Jeremiah 3:30	Jeremiah 23:30	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Jer 23:30::igazol::רֵעֵֽהוּ	egy tanú: a kiírt héber szó: Jer 3:30 → Jer 23:30
+IG44	H7569	2	1	1Kin 3:21	1Kin 6:21	nincs egyenkénti ítélet (D86)	MACULA_HEBER::1Kir 6:21::igazol::בְּרַתּוּק֤וֹת	egy tanú: a kiírt héber szó: 1Kir 3:21 → 1Kir 6:21
+IG44	H7701	4	1	Joel 1:13	Joel 1:15	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Jóel 1:15::igazol::וּכְשֹׁ֖ד	egy tanú: a kiírt héber szó: Jóel 1:13 → Jóel 1:15
+IG44	H7969	8	1	Exod 19:5	Exod 19:15	nincs egyenkénti ítélet (D86)	MACULA_HEBER::2Móz 19:15::igazol::לִשְׁלֹ֣שֶׁת	egy tanú: a kiírt héber szó: 2Móz 19:5 → 2Móz 19:15
+IG2	H8034	4	1	31:10	31:19	a magyar pár nyitott: több magyar cella	SEFARIA_BDB::3288a946c71e7ab0e3c6e95c4e1ef2e5.json::igazol::(ugyanazon a ponton) ;; MACULA_HEBER::2Krón 31:19::igazol::בְּשֵׁמ֑וֹת	két tanú: 2Krón 31:10 → 2Krón 31:19
+IG2	H8034	5	1	Dan 22:14	Deut 22:14	a magyar pár nyitott: több magyar cella	SEFARIA_BDB::3288a946c71e7ab0e3c6e95c4e1ef2e5.json::igazol::(ugyanazon a ponton) ;; MACULA_HEBER::5Móz 22:14::igazol::שֵׁ֣ם	két tanú: Dán 22:14 → 5Móz 22:14
+IG2	H8034	5	1	Dan 22:19	Deut 22:19	a magyar pár nyitott: több magyar cella	SEFARIA_BDB::3288a946c71e7ab0e3c6e95c4e1ef2e5.json::igazol::(ugyanazon a ponton) ;; MACULA_HEBER::5Móz 22:19::igazol::שֵׁ֣ם	két tanú: Dán 22:19 → 5Móz 22:19
+IG2	H8104	6	1	15:16	2Sam 20:3	a magyar pár nyitott: a magyar hely nem azonosítható	SEFARIA_BDB::85306ec3bcbc6c087aeea9f48fff0a68.json::igazol::(ugyanazon a ponton) ;; MACULA_HEBER::2Sám 20:3::igazol::לִשְׁמֹ֨ר	két tanú: Préd 15:16 → 2Sám 20:3
+IG44	H8163	2	1	27:33	27:23	nincs egyenkénti ítélet (D86)	MACULA_HEBER::1Móz 27:23::igazol::שְׂעִרֹ֑ת	egy tanú: a kiírt héber szó: 1Móz 27:33 → 1Móz 27:23
+IG44	H8289	6	1	Josh 12:8	Josh 12:18	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Józs 12:18::igazol::לַשָּׁר֖וֹן	egy tanú: a kiírt héber szó: Józs 12:8 → Józs 12:18
+IG44	H8417	2	1	Job 14:18	Job 4:18	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Jób 4:18::igazol::תָּהֳלָֽה	egy tanú: a kiírt héber szó: Jób 14:18 → Jób 4:18
+IG44	H8509	2	1	Est 9:15	Est 8:15	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Eszt 8:15::igazol::וְתַכְרִ֥יךְ	egy tanú: a kiírt héber szó: Eszt 9:15 → Eszt 8:15
+IG44	H8540	2	1	4:33	3:33	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Dán 3:33::igazol::וְתִמְה֖וֹהִי	egy tanú: a kiírt héber szó: Dán 4:33 → Dán 3:33
+IG44	H8652	3	1	Ezra 7:14	Ezra 7:24	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Ezsd 7:24::igazol::תָרָֽעַיָּא֙	egy tanú: a kiírt héber szó: Ezsd 7:14 → Ezsd 7:24
+IG44	H8658	2	1	Ezek 1:6	Ezek 1:16	nincs egyenkénti ítélet (D86)	MACULA_HEBER::Ez 1:16::igazol::תַּרְשִׁ֔ישׁ	egy tanú: a kiírt héber szó: Ez 1:6 → Ez 1:16
+SZ2	H0001	5	1	לְמִשְׁפָּחוֺת אָב בֵּית	בֵּית אָב לְמִשְׁפָּחוֺת	a magyar pár nyitott: a magyar pár nem található	SEFARIA_BDB::1936d2973a8470f29dccb47d27460a6e.json::igazol::(szint: pont) ;; MACULA_HEBER::4Móz 3:30::igazol::(a szavak rendje)	két tanú, javasolt rend
+SZS	H0518	11	2	אִם ֗֗֗ הֲ	הֲ אִם	ütközik egy másik cserével ugyanazon a helyen: külön körben	SEFARIA_BDB::0b0e8d16fbabe8114b95bad2ec9e8ce8.json::igazol::(szint: szocikk)	csak Sefaria, javasolt rend
+SZ2	H0983	2	1	בטח ישׁב	ישׁב בטח	ütközik egy másik cserével ugyanazon a helyen: külön körben	SEFARIA_BDB::4ce93c825a9cfb83f63028ef70d69ee5.json::igazol::(szint: szocikk) ;; MACULA_HEBER::1Kir 5:5::igazol::(a szavak rendje)	két tanú, javasolt rend
+SZS	H0983	2	1	בטח הלך	הלך בטח	ütközik egy másik cserével ugyanazon a helyen: külön körben	SEFARIA_BDB::4ce93c825a9cfb83f63028ef70d69ee5.json::igazol::(szint: szocikk)	csak Sefaria, javasolt rend
+SZS	H1696	25	1	מִשְׁפָּטִים וַתְּדַבֵּר	וַתְּדַבֵּר מִשְׁפָּטִים	a magyar pár nyitott: a magyar pár nem található	SEFARIA_BDB::1833061e36ee145557a4c189d30f9f7a.json::igazol::(szint: szocikk)	csak Sefaria, javasolt rend
+SZS	H1870	17	1	וּמִשְׁפָּ֑ט ד ׳וְשָֽׁמְרוּ ׳י צְדָקָה לַעֲשׂוֺת	וְשָֽׁמְרוּ ד׳ י׳ לַעֲשׂוֺת צְדָקָה וּמִשְׁפָּ֑ט	a magyar pár nyitott: a magyar pár nem található	SEFARIA_BDB::1f673160ad8d4a2ada6fee473e13b269.json::igazol::(szint: pont)	csak Sefaria, harmadik rend
+SZ2	H2490	8	1	מִפְּשָׁעֵינוּ מֲחֹלָל	מֲחֹלָל מִפְּשָׁעֵינוּ	a magyar pár nyitott: a magyar pár nem található	SEFARIA_BDB::3602ebe700056856f64335c64b754aae.json::igazol::(szint: pont) ;; MACULA_HEBER::Ézs 53:5::igazol::(a szavak rendje)	két tanú, javasolt rend
+SZS	H2835	2	1	עִזִּים מִשְׁפַּט בַּשְּׁפִי	בַּשְּׁפִי מִשְׁפַּט עִזִּים	a magyar pár nyitott: a magyar pár nem található	SEFARIA_BDB::b0230c015be6e1243d4a8f367f2e961a.json::igazol::(szint: szocikk)	csak Sefaria, javasolt rend
+SZ2	H2856	6	1	פִּשְׁעִי בִּצְרוֺר חָתוּם	חָתוּם בִּצְרוֺר פִּשְׁעִי	a magyar pár nyitott: a magyar pár nem található	SEFARIA_BDB::cb43fe95d613865961f9b7d24c5f82bc.json::igazol::(szint: pont) ;; MACULA_HEBER::Jób 14:17::igazol::(a szavak rendje)	két tanú, javasolt rend
+SZS	H4188	2	1	הַמ ׳מִשְׁפַּחַת	מִשְׁפַּחַת הַמ׳	a magyar pár nyitott: a magyar pár nem található	SEFARIA_BDB::992dec625fced186b6335ab2fdd065d4.json::igazol::(szint: pont)	csak Sefaria, javasolt rend
+SZS	H4194	4	1	מ ׳מִשְׁפַּט	מִשְׁפַּט מ׳	a magyar pár nyitott: a magyar pár nem található	SEFARIA_BDB::015f7850c3e4146bba206da21ee652e8.json::igazol::(szint: szocikk)	csak Sefaria, javasolt rend
+SZ2	H4467	3	1	צָפ֫וֺנָה מַמְלְכוֺת מִשְׁפְּחֹת	מִשְׁפְּחֹת מַמְלְכוֺת צָפ֫וֺנָה	a magyar pár nyitott: a magyar pár nem található	SEFARIA_BDB::485ee22fdc0943c9954639bb7b0344f0.json::igazol::(szint: pont) ;; MACULA_HEBER::Jer 1:15::igazol::(a szavak rendje)	két tanú, javasolt rend
+SZS	H4557	3	1	וגו דִּבְרֵי בְּמִסְפַּר הַמִּסְפָּר עָלָה ׳לֹא	לֹא עָלָה הַמִּסְפָּר בְּמִסְפַּר דִּבְרֵי וגו׳	a magyar pár nyitott: a magyar pár nem található	SEFARIA_BDB::97d1c7b9fea9968cee53c5902ef5d0fc.json::igazol::(szint: pont)	csak Sefaria, javasolt rend
+SZS	H4605	13	1	למ ׳כְנָפַיִם ֹפּרְשֵׂי	ֹפּרְשֵׂי כְנָפַיִם למ׳	a magyar pár nyitott: a magyar pár nem található	SEFARIA_BDB::3d1547d75b78cba42c114472f61560d1.json::igazol::(szint: pont)	csak Sefaria, harmadik rend
+SZS	H5607	3	1	לְחֵמָה מִשְׂפָּק	מִשְׂפָּק לְחֵמָה	a magyar pár nyitott: a magyar pár nem található	SEFARIA_BDB::464a93bf23715287fe668ec7a89609e4.json::igazol::(szint: pont)	csak Sefaria, javasolt rend
+SZS	H5920	34	1	הַמִּשְׁפָּט עַל הַיּוֺשֵׁב	הַיּוֺשֵׁב עַל הַמִּשְׁפָּט	a magyar pár nyitott: a magyar pár nem található	SEFARIA_BDB::27cfef6ae4453ce644d9dc8eac20a942.json::igazol::(szint: pont)	csak Sefaria, javasolt rend
+SZS	H5973	6	1	עם בְּמִשְׁפָּט בּא	בּא בְּמִשְׁפָּט עם	a magyar pár nyitott: a magyar pár nem található	SEFARIA_BDB::08925a5f4d4e088e3a26e5ed2a38edfe.json::igazol::(szint: pont)	csak Sefaria, javasolt rend
+SZS	H6428	2	1	הִתְפַּלָּ֑שְׁתִּי עָפָר	עָפָר הִתְפַּלָּ֑שְׁתִּי	a magyar pár nyitott: a magyar pár nem található	SEFARIA_BDB::665a4047c47d1f2913da4d21cc02754d.json::igazol::(szint: pont)	csak Sefaria, javasolt rend
+SZS	H6955	2	1	׳ב ׳ק מִשְׁפְּחוֺת	מִשְׁפְּחוֺת ב׳ ק׳	a magyar pár nyitott: a magyar pár nem található	SEFARIA_BDB::3fcb3866ba2b140a4545673782c0f5ee.json::igazol::(szint: pont)	csak Sefaria, harmadik rend
+SZS	H6957	4	1	וְשַׂמְתִּ֫י לְקָ֔ו מִשְׁפָּט	וְשַׂמְתִּ֫י מִשְׁפָּט לְקָ֔ו	a magyar pár nyitott: a magyar pár nem található	SEFARIA_BDB::54d0765693914f2995020fb50aafe121.json::igazol::(szint: szocikk)	csak Sefaria, harmadik rend
+SZS	H7121	8	1	׳ק י ׳בְּשֵׁם	ק׳ בְּשֵׁם י׳	a magyar pár nyitott: a magyar pár száma eltér	SEFARIA_BDB::140a9f4e1dc1bc19aa1e4750fe225b1b.json::igazol::(szint: szocikk)	csak Sefaria, javasolt rend
+SZS	H7451	24	1	רעה ראה	ראה רעה	ütközik egy másik cserével ugyanazon a helyen: külön körben	SEFARIA_BDB::39a38000f142c5f289cf646e537d8c28.json::igazol::(szint: szocikk)	csak Sefaria, javasolt rend
+SZS	H7626	13	1	׳שׁ וגו ׳מִשְׁפְּחוֺת	שׁ׳ מִשְׁפְּחוֺת וגו׳	a magyar pár nyitott: a magyar pár nem található	SEFARIA_BDB::2e6546d41577b7b81dd56ae014f7ec2e.json::igazol::(szint: pont)	csak Sefaria, javasolt rend
+SZV	H8197	2	1	וְחֻפִּם שֻׁפִּים	שֻׁפִּים וְחֻפִּם	a magyar pár nyitott: a magyar pár nem található	MACULA_HEBER::1Krón 7:12::igazol::(a szavak rendje)	csak vers, javasolt rend
+SZ2	H8415	4	1	ת ׳מִשְׁפָּטֶיךָ רַבָּה	מִשְׁפָּטֶיךָ ת׳ רַבָּה	a magyar pár nyitott: a magyar pár nem található	SEFARIA_BDB::c0be01ebb89898077e820c39a37be89b.json::igazol::(szint: pont) ;; MACULA_HEBER::Zsolt 36:7::igazol::(a szavak rendje)	két tanú, javasolt rend
+SZ2	H8435	3	1	לתולדוֺתם בְּהִתְיִחֶשׂ לְמִשְׁפְּחֹתָיו וְאֶחָיו	וְאֶחָיו לְמִשְׁפְּחֹתָיו בְּהִתְיִחֶשׂ לתולדוֺתם	a magyar pár nyitott: a magyar pár nem található	SEFARIA_BDB::75b97e35584f72ba508aed2a43f7b349.json::igazol::(szint: pont) ;; MACULA_HEBER::1Krón 5:7::igazol::(a szavak rendje)	két tanú, javasolt rend
+BTS	H3801	2	1	׳מִּי	׳פִּי	ütközik egy másik cserével ugyanazon a helyen: külön körben	SEFARIA_BDB::0456a8ae475f8e8188a5ed250121cdbf.json::igazol::(a szócikkben)	csak Sefaria
+BTS	H5404	2	1	׳מְּני	׳פְּני	ütközik egy másik cserével ugyanazon a helyen: külön körben	SEFARIA_BDB::cb889482d03308e6632e8e8992b5a5e2.json::igazol::(a szócikkben)	csak Sefaria
+BT2	H6299	8	1	מְּדוּיֵּי	פְּדוּיֵּי	a magyar pár nyitott: a magyar pár száma eltér	SEFARIA_BDB::03a8a6fd6b566306ee600922cb689d70.json::igazol::(a szócikkben) ;; MACULA_HEBER::Ézs 35:10::igazol::(a szó a versben)	két tanú
+BTS	H6586	5	1	׳מְּשִׁעִים	׳פְּשִׁעִים	ütközik egy másik cserével ugyanazon a helyen: külön körben	SEFARIA_BDB::5f5cfbd568a27802258d189801b635f9.json::igazol::(a szócikkben)	csak Sefaria
+BTS	H8467	4	1	׳תִּמֹּלּ	׳תִּפֹּלּ	ütközik egy másik cserével ugyanazon a helyen: külön körben	SEFARIA_BDB::9255d77141b4d480eba57f7ef6922db9.json::igazol::(a szócikkben)	csak Sefaria
