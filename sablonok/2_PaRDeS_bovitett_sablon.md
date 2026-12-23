@@ -1,6 +1,6 @@
 # 2. Tanulmány sablon (PaRDeS) — teljes, részletes verzió
 
-*v26 — 2026.12.23 (F74 TG2.1, DT-F74d: az elavult alap sablon archívumban, a hivatkozott négy hely szövege ide került (1. pont; a 6. pontban a Hermeneutika, a Bibliai nyelvek, a Történelmi és kulturális kontextus), és három mondata a 3. pontba (Peshat, Remez, Drash). A 6. pontból kikerült az „Alkalmazás és tanítványság” és a nevesített tanítói keresés módszere; a „Vitatott pontok jelzése” kimondja, kire lehet hivatkozni (DT1244). A címsor-példák a rövid könyvnévvel állnak (E8).)*
+*v26 — 2026.12.23 (F74 TG2.1, DT-F74d: az elavult alap sablon archívumban, a hivatkozott négy hely szövege ide került (1. pont; a 6. pontban a Hermeneutika, a Bibliai nyelvek, a Történelmi és kulturális kontextus), és öt szabályrésze a 3. pontba (Peshat, Remez, Drash, Sod). A 6. pontból kikerült az „Alkalmazás és tanítványság” és a nevesített tanítói keresés módszere; a „Vitatott pontok jelzése” kimondja, kire lehet hivatkozni (DT1244). A címsor-példák a rövid könyvnévvel állnak (E8).)*
 
 *v25 — 2026.11.16 (F224, a független ellenőrzés javítóköre): a pótolt blokk jelölése a fejléc helyett külön sorban, a kezdőjelölő előtt (a kinyerő a fejlécben pontosan három mezőt fogad el); a funkció-pont az érvnaplóra hivatkozik (`naplok/ERVNAPLO_<ID>.md`).*
 
@@ -124,11 +124,11 @@ A kulcsszó-táblázat a gerinc-kártya **előtt** készül (vak olvasás; a 3. 
 
 **Peshat (Szó szerinti)** *(részletesen kifejtve)* — A szöveg egyszerű jelentése, szerző, címzettek, kontextus, nyelvtani-kontextuális elemzés, a mondat/szakasz logikai szerkezete, kulcsszavak elsődleges jelentése.
 
-**Remez (Utalás)** — *„Milyen máshonnan ismert bibliai mintázatra/motívumra utal ez a szöveg?"* Asszociatív, intertextuális felismerés, következtetés nélkül. (Teszt: ha a mondat "tehát", "ez azt jelenti" típusú következtető szó nélkül is megáll pusztán párhuzam-megnevezésként, jó helyen van.)
+**Remez (Utalás)** — *„Milyen máshonnan ismert bibliai mintázatra/motívumra utal ez a szöveg?"* Asszociatív, intertextuális felismerés — csak azonosítás, következtetés vagy alkalmazás nélkül. (Teszt: ha a mondat "tehát", "ez azt jelenti" típusú következtető szó nélkül is megáll pusztán párhuzam-megnevezésként, jó helyen van.)
 
 **Drash (Keresés)** *(részletesen kifejtve)* — *„Milyen erkölcsi/teológiai tanítás vagy alkalmazás vezethető le belőle?"* Normatív, tanító réteg: a Peshat és Remez felismeréseiből milyen teológiai igazság vagy erkölcsi tanítás következik.
 
-**Sod (Titok)** *(tömör, fegyelmezett)* — csak a Peshat/Remez/Drash rétegekből ténylegesen levezethető mélyebb igazság, önkényes allegorizálás vagy gematria nélkül. Releváns dokumentált misztikus forrás esetén → az 5. ponton keresztül, hivatkozva vonandó be, nem saját spekulációként.
+**Sod (Titok)** *(tudatosan tömör, néhány mondatos; fegyelmezett)* — Elrejtett spirituális titok, mélyebb kinyilatkoztatás Isten természetéről vagy országáról — csak a Peshat/Remez/Drash rétegekből ténylegesen levezethető mélyebb igazság, önkényes allegorizálás vagy gematria nélkül. Releváns dokumentált misztikus forrás esetén → az 5. ponton keresztül, hivatkozva vonandó be, nem saját spekulációként.
 
 ⚠️ **Vitatott pontok** — csak ha ténylegesen van érdemi tudományos/teológiai vita, nevesített képviselőkkel bemutatva, nem homályos "egyesek szerint" megfogalmazással. Kire lehet hivatkozni: 6. pont, „Vitatott pontok jelzése”.
 
