@@ -1,6 +1,6 @@
 # PaRDeS gyorsreferencia
 
-*v12 — 2026.12.23 (F74 TG2.1, DT-F74d: az alap sablon archívumban; az Alkalmazás pont
+*v12 — 2026.12.23 (F74 TG2.1, DT1258: az alap sablon archívumban; az Alkalmazás pont
 és a nevesített tanítói forrás helyei kikerültek; a vitatott pontnál a hivatkozható
 hangok köre, DT1244.)*
 *v11 — 2026.09.09 (TSK forrás-leírás kiegészítve: a Votes ≥ 15 szűrésen

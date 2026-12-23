@@ -26,7 +26,7 @@ ELTÉRÉS: 1 tétel
 - **Idézet, Sod.** Alap sablon: „*(tudatosan tömör, **néhány mondatos**; fegyelmezett)* Elrejtett spirituális titok, mélyebb kinyilatkoztatás **Isten természetéről vagy országáról**”. 2. sablon: „*(tömör, fegyelmezett)* — csak a … rétegekből ténylegesen levezethető mélyebb igazság”. A Sod tárgya és a terjedelme hiányzik.
 - **Bizonyíték:** `git grep -n -i -E 'Isten természetéről|alkalmazás nélkül' 80400e816 -- sablonok`: egyik mondatrész sem áll élő sablonban. A gyorsreferencia Remez- és Sod-sora sem tartalmazza.
 - **Miért tétel:** a brief 2. része és a 4. lépés ⛔ pontja minden hiányzó normatív mondatra szól. A kapitány csak a naplóban felsorolt háromról dönthetett. A `PaRDeS_gyorsreferencia.md:43` („tartalma a Tanulmány sablonban”) emiatt nem egészen pontos.
-- **Javaslat:** a kapitány döntsön. Vagy bekerül a két hely szó szerint a 3. pontba, vagy a napló és a DT-F74d egy sorban kimondja, hogy szándékosan marad ki.
+- **Javaslat:** a kapitány döntsön. Vagy bekerül a két hely szó szerint a 3. pontba, vagy a napló és a DT1258 egy sorban kimondja, hogy szándékosan marad ki.
 
 ### A hét kérdés
 
@@ -35,8 +35,8 @@ ELTÉRÉS: 1 tétel
 | 1. Archív alap sablon | OK | `archivum/sablonok/1_PaRDeS_alap_sablon.md:1-3` | A régi fájl és az új a 4. sortól: mindkettő sha256 `8d44a36c…`. Az ARCHÍV fejléc megvan: dátum, DT-F37-1, #74, v26. |
 | 2a. „Alap sablon” hivatkozás | OK | `2_…:3,15`; `PaRDeS_gyorsreferencia.md:3,43` | A 2. sablonban csak verziósorban áll. A gyorsreferencia 43. sora a brief által előírt állapotsor. |
 | 2b. Tanítói nevek | OK | – | Keresés a fő nevekre (Prince, Capps, Hagin, Copeland, Osborn, Mumford, Basham, Baxter, Simpson, Oral Roberts) a két fájlban: 0 találat. |
-| 2c. Alkalmazás pont | OK, megjegyzéssel | `PaRDeS_gyorsreferencia.md:169` | A 2. sablonban nincs. A gyorsreferenciában egy élő „(5) Alkalmazás” maradt; a 4. sablont írja le, amely ma is tartalmazza. A napló és a DT-F74d (3) megindokolja. |
-| 2d. A négy hivatkozott hely | OK | `2_…:77-91`, `:274-281` | Az 1. pont, a Hermeneutika és a Történelmi kontextus szó szerinti. A Bibliai nyelvek zárójeles mondata a 2. pontra mutat (DT-F74d (1)). |
+| 2c. Alkalmazás pont | OK, megjegyzéssel | `PaRDeS_gyorsreferencia.md:169` | A 2. sablonban nincs. A gyorsreferenciában egy élő „(5) Alkalmazás” maradt; a 4. sablont írja le, amely ma is tartalmazza. A napló és a DT1258 (3) megindokolja. |
+| 2d. A négy hivatkozott hely | OK | `2_…:77-91`, `:274-281` | Az 1. pont, a Hermeneutika és a Történelmi kontextus szó szerinti. A Bibliai nyelvek zárójeles mondata a 2. pontra mutat (DT1258 (1)). |
 | 2e. Elveszett szabálytartalom | **ELTÉRÉS** | `2_…:127,131` | 1. tétel. A terminológiai, a konfliktuskezelési és az önellenőrzési szabály megvan. |
 | 3. Három átvett mondat | OK | `2_…:125,127,129` | A Peshat, a Remez és a Drash szövege karakterre egyezik az alap sablonéval, a saját rétegénél áll; ellentmondás nincs. |
 | 4. „Vitatott pontok jelzése” | OK | `2_…:283` | A szabály mind a négy hangot megnevezi (szövegmagyarázó, tudós, rabbinikus, egyházatyai), forrást kér, és az állítás kimarad, ha nincs képviselő. Egyezik a DT1244 (3)-mal és az `F75_IRANYITAS.md` 3. pontjával. |
@@ -45,7 +45,7 @@ ELTÉRÉS: 1 tétel
 | 5c. Címsor-példák | OK | `2_…:363` | A `Zsolt` és a `Zsid` rövidítést a `tanulmany_regiszter.py` a Károli-könyvnevekből felismeri (kódolvasás alapján, futtatás nélkül). |
 | 6. A régi út hivatkozásai | OK | – | `git grep 1_PaRDeS_alap 80400e816`: a naplókon kívül minden élő mutató az archív útra áll. A régi út csak az F74-brief feladatleírásában maradt (57., 119. sor); a kapitány szerint a brief szövege nem változik. E27: nincs erre szóló találat. |
 | 7a. Hatókör, írási jog | OK | – | 9 fájl. A terv 9.2 TG2.1 sorában áll hét; az F74-briefet és a `GitHub_feltoltesi_workflow.md`-t a kapitány engedélyezte a PR-ban. |
-| 7b. Döntésfájl | OK | `dontesek/uj/f74-tg2-1.md:1` | Az ág nevét viseli, helyőrzője DT-F74d, az irányítófájl szerint. |
+| 7b. Döntésfájl | OK | `dontesek/uj/f74-tg2-1.md:1` | Az ág nevét viseli, helyőrzője DT1258, az irányítófájl szerint. |
 | 7c. `TÖRLÉS-SZÁNDÉKOS` | OK | – | Mindkét tartalmi commitban (`d3a5eea0b`, `80400e816`) áll, indokkal. |
 | 7d. Magyar szöveg | OK | – | A diff új szövegében nyelvi hibát nem találtam. |
 

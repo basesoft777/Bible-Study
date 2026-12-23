@@ -2,7 +2,7 @@ Modell: `claude-opus-5-6`. F74 TG2.1: az alap sablon kivezetése — menetnapló
 
 **Mért lelet:** 10 tételből 10 kész; ebből az alap sablon öt, a Tanulmány sablonból hiányzó szabályrésze a kapitány válasza után került át (három az első körben, kettő az ellenőr lelete nyomán). A Tanulmány sablonban a verziósorokon kívül 0 „alap sablon” és 0 nevesített tanító maradt, a kötelező szakaszok listája változatlan.
 
-*Brief: `F74_TANULMANY_JAVITAS_GEPI_BRIEF.md` 2. (2.) és 3. (4.) pont; terv: `naplok/F75_TERV_2026-12-23.md` 9.2, TG2.1; irányítás: `naplok/F75_IRANYITAS.md`, TG2.1 bekezdés. Ág: `claude/f74-tg2-1`. Döntés: DT-F74d (a brief `b` betűje az E26 szerint foglalt).*
+*Brief: `F74_TANULMANY_JAVITAS_GEPI_BRIEF.md` 2. (2.) és 3. (4.) pont; terv: `naplok/F75_TERV_2026-12-23.md` 9.2, TG2.1; irányítás: `naplok/F75_IRANYITAS.md`, TG2.1 bekezdés. Ág: `claude/f74-tg2-1`. Döntés: DT1258 (a brief `b` betűje az E26 szerint foglalt).*
 
 ## A tételek
 

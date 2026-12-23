@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-23",
-   "commit": "5cb453dc7"
+   "commit": "0c7341c4d"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -6905,6 +6905,16 @@
      "🟢"
     ],
     "sor": 1187
+   },
+   {
+    "id": "DT1258",
+    "feladat": "F74 TG2.1: az alap sablon kivezetésének technikai kérdései",
+    "kerdes": "A szó szerint átvett szöveg mely ponton igazodik a Tanulmány sablonhoz, és mi legyen a gyorsreferencia tematikus sorával.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1188
    }
   ],
   "javasolt": [],
