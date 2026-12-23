@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-23",
-   "commit": "09b9abe80"
+   "commit": "3cce8ad4d"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -259,8 +259,8 @@
    "cim": "A régi tanulmányok gépi javítása (E8 versformátum, az alap sablon kivezetése)",
    "fazis": "folyamat",
    "allapot": "ready",
-   "brief_allapot": "nem_indult",
-   "most": "/kovetkezo (a #11 lezárása után; a PR #420 a main-en, bfd94bdb: a sablon 2_ v21 az alap)",
+   "brief_allapot": "fut",
+   "most": "Folytatás: TG1.1, TG2.1 (naplok/F75_TERV_2026-12-23.md)",
    "fugg": "#11 (kész), #37 (kész)",
    "tervezett": false,
    "reszletes": "",
