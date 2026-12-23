@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-23",
-   "commit": "08505a012"
+   "commit": "76f20fba7"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -9934,6 +9934,18 @@
      "🟢"
     ],
     "sor": 1178,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1249",
+    "feladat": "#75 TM4.1: a DT1239 átvezetése az 1Móz 9:1-17 tanulmányba",
+    "kerdes": "A forráslap a T0 jóváhagyott szövegénél több képviselőt ad (van Wolde, Hendel, Day). Bekerüljenek-e a vitapontba?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1179,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }

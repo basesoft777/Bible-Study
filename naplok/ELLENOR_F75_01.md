@@ -41,7 +41,7 @@ Tartomány: `bca25fbc669bb9cf1107eefb9aa3991a92aa1132..838eb5ad518c2dddaa6968a80
 | 4. Sod önállóan | OK | 124. | Az első mondat a 9:15-16-ból áll: `lekerdez.py karoli "1Móz 9:15"` „megemlékezem az én szövetségemről”, `"1Móz 9:16"` „hogy lássam azt és megemlékezzem”. A TAHOT mindkét versben H2142, a 9:16-ban H7200 is, Isten az alany. Az egyoldalúságot a Peshat 9:9-11 összefoglalása hordozza. A hadi íj csak a külön „Ha …” mondatban áll; elhagyva a Sod megmarad. Új Sod-tartalom nincs. |
 | 5. számok | OK | 128. | `lekerdez.py scan H7198`: 74 igehely, 76 szó; `scope=TAHOT-teljes \| forras=TAHOT_kivonat.tsv \| strong=H7198 \| n=74 \| ts=2026-12-23T16:10Z`. A négy szivárvány-hely (1Móz 9:13, 9:14, 9:16; Ez 1:28) a listában van. Károli: 1Móz 48:22 „kézívemmel”, Zsolt 7:13 „kézívét”, Hab 3:9 „kézíved”. |
 | 6. leleten kívüli mondat | OK | – | A diff minden módosított sora lelethez vagy a kivételhez tartozik. A v2 verziósor változatlan, a v3 pontos. |
-| Döntésfájl | OK | `dontesek/uj/f75-tm4-1.md` | `DT-F75gg`: a kétszerezett betűt az irányítás engedi. |
+| Döntésfájl | OK | `dontesek/uj/f75-tm4-1.md` | `DT1249`: a kétszerezett betűt az irányítás engedi. |
 | ⛔ (⭐-küszöb, vita) | nincs | – | Új ⭐-átlépés nincs; a vitára épülő mondat feltételes. |
 
 **Tájékoztatás (hatókörön kívül, nem eltérés):**
