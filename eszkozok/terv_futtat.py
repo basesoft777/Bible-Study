@@ -25,7 +25,8 @@ indítását a `--keszenlet --taskok` adja. A
 `brief` a teljes task-szerződést a táblákból adja (gh és fetch nélkül); a task-tábla az egyetlen forrás (KU12.3).
 
 A `kesz --pr N[,N]` a PR-ok diffjének uniójára és a merge-commit tiszta worktree-jére ítél (KU12.1); a `--merge SHA[,SHA]` ugyanez
-gh nélkül (tesztre). A csak a main-ről behozott fájl nem számít a task írásának (`behozott_utak`).
+gh nélkül (tesztre). A csak a main-ről behozott fájl nem számít a task írásának (`behozott_utak`), a main
+behozott változtatásának visszacsinálása pedig mindig NEM (`visszacsinalt_utak`).
 
 Kilépési kód: 0 siker; 2 hibás argumentum, ismeretlen szál vagy hibás tábla.
 Alapból csak a `szerep` mezővel bíró (gráfként kezelt) sorok látszanak; a régi sorok (üres szerep) csak `--mind`-del, és
@@ -1785,6 +1786,20 @@ def behozott_utak(a, b, utak, alap, gyoker):
     return set(utak) - eltero - gyujto - {x.strip() for x in sajat[1].split('\n') if x.strip()}
 
 
+def visszacsinalt_utak(a, b, alap, gyoker):
+    """A main változtatásai, amelyek a célpontban elvesztek: amit a main a gyűjtőággal (`a`) közös alap óta változtatott, a
+    gyűjtőág pedig nem, annak `b`-ben a behozott main-állapot szerinti tartalma kell (törlés is). Ez az írhatóságtól
+    független. Mainbe olvadt célpontnál üres; None, ha a git-hívás hibázik."""
+    m = _main_allapot(b, alap, gyoker)
+    if not m:
+        return None if m is None else set()
+    eltero = _diff_utak(m, b, gyoker)
+    gyujto, fo = _valtozas_alap_ota(a, m, gyoker)
+    if eltero is None or gyujto is None:
+        return None
+    return (fo - gyujto) & eltero
+
+
 def kesz_pr_parancs(szal, task, alap, idokorlat, gyoker, pr, merge):
     """A `kesz --pr` / `--merge` ág: a célpontok diffjeinek uniója és az ellenőrző a mért fa tiszta worktree-jében.
     Kilépési kód: 0 KÉSZ, 1 NEM, 2 hiba."""
@@ -1806,7 +1821,7 @@ def kesz_pr_parancs(szal, task, alap, idokorlat, gyoker, pr, merge):
     if hiba:
         print(hiba, file=sys.stderr)
         return 2
-    utak = set()
+    utak, visszacsinalt = set(), set()
     for _j, a, b, _c in celok:
         r = _git(['diff', '--name-only', '--no-renames', a, b], gyoker)
         if r is None or r[0] != 0:
@@ -1814,6 +1829,11 @@ def kesz_pr_parancs(szal, task, alap, idokorlat, gyoker, pr, merge):
             return 2
         cel_utak = {x.strip() for x in r[1].split('\n') if x.strip()}
         utak.update(cel_utak - behozott_utak(a, b, cel_utak, alap, gyoker))
+        elveszett = visszacsinalt_utak(a, b, alap, gyoker)
+        if elveszett is None:
+            print('A main behozott változtatásai nem mérhetők: %s..%s' % (a[:7], b[:7]), file=sys.stderr)
+            return 2
+        visszacsinalt |= elveszett
     fa = _fa_commit(celok, gyoker)
     if fa is None:
         print('A PR-ok nem egy vonalon', file=sys.stderr)
@@ -1839,7 +1859,9 @@ def kesz_pr_parancs(szal, task, alap, idokorlat, gyoker, pr, merge):
             _git(['worktree', 'prune'], gyoker)
     if allapot != '0' and kimenet:   # bukáskor a kimenet utolsó 20 sora a stderr-re
         print('\n'.join(kimenet.replace('\r\n', '\n').rstrip('\n').split('\n')[-20:]), file=sys.stderr)
-    kesz_ = allapot == '0' and mind_irhato and okok_keszek
+    kesz_ = allapot == '0' and mind_irhato and okok_keszek and not visszacsinalt
+    if visszacsinalt:
+        harmadik += ' · a main változtatása visszacsinálva: %s' % ', '.join(sorted(visszacsinalt))
     if merge:
         veg = 'merge %s' % ','.join(j[:7] for j, _a, _b, _c in celok)
     else:

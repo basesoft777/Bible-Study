@@ -743,6 +743,47 @@ class KeszPrTeszt(KeszTeszt):
                               feloldas=lambda: os.remove(os.path.join(g, 'adat', 'gy_uj.tsv')))
         self.assertIn('írhatón kívül: adat/gy_uj.tsv ·', self.nem_sor(g, s))
 
+    def test_gyujtoag_main_javitasat_visszacsinalo_commit_bukik(self):
+        # A2: saját visszaállító commit a main beolvasztása után
+        g = self.repo()
+
+        def vissza():
+            self.ir(g, 'adat/hibaokok.tsv', 'x\n')
+            self.git(g, 'commit', '-q', '-a', '-m', 'vissza')
+        s = self.gyujto_merge(g, tovabbi=vissza)
+        self.assertIn('a main változtatása visszacsinálva: adat/hibaokok.tsv ·', self.nem_sor(g, s))
+
+    def test_gyujtoag_ours_merge_bukik(self):
+        # A2b: a main beolvasztása `-s ours` módon
+        g = self.repo()
+        s = self.gyujto_merge(g, merge_args=('-s', 'ours'))
+        self.assertIn('a main változtatása visszacsinálva: adat/hibaokok.tsv, adat/main_uj.tsv ·', self.nem_sor(g, s))
+
+    def test_gyujtoag_main_torlesenek_visszahozasa_bukik(self):
+        # A3: a main által törölt fájlt a task visszahozta
+        g = self.repo()
+
+        def torol():
+            os.remove(os.path.join(g, 'adat', 'hibaokok.tsv'))
+            self.git(g, 'commit', '-q', '-a', '-m', 'main torol')
+
+        def vissza():
+            self.ir(g, 'adat/hibaokok.tsv', 'x\n')
+            self.git(g, 'add', '-A')
+            self.git(g, 'commit', '-q', '-m', 'vissza')
+        s = self.gyujto_merge(g, main_muvelet=torol, tovabbi=vissza)
+        self.assertIn('a main változtatása visszacsinálva: adat/hibaokok.tsv ·', self.nem_sor(g, s))
+
+    def test_gyujtoag_main_uj_fajljanak_torlese_bukik(self):
+        # A6b: a main új fájlját a task törölte
+        g = self.repo()
+
+        def torol():
+            os.remove(os.path.join(g, 'adat', 'main_uj.tsv'))
+            self.git(g, 'commit', '-q', '-a', '-m', 'torles')
+        s = self.gyujto_merge(g, tovabbi=torol)
+        self.assertIn('a main változtatása visszacsinálva: adat/main_uj.tsv ·', self.nem_sor(g, s))
+
     def test_kizaras(self):
         g = self.repo()
         kod, ki, hiba = self.kesz(g, 'KI10.1', '--pr', '1', '--merge', 'x')
