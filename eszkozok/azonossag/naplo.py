@@ -165,6 +165,7 @@ class Cella:
         egesz = elotag + s + utotag
         egesz_lit, egesz_jel = megjelenitett(egesz), jelek(egesz)
         lit = jel = None
+        jel_nincs = False
         kor = 2
         while True:
             i, j = a, b
@@ -188,13 +189,18 @@ class Cella:
                 ut_h = _helyek_szovegben(u, egesz_lit)
                 if len(ut_h) == 1 and not _kivul(_helyek_szovegben(e, egesz_lit), ut_h):
                     lit = (e, u)
-            if jel is None:
+            # Ha a teljes cella jel-sorozata a cserével együtt sem változik (írásjel-csere), egyetlen kereté sem: a jel-
+            # keretet nem keressük tovább. Ugyanaz az eredmény, de nem elemezzük a cellát szavanként bővülő keretben.
+            if jel is None and kor == 10 and not jel_nincs:
+                konyv = _konyv_vegen(elotag)
+                jel_nincs = jelek(s[:a] + g[2] + s[b:], konyv) == jelek(s, konyv)
+            if jel is None and not jel_nincs:
                 konyv = _konyv_vegen(elotag + s[:i])
                 e, u = jelek(elotte, konyv), jelek(utana, konyv)
                 ut_h = _helyek_sorban(u, egesz_jel)
                 if e != u and len(ut_h) == 1 and not _kivul(_helyek_sorban(e, egesz_jel), ut_h):
                     jel = (e, u)
-            if (lit and jel) or (i == 0 and j == len(s)):
+            if (lit and (jel or jel_nincs)) or (i == 0 and j == len(s)):
                 return lit, jel
             kor += 1
 
@@ -295,8 +301,18 @@ def jelek(szoveg, kezdo=None):
     return [x for _p, x in sorted(ki, key=lambda x: x[0])]
 
 
-def _konyv_vegen(szoveg):
-    h = elemzo.hivatkozasok(megjelenitett(szoveg))
+def _konyv_vegen(szoveg, farok=1500):
+    """Az utolsó hivatkozás könyve. A könyvnév felülírja az örökölt állapotot, ezért elég a szöveg vége; ha abban nincs
+    ismert könyvű hely, a vizsgált vég nő (hosszú szócikknél a teljes előtag elemzése helyenként perceket adna össze)."""
+    while farok < len(szoveg):
+        i = szoveg.find(' ', len(szoveg) - farok)
+        if i < 0:
+            break
+        h = _hivek(megjelenitett(szoveg[i:]))
+        if h and h[-1].konyv:
+            return h[-1].konyv
+        farok *= 4
+    h = _hivek(megjelenitett(szoveg))
     return h[-1].konyv if h else None
 
 
@@ -311,7 +327,8 @@ def _helyek_sorban(keret, sor):
     n = len(keret)
     if not n:
         return []
-    return [(i, i + n) for i in range(len(sor) - n + 1) if sor[i:i + n] == keret]
+    elso = keret[0]
+    return [(i, i + n) for i in range(len(sor) - n + 1) if sor[i] == elso and sor[i:i + n] == keret]
 
 
 def _kivul(elotte, utana):
@@ -602,7 +619,9 @@ def negy_szam(gyoker, lanc, mero, olvaso_gyar=None, fajlok=None, alap_mero_gyar=
         karoli_strong = {}
         for x, v in karoli.items():
             karoli_strong.setdefault(x[0], {})[x[1:]] = v
-        for h in hl:
+        for sorszam, h in enumerate(hl):
+            if sorszam % 2000 == 1999:
+                print('... %d/%d hely' % (sorszam + 1, len(hl)), file=sys.stderr, flush=True)
             c = cellak[h.cella]
             kulcs = '%s|%s' % (h.szotar, h.strong)
             retegek, alapr = mert[kulcs], alap_mert.get(kulcs)
