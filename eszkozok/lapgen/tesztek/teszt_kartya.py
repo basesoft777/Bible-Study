@@ -541,6 +541,15 @@ class TiltottFordulat(unittest.TestCase):
         KL._tiltott_kapu(self._k(), type('S', (), {'kod': 'H0001'})(), [sz], KL.SZOTAR_THAYER)
 
 
+def _nyitott_alak(strong, forras):
+    """Igaz, ha a Strong egy nyitott (visszaállított) helyének `mai_alak`-ja hordozza a forrás-alakot."""
+    import unicodedata
+    import teszt_bdb_nyitott_seged as NY
+    a = unicodedata.normalize('NFD', forras).strip('׳')
+    return any(a in unicodedata.normalize('NFD', d['mai_alak'])
+               for nyelv in ('angol', 'magyar') for (st, _n), v in NY.cserek(nyelv).items() if st == strong for d in v)
+
+
 class Gk18BetuJavitas(unittest.TestCase):
     """GK-18 (S9c): a BDB betűjavítása (`pe_mem` / `res_dalet`) mindenütt érvényes. A javítás az adatban van
     (`adat/bdb_szakaszok.tsv`, F241-BDB1): a teljes látható lapon (a kártya, az olvasói pontok, a glosszák) a HAMART-001
@@ -558,7 +567,9 @@ class Gk18BetuJavitas(unittest.TestCase):
         import teszt_vaz
         lapok = [unicodedata.normalize('NFD', teszt_vaz._lathato_szoveg(a)) for a in MINTALAPOK]
         javitott_db = 0
-        for _strong, forras, javitott in self.PAROK:
+        for strong, forras, javitott in self.PAROK:
+            if _nyitott_alak(strong, forras):       # a szerkesztő döntése szerint visszaállított hely: a forrás-alak áll
+                continue
             for lap in lapok:
                 self.assertNotIn(unicodedata.normalize('NFD', forras), lap, forras)
                 javitott_db += lap.count(unicodedata.normalize('NFD', javitott))
@@ -590,7 +601,7 @@ class Gk18BetuJavitas(unittest.TestCase):
             lap = unicodedata.normalize('NFD', teszt_vaz._lathato_szoveg(azonosito))
             for kod in sorted({st.kod for x in sorok for st in x.strongok if st.heber}):
                 for forras, javitott in (jav.get(kod) or {}).items():
-                    if len(javitott) != 1 or forras in tilt.get(kod, ()):
+                    if len(javitott) != 1 or forras in tilt.get(kod, ()) or _nyitott_alak(kod, forras):
                         continue
                     self.assertNotIn(forras, lap, '%s %s' % (azonosito, kod))
                     javitott_db += lap.count(next(iter(javitott)))

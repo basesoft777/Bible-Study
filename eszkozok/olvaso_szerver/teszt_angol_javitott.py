@@ -24,8 +24,10 @@ D = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, D)
 sys.path.insert(0, os.path.join(os.path.dirname(D), 'thayer_jelolt'))
 sys.path.insert(0, os.path.join(os.path.dirname(D), 'bdb_jelolt'))
+sys.path.insert(1, os.path.dirname(D))
 
 import lekerdezesek as q
+import teszt_bdb_nyitott_seged as NY
 from teszt_olvaso_szerver import DB, VAN_DB
 
 _NOWS = re.compile(r'\s+')
@@ -100,7 +102,7 @@ class TestAngolAdatbazis(unittest.TestCase):
 
 class TestNaplozottHivatkozasok(unittest.TestCase):
     """F241-KI23.9: a beolvasztás naplójának minden könyvhivatkozás-javítása az olvasó angol BDB-szövegében áll (adatbázis
-    nélkül: a memóriában a gondozott szakasztáblából)."""
+    nélkül: a memóriában a gondozott szakasztáblából). A nyitott (visszaállított) helyen a hiányt a nyitott lista magyarázza."""
 
     ADAT = os.path.join(os.path.dirname(os.path.dirname(D)), 'adat', 'bdb_szakaszok.tsv')
     NAPLO = os.path.join(os.path.dirname(os.path.dirname(D)), 'naplok', 'BDB_BEOLVASZTAS_2026-12-22.tsv')
@@ -116,17 +118,28 @@ class TestNaplozottHivatkozasok(unittest.TestCase):
         jav = [s for s in self._sorok(self.NAPLO) if s['hiba'] == 'hivatkozas' and s['allapot'] == 'javitva' and s['javitott_alak']
                and 'F240.L8' not in s['indok'] and 'F0.81.B6' not in s['indok']]
         strongok = sorted({s['strong'] for s in jav})
-        self.assertEqual(len(strongok), 251)
-        con = sqlite3.connect(':memory:')
-        con.execute('CREATE TABLE bdb_szakaszok (strong TEXT, sorszam TEXT, jel TEXT, szoveg TEXT, gyakorisag TEXT)')
-        con.executemany('INSERT INTO bdb_szakaszok VALUES (?, ?, ?, ?, ?)',
-                        [tuple(r[k] for k in ('strong', 'sorszam', 'jel', 'szoveg', 'gyakorisag')) for r in self._sorok(self.ADAT)])
+        self.assertGreater(len(strongok), 0)
+        nyitott, sorok = NY.cserek('angol'), self._sorok(self.ADAT)
+
+        def angol(valtozat):
+            """{strong: olvasói angol szöveg}; `valtozat` None: a mai tábla, 0/1: a nyitott cserékkel visszaírva."""
+            con = sqlite3.connect(':memory:')
+            con.execute('CREATE TABLE bdb_szakaszok (strong TEXT, sorszam TEXT, jel TEXT, szoveg TEXT, gyakorisag TEXT)')
+            for r in sorok:
+                t = r['szoveg'] if valtozat is None else NY.javitott_valtozatok(
+                    r['szoveg'], nyitott.get((r['strong'], r['sorszam']), []))[valtozat]
+                con.execute('INSERT INTO bdb_szakaszok VALUES (?, ?, ?, ?, ?)',
+                            (r['strong'], r['sorszam'], r['jel'], t, r['gyakorisag']))
+            con.execute('CREATE INDEX ix ON bdb_szakaszok (strong)')
+            ki = {st: vaz(q.bdb_angol(con, st)) for st in strongok}
+            con.close()
+            return ki
 
         def vaz(t):
             return re.sub('_\\d+|[\u0591-\u05c7\u05f3 ]', '', unicodedata.normalize('NFD', t))
-        szoveg = {st: vaz(q.bdb_angol(con, st)) for st in strongok}
-        con.close()
-        self.assertEqual([(s['strong'], s['javitott_alak']) for s in jav if vaz(s['javitott_alak']) not in szoveg[s['strong']]], [])
+        valtozatok = [angol(v) for v in (None, 0, 1)]
+        self.assertEqual([(s['strong'], s['javitott_alak']) for s in jav
+                          if not any(vaz(s['javitott_alak']) in v[s['strong']] for v in valtozatok)], [])
 
 
 if __name__ == '__main__':

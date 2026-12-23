@@ -25,6 +25,7 @@ import bont  # noqa: E402
 import hibaok_szamlalo as HS  # noqa: E402
 import lekerdezesek as Q  # noqa: E402
 import szakasz_bemenet as SB  # noqa: E402
+import teszt_bdb_nyitott_seged as NY  # noqa: E402
 
 
 def nfd(s):
@@ -52,7 +53,10 @@ class Adat(unittest.TestCase):
                 cls.hu[r['strong']][r['jelentes_szam']] = nfd(r['forditas_hu'])
 
     def _van(self, tabla, strong, alak):
-        self.assertTrue(any(nfd(alak) in t for t in tabla[strong].values()), '%s: %s' % (strong, alak))
+        """A javított alak a Strong valamelyik szövegében; a nyitott (visszaállított) helyen a `mai_alak`-kal."""
+        lista = [d for (st, _n), v in NY.cserek('angol' if tabla is self.sz else 'magyar').items() if st == strong for d in v]
+        alakok = {nfd(alak), nfd(NY.mai_alakban(alak, lista))}
+        self.assertTrue(any(a in t for a in alakok for t in tabla[strong].values()), '%s: %s' % (strong, alak))
 
     def test_h8034_hivatkozas_a_szakaszban_a_bemenetben_es_a_magyarban(self):
         t = self.sz['H8034']['7']

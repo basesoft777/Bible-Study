@@ -19,7 +19,9 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 ITT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ITT)
+sys.path.insert(1, os.path.dirname(ITT))
 import bont  # noqa: E402
+import teszt_bdb_nyitott_seged as NY  # noqa: E402
 
 GYOKER = os.path.dirname(os.path.dirname(ITT))
 TABLA = os.path.join(GYOKER, 'adat', 'bdb_szakaszok.tsv')
@@ -220,7 +222,8 @@ def vaz(s):
 
 
 class NaplozottJavitasok(unittest.TestCase):
-    """F241-KI23.9: a naplózott, jóváhagyott betű-, átírás- és hivatkozás-javítások ma is a gondozott táblában állnak."""
+    """F241-KI23.9: a naplózott, jóváhagyott betű-, átírás- és hivatkozás-javítások ma is a gondozott táblában állnak; a
+    szerkesztő döntése szerint visszaállított (nyitott) helyen a `mai_alak` áll."""
 
     OSZTALYOK = {'atiras': 40, 'hivatkozas': 4048, 'hivatkozas_kezi': 28, 'pe_mem': 4046, 'res_dalet': 113, 'zarojel': 2}
     # név szerint ismert, későbbi javítás által felülírt sorok: (Strong, sorszám, forrás-alak, javított alak)
@@ -231,29 +234,59 @@ class NaplozottJavitasok(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.tab = {(r['strong'], r['sorszam']): r for r in tabla()[1]}
+        cls.nyitott = NY.cserek('angol')
         cls.sorok = [s for s in naplo_sorok()
                      if s['hiba'] in cls.OSZTALYOK and s['allapot'] in ('javitva', 'kezi') and s['javitott_alak']]
 
     def test_a_minta_teljes(self):
         self.assertEqual(dict(collections.Counter(s['hiba'] for s in self.sorok)), self.OSZTALYOK)
 
+    def _szoveg(self, s):
+        sor = self.tab.get((s['strong'], s['sorszam']))
+        soraim = [sor] if sor else [r for k, r in self.tab.items() if k[0] == s['strong']]
+        return ' '.join(y for r in soraim for y in (r['jel'], r['szoveg']) if y)
+
+    @staticmethod
+    def _alak(s):
+        # a `hivatkozas_kezi` naplója a magyar könyvjelet írja: az angol táblában a fejezet:vers azonos
+        return s['javitott_alak'].split()[-1] if s['hiba'] == 'hivatkozas_kezi' else s['javitott_alak']
+
     def test_a_javitott_alak_a_tablaban_all(self):
         hianyzik = set()
         for s in self.sorok:
-            sor = self.tab.get((s['strong'], s['sorszam']))
-            soraim = [sor] if sor else [r for k, r in self.tab.items() if k[0] == s['strong']]
-            szoveg = ' '.join(y for r in soraim for y in (r['jel'], r['szoveg']) if y)
-            alak = s['javitott_alak']
-            if s['hiba'] == 'hivatkozas_kezi':      # a napló a magyar könyvjelet írja: az angol táblában a fejezet:vers azonos
-                alak = alak.split()[-1]
-            if vaz(alak) not in vaz(szoveg):
+            szoveg, alak = self._szoveg(s), vaz(self._alak(s))
+            if alak in vaz(szoveg):
+                continue
+            lista = self.nyitott.get((s['strong'], s['sorszam']), [])
+            if not any(alak in vaz(t) for t in NY.javitott_valtozatok(szoveg, lista)):
                 hianyzik.add((s['strong'], s['sorszam'], s['forras_alak'], s['javitott_alak']))
         self.assertEqual(hianyzik, self.FELULIRT)
 
+    def test_a_nyitott_cserek_a_mai_alakkal_allnak(self):
+        for (strong, szakasz), lista in self.nyitott.items():
+            sor = self.tab[(strong, szakasz)]
+            for d in lista:
+                self.assertIn(d['mai_alak'], ' '.join(y for y in (sor['jel'], sor['szoveg']) if y), '%s sz%s' % (strong, szakasz))
+
+    def test_a_nyitott_magyar_cserek_a_mai_alakkal_allnak(self):
+        with open(os.path.join(GYOKER, 'adat', 'forditasok.tsv'), encoding='utf-8', newline='') as f:
+            s = [x.rstrip('\r').split('\t') for x in f.read().split('\n') if x and not x.startswith('#')]
+        hu = {(d['strong'], d['jelentes_szam']): d['forditas_hu'] for d in (dict(zip(s[0], x)) for x in s[1:]) if d['szotar'] == 'BDB'}
+        for (strong, szakasz), lista in NY.cserek('magyar').items():
+            szoveg = hu.get((strong, szakasz), hu.get((strong, 'sz' + szakasz)))
+            self.assertIsNotNone(szoveg, '%s %s' % (strong, szakasz))
+            for d in lista:
+                self.assertIn(d['mai_alak'], szoveg, '%s %s' % (strong, szakasz))
+
     def test_a_kezi_hivatkozasok_eredete(self):
+        cellak = {}
         for s in self.sorok:
             if s['hiba'] == 'hivatkozas_kezi':
-                self.assertIn('hivatkozas_kezi', self.tab[(s['strong'], s['sorszam'])]['eredet'], s['strong'])
+                # él-e a cella legalább egy kézi javítása (a visszaállított cellában az osztály sem maradhat)
+                k = (s['strong'], s['sorszam'])
+                cellak[k] = cellak.get(k, False) or vaz(self._alak(s)) in vaz(self._szoveg(s))
+        for k, el in cellak.items():
+            self.assertEqual('hivatkozas_kezi' in self.tab[k]['eredet'], el, k)
 
 
 class HuIlleszt(unittest.TestCase):
