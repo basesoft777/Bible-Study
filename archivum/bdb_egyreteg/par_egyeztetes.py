@@ -22,8 +22,8 @@ import veglegesit as L  # noqa: E402
 
 V, AT = L.V, L.AT
 P = sys.argv[sys.argv.index('--gyoker') + 1]
-POTLAS = L.MAPPA + 'par_potlas.tsv'
-ELTERES = L.MAPPA + 'par_elteres.tsv'
+POTLAS = L.MAPPA + 'listak/par_potlas.tsv'
+ELTERES = L.MAPPA + 'listak/par_elteres.tsv'
 
 
 def main():
@@ -180,14 +180,14 @@ def main():
     for x, n in sorted(stat.items()):
         print(x, n)
     if '--ir' in sys.argv:
-        V.tsv_ir('par_elteres.tsv', 'A nyers párhoz képest új angol–magyar igehely-eltérések (F241-KI23.9).',
+        V.tsv_ir('listak/par_elteres.tsv', 'A nyers párhoz képest új angol–magyar igehely-eltérések (F241-KI23.9).',
                  ['strong', 'szakasz', 'csak_angol', 'csak_magyar', 'sajat_csere'], lista)
         regi = []
         ut = os.path.join(L.GY, POTLAS)
         if os.path.exists(ut):
             with open(ut, encoding='utf-8') as f:
                 regi = [x.split('\t') for x in f.read().split('\n')[2:] if x]
-        V.tsv_ir('par_potlas.tsv', 'A pár másik nyelvébe átvitt igehely-javítások, két tanúval (F241-KI23.9).',
+        V.tsv_ir('listak/par_potlas.tsv', 'A pár másik nyelvébe átvitt igehely-javítások, két tanúval (F241-KI23.9).',
                  ['tabla', 'kulcs', 'rs', 're', 'regi', 'uj', 'tanuk', 'forras_azon', 'elvett', 'uj_hely'],
                  regi + [x for x in potlas if x[:4] not in [y[:4] for y in regi]])
         ut = os.path.join(L.GY, L.FORCED)
