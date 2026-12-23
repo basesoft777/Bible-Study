@@ -3108,9 +3108,11 @@ def _potlo(tabla, k, mezo, regi, uj, ok, indok='teszt-ok'):
     return dict(tabla=tabla, kulcs=k, mezo=mezo, pozicio='0', regi=regi, uj=uj, ok=ok, tanuk='', indok=indok,
                 proveniencia='manual', vonatkozik='', fajta='szarmaztatott')
 
+NEM_ELO = (('alpha', 'ALPHA', EN_K % 1),)                   # tiltott csere, amely a tesztnaplóban nem él
+
 
 def _at_naplo(g, sorok=JO_SOROK, potlok=(), fej=' | uj_oszlop=%s:eredet | fejsor=%s' % (M.SZAKASZOK, M.SZAKASZOK),
-              rogzit=True, lanc='bdb_pr', eredet=True, tabla_ir=True):
+              rogzit=True, lanc='bdb_pr', eredet=True, tabla_ir=True, tilto=NEM_ELO):
     """Kézzel írt, utólagos napló és a hozzá illő mai táblák (új `eredet` oszloppal, új fejsorokkal)."""
     alap = _git(g, 'rev-parse', 'HEAD')
     a, ki = B.Allapot(B.Tablak(g)), []
@@ -3135,12 +3137,23 @@ def _at_naplo(g, sorok=JO_SOROK, potlok=(), fej=' | uj_oszlop=%s:eredet | fejsor
     ut = _ir(g, 'naplok/BEOLVASZTAS/%s/naplo.tsv' % lanc, [
         '# BEOLVASZTÁSI NAPLÓ | lanc=%s | alap=%s%s | fogyasztó nem olvassa' % (lanc, alap, fej),
         _sor(*B.NAPLO_OSZLOPOK)] + [_sor(*[s[o] for o in B.NAPLO_OSZLOPOK]) for s in ki])
-    _at_jegyzek(g, *(B.lenyomat(g, ut) if rogzit else ('-', '-')))
+    _at_tilto(g, tilto)
+    _at_jegyzek(g, *(B.lenyomat(g, ut)[:2] if rogzit else ('-', '-')))
     return ut
 
 
-def _at_jegyzek(g, bajt, sha, lanc=M.LANC, naplo=M.NAPLO, dontes='F241-KI23.9 | 2026-12-23 | „igen”', tobb=()):
-    _ir(g, M.JEGYZEK_UT, [_sor(*M.JEGYZEK_OSZLOPOK), _sor(lanc, naplo, str(bajt), sha, dontes)] + list(tobb))
+def _at_tilto(g, sorok=NEM_ELO, tabla=M.SZAKASZOK, mezo='szoveg'):
+    return _ir(g, M.TILTO, ['# Tiltólista', _sor(*M.TILTO_OSZLOPOK)]
+               + [_sor(tabla, k, mezo, regi, uj, 'teszt-ok', 'forras') for regi, uj, k in sorok])
+
+
+def _at_jegyzek(g, bajt, sha, lanc=M.LANC, naplo=M.NAPLO, dontes=M.DONTES, tobb=(), tilto=None):
+    """A jegyzék; `tilto`: a tiltólista (bajt, sha1) mezője, alapból a mai fájlé."""
+    if tilto is None:
+        b = B._lf(B.fajl_bajtok(os.path.join(g, *M.TILTO.split('/'))) or b'')
+        tilto = len(b), hashlib.sha1(b).hexdigest()
+    _ir(g, M.JEGYZEK_UT, [_sor(*M.JEGYZEK_OSZLOPOK), _sor(lanc, naplo, str(bajt), sha, dontes, M.TILTO, str(tilto[0]), tilto[1])]
+        + list(tobb))
 
 
 def _at_mer(g, vart, *reszek, ut=None):
@@ -3164,18 +3177,18 @@ def test_za1_rogzitett_naplo():
     with _at_repo() as (g, ut):
         ki = _at_mer(g, 0, 'átemelt (a rögzített bdb_pr napló sora): 3', 'új oszlop: %s:eredet' % M.SZAKASZOK)
         assert 'tanúkapun bukott: 0' in ki
-        db, sha = B.lenyomat(g, ut)
+        db, sha = B.lenyomat(g, ut)[:2]
         _at_jegyzek(g, '-', '-')
         _at_mer(g, 1, 'atemelt_nincs_rogzitve', 'nincs kitöltve')
         for hibas in ((db, 'a' * 40), (db - 1, sha), (db + 1, sha), ('0', hashlib.sha1(b'').hexdigest())):
             _at_jegyzek(g, *hibas)
             _at_mer(g, 1, 'atemelt_nincs_rogzitve')
         for hibas in (dict(lanc='l1'), dict(naplo='naplok/BEOLVASZTAS/l1/naplo.tsv'), dict(dontes='-'),
-                      dict(tobb=[_sor('l1', 'x', '1', sha, 'F241-KI23.9 | 2026-12-23 | „igen”')])):
+                      dict(dontes=M.DONTES.replace('D79', 'D62')), dict(tobb=[_sor('l1', 'x', '1', sha, M.DONTES, M.TILTO, '1', sha)])):
             _at_jegyzek(g, db, sha, **hibas)
             _at_mer(g, 2, 'pontosan egy sor')
         os.remove(os.path.join(g, *M.JEGYZEK_UT.split('/')))
-        _at_mer(g, 1, 'atemelt_nincs_rogzitve: nincs jegyzék')
+        _at_mer(g, 1, 'atemelt_nincs_rogzitve: nincs jegyzék', 'tiltólista: nincs jegyzék')
         _at_jegyzek(g, db, sha)
         _at_mer(g, 0)
         # a rögzített sor utólagos átírása: az új tartalom hash-e más
@@ -3484,6 +3497,82 @@ def test_za8_maqqef_rafe_valodi_adat():
             u, db = u[:s] + uj + u[e:], db + 1
         assert u == regi.maqqef_javit(x), ascii(x[:200])
     assert db > 100, db
+
+
+def test_za9_tiltolista():
+    """A tiltólistán álló, élő csere bukik: megtartott osztállyal, új azonosítóval, más környezettel, több sorra bontva is;
+    a visszavont és a máshol álló nem."""
+    rend = ('%s %s' % (SZO2, SZO1), '%s %s' % (SZO1, SZO2), EN_K % 1)
+    with _at_repo(tilto=[rend]) as (g, ut):                     # megtartott osztály, önmagában átmenne
+        ki = _at_mer(g, 1, 'tiltólistás csere él: bdb_pr-00001', 'tiltólista-kapu: 1 hiba', '„%s” → „%s”' % rend[:2], 'teszt-ok')
+        assert 'tanúkapun bukott: 0' in ki and 'HIBA: 1' in ki, ki
+        commit(g)
+        var(*cli(g, 'visszavon', ut, 'bdb_pr-00001', '--indok', 'tiltott', '--ir'))
+        _at_mer(g, 0, 'visszavont: 1')                          # visszavonva rendben
+        commit(g)
+        # újra beadva, új azonosítóval, két tanúval sem írható be
+        elotte = pillanat(g)
+        r = dict(cs(rend[0], rend[1], tabla=M.SZAKASZOK, k=EN_K % 1, mezo='szoveg'), regi_proba='hibas::1Móz 1:1::gepi')
+        for lanc in ('bdb_pr', 'l1'):
+            kod, ki = cli(g, 'beolvaszt', csere_fajl(g, [r], oszlopok=B.CSERE_OSZLOPOK + ('regi_proba',)), '--lanc', lanc, '--ir')
+            assert kod == 2 and 'tiltólistás csere él' in ki and pillanat(g) == elotte, ki
+    # az azonosító és a sorrend nem számít: ugyanaz a csere a napló más sorában
+    with _at_repo((JO_SOROK[1], JO_SOROK[2], JO_SOROK[0]), tilto=[rend]) as (g, ut):
+        azon = next(s['azon'] for s in B.Naplo.olvas(ut).sorok if s['kulcs'] == EN_K % 1 and s['fajta'] == 'csere')
+        assert azon != 'bdb_pr-00001'
+        _at_mer(g, 1, 'tiltólistás csere él: %s' % azon)
+    # a tiltott sor környezettel; az élő környezettel; a kulcs tagjai más sorrendben
+    for t in ((rend[0] + ' end', rend[1] + ' end', EN_K % 1), ('alpha ' + rend[0], 'alpha ' + rend[1], 'sorszam=1|strong=H0001')):
+        with _at_repo(tilto=[t]) as (g, ut):
+            _at_mer(g, 1, 'tiltólistás csere él: bdb_pr-00001')
+    with _at_repo(tilto=[(rend[0] + ' masik', rend[1] + ' masik', EN_K % 1), rend[:2] + (EN_K % 2,)]) as (g, ut):
+        _at_mer(g, 0)                                           # más környezet és más cella: nem az a hely
+    def at(regi, uj):
+        return _at_sor(regi, uj, 'sef_rend', 'ATEMELT::egyeb', EN_K % 2)
+    for sorok, t in (([at('beta %s end' % MEMES, 'beta %s end' % PES)], (MEMES, PES)),              # bővebb élő sor
+                     ([at('beta', 'x'), at(MEMES, PES)], ('beta ' + MEMES, 'x ' + PES)),              # két élő sor együtt
+                     ([at('Gen Arabic', 'Gen […] Arabic')], ('Gen', 'Gen […]'))):                   # beszúrás
+        with _at_repo(sorok, tilto=[t + (EN_K % 2,)]) as (g, ut):
+            ki = _at_mer(g, 1, 'tiltólistás csere él: bdb_pr-00001')
+            assert ki.count('tiltólistás csere él') == 1, ki
+    # ha a napló nem játszható vissza, a tiltott sor akkor is név szerint áll a hibák között
+    with _at_repo(tilto=[rend]) as (g, ut):
+        _ir(g, M.SZAKASZOK, olvas(g, M.SZAKASZOK).decode('utf-8').replace('alpha', 'ALPHA').split('\n')[:-1])
+        _at_mer(g, 1, 'visszajátszás:', 'tiltólistás csere él: bdb_pr-00001')
+
+
+def test_za10_tiltolista_lenyomat():
+    """Hiányzó, üres, csonkított, átírt vagy rögzítetlen tiltólista: bukás, más lánc mérésénél is; a rossz kulcsú sor is."""
+    ket = NEM_ELO + (('beta', 'BETA', EN_K % 2),)
+    with _at_repo(tilto=ket) as (g, ut):
+        _at_mer(g, 0)
+        eredeti = olvas(g, M.TILTO).decode('utf-8').split('\n')[:-1]
+        db_sha = B.lenyomat(g, ut)[:2]
+        for sorok, resz in ((eredeti[:-1], 'lenyomat-eltérés'), (eredeti[:-2], 'üres'), ([], 'a fejléc nem'),
+                            (eredeti[:1], 'a fejléc nem'), (eredeti + [eredeti[-1]], 'lenyomat-eltérés'),
+                            ([x.replace('BETA', 'gamma') for x in eredeti], 'lenyomat-eltérés')):
+            _ir(g, M.TILTO, sorok)
+            _at_mer(g, 1, 'tiltólista: ', resz, 'tanúkapun bukott: 0')
+        os.remove(os.path.join(g, *M.TILTO.split('/')))
+        _at_mer(g, 1, 'tiltólista: nincs meg')
+        try:
+            B.lenyomat(g, ut)
+            raise AssertionError('tiltólista nélkül rögzíthető')
+        except B.Hiba:
+            pass
+        with open(os.path.join(g, *M.TILTO.split('/')), 'w', encoding='utf-8', newline='\r\n') as f:
+            f.write('\n'.join(eredeti) + '\n')                  # CRLF-es munkafa: ugyanaz a lista
+        _at_mer(g, 0)
+        _at_jegyzek(g, *db_sha, tilto=('-', '-'))
+        _at_mer(g, 1, 'a tiltólista lenyomata nincs kitöltve')
+        _ir(g, M.TILTO, eredeti[:-2])                           # az üresre csonkított lista új lenyomattal sem fogadható el
+        _at_jegyzek(g, *db_sha)
+        _at_mer(g, 1, 'tiltólista: üres')
+    for t, resz in ((('a', 'b', EN_K % 7), 'tiltólista: '), (('a', 'a', EN_K % 1), 'üres vagy változatlan')):
+        with _at_repo(tilto=[t]) as (g, ut):
+            _at_mer(g, 1, resz)
+    with ideiglenes_repo() as g:                                # `bdb_pr` napló nélkül nem kell tiltólista
+        assert B.tiltolista(g) == ([], None)
 
 
 def main(argv=None):

@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-"""A minőségőr (minoseg.py) tesztje: próbarepó ideiglenes mappában, minden mércére jó és rossz eset; a végén a valódi
-repó: az alap és a HEAD között nincs adatváltozás esetén a futás 0.
+"""A minőségőr (minoseg.py) tesztje: próbarepó ideiglenes mappában, minden mércére jó és rossz eset. Az élő adattáblákat nem
+olvassa. A `--valodi` kapcsoló a végén a valódi repón is lefuttatja az őrt: adatváltozás nélkül a HEAD ellen 0.
 
-Hívás: python eszkozok/minoseg/teszt_minoseg.py
+Hívás: python eszkozok/minoseg/teszt_minoseg.py [--valodi]
 """
 import io
 import os
@@ -306,13 +306,16 @@ def beolvaszto_naplo(tmp):
 def atemelt_szorend(tmp):
     """A rögzített átemelt napló szórendcseréjét a Macula nélkül is elfogadja; rögzítés nélkül, más cellán, más láncnál nem."""
     sys.path.append(os.path.join(minoseg.REPO, 'eszkozok', 'beolvaszto'))
+    import atemelt
     import beolvaszt
     fej = 'strong\tsorszam\tjel\tszoveg\tbelso_fejek\n'
     a, b = 'אבג', 'דהו'
     extra = {BDB: fej + 'H0001\t1\t\tx %s %s y\t\nH0002\t1\t\tx %s %s y\t\n' % (a, b, a, b),
              'adat/forditasok.tsv': 'szotar\tstrong\tentry_id\tjelentes_szam\tmezo\tforras_hash\tforditas_hu\tmegjegyzes\n',
              'eszkozok/beolvaszto/tanuk.tsv': 'nev\tfajta\tcsalad\ttipus\tut\tkulcs_oszlop\tidezet_oszlopok\tkozos_csalad\tmegjegyzes\n'}
-    jegyzek = 'lanc\tnaplo\tbajt\tsha1\tdontes\nbdb_pr\tnaplok/BEOLVASZTAS/bdb_pr/naplo.tsv\t%s\t%s\tF241-KI23.9 | 2026-12-23 | „igen”\n'
+    jegyzek = '\t'.join(atemelt.JEGYZEK_OSZLOPOK) + '\n' + '\t'.join(
+        (atemelt.LANC, atemelt.NAPLO, '%s', '%s', atemelt.DONTES, atemelt.TILTO, '%s', '%s')) + '\n'
+    tilto = '\t'.join(atemelt.TILTO_OSZLOPOK) + '\n' + '\t'.join((BDB, 'strong=H0002|sorszam=1', 'szoveg', 'x', 'y', 'ok', 'f')) + '\n'
 
     def proba(nev, lanc='bdb_pr', rogzit=True, masik=False, tanuk='ATEMELT::szorend'):
         gy = uj_repo(tmp, nev, extra)
@@ -323,7 +326,8 @@ def atemelt_szorend(tmp):
         ir(gy, ut, '# BEOLVASZTÁSI NAPLÓ | lanc=%s | alap=%s | x\n' % (lanc, alap) + '\t'.join(beolvaszt.NAPLO_OSZLOPOK) + '\n'
            + '\t'.join((lanc + '-00001', lanc, 'csere', BDB, 'strong=H0001|sorszam=1', 'szoveg', '2', '%s %s' % (a, b),
                         '%s %s' % (b, a), 'heber_sorrend', tanuk, 'i', 'manual', '')) + '\n')
-        db_sha = beolvaszt.lenyomat(gy, os.path.join(gy, *ut.split('/'))) if rogzit else ('-', '-')
+        ir(gy, atemelt.TILTO, tilto)
+        db_sha = beolvaszt.lenyomat(gy, os.path.join(gy, *ut.split('/'))) if rogzit else ('-',) * 4
         ir(gy, 'eszkozok/beolvaszto/atemelt_naplok.tsv', jegyzek % db_sha)
         return fut(gy, 'ellenoriz', '--lanc', lanc)[1]
 
@@ -419,12 +423,13 @@ def main():
         egesz_szo(tmp)
         atemelt_szorend(tmp)
 
-    valodi = minoseg.REPO
-    kod, ki = fut(valodi, 'ellenoriz', '--alap', 'HEAD')
-    if kod != 0 and minoseg.valtozott_fajlok(valodi, 'HEAD'):
-        print('KIHAGYVA valódi repó: nem commitolt adatváltozás van')
-    else:
-        var('valódi repó a HEAD ellen: 0', kod == 0, ki)
+    if '--valodi' in sys.argv[1:]:
+        valodi = minoseg.REPO
+        kod, ki = fut(valodi, 'ellenoriz', '--alap', 'HEAD')
+        if kod != 0 and minoseg.valtozott_fajlok(valodi, 'HEAD'):
+            print('KIHAGYVA valódi repó: nem commitolt adatváltozás van')
+        else:
+            var('valódi repó a HEAD ellen: 0', kod == 0, ki)
 
     print('MIND OK' if not HIBAK else 'HIBA: %d' % len(HIBAK))
     return 1 if HIBAK else 0

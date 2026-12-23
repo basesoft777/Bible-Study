@@ -12,6 +12,9 @@ elhagyhatóan a sor saját tanúi (` ;; NÉV::hely::igazol::idézet`).
 A `MEGTARTOTT` osztály sora önmagában elég, ha a csere csak azt változtatja, amit az osztálya mond (`idegen_valtozas`). Az
 `IGAZOLANDO` osztályé, és ami mást is változtat (számot, könyvnevet, idegen szót, „[…]”-t, rés–dáletet), csak a sor saját
 igazolásával: az új elemek mindegyike álljon a sor tanúinál (`igazolas_hianya`).
+
+Tiltólista: az elvetett cserék névsora (`TILTO`); a lenyomata ugyanabban a jegyzéksorban áll. A listán álló csere élő sorként
+bármelyik láncban bukás; az egyezést a hely és a tartalom adja (`azonos_csere`), nem a sor azonosítója.
 """
 import collections
 import re
@@ -25,9 +28,11 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 JEL = 'ATEMELT::'
 JEGYZEK_UT = 'eszkozok/beolvaszto/atemelt_naplok.tsv'
-JEGYZEK_OSZLOPOK = ('lanc', 'naplo', 'bajt', 'sha1', 'dontes')
-DONTES_RX = re.compile(r'F241-KI23\.9 \| \d{4}-\d\d-\d\d \| „[^”]+”')      # tétel | dátum | „a szerkesztő szava”
+JEGYZEK_OSZLOPOK = ('lanc', 'naplo', 'bajt', 'sha1', 'dontes', 'tilto', 'tilto_bajt', 'tilto_sha1')
+DONTES = 'F241 D76, módosítja: D79 | 2026-12-23 | „igen”; „mehet”'       # tétel | dátum | a szerkesztő szavai, sorrendben
 LANC, NAPLO = 'bdb_pr', 'naplok/BEOLVASZTAS/bdb_pr/naplo.tsv'
+TILTO = 'naplok/BEOLVASZTAS/bdb_pr/elutasitott_cserek.tsv'
+TILTO_OSZLOPOK = ('tabla', 'kulcs', 'mezo', 'regi', 'uj', 'ok', 'forras')
 SZAKASZOK, FORDITASOK = 'adat/bdb_szakaszok.tsv', 'adat/forditasok.tsv'
 CSERE_MEZOK = {(SZAKASZOK, 'szoveg'): None, (SZAKASZOK, 'jel'): None, (FORDITASOK, 'forditas_hu'): 'szotar=BDB'}
 
@@ -195,6 +200,22 @@ def igazolas_hianya(regi, uj, tetelek, cella=''):
     if len(tomor[0]) < 2 or not any(tomor[0] in q for q in tomor[1:]):
         return 'új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia'
     return None
+
+
+def _tomor(s):
+    return re.sub(r'\s+', ' ', unicodedata.normalize('NFC', s))
+
+
+def azonos_csere(tilto, elotte, utana, bovebb=True):
+    """Igaz, ha az `elotte` -> `utana` szövegváltozás a tiltott csere: a `regi` egy előfordulásának `uj`-ra írása pontosan
+    ezt adja (akármekkora környezettel írták a sort), vagy (`bovebb`) a változás ezt is elvégzi, mással együtt."""
+    a, b, r, u = (_tomor(x) for x in (elotte, utana, tilto['regi'], tilto['uj']))
+    p = a.find(r)
+    while p >= 0:
+        if _tomor(a[:p] + u + a[p + len(r):]) == b:
+            return True
+        p = a.find(r, p + 1)
+    return bool(bovebb and u and u not in r and b.count(u) > a.count(u) and a.count(r) - b.count(r) >= 1 - u.count(r))
 
 
 def mezo_illik(engedett, sor):
