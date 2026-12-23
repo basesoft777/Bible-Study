@@ -7,16 +7,17 @@ fazis: folyamat
 munka: folyamat
 modell: sonnet
 sav: SYSTEMS
-allapot: nem_indult
+allapot: lezarva
 alap: a220002a
 merce_vakfolt: a kapu csak a parancs szövegét látja; a `while/until pgrep -f` alakot és a szó szerint benne álló mintát fogja, a szkriptfájlba rejtett vagy változóból épített mintát nem
 szerkeszto_szava: „Igen, készüljön” (2026-12-08, az integrátoron át)
 ad: a Bash-hívás előtt elutasítódik az olyan várakozó hurok, amelynek `pgrep -f` mintája a hurok saját parancssorában is áll, így soha nem érne véget
-kovetkezo: szkript, egységteszt, bekötés (projekt-hook és helyi felhasználói indító), CSAPDAK-bekezdés, élő próba, PR, független ellenőr
+kovetkezo: "lezárva"
 olvas: [CSAPDAK.md, eszkozok/kontextus_figyelo.py]
 ir: [eszkozok/pgrep_hurok_or.py, eszkozok/teszt_pgrep_hurok_or.py, .claude/settings.json, CSAPDAK.md, naplok/F279_jelentes.md]
 fugg: []
 nem_fugg: [243, 245, 251, 264, 265, 277, 294]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: Belső hibavédelem."
 ---
 
 # F279_PGREP_HUROK_KAPU_BRIEF.md — pgrep-hurok kapu

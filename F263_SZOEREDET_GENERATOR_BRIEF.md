@@ -7,15 +7,16 @@ fazis: folyamat
 munka: folyamat
 modell: sonnet
 sav: SYSTEMS
-allapot: fut
+allapot: lezarva
 alap: 237a6576
 merce_vakfolt: a gépi kapu azt méri, hogy a kiolvasó eredetállítása a lapon megjelenik vagy a hallgatás kiíródik; azt nem, hogy a lapon álló eredetsor a szó valódi eredete (a Thayer- és LSJ-fej zárójel-kinyerése heurisztika, a szűrő a zajt csökkenti, a hamis negatívot nem látja), és hogy a szerkesztő olvasója a „közös gyök” és a „származik” különbségét érti
 szerkeszto_szava: „igy legyen , de mérjük be milyen hatással lehet az antropra” / „A generátor fogadja el” (2026-12-04, chat az integrátoron át)
 ad: a lapgenerátor a Nyelvi háttér szerep alatt szavanként, forrásonként külön sorban kiírja a szó eredetét a kiolvasóból (Strong-származtatás mindkét nyelven; héberül BDB-etimológia; görögül Thayer és LSJ, ha eredetet ad), a hallgatást jelöli; gépi kapu a kimaradt eredetállításra; a generátor a `LXX_OS/<fájl>` forrássort is elfogadja
-kovetkezo: /code-review high, független ellenőr, PR az integrátornak
+kovetkezo: "lezárva"
 olvas: [eszkozok/szo_eredet.py, adat/szotar_szerepek.tsv, naplok/F262_jelentes.md, naplok/NYELVI_HATTER_ANTROP_HATAS_2026-12-04.md]
 ir: [eszkozok/lapgen/, eszkozok/szo_eredet.py, adat/szotar_szerepek.tsv, adat/SEMA.md, RENDER_BRIEF.md, adat/lapgen_bemenetek.tsv, adat/lapgen_sablonok.tsv, adat/olvasoi_nevtabla.tsv, dontesek/uj/szoeredet-generator-2-b911fe.md, naplok/F263_atado_2026-12-04.md, naplok/F263_jelentes.md]
 fugg: []
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): elkészült: PR #1018 (9669db7bb); naplok/F263_jelentes.md; a friss lapokon megjelennek az eredetsorok (pl. ANTROP-001_TUDOMANYOS.md:693). A brief és a FELADATOK.md állapotmezője elavult."
 ---
 
 # F263_SZOEREDET_GENERATOR_BRIEF.md — A szó eredete a lapon

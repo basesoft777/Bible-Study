@@ -7,13 +7,14 @@ fazis: 1
 modell: opus
 sav: SERVER
 munka: adat
-allapot: nem_indult
+allapot: lezarva
 helyi_gep: igen
 ad: az olvasói felület a KVM S VPS-en fut a telepítő szkriptből, HTTPS-sel, friss pardes.db-vel és zöld tesztekkel; a mérvadó lapidő-mérés (K5) az éles szerveren; a nyilvános közzététel a licencfeltételek teljesülése után, külön ⛔-pel
-kovetkezo: "/kovetkezo; ⛔ M0 (terv: a #120 utáni építés, a #134 viszonya, tárhely-opciók), ⛔ M2 (VPS megrendelése a felhasználóé), ⛔ M4 (éles próbaüzem), ⛔ M5 (nyilvános közzététel)"
+kovetkezo: "lezárva"
 olvas: [F76_OLVASOI_KONKORDANCIA_BRIEF.md, naplok/OLVASOI_KONKORDANCIA_zaras.md, naplok/OLVASOI_KONKORDANCIA_meres.md, naplok/OLVASOI_KONKORDANCIA_M0.md, ADATVAGYON_TERV.md, adat/licencek.tsv, eszkozok/sqlite_epit.py]
 ir: [eszkozok/olvaso_szerver/telepit.sh, eszkozok/olvaso_szerver/indit.sh, eszkozok/olvaso_szerver/blokkok.py, naplok/OLVASO_VPS_M0.md, naplok/OLVASO_VPS_meres.md, naplok/OLVASO_VPS_zaras.md]
 fugg: [76, 120]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad"
 ---
 
 # F135_OLVASO_VPS_BRIEF.md — Az olvasói felület VPS-re telepítése és nyilvános közzététele
