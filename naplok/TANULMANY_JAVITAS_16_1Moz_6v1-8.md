@@ -22,7 +22,22 @@
 | 3 | **javítva:** 377 → 378 szó-előfordulás (348 igehely), proveniencia-sorral. |
 | 4 | **törölve**, l. lent. |
 
-**A lelet párjai a teljes fájlban:** a 6. szakasz „Vitatott pontok jelzése” sora a יָדוֹן (*yadon*) „gyöke” helyett a „jelentését” nevezi meg; az önellenőrző sor névsora kiegészült. A 2. szakasz megjegyzése („marad” vagy „perel”) és a Peshat 120 éves mondata a javított ⚠️ ponttal egybehangzó, ezért változatlan. A kivett részre más mondat nem mutatott; üres „lásd …” nem maradt.
+**A lelet párjai a teljes fájlban:** a 6. szakasz „Vitatott pontok jelzése” sora a יָדוֹן (*yadon*) „gyöke” helyett a „jelentését” nevezi meg; az önellenőrző sor névsora kiegészült. A Peshat 120 éves mondata a javított ⚠️ ponttal egybehangzó, ezért változatlan. A 2. szakasz megjegyzésének egy félmondatát elnéztem; a javítókör 1. sora javítja. A kivett részre más mondat nem mutatott; üres „lásd …” nem maradt.
+
+## Javítókör (2026-12-23)
+
+A PR #1483 ellenőri jelentése (1. kör, ELTÉRÉS: 1 tétel) és a 3. kapitány besorolása szerint; 4 javítandóból 4 javítva.
+
+| # | Hely | Eredmény |
+|---|---|---|
+| 1 | 2. szakasz, „Megjegyzés a πνεῦμα/ψυχή-párhuzamról” (*pneuma*/*pszükhé*) | **javítva:** „a gyök jelentése vitatott” → „az igealak jelentése vitatott” |
+| 2 | 7. szakasz, H1121 | **javítva:** 4941 → 4943 szó-előfordulás, proveniencia-sorral; a megérintett sorban a Strong-szám négyjegyű (H0430), és a kiejtés is áll |
+| 3 | 7. szakasz, H1320 | **javítva:** 269 → 270 szó-előfordulás, proveniencia-sorral |
+| 4 | 2. szakasz, a 6:3 Károli-idézete | **javítva:** „legyen tehát az ő ideje” → „legyen életének ideje” |
+
+- `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1121 | n=3659 | ts=2026-12-23T17:27Z`
+- `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1320 | n=241 | ts=2026-12-23T17:27Z`
+- `scope=range:1Móz 6:3 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv+Karoli_KH_MEK.tsv(MEK 00161)+Karoli_KH_javitott.tsv | n=0 | ts=2026-12-23T17:27Z` (az n a kapcsolódó igehelyeké; a vers szövege megvan)
 
 ## Törölt helyek
 
@@ -43,6 +58,6 @@
 
 ## Látott, nem javított (a hatókörön kívül)
 
-- 7. szakasz: a H1121 száma 4941, a mai lekérdezésben 4943 szó; a H1320 száma 269, ma 270 szó. A többi sor (H0430, H1323, H0120, H5303, H1368, H3336, H5162, H6087, H4229, H2580) egyezik. `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1121 | n=3659 | ts=2026-12-23T17:07Z`; `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1320 | n=241 | ts=2026-12-23T17:07Z`
+- 7. szakasz: a H1121 és a H1320 elavult számát a javítókör javította. A többi sor (H0430, H1323, H0120, H5303, H1368, H3336, H5162, H6087, H4229, H2580) egyezik.
 - H7307 = 377 áll az `1Moz_1v2-2v3` 7. szakaszában is (az `1Moz_7v1-24`-é már a TZ1 listáján van).
 - A fájl végi „Motívum-napló frissítésre váró elemek” jegyzet és a „Szólj, ha …” mondat elavultnak látszik; az audit ennél a tanulmánynál nem jelezte.

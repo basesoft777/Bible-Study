@@ -4,7 +4,10 @@
 mindkét olvasata és a 120 év élettartam-olvasata megnevezett képviselőt
 kapott, a képviselő nélküli gyökmagyarázat és a „többségi vélemény”
 állítása kikerült; a 7. szakaszban a H7307 előfordulásszáma friss
-lekérdezésből áll; az Alkalmazás rész és a nevesített tanító kikerült.)*
+lekérdezésből áll; az Alkalmazás rész és a nevesített tanító kikerült.
+Javítókör: a 2. szakasz megjegyzése a 6:3 igealakjának vitatott
+jelentésére utal, a 6:3 Károli-idézete a repó szövegét követi, a H1121
+és a H1320 előfordulásszáma friss lekérdezésből áll.)*
 
 *v2 — 2026.09.03 (Új, kötelező 7. szakasz — Lexikai audit — felvéve;
 nincs új tartalmi lelet, mert a study már maga tartalmazza a legfontosabb
@@ -74,7 +77,7 @@ Elbeszélő próza, amely az 5. fejezet genealógiai listáját (*toledot*-szerk
 **3. v.**
 - Héber: וַיֹּאמֶר יְהוָה לֹא־יָדוֹן רוּחִי בָאָדָם לְעֹלָם בְּשַׁגַּם הוּא בָשָׂר וְהָיוּ יָמָיו מֵאָה וְעֶשְׂרִים שָׁנָה
 - Tükörfordítás: "És mondta az ÚR: Ne pereljen/maradjon a szellemem az emberben örökké, mivel ő is hús/test; és legyenek napjai száz húsz esztendő."
-- Károli: „És monda az Úr: Ne maradjon az én lelkem örökké az emberben, mivelhogy ő test; legyen tehát az ő ideje száz húsz esztendő."
+- Károli: „És monda az Úr: Ne maradjon az én lelkem örökké az emberben, mivelhogy ő test; legyen életének ideje száz húsz esztendő."
 
 **4. v.**
 - Héber: הַנְּפִלִים הָיוּ בָאָרֶץ בַּיָּמִים הָהֵם וְגַם אַחֲרֵי־כֵן אֲשֶׁר יָבֹאוּ בְּנֵי הָאֱלֹהִים אֶל־בְּנוֹת הָאָדָם וְיָלְדוּ לָהֶם הֵמָּה הַגִּבֹּרִים אֲשֶׁר מֵעוֹלָם אַנְשֵׁי הַשֵּׁם
@@ -103,7 +106,7 @@ Elbeszélő próza, amely az 5. fejezet genealógiai listáját (*toledot*-szerk
 
 ### Megjegyzés a πνεῦμα/ψυχή-párhuzamról
 
-Bár ez a szakasz újszövetségi görög szót nem tartalmaz, az itt szereplő héber רוּחַ (*ruach*, 3. v.) ugyanazt a fogalmi mezőt fedi, mint az újszövetségi πνεῦμα (*pneuma*) — itt kifejezetten Isten *ruach*-járól van szó, amely az emberben "marad" vagy "perel" (a gyök jelentése vitatott, lásd ⚠️ lent), nem az ember saját szelleméről. Ez fontos különbségtétel: nem antropológiai, hanem teológiai kijelentés Isten türelmének határáról.
+Bár ez a szakasz újszövetségi görög szót nem tartalmaz, az itt szereplő héber רוּחַ (*ruach*, 3. v.) ugyanazt a fogalmi mezőt fedi, mint az újszövetségi πνεῦμα (*pneuma*) — itt kifejezetten Isten *ruach*-járól van szó, amely az emberben "marad" vagy "perel" (az igealak jelentése vitatott, lásd ⚠️ lent), nem az ember saját szelleméről. Ez fontos különbségtétel: nem antropológiai, hanem teológiai kijelentés Isten türelmének határáról.
 
 ---
 
@@ -217,10 +220,10 @@ A 2/a-2/e technikasor lefutott a study mind a 11 kulcsszó-sorára. 2026.09.05-i
 
 | Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
-| בְּנֵי־הָאֱלֹהִים (H1121+H430) | ✅ | H1121←H1129 "építeni" triviális; H430 korábbi studyban (1v1) lezárva | 4941 / 2603 | nincs önálló | nem releváns | megerősítve |
+| בְּנֵי־הָאֱלֹהִים / bené ha'Elohim (H1121+H0430) | ✅ | H1121←H1129 "építeni" triviális; H0430 korábbi studyban (1v1) lezárva | 4943 / 2603 | nincs önálló | nem releváns | megerősítve |
 | בְּנוֹת הָאָדָם (H1323+H120) | ✅ | H1323←H1129 triviális; H120←H119 (adam/adamah, korábban lezárva) | 588 / 551 | nincs önálló | nem releváns | megerősítve |
 | רוּחַ / ruach (H7307) | ✅ | ← H7306 "szagolni" triviális | 378 | nincs önálló | nem releváns | megerősítve |
-| בָּשָׂר / basar (H1320) | ✅ | ← H1319 "hírt hozni" triviális | 269 | nincs önálló | nem releváns | megerősítve |
+| בָּשָׂר / basar (H1320) | ✅ | ← H1319 "hírt hozni" triviális | 270 | nincs önálló | nem releváns | megerősítve |
 | נְפִלִים / Nefilim (H5303) | ✅ BDB: "etymology dubious... all very precarious" | nincs megbízható lánc — BDB explicit megerősíti a bizonytalanságot | 3 | nincs önálló | nem releváns | megerősítve, study saját jelzése pontos |
 | גִּבֹּרִים / gibborim (H1368) | ✅ | ← H1397 "nagy ember" triviális | 159 | nincs önálló | nem releváns | megerősítve |
 | יֵצֶר / jetzer (H3336) | ✅ | ← H3335 (*jacar*, "formálni") — valódi kapcsolat | 9 | ✅ beépítve: jetzer/jacar 6:5↔2:7 (Remez) | nincs önálló ezen felül | beépítve |
@@ -229,8 +232,10 @@ A 2/a-2/e technikasor lefutott a study mind a 11 kulcsszó-sorára. 2026.09.05-i
 | מָחָה / machah (H4229) | ✅ | nincs (primitív gyök) | 36 | nincs önálló | nem releváns | megerősítve |
 | חֵן / chen (H2580) | ✅ | ← H2603 (*chanan*, "kegyelmesnek lenni") triviális | 69 | nincs önálló | nem releváns | megerősítve |
 
-**A H7307 sorának lekérdezése (2026-12-23):**
-- `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H7307 | n=348 | ts=2026-12-23T17:06Z` (348 igehely, 378 szó-előfordulás; a táblázat a szó-előfordulást adja)
+**A H1121, a H1320 és a H7307 számának lekérdezése (2026-12-23; a táblázat a szó-előfordulást adja):**
+- `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1121 | n=3659 | ts=2026-12-23T17:27Z` (3659 igehely, 4943 szó-előfordulás)
+- `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1320 | n=241 | ts=2026-12-23T17:27Z` (241 igehely, 270 szó-előfordulás)
+- `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H7307 | n=348 | ts=2026-12-23T17:06Z` (348 igehely, 378 szó-előfordulás)
 
 **Forrás-hivatkozási fegyelem:** `Strong_szotar.tsv`, `BDB_teljes_unabridged.tsv`, `TAHOT_kivonat.tsv`.
 
