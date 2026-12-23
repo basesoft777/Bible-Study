@@ -6,17 +6,18 @@ tipus: feladat
 fazis: folyamat
 modell: sonnet
 sav: SYSTEMS
-allapot: fut
+allapot: lezarva
 merce_vakfolt: a lista nem veszi észre, ha egy listán szereplő teszt a diff miatt még rosszabbul bukik, mint a main-en
 szerkeszto_szava: „mehet , de mára ennyi” (2026-11-30, chat)
 alap: b2bc1371
 ad: a helyi tesztfutás külön, „ismert helyi” jelöléssel mutatja azokat a bukásokat, amelyek a main-en is buknak és nem a diff okozza őket, így senki nem tölt időt ilyen bukás vizsgálatával; a lista csak csökkenhet
-kovetkezo: Indítás után a main-en mért bukások felvétele (F245.1)
+kovetkezo: "lezárva"
 munka: folyamat
 olvas: [adat/SEMA.md, eszkozok/teszt_futtat.py, eszkozok/push_elott.py, .github/workflows/ellenorzes.yml, CSAPDAK.md]
 ir: [adat/ismert_helyi_bukasok.tsv, adat/SEMA.md, eszkozok/teszt_futtat.py, eszkozok/ismert_helyi_kapu.py, eszkozok/teszt_ismert_helyi.py, eszkozok/push_elott.py, .github/workflows/ellenorzes.yml]
 fugg: []
 nem_fugg: [243, 294]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: Belső tesztkényelem."
 ---
 
 # F245_ISMERT_HELYI_BUKASOK_BRIEF.md — Ismert helyi tesztbukások

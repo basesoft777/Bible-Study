@@ -1,0 +1,707 @@
+# proveniencia: scope=a jelzesek.tsv minden jelzett vershatára | forras=konkordancia/Karoli_1908.tsv + konkordancia/KJV_teljes_szoveg.tsv | ts=manual (ítélet, 2026-12-23) | modell=claude-opus-5-6
+hatar	itelet	eltolodas_id	megjegyzes
+Mt 1:10|1:11	nincs eltolódás ezen a határon		
+Mt 1:12|1:13	nincs eltolódás ezen a határon		
+Mt 1:25|2:1	nincs eltolódás ezen a határon		
+Mt 2:1|2:2	eltolódás	U01	
+Mt 2:9|2:10	nincs eltolódás ezen a határon		
+Mt 6:6|6:7	nincs eltolódás ezen a határon		
+Mt 6:11|6:12	nincs eltolódás ezen a határon		
+Mt 6:12|6:13	nincs eltolódás ezen a határon		
+Mt 6:19|6:20	nincs eltolódás ezen a határon		
+Mt 7:9|7:10	nincs eltolódás ezen a határon		
+Mt 7:17|7:18	nincs eltolódás ezen a határon		
+Mt 9:31|9:32	nincs eltolódás ezen a határon		
+Mt 10:33|10:34	nincs eltolódás ezen a határon		
+Mt 10:34|10:35	nincs eltolódás ezen a határon		
+Mt 11:7|11:8	nincs eltolódás ezen a határon		
+Mt 11:20|11:21	nincs eltolódás ezen a határon		
+Mt 12:12|12:13	nincs eltolódás ezen a határon		
+Mt 12:31|12:32	nincs eltolódás ezen a határon		
+Mt 13:14|13:15	nincs eltolódás ezen a határon		
+Mt 13:16|13:17	nincs eltolódás ezen a határon		
+Mt 13:22|13:23	nincs eltolódás ezen a határon		
+Mt 13:28|13:29	nincs eltolódás ezen a határon		
+Mt 13:44|13:45	nincs eltolódás ezen a határon		
+Mt 13:45|13:46	nincs eltolódás ezen a határon		
+Mt 14:3|14:4	nincs eltolódás ezen a határon		
+Mt 15:5|15:6	eltolódás	U02	
+Mt 15:6|15:7	nincs eltolódás ezen a határon		
+Mt 15:13|15:14	nincs eltolódás ezen a határon		
+Mt 15:16|15:17	nincs eltolódás ezen a határon		
+Mt 15:23|15:24	nincs eltolódás ezen a határon		
+Mt 15:26|15:27	nincs eltolódás ezen a határon		
+Mt 15:32|15:33	nincs eltolódás ezen a határon		
+Mt 15:37|15:38	nincs eltolódás ezen a határon		
+Mt 16:8|16:9	nincs eltolódás ezen a határon		
+Mt 17:14|17:15	eltolódás	U03	
+Mt 17:24|17:25	nincs eltolódás ezen a határon		
+Mt 18:26|18:27	nincs eltolódás ezen a határon		
+Mt 19:8|19:9	nincs eltolódás ezen a határon		
+Mt 20:4|20:5	eltolódás	U04	
+Mt 20:9|20:10	nincs eltolódás ezen a határon		
+Mt 20:10|20:11	nincs eltolódás ezen a határon		
+Mt 21:7|21:8	nincs eltolódás ezen a határon		
+Mt 21:19|21:20	nincs eltolódás ezen a határon		
+Mt 21:25|21:26	nincs eltolódás ezen a határon		
+Mt 22:30|22:31	nincs eltolódás ezen a határon		
+Mt 24:27|24:28	nincs eltolódás ezen a határon		
+Mt 24:28|24:29	nincs eltolódás ezen a határon		
+Mt 24:40|24:41	nincs eltolódás ezen a határon		
+Mt 24:42|24:43	nincs eltolódás ezen a határon		
+Mt 25:24|25:25	nincs eltolódás ezen a határon		
+Mt 25:39|25:40	nincs eltolódás ezen a határon		
+Mt 25:42|25:43	nincs eltolódás ezen a határon		
+Mt 27:13|27:14	nincs eltolódás ezen a határon		
+Mt 27:16|27:17	nincs eltolódás ezen a határon		
+Mt 27:41|27:42	nincs eltolódás ezen a határon		
+Mt 27:48|27:49	nincs eltolódás ezen a határon		
+Mt 27:49|27:50	nincs eltolódás ezen a határon		
+Mt 28:8|28:9	nincs eltolódás ezen a határon		
+Mk 1:21|1:22	nincs eltolódás ezen a határon		
+Mk 1:23|1:24	nincs eltolódás ezen a határon		
+Mk 1:25|1:26	nincs eltolódás ezen a határon		
+Mk 1:30|1:31	nincs eltolódás ezen a határon		
+Mk 2:13|2:14	nincs eltolódás ezen a határon		
+Mk 2:21|2:22	nincs eltolódás ezen a határon		
+Mk 3:15|3:16	nincs eltolódás ezen a határon		
+Mk 3:16|3:17	nincs eltolódás ezen a határon		
+Mk 3:18|3:19	nincs eltolódás ezen a határon		
+Mk 3:19|3:20	eltolódás	U05	
+Mk 3:20|3:21	nincs eltolódás ezen a határon		
+Mk 4:5|4:6	nincs eltolódás ezen a határon		
+Mk 4:6|4:7	nincs eltolódás ezen a határon		
+Mk 4:38|4:39	nincs eltolódás ezen a határon		
+Mk 5:3|5:4	nincs eltolódás ezen a határon		
+Mk 5:19|5:20	nincs eltolódás ezen a határon		
+Mk 5:29|5:30	nincs eltolódás ezen a határon		
+Mk 5:40|5:41	nincs eltolódás ezen a határon		
+Mk 5:41|5:42	nincs eltolódás ezen a határon		
+Mk 6:10|6:11	nincs eltolódás ezen a határon		
+Mk 6:11|6:12	nincs eltolódás ezen a határon		
+Mk 6:22|6:23	nincs eltolódás ezen a határon		
+Mk 6:26|6:27	nincs eltolódás ezen a határon		
+Mk 6:27|6:28	eltolódás	U06	
+Mk 6:28|6:29	nincs eltolódás ezen a határon		
+Mk 6:37|6:38	nincs eltolódás ezen a határon		
+Mk 7:6|7:7	nincs eltolódás ezen a határon		
+Mk 7:21|7:22	nincs eltolódás ezen a határon		
+Mk 7:25|7:26	nincs eltolódás ezen a határon		
+Mk 7:28|7:29	nincs eltolódás ezen a határon		
+Mk 7:32|7:33	nincs eltolódás ezen a határon		
+Mk 7:34|7:35	nincs eltolódás ezen a határon		
+Mk 8:16|8:17	nincs eltolódás ezen a határon		
+Mk 9:33|9:34	nincs eltolódás ezen a határon		
+Mk 9:41|9:42	nincs eltolódás ezen a határon		
+Mk 9:42|9:43	nincs eltolódás ezen a határon		
+Mk 9:43|9:44	nincs eltolódás ezen a határon		
+Mk 9:44|9:45	nincs eltolódás ezen a határon		
+Mk 10:15|10:16	nincs eltolódás ezen a határon		
+Mk 10:16|10:17	nincs eltolódás ezen a határon		
+Mk 10:23|10:24	nincs eltolódás ezen a határon		
+Mk 10:38|10:39	nincs eltolódás ezen a határon		
+Mk 10:51|10:52	nincs eltolódás ezen a határon		
+Mk 11:2|11:3	nincs eltolódás ezen a határon		
+Mk 11:24|11:25	nincs eltolódás ezen a határon		
+Mk 12:7|12:8	nincs eltolódás ezen a határon		
+Mk 12:14|12:15	eltolódás	U07	
+Mk 12:20|12:21	nincs eltolódás ezen a határon		
+Mk 12:25|12:26	nincs eltolódás ezen a határon		
+Mk 12:26|12:27	nincs eltolódás ezen a határon		
+Mk 12:43|12:44	nincs eltolódás ezen a határon		
+Mk 13:8|13:9	eltolódás	U08	
+Mk 13:9|13:10	nincs eltolódás ezen a határon		
+Mk 14:1|14:2	nincs eltolódás ezen a határon		
+Mk 14:13|14:14	nincs eltolódás ezen a határon		
+Mk 14:22|14:23	nincs eltolódás ezen a határon		
+Mk 14:51|14:52	nincs eltolódás ezen a határon		
+Mk 14:55|14:56	nincs eltolódás ezen a határon		
+Mk 14:66|14:67	nincs eltolódás ezen a határon		
+Mk 15:1|15:2	nincs eltolódás ezen a határon		
+Mk 15:2|15:3	nincs eltolódás ezen a határon		
+Mk 15:3|15:4	nincs eltolódás ezen a határon		szövegeltérés, nem számozás: „but he answered nothing” csak a KJV-ben
+Mk 15:5|15:6	nincs eltolódás ezen a határon		
+Mk 15:6|15:7	nincs eltolódás ezen a határon		
+Mk 15:7|15:8	nincs eltolódás ezen a határon		
+Mk 15:8|15:9	nincs eltolódás ezen a határon		
+Mk 16:7|16:8	nincs eltolódás ezen a határon		
+Mk 16:8|16:9	nincs eltolódás ezen a határon		
+Mk 16:10|16:11	nincs eltolódás ezen a határon		
+Mk 16:13|16:14	nincs eltolódás ezen a határon		
+Mk 16:17|16:18	nincs eltolódás ezen a határon		
+Mk 16:18|16:19	nincs eltolódás ezen a határon		
+Luk 1:22|1:23	nincs eltolódás ezen a határon		
+Luk 1:23|1:24	nincs eltolódás ezen a határon		
+Luk 1:37|1:38	nincs eltolódás ezen a határon		
+Luk 1:72|1:73	nincs eltolódás ezen a határon		
+Luk 1:73|1:74	eltolódás	U09	
+Luk 2:5|2:6	nincs eltolódás ezen a határon		
+Luk 2:44|2:45	nincs eltolódás ezen a határon		
+Luk 2:45|2:46	nincs eltolódás ezen a határon		
+Luk 2:47|2:48	nincs eltolódás ezen a határon		
+Luk 3:23|3:24	nincs eltolódás ezen a határon		
+Luk 3:24|3:25	nincs eltolódás ezen a határon		
+Luk 3:25|3:26	nincs eltolódás ezen a határon		
+Luk 3:26|3:27	nincs eltolódás ezen a határon		
+Luk 3:27|3:28	nincs eltolódás ezen a határon		
+Luk 3:28|3:29	nincs eltolódás ezen a határon		
+Luk 3:29|3:30	nincs eltolódás ezen a határon		
+Luk 3:30|3:31	nincs eltolódás ezen a határon		
+Luk 3:31|3:32	nincs eltolódás ezen a határon		
+Luk 3:32|3:33	nincs eltolódás ezen a határon		
+Luk 3:33|3:34	nincs eltolódás ezen a határon		
+Luk 3:34|3:35	nincs eltolódás ezen a határon		
+Luk 3:35|3:36	nincs eltolódás ezen a határon		
+Luk 3:36|3:37	nincs eltolódás ezen a határon		
+Luk 3:37|3:38	nincs eltolódás ezen a határon		
+Luk 3:38|4:1	nincs eltolódás ezen a határon		
+Luk 4:24|4:25	nincs eltolódás ezen a határon		
+Luk 4:26|4:27	nincs eltolódás ezen a határon		
+Luk 4:39|4:40	nincs eltolódás ezen a határon		
+Luk 4:40|4:41	nincs eltolódás ezen a határon		
+Luk 4:43|4:44	nincs eltolódás ezen a határon		
+Luk 4:44|5:1	nincs eltolódás ezen a határon		
+Luk 5:18|5:19	nincs eltolódás ezen a határon		
+Luk 5:33|5:34	nincs eltolódás ezen a határon		
+Luk 6:3|6:4	nincs eltolódás ezen a határon		
+Luk 6:21|6:22	nincs eltolódás ezen a határon		
+Luk 6:41|6:42	nincs eltolódás ezen a határon		
+Luk 7:2|7:3	nincs eltolódás ezen a határon		
+Luk 7:3|7:4	nincs eltolódás ezen a határon		
+Luk 7:17|7:18	nincs eltolódás ezen a határon		
+Luk 7:18|7:19	eltolódás	U10	
+Luk 7:19|7:20	nincs eltolódás ezen a határon		
+Luk 7:24|7:25	nincs eltolódás ezen a határon		
+Luk 7:31|7:32	nincs eltolódás ezen a határon		
+Luk 7:36|7:37	nincs eltolódás ezen a határon		
+Luk 8:14|8:15	nincs eltolódás ezen a határon		
+Luk 8:24|8:25	nincs eltolódás ezen a határon		
+Luk 8:33|8:34	nincs eltolódás ezen a határon		
+Luk 8:50|8:51	nincs eltolódás ezen a határon		
+Luk 8:53|8:54	nincs eltolódás ezen a határon		
+Luk 8:54|8:55	nincs eltolódás ezen a határon		
+Luk 9:1|9:2	nincs eltolódás ezen a határon		
+Luk 9:36|9:37	nincs eltolódás ezen a határon		
+Luk 9:41|9:42	nincs eltolódás ezen a határon		
+Luk 10:21|10:22	nincs eltolódás ezen a határon		
+Luk 10:22|10:23	nincs eltolódás ezen a határon		
+Luk 10:23|10:24	nincs eltolódás ezen a határon		
+Luk 10:27|10:28	nincs eltolódás ezen a határon		
+Luk 10:30|10:31	nincs eltolódás ezen a határon		
+Luk 11:6|11:7	nincs eltolódás ezen a határon		
+Luk 11:24|11:25	nincs eltolódás ezen a határon		
+Luk 11:36|11:37	nincs eltolódás ezen a határon		
+Luk 11:46|11:47	nincs eltolódás ezen a határon		
+Luk 12:19|12:20	nincs eltolódás ezen a határon		
+Luk 12:32|12:33	nincs eltolódás ezen a határon		
+Luk 12:37|12:38	nincs eltolódás ezen a határon		
+Luk 12:47|12:48	nincs eltolódás ezen a határon		
+Luk 13:8|13:9	nincs eltolódás ezen a határon		
+Luk 13:25|13:26	nincs eltolódás ezen a határon		
+Luk 13:32|13:33	nincs eltolódás ezen a határon		
+Luk 14:1|14:2	nincs eltolódás ezen a határon		
+Luk 14:2|14:3	nincs eltolódás ezen a határon		
+Luk 14:9|14:10	nincs eltolódás ezen a határon		
+Luk 14:15|14:16	nincs eltolódás ezen a határon		
+Luk 14:23|14:24	nincs eltolódás ezen a határon		
+Luk 14:24|14:25	nincs eltolódás ezen a határon		
+Luk 14:31|14:32	nincs eltolódás ezen a határon		
+Luk 14:34|14:35	nincs eltolódás ezen a határon		
+Luk 14:35|15:1	nincs eltolódás ezen a határon		
+Luk 15:4|15:5	nincs eltolódás ezen a határon		
+Luk 15:5|15:6	nincs eltolódás ezen a határon		
+Luk 15:8|15:9	nincs eltolódás ezen a határon		
+Luk 15:13|15:14	nincs eltolódás ezen a határon		
+Luk 15:20|15:21	nincs eltolódás ezen a határon		
+Luk 15:21|15:22	nincs eltolódás ezen a határon		
+Luk 16:3|16:4	nincs eltolódás ezen a határon		
+Luk 17:6|17:7	nincs eltolódás ezen a határon		
+Luk 17:7|17:8	nincs eltolódás ezen a határon		
+Luk 17:29|17:30	nincs eltolódás ezen a határon		
+Luk 17:30|17:31	nincs eltolódás ezen a határon		
+Luk 17:34|17:35	nincs eltolódás ezen a határon		
+Luk 17:35|17:36	nincs eltolódás ezen a határon		
+Luk 18:22|18:23	nincs eltolódás ezen a határon		
+Luk 18:24|18:25	nincs eltolódás ezen a határon		
+Luk 19:21|19:22	nincs eltolódás ezen a határon		
+Luk 19:25|19:26	nincs eltolódás ezen a határon		„És ő monda:” csak a Károliban
+Luk 19:26|19:27	nincs eltolódás ezen a határon		
+Luk 20:13|20:14	nincs eltolódás ezen a határon		
+Luk 20:29|20:30	nincs eltolódás ezen a határon		
+Luk 20:30|20:31	nincs eltolódás ezen a határon		
+Luk 20:34|20:35	nincs eltolódás ezen a határon		
+Luk 22:26|22:27	nincs eltolódás ezen a határon		
+Luk 22:63|22:64	nincs eltolódás ezen a határon		
+Luk 22:66|22:67	eltolódás	U11	
+Luk 23:18|23:19	nincs eltolódás ezen a határon		
+Luk 23:19|23:20	nincs eltolódás ezen a határon		
+Luk 23:24|23:25	nincs eltolódás ezen a határon		
+Luk 23:55|23:56	nincs eltolódás ezen a határon		
+Luk 23:56|24:1	nincs eltolódás ezen a határon		
+Luk 24:17|24:18	nincs eltolódás ezen a határon		
+Luk 24:33|24:34	nincs eltolódás ezen a határon		
+Luk 24:35|24:36	nincs eltolódás ezen a határon		
+Ján 1:16|1:17	nincs eltolódás ezen a határon		
+Ján 1:32|1:33	nincs eltolódás ezen a határon		
+Ján 1:37|1:38	nincs eltolódás ezen a határon		innen lefelé a számozás elcsúszik
+Ján 1:38|1:39	eltolódás	U12	
+Ján 1:39|1:40	eltolódás	U13	
+Ján 1:40|1:41	eltolódás	U14	
+Ján 1:41|1:42	eltolódás	U15	
+Ján 1:42|1:43	eltolódás	U16	
+Ján 1:43|1:44	eltolódás	U17	
+Ján 1:44|1:45	eltolódás	U18	
+Ján 1:45|1:46	eltolódás	U19	
+Ján 1:46|1:47	eltolódás	U20	
+Ján 1:47|1:48	eltolódás	U21	
+Ján 1:48|1:49	eltolódás	U22	
+Ján 1:49|1:50	eltolódás	U23	
+Ján 1:50|1:51	eltolódás	U24	
+Ján 1:51|2:1	nincs eltolódás ezen a határon		
+Ján 2:1|2:2	nincs eltolódás ezen a határon		
+Ján 2:3|2:4	nincs eltolódás ezen a határon		
+Ján 2:7|2:8	nincs eltolódás ezen a határon		
+Ján 2:8|2:9	nincs eltolódás ezen a határon		
+Ján 3:15|3:16	nincs eltolódás ezen a határon		
+Ján 4:13|4:14	nincs eltolódás ezen a határon		
+Ján 4:29|4:30	nincs eltolódás ezen a határon		
+Ján 4:30|4:31	nincs eltolódás ezen a határon		
+Ján 5:3|5:4	nincs eltolódás ezen a határon		
+Ján 5:11|5:12	nincs eltolódás ezen a határon		
+Ján 5:28|5:29	nincs eltolódás ezen a határon		
+Ján 5:43|5:44	nincs eltolódás ezen a határon		
+Ján 6:31|6:32	nincs eltolódás ezen a határon		
+Ján 6:39|6:40	nincs eltolódás ezen a határon		
+Ján 6:63|6:64	nincs eltolódás ezen a határon		
+Ján 7:15|7:16	nincs eltolódás ezen a határon		
+Ján 8:6|8:7	nincs eltolódás ezen a határon		
+Ján 8:10|8:11	nincs eltolódás ezen a határon		
+Ján 8:27|8:28	nincs eltolódás ezen a határon		
+Ján 8:39|8:40	nincs eltolódás ezen a határon		
+Ján 8:41|8:42	nincs eltolódás ezen a határon		
+Ján 8:45|8:46	nincs eltolódás ezen a határon		
+Ján 8:48|8:49	nincs eltolódás ezen a határon		
+Ján 8:59|9:1	nincs eltolódás ezen a határon		
+Ján 10:1|10:2	nincs eltolódás ezen a határon		
+Ján 10:2|10:3	nincs eltolódás ezen a határon		
+Ján 11:1|11:2	nincs eltolódás ezen a határon		
+Ján 11:9|11:10	nincs eltolódás ezen a határon		
+Ján 11:25|11:26	nincs eltolódás ezen a határon		
+Ján 11:26|11:27	nincs eltolódás ezen a határon		
+Ján 11:31|11:32	nincs eltolódás ezen a határon		
+Ján 11:34|11:35	nincs eltolódás ezen a határon		
+Ján 11:35|11:36	nincs eltolódás ezen a határon		
+Ján 11:39|11:40	nincs eltolódás ezen a határon		
+Ján 11:55|11:56	nincs eltolódás ezen a határon		
+Ján 12:35|12:36	nincs eltolódás ezen a határon		
+Ján 13:28|13:29	nincs eltolódás ezen a határon		
+Ján 13:31|13:32	nincs eltolódás ezen a határon		
+Ján 14:3|14:4	nincs eltolódás ezen a határon		
+Ján 14:10|14:11	nincs eltolódás ezen a határon		
+Ján 14:11|14:12	nincs eltolódás ezen a határon		
+Ján 16:17|16:18	nincs eltolódás ezen a határon		
+Ján 16:27|16:28	nincs eltolódás ezen a határon		
+Ján 16:28|16:29	nincs eltolódás ezen a határon		
+Ján 17:10|17:11	nincs eltolódás ezen a határon		
+Ján 19:2|19:3	nincs eltolódás ezen a határon		
+Ján 19:3|19:4	nincs eltolódás ezen a határon		
+Ján 19:10|19:11	nincs eltolódás ezen a határon		
+Ján 19:23|19:24	nincs eltolódás ezen a határon		
+Ján 19:26|19:27	nincs eltolódás ezen a határon		
+Ján 19:27|19:28	nincs eltolódás ezen a határon		
+Ján 20:6|20:7	nincs eltolódás ezen a határon		
+Ján 20:16|20:17	nincs eltolódás ezen a határon		
+Ján 20:19|20:20	nincs eltolódás ezen a határon		
+Ján 20:26|20:27	nincs eltolódás ezen a határon		
+Ján 21:8|21:9	nincs eltolódás ezen a határon		
+Ján 21:16|21:17	nincs eltolódás ezen a határon		
+ApCsel 1:5|1:6	nincs eltolódás ezen a határon		
+ApCsel 2:13|2:14	nincs eltolódás ezen a határon		
+ApCsel 3:2|3:3	nincs eltolódás ezen a határon		
+ApCsel 4:4|4:5	nincs eltolódás ezen a határon		
+ApCsel 4:5|4:6	eltolódás	U25	
+ApCsel 4:6|4:7	nincs eltolódás ezen a határon		
+ApCsel 4:13|4:14	nincs eltolódás ezen a határon		
+ApCsel 4:15|4:16	eltolódás	U26	
+ApCsel 4:35|4:36	nincs eltolódás ezen a határon		
+ApCsel 4:36|4:37	nincs eltolódás ezen a határon		
+ApCsel 7:23|7:24	nincs eltolódás ezen a határon		
+ApCsel 8:7|8:8	nincs eltolódás ezen a határon		
+ApCsel 8:10|8:11	nincs eltolódás ezen a határon		
+ApCsel 9:30|9:31	nincs eltolódás ezen a határon		
+ApCsel 9:31|9:32	nincs eltolódás ezen a határon		
+ApCsel 9:40|9:41	nincs eltolódás ezen a határon		
+ApCsel 10:1|10:2	nincs eltolódás ezen a határon		
+ApCsel 10:36|10:37	nincs eltolódás ezen a határon		
+ApCsel 11:5|11:6	nincs eltolódás ezen a határon		
+ApCsel 11:18|11:19	nincs eltolódás ezen a határon		
+ApCsel 11:24|11:25	nincs eltolódás ezen a határon		
+ApCsel 11:25|11:26	eltolódás	U27	
+ApCsel 11:26|11:27	nincs eltolódás ezen a határon		
+ApCsel 12:3|12:4	nincs eltolódás ezen a határon		
+ApCsel 12:10|12:11	nincs eltolódás ezen a határon		
+ApCsel 13:5|13:6	nincs eltolódás ezen a határon		
+ApCsel 13:24|13:25	nincs eltolódás ezen a határon		
+ApCsel 13:31|13:32	nincs eltolódás ezen a határon		
+ApCsel 13:32|13:33	eltolódás	U28	
+ApCsel 13:33|13:34	nincs eltolódás ezen a határon		
+ApCsel 14:1|14:2	nincs eltolódás ezen a határon		
+ApCsel 14:12|14:13	nincs eltolódás ezen a határon		
+ApCsel 14:18|14:19	nincs eltolódás ezen a határon		
+ApCsel 14:19|14:20	nincs eltolódás ezen a határon		
+ApCsel 15:33|15:34	nincs eltolódás ezen a határon		
+ApCsel 15:34|15:35	nincs eltolódás ezen a határon		
+ApCsel 15:38|15:39	nincs eltolódás ezen a határon		
+ApCsel 16:11|16:12	nincs eltolódás ezen a határon		
+ApCsel 16:22|16:23	nincs eltolódás ezen a határon		
+ApCsel 16:23|16:24	nincs eltolódás ezen a határon		
+ApCsel 16:34|16:35	nincs eltolódás ezen a határon		
+ApCsel 17:14|17:15	nincs eltolódás ezen a határon		
+ApCsel 17:17|17:18	nincs eltolódás ezen a határon		
+ApCsel 17:22|17:23	nincs eltolódás ezen a határon		
+ApCsel 19:6|19:7	nincs eltolódás ezen a határon		
+ApCsel 19:7|19:8	nincs eltolódás ezen a határon		
+ApCsel 19:13|19:14	nincs eltolódás ezen a határon		
+ApCsel 19:26|19:27	nincs eltolódás ezen a határon		
+ApCsel 19:39|19:40	nincs eltolódás ezen a határon		
+ApCsel 19:40|19:41	eltolódás	U29	
+ApCsel 19:41|20:1	nincs eltolódás ezen a határon		a 19:41 csak a KJV-ben; l. a 19:40|19:41 sort
+ApCsel 21:2|21:3	nincs eltolódás ezen a határon		
+ApCsel 21:20|21:21	nincs eltolódás ezen a határon		
+ApCsel 21:21|21:22	nincs eltolódás ezen a határon		
+ApCsel 21:22|21:23	nincs eltolódás ezen a határon		
+ApCsel 22:18|22:19	nincs eltolódás ezen a határon		
+ApCsel 22:30|23:1	nincs eltolódás ezen a határon		
+ApCsel 23:18|23:19	nincs eltolódás ezen a határon		
+ApCsel 23:28|23:29	nincs eltolódás ezen a határon		
+ApCsel 24:1|24:2	nincs eltolódás ezen a határon		
+ApCsel 24:2|24:3	eltolódás	U30	
+ApCsel 24:3|24:4	nincs eltolódás ezen a határon		
+ApCsel 25:2|25:3	nincs eltolódás ezen a határon		
+ApCsel 25:7|25:8	nincs eltolódás ezen a határon		
+ApCsel 25:9|25:10	nincs eltolódás ezen a határon		
+ApCsel 25:14|25:15	nincs eltolódás ezen a határon		
+ApCsel 26:24|26:25	nincs eltolódás ezen a határon		
+ApCsel 26:28|26:29	nincs eltolódás ezen a határon		
+ApCsel 26:30|26:31	nincs eltolódás ezen a határon		
+ApCsel 26:32|27:1	nincs eltolódás ezen a határon		
+ApCsel 27:1|27:2	nincs eltolódás ezen a határon		
+ApCsel 27:5|27:6	nincs eltolódás ezen a határon		
+ApCsel 27:7|27:8	nincs eltolódás ezen a határon		
+ApCsel 27:20|27:21	nincs eltolódás ezen a határon		
+ApCsel 27:29|27:30	nincs eltolódás ezen a határon		
+ApCsel 27:33|27:34	nincs eltolódás ezen a határon		
+ApCsel 27:35|27:36	nincs eltolódás ezen a határon		
+ApCsel 27:38|27:39	nincs eltolódás ezen a határon		
+ApCsel 27:39|27:40	nincs eltolódás ezen a határon		
+ApCsel 28:4|28:5	nincs eltolódás ezen a határon		
+ApCsel 28:5|28:6	nincs eltolódás ezen a határon		
+ApCsel 28:23|28:24	nincs eltolódás ezen a határon		
+ApCsel 28:25|28:26	eltolódás	U31	
+ApCsel 28:26|28:27	nincs eltolódás ezen a határon		
+Róm 1:2|1:3	nincs eltolódás ezen a határon		
+Róm 1:3|1:4	eltolódás	U32	
+Róm 1:4|1:5	nincs eltolódás ezen a határon		
+Róm 1:9|1:10	eltolódás	U33	
+Róm 1:10|1:11	nincs eltolódás ezen a határon		
+Róm 1:19|1:20	nincs eltolódás ezen a határon		
+Róm 1:20|1:21	nincs eltolódás ezen a határon		
+Róm 1:29|1:30	eltolódás	U34	
+Róm 2:2|2:3	nincs eltolódás ezen a határon		
+Róm 2:14|2:15	nincs eltolódás ezen a határon		
+Róm 2:21|2:22	nincs eltolódás ezen a határon		
+Róm 2:22|2:23	nincs eltolódás ezen a határon		
+Róm 3:25|3:26	eltolódás	U35	
+Róm 3:27|3:28	nincs eltolódás ezen a határon		
+Róm 3:29|3:30	nincs eltolódás ezen a határon		
+Róm 3:30|3:31	eltolódás	U36	
+Róm 3:31|4:1	nincs eltolódás ezen a határon		a 3:31 csak a KJV-ben; l. a 3:30|3:31 sort
+Róm 4:1|4:2	nincs eltolódás ezen a határon		
+Róm 4:9|4:10	nincs eltolódás ezen a határon		
+Róm 4:11|4:12	nincs eltolódás ezen a határon		
+Róm 4:24|4:25	nincs eltolódás ezen a határon		
+Róm 5:3|5:4	nincs eltolódás ezen a határon		
+Róm 5:9|5:10	nincs eltolódás ezen a határon		
+Róm 6:3|6:4	nincs eltolódás ezen a határon		
+Róm 7:2|7:3	nincs eltolódás ezen a határon		
+Róm 7:9|7:10	eltolódás	U37	
+Róm 7:15|7:16	nincs eltolódás ezen a határon		
+Róm 7:18|7:19	nincs eltolódás ezen a határon		
+Róm 8:5|8:6	nincs eltolódás ezen a határon		
+Róm 8:20|8:21	eltolódás	U38	
+Róm 8:21|8:22	nincs eltolódás ezen a határon		
+Róm 8:24|8:25	nincs eltolódás ezen a határon		
+Róm 8:37|8:38	nincs eltolódás ezen a határon		
+Róm 8:38|8:39	eltolódás	U39	
+Róm 8:39|9:1	nincs eltolódás ezen a határon		a 8:39 csak a KJV-ben; l. a 8:38|8:39 sort
+Róm 9:7|9:8	nincs eltolódás ezen a határon		
+Róm 9:8|9:9	nincs eltolódás ezen a határon		
+Róm 9:11|9:12	nincs eltolódás ezen a határon		
+Róm 9:22|9:23	nincs eltolódás ezen a határon		
+Róm 9:23|9:24	nincs eltolódás ezen a határon		„mit szólhatsz ellene?” csak a Károliban
+Róm 10:1|10:2	nincs eltolódás ezen a határon		
+Róm 10:6|10:7	nincs eltolódás ezen a határon		
+Róm 10:12|10:13	nincs eltolódás ezen a határon		
+Róm 11:22|11:23	nincs eltolódás ezen a határon		
+Róm 13:1|13:2	nincs eltolódás ezen a határon		
+Róm 13:9|13:10	nincs eltolódás ezen a határon		
+Róm 14:2|14:3	nincs eltolódás ezen a határon		
+Róm 14:22|14:23	nincs eltolódás ezen a határon		
+Róm 15:11|15:12	nincs eltolódás ezen a határon		
+Róm 15:23|15:24	nincs eltolódás ezen a határon		
+Róm 16:7|16:8	nincs eltolódás ezen a határon		
+Róm 16:8|16:9	nincs eltolódás ezen a határon		
+Róm 16:9|16:10	nincs eltolódás ezen a határon		
+Róm 16:10|16:11	nincs eltolódás ezen a határon		
+Róm 16:17|16:18	nincs eltolódás ezen a határon		
+Róm 16:26|16:27	nincs eltolódás ezen a határon		
+1Kor 1:16|1:17	nincs eltolódás ezen a határon		
+1Kor 3:6|3:7	nincs eltolódás ezen a határon		
+1Kor 3:21|3:22	nincs eltolódás ezen a határon		
+1Kor 3:22|3:23	eltolódás	U40	
+1Kor 3:23|4:1	nincs eltolódás ezen a határon		a 3:23 csak a KJV-ben; l. a 3:22|3:23 sort
+1Kor 4:1|4:2	nincs eltolódás ezen a határon		
+1Kor 4:3|4:4	nincs eltolódás ezen a határon		
+1Kor 4:12|4:13	nincs eltolódás ezen a határon		
+1Kor 4:13|4:14	nincs eltolódás ezen a határon		
+1Kor 6:13|6:14	nincs eltolódás ezen a határon		
+1Kor 7:9|7:10	nincs eltolódás ezen a határon		
+1Kor 7:10|7:11	nincs eltolódás ezen a határon		
+1Kor 7:12|7:13	nincs eltolódás ezen a határon		
+1Kor 7:33|7:34	nincs eltolódás ezen a határon		
+1Kor 8:9|8:10	nincs eltolódás ezen a határon		
+1Kor 9:24|9:25	nincs eltolódás ezen a határon		
+1Kor 10:19|10:20	nincs eltolódás ezen a határon		
+1Kor 10:24|10:25	nincs eltolódás ezen a határon		
+1Kor 10:28|10:29	nincs eltolódás ezen a határon		
+1Kor 11:6|11:7	nincs eltolódás ezen a határon		
+1Kor 11:20|11:21	nincs eltolódás ezen a határon		
+1Kor 11:21|11:22	nincs eltolódás ezen a határon		
+1Kor 12:23|12:24	nincs eltolódás ezen a határon		
+1Kor 12:29|12:30	nincs eltolódás ezen a határon		
+1Kor 12:30|12:31	nincs eltolódás ezen a határon		
+1Kor 14:9|14:10	nincs eltolódás ezen a határon		
+1Kor 14:37|14:38	nincs eltolódás ezen a határon		
+1Kor 14:38|14:39	nincs eltolódás ezen a határon		
+1Kor 15:6|15:7	nincs eltolódás ezen a határon		
+1Kor 15:12|15:13	nincs eltolódás ezen a határon		
+1Kor 15:13|15:14	nincs eltolódás ezen a határon		
+1Kor 15:15|15:16	nincs eltolódás ezen a határon		
+1Kor 15:23|15:24	nincs eltolódás ezen a határon		
+1Kor 15:27|15:28	nincs eltolódás ezen a határon		
+1Kor 15:34|15:35	nincs eltolódás ezen a határon		
+1Kor 15:36|15:37	nincs eltolódás ezen a határon		
+1Kor 15:43|15:44	nincs eltolódás ezen a határon		
+1Kor 15:45|15:46	nincs eltolódás ezen a határon		
+1Kor 15:46|15:47	nincs eltolódás ezen a határon		
+1Kor 15:53|15:54	nincs eltolódás ezen a határon		
+1Kor 16:21|16:22	nincs eltolódás ezen a határon		
+1Kor 16:22|16:23	nincs eltolódás ezen a határon		
+1Kor 16:23|16:24	nincs eltolódás ezen a határon		
+2Kor 1:6|1:7	eltolódás	U41	
+2Kor 1:12|1:13	nincs eltolódás ezen a határon		
+2Kor 1:18|1:19	nincs eltolódás ezen a határon		
+2Kor 2:2|2:3	nincs eltolódás ezen a határon		
+2Kor 2:9|2:10	nincs eltolódás ezen a határon		
+2Kor 2:10|2:11	eltolódás	U42	
+2Kor 2:11|2:12	nincs eltolódás ezen a határon		
+2Kor 2:12|2:13	eltolódás	U43	
+2Kor 2:13|2:14	nincs eltolódás ezen a határon		
+2Kor 3:14|3:15	nincs eltolódás ezen a határon		
+2Kor 3:15|3:16	nincs eltolódás ezen a határon		
+2Kor 3:16|3:17	nincs eltolódás ezen a határon		
+2Kor 5:12|5:13	nincs eltolódás ezen a határon		
+2Kor 5:13|5:14	nincs eltolódás ezen a határon		
+2Kor 5:14|5:15	eltolódás	U44	
+2Kor 5:15|5:16	nincs eltolódás ezen a határon		
+2Kor 5:21|6:1	nincs eltolódás ezen a határon		
+2Kor 7:9|7:10	nincs eltolódás ezen a határon		
+2Kor 8:7|8:8	nincs eltolódás ezen a határon		
+2Kor 8:12|8:13	nincs eltolódás ezen a határon		
+2Kor 8:13|8:14	eltolódás	U45	
+2Kor 8:14|8:15	nincs eltolódás ezen a határon		
+2Kor 8:19|8:20	nincs eltolódás ezen a határon		
+2Kor 10:1|10:2	nincs eltolódás ezen a határon		
+2Kor 10:2|10:3	nincs eltolódás ezen a határon		
+2Kor 10:13|10:14	nincs eltolódás ezen a határon		
+2Kor 11:7|11:8	nincs eltolódás ezen a határon		
+2Kor 11:8|11:9	eltolódás	U46	
+2Kor 11:9|11:10	nincs eltolódás ezen a határon		
+2Kor 12:2|12:3	nincs eltolódás ezen a határon		
+2Kor 12:9|12:10	nincs eltolódás ezen a határon		
+2Kor 13:11|13:12	nincs eltolódás ezen a határon		
+2Kor 13:12|13:13	eltolódás	U47	
+2Kor 13:13|13:14	eltolódás	U48	
+Gal 3:11|3:12	nincs eltolódás ezen a határon		
+Gal 3:16|3:17	nincs eltolódás ezen a határon		
+Gal 3:18|3:19	nincs eltolódás ezen a határon		
+Gal 3:20|3:21	nincs eltolódás ezen a határon		
+Gal 3:22|3:23	nincs eltolódás ezen a határon		
+Gal 3:23|3:24	nincs eltolódás ezen a határon		
+Gal 4:16|4:17	nincs eltolódás ezen a határon		
+Gal 4:24|4:25	nincs eltolódás ezen a határon		
+Gal 4:30|4:31	nincs eltolódás ezen a határon		
+Gal 5:22|5:23	eltolódás	U49	
+Gal 6:17|6:18	nincs eltolódás ezen a határon		
+Ef 1:10|1:11	eltolódás	U50	
+Ef 3:16|3:17	nincs eltolódás ezen a határon		
+Ef 3:17|3:18	eltolódás	U51	
+Ef 3:18|3:19	nincs eltolódás ezen a határon		
+Ef 4:18|4:19	nincs eltolódás ezen a határon		
+Ef 5:24|5:25	nincs eltolódás ezen a határon		
+Ef 6:7|6:8	nincs eltolódás ezen a határon		
+Ef 6:8|6:9	nincs eltolódás ezen a határon		
+Ef 6:13|6:14	nincs eltolódás ezen a határon		
+Ef 6:23|6:24	nincs eltolódás ezen a határon		
+Fil 1:15|1:16	nincs eltolódás ezen a határon		
+Fil 1:23|1:24	nincs eltolódás ezen a határon		
+Fil 3:12|3:13	nincs eltolódás ezen a határon		
+Fil 3:13|3:14	eltolódás	U52	
+Fil 3:14|3:15	nincs eltolódás ezen a határon		
+Fil 4:1|4:2	nincs eltolódás ezen a határon		
+Fil 4:2|4:3	nincs eltolódás ezen a határon		
+Fil 4:22|4:23	nincs eltolódás ezen a határon		
+Kol 1:16|1:17	nincs eltolódás ezen a határon		
+Kol 1:17|1:18	nincs eltolódás ezen a határon		
+Kol 2:13|2:14	nincs eltolódás ezen a határon		
+Kol 2:14|2:15	nincs eltolódás ezen a határon		
+Kol 3:1|3:2	nincs eltolódás ezen a határon		
+Kol 3:18|3:19	nincs eltolódás ezen a határon		
+Kol 4:17|4:18	nincs eltolódás ezen a határon		
+1Thessz 1:7|1:8	nincs eltolódás ezen a határon		
+1Thessz 2:19|2:20	nincs eltolódás ezen a határon		
+1Thessz 2:20|3:1	nincs eltolódás ezen a határon		
+1Thessz 3:4|3:5	nincs eltolódás ezen a határon		
+1Thessz 3:6|3:7	nincs eltolódás ezen a határon		
+1Thessz 5:27|5:28	nincs eltolódás ezen a határon		
+2Thessz 1:4|1:5	nincs eltolódás ezen a határon		
+2Thessz 2:8|2:9	nincs eltolódás ezen a határon		
+2Thessz 3:17|3:18	nincs eltolódás ezen a határon		
+1Tim 1:9|1:10	nincs eltolódás ezen a határon		
+1Tim 1:10|1:11	nincs eltolódás ezen a határon		
+1Tim 2:2|2:3	nincs eltolódás ezen a határon		
+1Tim 3:5|3:6	nincs eltolódás ezen a határon		
+1Tim 3:12|3:13	nincs eltolódás ezen a határon		
+1Tim 3:16|4:1	nincs eltolódás ezen a határon		
+1Tim 4:6|4:7	nincs eltolódás ezen a határon		
+1Tim 4:8|4:9	nincs eltolódás ezen a határon		
+1Tim 5:2|5:3	nincs eltolódás ezen a határon		
+1Tim 5:5|5:6	nincs eltolódás ezen a határon		
+1Tim 5:6|5:7	nincs eltolódás ezen a határon		
+1Tim 5:21|5:22	nincs eltolódás ezen a határon		
+1Tim 6:20|6:21	nincs eltolódás ezen a határon		
+2Tim 2:14|2:15	nincs eltolódás ezen a határon		
+2Tim 3:11|3:12	nincs eltolódás ezen a határon		
+2Tim 4:13|4:14	nincs eltolódás ezen a határon		
+2Tim 4:16|4:17	nincs eltolódás ezen a határon		
+2Tim 4:21|4:22	nincs eltolódás ezen a határon		
+Tit 1:2|1:3	nincs eltolódás ezen a határon		
+Tit 1:3|1:4	eltolódás	U53	
+Tit 1:4|1:5	nincs eltolódás ezen a határon		
+Tit 2:7|2:8	nincs eltolódás ezen a határon		
+Tit 2:9|2:10	nincs eltolódás ezen a határon		
+Tit 3:14|3:15	nincs eltolódás ezen a határon		
+Filem 1:12|1:13	nincs eltolódás ezen a határon		
+Filem 1:18|1:19	nincs eltolódás ezen a határon		
+Filem 1:24|1:25	nincs eltolódás ezen a határon		
+Zsid 1:1|1:2	eltolódás	U54	
+Zsid 1:2|1:3	nincs eltolódás ezen a határon		
+Zsid 1:5|1:6	nincs eltolódás ezen a határon		
+Zsid 1:7|1:8	nincs eltolódás ezen a határon		
+Zsid 1:11|1:12	nincs eltolódás ezen a határon		
+Zsid 2:9|2:10	nincs eltolódás ezen a határon		
+Zsid 6:18|6:19	nincs eltolódás ezen a határon		
+Zsid 7:20|7:21	eltolódás	U55	
+Zsid 7:28|8:1	nincs eltolódás ezen a határon		
+Zsid 8:9|8:10	nincs eltolódás ezen a határon		
+Zsid 9:2|9:3	nincs eltolódás ezen a határon		
+Zsid 9:16|9:17	nincs eltolódás ezen a határon		
+Zsid 9:17|9:18	nincs eltolódás ezen a határon		
+Zsid 10:2|10:3	nincs eltolódás ezen a határon		
+Zsid 10:3|10:4	nincs eltolódás ezen a határon		
+Zsid 10:7|10:8	nincs eltolódás ezen a határon		
+Zsid 10:16|10:17	nincs eltolódás ezen a határon		„Azután így szól:” csak a Károliban
+Zsid 10:17|10:18	nincs eltolódás ezen a határon		
+Zsid 10:21|10:22	nincs eltolódás ezen a határon		
+Zsid 10:22|10:23	eltolódás	U56	
+Zsid 10:23|10:24	nincs eltolódás ezen a határon		
+Zsid 11:21|11:22	nincs eltolódás ezen a határon		
+Zsid 11:34|11:35	nincs eltolódás ezen a határon		
+Zsid 12:17|12:18	nincs eltolódás ezen a határon		
+Zsid 12:25|12:26	nincs eltolódás ezen a határon		
+Zsid 12:26|12:27	nincs eltolódás ezen a határon		
+Zsid 13:8|13:9	nincs eltolódás ezen a határon		
+Zsid 13:9|13:10	nincs eltolódás ezen a határon		
+Zsid 13:24|13:25	nincs eltolódás ezen a határon		
+Jak 1:14|1:15	nincs eltolódás ezen a határon		
+Jak 3:5|3:6	nincs eltolódás ezen a határon		
+Jak 3:15|3:16	nincs eltolódás ezen a határon		
+Jak 4:2|4:3	nincs eltolódás ezen a határon		
+Jak 4:11|4:12	nincs eltolódás ezen a határon		
+Jak 4:14|4:15	nincs eltolódás ezen a határon		
+Jak 5:2|5:3	nincs eltolódás ezen a határon		
+Jak 5:4|5:5	nincs eltolódás ezen a határon		
+1Pét 2:6|2:7	nincs eltolódás ezen a határon		
+1Pét 2:7|2:8	eltolódás	U57	
+1Pét 2:8|2:9	nincs eltolódás ezen a határon		
+1Pét 4:3|4:4	nincs eltolódás ezen a határon		
+1Pét 5:7|5:8	nincs eltolódás ezen a határon		
+1Pét 5:8|5:9	nincs eltolódás ezen a határon		
+1Pét 5:9|5:10	nincs eltolódás ezen a határon		
+1Pét 5:10|5:11	nincs eltolódás ezen a határon		
+2Pét 1:5|1:6	nincs eltolódás ezen a határon		
+2Pét 1:6|1:7	nincs eltolódás ezen a határon		
+2Pét 1:7|1:8	nincs eltolódás ezen a határon		
+1Ján 2:13|2:14	nincs eltolódás ezen a határon		
+1Ján 2:21|2:22	nincs eltolódás ezen a határon		
+1Ján 2:22|2:23	nincs eltolódás ezen a határon		
+1Ján 2:23|2:24	nincs eltolódás ezen a határon		
+1Ján 3:21|3:22	nincs eltolódás ezen a határon		
+1Ján 4:2|4:3	nincs eltolódás ezen a határon		
+1Ján 4:15|4:16	nincs eltolódás ezen a határon		
+1Ján 5:9|5:10	nincs eltolódás ezen a határon		
+1Ján 5:11|5:12	nincs eltolódás ezen a határon		
+1Ján 5:12|5:13	nincs eltolódás ezen a határon		
+1Ján 5:14|5:15	nincs eltolódás ezen a határon		
+1Ján 5:15|5:16	nincs eltolódás ezen a határon		
+3Ján 1:13|1:14	nincs eltolódás ezen a határon		
+3Ján 1:14|1:15	eltolódás	U58	
+Júd 1:19|1:20	nincs eltolódás ezen a határon		
+Júd 1:21|1:22	nincs eltolódás ezen a határon		
+Júd 1:22|1:23	nincs eltolódás ezen a határon		
+Jel 1:8|1:9	nincs eltolódás ezen a határon		
+Jel 1:12|1:13	nincs eltolódás ezen a határon		
+Jel 1:17|1:18	nincs eltolódás ezen a határon		
+Jel 2:2|2:3	nincs eltolódás ezen a határon		
+Jel 2:4|2:5	nincs eltolódás ezen a határon		
+Jel 2:5|2:6	nincs eltolódás ezen a határon		
+Jel 2:14|2:15	nincs eltolódás ezen a határon		
+Jel 2:15|2:16	nincs eltolódás ezen a határon		
+Jel 2:24|2:25	nincs eltolódás ezen a határon		
+Jel 3:20|3:21	nincs eltolódás ezen a határon		
+Jel 5:3|5:4	nincs eltolódás ezen a határon		
+Jel 5:5|5:6	nincs eltolódás ezen a határon		
+Jel 5:13|5:14	nincs eltolódás ezen a határon		
+Jel 8:3|8:4	nincs eltolódás ezen a határon		
+Jel 10:3|10:4	nincs eltolódás ezen a határon		
+Jel 11:17|11:18	nincs eltolódás ezen a határon		
+Jel 12:16|12:17	nincs eltolódás ezen a határon		
+Jel 12:17|12:18	nincs eltolódás ezen a határon		a 12:18 csak a Károliban; l. a 12:18|13:1 sort
+Jel 12:18|13:1	eltolódás	U59	
+Jel 14:8|14:9	nincs eltolódás ezen a határon		
+Jel 14:17|14:18	nincs eltolódás ezen a határon		
+Jel 14:18|14:19	nincs eltolódás ezen a határon		
+Jel 15:3|15:4	nincs eltolódás ezen a határon		
+Jel 16:12|16:13	nincs eltolódás ezen a határon		
+Jel 16:13|16:14	nincs eltolódás ezen a határon		
+Jel 17:7|17:8	nincs eltolódás ezen a határon		
+Jel 17:8|17:9	nincs eltolódás ezen a határon		
+Jel 18:11|18:12	nincs eltolódás ezen a határon		
+Jel 18:15|18:16	nincs eltolódás ezen a határon		
+Jel 18:16|18:17	eltolódás	U60	
+Jel 18:17|18:18	nincs eltolódás ezen a határon		
+Jel 20:2|20:3	nincs eltolódás ezen a határon		
+Jel 20:13|20:14	nincs eltolódás ezen a határon		
+Jel 20:14|20:15	nincs eltolódás ezen a határon		
+Jel 21:5|21:6	nincs eltolódás ezen a határon		
+Jel 22:9|22:10	nincs eltolódás ezen a határon		

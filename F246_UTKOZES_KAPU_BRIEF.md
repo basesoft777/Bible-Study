@@ -7,16 +7,17 @@ fazis: folyamat
 munka: folyamat
 modell: sonnet
 sav: SYSTEMS
-allapot: nem_indult
+allapot: lezarva
 alap: origin/main
 merce_vakfolt: a rendezettség-kapu nem veszi észre, ha két ág ugyanahhoz a kulcshoz eltérő tartalmú sort ír, és a SEMA-töredék nem védi az ágon meglévő sorok közvetlen szerkesztését
 szerkeszto_szava: „mi az oka ennek a sok ütközésnek , nem tudjuk rendezni?” / „Igen, induljon” (2026-12-01, chat)
 ad: a gyorsítótárak és hozzáfűzős naplótáblák kulcs szerint rendezettek és gépileg összefésülhetők, a SEMA-bejegyzés ágonként töredékfájlba megy, így az ágak nem ütköznek ugyanazon a ponton
-kovetkezo: Te: a befogadó PR áttekintése, utána /kovetkezo
+kovetkezo: "lezárva"
 olvas: [eszkozok/dontes_nezet.py, eszkozok/push_elott.py, adat/SEMA.md, konkordancia/BDB_rokon_irasok.tsv]
 ir: [eszkozok/utkozes_osszefesul.py, eszkozok/sema_nezet.py, sema/uj/, naplok/F246_jelentes.md, eszkozok/push_elott.py, eszkozok/ellenorzes/szabalyok.py, .github/workflows/, adat/SEMA.md]
 fugg: []
 nem_fugg: [294]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: Belső munkaszervezés."
 ---
 
 # F246_UTKOZES_KAPU_BRIEF.md — Ütközés-kapu
