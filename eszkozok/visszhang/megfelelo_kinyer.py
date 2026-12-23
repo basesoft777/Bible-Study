@@ -94,8 +94,8 @@ def tabla_ir(sorok):
 
 def versszoveg(forras):
     if forras == 'targum':
-        return {r['igehely']: r['szoveg'] for r in tsv_olvas(os.path.join(GYOKER, 'konkordancia', 'Targum_PD.tsv'))
-                if r['targum'] == 'Onkelos'}
+        return targum_karoli_kulcson({r['igehely']: r['szoveg']
+                                      for r in tsv_olvas(os.path.join(GYOKER, 'konkordancia', 'Targum_PD.tsv'))})
     if forras == 'vulgata':
         szov = {r['igehely']: r['szoveg']
                 for r in tsv_olvas(os.path.join(GYOKER, 'konkordancia', 'Vulgata_Clementina.tsv'))}
@@ -119,6 +119,37 @@ def vulgata_karoli_kulcson(szov):
         if p:
             kk = '%s %d:%d' % p
             ki[kk] = ki[kk] + ' ' + v if kk in ki else v   # két latin vers egy Károli-versben (Zsolt 10:1–2 = 11:1)
+    return ki
+
+
+# A Tízparancsolat a Targum_PD-ben: négy parancs („ne ölj” … „ne tégy hamis tanúságot”) egyetlen versben áll, a fejezet
+# többi verse ezért hárommal kisebb számú. {(könyv, fejezet): az összevont vers száma}
+TARGUM_TIZPARANCSOLAT = {('2Móz', 20): 13, ('5Móz', 5): 17}
+# Kihagyott Károli-fejezet: a Karoli_versmegfeleltetes.tsv `igehely_mt` oszlopa az Ézs 9-ben egy verssel eltolt (a Károli
+# 9:1 az MT 8:23), ezért itt a szomszéd vers szövege állna; az adat javításáig (N-F146a) a fejezet szöveg nélkül marad.
+TARGUM_KIHAGYOTT = {('Ézs', 9)}
+
+
+def targum_karoli_kulcson(szov):
+    """A Targum-tábla (`Targum_PD.tsv`: magyar könyvnév, de a forrás, azaz a héber szöveg számozása) a Károli-kulcson
+    (N181): a leképezés a `f17/macula_kk.karoli_mt_terkep`, a két kivétel fent. Több MT-vers szóközzel fűzve; a pár
+    nélküli vers kimarad. Hat Károli-vers (1Móz 5:31, 50:22; 2Móz 35:15, 37:13; 5Móz 23:24, 23:25) a térkép latin/görög
+    összevonása miatt egy másik vers szövegét is megkapja (naplok/MEGFELELO_KINYER/jelentes.md, „Code-review”)."""
+    from f17 import macula_kk as KK
+    mt_versek = {}
+    for k in szov:
+        konyv, _, hely = k.rpartition(' ')
+        f, _, v = hely.partition(':')
+        mt_versek.setdefault(konyv, set()).add((int(f), int(v)))
+    ki = {}
+    for (konyv, f, v), ertek in KK.karoli_mt_terkep(mt_versek)[0].items():
+        if konyv not in mt_versek or (konyv, f) in TARGUM_KIHAGYOTT:
+            continue
+        kezdet = TARGUM_TIZPARANCSOLAT.get((konyv, f))
+        parok = [(f, max(kezdet, v - 3))] if kezdet and v >= kezdet else ertek['mt']
+        reszek = [szov[k] for k in ('%s %d:%d' % (konyv, mf, mv) for mf, mv in parok) if k in szov]
+        if reszek:
+            ki['%s %d:%d' % (konyv, f, v)] = ' '.join(reszek)
     return ki
 
 

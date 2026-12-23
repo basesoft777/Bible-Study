@@ -9,7 +9,7 @@ eszkozok/teszt_visszhang.py -- F176 (VISSZHANG_ADAT) tesztek:
   * az ot visszhang-tabla szerkezete: oszlopszam, igehely-forma, a README tetelszama egyezik a sorszammal,
     a THGNT-szoveg nem szerepel, a Vulgata-lábjegyzet nem szerepel, a HAMART-001 elso futasanak elvart eredmenye.
     (A tablateszteket csak akkor futtatja, ha a tablak a repoban megvannak.)
-  * N183: a megfelelo_kinyer.py lxx a kezi es a modell LXX-sort meghagyja.
+  * N181/N183: a megfelelo_kinyer.py a kezi es a modell LXX-sort meghagyja, a Targum versszovege Karoli-kulcson all.
 
     python eszkozok/teszt_visszhang.py
 """
@@ -360,15 +360,21 @@ class Szamozas(unittest.TestCase):
 
 class MegfeleloKinyero(unittest.TestCase):
     """N183: a `megfelelo_kinyer.py lxx` a második kézzel ellenőrzött LXX-sorokat (kezi, modell) meghagyja.
-    A kinyerő a valódi táblát csak olvassa: a `tabla_ir` elfogóra cserélve."""
+    N181: a Targum versszövege (Onkelos és Jonatan) a Károli-kulcson áll, ezért a tábla minden alakos Targum-sora
+    gépileg egyezik. A kinyerő a valódi táblát csak olvassa: a `tabla_ir` elfogóra cserélve."""
 
     MOTIVUMOK = ('HAMART-001', 'ISTENTISZT-001', 'TEREMT-001')
+    # Károli-vers -> a Targum_PD.tsv (forrás-, azaz MT-számozású) kulcsa
+    KULCSPAROK = {'Jóel 2:32': 'Jóel 3:5', 'Jóel 3:5': 'Jóel 4:5', '1Móz 31:55': '1Móz 32:1', 'Mal 4:1': 'Mal 3:19',
+                  '2Móz 20:17': '2Móz 20:14', '2Móz 20:26': '2Móz 20:23', '5Móz 5:33': '5Móz 5:30'}
 
     @classmethod
     def setUpClass(cls):
         import megfelelo_kinyer as MK
         cls.MK = MK
         cls.tabla = MK.tsv_olvas(MK.TABLA)
+        cls.targum = MK.versszoveg('targum')
+        cls.nyers = {r['igehely']: r['szoveg'] for r in MK.tsv_olvas(os.path.join(KONK, 'Targum_PD.tsv'))}
 
     def _lxx_kimenet(self, motivum):
         import types
@@ -381,6 +387,10 @@ class MegfeleloKinyero(unittest.TestCase):
         self.assertEqual(len(elfogott), 1)
         return elfogott[0]
 
+    def _nem_egyezo(self, sorok, szov):
+        return ['%s %s: %s' % (r['motivum'], r['igehely'], r['alak']) for r in sorok
+                if not self.MK.gepi_egyezik(r['alak'], self.MK.kanon(szov.get(r['igehely'], '')), self.MK.kanon)]
+
     def test_lxx_az_orzott_sort_meghagyja(self):
         for motivum in self.MOTIVUMOK:
             with self.subTest(motivum=motivum):
@@ -392,6 +402,34 @@ class MegfeleloKinyero(unittest.TestCase):
                 kettos = sorted({k for k in kulcsok if kulcsok.count(k) > 1})
                 valtozott = [r['strong'] + ' ' + r['igehely'] for r in orzott if r not in ki]
                 self.assertEqual((valtozott, kettos), ([], []))
+
+    def test_targum_minden_alakos_sora_egyezik(self):
+        sorok = [r for r in self.tabla if r['forras'] == 'targum' and r['alak'].strip()]
+        self.assertTrue(sorok)
+        self.assertEqual(self._nem_egyezo(sorok, self.targum), [])
+
+    def test_targum_karoli_kulcsparok(self):
+        for karoli, forras in self.KULCSPAROK.items():
+            with self.subTest(karoli=karoli):
+                self.assertTrue(self.nyers[forras])
+                self.assertEqual(self.targum.get(karoli), self.nyers[forras])
+
+    def test_targum_hianyzo_versek(self):
+        """Szöveg nélkül csak az Ézs 9 (a versmegfeleltetés eltolt, N-F146a) és a Zak 3:2 (nincs MT-párja) marad."""
+        konyvek = {k.rpartition(' ')[0] for k in self.nyers}
+        karoli = {r['Igehely'] for r in olvas('Karoli_1908.tsv')[1] if r['Igehely'].rpartition(' ')[0] in konyvek}
+        ezs9 = {k for k in karoli if k.startswith('Ézs 9:')}
+        self.assertTrue(ezs9)
+        self.assertEqual({k for k in self.targum if k.startswith('Ézs 9:')}, set())
+        elter = (karoli - set(self.targum)) ^ (ezs9 | {'Zak 3:2'})
+        self.assertEqual((len(elter), sorted(elter)[:10]), (0, []))
+        self.assertEqual(sorted(set(self.targum) - karoli)[:10], [])
+
+    def test_vulgata_zsolt_116_egyezik(self):
+        helyek = {'Zsolt 116:4', 'Zsolt 116:13', 'Zsolt 116:17'}
+        sorok = [r for r in self.tabla if r['forras'] == 'vulgata' and r['igehely'] in helyek]
+        self.assertEqual({r['igehely'] for r in sorok}, helyek)
+        self.assertEqual(self._nem_egyezo(sorok, self.MK.versszoveg('vulgata')), [])
 
 
 if __name__ == '__main__':
