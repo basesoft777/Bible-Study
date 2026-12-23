@@ -35,20 +35,34 @@ A korábbi verziósorok változatlanok. A törölt részre mutató „lásd …�
 - `lekerdez.py scan H6718 --szakasz "Jób 39:3"` (a *cajid* ott áll): `scope=range:Jób 39:3 | forras=TAHOT_kivonat.tsv | strong=H6718 | n=1 | ts=2026-12-23T17:10Z`
 - `lekerdez.py scan H6718 --szakasz "Jób 38:41"`: `scope=range:Jób 38:41 | forras=TAHOT_kivonat.tsv | strong=H6718 | n=0 | ts=2026-12-23T17:08Z`
 - `lekerdez.py karoli "1Móz 46:27"` („hetven lélek”) és `karoli "2Móz 24:1"` („vénei közül hetvenen”): `forras=Karoli_1908.tsv+… | ts=2026-12-23T17:08Z`; mindkét párhuzam áll.
-- A 7. szakasz számai szó-előfordulások (nem igehelyek), egységesen; ellenőrizve `scan`-nel (2026-12-23T17:08–17:09Z), egy eltérés lent.
+- A 7. szakasz számai szó-előfordulások (nem igehelyek), egységesen; ellenőrizve `scan`-nel (2026-12-23T17:08–17:09Z), az egy eltérés (H0259) a javítókörben javítva.
 - A vitatott pontok szövege: `manual`, a forráslap alapján. A négy forrásoldalt ebben a sessionben nem nyitottam meg: a felhő hálózati szabálya nem engedi (403).
 
-## Kérdés a kapitánynak
+## Javítókör (2026-12-23)
 
-- A Szemiramisz-hagyomány cáfolata két helyen (3. szakasz és 3/d) a *Christian Research Institute*-ot nevezi meg a „modern kutatás” példájaként. Ez szervezet, nem tudós. Érintetlenül hagytam, mert az audit nem jelezte, és nem vitás olvasat képviselője. Ajánlásom: a két zárójeles említés maradjon ki; a cáfolat a kronológiára és az ókori forrás hiányára épül, nélküle is megáll.
+Alap: a #1492 kommentje, „Besorolás (a 3. kapitány)”. A sorszámok a `428b487db` állapotéi.
+
+| Pont | Hely | Állapot |
+|---|---|---|
+| 1. A verziósor a Drashról valótlant állított | 4. sor | **javítva**: „a Peshat erre utal, a Drashból a hetvenes szám kikerült” |
+| 2. A *Christian Research Institute* két említése | 126. és 188. sor | **javítva**: mindkettő kikerült, a „felekezeti hovatartozástól függetlenül” is |
+| 3. A *cúd* (H6679) bizonyítékai | 123. és 147. sor | **javítva**: az 1Sám 24:11 kikerült; a „jellemzően” helyett: tizenöt igehelyből kilenc emberre irányul, négy állatvadászat |
+| 4a. „Négy kereszthivatkozás” | 170. sor | **javítva**: öt |
+| 4b. „ziggurat” | 127. sor | **javítva**: „zikkurat”, a sorban mindkétszer |
+| 4c. A H0259 száma | 217. sor | **javítva**: 971 |
+
+- **A 3. pont megállási feltétele nem teljesült.** A kilenc igehely (Ez 13:18, 13:20, Péld 6:26, Jer 16:16, Zsolt 140:12, Jób 10:16, JSir 3:52, 4:18, Mik 7:2) az 1Sám 24 nélkül is megvan. A tanulmány csak jelentésmező-rokonságot állít, nem azonos jelentést, ezért a Nimród-érv szűkebb lett, de áll. A két fennmaradó igehely (Jób 39:1, az oroszlán prédája; Józs 9:12, útravaló) egyik csoportba sem került. A besorolás a Károli-szöveg alapján: `manual`.
+- A megérintett sorok alaki javítása (D8): `Gen 10:9` → `1Móz 10:9`, a צוד és a שָׂפָה אֶחָת kiejtése, `H259`, `H258` → négyjegyű.
+- A 170. sor felsorolása továbbra is négy kapcsolatot nevez meg, a *migdal*–12:2 kimarad belőle; a besorolás csak a számot kérte.
+
+Lekérdezések:
+- `scan H6679` (15 igehely, 18 szó-előfordulás): `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H6679 | n=15 | ts=2026-12-23T17:33Z`
+- `scan H6658 --szakasz "1Sám 24:12"`: `scope=range:1Sám 24:12 | forras=TAHOT_kivonat.tsv | strong=H6658 | n=1 | ts=2026-12-23T17:33Z`; `scan H6679 --szakasz "1Sám 24:12"`: `scope=range:1Sám 24:12 | forras=TAHOT_kivonat.tsv | strong=H6679 | n=0 | ts=2026-12-23T17:33Z`
+- `scan H0259` (740 igehely, 971 szó-előfordulás): `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H0259 | n=740 | ts=2026-12-23T17:33Z`
 
 ## Észrevett, nem javított
 
-- 3. szakasz, „vadász”-adalék: az `1Sám 24:11` a repó számozásában `1Sám 24:12`, és igéje nem H6679, hanem H6658 (`scope=range:1Sám 24:12 | forras=TAHOT_kivonat.tsv | strong=H6658 | n=1 | ts=2026-12-23T17:10Z`; ugyanott `strong=H6679 | n=0`). A 4. szakasz is hozza.
-- Ugyanott: a *cúd* igét a szöveg „jellemzően” emberre vonatkoztatja, de a H6679 a 1Móz 27:3, 27:5, 27:33 és 3Móz 17:13 versben állatra is áll (`scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H6679 | n=15 | ts=2026-12-23T17:08Z`; a besorolás `manual`).
-- 7. szakasz: a H0259 száma 969, a mai lekérdezés 971 szó-előfordulást ad (`scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H0259 | n=740 | ts=2026-12-23T17:09Z`).
 - 3. szakasz, a 10:32 idézete („ezekből váltak ki a népek”) nem a Károli 1908 szövege („ezektől szaporodának el a népek”).
-- 4. szakasz, Összegzés: „négy kereszthivatkozás”, de öt áll ott; a *migdal*–12:2 kapcsolat kimarad a felsorolásból.
 - A 3/d szakasz az 5. és a 6. között áll, előtte kettős elválasztóval; a Szemiramisz-anyag kétszer szerepel.
 - Az önellenőrzés utolsó sora a motívumnapló v27→v28 frissítését várja; elavult.
 
