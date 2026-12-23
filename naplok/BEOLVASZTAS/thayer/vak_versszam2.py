@@ -199,7 +199,7 @@ def main():
     for ut, t in kimenetek().items():
         p = os.path.join(ITT, ut)
         if '--ellenoriz' in sys.argv:
-            jo = os.path.exists(p) and open(p, encoding='utf-8', newline='').read() == t
+            jo = os.path.exists(p) and open(p, encoding='utf-8').read() == t      # a .txt Windowson CRLF-fel is kijöhet
             print('egyezik' if jo else 'ELTÉR', ut)
             rossz += not jo
         else:
