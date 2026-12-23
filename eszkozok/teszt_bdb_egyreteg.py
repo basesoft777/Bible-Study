@@ -3,6 +3,7 @@
 Futtatás: python eszkozok/teszt_bdb_egyreteg.py
 """
 import collections
+import importlib.util
 import os
 import re
 import sqlite3
@@ -71,7 +72,8 @@ class Adat(unittest.TestCase):
 
     def test_nincs_torz_atiras_es_a_magyar_seol(self):
         for tabla in (self.sz, self.hu):
-            self.assertEqual([st for st, v in tabla.items() for t in v.values() if 'Sh®' in t], [])
+            self.assertEqual([st for st, v in tabla.items() for t in v.values()
+                              if any(j in t for j in ('Sh®', '®°', '†or', 'Leµi'))], [])
         self.assertTrue(any(nfd('Seól') in t for v in self.hu.values() for t in v.values()))
         self.assertTrue(any(nfd('Sheʾôl') in t for v in self.sz.values() for t in v.values()))
 
@@ -88,10 +90,106 @@ class Adat(unittest.TestCase):
 
     def test_h7121_zarojel(self):
         self._van(self.hu, 'H7121', 'felolvastatni (vö. Qal 4)')
+        self._van(self.hu, 'H7121', 'megidéztetni (vö. Qal 5):')
+        self._van(self.sz, 'H7121', 'be summoned (compare Qal 5):')
+
+    def test_atiras_es_sorrend_konkret_helyei(self):
+        self._van(self.hu, 'H7121', '(a Korán)')
+        self._van(self.sz, 'H7121', '(the Qorʾân)')
+        self._van(self.hu, 'H2416', 'Lehi felé')
+        self._van(self.sz, 'H7121', 'בְּקוֺל גְּדוֺל')
+        self._van(self.hu, 'H7121', 'בְּקוֺל גְּדוֺל')
+        self._van(self.sz, 'H2048', 'הֵ֫תֶל (בִּי')
+        self._van(self.sz, 'H3588', 'גַּם כִּי גַּם')
 
     def test_maqqef_helyen_allo_alef_nincs(self):
         db, _lap, peldak = HS.szamol_bdb_maqqef_alef()
         self.assertEqual((db, peldak), (0, []))
+
+
+class RegiMegjelenites(unittest.TestCase):
+    """A megszűnt futásidejű javítás HATÁSA (F241-KI23.9): az archivált függvény és tábla itt csak mérce. A gondozott
+    szövegen nem maradhat olyan hely, amelyet a régi megjelenítés még átírt volna, kivéve a név szerint nyitottakat."""
+
+    @classmethod
+    def setUpClass(cls):
+        mappa = os.path.join(GYOKER, 'archivum', 'bdb_egyreteg')
+        spec = importlib.util.spec_from_file_location('arch_bdb_rovidites', os.path.join(mappa, 'bdb_rovidites.py'))
+        cls.A = A = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(A)
+        A.JAVITAS_UT = os.path.join(mappa, 'bdb_forras_javitas.tsv')
+        cls.parok = A._javitasok_tobb(('heber_sorrend', 'atiras', 'zarojel'))
+        cls.betu = A._betu_szamol(None)
+        cls.cellak = [('angol', r['strong'], r['sorszam'], ' '.join(y for y in (r['jel'], r['szoveg']) if y))
+                      for r in _sorok('bdb_szakaszok.tsv')]
+        cls.cellak += [('magyar', r['strong'], r['jelentes_szam'] + '/' + r['mezo'], r['forditas_hu'])
+                       for r in _sorok('forditasok.tsv') if r['szotar'] == 'BDB']
+        cls.cellak += [('magyar', r['strong'], r['sorszam'] + '/szakasz_hu', r['szoveg_hu'])
+                       for r in _sorok('bdb_szakasz_hu.tsv')]
+        cls.nyitott = collections.defaultdict(list)
+        for nyelv in ('angol', 'magyar'):
+            for (st, _n), lista in NY.cserek(nyelv).items():
+                cls.nyitott[(nyelv, st)] += [nfd(d['mai_alak']) for d in lista]
+        ut = os.path.join(GYOKER, 'naplok', 'BEOLVASZTAS', 'bdb_pr', 'nyitott_kotesek.tsv')
+        with open(ut, encoding='utf-8', newline='') as f:
+            s = [x.rstrip('\r') for x in f.read().split('\n') if x and not x.startswith('#')]
+        for x in s[1:]:
+            d = dict(zip(s[0].split('\t'), x.split('\t')))
+            cls.nyitott[({'en': 'angol', 'hu': 'magyar'}[d['nyelv']], d['strong'])].append(nfd(d['mai_alak']))
+
+    def setUp(self):
+        # az archivált betöltő a hiányzó táblára üreset ad: az üres mérce nem lehet zöld
+        self.assertTrue(all(self.parok.values()) and self.betu and self.cellak)
+
+    def _nyitott_helyen(self, nyelv, strong, szoveg, i, e):
+        t = nfd(szoveg)
+        i, e = len(nfd(szoveg[:i])), len(nfd(szoveg[:e]))
+        for alak in self.nyitott[(nyelv, strong)]:
+            k = t.find(alak)
+            while alak and k >= 0:
+                if k < e and i < k + len(alak):
+                    return True
+                k = t.find(alak, k + 1)
+        return False
+
+    def test_atiras_zarojel_alef_nem_ir_at(self):
+        A = self.A
+        rossz = [(ny, st, n) for ny, st, n, t in self.cellak
+                 if A.atiras_javit(t, st, self.parok['atiras'], magyar=ny == 'magyar') != t
+                 or A.zarojel_javit(t, st, self.parok['zarojel']) != t or A.maqqef_alef_javit(t) != t]
+        self.assertEqual(rossz, [])
+
+    def test_a_sorrend_parok_a_szovegben_allnak(self):
+        rossz = []
+        for ny, st, n, t in self.cellak:
+            parok = self.parok['heber_sorrend'].get(st, [])
+            for i, e, _cel in self.A._sorrend_menet(t, parok):
+                # ahol egy célalak már átfed a találattal, a régi függvény a saját eredményét írná tovább
+                kesz = any(k < e and i < k + len(c) for _r, c in parok
+                           for k in [m.start() for m in re.finditer('(?=%s)' % re.escape(c), t)])
+                if not kesz and not self._nyitott_helyen(ny, st, t, i, e):
+                    rossz.append((ny, st, n, t[i:e]))
+        self.assertEqual(rossz, [])
+
+    def test_a_betujavitas_a_szovegben_all(self):
+        rossz = []
+        for ny, st, n, t in self.cellak:
+            tabla = self.betu.get(st, {})
+            rossz += [(ny, st, n, m.group(0)) for m in self.A._TOKEN_RE.finditer(t)
+                      if nfd(m.group(0)) in tabla and not self._nyitott_helyen(ny, st, t, m.start(), m.end())]
+        self.assertEqual(rossz, [])
+
+    @unittest.expectedFailure  # NYITOTT (F241-KI23.9): naplok/F241_KI23_9_torolt_tesztek.md 3. szakasz; adatdöntés
+    def test_a_rafe_maqqef_a_szovegben_all(self):
+        rossz = []
+        for ny, st, n, t in self.cellak:
+            if self.A.maqqef_javit(t) == t:
+                continue
+            for m in re.finditer(r'\S*\u05bf\S*(?: \S+)?', t):
+                if self.A.maqqef_javit(m.group(0)) != m.group(0) \
+                        and not self._nyitott_helyen(ny, st, t, m.start(), m.end()):
+                    rossz.append((ny, st, n, m.group(0)))
+        self.assertEqual(rossz, [])
 
 
 class NincsJavitoreteg(unittest.TestCase):
@@ -105,6 +203,7 @@ class NincsJavitoreteg(unittest.TestCase):
         os.path.join('adatmero', 'teszt_adatmero.py'),
         os.path.join('minoseg', 'minoseg.py'),                         # a törölt tábla sorkulcsa a diff-őrben
         os.path.join('minoseg', 'teszt_minoseg.py'),
+        'teszt_bdb_egyreteg.py',                                       # RegiMegjelenites: az archivált tábla mint mérce
     )
 
     def _fajlok(self):
