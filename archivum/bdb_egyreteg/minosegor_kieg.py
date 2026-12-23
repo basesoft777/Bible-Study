@@ -18,41 +18,24 @@ sys.stderr.reconfigure(encoding='utf-8')
 M = 'naplok/BEOLVASZTAS/bdb_pr/'
 VT = 'adat/bdb_vers_jelentes.tsv'
 IRO = 'claude-sonnet-5-6'
-PASLM = ('„Paslm <másik könyv>”: a „Paslm” a kapunak nem könyvnév (`ket_konyv` nem illik rá), a „Paslm …” → „Psa” csere '
-         'elemet törölne')
-SZAM = 'a könyvnév száma ({0}) kiesne, helyette új szám nem áll: a kapu törlésnek méri; engedélyfajta nincs rá'
-SZAMCSERE = 'a könyvnév száma cserélődik („{0}”), a kapu eltűnő elemnek méri; engedélyfajta nincs rá (nyitott kérdés)'
-HARMADIK = 'két könyvszó helyén egy harmadik állna („{0}”): nem puszta törlés, engedélyfajta nincs rá'
-TAPADT = '„{0}”: a tapadt alak a kapunak nem könyvnév; a javítás elemet törölne'
+NINCS_SEF = ('könyvnév-csere (`konyvcsere`): nincs olyan Sefaria-idézet, amelyben a jó könyv és a szám együtt áll '
+             '(mindkét tanú kötelező); nyers, nyitva')
 # (strong, Károli-vers): (a korábbi javítás, miért nincs az adatban)
 VESZETT = {
-    ('H0457', 'Zsolt 97:7'): ('1Chron → Psa', SZAM.format('1Chron 1-e')),
     ('H3063', 'Jóel 3:20'): ('4:30 → 4:20', 'a Sefaria-cikk ugyanott maga is „Jo 4:30”-at ír: a 4:20 számra nincs szöveges tanú'),
-    ('H3781', 'Zsolt 74:6'): ('Paslm Jer → Psa', PASLM),
-    ('H3782', 'Zsolt 105:37'): ('Paslm 2 Chron → Psa', PASLM),
-    ('H3782', 'Zsolt 107:12'): ('Paslm Isa → Psa', PASLM),
-    ('H3782', 'Zsolt 109:24'): ('Paslm Isa → Psa', PASLM),
-    ('H3782', 'Zsolt 31:11'): ('Paslm Neh → Psa', PASLM),
-    ('H3782', 'Zsolt 64:9'): ('Paslm Prov → Psa', PASLM),
-    ('H4043', '2Krón 32:5'): ('1Chron → 2Chr', SZAMCSERE.format('1Chron → 2Chr')),
-    ('H4136', 'Józs 8:33'): ('Joel Exodus → Josh', HARMADIK.format('Josh')),
-    ('H4136', 'Józs 9:1'): ('Joel Exodus → Josh', HARMADIK.format('Josh') + '; a 9:1 a 8:33 könyvét örökli'),
-    ('H4136', 'Józs 22:11'): ('Joel Exodus → Josh', HARMADIK.format('Josh') + '; a 22:11 a 8:33 könyvét örökli'),
-    ('H4383', 'Zsolt 119:165'): ('Paslm Lev → Psa', PASLM),
-    ('H4603', '2Krón 30:7'): ('1Chron → 2Chr', SZAMCSERE.format('1Chron → 2Chr')),
-    ('H4709', 'Hós 5:1'): ('(exceptHos Josh → (except Hos', TAPADT.format('exceptHos')),
-    ('H5186', 'Jer 51:25'): ('Joel Ex → Jer', HARMADIK.format('Jer')),
-    ('H5608', '2Krón 34:13'): ('1Chron → 2Chr', SZAMCSERE.format('1Chron → 2Chr')),
-    ('H5656', '4Móz 8:19'): ('2Chron → Num', SZAM.format('2Chron 2-e')),
-    ('H5656', '4Móz 8:22'): ('2Chron → Num', SZAM.format('2Chron 2-e') + '; a 8:22 a 8:19 könyvét örökli'),
-    ('H5656', '4Móz 18:31'): ('2Chron → Num', SZAM.format('2Chron 2-e') + '; a 18:31 a 8:19 könyvét örökli'),
-    ('H5750', '1Móz 43:27'): ('2Chron → Gen (szórenddel)', SZAM.format('2Chron 2-e')),
-    ('H5750', '1Móz 45:3'): ('2Chron → Gen', SZAM.format('2Chron 2-e')),
-    ('H6981', '1Krón 9:19'): ('Chron Judg → 1Chr', TAPADT.format('Chron')),
-    ('H7655', 'Ezsd 7:14'): ('pluralEzra Dan → plural Ezra (szórenddel)', TAPADT.format('pluralEzra')),
-    ('H8398', 'Zsolt 96:13'): ('1Chron → Psa', SZAM.format('1Chron 1-e')),
-    ('H8398', 'Zsolt 98:7'): ('1Chron → Psa', SZAM.format('1Chron 1-e')),
-    ('H8659', '1Kir 10:22'): ('2 Chron → 1Kin', SZAMCSERE.format('2 Chron → 1Kin')),
+    ('H0457', 'Zsolt 97:7'): ('1Chron → Psa', NINCS_SEF),
+    ('H3781', 'Zsolt 74:6'): ('Paslm Jer → Psa', NINCS_SEF),
+    ('H4043', '2Krón 32:5'): ('1Chron → 2Chr', NINCS_SEF),
+    ('H4603', '2Krón 30:7'): ('1Chron → 2Chr', NINCS_SEF),
+    ('H4709', 'Hós 5:1'): ('(exceptHos Josh → (except Hos', NINCS_SEF),
+    ('H5656', '4Móz 8:19'): ('2Chron → Num', NINCS_SEF),
+    ('H5656', '4Móz 8:22'): ('2Chron → Num', NINCS_SEF + '; a 8:19 könyvét örökli'),
+    ('H5656', '4Móz 18:31'): ('2Chron → Num', NINCS_SEF + '; a 8:19 könyvét örökli'),
+    ('H5750', '1Móz 43:27'): ('2Chron → Gen', NINCS_SEF),
+    ('H5750', '1Móz 45:3'): ('2Chron → Gen', NINCS_SEF),
+    ('H6981', '1Krón 9:19'): ('Chron Judg → 1Chr', NINCS_SEF),
+    ('H8398', 'Zsolt 96:13'): ('1Chron → Psa', NINCS_SEF),
+    ('H8398', 'Zsolt 98:7'): ('1Chron → Psa', NINCS_SEF),
 }
 SZAM_VISSZA = {'H3678': '2Chron 23:30 → 2Chron 23:20', 'H6133': 'Leviticus 23:47 → Leviticus 25:47',
                'H6659': '2Chron 27:11 → 2Chron 27:1', 'H7903': 'Leviticus 18:33 → Leviticus 18:23',
@@ -71,7 +54,7 @@ def main():
         eng = [x.split('\t') for x in f.read().split('\n')[2:] if x]
     torles = {}
     for r in eng:
-        if r[7] == 'ket_konyv':
+        if r[7] in ('ket_konyv', 'konyvcsere') and r[0].endswith('szakaszok.tsv'):
             torles.setdefault(r[1].split('|')[0].split('=')[1], []).append('%s → %s' % (r[5], r[6]))
     maradt = {(x[0], x[1], x[3], x[5]) for x in most}
     tabla, kieg = [], []
@@ -87,7 +70,7 @@ def main():
                           'csak a szám javul, saját tanúval (engedely.py SZAMOK)'])
         else:
             tabla.append([st, szakasz, vers, '; '.join(torles[st]), '; '.join(t.split('→ ')[1] for t in torles[st]),
-                          'visszakerült', 'engedélyezett törlés (`ket_konyv`, engedelyezett_torlesek.tsv)'])
+                          'visszakerült', 'engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)'])
     mas = maradt - {(x[0], x[1], x[3], x[5]) for x in elotte}
     if mas:
         raise SystemExit('HIBA: új elveszett hivatkozás: %s' % sorted(mas))

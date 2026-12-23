@@ -101,7 +101,7 @@ adat/bdb_szakaszok.tsv	strong=H1616|sorszam=2	szoveg	1/1	176	Gen 15:16	Gen 15:13
 adat/bdb_szakaszok.tsv	strong=H1696|sorszam=15	szoveg	1/1	304	Neh 9:18	Neh 9:13	mai	par:30:bdb_pr-41648
 adat/bdb_szakaszok.tsv	strong=H1706|sorszam=2	szoveg	1/1	94	[…]	[…] ()	mai	bdb_pr-05793
 adat/bdb_szakaszok.tsv	strong=H1732|sorszam=4	szoveg	1/1	303	1Kin 14:13	1Kin 14:31	mai	par:33:bdb_pr-41740
-adat/bdb_szakaszok.tsv	strong=H1740|sorszam=4	szoveg	1/1	47	40:38, 	40:38, Songs	saját igazolás nélkül	bdb_pr-05907
+adat/bdb_szakaszok.tsv	strong=H1740|sorszam=4	szoveg	1/1	47	40:38,  2Chr 4:6	40:38, 2Chr 4:6	saját igazolás nélkül; engedélyezett könyvnév-csere	bdb_pr-05907;kcs:2:en:H1740
 adat/bdb_szakaszok.tsv	strong=H1755|sorszam=6	szoveg	1/1	479	Jeremiah 45:18	Psa 45:18	mai	par:154:bdb_pr-46611
 adat/bdb_szakaszok.tsv	strong=H1818|sorszam=8	szoveg	1/1	493	Psa 31:10	Psa 30:10	mai	par:98:bdb_pr-44638
 adat/bdb_szakaszok.tsv	strong=H1869|sorszam=5	szoveg	1/1	463	Psa 91:3	Psa 91:13	mai	par:240:bdb_pr-49764
@@ -230,13 +230,7 @@ adat/bdb_szakaszok.tsv	strong=H3722|sorszam=12	szoveg	1/1	301	על שׁגגתו�
 adat/bdb_szakaszok.tsv	strong=H3733|sorszam=2	szoveg	1/1	384	בְּכַר הַגָּמָל	בְּכַרהַֿגָּמָל	saját igazolás nélkül	bdb_pr-16333
 adat/bdb_szakaszok.tsv	strong=H3766|sorszam=4	szoveg	1/1	93	1Kin 8:34	1Kin 8:54	mai	par:280:bdb_pr-51697
 adat/bdb_szakaszok.tsv	strong=H3781|sorszam=2	szoveg	1/1	205	וְכַילַפּוֺת Psa	וְכַילַמּוֺת Paslm Jer	saját igazolás nélkül	bdb_pr-16462
-adat/bdb_szakaszok.tsv	strong=H3782|sorszam=15	szoveg	1/1	22	Psa	Paslm Prov	csak törlő csere: a nyers alak marad	bdb_pr-16478
-adat/bdb_szakaszok.tsv	strong=H3782|sorszam=3	szoveg	1/1	391	Psa	Paslm 2 Chron	saját igazolás nélkül	bdb_pr-16465
 adat/bdb_szakaszok.tsv	strong=H3782|sorszam=4	szoveg	1/1	95	Jer 46:13	Jer 46:12	mai	par:243:bdb_pr-49808
-adat/bdb_szakaszok.tsv	strong=H3782|sorszam=4	szoveg	1/1	923	Psa	Paslm Isa	csak törlő csere: a nyers alak marad	bdb_pr-16469
-adat/bdb_szakaszok.tsv	strong=H3782|sorszam=5	szoveg	1/3	47	Psa	Paslm Isa	saját igazolás nélkül	bdb_pr-16471
-adat/bdb_szakaszok.tsv	strong=H3782|sorszam=5	szoveg	2/3	180	Psa	Paslm 2 Chron	saját igazolás nélkül	bdb_pr-16473
-adat/bdb_szakaszok.tsv	strong=H3782|sorszam=5	szoveg	3/3	245	Psa	Paslm Neh	saját igazolás nélkül	bdb_pr-16474
 adat/bdb_szakaszok.tsv	strong=H3789|sorszam=3	szoveg	1/1	386	Psalm 87:8	Psalm 87:6	mai	par:325:bdb_pr-53967
 adat/bdb_szakaszok.tsv	strong=H3789|sorszam=6	szoveg	1/1	299	Jeremiah 38:29	Jeremiah 36:29	mai	par:326:bdb_pr-53976
 adat/bdb_szakaszok.tsv	strong=H3789|sorszam=7	szoveg	1/1	246	Est 9:13	Est 9:23	mai	par:327:bdb_pr-53992
@@ -263,7 +257,8 @@ adat/bdb_szakaszok.tsv	strong=H4069|sorszam=2	szoveg	1/1	15	Exod 18:19	Ezek 18:1
 adat/bdb_szakaszok.tsv	strong=H4069|sorszam=3	szoveg	1/1	244	3:8	3:3	mai	par:223:bdb_pr-49423
 adat/bdb_szakaszok.tsv	strong=H4127|sorszam=2	szoveg	1/1	167	[…]	[…] ()	mai	bdb_pr-18068
 adat/bdb_szakaszok.tsv	strong=H4133|sorszam=4	szoveg	1/1	292	Lev 26:18	Lev 26:13	mai	par:415:bdb_pr-58132
-adat/bdb_szakaszok.tsv	strong=H4136|sorszam=9	szoveg	1/1	143	אל־מול וְאַל־יִרְעוּ, Josh	אלמֿול וְאַליִֿרְעוּ, Joel Exodus	saját igazolás nélkül	bdb_pr-18120
+adat/bdb_szakaszok.tsv	strong=H4136|sorszam=9	szoveg	1/1	143	אל־מול וְאַל־יִרְעוּ, Josh 8:33	אלמֿול וְאַליִֿרְעוּ, Josh 8:33	saját igazolás nélkül; engedélyezett könyvnév-csere	bdb_pr-18120;kcs:12:en:H4136
+adat/bdb_szakaszok.tsv	strong=H4136|sorszam=9	szoveg	1/1	298	of, 26:9	of, Exod 26:9	igazolt hivatkozás visszaállítása (szám)	szj:6:H4136
 adat/bdb_szakaszok.tsv	strong=H4186|sorszam=5	szoveg	1/1	83	Genesis 10:39	Genesis 10:30	mai	par:257:bdb_pr-50916
 adat/bdb_szakaszok.tsv	strong=H4186|sorszam=5	szoveg	1/1	217	Exod 34:13	Ezek 34:13	mai	par:258:bdb_pr-50917
 adat/bdb_szakaszok.tsv	strong=H4191|sorszam=10	szoveg	1/1	143	Deut 17:2	Deut 17:5	mai	par:50:bdb_pr-42352
@@ -274,13 +269,12 @@ adat/bdb_szakaszok.tsv	strong=H4191|sorszam=18	szoveg	1/1	94	Joshua 17:50	1Sam 1
 adat/bdb_szakaszok.tsv	strong=H4191|sorszam=19	szoveg	1/1	115	Deut 9:10	Deut 13:10	mai	par:55:bdb_pr-42364
 adat/bdb_szakaszok.tsv	strong=H4191|sorszam=5	szoveg	1/1	724	Job 12:22	Job 12:2	mai	par:49:bdb_pr-42349
 adat/bdb_szakaszok.tsv	strong=H4196|sorszam=17	szoveg	1/1	93	Judg 22:28	Josh 22:28	mai	par:87:bdb_pr-44253
-adat/bdb_szakaszok.tsv	strong=H4196|sorszam=17	szoveg	1/1	179	30, 	30, Songs	saját igazolás nélkül	bdb_pr-18333
+adat/bdb_szakaszok.tsv	strong=H4196|sorszam=17	szoveg	1/1	179	30,  2Chr 4:1	30, 2Chr 4:1	saját igazolás nélkül; engedélyezett könyvnév-csere	bdb_pr-18333;kcs:13:en:H4196
 adat/bdb_szakaszok.tsv	strong=H4306|sorszam=2	szoveg	1/1	1255	Psa 28:3	Prov 28:3	mai	par:275:bdb_pr-51512
 adat/bdb_szakaszok.tsv	strong=H4310|sorszam=8	szoveg	1/1	2616	Job 35:25	Job 38:25	mai	par:83:bdb_pr-44127
 adat/bdb_szakaszok.tsv	strong=H4325|sorszam=4	szoveg	1/1	597	Leviticus 12:32	Leviticus 11:32	mai	par:65:bdb_pr-43139
 adat/bdb_szakaszok.tsv	strong=H4325|sorszam=4	szoveg	1/1	614	Leviticus 12:34	Leviticus 11:34	mai	par:66:bdb_pr-43140
 adat/bdb_szakaszok.tsv	strong=H4332|sorszam=4	szoveg	1/1	27	Dan 1:5	Dan 1:6	mai	par:432:bdb_pr-59403
-adat/bdb_szakaszok.tsv	strong=H4383|sorszam=6	szoveg	1/1	35	Psa	Paslm Lev	csak törlő csere: a nyers alak marad	bdb_pr-18889
 adat/bdb_szakaszok.tsv	strong=H4421|sorszam=2	szoveg	1/1	2299	Ezekiel 32:37	Ezekiel 32:27	mai	par:107:bdb_pr-45000
 adat/bdb_szakaszok.tsv	strong=H4421|sorszam=2	szoveg	1/1	2961	2Sam 10:3	2Sam 10:13	mai	par:108:bdb_pr-45003
 adat/bdb_szakaszok.tsv	strong=H4428|sorszam=9	szoveg	1/1	129	Eccl 15:26	1Sam 15:26	mai	par:23:bdb_pr-40173
@@ -330,7 +324,6 @@ adat/bdb_szakaszok.tsv	strong=H5158|sorszam=5	szoveg	1/1	456	1Ki 23:6	2Kin 23:6	
 adat/bdb_szakaszok.tsv	strong=H5158|sorszam=5	szoveg	1/1	483	2Sam 23:12	2Kin 23:12	mai	par:170:bdb_pr-47287
 adat/bdb_szakaszok.tsv	strong=H5158|sorszam=5	szoveg	2/3	790	2Chr	Chron	saját igazolás nélkül	bdb_pr-22211
 adat/bdb_szakaszok.tsv	strong=H5159|sorszam=4	szoveg	1/1	141	Deuteronomy 21:28	Deuteronomy 21:23	mai	par:127:bdb_pr-45856
-adat/bdb_szakaszok.tsv	strong=H5186|sorszam=4	szoveg	1/2	609	Jer	Joel Ex	saját igazolás nélkül	bdb_pr-22274
 adat/bdb_szakaszok.tsv	strong=H5186|sorszam=8	szoveg	1/1	203	2Chr 1:14	2Chr 1:4	mai	par:130:bdb_pr-45993
 adat/bdb_szakaszok.tsv	strong=H5203|sorszam=10	szoveg	1/1	39	Judg 15:19	Judg 15:9	mai	par:271:bdb_pr-51303
 adat/bdb_szakaszok.tsv	strong=H5262|sorszam=3	szoveg	1/1	381	Numbers 28:33	Numbers 29:33	mai	par:238:bdb_pr-49740
@@ -368,7 +361,6 @@ adat/bdb_szakaszok.tsv	strong=H5532|sorszam=6	szoveg	1/1	32	Num 22:20	Num 22:30	
 adat/bdb_szakaszok.tsv	strong=H5542|sorszam=2	szoveg	5/6	2626	Hab	Psa	átolvasás ig-046/1	bdb_pr-24097
 adat/bdb_szakaszok.tsv	strong=H5545|sorszam=3	szoveg	1/1	614	2Chr 6:23	2Chr 6:25	mai	par:255:bdb_pr-50761
 adat/bdb_szakaszok.tsv	strong=H5564|sorszam=2	szoveg	1/1	126	[…]	[…] ()	mai	bdb_pr-24136
-adat/bdb_szakaszok.tsv	strong=H5608|sorszam=14	szoveg	1/1	409	2Chr	1Chron	saját igazolás nélkül	bdb_pr-24408
 adat/bdb_szakaszok.tsv	strong=H5619|sorszam=4	szoveg	1/1	556	Exod 19:3	Exod 19:13	mai	par:377:bdb_pr-56389
 adat/bdb_szakaszok.tsv	strong=H5640|sorszam=7	szoveg	1/1	32	Gen 26:16	Gen 26:15	mai	par:405:bdb_pr-57738
 adat/bdb_szakaszok.tsv	strong=H5647|sorszam=10	szoveg	1/1	160	Judg 2:10	Judg 2:19	mai	par:115:bdb_pr-45214
@@ -418,6 +410,7 @@ adat/bdb_szakaszok.tsv	strong=H6235|sorszam=7	szoveg	1/1	726	Gen 18:23	Gen 18:32
 adat/bdb_szakaszok.tsv	strong=H6240|sorszam=35	szoveg	1/1	391	Nah 5:14	Neh 5:14	mai	par:320:bdb_pr-53684
 adat/bdb_szakaszok.tsv	strong=H6242|sorszam=10	szoveg	1/1	12	Zechariah 5:12	Zechariah 5:2	mai	par:321:bdb_pr-53751
 adat/bdb_szakaszok.tsv	strong=H6256|sorszam=11	szoveg	1/1	332	Psa 103:14	Psa 102:14	mai	par:113:bdb_pr-45170
+adat/bdb_szakaszok.tsv	strong=H6285|sorszam=5	szoveg	1/1	201	קֵדְמָה פ׳	פ ׳קֵדְמָה	a mi láncunk rontása: a helyes rend a „פ׳ קֵדְמָה” (Sefaria ugyanott: Ex 27:13; 2Móz 27:13 „לִפְאַת קֵדְמָה”); a lánc előtti alak marad	bdb_pr-27726
 adat/bdb_szakaszok.tsv	strong=H6307|sorszam=2	szoveg	1/1	312	פַּדַּן אֲרָם	מַּדַּןאֲֿרָם	saját igazolás nélkül	bdb_pr-27921
 adat/bdb_szakaszok.tsv	strong=H6307|sorszam=3	szoveg	1/1	83	Arabic	Arabic […]	jel vissza	bdb_pr-27924
 adat/bdb_szakaszok.tsv	strong=H6340|sorszam=6	szoveg	1/1	20	Est 3:3	Est 3:8	mai	par:422:bdb_pr-58659
@@ -508,7 +501,7 @@ adat/bdb_szakaszok.tsv	strong=H7626|sorszam=5	szoveg	1/1	281	1Chr 11:3	1Chr 11:2
 adat/bdb_szakaszok.tsv	strong=H7650|sorszam=7	szoveg	1/1	26	me 	me Psalms;	saját igazolás nélkül	bdb_pr-34411
 adat/bdb_szakaszok.tsv	strong=H7651|sorszam=15	szoveg	1/1	337	Genesis 23:25	Genesis 25:17	mai	par:318:bdb_pr-53606
 adat/bdb_szakaszok.tsv	strong=H7651|sorszam=7	szoveg	1/1	76	Job 42:19	Job 42:13	mai	par:317:bdb_pr-53596
-adat/bdb_szakaszok.tsv	strong=H7655|sorszam=4	szoveg	1/1	15	plural Ezra 7:14; חַד שִׁבְעָה עַל־דִּי Dan	pluralEzra Dan 7:14; עַלדִּֿי שִׁבְעָה חַד	saját igazolás nélkül	bdb_pr-34449
+adat/bdb_szakaszok.tsv	strong=H7655|sorszam=4	szoveg	1/1	15	plural Ezra 7:14; חַד שִׁבְעָה עַל־דִּי Dan 3:19	plural Ezra 7:14; עַלדִּֿי שִׁבְעָה חַד Dan 3:19	saját igazolás nélkül; engedélyezett könyvnév-csere; igazolt hivatkozás visszaállítása (szám)	bdb_pr-34449;kcs:24:en:H7655;szj:7:H7655
 adat/bdb_szakaszok.tsv	strong=H7657|sorszam=14	szoveg	1/1	51	Exodus 38:38	Exodus 38:28	mai	par:345:bdb_pr-54451
 adat/bdb_szakaszok.tsv	strong=H7676|sorszam=10	szoveg	1/1	100	Lev 28:8	Lev 25:8	mai	par:191:bdb_pr-48084
 adat/bdb_szakaszok.tsv	strong=H7676|sorszam=2	szoveg	1/1	21	Ex 31:41	Ex 31:14	mai	par:190:bdb_pr-48068
@@ -588,7 +581,7 @@ adat/bdb_szakaszok.tsv	strong=H8610|sorszam=4	szoveg	1/1	599	Deut 20:9	Deut 20:1
 adat/bdb_szakaszok.tsv	strong=H8610|sorszam=5	szoveg	1/1	460	Jer 34:8	Jer 34:3	mai	par:234:bdb_pr-49727
 adat/bdb_szakaszok.tsv	strong=H8622|sorszam=2	szoveg	1/1	155	הַשָּׁנָה2Chr 24:23;	הַשָּׁנָה2Chron 24:23;	saját igazolás nélkül; igazolt hivatkozás visszaállítása (szám)	bdb_pr-37730;szj:5:H8622
 adat/bdb_szakaszok.tsv	strong=H8628|sorszam=3	szoveg	1/1	68	Jer 7:18	Judg 7:18	mai	par:226:bdb_pr-49525
-adat/bdb_szakaszok.tsv	strong=H8659|sorszam=3	szoveg	2/2	643	1Kin	2 Chron	saját igazolás nélkül	bdb_pr-37796
+adat/bdb_szakaszok.tsv	strong=H8659|sorszam=3	szoveg	1/1	671	|| 9:21	|| 2Chr 9:21	igazolt hivatkozás visszaállítása (szám)	szj:8:H8659
 adat/bdb_szakaszok.tsv	strong=H9000|sorszam=18	szoveg	2/2	1215	Job	Psa	átolvasás ig-081/1	bdb_pr-38335
 adat/bdb_szakaszok.tsv	strong=H9000|sorszam=18	szoveg	1/1	1226	וְאֵין מִסְפָּר, Psa	מִסְמָּר וְאֵין, Job	saját igazolás nélkül	bdb_pr-38336
 adat/bdb_szakaszok.tsv	strong=H9003|sorszam=44	szoveg	1/1	202	בְּכָל זאת	בְּכָלזֿאת	saját igazolás nélkül	bdb_pr-37904
@@ -659,6 +652,7 @@ adat/forditasok.tsv	szotar=BDB|strong=H1504|entry_id=H1504|jelentes_szam=sz10|me
 adat/forditasok.tsv	szotar=BDB|strong=H1558|entry_id=H1558|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	227	szírben	szírben […]	magyar jel ki	jel:bdb_pr-05164
 adat/forditasok.tsv	szotar=BDB|strong=H1568|entry_id=H1568|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	3508	2Kir 10:38	2Kir 10:33	mai	par:578:bdb_pr-54289
 adat/forditasok.tsv	szotar=BDB|strong=H1612|entry_id=H1612|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	983	אֶשְׁכְּלוֺת הַגֶּפֶן 5Móz	הַגֶּפֶן אֶשְׁכְּלוֺת Én	saját igazolás nélkül	bdb_pr-50218
+adat/forditasok.tsv	szotar=BDB|strong=H1639|entry_id=H1639|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	1/1	209	arab	arab […]	magyar jel ki	jel:bdb_pr-05493
 adat/forditasok.tsv	szotar=BDB|strong=H1653|entry_id=H1653|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/2	223	Ezsd	Ez	saját igazolás nélkül	bdb_pr-54793
 adat/forditasok.tsv	szotar=BDB|strong=H1663|entry_id=H1663|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	3/3	186	2Sám	1Sám	saját igazolás nélkül	bdb_pr-58535
 adat/forditasok.tsv	szotar=BDB|strong=H1836|entry_id=H1836|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	67	זן;	זן,;	saját igazolás nélkül	bdb_pr-49990
@@ -753,6 +747,7 @@ adat/forditasok.tsv	szotar=BDB|strong=H4148|entry_id=H4148|jelentes_szam=sz4|mez
 adat/forditasok.tsv	szotar=BDB|strong=H4191|entry_id=H4191|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	2594	5Móz 17:2	5Móz 17:5	harmadik alak	bdb_pr-42352
 adat/forditasok.tsv	szotar=BDB|strong=H4204|entry_id=H4204|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	291	מַכְמֹר;	מַכְמֹר,;	saját igazolás nélkül	bdb_pr-63598
 adat/forditasok.tsv	szotar=BDB|strong=H4306|entry_id=H4306|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	507	2Krón	1Krón	saját igazolás nélkül	bdb_pr-51506
+adat/forditasok.tsv	szotar=BDB|strong=H4383|entry_id=H4383|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	1/1	45	Paslm Zsolt 119:165	Zsolt 119:165	engedélyezett könyvnév-csere	kcs:15:hu:H4383
 adat/forditasok.tsv	szotar=BDB|strong=H4417|entry_id=H4417|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	525	(ֿ)	(ֿׅ	saját igazolás nélkül	bdb_pr-55491
 adat/forditasok.tsv	szotar=BDB|strong=H4427|entry_id=H4427|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	2513	23:34 	23:34 [BDB: 2Kir 33:34] 	saját igazolás nélkül	bdb_pr-44716
 adat/forditasok.tsv	szotar=BDB|strong=H4428|entry_id=H4428|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/3	535	36:31	14:7	saját igazolás nélkül	bdb_pr-40166
@@ -843,6 +838,7 @@ adat/forditasok.tsv	szotar=BDB|strong=H6213|entry_id=H6213|jelentes_szam=teljes|
 adat/forditasok.tsv	szotar=BDB|strong=H6240|entry_id=H6240|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	2530	Náh 5:14	Neh 5:14	mai	par:532:bdb_pr-53684
 adat/forditasok.tsv	szotar=BDB|strong=H6242|entry_id=H6242|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	903	Zak 5:12	Zak 5:2	mai	par:534:bdb_pr-53751
 adat/forditasok.tsv	szotar=BDB|strong=H6270|entry_id=H6270|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	9	עֲתַלְיָ֫ה(וּ),	עֲתַלְיָ֫ה(וּׅ,	saját igazolás nélkül	bdb_pr-62777
+adat/forditasok.tsv	szotar=BDB|strong=H6285|entry_id=H6285|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	1345	קֵדְמָה פ׳	פ ׳קֵדְמָה	a mi láncunk rontása: a helyes rend a „פ׳ קֵדְמָה” (Sefaria ugyanott: Ex 27:13; 2Móz 27:13 „לִפְאַת קֵדְמָה”); a lánc előtti alak marad	bdb_pr-48800
 adat/forditasok.tsv	szotar=BDB|strong=H6307|entry_id=H6307|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	284	פַּדַּן אֲרָם	מַּדַּןאֲֿרָם	saját igazolás nélkül	bdb_pr-58443
 adat/forditasok.tsv	szotar=BDB|strong=H6307|entry_id=H6307|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	75	arab	arab […]	magyar jel ki	jel:bdb_pr-27924
 adat/forditasok.tsv	szotar=BDB|strong=H6327|entry_id=H6327|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	2064	שׁמ(ה)	שׁמ(הׅ	saját igazolás nélkül	bdb_pr-49582
@@ -992,7 +988,6 @@ adat/bdb_szakaszok.tsv	strong=H1431|sorszam=10	eredet	-	0	nyers	javitott:hivatko
 adat/bdb_szakaszok.tsv	strong=H1478|sorszam=3	eredet	-	0	javitott:heber_sorrend,maqqef	javitott:maqqef	kisero	
 adat/bdb_szakaszok.tsv	strong=H1486|sorszam=7	eredet	-	0	javitott:heber_sorrend,pe_mem	javitott:pe_mem	kisero	
 adat/bdb_szakaszok.tsv	strong=H1504|sorszam=10	eredet	-	0	nyers	javitott:hivatkozas	kisero	
-adat/bdb_szakaszok.tsv	strong=H1740|sorszam=4	eredet	-	0	javitott:hivatkozas	nyers	kisero	
 adat/bdb_szakaszok.tsv	strong=H1961|sorszam=11	eredet	-	0	javitott:heber_sorrend,maqqef,pe_mem	javitott:heber_sorrend,maqqef	kisero	
 adat/bdb_szakaszok.tsv	strong=H1961|sorszam=16	eredet	-	0	nyers	javitott:hivatkozas	kisero	
 adat/bdb_szakaszok.tsv	strong=H1962|sorszam=3	eredet	-	0	javitott:hivatkozas	nyers	kisero	
@@ -1032,9 +1027,6 @@ adat/bdb_szakaszok.tsv	strong=H3639|sorszam=4	eredet	-	0	javitott:heber_sorrend,
 adat/bdb_szakaszok.tsv	strong=H3701|sorszam=5	eredet	-	0	javitott:heber_sorrend,pe_mem	javitott:pe_mem	kisero	
 adat/bdb_szakaszok.tsv	strong=H3733|sorszam=2	eredet	-	0	javitott:maqqef	nyers	kisero	
 adat/bdb_szakaszok.tsv	strong=H3781|sorszam=2	eredet	-	0	javitott:hivatkozas,pe_mem	nyers	kisero	
-adat/bdb_szakaszok.tsv	strong=H3782|sorszam=3	eredet	-	0	javitott:hivatkozas	nyers	kisero	
-adat/bdb_szakaszok.tsv	strong=H3782|sorszam=5	eredet	-	0	javitott:heber_sorrend,hivatkozas	javitott:heber_sorrend	kisero	
-adat/bdb_szakaszok.tsv	strong=H3782|sorszam=15	eredet	-	0	javitott:hivatkozas	nyers	kisero	
 adat/bdb_szakaszok.tsv	strong=H3789|sorszam=3	eredet	-	0	nyers	javitott:hivatkozas	kisero	
 adat/bdb_szakaszok.tsv	strong=H3847|sorszam=11	eredet	-	0	nyers	javitott:hivatkozas	kisero	
 adat/bdb_szakaszok.tsv	strong=H3856|sorszam=6	eredet	-	0	javitott:heber_sorrend,hivatkozas	javitott:hivatkozas	kisero	
@@ -1043,11 +1035,9 @@ adat/bdb_szakaszok.tsv	strong=H3925|sorszam=4	eredet	-	0	nyers	javitott:hivatkoz
 adat/bdb_szakaszok.tsv	strong=H3963|sorszam=2	eredet	-	0	javitott:heber_sorrend	nyers	kisero	
 adat/bdb_szakaszok.tsv	strong=H4039|sorszam=2	eredet	-	0	javitott:hivatkozas,maqqef	javitott:maqqef	kisero	
 adat/bdb_szakaszok.tsv	strong=H4069|sorszam=2	eredet	-	0	nyers	javitott:hivatkozas	kisero	
-adat/bdb_szakaszok.tsv	strong=H4136|sorszam=9	eredet	-	0	javitott:hivatkozas,maqqef,pe_mem	javitott:maqqef,pe_mem	kisero	
 adat/bdb_szakaszok.tsv	strong=H4191|sorszam=18	eredet	-	0	nyers	javitott:hivatkozas	kisero	
 adat/bdb_szakaszok.tsv	strong=H4191|sorszam=19	eredet	-	0	nyers	javitott:hivatkozas	kisero	
 adat/bdb_szakaszok.tsv	strong=H4332|sorszam=4	eredet	-	0	nyers	javitott:hivatkozas	kisero	
-adat/bdb_szakaszok.tsv	strong=H4383|sorszam=6	eredet	-	0	javitott:hivatkozas	nyers	kisero	
 adat/bdb_szakaszok.tsv	strong=H4471|sorszam=6	eredet	-	0	nyers	javitott:hivatkozas	kisero	
 adat/bdb_szakaszok.tsv	strong=H4480|sorszam=8	eredet	-	0	javitott:heber_sorrend,maqqef,pe_mem	javitott:heber_sorrend,hivatkozas,maqqef,pe_mem	kisero	
 adat/bdb_szakaszok.tsv	strong=H4480|sorszam=9	eredet	-	0	javitott:heber_sorrend,maqqef	javitott:maqqef	kisero	
@@ -1062,7 +1052,6 @@ adat/bdb_szakaszok.tsv	strong=H5057|sorszam=6	eredet	-	0	javitott:hivatkozas	nye
 adat/bdb_szakaszok.tsv	strong=H5060|sorszam=4	eredet	-	0	javitott:maqqef,pe_mem	javitott:maqqef	kisero	
 adat/bdb_szakaszok.tsv	strong=H5068|sorszam=6	eredet	-	0	nyers	javitott:hivatkozas	kisero	
 adat/bdb_szakaszok.tsv	strong=H5090|sorszam=6	eredet	-	0	nyers	javitott:hivatkozas	kisero	
-adat/bdb_szakaszok.tsv	strong=H5186|sorszam=4	eredet	-	0	javitott:heber_sorrend,hivatkozas,pe_mem	javitott:heber_sorrend,pe_mem	kisero	
 adat/bdb_szakaszok.tsv	strong=H5186|sorszam=8	eredet	-	0	nyers	javitott:hivatkozas	kisero	
 adat/bdb_szakaszok.tsv	strong=H5203|sorszam=10	eredet	-	0	nyers	javitott:hivatkozas	kisero	
 adat/bdb_szakaszok.tsv	strong=H5307|sorszam=4	eredet	-	0	javitott:maqqef,pe_mem	javitott:hivatkozas,maqqef,pe_mem	kisero	
@@ -1075,7 +1064,6 @@ adat/bdb_szakaszok.tsv	strong=H5437|sorszam=25	eredet	-	0	nyers	javitott:hivatko
 adat/bdb_szakaszok.tsv	strong=H5493|sorszam=7	eredet	-	0	nyers	javitott:hivatkozas	kisero	
 adat/bdb_szakaszok.tsv	strong=H5493|sorszam=10	eredet	-	0	nyers	javitott:hivatkozas	kisero	
 adat/bdb_szakaszok.tsv	strong=H5545|sorszam=3	eredet	-	0	nyers	javitott:hivatkozas	kisero	
-adat/bdb_szakaszok.tsv	strong=H5608|sorszam=14	eredet	-	0	javitott:hivatkozas	nyers	kisero	
 adat/bdb_szakaszok.tsv	strong=H5619|sorszam=4	eredet	-	0	nyers	javitott:hivatkozas	kisero	
 adat/bdb_szakaszok.tsv	strong=H5640|sorszam=7	eredet	-	0	nyers	javitott:hivatkozas	kisero	
 adat/bdb_szakaszok.tsv	strong=H5650|sorszam=5	eredet	-	0	javitott:heber_sorrend,maqqef	javitott:heber_sorrend,hivatkozas,maqqef	kisero	
@@ -1119,7 +1107,7 @@ adat/bdb_szakaszok.tsv	strong=H7533|sorszam=8	eredet	-	0	nyers	javitott:hivatkoz
 adat/bdb_szakaszok.tsv	strong=H7589|sorszam=2	eredet	-	0	javitott:heber_sorrend	nyers	kisero	
 adat/bdb_szakaszok.tsv	strong=H7650|sorszam=7	eredet	-	0	javitott:hivatkozas	nyers	kisero	
 adat/bdb_szakaszok.tsv	strong=H7651|sorszam=7	eredet	-	0	nyers	javitott:hivatkozas	kisero	
-adat/bdb_szakaszok.tsv	strong=H7655|sorszam=4	eredet	-	0	javitott:hivatkozas,maqqef	nyers	kisero	
+adat/bdb_szakaszok.tsv	strong=H7655|sorszam=4	eredet	-	0	javitott:hivatkozas,maqqef	javitott:hivatkozas	kisero	
 adat/bdb_szakaszok.tsv	strong=H7657|sorszam=14	eredet	-	0	nyers	javitott:hivatkozas	kisero	
 adat/bdb_szakaszok.tsv	strong=H7725|sorszam=10	eredet	-	0	nyers	javitott:hivatkozas	kisero	
 adat/bdb_szakaszok.tsv	strong=H7760|sorszam=4	eredet	-	0	nyers	javitott:hivatkozas	kisero	
@@ -1139,7 +1127,6 @@ adat/bdb_szakaszok.tsv	strong=H8267|sorszam=5	eredet	-	0	javitott:heber_sorrend,
 adat/bdb_szakaszok.tsv	strong=H8393|sorszam=3	eredet	-	0	nyers	javitott:hivatkozas	kisero	
 adat/bdb_szakaszok.tsv	strong=H8478|sorszam=10	eredet	-	0	javitott:heber_sorrend,maqqef	javitott:maqqef	kisero	
 adat/bdb_szakaszok.tsv	strong=H8628|sorszam=3	eredet	-	0	nyers	javitott:hivatkozas	kisero	
-adat/bdb_szakaszok.tsv	strong=H8659|sorszam=3	eredet	-	0	javitott:hivatkozas	nyers	kisero	
 adat/bdb_szakaszok.tsv	strong=H9005|sorszam=7	eredet	-	0	javitott:heber_sorrend	javitott:heber_sorrend,hivatkozas	kisero	
 adat/bdb_szakaszok.tsv	strong=H9005|sorszam=37	eredet	-	0	javitott:heber_sorrend,hivatkozas,pe_mem	javitott:heber_sorrend,pe_mem	kisero	
 adat/bdb_szakaszok.tsv	strong=H9000|sorszam=18	eredet	-	0	javitott:heber_sorrend,hivatkozas,maqqef,pe_mem	javitott:heber_sorrend,hivatkozas,maqqef	kisero	
@@ -1186,7 +1173,7 @@ adat/forditasok.tsv	szotar=BDB|strong=H3556|entry_id=H3556|jelentes_szam=sz2|mez
 adat/forditasok.tsv	szotar=BDB|strong=H3368|entry_id=H3368|jelentes_szam=sz4|mezo=forditas_hu	forras_hash	-	0	3258e880697e28832f7e837d584a0bc17362f2de	53ccb799d3e2169aaf1b095e20f5ce9f65f8811a	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H3368|entry_id=H3368|jelentes_szam=sz7|mezo=forditas_hu	forras_hash	-	0	d1ed992b6e57dfec59c1176134fd273b261d621d	4d11aeef807f336baaf37aa9b1d903bdb3c7926d	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H3766|entry_id=H3766|jelentes_szam=sz4|mezo=forditas_hu	forras_hash	-	0	46dd7afbb531b14ca1f0451af9af75a60efdaef0	4423caeb944bace80221cbdd9ee22cae74bfcd36	kisero	
-adat/forditasok.tsv	szotar=BDB|strong=H4136|entry_id=H4136|jelentes_szam=sz9|mezo=forditas_hu	forras_hash	-	0	277ca1bef4401adc70799eabad80b9ea2fac968c	ced09f6807ad8392671bc752336fe9e279917264	kisero	
+adat/forditasok.tsv	szotar=BDB|strong=H4136|entry_id=H4136|jelentes_szam=sz9|mezo=forditas_hu	forras_hash	-	0	277ca1bef4401adc70799eabad80b9ea2fac968c	543e86812e9ae17bfdd837d46e78dad98d9ce09c	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H3068|entry_id=H3068|jelentes_szam=sz10|mezo=forditas_hu	forras_hash	-	0	cd55a88ceb09dcf10d524f12280ac5cd361307ac	e07149fb2720f101380330da0553b0171f6b63b5	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H0834|entry_id=H834|jelentes_szam=sz24|mezo=forditas_hu	forras_hash	-	0	652821d0f908e56fee5e5b56e77daaf35fdb21aa	e7ff534b1de18cf630be8eab503e803c37b93941	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H3808|entry_id=H3808|jelentes_szam=sz4|mezo=forditas_hu	forras_hash	-	0	2b7a777bf27f48cabe2cceb85ef65cd8bd0e3aa5	8154f4092967041635b9c2484e5918f1f011c32a	kisero	
@@ -1283,7 +1270,7 @@ adat/forditasok.tsv	szotar=BDB|strong=H1310|entry_id=H1310|jelentes_szam=sz3|mez
 adat/forditasok.tsv	szotar=BDB|strong=H7185|entry_id=H7185|jelentes_szam=sz2|mezo=forditas_hu	forras_hash	-	0	183283e2dc0b91dea4333539eb6f22ed0d7084d4	50fefa555fe8c7731e7f104eefc9aef4302d7811	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H8181|entry_id=H8181|jelentes_szam=sz3|mezo=forditas_hu	forras_hash	-	0	568530e226b93982db6217d957951b8acb4f4291	f3ad26da65349d87f6b86f4c290094902606907f	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H8251|entry_id=H8251|jelentes_szam=sz2|mezo=forditas_hu	forras_hash	-	0	df619e2fd9c2a802b1f71037eb56c0104fc7c7c3	00104c8a13cae963cc5ba121b80bb9faf24021bc	kisero	
-adat/forditasok.tsv	szotar=BDB|strong=H8659|entry_id=H8659|jelentes_szam=sz3|mezo=forditas_hu	forras_hash	-	0	80328bc35f385e5cbe09a36872a8c69cf61cb8cb	152b11cb1af9351a79a2ab1bacd919d3142219cb	kisero	
+adat/forditasok.tsv	szotar=BDB|strong=H8659|entry_id=H8659|jelentes_szam=sz3|mezo=forditas_hu	forras_hash	-	0	80328bc35f385e5cbe09a36872a8c69cf61cb8cb	78e3f74bd03008ce84941c73410cb03307565d8c	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H7136|entry_id=H7136|jelentes_szam=sz2|mezo=forditas_hu	forras_hash	-	0	0e2a8c5c9659e4a2e89c84004c1f66344fe63e10	4b2d3ae39f75f047a3748d2b4df4e66eeb4e16fc	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H7797|entry_id=H7797|jelentes_szam=sz3|mezo=forditas_hu	forras_hash	-	0	d30ae26ac7bfe392385a8bc1867825b48c153745	c684adf1f07447492de93b958678a514b54ad981	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H8052|entry_id=H8052|jelentes_szam=sz3|mezo=forditas_hu	forras_hash	-	0	8a5100fa1ba3d8d8274c32905e43ba13f2660d30	c282ddf88dc6bcc602f980b7f29a61e14899148e	kisero	
@@ -1338,7 +1325,6 @@ adat/forditasok.tsv	szotar=BDB|strong=H0461|entry_id=H461|jelentes_szam=sz6|mezo
 adat/forditasok.tsv	szotar=BDB|strong=H1877|entry_id=H1877|jelentes_szam=sz2|mezo=forditas_hu	forras_hash	-	0	6a27470cda941551877e22b6f1389bc423163445	ada9794e02096600f853a9f9216cba02de25a7ee	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H2000|entry_id=H2000|jelentes_szam=sz5|mezo=forditas_hu	forras_hash	-	0	a68effa57b08f3e3768eb67ed19083da704067c1	c44b71b5939643d57d9ef9666eb2cb46bdf21122	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H2365|entry_id=H2365|jelentes_szam=sz2|mezo=forditas_hu	forras_hash	-	0	cb48c4377be30c4b32a2fd354e9350f010dc7096	8ef80f72600898b1922720a3cdd64f7df36f2936	kisero	
-adat/forditasok.tsv	szotar=BDB|strong=H4383|entry_id=H4383|jelentes_szam=sz6|mezo=forditas_hu	forras_hash	-	0	bdcc8a1c3837cd12918f99e50ccb8f32fb184035	bb86d3709a15722a656ed55a03eae78c4b76f60e	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H5640|entry_id=H5640|jelentes_szam=sz7|mezo=forditas_hu	forras_hash	-	0	1760267d35b29338f5c945735396385f21cb7290	edba44130a702a886906b20d944ca95a0293ca1b	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H5916|entry_id=H5916|jelentes_szam=sz3|mezo=forditas_hu	forras_hash	-	0	360a6bb2ef75e6f9fb45ea4cbef10b8cff98d6ac	6fc1a7b50b91ddc703c6a1d62583a44eda73283f	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H1504|entry_id=H1504|jelentes_szam=sz10|mezo=forditas_hu	forras_hash	-	0	04e53ddef61b29063c7968b21454df902bafad70	71cc9a4901d225ba637a4e4fc24d15aa11fc1a81	kisero	
@@ -1380,14 +1366,14 @@ adat/forditasok.tsv	szotar=BDB|strong=H5123|entry_id=H5123|jelentes_szam=sz2|mez
 adat/forditasok.tsv	szotar=BDB|strong=H5365|entry_id=H5365|jelentes_szam=sz3|mezo=forditas_hu	forras_hash	-	0	71f98e00cf09334dcd9b227e40d64bdcff58c4e8	3d0757a37a7bef63dd016c9c3c2e78efaf43d3f2	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H6979|entry_id=H6979|jelentes_szam=sz4|mezo=forditas_hu	forras_hash	-	0	fdbfdb191df82c1956e37e54d9227b116ccf7f42	c6a145464c99efe56cc274bdc57a3f165b555833	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H7400|entry_id=H7400|jelentes_szam=sz2|mezo=forditas_hu	forras_hash	-	0	e743b2668e1a7ebe26496c06b2f05cff9bbbe3f1	5823231e331708b815f6fb0d0cbf36770fc24246	kisero	
-adat/forditasok.tsv	szotar=BDB|strong=H7655|entry_id=H7655|jelentes_szam=sz4|mezo=forditas_hu	forras_hash	-	0	76456724b723f6cfa835ba775f3991db95da9be3	96e7ee858ae97830b5ee992966e5486bfbb3eb0a	kisero	
+adat/forditasok.tsv	szotar=BDB|strong=H7655|entry_id=H7655|jelentes_szam=sz4|mezo=forditas_hu	forras_hash	-	0	76456724b723f6cfa835ba775f3991db95da9be3	ad0a84f11bc57ac4a5cf0d8884449b2974ab5af2	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H0500|entry_id=H500|jelentes_szam=sz2|mezo=forditas_hu	forras_hash	-	0	b78aba2785982c383a4206a8741327747a6bbbdd	4fbdec2fa51a339355f8ca8a91e28e77b254ccbf	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H0011|entry_id=H11|jelentes_szam=sz3|mezo=forditas_hu	forras_hash	-	0	991ff1e32d0b4ff04f9f589ebfffb579f00713e9	0a69ef28ea2e28cea40a283f8cf90f87ff081a72	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H7951|entry_id=H7951|jelentes_szam=sz2|mezo=forditas_hu	forras_hash	-	0	6f593ba0b692c5b181388d5c353896f7eca17847	cafaec6b0740c9fc5ff361f94d0800de52407108	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H8485|entry_id=H8485|jelentes_szam=sz2|mezo=forditas_hu	forras_hash	-	0	3000903c044b54996feba95db66282b99ab0c73b	eb216d8764ce6f4a88c9c49d024ab744c00b2377	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H1012|entry_id=H1012|jelentes_szam=sz2|mezo=forditas_hu	forras_hash	-	0	38b9c4133f1d5550a7e9fd40c399eed0dca64e0f	ce42f316d53a5b5c87d8de9939f0869c6f643891	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H1474|entry_id=H1474|jelentes_szam=sz2|mezo=forditas_hu	forras_hash	-	0	86289f992c1e156dd478754ec22c25abfb2daaed	aae16bb813902b2f50d9567e0e123a6343c697cc	kisero	
-adat/forditasok.tsv	szotar=BDB|strong=H1740|entry_id=H1740|jelentes_szam=sz4|mezo=forditas_hu	forras_hash	-	0	01f3ee36e0657f6f8b981f0eb8fdf52cb28e7b00	c5e75aed689b29beab723251890d8bcd3c38ea79	kisero	
+adat/forditasok.tsv	szotar=BDB|strong=H1740|entry_id=H1740|jelentes_szam=sz4|mezo=forditas_hu	forras_hash	-	0	01f3ee36e0657f6f8b981f0eb8fdf52cb28e7b00	9d622133ecf1207315ee6c65fb8b2ba2cb77fe62	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H5920|entry_id=H5920|jelentes_szam=sz4|mezo=forditas_hu	forras_hash	-	0	d47a92984d2c88252162cf8b69c2c3f4c427d0a7	f13143dac05b45b8f8533b462a20abcb91221e86	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H6778|entry_id=H6778|jelentes_szam=sz2|mezo=forditas_hu	forras_hash	-	0	3595bc25517307a048dfe989fb3dcac9a631cec2	c01b17513afaf8a5ce52de0408509a8ced3f9ac4	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H7300|entry_id=H7300|jelentes_szam=sz2|mezo=forditas_hu	forras_hash	-	0	42faf31d7a7dad8bdb59aec40b7d44d6e79be01a	b892c7d766cfd47fb1778ca85f2ff77634d710a4	kisero	
@@ -1490,19 +1476,12 @@ adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H3678\t7\tBDB4107\thivatkozas\t\t1\tה�
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H3722\t12\tBDB4155\tvers_szokoz\t\t1\tעלשֿׁגגתוֺ\tעל שׁגגתוֺ\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H3722 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H3733\t2\tBDB3959\tvers_szokoz\t\t1\tבְּכַרהַֿגָּמָל\tבְּכַר הַגָּמָל\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H3733 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H3781\t2\tBDB4225\thivatkozas+pe_mem\t\t1\tוְכַילַמּוֺת Paslm Jer\tוְכַילַפּוֺת Psa\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H3781 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
-adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H3782\t3\tBDB4224\thivatkozas\t\t1\tPaslm 2 Chron\tPsa\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H3782 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
-adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H3782\t4\tBDB4224\thivatkozas\t\t1\tPaslm Isa\tPsa\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): csak törlő csere: a nyers alak marad\tscope=H3782 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
-adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H3782\t5\tBDB4224\thivatkozas\t\t1\tPaslm Isa\tPsa\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H3782 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
-adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H3782\t5\tBDB4224\thivatkozas\t\t1\tPaslm 2 Chron\tPsa\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H3782 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
-adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H3782\t5\tBDB4224\thivatkozas\t\t1\tPaslm Neh\tPsa\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H3782 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
-adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H3782\t15\tBDB4224\thivatkozas\t\t1\tPaslm Prov\tPsa\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): csak törlő csere: a nyers alak marad\tscope=H3782 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H3856\t6\tBDB4338\theber_sorrend\t\t1\tזִקִים הַיֹּרֶה Prov Gen\tהַיֹּרֶה זִקִים Prov \tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H3856 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H3963\t2\tBDB4480\tvers_szokoz\t\t1\tוְל ׳חֹמֶרשְֿׂעֹרִים\tחֹמֶר שְׂעֹרִים וְל׳\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H3963 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H4039\t2\tBDB1664\thivatkozas\t\t1\tZe\tZech\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H4039 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H4043\t2\tBDB1708\thivatkozas\t\t1\t1Chron\t2Chr\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H4043 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H4136\t9\tBDB4546\thivatkozas+maqqef\t\t1\tאלמֿול וְאַליִֿרְעוּ, Joel Exodus\tאל־מול וְאַל־יִרְעוּ, Josh\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H4136 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H4196\t17\tBDB2280\tazonositatlan:egyeb\t\t1\t30, Songs\t30, \tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H4196 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
-adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H4383\t6\tBDB4227\thivatkozas\t\t1\tPaslm Lev\tPsa\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): csak törlő csere: a nyers alak marad\tscope=H4383 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H4480\t9\t\tvers_szokoz\t\t1\tמכלהֿעמים סְגֻלָּה\tסְגֻלָּה מכל העמים\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H4480 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H4480\t14\t\theber_sorrend\t\t1\tיַפְרִחַ\tמֵרֵיחַ\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H4480 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H4480\t14\t\theber_sorrend\t\t1\tמֵרֵיחַ,\tיַפְרִחַ,\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H4480 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
@@ -1517,11 +1496,9 @@ adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H4709\t6\tBDB7182\tvers_szokoz\t\t1\tב
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H4839\t2\tBDB4829\tvers_szokoz\t\t1\tשְׁפוֺךְ וְאֶתהַֿמָּרָק\tוְאֶת הַמָּרָק שְׁפוֺךְ\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H4839 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H5057\t6\tBDB4964\thivatkozas\t\t1\t2 Chron\t1Chr\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H5057 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H5158\t5\tBDB5112\thivatkozas\t\t1\tChron\t2Chr\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H5158 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
-adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H5186\t4\tBDB5153\thivatkozas\t\t1\tJoel Ex\tJer\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H5186 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H5315\t13\tBDB5310\theber_sorrend\t\t1\tנפשׁ מלּט1Sam\tמלּט נפשׁ1Sam\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H5315 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H5327\t8\tBDB5330\tazonositatlan:egyeb\t\t1\tLev Jer\tLev \tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H5327 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H5384\t2\tBDB5415\theber_sorrend\t\t1\tהַנָּשֶׁה גִּיד Gen Genesis\tגִּיד הַנָּשֶׁה Gen \tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H5384 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
-adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H5608\t14\tBDB5696\thivatkozas\t\t1\t1Chron\t2Chr\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H5608 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H5656\t7\tBDB5744\thivatkozas\t\t1\t2Chron\tNum\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H5656 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H5750\t6\tBDB5855\theber_sorrend+hivatkozas\t\t1\tחַי אֲבִיכֶם הַעוֺד, 2Chron\tהַעוֺד אֲבִיכֶם חַי, Gen\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H5750 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H5750\t6\tBDB5855\thivatkozas\t\t1\t2Chron\tGen\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H5750 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
@@ -1529,6 +1506,7 @@ adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H5920\t4\tBDB6085\tazonositatlan:egyeb\
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H5930\t3\tBDB6072\tazonositatlan:egyeb\t\t1\t3:5; Neh\t3:5; \tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H5930 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H5973\t25\tBDB6145\thivatkozas\t\t1\tPhoenician\tPharaoh\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H5973 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H6133\t2\tBDB6330\thivatkozas+pe_mem\t\t1\t׳ע גֵּר מִשְׁמַּחַת Leviticus 23:47\tע׳ מִשְׁפַּחַת גֵּר Lev 25:47\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H6133 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
+adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H6285\t5\tBDB6503\theber_sorrend\t\t1\tפ ׳קֵדְמָה\tקֵדְמָה פ׳\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): a mi láncunk rontása: a helyes rend a „פ׳ קֵדְמָה” (Sefaria ugyanott: Ex 27:13; 2Móz 27:13 „לִפְאַת קֵדְמָה”); a lánc előtti alak marad\tscope=H6285 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H6307\t2\tBDB6533\tvers_szokoz\t\t1\tמַּדַּןאֲֿרָם\tפַּדַּן אֲרָם\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H6307 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H6435\t4\tBDB6677\tvers_szokoz\t\t1\tהִשָׁמֶרלְֿךָ\tהִשָׁמֶר לְךָ\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H6435 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H6631\t4\tBDB3660\tvers_szokoz\t\t1\tוְכָלצֶֿאֱצָאֶ֑יהָ תֵּבל\tתֵּבל וְכָל צֶאֱצָאֶ֑יהָ\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H6631 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
@@ -1553,7 +1531,6 @@ adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H8398\t2\tBDB3404\thivatkozas\t\t1\t1Ch
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H8548\t8\tBDB4540\tazonositatlan:egyeb\t\t1\tNeh Neh\tNeh \tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H8548 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H8581\t7\tBDB9216\tazonositatlan:egyeb\t\t1\tJob Job\tJob \tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H8581 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H8622\t2\tBDB7379\thivatkozas\t\t1\tהַשָּׁנָה2Chron 24:33;\tהַשָּׁנָה2Chr 24:23;\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H8622 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
-adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H8659\t3\tBDB9257\thivatkozas\t\t1\t2 Chron\t1Kin\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H8659 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H9003\t44\tBDB871\tvers_szokoz\t\t1\tבְּכָלזֿאת\tבְּכָל זאת\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H9003 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H9004\t17\tBDB3870\tvers_szokoz\t\t1\tאתמֿרימיו\tאת מרימיו\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H9004 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	
 adat/bdb_forras_jelolt.tsv		#sor	-	0	""	"H9005\t34\tBDB4264\tvers_szokoz\t\t1\tלְכָלנֶֿפֶשׁ\tלְכָל נֶפֶשׁ\tjelolt_marad\tnyersen áll (a szerkesztő, 2026-12-23): saját igazolás nélkül\tscope=H9005 | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23\t"	kisero	

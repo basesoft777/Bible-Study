@@ -13,6 +13,7 @@ import sys
 
 KAPU = os.path.expanduser('~/wt-ki23-9-kapu/eszkozok/beolvaszto/atemelt.py')     # csak olvasva
 _kapu = []
+_versek = {}
 ISMETLES = 'ismétlés'
 HAMIS_BIZONYITEK = 'D79: ismert hamis jel (dontes_elokeszites.md)'
 OSZLOPOK = ('tabla', 'kulcs', 'mezo', 'cella_hash', 'elofordulas', 'regi', 'uj', 'fajta', 'bizonyitek', 'naplo_azon',
@@ -80,7 +81,96 @@ SZAMOK = [
     ('H7903', '3', 'Leviticus 18:33,', 'Leviticus 18:23,', '3Móz 18:23', '3Móz 18:23'),
     ('H8393', '4', '2Chron 32:38;', '2Chron 32:28;', '2Krón 32:28', '2Krón 32:28'),
     ('H8622', '2', '2Chron 24:33;', '2Chron 24:23;', '2Krón 24:23', '2Krón 24:23'),
+    # a könyvnév-csere öröklő hivatkozásai: a forrásban elveszett könyvnév a saját helyére, különben a csere (`KONYVCSERE`)
+    # után a csupasz szám a rossz könyvet örökölné
+    ('H4136', '9', 'of, 26:9', 'of, Exod 26:9', '2Móz 26:9', '2Móz 26:9'),
+    ('H7655', '4', 'חַד 3:19', 'חַד Dan 3:19', 'Dán 3:19', 'Dán 3:19'),
+    ('H8659', '3', '|| 9:21', '|| 2Chr 9:21', '2Krón 9:21', '2Krón 9:21'),
 ]
+
+
+# `konyvcsere` (a kapitány, 2026-12-23): a hivatkozás előtti könyvnév (torz szó) cseréje egy jó könyvnévre, MINDKÉT tanúval
+# (Sefaria ugyanott a jó könyvvel és számmal + a TAHOT célvers a szócikk szavával). Akinek nincs meg mindkettő, az nyers.
+# (nyelv, strong, szakasz|None, regi, uj, célvers (Károli), öröklő versek)
+KONYVCSERE = [
+    ('en', 'H0457', '4', '1Chron 97:7', 'Psa 97:7', 'Zsolt 97:7', ()),
+    ('en', 'H1962', '3', 'Hab Micah 6:2', 'Job 6:2', 'Jób 6:2', ()),
+    ('en', 'H1740', '4', 'Songs 2Chr 4:6', '2Chr 4:6', '2Krón 4:6', ()),
+    ('en', 'H3781', '2', 'Paslm Jer 74:6', 'Psa 74:6', 'Zsolt 74:6', ()),
+    ('hu', 'H3781', '2', 'Paslm Zsolt 74:6', 'Zsolt 74:6', 'Zsolt 74:6', ()),
+    ('en', 'H3782', '3', 'Paslm 2 Chron 105:37', 'Psa 105:37', 'Zsolt 105:37', ()),
+    ('en', 'H3782', '4', 'Paslm Isa 107:12', 'Psa 107:12', 'Zsolt 107:12', ()),
+    ('en', 'H3782', '5', 'Paslm Isa 109:24', 'Psa 109:24', 'Zsolt 109:24', ()),
+    ('en', 'H3782', '5', 'Paslm 2 Chron 105:37', 'Psa 105:37', 'Zsolt 105:37', ()),
+    ('en', 'H3782', '5', 'Paslm Neh 31:11', 'Psa 31:11', 'Zsolt 31:11', ()),
+    ('en', 'H3782', '15', 'Paslm Prov 64:9', 'Psa 64:9', 'Zsolt 64:9', ()),
+    ('en', 'H4043', '2', '1Chron 32:5', '2Chr 32:5', '2Krón 32:5', ()),
+    ('en', 'H4136', '9', 'Joel Exodus 8:33', 'Josh 8:33', 'Józs 8:33', ('Józs 9:1', 'Józs 22:11')),
+    ('en', 'H4196', '17', 'Songs 2Chr 4:1', '2Chr 4:1', '2Krón 4:1', ()),
+    ('en', 'H4383', '6', 'Paslm Lev 119:165', 'Psa 119:165', 'Zsolt 119:165', ()),
+    ('hu', 'H4383', '6', 'Paslm Zsolt 119:165', 'Zsolt 119:165', 'Zsolt 119:165', ()),
+    ('en', 'H4603', '10', '1Chron 30:7', '2Chr 30:7', '2Krón 30:7', ()),
+    ('en', 'H4709', '2', '(exceptHos Josh 5:1', '(except Hos 5:1', 'Hós 5:1', ()),
+    ('en', 'H5186', '4', 'Joel Ex 51:25', 'Jer 51:25', 'Jer 51:25', ()),
+    ('en', 'H5608', '14', '1Chron 34:13', '2Chr 34:13', '2Krón 34:13', ()),
+    ('en', 'H5656', '7', '2Chron 8:19', 'Num 8:19', '4Móz 8:19', ('4Móz 8:22', '4Móz 18:31')),
+    ('en', 'H5750', '6', '2Chron 43:27', 'Gen 43:27', '1Móz 43:27', ()),
+    ('en', 'H5750', '6', '2Chron 45:3', 'Gen 45:3', '1Móz 45:3', ()),
+    ('en', 'H6981', '3', 'Chron Judg 9:19', '1Chr 9:19', '1Krón 9:19', ()),
+    ('en', 'H7655', '4', 'pluralEzra Dan 7:14', 'plural Ezra 7:14', 'Ezsd 7:14', ()),
+    ('en', 'H8398', '2', '1Chron 96:13', 'Psa 96:13', 'Zsolt 96:13', ()),
+    ('en', 'H8398', '2', '1Chron 98:7', 'Psa 98:7', 'Zsolt 98:7', ()),
+    ('en', 'H8659', '3', '2 Chron 10:22', '1Kin 10:22', '1Kir 10:22', ()),
+]
+
+
+def karoli(konyv, szam):
+    """A könyv MT-számú versének Károli-számai (a kapu `karoli_szamok` függvényének mása, ugyanabból a táblából)."""
+    if not _versek:
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                               kapu().VERSTABLA), encoding='utf-8-sig') as f:
+            sorok = [x.rstrip('\r').split('\t') for x in f.read().split('\n') if x.strip() and x[0] != '#']
+        for m in sorok[1:]:
+            d = dict(zip(sorok[0], m))
+            hely = kapu().vers_bont(d.get('igehely_karoli', ''))
+            if hely:
+                _versek.setdefault((hely[0], d.get('igehely_mt') or hely[1]), set()).add(hely[1])
+    return _versek.get((konyv, szam), set())
+
+
+def konyv_tanuk(L, idezo, v, st, regi, uj, cel, kornyezet):
+    """[TAHOT, SEFARIA] tétel a könyvcseréhez; hiányos lista, ha valamelyik tanú nincs meg."""
+    k = kapu()
+    esetek = k._konyvcserek(regi, uj)
+    if not esetek:
+        return []
+    konyv, szam = esetek[0]
+    tahot = []
+    s = L.V.strong_kulcs(st)
+    for hely in v.vers:
+        b = k.vers_bont(hely)
+        if b and b[0] == konyv and b[1] in karoli(konyv, szam):
+            szo = [w[1].strip() for w in v.vers[hely] if s in w[2]]
+            if szo and idezo.jegyzek.idezet_megvan('TAHOT', L.tk(hely), szo[0]):
+                tahot = ['TAHOT::%s::igazol::%s' % (L.tk(hely), szo[0])]
+                break
+    legjobb = None
+    sajat = {szam}
+    for fajl, t, links in idezo.szovegek(st):
+        for m in re.finditer(r'(?<![\d:])%s(?!\d)' % re.escape(szam), t):
+            for w in (30, 60, 100):
+                i, j = max(m.start() - w, 0), min(m.end() + 8, len(t))
+                while i > 0 and not t[i - 1].isspace():
+                    i -= 1
+                while j < len(t) and not t[j].isspace():
+                    j += 1
+                q = ' '.join(t[i:j].split())
+                if not q or ';;' in q or '::' in q or not k._par_az_idezetben(q, konyv, szam):
+                    continue
+                pont = len(kozos(kornyezet, q, sajat))
+                if (legjobb is None or pont > legjobb[0]) and idezo.jegyzek.idezet_megvan('SEFARIA_BDB', fajl, q):
+                    legjobb = (pont, fajl, q)
+    return tahot + (['SEFARIA_BDB::%s::igazol::%s' % legjobb[1:]] if legjobb and legjobb[0] else [])
 
 
 def puszta_torles(regi, uj):
@@ -110,7 +200,8 @@ def biz(fajta, tanu):
 def kapu_baj(cella, st, regi, uj, fajta, tanu, idezo):
     """A kapu saját mérése a listasorra (None: elfogadja)."""
     e = {'fajta': fajta, 'regi': regi, 'uj': uj, 'bizonyitek': biz(fajta, tanu)}
-    return kapu().engedely_baj(e, st, [tuple(t.split('::', 3)) for t in tanu] or None, idezo.jegyzek.idezet_megvan)
+    return kapu().engedely_baj(e, st, [tuple(t.split('::', 3)) for t in tanu] or None, idezo.jegyzek.idezet_megvan,
+                              karoli)
 
 
 def szavak(t):
@@ -158,7 +249,7 @@ MAS_CIKK = {'H9003': ('\u05d1', 'בְּ, a ב elöljáró címszava'),
 def hely_szoveg(idezo, st, meta, fajta, nyers_t, rs, regi, tanu, nyers, regi_np):
     """A `hely_ellenorzes` oszlop: miből látszik, hogy az idézet ennek a szócikknek ugyanerről a helyéről való. A közös
     szavak gépi gyűjtése; ha nincs közös szó, a sor nem írható meg (megáll)."""
-    if fajta not in ('jel_folyamatos', 'ket_konyv'):
+    if fajta not in ('jel_folyamatos', 'ket_konyv', 'konyvcsere'):
         return '-'
     hu_kornyezet, sz = '', ''
     if meta['azon'].startswith('jel:'):
@@ -177,6 +268,15 @@ def hely_szoveg(idezo, st, meta, fajta, nyers_t, rs, regi, tanu, nyers, regi_np)
         alap = nyers_t[max(rs - 70, 0):rs] + ' ' + nyers_t[rs + len(regi):rs + len(regi) + 70]
         kihagy = ()
     reszek = []
+    if meta['azon'].startswith('kcs:') and ':hu:' in meta['azon']:     # a magyar cella nem angol: a hely az angol párból
+        cv = regi.rsplit(' ', 1)[1]
+        darabok = [d['szoveg'][max(m.start() - 90, 0):m.end() + 20] for d in nyers.values() if d['strong'] == st
+                   and 'szoveg' in d for m in re.finditer(r'(?<![\d:])%s(?!\d)' % re.escape(cv), d['szoveg'])]
+        if not darabok:
+            raise SystemExit('HIBA: hely: nincs angol pár: %s %s' % (st, regi))
+        alap = ' '.join(darabok)
+        reszek.append('a magyar hely („%s”) angol párja: „%s”' % (' '.join(nyers_t[max(rs - 45, 0):rs + len(regi)].split()),
+                                                              ' '.join(darabok[0].split())))
     for t in tanu:
         nev, hely, _i, idezet = t.split('::', 3)
         if nev == 'SEFARIA_BDB':
@@ -196,7 +296,7 @@ def hely_szoveg(idezo, st, meta, fajta, nyers_t, rs, regi, tanu, nyers, regi_np)
         else:
             reszek.append('TAHOT %s: „%s” %s' % (hely, idezet, 'a sorban idézett alak (a %s sor utaló bejegyzése)' % st
                           if st in IDEZETT_ALAK else 'a %s szócikk szava (a versben a %s Strong-szám)' % (st, st)))
-    if fajta == 'ket_konyv':
+    if fajta in ('ket_konyv', 'konyvcsere'):
         fej = [e.get('headword') for _r, (_f, e) in sorted(idezo.sef.cikkek(st).items(), key=lambda x: str(x[0]))]
         reszek.insert(0, 'a %s%s gondozott nyers cellája, a hely: „%s”'
                       % (st, ' („%s”)' % fej[0] if fej else '', ' '.join(nyers_t[max(rs - 45, 0):rs + len(regi) + 15].split())))
