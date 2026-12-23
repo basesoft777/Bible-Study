@@ -163,3 +163,20 @@ kézi ítéletre várnak, nyitva maradnak. Beadandó: `lxx_csere_irhato.tsv`, 89
 
 A KH számai (23 979; 21 327 / 11 080 / 2652), a versmegfeleltetés 436/436 egyezése, és az `lsj_csere.tsv` (292) és az `lxx_csere.tsv` (234) minden
 kulcsa, régi értéke és hash-e a mai táblákkal: eltérés 0. A független Opus-kör a beírási PR-é, még nem futott.
+
+## 8. Száraz futás a #1450 kapujával (2026-12-23)
+
+`proveniencia: scope=lsj_csere_irhato.tsv (255) és mind a 292 sor | forras=beolvaszt.py, a #1450 feje (82cb975c0) és ez az ág egyesítve, külön munkafában, --ir nélkül | ts=2026-12-23`
+
+- **A 255 soros lista: 255 átmegy, 0 elutasítva.** Tanú: `PERSEUS_XML@99.9::Strong_padded=G…`, eredménytábla: `lsj_perseus_eredmeny.tsv`, jegyzéksor: `mert_tanuk.tsv` (D71).
+- **A kapu maga 290-et engedne át** (109 vakon megítélt + 181 gépi; elutasítja: G1390, G1650). A 35 sor különbsége név szerint, a kapu ezeket nem látja:
+
+| ok | sor | Strong |
+|---|---|---|
+| a régi szöveg azonos az újjal (`nem_hiba`) | 13 | G0089, G0149, G0209, G0633, G0894, G0976, G1166, G2792, G2910, G3134, G3396, G3644, G4418 |
+| ellentmondó lemma-tanú, gépi sor | 8 | G0471, G0925, G1452, G2082, G2277, G3391, G4275, G4668 |
+| ellentmondó lemma-tanú, vakon jó | 5 | G2046, G2442, G4483, G4833, G5315 |
+| a régi alak hibája nem igazolt | 4 | G2102, G3305, G3555, G4556 |
+| A5: a régi cella kevert, vak ítélet nincs | 5 | G0858, G1174, G2655, G3660, G4517 |
+
+A 109-ből így 87, a 181-ből 168 marad: 255.

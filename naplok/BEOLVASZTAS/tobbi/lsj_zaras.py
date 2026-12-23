@@ -57,7 +57,7 @@ with open(os.path.join(ITT, 'lsj_csere_irhato.tsv'), 'w', encoding='utf-8', newl
             miert = {'regi_hibas': 'a vak ítélő szerint a régi szöveg %s szócikk' % {'mas': 'más szó', 'vegyes': 'idegen szöveggel kevert'}.get(regi[s]['regi_vak'], '?'),
                      'regi_vegyes_gepi': 'a jó szöveg mellett idegen szócikk vagy Strong-mondat is áll a régi cellában'}[e]
             assert '?' not in miert, s
-            r['regi_proba'] = 'hibas::%s::nem_keresheto: szótári szócikk, nem bibliai hely::kezi: claude-opus-5-6 | 2026-12-23 | %s' % (r['kulcs'], miert)
+            r['regi_proba'] = 'hibas::%s::nem_keresheto: szótári szócikk, nem bibliai hely; %s (claude-opus-5-6, 2026-12-23; lsj_regi_alak.tsv)' % (r['kulcs'], miert)
         idezet = J_JAV[s]['szoveg'][:80].strip()      # két szócikkes sornál is a cellába kerülő szöveg eleje
         assert '::' not in idezet and ';;' not in idezet, s
         r['tanuk'] = 'PERSEUS_XML@%s::%s::igazol::%s' % (ARANY, r['kulcs'], idezet)
