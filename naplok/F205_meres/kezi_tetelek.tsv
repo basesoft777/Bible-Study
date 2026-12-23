@@ -1,0 +1,19 @@
+# Kézzel kiolvasott, nem sorszámozott naplótételek (F205 TK1.1). A `reszlet` szó szerint áll a `forras` sorában: az alapvonal.py ellenőrzi. `sorok`: a naplóban megnevezett igehely-sorok; „—”: a napló nem bontja sorra.
+cikk	pont	lelet	sorok	db	forras	reszlet
+HAMART-001	hatarvaltozas	kikerült sor	1Móz 4:2-3	1	naplok/F182_jelentes.md	`elofordulasok.tsv` 48 → 47 sor
+HAMART-001	hatarvaltozas	bekerült sor	Jer 12:4;Jer 23:10	2	DONTESEK.md	a Jer 12:4 és a Jer 23:10 tematikus előfordulás
+ISTENTISZT-001	hatarvaltozas	kikerült sor, 1. kör	—	11	DONTESEK.md	a hét sor is kikerül (33 → 22, a K1/K2-vel)
+ISTENTISZT-001	hatarvaltozas	kikerült sor, 2. kör	ApCsel 9:14;ApCsel 9:21	2	naplok/HATAR_ISTENTISZT-001.md	az ApCsel 9:14 és 9:21 a fölérendelt fogalomhoz kerül (22 → 20)
+TEREMT-001	hatarvaltozas	egy sorból kettő	Jel 20:1;Jel 20:3	1	naplok/F239_hatar.md	a DT1014 után beépítve 43: a Jel 20:1–3 helyén Jel 20:1 és 20:3
+ALVIL-001	hatarvaltozas	bekerült sor	Mt 16:18;1Kor 15:55	2	naplok/HATAR_ALVIL-001.md	mindkét hely beépített
+ANTROP-001	hatarvaltozas	nem változott	—	0	naplok/HATAR_ANTROP-001.md	az 1Kor 2:15 bent marad, a név szerinti kivétellel
+HAMART-001	jelentespont	kétes pont igazolva	1Móz 6:5	1	naplok/F182_jelentes.md	`ketes:jp_tanu_elter`
+HAMART-001	forditas	pótolt rövid glossza (Strong)	—	3	naplok/F182_jelentes.md	3 új sor — G1944
+ANTROP-001	forditas	pótolt Thayer-szakasz (Strong: 2)	—	11	naplok/F123_ANTROP2_forditas.md	**11 sor** az `adat/forditasok.tsv`-be
+ALVIL-001	forditas	hiányzó rövid glossza (G0086)	—	1	naplok/F123_M4_ALVIL-001.md	a `forditasok.tsv`-ben csak a `teljes` sor van
+ISTENTISZT-001	vita_visszhang	pótolt tanú	Róm 10:13;Jóel 2:32	2	naplok/F194_naplo.md	2 tanú a HCF-szövegből: Órigenész a Róm 10:13-nál
+TEREMT-001	vita_visszhang	pótolt vita-sor	—	4	naplok/F239_atado_U1b.md	2 forrás-sor (Tsumura
+TEREMT-001	vita_visszhang	pótolt tanú	—	16	naplok/F239_jelentes.md	`visszhang_tanuk` +16
+HAMART-001	versszam	átszámozott vagy jelölt szótári hivatkozás	—	29	naplok/F182_jelentes.md	a HAMART lapon 21 átszámozott, 8 jelölt hivatkozás
+ISTENTISZT-001	versszam	más zsoltárkulcs miatt ellenőrizetlen megfelelő	Zsolt 116:4;Zsolt 116:13;Zsolt 116:17	3	naplok/F194_naplo.md	a forrás kulcsa Zsolt 114:4, 115:4, 115:8
+TEREMT-001	versszam	görög zsoltárszám a tanúsorban	Jel 20:3	1	naplok/F239_jelentes.md	A sor idézett helyei között „Zsolt 117:24” áll
