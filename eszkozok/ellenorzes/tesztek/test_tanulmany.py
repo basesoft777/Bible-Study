@@ -14,6 +14,7 @@ Futtatas a repo gyokerebol:
 """
 
 import os
+import subprocess
 import sys
 import unittest
 
@@ -109,6 +110,109 @@ class E20Teszt(unittest.TestCase):
             _ir(gy, K.TANULMANY_SABLON, SABLON)
             rel = _ir(gy, NEM_TANULMANY, "# semmi\n")
             self.assertEqual(SZ.e20_kotelezo_szakaszok([rel]), [])
+
+
+SABLON_UJ = SABLON.replace(
+    "## 7.", "## 4/b. Jelölt blokkok *(a motívumcikknek; új tanulmányban kötelező)*\n\nblokk\n\n## 7.")
+BLOKK = "\n## 4/b. Jelölt blokkok\n\nEgy blokk.\n"
+REGI = 'genezis/1Móz_97v1_bovitett.md'
+UJ = 'genezis/1Móz_99v1_bovitett.md'
+ATNEVEZETT = 'genezis/1Móz_96v1_bovitett.md'
+NAPLOBOL = 'genezis/1Móz_95v1_bovitett.md'
+
+
+def _git(gyoker, *args):
+    subprocess.check_output(
+        ['git', '-c', 'user.name=teszt', '-c', 'user.email=teszt@teszt.test',
+         '-c', 'commit.gpgsign=false', '-c', 'core.autocrlf=false'] + list(args),
+        cwd=gyoker, stderr=subprocess.DEVNULL)
+
+
+def _commit(gyoker):
+    _git(gyoker, 'add', '-A')
+    _git(gyoker, 'commit', '-q', '-m', 'teszt')
+
+
+def _hosszu(cim):
+    return JO_TANULMANY + ''.join('%s sor %d.\n' % (cim, i) for i in range(30))
+
+
+class E20UjTanulmanyTeszt(unittest.TestCase):
+    """F75 TL1.1: a 4/b. szakaszt csak a diffben új tanulmánytól kéri."""
+
+    def test_regi_tanulmany_jelolt_szakasz_nelkul(self):
+        with _IdeiglenesGyoker() as gy:
+            _ir(gy, K.TANULMANY_SABLON, SABLON_UJ)
+            rel = _ir(gy, REGI, JO_TANULMANY)
+            self.assertEqual(SZ.e20_kotelezo_szakaszok([rel]), [])
+            # a régiben a 4/b. címét és törzsét sem ítéli
+            _ir(gy, REGI, JO_TANULMANY + "\n## 4/b. Egészen más\n")
+            self.assertEqual(SZ.e20_kotelezo_szakaszok([rel]), [])
+
+    def test_uj_tanulmany_jelolt_szakasszal_es_nelkul(self):
+        with _IdeiglenesGyoker() as gy:
+            _ir(gy, K.TANULMANY_SABLON, SABLON_UJ)
+            rel = _ir(gy, UJ, JO_TANULMANY)
+            t = SZ.e20_kotelezo_szakaszok([rel], {rel})
+            self.assertEqual([x.szint for x in t], ['HIBA'])
+            self.assertIn('4/b.', t[0].reszlet)
+            _ir(gy, UJ, JO_TANULMANY + BLOKK)
+            self.assertEqual(SZ.e20_kotelezo_szakaszok([rel], {rel}), [])
+
+    def _repo(self, gy):
+        _git(gy, 'init', '-q')
+        _ir(gy, K.TANULMANY_SABLON, SABLON_UJ)
+        _ir(gy, REGI, JO_TANULMANY)
+        _ir(gy, 'genezis/1Móz_94v1_bovitett.md', _hosszu('átnevezendő'))
+        _ir(gy, 'genezis/naplok/vazlat.md', _hosszu('napló'))
+        _commit(gy)
+        _git(gy, 'tag', 'alap')
+
+    def test_uj_tanulmanyok_valodi_gitben(self):
+        with _IdeiglenesGyoker() as gy:
+            self._repo(gy)
+            _ir(gy, REGI, JO_TANULMANY + "\nmódosítás\n")
+            _git(gy, 'mv', 'genezis/1Móz_94v1_bovitett.md', ATNEVEZETT)
+            _ir(gy, ATNEVEZETT, _hosszu('átnevezendő') + "kis módosítás\n")
+            _git(gy, 'mv', 'genezis/naplok/vazlat.md', NAPLOBOL)
+            _ir(gy, UJ, "# egészen új\n")
+            _commit(gy)
+            self.assertEqual(SZ.e20_uj_tanulmanyok('alap', 'HEAD'), {UJ, NAPLOBOL})
+
+    def test_futtat_vegig(self):
+        import futtat as FU
+        with _IdeiglenesGyoker() as gy:
+            self._repo(gy)
+            _ir(gy, REGI, JO_TANULMANY + "\nmódosítás\n")
+            _ir(gy, UJ, JO_TANULMANY)
+            _commit(gy)
+            eredmeny = FU.fut([REGI, UJ], False, diff_alap='alap', diff_fej='HEAD')
+            refek_nelkul = FU.fut([REGI, UJ], False)
+        self.assertEqual([(x.fajl, x.szint) for x in eredmeny['E20']], [(UJ, 'HIBA')])
+        self.assertIn('4/b.', eredmeny['E20'][0].reszlet)
+        self.assertEqual(refek_nelkul['E20'], [])
+
+    def test_git_hiba_nem_megy_at(self):
+        import futtat as FU
+        with _IdeiglenesGyoker() as gy:
+            self._repo(gy)
+            self.assertIsNone(SZ.e20_uj_tanulmanyok('nincs-ilyen-ref', 'HEAD'))
+            eredmeny = FU.fut([REGI], False, diff_alap='nincs-ilyen-ref', diff_fej='HEAD')
+        self.assertEqual([x.szint for x in eredmeny['E20']], ['HIBA'])
+        self.assertIn('nem állapíthatók meg', eredmeny['E20'][0].reszlet)
+
+
+class E20ElesTeszt(unittest.TestCase):
+    """Az éles sablon és az éles repó tanulmányai (csak olvas)."""
+
+    def test_eles_sablon_jelolt_szakasza_csak_uj(self):
+        sablon = SZ.tanulmany_sablon_szakaszai()
+        self.assertEqual([s[0] for s in sablon if s[4]], ['4/b'])
+
+    def test_eles_tanulmanyok_egyargumentumos_e20(self):
+        fajlok = [f for f in K.md_fajlok() if K.tanulmany_fajl_e(f)]
+        self.assertTrue(fajlok)
+        self.assertEqual([(x.fajl, x.reszlet) for x in SZ.e20_kotelezo_szakaszok(fajlok)], [])
 
 
 class E13TanulmanyTeszt(unittest.TestCase):
