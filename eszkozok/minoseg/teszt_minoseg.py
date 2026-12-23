@@ -314,7 +314,7 @@ def atemelt_szorend(tmp):
              'adat/forditasok.tsv': 'szotar\tstrong\tentry_id\tjelentes_szam\tmezo\tforras_hash\tforditas_hu\tmegjegyzes\n',
              'eszkozok/beolvaszto/tanuk.tsv': 'nev\tfajta\tcsalad\ttipus\tut\tkulcs_oszlop\tidezet_oszlopok\tkozos_csalad\tmegjegyzes\n'}
     jegyzek = '\t'.join(atemelt.JEGYZEK_OSZLOPOK) + '\n' + '\t'.join(
-        (atemelt.LANC, atemelt.NAPLO, '%s', '%s', atemelt.DONTES, atemelt.TILTO, '%s', '%s')) + '\n'
+        (atemelt.LANC, atemelt.NAPLO, '%s', '%s', atemelt.DONTES, atemelt.TILTO, '%s', '%s', '-', '%s', '%s')) + '\n'
     tilto = '\t'.join(atemelt.TILTO_OSZLOPOK) + '\n' + '\t'.join((BDB, 'strong=H0002|sorszam=1', 'szoveg', 'x', 'y', 'ok', 'f')) + '\n'
 
     def proba(nev, lanc='bdb_pr', rogzit=True, masik=False, tanuk='ATEMELT::szorend'):
@@ -327,7 +327,7 @@ def atemelt_szorend(tmp):
            + '\t'.join((lanc + '-00001', lanc, 'csere', BDB, 'strong=H0001|sorszam=1', 'szoveg', '2', '%s %s' % (a, b),
                         '%s %s' % (b, a), 'heber_sorrend', tanuk, 'i', 'manual', '')) + '\n')
         ir(gy, atemelt.TILTO, tilto)
-        db_sha = beolvaszt.lenyomat(gy, os.path.join(gy, *ut.split('/'))) if rogzit else ('-',) * 4
+        db_sha = beolvaszt.lenyomat(gy, os.path.join(gy, *ut.split('/'))) if rogzit else ('-',) * 6
         ir(gy, 'eszkozok/beolvaszto/atemelt_naplok.tsv', jegyzek % db_sha)
         return fut(gy, 'ellenoriz', '--lanc', lanc)[1]
 
