@@ -78,4 +78,6 @@ def masolat(cel, allapot):
 
 
 def folt(gyoker, nev):
-    fut(['git', 'apply', '--whitespace=nowarn', os.path.join(ITT, 'folt', nev)], gyoker)
+    with open(os.path.join(ITT, 'folt', nev), 'rb') as f:      # a Windows-os kiírás CRLF-je ne rontsa el a foltot
+        be = f.read().replace(b'\r\n', b'\n')
+    fut(['git', 'apply', '--whitespace=nowarn', '-'], gyoker, input=be)
