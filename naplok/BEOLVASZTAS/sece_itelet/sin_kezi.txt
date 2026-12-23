@@ -1,0 +1,13 @@
+# a 12 kódpont-igazítás kézi ítélete; strong, forras_alak, ki, dátum, miért
+G0161	שִׁבְיָה	claude-opus-5-6 (a KI23.11 gazdája)	2026-12-23	A szó ugyanaz, csak a sin vagy shin betű kódpontja változik a SECE_G többi elemének alakjára; tartalmi csere nincs.
+G0163	שָׁבָה	claude-opus-5-6 (a KI23.11 gazdája)	2026-12-23	A szó ugyanaz, csak a sin vagy shin betű kódpontja változik a SECE_G többi elemének alakjára; tartalmi csere nincs.
+G0447	נָטַשׁ	claude-opus-5-6 (a KI23.11 gazdája)	2026-12-23	A szó ugyanaz, csak a sin vagy shin betű kódpontja változik a SECE_G többi elemének alakjára; tartalmi csere nincs.
+G0994	שָׁוַע	claude-opus-5-6 (a KI23.11 gazdája)	2026-12-23	A szó ugyanaz, csak a sin vagy shin betű kódpontja változik a SECE_G többi elemének alakjára; tartalmi csere nincs.
+G1282	שׂוּר	claude-opus-5-6 (a KI23.11 gazdája)	2026-12-23	A szó ugyanaz, csak a sin vagy shin betű kódpontja változik a SECE_G többi elemének alakjára; tartalmi csere nincs.
+G2062	רֶמֶשׂ	claude-opus-5-6 (a KI23.11 gazdája)	2026-12-23	A szó ugyanaz, csak a sin vagy shin betű kódpontja változik a SECE_G többi elemének alakjára; tartalmi csere nincs.
+G2380	שָׁחַט	claude-opus-5-6 (a KI23.11 gazdája)	2026-12-23	A szó ugyanaz, csak a sin vagy shin betű kódpontja változik a SECE_G többi elemének alakjára; tartalmi csere nincs.
+G2896	שָׁוַע	claude-opus-5-6 (a KI23.11 gazdája)	2026-12-23	A szó ugyanaz, csak a sin vagy shin betű kódpontja változik a SECE_G többi elemének alakjára; tartalmi csere nincs.
+G2933	שָׂדֶה	claude-opus-5-6 (a KI23.11 gazdája)	2026-12-23	A szó ugyanaz, csak a sin vagy shin betű kódpontja változik a SECE_G többi elemének alakjára; tartalmi csere nincs.
+G2983	שָׁבָה	claude-opus-5-6 (a KI23.11 gazdája)	2026-12-23	A szó ugyanaz, csak a sin vagy shin betű kódpontja változik a SECE_G többi elemének alakjára; tartalmi csere nincs.
+G3727	שָׁבַע	claude-opus-5-6 (a KI23.11 gazdája)	2026-12-23	A szó ugyanaz, csak a sin vagy shin betű kódpontja változik a SECE_G többi elemének alakjára; tartalmi csere nincs.
+G4907	מַשְׂכִּיל	claude-opus-5-6 (a KI23.11 gazdája)	2026-12-23	A szó ugyanaz, csak a sin vagy shin betű kódpontja változik a SECE_G többi elemének alakjára; tartalmi csere nincs.
