@@ -62,3 +62,118 @@ scope=a nyitott listák | forras=git show 80cb0dd9f és a mai táblák összevet
 - **Nem ellenőrzött:** a mérő gyorsítása a nagy celláknál; a vak ítélők „szomszédos hiba” megjegyzései.
 
 scope=6ebc18a21 | forras=eszkozok/minoseg/minoseg.py ellenoriz --lanc bdb_pr; a tesztek futása mindkét fejen | ts=2026-12-23
+
+## Független ellenőrzés — 1. ellenőrzés
+
+ELTÉRÉS: 12 tétel
+
+**Tárgy:** F241-KI23.9, a BDB-javítóréteg beolvasztása · **tartomány:** `80cb0dd9f..3dab99314` · **szint:** teljes · **ellenőr:** claude-opus-5-6 (kért: opus)
+
+**Módszer.** Saját szkriptek: `scratchpad/el9/*.py`. A táblák a két commitból kivonva (`git show`), `split('\t')`. „Régi megjelenítés” = a gyűjtőág szövegtáblája + az ottani megjelenítési lánc (`bdb_forras_javitas.tsv` az archivált `bdb_rovidites.py`-jal, hivatkozásjavítás, `szotar_hu_javitas.tsv`), 73 242 cellán. Lapot nem generáltam: a megjelenítést újraszámoltam. Az ellenőrzés közben a gazda új commitot tett az ágra (`6b81a0aca`); az nem tárgya a jelentésnek.
+
+## Eltérések, súlyosság szerint
+
+| # | Lelet | Hibás adat jut be? | Teszttel igazolható? |
+|---|---|---|---|
+| E1 | 9 helyen (19 élő naplósor) rossz héber szórend van „javított”-ként beírva | igen | igen |
+| E2 | A 29 szórendi hely „romlott 0” ítélete csak a szövegtáblára igaz; a megjelenítésben 24 hely romlott | a tábla nem romlik, az olvasói szöveg igen | igen |
+| E3 | H5532 sz3: „Jób 22:22” a helyes 22:2 helyett, angolul és magyarul | igen | igen |
+| E4 | 14 könyvcserénél a Sefaria „igazol” tanú, pedig az idézete a régi könyvet írja | nem (a vers az újat igazolja), a proveniencia téves | igen |
+| E5 | A tiltósor-levétel szabálya (DT-F241ki239a, 4. pont) nem teljesül, és a névsor hiányos | nem | igen |
+| E6 | A jelentés első sora szerint két hibaok száma nőtt; a saját táblája szerint három | nem | igen (szöveg) |
+| E7 | `teszt_bdb_adatblokk.py`: 3 bukás a 7 törölt sor miatt, a jelentés nem említi; a generátor visszaírná őket | ma nem, `--javitas-epit` futásakor igen | igen, a teszt megvan |
+| E8 | `bdb_hu_szir_jelolo.py` elindulni sem tud, a jelentés nem említi | nem | igen |
+| E9 | H1639 sz5: az angolban nincs „[…]”, a magyarban van, ellentétes indokkal | kis mértékben (jelöletlen kiesés az angolban) | igen |
+| E10 | `bont.egyesit` a gondozott `jel` mezőt csendben felülírhatja | ma nem (0 `jel`-csere él) | igen |
+| E11 | H6440 sz2: a 2123 gyakoriságszám a rossz szó mögött áll az olvasóban | megjelenítési hiba | igen |
+| E12 | A jelentés „csendes nulla” állítása az `elszamolas.py` `tabla()`-ról nem igaz | nem | - |
+
+**E1 részletesen.** A mai alak a szövegben, mellette a helyes. H5315-nél és a szórendi soroknál a tanúkapu osztálya `ATEMELT::szorend` vagy `mem_pe`, saját tanú nélkül. Egyik hely sincs a nyitott listán.
+
+| Hely | Ma | Helyes | Bizonyíték | Naplósor (`bdb_pr-`) |
+|---|---|---|---|---|
+| H1696 sz8 | את הדברים האלה ד׳ | ד׳ את הדברים האלה | Sefaria דָּבַר, Ex 20:1 | 05742, 42249 |
+| H3563 sz2 | שמה ושממה כ׳ | כ׳ שמה ושממה | Sefaria כּוֹס; Ez 23:33 | 15225, 55356 |
+| H3563 sz2 | ביד י׳ כ׳ זהב | כ׳ זהב ביד י׳ | Sefaria כּוֹס; Jer 51:7 | 15227, 55358 |
+| H4634 sz4 | אלהים חיים מ׳ | מ׳ אלהים חיים | Sefaria מַעֲרָכָה; 1Sám 17:26 | 20429, 57202 |
+| H5315 sz17 | על נ׳ כפר | כפר על נ׳ | Sefaria נֶפֶשׁ; 2Móz 30:15 | 23277, 39654, 55118 |
+| H5923 sz2 | ע׳ עלה עליהם | עלה עליהם ע׳ | Sefaria עֹל²; 1Sám 6:7 | 26513, 51858 |
+| H6607 sz2 | שער בית י׳ פ׳ | פ׳ שער בית י׳ | Sefaria פֶּתַח; Jer 36:10 | 30719, 47365 |
+| H8269 sz18 | שבטי יש׳ ש׳ | ש׳ שבטי יש׳ | Sefaria שַׂר²; 1Krón 27:22 | 37066, 44674 |
+| H8611 sz2 | לפנים ות׳ | ות׳ לפנים | csak a vers: Jób 17:6 (TAHOT 17:5) „וְתֹפֶת לְפָנִים” | 38128, 64109 |
+
+- Nyolc helyen a nyers alak is rossz volt, a csere másik rossz alakra írta. A H8611-nél a nyers „וְת ׳לְפָנִים” szórendje jó volt, a csere rontotta el.
+- Közös ok: az egybetűs rövidítés (a címszó helyén) a futam szélén áll, és a szabály a teljes megfordításkor a rossz végén hagyta.
+- A gyűjtőág megjelenítése ugyanezeket a rossz alakokat mutatta (8 helyen lemértem; a H8269-nél csak a mai alakot).
+- Teszt: a rövidítést a címszóval kibontva az idézett versben a mai sorrend nem áll, a másik igen.
+
+**E2 részletesen.** A `nyitott_szorend_atrendez.tsv` 28 „változatlan” sorából 24-nél a gyűjtőág megjelenítése a helyes alakot adta, ma a fordított látszik: H0183, H0520, H1285, H1330, H1612, H1980 sz21, H1980 sz33, H2389, H2742, H3092, H3486, H3499, H3856, H4148, H4985, H5002, H5315 sz13, H5384, H5399, H5750, H6965 (2), H7307, H8267.
+- A jelentés 1. pontja szerint „a másik változatlanul rossz”. Ez a nyers táblára igaz, az olvasónak nem.
+- Teljes körben 28 angol és 26 magyar cellában tűnt el igazolt héber alak a megjelenítésből (`d2.py`; van köztük igaz nyers alak is, ezek nem mind hibák). A régi szabály 122 cellahelyen (76 egyedi alak) javítana még; mind a nyitott listán áll.
+- Egyik ok: a szórendjavítást a könyvcserével vagy jellel egy csomagban vették vissza (16 nyitott sor ilyen), pedig a szórend a D76 szerint marad.
+- A saját új számláló a gyűjtőág nyers tábláin 2, a megjelenítésén 3, ma 29.
+
+**E3.** Nyers: „Eccl 22:22t.”, azaz „22:2 2t.” (Sefaria סָכַן: „22:2 + 2 times”). A csere csak a könyvet javította (`bdb_pr-24259`, `-58524`). A Jób 22:22-ben nincs סכן, a sor saját tanúja is a Jób 22:2. A nem létező versből létező, de téves lett, ezért a versellenőrzés már nem jelzi. A javítótábla-besorolás „benne”-ként könyveli.
+
+**E4.** Az új könyvet a vers igazolja, a Sefaria-idézet viszont a régit írja, tehát `cafol`, nem `igazol`: `bdb_pr-21476, 36879, 47430, 47670, 48707, 48843, 49355, 49513, 50682, 51308, 55376, 55613, 56786, 58061`. Példa: H7230 „Ez 27:18; Lv 27:16” az Ez 27:16-hoz. A kapu a könyvet és a számot külön is elfogadja. Ezek egytanús helyek.
+
+**E5.** A 23 soros `tilto_lekerult.tsv`-ben 17 sornak pontosan egy, azonos helyű engedélysora van, 6-nak nincs („-”): H5307, H6908, H7843, H5973, H7218, H4920; ezeket az átadó „jóváhagyásra vár”-ként írja. A lista git-története szerint 124 sor került le: 100 helyén hosszabb tiltósor áll, 3 a névsorban van, 21-nek nyoma sincs a névsorban.
+
+## Ellenőrzési táblázat
+
+| pont | eredmény | fájl:sor | parancs / indok |
+|---|---|---|---|
+| 0. modell | OK | - | tényleges: claude-opus-5-6, kért: opus. A commitok társszerzői Opus 5.6 és Sonnet 5.6; a naplók `modell` értékeit ezzel nem ellentétesnek találtam, a tényleges futást nem tudom igazolni |
+| 1. D79, jelkivételek | OK, egy eltéréssel (E9) | `bdb_pr/jel_kivetelek_mind.tsv` | `c3.py`: 47 angol és 40 magyar kivétel, nem 51. Mind a 47 és mind a 40 a tiltólistán áll; a 40 magyar jel a szövegből kikerült (31 engedélysorral). 7 angol kivétel magyar párja jellel maradt: H1558, H1639, H4985, H7531, H7549, H8288, H9005; hatnál a D79-hez képest is nyitva, név szerint |
+| 1. `jel_magyar_nelkul.tsv` | OK | - | 52 sor, egyezik az összegzéssel |
+| 2. tiltósor–engedélysor pár | ELTÉRÉS (E5) | `bdb_pr/listak/tilto_lekerult.tsv` | `a4.py`, `c3.py`, `j1.py`. A `cd18f0280` magát a listafájlt nem módosította, a levétel az `a59d18489`-ben történt. A párban álló konyvcsere-sor 3, nem 15. Tizenöt olyan levett könyvcsere van, amelyhez nem tartozik engedélysor: 13-at az újraítélés igazolt, a H6908 és a H5973 helyén harmadik alak áll. Tiltósor élő csereként: 0 |
+| 3. az öt fajta és az EGYTANUS | OK | `eszkozok/beolvaszto/atemelt.py:60-90` | a lista kulcsra, `cella_hash`-re, előfordulásra és alakra kötött, lenyomattal; a négy EGYTANUS sor szó szerinti. Általános kiskaput nem találtam. Gyengeség: E4 |
+| 3. a 83 `hely_ellenorzes` | OK | `engedelyezett_torlesek.tsv` | `a3.py`, `c1.py`, `c3.py`: mind a 83 sor hash-e és alakja egyezik, mind él; minden Sefaria-idézet megvan a megnevezett fájlban (szóköz nélkül összevetve). 52 könyves sorból 44-nél a szócikk Strong-száma a célversben áll; a többi 8 utaló bejegyzés vagy ismétlés |
+| 4. H3594, H1992 | OK, nyitott | - | a jel mindkét nyelven áll; a helye nem a kiesés pontos helye, név szerint nyitva |
+| 4. H2450 | OK | - | angol „judges 16:19”, magyar „5Móz 16:19”; Sefaria „Dt 1:13, 15, judges 16:19”, a versben חֲכָמִים |
+| 4. H4136, H8659 két tanúja | OK | - | Józs 8:33 מוּל és „Jos 8:33”; 1Kir 10:22 תַרְשִׁישׁ és „1 K 10:22”. Mellette a H4136 sz9 angolban rafés „אלמֿול וְאַליִֿרְעוּ” áll, a magyarban javított; a `nyitott_kotesek.tsv`-ben szerepel |
+| 4. H0411 | OK, nyitott | - | ma „Deut 93:3”; a Sefaria szerint CIS-feliratszám, könyvnév nélkül. A magyar „Zsolt 93:3” is téves, nyitva |
+| 4. H1639 | ELTÉRÉS (E9) | `nyitott_cserek.tsv`, `jel_kivetelek.tsv` | az angol kivétel szerint nincs kiesett szó, a magyar sor szerint „a Sefaria idézete maga is szóhiányos” |
+| 4. H3063, H8581, H8548 | OK | - | „Joel 4:30” a Sefariában is ez, nyitva; „Job Job 19:19” szándékosan marad; „Neh Neh” → „Neh 10:35” |
+| 5. javítótábla 575 / 258 / 285 | OK, egy tartalmi hibával (E3) | `javitotabla_besorolas.tsv` | `a1.py`, `a2.py`, nem mintán, hanem mind az 1118 soron: a 575 `benne` alak a cellában áll, a hibás már nem; a 258 `visszakerul` mind a táblában van, és a hibás alakja illik; nyom nélkül eltűnt sor 0. A 285 nyitottból 118 helyére „[…]” került. A 97 vakítéletes sort elolvastam, versre nem ellenőriztem mindet |
+| 6. a 14 nyitott jel | OK | `nyitott_cserek.tsv` | `i1.py`: 5 „kiesés igazolt” (H5110, H5123, H5564, H5710, H5973) és 9 „nem igazolt”, mindkét nyelven név szerint. H5110, H5564, H5710 kiesését a Sefariában láttam; H5123, H5973 nálam nem illeszkedett |
+| 7. törölt tesztek | OK | `naplok/F241_KI23_9_torolt_tesztek.md` | az 50 eset kiváltása áll; `teszt_bdb_egyreteg.py` nálam 22/22 zöld |
+| 7. NYITOTT_ZAROJEL, `nyitott_rafe.tsv` | OK | `eszkozok/teszt_bdb_egyreteg.py` | mindkettő pontos hely és darab, az új és az elavult tétel is bukik. Elfedés nincs, de a lista a megjelenítés változását nem jelzi: a rafés jelek száma angolul 379-cel, magyarul 363-mal nőtt az olvasói szövegben; a régi feloldás sok helyen hibás volt |
+| 7. a szórendteszt mentesítése | OK | u. o. | `h2.py`: mind a 122 mentesített hely nyitott tétele ugyanarra a cellára szól |
+| 7. élő kód a megszűnt táblára | ELTÉRÉS (E8, E12) | `eszkozok/bdb_hu_szir_jelolo.py:61`, `eszkozok/elszamolas/elszamolas.py:194` | az előbbi futtatva: `AttributeError: … 'ford_sorok'`. Az utóbbi stderr-re „JELZÉS … megszűnt” sort ír, és az utódokat megköveteli. A `folt_kapu`, `ki16_szamlalo`, `adatmero`, `illesztes/leltar.py` esete a gazda naplójában áll |
+| 8. a mérő módosítása | OK, megjegyzéssel | `eszkozok/azonossag/naplo.py:304` | `h4.py`: a keretkeresés 1876/1876 csoportnál azonos eredményt ad (386 mp helyett 15). A `_konyv_vegen` nem teljesen egyenértékű: 2500 véletlen szövegvégből 1 eltér („Josh 3:16 (J E;”: régi Ez, új Józs), tehát ritkán a szám változhat. A `meres.py` szigorúbb: a kétoldali renderelési hiba már H, nem „-” |
+| 9. a 7 szórend | ELTÉRÉS (E1) | - | rossz: H3563 (2 hely), H4634, H5923, H6607. Jó: H6666. H1144 sz3 „יהודה וב׳ בית” részben javított, ma is rossz (Sefaria: „בית יהודה וב׳”, 1Kir 12:23), nincs a nyitott listán. H6285 sz5 nyers „פ ׳קֵדְמָה”, név szerint nyitva; helyes: „פ׳ קֵדְמָה” |
+| 10. a 12 új nem létező vers és a 8 elveszett | OK | `nyitott_kieg.tsv`, `m1_hivatkozasok.tsv` | `n1.py`, `d4.py`: a 14 megvizsgált hibás alak mind áll a gyűjtőág szövegtáblájában; a javítást ott a megjelenítés adta. A cserénk nem rontotta el, az olvasó viszont ma rosszabbat lát, ahogy a jelentés írja. A két tanúval javítható H5750 sz4 és H9000 sz18 igaz |
+| 10. a 29 szórend | ELTÉRÉS (E2) | `nyitott_szorend_atrendez.tsv` | `d3.py`, mind a 29 soron |
+| 11. minta a beírt cserékből | OK, E1 és E3 kivételével | `naplo.tsv` | gépi próba mind az 51 499 élő cserén: 40 623-nál az új héber alak a Sefariában vagy a Bibliában áll, 9531-nél nincs mássalhangzós változás, 1345-nél egyik sem igazolja. Könyvet és számot együtt cserélő 644 sorból 630-nál a szó a célversben áll. Szemmel osztályonként 10–12 sort néztem (B78, átírás, egyéb, hivatkozás, igehely, kiesésjel, kötőjel, két tanú, mém–pé); hibát ott nem találtam. A rés–dálet és a szórend osztályt csak gépileg |
+| 11. ahol a régi is jó volt | OK | - | 16 helyen a Sefaria a régi rendet írja, az új a versé; a 7 angol helyet versre ellenőriztem, jó (pl. Józs 10:11, 5Móz 21:6) |
+| 12. a jelentés számai | ELTÉRÉS (E6) | `naplok/F241_KI23_9_jelentes.md` | egyezik: 51 499 / 51 524 / 25; 1878; 796, 321, 621 (627), 29, 15, 8, 285; 476 → 328; 2 → 29; 263 → 130. Nálam 11 új nem létező vers jött ki a 12-vel szemben (más kulcs szerint számolva). Eltér: „két ok nőtt”, közben a táblában HEBER-SORREND 2 → 29 is |
+| utómérés | OK | - | `beolvaszt.py utomeres …`: RENDBEN, bukott 0, ellentmondás 0 (88 mp) |
+| code-review | 6 lelet | - | igazolva: `teszt_bdb_adatblokk` (E7), `bdb_hu_szir_jelolo` (E8), `bont.egyesit` (E10, kódolvasással), H6440 (E11). A gyakoriságszám-leletből 39 gyanús helyből csak ez az egy hibás. A `leltar.py` és az `adatmero.py` hibája igaz, de a gazda naplójában már áll |
+| E7 bizonyíték | ELTÉRÉS | `eszkozok/teszt_bdb_adatblokk.py:215` | futtatva: 5 bukás a 46-ból. A 7 törölt `javitva` sorból jön: `test_tabla_egyezik_az_algoritmussal`, `test_blokk_javitas_szakasz`, `test_javitva_sorban_nincs_figyelem`. A másik kettőt a gyűjtőágon nem futtattam. A teszt a CI-ben és a `push_elott.py`-ban nem szerepel |
+| G/D: D76 | ELTÉRÉS (E2) | - | az igazolatlan csere nyers és név szerint nyitott; a csomagban visszavett szórend a megtartott osztályba tartozna |
+| G/D: DT-F241ki239a | ELTÉRÉS (E5) | - | az (1)–(3) pont teljesül, a (4) nem |
+| G/D: DT-F241ki239b | OK | - | a javítótábla-mérce (igazoltan javított hely nem esik vissza) a besorolás szerint teljesül |
+| G/D: DT-F241ki239c, D92 | OK | - | a vak minták számait nem mértem újra; teljes Sefaria-szócikket a megnyitott listákban nem láttam |
+| A1, A2 | OK | - | a nyitott tételek ma is nyitottak, a mintában ellenőrizve; kivétel a H1984 sz24, amelyet a javítótábla ma is pótol |
+| A3–A6 | nem érintett | - | a diffben nincs tanulmány, Remez/Sod réteg vagy tanítói hivatkozás |
+| CI | NEM ELLENŐRIZHETŐ | - | `gh run list --branch claude/f241-ki23-9-bdb`: nincs futás. A teljes `futtat.py`-t nem futtattam, a gyors kaput a gazda futtatja |
+
+## Kötelező ellenőrzőlista
+
+| pont | eredmény | részlet |
+|---|---|---|
+| 1. kiszűrt, törölt sorok | OK | javítótábla: 860 törölt, 3 rövidített új sor, 0 besorolatlan; 575 / 258 / 285 bontás |
+| 2. kulcstartomány | OK | szakasztábla 36 622 → 36 622, BDB-kulcsok változatlanok |
+| 3. a „listán kívüli 0” hatóköre | OK | a két szövegtábla `szoveg`, `jel`, `forditas_hu` mezőire szól, naplóból visszajátszva. Nem szól a megjelenített szövegre (E2), a generált táblákra és a javítótáblára |
+| 4. sorszámváltozás | részben | `bdb_forras_javitas` 47 511 → 0 (archívum), `bdb_forras_jelolt` 0 → 22 485, `szotar_hu_javitas` 1830 → 973, `javitosor_ok` 831 → 204, `bdb_igehely_javitas` 94 → 87, `hibaokok` 49 → 50 (fejléccel számolva); a többi tábla Δ = 0. A `javitosor_ok` −627 sorának külön bontását a jelentésben nem találtam |
+| 5. ⛔ pontok | NEM ELLENŐRIZHETŐ | külön brief-fájlt nem kaptam; a döntésfájlhoz mértem |
+
+## Amit nem néztem
+
+- Lapgenerálás, lapgen-tesztsor, a teljes négy szám, `push_elott.py` (kérésre); az olvasó tényleges HTML-je.
+- A vak minták ítéletei és a „32 megváltozott jel” egyenkénti helye.
+- A rés–dálet és a szórend osztály szemmel; az 1345 semmivel nem igazolt héber alak egyenként.
+- A `bdb_vers_jelentes.tsv` és a `bdb_szakasz_hu.tsv` újragenerálása (csak a mai táblát olvastam); a „104 új / 15 kikerült jelöltsor”.
+- BDB-KONYVFELOLDAS, BDB-HIVATKOZAS-STRONG-NINCS, BDB-ZAROJEL számai; a minőségőr M1–M5.
+- Az E1-hez hasonló, nem rövidítéses rossz sorrendekből csak a Sefaria azonos helyéhez köthetőket láttam. További 30–40 angol helyen a kötőjel vagy a mém–pé jó, de a futam szórendje nyersen rossz maradt (pl. H0168 sz5, H1544 sz2, H3996 sz4); ezek nem a mi rontásaink, és nem mind állnak a nyitott listán.
