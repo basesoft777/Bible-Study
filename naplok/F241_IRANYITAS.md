@@ -806,3 +806,9 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Hatása:** ahol a Thayer száma a héber, a görög és az angol szövegben ugyanaz, a felirat „a Thayernél”, nem „Septuaginta-számozás”; a többi helyen a D84 3. pontja változatlan.
 - **Mellette, kapitányi döntés:** ahol a Thayer a Károlival egyező számot maga is kiírja (26 hely), az egyszer áll, nem kétszer.
 - **Érinti:** KI23.4 (#1468), D84 3. pontja.
+
+### D92 — a rövid Sefaria-idézetek a BDB-javítás naplójában maradnak (a szerkesztő, 2026-12-23)
+- **Döntés** (szó szerint: „Maradhatnak”, erre: „Maradhatnak a rövid Sefaria-idézetek a BDB-javítás naplójában, vagy vegyék ki őket?”).
+- **Hatása:** kivétel a DT728 „a repóba Sefaria-szöveg nem kerül” szabálya alól, csak a BDB-re és csak a javítási naplók bizonyító idézeteire; más Sefaria-szövegre a DT728 változatlan. A KI23.9 ága feltölthető.
+- **Alap:** a szótár 1906-os, közkincs; a Sefaria BDB-verziójának licencmezője „Public Domain” (`adat/licencek.tsv`, `BDB_rokon_irasok`). A Sefaria felhasználási feltételeinek kereskedelmi mondata a lexikon eladása előtt jogi átnézést kér.
+- **Érinti:** KI23.9, KI23.5, KI23.7, KI24.2, DT728.
