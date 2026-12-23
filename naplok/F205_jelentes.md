@@ -73,3 +73,68 @@ Mérés: `origin/main` @ `d30c7787`, a táblák adatsorai a fejléc és a `#`-so
 Fordítás és API-hívás nem futott; a repóban fájl nem keletkezett (teszt: `test_repo_erintetlen`).
 
 **Rés, nyitott tétel:** a `bdb_api_koteg.py`-nak nincs Strong-listás bemenete (az adagot a sorrend-fájl adja), ezért a BDB-listát kézzel kell az adagba venni. A TBESH héber glossza (`glosszak_heber_hu.tsv`) nem része a három láncnak, és a brief sem kérte.
+
+## 4. M6 — mérési alapvonal: a cikkek soronkénti késői leletei (TK1.1, 2026-12-23)
+
+**Mért lelet: a hat lektorált cikk 200 mai igehely-sorára a naplók 307 lelet–sor párt adnak (1,5 soronként); a 157 lektori tételből 65 egyetlen mai sort sem nevez meg. Három cikknél (HODIT-001, KIRALY-001, MENNY-001) egyetlen ponton sincs mérés.**
+
+*Végrehajtó: felhős mérő-session, a modell a commit `Co-Authored-By` sorában · ág: `claude/youthful-meitner-8cb96x` · mérés: `naplok/F205_meres/alapvonal.py` (scope=9 cikk | forras=a `leletek.tsv` `forras` oszlopa | ts=2026-12-23) · alap: `origin/main` @ `ad08275`.*
+
+### 4.1 Mit számol
+
+- **Egység:** az igehely-sor, a mai `adat/elofordulasok.tsv` szerint. A lelet arra a sorra esik, amelynek versét a szövege megnevezi. Az összehasonlításul hozott hely is számít, ezért a szám a „sorra eső” leletek **felső korlátja**. Egy lelet több sorra is eshet.
+- **Pontok:** a brief M6 hat pontja. A határ kétfelé válik: kérdés (a határ-ellenőr K-tételei) és változás (ki- vagy bekerült sor).
+- **Források:** a lektori listák, a `HATAR_*` naplók, valamint a menetnaplók és a `DONTESEK.md` kézzel kiolvasott tételei (`kezi_tetelek.tsv`; a szkript ellenőrzi, hogy az idézett részlet a forrásban áll). A sorszámozott tételek száma minden naplónál egyezik a napló saját összesítésével.
+- **Próba:** 22 véletlen tétel (mag: 205) hozzárendelését kézzel összevetettem a szöveggel: 22 helyes.
+
+### 4.2 Alapvonal pontonként
+
+A cella: leletek száma / lelet–sor párok / érintett mai sorok. A „—” jelentése: **nincs mérés** (a megnevezett naplókban nincs ilyen számolható tétel); ez nem nulla.
+
+| Cikk (mai sorok) | Határkérdés | Határváltozás (sor) | Jelentéspont | Pótolt fordítás | Vita, visszhang | Versszámozás | Lektori tétel |
+|---|---|---|---|---|---|---|---|
+| HAMART-001 (49) | 6 / 22 / 20 | 3 / 2 / 2 | 1 / 1 / 1 | 3 / 0 / 0 | — | 29 / 0 / 0 | 46 / 70 / 35 |
+| ISTENTISZT-001 (20) | 8 / 15 / 9 | 13 / 0 / 0 | — | — | 2 / 2 / 2 | 3 / 3 / 3 | 37 / 34 / 16 |
+| TEREMT-001 (43) | 5 / 13 / 10 | 1 / 2 / 2 | — | — | 20 / 0 / 0 | 1 / 1 / 1 | 23 / 85 / 35 |
+| ALVIL-001 (74) | 3 / 8 / 6 | 2 / 2 / 2 | — | 1 / 0 / 0 | — | — | 28 / 24 / 15 |
+| ANTROP-001 (11) | 2 / 4 / 4 | 0 / 0 / 0 | — | 11 / 0 / 0 | — | — | 10 / 9 / 6 |
+| TEREMT-002 (3) | 2 / 6 / 3 | — | — | — | — | — | 13 / 4 / 3 |
+| HODIT-001 (33), KIRALY-001 (9), MENNY-001 (9) | — | — | — | — | — | — | — |
+
+A 0 pár a pótolt fordításnál és a HAMART-001 versszámozásánál azt jelenti, hogy a napló Strong-számra vagy szótári hivatkozásra ad számot, sorra nem. A TEREMT-001 vita- és tanúsorainak a napló csak az összegét adja. Az ISTENTISZT-001 13 kikerült sora ma már nem sor.
+
+### 4.3 Alapvonal soronként
+
+| Cikk | Lelet–sor pár | Soronként átlag | Érintett sor | A legtöbb leletű sor |
+|---|---|---|---|---|
+| HAMART-001 | 95 | 1,94 | 46 / 49 | 1Móz 6:13 (7) |
+| ISTENTISZT-001 | 54 | 2,70 | 16 / 20 | 2Móz 34:5, Róm 10:13 (6) |
+| TEREMT-001 | 101 | 2,35 | 35 / 43 | Jel 20:3 (9) |
+| ALVIL-001 | 34 | 0,46 | 17 / 74 | 1Kor 15:55 (7) |
+| ANTROP-001 | 13 | 1,18 | 8 / 11 | Zsid 4:12 (4) |
+| TEREMT-002 | 10 | 3,33 | 3 / 3 | Jer 4:23 (4) |
+
+A teljes soronkénti tábla: `naplok/F205_meres/sorok.tsv`; tételenként, fájl:sor hivatkozással: `leletek.tsv`; pontonként: `osszesito.tsv`.
+
+### 4.4 Amit a szám nem mond meg
+
+1. **A cikkek egymással nem vethetők össze.** A lektor hatóköre eltért: a HAMART-001-nél a teljes értelmező próza és a jelölt helyek, a TEREMT-001-nél egy 44 tételes lista (23 kérdés), az ANTROP-001-nél 18 tétel (10 kérdés). Az ISTENTISZT-001 két lektori kört kapott (15 + 22), a többi egyet.
+2. **Az ALVIL-001 28 lektori tétele a régi prózára szól**, amelyet utóbb újraírtak (`naplok/LEKTOR_ALVIL-001.tsv`). Az új prózáról nincs lektori mérés a feldolgozott naplókban.
+3. **A HAMART-001 „46 lektori tételéből” 43 a lektoré**, a 44–46. az orkesztrátoré (a napló így jelöli). A brief 46-tal számol, a tábla is.
+4. **A HAMART-001 alapvonala az F182-vel kezdődik**, ahogy a brief megadja. A korábbi határkör (DT685: 60 → 49 sor) nincs benne.
+5. **Nem számolt napló:** az állítás-ellenőr ítéletei, az olvasói átolvasás (a TEREMT-001-nél 119 tétel) és a független ellenőr jelentései; ezek nem az M6 pontjai. Az `adat/lap_javitasok.tsv` (HAMART-001: 115 javított hely, ebből 23 nevez meg mai sort; ISTENTISZT-001: 29, ebből 5) külön áll, mert a lektori tételek javítását is tartalmazza, és kétszer számolna.
+
+### 4.5 A blokkos és a blokk nélküli sorok összevetése
+
+Ma egyetlen tanulmányban sincs kitöltött blokk, ezért a lefedettség minden cikknél 0%, és a fenti szám teljes egészében a blokk nélküli csoporté. Minden új vagy újraírt cikk lezárásakor:
+
+1. **Csoport.** Blokkos az a sor, amelynek bármely versére bármely tanulmány `IGEHELY-BLOKK`-ot adott a cikk első teljes prózája **előtt**; a később írt blokk nem előzhetett meg leletet. A többi sor blokk nélküli.
+2. **Lefedettség.** Blokkos sorok / összes sor. Ez áll elöl, hogy a kis minta ne tűnjön hatástalanságnak.
+3. **Számolás.** A 4.1 szabálya, csoportonként: pár / sor, és pontonként ugyanez.
+4. **Pontok párja.** Funkció és negatív próba ↔ határkérdés, határváltozás; jelentéspont ↔ jelentéspont-javítás; vita és visszhang ↔ pótolt vita, visszhang; versszámozás ↔ versszámozási javítás. A pótolt fordítás a szakasz-fordítás (M4) mércéje, nem blokkponté. A lektori tétel minden ponttal összevethető, ha a lektor a pontot megnevezi.
+5. **Viszonyítás.** Elsősorban ugyanazon cikk két csoportja, mert ott a lektor hatóköre azonos. A 4.3 táblája csak háttér.
+6. **Szűkítés.** Az M6 szerint: az a blokkpont, amely több cikk után sem előz meg leletet, kikerül.
+
+### 4.6 Melyik eszköz számol
+
+**Folyamatosan számoló eszköz ma nincs.** Az `alapvonal.py` a felsorolt, lezárt naplókra készült, rögzített sorhatárokkal; új cikk naplóját nem olvassa. A `lektor_kerdesek.py` kérdéssort ír, sorra nem bont; a `lap_hibaszam.py` laponként számol. Az új eszköz külön feladat (N-F205a). Ahhoz, hogy a mai „nincs mérés” helyek kitöltődjenek, a cikk menetének a jelentéspont-, fordítás-, vita-, visszhang- és versszám-pótlásnál az érintett igehelyet is naplóznia kell.
