@@ -302,8 +302,7 @@ def kerdesek(gyoker, sorok, jegy):
     adat_jo = sum(1 for s in sorok if s.osztaly == 'bevitt' and s.alfaj == E.ADATBAN)
     import elemzo
     tanu_konyv = []
-    ut = os.path.join(gyoker, 'naplok/TANU_meres/igehely.tsv')
-    for r in (E.tsv_dict(ut) if os.path.isfile(ut) else []):
+    for r in E.kotelezo_dict(gyoker, 'naplok/TANU_meres/igehely.tsv'):    # hiányzó, üres tábla hiba, nem „0 sor”
         a, m = elemzo.cel_hivatkozas(r['angol_alak']), elemzo.cel_hivatkozas(r['regi'])
         if a and m and a[0][0] != m[0][0]:
             tanu_konyv.append(r['strong'])
@@ -324,7 +323,8 @@ def kerdesek(gyoker, sorok, jegy):
         'pontcím-mérő a KI22.2-be, vagy a KI26.1 kapu kivételt kap a lap/sor-szintű ítéletekre? A kapu különben '
         'ezeken bukik.' % (pont, szam),
         '6. **A kihagyott BDB-sorok** (`nem_all_a_magyarban` stb.) hibának számítanak (az alkalmazás akadálya nem cáfolja a '
-        'javaslatot); a „régi vers MT-ben helyes” és társai `nem_hiba`. Helyes-e ez az olvasat?',
+        'javaslatot); a „régi vers MT-ben helyes” és társai, valamint amelynek a régi igehelye a héber számozásban a '
+        'Strong-szóval áll, `nem_hiba`. Helyes-e ez az olvasat?',
         '7. **Jelöletlen névcsere**: a két helyi `KULSO_DEEPSEEK_SECE_*_itelet` tsv tartalma azonos a mainen álló '
         '`KULSO_CODEX_SECE_elso_kez_*_itelet` fájlokkal; a mainen lévő md-fejléc szerint a fájlokat 2026-12-19-én '
         'nevezték át, mert a Codex írta őket. Törölhetők-e a helyi régi nevűek?',
