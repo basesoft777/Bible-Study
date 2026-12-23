@@ -15,3 +15,13 @@ A kapitány kérdésére (bevitt-felismerés): az „adatban bent, megjeleníté
 Megjegyzés a próbához: a `proba.py` `jo()` függvénye a kulcs legjobb sorát és a vártnál jobb osztályt is elfogadja; a `6cad6c47b` a H0056 elvárását az eredményhez igazította (mind a négy réteg R, `reszben`).
 
 Rendben talált: a 924 adat-egyezés pontos cellaegyezés; 1790 javítótáblás egyező sorból egy sem `nincs_bevive`; az `osszesito.tsv` 176 sorának osztály- és rétegoszlopai újraszámolva egyeznek; a helyi fájlok tartalma nincs a repóban; írható körön kívüli módosítás nincs. A `--teljes` próbát és az E1–E25 kaput az ellenőr nem futtatta.
+
+## 2. kör
+
+**Ellenőr:** modell `claude-opus-5-6`; tartomány `6cad6c47b..de1bdbdd4`. A hívó tömörítve adta át a leleteket. A javítás commitja: `6a8593edb` (kód, tesztek, próbasor); mindegyik új teszt a `de1bdbdd4` kódján bukik.
+
+1. **KÖZEPES — a `nyitott_hely()` valódi javítósort dob el.** A `bdb_forras_javitas.tsv`-ben ugyanarra a helyre lehet `jelolt_marad` sor (záró írásjellel) és `javitva` sor (a futam vessző nélkül). Érintett: `l11_dontes.tsv` L497, L1667, L3342, L5244, L6370, L6400, L7085; `szorend_202.tsv` L93; üres `javitoreteg`: l11 L2675, L2921, L3701, L5863. — **Javítva:** a nyitott sor csak `javitva` pár nélkül zár ki (teszt: `k2_nyitott`; próbasor: H0571). Mind a 12 sor javítórétege kitöltött. **L6395 H6212 nincs eldöntve:** a futam kétszer áll, az 1. előfordulásnak nincs `javitva` sora, ezért a nyitott sor érvényes marad, a jelentés név szerint felsorolja. Ez a szabálytól eltérő, óvatos kivétel: a betű szerinti szabály a 2. előfordulást bent lévőnek venné.
+2. **ALACSONY — a `nem_letezo_versek()` csak a BDB-láncokat nézi.** — **Javítva:** minden lánc BDB-szótárú sora számít (teszt: `k2_nem_letezo`). Levezetés: `nem_letezo_elteres.md`.
+3. **ALACSONY — a D62-hely felülírása nem nézi a szakaszt.** L1081 H1285, L3370 H3588, L1448 H1768 más hely sorától lett `felulirta`. — **Javítva:** a szakasz és az előfordulás egyezzen, ha mindkét sor megadja (teszt: `k2_felulir`). Mindhárom sor most a saját helyének `szorend.tsv` sorától `felulirta`, az osztályuk nem változott; ugyanígy a `szorend_202.tsv` L222, L339, L355.
+
+**Apróság:** a `JELENTES.md`-ben `%%` helyett `%` (generátor); a 9. pont kérdései sorrendben (teszt: `k2_jelentes`).

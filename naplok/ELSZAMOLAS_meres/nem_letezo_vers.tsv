@@ -3,7 +3,6 @@ H0302	2Sám 21:23	3	eldontetlen,nem_igazolt
 H0352	Ez 45:27	3	eldontetlen,nem_igazolt
 H0352	Ez 45:28	3	eldontetlen,nem_igazolt
 H0371	1Sám 1:640	3	eldontetlen,nem_igazolt
-H0411	5Móz 93:3	2	nem_igazolt
 H0834	3Móz 4:37	3	eldontetlen,nem_igazolt
 H1004	2Krón 10:20	3	eldontetlen,nem_igazolt
 H1004	Ezsd 4:30	6	elvetett_javaslat,felulirta,nem_igazolt
@@ -57,8 +56,6 @@ H4100	Ámós 4:14	6	elvetett_javaslat,felulirta,nem_igazolt
 H4148	Ez 8:23	3	eldontetlen,nem_igazolt
 H4325	4Móz 19:31	6	ellentmondas,elvetett_javaslat,felulirta,nem_igazolt
 H4480	1Sám 21:31	3	eldontetlen,nem_igazolt
-H4480	2Sám 74:11	2	nem_igazolt
-H4480	Jób 76:7	2	nem_igazolt
 H4481	Dán 6:30	3	eldontetlen,nem_igazolt
 H4627	Jób 17:17	3	eldontetlen,nem_igazolt
 H4627	Jób 17:19	3	eldontetlen,nem_igazolt
@@ -82,8 +79,7 @@ H5262	4Móz 28:37	3	eldontetlen,nem_igazolt
 H5311	Ézs 3:30	3	eldontetlen,nem_igazolt
 H5337	Dán 8:47	3	eldontetlen,nem_igazolt
 H5341	Zsolt 60:20	3	eldontetlen,nem_igazolt
-H5650	Jón 14:25	1	eldontetlen
-H5650	Ézs 69:14	2	nem_igazolt
+H5650	Jón 14:25	3	eldontetlen
 H5656	2Krón 31:23	3	eldontetlen,nem_igazolt
 H5656	2Krón 31:35	3	eldontetlen,nem_igazolt
 H5682	5Móz 33:48	3	eldontetlen,nem_igazolt
@@ -118,8 +114,6 @@ H7458	1Móz 47:56	3	eldontetlen,nem_igazolt
 H7458	1Móz 47:57	3	eldontetlen,nem_igazolt
 H7498	1Krón 20:20	3	eldontetlen,nem_igazolt
 H7534	2Móz 11:34	3	eldontetlen,nem_igazolt
-H7585	Ez 73:23	2	nem_igazolt
-H7585	Ez 73:25	2	nem_igazolt
 H7622	Ez 10:53	2	nem_igazolt
 H7650	2Krón 5:15	3	eldontetlen,nem_igazolt
 H7706	Ézs 2:148	2	nem_igazolt
@@ -134,12 +128,10 @@ H8111	2Kir 7:24	3	eldontetlen,nem_igazolt
 H8478	2Móz 22:37	3	felulirta,nem_hiba
 H8478	Mal 3:31	3	eldontetlen,nem_igazolt
 H8628	Jer 3:37	3	eldontetlen,nem_igazolt
-H9000	Jób 104:25	2	eldontetlen,nem_igazolt
-H9000	Jób 105:34	2	eldontetlen,nem_igazolt
 H9003	Bír 8:57	3	eldontetlen,nem_igazolt
 H9004	Zsolt 17:37	3	eldontetlen,nem_igazolt
 H9005	1Sám 12:29	3	eldontetlen,nem_igazolt
 H9005	2Móz 32:36	3	eldontetlen,nem_igazolt
 H9005	Jer 22:33	3	eldontetlen,nem_igazolt
-H9005	Jóel 9:9	1	eldontetlen
+H9005	Jóel 9:9	3	eldontetlen
 H9005	Ézs 18:23	3	eldontetlen,nem_igazolt

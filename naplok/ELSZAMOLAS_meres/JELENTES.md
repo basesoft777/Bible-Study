@@ -1,14 +1,14 @@
 # KI22.11 — elszámolás: ítélet → adat → cikk → olvasó
 
-**Mért lelet:** 8724 bevitelre való ítéletsorból (bevitt + hiányzó) bevitt 935 (teljesen mért 14, adatban bent, de a megjelenítés nem mért 921), hiányzó 7789 (részben, azaz javítórétegben bent 1779; nincs bevíve 2079; nem mérhető 1221). Egyedi (kulcs szerinti) hely: 8151 bevitelre, ebből bevitt 933, részben 1439, nincs bevíve 2021, nem mérhető 1091. A hiányzóból a D62 szerint írható, de még nincs bent (vak minta feltétel) 2662, `mar_kezelt`, de nincs bent 48 (egyedi helyen: 2619, ill. 48).
+**Mért lelet:** 8732 bevitelre való ítéletsorból (bevitt + hiányzó) bevitt 935 (teljesen mért 14, adatban bent, de a megjelenítés nem mért 921), hiányzó 7797 (részben, azaz javítórétegben bent 1787; nincs bevíve 2079; nem mérhető 1221). Egyedi (kulcs szerinti) hely: 8159 bevitelre, ebből bevitt 933, részben 1447, nincs bevíve 2021, nem mérhető 1091. A hiányzóból a D62 szerint írható, de még nincs bent (vak minta feltétel) 2662, `mar_kezelt`, de nincs bent 48 (egyedi helyen: 2619, ill. 48).
 
-`scope=a tablak.tsv minden elszámolt táblája | forras=eszkozok/elszamolas/elszamolas.py (tablak.tsv, profilok.tsv), mérő: eszkozok/azonossag (alap c666ad894, mért: 91991a057) | ts=2026-12-23T02:03`
+`scope=a tablak.tsv minden elszámolt táblája | forras=eszkozok/elszamolas/elszamolas.py (tablak.tsv, profilok.tsv), mérő: eszkozok/azonossag (alap c666ad894, mért: fbdea9466) | ts=2026-12-23T09:45`
 
-Összes ítéletsor: 37112, 179 elszámolt táblában; okkal kimaradt 28388 (nem hiba, nem igazolt, felülírt stb.: nem hiányzó sor); maradék 0.
+Összes ítéletsor: 37112, 179 elszámolt táblában; okkal kimaradt 28380 (nem hiba, nem igazolt, felülírt stb.: nem hiányzó sor); maradék 0.
 
 `bevitt (teljesen mért)` = minden értelmezhető réteg J, az angol nyers adat is. `bevitt (adatban, megjelenítés nem mért)` = az adatban mérten ott a javítás, de a cikkre / olvasóra nincs mérő vagy H. A nyers adattáblát a javítások többsége nem írja át: ami csak javítórétegben (B78, forrásjavítás-tábla, lapgen) van bent, az `részben`.
 
-A mért adat: a `91991a057` commit (origin/main, az ágba olvasztva; a saját ág csak `eszkozok/elszamolas/` és `naplok/ELSZAMOLAS_meres/` fájlokat ad hozzá). Az eszköz adatot nem ír, ítéletet nem bírál felül. A négy réteg a KI22.2 mérőé; a cikk a lapgen függvényeivel, lap nélkül mérve.
+A mért adat: a `fbdea9466` commit (origin/main, az ágba olvasztva; a saját ág csak `eszkozok/elszamolas/` és `naplok/ELSZAMOLAS_meres/` fájlokat ad hozzá). Az eszköz adatot nem ír, ítéletet nem bírál felül. A négy réteg a KI22.2 mérőé; a cikk a lapgen függvényeivel, lap nélkül mérve.
 
 ## 1. Nem gépi ítéletfájlok (nincs benne a fenti számokban)
 
@@ -28,12 +28,12 @@ Jelölt fájl: 723 — elszámolt 179, kizárt 502, összefoglaló (`szulo`) 37,
 
 ## 3. Láncok
 
-`scope=az elszámolt táblák láncai | forras=eszkozok/elszamolas/elszamolas.py (tablak.tsv, profilok.tsv), mérő: eszkozok/azonossag (alap c666ad894, mért: 91991a057) | ts=2026-12-23T02:03`
+`scope=az elszámolt táblák láncai | forras=eszkozok/elszamolas/elszamolas.py (tablak.tsv, profilok.tsv), mérő: eszkozok/azonossag (alap c666ad894, mért: fbdea9466) | ts=2026-12-23T09:45`
 
 | lánc | ítélet | bevitelre | bevitt (teljesen mért) | bevitt (adatban, megj. nem mért) | hiányzó | ebből nincs bevíve | részben | nem mérhető | kimaradt | D62 vak minta | mar_kezelt nincs bent | kimaradt, de bent | maradék |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | bdb_igehely | 13696 | 1824 | 0 | 0 | 1824 | 456 | 1232 | 44 | 11872 | 44 | 48 | 380 | 0 |
-| bdb_szorend | 11945 | 4227 | 0 | 0 | 4227 | 1462 | 143 | 33 | 7718 | 2589 | 0 | 0 | 0 |
+| bdb_szorend | 11945 | 4235 | 0 | 0 | 4235 | 1462 | 151 | 33 | 7710 | 2589 | 0 | 4 | 0 |
 | glossza | 2069 | 367 | 0 | 351 | 16 | 3 | 0 | 13 | 1702 | 0 | 0 | 0 | 0 |
 | pontcim | 1813 | 289 | 0 | 0 | 289 | 0 | 0 | 289 | 1524 | 0 | 0 | 0 | 0 |
 | sece_betu | 1279 | 206 | 0 | 0 | 206 | 92 | 114 | 0 | 1073 | 0 | 0 | 2 | 0 |
@@ -68,13 +68,13 @@ Jelölt fájl: 723 — elszámolt 179, kizárt 502, összefoglaló (`szulo`) 37,
 | probahely | 17 | 12 | 0 | 0 | 12 | 3 | 9 | 0 | 5 | 0 | 0 | 0 | 0 |
 | zsoltar | 15 | 4 | 0 | 0 | 4 | 0 | 0 | 4 | 11 | 0 | 0 | 0 | 0 |
 | glossza_bukott | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
-| **összesen** | 37112 | 8724 | 14 | 921 | 7789 | 2079 | 1779 | 1221 | 28388 | 2662 | 48 | 465 | 0 |
+| **összesen** | 37112 | 8732 | 14 | 921 | 7797 | 2079 | 1787 | 1221 | 28380 | 2662 | 48 | 469 | 0 |
 
 Egyedi hibahelyek (a bevitt és hiányzó sorok kulcsonként, a legrosszabb osztállyal; ugyanaz a hely több táblában egyszer):
 
 | lánc | egyedi | bevitt (teljes) | bevitt (adatban) | részben | nincs bevíve | nem mérhető | D62 vak minta | mar_kezelt nincs bent |
 |---|---|---|---|---|---|---|---|---|
-| bdb_szorend | 4131 | 0 | 0 | 100 | 1451 | 33 | 2547 | 0 |
+| bdb_szorend | 4139 | 0 | 0 | 108 | 1451 | 33 | 2547 | 0 |
 | bdb_igehely | 1539 | 0 | 0 | 947 | 456 | 44 | 44 | 48 |
 | szamlalo | 396 | 0 | 0 | 0 | 0 | 396 | 0 | 0 |
 | glossza | 367 | 0 | 351 | 0 | 3 | 13 | 0 | 0 |
@@ -108,7 +108,7 @@ Egyedi hibahelyek (a bevitt és hiányzó sorok kulcsonként, a legrosszabb oszt
 |---|---|
 | nem_hiba | 10642 |
 | eldontetlen | 7469 |
-| nem_igazolt | 4940 |
+| nem_igazolt | 4932 |
 | elvetett_javaslat | 17 |
 | felulirta | 4763 |
 | ellentmondas | 530 |
@@ -119,20 +119,20 @@ Egyedi hibahelyek (a bevitt és hiányzó sorok kulcsonként, a legrosszabb oszt
 
 | réteg | J | R | H | - (nem jeleníti meg) |
 |---|---|---|---|---|
-| angol | 7 | 6196 | 1450 | 1071 |
-| magyar | 655 | 5253 | 2098 | 718 |
-| cikk | 1360 | 4210 | 3037 | 117 |
-| olvaso | 824 | 3445 | 4344 | 111 |
+| angol | 7 | 6203 | 1451 | 1071 |
+| magyar | 655 | 5256 | 2103 | 718 |
+| cikk | 1360 | 4210 | 3045 | 117 |
+| olvaso | 824 | 3445 | 4352 | 111 |
 
 ## 6. BDB (a KI23.5 bemenete)
 
-`scope=bdb_igehely, bdb_szorend és bdb_betu lánc, bevitt + hianyzo | forras=eszkozok/elszamolas/elszamolas.py (tablak.tsv, profilok.tsv), mérő: eszkozok/azonossag (alap c666ad894, mért: 91991a057) | ts=2026-12-23T02:03`
+`scope=bdb_igehely, bdb_szorend és bdb_betu lánc, bevitt + hianyzo | forras=eszkozok/elszamolas/elszamolas.py (tablak.tsv, profilok.tsv), mérő: eszkozok/azonossag (alap c666ad894, mért: fbdea9466) | ts=2026-12-23T09:45`
 
-**A KI23.5 mutatója:** `nincs_bevive` + `reszben` + `nem_merheto` (3379 sor), és mellettük a `d62_vak_minta` (2662) és a `mar_kezelt_nincs_bent` (48). A `részben` kettébontva: a javítóréteg elfedi a rossz nyers adatot (van J réteg) 1117; semelyik mért réteg nem jó 258. A `részben` sorok közül a nyers magyar R 693, az olvasó R 560.
+**A KI23.5 mutatója:** `nincs_bevive` + `reszben` + `nem_merheto` (3387 sor), és mellettük a `d62_vak_minta` (2662) és a `mar_kezelt_nincs_bent` (48). A `részben` kettébontva: a javítóréteg elfedi a rossz nyers adatot (van J réteg) 1117; semelyik mért réteg nem jó 266. A `részben` sorok közül a nyers magyar R 696, az olvasó R 560.
 
-BDB-láncok: 6089 bevitelre való sor; részben (javítórétegben bent, a nyers adat rossz) 1375, nincs bevíve 1918, nem mérhető 86, bevitt 0. Egyedi helyen: részben 1047, nincs bevíve 1907, nem mérhető 86, bevitt 0.
+BDB-láncok: 6097 bevitelre való sor; részben (javítórétegben bent, a nyers adat rossz) 1383, nincs bevíve 1918, nem mérhető 86, bevitt 0. Egyedi helyen: részben 1055, nincs bevíve 1907, nem mérhető 86, bevitt 0.
 
-Ebből a KI22.9 kéttanús lista (`TANU_meres/`) beírhatónak ítélt (D56) sora 680: részben 391, nincs bevíve 263, nem mérhető 26, bevitt 0. (A lista nem beírható sorai közül 166 van javítórétegben bent.) A soronkénti lista: `sorok.tsv`, `osztaly=hianyzo` (az `ok` oszlop a fenti alfaj).
+Ebből a KI22.9 kéttanús lista (`TANU_meres/`) beírhatónak ítélt (D56) sora 680: részben 391, nincs bevíve 263, nem mérhető 26, bevitt 0. (A lista nem beírható sorai közül 167 van javítórétegben bent.) A soronkénti lista: `sorok.tsv`, `osztaly=hianyzo` (az `ok` oszlop a fenti alfaj).
 
 ## 7. Táblánként
 
@@ -281,7 +281,7 @@ Teljes oszlopkészlet (alfajok, okkódok, rétegenkénti J/R/H/-): `osszesito.ts
 | naplok/K54_meres/szotari_jel.tsv | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | naplok/KAROLI_ELLENORZES_elteresek.tsv | 221 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 221 | 0 | 0 | 0 | 0 |
 | naplok/KOZVETETT_TANU_meres/hiv_sorok.tsv | 7183 | 451 | 0 | 0 | 451 | 400 | 6 | 1 | 6732 | 44 | 0 | 0 | 0 |
-| naplok/KOZVETETT_TANU_meres/l11_dontes.tsv | 8798 | 3848 | 0 | 0 | 3848 | 1199 | 53 | 7 | 4950 | 2589 | 0 | 0 | 0 |
+| naplok/KOZVETETT_TANU_meres/l11_dontes.tsv | 8798 | 3855 | 0 | 0 | 3855 | 1199 | 60 | 7 | 4943 | 2589 | 0 | 4 | 0 |
 | naplok/KOZVETETT_TANU_meres/l12_sorok.tsv | 467 | 38 | 0 | 0 | 38 | 0 | 0 | 9 | 429 | 29 | 0 | 0 | 0 |
 | naplok/KULSO_CLAUDEAPI_BDB_masodik_kez_1_2026-12-16.tsv | 519 | 4 | 0 | 0 | 4 | 3 | 0 | 1 | 515 | 0 | 0 | 0 | 0 |
 | naplok/KULSO_CLAUDEAPI_BDB_masodik_kez_2_2026-12-16.tsv | 91 | 1 | 0 | 0 | 1 | 1 | 0 | 0 | 90 | 0 | 0 | 0 | 0 |
@@ -312,7 +312,7 @@ Teljes oszlopkészlet (alfajok, okkódok, rétegenkénti J/R/H/-): `osszesito.ts
 | naplok/LXXBDB_lxx_jeloltek.tsv | 126 | 23 | 0 | 0 | 23 | 23 | 0 | 0 | 103 | 0 | 0 | 0 | 0 |
 | naplok/TANU_meres/igehely.tsv | 655 | 517 | 0 | 0 | 517 | 1 | 516 | 0 | 138 | 0 | 0 | 136 | 0 |
 | naplok/TANU_meres/szorend.tsv | 2591 | 329 | 0 | 0 | 329 | 262 | 41 | 26 | 2262 | 0 | 0 | 0 | 0 |
-| naplok/TANU_meres/szorend_202.tsv | 453 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 453 | 0 | 0 | 0 | 0 |
+| naplok/TANU_meres/szorend_202.tsv | 453 | 1 | 0 | 0 | 1 | 0 | 1 | 0 | 452 | 0 | 0 | 0 | 0 |
 | naplok/THAYER_DONTESEK/elveszett_elem.tsv | 151 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 151 | 0 | 0 | 0 | 0 |
 | naplok/THAYER_DONTESEK/glossza.tsv | 24 | 9 | 0 | 0 | 9 | 0 | 9 | 0 | 15 | 0 | 0 | 14 | 0 |
 | naplok/THAYER_DONTESEK/kotott_sorrend.tsv | 66 | 1 | 0 | 0 | 1 | 0 | 1 | 0 | 65 | 0 | 0 | 54 | 0 |
@@ -322,9 +322,9 @@ Teljes oszlopkészlet (alfajok, okkódok, rétegenkénti J/R/H/-): `osszesito.ts
 
 ## Próba: látja-e a számláló a független forrásból bent lévő javításokat?
 
-`scope=proba.tsv: a javító commitok diffjéből vett és az ellenőri körhöz felvett 44 sor, közte 8 kontroll | forras=eszkozok/elszamolas/elszamolas.py (tablak.tsv, profilok.tsv), mérő: eszkozok/azonossag (alap c666ad894, mért: 91991a057) | ts=2026-12-23T02:03`
+`scope=proba.tsv: a javító commitok diffjéből vett és az ellenőri körhöz felvett 45 sor, közte 9 kontroll | forras=eszkozok/elszamolas/elszamolas.py (tablak.tsv, profilok.tsv), mérő: eszkozok/azonossag (alap c666ad894, mért: fbdea9466) | ts=2026-12-23T09:45`
 
-**44 sorból a javítás előtt 19, utána 44 látszik a vártnak megfelelően.** Az adatállapot a próbánál rögzített (`035ef16e7`). „Látszik”: a kulcs bevitelre való sorainak osztálya pontosan a várt (a „jobb” sem jó).
+**45 sorból a javítás előtt 19, utána 45 látszik a vártnak megfelelően.** Az adatállapot a próbánál rögzített (`035ef16e7`). „Látszik”: a kulcs bevitelre való sorainak osztálya pontosan a várt (a „jobb” sem jó).
 
 A felismerési hibák okai: (1) az adatban bent lévő, de nem mérhető megjelenítésű javítás „hiányzó” volt; (2) a javítótáblás javítás „nincs bevíve” lett, ha a cikk rétege nem volt mérhető; (3) a `mar_kezelt` sorok mérés nélkül maradtak ki; (4) a kettőzött könyvnevű `ma` (`Dan Dan 3:28`) „nem teljes hivatkozás” volt.
 
@@ -374,10 +374,11 @@ A felismerési hibák okai: (1) az adatban bent lévő, de nem mérhető megjele
 | bdb_szorend (kontroll) | H0079 | עִם וַיֵּאָבֵק | וַיֵּאָבֵק עִם | kimaradt/nem_igazolt | hianyzo/d62_vak_minta | ellenőr 1.: naplok/KOZVETETT_TANU_meres/l11_irhato.tsv (D62, csak vers) |
 | bdb_betu (kontroll) | H2719 | הַמִּתְהַמֶּכֶת |  | nincs ítéletsor | hianyzo/d62_vak_minta | ellenőr 1.: l12_sorok.tsv vers ≠ mai, Sefaria = másik (D62, a 20 csak-Sefaria betűcsere egyike) |
 | glossza | H9034 | H9034 | őt (női) | nincs ítéletsor | bevitt/adatban_megjelenites_nem_mert | ellenőr 7.: naplok/GLOSSZA_FORDITAS_javit_naplo.tsv 3. sor; adat/glosszak_heber_hu.tsv `őt (női)` |
+| bdb_szorend (kontroll) | H0571 | בַּאֲמִתֶּ֑ךָ ׳י, | י, בַּאֲמִתֶּ֑ךָ׳ | kimaradt/nem_igazolt | hianyzo/reszben | 2. ellenőri kör 1.: adat/bdb_forras_javitas.tsv H0571 5. szakasz: a `jelolt_marad` (záró vesszővel) mellett `javitva` sor ugyanott, vessző nélkül |
 
 ## Gyűjtőág (külön; a fő szám a main-é)
 
-A versszámozás-lánc (KI23.13) csak a gyűjtőágon van. A BDB-láncok mérendő sorai ott is mérve: gyűjtőág: origin/claude/f241-egyadat-gyujto f6040d797; mért sor: 10368; eltérő osztályú: 0; eltérő osztályú vagy rétegű: 40. A lánc saját ítélettáblája (`naplok/BEOLVASZTAS/versszam/itelet.tsv`) nincs a mainen, nincs elszámolva.
+A versszámozás-lánc (KI23.13) csak a gyűjtőágon van. A BDB-láncok mérendő sorai ott is mérve: gyűjtőág: origin/claude/f241-egyadat-gyujto bf3ead404; mért sor: 10368; eltérő osztályú: 0; eltérő osztályú vagy rétegű: 40. A lánc saját ítélettáblája (`naplok/BEOLVASZTAS/versszam/itelet.tsv`) nincs a mainen, nincs elszámolva.
 
 | osztály a mainen | osztály a gyűjtőágon | rétegek a mainen (angol, magyar, cikk, olvasó) | rétegek a gyűjtőágon | sor |
 |---|---|---|---|---|
@@ -396,30 +397,46 @@ A versszámozás-lánc (KI23.13) csak a gyűjtőágon van. A BDB-láncok mérend
 
 Előtte (commit `9059448ea`, mért `33e512160`) / utána. A különbségben a javítások, az új táblák és a main adatváltozása együtt van.
 
-`scope=az összes elszámolt tábla, előtte / utána | forras=eszkozok/elszamolas/elszamolas.py (tablak.tsv, profilok.tsv), mérő: eszkozok/azonossag (alap c666ad894, mért: 91991a057) | ts=2026-12-23T02:03`
+`scope=az összes elszámolt tábla, előtte / utána | forras=eszkozok/elszamolas/elszamolas.py (tablak.tsv, profilok.tsv), mérő: eszkozok/azonossag (alap c666ad894, mért: fbdea9466) | ts=2026-12-23T09:45`
 
 | szám | előtte | utána |
 |---|---|---|
 | ítéletsor | 34497 | 37112 |
 | elszámolt tábla | 175 | 179 |
-| bevitelre | 5897 | 8724 |
+| bevitelre | 5897 | 8732 |
 | bevitt (teljesen mért) | 15 | 14 |
 | bevitt (adatban) | 924 | 921 |
 | nincs bevíve | 2038 | 2079 |
-| részben | 1783 | 1779 |
+| részben | 1783 | 1787 |
 | nem mérhető | 1137 | 1221 |
 | D62 vak minta | 0 | 2662 |
 | mar_kezelt, nincs bent | 0 | 48 |
-| kimaradt | 28600 | 28388 |
-| egyedi, bevitelre | 5427 | 8151 |
+| kimaradt | 28600 | 28380 |
+| egyedi, bevitelre | 5427 | 8159 |
 
 ### Nem létező versre mutató, kimaradt, javítótáblában sem lévő kulcsok
 
-`scope=BDB-láncok igehely-kulcsai; verskészlet: Macula, TAHOT, KJV, Károli együtt | forras=eszkozok/elszamolas/elszamolas.py (tablak.tsv, profilok.tsv), mérő: eszkozok/azonossag (alap c666ad894, mért: 91991a057) | ts=2026-12-23T02:03`
+`scope=minden lánc BDB-szótárú sorainak igehely-kulcsai; verskészlet: Macula, TAHOT, KJV, Károli együtt | forras=eszkozok/elszamolas/elszamolas.py (tablak.tsv, profilok.tsv), mérő: eszkozok/azonossag (alap c666ad894, mért: fbdea9466) | ts=2026-12-23T09:45`
 
-144 (Strong, igehely) kulcs, ebből csak `nem_igazolt` 11. Táblában: `nem_letezo_vers.tsv`. Csak számolva és listázva, az osztályuk nem változott.
+136 (Strong, igehely) kulcs, ebből csak `nem_igazolt` 5. Táblában: `nem_letezo_vers.tsv`. Csak számolva és listázva, az osztályuk nem változott.
 
-H0302 2Sám 21:23; H0352 Ez 45:27; H0352 Ez 45:28; H0371 1Sám 1:640; H0411 5Móz 93:3; H0834 3Móz 4:37; H1004 2Krón 10:20; H1004 Ezsd 4:30; H1010 Józs 13:47; H1067 1Móz 9:33; H1129 5Móz 20:25; H1137 Ezsd 5:26; H1167 Jer 28:27; H1242 Dán 12:17; H1359 1Krón 20:16; H1366 Ez 8:33; H1543 2Krón 4:41; H1818 Zsolt 94:38; H1870 2Krón 18:43; H1870 Én 34:2; H1932 Ezsd 4:27; H1966 Ézs 57:60; H1969 Ez 45:46; H1984 Péld 31:38; H1988 Józs 8:36; H1988 Józs 8:38; H2063 2Krón 5:17; H2063 Ézs 27:22; H2102 2Móz 18:29; H2233 3Móz 20:34; H2319 5Móz 20:22; H2346 Ézs 20:10; H2346 Ézs 20:11; H2362 Jób 2:598; H2403 Jób 14:23; H2461 Én 8:83; H2719 Ez 35:26; H2851 Ez 26:23; H2851 Ez 26:24; H2851 Ez 26:25; H2851 Ez 26:30; H2851 Ez 26:32; H3027 Ezsd 4:32; H3027 Zsolt 32:12; H3045 Préd 11:19; H3051 Ezsd 5:28; H3117 1Móz 1:33; H3371 Ézs 3:703; H3372 1Sám 21:23; H3378 Bír 21:28; H3559 Jób 39:41; H3605 2Krón 21:43; H3672 1Kir 11:67; H3691 Neh 1:54; H4100 Ámós 4:14; H4148 Ez 8:23; H4325 4Móz 19:31; H4480 1Sám 21:31; H4480 2Sám 74:11; H4480 Jób 76:7; H4481 Dán 6:30; H4627 Jób 17:17; H4627 Jób 17:19; H4627 Jób 17:25; H4627 Jób 17:27; H4627 Jób 17:33; H4627 Jób 17:34; H4750 Jer 6:70; H4803 Ezsd 9:16; H4803 Ézs 18:27; H4807 2Sám 16:25; H4846 Jób 16:30; H4878 Ez 37:33; H4984 4Móz 32:49; H5088 3Móz 2:18; H5104 2Krón 5:26; H5104 Ézs 18:27; H5110 Ézs 17:21; H5126 Józs 7:27; H5262 4Móz 28:37; H5311 Ézs 3:30; H5337 Dán 8:47; H5341 Zsolt 60:20; H5650 Jón 14:25; H5650 Ézs 69:14; H5656 2Krón 31:23; H5656 2Krón 31:35; H5682 5Móz 33:48; H5704 1Móz 32:35; H5712 2Krón 12:20; H5766 Zsolt 125:16; H5769 3Móz 10:31; H5769 3Móz 10:34; H5920 1Móz 16:17; H5920 Jer 32:51; H5920 Zak 4:16; H5920 Zsolt 125:6; H5973 2Krón 16:19; H6213 2Kir 24:22; H6213 2Kir 24:23; H6440 2Krón 24:51; H6557 Ézs 12:8; H6623 1Móz 40:41; H6756 2Sám 11:29; H6965 Préd 3:30; H6984 Ézs 6:29; H7024 Jer 1:29; H7058 2Sám 12:40; H7081 Ez 22:38; H7121 1Kir 19:26; H7138 2Sám 19:48; H7138 Jer 19:43; H7218 2Sám 8:25; H7218 3Móz 1:28; H7235 1Krón 18:18; H7458 1Móz 47:56; H7458 1Móz 47:57; H7498 1Krón 20:20; H7534 2Móz 11:34; H7585 Ez 73:23; H7585 Ez 73:25; H7622 Ez 10:53; H7650 2Krón 5:15; H7706 Ézs 2:148; H7725 Jer 20:27; H7760 1Kir 19:28; H7760 2Kir 21:47; H7834 Péld 9:20; H7925 1Sám 19:26; H7927 1Móz 33:46; H8092 1Sám 13:32; H8111 2Kir 7:24; H8478 2Móz 22:37; H8478 Mal 3:31; H8628 Jer 3:37; H9000 Jób 104:25; H9000 Jób 105:34; H9003 Bír 8:57; H9004 Zsolt 17:37; H9005 1Sám 12:29; H9005 2Móz 32:36; H9005 Jer 22:33; H9005 Jóel 9:9; H9005 Ézs 18:23
+H0302 2Sám 21:23; H0352 Ez 45:27; H0352 Ez 45:28; H0371 1Sám 1:640; H0834 3Móz 4:37; H1004 2Krón 10:20; H1004 Ezsd 4:30; H1010 Józs 13:47; H1067 1Móz 9:33; H1129 5Móz 20:25; H1137 Ezsd 5:26; H1167 Jer 28:27; H1242 Dán 12:17; H1359 1Krón 20:16; H1366 Ez 8:33; H1543 2Krón 4:41; H1818 Zsolt 94:38; H1870 2Krón 18:43; H1870 Én 34:2; H1932 Ezsd 4:27; H1966 Ézs 57:60; H1969 Ez 45:46; H1984 Péld 31:38; H1988 Józs 8:36; H1988 Józs 8:38; H2063 2Krón 5:17; H2063 Ézs 27:22; H2102 2Móz 18:29; H2233 3Móz 20:34; H2319 5Móz 20:22; H2346 Ézs 20:10; H2346 Ézs 20:11; H2362 Jób 2:598; H2403 Jób 14:23; H2461 Én 8:83; H2719 Ez 35:26; H2851 Ez 26:23; H2851 Ez 26:24; H2851 Ez 26:25; H2851 Ez 26:30; H2851 Ez 26:32; H3027 Ezsd 4:32; H3027 Zsolt 32:12; H3045 Préd 11:19; H3051 Ezsd 5:28; H3117 1Móz 1:33; H3371 Ézs 3:703; H3372 1Sám 21:23; H3378 Bír 21:28; H3559 Jób 39:41; H3605 2Krón 21:43; H3672 1Kir 11:67; H3691 Neh 1:54; H4100 Ámós 4:14; H4148 Ez 8:23; H4325 4Móz 19:31; H4480 1Sám 21:31; H4481 Dán 6:30; H4627 Jób 17:17; H4627 Jób 17:19; H4627 Jób 17:25; H4627 Jób 17:27; H4627 Jób 17:33; H4627 Jób 17:34; H4750 Jer 6:70; H4803 Ezsd 9:16; H4803 Ézs 18:27; H4807 2Sám 16:25; H4846 Jób 16:30; H4878 Ez 37:33; H4984 4Móz 32:49; H5088 3Móz 2:18; H5104 2Krón 5:26; H5104 Ézs 18:27; H5110 Ézs 17:21; H5126 Józs 7:27; H5262 4Móz 28:37; H5311 Ézs 3:30; H5337 Dán 8:47; H5341 Zsolt 60:20; H5650 Jón 14:25; H5656 2Krón 31:23; H5656 2Krón 31:35; H5682 5Móz 33:48; H5704 1Móz 32:35; H5712 2Krón 12:20; H5766 Zsolt 125:16; H5769 3Móz 10:31; H5769 3Móz 10:34; H5920 1Móz 16:17; H5920 Jer 32:51; H5920 Zak 4:16; H5920 Zsolt 125:6; H5973 2Krón 16:19; H6213 2Kir 24:22; H6213 2Kir 24:23; H6440 2Krón 24:51; H6557 Ézs 12:8; H6623 1Móz 40:41; H6756 2Sám 11:29; H6965 Préd 3:30; H6984 Ézs 6:29; H7024 Jer 1:29; H7058 2Sám 12:40; H7081 Ez 22:38; H7121 1Kir 19:26; H7138 2Sám 19:48; H7138 Jer 19:43; H7218 2Sám 8:25; H7218 3Móz 1:28; H7235 1Krón 18:18; H7458 1Móz 47:56; H7458 1Móz 47:57; H7498 1Krón 20:20; H7534 2Móz 11:34; H7622 Ez 10:53; H7650 2Krón 5:15; H7706 Ézs 2:148; H7725 Jer 20:27; H7760 1Kir 19:28; H7760 2Kir 21:47; H7834 Péld 9:20; H7925 1Sám 19:26; H7927 1Móz 33:46; H8092 1Sám 13:32; H8111 2Kir 7:24; H8478 2Móz 22:37; H8478 Mal 3:31; H8628 Jer 3:37; H9003 Bír 8:57; H9004 Zsolt 17:37; H9005 1Sám 12:29; H9005 2Móz 32:36; H9005 Jer 22:33; H9005 Jóel 9:9; H9005 Ézs 18:23
+
+## 2. ellenőri kör (`ellenor.md`, „2. kör”) — mi lett vele
+
+1. **Nyitott hely** — javítva: a `jelolt_marad` sor csak akkor zár ki, ha ugyanarra a szakaszra és előfordulásra nincs a záró írásjeltől eltekintve azonos alakú `javitva` sor.
+2. **Nem létező versek** — javítva: minden lánc BDB-szótárú sora számít. A korábbi 164 / 144 eltérés levezetése: `nem_letezo_elteres.md`.
+3. **Felülírás más helyről** — javítva: a szakasz és az előfordulás egyezzen, ahol mindkét sor megadja.
+
+### Nem eldöntött javítósor-megfeleltetés
+
+`scope=adat/bdb_forras_javitas.tsv: a szakaszban több előfordulásban nyitott futam | forras=eszkozok/elszamolas/elszamolas.py (tablak.tsv, profilok.tsv), mérő: eszkozok/azonossag (alap c666ad894, mért: fbdea9466) | ts=2026-12-23T09:45`
+
+A futam a szakaszban többször áll, és nem minden előfordulásához van `javitva` sor, ezért nem döntöttük el, hogy a sor javítása bent van-e: a nyitott sor érvényes marad, a `javitoreteg` üres. 1 sor:
+
+| tábla | sorkulcs | szakasz | előfordulás | osztály | ok |
+|---|---|---|---|---|---|
+| naplok/KOZVETETT_TANU_meres/l11_dontes.tsv | L6395 H6212 · חָצִיר דֶּשֶׁא, | 2 | 2 | kimaradt | nem_igazolt |
 
 ## 8. Korlátok
 
@@ -437,18 +454,18 @@ H0302 2Sám 21:23; H0352 Ez 45:27; H0352 Ez 45:28; H0371 1Sám 1:640; H0411 5Mó
 1. **Hatókör — új motívumadat átnézése** (F178/F194/F239_U1b, 13 tábla, 237 sor) és **motívum-jelöltdöntés** (12 tábla, 1434 sor) kizárva: nem hibajavítás-ítélet. Kell-e ezekre is „ítélet → adat” elszámolás?
 2. **F172 illesztés-minta** (12 f172-tábla, összesen 6833 sor; a `helyes=N` sorok valódi illesztési hibák lehetnek) kizárva, mintamérésként. Javítandó-e, vagy marad mérés?
 3. **`valószínű` BDB-sorok** (maradek_2: 248 sor a mérés szerint nincs teljesen bent) `nem_igazolt`, mert a D56 kéttanús szabálya; a terv KU17.1-re sorolja. Jó ez így?
-4. **Ellentmondások**: 86 korábban `hiba` BDB-sort egy későbbi ítélet cáfol vagy vitat (kimaradt: `ellentmondas`); ezen felül a kéttanús tábla 46 `gyanus_magyar` sora maga is `ellentmondas` (a terv szerint a magyar javítást „vissza” kell állítani). Az `ellentmondas` sorok közül 141 javítása már bent van (javítótáblában vagy adatban). Ezek a KI23.5 hatókörében vannak-e?
+4. **Ellentmondások**: 86 korábban `hiba` BDB-sort egy későbbi ítélet cáfol vagy vitat (kimaradt: `ellentmondas`); ezen felül a kéttanús tábla 46 `gyanus_magyar` sora maga is `ellentmondas` (a terv szerint a magyar javítást „vissza” kell állítani). Az `ellentmondas` sorok közül 143 javítása már bent van (javítótáblában vagy adatban). Ezek a KI23.5 hatókörében vannak-e?
 5. **Nincs mérő**: pontcím (289 sor) és a számláló-ítéletek (524 sor) elszámolatlan „nem mérhető”. Kell-e pontcím-mérő a KI22.2-be, vagy a KI26.1 kapu kivételt kap a lap/sor-szintű ítéletekre? A kapu különben ezeken bukik.
 6. **A kihagyott BDB-sorok** (`nem_all_a_magyarban` stb.) hibának számítanak (az alkalmazás akadálya nem cáfolja a javaslatot); a „régi vers MT-ben helyes” és társai `nem_hiba`. Helyes-e ez az olvasat?
 7. **Jelöletlen névcsere**: a két helyi `KULSO_DEEPSEEK_SECE_*_itelet` tsv tartalma azonos a mainen álló `KULSO_CODEX_SECE_elso_kez_*_itelet` fájlokkal; a mainen lévő md-fejléc szerint a fájlokat 2026-12-19-én nevezték át, mert a Codex írta őket. Törölhetők-e a helyi régi nevűek?
-8. **A D62 alkalmazásának olvasata**: (a) az írható sor a vak mintáig is „bevitelre való”; (b) a 44 igehely mért tévedése a `KOZVETETT_TANU_meres` szerint 1/31 = 3,2%% (98%% alatt), a D62 mégis névvel sorolja: a vak minta dönt, jó így? (c) a betűcsere 20 + 9 sora az `l12_sorok.tsv` oszlopaiból vezetve (a számok egyeznek a jelentés 38 = 9 + 20 + 9 bontásával); javasolt alakot a tábla nem ad.
-13. **A teszt CI-bekötése** (`.github/`, `push_elott.py`): írható körön kívül, ki köti be?
-14. **Nem létező versek** (lásd „Ellenőri kör”): javítandó adathiba-e, és melyik task írja be? A `nem_igazolt` ítélet miatt ma kimaradtak.
-15. **További, javaslat-oszlopos táblák** (`javasolt_alak`, `javaslat`, `javitott_alak` fejléccel: pl. `ELOSZURES_*`, `LEKTOR_*`, `F121_*`, `THAYER_ELES_*`) a jelölt-szabálynak ma sem jelöltek, nincsenek átnézve. Kell-e a szabályt ezekre is bővíteni?
-9. **Mit jelentsen a KI26.1-ben a „be nem vitt”?** A javítások a nyers angol adattáblát nem írják át, ezért a javítórétegben bent lévő tétel `részben` (1779 sor). A `részben` elfogadott állapot-e, vagy a nyers réteg javítása a cél?
+8. **A D62 alkalmazásának olvasata**: (a) az írható sor a vak mintáig is „bevitelre való”; (b) a 44 igehely mért tévedése a `KOZVETETT_TANU_meres` szerint 1/31 = 3,2% (98% alatt), a D62 mégis névvel sorolja: a vak minta dönt, jó így? (c) a betűcsere 20 + 9 sora az `l12_sorok.tsv` oszlopaiból vezetve (a számok egyeznek a jelentés 38 = 9 + 20 + 9 bontásával); javasolt alakot a tábla nem ad.
+9. **Mit jelentsen a KI26.1-ben a „be nem vitt”?** A javítások a nyers angol adattáblát nem írják át, ezért a javítórétegben bent lévő tétel `részben` (1787 sor). A `részben` elfogadott állapot-e, vagy a nyers réteg javítása a cél?
 10. **Adatban bent, megjelenítés nem mért**: 921 sor. Kell-e mérő ezekre, vagy a KI26.1 elfogadja az alfajt?
 11. **A `TANU_meres/igehely.tsv` `regi` oszlopa 4 sorban más könyvet ír, mint az `angol_alak`** (H1157, H1197, H1504, H3426; pl. Lam helyett Jób). Itt az elszámolás az angol alakot használja; a KI23.5 ne a `regi` oszlopot keresse.
 12. **A mérő nem látja a maqafos héber `ma` alakot** a nyers BDB-ben (165 szórend-sor H): a KI22.2 mérőjének javítása kell-e?
+13. **A teszt CI-bekötése** (`.github/`, `push_elott.py`): írható körön kívül, ki köti be?
+14. **Nem létező versek** (lásd „Ellenőri kör”): javítandó adathiba-e, és melyik task írja be? Minden soruk ma kimaradt (többnyire `nem_igazolt` és `eldontetlen` ítélet miatt).
+15. **További, javaslat-oszlopos táblák** (`javasolt_alak`, `javaslat`, `javitott_alak` fejléccel: pl. `ELOSZURES_*`, `LEKTOR_*`, `F121_*`, `THAYER_ELES_*`) a jelölt-szabálynak ma sem jelöltek, nincsenek átnézve. Kell-e a szabályt ezekre is bővíteni?
 
 ## 10. Helyi, követetlen fájlok (`--helyi`; a tartalmuk nincs a repóban)
 

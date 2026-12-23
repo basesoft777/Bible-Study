@@ -140,7 +140,7 @@ naplok/K54_meres/sece_homonim__2026-12-14.tsv	homonim	10	4	1	0	1	3	3	0	0	0	0	6	0
 naplok/K54_meres/szotari_jel.tsv	szamlalo	1	0	0	0	0	0	0	0	0	0	0	1	0	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
 naplok/KAROLI_ELLENORZES_elteresek.tsv	karoli_strong	221	0	0	0	0	0	0	0	0	0	0	221	166	53	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
 naplok/KOZVETETT_TANU_meres/hiv_sorok.tsv	bdb_igehely	7183	451	0	0	0	451	400	6	1	44	0	6732	4564	2041	0	0	1	126	0	0	0	0	6	442	3	0	0	450	1	0	0	450	1	0	0	450	1	0
-naplok/KOZVETETT_TANU_meres/l11_dontes.tsv	bdb_szorend	8798	3848	0	0	0	3848	1199	53	7	2589	0	4950	90	3350	1143	0	246	121	0	0	0	0	0	3791	57	0	0	3820	28	0	41	3322	485	0	50	1937	1861	0
+naplok/KOZVETETT_TANU_meres/l11_dontes.tsv	bdb_szorend	8798	3855	0	0	0	3855	1199	60	7	2589	0	4943	90	3350	1136	0	246	121	0	0	4	0	0	3798	57	0	0	3823	32	0	41	3322	492	0	50	1937	1868	0
 naplok/KOZVETETT_TANU_meres/l12_sorok.tsv	bdb_betu	467	38	0	0	0	38	0	0	9	29	0	429	176	253	0	0	0	0	0	0	0	0	0	0	38	0	0	0	38	0	0	0	38	0	0	0	38	0
 naplok/KULSO_CLAUDEAPI_BDB_masodik_kez_1_2026-12-16.tsv	bdb_igehely	519	4	0	0	0	4	3	0	1	0	0	515	0	0	0	2	489	24	0	0	0	0	0	3	1	0	0	3	1	0	0	3	1	0	0	3	1	0
 naplok/KULSO_CLAUDEAPI_BDB_masodik_kez_2_2026-12-16.tsv	bdb_igehely	91	1	0	0	0	1	1	0	0	0	0	90	0	6	0	0	67	17	0	0	0	0	0	1	0	0	0	1	0	0	0	1	0	0	0	1	0	0
@@ -171,11 +171,11 @@ naplok/LXXBDB_konyvketto_csere.tsv	lxxbdb_konyv	64	33	0	0	0	33	0	30	3	0	0	31	31	
 naplok/LXXBDB_lxx_jeloltek.tsv	lxx_strong	126	23	0	0	0	23	23	0	0	0	0	103	103	0	0	0	0	0	0	0	0	0	0	0	23	0	0	0	0	23	0	0	23	0	0	0	23	0
 naplok/TANU_meres/igehely.tsv	bdb_igehely	655	517	0	0	0	517	1	516	0	0	0	138	0	1	2	0	0	135	0	0	136	0	1	515	1	0	0	517	0	0	478	9	30	0	0	517	0	0
 naplok/TANU_meres/szorend.tsv	bdb_szorend	2591	329	0	0	0	329	262	41	26	0	0	2262	0	0	2262	0	0	0	0	0	0	0	0	301	28	0	0	303	26	0	32	270	27	0	38	212	79	0
-naplok/TANU_meres/szorend_202.tsv	bdb_szorend	453	0	0	0	0	0	0	0	0	0	0	453	0	0	160	0	293	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+naplok/TANU_meres/szorend_202.tsv	bdb_szorend	453	1	0	0	0	1	0	1	0	0	0	452	0	0	159	0	293	0	0	0	0	0	0	0	1	0	0	0	1	0	0	0	1	0	0	0	1	0
 naplok/THAYER_DONTESEK/elveszett_elem.tsv	thayer_dontes	151	0	0	0	0	0	0	0	0	0	0	151	0	151	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
 naplok/THAYER_DONTESEK/glossza.tsv	thayer_dontes	24	9	0	0	0	9	0	9	0	0	0	15	0	15	0	0	0	0	0	0	14	0	0	0	0	9	0	2	7	0	2	0	7	0	0	2	7	0
 naplok/THAYER_DONTESEK/kotott_sorrend.tsv	thayer_dontes	66	1	0	0	0	1	0	1	0	0	0	65	0	65	0	0	0	0	0	0	54	0	0	0	0	1	0	0	1	0	0	0	1	0	0	0	1	0
 naplok/ZSOLTAR_UJRAELLENORZES_helyek.tsv	zsoltar	15	4	0	0	0	4	0	0	4	0	0	11	11	0	0	0	0	0	0	0	0	0	0	0	0	4	0	0	0	4	0	0	4	0	0	0	4	0
 naplok/ki167_mero_ellenor/ki167_mero_meres.tsv	szamlalo	31	29	0	0	0	29	0	0	29	0	0	2	0	2	0	0	0	0	0	0	0	0	0	0	29	0	0	0	29	0	0	0	29	0	0	0	29	0
 naplok/THAYER_BELSO_meres/mintak.tsv	thayer_belso	270	75	0	0	0	75	0	0	75	0	0	195	169	26	0	0	0	0	0	0	0	0	0	0	75	0	0	0	75	0	0	0	75	0	0	0	75	0
-ÖSSZESEN		37112	8724	935	14	921	7789	2079	1779	1221	2662	48	28388	10642	7469	4940	17	4763	530	19	8	465	0	7	6196	1450	1071	655	5253	2098	718	1360	4210	3037	117	824	3445	4344	111
+ÖSSZESEN		37112	8732	935	14	921	7797	2079	1787	1221	2662	48	28380	10642	7469	4932	17	4763	530	19	8	469	0	7	6203	1451	1071	655	5256	2103	718	1360	4210	3045	117	824	3445	4352	111
