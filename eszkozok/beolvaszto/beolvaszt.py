@@ -406,13 +406,19 @@ def mert_arany(t):
 # A görög igekötők: közös tő csak az igekötőn TÚL számít (különben minden κατα-/προσ- szó rokonnak látszana).
 _IGEKOTOK = 'προσ προ ανα αντι απο δια εισ εκ εξ εν επι κατα μετα παρα περι συν συγ συμ υπερ υπο'.split()
 _TO_HOSSZ = 4
+# A rövid (négy betűnél rövidebb tövű) -ος/-ον lemmánál a közös kezdet a ragot is tartalmazná: itt a tő azonos, a rag más
+_RAGOS_VEG = ('οσ', 'ον')
+_RAGOK = 'οσ ου ω ον ε οι ων οισ ουσ α'.split()
 
 
 def _rokon_gorog(szo, lemmak):
-    """Igaz, ha a (normalizált) görög szó valamelyik lemmával azonos, vagy az igekötőn túl legalább `_TO_HOSSZ` betűs
-    közös kezdetük van (F241-KI23.11)."""
+    """Igaz, ha a (normalizált) görög szó valamelyik lemmával azonos, az igekötőn túl legalább `_TO_HOSSZ` betűs közös
+    kezdetük van, vagy rövid -ος/-ον lemma ragozott alakja (λογω ~ λογος) (F241-KI23.11)."""
     for lem in lemmak:
         if szo == lem:
+            return True
+        to = lem[:-2]
+        if lem[-2:] in _RAGOS_VEG and 2 <= len(to) < _TO_HOSSZ and szo.startswith(to) and szo[len(to):] in _RAGOK:
             return True
         ik = next((i for i in _IGEKOTOK if lem.startswith(i)), '')
         n = len(ik) + _TO_HOSSZ
@@ -664,8 +670,8 @@ class Jegyzek:
         """[(hely, leírás, héber alakok, biztos-e)]: a görög szó összes Macula-párja; nem biztos, ha a görög alak több
         Strong-számé lehet. A Strong nélküli Macula-sor görög szavát az
         LXX_OS azonosítja (ugyanazon vers azonos alakja, ennek híján az alak bármely Strongja). Ha az LXX_OS a versben a
-        szót Strong-szám nélkül hozza (pl. Ruth 1:20 πικράν ~ „Πικρά”), a görög szó rokon alakja (közös tő a Strong
-        lemmáival) nem biztos párként szintén pár. A héber alak: szótő, morféma és az egész szó."""
+        szót Strong-szám nélkül hozza (pl. Ruth 1:20 πικράν ~ „Πικρά”), vagy az alak az LXX_OS-ben sehol nincs meg, a görög
+        szó rokon alakja (közös tő a Strong lemmáival) nem biztos párként szintén pár. A héber alak: szótő, morféma és az egész szó."""
         if self._parok is None:
             ut = os.path.join(GYOKER, 'eszkozok')
             if ut not in sys.path:
@@ -698,6 +704,9 @@ class Jegyzek:
                     alak = LXJ.alak_norm(r['gorog_lxx'])
                     bejegyzes = vers.get(r['karoli'], {}).get(alak, ())
                     strongok = {s for s, _l in bejegyzes if s} or alak_strong[alak]
+                    if not bejegyzes and not strongok:          # az alak az LXX_OS-ben sehol nincs meg
+                        strongtalan.append((alak, alak, strongok,
+                                            (r['karoli'], r['ref'], r['gorog_lxx'], r['lemma'], r['szo'])))
                     for s, lem in bejegyzes:
                         if not s:
                             strongtalan.append((alak, LXJ.alak_norm(lem), strongok,

@@ -2945,6 +2945,11 @@ def test_r4_strong_nelkuli_lxx_szo():
     # nem rokon görög szónál (λόγος) a Strong nélküli πικράν nem pár
     assert not any(p[1].startswith('RUT 1:20!9') for p in j.gorog_parok('G3056'))
     assert B._rokon_gorog('πικραν', {'πικρια'}) and not B._rokon_gorog('καταρα', {'καταβαινω'})
+    # az LXX_OS-ben sehol meg nem levő alakú Strong nélküli Macula-token is nem biztos pár (Dán 3:28 λατρεύσωσι ~ G2999)
+    assert any(p[1].startswith('DAN') and 'λατρε' in p[1] and not p[3] for p in j.gorog_parok('G2999'))
+    for szo, lemma in (('λογω', 'λογοσ'), ('οδον', 'οδοσ'), ('υιου', 'υιοσ'), ('θεου', 'θεοσ')):   # rövid szavak ragozva
+        assert B._rokon_gorog(szo, {lemma}), (szo, lemma)
+    assert not B._rokon_gorog('λογιζομαι', {'λογοσ'}) and not B._rokon_gorog('υιοθεσια', {'υιοσ'})
 
 
 def test_x4_mar_beirt_beszurt_sor_utan():
