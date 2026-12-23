@@ -8,24 +8,30 @@ Az engedély a `thayer` lánc rögzített naplójára szól (`atemelt.PROFILOK`)
 osztály magában szigorú: ami a szabályán túl változtat, bukik; „magában elég, a többi igazolással” ág nincs.
 
   arva_jel      a `regi` egyetlen „>”, az `uj` üres; a cellában nincs hozzá nyitó „<”
-  zarojel       egyetlen zárójel („<>” is) törlése, beírása vagy cseréje; a cella párosítatlan zárójeleinek száma csökken
-  szorend       ugyanazok a héber szavak, pontozással együtt, más sorrendben; minden más jel és szó a helyén
-  heber_betu    egyetlen héber szó egy-két mássalhangzója; az új szó a sor héber tanújánál áll (vagy a `BETU_ZART` sora)
+  zarojel       egyetlen zárójel („<>” is) törlése, beírása vagy cseréje; szám és szó nem olvad össze; a cella
+                párosítatlan zárójeleinek száma csökken
+  szorend       egy összefüggő héber szósor ugyanazokkal a szavakkal, pontozással együtt, más sorrendben; minden más a helyén
+  heber_betu    a `BETU_ZART` 15 sora
   egyeb         mondatcsonk („… szóra” -> „… fordítására használja”), héber szórend, szóköz a szám mellett, vagy az `EGYEB_ZART` sora
-  ketseges_nev  a `NEVEK` zárt táblája; Platón művénél és a modern szótárcímnél nem
+  ketseges_nev  a `NEVEK` zárt táblája, csak a `NEV_HELYEK` 42 helyén; Platón művénél és a modern szótárcímnél ott sem
   beszuras      a `BESZURASOK` 15 helye, a szöveg lenyomatával
   kiesesjel     csak „[…]” (és szóköze) a „, ;” alakú üres helyre; a sor megnézett tanúja (Thayer-szócikk vagy vers) megvan
   sofista       a `SOFISTA` négy helye, az LSJ „Pl. Sph.” idézetével
 """
 import hashlib
+import os
 import re
 import sys
-import unicodedata
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
 if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
+
+ITT = os.path.dirname(os.path.abspath(__file__))
+if ITT not in sys.path:
+    sys.path.insert(0, ITT)
+import atemelt as ATEMELT  # noqa: E402
 
 SZAKASZOK, FORDITASOK = 'adat/thayer_szakaszok.tsv', 'adat/forditasok.tsv'
 # a csereterv `ok` mezője -> az egyetlen osztály, amelybe tartozhat
@@ -46,8 +52,31 @@ SOFISTA = {('G1624', 'sz4'): ('Platón, Sophocles, o. 222 a', 'Platón, A szofis
            ('G0823', 'sz2'): ('Platón, Sophocles 229 d', 'Platón, A szofista 229 d'),
            ('G1365', 'sz2'): ('(Platón (Sophocles)', '(Platón (A szofista)')}
 
-# tanú nélküli héberbetű-csere; vak ítélet: jó
-BETU_ZART = {('G5043', 'sz4', 'הַגְּבִיאִים', 'הַנְּבִיאִים')}
+# a 15 héberbetű-csere; vak ítélet: mind jó
+BETU_ZART = {
+    ('G5043', 'sz4', 'הַגְּבִיאִים', 'הַנְּבִיאִים'),
+    ('G3522', 'sz2', 'צוּן', 'צוּם'),
+    ('G5567', 'sz4', 'נִנֵן', 'נִגֵן'),
+    ('G1713', 'sz5', 'סֹחֵד', 'סֹחֵר'),
+    ('G0918', 'sz2', 'טָלְמַי', 'תַּלְמַי'),
+    ('G4614', 'sz2', 'חוהֵב', 'חורֵב'),
+    ('G0603', 'sz2', 'הִתהולֵל', 'הִתְחוֹלֵל'),
+    ('G3796', 'sz3', 'עֶבֶר', 'עֶרֶב'),
+    ('G0920', 'sz2', 'יוהָנָן', 'יוחָנָן'),
+    ('G2496', 'sz2', 'יְחורָם', 'יְהורָם'),
+    ('G0133', 'sz2', 'הַתּודָד', 'הַתּודָה'),
+    ('G1286', 'sz2', 'הִפְחִיר', 'הִפְחִיד'),
+    ('G2283', 'sz2', 'טָמָר', 'תָמָר'),
+    ('G3121', 'sz2', 'מַחֲלַלְאֵל', 'מַהֲלַלְאֵל'),
+    ('G3326', 'sz11', 'גִּלְחַם', 'נִלְחַם')}
+# a 42 kétséges név helye (strong, jelentés); máshol E. A. Sophocles, a modern szerző is állhat
+NEV_HELYEK = frozenset(tuple(x.split(':')) for x in '''
+    G0797:sz2 G0899:sz4 G0939:sz3 G0957:sz2 G1202:sz2 G1468:sz4 G1493:sz2 G1523:sz2 G1533:sz3 G1553:sz3
+    G1563:sz4 G1587:sz5 G1670:sz5 G1786:sz2 G1791:sz2 G1825:sz2 G1914:sz2 G2019:sz2 G2154:sz2 G2234:sz2
+    G2274:sz4 G2718:sz2 G3030:sz3 G3030:sz4 G3038:sz2 G3325:sz2 G3326:sz5 G3349:sz8 G3724:sz4 G3778:sz16
+    G3824:sz2 G3838:sz2 G3890:sz2 G4160:sz19 G4264:sz3 G4314:sz21 G4470:sz2 G4525:sz4 G4535:sz2 G4722:sz3
+    G4774:sz2 G4792:sz4
+    '''.split())
 # egyedi mondatjavítások, egyenként vak ítélettel (naplok/BEOLVASZTAS/thayer/vak/); bővíteni csak új ítélettel
 EGYEB_ZART = {
     ('G2671', 'sz2', 'Verfiuchung,Verwünschung', 'Verfluchung, Verwünschung'),
@@ -78,23 +107,28 @@ BESZURASOK = {
 
 JEL = '[…]'
 _HEBER = re.compile('[\u05d0-\u05ea]')
-_VEG = str.maketrans('\u05da\u05dd\u05df\u05e3\u05e5', '\u05db\u05de\u05e0\u05e4\u05e6')
+_CSAK_HEBER = re.compile('[\u0591-\u05c7\u05d0-\u05ea]+')
+_SZORA = re.compile('(?:a )?Septuaginta (?:(?:nagyon gyakran|gyakran|többször|főleg) )?(?:a )?{0}(?:(?:, | és ){0})* szóra;?'.format(
+    _CSAK_HEBER.pattern))
+# egyetlen zárójel-törlés, amely két szórészt helyesen ír egybe
+ZAROJEL_ZART = {('G2775', 'sz4', 'ανα(κεφαλαιόω', 'ανακεφαλαιόω')}
 _ZAROJEL = re.compile(r'[()\[\]<>]')
 
 
-def _massalhangzok(s):
-    return ''.join(c for c in unicodedata.normalize('NFD', s) if '\u05d0' <= c <= '\u05ea').translate(_VEG)
-
-
 def _atrendezes(regi, uj):
-    """Igaz, ha a két alak csak a héber szavak (pontozással együtt vett) sorrendjében tér el."""
+    """Igaz, ha a két alak csak egy összefüggő, tisztán héber szósor (pontozással együtt vett) sorrendjében tér el."""
     a, b = ([x for x in re.split('[ \u05be]', s) if x] for s in (regi, uj))
-    vaz = [[x if not _HEBER.search(x) else None for x in s] for s in (a, b)]
-    return a != b and sorted(a) == sorted(b) and vaz[0] == vaz[1] and regi.count('\u05be') == uj.count('\u05be')
+    mas = [i for i, (x, y) in enumerate(zip(a, b)) if x != y]
+    return len(a) == len(b) and bool(mas) and sorted(a) == sorted(b) and regi.count('\u05be') == uj.count('\u05be') \
+        and all(_CSAK_HEBER.fullmatch(x) for x in a[mas[0]:mas[-1] + 1])
 
 
 def _arva_jel(k, regi, uj, tanuk):
     return None if (regi, uj) == ('>', '') else 'csak egyetlen „>” jelet törölhet'
+
+
+def _szavak(s):
+    return re.findall(r'[^\W\d_]+|\d+', s)
 
 
 def _zarojel(k, regi, uj, tanuk):
@@ -105,8 +139,9 @@ def _zarojel(k, regi, uj, tanuk):
            for n, x in [(1, [])] + [(n, [z]) for n in (0, 1) for z in '()[]']]      # „<”, „>” csak törölhető
     if a == b or b not in egy:
         return 'nem pontosan egy zárójelet töröl, ír be vagy cserél'
-    if ' '.join(_ZAROJEL.sub(' ', regi).split()) != ' '.join(_ZAROJEL.sub(' ', uj).split()) and _ZAROJEL.sub('', regi) != _ZAROJEL.sub('', uj):
-        return 'a szóközöket is átírja'
+    if any(f(_ZAROJEL.sub(' ', regi)) != f(_ZAROJEL.sub(' ', uj)) if f is _szavak else f(regi) != f(uj)
+           for f in (_szavak, ATEMELT.szamok, ATEMELT.versreszek)) and (k['strong'], k.get('jelentes_szam'), regi, uj) not in ZAROJEL_ZART:
+        return 'számot vagy szót olvaszt össze vagy vág ketté'
     return None
 
 
@@ -115,25 +150,13 @@ def _szorend(k, regi, uj, tanuk):
 
 
 def _heber_betu(k, regi, uj, tanuk):
-    if (k['strong'], k.get('jelentes_szam'), regi, uj) in BETU_ZART:
-        return None
-    a, b = regi.split(' '), uj.split(' ')
-    mas = [(x, y) for x, y in zip(a, b) if x != y]
-    if len(a) != len(b) or len(mas) != 1 or any(re.search('[^\u0591-\u05ea]', x) for x in mas[0]):
-        return 'nem egyetlen héber szót változtat'
-    x, y = map(_massalhangzok, mas[0])
-    if len(x) != len(y) or not 1 <= sum(c != d for c, d in zip(x, y)) <= 2:
-        return 'nem egy-két mássalhangzót cserél'
-    if not any(nev in ('MACULA_HEBER', 'TAHOT') and y in map(_massalhangzok, idezet.split()) for nev, _h, idezet in tanuk):
-        return 'az új szó nem áll a sor héber tanújánál'
-    return None
+    return None if (k['strong'], k.get('jelentes_szam'), regi, uj) in BETU_ZART else 'nem a 15 jóváhagyott betűcsere egyike'
 
 
 def _egyeb(k, regi, uj, tanuk):
     if (k['strong'], k.get('jelentes_szam'), regi, uj) in EGYEB_ZART:
         return None
-    if re.fullmatch(r'(?:a )?Septuaginta [^;:()]*szóra;?', regi) and _HEBER.search(regi) and regi.count('szóra') == 1 \
-            and uj == regi.replace('szóra', 'fordítására használja'):
+    if _SZORA.fullmatch(regi) and uj == regi.replace('szóra', 'fordítására használja'):
         return None
     if _atrendezes(regi, uj):
         return None
@@ -144,6 +167,8 @@ def _egyeb(k, regi, uj, tanuk):
 
 
 def _ketseges_nev(k, regi, uj, tanuk):
+    if (k['strong'], k.get('jelentes_szam')) not in NEV_HELYEK:
+        return 'nem a jóváhagyott helyek egyike'
     m = _NEV_RX.fullmatch(regi)
     vart = m and NEVEK[m[1]] + (('től' if m[1] == 'Sophocles' else 'tól') if m[2] else '')
     if not m or uj not in (vart, NEVEK[m[1]] + (m[2] or '')) or m[2] and uj != vart:
@@ -159,7 +184,8 @@ def _beszuras(k, regi, uj, tanuk):
 
 
 def _kiesesjel(k, regi, uj, tanuk):
-    if uj.count(JEL) <= regi.count(JEL) or re.sub(r'\s', '', uj.replace(JEL, '')) != re.sub(r'\s', '', regi.replace(JEL, '')):
+    if uj.count(JEL) <= regi.count(JEL) or re.sub(r'\s', '', uj.replace(JEL, '')) != re.sub(r'\s', '', regi.replace(JEL, '')) \
+            or not ATEMELT.csak_jelet_ir(regi, uj):
         return 'nem csak „[…]” jelet ír be'
     if any(not re.search(r'[,;]\s*$', uj[:m.start()]) or not re.match(r'\s*;', uj[m.end():]) for m in re.finditer(re.escape(JEL), uj)):
         return 'a jel nem két írásjel közti üres helyen áll'

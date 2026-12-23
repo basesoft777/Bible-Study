@@ -3985,7 +3985,15 @@ def _th_bukik(g, vart, *reszek, f=None):
 
 def test_zc1_thayer_felvetel():
     """Tervezett lenyomat, jegyzéksor, beírás, utómérés; a rögzítés előtt, más sorokkal és a napló után semmi nem megy be."""
-    sorok = _th_sorok()
+    sorok, most, orak = _th_sorok(), B._most, iter(range(10 ** 6))
+    B._most = lambda: 'ora-%d' % next(orak)                     # minden hívás más „perc”: a lenyomat nem függhet tőle
+    try:
+        _zc1(sorok)
+    finally:
+        B._most = most
+
+
+def _zc1(sorok):
     with _th_repo() as (g, ut):
         _th_bukik(g, 1, 'atemelt_nincs_rogzitve', f=lambda: _th_beir(g, sorok))                         # nincs jegyzék
         mezok, ki = _th_terv(g, ut, sorok)
@@ -4079,11 +4087,33 @@ def test_zc3_thayer_tiltolista():
         _th_bukik(g, 2, 'a tiltólista lenyomata nincs kitöltve', f=lambda: _th_beir(g, _th_sorok()))
 
 
+def test_zc7_thayer_tiltott_hely():
+    """Az `uj` = „*” sor: a hely bármilyen átírása bukik, más rövidítéssel, harmadik sorrenddel, két tanúval is; a máshol álló nem."""
+    jo = dict(tanuk=JO_TANU, regi_proba='hibas::1Móz 1:1::nem_keresheto: nem héber szó')
+    harom = '%s %s vege' % (MEMES, SZO1)
+    csillag = ((B.FORDITASOK, 'forditas_hu', 'Fil 1:18', '*'), (B.FORDITASOK, 'forditas_hu', harom, '*'))
+    with _th_repo(tilto=csillag) as (g, ut):
+        mezok, _ki = _th_terv(g, ut, _th_sorok())               # a többi hely írható
+        for uj in ('Filem 1:18', 'Filemon 1:18', 'Philem 1:18', 'Phlm 1:18'):
+            assert 'tiltólistás csere él' in _th_terv(g, ut, [dict(_th_sor('Fil 1:18', uj, 'filemon', JO_TANU), **jo)], 2)[1]
+        assert 'tiltólistás csere él' in _th_terv(g, ut, [_th_sor(MEMES + ' ' + SZO1, SZO1 + ' ' + MEMES, 'heber_sorrend', 'ATEMELT::szorend')], 2)[1]
+        _th_jegyzek(g, *mezok)
+        var(*_th_beir(g, _th_sorok()))
+        _at_mer(g, 0, ut=ut)
+        commit(g)
+        for lanc in (TP.lanc, 'l1'):
+            _th_bukik(g, 2, 'tiltólistás csere él', f=lambda x=lanc: cli(g, 'beolvaszt', _th_fajl(
+                g, [dict(_th_sor('Fil 1:18', 'Filemon 1:18', 'filemon', JO_TANU), **jo)]), '--lanc', x, '--ir'))
+    t = {'regi': 'a b', 'uj': '*'}                              # a `bdb_pr` listáján a „*” közönséges szöveg
+    assert M.tilto_el(t, 'x a b y', 'x b a y') == [] and M.tilto_el(dict(t, _barmely=True), 'x a b y', 'x b a y') == [2]
+    valodi = [x.split('\t') for x in olvas(GYOKER, TP.tilto).decode('utf-8').replace('\r', '').split('\n')[2:-1]]
+    assert len(valodi) == 10 and all(m[4] == '*' for m in valodi)
+
+
 def test_zc4_thayer_osztalyok():
     """Osztályonként a jó csere és a szabályt sértők: idegen osztály, idegen tábla, túlnyúló változtatás."""
     hu, en = B.FORDITASOK, 'adat/thayer_szakaszok.tsv'
     ab, ba = '%s %s' % (SZO1, SZO2), '%s %s' % (SZO2, SZO1)
-    mac = ('MACULA_HEBER', '1Móz 1:1', RESES)
     th, lsj = ('THAYER', 'G0001', 'x, ; y'), ('LSJ', 'G1624', 'Pl. Sph. 222a')
     sof = T.SOFISTA['G1624', 'sz4']
     esetek = [
@@ -4098,18 +4128,20 @@ def test_zc4_thayer_osztalyok():
         (False, 'szorend', ab, ab, hu, ()), (False, 'szorend', ab, SZO2 + ' ' + MEMES, hu, ()), (False, 'szorend', ab, SZO2, hu, ()),
         (False, 'szorend', 'x ' + ab, ba + ' x', hu, ()), (False, 'szorend', ab + ' 5:6', ba + ' 5:7', hu, ()), (False, 'szorend', 'x y', 'y x', hu, ()),
         (False, 'szorend', SZO1 + '\u05b8 ' + SZO2, SZO2 + ' ' + SZO1, hu, ()), (False, 'szorend', ab, ba, en, ()),
-        (True, 'heber_betu', DALETES, RESES, hu, (mac,)), (False, 'heber_betu', DALETES, RESES, hu, ()),
-        (False, 'heber_betu', DALETES, RESES, hu, (('MACULA_HEBER', '1Móz 1:1', SZO1),)), (False, 'heber_betu', SZO2 + ' x', RESES + ' x', hu, (mac,)),
-        (False, 'heber_betu', DALETES, RESES, hu, (('THAYER', 'G0001', RESES),)), (False, 'heber_betu', DALETES + ' x', RESES + ' y', hu, (mac,)),
+        (False, 'szorend', '%s szóra, 5:6, és a %s' % (SZO1, SZO2), '%s szóra, 5:6, és a %s' % (SZO2, SZO1), hu, ()),
+        (False, 'szorend', '%s, %s' % (SZO1, SZO2), '%s, %s' % (SZO2, SZO1), hu, ()),
+        (False, 'egyeb', '%s, felhő, és %s' % (SZO1, SZO2), '%s, felhő, és %s' % (SZO2, SZO1), hu, ()),
+        (False, 'heber_betu', DALETES, RESES, hu, (('MACULA_HEBER', '1Móz 1:1', RESES),)),
+        (False, 'zarojel', '68(69', '6869', hu, ()), (False, 'zarojel', 'nem(csak', 'nemcsak', hu, ()), (False, 'zarojel', '12)3', '123', hu, ()),
+        (False, 'zarojel', '3:(5', '3:5', hu, ()), (False, 'zarojel', 'ανα(κεφαλαιόω', 'ανακεφαλαιόω', hu, ()),
+        (False, 'kiesesjel', '3:10, ;', '3:1 0, […];', en, (th,)), (False, 'kiesesjel', 'nem igaz, ;', 'nemigaz, […];', hu, (th,)),
+        (False, 'egyeb', 'Septuaginta nem a %s szóra' % SZO1, 'Septuaginta nem a %s fordítására használja' % SZO1, hu, ()),
         (True, 'egyeb', 'Septuaginta a %s szóra' % SZO1, 'Septuaginta a %s fordítására használja' % SZO1, hu, ()),
         (False, 'egyeb', 'Septuaginta a %s szóra' % SZO1, 'Septuaginta a %s fordítására használja' % SZO2, hu, ()),
         (False, 'egyeb', 'Septuaginta a x szóra', 'Septuaginta a x fordítására használja', hu, ()),
         (True, 'egyeb', 'Sept.622γέροντα', 'Sept. 622 γέροντα', hu, ()), (False, 'egyeb', 'Sept.622γέροντα', 'Sept. 623 γέροντα', hu, ()),
         (False, 'egyeb', 'Aeschylus', 'Aiszkhülosz', hu, ()), (False, 'egyeb', 'Verfiuchung,Verwünschung', 'Verfluchung, Verwünschung', hu, ()),
-        (True, 'ketseges_nev', 'Sophocles', 'Szophoklész', hu, ()), (True, 'ketseges_nev', 'Sophocles-tól', 'Szophoklésztől', hu, ()),
-        (True, 'ketseges_nev', 'Sophoclestől', 'Szophoklésztől', hu, ()), (True, 'ketseges_nev', 'Homer', 'Homérosz', hu, ()),
-        (False, 'ketseges_nev', 'Homer', 'Szophoklész', hu, ()), (False, 'ketseges_nev', 'Plato', 'Platón', hu, ()),
-        (False, 'ketseges_nev', 'Sophocles', 'Szophoklésztől', hu, ()), (False, 'ketseges_nev', 'Sophocles', 'Szophoklész', en, ()),
+        (False, 'ketseges_nev', 'Sophocles', 'Szophoklész', hu, ()),
         (True, 'kiesesjel', ', ;', ', […];', en, (th,)), (True, 'kiesesjel', ', ; ;', ', […]; […];', hu, (th,)),
         (False, 'kiesesjel', ', ;', ', […];', hu, ()), (False, 'kiesesjel', ', ;', ', […];', hu, (('THAYER', 'G0002', 'x, ; y'),)),
         (False, 'kiesesjel', ', ;', ' […];', hu, (th,)), (False, 'kiesesjel', ', […];', ', ;', hu, (th,)),
@@ -4119,13 +4151,18 @@ def test_zc4_thayer_osztalyok():
     for jo, osztaly, regi, uj, tabla, tanuk in esetek:
         baj = T.tartalom_baj(osztaly, tabla, {'strong': 'G0001', 'jelentes_szam': 'sz1', 'sorszam': '1'}, okok.get(osztaly, 'x'), regi, uj, tanuk)
         assert (baj is None) == jo, (osztaly, regi, uj, baj)
+    for jo, regi, uj, tabla in ((True, 'Sophocles', 'Szophoklész', hu), (True, 'Sophocles-tól', 'Szophoklésztől', hu),
+                                (True, 'Sophoclestől', 'Szophoklésztől', hu), (True, 'Homer', 'Homérosz', hu), (False, 'Homer', 'Szophoklész', hu),
+                                (False, 'Plato', 'Platón', hu), (False, 'Sophocles', 'Szophoklésztől', hu), (False, 'Sophocles', 'Szophoklész', en)):
+        baj = T.tartalom_baj('ketseges_nev', tabla, {'strong': 'G2718', 'jelentes_szam': 'sz2'}, 'ketseges_nev', regi, uj, ())
+        assert (baj is None) == jo, (regi, uj, baj)
     # a zárt listák sora csak a saját helyén, a saját szövegével él
     k = {'strong': 'G1624', 'jelentes_szam': 'sz4'}
     assert T.tartalom_baj('sofista', hu, k, 'sofista', *sof, (lsj,)) is None
     for kk, par, tanuk in ((dict(k, jelentes_szam='sz5'), sof, (lsj,)), (k, (sof[0], sof[1] + 'x'), (lsj,)), (k, sof, ()),
                            (k, sof, (('LSJ', 'G1624', 'S. Ph. 222'),))):
         assert T.tartalom_baj('sofista', hu, kk, 'sofista', *par, tanuk), (kk, par, tanuk)
-    assert len(T.SOFISTA) == 4 and len(T.BESZURASOK) == 15 and len(T.EGYEB_ZART) == 13 and len(T.BETU_ZART) == 1
+    assert len(T.SOFISTA) == 4 and len(T.BESZURASOK) == 15 and len(T.EGYEB_ZART) == 13 and len(T.BETU_ZART) == 15 and len(T.NEV_HELYEK) == 42
     for (strong, sz, regi, uj), osztaly, ok in [(x, 'egyeb', 'b78:egyeb') for x in T.EGYEB_ZART] + [(x, 'heber_betu', 'b78:heber_betu')
                                                                                                    for x in T.BETU_ZART]:
         k = {'strong': strong, 'jelentes_szam': sz}

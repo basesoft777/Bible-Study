@@ -170,12 +170,12 @@ A szerkesztő döntései (2026-12-23) és a mérés: `naplok/BEOLVASZTAS/thayer/
 
 Az első beírás menete (a lánc naplója előtte nem létezhet):
 
-1. `python eszkozok/beolvaszto/beolvaszt.py lenyomat naplok/BEOLVASZTAS/thayer/naplo.tsv --csere <csereterv> --alap <commit>`: minden kapu lefut, semmi nem íródik; a kimenet a leendő napló lenyomata.
+1. `python eszkozok/beolvaszto/beolvaszt.py lenyomat naplok/BEOLVASZTAS/thayer/naplo.tsv --csere <csereterv> --alap <commit>`: minden kapu lefut, semmi nem íródik; a kimenet a leendő napló lenyomata. A származtatott sorok `ts` mezője az alap commit ideje, nem a futásé, ezért a lenyomat ismételhető.
 2. A jegyzékbe egy új sor kerül a négy számmal: `thayer`, a napló útja, `bajt`, `sha1`, a döntés szövege (`atemelt.THAYER_PROFIL.dontes`), a tiltólista útja, `tilto_bajt`, `tilto_sha1`, és három „-”. A `teszt_beolvaszto.py` `test_za1` a valódi jegyzék sorait felsorolja: ugyanabban a commitban bővítendő.
 3. `beolvaszt <csereterv> --lanc thayer --alap <ugyanaz a commit> --ir`. Ha a napló egyetlen bájtban eltér a rögzítettől (más sor, sorrend, indok, alap), semmi nem íródik. Utána új átemelt sor egyik láncról sem jöhet (`atemelt_uj_csere`), visszavonás és tanús csere igen.
 4. `utomeres naplok/BEOLVASZTAS/thayer/naplo.tsv`.
 
-A tiltólista (`naplok/BEOLVASZTAS/thayer/elutasitott_cserek.tsv`) az első beíráskor is számít, utána minden láncra szól. Amíg a `thayer` napló nincs meg, más láncot még nem állít meg.
+A tiltólista (`naplok/BEOLVASZTAS/thayer/elutasitott_cserek.tsv`) az első beíráskor is számít, utána minden láncra szól. Amíg a `thayer` napló nincs meg, más láncot még nem állít meg. Az `uj` = „*” sor a `regi` bármilyen átírását tiltja: a tíz hely mind ilyen, mert a rossz csere más rövidítéssel vagy más szórenddel is rossz. Ha egy ilyen hely később új bizonyítékkal javul, előbb a lista sora és a lenyomata változik.
 
 **Tiltólista-kapu (`bdb_pr`; a szabályai a `thayer` listájára is állnak).** Az elvetett cserék névsora a `naplok/BEOLVASZTAS/bdb_pr/elutasitott_cserek.tsv` (`tabla, kulcs, mezo, regi, uj, ok, forras`). Ha a gyökérben áll `bdb_pr` napló, a lista kötelező: hiányzó, üres vagy a jegyzék `tilto_bajt`, `tilto_sha1` mezőjétől (a teljes fájl, LF sorvéggel) eltérő lista BUKÁS. Ha a lista bármely sora élő (vissza nem vont) csere, az `utomeres` bukik, és a sort név szerint, elöl kiírja; a szakasz- vagy fordítástáblát író új csere be sem írható. Minden láncra szól, osztálytól és tanútól függetlenül.
 

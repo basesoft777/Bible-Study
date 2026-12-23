@@ -64,6 +64,7 @@ HAMIS_BIZONYITEK = 'D79: ismert hamis jel (dontes_elokeszites.md)'
 ISMETLES = 'ismétlés'
 CSERE_MEZOK = {(SZAKASZOK, 'szoveg'): None, (SZAKASZOK, 'jel'): None, (FORDITASOK, 'forditas_hu'): 'szotar=BDB'}
 
+BARMELY = '*'        # a `thayer` tiltólistájának `uj` mezője: a `regi` bármely átírása tiltott
 # Láncprofil: minden engedély a saját láncának rögzített naplójára szól. A fenti állandók a `bdb_pr` láncéi; a `thayer` láncnak
 # nincs engedélylistája, pótló sora és új oszlopa, a tartalmi szabályai: `atemelt_thayer.py`.
 Profil = collections.namedtuple('Profil', 'lanc naplo dontes tilto engedely csere_mezok')
@@ -402,6 +403,8 @@ def azonos_csere(tilto, elotte, utana):
     ezt adja (akármekkora környezettel írták a sort), vagy a változás ezt is elvégzi, mással együtt. Csak a vissza nem
     játszható napló soraihoz; különben `tilto_el` mér."""
     a, b, r, u = (_tomor(x) for x in (elotte, utana, tilto['regi'], tilto['uj']))
+    if tilto.get('_barmely'):
+        return b.count(r) < a.count(r)
     p = a.find(r)
     while p >= 0:
         if _tomor(a[:p] + u + a[p + len(r):]) == b:
@@ -460,6 +463,9 @@ def tilto_el(tilto, nyers, vegso):
     """A tiltott csere élő helyei: [a nyers szöveg egységének sorszáma]. A lista `regi` alakjának minden nyersbeli
     előfordulásán azt nézi, hogy a nyers és a végső szöveg nettó eltérése ott elvégzi-e a tiltott változást; „[…]” beírásánál
     akkor is, ha a jel a szomszéd szó vagy írásjel másik oldalára került. None, ha a `regi` nem áll a nyers szövegben."""
+    if tilto.get('_barmely'):                           # `uj` = „*”: a `regi` helyén semmi nem változhat
+        a, b, r = map(_tomor, (nyers, vegso, tilto['regi']))
+        return None if r not in a else [a.index(r)] if b.count(r) < a.count(r) else []
     a, r, u = (_tomor(x) for x in (nyers, tilto['regi'], tilto['uj']))
     szokoz = _egysegek(r) == _egysegek(u)
     ea, eb, eltero = _netto(nyers, vegso, szokoz)

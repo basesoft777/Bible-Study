@@ -1746,16 +1746,21 @@ def elofordulasok(szoveg, resz):
     return ki
 
 
+def _commit_ideje(gyoker, sha):
+    mp = int(_git(gyoker, 'show', '-s', '--format=%ct', sha))
+    return datetime.datetime.fromtimestamp(mp, datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
+
+
 def _most():
     return datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
 
 
-def _szarmaztatott_sor(azon, lanc, d):
+def _szarmaztatott_sor(azon, lanc, d, ts=None):
     s = dict(d)
     s.update(azon=azon, lanc=lanc, fajta='szarmaztatott', ok='szarmaztatott', tanuk='',
              indok='a szakasz forras_hash-ének újraszámolása',
              proveniencia='scope=%s | forras=eszkozok/beolvaszto/beolvaszt.py (SHA-1) | ts=%s'
-             % (d['kulcs'].replace(' | ', ' '), _most()))
+             % (d['kulcs'].replace(' | ', ' '), ts or _most()))
     if d['mezo'] == ATEMELT.FEJ_KOVETES:
         s.update(ok=ATEMELT.FEJ_KOVETES, indok='a szakasz belső fejeinek pozíciója a szöveggel elmozdult',
                  proveniencia=s['proveniencia'].replace('(SHA-1)', '(fej_kovetes)'))
@@ -1818,10 +1823,11 @@ def kulcs_erintkezes(tablak, cserek, nev='csere'):
 
 
 def cserek_alkalmazasa(allapot, cserek, lanc, kezdo, jegyzek=None, kapu=True, nev='csere', elavulas=True,
-                      beirt_alaki=None):
+                      beirt_alaki=None, ts=None):
     """A cserék sorban. -> (új naplósorok, [(csere-sor, ok-szöveg)] elutasítottak). `kapu=False` csak a próbamódé;
     `elavulas=False` a `--terv` módé, amely a hash-t a mappa előtti állapothoz méri. `beirt_alaki`: {sorszám: azon} a már
-    beírt cserével azonos, a régi szövegre szóló alaki sorok; ezek nem illő darabszámmal elavultak, nem hibásak."""
+    beírt cserével azonos, a régi szövegre szóló alaki sorok; ezek nem illő darabszámmal elavultak, nem hibásak. `ts`: a
+    származtatott sorok időbélyege (alapból a futásé)."""
     if kapu and jegyzek is None:
         raise Hiba('a tanúkapuhoz jegyzék kell')
     uj_sorok, elutasitott, kezdet = [], [], {}       # kezdet: cellakulcs -> a cella e fájl előtt
@@ -1895,7 +1901,7 @@ def cserek_alkalmazasa(allapot, cserek, lanc, kezdo, jegyzek=None, kapu=True, ne
             raise Hiba('%s: %s' % (hely, e))
         uj_sorok.append(sor)
         for d in szarm:
-            uj_sorok.append(_szarmaztatott_sor(azonosito(lanc, kezdo + len(uj_sorok)), lanc, d))
+            uj_sorok.append(_szarmaztatott_sor(azonosito(lanc, kezdo + len(uj_sorok)), lanc, d, ts))
     return uj_sorok, elutasitott
 
 
@@ -1974,7 +1980,7 @@ class Naplo:
 
 
 class Rogzitett:
-    """Az `atemelt_naplok.tsv` egyetlen sora és a napló rögzített eleje. `hiba`: miért nem érvényes (None: érvényes);
+    """Egy lánc sora az `atemelt_naplok.tsv`-ben és a napló rögzített eleje. `hiba`: miért nem érvényes (None: érvényes);
     érvénytelennél minden engedély üres. `felvetel`: a lenyomat rögzített, de a napló még nincs meg (csak a `thayer` láncnál)."""
 
     def __init__(self, gyoker, hiba, sorok=(), fej=None, alap=None, engedely=((), None), felvetel=False):
@@ -2176,6 +2182,8 @@ def tiltolista(gyoker, profil=ATEMELT.BDB_PROFIL, felvetel=False, rogzitve=True)
     b = _lf(b)
     try:
         sorok = tsv_sorok(b, ATEMELT.TILTO_OSZLOPOK, profil.tilto)
+        for s in sorok:
+            s['_barmely'] = profil is not ATEMELT.BDB_PROFIL and s['uj'] == ATEMELT.BARMELY
     except Hiba as e:
         return [], str(e)
     hiba = None
@@ -2823,6 +2831,8 @@ def beolvaszt_keszit(gyoker, csere_ut, lanc, naplo_ut=None, alap=None, elutasito
             raise Hiba('az --alap eltér a meglévő napló alapjától (%s)' % naplo.alap)
     else:
         naplo = Naplo.uj(lanc, commit_sha(gyoker, alap or 'HEAD'))
+    # a `thayer` első naplója előre rögzített lenyomatú: az időbélyege ezért az alap commité, nem a futásé
+    ts = _commit_ideje(gyoker, naplo.alap) if lanc == ATEMELT.THAYER_PROFIL.lanc and not naplo.sorok else None
     if not rogzitve:
         jegyzek.atemelt_thayer = Rogzitett(gyoker, 'tervezet', felvetel=True)
     beirt = mar_beirt(gyoker, naplo, naplo_ut)
@@ -2859,7 +2869,7 @@ def beolvaszt_keszit(gyoker, csere_ut, lanc, naplo_ut=None, alap=None, elutasito
     kiesett_sorok = {r['_sor'] for r, _ok in kiesett}
     uj_sorok, elutasitott = cserek_alkalmazasa(allapot, [r for r in cserek if r['_sor'] not in kiesett_sorok], lanc,
                                               len(naplo.sorok) + 1, jegyzek, kapu=True, nev=os.path.basename(csere_ut),
-                                              beirt_alaki=beirt_alaki)
+                                              beirt_alaki=beirt_alaki, ts=ts)
     elutasitott = sorted(kiesett + elutasitott, key=lambda x: x[0]['_sor'])
     e = _eredmeny_epit(gyoker, naplo_ut, naplo, allapot, uj_sorok, elutasitott, elutasitott_ut, munka)
     e.hash_nelkul = sum(not sor_hash(r) for r in cserek)
