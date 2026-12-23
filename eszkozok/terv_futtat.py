@@ -1731,26 +1731,58 @@ def ok_itelet(ellenorzo, gyoker):
     return ' · %d ok kész' % len(okok), True
 
 
-def behozott_utak(a, b, utak, alap, gyoker):
-    """Az `utak` azon elemei, amelyeket a célpont csak az `alap`-ról (main) hozott be, nem a task írt (F241: gyűjtőágba olvadt
-    PR-nál az `a..b` diff a közben beolvasztott main fájljait is tartalmazza). A behozott main-állapot (M) a célpont
-    merge-éhez tartozik: az `alap` első-szülő láncának legfrissebb, `b`-ből elérhető commitja, nem a mai, továbbment main.
-    Behozott az a fájl, amelynek tartalma `b`-ben azonos az M szerintivel (törlésnél: egyikben sincs), ÉS egyetlen saját
-    (`a`-ból és M-ből sem elérhető, nem merge) commit sem nyúlt hozzá. Ha `b` maga a láncon áll (mainbe olvadt PR), vagy
-    bármelyik git-hívás hibázik, nincs kivétel: a mérés a szigorúbb marad."""
+def _main_allapot(b, alap, gyoker):
+    """A `b`-hez tartozó main-állapot: az `alap` első-szülő láncának legfrissebb, `b`-ből elérhető commitja (nem a mai,
+    továbbment main). '' , ha `b` maga a láncon áll; None, ha a git-hívás hibázik."""
     lanc = _git(['rev-list', '--first-parent', alap, '^%s' % b], gyoker)
     if lanc is None or lanc[0] != 0:
-        return set()
+        return None
     nem_elert = lanc[1].split()
     m = _commit_hash('%s^1' % nem_elert[-1] if nem_elert else alap, gyoker)
-    if not m or m == _commit_hash(b, gyoker):
+    if not m:
+        return None
+    return '' if m == _commit_hash(b, gyoker) else m
+
+
+def _diff_utak(x, y, gyoker):
+    """Az `x..y` diffben változott fájlok halmaza; None, ha a git-hívás hibázik."""
+    r = _git(['diff', '--name-only', '--no-renames', x, y], gyoker)
+    if r is None or r[0] != 0:
+        return None
+    return {u.strip() for u in r[1].split('\n') if u.strip()}
+
+
+def _valtozas_alap_ota(a, m, gyoker):
+    """(a gyűjtőág, a main) által a közös alapjuk óta változtatott fájlok; (None, None), ha a git-hívás hibázik."""
+    r = _git(['merge-base', '--all', a, m], gyoker)
+    if r is None or r[0] != 0 or not r[1].split():
+        return None, None
+    gyujto, fo = set(), set()
+    for kozos in r[1].split():
+        g, f = _diff_utak(kozos, a, gyoker), _diff_utak(kozos, m, gyoker)
+        if g is None or f is None:
+            return None, None
+        gyujto |= g
+        fo |= f
+    return gyujto, fo
+
+
+def behozott_utak(a, b, utak, alap, gyoker):
+    """Az `utak` azon elemei, amelyeket a célpont csak az `alap`-ról (main) hozott be, nem a task írt (F241: gyűjtőágba olvadt
+    PR-nál az `a..b` diff a közben beolvasztott main fájljait is tartalmazza). Behozott az a fájl, amelynek tartalma `b`-ben
+    azonos a behozott main-állapot (M, `_main_allapot`) szerintivel (törlésnél: egyikben sincs), amelyet a gyűjtőág (`a`)
+    az M-mel közös alapja óta nem változtatott, ÉS egyetlen saját (`a`-ból és M-ből sem elérhető, nem merge) commit sem
+    nyúlt hozzá. Ha `b` maga a láncon áll (mainbe olvadt PR), vagy bármelyik git-hívás hibázik, nincs kivétel: a mérés a
+    szigorúbb marad."""
+    m = _main_allapot(b, alap, gyoker)
+    if not m:
         return set()
-    eltero = _git(['diff', '--name-only', '--no-renames', m, b], gyoker)
+    eltero = _diff_utak(m, b, gyoker)
+    gyujto, _fo = _valtozas_alap_ota(a, m, gyoker)
     sajat = _git(['log', '--no-merges', '--no-renames', '--name-only', '--format=', b, '^%s' % a, '^%s' % m], gyoker)
-    if eltero is None or eltero[0] != 0 or sajat is None or sajat[0] != 0:
+    if eltero is None or gyujto is None or sajat is None or sajat[0] != 0:
         return set()
-    marad = {x.strip() for r in (eltero, sajat) for x in r[1].split('\n') if x.strip()}
-    return set(utak) - marad
+    return set(utak) - eltero - gyujto - {x.strip() for x in sajat[1].split('\n') if x.strip()}
 
 
 def kesz_pr_parancs(szal, task, alap, idokorlat, gyoker, pr, merge):

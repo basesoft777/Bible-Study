@@ -663,16 +663,28 @@ class KeszPrTeszt(KeszTeszt):
         self.git(g, 'add', '-A')
         self.git(g, 'commit', '-q', '-m', uzenet)
 
-    def gyujto_merge(self, g, *sajat, tovabbi=None):
+    def gyujto_merge(self, g, *sajat, tovabbi=None, gyujto_elott=None, main_muvelet=None, merge_args=(), feloldas=None):
         """Gyűjtőágba olvadó task-PR: a main közben halad (írhatón kívüli adat/hibaokok.tsv), a taskág beolvasztja a
         maint, a PR a gyűjtőágba megy. `tovabbi`: a main-merge után a taskágon futó lépés. A merge-commit SHA-ja."""
         self.git(g, 'branch', 'gyujto', 'main')
+        if gyujto_elott:
+            self.git(g, 'checkout', '-q', 'gyujto')
+            gyujto_elott()
         self.git(g, 'checkout', '-q', '-b', 'taskag', 'gyujto')
         self.commit(g, 'task', 'eszkozok/a.py', *sajat)
         self.git(g, 'checkout', '-q', 'main')
-        self.commit(g, 'main halad', 'adat/hibaokok.tsv', 'adat/main_uj.tsv')
+        if main_muvelet:
+            main_muvelet()
+        else:
+            self.commit(g, 'main halad', 'adat/hibaokok.tsv', 'adat/main_uj.tsv')
         self.git(g, 'checkout', '-q', 'taskag')
-        self.git(g, 'merge', '-q', '--no-ff', '-m', 'main be', 'main')
+        if feloldas:
+            self.git(g, 'merge', '-q', '--no-ff', '--no-commit', *merge_args, 'main')
+            feloldas()
+            self.git(g, 'add', '-A')
+            self.git(g, 'commit', '-q', '-m', 'main be')
+        else:
+            self.git(g, 'merge', '-q', '--no-ff', '-m', 'main be', *merge_args, 'main')
         if tovabbi:
             tovabbi()
         self.git(g, 'checkout', '-q', 'gyujto')
@@ -711,6 +723,25 @@ class KeszPrTeszt(KeszTeszt):
         kod, ki, hiba = self.kesz(g, 'KI10.1', '--merge', s)
         self.assertEqual(kod, 1, (ki, hiba))
         self.assertIn('írhatón kívül: adat/main_uj.tsv ·', self.egy_sor(ki))
+
+    def nem_sor(self, g, s):
+        kod, ki, hiba = self.kesz(g, 'KI10.1', '--merge', s)
+        self.assertEqual(kod, 1, (ki, hiba))
+        return self.egy_sor(ki)
+
+    def test_gyujtoag_javitasat_eltunteto_merge_bukik(self):
+        # A1: a gyűjtőág javított egy fájlt, a task a main beolvasztásakor a main változatát választotta
+        g = self.repo()
+        s = self.gyujto_merge(g, gyujto_elott=lambda: self.commit(g, 'gyujto javit', 'adat/hibaokok.tsv', szoveg='gyujto'),
+                              merge_args=('-X', 'theirs'))
+        self.assertIn('írhatón kívül: adat/hibaokok.tsv ·', self.nem_sor(g, s))
+
+    def test_gyujtoag_uj_fajljat_torlo_merge_bukik(self):
+        # A10: a gyűjtőág új fájlját a task a merge-commitban törölte
+        g = self.repo()
+        s = self.gyujto_merge(g, gyujto_elott=lambda: self.commit(g, 'gyujto uj', 'adat/gy_uj.tsv'),
+                              feloldas=lambda: os.remove(os.path.join(g, 'adat', 'gy_uj.tsv')))
+        self.assertIn('írhatón kívül: adat/gy_uj.tsv ·', self.nem_sor(g, s))
 
     def test_kizaras(self):
         g = self.repo()
