@@ -34,7 +34,7 @@ súlyos csomópontok, amelyekhez tanítói egyezés kereshető
 
 ## 2. Névsor
 
-A `archivum/sablonok/PaRDeS_tanitok_lista.md` jóváhagyott köréből választott
+Az `archivum/sablonok/PaRDeS_tanitok_lista.md` jóváhagyott köréből választott
 tanító(k) neve, **a választás indoklásával** (miért ők, és nem a lista
 más tagjai — pl. tematikus közelség, ismert dedikált tanítás-sorozat a
 témában).

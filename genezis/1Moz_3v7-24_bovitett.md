@@ -233,7 +233,7 @@ Az ókori Közel-Keleten a mezőgazdasági munka már eleve fáradságos volt (k
 | עָפָר (*afar*, H6083) | ✅ | igen → H6080 (*áfár*, "porrá lenni") | 110 | nincs önálló | nem releváns | triviális, megerősítve |
 | שׁוּב (H7725) | ✅ | nincs (primitív gyök) | 1057 | nincs önálló | nem releváns | megerősítve, nincs eltérés |
 | כָּתְנוֹת (H3801) | ✅ | nincs (ismeretlen eredetű gyök) | 29 | nincs önálló | nem releváns | megerősítve, nincs eltérés |
-| עוֹר (*ór*, H5785) | ✅ | igen → H5783 (*úr*, "meztelennek lenni") | 99 | nincs önálló | nem releváns | triviális, megerősítve |
+| עוֹר (*'or*, H5785) | ✅ | igen → H5783 (*úr*, "meztelennek lenni") | 99 | nincs önálló | nem releváns | triviális, megerősítve |
 | כְּרֻבִים (H3742) | ✅ | nincs (bizonytalan eredetű) | 91 | nincs önálló | nem releváns | megerősítve, nincs eltérés |
 | לַהַט (H3858) | ✅ | igen → H3857 (*láhat*, "lángolni") | 1 | nincs önálló | nem releváns | triviális, megerősítve |
 | הַחֶרֶב (*hacherev*, H2719) | ✅ | igen → H2717 (*chárav*, "pusztává lenni") | 413 | nincs önálló | nem releváns | triviális, megerősítve |
