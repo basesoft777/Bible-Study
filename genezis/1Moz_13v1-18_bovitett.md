@@ -164,7 +164,7 @@ A 2/a-2/e technikasor lefutott a study mind a 7 kulcsszó-sorára. A 2/f (rögz�
 | Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
 | קָרָא בְשֵׁם יְהוָה (H7121+H3068) | ✅ | H7121 nincs (primitív gyök); H3068 ← "lenni" közismert, nem hoz új tartalmat | 733 / 6528 | nincs önálló ezen felül | nem releváns | megerősítve |
-| וַיִּשָּׂא...וַיַּרְא / vajissá…vajjár (H5375+H5869+H7200) | ✅ | mind primitív gyök/szó, nincs lánc | 656 / 887 / 1300 | ✅ 2/f: szópár teljes-előfordulás ellenőrizve, 60+ közös igehely — túl gyakori idióma, "FIGYELEM" besorolás megerősítve | nem releváns | megerősítve, meglévő |
+| וַיִּשָּׂא / vajissá … וַיַּרְא / vajjár (H5375+H5869+H7200) | ✅ | mind primitív gyök/szó, nincs lánc | 656 / 887 / 1300 | ✅ 2/f: szópár teljes-előfordulás ellenőrizve, 60+ közös igehely — túl gyakori idióma, "FIGYELEM" besorolás megerősítve | nem releváns | megerősítve, meglévő |
 | מַשְׁקֶה / mashqé (H4945) | ✅ | ← "öntözni" triviális | 19 | nincs önálló | nem releváns | megerősítve |
 | רָעִים וְחַטָּאִים (H7451+H2400) | ✅ | H7451←H7489 triviális (l. `1Moz_3v1-6`); H2400 ← "vétkezni" triviális | 662 / 19 | nincs önálló | nem releváns | megerősítve |
 | שָׂא נָא עֵינֶיךָ (H5375+H5869) | ✅ | l. fenti sor | l. fenti sor | l. fenti sor (2/f) | nem releváns | megerősítve |
