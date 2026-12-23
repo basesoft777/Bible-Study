@@ -4,9 +4,12 @@
 Futtatás: python eszkozok/bdb_jelolt/teszt_bont.py   (a táblás és a determinizmus-teszt a kiírt
 adat/bdb_szakaszok.tsv-t olvassa; a determinizmus-teszt kb. fél perc, a --ellenoriz módot hívja).
 """
+import collections
 import os
+import re
 import subprocess
 import sys
+import unicodedata
 import unittest
 
 if hasattr(sys.stdout, 'reconfigure'):
@@ -198,6 +201,59 @@ class Nezet(unittest.TestCase):
         self.assertGreater(len(nyers), 0)
         s, _ = self.ng.osszevet(nyers, tab)
         self.assertEqual(set(s) - {'azonos', 'sub', 'szokoz', 'forras_html', 'nincs_a_nezetben'}, set())
+
+
+NAPLO = os.path.join(GYOKER, 'naplok', 'BDB_BEOLVASZTAS_2026-12-22.tsv')
+
+
+def naplo_sorok():
+    """Az egyszeri beolvasztás rögzített import-naplója (a megszűnt javítótábla soraival)."""
+    with open(NAPLO, encoding='utf-8', newline='') as f:
+        s = [x.rstrip('\r') for x in f.read().split('\n') if x and not x.startswith('#')]
+    fej = s[0].split('\t')
+    return [dict(zip(fej, x.split('\t'))) for x in s[1:]]
+
+
+def vaz(s):
+    """Pont, ékezet, maqqéf, geres és szóköz nélkül: a későbbi kötés- és geres-javítások a betűt nem változtatják."""
+    return re.sub('[\u0591-\u05c7\u05f3 ]', '', unicodedata.normalize('NFD', s))
+
+
+class NaplozottJavitasok(unittest.TestCase):
+    """F241-KI23.9: a naplózott, jóváhagyott betű-, átírás- és hivatkozás-javítások ma is a gondozott táblában állnak."""
+
+    OSZTALYOK = {'atiras': 40, 'hivatkozas': 4048, 'hivatkozas_kezi': 28, 'pe_mem': 4046, 'res_dalet': 113, 'zarojel': 2}
+    # név szerint ismert, későbbi javítás által felülírt sorok: (Strong, sorszám, forrás-alak, javított alak)
+    FELULIRT = {('H0127', '2', ',', '[…],'), ('H0127', '2', 'Arabic', 'Arabic […]'),          # a Sefaria-szó a jelölő helyén
+                ('H7843', '2', 'Ethiopic', 'Ethiopic […]'), ('H7843', '2', 'Arabic', 'Arabic […]'),
+                ('H6310', '25', 'מֻּמֵּהּ', 'פֻּמֵּהּ')}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tab = {(r['strong'], r['sorszam']): r for r in tabla()[1]}
+        cls.sorok = [s for s in naplo_sorok()
+                     if s['hiba'] in cls.OSZTALYOK and s['allapot'] in ('javitva', 'kezi') and s['javitott_alak']]
+
+    def test_a_minta_teljes(self):
+        self.assertEqual(dict(collections.Counter(s['hiba'] for s in self.sorok)), self.OSZTALYOK)
+
+    def test_a_javitott_alak_a_tablaban_all(self):
+        hianyzik = set()
+        for s in self.sorok:
+            sor = self.tab.get((s['strong'], s['sorszam']))
+            soraim = [sor] if sor else [r for k, r in self.tab.items() if k[0] == s['strong']]
+            szoveg = ' '.join(y for r in soraim for y in (r['jel'], r['szoveg']) if y)
+            alak = s['javitott_alak']
+            if s['hiba'] == 'hivatkozas_kezi':      # a napló a magyar könyvjelet írja: az angol táblában a fejezet:vers azonos
+                alak = alak.split()[-1]
+            if vaz(alak) not in vaz(szoveg):
+                hianyzik.add((s['strong'], s['sorszam'], s['forras_alak'], s['javitott_alak']))
+        self.assertEqual(hianyzik, self.FELULIRT)
+
+    def test_a_kezi_hivatkozasok_eredete(self):
+        for s in self.sorok:
+            if s['hiba'] == 'hivatkozas_kezi':
+                self.assertIn('hivatkozas_kezi', self.tab[(s['strong'], s['sorszam'])]['eredet'], s['strong'])
 
 
 class HuIlleszt(unittest.TestCase):

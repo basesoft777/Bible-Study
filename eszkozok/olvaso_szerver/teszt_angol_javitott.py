@@ -11,6 +11,7 @@ Futtatás: `python eszkozok/teszt_futtat.py --fajl teszt_angol_javitott` (a WSL-
 import os
 import re
 import sqlite3
+import unicodedata
 import sys
 import unittest
 
@@ -92,7 +93,40 @@ class TestAngolAdatbazis(unittest.TestCase):
         import szakasz_bemenet
         for strong in ('H0001', 'H0026', 'H1004', 'H8034'):
             vart = ' '.join(x['szoveg'] for x in szakasz_bemenet.szakaszok(strong))
-            self.assertEqual(q.bdb_angol(self.con, strong), vart, strong)
+            kapott = q.bdb_angol(self.con, strong)
+            self.assertIn('_', kapott, strong)                    # a gyakoriságszám (F241-KI23.9)
+            self.assertEqual(re.sub(r'_\d+', '', kapott), vart, strong)
+
+
+class TestNaplozottHivatkozasok(unittest.TestCase):
+    """F241-KI23.9: a beolvasztás naplójának minden könyvhivatkozás-javítása az olvasó angol BDB-szövegében áll (adatbázis
+    nélkül: a memóriában a gondozott szakasztáblából)."""
+
+    ADAT = os.path.join(os.path.dirname(os.path.dirname(D)), 'adat', 'bdb_szakaszok.tsv')
+    NAPLO = os.path.join(os.path.dirname(os.path.dirname(D)), 'naplok', 'BDB_BEOLVASZTAS_2026-12-22.tsv')
+    @staticmethod
+    def _sorok(ut):
+        with open(ut, encoding='utf-8', newline='') as f:
+            s = [x.rstrip('\r') for x in f.read().split('\n') if x and not x.startswith('#')]
+        fej = s[0].split('\t')
+        return [dict(zip(fej, x.split('\t'))) for x in s[1:]]
+
+    def test_a_javitasok_az_angol_szovegben(self):
+        # a rokon nyelvi szó jelölője (F240.L8, F0.81.B6) nem könyvhivatkozás
+        jav = [s for s in self._sorok(self.NAPLO) if s['hiba'] == 'hivatkozas' and s['allapot'] == 'javitva' and s['javitott_alak']
+               and 'F240.L8' not in s['indok'] and 'F0.81.B6' not in s['indok']]
+        strongok = sorted({s['strong'] for s in jav})
+        self.assertEqual(len(strongok), 251)
+        con = sqlite3.connect(':memory:')
+        con.execute('CREATE TABLE bdb_szakaszok (strong TEXT, sorszam TEXT, jel TEXT, szoveg TEXT, gyakorisag TEXT)')
+        con.executemany('INSERT INTO bdb_szakaszok VALUES (?, ?, ?, ?, ?)',
+                        [tuple(r[k] for k in ('strong', 'sorszam', 'jel', 'szoveg', 'gyakorisag')) for r in self._sorok(self.ADAT)])
+
+        def vaz(t):
+            return re.sub('_\\d+|[\u0591-\u05c7\u05f3 ]', '', unicodedata.normalize('NFD', t))
+        szoveg = {st: vaz(q.bdb_angol(con, st)) for st in strongok}
+        con.close()
+        self.assertEqual([(s['strong'], s['javitott_alak']) for s in jav if vaz(s['javitott_alak']) not in szoveg[s['strong']]], [])
 
 
 if __name__ == '__main__':

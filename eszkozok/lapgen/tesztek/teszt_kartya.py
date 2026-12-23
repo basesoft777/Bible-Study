@@ -564,6 +564,38 @@ class Gk18BetuJavitas(unittest.TestCase):
                 javitott_db += lap.count(unicodedata.normalize('NFD', javitott))
         self.assertGreater(javitott_db, 0)
 
+    def test_gk18_a_naplozott_betujavitasok(self):
+        """A motívum héber szavainak naplózott forrás-alakja (`naplok/BDB_BEOLVASZTAS_2026-12-22.tsv`, `pe_mem` / `res_dalet`)
+        a teljes látható lapon egyszer sem áll. A nem egyértelmű vagy máshol meghagyott forrás-alak kimarad."""
+        import os
+        import unicodedata
+        import teszt_vaz
+        from lapgen import bemenet
+        from lapgen.bemenet import elofordulas
+        with open(os.path.join(kozos.GYOKER, 'naplok', 'BDB_BEOLVASZTAS_2026-12-22.tsv'), encoding='utf-8') as f:
+            s = [x.rstrip('\r\n').split('\t') for x in f if not x.startswith('#')]
+        jav, tilt = {}, {}
+        for d in (dict(zip(s[0], x)) for x in s[1:]):
+            if d['hiba'] not in ('pe_mem', 'res_dalet'):
+                continue
+            a = unicodedata.normalize('NFD', d['forras_alak']).strip('׳')
+            if d['allapot'] == 'javitva' and d['javitott_alak']:
+                jav.setdefault(d['strong'], {}).setdefault(a, set()).add(
+                    unicodedata.normalize('NFD', d['javitott_alak']).strip('׳'))
+            else:
+                tilt.setdefault(d['strong'], set()).add(a)
+        javitott_db = 0
+        for azonosito in MINTALAPOK:
+            sorok = elofordulas.b03_elofordulasok(bemenet.Bemenet(kozos.GYOKER), MotivumId(azonosito))
+            lap = unicodedata.normalize('NFD', teszt_vaz._lathato_szoveg(azonosito))
+            for kod in sorted({st.kod for x in sorok for st in x.strongok if st.heber}):
+                for forras, javitott in (jav.get(kod) or {}).items():
+                    if len(javitott) != 1 or forras in tilt.get(kod, ()):
+                        continue
+                    self.assertNotIn(forras, lap, '%s %s' % (azonosito, kod))
+                    javitott_db += lap.count(next(iter(javitott)))
+        self.assertGreater(javitott_db, 0)
+
 
 class AtvettTetelek(unittest.TestCase):
     """Az N-F212a tételei közül az S9c-ben a teljes lapon mértek (GK-A10, GK-A12)."""
