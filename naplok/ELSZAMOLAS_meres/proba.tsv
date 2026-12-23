@@ -1,0 +1,46 @@
+lanc	strong	ma	helyes	jelleg	vart	elotte	utana	latszik_elotte	latszik_utana	bizonyitek
+sece_betu	G2933	שָׂרָה	שָׂדֶה		hianyzo/reszben	hianyzo/reszben	hianyzo/reszben	igen	igen	d1960bfb5 adat/sece_javitas.tsv:88
+sece_betu	G3727	שֶׁוַע	שָׁבַע		hianyzo/reszben	hianyzo/reszben	hianyzo/reszben	igen	igen	d1960bfb5 adat/sece_javitas.tsv:95
+sece_betu	G5622	יָאַל	יָעַל		hianyzo/reszben	hianyzo/reszben	hianyzo/reszben	igen	igen	d1960bfb5 adat/sece_javitas.tsv:109
+sece_betu	G2983	שָׁוָה	שָׁבָה		hianyzo/reszben	hianyzo/reszben	hianyzo/reszben	igen	igen	d1960bfb5 adat/sece_javitas.tsv:89
+homonim	G5532	H2818	H2818A		bevitt/adatban_megjelenites_nem_mert	hianyzo/nem_merheto	bevitt/adatban_megjelenites_nem_mert	nem	igen	3bf19478a adat/sece_homonim_alsor.tsv:63
+homonim	G0173	H5518	H5518B		bevitt/adatban_megjelenites_nem_mert	hianyzo/nem_merheto	bevitt/adatban_megjelenites_nem_mert	nem	igen	3bf19478a adat/sece_homonim_alsor.tsv:70
+homonim	G2884	H2563	H2563C		bevitt/adatban_megjelenites_nem_mert	hianyzo/nem_merheto	bevitt/adatban_megjelenites_nem_mert	nem	igen	3bf19478a adat/sece_homonim_alsor.tsv:64
+homonim	G0758	H0352	H0352C		bevitt/adatban_megjelenites_nem_mert	hianyzo/nem_merheto	bevitt/adatban_megjelenites_nem_mert	nem	igen	3bf19478a adat/sece_homonim_alsor.tsv:67
+karoli_lemma		vasfazekakban	vasfazék		bevitt/adatban_megjelenites_nem_mert	hianyzo/nem_merheto	bevitt/adatban_megjelenites_nem_mert	nem	igen	6237b632c adat/szoto/karoli_szotari_alak.tsv:59291
+karoli_lemma		vérhasban	vérhas		bevitt/adatban_megjelenites_nem_mert	hianyzo/nem_merheto	bevitt/adatban_megjelenites_nem_mert	nem	igen	6237b632c adat/szoto/karoli_szotari_alak.tsv:61419
+karoli_lemma		útálnának	útál		bevitt/adatban_megjelenites_nem_mert	hianyzo/nem_merheto	bevitt/adatban_megjelenites_nem_mert	nem	igen	6237b632c adat/szoto/karoli_szotari_alak.tsv:66267
+karoli_lemma		gyapjának	gyapjú		bevitt/adatban_megjelenites_nem_mert	hianyzo/nem_merheto	bevitt/adatban_megjelenites_nem_mert	nem	igen	6237b632c adat/szoto/karoli_szotari_alak.tsv:26250
+glossza	H6113	H6113	visszatartani, megállítani; bezárni		bevitt/adatban_megjelenites_nem_mert	hianyzo/nem_merheto	bevitt/adatban_megjelenites_nem_mert	nem	igen	32178be9b adat/glosszak_heber_hu.tsv:8319
+glossza	H7185	H7185	nehéz, kemény lenni; megkeményíteni		bevitt/adatban_megjelenites_nem_mert	hianyzo/nem_merheto	bevitt/adatban_megjelenites_nem_mert	nem	igen	32178be9b adat/glosszak_heber_hu.tsv:9691
+glossza	H6315	H6315	lehelni, fújni; hazugságot szólni		bevitt/adatban_megjelenites_nem_mert	hianyzo/nem_merheto	bevitt/adatban_megjelenites_nem_mert	nem	igen	32178be9b adat/glosszak_heber_hu.tsv:8579
+bdb_igehely	H3789	Eszt 9:13	Eszt 9:23		hianyzo/reszben	hianyzo/reszben	hianyzo/reszben	igen	igen	066751a40 adat/szotar_hu_javitas.tsv:1651
+bdb_igehely	H7676	2Móz 31:41	2Móz 31:14		hianyzo/reszben	hianyzo/reszben	hianyzo/reszben	igen	igen	066751a40 adat/szotar_hu_javitas.tsv:1787
+bdb_igehely	H5203	Bír 15:19	Bír 15:9		hianyzo/reszben	hianyzo/reszben	hianyzo/reszben	igen	igen	066751a40 adat/szotar_hu_javitas.tsv:1691
+bdb_igehely	H7626	1Krón 11:3	1Krón 11:23		hianyzo/reszben	hianyzo/reszben	hianyzo/reszben	igen	igen	066751a40 adat/szotar_hu_javitas.tsv:1785
+bdb_igehely	H8104	2Móz 10:23	2Móz 10:28		hianyzo/reszben	hianyzo/reszben	hianyzo/reszben	igen	igen	066751a40 adat/szotar_hu_javitas.tsv:1806
+bdb_igehely	H7068	2Kir 10:26	2Kir 10:16		hianyzo/reszben	hianyzo/reszben	hianyzo/reszben	igen	igen	066751a40 adat/szotar_hu_javitas.tsv:1763
+bdb_igehely	H3844	Jer 22:26	Jer 22:20		hianyzo/reszben	hianyzo/reszben	hianyzo/reszben	igen	igen	066751a40 adat/szotar_hu_javitas.tsv:1655
+bdb_igehely	H4421	2Sám 10:3	2Sám 10:13		hianyzo/reszben	hianyzo/reszben	hianyzo/reszben	igen	igen	066751a40 adat/szotar_hu_javitas.tsv:1672
+bdb_igehely	H7564	Péld 13:3	Péld 13:6		hianyzo/reszben	hianyzo/reszben	hianyzo/reszben	igen	igen	066751a40 adat/szotar_hu_javitas.tsv:1782
+bdb_igehely	H5352	Józs 4:21	Jóel 4:21		hianyzo/reszben	kimaradt/mar_kezelt	hianyzo/reszben	nem	igen	b63d613fe adat/szotar_hu_javitas.tsv:1607
+bdb_igehely	H7043	2Móz 21:27	2Móz 21:17		hianyzo/reszben	kimaradt/mar_kezelt	hianyzo/reszben	nem	igen	b63d613fe adat/szotar_hu_javitas.tsv:1611
+bdb_igehely	H1389	Józs 4:18	Jóel 4:18		hianyzo/reszben	kimaradt/mar_kezelt	hianyzo/reszben	nem	igen	b63d613fe adat/szotar_hu_javitas.tsv:1599
+bdb_igehely	H0215	Jób 42:24	Jób 41:24		hianyzo/reszben	kimaradt/mar_kezelt	hianyzo/reszben	nem	igen	b63d613fe adat/szotar_hu_javitas.tsv:1597
+lsj	G3081				hianyzo/reszben	hianyzo/reszben	hianyzo/reszben	igen	igen	e97097305 adat/lsj_forras_javitas.tsv:987
+lsj	G3305				hianyzo/reszben	hianyzo/reszben	hianyzo/reszben	igen	igen	e97097305 adat/lsj_forras_javitas.tsv:990
+lsj	G5320				hianyzo/reszben	hianyzo/reszben	hianyzo/reszben	igen	igen	e97097305 adat/lsj_forras_javitas.tsv:1010
+lxxbdb_konyv	H6985	Ez Ezek 16:47	Ezek 16:47		hianyzo/reszben	hianyzo/nem_merheto	hianyzo/reszben	nem	igen	2e6ca4965 adat/bdb_forras_javitas.tsv:7130
+lxxbdb_konyv	H8128	Dan Dan 3:28	Dan 3:28		hianyzo/reszben	hianyzo/nem_merheto	hianyzo/reszben	nem	igen	2e6ca4965 adat/bdb_forras_javitas.tsv:7186
+lxxbdb_konyv	H8581	Job Job 19:19	Job 19:19		hianyzo/reszben	hianyzo/nem_merheto	hianyzo/reszben	nem	igen	2e6ca4965 adat/bdb_forras_javitas.tsv:7206
+bdb_igehely	H5462	Préd 12:14	Préd 12:4	kontroll	hianyzo/nincs_bevive	hianyzo/nincs_bevive	hianyzo/nincs_bevive	igen	igen	e488ccf08 adat/szotar_hu_javitas.tsv (a b63d613fe sora törölve)
+probahely	G0890	Fil 1:11	Filem 1:11	kontroll	hianyzo/nincs_bevive	hianyzo/nincs_bevive	hianyzo/nincs_bevive	igen	igen	naplok/F241_EGYADAT_probahelyek.tsv 6. sor: mind a négy réteg R, azóta nem javították
+bdb_szorend	H0637	כִּי אַף	אַף כִּי	kontroll	hianyzo/d62_vak_minta	hianyzo/reszben	hianyzo/d62_vak_minta	nem	igen	ellenőr 2.: adat/bdb_forras_javitas.tsv H0637 5. szakasz `כִּי אַף` = jelolt_marad (javított sor csak a 8. szakaszban); l11_irhato.tsv (D62)
+bdb_igehely	H0595	Gen 24:14	1Móz 24:13		hianyzo/reszben	hianyzo/reszben	hianyzo/reszben	igen	igen	ellenőr 2.: adat/szotar_hu_javitas.tsv H0595 kulcs 2 `1Móz 24:14`→`1Móz 24:13` (magyar szakaszolás 2., nyers 3.)
+bdb_igehely	H4421	Judg 22:35	2Sám 22:35	kontroll	hianyzo/mar_kezelt_nincs_bent	kimaradt/mar_kezelt	hianyzo/mar_kezelt_nincs_bent	nem	igen	ellenőr 4.: a Bírák 22 nem létezik; adat/bdb_szakaszok.tsv-ben szó szerint áll, javítótáblás sora nincs
+bdb_igehely	H6994	Neh 7:65	Neh 7:65	kontroll	kimaradt/nem_hiba	bevitt/	kimaradt/nem_hiba	nem	igen	ellenőr 6.: a maradek_2 660. sorában ma = javaslat
+karoli_lemma		hoztok	hoz	kontroll	kimaradt/nem_hiba	bevitt/adatban_megjelenites_nem_mert	kimaradt/nem_hiba	nem	igen	ellenőr 6.: git 6237b632c^ adat/szoto/karoli_szotari_alak.tsv már `hoztok` = `hoz`
+bdb_szorend	H0079	עִם וַיֵּאָבֵק	וַיֵּאָבֵק עִם	kontroll	hianyzo/d62_vak_minta	kimaradt/nem_igazolt	hianyzo/d62_vak_minta	nem	igen	ellenőr 1.: naplok/KOZVETETT_TANU_meres/l11_irhato.tsv (D62, csak vers)
+bdb_betu	H2719	הַמִּתְהַמֶּכֶת		kontroll	hianyzo/d62_vak_minta	nincs ítéletsor	hianyzo/d62_vak_minta	nem	igen	ellenőr 1.: l12_sorok.tsv vers ≠ mai, Sefaria = másik (D62, a 20 csak-Sefaria betűcsere egyike)
+glossza	H9034	H9034	őt (női)		bevitt/adatban_megjelenites_nem_mert	nincs ítéletsor	bevitt/adatban_megjelenites_nem_mert	nem	igen	ellenőr 7.: naplok/GLOSSZA_FORDITAS_javit_naplo.tsv 3. sor; adat/glosszak_heber_hu.tsv `őt (női)`
+bdb_szorend	H0571	בַּאֲמִתֶּ֑ךָ ׳י,	י, בַּאֲמִתֶּ֑ךָ׳	kontroll	hianyzo/reszben	kimaradt/nem_igazolt	hianyzo/reszben	nem	igen	2. ellenőri kör 1.: adat/bdb_forras_javitas.tsv H0571 5. szakasz: a `jelolt_marad` (záró vesszővel) mellett `javitva` sor ugyanott, vessző nélkül

@@ -1,4 +1,4 @@
-# 1Mózes 3:7-24 — bővített PaRDeS-tanulmány
+# 1Móz 3:7-24 — bővített PaRDeS-tanulmány
 
 *v3 — 2026.09.04 (Teljes lexikai audit [protokoll 2/a-2/f] elvégezve,
 retroaktívan: mind a 18 kulcsszó BDB-ellenőrizve. A v.7 עֵרֻמִּם
@@ -7,7 +7,7 @@ döntése alapján H6174 helyett H5903-ra javítva, a tényleges TAHOT-adat
 szerint; a döntés indoklása és egy kapcsolódó irodalmi megfigyelés az
 új "## 7." szakaszban. A fájl végi régi "⚠️ Megjegyzés" szakasz
 "MEGOLDVA" jelöléssel lezárva.)*
-*v2 — 2026.08.24 (2. pont táblázatai kiegészítve pontos vers-hozzárendeléssel [Vers oszlop], tartalmi változás nélkül — minden szó egyértelműen versre bontható, nincs többszörös előfordulás; a korábbi könnyű ellenőrzésnél talált ELTÉRÉS [v.7, עֵרֻמִּם, H6174 vs. tényleges H5903] pontosítva a fájl végén: kiderült, hogy H6174 valójában Gen.2.25 helyes Strong-száma, nem elgépelés — emberi döntésre vár, nem lett automatikusan javítva)*
+*v2 — 2026.08.24 (2. pont táblázatai kiegészítve pontos vers-hozzárendeléssel [Vers oszlop], tartalmi változás nélkül — minden szó egyértelműen versre bontható, nincs többszörös előfordulás; a korábbi könnyű ellenőrzésnél talált ELTÉRÉS [v.7, עֵרֻמִּם (*erumím*), H6174 vs. tényleges H5903] pontosítva a fájl végén: kiderült, hogy H6174 valójában 1Móz 2:25 helyes Strong-száma, nem elgépelés — emberi döntésre vár, nem lett automatikusan javítva)*
 *v1 — 2026.07.31*
 
 ---
@@ -283,18 +283,18 @@ A Hós 6:7-tel kapcsolatos, "szövetség Ádámmal" vitatott kérdés — kiegé
 
 ## Következő lépés a sorozatban
 
-A logikus folytatás **1Mózes 4:1-16** (Kain és Ábel) lenne — ez közvetlenül folytatja a bűn "gyűrűzésének" ívét (az egyéni bűnből testvérgyilkosság lesz), és valószínűleg tovább bővíti a most megnyílt Hamartológia-kategóriát, illetve az áldozat-motívumot (Ábel áldozata vs. a 3:21 bőr-ruha implicit áldozati előképe).
+A logikus folytatás **1Móz 4:1-16** (Kain és Ábel) lenne — ez közvetlenül folytatja a bűn "gyűrűzésének" ívét (az egyéni bűnből testvérgyilkosság lesz), és valószínűleg tovább bővíti a most megnyílt Hamartológia-kategóriát, illetve az áldozat-motívumot (Ábel áldozata vs. a 3:21 bőr-ruha implicit áldozati előképe).
 
 ---
 
 ## ⚠️ Megjegyzés — a v.7 עֵרֻמִּם (arummim) Strong-számának pontosítása (2026.08.24, MEGOLDVA 2026.09.04-én — l. "## 7." szakasz)
 
-A korábbi könnyű ellenőrzés (`genezis/Konnyu_ellenorzes_1-16_osszesito.md`) eltérést talált a 2. pont táblázatában szereplő H6174 Strong-szám és a `TAHOT_kivonat.tsv` Gen.3.7-es tényleges adata (H5903) között. A pontos vers-hozzárendelés során ez a kérdés **tisztázódott, de nem lett automatikusan javítva**:
+A korábbi könnyű ellenőrzés (`genezis/Konnyu_ellenorzes_1-16_osszesito.md`) eltérést talált a 2. pont táblázatában szereplő H6174 Strong-szám és a `TAHOT_kivonat.tsv` 1Móz 3:7-es tényleges adata (H5903) között. A pontos vers-hozzárendelés során ez a kérdés **tisztázódott, de nem lett automatikusan javítva**:
 
-- **H6174** (עָרוֹם, *arom*) a tényleges Strong-szám **Gen.2.25**-nél — pontosan azt a szót jelöli, amit az 1Móz 2:8-25 tanulmány 2. pontja is helyesen H6174-ként azonosít ("Egy test" alszakasz, עֲרוּמִּים sor).
-- **H5903** (עֵירֹם, *erom*) a tényleges Strong-szám **Gen.3.7, 3.10 és 3.11**-nél — ez egy szorosan rokon, de a maszoréta szöveg szerint **külön disambiguated Strong-számmal jelölt** alak (más pontozás/írásmód).
-- **H6175** (עָרוּם, *arum*, "ravasz") a harmadik, hasonló hangzású, de jelentésben teljesen eltérő szó — ez a kígyó jelzője Gen.3.1-ben (lásd a 3:1-6 tanulmány 2. pontja).
+- **H6174** (עָרוֹם, *arom*) a tényleges Strong-szám **1Móz 2:25**-nél — pontosan azt a szót jelöli, amit az 1Móz 2:8-25 tanulmány 2. pontja is helyesen H6174-ként azonosít ("Egy test" alszakasz, עֲרוּמִּים sor).
+- **H5903** (עֵירֹם, *erom*) a tényleges Strong-szám **1Móz 3:7, 3:10 és 3:11**-nél — ez egy szorosan rokon, de a maszoréta szöveg szerint **külön disambiguated Strong-számmal jelölt** alak (más pontozás/írásmód).
+- **H6175** (עָרוּם, *arum*, "ravasz") a harmadik, hasonló hangzású, de jelentésben teljesen eltérő szó — ez a kígyó jelzője 1Móz 3:1-ben (lásd a 3:1-6 tanulmány 2. pontja).
 
-A jelen tanulmány v.7-es táblázata a **H6174**-et használja — ez pontosan megegyezik a **Gen.2.25**-nél helyes Strong-számmal, de **nem** a Gen.3.7 tényleges TAHOT-tagjével (H5903). Ez arra utal, hogy a táblázat valószínűleg a 2:25-ös "meztelenség" motívum folytatásaként, onnan átvéve rögzítette a Strong-számot, anélkül hogy ellenőrizte volna, hogy a 3:7-es vers maszoréta szövege egy másik, disambiguated Strong-taggel van ellátva. **Nem elgépelésről (H6174↔H6175 összekeverésről) van tehát szó, hanem egy másik vers (2:25) Strong-számának átvételéről.**
+A jelen tanulmány v.7-es táblázata a **H6174**-et használja — ez pontosan megegyezik az **1Móz 2:25**-nél helyes Strong-számmal, de **nem** az 1Móz 3:7 tényleges TAHOT-tagjével (H5903). Ez arra utal, hogy a táblázat valószínűleg a 2:25-ös "meztelenség" motívum folytatásaként, onnan átvéve rögzítette a Strong-számot, anélkül hogy ellenőrizte volna, hogy a 3:7-es vers maszoréta szövege egy másik, disambiguated Strong-taggel van ellátva. **Nem elgépelésről (H6174↔H6175 összekeverésről) van tehát szó, hanem egy másik vers (2:25) Strong-számának átvételéről.**
 
-**Emberi döntést igényel:** a `Karoli_Strong_kivonat.tsv`-be való felvételkor a Gen.3.7-es sor Strong-száma H5903 legyen-e (a TAHOT tényleges tagje szerint), vagy a tanulmány szerzője szándékosan akarja-e összekötni a két előfordulást (2:25 és 3:7) ugyanazzal a Strong-számmal, a motívum folytonosságát hangsúlyozva — ez utóbbi esetben a "bizonytalan" megbízhatósági jelölés (4.13 pont) lenne indokolt mindkét sorra.
+**Emberi döntést igényel:** a `Karoli_Strong_kivonat.tsv`-be való felvételkor a `Gen.3.7`-es sor Strong-száma H5903 legyen-e (a TAHOT tényleges tagje szerint), vagy a tanulmány szerzője szándékosan akarja-e összekötni a két előfordulást (2:25 és 3:7) ugyanazzal a Strong-számmal, a motívum folytonosságát hangsúlyozva — ez utóbbi esetben a "bizonytalan" megbízhatósági jelölés (4.13 pont) lenne indokolt mindkét sorra.

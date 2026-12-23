@@ -1,0 +1,116 @@
+# scope=vak ítélet | modell=claude-opus-5-6 | ts=2026-12-23
+sorszam	itelet	karoli_vers	biztossag	tanu	indok
+1	atvaltas	Mal 4:5	biztos	Ἠλίας LXX 3:22; KJV 4:5	Illyés küldése az Úr napja előtt; a 4:4 Mózes törvényéről szól.
+2	marad	1Sám 18:4	biztos	מְעִיל, Károli 18:4	Jonathán leveti felső ruháját.
+3	atvaltas	Dán 6:12	valoszinu	δόγμα Theod. 6:13 = MT 6:13	A médek és persák törvénye; a Dán 4:3 is héber számozású; a szó a Károli 6:13-ban is áll.
+4	atvaltas	Préd 2:15	biztos	συναντήσεται LXX 2:14; MT 2:14	Ugyanazon egy végük lesz mindezeknek.
+5	atvaltas	Préd 9:13	biztos	συναντήσεται LXX 9:11; MT 9:11	Idő szerint és történetből lesznek mindezek.
+6	marad	Zsolt 55:15	biztos	רֶגֶשׁ MT 55:15	Az Isten házába jártunk a tömegben.
+7	marad	Péld 28:14	biztos	σκληρὸς τὴν καρδίαν LXX (KJV 28:14)	A ki megkeményíti a szívét, bajba esik.
+8	atvaltas	2Móz 39:13	biztos	χρυσόλιθος LXX 36:20	A negyedik sor: krizolith; a Thayer is jelzi a 39:13-at.
+9	atvaltas	Jer 31:9	biztos	πρωτότοκος LXX 38:9	Efraim nékem elsőszülöttem.
+10	atvaltas	Jób 39:15	biztos	τὸν ἅλωνα LXX 39:12; MT 39:12	Vetésedet szérűdre betakarítja.
+11	atvaltas	Jób 39:15	biztos	ἅλωνα LXX 39:12; גֹּרֶן MT 39:12	Vetésedet szérűdre betakarítja.
+12	marad	Jóel 3:16	biztos	ἀνακεκράξεται LXX 4:16 = KJV 3:16	Az Úr megharsan a Sionról.
+13	atvaltas	Péld 12:11	biztos	ἐπιθυμίαι LXX 12:12; MT 12:12	Kívánja az istentelen a gonoszok prédáját.
+14	atvaltas	Ézs 3:14	biztos	עַמִּים MT 3:13; λαόν LXX 3:13	Az Úr itt áll ítélni népeket.
+15	marad	1Sám 21:9	biztos	ἐνειλημένη LXX 21:10 = KJV 21:9	Góliáth kardja posztóba betakarva.
+16	atvaltas	Zsolt 93:1	biztos	εὐπρέπειαν ἐνεδύσατο, δύναμιν LXX 92:1	Az Úr méltóságot öltözött, hatalmat övezett magára.
+17	marad	5Móz 29:23	biztos	ἅλα LXX 29:22 = KJV 29:23	Kénkő és só égette ki a földet, semmit nem terem.
+18	atvaltas	2Móz 39:22	biztos	ὑφαντόν LXX (Rahlfs 36:29); אֹרֵג MT 39:22	Az efód palástja takácsmunkával; a Thayer zárójele is 39:22.
+19	atvaltas	2Móz 39:27	biztos	ὑφαντόν LXX (Rahlfs 36:34); אֹרֵג MT 39:27	Len köntösök takácsmunkával; a Thayer zárójele is 39:27.
+20	atvaltas	Hós 2:1	biztos	πορνεία LXX 2:4 = KJV 2:2	Pereljetek anyátokkal: tüntesse el paráznaságát.
+21	atvaltas	Jób 37:11	biztos	תַּחְבֻּלָה MT 37:12	Symm.; köröskörül forog az ő vezetése alatt.
+22	atvaltas	Jer 33:9	biztos	μεγαλειότητα LXX 40:9	A város örömömre, tisztességemre és dicséretemre lesz.
+23	marad	1Sám 17:12	biztos	יִשַׁי MT 17:12	Dávid Isai fia, a kinek nyolc fia volt.
+24	atvaltas	Jer 48:10	biztos	τὰ ἔργα κυρίου LXX 31:10	Átkozott, a ki az Úrnak dolgát csalárdul cselekszi.
+25	atvaltas	Zsolt 37:7	biztos	הִתְחוֹלֵל MT 37:7; LXX 36:7	Aq.; csillapodjál le az Úrban és várjad őt.
+26	atvaltas	Zsolt 37:3	biztos	πλούτῳ LXX 36:3; אֱמוּנָה MT 37:3	E földön lakozzál és hűséggel élj.
+27	atvaltas	Jer 34:17	biztos	διασποράν LXX 41:17	Odaadlak titeket a föld minden országai utálatára.
+28	atvaltas	1Kir 21:10	biztos	καταμαρτυρησάτωσαν LXX 20:10	Két istentelen ember tegyen tanúbizonyságot Nábót ellen.
+29	atvaltas	1Kir 21:13	biztos	κατεμαρτύρησαν LXX 20:13	Tanúbizonyságot tettek Nábót ellen.
+30	atvaltas	Jer 31:8	biztos	φασεκ LXX 38:8	Elhozom őket észak földéből; a φασεκ csak a görögben áll.
+31	atvaltas	Préd 10:7	biztos	δυναμώσει LXX 10:10	Ha a vas megtompul, erejét kell megfeszíteni.
+32	atvaltas	Zsolt 65:4	valoszinu	גָּבְרוּ MT 65:4; LXX 64:4 ὑπερεδυνάμωσαν	Aq.; „Bűneim erőt vettek rajtam”; a 64:4-ben nincs erősít jelentésű szó.
+33	atvaltas	Jer 31:1	biztos	ἔσομαι εἰς θεόν, ἔσονται εἰς λαόν LXX 38:1	Istenök leszek, és ők az én népemmé lesznek.
+34	atvaltas	Préd 2:6	biztos	παραδείσους LXX 2:5; פַּרְדֵּס MT 2:5	Csinálék magamnak kerteket.
+35	atvaltas	Zsolt 64:9	biztos	כָּשַׁל MT 64:9; LXX 63:9	Aq.; megejtik őket; a 63:9-ben nincs כשל.
+36	atvaltas	Jób 17:15	biztos	ὁμοθυμαδόν LXX 17:16; MT 17:16	Velem együtt nyugoszik a porban; Károliban nincs 17:16.
+37	marad	Péld 25:3	biztos	Symm.; LXX ἀνεξέλεγκτος (KJV 25:3)	A királyoknak szíve kikutathatatlan.
+38	marad	Józs 8:35	biztos	קָהָל MT 8:35	Izráel egész gyülekezete előtt felolvasás.
+39	atvaltas	Jer 31:15	biztos	φωνή LXX 38:15	Szó hallatszott Rámában; Mt 2:18 forrása.
+40	atvaltas	Zsolt 38:10	biztos	ἀπὸ σοῦ οὐκ ἐκρύβη LXX 37:10	Nincs előled elrejtve nyögésem; az ige itt κρύπτω.
+41	atvaltas	Jer 32:17	biztos	ἀποκρυβῇ ἀπὸ σοῦ LXX 39:17	Semmi sincs lehetetlen előtted (LXX: elrejtve előled).
+42	marad	Jón 2:1	biztos	κήτει μεγάλῳ LXX 2:1; MT 2:1	Az Úr nagy halat rendelt Jónásnak.
+43	atvaltas	Hós 14:10	biztos	ὁδοὶ κυρίου LXX 14:10 = KJV 14:9	Igazak az Úrnak útai.
+44	marad	Zsolt 107:23	biztos	ποιοῦντες ἐργασίαν LXX 106:23 = KJV 107:23	Hajókon tengerre szállnak, nagy vizeken kalmárkodnak.
+45	atvaltas	Préd 10:6	biztos	διαπονηθήσεται LXX 10:9; MT 10:9	A ki köveket kihányja, fájdalmat szenved.
+46	atvaltas	Hós 2:1	biztos	μοιχεία LXX 2:4 = KJV 2:2	Paráznaságát emlői közül tüntesse el.
+47	atvaltas	Préd 2:4	biztos	תַּחַת הַשָּׁמַיִם MT 2:3	Mit cselekedjenek az emberek az ég alatt.
+48	marad	Jer 33:22	biztos	צְבָא הַשָּׁמַיִם MT 33:22	Az ég serege meg nem számlálható; a rövidebb LXX-ból hiányzik.
+49	marad	Dán 4:23	biztos	שְׁמַיָּא MT 4:23 = KJV 4:26	Az Ég uralkodik: az ég Isten helyett.
+50	atvaltas	Jób 41:13	biztos	ἔνδυσις LXX 41:5 = KJV 41:13	Ki takarhatja fel ruhája felszínét?
+51	marad	Neh 10:37	biztos	δεκατοῦντες LXX 20:38 = KJV 10:37	A Léviták szedik be a tizedet.
+52	atvaltas	Zsolt 41:10	biztos	πτερνισμόν LXX 40:10; עָקֵב MT 41:10	Fölemelte sarkát ellenem; Ján 13:18 forrása.
+53	atvaltas	Jób 41:18	biztos	ἐπιφαύσκεται LXX (Rahlfs 41:10) = KJV 41:18	Tüsszentése fényt sugároz ki.
+54	atvaltas	2Móz 20:13	biztos	οὐ φονεύσεις LXX 20:15	Ne ölj; a 20:15 „Ne lopj”.
+55	atvaltas	Hós 2:6	biztos	ζητήσει, οὐ μὴ εὕρῃ LXX 2:9 = KJV 2:7	Keresi szeretőit és nem találja meg.
+56	atvaltas	Jer 29:13	biztos	εὑρήσετέ με LXX 36:13	Kerestek engem és megtaláltok.
+57	atvaltas	1Móz 32:5	biztos	εὕρῃ χάριν LXX 32:6; MT 32:6	Hogy kedvet találjak szemeid előtt.
+58	marad	Zsolt 27:13	valoszinu	Kimchi magyarázatának helye; Károli 27:13	Az élőknek földe; a Kimchi-kommentár héber száma egyezik, közvetlen szótanú nincs.
+59	marad	Zsolt 11:6	biztos	πῦρ LXX 10:6; MT 11:6	Tűz, kénkő a gonoszok osztályrésze.
+60	atvaltas	Zsolt 14:3	biztos	οὐκ ἔστιν ἕως ἑνός LXX 13:3	Nincsen csak egy sem; Róm 3:12 forrása.
+61	atvaltas	1Kir 20:13	biztos	προφήτης εἷς LXX 21:13; MT 20:13	Egy próféta méne Akhábhoz; a Károli 21:13-ban két ember van.
+62	atvaltas	Zsolt 73:15	biztos	ἠσυνθέτηκα LXX 72:15	Fiaid nemzedékét árulom el.
+63	atvaltas	Ézs 3:5	biztos	ἐμπαῖκται LXX 3:4; MT 3:4	Gyermekek uralkodnak rajtok.
+64	atvaltas	Jer 26:24	biztos	παραδοῦναι εἰς χεῖρας LXX 33:24	Ne adják Jeremiást a nép kezébe.
+65	marad	5Móz 13:4	biztos	φοβηθήσεσθε LXX 13:5 = KJV 13:4	Az Urat kövessétek és őt féljétek.
+66	atvaltas	Zsolt 34:10	biztos	φοβήθητε τὸν κύριον LXX 33:10	Féljétek az Urat, ti szentjei.
+67	atvaltas	Préd 2:14	biztos	περισσεία LXX 2:13; יִתְרוֹן MT 2:13	Hasznosb a bölcsesség a bolondságnál.
+68	atvaltas	Préd 10:7	biztos	περισσεία LXX 10:10; יִתְרוֹן MT 10:10	A bölcsesség nagy előmenetel.
+69	atvaltas	Préd 2:12	biztos	περισσεία LXX 2:11; יִתְרוֹן MT 2:11	Nincsen annak semmi haszna a nap alatt.
+70	atvaltas	Péld 12:3	biztos	γυνὴ κακοποιός LXX 12:4; MT 12:4	A megszégyenítő asszony mint csontban rothadás.
+71	atvaltas	1Kir 20:23	biztos	εἰ μὴ/μὴν κραταιώσομεν LXX 21:23	Esküforma: meglátod, ha le nem győzzük-é őket.
+72	atvaltas	Jób 39:5	biztos	מִלֵּא MT 39:2; μῆνας πλήρεις LXX 39:2	Hónapokat, a meddig vemhesek: az idő betöltése.
+73	atvaltas	Ézs 3:7	valoszinu	ἀρχηγός LXX 3:6; MT 3:6	„Légy fejedelmünk”; a 3:5-ben (LXX, MT) nincs ἀρχηγός, a szám eggyel elcsúszott.
+74	atvaltas	Zsolt 82:6	biztos	θεοί ἐστε LXX 81:6	Istenek vagytok; Ján 10:34 forrása.
+75	atvaltas	Zsolt 110:4	biztos	ἱερεὺς εἰς τὸν αἰῶνα LXX 109:4	Pap vagy te örökké; Ján 12:34 háttere.
+76	atvaltas	Zsolt 35:19	biztos	οἱ μισοῦντές με δωρεάν LXX 34:19	Méltatlan gyűlölőim; Ján 15:25 forrása.
+77	atvaltas	Jer 46:10	biztos	ἡμέρα κυρίῳ LXX 26:10	Az Úrnak büntető napja.
+78	marad	Sof 1:18	biztos	יוֹם עֶבְרָה MT 1:18; ἡμέρᾳ ὀργῆς LXX 1:18	Az Úr haragjának napján.
+79	atvaltas	1Kir 21:25	biztos	ἐπράθη ποιῆσαι τὸ πονηρόν LXX 20:25	Akháb magát gonoszság cselekvésére adta.
+80	atvaltas	2Móz 39:10	biztos	τοπάζιον LXX 36:17	Szárdiusz, topáz, smaragd: az első sor.
+81	atvaltas	Préd 12:7	biztos	οἶκον αἰῶνος LXX 12:5; MT 12:5	Elmegy az ember az ő örökös házába.
+82	atvaltas	Préd 12:4	biztos	σκοτισθῇ LXX 12:2; MT 12:2	A míg a nap meg nem sötétedik.
+83	marad	Dán 4:2	biztos	εὐλαβήθην LXX (OG) 4:5 = MT 4:2	Álmot láték és megrettente engem.
+84	nincs_link		valoszinu	a szövegben „Macc. 8:16” áll utána	Hibás feloldás: a cél 2Makk 8:16, a Dán 4:2 már előtte külön áll.
+85	atvaltas	Jer 38:4	biztos	ἐκλύει τὰς χεῖρας LXX 45:4	Megerőtleníti a vitézek kezeit.
+86	atvaltas	1Kir 7:14	biztos	γυναικὸς χήρας LXX 7:2	Özvegyasszonynak volt a fia.
+87	atvaltas	Jer 26:9	biztos	ἐπροφήτευσας LXX 33:9	Miért prófétáltál az Úr nevében?
+88	atvaltas	Jer 26:11	biztos	ἐπροφήτευσεν LXX 33:11	E város ellen prófétált.
+89	atvaltas	Jer 26:20	biztos	ἐπροφήτευσεν LXX 33:20	Uriás is prófétált e város ellen.
+90	atvaltas	Jer 28:8	biztos	ἐπροφήτευσαν LXX 35:8	Az előző próféták hadról prófétáltak.
+91	atvaltas	Jób 39:12	biztos	φάτνης LXX 39:9; אֵבוּס MT 39:9	Meghál-é a bölény a te jászolodnál?
+92	atvaltas	Hós 12:3	valoszinu	שָׂרָה MT 12:4 (Károli 12:3)	Küzdött az Istennel; a Károli 12:4 (angyallal) más igét használ, de tartalmilag közeli.
+93	atvaltas	Péld 12:12	biztos	ἐμπίπτει εἰς παγίδας LXX 12:13; MT 12:13	Az ajkaknak vétkében gonosz tőr van.
+94	marad	Zsolt 37:34	biztos	κατακληρονομῆσαι γῆν LXX 36:34 = KJV 37:34	Fölmagasztal, hogy örököld a földet.
+95	marad	3Móz 6:22	biztos	ὁ χριστός LXX 6:15 = KJV 6:22	A pap, a kit az ő helyébe kennek fel.
+96	atvaltas	Jer 29:26	biztos	ἐπιστάτην LXX 36:26	Felügyelők legyenek az Úr házában.
+97	marad	Péld 29:21	biztos	κατασπαταλᾷ LXX (KJV 29:21)	A ki lágyan neveli szolgáját; a szó összetétel.
+98	atvaltas	Préd 10:9	biztos	χάρις LXX 10:12; MT 10:12	A bölcs szájának beszédei kedvesek.
+99	marad	Zsolt 76:3	biztos	בְשָׁלֵם MT 76:3	Hajléka van Sálemben.
+100	marad	Zsolt 76:3	biztos	שָׁלֵם MT 76:3; ἐν εἰρήνῃ LXX 75:3	Hajléka van Sálemben.
+101	atvaltas	Ézs 3:10	biztos	οὐαί LXX 3:9; MT 3:9	Jaj lelköknek!
+102	atvaltas	Zsolt 14:1	biztos	נָבָל MT 14:1; ἄφρων LXX 13:1	Azt mondja a balgatag: Nincs Isten.
+103	atvaltas	Zsolt 78:8	valoszinu	מוֹרֶה (H4784) MT 78:8	Szilaj és makacs nemzedék; 68:8-ban nincs מרה, a szám valószínűleg elírás 78:8 helyett.
+104	marad	Ézs 9:20	biztos	ἔσθων LXX (Rahlfs 9:19) = KJV 9:20	Mindnyájan karjoknak húsát eszik.
+105	atvaltas	Zsolt 116:13	biztos	ποτήριον σωτηρίου LXX (Rahlfs 115:4) = MT 116:13	A szabadulásért való poharat felemelem.
+106	atvaltas	Jer 50:11	valoszinu	κατεκαυχᾶσθε LXX (Rahlfs 27:11)	Csak örüljetek, tomboljatok; az 50:10-ben (Rahlfs 27:10) nincs a szó.
+107	atvaltas	Jer 50:11	valoszinu	κατεκαυχᾶσθε LXX (Rahlfs 27:11)	Csak örüljetek, tomboljatok; az 50:10 Káldea zsákmánnyá válásáról szól.
+108	atvaltas	2Móz 22:9	biztos	דָּבָר MT 22:8	Mindkettőjük ügye a bírák elé menjen.
+109	atvaltas	Zsolt 22:23	biztos	διηγήσομαι LXX 21:23; MT 22:23	Hirdessem nevedet atyámfiainak; Zsid 2:12 forrása.
+110	atvaltas	5Móz 29:28	biztos	וַיִּתְּשֵׁם MT 29:27; ἐξῆρεν LXX 29:27	Kigyomlálta őket az Úr az ő földjökről.
+111	atvaltas	Zsolt 11:1	biztos	נוּדִי MT 11:1; μεταναστεύου LXX 10:1	Aq.; fuss a ti hegyetekre, mint a madár.
+112	atvaltas	Zsolt 59:12	valoszinu	הֲנִיעֵמוֹ MT 59:12 (LXX 58:11–12 táján)	Symm.; bujdosókká tedd őket; az 58:11 és 59:11 nem illik.
+113	atvaltas	Jer 49:36	biztos	τέσσαρας ἀνέμους LXX (Rahlfs 25:16)	Négy szelet hozok Elám ellen.
+114	atvaltas	Jer 48:33	biztos	ἐπάτησαν LXX 31:33	Nem sajtolnak örömzajjal a kádakban.

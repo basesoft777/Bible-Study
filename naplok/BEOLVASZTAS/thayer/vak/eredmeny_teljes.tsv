@@ -1,0 +1,9 @@
+# GENERÁLT: naplok/BEOLVASZTAS/thayer/vak_kiertekel.py — kézzel nem szerkesztendő
+# scope=a két osztály teljes sokasága (minta + maradék) | forras=vak/valasz_1..5.tsv, vak/kulcs.tsv, vak/kulcs_teljes.tsv, valtozaslista.tsv | ts=2026-12-23
+csoport	resz	sor	uj_jobb	arany	regi_jobb	egyforma	nem_eldontheto	uj_jobb_es_regi_hibas	uj_hibatlan
+hu:filemon	maradek	84	83	98,8%	1	0	0	83	83
+hu:filemon	minta	50	50	100,0%	0	0	0	50	50
+hu:filemon	teljes	134	133	99,2%	1	0	0	133	133
+hu:heber_sorrend	maradek	266	263	98,8%	1	1	1	262	251
+hu:heber_sorrend	minta	50	48	96,0%	1	1	0	47	46
+hu:heber_sorrend	teljes	316	311	98,4%	2	2	1	309	297

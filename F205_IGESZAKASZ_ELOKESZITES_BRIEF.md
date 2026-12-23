@@ -6,16 +6,15 @@ tipus: feladat
 fazis: folyamat
 modell: opus
 sav: CONTENT
-allapot: lezarva
+allapot: fut
 ad: a 2. sablonban igehelyenként hat jelölt blokk (funkció, negatív próba, jelentéspont, vita, visszhang, versszámozás) üres-jelöléssel; a MUNKAMENET A-szakaszában a helyük a vak olvasás sorrendjében; egy kinyerő, amely a blokkokból csak jelölt-sort ír a jeloltek.tsv-be manual provenienciával; a jelentéspont saját olvasata külön mezőben, a BDB-kártya érintetlen; a szakasz Strong-szavainak hiányzó fordítása egy kötegben; a SEMA és a tesztek; igehely-sor szintű, folyamatos mérési terv
-kovetkezo: "lezárva"
+kovetkezo: "Folytatás: M6 (TK1.1) most; M5 (TV1.1) a 241 KI21 (kiadás) után; naplok/F75_TERV_2026-12-23.md"
 munka: folyamat
 olvas: [MUNKAMENET.md, sablonok/2_PaRDeS_bovitett_sablon.md, sablonok/9_PaRDeS_motivum_forras_sablon.md, sablonok/10_PaRDeS_U3_proza_prompt_sablon.md, sablonok/6_PaRDeS_lexikon_oldal_sablon.md, sablonok/PaRDeS_gyorsreferencia.md, sablonok/KESZ_LAP_KOVETELMENY.md, adat/SEMA.md, adat/jeloltek.tsv, adat/visszhang_tanuk.tsv, adat/visszhang_megfelelok.tsv, adat/vitatott_forrasok.tsv, eszkozok/general.py, eszkozok/ellenoriz.py, eszkozok/gerinc_kartya.py, eszkozok/forditas_vedelem.py, naplok/F182_jelentes.md]
 ir: [MUNKAMENET.md, sablonok/2_PaRDeS_bovitett_sablon.md, adat/SEMA.md, adat/jelentespont_olvasat.tsv, eszkozok/tanulmany_kinyer.py, eszkozok/teszt_tanulmany_kinyer.py, eszkozok/szakasz_forditas.py, eszkozok/teszt_szakasz_forditas.py, eszkozok/proza_allitas.py, eszkozok/teszt_proza_allitas.py, F205_IGESZAKASZ_ELOKESZITES_BRIEF.md]
 fugg: [125]
 ag: claude/f205-tanulmany-mod
 pr: 792
-lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: FELADATOK.md:107 ⛔: M0–M3 kész, csak az M5 (SEMA és sablonszabály) van hátra; folyamat-eszköz, a lapokhoz és a szótári adatihoz nem ad."
 ---
 
 # F205_IGESZAKASZ_ELOKESZITES_BRIEF.md — Az igeszakasz-tanulmány előkészíti a motívumcikket
@@ -126,7 +125,7 @@ A „ma mivel fut” oszlop csak létező parancsot nevezhet meg (a fájl szabá
 - **összevetés:** minden új motívumcikknél a sorok két csoportja. Blokkos az a sor, amelynek versére bármely tanulmány adott blokkot; blokk nélküli a többi. A két csoport soronkénti késői leleteit vetjük össze, pontonként is: melyik blokkpont előzött meg leletet.
 - **lefedettség:** a cikk sorainak hány százaléka blokkos. Eleinte kicsi, mert a hatás a tanulmányok számával nő. Ezt a mérés külön kimondja, hogy a kis minta ne tűnjön hatástalanságnak.
 - **siker és szűkítés:** a blokkos sorokon kevesebb a késői lelet. Az a blokkpont, amely több cikk után sem előz meg leletet, kikerül, mert nem térül meg.
-A mérés folyamatos: minden cikk lezárásakor fut, és nem egy próbatanulmányhoz kötött. Erre a menet nyitott tételt nyit (`nyitott/uj/<ágnév>.md`, N-F205a), és megadja, melyik eszköz számolja a soronkénti leleteket. Ha ez új eszköz, az külön feladat.
+A mérés folyamatos: minden cikk lezárásakor fut, és nem egy próbatanulmányhoz kötött. Erre a menet nyitott tételt nyit (`nyitott/uj/<ágnév>.md`, N323), és megadja, melyik eszköz számolja a soronkénti leleteket. Ha ez új eszköz, az külön feladat.
 
 **M7 — ellenőrzés és zárás.** Tesztek (`teszt_tanulmany_kinyer`, `teszt_szakasz_forditas`, a `general.py`/`ellenoriz.py` érintett tesztjei), `python eszkozok/ellenoriz.py` (0 új SÉRTÉS), `python eszkozok/feladatok.py ellenoriz` 0. Egy `fuggetlen-ellenor` futás, legfeljebb egy javítókör (a `/kovetkezo` szerint), jelentés a `naplok/F205_jelentes.md`-be. Draft PR; **a merge nem ennek a sessionnek a dolga.**
 
@@ -139,7 +138,7 @@ A mérés folyamatos: minden cikk lezárásakor fut, és nem egy próbatanulmán
 - G5: a jelentéspont saját olvasata külön helyen áll; a `bdb_vers_jelentes.tsv`, a `JELENTESPONT_KEZI` és a BDB-kártya változatlan.
 - G6: a szakasz-fordítás egy meglévő szakaszon kiadja a hiányzó Strongok listáját és a száraz becslést; fordítás és API-hívás nem fut.
 - G7: a `SEMA.md` és a 9. sablon a K6 szerint egy helyen mondja ki a szabályt; a 3.11 generált listája friss.
-- G8: a mérési terv alapvonala csak mért számot tartalmaz; az N-F205a nyitva.
+- G8: a mérési terv alapvonala csak mért számot tartalmaz; az N323 nyitva.
 - ⛔ Az M0 séma-döntése nélkül adatséma nem változik.
 
 ## 6. Döntésnapló
@@ -155,3 +154,4 @@ A mérés folyamatos: minden cikk lezárásakor fut, és nem egy próbatanulmán
 - 2026-11-12 — az `ir` szűkítve arra, amit a menet most ír (a #706 mintájára, az orkesztrátor kérésére): a `general.py`, az `ellenoriz.py`, a 9. és a 10. sablon, a `proza_allitas.py` és a `teszt_proza_allitas.py` kikerült, mert a megállt olvasókkal (#74, #121, #123, #156) kört adott. **Az M3 és az M5 indulásakor ezek visszakerülnek** (a `proza_allitas` pár az M3-mal, a többi az M5-tel), a `fuggesek` újramérésével. `feladatok.py ellenoriz`: 0 hiba. Az M4 (szakasz-fordítás) az orkesztrátor jóváhagyásával indul.
 - 2026-11-15 — az M3 kinyerője (`eszkozok/tanulmany_kinyer.py` + `teszt_tanulmany_kinyer.py`, 29 teszt), friss main-ről (`claude/f205-m3-m5-3ec280`), a `general.py` módosítása nélkül: a JELÖLT-szabályokat (`kinyeres_elemez`, `jeloltek_hozzafuz`) és a szövegkapukat (`olvasoi_kapu`) importálja. A DT803 új jelölt-fajtáinak sora (`jelentespont`, `vita`, `visszhang`, `versszam`) a séma (M5) előtt **várakozik**: a jelentésben áll, a táblába nem íródik. Az `ir` visszabővítése (`general.py`, `ellenoriz.py`, 9. és 10. sablon, `proza_allitas` pár) a `feladatok.py ellenoriz`-ben függési kört adott (HIBA: #74 ↔ #123 ↔ #156 ↔ #205 ↔ #218 ↔ #224; új élek: #10 → #205 és #123 ↔ #205 a 9. sablonon, #156 → #205 az `ellenoriz.py`-n, #205 ↔ #218 kölcsönös függés a 6. sablonon; a `general.py`-t a #212 és a #218 is írja), ezért az `ir` a szűk marad; az M3 a meglévő `ir`-fájlokat írja. Az M5 és a `proza_allitas --tanulmany` mód ütközik a nyitott PR-okkal (`adat/SEMA.md`: #729, #725; `general.py`: #729; 10. sablon és `proza_allitas` pár: #749): ⛔, a sorrendet az orkesztrátor dönti el. A fájlonkénti ütközési jelentés a PR leírásában áll (a `naplok/F205_jelentes.md` nincs az `ir`-ben).
 - 2026-11-22 — az orkesztrátor indította (az F232, #786 merge-e után; a felhasználó 2026-11-22-i kérése: „ha felszabadul a hely”) az M3 `proza_allitas.py --tanulmany` módját, friss main-ről (`claude/f205-tanulmany-mod`). Az `ir` a `proza_allitas.py`-vel és a `teszt_proza_allitas.py`-vel bővült: `feladatok.py ellenoriz` 0 hiba, a `fuggesek` szerint nincs új él és nincs kör. A mód új bemenet, új ellenőrző logika nélkül: a tanulmány prózája a rések szabályai szerint, a blokkok olvasói szövegei (a `tanulmany_kinyer.py` elemzője, importálva) a blokk saját igehelyére. A motívum-környezet egyetlen motívumé: több blokkmotívumnál a `--motivum` kötelező (a független ellenőr eltérése: az összevont darabszám hamis számpróba-ítéletet adna). A motívum-mód kimenete bájtra azonos (HAMART-001, `--kapu`). Tesztek: 62 meglévő változatlanul + 6 új, 68 OK. A `MUNKAMENET.md` A4c és A4d sorában a „ma mivel fut” oszlopba a létező parancs került. Független ellenőr: 3 eltérés, egy javítókörben javítva; a jelentés a PR leírásában. Hátra az M5.
+- 2026-12-23 — újranyitás (a szerkesztő: „Igen, induljon a 22 task így, egy új kapitány irányitása alatt”, a „Induljon a 22 task így: a kiadás mellett, több tanulmány párhuzamosan, 12 a felhőben, a #205 jelölttáblája pedig a kiadás után?” kérdésre; a KU6-takarítás „nem lesz rá szükség” ítéletét felülírja). Az M0–M4 kész (az M4: `eszkozok/szakasz_forditas.py`, próba: `naplok/F205_jelentes.md` 3.). Most az M6 fut (a terv TK1.1 taskja); az M5 (TV1.1) a 241 KI21 (kiadás) után, az első új tanulmány előtt. A DT803 „bájtra változatlan régi sor” feltevése nem áll (kipróbálva: a `general.tsv_beolvas` oszlopszám-hibával megáll), az M5 mércéje ezért: régi sor = a régi bájtok és egy tabulátor. Az `ir` szűk marad (a teljes lista függési kört ad: #123 ↔ #205 ↔ #241 ↔ #292); a többi írt fájlt a TV1.1 szerződése nevezi meg. Terv: `naplok/F75_TERV_2026-12-23.md`.

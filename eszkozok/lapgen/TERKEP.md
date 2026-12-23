@@ -63,7 +63,7 @@
 - **nyom** — a lap szövegdarabjainak forrásnyoma mellékfájlban (F266, a #241 Z17 lépése).
   ny: iras(), olvas() · imp: md/iro, szoveg
 - **regresszio** — az új lap összevetése a referenciával (F218a brief 8.1).
-  ny: MerceHiba, olvas(), van_fajl(), szoveget_ir(), tsv_sorok(), sor_hash(), kapu_mod(), hash_or(), hash_or_reszletes(), naplo_or(), alblokkok(), szakaszol(), sor_diff(), osszevet(), hibaok_tabla(), hibaok_azonositok(), engedelyek_betolt(), meres(), jelentes_szoveg(), reszletes_szoveg(), szamlalok(), szamlalo_jelentes(), main() · imp: bemenet, bemenet/hibaok · kulcs: d13(5), s5(8) · →sz 1, 5
+  ny: MerceHiba, olvas(), van_fajl(), szoveget_ir(), tsv_sorok(), sor_hash(), kapu_mod(), megszunt_utod(), hash_or(), hash_or_reszletes(), naplo_or(), alblokkok(), szakaszol(), sor_diff(), osszevet(), hibaok_tabla(), hibaok_azonositok(), engedelyek_betolt(), meres(), jelentes_szoveg(), reszletes_szoveg(), szamlalok(), szamlalo_jelentes(), main() · imp: bemenet, bemenet/hibaok · kulcs: d13(5), s5(8) · →sz 1, 5
 - **szakaszok** — a lap szakaszmodellje: a szakaszok rendje, száma, nézete és a hozzájuk tartozó számító és megjelenítő függvény.
   ny: SzakaszLeiro, Szakaszrend · imp: konfig, szoveg · kulcs: cim.*
 - **szerkezet** — a pozitív szerkezeti kapu a kész lapon (GK-25 futásidejű része; a GK-26 mutációs próba kapuja a fajta-térkép nélkül felismerhető hibákra).

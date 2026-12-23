@@ -1,0 +1,46 @@
+lanc	strong	ma	helyes	bizonyitek	vart	elotte	jelleg
+sece_betu	G2933	שָׂרָה	שָׂדֶה	d1960bfb5 adat/sece_javitas.tsv:88	hianyzo/reszben	hianyzo/reszben	
+sece_betu	G3727	שֶׁוַע	שָׁבַע	d1960bfb5 adat/sece_javitas.tsv:95	hianyzo/reszben	hianyzo/reszben	
+sece_betu	G5622	יָאַל	יָעַל	d1960bfb5 adat/sece_javitas.tsv:109	hianyzo/reszben	hianyzo/reszben	
+sece_betu	G2983	שָׁוָה	שָׁבָה	d1960bfb5 adat/sece_javitas.tsv:89	hianyzo/reszben	hianyzo/reszben	
+homonim	G5532	H2818	H2818A	3bf19478a adat/sece_homonim_alsor.tsv:63	bevitt/adatban_megjelenites_nem_mert	hianyzo/nem_merheto	
+homonim	G0173	H5518	H5518B	3bf19478a adat/sece_homonim_alsor.tsv:70	bevitt/adatban_megjelenites_nem_mert	hianyzo/nem_merheto	
+homonim	G2884	H2563	H2563C	3bf19478a adat/sece_homonim_alsor.tsv:64	bevitt/adatban_megjelenites_nem_mert	hianyzo/nem_merheto	
+homonim	G0758	H0352	H0352C	3bf19478a adat/sece_homonim_alsor.tsv:67	bevitt/adatban_megjelenites_nem_mert	hianyzo/nem_merheto	
+karoli_lemma		vasfazekakban	vasfazék	6237b632c adat/szoto/karoli_szotari_alak.tsv:59291	bevitt/adatban_megjelenites_nem_mert	hianyzo/nem_merheto	
+karoli_lemma		vérhasban	vérhas	6237b632c adat/szoto/karoli_szotari_alak.tsv:61419	bevitt/adatban_megjelenites_nem_mert	hianyzo/nem_merheto	
+karoli_lemma		útálnának	útál	6237b632c adat/szoto/karoli_szotari_alak.tsv:66267	bevitt/adatban_megjelenites_nem_mert	hianyzo/nem_merheto	
+karoli_lemma		gyapjának	gyapjú	6237b632c adat/szoto/karoli_szotari_alak.tsv:26250	bevitt/adatban_megjelenites_nem_mert	hianyzo/nem_merheto	
+glossza	H6113	H6113	visszatartani, megállítani; bezárni	32178be9b adat/glosszak_heber_hu.tsv:8319	bevitt/adatban_megjelenites_nem_mert	hianyzo/nem_merheto	
+glossza	H7185	H7185	nehéz, kemény lenni; megkeményíteni	32178be9b adat/glosszak_heber_hu.tsv:9691	bevitt/adatban_megjelenites_nem_mert	hianyzo/nem_merheto	
+glossza	H6315	H6315	lehelni, fújni; hazugságot szólni	32178be9b adat/glosszak_heber_hu.tsv:8579	bevitt/adatban_megjelenites_nem_mert	hianyzo/nem_merheto	
+bdb_igehely	H3789	Eszt 9:13	Eszt 9:23	066751a40 adat/szotar_hu_javitas.tsv:1651	hianyzo/reszben	hianyzo/reszben	
+bdb_igehely	H7676	2Móz 31:41	2Móz 31:14	066751a40 adat/szotar_hu_javitas.tsv:1787	hianyzo/reszben	hianyzo/reszben	
+bdb_igehely	H5203	Bír 15:19	Bír 15:9	066751a40 adat/szotar_hu_javitas.tsv:1691	hianyzo/reszben	hianyzo/reszben	
+bdb_igehely	H7626	1Krón 11:3	1Krón 11:23	066751a40 adat/szotar_hu_javitas.tsv:1785	hianyzo/reszben	hianyzo/reszben	
+bdb_igehely	H8104	2Móz 10:23	2Móz 10:28	066751a40 adat/szotar_hu_javitas.tsv:1806	hianyzo/reszben	hianyzo/reszben	
+bdb_igehely	H7068	2Kir 10:26	2Kir 10:16	066751a40 adat/szotar_hu_javitas.tsv:1763	hianyzo/reszben	hianyzo/reszben	
+bdb_igehely	H3844	Jer 22:26	Jer 22:20	066751a40 adat/szotar_hu_javitas.tsv:1655	hianyzo/reszben	hianyzo/reszben	
+bdb_igehely	H4421	2Sám 10:3	2Sám 10:13	066751a40 adat/szotar_hu_javitas.tsv:1672	hianyzo/reszben	hianyzo/reszben	
+bdb_igehely	H7564	Péld 13:3	Péld 13:6	066751a40 adat/szotar_hu_javitas.tsv:1782	hianyzo/reszben	hianyzo/reszben	
+bdb_igehely	H5352	Józs 4:21	Jóel 4:21	b63d613fe adat/szotar_hu_javitas.tsv:1607	hianyzo/reszben	kimaradt/mar_kezelt	
+bdb_igehely	H7043	2Móz 21:27	2Móz 21:17	b63d613fe adat/szotar_hu_javitas.tsv:1611	hianyzo/reszben	kimaradt/mar_kezelt	
+bdb_igehely	H1389	Józs 4:18	Jóel 4:18	b63d613fe adat/szotar_hu_javitas.tsv:1599	hianyzo/reszben	kimaradt/mar_kezelt	
+bdb_igehely	H0215	Jób 42:24	Jób 41:24	b63d613fe adat/szotar_hu_javitas.tsv:1597	hianyzo/reszben	kimaradt/mar_kezelt	
+lsj	G3081			e97097305 adat/lsj_forras_javitas.tsv:987	hianyzo/reszben	hianyzo/reszben	
+lsj	G3305			e97097305 adat/lsj_forras_javitas.tsv:990	hianyzo/reszben	hianyzo/reszben	
+lsj	G5320			e97097305 adat/lsj_forras_javitas.tsv:1010	hianyzo/reszben	hianyzo/reszben	
+lxxbdb_konyv	H6985	Ez Ezek 16:47	Ezek 16:47	2e6ca4965 adat/bdb_forras_javitas.tsv:7130	hianyzo/reszben	hianyzo/nem_merheto	
+lxxbdb_konyv	H8128	Dan Dan 3:28	Dan 3:28	2e6ca4965 adat/bdb_forras_javitas.tsv:7186	hianyzo/reszben	hianyzo/nem_merheto	
+lxxbdb_konyv	H8581	Job Job 19:19	Job 19:19	2e6ca4965 adat/bdb_forras_javitas.tsv:7206	hianyzo/reszben	hianyzo/nem_merheto	
+bdb_igehely	H5462	Préd 12:14	Préd 12:4	e488ccf08 adat/szotar_hu_javitas.tsv (a b63d613fe sora törölve)	hianyzo/nincs_bevive	hianyzo/nincs_bevive	kontroll
+probahely	G0890	Fil 1:11	Filem 1:11	naplok/F241_EGYADAT_probahelyek.tsv 6. sor: mind a négy réteg R, azóta nem javították	hianyzo/nincs_bevive	hianyzo/nincs_bevive	kontroll
+bdb_szorend	H0637	כִּי אַף	אַף כִּי	ellenőr 2.: adat/bdb_forras_javitas.tsv H0637 5. szakasz `כִּי אַף` = jelolt_marad (javított sor csak a 8. szakaszban); l11_irhato.tsv (D62)	hianyzo/d62_vak_minta	hianyzo/reszben	kontroll
+bdb_igehely	H0595	Gen 24:14	1Móz 24:13	ellenőr 2.: adat/szotar_hu_javitas.tsv H0595 kulcs 2 `1Móz 24:14`→`1Móz 24:13` (magyar szakaszolás 2., nyers 3.)	hianyzo/reszben	hianyzo/reszben	
+bdb_igehely	H4421	Judg 22:35	2Sám 22:35	ellenőr 4.: a Bírák 22 nem létezik; adat/bdb_szakaszok.tsv-ben szó szerint áll, javítótáblás sora nincs	hianyzo/mar_kezelt_nincs_bent	kimaradt/mar_kezelt	kontroll
+bdb_igehely	H6994	Neh 7:65	Neh 7:65	ellenőr 6.: a maradek_2 660. sorában ma = javaslat	kimaradt/nem_hiba	bevitt/	kontroll
+karoli_lemma		hoztok	hoz	ellenőr 6.: git 6237b632c^ adat/szoto/karoli_szotari_alak.tsv már `hoztok` = `hoz`	kimaradt/nem_hiba	bevitt/adatban_megjelenites_nem_mert	kontroll
+bdb_szorend	H0079	עִם וַיֵּאָבֵק	וַיֵּאָבֵק עִם	ellenőr 1.: naplok/KOZVETETT_TANU_meres/l11_irhato.tsv (D62, csak vers)	hianyzo/d62_vak_minta	kimaradt/nem_igazolt	kontroll
+bdb_betu	H2719	הַמִּתְהַמֶּכֶת		ellenőr 1.: l12_sorok.tsv vers ≠ mai, Sefaria = másik (D62, a 20 csak-Sefaria betűcsere egyike)	hianyzo/d62_vak_minta	nincs ítéletsor	kontroll
+glossza	H9034	H9034	őt (női)	ellenőr 7.: naplok/GLOSSZA_FORDITAS_javit_naplo.tsv 3. sor; adat/glosszak_heber_hu.tsv `őt (női)`	bevitt/adatban_megjelenites_nem_mert	nincs ítéletsor	
+bdb_szorend	H0571	בַּאֲמִתֶּ֑ךָ ׳י,	י, בַּאֲמִתֶּ֑ךָ׳	2. ellenőri kör 1.: adat/bdb_forras_javitas.tsv H0571 5. szakasz: a `jelolt_marad` (záró vesszővel) mellett `javitva` sor ugyanott, vessző nélkül	hianyzo/reszben	kimaradt/nem_igazolt	kontroll

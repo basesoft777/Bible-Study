@@ -1,0 +1,65 @@
+# GENERÁLT: python naplok/F205_meres/alapvonal.py; kézzel ne szerkeszd.
+cikk	mai_sorszam	pont	lelet	ebbol_sor_nelkul	lelet_sor_par	erintett_sor
+HAMART-001	49	hatarkerdes	6	1	22	20
+HAMART-001	49	hatarvaltozas	3	1	2	2
+HAMART-001	49	jelentespont	1	0	1	1
+HAMART-001	49	forditas	3	3	0	0
+HAMART-001	49	vita_visszhang	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+HAMART-001	49	versszam	29	29	0	0
+HAMART-001	49	lektor	46	20	70	35
+ISTENTISZT-001	20	hatarkerdes	8	2	15	9
+ISTENTISZT-001	20	hatarvaltozas	13	13	0	0
+ISTENTISZT-001	20	jelentespont	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+ISTENTISZT-001	20	forditas	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+ISTENTISZT-001	20	vita_visszhang	2	0	2	2
+ISTENTISZT-001	20	versszam	3	0	3	3
+ISTENTISZT-001	20	lektor	37	19	34	16
+TEREMT-001	43	hatarkerdes	5	1	13	10
+TEREMT-001	43	hatarvaltozas	1	0	2	2
+TEREMT-001	43	jelentespont	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+TEREMT-001	43	forditas	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+TEREMT-001	43	vita_visszhang	20	20	0	0
+TEREMT-001	43	versszam	1	0	1	1
+TEREMT-001	43	lektor	23	0	85	35
+ALVIL-001	74	hatarkerdes	3	0	8	6
+ALVIL-001	74	hatarvaltozas	2	0	2	2
+ALVIL-001	74	jelentespont	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+ALVIL-001	74	forditas	1	1	0	0
+ALVIL-001	74	vita_visszhang	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+ALVIL-001	74	versszam	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+ALVIL-001	74	lektor	28	13	24	15
+ANTROP-001	11	hatarkerdes	2	0	4	4
+ANTROP-001	11	hatarvaltozas	0	0	0	0
+ANTROP-001	11	jelentespont	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+ANTROP-001	11	forditas	11	11	0	0
+ANTROP-001	11	vita_visszhang	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+ANTROP-001	11	versszam	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+ANTROP-001	11	lektor	10	3	9	6
+TEREMT-002	3	hatarkerdes	2	0	6	3
+TEREMT-002	3	hatarvaltozas	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+TEREMT-002	3	jelentespont	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+TEREMT-002	3	forditas	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+TEREMT-002	3	vita_visszhang	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+TEREMT-002	3	versszam	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+TEREMT-002	3	lektor	13	10	4	3
+HODIT-001	33	hatarkerdes	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+HODIT-001	33	hatarvaltozas	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+HODIT-001	33	jelentespont	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+HODIT-001	33	forditas	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+HODIT-001	33	vita_visszhang	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+HODIT-001	33	versszam	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+HODIT-001	33	lektor	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+KIRALY-001	9	hatarkerdes	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+KIRALY-001	9	hatarvaltozas	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+KIRALY-001	9	jelentespont	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+KIRALY-001	9	forditas	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+KIRALY-001	9	vita_visszhang	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+KIRALY-001	9	versszam	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+KIRALY-001	9	lektor	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+MENNY-001	9	hatarkerdes	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+MENNY-001	9	hatarvaltozas	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+MENNY-001	9	jelentespont	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+MENNY-001	9	forditas	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+MENNY-001	9	vita_visszhang	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+MENNY-001	9	versszam	nincs mérés	nincs mérés	nincs mérés	nincs mérés
+MENNY-001	9	lektor	nincs mérés	nincs mérés	nincs mérés	nincs mérés

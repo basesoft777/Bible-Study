@@ -1,4 +1,4 @@
-# BEOLVASZTÁSI NAPLÓ | lanc=versszam | alap=c4d20be550e54bd626a1459f6803895a1d177405 | fogyasztó nem olvassa
+# BEOLVASZTÁSI NAPLÓ | lanc=versszam | alap=c4d20be550e54bd626a1459f6803895a1d177405 | fogyasztó nem olvassa | fajta=sajat_sornaplo | orzo=eszkozok/teszt_versmegf_javitas.py
 azon	lanc	fajta	tabla	kulcs	mezo	pozicio	regi	uj	ok	tanuk	indok	proveniencia	vonatkozik
 versszam-00001	versszam	csere	konkordancia/Karoli_versmegfeleltetes.tsv	igehely_karoli=1Kir 4:21	igehely_mt	0		5:1	VERSSZAM-MT-HIANY	TAHOT::1Kir 4:21::igazol::1.000 ;; KJV_STRONGS::1Kir 4:21::igazol::0.862	F241 KI23.13: a két szövegtanú (TAHOT, KJV-Strong) azonos MT-verset ad	scope=gepi:1Kir 4 | forras=TAHOT_kivonat.tsv+KJV_Strongs_teljes.tsv+Macula_heber_*.tsv(ref) | eszkoz=naplok/BEOLVASZTAS/versszam/versszam_meres.py | ts=2026-12-22	
 versszam-00002	versszam	szarmaztatott	konkordancia/Karoli_versmegfeleltetes.tsv	igehely_karoli=1Kir 4:21	osztaly	0	KJV	KEZI	szarmaztatott		a csere sorhoz tartozó cella	scope=gepi:1Kir 4 | forras=TAHOT_kivonat.tsv+KJV_Strongs_teljes.tsv+Macula_heber_*.tsv(ref) | eszkoz=naplok/BEOLVASZTAS/versszam/versszam_meres.py | ts=2026-12-22	versszam-00001

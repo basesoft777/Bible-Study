@@ -1194,6 +1194,9 @@ def e19_szotari_forditas_hiany(fajlok):
 # megjegyzes es a ` — ` utani alcim nelkul, kis-nagybetu nelkul.
 # HIBA, ha (a) a kotelezo szakasz szama hianyzik, (b) a szam megvan, de a cim
 # magja mas, (c) a szakasz torzse ures. Fajlszintu (FAJLSZINTU_SZABALYOK).
+# F75 TL1.1: az "uj tanulmanyban kotelezo" jelu szakaszt (4/b.) csak a diffben
+# uj tanulmanytol keri (e20_uj_tanulmanyok); a regiben csak a hianya nem hiba,
+# a meglevo ilyen szakasz cimet es torzset ugyanugy iteli, mint a tobbiet.
 
 _E20_CIMSOR = re.compile(r'^##\s+(\d+(?:/[a-z])?)\.\s+(.*?)\s*$')
 
@@ -1206,8 +1209,8 @@ def _e20_mag(cim):
 
 
 def tanulmany_sablon_szakaszai(sablon_relut=None):
-    """[(szam, cim_mag, kotelezo, teljes_cim)] a Tanulmany sablonbol; None,
-    ha a sablon nem olvashato."""
+    """[(szam, cim_mag, kotelezo, teljes_cim, csak_uj)] a Tanulmany sablonbol;
+    None, ha a sablon nem olvashato."""
     ut = repo_ut(*(sablon_relut or TANULMANY_SABLON).split('/'))
     try:
         sorok = md_olvasas(ut)
@@ -1219,11 +1222,51 @@ def tanulmany_sablon_szakaszai(sablon_relut=None):
         if not m:
             continue
         ki.append((m.group(1), _e20_mag(m.group(2)),
-                   'feltételes pont' not in m.group(2), m.group(2).strip()))
+                   'feltételes pont' not in m.group(2), m.group(2).strip(),
+                   'új tanulmányban kötelező' in m.group(2)))
     return ki
 
 
-def e20_kotelezo_szakaszok(fajlok):
+def e20_uj_tanulmanyok(base_ref, head_ref):
+    """F75 TL1.1: a diffben uj tanulmanyfajlok halmaza (repo-relativ, `/`-es
+    ut); None, ha a git hibazik. Atnevezett regi tanulmany nem uj, mas
+    fajlbol (pl. naplo) tanulmannya atnevezett viszont igen. Az atnevezes
+    kuszobe 90%: a torolt regi + hasonlo uj tanulmany ujnak szamit, a
+    tevedes iranya a hangos HIBA."""
+    try:
+        try:
+            bazis = subprocess.check_output(
+                ['git', 'merge-base', base_ref, head_ref],
+                cwd=ROOT, stderr=subprocess.DEVNULL).decode('utf-8').strip() or base_ref
+        except subprocess.CalledProcessError:
+            bazis = base_ref
+        # -z: az ekezetes utat a git kulonben idezojelezi
+        mezok = subprocess.check_output(
+            ['git', 'diff', '--name-status', '-M90%', '-z', bazis, head_ref, '--', '*.md'],
+            cwd=ROOT, stderr=subprocess.DEVNULL).decode('utf-8', errors='replace').split('\0')
+    except (subprocess.CalledProcessError, OSError):
+        return None
+    ujak = set()
+    i = 0
+    while i < len(mezok) and mezok[i]:
+        allapot = mezok[i][0]
+        if allapot in 'RC':
+            regi, uj = mezok[i + 1], mezok[i + 2]
+            i += 3
+        else:
+            regi, uj = None, mezok[i + 1]
+            i += 2
+        if not tanulmany_fajl_e(uj):
+            continue
+        if allapot in 'AC' or (allapot == 'R' and not tanulmany_fajl_e(regi)):
+            ujak.add(uj)
+    return ujak
+
+
+def e20_kotelezo_szakaszok(fajlok, uj_fajlok=()):
+    """Az `uj tanulmanyban kotelezo` szakasz meglétét csak az `uj_fajlok`-ban
+    allo tanulmanytol keri, a tobbi kotelezot mindegyiktol; a meglevo ilyen
+    szakaszt mindenkinel ugyanugy iteli."""
     talalatok = []
     tanulmanyok = [f for f in fajlok if tanulmany_fajl_e(f)]
     if not tanulmanyok:
@@ -1252,7 +1295,10 @@ def e20_kotelezo_szakaszok(fajlok):
                         break
                 torzs = '\n'.join(sorok[i + 1:vege]).replace('---', '').strip()
                 cimek[m.group(1)] = (i + 1, _e20_mag(m.group(2)), torzs)
-        for szam, mag, _k, teljes in kotelezok:
+        uj = relut.replace('\\', '/') in uj_fajlok
+        for szam, mag, _k, teljes, csak_uj in kotelezok:
+            if csak_uj and not uj and szam not in cimek:
+                continue
             if szam not in cimek:
                 talalatok.append(Talalat('E20', SZINT['E20'], relut, 0,
                                          'hianyzik a kotelezo szakasz: ## %s. %s' % (szam, teljes)))

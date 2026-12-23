@@ -1,0 +1,69 @@
+# GENERÁLT: naplok/BEOLVASZTAS/thayer/vak_kiertekel.py — kézzel nem szerkesztendő
+# scope=66 jelző-javaslat | forras=vak/valasz_*.tsv, vak/kulcs.tsv | ts=2026-12-23
+sorszam	azon	b78_sor	strong	szakasz	javasolt_igehely	itelet	mas_jelolt	indok
+1	thj-00465	327	G0921	sz2	ApCsel 11:30	igazolt	0	Barnabás küldött; a 11:25 csak TR/Byz, az a megelőző (Rec.) tétel lehet
+2	thj-00983	404	G2007	sz4	Ján 9:15	igazolt	0	πηλὸν ἐπέθηκεν ἐπὶ τοὺς ὀφθαλμούς: pontosan τί ἐπί τί
+3	thj-01062	423	G2192	sz25	Luk 7:40	igazolt	0	ἔχω σοί τι εἰπεῖν az ÚSZ-ben csak itt; a sorrendet a főnévi igenevek adják
+4	thj-01392	495	G2799	sz3	Jel 18:19	igazolt	0	tárgyatlan; 18:15 után az egyetlen hely a fejezetben
+5	thj-00556	338	G1080	sz10	Ján 3:8	igazolt	0	ὁ γεγεννημένος ἐκ τοῦ πνεύματος, 3:6 után az egyetlen
+6	thj-01184	453	G2378	sz3	Zsid 10:12	nem_eldontheto	1 (Zsid 10:11)	προσενέγκας θυσίαν illik, de a 10:11 προσφέρων θυσίας ugyanúgy; a kiürült zárójel nem dönt
+7	thj-01521	531	G3037	sz2	Luk 4:11	igazolt	0	kis kő, egyes szám; a 4:3 a kiürült zárójel tétele lehet
+8	thj-01015	416	G2094	sz2	Zsid 3:17	igazolt	0	τεσσεράκοντα ἔτη, tárgyeset, meddig?; 3:9–10 után az egyetlen
+9	thj-01756	576	G3618	sz4	1Kor 14:4	igazolt	0	ἑαυτὸν és ἐκκλησίαν οἰκοδομεῖ: személy tárgyesettel, átvitt értelemben
+10	thj-01125	438	G2296	sz2	Mt 9:33	igazolt	0	tárgy nélkül áll; Mt 9:8 és 15:31 között az egyetlen
+11	thj-02712	747	G5040	sz2	1Ján 3:18	igazolt	0	megszólítás; 3:7 és 4:4 között az egyetlen
+12	thj-01249	470	G2462	sz2	Jel 6:8	igazolt	0	ἵππος χλωρός; a 6:5-öt a „4ff” már lefedi
+13	thj-01063	424	G2192	sz25	ApCsel 23:18	igazolt	0	ἔχοντά τι λαλῆσαί σοι; λαλῆσαι ἔχω mellett csak itt (Ján 8:26 λαλεῖν)
+14	thj-00769	365	G1510	sz17	Mk 10:32	igazolt	0	ἦν προάγων az ÚSZ-ben csak itt
+15	thj-01742	572	G3588	sz18	Ján 7:16	igazolt	0	ἡ ἐμὴ διδαχή az ÚSZ-ben csak itt
+16	thj-00296	293	G0518	sz3	Mt 28:10	igazolt	0	személy részes esete (τοῖς ἀδελφοῖς); 28:9 a Rec. tétel, 28:11 máshol idézve
+17	thj-00316	298	G0591	sz6	2Tim 4:14	igazolt	0	rosszért megfizet; a 4:8 csak a megelőző, elírtnak látszó „4:1” helyén állhat
+18	thj-00224	276	G0321	sz2	ApCsel 21:2	igazolt	0	tengerre szállás; a 21:1 a kiürült zárójel tétele lehet
+19	thj-00733	359	G1453	sz4	Luk 24:34	igazolt	0	szenvedő, ἐκ νεκρῶν nélkül; Ján 2:22 és 21:14 ἐκ νεκρῶν-nal áll
+20	thj-01126	439	G2296	sz2	Luk 1:63	igazolt	0	tárgy nélkül; 2:18, 2:33, 4:22 περί/ἐπί szerkezetű
+21	thj-01223	457	G2440	sz3	Mt 27:35	igazolt	2 (Mk 15:24; Luk 23:34)	ruhák elosztása; a vessző azonos fejezetre utal, ott csak ez van
+22	thj-01774	584	G3666	sz4	Mt 7:26	igazolt	4 (Mt 13:24; Mt 18:23; Mt 22:2; Mt 25:1)	szenvedő, részes esettel; a vessző azonos fejezetre utal, 7:24 párja
+23	thj-00327	300	G0622	sz4	Ján 3:16	igazolt	0	örök veszendőség, szemben az örök élettel; 10:28 előtt csak ez ilyen értelmű
+24	thj-01729	569	G3571	sz2	Mt 12:40	igazolt	0	τρεῖς νύκτας az ÚSZ-ben csak itt
+25	thj-02692	740	G5035	sz2	Jel 2:16	igazolt	0	ἔρχομαί σοι ταχύ; 2:5 (Rec.) és 3:11 között az egyetlen
+26	thj-01951	622	G3936	sz9	Mk 15:39	igazolt	0	ὁ παρεστηκώς; a 15:35 a megelőző, változatjegyzetes tétel lehet
+27	thj-00297	294	G0518	sz3	Mk 16:13	igazolt	0	τοῖς λοιποῖς részes eset; a 16:10 az elírtnak látszó „16:1” helye
+28	thj-02651	731	G4973	sz3	Jel 5:9	igazolt	0	ἀνοῖξαι τὰς σφραγῖδας; 5:5 és 6:1 között az egyetlen
+29	thj-01248	469	G2455	sz8	Ján 18:5	igazolt	0	az áruló Júdás; 18:2ff után az egyetlen
+30	thj-00770	366	G1510	sz17	Mk 14:54	igazolt	0	ἦν συγκαθήμενος az ÚSZ-ben csak itt
+31	thj-02401	708	G4592	sz6	ApCsel 4:30	igazolt	0	γίνεσθαι διὰ τοῦ ὀνόματος; a 4:16 a kiürült zárójel tétele lehet
+32	thj-01242	466	G2446	sz2	Mt 3:13	igazolt	0	a folyó; a 3:6-ot a „5ff” lefedi, 4:15 előtt az egyetlen
+33	thj-02543	719	G4796	sz2	Luk 15:9	igazolt	0	συγχάρητέ μοι, személy részes esete; 15:6 párja
+34	thj-01480	519	G2986	sz4	Jel 19:8	igazolt	0	βύσσινον λαμπρόν az ÚSZ-ben csak itt
+35	thj-02624	729	G4930	sz2	Mt 13:49	igazolt	0	ἐν τῇ συντελείᾳ τοῦ αἰῶνος; 13:40 és 24:3 között az egyetlen
+36	thj-01193	456	G2400	sz2	Luk 2:25	igazolt	5 (Luk 5:12; Luk 5:18; Luk 7:12; Luk 7:37; Luk 8:41)	καὶ ἰδού új személlyel; a vessző azonos fejezetre utal, ott elbeszélésben csak ez van
+37	thj-00451	326	G0906	sz3	Ján 8:59	igazolt	0	λίθους βάλωσιν ἐπ᾽ αὐτόν; 8:7 mellett az egyetlen
+38	thj-02076	652	G4127	sz4	Jel 9:20	igazolt	0	Isten csapásai; 9:18 és 11:6 között az egyetlen
+39	thj-01830	597	G3772	sz7	Mt 18:19	igazolt	0	τοῦ πατρός μου τοῦ ἐν οὐρανοῖς; a 18:18 nem ilyen szerkezet
+40	thj-02699	745	G5037	sz5	ApCsel 21:37	nem_eldontheto	2 (ApCsel 21:30; ApCsel 21:31)	mondatkapcsoló τε, de 21:30 és (kritikai szövegben) 21:31 ugyanúgy illik
+41	thj-01741	571	G3588	sz18	Ján 17:17	igazolt	0	ὁ λόγος ὁ σός az ÚSZ-ben csak itt
+42	thj-01807	595	G3752	sz4	1Kor 15:54	igazolt	1 (1Kor 16:2)	ὅταν … τότε; a 16:2-ben ἵνα μή után, más fejezet, gyengébb
+43	thj-01279	474	G2556	sz4	Róm 3:8	igazolt	0	ποιήσωμεν τὰ κακά; τὰ κακά ποιεῖν az ÚSZ-ben csak itt
+44	thj-01766	580	G3650	sz2	ApCsel 28:30	igazolt	0	διετίαν ὅλην az ÚSZ-ben csak itt
+45	thj-00997	410	G2048	sz3	Luk 9:12	igazolt	1 (Luk 13:35)	ἐν ἐρήμῳ τόπῳ; a 13:35 csak TR/Byz, házról szól, más fejezet
+46	thj-01765	579	G3650	sz2	ApCsel 21:31	igazolt	0	ὅλη συγχύννεται Ἰερουσαλήμ, névelőtlen; az ÚSZ-ben csak itt
+47	thj-01767	581	G3650	sz2	Mt 4:24	igazolt	0	ὅλην τὴν Συρίαν az ÚSZ-ben csak itt
+48	thj-02743	754	G5083	sz3	ApCsel 12:6	igazolt	0	ἐτήρουν τὴν φυλακήν: dolog a tárgy, tulajdonképpeni őrzés
+49	thj-00304	297	G0565	sz4	Mk 6:37	nem_eldontheto	1 (Mk 6:36)	ἀπελθόντες ἀγοράσωμεν illik, de 6:36 ἀπελθόντες … ἀγοράσωσιν ugyanúgy
+50	thj-00752	360	G1484	sz5	ApCsel 24:10	nem_eldontheto	1 (ApCsel 24:17)	egyes szám, zsidó nép; a 24:17 τὸ ἔθνος μου ugyanúgy illik
+51	thj-01896	610	G3854	sz2	ApCsel 10:33	igazolt	0	önállóan, bővítmény nélkül; 10:32 és 11:23 között az egyetlen
+52	thj-01468	517	G2976	sz3	Ján 11:43	nem_eldontheto	3 (Ján 11:5; Ján 11:11; Ján 11:14)	ugyanaz a Lázár, de 11:5, 11:11 és 11:14 ugyanúgy illik
+53	thj-00096	266	G0129	sz11	1Kor 11:27	igazolt	0	τοῦ αἵματος τοῦ κυρίου az ÚSZ-ben csak itt
+54	thj-00524	335	G1039	sz2	Jel 18:16	igazolt	0	περιβεβλημένη βύσσινον; 18:12 és 19:8 között az egyetlen
+55	thj-02694	741	G5037	sz4	ApCsel 23:24	igazolt	1 (ApCsel 23:28)	κτήνη τε παραστῆσαι a parancs részét fűzi; 23:28 új mondat, 23:35 csak TR/Byz
+56	thj-01771	583	G3664	sz3	Jel 9:19	igazolt	0	ὅμοιαι ὄφεσιν, alakra, részes esettel; 9:10 és 11:1 között az egyetlen
+57	thj-01764	578	G3641	sz2	ApCsel 15:2	igazolt	0	στάσεως … οὐκ ὀλίγης az ÚSZ-ben csak itt
+58	thj-02026	642	G4071	sz2	Mk 4:32	igazolt	0	τὰ πετεινὰ τοῦ οὐρανοῦ; 4:4 és Luk 8:5 között az egyetlen
+59	thj-01006	412	G2078	sz5	Jel 1:17	igazolt	0	ὁ πρῶτος καὶ ὁ ἔσχατος; 1:11 és 2:8 között az egyetlen
+60	thj-00115	267	G0142	sz14	Mk 4:25	igazolt	0	ἀρθήσεται ἀπ᾽ αὐτοῦ; a 4:15 a kiürült zárójel tétele lehet
+61	thj-00865	384	G1722	sz27	Ef 2:21	igazolt	0	αὔξει … ἐν κυρίῳ az ÚSZ-ben csak itt
+62	thj-01360	487	G2723	sz3	Luk 23:10	igazolt	0	κατηγοροῦντες αὐτοῦ, bíró előtt; a 23:14 κατ᾽ αὐτοῦ szerkezetű
+63	thj-01598	553	G3175	sz2	Jel 18:23	igazolt	0	οἱ μεγιστᾶνες τῆς γῆς az ÚSZ-ben csak itt
+64	thj-02700	746	G5037	sz5	ApCsel 27:43	igazolt	1 (ApCsel 28:2)	ἐκέλευσέν τε mondatot fűz; 27:29 után a fejezetben az egyetlen
+65	thj-01810	596	G3753	sz3	Luk 6:13	igazolt	1 (Luk 15:30)	ὅτε ἐγένετο, kijelentő aoristos; a 6:3 a kiürült zárójel tétele lehet
+66	thj-00753	361	G1484	sz6	Mt 6:32	nem_eldontheto	5 (Mt 10:5; Mt 10:18; Mt 12:18; Mt 12:21; Mt 20:19)	pogányok értelmében illik, de sok más máté-hely ugyanígy; a szakasz nem dönt

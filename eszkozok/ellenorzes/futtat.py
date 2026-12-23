@@ -22,7 +22,8 @@ D8 (--valtozott + --diff-alap/--diff-fej modban): a HIBA csak a diff altal
 HOZZAADOTT/MODOSITOTT sorokra vonatkozik -- egy szabaly regi (a PR altal
 nem erintett) talalata csak JELENTES. Kivetel a SZ.FAJLSZINTU_SZABALYOK
 (E4, E5, E6, E7, E16, E19, E20, E25, E26, E27, E28, E29, E30, E31): ezeknel a talalat nem egy konkret uj sorhoz kotheto,
-tehat mindig a sajat szintjukon jelentkeznek. Ha --diff-alap/--diff-fej
+tehat mindig a sajat szintjukon jelentkeznek. Az E20 "uj tanulmanyban kotelezo"
+szakaszat (4/b.) csak diff-refekkel, a diffben uj tanulmanytol keri. Ha --diff-alap/--diff-fej
 hianyzik --valtozott modban is, a regi (D8 elotti) viselkedes ervenyesul:
 a talalat fajlszinten a sajat szintjen jelentkezik -- ezt CI.2 mindig
 diff-refekkel hivja, csak a helyi, kezi futtatashoz marad tartalek.
@@ -439,6 +440,15 @@ def fut(valtozott_fajlok, teljes, diff_alap=None, diff_fej=None, pr_cim='', comm
         else:
             nyers[nev] = fv(fajlok_a_szabalyoknak)
 
+    # E20 (F75 TL1.1): a 4/b. szakasz csak a diffben uj tanulmanytol kotelezo; git-hiba nem mehet at nema modon
+    tanulmanyok = [f for f in valtozott_fajlok if SZ.tanulmany_fajl_e(f)]
+    if not teljes and diff_alap and diff_fej and tanulmanyok:
+        ujak = SZ.e20_uj_tanulmanyok(diff_alap, diff_fej)
+        nyers['E20'] = SZ.e20_kotelezo_szakaszok(valtozott_fajlok, ujak or ())
+        if ujak is None:
+            nyers['E20'].append(SZ.Talalat('E20', SZ.SZINT['E20'], tanulmanyok[0], 0,
+                                           'Az új tanulmányok nem állapíthatók meg (git-hiba: %s..%s).'
+                                           % (diff_alap, diff_fej)))
     nyers['E5'] = SZ.e5_tartalomvesztes_or(diff_alap, diff_fej, commit_uzenet)
     # E26 (F30): veglegesszam az agon; push-esemenynel (main) nem ertelmezett
     # F0.71: a helyorzo-utkozes a main hegyevel (helyben is) es -- CI-ben, E26_PR_SZAM + GH_TOKEN mellett -- a tobbi nyitott PR-ral
