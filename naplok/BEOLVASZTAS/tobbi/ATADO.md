@@ -22,15 +22,19 @@ jelzésére, a KI23.9 és a #1450 beolvasztása után. Számok: `MERES.md`, `SOR
 2. `mert_tanuk_sor.tsv` utolsó sora az `eszkozok/beolvaszto/mert_tanuk.tsv` végére, **csak ha a #1450 már bent van** (nélküle a beolvasztó nem töltődik be).
 3. Az LSJ-cellákkal együtt az `adat/lsj_forras_javitas.tsv` is változik, különben az `lsj` tábla nem épül fel (`modul_hash`): a 652 sor marad, `modul_hash` = `e3b0c44298fc1c14`.
    A 255 beírt sor javítósorának sorsát (törlés vagy új hash) ugyanígy, száraz próbával kell eldönteni; ezt még nem mértem.
-4. Az `eszkozok/azonossag/naplo.py` ma a kiürített cellát hibának méri (angol 0/652): kis ág kell bele; a fájl nincs az írható körben.
-5. A KH beírása előtt a `eszkozok/karoli_kh_mek.py` bemenete a nyers HunKar-másolat legyen; a rövidített táblán a tesztjéből 4 bukik.
+4. Az `eszkozok/azonossag/naplo.py` ma a kiürített cellát hibának méri (angol 0/652): kis ág kell bele (1. döntés).
+5. A KH beírása előtt a `eszkozok/karoli_kh_mek.py` bemenete a nyers HunKar-másolat legyen (2. döntés); a rövidített táblán a tesztjéből 4 bukik.
 6. Napló, négy szám, tesztek, minőségőr, egy független Opus-kör, gyors kapu; utána KÉSZ a kapitánynak.
 
-## Nyitott kérdés a kapitánynál
+## Kapitányi döntések (local_46bec7a6, 2026-12-23), mindhárom a javaslat szerint
 
-- a `karoli_kh_mek.py` bemenete (javaslat: nyers másolat), és az `azonossag/naplo.py` üres-cella ága: mindkettő hatókörbővítés;
-- a tanú nélküli sorok (145 LXX-szó, 104 LSJ-sor) javítósora maradjon-e (javaslat: igen, különben visszatér a hibás címke vagy a pótszöveg);
-- a `sajat_sornaplo` közös formája a #1450-ben még nem volt bent; a `sornaplo.py` ahhoz igazítandó.
+1. **`eszkozok/azonossag/naplo.py` írható**, csak a kiürített cella ágára, saját teszttel: a teszt bukjon, ha egy nem kiürítésre szánt cella üres.
+2. **`eszkozok/karoli_kh_mek.py`:** a bemenete a HunKar-tábla nyers másolata legyen; előtte-utána mért sorszámmal, ítélet nem veszhet el.
+3. **A tanú nélküli 145 LXX-szó és 104 LSJ-sor javítósora marad**, név szerint nyitottként; igazoltnak sehol ne számítson.
+
+A két fájlt a kapitány veszi fel a KI23.3 írható körébe a tervtáblában. A beírást friss utód viszi, a KI23.9 és a #1450 beolvadása után; a kapitány indítja.
+
+Marad az utódra: a `sornaplo.py` igazítása a `sajat_sornaplo` közös formájához, ha a #1450-ben megjelent (a `82cb975c0` fejben még nem volt).
 
 ## Név szerint nyitott
 
