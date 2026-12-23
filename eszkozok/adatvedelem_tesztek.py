@@ -3,8 +3,9 @@
 """Az adatjavítások védelme a CI-ben (F241): a beolvasztó tesztje és utómérése, a versmegfeleltetés-javítás és az
 elszámolás tesztje.
 
-Ami a fában megvan, lefut, és a hibája buktat. Ami még nincs a fában (gyűjtőágon vagy nyitott PR-on áll), azt a futás
-név szerint kiírja; amint a fájl megjelenik, külön lépés nélkül fut és buktat."""
+Ami a fában megvan, lefut, és a hibája buktat. A mainen már meglévő védő tesztek és a beolvasztó kötelezők: hiányuk
+(törlés, átnevezés) bukás. Hiányozni csak a `FUGGO` listán név szerint álló, még be nem olvadt tétel és a beolvasztási
+napló hiányozhat; ezeket a futás kiírja, és amint megjelennek, külön lépés nélkül futnak és buktatnak."""
 import argparse
 import glob
 import os
@@ -19,8 +20,15 @@ if hasattr(sys.stderr, 'reconfigure'):
 TESZTEK = ('eszkozok/beolvaszto/teszt_beolvaszto.py',
            'eszkozok/teszt_versmegf_javitas.py',
            'eszkozok/elszamolas/teszt_elszamolas.py')
+FUGGO = ('eszkozok/elszamolas/teszt_elszamolas.py',)        # még be nem olvadt: hiányozhat; beolvadás után innen törlendő
 BEOLVASZTO = 'eszkozok/beolvaszto/beolvaszt.py'
 NAPLOK = 'naplok/BEOLVASZTAS/*/naplo.tsv'      # a `beolvaszt.szabvanyos_naplok` helye
+
+
+def kotelezo_hiany(gyoker):
+    """A hiányzó kötelező fájlok listája."""
+    kotelezo = [t for t in TESZTEK if t not in FUGGO] + [BEOLVASZTO]
+    return [t for t in kotelezo if not os.path.isfile(os.path.join(gyoker, t))]
 
 
 def lepesek(gyoker):
@@ -47,9 +55,13 @@ def main(argv=None):
     ap.add_argument('--gyoker', default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     gyoker = os.path.abspath(ap.parse_args(argv).gyoker)
     fut, hianyzik = lepesek(gyoker)
+    kotelezo = kotelezo_hiany(gyoker)
     for h in hianyzik:
-        print('HIÁNYZIK (még nincs a fában, nem futott): %s' % h)
-    bukott = []
+        if h in kotelezo or h == 'utómérés: %s' % BEOLVASZTO:
+            print('HIÁNYZIK a kötelező fájl (bukás): %s' % h)
+        else:
+            print('HIÁNYZIK (még nincs a fában, nem futott): %s' % h)
+    bukott = ['hiányzó kötelező fájl: %s' % t for t in kotelezo]
     for felirat, parancs in fut:
         print('== %s' % felirat, flush=True)
         if subprocess.run([sys.executable] + parancs, cwd=gyoker).returncode != 0:

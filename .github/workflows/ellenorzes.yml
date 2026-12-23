@@ -631,8 +631,8 @@ jobs:
           python eszkozok/tesztek/test_keret_meres.py
           # F241-KU14.1 (D54): a Workflow taskonkenti jovahagyasa (hook, szkript Node-ban, a vegrehajtas mezo)
           python eszkozok/teszt_workflow_szetosztas.py
-      # F241: az adatjavitasok vedelme (beolvaszto teszt + utomeres, versmegfeleltetes, elszamolas). A meg nem a faban
-      # levo fajlt a futas nev szerint kiirja; amint megjelenik, fut es bukhat.
+      # F241: az adatjavitasok vedelme (beolvaszto teszt + utomeres, versmegfeleltetes, elszamolas). A kotelezo fajl
+      # hianya bukas; a meg be nem olvadt tetelt a futas nev szerint kiirja, es amint megjelenik, fut es bukhat.
       - name: F241 adatvedelem tesztek
         run: |
           python eszkozok/teszt_adatvedelem_tesztek.py

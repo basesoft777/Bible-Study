@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Az `adatvedelem_tesztek.py` tesztje: hiányzó fájl nem buktat és név szerint kiíródik; a megjelenő fájl fut és buktat."""
+"""Az `adatvedelem_tesztek.py` tesztje: hiányzó kötelező fájl buktat; a függő tétel hiánya nem buktat, de név szerint
+kiíródik; a megjelenő fájl fut és buktat."""
 import io
 import os
 import sys
@@ -24,6 +25,12 @@ def ir(g, rel, szoveg):
         f.write(szoveg)
 
 
+def kotelezok(g):
+    """A kötelező fájlok zöld csonkjai."""
+    for t in A.TESZTEK[:2] + (A.BEOLVASZTO,):
+        ir(g, t, 'raise SystemExit(0)\n')
+
+
 class AdatvedelemTeszt(unittest.TestCase):
     def fut(self, g):
         ki = io.StringIO()
@@ -31,16 +38,27 @@ class AdatvedelemTeszt(unittest.TestCase):
             kod = A.main(['--gyoker', g])
         return kod, ki.getvalue()
 
-    def test_hianyzo_nem_buktat_de_kiirodik(self):
+    def test_fuggo_hianya_nem_buktat_de_kiirodik(self):
         with tempfile.TemporaryDirectory() as g:
+            kotelezok(g)
             kod, ki = self.fut(g)
             self.assertEqual(kod, 0, ki)
-            for t in A.TESZTEK + (A.BEOLVASZTO,):
-                self.assertIn('HIÁNYZIK', ki)
-                self.assertIn(t, ki)
+            self.assertIn('HIÁNYZIK (még nincs a fában, nem futott): %s' % A.TESZTEK[2], ki)
+            self.assertIn('nincs beolvasztási napló', ki)
+
+    def test_kotelezo_hianya_buktat(self):
+        for t in ('eszkozok/beolvaszto/teszt_beolvaszto.py', 'eszkozok/teszt_versmegf_javitas.py',
+                  'eszkozok/beolvaszto/beolvaszt.py'):
+            with tempfile.TemporaryDirectory() as g:
+                kotelezok(g)
+                os.remove(os.path.join(g, *t.split('/')))
+                kod, ki = self.fut(g)
+                self.assertEqual(kod, 1, (t, ki))
+                self.assertIn('BUKOTT: hiányzó kötelező fájl: %s' % t, ki)
 
     def test_megjeleno_teszt_fut_es_buktat(self):
         with tempfile.TemporaryDirectory() as g:
+            kotelezok(g)
             ir(g, A.TESZTEK[2], 'raise SystemExit(0)\n')
             self.assertEqual(self.fut(g)[0], 0)
             ir(g, A.TESZTEK[2], 'raise SystemExit(3)\n')
@@ -50,6 +68,7 @@ class AdatvedelemTeszt(unittest.TestCase):
 
     def test_utomeres_naplonkent_fut_es_buktat(self):
         with tempfile.TemporaryDirectory() as g:
+            kotelezok(g)
             ir(g, A.BEOLVASZTO, "import sys\nraise SystemExit(1 if sys.argv[1:] == ['utomeres', "
                                 "'naplok/BEOLVASZTAS/rossz/naplo.tsv'] else 0)\n")
             kod, ki = self.fut(g)
