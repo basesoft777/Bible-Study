@@ -758,7 +758,7 @@ def versmegf():
 
     r = subprocess.run(['git', '-C', GYOKER, '-c', 'core.quotepath=off', 'grep', '-n', '-E',
                         'versmegfeleltetes_javitas|versmegf_javitas|VERSMEGF_JAVITAS', '--', 'eszkozok', 'adat',
-                        'konkordancia', 'naplok/*.py', '.github'], capture_output=True, text=True, encoding='utf-8')
+                        'konkordancia', 'naplok/*.py', '.github', ':!naplok/BEOLVASZTAS/tobbi'], capture_output=True, text=True, encoding='utf-8')
     helyek = []
     for s in r.stdout.split('\n'):
         if s:
