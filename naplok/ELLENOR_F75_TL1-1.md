@@ -23,7 +23,7 @@ A munkafa HEAD-je `29eea0588` (a main behozása a vizsgált commit fölött). A 
 | CI-egyezés | OK | – | `push_elott.py --ci-egyezes`: RENDBEN |
 | CI-jelentés | NEM ELLENŐRIZHETŐ | – | az ág nincs a távoli repóban (`git ls-remote`: üres), PR és CI-futás nincs |
 | Terv 3.: sablonból jövő lista, jel a 4/b. címsorában, `TÖRLÉS-SZÁNDÉKOS:` sor | OK | `2_PaRDeS_bovitett_sablon.md:206` | mind teljesül. A jel véletlen törlését az `E20ElesTeszt` elkapja |
-| Döntés helye, helyőrző | OK | `dontesek/uj/f75-tl1-1.md` | DT-F75x a terv kiosztása szerint; az `origin/main`-en nincs ütköző `DT-F75x` |
+| Döntés helye, helyőrző | OK | `dontesek/uj/f75-tl1-1.md` | DT1245 a terv kiosztása szerint; az `origin/main`-en nincs ütköző `DT1245` |
 | code-review (medium) | OK (lefutott) | – | 2 lelet, mindkettőt saját próbával igazoltam: ez az (1) és a (2) |
 | A1–A6 | nem érintett | – | a diffben nincs tanulmány-, adat- vagy lapszöveg |
 | Lista 1.: törölt sorok | OK | – | `--numstat`: 7 törölt sor (`futtat.py` 1, `szabalyok.py` 5, sablon 1), mind helyben módosított sor |
