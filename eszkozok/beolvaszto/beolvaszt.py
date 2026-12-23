@@ -2034,9 +2034,11 @@ def _tilto_szoveg(t, azonok):
         ', '.join(azonok), t['tabla'], t['kulcs'], t['mezo'], t['regi'], t['uj'], t['ok'], t['forras'], t['_sor'])
 
 
-def tilto_hibak(gyoker, naplosorok=()):
-    """A tiltólista-kapu hibái a mai táblákra; `naplosorok`: a vissza nem játszható naplók sorai, a saját tartalmuk szerint."""
+def tilto_hibak(gyoker, tablak, naplosorok=()):
+    """A tiltólista-kapu hibái a mért láncok tábláira (`tablak`), a mai tartalmukon, bármelyik lánc írta; `naplosorok`: a vissza
+    nem játszható naplók sorai, a saját tartalmuk szerint. A lista épsége mindig kell."""
     sorok, hiba = tiltolista(gyoker)
+    sorok = [t for t in sorok if t['tabla'] in tablak]
     ki = ['tiltólista: %s' % hiba] if hiba else []
     try:
         talalat = [(t, azonok) for t, _helyek, azonok in tilto_talalatok(gyoker, sorok, Tablak(gyoker))]
@@ -2752,7 +2754,8 @@ def utomeres(gyoker, naplo_utak):
         except Hiba as e2:
             return szamok, hibak + [str(e2)], nevek, {}
     jegyzek = Jegyzek.betolt(gyoker)
-    tiltott = tilto_hibak(gyoker, [s for n in naplok for s in n.sorok] if allapot is None else ())
+    tiltott = tilto_hibak(gyoker, set(nevek).union(*(n.tablak() for n in naplok)),
+                          [s for n in naplok for s in n.sorok] if allapot is None else ())
     szamok['tiltott'] = len(tiltott)
     hibak = tiltott + hibak                         # elöl: a kimenet a tiltólista minden sorát kiírja
     for x in getattr(allapot, 'allapotok', [allapot] if allapot else []):

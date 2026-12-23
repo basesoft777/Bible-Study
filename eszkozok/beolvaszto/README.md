@@ -169,7 +169,7 @@ A minőségőr M5 próbája (`eszkozok/minoseg/minoseg.py`) a rögzített napló
 - Az egyezést a cella nyers (a `bdb_pr` napló alapján álló) és végső szövegének nettó eltérése adja, a nyers szöveg helyein; nem számít az azonosító, a sorok száma és sorrendje, a láncolt csere, az átírt szomszéd és az új alak pontozása.
 - Tiltott „[…]” jel a szomszéd szó vagy írásjel másik oldalára téve is bukik.
 - A lista sorának `regi` alakja a nyers szövegben keresendő; ha ott nem áll, a sor nem mérhető, és a kapu bukik. Környezet nélkül a sor a cella minden azonos helyére szól. Ha ugyanaz a csere a cella egy másik helyén jogos, a `regi` és az `uj` mezőbe a tiltott hely nyers szomszéd szavai is kellenek.
-- Vissza nem játszható naplónál a sorok saját tartalma is számít.
+- Az `utomeres` a mért láncok tábláira szóló listasorokat méri, bármelyik lánc írta a cellát. Vissza nem játszható naplónál a sorok saját tartalma is számít.
 - A minőségőr a tiltólistát nem tekinti naplónak: a rajta álló sor nem engedi meg a cella átírását.
 - Az `ellentmondas.tsv` nem tiltólista, hanem mérés (a Sefaria a régi alakot írja). A 40 sorából 32 él: ezeknél a vers az új alakot igazolja. 8 a tiltólistán áll, és nem él (`scope=ellentmondas.tsv | forras=nyelv, Strong, regi, uj szerint a naplo.tsv élő cseréivel és az elutasitott_cserek.tsv-vel összevetve, 49b52832d | ts=2026-12-23`). Az `azon` oszlopa korábbi számozású.
 
