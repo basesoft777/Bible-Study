@@ -38,11 +38,11 @@ A 16 menetes tanulmányban ezt a saját menet végzi el. A hét további tanulm�
 | Task | Tanulmány | Függ |
 |---|---|---|
 | TM5.1 | `genezis/1Moz_3v1-6_bovitett.md`, `genezis/1Moz_3v7-24_bovitett.md`, `genezis/1Moz_12v1-20_bovitett.md` | TG1.1 |
-| TM5.2 | `genezis/1Moz_7v1-24_bovitett.md`, `genezis/1Moz_8v1-22_bovitett.md`, `ujszovetseg/1Thessz_5v23_bovitett.md`, `ujszovetseg/Rom_8v10_bovitett.md` | TL1.1 |
+| TM5.2 | `genezis/1Moz_7v1-24_bovitett.md`, `genezis/1Moz_8v1-22_bovitett.md`, `ujszovetseg/1Thessz_5v23_bovitett.md`, `ujszovetseg/Rom_8v10_bovitett.md` | TG1.1 |
 
-Írható: a tanulmányok, a `naplok/TANULMANY_JAVITAS_TM5-<n>.md`, a `dontesek/uj/<ágnév>.md`; az ellenőr jelentése `naplok/ELLENOR_F75_TM5-<n>.md`. Opus, medium, felhő.
+Írható: a tanulmányok, a `naplok/TANULMANY_JAVITAS_TM5-<n>.md`, a `dontesek/uj/<ágnév>.md`; az ellenőr jelentése `naplok/ELLENOR_F75_TM5-<n>.md`. Opus, medium, felhő. Döntésbetű: TM5.1 `za`, TM5.2 `zb`.
 
-A **TG2.1** a 2. sablonból kiveszi az Alkalmazás pontot és a tanítói keresés módszerét, a `PaRDeS_gyorsreferencia.md` megfelelő helyeit is, és a „Vitatott pontok jelzése” ponthoz beírja a 3. szabályt. A tanítói lista archiválása és a 4. sablon hivatkozása a TG2.1 naplójába kerül, utófeladatként.
+A **TG2.1** a 2. sablonból kiveszi az Alkalmazás pontot és a tanítói keresés módszerét, a `PaRDeS_gyorsreferencia.md` megfelelő helyeit is, és a „Vitatott pontok jelzése” ponthoz beírja a 3. szabályt. A tanítói lista archiválása és a 4. sablon hivatkozása a TG2.1 naplójába kerül, utófeladatként. Döntésbetűje `d`: a terv „b” betűje a #74 briefjében már foglalt (E26).
 
 ## A menetek indításakor kötelező kiegészítés
 
@@ -66,7 +66,8 @@ Az indító prompt erre a szakaszra mutasson.
 
 ## Folyamatban
 
-- **TL1.1** (`claude/f75-tl1-1`, fej `4a014170c`): a kód kész, a kapitány átnézte; független ellenőr fut, a jelentése a `naplok/ELLENOR_F75_TL1-1.md`-be kerül. A TG1.1 ugyanannál a gazdánál helyben kész (`claude/f75-tg1-1`), a TL1.1 merge-ére vár.
+- **A TL1.1 és a TG1.1 bent van** (#1470, #1471; ellenőri jelentés: `naplok/ELLENOR_F75_TL1-1.md`, `naplok/ELLENOR_F75_TG1-1.md`). A regiszter 1660 → 1663 hivatkozás: régi nem veszett el, a három új (1Móz 3:1, 3:10, 3:11) helyes; a 2. kapitány elfogadta.
+- **A TZ1 listájára:** az E8 mintáin kívül 17 régi versalak maradt a tanulmányokban („1Mózes N” 5, „Gen N:N” 12 helyen); a tételes lista az `ELLENOR_F75_TG1-1.md` 2. kérdésénél.
 - A helyi gazdabriefek a session-jegyzetmappában: `BRIEF_TL1-TG1.md`; a TD1.1, a TD2.1 és a TK1.1 lezárult.
 - Ötórás keret: 80% fölött nincs új indítás.
 
@@ -77,6 +78,6 @@ Az indító prompt erre a szakaszra mutasson.
 3. Az utód első dolga a szerkesztőtől kérni az indítási szót a saját sessionjében, mert az app csak így enged új menetet indítani.
 4. Az előd sessionjét, munkafáit és a gazdákét az utód nem archiválja és nem takarítja a szerkesztő szava nélkül.
 
-**A következő lépések sorrendje:** TL1.1 beolvasztása (ellenőr RENDBEN, zöld CI) → TG1.1 push, PR, ellenőr, merge. A TL1.1 után azonnal indítható, legfeljebb négy felhős egyszerre: TM1.1, TM1.2, TM1.4, TM1.5, TM1.3, TG2.1, TM5.2; helyben (legfeljebb kettő): TM4.1. A TG1.1 után: TM2.1–TM2.7, TM5.1 a felhőben, TM3.1–TM3.3 helyben. Végül az ellenőrkörök és a TZ1.
+**A következő lépések sorrendje:** a szerkesztő indítási szava után a felhőben, legfeljebb négy egyszerre: TM1.1, TM1.2, TM1.4, TM1.5, TM1.3, TG2.1, TM2.1–TM2.7, TM5.1, TM5.2; helyben, legfeljebb kettő: TM4.1, TM3.1–TM3.3. Végül az ellenőrkörök és a TZ1.
 
 **Tanulság:** a kapu és a push két külön hívás; a kapu kimenetét szűrő csővezeték elnyeli a kilépési kódot.
