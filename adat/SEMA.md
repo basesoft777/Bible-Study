@@ -1462,7 +1462,7 @@ nincs igazolt javítás. **Megjelenítő és lapgenerátor nem olvassa**; a hiba
 ugyanabban a commitban. Oszlopok: `strong`, `sorszam` (a 2.30 kulcsa), `bdb_id`, `hiba` (`heber_sorrend` | `pe_mem` | `res_dalet` | `atiras`), `szo_sorszam`,
 `elofordulas` (a nyers szöveg szerint), `forras_alak` (a gondozott szövegben álló alak), `javitott_alak` (üres vagy javaslat), `allapot`
 (`jelolt_marad`: nem eldönthető, **nyitott maradék** | `valodi_mem`, `valodi_sorrend`: a forrás alakja helyes), `indok`, `proveniencia`, `tanu`.
-Állapot (F241-KI23.9, 2026-12-23): 19 911 `jelolt_marad`, 2402 `valodi_mem`, 82 `valodi_sorrend`. A `valodi_sorrend` csak akkor áll, ha a hivatkozott vers a TAHOT-ban **egész szavakként** igazolja a forrás rendjét (`naplok/BEOLVASZTAS/bdb_pr/valodi_sorrend_proba.tsv`). A `hiba` itt a visszaállított, igazolatlan cserék osztálya is lehet (`hivatkozas`, összetett ok).
+Állapot (F241-KI23.9, 2026-12-23): 20 000 `jelolt_marad`, 2402 `valodi_mem`, 82 `valodi_sorrend`. A `valodi_sorrend` csak akkor áll, ha a hivatkozott vers a TAHOT-ban **egész szavakként** igazolja a forrás rendjét (`naplok/BEOLVASZTAS/bdb_pr/valodi_sorrend_proba.tsv`). A `hiba` itt a visszaállított, igazolatlan cserék osztálya is lehet (`hivatkozas`, összetett ok).
 
 ### 2.32 `bdb_szakasz_hu.tsv` — a kész magyar BDB-fordítás illesztése a szakaszokhoz (F107, FELADATOK #107, 7. lépés)
 
