@@ -44,6 +44,21 @@ Modell: `claude-opus-5-6` (gazda, felhő; a kért modell Opus 5.6, egyezik)
 
 ## Észrevett, nem javított
 
-- **7. szakasz, két elavult szám:** a H7200-nál 1299 áll, a TAHOT-ban ma 1300 sor (1200 igehely); a H6083-nál 109 áll, ma 110 sor (103 igehely). A többi tíz szám a sorok számával egyezik. `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H7200 | n=1200 | ts=2026-12-23T17:10Z`; `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H6083 | n=103 | ts=2026-12-23T17:11Z`; a sorszám `manual` (szkript, soronként számolva).
+- **7. szakasz, három elavult szám** (H5869, H7200, H6083): a javítókörben javítva, lásd lent. A napló első változata tévesen két elavult számot írt; a többi kilenc szám a szó-előfordulások számával egyezik.
 - **A 3. szakasz Lót-pontja:** Derek Kidner olvasata mellett nincs forrás. Az audit nem jelezte, az irányítás 5. pontja szerint a menet nem ellenőrzi.
-- **2. táblázat, nullázatlan Strong-szám:** `H776` a 13:16 sorában és a 7. szakaszban; a sorokat a menet nem érintette.
+- **Nullázatlan Strong-szám** (`H776`): a javítókörben javítva, lásd lent.
+
+## Javítókör (2026-12-23)
+
+*A független ellenőr 1. köre: ELTÉRÉS, 1 tétel. A 3. kapitány besorolása a PR #1485 kommentjében, három pont; mindhárom javítva.*
+
+| # | Pont | Állapot |
+|---|---|---|
+| 1 | A napló két elavult számot írt, a H5869 kimaradt | javítva: három szám (fent, „Észrevett”) |
+| 2 | A 7. szakasz három elavult száma a tanulmányban | javítva: H5869 886 → 887, H7200 1299 → 1300, H6083 109 → 110 |
+| 3 | Nullázatlan `H776` a 2. táblázatban és a 7. szakaszban | javítva: `H0776`, a két soron három helyen |
+
+- H5869: 827 igehely, 887 szó-előfordulás; `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H5869 | n=827 | ts=2026-12-23T17:33Z`
+- H7200: 1200 igehely, 1300 szó-előfordulás; `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H7200 | n=1200 | ts=2026-12-23T17:33Z`
+- H6083: 103 igehely, 110 szó-előfordulás; `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H6083 | n=103 | ts=2026-12-23T17:33Z`
+- **A megérintett sorokon (brief B8, E13):** a 7. szakasz két sora kiejtést kapott a tanulmány 2. táblázatának átírásából. A három új szám proveniencia-sora a 7. szakasz táblája alatt áll (brief B4).

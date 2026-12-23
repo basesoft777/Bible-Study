@@ -5,7 +5,8 @@
 hatókörének vitájában mindkét oldal megnevezett, forrással igazolt
 magyarázót kapott; az üres visszautalás és a 2Krón 1:9 mint a
 beteljesedés bizonyítéka kikerült; az Alkalmazás rész és a nevesített
-tanítók kikerültek.)*
+tanítók kikerültek. Javítókör: a 7. szakasz három elavult száma
+[H5869, H7200, H6083] a mai lekérdezés szerint; a H0776 négyjegyű.)*
 
 *v3 — 2026.09.04 (Retroaktív 2/f-audit [protokoll v5] elvégezve: a
 study szövegében kétszer [13:10, 13:14] megjelenő שָׂא...עֵינָיו
@@ -63,7 +64,7 @@ A mozgás iránya kettős: Lót *lefelé* (a síkságra, majd Sodoma városáig 
 | 13:10 | מַשְׁקֶה | *mashqé* | H4945 | jól öntözött, bővizű |
 | 13:13 | רָעִ֛ים וְחַטָּאִ֖ים | *ra'ím ve-chattá'ím* | H7451+H2400 | gonoszak és bűnösök |
 | 13:14 | שָׂא נָ֣א עֵינֶ֗יךָ | *sá ná énéchá* | H5375+H5869 | emeld fel most szemeidet |
-| 13:16 | כַּעֲפַ֣ר הָאָ֑רֶץ | *ka-afar ha-árec* | H6083+H776 | mint a föld pora |
+| 13:16 | כַּעֲפַ֣ר הָאָ֑רֶץ | *ka-afar ha-árec* | H6083+H0776 | mint a föld pora |
 | 13:18 | וַיִּֽבֶן־שָׁ֥ם מִזְבֵּ֖חַ | *vajjíven shám mizbéach* | H1129+H4196 | oltárt épített ott |
 
 **13:14-15, tükörfordítás és Károli egymás mellett:**
@@ -163,12 +164,14 @@ A 2/a-2/e technikasor lefutott a study mind a 7 kulcsszó-sorára. A 2/f (rögz�
 | Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
 | קָרָא בְשֵׁם יְהוָה (H7121+H3068) | ✅ | H7121 nincs (primitív gyök); H3068 ← "lenni" közismert, nem hoz új tartalmat | 733 / 6528 | nincs önálló ezen felül | nem releváns | megerősítve |
-| וַיִּשָּׂא...וַיַּרְא (H5375+H5869+H7200) | ✅ | mind primitív gyök/szó, nincs lánc | 656 / 886 / 1299 | ✅ 2/f: szópár teljes-előfordulás ellenőrizve, 60+ közös igehely — túl gyakori idióma, "FIGYELEM" besorolás megerősítve | nem releváns | megerősítve, meglévő |
+| וַיִּשָּׂא...וַיַּרְא / vajissá…vajjár (H5375+H5869+H7200) | ✅ | mind primitív gyök/szó, nincs lánc | 656 / 887 / 1300 | ✅ 2/f: szópár teljes-előfordulás ellenőrizve, 60+ közös igehely — túl gyakori idióma, "FIGYELEM" besorolás megerősítve | nem releváns | megerősítve, meglévő |
 | מַשְׁקֶה / mashqé (H4945) | ✅ | ← "öntözni" triviális | 19 | nincs önálló | nem releváns | megerősítve |
 | רָעִים וְחַטָּאִים (H7451+H2400) | ✅ | H7451←H7489 triviális (l. `1Moz_3v1-6`); H2400 ← "vétkezni" triviális | 662 / 19 | nincs önálló | nem releváns | megerősítve |
 | שָׂא נָא עֵינֶיךָ (H5375+H5869) | ✅ | l. fenti sor | l. fenti sor | l. fenti sor (2/f) | nem releváns | megerősítve |
-| כַּעֲפַר הָאָרֶץ (H6083+H776) | ✅ | H6083 ← "por" denominatív, fordított irány; H776 ← "szilárdnak lenni" (elveszett gyök) | 109 / 2504 | nincs önálló | nem releváns | megerősítve |
+| כַּעֲפַר הָאָרֶץ / ka-afar ha-árec (H6083+H0776) | ✅ | H6083 ← "por" denominatív, fordított irány; H0776 ← "szilárdnak lenni" (elveszett gyök) | 110 / 2504 | nincs önálló | nem releváns | megerősítve |
 | וַיִּבֶן...מִזְבֵּחַ (H1129+H4196) | ✅ | H1129 ← "építeni" triviális; H4196 ← "áldozni" triviális | 376 / 401 | nincs önálló | nem releváns | megerősítve |
+
+*A 2026-12-23-án javított három szám szó-előfordulás, az `n` az igehelyek száma: H5869 887, `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H5869 | n=827 | ts=2026-12-23T17:33Z`; H7200 1300, `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H7200 | n=1200 | ts=2026-12-23T17:33Z`; H6083 110, `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H6083 | n=103 | ts=2026-12-23T17:33Z`.*
 
 **J4-torzítás tisztázva:** a kockázat-riport által jelzett magas ("5523 sosem idézett") szám kizárólag a יהוה (H3068) rendkívüli gyakoriságából adódik — módszertani műtermék, nem tartalmi hiányosság.
 
