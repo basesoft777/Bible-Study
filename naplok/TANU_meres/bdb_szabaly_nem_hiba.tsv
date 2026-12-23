@@ -1,0 +1,20 @@
+# F241 KI22.16 — a két szabály számító soraiból kézzel tévesnek ítélt helyek; az adatmérő `nem_hiba` állapottal hozza, nem számítja.
+# proveniencia: manual (a nyers BDB, a TAHOT és a Sefaria olvasása; claude-opus-5-6: a független ellenőr lelete, a gazda megerősítésével) | ts=2026-12-23
+ok_id	strong	poz	alak	indok
+L12-BETUCSERE	H7680	13	שְׂגָא	valódi arámi címszó (שגא, „nő”); a Sefaria שנא alakja hibás
+L12-BETUCSERE	H7680	76	שׂגא	valódi héber szó (שגא); a Sefaria שנא alakja hibás
+L12-BETUCSERE	H3354	361	וקה	összehasonlító alak (וקה), nem a címszó betűcseréje
+L12-BETUCSERE	H3354	386	וקה	valódi szabeus alak (וקה)
+L12-BETUCSERE	H2421	33	חוא	valódi föníciai alak (חוא)
+L12-BETUCSERE	H6962	13	קוֺט	valódi gyökalak (קוט); a Sefaria קיט szava másik szó
+L12-BETUCSERE	H1518	1005	בִּנְחִרוֺתֶיךָ	jó alak (Jób 41:12: „read בנחרותיך”, orrlyukak); a Sefaria alakja hibás
+L12-BETUCSERE	H0017	209	אבח	a következő szócikk (אִבְחָה) gyöke; a Sefaria אבה szava másik szó
+L12-BETUCSERE	H4058	1160	וּמִדַּ	jó alak (Jób 7:4 ומדד, a rafe a kötés jele); a יִמַּד másik szó
+L12-BETUCSERE	H5705	227	כָּֿא	jó arámi alak (עד־כה/כא, Dán 7:28); a בא másik szó
+L12-BETUCSERE	H5967	12	עֲלַע	valódi arámi címszó (עלע, „borda”); a צלע a héber megfelelője
+L12-BETUCSERE	H6692	23	צוּץ	valódi gyökalak (צוץ), a ציץ mellett áll
+L12-BETUCSERE	H6692	726	צוּץ	valódi gyökalak (צוץ)
+L12-BETUCSERE	H5480	16	סִיךְ	gyökváltozat (סיך), a סוך mellett áll
+L12-BETUCSERE	H5109	13	נוֺבָ֑י	ketív-alak (Neh 10:20 Kt נובי, Qr ניבי)
+BDB-VERSHIV	H5920	29897	2Sam 11:23	valódi idézet: 2Sám 11:23 ונהיה עליהם
+BDB-VERSHIV	H4912	1406	31:10	verstartomány (31:10-31); a Sefaria-pont téves párosítás
