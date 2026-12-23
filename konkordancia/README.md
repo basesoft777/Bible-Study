@@ -66,9 +66,8 @@ a Jób 40 korábbi +5-ös eltolása és a többi fejezethatár-/fejezeten belül
 
 ## `Karoli_versmegfeleltetes.tsv` — Károli↔KJV(↔MT) verskulcs; az `osztaly` és az `igehely_mt` jelentése (F117, DT-F117e)
 
-Generált tábla (`naplok/KAROLI_KK4_tabla_veglegesit.py`; kézzel nem szerkesztendő). Az `osztaly` és az `igehely_mt` együtt olvasandó:
+Generált tábla (`naplok/KAROLI_KK4_tabla_veglegesit.py`; kézzel nem szerkesztendő). **Az üres `igehely_mt` jelentése (F241-KI23.13):** a héber (MT) vers száma **igazoltan azonos** a Károli-számmal. A 23 204 ÓSZ-sorból 20 329 üres, ebből 20 328 igazolt (lista: `naplok/BEOLVASZTAS/versszam/ures_igazolt.tsv`); egyetlen kivétel a Neh 7:68, amelynek üres mezője nyitott. Az összevont verseknél az azonosság csak az első MT-versre áll (`osszevont_versek.tsv`, ugyanott). Az `osztaly` és az `igehely_mt` együtt olvasandó:
 
-- **Az üres `igehely_mt` jelentése (F241-KI23.13):** a héber (MT) vers száma **igazoltan azonos** a Károli-számmal. A 23 204 ÓSZ-sorból 20 329 üres, ebből 20 328 igazolt (lista: `naplok/BEOLVASZTAS/versszam/ures_igazolt.tsv`); egyetlen kivétel a Neh 7:68, amelynek üres mezője nyitott. Az összevont verseknél az azonosság csak az első MT-versre áll (`osszevont_versek.tsv`, ugyanott).
 - `KJV`: a Károli-vers száma a KJV-szám (`igehely_kjv`); az `igehely_mt` üres, tehát az MT-szám is ez.
 - `MT`: a Károli-vers száma az MT-szám (`igehely_mt` = a Károli-szám); az `igehely_kjv` ettől eltérhet.
 - `KEZI`: kézi pár; az `igehely_mt` 1188 sorban kitöltött, 128-ban üres (jelentése fent).
