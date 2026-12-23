@@ -39,7 +39,7 @@ Modell: `claude-opus-5-6` (gazda, felhő; a kért modell Opus 5.6, egyezik)
 ## Észrevett, nem javított
 
 - **7. szakasz, az *ézer kenegdó* sora: „151 / 151”.** Az *ézer* (H5828) száma 21 (a fenti lekérdezés); a 151 csak a *neged* (H5048) szó-előfordulása (`scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H5048 | n=143 | ts=2026-12-23T17:10Z`, 143 igehely, 151 szó). Hibás szám.
-- Ugyanebben a táblában a „Teljes-előfordulás” oszlop szó-előfordulást ad, kivéve a *dávak* (H1692) sorát, ahol 52 igehely áll (54 szó). Több szám eggyel vagy néggyel kisebb a mai lekérdezésnél (H6086: 330, H3808: 5170, H0376: 1664, H1320: 270, H0259: 971 szó; mind `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | ts=2026-12-23T17:10Z`).
+- Ugyanebben a táblában a „Teljes-előfordulás” oszlop szó-előfordulást ad, kivéve a *dávak* (H1692) sorát, ahol 52 igehely áll (54 szó). Több szám 1–4-gyel kisebb a mai lekérdezésnél (H6086: 330, H3808: 5170, H0376: 1664, H1320: 270, H0259: 971 szó; mind `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | ts=2026-12-23T17:10Z`).
 - 7. szakasz, a H6174 sora: az 1Móz 2:9 és a Jel 22:2 LXX-kapcsolata nem ehhez a szóhoz tartozik.
 - **Az *avad*–*sámar* vita egyik oldala több helyen jelzés nélkül áll:** a 2. szakasz megjegyzése („Ez nem véletlen szóhasználat”) és a 4. szakasz Remez-hivatkozása („ami megerősíti a … szentély-párhuzamot”), miközben a Drash ⚠️ (1) nyitva hagyja. Az audit nem jelezte.
 - A Drash ⚠️ (2) „hagyományos olvasat” oldalán fordítások állnak (LXX, Károli), szövegmagyarázó nem; az audit rendben lévőnek ítélte.
@@ -51,3 +51,27 @@ Modell: `claude-opus-5-6` (gazda, felhő; a kért modell Opus 5.6, egyezik)
 
 - A verziósorokon kívül a tanítói lista nevei, az „Alkalmazás és tanítványság”, a „képviselő nem azonosítva” és a „sok kommentátor”: 0 találat (`manual`, szkriptes keresés).
 - `futtat.py` a tanulmányon (alap: a merge-base, `c539d2e42`): 0 HIBA; az E12- és E13-jelentések csak meg nem érintett sorokon állnak.
+
+## Javítókör (2026-12-23)
+
+*Alap: a #1491 PR „Besorolás” kommentje (a 3. kapitány; az 1. ellenőrzés RENDBEN). A fenti „Észrevett, nem javított” lista a kör előtti állapotot mutatja.*
+
+| # | Tétel | Állapot |
+|---|---|---|
+| J1 | 7. szakasz: az *ézer* (H5828) száma; az *echád* (H0259) száma | javítva: 151 → 21, 969 → 971; a H5048 száma (151) maradt; a megérintett két sor kiejtést és négyjegyű Strong-számot kapott |
+| J2 | 4. szakasz, Drash: a Mal 2:14-15 idézete és magyarázata | javítva: a repó Károli-szövege; feltételes alak. Az *echád* a 2:15-ben megvan (két szó-előfordulás), ezért a kulcsszó marad |
+| J3 | 2. és 4. szakasz: az *avad*–*sámar* szentély-olvasat jelzés nélkül | javítva: mindkét helyen „vitatott”, a Drash ⚠️ (1) pontjára mutatva; az „Ez nem véletlen szóhasználat” kikerült |
+| J4 | 4. szakasz, Sod: „a legközvetlenebb, legexplicitebb újszövetségi visszautalás” | javítva: kikerült |
+
+**Mérleg: 4 tétel, 4 javítva.**
+
+Lekérdezések (mind `ts=2026-12-23T17:33Z`):
+
+- `scan H5828`: 21 igehely, 21 szó. `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H5828 | n=21`
+- `scan H5048`: 143 igehely, 151 szó. `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H5048 | n=143`
+- `scan H0259`: 740 igehely, 971 szó. `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H0259 | n=740`
+- `scan H0259 --szakasz "Mal 2:15"`: 1 igehely, 2 szó. `scope=range:Mal 2:15 | forras=TAHOT_kivonat.tsv | strong=H0259 | n=1`
+- `karoli "Mal 2:14"` (n=1), `"Mal 2:15"` (n=2), `"Mt 19:5"` (n=1; a kereszthivatkozása az 1Móz 2:24): `forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv+Karoli_KH_MEK.tsv(MEK 00161)+Karoli_KH_javitott.tsv`
+- A Mal 2:15 feltételes magyarázata: `manual`, a kapitány szövege szerint.
+
+Nem módosítva, mert a besorolásban nem szerepel: a *bászár echád* sorában a H1320 száma 269 (a lekérdezés 270 szót ad); a 4. szakasz Összegzése a házassági egységet „a Szentírás egészén át” normatívnak mondja, a Mal 2:15 feltétele nélkül.
