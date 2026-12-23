@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-23",
-   "commit": "0417867e9"
+   "commit": "eeb100e84"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -87,7 +87,7 @@
   {
    "kulcs": "dt",
    "cimke": "Nyitott döntés",
-   "db": 33
+   "db": 28
   }
  ],
  "sor": [],
@@ -908,56 +908,6 @@
      "🟡"
     ],
     "sor": 971
-   },
-   {
-    "id": "DT1239",
-    "feladat": "#75 TANULMANY_JAVITAS (T0, a DT61 1. esete; TM4.1)",
-    "kerdes": "1Móz 9:1-17: Isten letett hadi íja-e a szivárvány? A Remez (112. sor) és a Sod (120. sor) jelzés nélkül a hadi íj olvasatra épül. Mért: a *kesét* 76 előfordulásából 4 szivárvány, a többi íj; a szakasz harcot nem említ. Talált hiba: a tanulmány Westermannt és Wenhamot a támogatók közé sorolja, Stander (HTS 58/4, 2002) szerint nem fogadják el; ez bármelyik válasz mellett javul. *(forrás: `naplok/TANULMANY_JAVITAS_T0.md` 1. eset)*",
-    "allapot": "nyitott",
-    "jelek": [
-     "🟡"
-    ],
-    "sor": 1169
-   },
-   {
-    "id": "DT1240",
-    "feladat": "#75 TANULMANY_JAVITAS (T0, a DT61 2. esete; TM3.2)",
-    "kerdes": "1Móz 15:6: betudott igazság vagy szövetségi elismerés az „igazságul tulajdoníttatott”? A tanulmány bemutatja a vitát, és kimondja, hogy a hagyományos olvasatot követi; a Peshat „helyettesítő igazságként” kifejezése (72. sor) többet mond a héber szövegnél. A Sod nem erre épül. Mért: a *chásav* és a *cedaká* két versben áll együtt (1Móz 15:6; Zsolt 106:31). *(forrás: `naplok/TANULMANY_JAVITAS_T0.md` 2. eset)*",
-    "allapot": "nyitott",
-    "jelek": [
-     "🟡"
-    ],
-    "sor": 1170
-   },
-   {
-    "id": "DT1241",
-    "feladat": "#75 TANULMANY_JAVITAS (T0, a DT61 3. esete; TM3.1, részben TM3.3)",
-    "kerdes": "1Móz 1:1: bizonyítja-e a *bará* ige a semmiből teremtést? A tanulmány érve („soha” emberi cselekvésre) proveniencia nélküli, és nem áll: a Qal 38 előfordulásának mindig Isten az alanya, a Piél 5 előfordulása viszont emberi munka (Józs 17:15, 17:18; Ez 21:19; 23:47). Az isteni alany azt mutatja, ki teremt, nem azt, hogy miből. A túl tág állítás az 1Móz 1:2–2:3 tanulmány három sorában is áll. *(forrás: `naplok/TANULMANY_JAVITAS_T0.md` 3. eset)*",
-    "allapot": "nyitott",
-    "jelek": [
-     "🟡"
-    ],
-    "sor": 1171
-   },
-   {
-    "id": "DT1242",
-    "feladat": "#75 TANULMANY_JAVITAS (T0, a DT61 4. esete; TM3.3)",
-    "kerdes": "1Móz 1:2–2:3: az uralomra szóló megbízás-e Isten képmása? A tanulmány lexikai érve Middleton mellett dönt, proveniencia nélkül. Mért: a *celem* 17 előfordulásából 10 tárgyi kép, ebből 6 bálvány; a „túlnyomórészt bálványszobor” túlzás, és a királyszobor-párhuzam már Middleton érve, nem új lelet. A Sod nem erre épül. *(forrás: `naplok/TANULMANY_JAVITAS_T0.md` 4. eset)*",
-    "allapot": "nyitott",
-    "jelek": [
-     "🟡"
-    ],
-    "sor": 1172
-   },
-   {
-    "id": "DT1243",
-    "feladat": "#75 TANULMANY_JAVITAS (T0, a DT61 5. esete, tájékoztató; TM1.2)",
-    "kerdes": "1Móz 14: Krisztus jelent-e meg Melkizedekben? A Sod (92. sor) feltételes, és csak előképet feltételez, tehát nem a vita egyik oldalára épül (DT62 b). Talált hiba: a tanulmány Derek Prince-t a krisztofánia képviselőjének mondja, a két megnyitott tanításában viszont nyitva hagyja a kérdést; ez bármelyik válasz mellett javul. *(forrás: `naplok/TANULMANY_JAVITAS_T0.md` 5. eset)*",
-    "allapot": "nyitott",
-    "jelek": [
-     "🟡"
-    ],
-    "sor": 1173
    }
   ],
   "alkalmazasra_var": [
@@ -6845,6 +6795,66 @@
      "🟢"
     ],
     "sor": 1168
+   },
+   {
+    "id": "DT1239",
+    "feladat": "#75 TANULMANY_JAVITAS (T0, a DT61 1. esete; TM4.1)",
+    "kerdes": "1Móz 9:1-17: Isten letett hadi íja-e a szivárvány? A Remez (112. sor) és a Sod (120. sor) jelzés nélkül a hadi íj olvasatra épül. Mért: a *kesét* 76 előfordulásából 4 szivárvány, a többi íj; a szakasz harcot nem említ. Talált hiba: a tanulmány Westermannt és Wenhamot a támogatók közé sorolja, Stander (HTS 58/4, 2002) szerint nem fogadják el; ez bármelyik válasz mellett javul. *(forrás: `naplok/TANULMANY_JAVITAS_T0.md` 1. eset)*",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1169
+   },
+   {
+    "id": "DT1240",
+    "feladat": "#75 TANULMANY_JAVITAS (T0, a DT61 2. esete; TM3.2)",
+    "kerdes": "1Móz 15:6: betudott igazság vagy szövetségi elismerés az „igazságul tulajdoníttatott”? A tanulmány bemutatja a vitát, és kimondja, hogy a hagyományos olvasatot követi; a Peshat „helyettesítő igazságként” kifejezése (72. sor) többet mond a héber szövegnél. A Sod nem erre épül. Mért: a *chásav* és a *cedaká* két versben áll együtt (1Móz 15:6; Zsolt 106:31). *(forrás: `naplok/TANULMANY_JAVITAS_T0.md` 2. eset)*",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1170
+   },
+   {
+    "id": "DT1241",
+    "feladat": "#75 TANULMANY_JAVITAS (T0, a DT61 3. esete; TM3.1, részben TM3.3)",
+    "kerdes": "1Móz 1:1: bizonyítja-e a *bará* ige a semmiből teremtést? A tanulmány érve („soha” emberi cselekvésre) proveniencia nélküli, és nem áll: a Qal 38 előfordulásának mindig Isten az alanya, a Piél 5 előfordulása viszont emberi munka (Józs 17:15, 17:18; Ez 21:19; 23:47). Az isteni alany azt mutatja, ki teremt, nem azt, hogy miből. A túl tág állítás az 1Móz 1:2–2:3 tanulmány három sorában is áll. *(forrás: `naplok/TANULMANY_JAVITAS_T0.md` 3. eset)*",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1171
+   },
+   {
+    "id": "DT1242",
+    "feladat": "#75 TANULMANY_JAVITAS (T0, a DT61 4. esete; TM3.3)",
+    "kerdes": "1Móz 1:2–2:3: az uralomra szóló megbízás-e Isten képmása? A tanulmány lexikai érve Middleton mellett dönt, proveniencia nélkül. Mért: a *celem* 17 előfordulásából 10 tárgyi kép, ebből 6 bálvány; a „túlnyomórészt bálványszobor” túlzás, és a királyszobor-párhuzam már Middleton érve, nem új lelet. A Sod nem erre épül. *(forrás: `naplok/TANULMANY_JAVITAS_T0.md` 4. eset)*",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1172
+   },
+   {
+    "id": "DT1243",
+    "feladat": "#75 TANULMANY_JAVITAS (T0, a DT61 5. esete, tájékoztató; TM1.2)",
+    "kerdes": "1Móz 14: Krisztus jelent-e meg Melkizedekben? A Sod (92. sor) feltételes, és csak előképet feltételez, tehát nem a vita egyik oldalára épül (DT62 b). Talált hiba: a tanulmány Derek Prince-t a krisztofánia képviselőjének mondja, a két megnyitott tanításában viszont nyitva hagyja a kérdést; ez bármelyik válasz mellett javul. *(forrás: `naplok/TANULMANY_JAVITAS_T0.md` 5. eset)*",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1173
+   },
+   {
+    "id": "DT1244",
+    "feladat": "F75: a nevesített tanítók és az Alkalmazás rész kikerül a régi tanulmányokból; ki lehet képviselő",
+    "kerdes": "A lexikonlapon 2026-11-08 óta nincs nevesített tanítói rész (DT643, DT1034); a 23 régi tanulmányból 20-ban még áll, az Alkalmazás és tanítványság rész mind a 23-ban.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1174
    }
   ],
   "javasolt": [],
@@ -9877,6 +9887,18 @@
     "jelek": [],
     "sor": 1166,
     "oszlopszam": 4,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1245",
+    "feladat": "F75 TL1.1: a tanulmány-kapu (E20) és a jelölt blokkok szakasza",
+    "kerdes": "A 2. sablon 4/b. szakaszát (igehelyenkénti jelölt blokkok, DT803) az E20 a meglévő tanulmányoktól is kérte, ezért mind a 23 régi tanulmány minden módosítása megbukott, holott a DT803 szerint régi tanulmány utólag csak kivételesen kap blokkot.",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1175,
+    "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }
   ],

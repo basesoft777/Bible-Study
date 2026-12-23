@@ -203,7 +203,7 @@ kapcsolódásokhoz, anélkül hogy a fő szöveget túlterhelné.
 
 ---
 
-## 4/b. Igehelyenkénti jelölt blokkok *(a motívumcikknek)*
+## 4/b. Igehelyenkénti jelölt blokkok *(a motívumcikknek; új tanulmányban kötelező)*
 
 **Miért.** A tanulmány a szakasz minden versét egyszer és alaposan olvassa, kontextusban; a motívumcikk sok verset olvas, futólag. Amit az alapos olvasás úgyis lát, azt a blokk olyan alakban rögzíti, amelyet a motívumcikk átvehet (F205, DT803). A blokk **jelölt, nem döntés**: a kinyerő csak jelölt-sort ír belőle az `adat/jeloltek.tsv`-be (`dontes=nyitva`, `manual` proveniencia), a döntés a motívum menetében születik. A határt nem a blokk zárja.
 
