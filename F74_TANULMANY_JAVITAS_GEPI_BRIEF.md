@@ -7,11 +7,9 @@ fazis: folyamat
 munka: ertelmezo
 modell: opus
 sav: CONTENT
-allapot: lezarva
+allapot: fut
 ad: a 32 E8-találat (versformátum) 0 a régi tanulmányokban, a próza bájtra azonos az E8-sorokon kívül; a Tanulmány sablon nem hivatkozik az alap sablonra, az alap sablon archívumban
-kovetkezo: nincs
-pr: "#1471, #1493"
-lezarva_osszegzes: a versformátum-hiba 32-ről 0-ra csökkent a 23 régi tanulmányban, az alap sablon archívumba került, a tartalma a Tanulmány sablonban áll; jelentés `naplok/F74_jelentes.md`
+kovetkezo: "Folytatás: TG1.1, TG2.1 (naplok/F75_TERV_2026-12-23.md)"
 olvas: [naplok/TANULMANY_ELLENORZES_utofeladat.md, naplok/TANULMANY_AUDIT.md, eszkozok/ellenorzes/tanulmany_audit.py, eszkozok/ellenorzes/futtat.py, eszkozok/igazolas_migracio.py, archivum/sablonok/1_PaRDeS_alap_sablon.md, sablonok/2_PaRDeS_bovitett_sablon.md, sablonok/PaRDeS_gyorsreferencia.md, sablonok/Javasolt_sablon_kiegeszites_BDB_arnyalat.md, genezis/1Moz_10v1-11v32_bovitett.md, genezis/1Moz_12v1-20_bovitett.md, genezis/1Moz_13v1-18_bovitett.md, genezis/1Moz_15_bovitett.md, genezis/1Moz_16_bovitett.md, genezis/1Moz_1v1_bovitett.md, genezis/1Moz_1v2-2v3_bovitett.md, genezis/1Moz_2v4-7_bovitett.md, genezis/1Moz_2v8-25_bovitett.md, genezis/1Moz_3v1-6_bovitett.md, genezis/1Moz_3v7-24_bovitett.md, genezis/1Moz_4v1-24_bovitett.md, genezis/1Moz_4v25-5v32_bovitett.md]
 ir: [genezis/1Moz_10v1-11v32_bovitett.md, genezis/1Moz_12v1-20_bovitett.md, genezis/1Moz_13v1-18_bovitett.md, genezis/1Moz_15_bovitett.md, genezis/1Moz_16_bovitett.md, genezis/1Moz_1v1_bovitett.md, genezis/1Moz_1v2-2v3_bovitett.md, genezis/1Moz_2v4-7_bovitett.md, genezis/1Moz_2v8-25_bovitett.md, genezis/1Moz_3v1-6_bovitett.md, genezis/1Moz_3v7-24_bovitett.md, genezis/1Moz_4v1-24_bovitett.md, genezis/1Moz_4v25-5v32_bovitett.md, sablonok/2_PaRDeS_bovitett_sablon.md, sablonok/PaRDeS_gyorsreferencia.md, archivum/sablonok/1_PaRDeS_alap_sablon.md, eszkozok/f74_e8_csere.py]
 fugg: [11, 37]
@@ -136,4 +134,3 @@ függne. A fa a zárójelentésben utófeladatként áll.
   briefet csak a kapitány írja.
 - (helyőrző a futáskor: DT-F74a — E8-besorolás vagy ragozás tartalmi kérdése, 3. lépés; DT-F74b — az alap sablon nem hivatkozott
   normatív szabálya, 4. lépés)
-- 2026-12-23, lezárás (TZ1): `naplok/F74_jelentes.md`.
