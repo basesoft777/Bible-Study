@@ -542,56 +542,27 @@ class TiltottFordulat(unittest.TestCase):
 
 
 class Gk18BetuJavitas(unittest.TestCase):
+    """GK-18 (S9c): a BDB betűjavítása (`pe_mem` / `res_dalet`) mindenütt érvényes. A javítás az adatban van
+    (`adat/bdb_szakaszok.tsv`, F241-BDB1): a teljes látható lapon (a kártya, az olvasói pontok, a glosszák) a HAMART-001
+    H0127, H2403 és H2555 hibás forrás-alakja egyszer sem áll, a javított igen."""
+
+    PAROK = (('H0127', 'אֶתמִּֿיהָ', 'אֶת־פִּיהָ'),
+             ('H0127', '׳מְּנֵי', '׳פְּנֵי'),
+             ('H2403', 'תְּכֻמָּ֑ר', 'תְּכֻפָּ֑ר'),
+             ('H2403', '׳כמּר', '׳כפּר'),
+             ('H2555', 'בְּכַמֵּיהֶם', 'בְּכַפֵּיהֶם'),
+             ('H2555', '׳מֹּעַל', '׳פֹּעַל'))
+
     def test_gk18_a_lapon_csak_javitott_bdb_alak_all(self):
-        """GK-18 (S9c): a BDB betűjavítása (B17, `pe_mem` / `res_dalet`) mindenütt érvényes: a motívum héber szavainak
-        javítótábla szerinti forrás-alakja a teljes látható lapon (a kártya, az olvasói pontok, a glosszák) egyszer sem
-        áll, a javított alak igen (a HAMART-001-en a H0127, a H2403 és a H2555 javított alakja). A javítótáblát a teszt
-        a közös javító modulból olvassa (a generátor is onnan)."""
-        import os
         import unicodedata
-        import bdb_rovidites
         import teszt_vaz
-        from lapgen import bemenet
-        from lapgen.bemenet import elofordulas
-        betu = bdb_rovidites.betu_javitasok(os.path.join(kozos.GYOKER, 'adat', 'bdb_forras_javitas.tsv'))
+        lapok = [unicodedata.normalize('NFD', teszt_vaz._lathato_szoveg(a)) for a in MINTALAPOK]
         javitott_db = 0
-        for azonosito in MINTALAPOK:
-            sorok = elofordulas.b03_elofordulasok(bemenet.Bemenet(kozos.GYOKER), MotivumId(azonosito))
-            strongok = {st.kod for s in sorok for st in s.strongok if st.heber}
-            lap = unicodedata.normalize('NFD', teszt_vaz._lathato_szoveg(azonosito))
-            for kod in sorted(strongok):
-                for forras, javitott in (betu.get(kod) or {}).items():
-                    self.assertNotIn(forras, lap, '%s %s' % (azonosito, kod))
-                    javitott_db += lap.count(javitott)
+        for _strong, forras, javitott in self.PAROK:
+            for lap in lapok:
+                self.assertNotIn(unicodedata.normalize('NFD', forras), lap, forras)
+                javitott_db += lap.count(unicodedata.normalize('NFD', javitott))
         self.assertGreater(javitott_db, 0)
-
-
-class ForrasjavitasSorrend(unittest.TestCase):
-    """DT-F218h (1) és a 17. független ellenőrzés E1/E2 tétele: a betűjavítás a rafe-maqqéf feloldása előtt és után
-    is fut. A bemenet a BDB-forrás (`adat/bdb_szakaszok.tsv`) rafés alakja, a javítótábla a valódi tábla."""
-
-    @classmethod
-    def setUpClass(cls):
-        import os
-        import bdb_rovidites as R
-        ut = os.path.join(kozos.GYOKER, 'adat', 'bdb_forras_javitas.tsv')
-        cls.javitasok = (R.atiras_javitasok(ut), R.sorrend_javitasok(ut), R.betu_javitasok(ut))
-
-    def _javit(self, szoveg, strong):
-        import unicodedata
-        return unicodedata.normalize('NFC', K.futam_javit(unicodedata.normalize('NFD', szoveg), strong,
-                                                          self.javitasok))
-
-    def test_a_rafes_alakra_kulcsolt_javitas_a_feloldas_elott(self):
-        """H0127, 4Móz 16:30: a tábla kulcsa a rafés „אֶתמִּֿיהָ”; a javított alak maqqéffal „אֶת־פִּיהָ”."""
-        uj = self._javit('אֶתמִּֿיהָ Num 16:30', 'H0127')
-        self.assertIn('אֶת־פִּיהָ', uj)
-        self.assertNotIn('מִּיהָ', uj)
-
-    def test_a_feloldott_tagra_kulcsolt_javitas_a_feloldas_utan(self):
-        """H4480, Ezsd 9:11: a rafés lánc első tagjára („מִמֶּה”) kulcsol a tábla; a feloldás után javul „מִפֶּה”-re."""
-        uj = self._javit('מִמֶּהאֶֿלמֶּֿה; Psa 144:13', 'H4480')
-        self.assertTrue(uj.startswith('מִפֶּה־אֶל־'), repr(uj))
 
 
 class AtvettTetelek(unittest.TestCase):

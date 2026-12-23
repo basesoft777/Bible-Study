@@ -28,8 +28,7 @@ kiesés bizonyítéka). Az `elavult` sorok nem változnak (nem jelennek meg). A 
 
 A lánc (`--ir`), mint az F240.L7-ben (`bdb_konyvfeloldas_javit.py`):
   1. `konkordancia/BDB_teljes_unabridged.tsv` (az angol jelölő) + csere-napló `naplok/LXXBDB_rokon_kieses_csere.tsv`;
-  2. a vers → jelentés tábla és a javítótábla (`adat/bdb_forras_javitas.tsv`, `hivatkozas` sorok: a TSV ↔ JSON eltérés)
-     nyugalmi pontig felváltva;
+  2. a vers → jelentés tábla (`bdb_vers_jelentes.py`; a szakaszszöveg a gondozott `adat/bdb_szakaszok.tsv`);
   3. `adat/forditasok.tsv` (a magyar jelölő, `forras_hash`); 4. `bdb_jelolt/hu_illeszt.py` → `adat/bdb_szakasz_hu.tsv`.
 
 Futtatás a repó gyökeréből:
@@ -445,18 +444,10 @@ def main():
         f.write('\n'.join(f_sorok))
     naplo_ir(f_sorok)
     import bdb_konyvfeloldas_javit as L7
-    for _kor in range(4):
-        for parancs in (['olvaso_szerver/bdb_vers_jelentes.py', '--ts', L7.VJ_TS], ['bdb_jelolt/forras_javit.py'] + KK.FJ_ARGS):
-            r = subprocess.run([sys.executable, os.path.join(GYOKER, 'eszkozok', parancs[0])] + parancs[1:],
-                               cwd=GYOKER, capture_output=True, text=True, encoding='utf-8')
-            if r.returncode:
-                sys.exit('%s hiba:\n%s' % (parancs[0], r.stderr[-2000:]))
-        e = subprocess.run([sys.executable, os.path.join(GYOKER, 'eszkozok', 'olvaso_szerver/bdb_vers_jelentes.py'), '--ts',
-                            L7.VJ_TS, '--ellenoriz'], cwd=GYOKER, capture_output=True, text=True, encoding='utf-8')
-        if e.returncode == 0:
-            break
-    else:
-        sys.exit('a vers -> jelentés tábla és a javítótábla nem jutott nyugalmi pontra')
+    r = subprocess.run([sys.executable, os.path.join(GYOKER, 'eszkozok', 'olvaso_szerver/bdb_vers_jelentes.py'), '--ts', L7.VJ_TS],
+                       cwd=GYOKER, capture_output=True, text=True, encoding='utf-8')
+    if r.returncode:
+        sys.exit('bdb_vers_jelentes.py hiba:\n%s' % r.stderr[-2000:])
     # a magyar oldal: az angol pár a javított szakasz-nézetből (sz<n>) vagy a TSV-ből (teljes)
     sys.path.insert(0, os.path.join(GYOKER, 'eszkozok', 'bdb_jelolt'))
     import importlib

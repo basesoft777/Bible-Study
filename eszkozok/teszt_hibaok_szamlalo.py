@@ -585,40 +585,30 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
         self.assertEqual(sorted(p.split(':')[0] for p in peldak), ['H0001|1', 'H0003|1'])
 
     def test_heber_sorrend_magyar_atrendez(self):
-        """F241 HEBER-SORREND-MAGYAR-ATRENDEZ: rendben (javított alak áll), beágyazott (héber betűvel határos futam, nem hibaszám), átrendezett (hibaszám)."""
-        fej = 'strong\tsorszam\tforras_alak\tjavitott_alak\thiba\tallapot'
-        jav = os.path.join(HS.ADAT, 'bdb_forras_javitas.tsv')
-        _ir(jav, '\n'.join([
-            '# komment', '# komment 2', fej,
-            'H0001\t1\tאב גד\tגד אב\theber_sorrend\tjavitva',    # rendben: a csere javítja
-            'H0002\t1\tאב גד\tגד אב\theber_sorrend\tjavitva',    # beágyazott: héber betűvel határos
-            'H0003\t1\tאב גד\tגד אב\theber_sorrend\tjavitva',    # átrendezett: egyik alak sem áll
-        ]) + '\n')
+        """F241 HEBER-SORREND-MAGYAR-ATRENDEZ (adaton): az angol futam szavait más sorrendben tartalmazó magyar futam
+        találat; az azonos sorrendű (részfutamként is), az egyszavas és az eltérő szavú nem."""
+        fej = 'strong\tsorszam\tbdb_id\talszocikk\tszakasz\tresz\tutvonal\tjelolo\tjel\tgyakorisag\tszoveg\tillesztes\tforras\tforras_hash'
+        _ir(os.path.join(HS.ADAT, 'bdb_szakaszok.tsv'), '\n'.join([fej] + [
+            'H%04d\t1\tB1\t\t\t\t\t\t\t\tx אב גד הו y\t\t\t' % n for n in (1, 2, 3, 4)]) + '\n')
         self._ir_bdb([
             'H0001\t1\tB1\t\t\t\t1\tilleszkedik\t\t0\t10\tigy: אב גד vege\t\tscope=x',
-            'H0002\t1\tB2\t\t\t\t1\tilleszkedik\t\t0\t10\tigy: האב גדה vege\t\tscope=x',
+            'H0002\t1\tB2\t\t\t\t1\tilleszkedik\t\t0\t10\tigy: גד אב vege\t\tscope=x',
             'H0003\t1\tB3\t\t\t\t1\tilleszkedik\t\t0\t10\tigy: גד, majd אב vege\t\tscope=x',
+            'H0004\t1\tB4\t\t\t\t1\tilleszkedik\t\t0\t10\tigy: גד זח vege\t\tscope=x',
         ])
-        db, lap, peldak = HS.szamol_heber_sorrend_magyar_atrendez(jav_ut=jav)
+        db, lap, peldak = HS.szamol_heber_sorrend_magyar_atrendez()
         self.assertEqual((db, lap), (1, None))
-        self.assertEqual([p.split(':')[0] for p in peldak], ['H0003|1'])
-        self.assertEqual(HS.CSOPORT_SOROK[HS.OK_HEBER_SORREND_MAGYAR_ATRENDEZ],
-                         ['beagyazott (szándékos, nem hibaszám): 1'])
+        self.assertEqual([p.split(':')[0] for p in peldak], ['H0002|1'])
 
     def test_bdb_maqqef_alef(self):
-        """F241-KI16-B0-10: a megjelenítési lánc utáni, maqqéf helyén álló „א”: a lánc a mintát feloldja (0); ha a
-        feloldás kiesik, a számláló a két valódi helyet számolja, a valódi szavakat nem."""
+        """F241-KI16-B0-10: a maqqéf helyén álló „א” a szakaszszövegben (ráillesztés nélkül): a két valódi helyet számolja,
+        a javított és a valódi szavakat nem."""
         fej = 'strong\tsorszam\tbdb_id\talszocikk\tszakasz\tresz\tutvonal\tjelolo\tjel\tgyakorisag\tszoveg\tillesztes\tforras\tforras_hash'
         _ir(os.path.join(HS.ADAT, 'bdb_szakaszok.tsv'), '\n'.join([fej] + [
             'H9999\t1\tB1\t\t\t\t\t\t\t\tx עַלאשֵׁם y\t\t\t',
             'H9999\t2\tB2\t\t\t\t\t\t\t\tx בְּכָלאגּוֺיִם y\t\t\t',
-            'H9999\t3\tB3\t\t\t\t\t\t\t\tx כִּיאוֺר כְּלָאוֺ אלאלת כָּלִאתִי y\t\t\t']) + '\n')
+            'H9999\t3\tB3\t\t\t\t\t\t\t\tx כִּיאוֺר כְּלָאוֺ אלאלת כָּלִאתִי עַל־שֵׁם y\t\t\t']) + '\n')
         db, lap, peldak = HS.szamol_bdb_maqqef_alef()
-        self.assertEqual((db, lap), (0, None))
-        sys.path.insert(0, ESZKOZOK)
-        import bdb_rovidites
-        with unittest.mock.patch.object(bdb_rovidites, 'maqqef_alef_javit', lambda t: t):
-            db, lap, peldak = HS.szamol_bdb_maqqef_alef()
         self.assertEqual((db, lap), (2, None))
         self.assertIn('H9999 sz2', peldak[1])
 

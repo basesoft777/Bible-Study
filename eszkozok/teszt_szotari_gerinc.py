@@ -457,7 +457,7 @@ class ValodiAdat(unittest.TestCase):
         self.assertNotIn('gyanú', cella + ik)
         self.assertIn('BDB-példa', ik)
         self.assertIn('„26:35”', ik)
-        self.assertIn('adat/bdb_forras_javitas.tsv', ik)
+        self.assertIn('adat/bdb_szakaszok.tsv', ik)
         self.assertIn('DT381 (a)', ik)
 
     def test_1kir_18_25_26_bdb_pelda(self):
@@ -1048,41 +1048,20 @@ class KetreteguBdbKartya(unittest.TestCase):
 
 
 class F185BetuJavitas(unittest.TestCase):
-    """F185 P4: a 2.31 pe/mem és rés/dálet javításai megjelenítéskor mindkét nyelvre (`bdb_rovidites.betu_javit`, a
-    `heber_sorrend_javit` része): a bekapcsolt ág a függvény szintjén és a generátorban (a kapcsolót a teszt kapcsolja be);
-    kikapcsolva (DT-F185f, `lexikon_general.BDB_BETU_JAVIT`) a generátor kimenete a régi."""
-
-    def test_betu_javit_pontos_token(self):
-        import bdb_rovidites as BR
-        t = {'H0127': {'מְּנֵי': 'פְּנֵי'}}
-        self.assertEqual(BR.betu_javit('vö. még מְּנֵי הָא׳', 'H0127', t), 'vö. még פְּנֵי הָא׳')
-        self.assertEqual(BR.betu_javit('הַמְּנֵיכֶם', 'H0127', t), 'הַמְּנֵיכֶם')      # nem egész token: marad
-
-    def test_heber_sorrend_javit_bekapcsolva(self):
-        import bdb_rovidites as BR
-        self.assertEqual(BR.heber_sorrend_javit('vö. még מְּנֵי הָא׳', 'H0127'), 'vö. még פְּנֵי הָא׳')
-        self.assertEqual(BR.heber_sorrend_javit('(מִן־הָא ׳עָפָד)', 'H0127'), '(מִן־הָא ׳עָפָר)')
-        self.assertEqual(BR.heber_sorrend_javit('vö. még מְּנֵי הָא׳', 'H0127', betu=False), 'vö. még מְּנֵי הָא׳')
+    """F185 P4: a pe/mem és rés/dálet javítások az adatban vannak (`adat/bdb_szakaszok.tsv`, F241-BDB1): a generátor kimenete
+    minden motívumnál a javított alakot adja."""
 
     def _blokk(self, mid=None):
         return '\n'.join(LG.gerinc_blokk(LG.gerinc_adat(), 'BDB', 'H0127', [elo('1Móz 2:7', '', strong='H0127', entry='H0127')],
                                           {'id': mid, 'fl': {}} if mid else None)[0])
 
-    def test_h0127_blokk_magyar_bekapcsolva(self):
-        # F182 (2. fázis, F25): a kapcsoló motívumhalmaz; a HAMART-001 lapján bekapcsolva
-        szov = self._blokk('HAMART-001')
-        self.assertIn('(מִן־הָא ׳עָפָר)', szov)            # a HAMART-001 1606. sorának esete (rés/dálet)
-        self.assertNotIn('עָפָד', szov)
-        self.assertIn('vö. még פְּנֵי הָא׳', szov)           # a 1616. sor esete (pe/mem)
-        self.assertNotIn('מְּנֵי', szov)
-
-    def test_kapcsolo_kikapcsolva_hatastalan(self):
-        # DT731 (b): a régi lapokon kikapcsolva; a kimenet a régi (az E28 újragenerálás nélkül zöld)
-        self.assertEqual(LG.BDB_BETU_JAVIT, frozenset({'HAMART-001', 'ISTENTISZT-001'}))
-        self.assertFalse(LG.bdb_betu_javit_aktiv('ANTROP-001'))
-        szov = self._blokk('ANTROP-001')
-        self.assertIn('עָפָד', szov)
-        self.assertIn('מְּנֵי', szov)
+    def test_h0127_blokk_a_javitott_alakokkal(self):
+        for mid in ('HAMART-001', 'ANTROP-001'):
+            szov = self._blokk(mid)
+            self.assertIn('(מִן־הָא ׳עָפָר)', szov)        # a HAMART-001 1606. sorának esete (rés/dálet)
+            self.assertNotIn('עָפָד', szov)
+            self.assertIn('vö. még פְּנֵי הָא׳', szov)       # a 1616. sor esete (pe/mem)
+            self.assertNotIn('מְּנֵי', szov)
 
 
 class F187KartyaJavitasok(unittest.TestCase):

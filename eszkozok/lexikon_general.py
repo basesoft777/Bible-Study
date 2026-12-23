@@ -3132,7 +3132,6 @@ SZAKASZ_CIMKE_FAJL = 'adat/szotar_szakasz_cimke.tsv'
 BDB_SZAKASZOK_FAJL = 'adat/bdb_szakaszok.tsv'
 BDB_SZAKASZ_HU_FAJL = 'adat/bdb_szakasz_hu.tsv'
 BDB_VERS_JELENTES_FAJL = 'adat/bdb_vers_jelentes.tsv'
-BDB_FORRAS_JAVITAS_FAJL = 'adat/bdb_forras_javitas.tsv'
 TAHOT_KIVONAT_FAJL = 'konkordancia/TAHOT_kivonat.tsv'
 _HANYSZOR = {2: 'kétszer', 3: 'háromszor', 4: 'négyszer', 5: 'ötször'}
 THAYER_SZAKASZOK_FAJL = 'adat/thayer_szakaszok.tsv'
@@ -3582,7 +3581,7 @@ def jelentes_cimke_token(adat, szotar, strong, jelentes_szam, vers, kutatoi_toke
             if 'forras_javitas' in (r.get('okkod') or '').split(','):
                 ip.append('a BDB forrásszövege itt a „%s” helyet idézi (sajtóhiba); javítva: %s — a javítás forrása: `%s`, '
                           'kézi sor (`hivatkozas_kezi`, `manual`; indok: a TAHOT és a szövegkörnyezet; DT381 (a))'
-                          % (r['nyers'], r['karoli_vers'], BDB_FORRAS_JAVITAS_FAJL))
+                          % (r['nyers'], r['karoli_vers'], BDB_SZAKASZOK_FAJL))
         if kut_k is None:
             valasztott = p_k
             ip.append('BDB-példa: a BDB %s szakaszban maga idézi a helyet (`%s` sorszam %s)'
@@ -4283,10 +4282,8 @@ def _szonezet_mutato(strong, forras):
 def bdb_gerinc_szocikkek(adat, strong):
     """A Strong BDB-szócikkei a 2.30 (a BDB) sorrendjében: ([{'bdb_id', 'fej', 'szakaszok'}], elnyelt). A fa egyetlen
     helye a `bdb_tagolas.szocikkek` (F33, egy szabály, egy hely: a kártya és az olvasó tagolása a szakasztáblából);
-    itt csak a megjelenítés előtti zárójel-javítás (F123.GENKOR, `bdb_forras_javitas.tsv` `zarojel`) és a szakaszjel
-    szabálya csatlakozik."""
-    return BT.szocikkek(adat['bdb_sz'].get(strong, []), _bdb_hu_strong(adat, strong), szakasz_jel,
-                        lambda t: BR.zarojel_javit(t, strong))
+    itt csak a szakaszjel szabálya csatlakozik (a szöveg javításai az adatban vannak)."""
+    return BT.szocikkek(adat['bdb_sz'].get(strong, []), _bdb_hu_strong(adat, strong), szakasz_jel)
 
 
 def _bdb_hu_strong(adat, strong):
@@ -4470,8 +4467,7 @@ def gerinc_blokk(adat, szotar, strong, motivum_sorai, ctx=None):
         napl['nem_talalt'] += hiany
         bek.extend(lista)
     if szotar == 'BDB':
-        betu = bdb_betu_javit_aktiv((ctx or {}).get('id'))
-        bek[2:] = [bdb_rovidites_jelol(b, strong, betu) for b in bek[2:]]
+        bek[2:] = [bdb_rovidites_jelol(b, strong) for b in bek[2:]]
         if uj:
             # F182 (F32): a kutatói rétegben (az apparátusban) a BDB magyar szövegének hivatkozásai Károli-számozással, az
             # eredeti (héber) szám jelölésével; az olvasói réteg „A motívum helyein” sora eleve Károli-vers
@@ -4542,19 +4538,6 @@ def gerinc_blokk(adat, szotar, strong, motivum_sorai, ctx=None):
 BDB_ROVIDITES_RE = BR.ROVIDITES_RE
 BDB_JAHVE_CIM = BR.JAHVE_CIM
 BDB_ROVIDITES_ALTALANOS = BR.ALTALANOS
-
-
-# A BETŰJAVÍTÁS KAPCSOLÓJA (F185, DT-F185f, orkesztrátori döntés, 2026-11-10): a 2.31 pe/mem és rés/dálet javításait
-# (`bdb_rovidites.betu_javit`) a lexikon-generátor csak bekapcsolt állapotban alkalmazza; ma ki van kapcsolva, így minden lap
-# bájtra a korábbi alakjában generálódik (E28). Tömeges újragenerálás nincs: a #182 kapcsolja be, a lapok motívumonként, a
-# teljes folyamatban kapják meg (az F35 mellé). Az olvasó (`olvaso_szerver/blokkok.py`) a javítást mindig alkalmazza.
-# A kapcsoló egyetlen helye ez.
-# F182 (2. fázis, F25): motívumhalmaz, a `KETRETEGU_BDB_KARTYA` mintájára; a HAMART-001 az F33 után kapcsolva be.
-BDB_BETU_JAVIT = frozenset({'HAMART-001', 'ISTENTISZT-001'})
-
-
-def bdb_betu_javit_aktiv(motivum_id):
-    return bool(motivum_id) and motivum_id in BDB_BETU_JAVIT
 
 
 # F182 (F32): a szótári szöveg versszámozása (a BDB a héber MT-t követi) a megjelenítésben Károli-számozásra vált, az eredeti
@@ -4649,13 +4632,10 @@ def karoli_szamozas(szoveg, terkep, versek=None):
     return ''.join(ki) + szoveg[poz:]
 
 
-def bdb_rovidites_jelol(szoveg, strong, betu=False):
-    """A BDB-szöveg megjelenítése (`bdb_rovidites`, DT-F131z): a torz átírás javítása (B3; a magyar bekezdésben a magyar
-    alak, a „fordításra vár” jelű angol bekezdésben a helyreállított átírás), a Biblia által igazolt héber sorrend-javítás,
-    a futam utáni szám izolálása (LRM), majd az egybetűs rövidítések: „׳י” / „י׳” → `<abbr class="rovidites" title="…">י׳</abbr>`."""
+def bdb_rovidites_jelol(szoveg, strong):
+    """A BDB-szöveg megjelenítése (`bdb_rovidites`, DT-F131z): a futam utáni szám izolálása (LRM), majd az egybetűs rövidítések: „׳י” / „י׳” → `<abbr class="rovidites" title="…">י׳</abbr>`."""
     lk = lemma_kiejtes(strong)
-    szoveg = BR.atiras_javit(szoveg, strong, magyar=FORDITASRA_VAR not in szoveg)
-    szoveg = BR.izolal(BR.heber_sorrend_javit(szoveg, strong, betu=betu))
+    szoveg = BR.izolal(szoveg)
     return BR.jelol(szoveg, lemma_cim(lk) if lk else '', BR.alapbetu(lk[0]) if lk else '')
 
 
@@ -4746,7 +4726,7 @@ def _gerinc_bdb_fej_rovid(nyelv, n, tokenek_ny, reszek, ctx):
             alap = re.split(r'\s+—\s+', alap)[0].strip(' ;,')
             r_t = []
             if alap:
-                r_t.append('alapjelentés: %s' % bdb_rovidites_jelol(alap, t, bdb_betu_javit_aktiv(ctx.get('id'))))
+                r_t.append('alapjelentés: %s' % bdb_rovidites_jelol(alap, t))
             else:
                 rj, van = rovid_jelentes(t)
                 if van:
@@ -4757,7 +4737,7 @@ def _gerinc_bdb_fej_rovid(nyelv, n, tokenek_ny, reszek, ctx):
             continue
         reszek_t = []
         if alap:
-            reszek_t.append('alapjelentés: %s' % bdb_rovidites_jelol(alap, t, bdb_betu_javit_aktiv(ctx.get('id'))))
+            reszek_t.append('alapjelentés: %s' % bdb_rovidites_jelol(alap, t))
         else:
             # a BDB-fej nem mondja ki az alapjelentést (pl. H7585): a TBESH rövid magyar jelentése, jelölve
             rj, van = rovid_jelentes(t)

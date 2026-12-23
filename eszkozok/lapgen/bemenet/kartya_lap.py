@@ -932,7 +932,6 @@ def bdb_kartya(k, strong, kut_kulcsok, versek, cimszo, kut_versek=None):
     # a kártya-lánc a régi bekezdéseken (a rövidítés, a Károli-számozás)
     terkep = g.karoli_terkep(st)
     for n, elem in enumerate(app):
-        K.forrasjavitas(elem.bek, st, g.javitasok)
         K.izolal(elem.bek)
         sajat = next(c for h, c in reversed(hatarok) if h <= n)
         K.rovidites(elem.bek, sajat[0], sajat[1], sajat[2] if len(sajat) > 2 else None)

@@ -13,14 +13,14 @@ hely ott jelölt; a második a TAHOT: a hivatkozott szó Strongja a javított (K
 Ahol egyik sem dönt egyértelműen, nincs javítás: a hely a kivétellistára kerül `nem_eldontheto` jelöléssel (D11 (2)).
 
 A javítás a forrásban történik (pozícióhoz kötött, egyedi szövegcsere), onnan halad tovább, mint az L3-ban
-(`bdb_konyvketto_javit.py`): a szakasz-nézet javítótáblája a `forras_javit.py` újrafuttatásával követi; a magyar fordítás
+(`bdb_konyvketto_javit.py`): a szakaszszöveg a gondozott `adat/bdb_szakaszok.tsv`-é (ezt az eszköz nem írja); a magyar fordítás
 (`adat/forditasok.tsv`) ugyanazon a helyen javul, a `forras_hash` a friss sorokon frissül, fizetős újrafordítás nélkül.
 Kapu: `ellenoriz.py` 49. szabály (`konyvfeloldas_maradek`): a teljes táblán a „könyvszó + más könyv hivatkozása” minta minden
 előfordulása vagy javítva van, vagy a `KIVETEL` listán áll, egy sor indokkal.
 
 Futtatás a repó gyökeréből:
     python eszkozok/bdb_konyvfeloldas_javit.py            # száraz: mit cserélne, és mi marad a mintából
-    python eszkozok/bdb_konyvfeloldas_javit.py --ir       # forrás + javítótábla + fordítás + napló
+    python eszkozok/bdb_konyvfeloldas_javit.py --ir       # forrás + fordítás + napló
 I/O: split('\\t') / '\\t'.join (csv modul nélkül); írás előtt sor-összevetés.
 """
 import argparse
@@ -251,7 +251,7 @@ def main():
         for x in hu[:40]:
             print('  HU', x)
         return
-    # a csere-napló a forras_javit előtt kell (a javítósorok forrás-attribúciója ebből jön)
+    # a csere-napló
     with open(NAPLO, 'w', encoding='utf-8', newline='\n') as f:
         f.write('# GENERÁLT: eszkozok/bdb_konyvfeloldas_javit.py --ir (F240.L7) — a rosszul feloldott könyvhivatkozások csere-naplója; '
                 'a kivételek (név, nem eldönthető) a szkript KIVETEL listájában, indokkal.\n')
@@ -264,20 +264,10 @@ def main():
         f_sorok[i] = '\t'.join(p[:-1] + [t])
     with open(KK.FORRAS, 'w', encoding='utf-8', newline='') as f:
         f.write('\n'.join(f_sorok))
-    # A forras_javit hivatkozott-vers-próbája a vers -> jelentés táblából olvas, a tábla a javítótáblából: a kettőt a
-    # nyugalmi pontig felváltva generáljuk (a független ellenőr: fordított sorrendben három heber_sorrend-javítás elveszett).
-    for _kor in range(4):
-        for parancs in (['olvaso_szerver/bdb_vers_jelentes.py', '--ts', VJ_TS], ['bdb_jelolt/forras_javit.py'] + KK.FJ_ARGS):
-            r = subprocess.run([sys.executable, os.path.join(GYOKER, 'eszkozok', parancs[0])] + parancs[1:],
-                               cwd=GYOKER, capture_output=True, text=True, encoding='utf-8')
-            if r.returncode:
-                sys.exit('%s hiba:\n%s' % (parancs[0], r.stderr[-2000:]))
-        e = subprocess.run([sys.executable, os.path.join(GYOKER, 'eszkozok', 'olvaso_szerver/bdb_vers_jelentes.py'), '--ts', VJ_TS,
-                            '--ellenoriz'], cwd=GYOKER, capture_output=True, text=True, encoding='utf-8')
-        if e.returncode == 0:
-            break
-    else:
-        sys.exit('a vers -> jelentés tábla és a javítótábla nem jutott nyugalmi pontra')
+    r = subprocess.run([sys.executable, os.path.join(GYOKER, 'eszkozok', 'olvaso_szerver/bdb_vers_jelentes.py'), '--ts', VJ_TS],
+                       cwd=GYOKER, capture_output=True, text=True, encoding='utf-8')
+    if r.returncode:
+        sys.exit('bdb_vers_jelentes.py hiba:\n%s' % r.stderr[-2000:])
     uj_sz = KK.szakasz_hashek(erintett)
     uj_en = {p[0]: KK.sha1(t) for p, t in en_uj.values()}
     hash_db = 0

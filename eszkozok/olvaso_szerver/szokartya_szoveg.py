@@ -14,7 +14,7 @@ jelöléseit oldjuk fel olvasói alakra, mindig ugyanazzal a szabállyal (a list
   nyomtatott alakja), a nyers „^” nem marad.
 
 A feliratok (a „párhuzamos hely”, „ellentétben” stb.) a fordítótáblából jönnek (DT897, `feliratok.py`).
-Csak standard könyvtár és a közös `bdb_rovidites`; SQL nincs benne.
+Csak standard könyvtár; SQL nincs benne.
 """
 import re
 import sys
@@ -199,11 +199,9 @@ def _elso_tagmondat(s, hatar, heber_ki):
     return t + '…' if vagott and t else t
 
 
-def olvasoi(s, magyar=True, elotte=None):
-    """A szakaszszöveg olvasói alakja (a linkelés és az escape előtt): rövidítőjel, párhuzam, ellentét, tanú-jel, takarítás.
-    `elotte`: a Biblia által igazolt héber javítás (`bdb_rovidites.heber_sorrend_javit` a Strongra kötve), amely a forrás alakját
-    keresi, ezért a rövidítőjel áthelyezése ELŐTT kell lefutnia (különben a „׳א אברהם אדני” forrásalak nem ismerhető fel)."""
-    s = elotte(s or '') if elotte else (s or '')
+def olvasoi(s, magyar=True):
+    """A szakaszszöveg olvasói alakja (a linkelés és az escape előtt): rövidítőjel, párhuzam, ellentét, tanú-jel, takarítás."""
+    s = s or ''
     s = re.sub(r'^\s*_\d+\s*', '', s)    # a pont elején álló BDB-gyakoriság („_140”): a törzs fejében már áll
     s = geresh_javit(s)
     s = nemi_tanu(s)

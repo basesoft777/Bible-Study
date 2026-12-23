@@ -6,7 +6,8 @@ Forrás (DT-F107a, felhasználó, 2026-10-18):
   - BDB-azonosító, szócikkhatár, section/remarks osztály: konkordancia/lexikonok_nyers/BDB.lexicon
     (licence tisztázatlan: csak azonosító és szerkezeti metaadat, szöveget NEM ad).
 
-Kimenet: adat/bdb_szakaszok.tsv (séma: adat/SEMA.md, „bdb_szakaszok.tsv”). Soronként egy szakasz = a JSON
+Kimenet: a NYERS bontás (16 oszlop, a `--ki` útvonalra). A gondozott adat/bdb_szakaszok.tsv (`eredet` oszlop; séma:
+adat/SEMA.md, „bdb_szakaszok.tsv”) felülírása tilos; új forrásverzió a `--import` háromutas egyesítésével jut be. Soronként egy szakasz = a JSON
 egy bekezdése (<p>, <p style="sub1"> vagy a bekezdésen kívüli szövegdarab), a szócikkhez illesztve.
 
 Az illesztés (Strongonként, bekezdésszinten): a JSON Strong-eleme több BDB-szócikket is összefűzhet, és olyat is
@@ -20,9 +21,14 @@ Sikerfeltétel Strongonként (rögzítve a mérés előtt):
   A (b) nélküli, de (a)-t teljesítő Strong `reszleges`, az (a)-t sem teljesítő `sikertelen`.
 
 Módok:
-  (alap)        a tábla írása (adat/bdb_szakaszok.tsv)
+  --ki ÚT       a nyers bontás írása ÚT-ra
   --meres       csak az illesztési statisztika, írás nélkül
-  --ellenoriz   újragenerálás memóriában és bájtos összevetés a fájllal (kilépési kód 1, ha eltér)
+  --ellenoriz   újragenerálás memóriában és bájtos összevetés a --ki fájllal (kilépési kód 1, ha eltér)
+  --import RÉGI ÚJ [--ki ÚT]
+                háromutas egyesítés (kulcs: strong + sorszam) a gondozott táblába érkező új nyers bontásra: a gondozott tábla
+                `szoveg`-e = a régi nyers → az új nyers; új nyers = régi nyers → a gondozott marad; mindkettő változott és nem
+                egyezik → ütközéslista, megállás, írás nélkül. Az eredmény a --ki útvonalra íródik (a gondozott táblára nem);
+                --ki nélkül csak a számok
 
 TSV: '\\t'.join írás, csv modul nélkül. A szöveg tabot nem tartalmaz (a tab szóközre cserélve).
 """
@@ -83,7 +89,6 @@ TOROL = {
 
 FEJLEC = ['strong', 'bdb_id', 'sorszam', 'alszocikk', 'szakasz', 'resz', 'utvonal', 'jelolo', 'jel', 'gyakorisag', 'szoveg',
           'illesztes', 'forras', 'forras_hash', 'proveniencia', 'belso_fejek']
-JAVITAS_UT = os.path.join(GYOKER, 'adat', 'bdb_forras_javitas.tsv')
 
 # Az illesztési ujjlenyomatban a pe (és a pe sofit) a memmel egy vázbetű: a DictBDB.json a dagesses pét dagesses
 # memként írja (0 dagesses pe, l. naplok/F107_BDB_JELOLT_SZOVEG_naplo.md 2.2); a SZÖVEG ezt nem javítja (DT-F107f).
@@ -463,37 +468,27 @@ def hivatkozas_fej(blokk_html, allapot):
 #   hivatkozással tapadt betűfej: „3b, c. c.” (seed-101 M057 H4994; a bekezdés-eleji alak: `hivatkozas_fej`).
 # Kizárva: utaló vagy rövidítő szó előtte (see, compare, cf., p., comp., ib., in, under, and, or, of, to, above, below …), betű
 # után egybetűs rövidítés („a. d.”, „i. e.”), szám, „)”, „,” vagy „;”; szám után személyszám („3 masculine”), „t.”, „times”.
-# A 2.31 `jelolo_hianyzik` kézi sorai (a forrásban hiányzó jelölő, DT-F107g (b)) ugyanígy, a horgony-`sorszam` sorában álló
+# A forrásban hiányzó jelölők (DT-F107g (b); `JELOLO_HIANYZIK`, az importé, kézzel igazolva) ugyanígy, a horgony-`sorszam` sorában álló
 # `forras_alak` helyén; a sor eleji jelölőhöz tartozó („</p>”-t tartalmazó) alak a sor eleji állapotot javítja (H3318 „Qal”).
 BELSO_TILT_ELOTTE = {'see', 'compare', 'cf', 'p', 'pp', 'comp', 'ib', 'id', 'in', 'under', 'and', 'or', 'of', 'to', 'above',
                      'below', 'also', 'so', 'as', 'with', 'from', 'on', 'vid', 'sq', 'ff', 'l', 'c', 'e', 'i', 'v', 'vs', 'ch', 'col'}
 _IRASJEL_UTAN = r'(?:(?<=[.;:)\]]\s)|(?<=—\s)|(?<=,\s))'
 _SZEMELY = r'(?:masculine|feminine|common|singular|plural|pers|person|t\.|times|ed\b|st\b|nd\b|rd\b|th\b|end\b|near\b|above\b|below\b)'
 
+# A forrásból hiányzó jelölők (`(strong, sorszam)`: [(forrás alak a horgony-sorban, útvonal)]): az import bemenete (a gondozott
+# táblát nem írja felül, a kimenet a nyers bontás).
+JELOLO_HIANYZIK = {
+    ('H0559', '2'): [('— Qal <i>Perfect</i> ׳א Gen 3:1', 'Qal'),
+                     ('April, 1887, 263</sup>.1<i>Say</i>', 'Qal/1')],
+    ('H0539', '8'): [('see אֵמֻן. Niph`al נֶאֱמַן Prov 11:13', "Niph'al"),
+                     ('Deut 28:59. 1.<i>carried</i>', "Niph'al/1")],
+    ('H3318', '3'): [('— </p><p><b>1</b> <i>go</i> or <i>come out</i>', 'Qal/1')],
+}
+
 
 def _elozo_szo(s, poz):
     m = re.search(r'([A-Za-z]+)\.?[,;:)\]]?\s*(?:—\s*)?$', s[max(0, poz - 20):poz])
     return m.group(1).lower() if m else ''
-
-
-def kezi_jelolok():
-    """{(strong, sorszam): [(forras_alak, javitott_alak)]} a 2.31 `jelolo_hianyzik` kézi soraiból (ha a tábla még nincs, üres)."""
-    ki = collections.defaultdict(list)
-    if not os.path.exists(JAVITAS_UT):
-        return ki
-    fej = None
-    with open(JAVITAS_UT, encoding='utf-8', newline='') as f:
-        for sor in f:
-            if sor.startswith('#'):
-                continue
-            m = sor.rstrip('\n').split('\t')
-            if fej is None:
-                fej = m
-                continue
-            d = dict(zip(fej, m))
-            if d.get('hiba') == 'jelolo_hianyzik':
-                ki[(d['strong'], d['sorszam'])].append((d['forras_alak'], d['javitott_alak']))
-    return ki
 
 
 def _javitott_allapot(allapot, javitott):
@@ -897,7 +892,7 @@ def general(ts, json_ut=JSON_UT):
         for c in e['cimkek']:
             cimke_szerint[c].append(e['id'])
     sorok, stat, reszlet = [], collections.Counter(), {}
-    kezi = kezi_jelolok()
+    kezi = JELOLO_HIANYZIK
     for item in data:
         top = item.get('top', '')
         m = re.match(r'^H(\d+)', top)
@@ -921,13 +916,120 @@ def fajl_szoveg(sorok, ts):
     return '\n'.join(fej + ['\t'.join(s) for s in sorok]) + '\n'
 
 
+GONDOZOTT_FEJ = FEJLEC + ['eredet']
+
+
+class Utkozes(Exception):
+    """A háromutas egyesítés nem egyértelmű sorai: [(strong, sorszam, ok)]."""
+
+    def __init__(self, lista):
+        super().__init__('%d ütközés' % len(lista))
+        self.lista = lista
+
+
+def egyesit(sajat, regi, uj):
+    """Háromutas egyesítés sorlistákon (dict-ek, kulcs: strong + sorszam): (sorok, statisztika); ütközésnél `Utkozes`, semmit nem ad.
+    `sajat`: a gondozott tábla sorai (`eredet` oszloppal), `regi` / `uj`: a régi és az új nyers bontás. A döntés a `szoveg`-en."""
+    def kulcsolt(sorok):
+        return collections.OrderedDict(((r['strong'], r['sorszam']), r) for r in sorok)
+    s, r, u = kulcsolt(sajat), kulcsolt(regi), kulcsolt(uj)
+    ki, utk, stat = collections.OrderedDict(), [], collections.Counter()
+    for k in list(u) + [k for k in s if k not in u]:
+        a, b, c = s.get(k), r.get(k), u.get(k)
+        if a is None:
+            if b is None:                                       # új szakasz a forrásban
+                ki[k] = dict(c, eredet='nyers')
+                stat['uj_sor'] += 1
+            elif c['szoveg'] != b['szoveg']:
+                utk.append(k + ('a gondozott táblából törölt sor a forrásban változott',))
+            else:
+                stat['torolt_marad'] += 1
+        elif c is None:
+            if b is None:                                       # csak a gondozott táblában: marad
+                ki[k] = a
+                stat['sajat_sor'] += 1
+            elif a['szoveg'] == b['szoveg']:
+                stat['forrasbol_torolve'] += 1
+            else:
+                utk.append(k + ('a forrásból törölt sor a gondozott táblában módosított',))
+        elif b is not None and c['szoveg'] == b['szoveg']:
+            ki[k] = a
+            stat['sajat_marad'] += 1
+        elif b is not None and a['szoveg'] == b['szoveg']:
+            ki[k] = dict(c, eredet='nyers')
+            stat['uj_nyers'] += 1
+        elif a['szoveg'] == c['szoveg']:
+            ki[k] = a
+            stat['sajat_marad'] += 1
+        else:
+            utk.append(k + ('mindkettő változott',))
+    if utk:
+        raise Utkozes(utk)
+    return list(ki.values()), stat
+
+
+def _tsv_olvas(ut):
+    """(megjegyzéssorok, fejléc, sor-dict-ek) egy szakasztáblából."""
+    with open(ut, encoding='utf-8', newline='') as f:
+        s = f.read().split('\n')
+    megj = [x for x in s if x.startswith('#')]
+    test = [x.rstrip('\r') for x in s if x and not x.startswith('#')]
+    fej = test[0].split('\t')
+    return megj, fej, [dict(zip(fej, x.split('\t'))) for x in test[1:]]
+
+
+def gondozott_e(ut):
+    """Igaz, ha az útvonal a gondozott tábla, vagy a fájl `eredet` oszlopot hordoz."""
+    if os.path.abspath(ut) == os.path.abspath(KI_UT):
+        return True
+    if not os.path.exists(ut):
+        return False
+    return 'eredet' in _tsv_olvas(ut)[1]
+
+
+def importal(regi_ut, uj_ut, ki_ut=None, gondozott_ut=None):
+    """A `--import` mód: a gondozott tábla, a régi és az új nyers bontás egyesítése. -> kilépési kód."""
+    megj, fej, sajat = _tsv_olvas(gondozott_ut or KI_UT)
+    uj_megj, _, uj = _tsv_olvas(uj_ut)
+    regi = _tsv_olvas(regi_ut)[2]
+    if ki_ut and gondozott_e(ki_ut):
+        print('HIBA: a gondozott tábla nem írható felül (%s); adj új útvonalat' % ki_ut, file=sys.stderr)
+        return 2
+    try:
+        sorok, stat = egyesit(sajat, regi, uj)
+    except Utkozes as e:
+        print('MEGÁLL: %d ütközés, semmi nem íródott' % len(e.lista))
+        for st, sorszam, ok in e.lista:
+            print('  %s\t%s\t%s' % (st, sorszam, ok))
+        return 1
+    print('egyesítés: %s' % dict(stat))
+    if not ki_ut:
+        print('--ki nélkül nincs írás')
+        return 0
+    forras = next((x for x in uj_megj if x.startswith('# forras:')), '')
+    megj = [('# import-alap (a bont.py utolsó importja): ' + forras[len('# forras:'):].strip()) if x.startswith('# import-alap') and forras
+            else x for x in megj]
+    with open(ki_ut, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n'.join(megj + ['\t'.join(fej)] + ['\t'.join(x.get(k, '') for k in fej) for x in sorok]) + '\n')
+    print('írva: %s' % ki_ut)
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--ts', default=datetime.date.today().isoformat())
     ap.add_argument('--meres', action='store_true')
     ap.add_argument('--ellenoriz', action='store_true')
+    ap.add_argument('--import', dest='import_', nargs=2, metavar=('REGI', 'UJ'))
+    ap.add_argument('--ki')
     ap.add_argument('--lista', type=int, default=30, help='a nem egyező Strongokból ennyit ír ki')
     a = ap.parse_args()
+    if a.import_:
+        return importal(a.import_[0], a.import_[1], a.ki)
+    if not a.meres and (not a.ki or (not a.ellenoriz and gondozott_e(a.ki))):
+        print('HIBA: a nyers bontás `--ki` útvonalra íródik; a gondozott %s (vagy `eredet` oszlopos fájl) nem írható felül' % KI_UT,
+              file=sys.stderr)
+        return 2
     if sha256_fajl(JSON_UT) != JSON_HASH:
         print('HIBA: a DictBDB.json hash-e eltér a rögzítettől', file=sys.stderr)
         return 2
@@ -941,16 +1043,16 @@ def main():
         return 0
     szoveg = fajl_szoveg(sorok, a.ts)
     if a.ellenoriz:
-        with open(KI_UT, encoding='utf-8', newline='') as f:
+        with open(a.ki, encoding='utf-8', newline='') as f:
             regi = f.read()
         if regi != szoveg:
-            print('ELTÉR: %s' % KI_UT)
+            print('ELTÉR: %s' % a.ki)
             return 1
-        print('azonos: %s' % KI_UT)
+        print('azonos: %s' % a.ki)
         return 0
-    with open(KI_UT, 'w', encoding='utf-8', newline='\n') as f:
+    with open(a.ki, 'w', encoding='utf-8', newline='\n') as f:
         f.write(szoveg)
-    print('írva: %s' % KI_UT)
+    print('írva: %s' % a.ki)
     return 0
 
 

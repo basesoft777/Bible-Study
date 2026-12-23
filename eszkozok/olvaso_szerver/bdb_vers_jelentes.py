@@ -18,7 +18,9 @@ Használat (a repó gyökeréből):
 Azonos bemenettel és --ts-sel bájtra azonos. I/O: split('\\t') / '\\t'.join (csv modul nélkül).
 """
 import argparse
+import bisect
 import collections
+import difflib
 import hashlib
 import os
 import re
@@ -85,10 +87,11 @@ FORRAS_HIBA = {
     ('H1802', 521): 'Exod 2:6 — a דָּלָה a 2Móz 2:16, 19-ben áll (számhiba a forrásban; TAHOT)',
     ('H7804', 535): 'Dan 3:13 — a שֵׁיזִב suffixumos alakja a Dán 3:15-ben áll (számhiba a forrásban; TAHOT)',
 }
-# DT381 (a) (felhasználó, 2026-10-28): a `bdb_forras_javitas.tsv` (2.31) `hivatkozas_kezi` sorai a forrás létező, de hibás versét
-# javítják: a Strong `elofordulas`-adik olyan hivatkozása, amelynek fejezet:verse a `forras_alak`, a `javitott_alak` versére oldódik
-# (a `nyers` a forrás alakja marad), okkód `forras_javitas`. A FORRAS_HIBA (fent) a hibát csak rögzíti, ez javít.
-JAVITAS = os.path.join(REPO, 'adat', 'bdb_forras_javitas.tsv')
+# DT381 (a) (felhasználó, 2026-10-28): ahol a forrás létező, de hibás verset idéz, a gondozott szakasztábla (`adat/bdb_szakaszok.tsv`)
+# már a javított verset hordozza (`eredet` tartalmazza: `hivatkozas_kezi`); a TSV-szöveg (`BDB_teljes_unabridged`) a hibásat. A sor
+# `nyers` mezője a forrás alakja marad, a könyv/fejezet/vers a táblából, okkód `forras_javitas` (`tabla_hivatkozas_javit`).
+# A FORRAS_HIBA (fent) a hibát csak rögzíti, ez javít.
+JAVITOTT_OSZTALY = 'hivatkozas_kezi'
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -445,30 +448,33 @@ def tanu_elter(tabla, szelet):
     return x[:n] != y[:n]
 
 
-def kezi_hivatkozas_javitasok():
-    """{strong: [(forras_alak, elofordulas, javitott_alak)]} a 2.31 `hivatkozas_kezi` soraiból."""
-    ki = collections.defaultdict(list)
-    for d in tsv_sorok(JAVITAS):
-        if d['hiba'] == 'hivatkozas_kezi':
-            ki[d['strong']].append((d['forras_alak'], int(d['elofordulas']), d['javitott_alak']))
-    return ki
-
-
-def hivatkozas_javit(strong, hiv, javitasok):
-    """A `hivatkozas_kezi` javítások alkalmazása a Strong hivatkozásaira; hiányzó illesztésnél megáll."""
-    for forras_alak, k, javitott in javitasok:
-        # F202.4: csak a forrásban szó szerint álló alak számít (a 2.31 `elofordulas`-a is a nézet-szöveg szó szerinti
-        # előfordulásait számolja); a „…10:24-25, 26” folytatás („, 26” → 10:26) nem a „10:26” forrás-alak előfordulása
-        talalt = [i for i, h in enumerate(hiv) if h['konyv'] and '%d:%d' % (h['c'], h['v']) == forras_alak
-                  and re.search(r'(?<![\d:])' + re.escape(forras_alak) + r'(?![\d:])', h['nyers'])]
-        if len(talalt) < k:
-            raise SystemExit('HIBA: a 2.31 hivatkozas_kezi sora nem illeszthető: %s %s (%d. előfordulás)' % (strong, forras_alak, k))
-        # F202.4 (N102): a javított alak könyvet is hordozhat („1Kir 12:20”; a forrás könyvnév-hibája), különben csak fejezet:vers
-        m = re.match(r'^(?:(\S+) )?(\d+):(\d+)$', javitott)
-        uj = {'c': int(m.group(2)), 'v': int(m.group(3)), 'forras_javitas': True}
-        if m.group(1):
-            uj['konyv'] = m.group(1)
-        hiv[talalt[k - 1]] = dict(hiv[talalt[k - 1]], **uj)
+def tabla_hivatkozas_javit(hiv, sorok):
+    """Az angol TSV-szöveg hivatkozásai (`hiv`) a gondozott szakasztábla (`sorok`) versére: a tábla szövegének hivatkozásai a
+    TSV-ével sorrendben illesztve (fejezet:vers kulccsal); ahol a párosított hivatkozás verse (könyv,
+    fejezet, vers) eltér, a tábla verse áll (az `eredet`-től függetlenül; a `nyers` a forrás alakja marad). Az `eredet` csak jelöl: a
+    `hivatkozas_kezi` osztályú sorban a `forras_javitas` okkódot adja."""
+    darabok, hatarok, p = [], [], 0
+    for x in sorted(sorok, key=lambda x: int(x['sorszam'])):
+        t = B.lapit(' '.join(y for y in (x.get('jel') or '', x.get('szoveg') or '') if y))
+        if not t:
+            continue
+        p += 1 if darabok else 0
+        hatarok.append((p, p + len(t), JAVITOTT_OSZTALY in (x.get('eredet') or '')))
+        darabok.append(t)
+        p += len(t)
+    tabla = B.hivatkozasok(' '.join(darabok))
+    kezdetek = [h[0] for h in hatarok]
+    kezi = lambda h: hatarok[max(0, bisect.bisect_right(kezdetek, h['poz']) - 1)][2]
+    op = difflib.SequenceMatcher(None, [(h['c'], h['v']) for h in hiv], [(h['c'], h['v']) for h in tabla], autojunk=False).get_opcodes()
+    hiv = list(hiv)
+    for tag, i1, i2, j1, j2 in op:
+        if tag not in ('equal', 'replace') or i2 - i1 != j2 - j1:
+            continue
+        for i, j in zip(range(i1, i2), range(j1, j2)):
+            r, t = hiv[i], tabla[j]
+            if not t['konyv'] or (t['konyv'], t['c'], t['v']) == (r['konyv'], r['c'], r['v']):
+                continue
+            hiv[i] = dict(r, c=t['c'], v=t['v'], konyv=t['konyv'], **({'forras_javitas': True} if kezi(t) else {}))
     return hiv
 
 
@@ -614,7 +620,6 @@ def general(ts, strongok=None, sefaria_tanu=None):
     versek, _, mt2k = K.macula_betolt()
     osz = set(K.OSZ)
     modhash = '+'.join(fajl_hash(u) for u in KOD_FAJLOK)
-    javitasok = kezi_hivatkozas_javitasok()
     tabla = tabla_betolt()
     sorok = []
     hasznalt_kulcs = set()
@@ -630,7 +635,7 @@ def general(ts, strongok=None, sefaria_tanu=None):
         # DT-F99g (felhasználó, 2026-10-15): a kód-hash csak a fájl fejlécében áll; a sor a forrásra és a generátorra hivatkozik
         prov = 'scope=%s | forras=bdb_vers_jelentes.py (fejléc) | ts=%s' % (strong, ts)
         tp = TablaPont(tabla.get(strong, []), len(szoveg))
-        for n, h in enumerate(hivatkozas_javit(strong, B.hivatkozasok(szoveg), javitasok.get(strong, [])), 1):
+        for n, h in enumerate(tabla_hivatkozas_javit(B.hivatkozasok(szoveg), tabla.get(strong, [])), 1):
             # a szeletelő pontja: csak tanú (P2), a döntés a tábláé (DT-F185a)
             t_cimke, t_ut = B.jelentespont(h['poz'], savok, szsav)
             t_szak, t_resz = B.szakasz_bont(t_cimke)
@@ -754,10 +759,10 @@ def kiir(sorok, modhash, ts, sefaria_tanu=False):
            '# forras: konkordancia/BDB_teljes_unabridged.tsv@%s + Macula_heber_*.tsv (%d fájl)@%s (MT-versek, MT→Károli) + '
            'Karoli_versmegfeleltetes.tsv@%s + Karoli_1908.tsv@%s (Károli-versek; az Ézs 3 eltolásának forrása is, DT179) + naplok/F85_macula_elvetve.tsv@%s + naplok/F85_esetlista.tsv@%s '
            '(DT173) + OSHL_lexikalis_index.tsv@%s (bdb_id) + Strong_szotar.tsv@%s (lemma) + TAHOT_kivonat.tsv@%s (DT173, DT176; az Ézs 3 eltolásának megerősítése, DT179) + '
-           'adat/bdb_forras_javitas.tsv@%s (a hivatkozas_kezi sorok, DT381 (a)) + adat/bdb_szakaszok.tsv@%s (a jelentéspont forrása: a szakasztábla, F185); '
+           'adat/bdb_szakaszok.tsv@%s (a jelentéspont forrása: a szakasztábla, F185; a hivatkozas_kezi eredetű sorok verse, DT381 (a)); '
            'kód: bdb_szelet.py+bdb_vers_jelentes.py+bdb_konyv_javit.py+normalizal.py+bdb_sefaria_tanu.py@%s (LF-re normalizált tartalom; DT172: a kód-hash csak itt áll, a sorok proveniencia-mezője erre a fejlécre hivatkozik); szabály: DT166, DT173, DT174, DT175, DT176, DT179, DT167 + F103 (csoport) + F185 (a szakasztábla és a sorbelső fejek; bizonyosság: P2)'
            % (fajl_hash(BDB_EN), len(macula_fajlok()), fajlok_hash(macula_fajlok()), fajl_hash(VERSMEGF), fajl_hash(KAROLI), fajl_hash(F85_ELVETVE),
-              fajl_hash(F85_ESETLISTA), fajl_hash(OSHL_INDEX), fajl_hash(STRONG_SZOTAR), fajl_hash(TAHOT), fajl_hash(JAVITAS), fajl_hash(SZAKASZOK), modhash)
+              fajl_hash(F85_ESETLISTA), fajl_hash(OSHL_INDEX), fajl_hash(STRONG_SZOTAR), fajl_hash(TAHOT), fajl_hash(SZAKASZOK), modhash)
            + ((' + F197 harmadik tanú BEKAPCSOLVA: adat/bdb_jp_sefaria.tsv@%s (Sefaria BDB; eltérés → ketes, egyezésnél változatlan, F197)'
                % fajl_hash(SEFARIA_TABLA)) if sefaria_tanu else ''),
            '\t'.join(FEJ)]
