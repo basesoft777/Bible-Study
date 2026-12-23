@@ -78,7 +78,10 @@ def beolvas_tovabbi(ut):
                 m = x.split('\t')
                 if len(m) != 3 or not all(m):
                     raise SystemExit('HIBA: a --tovabbi sora nem strong<TAB>forras_alak<TAB>javitott_alak: %r' % x)
-                ki.append({'strong': m[0], 'forras_alak': m[1], 'javitott_alak': m[2], 'xml': set()})
+                ki.append({'strong': m[0], 'forras_alak': m[1], 'javitott_alak': m[2], 'xml': set(),
+                           'kezek': 'KI23.11 két vak olvasó: hiba.'})
+    if not ki:
+        raise SystemExit('HIBA: a --tovabbi fájl üres: %s' % ut)
     return ki
 
 
@@ -305,7 +308,7 @@ def itelet_mod(sorok, ts, kezi):
                 raise SystemExit('HIBA: --kezi olyan sorra, amelynél nincs közös vers: %s %s' % (g, regi))
             hasznalt.add((g, regi))
         proba = proba_mezo([v for v, _ in k] or [p['tvers']], kezi.get((g, regi)))
-        indok = 'KI22.3 két kéz: hiba. Macula %s: %s %s; TAHOT %s: %s; a %s görög szónál álló %s elem helyett %s.' % (
+        indok = r.get('kezek', 'KI22.3 két kéz: hiba.') + ' Macula %s: %s %s; TAHOT %s: %s; a %s görög szónál álló %s elem helyett %s.' % (
             m['ref'], mstrong, m['szo'], p['tvers'], t['Ragozott alak'], g, regi, uj)
         indok += p.get('indok', '')
         if elso:
