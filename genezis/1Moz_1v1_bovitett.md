@@ -1,6 +1,6 @@
 # 1Móz 1:1 — Bővített PaRDeS tanulmány
 
-*v7 — 2026.12.23 (F75, 4. menet: az אֵת [*ét*] Strong-száma H0853; a *bará* igéről szóló állítás igetörzsre szűkítve, a
+*v7 — 2026-12-23 (F75, 4. menet: az *ét* tárgyjelölő Strong-száma H0853; a *bará* igéről szóló állítás igetörzsre szűkítve, a
 semmiből teremtés a Drashban és az idő kezdete a Sodban feltételes alakban [DT1241]; a szerzőségre mutató csonka ⚠️-hivatkozás
 törölve; az „Alkalmazás és tanítványság” rész a nevesített tanítókkal együtt kikerült.)*
 
@@ -70,7 +70,7 @@ kiegészítő idézetként felvéve a Remez-rétegbe.)*
 
 **⚠️ Megjegyzés a בָּרָא (*bará*) igéről:** az ige alapigetörzsben (Qal, 38 előfordulás) mindig Isten cselekvését írja le, és az 1Móz 1:1 ezt az alakot használja. Ez teológiai súlyt hordoz: a „teremtés” itt más, mint az emberi „készítés” vagy „formálás” (vö. יָצַר, *jácar*, 2:7). Egy másik igetörzsben (Piél) ugyanez az ige emberi munkát jelöl: erdőt irtani (Józs 17:15, 17:18), útjelzőt vésni (Ez 21:19), karddal vagdalni (Ez 23:47). 【NAPLO: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1254 | n=47 | ts=2026-12-23T15:21Z (47 igehely, 55 szó); igetörzsek: scope=Macula_heber-teljes | forras=Macula_heber_*.tsv | strong=H1254 | n=54 | ts=2026-12-23T15:24Z; a cselekvő: BDB H1254 és manual】
 
-*📚 Lexikai teljesség-ellenőrzés (2026.09.02):* mind az 5 tartalmi szó teljes BDB-szócikke (nem csak a rövid TBESH-kivonat) átnézve, Origin-lánc követve. Négynél (*bereshít, elohím, hasamájim, haárec*) a fenti értelmezés a szócikk elsődleges, a versben ténylegesen releváns jelentésárnyalatára épül, eltérő vagy elhallgatott alternatíva nélkül. A *bará* igéről l. a Drash-szakasz „Vitatott pont (2)” lexikai adalékát lent.
+*📚 Lexikai teljesség-ellenőrzés:* mind az 5 tartalmi szó teljes BDB-szócikke (nem csak a rövid TBESH-kivonat) átnézve, Origin-lánc követve. Négynél (*bereshít, elohím, hasamájim, haárec*) a fenti értelmezés a szócikk elsődleges, a versben ténylegesen releváns jelentésárnyalatára épül, eltérő vagy elhallgatott alternatíva nélkül. A *bará* igéről l. a Drash-szakasz „Vitatott pont (2)” lexikai adalékát lent.
 
 ---
 
@@ -94,7 +94,7 @@ A mondat kijelenti: Isten (*elohím*), minden más létezőt megelőzően, megte
 ⚠️ **Vitatott pont (2): creatio ex nihilo.** Tanítja-e a vers a semmiből való teremtést, vagy csupán a már meglévő káosz rendezéséről szól?
 - **Jon D. Levenson** (zsidó bibliatudós, *Creation and the Persistence of Evil*) amellett érvel, hogy Gen 1:1 önmagában nem feltétlenül állítja a semmiből teremtést — a hangsúly inkább a rend kialakításán van, hasonlóan más ókori közel-keleti teremtéselbeszélésekhez.
 - A patrisztikus és a legtöbb hagyományos keresztény olvasat (pl. **Órigenész**, majd a 2Makk 7:28-ra és Zsid 11:3-ra támaszkodó későbbi teológia) a *creatio ex nihilo*-t vallja: Isten előzetesen létező anyag nélkül alkotta meg a mindenséget.
-- **📚 Új lexikai adalék a vitához (2026.09.02, teljes BDB-szócikk alapján):** a *bará* gyök sémi rokonai (arab: "vágással formázni, kifaragni — nádtollat hegyezni, nyílvesszőt formázni"; föníciai: "vésnök, metsző mesterség") önmagukban **formálásra, alakításra** utalnak — ez elsőre Levenson olvasatát támasztaná alá. **A használat viszont Isten cselekvését emeli ki:** Qal alakban az igének mindig Isten az alanya. Ez azt mutatja meg, *ki* teremt, és nem azt, hogy *miből*: ugyanez az ige áll az 1Móz 1:27-ben az emberről, akit a 2:7 szerint Isten a föld porából formált. **Ibn Ezra** ezért tagadja, hogy a *bará* önmagában semmiből teremtést jelentene ([kommentár az 1Móz 1:1-hez](https://www.sefaria.org/Ibn_Ezra_on_Genesis.1.1)); **Ramban** szerint viszont a hébernek erre nincs más szava ([kommentár az 1Móz 1:1-hez](https://www.sefaria.org/Ramban_on_Genesis.1.1)). Ha a vers önálló főmondat (⚠️ 1), és az „ég és föld” a teljes mindenséget jelöli (Peshat), akkor a semmiből teremtés következik belőle; az ige ezt megengedi, de egymaga nem bizonyítja.
+- **📚 Új lexikai adalék a vitához (teljes BDB-szócikk alapján):** a *bará* gyök sémi rokonai (arab: "vágással formázni, kifaragni — nádtollat hegyezni, nyílvesszőt formázni"; föníciai: "vésnök, metsző mesterség") önmagukban **formálásra, alakításra** utalnak — ez elsőre Levenson olvasatát támasztaná alá. **A használat viszont Isten cselekvését emeli ki:** Qal alakban az igének mindig Isten az alanya. Ez azt mutatja meg, *ki* teremt, és nem azt, hogy *miből*: ugyanez az ige áll az 1Móz 1:27-ben az emberről, akit a 2:7 szerint Isten a föld porából formált. **Ibn Ezra** ezért tagadja, hogy a *bará* önmagában semmiből teremtést jelentene ([kommentár az 1Móz 1:1-hez](https://www.sefaria.org/Ibn_Ezra_on_Genesis.1.1)); **Ramban** szerint viszont a hébernek erre nincs más szava ([kommentár az 1Móz 1:1-hez](https://www.sefaria.org/Ramban_on_Genesis.1.1)). Ha a vers önálló főmondat (⚠️ 1), és az „ég és föld” a teljes mindenséget jelöli (Peshat), akkor a semmiből teremtés következik belőle; az ige ezt megengedi, de egymaga nem bizonyítja.
 
 ### Sod (Titok)
 Ha a vers mindennek a kezdetéről szól (lásd ⚠️ 1 és 2), akkor a „kezdetben” nemcsak időbeli kezdőpont, hanem az idő kezdete is: az ég és a föld a teremtett totalitás (Peshat), és ennek az idő is része. Így érti Augustinus is, aki szerint Isten nem *időben*, hanem az idővel *együtt* teremtett (5. pont).
@@ -172,7 +172,7 @@ Ha a vers mindennek a kezdetéről szól (lásd ⚠️ 1 és 2), akkor a „kezd
 | Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
 | בְּרֵאשִׁית (H7225) | ✅ | nincs | 51 | nincs önálló | nem releváns | megerősítve, nincs eltérés |
-| בָּרָא (H1254) | ✅ | nincs | 55 | l. Drash 2. (az érv szűkítve, F75) | nem releváns | beépítve |
+| בָּרָא (*bará*, H1254) | ✅ | nincs | 55 | l. Drash 2. (az érv szűkítve, F75) | nem releváns | beépítve |
 | אֱלֹהִים (H430) | ✅ | nincs | 2603 | nincs önálló | nem releváns | megerősítve, nincs eltérés |
 | הַשָּׁמַיִם (H8064) | ✅ | nincs | 420 | ✅ 2/f: הַשָּׁמַיִם/הָאָרֶץ merizmus, 180 közös igehely — túl gyakori, nem rejtett minta | nem releváns | megerősítve |
 | הָאָרֶץ (H776) | ✅ | nincs | 2504 | l. fenti sor (2/f) | nem releváns | megerősítve |

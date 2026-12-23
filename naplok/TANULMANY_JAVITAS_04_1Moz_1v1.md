@@ -31,6 +31,7 @@ A kihagyás érvet és Sod-állítást nem döntött meg: a Sod sem a tanítói 
 - **A *bará* proveniencia-sora saját futásból való, `n=47`.** A T0-ban `n=55` áll; a `lekerdez.py` `n` mezője az igehelyek száma (47), az 55 a szó-előfordulásoké.
 - A Drash ⚠️ 2-ben Ibn Ezra és Ramban mellé bekerült a kommentár hivatkozása, a T0 képviselő-táblájából. A két oldalt ez a menet nem nyitotta meg újra.
 - Három, a T0-ban szöveggel nem megadott hely a szűkített érvhez igazodott: a lexikai teljesség-ellenőrzés utolsó mondata („új, eddig ki nem használt megfigyelés”), a „Vitatott pontok jelzése” zárójele, és a „Bibliai nyelvek” zárójeles mondata (törölve, a T0 szerint).
+- A megérintett sorok E12- és E13-találata is javult: két helyen a 2026-09-02-i dátum kikerült (a v5 verziósorban megvan), a 7. pont *bará*-sora kiejtést kapott.
 
 ## Törölt helyek
 
