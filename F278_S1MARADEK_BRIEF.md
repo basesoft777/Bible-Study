@@ -3,7 +3,7 @@ feladat: 278
 cim: A generátoros S1-maradék hibafajtánként (241 Z20, 3. kör): a 2. tábla, a Kolofon-előtti tanútábla, az 5. és a 6. szakasz tíz súlyos helye
 kod: S1MARADEK
 tipus: feladat
-allapot: dontesre_var
+allapot: lezarva
 ag: claude/f278-s1-maradek
 fazis: folyamat
 munka: folyamat
@@ -13,11 +13,12 @@ alap: 92d524e1
 merce_vakfolt: a kész lapot néző kapuk és a lap újraolvasása csak a javított fajtákat mérik, más hibát nem; hogy a javítás más motívum lapján új hibát szül-e, azt a kapuk nem mérik, más motívumon csak jeleznek; a Z19 után megjelent új S1-hely kimarad, ha a 2. lépés mérése nem találja meg
 szerkeszto_szava: „Igen, így” (2026-12-07, chat az integrátoron át)
 ad: a Z19 tíz, ma is álló generátoros S1-helye (HF15, HF16, HF19, HF42–HF48) eltűnik a három lapról, mindegyik a kész lapot néző saját kapujával vagy generátortesztjével; az új vagy átfogalmazott lapmondat kód előtt mintaként jóváhagyott (D7)
-kovetkezo: "Te: a PR lapnézése (C5: a kiadott HAMART-lap két sora) és merge"
+kovetkezo: "lezárva"
 olvas: [naplok/F267_hibafajtak.tsv, naplok/F267_olvasoi_talalatok.tsv, naplok/F241_IRANYITAS.md, naplok/F270_jelentes.md, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv]
 ir: [eszkozok/lapgen/, adat/lapgen_sablonok.tsv, eszkozok/lapgen/tesztek/, eszkozok/lapgen/TERKEP.md, eszkozok/lapgen_gyors_proba.py, naplok/F278_jelentes.md, naplok/F278_kerdes.md, adat/olvasoi_nevtabla.tsv, adat/sablon_osztalykapu_ismert.tsv, adat/lap_javitasok.tsv]
 fugg: []
 nem_fugg: [291, 292]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): elkészült: PR #1104 (41ca0d452) beolvadt; naplok/F278_jelentes.md: 10/10 hely eltűnt. A brief és a FELADATOK.md állapotmezője elavult."
 ---
 
 # A generátoros S1-maradék hibafajtánként (241 Z20, 3. kör)

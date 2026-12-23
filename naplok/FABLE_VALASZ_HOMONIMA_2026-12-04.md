@@ -102,7 +102,7 @@ A becslések nem mértek; a ×1,7 szorzó nincs bennük.
 | 3 | A jelzés alakja: több forrás eltérése (BDB-szócikkszám, TAHOT-homográf, Strong-származtatás, görög megfelelés), nem a BDB ítélete; rendezés, szűrés, alapértelmezés nélkül | a szótár tanú marad, nem vezető | 3–5 (1–2 session, ellenőrrel) | elvetve: mért haszon nélkül, a kevert homonima 0 (DT1038) |
 | 4 | Sorrend: a szerző a B3-nál saját szóval rögzíti, melyik szót érti a motívum, és a jelzést csak utána látja | a horgonyhatás ellen | 0,5 | elvetve: jelzés nélkül nincs mit megelőzni (DT1038) |
 | 5 | Az elutasítás indoka a negatív kritérium; „más BDB-jelentés” egyedüli indokként nem áll (a KIRALY-001 6 sora a minta) | a határt a mi kizárásaink rajzolják | 0,5; a 6 sor átírása külön 0,5 | DT1038 (irány elfogadva); a megvalósítás: N272 |
-| 6 | A homográf-betű visszavétele a TAHOT-kivonatba (N228 (1)), utána a beépített sorok homonim hamis tagjainak mérése | a 2. kérdés száma ma nem mérhető | 2–3 + 1–1,5 | N228 (az (1) pont őrzi) |
+| 6 | A homográf-betű visszavétele a TAHOT-kivonatba (N228 (1)), utána a beépített sorok homonim hamis tagjainak mérése | a 2. kérdés száma ma nem mérhető | 2–3 + 1–1,5 | elvetve: a mai célhoz nem ad (N228, KU6-takarítás, 2026-12-22) |
 | 7 | A tehóm gyöke: döntés, hogy a Strong származtatása (H1949) a lapra kerül-e vitatott pontként, vagy indokkal kimarad | a csendes kihagyás helyett rögzített döntés | 0,3 | N272 (rád vár: a tehóm gyöke a lapon) |
 | 8 | Előről írt cikknél lista a régi lap át nem vett állításairól, egy-egy sor indokkal (ötlet, nem munka) | a forrásválasztás ne döntsön csendben | 0,5 cikkenként | N272 (ötlet, munka csak a te szavadra) |
 <!-- /JAVASLAT-MUTATO -->

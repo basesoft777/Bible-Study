@@ -7,12 +7,13 @@ fazis: 1
 modell: opus
 sav: CONTENT
 munka: folyamat
-allapot: nem_indult
+allapot: lezarva
 ad: 20 szócikkre olvasóbarát, „modell-kimenet” jelölésű jelentésmagyarázat a BDB szövegéből és a hivatkozott versekből, költségméréssel; a DT169 (folytatódjon-e a teljes BDB-re) döntési alapja
-kovetkezo: Indítható a fugg szerint (a #105 után); a DT169 a próba költségmérése után dől el
+kovetkezo: "lezárva"
 olvas: [adat/bdb_aranyminta.tsv, adat/bdb_vers_jelentes.tsv, konkordancia/BDB_teljes_unabridged.tsv, konkordancia/Karoli_1908.tsv, eszkozok/olvaso_szerver/]
 ir: [adat/bdb_magyarazat_proba.tsv, adat/SEMA.md, adat/datasetek.tsv, eszkozok/olvaso_szerver/blokkok.py, eszkozok/olvaso_szerver/teszt_olvaso_szerver.py]
 fugg: [99, 102, 103, 104, 105]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: Új tartalom próbája, nem hibajavítás és nem mai cél."
 ---
 
 # F<nn>_BDB_MAGYARAZAT_BRIEF.md — modell-magyarázat próbája
