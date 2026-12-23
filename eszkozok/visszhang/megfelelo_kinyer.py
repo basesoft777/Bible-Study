@@ -22,7 +22,8 @@ adja-e vissza a lánc szavát minden láncversben (DT639). Szóillesztés nincs,
              a LXX-oszlop gépileg: a tábla nem LXX láncsoraiban álló (strong, igehely) párokra a `LXX_OS` versének
              azon lemmái, amelyek a héber szó versszintű LXX-párjai között (`LXX_versszintu_parok.tsv`) a leggyakoribb
              öt közt állnak; egyetlen lemma (vagy egy szócsalád): `kinyeres`=gepi, ellenőrzött; több vagy egy sem:
-             a sor alak nélkül, a `megjegyzes` kimondja, ellenőrizetlen (modell-kinyerésre vár).
+             a sor alak nélkül, a `megjegyzes` kimondja, ellenőrizetlen (modell-kinyerésre vár). Újrafuttatáskor csak a
+             motívum gépi LXX-sorait írja újra; a `kezi` és a `modell` sor (második kézzel ellenőrzött) változatlan (N183).
     ellenoriz
              a tábla szerkezete: oszlopszám, zárt értékek, kulcs-egyediség, proveniencia; kilépési kód 1 hibánál.
 
@@ -46,6 +47,7 @@ OSZLOPOK = ['motivum', 'strong', 'igehely', 'forras', 'alak', 'lemma', 'kiejtes'
             'kinyeres', 'modell', 'ellenorzes', 'proveniencia']
 FORRASOK = ('targum', 'vulgata', 'lxx', 'bdb')
 KINYERES = ('gepi', 'modell', 'kezi')
+ORZOTT_KINYERES = ('kezi', 'modell')   # az `lxx` parancs az ilyen LXX-sort nem írja újra (N183)
 FEJ_MEGJ = ('# A visszhang-blokk kinyerő táblája (F178.5). Kulcs: motivum + strong + igehely + forras (+ alak a bdb '
             'soroknál a nyelv és a jelentés is). Séma: adat/SEMA.md 2.53. Ellenőrizetlen sor (üres `ellenorzes`) a lapon nem renderel.')
 LXX_TOP = 5
@@ -357,18 +359,20 @@ def lxx(a):
             for r in tsv_olvas(os.path.join(GYOKER, 'konkordancia', 'LXX_OS', f)):
                 lxx_os.setdefault(r.get('igehely_karoli', ''), []).append(r)
     betoldott = {(r['strong'], r['igehely']) for r in tabla if r['motivum'] == a.motivum and r['betoldas'] == 'igen'}
-    kezi = {(r['strong'], r['igehely']) for r in tabla
-            if r['motivum'] == a.motivum and r['forras'] == 'lxx' and r['kinyeres'] == 'kezi'}
-    # a betoldás-sor és a kézi LXX-sor nem gépi (a betoldott szónak nincs héber párja a versben)
+    orzott = {(r['strong'], r['igehely']) for r in tabla
+              if r['motivum'] == a.motivum and r['forras'] == 'lxx' and r['kinyeres'] in ORZOTT_KINYERES}
+    # a betoldás-sor és az őrzött (kézi vagy modell-) LXX-sor nem gépi (a betoldott szónak nincs héber párja a versben);
+    # az őrzött pár itt kimarad, lent az `uj` szűrőjében megmarad: a kettő csak együtt ad egyedi kulcsot
     parok_szuksegesek = sorted({(r['strong'], r['igehely']) for r in tabla
                                 if r['motivum'] == a.motivum and r['forras'] in ('targum', 'vulgata') and r['igehely']}
-                               - betoldott - kezi)
+                               - betoldott - orzott)
     # a görög lemmák versgyakorisága a teljes LXX_OS-ben (a Dice-arány nevezőjéhez)
     g_versek = {}
     for hely_, toks in lxx_os.items():
         for g in {t.get('strong') for t in toks if (t.get('strong') or '').isdigit()}:
             g_versek['G%04d' % int(g)] = g_versek.get('G%04d' % int(g), 0) + 1
-    uj = [r for r in tabla if not (r['motivum'] == a.motivum and r['forras'] == 'lxx' and r['kinyeres'] != 'kezi')]
+    uj = [r for r in tabla if not (r['motivum'] == a.motivum and r['forras'] == 'lxx'
+                                   and r['kinyeres'] not in ORZOTT_KINYERES)]
     heber_versek = tahot_versek({h for _, h in parok_szuksegesek})
 
     def dice_heber(strong):

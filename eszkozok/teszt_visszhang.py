@@ -9,6 +9,7 @@ eszkozok/teszt_visszhang.py -- F176 (VISSZHANG_ADAT) tesztek:
   * az ot visszhang-tabla szerkezete: oszlopszam, igehely-forma, a README tetelszama egyezik a sorszammal,
     a THGNT-szoveg nem szerepel, a Vulgata-lábjegyzet nem szerepel, a HAMART-001 elso futasanak elvart eredmenye.
     (A tablateszteket csak akkor futtatja, ha a tablak a repoban megvannak.)
+  * N183: a megfelelo_kinyer.py lxx a kezi es a modell LXX-sort meghagyja.
 
     python eszkozok/teszt_visszhang.py
 """
@@ -355,6 +356,42 @@ class Szamozas(unittest.TestCase):
             finally:
                 TK.TABLA, CL.lekerdez = regi_tabla, regi_lek
         self.assertEqual(kor, {'Róm 10:7': '4. sz. (HCF: 339)', 'Jób 38:16': '3. sz.'})
+
+
+class MegfeleloKinyero(unittest.TestCase):
+    """N183: a `megfelelo_kinyer.py lxx` a második kézzel ellenőrzött LXX-sorokat (kezi, modell) meghagyja.
+    A kinyerő a valódi táblát csak olvassa: a `tabla_ir` elfogóra cserélve."""
+
+    MOTIVUMOK = ('HAMART-001', 'ISTENTISZT-001', 'TEREMT-001')
+
+    @classmethod
+    def setUpClass(cls):
+        import megfelelo_kinyer as MK
+        cls.MK = MK
+        cls.tabla = MK.tsv_olvas(MK.TABLA)
+
+    def _lxx_kimenet(self, motivum):
+        import types
+        elfogott, regi = [], self.MK.tabla_ir
+        self.MK.tabla_ir = elfogott.append
+        try:
+            self.MK.lxx(types.SimpleNamespace(motivum=motivum))
+        finally:
+            self.MK.tabla_ir = regi
+        self.assertEqual(len(elfogott), 1)
+        return elfogott[0]
+
+    def test_lxx_az_orzott_sort_meghagyja(self):
+        for motivum in self.MOTIVUMOK:
+            with self.subTest(motivum=motivum):
+                orzott = [r for r in self.tabla if r['motivum'] == motivum and r['forras'] == 'lxx'
+                          and r['kinyeres'] in ('modell', 'kezi')]
+                self.assertTrue(orzott)
+                ki = self._lxx_kimenet(motivum)
+                kulcsok = [self.MK.kulcs(r) for r in ki]
+                kettos = sorted({k for k in kulcsok if kulcsok.count(k) > 1})
+                valtozott = [r['strong'] + ' ' + r['igehely'] for r in orzott if r not in ki]
+                self.assertEqual((valtozott, kettos), ([], []))
 
 
 if __name__ == '__main__':
