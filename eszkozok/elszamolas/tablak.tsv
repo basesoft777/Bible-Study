@@ -734,3 +734,7 @@ naplok/TANU_meres/bdb_szabaly_jelentes.md	szulo			naplok/TANU_meres/bdb_szabaly_
 naplok/TANU_meres/bdb_szabaly_l12.tsv	kizart					gépi jelöltlista (KI22.16, L12 betűcsere), nem ítélet; a kézi ítéletek a minta és a nem_hiba táblában
 naplok/TANU_meres/bdb_szabaly_vershiv.tsv	kizart					gépi jelöltlista (KI22.16, VERSHIV), nem ítélet; a kézi ítéletek a minta és a nem_hiba táblában
 naplok/FELADAT_DONTESEK_2026-12-22.tsv	kizart					szétszórt nyitott feladatok szerkesztői döntései (feladatkezelés), nem adatítélet
+naplok/F241_VERSSZAM_ATVALTAS_terv_2026-12-23.md	kizart					a Tervező terve a héber versszámok átváltásáról, nem adatítélet
+naplok/USZ_VERSSZAM/hatar_iteletek.tsv	kizart					mérés (N-F114a, ÚSZ-versszámozás, Károli–KJV), adatba nem való: a megfeleltető tábláról a szerkesztő dönt; a lelet a naplok/USZ_VERSSZAM/eltolodasok.tsv (#1458; a kizárás a kapitány javaslata)
+naplok/USZ_VERSSZAM/jelentes.md	kizart					mérés (N-F114a, ÚSZ-versszámozás, Károli–KJV), adatba nem való: a megfeleltető tábláról a szerkesztő dönt; a lelet a naplok/USZ_VERSSZAM/eltolodasok.tsv (#1458; a kizárás a kapitány javaslata)
+naplok/USZ_VERSSZAM/minta_iteletek.tsv	kizart					mérés (N-F114a, ÚSZ-versszámozás, Károli–KJV), adatba nem való: a megfeleltető tábláról a szerkesztő dönt; a lelet a naplok/USZ_VERSSZAM/eltolodasok.tsv (#1458; a kizárás a kapitány javaslata)
