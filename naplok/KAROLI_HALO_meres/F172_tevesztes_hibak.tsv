@@ -1,0 +1,19 @@
+# GENERÁLT: eszkozok/karoli_halo/f172_meres.py — kézzel nem szerkesztendő
+# scope=F172-minta, 1599 Károli-szó | forras=f172/kulso_biralo/harom_biralo_itelet.tsv, f172/keret.tsv, adat/karoli_strong/ (modell-kimenet) | ts=2026-12-23T09:42Z
+igehely	karoli_szo	megnevezett	ag	vers_szinten_is	tevesnek_itelo_biralo
+Jób 9:24	Nem	H0518	a	igen	opus,gemini,gpt
+2Móz 33:17	ezt	H1697	a	igen	opus
+4Móz 14:24	a	H8033	a	nem	opus,gpt
+4Móz 32:20	mit	H1697	a	igen	opus,gemini,gpt
+5Móz 11:14	esőt	H4306	a	igen	opus,gemini,gpt
+Ez 43:19	valók	H1992	a	nem	opus
+Jer 22:27	arra	H8033	a	nem	opus
+2Sám 23:10	de	H0389	a	igen	gemini,gpt
+ApCsel 21:16	egy	G5100	a	nem	opus,gemini,gpt
+Luk 4:43	küldettem	G0649	a	igen	opus,gemini,gpt
+Luk 16:10	az	G1510	a	igen	gemini,gpt
+Jel 1:14	olyanok	G5613	a	igen	gemini,gpt
+1Ján 2:14	fogva	G0746	a	igen	opus,gemini,gpt
+Jak 3:15	az	G1510	a	igen	opus,gemini,gpt
+Róm 14:2	Némely	G3303	a	igen	opus,gemini,gpt
+Zsid 12:25	meg	G0991	a	nem	gemini,gpt
