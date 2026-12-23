@@ -1802,8 +1802,9 @@ def _blob(commit, ut, gyoker):
 def main_megmaradt(regi, fo, uj):
     """A main változtatása (`regi` → `fo`) benne van-e `uj`-ban: 'megvan' / 'elveszett' / 'kerdeses'. A paraméterek bájtok,
     a nem létező fájl None. Megvan, ha a main változtatását `uj`-ra rámásolva semmi nem változik, vagy ütközésnél a main
-    minden új sora ott áll és minden törölt sora hiányzik. Elveszett, ha tisztán rámásolható volna, tehát hiányzik, vagy a
-    fájl a main előtti állapotában áll. Ütközésnél, törlésnél és bináris fájlnál gép nem dönt: kérdéses."""
+    minden új sora ott áll, minden törölt sora hiányzik, és új sora a régi fájlban nem szerepelt. Elveszett, ha tisztán
+    rámásolható volna, és a sorai sincsenek meg, vagy a fájl a main előtti állapotában áll. Minden más (áthelyezett vagy
+    ismétlődő sor, egyéb ütközés, törlés, bináris fájl) kérdéses: gép nem dönt."""
     if uj == fo:
         return 'megvan'
     if uj == regi:
@@ -1823,13 +1824,17 @@ def main_megmaradt(regi, fo, uj):
         r = subprocess.run(['git', 'merge-file', '-p'] + nevek, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
     finally:
         shutil.rmtree(mappa, ignore_errors=True)
-    if r.returncode == 0:
-        return 'megvan' if r.stdout == uj_s else 'elveszett'
+    if r.returncode == 0 and r.stdout == uj_s:
+        return 'megvan'
     if r.returncode > 127:      # a git hibája; 1..127 az ütközések száma
         return 'kerdeses'
     c_regi, c_fo, c_uj = (collections.Counter(x.split(b'\n')) for x in (regi_s, fo_s, uj_s))
-    megvan = all(c_uj[x] >= c_fo[x] for x in c_fo - c_regi) and all(c_uj[x] <= c_fo[x] for x in c_regi - c_fo)
-    return 'megvan' if megvan else 'kerdeses'
+    uj_sorok, torolt = c_fo - c_regi, c_regi - c_fo
+    sorai_megvannak = all(c_uj[x] >= c_fo[x] for x in uj_sorok) and all(c_uj[x] <= c_fo[x] for x in torolt)
+    if r.returncode == 0:
+        return 'kerdeses' if sorai_megvannak else 'elveszett'
+    egyertelmu = (uj_sorok or torolt) and not any(c_regi[x] for x in uj_sorok)
+    return 'megvan' if sorai_megvannak and egyertelmu else 'kerdeses'
 
 
 def visszacsinalt_utak(a, b, alap, gyoker):

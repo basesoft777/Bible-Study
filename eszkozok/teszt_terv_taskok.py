@@ -805,7 +805,13 @@ class KeszPrTeszt(KeszTeszt):
                 ('kerdeses', regi, fo, regi.replace(b'2\n', b'TASK\n', 1)), ('kerdeses', regi, fo, None),
                 ('megvan', regi, None, None), ('elveszett', regi, None, regi), ('kerdeses', regi, None, task),
                 ('elveszett', None, fo, None), ('megvan', None, b'a\n', b'a\nb\n'), ('kerdeses', None, b'a\n', b'b\n'),
-                ('kerdeses', b'\0a', b'\0b', b'\0c')):
+                ('kerdeses', b'\0a', b'\0b', b'\0c'),
+                # a main végre fűzött sorát a task a rendezett helyére tette
+                ('kerdeses', b'r10\nr20\nr30\n', b'r10\nr20\nr30\nr15\n', b'r10\nr15\nr20\nr30\n'),
+                # a main áthelyezett egy sort, a task a régi helyén hagyta és mellé írt
+                ('kerdeses', b'a\nb\nzar\n', b'zar\na\nb\n', b'T\na\nb\nzar\n'),
+                # a main ismétlődő sora elveszett, a task máshova írt egy ugyanolyat
+                ('kerdeses', b'f\nx\ng\ny\nret\n', b'f\nx\ng\nret\ny\nret\n', b'f\nret\nx\ng\nT\ny\nret\n')):
             self.assertEqual(T.main_megmaradt(r, f, u), vart, (r, f, u))
 
     def ket_sor(self, g):
