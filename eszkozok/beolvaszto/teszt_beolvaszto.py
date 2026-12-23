@@ -3358,15 +3358,17 @@ def test_za3_osztalyok():
             (SZO1, SZO1[::-1], 'betu', 'ATEMELT::egyeb', 'atemelt_igazolas'),
             (SZO1, SZO1 + ' ' + SZO2, 'sef_rend', 'ATEMELT::egyeb', 'atemelt_igazolas'),
             (SZO1 + H['alef'] + ' ' + SZO2, SZO2 + ' ' + SZO1, 'heber_sorrend', 'ATEMELT::szorend', 'atemelt_igazolas'),
-            # igazolt csere mellett eltűnő elem: a törlést is az idézet igazolja, a két szomszéd szóval
+            # igazolt csere mellett eltűnő elem: teljes idézettel, a két szomszéd szóval sem megy át
             ('5:6; 7:9', '7:8', 'igehely', 'ATEMELT::igehely ;; ' + SEF + 'Ex 7:8', 'atemelt_igazolas'),
-            ('5:6; 7:9', '7:8', 'igehely', 'ATEMELT::igehely ;; ' + SEF + 'Arabic 7:8 vege', 'rendben'),
+            ('5:6; 7:9', '7:8', 'igehely', 'ATEMELT::igehely ;; ' + SEF + 'Arabic 7:8 vege', 'atemelt_igazolas'),
             ('5:6; 7:9', '7:8; 5:6', 'igehely', 'ATEMELT::igehely ;; ' + SEF + 'Ex 7:8', 'atemelt_igazolas'),
             ('Hos Amos 7:8', 'Joel 7:8', 'hivatkozas', 'ATEMELT::hivatkozas ;; ' + SEF + 'Joel', 'atemelt_igazolas'),
             ('valami egy 7:9', 'Ex 7:8', 'hivatkozas', 'ATEMELT::hivatkozas ;; ' + SEF + 'Ex 7:8', 'atemelt_igazolas'),
             ('5:6a 7:9', '5:6b 7:8', 'igehely', 'ATEMELT::igehely ;; ' + SEF + 'Ex 7:8', 'atemelt_igazolas'),
             ('Psalm Gen 7:8', 'Psa 7:8', 'hivatkozas', 'ATEMELT::hivatkozas ;; ' + SEF + '\u03c8 7:8', 'atemelt_igazolas'),
-            ('Psalm Gen 7:8', 'Psa 7:8', 'hivatkozas', 'ATEMELT::hivatkozas ;; ' + SEF + 'Arabic \u03c8 7:8 vege', 'rendben'),
+            ('Psalm Gen 7:8', 'Psa 7:8', 'hivatkozas', 'ATEMELT::hivatkozas ;; ' + SEF + 'Arabic \u03c8 7:8 vege', 'atemelt_igazolas'),
+            ('7:8 vege tobb Hos 5:6; 7:9', '7:8 vege tobb Hos 7:8', 'igehely',                      # más hely idézete
+             'ATEMELT::igehely ;; ' + SEF + 'Arabic 7:8 vege', 'atemelt_igazolas'),
             # a megtartott osztály sora mást is változtat
             (rend[0] + ' 5:7', rend[1] + ' 5:6', 'heber_sorrend', 'ATEMELT::szorend', 'atemelt_igazolas'),
             (rend[0] + ' Hos', rend[1] + ' Joel', 'heber_sorrend', 'ATEMELT::szorend', 'atemelt_igazolas'),
@@ -3614,6 +3616,9 @@ def test_za11_tiltolista_netto_valtozas():
             ([at(MEMES, SZO1), at(SZO1, PES)], mp, 1),                                              # láncolt csere
             ([at('end', 'x'), at(MEMES + ' x', PES + ' x')], (MEMES + ' end', PES + ' end'), 1),
             ([at(MEMES, PES[0] + '\u05b8' + PES[1:])], mp, 1),                                      # más pontozással
+            ([at('Gen Arabic', 'Arabic x')], ('Gen', 'Arabic'), 1),                                 # eltolódás balra, jobbra
+            ([at('Gen Arabic', 'x Gen')], ('Arabic', 'Gen'), 1),
+            ([at('Gen Arabic', 'Arabic Gen')], ('Gen', 'Arabic'), 0),                               # szórendcsere
             ([at(MEMES, SZO1), at(SZO1, SZO2)], mp, 0),                                             # harmadik alak
             ([jel('Arabic', 'Arabic […]')], ('Arabic', 'Arabic […]'), 1),
             ([jel(',', '[…],')], ('Arabic', 'Arabic […]'), 1),                                      # „Arabic[…],”
@@ -3644,6 +3649,16 @@ def test_za12_csere_szele():
     for s in (at('Gen ', 'Gen'), at('5:6 ', '5:6')):
         with _at_repo([s]) as (g, _ut):
             _at_mer(g, 1, 'bdb_pr-00001: tanúkapu: atemelt_szel', 'tanúkapun bukott: 1')
+    for sz, regi, uj, vart in (('Ex 5:6-8 vege', '-', ', ', 1), ('Ex 5:6, 8 vege', ', ', '-', 1), ('Ex 5:6, 8 vege', ',', '-', 1),
+                               ('Ex 5:6 - 8 vege', '-', ',', 1), ('Ex 5:6 a vege', ' a', 'a', 1), ('Ex 5:6, 8 vege', ',', ';', 0)):
+        with ideiglenes_repo() as g:
+            _at_alap(g)
+            _ir(g, M.SZAKASZOK, olvas(g, M.SZAKASZOK).decode('utf-8').split('\n')[:-1] + [_sor('H0001', '9', '', sz, '')])
+            commit(g)
+            _at_naplo(g, [_at_sor(regi, uj, 'sef_rend', 'ATEMELT::egyeb', EN_K % 9)])
+            ki = cli(g, 'utomeres', os.path.join(g, *M.NAPLO.split('/')))[1]
+            assert ('atemelt_szel' in ki) == bool(vart), (sz, regi, uj, ki)
+    assert M.szel_baj('Ex ', '5:6', '5:7', '-8') is None          # a szám cseréje a tartományban: az igazolás dolga
     with _at_repo([at('Arabic,', '(Arabic'), at(MEMES, MEMES[0] + '\u05b8' + MEMES[1:])]) as (g, _ut):
         _at_mer(g, 0, 'írásjel-változást is hordoz (nem hiba, nézendő): 1: bdb_pr-00001',
                 'pontozás-változást is hordoz (nem hiba, nézendő): 1: bdb_pr-0000')

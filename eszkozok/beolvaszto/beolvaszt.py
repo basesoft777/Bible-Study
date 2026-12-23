@@ -1408,7 +1408,7 @@ class Allapot:
             self.sorok[sor['azon']] = (sor, ck, kivett)
             if sor['tanuk'].startswith(ATEMELT.JEL):
                 bal, jobb = szoveg[max(0, p - 80):p], szoveg[p + len(regi):p + len(regi) + 80]
-                baj = ATEMELT.szel_baj(re.split(r'\s', bal)[-1], regi, uj, re.split(r'\s', jobb)[0])
+                baj = ATEMELT.szel_baj(bal, regi, uj, jobb)
                 if baj:
                     self.szel_bajok[sor['azon']] = baj
         elif sor['fajta'] == 'visszavonas':

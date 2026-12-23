@@ -11,7 +11,7 @@ elhagyhatóan a sor saját tanúi (` ;; NÉV::hely::igazol::idézet`).
 
 A `MEGTARTOTT` osztály sora önmagában elég, ha a csere csak a megtartott osztályok változásait hordozza (`idegen_valtozas`).
 Az `IGAZOLANDO` osztályé, és ami mást is változtat, csak a sor saját igazolásával: az új elemek mindegyike álljon a sor
-tanúinál, és az eltűnő elemet is új elem vagy az idézet fedezze (`igazolas_hianya`).
+tanúinál, és minden eltűnő elem helyén új álljon (`igazolas_hianya`).
 
 Tiltólista: az elvetett cserék névsora (`TILTO`); a lenyomata ugyanabban a jegyzéksorban áll. A kapu a cella nyers (a napló
 alapján álló) és végső szövegének nettó változását méri a nyers szöveg helyein (`tilto_el`): nem számít, hány sor, milyen
@@ -269,9 +269,18 @@ def iras_valtozas(regi, uj):
     return [nev for nev, f in (('írásjel', irasjelek), ('pontozás', pontok)) if f(regi) != f(uj)]
 
 
+def _versvaz(s):
+    return [_SZAM.sub('#', x) for x in versreszek(s)]
+
+
 def szel_baj(bal, regi, uj, jobb):
-    """A csere a szomszédos írásjegyekkel (`bal`, `jobb`: szóközig) számot vagy szót olvaszt össze vagy vág ketté: a leírása,
-    különben None. A csere saját szövegében ez nem látszik."""
+    """A csere a szomszédos szöveggel (`bal`, `jobb`) számot vagy szót olvaszt össze vagy vág ketté, vagy a szomszéd számhoz
+    tapadó versrész-betűt, tartomány-kötőjelet változtat: a leírása, különben None. A csere saját szövegében ez nem látszik."""
+    a, b, c, d = (collections.Counter(_versvaz(x)) for x in (regi, uj, bal + regi + jobb, bal + uj + jobb))
+    if (a - b, b - a) != (c - d, d - c):
+        return 'versrész-betű vagy tartomány változik a csere szélén; a teljes számmal együtt, saját igazolással írandó: „%s” → „%s”' \
+            % (bal[-15:] + regi + jobb[:15], bal[-15:] + uj + jobb[:15])
+    bal, jobb = re.split(r'\s', bal)[-1], re.split(r'\s', jobb)[0]
     for nev, f in (('szám', szamok), ('szó', szavak), ('héber szó', mssh)):
         a, b, c, d = (collections.Counter(f(x)) for x in (regi, uj, bal + regi + jobb, bal + uj + jobb))
         if (a - b, b - a) != (c - d, d - c):
@@ -298,26 +307,11 @@ def _egybe(s):
     return ''.join(unicodedata.normalize('NFC', s).split())
 
 
-def _torles_az_idezetben(uj, cella, idezetek):
-    """Igaz, ha egy idézetben a teljes új alak megszakítás nélkül áll, a cellabeli bal és jobb szomszéd szavával együtt; a
-    könyvnév angol, Sefaria- és Károli-alakja itt is egyenértékű."""
-    def alak(s):
-        s = re.sub(r'(%s)(?=[^\W_])' % _HEBER_JEL.pattern, r'\1 ', unicodedata.normalize('NFC', s))
-        return _egybe(_KONYV_RX.sub(lambda m: 'könyv:%s ' % _konyv(m[1], m[2]) if _konyv(m[1], m[2]) else m[0], s))
-    p = cella.find(uj) if uj.strip() else -1
-    while p >= 0:
-        bal, jobb = cella[:p].split()[-1:], cella[p + len(uj):].split()[:1]
-        if any(alak(' '.join(bal + [uj] + jobb)) in alak(q) for q in idezetek):
-            return True
-        p = cella.find(uj, p + 1)
-    return False
-
-
 def igazolas_hianya(regi, uj, tetelek, cella=''):
     """Mi hiányzik a sor saját igazolásából; None, ha semmi. `tetelek`: [(hely, idézet)] a megtalált, számító tanúk; `cella`:
     a cella mai szövege. Minden új elemnek (szám, könyvnév, szó, héber szó mássalhangzósan) a tanú idézetében vagy helyében
     kell állnia; új elem nélkül a teljes új alaknak az idézetben. Ha egy fajtából több elem tűnik el, mint ahány új, vagy a
-    sorrendjük is változik, a törlést is az idézet igazolja: a teljes új alak a két szomszéd szavával áll benne."""
+    sorrendjük is változik, a cserét idézet nem igazolja."""
     if not tetelek:
         return 'a sornak nincs saját tanúja'
     idezet = ' \n '.join(q for _h, q in tetelek)
@@ -348,9 +342,8 @@ def igazolas_hianya(regi, uj, tetelek, cella=''):
     el, uj_heber = heber_kulonbseg(regi, uj)
     if len(el) > len(uj_heber):
         torolt.append('héber szó')
-    if torolt:                                  # az igazolt törlés a teljes új alakot is igazolja
-        return None if _torles_az_idezetben(uj, cella, [q for _h, q in tetelek]) else \
-            'elemet törlő vagy átrendező csere (%s): az idézet nem igazolja a törlést' % ', '.join(torolt)
+    if torolt:
+        return 'elemet törlő vagy átrendező csere (%s): idézet nem igazolja' % ', '.join(torolt)
     if uj_elem or be or uj.count(_POTJEL) > regi.count(_POTJEL):
         return None
     if len(_egybe(uj)) < 2 or not any(_egybe(uj) in _egybe(q) for _h, q in tetelek):
@@ -444,6 +437,21 @@ def _massalhangzos(egysegek):
     return [''.join(mssh(x)) or x for x in egysegek if x not in ('\u05be', '\u05f3')]
 
 
+def _eltolva(ea, eb, ki, be, i, eltero):
+    """Igaz, ha a `ki` helyén az eltolódott szöveg miatt áll `be` (`A B` -> `B C`): a szomszédos eltérések közös ablaka
+    kiegyenlített, a `ki` fogy benne, és a helyén, a két szélétől mérve, `be` áll."""
+    for x in range(len(eltero)):
+        for y in range(x + 1, len(eltero)):
+            tol, ig, btol, big = eltero[x][0], eltero[y][1], eltero[x][2], eltero[y][3]
+            if ig - tol > 12 or tol > i:
+                break
+            if i + len(ki) <= ig and (ig - tol) - len(ki) == (big - btol) - len(be):
+                h = btol + i - tol
+                if eb[h:h + len(be)] == be and _db(ki, eb[btol:big]) < _db(ki, ea[tol:ig]):
+                    return True
+    return False
+
+
 def _elvegzi(ea, eb, et, tiltott, eltero):
     def el(i, j, k, m):
         tol, ig, btol, big = _ablak(eltero, i, j)
@@ -457,7 +465,10 @@ def _elvegzi(ea, eb, et, tiltott, eltero):
            for i, j in jelek for x in eltero):
         return True
     egyben = tiltott[0][0], tiltott[-1][1], tiltott[0][2], tiltott[-1][3]
-    return el(*egyben) or all(el(*x) for x in tiltott)
+    if el(*egyben) or all(el(*x) for x in tiltott):
+        return True
+    i, j, k, m = egyben
+    return j > i and m > k and _eltolva(ea, eb, ea[i:j], et[k:m], i, eltero)
 
 
 def mezo_illik(engedett, sor):
