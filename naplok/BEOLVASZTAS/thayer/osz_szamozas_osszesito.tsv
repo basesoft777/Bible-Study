@@ -431,3 +431,135 @@ konyv:Mal	rend|nem_eldontheto	1
 konyv:Mal	vitas	1
 kezi30	egyezik	22
 kezi30	nyitott_helyes	8
+lap:ALVIL-001	lathato_nem_elter	6
+lap:ALVIL-001	lathato_nincs_sor	3
+lap:ALVIL-001	lathato_osz	9
+lap:ALVIL-001	thayer_strong	1
+lap:ANTROP-001	korlat_elter_biztos	4
+lap:ANTROP-001	korlat_karoli_vers_mas	4
+lap:ANTROP-001	lathato_elter_biztos	2
+lap:ANTROP-001	lathato_elter_jeloletlen	2
+lap:ANTROP-001	lathato_nem_elter	28
+lap:ANTROP-001	lathato_nincs_sor	4
+lap:ANTROP-001	lathato_osz	34
+lap:ANTROP-001	thayer_strong	4
+lap:HAMART-001	korlat_elter_biztos	1
+lap:HAMART-001	korlat_karoli_vers_mas	1
+lap:HAMART-001	lathato_elter_biztos	1
+lap:HAMART-001	lathato_elter_jeloletlen	1
+lap:HAMART-001	lathato_nem_elter	5
+lap:HAMART-001	lathato_osz	6
+lap:HAMART-001	thayer_strong	5
+lap:ISTENTISZT-001	korlat_elter_ketes	3
+lap:ISTENTISZT-001	lathato_elter_jeloletlen	3
+lap:ISTENTISZT-001	lathato_elter_ketes	3
+lap:ISTENTISZT-001	lathato_nem_elter	4
+lap:ISTENTISZT-001	lathato_nincs_sor	3
+lap:ISTENTISZT-001	lathato_osz	10
+lap:ISTENTISZT-001	thayer_strong	1
+lap:TEREMT-001	thayer_strong	0
+lap:TEREMT-002	thayer_strong	0
+szabaly:1Kir	lxx egyezik/megkulonbozteto	12/17
+szabaly:1Kir	heber egyezik/megkulonbozteto	2/17
+szabaly:1Kir	angol egyezik/megkulonbozteto	5/17
+szabaly:1Krón	lxx egyezik/megkulonbozteto	0/2
+szabaly:1Krón	heber egyezik/megkulonbozteto	0/2
+szabaly:1Krón	angol egyezik/megkulonbozteto	2/2
+szabaly:1Móz	lxx egyezik/megkulonbozteto	2/7
+szabaly:1Móz	heber egyezik/megkulonbozteto	1/7
+szabaly:1Móz	angol egyezik/megkulonbozteto	5/7
+szabaly:1Sám	lxx egyezik/megkulonbozteto	3/6
+szabaly:1Sám	heber egyezik/megkulonbozteto	3/6
+szabaly:1Sám	angol egyezik/megkulonbozteto	4/6
+szabaly:2Kir	lxx egyezik/megkulonbozteto	0/1
+szabaly:2Kir	heber egyezik/megkulonbozteto	0/1
+szabaly:2Kir	angol egyezik/megkulonbozteto	1/1
+szabaly:2Krón	lxx egyezik/megkulonbozteto	1/9
+szabaly:2Krón	heber egyezik/megkulonbozteto	1/9
+szabaly:2Krón	angol egyezik/megkulonbozteto	8/9
+szabaly:2Móz	lxx egyezik/megkulonbozteto	6/22
+szabaly:2Móz	heber egyezik/megkulonbozteto	3/22
+szabaly:2Móz	angol egyezik/megkulonbozteto	16/22
+szabaly:2Sám	lxx egyezik/megkulonbozteto	0/1
+szabaly:2Sám	heber egyezik/megkulonbozteto	0/1
+szabaly:2Sám	angol egyezik/megkulonbozteto	1/1
+szabaly:3Móz	lxx egyezik/megkulonbozteto	0/5
+szabaly:3Móz	heber egyezik/megkulonbozteto	0/5
+szabaly:3Móz	angol egyezik/megkulonbozteto	5/5
+szabaly:4Móz	lxx egyezik/megkulonbozteto	1/4
+szabaly:4Móz	heber egyezik/megkulonbozteto	2/4
+szabaly:4Móz	angol egyezik/megkulonbozteto	3/4
+szabaly:5Móz	lxx egyezik/megkulonbozteto	0/16
+szabaly:5Móz	heber egyezik/megkulonbozteto	1/16
+szabaly:5Móz	angol egyezik/megkulonbozteto	16/16
+szabaly:Dán	lxx egyezik/megkulonbozteto	1/14
+szabaly:Dán	heber egyezik/megkulonbozteto	8/14
+szabaly:Dán	angol egyezik/megkulonbozteto	7/14
+szabaly:Ez	lxx egyezik/megkulonbozteto	0/5
+szabaly:Ez	heber egyezik/megkulonbozteto	1/5
+szabaly:Ez	angol egyezik/megkulonbozteto	5/5
+szabaly:Hós	lxx egyezik/megkulonbozteto	1/15
+szabaly:Hós	heber egyezik/megkulonbozteto	1/12
+szabaly:Hós	angol egyezik/megkulonbozteto	14/15
+szabaly:Jer	lxx egyezik/megkulonbozteto	58/76
+szabaly:Jer	heber egyezik/megkulonbozteto	14/76
+szabaly:Jer	angol egyezik/megkulonbozteto	18/73
+szabaly:Jer_25-51	lxx egyezik/megkulonbozteto	58/72
+szabaly:Jer_25-51	heber egyezik/megkulonbozteto	14/72
+szabaly:Jer_25-51	angol egyezik/megkulonbozteto	14/69
+szabaly:Jóel	lxx egyezik/megkulonbozteto	2/3
+szabaly:Jóel	heber egyezik/megkulonbozteto	2/3
+szabaly:Jóel	angol egyezik/megkulonbozteto	1/3
+szabaly:Jón	lxx egyezik/megkulonbozteto	2/2
+szabaly:Jón	heber egyezik/megkulonbozteto	2/2
+szabaly:Jón	angol egyezik/megkulonbozteto	0/2
+szabaly:Józs	lxx egyezik/megkulonbozteto	1/1
+szabaly:Józs	heber egyezik/megkulonbozteto	0/1
+szabaly:Józs	angol egyezik/megkulonbozteto	0/1
+szabaly:Mik	lxx egyezik/megkulonbozteto	0/4
+szabaly:Mik	heber egyezik/megkulonbozteto	0/4
+szabaly:Mik	angol egyezik/megkulonbozteto	4/4
+szabaly:Neh	lxx egyezik/megkulonbozteto	0/3
+szabaly:Neh	heber egyezik/megkulonbozteto	0/3
+szabaly:Neh	angol egyezik/megkulonbozteto	3/3
+szabaly:Náh	lxx egyezik/megkulonbozteto	1/4
+szabaly:Náh	heber egyezik/megkulonbozteto	1/4
+szabaly:Náh	angol egyezik/megkulonbozteto	3/4
+szabaly:Zak	lxx egyezik/megkulonbozteto	0/1
+szabaly:Zak	heber egyezik/megkulonbozteto	0/1
+szabaly:Zak	angol egyezik/megkulonbozteto	1/1
+szabaly:Zsolt	lxx egyezik/megkulonbozteto	372/396
+szabaly:Zsolt	heber egyezik/megkulonbozteto	62/403
+szabaly:Zsolt	angol egyezik/megkulonbozteto	12/402
+szabaly:Zsolt_10-146	lxx egyezik/megkulonbozteto	340/364
+szabaly:Zsolt_10-146	heber egyezik/megkulonbozteto	31/371
+szabaly:Zsolt_10-146	angol egyezik/megkulonbozteto	12/370
+szabaly:Ézs	lxx egyezik/megkulonbozteto	2/5
+szabaly:Ézs	heber egyezik/megkulonbozteto	2/5
+szabaly:Ézs	angol egyezik/megkulonbozteto	3/5
+atvaltas	ketes_marad	197
+atvaltas	ketes_vitas	197
+atvaltas	kettos_masodik_egyezik|egyik_sem	11
+atvaltas	kettos_masodik_egyezik|heber	7
+atvaltas	kettos_masodik_egyezik|heber=angol	1
+atvaltas	kettos_zsolt_sor	19
+atvaltas	olvaso_nyitott192_marad	192
+atvaltas	valtozik_mai_ures	8
+atvaltas	valtozik_osszes	485
+atvaltas	valtozik_rend|angol	12
+atvaltas	valtozik_rend|heber=lxx	8
+atvaltas	valtozik_rend|heber=lxx=angol	42
+atvaltas	valtozik_rend|lxx	422
+atvaltas	valtozik_rend|lxx=angol	1
+minta_nemzsolt	alaphalmaz_biztos_teves	136
+minta_nemzsolt	jo	40
+th_folyt:teljes_hu	elnyelt_javitva	556
+th_folyt:teljes_hu	elnyelt_ma	556
+th_folyt:teljes_hu	hamis_token_javitas_utan	0
+th_folyt:teljes_hu	hamis_token_ma	600
+th_folyt:teljes_hu	valodi_elveszik	7
+th_folyt:osz	olvaso_elnyelt_hivatkozas	147 -> 0
+th_folyt:osz	olvaso_nincs_link	159 -> 12
+th_folyt:osz	olvaso_hamis_folytatas_link	25 -> 0
+th_folyt:osz	olvaso_jo_biztos	4891 -> 5035
+th_folyt:osz	olvaso_teves_cel_biztos	477 -> 477

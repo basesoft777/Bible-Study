@@ -1,0 +1,483 @@
+# GENERÁLT: naplok/BEOLVASZTAS/thayer/valtozaslista.py — kézzel nem szerkesztendő
+# scope=cellánként a hivatkozás-multihalmaz különbsége, a csere azonosítójával | forras=valtozaslista.tsv + Konyv_normalizalo_tabla.tsv | ts=2026-12-23
+azon	kulcs	nyelv	osztaly	fajta	regi_hivatkozas	uj_hivatkozas
+thj-00012	szotar=Thayer|strong=G0018|entry_id=G18|jelentes_szam=sz11|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:14	Filem 1:14
+thj-00024	szotar=Thayer|strong=G0026|entry_id=G26|jelentes_szam=sz3|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:5	Filem 1:5
+thj-00025	szotar=Thayer|strong=G0026|entry_id=G26|jelentes_szam=sz3|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:7	Filem 1:7
+thj-00027	szotar=Thayer|strong=G0027|entry_id=G27|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:16	Filem 1:16
+thj-00066	szotar=Thayer|strong=G0079|entry_id=G79|jelentes_szam=sz4|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:2	Filem 1:2
+thj-00074	szotar=Thayer|strong=G0091|entry_id=G91|jelentes_szam=sz10|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:18	Filem 1:18
+thj-00096	szotar=Thayer|strong=G0129|entry_id=G129|jelentes_szam=sz11|mezo=forditas_hu	hu	potlas	uj		1Kor 11:27
+thj-00115	szotar=Thayer|strong=G0142|entry_id=G142|jelentes_szam=sz14|mezo=forditas_hu	hu	potlas	uj		Mk 4:25
+thj-00116	szotar=Thayer|strong=G0142|entry_id=G142|jelentes_szam=sz14|mezo=forditas_hu	hu	versszam	megvaltozott	Mk 4:1	Mk 4:15
+thj-00141	szotar=Thayer|strong=G0166|entry_id=G166|jelentes_szam=sz5|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:15	Filem 1:15
+thj-00154	szotar=Thayer|strong=G0191|entry_id=G191|jelentes_szam=sz11|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:5	Filem 1:5
+thj-00206	szotar=Thayer|strong=G0260|entry_id=G260|jelentes_szam=sz3|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:22	Filem 1:22
+thj-00221	szotar=Thayer|strong=G0318|entry_id=G318|jelentes_szam=sz3|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:14	Filem 1:14
+thj-00224	szotar=Thayer|strong=G0321|entry_id=G321|jelentes_szam=sz2|mezo=forditas_hu	hu	potlas	uj		ApCsel 21:2
+thj-00241	szotar=Thayer|strong=G0350|entry_id=G350|jelentes_szam=sz4|mezo=forditas_hu	hu	versszam	megvaltozott	1Kor 2:1	1Kor 2:14
+thj-00251	szotar=Thayer|strong=G0373|entry_id=G373|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:20	Filem 1:20
+thj-00252	szotar=Thayer|strong=G0373|entry_id=G373|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:7	Filem 1:7
+thj-00253	szotar=Thayer|strong=G0375|entry_id=G375|jelentes_szam=sz6|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:12	Filem 1:12
+thj-00271	szotar=Thayer|strong=G0433|entry_id=G433|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:8	Filem 1:8
+thj-00296	szotar=Thayer|strong=G0518|entry_id=G518|jelentes_szam=sz3|mezo=forditas_hu	hu	potlas	uj		Mt 28:10
+thj-00297	szotar=Thayer|strong=G0518|entry_id=G518|jelentes_szam=sz3|mezo=forditas_hu	hu	potlas	uj		Mk 16:13
+thj-00299	szotar=Thayer|strong=G0518|entry_id=G518|jelentes_szam=sz3|mezo=forditas_hu	hu	versszam	megvaltozott	Mk 16:1	Mk 16:10
+thj-00304	szotar=Thayer|strong=G0565|entry_id=G565|jelentes_szam=sz4|mezo=forditas_hu	hu	potlas	uj		Mk 6:37
+thj-00307	szotar=Thayer|strong=G0567|entry_id=G567|jelentes_szam=sz5|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:15	Filem 1:15
+thj-00316	szotar=Thayer|strong=G0591|entry_id=G591|jelentes_szam=sz6|mezo=forditas_hu	hu	potlas	uj		2Tim 4:14
+thj-00317	szotar=Thayer|strong=G0591|entry_id=G591|jelentes_szam=sz6|mezo=forditas_hu	hu	versszam	megvaltozott	2Tim 4:1	2Tim 4:8
+thj-00327	szotar=Thayer|strong=G0622|entry_id=G622|jelentes_szam=sz4|mezo=forditas_hu	hu	potlas	uj		Ján 3:16
+thj-00332	szotar=Thayer|strong=G0630|entry_id=G630|jelentes_szam=sz8|mezo=forditas_hu	hu	versszam	megvaltozott	Luk 23:1	Luk 23:16
+thj-00346	szotar=Thayer|strong=G0661|entry_id=G661|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:19	Filem 1:19
+thj-00351	szotar=Thayer|strong=G0682|entry_id=G682|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:2	Filem 1:2
+thj-00357	szotar=Thayer|strong=G0708|entry_id=G708|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:24	Filem 1:24
+thj-00370	szotar=Thayer|strong=G0746|entry_id=G746|jelentes_szam=sz5|mezo=forditas_hu	hu	versszam	megvaltozott	1Ján 2:1	1Ján 2:7
+thj-00377	szotar=Thayer|strong=G0751|entry_id=G751|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:2	Filem 1:2
+thj-00433	szotar=Thayer|strong=G0890|entry_id=G890|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:11	Filem 1:11
+thj-00434	szotar=Thayer|strong=G0890|entry_id=G890|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:11	Filem 1:11
+thj-00451	szotar=Thayer|strong=G0906|entry_id=G906|jelentes_szam=sz3|mezo=forditas_hu	hu	potlas	uj		Ján 8:59
+thj-00452	szotar=Thayer|strong=G0906|entry_id=G906|jelentes_szam=sz3|mezo=forditas_hu	hu	versszam	megvaltozott	Ján 8:1	Ján 8:7
+thj-00465	szotar=Thayer|strong=G0921|entry_id=G921|jelentes_szam=sz2|mezo=forditas_hu	hu	potlas	uj		ApCsel 11:30
+thj-00515	szotar=Thayer|strong=G1014|entry_id=G1014|jelentes_szam=sz4|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:13	Filem 1:13
+thj-00516	szotar=Thayer|strong=G1014|entry_id=G1014|jelentes_szam=sz4|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:13	Filem 1:13
+thj-00524	szotar=Thayer|strong=G1039|entry_id=G1039|jelentes_szam=sz2|mezo=forditas_hu	hu	potlas	uj		Jel 18:16
+thj-00556	szotar=Thayer|strong=G1080|entry_id=G1080|jelentes_szam=sz10|mezo=forditas_hu	hu	potlas	uj		Ján 3:8
+thj-00558	szotar=Thayer|strong=G1080|entry_id=G1080|jelentes_szam=sz6|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:10	Filem 1:10
+thj-00590	szotar=Thayer|strong=G1106|entry_id=G1106|jelentes_szam=sz6|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:14	Filem 1:14
+thj-00598	szotar=Thayer|strong=G1125|entry_id=G1125|jelentes_szam=sz8|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:21	Filem 1:21
+thj-00614	szotar=Thayer|strong=G1198|entry_id=G1198|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:1	Filem 1:1
+thj-00615	szotar=Thayer|strong=G1198|entry_id=G1198|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:9	Filem 1:9
+thj-00617	szotar=Thayer|strong=G1199|entry_id=G1199|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:10	Filem 1:10
+thj-00621	szotar=Thayer|strong=G1214|entry_id=G1214|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:24	Filem 1:24
+thj-00628	szotar=Thayer|strong=G1223|entry_id=G1223|jelentes_szam=sz13|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:22	Filem 1:22
+thj-00644	szotar=Thayer|strong=G1247|entry_id=G1247|jelentes_szam=sz3|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:13	Filem 1:13
+thj-00733	szotar=Thayer|strong=G1453|entry_id=G1453|jelentes_szam=sz4|mezo=forditas_hu	hu	potlas	uj		Luk 24:34
+thj-00752	szotar=Thayer|strong=G1484|entry_id=G1484|jelentes_szam=sz5|mezo=forditas_hu	hu	potlas	uj		ApCsel 24:10
+thj-00753	szotar=Thayer|strong=G1484|entry_id=G1484|jelentes_szam=sz6|mezo=forditas_hu	hu	potlas	uj		Mt 6:32
+thj-00759	szotar=Thayer|strong=G1487|entry_id=G1487|jelentes_szam=sz55|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:18	Filem 1:18
+thj-00761	szotar=Thayer|strong=G1487|entry_id=G1487|jelentes_szam=sz8|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:18	Filem 1:18
+thj-00768	szotar=Thayer|strong=G1510|entry_id=G1510|jelentes_szam=sz15|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:12	Filem 1:12
+thj-00769	szotar=Thayer|strong=G1510|entry_id=G1510|jelentes_szam=sz17|mezo=forditas_hu	hu	potlas	uj		Mk 10:32
+thj-00770	szotar=Thayer|strong=G1510|entry_id=G1510|jelentes_szam=sz17|mezo=forditas_hu	hu	potlas	uj		Mk 14:54
+thj-00783	szotar=Thayer|strong=G1515|entry_id=G1515|jelentes_szam=sz7|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:3	Filem 1:3
+thj-00786	szotar=Thayer|strong=G1519|entry_id=G1519|jelentes_szam=sz29|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:6	Filem 1:6
+thj-00814	szotar=Thayer|strong=G1577|entry_id=G1577|jelentes_szam=sz8|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:2	Filem 1:2
+thj-00827	szotar=Thayer|strong=G1595|entry_id=G1595|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:14	Filem 1:14
+thj-00849	szotar=Thayer|strong=G1677|entry_id=G1677|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:18	Filem 1:18
+thj-00850	szotar=Thayer|strong=G1677|entry_id=G1677|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:18	Filem 1:18
+thj-00851	szotar=Thayer|strong=G1679|entry_id=G1679|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:22	Filem 1:22
+thj-00857	szotar=Thayer|strong=G1683|entry_id=G1683|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:13	Filem 1:13
+thj-00860	szotar=Thayer|strong=G1699|entry_id=G1699|jelentes_szam=sz3|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:12	Filem 1:12
+thj-00865	szotar=Thayer|strong=G1722|entry_id=G1722|jelentes_szam=sz27|mezo=forditas_hu	hu	potlas	uj		Ef 2:21
+thj-00866	szotar=Thayer|strong=G1722|entry_id=G1722|jelentes_szam=sz27|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:16	Filem 1:16
+thj-00877	szotar=Thayer|strong=G1756|entry_id=G1756|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:6	Filem 1:6
+thj-00920	szotar=Thayer|strong=G1889|entry_id=G1889|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:23	Filem 1:23
+thj-00933	szotar=Thayer|strong=G1909|entry_id=G1909|jelentes_szam=sz16|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:4	Filem 1:4
+thj-00935	szotar=Thayer|strong=G1909|entry_id=G1909|jelentes_szam=sz24|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:7	Filem 1:7
+thj-00950	szotar=Thayer|strong=G1922|entry_id=G1922|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:6	Filem 1:6
+thj-00960	szotar=Thayer|strong=G1944|entry_id=G1944|jelentes_szam=sz2|mezo=forditas_hu	hu	b78:egyeb	kieso	Gal 3:13	
+thj-00982	szotar=Thayer|strong=G2004|entry_id=G2004|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:8	Filem 1:8
+thj-00983	szotar=Thayer|strong=G2007|entry_id=G2007|jelentes_szam=sz4|mezo=forditas_hu	hu	potlas	uj		Ján 9:15
+thj-00997	szotar=Thayer|strong=G2048|entry_id=G2048|jelentes_szam=sz3|mezo=forditas_hu	hu	potlas	uj		Luk 9:12
+thj-01006	szotar=Thayer|strong=G2078|entry_id=G2078|jelentes_szam=sz5|mezo=forditas_hu	hu	potlas	uj		Jel 1:17
+thj-01014	szotar=Thayer|strong=G2090|entry_id=G2090|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:22	Filem 1:22
+thj-01015	szotar=Thayer|strong=G2094|entry_id=G2094|jelentes_szam=sz2|mezo=forditas_hu	hu	potlas	uj		Zsid 3:17
+thj-01021	szotar=Thayer|strong=G2098|entry_id=G2098|jelentes_szam=sz6|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:13	Filem 1:13
+thj-01048	szotar=Thayer|strong=G2168|entry_id=G2168|jelentes_szam=sz4|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:4	Filem 1:4
+thj-01050	szotar=Thayer|strong=G2173|entry_id=G2173|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:11	Filem 1:11
+thj-01057	szotar=Thayer|strong=G2190|entry_id=G2190|jelentes_szam=sz4|mezo=forditas_hu	hu	versszam	megvaltozott	Luk 1:1	Luk 1:71
+thj-01058	szotar=Thayer|strong=G2192|entry_id=G2192|jelentes_szam=sz18|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:5	Filem 1:5
+thj-01059	szotar=Thayer|strong=G2192|entry_id=G2192|jelentes_szam=sz18|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:8	Filem 1:8
+thj-01060	szotar=Thayer|strong=G2192|entry_id=G2192|jelentes_szam=sz18|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:5	Filem 1:5
+thj-01062	szotar=Thayer|strong=G2192|entry_id=G2192|jelentes_szam=sz25|mezo=forditas_hu	hu	potlas	uj		Luk 7:40
+thj-01063	szotar=Thayer|strong=G2192|entry_id=G2192|jelentes_szam=sz25|mezo=forditas_hu	hu	potlas	uj		ApCsel 23:18
+thj-01085	szotar=Thayer|strong=G2219|entry_id=G2219|jelentes_szam=sz2|mezo=forditas_hu	hu	versszam	megvaltozott	1Kor 5:1	1Kor 5:7
+thj-01125	szotar=Thayer|strong=G2296|entry_id=G2296|jelentes_szam=sz2|mezo=forditas_hu	hu	potlas	uj		Mt 9:33
+thj-01126	szotar=Thayer|strong=G2296|entry_id=G2296|jelentes_szam=sz2|mezo=forditas_hu	hu	potlas	uj		Luk 1:63
+thj-01147	szotar=Thayer|strong=G2309|entry_id=G2309|jelentes_szam=sz8|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:14	Filem 1:14
+thj-01158	szotar=Thayer|strong=G2316|entry_id=G2316|jelentes_szam=sz5|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:4	Filem 1:4
+thj-01184	szotar=Thayer|strong=G2378|entry_id=G2378|jelentes_szam=sz3|mezo=forditas_hu	hu	potlas	uj		Zsid 10:12
+thj-01193	szotar=Thayer|strong=G2400|entry_id=G2400|jelentes_szam=sz2|mezo=forditas_hu	hu	potlas	uj		Luk 2:25
+thj-01223	szotar=Thayer|strong=G2440|entry_id=G2440|jelentes_szam=sz3|mezo=forditas_hu	hu	potlas	uj		Mt 27:35
+thj-01232	szotar=Thayer|strong=G2443|entry_id=G2443|jelentes_szam=sz11|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:15	Filem 1:15
+thj-01242	szotar=Thayer|strong=G2446|entry_id=G2446|jelentes_szam=sz2|mezo=forditas_hu	hu	potlas	uj		Mt 3:13
+thj-01248	szotar=Thayer|strong=G2455|entry_id=G2455|jelentes_szam=sz8|mezo=forditas_hu	hu	potlas	uj		Ján 18:5
+thj-01249	szotar=Thayer|strong=G2462|entry_id=G2462|jelentes_szam=sz2|mezo=forditas_hu	hu	potlas	uj		Jel 6:8
+thj-01279	szotar=Thayer|strong=G2556|entry_id=G2556|jelentes_szam=sz4|mezo=forditas_hu	hu	potlas	uj		Róm 3:8
+thj-01305	szotar=Thayer|strong=G2596|entry_id=G2596|jelentes_szam=sz22|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:14	Filem 1:14
+thj-01359	szotar=Thayer|strong=G2722|entry_id=G2722|jelentes_szam=sz4|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:13	Filem 1:13
+thj-01360	szotar=Thayer|strong=G2723|entry_id=G2723|jelentes_szam=sz3|mezo=forditas_hu	hu	potlas	uj		Luk 23:10
+thj-01392	szotar=Thayer|strong=G2799|entry_id=G2799|jelentes_szam=sz3|mezo=forditas_hu	hu	potlas	uj		Jel 18:19
+thj-01404	szotar=Thayer|strong=G2842|entry_id=G2842|jelentes_szam=sz3|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:6	Filem 1:6
+thj-01405	szotar=Thayer|strong=G2844|entry_id=G2844|jelentes_szam=sz3|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:17	Filem 1:17
+thj-01461	szotar=Thayer|strong=G2962|entry_id=G2962|jelentes_szam=sz5|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:25	Filem 1:25
+thj-01468	szotar=Thayer|strong=G2976|entry_id=G2976|jelentes_szam=sz3|mezo=forditas_hu	hu	potlas	uj		Ján 11:43
+thj-01480	szotar=Thayer|strong=G2986|entry_id=G2986|jelentes_szam=sz4|mezo=forditas_hu	hu	potlas	uj		Jel 19:8
+thj-01495	szotar=Thayer|strong=G3004|entry_id=G3004|jelentes_szam=sz34|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:21	Filem 1:21
+thj-01521	szotar=Thayer|strong=G3037|entry_id=G3037|jelentes_szam=sz2|mezo=forditas_hu	hu	potlas	uj		Luk 4:11
+thj-01547	szotar=Thayer|strong=G3065|entry_id=G3065|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:24	Filem 1:24
+thj-01569	szotar=Thayer|strong=G3122|entry_id=G3122|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:16	Filem 1:16
+thj-01570	szotar=Thayer|strong=G3123|entry_id=G3123|jelentes_szam=sz4|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:16	Filem 1:16
+thj-01571	szotar=Thayer|strong=G3123|entry_id=G3123|jelentes_szam=sz8|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:16	Filem 1:16
+thj-01578	szotar=Thayer|strong=G3138|entry_id=G3138|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:24	Filem 1:24
+thj-01598	szotar=Thayer|strong=G3175|entry_id=G3175|jelentes_szam=sz2|mezo=forditas_hu	hu	potlas	uj		Jel 18:23
+thj-01629	szotar=Thayer|strong=G3326|entry_id=G3326|jelentes_szam=sz9|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:25	Filem 1:25
+thj-01670	szotar=Thayer|strong=G3417|entry_id=G3417|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:4	Filem 1:4
+thj-01697	szotar=Thayer|strong=G3483|entry_id=G3483|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:20	Filem 1:20
+thj-01727	szotar=Thayer|strong=G3570|entry_id=G3570|jelentes_szam=sz3|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:9	Filem 1:9
+thj-01728	szotar=Thayer|strong=G3570|entry_id=G3570|jelentes_szam=sz3|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:11	Filem 1:11
+thj-01729	szotar=Thayer|strong=G3571|entry_id=G3571|jelentes_szam=sz2|mezo=forditas_hu	hu	potlas	uj		Mt 12:40
+thj-01734	szotar=Thayer|strong=G3578|entry_id=G3578|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:22	Filem 1:22
+thj-01741	szotar=Thayer|strong=G3588|entry_id=G3588|jelentes_szam=sz18|mezo=forditas_hu	hu	potlas	uj		Ján 17:17
+thj-01742	szotar=Thayer|strong=G3588|entry_id=G3588|jelentes_szam=sz18|mezo=forditas_hu	hu	potlas	uj		Ján 7:16
+thj-01756	szotar=Thayer|strong=G3618|entry_id=G3618|jelentes_szam=sz4|mezo=forditas_hu	hu	potlas	uj		1Kor 14:4
+thj-01764	szotar=Thayer|strong=G3641|entry_id=G3641|jelentes_szam=sz2|mezo=forditas_hu	hu	potlas	uj		ApCsel 15:2
+thj-01765	szotar=Thayer|strong=G3650|entry_id=G3650|jelentes_szam=sz2|mezo=forditas_hu	hu	potlas	uj		ApCsel 21:31
+thj-01766	szotar=Thayer|strong=G3650|entry_id=G3650|jelentes_szam=sz2|mezo=forditas_hu	hu	potlas	uj		ApCsel 28:30
+thj-01767	szotar=Thayer|strong=G3650|entry_id=G3650|jelentes_szam=sz2|mezo=forditas_hu	hu	potlas	uj		Mt 4:24
+thj-01771	szotar=Thayer|strong=G3664|entry_id=G3664|jelentes_szam=sz3|mezo=forditas_hu	hu	potlas	uj		Jel 9:19
+thj-01774	szotar=Thayer|strong=G3666|entry_id=G3666|jelentes_szam=sz4|mezo=forditas_hu	hu	potlas	uj		Mt 7:26
+thj-01775	szotar=Thayer|strong=G3666|entry_id=G3666|jelentes_szam=sz4|mezo=forditas_hu	hu	versszam	megvaltozott	Mt 7:1	Mt 7:24
+thj-01778	szotar=Thayer|strong=G3682|entry_id=G3682|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:10	Filem 1:10
+thj-01780	szotar=Thayer|strong=G3685|entry_id=G3685|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:20	Filem 1:20
+thj-01780	szotar=Thayer|strong=G3685|entry_id=G3685|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 30:2	Filem 30:2
+thj-01788	szotar=Thayer|strong=G3704|entry_id=G3704|jelentes_szam=sz6|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:6	Filem 1:6
+thj-01798	szotar=Thayer|strong=G3739|entry_id=G3739|jelentes_szam=sz8|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:10	Filem 1:10
+thj-01800	szotar=Thayer|strong=G3739|entry_id=G3739|jelentes_szam=sz9|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:10	Filem 1:10
+thj-01807	szotar=Thayer|strong=G3752|entry_id=G3752|jelentes_szam=sz4|mezo=forditas_hu	hu	potlas	uj		1Kor 15:54
+thj-01810	szotar=Thayer|strong=G3753|entry_id=G3753|jelentes_szam=sz3|mezo=forditas_hu	hu	potlas	uj		Luk 6:13
+thj-01830	szotar=Thayer|strong=G3772|entry_id=G3772|jelentes_szam=sz7|mezo=forditas_hu	hu	potlas	uj		Mt 18:19
+thj-01834	szotar=Thayer|strong=G3778|entry_id=G3778|jelentes_szam=sz14|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:15	Filem 1:15
+thj-01840	szotar=Thayer|strong=G3784|entry_id=G3784|jelentes_szam=sz3|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:18	Filem 1:18
+thj-01896	szotar=Thayer|strong=G3854|entry_id=G3854|jelentes_szam=sz2|mezo=forditas_hu	hu	potlas	uj		ApCsel 10:33
+thj-01909	szotar=Thayer|strong=G3870|entry_id=G3870|jelentes_szam=sz6|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:9	Filem 1:9
+thj-01910	szotar=Thayer|strong=G3870|entry_id=G3870|jelentes_szam=sz6|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:10	Filem 1:10
+thj-01913	szotar=Thayer|strong=G3874|entry_id=G3874|jelentes_szam=sz6|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:7	Filem 1:7
+thj-01951	szotar=Thayer|strong=G3936|entry_id=G3936|jelentes_szam=sz9|mezo=forditas_hu	hu	potlas	uj		Mk 15:39
+thj-01961	szotar=Thayer|strong=G3954|entry_id=G3954|jelentes_szam=sz4|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:8	Filem 1:8
+thj-02001	szotar=Thayer|strong=G4012|entry_id=G4012|jelentes_szam=sz10|mezo=forditas_hu	hu	versszam	megvaltozott	ApCsel 10:1	ApCsel 10:3
+thj-02026	szotar=Thayer|strong=G4071|entry_id=G4071|jelentes_szam=sz2|mezo=forditas_hu	hu	potlas	uj		Mk 4:32
+thj-02066	szotar=Thayer|strong=G4102|entry_id=G4102|jelentes_szam=sz5|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:5	Filem 1:5
+thj-02067	szotar=Thayer|strong=G4102|entry_id=G4102|jelentes_szam=sz5|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:6	Filem 1:6
+thj-02070	szotar=Thayer|strong=G4102|entry_id=G4102|jelentes_szam=sz8|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:5	Filem 1:5
+thj-02076	szotar=Thayer|strong=G4127|entry_id=G4127|jelentes_szam=sz4|mezo=forditas_hu	hu	potlas	uj		Jel 9:20
+thj-02084	szotar=Thayer|strong=G4142|entry_id=G4142|jelentes_szam=sz2|mezo=forditas_hu	hu	versszam	megvaltozott	Ján 6:1	Ján 6:22
+thj-02105	szotar=Thayer|strong=G4151|entry_id=G4151|jelentes_szam=sz6|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:25	Filem 1:25
+thj-02113	szotar=Thayer|strong=G4159|entry_id=G4159|jelentes_szam=sz4|mezo=forditas_hu	hu	versszam	megvaltozott	Mt 13:1	Mt 13:27
+thj-02141	szotar=Thayer|strong=G4183|entry_id=G4183|jelentes_szam=sz4|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:7	Filem 1:7
+thj-02142	szotar=Thayer|strong=G4183|entry_id=G4183|jelentes_szam=sz4|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:8	Filem 1:8
+thj-02148	szotar=Thayer|strong=G4214|entry_id=G4214|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:16	Filem 1:16
+thj-02149	szotar=Thayer|strong=G4218|entry_id=G4218|jelentes_szam=sz4|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:11	Filem 1:11
+thj-02163	szotar=Thayer|strong=G4246|entry_id=G4246|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:9	Filem 1:9
+thj-02163	szotar=Thayer|strong=G4246|entry_id=G4246|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 50:72	Filem 50:72
+thj-02189	szotar=Thayer|strong=G4314|entry_id=G4314|jelentes_szam=sz10|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:15	Filem 1:15
+thj-02191	szotar=Thayer|strong=G4314|entry_id=G4314|jelentes_szam=sz13|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 11:13	Filem 11:13
+thj-02191	szotar=Thayer|strong=G4314|entry_id=G4314|jelentes_szam=sz13|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:13	Filem 1:13
+thj-02204	szotar=Thayer|strong=G4335|entry_id=G4335|jelentes_szam=sz3|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:4	Filem 1:4
+thj-02205	szotar=Thayer|strong=G4335|entry_id=G4335|jelentes_szam=sz3|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:22	Filem 1:22
+thj-02231	szotar=Thayer|strong=G4355|entry_id=G4355|jelentes_szam=sz4|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:12	Filem 1:12
+thj-02232	szotar=Thayer|strong=G4355|entry_id=G4355|jelentes_szam=sz4|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:17	Filem 1:17
+thj-02237	szotar=Thayer|strong=G4359|entry_id=G4359|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:19	Filem 1:19
+thj-02374	szotar=Thayer|strong=G4561|entry_id=G4561|jelentes_szam=sz6|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:16	Filem 1:16
+thj-02401	szotar=Thayer|strong=G4592|entry_id=G4592|jelentes_szam=sz6|mezo=forditas_hu	hu	potlas	uj		ApCsel 4:30
+thj-02481	szotar=Thayer|strong=G4674|entry_id=G4674|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:14	Filem 1:14
+thj-02493	szotar=Thayer|strong=G4698|entry_id=G4698|jelentes_szam=sz4|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:7	Filem 1:7
+thj-02494	szotar=Thayer|strong=G4698|entry_id=G4698|jelentes_szam=sz4|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:20	Filem 1:20
+thj-02495	szotar=Thayer|strong=G4698|entry_id=G4698|jelentes_szam=sz4|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:12	Filem 1:12
+thj-02543	szotar=Thayer|strong=G4796|entry_id=G4796|jelentes_szam=sz2|mezo=forditas_hu	hu	potlas	uj		Luk 15:9
+thj-02583	szotar=Thayer|strong=G4869|entry_id=G4869|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:23	Filem 1:23
+thj-02610	szotar=Thayer|strong=G4904|entry_id=G4904|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:1	Filem 1:1
+thj-02611	szotar=Thayer|strong=G4904|entry_id=G4904|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:24	Filem 1:24
+thj-02624	szotar=Thayer|strong=G4930|entry_id=G4930|jelentes_szam=sz2|mezo=forditas_hu	hu	potlas	uj		Mt 13:49
+thj-02641	szotar=Thayer|strong=G4961|entry_id=G4961|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:2	Filem 1:2
+thj-02651	szotar=Thayer|strong=G4973|entry_id=G4973|jelentes_szam=sz3|mezo=forditas_hu	hu	potlas	uj		Jel 5:9
+thj-02691	szotar=Thayer|strong=G5029|entry_id=G5029|jelentes_szam=sz4|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:15	Filem 1:15
+thj-02692	szotar=Thayer|strong=G5035|entry_id=G5035|jelentes_szam=sz2|mezo=forditas_hu	hu	potlas	uj		Jel 2:16
+thj-02694	szotar=Thayer|strong=G5037|entry_id=G5037|jelentes_szam=sz4|mezo=forditas_hu	hu	potlas	uj		ApCsel 23:24
+thj-02699	szotar=Thayer|strong=G5037|entry_id=G5037|jelentes_szam=sz5|mezo=forditas_hu	hu	potlas	uj		ApCsel 21:37
+thj-02700	szotar=Thayer|strong=G5037|entry_id=G5037|jelentes_szam=sz5|mezo=forditas_hu	hu	potlas	uj		ApCsel 27:43
+thj-02712	szotar=Thayer|strong=G5040|entry_id=G5040|jelentes_szam=sz2|mezo=forditas_hu	hu	potlas	uj		1Ján 3:18
+thj-02719	szotar=Thayer|strong=G5043|entry_id=G5043|jelentes_szam=sz4|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:10	Filem 1:10
+thj-02743	szotar=Thayer|strong=G5083|entry_id=G5083|jelentes_szam=sz3|mezo=forditas_hu	hu	potlas	uj		ApCsel 12:6
+thj-02756	szotar=Thayer|strong=G5108|entry_id=G5108|jelentes_szam=sz4|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:9	Filem 1:9
+thj-02813	szotar=Thayer|strong=G5218|entry_id=G5218|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:21	Filem 1:21
+thj-02818	szotar=Thayer|strong=G5228|entry_id=G5228|jelentes_szam=sz13|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:16	Filem 1:16
+thj-02819	szotar=Thayer|strong=G5228|entry_id=G5228|jelentes_szam=sz13|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:21	Filem 1:21
+thj-02822	szotar=Thayer|strong=G5228|entry_id=G5228|jelentes_szam=sz6|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:13	Filem 1:13
+thj-02888	szotar=Thayer|strong=G5371|entry_id=G5371|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:1	Filem 1:1
+thj-02945	szotar=Thayer|strong=G5479|entry_id=G5479|jelentes_szam=sz3|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:7	Filem 1:7
+thj-02954	szotar=Thayer|strong=G5483|entry_id=G5483|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:22	Filem 1:22
+thj-02955	szotar=Thayer|strong=G5483|entry_id=G5483|jelentes_szam=sz5|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:22	Filem 1:22
+thj-02959	szotar=Thayer|strong=G5485|entry_id=G5485|jelentes_szam=sz4|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:3	Filem 1:3
+thj-02960	szotar=Thayer|strong=G5485|entry_id=G5485|jelentes_szam=sz4|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:25	Filem 1:25
+thj-03035	szotar=Thayer|strong=G5563|entry_id=G5563|jelentes_szam=sz4|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:15	Filem 1:15
+thj-03039	szotar=Thayer|strong=G5565|entry_id=G5565|jelentes_szam=sz5|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:14	Filem 1:14
+thj-03063	szotar=Thayer|strong=G5610|entry_id=G5610|jelentes_szam=sz5|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:15	Filem 1:15
+thj-03073	szotar=Thayer|strong=G5613|entry_id=G5613|jelentes_szam=sz6|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:17	Filem 1:17
+thj-03080	szotar=Thayer|strong=G5613|entry_id=G5613|jelentes_szam=sz8|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:14	Filem 1:14
+thj-03081	szotar=Thayer|strong=G5613|entry_id=G5613|jelentes_szam=sz9|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:9	Filem 1:9
+thj-03082	szotar=Thayer|strong=G5613|entry_id=G5613|jelentes_szam=sz9|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:16	Filem 1:16
+thj-03094	strong=G0018|sorszam=11	en	filemon	megvaltozott	Fil 1:14	Filem 1:14
+thj-03095	strong=G0026|sorszam=3	en	filemon	megvaltozott	Fil 1:5	Filem 1:5
+thj-03096	strong=G0026|sorszam=3	en	filemon	megvaltozott	Fil 1:7	Filem 1:7
+thj-03097	strong=G0027|sorszam=2	en	filemon	megvaltozott	Fil 1:16	Filem 1:16
+thj-03098	strong=G0079|sorszam=4	en	filemon	megvaltozott	Fil 1:2	Filem 1:2
+thj-03098	strong=G0079|sorszam=4	en	filemon	megvaltozott	Fil 2:15	Filem 2:15
+thj-03100	strong=G0091|sorszam=10	en	filemon	megvaltozott	Fil 1:18	Filem 1:18
+thj-03101	strong=G0129|sorszam=11	en	potlas	uj		1Kor 11:27
+thj-03102	strong=G0142|sorszam=14	en	potlas	uj		Mk 4:25
+thj-03103	strong=G0142|sorszam=14	en	versszam	megvaltozott	Mk 4:1	Mk 4:15
+thj-03104	strong=G0166|sorszam=5	en	filemon	megvaltozott	Fil 1:15	Filem 1:15
+thj-03105	strong=G0191|sorszam=11	en	filemon	megvaltozott	Fil 1:5	Filem 1:5
+thj-03106	strong=G0260|sorszam=3	en	filemon	megvaltozott	Fil 1:22	Filem 1:22
+thj-03107	strong=G0260|sorszam=4	en	beszuras	uj		1Thessz 4:17
+thj-03107	strong=G0260|sorszam=4	en	beszuras	uj		1Thessz 5:10
+thj-03107	strong=G0260|sorszam=4	en	beszuras	uj		Mt 20:1
+thj-03108	strong=G0318|sorszam=3	en	filemon	megvaltozott	Fil 1:14	Filem 1:14
+thj-03109	strong=G0321|sorszam=2	en	potlas	uj		ApCsel 21:2
+thj-03111	strong=G0350|sorszam=4	en	versszam	megvaltozott	1Kor 2:1	1Kor 2:14
+thj-03112	strong=G0373|sorszam=2	en	filemon	megvaltozott	Fil 1:20	Filem 1:20
+thj-03113	strong=G0373|sorszam=2	en	filemon	megvaltozott	Fil 1:7	Filem 1:7
+thj-03114	strong=G0375|sorszam=6	en	filemon	megvaltozott	Fil 1:12	Filem 1:12
+thj-03116	strong=G0433|sorszam=2	en	filemon	megvaltozott	Fil 1:8	Filem 1:8
+thj-03117	strong=G0518|sorszam=3	en	potlas	uj		Mt 28:10
+thj-03118	strong=G0518|sorszam=3	en	potlas	uj		Mk 16:13
+thj-03119	strong=G0518|sorszam=3	en	versszam	megvaltozott	Mk 16:1	Mk 16:10
+thj-03121	strong=G0565|sorszam=4	en	potlas	uj		Mk 6:37
+thj-03122	strong=G0567|sorszam=5	en	filemon	megvaltozott	Fil 1:15	Filem 1:15
+thj-03123	strong=G0575|sorszam=13	en	beszuras	uj		2Kor 28:23
+thj-03124	strong=G0591|sorszam=6	en	potlas	uj		2Tim 4:14
+thj-03125	strong=G0591|sorszam=6	en	versszam	megvaltozott	2Tim 4:1	2Tim 4:8
+thj-03126	strong=G0622|sorszam=4	en	potlas	uj		Ján 3:16
+thj-03127	strong=G0630|sorszam=8	en	versszam	megvaltozott	Luk 23:1	Luk 23:16
+thj-03128	strong=G0661|sorszam=2	en	filemon	megvaltozott	Fil 1:19	Filem 1:19
+thj-03129	strong=G0682|sorszam=2	en	filemon	megvaltozott	Fil 1:2	Filem 1:2
+thj-03130	strong=G0708|sorszam=2	en	filemon	megvaltozott	Fil 1:24	Filem 1:24
+thj-03132	strong=G0746|sorszam=5	en	versszam	megvaltozott	1Ján 2:1	1Ján 2:7
+thj-03133	strong=G0751|sorszam=2	en	filemon	megvaltozott	Fil 1:2	Filem 1:2
+thj-03136	strong=G0846|sorszam=23	en	beszuras	uj		1Kor 12:4
+thj-03136	strong=G0846|sorszam=23	en	beszuras	uj		1Pét 5:9
+thj-03138	strong=G0890|sorszam=2	en	filemon	megvaltozott	Fil 1:11	Filem 1:11
+thj-03139	strong=G0890|sorszam=2	en	filemon	megvaltozott	Fil 1:11	Filem 1:11
+thj-03140	strong=G0906|sorszam=3	en	potlas	uj		Ján 8:59
+thj-03141	strong=G0906|sorszam=3	en	versszam	megvaltozott	Ján 8:1	Ján 8:7
+thj-03142	strong=G0921|sorszam=2	en	potlas	uj		ApCsel 11:30
+thj-03143	strong=G1014|sorszam=4	en	filemon	megvaltozott	Fil 1:13	Filem 1:13
+thj-03144	strong=G1014|sorszam=4	en	filemon	megvaltozott	Fil 1:13	Filem 1:13
+thj-03145	strong=G1039|sorszam=2	en	potlas	uj		Jel 18:16
+thj-03148	strong=G1080|sorszam=10	en	potlas	uj		Ján 3:8
+thj-03149	strong=G1080|sorszam=6	en	filemon	megvaltozott	Fil 1:10	Filem 1:10
+thj-03152	strong=G1100|sorszam=4	en	beszuras	uj		1Kor 12:10
+thj-03152	strong=G1100|sorszam=4	en	beszuras	uj		1Kor 12:28
+thj-03152	strong=G1100|sorszam=4	en	beszuras	uj		1Kor 13:8
+thj-03152	strong=G1100|sorszam=4	en	beszuras	uj		1Kor 14:15
+thj-03152	strong=G1100|sorszam=4	en	beszuras	uj		1Kor 14:19
+thj-03152	strong=G1100|sorszam=4	en	beszuras	uj		1Kor 14:19
+thj-03152	strong=G1100|sorszam=4	en	beszuras	uj		1Kor 14:22
+thj-03152	strong=G1100|sorszam=4	en	beszuras	uj		1Kor 14:26
+thj-03152	strong=G1100|sorszam=4	en	beszuras	uj		1Kor 14:5
+thj-03152	strong=G1100|sorszam=4	en	beszuras	uj		1Kor 14:9
+thj-03152	strong=G1100|sorszam=4	en	beszuras	uj		ApCsel 2:4
+thj-03153	strong=G1106|sorszam=6	en	filemon	megvaltozott	Fil 1:14	Filem 1:14
+thj-03154	strong=G1125|sorszam=8	en	filemon	megvaltozott	Fil 1:21	Filem 1:21
+thj-03155	strong=G1198|sorszam=2	en	filemon	megvaltozott	Fil 1:1	Filem 1:1
+thj-03156	strong=G1198|sorszam=2	en	filemon	megvaltozott	Fil 1:9	Filem 1:9
+thj-03157	strong=G1199|sorszam=2	en	filemon	megvaltozott	Fil 1:10	Filem 1:10
+thj-03158	strong=G1214|sorszam=2	en	filemon	megvaltozott	Fil 1:24	Filem 1:24
+thj-03159	strong=G1223|sorszam=13	en	filemon	megvaltozott	Fil 1:22	Filem 1:22
+thj-03160	strong=G1247|sorszam=3	en	filemon	megvaltozott	Fil 1:13	Filem 1:13
+thj-03163	strong=G1453|sorszam=4	en	potlas	uj		Luk 24:34
+thj-03164	strong=G1484|sorszam=5	en	potlas	uj		ApCsel 24:10
+thj-03165	strong=G1484|sorszam=6	en	potlas	uj		Mt 6:32
+thj-03166	strong=G1487|sorszam=55	en	filemon	megvaltozott	Fil 1:18	Filem 1:18
+thj-03167	strong=G1487|sorszam=8	en	filemon	megvaltozott	Fil 1:18	Filem 1:18
+thj-03168	strong=G1510|sorszam=15	en	filemon	megvaltozott	Fil 1:12	Filem 1:12
+thj-03169	strong=G1510|sorszam=17	en	potlas	uj		Mk 10:32
+thj-03170	strong=G1510|sorszam=17	en	potlas	uj		Mk 14:54
+thj-03174	strong=G1515|sorszam=7	en	filemon	megvaltozott	Fil 1:3	Filem 1:3
+thj-03175	strong=G1519|sorszam=29	en	filemon	megvaltozott	Fil 1:6	Filem 1:6
+thj-03178	strong=G1577|sorszam=8	en	filemon	megvaltozott	Fil 1:2	Filem 1:2
+thj-03179	strong=G1595|sorszam=2	en	filemon	megvaltozott	Fil 1:14	Filem 1:14
+thj-03180	strong=G1677|sorszam=2	en	filemon	megvaltozott	Fil 1:18	Filem 1:18
+thj-03181	strong=G1677|sorszam=2	en	filemon	megvaltozott	Fil 1:18	Filem 1:18
+thj-03182	strong=G1679|sorszam=2	en	filemon	megvaltozott	Fil 1:22	Filem 1:22
+thj-03183	strong=G1683|sorszam=2	en	filemon	megvaltozott	Fil 1:13	Filem 1:13
+thj-03184	strong=G1699|sorszam=3	en	filemon	megvaltozott	Fil 1:12	Filem 1:12
+thj-03185	strong=G1722|sorszam=27	en	potlas	uj		Ef 2:21
+thj-03186	strong=G1722|sorszam=27	en	filemon	megvaltozott	Fil 1:16	Filem 1:16
+thj-03187	strong=G1756|sorszam=2	en	filemon	megvaltozott	Fil 1:6	Filem 1:6
+thj-03189	strong=G1889|sorszam=2	en	filemon	megvaltozott	Fil 1:23	Filem 1:23
+thj-03190	strong=G1909|sorszam=16	en	filemon	megvaltozott	Fil 1:4	Filem 1:4
+thj-03191	strong=G1909|sorszam=24	en	filemon	megvaltozott	Fil 1:7	Filem 1:7
+thj-03192	strong=G1909|sorszam=49	en	beszuras	uj		ApCsel 15:1
+thj-03193	strong=G1922|sorszam=2	en	filemon	megvaltozott	Fil 1:6	Filem 1:6
+thj-03194	strong=G2004|sorszam=2	en	filemon	megvaltozott	Fil 1:8	Filem 1:8
+thj-03195	strong=G2007|sorszam=4	en	potlas	uj		Ján 9:15
+thj-03197	strong=G2048|sorszam=3	en	potlas	uj		Luk 9:12
+thj-03198	strong=G2078|sorszam=5	en	potlas	uj		Jel 1:17
+thj-03199	strong=G2090|sorszam=2	en	filemon	megvaltozott	Fil 1:22	Filem 1:22
+thj-03200	strong=G2094|sorszam=2	en	potlas	uj		Zsid 3:17
+thj-03202	strong=G2098|sorszam=6	en	filemon	megvaltozott	Fil 1:13	Filem 1:13
+thj-03203	strong=G2168|sorszam=4	en	filemon	megvaltozott	Fil 1:4	Filem 1:4
+thj-03204	strong=G2173|sorszam=2	en	filemon	megvaltozott	Fil 1:11	Filem 1:11
+thj-03207	strong=G2190|sorszam=4	en	versszam	megvaltozott	Luk 1:1	Luk 1:71
+thj-03208	strong=G2192|sorszam=18	en	filemon	megvaltozott	Fil 1:5	Filem 1:5
+thj-03209	strong=G2192|sorszam=18	en	filemon	megvaltozott	Fil 1:8	Filem 1:8
+thj-03210	strong=G2192|sorszam=18	en	filemon	megvaltozott	Fil 1:5	Filem 1:5
+thj-03211	strong=G2192|sorszam=25	en	potlas	uj		Luk 7:40
+thj-03212	strong=G2192|sorszam=25	en	potlas	uj		ApCsel 23:18
+thj-03213	strong=G2219|sorszam=2	en	versszam	megvaltozott	1Kor 5:1	1Kor 5:7
+thj-03216	strong=G2296|sorszam=2	en	potlas	uj		Mt 9:33
+thj-03217	strong=G2296|sorszam=2	en	potlas	uj		Luk 1:63
+thj-03218	strong=G2309|sorszam=8	en	filemon	megvaltozott	Fil 1:14	Filem 1:14
+thj-03219	strong=G2316|sorszam=5	en	filemon	megvaltozott	Fil 1:4	Filem 1:4
+thj-03220	strong=G2378|sorszam=3	en	potlas	uj		Zsid 10:12
+thj-03221	strong=G2400|sorszam=2	en	potlas	uj		Luk 2:25
+thj-03222	strong=G2440|sorszam=3	en	potlas	uj		Mt 27:35
+thj-03223	strong=G2443|sorszam=11	en	filemon	megvaltozott	Fil 1:15	Filem 1:15
+thj-03224	strong=G2446|sorszam=2	en	potlas	uj		Mt 3:13
+thj-03226	strong=G2455|sorszam=8	en	potlas	uj		Ján 18:5
+thj-03227	strong=G2462|sorszam=2	en	potlas	uj		Jel 6:8
+thj-03228	strong=G2556|sorszam=4	en	potlas	uj		Róm 3:8
+thj-03230	strong=G2596|sorszam=22	en	filemon	megvaltozott	Fil 1:14	Filem 1:14
+thj-03231	strong=G2675|sorszam=5	en	beszuras	uj		1Kor 1:10
+thj-03232	strong=G2722|sorszam=4	en	filemon	megvaltozott	Fil 1:13	Filem 1:13
+thj-03233	strong=G2723|sorszam=3	en	potlas	uj		Luk 23:10
+thj-03236	strong=G2799|sorszam=3	en	potlas	uj		Jel 18:19
+thj-03237	strong=G2842|sorszam=3	en	filemon	megvaltozott	Fil 1:6	Filem 1:6
+thj-03238	strong=G2844|sorszam=3	en	filemon	megvaltozott	Fil 1:17	Filem 1:17
+thj-03241	strong=G2962|sorszam=5	en	filemon	megvaltozott	Fil 1:25	Filem 1:25
+thj-03242	strong=G2976|sorszam=3	en	potlas	uj		Ján 11:43
+thj-03243	strong=G2986|sorszam=4	en	potlas	uj		Jel 19:8
+thj-03246	strong=G3004|sorszam=34	en	filemon	megvaltozott	Fil 1:21	Filem 1:21
+thj-03249	strong=G3037|sorszam=2	en	potlas	uj		Luk 4:11
+thj-03250	strong=G3065|sorszam=2	en	filemon	megvaltozott	Fil 1:24	Filem 1:24
+thj-03251	strong=G3122|sorszam=2	en	filemon	megvaltozott	Fil 1:16	Filem 1:16
+thj-03252	strong=G3123|sorszam=4	en	filemon	megvaltozott	Fil 1:16	Filem 1:16
+thj-03253	strong=G3123|sorszam=8	en	filemon	megvaltozott	Fil 1:16	Filem 1:16
+thj-03255	strong=G3138|sorszam=2	en	filemon	megvaltozott	Fil 1:24	Filem 1:24
+thj-03256	strong=G3175|sorszam=2	en	potlas	uj		Jel 18:23
+thj-03260	strong=G3326|sorszam=9	en	filemon	megvaltozott	Fil 1:25	Filem 1:25
+thj-03262	strong=G3417|sorszam=2	en	filemon	megvaltozott	Fil 1:4	Filem 1:4
+thj-03263	strong=G3483|sorszam=2	en	filemon	megvaltozott	Fil 1:20	Filem 1:20
+thj-03264	strong=G3536|sorszam=2	en	beszuras	uj		Luk 11:30
+thj-03264	strong=G3536|sorszam=2	en	beszuras	uj		Mt 12:41
+thj-03266	strong=G3570|sorszam=3	en	filemon	megvaltozott	Fil 1:9	Filem 1:9
+thj-03267	strong=G3570|sorszam=3	en	filemon	megvaltozott	Fil 1:11	Filem 1:11
+thj-03268	strong=G3571|sorszam=2	en	potlas	uj		Mt 12:40
+thj-03269	strong=G3578|sorszam=2	en	filemon	megvaltozott	Fil 1:22	Filem 1:22
+thj-03270	strong=G3588|sorszam=18	en	potlas	uj		Ján 17:17
+thj-03271	strong=G3588|sorszam=18	en	potlas	uj		Ján 7:16
+thj-03272	strong=G3618|sorszam=4	en	potlas	uj		1Kor 14:4
+thj-03273	strong=G3641|sorszam=2	en	potlas	uj		ApCsel 15:2
+thj-03274	strong=G3650|sorszam=2	en	potlas	uj		ApCsel 21:31
+thj-03275	strong=G3650|sorszam=2	en	potlas	uj		ApCsel 28:30
+thj-03276	strong=G3650|sorszam=2	en	potlas	uj		Mt 4:24
+thj-03277	strong=G3664|sorszam=3	en	potlas	uj		Jel 9:19
+thj-03278	strong=G3666|sorszam=4	en	potlas	uj		Mt 7:26
+thj-03279	strong=G3666|sorszam=4	en	versszam	megvaltozott	Mt 7:1	Mt 7:24
+thj-03280	strong=G3682|sorszam=2	en	filemon	megvaltozott	Fil 1:10	Filem 1:10
+thj-03281	strong=G3685|sorszam=2	en	filemon	megvaltozott	Fil 1:20	Filem 1:20
+thj-03281	strong=G3685|sorszam=2	en	filemon	megvaltozott	Fil 30:2	Filem 30:2
+thj-03282	strong=G3704|sorszam=6	en	filemon	megvaltozott	Fil 1:6	Filem 1:6
+thj-03285	strong=G3739|sorszam=8	en	filemon	megvaltozott	Fil 1:10	Filem 1:10
+thj-03287	strong=G3739|sorszam=9	en	filemon	megvaltozott	Fil 1:10	Filem 1:10
+thj-03289	strong=G3752|sorszam=4	en	potlas	uj		1Kor 15:54
+thj-03290	strong=G3753|sorszam=3	en	potlas	uj		Luk 6:13
+thj-03291	strong=G3772|sorszam=7	en	potlas	uj		Mt 18:19
+thj-03292	strong=G3778|sorszam=14	en	filemon	megvaltozott	Fil 1:15	Filem 1:15
+thj-03293	strong=G3784|sorszam=3	en	filemon	megvaltozott	Fil 1:18	Filem 1:18
+thj-03296	strong=G3854|sorszam=2	en	potlas	uj		ApCsel 10:33
+thj-03297	strong=G3870|sorszam=6	en	filemon	megvaltozott	Fil 1:9	Filem 1:9
+thj-03298	strong=G3870|sorszam=6	en	filemon	megvaltozott	Fil 1:10	Filem 1:10
+thj-03299	strong=G3874|sorszam=6	en	filemon	megvaltozott	Fil 1:7	Filem 1:7
+thj-03300	strong=G3936|sorszam=9	en	potlas	uj		Mk 15:39
+thj-03301	strong=G3954|sorszam=4	en	filemon	megvaltozott	Fil 1:8	Filem 1:8
+thj-03304	strong=G4012|sorszam=10	en	versszam	megvaltozott	ApCsel 10:1	ApCsel 10:3
+thj-03306	strong=G4071|sorszam=2	en	potlas	uj		Mk 4:32
+thj-03313	strong=G4102|sorszam=5	en	filemon	megvaltozott	Fil 1:5	Filem 1:5
+thj-03314	strong=G4102|sorszam=5	en	filemon	megvaltozott	Fil 1:3	Filem 1:3
+thj-03314	strong=G4102|sorszam=5	en	filemon	megvaltozott	Fil 1:6	Filem 1:6
+thj-03315	strong=G4102|sorszam=8	en	filemon	megvaltozott	Fil 1:5	Filem 1:5
+thj-03316	strong=G4127|sorszam=4	en	potlas	uj		Jel 9:20
+thj-03317	strong=G4142|sorszam=2	en	versszam	megvaltozott	Ján 6:1	Ján 6:22
+thj-03319	strong=G4151|sorszam=6	en	beszuras	uj		1Kor 14:15
+thj-03319	strong=G4151|sorszam=6	en	beszuras	uj		1Kor 14:16
+thj-03320	strong=G4151|sorszam=6	en	filemon	megvaltozott	Fil 1:25	Filem 1:25
+thj-03321	strong=G4159|sorszam=4	en	versszam	megvaltozott	Mt 13:1	Mt 13:27
+thj-03322	strong=G4183|sorszam=4	en	filemon	megvaltozott	Fil 1:7	Filem 1:7
+thj-03323	strong=G4183|sorszam=4	en	filemon	megvaltozott	Fil 1:8	Filem 1:8
+thj-03324	strong=G4214|sorszam=2	en	filemon	megvaltozott	Fil 1:16	Filem 1:16
+thj-03325	strong=G4218|sorszam=4	en	filemon	megvaltozott	Fil 1:11	Filem 1:11
+thj-03326	strong=G4246|sorszam=2	en	filemon	megvaltozott	Fil 1:9	Filem 1:9
+thj-03326	strong=G4246|sorszam=2	en	filemon	megvaltozott	Fil 50:72	Filem 50:72
+thj-03327	strong=G4314|sorszam=10	en	filemon	megvaltozott	Fil 1:15	Filem 1:15
+thj-03328	strong=G4314|sorszam=13	en	filemon	megvaltozott	Fil 11:13	Filem 11:13
+thj-03328	strong=G4314|sorszam=13	en	filemon	megvaltozott	Fil 1:13	Filem 1:13
+thj-03332	strong=G4335|sorszam=3	en	filemon	megvaltozott	Fil 1:4	Filem 1:4
+thj-03333	strong=G4335|sorszam=3	en	filemon	megvaltozott	Fil 1:22	Filem 1:22
+thj-03334	strong=G4355|sorszam=4	en	filemon	megvaltozott	Fil 1:12	Filem 1:12
+thj-03335	strong=G4355|sorszam=4	en	filemon	megvaltozott	Fil 1:17	Filem 1:17
+thj-03336	strong=G4359|sorszam=2	en	filemon	megvaltozott	Fil 1:19	Filem 1:19
+thj-03337	strong=G4404|sorszam=2	en	beszuras	uj		ApCsel 28:23
+thj-03337	strong=G4404|sorszam=2	en	beszuras	uj		Ján 18:28
+thj-03337	strong=G4404|sorszam=2	en	beszuras	uj		Ján 20:1
+thj-03337	strong=G4404|sorszam=2	en	beszuras	uj		Mk 11:20
+thj-03337	strong=G4404|sorszam=2	en	beszuras	uj		Mk 15:1
+thj-03337	strong=G4404|sorszam=2	en	beszuras	uj		Mk 16:2
+thj-03337	strong=G4404|sorszam=2	en	beszuras	uj		Mk 16:9
+thj-03337	strong=G4404|sorszam=2	en	beszuras	uj		Mk 1:35
+thj-03337	strong=G4404|sorszam=2	en	beszuras	uj		Mk 20:1
+thj-03337	strong=G4404|sorszam=2	en	beszuras	uj		Mt 16:3
+thj-03337	strong=G4404|sorszam=2	en	beszuras	uj		Mt 21:18
+thj-03338	strong=G4405|sorszam=4	en	beszuras	uj		? 5:24
+thj-03338	strong=G4405|sorszam=4	en	beszuras	uj		Ján 18:28
+thj-03338	strong=G4405|sorszam=4	en	beszuras	uj		Mt 21:18
+thj-03338	strong=G4405|sorszam=4	en	beszuras	uj		Mt 27:1
+thj-03339	strong=G4406|sorszam=4	en	beszuras	megvaltozott	? 5:7	5Móz 11:14
+thj-03339	strong=G4406|sorszam=4	en	beszuras	uj		Jer 5:24
+thj-03339	strong=G4406|sorszam=4	en	beszuras	uj		Jer 5:7
+thj-03340	strong=G4407|sorszam=2	en	beszuras	uj		Jel 2:28
+thj-03343	strong=G4561|sorszam=6	en	filemon	megvaltozott	Fil 1:16	Filem 1:16
+thj-03345	strong=G4592|sorszam=6	en	potlas	uj		ApCsel 4:30
+thj-03347	strong=G4674|sorszam=2	en	filemon	megvaltozott	Fil 1:14	Filem 1:14
+thj-03348	strong=G4698|sorszam=4	en	filemon	megvaltozott	Fil 1:7	Filem 1:7
+thj-03349	strong=G4698|sorszam=4	en	filemon	megvaltozott	Fil 1:20	Filem 1:20
+thj-03350	strong=G4698|sorszam=4	en	filemon	megvaltozott	Fil 1:12	Filem 1:12
+thj-03352	strong=G4796|sorszam=2	en	potlas	uj		Luk 15:9
+thj-03353	strong=G4869|sorszam=2	en	filemon	megvaltozott	Fil 1:23	Filem 1:23
+thj-03354	strong=G4904|sorszam=2	en	filemon	megvaltozott	Fil 1:1	Filem 1:1
+thj-03355	strong=G4904|sorszam=2	en	filemon	megvaltozott	Fil 1:24	Filem 1:24
+thj-03356	strong=G4930|sorszam=2	en	potlas	uj		Mt 13:49
+thj-03357	strong=G4961|sorszam=2	en	filemon	megvaltozott	Fil 1:2	Filem 1:2
+thj-03358	strong=G4973|sorszam=3	en	potlas	uj		Jel 5:9
+thj-03360	strong=G5029|sorszam=4	en	filemon	megvaltozott	Fil 1:15	Filem 1:15
+thj-03361	strong=G5035|sorszam=2	en	potlas	uj		Jel 2:16
+thj-03362	strong=G5037|sorszam=4	en	potlas	uj		ApCsel 23:24
+thj-03366	strong=G5037|sorszam=5	en	potlas	uj		ApCsel 21:37
+thj-03367	strong=G5037|sorszam=5	en	potlas	uj		ApCsel 27:43
+thj-03368	strong=G5040|sorszam=2	en	potlas	uj		1Ján 3:18
+thj-03369	strong=G5043|sorszam=4	en	filemon	megvaltozott	Fil 1:10	Filem 1:10
+thj-03371	strong=G5083|sorszam=3	en	potlas	uj		ApCsel 12:6
+thj-03375	strong=G5108|sorszam=4	en	filemon	megvaltozott	Fil 1:9	Filem 1:9
+thj-03376	strong=G5132|sorszam=5	en	beszuras	uj		ApCsel 16:34
+thj-03376	strong=G5132|sorszam=5	en	beszuras	uj		ApCsel 6:2
+thj-03379	strong=G5218|sorszam=2	en	filemon	megvaltozott	Fil 1:21	Filem 1:21
+thj-03380	strong=G5228|sorszam=13	en	filemon	megvaltozott	Fil 1:16	Filem 1:16
+thj-03381	strong=G5228|sorszam=13	en	filemon	megvaltozott	Fil 1:21	Filem 1:21
+thj-03382	strong=G5228|sorszam=6	en	filemon	megvaltozott	Fil 1:13	Filem 1:13
+thj-03387	strong=G5371|sorszam=2	en	filemon	megvaltozott	Fil 1:1	Filem 1:1
+thj-03388	strong=G5479|sorszam=3	en	filemon	megvaltozott	Fil 1:7	Filem 1:7
+thj-03389	strong=G5483|sorszam=2	en	filemon	megvaltozott	Fil 1:22	Filem 1:22
+thj-03390	strong=G5483|sorszam=5	en	filemon	megvaltozott	Fil 1:22	Filem 1:22
+thj-03391	strong=G5485|sorszam=4	en	filemon	megvaltozott	Fil 1:3	Filem 1:3
+thj-03392	strong=G5485|sorszam=4	en	filemon	megvaltozott	Fil 1:25	Filem 1:25
+thj-03396	strong=G5563|sorszam=4	en	filemon	megvaltozott	Fil 1:15	Filem 1:15
+thj-03399	strong=G5565|sorszam=5	en	filemon	megvaltozott	Fil 1:14	Filem 1:14
+thj-03400	strong=G5567|sorszam=4	en	beszuras	uj		Róm 14:15
+thj-03401	strong=G5610|sorszam=5	en	filemon	megvaltozott	Fil 1:15	Filem 1:15
+thj-03403	strong=G5613|sorszam=6	en	filemon	megvaltozott	Fil 1:17	Filem 1:17
+thj-03404	strong=G5613|sorszam=8	en	filemon	megvaltozott	Fil 1:14	Filem 1:14
+thj-03405	strong=G5613|sorszam=9	en	filemon	megvaltozott	Fil 1:9	Filem 1:9
+thj-03406	strong=G5613|sorszam=9	en	filemon	megvaltozott	Fil 1:16	Filem 1:16

@@ -34,6 +34,8 @@ MAG = 20261223
 REND = ('heber', 'lxx', 'angol', 'karoli')
 
 # Kézi olvasás (30 véletlen vitás hely, mag 20261223): {(strong, sorszam): (egyezik|hibas|nem_eldontheto, megjegyzés)}
+EXTRA = {}          # (strong, sorszam) -> a sor belső adatai a kiegészítő mérésekhez (B2)
+MODELL = [None]
 KEZI = {
     ('G4050', '6'): ('egyezik', 'a Károli Préd 10:7 szövege a περισσεία-hely (eltér minden más rendtől)'),
     ('G3431', '10'): ('egyezik', '5Móz 5:18 házasságtörés-tilalom'),
@@ -299,6 +301,8 @@ def meres():
     import lexikon_general as LG
     TH_REF, TH_FOLYT = blokkok._TH_REF, blokkok._TH_FOLYT
     M = Modell()
+    MODELL[0] = M
+    EXTRA.clear()
     szoto = szotok()
     en = {(r['strong'], r['sorszam']): r['szoveg'] for r in tabla('adat/thayer_szakaszok.tsv')}
     hu = {}
@@ -565,6 +569,9 @@ def meres():
             for j in jel_elt:
                 stat['eltolas|%s|%s' % (j, rend)] += 1
                 stat['eltolas|%s|osszes' % j] += 1
+        EXTRA[(strong, r['sorszam'])] = {'n': n, 'kb': kb, 'J': J, 'elter': bool(elteres), 'bizt': bizt, 'cel': cel,
+                                         'kh': '%s %d:%d' % kh if kh else '', 'mai': r['karoli_vers'], 'vit': vit,
+                                         'rend': rend, 'biz': biz, 'm2': m2, 'ol': ol, 'sz': sz}
         if vit == 'vitas' or elteres:
             sz_ = {s: set() for s in REND}
             jk = cel or (set().union(*[v for v, _ in J.values()]) if J else set())
@@ -594,8 +601,294 @@ def szoveg(fej, sorok):
     return '\n'.join(elo + ['\t'.join(str(x).replace('\t', ' ').replace('\n', ' ') for x in s) for s in sorok]) + '\n'
 
 
+# ---------------------------------------------------------------- B2: lapok, átváltás-próba, nem-zsoltár minta
+KI_L = os.path.join(ITT, 'osz_szamozas_lapok.tsv')
+KI_A = os.path.join(ITT, 'osz_szamozas_atvaltas.tsv')
+KI_M = os.path.join(ITT, 'osz_szamozas_minta_nemzsolt.tsv')
+MAG2 = 20261224
+FOLYT_UJ = r'\s*,\s*(\d{1,3})(?![\d:])(?!\s?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű])(?:\s*[-–]\s*\d{1,3})?'
+# kézi olvasás a nem-zsoltár mintához: {(strong, sorszam): (jo|hibas|nem_eldontheto, indok)}
+MINTA = {
+    ('G1988', '5'): ('jo', 'felügyelők (LXX Jer 36 = Károli 29)'),
+    ('G4471', '2'): ('jo', 'Rámában sírás (Mt 2:18 idézete)'),
+    ('G5537', '13'): ('jo', 'az Úr parancsa a prófétának'),
+    ('G5578', '15'): ('jo', 'próféták elleni eljárás (26:16)'),
+    ('G3722', '4'): ('jo', 'jó reggel küldém'),
+    ('G0753', '2'): ('jo', 'ügyes mester a felsoroltak közt'),
+    ('G3886', '9'): ('jo', 'kezét adta (Babilon ellen)'),
+    ('G3749', '5'): ('jo', 'cserépedény'),
+    ('G5537', '14'): ('jo', 'nem parancsoltam nékik (29:23)'),
+    ('G2555', '5'): ('jo', 'megszégyenítő asszony'),
+    ('G0026', '2'): ('jo', 'szeretet is, gyűlölet is'),
+    ('G4750', '58'): ('jo', 'fegyver élére (a görög számozás verse)'),
+    ('G1705', '4'): ('jo', 'megelégítem a papok lelkét'),
+    ('G1096', '142'): ('jo', 'Isten őrizzen (mé genoito)'),
+    ('G4876', '6'): ('jo', 'ugyanazon egy végök'),
+    ('G5587', '3'): ('jo', 'kígyó varázslása'),
+    ('G4160', '276'): ('jo', 'cselekedjék a törvényt'),
+    ('G4087', '5'): ('jo', 'megharaguvának Jeremiásra'),
+    ('G2386', '4'): ('jo', 'orvosság'),
+    ('G5106', '2'): ('jo', 'mondjátok az igaznak (toinün)'),
+    ('G2364', '12'): ('jo', 'Égyiptom leánya'),
+    ('G3598', '76'): ('jo', 'az Úrnak útai'),
+    ('G4556', '2'): ('jo', 'szárdiusz'),
+    ('G5485', '3'): ('jo', 'kedves beszéd'),
+    ('G3893', '4'): ('jo', 'felingereljenek'),
+    ('G3831', '3'): ('jo', 'ünnep megszüntetése'),
+    ('G5578', '14'): ('jo', 'halálra méltó próféta'),
+    ('G5421', '3'): ('jo', 'a holtak az árokba'),
+    ('G4317', '8'): ('jo', 'harcra induljatok'),
+    ('G1510', '484'): ('jo', 'Istene leszek (2Kor 6:18)'),
+    ('G2936', '9'): ('jo', 'Teremtődről'),
+    ('G2476', '54'): ('jo', 'kifizettem (megmértem) a pénzt'),
+    ('G1487', '255'): ('jo', 'eskü-forma a hegyek isteneinél'),
+    ('G3961', '5'): ('jo', 'nem sajtolnak (taposás)'),
+    ('G4618', '4'): ('jo', 'hízlalt borjúk'),
+    ('G3142', '22'): ('jo', 'gyülekezet sátora'),
+    ('G3860', '62'): ('jo', 'ne adják a nép kezébe'),
+    ('G3608', '5'): ('jo', 'lenemet'),
+    ('G3844', '79'): ('jo', 'a háza mellett'),
+    ('G0613', '9'): ('jo', 'semmi sincs lehetetlen (elrejtve)'),
+}
+
+
+def kv3(s):
+    m = re.match(r'^(.+?) (\d+):(\d+)', s or '')
+    return (m.group(1), int(m.group(2)), int(m.group(3))) if m else None
+
+
+def k_szoveg(k):
+    return '%s %d:%d' % k
+
+
+def motivum_versek(idk):
+    ki = collections.defaultdict(set)
+    for r in tabla('adat/elofordulasok.tsv'):
+        if r['id'] not in idk:
+            continue
+        for m in re.finditer(r'((?:[1-5])?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]+) (\d+):(\d+)(?:\s*[-–]\s*(\d+)(?![\d:]))?', r['igehely']):
+            a = int(m.group(3))
+            b = int(m.group(4) or a)
+            for v in range(a, max(a, b) + 1):
+                ki[r['id']].add((m.group(1), int(m.group(2)), v))
+    return ki
+
+
+def lapok(extra, LG):
+    idk = [r['id'] for r in tabla('adat/lap_kuszob.tsv') if r['elerte_kuszobot'] == 'igen']
+    motiv = motivum_versek(set(idk))
+    szamra = collections.defaultdict(list)
+    strongra = collections.defaultdict(list)
+    for (strong, sorsz), x in extra.items():
+        szamra[(strong, x['kb'], x['n'])].append(x)
+        strongra[strong].append((sorsz, x))
+    ki, stat = [], collections.Counter()
+    for lap in idk:
+        with open(os.path.join(GY, 'lexikon', lap + '_TUDOMANYOS.md'), encoding='utf-8') as f:
+            t = f.read()
+        blokkok_ = collections.defaultdict(list)
+        for m in re.finditer(r'^#{3,6} (G\d{4})\b[^\n]*Thayer[^\n]*\n', t, re.M):
+            veg = re.compile(r'^#{1,6} ', re.M).search(t, m.end())
+            blokkok_[m.group(1)].append(t[m.end():veg.start() if veg else len(t)])
+        stat[(lap, 'thayer_strong')] = len(blokkok_)
+        for strong in sorted(blokkok_):
+            # (a) a lapon látszó Thayer-szövegben álló ÓSZ-hivatkozások
+            for blokk in blokkok_[strong]:
+                for m, konyv, fej, vers in LG.szotari_hivatkozasok(blokk):
+                    if konyv not in OSZ and konyv != 'Sir':
+                        continue
+                    stat[(lap, 'lathato_osz')] += 1
+                    xs = szamra.get((strong, kk(konyv), (int(fej), int(vers))), [])
+                    x = next((x for x in xs if x['elter']), None)
+                    if not x:
+                        stat[(lap, 'lathato_nincs_sor' if not xs else 'lathato_nem_elter')] += 1
+                        continue
+                    oszt = 'biztos' if x['bizt'] == 'biztos' and x['kh'] else 'ketes'
+                    mell = masodik(blokk, int(fej), int(vers), m.end())
+                    kh = kv3(x['kh'])
+                    jel = 'igen' if mell and kh and mell == kh[1:] else 'nem'
+                    stat[(lap, 'lathato_elter_' + oszt)] += 1
+                    stat[(lap, 'lathato_elter_jeloletlen')] += jel == 'nem'
+                    ki.append([lap, strong, 'lathato_szam', '%s %s:%s' % (konyv, fej, vers), x['kh'], x['mai'], oszt, jel,
+                               blokk[max(0, m.start() - 60):m.end() + 30].replace('\n', ' ')])
+            # (b) példahely / versbesorolás a rossz karoli_vers miatt, és a felső korlát
+            mv = motiv.get(lap, set())
+            db = collections.Counter()
+            for sorsz, x in sorted(strongra.get(strong, []), key=lambda y: int(y[0])):
+                mai, kh = kv3(x['mai']), kv3(x['kh'])
+                oszt = 'biztos' if x['bizt'] == 'biztos' and x['kh'] else 'ketes'
+                if x['elter']:
+                    db['elter_' + oszt] += 1
+                if kh and x['mai'] != x['kh']:
+                    db['karoli_vers_mas'] += 1
+                    if mai in mv or kh in mv:
+                        fajta = 'peldahely_teves_kotes' if mai in mv else 'peldahely_hianyzo'
+                        lat = 'a blokkban kiemelve' if any('**%s**' % x['mai'] in b for b in blokkok_[strong]) else ''
+                        stat[(lap, fajta)] += 1
+                        ki.append([lap, strong, fajta, k_szoveg((x['kb'],) + x['n']), x['kh'], x['mai'], oszt, '-',
+                                   'sorszam=%s %s' % (sorsz, lat)])
+                elif not kh and x['vit'] == 'vitas' and mai in mv:
+                    stat[(lap, 'peldahely_nyitott_motivumvers')] += 1
+                    ki.append([lap, strong, 'peldahely_nyitott', k_szoveg((x['kb'],) + x['n']), '', x['mai'], 'ketes', '-',
+                               'sorszam=%s' % sorsz])
+            for k_, v_ in db.items():
+                stat[(lap, 'korlat_' + k_)] += v_
+            ki.append([lap, strong, 'felso_korlat', '', '', '', '', '',
+                       'elter_biztos=%d elter_ketes=%d karoli_vers_mas=%d' % (
+                           db['elter_biztos'], db['elter_ketes'], db['karoli_vers_mas'])])
+    o = [['lap:' + a, b, v] for (a, b), v in sorted(stat.items())]
+    return ki, o
+
+
+def csoportok(x):
+    n = x['n'][0]
+    ki = [x['kb']]
+    if x['kb'] == 'Zsolt' and 10 <= n <= 146:
+        ki.append('Zsolt_10-146')
+    if x['kb'] == 'Jer' and 25 <= n <= 51:
+        ki.append('Jer_25-51')
+    return ki
+
+
+def szabalyok(extra):
+    """{csoport: {rend: (egyező, megkülönböztető biztos sor)}} a biztos vitás sorokon."""
+    ki = collections.defaultdict(lambda: {s: [0, 0] for s in ('lxx', 'heber', 'angol')})
+    for x in extra.values():
+        if x['vit'] != 'vitas' or x['bizt'] != 'biztos':
+            continue
+        nyertes = x['rend'].split('=')
+        for s in ('lxx', 'heber', 'angol'):
+            J = x['J']
+            if s not in J or not any(o != s and (J[o][0] != J[s][0]) for o in J if o != 'karoli'):
+                continue                                  # nem megkülönböztető: a többi rend ugyanoda mutat
+            for g in csoportok(x):
+                ki[g][s][1] += 1
+                ki[g][s][0] += s in nyertes
+    return ki
+
+
+def atvaltas(extra):
+    sz = szabalyok(extra)
+    o, ervenyes = [], {}
+    for g in sorted(sz):
+        for s in ('lxx', 'heber', 'angol'):
+            e, n = sz[g][s]
+            if not n:
+                continue
+            o.append(['szabaly:' + g, '%s egyezik/megkulonbozteto' % s, '%d/%d' % (e, n)])
+            if n >= 20 and e / n >= 0.98 and g not in ervenyes:
+                ervenyes[g] = s
+    ki, stat = [], collections.Counter()
+    for (strong, sorsz), x in extra.items():
+        uj, alap, oszt, rend = '', '', '', x['rend']
+        if x['bizt'] == 'biztos' and x['kh']:
+            if x['kh'] == x['mai']:
+                continue
+            uj, oszt = x['kh'], 'biztos'
+            alap = 'zarojeles_par' if x['biz'].startswith('zarojeles') else 'szo_az_lxx_versben'
+        elif x['vit'] == 'vitas':
+            stat['ketes_vitas'] += 1
+            g = next((g for g in reversed(csoportok(x)) if g in ervenyes), None)
+            s_ = ervenyes.get(g)
+            versek = x['J'].get(s_, (set(), set()))[0] if s_ else set()
+            if len(versek) == 1:
+                uj, oszt, alap, rend = k_szoveg(next(iter(versek))), 'biztos', 'konyv_szabaly(%s:%s)' % (g, s_), s_
+                stat['ketes_szaballyal_eldontve'] += 1
+                if uj != x['mai']:
+                    stat['ketes_szaballyal_valtozik'] += 1
+            else:
+                oszt = 'ketes'
+                alap = 'szabaly van, de a Károli-vers nem egyértelmű' if s_ else 'nincs 98%-os szabály'
+                stat['ketes_marad'] += 1
+                if x['ol'] == 'nyitott' and s_:
+                    stat['ketes_marad_szabalyos_csoportban'] += 1
+            if x['ol'] == 'nyitott':
+                stat['olvaso_nyitott192_' + ('eldontve' if uj else 'marad')] += 1
+        else:
+            continue
+        ki.append([strong + ':' + sorsz, x['mai'], uj, rend, alap, oszt])
+        if uj and uj != x['mai']:
+            stat['valtozik_osszes'] += 1
+            stat['valtozik_rend|' + rend] += 1
+            stat['valtozik_mai_ures'] += not x['mai']
+    for g, s_ in ervenyes.items():
+        o.append(['szabaly:' + g, 'elfogadva', s_])
+    # kettős szám: „Psa 39:7 (Psa 40:7)” első és második tagja
+    M = MODELL[0]
+    for x in extra.values():
+        m2 = x['m2']
+        J = x['J']
+        if not m2 or m2 == x['n'] or x['kb'] != 'Zsolt' or 'lxx' not in J or not J['lxx'][0]:
+            continue
+        J2 = M.jeloltek(x['kb'], m2)
+        elso = J['lxx'][0]
+        egy = [s for s in ('heber', 'angol') if s in J2 and J2[s][0] & elso]
+        stat['kettos_zsolt_sor'] += 1
+        stat['kettos_masodik_egyezik|' + ('='.join(egy) or 'egyik_sem')] += 1
+    o += [['atvaltas', k, stat[k]] for k in sorted(stat)]
+    return ki, o
+
+
+def folyt_proba(extra_uj_stat, regi_stat):
+    """A `_TH_FOLYT` egysoros javítása: tokenszintű mérés a teljes magyar Thayer-szövegen és az ÓSZ-sorokon."""
+    import blokkok
+    global TH_FOLYT
+    hu = [r['forditas_hu'] for r in tabla('adat/forditasok.tsv') if r['szotar'] == 'Thayer' and r['forditas_hu']
+          and r.get('allapot') != 'elavult' and re.match(r'^sz\d+$', r['jelentes_szam'])]
+    regi, uj = blokkok._TH_FOLYT, re.compile(FOLYT_UJ)
+    st = collections.Counter()
+    for t in hu:
+        TH_FOLYT = regi
+        jo = {x[3] for x in tokenek(t)}
+        a = {x[3] for x in tokenek(t, olvaso=True)}
+        TH_FOLYT = uj
+        b = {x[3] for x in tokenek(t, olvaso=True)}
+        st['elnyelt_ma'] += len(jo - a)
+        st['elnyelt_javitva'] += len((jo - a) & b)
+        st['valodi_elveszik'] += len((jo & a) - b)
+        st['hamis_token_ma'] += len(a - jo)
+        st['hamis_token_javitas_utan'] += len(b - jo)
+    TH_FOLYT = regi
+    o = [['th_folyt:teljes_hu', k, st[k]] for k in sorted(st)]
+    for k in ('olvaso_elnyelt_hivatkozas', 'olvaso_nincs_link', 'olvaso_hamis_folytatas_link', 'olvaso_jo_biztos',
+              'olvaso_teves_cel_biztos'):
+        o.append(['th_folyt:osz', k, '%d -> %d' % (regi_stat[k], extra_uj_stat[k])])
+    return o
+
+
+def b2(regi_stat):
+    import blokkok
+    import lexikon_general as LG
+    extra = dict(EXTRA)
+    lap_s, lap_o = lapok(extra, LG)
+    at_s, at_o = atvaltas(extra)
+    # minta a nem-zsoltár biztos téves helyekből
+    teves = [(k, x) for k, x in extra.items() if x['ol'] == 'teves_cel' and x['bizt'] == 'biztos' and x['kb'] != 'Zsolt']
+    minta_k = random.Random(MAG2).sample(teves, min(40, len(teves)))
+    mi = [[k[0], k[1], k_szoveg((x['kb'],) + x['n']), x['mai'], x['kh'], x['rend'],
+           MINTA.get(k, ('nincs_olvasva', ''))[0], MINTA.get(k, ('', ''))[1]] for k, x in minta_k]
+    mc = collections.Counter(r[6] for r in mi)
+    mi_o = [['minta_nemzsolt', 'alaphalmaz_biztos_teves', len(teves)]] + [['minta_nemzsolt', k, mc[k]] for k in sorted(mc)]
+    # _TH_FOLYT próba (a mérés újrafut a javított mintával, utána az eredeti áll vissza)
+    eredeti = blokkok._TH_FOLYT
+    blokkok._TH_FOLYT = re.compile(FOLYT_UJ)
+    try:
+        _k, uj_stat, _s = meres()
+    finally:
+        blokkok._TH_FOLYT = eredeti
+    f_o = folyt_proba(uj_stat, regi_stat)
+    kim = {KI_L: szoveg(['id', 'strong', 'fajta', 'hely', 'karoli_helyes', 'mai_karoli_vers', 'biztos_ketes',
+                         'mellette_karoli_szam', 'megjegyzes'], lap_s),
+           KI_A: szoveg(['sorkulcs', 'mai', 'uj', 'rend', 'alap', 'biztos_ketes'], at_s),
+           KI_M: szoveg(['strong', 'sorszam', 'thayer_szam', 'mai_karoli_vers', 'uj_karoli_vers', 'rend', 'eredmeny',
+                         'indok'], mi)}
+    return kim, lap_o + at_o + mi_o + f_o, minta_k
+
+
 def kimenetek():
     ki, stat, ks = meres()
+    stat = collections.Counter(stat)
+    kim2, o2, MK = b2(stat)
     o = [['osszes', k, stat[k]] for k in sorted(stat)]
     for i, b in enumerate(KONYVEK[:39]):
         if b in ks:
@@ -607,8 +900,29 @@ def kimenetek():
             kz.append([s[0], s[2], s[3], s[10], s[8], KEZI[k][0], KEZI[k][1]])
     kd = collections.Counter(v[5] for v in kz)
     o += [['kezi30', k, kd[k]] for k in sorted(kd)]
-    return {KI: szoveg(FEJ, ki), KI_O: szoveg(['hatokor', 'mero', 'ertek'], o),
-            KI_K: szoveg(['strong', 'sorszam', 'thayer_szam', 'rend', 'karoli_helyes', 'kezi', 'megjegyzes'], kz)}, ki
+    o += o2
+    KIM_MINTA[:] = MK
+    kim = {KI: szoveg(FEJ, ki), KI_O: szoveg(['hatokor', 'mero', 'ertek'], o),
+            KI_K: szoveg(['strong', 'sorszam', 'thayer_szam', 'rend', 'karoli_helyes', 'kezi', 'megjegyzes'], kz)}
+    kim.update(kim2)
+    return kim, ki
+
+
+KIM_MINTA = []
+
+
+def minta2():
+    kar = {r[0]: r[1] for r in rows('konkordancia/Karoli_1908.tsv') if len(r) > 1}
+    en = {(r['strong'], r['sorszam']): r['szoveg'] for r in tabla('adat/thayer_szakaszok.tsv')}
+    for (strong, sorsz), x in KIM_MINTA:
+        t = en.get((strong, x['sz']), '')
+        f, v = x['n']
+        m = re.search(r'(?<!\d)%d:%d(?!\d)' % (f, v), t) or re.search(r'(?<!\d)%d(?!\d)' % v, t)
+        i = m.start() if m else 0
+        print('\n== %s:%s | %s rend=%s' % (strong, sorsz, k_szoveg((x['kb'], f, v)), x['rend']))
+        print('  cím:', en.get((strong, '1'), '')[:40], '| EN:', t[max(0, i - 170):i + 50])
+        print('  MAI %s: %s' % (x['mai'], kar.get(x['mai'], '')[:170]))
+        print('  UJ  %s: %s' % (x['kh'], kar.get(x['kh'], '')[:170]))
 
 
 def minta(ki):
@@ -631,8 +945,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--ellenoriz', action='store_true')
     ap.add_argument('--minta', action='store_true')
+    ap.add_argument('--minta2', action='store_true')
     a = ap.parse_args()
     kim, ki = kimenetek()
+    if a.minta2:
+        minta2()
+        return 0
     if a.minta:
         minta(ki)
         return 0

@@ -1,0 +1,1330 @@
+#!/usr/bin/env python
+"""241 KI23.4 előkészítés: a Thayer-javítás teljes, visszajátszható változáslistája, MÁSOLATON (adattáblát nem ír).
+
+  python naplok/BEOLVASZTAS/thayer/valtozaslista.py [--ellenoriz] [--atmasol JEGYZETMAPPA]
+
+`--atmasol`: egyszer, a jegyzetmappa `javaslat.tsv` és `mellek_hamis_elso_vers.tsv` fájljából `be_jelzo.tsv` és
+`be_versszam.tsv` (a `csv_reszlet` és `csv_id` oszlop NÉLKÜL); ezután a szkript csak ezekből olvas.
+`--ellenoriz`: nem ír, a tárolt listákkal bájtra összevet (eltérés: 1).
+
+A cserék sorrendje egy magyar cellán: (1) a B78 sorai a tábla rendjében (a 151 elveszett elemnél pótlás vagy jelölés),
+(2) a normalizáló négy lépése, de a tíz ismert és az újonnan talált hamis helyen csere nélkül, (3) a hivatkozás-javítás
+(versszám, Filemon). Az angol táblán: 15 beszúrás, a 13 versszám, a Filemon és a 66+85 hely párja.
+"""
+import collections
+import hashlib
+import os
+import re
+import sys
+import unicodedata
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+sys.dont_write_bytecode = True
+
+ITT = os.path.dirname(os.path.abspath(__file__))
+GYOKER = os.path.dirname(os.path.dirname(os.path.dirname(ITT)))
+sys.path[:0] = [ITT, os.path.join(GYOKER, 'naplok', 'THAYER_DONTESEK'), os.path.join(GYOKER, 'eszkozok'),
+                os.path.join(GYOKER, 'eszkozok', 'beolvaszto')]
+
+import alaki_szabalyok as A  # noqa: E402
+import beolvaszt as B  # noqa: E402
+import thayer_proba as TP  # noqa: E402
+
+TS = '2026-12-23'
+SZKRIPT = 'naplok/BEOLVASZTAS/thayer/valtozaslista.py'
+SZ_TABLA = 'adat/thayer_szakaszok.tsv'
+F_TABLA = B.FORDITASOK
+DARAB_OSZLOPOK = ('azon', 'par', 'nyelv', 'tabla', 'kulcs', 'mezo', 'elofordulas', 'regi', 'uj', 'osztaly', 'alosztaly',
+                  'eredet', 'tanuk', 'allapot', 'ok', 'cella_hash')
+
+# (strong, szakasz, név, a környezet jele, a helyes részlet magyarázata, fajta)
+HAMIS = (
+    ('G4521', 'sz6', 'Sophocles', 'prof. Sophocles', 'ismert'),
+    ('G3756', 'sz2', 'Sophocles', 'Hist. of Greek', 'ismert'),
+    ('G2443', 'sz10', 'Sophocles', 'mint fent', 'ismert'),
+    ('G2443', 'sz15', 'Sophocles', 'mint fent', 'ismert'),
+    ('G2316', 'sz3', 'Homer', 'Homer. Theol.', 'ismert'),
+    ('G2588', 'sz6', 'Homer', 'Homer. Theol.', 'ismert'),
+    ('G2309', 'sz8', 'Xenophon', 'Lex. to Xenophon', 'ismert'),
+    ('G1967', 'sz2', 'Aristotle', 'Index to Aristotle', 'ismert'),
+    ('G5288', 'sz4', 'Demosthenes', 'Index graecit.', 'uj_talalat'),
+    ('G1624', 'sz4', 'Sophocles', '222 a', 'uj_talalat (gyanú: Platón Szophista dialógusa, a lapszám alapján; nem ellenőrzött)'),
+    ('G0823', 'sz2', 'Sophocles', '229 d', 'uj_talalat (gyanú: Platón Szophista dialógusa, a lapszám alapján; nem ellenőrzött)'),
+)
+AYIN = (('G1007', 'sz2'), ('G1048', 'sz2'))
+
+# a magyar (Károli) könyvrövidítés -> a Thayer angol forrásának alakja
+EN_KONYV = {'Mt': 'Mat', 'Mk': 'Mar', 'Luk': 'Luk', 'Ján': 'Joh', 'ApCsel': 'Act', 'Róm': 'Rom', '1Kor': '1Co',
+            '2Kor': '2Co', 'Gal': 'Gal', 'Ef': 'Eph', 'Fil': 'Phi', 'Kol': 'Col', '1Thessz': '1Th', '2Thessz': '2Th',
+            '1Tim': '1Ti', '2Tim': '2Ti', 'Tit': 'Tit', 'Filem': 'Phm', 'Zsid': 'Heb', 'Jak': 'Jas', '1Pét': '1Pe',
+            '2Pét': '2Pe', '1Ján': '1Jo', '2Ján': '2Jo', '3Ján': '3Jo', 'Júd': 'Jude', 'Jel': 'Rev'}
+
+
+def sha1(s):
+    return hashlib.sha1(s.encode('utf-8')).hexdigest()
+
+
+def tsv_olvas(ut):
+    with open(ut, encoding='utf-8', newline='') as f:
+        sorok = [x.rstrip('\r') for x in f.read().split('\n')]
+    sorok = [x for x in sorok if x and not x.startswith('#')]
+    fej = sorok[0].split('\t')
+    return [dict(zip(fej, x.split('\t') + [''] * len(fej))) for x in sorok[1:]]
+
+
+def tsv_bajt(scope, forras, oszlopok, sorok, szkript=SZKRIPT):
+    fej = ['# GENERÁLT: %s — kézzel nem szerkesztendő' % szkript, '# scope=%s | forras=%s | ts=%s' % (scope, forras, TS),
+           '\t'.join(oszlopok)]
+    for r in sorok:
+        v = [str(r.get(o, '')) for o in oszlopok]
+        assert not any('\t' in x or '\n' in x or '\r' in x for x in v), r
+        fej.append('\t'.join(v))
+    return ''.join(x + '\n' for x in fej).encode('utf-8')
+
+
+def atmasol(mappa):
+    for forras, cel, kihagy in (('javaslat.tsv', 'be_jelzo.tsv', ('csv_reszlet', 'csv_id')),
+                                ('mellek_hamis_elso_vers.tsv', 'be_versszam.tsv', ('csv_reszlet', 'csv_id'))):
+        sorok = tsv_olvas(os.path.join(mappa, forras))
+        with open(os.path.join(mappa, forras), encoding='utf-8') as f:
+            fej = [x for x in f.read().split('\n') if x and not x.startswith('#')][0].rstrip('\r').split('\t')
+        oszlopok = [o for o in fej if o not in kihagy]
+        with open(os.path.join(ITT, cel), 'wb') as f:
+            f.write(tsv_bajt('241 KI23.4 bemenet, egyszeri átmásolás', 'thayer_jelzo/%s (csv_reszlet, csv_id nélkül)' % forras,
+                             oszlopok, sorok))
+        print('%s: %d sor' % (cel, len(sorok)))
+
+
+# ---------------------------------------------------------------------------
+# hivatkozás-felismerő
+# ---------------------------------------------------------------------------
+def _konyvek():
+    ki = {}
+    for r in tsv_olvas(os.path.join(GYOKER, 'konkordancia', 'Konyv_normalizalo_tabla.tsv')):
+        h = r['Magyar rövidítés']
+        ki[h] = h
+        for a in [r['STEPBible-rövidítés']] + r.get('Forrás-alakok', '').split(','):
+            if a.strip():
+                ki.setdefault(a.strip().replace(' ', ''), h)
+    for h, e in EN_KONYV.items():
+        ki.setdefault(e, h)
+    for a, h in (('Ésa', 'Ézs'), ('Márk', 'Mk'), ('Mát', 'Mt'), ('Lk', 'Luk'), ('Jn', 'Ján')):
+        ki.setdefault(a, h)
+    return ki
+
+
+KONYVEK = _konyvek()
+_KONYV_RX = re.compile(r'(?<![\w.])((?:[1-4]\s?)?[A-ZÁÉÍÓÖŐÚÜŰ][A-Za-záéíóöőúüű]{1,10})\.?\s?$')
+_CV = re.compile(r'(?<![\d:])(\d{1,3}):(\d{1,3})(?![\d])')
+_FOLYT_V = re.compile(r'\s*(?:[-–]\s*\d{1,3})?(?:ff|f|kk)?\s*,\s*(\d{1,3})(?![\d:])(?!\s*[A-Za-z][A-Za-z.]*\s*\d)')
+_FOLYT_F = re.compile(r'\s*(?:[-–]\s*\d{1,3})?(?:ff|f|kk)?\s*;\s*(\d{1,3}):(\d{1,3})(?![\d:])')
+
+
+def hivatkozasok(t):
+    """[{konyv, f, v, kkezd, kveg, vveg, lanc}]: a könyvnévvel vagy az örökölt könyvvel álló fejezet:vers hivatkozások,
+    a folytatásokkal együtt. `kkezd`/`kveg`: a lánc könyvnevének helye (None, ha örökölt)."""
+    ki, poz, konyv, lanc = [], 0, '', 0
+    while True:
+        m = _CV.search(t, poz)
+        if not m:
+            return ki
+        kk = kv = None
+        k = _KONYV_RX.search(t[max(0, m.start() - 14):m.start()])
+        if k:
+            nev = k.group(1).replace(' ', '')
+            if nev in KONYVEK:
+                konyv = KONYVEK[nev]
+                kk = max(0, m.start() - 14) + k.start(1)
+                kv = kk + len(k.group(1))
+        lanc += 1
+        f = int(m.group(1))
+        ki.append(dict(konyv=konyv, f=f, v=int(m.group(2)), kkezd=kk, kveg=kv, vkezd=m.start(2), vveg=m.end(2), lanc=lanc))
+        q = m.end()
+        while True:
+            x = _FOLYT_V.match(t, q)
+            if x:
+                ki.append(dict(konyv=konyv, f=f, v=int(x.group(1)), kkezd=None, kveg=None, vkezd=x.start(1),
+                               vveg=x.end(1), lanc=lanc))
+            else:
+                x = _FOLYT_F.match(t, q)
+                if not x:
+                    break
+                f = int(x.group(1))
+                ki.append(dict(konyv=konyv, f=f, v=int(x.group(2)), kkezd=None, kveg=None, vkezd=x.start(2),
+                               vveg=x.end(2), lanc=lanc))
+            q = x.end()
+        poz = max(q, m.end())
+
+
+def hiv_multi(t):
+    return collections.Counter('%s %d:%d' % (h['konyv'] or '?', h['f'], h['v']) for h in hivatkozasok(t))
+
+
+# ---------------------------------------------------------------------------
+# karakteres cella-állapot (a sorok részhalmazának alkalmazásához)
+# ---------------------------------------------------------------------------
+class Cella:
+    def __init__(self, szoveg):
+        self.ch = list(szoveg)
+        self.id = [('e', i) for i in range(len(szoveg))]
+
+    def szoveg(self):
+        return ''.join(self.ch)
+
+    def csere(self, p, hossz, uj, azon):
+        self.ch[p:p + hossz] = list(uj)
+        self.id[p:p + hossz] = [(azon, i) for i in range(len(uj))]
+
+
+def alkalmaz_reszhalmaz(eredeti, lista, kell):
+    """`lista`: a cella összes cseréje sorban (mindegyik: p, regi, uj, sorszam). `kell(op)`: beírandó-e. -> (szöveg,
+    {sorszam: (p, regi, uj)} a beírtakra, {sorszam} a függés miatt kimaradtakra)."""
+    teljes, resz = Cella(eredeti), Cella(eredeti)
+    beirt, fugg = {}, set()
+    for op in lista:
+        if not op['regi']:
+            continue
+        p, hossz = op['p'], len(op['regi'])
+        ids = teljes.id[p:p + hossz]
+        if kell(op):
+            s = resz.szoveg()
+            q = resz.id.index(ids[0]) if ids[0] in resz.id else -1
+            regi, uj, q2 = None, None, -1
+            if q >= 0 and resz.id[q:q + hossz] == ids and s[q:q + hossz] == op['regi']:
+                q2, regi, uj = q, op['regi'], op['uj']
+            elif op['osztaly'] == 'alaki:idezojel' and q >= 0 and ids[-1] in resz.id:
+                q1 = resz.id.index(ids[-1]) + 1
+                for a, b, u in A.szerkesztesek('idezojel', s):
+                    if (a, b) == (q, q1):
+                        q2, regi, uj = a, s[a:b], u
+            if regi is None:
+                fugg.add(op['sorszam'])
+            else:
+                azon = op['sorszam']
+                resz.csere(q2, len(regi), uj, azon)
+                beirt[azon] = (q2, regi, uj)
+        teljes.csere(p, hossz, op['uj'], op['sorszam'])
+    return resz.szoveg(), beirt, fugg
+
+
+# ---------------------------------------------------------------------------
+# a teljes építés
+# ---------------------------------------------------------------------------
+class Epito:
+    def __init__(self):
+        import keszit as K
+        self.K = K
+        self.sj, self.tn = TP._lapgen(GYOKER)
+        self.jav, self.b78nev = TP._b78(GYOKER, self.sj)
+        self.tablak = B.Tablak(GYOKER)
+        self.f, self.elo, _ = TP._szakaszok(self.tablak)
+        self.sz = self.tablak.tabla(SZ_TABLA)
+        self.jegyzek = B.Jegyzek.betolt(GYOKER)
+        self.cellak = {}                 # (tabla, kulcs, mezo) -> {'eredeti':…, 'ops': [], 'strong', 'sz', 'sor'}
+        self.sorszam = 0
+        self.figy = collections.Counter()
+        self.filemon_merleg = collections.defaultdict(collections.Counter)
+        self.hamis_lista = []
+        self.meres_heber = []
+
+    # --- cella-kezelés ---------------------------------------------------
+    def cella(self, tabla, kulcs, mezo, **adat):
+        k = (tabla, kulcs, mezo)
+        if k not in self.cellak:
+            t = self.tablak.tabla(tabla)
+            szoveg = t.cella(t.keres(kulcs), mezo)
+            self.cellak[k] = dict(eredeti=szoveg, ops=[], most=szoveg, **adat)
+        return self.cellak[k]
+
+    def csere(self, c, tabla, kulcs, mezo, p, regi, uj, osztaly, eredet, alosztaly='', par='', tanuk='', proba='',
+              allapot=None, ok=''):
+        t = c['most']
+        assert t[p:p + len(regi)] == regi and regi and regi != uj, (kulcs, p, regi[:60], uj[:60])
+        pozik = B.elofordulasok(t, regi)
+        self.sorszam += 1
+        op = dict(sorszam=self.sorszam, tabla=tabla, kulcs=kulcs, mezo=mezo, p=p, regi=regi, uj=uj, osztaly=osztaly,
+                  alosztaly=alosztaly, eredet=eredet, par=par, tanuk=tanuk, proba=proba, allapot=allapot, ok=ok,
+                  nyelv='hu' if tabla == F_TABLA else 'en', elofordulas='%d/%d' % (pozik.index(p) + 1, len(pozik)),
+                  elotte=t, strong=c['strong'], szakasz=c['sz'])
+        c['ops'].append(op)
+        c['most'] = t[:p] + uj + t[p + len(regi):]
+        return op
+
+    def helyorzo(self, tabla, kulcs, mezo, c, osztaly, eredet, par, ok):
+        self.sorszam += 1
+        c['ops'].append(dict(sorszam=self.sorszam, tabla=tabla, kulcs=kulcs, mezo=mezo, p=0, regi='', uj='',
+                             osztaly=osztaly, alosztaly='', eredet=eredet, par=par, tanuk='', proba='',
+                             allapot='nyitott', ok=ok, nyelv='en', elofordulas='', elotte=c['most'],
+                             strong=c['strong'], szakasz=c['sz']))
+
+    # --- tanúk -----------------------------------------------------------
+    def vers_tanu(self, vers, strong):
+        try:
+            return [self.K.szo_tanu(self.K.TAGNT, 'TAGNT', vers, strong, 'igazol'),
+                    self.K.szo_tanu(self.K.MACULA, 'MACULA_GOROG', vers, strong, 'igazol')]
+        except AssertionError:
+            return None
+
+    def strong_van(self, vers, strong):
+        return strong in self.K.TAGNT.strongok.get(vers, ()) or strong in self.K.MACULA.strongok.get(vers, ())
+
+    # --- B78 ---------------------------------------------------------------
+    def b78_osztaly(self, hibas, javitott, indok):
+        pre = len(os.path.commonprefix([hibas, javitott]))
+        suf = len(os.path.commonprefix([hibas[pre:][::-1], javitott[pre:][::-1]]))
+        kulonb = hibas[pre:len(hibas) - suf] + javitott[pre:len(javitott) - suf]
+        if kulonb and set(kulonb) <= set('()[]<> ') and set(kulonb) & set('()[]<>'):
+            return 'b78:zarojel', ''
+        if re.search('[\u0591-\u05f4]', hibas + javitott):
+            if re.search('betűcsere|betű-OCR', indok):
+                return 'b78:heber_betu', ''
+            if re.search('sorrend|futam', indok):
+                return 'b78:egyeb', 'heber_sorrend'
+        if 'fordítása csonka' in indok:
+            return 'b78:egyeb', 'mondatcsonk'
+        if 'összetapadt' in indok:
+            return 'b78:egyeb', 'tapadas'
+        if 'páratlan zárójel' in indok or 'zárójel' in indok:
+            return 'b78:egyeb', 'zarojel_szoveggel'
+        if re.search('OCR|digitaliz', indok):
+            return 'b78:egyeb', 'ocr'
+        return 'b78:egyeb', 'forditas_vagy_iras'
+
+    def heber_tanu(self, strong, regi, uj):
+        """(tanuk, proba) a héber betűcseréhez: olyan vers, ahol a Macula héber szava az új szó, és ott a görög párja a
+        szócikk Strongja; a TAHOT ugyanazon szavával (közös héber szöveg) és a Macula `gorog_strong`-jával (másik
+        család)."""
+        ujak = [w for w in B._heber_szavak(uj) if w not in B._heber_szavak(regi)]
+        if len(ujak) != 1:
+            return '', ''
+        cel = B._massalhangzok(ujak[0])
+        jg = self.jegyzek
+        index, fejek = jg._tsv_index('MACULA_HEBER')
+        th, th_fej = jg._tsv_index('TAHOT')
+        if not hasattr(self, '_mh'):
+            self._mh = collections.defaultdict(list)     # mássalhangzós szó -> [(hely, gorog_strong, szo)]
+            for hely, sorok in index.items():
+                for ut, s in sorok:
+                    fej = fejek[ut]
+                    m = s.rstrip('\r').split('\t')
+                    d = dict(zip(fej, m))
+                    self._mh[B._massalhangzok(d.get('szo', ''))].append((hely, d.get('gorog_strong', ''), d.get('szo', '')))
+        jeloltek = sorted(x for x in self._mh.get(cel, ())
+                          if x[0] and strong in {'G%04d' % int(n) for n in re.findall(r'G0*(\d+)', x[1])})
+        for hely, gs, _szo in jeloltek:
+            for ut, s in th.get(hely, ()):
+                cellak_ = s.rstrip('\r').split('\t')
+                j_ = th_fej[ut].index('Ragozott alak')
+                alak = cellak_[j_] if len(cellak_) > j_ else ''
+                if B._massalhangzok(alak) == cel:
+                    tanuk = ['TAHOT::%s::igazol::%s' % (hely, alak), 'MACULA_HEBER::%s::igazol::%s' % (hely, gs)]
+                    return ' ;; '.join(tanuk), 'hibas::%s::gepi' % hely
+        # csak a közös héber szöveg: egy tanú
+        for hely, _gs, szo in sorted(x for x in self._mh.get(cel, ()) if x[0]):
+            return 'MACULA_HEBER::%s::nem_dont::%s' % (hely, szo), ''
+        return '', ''
+
+    # --- magyar cellák ----------------------------------------------------
+    def magyar(self):
+        K, tn = self.K, self.tn
+        elvesz = {}
+        for r in self.elveszett:
+            n = int(re.search(r'javitas\.tsv (\d+)\. sor', r['proveniencia'])[1])
+            elvesz[n] = r
+        javasolt = {int(r['b78_sor']): r for r in self.be_jelzo if r['dontes'] == 'javasolt'}
+        self.javasolt = javasolt
+        kezi = {}                        # B78 sor -> (tanuk, hely) a KI23.10 két tanús sorai
+        for fnev in ('glossza', 'kotott_sorrend'):
+            for r in tsv_olvas(os.path.join(GYOKER, 'naplok', 'THAYER_DONTESEK', fnev + '.tsv')):
+                if r['dontes'] == 'csere' and not r['ok'].startswith('alaki'):
+                    n = int(re.search(r'javitas\.tsv (\d+)\. sor', r['proveniencia'])[1])
+                    kezi[n] = (r['tanuk'], B.tanu_bont(r['tanuk']), r['regi'], r['uj'], fnev)
+        sorszam_b78 = {}
+        for n, r in K.B78.items():
+            sorszam_b78.setdefault((r[1], r[2]), []).append(n)
+        self.hu = {}
+        for i in self.elo:
+            strong, sz, nyers = self.f.cella(i, 'strong'), self.f.cella(i, 'jelentes_szam'), self.f.cella(i, 'forditas_hu')
+            kulcs = TP._kulcs(self.f, i)
+            c = self.cella(F_TABLA, kulcs, 'forditas_hu', strong=strong, sz=sz)
+            self.hu[strong, sz] = (kulcs, c)
+            # 1. B78
+            for n in sorszam_b78.get((strong, sz), []):
+                r = K.B78[n]
+                hibas, javitott, indok = r[3], r[4], r[6]
+                t = c['most']
+                assert t.count(hibas) == 1, ('a hibas_alak nem egyszer áll (a pótlás megtörte?)', n, hibas, t.count(hibas))
+                p = t.find(hibas)
+                if n in elvesz:
+                    m = re.search(r',(?: ?;)+', hibas)
+                    darab = m.group().count(';')
+                    if n in javasolt:
+                        assert darab == 1, n
+                        uj = hibas[:m.start()] + ', %s;' % javasolt[n]['jelolt'] + hibas[m.end():]
+                        osztaly = 'potlas'
+                    else:
+                        uj = hibas[:m.start()] + ',' + ' […];' * darab + hibas[m.end():]
+                        osztaly = 'jel'
+                    self.csere(c, F_TABLA, kulcs, 'forditas_hu', p, hibas, uj, osztaly, 'b78:%d jelzo' % n,
+                               par='p%04d' % n)
+                    c['ops'][-1]['b78'] = n
+                    continue
+                if javitott == hibas.replace(' [ET]', ''):
+                    szerk = [(s, e) for s, e, _u in A.szerkesztesek('et_torles', t) if p <= s and e <= p + len(hibas)]
+                    if len(szerk) == hibas.count('[ET]'):
+                        eltol = 0
+                        for s, e in szerk:
+                            self.csere(c, F_TABLA, kulcs, 'forditas_hu', s - eltol, t[s:e], '', 'alaki:et_torles',
+                                       'b78:%d' % n, tanuk=A.JEL + 'et_torles')
+                            eltol += e - s
+                        assert c['most'] == t[:p] + javitott + t[p + len(hibas):], n
+                        continue
+                    self.figy['ET-sor nem a szabály szerint'] += 1
+                nev = TP._alaki_e(t, p, hibas, javitott)
+                if nev:
+                    self.csere(c, F_TABLA, kulcs, 'forditas_hu', p, hibas, javitott, 'alaki:' + nev, 'b78:%d' % n,
+                               tanuk=A.JEL + nev)
+                    continue
+                osztaly, alo = self.b78_osztaly(hibas, javitott, indok)
+                tanuk, proba = '', ''
+                if n in kezi:
+                    tanuk, tetelek, mregi, muj, tabla_nev = kezi[n]
+                    if tabla_nev == 'kotott_sorrend':       # a sorrendfüggetlen (legrövidebb egyedi) alak
+                        pre = len(os.path.commonprefix([hibas, javitott]))
+                        veg = p + len(hibas) - len(os.path.commonprefix([hibas[pre:][::-1], javitott[pre:][::-1]]))
+                        o = [x for x in B.elofordulasok(t, mregi) if x <= p + pre and x + len(mregi) >= veg]
+                        assert len(o) == 1 and t[:o[0]] + muj + t[o[0] + len(mregi):] == t[:p] + javitott + t[p + len(hibas):], n
+                        p, hibas, javitott = o[0], mregi, muj
+                    hely = sorted({h for _n, h, _i, _q in tetelek if _n != 'LSJ'})
+                    proba = 'hibas::%s::nem_keresheto: nem héber szó változik' % ('; '.join(hely))
+                elif osztaly == 'b78:heber_betu':
+                    tanuk, proba = self.heber_tanu(strong, hibas, javitott)
+                self.csere(c, F_TABLA, kulcs, 'forditas_hu', p, hibas, javitott, osztaly, 'b78:%d' % n, alosztaly=alo,
+                           tanuk=tanuk, proba=proba)
+            self.normalizal(c, kulcs, strong, sz)
+
+    def normalizal(self, c, kulcs, strong, sz):
+        tn = self.tn
+
+        def cs(p, regi, uj, osztaly, eredet, **kw):
+            return self.csere(c, F_TABLA, kulcs, 'forditas_hu', p, regi, uj, osztaly, eredet, **kw)
+        # 2a. árva „>”
+        t = c['most']
+        cel = tn.szetesett_jel(t)
+        ki, nyitott, torolni = 0, 0, []
+        for i, ch in enumerate(t):
+            if ch == '<':
+                nyitott += 1
+            elif ch == '>':
+                elozo = t[i - 1] if i else ''
+                if nyitott:
+                    nyitott -= 1
+                elif elozo and not elozo.isspace() and elozo not in '-=':
+                    torolni.append(i)
+        for k, i in enumerate(torolni):
+            cs(i - k, '>', '', 'arva_jel', 'normalizalo:szetesett_jel')
+        while True:
+            sz_ = A.szerkesztesek('zarojel_szokoz', c['most'])
+            if not sz_:
+                break
+            s, e, uj = sz_[0]
+            cs(s, c['most'][s:e], uj, 'alaki:zarojel_szokoz', 'normalizalo:szetesett_jel', tanuk=A.JEL + 'zarojel_szokoz')
+        assert c['most'] == cel, kulcs
+        # 2b. névalak
+        poz = 0
+        while True:
+            t = c['most']
+            m = tn._NEV_RX.search(t, poz)
+            if not m:
+                break
+            alaki = {(s, e) for s, e, _u in A.szerkesztesek('nevalak', t)}
+            hamis = next((h for h in HAMIS if (h[0], h[1], h[2]) == (strong, sz, m.group(1))
+                          and h[3] in t[max(0, m.start() - 18):m.end() + 18]), None)
+            if hamis:
+                self.hamis_lista.append(dict(
+                    kulcs=kulcs, fajta=hamis[4], mai_lap=self._reszlet(t, m.start(), m.end(), tn.NEVALAKOK[m.group(1)]),
+                    helyes=self._reszlet(t, m.start(), m.end(), m.group(1))))
+                poz = m.end()
+                continue
+            uj = tn.NEVALAKOK[m.group(1)]
+            if (m.start(), m.end()) in alaki:
+                cs(m.start(), m.group(), uj, 'alaki:nevalak', 'normalizalo:nevalak', tanuk=A.JEL + 'nevalak')
+            elif t[m.end():m.end() + 4] == '-tól':
+                magyar = next(x for x in tn.NEVSOROK if m.group(1) in x[0])[2]
+                self.hamis_lista.append(dict(
+                    kulcs=kulcs, fajta='uj_talalat (ragozott alak)', mai_lap=self._reszlet(t, m.start(), m.end() + 4, uj + '-tól'),
+                    helyes=self._reszlet(t, m.start(), m.end() + 4, magyar)))
+                cs(m.start(), t[m.start():m.end() + 4], magyar, 'ketseges_nev', 'normalizalo:nevalak (rag)',
+                   alosztaly='ragozott', allapot='dontesre',
+                   ok='a lapgen „%s-tól” alakot ad; a helyes rag a névtáblából' % uj)
+                uj = magyar
+            else:
+                cs(m.start(), m.group(), uj, 'ketseges_nev', 'normalizalo:nevalak')
+            poz = m.start() + len(uj)
+        # 2c. idézőjel (a héber betűs pár kimarad: az ayin átírásjele)
+        elotte = c['most']
+        while True:
+            sz_ = A.szerkesztesek('idezojel', c['most'])
+            if not sz_:
+                break
+            s, e, uj = sz_[0]
+            cs(s, c['most'][s:e], uj, 'alaki:idezojel', 'normalizalo:idezojel', tanuk=A.JEL + 'idezojel')
+        teljes = tn.idezojel(elotte)
+        if teljes != c['most']:
+            kulonb = sum(1 for a, b in zip(teljes, c['most']) if a != b)
+            assert (strong, sz) in AYIN, (kulcs, kulonb)
+            self.figy['ayin jel'] += kulonb
+            for o, k in tn.idezojel_parok(elotte)[0]:
+                if A._HEBER.search(elotte[o:k + 1]):
+                    self.hamis_lista.append(dict(kulcs=kulcs, fajta='ismert', mai_lap=self._reszlet(
+                        elotte, o, k + 1, tn.idezojel(elotte[o:k + 1])), helyes=self._reszlet(elotte, o, k + 1, elotte[o:k + 1])))
+        # 2d. héber szórend
+        delta = 0
+        for s, e, uj in tn.heber_sorrend_szerkesztesek(c['most']):
+            p = s + delta
+            regi = c['most'][p:e + delta]
+            if regi == uj:
+                continue
+            cs(p, regi, uj, 'heber_sorrend', 'normalizalo:heber_sorrend')
+            delta += len(uj) - len(regi)
+
+    @staticmethod
+    def _reszlet(t, a, b, kozep):
+        return (t[max(0, a - 50):a] + kozep + t[b:b + 40]).replace('\t', ' ')
+
+    # --- versszám és Filemon (magyar + angol) ------------------------------
+    def en_cella(self, strong, sz):
+        kulcs = 'strong=%s|sorszam=%s' % (strong, sz[2:])
+        return kulcs, self.cella(SZ_TABLA, kulcs, 'szoveg', strong=strong, sz=sz)
+
+    def versszam(self):
+        sorok = [r for r in self.be_versszam if r['nalunk_szo'] == 'nem' and r['csv_szo'] == 'igen']
+        assert len(sorok) == 13, len(sorok)
+        en_index = collections.defaultdict(list)
+        for i in self.sz.adat_sorok():
+            en_index[self.sz.cella(i, 'strong')].append(('sz' + self.sz.cella(i, 'sorszam'), self.sz.cella(i, 'szoveg')))
+        for r in sorok:
+            strong = r['strong']
+            konyv, resz = r['nalunk'].rsplit(' ', 1)
+            fej = int(resz.split(':')[0])
+            uj_vers = int(r['csv_vers'].rsplit(':', 1)[1])
+            toredek = ' '.join(r['kornyezet'].split())
+            szakaszok = [sz for sz, t in en_index[strong] if toredek[:30] in ' '.join(t.split())
+                         or toredek[-30:] in ' '.join(t.split())]
+            jeloltek = []
+            for sz in (szakaszok or [sz for sz, _t in en_index[strong]]):
+                if (strong, sz) not in self.hu:
+                    continue
+                t = self.hu[strong, sz][1]['most']
+                for h in hivatkozasok(t):
+                    if (h['konyv'], h['f'], h['v']) == (konyv, fej, 1):
+                        jeloltek.append((sz, h))
+            szakasz = sorted({s for s, _h in jeloltek})
+            par = 'v%s' % strong
+            if len(jeloltek) != 1:
+                sz = (szakaszok or sorted(szakasz) or ['sz1'])[0]
+                kulcs, c = self.hu[strong, sz]
+                self.sorszam += 1
+                c['ops'].append(dict(sorszam=self.sorszam, tabla=F_TABLA, kulcs=kulcs, mezo='forditas_hu', p=0, regi='',
+                                     uj='', osztaly='versszam', alosztaly='', eredet='be_versszam', par=par, tanuk='',
+                                     proba='', allapot='nyitott', nyelv='hu', elofordulas='', elotte=c['most'],
+                                     ok='a magyarban %d „%s” hely (%s)' % (len(jeloltek), r['nalunk'], ', '.join(szakasz)),
+                                     strong=strong, szakasz=sz))
+                self.figy['versszam magyar nyitott'] += 1
+                continue
+            sz, h = jeloltek[0]
+            kulcs, c = self.hu[strong, sz]
+            regi_hely, uj_hely = '%s %d:1' % (konyv, fej), '%s %d:%d' % (konyv, fej, uj_vers)
+            tanuk = self.vers_tanu(uj_hely, strong)
+            okok = []
+            if tanuk is None:
+                okok.append('a szócikk szava nem áll mindkét tanúnál: %s' % uj_hely)
+            if self.strong_van(regi_hely, strong):
+                okok.append('a szócikk szava a régi versben (%s) is áll' % regi_hely)
+            a = h['kkezd'] if h['kkezd'] is not None else h['vkezd']
+            regi = c['most'][a:h['vveg']]
+            uj = regi[:-1] + str(uj_vers)
+            self.csere(c, F_TABLA, kulcs, 'forditas_hu', a, regi, uj, 'versszam', 'be_versszam %s' % r['nalunk'],
+                       par=par, tanuk=' ;; '.join(tanuk or []), proba='hibas::%s::nem_keresheto: nem héber szó változik' % uj_hely,
+                       allapot='nyitott' if okok else None, ok='; '.join(okok))
+            ekulcs, ec = self.en_cella(strong, sz)
+            hits = [x for x in hivatkozasok(ec['most']) if (x['konyv'], x['f'], x['v']) == (konyv, fej, 1)]
+            if len(hits) != 1:
+                self.helyorzo(SZ_TABLA, ekulcs, 'szoveg', ec, 'versszam', 'be_versszam %s' % r['nalunk'], par,
+                              'az angolban %d ilyen hely' % len(hits))
+                continue
+            x = hits[0]
+            ea = x['kkezd'] if x['kkezd'] is not None else x['vkezd']
+            eregi = ec['most'][ea:x['vveg']]
+            self.csere(ec, SZ_TABLA, ekulcs, 'szoveg', ea, eregi, eregi[:-1] + str(uj_vers), 'versszam',
+                       'be_versszam %s' % r['nalunk'], par=par, tanuk=' ;; '.join(tanuk or []),
+                       proba='hibas::%s::nem_keresheto: nem héber szó változik' % uj_hely,
+                       allapot='nyitott' if okok else None, ok='; '.join(okok))
+
+    def filemon(self):
+        vj = tsv_olvas(os.path.join(GYOKER, 'adat', 'thayer_vers_jelentes.tsv'))
+        csoport = collections.OrderedDict()
+        for r in vj:
+            if r['konyv'] in ('Fil', 'Filem') and r['fejezet'] == '1':
+                csoport.setdefault((r['strong'], 'sz' + r['szakasz']), []).append(r)
+        for (strong, sz), sorok in csoport.items():
+            fsorok = [r for r in sorok if 'filemon_atkulcs' in r['proveniencia']]
+            if not fsorok:
+                continue
+            for nyelv in ('hu', 'en'):
+                if nyelv == 'hu':
+                    if (strong, sz) not in self.hu:
+                        self.filemon_merleg[nyelv]['nyitott'] += len(fsorok)
+                        continue
+                    kulcs, c = self.hu[strong, sz]
+                    tabla, mezo, jo, uj_konyv = F_TABLA, 'forditas_hu', 'Filem', 'Filem'
+                else:
+                    kulcs, c = self.en_cella(strong, sz)
+                    tabla, mezo, jo, uj_konyv = SZ_TABLA, 'szoveg', 'Phm', 'Phm'
+                self._filemon_cella(c, tabla, kulcs, mezo, nyelv, strong, sz, sorok, uj_konyv)
+
+    def _filemon_cella(self, c, tabla, kulcs, mezo, nyelv, strong, sz, sorok, uj_konyv):
+        m = self.filemon_merleg[nyelv]
+        t = c['most']
+        osszes = [h for h in hivatkozasok(t) if h['konyv'] in ('Fil', 'Filem') and h['f'] == 1]
+        allapotok = {}                  # lanc -> [(hivatkozás, filemon-e)]
+        nyitott = collections.Counter()
+        dontes = {}                     # id(hivatkozás) -> vj sorszám
+        for v in sorted({int(r['vers']) for r in sorok}):
+            vr = [r for r in sorok if int(r['vers']) == v]
+            fil = [r for r in vr if 'filemon_atkulcs' in r['proveniencia']]
+            if not fil:
+                continue
+            cand = [h for h in osszes if h['v'] == v]
+            if len(cand) == len(vr):
+                for h, r in zip(cand, vr):
+                    if r in fil:
+                        dontes[id(h)] = r
+            elif len(fil) == len(vr) and 0 < len(cand) < len(vr):
+                for h, r in zip(cand, fil):
+                    dontes[id(h)] = r
+                nyitott['kevesebb előfordulás, mint sor (%d/%d)' % (len(cand), len(vr))] += len(fil) - len(cand)
+            else:
+                nyitott['%d előfordulás, %d sor (%d Filemon)' % (len(cand), len(vr), len(fil))] += len(fil)
+        lancok = collections.OrderedDict()
+        for h in osszes:
+            lancok.setdefault(h['lanc'], []).append(h)
+        for lanc, hek in lancok.items():
+            fil = [h for h in hek if id(h) in dontes]
+            if not fil:
+                continue
+            van_konyv = next((h for h in hek if h['kkezd'] is not None), None)
+            nevek = ', '.join('1:%d' % h['v'] for h in fil)
+            if van_konyv is not None and t[van_konyv['kkezd']:van_konyv['kveg']] in ('Filem', 'Phm'):
+                m['mar_jo'] += len(fil)
+                continue
+            elso = [h for h in hek if h is van_konyv]
+            if van_konyv is None or len(fil) != len(hek):
+                ok = 'a lánc vegyes (%s Filemon a %d tagú láncban)' % (nevek, len(hek)) if van_konyv is not None \
+                    else 'a láncnak nincs saját könyvneve (%s)' % nevek
+                nyitott[ok] += len(fil)
+                continue
+            h = van_konyv
+            a = h['kkezd']
+            regi = c['most'][a:h['vveg']]
+            uj = uj_konyv + c['most'][h['kveg']:h['vveg']]
+            okok, tanuk = [], []
+            for x in fil:
+                uj_hely, regi_hely = 'Filem 1:%d' % x['v'], 'Fil 1:%d' % x['v']
+                tn_ = self.vers_tanu(uj_hely, strong)
+                if tn_ is None:
+                    okok.append('a szócikk szava nem áll mindkét tanúnál: %s' % uj_hely)
+                if self.strong_van(regi_hely, strong):
+                    okok.append('a szócikk szava a régi versben (%s) is áll' % regi_hely)
+                tanuk = tanuk or (tn_ or [])
+            eredet = 'vers_jelentes %s' % ','.join(dontes[id(x)]['sorszam'] for x in fil)
+            self.csere(c, tabla, kulcs, mezo, a, regi, uj, 'filemon', eredet,
+                       par='f%s-%s-%d' % (strong, sz, fil[0]['v']), tanuk=' ;; '.join(tanuk),
+                       proba='hibas::%s::nem_keresheto: nem héber szó változik' % ('; '.join('Filem 1:%d' % x['v'] for x in fil)),
+                       allapot='nyitott' if okok else None, ok='; '.join(okok))
+            m['csere_hivatkozas'] += len(fil)
+            # a lánc hosszabbodott: a többi lánc helyzete a `_CV` szerint újraszámolandó
+            eltol = len(uj) - len(regi)
+            for hk in osszes:
+                if hk['lanc'] > lanc:
+                    for o in ('kkezd', 'kveg', 'vkezd', 'vveg'):
+                        if hk[o] is not None:
+                            hk[o] += eltol
+        for ok, db in nyitott.items():
+            m['nyitott'] += db
+            self.helyorzo(tabla, kulcs, mezo, c, 'filemon', 'vers_jelentes', 'f%s-%s' % (strong, sz), ok)
+            c['ops'][-1]['nyelv'] = nyelv
+            c['ops'][-1]['darab'] = db
+        # a nem feldolgozott, már jó helyek (a magyarban/angolban eleve Filem/Phm)
+
+    # --- angol beszúrás és az elveszett elem angol párja --------------------
+    def beszuras(self):
+        for r in tsv_olvas(os.path.join(GYOKER, 'adat', 'thayer_forras_javitas.tsv')):
+            if r['allapot'] != 'javitva':
+                continue
+            kulcs, c = self.en_cella(r['strong'], 'sz' + r['sorszam'])
+            t = c['most']
+            p, elotte = int(r['sor_poz']), r['elotte']
+            assert t[p - len(elotte):p] == elotte, r['strong']
+            a = p - len(elotte)
+            self.csere(c, SZ_TABLA, kulcs, 'szoveg', a, elotte, elotte + r['javitott_alak'], 'beszuras',
+                       'thayer_forras_javitas %s#%s' % (r['strong'], r['sorszam']))
+
+    def angol_par(self):
+        K = self.K
+        hasznalt = {}
+        for n in sorted(int(re.search(r'javitas\.tsv (\d+)\. sor', r['proveniencia'])[1]) for r in self.elveszett):
+            r = K.B78[n]
+            strong, sz = r[1], r[2]
+            _k, p0 = K.nyers_hely(n)
+            cella = K.CELLA[strong, sz]
+            m = re.search(r',(?: ?;)+', r[3])
+            p, q = p0 + m.start(), p0 + m.end()
+            kulcs, c = self.en_cella(strong, sz)
+            res = K.res_parosit(c['most'], cella, p, q)
+            par = 'p%04d' % n
+            potlas = n in self.javasolt
+            osztaly = 'potlas' if potlas else 'jel'
+            if res is None or (kulcs, res[0]) in hasznalt:
+                self.helyorzo(SZ_TABLA, kulcs, 'szoveg', c, osztaly, 'b78:%d jelzo' % n, par,
+                              'az angol rés nem rendelhető egyértelműen' if res is None else
+                              'ugyanarra az angol résre két magyar rés esik (B78 %d)' % hasznalt[kulcs, res[0]])
+                c['ops'][-1]['b78'] = n
+                continue
+            hasznalt[kulcs, res[0]] = n
+            s, e = res
+            regi = c['most'][s:e]
+            darab = regi.count(';')
+            if potlas:
+                hely = self.javasolt[n]['jelolt']
+                konyv, cv = hely.rsplit(' ', 1)
+                if darab != 1:
+                    self.helyorzo(SZ_TABLA, kulcs, 'szoveg', c, osztaly, 'b78:%d jelzo' % n, par,
+                                  'az angol résben %d pontosvessző' % darab)
+                    c['ops'][-1]['b78'] = n
+                    continue
+                uj = ', %s %s;' % (EN_KONYV[konyv], cv)
+            else:
+                uj = ',' + ' […];' * darab
+            self.csere(c, SZ_TABLA, kulcs, 'szoveg', s, regi, uj, osztaly, 'b78:%d jelzo' % n, par=par)
+            c['ops'][-1]['b78'] = n
+
+    # --- tanúk a pótlásra és a jelölésre, állapot ---------------------------
+    def allapotok(self):
+        el = {int(re.search(r'javitas\.tsv (\d+)\. sor', r['proveniencia'])[1]): r for r in self.elveszett}
+        for c in self.cellak.values():
+            for op in c['ops']:
+                if op['osztaly'] == 'potlas' and op['regi']:
+                    n = op['b78']
+                    jelolt = self.javasolt[n]['jelolt']
+                    tanuk = self.vers_tanu(jelolt, op['strong'])
+                    op['tanuk'] = ' ;; '.join(tanuk or [])
+                    op['proba'] = 'hibas::%s::nem_keresheto: nem héber szó változik' % jelolt
+                    if tanuk is None:
+                        op['allapot'], op['ok'] = 'nyitott', 'a szócikk szava nem áll mindkét tanúnál: %s' % jelolt
+                elif op['osztaly'] == 'jel' and op['regi']:
+                    op['tanuk'] = el[op['b78']]['tanuk'].split(' ;; ')[-1]
+                    op['allapot'], op['ok'] = 'dontesre', 'a látszó jelölés szövege a szerkesztőé (D62 5.)'
+
+    def kapu(self):
+        hely_tanu = {}
+        for c in self.cellak.values():
+            for op in c['ops']:
+                if not op['regi']:
+                    continue
+                if op['osztaly'] == 'heber_sorrend':
+                    op['tanuk'] = self.tahot_tanu(op)
+                if op['allapot']:
+                    continue
+                r = self.sor(op, op['elotte'], op['p'], op['regi'], op['uj'])
+                jo, ok = B.tanu_itelet(r, self.jegyzek, GYOKER)
+                if jo:
+                    baj = B.regi_proba_baj(r, self.jegyzek, op['elotte'], op['p']) \
+                        if B.ALAKI.szabaly_neve(r['tanuk']) is None else None
+                    if baj:
+                        jo, ok = False, baj
+                if jo and B.ALAKI.szabaly_neve(r['tanuk']) is not None and \
+                        not A.szabaly_szerint(B.ALAKI.szabaly_neve(r['tanuk']), op['elotte'], op['p'], op['regi'], op['uj']):
+                    jo, ok = False, 'alaki_nem_szabaly'
+                op['allapot'] = 'irhato' if jo else 'nyitott'
+                op['ok'] = '' if jo else ok[:200]
+        # a magyar/angol pár egy állapotú: ha a magyar nem írható, az angol sem
+        allas = {op['par']: op for c in self.cellak.values() for op in c['ops'] if op['par'] and op['nyelv'] == 'hu'}
+        for c in self.cellak.values():
+            for op in c['ops']:
+                if op['nyelv'] == 'en' and op['par'] in allas and op['allapot'] == 'irhato' \
+                        and allas[op['par']]['allapot'] != 'irhato':
+                    op['allapot'], op['ok'] = 'nyitott', 'a magyar pár nem írható (%s)' % allas[op['par']]['ok'][:120]
+
+    def sor(self, op, szoveg, p, regi, uj):
+        pozik = B.elofordulasok(szoveg, regi)
+        r = dict(tabla=op['tabla'], kulcs=op['kulcs'], mezo=op['mezo'], elofordulas='%d/%d' % (pozik.index(p) + 1, len(pozik)),
+                 regi=regi, uj=uj, ok=op['osztaly'], tanuk=op['tanuk'], indok='241 KI23.4 előkészítés: %s' % op['eredet'],
+                 proveniencia='scope=%s %s | forras=%s | ts=%s' % (op['strong'], op['szakasz'], SZKRIPT, TS),
+                 _sor=op['sorszam'])
+        if op['proba']:
+            r['regi_proba'] = op['proba']
+        return r
+
+    def reszhalmaz_probaja(self):
+        """Az `irhato` sorok a valódi beolvasztó motorján, másolaton, a kapuval. A függő és az elutasított sor nyitott."""
+        while True:
+            self.irhato_sorok, rossz = [], {}
+            for k, c in self.cellak.items():
+                _s, beirt, fugg = alkalmaz_reszhalmaz(c['eredeti'], c['ops'], lambda o: o['allapot'] == 'irhato')
+                for op in c['ops']:
+                    if op['sorszam'] in fugg:
+                        rossz[op['sorszam']] = 'fugg: egy nem írható, korábbi cserére épül'
+                t = c['eredeti']
+                for op in c['ops']:
+                    if op['sorszam'] in beirt:
+                        p, regi, uj = beirt[op['sorszam']]
+                        self.irhato_sorok.append(self.sor(op, t, p, regi, uj))
+                        t = t[:p] + uj + t[p + len(regi):]
+            if not rossz:
+                allapot = B.Allapot(B.Tablak(GYOKER))
+                uj_sorok, elut = B.cserek_alkalmazasa(allapot, self.irhato_sorok, 'proba', 1, self.jegyzek, kapu=True)
+                for r, ok in elut:
+                    rossz[r['_sor']] = 'a kapu a részlistán elutasítja: %s' % ok[:150]
+                if not elut:
+                    self.motor_allapot = allapot
+                    self.motor_sorok = uj_sorok
+                    return
+            for c in self.cellak.values():
+                for op in c['ops']:
+                    if op['sorszam'] in rossz:
+                        op['allapot'], op['ok'] = 'nyitott', rossz[op['sorszam']]
+
+    # --- héber szórend: mérés ----------------------------------------------
+    def tahot(self):
+        if not hasattr(self, '_tahot'):
+            index, fejek = self.jegyzek._tsv_index('TAHOT')
+            versek = collections.OrderedDict()
+            for hely, sorok in index.items():
+                szavak = []
+                for ut, s in sorok:
+                    m = s.rstrip('\r').split('\t')
+                    j = fejek[ut].index('Ragozott alak')
+                    if len(m) > j:
+                        szavak.append((B._massalhangzok(m[j]), m[j]))
+                versek[hely] = [x for x in szavak if x[0]]
+            self._tahot = versek
+            self._tahot_nagy = '\n'.join(' %s |%s' % (' '.join(w for w, _a in v), h) for h, v in versek.items())
+        return self._tahot
+
+    @staticmethod
+    def minta(massal):
+        return re.compile('(?<= )' + ' ?'.join(map(re.escape, massal)) + '(?= )')
+
+    def tahot_hol(self, szoveg, hely=None):
+        """A szöveg héber egységei (maqqéf = szóköz) mássalhangzósan, TAHOT-szóhatárra igazítva: a hely versében, különben
+        bárhol. -> a verskulcs vagy None."""
+        massal = B._massalhangzok(szoveg.replace('\u05be', ' '))
+        if not massal:
+            return None
+        v = self.tahot()
+        rx = self.minta(massal)
+        if hely:
+            if hely in v and rx.search(' %s ' % ' '.join(w for w, _a in v[hely])):
+                return hely
+            return None
+        m = rx.search(self._tahot_nagy)
+        if m:
+            sor_veg = self._tahot_nagy.find('\n', m.end())
+            sor = self._tahot_nagy[m.end():sor_veg if sor_veg >= 0 else None]
+            return sor.split('|', 1)[1]
+        return None
+
+    def idezett_osz(self, op):
+        """A futam melletti (előtte/utána) idézett ószövetségi versek."""
+        t = op['elotte']
+        hiv = [h for h in hivatkozasok(t) if h['konyv'] and '%s %d:%d' % (h['konyv'], h['f'], h['v']) in self.tahot()]
+        hiv.sort(key=lambda h: abs(h['vkezd'] - op['p']))
+        return ['%s %d:%d' % (h['konyv'], h['f'], h['v']) for h in hiv[:2] if abs(h['vkezd'] - op['p']) <= 120]
+
+    def tahot_tanu(self, op):
+        helyek = self.idezett_osz(op)
+        hely = next((h for h in helyek if self.tahot_hol(op['uj'], h)), None) or self.tahot_hol(op['uj'])
+        if not hely:
+            return ''
+        massal = B._massalhangzok(op['uj'].replace('\u05be', ' '))
+        for w, alak in self.tahot()[hely]:
+            if w and massal.startswith(w) and len(B._norm(alak)) >= 2:
+                return 'TAHOT::%s::igazol::%s' % (hely, alak)
+        return ''
+
+    def merj_heber(self):
+        for c in self.cellak.values():
+            for op in c['ops']:
+                if op['osztaly'] != 'heber_sorrend':
+                    continue
+                helyek = self.idezett_osz(op)
+                sor = dict(sorszam=op['sorszam'], kulcs=op['kulcs'], regi=op['regi'], uj=op['uj'],
+                           idezett_vers='; '.join(helyek))
+                for nev, szoveg in (('uj', op['uj']), ('regi', op['regi'])):
+                    hol = next((h for h in helyek if self.tahot_hol(szoveg, h)), None)
+                    sor[nev + '_vers'] = hol or self.tahot_hol(szoveg) or ''
+                    sor[nev + '_melyik'] = 'idezett' if hol else ('barhol' if sor[nev + '_vers'] else '')
+                u, r = bool(sor['uj_vers']), bool(sor['regi_vers'])
+                sor['eredmeny'] = 'mindketto' if u and r else 'uj' if u else 'regi' if r else 'egyik_sem'
+                # idézett versben elsőbbség
+                if u and r and (sor['uj_melyik'] == 'idezett') != (sor['regi_melyik'] == 'idezett'):
+                    sor['eredmeny'] = 'mindketto_de_idezett_%s' % ('uj' if sor['uj_melyik'] == 'idezett' else 'regi')
+                self.meres_heber.append(sor)
+
+    def epit(self):
+        self.be_jelzo = tsv_olvas(os.path.join(ITT, 'be_jelzo.tsv'))
+        self.be_versszam = tsv_olvas(os.path.join(ITT, 'be_versszam.tsv'))
+        self.elveszett = self.K.elveszett_elem()[0]
+        self.magyar()
+        self.beszuras()
+        self.angol_par()
+        self.versszam()
+        self.filemon()
+        self.allapotok()
+        self.kapu()
+        self.reszhalmaz_probaja()
+        self.merj_heber()
+        return self
+
+    # --- sorok és azonosítók -----------------------------------------------
+    def operaciok(self):
+        ki = [op for c in self.cellak.values() for op in c['ops']]
+        ki.sort(key=lambda o: (o['nyelv'] != 'hu', o['tabla'], o['kulcs'], o['sorszam']))
+        for i, op in enumerate(ki, 1):
+            op['azon'] = 'thj-%05d' % i
+        return ki
+
+    def vegleges(self, kell=lambda o: True):
+        """{(tabla, kulcs, mezo): végleges szöveg} a `kell` szerinti sorokkal."""
+        return {k: alkalmaz_reszhalmaz(c['eredeti'], c['ops'], kell)[0] for k, c in self.cellak.items()}
+
+
+# ---------------------------------------------------------------------------
+# visszajátszás a listából
+# ---------------------------------------------------------------------------
+def visszajatszas(lista_sorok, gyoker=GYOKER):
+    """A listából (nem üres `regi`) a táblák másolatán. -> {tabla: Tabla}."""
+    tablak = B.Tablak(gyoker)
+    for r in lista_sorok:
+        if not r['regi']:
+            continue
+        t = tablak.tabla(r['tabla'])
+        i = t.keres(r['kulcs'])
+        szoveg = t.cella(i, r['mezo'])
+        k, n = map(int, r['elofordulas'].split('/'))
+        pozik = B.elofordulasok(szoveg, r['regi'])
+        if len(pozik) != n:
+            raise ValueError('%s: a `regi` %d-szer áll, nem %d-szer' % (r['azon'], len(pozik), n))
+        p = pozik[k - 1]
+        t.ir(i, r['mezo'], szoveg[:p] + r['uj'] + szoveg[p + len(r['regi']):])
+    return tablak
+
+
+def listan_kivul(lista_sorok, vegleges_tablak, gyoker=GYOKER):
+    """[leírás] a végleges tábla és a listával visszajátszott tábla eltérései, és a nem listázott, mégis változó
+    cellák."""
+    jatszott = visszajatszas(lista_sorok, gyoker)
+    eredeti = B.Tablak(gyoker)
+    kulcsok = {(r['tabla'], r['kulcs'], r['mezo']) for r in lista_sorok if r['regi']}
+    hibak = []
+    for nev in (F_TABLA, SZ_TABLA):
+        a, b, e = jatszott.tabla(nev), vegleges_tablak.tabla(nev), eredeti.tabla(nev)
+        if a.bajtok() != b.bajtok():
+            hibak.append('%s: a listából visszajátszott tábla eltér a véglegestől' % nev)
+        engedett = set()
+        for tab, kulcs, mezo in kulcsok:
+            if tab == nev:
+                engedett.add((b.keres(kulcs), mezo))
+        for i in b.adat_sorok():
+            if b.sorok[i] != e.sorok[i]:
+                m0, m1 = e._cellak(i), b._cellak(i)
+                for j, (x, y) in enumerate(zip(m0, m1)):
+                    if x != y and (i, b.fej[j]) not in engedett:
+                        hibak.append('%s: a(z) %d. sor %s cellája listán kívül változott' % (nev, i + 1, b.fej[j]))
+                if len(m0) != len(m1):
+                    hibak.append('%s: a(z) %d. sor oszlopszáma változott' % (nev, i + 1))
+        if len(e.sorok) != len(b.sorok):
+            hibak.append('%s: a sorok száma változott' % nev)
+    return hibak
+
+
+# ---------------------------------------------------------------------------
+# kimenetek
+# ---------------------------------------------------------------------------
+def jelek(s):
+    ki = collections.Counter()
+    ki['ET'] = s.count('[ET]')
+    s = s.replace('[ET]', '')
+    for ch in s:
+        if ch.isalnum() or ch.isspace() or unicodedata.category(ch).startswith('M'):
+            continue
+        ki['zarojel' if ch in '()[]{}' else 'kacsacsor' if ch in '<>' else 'aposztrof' if ch in "'`’‘" else
+           'vesszo' if ch == ',' else 'egyeb'] += 1
+    return +ki
+
+
+def _jelfajta(c):
+    return c
+
+
+def glossza_fuggveny(e):
+    import szotari_glossza as SG
+    from lapgen.bemenet import gerinc
+    sys.path.insert(0, os.path.join(GYOKER, 'eszkozok', 'olvaso_szerver'))
+    cimkek = {}
+    for r in tsv_olvas(os.path.join(GYOKER, 'adat', 'szotar_szakasz_cimke.tsv')):
+        if r['szotar'] == 'Thayer' and r['cimke_hu']:
+            cimkek[r['strong'], r['szakasz']] = r['cimke_hu']
+
+    def th_jel(ut, jel):
+        if ut in ('fej', 'tagolatlan', 'cim', ''):
+            return ''
+        r = ut.split('/')
+        elol = r[0] if r and r[0] != '-' else ''
+        szam = '.'.join(x for x in r[1:] if x and x != '-')
+        return ('%s %s' % (elol, szam)).strip()
+
+    def glossza(strong, ut, hu, lap=False):
+        if ut == 'fej':
+            return SG.thayer_fej_glossza(hu) or ''
+        jel = gerinc.szakasz_jel(ut) if lap else th_jel(ut, '')
+        return SG.thayer_glossza(jel, cimkek.get((strong, ut), ''), hu) or ''
+    return glossza, cimkek
+
+
+def glossza_sorok(e, osztalyok_I, ops_allapot):
+    glossza, cimkek = glossza_fuggveny(e)
+    utvonal = {(e.sz.cella(i, 'strong'), 'sz' + e.sz.cella(i, 'sorszam')): e.sz.cella(i, 'utvonal') for i in e.sz.adat_sorok()}
+    ki = []
+    for (strong, sz), (kulcs, c) in e.hu.items():
+        ut = utvonal.get((strong, sz))
+        if ut is None:
+            continue
+        nyers = c['eredeti']
+        hu = e.jav.javit('Thayer', strong, sz, nyers) if nyers else None
+        lap_sz = e.tn.normalizal(hu) if hu else ''
+        regi_o = glossza(strong, ut, nyers)
+        regi_l = glossza(strong, ut, lap_sz, lap=True)
+        sor = dict(kulcs=kulcs, utvonal=ut, mai_olvaso=regi_o, mai_lap=regi_l)
+        elter = regi_o != regi_l
+        for nev, kell in (('I', lambda o: o['allapot'] == 'irhato'), ('II', lambda o: True)):
+            uj = alkalmaz_reszhalmaz(nyers, c['ops'], kell)[0]
+            g = glossza(strong, ut, uj)
+            sor['vegleges_' + nev] = g
+            if g != regi_o or g != regi_l:
+                elter = True
+            ok = []
+            if g != regi_o:
+                for cl in sorted({o['osztaly'] for o in c['ops'] if o['regi'] and kell(o)}):
+                    masik = alkalmaz_reszhalmaz(nyers, c['ops'], lambda o, cl=cl: kell(o) and o['osztaly'] != cl)[0]
+                    if glossza(strong, ut, masik) == regi_o:
+                        ok.append(cl)
+                sor['ok_' + nev] = ','.join(ok) if ok else 'tobb_osztaly_egyutt'
+            elif g != regi_l:
+                sor['ok_' + nev] = 'lapgen_ut (a végleges a mai olvasóval egyezik)'
+        if elter:
+            ki.append(sor)
+    return ki
+
+
+def kimenetek(e):
+    ops = e.operaciok()
+    lista = []
+    for op in ops:
+        c = e.cellak[op['tabla'], op['kulcs'], op['mezo']]
+        lista.append(dict(op, cella_hash=sha1(c['eredeti'])))
+    ki = {}
+    kk = '241 KI23.4 Thayer-javítás, másolaton'
+    forras = 'adat/forditasok.tsv, thayer_szakaszok.tsv, thayer_forras_javitas.tsv, szotar_hu_javitas.tsv, thayer_vers_jelentes.tsv, naplok/THAYER_DONTESEK, be_jelzo.tsv, be_versszam.tsv'
+    ki['valtozaslista.tsv'] = tsv_bajt(kk, forras, DARAB_OSZLOPOK, lista)
+
+    # a beolvasztó formátumában az `irhato` részlista
+    osz = B.CSERE_OSZLOPOK + ('regi_proba',)
+    sorok = []
+    for r in e.irhato_sorok:
+        x = dict(r)
+        x['regi_proba'] = r.get('regi_proba', '-') or '-'
+        sorok.append(x)
+    ki['irhato_csereterv.tsv'] = tsv_bajt(kk + ', írható sorok (beolvasztó-formátum, a sorrend kötött)', forras, osz, sorok)
+
+    ki['normalizalo_hamis.tsv'] = tsv_bajt(kk + ', a mai lapon hibás névalak és idézőjel', 'normalizalo hamis helyek',
+                                           ('kulcs', 'fajta', 'mai_lap', 'helyes'), e.hamis_lista)
+
+    # héber szórend
+    m = collections.Counter(r['eredmeny'] for r in e.meres_heber)
+    ki['heber_sorrend_meres.tsv'] = tsv_bajt(
+        '%d héber futam' % len(e.meres_heber), 'konkordancia/TAHOT_kivonat.tsv (mássalhangzó, maqqéf = szóköz)',
+        ('sorszam', 'kulcs', 'regi', 'uj', 'idezett_vers', 'uj_vers', 'uj_melyik', 'regi_vers', 'regi_melyik', 'eredmeny'),
+        e.meres_heber)
+
+    # kieső jelek
+    jelsor, jelossz = [], collections.Counter()
+    for op in lista:
+        if not op['regi']:
+            continue
+        kies = jelek(op['regi']) - jelek(op['uj'])
+        for fajta, db in sorted(kies.items()):
+            jelsor.append(dict(azon=op['azon'], kulcs=op['kulcs'], nyelv=op['nyelv'], osztaly=op['osztaly'],
+                               allapot=op['allapot'], jelfajta=fajta, db=db))
+            jelossz[op['nyelv'], op['osztaly'], fajta] += db
+    for (ny, osztaly, fajta), db in sorted(jelossz.items()):
+        jelsor.append(dict(azon='ÖSSZ', nyelv=ny, osztaly=osztaly, jelfajta=fajta, db=db))
+    e.jelossz = jelossz
+    ki['kieso_jelek.tsv'] = tsv_bajt('cserénként és jelfajtánként; a végén összesítés', 'valtozaslista.tsv',
+                                     ('azon', 'kulcs', 'nyelv', 'osztaly', 'allapot', 'jelfajta', 'db'), jelsor)
+
+    # hivatkozások
+    hsor = []
+    e.hivossz = collections.Counter()
+    for op in lista:
+        if not op['regi']:
+            continue
+        t = op['elotte']
+        utana = t[:op['p']] + op['uj'] + t[op['p'] + len(op['regi']):]
+        a, b = hiv_multi(t), hiv_multi(utana)
+        kies, uj = sorted((a - b).elements()), sorted((b - a).elements())
+        for i in range(max(len(kies), len(uj))):
+            x = kies[i] if i < len(kies) else ''
+            y = uj[i] if i < len(uj) else ''
+            fajta = 'megvaltozott' if x and y else 'kieso' if x else 'uj'
+            hsor.append(dict(azon=op['azon'], kulcs=op['kulcs'], nyelv=op['nyelv'], osztaly=op['osztaly'],
+                             fajta=fajta, regi_hivatkozas=x, uj_hivatkozas=y))
+            e.hivossz[op['nyelv'], op['osztaly'], fajta] += 1
+    ki['kieso_hivatkozasok.tsv'] = tsv_bajt('cellánként a hivatkozás-multihalmaz különbsége, a csere azonosítójával',
+                                            'valtozaslista.tsv + Konyv_normalizalo_tabla.tsv',
+                                            ('azon', 'kulcs', 'nyelv', 'osztaly', 'fajta', 'regi_hivatkozas',
+                                             'uj_hivatkozas'), hsor)
+
+    # elavuló hash
+    valt = {k for k, c in e.cellak.items() if k[0] == SZ_TABLA and c['most'] != c['eredeti']}
+    jel = {(e.sz.cella(i, 'strong'), e.sz.cella(i, 'sorszam')): (e.sz.cella(i, 'jel'), e.sz.cella(i, 'szoveg'))
+           for i in e.sz.adat_sorok()}
+    f = e.tablak.tabla(F_TABLA)
+    by = collections.defaultdict(list)
+    for i in f.adat_sorok():
+        if f.cella(i, 'szotar') == 'Thayer':
+            mm = re.match(r'sz(\d+)(~\d+)?$', f.cella(i, 'jelentes_szam'))
+            if mm:
+                by[f.cella(i, 'strong'), mm.group(1)].append(i)
+    hashsor = []
+    e.hashossz = collections.Counter()
+    for k in sorted(valt):
+        c = e.cellak[k]
+        st, so = c['strong'], c['sz'][2:]
+        j, _sz = jel[st, so]
+        regi_s = sha1(' '.join(x for x in (j, c['eredeti']) if x))
+        uj_s = sha1(' '.join(x for x in (j, c['most']) if x))
+        for i in by[st, so]:
+            h = f.cella(i, 'forras_hash')
+            besz = c['eredeti']
+            for o in c['ops']:
+                if o['osztaly'] == 'beszuras':
+                    besz = besz.replace(o['regi'], o['uj'], 1)
+            hatas = 'nem_avul (már az új szöveg hash-e)' if h == uj_s else \
+                'motor_koveti (mai hash = régi szakasz SHA-1)' if h == regi_s else \
+                'elavul (a mai hash a csak beszúrásos szövegé)' if h == sha1(' '.join(x for x in (j, besz) if x)) else \
+                'elavul (egyiké sem)'
+            e.hashossz[hatas] += 1
+            hashsor.append(dict(strong=st, jelentes_szam=f.cella(i, 'jelentes_szam'), mezo=f.cella(i, 'mezo'),
+                                allapot=f.cella(i, 'allapot'), mai_hash=h, regi_szakasz_sha1=regi_s,
+                                uj_szakasz_sha1=uj_s, mai_hash_a_szakasz_sha1e='igen' if h == regi_s else 'nem', hatas=hatas))
+    ki['elavulo_hash.tsv'] = tsv_bajt('%d változó angol szakasz fordítássorai' % len(valt), 'adat/forditasok.tsv',
+                                      ('strong', 'jelentes_szam', 'mezo', 'allapot', 'mai_hash', 'regi_szakasz_sha1',
+                                       'uj_szakasz_sha1', 'mai_hash_a_szakasz_sha1e', 'hatas'), hashsor)
+
+    gl = glossza_sorok(e, None, None)
+    e.glossza = gl
+    ki['glossza_valtozas.tsv'] = tsv_bajt('eltérő glosszák szakaszonként (I = csak írható, II = minden sor)',
+                                          'szotari_glossza.thayer_glossza / thayer_fej_glossza, szotar_szakasz_cimke',
+                                          ('kulcs', 'utvonal', 'mai_olvaso', 'mai_lap', 'vegleges_I', 'ok_I',
+                                           'vegleges_II', 'ok_II'), gl)
+    ki['osszesito.tsv'] = tsv_bajt('mérőszámok', 'e szkript (lásd a többi listát)', ('meroszam', 'vart', 'mert', 'ok'),
+                                   osszesito(e, lista, m))
+    e.lista = lista
+    return ki
+
+
+def osszesito(e, lista, mh):
+    sorok = []
+
+    def s(meroszam, vart, mert, ok=''):
+        sorok.append(dict(meroszam=meroszam, vart=vart, mert=mert, ok=ok))
+    s('beszúrás (angol)', 15, sum(1 for o in lista if o['osztaly'] == 'beszuras'))
+    b78 = collections.Counter()
+    for o in lista:
+        if o['nyelv'] == 'hu' and o['eredet'].startswith('b78:'):
+            b78[o['eredet'].split()[0]] += 0
+    nk = {}
+    for o in lista:
+        if o['nyelv'] == 'hu' and o['eredet'].startswith('b78:'):
+            nk.setdefault(o['eredet'].split()[0], o['osztaly'])
+    osz = collections.Counter(nk.values())
+    s('B78 sor összesen', 708, len(nk), 'a [ET]-törlő sor több csere is lehet')
+    for k, v in sorted(osz.items()):
+        s('B78 sor, osztály %s' % k, '', v)
+    for (ny, k), v in sorted(collections.Counter((o['nyelv'], o['osztaly']) for o in lista).items()):
+        s('csere %s, osztály %s' % (ny, k), '', v)
+    for (ny, k, a), v in sorted(collections.Counter((o['nyelv'], o['osztaly'], o['allapot']) for o in lista).items()):
+        s('állapot %s %s %s' % (ny, k, a), '', v)
+    for (a, ok), v in sorted(collections.Counter(
+            (o['allapot'], B.okkod(o['ok'].split(' (')[0]) if o['allapot'] == 'nyitott' else '') for o in lista
+            if o['allapot'] == 'nyitott').items()):
+        s('nyitott okkód %s' % ok, '', v)
+
+    # a mai lap cseréi
+    cserek, proba = [], collections.Counter()
+    for i in e.elo:
+        strong, sz, nyers = e.f.cella(i, 'strong'), e.f.cella(i, 'jelentes_szam'), e.f.cella(i, 'forditas_hu')
+        hu = e.jav.javit('Thayer', strong, sz, nyers) if nyers else None
+        lap = str(e.tn.normalizal(hu)) if hu else (hu or '')
+        if lap != nyers:
+            proba['elter'] += 1
+            cserek.extend(TP._cserek(TP._kulcs(e.f, i), nyers, e.b78nev.get(('Thayer', strong, sz), []), e.tn))
+    s('szakasz, ahol a lap eltér az olvasótól (ma)', 1932, proba['elter'])
+    s('a lap mai cseréi (thayer_proba._cserek)', 3866, len(cserek))
+    bontas = collections.Counter()
+    for i in e.elo:
+        strong, sz, nyers = e.f.cella(i, 'strong'), e.f.cella(i, 'jelentes_szam'), e.f.cella(i, 'forditas_hu')
+        t = nyers
+        for h, j, _a in e.b78nev.get(('Thayer', strong, sz), []):
+            bontas['B78'] += 1
+            t = t.replace(h, j, 1)
+        j1 = e.tn.szetesett_jel(t)
+        j2 = e.tn.nevalak(j1)
+        bontas['nevalak'] += len(A.szerkesztesek('nevalak', j1))
+        bontas['ketseges_nev'] += len(list(e.tn._NEV_RX.finditer(j1))) - len(A.szerkesztesek('nevalak', j1))
+        al = sum(1 for a, b, u in A.szerkesztesek('idezojel', j2) for x, y in zip(j2[a:b], u) if x != y)
+        bontas['idezojel (jel)'] += al
+        bontas['idezojel héber betűs pár (jel)'] += sum(1 for x, y in zip(j2, e.tn.idezojel(j2)) if x != y) - al
+        bontas['zarojel_szokoz (jel)'] += 2 * len(A.szerkesztesek('zarojel_szokoz', t))
+        bontas['arva_jel'] += t.count('>') - j1.count('>')
+        bontas['heber_sorrend'] += len(e.tn.heber_sorrend_szerkesztesek(e.tn.idezojel(j2)))
+    for k, v in sorted(bontas.items()):
+        s('a lap cseréi, bontás: %s' % k, {'B78': 708, 'idezojel (jel)': 1798, 'nevalak': 637, 'zarojel_szokoz (jel)': 8,
+                                             'arva_jel': 342, 'heber_sorrend': 316, 'ketseges_nev': 53,
+                                             'idezojel héber betűs pár (jel)': 4}[k], v)
+    s('a lap cseréi, bontás összege', 3866, sum(bontas.values()))
+
+    for ny in ('hu', 'en'):
+        m = e.filemon_merleg[ny]
+        osszes = m['csere_hivatkozas'] + m['nyitott'] + m['mar_jo']
+        s('Filemon-hivatkozás %s: összesen (vers_jelentes sor)' % ny, 134, osszes)
+        for k in ('csere_hivatkozas', 'mar_jo', 'nyitott'):
+            s('Filemon %s: %s' % (ny, k), '', m[k])
+    s('elveszett elem (B78)', 151, len(e.elveszett))
+    s('pótlás (javasolt), magyar', 66, sum(1 for o in lista if o['nyelv'] == 'hu' and o['osztaly'] == 'potlas'))
+    s('jelölés […], magyar', 85, sum(1 for o in lista if o['nyelv'] == 'hu' and o['osztaly'] == 'jel'))
+    for osztaly in ('potlas', 'jel'):
+        s('angol pár, %s' % osztaly, '', sum(1 for o in lista if o['nyelv'] == 'en' and o['osztaly'] == osztaly and o['regi']))
+        s('angol pár nélkül, %s' % osztaly, '', sum(1 for o in lista if o['nyelv'] == 'en' and o['osztaly'] == osztaly and not o['regi']))
+    v = [r for r in e.be_versszam if r['nalunk_szo'] == 'nem' and r['csv_szo'] == 'igen']
+    s('hamis :1 versszám (javítandó)', 13, len(v))
+    s('hamis :1, nyitott a 15-ből', 2, len(e.be_versszam) - len(v))
+    for ny in ('hu', 'en'):
+        s('versszám-csere %s' % ny, 13, sum(1 for o in lista if o['nyelv'] == ny and o['osztaly'] == 'versszam' and o['regi']))
+    ism = [h for h in e.hamis_lista if h['fajta'] == 'ismert']
+    s('ismert hamis hely (8 név + 2 ayin)', 10, len(ism))
+    s('újonnan talált hamis hely', '', len(e.hamis_lista) - len(ism))
+
+    # héber szórend
+    for k in ('uj', 'regi', 'mindketto', 'mindketto_de_idezett_uj', 'mindketto_de_idezett_regi', 'egyik_sem'):
+        s('héber futam: %s áll a TAHOT-ban' % k, '', mh[k])
+    osszes = sum(mh.values())
+    uj = mh['uj'] + mh['mindketto_de_idezett_uj']
+    regi = mh['regi'] + mh['mindketto_de_idezett_regi']
+    s('héber futam: összes', 316, osszes)
+    s('módszer aránya, eldönthető futamokon (új/(új+régi))', '>= 98%', '%.1f%% (%d/%d)' % (100.0 * uj / max(1, uj + regi), uj, uj + regi))
+    s('módszer aránya a teljes anyagon (új/összes)', '>= 98%', '%.1f%% (%d/%d)' % (100.0 * uj / max(1, osszes), uj, osszes),
+      'a „mindkettő” és az „egyik sem” nem igazol sorrendet')
+    idz = sum(1 for r in e.meres_heber if r['uj_melyik'] == 'idezett')
+    s('héber futam: az új sorrend az idézett versben áll', '', idz)
+
+    # eltérés a lap mai szövegétől
+    for nev, kell in (('I (csak írható)', lambda o: o['allapot'] == 'irhato'), ('II (minden sor)', lambda o: True)):
+        db, okok = 0, collections.Counter()
+        for (strong, sz), (kulcs, c) in e.hu.items():
+            nyers = c['eredeti']
+            hu = e.jav.javit('Thayer', strong, sz, nyers) if nyers else None
+            lap = str(e.tn.normalizal(hu)) if hu else (hu or '')
+            uj_sz = alkalmaz_reszhalmaz(nyers, c['ops'], kell)[0]
+            if uj_sz != lap:
+                db += 1
+                ok = set()
+                for o in c['ops']:
+                    if not o['regi']:
+                        continue
+                    if not kell(o):
+                        ok.add('nem_irt:' + o['osztaly'])
+                    elif o['osztaly'] in ('potlas', 'jel', 'versszam', 'filemon'):
+                        ok.add('lapon_tul:' + o['osztaly'])
+                if any(h['kulcs'] == kulcs for h in e.hamis_lista):
+                    ok.add('hamis_hely')
+                okok['+'.join(sorted(ok)) or 'egyeb'] += 1
+        s('szakasz, amely eltér a lap mai szövegétől (%s)' % nev, '', db)
+        egy = collections.Counter()
+        for k, n in okok.items():
+            for r in k.split('+'):
+                egy[r] += n
+        for k, n in sorted(egy.items()):
+            s('  ok (%s): %s' % (nev, k), '', n, 'egy szakaszon több ok is lehet')
+
+    jel = collections.Counter()
+    for (ny, _o, fajta), v_ in e.jelossz.items():
+        jel[ny, fajta] += v_
+    for (ny, fajta), v_ in sorted(jel.items()):
+        s('kieső jel %s: %s' % (ny, fajta), '', v_)
+    h = collections.Counter()
+    for (ny, _o, fajta), v_ in e.hivossz.items():
+        h[ny, fajta] += v_
+    for (ny, fajta), v_ in sorted(h.items()):
+        s('hivatkozás %s: %s' % (ny, fajta), '', v_)
+    for k, v_ in sorted(e.hashossz.items()):
+        s('forditasok sor, hash: %s' % k, '', v_)
+    for nev in ('I', 'II'):
+        s('glossza eltérő a mai olvasótól (%s)' % nev, '', sum(1 for g in e.glossza if g['vegleges_' + nev] != g['mai_olvaso']))
+        s('glossza eltérő a mai laptól (%s)' % nev, '', sum(1 for g in e.glossza if g['vegleges_' + nev] != g['mai_lap']))
+    s('glossza: eltérő szakasz (a listában)', '', len(e.glossza))
+    s('írható sorok a beolvasztó motorján (kapu=True, másolat)', '', len(e.irhato_sorok),
+      'naplósor (származtatottal): %d' % len(e.motor_sorok))
+
+    # listán kívüli változás
+    vt = B.Tablak(GYOKER)
+    for (tabla, kulcs, mezo), c in e.cellak.items():
+        t = vt.tabla(tabla)
+        if c['most'] != c['eredeti']:
+            t.ir(t.keres(kulcs), mezo, c['most'])
+    hibak = listan_kivul([dict(o) for o in lista], vt)
+    s('listán kívüli változás', 0, len(hibak), '; '.join(hibak[:3]))
+    e.hibak = hibak
+    return sorok
+
+
+def main(argv):
+    if '--atmasol' in argv:
+        atmasol(argv[argv.index('--atmasol') + 1])
+        return 0
+    e = Epito().epit()
+    ki = kimenetek(e)
+    elteres = 0
+    for nev, bajtok in ki.items():
+        ut = os.path.join(ITT, nev)
+        if '--ellenoriz' in argv:
+            jo = B.fajl_bajtok(ut) == bajtok
+            elteres += not jo
+            print('%s: %s' % (nev, 'azonos' if jo else 'ELTÉR'))
+        else:
+            with open(ut, 'wb') as f:
+                f.write(bajtok)
+            print('%s: %d bájt' % (nev, len(bajtok)))
+    for x in e.hibak[:10]:
+        print('HIBA:', x)
+    print('figyelmeztetések:', dict(e.figy))
+    return 1 if elteres or e.hibak else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

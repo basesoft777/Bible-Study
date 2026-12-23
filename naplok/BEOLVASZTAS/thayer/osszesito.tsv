@@ -1,0 +1,145 @@
+# GENERÁLT: naplok/BEOLVASZTAS/thayer/valtozaslista.py — kézzel nem szerkesztendő
+# scope=mérőszámok | forras=e szkript (lásd a többi listát) | ts=2026-12-23
+meroszam	vart	mert	ok
+beszúrás (angol)	15	15	
+B78 sor összesen	708	708	a [ET]-törlő sor több csere is lehet
+B78 sor, osztály alaki:et_torles		401	
+B78 sor, osztály b78:egyeb		37	
+B78 sor, osztály b78:heber_betu		18	
+B78 sor, osztály b78:zarojel		101	
+B78 sor, osztály jel		85	
+B78 sor, osztály potlas		66	
+csere en, osztály beszuras		15	
+csere en, osztály filemon		134	
+csere en, osztály jel		85	
+csere en, osztály potlas		66	
+csere en, osztály versszam		13	
+csere hu, osztály alaki:et_torles		401	
+csere hu, osztály alaki:idezojel		897	
+csere hu, osztály alaki:nevalak		636	
+csere hu, osztály alaki:zarojel_szokoz		4	
+csere hu, osztály arva_jel		342	
+csere hu, osztály b78:egyeb		37	
+csere hu, osztály b78:heber_betu		18	
+csere hu, osztály b78:zarojel		101	
+csere hu, osztály filemon		134	
+csere hu, osztály heber_sorrend		316	
+csere hu, osztály jel		85	
+csere hu, osztály ketseges_nev		43	
+csere hu, osztály potlas		66	
+csere hu, osztály versszam		13	
+állapot en beszuras nyitott		15	
+állapot en filemon irhato		129	
+állapot en filemon nyitott		5	
+állapot en jel dontesre		82	
+állapot en jel nyitott		3	
+állapot en potlas irhato		66	
+állapot en versszam irhato		13	
+állapot hu alaki:et_torles irhato		401	
+állapot hu alaki:idezojel irhato		897	
+állapot hu alaki:nevalak irhato		635	
+állapot hu alaki:nevalak nyitott		1	
+állapot hu alaki:zarojel_szokoz irhato		4	
+állapot hu arva_jel nyitott		342	
+állapot hu b78:egyeb nyitott		37	
+állapot hu b78:heber_betu irhato		3	
+állapot hu b78:heber_betu nyitott		15	
+állapot hu b78:zarojel irhato		10	
+állapot hu b78:zarojel nyitott		91	
+állapot hu filemon irhato		129	
+állapot hu filemon nyitott		5	
+állapot hu heber_sorrend nyitott		316	
+állapot hu jel dontesre		85	
+állapot hu ketseges_nev dontesre		1	
+állapot hu ketseges_nev nyitott		42	
+állapot hu potlas irhato		66	
+állapot hu versszam irhato		13	
+nyitott okkód a szócikk szava nem áll mindkét tanúnál		10	
+nyitott okkód az angol rés nem rendelhető egyértelműen		3	
+nyitott okkód egytanus		190	
+nyitott okkód fugg		1	
+nyitott okkód tanu_nelkul		668	
+szakasz, ahol a lap eltér az olvasótól (ma)	1932	1932	
+a lap mai cseréi (thayer_proba._cserek)	3866	3866	
+a lap cseréi, bontás: B78	708	708	
+a lap cseréi, bontás: arva_jel	342	342	
+a lap cseréi, bontás: heber_sorrend	316	316	
+a lap cseréi, bontás: idezojel (jel)	1798	1798	
+a lap cseréi, bontás: idezojel héber betűs pár (jel)	4	4	
+a lap cseréi, bontás: ketseges_nev	53	53	
+a lap cseréi, bontás: nevalak	637	637	
+a lap cseréi, bontás: zarojel_szokoz (jel)	8	8	
+a lap cseréi, bontás összege	3866	3866	
+Filemon-hivatkozás hu: összesen (vers_jelentes sor)	134	134	
+Filemon hu: csere_hivatkozas		134	
+Filemon hu: mar_jo		0	
+Filemon hu: nyitott		0	
+Filemon-hivatkozás en: összesen (vers_jelentes sor)	134	134	
+Filemon en: csere_hivatkozas		134	
+Filemon en: mar_jo		0	
+Filemon en: nyitott		0	
+elveszett elem (B78)	151	151	
+pótlás (javasolt), magyar	66	66	
+jelölés […], magyar	85	85	
+angol pár, potlas		66	
+angol pár nélkül, potlas		0	
+angol pár, jel		82	
+angol pár nélkül, jel		3	
+hamis :1 versszám (javítandó)	13	13	
+hamis :1, nyitott a 15-ből	2	2	
+versszám-csere hu	13	13	
+versszám-csere en	13	13	
+ismert hamis hely (8 név + 2 ayin)	10	10	
+újonnan talált hamis hely		4	
+héber futam: uj áll a TAHOT-ban		149	
+héber futam: regi áll a TAHOT-ban		3	
+héber futam: mindketto áll a TAHOT-ban		32	
+héber futam: mindketto_de_idezett_uj áll a TAHOT-ban		8	
+héber futam: mindketto_de_idezett_regi áll a TAHOT-ban		1	
+héber futam: egyik_sem áll a TAHOT-ban		123	
+héber futam: összes	316	316	
+módszer aránya, eldönthető futamokon (új/(új+régi))	>= 98%	97.5% (157/161)	
+módszer aránya a teljes anyagon (új/összes)	>= 98%	49.7% (157/316)	a „mindkettő” és az „egyik sem” nem igazol sorrendet
+héber futam: az új sorrend az idézett versben áll		84	
+szakasz, amely eltér a lap mai szövegétől (I (csak írható))		848	
+  ok (I (csak írható)): hamis_hely		14	egy szakaszon több ok is lehet
+  ok (I (csak írható)): lapon_tul:filemon		110	egy szakaszon több ok is lehet
+  ok (I (csak írható)): lapon_tul:potlas		58	egy szakaszon több ok is lehet
+  ok (I (csak írható)): lapon_tul:versszam		13	egy szakaszon több ok is lehet
+  ok (I (csak írható)): nem_irt:alaki:nevalak		1	egy szakaszon több ok is lehet
+  ok (I (csak írható)): nem_irt:arva_jel		268	egy szakaszon több ok is lehet
+  ok (I (csak írható)): nem_irt:b78:egyeb		30	egy szakaszon több ok is lehet
+  ok (I (csak írható)): nem_irt:b78:heber_betu		15	egy szakaszon több ok is lehet
+  ok (I (csak írható)): nem_irt:b78:zarojel		86	egy szakaszon több ok is lehet
+  ok (I (csak írható)): nem_irt:filemon		2	egy szakaszon több ok is lehet
+  ok (I (csak írható)): nem_irt:heber_sorrend		250	egy szakaszon több ok is lehet
+  ok (I (csak írható)): nem_irt:jel		77	egy szakaszon több ok is lehet
+  ok (I (csak írható)): nem_irt:ketseges_nev		43	egy szakaszon több ok is lehet
+szakasz, amely eltér a lap mai szövegétől (II (minden sor))		257	
+  ok (II (minden sor)): hamis_hely		14	egy szakaszon több ok is lehet
+  ok (II (minden sor)): lapon_tul:filemon		114	egy szakaszon több ok is lehet
+  ok (II (minden sor)): lapon_tul:jel		77	egy szakaszon több ok is lehet
+  ok (II (minden sor)): lapon_tul:potlas		58	egy szakaszon több ok is lehet
+  ok (II (minden sor)): lapon_tul:versszam		13	egy szakaszon több ok is lehet
+kieső jel hu: ET		403	
+kieső jel hu: aposztrof		1800	
+kieső jel hu: egyeb		2	
+kieső jel hu: kacsacsor		344	
+kieső jel hu: vesszo		3	
+kieső jel hu: zarojel		98	
+hivatkozás en: megvaltozott		153	
+hivatkozás en: uj		110	
+hivatkozás hu: kieso		1	
+hivatkozás hu: megvaltozott		150	
+hivatkozás hu: uj		66	
+forditasok sor, hash: elavul (a mai hash a csak beszúrásos szövegé)		1	
+forditasok sor, hash: elavul (egyiké sem)		11	
+forditasok sor, hash: motor_koveti (mai hash = régi szakasz SHA-1)		242	
+forditasok sor, hash: nem_avul (már az új szöveg hash-e)		14	
+glossza eltérő a mai olvasótól (I)		51	
+glossza eltérő a mai laptól (I)		45	
+glossza eltérő a mai olvasótól (II)		60	
+glossza eltérő a mai laptól (II)		36	
+glossza: eltérő szakasz (a listában)		60	
+írható sorok a beolvasztó motorján (kapu=True, másolat)		2366	naplósor (származtatottal): 2573
+listán kívüli változás	0	0	

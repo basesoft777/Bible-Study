@@ -56,6 +56,26 @@ def main():
     t = 'ApCsel 11:9 (3Móz 13:13, 3Móz 13:17, 3Móz 13:28)'
     egyenlo('javitott_tok', [x[:2] for x in O.tokenek(t)], [(11, 9), (13, 13), (13, 17), (13, 28)])
     egyenlo('olvaso_tok', [x[:2] for x in O.tokenek(t, olvaso=True)], [(11, 9), (13, 13), (13, 3), (13, 28)])
+    # B2: átváltás-próba, minta, `_TH_FOLYT` javítás, lapok
+    def tsv(ut):
+        sorok = [x.split('\t') for x in kim[ut].split('\n') if x and not x.startswith('#')]
+        return [dict(zip(sorok[0], r)) for r in sorok[1:]]
+
+    at = {r['sorkulcs']: r for r in tsv(O.KI_A)}
+    egyenlo('atvaltas_lxx', (at['G3051:5']['mai'], at['G3051:5']['uj'], at['G3051:5']['biztos_ketes']),
+            ('Zsolt 18:15', 'Zsolt 19:15', 'biztos'))
+    egyenlo('atvaltas_egyezo_nincs', 'G1515:34' in at, False)
+    mi = tsv(O.KI_M)
+    egyenlo('minta_db', len(mi), 40)
+    egyenlo('minta_olvasott', [r for r in mi if r['eredmeny'] == 'nincs_olvasva'], [])
+    egyenlo('minta_nincs_zsolt', [r for r in mi if r['thayer_szam'].startswith('Zsolt')], [])
+    import re
+    uj = re.compile(O.FOLYT_UJ)
+    egyenlo('folyt_uj_konyv', uj.match(', 3Móz 13:17'), None)
+    egyenlo('folyt_uj_vers', uj.match(', 17, 20').group(1), '17')
+    lp = tsv(O.KI_L)
+    egyenlo('lapok_reszhalmaz', {r['id'] for r in lp} <= {'ALVIL-001', 'ANTROP-001', 'HAMART-001', 'ISTENTISZT-001'}, True)
+    egyenlo('lap_korlat_van', any(r['fajta'] == 'felso_korlat' for r in lp), True)
     for h in hibak:
         print('HIBA', h)
     print('teszt_osz_szamozas: %s' % ('%d hiba' % len(hibak) if hibak else 'rendben'))

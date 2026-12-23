@@ -1,0 +1,319 @@
+# GENERÁLT: naplok/BEOLVASZTAS/thayer/valtozaslista.py — kézzel nem szerkesztendő
+# scope=316 héber futam | forras=konkordancia/TAHOT_kivonat.tsv (mássalhangzó, maqqéf = szóköz) | ts=2026-12-23
+sorszam	kulcs	regi	uj	idezett_vers	uj_vers	uj_melyik	regi_vers	regi_melyik	eredmeny
+6	szotar=Thayer|strong=G1941|entry_id=G1941|jelentes_szam=sz7|mezo=forditas_hu	יְהוָה בְּשֵׁם קָרָא	קָרָא בְּשֵׁם יְהוָה	1Móz 4:26; 1Móz 12:8	1Móz 4:26	idezett			uj
+26	szotar=Thayer|strong=G5590|entry_id=G5590|jelentes_szam=sz6|mezo=forditas_hu	אָדָם נֶפֶשׁ	נֶפֶשׁ אָדָם	4Móz 31:40; 4Móz 31:4	4Móz 31:40	idezett	1Móz 2:19	barhol	mindketto_de_idezett_uj
+39	szotar=Thayer|strong=G4151|entry_id=G4151|jelentes_szam=sz13|mezo=forditas_hu	אֱלֹהִים רוּחַ	רוּחַ אֱלֹהִים		1Móz 1:2	barhol	1Móz 8:1	barhol	mindketto
+40	szotar=Thayer|strong=G4151|entry_id=G4151|jelentes_szam=sz13|mezo=forditas_hu	יְהוָה רוּחַ	רוּחַ יְהוָה		Bír 3:10	barhol	2Móz 10:19	barhol	mindketto
+41	szotar=Thayer|strong=G4151|entry_id=G4151|jelentes_szam=sz13|mezo=forditas_hu	קֹדֶשׁ רוּחַ	רוּחַ קֹדֶשׁ	Zsolt 50:13; Ézs 63:10	Ézs 63:10	idezett			uj
+73	szotar=Thayer|strong=G0740|entry_id=G740|jelentes_szam=sz4|mezo=forditas_hu	לֶחֶם אֲכֹל	אֲכֹל לֶחֶם		1Móz 31:54	barhol			uj
+87	szotar=Thayer|strong=G1510|entry_id=G1510|jelentes_szam=sz22|mezo=forditas_hu	הוּא אֲנִי	אֲנִי הוּא	Ézs 43:10	Ézs 43:10	idezett	Ézs 48:12	barhol	mindketto_de_idezett_uj
+99	szotar=Thayer|strong=G1473|entry_id=G1473|jelentes_szam=sz8|mezo=forditas_hu	וָלָך מַה־לִּי	מַה־לִּי וָלָך	Bír 11:12; 2Kir 3:13	Bír 11:12	idezett			uj
+109	szotar=Thayer|strong=G1096|entry_id=G1096|jelentes_szam=sz15|mezo=forditas_hu	לְ הָיָה	הָיָה לְ	Zsolt 68:23; Zsolt 68:23	1Móz 2:10	barhol			uj
+110	szotar=Thayer|strong=G1096|entry_id=G1096|jelentes_szam=sz16|mezo=forditas_hu	לְאִישׁ הָיָה	הָיָה לְאִישׁ	3Móz 22:12; 3Móz 1:12	Bír 20:38	barhol			uj
+111	szotar=Thayer|strong=G0575|entry_id=G575|jelentes_szam=sz26|mezo=forditas_hu	מִן יָרֵא	יָרֵא מִן						egyik_sem
+112	szotar=Thayer|strong=G0575|entry_id=G575|jelentes_szam=sz26|mezo=forditas_hu	מִן נוּס	נוּס מִן						egyik_sem
+116	szotar=Thayer|strong=G2064|entry_id=G2064|jelentes_szam=sz12|mezo=forditas_hu	אַחֲרֵי הָלַך	הָלַך אַחֲרֵי	1Móz 24:5; 1Móz 24:1	5Móz 4:3	barhol			uj
+132	szotar=Thayer|strong=G4160|entry_id=G4160|jelentes_szam=sz19|mezo=forditas_hu	הַתְּורָה עָשָׂה	עָשָׂה הַתְּורָה	1Krón 22:12; Józs 22:5					egyik_sem
+135	szotar=Thayer|strong=G0444|entry_id=G444|jelentes_szam=sz19|mezo=forditas_hu	אֱלֹהִים אִישׁ	אִישׁ אֱלֹהִים		1Sám 2:27	barhol			uj
+138	szotar=Thayer|strong=G5547|entry_id=G5547|jelentes_szam=sz2|mezo=forditas_hu	יְהוָה מְשִׁיחַ	מְשִׁיחַ יְהוָה	Zsolt 104:15; 1Sám 2:10	1Sám 26:9	barhol	1Sám 16:6	barhol	mindketto
+156	szotar=Thayer|strong=G1722|entry_id=G1722|jelentes_szam=sz34|mezo=forditas_hu	בְּ נִשְׁבַּע	נִשְׁבַּע בְּ		Bír 21:1	barhol			uj
+158	szotar=Thayer|strong=G2316|entry_id=G2316|jelentes_szam=sz5|mezo=forditas_hu	אֱלֹהֶיך יְהוָה	יְהוָה אֱלֹהֶיך		1Móz 27:20	barhol			uj
+159	szotar=Thayer|strong=G2316|entry_id=G2316|jelentes_szam=sz5|mezo=forditas_hu	אֱלֹהֵינוּ יְהוָה	יְהוָה אֱלֹהֵינוּ		2Móz 3:18	barhol	5Móz 6:4	barhol	mindketto
+160	szotar=Thayer|strong=G2316|entry_id=G2316|jelentes_szam=sz5|mezo=forditas_hu	אֱלֹהֵיכֶם יְהוָה	יְהוָה אֱלֹהֵיכֶם		2Móz 6:7	barhol			uj
+161	szotar=Thayer|strong=G2316|entry_id=G2316|jelentes_szam=sz5|mezo=forditas_hu	אֶלֹהֵיהֶם יְהוָה	יְהוָה אֶלֹהֵיהֶם		2Móz 10:7	barhol			uj
+165	szotar=Thayer|strong=G1537|entry_id=G1537|jelentes_szam=sz13|mezo=forditas_hu	מִיָּד דָּם נִקַּם	נִקַּם דָּם מִיָּד	2Kir 9:7					egyik_sem
+168	szotar=Thayer|strong=G1909|entry_id=G1909|jelentes_szam=sz7|mezo=forditas_hu	עַל תָּלָה	תָּלָה עַל	1Móz 40:19; 1Móz 21:22	Józs 8:29	barhol	Jer 30:18	barhol	mindketto
+169	szotar=Thayer|strong=G1909|entry_id=G1909|jelentes_szam=sz8|mezo=forditas_hu	עַל־פִּי יָקוּם	יָקוּם עַל־פִּי						egyik_sem
+171	szotar=Thayer|strong=G1909|entry_id=G1909|jelentes_szam=sz16|mezo=forditas_hu	הַיָמִים בְּאַחֲרִית	בְּאַחֲרִית הַיָמִים	1Móz 49:1; 4Móz 24:14	1Móz 49:1	idezett			uj
+172	szotar=Thayer|strong=G1909|entry_id=G1909|jelentes_szam=sz24|mezo=forditas_hu	עַל חָיָה	חָיָה עַל		3Móz 14:7	barhol			uj
+177	szotar=Thayer|strong=G1909|entry_id=G1909|jelentes_szam=sz44|mezo=forditas_hu	עַל מָשַׁל	מָשַׁל עַל		Jer 51:46	barhol	Jer 51:46	barhol	mindketto
+210	szotar=Thayer|strong=G3756|entry_id=G3756|jelentes_szam=sz4|mezo=forditas_hu	עָם לֹא	לֹא עָם	Ézs 10:15	5Móz 32:21	barhol	2Móz 24:2	barhol	mindketto
+211	szotar=Thayer|strong=G3756|entry_id=G3756|jelentes_szam=sz4|mezo=forditas_hu	אֵל לֹא	לֹא אֵל	Ézs 10:15	1Móz 24:38	barhol	Jób 8:20	barhol	mindketto
+212	szotar=Thayer|strong=G3756|entry_id=G3756|jelentes_szam=sz4|mezo=forditas_hu	עֵץ לֹא	לֹא עֵץ	Ézs 10:15	Ézs 10:15	idezett	Ézs 40:20	barhol	mindketto_de_idezett_uj
+219	szotar=Thayer|strong=G3004|entry_id=G3004|jelentes_szam=sz15|mezo=forditas_hu	בְּלִבּו אָמַר	אָמַר בְּלִבּו	Zsolt 10:6; Zsolt 13:1	Zsolt 10:6	idezett			uj
+220	szotar=Thayer|strong=G3004|entry_id=G3004|jelentes_szam=sz29|mezo=forditas_hu	לֵאמֹר יִכְתֹּב	יִכְתֹּב לֵאמֹר	2Kir 10:6; 2Sám 11:15					egyik_sem
+239	szotar=Thayer|strong=G1325|entry_id=G1325|jelentes_szam=sz21|mezo=forditas_hu	גּורָל נָתַן	נָתַן גּורָל	3Móz 16:8					egyik_sem
+244	szotar=Thayer|strong=G1325|entry_id=G1325|jelentes_szam=sz36|mezo=forditas_hu	פּ בְּיַד נָתַן	נָתַן בְּיַד פּ	1Móz 9:2; 1Móz 14:20					egyik_sem
+246	szotar=Thayer|strong=G1492|entry_id=G1492|jelentes_szam=sz9|mezo=forditas_hu	וחזי תא	תא וחזי						egyik_sem
+247	szotar=Thayer|strong=G1492|entry_id=G1492|jelentes_szam=sz9|mezo=forditas_hu	וראה בא	בא וראה		Ez 8:9	barhol			uj
+250	szotar=Thayer|strong=G2250|entry_id=G2250|jelentes_szam=sz6|mezo=forditas_hu	וָיום יום	יום וָיום	Eszt 3:4	Eszt 3:4	idezett			uj
+251	szotar=Thayer|strong=G2250|entry_id=G2250|jelentes_szam=sz7|mezo=forditas_hu	אַף־יְהוָה יום	יום אַף־יְהוָה	Ez 22:24; Sof 2:3	Sof 2:3	idezett			uj
+252	szotar=Thayer|strong=G2250|entry_id=G2250|jelentes_szam=sz7|mezo=forditas_hu	עֶבְרָה יום	יום עֶבְרָה	Sof 2:3; Péld 11:4	Péld 11:4	idezett	5Móz 2:18	barhol	mindketto_de_idezett_uj
+253	szotar=Thayer|strong=G2250|entry_id=G2250|jelentes_szam=sz8|mezo=forditas_hu	בַּיָמִים בָּא	בָּא בַּיָמִים	1Móz 18:11; 1Móz 24:1	1Móz 24:1	idezett			uj
+259	szotar=Thayer|strong=G5207|entry_id=G5207|jelentes_szam=sz6|mezo=forditas_hu	הַכּות בִּן	בִּן הַכּות	2Sám 12:5; 1Sám 20:31	5Móz 25:2	barhol			uj
+260	szotar=Thayer|strong=G5207|entry_id=G5207|jelentes_szam=sz8|mezo=forditas_hu	אָדָם בֶּן	בֶּן אָדָם		4Móz 23:19	barhol	1Krón 16:38	barhol	mindketto
+261	szotar=Thayer|strong=G5207|entry_id=G5207|jelentes_szam=sz8|mezo=forditas_hu	אֲנָשׁ בַּר	בַּר אֲנָשׁ		Dán 7:13	barhol			uj
+263	szotar=Thayer|strong=G5207|entry_id=G5207|jelentes_szam=sz9|mezo=forditas_hu	הָאָדָם בְּנֵי	בְּנֵי הָאָדָם	Ez 2:10; Ez 3:1	1Móz 11:5	barhol			uj
+265	szotar=Thayer|strong=G5207|entry_id=G5207|jelentes_szam=sz10|mezo=forditas_hu	אֱנָשׁ בַּר	בַּר אֱנָשׁ	Dán 7:13	Dán 7:13	idezett			uj
+286	szotar=Thayer|strong=G3056|entry_id=G3056|jelentes_szam=sz7|mezo=forditas_hu	יְהוָה דֲּבַר	דֲּבַר יְהוָה		1Móz 15:1	barhol	1Móz 18:14	barhol	mindketto
+287	szotar=Thayer|strong=G3056|entry_id=G3056|jelentes_szam=sz17|mezo=forditas_hu	דְּבַר עַל־	עַל־דְּבַר		1Móz 12:17	barhol	Bír 19:3	barhol	mindketto
+288	szotar=Thayer|strong=G3056|entry_id=G3056|jelentes_szam=sz17|mezo=forditas_hu	בִּלְתִּי מִלְּבַד	מִלְּבַד בִּלְתִּי						egyik_sem
+289	szotar=Thayer|strong=G1565|entry_id=G1565|jelentes_szam=sz10|mezo=forditas_hu	הָהֵם בַּיָמִים	בַּיָמִים הָהֵם		1Móz 6:4	barhol			uj
+292	szotar=Thayer|strong=G3772|entry_id=G3772|jelentes_szam=sz4|mezo=forditas_hu	הַשָּׁמַיִם תַּחַת	תַּחַת הַשָּׁמַיִם	Préd 1:13; Préd 2:3	Préd 1:13	idezett			uj
+293	szotar=Thayer|strong=G3772|entry_id=G3772|jelentes_szam=sz5|mezo=forditas_hu	הַשָּׁמַיִם עָצַר	עָצַר הַשָּׁמַיִם	2Krón 6:26; 2Krón 7:13					egyik_sem
+294	szotar=Thayer|strong=G3772|entry_id=G3772|jelentes_szam=sz6|mezo=forditas_hu	הַשָּׁמַיִם צְבָא	צְבָא הַשָּׁמַיִם	Jer 33:22; Sof 1:5	Jer 33:22	idezett			uj
+299	szotar=Thayer|strong=G1831|entry_id=G1831|jelentes_szam=sz8|mezo=forditas_hu	מֵחֲלָצַיִם יָצָא	יָצָא מֵחֲלָצַיִם	1Móz 35:11; Mik 5:2					egyik_sem
+314	szotar=Thayer|strong=G1525|entry_id=G1525|jelentes_szam=sz4|mezo=forditas_hu	וְצֵאת בּוא	בּוא וְצֵאת	1Sám 29:6					egyik_sem
+315	szotar=Thayer|strong=G1525|entry_id=G1525|jelentes_szam=sz4|mezo=forditas_hu	וּבוא צֵאת	צֵאת וּבוא	1Sám 29:6					egyik_sem
+321	szotar=Thayer|strong=G0435|entry_id=G435|jelentes_szam=sz7|mezo=forditas_hu	נָבִיא אִישׁ	אִישׁ נָבִיא	Bír 6:8	Bír 6:8	idezett			uj
+337	szotar=Thayer|strong=G2309|entry_id=G2309|jelentes_szam=sz8|mezo=forditas_hu	בְּ רָצָה	רָצָה בְּ	2Krón 9:8; 1Kir 10:9					egyik_sem
+351	szotar=Thayer|strong=G3844|entry_id=G3844|jelentes_szam=sz15|mezo=forditas_hu	יַד עַל	עַל יַד	Józs 7:7; Józs 22:7	1Móz 24:18	barhol	2Móz 17:16	barhol	mindketto
+366	szotar=Thayer|strong=G2147|entry_id=G2147|jelentes_szam=sz8|mezo=forditas_hu	בֲּעֵינֵי חֵן מָצָא	מָצָא חֵן בֲּעֵינֵי	1Móz 6:8; 1Móz 18:3	1Móz 6:8	idezett			uj
+368	szotar=Thayer|strong=G5495|entry_id=G5495|jelentes_szam=sz2|mezo=forditas_hu	פ בְּיַד	בְּיַד פ						egyik_sem
+372	szotar=Thayer|strong=G4198|entry_id=G4198|jelentes_szam=sz3|mezo=forditas_hu	וּלְמֹד צֵא	צֵא וּלְמֹד						egyik_sem
+378	szotar=Thayer|strong=G1391|entry_id=G1391|jelentes_szam=sz4|mezo=forditas_hu	לַיְהוָה כָּבוד שׂוּם	שׂוּם כָּבוד לַיְהוָה	Jer 13:16					egyik_sem
+379	szotar=Thayer|strong=G1391|entry_id=G1391|jelentes_szam=sz6|mezo=forditas_hu	יְהוָה כְּבוד	כְּבוד יְהוָה		2Móz 16:7	barhol	1Krón 16:28	barhol	mindketto
+404	szotar=Thayer|strong=G2564|entry_id=G2564|jelentes_szam=sz7|mezo=forditas_hu	אֶת־שְׁמו קָרָא	קָרָא אֶת־שְׁמו						egyik_sem
+408	szotar=Thayer|strong=G0932|entry_id=G932|jelentes_szam=sz5|mezo=forditas_hu	דֶאֱלָהָא מַלְכוּתָא	מַלְכוּתָא דֶאֱלָהָא	Ézs 40:9; Mik 4:7					egyik_sem
+409	szotar=Thayer|strong=G0932|entry_id=G932|jelentes_szam=sz5|mezo=forditas_hu	דִמְשִׁיחָא מַלְכוּת	מַלְכוּת דִמְשִׁיחָא	Ézs 53:10; Mik 4:7					egyik_sem
+410	szotar=Thayer|strong=G0932|entry_id=G932|jelentes_szam=sz5|mezo=forditas_hu	שָׁמַיִם מַלְכוּת	מַלְכוּת שָׁמַיִם						egyik_sem
+419	szotar=Thayer|strong=G2476|entry_id=G2476|jelentes_szam=sz6|mezo=forditas_hu	נִצַּב עָמַד קוּם	קוּם עָמַד נִצַּב						egyik_sem
+442	szotar=Thayer|strong=G2588|entry_id=G2588|jelentes_szam=sz6|mezo=forditas_hu	לֵב עַל שׂוּם	שׂוּם עַל לֵב	1Sám 21:12; Mal 2:2					egyik_sem
+443	szotar=Thayer|strong=G2588|entry_id=G2588|jelentes_szam=sz6|mezo=forditas_hu	בְּלִבּו אָמַר	אָמַר בְּלִבּו		Zsolt 10:6	barhol			uj
+492	szotar=Thayer|strong=G2992|entry_id=G2992|jelentes_szam=sz3|mezo=forditas_hu	יְהוָה עַם	עַם יְהוָה		2Móz 34:28	barhol	Bír 2:18	barhol	mindketto
+493	szotar=Thayer|strong=G2992|entry_id=G2992|jelentes_szam=sz3|mezo=forditas_hu	הָאֱלֹהִים עַם	עַם הָאֱלֹהִים		1Móz 41:32	barhol	1Krón 13:14	barhol	mindketto
+497	szotar=Thayer|strong=G3568|entry_id=G3568|jelentes_szam=sz9|mezo=forditas_hu	עַתָּה עַד	עַד עַתָּה		1Móz 46:34	barhol			uj
+505	szotar=Thayer|strong=G2198|entry_id=G2198|jelentes_szam=sz4|mezo=forditas_hu	אָנִי חַי	חַי אָנִי	4Móz 14:21; Ézs 49:18	4Móz 14:21	idezett			uj
+507	szotar=Thayer|strong=G3699|entry_id=G3699|jelentes_szam=sz4|mezo=forditas_hu	שָׁם אֲשֶׁר	אֲשֶׁר שָׁם	1Móz 13:3; Préd 9:10	1Móz 2:11	barhol	5Móz 11:10	barhol	mindketto
+512	szotar=Thayer|strong=G0450|entry_id=G450|jelentes_szam=sz13|mezo=forditas_hu	עַל קוּם	קוּם עַל						egyik_sem
+522	szotar=Thayer|strong=G0165|entry_id=G165|jelentes_szam=sz9|mezo=forditas_hu	הַזֶּה הָעולָם	הָעולָם הַזֶּה						egyik_sem
+523	szotar=Thayer|strong=G0165|entry_id=G165|jelentes_szam=sz9|mezo=forditas_hu	הַבָּא הַעולָם	הַעולָם הַבָּא						egyik_sem
+528	szotar=Thayer|strong=G1401|entry_id=G1401|jelentes_szam=sz5|mezo=forditas_hu	יְהוָה עַבְדֵי	עַבְדֵי יְהוָה		2Kir 9:7	barhol			uj
+537	szotar=Thayer|strong=G0565|entry_id=G565|jelentes_szam=sz5|mezo=forditas_hu	אַחֲרֵי הָלַך	הָלַך אַחֲרֵי		5Móz 4:3	barhol			uj
+539	szotar=Thayer|strong=G1411|entry_id=G1411|jelentes_szam=sz8|mezo=forditas_hu	הַשָּׁמַיִם צְבָא	צְבָא הַשָּׁמַיִם	2Kir 17:16; 2Kir 23:4	2Kir 17:16	idezett			uj
+543	szotar=Thayer|strong=G0749|entry_id=G749|jelentes_szam=sz3|mezo=forditas_hu	הַגָדול כֹּהֵן	כֹּהֵן הַגָדול	3Móz 21:10; 4Móz 35:25	3Móz 21:10	idezett			uj
+544	szotar=Thayer|strong=G0749|entry_id=G749|jelentes_szam=sz3|mezo=forditas_hu	הָרֹאשׁ כֹּהֵן	כֹּהֵן הָרֹאשׁ	4Móz 35:25; 3Móz 21:10	2Kir 25:18	barhol			uj
+547	szotar=Thayer|strong=G2288|entry_id=G2288|jelentes_szam=sz3|mezo=forditas_hu	יוּמָת מות	מות יוּמָת	2Móz 21:17	2Móz 21:17	idezett			uj
+549	szotar=Thayer|strong=G2288|entry_id=G2288|jelentes_szam=sz4|mezo=forditas_hu	לָמוּת חֵטְא	חֵטְא לָמוּת	4Móz 18:22	4Móz 18:22	idezett			uj
+583	szotar=Thayer|strong=G2570|entry_id=G2570|jelentes_szam=sz4|mezo=forditas_hu	טובה מדה	מדה טובה						egyik_sem
+584	szotar=Thayer|strong=G2570|entry_id=G2570|jelentes_szam=sz7|mezo=forditas_hu	טוב דָּבָר	דָּבָר טוב	Józs 21:45; Zak 1:13	4Móz 10:29	barhol	1Sám 9:10	barhol	mindketto
+586	szotar=Thayer|strong=G3788|entry_id=G3788|jelentes_szam=sz2|mezo=forditas_hu	עַיִן רַע	רַע עַיִן	Péld 23:6; Péld 28:22	Péld 23:6	idezett			uj
+587	szotar=Thayer|strong=G3788|entry_id=G3788|jelentes_szam=sz2|mezo=forditas_hu	בְּאָחִיך עֵינֲך רָעָה	רָעָה עֵינֲך בְּאָחִיך	Péld 28:22; Péld 23:6	5Móz 15:9	barhol			uj
+588	szotar=Thayer|strong=G3788|entry_id=G3788|jelentes_szam=sz2|mezo=forditas_hu	פּ בְּעֵינֵי	בְּעֵינֵי פּ						egyik_sem
+597	szotar=Thayer|strong=G0129|entry_id=G129|jelentes_szam=sz5|mezo=forditas_hu	וְדָם בָּשָׂר	בָּשָׂר וְדָם	3Móz 17:11					egyik_sem
+601	szotar=Thayer|strong=G0129|entry_id=G129|jelentes_szam=sz9|mezo=forditas_hu	דָּם שָׁפַך	שָׁפַך דָּם	1Móz 9:6; Ézs 59:7	1Móz 9:6	idezett	3Móz 17:4	barhol	mindketto_de_idezett_uj
+602	szotar=Thayer|strong=G0129|entry_id=G129|jelentes_szam=sz9|mezo=forditas_hu	פ מִיַד פ דַּם בִּקֵשׁ	בִּקֵשׁ דַּם פ מִיַד פ	2Sám 4:11; Ez 3:18					egyik_sem
+605	szotar=Thayer|strong=G1799|entry_id=G1799|jelentes_szam=sz12|mezo=forditas_hu	חֵן מָצָא	מָצָא חֵן		1Móz 6:8	barhol			uj
+617	szotar=Thayer|strong=G1538|entry_id=G1538|jelentes_szam=sz4|mezo=forditas_hu	לְאָחִיו אִישׁ	אִישׁ לְאָחִיו	1Móz 26:31; Bír 6:29	1Móz 26:31	idezett			uj
+618	szotar=Thayer|strong=G1538|entry_id=G1538|jelentes_szam=sz4|mezo=forditas_hu	אֶל־רֵעֵהוּ אִישׁ	אִישׁ אֶל־רֵעֵהוּ	Bír 6:29; 1Móz 26:31	Bír 6:29	idezett			uj
+622	szotar=Thayer|strong=G0305|entry_id=G305|jelentes_szam=sz4|mezo=forditas_hu	אֶל־לֵב עָלָה	עָלָה אֶל־לֵב	Jer 3:16					egyik_sem
+625	szotar=Thayer|strong=G1321|entry_id=G1321|jelentes_szam=sz8|mezo=forditas_hu	לְ לִמַּד	לִמַּד לְ	Jób 21:22			5Móz 4:14	barhol	regi
+633	szotar=Thayer|strong=G5043|entry_id=G5043|jelentes_szam=sz4|mezo=forditas_hu	הַנְּבִיאִים בְּנֵי	בְּנֵי הַנְּבִיאִים	2Kir 2:3; 2Kir 2:5	2Kir 2:3	idezett			uj
+646	szotar=Thayer|strong=G5399|entry_id=G5399|jelentes_szam=sz4|mezo=forditas_hu	מִן יָרֵא	יָרֵא מִן	Jer 1:8; Jer 1:17					egyik_sem
+647	szotar=Thayer|strong=G1515|entry_id=G1515|jelentes_szam=sz5|mezo=forditas_hu	לְשָׁלום לֵך	לֵך לְשָׁלום	1Sám 1:17; 1Sám 20:42	1Sám 20:42	idezett			uj
+648	szotar=Thayer|strong=G1515|entry_id=G1515|jelentes_szam=sz5|mezo=forditas_hu	לְך שָׁלום	שָׁלום לְך	Bír 6:23; Dán 10:19	Bír 6:23	idezett	4Móz 6:26	barhol	mindketto_de_idezett_uj
+650	szotar=Thayer|strong=G1515|entry_id=G1515|jelentes_szam=sz7|mezo=forditas_hu	לָכֶם שָׁלום	שָׁלום לָכֶם		1Móz 43:23	barhol	Jer 29:7	barhol	mindketto
+662	szotar=Thayer|strong=G3992|entry_id=G3992|jelentes_szam=sz2|mezo=forditas_hu	פּ בְּיַד שָׁלַח	שָׁלַח בְּיַד פּ	1Sám 16:20; 2Sám 11:14					egyik_sem
+663	szotar=Thayer|strong=G3992|entry_id=G3992|jelentes_szam=sz2|mezo=forditas_hu	לֵאמֹר שָׁלַח	שָׁלַח לֵאמֹר	1Móz 38:25; 2Sám 14:32	Jer 35:15	barhol	2Móz 7:16	barhol	mindketto
+667	szotar=Thayer|strong=G0190|entry_id=G190|jelentes_szam=sz4|mezo=forditas_hu	פְּלֹנִי אַחֲרֵי הָלַך	הָלַך אַחֲרֵי פְּלֹנִי	1Kir 19:21					egyik_sem
+679	szotar=Thayer|strong=G4750|entry_id=G4750|jelentes_szam=sz3|mezo=forditas_hu	דִּבֶּר אֶל־פֶּה פֶּה	פֶּה אֶל־פֶּה דִּבֶּר	4Móz 12:8					egyik_sem
+691	szotar=Thayer|strong=G4383|entry_id=G4383|jelentes_szam=sz4|mezo=forditas_hu	אֵל־פָּנִים פָּנִים	פָּנִים אֵל־פָּנִים		2Móz 33:11	barhol			uj
+692	szotar=Thayer|strong=G4383|entry_id=G4383|jelentes_szam=sz4|mezo=forditas_hu	פ לִפנֵי	לִפנֵי פ						egyik_sem
+696	szotar=Thayer|strong=G4383|entry_id=G4383|jelentes_szam=sz5|mezo=forditas_hu	פָּנִים נָתַן	נָתַן פָּנִים	Zsolt 33:17					egyik_sem
+697	szotar=Thayer|strong=G4383|entry_id=G4383|jelentes_szam=sz5|mezo=forditas_hu	פ מִפְּנֵי	מִפְּנֵי פ						egyik_sem
+700	szotar=Thayer|strong=G4592|entry_id=G4592|jelentes_szam=sz6|mezo=forditas_hu	וּמֹפְתִים אֹתות	אֹתות וּמֹפְתִים		Zsolt 135:9	barhol			uj
+714	szotar=Thayer|strong=G4442|entry_id=G4442|jelentes_szam=sz2|mezo=forditas_hu	מֵאֵשׁ מֻצָּל	מֻצָּל מֵאֵשׁ	Zak 3:2; Ámós 4:11	Zak 3:2	idezett			uj
+742	szotar=Thayer|strong=G4521|entry_id=G4521|jelentes_szam=sz4|mezo=forditas_hu	הַשַּׁבָּת יום	יום הַשַּׁבָּת	2Móz 20:8	2Móz 20:8	idezett			uj
+750	szotar=Thayer|strong=G2068|entry_id=G2068|jelentes_szam=sz4|mezo=forditas_hu	לֶחֶם אָכַל	אָכַל לֶחֶם	1Móz 43:25; 2Móz 2:20	1Móz 31:54	barhol			uj
+751	szotar=Thayer|strong=G2068|entry_id=G2068|jelentes_szam=sz4|mezo=forditas_hu	מִן אָכַל	אָכַל מִן						egyik_sem
+753	szotar=Thayer|strong=G2414|entry_id=G2414|jelentes_szam=sz4|mezo=forditas_hu	מעלה שׁל ירושׁלים	ירושׁלים שׁל מעלה						egyik_sem
+754	szotar=Thayer|strong=G2414|entry_id=G2414|jelentes_szam=sz4|mezo=forditas_hu	מטה שׁל ירושׁלים	ירושׁלים שׁל מטה						egyik_sem
+757	szotar=Thayer|strong=G1577|entry_id=G1577|jelentes_szam=sz8|mezo=forditas_hu	יְהוָה קֲהַל	קֲהַל יְהוָה	4Móz 16:3; 4Móz 20:4	4Móz 16:3	idezett			uj
+771	szotar=Thayer|strong=G3686|entry_id=G3686|jelentes_szam=sz4|mezo=forditas_hu	יְהוָה שֵׁם	שֵׁם יְהוָה		1Móz 4:26	barhol	Jer 19:14	barhol	mindketto
+777	szotar=Thayer|strong=G2980|entry_id=G2980|jelentes_szam=sz7|mezo=forditas_hu	לֵאמֹר יְדַבֵּר	יְדַבֵּר לֵאמֹר						egyik_sem
+778	szotar=Thayer|strong=G2980|entry_id=G2980|jelentes_szam=sz7|mezo=forditas_hu	אֶל דִּבֵּר	דִּבֵּר אֶל	1Móz 27:6; 2Móz 30:11	1Móz 18:27	barhol	2Móz 9:21	barhol	mindketto
+792	szotar=Thayer|strong=G0991|entry_id=G991|jelentes_szam=sz5|mezo=forditas_hu	הַמֶּלֶך פְּנֵי רֹאֵי	רֹאֵי פְּנֵי הַמֶּלֶך	2Kir 25:19; Jer 52:25	2Kir 25:19	idezett			uj
+795	szotar=Thayer|strong=G5342|entry_id=G5342|jelentes_szam=sz10|mezo=forditas_hu	עולָמו סובֵל	סובֵל עולָמו	4Móz 11:14; 4Móz 1:9					egyik_sem
+803	szotar=Thayer|strong=G2590|entry_id=G2590|jelentes_szam=sz3|mezo=forditas_hu	פְּרִי עָשָׂה	עָשָׂה פְּרִי		1Móz 1:11	barhol	1Móz 1:11	barhol	mindketto
+804	szotar=Thayer|strong=G2590|entry_id=G2590|jelentes_szam=sz3|mezo=forditas_hu	בֶּטֶן פְּרִי	פְּרִי בֶּטֶן		1Móz 30:2	barhol			uj
+815	szotar=Thayer|strong=G1056|entry_id=G1056|jelentes_szam=sz2|mezo=forditas_hu	גָּלִיל אֶרֶץ	אֶרֶץ גָּלִיל	Józs 21:32; Józs 20:7					egyik_sem
+819	szotar=Thayer|strong=G0782|entry_id=G782|jelentes_szam=sz3|mezo=forditas_hu	לְך שָׁלום	שָׁלום לְך		Bír 6:23	barhol	4Móz 6:26	barhol	mindketto
+824	szotar=Thayer|strong=G1188|entry_id=G1188|jelentes_szam=sz2|mezo=forditas_hu	פְּ מֵאֵצֶל	מֵאֵצֶל פְּ						egyik_sem
+825	szotar=Thayer|strong=G1188|entry_id=G1188|jelentes_szam=sz2|mezo=forditas_hu	פְּ לִימִין יָשַׁב	יָשַׁב לִימִין פְּ	1Kir 2:19; Zsolt 44:10					egyik_sem
+832	szotar=Thayer|strong=G1344|entry_id=G1344|jelentes_szam=sz3|mezo=forditas_hu	לְבָבִי זִכִּיתִי	זִכִּיתִי לְבָבִי	Zsolt 72:13	Zsolt 73:13	barhol			uj
+842	szotar=Thayer|strong=G4864|entry_id=G4864|jelentes_szam=sz6|mezo=forditas_hu	הַכְּנֶסֶת בֵּית	בֵּית הַכְּנֶסֶת						egyik_sem
+854	szotar=Thayer|strong=G2078|entry_id=G2078|jelentes_szam=sz3|mezo=forditas_hu	הַזֶּה הָעולָם	הָעולָם הַזֶּה						egyik_sem
+864	szotar=Thayer|strong=G3107|entry_id=G3107|jelentes_szam=sz2|mezo=forditas_hu	פְּ אַשְׁרֵי	אַשְׁרֵי פְּ	Zsolt 1:1					egyik_sem
+872	szotar=Thayer|strong=G4991|entry_id=G4991|jelentes_szam=sz3|mezo=forditas_hu	עולָמִים תְּשׁוּעַת	תְּשׁוּעַת עולָמִים	Ézs 45:17	Ézs 45:17	idezett			uj
+873	szotar=Thayer|strong=G4991|entry_id=G4991|jelentes_szam=sz5|mezo=forditas_hu	הַיִשׁוּעָה לַיְהוָה	לַיְהוָה הַיִשׁוּעָה	Zsolt 3:9	Zsolt 3:9	idezett			uj
+876	szotar=Thayer|strong=G1715|entry_id=G1715|jelentes_szam=sz6|mezo=forditas_hu	יְהוָה הואִיל	הואִיל יְהוָה	1Sám 12:22	1Sám 12:22	idezett			uj
+877	szotar=Thayer|strong=G1715|entry_id=G1715|jelentes_szam=sz6|mezo=forditas_hu	יְהוָה קֲדָם רַעֲוָא	רַעֲוָא קֲדָם יְהוָה	1Sám 12:22					egyik_sem
+878	szotar=Thayer|strong=G5401|entry_id=G5401|jelentes_szam=sz4|mezo=forditas_hu	יְהוָה יִרְאַת	יִרְאַת יְהוָה		2Krón 19:9	barhol			uj
+879	szotar=Thayer|strong=G5401|entry_id=G5401|jelentes_szam=sz4|mezo=forditas_hu	אֱלֹהִים יִרְאַת	יִרְאַת אֱלֹהִים		1Móz 20:11	barhol			uj
+880	szotar=Thayer|strong=G0264|entry_id=G264|jelentes_szam=sz4|mezo=forditas_hu	חֲטָאָה חָטָא	חָטָא חֲטָאָה	2Móz 32:30	Sir 1:8	barhol			uj
+894	szotar=Thayer|strong=G5438|entry_id=G5438|jelentes_szam=sz3|mezo=forditas_hu	מִשְׁמָרות שָׁמַר	שָׁמַר מִשְׁמָרות						egyik_sem
+896	szotar=Thayer|strong=G5438|entry_id=G5438|jelentes_szam=sz5|mezo=forditas_hu	כֶּלֶא בֵּית	בֵּית כֶּלֶא		2Kir 17:4	barhol			uj
+897	szotar=Thayer|strong=G5438|entry_id=G5438|jelentes_szam=sz5|mezo=forditas_hu	הַכֶּלֶא בֵּית	בֵּית הַכֶּלֶא		1Kir 22:27	barhol			uj
+906	szotar=Thayer|strong=G3049|entry_id=G3049|jelentes_szam=sz4|mezo=forditas_hu	לְ נֶחֱשַׁב	נֶחֱשַׁב לְ		4Móz 18:27	barhol			uj
+919	szotar=Thayer|strong=G1074|entry_id=G1074|jelentes_szam=sz8|mezo=forditas_hu	דּורִים לְדור	לְדור דּורִים	Ézs 51:8; Zsolt 89:2	Ézs 51:8	idezett			uj
+920	szotar=Thayer|strong=G1074|entry_id=G1074|jelentes_szam=sz8|mezo=forditas_hu	וָדור לְדור	לְדור וָדור	Zsolt 89:2; Ézs 34:17	Ézs 34:17	idezett			uj
+924	szotar=Thayer|strong=G2296|entry_id=G2296|jelentes_szam=sz2|mezo=forditas_hu	פָּנִים נָשָׂא	נָשָׂא פָּנִים	Jób 13:10; Péld 18:5	2Kir 5:1	barhol			uj
+939	szotar=Thayer|strong=G3957|entry_id=G3957|jelentes_szam=sz4|mezo=forditas_hu	הַפֶסַח שָׁחַט	שָׁחַט הַפֶסַח	2Móz 12:21					egyik_sem
+940	szotar=Thayer|strong=G3957|entry_id=G3957|jelentes_szam=sz4|mezo=forditas_hu	הָפֶסַח אָכַל	אָכַל הָפֶסַח	2Krón 30:17					egyik_sem
+948	szotar=Thayer|strong=G2038|entry_id=G2038|jelentes_szam=sz7|mezo=forditas_hu	פֹּעַל פָּעַל	פָּעַל פֹּעַל	Hab 1:5	Hab 1:5	idezett	Hab 1:5	idezett	mindketto
+956	szotar=Thayer|strong=G2425|entry_id=G2425|jelentes_szam=sz3|mezo=forditas_hu	לָכֶם רַב	רַב לָכֶם		4Móz 16:3	barhol			uj
+975	szotar=Thayer|strong=G0758|entry_id=G758|jelentes_szam=sz2|mezo=forditas_hu	הָעולָה שַׂר	שַׂר הָעולָה						egyik_sem
+1000	szotar=Thayer|strong=G1242|entry_id=G1242|jelentes_szam=sz4|mezo=forditas_hu	הַבְּרִית לוּחות	לוּחות הַבְּרִית	3Móz 9:9; 3Móz 9:5					egyik_sem
+1001	szotar=Thayer|strong=G1242|entry_id=G1242|jelentes_szam=sz4|mezo=forditas_hu	הַבְּרִית אֲרון	אֲרון הַבְּרִית	3Móz 10:8; Józs 3:6	Józs 3:6	idezett			uj
+1002	szotar=Thayer|strong=G1242|entry_id=G1242|jelentes_szam=sz4|mezo=forditas_hu	חֲדָשָׁה בְּרִית	בְּרִית חֲדָשָׁה		Jer 31:31	barhol			uj
+1013	szotar=Thayer|strong=G0941|entry_id=G941|jelentes_szam=sz4|mezo=forditas_hu	מִשְׁפָּט נָשָׂא	נָשָׂא מִשְׁפָּט	Mik 7:9					egyik_sem
+1039	szotar=Thayer|strong=G2480|entry_id=G2480|jelentes_szam=sz5|mezo=forditas_hu	יָכֹל לֹא	לֹא יָכֹל	1Móz 32:26	1Móz 45:1	barhol			uj
+1044	szotar=Thayer|strong=G3162|entry_id=G3162|jelentes_szam=sz4|mezo=forditas_hu	חֶרֶב פִּי	פִּי חֶרֶב	1Móz 34:26; Józs 8:24	1Móz 34:26	idezett			uj
+1063	szotar=Thayer|strong=G0228|entry_id=G228|jelentes_szam=sz4|mezo=forditas_hu	אֱמֶת אֱלֹהַי	אֱלֹהַי אֱמֶת	2Krón 15:3	2Krón 15:3	idezett			uj
+1067	szotar=Thayer|strong=G1586|entry_id=G1586|jelentes_szam=sz2|mezo=forditas_hu	בְּ בָּחַר	בָּחַר בְּ	1Sám 16:9; 1Kir 8:16	1Móz 48:22	barhol			uj
+1084	szotar=Thayer|strong=G0473|entry_id=G473|jelentes_szam=sz7|mezo=forditas_hu	אֲשֶׁר תַּחַת	תַּחַת אֲשֶׁר	2Kir 22:17	2Kir 22:17	idezett	1Móz 7:19	barhol	mindketto_de_idezett_uj
+1087	szotar=Thayer|strong=G2106|entry_id=G2106|jelentes_szam=sz4|mezo=forditas_hu	בְּ חָפֵץ	חָפֵץ בְּ	2Sám 22:20; Mal 2:17	2Sám 22:20	idezett	Péld 31:13	barhol	mindketto_de_idezett_uj
+1088	szotar=Thayer|strong=G2106|entry_id=G2106|jelentes_szam=sz4|mezo=forditas_hu	בְּ רָצָה	רָצָה בְּ	Mal 2:17; 2Sám 22:20					egyik_sem
+1093	szotar=Thayer|strong=G3816|entry_id=G3816|jelentes_szam=sz4|mezo=forditas_hu	יְהוָה עֶבֶד	עֶבֶד יְהוָה	Dán 2:16; Dán 1:8	5Móz 34:5	barhol	Ézs 48:20	barhol	mindketto
+1103	szotar=Thayer|strong=G0936|entry_id=G936|jelentes_szam=sz2|mezo=forditas_hu	עַל מָשַׁל	מָשַׁל עַל		Jer 51:46	barhol	Jer 51:46	barhol	mindketto
+1109	szotar=Thayer|strong=G1588|entry_id=G1588|jelentes_szam=sz4|mezo=forditas_hu	יְהוָה בְּחִירֵי	בְּחִירֵי יְהוָה	Ézs 65:9; Ézs 65:15					egyik_sem
+1112	szotar=Thayer|strong=G2836|entry_id=G2836|jelentes_szam=sz6|mezo=forditas_hu	אֵם מִבֶּטֶן	מִבֶּטֶן אֵם	Zsolt 21:11; Zsolt 70:6					egyik_sem
+1113	szotar=Thayer|strong=G2937|entry_id=G2937|jelentes_szam=sz5|mezo=forditas_hu	חֲדָשָׁה בִּרִיָה	בִּרִיָה חֲדָשָׁה						egyik_sem
+1150	szotar=Thayer|strong=G4633|entry_id=G4633|jelentes_szam=sz2|mezo=forditas_hu	דָּוִד אֹהֶל	אֹהֶל דָּוִד	Ézs 16:5	Ézs 16:5	idezett			uj
+1170	szotar=Thayer|strong=G0106|entry_id=G106|jelentes_szam=sz2|mezo=forditas_hu	הַמַּצּות חַג	חַג הַמַּצּות		2Móz 23:15	barhol			uj
+1176	szotar=Thayer|strong=G3142|entry_id=G3142|jelentes_szam=sz5|mezo=forditas_hu	הָעֵדוּת אֹהֶל	אֹהֶל הָעֵדוּת	2Móz 38:26; 3Móz 24:3	2Krón 24:6	barhol			uj
+1178	szotar=Thayer|strong=G3666|entry_id=G3666|jelentes_szam=sz3|mezo=forditas_hu	כְּ נִדְמָה	נִדְמָה כְּ	Ez 32:2					egyik_sem
+1183	szotar=Thayer|strong=G4369|entry_id=G4369|jelentes_szam=sz4|mezo=forditas_hu	לְכָל־חָי מועֵד בֵּית	בֵּית מועֵד לְכָל־חָי	Jób 30:23; Bír 2:1	Jób 30:23	idezett			uj
+1184	szotar=Thayer|strong=G4369|entry_id=G4369|jelentes_szam=sz4|mezo=forditas_hu	לִשְׁלֹחַ וַיֹסֶף	וַיֹסֶף לִשְׁלֹחַ	1Móz 18:29; 1Móz 8:12					egyik_sem
+1186	szotar=Thayer|strong=G5053|entry_id=G5053|jelentes_szam=sz4|mezo=forditas_hu	יוּמָת מות	מות יוּמָת	2Móz 21:12; 2Móz 21:2	2Móz 21:12	idezett			uj
+1200	szotar=Thayer|strong=G4171|entry_id=G4171|jelentes_szam=sz4|mezo=forditas_hu	מִלְחָמָה עָשָׂה	עָשָׂה מִלְחָמָה	1Móz 14:2; 1Móz 20:12	1Kir 12:21	barhol			uj
+1201	szotar=Thayer|strong=G5278|entry_id=G5278|jelentes_szam=sz5|mezo=forditas_hu	לַיְהוָה הוחִיל	הוחִיל לַיְהוָה	Mik 7:7; 2Kir 6:33					egyik_sem
+1202	szotar=Thayer|strong=G5278|entry_id=G5278|jelentes_szam=sz5|mezo=forditas_hu	לַי הִכָּה	הִכָּה לַי	2Kir 6:33; Mik 7:7					egyik_sem
+1206	szotar=Thayer|strong=G0752|entry_id=G752|jelentes_szam=sz2|mezo=forditas_hu	הַכְּנֶסֶת רֹאשׁ	רֹאשׁ הַכְּנֶסֶת						egyik_sem
+1216	szotar=Thayer|strong=G3464|entry_id=G3464|jelentes_szam=sz2|mezo=forditas_hu	טוב שֶׁמֶן	שֶׁמֶן טוב	Péld 27:9; Zsolt 132:2	Préd 7:1	barhol			uj
+1225	szotar=Thayer|strong=G1205|entry_id=G1205|jelentes_szam=sz3|mezo=forditas_hu	אַחֲרַי לְכוּ	לְכוּ אַחֲרַי	2Kir 6:19	2Kir 6:19	idezett			uj
+1230	szotar=Thayer|strong=G1843|entry_id=G1843|jelentes_szam=sz4|mezo=forditas_hu	לְ הודָה	הודָה לְ	Zsolt 29:5; Zsolt 121:4					egyik_sem
+1261	szotar=Thayer|strong=G2976|entry_id=G2976|jelentes_szam=sz2|mezo=forditas_hu	עֶזֶר לֹא	לֹא עֶזֶר		Jób 29:12	barhol			uj
+1268	szotar=Thayer|strong=G3115|entry_id=G3115|jelentes_szam=sz4|mezo=forditas_hu	אַפַּיִם אֶרֶך	אֶרֶך אַפַּיִם	Jer 15:15	2Móz 34:6	barhol			uj
+1270	szotar=Thayer|strong=G3798|entry_id=G3798|jelentes_szam=sz4|mezo=forditas_hu	הָעַרְבַּיִם בֵּין	בֵּין הָעַרְבַּיִם	2Móz 12:6; 2Móz 16:12	2Móz 12:6	idezett			uj
+1274	szotar=Thayer|strong=G4523|entry_id=G4523|jelentes_szam=sz2|mezo=forditas_hu	צָדוק בְּנֵי	בְּנֵי צָדוק	Ez 40:46; Ez 43:19	Ez 40:46	idezett			uj
+1277	szotar=Thayer|strong=G5013|entry_id=G5013|jelentes_szam=sz5|mezo=forditas_hu	נַפְשׁו עִנָּה	עִנָּה נַפְשׁו	3Móz 16:29; 3Móz 16:3					egyik_sem
+1292	szotar=Thayer|strong=G3114|entry_id=G3114|jelentes_szam=sz4|mezo=forditas_hu	אַף הֶאֱרִיך	הֶאֱרִיך אַף	Péld 19:11					egyik_sem
+1295	szotar=Thayer|strong=G4071|entry_id=G4071|jelentes_szam=sz2|mezo=forditas_hu	הַשָׁמַיִם עוף	עוף הַשָׁמַיִם		1Móz 1:26	barhol			uj
+1297	szotar=Thayer|strong=G4286|entry_id=G4286|jelentes_szam=sz3|mezo=forditas_hu	הַפָנִים לֶחֶם	לֶחֶם הַפָנִים	2Móz 35:13; 2Móz 39:18	2Móz 35:13	idezett			uj
+1298	szotar=Thayer|strong=G4286|entry_id=G4286|jelentes_szam=sz3|mezo=forditas_hu	הַמַּעֲרֶכֶת לֶחֶם	לֶחֶם הַמַּעֲרֶכֶת	1Kir 7:48; 2Móz 39:18	1Krón 9:32	barhol			uj
+1308	szotar=Thayer|strong=G1654|entry_id=G1654|jelentes_szam=sz3|mezo=forditas_hu	חֶסֶד עָשָׂה	עָשָׂה חֶסֶד	1Móz 47:29	1Móz 24:12	barhol			uj
+1318	szotar=Thayer|strong=G4066|entry_id=G4066|jelentes_szam=sz2|mezo=forditas_hu	הַיַּרְדֵּן כִּכַּר	כִּכַּר הַיַּרְדֵּן	1Móz 13:10; 1Móz 19:28	1Móz 13:10	idezett			uj
+1330	szotar=Thayer|strong=G5310|entry_id=G5310|jelentes_szam=sz4|mezo=forditas_hu	עֶלְיון אֵל	אֵל עֶלְיון		1Móz 14:18	barhol			uj
+1331	szotar=Thayer|strong=G5310|entry_id=G5310|jelentes_szam=sz4|mezo=forditas_hu	עֶלְיון אֱלֹהִים	אֱלֹהִים עֶלְיון		Zsolt 78:56	barhol			uj
+1332	szotar=Thayer|strong=G5310|entry_id=G5310|jelentes_szam=sz4|mezo=forditas_hu	עֶליון יְהוָה	יְהוָה עֶליון		Zsolt 97:9	barhol			uj
+1337	szotar=Thayer|strong=G0373|entry_id=G373|jelentes_szam=sz2|mezo=forditas_hu	עַל נוּחַ	נוּחַ עַל	Ézs 11:2					egyik_sem
+1339	szotar=Thayer|strong=G0897|entry_id=G897|jelentes_szam=sz2|mezo=forditas_hu	בַּל בָּאב	בָּאב בַּל						egyik_sem
+1342	szotar=Thayer|strong=G1067|entry_id=G1067|jelentes_szam=sz2|mezo=forditas_hu	הִנֹּם גֵּי	גֵּי הִנֹּם	Neh 11:30; Józs 15:8	Józs 15:8	idezett			uj
+1343	szotar=Thayer|strong=G1067|entry_id=G1067|jelentes_szam=sz2|mezo=forditas_hu	בֶּן־הִנֹּם גֵּיא	גֵּיא בֶּן־הִנֹּם	Neh 11:30; Józs 15:8	2Krón 28:3	barhol			uj
+1344	szotar=Thayer|strong=G1067|entry_id=G1067|jelentes_szam=sz2|mezo=forditas_hu	בְּנֵי־הִנֹּם גֵּי	גֵּי בְּנֵי־הִנֹּם	Jer 7:32; 2Krón 28:3					egyik_sem
+1361	szotar=Thayer|strong=G5308|entry_id=G5308|jelentes_szam=sz3|mezo=forditas_hu	נְטוּיָה בִּזְרועַ	בִּזְרועַ נְטוּיָה	2Móz 6:6; 2Móz 5:15	2Móz 6:6	idezett			uj
+1371	szotar=Thayer|strong=G0963|entry_id=G963|jelentes_szam=sz2|mezo=forditas_hu	עֲנִיָּה בֵּית	בֵּית עֲנִיָּה						egyik_sem
+1405	szotar=Thayer|strong=G4540|entry_id=G4540|jelentes_szam=sz3|mezo=forditas_hu	שֹׁמְרון הַר	הַר שֹׁמְרון	Ámós 6:1; 1Kir 16:24	Ámós 6:1	idezett			uj
+1417	szotar=Thayer|strong=G0994|entry_id=G994|jelentes_szam=sz5|mezo=forditas_hu	אֶל זָעַק	זָעַק אֶל	Hós 7:14; 1Krón 5:20	1Sám 7:8	barhol			uj
+1432	szotar=Thayer|strong=G3478|entry_id=G3478|jelentes_szam=sz2|mezo=forditas_hu	נֵצֶר בֶּן	בֶּן נֵצֶר						egyik_sem
+1433	szotar=Thayer|strong=G3687|entry_id=G3687|jelentes_szam=sz3|mezo=forditas_hu	יְהוָה שֵׁם הִזְכִּיר	הִזְכִּיר שֵׁם יְהוָה	Ézs 26:13; Ámós 6:10					egyik_sem
+1435	szotar=Thayer|strong=G3841|entry_id=G3841|jelentes_szam=sz2|mezo=forditas_hu	צְבָאות יְהוָה	יְהוָה צְבָאות		1Sám 1:3	barhol	2Móz 12:41	barhol	mindketto
+1436	szotar=Thayer|strong=G3841|entry_id=G3841|jelentes_szam=sz2|mezo=forditas_hu	צְבָאות אֱלֹהֵי	אֱלֹהֵי צְבָאות		2Sám 5:10	barhol	1Sám 17:45	barhol	mindketto
+1460	szotar=Thayer|strong=G0076|entry_id=G76|jelentes_szam=sz3|mezo=forditas_hu	הָרִאשׁון אָדָם	אָדָם הָרִאשׁון						egyik_sem
+1461	szotar=Thayer|strong=G0076|entry_id=G76|jelentes_szam=sz3|mezo=forditas_hu	הָאַחֲרון אָדָם	אָדָם הָאַחֲרון						egyik_sem
+1462	szotar=Thayer|strong=G0134|entry_id=G134|jelentes_szam=sz2|mezo=forditas_hu	לְ הודָה	הודָה לְ	2Krón 7:3; 1Krón 16:36					egyik_sem
+1463	szotar=Thayer|strong=G0134|entry_id=G134|jelentes_szam=sz2|mezo=forditas_hu	לְ הִלֵּל	הִלֵּל לְ	Jer 20:13; 1Krón 23:5	1Krón 16:4	barhol	1Krón 23:5	idezett	mindketto_de_idezett_regi
+1473	szotar=Thayer|strong=G1072|entry_id=G1072|jelentes_szam=sz4|mezo=forditas_hu	מִן מָלֵא	מָלֵא מִן	2Móz 16:32; Jer 51:34					egyik_sem
+1474	szotar=Thayer|strong=G1137|entry_id=G1137|jelentes_szam=sz3|mezo=forditas_hu	פִּנָּה רֹאשׁ	רֹאשׁ פִּנָּה		Zsolt 118:22	barhol			uj
+1483	szotar=Thayer|strong=G2469|entry_id=G2469|jelentes_szam=sz2|mezo=forditas_hu	קְרִיּות אִישׁ	אִישׁ קְרִיּות						egyik_sem
+1488	szotar=Thayer|strong=G2795|entry_id=G2795|jelentes_szam=sz4|mezo=forditas_hu	רֹאשׁ הֵנִיעַ	הֵנִיעַ רֹאשׁ	Zsolt 21:8; Jób 16:4					egyik_sem
+1515	szotar=Thayer|strong=G5579|entry_id=G5579|jelentes_szam=sz2|mezo=forditas_hu	כָּזָב שֶׁקֶר	שֶׁקֶר כָּזָב		Mik 2:11	barhol			uj
+1520	szotar=Thayer|strong=G0572|entry_id=G572|jelentes_szam=sz2|mezo=forditas_hu	לֵבָב יֹשֶׁר	יֹשֶׁר לֵבָב	1Krón 29:17	1Krón 29:17	idezett			uj
+1522	szotar=Thayer|strong=G0965|entry_id=G965|jelentes_szam=sz2|mezo=forditas_hu	לֶחֶם בֵּית	בֵּית לֶחֶם		1Móz 35:19	barhol	Péld 27:27	barhol	mindketto
+1530	szotar=Thayer|strong=G2293|entry_id=G2293|jelentes_szam=sz2|mezo=forditas_hu	תִּירָא אַל	אַל תִּירָא	1Móz 35:17	1Móz 15:1	barhol			uj
+1536	szotar=Thayer|strong=G3710|entry_id=G3710|jelentes_szam=sz2|mezo=forditas_hu	אַף חָרָה	חָרָה אַף		5Móz 7:4	barhol			uj
+1579	szotar=Thayer|strong=G0954|entry_id=G954|jelentes_szam=sz2|mezo=forditas_hu	זְבוּב בַּעַל	בַּעַל זְבוּב	2Kir 1:2	2Kir 1:2	idezett			uj
+1582	szotar=Thayer|strong=G1303|entry_id=G1303|jelentes_szam=sz6|mezo=forditas_hu	פּ אֶת בֲּרִית כָּרַת	כָּרַת בֲּרִית אֶת פּ						egyik_sem
+1606	szotar=Thayer|strong=G4622|entry_id=G4622|jelentes_szam=sz3|mezo=forditas_hu	דָּוִד עִיר	עִיר דָּוִד		2Sám 5:7	barhol			uj
+1625	szotar=Thayer|strong=G0236|entry_id=G236|jelentes_szam=sz2|mezo=forditas_hu	בְּ הֵמִיר	הֵמִיר בְּ	Zsolt 105:20			Zsolt 46:3	barhol	regi
+1635	szotar=Thayer|strong=G0946|entry_id=G946|jelentes_szam=sz5|mezo=forditas_hu	מְשֹׁמֵם שִׁקּוּץ	שִׁקּוּץ מְשֹׁמֵם	Dán 12:11; Dán 11:31					egyik_sem
+1636	szotar=Thayer|strong=G0946|entry_id=G946|jelentes_szam=sz5|mezo=forditas_hu	שֹׁמֵם שִׁקוּץ	שִׁקוּץ שֹׁמֵם	Dán 9:27; Dán 12:11	Dán 12:11	idezett			uj
+1637	szotar=Thayer|strong=G0946|entry_id=G946|jelentes_szam=sz5|mezo=forditas_hu	מְשֹׁמֵם שִׁקוּצִים	שִׁקוּצִים מְשֹׁמֵם	Dán 9:27; Dán 12:11	Dán 9:27	idezett			uj
+1664	szotar=Thayer|strong=G2859|entry_id=G2859|jelentes_szam=sz3|mezo=forditas_hu	אברהם שׁל בּחיקו	בּחיקו שׁל אברהם						egyik_sem
+1670	szotar=Thayer|strong=G3152|entry_id=G3152|jelentes_szam=sz2|mezo=forditas_hu	הַהֶבֶל אַחֲרֵי יָלַך	יָלַך אַחֲרֵי הַהֶבֶל	Jer 10:3; Jer 2:5					egyik_sem
+1688	szotar=Thayer|strong=G4822|entry_id=G4822|jelentes_szam=sz5|mezo=forditas_hu	בִּינָה הִשְׂכִּיל	הִשְׂכִּיל בִּינָה	3Móz 10:11; 2Móz 4:15					egyik_sem
+1705	szotar=Thayer|strong=G5614|entry_id=G5614|jelentes_szam=sz2|mezo=forditas_hu	נָּא הושִׁיָעה	הושִׁיָעה נָּא		Zsolt 118:25	barhol			uj
+1713	szotar=Thayer|strong=G0378|entry_id=G378|jelentes_szam=sz3|mezo=forditas_hu	מְקום מָלֵא	מָלֵא מְקום						egyik_sem
+1718	szotar=Thayer|strong=G1184|entry_id=G1184|jelentes_szam=sz2|mezo=forditas_hu	רָצון עֵת	עֵת רָצון	Ézs 59:8; Ézs 61:2	Ézs 49:8	barhol			uj
+1719	szotar=Thayer|strong=G1184|entry_id=G1184|jelentes_szam=sz2|mezo=forditas_hu	רָצון שְׁנַת	שְׁנַת רָצון	Ézs 61:2; Ézs 59:8	Ézs 61:2	idezett			uj
+1724	szotar=Thayer|strong=G1424|entry_id=G1424|jelentes_szam=sz2|mezo=forditas_hu	הַשֶּׁמֶשׁ מְבוא	מְבוא הַשֶּׁמֶשׁ	Józs 1:4	Józs 1:4	idezett			uj
+1760	szotar=Thayer|strong=G3875|entry_id=G3875|jelentes_szam=sz5|mezo=forditas_hu	מֵלִיץ מַלְאָך	מַלְאָך מֵלִיץ	Jób 33:23	Jób 33:23	idezett			uj
+1774	szotar=Thayer|strong=G4339|entry_id=G4339|jelentes_szam=sz4|mezo=forditas_hu	הַצֶּדֶק גֵּרֵי	גֵּרֵי הַצֶּדֶק						egyik_sem
+1775	szotar=Thayer|strong=G4339|entry_id=G4339|jelentes_szam=sz4|mezo=forditas_hu	הַשַּׁעַר גֵּרֵי	גֵּרֵי הַשַּׁעַר	2Móz 20:10; 2Móz 5:14					egyik_sem
+1777	szotar=Thayer|strong=G4348|entry_id=G4348|jelentes_szam=sz2|mezo=forditas_hu	נֶגֶף אֶבֶן	אֶבֶן נֶגֶף	Ézs 8:14	Ézs 8:14	idezett			uj
+1782	szotar=Thayer|strong=G4641|entry_id=G4641|jelentes_szam=sz2|mezo=forditas_hu	לֵבָב עָרְלַת	עָרְלַת לֵבָב	Jer 4:4; Ez 3:7	5Móz 10:16	barhol			uj
+1798	szotar=Thayer|strong=G5328|entry_id=G5328|jelentes_szam=sz2|mezo=forditas_hu	מִצְרַיִם מֶלֶך פַּרעֹה	פַּרעֹה מֶלֶך מִצְרַיִם	1Kir 3:1; 1Kir 9:16	1Kir 3:1	idezett			uj
+1801	szotar=Thayer|strong=G5604|entry_id=G5604|jelentes_szam=sz2|mezo=forditas_hu	הַמָּשִׁיחַ חֶבְלֵי	חֶבְלֵי הַמָּשִׁיחַ						egyik_sem
+1802	szotar=Thayer|strong=G5604|entry_id=G5604|jelentes_szam=sz2|mezo=forditas_hu	מָוֶת חֶבְלֵי	חֶבְלֵי מָוֶת		Zsolt 116:3	barhol			uj
+1812	szotar=Thayer|strong=G0647|entry_id=G647|jelentes_szam=sz3|mezo=forditas_hu	כְּרִיתֻת סֵפֶר	סֵפֶר כְּרִיתֻת	Ézs 50:1; Jer 3:8	5Móz 24:1	barhol			uj
+1818	szotar=Thayer|strong=G0918|entry_id=G918|jelentes_szam=sz2|mezo=forditas_hu	תַּלְמַי בַּר	בַּר תַּלְמַי						egyik_sem
+1821	szotar=Thayer|strong=G1078|entry_id=G1078|jelentes_szam=sz3|mezo=forditas_hu	תּולְדות סֵפֶר	סֵפֶר תּולְדות	1Móz 5:1					egyik_sem
+1824	szotar=Thayer|strong=G1445|entry_id=G1445|jelentes_szam=sz2|mezo=forditas_hu	הַנָּהָר עֵבֶר	עֵבֶר הַנָּהָר		Józs 24:2	barhol			uj
+1827	szotar=Thayer|strong=G1636|entry_id=G1636|jelentes_szam=sz3|mezo=forditas_hu	הַזֵּיתִים הַר	הַר הַזֵּיתִים	Zak 14:4	Zak 14:4	idezett			uj
+1833	szotar=Thayer|strong=G2100|entry_id=G2100|jelentes_szam=sz2|mezo=forditas_hu	אֶת־הָאֱלֹהִים הִתְהַלֵּך	הִתְהַלֵּך אֶת־הָאֱלֹהִים	1Móz 5:22; 1Móz 5:1			1Móz 6:9	barhol	regi
+1846	szotar=Thayer|strong=G3966|entry_id=G3966|jelentes_szam=sz2|mezo=forditas_hu	הָאָבות רֹאשׁ	רֹאשׁ הָאָבות	1Krón 24:31					egyik_sem
+1847	szotar=Thayer|strong=G3966|entry_id=G3966|jelentes_szam=sz2|mezo=forditas_hu	שְׁבָטִים שַׂר	שַׂר שְׁבָטִים	1Krón 24:31; 1Krón 27:22					egyik_sem
+1848	szotar=Thayer|strong=G3966|entry_id=G3966|jelentes_szam=sz2|mezo=forditas_hu	הַמֵּאות שַׂר	שַׂר הַמֵּאות	1Krón 27:22; 2Krón 23:20					egyik_sem
+1850	szotar=Thayer|strong=G4009|entry_id=G4009|jelentes_szam=sz3|mezo=forditas_hu	אֶרֶץ אַפְסֵי	אַפְסֵי אֶרֶץ	Zsolt 71:8	5Móz 33:17	barhol			uj
+1854	szotar=Thayer|strong=G4115|entry_id=G4115|jelentes_szam=sz2|mezo=forditas_hu	לֵב הִרְחִב	הִרְחִב לֵב						egyik_sem
+1863	szotar=Thayer|strong=G4723|entry_id=G4723|jelentes_szam=sz2|mezo=forditas_hu	עָקָר עֲקָרָה	עֲקָרָה עָקָר						egyik_sem
+1893	szotar=Thayer|strong=G0903|entry_id=G903|jelentes_szam=sz2|mezo=forditas_hu	עָם בֶּלַע	בֶּלַע עָם						egyik_sem
+1895	szotar=Thayer|strong=G1082|entry_id=G1082|jelentes_szam=sz2|mezo=forditas_hu	כִּנֶּרֶת יָם	יָם כִּנֶּרֶת	4Móz 34:11; Józs 12:3	4Móz 34:11	idezett			uj
+1896	szotar=Thayer|strong=G1082|entry_id=G1082|jelentes_szam=sz2|mezo=forditas_hu	כִּנֲּרות יָם	יָם כִּנֲּרות	4Móz 34:11; Józs 12:3	Józs 12:3	idezett			uj
+1904	szotar=Thayer|strong=G1797|entry_id=G1797|jelentes_szam=sz2|mezo=forditas_hu	חְלומות חָלַם	חָלַם חְלומות	Bír 7:13; 1Móz 37:9					egyik_sem
+1907	szotar=Thayer|strong=G1817|entry_id=G1817|jelentes_szam=sz3|mezo=forditas_hu	זֶרַע הֵקִים	הֵקִים זֶרַע	1Móz 38:8					egyik_sem
+1923	szotar=Thayer|strong=G2216|entry_id=G2216|jelentes_szam=sz2|mezo=forditas_hu	בָּבֶל זְרוּעַ	זְרוּעַ בָּבֶל						egyik_sem
+1939	szotar=Thayer|strong=G2408|entry_id=G2408|jelentes_szam=sz2|mezo=forditas_hu	יָהּ יִרְמֶה	יִרְמֶה יָהּ						egyik_sem
+1959	szotar=Thayer|strong=G3019|entry_id=G3019|jelentes_szam=sz4|mezo=forditas_hu	לֵוִי בְּנֵי	בְּנֵי לֵוִי		1Móz 46:11	barhol			uj
+1978	szotar=Thayer|strong=G3796|entry_id=G3796|jelentes_szam=sz3|mezo=forditas_hu	עֶרֶב עֵת	עֵת עֶרֶב	1Móz 24:11	1Móz 24:11	idezett			uj
+1992	szotar=Thayer|strong=G3965|entry_id=G3965|jelentes_szam=sz4|mezo=forditas_hu	הָאָבות בֵּית	בֵּית הָאָבות		1Krón 7:40	barhol			uj
+2050	szotar=Thayer|strong=G0121|entry_id=G121|jelentes_szam=sz2|mezo=forditas_hu	מִן נָקִי	נָקִי מִן	1Sám 1:8; 4Móz 32:22					egyik_sem
+2055	szotar=Thayer|strong=G0204|entry_id=G204|jelentes_szam=sz2|mezo=forditas_hu	פִּנָּה אֶבֶן	אֶבֶן פִּנָּה	Ézs 28:16					egyik_sem
+2085	szotar=Thayer|strong=G0743|entry_id=G743|jelentes_szam=sz2|mezo=forditas_hu	הָרִאשֹׁנִים הַשָּׂרִים	הַשָּׂרִים הָרִאשֹׁנִים	Dán 10:13; Dán 12:1	Dán 10:13	idezett			uj
+2110	szotar=Thayer|strong=G1084|entry_id=G1084|jelentes_szam=sz2|mezo=forditas_hu	אִשָּׁה יְלוּד	יְלוּד אִשָּׁה	Jób 14:1	Jób 14:1	idezett			uj
+2172	szotar=Thayer|strong=G1967|entry_id=G1967|jelentes_szam=sz2|mezo=forditas_hu	דְּחֻקָּנָא לַחְמָא	לַחְמָא דְּחֻקָּנָא	Péld 30:8					egyik_sem
+2173	szotar=Thayer|strong=G1967|entry_id=G1967|jelentes_szam=sz2|mezo=forditas_hu	חֻקִּי לֶחֶם	לֶחֶם חֻקִּי	Péld 30:8	Péld 30:8	idezett			uj
+2174	szotar=Thayer|strong=G1967|entry_id=G1967|jelentes_szam=sz2|mezo=forditas_hu	לִמְחַר דִי לַחְמָא	לַחְמָא דִי לִמְחַר						egyik_sem
+2245	szotar=Thayer|strong=G3318|entry_id=G3318|jelentes_szam=sz2|mezo=forditas_hu	נַהֲרַיִם אֲרַם	אֲרַם נַהֲרַיִם	1Móz 24:10	1Móz 24:10	idezett			uj
+2269	szotar=Thayer|strong=G3783|entry_id=G3783|jelentes_szam=sz4|mezo=forditas_hu	חובִין שְׁבַק	שְׁבַק חובִין						egyik_sem
+2290	szotar=Thayer|strong=G3975|entry_id=G3975|jelentes_szam=sz2|mezo=forditas_hu	לֵב הַשְׁמֵן	הַשְׁמֵן לֵב	Ézs 6:10	Ézs 6:10	idezett			uj
+2323	szotar=Thayer|strong=G4473|entry_id=G4473|jelentes_szam=sz2|mezo=forditas_hu	הַנִּדָּה מֵי	מֵי הַנִּדָּה	4Móz 19:9; 4Móz 19:4	4Móz 19:21	barhol			uj
+2329	szotar=Thayer|strong=G4519|entry_id=G4519|jelentes_szam=sz2|mezo=forditas_hu	צְבָאות יְהוָה	יְהוָה צְבָאות		1Sám 1:3	barhol	2Móz 12:41	barhol	mindketto
+2337	szotar=Thayer|strong=G4532|entry_id=G4532|jelentes_szam=sz2|mezo=forditas_hu	סֻכּו בְּשָׁלֵם וַיְהִי	וַיְהִי בְּשָׁלֵם סֻכּו	Zsolt 76:3	Zsolt 76:3	idezett			uj
+2347	szotar=Thayer|strong=G4634|entry_id=G4634|jelentes_szam=sz4|mezo=forditas_hu	הַסֻּכּות חַג	חַג הַסֻּכּות	3Móz 16:16; Zak 14:16	Zak 14:16	idezett			uj
+2348	szotar=Thayer|strong=G4634|entry_id=G4634|jelentes_szam=sz4|mezo=forditas_hu	הַאָסִיף חַג	חַג הַאָסִיף	2Móz 34:22; 2Móz 23:16	2Móz 34:22	idezett			uj
+2349	szotar=Thayer|strong=G4644|entry_id=G4644|jelentes_szam=sz2|mezo=forditas_hu	עֹרֶף קְשֵׁה	קְשֵׁה עֹרֶף	2Móz 33:3; 2Móz 33:2	2Móz 33:3	idezett			uj
+2353	szotar=Thayer|strong=G4756|entry_id=G4756|jelentes_szam=sz5|mezo=forditas_hu	הַשָּׁמַיִם צְבָא	צְבָא הַשָּׁמַיִם		5Móz 4:19	barhol			uj
+2397	szotar=Thayer|strong=G5558|entry_id=G5558|jelentes_szam=sz2|mezo=forditas_hu	זָהָב מְצֻפָּה	מְצֻפָּה זָהָב	2Móz 26:32					egyik_sem
+2414	szotar=Thayer|strong=G0133|entry_id=G133|jelentes_szam=sz2|mezo=forditas_hu	הַתּודָה זֶבַח	זֶבַח הַתּודָה	3Móz 7:13	3Móz 7:12	barhol			uj
+2421	szotar=Thayer|strong=G0184|entry_id=G184|jelentes_szam=sz2|mezo=forditas_hu	דְּמָא חֲקָל	חֲקָל דְּמָא						egyik_sem
+2456	szotar=Thayer|strong=G0717|entry_id=G717|jelentes_szam=sz2|mezo=forditas_hu	מְגִדּו עָר	עָר מְגִדּו						egyik_sem
+2481	szotar=Thayer|strong=G0993|entry_id=G993|jelentes_szam=sz2|mezo=forditas_hu	רֶגֶשׁ בֲּנֵי	בֲּנֵי רֶגֶשׁ						egyik_sem
+2488	szotar=Thayer|strong=G1031|entry_id=G1031|jelentes_szam=sz2|mezo=forditas_hu	בִּשְׁנַּיִם חָרַק	חָרַק בִּשְׁנַּיִם	Zsolt 36:12; Zsolt 34:16					egyik_sem
+2489	szotar=Thayer|strong=G1031|entry_id=G1031|jelentes_szam=sz2|mezo=forditas_hu	שִׁנַּיִם חָרַק	חָרַק שִׁנַּיִם	Zsolt 36:12; Zsolt 34:16					egyik_sem
+2533	szotar=Thayer|strong=G1725|entry_id=G1725|jelentes_szam=sz2|mezo=forditas_hu	יְהוָה לִפְנֵי	לִפְנֵי יְהוָה		1Móz 4:16	barhol	1Móz 27:7	barhol	mindketto
+2539	szotar=Thayer|strong=G1906|entry_id=G1906|jelentes_szam=sz5|mezo=forditas_hu	לְ שָׁאַל	שָׁאַל לְ	2Sám 11:7	4Móz 27:21	barhol	1Sám 12:19	barhol	mindketto
+2576	szotar=Thayer|strong=G2659|entry_id=G2659|jelentes_szam=sz5|mezo=forditas_hu	תַּרְדֵּמָה רוּחַ	רוּחַ תַּרְדֵּמָה	Ézs 29:10	Ézs 29:10	idezett			uj
+2577	szotar=Thayer|strong=G2659|entry_id=G2659|jelentes_szam=sz5|mezo=forditas_hu	תַּרְעֵלָה יַיִן	יַיִן תַּרְעֵלָה	Zsolt 59:5	Zsolt 60:5	barhol			uj
+2586	szotar=Thayer|strong=G2785|entry_id=G2785|jelentes_szam=sz2|mezo=forditas_hu	גָּדול דַּג	דַּג גָּדול	Jón 2:1	Jón 2:1	idezett			uj
+2614	szotar=Thayer|strong=G3374|entry_id=G3374|jelentes_szam=sz2|mezo=forditas_hu	שֵׂעָר אַדֶּרֶת	אַדֶּרֶת שֵׂעָר	Zak 13:4; 2Kir 2:13	Zak 13:4	idezett			uj
+2624	szotar=Thayer|strong=G3561|entry_id=G3561|jelentes_szam=sz4|mezo=forditas_hu	חֹדֶשׁ אֶחָד	אֶחָד חֹדֶשׁ	2Móz 40:2; 4Móz 10:10					egyik_sem
+2625	szotar=Thayer|strong=G3561|entry_id=G3561|jelentes_szam=sz4|mezo=forditas_hu	חֹדֶשׁ רֹאשׁ	רֹאשׁ חֹדֶשׁ	2Móz 40:2; 4Móz 10:10					egyik_sem
+2660	szotar=Thayer|strong=G4041|entry_id=G4041|jelentes_szam=sz2|mezo=forditas_hu	סְגֶלָּה עַם	עַם סְגֶלָּה	2Móz 19:5; 2Móz 7:6	5Móz 7:6	barhol			uj
+2676	szotar=Thayer|strong=G4262|entry_id=G4262|jelentes_szam=sz2|mezo=forditas_hu	הַצֹּאן שַׁעַר	שַׁעַר הַצֹּאן	Neh 12:39; Neh 3:32	Neh 12:39	idezett			uj
+2770	szotar=Thayer|strong=G4965|entry_id=G4965|jelentes_szam=sz4|mezo=forditas_hu	סוכר עין	עין סוכר						egyik_sem
+2771	szotar=Thayer|strong=G4965|entry_id=G4965|jelentes_szam=sz4|mezo=forditas_hu	סוכר עין בקעת	בקעת עין סוכר						egyik_sem
+2844	szotar=Thayer|strong=G0962|entry_id=G962|jelentes_szam=sz2|mezo=forditas_hu	עֲבָרָה בֵּית	בֵּית עֲבָרָה						egyik_sem
+2845	szotar=Thayer|strong=G0964|entry_id=G964|jelentes_szam=sz2|mezo=forditas_hu	חֶסְדָּא בֵּית	בֵּית חֶסְדָּא						egyik_sem
+2850	szotar=Thayer|strong=G1399|entry_id=G1399|jelentes_szam=sz5|mezo=forditas_hu	יְהוָה עַבְדֵי	עַבְדֵי יְהוָה		2Kir 9:7	barhol			uj
+2855	szotar=Thayer|strong=G1400|entry_id=G1400|jelentes_szam=sz5|mezo=forditas_hu	יְהוָה עַבְדֵי	עַבְדֵי יְהוָה		2Kir 9:7	barhol			uj
+2859	szotar=Thayer|strong=G3134|entry_id=G3134|jelentes_szam=sz2|mezo=forditas_hu	אֲתָה מָרָנָא	מָרָנָא אֲתָה						egyik_sem
+2877	szotar=Thayer|strong=G5516|entry_id=G5516|jelentes_szam=sz2|mezo=forditas_hu	קסר נרון	נרון קסר						egyik_sem
+2897	szotar=Thayer|strong=G2983|entry_id=G2983|jelentes_szam=sz13|mezo=forditas_hu	פָּנִים נָשָׂא	נָשָׂא פָּנִים		2Kir 5:1	barhol			uj
+2915	szotar=Thayer|strong=G0444|entry_id=G444|jelentes_szam=sz16|mezo=forditas_hu	סָרִיס אִישׁ	אִישׁ סָרִיס	Jer 38:7; 3Móz 21:9	Jer 38:7	idezett			uj
+2916	szotar=Thayer|strong=G0444|entry_id=G444|jelentes_szam=sz16|mezo=forditas_hu	כֹּהֵן אִישׁ	אִישׁ כֹּהֵן	Jer 38:7; 3Móz 21:9	3Móz 21:9	idezett			uj
+2921	szotar=Thayer|strong=G1135|entry_id=G1135|jelentes_szam=sz4|mezo=forditas_hu	אָב אֵשֶׁת	אֵשֶׁת אָב	3Móz 18:8					egyik_sem
+2928	szotar=Thayer|strong=G2198|entry_id=G2198|jelentes_szam=sz8|mezo=forditas_hu	חַיִּים מַיִם	מַיִם חַיִּים	1Móz 26:19; 3Móz 14:5	1Móz 26:19	idezett			uj
+2938	szotar=Thayer|strong=G3326|entry_id=G3326|jelentes_szam=sz11|mezo=forditas_hu	פ עִם נִלְחַם	נִלְחַם עִם פ	1Sám 17:33; 1Kir 12:24					egyik_sem
