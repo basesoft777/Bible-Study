@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-23",
-   "commit": "e2aaf1d72"
+   "commit": "b16abe0f5"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -6855,6 +6855,26 @@
      "🟢"
     ],
     "sor": 1174
+   },
+   {
+    "id": "DT1251",
+    "feladat": "F75 TM1.2: az 1Móz 14 tanulmány javításának két technikai kérdése",
+    "kerdes": "A 14:22 kulcsszavának melyik héber alakja kerüljön a tanulmányba (a brief jód nélkül írja, a TAHOT jóddal), és mi legyen a vitatott pont zárómondatával, ha a krisztofánia-olvasat a DT1243 szerint kimarad.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1181
+   },
+   {
+    "id": "DT1252",
+    "feladat": "F241: átmeneti kötelező session-csere 500 ezer tokennél, készenléti utóddal",
+    "kerdes": "A 300 ezres jelzés nem kényszerít, a kapitány a határ fölött tovább dolgozott; hook sessiont nem tud indítani, a `start_session`-t az app távoli vezérlésnél és automatikus körben elutasítja.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1182
    }
   ],
   "javasolt": [],

@@ -2,7 +2,7 @@ Modell: `claude-opus-5-6`. F75 TM1.2, a 2. menet: `genezis/1Moz_14_bovitett.md` 
 
 **Mért lelet:** 5 lelet, ebből 4 javítva, 1 (a Sod) a szerkesztő döntése szerint megmaradt, a javítókörben két helyen igazítva; a tanítói nevekre, az „Alkalmazás és tanítványság”-ra és a „képviselő nem azonosítva”-ra a verziósorokon kívül 0 találat.
 
-*Brief: `naplok/F75_MENET_BRIEF.md`; terv: `naplok/F75_TERV_2026-12-23.md`; irányítás: `naplok/F75_IRANYITAS.md`. Ág: `claude/determined-allen-4yvfe6` (a környezet adta). A sorszámok a javítás előtti állapoté (`bca25fbc6`). Döntés: DT-F75h.*
+*Brief: `naplok/F75_MENET_BRIEF.md`; terv: `naplok/F75_TERV_2026-12-23.md`; irányítás: `naplok/F75_IRANYITAS.md`. Ág: `claude/determined-allen-4yvfe6` (a környezet adta). A sorszámok a javítás előtti állapoté (`bca25fbc6`). Döntés: DT1251.*
 
 ## A leletek
 
