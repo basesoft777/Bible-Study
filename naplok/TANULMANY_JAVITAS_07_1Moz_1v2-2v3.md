@@ -58,6 +58,13 @@ A *celem* jelentés szerinti csoportosítása `manual`, a BDB szócikke alapján
 1. **4. pont, a Kol 1:15 kiegészítése:** az Ef 4:24 kikerült az *eikón* igehelyei közül (a versben a szó nem áll); a „mind a négy” helyett „mind a három”; a 23 szó-előfordulás mellett a 20 igehely is áll, a lekérdezés sorával.
 2. **7. pont, szótábla:** a *celem* sorában „5 idézet” helyett „4 idézet” (Kol 1:15, 3:10; 2Kor 3:18; 1Kor 11:7); a *ruach* értéke 377 helyett 378 szó, 348 igehely, a lekérdezés sorával.
 
+## Javítókör (az ellenőr 1. köre után, a kapitány besorolása, 2026-12-23)
+
+1. **Peshat:** a *demút* az 1:26-hoz kötve; az átírt mondat az 1:27-nek tulajdonította, ahol nem áll. A mondat az ellenőr javaslata szerint.
+2. **4. pont, „Ismétlődő motívum korábbi tanulmányodból”:** „a itt” helyett „az itt”.
+3. **2. pont, a *celem* 3. jelentése:** „study/napló” helyett „tanulmány/napló”.
+4. **v7 verziósor:** *rúach* helyett *ruach*; megnevezi az 5:3 és a 9:6 besorolását és az `ANTROP-003`-at.
+
 ## Észrevett, nem javított
 
 - Az Ef 4:24 mint *eikón*-hely a v4 verziósorban (történet, változatlan), a kereszthivatkozás-naplóban és a motívumnaplóban is áll; ezeket ez a menet nem írja, a kapitány a TZ1 listájára veszi.

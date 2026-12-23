@@ -3,8 +3,9 @@
 *v7 — 2026-12-23 (F75, 7. menet: az Isten képmásáról szóló lexikai érv javított számokkal, a projekt
 olvasataként jelölve, a királyszobor-párhuzam Middletonnál megnevezve [DT1242]; a *bará* igéről szóló
 állítás igetörzsre szűkítve [DT1241]; a *tohú vavohú* elavult naplójegyzete a mai állapotra cserélve
-[TEREMT-002]; az Ef 4:24 kikerült az *eikón* szó igehelyei közül, mert ott a szó nem áll; a *rúach*
-előfordulásszáma javítva; az „Alkalmazás és tanítványság” rész a nevesített tanítókkal együtt kikerült.)*
+[TEREMT-002]; az Ef 4:24 kikerült az *eikón* szó igehelyei közül, mert ott a szó nem áll; a *ruach*
+előfordulásszáma javítva; a *celem* 5:3 és 9:6 helye a BDB szerint besorolva; az Isten képmása
+motívum a mai azonosítójával áll [ANTROP-003]; az „Alkalmazás és tanítványság” rész a nevesített tanítókkal együtt kikerült.)*
 
 *v6 — 2026.09.04 (Retroaktív 2/f-audit [protokoll v5] elvégezve: a
 תֹהוּ וָבֹהוּ [H8414/H0922] szópár teljes körű együttes-előfordulás
@@ -145,7 +146,7 @@ az ember" — héberül *becelem jithallech-ísh*, "látszatban/képmásban jár
 ember") és **Zsolt 73:20** ("Uram, ha felserkensz, semmivé teszed képüket
 [*calmám*]") —, mindkét esetben az emberi élet mulandóságát, üresség-jellegét
 hangsúlyozva, nem méltóságát. Módszertanilag fontos: ezt a két előfordulást a
-study/napló korábban soha nem idézte — a Strong-szám *teljes, szűretlen*
+tanulmány/napló korábban soha nem idézte — a Strong-szám *teljes, szűretlen*
 előfordulás-listázásával kerültek elő (l. napló 7. szakasza). **Ez a
 szóhasználat feltehetően tudatos, ellentétes irányú visszhangja az 1Móz
 1:26-27 pozitív állításának**: ugyanaz a szó, amely itt Isten dicsőségét
@@ -200,7 +201,7 @@ sorolja.
 
 ### Peshat (Szó szerinti)
 
-A formátlan, sötét, vízzel borított kezdőállapot (1:2) fölött Isten Szelleme (*ruach elohím*) lebeg — ez a nyitókép feszültséget teremt, amit a következő hat nap old fel. Isten szava (*vajjómer*) strukturáló erő: az első három napon **tereket** választ szét (fény/sötétség, ég/víz, szárazföld/tenger), a következő háromban ugyanezeket a tereket **betölti** (világítók, vízi/égi lények, szárazföldi lények, ember). Minden napot lezár a refrén ("és látá Isten, hogy jó"), a hatodikat pedig a fokozott "felette igen jó" (*tov meód*, 1:31). Az ember teremtése (1:26-27) kiemelt helyet kap: az 1:26 "alkossunk" (*aszá*) igéje után az 1:27 háromszor is a "teremtés" (*bará*) igéjével írja le, Isten *képére* (*celem*) és *hasonlatosságára* (*demút*), férfiként és nőként egyaránt, uralom-megbízással (1:28). A hetedik napon (2:1-3) Isten megpihen, megáldja és megszenteli a napot — nem munka hiányában, hanem a befejezett mű ünnepléseként.
+A formátlan, sötét, vízzel borított kezdőállapot (1:2) fölött Isten Szelleme (*ruach elohím*) lebeg — ez a nyitókép feszültséget teremt, amit a következő hat nap old fel. Isten szava (*vajjómer*) strukturáló erő: az első három napon **tereket** választ szét (fény/sötétség, ég/víz, szárazföld/tenger), a következő háromban ugyanezeket a tereket **betölti** (világítók, vízi/égi lények, szárazföldi lények, ember). Minden napot lezár a refrén ("és látá Isten, hogy jó"), a hatodikat pedig a fokozott "felette igen jó" (*tov meód*, 1:31). Az ember teremtése (1:26-27) kiemelt helyet kap: a szöveg az 1:26-ban az "alkossunk" (*aszá*), az 1:27-ben háromszor is a "teremteni" (*bará*) igét használja; az ember Isten *képére* (*celem*) és *hasonlatosságára* (*demút*, 1:26) lesz, férfiként és nőként egyaránt, uralom-megbízással (1:28). A hetedik napon (2:1-3) Isten megpihen, megáldja és megszenteli a napot — nem munka hiányában, hanem a befejezett mű ünnepléseként.
 
 ### Remez (Utalás)
 
@@ -293,7 +294,7 @@ A hetedik napi nyugalom (2:2-3) — amelyet Isten maga tart, nem fáradtságból
 
 *Összegzés:* Ezek az igehelyek együtt mutatják, hogy a teremtéshét nem lezárt, múltbeli esemény, hanem folyamatosan ható valóság: Isten Szelleme ma is megújít (Zsolt 104:30), a teremtő fény ma is bevilágít (2Kor 4:6), az emberi méltóság ma is uralom-megbízásban gyökerezik (Zsolt 8, Mt 19:4; a projekt olvasata, lásd Drash, Vitatott pont 2), a hetedik napi nyugalom ma is eszkatologikus ígéretként szól (Zsid 4:4, 9-11), és az ember Isten-képmás státusza Krisztusban éri el végső, tiszta formáját, a hívőkben pedig folyamatos megújulásként munkálkodik (Kol 1:15, 2Kor 3:18).
 
-**Ismétlődő motívum korábbi tanulmányodból:** az "ige mint megtestesült Logosz" motívum (Ján 1:1,14 ⇒ Zsid 4:12; Kol 1:16-17 ⇒ 1Móz 1:1) rokon a itt bemutatott "Isten képmása" motívummal (Kol 1:15) — mindkettő Krisztust a teremtő/kinyilatkoztató Isten végső, személyes megnyilvánulásaként azonosítja; a *celem*/*eikón* (képmás) motívum a motívumnaplóban önálló tétel (`ANTROP-003`).
+**Ismétlődő motívum korábbi tanulmányodból:** az "ige mint megtestesült Logosz" motívum (Ján 1:1,14 ⇒ Zsid 4:12; Kol 1:16-17 ⇒ 1Móz 1:1) rokon az itt bemutatott "Isten képmása" motívummal (Kol 1:15) — mindkettő Krisztust a teremtő/kinyilatkoztató Isten végső, személyes megnyilvánulásaként azonosítja; a *celem*/*eikón* (képmás) motívum a motívumnaplóban önálló tétel (`ANTROP-003`).
 
 📎 Bővebben, önálló tematikus feldolgozásban: `Tehom_tematikus.md` (a *tehóm*/ábüσσος — mélység motívuma — az 1:2-ben dokumentált teremtés-előtti mélységet a teljes genezisi/Tóra-szintű ívbe és a görög ábüσσος-kiterjesztésbe helyezve, egyetlen fájlban tárgyalja; a hádész/seól önálló motívumhoz l. `Hadesz_Seol_tematikus.md`).
 
