@@ -58,10 +58,15 @@ def angol_ablak(K, en, hu, p, kor=150):
 def rogzitett_lista():
     """A lista a minta rögzítésekori osztályokkal: a kapitányi döntés 5. óta a `nem_eldontheto` 6 hely `jel` („[…]”),
     a `kulcs.tsv`-be rögzített mintában pótlásként szerepel; itt a pótlás alakja áll vissza a `be_jelzo.tsv`-ből."""
-    lista = V.tsv_olvas(os.path.join(ITT, 'valtozaslista.tsv'))
+    lista = [r for r in V.tsv_olvas(os.path.join(ITT, 'valtozaslista.tsv'))
+             if r['osztaly'] != 'sofista']                  # a minta rögzítése után felvett sorok
     jelolt = {'b78:%s jelzo' % r['b78_sor']: r['jelolt']
               for r in V.tsv_olvas(os.path.join(ITT, 'be_jelzo.tsv')) if r['dontes'] == 'javasolt'}
+    alak = {'thayer_forras_javitas %s#%s' % (r['strong'], r['sorszam']): r['javitott_alak']
+            for r in V.tsv_olvas(os.path.join(V.GYOKER, 'adat', 'thayer_forras_javitas.tsv')) if r['allapot'] == 'javitva'}
     for r in lista:
+        if r['osztaly'] == 'beszuras':            # a minta a beszúrás szóköz nélküli alakjával készült
+            r['uj'] = r['regi'] + alak[r['eredet']]
         if r['osztaly'] != 'jel' or not r['ok'].startswith('nem dönthető el'):
             continue
         hely = jelolt[r['eredet']]
