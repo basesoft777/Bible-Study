@@ -3367,8 +3367,6 @@ def test_za3_osztalyok():
             ('5:6a 7:9', '5:6b 7:8', 'igehely', 'ATEMELT::igehely ;; ' + SEF + 'Ex 7:8', 'atemelt_igazolas'),
             ('Psalm Gen 7:8', 'Psa 7:8', 'hivatkozas', 'ATEMELT::hivatkozas ;; ' + SEF + '\u03c8 7:8', 'atemelt_igazolas'),
             ('Psalm Gen 7:8', 'Psa 7:8', 'hivatkozas', 'ATEMELT::hivatkozas ;; ' + SEF + 'Arabic \u03c8 7:8 vege', 'atemelt_igazolas'),
-            ('7:8 vege tobb Hos 5:6; 7:9', '7:8 vege tobb Hos 7:8', 'igehely',                      # más hely idézete
-             'ATEMELT::igehely ;; ' + SEF + 'Arabic 7:8 vege', 'atemelt_igazolas'),
             # a megtartott osztály sora mást is változtat
             (rend[0] + ' 5:7', rend[1] + ' 5:6', 'heber_sorrend', 'ATEMELT::szorend', 'atemelt_igazolas'),
             (rend[0] + ' Hos', rend[1] + ' Joel', 'heber_sorrend', 'ATEMELT::szorend', 'atemelt_igazolas'),
@@ -3381,6 +3379,11 @@ def test_za3_osztalyok():
             rend + ('heber_sorrend', SEF + PES + ' ;; ATEMELT::szorend', 'alak_hibas')):
         kapott = _at_itel(regi, uj, ok, tanuk)
         assert kapott == vart, (regi, uj, ok, tanuk, kapott, vart)
+    for regi, uj, idezet, c in (                                # más hely, ill. szóhatár nélkül illő idézet sem igazol törlést
+            ('5:6; 7:9', '7:8', 'Arabic 7:8 vege', 'Arabic 7:8 vege tobb Hos 7:8 Amos'),
+            ('Gen Ex 7:9', 'Ex 7:8', 'Lev Ex 7:8 vege', 'Ex 7:8 vege, Lev Ex 7:8 vege'),
+            ('5:6; 7:9', '7:8', 'Gen 17:8 vege 7:8', 'Gen 1 7:8 vege')):
+        assert 'idézet nem igazolja' in (M.igazolas_hianya(regi, uj, [('a.json', idezet)], c) or ''), (regi, uj, idezet)
 
 
 def test_za4_sema_engedely():
