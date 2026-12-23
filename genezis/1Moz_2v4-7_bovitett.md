@@ -1,5 +1,9 @@
 # 1Móz 2:4-7 — Bővített PaRDeS tanulmány
 
+*v5 — 2026-12-23 (F75, 11. menet: a Sod görög kontrasztja levezetést
+kapott a Peshatból és a 2. pont megjegyzéséből, az utolsó Ádámra mutató
+olvasat pedig feltételes alakot; a párja a 4. szakaszban ehhez igazítva;
+az Alkalmazás és tanítványság rész a nevesített tanítókkal együtt kivéve)*
 *v4 — 2026.09.03 (Pontosítás a 7. szakaszban: a נֶפֶשׁ←נָפַשׁ [H5314]
 származtatás Strong-only állítás, a BDB nem erősíti meg expliciten —
 a "←" jelölés félrevezető volt, javítva)*
@@ -79,7 +83,9 @@ A 2:4 "toldot"-formulája lezárja az első teremtéstörténetet, és megnyitja
 - **Lexikai megerősítés (BDB):** a *nefes* (H5315) BDB szócikke önmagában is "lélegző lény/létező"-ként (*"that which breathes, the breathing substance or being"*) definiálja a szót — ez tartalmilag Walton érvét támasztja alá: a *nefesh* alapjelentése a lélegzés/életanimáció, nem egy kizárólag emberi minőség.
 
 ### Sod (Titok)
-A *nefes chajjá* — "élő lélek" — kifejezés, amelyet a Septuaginta ψυχὴν ζῶσαν-nak (*pszükhén zószan*) fordít, előrevetíti azt a páli kontrasztot, amely az első Ádámot (*pszükhé*, földi élet) az utolsó Ádámmal, a feltámadt Krisztussal (*pneuma zóopoiun*, megelevenítő szellem) állítja szembe. Ez a következtetés közvetlenül a szöveg saját szóhasználatából és annak újszövetségi idézéséből fakad, nem önkényes ráépítés.
+A Peshat szerint az ember a por és az isteni lehelet találkozásában maga vált élő lélekké (*nefes chajjá*). Ezt a kifejezést a Septuaginta ψυχὴν ζῶσαν-nak (*pszükhén zószan*) fordítja (lásd a 2. pont megjegyzését), és Pál az 1Kor 15:45-ben ezekkel a szavakkal beszél az első Ádámról. Ha az 1Móz 2:7-et Pál idézete felől olvassuk, akkor az első Ádám (*pszükhé*, földi élet) az utolsó Ádámra, a feltámadt Krisztusra mutat előre, aki megelevenítő szellem (*pneuma zóopoiun*). Az 1Móz 2:7 az utolsó Ádámról maga nem beszél, a szembeállítás Pálé, ezért az olvasat a feltétellel együtt érvényes.
+
+【NAPLO: a görög kifejezés az 1Móz 2:7 LXX-szövegében és az 1Kor 15:45-ben lekérdezve: scope=range:1Móz 2:7 | forras=LXX_OS/genesis.tsv+TAGNT_kivonat.tsv | n=25 | ts=2026-12-23T17:10Z; scope=TAHOT-teljes+TAGNT-teljes | forras=TAGNT_kivonat.tsv+TAHOT_kivonat.tsv | strong=G5590+G2198 | n=4 | ts=2026-12-23T17:10Z】
 
 ---
 
@@ -109,9 +115,9 @@ A *nefes chajjá* — "élő lélek" — kifejezés, amelyet a Septuaginta ψυ�
 
 **Sod** — [az első Ádám (*nefes*) és az utolsó Ádám (*pneuma*) kontrasztja]
 
-> 🔗 ⇒ **1Kor 15:45** *(beteljesedés)*
+> 🔗 ⇒ **1Kor 15:45** *(beteljesedés, feltételes: lásd a Sod feltételét)*
 > *"Így is van megírva: Lőn az első ember, Ádám, élő lélekké; az utolsó Ádám megelevenítő szellemmé."* **(kulcsszó: élő lélek — görögül *pszükhén zószan*, LXX-fordítása az 1Móz 2:7 *nefes chajjá* kifejezésnek)**
-> Pál szó szerint idézi 1Móz 2:7 görög fordítását, majd szembeállítja Krisztussal, aki nem csupán élő lélekké, hanem **megelevenítő szellemmé** lett — ez a kontraszt magából a teremtéstörténet szóhasználatából bomlik ki.
+> Pál szó szerint átveszi 1Móz 2:7 görög fordításának „élő lélek” kifejezését, majd az első Ádámot szembeállítja Krisztussal, aki nem csupán élő lélekké, hanem **megelevenítő szellemmé** lett — a kontraszt első fele a teremtéstörténet szóhasználata, a második Pálé.
 
 *Összegzés:* Ezek az igehelyek együtt mutatják, hogy 1Móz 2:7 nem elszigetelt antropológiai adat, hanem olyan alapszöveg, amelyre a bölcsességi irodalom (Jób, Zsoltárok) az emberi esendőségre emlékeztetve, Pál pedig a feltámadás reménységére mutatva épít tovább.
 
@@ -138,19 +144,6 @@ A *Bereshit Rabbá* (14:8) és a Talmud (Szanhedrin 38a) hagyománya szerint Ist
 **Történelmi és kulturális kontextus** *(konkrét, célzott)* — Az ókori közel-keleti teremtésmítoszok (pl. az Atrahaszisz-eposz, ahol az embert agyagból és egy leölt isten véréből/húsából gyúrják össze, hogy a többi isten helyett robotoljon) éles kontrasztban állnak 1Móz 2:7-tel: itt nincs leölt istenség, nincs rabszolgamunka-motívum — az ember por és *Isten saját lehelete* által nyeri létét, közvetlen, személyes isteni cselekedet eredményeként.
 
 **Vitatott pontok jelzése** — lásd fent (Wenham vs. Walton a *nismat chajjim* egyediségéről).
-
-**Alkalmazás és tanítványság**
-1. *Mit jelent ez a mai hívő mindennapi életében?* Az ember méltósága nem a teljesítményéből, hanem Isten közvetlen, személyes alkotó cselekedetéből fakad — ez alapozza meg az önértékelést a teljesítmény-kényszer helyett.
-2. *Milyen konkrét lépést von maga után?* Tudatos emlékezés a saját eredetre: sem lekicsinylés (csak por), sem önistenítés (csak Isten leheletéből él) — hanem a kettő együtt tartása alázatban és méltóságban.
-3. *Milyen érzelmi-lelki ellenállás merülhet fel?* A kísértés, hogy az ember vagy kizárólag a saját "porszerűségét" (értéktelenségét), vagy kizárólag az isteni lehelet miatti "istenszerűségét" hangsúlyozza túl — a szöveg válasza a kettő egyidejű, feszültségben tartott igenlése.
-
-**Nevesített tanítói szemszög** *(explicit kérésre, a jóváhagyott tanítói körből)*
-
-*Kiemelt motívumok:* (1) por + formálás (*jacar*/*afar*) — ember mint Isten kézzel-alkotása; (2) *nismat chajjim* — élet lehelete mint életforrás; (3) *nefes chajjá* → 1Kor 15:45 kontraszt (első Ádám/utolsó Ádám, *pszükhé*/*pneuma*).
-
-- **Derek Prince** — több prédikációjában is kifejezetten 1Móz 2:7-ből indul ki: a por/agyag ("lentről") és az isteni lehelet ("fentről") egyesülése hozza létre az "élő lelket", amit ő "totál embernek" nevez (szellem-lélek-test). Kifejezetten összeköti 1Móz 2:7-et 1Thessz 5:23-mal és **1Kor 15:45-tel** is, és a *jacar* ("formálni") szót a fazekas-képpel szemlélteti: "olyan, mint egy fazekas, aki agyagot formál." *(Forrás: "The Triune Nature of Man" tanítás-összefoglaló; "Functions of Spirit, Soul and Body" és "Come, Creator Spirit" prédikációk, derekprince.com)*
-- **Kenneth Hagin** — a *Man on Three Dimensions* (a *Spirit, Soul and Body* sorozat 1. kötete) tanítja a szellem-lélek-test hármas természetét, és kijelenti, hogy Ádám a bűneset előtt "szellemi lény volt" — de ez a tanítás a fellelhető forrásokban elsősorban 1Thessz 5:23-ra és újszövetségi szövegekre épül. **Nem található megbízható forrás arra, hogy Hagin kifejezetten 1Móz 2:7 por/lehelet-nyelvezetét fejtegetné — ez a hiány jelzésre kerül, nincs pótolva.**
-- **Charles Capps** — **nem található** megbízható, elsődleges forrás arra, hogy kifejezetten 1Móz 2:7 por/formálás/lehelet szövegét fejtegetné. A hiány itt is nyíltan jelezve, pótlás nélkül.
 
 ---
 
