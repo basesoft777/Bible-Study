@@ -215,11 +215,25 @@ def kozos(kornyezet, idezet, kihagy=()):
     return ki
 
 
-def cimszo(idezo, st, fajl):
-    for _r, (f, e) in idezo.sef.cikkek(st).items():
+def cimszo(idezo, st, fajl, idezet=''):
+    """A fájl azon bejegyzésének címszava, amelyben az idézet áll (egy fájl több bejegyzést hordoz)."""
+    def szoveg(o):
+        if isinstance(o, str):
+            yield o
+        elif isinstance(o, dict):
+            for x in o.values():
+                yield from szoveg(x)
+        elif isinstance(o, list):
+            for x in o:
+                yield from szoveg(x)
+    elso = None
+    for _r, (f, e) in sorted(idezo.sef.cikkek(st).items(), key=lambda x: str(x[0])):
         if f == fajl:
-            return e.get('headword', '?')
-    return None
+            elso = elso or e.get('headword', '?')
+            t = ' '.join(re.sub(r'<[^>]+>', '', x) for x in szoveg(e))
+            if idezet and ''.join(idezet.split()) in ''.join(t.split()):
+                return e.get('headword', '?')
+    return None if idezet else elso
 
 
 def tanuk(L, idezo, v, st, ref, tahot_vers, vaz, kornyezet=''):
@@ -280,7 +294,7 @@ def hely_szoveg(idezo, st, meta, fajta, nyers_t, rs, regi, tanu, nyers, regi_np)
     for t in tanu:
         nev, hely, _i, idezet = t.split('::', 3)
         if nev == 'SEFARIA_BDB':
-            c = cimszo(idezo, st, hely)
+            c = cimszo(idezo, st, hely, idezet)
             if c is None and st in MAS_CIKK:       # kézzel ellenőrzött eset: a Sefaria-keresés nem rendel hozzá fájlt
                 with open(os.path.join(os.environ['PARDES_TANU_BDB'], hely), encoding='utf-8') as f:
                     fej = [e['headword'] for e in json.load(f) if e.get('parent_lexicon') == 'BDB Dictionary']
@@ -297,9 +311,8 @@ def hely_szoveg(idezo, st, meta, fajta, nyers_t, rs, regi, tanu, nyers, regi_np)
             reszek.append('TAHOT %s: „%s” %s' % (hely, idezet, 'a sorban idézett alak (a %s sor utaló bejegyzése)' % st
                           if st in IDEZETT_ALAK else 'a %s szócikk szava (a versben a %s Strong-szám)' % (st, st)))
     if fajta in ('ket_konyv', 'konyvcsere'):
-        fej = [e.get('headword') for _r, (_f, e) in sorted(idezo.sef.cikkek(st).items(), key=lambda x: str(x[0]))]
-        reszek.insert(0, 'a %s%s gondozott nyers cellája, a hely: „%s”'
-                      % (st, ' („%s”)' % fej[0] if fej else '', ' '.join(nyers_t[max(rs - 45, 0):rs + len(regi) + 15].split())))
+        reszek.insert(0, 'a %s gondozott nyers cellája, a hely: „%s”'
+                      % (st, ' '.join(nyers_t[max(rs - 45, 0):rs + len(regi) + 15].split())))
     if hu_kornyezet:
         reszek.append('az angol pár a sz%s szakasz jelhelye (%s); a magyar jel ugyanez a hely: „%s”'
                       % (sz, meta['azon'][4:], hu_kornyezet))

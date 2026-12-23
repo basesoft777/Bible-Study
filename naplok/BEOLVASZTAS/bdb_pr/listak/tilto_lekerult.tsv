@@ -1,23 +1,25 @@
 # A tiltólistáról lekerült sorok: a helyen két tanús harmadik alak áll (F241-KI23.9).
-strong	nyelv	tiltott_regi	tiltott_uj	ok
-H0047	angol	angels Psalm	angels 	engedélyezett törlés áll a helyen (kettozott_konyv); korábbi ok: saját igazolás nélkül
-H0689	angol	Amos Deut 8:8 see	Amos  8:8 see	engedélyezett törlés áll a helyen (ket_konyv); korábbi ok: saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)
-H1310	angol	Joel 1Sam 4:13,	Joel  4:13,	engedélyezett törlés áll a helyen (ket_konyv); korábbi ok: saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)
-H2505	angol	Joel 1Chr 4:2;	Joel  4:2;	engedélyezett törlés áll a helyen (ket_konyv); korábbi ok: saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)
-H2898	angol	saints Psalm	saints 	engedélyezett törlés áll a helyen (kettozott_konyv); korábbi ok: saját igazolás nélkül
-H3467	angol	not Psalm	not 	engedélyezett törlés áll a helyen (kettozott_konyv); korábbi ok: saját igazolás nélkül
-H3491	angol	Job Job 41:21 see	Job  41:21 see	engedélyezett törlés áll a helyen (kettozott_konyv); korábbi ok: saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)
-H4649	angol	Isa 1Chr 16:4 see	Isa  16:4 see	engedélyezett törlés áll a helyen (ket_konyv); korábbi ok: saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)
-H5307	angol	יַמִּים בְּלֵב Ezekiel	בְּלֵב יַמִּים Jer	átolvasás ig-044
-H5327	angol	Lev Jer 1:16 see	Lev  1:16 see	engedélyezett törlés áll a helyen (ket_konyv); korábbi ok: saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)
-H5920	angol	עָלָיו, Psalm	עָלָיו, 	engedélyezett törlés áll a helyen (ket_konyv); korábbi ok: saját igazolás nélkül
-H5930	angol	3:5; Neh	3:5; 	engedélyezett törlés áll a helyen (kettozott_konyv); korábbi ok: saját igazolás nélkül
-H6908	angol	Neh 106:4,	Psa 106:4,	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)
-H7843	angol	2Ki 36:10 (twice in verse) = 18:25	Isa 36:10 (twice in verse) = 18:25	harmadik alak áll a helyen, két tanúval: TAHOT::Ézs 36:10::igazol::לְהַשְׁחִיתָ֑הּ ;; TAHOT::2Kir 18:25::igazol::לְהַשְׁחִת֑וֹ ;; SEFARIA_BDB::91257242a35e12c27b0814c62bf49f0e.json::igazol::הַשְׁחִיתָהּ 2 K 18:25 = Is 36:10; Inf. abs. הַשְׁחֵת Dt 31:29;
-H8128	angol	3) Dan	3) 	engedélyezett törlés áll a helyen (kettozott_konyv); korábbi ok: saját igazolás nélkül
-H8128	angol	Dan Dan 2:21;	Dan  2:21;	engedélyezett törlés áll a helyen (kettozott_konyv); korábbi ok: saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)
-H8548	angol	Neh Neh 10:35;	Neh  10:35;	engedélyezett törlés áll a helyen (kettozott_konyv); korábbi ok: saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)
-H8581	angol	Job Job 19:19;	Job  19:19;	engedélyezett törlés áll a helyen (kettozott_konyv); korábbi ok: saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)
-H5973	magyar	2Sám 26:16	2Krón 26:16	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)
-H7218	magyar	כשׂמ(יםׅ,	כשׂמ(ים),	harmadik alak került be helyette
-H4920	magyar	מְשֶׁלֶיָ֫ה(וּׅ	מְשֶׁלֶיָ֫ה(וּ)	harmadik alak került be helyette
+strong	nyelv	tiltott_regi	tiltott_uj	ok	engedelysor
+H0047	angol	angels Psalm	angels 	engedélyezett csere áll a helyen (kettozott_konyv); korábbi ok: saját igazolás nélkül	20: Psalm Psa 78:25 → Psa 78:25 (kettozott_konyv)
+H0689	angol	Amos Deut 8:8 see	Amos  8:8 see	engedélyezett csere áll a helyen (ket_konyv); korábbi ok: saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)	22: Amos Deut 8:8 → Amos 8:8 (ket_konyv)
+H1310	angol	Joel 1Sam 4:13,	Joel  4:13,	engedélyezett csere áll a helyen (ket_konyv); korábbi ok: saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)	25: Joel 1Sam 4:13 → Joel 4:13 (ket_konyv)
+H1740	angol	40:38, Songs	40:38, 	engedélyezett csere áll a helyen (konyvcsere); korábbi ok: saját igazolás nélkül	26: Songs 2Chr 4:6 → 2Chr 4:6 (konyvcsere)
+H2505	angol	Joel 1Chr 4:2;	Joel  4:2;	engedélyezett csere áll a helyen (ket_konyv); korábbi ok: saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)	27: Joel 1Chr 4:2 → Joel 4:2 (ket_konyv)
+H2898	angol	saints Psalm	saints 	engedélyezett csere áll a helyen (kettozott_konyv); korábbi ok: saját igazolás nélkül	30: Psalm Psa 31:20 → Psa 31:20 (kettozott_konyv)
+H3467	angol	not Psalm	not 	engedélyezett csere áll a helyen (kettozott_konyv); korábbi ok: saját igazolás nélkül	33: Psalm Psa 44:7 → Psa 44:7 (kettozott_konyv)
+H3491	angol	Job Job 41:21 see	Job  41:21 see	engedélyezett csere áll a helyen (kettozott_konyv); korábbi ok: saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)	34: Job Job 41:21 → Job 41:21 (kettozott_konyv)
+H4196	angol	30, Songs	30, 	engedélyezett csere áll a helyen (konyvcsere); korábbi ok: saját igazolás nélkül	38: Songs 2Chr 4:1 → 2Chr 4:1 (konyvcsere)
+H4649	angol	Isa 1Chr 16:4 see	Isa  16:4 see	engedélyezett csere áll a helyen (ket_konyv); korábbi ok: saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)	40: Isa 1Chr 16:4 → Isa 16:4 (ket_konyv)
+H5307	angol	יַמִּים בְּלֵב Ezekiel	בְּלֵב יַמִּים Jer	átolvasás ig-044	-
+H5327	angol	Lev Jer 1:16 see	Lev  1:16 see	engedélyezett csere áll a helyen (ket_konyv); korábbi ok: saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)	41: Lev Jer 1:16 → Lev 1:16 (ket_konyv)
+H5920	angol	עָלָיו, Psalm	עָלָיו, 	engedélyezett csere áll a helyen (ket_konyv); korábbi ok: saját igazolás nélkül	14: Psalm 1Sam 2:10 → 1Sam 2:10 (ket_konyv)
+H5930	angol	3:5; Neh	3:5; 	engedélyezett csere áll a helyen (kettozott_konyv); korábbi ok: saját igazolás nélkül	15: Neh Neh 10:34 → Neh 10:34 (kettozott_konyv)
+H6908	angol	Neh 106:4,	Psa 106:4,	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	-
+H7843	angol	2Ki 36:10 (twice in verse) = 18:25	Isa 36:10 (twice in verse) = 18:25	harmadik alak áll a helyen, két tanúval: TAHOT::Ézs 36:10::igazol::לְהַשְׁחִיתָ֑הּ ;; TAHOT::2Kir 18:25::igazol::לְהַשְׁחִת֑וֹ ;; SEFARIA_BDB::91257242a35e12c27b0814c62bf49f0e.json::igazol::הַשְׁחִיתָהּ 2 K 18:25 = Is 36:10; Inf. abs. הַשְׁחֵת Dt 31:29;	-
+H8128	angol	3) Dan	3) 	engedélyezett csere áll a helyen (kettozott_konyv); korábbi ok: saját igazolás nélkül	17: Dan Dan 3:28 → Dan 3:28 (kettozott_konyv)
+H8128	angol	Dan Dan 2:21;	Dan  2:21;	engedélyezett csere áll a helyen (kettozott_konyv); korábbi ok: saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)	44: Dan Dan 2:21 → Dan 2:21 (kettozott_konyv)
+H8548	angol	Neh Neh 10:35;	Neh  10:35;	engedélyezett csere áll a helyen (kettozott_konyv); korábbi ok: saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)	18: Neh Neh 10:35 → Neh 10:35 (kettozott_konyv)
+H8581	angol	Job Job 19:19;	Job  19:19;	engedélyezett csere áll a helyen (kettozott_konyv); korábbi ok: saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)	45: Job Job 19:19 → Job 19:19 (kettozott_konyv)
+H5973	magyar	2Sám 26:16	2Krón 26:16	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	-
+H7218	magyar	כשׂמ(יםׅ,	כשׂמ(ים),	harmadik alak került be helyette	-
+H4920	magyar	מְשֶׁלֶיָ֫ה(וּׅ	מְשֶׁלֶיָ֫ה(וּ)	harmadik alak került be helyette	-

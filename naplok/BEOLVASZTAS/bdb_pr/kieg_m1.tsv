@@ -1,30 +1,16 @@
 # Kiegészítő sorok a minőségőrnek (M1): elveszett igazolt hivatkozás, tételes indokkal (F241-KI23.9).
 fajl	kulcs	iro	indok	elveszett_vers
-adat/bdb_vers_jelentes.tsv	H0457|18	claude-sonnet-5-6	Zsolt 97:7: a könyvnév száma (1Chron 1-e) kiesne, helyette új szám nem áll: a kapu törlésnek méri; engedélyfajta nincs rá	Zsolt 97:7
+adat/bdb_vers_jelentes.tsv	H0457|18	claude-sonnet-5-6	Zsolt 97:7: könyvnév-csere (`konyvcsere`): nincs olyan Sefaria-idézet, amelyben a jó könyv és a szám együtt áll (mindkét tanú kötelező); nyers, nyitva	Zsolt 97:7
 adat/bdb_vers_jelentes.tsv	H3063|79	claude-sonnet-5-6	Jóel 3:20: a Sefaria-cikk ugyanott maga is „Jo 4:30”-at ír: a 4:20 számra nincs szöveges tanú	Jóel 3:20
-adat/bdb_vers_jelentes.tsv	H3781|2	claude-sonnet-5-6	Zsolt 74:6: „Paslm <másik könyv>”: a „Paslm” a kapunak nem könyvnév (`ket_konyv` nem illik rá), a „Paslm …” → „Psa” csere elemet törölne	Zsolt 74:6
-adat/bdb_vers_jelentes.tsv	H3782|12	claude-sonnet-5-6	Zsolt 105:37: „Paslm <másik könyv>”: a „Paslm” a kapunak nem könyvnév (`ket_konyv` nem illik rá), a „Paslm …” → „Psa” csere elemet törölne	Zsolt 105:37
-adat/bdb_vers_jelentes.tsv	H3782|34	claude-sonnet-5-6	Zsolt 107:12: „Paslm <másik könyv>”: a „Paslm” a kapunak nem könyvnév (`ket_konyv` nem illik rá), a „Paslm …” → „Psa” csere elemet törölne	Zsolt 107:12
-adat/bdb_vers_jelentes.tsv	H3782|35	claude-sonnet-5-6	Zsolt 109:24: „Paslm <másik könyv>”: a „Paslm” a kapunak nem könyvnév (`ket_konyv` nem illik rá), a „Paslm …” → „Psa” csere elemet törölne	Zsolt 109:24
-adat/bdb_vers_jelentes.tsv	H3782|39	claude-sonnet-5-6	Zsolt 105:37: „Paslm <másik könyv>”: a „Paslm” a kapunak nem könyvnév (`ket_konyv` nem illik rá), a „Paslm …” → „Psa” csere elemet törölne	Zsolt 105:37
-adat/bdb_vers_jelentes.tsv	H3782|41	claude-sonnet-5-6	Zsolt 31:11: „Paslm <másik könyv>”: a „Paslm” a kapunak nem könyvnév (`ket_konyv` nem illik rá), a „Paslm …” → „Psa” csere elemet törölne	Zsolt 31:11
-adat/bdb_vers_jelentes.tsv	H3782|84	claude-sonnet-5-6	Zsolt 64:9: „Paslm <másik könyv>”: a „Paslm” a kapunak nem könyvnév (`ket_konyv` nem illik rá), a „Paslm …” → „Psa” csere elemet törölne	Zsolt 64:9
-adat/bdb_vers_jelentes.tsv	H4043|24	claude-sonnet-5-6	2Krón 32:5: a könyvnév száma cserélődik („1Chron → 2Chr”), a kapu eltűnő elemnek méri; engedélyfajta nincs rá (nyitott kérdés)	2Krón 32:5
-adat/bdb_vers_jelentes.tsv	H4136|19	claude-sonnet-5-6	Józs 8:33: két könyvszó helyén egy harmadik állna („Josh”): nem puszta törlés, engedélyfajta nincs rá	Józs 8:33
-adat/bdb_vers_jelentes.tsv	H4136|20	claude-sonnet-5-6	Józs 9:1: két könyvszó helyén egy harmadik állna („Josh”): nem puszta törlés, engedélyfajta nincs rá; a 9:1 a 8:33 könyvét örökli	Józs 9:1
-adat/bdb_vers_jelentes.tsv	H4136|21	claude-sonnet-5-6	Józs 22:11: két könyvszó helyén egy harmadik állna („Josh”): nem puszta törlés, engedélyfajta nincs rá; a 22:11 a 8:33 könyvét örökli	Józs 22:11
-adat/bdb_vers_jelentes.tsv	H4383|10	claude-sonnet-5-6	Zsolt 119:165: „Paslm <másik könyv>”: a „Paslm” a kapunak nem könyvnév (`ket_konyv` nem illik rá), a „Paslm …” → „Psa” csere elemet törölne	Zsolt 119:165
-adat/bdb_vers_jelentes.tsv	H4603|38	claude-sonnet-5-6	2Krón 30:7: a könyvnév száma cserélődik („1Chron → 2Chr”), a kapu eltűnő elemnek méri; engedélyfajta nincs rá (nyitott kérdés)	2Krón 30:7
-adat/bdb_vers_jelentes.tsv	H4709|1	claude-sonnet-5-6	Hós 5:1: „exceptHos”: a tapadt alak a kapunak nem könyvnév; a javítás elemet törölne	Hós 5:1
-adat/bdb_vers_jelentes.tsv	H5186|54	claude-sonnet-5-6	Jer 51:25: két könyvszó helyén egy harmadik állna („Jer”): nem puszta törlés, engedélyfajta nincs rá	Jer 51:25
-adat/bdb_vers_jelentes.tsv	H5608|116	claude-sonnet-5-6	2Krón 34:13: a könyvnév száma cserélődik („1Chron → 2Chr”), a kapu eltűnő elemnek méri; engedélyfajta nincs rá (nyitott kérdés)	2Krón 34:13
-adat/bdb_vers_jelentes.tsv	H5656|92	claude-sonnet-5-6	4Móz 8:19: a könyvnév száma (2Chron 2-e) kiesne, helyette új szám nem áll: a kapu törlésnek méri; engedélyfajta nincs rá	4Móz 8:19
-adat/bdb_vers_jelentes.tsv	H5656|93	claude-sonnet-5-6	4Móz 8:22: a könyvnév száma (2Chron 2-e) kiesne, helyette új szám nem áll: a kapu törlésnek méri; engedélyfajta nincs rá; a 8:22 a 8:19 könyvét örökli	4Móz 8:22
-adat/bdb_vers_jelentes.tsv	H5656|94	claude-sonnet-5-6	4Móz 18:31: a könyvnév száma (2Chron 2-e) kiesne, helyette új szám nem áll: a kapu törlésnek méri; engedélyfajta nincs rá; a 18:31 a 8:19 könyvét örökli	4Móz 18:31
-adat/bdb_vers_jelentes.tsv	H5750|28	claude-sonnet-5-6	1Móz 43:27: a könyvnév száma (2Chron 2-e) kiesne, helyette új szám nem áll: a kapu törlésnek méri; engedélyfajta nincs rá	1Móz 43:27
-adat/bdb_vers_jelentes.tsv	H5750|29	claude-sonnet-5-6	1Móz 45:3: a könyvnév száma (2Chron 2-e) kiesne, helyette új szám nem áll: a kapu törlésnek méri; engedélyfajta nincs rá	1Móz 45:3
-adat/bdb_vers_jelentes.tsv	H6981|1	claude-sonnet-5-6	1Krón 9:19: „Chron”: a tapadt alak a kapunak nem könyvnév; a javítás elemet törölne	1Krón 9:19
-adat/bdb_vers_jelentes.tsv	H7655|5	claude-sonnet-5-6	Ezsd 7:14: „pluralEzra”: a tapadt alak a kapunak nem könyvnév; a javítás elemet törölne	Ezsd 7:14
-adat/bdb_vers_jelentes.tsv	H8398|43	claude-sonnet-5-6	Zsolt 96:13: a könyvnév száma (1Chron 1-e) kiesne, helyette új szám nem áll: a kapu törlésnek méri; engedélyfajta nincs rá	Zsolt 96:13
-adat/bdb_vers_jelentes.tsv	H8398|44	claude-sonnet-5-6	Zsolt 98:7: a könyvnév száma (1Chron 1-e) kiesne, helyette új szám nem áll: a kapu törlésnek méri; engedélyfajta nincs rá	Zsolt 98:7
-adat/bdb_vers_jelentes.tsv	H8659|10	claude-sonnet-5-6	1Kir 10:22: a könyvnév száma cserélődik („2 Chron → 1Kin”), a kapu eltűnő elemnek méri; engedélyfajta nincs rá (nyitott kérdés)	1Kir 10:22
+adat/bdb_vers_jelentes.tsv	H3781|2	claude-sonnet-5-6	Zsolt 74:6: könyvnév-csere (`konyvcsere`): nincs olyan Sefaria-idézet, amelyben a jó könyv és a szám együtt áll (mindkét tanú kötelező); nyers, nyitva	Zsolt 74:6
+adat/bdb_vers_jelentes.tsv	H4043|24	claude-sonnet-5-6	2Krón 32:5: könyvnév-csere (`konyvcsere`): nincs olyan Sefaria-idézet, amelyben a jó könyv és a szám együtt áll (mindkét tanú kötelező); nyers, nyitva	2Krón 32:5
+adat/bdb_vers_jelentes.tsv	H4603|38	claude-sonnet-5-6	2Krón 30:7: könyvnév-csere (`konyvcsere`): nincs olyan Sefaria-idézet, amelyben a jó könyv és a szám együtt áll (mindkét tanú kötelező); nyers, nyitva	2Krón 30:7
+adat/bdb_vers_jelentes.tsv	H4709|1	claude-sonnet-5-6	Hós 5:1: könyvnév-csere (`konyvcsere`): nincs olyan Sefaria-idézet, amelyben a jó könyv és a szám együtt áll (mindkét tanú kötelező); nyers, nyitva	Hós 5:1
+adat/bdb_vers_jelentes.tsv	H5656|92	claude-sonnet-5-6	4Móz 8:19: könyvnév-csere (`konyvcsere`): nincs olyan Sefaria-idézet, amelyben a jó könyv és a szám együtt áll (mindkét tanú kötelező); nyers, nyitva	4Móz 8:19
+adat/bdb_vers_jelentes.tsv	H5656|93	claude-sonnet-5-6	4Móz 8:22: könyvnév-csere (`konyvcsere`): nincs olyan Sefaria-idézet, amelyben a jó könyv és a szám együtt áll (mindkét tanú kötelező); nyers, nyitva; a 8:19 könyvét örökli	4Móz 8:22
+adat/bdb_vers_jelentes.tsv	H5656|94	claude-sonnet-5-6	4Móz 18:31: könyvnév-csere (`konyvcsere`): nincs olyan Sefaria-idézet, amelyben a jó könyv és a szám együtt áll (mindkét tanú kötelező); nyers, nyitva; a 8:19 könyvét örökli	4Móz 18:31
+adat/bdb_vers_jelentes.tsv	H5750|28	claude-sonnet-5-6	1Móz 43:27: könyvnév-csere (`konyvcsere`): nincs olyan Sefaria-idézet, amelyben a jó könyv és a szám együtt áll (mindkét tanú kötelező); nyers, nyitva	1Móz 43:27
+adat/bdb_vers_jelentes.tsv	H5750|29	claude-sonnet-5-6	1Móz 45:3: könyvnév-csere (`konyvcsere`): nincs olyan Sefaria-idézet, amelyben a jó könyv és a szám együtt áll (mindkét tanú kötelező); nyers, nyitva	1Móz 45:3
+adat/bdb_vers_jelentes.tsv	H6981|1	claude-sonnet-5-6	1Krón 9:19: könyvnév-csere (`konyvcsere`): nincs olyan Sefaria-idézet, amelyben a jó könyv és a szám együtt áll (mindkét tanú kötelező); nyers, nyitva	1Krón 9:19
+adat/bdb_vers_jelentes.tsv	H8398|43	claude-sonnet-5-6	Zsolt 96:13: könyvnév-csere (`konyvcsere`): nincs olyan Sefaria-idézet, amelyben a jó könyv és a szám együtt áll (mindkét tanú kötelező); nyers, nyitva	Zsolt 96:13
+adat/bdb_vers_jelentes.tsv	H8398|44	claude-sonnet-5-6	Zsolt 98:7: könyvnév-csere (`konyvcsere`): nincs olyan Sefaria-idézet, amelyben a jó könyv és a szám együtt áll (mindkét tanú kötelező); nyers, nyitva	Zsolt 98:7
