@@ -43,3 +43,4 @@ karoli_lemma		hoztok	hoz	ellenőr 6.: git 6237b632c^ adat/szoto/karoli_szotari_a
 bdb_szorend	H0079	עִם וַיֵּאָבֵק	וַיֵּאָבֵק עִם	ellenőr 1.: naplok/KOZVETETT_TANU_meres/l11_irhato.tsv (D62, csak vers)	hianyzo/d62_vak_minta	kimaradt/nem_igazolt	kontroll
 bdb_betu	H2719	הַמִּתְהַמֶּכֶת		ellenőr 1.: l12_sorok.tsv vers ≠ mai, Sefaria = másik (D62, a 20 csak-Sefaria betűcsere egyike)	hianyzo/d62_vak_minta	nincs ítéletsor	kontroll
 glossza	H9034	H9034	őt (női)	ellenőr 7.: naplok/GLOSSZA_FORDITAS_javit_naplo.tsv 3. sor; adat/glosszak_heber_hu.tsv `őt (női)`	bevitt/adatban_megjelenites_nem_mert	nincs ítéletsor	
+bdb_szorend	H0571	בַּאֲמִתֶּ֑ךָ ׳י,	י, בַּאֲמִתֶּ֑ךָ׳	2. ellenőri kör 1.: adat/bdb_forras_javitas.tsv H0571 5. szakasz: a `jelolt_marad` (záró vesszővel) mellett `javitva` sor ugyanott, vessző nélkül	hianyzo/reszben	kimaradt/nem_igazolt	kontroll

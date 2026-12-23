@@ -144,6 +144,7 @@ def ir(ut, gyoker, sorok, jegy, ki_mappa):
     L += tabla(['tábla'] + SZAMFEJ, [[f] + szamok(ss) for f, ss in cs.items()])
     L += proba_szakasz(ki_mappa, prov) + gyujto_szakasz(ki_mappa, prov)
     L += ellenor_szakasz(gyoker, sorok, egy, elsz, ki_mappa, prov)
+    L += masodik_kor_szakasz(gyoker, sorok, prov)
     L += ['', '## 8. Korlátok', '',
           '- „nem mérhető” jelentése: vagy a tábla nem ad (strong, ma, helyes) hármast (lap/sor szintű számláló-, próza-, '
           'pontcím-ítélet), vagy a rétegre nincs mérő (Károli-lemma, glossza-fordítás, B81-alsor, LXX-címke, '
@@ -212,11 +213,29 @@ def ellenor_szakasz(gyoker, sorok, egy, elsz, ki_mappa, prov):
          'adatváltozása együtt van.', '', prov % 'az összes elszámolt tábla, előtte / utána', '']
     L += tabla(['szám', 'előtte', 'utána'], [[k, ELOTTE[k], utana[k]] for k in ELOTTE])
     L += ['', '### Nem létező versre mutató, kimaradt, javítótáblában sem lévő kulcsok', '',
-          prov % 'BDB-láncok igehely-kulcsai; verskészlet: Macula, TAHOT, KJV, Károli együtt', '',
+          prov % 'minden lánc BDB-szótárú sorainak igehely-kulcsai; verskészlet: Macula, TAHOT, KJV, Károli együtt', '',
           '%d (Strong, igehely) kulcs, ebből csak `nem_igazolt` %d. Táblában: `nem_letezo_vers.tsv`. Csak számolva és '
           'listázva, az osztályuk nem változott.' % (len(mind), csak_ni), '',
           '; '.join('%s %s' % k for k in mind)]
     return L
+
+
+def masodik_kor_szakasz(gyoker, sorok, prov):
+    """A 2. ellenőri kör tételei, és név szerint a kétséges javítósor-megfeleltetések."""
+    ks = E.ketseges_sorok(sorok, E.Kornyezet(gyoker))
+    L = ['', '## 2. ellenőri kör (`ellenor.md`, „2. kör”) — mi lett vele', '',
+         '1. **Nyitott hely** — javítva: a `jelolt_marad` sor csak akkor zár ki, ha ugyanarra a szakaszra és előfordulásra '
+         'nincs a záró írásjeltől eltekintve azonos alakú `javitva` sor.',
+         '2. **Nem létező versek** — javítva: minden lánc BDB-szótárú sora számít. A korábbi 164 / 144 eltérés levezetése: '
+         '`nem_letezo_elteres.md`.',
+         '3. **Felülírás más helyről** — javítva: a szakasz és az előfordulás egyezzen, ahol mindkét sor megadja.', '',
+         '### Nem eldöntött javítósor-megfeleltetés', '',
+         prov % 'adat/bdb_forras_javitas.tsv: a szakaszban több előfordulásban nyitott futam', '',
+         'A futam a szakaszban többször áll, és nem minden előfordulásához van `javitva` sor, ezért nem döntöttük el, '
+         'hogy a sor javítása bent van-e: a nyitott sor érvényes marad, a `javitoreteg` üres. %d sor:' % len(ks), '']
+    return L + tabla(['tábla', 'sorkulcs', 'szakasz', 'előfordulás', 'osztály', 'ok'],
+                     [[s.tabla, E.cella(s.sorkulcs()).replace('|', ' · '), s.szakasz, E.elofordulas(s), s.osztaly, s.alfaj]
+                      for s in ks])
 
 
 def fajl_sorszam(gyoker, jegy, mintak):
@@ -310,15 +329,9 @@ def kerdesek(gyoker, sorok, jegy):
         '`KULSO_CODEX_SECE_elso_kez_*_itelet` fájlokkal; a mainen lévő md-fejléc szerint a fájlokat 2026-12-19-én '
         'nevezték át, mert a Codex írta őket. Törölhetők-e a helyi régi nevűek?',
         '8. **A D62 alkalmazásának olvasata**: (a) az írható sor a vak mintáig is „bevitelre való”; (b) a 44 igehely '
-        'mért tévedése a `KOZVETETT_TANU_meres` szerint 1/31 = 3,2%% (98%% alatt), a D62 mégis névvel sorolja: a vak minta '
+        'mért tévedése a `KOZVETETT_TANU_meres` szerint 1/31 = 3,2% (98% alatt), a D62 mégis névvel sorolja: a vak minta '
         'dönt, jó így? (c) a betűcsere 20 + 9 sora az `l12_sorok.tsv` oszlopaiból vezetve (a számok egyeznek a jelentés '
         '38 = 9 + 20 + 9 bontásával); javasolt alakot a tábla nem ad.',
-        '13. **A teszt CI-bekötése** (`.github/`, `push_elott.py`): írható körön kívül, ki köti be?',
-        '14. **Nem létező versek** (lásd „Ellenőri kör”): javítandó adathiba-e, és melyik task írja be? A `nem_igazolt` '
-        'ítélet miatt ma kimaradtak.',
-        '15. **További, javaslat-oszlopos táblák** (`javasolt_alak`, `javaslat`, `javitott_alak` fejléccel: pl. '
-        '`ELOSZURES_*`, `LEKTOR_*`, `F121_*`, `THAYER_ELES_*`) a jelölt-szabálynak ma sem jelöltek, nincsenek átnézve. '
-        'Kell-e a szabályt ezekre is bővíteni?',
         '9. **Mit jelentsen a KI26.1-ben a „be nem vitt”?** A javítások a nyers angol adattáblát nem írják át, ezért a '
         'javítórétegben bent lévő tétel `részben` (%d sor). A `részben` elfogadott állapot-e, vagy a nyers réteg javítása '
         'a cél?' % reszben,
@@ -329,4 +342,10 @@ def kerdesek(gyoker, sorok, jegy):
         % (len(tanu_konyv), ', '.join(sorted(set(tanu_konyv)))),
         '12. **A mérő nem látja a maqafos héber `ma` alakot** a nyers BDB-ben (%d szórend-sor H): a KI22.2 mérőjének '
         'javítása kell-e?' % maqaf,
+        '13. **A teszt CI-bekötése** (`.github/`, `push_elott.py`): írható körön kívül, ki köti be?',
+        '14. **Nem létező versek** (lásd „Ellenőri kör”): javítandó adathiba-e, és melyik task írja be? Minden soruk ma '
+        'kimaradt (többnyire `nem_igazolt` és `eldontetlen` ítélet miatt).',
+        '15. **További, javaslat-oszlopos táblák** (`javasolt_alak`, `javaslat`, `javitott_alak` fejléccel: pl. '
+        '`ELOSZURES_*`, `LEKTOR_*`, `F121_*`, `THAYER_ELES_*`) a jelölt-szabálynak ma sem jelöltek, nincsenek átnézve. '
+        'Kell-e a szabályt ezekre is bővíteni?',
     ]

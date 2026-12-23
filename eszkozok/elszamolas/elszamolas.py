@@ -447,16 +447,21 @@ def osszes_sor(gyoker, jegyzek_sorok, prof, ctx=None):
     return ki
 
 
+def ugyanaz_a_hely(s, t):
+    """Szakasz és előfordulás szerint: ha mindkét sor megadja, egyeznie kell (a kulcs nem minden láncon tartalmazza)."""
+    return all(not (a and b) or a == b for a, b in ((s.szakasz, t.szakasz), (elofordulas(s), elofordulas(t))))
+
+
 def felulirasok(sorok):
-    """Láncon és kulcson belül: a magasabb rangú döntő sor felülírja az alacsonyabbat; a magasabb rangú ellentmondás a
-    nyitott hibát (hiba / nem_igazolt) ellentmondássá teszi."""
+    """Láncon, kulcson és helyen (szakasz, előfordulás) belül: a magasabb rangú döntő sor felülírja az alacsonyabbat; a
+    magasabb rangú ellentmondás a nyitott hibát (hiba / nem_igazolt) ellentmondássá teszi."""
     idx = collections.defaultdict(list)
     for s in sorok:
         if s.kulcs and s.fajta != 'maradek':
             idx[(s.lanc, s.kulcs)].append(s)
     for csoport in idx.values():
         for s in csoport:
-            magasabb = [t for t in csoport if t.rang > s.rang]
+            magasabb = [t for t in csoport if t.rang > s.rang and ugyanaz_a_hely(s, t)]
             donto = [t for t in magasabb if t.elofajta in DONTO]
             if donto:
                 t = max(donto, key=lambda x: (x.rang, x.tabla, -x.n))
@@ -693,18 +698,57 @@ def sor_szakaszai(s, ctx, rel):
     return ki
 
 
-def nyitott_hely(s, szakasz, ctx):
-    """A `bdb_forras_javitas` magát ezt a helyet (Strong, szakasz, alak, előfordulás) nyitottnak (`jelolt_marad`) jelöli-e:
-    ekkor egy azonos alakú `javitva` sor más előfordulásé. Előfordulás nélküli ítéletsor (betűcsere) a nyitott sorokból való."""
+ZARO_JEL = ' ,;.:!?)]\u05c3'                      # a futam végén álló írásjel: a javítósor ettől eltekintve azonos
+
+
+def zaro_nelkul(x):
+    return elemzo.normalizal(x).rstrip(ZARO_JEL)
+
+
+def marad_helyek(ctx):
+    """(nyitott, ketseges) a `bdb_forras_javitas`-ból. Nyitott: {(Strong, szakasz, alak, előfordulás)} azok a
+    `jelolt_marad` helyek, amelyekre ugyanabban a szakaszban és előfordulásban nincs a záró írásjeltől eltekintve azonos
+    alakú `javitva` sor. Ha a futam a szakaszban több előfordulásban is nyitott sort kap, és nem mindegyikhez van
+    `javitva` pár, a megfeleltetés kétséges: nem döntjük el, a helyek nyitottak maradnak; `ketseges` azok, amelyeknek
+    párjuk volna."""
     if 'marad' not in ctx._m:
-        d = set()
+        marad, kesz = collections.defaultdict(set), set()
         for r in ctx.tabla('adat/bdb_forras_javitas.tsv'):
+            k = (strong_alak(r.get('strong', '')), r.get('sorszam', ''), zaro_nelkul(r.get('forras_alak', '')))
             if r.get('allapot') == 'jelolt_marad':
-                k = (strong_alak(r.get('strong', '')), r.get('sorszam', ''), elemzo.normalizal(r.get('forras_alak', '')))
-                d.update((k + (r.get('elofordulas', ''),), k + ('',)))
-        ctx._m['marad'] = d
-    el = (s.cellak or {}).get('elofordulas', '')
-    return (s.strong, szakasz, elemzo.normalizal(s.ma), el) in ctx._m['marad']
+                marad[k].add((r.get('elofordulas', ''), elemzo.normalizal(r.get('forras_alak', ''))))
+            elif r.get('allapot') == 'javitva':
+                kesz.add(k + (r.get('elofordulas', ''),))
+        nyitott, ketseges = set(), set()
+        for k, helyek in marad.items():
+            elok = {el for el, _alak in helyek}
+            tobb = len(elok) > 1 and any(k + (el,) not in kesz for el in elok)
+            for el, alak in helyek:
+                par = k + (el,) in kesz
+                if par and tobb:
+                    ketseges.add(k[:2] + (alak, el))
+                if tobb or not par:
+                    nyitott.update((k[:2] + (alak, el), k[:2] + (alak, '')))
+        ctx._m['marad'] = nyitott, ketseges
+    return ctx._m['marad']
+
+
+def elofordulas(s):
+    return (s.cellak or {}).get('elofordulas', '').strip()
+
+
+def nyitott_hely(s, szakasz, ctx):
+    """A `bdb_forras_javitas` magát ezt a helyet (Strong, szakasz, alak, előfordulás) nyitottnak jelöli-e
+    (`marad_helyek`): ekkor egy azonos alakú `javitva` sor más helyé. Előfordulás nélküli ítéletsor (betűcsere) a
+    nyitott sorokból való."""
+    return (s.strong, szakasz, elemzo.normalizal(s.ma), elofordulas(s)) in marad_helyek(ctx)[0]
+
+
+def ketseges_sorok(sorok, ctx):
+    """A javítóréteg nélkül maradt sorok, amelyeknél a megfeleltetés kétséges (a futam többször áll a szakaszban)."""
+    ketseges = marad_helyek(ctx)[1]
+    return [s for s in sorok if s.szotar == 'BDB' and not s.jav and s.fajta != 'felulirta'
+            and (s.strong, s.szakasz, elemzo.normalizal(s.ma), elofordulas(s)) in ketseges]
 
 
 def javitoreteg(s, ctx):
@@ -1110,10 +1154,11 @@ def vers_keszlet(gyoker):
 
 
 def nem_letezo_versek(sorok, versek):
-    """{(Strong, igehely): sorok} a BDB-láncok azon igehely-kulcsaira, amelyek verse egyik számozásban sincs meg."""
+    """{(Strong, igehely): sorok} minden lánc BDB-szótárú sorainak azon igehely-kulcsaira, amelyek verse egyik
+    számozásban sincs meg."""
     ki = collections.defaultdict(list)
     for s in sorok:
-        if s.lanc not in BDB_LANCOK or s.szotar != 'BDB' or not s.ma:
+        if s.szotar != 'BDB' or not s.ma:
             continue
         c = elemzo.cel_hivatkozas(s.ma)
         if c and c[0] not in versek:

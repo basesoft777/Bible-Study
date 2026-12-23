@@ -43,7 +43,7 @@ Oszlopok: `itelet` (kifejezés), `terkep` (érték => fajta, `||` elválasztva),
 
 ## Osztályozás
 
-1. **Felülírás** (láncon és kulcson belül): egy magasabb rangú, döntő (`hiba`, `nem_hiba`, `elvetett_javaslat`) sor
+1. **Felülírás** (láncon, kulcson és helyen belül: a szakasz és az előfordulás egyezzen, ha mindkét sor megadja): egy magasabb rangú, döntő (`hiba`, `nem_hiba`, `elvetett_javaslat`) sor
    felülírja az alacsonyabbat (`kimaradt: felulirta`). Ha igazolt hibát (`hiba`) egy későbbi döntő sor cáfol, az
    `ellentmondas`, nem felülírás. A magasabb rangú `ellentmondas` a még nyitott hibát `ellentmondas`-ra teszi.
    Bizonytalan későbbi sor nem ír felül.
@@ -71,7 +71,10 @@ További `hianyzo` alfajok és szabályok:
 - `mar_kezelt_nincs_bent`: „már kezelt” ítélet, a mérés szerint nincs bent.
 - A javítás előtti értékkel azonos javaslat `nem_hiba` (Károli-lemmánál a `6237b632c^` tábla a mérce).
 - A javítósor szakaszszáma (profil `szakasz`) a javítótábla saját számozásában egyezzen (`szotar_hu_javitas`: magyar,
-  `bdb_forras_javitas`: nyers szakaszolás); a `jelolt_marad` helyre más előfordulás javítósora nem számít.
+  `bdb_forras_javitas`: nyers szakaszolás); a `jelolt_marad` helyre más előfordulás javítósora nem számít. A
+  `jelolt_marad` sor csak akkor zár ki, ha ugyanarra a szakaszra és előfordulásra nincs a záró írásjeltől eltekintve
+  azonos alakú `javitva` sor. Ha a futam a szakaszban több előfordulásban nyitott, és nem mindegyikhez van pár, nem
+  döntjük el: a nyitott sor érvényes, a jelentés név szerint felsorolja.
 
 ## Független próba
 

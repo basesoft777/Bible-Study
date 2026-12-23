@@ -2,11 +2,12 @@
 # -*- coding: utf-8 -*-
 """A KI22.11 elszámolás tesztje: (a) teljesség, (b) a tárolt sorok.tsv és osszesito.tsv teljes visszaellenőrzése (és a
 `bevitt` sorok újramérése), (c) szintetikus és rontási próbák, (d) valódi próbahelyek a rögzített c666ad894 állapoton,
-(e) független próba (proba.tsv, git-történetből, pontos egyezéssel), (f) az ellenőri kör 7 tételének próbái.
+(e) független próba (proba.tsv, git-történetből, pontos egyezéssel), (f) az ellenőri kör 7 tételének és (g) a 2. kör tételeinek próbái.
 `--teljes`: a teljes újramérés és a tárolt rétegértékek összevetése (percek). Helyi fájltól nem függ."""
 import argparse
 import collections
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -319,7 +320,92 @@ def t7_jelolt(jegy, prof, sorok, tarolt):
         all_(f in jegyzekben, 'jelölt-szabály: nincs a jegyzékben: %s' % f)
 
 
-TETELEK = (t1_d62, t2_szakasz, t3_bdb_mutato, t4_mar_kezelt, t6_azonos, t7_jelolt)    # az 5. a `rontasok`
+# (g) a 2. ellenőri kör (ellenor.md „2. kör”) próbái
+def k2_nyitott(jegy, prof, sorok, tarolt):
+    """A záró írásjellel nyitott sor mellett az ugyanott álló `javitva` sor számít; a kétséges hely nem döntött."""
+    d = tempfile.mkdtemp(prefix='elszamolas_nyitott_')
+    try:
+        fej = ['strong', 'sorszam', 'elofordulas', 'forras_alak', 'javitott_alak', 'allapot']
+        ir(os.path.join(d, 'adat', 'bdb_szakaszok.tsv'), [['strong', 'sorszam', 'szoveg']])
+
+        def jav(ma, el, *sorai):
+            ir(os.path.join(d, 'adat', 'bdb_forras_javitas.tsv'), [fej] + [['H0001', '5'] + list(x) for x in sorai])
+            s = E.Sor(strong='H0001', szotar='BDB', ma=ma, helyes='גד אב', szakasz='5', cellak={'elofordulas': el})
+            return E.javitoreteg(s, E.Kornyezet(d))
+        marad, kesz = ['1', 'אב גד,', '', 'jelolt_marad'], ['1', 'אב גד', 'גד אב', 'javitva']
+        all_(jav('אב גד,', '1', marad, kesz) == 'bdb_forras_javitas', 'nyitott: a záró írásjeles pár javítása nem látszik')
+        all_(jav('אב גד,', '', marad, kesz) == 'bdb_forras_javitas', 'nyitott: előfordulás nélkül sem látszik')
+        all_(jav('אב גד,', '1', marad, ['2', 'אב גד', 'גד אב', 'javitva']) == '',
+             'nyitott: más előfordulás javítósora számít')
+        all_(jav('אב גד,', '2', marad, ['2', 'אב גד,', '', 'jelolt_marad'], ['2', 'אב גד', 'גד אב', 'javitva']) == '',
+             'nyitott: a kétszer álló, egyszer javított futamot eldöntöttük')
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+    t = {(r['tabla'].split('/')[-1], r['sorkulcs'].split(' ')[0]): r for r in tarolt}
+    vart = [('l11_dontes.tsv', n) for n in (497, 1667, 3342, 5244, 6370, 6400, 7085)] + [('szorend_202.tsv', 93)]
+    rossz = [(f, n, t[(f, 'L%d' % n)]['ok']) for f, n in vart if t[(f, 'L%d' % n)]['javitoreteg'] != 'bdb_forras_javitas'
+             or t[(f, 'L%d' % n)]['osztaly'] == 'kimaradt']
+    all_(not rossz, 'nyitott: %d valódi javított sor kimaradt, pl. %s' % (len(rossz), rossz[:3]))
+    ures = [n for n in (2675, 2921, 3701, 5863) if t[('l11_dontes.tsv', 'L%d' % n)]['javitoreteg'] != 'bdb_forras_javitas']
+    all_(not ures, 'nyitott: üres javitoreteg: %s' % ures)
+    all_(t[('l11_dontes.tsv', 'L6395')]['javitoreteg'] == '', 'nyitott: a H6212 kétséges sort eldöntöttük')
+    with open(os.path.join(E.REPO, E.KI_MAPPA, 'JELENTES.md'), encoding='utf-8') as f:
+        j = f.read()
+    all_('L6395 H6212' in j.split('### Nem eldöntött javítósor-megfeleltetés')[-1].split('\n## ')[0],
+         'nyitott: a H6212 kétséges sor nincs megnevezve a jelentésben')
+
+
+def k2_nem_letezo(jegy, prof, sorok, tarolt):
+    """Minden lánc BDB-szótárú sora számít; a tárolt lista a tárolt sorokból újraszámolva egyezik."""
+    s = [E.Sor(lanc=x, szotar='BDB', strong='H0001', ma='Gen 99:1') for x in ('f34', 'bdb_igehely', 'kivetel')]
+    n = E.nem_letezo_versek(s, {('1Móz', 1, 1)})
+    all_(sum(map(len, n.values())) == 3, 'nem létező: a BDB-láncokon kívüli BDB-sor nem számít: %s' % dict(n))
+    n = E.nem_letezo_versek(sorok, E.vers_keszlet(E.REPO))
+    all_(('H0411', '5Móz 93:3') in n and any(s.lanc == 'f34' for s in n[('H0411', '5Móz 93:3')]),
+         'nem létező: a H0411 5Móz 93:3 F34-sora nem számít')
+    t = {(r['tabla'], r['sorkulcs']): r for r in tarolt}
+
+    def mind_kimaradt(ss):
+        rs = [t[(x.tabla, E.cella(x.sorkulcs()))] for x in ss]
+        return all(r['osztaly'] == 'kimaradt' and not r['javitoreteg'] for r in rs)
+    vart = {k for k, ss in n.items() if mind_kimaradt(ss)}
+    lista = {(r['strong'], r['igehely']) for r in E.tsv_dict(os.path.join(E.REPO, E.KI_MAPPA, 'nem_letezo_vers.tsv'))}
+    all_(vart == lista, 'nem létező: a tárolt lista %d, újraszámolva %d kulcs' % (len(lista), len(vart)))
+
+
+def k2_felulir(jegy, prof, sorok, tarolt):
+    """Más szakasz vagy előfordulás sora nem ír felül."""
+    def par(sz_a, el_a, sz_b, el_b):
+        a = E.Sor(tabla='a', n=1, lanc='l', rang=1, kulcs=('k',), fajta='hiba', elofajta='hiba', szakasz=sz_a,
+                  cellak={'elofordulas': el_a})
+        b = E.Sor(tabla='b', n=2, lanc='l', rang=2, kulcs=('k',), fajta='hiba', elofajta='hiba', szakasz=sz_b,
+                  cellak={'elofordulas': el_b})
+        E.felulirasok([a, b])
+        return a.fajta
+    all_(par('24', '1', '8', '1') == 'hiba', 'felülírás: más szakasz sora felülír')
+    all_(par('8', '2', '8', '1') == 'hiba', 'felülírás: más előfordulás sora felülír')
+    all_(par('8', '1', '8', '1') == 'felulirta', 'felülírás: a saját hely sora nem ír felül')
+    all_(par('8', '1', '', '') == 'felulirta', 'felülírás: hely nélküli sor nem ír felül')
+    azon = {s.azon(): s for s in sorok}
+    rossz = []
+    for s in sorok:
+        m = re.match(r'(?:felülírta|ellentmond): (\S+#\d+)', s.indok)
+        if m and s.fajta in ('felulirta', 'ellentmondas') and not E.ugyanaz_a_hely(s, azon[m.group(1)]):
+            rossz.append((s.azon(), m.group(1)))
+    all_(not rossz, 'felülírás: %d sort más hely sora ír felül, pl. %s' % (len(rossz), rossz[:3]))
+
+
+def k2_jelentes(jegy, prof, sorok, tarolt):
+    """Apróságok: nincs `%%` a jelentésben; a kérdések sorrendben számozottak."""
+    with open(os.path.join(E.REPO, E.KI_MAPPA, 'JELENTES.md'), encoding='utf-8') as f:
+        j = f.read()
+    all_('%%' not in j, 'jelentés: `%%` áll benne')
+    k = [int(x) for x in re.findall(r'^(\d+)\. ', j.split('## 9. Kérdések a kapitánynak')[1].split('\n## ')[0], re.M)]
+    all_(k == list(range(1, len(k) + 1)), 'jelentés: a kérdések számozása: %s' % k)
+
+
+TETELEK = (t1_d62, t2_szakasz, t3_bdb_mutato, t4_mar_kezelt, t6_azonos, t7_jelolt,    # az 5. a `rontasok`
+           k2_nyitott, k2_nem_letezo, k2_felulir, k2_jelentes)
 
 
 # (e) független próba: javítások, amelyekről a git-történetből tudható, hogy az adatban vannak (proba.py)
