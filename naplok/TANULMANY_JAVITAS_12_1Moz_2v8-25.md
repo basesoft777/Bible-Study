@@ -14,7 +14,7 @@ Modell: `claude-opus-5-6` (gazda, felhő; a kért modell Opus 5.6, egyezik)
 | 4 | 3. szakasz, Remez: a 2:25 és a 3:1 hasonló hangzása „sok kommentátor szerint tudatos irodalmi szójáték”, név és forrás nélkül | irányítás, 3. pont; brief B5; a DT1248 (2) mintája | javítva: az állítás kikerült; a két szó közelsége mint megfigyelés maradt |
 | 5 | 7. szakasz, a H6174 sora: a 4. lelet párja („irodalmi szójáték”) | saját keresés a teljes fájlban | javítva: „hangzásbeli közelség” |
 
-**Mérleg: 5 lelet, 5 javítva, 0 meghagyva.** Döntés: DT-F75r (`dontesek/uj/f75-tm2-7.md`).
+**Mérleg: 5 lelet, 5 javítva, 0 meghagyva.** Döntés: DT1255 (`dontesek/uj/f75-tm2-7.md`).
 
 ## Mi változott, és miért
 

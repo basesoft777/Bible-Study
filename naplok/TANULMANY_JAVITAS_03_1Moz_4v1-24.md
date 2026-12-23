@@ -14,7 +14,7 @@ Modell: `claude-opus-5-6` (gazda, felhő; a kért modell Opus 5.6, egyezik)
 | 4 | 6. szakasz: az „Alkalmazás és tanítványság” rész és a nevesített tanítók | irányítás, 1–2. pont | javítva: az egész rész törölve |
 | 5 | 3. szakasz, ⚠️ „Lámek dala”: a „próza szerves része” olvasatnak nincs képviselője | saját keresés; irányítás, 3. pont | javítva: a második olvasat törölve |
 
-**Mérleg: 5 lelet, 5 javítva, 0 meghagyva.** Döntés: DT-F75i (`dontesek/uj/f75-tm2-1.md`).
+**Mérleg: 5 lelet, 5 javítva, 0 meghagyva.** Döntés: DT1254 (`dontesek/uj/f75-tm2-1.md`).
 
 ## Mi változott, és miért
 

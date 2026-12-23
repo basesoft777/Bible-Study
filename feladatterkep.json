@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-23",
-   "commit": "b0c57e2cd"
+   "commit": "947bfc3f8"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -6875,6 +6875,16 @@
      "🟢"
     ],
     "sor": 1182
+   },
+   {
+    "id": "DT1255",
+    "feladat": "F75 TM2.7: az 1Móz 2:8-25 Sodja és a „mezítelen”–„ravasz” szójáték",
+    "kerdes": "(1) Az Ef 5:31-32 a P/R/D rétegekben nem szerepel: levezetést vagy feltételes alakot kapjon? (2) A Remez szerint a 2:25 és a 3:1 hasonló hangzása „sok kommentátor szerint tudatos irodalmi szójáték”; név és forrás nincs, az audit nem jelezte.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1185
    }
   ],
   "javasolt": [],
@@ -9990,6 +10000,18 @@
      "🟢"
     ],
     "sor": 1183,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1254",
+    "feladat": "F75 TM2.1: az 1Móz 4:1-24 két vitás pontja képviselő nélküli oldallal",
+    "kerdes": "(1) Nód jelképes olvasata Westermann nevén nem igazolt, a földrajzi oldalnak nincs neve: mi maradjon a pontból? (2) Lámek dalánál „a próza szerves része” olvasatnak nincs képviselője; az audit ezt nem jelezte, a DT1244 (3) szabálya viszont a képviselő nélküli állítást kizárja.",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1184,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }
