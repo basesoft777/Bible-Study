@@ -707,13 +707,13 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Döntés** (szó szerint: „elfogadva”, az ANTROP-001 és a TEREMT-001 két önálló tervére; előtte: „A Károli a most futó tervbe. Ha jól értettem. Az ANTROP és a TEREMNT 2 új terv”).
 - **Tartalom:** a TEREMT-001 terve a #239 szálon (TE1–TE4), az ANTROP-001 terve az új #297 briefben (AN1–AN4); a lépések az `adat/terv_lepesek.tsv`-ben, a task-szerződések a `naplok/F239_TERV_2026-12-23.md` és a `naplok/F297_TERV_2026-12-23.md` fájlban. A 241-ben a KU4, KU5 és P6 elvetve (átkerült), a KU24 (KU24.1, KU24.2) adja az indulási jeleket.
 - **A D35 szűkül:** a „Igen, nulláról” szó az ANTROP-001 prózájára vonatkozik; a gyűjtés, a 33 jelölt és a határ marad. Ezzel a D72 NYITOTT pontja lezárva.
-- **Nincs még szó:** a TE1 (a 2026-12-02-i lap rögzítése) a kiadás előtt csak a szerkesztő külön szavára indul.
+- **Nincs még szó:** a TE1 (a 2026-12-02-i lap rögzítése) a kiadás előtt csak a szerkesztő külön szavára indul. (Módosítja: D81.)
 - **Érinti:** KU4, KU5, KU8, KU10, KU18, KU20, KU23, KU24, P6.
 
 ### D76 — az átemelt BDB-javítások két tanú nélkül (a szerkesztő, 2026-12-23)
 - **Döntés** (szó szerint: „igen”, erre a mondatra: „a már élő BDB-javítások maradjanak, ha a csoportjuk mintája legalább 98%-ban jó”).
 - **Marad:** szórend, kötőjel, mém–pé, átírás, egyéb, csak mássalhangzós egyezés.
-- **Nyers alakra vissza, név szerint nyitva:** rés–dálet, B78, a hivatkozás és a „[…]” minden nem igazolt cseréje.
+- **Nyers alakra vissza, név szerint nyitva:** rés–dálet, B78, a hivatkozás és a „[…]” minden nem igazolt cseréje. (Módosítja: D79.)
 - **Érinti:** KI23.9, D56.
 
 ### D77 — a Károli-háló mondatmintája (a szerkesztő, 2026-12-23)
@@ -722,3 +722,22 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Bizonytalan:** „A Károliban itt is »romlás« áll, de a versben nincs ott sem a φθείρω (ftheiró), sem a φθορά (fthora).” (mindig a motívumnak az adott magyar szó alatt keresett héber vagy görög szava, névvel). A záró „ezért a vers nem tartozik a motívumhoz” elmarad.
 - **Feltétel:** a bizonytalan mondat csak akkor írható be, ha a megnevezett szavak egyike sem áll a versben; a 12 vers, ahol a gépi jel szerint a motívum szava mégis ott áll (`naplok/INDOK_ITELET/KAROLI_HALO.md`), a KI16.7-ben egyenként nézendő. Többverses sorra a minta többes számú alakja, beírás előtt tíz soros mintaívvel a szerkesztő elé.
 - **Érinti:** KI16.7 (a leírásában a „KI22.18 mondatmintája” helyett a D77 mintája), D73.
+
+### D78 — a Thayer hiányos helyei és hamis versszámai (a szerkesztő, 2026-12-23)
+- **Döntés** (szó szerint: „Igen, jelöljük a Thayer hiányos helyeit”): a kiesett igehelyű, nem pótolható helyek (mérve legalább 85) „[…]” jelet kapnak, egyszeri magyarázattal.
+- **Döntés** (szó szerint: „Igen, javítsuk”, a „Javíthatjuk a Thayer-szótár 13 igazoltan hibás versszámát?” kérdésre): a TAGNT-tal is igazolt 13 hamis „:1” versszám javítandó, a másik 2 név szerint nyitott.
+- **Érinti:** KI23.4.
+
+### D79 — a BDB „[…]” jelei visszakerülnek, két kivétellel (a szerkesztő, 2026-12-23)
+- **Döntés** (szó szerint: „mehet”, a „tegyük vissza a jeleket, két kivétellel: ahol a Sefaria szócikke ugyanott folyamatos szöveget mutat; a 4 ismert hamis jelnél” javaslatra; a kb. 520 szócikk nélküli hely kockázatát ismerve).
+- **Feltétel** (a kapitány megállási határa): a kb. 520 helyes rész vak mintájában 50-ből 5-nél több hamis jel megállít.
+- **Érinti:** KI23.9. (A D76-ot módosítja.)
+
+### D80 — a héber versszámok átváltása javul, a szótár szövege nem változik (a szerkesztő, 2026-12-23)
+- **Döntés** (szó szerint: „Igen, kerüljön be”, a „Bekerüljön a versszám-átváltás javítása a kiadás előtti tervbe?” kérdésre): a szótár szövegében versszámot nem írunk át; a meglévő átváltás javul, a KI23.7 első lépéseként, a kiadás előtt, külön committal és naplóval, a jeljavítások előtt.
+- **A Tervező mért számai** (`naplok/F241_VERSSZAM_ATVALTAS_terv_2026-12-23.md`): mind a 26 jelöletlen hely BDB; a táblában 176 sor tér el a versmegfeleltetéstől (Préd 5: 155; Préd 4: 11; Neh 7: 8; 4Móz 25: 2), ebből 171 javítandó és 5 (lovak) marad; próbafutásban a biztos hiba 31 → 2, a kétértelmű 238 → 47. A Thayer ószövetségi versszámozása nincs mérve.
+- **Érinti:** KI23.7.
+
+### D81 — a TE1 külön szava megvan (a szerkesztő, 2026-12-23)
+- **Döntés** (szó szerint: „Igen, most írjuk le”, a „Leírjuk most egy naplóba a TEREMT-001 december 2-i lapját?” kérdésre): csak napló (`naplok/TEREMT_FOLYT/`), ítélet nélkül. A két cikkterv többi lépése a kiadás után indul.
+- **Érinti:** a #239 TE1. (A D75 „Nincs még szó” sorát módosítja.)
