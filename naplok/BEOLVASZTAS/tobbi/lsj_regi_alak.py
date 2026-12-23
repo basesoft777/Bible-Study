@@ -3,8 +3,8 @@
 m = a régi szöveg hányada az újban, p = az új hányada a régiben (a szaraz_proba.py lefedettsége, a görög váz és az angol szavak minimuma).
 Osztály a vak ítélettel együtt (lsj_vak_itelet.tsv; a kivonat csak a szöveg elejét mutatta):
   regi_hibas       a vak ítélő szerint a régi „mas” vagy „vegyes”;
-  regi_vegyes_gepi a vak ítélő a régi elejét jónak látta, de az új teljes szövege benne van (p ≥ 0,9), és a réginek < 0,9-e van az újban: idegen többlet;
-  regi_azonos      mindkét irány ≥ 0,9: a régi ugyanaz a szöveg, a csere tartalmilag felesleges;
+  regi_vegyes_gepi a vak ítélő a régi elejét jónak látta, de az új teljes szövege benne van (p ≥ 0,9), de a régiben más is áll: idegen szócikk vagy Strong-mondat;
+  regi_azonos      m ≥ 0,99 és p ≥ 0,97: a régi ugyanaz a szöveg (a 13 sor szókülönbsége kézzel is átnézve: legfeljebb egy utaló alcím helye);
   regi_kerdeses    minden más, ahol a vak ítélő a régit jónak látta;
   nincs_itelet     a sor nem volt a vak mintában.
 """
@@ -28,7 +28,7 @@ for r in tabla('lsj_kiserolap.tsv'):
         o = 'nincs_itelet'
     elif v['masik_itelet'] in ('mas', 'vegyes'):
         o = 'regi_hibas'
-    elif m >= .9 and p >= .9:
+    elif m >= .99 and p >= .97:
         o = 'regi_azonos'
     elif p >= .9:
         o = 'regi_vegyes_gepi'

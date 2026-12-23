@@ -126,17 +126,25 @@ Az ítélő csak a szót és két kivonatot (szócikkenként 420 karakter) láto
   124 sorból 45 hibás. A 181 gépi írandó sor mind egy szócikkes; két szócikkes 7 sor van, mind `dontes_pontos`.
 - **G0211, G2436:** a jelzés szerint nincs önálló szócikkük, a vak ítélő szerint a szöveg a saját szócikkük; a jelzés ellenőrizendő.
 
-**A régi alak (84 nem sablonos cella; `lsj_regi_alak.tsv`):** 51 hibás (más szó vagy idegen szócikk), 5 kevert (a jó szöveg mellett idegen többlet), **19 azonos
-az új szöveggel**, 4 kérdéses (G2102, G3305, G3555, G4556), 5 nem volt a mintában (A5: G0858, G1174, G2655, G3660, G4517).
+**A régi alak (84 nem sablonos cella; `lsj_regi_alak.tsv`):** 51 hibás (más szó vagy idegen szócikk), 11 kevert (a jó szöveg mellett idegen szócikk vagy Strong-mondat),
+**13 azonos az új szöveggel**, 4 kérdéses (G2102, G3305, G3555, G4556), 5 nem volt a mintában (A5: G0858, G1174, G2655, G3660, G4517). *Helyesbítés: az első mérés
+19 azonosat írt; G2016, G2865, G3122, G3491, G3778, G4245 a teljes szövegük szerint kevert.*
 
-**Ellentmondó lemma-tanú:** a 176 gépi, egy szócikkes, pótszöveges sorból 55-nél a Macula vagy a Strong-szótár más szótári alakot ad. 47-nél ez csak igenem vagy
-nyelvtani nem (πορεύω / πορεύομαι, δίδραχμος / δίδραχμον): ugyanaz a szó. **8-nál más szó vagy más tő: kézi ítéletig nyitott** — G0471 (ἀντεῖπον / ἀντιλέγω),
-G0925 (βαρύνω / βαρέω), G1452 (ἐγγύτερος / ἐγγύς), G2082 (ἐσωτέρω / ἐσώτερος), G2277 (ἤτω / εἰμί), G3391 (μία / εἷς), G4275 (προεῖδον / προοράω),
-G4668 (Σμύρνα / Σμυρναῖος). A szétválasztás a gazda ítélete (manual).
+**Ellentmondó lemma-tanú, 13 sor, kézi ítéletig nyitott** (a Macula vagy a Strong-szótár más szót vagy más tövet ad; a szétválasztás a gazdáé, manual): G0471, G0925, G1452,
+G2082, G2277, G3391, G4275, G4668, G2046, G2442, G4483, G4833, G5315. Ahol csak az igenem, a nyelvtani nem vagy az írásmód tér el (πορεύω / πορεύομαι, πανδοκεύς /
+πανδοχεύς), ott ugyanaz a szó áll: nem ellentmondás.
 
-**Betű szerint írható: 168. Nyitott: 124** — 8 ellentmondó lemma, 5 gépi A5, 33 `kezi`, 54 `dontes_pontos`, 24 `dontes_szulo`.
-Ha a teljes egészében megítélt módszernél a soronkénti ítélet elég volna, további 33 `kezi`, 37 `dontes_pontos` és 16 `dontes_szulo` sor volna írható
-(jó új szöveg, hibás vagy kevert régi; ezek lemma-ellentmondását beírás előtt ugyanígy nézni kell); a többi 38 akkor is nyitva marad.
+**Az 1024 sor állapota (`lsj_zaras.tsv`), a szerkesztő két döntése után (2026-12-23: „Igen, elég”; „Igen, törölhető”):**
+
+| állapot | sor |
+|---|---|
+| `irhato` (`lsj_csere_irhato.tsv`) | 255: 168 gépi, 32 `kezi`, 37 `dontes_pontos`, 18 `dontes_szulo` |
+| `nem_hiba` | 13 (közte 4 szülőszócikk: G0089, G0149, G0209, G3644; a jelzésmondatuk nem kerül az adatba) |
+| `uritheto` (`lsj_potszoveg_csere.tsv`) | 652 |
+| `nyitott` a 292-ből | 24: 13 ellentmondó lemma, 5 A5, 4 kérdéses régi alak, G1390, G1650 |
+| `nyitott` a 732-ből | 80: 72 A5, 2 B1, 2 V, és 4 a 656-ból |
+
+A 656 régi szövegéből 4 nem puszta helykitöltő: G4555 (jelentés: „sardine”), G0095, G0147, G0274 („see …” utaló, kettőnél határozói alakkal).
 
 ## 6. LXX: mit változtatna az LXX_OS mint tanú
 
@@ -147,6 +155,9 @@ Ha a teljes egészében megítélt módszernél a soronkénti ítélet elég vol
 - 39 sor kézi ítéletet kér: a régi Strong ugyanazon az ékezet nélküli alakon máshol valódi, de más szó (Βόες = Boáz, Mt 1:5; Φόρου, ApCsel 28:15;
   ζητήσεις főnév, 1Tim 6:4; ἀνοίξει, Ef 6:19; Ἀπολλύων, Jel 9:11).
 - 22 token helyes szavának nincs Strong-száma: ott az új cella üres volna.
+
+**Vak minta (`lxx_vak_itelet.tsv`):** az 50 írható tokenből 50-nél az új szó jó, a régi hibás; a közéjük kevert 30 más tokenből 30-nál is. Az utóbbiak így is egytanúsak vagy
+kézi ítéletre várnak, nyitva maradnak. Beadandó: `lxx_csere_irhato.tsv`, 89 sor; az LXX_OS tanúsora (család: `lxx`) még nincs a `tanuk.tsv`-ben.
 
 ## 7. Külön kóddal ellenőrizve
 

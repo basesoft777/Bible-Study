@@ -1,0 +1,60 @@
+"""KI23.3 — az LSJ-javítótábla mind az 1024 sorának állapota egy helyen: lsj_zaras.tsv (a többi lsj_*.tsv listából; adatot nem ír).
+
+allapot: `irhato` (a D62 betűje szerint) · `nem_hiba` (a régi szöveg azonos az újjal; kapitányi döntés, 2026-12-23) · `uritheto` (csak helykitöltő) · `nyitott` (név szerint, okkal).
+"""
+import collections, os, sys
+sys.stdout.reconfigure(encoding='utf-8'); sys.stderr.reconfigure(encoding='utf-8')
+ITT = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ITT)
+from lsj_vak_minta import tabla  # noqa: E402
+# a gazda ítélete (manual): a Macula vagy a Strong-szótár itt más szót vagy más tövet ad (MERES.md 5.)
+ELLENTMOND = {'G0471', 'G0925', 'G1452', 'G2082', 'G2277', 'G3391', 'G4275', 'G4668',
+              'G2046', 'G2442', 'G4483', 'G4833', 'G5315'}
+regi = {r['strong']: r for r in tabla('lsj_regi_alak.tsv')}
+vak = {r['strong']: r for r in tabla('lsj_vak_itelet.tsv') if not r['csoport'].startswith('ep_')}
+ki = []
+for r in tabla('lsj_kiserolap.tsv'):
+    s, m = r['strong'], r['modszer']
+    e = regi[s]['eredmeny'] if s in regi else 'regi_hibas'
+    uj = vak[s]['perseus_itelet'] if s in vak else '-'
+    if e == 'regi_azonos':
+        a = ('nem_hiba', 'a régi szöveg azonos az újjal' + ('; a szülőszócikk-jelzés nem kerül az adatba' if m == 'dontes_szulo' else ''))
+    elif s in ELLENTMOND:
+        a = ('nyitott', 'ellentmondó lemma-tanú')
+    elif e == 'nincs_itelet':
+        a = ('nyitott', 'a régi cella kevert, vak ítélet nincs')
+    elif e == 'regi_kerdeses':
+        a = ('nyitott', 'a régi alak hibája nem igazolt')
+    elif uj not in ('-', 'sajat', 'szulo'):
+        a = ('nyitott', 'az új szövegben idegen homográf is áll')
+    elif m == 'gepi_lemma_egyezes':
+        a = ('irhato', 'mért tanú; a régi cella pótszöveg')
+    else:
+        a = ('irhato', 'minden sora vakon megítélve, ez a sor jó (a szerkesztő, 2026-12-23: „Igen, elég”)')
+    ki.append((s, r['tipus'], m) + a)
+for r in tabla('lsj_potszoveg.tsv'):
+    ki.append((r['strong'], 'nincs_szocikk', '-', r['allapot'], r['ok'] + ('; a szerkesztő, 2026-12-23: „Igen, törölhető”' if r['allapot'] == 'uritheto' else '')))
+assert len(ki) == 1024 == len({x[0] for x in ki})
+with open(os.path.join(ITT, 'lsj_zaras.tsv'), 'w', encoding='utf-8', newline='\n') as f:
+    f.write('# GENERÁLT: naplok/BEOLVASZTAS/tobbi/lsj_zaras.py | scope=adat/lsj_forras_javitas.tsv 1024 sora | forras=lsj_kiserolap, lsj_regi_alak, lsj_vak_itelet, lsj_nincs_szocikk | ts=2026-12-23\n')
+    f.write('\n'.join('\t'.join(x) for x in [('strong', 'tipus', 'modszer', 'allapot', 'ok')] + sorted(ki)) + '\n')
+for k, n in sorted(collections.Counter((x[3], x[4], x[2] if x[1] != 'nincs_szocikk' else '-') for x in ki).items()):
+    print(n, *k, sep=' | ')
+
+# a beadandó csere-lista: az `irhato` sorok a lsj_csere.tsv-ből; a nem sablonos régi cellánál a régi alak kézi ítéletével
+jo = {x[0]: x for x in ki if x[3] == 'irhato'}
+sorok = tabla('lsj_csere.tsv')
+fej = list(sorok[0])
+with open(os.path.join(ITT, 'lsj_csere_irhato.tsv'), 'w', encoding='utf-8', newline='\n') as f:
+    f.write('# GENERÁLT: naplok/BEOLVASZTAS/tobbi/lsj_zaras.py | scope=a lsj_zaras.tsv `irhato` perseus_* sorai | forras=lsj_csere.tsv + lsj_vak_itelet.tsv + lsj_regi_alak.tsv | ts=2026-12-23\n' + '\t'.join(fej) + '\n')
+    for r in sorok:
+        s = r['kulcs'].split('=')[1]
+        if s not in jo:
+            continue
+        if not r['regi_proba'].startswith('hibas'):
+            e = regi[s]['eredmeny']
+            miert = {'regi_hibas': 'a vak ítélő szerint a régi szöveg %s szócikk' % {'mas': 'más szó', 'vegyes': 'idegen szöveggel kevert'}.get(regi[s]['regi_vak'], '?'),
+                     'regi_vegyes_gepi': 'a jó szöveg mellett idegen szócikk vagy Strong-mondat is áll a régi cellában'}[e]
+            assert '?' not in miert, s
+            r['regi_proba'] = 'hibas::%s::nem_keresheto: szótári szócikk, nem bibliai hely::kezi: claude-opus-5-6 | 2026-12-23 | %s' % (r['kulcs'], miert)
+        f.write('\t'.join(r[o] for o in fej) + '\n')
+print('beadandó csere:', len(jo))
