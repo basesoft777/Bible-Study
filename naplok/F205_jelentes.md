@@ -137,4 +137,4 @@ Ma egyetlen tanulmányban sincs kitöltött blokk, ezért a lefedettség minden 
 
 ### 4.6 Melyik eszköz számol
 
-**Folyamatosan számoló eszköz ma nincs.** Az `alapvonal.py` a felsorolt, lezárt naplókra készült, rögzített sorhatárokkal; új cikk naplóját nem olvassa. A `lektor_kerdesek.py` kérdéssort ír, sorra nem bont; a `lap_hibaszam.py` laponként számol. Az új eszköz külön feladat (N-F205c). Ahhoz, hogy a mai „nincs mérés” helyek kitöltődjenek, a cikk menetének a jelentéspont-, fordítás-, vita-, visszhang- és versszám-pótlásnál az érintett igehelyet is naplóznia kell.
+**Folyamatosan számoló eszköz ma nincs.** Az `alapvonal.py` a felsorolt, lezárt naplókra készült, rögzített sorhatárokkal; új cikk naplóját nem olvassa. A `lektor_kerdesek.py` kérdéssort ír, sorra nem bont; a `lap_hibaszam.py` laponként számol. Az új eszköz külön feladat (N323). Ahhoz, hogy a mai „nincs mérés” helyek kitöltődjenek, a cikk menetének a jelentéspont-, fordítás-, vita-, visszhang- és versszám-pótlásnál az érintett igehelyet is naplóznia kell.
