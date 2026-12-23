@@ -185,7 +185,6 @@ bdb_pr-08222	angol	H2044	4	אַשְׁמֹּת	אַשְׁפֹּת	eldonthetetlen
 bdb_pr-08248	angol	H2054	2	חֲפַכְמַּךְ	חֲפַכְפַּךְ	eldonthetetlen		
 bdb_pr-08303	angol	H2063	11	יָרִים וְזֶה יַשְׁמִּיל זֶה,	זֶה יַשְׁפִּיל וְזֶה יָרִים,	uj_igazolt	Zsolt 75:8: זֶ֥היַ֝שְׁפִּ֗ילוְזֶ֣היָרִֽים	
 bdb_pr-08476	angol	H2091	8	ז ׳תַּמּוּחֵי כֶּסֶף בְּמַשְׂכִּיּוֺת	תַּפּוּחֵי ז׳ בְּמַשְׂכִּיּוֺת כֶּסֶף	uj_igazolt	Péld 25:11: תַּפּוּחֵ֣יזָ֭הָבבְּמַשְׂכִּיּ֥וֹתכָּ֑סֶף	
-bdb_pr-08545	angol	H2094	6	מִמֶּנִּי,	מִפֶּנִּי,	regi_all		Ez 3:17: מִמֶּֽנִּי
 bdb_pr-08606	angol	H2106	2	מִּנָּה,),	פִּנָּה,),	eldonthetetlen		
 bdb_pr-08645	angol	H2114	13	לְזָרָא לָכֶם וְהָיָה מֵאַמְּכֶם יֵצֵא אֲשֶׁר עַד	עַד אֲשֶׁר יֵצֵא מֵאַפְּכֶם וְהָיָה לָכֶם לְזָרָא	uj_igazolt	4Móz 11:20: עַ֤דאֲשֶׁריֵצֵא֙מֵֽאַפְּכֶ֔םוְהָיָ֥הלָכֶ֖םלְזָרָ֑א	
 bdb_pr-08657	angol	H2119	5	אִסְתְּמִּיתִי	אִסְתְּפִּיתִי	eldonthetetlen		
@@ -400,7 +399,6 @@ bdb_pr-16327	angol	H3729	4	לְכַמָּתָךְ	לְכַפָּתָךְ	eldonth
 bdb_pr-16329	angol	H3729	4	מְכַמְּתִין	מְכַפְּתִין	eldonthetetlen		
 bdb_pr-16369	angol	H3753	2	וּבַמְּרָדִים וּבַצַּבִּים וּבָרֶכֶב בַּסּוּסִים;	בַּסּוּסִים וּבָרֶכֶב וּבַצַּבִּים וּבַפְּרָדִים;	uj_igazolt	Ézs 66:20: בַּסּוּסִ֡יםוּ֠בָרֶכֶבוּבַצַּבִּ֨יםוּבַפְּרָדִ֜ים	
 bdb_pr-16402	angol	H3768	2	Talmud כָּרְמְּסָא;	[…] Talmud כָּרְפְּסָא;	eldonthetetlen		
-bdb_pr-16462	angol	H3781	2	וְכַילַמּוֺת Paslm Jer	וְכַילַפּוֺת Psa	eldonthetetlen		
 bdb_pr-16475	angol	H3782	9	מִמָּנֶיךָ וְיאֹבְדוּ יִכָּֽשְׁלוּ	יִכָּֽשְׁלוּ וְיאֹבְדוּ מִפָּנֶיךָ	uj_igazolt	Zsolt 9:4: יִכָּשְׁל֥וּוְ֝יֹאבְד֗וּמִפָּנֶֽיךָ	
 bdb_pr-16503	angol	H3789	5	וְאָחוֺר מָּנִים כְּתוּבָה וְהִיא	וְהִיא כְּתוּבָה פָּנִים וְאָחוֺר	uj_igazolt	Ez 2:10: וְהִ֥יאכְתוּבָ֖הפָּנִ֣יםוְאָח֑וֹר	
 bdb_pr-16545	angol	H3789	9	׳י עַמִּים בִּכְתוֺבּ יִסְמֹּר	י׳ יִסְפֹּר בִּכְתוֺבּ עַמִּים	uj_igazolt	Zsolt 87:6: יְֽהוָ֗היִ֭סְפֹּרבִּכְת֣וֹבעַמִּ֑ים	
@@ -460,7 +458,6 @@ bdb_pr-18900	angol	H4390	14	כַּמּוֺ	כַּפּוֺ	uj_igazolt	3Móz 9:17:
 bdb_pr-19100	angol	H4440	2	הַמּ ׳מִשְׁמַּחַת	מִשְׁפַּחַת הַמּ׳	uj_igazolt	4Móz 26:45: מִשְׁפַּ֖חַתהַמַּלְכִּיאֵלִֽי	
 bdb_pr-19128	angol	H4454	3	יַבְדִּיל וְלֹא עָרְמּוֺ מִמּוּל אֶתרֿאֹשׁוֺ וּמָלַק	וּמָלַק אֶת־ראֹשׁוֺ מִמּוּל עָרְפּוֺ וְלֹא יַבְדִּיל	uj_igazolt	3Móz 5:8: וּמָלַ֧קאֶתרֹאשׁ֛וֹמִמּ֥וּלעָרְפּ֖וֹוְלֹ֥איַבְדִּֽיל	
 bdb_pr-19212	angol	H4479	6	יִמֵּל לָא מִןדִּֿי,	מִן־דִּי לָא יִפֵּל,	eldonthetetlen		
-bdb_pr-19215	angol	H4480	2	מִּ	פִּ	eldonthetetlen		
 bdb_pr-19232	angol	H4480	3	מִמֹּה	מִפֹּה	eldonthetetlen		
 bdb_pr-19252	angol	H4480	4	מִמַּחַד שָׁלוֺם בָּֽתֵּיהֶם	בָּֽתֵּיהֶם שָׁלוֺם מִפַּחַד	uj_igazolt	Jób 21:9: בָּתֵּיהֶ֣םשָׁל֣וֹםמִפָּ֑חַד	
 bdb_pr-19258	angol	H4480	6	מִמָּנִים	מִפָּנִים	uj_igazolt	2Sám 10:9: מִפָּנִ֖ים	
@@ -666,11 +663,10 @@ bdb_pr-25748	angol	H5892	8	הַמְּרָזִי כֹּפֶר	כֹּפֶר הַפ
 bdb_pr-25750	angol	H5892	8	הַמְּרָזוֺת	הַפְּרָזוֺת	uj_igazolt	Eszt 9:19: הַפְּרָזוֹת֒	
 bdb_pr-25884	angol	H5920	10	עָלַי נֶהְמַּךְ וְהוֺדִי	וְהוֺדִי נֶהְפַּךְ עָלַי	eldonthetetlen		
 bdb_pr-25898	angol	H5920	12	מִשְׁמָּטוֺ עַל	עַל מִשְׁפָּטוֺ	uj_igazolt	Jer 30:18: עַלמִשְׁפָּט֥וֹ	
-bdb_pr-26028	angol	H5920	34	מּ	פּ	eldonthetetlen		
 bdb_pr-26099	angol	H5920	47	עלתַּֿבְלִיתָם וְאַמִּי	וְאַפִּי על־תַּבְלִיתָם	uj_igazolt	Ézs 10:25: וְאַפִּ֖יעַלתַּבְלִיתָֽם	
 bdb_pr-26134	angol	H5920	53	עַלמְּֿנֵי מִּי,	עַל־פְּנֵי פִּי,	eldonthetetlen		
 bdb_pr-26138	angol	H5920	53	מָּנִים מֶּה,	פָּנִים פֶּה,	eldonthetetlen		
-bdb_pr-26152	angol	H5920	65	הַבְּאֵד מִּי	הַבְּאֵר פִּי	eldonthetetlen		
+bdb_pr-26152	angol	H5920	65	הַבְּאֵד מִּי	הַבְּאֵד פִּי	eldonthetetlen		
 bdb_pr-26265	angol	H5923	2	׳מָּרַק	׳פָּרַק	eldonthetetlen		
 bdb_pr-26277	angol	H5927	6	הַמַּחַת מִ(תּוֺךְ)	מִ(תּוֺךְ) הַפַּחַת	eldonthetetlen		
 bdb_pr-26389	angol	H5953	9	לִמֵּט	לִפֵּט	eldonthetetlen		
@@ -711,8 +707,6 @@ bdb_pr-27772	angol	H6288	2	מֹּראֹתָיו	פֹּראֹתָיו	eldonthetet
 bdb_pr-27774	angol	H6288	3	מּוּרָה	פּוּרָה	eldonthetetlen		
 bdb_pr-27776	angol	H6288	3	מֻּארָה).	פֻּארָה).	uj_igazolt	Ézs 10:33: פֻּארָ֖ה	
 bdb_pr-27784	angol	H6290	3	מַּגָּה	פַּגָּה	eldonthetetlen		
-bdb_pr-27785	angol	H6290	3	מַּגִּין; so Syriac	פַּגִּין; so Syriac […]	eldonthetetlen		
-bdb_pr-27786	angol	H6290	3	unripe fruit; מַּגָּא	[…] unripe fruit; פַּגָּא	eldonthetetlen		
 bdb_pr-27787	angol	H6291	2	[מַּגָּה]	[פַּגָּה]	eldonthetetlen		
 bdb_pr-27789	angol	H6291	2	מַּגֶּיהָ	פַּגֶּיהָ	uj_igazolt	Én 2:13: פַגֶּ֔יהָ	
 bdb_pr-27792	angol	H6291	3	מִּגּוּל	פִּגּוּל	eldonthetetlen		
@@ -785,7 +779,6 @@ bdb_pr-28145	angol	H6331	10	מִשְׁמָּט	מִשְׁפָּט	eldonthetetlen
 bdb_pr-28153	angol	H6331	17	וְכֻמַּר,	וְכֻפַּר,	uj_igazolt	Ézs 28:18: וְכֻפַּ֤ר	
 bdb_pr-28155	angol	H6331	18	וַיְפַרְמְּרֵנִי	וַיְפַרְפְּרֵנִי	uj_igazolt	Jób 16:12: וַֽיְפַרְפְּרֵ֗נִי	
 bdb_pr-28157	angol	H6331	19	[מָּרַר]	[פָּרַר]	eldonthetetlen		
-bdb_pr-28159	angol	H6331	19	shake Aramaic אִתְמַּרְמַּר,	[…] shake Aramaic אִתְפַּרְפַּר,	eldonthetetlen		
 bdb_pr-28160	angol	H6331	19	מִּרְמֵּר);	פִּרְפֵּר);	eldonthetetlen		
 bdb_pr-28161	angol	H6331	21	אֶרֶץ הִתְמּוֺרְרָה מּוֺר	פּוֺר הִתְפּוֺרְרָה אֶרֶץ	uj_igazolt	Ézs 24:19: פּ֤וֹרהִֽתְפּוֹרְרָה֙אֶ֔רֶץ	
 bdb_pr-28163	angol	H6331	22	מּוֺרַרְתָּ	פּוֺרַרְתָּ	uj_igazolt	Zsolt 74:13: פוֹרַ֣רְתָּ	
@@ -895,12 +888,11 @@ bdb_pr-28788	angol	H6426	2	[מָּלַץ]	[פָּלַץ]	eldonthetetlen
 bdb_pr-28790	angol	H6426	2	יִתְמַּלָּצוּן	יִתְפַּלָּצוּן	uj_igazolt	Jób 9:6: יִתְפַלָּצֽוּן	
 bdb_pr-28799	angol	H6428	2	יִתְמַּלָּ֑שׁוּ בָּאֵפֶר	בָּאֵפֶר יִתְפַּלָּ֑שׁוּ	uj_igazolt	Ez 27:30: בָּאֵ֖פֶריִתְפַּלָּֽשׁוּ	
 bdb_pr-28800	angol	H6428	2	בָאֵפֶר הִתֵמַּלֵּשִׁי	הִתֵפַּלֵּשִׁי בָאֵפֶר	eldonthetetlen		
-bdb_pr-28801	angol	H6428	2	הִתֵמַּלְּשׁוּ Mic	הִתֵפַּלְּשׁוּ Jer	eldonthetetlen		
 bdb_pr-28820	angol	H6432	2	מְּלֵתִי	פְּלֵתִי	eldonthetetlen		
 bdb_pr-28830	angol	H6434	2	מִּנּוֺת	פִּנּוֺת	uj_igazolt	1Kir 7:34: פִּנּ֔וֹת	
 bdb_pr-28834	angol	H6434	2	מִּנּוֺת	פִּנּוֺת	uj_igazolt	1Kir 7:34: פִּנּ֔וֹת	
 bdb_pr-28836	angol	H6434	3	מִּנּוֺתָיו	פִּנּוֺתָיו	eldonthetetlen		
-bdb_pr-28842	angol	H6434	4	הַמּ ׳שַׁעַד	הַפּ ׳שַׁעַר	eldonthetetlen		
+bdb_pr-28842	angol	H6434	4	הַמּ ׳שַׁעַד	הַפּ ׳שַׁעַד	eldonthetetlen		
 bdb_pr-28844	angol	H6434	4	הַמּוֺנֶה	הַפּוֺנֶה	uj_igazolt	2Krón 25:23: הַפּוֹנֶ֔ה	
 bdb_pr-28846	angol	H6434	4	׳הַמּ	׳הַפּ	mindketto_all	2Krón 26:15: הַפִּנּ֔וֹת	2Krón 26:15: הַמִּגְדָּלִים֙
 bdb_pr-28848	angol	H6435	2	מֶּןֿ	פֶּןֿ	uj_igazolt	1Móz 38:23: פֶּ֖ן	
@@ -970,7 +962,6 @@ bdb_pr-29322	angol	H6477	3	מִּק	פִּק	eldonthetetlen
 bdb_pr-29324	angol	H6477	3	מִּיק	פִּיק	eldonthetetlen		
 bdb_pr-29333	angol	H6479	2	לְבָנוֺת מְּצָלוֺת	פְּצָלוֺת לְבָנוֺת	uj_igazolt	1Móz 30:37: פְּצָל֣וֹתלְבָנ֔וֹת	
 bdb_pr-29335	angol	H6480	2	[מָּצַם]	[פָּצַם]	eldonthetetlen		
-bdb_pr-29336	angol	H6480	2	crack; מַּצֵם	[…] crack; פַּצֵם	eldonthetetlen		
 bdb_pr-29337	angol	H6480	3	מְּצַמְתָּ֑הּ	פְּצַמְתָּ֑הּ	uj_igazolt	Zsolt 60:4: פְּצַמְתָּ֑הּ	
 bdb_pr-29342	angol	H6481	3	מְּצָעוּנִי הִכּוּנִי	הִכּוּנִי פְּצָעוּנִי	uj_igazolt	Én 5:7: הִכּ֣וּנִיפְצָע֑וּנִי	
 bdb_pr-29360	angol	H6483	2	מִּצֵּץ	פִּצֵּץ	eldonthetetlen		
@@ -1054,7 +1045,7 @@ bdb_pr-29723	angol	H6528	4	מָּרַךְ	פָּרַךְ	eldonthetetlen
 bdb_pr-29725	angol	H6528	4	מְּרַךְ	פְּרַךְ	eldonthetetlen		
 bdb_pr-29731	angol	H6529	2	מִּרְיוֺ	פִּרְיוֺ	eldonthetetlen		
 bdb_pr-29734	angol	H6529	2	מִּרְיָמוֺ	פִּרְיָמוֺ	uj_igazolt	Zsolt 21:11: פִּ֭רְיָמוֹ	
-bdb_pr-29737	angol	H6529	3	הָאֲרָמָה מְּרִי	הָאֲדָמָה פְּרִי	eldonthetetlen		
+bdb_pr-29737	angol	H6529	3	הָאֲרָמָה מְּרִי	הָאֲרָמָה פְּרִי	eldonthetetlen		
 bdb_pr-29738	angol	H6529	3	מּאֹרָה	פּאֹרָה	eldonthetetlen		
 bdb_pr-29743	angol	H6529	7	מָּרָה	פָּרָה	eldonthetetlen		
 bdb_pr-29744	angol	H6529	7	מֶּרֶה	פֶּרֶה	eldonthetetlen		
@@ -1064,7 +1055,6 @@ bdb_pr-29747	angol	H6529	8	חֲפַרְמָּרָה].	חֲפַרְפָּרָה].
 bdb_pr-29758	angol	H6530	2	עֲמְּךָ מָּרִיצֵי בְּנֵי	בְּנֵי פָּרִיצֵי עֲמְּךָ	eldonthetetlen		
 bdb_pr-29760	angol	H6530	2	חַיוֺת מְּרִיץ	פְּרִיץ חַיוֺת	eldonthetetlen		
 bdb_pr-29763	angol	H6531	2	מֶּ֫רֶךְ	פֶּ֫רֶךְ	eldonthetetlen		
-bdb_pr-29782	angol	H6536	3	hoof, מַּרְסְחָא	[…] hoof, פַּרְסְחָא	eldonthetetlen		
 bdb_pr-29794	angol	H6536	8	[מְּרַס]	[פְּרַס]	eldonthetetlen		
 bdb_pr-29796	angol	H6536	9	מְּרִיסַת	פְּרִיסַת	uj_igazolt	Dán 5:28: פְּרִיסַת֙	
 bdb_pr-29798	angol	H6537	2	מְּרֵס	פְּרֵס	eldonthetetlen		
@@ -1105,8 +1095,6 @@ bdb_pr-29994	angol	H6564	2	מִּגֻּלִים מְּרַק	פְּרַק פִּ
 bdb_pr-29999	angol	H6566	3	מּוֺרֵשׂ	פּוֺרֵשׂ	uj_igazolt	Péld 29:5: פּוֹרֵ֥שׂ	
 bdb_pr-30002	angol	H6566	3	מְּרֻשׂוֺת	פְּרֻשׂוֺת	uj_igazolt	1Kir 8:54: פְּרֻשׂ֥וֹת	
 bdb_pr-30029	angol	H6567	8	מְּרַת	פְּרַת	eldonthetetlen		
-bdb_pr-30030	angol	H6567	8	מַּרְתָּא dung; Syriac	פַּרְתָּא dung; Syriac […]	eldonthetetlen		
-bdb_pr-30031	angol	H6567	8	מֶּרֶשׁ; Arabic	פֶּרֶשׁ; Arabic […]	eldonthetetlen		
 bdb_pr-30032	angol	H6567	8	מֶּרֶשׁ).	פֶּרֶשׁ).	eldonthetetlen		
 bdb_pr-30037	angol	H6569	2	מִּרְשׁוֺ	פִּרְשׁוֺ	uj_igazolt	2Móz 29:14: פִּרְשׁ֔וֹ	
 bdb_pr-30039	angol	H6569	2	מִּרְשָׁה	פִּרְשָׁה	uj_igazolt	4Móz 19:5: פִּרְשָׁ֖הּ	
@@ -1457,7 +1445,7 @@ bdb_pr-38180	angol	H9005	44	לַמִּשְׁמָּט וְיִסַּרְתִּיך
 bdb_pr-38184	angol	H9005	44	מֶּה);	פֶּה);	regi_all		Jób 26:3: מַה
 bdb_pr-38213	angol	H9005	54	לְהִתְמַּלֵּל הִרְבְּתָה	הִרְבְּתָה לְהִתְפַּלֵּל	uj_igazolt	1Sám 1:12: הִרְבְּתָ֔הלְהִתְפַּלֵּ֖ל	
 bdb_pr-38216	angol	H9005	54	הֶעְמִּיל	הֶעְפִּיל	eldonthetetlen		
-bdb_pr-38336	angol	H9000	18	מִסְמָּר וְאֵין, Job	וְאֵין מִסְפָּר, Psa	uj_igazolt	Zsolt 104:25: וְאֵ֣יןמִסְפָּ֑ר	
+bdb_pr-38336	angol	H9000	18	מִסְמָּר וְאֵין, Job	וְאֵין מִסְפָּר, Psa	uj_igazolt	Zsolt 105:34: וְאֵ֣יןמִסְפָּֽר	
 bdb_pr-38337	angol	H9000	24	וַיַּחְמֹּר	וַיַּחְפֹּר	uj_igazolt	1Móz 26:18: וַיַּחְפֹּ֣ר	
 bdb_pr-38355	angol	H9000	32	חֵקֶר וְלֹא שָׁנָיו מִסְמַּר	מִסְפַּר שָׁנָיו וְלֹא חֵקֶר	uj_igazolt	Jób 36:26: מִסְפַּ֖רשָׁנָ֣יווְלֹאחֵֽקֶר	
 bdb_pr-38358	angol	H9009	5	הַמִּסְגָּה	הַפִּסְגָּה	eldonthetetlen		
@@ -1557,7 +1545,6 @@ bdb_pr-41099	magyar	H1980	teljes	יְהַלֵּכ֑וּן מָּנֶיךָ בְ�
 bdb_pr-41124	magyar	H1980	teljes	(לִמְּנֵי)	(לִפְּנֵי)	uj_igazolt	Zsolt 56:14: לִפְנֵ֣י	
 bdb_pr-41370	magyar	H0001	teljes	מִשְׁמַּחְתִּי)	מִשְׁפַּחְתִּי)	eldonthetetlen		
 bdb_pr-41371	magyar	H0001	teljes	לְמִשְׁמָּחוֺת	לְמִשְׁפָּחוֺת	eldonthetetlen		
-bdb_pr-41381	magyar	H4480	teljes	מִּ	פִּ	eldonthetetlen		
 bdb_pr-41389	magyar	H4480	teljes	מִמֹּה	מִפֹּה	eldonthetetlen		
 bdb_pr-41399	magyar	H4480	teljes	מִמַּחַד שָׁלוֺם בָּֽתֵּיהֶם	בָּֽתֵּיהֶם שָׁלוֺם מִפַּחַד	uj_igazolt	Jób 21:9: בָּתֵּיהֶ֣םשָׁל֣וֹםמִפָּ֑חַד	
 bdb_pr-41402	magyar	H4480	teljes	מִמָּנִים	מִפָּנִים	uj_igazolt	2Sám 10:9: מִפָּנִ֖ים	
@@ -1781,7 +1768,7 @@ bdb_pr-47773	magyar	H0216	teljes	מָּנִים אוֺר	אוֺר פָּנִים
 bdb_pr-47783	magyar	H3920	teljes	יְדֻבָּ֑קוּ בְּאָחִיהוּ אִישׁ); יִתְלַכָּ֑דוּ תְהוֺם מְּנֵי	אִישׁ בְּאָחִיהוּ יְדֻבָּ֑קוּ); פְּנֵי תְהוֺם יִתְלַכָּ֑דוּ	eldonthetetlen		
 bdb_pr-47824	magyar	H6529	teljes	מִּרְיוֺ	פִּרְיוֺ	eldonthetetlen		
 bdb_pr-47827	magyar	H6529	teljes	מִּרְיָמוֺ	פִּרְיָמוֺ	uj_igazolt	Zsolt 21:11: פִּ֭רְיָמוֹ	
-bdb_pr-47829	magyar	H6529	teljes	הָאֲרָמָה מְּרִי	הָאֲדָמָה פְּרִי	eldonthetetlen		
+bdb_pr-47829	magyar	H6529	teljes	הָאֲרָמָה מְּרִי	הָאֲרָמָה פְּרִי	eldonthetetlen		
 bdb_pr-47830	magyar	H6529	teljes	מּאֹרָה	פּאֹרָה	eldonthetetlen		
 bdb_pr-47835	magyar	H6529	teljes	מָּרָה	פָּרָה	eldonthetetlen		
 bdb_pr-47836	magyar	H6529	teljes	מֶּרֶה	פֶּרֶה	eldonthetetlen		
@@ -1986,7 +1973,6 @@ bdb_pr-52643	magyar	H1980	sz17	מֶּ֑רִי גַּםעָֿשׂוּ יֵלְכו
 bdb_pr-52711	magyar	H1980	sz36	מֶּה עִקְּשׁוּת הּוֺלֵךְ	הּוֺלֵךְ עִקְּשׁוּת פֶּה	uj_igazolt	Péld 6:12: ה֝וֹלֵ֗ךְעִקְּשׁ֥וּתפֶּֽה	
 bdb_pr-52732	magyar	H1980	sz47	יְהַלֵּכ֑וּן מָּנֶיךָ בְּאוֺר	בְּאוֺר פָּנֶיךָ יְהַלֵּכ֑וּן	uj_igazolt	Zsolt 89:16: בְּֽאוֹרפָּנֶ֥יךָיְהַלֵּכֽוּן	
 bdb_pr-52757	magyar	H1980	sz55	(לִמְּנֵי)	(לִפְּנֵי)	uj_igazolt	Zsolt 56:14: לִפְנֵ֣י	
-bdb_pr-52844	magyar	H4480	sz2	מִּ	פִּ	eldonthetetlen		
 bdb_pr-52853	magyar	H4480	sz3	מִמֹּה	מִפֹּה	eldonthetetlen		
 bdb_pr-52863	magyar	H4480	sz4	מִמַּחַד שָׁלוֺם בָּֽתֵּיהֶם	בָּֽתֵּיהֶם שָׁלוֺם מִפַּחַד	uj_igazolt	Jób 21:9: בָּתֵּיהֶ֣םשָׁל֣וֹםמִפָּ֑חַד	
 bdb_pr-52866	magyar	H4480	sz6	מִמָּנִים	מִפָּנִים	uj_igazolt	2Sám 10:9: מִפָּנִ֖ים	
@@ -2167,7 +2153,6 @@ bdb_pr-56183	magyar	H6223	sz5	מּשְׁעִים-t	פּשְׁעִים-t	eldonthet
 bdb_pr-56190	magyar	H6522	sz2	מְּרִזִּי	פְּרִזִּי	eldonthetetlen		
 bdb_pr-56203	magyar	H7837	sz2	׳עַפְעַמֵּישֿׁ	׳עַפְעַפֵּישֿׁ	eldonthetetlen		
 bdb_pr-56254	magyar	H0665	sz2	(אֵפֶר	(פְּאֵר	mindketto_all	Ézs 61:3: פְּאֵ֜ר	Jób 13:12: אֵ֑פֶר
-bdb_pr-56282	magyar	H2094	sz6	מִמֶּנִּי,	מִפֶּנִּי,	regi_all		Ez 3:17: מִמֶּֽנִּי
 bdb_pr-56293	magyar	H2658	sz3	וַיַּחְמְּרֵהוּ	וַיַּחְפְּרֵהוּ	uj_igazolt	Zsolt 7:16: וַֽיַּחְפְּרֵ֑הוּ	
 bdb_pr-56295	magyar	H2658	sz3	יַחְמְּרוּ	יַחְפְּרוּ	eldonthetetlen		
 bdb_pr-56304	magyar	H2964	sz2	טַרְמּוֺ	טַרְפּוֺ	uj_igazolt	Ézs 31:4: טַרְפּ֗וֹ	
@@ -2498,11 +2483,10 @@ bdb_pr-60604	magyar	H5466	sz2	בְּגָדִים חֲלִמֹּת	חֲלִפֹּ
 bdb_pr-60617	magyar	H5842	sz3	(שָׁמִיר בְּצִמֹּרֶן	(בְּצִפֹּרֶן שָׁמִיר	uj_igazolt	Jer 17:1: בְּצִפֹּ֣רֶןשָׁמִ֑יר	
 bdb_pr-60664	magyar	H5920	sz10	עָלַי נֶהְמַּךְ וְהוֺדִי	וְהוֺדִי נֶהְפַּךְ עָלַי	eldonthetetlen		
 bdb_pr-60673	magyar	H5920	sz12	מִשְׁמָּטוֺ עַל	עַל מִשְׁפָּטוֺ	uj_igazolt	Jer 30:18: עַלמִשְׁפָּט֥וֹ	
-bdb_pr-60742	magyar	H5920	sz34	מּ	פּ	eldonthetetlen		
 bdb_pr-60780	magyar	H5920	sz47	עלתַּֿבְלִיתָם וְאַמִּי	וְאַפִּי על־תַּבְלִיתָם	uj_igazolt	Ézs 10:25: וְאַפִּ֖יעַלתַּבְלִיתָֽם	
 bdb_pr-60799	magyar	H5920	sz53	עַלמְּֿנֵי מִּי,	עַל־פְּנֵי פִּי,	eldonthetetlen		
 bdb_pr-60801	magyar	H5920	sz53	מָּנִים מֶּה,	פָּנִים פֶּה,	eldonthetetlen		
-bdb_pr-60808	magyar	H5920	sz65	הַבְּאֵד מִּי	הַבְּאֵר פִּי	eldonthetetlen		
+bdb_pr-60808	magyar	H5920	sz65	הַבְּאֵד מִּי	הַבְּאֵד פִּי	eldonthetetlen		
 bdb_pr-60867	magyar	H6302	sz2	מִּדְיוֺם	פִּדְיוֺם	eldonthetetlen		
 bdb_pr-60871	magyar	H6312	sz2	מֻּוָּה מּוּאָה,	פֻּוָּה פּוּאָה,	eldonthetetlen		
 bdb_pr-60878	magyar	H6313	sz4	אֶמּוֺגָה	אֶפּוֺגָה	eldonthetetlen		
@@ -2965,7 +2949,6 @@ bdb_pr-63721	magyar	H4562	sz4	מִּתֵּחַ מְלָכִים מוֺסַר	מ�
 bdb_pr-63727	magyar	H6434	sz2	מִּנּוֺת	פִּנּוֺת	uj_igazolt	1Kir 7:34: פִּנּ֔וֹת	
 bdb_pr-63729	magyar	H6434	sz2	מִּנּוֺת	פִּנּוֺת	uj_igazolt	1Kir 7:34: פִּנּ֔וֹת	
 bdb_pr-63730	magyar	H6434	sz3	מִּנּוֺתָיו	פִּנּוֺתָיו	eldonthetetlen		
-bdb_pr-63733	magyar	H6434	sz4	הַמּ ׳שַׁעַד	הַפּ ׳שַׁעַר	eldonthetetlen		
 bdb_pr-63734	magyar	H6434	sz4	הַמּוֺנֶה	הַפּוֺנֶה	uj_igazolt	2Krón 25:23: הַפּוֹנֶ֔ה	
 bdb_pr-63735	magyar	H6434	sz4	׳הַמּ	׳הַפּ	mindketto_all	2Krón 25:23: הַפּוֹנֶ֔ה	2Krón 26:15: הַמִּגְדָּלִים֙
 bdb_pr-63741	magyar	H6323	sz3	אֶמּוֺגָה,	אֶפּוֺגָה,	eldonthetetlen		
@@ -3017,7 +3000,7 @@ bdb_pr-63975	magyar	H5226	sz6	מְּנֵיהֶם נֹכַח נָָֽתְנוּ �
 bdb_pr-63992	magyar	H4984	sz7	׳נ אֶלֿ מָּנֶיךָ	נ׳ פָּנֶיךָ אֶלֿ	eldonthetetlen		
 bdb_pr-63993	magyar	H4984	sz7	עַלֿ מָּנֶיךָ ׳נ אוֺר	נ׳ אוֺר פָּנֶיךָ עַל־	eldonthetetlen		
 bdb_pr-63997	magyar	H4984	sz7	כָלכֹּֿפֶר מְּנֵי	כָל־כֹּפֶר פְּנֵי	eldonthetetlen		
-bdb_pr-64055	magyar	H9000	sz18	מִסְמָּר וְאֵין,	וְאֵין מִסְפָּר,	uj_igazolt	Zsolt 104:25: וְאֵ֣יןמִסְפָּ֑ר	
+bdb_pr-64055	magyar	H9000	sz18	מִסְמָּר וְאֵין,	וְאֵין מִסְפָּר,	uj_igazolt	Zsolt 105:34: וְאֵ֣יןמִסְפָּֽר	
 bdb_pr-64056	magyar	H9000	sz24	וַיַּחְמֹּר	וַיַּחְפֹּר	uj_igazolt	1Móz 26:18: וַיַּחְפֹּ֣ר	
 bdb_pr-64067	magyar	H9000	sz32	חֵקֶר וְלֹא שָׁנָיו מִסְמַּר	מִסְפַּר שָׁנָיו וְלֹא חֵקֶר	uj_igazolt	Jób 36:26: מִסְפַּ֖רשָׁנָ֣יווְלֹאחֵֽקֶר	
 bdb_pr-64071	magyar	H8600	sz3	וְנִמַּצְתִּיכֶם,	וְנִפַּצְתִּיכֶם,	eldonthetetlen		

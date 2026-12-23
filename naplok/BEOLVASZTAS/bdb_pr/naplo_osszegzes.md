@@ -1,106 +1,78 @@
 # A BDB-ág közös naplójának összegzése (F241-KI23.9)
 
-scope=adat/bdb_szakaszok.tsv (szoveg, jel), adat/forditasok.tsv (BDB forditas_hu), alap bf3ead404 -> mai | forras=archivum/bdb_egyreteg/naplo_kozos.py | ts=2026-12-23
+## A szerkesztő döntése utáni állapot (2026-12-23)
 
-Cserék: **51312**; származtatott `forras_hash` sor: 12762. Az első két táblázat a TAHOT-tanút számolja; a Sefaria-tanú az utolsó szakaszban.
+scope=naplo.tsv és nyitott_cserek.tsv | forras=archivum/bdb_egyreteg/dontes_vegrehajt.py | ts=2026-12-23
 
-| nyelv | cella | csere | két tanú | egy tanú (TAHOT) | tanú nélkül | régi sorhoz nem köthető |
-|---|---|---|---|---|---|---|
-| angol | 11713 | 25673 | 0 | 169 | 25504 | 33 |
-| magyar | 7691 | 25639 | 0 | 174 | 25465 | 44 |
+Okok: a = sem a Sefaria az adott helyen, sem a vers; b = „[…]” idegen írás nélkül; c = ellentmondó, a vers nem az újat igazolja; d = a vak mintában rontott. Egy cserének több oka lehet. A magyar „fordítási, tanúval nem mérhető” B78-sor: 36.
 
-## Osztályonként
+Az `igehely` osztály a `hivatkozas` címkéjű, „[…]”-számot nem változtató cserék: könyv- és versszám-csere, valamint a kiesett idegen írású szó beírása. A részlegesen visszaállított csere mindkét oszlopban számít. A B78-nál a visszaállítottak többsége írásjel-javítás egy kiesett (főleg szír) szó helyén: nincs horgony, amihez a tanú köthető volna.
 
-Egy csere több osztályba is tartozhat (angol 269, magyar 269 ilyen), ezért az oszlopok összege a cserék számánál nagyobb. Az `azonositatlan:` osztály a szövegrészek szerkezetéből képzett, nem a régi napló ítélete.
+| osztály | nyelv | megmaradt | visszaállított | a | b | c | d | kapcsolt |
+|---|---|---|---|---|---|---|---|---|
+| atiras | angol | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| b78 | magyar | 519 | 510 | 506 | 0 | 48 | 14 | 0 |
+| egyeb | angol | 33 | 2 | 0 | 0 | 2 | 0 | 0 |
+| egyeb | magyar | 36 | 0 | 0 | 0 | 0 | 0 | 0 |
+| hivatkozas | angol | 1193 | 1179 | 12 | 1171 | 0 | 4 | 0 |
+| igehely | angol | 1468 | 36 | 36 | 0 | 0 | 0 | 0 |
+| igehely | magyar | 18 | 13 | 13 | 0 | 0 | 0 | 0 |
+| kotojel | angol | 2959 | 0 | 0 | 0 | 0 | 0 | 0 |
+| kotojel | magyar | 3468 | 0 | 0 | 0 | 0 | 0 | 0 |
+| massalhangzos | angol | 4582 | 0 | 0 | 0 | 0 | 0 | 0 |
+| massalhangzos | magyar | 5214 | 0 | 0 | 0 | 0 | 0 | 0 |
+| pe_mem | angol | 3691 | 3 | 0 | 0 | 2 | 1 | 0 |
+| pe_mem | magyar | 3955 | 4 | 0 | 0 | 2 | 2 | 0 |
+| res_dalet | angol | 88 | 37 | 37 | 0 | 4 | 10 | 0 |
+| res_dalet | magyar | 98 | 40 | 40 | 0 | 4 | 9 | 0 |
+| szorend | angol | 10366 | 7 | 0 | 0 | 7 | 0 | 0 |
+| szorend | magyar | 11765 | 7 | 0 | 0 | 6 | 1 | 0 |
+| **összes** | angol | **24420** | **1264** | **85** | **1171** | **15** | **15** | **0** |
+| **összes** | magyar | **25073** | **574** | **559** | **0** | **60** | **26** | **0** |
 
-| osztály | nyelv | két tanú | egy tanú | tanú nélkül |
-|---|---|---|---|---|
-| B78 | magyar | 0 | 0 | 1029 |
-| atiras | angol | 0 | 0 | 40 |
-| azonositatlan:egyeb | angol | 0 | 0 | 24 |
-| azonositatlan:egyeb | magyar | 0 | 0 | 30 |
-| azonositatlan:hivatkozas_vagy_irasjel | angol | 0 | 0 | 8 |
-| azonositatlan:hivatkozas_vagy_irasjel | magyar | 0 | 0 | 6 |
-| azonositatlan:maqqef | magyar | 0 | 0 | 2 |
-| azonositatlan:szorend | angol | 0 | 0 | 1 |
-| azonositatlan:szorend | magyar | 0 | 0 | 6 |
-| betu | angol | 0 | 0 | 4 |
-| betu | magyar | 0 | 0 | 9 |
-| heber_sorrend | angol | 0 | 132 | 14055 |
-| heber_sorrend | magyar | 0 | 137 | 15903 |
-| hivatkozas | angol | 0 | 0 | 3854 |
-| hivatkozas | magyar | 0 | 0 | 2 |
-| hivatkozas_kezi | angol | 0 | 0 | 14 |
-| hivatkozas_kezi | magyar | 0 | 0 | 25 |
-| igehely | angol | 0 | 0 | 5 |
-| igehely | magyar | 0 | 0 | 4 |
-| kezi | angol | 0 | 0 | 5 |
-| kezi | magyar | 0 | 0 | 5 |
-| maqqef | angol | 0 | 34 | 3817 |
-| maqqef | magyar | 0 | 34 | 4500 |
-| pe_mem | angol | 0 | 0 | 3726 |
-| pe_mem | magyar | 0 | 0 | 3963 |
-| res_dalet | angol | 0 | 0 | 113 |
-| res_dalet | magyar | 0 | 0 | 125 |
-| rokon_szo | angol | 0 | 0 | 1 |
-| sef_rend | angol | 0 | 0 | 66 |
-| sef_rend | magyar | 0 | 0 | 76 |
-| sef_szokoz | angol | 0 | 0 | 4 |
-| sef_szokoz | magyar | 0 | 0 | 5 |
-| vers_szokoz | angol | 0 | 3 | 37 |
-| vers_szokoz | magyar | 0 | 3 | 45 |
-| zarojel | angol | 0 | 0 | 2 |
-| zarojel | magyar | 0 | 0 | 2 |
-
-## Korlátok
-
-- A napló utólagos: a cserék a tanúkapun nem mentek át, az `utomeres` ezért a tanú nélküli és az egytanús sorokon bukik.
-- Formális tanú csak TAHOT-vers lehet (a régi napló megnevezte, az idézet ott megvan); a Sefaria-tanú fájlneve a régi naplókban nem szerepel, ezért `SEFARIA_BDB` tétel nincs. Az idézetkereső a szóközöket nem nézi.
-- A csere és a régi naplósor párosítása szövegegyezés (az új alak a csere környezetében); egy cserébe több régi javítás is eshet, és a tanú ilyenkor csak a csere egy részét fedi.
-- A `beolvaszt.py visszajatszas` teljes táblát vet össze; a naplón kívüli oszlopok és fejlécek (`eredet`, `belso_fejek`, `megjegyzes`, megjegyzéssorok) miatt megáll. A naplózott mezők és a `forras_hash` cellánkénti egyezését a generáló szkript ellenőrzi.
+Az alábbi szakaszok a korábbi mérések; a tanús tábla a megmaradt cserékre szól.
 
 ## Sefaria BDB mint második tanú
 
 scope=a napló cserei, a szócikk saját BDB-cikke | forras=archivum/bdb_egyreteg/sefaria_tanu_meres.py, Sefaria-archívum (BDB / BDB Aramaic Dictionary) | ts=2026-12-23
 
-A 4. csoport név szerint: `ellentmondas.tsv`. A 4., 5. csoport pontos, ennek híján mássalhangzós egyezés; a `tanuk` mezőbe csak pontos, egyoldalú egyezés került (angol 13936, magyar 14656 tétel), ezért az 1–2. oszlop tartalmazza a csak mássalhangzós igazolást is.
+A 4. csoport név szerint: `ellentmondas.tsv`. A 4., 5. csoport pontos, ennek híján mássalhangzós egyezés; a `tanuk` mezőbe csak pontos, egyoldalú egyezés került (angol 13921, magyar 14561 tétel), ezért az 1–2. oszlop tartalmazza a csak mássalhangzós igazolást is.
 
 | osztály | nyelv | 1 két tanú | 2 csak Sefaria | 3 csak TAHOT | 4 ELLENTMOND | 5 mindkettő áll | 6 egyik sem | 7 nincs cikk | csere |
 |---|---|---|---|---|---|---|---|---|---|
-| ÖSSZES CSERE | angol | 88 | 19019 | 103 | 26 | 33 | 4154 | 2250 | 25673 |
-| ÖSSZES CSERE | magyar | 94 | 20430 | 104 | 89 | 76 | 3063 | 1783 | 25639 |
-| B78 | magyar | 0 | 576 | 0 | 64 | 34 | 313 | 42 | 1029 |
+| ÖSSZES CSERE | angol | 88 | 18998 | 103 | 11 | 33 | 3476 | 1711 | 24420 |
+| ÖSSZES CSERE | magyar | 94 | 20297 | 104 | 29 | 63 | 2748 | 1738 | 25073 |
+| B78 | magyar | 0 | 458 | 0 | 16 | 22 | 19 | 4 | 519 |
 | atiras | angol | 0 | 26 | 0 | 0 | 0 | 14 | 0 | 40 |
-| azonositatlan | angol | 0 | 14 | 0 | 2 | 1 | 15 | 1 | 33 |
+| azonositatlan | angol | 0 | 14 | 0 | 0 | 1 | 15 | 1 | 31 |
 | azonositatlan | magyar | 0 | 8 | 0 | 0 | 0 | 35 | 1 | 44 |
 | betu | angol | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | betu | magyar | 0 | 9 | 0 | 0 | 0 | 0 | 0 | 9 |
-| heber_sorrend | angol | 73 | 11777 | 59 | 14 | 24 | 1157 | 1083 | 14187 |
-| heber_sorrend | magyar | 78 | 13265 | 59 | 15 | 30 | 1468 | 1125 | 16040 |
-| hivatkozas | angol | 0 | 335 | 0 | 1 | 0 | 26 | 0 | 362 |
-| hivatkozas (nem igehely: pótjel, idegen írás) | angol | 0 | 1039 | 0 | 0 | 0 | 1898 | 555 | 3492 |
-| hivatkozas (nem igehely: pótjel, idegen írás) | magyar | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 2 |
-| hivatkozas_kezi | angol | 0 | 11 | 0 | 1 | 1 | 1 | 0 | 14 |
-| hivatkozas_kezi | magyar | 0 | 19 | 0 | 1 | 2 | 3 | 0 | 25 |
+| heber_sorrend | angol | 73 | 11774 | 59 | 7 | 24 | 1156 | 1082 | 14175 |
+| heber_sorrend | magyar | 78 | 13264 | 59 | 9 | 30 | 1466 | 1125 | 16031 |
+| hivatkozas | angol | 0 | 332 | 0 | 1 | 0 | 14 | 0 | 347 |
+| hivatkozas (nem igehely: pótjel, idegen írás) | angol | 0 | 1029 | 0 | 0 | 0 | 1245 | 23 | 2297 |
+| hivatkozas_kezi | angol | 0 | 10 | 0 | 1 | 1 | 0 | 0 | 12 |
+| hivatkozas_kezi | magyar | 0 | 12 | 0 | 1 | 1 | 0 | 0 | 14 |
 | igehely | angol | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 5 |
 | igehely | magyar | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 4 |
 | kezi | angol | 0 | 3 | 0 | 0 | 0 | 2 | 0 | 5 |
 | kezi | magyar | 0 | 3 | 0 | 0 | 0 | 2 | 0 | 5 |
-| maqqef | angol | 3 | 3051 | 31 | 0 | 3 | 560 | 203 | 3851 |
+| maqqef | angol | 3 | 3049 | 31 | 0 | 3 | 557 | 202 | 3845 |
 | maqqef | magyar | 3 | 3582 | 31 | 0 | 5 | 702 | 211 | 4534 |
-| pe_mem | angol | 0 | 2823 | 0 | 3 | 4 | 498 | 398 | 3726 |
-| pe_mem | magyar | 0 | 3023 | 0 | 4 | 5 | 547 | 384 | 3963 |
-| res_dalet | angol | 12 | 60 | 10 | 5 | 0 | 19 | 7 | 113 |
-| res_dalet | magyar | 13 | 68 | 11 | 5 | 0 | 21 | 7 | 125 |
+| pe_mem | angol | 0 | 2818 | 0 | 1 | 4 | 492 | 396 | 3711 |
+| pe_mem | magyar | 0 | 3022 | 0 | 2 | 5 | 544 | 384 | 3957 |
+| res_dalet | angol | 12 | 53 | 10 | 1 | 0 | 8 | 0 | 84 |
+| res_dalet | magyar | 13 | 60 | 11 | 1 | 0 | 8 | 0 | 93 |
 | rokon_szo | angol | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
 | sef_rend | angol | 0 | 55 | 0 | 0 | 0 | 11 | 0 | 66 |
-| sef_rend | magyar | 0 | 64 | 0 | 0 | 0 | 12 | 0 | 76 |
+| sef_rend | magyar | 0 | 63 | 0 | 0 | 0 | 12 | 0 | 75 |
 | sef_szokoz | angol | 0 | 3 | 0 | 0 | 0 | 1 | 0 | 4 |
 | sef_szokoz | magyar | 0 | 4 | 0 | 0 | 0 | 1 | 0 | 5 |
 | vers_szokoz | angol | 0 | 0 | 3 | 0 | 0 | 13 | 24 | 40 |
 | vers_szokoz | magyar | 0 | 0 | 3 | 0 | 0 | 21 | 24 | 48 |
 | zarojel | angol | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 2 |
-| zarojel | magyar | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 2 |
+| zarojel | magyar | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
 
 Ebből tanútétel is áll mindkét oldalon (TAHOT és SEFARIA_BDB): 157 csere.
 
@@ -108,18 +80,18 @@ A több osztályú csere minden osztályában számít. Korlát: a keresés a ci
 
 ## Verspróba és a Sefaria szórendje
 
-**A napló nincs lezárva:** a visszaállításról a szerkesztő dönt, az adattáblák nem változtak; a javaslat: `visszaallitas_javaslat.tsv`. Vak minták: `vak/`.
+A szerkesztő döntése (2026-12-23) végre van hajtva (`nyitott_cserek.tsv`); a `visszaallitas_javaslat.tsv` a döntés előtti javaslat. Vak minták: `vak/`.
 
 scope=naplo.tsv, a helyi Sefaria-archívum | forras=archivum/bdb_egyreteg/vers_proba.py, TAHOT_kivonat.tsv | ts=2026-12-23
 
 | pe_mem, Sefaria által nem igazolt | új igazolt | régi áll | mindkettő áll | dönthetetlen |
 |---|---|---|---|---|
-| angol | 608 | 6 | 15 | 843 |
-| magyar | 648 | 6 | 19 | 877 |
+| angol | 608 | 5 | 15 | 832 |
+| magyar | 648 | 5 | 19 | 873 |
 
 | heber_sorrend cserék | Sefaria-cikkel | a régi sorrend is áll | csak a régi áll |
 |---|---|---|---|
-| angol | 13104 | 24 | 14 |
-| magyar | 14915 | 30 | 15 |
+| angol | 13093 | 24 | 7 |
+| magyar | 14906 | 30 | 9 |
 
 A Sefaria szórendje a TAHOT ellen (teljes anyag: a BDB-cikkek héber szópárjai a saját definíció-szövegükben idézett versekkel): egyező 20950, ellentétes 88, azaz **0.42%** ellentétes; mindkét sorrend áll 537, nem ellenőrizhető 10421. Név szerint: `sefaria_szorend.tsv`. Korlát: a BDB maga is idéz átrendezve vagy kihagyással, és a ritka, verssel nem fedett helyekről a szám nem mond semmit.

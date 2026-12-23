@@ -322,8 +322,8 @@ def osszegzes(stat, s):
     with open(os.path.join(GY, MAPPA, 'kategoriak.tsv'), encoding='utf-8') as f:
         kat = [x.split('\t') for x in f.read().split('\n')[2:] if x]
     md = ['', '## Verspróba és a Sefaria szórendje', '',
-          '**A napló nincs lezárva:** a visszaállításról a szerkesztő dönt, az adattáblák nem változtak; a javaslat: '
-          '`visszaallitas_javaslat.tsv`. Vak minták: `vak/`.', '',
+          'A szerkesztő döntése (2026-12-23) végre van hajtva (`nyitott_cserek.tsv`); a `visszaallitas_javaslat.tsv` '
+          'a döntés előtti javaslat. Vak minták: `vak/`.', '',
           'scope=naplo.tsv, a helyi Sefaria-archívum | forras=archivum/bdb_egyreteg/vers_proba.py, TAHOT_kivonat.tsv '
           '| ts=2026-12-23', '',
           '| pe_mem, Sefaria által nem igazolt | új igazolt | régi áll | mindkettő áll | dönthetetlen |',

@@ -21,6 +21,7 @@ import os
 import re
 import subprocess
 import sys
+import unicodedata
 
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
@@ -52,6 +53,42 @@ mh = lambda w: ''.join(c for c in w if 'א' <= c <= 'ת')
 
 def git(p):
     return subprocess.run(['git', '-C', GY, 'show', ALAP + ':' + p], capture_output=True, check=True).stdout.decode('utf-8')
+
+
+def irott(t):
+    """Az idegen írás betűi, jelek nélkül."""
+    return ''.join(c for c in unicodedata.normalize('NFKD', t) if unicodedata.category(c).startswith('L'))
+
+
+def jelek(t):
+    """[(fajta, érték)]: idegen írás, héber, szám, latin szó; az egymást követő idegen szavak egy jel."""
+    ki = []
+    for m in FOLYO.finditer(t):
+        if m['f']:
+            if ki and ki[-1][0] == 'f':
+                ki[-1] = ('f', ki[-1][1] + irott(m['f']))
+            else:
+                ki.append(('f', irott(m['f'])))
+        elif m['heb']:
+            if mh(m['heb']):
+                ki.append(('heb', mh(m['heb'])))
+        elif m['num']:
+            ki.append(('num', m['num']))
+        else:
+            ki.append(('w', m['w'].lower()))
+    return ki
+
+
+def illik(a, b):
+    """A feloldott és a rövidített szó egyezik (Sabean ~ Sab.); az idegen írás részként is."""
+    if a == b:
+        return True
+    if a[0] != b[0]:
+        return False
+    if a[0] == 'f':
+        return bool(a[1] and b[1]) and (a[1] in b[1] or b[1] in a[1])
+    return a[0] == 'w' and min(len(a[1]), len(b[1])) >= 2 and (
+        a[1].startswith(b[1]) or b[1].startswith(a[1]) or a[1].endswith(b[1]))
 
 
 def horgonyok(t, konyvek):
@@ -134,8 +171,10 @@ class Sefaria:
                             continue
                         for m in FOLYO.finditer(darab):
                             if m['f']:
-                                if not folyo or folyo[-1][0] != 'f':
-                                    folyo.append(('f', ''))
+                                if folyo and folyo[-1][0] == 'f':
+                                    folyo[-1] = ('f', folyo[-1][1] + irott(m['f']))
+                                else:
+                                    folyo.append(('f', irott(m['f'])))
                             elif m['heb']:
                                 if mh(m['heb']):
                                     sorok.append('H:' + mh(m['heb']))
@@ -148,7 +187,28 @@ class Sefaria:
             self.memo[st] = ('|%s|' % '|'.join(sorok), folyo)
         return self.memo[st]
 
+    def szavakkal(self, st, cella, p, regi, uj):
+        """A beírt idegen írású vagy latin szó a szomszéd szavával együtt áll-e a cikkben (a régi környezet nem)."""
+        folyo = self(st)[1]
+        uj_j, regi_j = jelek(uj), jelek(regi)
+        uj_szavak = [x for x in uj_j if x[0] in ('f', 'w') and x not in regi_j and x[1]]
+        if not uj_szavak or not folyo:
+            return False
+        elozo, utana = jelek(cella[max(p - 80, 0):p])[-2:], jelek(cella[p + len(uj):p + len(uj) + 80])[:2]
+        sor = elozo + uj_j + utana
+        for x in uj_szavak:
+            i = next(k for k in range(len(elozo), len(sor)) if sor[k] == x)
+            bal, jobb = (sor[i - 1] if i else None), (sor[i + 1] if i + 1 < len(sor) else None)
+            if not any(illik(y, x) and ((bal and any(illik(z, bal) for z in folyo[max(k - 2, 0):k]))
+                                        or (jobb and jobb[0] != 'num' and any(illik(z, jobb)
+                                                                               for z in folyo[k + 1:k + 3])))
+                       for k, y in enumerate(folyo)):
+                return False
+        return True
+
     def helyen(self, st, cella, p, regi, uj):
+        if self.szavakkal(st, cella, p, regi, uj):
+            return True
         sor = self(st)[0]
         bal, n, jobb = resz(cella, p, uj, len(uj), self.konyvek)
         obal, o, ojobb = resz(cella, p, regi, len(uj), self.konyvek)
@@ -185,9 +245,6 @@ class Sefaria:
             if not elotte:
                 return False
             p1, n1 = elotte[-1], (utana[0] if utana else None)
-            # a feloldott és a rövidített szó egyezik (Sabean ~ Sab.)
-            illik = lambda a, b: a == b or (a[0] == b[0] == 'w' and min(len(a[1]), len(b[1])) >= 2
-                                            and (a[1].startswith(b[1]) or b[1].startswith(a[1]) or a[1].endswith(b[1])))
             sef_helyek = [i for i, x in enumerate(folyo) if i and x[0] == 'f' and illik(folyo[i - 1], p1)]
             if any(n1 is None or any(illik(y, n1) for y in folyo[i + 1:i + 7]) for i in sef_helyek):
                 continue
@@ -242,7 +299,9 @@ def visszaallit(ir):
         raise SystemExit('HIBA: rontott.tsv: %d sor' % len(rontott))
 
     cserek = [r for _i, r in n.cserek()]
-    info = {}
+    info, stat_par = {}, collections.Counter()
+    n0_, ns_ = tabla(git(EN).split('\n'))
+    nyers_en_szakasz = {(m[n0_['strong']], m[n0_['sorszam']]): m[n0_['szoveg']] for _n, m in ns_}
     for r in cserek:
         st, sz = n.kulcs(r)
         p, cella = int(r['pozicio']), n.cella(r)
@@ -260,6 +319,13 @@ def visszaallit(ir):
         igazolt = False
         if a_kell and not fordit:
             igazolt = sef.helyen(st, cella, p, r['regi'], r['uj']) or n.proba(r)['eredmeny'] == 'uj'
+        if a_kell and b78 and not fordit and not igazolt and ra == ua and r['tabla'] == HU:
+            # a magyar B78 szövegcseréje az angol párjával (a nyers angol szakasszal) összevetve
+            cimek = [sz[2:]] if sz.startswith('sz') else [c for s_, c in nyers_en_szakasz if s_ == st]
+            uj_, regi_ = r['uj'].strip(), r['regi'].strip()
+            igazolt = len(uj_) >= 4 and any(uj_ in nyers_en_szakasz.get((st, c), '')
+                                            and regi_ not in nyers_en_szakasz.get((st, c), '') for c in cimek)
+            stat_par[bool(igazolt)] += 1
         idegen = pot and sef.idegen(st, cella, p, r['uj'])
         sig = (tuple(ra), tuple(ua), re.sub(r'[\w\s\u0591-\u05f4]', '', r['regi']),
                re.sub(r'[\w\s\u0591-\u05f4]', '', r['uj']))
@@ -378,6 +444,7 @@ def visszaallit(ir):
         if ok and info[a]['fordit']:
             stat[('fordítási', info[a]['ny'])] += 1
     stat['kapcsolt'] = kapcsolt
+    stat['B78 szövegcsere az angol párral: igazolt'] = stat_par[True]
     for k, x in sorted(stat.items(), key=str):
         print(k, x)
     for a, i in info.items():
@@ -658,6 +725,10 @@ def osszegzo_tabla(stat):
           '', 'Okok: a = sem a Sefaria az adott helyen, sem a vers; b = „[…]” idegen írás nélkül; c = ellentmondó, a '
           'vers nem az újat igazolja; d = a vak mintában rontott. Egy cserének több oka lehet. A magyar „fordítási, '
           'tanúval nem mérhető” B78-sor: %d.' % fordit['magyar'], '',
+          'Az `igehely` osztály a `hivatkozas` címkéjű, „[…]”-számot nem változtató cserék: könyv- és versszám-csere, '
+          'valamint a kiesett idegen írású szó beírása. A részlegesen visszaállított csere mindkét oszlopban számít. A '
+          'B78-nál a visszaállítottak többsége írásjel-javítás egy kiesett (főleg szír) szó helyén: nincs horgony, amihez '
+          'a tanú köthető volna.', '',
           '| osztály | nyelv | megmaradt | visszaállított | a | b | c | d | kapcsolt |', '|---|---|---|---|---|---|---|---|---|']
     ossz = collections.Counter()
     for o in osz:
