@@ -73,9 +73,12 @@ MERT_OSZLOPOK = ('nev', 'csalad', 'magaban', 'magaban_eleg', 'tabla', 'mezo', 'h
 MERT_SZAMPAROK = (('helyes', 'osszes'), ('fajta_helyes', 'fajta_osszes'), ('vak_helyes', 'vak_osszes'))
 MERT_KUSZOB, MERT_VAK_MIN = 98, 50                  # százalék; a vak minta legkisebb mérete
 MERT_MAGABAN_TABLA = 'adat/bdb_'                    # magában elég mért tanú a BDB-n (a szerkesztő, 2026-12-22) ...
-# ... és az LSJ 292 pótolt szócikkén a Perseus-tanú (a szerkesztő, 2026-12-23: „Igen, így”). A 292 kulcs: az `LSJ_LISTA_UT`
-# `perseus_csere` és `perseus_szulo` sorai; darabszáma és lenyomata kötött, eltérő lista megállítja a futást.
+# ... és az LSJ 292 pótolt szócikkén a `PERSEUS_XML` (PerseusDL/lexica@1c34cdf756c63cf37db61bd366d733431dbd7aa0; a szerkesztő,
+# 2026-12-23: „Igen, így”). Kivétel: a családja azonos az LSJ-tábláéval, mégis számít, de csak itt, csak ez a tanú és csak a
+# 292 kulcson. A 292 kulcs: az `LSJ_LISTA_UT` `perseus_csere` és `perseus_szulo` sorai (a KI23.3 `lsj_csere.tsv`-jével azonos
+# halmaz); darabszáma és lenyomata kötött, eltérő lista megállítja a futást.
 LSJ_TABLA, LSJ_MEZO, LSJ_CSALAD = 'konkordancia/LSJ_teljes.tsv', 'Teljes_szocikk', 'perseus'
+LSJ_TANU = 'PERSEUS_XML'
 LSJ_LISTA_UT = 'adat/lsj_forras_javitas.tsv'
 LSJ_LISTA_DB, LSJ_LISTA_SHA1 = 292, '357fc060607c646fbb1a6ca0423a77d2ef7de2d5'
 NAPLO_CIM = '# BEOLVASZTÁSI NAPLÓ'
@@ -359,10 +362,12 @@ def mert_tanuk(gyoker, foglalt):
                 (r['magaban'] == 'igen') != bool(_DONTES_RX.fullmatch(r['magaban_eleg'])) or \
                 r['magaban'] == 'nem' and r['magaban_eleg'] != '-':
             hiba('„magában elég” csak szerkesztői döntésre hivatkozva lehet: <döntés> | <dátum> | „<szó szerint>”')
-        lsj = (r['tabla'], r['mezo'], r['csalad'], r['kuszob']) == (LSJ_TABLA, LSJ_MEZO, LSJ_CSALAD, str(MERT_KUSZOB))
+        if r['nev'] == LSJ_TANU and r['csalad'] != LSJ_CSALAD:
+            hiba('a %s családja `%s`' % (LSJ_TANU, LSJ_CSALAD))
+        lsj = (r['nev'], r['tabla'], r['mezo'], r['kuszob']) == (LSJ_TANU, LSJ_TABLA, LSJ_MEZO, str(MERT_KUSZOB))
         if r['magaban'] == 'igen' and not r['tabla'].startswith(MERT_MAGABAN_TABLA) and not lsj:
-            hiba('magában elég mért tanú csak a BDB tábláján lehet, és az LSJ-n a Perseus-tanú %d%%-os küszöbbel'
-                 % MERT_KUSZOB)
+            hiba('magában elég mért tanú csak a BDB tábláján lehet, és az LSJ-n a %s %d%%-os küszöbbel'
+                 % (LSJ_TANU, MERT_KUSZOB))
         if r['kuszob'] != str(MERT_KUSZOB) and not (r['kuszob'] == '-' and r['magaban'] == 'igen'):
             hiba('a küszöb %d; „-” csak magában elég sornál lehet' % MERT_KUSZOB)
         for a, b in MERT_SZAMPAROK:
@@ -461,9 +466,9 @@ class Jegyzek:
         return t['csalad']
 
     def lsj_kivetel(self, t, sor):
-        """Igaz, ha a `t` a magában elég Perseus mért tanú, és a sor az LSJ 292 pótolt szócikkének egyikét javítja: csak
-        itt számít a tábla saját családjából való tanú."""
-        if not (t.get('mert') and t['magaban'] == 'igen' and t['csalad'] == LSJ_CSALAD
+        """Igaz, ha a `t` a magában elég `PERSEUS_XML` mért tanú, és a sor az LSJ 292 pótolt szócikkének egyikét javítja:
+        csak itt számít a tábla saját családjából való tanú."""
+        if not (t.get('mert') and t['nev'] == LSJ_TANU and t['magaban'] == 'igen'
                 and t['tabla'] == sor['tabla'] == LSJ_TABLA):
             return False
         if self._lsj is None:

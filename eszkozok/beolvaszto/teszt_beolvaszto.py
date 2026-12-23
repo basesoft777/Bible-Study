@@ -2376,7 +2376,7 @@ def test_y3b_lsj_perseus_magaban():
         benne, kivul = 'G0089', 'G0002'                             # perseus_csere, ill. nincs_szocikk
         _ir(g, LSJ, [_sor('Strong_padded', 'Strong_eredeti', 'Teljes_szocikk'),
                      _sor(benne, 'x', 'angol'), _sor(kivul, 'x', 'angol')])
-        lsj_sor = dict(MAGABAN, csalad='perseus', tabla=LSJ, mezo='Teljes_szocikk')
+        lsj_sor = dict(MAGABAN, nev='PERSEUS_XML', csalad='perseus', tabla=LSJ, mezo='Teljes_szocikk')
 
         def jegyzek(**t):
             _mert_repo(g, dict(lsj_sor, **t))
@@ -2385,7 +2385,7 @@ def test_y3b_lsj_perseus_magaban():
 
         def itelet(strong=benne, tobbi='', tabla=LSJ, tanu=None, **s):
             k = 'Strong_padded=' + strong
-            tanuk = (tanu or 'M1@99.1::%s::igazol::section' % k) + tobbi
+            tanuk = (tanu or 'PERSEUS_XML@99.1::%s::igazol::section' % k) + tobbi
             r = cs('angol', 'ANGOL', tabla=tabla, k=k, mezo='Teljes_szocikk', tanuk=tanuk)
             return B.tanu_itelet(dict(r, **s), B.Jegyzek.betolt(g), g)
 
@@ -2403,9 +2403,11 @@ def test_y3b_lsj_perseus_magaban():
         assert okkod() == 'mert_arany_alacsony'
         jegyzek(helyes='97', osszes='100')
         assert okkod() == 'mert_arany_alacsony'
-        for t in (dict(csalad='m1'), dict(kuszob='-'), dict(mezo='jel'), dict(tabla='konkordancia/SECE_G_teljes.tsv')):
+        for t in (dict(nev='M1'), dict(kuszob='-'), dict(mezo='jel'), dict(tabla='konkordancia/SECE_G_teljes.tsv')):
             jegyzek(**t)
             _hiba_varhato(lambda: B.Jegyzek.betolt(g), 'csak a BDB')
+        jegyzek(csalad='m1')
+        _hiba_varhato(lambda: B.Jegyzek.betolt(g), 'családja `perseus`')
         jegyzek()
         with open(lista, 'a', encoding='utf-8', newline='\n') as f:    # a lista nem bővíthető csendben
             f.write(_sor(kivul, 'perseus_csere') + '\n')
