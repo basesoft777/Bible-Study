@@ -1,4 +1,4 @@
-# 1Mózes 12:1-20 — bővített PaRDeS tanulmány
+# 1Móz 12:1-20 — bővített PaRDeS tanulmány
 
 *v4 — 2026.09.03 (Retroaktív „7. Lexikai audit — módszertani napló"
 szakasz felvéve, a v16 sablon kötelező elemének visszamenőleges
@@ -77,7 +77,7 @@ Elbeszélő próza, isteni beszéd-és-válasz szerkezettel. A fejezet az "őst�
 | 12:10 | רָעָב | *ra'áv* | H7458 | éhínség |
 | 12:17 | נְגָעִים גְּדֹלִים | *nega'ím gedolím* | H5061+H1419 | nagy csapások/csapások |
 
-**⚠️ Megjegyzés a מִזְבֵּחַ (mizbéach, "oltár") vershez rendeléséről:** Ábrám ebben a fejezetben **két külön** oltárt épít — Gen.12.7-nél (Sikemnél) és Gen.12.8-nál (Bétel és Ai között) —, mindkét helyen ugyanazzal a Strong-számmal (H4196). A táblázat egységes "מִזְבֵּחַ" alakja nem választja külön a két eseményt — emberi döntésre bízva, hogy a join-táblába melyik (vagy mindkét) előfordulás kerüljön be.
+**⚠️ Megjegyzés a מִזְבֵּחַ (mizbéach, "oltár") vershez rendeléséről:** Ábrám ebben a fejezetben **két külön** oltárt épít — 1Móz 12:7-nél (Sikemnél) és 1Móz 12:8-nál (Bétel és Ai között) —, mindkét helyen ugyanazzal a Strong-számmal (H4196). A táblázat egységes "מִזְבֵּחַ" alakja nem választja külön a két eseményt — emberi döntésre bízva, hogy a join-táblába melyik (vagy mindkét) előfordulás kerüljön be.
 
 ### 12:1-3 — eredeti nyelv, tükörfordítás, Károli
 

@@ -1,4 +1,4 @@
-# 1 Mózes 2:8–25 — Bővített PaRDeS tanulmány
+# 1Móz 2:8–25 — Bővített PaRDeS tanulmány
 
 *v4 — 2026.09.03 (Remez-pont kiegészítve az עֲרוּמִּים [2:25] / עָרוּם [3:1]
 hangzásbeli szójáték óvatos, forrás-fegyelmezett megjegyzésével — Strong
@@ -13,7 +13,7 @@ felvéve)*
 
 ## 0. Sorozat-kontextus
 
-Az előző tanulmány (1Mózes 2:4-7) az ember porból való megformálását (*jacar*) és az élet leheletét (*nesamá*) tárgyalta — azt a pillanatot, amikor az ember "élő lélekké" (*nefes chajjá*) lett. A jelen szakasz (2:8-25) közvetlenül ebből indul ki: a frissen megformált embert Isten elhelyezi egy konkrét, gondosan leírt helyen (az Éden kertjében), rendeltetést ad neki (munka és őrzés), figyelmezteti egy tilalomra, majd — miután az állatvilágban nem talál hozzá illő társat — megteremti az asszonyt, és kimondja a házasság alapító elvét. A szakasz így a 2:4-7-ben elkezdett "ember-portré" folytatása és kiteljesítése, közvetlenül előkészítve a 3. fejezet bűneset-elbeszélését.
+Az előző tanulmány (1Móz 2:4-7) az ember porból való megformálását (*jacar*) és az élet leheletét (*nesamá*) tárgyalta — azt a pillanatot, amikor az ember "élő lélekké" (*nefes chajjá*) lett. A jelen szakasz (2:8-25) közvetlenül ebből indul ki: a frissen megformált embert Isten elhelyezi egy konkrét, gondosan leírt helyen (az Éden kertjében), rendeltetést ad neki (munka és őrzés), figyelmezteti egy tilalomra, majd — miután az állatvilágban nem talál hozzá illő társat — megteremti az asszonyt, és kimondja a házasság alapító elvét. A szakasz így a 2:4-7-ben elkezdett "ember-portré" folytatása és kiteljesítése, közvetlenül előkészítve a 3. fejezet bűneset-elbeszélését.
 
 ---
 
@@ -56,7 +56,7 @@ Az előző tanulmány (1Mózes 2:4-7) az ember porból való megformálását (*
 | 2:9 | עֵץ הַחַיִּים | *ec ha-chajjím* | H6086/H2416 | élet fája |
 | 2:9 | עֵץ הַדַּעַת טוֹב וָרָע | *ec ha-daat tóv vará* | H6086/H1847 | jó és gonosz tudásának fája |
 
-**⚠️ Megjegyzés a גַּן (gan) vershez rendeléséről:** a szó a `TAHOT_kivonat.tsv` szerint mindkét versben előfordul — Gen.2.8-ban ("kertet ültetett Édenben"), és Gen.2.9-ben is ("a kert közepén"). A táblázat egységes "גַּן" alakja nem választja külön a két előfordulást — a join-táblába való felvételkor mindkét előfordulás külön sorként szerepelhetne, emberi döntésre bízva.
+**⚠️ Megjegyzés a גַּן (gan) vershez rendeléséről:** a szó a `TAHOT_kivonat.tsv` szerint mindkét versben előfordul — 1Móz 2:8-ban ("kertet ültetett Édenben"), és 1Móz 2:9-ben is ("a kert közepén"). A táblázat egységes "גַּן" alakja nem választja külön a két előfordulást — a join-táblába való felvételkor mindkét előfordulás külön sorként szerepelhetne, emberi döntésre bízva.
 
 **Szó szerinti tükörfordítás:** "És ültetett (*vajjita*) JHVH Isten kertet (*gan*) Édenben (*be-éden*), elölről/keletről (*mikkedem*), és helyezte (*vajjászem*) oda az embert (*et-ha-adám*), akit formált (*jacar*). És sarjasztott (*vajjacmach*) JHVH Isten a földből (*min-ha-adamá*) minden fát (*kol-ec*), kívánatosat látásra (*nechmad lemareh*) és jót eledelre (*vetov lemaachal*), és az élet fáját (*veec ha-chajjím*) a kert közepén (*betoch ha-gan*), és a jó és rossz tudásának fáját (*veec ha-daat tov vará*)."
 
@@ -84,7 +84,7 @@ Az előző tanulmány (1Mózes 2:4-7) az ember porból való megformálását (*
 | 2:18 | לֹא־טוֹב | *ló tóv* | H3808/H2896 | nem jó |
 | 2:18/2:20 ⚠️ | עֵזֶר כְּנֶגְדּוֹ | *ézer kenegdó* | H5828/H5048 | hozzá illő segítő társ — **TÖBBSZÖRÖS ELŐFORDULÁS, PONTOSÍTANDÓ** (lásd megjegyzés a táblázat után) |
 
-**⚠️ Megjegyzés az עֵזֶר כְּנֶגְדּוֹ (ézer kenegdó) vershez rendeléséről:** ez a pontos kifejezés szó szerint megismétlődik Gen.2.20-ban is ("nem talált [az embernek] hozzá illő segítőt") — a `TAHOT_kivonat.tsv` mindkét versnél ugyanazokkal a Strong-számokkal (H5828, H5048) tartalmazza. A "לֹא־טוֹב" (nem jó) kifejezés ezzel szemben egyértelműen csak 2:18-hoz köthető (a H2896 "jó" Strong-szám ott szerepel, 2:20-ban nem — ott a "nem" a "talált" igéhez kapcsolódik, más jelentéssel).
+**⚠️ Megjegyzés az עֵזֶר כְּנֶגְדּוֹ (ézer kenegdó) vershez rendeléséről:** ez a pontos kifejezés szó szerint megismétlődik 1Móz 2:20-ban is ("nem talált [az embernek] hozzá illő segítőt") — a `TAHOT_kivonat.tsv` mindkét versnél ugyanazokkal a Strong-számokkal (H5828, H5048) tartalmazza. A "לֹא־טוֹב" (nem jó) kifejezés ezzel szemben egyértelműen csak 2:18-hoz köthető (a H2896 "jó" Strong-szám ott szerepel, 2:20-ban nem — ott a "nem" a "talált" igéhez kapcsolódik, más jelentéssel).
 
 **Szó szerinti tükörfordítás:** "És mondta (*vajjómer*) JHVH Isten: nem jó (*ló-tov*) lenni az embernek (*hejot ha-adám*) egyedül (*levaddó*); teszek (*eeszeh*) neki (*ló*) segítséget mint hozzá illőt (*ézer kenegdó*)."
 
@@ -100,7 +100,7 @@ Az előző tanulmány (1Mózes 2:4-7) az ember porból való megformálását (*
 | 2:22/2:23 ⚠️ | אִשָּׁה | *issá* | H802 | asszony — **TÖBBSZÖRÖS ELŐFORDULÁS, PONTOSÍTANDÓ** (lásd megjegyzés a táblázat után) |
 | 2:23 | אִישׁ | *is* | H376 | férfi |
 
-**⚠️ Megjegyzés a צֵלָע és az אִשָּׁה vershez rendeléséről:** mindkét szó két egymást követő versben is előfordul ebben a szakaszban — צֵלָע (H6763) Gen.2.21-ben (amikor JHVH kiveszi a bordát) és Gen.2.22-ben is (amikor "megépíti" belőle az asszonyt); אִשָּׁה (H802) Gen.2.22-ben (amikor asszonnyá formálja) és Gen.2.23-ban is (amikor az ember "asszonynak" nevezi). A táblázat egységes alakjai nem választják külön a konkrét előfordulást — emberi döntésre bízva, hogy a join-táblába melyik (vagy mindkét) előfordulás kerüljön be.
+**⚠️ Megjegyzés a צֵלָע (*cela*) és az אִשָּׁה (*issá*) vershez rendeléséről:** mindkét szó két egymást követő versben is előfordul ebben a szakaszban — צֵלָע (H6763) 1Móz 2:21-ben (amikor JHVH kiveszi a bordát) és 1Móz 2:22-ben is (amikor "megépíti" belőle az asszonyt); אִשָּׁה (H802) 1Móz 2:22-ben (amikor asszonnyá formálja) és 1Móz 2:23-ban is (amikor az ember "asszonynak" nevezi). A táblázat egységes alakjai nem választják külön a konkrét előfordulást — emberi döntésre bízva, hogy a join-táblába melyik (vagy mindkét) előfordulás kerüljön be.
 
 **Szó szerinti tükörfordítás:** "És hullatott (*vajjapél*) JHVH Isten mély álmot (*tardémá*) az emberre (*al-ha-adám*), és elaludt (*vajjisan*); és vett (*vajjikkach*) egyet (*achat*) oldalbordái közül (*mictzalotáv*), és bezárta (*vajjiszgor*) hússal (*bászár*) a helyét (*tachténná*). És építette (*vajjíven*) JHVH Isten az oldalbordát (*et-ha-cela*), amit vett (*aser-lakach*) az emberből (*min-ha-adám*), asszonnyá (*le-issá*), és hozta (*vajviéhá*) az emberhez (*el-ha-adám*). És mondta (*vajjómer*) az ember (*ha-adám*): ez most (*zot happaam*) csont (*ecem*) csontjaimból (*meacamáj*) és hús (*uvászár*) húsomból (*mibszárí*); ennek neveztetik (*lezot jiqqaré*) asszony (*issá*), mert (*ki*) férfiból (*meis*) vétetett ez (*lukachá-zot*)."
 
@@ -181,7 +181,7 @@ Az "egy testté" (*bászár echád*) válás nem pusztán családi-szociológiai
 > *"Annakokáért elhagyja az ember atyját és anyját, és ragaszkodik az ő feleségéhez; és lesznek ketten egy testté. Felette nagy titok ez: de én a Krisztusról és az egyházról szólok."* **(kulcsszó: egy test — görögül *szarka mian*; titok — görögül *müsztérion*)**
 > Pál szó szerint idézi 1Móz 2:24-et, és kifejezetten **"nagy titoknak"** (μυστήριον) nevezi — ez a legközvetlenebb, legexplicitebb újszövetségi visszautalás a jelen szakaszra.
 
-*Összegzés:* Ezek az igehelyek együtt mutatják, hogy 1Mózes 2:8-25 nem elszigetelt előtörténet: a kert és az élet fája az új teremtésben tér vissza, a munka-megbízás a szent sátor szolgálatában folytatódik, a házassági egység pedig a Szentírás egészén át — egészen az apostoli "nagy titok" kijelentéséig — normatív és mélyülő jelentést nyer.
+*Összegzés:* Ezek az igehelyek együtt mutatják, hogy 1Móz 2:8-25 nem elszigetelt előtörténet: a kert és az élet fája az új teremtésben tér vissza, a munka-megbízás a szent sátor szolgálatában folytatódik, a házassági egység pedig a Szentírás egészén át — egészen az apostoli "nagy titok" kijelentéséig — normatív és mélyülő jelentést nyer.
 
 **Új motívum, amit érdemes felvenni a `PaRDeS_motivumok.md` naplóba:** "munka mint szentélyi szolgálat (avad-sámar)" és "egy test — házasság mint Krisztus-egyház misztériuma".
 
