@@ -139,7 +139,7 @@ A Thayer mai 3866 cseréjéből 2443 alaki (idézőjel 1798 jel, névalak 637, z
 
 ## Átemelt osztály: a BDB-ág élő javításai (F241-KI23.9)
 
-A szerkesztő döntése (D76, 2026-12-23: „igen”, erre: „a már élő BDB-javítások maradjanak, ha a csoportjuk mintája legalább 98%-ban jó”; módosítja a D79: a „[…]” jelek visszakerülnek, két kivétellel). Az `atemelt.py` engedélyei egyetlen naplóra szólnak: a `bdb_pr` láncéra (`naplok/BEOLVASZTAS/bdb_pr/naplo.tsv`), annak rögzített elejére. A rögzítés az `atemelt_naplok.tsv` egyetlen sora: `bajt` és `sha1` (a `lenyomat` parancs adja, LF sorvéggel). Kitöltetlen vagy eltérő hash-nél minden alábbi engedély elvész, és a sorok buknak. A rögzített rész után a napló bővülhet (visszavonás, két tanús csere), átemelt sorral nem.
+A szerkesztő döntése (D76, 2026-12-23: „igen”, erre: „a már élő BDB-javítások maradjanak, ha a csoportjuk mintája legalább 98%-ban jó”; módosítja a D79: a „[…]” jelek visszakerülnek, két kivétellel). Az `atemelt.py` engedélyei egyetlen naplóra szólnak: a `bdb_pr` láncéra (`naplok/BEOLVASZTAS/bdb_pr/naplo.tsv`), annak rögzített elejére. A rögzítés az `atemelt_naplok.tsv` `bdb_pr` sora: `bajt` és `sha1` (a `lenyomat` parancs adja, LF sorvéggel). Kitöltetlen vagy eltérő hash-nél minden alábbi engedély elvész, és a sorok buknak. A rögzített rész után a napló bővülhet (visszavonás, két tanús csere), átemelt sorral nem.
 
 **Tanúkapu.** `tanuk` = `ATEMELT::<osztály>`, utána elhagyhatóan ` ;; ` jellel a sor saját tanúi. Az osztálynak az `ok` mezőből kell következnie (több tagnál a legszigorúbb: `atemelt.ok_osztaly`):
 
@@ -164,7 +164,20 @@ A gép a csere tartalmát is nézi. **Megtartott változás**, bármelyik megtar
 
 A minőségőr M5 próbája (`eszkozok/minoseg/minoseg.py`) a rögzített napló érvényes átemelt cseréinek helyén álló szópárt a Macula igazolása nélkül is elfogadja, és a számukat kiírja.
 
-**Tiltólista-kapu.** Az elvetett cserék névsora a `naplok/BEOLVASZTAS/bdb_pr/elutasitott_cserek.tsv` (`tabla, kulcs, mezo, regi, uj, ok, forras`). Ha a gyökérben áll `bdb_pr` napló, a lista kötelező: hiányzó, üres vagy a jegyzék `tilto_bajt`, `tilto_sha1` mezőjétől (a teljes fájl, LF sorvéggel) eltérő lista BUKÁS. Ha a lista bármely sora élő (vissza nem vont) csere, az `utomeres` bukik, és a sort név szerint, elöl kiírja; a szakasz- vagy fordítástáblát író új csere be sem írható. Minden láncra szól, osztálytól és tanútól függetlenül.
+### A Thayer-lánc átemelt sorai (F241-KI23.4)
+
+A szerkesztő döntései (2026-12-23) és a mérés: `naplok/BEOLVASZTAS/thayer/JELENTES.md` 6. A `thayer` láncnak saját profilja van (`atemelt.PROFILOK`): napló, tiltólista, írható mezők (`forditasok.tsv` `forditas_hu`, `szotar=Thayer`; `thayer_szakaszok.tsv` `szoveg`) és saját jegyzéksor a `bdb_pr` sora alatt. Engedélylistája (`engedely…` = „-”), pótló sora, új oszlopa nincs. Osztályai, a tartalmi szabályok és a zárt listák: `atemelt_thayer.py`; ami a szabályon túl változtat, bukik, saját igazolás sem menti. A sor minden felsorolt tanújának idézete meg kell, hogy legyen (`idezet_nincs_meg`). A cella szövegében is mért szabály: `atemelt_szel`.
+
+Az első beírás menete (a lánc naplója előtte nem létezhet):
+
+1. `python eszkozok/beolvaszto/beolvaszt.py lenyomat naplok/BEOLVASZTAS/thayer/naplo.tsv --csere <csereterv> --alap <commit>`: minden kapu lefut, semmi nem íródik; a kimenet a leendő napló lenyomata.
+2. A jegyzékbe egy új sor kerül a négy számmal: `thayer`, a napló útja, `bajt`, `sha1`, a döntés szövege (`atemelt.THAYER_PROFIL.dontes`), a tiltólista útja, `tilto_bajt`, `tilto_sha1`, és három „-”. A `teszt_beolvaszto.py` `test_za1` a valódi jegyzék sorait felsorolja: ugyanabban a commitban bővítendő.
+3. `beolvaszt <csereterv> --lanc thayer --alap <ugyanaz a commit> --ir`. Ha a napló egyetlen bájtban eltér a rögzítettől (más sor, sorrend, indok, alap), semmi nem íródik. Utána új átemelt sor egyik láncról sem jöhet (`atemelt_uj_csere`), visszavonás és tanús csere igen.
+4. `utomeres naplok/BEOLVASZTAS/thayer/naplo.tsv`.
+
+A tiltólista (`naplok/BEOLVASZTAS/thayer/elutasitott_cserek.tsv`) az első beíráskor is számít, utána minden láncra szól. Amíg a `thayer` napló nincs meg, más láncot még nem állít meg.
+
+**Tiltólista-kapu (`bdb_pr`; a szabályai a `thayer` listájára is állnak).** Az elvetett cserék névsora a `naplok/BEOLVASZTAS/bdb_pr/elutasitott_cserek.tsv` (`tabla, kulcs, mezo, regi, uj, ok, forras`). Ha a gyökérben áll `bdb_pr` napló, a lista kötelező: hiányzó, üres vagy a jegyzék `tilto_bajt`, `tilto_sha1` mezőjétől (a teljes fájl, LF sorvéggel) eltérő lista BUKÁS. Ha a lista bármely sora élő (vissza nem vont) csere, az `utomeres` bukik, és a sort név szerint, elöl kiírja; a szakasz- vagy fordítástáblát író új csere be sem írható. Minden láncra szól, osztálytól és tanútól függetlenül.
 
 - Az egyezést a cella nyers (a `bdb_pr` napló alapján álló) és végső szövegének nettó eltérése adja, a nyers szöveg helyein; nem számít az azonosító, a sorok száma és sorrendje, a láncolt csere, az átírt szomszéd, az eltolódás (`A B` → `B C`) és az új alak pontozása.
 - Tiltott „[…]” jel a szomszéd szó vagy írásjel másik oldalára téve is bukik.

@@ -4,6 +4,9 @@
 A szerkesztő, 2026-12-23: „igen”, erre a javaslatra: „a már élő BDB-javítások maradjanak, ha a csoportjuk mintája legalább
 98%-ban jó”. A mérés: naplok/BEOLVASZTAS/bdb_pr/dontes_elokeszites.md.
 
+Láncprofilok (`PROFILOK`; F241-KI23.4): a `thayer` láncnak saját naplója, jegyzéksora, tiltólistája és szabálytára van
+(`atemelt_thayer.py`); az alábbi szabályok a `bdb_pr` láncéi.
+
 Minden itteni engedély EGY rögzített naplóra szól: a `bdb_pr` lánc szabványos helyű naplójára, annak az elejére, amelynek
 hosszát és SHA-1-ét az `atemelt_naplok.tsv` hordozza (LF sorvéggel számolva). Hiányzó vagy eltérő hash-nél, más láncnál, más
 táblánál és a rögzített részben nem álló sornál minden engedély elvész. A tanúkapun `ATEMELT::<osztály>` áll, utána
@@ -60,6 +63,23 @@ HAMIS_STRONGOK = ('H2498', 'H5471', 'H5953', 'H7139')
 HAMIS_BIZONYITEK = 'D79: ismert hamis jel (dontes_elokeszites.md)'
 ISMETLES = 'ismétlés'
 CSERE_MEZOK = {(SZAKASZOK, 'szoveg'): None, (SZAKASZOK, 'jel'): None, (FORDITASOK, 'forditas_hu'): 'szotar=BDB'}
+
+# Láncprofil: minden engedély a saját láncának rögzített naplójára szól. A fenti állandók a `bdb_pr` láncéi; a `thayer` láncnak
+# nincs engedélylistája, pótló sora és új oszlopa, a tartalmi szabályai: `atemelt_thayer.py`.
+Profil = collections.namedtuple('Profil', 'lanc naplo dontes tilto engedely csere_mezok')
+BDB_PROFIL = Profil(LANC, NAPLO, DONTES, TILTO, ENGEDELY, CSERE_MEZOK)
+THAYER_PROFIL = Profil(
+    'thayer', 'naplok/BEOLVASZTAS/thayer/naplo.tsv',
+    'F241 KI23.4 (naplok/BEOLVASZTAS/thayer/JELENTES.md 6.) | 2026-12-23 | „Igen, maradjanak”; „maradjanak”; „Igen, jó így”; „Igen, írjátok át”',
+    'naplok/BEOLVASZTAS/thayer/elutasitott_cserek.tsv', None,
+    {('adat/thayer_szakaszok.tsv', 'szoveg'): None, (FORDITASOK, 'forditas_hu'): 'szotar=Thayer'})
+PROFILOK = (BDB_PROFIL, THAYER_PROFIL)                  # a jegyzék sorainak kötött sorrendje; az első kötelező
+
+
+def profil(lanc):
+    """A lánc profilja; más láncé a `bdb_pr`-é, amelynek a naplójában a sora nem állhat, tehát bukik."""
+    return next((p for p in PROFILOK if p.lanc == lanc), BDB_PROFIL)
+
 
 # A napló fejlécében kért engedély csak az itt név szerint álló oszlopra és fejsorra szólhat.
 UJ_OSZLOPOK = {SZAKASZOK: ('eredet',)}

@@ -522,7 +522,7 @@ def cserelt_parok(regi, uj):
 
 
 def atemelt_parok(gy, ref):
-    """{(fajl, kulcs): {szópár}}: a rögzített átemelt napló élő, a tanúkapun átmenő `ATEMELT::` cseréinek helyén ma álló szomszéd
+    """{(fajl, kulcs): {szópár}}: a rögzített átemelt naplók (`atemelt.PROFILOK`) élő, a tanúkapun átmenő `ATEMELT::` cseréinek helyén ma álló szomszéd
     párok, a csere két szomszéd szavával. Rögzített napló nélkül, vagy ha nem játszható vissza a mai táblákra, üres."""
     if not os.path.isfile(os.path.join(gy, 'eszkozok', 'beolvaszto', 'atemelt_naplok.tsv')):
         return {}
@@ -531,11 +531,20 @@ def atemelt_parok(gy, ref):
         sys.path.append(ut)
     import atemelt
     import beolvaszt
+    ki = collections.defaultdict(set)
+    for profil in atemelt.PROFILOK:
+        for kulcs, parok in _atemelt_lanc_parok(gy, ref, atemelt, beolvaszt, profil).items():
+            ki[kulcs] |= parok
+    return ki
+
+
+def _atemelt_lanc_parok(gy, ref, atemelt, beolvaszt, profil):
+    """Egy lánc szópárjai (`atemelt_parok`)."""
     try:
-        r = beolvaszt.rogzitett(gy)
+        r = beolvaszt.rogzitett(gy, profil)
         if r is None or r.hiba:
             return {}
-        _n, allapot, _t = beolvaszt.visszajatszas(gy, [os.path.join(gy, *atemelt.NAPLO.split('/'))])
+        _n, allapot, _t = beolvaszt.visszajatszas(gy, [os.path.join(gy, *profil.naplo.split('/'))])
         jegyzek = beolvaszt.Jegyzek.betolt(gy)
         ki, nsorok = collections.defaultdict(set), []
         for azon, (sor, ck, _kivett) in allapot.sorok.items():
@@ -553,7 +562,7 @@ def atemelt_parok(gy, ref):
             if parok:
                 nsorok.append({'tabla': sor['tabla'], 'kulcs': sor['kulcs'], '_parok': parok})
     except beolvaszt.Hiba as e:
-        print('  figyelem: az átemelt napló nem ad kivételt: %s' % e)
+        print('  figyelem: az átemelt napló (%s) nem ad kivételt: %s' % (profil.lanc, e))
         return {}
     for s in kibont(gy, ref, nsorok):
         ki[(s['fajl'], s['kulcs'])] |= s['_parok']
