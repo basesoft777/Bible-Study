@@ -1,4 +1,4 @@
-**Mért lelet:** 60 tétel — ennyi helyen jelöl ugyanaz az újszövetségi versszám részben vagy egészen más szöveget a Károliban és a KJV-ben; 13 versszám alatt teljesen más vers áll (Ján 1:39–50 és 2Kor 13:13).
+**Mért lelet:** 61 tétel — ennyi helyen jelöl ugyanaz az újszövetségi versszám részben vagy egészen más szöveget a Károliban és a KJV-ben; 13 versszám alatt teljesen más vers áll (Ján 1:39–50 és 2Kor 13:13).
 
 # N-F114a — az újszövetségi versszámozás tartalmi eltolódása (Károli 1908 ↔ KJV)
 
@@ -12,10 +12,10 @@
 |---|---|---|
 | egész vers | 17 | a szövegrész önálló vers az egyik oldalon: Ján 1:39–51 (13), 2Kor 13:12–13 (2), 3Ján 1:15, Jel 12:18 |
 | összevonás | 4 | a Károli-tábla utolsó verse két KJV-verset tartalmaz: ApCsel 19:40, Róm 3:30, Róm 8:38, 1Kor 3:22 |
-| részleges | 34 | a vershatár máshol van; egy szó vagy egész tagmondat a szomszéd versben áll |
+| részleges | 35 | a vershatár máshol van; egy szó vagy egész tagmondat a szomszéd versben áll |
 | bevezető szó | 5 | csak a „mondván:” áll a határ másik oldalán |
 
-A tételes lista az `eltolodasok.tsv`: Károli-hely, KJV-hely, a két szövegrész szó szerint, a TAGNT határa, bizonyosság. A határ helye mind a 60 tételnél biztos, mert mindkét szövegben olvasható. Bizonytalan csak négy összevonás oka (3. pont).
+A tételes lista az `eltolodasok.tsv`: Károli-hely, KJV-hely, a két szövegrész szó szerint, a TAGNT határa, bizonyosság. A határ helye mind a 61 tételnél biztos, mert mindkét szövegben olvasható. Bizonytalan csak négy összevonás oka (3. pont).
 
 A legnagyobb eltérések:
 
@@ -24,7 +24,7 @@ A legnagyobb eltérések:
 - **ApCsel 24:2–3.** Tertullus beszédének eleje a KJV-ben a 24:2-ben, a Károliban a 24:3-ban áll.
 - **Hosszabb tagmondat kerül át:** Mt 15:5–6, Luk 7:18–19, ApCsel 11:25–26, ApCsel 13:32–33, 2Kor 2:12–13, 2Kor 5:14–15, 2Kor 8:13–14, 2Kor 11:8–9, Fil 3:13–14, Tit 1:3–4, Zsid 1:1–2, Zsid 10:22–23, Jel 18:16–17.
 
-A TAGNT nem egységes tanú: 38 tételnél a KJV határát követi, 21-nél a Károliét, egynél (2Kor 8:13) egyikét sem.
+A TAGNT nem egységes tanú: 38 tételnél a KJV határát követi, 22-nél a Károliét, egynél (2Kor 8:13) egyikét sem.
 
 ## 2. Ítélet az F114 tíz helyéről és a gyanús helyekről
 
@@ -63,7 +63,7 @@ A `meres.py` nyolcféle gépi jelzést ad (vershalmaz, MEK-versszám, szófordí
 
 **Menet közben javított jelzés:** az első változat a Zsid 10:22–23-at nem jelezte a fordítási illeszkedésből, mert a ritka szavak magából az elcsúszott versből tanultak hamis párt. A javítás után csak a két irányban és legalább két versben látott szópár számít. Ez a jelzett versek számát 292-ről 597-re emelte (a Strong-jelzéssel 618).
 
-Négy hely szövegeltérés, nem számozás, ezért nincs a 60 között: Mk 15:3 (a „but he answered nothing” csak a KJV-ben), Luk 19:26, Róm 9:23 és Zsid 10:17 (rövid többlet csak a Károliban).
+Négy hely szövegeltérés, nem számozás, ezért nincs a 61 között: Mk 15:3 (a „but he answered nothing” csak a KJV-ben), Luk 19:26, Róm 9:23 és Zsid 10:17 (rövid többlet csak a Károliban).
 
 ## 5. Mit érint
 
@@ -98,4 +98,19 @@ Kimaradt a helyszám-kapu (F282), mert a diff nem érinti a lapot. Külön függ
 
 ## 7. Fájlok
 
-`eltolodasok.tsv` (a 60 tétel) · `hatar_iteletek.tsv` (705 ítélet) · `minta_iteletek.tsv` (40 + 260) · `jelzesek.tsv`, `minta40_szoveg.tsv`, `minta260_hatar.tsv` (gépi kimenet) · `meres.py` (kb. 1 perc)
+`eltolodasok.tsv` (a 61 tétel) · `hatar_iteletek.tsv` (705 ítélet) · `minta_iteletek.tsv` (40 + 260) · `jelzesek.tsv`, `minta40_szoveg.tsv`, `minta260_hatar.tsv` (gépi kimenet) · `meres.py` (kb. 1 perc)
+
+## 8. Összevetés a TAGNT zárójeles jelöléseivel (a kapitány, 2026-12-23, `claude-opus-5-6`)
+
+`proveniencia: scope=a TAGNT 48 KJV- és egyéb jelölésű csoportja és 4 NA-helye | forras=naplok/F22_TAGNT_zarojeles_sorok.md + konkordancia/TAHOT_TAGNT_README.md + Karoli_1908.tsv + KJV_teljes_szoveg.tsv | ts=manual (ítélet, 2026-12-23)`
+
+A felhős menet ezt a két listát nem kapta meg, ezért az összevetés független próba. A listán kívüli eltolódásokról nem mond semmit.
+
+| Lista | Hely | Szerepel a 60 tétel között | Nincs köztük, és a két szöveg határa azonos | Kimaradt |
+|---|---|---|---|---|
+| KJV- és egyéb jelölés | 48 | 17 | 30 | 1 |
+| NA-jelölés | 4 | 3 | 1 (ApCsel 13:39) | 0 |
+
+**A kimaradt hely az 1Thessz 2:12:** az „És kérve kértünk” a KJV-ben a 2:11-ben áll („and charged every one of you”). Ez lett az U61. Gépi jelzés nem volt rá, és egyik mintába sem esett bele; az F90 döntése (README, „Egy csoport szétvágva”) már ismerte.
+
+**Mit jelent:** a lista valóban nem teljes, ahogy a 4. pont is mondja; az ismert helyek közül egy rövid átcsúszás maradt ki. A megfeleltető tábla előtt a rövid átcsúszásokra külön keresés kell. A 4. pont ítéletszámai (60 eltolódás, 645 téves jelzés) és az 5. pont hatásszámai (55 érdemi tétel, 97 versszám) az U61 nélkül értendők.
