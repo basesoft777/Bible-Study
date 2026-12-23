@@ -1,5 +1,11 @@
 # 1Móz 13:1-18 — Ábrám és Lót elválása; az ígéret megújítása
-### Bővített PaRDeS-tanulmány — nevesített tanítói alkalmazással
+### Bővített PaRDeS-tanulmány
+
+*v4 — 2026-12-23 (F75, 9. menet: a „mint a föld pora” ígéret
+hatókörének vitájában mindkét oldal megnevezett, forrással igazolt
+magyarázót kapott; az üres visszautalás és a 2Krón 1:9 mint a
+beteljesedés bizonyítéka kikerült; az Alkalmazás rész és a nevesített
+tanítók kikerültek.)*
 
 *v3 — 2026.09.04 (Retroaktív 2/f-audit [protokoll v5] elvégezve: a
 study szövegében kétszer [13:10, 13:14] megjelenő שָׂא...עֵינָיו
@@ -106,7 +112,7 @@ A "szemek felemelése" kettős iránya — Lót önmagára néző vágyakozása 
 
 **Lót erkölcsi-lelki megítélése.** A szöveg önmagában nem mondja ki egyértelműen Lót kárhozatát vagy megmentettségét — ez a fejezet csak egy rossz döntést rögzít. Az újszövetségi 2Pét 2:7-8 explicit **"igaz Lótnak"** nevezi őt, akit "a fertelmes emberek dobzódó élete bántott" — tehát megmentett, de a világ felé sodródó hívőként mutatja be. Ezzel szemben egyes kommentátorok (pl. Derek Kidner) Lót választását tudatos, erkölcsi hanyatlás kezdő lépéseként olvassák, amely a 19. fejezetig fokozatosan mélyül (a "sátoroz Sodomáig" 13:12-ből a "Sodomában lakik" 14:12-be, majd "Sodoma kapujában ül" 19:1-be). A két olvasat nem zárja ki egymást — a hangsúlykülönbség abban áll, hogy a kommentátorok inkább figyelmeztető példaként, az apostoli levél inkább kegyelmi példaként olvassa Lót történetét.
 
-**A "mint a föld pora" ígéret hatóköre.** Egyes kommentátorok (pl. a fent idézett református igehirdetői hagyomány) a "por"-ígéretet közvetlenül összekötik később Salamon imájával (2Krón 1:9, "mint a földnek pora"), és azt állítják, hogy ez már a maga korában "beteljesedettnek" tekinthető politikai-numerikus értelemben, míg mások (pl. az újszövetségi olvasat, Róm 4:16-17 nyomán) az ígéretet tágabban, a hit által Ábrahám gyermekeivé lett minden nemzetre kiterjedően értik. Ez a kérdés érdemi, nevesíthető exegetikai vita — nem homályos "egyesek szerint" álláspont.
+**A "mint a föld pora" ígéret hatóköre.** Az egyik olvasat szerint a sokasodás ígérete Izrael történetében, Salamon korában már beteljesedett: Matthew Henry az 1Móz 13:16-ot az 1Kir 4:20 alapján erre a korra vonatkoztatja, és Joseph Benson, valamint a Jamieson–Fausset–Brown-kommentár is Salamon idejét nevezi meg a sokasodás mértékeként. A másik olvasat tágabb: Keil és Delitzsch az ígéretet a hitben elfogadó lelki magra érti, Albert Barnes szerint pedig az ígéret már itt túlnő a testi leszármazottakon. John Gill a kettőt együtt tartja: Salamon napjaira és a későbbi időre is érti, óvatosan pedig a lelki magra, zsidókra és pogányokra. A tágabb olvasat mellé állítható a Róm 4:16-17, amely az ígéretet "az egész magnak" mondja; Pál azonban ott nem ezt a verset idézi, hanem az 1Móz 17:5-öt. *(Források: Matthew Henry kommentárja az 1Móz 13:14-18-hoz, biblegateway.com; a többi az 1Móz 13:16-hoz, biblehub.com.)*
 
 ---
 
@@ -147,21 +153,6 @@ Ugyanaz a szókapcsolat, amellyel Lót a Jordán-síkságot választotta (13:10)
 **Történelmi és kulturális kontextus** *(célzott)* — a Jordán-síkság ("kikkár ha-Jarden") ókori termékenységét a szöveg explicit Egyiptomhoz hasonlítja (13:10) — ez a korabeli hallgató számára a lehető legmagasabb minőségi mércét jelentette, hiszen Egyiptom a Nílus áradása miatt a régió legmegbízhatóbb terménytára volt.
 
 **Vitatott pontok jelzése** — lásd fent, 3. pont.
-
-### Alkalmazás és tanítványság
-
-**A) A tanulmány saját Peshat/Remez/Drash/Sod megállapításaiból:**
-
-1. *Mit jelent ez a mai hívő mindennapi életében?* Amikor konfliktus vagy szűkösség van egy közösségben (család, gyülekezet, munkahely), a hit embere nem elsőként a saját jogát vagy előnyét keresi, hanem — Ábrám mintájára — kész elsőbbséget adni másnak, bízva abban, hogy Isten gondoskodása nem függ az önérvényesítéstől.
-2. *Milyen konkrét lépést, döntést vagy szokásváltozást von maga után?* Döntések előtt — különösen olyanoknál, amelyek vonzónak *látszanak* — érdemes megállni és "az oltárhoz visszatérni": imádságban, Isten szava fényében megvizsgálni a döntést, mielőtt a szem ítélete szerint cselekednénk.
-3. *Milyen érzelmi/lelki ellenállás merülhet fel?* A lemondás ösztönösen veszteségnek érződik — a szöveg pontosan ez ellen az ösztön ellen szól: nem azt ígéri, hogy minden lemondás anyagi nyereséggé válik, hanem azt mutatja, hogy Isten hűsége nagyobb, mint amit a szemünk pillanatnyilag lát.
-
-**B) Nevesített tanítói alkalmazás — a kért öt lépéses módszer szerint:**
-
-1. **Motívum-kiemelés:** a legsúlyosabb csomópontok — (a) hit-alapú vs. látás-alapú döntés; (b) lemondás → bővebb ígéret; (c) az ígéret kiterjesztése ("por mint a föld").
-2. **Névsor a jóváhagyott listából:** a keresés Derek Prince, Kenneth Hagin, Kenneth Copeland és Charles Capps anyagára irányult, mivel ők a szövetségi ígéretek és a hit-járás témakörében a legrendszeresebben tanítanak.
-3. **Célzott keresés motívumonként:** minden fenti tanítóra külön kerestem "Genesis 13", illetve a konkrét versek (13:10, 13:14) és a "hit vs. látás" téma kombinációjára.
-4-5. **Forrás-ellenőrzés és a hiány jelzése:** a keresés **nem hozott fel megbízható, elsődleges forrást** egyik jóváhagyott tanítótól sem, amely *kifejezetten* az 1Mózes 13. fejezetre vagy annak egy konkrét versére hivatkozna. Találtam Derek Prince-től egy tematikusan rokon, de **más igehelyhez kötött** tanítást (*"Hope Beyond This Life"*, Genezis 23 kapcsán): eszerint "a Isten által adott örökség átvételéhez gyakran szükséges a világi örökségről való lemondás", Lukács 14:33-ra hivatkozva. Ez tartalmilag rokon Ábrám 13. fejezetbeli lemondásával, de mivel a forrás nem magát a 13. fejezetet tárgyalja, **a sablon szabálya szerint nem építhető be úgy, mintha 13. fejezet-specifikus tanítás volna** — csak mint megjegyzett, rokon szál jelezhető. Ha szeretnéd, kereshetek tovább konkrétan ehhez a fejezethez kötött anyagot a jóváhagyott tanítói körből, vagy megnyithatjuk a kört más nevesített tanítóra.
 
 ---
 
