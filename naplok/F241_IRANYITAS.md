@@ -681,6 +681,7 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 ### D71 — az LSJ 292 szócikke egy tanúval (a szerkesztő, 2026-12-23)
 - **Döntés** (a kérdésre: „Beírható a 292 LSJ-szócikk javítása egy tanúval, mért pontossággal és vak mintával?”; a szerkesztő: „Igen, így”). A Perseus egyedül is elég tanú, de csak ennél a 292 szócikknél, a D62 feltételeivel: legalább 98% a teljes ép anyagon és az írandó sorok fajtáján; írás előtt módszerenként legalább 50 soros vak minta; más tanú ellentmondása kizár. Ami nem teljesíti, név szerint nyitott.
 - **Érinti:** KI23.3.
+- **Kiegészítés** (a szerkesztő, 2026-12-23, két válasz): „Igen, elég”: ha egy LSJ-módszer minden sorát vak ítélő megítélte, a soronkénti „jó” kiváltja az 50-es mintát és a 98%-os csoportarányt; csak a 292 szócikknél; a hibásnak ítélt G1390 és G1650 nyitva. „Igen, törölhető”: 656 helykitöltő szövegcella kiürítése visszavonható naplóval, átnézés után; ebből 4 az átnézésen kiesett (G4555, G0095, G0147, G0274).
 
 ### D72 — a cikkírási menet áttervezése elvetve (a szerkesztő, 2026-12-23)
 - **Döntés** (szó szerint: „Az új cikkirási tervet elvettem. A cikkes küszöbb fölötti mituvimok mivel amúgy is már külünböző megkezdett állapotban léteznek a régi utún mennek”). A KU22 (KU22.1, KU22.2) elvetve; a küszöb fölötti motívumok (`adat/lap_kuszob.tsv`: ALVIL-001, ANTROP-001, HAMART-001, ISTENTISZT-001, TEREMT-001, TEREMT-002) a meglévő cikkírási menet szerint mennek tovább.
@@ -698,4 +699,5 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 ### D74 — közös besoroló a Károli-réteghez (a szerkesztő, 2026-12-23)
 - **Döntés** (szó szerint: „De ez minden cikkirásban fix layer”; a kérdésre: „Készüljön közös, minden cikkre érvényes eszköz a Károli-réteg besorolására?”; a válasz: „Igen, készüljön”).
 - **Lelet:** a keresés közös (`eszkozok/teljesseg_meres.py`, DT548), a lexéma-besorolás viszont cikkenként eseti szkript (`F123_ALVIL2_karoli_osztaly.py`, `F123_HAMART2_u1_blokkok.py`, `F239_U1_02_osztaly.py`: angol glossza-minta; `F123_ANTROP2_osztaly.py`: a vers Strongjai); a Károli–Strong párosítást egyik glossza-mintás szkript sem használja.
-- **Task:** KU21.2 (a KU21 alatt, mert minden cikkre érvényes kapu); a KU5 és a KU20 előtt kész kell legyen, kiadást nem tart vissza.
+- **A réteg háttér, nem motívum-igazolás** (a kapitány módosítása a szerkesztő kérdése nyomán: „az világos volt hogy ez nem a motivum igazolás a a layern?”): a bizonytalan találat jele „lexéma nélkül” (a mondat nem nevez meg szót), olvasása nem kötelező; olvasásra csak a rokon jelentésű lexémák listája megy (pozitív cél), a felvételről kutató dönt.
+- **Hely** (a szerkesztő: „A Károli a most futó tervbe. Ha jól értettem. Az ANTROP és a TEREMNT 2 új terv”): KU23 (KU23.1 eszköz, KU23.2 kapu) a futó tervben; a KU23.1 a KI22.18 után a kiadás előtt is indulhat, a kiadás nem függ tőle; a KU5 és a KU20 vár rá.
