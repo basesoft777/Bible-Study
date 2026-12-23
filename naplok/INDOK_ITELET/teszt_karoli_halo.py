@@ -22,28 +22,39 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import karoli_halo as K  # noqa: E402
 
-RX = re.compile(K.HAMART_CSOPORT['romlás'][1], re.I)
 ELO = 'Összesítő sor 3 versre (a sor igehelye a blokk egy verse áll): '
 
 
-class Lexema(unittest.TestCase):
-    def test_jo_egyezes(self):
-        parok = [('20', 'veszedelembe', 'G1519'), ('20', 'veszedelembe', 'G3639'), ('22', 'romlásba', 'G0684')]
-        tok = {'G3639': 'ruin', 'G0684': 'destruction'}
-        self.assertEqual(K.lexema_vers(['romlásba'], parok, tok, RX, {'G1519'})[:2], (True, {'G0684'}))
+def igen(szo, strong):
+    return {'feltetel': 'a', 'strong': strong, 'szo': szo}
 
-    def test_rossz_glossza(self):
-        self.assertFalse(K.lexema_vers(['romlás'], [('1', 'romlás', 'G0001')], {'G0001': 'bread'}, RX, set())[0])
+
+def nem(szo, strong):
+    return None
+
+
+class Lexema(unittest.TestCase):
+    def test_jo_egy_tartalmi_szo_es_tamogatas(self):
+        parok = [('22', 'romlásba', 'G0684'), ('22', 'romlásba', 'G1519')]
+        r = K.lexema_vers(['romlásba'], parok, {'G0684'}, {'G1519'}, igen)
+        self.assertEqual(r[:2], (True, {'G0684'}))
+        self.assertEqual(r[3][0]['feltetel'], 'a')
+
+    def test_rossz_nincs_tamogatas(self):
+        self.assertFalse(K.lexema_vers(['romlás'], [('1', 'romlás', 'G0684')], {'G0684'}, set(), nem)[0])
 
     def test_rossz_nincs_parositas(self):
-        self.assertFalse(K.lexema_vers(['romlás'], [], {'G0684': 'destruction'}, RX, set())[0])
+        self.assertFalse(K.lexema_vers(['romlás'], [], {'G0684'}, set(), igen)[0])
 
-    def test_rossz_ket_egyezo(self):
+    def test_rossz_ket_tartalmi_szo(self):
         parok = [('1', 'romlás', 'G3639'), ('1', 'romlás', 'G0684')]
-        self.assertFalse(K.lexema_vers(['romlás'], parok, {'G3639': 'ruin', 'G0684': 'destruction'}, RX, set())[0])
+        self.assertFalse(K.lexema_vers(['romlás'], parok, {'G3639', 'G0684'}, set(), igen)[0])
+
+    def test_rossz_csak_grammatikai(self):
+        self.assertFalse(K.lexema_vers(['átkozott'], [('1', 'átkozott', 'G1510')], {'G1510'}, {'G1510'}, igen)[0])
 
     def test_rossz_parositott_szo_nincs_a_versben(self):
-        self.assertFalse(K.lexema_vers(['romlás'], [('1', 'romlás', 'G0684')], {}, RX, set())[0])
+        self.assertFalse(K.lexema_vers(['romlás'], [('1', 'romlás', 'G0684')], set(), set(), igen)[0])
 
 
 class Valogatas(unittest.TestCase):
@@ -122,7 +133,7 @@ class Elofordulas(unittest.TestCase):
 
     def test_nem_minden_elofordulas_parositott(self):
         p = [('1', 'romlás', 'H7667')]
-        r = K.lexema_vers(['romlás', 'romlás'], p, {'H7667': 'breaking'}, RX, set())
+        r = K.lexema_vers(['romlás', 'romlás'], p, {'H7667'}, set(), igen)
         self.assertFalse(r[0])
 
 
@@ -135,7 +146,8 @@ class Valos(unittest.TestCase):
 
     def test_1tim(self):
         a = self.ad
-        er = K.lexema_vers(['romlásba'], a.parok['1Tim 6:9'], a.tok['1Tim 6:9'], RX, a.gramm)
+        er = K.lexema_vers(['romlásba'], a.parok['1Tim 6:9'], a.tok['1Tim 6:9'], a.gramm,
+                           lambda szo, st: a.tamogatas('1Tim 6:9', szo, st))
         self.assertEqual(er[:2], (True, {'G0684'}))
 
     def test_motivumszo_nem_kap_mondatot(self):
@@ -252,6 +264,69 @@ def ellenoriz(elvart, md, sorlista, rekordok, tokenek):
     if t != [['G0684']] or u != [['G0684']] or w != ['G0684']:
         hibak.append('1TIM 6:9 javaslata nem G0684: sorlista %s, eltéréslista %s, md %s' % (t, u, w))
     hibak += ellenor_kor(md, sorlista)
+    hibak += probahelyek(md, sorlista)
+    hibak += bizonyitek_ellenorzes(sorlista)
+    return hibak
+
+
+EZ_BOR = ('Ez 26:20', 'Ez 31:14', 'Ez 31:16', 'Ez 32:18', 'Ez 32:24')
+
+
+def probahelyek(md, sorlista):
+    """(7) a kapitány próbahelyei: a mai בּוֹר sor (H0953) versei H8482; Ef 3:18 és Ján 7:49 olvasandó."""
+    hibak = []
+    bor = [x for x in sorlista if x.get('blokk') == 'H0953']
+    for v in EZ_BOR:
+        k = [j['lexema'] for x in bor for j in (x.get('negativ') or {}).get('javaslatok', []) if v in j['versek']]
+        if k != [['H8482']]:
+            hibak.append('PRÓBAHELY %s: nem H8482: %s' % (v, k))
+    for v in ('Ef 3:18', 'Ján 7:49'):
+        for x in sorlista:
+            g = x.get('negativ') or {}
+            if v in x.get('versek', []) and (v not in g.get('bizonytalan', [])
+                                              or any(v in j['versek'] for j in g.get('javaslatok', []))):
+                hibak.append('PRÓBAHELY %s: nem olvasandó (%s. sor)' % (v, x.get('sor')))
+    if '## Ellentmondó helyek' not in md or 'A vak minta a régi szabállyal készült' not in md:
+        hibak.append('HIÁNYZÓ SZÖVEG: ellentmondó helyek / régi szabály')
+    return hibak
+
+
+PAROK = None
+
+
+def parok_szotar():
+    global PAROK
+    if PAROK is None:
+        PAROK = collections.defaultdict(set)
+        d = os.path.join(K.GY, 'adat', 'karoli_strong')
+        for nev in os.listdir(d):
+            if nev.startswith('parok_'):
+                for s in fajl(os.path.join(d, nev)).split('\n'):
+                    c = s.split('\t')
+                    if len(c) > 5 and not s.startswith('#'):
+                        PAROK[c[0]].add(c[5])
+    return PAROK
+
+
+def bizonyitek_ellenorzes(sorlista):
+    """(8) minden javasolt versnek van (a) vagy (b) bizonyítéka a javasolt lexémákra."""
+    hibak = []
+    parok = parok_szotar()
+    for x in sorlista:
+        for j in (x.get('negativ') or {}).get('javaslatok', []):
+            for v in j['versek']:
+                biz = (j.get('bizonyitek') or {}).get(v) or []
+                if {b['strong'] for b in biz} != set(j['lexema']):
+                    hibak.append('BIZONYÍTÉK HIÁNYZIK %s: %s' % (x.get('sor'), v))
+                    continue
+                for b in biz:
+                    if b['feltetel'] == 'a':
+                        p = b.get('peldaversek', [])
+                        if b.get('versszam', 0) < 2 or len(p) < 2 or v in p or any(
+                                b['strong'] not in parok.get(w, set()) for w in p):
+                            hibak.append('BIZONYÍTÉK (a) HIBÁS %s: %s' % (x.get('sor'), v))
+                    elif b['feltetel'] != 'b' or not b.get('glossza'):
+                        hibak.append('BIZONYÍTÉK (b) HIBÁS %s: %s' % (x.get('sor'), v))
     return hibak
 
 
@@ -369,6 +444,21 @@ class Kimenet(unittest.TestCase):
         self.bukik('BIZONYTALAN KELL Luk 6:25', lista=rontott('Luk 6:25', ['G3996']))
         self.bukik('NEM A KÁROLI-SZÓ', lista=rontott('Mk 7:26', ['G4949']))
         self.bukik('FEJLÉC SZÁM', md=self.md.replace('nélkülük: ', 'nélkülük: 9', 1))
+
+    def test_serto_probahely_es_bizonyitek(self):
+        lista = copy.deepcopy(self.lista)
+        for x in lista:
+            for j in x['negativ']['javaslatok']:
+                if 'Ez 31:14' in j['versek']:
+                    j['lexema'] = ['H0953']
+        self.bukik('PRÓBAHELY Ez 31:14', lista=lista)
+        for vers in ('Ef 3:18', 'Ján 7:49'):
+            lista = copy.deepcopy(self.lista)
+            for x in lista:
+                if vers in x['versek']:
+                    x['negativ']['javaslatok'].append({'lexema': ['G0001'], 'versek': [vers], 'bizonyitek': {}})
+            self.bukik('PRÓBAHELY %s' % vers, lista=lista)
+            self.bukik('BIZONYÍTÉK HIÁNYZIK', lista=lista)
 
     def test_serto_kilepesi_kod(self):
         """A sértett sorlistával a teszt-futás maga is nem nulla kóddal bukik."""
