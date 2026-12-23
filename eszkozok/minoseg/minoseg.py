@@ -65,6 +65,8 @@ sys.stderr.reconfigure(encoding='utf-8')
 ALAP_UT = 'naplok/MINOSEG_meres/alap.tsv'
 MERES_DIR = 'naplok/MINOSEG_meres'
 NAPLO_DIR = 'naplok/BEOLVASZTAS'
+# a beolvasztó tiltólistája (`atemelt.py` TILTO, TILTO_OSZLOPOK): elvetett cserék, nem napló
+TILTO_NEV, TILTO_FEJ = 'elutasitott_cserek.tsv', {'tabla', 'kulcs', 'mezo', 'regi', 'uj', 'ok', 'forras'}
 ADAT_DIROK = ('adat', 'konkordancia')
 MINTA_MERET = 150
 # Az `adat/` mért (szótári) táblái; a `konkordancia/` egésze mért.
@@ -176,7 +178,7 @@ def kulcsolo(idx):
 
 def naplo_olvas(gy, dirok, ref):
     """[naplósor-dict, `_lanc` = a naplófájl mappájának neve]. Az alapban már meglévő sor nem számít: amit leír, az az
-    alap része, új változást nem engedhet meg."""
+    alap része, új változást nem engedhet meg. A tiltólista nem napló: a rajta álló csere épp nem élhet."""
     nsorok = []
     for d in dirok:
         for gyoker, _al, nevek in sorted(os.walk(os.path.join(gy, d))):
@@ -187,6 +189,8 @@ def naplo_olvas(gy, dirok, ref):
                 rel = os.path.relpath(ut, gy).replace(os.sep, '/')
                 with open(ut, 'rb') as f:
                     tabla = tablazat(f.read())
+                if nev == TILTO_NEV or tabla and set(tabla[0]) == TILTO_FEJ:
+                    continue
                 if not tabla or not {'fajl', 'tabla'} & set(tabla[0]) or 'kulcs' not in tabla[0]:
                     print('  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: %s' % rel)
                     continue
@@ -798,7 +802,7 @@ def minta_parancs(gy, a):
     sajat = lanc_elemek(elemek, nsorok).get(a.lanc)
     if not sajat:
         raise NemFuttathato('a(z) „%s” láncnak nincs naplózott változása' % a.lanc)
-    csere, nem_dontheto, _sh = szorend_ellenoriz(valtozasok, macula_versparok(gy))
+    csere, nem_dontheto, _sh = szorend_ellenoriz(valtozasok, macula_versparok(gy), atemelt_parok(gy, ref))
     valasztott = minta_valaszt(a.lanc, sajat, csere, nem_dontheto)
     ut = minta_keszit(gy, a.lanc, valasztott, ' '.join((a.iro or '').split()))
     print('vak minta: %d sor a lánc %d megváltozott sorából -> %s' % (len(valasztott), len(sajat), os.path.relpath(ut, gy)))

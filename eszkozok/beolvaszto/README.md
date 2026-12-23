@@ -145,27 +145,33 @@ A szerkesztő döntése (D76, 2026-12-23: „igen”, erre: „a már élő BDB-
 
 | osztály | `ok` tagja | elfogadás |
 |---|---|---|
-| `szorend`, `kotojel`, `mem_pe`, `atiras`, `egyeb` | `heber_sorrend`, `maqqef`, `pe_mem`, `atiras`, a többi | magában, ha a csere mást nem változtat |
+| `szorend`, `kotojel`, `mem_pe`, `atiras`, `egyeb` | `heber_sorrend`, `maqqef`, `pe_mem`, `atiras`, a többi | magában, ha a csere csak megtartott változást hordoz |
 | `massalhangzos` | bármelyik | a `SEFARIA_BDB` idézete is kell, az új alakkal mássalhangzósan |
-| `kiesesjel` (D79) | `hivatkozas` | magában, ha a csere csak „[…]” jelet ír be (a kiesett szó vesszője elmaradhat); jelet kivevő sor nem ilyen |
+| `kiesesjel` (D79) | `hivatkozas` | magában, ha a csere csak „[…]” jelet ír be: a számok és a szavak sorozata változatlan, és csak a jel melletti szóköz vagy vessző maradhat el; jelet kivevő sor nem ilyen |
 | `igehely`, `hivatkozas`, `B78`, `res_dalet` | ugyanaz (`hivatkozas_kezi` is) | csak a sor saját igazolásával |
 
-A gép a csere tartalmát is nézi: ha a megtartott osztály sora számot, könyvnevet, más nem héber szót, „[…]”-t, rés–dáletet vagy (az `egyeb` kivételével) az osztályától idegen héber betűt is változtat, saját igazolás kell. Saját igazolás: számító tanú (nem szkennelt, nem mért, nem a BDB családja), megtalált idézettel, amelyben vagy amelynek igehelyében minden új elem ott áll (a könyvnevek angol, Sefaria- és Károli-alakja egyenértékű); „[…]”-hez az idézetben a kiesett idegen írású szó és a cella egy szava; új elem nélkül a teljes új alak. Csak törlő cserét idézet nem igazol. Okkódok: `atemelt_nincs_rogzitve`, `atemelt_uj_csere`, `atemelt_hatokor`, `atemelt_osztaly`, `atemelt_igazolas`; `cafol` tétel: `ellentmondo`.
+A gép a csere tartalmát is nézi. **Megtartott változás**, bármelyik megtartott osztály sorában, együtt is: a héber szavak sorrendje, a szóhatár (szóköz, maqqéf, a maqqéf helyére írt álef), a mém helyére írt pé, és a torz átírás a zárt tábla (`ATIRASOK`) szerinti alakkal, a tábla nyelvén. Minden más saját igazolást kér: szám, a számhoz tapadó versrész-betű, két szám közti kötőjel, könyvnév, más nem héber szó, „[…]”, rés–dálet, új vagy eltűnő héber szó (`egyeb` osztálynál is). Az írásjel- és pontozásváltozás nem bukik, de az `utomeres` az ilyen sorokat darabszámmal és név szerint kiírja. Külön hiba (`atemelt_szel`), ha a csere a szélén a szomszéd számmal vagy szóval olvad össze.
+
+**Saját igazolás:** számító tanú (nem szkennelt, nem mért, nem a BDB családja), megtalált idézettel, amelyben vagy amelynek igehelyében minden új elem ott áll (a könyvnevek angol, Sefaria- és Károli-alakja egyenértékű); „[…]”-hez az idézetben a kiesett idegen írású szó és a cella egy szava; új elem nélkül a teljes új alak. Ha egy fajtából (szám, versrész, könyvnév, szó, héber szó) több elem tűnik el, mint ahány új, vagy a megmaradók sorrendje változik, a törlést is az idézet igazolja: a teljes új alak áll benne megszakítás nélkül, a cellabeli bal és jobb szomszéd szavával. Okkódok: `atemelt_nincs_rogzitve`, `atemelt_uj_csere`, `atemelt_hatokor`, `atemelt_osztaly`, `atemelt_igazolas`; `cafol` tétel: `ellentmondo`.
 
 **Séma.** A napló fejlécének `uj_oszlop=adat/bdb_szakaszok.tsv:eredet | fejsor=adat/bdb_szakaszok.tsv` kérésére az összevetés kihagyja az `eredet` oszlopot és a tábla eleji `#` sorokat (a számuk nem változhat). Más oszlop vagy tábla kérése hiba; az `utomeres` a kihagyottat kiírja.
 
 **Pótló sorok** (`fajta` = `szarmaztatott`, `pozicio` = 0, `vonatkozik` üres, `regi` a teljes mai cella, üres is lehet, `indok` kötelező):
 
 - `ok` = `metaadat`: csak a `bdb_szakaszok.tsv` `belso_fejek` (csak a pozíciók változhatnak, és mindegyik a jelére mutasson a javított szövegben) és a `forditasok.tsv` BDB-sorainak `megjegyzes` mezője (csak bővülhet, „<régi>; <új>”).
+- A `belso_fejek` pozícióit az `utomeres` a végső szövegen is méri, a lánc minden írt szakaszán. A `visszavon` és a lánc új cseréje a pozíciót maga követi: a kiváltó sor után `ok` = `belso_fejek` származtatott sort ír, amelyet a visszajátszás újraszámol. Ez a javítás egyetlen útja; kézzel írt érték bukik.
 - `ok` = `forras_hash_potlas`: a BDB-szakasz fordításának `forras_hash`-e, ha a kiinduló érték nem a szakaszé volt; az `uj` a szakasz akkori SHA-1-e, és a szakaszt a láncnak előtte írnia kellett.
 
 A minőségőr M5 próbája (`eszkozok/minoseg/minoseg.py`) a rögzített napló érvényes átemelt cseréinek helyén álló szópárt a Macula igazolása nélkül is elfogadja, és a számukat kiírja.
 
 **Tiltólista-kapu.** Az elvetett cserék névsora a `naplok/BEOLVASZTAS/bdb_pr/elutasitott_cserek.tsv` (`tabla, kulcs, mezo, regi, uj, ok, forras`). Ha a gyökérben áll `bdb_pr` napló, a lista kötelező: hiányzó, üres vagy a jegyzék `tilto_bajt`, `tilto_sha1` mezőjétől (a teljes fájl, LF sorvéggel) eltérő lista BUKÁS. Ha a lista bármely sora élő (vissza nem vont) csere, az `utomeres` bukik, és a sort név szerint, elöl kiírja; a szakasz- vagy fordítástáblát író új csere be sem írható. Minden láncra szól, osztálytól és tanútól függetlenül.
 
-- Az egyezést a cella és a mai szövegen elvégzett változás adja, nem az azonosító: más számú, bővebb vagy szűkebb környezettel újraírt, vagy legfeljebb négy szomszédos sorra bontott azonos csere is bukik.
-- A lista sora környezet nélkül a cella minden azonos cseréjére szól. Ha ugyanaz a csere a cella egy másik helyén jogos, a lista sorának `regi` és `uj` mezőjébe a tiltott hely szomszédos szavai is kellenek.
-- Az `ellentmondas.tsv` nem tiltólista, hanem mérés: a Sefaria a régi alakot írja, de a benne álló sorokat a vers igazolja, ezért jogosan élnek.
+- Az egyezést a cella nyers (a `bdb_pr` napló alapján álló) és végső szövegének nettó eltérése adja, a nyers szöveg helyein; nem számít az azonosító, a sorok száma és sorrendje, a láncolt csere, az átírt szomszéd és az új alak pontozása.
+- Tiltott „[…]” jel a szomszéd szó vagy írásjel másik oldalára téve is bukik.
+- A lista sorának `regi` alakja a nyers szövegben keresendő; ha ott nem áll, a sor nem mérhető, és a kapu bukik. Környezet nélkül a sor a cella minden azonos helyére szól. Ha ugyanaz a csere a cella egy másik helyén jogos, a `regi` és az `uj` mezőbe a tiltott hely nyers szomszéd szavai is kellenek.
+- Vissza nem játszható naplónál a sorok saját tartalma is számít.
+- A minőségőr a tiltólistát nem tekinti naplónak: a rajta álló sor nem engedi meg a cella átírását.
+- Az `ellentmondas.tsv` nem tiltólista, hanem mérés (a Sefaria a régi alakot írja). A 40 sorából 32 él: ezeknél a vers az új alakot igazolja. 8 a tiltólistán áll, és nem él. Az `azon` oszlopa korábbi számozású.
 
 **Korlát:** a gép azt, hogy egy megtartott osztályú sor a vak mintában rontottnak bizonyult, vagy hogy a Sefaria ellentmond neki, csak a tiltólistából vagy a sor `cafol` tételéből látja. Hogy az idézet a helyes szócikké-e, azt sem nézi.
 

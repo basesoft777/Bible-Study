@@ -3267,7 +3267,8 @@ def _at_itel(regi, uj, ok, tanuk, k=EN_K % 1, szoveg=None):
         t = olvas(g, M.SZAKASZOK).decode('utf-8').split('\n')[:-1]
         _ir(g, M.SZAKASZOK, t + [_sor('H0001', '9', '', 'Arabic ' + regi + ' vege', '')])
         _ir(g, 'sefaria/a.json', [json.dumps([{'parent_lexicon': 'BDB Dictionary', 'headword': 'x', 'content': {'senses': [
-            {'definition': 'Arabic \u062f\u0645, 5:6; Ex 7:8 %s %s; %s, %s Joel' % (PES, SZO1, RESES, SZO2)}]}}],
+            {'definition': 'Arabic \u062f\u0645, 5:6; Ex 7:8 %s %s; %s, %s Joel; Arabic 7:8 vege Arabic \u03c8 7:8 vege' % (
+                PES, SZO1, RESES, SZO2)}]}}],
             ensure_ascii=False)])
         commit(g)
         _at_naplo(g, [_at_sor(regi, uj, ok, tanuk, EN_K % 9)])
@@ -3334,6 +3335,38 @@ def test_za3_osztalyok():
             ('q 7:9', 'q […] 7:8', 'hivatkozas', 'ATEMELT::kiesesjel', 'atemelt_osztaly'),
             ('q', 'q […] \u062f\u0645', 'hivatkozas', 'ATEMELT::kiesesjel', 'atemelt_osztaly'),
             ('q', 'q […],', 'hivatkozas', 'ATEMELT::kiesesjel', 'atemelt_osztaly'),
+            # a jel mellől csak szóköz és vessző tűnhet el: szám és szó nem olvadhat össze
+            ('q 1:1, 12', 'q 1:112 […]', 'hivatkozas', 'ATEMELT::kiesesjel', 'atemelt_osztaly'),
+            ('1:2,3', '1:23 […]', 'hivatkozas', 'ATEMELT::kiesesjel', 'atemelt_osztaly'),
+            ('5:6 Gen Arabic', '5:6GenArabic […]', 'hivatkozas', 'ATEMELT::kiesesjel', 'atemelt_osztaly'),
+            ('ab cd', 'abcd […]', 'hivatkozas', 'ATEMELT::kiesesjel', 'atemelt_osztaly'),
+            ('a, b c', 'a b c […]', 'hivatkozas', 'ATEMELT::kiesesjel', 'atemelt_osztaly'),
+            ('5:6', '5[…]:6', 'hivatkozas', 'ATEMELT::kiesesjel', 'atemelt_osztaly'),
+            ('q […] a', 'q […] a […]', 'hivatkozas', 'ATEMELT::kiesesjel', 'rendben'),
+            # a megtartott osztályok változásai együtt is állhatnak
+            (MEMES + ' ' + SZO1, SZO1 + ' ' + PES, 'heber_sorrend', 'ATEMELT::szorend', 'rendben'),
+            (maq[0] + ' ' + MEMES, PES + ' ' + maq[1], 'maqqef', 'ATEMELT::kotojel', 'rendben'),
+            (SZO1 + H['alef'] + SZO2, SZO1 + H['maqqef'] + SZO2, 'maqqef', 'ATEMELT::kotojel', 'rendben'),
+            (rend[0] + ',;', '(' + rend[1] + ';', 'heber_sorrend', 'ATEMELT::szorend', 'rendben'),       # írásjel: csak kiírva
+            # versrész-betű, tartomány, a táblán kívüli átírás, új héber szó, betű: nem megtartott változás
+            (rend[0] + ' 5:6a', rend[1] + ' 5:6b', 'heber_sorrend', 'ATEMELT::szorend', 'atemelt_igazolas'),
+            (rend[0] + ' 5:6-8', rend[1] + ' 5:6, 8', 'heber_sorrend', 'ATEMELT::szorend', 'atemelt_igazolas'),
+            (rend[0] + ' 5:6, 8', rend[1] + ' 5:6\u20138', 'heber_sorrend', 'ATEMELT::szorend', 'atemelt_igazolas'),
+            ('Sh®°ôl', 'Gehenna', 'atiras', 'ATEMELT::atiras', 'atemelt_igazolas'),
+            ('Sh®°ôl', 'Seól', 'atiras', 'ATEMELT::atiras', 'atemelt_igazolas'),                         # az angol lapon
+            (SZO1, SZO2, 'sef_rend', 'ATEMELT::egyeb', 'atemelt_igazolas'),
+            (SZO1, SZO1[::-1], 'betu', 'ATEMELT::egyeb', 'atemelt_igazolas'),
+            (SZO1, SZO1 + ' ' + SZO2, 'sef_rend', 'ATEMELT::egyeb', 'atemelt_igazolas'),
+            (SZO1 + H['alef'] + ' ' + SZO2, SZO2 + ' ' + SZO1, 'heber_sorrend', 'ATEMELT::szorend', 'atemelt_igazolas'),
+            # igazolt csere mellett eltűnő elem: a törlést is az idézet igazolja, a két szomszéd szóval
+            ('5:6; 7:9', '7:8', 'igehely', 'ATEMELT::igehely ;; ' + SEF + 'Ex 7:8', 'atemelt_igazolas'),
+            ('5:6; 7:9', '7:8', 'igehely', 'ATEMELT::igehely ;; ' + SEF + 'Arabic 7:8 vege', 'rendben'),
+            ('5:6; 7:9', '7:8; 5:6', 'igehely', 'ATEMELT::igehely ;; ' + SEF + 'Ex 7:8', 'atemelt_igazolas'),
+            ('Hos Amos 7:8', 'Joel 7:8', 'hivatkozas', 'ATEMELT::hivatkozas ;; ' + SEF + 'Joel', 'atemelt_igazolas'),
+            ('valami egy 7:9', 'Ex 7:8', 'hivatkozas', 'ATEMELT::hivatkozas ;; ' + SEF + 'Ex 7:8', 'atemelt_igazolas'),
+            ('5:6a 7:9', '5:6b 7:8', 'igehely', 'ATEMELT::igehely ;; ' + SEF + 'Ex 7:8', 'atemelt_igazolas'),
+            ('Psalm Gen 7:8', 'Psa 7:8', 'hivatkozas', 'ATEMELT::hivatkozas ;; ' + SEF + '\u03c8 7:8', 'atemelt_igazolas'),
+            ('Psalm Gen 7:8', 'Psa 7:8', 'hivatkozas', 'ATEMELT::hivatkozas ;; ' + SEF + 'Arabic \u03c8 7:8 vege', 'rendben'),
             # a megtartott osztály sora mást is változtat
             (rend[0] + ' 5:7', rend[1] + ' 5:6', 'heber_sorrend', 'ATEMELT::szorend', 'atemelt_igazolas'),
             (rend[0] + ' Hos', rend[1] + ' Joel', 'heber_sorrend', 'ATEMELT::szorend', 'atemelt_igazolas'),
@@ -3516,8 +3549,9 @@ def test_za9_tiltolista():
     for t in ((rend[0] + ' end', rend[1] + ' end', EN_K % 1), ('alpha ' + rend[0], 'alpha ' + rend[1], 'sorszam=1|strong=H0001')):
         with _at_repo(tilto=[t]) as (g, ut):
             _at_mer(g, 1, 'tiltólistás csere él: bdb_pr-00001')
-    with _at_repo(tilto=[(rend[0] + ' masik', rend[1] + ' masik', EN_K % 1), rend[:2] + (EN_K % 2,)]) as (g, ut):
-        _at_mer(g, 0)                                           # más környezet és más cella: nem az a hely
+    for t in ((rend[0] + ' masik', rend[1] + ' masik', EN_K % 1), rend[:2] + (EN_K % 2,)):
+        with _at_repo(tilto=[t]) as (g, ut):                    # nem mérhető listasor: a kapu nem hallgat el
+            _at_mer(g, 1, 'nem áll a nyers szövegben')
     def at(regi, uj):
         return _at_sor(regi, uj, 'sef_rend', 'ATEMELT::egyeb', EN_K % 2)
     for sorok, t in (([at('beta %s end' % MEMES, 'beta %s end' % PES)], (MEMES, PES)),              # bővebb élő sor
@@ -3564,6 +3598,80 @@ def test_za10_tiltolista_lenyomat():
             _at_mer(g, 1, resz)
     with ideiglenes_repo() as g:                                # `bdb_pr` napló nélkül nem kell tiltólista
         assert B.tiltolista(g) == ([], None)
+
+
+def test_za11_tiltolista_netto_valtozas():
+    """A tiltólista a nyers és a végső szöveg nettó eltérésére szól: átírt szomszéd, láncolt csere, más pontozás, másik lánc és
+    áthelyezett „[…]” jel sem kerüli meg; a cella más helyén álló, környezettel elválasztott csere nem találat."""
+    def at(regi, uj, ok='sef_rend', tanuk='ATEMELT::egyeb'):
+        return _at_sor(regi, uj, ok, tanuk, EN_K % 2)
+    jel = lambda regi, uj: at(regi, uj, 'hivatkozas', 'ATEMELT::kiesesjel')         # noqa: E731
+    mp, szoveg = (MEMES, PES), EN_SZ[2]                         # „beta <mem> end 5:6 Gen Arabic, x”
+    el = 'tiltólistás csere él: bdb_pr-0000'
+    for sorok, t, vart in (
+            ([at(*mp), jel('end', 'end […]')], (MEMES + ' end', MEMES + ' end […]'), 1),            # átírt szomszéd
+            ([at(*mp), jel('end', 'end […]')], (MEMES + ' end', PES + ' end'), 1),
+            ([at(MEMES, SZO1), at(SZO1, PES)], mp, 1),                                              # láncolt csere
+            ([at('end', 'x'), at(MEMES + ' x', PES + ' x')], (MEMES + ' end', PES + ' end'), 1),
+            ([at(MEMES, PES[0] + '\u05b8' + PES[1:])], mp, 1),                                      # más pontozással
+            ([at(MEMES, SZO1), at(SZO1, SZO2)], mp, 0),                                             # harmadik alak
+            ([jel('Arabic', 'Arabic […]')], ('Arabic', 'Arabic […]'), 1),
+            ([jel(',', '[…],')], ('Arabic', 'Arabic […]'), 1),                                      # „Arabic[…],”
+            ([jel('Arabic', '[…] Arabic')], ('Arabic', 'Arabic […]'), 1),                           # a szó másik oldalán
+            ([jel(', x', ', […] x')], ('Arabic', 'Arabic […]'), 1),                                 # az írásjel másik oldalán
+            ([jel('beta', 'beta […]')], ('Arabic', 'Arabic […]'), 0),
+            ([jel('Gen Arabic', 'Gen […] Arabic')], ('beta', 'beta […]'), 0)):
+        with _at_repo(sorok, tilto=[t + (EN_K % 2,)]) as (g, _ut):
+            ki = cli(g, 'utomeres', os.path.join(g, *M.NAPLO.split('/')))[1]
+            assert ki.count(el) == vart, (sorok, t, vart, ki)
+    for t, vart in ((('x Arabic', 'x Arabic […]'), []), (('Gen Arabic', 'Gen Arabic […]'), [8])):  # a környezet a nyers helyet jelöli
+        nyers = szoveg + ' Arabic'
+        assert M.tilto_el(dict(regi=t[0], uj=t[1]), nyers, nyers.replace('Gen Arabic', 'Gen Arabic […]')) == vart, (t, vart)
+    # másik lánc végzi el a tiltott csere második felét
+    with _at_repo([at(MEMES, SZO1)], tilto=[mp + (EN_K % 2,)]) as (g, _ut):
+        assert 'tiltólistás' not in _at_mer(g, 1, 'héber szó')
+        commit(g)
+        r = dict(cs(SZO1, PES, tabla=M.SZAKASZOK, k=EN_K % 2, mezo='szoveg'), regi_proba='hibas::1Móz 1:1::gepi')
+        elotte = pillanat(g)
+        kod, ki = cli(g, 'beolvaszt', csere_fajl(g, [r], oszlopok=B.CSERE_OSZLOPOK + ('regi_proba',)), '--lanc', 'l1', '--ir')
+        assert kod == 2 and 'tiltólistás csere él' in ki and pillanat(g) == elotte, ki
+
+
+def test_za12_csere_szele():
+    """A csere a szomszéd írásjegyekkel sem olvaszthat össze szót vagy számot, és kiírandó az írásjel- és pontozásváltozás."""
+    def at(regi, uj):
+        return _at_sor(regi, uj, 'sef_rend', 'ATEMELT::egyeb', EN_K % 2)
+    for s in (at('Gen ', 'Gen'), at('5:6 ', '5:6')):
+        with _at_repo([s]) as (g, _ut):
+            _at_mer(g, 1, 'bdb_pr-00001: tanúkapu: atemelt_szel', 'tanúkapun bukott: 1')
+    with _at_repo([at('Arabic,', '(Arabic'), at(MEMES, MEMES[0] + '\u05b8' + MEMES[1:])]) as (g, _ut):
+        _at_mer(g, 0, 'írásjel-változást is hordoz (nem hiba, nézendő): 1: bdb_pr-00001',
+                'pontozás-változást is hordoz (nem hiba, nézendő): 1: bdb_pr-0000')
+
+
+def test_za13_belso_fejek_visszavonas_utan():
+    """A `belso_fejek` a VÉGSŐ szövegre méretik; a visszavonás a pozíciót saját, géppel újraszámolt sorral viszi vissza."""
+    fej, hol = POTLOK[0], (M.SZAKASZOK, EN_K % 3, 'belso_fejek')
+    with _at_repo(POT_SOROK, POTLOK) as (g, ut):
+        azon = next(s['azon'] for s in B.Naplo.olvas(ut).sorok if s['regi'] == 'gamma')
+        var(*cli(g, 'visszavon', ut, azon, '--indok', 'teszt', '--ir'))
+        assert cella(g, *hol) == fej['regi'], cella(g, *hol)
+        _at_mer(g, 0, 'visszavont: 1')
+        jo, tabla = B.fajl_bajtok(ut).decode('utf-8'), olvas(g, M.SZAKASZOK).decode('utf-8')
+        sor = jo.rstrip('\n').split('\n')[-1]
+        assert sor.split('\t')[9] == M.FEJ_KOVETES, sor
+
+        def ir(naplo, mezo):
+            _ir(g, 'naplok/BEOLVASZTAS/bdb_pr/naplo.tsv', naplo.rstrip('\n').split('\n'))
+            _ir(g, M.SZAKASZOK, tabla.replace(fej['regi'], mezo).rstrip('\n').split('\n'))
+        ir(jo.replace(sor + '\n', ''), fej['uj'])               # a követő sor nélkül a mező rossz helyre mutat
+        _at_mer(g, 1, 'belso_fejek: strong=H0001|sorszam=3', 'nem a jelére mutat')
+        ir(jo.replace(sor, sor.replace(fej['regi'], '0|qal|x')), '0|qal|x')
+        _at_mer(g, 1, 'nem a gép számolta')
+        ir(jo, fej['regi'])
+        _at_mer(g, 0)
+    assert M.fej_kovetes('3|b|x;8|c|y', 'a  b    cc', 1, '', ' ') is None                     # a kiindulás sem volt jó
+    assert M.fej_kovetes('2|b|x;4|c|y', 'aXXX b c', 1, ' ', 'XXX ') == '5|b|x;7|c|y'
 
 
 def main(argv=None):

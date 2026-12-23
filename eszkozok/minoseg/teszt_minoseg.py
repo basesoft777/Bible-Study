@@ -331,6 +331,35 @@ def atemelt_szorend(tmp):
         ir(gy, 'eszkozok/beolvaszto/atemelt_naplok.tsv', jegyzek % db_sha)
         return fut(gy, 'ellenoriz', '--lanc', lanc)[1]
 
+    # a tiltólista nem napló: a rajta álló cella naplózatlan átírása HIBA
+    gy = uj_repo(tmp, 'at0', extra)
+    valt(gy, BDB, extra[BDB].replace('H0002\t1\t\tx', 'H0002\t1\t\ty'))
+    ir(gy, atemelt.TILTO, tilto)
+    ki = fut(gy, 'ellenoriz', '--lanc', 'bdb_pr')[1]
+    var('AT0: a tiltólista sora nem naplózza a cellát', 'M2 bájtazonosság: HIBA (1)' in ki, ki)
+
+    # a `minta` ugyanazt a kivételt kapja, mint az `ellenoriz`: a nem dönthető sor a mintába kerül
+    sok = ''.join('H%04d\t1\t\tx%s y\t\n' % (n, '%s') for n in range(1000, 1400))
+    alap_bdb = extra[BDB]
+    extra[BDB] = alap_bdb + sok.replace('%s', '')
+    gy = uj_repo(tmp, 'at6', extra)
+    alap = subprocess.run(['git', '-C', gy, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+    valt(gy, BDB, alap_bdb.replace('%s %s' % (a, b), '%s %s' % (b, a), 1) + sok.replace('%s', 'z'))
+    ut = 'naplok/BEOLVASZTAS/bdb_pr/naplo.tsv'
+    nsor = [('H0001', '2', '%s %s' % (a, b), '%s %s' % (b, a), 'heber_sorrend', 'ATEMELT::szorend')] + [
+        ('H%04d' % n, '0', 'x', 'xz', 'sef_rend', 'ATEMELT::egyeb') for n in range(1000, 1400)]
+    ir(gy, ut, '# BEOLVASZTÁSI NAPLÓ | lanc=bdb_pr | alap=%s | x\n' % alap + '\t'.join(beolvaszt.NAPLO_OSZLOPOK) + '\n' + ''.join(
+        '\t'.join(('bdb_pr-%05d' % n, 'bdb_pr', 'csere', BDB, 'strong=%s|sorszam=1' % s, 'szoveg', p, r, u, ok, t, 'i', 'manual', ''))
+        + '\n' for n, (s, p, r, u, ok, t) in enumerate(nsor, 1)))
+    ir(gy, atemelt.TILTO, tilto)
+    ir(gy, 'eszkozok/beolvaszto/atemelt_naplok.tsv', jegyzek % beolvaszt.lenyomat(gy, os.path.join(gy, *ut.split('/'))))
+    ki = fut(gy, 'minta', '--lanc', 'bdb_pr')[1]
+    itel(gy, lanc='bdb_pr')
+    ki2 = fut(gy, 'ellenoriz', '--lanc', 'bdb_pr')[1]
+    var('AT6: a minta és az ellenőrzés nem dönthető halmaza azonos', 'M5: 1 szópár' in ki and 'nem dönthető: 1' in ki2
+        and 'nem a mai változásokra sorsolt' not in ki2, ki + ki2)
+    extra[BDB] = alap_bdb
+
     ki = proba('at1')
     var('AT1: rögzített átemelt szórendcsere elfogadva', 'M5 szórend: OK' in ki and 'M5: 1 szópár' in ki, ki)
     ki = proba('at2', rogzit=False)
