@@ -10,36 +10,41 @@ eszkozok/folt_kapu.py	110	rendezendő hely	'konkordancia/Karoli_versmegfeleltete
 eszkozok/tanulmany_kinyer.py	74	név szerinti hivatkozás	VERSMEGF_JAVITAS_TSV = os.path.join(KONKORDANCIA, 'Karoli_versmegfeleltetes_javitas.tsv')
 eszkozok/tanulmany_kinyer.py	302	név szerinti hivatkozás	def versmegfeleltetes(fo=VERSMEGF_TSV, javitas=VERSMEGF_JAVITAS_TSV):
 eszkozok/teszt_versmegf_javitas.py	1	név szerinti hivatkozás	"""A `versmegf_javitas` (F117, DT-F117a–e) egységtesztje. Futtatás: python eszkozok/teszt_versmegf_javitas.py
-eszkozok/teszt_versmegf_javitas.py	22	név szerinti hivatkozás	import versmegf_javitas as V # noqa: E402
-eszkozok/teszt_versmegf_javitas.py	107	rendezendő hely	V.betolt(p)
-eszkozok/teszt_versmegf_javitas.py	112	rendezendő hely	V.betolt(p)
-eszkozok/teszt_versmegf_javitas.py	117	rendezendő hely	self.assertEqual(V.betolt(p)['Jóel 2:32'][:3], ('2:32', '3:5', 'KEZI'))
-eszkozok/teszt_versmegf_javitas.py	123	rendezendő hely	V.betolt(p)
-eszkozok/teszt_versmegf_javitas.py	129	rendezendő hely	V.betolt(p)
-eszkozok/teszt_versmegf_javitas.py	134	rendezendő hely	V.betolt(p)
-eszkozok/teszt_versmegf_javitas.py	176	rendezendő hely	def test_javitas_halmaz_teljes(self):
-eszkozok/teszt_versmegf_javitas.py	177	rendezendő hely	jav = V.betolt()
-eszkozok/teszt_versmegf_javitas.py	178	rendezendő hely	self.assertEqual(len(jav), 436) # + 64: F241.Z16 (Jób 41, 4Móz 30, Hós 12)
-eszkozok/teszt_versmegf_javitas.py	184	rendezendő hely	def test_idempotens_a_tablan(self):
-eszkozok/teszt_versmegf_javitas.py	188	rendezendő hely	def test_fejlec_jegyzet(self):
-eszkozok/teszt_versmegf_javitas.py	334	rendezendő hely	def test_javitotabla_sora_elirva(self):
-eszkozok/teszt_versmegf_javitas.py	338	rendezendő hely	def test_kk4_ujrafuttatas_megall(self):
-eszkozok/teszt_versmegf_javitas.py	343	rendezendő hely	def test_javit_hivja_az_oroket(self):
+eszkozok/teszt_versmegf_javitas.py	8	rendezendő hely	a zár (üres javítótáblával is védi a 436 sort), a zár előállítója és a KK4 megállása a kanonikus célra. A tesztek a mai
+eszkozok/teszt_versmegf_javitas.py	9	rendezendő hely	(436 soros) és a kiürített javítótáblával is zöldek.
+eszkozok/teszt_versmegf_javitas.py	27	név szerinti hivatkozás	import versmegf_javitas as V # noqa: E402
+eszkozok/teszt_versmegf_javitas.py	114	rendezendő hely	V.betolt(p)
+eszkozok/teszt_versmegf_javitas.py	119	rendezendő hely	V.betolt(p)
+eszkozok/teszt_versmegf_javitas.py	124	rendezendő hely	self.assertEqual(V.betolt(p)['Jóel 2:32'][:3], ('2:32', '3:5', 'KEZI'))
+eszkozok/teszt_versmegf_javitas.py	130	rendezendő hely	V.betolt(p)
+eszkozok/teszt_versmegf_javitas.py	136	rendezendő hely	V.betolt(p)
+eszkozok/teszt_versmegf_javitas.py	141	rendezendő hely	V.betolt(p)
+eszkozok/teszt_versmegf_javitas.py	183	rendezendő hely	def test_javitas_halmaz_teljes(self):
+eszkozok/teszt_versmegf_javitas.py	185	rendezendő hely	self.assertEqual(len(zar), 436) # + 64: F241.Z16 (Jób 41, 4Móz 30, Hós 12)
+eszkozok/teszt_versmegf_javitas.py	193	rendezendő hely	jav = V.betolt() # a javítótábla vagy üres, vagy pontosan a zárolt 436
+eszkozok/teszt_versmegf_javitas.py	199	rendezendő hely	def test_idempotens_a_tablan(self):
+eszkozok/teszt_versmegf_javitas.py	203	rendezendő hely	def test_fejlec_jegyzet(self):
+eszkozok/teszt_versmegf_javitas.py	349	rendezendő hely	def test_javitotabla_sora_elirva(self):
+eszkozok/teszt_versmegf_javitas.py	353	rendezendő hely	def test_kk4_ujrafuttatas_megall(self):
+eszkozok/teszt_versmegf_javitas.py	358	rendezendő hely	def test_javit_hivja_az_oroket(self):
+eszkozok/teszt_versmegf_javitas.py	404	rendezendő hely	"""KI23.3: a zár a javítótábla kiürülése után is védi a 436 javítósort (javitas={} = üres javítótábla)."""
+eszkozok/teszt_versmegf_javitas.py	427	rendezendő hely	self.assertEqual(V.betolt(p), {})
+eszkozok/teszt_versmegf_javitas.py	497	rendezendő hely	"""A zárolt 436 sorból visszaépített javítótábla (a valódi kiürítése után is használható)."""
 eszkozok/tsk_kulcs.py	35	név szerinti hivatkozás	`konkordancia/Karoli_versmegfeleltetes_javitas.tsv` szerint javítva (versenkénti szöveg-összevetés,
 eszkozok/tsk_kulcs.py	74	név szerinti hivatkozás	# adja (DT-F117a–e, konkordancia/Karoli_versmegfeleltetes_javitas.tsv). Új kivétel csak döntéssel kerülhet ide.
 eszkozok/versmegf_javitas.py	1	név szerinti hivatkozás	"""F117 (VERSMEGF_JAVITAS): a konkordancia/Karoli_versmegfeleltetes.tsv A–D′ osztályú javítása (DT-F117a–e).
 eszkozok/versmegf_javitas.py	3	név szerinti hivatkozás	A szabály egy helyen él (F91-minta, DT-F117a): a verziózott kézi bemenet a konkordancia/Karoli_versmegfeleltetes_javitas.tsv,
-eszkozok/versmegf_javitas.py	29	név szerinti hivatkozás	Önállóan: python eszkozok/versmegf_javitas.py (csak mér: a repó tábláján a javítás hatása; nem ír)
-eszkozok/versmegf_javitas.py	44	név szerinti hivatkozás	JAVITAS = os.path.join(ROOT, 'konkordancia', 'Karoli_versmegfeleltetes_javitas.tsv')
-eszkozok/versmegf_javitas.py	96	rendezendő hely	def halmaz_or(be_sorok, ki_sorok, jav_kulcsok):
-eszkozok/versmegf_javitas.py	120	rendezendő hely	def betolt(path=JAVITAS):
-eszkozok/versmegf_javitas.py	174	rendezendő hely	def naplo_or(sorok, path=None, javitas=None):
-eszkozok/versmegf_javitas.py	195	rendezendő hely	def javit(lines, javitas=None, ts=TS, naplo=print):
-eszkozok/versmegf_javitas.py	224	név szerinti hivatkozás	'(konkordancia/Karoli_versmegfeleltetes_javitas.tsv, %d sor: KJV %d, MT %d, KEZI %d); a Károli↔KJV pár a '
-eszkozok/versmegf_javitas.py	227	név szerinti hivatkozás	'eltér a KJV-től és az MT-től is; forras=%s | forras=eszkozok/versmegf_javitas.py | ts=%s (a szabály dátuma, nem a futásé)'
-eszkozok/versmegf_javitas.py	234	név szerinti hivatkozás	'(konkordancia/Karoli_versmegfeleltetes_javitas.tsv, %d sor, mind KEZI); ÚJ ESET: osztaly=KEZI kitöltött igehely_mt-vel '
-eszkozok/versmegf_javitas.py	236	név szerinti hivatkozás	'forras=%s | forras=eszkozok/versmegf_javitas.py | ts=%s (a szabály dátuma, nem a futásé)'
-eszkozok/versmegf_javitas.py	241	rendezendő hely	naplo_or(ki, javitas=jav) # F241: a javítótáblán kívül élő versszám-javítás nem veszhet el
+eszkozok/versmegf_javitas.py	36	név szerinti hivatkozás	Önállóan: python eszkozok/versmegf_javitas.py (csak mér: a repó tábláján a javítás hatása; nem ír)
+eszkozok/versmegf_javitas.py	52	név szerinti hivatkozás	JAVITAS = os.path.join(ROOT, 'konkordancia', 'Karoli_versmegfeleltetes_javitas.tsv')
+eszkozok/versmegf_javitas.py	107	rendezendő hely	def halmaz_or(be_sorok, ki_sorok, jav_kulcsok):
+eszkozok/versmegf_javitas.py	131	rendezendő hely	def betolt(path=JAVITAS):
+eszkozok/versmegf_javitas.py	223	rendezendő hely	def naplo_or(sorok, path=None, javitas=None, zar=None):
+eszkozok/versmegf_javitas.py	246	rendezendő hely	def javit(lines, javitas=None, ts=TS, naplo=print):
+eszkozok/versmegf_javitas.py	275	név szerinti hivatkozás	'(konkordancia/Karoli_versmegfeleltetes_javitas.tsv, %d sor: KJV %d, MT %d, KEZI %d); a Károli↔KJV pár a '
+eszkozok/versmegf_javitas.py	278	név szerinti hivatkozás	'eltér a KJV-től és az MT-től is; forras=%s | forras=eszkozok/versmegf_javitas.py | ts=%s (a szabály dátuma, nem a futásé)'
+eszkozok/versmegf_javitas.py	285	név szerinti hivatkozás	'(konkordancia/Karoli_versmegfeleltetes_javitas.tsv, %d sor, mind KEZI); ÚJ ESET: osztaly=KEZI kitöltött igehely_mt-vel '
+eszkozok/versmegf_javitas.py	287	név szerinti hivatkozás	'forras=%s | forras=eszkozok/versmegf_javitas.py | ts=%s (a szabály dátuma, nem a futásé)'
+eszkozok/versmegf_javitas.py	295	rendezendő hely	naplo_or(ki, javitas=jav) # F241: a javítótáblán kívül élő versszám-javítás nem veszhet el
 eszkozok/versmegf_szoveg_osszevet.py	1	név szerinti hivatkozás	"""F117 (VERSMEGF_JAVITAS) 4.2: versenkénti Károli 1908 ↔ KJV szöveg-összevetés, a versmegfeleltető tábla nélkül.
 konkordancia/Karoli_versmegfeleltetes.tsv	7	név szerinti hivatkozás	# F117 javítás (DT-F117a–e): az A–D′ osztályú táblahibák javítása a verziózott kézi bemenetből (konkordancia/Karoli_versmegfeleltetes_javitas.tsv, 346 sor: KJV 
 konkordancia/Karoli_versmegfeleltetes.tsv	8	név szerinti hivatkozás	# F146 javítás (DT398; F241.Z16: a Jób 41, a 4Móz 30 és a Hós 12 versszámozása): a Károli = KJV ≠ MT fejezetek MT-megfeleltetése (4Móz 30: 16 sor, Hós 12: 14 so
@@ -53,9 +58,11 @@ naplok/F146_javitas_bemenet.py	1	név szerinti hivatkozás	"""F146.2 (DT-F146b):
 naplok/F146_javitas_bemenet.py	22	név szerinti hivatkozás	JAVITAS = os.path.join(ROOT, 'konkordancia', 'Karoli_versmegfeleltetes_javitas.tsv')
 naplok/F241_Z16_versmegf.py	2	név szerinti hivatkozás	konkordancia/Karoli_versmegfeleltetes_javitas.tsv (a F146 / DT-F146b Jóel-mintája szerint).
 naplok/F241_Z16_versmegf.py	27	név szerinti hivatkozás	JAVITAS = os.path.join(K, 'Karoli_versmegfeleltetes_javitas.tsv')
-naplok/KAROLI_KK4_tabla_veglegesit.py	67	név szerinti hivatkozás	# (konkordancia/Karoli_versmegfeleltetes_javitas.tsv). A szabály egy helyen él: eszkozok/versmegf_javitas.py
-naplok/KAROLI_KK4_tabla_veglegesit.py	67	rendezendő hely	# (konkordancia/Karoli_versmegfeleltetes_javitas.tsv). A szabály egy helyen él: eszkozok/versmegf_javitas.py
-naplok/KAROLI_KK4_tabla_veglegesit.py	69	név szerinti hivatkozás	import versmegf_javitas
-naplok/KAROLI_KK4_tabla_veglegesit.py	69	rendezendő hely	import versmegf_javitas
-naplok/KAROLI_KK4_tabla_veglegesit.py	70	név szerinti hivatkozás	sorok = versmegf_javitas.javit(sorok)
-naplok/KAROLI_KK4_tabla_veglegesit.py	70	rendezendő hely	sorok = versmegf_javitas.javit(sorok)
+naplok/KAROLI_KK4_tabla_veglegesit.py	5	név szerinti hivatkozás	versmegf_javitas őre dönt.
+naplok/KAROLI_KK4_tabla_veglegesit.py	5	rendezendő hely	versmegf_javitas őre dönt.
+naplok/KAROLI_KK4_tabla_veglegesit.py	90	név szerinti hivatkozás	# (konkordancia/Karoli_versmegfeleltetes_javitas.tsv). A szabály egy helyen él: eszkozok/versmegf_javitas.py
+naplok/KAROLI_KK4_tabla_veglegesit.py	90	rendezendő hely	# (konkordancia/Karoli_versmegfeleltetes_javitas.tsv). A szabály egy helyen él: eszkozok/versmegf_javitas.py
+naplok/KAROLI_KK4_tabla_veglegesit.py	92	név szerinti hivatkozás	import versmegf_javitas
+naplok/KAROLI_KK4_tabla_veglegesit.py	92	rendezendő hely	import versmegf_javitas
+naplok/KAROLI_KK4_tabla_veglegesit.py	93	név szerinti hivatkozás	sorok = versmegf_javitas.javit(sorok)
+naplok/KAROLI_KK4_tabla_veglegesit.py	93	rendezendő hely	sorok = versmegf_javitas.javit(sorok)
