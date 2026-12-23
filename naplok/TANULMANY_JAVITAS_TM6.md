@@ -1,6 +1,6 @@
 Modell: `claude-opus-5-6`. F75 TM6.1, zárómenet: a 23 régi tanulmány maradék hibái — menetnapló (2026-12-23)
 
-**Mért lelet:** 88 élő sorból 83 javítva, 2 meghagyva (a szerkesztő 2. döntése), 1 elvetve, 1 javaslat, 1 a kapitányé; megdőlt érv, Sod-állítás vagy motívumhatár: 0; kérdés nyitva: 2 (a Melkizedek-tanulmány tanítói része, a `tanito-kereso` ügynök), mindkettő a szerkesztőnél. A független ellenőr 7 eltérést talált, mind javítva; az „Észrevett” listából további 3 javítva, 1 elvetve, 1 a zárójelentésbe kerül.
+**Mért lelet:** 88 élő sorból 83 javítva, 2 meghagyva (a szerkesztő 2. döntése), 1 elvetve, 1 javaslat, 1 a kapitányé; megdőlt érv, Sod-állítás vagy motívumhatár: 0; kérdés nyitva: 2 (a Melkizedek-tanulmány tanítói része, a `tanito-kereso` ügynök), mindkettő a szerkesztőnél. A független ellenőr 7 eltérést talált, ebből 6 javítva, 1 (két útvonal) jelezve; az „Észrevett” listából további 3 javítva, 1 elvetve, 1 a zárójelentésbe kerül.
 
 *Bemenet: `naplok/TANULMANY_JAVITAS_TM6_lista.tsv` (106 sor, ebből 18 `MAR_JAVITVA`). Szabályok: `naplok/F75_MENET_BRIEF.md`, `naplok/F75_IRANYITAS.md`; a nyolc döntés a feladatleírásé (TM6.1). Ág: `claude/f75-tm6-1`. A „hely” a javítás előtti sorszám, a „#” a lista sora.*
 
@@ -144,6 +144,7 @@ A forrásokat olvasó alágens nyitotta meg és idézte; én a jelentését hasz
 
 ## Észrevett, nem javított
 
+- `motivumok/naplok/ISTENTISZT-001_tanitoi_kereses.md:40` és `TEREMT-002_tanitoi_kereses.md:37`: a tanítói lista régi, `sablonok/` alatti útvonala; ma `archivum/sablonok/PaRDeS_tanitok_lista.md`. A következő lapmérést hozó PR-ban cserélhető.
 - `1Moz_7v1-24`: „Whitcomb & Morris”: marad a kapitány döntésével, a zárójelentésbe kerül.
 - `1Moz_7v1-24`: a *nismat rúach chajjím* mint motívumjavaslat: elvetve (a kapitány); a lelet a tanulmány Remez részében megmaradt.
 
@@ -156,7 +157,7 @@ A forrásokat olvasó alágens nyitotta meg és idézte; én a jelentését hasz
 | 3 | 2:8-25: a μέσῳ (*meszó*) cellája | **javítva**, a kapitány szövegével |
 | 4 | 9:1-17: Whitcomb forrás nélkül | **javítva**: az olvasat képviselője Keil és Delitzsch (biblehub.com/commentaries/kad/genesis/9.htm, a gazda maga nyitotta meg). Ők az eső hiányára épülő indokot elvetik, ezért az kikerült; érv, Sod-állítás nem épült rá |
 | 5 | 7. sablon: a megszűnt 5. pontra mutat | **javítva**, az ellenőr mondatával |
-| 6 | két `motivumok/naplok/` fájl régi útvonala | **javítva**, csak az útvonal és a névelő |
+| 6 | két `motivumok/naplok/` fájl régi útvonala | **nem javítva**, lent jelezve (az ellenőr másik változata): a két fájl lapbemenet, a módosításuk az `adat/lap_hibaszam.tsv` új mérését kérné (CI-kapu HIBA) |
 | 7 | névelő két briefben | **javítva** |
 | 8 | 3:7-24, Mt 27:51: „tudatosan idézi fel” | **javítva** |
 | 9 | 2. sablon: az oszlop neve | **javítva** (v27) |

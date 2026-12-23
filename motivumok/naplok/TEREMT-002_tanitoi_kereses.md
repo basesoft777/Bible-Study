@@ -34,7 +34,7 @@ A teológiailag súlyos csomópontok, amelyekhez tanítói egyezés kereshető:
 
 ## 2. Névsor
 
-*(Az `archivum/sablonok/PaRDeS_tanitok_lista.md` jóváhagyott köréből; a „NEM jóváhagyott” és a „Mérlegelés alatt” nevek nem szerepelnek. Lekérés dátuma minden forrásnál: 2026.11.02.)*
+*(A `sablonok/PaRDeS_tanitok_lista.md` jóváhagyott köréből; a „NEM jóváhagyott” és a „Mérlegelés alatt” nevek nem szerepelnek. Lekérés dátuma minden forrásnál: 2026.11.02.)*
 
 **Vizsgált tanítók: 18 (a lista teljes jóváhagyott köre).** A kereső-kifejezés angol, mert a tanítók forrásai angol nyelvűek; célzott, saját keresést 6 tanító kapott (Derek Prince, Kenneth Hagin, Andrew Wommack, Kenneth Copeland, Charles Capps, Gordon Lindsay), a többi csoportos „VAGY” kereséssel lett lefedve (ezek gyengébb lefedettségűek, lásd 3.).
 
