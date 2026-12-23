@@ -427,6 +427,23 @@ class BdbKonyvkettoKapu(unittest.TestCase):
         self.assertEqual(KK.en_javit('c. angels Psalm Psa 97:7 (x)', KK.en_jeloltek('H0430', 'c. angels Psalm Psa 97:7 (x)')),
                          'c. angels Psa 97:7 (x)')
 
+    def test_47_helyhez_kotott_kivetel(self):
+        # F241-KI23.9: a két név szerinti hely mentesül; más sorszám, Strong vagy alak bukik
+        d = tempfile.mkdtemp(prefix='lxxbdb_')
+        try:
+            _ir(os.path.join(d, 'adat', 'forditasok.tsv'), [['szotar', 'strong', 'jelentes_szam', 'forditas_hu']])
+            for sor, vart in (
+                    (['H1605', '3', '', 'reapers Ruth Ruth 2:16'], 'RENDBEN'),
+                    (['H3384', '22', '', 'the ancients Job Job 8:10'], 'RENDBEN'),
+                    (['H1605', '4', '', 'reapers Ruth Ruth 2:16'], 'SÉRTÉS'),
+                    (['H1606', '3', '', 'reapers Ruth Ruth 2:16'], 'SÉRTÉS'),
+                    (['H1605', '3', '', 'reapers Ruth Ruth 2:14'], 'SÉRTÉS'),
+                    (['H3384', '22', '', 'the ancients Job Job 8:8'], 'SÉRTÉS')):
+                _ir(os.path.join(d, 'adat', 'bdb_szakaszok.tsv'), [['strong', 'sorszam', 'jel', 'szoveg'], sor])
+                self.assertEqual(E.szabaly47_bdb_konyvketto(os.path.join(d, 'adat')).verdict, vart, sor)
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
     def test_47_bukik_kettozesen(self):
         d = tempfile.mkdtemp(prefix='lxxbdb_')
         try:

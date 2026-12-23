@@ -2735,7 +2735,7 @@ def kettozes_maradek(gyoker):
     import bdb_konyvketto_javit as KK
     en, hu, marad = [], [], collections.defaultdict(set)
     for strong, n, t in KK.gondozott_sorok(gyoker):
-        for _poz, regi, _uj, konyv, cv, d, _ok in KK.en_jeloltek(strong, t):
+        for _poz, regi, _uj, konyv, cv, d, _ok in KK.en_jeloltek(strong, t, n):
             if d == 'javit':
                 en.append('%s sz%s: „%s”' % (strong, n, regi))
             else:

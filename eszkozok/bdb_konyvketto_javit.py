@@ -76,6 +76,12 @@ MARAD = {
     ('H2623', 'Psa', '149:1'): 'tartalmi szó: „in late Psalms” (késői zsoltárokban)',
     ('H1420', 'Psa', '71:21'): 'tartalmi szó: „of Psalmist” (a zsoltáríróé)',
 }
+# F241-KI23.9: helyhez kötött kivételek — (Strong, a `bdb_szakaszok` sorszáma, az alak) → a Sefaria-idézet. Itt a két szó nem
+# kettőzés, hanem személynév + könyvrövidítés. Csak ez a hely mentesül: más sorszám, Strong vagy alak bukik.
+MARAD_HELY = {
+    ('H1605', '3', 'Ruth Ruth 2:16'): 'személynév + könyvrövidítés; Sefaria: „reapers Ruth Ru 2:16”',
+    ('H3384', '22', 'Job Job 8:10'): 'személynév + könyvrövidítés; Sefaria: „the ancients Job Jb 8:10”',
+}
 EZRA_SZEMELY = 'személynév: Ezsdrás (a kortársa, társa, kódexe, ideje)'
 
 
@@ -111,8 +117,8 @@ def ir_tiltas(eszkoz):
              % eszkoz)
 
 
-def en_jeloltek(strong, t):
-    """[(pozíció, régi, új, könyv, c:v, döntés, ok)] egy angol szócikkben."""
+def en_jeloltek(strong, t, szakasz=None):
+    """[(pozíció, régi, új, könyv, c:v, döntés, ok)] egy angol szövegben; `szakasz`: a sor sorszáma (`MARAD_HELY`)."""
     ki = []
     for rx, forditott in ((EN_RX, False), (EN_RX_FORDITOTT, True)):
         for m in rx.finditer(t):
@@ -128,7 +134,9 @@ def en_jeloltek(strong, t):
                 regi = m.group(0)
                 uj = '%s %s' % (b, cv)
             k = (strong, konyv, cv)
-            if k in MARAD:
+            if (strong, szakasz, regi) in MARAD_HELY:
+                ki.append((m.start(), regi, uj, konyv, cv, 'marad', MARAD_HELY[(strong, szakasz, regi)]))
+            elif k in MARAD:
                 ki.append((m.start(), regi, uj, konyv, cv, 'marad', MARAD[k]))
             elif konyv == 'Ezra' and a == 'Ezra':
                 ki.append((m.start(), regi, uj, konyv, cv, 'marad', EZRA_SZEMELY))
@@ -181,7 +189,7 @@ def main():
         ir_tiltas('bdb_konyvketto_javit.py')
     javitando, marad = [], 0
     for strong, n, t in gondozott_sorok():
-        for _poz, regi, uj, _k, _cv, d, _ok in en_jeloltek(strong, t):
+        for _poz, regi, uj, _k, _cv, d, _ok in en_jeloltek(strong, t, n):
             if d == 'javit':
                 javitando.append((strong, n, regi, uj))
             else:
