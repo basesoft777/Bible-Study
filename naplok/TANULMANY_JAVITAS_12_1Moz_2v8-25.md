@@ -44,9 +44,10 @@ Modell: `claude-opus-5-6` (gazda, felhő; a kért modell Opus 5.6, egyezik)
 - **Az *avad*–*sámar* vita egyik oldala több helyen jelzés nélkül áll:** a 2. szakasz megjegyzése („Ez nem véletlen szóhasználat”) és a 4. szakasz Remez-hivatkozása („ami megerősíti a … szentély-párhuzamot”), miközben a Drash ⚠️ (1) nyitva hagyja. Az audit nem jelezte.
 - A Drash ⚠️ (2) „hagyományos olvasat” oldalán fordítások állnak (LXX, Károli), szövegmagyarázó nem; az audit rendben lévőnek ítélte.
 - 4. szakasz: a Jel 22:1-2, a 4Móz 3:7-8 és a Mal 2:14-15 idézete eltér a repó Károli-szövegétől; a Mal 2:15-ben „hiszen egygyé tett titeket” nem áll (`lekerdez.py karoli`, `forras=Karoli_1908.tsv+… | ts=2026-12-23T17:10Z`). A Drash kereszthivatkozása erre a szövegre épít.
-- 4. szakasz, „Új motívum, amit érdemes felvenni”: a két motívum a naplóban már áll (`motivumlog/Alap_bejegyzes_kigyujtes_v1_PISZKOZAT.tsv` 22. és 24. sor, `manual`).
+- 4. szakasz, „Új motívum, amit érdemes felvenni”: a két motívum a naplóban már áll (`motivumlog/PaRDeS_motivumok.md` 281. és 283. sor, `manual`).
 - `genezis/1Moz_3v1-6_bovitett.md`, 42. és 129. sor: a 4. lelet állítása („tudatos irodalmi eszközöket alkalmaz”) ott is áll; a fájl nem ezé a meneté.
 
 ## Ellenőrzés
 
 - A verziósorokon kívül a tanítói lista nevei, az „Alkalmazás és tanítványság”, a „képviselő nem azonosítva” és a „sok kommentátor”: 0 találat (`manual`, szkriptes keresés).
+- `futtat.py` a tanulmányon (alap: a merge-base, `c539d2e42`): 0 HIBA; az E12- és E13-jelentések csak meg nem érintett sorokon állnak.
