@@ -657,6 +657,239 @@ class KeszPrTeszt(KeszTeszt):
         kod, ki, hiba = self.kesz(g, 'KI10.1', '--pr', '80')   # gh nem ad adatot
         self.assertEqual((kod, ki), (2, ''))
 
+    def commit(self, g, uzenet, *relutak, szoveg=None):
+        for r in relutak:
+            self.ir(g, r, '# %s %s\n' % (szoveg or 'valtozott', r))
+        self.git(g, 'add', '-A')
+        self.git(g, 'commit', '-q', '-m', uzenet)
+
+    def gyujto_merge(self, g, *sajat, tovabbi=None, gyujto_elott=None, main_muvelet=None, merge_args=(), feloldas=None):
+        """Gyűjtőágba olvadó task-PR: a main közben halad (írhatón kívüli adat/hibaokok.tsv), a taskág beolvasztja a
+        maint, a PR a gyűjtőágba megy. `tovabbi`: a main-merge után a taskágon futó lépés. A merge-commit SHA-ja."""
+        self.git(g, 'branch', 'gyujto', 'main')
+        if gyujto_elott:
+            self.git(g, 'checkout', '-q', 'gyujto')
+            gyujto_elott()
+        self.git(g, 'checkout', '-q', '-b', 'taskag', 'gyujto')
+        self.commit(g, 'task', 'eszkozok/a.py', *sajat)
+        self.git(g, 'checkout', '-q', 'main')
+        if main_muvelet:
+            main_muvelet()
+        else:
+            self.commit(g, 'main halad', 'adat/hibaokok.tsv', 'adat/main_uj.tsv')
+        self.git(g, 'checkout', '-q', 'taskag')
+        if feloldas:
+            self.git(g, 'merge', '-q', '--no-ff', '--no-commit', *merge_args, 'main')
+            feloldas()
+            self.git(g, 'add', '-A')
+            self.git(g, 'commit', '-q', '-m', 'main be')
+        else:
+            self.git(g, 'merge', '-q', '--no-ff', '-m', 'main be', *merge_args, 'main')
+        if tovabbi:
+            tovabbi()
+        self.git(g, 'checkout', '-q', 'gyujto')
+        self.git(g, 'merge', '-q', '--no-ff', '-m', 'task be', 'taskag')
+        s = self.sha(g)
+        self.git(g, 'checkout', '-q', 'main')
+        return s
+
+    def test_gyujtoag_behozott_main_nem_szamit(self):
+        g = self.repo()
+        s = self.gyujto_merge(g)
+        var = 'KÉSZ 241 KI10.1 · ellenőrző 0 · 1 változott fájl, mind írható · fa %s · merge %s' % (s[:7], s[:7])
+        kod, ki, hiba = self.kesz(g, 'KI10.1', '--merge', s)
+        self.assertEqual((kod, self.egy_sor(ki)), (0, var), hiba)
+        # a main továbbment (a behozott fájl azóta más): a merge idejéhez tartozó main-állapot számít
+        self.commit(g, 'main tovabb', 'adat/hibaokok.tsv', 'adat/main_uj.tsv', szoveg='tovabb')
+        kod, ki, hiba = self.kesz(g, 'KI10.1', '--merge', s)
+        self.assertEqual((kod, self.egy_sor(ki)), (0, var), hiba)
+        # a gyűjtőág később mainbe olvad: ugyanaz az ítélet
+        self.git(g, 'merge', '-q', '--no-ff', '-X', 'theirs', '-m', 'gyujto be', 'gyujto')
+        self.gh_csere({'81': {'state': 'MERGED', 'mergeCommit': {'oid': s}}})
+        kod, ki, hiba = self.kesz(g, 'KI10.1', '--pr', '81')
+        self.assertEqual(kod, 0, (ki, hiba))
+
+    def test_gyujtoag_sajat_irhaton_kivuli_bukik(self):
+        g = self.repo()
+        s = self.gyujto_merge(g, 'eszkozok/b.py')
+        kod, ki, hiba = self.kesz(g, 'KI10.1', '--merge', s)
+        self.assertEqual(kod, 1, (ki, hiba))
+        sor = self.egy_sor(ki)
+        self.assertIn('írhatón kívül: eszkozok/b.py ·', sor)
+
+    def test_gyujtoag_behozott_fajlt_atiro_task_bukik(self):
+        g = self.repo()
+        s = self.gyujto_merge(g, tovabbi=lambda: self.commit(g, 'atiras', 'adat/main_uj.tsv', szoveg='atirva'))
+        kod, ki, hiba = self.kesz(g, 'KI10.1', '--merge', s)
+        self.assertEqual(kod, 1, (ki, hiba))
+        self.assertIn('írhatón kívül: adat/main_uj.tsv ·', self.egy_sor(ki))
+
+    def nem_sor(self, g, s):
+        kod, ki, hiba = self.kesz(g, 'KI10.1', '--merge', s)
+        self.assertEqual(kod, 1, (ki, hiba))
+        return self.egy_sor(ki)
+
+    def test_gyujtoag_javitasat_eltunteto_merge_bukik(self):
+        # A1: a gyűjtőág javított egy fájlt, a task a main beolvasztásakor a main változatát választotta
+        g = self.repo()
+        s = self.gyujto_merge(g, gyujto_elott=lambda: self.commit(g, 'gyujto javit', 'adat/hibaokok.tsv', szoveg='gyujto'),
+                              merge_args=('-X', 'theirs'))
+        self.assertIn('írhatón kívül: adat/hibaokok.tsv ·', self.nem_sor(g, s))
+
+    def test_gyujtoag_uj_fajljat_torlo_merge_bukik(self):
+        # A10: a gyűjtőág új fájlját a task a merge-commitban törölte
+        g = self.repo()
+        s = self.gyujto_merge(g, gyujto_elott=lambda: self.commit(g, 'gyujto uj', 'adat/gy_uj.tsv'),
+                              feloldas=lambda: os.remove(os.path.join(g, 'adat', 'gy_uj.tsv')))
+        self.assertIn('írhatón kívül: adat/gy_uj.tsv ·', self.nem_sor(g, s))
+
+    def test_gyujtoag_main_javitasat_visszacsinalo_commit_bukik(self):
+        # A2: saját visszaállító commit a main beolvasztása után
+        g = self.repo()
+
+        def vissza():
+            self.ir(g, 'adat/hibaokok.tsv', 'x\n')
+            self.git(g, 'commit', '-q', '-a', '-m', 'vissza')
+        s = self.gyujto_merge(g, tovabbi=vissza)
+        self.assertIn('a main változtatása visszacsinálva: adat/hibaokok.tsv ·', self.nem_sor(g, s))
+
+    def test_gyujtoag_ours_merge_bukik(self):
+        # A2b: a main beolvasztása `-s ours` módon
+        g = self.repo()
+        s = self.gyujto_merge(g, merge_args=('-s', 'ours'))
+        self.assertIn('a main változtatása visszacsinálva: adat/hibaokok.tsv, adat/main_uj.tsv ·', self.nem_sor(g, s))
+
+    def test_gyujtoag_main_torlesenek_visszahozasa_bukik(self):
+        # A3: a main által törölt fájlt a task visszahozta
+        g = self.repo()
+
+        def torol():
+            os.remove(os.path.join(g, 'adat', 'hibaokok.tsv'))
+            self.git(g, 'commit', '-q', '-a', '-m', 'main torol')
+
+        def vissza():
+            self.ir(g, 'adat/hibaokok.tsv', 'x\n')
+            self.git(g, 'add', '-A')
+            self.git(g, 'commit', '-q', '-m', 'vissza')
+        s = self.gyujto_merge(g, main_muvelet=torol, tovabbi=vissza)
+        self.assertIn('a main változtatása visszacsinálva: adat/hibaokok.tsv ·', self.nem_sor(g, s))
+
+    def tovabbiro_merge(self, g, ut):
+        """A main módosítja az `ut` fájlt, a taskág a main beolvasztása után a main tartalmát megtartva továbbírja: ütközne, de a main sora megvan."""
+        def main_ir():
+            self.ir(g, ut, 'main sora\n')
+            self.git(g, 'add', '-A')
+            self.git(g, 'commit', '-q', '-m', 'main ir')
+
+        def tovabb():
+            self.ir(g, ut, 'main sora\ntask sora\n')
+            self.git(g, 'commit', '-q', '-a', '-m', 'task tovabbirja')
+        return self.gyujto_merge(g, main_muvelet=main_ir, tovabbi=tovabb)
+
+    def test_gyujtoag_irhato_main_fajl_tovabbirasa_kesz(self):
+        # a main által is módosított, a tasknak írható fájl jogos továbbírása KÉSZ, figyelmeztetés nélkül
+        g = self.repo()
+        kod, ki, hiba = self.kesz(g, 'KI10.1', '--merge', self.tovabbiro_merge(g, 'naplok/kozos.md'))
+        self.assertEqual(kod, 0, (ki, hiba))
+        self.assertNotIn('visszacsinálva', ki)
+        self.assertNotIn('FIGYELEM', ki + hiba)
+
+    def test_main_megmaradt(self):
+        sorok = [b'%d\n' % i for i in range(20)]
+        regi, fo = b''.join(sorok), b''.join(sorok[:2] + [b'MAIN\n'] + sorok[3:])
+        task = b''.join(sorok[:15] + [b'TASK\n'] + sorok[16:])
+        for vart, r, f, u in (
+                ('megvan', regi, fo, fo), ('elveszett', regi, fo, regi), ('elveszett', regi, fo, task),
+                ('megvan', regi, fo, fo.replace(b'15\n', b'TASK\n')), ('megvan', regi, fo, fo.replace(b'\n', b'\r\n')),
+                ('megvan', regi, fo, fo.replace(b'MAIN\n', b'MAIN\nTASK\n')),
+                ('kerdeses', regi, fo, regi.replace(b'2\n', b'TASK\n', 1)), ('kerdeses', regi, fo, None),
+                ('megvan', regi, None, None), ('elveszett', regi, None, regi), ('kerdeses', regi, None, task),
+                ('elveszett', None, fo, None), ('megvan', None, b'a\n', b'a\nb\n'), ('kerdeses', None, b'a\n', b'b\n'),
+                ('kerdeses', b'\0a', b'\0b', b'\0c'),
+                # a main végre fűzött sorát a task a rendezett helyére tette
+                ('kerdeses', b'r10\nr20\nr30\n', b'r10\nr20\nr30\nr15\n', b'r10\nr15\nr20\nr30\n'),
+                # a main áthelyezett egy sort, a task a régi helyén hagyta és mellé írt
+                ('kerdeses', b'a\nb\nzar\n', b'zar\na\nb\n', b'T\na\nb\nzar\n'),
+                # a main ismétlődő sora elveszett, a task máshova írt egy ugyanolyat
+                ('kerdeses', b'f\nx\ng\ny\nret\n', b'f\nx\ng\nret\ny\nret\n', b'f\nret\nx\ng\nT\ny\nret\n')):
+            self.assertEqual(T.main_megmaradt(r, f, u), vart, (r, f, u))
+
+    def ket_sor(self, g):
+        """Húszsoros a.py a mainen; a visszaadott függvény egy sorát írja át és commitolja."""
+        alap = ['# %d' % i for i in range(20)]
+        self.ir(g, 'eszkozok/a.py', '\n'.join(alap) + '\n')
+        self.git(g, 'commit', '-q', '-a', '-m', 'hosszu')
+
+        def ir(i, szo):
+            self.ir(g, 'eszkozok/a.py', '\n'.join(alap[:i] + [szo] + alap[i + 1:]) + '\n')
+            self.git(g, 'commit', '-q', '-a', '-m', szo)
+        return ir
+
+    def test_gyujtoag_irhato_fajlban_elveszett_main_valtozas_bukik(self):
+        # a main sora az írható fájlból tűnt el: a task írta (C1), ill. a gyűjtőág is írta (B3)
+        for gyujto_is in (False, True):
+            g = self.repo()
+            ir = self.ket_sor(g)
+            self.git(g, 'branch', 'gyujto', 'main')
+            self.git(g, 'checkout', '-q', 'gyujto')
+            if gyujto_is:
+                ir(15, '# gyujto')
+            self.git(g, 'checkout', '-q', '-b', 'taskag')
+            if not gyujto_is:
+                ir(15, '# task')
+            self.commit(g, 'task', 'naplok/x.md')
+            self.git(g, 'checkout', '-q', 'main')
+            ir(2, '# main')
+            self.git(g, 'checkout', '-q', 'taskag')
+            self.git(g, 'merge', '-q', '--no-ff', '-s', 'ours', '-m', 'main be', 'main')
+            self.git(g, 'checkout', '-q', 'gyujto')
+            self.git(g, 'merge', '-q', '--no-ff', '-m', 'PR', 'taskag')
+            s = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=g).decode().strip()
+            self.git(g, 'checkout', '-q', 'main')
+            self.assertIn('a main változtatása visszacsinálva: eszkozok/a.py ·', self.nem_sor(g, s), gyujto_is)
+
+    def test_gyujtoag_torolt_main_fajl_figyelmeztet(self):
+        # C4: a main által módosított, írható fájlt a task törölte: KÉSZ lehet, de a kiírt sor szól
+        g = self.repo()
+
+        def torol():
+            os.remove(os.path.join(g, 'naplok', 'kozos.md'))
+            self.git(g, 'commit', '-q', '-a', '-m', 'torles')
+        self.commit(g, 'alap', 'naplok/kozos.md', szoveg='alap')
+        s = self.gyujto_merge(g, main_muvelet=lambda: self.commit(g, 'main ir', 'naplok/kozos.md', szoveg='main'), tovabbi=torol)
+        kod, ki, hiba = self.kesz(g, 'KI10.1', '--merge', s)
+        self.assertEqual(kod, 0, (ki, hiba))
+        self.assertIn('FIGYELEM, nézd meg, megmaradt-e a main változtatása: naplok/kozos.md ·', self.egy_sor(ki))
+
+    def test_gyujtoag_tiltott_main_fajl_tovabbirasa_bukik(self):
+        g = self.repo()
+        sor = self.nem_sor(g, self.tovabbiro_merge(g, 'adat/hibaokok.tsv'))
+        self.assertIn('írhatón kívül: adat/hibaokok.tsv ·', sor)
+        self.assertNotIn('visszacsinálva', sor)
+
+    def test_gyujtoag_irhato_main_fajl_visszacsinalasa_bukik(self):
+        # az írhatóság nem menti fel a main változtatásának teljes elvesztését
+        g = self.repo()
+
+        def main_ir():
+            self.commit(g, 'main uj', 'naplok/kozos.md')
+
+        def torol():
+            os.remove(os.path.join(g, 'naplok', 'kozos.md'))
+            self.git(g, 'commit', '-q', '-a', '-m', 'torles')
+        s = self.gyujto_merge(g, main_muvelet=main_ir, tovabbi=torol)
+        self.assertIn('a main változtatása visszacsinálva: naplok/kozos.md ·', self.nem_sor(g, s))
+
+    def test_gyujtoag_main_uj_fajljanak_torlese_bukik(self):
+        # A6b: a main új fájlját a task törölte
+        g = self.repo()
+
+        def torol():
+            os.remove(os.path.join(g, 'adat', 'main_uj.tsv'))
+            self.git(g, 'commit', '-q', '-a', '-m', 'torles')
+        s = self.gyujto_merge(g, tovabbi=torol)
+        self.assertIn('a main változtatása visszacsinálva: adat/main_uj.tsv ·', self.nem_sor(g, s))
+
     def test_kizaras(self):
         g = self.repo()
         kod, ki, hiba = self.kesz(g, 'KI10.1', '--pr', '1', '--merge', 'x')
