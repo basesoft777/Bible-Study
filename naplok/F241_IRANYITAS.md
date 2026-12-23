@@ -688,6 +688,9 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **NYITOTT, a szerkesztőnél:** a D35 „Igen, nulláról” szava az ANTROP-001-re él-e még, vagy a megkezdett állapotából folytatódik.
 
 ### D73 — a KI22.18 a Károli-háló soraira szűkül, a funkciójuk szerint (a szerkesztő, 2026-12-23)
-- **Döntés** (szó szerint; a 631 sor újraolvasására: „ez olyan mintha újra irnánk a kutatást, nem tartom jónak”; „Akkor ez csak a károli layer kiegészitése volt”; „De vegyük fel a feladatba ennek e tisztázását, de a funkciója szerint”).
-- **Tartalom:** a korábbi kutatói döntések és elutasítások nem ítélendők újra. A Károli-szó háló összesítő sorai a teljességi ellenőrzés háttere: hol áll még a Károliban a motívum magyar szava, miközben a motívum saját héber vagy görög szava nem áll ott. A mondatuk csak ezt mondhatja; azt, hogy melyik szót fordítja a Károli, nem. Az új mondatmintát a szerkesztő hagyja jóvá, a beírás a KI16.7-é.
+- **Döntés** (szó szerint; a 631 sor újraolvasására: „ez olyan mintha újra irnánk a kutatást, nem tartom jónak”; „Akkor ez csak a károli layer kiegészitése volt”; „De vegyük fel a feladatba ennek e tisztázását, de a funkciója szerint”; a célról: „negativ/pozitiv -keresdd vissza pontosabban a célt”).
+- **Tartalom:** a korábbi kutatói döntések, elutasítások és a határ nem nyílnak újra. A visszakeresett cél (DT548, a `sablonok/` 9. fájljának öt szabálya közül a 2., DT564, DT683):
+  - **pozitív:** kimaradt-e hely a motívumból (a Károli-háló olyan verset is elér, amelyet a héber vagy görög szókeresés nem láthat; pl. a Jel 22:3 a DT683 (D) szerint így lett tematikus hely);
+  - **negatív:** a határ megrajzolása: ugyanaz a magyar szó áll, de más lexéma van mögötte, ezért a vers kint marad. A másik lexéma megnevezése a funkció része, ezért pontosnak kell lennie.
+- **A KI22.18 terméke:** sorlista a két céllal; a megnevezett lexéma ellenőrzése csak a Károli-háló soraiban; javasolt helyes lexéma, bizonytalannál lexéma nélküli mondat; mondatminta a szerkesztő jóváhagyására, a beírás a KI16.7-é.
 - **Érinti:** KI22.18, KI16.7. A K-INDOK négy ismert sora (`adat/jeloltek.tsv` 660, 661, 693, 927) változatlanul a KI16.7 dolga.
