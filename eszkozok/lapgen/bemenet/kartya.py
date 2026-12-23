@@ -875,9 +875,9 @@ def bdb_pontok(g, strong_kod, versek, kut_kulcsok, fa, kut_versek=None):
                 continue
             pont(vers, k, r)
             keres, cimke = vers, None
-            if 'forras_javitas' in (r.get('okkod') or '').split(',') and re.fullmatch(r'\d+:\d+', r['nyers']):
-                keres, cimke = '%s %s' % (vers.rsplit(' ', 1)[0], r['nyers']), vers   # a látható szöveg a forrásé, a címke a Károli-vers (HF30)
-            elif (r.get('vers_feloldas') or '').startswith('atkulcsolt') and r.get('mt_vers') \
+            # a forrásjavított sornál a magyar szöveg a gondozott számot hordozza (`mt_vers`), nem a forrás hibásat (HF30)
+            if ((r.get('vers_feloldas') or '').startswith('atkulcsolt')
+                    or 'forras_javitas' in (r.get('okkod') or '').split(',')) and r.get('mt_vers') \
                     and r['mt_vers'].rsplit(' ', 1)[0] == vers.rsplit(' ', 1)[0]:   # könyvön belüli eltolás
                 keres, cimke = r['mt_vers'], vers   # a BDB a héber számozással idéz; a címke a Károli-vers (O66)
             cel(elnyelt.get(k, k), keres, r['sorszam'], k, cimke)

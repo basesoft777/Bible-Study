@@ -353,7 +353,7 @@ class TablaPont:
                         aktualis = n
                         ut = n + '/-/-'
                         self.javitott['torzsfej'] += 1
-            self.darabok.append((kezd, x['sorszam']))
+            self.darabok.append((kezd, x.get('sorszam', '')))
             eff = ut
             elozo = x['szoveg']
             szoveg.append(t)
@@ -365,7 +365,7 @@ class TablaPont:
 
     def keres(self, h):
         """-> (abszolút pozíció, illeszkedett-e)."""
-        nyers = h['nyers'].strip().lstrip(', ').strip()
+        nyers = (h.get('nyers_tabla') or h['nyers']).strip().lstrip(', ').strip()
         if not nyers:
             return self.utolso, False
         if h['konyv_mod'] == 'folytatas' and self.utolso is not None and ':' not in nyers:
@@ -461,8 +461,11 @@ def tanu_elter(tabla, szelet):
 def tabla_hivatkozas_javit(hiv, sorok):
     """Az angol TSV-szöveg hivatkozásai (`hiv`) a gondozott szakasztábla (`sorok`) versére: a tábla szövegének hivatkozásai a
     TSV-ével sorrendben illesztve (fejezet:vers kulccsal); ahol a párosított hivatkozás verse (könyv,
-    fejezet, vers) eltér, a tábla verse áll (az `eredet`-től függetlenül; a `nyers` a forrás alakja marad). Az `eredet` csak jelöl: a
-    `hivatkozas_kezi` osztályú sorban a `forras_javitas` okkódot adja."""
+    fejezet, vers) eltér, a tábla verse áll (az `eredet`-től függetlenül; a `nyers` a forrás alakja marad). A párosított
+    tábla-hivatkozás eltérő nyers alakja `nyers_tabla` mezőben megy tovább: a `TablaPont.keres` azt keresi a táblában. Az `eredet`
+    csak jelöl: a `forras_javitas` okkód a `hivatkozas_kezi` osztályú sor annak a hivatkozásának jár, amelynek a fejezete, verse
+    vagy kiírt könyve ténylegesen eltér, valamint a róla öröklő könyv nélküli helyeknek; az örökölt könyv eltérése javított
+    előzmény nélkül nem jelöl."""
     darabok, hatarok, p = [], [], 0
     for x in sorted(sorok, key=lambda x: int(x['sorszam'])):
         t = B.lapit(' '.join(y for y in (x.get('jel') or '', x.get('szoveg') or '') if y))
@@ -476,15 +479,29 @@ def tabla_hivatkozas_javit(hiv, sorok):
     kezdetek = [h[0] for h in hatarok]
     kezi = lambda h: hatarok[max(0, bisect.bisect_right(kezdetek, h['poz']) - 1)][2]
     op = difflib.SequenceMatcher(None, [(h['c'], h['v']) for h in hiv], [(h['c'], h['v']) for h in tabla], autojunk=False).get_opcodes()
+    par = {i: j for tag, i1, i2, j1, j2 in op if tag in ('equal', 'replace') and i2 - i1 == j2 - j1
+           for i, j in zip(range(i1, i2), range(j1, j2))}
     hiv = list(hiv)
-    for tag, i1, i2, j1, j2 in op:
-        if tag not in ('equal', 'replace') or i2 - i1 != j2 - j1:
+    javitott_lanc = False          # a legutóbbi kiírt könyvű hivatkozás javított-e (a róla öröklő hely verse vele együtt javul)
+    for i, r in enumerate(hiv):
+        kiirt = r.get('konyv_mod') == 'kiirt'
+        if kiirt:
+            javitott_lanc = False
+        if i not in par:
             continue
-        for i, j in zip(range(i1, i2), range(j1, j2)):
-            r, t = hiv[i], tabla[j]
-            if not t['konyv'] or (t['konyv'], t['c'], t['v']) == (r['konyv'], r['c'], r['v']):
-                continue
-            hiv[i] = dict(r, c=t['c'], v=t['v'], konyv=t['konyv'], **({'forras_javitas': True} if kezi(t) else {}))
+        t = tabla[par[i]]
+        if t['nyers'] != r['nyers']:
+            r = hiv[i] = dict(r, nyers_tabla=t['nyers'])
+        if not t['konyv'] or (t['konyv'], t['c'], t['v']) == (r['konyv'], r['c'], r['v']):
+            continue
+        # sajtóhiba-jelölés: a saját fejezet:vers vagy kiírt könyv hibás, vagy a könyv egy javított hivatkozásról öröklődik
+        mas_konyv = t['konyv'] != r['konyv']
+        javitott = (kezi(t) and ((t['c'], t['v']) != (r['c'], r['v'])
+                                 or (mas_konyv and kiirt and t.get('konyv_mod') == 'kiirt'))) \
+            or (mas_konyv and not kiirt and javitott_lanc)
+        if javitott and kiirt:
+            javitott_lanc = True
+        hiv[i] = dict(r, c=t['c'], v=t['v'], konyv=t['konyv'], **({'forras_javitas': True} if javitott else {}))
     return hiv
 
 

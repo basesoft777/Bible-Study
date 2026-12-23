@@ -4353,10 +4353,11 @@ def gerinc_blokk(adat, szotar, strong, motivum_sorai, ctx=None):
                     pont_nelkul.append(vers)
                 continue
             pont(vers, k, r)
-            # DT381 (a): a forrásjavított sornál a magyar szöveg a forrás alakját hordozza („26:35”): azt emeli ki
+            # DT381 (a): a forrásjavított sornál a magyar szöveg a gondozott számot hordozza (`mt_vers`): azt emeli ki
             keres = vers
-            if 'forras_javitas' in (r.get('okkod') or '').split(',') and re.fullmatch(r'\d+:\d+', r['nyers']):
-                keres = '%s %s' % (vers.rsplit(' ', 1)[0], r['nyers'])
+            if 'forras_javitas' in (r.get('okkod') or '').split(',') and r.get('mt_vers') \
+                    and r['mt_vers'].rsplit(' ', 1)[0] == vers.rsplit(' ', 1)[0]:
+                keres = r['mt_vers']
             # F123.BDBGER: az elnyelt szakasz szövege a hordozó szakaszban áll: ott emeli ki
             hova = elnyelt.get(k, k)
             if hova[1] == 'fej':
