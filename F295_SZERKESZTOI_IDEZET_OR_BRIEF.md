@@ -7,16 +7,17 @@ fazis: folyamat
 munka: folyamat
 modell: sonnet
 sav: SYSTEMS
-allapot: fut
+allapot: lezarva
 alap: 212659d2e
 merce_vakfolt: a kapu csak a szerkesztőhöz kötött, idézőjeles mondatot látja; a jelöletlenül átvett vagy átfogalmazva rögzített kérés kiesését nem veszi észre
 szerkeszto_szava: „ilyen ne történhet meg hogy a saját szavaimat karcsúsitod” (2026-12-10, chat, az integrátoron át)
 ad: gépi kapu (új E-kód, CI-ben és a push előtt) bukik, ha egy szabályfájlból a szerkesztő szó szerinti idézete kiesik vagy megváltozik, és máshol nem marad meg hivatkozással; a tanulságfájlt helyi ellenőrzés őrzi ugyanezzel a szabállyal; CSAPDAK-szakasz a mért kárral
-kovetkezo: "Folytatás: a kapu, a tesztek, a CSAPDAK-szakasz; utána független ellenőr, PR, jelentés"
+kovetkezo: "lezárva"
 olvas: [CLAUDE.md, IRANY.md, MUNKAMENET.md, CSAPDAK.md, DONTESEK.md, BRIEF_SABLON.md, naplok/F243_memoria_tabla.md, eszkozok/ellenorzes/szabalyok.py, eszkozok/ellenorzes/futtat.py, eszkozok/push_elott.py]
 ir: [eszkozok/ellenorzes/szabalyok.py, eszkozok/ellenorzes/futtat.py, eszkozok/ellenorzes/tesztek/test_szabalyok.py, eszkozok/szerkesztoi_idezet.py, adat/SEMA.md, CSAPDAK.md, naplok/F295_jelentes.md, dontesek/uj/, nyitott/uj/]
 fugg: []
 nem_fugg: [123, 156, 243, 245, 246, 249, 251, 264, 277, 279, 292, 294]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: A te szavaidat védi, de a mai célhoz nem ad."
 ---
 
 # F295_SZERKESZTOI_IDEZET_OR_BRIEF.md — Szerkesztői-idézet-őr

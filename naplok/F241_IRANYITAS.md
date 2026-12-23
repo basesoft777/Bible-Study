@@ -297,6 +297,7 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **A reset utáni kör a modelles olvasói átolvasással kezdődik** (a szerkesztő, 2026-12-14: „úgy látom a leghatékonyabb hibakeresés a modell átolvasás / mert ezeket a hibákat semmi nem hozta elő”, majd a kérdésre „Rögzítsem szabályként, hogy a reset utáni kör a modelles átolvasással kezdődik?”: „Csak erre a körre”): az ANTROP-001-en a K57 kapui 32 találatot adtak 0 valódival, az átolvasás 90 helyet (13 tévedés). Ezért ebben a körben: (1) átolvasás a négy generálható küszöbös lapon (felfedezés); (2) a leletek hibacsaládokba rendezése és forrással igazolása; (3) javítás az okon, az ismétlődő családra számláló; (4) a javítás után csak a hibahelyek újranézése. Szabály nem változik.
 
 ### D35 — az ANTROP-001 nulláról; mércék a reset utáni körhöz (az orkesztrátor átvezetése, 2026-12-15)
+- (Módosítja: D75.) Az ANTROP-001 „nulláról” szava a prózára szűkül.
 - **Kettős átolvasás**: Opus 90, Codex 200 tétel az ANTROP-on; közös 61, csak Opus 29, csak Codex 97 (`naplok/KIADAS_ANTROP-001_atolvasas*.md`, `naplok/KULSO_CODEX_ANTROP-001_atolvasas_2026-12-14.md`). Kérdés a szerkesztőnek: mind a négy lapon kettős átolvasás?
 - **Zsolt 13:8** (H5315 BDB-fej, ANTROP:909): a nyers forrás hibája (`DictBDB.json:19900` „Psalm 13:8”, link nélkül); a lap már jelöli (`kartya.py:388`). Hiányzik: a helyes vers az eredeti BDB-ből + javítósor (`adat/szotar_hu_javitas.tsv`); a VERSSZAM-ELIRAS-IDEZET számláló csak a könyvnév nélküli hivatkozást méri → hatókör-bővítés. Tanulság: olvasói lelet forrással igazolva.
 - **ANTROP-001 9. Hatástörténet üres** (a szerkesztő 2026-12-15: „teljesen elmaradt - ez komoly visszaesés”): a kiadott 2. kiadásban a szakasz nem volt; a friss lapon a cím és a bevezető áll, tartalom nélkül. Ok (hibaok-kereső): HIÁNYZÓ BEMENET — `adat/visszhang_megfelelok.tsv` (B38) és `adat/visszhang_tanuk.tsv` (B39) 0 ANTROP-001 sor (HAMART/ISTENTISZT: 197); a kinyerés erre a motívumra sosem futott. Másodlagos: az `s9.bevezeto` sablon (`lapgen_sablonok.tsv:769`) feltétel nélkül kiíródik (`megjelenites/md/hatastortenet.py:441-449`), a fordítási táblák hiányáról nincs mondat. Javítás a reset után: a B38/B39 kinyerése az ANTROP-ra (adatszint, proveniencia-sorral) + generátorszinten az üres eset kezelése (sablon szerkesztői jóváhagyással, D7). Mindkét olvasó jelezte (Codex 43., 51. sor). A szerkesztő: „miért nem fogta meg a visszaesés gate.” — valószínű ok (a kapu kódja nem ellenőrizve): a kapu a régi laphoz mér, a régi ANTROP-lapon 9. szakasz nem volt, így az üres új szakasz nem veszteség. Hiányzó kapuk (reset után): (1) bemenet-teljesség — minden küszöbös motívumra a kötelező bemenetek (B38/B39 stb.) ≥1 sor vagy jóváhagyott kivétel; (2) üres szakasz — címsor + bevezető tartalom nélkül = HIBA. A visszaesés-kapu hatókörét igazolni.
@@ -503,7 +504,7 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Elfogadva** (szó szerint: „Igen, elfogadom a tervet, mehet a repóba”): `naplok/F241_EGYADAT_TERV_2026-12-22.md`; a bemenete a szerkesztő mondataival: `naplok/F241_EGYADAT_BEMENET_2026-12-22.md`. Lépések: KI22–KI26 a kiadás előtt, KU15–KU20 utána.
 - **A cél:** „Ne legyen rossz adatom. Ne legyen rosz adat a motuvum cikken. Ne ezernyi javitóréteget kelljen karban tartani.” Cikkre szabott réteg nincs. A réteg technikai módja nem szerkesztői kérdés; a terv az adatba írást választja.
 - **Sorrend, állandó szabály:** előbb az adat, a próza utána („ezért kellene először az adatott javitani, mert változik és hibás lesz a próza”; „mert mindig igaz lesz”). Átolvasandó lap egyszer, a teljes adatváltozás után („De ne generáljuk újra és újra ellenúrizendő lapokat, mig az adatváltozás végig nem megy”). A #1349 ezért nem olvad be.
-- **Tanú:** szkennelt szövegből nem javítunk („Ettől nem javulás várható hanem rosszabb adatminőség”). Adatba csak két független tanúval igazolt csere írható, az egyik szerkesztett adat; láncanként minőségőr. (Pontosítva: D59, D62.)
+- **Tanú:** szkennelt szövegből nem javítunk („Ettől nem javulás várható hanem rosszabb adatminőség”). Adatba csak két független tanúval igazolt csere írható, az egyik szerkesztett adat; láncanként minőségőr. (Pontosítva: D59, D62.) (Módosítja: D76.)
 - **A tervhez tartozó döntések** („ezek elfogadva”): az első Workflow-próba a KI22.3 (a szűkítés után kb. 4,3 USD listaáron, előfizetésből; a futást taskonként a szerkesztő hagyja jóvá); a pótolhatatlan kieső szó hiánya látszik, a szövege mintával a szerkesztőé; a mű saját, bizonyított tévedését jelöljük; a versszámozás a kiadás után; fizetős külső visszakövetés most nincs.
 - **Merge-út:** közös gyűjtőág („ha nincs jobb”; a tervező mérése szerint nincs), a mainre két nagy PR.
 - **Ütemezés:** „közben az ütemező kapjon eslőbséget”: a KU12.6, KU12.7 és KU14.1 a kiadás elé kerül; a tervsorok a KU14.1 új oszlopa után mennek a tasktáblába, a végrehajtás akkor indul.
@@ -686,7 +687,7 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 ### D72 — a cikkírási menet áttervezése elvetve (a szerkesztő, 2026-12-23)
 - **Döntés** (szó szerint: „Az új cikkirási tervet elvettem. A cikkes küszöbb fölötti mituvimok mivel amúgy is már külünböző megkezdett állapotban léteznek a régi utún mennek”). A KU22 (KU22.1, KU22.2) elvetve; a küszöb fölötti motívumok (`adat/lap_kuszob.tsv`: ALVIL-001, ANTROP-001, HAMART-001, ISTENTISZT-001, TEREMT-001, TEREMT-002) a meglévő cikkírási menet szerint mennek tovább.
 - **Felülírja** a D38-nak azt a részét, amely az ANTROP-001-et az áttervezéshez kötötte, és a D64 KU22-sorait. A kiadás utáni sorrend nem változik, új cikkmunka most nem indul.
-- **NYITOTT, a szerkesztőnél:** a D35 „Igen, nulláról” szava az ANTROP-001-re él-e még, vagy a megkezdett állapotából folytatódik.
+- **NYITOTT, a szerkesztőnél:** a D35 „Igen, nulláról” szava az ANTROP-001-re él-e még, vagy a megkezdett állapotából folytatódik. (Módosítja: D75.)
 
 ### D73 — a KI22.18 a Károli-háló soraira szűkül, a funkciójuk szerint (a szerkesztő, 2026-12-23)
 - **Döntés** (szó szerint; a 631 sor újraolvasására: „ez olyan mintha újra irnánk a kutatást, nem tartom jónak”; „Akkor ez csak a károli layer kiegészitése volt”; „De vegyük fel a feladatba ennek e tisztázását, de a funkciója szerint”; a célról: „negativ/pozitiv -keresdd vissza pontosabban a célt”).
@@ -694,10 +695,30 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
   - **pozitív:** kimaradt-e hely a motívumból (a Károli-háló olyan verset is elér, amelyet a héber vagy görög szókeresés nem láthat; pl. a Jel 22:3 a DT683 (D) szerint így lett tematikus hely);
   - **negatív:** a határ megrajzolása: ugyanaz a magyar szó áll, de más lexéma van mögötte, ezért a vers kint marad. A másik lexéma megnevezése a funkció része, ezért pontosnak kell lennie.
 - **A KI22.18 terméke:** sorlista a két céllal; a megnevezett lexéma ellenőrzése csak a Károli-háló soraiban; javasolt helyes lexéma, bizonytalannál lexéma nélküli mondat; mondatminta a szerkesztő jóváhagyására, a beírás a KI16.7-é.
-- **Érinti:** KI22.18, KI16.7. A K-INDOK négy ismert sora (`adat/jeloltek.tsv` 660, 661, 693, 927) változatlanul a KI16.7 dolga.
+- **Érinti:** KI22.18, KI16.7. A K-INDOK négy ismert sora (`adat/jeloltek.tsv` 660, 661, 693, 927) változatlanul a KI16.7 dolga. (Módosítja: D77.)
 
 ### D74 — közös besoroló a Károli-réteghez (a szerkesztő, 2026-12-23)
 - **Döntés** (szó szerint: „De ez minden cikkirásban fix layer”; a kérdésre: „Készüljön közös, minden cikkre érvényes eszköz a Károli-réteg besorolására?”; a válasz: „Igen, készüljön”).
 - **Lelet:** a keresés közös (`eszkozok/teljesseg_meres.py`, DT548), a lexéma-besorolás viszont cikkenként eseti szkript (`F123_ALVIL2_karoli_osztaly.py`, `F123_HAMART2_u1_blokkok.py`, `F239_U1_02_osztaly.py`: angol glossza-minta; `F123_ANTROP2_osztaly.py`: a vers Strongjai); a Károli–Strong párosítást egyik glossza-mintás szkript sem használja.
 - **A réteg háttér, nem motívum-igazolás** (a kapitány módosítása a szerkesztő kérdése nyomán: „az világos volt hogy ez nem a motivum igazolás a a layern?”): a bizonytalan találat jele „lexéma nélkül” (a mondat nem nevez meg szót), olvasása nem kötelező; olvasásra csak a rokon jelentésű lexémák listája megy (pozitív cél), a felvételről kutató dönt.
-- **Hely** (a szerkesztő: „A Károli a most futó tervbe. Ha jól értettem. Az ANTROP és a TEREMNT 2 új terv”): KU23 (KU23.1 eszköz, KU23.2 kapu) a futó tervben; a KU23.1 a KI22.18 után a kiadás előtt is indulhat, a kiadás nem függ tőle; a KU5 és a KU20 vár rá.
+- **Hely** (a szerkesztő: „A Károli a most futó tervbe. Ha jól értettem. Az ANTROP és a TEREMNT 2 új terv”): KU23 (KU23.1 eszköz, KU23.2 kapu) a futó tervben; a KU23.1 a KI22.18 után a kiadás előtt is indulhat, a kiadás nem függ tőle; a 297 AN1, a 239 TE3 és a KU20 vár rá. (Módosítja: D75.)
+
+### D75 — két önálló cikkterv: ANTROP-001 és TEREMT-001 (a szerkesztő, 2026-12-23)
+- **Döntés** (szó szerint: „elfogadva”, az ANTROP-001 és a TEREMT-001 két önálló tervére; előtte: „A Károli a most futó tervbe. Ha jól értettem. Az ANTROP és a TEREMNT 2 új terv”).
+- **Tartalom:** a TEREMT-001 terve a #239 szálon (TE1–TE4), az ANTROP-001 terve az új #297 briefben (AN1–AN4); a lépések az `adat/terv_lepesek.tsv`-ben, a task-szerződések a `naplok/F239_TERV_2026-12-23.md` és a `naplok/F297_TERV_2026-12-23.md` fájlban. A 241-ben a KU4, KU5 és P6 elvetve (átkerült), a KU24 (KU24.1, KU24.2) adja az indulási jeleket.
+- **A D35 szűkül:** a „Igen, nulláról” szó az ANTROP-001 prózájára vonatkozik; a gyűjtés, a 33 jelölt és a határ marad. Ezzel a D72 NYITOTT pontja lezárva.
+- **Nincs még szó:** a TE1 (a 2026-12-02-i lap rögzítése) a kiadás előtt csak a szerkesztő külön szavára indul.
+- **Érinti:** KU4, KU5, KU8, KU10, KU18, KU20, KU23, KU24, P6.
+
+### D76 — az átemelt BDB-javítások két tanú nélkül (a szerkesztő, 2026-12-23)
+- **Döntés** (szó szerint: „igen”, erre a mondatra: „a már élő BDB-javítások maradjanak, ha a csoportjuk mintája legalább 98%-ban jó”).
+- **Marad:** szórend, kötőjel, mém–pé, átírás, egyéb, csak mássalhangzós egyezés.
+- **Nyers alakra vissza, név szerint nyitva:** rés–dálet, B78, a hivatkozás és a „[…]” minden nem igazolt cseréje.
+- **Érinti:** KI23.9, D56.
+
+### D77 — a Károli-háló mondatmintája (a szerkesztő, 2026-12-23)
+- **Döntés** (szó szerint a korábbi mintára, „…nem a motívum szaváé”, „a motívum saját szava a versben nem áll”: „a motivum szavai mesterkét”; az új mintára: „Igen, így jó”).
+- **Biztos:** „Itt a »romlás« a görög ἀπώλεια (apóleia) fordítása.”
+- **Bizonytalan:** „A Károliban itt is »romlás« áll, de a versben nincs ott sem a φθείρω (ftheiró), sem a φθορά (fthora).” (mindig a motívumnak az adott magyar szó alatt keresett héber vagy görög szava, névvel). A záró „ezért a vers nem tartozik a motívumhoz” elmarad.
+- **Feltétel:** a bizonytalan mondat csak akkor írható be, ha a megnevezett szavak egyike sem áll a versben; a 12 vers, ahol a gépi jel szerint a motívum szava mégis ott áll (`naplok/INDOK_ITELET/KAROLI_HALO.md`), a KI16.7-ben egyenként nézendő. Többverses sorra a minta többes számú alakja, beírás előtt tíz soros mintaívvel a szerkesztő elé.
+- **Érinti:** KI16.7 (a leírásában a „KI22.18 mondatmintája” helyett a D77 mintája), D73.

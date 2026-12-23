@@ -7,13 +7,14 @@ fazis: folyamat
 munka: adat
 modell: opus
 sav: SERVER
-allapot: nem_indult
+allapot: lezarva
 helyi_gep: igen
 ad: a pardes.db új kjv_szoveg táblája (Károli-kulcs, KJV-vers, Szöveg, Szöveg_jelolt, Elotte, Utoirat, leképezési mód) és a vers-lap új vers.kjv_szoveg blokkja, amely az Olvasópultban a Károli mellett párhuzamos hasábként mutatja a teljes KJV-szöveget; mérve a WSL-natív pardes.db-n és vizuálisan a #60 pilothoz
-kovetkezo: indítás csak a #117 és a #118 merge-e és az N-F117a (a pardes.db építőjének őre) javítása után; ⛔ M0 (terv, a kiadási kapcsoló), ⛔ M2 (a felhasználó kipróbálja)
+kovetkezo: "lezárva"
 olvas: [konkordancia/KJV_teljes_szoveg.tsv, konkordancia/Karoli_versmegfeleltetes.tsv, f22/versosszevonas.tsv, konkordancia/Konyv_normalizalo_tabla.tsv, adat/licencek.tsv, adat/SEMA.md, eszkozok/sqlite_epit.py, eszkozok/olvaso_szerver/]
 ir: [eszkozok/sqlite_epit.py, eszkozok/teszt_sqlite_epit.py, eszkozok/olvaso_szerver/]
 fugg: [117, 118, 120]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad"
 ---
 # KJV_MEGJELENITES_BRIEF.md — a teljes KJV-szöveg párhuzamos megjelenítése a Károli mellett
 
