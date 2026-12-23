@@ -31,9 +31,23 @@ Modell: `claude-opus-5-6` (gazda, felhő; a kért modell Opus 5.6, egyezik)
 
 ## Észrevett, nem javított
 
-- **A „meghala” az 5. fejezetben nyolcszor áll, nem tízszer** (5:5, 8, 11, 14, 17, 20, 27, 31): Énokhnál nincs, Nóé halála csak a 9:29-ben jön. A tanulmány a Peshatban („tízszer ismétlődik”), a Remezben („tízszeri”) és a Sodban („tíz ismétlődése”) is tizet mond. A Sod állítását nem dönti meg, mert az a kivételre épül. Nem auditlelet, ezért a kapitány dönt. `scope=range:1Móz 5 | forras=TAHOT_kivonat.tsv | strong=H4191 | n=8 | ts=2026-12-23T17:09Z`
-- 4. szakasz és a záró jegyzet: a *laqach* (H3947) „967-szer” szerepel, a 7. szakasz táblája 965-öt ír; a mai lekérdezés 909 igehely, 966 szó-előfordulás. `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H3947 | n=909 | ts=2026-12-23T17:09Z`
-- 7. szakasz: a *hithalek* (H1980) 1548 előfordulása ma 1549 szó, 1349 igehely. `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1980 | n=1349 | ts=2026-12-23T17:11Z`
+- A záró jegyzet motívumlistája: „a *laqach* (967 előfordulás)”; a mai szám 966 szó, 909 igehely. A javítókör besorolása ezt a helyet nem nevezi meg, ezért maradt; a PR kommentje jelzi.
 - 2. szakasz: az 5:3 tükörfordítása után álló „fordítva …, mint 1:26-ban” és a 6. szakasz „fordított sorrendben” kitétele helyes; a *celem*+*demut* pár két verse is áll. `scope=TAHOT-teljes+TAGNT-teljes | forras=TAGNT_kivonat.tsv+TAHOT_kivonat.tsv | strong=H6754+H1823 | n=2 | ts=2026-12-23T17:09Z`
 - 3. szakasz, Metusélah: Henry Morris a *The Genesis Record* szerzőjeként megnevezett magyarázó; hogy hivatkozható hang-e a DT1244 (3) szerint, nem auditlelet.
-- 5. szakasz: angol szó a magyar szövegben („state-of-being”).
+
+## Javítókör (a 3. kapitány besorolása a #1490 kommentjében, 2026-12-23)
+
+| # | Tétel | Állapot |
+|---|---|---|
+| 1 | „meghala”: tízszer helyett nyolcszor | javítva a Peshatban, a Remezben és a Sodban; a Peshat kimondja, hogy Énokhnál és Nóénál hiányzik |
+| 2 | elavult számok | javítva: *laqach* 966 (4. és 7. szakasz), *hithalek* 1549 (7. szakasz) |
+| 3 | angol „state-of-being” (5. szakasz) | javítva: „állapotszerű” |
+| 4 | a döntésfájl hiányzó „érintett fájlok” oszlopa | pótolva |
+
+Lekérdezések:
+
+- `scope=range:1Móz 5 | forras=TAHOT_kivonat.tsv | strong=H4191 | n=8 | ts=2026-12-23T17:33Z` (5:5, 8, 11, 14, 17, 20, 27, 31)
+- `scope=range:1Móz 9:29 | forras=TAHOT_kivonat.tsv | strong=H4191 | n=1 | ts=2026-12-23T17:33Z` (Nóé halála)
+- `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H3947 | n=909 | ts=2026-12-23T17:33Z` (966 szó-előfordulás)
+- `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1980 | n=1349 | ts=2026-12-23T17:33Z` (1549 szó-előfordulás)
+- Az 1–4. tétel megfogalmazása: `manual`.

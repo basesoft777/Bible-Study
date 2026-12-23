@@ -4,7 +4,9 @@
 megnevezett, forrással igazolt képviselőket kapott; a „népszerű, nem
 akadémiai” megszorítás, valamint Westermann és Hamilton nem igazolt
 elutasítása kikerült; az Alkalmazás rész és a nevesített tanítók
-kikerültek.)*
+kikerültek. Javítókör: a „meghala” az 5. fejezetben nyolcszor áll, nem
+tízszer [Peshat, Remez, Sod]; a laqach és a hithalek előfordulásszáma a
+mai lekérdezésből; egy angol kifejezés magyarul.)*
 
 *Bővített PaRDeS-tanulmány — v2, 2026.09.04 (Teljes lexikai audit
 [protokoll 2/a-2/f] elvégezve, retroaktívan: mind a 7 kulcsszó BDB-
@@ -93,7 +95,7 @@ Műfaja **genealógia** (nemzetségtábla), amely a תּוֹלְדֹת *toledot*
 
 ### Peshat (Szó szerinti)
 
-A szakasz két, jól elkülöníthető egységből áll. A 4:25-26 lezárja a Kain-elbeszélést: Éva egy „másik magot" kap Ábel helyett — Séthet —, majd Séth fiánál, Énósnál kezdődik el nyilvánosan az Úr nevének segítségül hívása. Az 5. fejezet ezután egy tíz nemzedéket felölelő genealógia, szigorú formulával: *X élt Y évet, nemzette Z-t, élt még W évet, nemzett fiakat és leányokat, és élt összesen V évet, és meghala.* A formula tízszer ismétlődik — kivéve Énokh esetében (5:21-24), ahol a „meghala" zárómondat helyett az „Istennel járt" és „Isten elragadta" kifejezések állnak. A fejezet Lámekkel és fiával, Nóéval zárul, akinek nevét apja a földi fáradozástól/átoktól való megvigasztalódás reményével magyarázza (5:29), egyértelmű visszautalással az 1Móz 3:17-re.
+A szakasz két, jól elkülöníthető egységből áll. A 4:25-26 lezárja a Kain-elbeszélést: Éva egy „másik magot" kap Ábel helyett — Séthet —, majd Séth fiánál, Énósnál kezdődik el nyilvánosan az Úr nevének segítségül hívása. Az 5. fejezet ezután egy tíz nemzedéket felölelő genealógia, szigorú formulával: *X élt Y évet, nemzette Z-t, élt még W évet, nemzett fiakat és leányokat, és élt összesen V évet, és meghala.* A „meghala" zárómondat nyolcszor hangzik el (`scope=range:1Móz 5 | forras=TAHOT_kivonat.tsv | strong=H4191 | n=8 | ts=2026-12-23T17:33Z`); a tíz nemzedék közül Énokhnál (5:21-24) és Nóénál (5:32) hiányzik. Énokhnál helyette az „Istennel járt" és „Isten elragadta" kifejezések állnak; Nóé története itt még nem zárul le, halálát a 9:29 mondja el. A fejezet Lámekkel és fiával, Nóéval zárul, akinek nevét apja a földi fáradozástól/átoktól való megvigasztalódás reményével magyarázza (5:29), egyértelmű visszautalással az 1Móz 3:17-re.
 
 A szerző szándéka kettős: (1) igazolni a folytonosságot Ádámtól Nóéig — nincs megszakítás az emberiség történetében, még a bűn és a halál uralma alatt sem —, és (2) a formula kérlelhetetlen ismétlésével („és meghala") vizuálisan/retorikailag demonstrálni azt, amit Isten Ádámnak mondott (2:17, 3:19): a halál ténylegesen, nemzedékről nemzedékre bekövetkezik. Az egyetlen kivétel (Énokh) éppen ezáltal nyer különös súlyt: a halál uralma alól van kivétel, ha valaki „Istennel jár".
 
@@ -103,7 +105,7 @@ A *demut* és *celem* szavak 5:1,3-beli megjelenése szó szerint visszautal 1M�
 
 Az 5:24 „Istennel járt" (*hithalek et-ha-Elohim*) kifejezés ugyanazzal az igével (*halak*, Hitpael-alakban) tér vissza, mint amivel Isten a kertben „járt-kelt" (1Móz 3:8, *mithalek*) — a szótő azonos, bár más alany.
 
-A „meghala" formula tízszeri, kérlelhetetlen ismétlődése mintázatszerűen idézi fel az 1Móz 2:17 isteni figyelmeztetést („bizony meghalsz").
+A „meghala" formula nyolcszori, kérlelhetetlen ismétlődése mintázatszerűen idézi fel az 1Móz 2:17 isteni figyelmeztetést („bizony meghalsz").
 
 ### Drash (Keresés)
 
@@ -115,7 +117,7 @@ Negyedszer: Lámek Nóé-névadása (5:29) azt mutatja, hogy a Séth-vonal tudat
 
 ### Sod (Titok) *(tömör, fegyelmezett)*
 
-A halál refrénjének tíz ismétlődése és az egyetlen kivétel (Énokh) együtt egy spirituális igazságot hordoznak, amely a Peshat/Remez/Drash rétegekből ténylegesen levezethető: a halál törvénye nem Isten végső szava az emberről. Már itt, az őstörténetben megjelenik egy rés a halál zárt rendszerén — nem a törvény felfüggesztéseként, hanem egy másfajta valóság (Istennel járás) betöréseként. Ez a rés előlegezi meg azt, amit majd a feltámadás fog teljességre vinni: a halál nem az utolsó szó, ha valaki Istennel jár.
+A halál refrénjének nyolc ismétlődése és az egyetlen kivétel (Énokh) együtt egy spirituális igazságot hordoznak, amely a Peshat/Remez/Drash rétegekből ténylegesen levezethető: a halál törvénye nem Isten végső szava az emberről. Már itt, az őstörténetben megjelenik egy rés a halál zárt rendszerén — nem a törvény felfüggesztéseként, hanem egy másfajta valóság (Istennel járás) betöréseként. Ez a rés előlegezi meg azt, amit majd a feltámadás fog teljességre vinni: a halál nem az utolsó szó, ha valaki Istennel jár.
 
 ### ⚠️ Vitatott pontok
 
@@ -147,7 +149,7 @@ A halál refrénjének tíz ismétlődése és az egyetlen kivétel (Énokh) egy
 
 **Miért kapcsolódik:** ez a Zsidókhoz írt levél explicit teológiai kommentárja Énokh 1Móz 5:24-beli történetére — a szerző kifejezetten a *hit* kategóriájával magyarázza azt, amit a Genezis csak elbeszél. Énokh sorsa (halál nélküli „elvétetés") **tematikusan/tipológiailag** rokon Illés próféta későbbi történetével (2Kir 2:11) is — *ez a kapcsolat érdemes lenne egy önálló összevetésre — szólj, ha szeretnéd.*
 
-**Módszertani pontosítás (konkordancia-ellenőrzés után):** a לָקַח *laqach* (H3947) ige, amellyel 5:24 Isten cselekvését leírja, **967-szer** fordul elő az Ószövetségben — az egyik leggyakoribb héber ige, ezért önmagában **nem** alkalmas erős, lexikai konkordancia-alapú kapcsolat igazolására (szemben pl. a *tesuká* szóval, amely mindössze 3-szor fordul elő, és ezért erős, egyedi kapcsolatot igazol 1Móz 3:16 és 4:7 között). Az Énokh–Illés kapcsolat tehát elsősorban **motivikus/elbeszélés-szerkezeti** (mindkét esetben: halál nélküli, Isten általi „eltűnés"), nem pedig szigorú lexikai egyezés — 2Kir 2:11-ben egyébként elsődlegesen az עָלָה *alá* („felment") ige szerepel a forgószélben történő felvitelre, nem a *laqach*. A kapcsolat valódi, tartós lexikai kapcsa inkább a **הִתְהַלֵּךְ** *hithalek* („Istennel járt") ige, amely jóval ritkább ebben a specifikus, teológiai használatban (1Móz 5:22,24; 6:9; és csak elvétve máshol, pl. 1Móz 17:1, 24:40).
+**Módszertani pontosítás (konkordancia-ellenőrzés után):** a לָקַח *laqach* (H3947) ige, amellyel 5:24 Isten cselekvését leírja, **966-szor** fordul elő az Ószövetségben, 909 igehelyen (`scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H3947 | n=909 | ts=2026-12-23T17:33Z`; az `n` az igehelyek száma) — az egyik leggyakoribb héber ige, ezért önmagában **nem** alkalmas erős, lexikai konkordancia-alapú kapcsolat igazolására (szemben pl. a *tesuká* szóval, amely mindössze 3-szor fordul elő, és ezért erős, egyedi kapcsolatot igazol 1Móz 3:16 és 4:7 között). Az Énokh–Illés kapcsolat tehát elsősorban **motivikus/elbeszélés-szerkezeti** (mindkét esetben: halál nélküli, Isten általi „eltűnés"), nem pedig szigorú lexikai egyezés — 2Kir 2:11-ben egyébként elsődlegesen az עָלָה *alá* („felment") ige szerepel a forgószélben történő felvitelre, nem a *laqach*. A kapcsolat valódi, tartós lexikai kapcsa inkább a **הִתְהַלֵּךְ** *hithalek* („Istennel járt") ige, amely jóval ritkább ebben a specifikus, teológiai használatban (1Móz 5:22,24; 6:9; és csak elvétve máshol, pl. 1Móz 17:1, 24:40).
 
 **Összegzés:** a három kereszthivatkozás együtt azt mutatja, hogy a Séth-genealógia nem puszta lista, hanem tudatosan felépített teológiai bizonyítékanyag: az Isten-képmás továbbadása (törött, de nem megsemmisült formában), a halál egyetemes uralma, és e rend egyetlen, reményt hordozó kivétele — mindhárom szál az újszövetségi kánon önértelmezésében tovább árnyalódik.
 
@@ -155,7 +157,7 @@ A halál refrénjének tíz ismétlődése és az egyetlen kivétel (Énokh) egy
 
 ## 5. Rabbinikus és patrisztikus hangok
 
-**Rabbinikus hagyomány:** Énokh alakja már a Második Templom korában rendkívül termékeny spekuláció tárgya volt (1Hénokh apokrif irat, Jubileumok könyve), amelyek Énokhot mennyei titkok látnokává, az angyalokkal társalgó alakká teszik. A klasszikus rabbinikus irodalom (Genesis Rabbah 25:1) ezzel szemben ambivalensebb: egyes hagyományok szerint Énokh igaz ember volt, akit Isten korán „elvett", nehogy elbukjon; mások (pl. bizonyos midrási hangok) gyanakvóbbak, és Énokh igazságát ingatagnak, feltételesnek látják — a „הִתְהַלֵּךְ" (*hithalek*, tartós/ismétlődő járás) ige rabbinikus értelmezése szerint ez különbözik attól, ahogy Ábrahámról mondja a szöveg később („járj előttem", 1Móz 17:1, egyenes, nem reflexív igealak) — a nyelvi különbségre több midrás is épít, Énokh „state-of-being" jellegű, folyamatos Isten-közelségét emelve ki.
+**Rabbinikus hagyomány:** Énokh alakja már a Második Templom korában rendkívül termékeny spekuláció tárgya volt (1Hénokh apokrif irat, Jubileumok könyve), amelyek Énokhot mennyei titkok látnokává, az angyalokkal társalgó alakká teszik. A klasszikus rabbinikus irodalom (Genesis Rabbah 25:1) ezzel szemben ambivalensebb: egyes hagyományok szerint Énokh igaz ember volt, akit Isten korán „elvett", nehogy elbukjon; mások (pl. bizonyos midrási hangok) gyanakvóbbak, és Énokh igazságát ingatagnak, feltételesnek látják — a „הִתְהַלֵּךְ" (*hithalek*, tartós/ismétlődő járás) ige rabbinikus értelmezése szerint ez különbözik attól, ahogy Ábrahámról mondja a szöveg később („járj előttem", 1Móz 17:1, egyenes, nem reflexív igealak) — a nyelvi különbségre több midrás is épít, Énokh állapotszerű, folyamatos Isten-közelségét emelve ki.
 
 **Patrisztikus hagyomány:** az egyházatyák (pl. Irenaeus, *Adversus Haereses* IV.16) Énokh és később Illés történetét együtt idézik a testi feltámadás/elragadtatás lehetőségének bizonyítékaként, és tipológiailag Krisztus mennybemenetelének előképeként kezelik. Tertullianus (*De Anima* 50) hasonlóképpen Énokhot és Illést két „tanúként" állítja be, akik a halál nélküli átmenet lehetőségét demonstrálják — ez a hagyomány közvetlenül táplálja a Zsid 11:5 értelmezését a keresztény hagyományban.
 
@@ -189,9 +191,11 @@ Lásd a 3. pont ⚠️ alpontjait.
 | תּוֹלְדֹת (H8435) | ✅ | igen → H3205 (*jálad*, "szülni") | 39 | nincs önálló | nem releváns | triviális, megerősítve |
 | דְּמוּת (H1823) | ✅ | igen → H1819 (*dámáh*, "hasonlítani") | 25 | ✅ 2/f lelet, l. lent | nem releváns | triviális, megerősítve |
 | צֶלֶם (H6754) | ✅ | nincs (bizonytalan eredetű) | 17 | ✅ 2/f lelet, l. lent | nem releváns | megerősítve |
-| הִתְהַלֵּךְ (H1980) | ✅ | nincs (primitív gyök) | 1548 | nincs önálló | nem releváns | megerősítve, nincs eltérés |
-| לָקַח (H3947) | ✅ | nincs (primitív gyök) | 965 | nincs önálló | nem releváns | megerősítve, nincs eltérés |
+| הִתְהַלֵּךְ (H1980) | ✅ | nincs (primitív gyök) | 1549 | nincs önálló | nem releváns | megerősítve, nincs eltérés |
+| לָקַח (H3947) | ✅ | nincs (primitív gyök) | 966 | nincs önálló | nem releváns | megerősítve, nincs eltérés |
 | נֹחַ / יְנַחֲמֵנוּ (H5146+H5162) | ✅ | H5146 ← H5118 ("nyugalom") — BDB az 5:29 névmagyarázatot "hagyományos etimológiaként" jelöli, nem tényleges közös gyökként | 46 / 108 | nincs önálló ezen felül | nem releváns | megerősítve, study szójáték-megfogalmazása pontos |
+
+*A H1980 és a H3947 száma a 2026-12-23-i lekérdezésből, szó-előfordulásban (az `n` az igehelyek száma): `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1980 | n=1349 | ts=2026-12-23T17:33Z`; `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H3947 | n=909 | ts=2026-12-23T17:33Z`.*
 
 **2/f — Rögzült szópár együttes-előfordulás ellenőrzése:** a צֶלֶם (H6754) és דְּמוּת (H1823) szavak teljes körű ellenőrzése (`TAHOT_kivonat.tsv`) megerősítette: a pár **kizárólag 2 igehelyen** fordul elő együtt a teljes Ószövetségben — **1Móz 1:26 és 1Móz 5:3**. Ez konkordancia-alapon igazolja, hogy 5:3 tudatos, kizárólagos visszautalás 1:26-ra.
 
