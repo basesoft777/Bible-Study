@@ -27,7 +27,7 @@ Modell: `claude-opus-5-6` (gazda, felhő; a kért modell Opus 5.6, egyezik)
 - **Érv és Sod:** egyik Sod, Drash vagy vitatott pont sem hivatkozik a törölt részre, tehát egy sem dőlt meg. A hivatkozás fordított irányú volt: a tanítói szöveg hivatkozott a Sodra és a Drashra.
 - **„Lásd …” hivatkozás:** a törölt részre egyik sem mutat. A 6. szakasz „Vitatott pontok jelzése” sora mindhárom helyen a 3. szakasz meglévő ⚠️ pontjára mutat.
 - **Önellenőrző sorok:** a „nevesített képviselők” ott a vitatott pontok tudósait jelenti, ezért maradt.
-- **A tanulmány-regiszter** hivatkozás-sora 1678-ról 1657-ra csökkent, a törölt részek igehelyeivel (`manual`, az `eszkozok/tanulmany_regiszter.py` kimenete a törlés előtt és után).
+- **A tanulmány-regiszter** hivatkozás-sora 1678-ról 1657-re csökkent, a törölt részek igehelyeivel (`manual`, az `eszkozok/tanulmany_regiszter.py` kimenete a törlés előtt és után).
 - **Keresés a verziósorokon kívül:** a tanítói lista nevei, az „Alkalmazás és tanítványság” és a „képviselő nem azonosítva”: 0 találat (`manual`, szkriptes keresés).
 
 ## Észrevett, nem javított (a TZ1 listájára)
