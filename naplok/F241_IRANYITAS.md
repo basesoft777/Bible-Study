@@ -590,7 +590,7 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Bekerült** (a Tervező bontása), mind a kiadás előtt:
   1. KI22.16: általános szabály az L12-BETUCSERE és a BDB-VERSHIV okra a teljes BDB-n; a KI24.1 előtt;
   2. KI22.17: a nyolc lapfüggő ok mérője minden generálható lapra; a KI24.3 előtt. A nem generálható lap név és ok szerint kimarad a mérésből;
-  3. KI22.18: a K-INDOK ítélete a `jeloltek.tsv` minden elutasított sorára; a KI16.7 előtt.
+  3. KI22.18: a K-INDOK ítélete a `jeloltek.tsv` minden elutasított sorára; a KI16.7 előtt. (Módosítja: D73.)
 
   A THAYER-OCR a KI23.14-ben, a PROZA-TENY a KI16.8-ban zárul; a lefedett okok hatókörét a KI24.2 írja `teljes`-re.
 - **A Thayer-jelző szabálya** (a kapitány megfogalmazása a szerkesztő szava alapján; a D62 „pótlás nincs” pontját a kiesett Thayer-elemekre ennyiben módosítja):
@@ -686,3 +686,8 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Döntés** (szó szerint: „Az új cikkirási tervet elvettem. A cikkes küszöbb fölötti mituvimok mivel amúgy is már külünböző megkezdett állapotban léteznek a régi utún mennek”). A KU22 (KU22.1, KU22.2) elvetve; a küszöb fölötti motívumok (`adat/lap_kuszob.tsv`: ALVIL-001, ANTROP-001, HAMART-001, ISTENTISZT-001, TEREMT-001, TEREMT-002) a meglévő cikkírási menet szerint mennek tovább.
 - **Felülírja** a D38-nak azt a részét, amely az ANTROP-001-et az áttervezéshez kötötte, és a D64 KU22-sorait. A kiadás utáni sorrend nem változik, új cikkmunka most nem indul.
 - **NYITOTT, a szerkesztőnél:** a D35 „Igen, nulláról” szava az ANTROP-001-re él-e még, vagy a megkezdett állapotából folytatódik.
+
+### D73 — a KI22.18 a Károli-háló soraira szűkül, a funkciójuk szerint (a szerkesztő, 2026-12-23)
+- **Döntés** (szó szerint; a 631 sor újraolvasására: „ez olyan mintha újra irnánk a kutatást, nem tartom jónak”; „Akkor ez csak a károli layer kiegészitése volt”; „De vegyük fel a feladatba ennek e tisztázását, de a funkciója szerint”).
+- **Tartalom:** a korábbi kutatói döntések és elutasítások nem ítélendők újra. A Károli-szó háló összesítő sorai a teljességi ellenőrzés háttere: hol áll még a Károliban a motívum magyar szava, miközben a motívum saját héber vagy görög szava nem áll ott. A mondatuk csak ezt mondhatja; azt, hogy melyik szót fordítja a Károli, nem. Az új mondatmintát a szerkesztő hagyja jóvá, a beírás a KI16.7-é.
+- **Érinti:** KI22.18, KI16.7. A K-INDOK négy ismert sora (`adat/jeloltek.tsv` 660, 661, 693, 927) változatlanul a KI16.7 dolga.
