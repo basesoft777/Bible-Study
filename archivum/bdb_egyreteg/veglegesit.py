@@ -523,6 +523,26 @@ def kezi_helyek():
     return _KEZI
 
 
+_KONYV_TORZ = (('Chron', 'Chr'), ('Paslm', 'Psalm'))     # a forrás rövidítés-változatai, a kapu nem ismeri őket könyvnek
+
+
+def veszit(regi, uj):
+    """Igaz, ha a cserében egy szám, könyvnév vagy szó csak kiesik (nincs helyette más): az ilyen csere igazolással sem
+    mehet be. A puszta írásjel, a „[…]” jel, az összeírás és a szétírás nem veszteség."""
+    for a_, b_ in _KONYV_TORZ:
+        regi, uj = regi.replace(a_, b_), uj.replace(a_, b_)
+    regi, uj = regi.replace(POT, ' '), uj.replace(POT, ' ')
+
+    def fogy(f):
+        r, u = collections.Counter(f(regi)), collections.Counter(f(uj))
+        return sum((r - u).values()) > sum((u - r).values())
+    if fogy(AT.szamok) or fogy(lambda t: [x for x in AT.szavak(t) if x.startswith('könyv:')]):
+        return True
+    if not AT._TORZ_ATIRAS.search(regi) and fogy(AT.szavak):
+        return True
+    return fogy(AT.mssh) and fogy(lambda t: ''.join(AT.mssh(t)))
+
+
 def git(ref, p):
     return subprocess.run(['git', '-C', GY, 'show', ref + ':' + p], capture_output=True, check=True).stdout.decode('utf-8')
 
@@ -1012,6 +1032,7 @@ def lista():
 
     # magyar jelek ki (a kivételek párja)
     magyar_ki, magyar_nincs, mar = [], [], set()
+    magyar_nyers = []
     for a, ok in kivetel.items():
         r = regi_np[a]
         c = (r['tabla'], r['kulcs'])
@@ -1045,12 +1066,21 @@ def lista():
                 jeloltek.append((elott.start(1), i + 3, t[elott.start(1):i].rstrip()))
             if utan:
                 jeloltek.append((i, i + 3 + utan.end(), t[i + 3:i + 3 + utan.end()].lstrip()))
+            jo_ = False
             for rs_, re2, uj_ in jeloltek:
                 if len(uj_) >= 2 and ''.join(uj_.split()) in q_:
                     if rs_ == i and t[i - 1:i] == ' ':
                         rs_, uj_ = i - 1, ' ' + uj_
                     rs, re_, uj = rs_, re2, uj_
+                    jo_ = True
                     break
+            if not jo_:
+                # a kapu a törlést csak a teljes új alakot adó idézettel fogadja el; magyar szöveghez ilyen nincs:
+                # a jel a magyarban marad (nyers), a hely név szerint nyitva
+                st_ = c[1].split('|')[0].split('=')[1]
+                magyar_nyers.append([st_, d[1].split('jelentes_szam=')[1].split('|')[0], t[max(i - 40, 0):i + 3],
+                                     t[max(i - 40, 0):i].rstrip(), a, ok])
+                continue
             magyar_ki.append((d, rs, re_, uj, a, ok, t[max(i - 50, 0):i + 40]))
     for d, rs, re_, uj, a, ok, idez in magyar_ki:
         atvitt.setdefault(d, []).append((rs, re_, uj, dict(azon='jel:' + a, tanuk='', ig='', magyar_jel=ok)))
@@ -1218,6 +1248,30 @@ def lista():
             athelyezve += 1
     print('jel áthelyezve:', athelyezve, 'nem illeszkedik:', athelyezetlen)
 
+    # a csak törlő csere (szám, könyvnév vagy szó csak kiesik) igazolással sem megy be: a nyers alak marad
+    torles = []
+    for c, lista_ in vegso.items():
+        t = nyers[c][MEZO[c[0]]]
+        marad_ = []
+        for x in lista_:
+            rs, re_, uj, meta = x
+            regi = t[rs:re_]
+            idezes = c[0] == HU and any(m_.start() < re_ and rs < m_.end() for m_ in re.finditer(r'\[BDB:[^\]]*\]', t))
+            if idezes or (veszit(regi, uj) and not (c[0] == EN and uj.count(POT) > regi.count(POT))):
+                a_ = meta['azon']
+                torles.append([a_, c[0], c[1], regi, uj, 'idezes' if idezes else 'torles'])
+                for b_ in [a_] + list(meta.get('osszevont', [])):
+                    b_ = b_.split(':', 1)[-1] if b_.startswith('jel:') else b_
+                    if b_ in regi_np:
+                        ok_miert[b_] = ('a „[BDB: …]” megjegyzés a forrás alakját idézi: nem javítható' if idezes
+                                        else 'csak törlő csere: a nyers alak marad')
+                        dontes[b_] = None
+                continue
+            marad_.append(x)
+        vegso[c] = marad_
+    print('csak törlő csere, nyers marad:', len(torles), 'ebből angol', sum(1 for x in torles if x[1] == EN),
+          '[BDB:] idézetben:', sum(1 for x in torles if x[5] == 'idezes'))
+
     # a jel mellett mást is változtató csere: a másik rész csak saját igazolással marad
     bontott = collections.Counter()
     for c, lista_ in vegso.items():
@@ -1236,11 +1290,11 @@ def lista():
             ok = b_ok(ok_norm(r_['ok']) if r_ else 'hivatkozas', regi, mid)
             if mid == regi:
                 continue
-            kell = AT.ok_osztaly(ok) in AT.IGAZOLANDO or AT.idegen_valtozas(regi, mid, ok)
+            kell = AT.ok_osztaly(ok) in AT.IGAZOLANDO or AT.idegen_valtozas(regi, mid, ok) or veszit(regi, mid)
             if kell:
                 ket_ = [y for y in r_['tanuk'].split(' ;; ') if y.startswith(('TAHOT::', 'SEFARIA_BDB::'))] if r_ else []
                 tet = ket_ + fed(idezo, st, regi, mid, t[max(rs - 80, 0):re_ + 80])
-                if hianyzik(tet, regi, mid, t) is not None:
+                if veszit(regi, mid) or hianyzik(tet, regi, mid, t) is not None:
                     if AT.csak_jelet_ir(regi, jo):
                         lista_[n_] = (rs, re_, jo, meta)
                         bontott['nyers, a jellel'] += 1
@@ -1393,7 +1447,7 @@ def lista():
         json.dump({'vegso': [[c[0], c[1], l] for c, l in sorted(vegso.items())], 'ok_miert': ok_miert,
                    'kivetel': kivetel, 'magyar_ki': [[x[0][1], x[4], x[5], x[6]] for x in magyar_ki],
                    'magyar_nincs': magyar_nincs, 'harmadik': harmadik, 'elbukott': elbukott, 'javasolt': javasolt,
-                   'rontott': sorted(rontott_mind), 'forced': forced, 'dontes': dontes}, f, ensure_ascii=False)
+                   'magyar_nyers': magyar_nyers, 'torles': torles, 'rontott': sorted(rontott_mind), 'forced': forced, 'dontes': dontes}, f, ensure_ascii=False)
     print('változás:', len(valtozasok), dict(collections.Counter(x[0] for x in valtozasok)), 'kísérő:', len(kisero),
           dict(collections.Counter(x[2] for x in kisero)))
     print('pár-pótlás, amely nem illeszthető:', len(par_kimaradt))
@@ -1944,6 +1998,10 @@ def listak(gyoker, A_, regi_np, nyers, veg, sorok, ell, jel, atolv):
         nyitott.append([nyelv, k['strong'], sz, mai_alak, r['uj'], r['ok'], miert, a,
                         jav[0] if jav else '', jav[1] if jav else ''])
         tilt.append([r['tabla'], r['kulcs'], MEZO[r['tabla']], r['regi'], r['uj'], miert, forras, a])
+    for st_, jsz, mai_, elv, a_, ok_ in A_.get('magyar_nyers', []):
+        nyitott.append(['magyar', st_, jsz.replace('sz', ''), mai_, elv, 'hivatkozas',
+                        'a jelkivétel magyar oldala: a törlésnek nincs saját idézete, a jel marad (%s)' % ok_, a_,
+                        '', ''])
     # ahol a nyitott helyet más (két tanús, pár-, jel-) csere is érinti, a `mai_alak` a mai szakasz
     mai_hely = nyers_hely(regi_np, nyers)
     intervallum = {(t_, k_): l for t_, k_, l in A_['vegso']}
@@ -2033,14 +2091,33 @@ def listak(gyoker, A_, regi_np, nyers, veg, sorok, ell, jel, atolv):
             if not m['azon'].startswith('jel:'):
                 continue
             t, mai = nyers[(c_t, c_k)][MEZO[c_t]], veg[(c_t, c_k)][MEZO[c_t]]
-            z, uj2 = re_, uj
-            while mai.count(uj2) > 1:
-                m2 = re.compile(r'\s*\S+').match(t, z)
-                if not m2:
-                    break
-                z, uj2 = m2.end(), uj2 + m2[0]
-            tilt.append([c_t, c_k, MEZO[c_t], uj2, t[rs:z], 'jel kivétel (a magyar oldal): ' + m['magyar_jel'],
+            j_ = t.find(POT, rs)
+            q = max(t.rfind(' ', 0, max(j_ - 1, 0)) + 1, 0)
+            while q and mai.count(t[q:j_].rstrip()) > 1:
+                q = t.rfind(' ', 0, q - 1) + 1
+            elott = t[q:j_].rstrip()
+            tilt.append([c_t, c_k, MEZO[c_t], elott, elott + ' ' + POT, 'jel kivétel (a magyar oldal): ' + m['magyar_jel'],
                          'jel_igen_eset.tsv'])
+    # a kapu a nyers és a végső szöveg nettó eltérését méri: ahol a helyen két tanús harmadik alak áll, amely a
+    # tiltott változás egy részét is elvégzi, a listasor nem mérhető; az ilyen sor lekerül, név szerint feljegyezve
+    harmas = [(t_, k_, rs, re_) for t_, k_, l in A_['vegso'] for rs, re_, _u, m in l if m.get('tanuk')]
+    marad_, lekerul = [], []
+    for x in tilt:
+        t, mai = nyers[(x[0], x[1])][x[2]], veg[(x[0], x[1])][x[2]]
+        hh = AT.tilto_el(dict(zip(AT.TILTO_OSZLOPOK, x)), t, mai)
+        if hh is None:
+            raise SystemExit('HIBA: tiltólista: a `regi` nem áll a nyersben: %s' % x)
+        kezd = [m_.start() for m_ in re.finditer(re.escape(x[3]), t)]
+        if hh and any((t_, k_) == (x[0], x[1]) and rs < p_ + len(x[3]) and p_ < re_
+                      for t_, k_, rs, re_ in harmas for p_ in kezd):
+            lekerul.append([x[1].split('|')[0].split('=')[-1] if x[0] == EN else x[1].split('|')[1].split('=')[1],
+                            'angol' if x[0] == EN else 'magyar', x[3], x[4], x[5]])
+        else:
+            marad_.append(x)
+    tilt = marad_
+    ki_tsv(gyoker, 'listak/tilto_lekerult.tsv', 'A tiltólistáról lekerült sorok: a helyen két tanús harmadik alak áll '
+           '(F241-KI23.9).', ['strong', 'nyelv', 'tiltott_regi', 'tiltott_uj', 'ok'], lekerul)
+    print('tiltólistáról lekerült (harmadik alak áll a helyen):', len(lekerul), [(y[0], y[1]) for y in lekerul])
     ki_tsv(gyoker, 'elutasitott_cserek.tsv', 'Tiltólista (F241-KI23.9): elvetett cserék; egy sem lehet élő naplósor.',
            ['tabla', 'kulcs', 'mezo', 'regi', 'uj', 'ok', 'forras'], tilt)
     tiltott = {tuple(x[:5]) for x in tilt}
