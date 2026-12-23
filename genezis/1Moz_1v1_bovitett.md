@@ -2,7 +2,9 @@
 
 *v7 — 2026-12-23 (F75, 4. menet: az *ét* tárgyjelölő Strong-száma H0853; a *bará* igéről szóló állítás igetörzsre szűkítve, a
 semmiből teremtés a Drashban és az idő kezdete a Sodban feltételes alakban [DT1241]; a szerzőségre mutató csonka ⚠️-hivatkozás
-törölve; az „Alkalmazás és tanítványság” rész a nevesített tanítókkal együtt kikerült.)*
+törölve; az „Alkalmazás és tanítványság” rész a nevesített tanítókkal együtt kikerült. Az ellenőrzés után: a Peshat az
+önálló főmondatot olvasatként jelöli; a *bará* számai a 2Sám 12:17-tel kiegészítve; Ibn Ezra érvének igehelyei megnevezve; a
+Zsid 11:3 görög átírása a tagadószóval.)*
 
 *v6 — 2026.09.04 (Retroaktív 2/f-audit [protokoll v5] elvégezve: a
 study szövegében ténylegesen együtt szereplő הַשָּׁמַיִם/הָאָרֶץ merizmus
@@ -68,7 +70,7 @@ kiegészítő idézetként felvéve a Remez-rétegbe.)*
 
 **Károli-fordítás:** "Kezdetben teremté Isten az eget és a földet."
 
-**⚠️ Megjegyzés a בָּרָא (*bará*) igéről:** az ige alapigetörzsben (Qal, 38 előfordulás) mindig Isten cselekvését írja le, és az 1Móz 1:1 ezt az alakot használja. Ez teológiai súlyt hordoz: a „teremtés” itt más, mint az emberi „készítés” vagy „formálás” (vö. יָצַר, *jácar*, 2:7). Egy másik igetörzsben (Piél) ugyanez az ige emberi munkát jelöl: erdőt irtani (Józs 17:15, 17:18), útjelzőt vésni (Ez 21:19), karddal vagdalni (Ez 23:47). 【NAPLO: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1254 | n=47 | ts=2026-12-23T15:21Z (47 igehely, 55 szó); igetörzsek: scope=Macula_heber-teljes | forras=Macula_heber_*.tsv | strong=H1254 | n=54 | ts=2026-12-23T15:24Z; a cselekvő: BDB H1254 és manual】
+**⚠️ Megjegyzés a בָּרָא (*bará*) igéről:** az ige alapigetörzsben (Qal, 38 előfordulás) mindig Isten cselekvését írja le, és az 1Móz 1:1 ezt az alakot használja. Ez teológiai súlyt hordoz: a „teremtés” itt más, mint az emberi „készítés” vagy „formálás” (vö. יָצַר, *jácar*, 2:7). Egy másik igetörzsben (Piél) ugyanez az ige emberi munkát jelöl: erdőt irtani (Józs 17:15, 17:18), útjelzőt vésni (Ez 21:19), karddal vagdalni (Ez 23:47). 【NAPLO: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1254 | n=47 | ts=2026-12-23T15:21Z (47 igehely, 55 szó); igetörzsek: scope=Macula_heber-teljes | forras=Macula_heber_*.tsv | strong=H1254 | n=54 | ts=2026-12-23T15:24Z; a két szám különbsége a 2Sám 12:17 „evék” igéje, amelyet a TAHOT H1254, a Macula H1262 alá sorol; a cselekvő: BDB H1254 és manual】
 
 *📚 Lexikai teljesség-ellenőrzés:* mind az 5 tartalmi szó teljes BDB-szócikke (nem csak a rövid TBESH-kivonat) átnézve, Origin-lánc követve. Négynél (*bereshít, elohím, hasamájim, haárec*) a fenti értelmezés a szócikk elsődleges, a versben ténylegesen releváns jelentésárnyalatára épül, eltérő vagy elhallgatott alternatíva nélkül. A *bará* igéről l. a Drash-szakasz „Vitatott pont (2)” lexikai adalékát lent.
 
@@ -77,7 +79,7 @@ kiegészítő idézetként felvéve a Remez-rétegbe.)*
 ## 3. PaRDeS keretrendszer
 
 ### Peshat (Szó szerinti)
-A mondat kijelenti: Isten (*elohím*), minden más létezőt megelőzően, megteremtette (*bará*) "az egeket és a földet" — egy héber **merizmus**, ami két ellentétes végpont (ég + föld) megnevezésével az egész mindenséget, a teljességet jelöli. A vers grammatikailag önálló, teljes tézismondatként áll a teremtéselbeszélés élén, mielőtt a szöveg rátérne a kezdeti állapot leírására (1:2) és a hat nap részletezésére.
+A mondat kijelenti: Isten (*elohím*) megteremtette (*bará*) "az egeket és a földet" — egy héber **merizmus**, ami két ellentétes végpont (ég + föld) megnevezésével az egész mindenséget, a teljességet jelöli. A tanulmány a verset önálló, teljes tézismondatként olvassa (lásd ⚠️ 1), amely a teremtéselbeszélés élén áll, mielőtt a szöveg rátérne a kezdeti állapot leírására (1:2) és a hat nap részletezésére.
 
 ### Remez (Utalás)
 *Milyen máshonnan ismert bibliai mintázatra utal ez a szöveg?* A "kezdetben" (*bereshít*) szó szó szerint visszaköszön János evangéliumának nyitányában (Ján 1:1: "Kezdetben vala az Íge"), amely tudatosan felidézi a Genezis első szavát, hogy Krisztust a teremtés cselekvőjeként azonosítsa.
@@ -94,7 +96,7 @@ A mondat kijelenti: Isten (*elohím*), minden más létezőt megelőzően, megte
 ⚠️ **Vitatott pont (2): creatio ex nihilo.** Tanítja-e a vers a semmiből való teremtést, vagy csupán a már meglévő káosz rendezéséről szól?
 - **Jon D. Levenson** (zsidó bibliatudós, *Creation and the Persistence of Evil*) amellett érvel, hogy Gen 1:1 önmagában nem feltétlenül állítja a semmiből teremtést — a hangsúly inkább a rend kialakításán van, hasonlóan más ókori közel-keleti teremtéselbeszélésekhez.
 - A patrisztikus és a legtöbb hagyományos keresztény olvasat (pl. **Órigenész**, majd a 2Makk 7:28-ra és Zsid 11:3-ra támaszkodó későbbi teológia) a *creatio ex nihilo*-t vallja: Isten előzetesen létező anyag nélkül alkotta meg a mindenséget.
-- **📚 Új lexikai adalék a vitához (teljes BDB-szócikk alapján):** a *bará* gyök sémi rokonai (arab: "vágással formázni, kifaragni — nádtollat hegyezni, nyílvesszőt formázni"; föníciai: "vésnök, metsző mesterség") önmagukban **formálásra, alakításra** utalnak — ez elsőre Levenson olvasatát támasztaná alá. **A használat viszont Isten cselekvését emeli ki:** Qal alakban az igének mindig Isten az alanya. Ez azt mutatja meg, *ki* teremt, és nem azt, hogy *miből*: ugyanez az ige áll az 1Móz 1:27-ben az emberről, akit a 2:7 szerint Isten a föld porából formált. **Ibn Ezra** ezért tagadja, hogy a *bará* önmagában semmiből teremtést jelentene ([kommentár az 1Móz 1:1-hez](https://www.sefaria.org/Ibn_Ezra_on_Genesis.1.1)); **Ramban** szerint viszont a hébernek erre nincs más szava ([kommentár az 1Móz 1:1-hez](https://www.sefaria.org/Ramban_on_Genesis.1.1)). Ha a vers önálló főmondat (⚠️ 1), és az „ég és föld” a teljes mindenséget jelöli (Peshat), akkor a semmiből teremtés következik belőle; az ige ezt megengedi, de egymaga nem bizonyítja.
+- **📚 Új lexikai adalék a vitához (teljes BDB-szócikk alapján):** a *bará* gyök sémi rokonai (arab: "vágással formázni, kifaragni — nádtollat hegyezni, nyílvesszőt formázni"; föníciai: "vésnök, metsző mesterség") önmagukban **formálásra, alakításra** utalnak — ez elsőre Levenson olvasatát támasztaná alá. **A használat viszont Isten cselekvését emeli ki:** Qal alakban az igének mindig Isten az alanya. Ez azt mutatja meg, *ki* teremt, és nem azt, hogy *miből*: ugyanez az ige áll az 1Móz 1:27-ben az emberről, akit a 2:7 szerint Isten a föld porából formált. **Ibn Ezra** az 1:21 és az 1:27 alapján tagadja, hogy a *bará* önmagában semmiből teremtést jelentene ([kommentár az 1Móz 1:1-hez](https://www.sefaria.org/Ibn_Ezra_on_Genesis.1.1)); **Ramban** szerint viszont a hébernek erre nincs más szava ([kommentár az 1Móz 1:1-hez](https://www.sefaria.org/Ramban_on_Genesis.1.1)). Ha a vers önálló főmondat (⚠️ 1), és az „ég és föld” a teljes mindenséget jelöli (Peshat), akkor a semmiből teremtés következik belőle; az ige ezt megengedi, de egymaga nem bizonyítja.
 
 ### Sod (Titok)
 Ha a vers mindennek a kezdetéről szól (lásd ⚠️ 1 és 2), akkor a „kezdetben” nemcsak időbeli kezdőpont, hanem az idő kezdete is: az ég és a föld a teremtett totalitás (Peshat), és ennek az idő is része. Így érti Augustinus is, aki szerint Isten nem *időben*, hanem az idővel *együtt* teremtett (5. pont).
@@ -124,7 +126,7 @@ Ha a vers mindennek a kezdetéről szól (lásd ⚠️ 1 és 2), akkor a „kezd
 **Drash** — [Isten szava/akarata elegendő a teremtéshez]
 
 > 🔗 ⇒ **Zsid 11:3** *(beteljesedés)*
-> *"Hit által értjük meg, hogy a világ Isten beszéde által teremtetett, hogy a mi látható, a láthatatlanból állott elő."* **(kulcsszó: a láthatatlanból — görögül *ex phainoménon*, szó szerint "nem a láthatóból")**
+> *"Hit által értjük meg, hogy a világ Isten beszéde által teremtetett, hogy a mi látható, a láthatatlanból állott elő."* **(kulcsszó: a láthatatlanból — görögül *mé ek phainomenón*, szó szerint "nem a láthatóból")**
 > A levél szerzője a teremtést Isten beszédéhez köti, és azt mondja, hogy a látható nem láthatóból állt elő; a hagyományos olvasat ebben a semmiből teremtés újszövetségi tanúját látja.
 
 **Sod** — [a teremtés Krisztusban nyer mélyebb, célra irányuló értelmet]

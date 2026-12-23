@@ -47,11 +47,21 @@ A kihagyás érvet és Sod-állítást nem döntött meg: a Sod sem a tanítói 
 | a *bará* minden előfordulása (47 igehely, 55 szó) | `scope=TAHOT-teljes \| forras=TAHOT_kivonat.tsv \| strong=H1254 \| n=47 \| ts=2026-12-23T15:21Z` |
 | a *bará* igetörzsei: Qal 38, Nifal 10, Piél 5, Hifil 1 | `scope=Macula_heber-teljes \| forras=Macula_heber_*.tsv (strong, morf oszlop) \| strong=H1254 \| n=54 \| ts=2026-12-23T15:24Z` (saját olvasó szkript) |
 
+A TAHOT 55 és a Macula 54 szavának különbsége a 2Sám 12:17 „evék” igéje: a TAHOT H1254, a Macula H1262 alá sorolja (`scope=range:2Sám 12:17 | forras=TAHOT_kivonat.tsv | strong=H1254 | n=1 | ts=2026-12-23T16:14Z`). Ez az „enni” ige, a Qal-állítást nem érinti.
+
 A Piél öt helye: Józs 17:15, 17:18; Ez 21:19 (kétszer); 23:47. A cselekvő megállapítása `manual`, a T0 és a BDB nyomán.
+
+## Javítókör (az ellenőr 1. köre után, a kapitány döntése, 2026-12-23)
+
+1. **Peshat:** a „grammatikailag önálló” helyett „a tanulmány … olvassa (lásd ⚠️ 1)”; a „minden más létezőt megelőzően” kikerült, mert a Drashban és a Sodban ez feltétel.
+2. **2. pont, a *bará* NAPLO-blokkja:** a TAHOT és a Macula számának különbsége megnevezve (2Sám 12:17).
+3. **4. pont, Zsid 11:3:** *ex phainoménon* helyett *mé ek phainomenón*; a tagadószó hiányzott. `scope=range:Zsid 11:3 | forras=TAGNT_kivonat.tsv | strong=G3361 | n=1 | ts=2026-12-23T16:14Z`; `scope=range:Zsid 11:3 | forras=TAGNT_kivonat.tsv | strong=G5316 | n=1 | ts=2026-12-23T16:14Z`.
+4. **Drash ⚠️ 2:** „Ibn Ezra ezért tagadja” helyett „az 1:21 és az 1:27 alapján tagadja”, a T0 képviselő-táblája szerint.
+
+Az ellenőr jelentése: `naplok/ELLENOR_F75_04.md`.
 
 ## Észrevett, nem javított
 
-- 4. pont, Zsid 11:3: a kulcsszó átírása (*ex phainoménon*) mellett „nem a láthatóból” áll, de az átírásból a tagadószó hiányzik.
 - 2. pont: az אֵת (*ét*) jelentése „jelöletlen tárgyeset-jelölő partikula”; a „jelöletlen” itt félreérthető.
 - 6. pont: az *elohím* többes alakjának két olvasata („majestic plural”, trinitárius) képviselő nélkül áll; az audit nem jelölte.
 - Két nullázatlan Strong-szám (H430, H776) a nem érintett sorokon marad (terv, 2. pont).
