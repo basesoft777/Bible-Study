@@ -30,6 +30,10 @@ leképezéssel a tag rokon alakja is számít, pl. a főnév melléknévi alakja
 végén pedig a versben álló egyes Strongok szerepelnek (`[a versben: …]`): a más lexémás és a
 csak egyik tagot hordozó találat így lexémánként csoportosítható (`sablonok/9_…` v1, 2. szabály).
 
+A Károli-háló találatait --ki mellett a közös besoroló (`eszkozok/karoli_halo/besorolo.py`, F241 KU23.1; D74)
+sorolja be, a <ki>_karoli_{besorolas,rokon,hianyzo_szavak,nem_fogott}.tsv fájlokba; ismeretlen vagy be nem sorolt
+találatnál a futás hibával áll meg. A besorolás háttér, nem motívum-igazolás.
+
 Használat:
     python eszkozok/teljesseg_meres.py ID [--karoli-szavak sír,pokol,...] [--ki naplok/F123_teljesseg_ID]
     python eszkozok/teljesseg_meres.py ID --kollokacio [--rokon G4151=G4152,G5590=G5591] [...]
@@ -236,6 +240,18 @@ def kulcs(vers):
         return ('~', 0, 0)
 
 
+def karoli_besorolas(mid, strongok, lemmak, halok, e_versek, j_versek, ki, ad=None):
+    """A Károli-háló találatai a közös besorolóval; a négy lista a <ki>_karoli_*.tsv fájlokba. → összegző sor."""
+    sys.path.insert(0, os.path.join(GYOKER, 'eszkozok', 'karoli_halo'))
+    import besorolo as B
+    talalatok = {v: (alakok, allapot(v, e_versek, j_versek), v in halok['strong'])
+                 for v, alakok in halok['karoli'].items()}
+    eredmeny = B.besorol(mid, strongok, lemmak, talalatok, set().union(*[set(t) for t in halok.values()]),
+                         B.ismert_helyek(e_versek, j_versek), ad)
+    B.ir(eredmeny, ki + '_karoli', mid, strongok, lemmak, ts())
+    return B.osszegzes(eredmeny)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[1])
     ap.add_argument('id')
@@ -326,6 +342,8 @@ def main():
             for s in sorok:
                 f.write('\t'.join(s) + '\n')
         print('írva: %s.tsv (%d sor)' % (a.ki, len(sorok)))
+        if lemmak:
+            print(karoli_besorolas(mid, strongok, lemmak, halok, e_versek, j_versek, ki))
 
 
 if __name__ == '__main__':

@@ -154,7 +154,7 @@ class Adat:
         return ('b', '%s magyar jelentése: „%s” (%s)' % ((strong,) + b)) if b else None
 
     def nev(self, s):
-        """„φθορά (phthora) G5356”"""
+        """lemma (gépi átírás) Strong-szám"""
         l = self.lemma.get(s, '')
         return '%s (%s) %s' % (l, KSZ.kiejtes(l), s) if l else s
 
