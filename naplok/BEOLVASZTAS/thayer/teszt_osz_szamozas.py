@@ -1,0 +1,66 @@
+#!/usr/bin/env python
+"""Ismert, kézzel ellenőrzött esetek az `osz_szamozas.py` méréséhez (F241 KI23.4 előkészítés). Nem ír."""
+import os
+import sys
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import osz_szamozas as O  # noqa: E402
+
+
+def main():
+    kim, ki = O.kimenetek()                                  # beolvassa a modulokat is
+    s = {(r[0], r[2]): dict(zip(O.FEJ, r)) for r in ki}
+    M = O.Modell()
+    hibak = []
+
+    def egyenlo(nev, kapott, vart):
+        if kapott != vart:
+            hibak.append('%s: kapott %r, várt %r' % (nev, kapott, vart))
+
+    def sor(nev, kulcs, **vart):
+        r = s.get(kulcs)
+        if r is None:
+            hibak.append('%s: nincs sor %r' % (nev, kulcs))
+            return
+        for k, v in vart.items():
+            egyenlo('%s.%s' % (nev, k), r[k], v)
+
+    # LXX-zsoltár: „Psa 18:15 (Ps. 19:15>)”
+    sor('lxx_zsoltar', ('G3051', '5'), thayer_szam='Zsolt 18:15', masodik_szam_a_szovegben='19:15', rend='lxx',
+        karoli_helyes='Zsolt 19:15', olvaso_ma='teves_cel', biztos_ketes='biztos')
+    # feliratos zsoltár (LXX 33 = MT/Károli 34, angolul eggyel kisebb versszám)
+    sor('feliratos', ('G0018', '15'), thayer_szam='Zsolt 33:13', rend='lxx', karoli_helyes='Zsolt 34:13')
+    egyenlo('felirat_jelzo', 'felirat_vers' in s[('G0018', '15')]['eltolas'], True)
+    egyenlo('zs34_szamok', (M.szamok(('Zsolt', 34, 13))['angol'], M.szamok(('Zsolt', 34, 13))['lxx']),
+            ({(34, 12)}, {(33, 13)}))
+    # Jóel 2–3 / 3–4
+    sor('joel', ('G0129', '29'), thayer_szam='Jóel 2:31', rend='angol=karoli', karoli_helyes='Jóel 2:31', olvaso_ma='jo')
+    egyenlo('joel_szamok', M.szamok(('Jóel', 2, 31))['heber'], {(3, 4)})
+    # Mal 3–4: a modell négy száma, és a Thayer „Mal 4:4 (3:22)” helye nyitott marad
+    z = M.szamok(('Mal', 4, 1))
+    egyenlo('mal_szamok', (z['heber'], z['lxx'], z['angol']), ({(3, 19)}, {(3, 19)}, {(4, 1)}))
+    sor('mal', ('G2243', '4'), masodik_szam_a_szovegben='3:22', rend='nem_eldontheto', biztos_ketes='ketes')
+    # Királyok: LXX 3 Királyok 20 ↔ 21 csere; 1Sám 20:42/21:1 határ
+    sor('kiralyok_lxx', ('G1096', '142'), thayer_szam='1Kir 20:3', rend='lxx', karoli_helyes='1Kir 21:3', olvaso_ma='teves_cel')
+    sor('1sam_hatar', ('G1515', '34'), thayer_szam='1Sám 20:42', karoli_helyes='1Sám 20:42', olvaso_ma='jo')
+    egyenlo('2sam_nem_vitas_model', M.vitas('2Sám', (7, 14), M.jeloltek('2Sám', (7, 14))), False)
+    # nem vitás hely: a mindhárom rendben azonos 1Móz 15:8, nincs a listában
+    egyenlo('nem_vitas', M.vitas('1Móz', (15, 8), M.jeloltek('1Móz', (15, 8))), False)
+    egyenlo('nem_vitas_nincs_sor', [r for r in ki if r[3] == '1Móz 15:8'], [])
+    # az olvasó tokenizálója elnyeli a könyvsorszámmal kezdődő hivatkozást („, 3Móz”), a javított nem
+    t = 'ApCsel 11:9 (3Móz 13:13, 3Móz 13:17, 3Móz 13:28)'
+    egyenlo('javitott_tok', [x[:2] for x in O.tokenek(t)], [(11, 9), (13, 13), (13, 17), (13, 28)])
+    egyenlo('olvaso_tok', [x[:2] for x in O.tokenek(t, olvaso=True)], [(11, 9), (13, 13), (13, 3), (13, 28)])
+    for h in hibak:
+        print('HIBA', h)
+    print('teszt_osz_szamozas: %s' % ('%d hiba' % len(hibak) if hibak else 'rendben'))
+    return int(bool(hibak))
+
+
+if __name__ == '__main__':
+    sys.exit(main())
