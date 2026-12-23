@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-23",
-   "commit": "483df8e01"
+   "commit": "b0c57e2cd"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -9978,6 +9978,18 @@
      "🟢"
     ],
     "sor": 1180,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1253",
+    "feladat": "F75 TM2.3: az 1Móz 13:16 „mint a föld pora” ígéretének hatóköre",
+    "kerdes": "A vitás pont mindkét oldala név nélkül állt, üres visszautalással és nem igazolt bizonyítékkal (2Krón 1:9): kik képviseljék az oldalakat, és maradhat-e a Róm 4:16-17?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1183,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }

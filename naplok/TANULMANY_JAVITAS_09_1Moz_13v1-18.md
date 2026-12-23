@@ -14,7 +14,7 @@ Modell: `claude-opus-5-6` (gazda, felhő; a kért modell Opus 5.6, egyezik)
 | 4 | 6. szakasz: az „Alkalmazás és tanítványság” rész, benne nevesített tanítók | irányítás, 1–2. pont | javítva: az egész rész törölve |
 | 5 | alcím: „nevesített tanítói alkalmazással” | irányítás, 1. pont | javítva: az alcím fele törölve |
 
-**Mérleg: 5 lelet, 5 javítva, 0 meghagyva.** Döntés: DT-F75o (`dontesek/uj/f75-tm2-3.md`).
+**Mérleg: 5 lelet, 5 javítva, 0 meghagyva.** Döntés: DT1253 (`dontesek/uj/f75-tm2-3.md`).
 
 ## Mi változott, és miért
 
