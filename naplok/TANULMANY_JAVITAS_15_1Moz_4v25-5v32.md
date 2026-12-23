@@ -31,7 +31,6 @@ Modell: `claude-opus-5-6` (gazda, felhő; a kért modell Opus 5.6, egyezik)
 
 ## Észrevett, nem javított
 
-- A záró jegyzet motívumlistája: „a *laqach* (967 előfordulás)”; a mai szám 966 szó, 909 igehely. A javítókör besorolása ezt a helyet nem nevezi meg, ezért maradt; a PR kommentje jelzi.
 - 2. szakasz: az 5:3 tükörfordítása után álló „fordítva …, mint 1:26-ban” és a 6. szakasz „fordított sorrendben” kitétele helyes; a *celem*+*demut* pár két verse is áll. `scope=TAHOT-teljes+TAGNT-teljes | forras=TAGNT_kivonat.tsv+TAHOT_kivonat.tsv | strong=H6754+H1823 | n=2 | ts=2026-12-23T17:09Z`
 - 3. szakasz, Metusélah: Henry Morris a *The Genesis Record* szerzőjeként megnevezett magyarázó; hogy hivatkozható hang-e a DT1244 (3) szerint, nem auditlelet.
 
@@ -43,6 +42,7 @@ Modell: `claude-opus-5-6` (gazda, felhő; a kért modell Opus 5.6, egyezik)
 | 2 | elavult számok | javítva: *laqach* 966 (4. és 7. szakasz), *hithalek* 1549 (7. szakasz) |
 | 3 | angol „state-of-being” (5. szakasz) | javítva: „állapotszerű” |
 | 4 | a döntésfájl hiányzó „érintett fájlok” oszlopa | pótolva |
+| 5 | a *laqach* harmadik helye, a záró jegyzet motívumlistája: 967 (a kapitány válasza a PR kommentjében) | javítva: 966, a H3947 alábbi lekérdezéséből |
 
 Lekérdezések:
 

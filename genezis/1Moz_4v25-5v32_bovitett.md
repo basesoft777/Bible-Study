@@ -219,7 +219,7 @@ Lásd a 3. pont ⚠️ alpontjait.
 *A motívum-napló (`PaRDeS_motivumok.md`) frissítése az alábbi új/ismétlődő motívumokkal indokolt — lásd a következő üzenetben a v13 frissítést:*
 - **Isten képmása (celem/demut)** — újabb (Genezisen belüli) előfordulás, 1Móz 1:26-27 ↔ 1Móz 5:1-3
 - **halál refrénje / halál egyetemessége** — új motívum, kapcsolódik a meglévő „Ádám mint szövetségszegő" ⚠️ ághoz (Róm 5:12-14)
-- **Istennel járás (hithalek) és elragadtatás (Énokh)** — új motívum, erős (lexikai) előremutatással Nóéra (6:9, ugyanaz a *hithalek* ige); Illésre (2Kir 2) csak **tematikus/tipológiai**, nem lexikai kapcsolat — a *laqach* (967 előfordulás) konkordancia-ellenőrzés után nem tekinthető erős egyedi kapcsolatnak
+- **Istennel járás (hithalek) és elragadtatás (Énokh)** — új motívum, erős (lexikai) előremutatással Nóéra (6:9, ugyanaz a *hithalek* ige); Illésre (2Kir 2) csak **tematikus/tipológiai**, nem lexikai kapcsolat — a *laqach* (966 előfordulás) konkordancia-ellenőrzés után nem tekinthető erős egyedi kapcsolatnak
 - **Nóé névadása — vigasztalás az átok alól** — új motívum, visszautal 1Móz 3:17-re
 - **segítségül hívni az Úr nevét (Énós kora)** — új motívum, az istentisztelet/imádság kezdete
 
