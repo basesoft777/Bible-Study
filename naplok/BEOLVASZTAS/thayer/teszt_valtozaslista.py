@@ -132,11 +132,61 @@ def test_valodi_lista():
             assert (st['strong'], st['jelentes_szam']) not in hamis, r
 
 
+def test_kezi_felulbiralat():
+    e = ures_epito()
+    c = cella('lásd Fil 1:9.')
+    e._filemon_cella(c, V.F_TABLA, 'k', 'forditas_hu', 'hu', 'G0001', 'sz1', [vj(9, True, 1)], 'Filem')
+    e.cellak = {('t', 'k', 'm'): c}
+    e.hu = {}
+    eredeti = V.tsv_olvas
+    jo = dict(nyelv='hu', strong='G0001', szakasz='sz1', osztaly='filemon', regi='Fil 1:9', allapot='nyitott', ok='x')
+    try:
+        V.tsv_olvas = lambda ut: [jo]
+        e.kezi_felulbiralat()
+        assert (c['ops'][0]['allapot'], c['ops'][0]['ok']) == ('nyitott', 'x'), c['ops'][0]
+        V.tsv_olvas = lambda ut: [dict(jo, regi='Fil 9:9')]
+        try:
+            e.kezi_felulbiralat()
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('a nem illő sor nem hiba')
+    finally:
+        V.tsv_olvas = eredeti
+
+
+def test_glossza_fajta():
+    assert V.szavak('a „nap” szó') == V.szavak("a 'nap' szó") == 'a nap szó'
+    assert V.glossza_fajta('a „nap”', "a 'nap'") == 'csak jel'
+    assert V.glossza_fajta('az öröm fia', '') == 'új'
+    assert V.glossza_fajta('', 'kamra') == 'eltűnt'
+    assert V.glossza_fajta('kamra, különösen', 'kamra, különösen belső kamra') == 'rövidült'
+    assert V.glossza_fajta('más', 'kamra') == 'más'
+
+
+def test_potlas_es_glossza_allapot():
+    sorok = V.tsv_olvas(os.path.join(ITT, 'valtozaslista.tsv'))
+    fajta = {r['b78_sor']: r['fajta'] for r in V.tsv_olvas(os.path.join(ITT, 'be_jelzo.tsv'))}
+    for nyelv in ('hu', 'en'):
+        p = [r for r in sorok if r['osztaly'] == 'potlas' and r['nyelv'] == nyelv]
+        c = collections.Counter(r['allapot'] for r in p)
+        assert c == {'irhato': 18, 'dontesre': 42, 'nyitott': 6}, (nyelv, c)
+        for r in p:
+            if r['allapot'] == 'irhato':
+                assert fajta[r['eredet'].split()[0][4:]] == 'gorog', r
+    irhato = {(r['tabla'], r['kulcs'], r['regi']) for r in V.tsv_olvas(os.path.join(ITT, 'irhato_csereterv.tsv'))}
+    for r in sorok:
+        if r['ok'] == 'glosszaváltozás' or r['osztaly'] == 'potlas' and r['allapot'] != 'irhato':
+            assert (r['tabla'], r['kulcs'], r['regi']) not in irhato, r
+    sof = [h for h in V.tsv_olvas(os.path.join(ITT, 'normalizalo_hamis.tsv')) if 'Pl. Sph' in h['fajta']]
+    assert len(sof) == 4 and all('A szofista' in h['helyes'] for h in sof), sof
+
+
 def main(argv):
     hiba = 0
     nevek = [n for n in list(globals()) if n.startswith('test_')]
     for n in nevek:
-        if n == 'test_valodi_lista' and '--gyors' in argv:
+        if n in ('test_valodi_lista', 'test_potlas_es_glossza_allapot') and '--gyors' in argv:
             continue
         try:
             globals()[n]()
@@ -145,13 +195,14 @@ def main(argv):
             hiba += 1
             print('BUKÁS %s: %r' % (n, x))
     if '--gyors' not in argv:
-        r = subprocess.run([sys.executable, os.path.join(ITT, 'valtozaslista.py'), '--ellenoriz'], capture_output=True,
-                           text=True, encoding='utf-8')
-        print(r.stdout.strip())
-        print('--ellenoriz kilépési kód: %d' % r.returncode)
-        hiba += r.returncode != 0
-        if r.returncode:
-            print(r.stderr)
+        for nev in ('valtozaslista.py', 'vak_minta.py', 'vak_teljes.py', 'vak_kiertekel.py'):
+            r = subprocess.run([sys.executable, os.path.join(ITT, nev), '--ellenoriz'], capture_output=True,
+                               text=True, encoding='utf-8')
+            print(r.stdout.strip())
+            print('%s --ellenoriz kilépési kód: %d' % (nev, r.returncode))
+            hiba += r.returncode != 0
+            if r.returncode:
+                print(r.stderr)
     print('hibás teszt: %d' % hiba)
     return 1 if hiba else 0
 

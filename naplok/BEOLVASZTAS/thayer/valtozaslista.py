@@ -4,7 +4,8 @@
   python naplok/BEOLVASZTAS/thayer/valtozaslista.py [--ellenoriz] [--atmasol JEGYZETMAPPA]
 
 `--atmasol`: egyszer, a jegyzetmappa `javaslat.tsv` és `mellek_hamis_elso_vers.tsv` fájljából `be_jelzo.tsv` és
-`be_versszam.tsv` (a `csv_reszlet` és `csv_id` oszlop NÉLKÜL); ezután a szkript csak ezekből olvas.
+`be_versszam.tsv` (a `csv_reszlet` és `csv_id` oszlop NÉLKÜL); ezután a szkript csak ezekből, a `be_kezi.tsv`-ből
+(kézi felülbírálat) és a `vak/jelzo66_*.tsv`-ből olvas.
 `--ellenoriz`: nem ír, a tárolt listákkal bájtra összevet (eltérés: 1).
 
 A cserék sorrendje egy magyar cellán: (1) a B78 sorai a tábla rendjében (a 151 elveszett elemnél pótlás vagy jelölés),
@@ -51,10 +52,18 @@ HAMIS = (
     ('G2309', 'sz8', 'Xenophon', 'Lex. to Xenophon', 'ismert'),
     ('G1967', 'sz2', 'Aristotle', 'Index to Aristotle', 'ismert'),
     ('G5288', 'sz4', 'Demosthenes', 'Index graecit.', 'uj_talalat'),
-    ('G1624', 'sz4', 'Sophocles', '222 a', 'uj_talalat (gyanú: Platón Szophista dialógusa, a lapszám alapján; nem ellenőrzött)'),
-    ('G0823', 'sz2', 'Sophocles', '229 d', 'uj_talalat (gyanú: Platón Szophista dialógusa, a lapszám alapján; nem ellenőrzött)'),
+    ('G1624', 'sz4', 'Sophocles', '222 a', 'uj_talalat (LSJ: Pl. Sph. 222a)'),
+    ('G0823', 'sz2', 'Sophocles', '229 d', 'uj_talalat (LSJ: Pl. Sph. 229d)'),
 )
 AYIN = (('G1007', 'sz2'), ('G1048', 'sz2'))
+# Platón, A szofista helyei (LSJ „Pl. Sph.”, ugyanazzal a lapszámmal): (strong, szakasz, a mai lap hibás részlete,
+# a helyes részlet, LSJ-lapszám); csere nem készül
+SOFISTA = (
+    ('G1243', 'sz4', 'Platón, Szophoklész', 'Platón, A szofista', '267b'),
+    ('G1365', 'sz2', 'Platón (Szophoklész),', 'Platón, A szofista,', '235a'),
+    ('G1624', 'sz4', 'Platón, Szophoklész', 'Platón, A szofista', '222a'),
+    ('G0823', 'sz2', 'Platón, Szophoklész ', 'Platón, A szofista, ', '229d'),
+)
 
 # a magyar (Károli) könyvrövidítés -> a Thayer angol forrásának alakja
 EN_KONYV = {'Mt': 'Mat', 'Mk': 'Mar', 'Luk': 'Luk', 'Ján': 'Joh', 'ApCsel': 'Act', 'Róm': 'Rom', '1Kor': '1Co',
@@ -495,6 +504,78 @@ class Epito:
     def _reszlet(t, a, b, kozep):
         return (t[max(0, a - 50):a] + kozep + t[b:b + 40]).replace('\t', ' ')
 
+    def sofista_helyek(self):
+        """A `SOFISTA` négy helye a hamis listába (a korábbi HAMIS-bejegyzés helyére, ha volt)."""
+        for strong, sz, hibas, helyes, lapszam in SOFISTA:
+            kulcs, c = self.hu[strong, sz]
+            hu = self.jav.javit('Thayer', strong, sz, c['eredeti'])
+            lap = str(self.tn.normalizal(hu))
+            a = lap.find(hibas)
+            assert a >= 0, (strong, sz, hibas)
+            uj = dict(kulcs=kulcs, fajta='uj_talalat (LSJ: Pl. Sph. %s)' % lapszam,
+                      mai_lap=self._reszlet(lap, a, a + len(hibas), hibas),
+                      helyes=self._reszlet(lap, a, a + len(hibas), helyes))
+            regi = [i for i, h in enumerate(self.hamis_lista) if h['kulcs'] == kulcs and 'Pl. Sph' in h['fajta']]
+            if regi:
+                self.hamis_lista[regi[0]] = uj
+            else:
+                self.hamis_lista.append(uj)
+
+    # --- kézi felülbírálat, vak ítélet, glosszaváltozás --------------------
+    def pot_itelet(self):
+        """A 66 pótlás vak ítélete (`vak/jelzo66_valasz.tsv`, sorszám -> B78 a `vak/jelzo66_kulcs.tsv`-ből) és a
+        `be_jelzo.tsv` `fajta` oszlopa szerint."""
+        valasz = {r['sorszam']: r for r in tsv_olvas(os.path.join(ITT, 'vak', 'jelzo66_valasz.tsv'))}
+        itelet = {int(r['b78_sor']): valasz[r['sorszam']]
+                  for r in tsv_olvas(os.path.join(ITT, 'vak', 'jelzo66_kulcs.tsv'))}
+        assert set(itelet) == set(self.javasolt), 'a vak ítélet nem fedi a javasolt pótlásokat'
+        for c in self.cellak.values():
+            for op in c['ops']:
+                if op['osztaly'] != 'potlas' or not op['regi']:
+                    continue
+                n = op['b78']
+                v = itelet[n]
+                if v['itelet'] == 'nem_eldontheto':
+                    op['allapot'], op['ok'] = 'nyitott', 'vak ítélet: nem eldönthető; más jelöltek: %s' % v['mas_jelolt']
+                elif v['itelet'] == 'igazolt':
+                    if self.javasolt[n]['fajta'] != 'gorog' and op['allapot'] == 'irhato':
+                        op['allapot'], op['ok'] = 'dontesre', ('vak ítélet: igazolt, de a fajta 98% alatti '
+                                                               '(megjegyzés 30/35, puszta 12/13)')
+                else:
+                    raise ValueError('ismeretlen vak ítélet: %r' % v['itelet'])
+
+    def kezi_felulbiralat(self):
+        for r in tsv_olvas(os.path.join(ITT, 'be_kezi.tsv')):
+            talalat = [op for c in self.cellak.values() for op in c['ops']
+                       if (op['nyelv'], op['strong'], op['szakasz'], op['osztaly'], op['regi'])
+                       == (r['nyelv'], r['strong'], r['szakasz'], r['osztaly'], r['regi'])]
+            if len(talalat) != 1:
+                raise ValueError('be_kezi.tsv: %d illeszkedő sor: %r' % (len(talalat), r))
+            talalat[0]['allapot'], talalat[0]['ok'] = r['allapot'], r['ok']
+
+    def idezojel_glossza(self):
+        """Az a cella, ahol a (II) végleges glossza az idézőjelcsere miatt tér el szóban a mai laptól (nem csak az
+        idézőjel alakjában): ott az `alaki:idezojel` sorok `dontesre`."""
+        glossza, _ = glossza_fuggveny(self)
+        utvonal = {(self.sz.cella(i, 'strong'), 'sz' + self.sz.cella(i, 'sorszam')): self.sz.cella(i, 'utvonal')
+                   for i in self.sz.adat_sorok()}
+        self.glossza_szavas = []
+        for (strong, sz), (_kulcs, c) in self.hu.items():
+            ut = utvonal.get((strong, sz))
+            idez = [o for o in c['ops'] if o['osztaly'] == 'alaki:idezojel']
+            if ut is None or not idez:
+                continue
+            nyers = c['eredeti']
+            hu = self.jav.javit('Thayer', strong, sz, nyers) if nyers else None
+            mai_lap = glossza(strong, ut, self.tn.normalizal(hu) if hu else '', lap=True)
+            g2 = glossza(strong, ut, alkalmaz_reszhalmaz(nyers, c['ops'], lambda o: True)[0])
+            nelkul = glossza(strong, ut, alkalmaz_reszhalmaz(
+                nyers, c['ops'], lambda o: o['osztaly'] != 'alaki:idezojel')[0])
+            if szavak(g2) != szavak(mai_lap) and szavak(g2) != szavak(nelkul):
+                self.glossza_szavas.append((strong, sz))
+                for o in idez:
+                    o['allapot'], o['ok'] = 'dontesre', 'glosszaváltozás'
+
     # --- versszám és Filemon (magyar + angol) ------------------------------
     def en_cella(self, strong, sz):
         kulcs = 'strong=%s|sorszam=%s' % (strong, sz[2:])
@@ -886,11 +967,36 @@ class Epito:
         self.filemon()
         self.allapotok()
         self.kapu()
+        self.sofista_helyek()
+        self.pot_itelet()
+        self.idezojel_glossza()
+        self.kezi_felulbiralat()
         self.reszhalmaz_probaja()
         self.merj_heber()
         return self
 
     # --- sorok és azonosítók -----------------------------------------------
+    def glossza_minden(self, mezo):
+        """(végleges glossza, mai lap glossza) párok, ahol eltérnek. `mezo`=None: minden sor, kivéve a glosszaváltozásos
+        idézőjelcserét."""
+        glossza, _ = glossza_fuggveny(self)
+        utvonal = {(self.sz.cella(i, 'strong'), 'sz' + self.sz.cella(i, 'sorszam')): self.sz.cella(i, 'utvonal')
+                   for i in self.sz.adat_sorok()}
+        kell = (lambda o: o['allapot'] == 'irhato') if mezo == 'vegleges_I' else \
+            (lambda o: o['ok'] != 'glosszaváltozás')
+        ki = []
+        for (strong, sz), (_kulcs, c) in self.hu.items():
+            ut = utvonal.get((strong, sz))
+            if ut is None:
+                continue
+            nyers = c['eredeti']
+            hu = self.jav.javit('Thayer', strong, sz, nyers) if nyers else None
+            mai = glossza(strong, ut, self.tn.normalizal(hu) if hu else '', lap=True)
+            g = glossza(strong, ut, alkalmaz_reszhalmaz(nyers, c['ops'], kell)[0])
+            if g != mai:
+                ki.append((g, mai))
+        return ki
+
     def operaciok(self):
         ki = [op for c in self.cellak.values() for op in c['ops']]
         ki.sort(key=lambda o: (o['nyelv'] != 'hu', o['tabla'], o['kulcs'], o['sorszam']))
@@ -971,6 +1077,44 @@ def _jelfajta(c):
     return c
 
 
+_IDEZOJELEK = re.compile('[„"”“\'‘’`«»]')
+
+
+def szavak(g):
+    """A glossza szavai az idézőjel alakja nélkül."""
+    return _IDEZOJELEK.sub('', g)
+
+
+def glossza_fajta(uj, mai):
+    """Az új glossza eltérése a mai lapétól: `csak jel` (csak írásjel), `új`, `eltűnt`, `rövidült`, `más`."""
+    a, b = (re.sub(r'[\W_]+', ' ', x).strip() for x in (uj, mai))
+    if a == b:
+        return 'csak jel'
+    if not b:
+        return 'új'
+    if not a:
+        return 'eltűnt'
+    return 'rövidült' if len(a) < len(b) and a in b else 'más'
+
+
+def idezet_vegyes(e, kell):
+    """Azok a magyar cellák, ahol van írandó idézőjelcsere (`kell`), és a végleges szövegben „…” mellett pár nélkül
+    maradt '…' alakú jel is áll: ({páros maradt}, {páratlan (kétes) jel})."""
+    paros, ketes = [], []
+    for k, (_kulcs, c) in e.hu.items():
+        if not any(o['osztaly'] == 'alaki:idezojel' and kell(o) for o in c['ops']):
+            continue
+        t = alkalmaz_reszhalmaz(c['eredeti'], c['ops'], kell)[0]
+        if '„' not in t and '»' not in t:
+            continue
+        parok, maradt = e.tn.idezojel_parok(t)
+        if parok:
+            paros.append(k)
+        if any(v == 'kétes' for v in maradt.values()):
+            ketes.append(k)
+    return paros, ketes
+
+
 def glossza_fuggveny(e):
     import szotari_glossza as SG
     from lapgen.bemenet import gerinc
@@ -1039,7 +1183,7 @@ def kimenetek(e):
         lista.append(dict(op, cella_hash=sha1(c['eredeti'])))
     ki = {}
     kk = '241 KI23.4 Thayer-javítás, másolaton'
-    forras = 'adat/forditasok.tsv, thayer_szakaszok.tsv, thayer_forras_javitas.tsv, szotar_hu_javitas.tsv, thayer_vers_jelentes.tsv, naplok/THAYER_DONTESEK, be_jelzo.tsv, be_versszam.tsv'
+    forras = 'adat/forditasok.tsv, thayer_szakaszok.tsv, thayer_forras_javitas.tsv, szotar_hu_javitas.tsv, thayer_vers_jelentes.tsv, naplok/THAYER_DONTESEK, be_jelzo.tsv, be_versszam.tsv, be_kezi.tsv, vak/jelzo66_valasz.tsv'
     ki['valtozaslista.tsv'] = tsv_bajt(kk, forras, DARAB_OSZLOPOK, lista)
 
     # a beolvasztó formátumában az `irhato` részlista
@@ -1288,6 +1432,20 @@ def osszesito(e, lista, mh):
         s('glossza eltérő a mai olvasótól (%s)' % nev, '', sum(1 for g in e.glossza if g['vegleges_' + nev] != g['mai_olvaso']))
         s('glossza eltérő a mai laptól (%s)' % nev, '', sum(1 for g in e.glossza if g['vegleges_' + nev] != g['mai_lap']))
     s('glossza: eltérő szakasz (a listában)', '', len(e.glossza))
+    s('idézőjel: glosszaváltozás miatt `dontesre` cella', '', len(e.glossza_szavas),
+      '%d csere' % sum(1 for o in lista if o['ok'] == 'glosszaváltozás'))
+    for nev, mezo in (('I (csak írható)', 'vegleges_I'), ('II, a glosszaváltozásos idézőjelcsere nélkül', None)):
+        ertekek = []
+        for g in e.glossza_minden(mezo):
+            ertekek.append(glossza_fajta(g[0], g[1]))
+        s('glossza eltér a mai laptól, %s' % nev, '', len(ertekek))
+        for fajta in ('csak jel', 'új', 'rövidült', 'eltűnt', 'más'):
+            s('  fajta (%s): %s' % (nev, fajta), '', ertekek.count(fajta))
+    for nev, kell in (('I (csak írható)', lambda o: o['allapot'] == 'irhato'), ('II (minden sor)', lambda o: True)):
+        paros, ketes = idezet_vegyes(e, kell)
+        s('cella vegyes idézőjellel: „…” és páratlan jel (%s)' % nev, '', len(set(ketes)))
+        s('cella vegyes idézőjellel: „…” és párosítható \'…\' (%s)' % nev, '', len(set(paros)))
+        s('cella vegyes idézőjellel: bármelyik (%s)' % nev, '', len(set(paros) | set(ketes)))
     s('írható sorok a beolvasztó motorján (kapu=True, másolat)', '', len(e.irhato_sorok),
       'naplósor (származtatottal): %d' % len(e.motor_sorok))
 
