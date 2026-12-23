@@ -258,26 +258,67 @@ def en_tok(t):
     return ki
 
 
+def _hu_arva_helyek(hu):
+    """A magyar nyelvnév-találatok, amelyek után árva írásjel áll."""
+    return [m for m in hu_nevek(hu) + hu_nevek(hu, csak_arva=True) if ARVA_HU.match(hu[m.end():])]
+
+
 def hu_arva(hu):
     """A magyar árva írásjelek (a kapuhoz): [(nyelvnév, részlet)]."""
+    return [(m.group(0), hu[max(0, m.start() - 20):m.end() + 15]) for m in _hu_arva_helyek(hu)]
+
+
+KIVETEL_UT = os.path.join('naplok', 'BEOLVASZTAS', 'bdb_pr', 'jel_kivetelek.tsv')
+_NYELV_KOD = {'angol': 'angol', 'en': 'angol', 'magyar': 'magyar', 'hu': 'magyar'}
+
+
+def kivetelek(gyoker=GYOKER):
+    """[(strong, szakasz, nyelv, alak)] a név szerinti kivételek listájából (F241-KI23.9; az adatszál írja). Hiányzó fájl:
+    nincs mentesség. Az `alak` a cella szövegének az a részlete, amelyben a jelzett nyelvnév áll; egy sor egy helyet ment."""
+    ut = os.path.join(gyoker, KIVETEL_UT)
+    if not os.path.exists(ut):
+        return []
+    with open(ut, encoding='utf-8', newline='') as f:
+        s = [x.rstrip('\r') for x in f.read().split('\n') if x and not x.startswith('#')]
+    if not s:
+        return []
+    fej = s[0].split('\t')
     ki = []
-    for m in hu_nevek(hu) + hu_nevek(hu, csak_arva=True):
-        if ARVA_HU.match(hu[m.end():]):
-            ki.append((m.group(0), hu[max(0, m.start() - 20):m.end() + 15]))
+    for x in s[1:]:
+        d = dict(zip(fej, x.split('\t')))
+        ki.append((d['strong'], re.sub(r'^sz(?=\d)', '', d['szakasz']), _NYELV_KOD.get(d['nyelv'], d['nyelv']), d['alak']))
     return ki
+
+
+def _mentesit(helyek, kiv):
+    """A `kiv` sorai helyenként mentenek. `helyek`: [(strong, szakasz, nyelv, cellaszöveg, pozíció, tétel)]. -> (a mentesség
+    nélkül maradt helyek, az egyetlen helyre sem illeszkedő kivételsorok)."""
+    hasznalt, elavult = set(), []
+    for strong, szakasz, nyelv, alak in kiv:
+        for i, (st, sz, ny, szoveg, poz, _t) in enumerate(helyek):
+            if i in hasznalt or (st, sz, ny) != (strong, szakasz, nyelv) or not alak:
+                continue
+            if any(m.start() <= poz < m.start() + len(alak) for m in re.finditer('(?=%s)' % re.escape(alak), szoveg)):
+                hasznalt.add(i)
+                break
+        else:
+            elavult.append((strong, szakasz, nyelv, alak))
+    return [h for i, h in enumerate(helyek) if i not in hasznalt], elavult
 
 
 def maradek(gyoker=GYOKER):
     """A kapu (ellenoriz.py 50. szabály) a teljes táblán: (angol, magyar) sértés-listák.
     Angol (a gondozott szöveg): a szakasz, amelynek jelölése nem fixpont (jelöletlen kiesés vagy árva írásjel a nyelvnév után).
-    Magyar: a nem elavult BDB-sor, amelyben a nyelvnév után árva írásjel áll."""
-    en, hu = [], []
+    Magyar: a nem elavult BDB-sor, amelyben a nyelvnév után árva írásjel áll. A `kivetelek` helyei helyenként mentesek; a
+    helyre nem illeszkedő (elavult) kivételsor maga is sértés."""
+    helyek = []
     for strong, n, t in KK.gondozott_sorok(gyoker):
         for h in en_helyek(t):
             if h[3] in ('arva', 'glossza', 'hamis_jelolt'):
-                en.append((strong, h[3], 'sz%s: %s' % (n, t[max(0, h[0] - 25):h[1] + 20])))
+                helyek.append((strong, n, 'angol', t, h[0], (strong, h[3], 'sz%s: %s' % (n, t[max(0, h[0] - 25):h[1] + 20]))))
         for m in EN_TAPADT_JELOLT.finditer(t):
-            en.append((strong, 'hamis_jelolt', 'sz%s: %s' % (n, t[max(0, m.start() - 25):m.end() + 20])))
+            helyek.append((strong, n, 'angol', t, m.start(),
+                           (strong, 'hamis_jelolt', 'sz%s: %s' % (n, t[max(0, m.start() - 25):m.end() + 20]))))
     with open(os.path.join(gyoker, 'adat', 'forditasok.tsv'), encoding='utf-8', newline='') as f:
         sorok = f.read().split('\n')
     fej = next(s for s in sorok if s.startswith('szotar\t')).rstrip('\r').split('\t')
@@ -286,11 +327,18 @@ def maradek(gyoker=GYOKER):
         if s.startswith('BDB\t'):
             p = s.rstrip('\r').split('\t')
             if p[ix['allapot']] != 'elavult':
-                hu += [(p[ix['strong']], p[ix['jelentes_szam']], x) for _n, x in hu_arva(p[ix['forditas_hu']])]
+                st, jsz, hu = p[ix['strong']], p[ix['jelentes_szam']], p[ix['forditas_hu']]
+                for m in _hu_arva_helyek(hu):
+                    helyek.append((st, re.sub(r'^sz(?=\d)', '', jsz), 'magyar', hu, m.start(),
+                                   (st, jsz, hu[max(0, m.start() - 20):m.end() + 15])))
+    marad, elavult = _mentesit(helyek, kivetelek(gyoker))
+    en = [h[5] for h in marad if h[2] == 'angol']
+    hu = [h[5] for h in marad if h[2] == 'magyar']
+    for strong, szakasz, nyelv, alak in elavult:
+        (hu if nyelv == 'magyar' else en).append((strong, 'elavult_kivetel', 'sz%s: a kivételsor nem illeszkedik: %s' % (szakasz, alak)))
     return en, hu
 
 
-# ----------------------------------------------------------------------------------------------------------------- mérés
 def tsv_sorok():
     with open(FORRAS, encoding='utf-8', newline='') as f:
         return f.read().split('\n')

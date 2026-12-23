@@ -557,6 +557,33 @@ class BdbRokonKiesesKapu(unittest.TestCase):
         self.assertEqual(RK.hu_jelol('Doughty^Arab […]. Des.; arab (sakál', [('arab', True)])[0],
                          'Doughty^Arab. Des.; arab […] (sakál')
 
+    def test_nev_szerinti_kivetelek(self):
+        # F241-KI23.9: a lista helyenként ment; hiányzó fájl: nincs mentesség; elavult sor: sértés
+        import tempfile
+        import bdb_rokon_kieses as RK
+        with tempfile.TemporaryDirectory() as d:
+            _ir(os.path.join(d, 'adat', 'bdb_szakaszok.tsv'),
+                [['strong', 'sorszam', 'jel', 'szoveg'], ['H0001', '4', '', 'x Arabic , y; z Arabic , w'],
+                 ['H0002', '1', '', 'x Arabic , y']])
+            _ir(os.path.join(d, 'adat', 'forditasok.tsv'),
+                [['szotar', 'strong', 'entry_id', 'jelentes_szam', 'mezo', 'forras_hash', 'forditas_hu', 'allapot'],
+                 ['BDB', 'H0001', 'H1', 'sz4', 'forditas_hu', 'h', 'x arab , y', 'sonnet']])
+            db = lambda: tuple(len(x) for x in RK.maradek(d))
+            self.assertEqual(db(), (3, 1))
+            kiv = os.path.join(d, RK.KIVETEL_UT)
+            fej = ['strong', 'szakasz', 'nyelv', 'alak', 'ok', 'idezet']
+            sor = lambda st, sz, ny, alak: [st, sz, ny, alak, 'ok', 'idézet']
+            _ir(kiv, [fej, sor('H0001', '4', 'angol', 'x Arabic ,')])
+            self.assertEqual(db(), (2, 1))                                   # egy sor egy helyet ment
+            _ir(kiv, [fej, sor('H0001', 'sz4', 'angol', 'x Arabic ,'), sor('H0001', '4', 'angol', 'z Arabic ,'),
+                      sor('H0001', 'sz4', 'magyar', 'x arab ,')])
+            self.assertEqual(db(), (1, 0))                                   # a H0002 nem mentesül
+            _ir(kiv, [fej, sor('H0001', '4', 'angol', 'x Arabic ,'), sor('H0001', '4', 'angol', 'x Arabic ,')])
+            en, _hu = RK.maradek(d)                                          # a második példánynak nincs helye: elavult
+            self.assertEqual([x[1] for x in en if x[1] == 'elavult_kivetel'], ['elavult_kivetel'])
+            _ir(kiv, [fej, sor('H0002', '9', 'angol', 'x Arabic ,')])
+            self.assertIn('elavult_kivetel', [x[1] for x in RK.maradek(d)[0]])
+
     def test_kapu_a_teljes_tablan(self):
         import tempfile
         import bdb_rokon_kieses as RK
