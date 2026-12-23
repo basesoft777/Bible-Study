@@ -16,9 +16,7 @@ import collections
 import contextlib
 import glob
 import hashlib
-import importlib.util
 import io
-import itertools
 import json
 import os
 import random
@@ -2668,29 +2666,31 @@ def test_z2_geres_hely():
         mer(g, 'l1')
 
 
-def test_z3_geres_valodi_adat():
-    """A szabály a teljes BDB-n: a mért helyszám, ismételve nem lép; a KI22 szórend-javaslataival egyezik (a két
-    H4984-sor kihagyásjel-szóköze kivételével), és csak a ׳ helye változik."""
-    t = B.Tablak(GYOKER).tabla(BSZ_)
-    hely = szakasz = 0
-    for i in t.adat_sorok():
-        szoveg = uj = t.cella(i, 'szoveg')
-        e = A.szerkesztesek('geres_hely', szoveg)
-        for s, v, x in reversed(e):
-            uj = uj[:s] + x + uj[v:]
-        hely, szakasz = hely + len(e), szakasz + bool(e)
-        assert uj.replace(G_, '') == szoveg.replace(G_, '') and not A.szerkesztesek('geres_hely', uj), i
-    j = B.Tablak(GYOKER).tabla('adat/bdb_forras_javitas.tsv')
+def _bdb_minta(szabaly):
+    """A `teszt_minta_bdb.tsv` egy szabályra szóló sorai: a javítás előtti adatból rögzítve, az élő tábla változásától független."""
+    t = B.Tablak(ITT).tabla('teszt_minta_bdb.tsv')
+    return [{o: t.cella(i, o) for o in t.fej} for i in t.adat_sorok() if t.cella(i, 'szabaly') == szabaly]
+
+
+def _alkalmaz(szabaly, x):
+    for s, v, uj in reversed(A.szerkesztesek(szabaly, x)):
+        x = x[:s] + uj + x[v:]
+    return x
+
+
+def test_z3_geres_rogzitett_minta():
+    """A szabály a rögzített BDB-mintán a várt alakot adja, ismételve nem lép, csak a ׳ helye változik, és a KI22
+    szórend-javaslataival egyezik (a két H4984-sor kihagyásjel-szóköze kivételével)."""
     lep, elter = 0, []
-    for i in j.adat_sorok():
-        if j.cella(i, 'hiba') == 'heber_sorrend' and j.cella(i, 'allapot') == 'jelolt_marad':
-            e = A.szerkesztesek('geres_hely', j.cella(i, 'forras_alak'))
-            szavak = re.split('[ ()\\[\\]\u05be,.;]+', j.cella(i, 'indok').split('a szabály javaslata: ', 1)[-1])
-            lep += bool(e)
-            if not all(x in szavak for _s, _v, x in e):
-                elter.append(j.cella(i, 'strong'))
-    # a számok a BDB-lánc (KI23.5) előtti adatra érvényesek
-    assert (hely, szakasz, lep, elter) == (9251, 5675, 8947, ['H4984', 'H4984']), (hely, szakasz, lep, elter)
+    for r in _bdb_minta('geres_hely'):
+        uj, e = _alkalmaz('geres_hely', r['bemenet']), A.szerkesztesek('geres_hely', r['bemenet'])
+        assert uj == r['vart'], (ascii(r), ascii(uj))
+        assert uj.replace(G_, '') == r['bemenet'].replace(G_, '') and not A.szerkesztesek('geres_hely', uj), ascii(r)
+        lep += bool(e)
+        szavak = re.split('[ ()\\[\\]\u05be,.;]+', r['javaslat'])
+        if not all(x in szavak for _s, _v, x in e):
+            elter.append(r['strong'])
+    assert (lep, elter) == (188, ['H4984', 'H4984']), (lep, elter)
 
 
 # A KI23.2 naplójának (naplok/BEOLVASZTAS/sece/naplo.tsv) 14 visszavont cseréje: (azon, görög szó, hely, régi, új)
@@ -3482,30 +3482,12 @@ def test_za7_ket_alaki_szabaly():
         assert 'alaki_nem_szabaly' in ki, ki
 
 
-def test_za8_maqqef_rafe_valodi_adat():
-    """A másolat a teljes BDB-adaton a `maqqef_javit`-tel egyezik, és a szerkesztései együtt annak kimenetét adják."""
-    for mappa in ('eszkozok', 'archivum/bdb_egyreteg'):
-        ut = os.path.join(GYOKER, *mappa.split('/'), 'bdb_rovidites.py')
-        if os.path.isfile(ut):
-            break
-    spec = importlib.util.spec_from_file_location('regi_bdb_rovidites', ut)
-    regi = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(regi)
-    minta = ['%s%s%s' % x for x in itertools.product(('\u05d1\u05b7', '\u05de\u05b4\u05e0', '\u05dc\u05d5', '\u05d0', ''),
-                                                    (c + j + H['rafe'] for c in '\u05d4\u05d0\u05db\u05da\u05ea' for j in ('', '\u05b8')),
-                                                    ('', ' ', '\u05d5', '\u05d0\u05e8', ' \u05d0', '\u05f3', 'x'))]
-    for x in list(minta):
-        minta.append(x + ' ' + minta[len(x) % 97])
-    db = 0
-    for tabla, mezo in ((M.SZAKASZOK, 'szoveg'), (B.FORDITASOK, 'forditas_hu')):
-        t = B.Tablak(GYOKER).tabla(tabla)
-        minta += [x for x in (t.cella(i, mezo) for i in t.adat_sorok()) if H['rafe'] in x]
-    for x in minta:
-        u = x
-        for s, e, uj in reversed(A.szerkesztesek('maqqef_rafe', x)):
-            u, db = u[:s] + uj + u[e:], db + 1
-        assert u == regi.maqqef_javit(x), ascii(x[:200])
-    assert db > 100, db
+def test_za8_maqqef_rafe_rogzitett_minta():
+    """A szabály szerkesztései együtt a régi `maqqef_javit` rögzített kimenetét adják."""
+    minta = _bdb_minta('maqqef_rafe')
+    for r in minta:
+        assert _alkalmaz('maqqef_rafe', r['bemenet']) == r['vart'], ascii(r)
+    assert len(minta) == 500 and sum(r['bemenet'] != r['vart'] for r in minta) == 264
 
 
 def test_za9_tiltolista():
