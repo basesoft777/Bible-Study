@@ -1,5 +1,14 @@
 # 1Móz 4:1-24 — bővített PaRDeS tanulmány
 
+*v3 — 2026-12-23 (F75, 3. menet: a 4:2 kulcsszava H1892 helyett H1893, mert
+a versben Ábel személyneve áll; a Nód-kérdésből a nem igazolt jelképes
+olvasat kikerült, a földrajzi olvasat megnevezett képviselőket kapott;
+Lámek dalánál a képviselő nélküli második olvasat kikerült; a Sod angol
+szava magyarra cserélve; az Alkalmazás rész és a nevesített tanítók
+kikerültek. Javítókör: a tesuká harmadik helye Én 7:10; Lámek dala a vitás
+pontok közül megjegyzésbe került; a poligámiánál a „minden kommentár
+szerint” és a nem létező motívumnapló-kivonatra mutató sor kikerült.)*
+
 *v2 — 2026.09.03 (Új, kötelező 7. szakasz — Lexikai audit — felvéve;
 nincs új tartalmi lelet; a 8 "kiaknázatlan" LXX-jelző [Zsid 11:4/12:24]
 ellenőrizve — mind tulajdonnév vagy triviális áldozati szókincs)*
@@ -54,7 +63,7 @@ Elbeszélés (narratíva), amely a bűnbeesés (3. fejezet) közvetlen folytatá
 | Vers | Szó | Kiejtés | Strong-szám | Szó szerinti jelentés |
 |---|---|---|---|---|
 | 4:1 | קָנִיתִי | *kaníti* | H7069 | „szereztem/nyertem" — Kain (קַיִן, *Qayin*) nevének népetimológiai magyarázata |
-| 4:2 | הֶבֶל | *Hevel* (Ábel) | H1892 | „pára, lehelet, mulandóság, hiábavalóság" (vö. Préd 1:2) |
+| 4:2 | הֶבֶל | *Hevel* (Ábel) | H1893 | személynév; azonos alakú a „pára, lehelet, mulandóság, hiábavalóság" jelentésű szóval (H1892, vö. Préd 1:2) |
 | 4:4 | מִנְחָה | *minchá* | H4503 | „ajándék, ételáldozat" — ált. gabonaáldozatra utaló szó, de itt még általánosabb értelemben |
 | 4:5 | חָרָה | *chará* | H2734 | „felizzott, fellángolt" (harag) |
 | 4:7 | חַטָּאת | *chattát* | H2403 | „vétek, bűn" |
@@ -65,6 +74,8 @@ Elbeszélés (narratíva), amely a bűnbeesés (3. fejezet) közvetlen folytatá
 | 4:12 | נָע וָנָד | *ná vánád* | H5128/H5110 | „bujdosó és kóborló" — igepár, gyök szerint rokon a „Nód" (נוֹד) helynévvel |
 | 4:15 | אוֹת | *ot* | H226 | „jel" |
 | 4:16 | נוֹד | *Nod* | H5113 | „bujdosás (földje)" — helynév, de jelentése szerint önmaga is „bolyongást" jelent |
+
+【NAPLO: a 4:2 Strong-száma 2026-12-23-án javítva (korábban H1892). A versben: scope=range:1Móz 4:2 | forras=TAHOT_kivonat.tsv | strong=H1893 | n=1 | ts=2026-12-23T17:08Z; a korábbi szám a fejezetben: scope=range:1Móz 4 | forras=TAHOT_kivonat.tsv | strong=H1892 | n=0 | ts=2026-12-23T17:08Z】
 
 ### 4:7 — szó szerinti tükörfordítás és Károli egymás mellett
 
@@ -99,15 +110,16 @@ A szakasz elsődleges tanítása, hogy a bűn nem elkerülhetetlen sorscsapás, 
 
 ### Sod (Titok) *(tömör, fegyelmezett)*
 
-A תְּשׁוּקָה (*tesuká*) szó tudatos megismétlése a 3:16 és a 4:7 között többet sejtet puszta stiláris visszhangnál: a szöveg mélyebb rétegben azt sugallja, hogy a bűn ugyanolyan viszonyt kínál fel az embernek, mint amilyet a nő és a férfi bukott viszonya hordoz — egy alávetettségre törekvő, uralkodni akaró vonzódást, amellyel szemben tudatos ellenállásra van szükség. Ez nem allegorizálás, hanem a szöveg saját szóhasználatából ténylegesen levezethető megfigyelés. A védőjel adása pedig — anélkül, hogy a szöveg részletezné a jel mibenlétét — azt a spirituális elvet hordozza, hogy Isten irgalma nem függ az ember erkölcsi érdemétől: a történet legelső gyilkosa is Isten védelme alatt marad, ami előremutat a kegyelem later kibontakozó, egyre teljesebb szentírási vonalára.
+A תְּשׁוּקָה (*tesuká*) szó tudatos megismétlése a 3:16 és a 4:7 között többet sejtet puszta stiláris visszhangnál: a szöveg mélyebb rétegben azt sugallja, hogy a bűn ugyanolyan viszonyt kínál fel az embernek, mint amilyet a nő és a férfi bukott viszonya hordoz — egy alávetettségre törekvő, uralkodni akaró vonzódást, amellyel szemben tudatos ellenállásra van szükség. Ez nem allegorizálás, hanem a szöveg saját szóhasználatából ténylegesen levezethető megfigyelés. A védőjel adása pedig — anélkül, hogy a szöveg részletezné a jel mibenlétét — azt a spirituális elvet hordozza, hogy Isten irgalma nem függ az ember erkölcsi érdemétől: a történet legelső gyilkosa is Isten védelme alatt marad, ami előremutat a kegyelem később kibontakozó, egyre teljesebb szentírási vonalára.
 
 ### ⚠️ Vitatott pontok
 
 - **Miért utasította el Isten Kain áldozatát?** Egyesek (pl. Gordon **Wenham**, Derek **Kidner**) a felajánlás *típusára* helyezik a hangsúlyt — Ábel véres, elsőszülött-áldozata szemben Kain gabona-felajánlásával —, míg mások (pl. Victor **Hamilton**, Bruce **Waltke**) hangsúlyozzák, hogy a szöveg nem mond semmit az áldozat típusának hierarchiájáról, és a probléma Kain *szívében/hozzáállásában* keresendő (ezt támogatja a Zsid 11:4 is, amely a *hit* különbségét emeli ki, nem az áldozat anyagát).
 - **A „Kain jele" mibenléte.** A szöveg nem specifikálja a jel formáját; történelmileg léteztek (ma egyöntetűen elutasított, tudományosan és erkölcsileg tarthatatlan) fajgyűlölő félreértelmezések, amelyek a jelet bőrszínnel azonosították — ezeket a mai kommentárirodalom (pl. **Hamilton**, **Westermann**) egyértelműen és határozottan elveti; a jel valószínűbb értelmezése egy védelmet jelző isteni ígéret vagy külső jel (esetleg testi jegy), amelynek pontos formája nyitott kérdés marad.
-- **Nód mint földrajzi hely vagy szimbolikus állapot.** A héber szó maga is „bujdosást" jelent, ezért egyes kutatók (pl. **Westermann**) inkább szimbolikus olvasatot javasolnak („a bujdosás állapotának földje"), míg mások megtartják a konkrét, bár azonosíthatatlan földrajzi hely olvasatát.
-- **Lámek dalának irodalmi/időbeli besorolása.** A vers (23-24. vers) formailag a Biblia egyik legrégebbi költői töredékének tartható; vitatott, hogy önálló, korábbi eredetű énekbetétről van-e szó, amelyet a szerkesztő illesztett be (**Westermann**, **Cassuto**), vagy a próza szerves részeként keletkezett.
+- **Nód földrajzi helye.** **Josephus Flavius** (*A zsidók története* I.2.2) valóságos helynek veszi, ahol Kain letelepedett és várost épített. **Keil–Delitzsch** és a *Cambridge Bible* az 1Móz 4:16 magyarázatában a nevet „bujdosás" értelműnek, a vidéket pedig meghatározhatatlannak tartja.
 - **A 4. és 5. fejezet genealógiájának viszonya.** A két listában több azonos vagy hasonló név szerepel (Hénok, Lámek, Metusélah/Metusaél) — vitatott, hogy ez két, egymástól független hagyomány párhuzamos lejegyzése-e (**Westermann**), vagy tudatos irodalmi kontraszt a kainita és a sétita vonal között (**Waltke**, **Hamilton**: a Kain-vonal kultúrateremtő, de Istent nem említő nemzedékek; a Séth-vonal az Úr nevének segítségül hívásával zárul).
+
+*Megjegyzés Lámek dalának irodalmi besorolásához:* a vers (23-24. vers) formailag a Biblia egyik legrégebbi költői töredékének tartható; **Westermann** és **Cassuto** önálló, korábbi eredetű énekbetétnek veszi, amelyet a szerkesztő illesztett be.
 
 ---
 
@@ -127,7 +139,9 @@ A תְּשׁוּקָה (*tesuká*) szó tudatos megismétlése a 3:16 és a 4:7 
 > 🔗 „...és a te vágyakozásod a te férjed felé lesz, ő pedig uralkodik te rajtad." (1Móz 3:16, Károli)
 > *(kulcsszó: vágyakozás — héberül tesuká, uralkodás — héberül másal)*
 
-**Miért kapcsolódik:** a 4:7 szó szerint, ugyanazzal a két ritka szóval idézi vissza a 3:16 szerkezetét — a bűn Kainhoz való viszonyát a nő-férfi bukott viszonyának mintájára írja le. *Ismétlődő motívum korábbi tanulmányodból: a „tesuká" szó (H8669) az egész Szentírásban mindössze háromszor fordul elő — 1Móz 3:16, 1Móz 4:7, és Én 7:11 —, ezért ez a kapcsolat különösen erős, konkordancia-alapú azonosítás, nem csupán tartalmi rokonság.*
+**Miért kapcsolódik:** a 4:7 szó szerint, ugyanazzal a két ritka szóval idézi vissza a 3:16 szerkezetét — a bűn Kainhoz való viszonyát a nő-férfi bukott viszonyának mintájára írja le. *Ismétlődő motívum korábbi tanulmányodból: a „tesuká" szó (H8669) az egész Szentírásban mindössze háromszor fordul elő — 1Móz 3:16, 1Móz 4:7, és Én 7:10 —, ezért ez a kapcsolat különösen erős, konkordancia-alapú azonosítás, nem csupán tartalmi rokonság.*
+
+【NAPLO: a *tesuká* harmadik helye 2026-12-23-án javítva (korábban 7:11); 3 igehely, 3 szó-előfordulás: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H8669 | n=3 | ts=2026-12-23T17:33Z】
 
 **Drash szinten:**
 
@@ -148,8 +162,6 @@ A תְּשׁוּקָה (*tesuká*) szó tudatos megismétlése a 3:16 és a 4:7 
 **Összegzés:** a négy kapcsolódás együtt azt mutatja, hogy Kain és Ábel története nem elszigetelt etiológiai epizód, hanem egy olyan mintázat kezdete — a bűn vágyakozó uralma, a testvéri felelősség, a hit általi elfogadás, és a kiáltó vér versus megbékélő vér ellentéte —, amely a Szentírás egészén végigfut egészen a Golgotáig.
 
 📎 Bővebben, önálló tematikus feldolgozásban: `Bun_kovetkezmenyeinek_gyuruzese_tematikus.md` ("A bűn következményeinek gyűrűzése — átok, föld és romlás" — a 4:7 חַטָּאת-jét mint a szó első bibliai előfordulását, és a 4:11 אָרוּר + אֲדָמָה párosát mint a 3:17 felcserélt szereposztású megismétlését tárgyalja).
-
-**A tanulmány után frissítendő `PaRDeS_motivumok.md` bejegyzések:** lásd a fejezet végén mellékelt, frissített motívum-napló kivonatot.
 
 ---
 
@@ -172,28 +184,9 @@ A szöveg műfaja elbeszélés, amelybe egy rövid, költői betét (Lámek dala
 Lásd a 2. pont táblázatát fent — a legfontosabb kiemelés a תְּשׁוּקָה (*tesuká*) és a רֹבֵץ (*rovéc*) szavak, mivel ezek hordozzák a fejezet legmélyebb rétegű, a 3. fejezethez visszakötő jelentését.
 
 **Történelmi és kulturális kontextus** *(konkrét, célzott)*
-A pásztor (Ábel) és földműves (Kain) foglalkozási ellentét az ókori közel-keleti irodalomban ismert toposz (pl. sumér „Pásztor és földműves vitája" szövegtípus) — a bibliai szöveg ugyanakkor nem a foglalkozások versengését, hanem a szív állapotát teszi a történet tétjévé, ezáltal tudatosan eltér a kortárs irodalmi mintától. A poligámia első említése (Lámek két felesége, 4:19) minden kommentár szerint a szöveg saját erkölcsi ívében negatív felhanggal jelenik meg — nem normatív mintaként, hanem a bűn eszkalálódásának egyik jeleként van bemutatva, a bosszúdallal együtt olvasva.
+A pásztor (Ábel) és földműves (Kain) foglalkozási ellentét az ókori közel-keleti irodalomban ismert toposz (pl. sumér „Pásztor és földműves vitája" szövegtípus) — a bibliai szöveg ugyanakkor nem a foglalkozások versengését, hanem a szív állapotát teszi a történet tétjévé, ezáltal tudatosan eltér a kortárs irodalmi mintától. A poligámia első említése (Lámek két felesége, 4:19) a szöveg saját erkölcsi ívében negatív felhanggal jelenik meg — nem normatív mintaként, hanem a bűn eszkalálódásának egyik jeleként van bemutatva, a bosszúdallal együtt olvasva.
 
 **Vitatott pontok jelzése** — lásd a fenti ⚠️ szakaszt a 3. pontban.
-
-**Alkalmazás és tanítványság**
-
-1. *Mit jelent ez a mai hívő mindennapi életében?* A harag és az elutasítottság érzése olyan pillanat, amelyben a bűn — a szöveg saját képével élve — „az ajtó előtt leselkedik": a kezeletlen, be nem vallott indulat az, ami átfordulhat pusztító cselekedetbe, nem maga az érzés.
-2. *Milyen konkrét lépést, döntést vagy szokásváltozást von maga után?* A figyelmeztetés pillanatában (mielőtt a tett megtörténne) tudatos megállás és Isten elé vitel a harag forrásával — a szöveg szerint ez az a pont, ahol az „uralkodás" ténylegesen gyakorolható.
-3. *Milyen érzelmi/lelki ellenállás merülhet fel ezzel kapcsolatban, és hogyan szólítja meg ezt a szöveg?* Az összehasonlítás okozta sértettség (miért fogadták el a másikét és nem az enyémet) könnyen igazságtalanság-érzetbe és önigazolásba fordul — a szöveg nem cáfolja Kain fájdalmát, de élesen szétválasztja azt a rá következő választástól: az elutasítottság érzése nem determinálja a tettet.
-
-**Nevesített tanítók szemszögéből** *(opcionális, kifejezett kérésre — forrásmegjelöléssel, a jóváhagyott lista szerint)*
-
-- **Derek Prince — az átok/áldás választása (4:11-12).** Prince a *"From Curse to Blessing"* c. rádiós tanításában kifejezetten Kain esetét idézi kulcspéldaként: elmondása szerint az átok jogi-szellemi láncolatban terjed — előbb a kígyóra, majd a földre (Ádám öröksége), majd „a következő nemzedékben Ádám saját fiára" —, vagyis ahol bűn lép be, ott az átok szükségszerűen követi. Prince ebből azt a gyakorlati tanítást vezeti le, hogy az átok ható ereje ma is felismerhető és — Krisztus keresztje által — megtörhető, mivel „Krisztus átokká lett értünk, hogy mi részesülhessünk minden áldásban" (vö. Gal 3:13). *Alkalmazási szempont:* Kain története nem csupán történelmi példa, hanem mintázat arra, hogyan hoz a kezeletlen bűn generációkon átívelő következményeket — amit Prince szerint a hívő tudatosan felismerhet és imában, Krisztus vére által megszakíthat.
-  *(Forrás: Derek Prince Ministries, „From Curse to Blessing", Derek Prince Legacy Radio; vö. *Blessing or Curse: You Can Choose*.)*
-
-- **Smith Wigglesworth — Ábel hite mint a hitélet első bibliai példája.** Wigglesworth a hitről szóló tanításait rendszeresen a Zsid 11:4 idézésével nyitja: „hit által ajánlott fel Ábel Istennek különb áldozatot, mint Kain" — és ezt a hit-hősök láncolatának (Ábel, Énokh, Noé, Ábrahám...) kiinduló láncszemeként kezeli. Wigglesworth számára Ábel nem a „helyes külső cselekedet" példája, hanem annak bizonyítéka, hogy Istennek tetsző dolog kizárólag hit által, nem emberi erőfeszítés vagy önerő által jön létre — ez összecseng a fejezet ⚠️ vitatott pontjával (Hamilton/Waltke hit-alapú olvasata Kain vs. Ábel áldozata kapcsán). *Alkalmazási szempont:* Wigglesworth szerint a mai hívő számára is az a kérdés, amit Ábel esete felvet: az Istennek hozott „áldozatunk" (időnk, szolgálatunk, adományunk) hitből fakad-e, vagy — Kainhoz hasonlóan — csupán saját erőfeszítésünkbe vetett bizalomból.
-  *(Forrás: Smith Wigglesworth prédikációi a hitről, pl. „By Faith" sorozat; vö. *Ever Increasing Faith*.)*
-
-- **Kenneth Hagin — uralkodás a bűn felett mint a hívő öröksége.** Hagin *„Changing of Lords"* c. tanítása a Róm 6:14 („a bűn ti rajtatok nem uralkodik") köré épül, és azt hangsúlyozza, hogy a hívő Krisztusban „urat váltott": ami korábban uralkodott felette (bűn, betegség, szegénység), afölött immár ő maga uralkodik — ahogy Hagin fogalmaz, ez „a Dominium napja". **Fontos módszertani megjegyzés:** ez a kapcsolat **tematikus, nem lexikai párhuzam** a 4:7 „uralkodjál rajta" (מָשַׁל, *másal*) felszólításával — Hagin nem magát az 1Móz 4:7 szakaszt magyarázza, hanem egy rokon, újszövetségi uralkodás-motívumot tanít, amely tartalmilag ugyanazt az elvet (a hívő felelőssége és képessége a bűn feletti uralomra) viszi tovább, immár a kereszt utáni, kegyelmi állapot felől nézve. *Alkalmazási szempont:* amíg Kain esetében az „uralkodjál rajta" parancs egy még beteljesületlen lehetőség volt (amit Kain el is bukott), Hagin azt tanítja, hogy Krisztusban ez a lehetőség ígéretből ténnyé, ajándékká válik — a hívő nem saját erejéből, hanem az „urat váltás" (Krisztus uralma alá kerülés) által nyer tényleges győzelmet ott, ahol Kain elbukott.
-  *(Forrás: Kenneth E. Hagin, „Changing of Lords" tanítás, Róm 6:14 alapján.)*
-
-*Összegzés:* a három tanító együtt a fejezet három rétegét világítja meg alkalmazási szinten: Prince az ítélet/átok oldalát (mit hoz a kezeletlen bűn, és hogyan törhető meg Krisztusban), Wigglesworth az elfogadott áldozat feltételét (hit, nem önerő), Hagin pedig a „uralkodjál rajta" parancs újszövetségi, kegyelmi beteljesedését.
 
 ---
 
