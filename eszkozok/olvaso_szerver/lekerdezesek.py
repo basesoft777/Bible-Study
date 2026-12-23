@@ -717,16 +717,38 @@ def strong_van(con, s):
     return False
 
 
+_HEBER_CIMSZO_RE = re.compile(r'[\u0590-\u05ff\ufb1d-\ufb4f]+\]?')
+_ELSO_SZO_RE = re.compile(r'[^\s,;:]+')
+
+
+def _gyakorisaggal(jel, szoveg, gyakorisag):
+    """(jel, szoveg) a BDB gyakoriságszámával (`_N`, több értéknél mind, ahogy a `blokkok._GYAKORISAG_RE` várja): a `jel`
+    után, jel nélkül a címszó (az első héber szó), héber szó nélkül az első szó után. A nem számjegy érték nem jelenik meg."""
+    n = ''.join('_' + x for x in re.findall(r'\d+', gyakorisag or ''))
+    if not n:
+        return jel, szoveg
+    if jel:
+        return jel + n, szoveg
+    m = _HEBER_CIMSZO_RE.search(szoveg) or _ELSO_SZO_RE.search(szoveg)
+    if not m:
+        return jel, szoveg
+    return jel, szoveg[:m.end()] + n + szoveg[m.end():]
+
+
 def _szakasz_szovegek(con, strongok):
-    """{strong: angol szócikkszöveg} a gondozott `bdb_szakaszok` táblából (sorszám szerint `jel` + `szoveg`, egy szóközzel); csak azoknak,
-    akiknek van sora. Üres, ha a tábla hiányzik (régebbi adatbázis)."""
+    """{strong: angol szócikkszöveg} a gondozott `bdb_szakaszok` táblából (sorszám szerint `jel` + `szoveg`, egy szóközzel, a
+    gyakoriságszámmal); csak azoknak, akiknek van sora. A hiányzó tábla hiba: a nyers szöveg nem léphet a helyére."""
     ki = defaultdict(list)
     try:
-        for s, jel, szoveg in _in(con, 'SELECT strong, jel, szoveg FROM bdb_szakaszok WHERE strong IN ',
-                                  ' ORDER BY strong, CAST(sorszam AS INTEGER)', strongok):
-            ki[s].extend(t for t in (jel, szoveg) if t)
-    except sqlite3.OperationalError:
-        return {}
+        sorok = list(_in(con, 'SELECT * FROM bdb_szakaszok WHERE strong IN ', ' ORDER BY strong, CAST(sorszam AS INTEGER)',
+                         strongok))
+        oszl = [r[1] for r in con.execute('PRAGMA table_info(bdb_szakaszok)')]
+    except sqlite3.OperationalError as e:
+        raise RuntimeError('a gondozott `bdb_szakaszok` tábla nem olvasható (%s): az adatbázist újra kell építeni '
+                           '(eszkozok/sqlite_epit.py); a nyers BDB-szöveg nem adható helyette' % e) from e
+    for sor in sorok:
+        r = dict(zip(oszl, sor))
+        ki[r['strong']].extend(t for t in _gyakorisaggal(r['jel'], r['szoveg'], r.get('gyakorisag')) if t)
     return {s: ' '.join(t) for s, t in ki.items()}
 
 

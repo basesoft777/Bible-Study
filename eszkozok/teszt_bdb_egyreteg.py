@@ -183,6 +183,19 @@ class BdbAngol(unittest.TestCase):
         self.assertEqual(Q.bdb_angol(con, 'H2'), 'nyers ketto')
         self.assertIsNone(Q.bdb_angol(con, 'H3'))
 
+    def test_gyakorisag_a_cimszo_es_a_jel_utan(self):
+        con = sqlite3.connect(':memory:')
+        con.execute('CREATE TABLE bdb_szakaszok (strong TEXT, sorszam TEXT, jel TEXT, szoveg TEXT, gyakorisag TEXT)')
+        con.executemany('INSERT INTO bdb_szakaszok VALUES (?, ?, ?, ?, ?)',
+                        [('H1', '1', '', 'I. אָבַל verb mourn', '39'), ('H1', '2', 'a.', 'אבל text', '9,19'), ('H1', '3', '', 'x', 'k')])
+        self.assertEqual(Q.bdb_angol(con, 'H1'), 'I. אָבַל_39 verb mourn a._9_19 אבל text x')
+
+    def test_hianyzo_szakasztabla_hangos_hiba(self):
+        con = sqlite3.connect(':memory:')
+        con.execute('CREATE TABLE bdb (strong TEXT, teljes_szocikk TEXT)')
+        con.execute("INSERT INTO bdb VALUES ('H1', 'nyers')")
+        with self.assertRaisesRegex(RuntimeError, 'bdb_szakaszok'):
+            Q.bdb_angol(con, 'H1')
 
 if __name__ == '__main__':
     unittest.main(verbosity=1)
