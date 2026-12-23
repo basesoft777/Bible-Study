@@ -60,6 +60,10 @@ stdout as instructions for the compaction summary”, code.claude.com/docs/en/ho
 SessionStart-ág (`source` = `compact`, a tömörítés után): `additionalContext`-ként a handoff-utasítást adja; ez nem függ attól,
 hogy az összefoglaló megőrizte-e a PreCompact-utasítást.
 
+Ideiglenes kényszer (a szerkesztő, 2026-12-23: „500 K-ra tegyünk hard limitet , ekkor mindenképpen cserész”): amíg az
+`adat/kapu_modok.tsv` `kemeny_csere` sora `bukik`, 500 ezernél a `eszkozok/kemeny_csere_or.py` kényszeríti ki a cserét; ilyenkor itt a
+300 ezres üzenet az utódról is szól, és a 850 ezres ág nem él. `figyelmeztet` módnál vagy hiányzó sornál minden a fentiek szerint megy.
+
 A szkript soha nem állítja meg a munkát: hiba esetén csendben kilép 0-val. A nyers átiratot nem írja ki.
 Állapot: a küszöb, amelynél már szólt, és az utolsó esemény jelzője sessionönként a rendszer ideiglenes mappájában.
 
@@ -91,6 +95,9 @@ TOMORITES_ARANY = 0.92  # ismeretlen modellre; mért 2026-12-13: 400 ezres ablak
 ALLAPOT_MAPPA = tempfile.gettempdir()
 KETTOS_ABLAK = 60  # másodperc: ennyin belül azonos bemenet = ugyanaz az esemény (PreCompact/SessionStart ismétlődő bemenete miatt)
 KEMENY_KUSZOB = 850000  # a gazda második, kemény jelzése (a szerkesztő, 2026-12-13: „mehet mind a négy”)
+KENYSZER_KUSZOB = 500000  # az ideiglenes kényszer határa (kemeny_csere_or.py); felülírja a PARDES_KEMENY_CSERE_KUSZOB
+KENYSZER_VALTOZO = 'PARDES_KEMENY_CSERE_KUSZOB'
+KAPU_MODOK = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'adat', 'kapu_modok.tsv')
 BIZTONSAGI_ARANY = 0.80
 ABLAK_VALTOZO = 'CLAUDE_CODE_AUTO_COMPACT_WINDOW'
 FELHASZNALOI_BEALLITAS = os.path.join(os.path.expanduser('~'), '.claude', 'settings.json')
@@ -295,9 +302,22 @@ def ablak_kuszob(ablak, modell=None):
     return min(csere_kuszob(), int(ablak * bizt)), int(ablak * tabla_sor(modell, ablak)[1])
 
 
+def kemeny_csere_el():
+    """True, ha az ideiglenes kényszer kapcsolója (`adat/kapu_modok.tsv`, `kemeny_csere`) `bukik`; hiányzó sornál, táblánál False."""
+    try:
+        with open(KAPU_MODOK, encoding='utf-8') as f:
+            for sor in f:
+                m = sor.rstrip('\r\n').split('\t')
+                if m[0] == 'kemeny_csere':
+                    return len(m) > 1 and m[1].strip() == 'bukik'
+    except (OSError, ValueError):
+        pass
+    return False
+
+
 def kemeny_ervenyes(ablak, modell=None):
     """A 850 ezres kemény jelzés csak ott él, ahol az első küszöb fölött és a tömörítés előtt van (1 milliós ablak)."""
-    if not ablak:
+    if not ablak or kemeny_csere_el():
         return False
     elso, tomorites = ablak_kuszob(ablak, modell)
     return elso < KEMENY_KUSZOB < tomorites
@@ -347,14 +367,25 @@ ORK_RESZ = ('Kapitány/orkesztrátor: írj átadót a repóba (csak a tervtábl�
 GAZDA_KEMENY = 'Gazda: állj meg a lépés végén; a handoff legyen kész, szólj a kapitánynak.'
 
 
+GAZDA_KENYSZER = (' Ha a hátralévő munkád várhatóan nem fér bele %d ezerig, jelezd a kapitánynak: „UTÓD KELL (<lépés>)”; utódot te nem '
+                  'indítasz. %d ezernél a hook csak a mentést, az átadót és a jelzést engedi (`eszkozok/kemeny_csere_or.py`).'
+                  % (KENYSZER_KUSZOB // 1000, KENYSZER_KUSZOB // 1000))
+ORK_KENYSZER = ('Kapitány/orkesztrátor: írj átadót (csak a tervtáblában nem álló élő ügyek), és indíts EGY készenléti utódot '
+                '(`.claude/commands/csere.md` „Készenléti utód”); ha az app elutasítja, egy sorban mondd meg a szerkesztőnek, és kérd, hogy az '
+                'asztali alkalmazásból írjon; automatikus körben kártyát adj (`own_initiative`). %d ezernél a hook az átadáson kívül mindent '
+                'elutasít (`eszkozok/kemeny_csere_or.py`).' % (KENYSZER_KUSZOB // 1000))
+
+
 def gazda_teendo(ablak=None, modell=None):
     """A gazda első (küszöb-)üzenete: 1 milliós ablakon lépéshatár + 850-es halasztás; ismert kisebb ablakon azonnali handoff;
     ablak nélkül a lépéshatári alapszöveg."""
     if kemeny_ervenyes(ablak, modell):
         return GAZDA_RESZ + GAZDA_HALASZTAS
     if ablak:
-        return GAZDA_AZONNAL % (ablak_kuszob(ablak, modell)[1] // 1000)
-    return GAZDA_RESZ
+        tomorites = ablak_kuszob(ablak, modell)[1]
+        if not (kemeny_csere_el() and tomorites > KENYSZER_KUSZOB):
+            return GAZDA_AZONNAL % (tomorites // 1000)
+    return GAZDA_RESZ + (GAZDA_KENYSZER if kemeny_csere_el() else '')
 
 
 def uzenet(tokenek, szint, ablak=None, szerep=None, modell=None):
@@ -367,7 +398,8 @@ def uzenet(tokenek, szint, ablak=None, szerep=None, modell=None):
         teendo = GAZDA_KEMENY
     else:
         gazda = gazda_teendo(ablak, modell)
-        teendo = {'gazda': gazda, 'orkesztrator': ORK_RESZ}.get(szerep, gazda + ' ' + ORK_RESZ)
+        ork = ORK_KENYSZER if kemeny_csere_el() else ORK_RESZ
+        teendo = {'gazda': gazda, 'orkesztrator': ork}.get(szerep, gazda + ' ' + ork)
     return 'KONTEXTUS-%d: %d ezer%s. %s' % (szint // 1000, tokenek // 1000, ablak_resz, teendo)
 
 

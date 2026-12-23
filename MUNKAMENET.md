@@ -314,6 +314,8 @@ A csomagba sorolást a `python eszkozok/feladatok.py csomag <id> …` ellenőrzi
 | mérő/kódoló gazda (Sonnet, 400k) | 300 ezernél azonnal handoff, új lépést nem kezd | a tömörítés kb. 368 ezernél (kb. 68 ezer tartalék) |
 | alágens | nincs; a jelentés rövid, a részlet fájlba (lent, „Alágens-brief, visszajelzés és üzenet az orkesztrátornak”) | — |
 
+Átmenetileg, amíg a `kemeny_csere` kapcsoló (`adat/kapu_modok.tsv`) `bukik`, a kapitánynak és a gazdának 500 ezer a kötelező határ (`eszkozok/kemeny_csere_or.py`).
+
 Gép: `kontextus_figyelo.py` (jelzés `KONTEXTUS-<küszöb>`; a szerep a session címéből: „Kapitány”, „Orkesztrátor” vagy „Integrátor” kezdetű cím orkesztrátor, más cím gazda, cím nélkül mindkettőnek szól (a régi címszabály: `CSAPDAK.md`); PreCompact-utasítás és SessionStart-emlékeztető; ablaktábla: `eszkozok/kontextus_ablak.json`; DT1168). Az „egy kéz” (K1) egy modell, amely az egész prózát olvassa, nem egy session. Cserénél az előd a végén leválik. **A csere alapmódja** (2026-12-13): repóbeli átadó + `handoff:handoff`-mutató (`CSAPDAK.md` „Az átadó önálló”; `F241-K56`).
 
 *Ha a szerkesztő átadót kér:* minden döntés indoklással fájlba kerül; a tervlépés bemenete az `adat/terv_bemenetek.tsv` (SEMA 2.82; E45), az átadó a táblára hivatkozik. Csere előtt `python eszkozok/jegyzet_leltar.py --kapu` (nyitott ágon `--alap HEAD`): a jegyzetmappában maradt tartalmi fájl a `naplok/`-ba megy, vagy indokkal az `adat/jegyzet_leltar_kivetelek.tsv`-be (SEMA 2.84; F251). Átadó: E48, `gepsor.py leszed`; `CSAPDAK.md` „Az átadó önálló”.
