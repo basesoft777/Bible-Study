@@ -247,46 +247,109 @@ def t1_d62(jegy, prof, sorok, tarolt):
 
 
 def ures_bdb_tablak(d):
-    """A BDB-javítóréteg táblái fejléccel, sor nélkül: a hiányzó tábla hiba, ezért a próbának is meg kell adnia."""
-    ir(os.path.join(d, 'adat', 'bdb_forras_javitas.tsv'), [['strong', 'sorszam', 'forras_alak', 'javitott_alak', 'allapot']])
-    ir(os.path.join(d, 'adat', 'szotar_hu_javitas.tsv'), [['szotar', 'strong', 'kulcs', 'hibas_alak', 'javitott_alak']])
+    """A BDB-javítóréteg táblái egy-egy semleges (H9999) sorral: a hiányzó és a csak fejléces tábla hiba."""
+    ir(os.path.join(d, 'adat', 'bdb_forras_javitas.tsv'),
+       [['strong', 'sorszam', 'forras_alak', 'javitott_alak', 'allapot'], ['H9999', '1', 'x', 'y', 'javitva']])
+    ir(os.path.join(d, 'adat', 'szotar_hu_javitas.tsv'),
+       [['szotar', 'strong', 'kulcs', 'hibas_alak', 'javitott_alak'], ['BDB', 'H9999', '1', 'x', 'y']])
     ir(os.path.join(d, 'adat', 'bdb_igehely_javitas.tsv'),
-       [['strong', 'forras_hivatkozas', 'javitott_hivatkozas', 'allapot']])
-    ir(os.path.join(d, 'adat', 'bdb_szakasz_hu.tsv'), [['strong', 'sorszam', 'szoveg_hu']])
+       [['strong', 'forras_hivatkozas', 'javitott_hivatkozas', 'allapot'], ['H9999', 'x', 'y', 'javitva']])
+    ir(os.path.join(d, 'adat', 'bdb_szakasz_hu.tsv'), [['strong', 'sorszam', 'szoveg_hu'], ['H9999', '1', 'x']])
+
+
+def bukik(hiv, rel, mit):
+    """A `hiv` hibával álljon meg, és a hiba nevezze meg a `rel` táblát."""
+    try:
+        hiv()
+    except (FileNotFoundError, ValueError) as e:
+        all_(rel in str(e), '%s: a hiba nem nevezi meg a táblát: %s' % (mit, e))
+    else:
+        all_(False, '%s: a %s csendben lefut' % (mit, rel))
+
+
+def fajl_allapot(ut, allapot):
+    """'nincs' | 'ures' (0 bájt) | 'fejlec' (csak fejléc) | 'sor' (egy adatsorral)."""
+    if os.path.exists(ut):
+        os.remove(ut)
+    os.makedirs(os.path.dirname(ut), exist_ok=True)
+    if allapot != 'nincs':
+        ir(ut, {'ures': [], 'fejlec': [['strong', 'a', 'b']], 'sor': [['strong', 'a', 'b'], ['H9999', '1', '2']]}[allapot])
+
+
+ROSSZ_ALLAPOTOK = ('nincs', 'ures', 'fejlec')
 
 
 def hianyzo_tabla(jegy, prof, sorok, tarolt):
-    """A hiányzó tábla hiba; csak a név szerint megszűnt tábla hiányozhat, kiírt jelzéssel (nem csendes nulla)."""
+    """A hiányzó, az üres és a csak fejléces kötelező tábla hiba; csak a név szerint megszűnt tábla hiányozhat, ha minden
+    utódja adatsorral áll (kiírt jelzéssel), és csak a név szerint kivett tábla állhat csak fejléccel."""
     d = tempfile.mkdtemp(prefix='elszamolas_hiany_')
     try:
+        sys.path.append(os.path.join(E.REPO, 'eszkozok'))
+        import folt_kapu
+        all_(E.MEGSZUNT_TABLAK == folt_kapu.MEGSZUNT_TABLAK, 'hiány: a folt-kapu és az elszámolás megszűnt táblái eltérnek')
         megszunt = 'adat/bdb_forras_javitas.tsv'
         all_(set(E.MEGSZUNT_TABLAK) == {megszunt}, 'hiány: a megszűnt táblák listája: %s' % sorted(E.MEGSZUNT_TABLAK))
-        sys.path.insert(0, os.path.join(E.REPO, 'eszkozok'))
-        import folt_kapu
-        kapu = getattr(folt_kapu, 'MEGSZUNT_TABLAK', None)       # a #1480 hozza; amint megvan, egyeznie kell
-        all_(kapu is None or kapu == E.MEGSZUNT_TABLAK, 'hiány: a folt-kapu és az elszámolás megszűnt táblái eltérnek')
+        utodok = folt_kapu.MEGSZUNT_TABLAK[megszunt]
+
+        def ut(rel):
+            return os.path.join(d, *rel.split('/'))
+        for u in utodok:
+            fajl_allapot(ut(u), 'sor')
         ctx, ki = E.Kornyezet(d), io.StringIO()
         with contextlib.redirect_stderr(ki):
             all_(ctx.tabla(megszunt) == [] and ctx.tabla(megszunt) == [], 'hiány: a megszűnt tábla nem üres')
-        all_(ki.getvalue().count(megszunt) == 1 and 'JELZÉS' in ki.getvalue(),
+        all_(ki.getvalue().count('JELZÉS') == 1 and megszunt in ki.getvalue(),
              'hiány: a megszűnt tábláról nem pontosan egy jelzés: %r' % ki.getvalue())
-        s = E.Sor(strong='H0001', szotar='BDB', ma='Gen 1:1', helyes='Gen 1:2', cellak={})
-        for rel, hiv in (('adat/szotar_hu_javitas.tsv', lambda c: E.javitoreteg(s, c)),
-                         ('adat/nincs_ilyen.tsv', lambda c: c.tabla('adat/nincs_ilyen.tsv')),
-                         ('adat/nincs_index.tsv', lambda c: c.index('adat/nincs_index.tsv', ('a',), 'b'))):
-            try:
-                hiv(E.Kornyezet(d))
-                all_(False, 'hiány: a hiányzó %s csendben nulla sor' % rel)
-            except FileNotFoundError as e:
-                all_(rel in str(e), 'hiány: a hiba nem nevezi meg a táblát: %s' % e)
+        for u in utodok:                                                 # a megszűnt tábla utódai
+            for allapot in ROSSZ_ALLAPOTOK:
+                fajl_allapot(ut(u), allapot)
+                with contextlib.redirect_stderr(io.StringIO()):
+                    bukik(lambda: E.Kornyezet(d).tabla(megszunt), u, 'hiány: az utód „%s”' % allapot)
+                fajl_allapot(ut(u), 'sor')
+        rel = 'adat/nincs_ilyen.tsv'                                     # bármely más tábla, minden hívási úton
+        for allapot in ROSSZ_ALLAPOTOK:
+            fajl_allapot(ut(rel), allapot)
+            for mit, hiv in (('tabla', lambda: E.Kornyezet(d).tabla(rel)),
+                             ('index', lambda: E.Kornyezet(d).index(rel, ('a',), 'b')),
+                             ('halmaz', lambda: E.Kornyezet(d).halmaz(rel + '#a=b'))):
+                bukik(hiv, rel, 'hiány: %s „%s”' % (mit, allapot))
+        lsj = 'konkordancia/LSJ_teljes.tsv'
+        for allapot in ROSSZ_ALLAPOTOK:
+            fajl_allapot(ut(lsj), allapot)
+            bukik(lambda: E.Kornyezet(d).lsj('G0001'), lsj, 'hiány: lsj „%s”' % allapot)
+        kivett = 'adat/sece_javitas.tsv'
+        all_(set(E.CSAK_FEJLECES_LEHET) == {kivett}, 'hiány: a csak fejléces kivételek: %s' % sorted(E.CSAK_FEJLECES_LEHET))
+        fajl_allapot(ut(kivett), 'fejlec')
+        all_(E.Kornyezet(d).tabla(kivett) == [], 'hiány: a kivett, csak fejléces tábla nem üres')
+        for allapot in ('nincs', 'ures'):
+            fajl_allapot(ut(kivett), allapot)
+            bukik(lambda: E.Kornyezet(d).tabla(kivett), kivett, 'hiány: a kivett tábla „%s”' % allapot)
         import jelentes
-        try:
-            jelentes.kerdesek(d, [], [])
-            all_(False, 'hiány: a jelentés a hiányzó TANU_meres/igehely.tsv-re „0 sort” ír')
-        except FileNotFoundError:
-            pass
+        rel = 'naplok/TANU_meres/igehely.tsv'
+        for allapot in ROSSZ_ALLAPOTOK:
+            fajl_allapot(ut(rel), allapot)
+            bukik(lambda: jelentes.kerdesek(d, [], []), rel, 'hiány: jelentés „%s”' % allapot)
     finally:
         shutil.rmtree(d, ignore_errors=True)
+
+
+def t8_regi_hely(jegy, prof, sorok, tarolt):
+    """A kihagyott-listában nem hiba a sor, ha a régi igehely a héber számozásban létezik, és a Strong-szó ott áll."""
+    ctx = E.Kornyezet(E.REPO)
+
+    def jo(strong, ma):
+        return E.regi_hely_jo(E.Sor(strong=strong, ma=ma), ctx)
+    all_(jo('H3207', 'Joel 4:3'), 'régi hely: a jó héber számozású hely nem jó')
+    all_(not jo('H0001', 'Joel 4:3'), 'régi hely: más Strong-szóra is jó')
+    all_(not jo('H3207', 'Joel 4:99'), 'régi hely: nem létező versre is jó')
+    all_(not jo('H3207', '4:3'), 'régi hely: könyv nélküli hivatkozásra is jó')
+    ss = [s for s in sorok if s.tabla.endswith('F241_BDB_kihagyott_2026-12-19.tsv')]
+    tobbszor = [s for s in ss if s.ertek == 'tobbszor_all_a_szakaszban']
+    all_(len(tobbszor) == 3 and all(s.fajta == 'nem_hiba' for s in tobbszor),
+         'régi hely: a `tobbszor_all` sorok nem mind „nem hiba”: %s' % [(s.strong, s.ma, s.fajta) for s in tobbszor])
+    akadaly = [s for s in ss if s.ertek in ('nem_all_a_magyarban', 'nem_fej_vers_alak')]
+    all_(len(akadaly) == 97 and not any(s.fajta == 'nem_hiba' for s in akadaly),
+         'régi hely: akadály-sor is „nem hiba”: %d sor' % len(akadaly))
 
 
 def t2_szakasz(jegy, prof, sorok, tarolt):
@@ -374,7 +437,7 @@ def k2_nyitott(jegy, prof, sorok, tarolt):
     try:
         ures_bdb_tablak(d)
         fej = ['strong', 'sorszam', 'elofordulas', 'forras_alak', 'javitott_alak', 'allapot']
-        ir(os.path.join(d, 'adat', 'bdb_szakaszok.tsv'), [['strong', 'sorszam', 'szoveg']])
+        ir(os.path.join(d, 'adat', 'bdb_szakaszok.tsv'), [['strong', 'sorszam', 'szoveg'], ['H9999', '1', 'x']])
 
         def jav(ma, el, *sorai):
             ir(os.path.join(d, 'adat', 'bdb_forras_javitas.tsv'), [fej] + [['H0001', '5'] + list(x) for x in sorai])
@@ -453,7 +516,8 @@ def k2_jelentes(jegy, prof, sorok, tarolt):
 
 
 TETELEK = (hianyzo_tabla, t1_d62, t2_szakasz, t3_bdb_mutato, t4_mar_kezelt, t6_azonos, t7_jelolt,    # az 5. a `rontasok`
-           k2_nyitott, k2_nem_letezo, k2_felulir, k2_jelentes)
+           k2_nyitott, k2_nem_letezo, k2_felulir, k2_jelentes,
+           t8_regi_hely)
 
 
 # (e) független próba: javítások, amelyekről a git-történetből tudható, hogy az adatban vannak (proba.py)

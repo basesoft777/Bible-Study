@@ -83,8 +83,17 @@ ellenőrzi, hogy a számláló látja őket. Új felismerési hibánál előszö
 
 ## Hiányzó tábla
 
-A segédtábla hiánya hiba, nem nulla sor. Kivétel a név szerint megszűnt tábla (`elszamolas.py` `MEGSZUNT_TABLAK`): a
-tartalma beolvadt a forrásadatba, a futás `JELZÉS` sort ír a stderr-re. Ma egy ilyen van: `adat/bdb_forras_javitas.tsv`.
+A hiányzó, az üres (0 bájt) és a csak fejléces segédtábla hiba, nem nulla sor. Két név szerinti kivétel van:
+
+- **Megszűnt tábla** (`MEGSZUNT_TABLAK`, egy helyen: `eszkozok/folt_kapu.py`): a fájlja hiányozhat, ha minden utódja
+  legalább egy adatsorral áll; a futás `JELZÉS` sort ír a stderr-re. Ma egy ilyen van: `adat/bdb_forras_javitas.tsv`.
+- **Jogosan csak fejléces tábla** (`elszamolas.py` `CSAK_FEJLECES_LEHET`): ma az `adat/sece_javitas.tsv` (a KI23.2 a
+  javításokat az adatba írta). Hiányozni és 0 bájtos lenni ez sem lehet.
+
+## Kihagyott BDB-sor: a régi hely
+
+A kihagyott-lista (`bdb_kihagyott`) „hiba” sora a be nem írás okából jön, nem ítéletből. Ha a régi igehely verse a héber
+(Macula) számozásban létezik, és ott a sor Strong-szava áll, a sor `nem_hiba` (`regi_hely_jo`).
 
 ## Kimenet
 
