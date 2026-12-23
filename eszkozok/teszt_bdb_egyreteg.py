@@ -203,6 +203,14 @@ class NincsJavitoreteg(unittest.TestCase):
         os.path.join('adatmero', 'teszt_adatmero.py'),
         os.path.join('minoseg', 'minoseg.py'),                         # a törölt tábla sorkulcsa a diff-őrben
         os.path.join('minoseg', 'teszt_minoseg.py'),
+        # a #1480 kapui: a megszűnt táblát ismert megszűnésként, az utódjával együtt nevezik meg
+        'teszt_folt_kapu.py',
+        os.path.join('lapgen', 'regresszio.py'),                       # MEGSZUNT_BEMENET: megszűnt bemenet -> utód
+        os.path.join('lapgen', 'tesztek', 'teszt_regresszio.py'),
+        os.path.join('lapgen', 'tesztek', 'teszt_szerkezet.py'),
+        os.path.join('elszamolas', 'elszamolas.py'),                   # régi állapotok elszámolása; nem írható itt
+        os.path.join('elszamolas', 'jelentes.py'),
+        os.path.join('elszamolas', 'teszt_elszamolas.py'),
         'teszt_bdb_egyreteg.py',                                       # RegiMegjelenites: az archivált tábla mint mérce
     )
 
