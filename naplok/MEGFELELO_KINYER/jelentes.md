@@ -55,10 +55,10 @@ A PR kommentjében álló független ellenőrzés 3 eltérést talált; a javít
 | hat vers idegen szöveget is kap | javítva: 6 → 0 |
 | csonka szöveg: 4Móz 29:39, Hós 1:11, Hós 11:11 | javítva |
 | Zak 3:2 kimarad | javítva |
-| Ézs 64:1 eleje az MT 63:19 végén áll | nyitott tétel (N-F194ezshatvannegy) |
+| Ézs 64:1 eleje az MT 63:19 végén áll | nyitott tétel (N325) |
 
 - Szöveget kapó vers: 15 123 → 15 124. Pontosan a tíz érintett vers szövege változott, minden más kulcsé azonos az `5759c298` fejével.
-- **Az ok, pontosítva:** latin vagy görög összevonás csak az 1Móz 5:31, 50:22 és a 2Móz 35:15 esetében áll. Az 5Móz 23:24–25-nél két alternatív számozási sor adódik össze, a 2Móz 37:13-nál egy csak a latinnal egyező sor. A közös gyökér a `karoli_mt_terkep`, amely a térkép minden használható sorát összefűzi; ez itt nem változott (N-F194tobbmtvers).
+- **Az ok, pontosítva:** latin vagy görög összevonás csak az 1Móz 5:31, 50:22 és a 2Móz 35:15 esetében áll. Az 5Móz 23:24–25-nél két alternatív számozási sor adódik össze, a 2Móz 37:13-nál egy csak a latinnal egyező sor. A közös gyökér a `karoli_mt_terkep`, amely a térkép minden használható sorát összefűzi; ez itt nem változott (N324).
 
 ## Mi nem futott
 
@@ -69,4 +69,4 @@ A PR kommentjében álló független ellenőrzés 3 eltérést talált; a javít
 - Az ISTENTISZT-001 kilenc ellenőrizetlen sorának (6 Targum, 3 Vulgata) `beolvas`-a, külön adatlépésben (N181).
 - Az Ézs 9 az N-F146a után (N181).
 - **Az `lxx` éles futása előtt szűrendő:** az újrafuttatás ÚSZ-i helyekre új gépi LXX-sorokat is felvenne (HAMART-001 6, TEREMT-001 9, ISTENTISZT-001 0). Ez a régi kódban is így volt, a viselkedés nem változott; a leírás most kimondja.
-- A közös térképfüggvény (N-F194tobbmtvers) és az Ézs 64:1 (N-F194ezshatvannegy).
+- A közös térképfüggvény (N324) és az Ézs 64:1 (N325).
