@@ -47,15 +47,20 @@ A kihagyás érvet és Sod-állítást nem döntött meg: a Sod a hetedik nap ny
 | a *bará* minden előfordulása (47 igehely, 55 szó) | `scope=TAHOT-teljes \| forras=TAHOT_kivonat.tsv \| strong=H1254 \| n=47 \| ts=2026-12-23T17:04Z` |
 | a *bará* igetörzsei: Qal 38, Nifal 10, Piél 5, Hifil 1; az 1:27 három alakja Qal | `scope=Macula_heber-teljes \| forras=Macula_heber_*.tsv (strong, morf oszlop) \| strong=H1254 \| n=54 \| ts=2026-12-23T17:05Z` (saját olvasó szkript) |
 | a *tohú vavohú* szópár: 1Móz 1:2, Jer 4:23, Ézs 34:11 | `scope=TAHOT-teljes+TAGNT-teljes \| forras=TAGNT_kivonat.tsv+TAHOT_kivonat.tsv \| strong=H8414+H0922 \| n=3 \| ts=2026-12-23T17:05Z` |
-| az *eikón* igehelyei (az Ef 4:24 nincs köztük) | `scope=TAGNT-teljes \| forras=TAGNT_kivonat.tsv \| strong=G1504 \| n=20 \| ts=2026-12-23T17:07Z` |
+| az *eikón* igehelyei (20 igehely, 23 szó; az Ef 4:24 nincs köztük) | `scope=TAGNT-teljes \| forras=TAGNT_kivonat.tsv \| strong=G1504 \| n=20 \| ts=2026-12-23T18:07Z` |
+| a *ruach* minden előfordulása (348 igehely, 378 szó) | `scope=TAHOT-teljes \| forras=TAHOT_kivonat.tsv \| strong=H7307 \| n=348 \| ts=2026-12-23T18:07Z` |
 | a TEREMT-002 állapota | `scope=adat/motivumok.tsv \| forras=manual (sorolvasás) \| ts=2026-12-23T17:05Z` |
 
 A *celem* jelentés szerinti csoportosítása `manual`, a BDB szócikke alapján: tárgyi kép 10 (6 bálvány, 3 fogadalmi tárgy, 1 falfestmény), az ember mint képmás 5, látszat 2. A Middleton-recenziót ez a menet nem nyitotta meg újra.
 
+## Kiegészítés az ellenőrzés előtt (a kapitány döntése, 2026-12-23)
+
+1. **4. pont, a Kol 1:15 kiegészítése:** az Ef 4:24 kikerült az *eikón* igehelyei közül (a versben a szó nem áll); a „mind a négy” helyett „mind a három”; a 23 szó-előfordulás mellett a 20 igehely is áll, a lekérdezés sorával.
+2. **7. pont, szótábla:** a *celem* sorában „5 idézet” helyett „4 idézet” (Kol 1:15, 3:10; 2Kor 3:18; 1Kor 11:7); a *ruach* értéke 377 helyett 378 szó, 348 igehely, a lekérdezés sorával.
+
 ## Észrevett, nem javított
 
-- **4. pont, Kol 1:15 kiegészítése: az Ef 4:24-ben nincs *eikón*.** A tanulmány azt állítja, hogy az Ef 4:24 „ugyanezt a szót osztja meg”; a lekérdezés szerint nem. Ugyanez áll a v4 verziósorban, a 7. pont „5 idézet” értékében, a kereszthivatkozás-naplóban és a motívumnaplóban (Ef 4:24, „mind εἰκών”). Hamis olvasói állítás, a kapitány döntésére vár.
-- 7. pont, szótábla: a *rúach* értéke 377; a mai lekérdezés 348 igehelyet ad (`scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H7307 | n=348 | ts=2026-12-23T17:05Z`).
+- Az Ef 4:24 mint *eikón*-hely a v4 verziósorban (történet, változatlan), a kereszthivatkozás-naplóban és a motívumnaplóban is áll; ezeket ez a menet nem írja, a kapitány a TZ1 listájára veszi.
 - Vitatott pont 1: Morris és Whitcomb, illetve Ross mellett szervezet is áll (Institute for Creation Research, Reasons to Believe); az audit nem jelölte.
 - 4. pont: a `Tehom_tematikus.md` ma az `archivum/TEREMT-001/` alatt van; a tanulmány utalása útvonal nélküli.
 - Nullázatlan Strong-számok a nem érintett sorokon (terv, 2. pont).

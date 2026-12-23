@@ -3,7 +3,8 @@
 *v7 — 2026-12-23 (F75, 7. menet: az Isten képmásáról szóló lexikai érv javított számokkal, a projekt
 olvasataként jelölve, a királyszobor-párhuzam Middletonnál megnevezve [DT1242]; a *bará* igéről szóló
 állítás igetörzsre szűkítve [DT1241]; a *tohú vavohú* elavult naplójegyzete a mai állapotra cserélve
-[TEREMT-002]; az „Alkalmazás és tanítványság” rész a nevesített tanítókkal együtt kikerült.)*
+[TEREMT-002]; az Ef 4:24 kikerült az *eikón* szó igehelyei közül, mert ott a szó nem áll; a *rúach*
+előfordulásszáma javítva; az „Alkalmazás és tanítványság” rész a nevesített tanítókkal együtt kikerült.)*
 
 *v6 — 2026.09.04 (Retroaktív 2/f-audit [protokoll v5] elvégezve: a
 תֹהוּ וָבֹהוּ [H8414/H0922] szópár teljes körű együttes-előfordulás
@@ -288,7 +289,7 @@ A hetedik napi nyugalom (2:2-3) — amelyet Isten maga tart, nem fáradtságból
 > *"A ki képe a láthatatlan Istennek, minden teremtménynek előtte született."* **(kulcsszó: képmás — héberül *celem*, görögül *eikón*)**
 > Amíg 1Móz 1:27 szerint az ember Isten képére teremtetett, Pál Krisztust magát nevezi a láthatatlan Isten **tökéletes képmásának** — a *celem*/*eikón* motívum végső, torzítatlan beteljesedése.
 >
-> **📚 Kiegészítés (LXX-alapú lexikai audit):** a LXX 1Móz 1:26 (צֶלֶם, *celem* → εἰκών, *eikón*) és Kol 1:15 közös szava (εἰκών, *eikón*, G1504, mindössze 23 újszövetségi előfordulás — ritka, specifikus szó) **ugyanezt** a szót osztja meg **Kol 3:10**, **Ef 4:24**, **2Kor 3:18** és **1Kor 11:7** verssel is. Mind a négy lexikailag ugyanolyan erősen kötődik a *celem*/*eikón* motívumhoz, mint a jelenleg idézett Kol 1:15 — különösen **2Kor 3:18** ("Mi pedig az Úrnak dicsőségét mintegy tükörben szemlélvén, ugyanazon ábrázatra elváltozunk...") érdemel figyelmet, mert a "megújulás/elváltozás" dinamikáját adja hozzá a Kol 1:15 statikus "képmás" kijelentéséhez.
+> **📚 Kiegészítés (LXX-alapú lexikai audit):** a LXX 1Móz 1:26 (צֶלֶם, *celem* → εἰκών, *eikón*) és Kol 1:15 közös szava (εἰκών, *eikón*, G1504, mindössze 23 újszövetségi szó-előfordulás 20 igehelyen — ritka, specifikus szó) **ugyanezt** a szót osztja meg **Kol 3:10**, **2Kor 3:18** és **1Kor 11:7** verssel is. Mind a három lexikailag ugyanolyan erősen kötődik a *celem*/*eikón* motívumhoz, mint a jelenleg idézett Kol 1:15 — különösen **2Kor 3:18** ("Mi pedig az Úrnak dicsőségét mintegy tükörben szemlélvén, ugyanazon ábrázatra elváltozunk...") érdemel figyelmet, mert a "megújulás/elváltozás" dinamikáját adja hozzá a Kol 1:15 statikus "képmás" kijelentéséhez. 【NAPLO: scope=TAGNT-teljes | forras=TAGNT_kivonat.tsv | strong=G1504 | n=20 | ts=2026-12-23T18:07Z (20 igehely, 23 szó)】
 
 *Összegzés:* Ezek az igehelyek együtt mutatják, hogy a teremtéshét nem lezárt, múltbeli esemény, hanem folyamatosan ható valóság: Isten Szelleme ma is megújít (Zsolt 104:30), a teremtő fény ma is bevilágít (2Kor 4:6), az emberi méltóság ma is uralom-megbízásban gyökerezik (Zsolt 8, Mt 19:4; a projekt olvasata, lásd Drash, Vitatott pont 2), a hetedik napi nyugalom ma is eszkatologikus ígéretként szól (Zsid 4:4, 9-11), és az ember Isten-képmás státusza Krisztusban éri el végső, tiszta formáját, a hívőkben pedig folyamatos megújulásként munkálkodik (Kol 1:15, 2Kor 3:18).
 
@@ -330,13 +331,15 @@ A hetedik napi nyugalom (2:2-3) — amelyet Isten maga tart, nem fáradtságból
 | Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
 | תְהוֹם (H8415) | ✅ | igen → H1949 | 35 | ✅ helyesbítve, הום-gyök megerősítve | nem releváns | helyesbítve |
-| רוּחַ (H7307) | ✅ | nincs | 377 | nincs önálló | nem releváns | megerősítve |
+| רוּחַ (*ruach*, H7307) | ✅ | nincs | 378 (348 igehely) | nincs önálló | nem releváns | megerősítve |
 | אוֹר (H216) | ✅ | nincs | 120 | nincs önálló | ✅ φῶς (G5457), Ján 1:5/2Kor 4:6 | megerősítve |
-| צֶלֶם (*celem*, H6754) | ✅ | nincs | 17 (15 igehely) | l. Drash, Vitatott pont 2 (az érv szűkítve, F75); + 3. jelentés feltárva (l. Remez) | ✅ εἰκών (*eikón*, G1504), 5 idézet | beépítve |
+| צֶלֶם (*celem*, H6754) | ✅ | nincs | 17 (15 igehely) | l. Drash, Vitatott pont 2 (az érv szűkítve, F75); + 3. jelentés feltárva (l. Remez) | ✅ εἰκών (*eikón*, G1504), 4 idézet | beépítve |
 | זָכָר/נְקֵבָה (H2145+H5347) | ✅ | nincs | 82 / 22 | nincs önálló | ✅ θῆλυ (G2338), Mt 19:4/Mk 10:6 | megerősítve |
 | שָׁבַת (H7673) | ✅ | nincs | 71 | nincs önálló | ✅ ἕβδομος+καταπαύω, Zsid 4:4 | megerősítve |
 | בָּרַךְ (H1288) | ✅ | nincs | 330 | nincs önálló (apró etimológiai adalék, l. 2. pont) | nem releváns | megerősítve |
 | קָדַשׁ (H6942) | ✅ | nincs | 171 | nincs önálló | nem releváns | megerősítve |
+
+【NAPLO: a *ruach* száma: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H7307 | n=348 | ts=2026-12-23T18:07Z (348 igehely, 378 szó)】
 
 **2/f — Rögzült szópár együttes-előfordulás ellenőrzése (2026.09.04, protokoll v5):** a תֹהוּ וָבֹהוּ (H8414/H0922) szópár teljes körű ellenőrzése (`TAHOT_kivonat.tsv`) megerősítette: a pár a teljes Ószövetségben **kizárólag 3 igehelyen** fordul elő együtt — **1Móz 1:2, Jer 4:23, Ézs 34:11**. Beépítve a "## 4." Remez-szakaszába.
 
