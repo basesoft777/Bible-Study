@@ -1,5 +1,7 @@
 # 1Móz 16:1-16 — Hágár és Ismáel születése
 
+*v3 — 2026.12.23 (F75, 10. menet: a Sod pusztai mintázata a Remezre vezetve, Illés és Krisztus párhuzama feltételes alakban; öt Strong-szám négyjegyűre javítva; az elavult motívumnapló-jegyzet helyén állapotmondat; az „Alkalmazás és tanítványság” rész kikerült; a vitatott pontból kikerült az 1Móz 14 krisztofánia-kérdésére mutató hivatkozás, mert az a rész ott már nem áll)*
+
 *v2 — 2026.09.03 (Új, kötelező 7. szakasz — Lexikai audit — felvéve;
 tartalmi lelet nincs, a study lexikailag tiszta; a kockázat-riport
 J4-torzítása [יהוה gyakorisága] tisztázva)*
@@ -49,8 +51,10 @@ Elbeszélő próza, az Ábrahám-ciklus (1Móz 12-25) belső íve szerint: a 15.
 | 16:6 | עָנָה (Piél) | *inná* | H6031 | megalázni, elnyomni, nyomorgatni |
 | 16:7 | מַלְאַךְ יְהוָה | *málach JHVH* | H4397+H3068 | az Úr angyala/küldötte |
 | 16:11 | יִשְׁמָעֵאל | *Jismáél* | H3458 | "Isten meghallja" |
-| 16:13 | אֵל רֳאִי | *Él Rói* | H410+H7210 | "látás/látomás Istene" |
-| 16:14 | בְּאֵר לַחַי רֹאִי | *Beér lachaj rói* | H883 | "az engem látó Élő kútja" |
+| 16:13 | אֵל רֳאִי | *Él Rói* | H0410+H7210 | "látás/látomás Istene" |
+| 16:14 | בְּאֵר לַחַי רֹאִי | *Beér lachaj rói* | H0883 | "az engem látó Élő kútja" |
+
+【NAPLO: a 16:13 és a 16:14 Strong-száma 2026.12.23-án négyjegyűre írva, az értékük változatlan. scope=range:1Móz 16:13 | forras=TAHOT_kivonat.tsv | strong=H0410 | n=1 | ts=2026-12-23T17:09Z; scope=range:1Móz 16:14 | forras=TAHOT_kivonat.tsv | strong=H0883 | n=1 | ts=2026-12-23T17:09Z】
 
 ### Kulcsversek eredeti nyelven, tükörfordítással és Károli-fordítással
 
@@ -101,11 +105,11 @@ Másrészt a fejezet erőteljes tanítást hordoz Isten jelleméről: **Isten l�
 
 ### Sod (Titok)
 
-Az "Él Rói" — "a látás/engem-látás Istene" — névadás mélyebb rétege abban áll, hogy Hágár nem passzív tárgyként éli meg a látást, hanem kölcsönösségként fogalmazza meg: "vajon itt is láttam-e a Látó *után*" — vagyis ő maga is látott, miután Isten már látta őt. A pusztai, névtelen, kitaszított állapot lesz az a hely, ahol a legmélyebb istenismeret megnyílik — mintázat, amely később Mózesnél (Midján pusztája), Illésnél (Hóreb) és végső soron Krisztus pusztai megkísértésénél is visszatér: a puszta nem Isten távolléte, hanem gyakran a legközvetlenebb találkozás helyszíne.
+Az "Él Rói" — "a látás/engem-látás Istene" — névadás mélyebb rétege abban áll, hogy Hágár nem passzív tárgyként éli meg a látást, hanem kölcsönösségként fogalmazza meg: "vajon itt is láttam-e a Látó *után*" — vagyis ő maga is látott, miután Isten már látta őt. A pusztai, névtelen, kitaszított állapot lesz az a hely, ahol a legmélyebb istenismeret megnyílik: a Peshat második jelenetében az Úr angyala a pusztai forrásnál keresi fel Hágárt. A Remez teofánia-mintázatából Mózes csipkebokra (2Móz 3:2-6) is pusztai helyszínű: Mózes a juhokat „a pusztán túl” hajtva jut a Hórebhez (2Móz 3:1). Ha ugyanebbe a mintázatba soroljuk Illés hórebi találkozását (1Kir 19:8-13) és Krisztus pusztai megkísértését (Mt 4:1-11) is, amelyekről a Peshat, a Remez és a Drash nem szól, akkor a puszta nem Isten távolléte, hanem gyakran a legközvetlenebb találkozás helyszíne.
 
 ### ⚠️ Vitatott pontok
 
-- **Az Úr angyalának (*málach JHVH*) kiléte** — a keresztény hagyomány egy jelentős ága (pl. Justin Mártír, később számos reformátori és evangéliumi kommentátor, köztük Kidner) **krisztofániaként** (a preinkarnált Krisztus megjelenéseként) értelmezi az Úr angyalának azon eseteit, ahol a szöveg az angyalt és Istent nyelvtanilag felcseréli (mint itt is: 16:10-11 "az Úr angyala" beszél, 16:13 Hágár "az Urat" nevezi meg). Mások (pl. Westermann, Wenham óvatosabb megfogalmazásban) az "Úr angyala" kifejezést inkább **Isten jelenlétének irodalmi-teológiai kifejezőeszközeként** értelmezik, amely nem szükségszerűen konkrét személyt (pl. a második isteni személyt) azonosít, hanem Isten közvetlen, tapasztalható beavatkozását jelzi anélkül, hogy Isten "puszta" látása (amely az ókori közel-keleti gondolkodásban veszélyes/halálos lenne) megtörténne. A projekt korábban (1Móz 14, Melkizedek kapcsán) hasonló óvatossággal kezelte a krisztofánia-kérdést — itt is mindkét nézet nevesítve marad, konszenzus kikényszerítése nélkül.
+- **Az Úr angyalának (*málach JHVH*) kiléte** — a keresztény hagyomány egy jelentős ága (pl. Justin Mártír, később számos reformátori és evangéliumi kommentátor, köztük Kidner) **krisztofániaként** (a preinkarnált Krisztus megjelenéseként) értelmezi az Úr angyalának azon eseteit, ahol a szöveg az angyalt és Istent nyelvtanilag felcseréli (mint itt is: 16:10-11 "az Úr angyala" beszél, 16:13 Hágár "az Urat" nevezi meg). Mások (pl. Westermann, Wenham óvatosabb megfogalmazásban) az "Úr angyala" kifejezést inkább **Isten jelenlétének irodalmi-teológiai kifejezőeszközeként** értelmezik, amely nem szükségszerűen konkrét személyt (pl. a második isteni személyt) azonosít, hanem Isten közvetlen, tapasztalható beavatkozását jelzi anélkül, hogy Isten "puszta" látása (amely az ókori közel-keleti gondolkodásban veszélyes/halálos lenne) megtörténne. Mindkét nézet nevesítve marad, konszenzus kikényszerítése nélkül.
 - **Szárai és Ábrám cselekedetének erkölcsi minősítése** — egyes konzervatív kommentátorok (pl. Kidner) hangsúlyozzák, hogy a lépés a korabeli jog szerint teljesen legitim volt, és a szöveg elsősorban a *hit hiányát*, nem az erkölcsi vétket emeli ki; mások (pl. Waltke) élesebben fogalmaznak, és a 3. fejezet Éva-Ádám mintázatával (asszony kezdeményez, férj passzívan engedelmeskedik Isten szava helyett) tudatos irodalmi párhuzamot látnak — ez utóbbi olvasat mellett szól, hogy a szóhasználat ("Ábrám engede Szárai szavának", 16:2) szinte szó szerint visszhangozza a 3:17 "hallgattál a te feleséged szavára" kifejezést.
 
 ---
@@ -164,17 +168,6 @@ A Szárai által alkalmazott gyakorlat — hogy meddő feleség saját szolgál�
 **Vitatott pontok jelzése**
 Lásd a 3. pont ⚠️ alpontjait — az Úr angyalának kiléte és Szárai/Ábrám cselekedetének erkölcsi súlyozása.
 
-**Alkalmazás és tanítványság**
-
-1. *Mit jelent ez a mai hívő mindennapi életében?*
-Amikor Isten ígérete "késik", a kísértés nem a hitetlenség nyílt elutasítása, hanem a türelmetlen "segítségnyújtás" — olyan, kulturálisan elfogadott, ésszerűnek tűnő lépések megtétele, amelyek látszólag Isten tervét szolgálják, valójában azonban emberi kontrollt visznek Isten helyébe.
-
-2. *Milyen konkrét lépést, döntést vagy szokásváltozást von maga után?*
-Amikor egy ígéret vagy vezetés beteljesedésére várunk, érdemes tudatosan megkülönböztetni a hűséges, engedelmes cselekvést (amit Isten kér) attól a kényszeres cselekvéstől, amely a várakozás kényelmetlenségét akarja megszüntetni. Konkrét gyakorlat: mielőtt egy nagy döntést meghozunk egy váratásra reagálva, tegyük fel a kérdést — "Isten szavából, vagy a türelmetlenségemből cselekszem?"
-
-3. *Milyen érzelmi/lelki ellenállás vagy nehézség merülhet fel ezzel kapcsolatban, és hogyan szólítja meg ezt a szöveg?*
-Sokan azonosulnak Hágár kiszolgáltatottságával — a láthatatlanná válás, az igazságtalan bánásmód érzésével, amikor mások döntése miatt szenvedünk. A szöveg nem bagatellizálja ezt: Isten nem mondja Hágárnak, hogy a helyzet igazságos volt, hanem személyesen megy utána, névvel szólítja, és a legmélyebb pusztai magányban ad neki olyan kinyilatkoztatást (Él Rói), amelyet a Szentírásban előtte senki nem kapott meg ilyen formában. A nehézség nem oldódik meg azonnal (vissza kell térnie ugyanabba a nyomorgató helyzetbe), de a látás és meghallgatás bizonyossága megváltoztatja, hogyan viseli azt.
-
 ---
 
 ## 7. Lexikai audit — módszertani napló
@@ -188,8 +181,8 @@ A 2/a-2/e technikasor lefutott a study mind a 7 kulcsszó-sorára. 2026.09.05-i 
 | עָנָה (Piél) / inná (H6031) | ✅ | nincs (primitív gyök, l. `1Moz_15` is) | 82 | ✅ visszhang 15:13-hoz (előre jelzett beteljesedés) | nem releváns | beépítve |
 | מַלְאַךְ יְהוָה (H4397+H3068) | ✅ | H4397 ← "elküldeni, mint megbízottat" — elveszett gyök; H3068 ← "lenni" közismert | 214 / 6528 | nincs önálló | nem releváns | megerősítve |
 | יִשְׁמָעֵאל / Jismáél (H3458) | ✅ | ← שמע "hallani" — már kifejtve a 6. pontban | 48 | ✅ már beépítve ("Isten meghallja") | nem releváns | beépítve |
-| אֵל רֳאִי (H410+H7210) | ✅ | H7210 ← ראה "látni" — már kifejtve a 6. pontban | 240 / 5 | ✅ már beépítve ("a látás Istene") | nem releváns | beépítve |
-| בְּאֵר לַחַי רֹאִי (H883) | ✅ | összetett tulajdonnév: H875 (kút) + H2416 (élő) + H7203 (látó) — a study saját fordítása pontosan visszaadja | 9 | ✅ már a study saját fordításában | nem releváns | megerősítve |
+| אֵל רֳאִי / Él Rói (H0410+H7210) | ✅ | H7210 ← ראה (*ráá*) "látni" — már kifejtve a 6. pontban | 240 / 5 | ✅ már beépítve ("a látás Istene") | nem releváns | beépítve |
+| בְּאֵר לַחַי רֹאִי / Beér lachaj rói (H0883) | ✅ | összetett tulajdonnév: H0875 (kút) + H2416 (élő) + H7203 (látó) — a study saját fordítása pontosan visszaadja | 9 | ✅ már a study saját fordításában | nem releváns | megerősítve |
 
 **LXX-híd, ellenőrizve, nincs teendő:** Gal 4:24-25 ↔ Ἁγάρ (G0028) — a 4. pont már explicit, névvel tárgyalja ezt a kapcsolatot.
 
@@ -197,11 +190,6 @@ A 2/a-2/e technikasor lefutott a study mind a 7 kulcsszó-sorára. 2026.09.05-i 
 
 ---
 
-**Motívumnaplózásra váró elemek (jóváhagyásra vár, "Motívum naplót" parancsra):**
-- málach JHVH — az Úr angyala, első előfordulás (⭐ jelölt: krisztofánia-kérdés, párhuzam Melkizedekkel)
-- Él Rói — új isteni név, sorban a harmadik (Él Eljón, [JHVH-Jireh még nem], Él Rói)
-- inná — nyomorgatás gyök, közvetlen visszhang 15:13-hoz (előre jelzett beteljesedés, most részlegesen realizálódik)
-- Hágár mint tipológiai alak — lexikai kapocs Gal 4:24-25-höz (Pál névvel idézi)
-- Jismáél névadás — "Isten meghallja", rokon a "meghallgatás" tágabb motívumcsaláddal
+**A motívumok mai állapota:** a tanulmány öt eleme (*málach JHVH*, Él Rói, *inná*, Hágár mint tipológiai alak, a *Jismáél* névadás) a motívumnapló „Kulcsszavak részletesen” szakaszában áll; önálló motívum-azonosítója egyiknek sincs az adatrétegben. 【NAPLO: scope=motivumlog/PaRDeS_motivumok.md, adat/motivumok.tsv (9 motívum) | forras=manual | ts=2026-12-23】
 
 Következő logikus szakasz: **1Móz 17** (körülmetélés mint szövetségi jel — a 15. fejezetben már előre jelzett negyedik szövetségi szakasz).
