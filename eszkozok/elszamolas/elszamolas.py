@@ -151,6 +151,13 @@ def strong_alak(s):
     return '%s%04d%s' % (m.group(1), int(m.group(2)), m.group(3)) if m else (s or '').strip()
 
 
+# Név szerint megszűnt segédtábla: a fájlja hiányozhat, mert a tartalma beolvadt a forrásadatba (tábla -> hova). A párja a
+# folt-kapu azonos nevű szótára (`eszkozok/folt_kapu.py`); minden más hiányzó tábla HIBA, nem nulla sor.
+MEGSZUNT_TABLAK = {
+    'adat/bdb_forras_javitas.tsv': 'adat/bdb_szakaszok.tsv, adat/bdb_szakasz_hu.tsv (F241 KI23.9)',
+}
+
+
 class Kornyezet:
     """A segédtáblák a `@` függvényekhez; lustán."""
 
@@ -162,8 +169,17 @@ class Kornyezet:
         return os.path.join(self.gy, rel)
 
     def tabla(self, rel):
+        """A tábla sorai. A hiányzó fájl hiba; csak a `MEGSZUNT_TABLAK` eleme hiányozhat, kiírt jelzéssel."""
         if rel not in self._m:
-            self._m[rel] = tsv_dict(self.ut(rel)) if os.path.isfile(self.ut(rel)) else []
+            if os.path.isfile(self.ut(rel)):
+                self._m[rel] = tsv_dict(self.ut(rel))
+            elif rel in MEGSZUNT_TABLAK:
+                print('JELZÉS: %s megszűnt, 0 sorral számol; a tartalma beolvadt: %s [%s]'
+                      % (rel, MEGSZUNT_TABLAK[rel], self.gy), file=sys.stderr)
+                self._m[rel] = []
+            else:
+                raise FileNotFoundError('hiányzó tábla: %s (%s); a hiány nem nulla sor. Csak a forrásadatba olvasztott '
+                                        'tábla hiányozhat, név szerint (MEGSZUNT_TABLAK)' % (rel, self.gy))
         return self._m[rel]
 
     def index(self, rel, oszlopok, ertek):

@@ -303,7 +303,7 @@ def kerdesek(gyoker, sorok, jegy):
     import elemzo
     tanu_konyv = []
     ut = os.path.join(gyoker, 'naplok/TANU_meres/igehely.tsv')
-    for r in (E.tsv_dict(ut) if os.path.isfile(ut) else []):
+    for r in E.tsv_dict(ut):                     # a hiányzó tábla hiba, nem „0 sor”
         a, m = elemzo.cel_hivatkozas(r['angol_alak']), elemzo.cel_hivatkozas(r['regi'])
         if a and m and a[0][0] != m[0][0]:
             tanu_konyv.append(r['strong'])

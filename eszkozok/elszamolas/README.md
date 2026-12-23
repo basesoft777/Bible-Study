@@ -81,6 +81,11 @@ További `hianyzo` alfajok és szabályok:
 A `proba.tsv` a javító commitok diffjéből vett sorokat rögzít (és két kontrollt); a teszt a `035ef16e7` adatállapoton
 ellenőrzi, hogy a számláló látja őket. Új felismerési hibánál először ide kerül próbasor, aztán a javítás.
 
+## Hiányzó tábla
+
+A segédtábla hiánya hiba, nem nulla sor. Kivétel a név szerint megszűnt tábla (`elszamolas.py` `MEGSZUNT_TABLAK`): a
+tartalma beolvadt a forrásadatba, a futás `JELZÉS` sort ír a stderr-re. Ma egy ilyen van: `adat/bdb_forras_javitas.tsv`.
+
 ## Kimenet
 
 - `sorok.tsv`: soronként tábla, sorkulcs, ítéletérték, szótár, strong, ma, helyes, osztály, ok, angol, magyar, cikk,

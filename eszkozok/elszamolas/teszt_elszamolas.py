@@ -6,6 +6,8 @@
 `--teljes`: a teljes újramérés és a tárolt rétegértékek összevetése (percek). Helyi fájltól nem függ."""
 import argparse
 import collections
+import contextlib
+import io
 import os
 import re
 import shutil
@@ -65,6 +67,7 @@ def teljesseg_es_ujraparszolas():
 def szintetikus():
     d = tempfile.mkdtemp(prefix='elszamolas_teszt_')
     try:
+        ures_bdb_tablak(d)
         ir(os.path.join(d, 'naplok', 'KULSO_a_itelet.tsv'),
            [['strong', 'ma', 'helyes', 'itelet']] +
            [['H1', 'Gen 1:1', 'Gen 1:2', 'jo'], ['H2', 'Gen 2:1', 'Gen 2:2', 'jo'], ['H3', 'Gen 3:1', 'Gen 3:2', 'jo'],
@@ -243,10 +246,54 @@ def t1_d62(jegy, prof, sorok, tarolt):
         all_(E.osztalyoz('vak_mintara', 'negyreteg', list(fajta), '') == vart, 'D62: %s -> nem %s' % (fajta, vart))
 
 
+def ures_bdb_tablak(d):
+    """A BDB-javítóréteg táblái fejléccel, sor nélkül: a hiányzó tábla hiba, ezért a próbának is meg kell adnia."""
+    ir(os.path.join(d, 'adat', 'bdb_forras_javitas.tsv'), [['strong', 'sorszam', 'forras_alak', 'javitott_alak', 'allapot']])
+    ir(os.path.join(d, 'adat', 'szotar_hu_javitas.tsv'), [['szotar', 'strong', 'kulcs', 'hibas_alak', 'javitott_alak']])
+    ir(os.path.join(d, 'adat', 'bdb_igehely_javitas.tsv'),
+       [['strong', 'forras_hivatkozas', 'javitott_hivatkozas', 'allapot']])
+    ir(os.path.join(d, 'adat', 'bdb_szakasz_hu.tsv'), [['strong', 'sorszam', 'szoveg_hu']])
+
+
+def hianyzo_tabla(jegy, prof, sorok, tarolt):
+    """A hiányzó tábla hiba; csak a név szerint megszűnt tábla hiányozhat, kiírt jelzéssel (nem csendes nulla)."""
+    d = tempfile.mkdtemp(prefix='elszamolas_hiany_')
+    try:
+        megszunt = 'adat/bdb_forras_javitas.tsv'
+        all_(set(E.MEGSZUNT_TABLAK) == {megszunt}, 'hiány: a megszűnt táblák listája: %s' % sorted(E.MEGSZUNT_TABLAK))
+        sys.path.insert(0, os.path.join(E.REPO, 'eszkozok'))
+        import folt_kapu
+        kapu = getattr(folt_kapu, 'MEGSZUNT_TABLAK', None)       # a #1480 hozza; amint megvan, egyeznie kell
+        all_(kapu is None or kapu == E.MEGSZUNT_TABLAK, 'hiány: a folt-kapu és az elszámolás megszűnt táblái eltérnek')
+        ctx, ki = E.Kornyezet(d), io.StringIO()
+        with contextlib.redirect_stderr(ki):
+            all_(ctx.tabla(megszunt) == [] and ctx.tabla(megszunt) == [], 'hiány: a megszűnt tábla nem üres')
+        all_(ki.getvalue().count(megszunt) == 1 and 'JELZÉS' in ki.getvalue(),
+             'hiány: a megszűnt tábláról nem pontosan egy jelzés: %r' % ki.getvalue())
+        s = E.Sor(strong='H0001', szotar='BDB', ma='Gen 1:1', helyes='Gen 1:2', cellak={})
+        for rel, hiv in (('adat/szotar_hu_javitas.tsv', lambda c: E.javitoreteg(s, c)),
+                         ('adat/nincs_ilyen.tsv', lambda c: c.tabla('adat/nincs_ilyen.tsv')),
+                         ('adat/nincs_index.tsv', lambda c: c.index('adat/nincs_index.tsv', ('a',), 'b'))):
+            try:
+                hiv(E.Kornyezet(d))
+                all_(False, 'hiány: a hiányzó %s csendben nulla sor' % rel)
+            except FileNotFoundError as e:
+                all_(rel in str(e), 'hiány: a hiba nem nevezi meg a táblát: %s' % e)
+        import jelentes
+        try:
+            jelentes.kerdesek(d, [], [])
+            all_(False, 'hiány: a jelentés a hiányzó TANU_meres/igehely.tsv-re „0 sort” ír')
+        except FileNotFoundError:
+            pass
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
 def t2_szakasz(jegy, prof, sorok, tarolt):
     """A javítósor ugyanarra a szakaszra szóljon; a két szakaszolás eltérését a javítótábla számozása oldja fel."""
     d = tempfile.mkdtemp(prefix='elszamolas_szakasz_')
     try:
+        ures_bdb_tablak(d)
         ir(os.path.join(d, 'adat', 'bdb_szakaszok.tsv'), [['strong', 'sorszam', 'szoveg'], ['H0001', '2', 'see Gen 1:1'],
                                                         ['H0001', '3', 'see Gen 1:1'], ['H0002', '3', 'see Gen 1:1']])
         ir(os.path.join(d, 'adat', 'bdb_forras_javitas.tsv'),
@@ -325,6 +372,7 @@ def k2_nyitott(jegy, prof, sorok, tarolt):
     """A záró írásjellel nyitott sor mellett az ugyanott álló `javitva` sor számít; a kétséges hely nem döntött."""
     d = tempfile.mkdtemp(prefix='elszamolas_nyitott_')
     try:
+        ures_bdb_tablak(d)
         fej = ['strong', 'sorszam', 'elofordulas', 'forras_alak', 'javitott_alak', 'allapot']
         ir(os.path.join(d, 'adat', 'bdb_szakaszok.tsv'), [['strong', 'sorszam', 'szoveg']])
 
@@ -404,7 +452,7 @@ def k2_jelentes(jegy, prof, sorok, tarolt):
     all_(k == list(range(1, len(k) + 1)), 'jelentés: a kérdések számozása: %s' % k)
 
 
-TETELEK = (t1_d62, t2_szakasz, t3_bdb_mutato, t4_mar_kezelt, t6_azonos, t7_jelolt,    # az 5. a `rontasok`
+TETELEK = (hianyzo_tabla, t1_d62, t2_szakasz, t3_bdb_mutato, t4_mar_kezelt, t6_azonos, t7_jelolt,    # az 5. a `rontasok`
            k2_nyitott, k2_nem_letezo, k2_felulir, k2_jelentes)
 
 
