@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-23",
-   "commit": "947bfc3f8"
+   "commit": "46cd73679"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -6885,6 +6885,26 @@
      "🟢"
     ],
     "sor": 1185
+   },
+   {
+    "id": "DT1256",
+    "feladat": "F75 TM2.2: az 1Móz 10–11 tanulmány vitatott pontjainak képviselői",
+    "kerdes": "(1) Ki álljon a nyelvzavar és a „hetven nép” két oldalán, ha a szó szerinti és a csodás-történeti olvasatnak nincs modern, tudós képviselője? (2) Mi legyen a Nimród-azonosítások (c) olvasatával, amelynek nincs képviselője, de az audit nem jelezte?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1186
+   },
+   {
+    "id": "DT1257",
+    "feladat": "F75 TM2.4: Énokh 365 évének vitás pontja az 1Móz 4:25–5:32 tanulmányban",
+    "kerdes": "A „néhány értelmező” oldalnak a forráslap ad képviselőt, az elutasító oldalra megnevezett Westermann és Hamilton viszont nem igazolt. Mi maradjon a pontból?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1187
    }
   ],
   "javasolt": [],

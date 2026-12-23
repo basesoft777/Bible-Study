@@ -14,7 +14,7 @@ Modell: `claude-opus-5-6` (gazda, felhő; a kért modell Opus 5.6, egyezik)
 | 4 | „Formai önellenőrzés”: a képviselők sora Westermannt a 3. lelet alapján sorolja fel | saját keresés a teljes fájlban | javítva: Westermann törölve; Gill és VanderKam bekerült |
 | 5 | 6. szakasz: az „Alkalmazás és tanítványság” rész, benne a nevesített tanítók | irányítás, 1–2. pont | javítva: az egész rész törölve |
 
-**Mérleg: 5 lelet, 5 javítva, 0 meghagyva.** Döntés: DT-F75u (`dontesek/uj/f75-tm2-4.md`).
+**Mérleg: 5 lelet, 5 javítva, 0 meghagyva.** Döntés: DT1257 (`dontesek/uj/f75-tm2-4.md`).
 
 ## Mi változott, és miért
 

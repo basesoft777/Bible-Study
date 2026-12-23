@@ -14,7 +14,7 @@ Modell: `claude-opus-5-6`. F75 TM2.2, a 8. menet: `genezis/1Moz_10v1-11v32_bovit
 | 6 | Nimród azonosítása, (c) olvasat: „kritikai ellenvetés”, képviselő nélkül | irányítás, 3. szabály | 122. sor | **javítva**: az olvasat törölve, a (d) jele (c) lett |
 | 7 | Az önellenőrzés névsora a 3. lelet régi állapotát írja le | a 3. lelet párja | 244. sor | **javítva**: Greenstein, Day és Augustinus is szerepel |
 
-**Mérleg: 7 lelet, 7 javítva, 0 meghagyva.** Döntés: DT-F75n (`dontesek/uj/f75-tm2-2.md`). A Sod nem változott; a kivételek egyetlen érvet vagy Sod-állítást sem döntenek meg.
+**Mérleg: 7 lelet, 7 javítva, 0 meghagyva.** Döntés: DT1256 (`dontesek/uj/f75-tm2-2.md`). A Sod nem változott; a kivételek egyetlen érvet vagy Sod-állítást sem döntenek meg.
 
 ## Mi változott, és miért
 
