@@ -79,6 +79,12 @@ MERT_MAGABAN_TABLA = 'adat/bdb_'                    # magában elég mért tanú
 # halmaz); darabszáma és lenyomata kötött, eltérő lista megállítja a futást.
 LSJ_TABLA, LSJ_MEZO, LSJ_CSALAD = 'konkordancia/LSJ_teljes.tsv', 'Teljes_szocikk', 'perseus'
 LSJ_TANU = 'PERSEUS_XML'
+# A KI23.3 vak ítéletei (a szerkesztő, 2026-12-23: „Igen, elég”): ha egy módszer (a lista `modszer` oszlopa) MINDEN sorát vak
+# ítélő megítélte, a 292 kulcson az 50 alatti vak minta és a 98% alatti arány sem akadály, de csak a „jó” ítéletű sor megy be.
+# Hiányos ítéletnél (vagy hiányzó fájlnál) a mért tanú rendes feltételei élnek. A lenyomat a nem `ep_` csoportok (strong, ítélet)
+# párjaié; eltérő tartalom megállítja a futást.
+LSJ_VAK_UT = 'naplok/BEOLVASZTAS/tobbi/lsj_vak_itelet.tsv'
+LSJ_VAK_SHA1 = '6524d60ea4bdc74c364392b822f089a60096cf69'
 LSJ_LISTA_UT = 'adat/lsj_forras_javitas.tsv'
 LSJ_LISTA_DB, LSJ_LISTA_SHA1 = 292, '357fc060607c646fbb1a6ca0423a77d2ef7de2d5'
 NAPLO_CIM = '# BEOLVASZTÁSI NAPLÓ'
@@ -413,7 +419,7 @@ class Jegyzek:
         self.tanuk, self.gyoker = tanuk, gyoker
         self._index = {}
         self._lxx_jav = None
-        self._regi = self._parok = self._lsj = None
+        self._regi = self._parok = self._lsj = self._lsj_vak = None
 
     @classmethod
     def betolt(cls, gyoker):
@@ -477,13 +483,37 @@ class Jegyzek:
             sorok = [x for x in sorok if x != [''] and not x[0].startswith('#')]
             if not sorok or sorok[0][:2] != ['strong', 'tipus']:
                 raise Hiba('az LSJ szócikklistája nem olvasható: %s' % LSJ_LISTA_UT)
-            kulcsok = {x[0] for x in sorok[1:] if len(x) > 1 and x[1] in ('perseus_csere', 'perseus_szulo')}
+            m = sorok[0].index('modszer') if 'modszer' in sorok[0] else None
+            kulcsok = {x[0]: x[m] if m is not None and len(x) > m else '' for x in sorok[1:]
+                       if len(x) > 1 and x[1] in ('perseus_csere', 'perseus_szulo')}
             lenyomat = hashlib.sha1('\n'.join(sorted(kulcsok)).encode('utf-8')).hexdigest()
             if (len(kulcsok), lenyomat) != (LSJ_LISTA_DB, LSJ_LISTA_SHA1):
                 raise Hiba('az LSJ szócikklistája eltér a jóváhagyott %d kulcstól: %s (%d kulcs)'
                            % (LSJ_LISTA_DB, LSJ_LISTA_UT, len(kulcsok)))
             self._lsj = kulcsok
         return kulcs_bont(sor['kulcs']).get('Strong_padded') in self._lsj
+
+    def lsj_vak(self, strong):
+        """A 292 egyik kulcsának vak ítélete: 'jo' (a módszere teljesen megítélt, a sora „jó”), 'nem_jo' (a sora nem jó),
+        None (nincs ítélet vagy a módszer ítélete hiányos: a rendes feltételek élnek)."""
+        if self._lsj_vak is None:
+            bajtok = fajl_bajtok(os.path.join(self.gyoker, *LSJ_VAK_UT.split('/')))
+            itelet = {}
+            if bajtok is not None:
+                sorok = [x.rstrip('\r').split('\t') for x in bajtok.decode('utf-8-sig').split('\n')]
+                sorok = [x for x in sorok if x != [''] and not x[0].startswith('#')]
+                itelet = {d['strong']: d['perseus_itelet'] for d in (dict(zip(sorok[0], x)) for x in sorok[1:])
+                          if not d.get('csoport', '').startswith('ep_')} if sorok else {}
+                lenyomat = hashlib.sha1('\n'.join(sorted('%s\t%s' % p for p in itelet.items())).encode('utf-8')).hexdigest()
+                if lenyomat != LSJ_VAK_SHA1:
+                    raise Hiba('az LSJ vak ítéletei eltérnek a jóváhagyottól: %s' % LSJ_VAK_UT)
+            self._lsj_vak = itelet
+        if strong not in self._lsj_vak:
+            return None
+        modszer = self._lsj[strong]
+        if self._lsj_vak[strong] not in (('sajat', 'szulo') if modszer == 'dontes_szulo' else ('sajat',)):
+            return 'nem_jo'
+        return 'jo' if all(s in self._lsj_vak for s, x in self._lsj.items() if x == modszer) else None
 
     def mert_baj(self, t, hely, arany, sor):
         """A mért tanú elutasításának oka ehhez a sorhoz, vagy None. Egész számokkal, kerekítés nélkül számol."""
@@ -505,10 +535,16 @@ class Jegyzek:
         def alacsony(p):
             return int(t[p[0]]) * 100 < MERT_KUSZOB * int(t[p[1]])
         teljes, fajta, vak = MERT_SZAMPAROK
-        if int(t['vak_osszes']) < MERT_VAK_MIN or alacsony(vak):
+        itelet = None
+        if self.lsj_kivetel(t, sor):
+            strong = kulcs_bont(sor['kulcs']).get('Strong_padded')
+            itelet = self.lsj_vak(strong)
+        if itelet == 'nem_jo':
+            return 'mert_vak: %s: a %s saját vak ítélete nem „jó”' % (nev, strong)
+        if itelet != 'jo' and (int(t['vak_osszes']) < MERT_VAK_MIN or alacsony(vak)):
             return 'mert_vak: %s: a vak minta %s/%s (legalább %d hely és %d%% kell)' % (
                 nev, t['vak_helyes'], t['vak_osszes'], MERT_VAK_MIN, MERT_KUSZOB)
-        if t['kuszob'] != '-':
+        if itelet != 'jo' and t['kuszob'] != '-':
             for p in (teljes, fajta):
                 if alacsony(p):
                     return 'mert_arany_alacsony: %s: %s = %s/%s, %d%% alatt' % (

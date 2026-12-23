@@ -2414,6 +2414,62 @@ def test_y3b_lsj_perseus_magaban():
         _hiba_varhato(itelet, '292 kulcstól')
 
 
+def test_y3c_lsj_vak_itelet():
+    """Teljesen megítélt módszernél az 50 alatti minta és a 98% alatti arány elég, de csak a „jó” sorra; hiányos ítéletnél a
+    rendes feltételek élnek."""
+    LSJ = 'konkordancia/LSJ_teljes.tsv'
+    pontos_jo, gepi = 'G0111', 'G0153'                              # dontes_pontos; megítélt gepi sor (60/181: hiányos)
+    with ideiglenes_repo() as g:
+        os.makedirs(os.path.join(g, 'adat'), exist_ok=True)
+        lista = os.path.join(g, *B.LSJ_LISTA_UT.split('/'))
+        shutil.copyfile(os.path.join(GYOKER, *B.LSJ_LISTA_UT.split('/')), lista)
+        with open(lista, encoding='utf-8') as f:
+            sorok = [x.split('\t') for x in f.read().split('\n') if x and not x.startswith('#')]
+        d = [dict(zip(sorok[0], x)) for x in sorok[1:]]
+        pontos = [x['strong'] for x in d if x['modszer'] == 'dontes_pontos' and x['tipus'].startswith('perseus_')]
+        assert len(pontos) == 54 and pontos_jo in pontos
+        gyenge = dict(MAGABAN, nev='PERSEUS_XML', csalad='perseus', tabla=LSJ, mezo='Teljes_szocikk',
+                      vak_helyes='49', vak_osszes='49', fajta_helyes='13', fajta_osszes='15')
+        _ir(g, LSJ, [_sor('Strong_padded', 'Strong_eredeti', 'Teljes_szocikk')])
+        _mert_repo(g, gyenge)
+
+        def itelet_fajl(kulcsok):
+            rossz = ('G1390', 'G1650')
+            _ir(g, B.LSJ_VAK_UT, ['# teszt', _sor('tetel', 'csoport', 'strong', 'perseus_itelet')] +
+                [_sor('T', 'dontes_pontos', k, 'vegyes' if k in rossz else 'sajat') for k in kulcsok] +
+                [_sor('T', 'gepi', gepi, 'sajat')])
+            par = sorted('%s\t%s' % (k, 'vegyes' if k in rossz else 'sajat') for k in kulcsok) + ['%s\tsajat' % gepi]
+            return hashlib.sha1('\n'.join(sorted(par)).encode('utf-8')).hexdigest()
+
+        def itelet(strong):
+            _ir(g, 'naplok/M/eredmeny.tsv', [_sor('kulcs', 'alak'), _sor('Strong_padded=' + strong, 'section')])
+            k = 'Strong_padded=' + strong
+            r = cs('angol', 'ANGOL', tabla=LSJ, k=k, mezo='Teljes_szocikk',
+                   tanuk='PERSEUS_XML@86.6::%s::igazol::section' % k)
+            return B.tanu_itelet(r, B.Jegyzek.betolt(g), g)
+
+        eredeti = B.LSJ_VAK_SHA1
+        try:
+            assert B.okkod(itelet(pontos_jo)[1]) == 'mert_vak'      # nincs ítéletfájl: rendes feltételek
+            B.LSJ_VAK_SHA1 = itelet_fajl(pontos)
+            assert itelet(pontos_jo) == (True, 'rendben'), itelet(pontos_jo)
+            for k in ('G1390', 'G1650'):
+                assert B.okkod(itelet(k)[1]) == 'mert_vak' and 'nem „jó”' in itelet(k)[1], itelet(k)
+            assert B.okkod(itelet(gepi)[1]) == 'mert_vak'           # hiányosan megítélt módszer
+            B.LSJ_VAK_SHA1 = itelet_fajl([k for k in pontos if k != 'G0124'])
+            assert B.okkod(itelet(pontos_jo)[1]) == 'mert_vak'      # egy sor ítélete hiányzik: rendes feltételek
+            _mert_repo(g, dict(gyenge, vak_helyes='50', vak_osszes='50'))
+            assert B.okkod(itelet(pontos_jo)[1]) == 'mert_arany_alacsony'
+            _mert_repo(g, dict(gyenge, fajta_helyes='-', fajta_osszes='-'))
+            B.LSJ_VAK_SHA1 = itelet_fajl(pontos)
+            assert B.okkod(itelet(pontos_jo)[1]) == 'mert_nincs_meres'       # a mérés továbbra is kötelező
+            _mert_repo(g, gyenge)
+            B.LSJ_VAK_SHA1 = eredeti                                # a fájl eltér a jóváhagyottól
+            _hiba_varhato(lambda: itelet(pontos_jo), 'vak ítéletei eltérnek')
+        finally:
+            B.LSJ_VAK_SHA1 = eredeti
+
+
 def test_y4_valodi_mert_jegyzek():
     """Az öt valódi sor: mérés nélkül elutasít, magában elég csak a BDB szakasztábláján; Thayer-sor nincs."""
     j = B.Jegyzek.betolt(GYOKER)
