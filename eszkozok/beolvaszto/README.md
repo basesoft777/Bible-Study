@@ -10,8 +10,9 @@ Mindegyik fogadja a `--gyoker` kapcsolót (a repó gyökere). Alapértelmezés a
 python eszkozok/beolvaszto/beolvaszt.py beolvaszt CSERE.tsv --lanc NEV [--naplo UT] [--alap REF] [--elutasitott UT] [--ir]
 python eszkozok/beolvaszto/beolvaszt.py visszavon NAPLO AZON --indok "..." [--ir]
 python eszkozok/beolvaszto/beolvaszt.py visszajatszas NAPLO [NAPLO ...]
-python eszkozok/beolvaszto/beolvaszt.py utomeres NAPLO [NAPLO ...]
+python eszkozok/beolvaszto/beolvaszt.py utomeres NAPLO [NAPLO ...]   # saját sornaplónál az őrző tesztet követeli (lent)
 python eszkozok/beolvaszto/beolvaszt.py hash FAJL.tsv [--ref REF] [--ki UT]
+python eszkozok/beolvaszto/beolvaszt.py lenyomat naplok/BEOLVASZTAS/bdb_pr/naplo.tsv   # az átemelt napló és a tiltólista `bajt` és `sha1` mezője
 python eszkozok/beolvaszto/thayer_proba.py
 python eszkozok/beolvaszto/teszt_beolvaszto.py [TESZTNEV ...]
 python eszkozok/beolvaszto/teszt_beolvaszto.py --terv MAPPA [--gyoker MAPPA]
@@ -24,6 +25,10 @@ A tesztfuttató tesztneveket is fogad (ismeretlen név: 2-es kód), így a sor t
 A `hash` a `tabla, kulcs, mezo` oszlopos TSV-hez adja hozzá a `cella_hash` oszlopot (a záró `okkod` elé, különben a végére, a megjegyzéssorokat megtartva) a munkafa vagy a `--ref` cellájából; `--ki` nélkül csak számot ír ki. A `--ki` célja még nem létező fájl: meglévőt (táblát, naplót, a bemenetet) nem ír felül (hiba, semmi nem íródik). Ha a sor provenienciájában `cella_sha1=` áll, azt írja be, nem számol frisset, és ha a cellától eltér, a sort elavultként felsorolja (1-es kód). Meglévő `cella_hash` oszlopot nem ír felül, csak az eltérő sorokat sorolja fel, az üres értékűeket külön, `hiányzó hash` néven (1-es kód).
 
 A hash-t a csere-lista készítésekor kell kitölteni: a parancs a mai cellát bélyegzi a sorra, és azt nem nézi, hogy a `regi` áll-e benne, ezért később egy régi listát is frissnek mutatna.
+
+## Saját sornapló
+
+Ami nem a tanúkapun ment át, hanem saját, visszavonható sornapló, a fejlécében mondja meg: `# BEOLVASZTÁSI NAPLÓ | … | fajta=sajat_sornaplo | orzo=eszkozok/<teszt>.py`. Az `utomeres` ilyenkor nem a tanúkapuval mér: a napló a `beolvaszt.py` `SAJAT_SORNAPLOK` zárt listáján álljon (lánc, tábla, őrző teszt, a napló útja; a napló minden sora a listabeli táblát írja), az őrző teszt létezzen, álljon az `eszkozok/adatvedelem_tesztek.py` `TESZTEK` listájában, és legyen zöld; bármelyik hiánya BUKÁS. Ma egy sora van: `versszam`, `konkordancia/Karoli_versmegfeleltetes.tsv`, `eszkozok/teszt_versmegf_javitas.py`, `naplok/BEOLVASZTAS/versszam/naplo.tsv`. Bővítés (új lánc): új `(lánc, tábla, őrző teszt, a napló útja)` sor a `SAJAT_SORNAPLOK`-ban, saját őrző teszt, amely a láncot és a tábláját méri, és ennek felvétele az `adatvedelem_tesztek.py` `TESZTEK` listájába. Fajta nélküli vagy ismeretlen fajtájú napló a tanúkapus (szigorú) szabállyal mérődik.
 
 ## Csere-TSV
 
@@ -73,7 +78,7 @@ Okkódok: `tanu_nelkul`, `egytanus`, `nincs_szerkesztett`, `ellentmondo`, `tanu_
 
 A kapu nem a `regi` mező szövegét keresi, hanem a cellából ténylegesen eltűnő héber szavakat: a régi és az új cellát szóhatárig kiterjesztve összeveti, tehát a részszó, a változatlan szomszéd szó és a latin környezet nem számít. Eltűntnek számít az a szó is, amely csak más helyre írva marad meg. Két körben keres (szótő, morféma vagy egész szó, pontozással):
 
-1. Görög szócikknél (a kulcsban `G…`) minden eltűnő szót a görög szó **összes** Macula-párjában, a lista helyeitől függetlenül. A Strong nélküli Macula-sor görög szavát az `LXX_OS` azonosítja. Találat: `regi_alak_valos`, a régi alak valódi megfelelő; kézi ítélettel sem írható át. Ha a görög alak több Strong-számé lehet, a találat csak `regi_proba_nem_eldontheto` (pl. Hós 14:6 κρίνον „liliom”, amely a G2919 alakja is lehetne).
+1. Görög szócikknél (a kulcsban `G…`) minden eltűnő szót a görög szó **összes** Macula-párjában, a lista helyeitől függetlenül. A Strong nélküli Macula-sor görög szavát az `LXX_OS` azonosítja. Találat: `regi_alak_valos`, a régi alak valódi megfelelő; kézi ítélettel sem írható át. Ha az LXX_OS a versben a szót Strong-szám nélkül hozza, vagy az alak az LXX_OS-ben sehol nincs meg, a Strong lemmáival közös tövű (rokon) görög alak is pár, de nem biztos (pl. Ruth 1:20 πικράν ~ G4088, Dán 3:28 λατρεύσωσι ~ G2999). Rokon a rövid -ος/-ον lemma ragozott alakja is (λόγῳ ~ λόγος); a többi rövid tőnél (pl. más ragozási osztály, augmentum, tőváltás) a rokonság nem látszik. A rokon pár csak kézi ítéletet kér: magától nem igazol és nem cáfol. Ha a görög alak több Strong-számé lehet vagy csak rokon, a találat csak `regi_proba_nem_eldontheto` (pl. Hós 14:6 κρίνον „liliom”, amely a G2919 alakja is lehetne).
 2. A megadott és a saját tanúhelyek teljes versében. Ha a régi alak ott a vers bármely szavában áll: `regi_proba_nem_eldontheto`; beírni `nem_eldontheto` eredménnyel és kézi ítélettel lehet. A több szavas, csupa héber `regi`-t egyben is keresi (mássalhangzóval, sorrendben); puszta átrendezésnél és beszúrásnál csak ez a szósor-keresés fut.
 
 További okkódok: `regi_proba_hianyzik`, `regi_proba_alak`, `regi_proba_nem_hibas`.
@@ -100,7 +105,7 @@ A gép soronként ellenőrzi, és az első hibánál elutasít:
 | `mert_arany` | a tételben álló arány hiányzik vagy eltér |
 | `mert_jel` | a jegyzék `jel` szava (pl. `kikovetkeztetett`) hiányzik az `indok`-ból |
 
-A mért tanú gépi, nem szerkesztett, és alapból a két tanú egyike. **Magában csak ott elég**, ahol a jegyzéksor `magaban` mezője `igen`, és a `magaban_eleg` a szerkesztő döntésére hivatkozik (`<döntés> | <dátum> | „<szó szerint>”`; enélkül a jegyzék be sem töltődik); ilyen sor ma csak a BDB tábláján lehet: a BDB idézett verse (`BDB_VERS_*`, a BDB eldöntetlen helyein, küszöb nélkül) és a Sefaria BDB-szövege (`SEFARIA_BDB_*`, 98%). A Thayer kiesett igehelyeire nincs mért tanú: azok nyitva maradnak. Bármely tanú `cafol` ítélete a magában elég sort is kizárja.
+A mért tanú gépi, nem szerkesztett, és alapból a két tanú egyike. **Magában csak ott elég**, ahol a jegyzéksor `magaban` mezője `igen`, és a `magaban_eleg` a szerkesztő döntésére hivatkozik (`<döntés> | <dátum> | „<szó szerint>”`; enélkül a jegyzék be sem töltődik); ilyen sor a BDB tábláján lehet, és az LSJ-n (`konkordancia/LSJ_teljes.tsv`, `Teljes_szocikk`) a `PERSEUS_XML` nevű (`perseus` családú), 98%-os küszöbű sor, amely csak az `adat/lsj_forras_javitas.tsv` 292 pótolt (`perseus_csere`, `perseus_szulo`) szócikkén számít, bár a tábla saját családja (a szerkesztő, 2026-12-23; a lista darabszáma és a (`strong`, `tipus`, `modszer`) hármasok lenyomata a kódban kötött; a mérést a KI23.3 írja be). Ha egy módszer (a lista `modszer` oszlopa) minden sorát vak ítélő megítélte (`naplok/BEOLVASZTAS/tobbi/lsj_vak_itelet.tsv`, lenyomata kötött), ott az 50 alatti minta és a 98% alatti arány sem akadály, de csak a „jó” ítéletű sor megy be (G1390, G1650 nem); hiányos ítéletnél a rendes feltételek élnek (a szerkesztő, 2026-12-23: „Igen, elég”). A 292 kulcson a hiányzó ítéletfájl hiba (amíg nincs a fában, ott a `PERSEUS_XML` nem ad ítéletet). A két nem „jó” szócikk (`LSJ_NEM_JO`: G1390, G1650) LSJ-cellája semmilyen úton nem írható: sem mért, sem két másik tanúval, sem alaki szabállyal. A BDB sorai: a BDB idézett verse (`BDB_VERS_*`, a BDB eldöntetlen helyein, küszöb nélkül) és a Sefaria BDB-szövege (`SEFARIA_BDB_*`, 98%). A Thayer kiesett igehelyeire nincs mért tanú: azok nyitva maradnak. Bármely tanú `cafol` ítélete a magában elég sort is kizárja.
 
 - Két 98% alatti módszer nem adódik össze. Az együttes egyezésük külön jegyzéksor, saját névvel és az egyező helyeken együtt mért számpárral.
 - A `BDB_VERS_*` a héber szöveg családjába tartozik (a TAHOT-tal és a Maculával együtt egy tanú), a `SEFARIA_BDB_*` a `SEFARIA_BDB`-ével azonosba.
@@ -114,7 +119,9 @@ A mért tanú gépi, nem szerkesztett, és alapból a két tanú egyike. **Magá
 A szerkesztő döntése (2026-12-22: „mehet igy”): a géppel újraszámolható, tisztán alaki javítás tanú nélkül bemehet; tartalmi cseréhez továbbra is két tanú kell. A `tanuk` mező ilyenkor `ALAKI::<szabály>`, más tétel nem állhat mellette. A szabályok zárt listája az `alaki_szabalyok.py`, szabályonkénti hatókörrel (`HATOKOR`):
 
 - `adat/forditasok.tsv`, `szotar=Thayer`, `forditas_hu`: `nevalak`, `idezojel` (egy csere a teljes külső idézőjelpár), `zarojel_szokoz`, `et_torles` (az `[ET]` jel és az előtte álló egy szóköz törlése; D62 7.). Az `et_torles` cseréjének `regi` mezője pontosan ` [ET]`, az `uj` üres.
-- `adat/bdb_szakaszok.tsv`, `szoveg`: `geres_hely` (a héber futam első szava elé került ׳ a szó végére; D62 7.). A futam belsejében tilos: a „ד ׳בנה” sorban a jel a ד rövidítéséé. A csere pontosan egy szó (`׳בנה` → `בנה׳`). Az `adat/bdb_szakaszok.tsv` 9251 helyén, 5675 szakaszában lép; az `adat/bdb_forras_javitas.tsv` `heber_sorrend` / `jelolt_marad` soraiból 8947-ben, és ebből 8945-ben a javaslattal egyezik, a két H4984-sor kihagyásjele tér el (`scope=bdb_szakaszok.szoveg | forras=teszt_beolvaszto.py test_z3_geres_valodi_adat | ts=2026-12-22`).
+- `adat/bdb_szakaszok.tsv`, `szoveg`: `geres_hely` (a héber futam első szava elé került ׳ a szó végére; D62 7.). A futam belsejében tilos: a „ד ׳בנה” sorban a jel a ד rövidítéséé. A csere pontosan egy szó (`׳בנה` → `בנה׳`). Az `adat/bdb_szakaszok.tsv` 9251 helyén, 5675 szakaszában lép; az `adat/bdb_forras_javitas.tsv` `heber_sorrend` / `jelolt_marad` soraiból 8947-ben, és ebből 8945-ben a javaslattal egyezik, a két H4984-sor kihagyásjele tér el (`scope=bdb_szakaszok.szoveg | forras=teszt_beolvaszto.py, a rögzített minta előtti teljes futás | ts=2026-12-22`; a teszt azóta a `teszt_minta_bdb.tsv` rögzített mintáján fut).
+
+- `adat/bdb_szakaszok.tsv` `szoveg` és `adat/forditasok.tsv` `forditas_hu` (`szotar=BDB`), F241-KI23.9: `maqqef_rafe` (a kötőjel helyére került rafe, az F105 `maqqef_javit` szerint) és `seol_atiras` („Sh®°ôl” → angolul „Sheʾôl”, magyarul „Seól”). Ezek cseréje változatlan környezetet is hordozhat, de csak teljes szerkesztést tartalmazhat. A BDB-ág naplójában 1909 angol és 2207 magyar, ill. 34 és 23 cserét adnak ki bájtra (`scope=bdb_pr/naplo.tsv | forras=alaki_szabalyok.szabaly_szerint a cella akkori szövegén | ts=2026-12-23`).
 
 A beolvasztó a cella akkori szövegéből maga számolja újra a szabályt, és csak a helyre és bájtra azonos cserét engedi be; a visszajátszás és az utómérés ugyanezt minden alaki naplósoron megismétli. Okkódok: `alaki_ismeretlen`, `alaki_hatokor`, `alaki_nem_szabaly`.
 
@@ -129,6 +136,44 @@ A meglévő szabály nem módosítható, ha már napló hivatkozik rá, mert az 
 A Thayer mai 3866 cseréjéből 2443 alaki (idézőjel 1798 jel, névalak 637, zárójel-szóköz 8), 1423 tartalmi (B78 708, árva „>” 342, héber szórend 316, kétséges névalak 53, héber betűs idézőjelpár 4 jel). A mai adaton, a tartalmi sorok nélkül 1541 alaki csere menne be 1153 szakaszban (az idézőjelpár itt egy csere). Az `et_torles` ezen felül, külön mérve 403 csere 259 szakaszban (`scope=Thayer forditas_hu | forras=thayer_proba.py | ts=2026-12-22`); mind a 259 szakasz angol forrásában ugyanannyi `[ET]` áll.
 
 **A Thayer-lánc (KI23.4) előtt rendezendő:** az alaki cserék után 20 B78-sor `hibas_alak`-ja nem illeszkedik, és a lapgen ott megállna; az `et_torles` után további 403 (ezek ma ugyanazt a jelet törlik, tehát vele együtt kerülnek ki); 194 szakaszban megváltozna az olvasói glossza, mert a kiválasztó csak a „…” idézetet ismeri jelentésnek.
+
+## Átemelt osztály: a BDB-ág élő javításai (F241-KI23.9)
+
+A szerkesztő döntése (D76, 2026-12-23: „igen”, erre: „a már élő BDB-javítások maradjanak, ha a csoportjuk mintája legalább 98%-ban jó”; módosítja a D79: a „[…]” jelek visszakerülnek, két kivétellel). Az `atemelt.py` engedélyei egyetlen naplóra szólnak: a `bdb_pr` láncéra (`naplok/BEOLVASZTAS/bdb_pr/naplo.tsv`), annak rögzített elejére. A rögzítés az `atemelt_naplok.tsv` egyetlen sora: `bajt` és `sha1` (a `lenyomat` parancs adja, LF sorvéggel). Kitöltetlen vagy eltérő hash-nél minden alábbi engedély elvész, és a sorok buknak. A rögzített rész után a napló bővülhet (visszavonás, két tanús csere), átemelt sorral nem.
+
+**Tanúkapu.** `tanuk` = `ATEMELT::<osztály>`, utána elhagyhatóan ` ;; ` jellel a sor saját tanúi. Az osztálynak az `ok` mezőből kell következnie (több tagnál a legszigorúbb: `atemelt.ok_osztaly`):
+
+| osztály | `ok` tagja | elfogadás |
+|---|---|---|
+| `szorend`, `kotojel`, `mem_pe`, `atiras`, `egyeb` | `heber_sorrend`, `maqqef`, `pe_mem`, `atiras`, a többi | magában, ha a csere csak megtartott változást hordoz |
+| `massalhangzos` | bármelyik | a `SEFARIA_BDB` idézete is kell, az új alakkal mássalhangzósan |
+| `kiesesjel` (D79) | `hivatkozas` | magában, ha a csere csak „[…]” jelet ír be: a számok és a szavak sorozata változatlan, és csak a jel melletti szóköz vagy vessző maradhat el; jelet kivevő sor nem ilyen |
+| `igehely`, `hivatkozas`, `B78`, `res_dalet` | ugyanaz (`hivatkozas_kezi` is) | csak a sor saját igazolásával |
+
+A gép a csere tartalmát is nézi. **Megtartott változás**, bármelyik megtartott osztály sorában, együtt is: a héber szavak sorrendje, a szóhatár (szóköz, maqqéf, a maqqéf helyére írt álef), a mém helyére írt pé, és a torz átírás a zárt tábla (`ATIRASOK`) szerinti alakkal, a tábla nyelvén. Minden más saját igazolást kér: szám, a számhoz tapadó versrész-betű, két szám közti kötőjel, könyvnév, más nem héber szó, „[…]”, rés–dálet, új vagy eltűnő héber szó (`egyeb` osztálynál is). Az írásjel- és pontozásváltozás nem bukik, de az `utomeres` az ilyen sorokat darabszámmal és név szerint kiírja. Külön hiba (`atemelt_szel`), ha a csere a szélén a szomszéd számmal vagy szóval olvad össze, vagy a szomszéd szám versrész-betűjét, tartomány-kötőjelét változtatja (`5:6-8` ↔ `5:6, 8`): az ilyet a teljes számmal együtt kell írni, saját igazolással.
+
+**Saját igazolás:** számító tanú (nem szkennelt, nem mért, nem a BDB családja), megtalált idézettel, amelyben vagy amelynek igehelyében minden új elem ott áll (a könyvnevek angol, Sefaria- és Károli-alakja egyenértékű); „[…]”-hez az idézetben a kiesett idegen írású szó és a cella egy szava; új elem nélkül a teljes új alak. Ha egy fajtából (szám, versrész, könyvnév, szó, héber szó) több elem tűnik el, mint ahány új, vagy a megmaradók sorrendje változik, a cserét idézet nem igazolja. Okkódok: `atemelt_nincs_rogzitve`, `atemelt_uj_csere`, `atemelt_hatokor`, `atemelt_osztaly`, `atemelt_igazolas`; `cafol` tétel: `ellentmondo`.
+
+**Séma.** A napló fejlécének `uj_oszlop=adat/bdb_szakaszok.tsv:eredet | fejsor=adat/bdb_szakaszok.tsv` kérésére az összevetés kihagyja az `eredet` oszlopot és a tábla eleji `#` sorokat (a számuk nem változhat). Más oszlop vagy tábla kérése hiba; az `utomeres` a kihagyottat kiírja.
+
+**Pótló sorok** (`fajta` = `szarmaztatott`, `pozicio` = 0, `vonatkozik` üres, `regi` a teljes mai cella, üres is lehet, `indok` kötelező):
+
+- `ok` = `metaadat`: csak a `bdb_szakaszok.tsv` `belso_fejek` (csak a pozíciók változhatnak, és mindegyik a jelére mutasson a javított szövegben) és a `forditasok.tsv` BDB-sorainak `megjegyzes` mezője (csak bővülhet, „<régi>; <új>”).
+- A `belso_fejek` pozícióit az `utomeres` a végső szövegen is méri, a lánc minden írt szakaszán. A `visszavon` és a lánc új cseréje a pozíciót maga követi: a kiváltó sor után `ok` = `belso_fejek` származtatott sort ír, amelyet a visszajátszás újraszámol. Ez a javítás egyetlen útja; kézzel írt érték bukik.
+- `ok` = `forras_hash_potlas`: a BDB-szakasz fordításának `forras_hash`-e, ha a kiinduló érték nem a szakaszé volt; az `uj` a szakasz akkori SHA-1-e, és a szakaszt a láncnak előtte írnia kellett.
+
+A minőségőr M5 próbája (`eszkozok/minoseg/minoseg.py`) a rögzített napló érvényes átemelt cseréinek helyén álló szópárt a Macula igazolása nélkül is elfogadja, és a számukat kiírja.
+
+**Tiltólista-kapu.** Az elvetett cserék névsora a `naplok/BEOLVASZTAS/bdb_pr/elutasitott_cserek.tsv` (`tabla, kulcs, mezo, regi, uj, ok, forras`). Ha a gyökérben áll `bdb_pr` napló, a lista kötelező: hiányzó, üres vagy a jegyzék `tilto_bajt`, `tilto_sha1` mezőjétől (a teljes fájl, LF sorvéggel) eltérő lista BUKÁS. Ha a lista bármely sora élő (vissza nem vont) csere, az `utomeres` bukik, és a sort név szerint, elöl kiírja; a szakasz- vagy fordítástáblát író új csere be sem írható. Minden láncra szól, osztálytól és tanútól függetlenül.
+
+- Az egyezést a cella nyers (a `bdb_pr` napló alapján álló) és végső szövegének nettó eltérése adja, a nyers szöveg helyein; nem számít az azonosító, a sorok száma és sorrendje, a láncolt csere, az átírt szomszéd, az eltolódás (`A B` → `B C`) és az új alak pontozása.
+- Tiltott „[…]” jel a szomszéd szó vagy írásjel másik oldalára téve is bukik.
+- A lista sorának `regi` alakja a nyers szövegben keresendő; ha ott nem áll, a sor nem mérhető, és a kapu bukik. Környezet nélkül a sor a cella minden azonos helyére szól. Ha ugyanaz a csere a cella egy másik helyén jogos, a `regi` és az `uj` mezőbe a tiltott hely nyers szomszéd szavai is kellenek.
+- Az `utomeres` a mért láncok tábláira szóló listasorokat méri, bármelyik lánc írta a cellát. Vissza nem játszható naplónál a sorok saját tartalma is számít.
+- A minőségőr a tiltólistát nem tekinti naplónak: a rajta álló sor nem engedi meg a cella átírását.
+- Az `ellentmondas.tsv` nem tiltólista, hanem mérés (a Sefaria a régi alakot írja). A 40 sorából 32 él: ezeknél a vers az új alakot igazolja. 8 a tiltólistán áll, és nem él (`scope=ellentmondas.tsv | forras=nyelv, Strong, regi, uj szerint a naplo.tsv élő cseréivel és az elutasitott_cserek.tsv-vel összevetve, 49b52832d | ts=2026-12-23`). Az `azon` oszlopa korábbi számozású.
+
+**Korlát:** a gép azt, hogy egy megtartott osztályú sor a vak mintában rontottnak bizonyult, vagy hogy a Sefaria ellentmond neki, csak a tiltólistából vagy a sor `cafol` tételéből látja. Hogy az idézet a helyes szócikké-e, azt sem nézi.
 
 ## Napló
 

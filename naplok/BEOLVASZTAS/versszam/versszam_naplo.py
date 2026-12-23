@@ -36,6 +36,8 @@ TABLA = os.path.join(ROOT, *TABLA_REL.split('/'))
 BEMENET = os.path.join(ITT, 'bemenet.tsv')
 NAPLO = os.path.join(ITT, 'naplo.tsv')
 NAPLO_CIM = '# BEOLVASZTÁSI NAPLÓ'
+# saját sornapló (nem tanúkapus): a közös beolvasztó utómérése ezt az őrző tesztet követeli
+NAPLO_FAJTA = 'fajta=sajat_sornaplo | orzo=eszkozok/teszt_versmegf_javitas.py'
 OSZLOPOK = ('azon', 'lanc', 'fajta', 'tabla', 'kulcs', 'mezo', 'pozicio', 'regi', 'uj', 'ok', 'tanuk', 'indok',
             'proveniencia', 'vonatkozik')
 FEJ = ('igehely_karoli', 'igehely_kjv', 'igehely_mt', 'osztaly', 'forras', 'megjegyzes')
@@ -109,7 +111,8 @@ def naplo_bont(szoveg):
 
 
 def naplo_szoveg(alap, sorok, fejlec=True):
-    elo = ('%s | lanc=%s | alap=%s | fogyasztó nem olvassa\n%s\n' % (NAPLO_CIM, LANC, alap, '\t'.join(OSZLOPOK))
+    elo = ('%s | lanc=%s | alap=%s | fogyasztó nem olvassa | %s\n%s\n'
+           % (NAPLO_CIM, LANC, alap, NAPLO_FAJTA, '\t'.join(OSZLOPOK))
            if fejlec else '')
     return elo + ''.join('\t'.join(s[o] for o in OSZLOPOK) + '\n' for s in sorok)
 

@@ -7,13 +7,13 @@ fazis: folyamat
 munka: ertelmezo
 modell: opus
 sav: CONTENT
-allapot: nem_indult
+allapot: fut
 ad: a #37 T5-auditjának leletei tanulmányonként javítva (Strong-eltérés, ⚠️ képviselő, Sod-levezetés, elavult jegyzet); a DT61 öt ⚠️-vita-esete tételenként eldöntve
-kovetkezo: /kovetkezo (a #74 lezárása után): T0 ⛔ (a DT61 öt esete); a DT254 eldöntve (1., tartalmi javítás megengedett, két korláttal)
+kovetkezo: "Folytatás: a terv hullámai szerint (naplok/F75_TERV_2026-12-23.md)"
 olvas: [naplok/TANULMANY_ELLENORZES_utofeladat.md, naplok/TANULMANY_AUDIT_ugynok.md, naplok/TANULMANY_AUDIT.md, .claude/agents/fuggetlen-ellenor.md, sablonok/2_PaRDeS_bovitett_sablon.md, sablonok/PaRDeS_gyorsreferencia.md, sablonok/PaRDeS_tanitok_lista.md, motivumlog/PaRDeS_motivumok.md, adat/motivumok.tsv, adat/elofordulasok.tsv, adat/jeloltek.tsv, adat/kulcsszavak.tsv, adat/SEMA.md, konkordancia/, eszkozok/lekerdez.py, eszkozok/ellenorzes/tanulmany_audit.py, eszkozok/ellenorzes/futtat.py, genezis/naplok/, genezis/1Moz_9v1-17_bovitett.md, genezis/1Moz_14_bovitett.md, genezis/1Moz_4v1-24_bovitett.md, genezis/1Moz_1v1_bovitett.md, genezis/1Moz_6v9-22_bovitett.md, genezis/1Moz_15_bovitett.md, genezis/1Moz_1v2-2v3_bovitett.md, genezis/1Moz_10v1-11v32_bovitett.md, genezis/1Moz_13v1-18_bovitett.md, genezis/1Moz_16_bovitett.md, genezis/1Moz_2v4-7_bovitett.md, genezis/1Moz_2v8-25_bovitett.md, genezis/1Moz_9v18-29_bovitett.md, ujszovetseg/Zsid_4v12_bovitett.md, genezis/1Moz_4v25-5v32_bovitett.md, genezis/1Moz_6v1-8_bovitett.md]
 ir: [genezis/1Moz_9v1-17_bovitett.md, genezis/1Moz_14_bovitett.md, genezis/1Moz_4v1-24_bovitett.md, genezis/1Moz_1v1_bovitett.md, genezis/1Moz_6v9-22_bovitett.md, genezis/1Moz_15_bovitett.md, genezis/1Moz_1v2-2v3_bovitett.md, genezis/1Moz_10v1-11v32_bovitett.md, genezis/1Moz_13v1-18_bovitett.md, genezis/1Moz_16_bovitett.md, genezis/1Moz_2v4-7_bovitett.md, genezis/1Moz_2v8-25_bovitett.md, genezis/1Moz_9v18-29_bovitett.md, ujszovetseg/Zsid_4v12_bovitett.md, genezis/1Moz_4v25-5v32_bovitett.md, genezis/1Moz_6v1-8_bovitett.md]
-fugg: [37, 74]
-nem_fugg: [109, 110, 112, 294]
+fugg: [37]
+nem_fugg: [74, 109, 110, 112, 123, 205, 239, 241, 273, 292, 294, 297]
 ---
 
 # F75_TANULMANY_JAVITAS_BRIEF.md — A régi tanulmányok tartalmi javítása
@@ -43,15 +43,15 @@ Strong-adat bent hagyása a CLAUDE.md 3. szabályát sértené. A döntés két 
 | Menet | Tanulmány | Javítandó |
 |---|---|---|
 | 1 | `genezis/1Moz_9v1-17_bovitett.md` | ⚠️-vita (DT61 1.: *kesét* = hadi íj), Sod (feltételesség), ⚠️ képviselő RÉSZBEN |
-| 2 | `genezis/1Moz_14_bovitett.md` | Strong: 14:22 H5375 → H7311 (הֲרִמֹתִי; a kulcsszó-tábla héber alakja is); Sod RÉSZBEN (feltételes, marad); DT61 5. (tájékoztató) |
+| 2 | `genezis/1Moz_14_bovitett.md` | Strong: 14:22 H5375 → H7311 (הֲרִמֹתִי; a kulcsszó-tábla héber alakja is; 2026-12-23: a 62. és a 195. sorban is); Sod RÉSZBEN (feltételes, marad); DT61 5. (tájékoztató) |
 | 3 | `genezis/1Moz_4v1-24_bovitett.md` | Strong: 4:2 H1892 → H1893 (személynév; a *hevel*-szójáték értelmezésként marad, a Strong-adat javul); ⚠️ Nód „mások”; angol *later* a Sod-ban |
 | 4 | `genezis/1Moz_1v1_bovitett.md` | Strong: 1:1 אֵת = H0853; két csonka ⚠️-hivatkozás (a 2026-10-07-i 32. és 177. sor); ⚠️-vita (DT61 3.); Sod: az idő teremtése |
-| 5 | `genezis/1Moz_6v9-22_bovitett.md` | Strong: 6:17 H5315 nincs a versben (*rúach chajjim*) |
+| 5 | `genezis/1Moz_6v9-22_bovitett.md` | Strong: 6:17 H5315 nincs a versben (*rúach chajjim*; 2026-12-23: az 51. és a 233. sorban is) |
 | 6 | `genezis/1Moz_15_bovitett.md` | ⚠️-vita (DT61 2.); Sod: Mt 27:45 párhuzam |
 | 7 | `genezis/1Moz_1v2-2v3_bovitett.md` | ⚠️-vita (DT61 4.); elavult ⭐-jegyzet (272. sor, TEREMT-002) |
 | 8 | `genezis/1Moz_10v1-11v32_bovitett.md` | ⚠️ „hetven nép” képviselő nélkül; nyelvzavar-⚠️ RÉSZBEN; `Jób 38:41` Károli-számozása (`Jób 39:3`) |
 | 9 | `genezis/1Moz_13v1-18_bovitett.md` | ⚠️ „mint a föld pora”: név nélküli oldalak |
-| 10 | `genezis/1Moz_16_bovitett.md` | elavult „Motívumnaplózásra váró elemek” jegyzet (198–203. sor); Sod RÉSZBEN |
+| 10 | `genezis/1Moz_16_bovitett.md` | elavult „Motívumnaplózásra váró elemek” jegyzet (198–203. sor); Sod RÉSZBEN; az öt nullázatlan Strong-szám (N-F62c, 2026-12-23) |
 | 11–16 | `genezis/1Moz_2v4-7_bovitett.md`, `genezis/1Moz_2v8-25_bovitett.md`, `genezis/1Moz_9v18-29_bovitett.md`, `ujszovetseg/Zsid_4v12_bovitett.md`, `genezis/1Moz_4v25-5v32_bovitett.md`, `genezis/1Moz_6v1-8_bovitett.md` | csak RÉSZBEN-leletek (Sod-levezetés vagy ⚠️ „mások”/„néhány értelmező”) |
 
 A sorszámok a 2026-10-07-i állapotra vonatkoznak; a #74 E8-cseréje sorszámot nem tol el, de minden menet a lelet szövegét
@@ -97,6 +97,12 @@ továbbá a T4 7. pontjának részleges bekapcsolása (DT-F37-4, külön befogad
 szabály), a #74 gépi javítása, és a `tematikus_lezart/` meg a `motivumok/` bármely fájlja.
 
 ## 3. Lépések
+
+**2026-12-23 óta a végrehajtás rendje a `naplok/F75_TERV_2026-12-23.md`** (0. szakasz: a szerkesztő döntése), és ahol eltér, felülírja az alábbiakat: a menetek a
+terv csoportjai szerint párhuzamosan futnak, sessionönként egy tanulmánnyal és egy íróval; a #74 egészére nem várnak, csak a terv `fugg`
+mezőjében megnevezett taskra; a T0 a TD1.1, a szerkesztő válasza a TS1; ezt a briefet a menet nem írja, csak a kapitány; a független ellenőr
+futásonként 3–4 menetet néz, menetenként külön `naplok/ELLENOR_F75_<menet>.md` fájlba; az új döntés a `dontesek/uj/<ágnév>.md` fájlba kerül;
+a merge a DT1127 szerint megy.
 
 **T0 ⛔ — a DT61 öt esete** (egyszer, a feladat elején, saját session):
 
@@ -158,4 +164,8 @@ döntések, a kihagyott és naplózott tételek). `tanulmany_audit.py` teljes fu
   igeszakasz-tanulmány kaphat tartalmi javítást. Két korlát: az adattáblán is álló érték csak a `jeloltek.tsv`-n át, döntéssel
   javul, és a tanulmányban a javítás mellé proveniencia-sor kerül (3. szabály); később migráló motívumnál értelmező szöveg nem
   kerül át a motívumforrásba (10. szabály). Átvezetve: fejléc `kovetkezo`, 1. szakasz, 2. szakasz 3. és 10. szabály, T0 1. lépés.
+- **2026-12-23, indítás** (a szerkesztő: „Igen, induljon a 22 task így, egy új kapitány irányitása alatt”, a „Induljon a 22 task így: a kiadás mellett, több tanulmány párhuzamosan, 12 a felhőben, a #205 jelölttáblája pedig a kiadás után?” kérdésre). A #74 a `fugg`-ból a `nem_fugg`-ba került: csak tíz közös fájl van,
+  ezt a task-sorrend tartja (TG1.1 → TM2, TM3). A többi új `nem_fugg` feladat tábláit a #75 csak olvassa.
+- 2026-12-23, T0 kész (TD1.1, PR #1465): az öt eset tétele DT1239–DT1243, a sorrend változatlan (`1Moz_9v1-17`, `1Moz_15`, `1Moz_1v1`, `1Moz_1v2-2v3`, `1Moz_14`); az ív: `naplok/TANULMANY_JAVITAS_T0.md`. A menetek kiegészítő leletei: `naplok/F75_IRANYITAS.md`.
+- 2026-12-23, a szerkesztő: a nevesített tanítók és az Alkalmazás rész mind a 23 tanulmányból kikerül; vitás állítás csak szövegmagyarázó, tudós, rabbinikus vagy egyházatyai képviselővel marad, különben kimarad. Ez a 2. szakasz 2. szabályának „képviselő nem azonosítva” ágát felülírja, és a hét tiszta tanulmányra is szól (TM5).
 - (helyőrző a futáskor: DT-F75b–f — a DT61 öt esete, T0; DT-F75g… — a menetek 4. lépésének ⛔-jei)

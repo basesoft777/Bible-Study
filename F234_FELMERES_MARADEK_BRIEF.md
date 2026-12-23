@@ -6,13 +6,14 @@ tipus: feladat
 fazis: folyamat
 modell: sonnet
 sav: SERVER
-allapot: nem_indult
+allapot: lezarva
 ad: a két régi felmérés minden pontjáról kiderül, hogy a main-en fennáll-e még (élő lekéréssel vagy a kód soraival igazolva), a fennállók súlyosság szerint N-tételként a nyitott-fájlba kerülnek; a régi lexikongenerátorra vonatkozó, az F218 által kiváltott pontok lezárva, indokkal
-kovetkezo: "a #231 (olvasó egyben, 2026-11-22) fedi; a maradék a #231 lezárása után nézendő"
+kovetkezo: "lezárva"
 munka: folyamat
 olvas: [eszkozok/olvaso_szerver/, eszkozok/lapgen/, eszkozok/lexikon_general.py]
 ir: [naplok/FELMERES_MARADEK_2026-11.md]
 fugg: [231, 233]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: Főleg a mai olvasót és a régi generátort érinti."
 ---
 
 # F234_FELMERES_MARADEK_BRIEF.md — A régi felmérések maradéka

@@ -163,16 +163,16 @@ Nem mért: a KWIC jelentés- (BDB) és vonzat-mezője (a `bdb_jelentes_igehely` 
 <!-- JAVASLAT-MUTATO -->
 | # | javaslat | állapot |
 |---|---|---|
-| 1 | A Károli teljes szövegű és frázis-keresése statikus szóalak-indexből és vers-csomagból (kb. 2,5 MB gzip), az FTS5 helyett | N274 |
-| 2 | A héber frázis-keresés letölthető kutatói csomagként (kb. 1,9 MB gzip), nem az alapcsomagban | N274 |
-| 3 | A KWIC szólaponkénti előre gyártott fájlból (a legnagyobb 0,44 MB gzip), a `/r/kwic` szerver-töredék helyett | N275 |
-| 4 | A kereszthivatkozás-előnézet és a közös vers-csomagok (Károli 1,5 MB, névfájl 41 KB, motívum-címjegyzék) egy közös statikus adatcsomag-készletből | N276 |
+| 1 | A Károli teljes szövegű és frázis-keresése statikus szóalak-indexből és vers-csomagból (kb. 2,5 MB gzip), az FTS5 helyett | elvetve: az olvasó újraíródik, követelményjelöltként megmarad (N274, KU6-takarítás, 2026-12-22) |
+| 2 | A héber frázis-keresés letölthető kutatói csomagként (kb. 1,9 MB gzip), nem az alapcsomagban | elvetve: az olvasó újraíródik, követelményjelöltként megmarad (N274, KU6-takarítás, 2026-12-22) |
+| 3 | A KWIC szólaponkénti előre gyártott fájlból (a legnagyobb 0,44 MB gzip), a `/r/kwic` szerver-töredék helyett | elvetve: az olvasó újraíródik, követelményjelöltként megmarad (N275, KU6-takarítás, 2026-12-22) |
+| 4 | A kereszthivatkozás-előnézet és a közös vers-csomagok (Károli 1,5 MB, névfájl 41 KB, motívum-címjegyzék) egy közös statikus adatcsomag-készletből | elvetve: az olvasó újraíródik, követelményjelöltként megmarad (N276, KU6-takarítás, 2026-12-22) |
 | 5 | A párhuzamos nézet fejezeti töredékként (S), rétegenkénti offline csomagokkal (kb. 6,85 MB gzip) | DT999 |
-| 6 | A teljes KJV-szöveg és a BSB-hiány (21 424 vers) tisztázása a párhuzamos nézethez | N278 |
-| 7 | A szókártya vers-kontextusa és a BDB vers-jelölés a vers-töredékből, szerver nélkül | N259 |
-| 8 | A fejezet-kalauz, a margójel-számok és az interlineáris réteg számolása a generátorban, a mockup böngészős számolása helyett | N279 |
-| 9 | A tanulmány-keresés építési idejű indexe és a nem fizetők hatóköre | N259 |
-| 10 | A Munkaasztal-nézet: kell-e, és mit tud | N277 |
+| 6 | A teljes KJV-szöveg és a BSB-hiány (21 424 vers) tisztázása a párhuzamos nézethez | elvetve: az olvasó újraíródik, követelményjelöltként megmarad (N278, KU6-takarítás, 2026-12-22) |
+| 7 | A szókártya vers-kontextusa és a BDB vers-jelölés a vers-töredékből, szerver nélkül | elvetve: az olvasó újraíródik, követelményjelöltként megmarad (N259, KU6-takarítás, 2026-12-22) |
+| 8 | A fejezet-kalauz, a margójel-számok és az interlineáris réteg számolása a generátorban, a mockup böngészős számolása helyett | elvetve: az olvasó újraíródik, követelményjelöltként megmarad (N279, KU6-takarítás, 2026-12-22) |
+| 9 | A tanulmány-keresés építési idejű indexe és a nem fizetők hatóköre | elvetve: az olvasó újraíródik, követelményjelöltként megmarad (N259, KU6-takarítás, 2026-12-22) |
+| 10 | A Munkaasztal-nézet: kell-e, és mit tud | elvetve: az olvasó újraíródik, követelményjelöltként megmarad (N277, KU6-takarítás, 2026-12-22) |
 | 11 | Az AI- és jelentés-alapú keresés | elvetve: kizárva („most ne”, ARCH:16), nincs statikus út |
 | 12 | A szabad morfológiai szűrés és a szerkezeti keresés szerveres, fizetős rétegként | DT1000 |
 | 13 | Az olvasási terv bevétele (S + U), a hang és a kvíz nem | DT1001 |

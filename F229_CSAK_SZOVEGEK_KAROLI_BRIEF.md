@@ -6,13 +6,14 @@ tipus: feladat
 fazis: folyamat
 modell: sonnet
 sav: SYSTEMS
-allapot: nem_indult
+allapot: lezarva
 ad: a Károli–Strong és a Károli-modern exportáló `--csak-szovegek` módja, ha a mérés szerint megéri; az adatfájlok bájtra változatlanok maradnak
-kovetkezo: "Te: `/kovetkezo`, a #223 lezárása után (ütköznek: nyilt_mag_export.py, a két Károli-exportteszt)"
+kovetkezo: "lezárva"
 munka: folyamat
 olvas: [eszkozok/karoli_strong_export.py, eszkozok/karoli_modern_export.py, eszkozok/nyilt_mag_export.py, eszkozok/teszt_karoli_strong_export.py, eszkozok/teszt_karoli_modern_export.py, F223_RESZLEGES_KAPU_BRIEF.md]
 ir: [eszkozok/karoli_strong_export.py, eszkozok/karoli_modern_export.py, eszkozok/teszt_karoli_strong_export.py, eszkozok/teszt_karoli_modern_export.py]
 fugg: []
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: Belső kényelmi funkció."
 ---
 
 # F229_CSAK_SZOVEGEK_KAROLI_BRIEF.md — „Csak szövegek” mód a Károli-csomagokra

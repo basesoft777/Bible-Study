@@ -7,13 +7,14 @@ fazis: 1
 modell: sonnet
 sav: CONTENT
 munka: adat
-allapot: nem_indult
+allapot: lezarva
 ad: a 8 publikálható motívumhoz Károli-ujjlenyomat (gerinc-Strong-készlet, magyar szóalakok a #22 párjaiból bizonyosság-jelöléssel, frázis-minta a formulaikus motívumoknál) és a #22 kész könyveire alapjelentés, utána könyvenkénti jelentés (motívum → új előfordulás-jelölt → TSK-ban is / csak lexikai / csak magyar); adatot nem ír, a jelölt felvétele a jeloltek.tsv-n át, külön döntéssel
-kovetkezo: /kovetkezo (a DT261 🟢, 2026-10-19)
+kovetkezo: "lezárva"
 olvas: [adat/karoli_strong/, adat/karoli_variancia.tsv, adat/elofordulasok.tsv, adat/jeloltek.tsv, adat/motivumok.tsv, adat/grammatikai_strongok.tsv, adat/SEMA.md, konkordancia/TSK_kereszthivatkozasok.tsv, konkordancia/TAHOT_kivonat.tsv, konkordancia/TAGNT_kivonat.tsv, konkordancia/Karoli_1908.tsv, naplok/F108_MOTIVUM_UJRASCAN_naplo.md, naplok/F108_ujrascan_elteresek.tsv, naplok/KAROLI_ELLENORZES_zaras.md, eszkozok/lekerdez.py, eszkozok/karoli_ellenorzes.py, eszkozok/frazis_kereses_pozicio_alapon.py, eszkozok/README_frazis_kereses.md, ADATVAGYON_TERV.md]
 ir: [eszkozok/karoli_ujjlenyomat.py, eszkozok/teszt_karoli_ujjlenyomat.py]
 fugg: [65]
 nem_fugg: [52, 108, 110]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: FELADATOK.md:20 ⬜. Az új cikkek teljesség-mérése már Károli-szavas hálót is futtat (DT548); az ujjlenyomat új jelölteket hozna, ami a két kiadáshoz és a három új cikkhez nem előfeltétel."
 ---
 
 # F81_KAROLI_UJJLENYOMAT_BRIEF.md — Károli-ujjlenyomat és könyvenkénti jelentés

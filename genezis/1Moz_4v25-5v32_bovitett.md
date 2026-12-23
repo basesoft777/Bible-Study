@@ -1,4 +1,4 @@
-# 1Mózes 4:25–5:32 — Séth nemzetségtáblája
+# 1Móz 4:25–5:32 — Séth nemzetségtáblája
 
 *Bővített PaRDeS-tanulmány — v2, 2026.09.04 (Teljes lexikai audit
 [protokoll 2/a-2/f] elvégezve, retroaktívan: mind a 7 kulcsszó BDB-

@@ -1,4 +1,4 @@
-# 1Mózes 4:1-24 — bővített PaRDeS tanulmány
+# 1Móz 4:1-24 — bővített PaRDeS tanulmány
 
 *v2 — 2026.09.03 (Új, kötelező 7. szakasz — Lexikai audit — felvéve;
 nincs új tartalmi lelet; a 8 "kiaknázatlan" LXX-jelző [Zsid 11:4/12:24]
@@ -225,4 +225,4 @@ A 2/a-2/e technikasor lefutott a study mind a 12 kulcsszó-sorára (2. pont táb
 
 ## Javasolt következő igeszakasz
 
-A `PaRDeS_motivumok.md` „Feldolgozott igeszakaszok" táblázata szerint a sorozat logikus következő lépése **1Mózes 4:25 – 5:32** (Séth vonala, a Sétita genealógia) volna — ez közvetlenül folytatná a most megnyitott Kain-vonal/Séth-vonal kontrasztot, és várhatóan tovább bővítené a „por/formáltatás" motívumot (a genealógiai halál-refrén: „és meghala").
+A `PaRDeS_motivumok.md` „Feldolgozott igeszakaszok" táblázata szerint a sorozat logikus következő lépése **1Móz 4:25 – 5:32** (Séth vonala, a Sétita genealógia) volna — ez közvetlenül folytatná a most megnyitott Kain-vonal/Séth-vonal kontrasztot, és várhatóan tovább bővítené a „por/formáltatás" motívumot (a genealógiai halál-refrén: „és meghala").

@@ -1,0 +1,530 @@
+#!/usr/bin/env python
+"""Az átemelt BDB-javítások zárt osztálya és engedélyei (F241-KI23.9).
+
+A szerkesztő, 2026-12-23: „igen”, erre a javaslatra: „a már élő BDB-javítások maradjanak, ha a csoportjuk mintája legalább
+98%-ban jó”. A mérés: naplok/BEOLVASZTAS/bdb_pr/dontes_elokeszites.md.
+
+Minden itteni engedély EGY rögzített naplóra szól: a `bdb_pr` lánc szabványos helyű naplójára, annak az elejére, amelynek
+hosszát és SHA-1-ét az `atemelt_naplok.tsv` hordozza (LF sorvéggel számolva). Hiányzó vagy eltérő hash-nél, más láncnál, más
+táblánál és a rögzített részben nem álló sornál minden engedély elvész. A tanúkapun `ATEMELT::<osztály>` áll, utána
+elhagyhatóan a sor saját tanúi (` ;; NÉV::hely::igazol::idézet`).
+
+A `MEGTARTOTT` osztály sora önmagában elég, ha a csere csak a megtartott osztályok változásait hordozza (`idegen_valtozas`).
+Az `IGAZOLANDO` osztályé, és ami mást is változtat, csak a sor saját igazolásával: az új elemek mindegyike álljon a sor
+tanúinál, és minden eltűnő elem helyén új álljon (`igazolas_hianya`).
+
+Tiltólista: az elvetett cserék névsora (`TILTO`); a lenyomata ugyanabban a jegyzéksorban áll. A kapu a cella nyers (a napló
+alapján álló) és végső szövegének nettó változását méri a nyers szöveg helyein (`tilto_el`): nem számít, hány sor, milyen
+sorrendben vagy melyik lánc végezte el.
+"""
+import collections
+import difflib
+import functools
+import re
+import sys
+import unicodedata
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
+JEL = 'ATEMELT::'
+JEGYZEK_UT = 'eszkozok/beolvaszto/atemelt_naplok.tsv'
+JEGYZEK_OSZLOPOK = ('lanc', 'naplo', 'bajt', 'sha1', 'dontes', 'tilto', 'tilto_bajt', 'tilto_sha1')
+DONTES = 'F241 D76, módosítja: D79 | 2026-12-23 | „igen”; „mehet”'       # tétel | dátum | a szerkesztő szavai, sorrendben
+LANC, NAPLO = 'bdb_pr', 'naplok/BEOLVASZTAS/bdb_pr/naplo.tsv'
+TILTO = 'naplok/BEOLVASZTAS/bdb_pr/elutasitott_cserek.tsv'
+TILTO_OSZLOPOK = ('tabla', 'kulcs', 'mezo', 'regi', 'uj', 'ok', 'forras')
+SZAKASZOK, FORDITASOK = 'adat/bdb_szakaszok.tsv', 'adat/forditasok.tsv'
+CSERE_MEZOK = {(SZAKASZOK, 'szoveg'): None, (SZAKASZOK, 'jel'): None, (FORDITASOK, 'forditas_hu'): 'szotar=BDB'}
+
+# A napló fejlécében kért engedély csak az itt név szerint álló oszlopra és fejsorra szólhat.
+UJ_OSZLOPOK = {SZAKASZOK: ('eredet',)}
+FEJSOROK = (SZAKASZOK,)
+# A `szarmaztatott` sor pótló okai: kiváltó csere nélküli sorok, amelyeket a motor nem számol, csak ellenőriz.
+METAADAT, HASH_POTLAS = 'metaadat', 'forras_hash_potlas'
+POTLO_OKOK = (METAADAT, HASH_POTLAS)
+FEJ_KOVETES = 'belso_fejek'             # egy visszavonás vagy új csere utáni, gépi pozíciókövetés (`fej_kovetes`)
+META_MEZOK = {(SZAKASZOK, 'belso_fejek'): None, (FORDITASOK, 'megjegyzes'): 'szotar=BDB'}
+
+MEGTARTOTT = ('szorend', 'kotojel', 'mem_pe', 'atiras', 'egyeb', 'massalhangzos')
+IGAZOLANDO = ('igehely', 'hivatkozas', 'B78', 'res_dalet')
+KIESESJEL = 'kiesesjel'                                 # a visszaírt „[…]” jel (D79); a kivételei a tiltólistán állnak
+# az `ok` tagja -> osztály; ami itt nem áll, `egyeb` (a vak minta felosztása: archivum/bdb_egyreteg/vak_minta.py)
+_OK_OSZTALY = {'heber_sorrend': 'szorend', 'maqqef': 'kotojel', 'pe_mem': 'mem_pe', 'atiras': 'atiras', 'B78': 'B78',
+               'res_dalet': 'res_dalet', 'igehely': 'igehely', 'hivatkozas': 'hivatkozas', 'hivatkozas_kezi': 'hivatkozas'}
+_EGYEB_OK = frozenset(('sef_rend', 'sef_szokoz', 'vers_szokoz', 'betu', 'kezi', 'zarojel', 'rokon_szo',
+                       'azonositatlan:egyeb', 'azonositatlan:maqqef', 'azonositatlan:szorend',
+                       'azonositatlan:hivatkozas_vagy_irasjel'))
+_RANG = ('res_dalet', 'B78', 'igehely', 'hivatkozas', 'atiras', 'mem_pe', 'kotojel', 'szorend', 'egyeb')
+
+_HEBER_JEL = re.compile('[\u0591-\u05f4\ufb1d-\ufb4f]+')      # a „לב2Chr” összetapadt alakban se zavarjon
+_HEBER_PONT = re.compile('[\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]+')
+_PONTOZOTT = re.compile('([\u05d0-\u05ea])(%s)' % _HEBER_PONT.pattern)
+_HEBER_SZO = re.compile('[\u05d0-\u05ea]+')
+_SZAM = re.compile(r'\d+(?::\d+)?')
+_VERSRESZ = re.compile(r'\d+(?::\d+)?[^\W\d_]*(?:\s*[-\u2010-\u2015\u2212]\s*\d+(?::\d+)?[^\W\d_]*)*')
+_KOTOJELEK = {c: '-' for c in list(range(0x2010, 0x2016)) + [0x2212]}
+_VEG = str.maketrans('\u05da\u05dd\u05df\u05e3\u05e5', '\u05db\u05de\u05e0\u05e4\u05e6')
+_PE, _MEM, _ALEF, _RES, _DALET = '\u05e4', '\u05de', '\u05d0', '\u05e8', '\u05d3'
+_TORZ_ATIRAS = re.compile('[\u00ae\u00b0\u00b9\u2020\u00b5\u03bc]')       # ® ° ¹ † µ: a digitalizálás torz átírásjelei
+_POTJEL = '\u2026'
+# torz átírás -> (angol, magyar) alak; zárt tábla (a magyar: archivum/bdb_egyreteg/bdb_rovidites.py ATIRAS_MAGYAR)
+ATIRASOK = {'Sh\u00ae\u00b0\u00f4l': ('She\u02be\u00f4l', 'Se\u00f3l'), 'She\u00ae\u00b0\u00f4l': ('She\u02be\u00f4l', 'Se\u00f3l'),
+            'sh\u00ae\u00b0\u00f4l': ('she\u02be\u00f4l', 'se\u00f3l'), 'Le\u00b5i': ('Le\u1e25i', 'Lehi'),
+            '\u2020or\u00b0\u00b9n': ('Qor\u02be\u00e2n', 'Kor\u00e1n'), '\u2020or\u00b0a\u00b9n': ('Qor\u02be\u00e2n', 'Kor\u00e1n')}
+_NEM_ATIRT = re.compile('[\u0370-\u03ff\u1f00-\u1fff\u0600-\u06ff\u0700-\u074f\u0750-\u077f\u1200-\u137f\u0800-\u083f]')
+
+# könyvnév (a sorszám nélkül) -> közös azonosító: a BDB angol, a Sefaria-BDB és a Károli rövidítései
+_KONYV_SOROK = '''
+1moz gen genesis gn|2moz exod exodus ex|3moz lev leviticus lv|4moz num numbers nu|5moz deut deuteronomy dt
+jozs josh joshua jos|bir judg judges ju jud|ruth ru|sam samuel sa s|kir ki kin kings k kgs|kron chr chronicles ch
+ezsd ezra ezr|neh nehemiah ne|eszt esth esther est|job jb|zsolt psa psalm psalms ps \u03c8|peld prov proverbs pr
+pred eccl ecclesiastes ec|en song ct cant|ezs isa isaiah is|jer jeremiah je|jsir lam lamentations la|ez ezek ezekiel
+dan daniel dn da|hos hosea ho|joel jo|am amos|abd obad obadiah ob|jon jonah|mik mic micah mi|nah nahum na|hab habakkuk hb
+zof zeph zephaniah zp|hag haggai hg|zak zech zechariah zc|mal malachi
+'''
+_MOZES = {'1': '1moz', '2': '2moz', '3': '3moz', '4': '4moz', '5': '5moz'}
+
+
+def ekezet_nelkul(s):
+    return ''.join(c for c in unicodedata.normalize('NFD', s) if not unicodedata.combining(c)).casefold()
+
+
+_KONYV = {ekezet_nelkul(n): sor.split()[0] for resz in _KONYV_SOROK.strip().split('\n') for sor in resz.split('|')
+          for n in sor.split()}
+_KONYV_RX = re.compile(r'(?<![\w:])(?:([1-5]) ?)?([^\W\d_]+)')
+
+
+def mssh(s):
+    """A héber szavak mássalhangzós alakban, a végbetűk az alapbetűre hozva; a maqqéf és a szóköz szóhatár."""
+    return [x for x, _elotte in _heber_szavak(s)]
+
+
+def _heber_szavak(s):
+    """[(szó mássalhangzósan, maqqéffal áll-e az előzőhöz kötve)]; a ׳ itt elmarad, a hívó előbb szóközre írhatja."""
+    s = ''.join(c for c in unicodedata.normalize('NFD', s) if not '\u0591' <= c <= '\u05bd' and c not in
+                '\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7\u05f3')
+    ki, veg = [], -1
+    for m in _HEBER_SZO.finditer(s):
+        ki.append((m[0].translate(_VEG), s[veg:m.start()] == '\u05be'))
+        veg = m.end()
+    return ki
+
+
+def _sorszam_nelkul(s):
+    return _KONYV_RX.sub(lambda m: ' ' if m[1] and _konyv(m[1], m[2]) else m[0], _HEBER_JEL.sub(' ', s))
+
+
+def szamok(s):
+    """A számok sorrendben; a könyvnév sorszáma (1Kir, 2 K) a könyvé, nem itt áll."""
+    return _SZAM.findall(_sorszam_nelkul(s))
+
+
+def versreszek(s):
+    """A számhoz tapadó betű (5:6a) és a két szám közti kötőjel (5:6-8), a számokkal együtt, sorrendben."""
+    return [re.sub(r'\s', '', m[0]).translate(_KOTOJELEK) for m in _VERSRESZ.finditer(_sorszam_nelkul(s))
+            if not _SZAM.fullmatch(m[0])]
+
+
+def _konyv(sorszam, nev):
+    k = _KONYV.get(ekezet_nelkul(nev)) if nev[0].isupper() or nev == '\u03c8' else None        # „is”, „am”: nem könyvnév
+    if nev.casefold() in ('mz', 'm\u00f3z') and sorszam:
+        return _MOZES[sorszam]
+    if k in ('sam', 'kir', 'kron'):
+        return sorszam + k if sorszam in ('1', '2') else None
+    return k if k and not sorszam else None
+
+
+def szavak(s):
+    """A nem héber szavak sorrendben; az ismert könyvnév `könyv:<azonosító>` alakban."""
+    ki = []
+    for m in _KONYV_RX.finditer(_HEBER_JEL.sub(' ', unicodedata.normalize('NFC', s))):
+        k = _konyv(m[1], m[2])
+        if k:
+            ki.append('könyv:' + k)
+        else:
+            ki.append(m[2])
+    return ki
+
+
+def ok_osztaly(ok):
+    """A napló `ok` mezőjének osztálya: több tagnál a legszigorúbb; ismeretlen tagnál None."""
+    ki = set()
+    for x in ok.split('+'):
+        o = _OK_OSZTALY.get(x) or ('egyeb' if x in _EGYEB_OK else None)
+        if o is None:
+            return None
+        ki.add(o)
+    return next(o for o in _RANG if o in ki)
+
+
+def res_dalet_csere(regi, uj):
+    """Igaz, ha a csere rést dáletre vagy dáletet résre ír (szó szinten, átrendezés mellett is)."""
+    a, b = mssh(regi), mssh(uj)
+    ca, cb = collections.Counter(''.join(a)), collections.Counter(''.join(b))
+    if (cb[_RES] - ca[_RES]) * (cb[_DALET] - ca[_DALET]) < 0:
+        return True
+    ki, be = collections.Counter(a) - collections.Counter(b), collections.Counter(b) - collections.Counter(a)
+    hajt = {x.replace(_DALET, _RES) for x in ki}
+    return any(x.replace(_DALET, _RES) in hajt and (_RES in x or _DALET in x) for x in be)
+
+
+def _illik(regi, uj):
+    """Igaz, ha a két szó betűre azonos, vagy csak mém helyén áll pé."""
+    return len(regi) == len(uj) and all(c == d or (c, d) == (_MEM, _PE) for c, d in zip(regi, uj))
+
+
+def _bontas(szo, szavak_, szabad, alef):
+    """Az a szomszédos, még szabad (tól, ig) szakasz, amelynek a szavai egybeírva a `szo`-t adják; None, ha nincs. `alef`: a
+    maqqéf helyén a `szo`-ban álef is állhat."""
+    for i in range(len(szavak_)):
+        alakok = {''}
+        for j in range(i, len(szavak_)):
+            if not szabad[j]:
+                break
+            x, kotve = szavak_[j]
+            alakok = {a + k + x for a in alakok for k in (('', _ALEF) if alef and kotve and j > i else ('',))}
+            if j > i and any(_illik(szo, a) for a in alakok):
+                return i, j + 1
+            if min(map(len, alakok)) > len(szo):
+                break
+    return None
+
+
+def heber_kulonbseg(regi, uj):
+    """(eltűnő, új) héber szavak mássalhangzósan; nem számít a sorrend, a mém helyén álló pé és a szóhatár (szóköz, maqqéf, a
+    maqqéf helyére írt álef)."""
+    a, b = (_heber_szavak(x.replace('\u05f3', ' ')) for x in (regi, uj))        # a rövidítés jele szóhatár
+    sza, szb = [True] * len(a), [True] * len(b)
+
+    def bont(egyben, ki, reszek, szabad, alef):
+        mas = {x for x, _k in reszek}
+        for i, (x, _k) in enumerate(egyben):
+            if ki[i] and x not in mas:
+                t = _bontas(x, reszek, szabad, alef)
+                if t:
+                    ki[i] = False
+                    szabad[t[0]:t[1]] = [False] * (t[1] - t[0])
+
+    def paroz(jo):
+        for i, (x, _k) in enumerate(a):
+            j = next((j for j, (y, _l) in enumerate(b) if szb[j] and jo(x, y)), None) if sza[i] else None
+            if j is not None:
+                sza[i] = szb[j] = False
+    bont(a, sza, b, szb, True)
+    paroz(lambda x, y: x == y)
+    paroz(_illik)
+    egybe = [i for i, x in enumerate(szb) if x]             # külön írt szavak egybeírása
+    for i in egybe:
+        t = next(((k, m) for k in range(len(a)) for m in range(k + 2, len(a) + 1)
+                  if all(sza[k:m]) and _illik(''.join(x for x, _k in a[k:m]), b[i][0])), None)
+        if t:
+            szb[i] = False
+            sza[t[0]:t[1]] = [False] * (t[1] - t[0])
+    return [x for (x, _k), van in zip(a, sza) if van], [x for (x, _k), van in zip(b, szb) if van]
+
+
+def _atirva(s, tabla):
+    """A torz átírások a zárt tábla szerinti alakkal, a tábla nyelvén."""
+    for torz in sorted(ATIRASOK, key=len, reverse=True):
+        s = s.replace(torz, ATIRASOK[torz][tabla == FORDITASOK])
+    return s
+
+
+def idegen_valtozas(regi, uj, tabla):
+    """Amit a csere a megtartott osztályok változásain túl tesz: [leírás]; üres, ha semmit. Megtartott, együtt is: a héber
+    szavak sorrendje, a szóhatár (maqqéf, szóköz), a mém helyére írt pé, a zárt tábla szerinti átírás."""
+    ki = []
+    if res_dalet_csere(regi, uj):
+        ki.append('rés–dálet')
+    if regi.count(_POTJEL) != uj.count(_POTJEL):
+        ki.append('„[…]”')
+    if szamok(regi) != szamok(uj):
+        ki.append('szám')
+    if versreszek(regi) != versreszek(uj):
+        ki.append('versrész-betű vagy tartomány')
+    if szavak(regi) != szavak(uj) and szavak(_atirva(regi, tabla)) != szavak(uj):
+        ki.append('szó vagy könyvnév')
+    if any(heber_kulonbseg(regi, uj)):
+        ki.append('héber szó')
+    return ki
+
+
+def iras_valtozas(regi, uj):
+    """Amit a tartalmi kapu nem bírál, csak kiír: 'írásjel' és 'pontozás'. A maqqéf és a rafe a `kotojel` osztályé, a „[…]” a
+    `kiesesjel`-é, a torz átírásjel az `atiras`-é."""
+    def irasjelek(s):
+        s = _TORZ_ATIRAS.sub('', _HEBER_PONT.sub('', re.sub(r'\[…\]', '', s)))
+        return collections.Counter(c for c in s if not c.isalnum() and not c.isspace() and c != '\u05be')
+
+    def pontok(s):
+        ki = collections.Counter()
+        for m in _PONTOZOTT.finditer(unicodedata.normalize('NFD', s)):
+            jelek = ''.join(sorted(m[2].replace('\u05bf', '')))
+            if jelek:
+                ki[m[1].translate(_VEG).replace(_MEM, _PE), jelek] += 1
+        return ki
+    return [nev for nev, f in (('írásjel', irasjelek), ('pontozás', pontok)) if f(regi) != f(uj)]
+
+
+def _versvaz(s):
+    return [_SZAM.sub('#', x) for x in versreszek(s)]
+
+
+def szel_baj(bal, regi, uj, jobb):
+    """A csere a szomszédos szöveggel (`bal`, `jobb`) számot vagy szót olvaszt össze vagy vág ketté, vagy a szomszéd számhoz
+    tapadó versrész-betűt, tartomány-kötőjelet változtat: a leírása, különben None. A csere saját szövegében ez nem látszik."""
+    a, b, c, d = (collections.Counter(_versvaz(x)) for x in (regi, uj, bal + regi + jobb, bal + uj + jobb))
+    if (a - b, b - a) != (c - d, d - c):
+        return 'versrész-betű vagy tartomány változik a csere szélén; a teljes számmal együtt, saját igazolással írandó: „%s” → „%s”' \
+            % (bal[-15:] + regi + jobb[:15], bal[-15:] + uj + jobb[:15])
+    bal, jobb = re.split(r'\s', bal)[-1], re.split(r'\s', jobb)[0]
+    for nev, f in (('szám', szamok), ('szó', szavak), ('héber szó', mssh)):
+        a, b, c, d = (collections.Counter(f(x)) for x in (regi, uj, bal + regi + jobb, bal + uj + jobb))
+        if (a - b, b - a) != (c - d, d - c):
+            return '%s a csere szélén összeolvad vagy kettéválik: „%s” → „%s”' % (nev, bal + regi + jobb, bal + uj + jobb)
+    return None
+
+
+_JEL_KOZ = re.compile(r'[\s,]*(?:\[…\][\s,]*)+')
+
+
+def csak_jelet_ir(regi, uj):
+    """Igaz, ha a csere csak „[…]” jelet ír be: a számok, a szavak és minden más írásjel változatlan; csak a beírt jel melletti
+    szóköz és vessző (a kiesett szó helye) tűnhet el."""
+    if uj.count('[…]') <= regi.count('[…]') or any(f(regi) != f(uj) for f in (szamok, versreszek, szavak, mssh)):
+        return False
+    koz = _JEL_KOZ.findall(uj)
+    minta = r'([\s,]*(?:\[…\][\s,]*)*)'.join(re.escape(x) for x in _JEL_KOZ.split(uj))
+    m = re.fullmatch(minta, regi)
+    return bool(m) and all(r == u or r.count('[…]') < u.count('[…]') and r.count(',') >= u.count(',')
+                           for r, u in zip(m.groups(), koz))
+
+
+def _egybe(s):
+    return ''.join(unicodedata.normalize('NFC', s).split())
+
+
+def igazolas_hianya(regi, uj, tetelek, cella=''):
+    """Mi hiányzik a sor saját igazolásából; None, ha semmi. `tetelek`: [(hely, idézet)] a megtalált, számító tanúk; `cella`:
+    a cella mai szövege. Minden új elemnek (szám, könyvnév, szó, héber szó mássalhangzósan) a tanú idézetében vagy helyében
+    kell állnia; új elem nélkül a teljes új alaknak az idézetben. Ha egy fajtából több elem tűnik el, mint ahány új, vagy a
+    sorrendjük is változik, a cserét idézet nem igazolja."""
+    if not tetelek:
+        return 'a sornak nincs saját tanúja'
+    idezet = ' \n '.join(q for _h, q in tetelek)
+    minden = ' \n '.join([idezet] + [h for h, _q in tetelek if not h.endswith('.json')])
+    if uj.count(_POTJEL) > regi.count(_POTJEL):
+        van = [x for x in szavak(idezet) if x not in szavak(uj)]
+        if not any(_NEM_ATIRT.search(x) for x in van):
+            return 'az idézet nem mutatja a „[…]” helyén kiesett szót'
+        if not {x for x in szavak(idezet) if not _NEM_ATIRT.search(x)} & set(szavak(cella)):
+            return 'az idézetben nem áll a hely szövegkörnyezete'
+    uj_elem, torolt = False, []
+    for nev, f, hol in (('szám', szamok, minden), ('versrész-betű vagy tartomány', versreszek, minden),
+                        ('könyvnév', lambda s: [x for x in szavak(s) if x.startswith('könyv:')], minden),
+                        ('szó', lambda s: [x for x in szavak(s) if not x.startswith('könyv:')], minden)):
+        a, b = f(regi), f(uj)
+        el, be = collections.Counter(a) - collections.Counter(b), collections.Counter(b) - collections.Counter(a)
+        rossz = sorted(set(be) - set(f(hol)))
+        if rossz:
+            return 'a sor tanúinál nem áll az új %s: %s' % (nev, ', '.join(rossz))
+        uj_elem = uj_elem or bool(be)
+        if sum(el.values()) > sum(be.values()) or len(a) == len(b) and any(x != y and not (x in el and y in be)
+                                                                           for x, y in zip(a, b)):
+            torolt.append(nev)
+    be = collections.Counter(mssh(uj)) - collections.Counter(mssh(regi))
+    rossz = sorted(set(be) - set(mssh(idezet)))
+    if rossz:
+        return 'a sor tanúinál nem áll az új héber szó: %s' % ', '.join(rossz)
+    el, uj_heber = heber_kulonbseg(regi, uj)
+    if len(el) > len(uj_heber):
+        torolt.append('héber szó')
+    if torolt:
+        return 'elemet törlő vagy átrendező csere (%s): idézet nem igazolja' % ', '.join(torolt)
+    if uj_elem or be or uj.count(_POTJEL) > regi.count(_POTJEL):
+        return None
+    if len(_egybe(uj)) < 2 or not any(_egybe(uj) in _egybe(q) for _h, q in tetelek):
+        return 'új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia'
+    return None
+
+
+def _tomor(s):
+    return re.sub(r'\s+', ' ', unicodedata.normalize('NFC', s))
+
+
+def azonos_csere(tilto, elotte, utana):
+    """Igaz, ha az `elotte` -> `utana` szövegváltozás a tiltott csere: a `regi` egy előfordulásának `uj`-ra írása pontosan
+    ezt adja (akármekkora környezettel írták a sort), vagy a változás ezt is elvégzi, mással együtt. Csak a vissza nem
+    játszható napló soraihoz; különben `tilto_el` mér."""
+    a, b, r, u = (_tomor(x) for x in (elotte, utana, tilto['regi'], tilto['uj']))
+    p = a.find(r)
+    while p >= 0:
+        if _tomor(a[:p] + u + a[p + len(r):]) == b:
+            return True
+        p = a.find(r, p + 1)
+    return bool(u and u not in r and b.count(u) > a.count(u) and a.count(r) - b.count(r) >= 1 - u.count(r))
+
+
+_JELEK = '\u0300-\u036f\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7\u0610-\u061a\u064b-\u065f\u0670\u0730-\u074a'
+_EGYSEG = re.compile(r'\[\s*…\s*\]|…|\d+|(?:[^\W\d_][%s]*)+|\s+|.' % _JELEK, re.S)
+
+
+def _egysegek(s, szokoz=False):
+    """A szöveg egységei: szó, szám, írásjel, „[…]”; a szóköz csak kérésre."""
+    ki = []
+    for x in _EGYSEG.findall(_tomor(s)):
+        if x.strip():
+            ki.append('[…]' if _POTJEL in x else x)
+        elif szokoz:
+            ki.append(' ')
+    return ki
+
+
+def _db(resz, egesz):
+    return sum(egesz[i:i + len(resz)] == resz for i in range(len(egesz) - len(resz) + 1)) if resz else 0
+
+
+def _eltero(a, b):
+    """[(a0, a1, b0, b1)]: a két egységlista eltérő szakaszai."""
+    e = 0
+    while e < min(len(a), len(b)) and a[e] == b[e]:
+        e += 1
+    v = 0
+    while v < min(len(a), len(b)) - e and a[-1 - v] == b[-1 - v]:
+        v += 1
+    ops = difflib.SequenceMatcher(None, a[e:len(a) - v], b[e:len(b) - v], autojunk=False).get_opcodes()
+    return [(i + e, j + e, k + e, m + e) for op, i, j, k, m in ops if op != 'equal']
+
+
+def _ablak(eltero, i, j):
+    """A nyers [i, j) egységek és a velük érintkező eltérések közös ablaka: (nyers tól, ig, végső tól, ig)."""
+    erint = [x for x in eltero if x[0] <= j and x[1] >= i]
+    tol, ig = min([i] + [x[0] for x in erint]), max([j] + [x[1] for x in erint])
+    eltolas = sum((x[3] - x[2]) - (x[1] - x[0]) for x in eltero if x[1] < tol or x[1] == tol and x not in erint)
+    belso = sum((x[3] - x[2]) - (x[1] - x[0]) for x in erint)
+    return tol, ig, tol + eltolas, ig + eltolas + belso
+
+
+@functools.lru_cache(maxsize=8)
+def _netto(nyers, vegso, szokoz):
+    a, b = _egysegek(nyers, szokoz), _egysegek(vegso, szokoz)
+    return a, b, _eltero(a, b)
+
+
+def tilto_el(tilto, nyers, vegso):
+    """A tiltott csere élő helyei: [a nyers szöveg egységének sorszáma]. A lista `regi` alakjának minden nyersbeli
+    előfordulásán azt nézi, hogy a nyers és a végső szöveg nettó eltérése ott elvégzi-e a tiltott változást; „[…]” beírásánál
+    akkor is, ha a jel a szomszéd szó vagy írásjel másik oldalára került. None, ha a `regi` nem áll a nyers szövegben."""
+    a, r, u = (_tomor(x) for x in (nyers, tilto['regi'], tilto['uj']))
+    szokoz = _egysegek(r) == _egysegek(u)
+    ea, eb, eltero = _netto(nyers, vegso, szokoz)
+    ki, p, van = [], a.find(r), False
+    while p >= 0:
+        van = True
+        et = _egysegek(a[:p] + u + a[p + len(r):], szokoz)
+        tiltott = _eltero(ea, et)
+        if tiltott and _elvegzi(ea, eb, et, tiltott, eltero):
+            ki.append(tiltott[0][0])
+        p = a.find(r, p + 1)
+    return ki if van else None
+
+
+def _massalhangzos(egysegek):
+    """Az egységek pontozás, maqqéf és rövidítésjel nélkül: a tiltott betűcsere más pontozással is ugyanaz a csere."""
+    return [''.join(mssh(x)) or x for x in egysegek if x not in ('\u05be', '\u05f3')]
+
+
+def _eltolva(ea, eb, ki, be, i, eltero):
+    """Igaz, ha a `ki` helyén az eltolódott szöveg miatt áll `be` (`A B` -> `B C`): a szomszédos eltérések közös ablaka
+    kiegyenlített, a `ki` fogy benne, és a helyén, a két szélétől mérve, `be` áll."""
+    for x in range(len(eltero)):
+        for y in range(x + 1, len(eltero)):
+            tol, ig, btol, big = eltero[x][0], eltero[y][1], eltero[x][2], eltero[y][3]
+            if ig - tol > 12 or tol > i:
+                break
+            if i + len(ki) <= ig and (ig - tol) - len(ki) == (big - btol) - len(be):
+                h = btol + i - tol
+                if eb[h:h + len(be)] == be and _db(ki, eb[btol:big]) < _db(ki, ea[tol:ig]):
+                    return True
+    return False
+
+
+def _elvegzi(ea, eb, et, tiltott, eltero):
+    def el(i, j, k, m):
+        tol, ig, btol, big = _ablak(eltero, i, j)
+        ki, be, a, b = ea[i:j], et[k:m], ea[tol:ig], eb[btol:big]
+        if _massalhangzos(ki) != _massalhangzos(be):
+            ki, be, a, b = map(_massalhangzos, (ki, be, a, b))
+        return _db(be, b) > _db(be, a) if be else _db(ki, b) < _db(ki, a)
+    # a beírt jel: a tiltott hely és a két szomszéd egység túloldala is
+    jelek = [(i, j) for i, j, k, m in tiltott if et[k:m].count('[…]') > ea[i:j].count('[…]')]
+    if any(x[0] <= j + 1 and x[1] >= i - 1 and eb[x[2]:x[3]].count('[…]') > ea[x[0]:x[1]].count('[…]')
+           for i, j in jelek for x in eltero):
+        return True
+    egyben = tiltott[0][0], tiltott[-1][1], tiltott[0][2], tiltott[-1][3]
+    if el(*egyben) or all(el(*x) for x in tiltott):
+        return True
+    i, j, k, m = egyben
+    return j > i and m > k and _eltolva(ea, eb, ea[i:j], et[k:m], i, eltero)
+
+
+def mezo_illik(engedett, sor):
+    """Igaz, ha a sor (tábla, mező) párja és kulcsa az engedélytáblában áll."""
+    hely = (sor['tabla'], sor['mezo'])
+    return hely in engedett and (engedett[hely] is None or engedett[hely] in sor['kulcs'].split('|'))
+
+
+def metaadat_baj(sor, cella, szoveg):
+    """A `metaadat` sor hibája vagy None. A `megjegyzes` csak bővülhet; a `belso_fejek` csak a pozícióit írhatja át, és
+    mindegyiknek a szakasz mai szövegében (`szoveg`) a saját jelére kell mutatnia."""
+    if not mezo_illik(META_MEZOK, sor):
+        return 'metaadat sor nem írhatja ezt a mezőt: %s %s' % (sor['tabla'], sor['mezo'])
+    if sor['pozicio'] != '0' or sor['regi'] != cella or sor['uj'] == cella:
+        return 'a metaadat sor `regi` mezője a teljes mai cella, a `pozicio` 0'
+    if sor['mezo'] == 'megjegyzes':
+        if not sor['uj'].startswith(cella + '; ' if cella else '') or not sor['uj'].strip():
+            return 'a `megjegyzes` csak bővíthető („<régi>; <új>”)'
+        return None
+
+    def bont(s):
+        return [x.split('|') for x in s.split(';')]
+    a, b = bont(cella), bont(sor['uj'])
+    if [x[1:] for x in a] != [x[1:] for x in b] or any(len(x) < 2 or not x[0].isdigit() or not x[1] for x in b):
+        return 'a `belso_fejek` csak a pozícióit írhatja át'
+    if fej_baj(sor['uj'], szoveg):
+        return 'a `belso_fejek` új pozíciója nem a jelére mutat'
+    return None
+
+
+def fej_baj(fejek, szoveg):
+    """A `belso_fejek` első olyan tagja, amely a szövegben nem a saját jelére mutat; None, ha nincs ilyen."""
+    for x in fejek.split(';') if fejek else ():
+        poz, _, jel = x.partition('|')
+        jel = jel.split('|')[0]
+        if not poz.isdigit() or not jel or not szoveg.startswith(jel, int(poz)):
+            return x
+    return None
+
+
+def fej_kovetes(fejek, szoveg, p, regi, uj):
+    """A `belso_fejek` új értéke a `szoveg` (a csere utáni állapot) szerint, ha a `p` helyen `regi` helyére `uj` került: a
+    csere utáni pozíció eltolva; ami a cserélt részben állt, az a jel legközelebbi előfordulására. None, ha a csere előtti
+    érték sem volt jó, vagy a jel eltűnt."""
+    if not fejek or fej_baj(fejek, szoveg[:p] + regi + szoveg[p + len(uj):]):
+        return None
+    ki = []
+    for x in fejek.split(';'):
+        poz, _, tobbi = x.partition('|')
+        jel, q = tobbi.split('|')[0], int(poz)
+        if q >= p + len(regi):
+            q += len(uj) - len(regi)
+        if not szoveg.startswith(jel, q):
+            helyek = [m.start() for m in re.finditer('(?=%s)' % re.escape(jel), szoveg)]
+            if not helyek:
+                return None
+            q = min(helyek, key=lambda h: (abs(h - q), h))
+        ki.append('%d|%s' % (q, tobbi))
+    return ';'.join(ki)

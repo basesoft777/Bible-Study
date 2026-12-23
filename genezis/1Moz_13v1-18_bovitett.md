@@ -1,4 +1,4 @@
-# 1Mózes 13:1-18 — Ábrám és Lót elválása; az ígéret megújítása
+# 1Móz 13:1-18 — Ábrám és Lót elválása; az ígéret megújítása
 ### Bővített PaRDeS-tanulmány — nevesített tanítói alkalmazással
 
 *v3 — 2026.09.04 (Retroaktív 2/f-audit [protokoll v5] elvégezve: a
@@ -14,7 +14,7 @@ J4-torzítása [יהוה gyakorisága] tisztázva)*
 
 ## 0. Sorozat-kontextus
 
-A sorozat eddig eljutott 1Mózes 12:1-20-ig: Ábrám elhívása (*lech-lechá*), az első két oltár (Sikem, Bétel-Ai között), a hétrészes áldás-ígéret, majd az éhínség miatti egyiptomi kitérő és a "nővérnek mondalak" típus-jelenet első előfordulása. A 13. fejezet ott veszi fel a fonalat, ahol Ábrám kudarccal, de gazdagon visszatér Egyiptomból — pontosan arra a helyre, ahol korábban Istennel találkozott. A fejezet így egyszerre lezárás (visszatérés az oltárhoz) és új kezdet (az ígéret első nagy megújítása, konkrét földrajzi kiterjesztéssel).
+A sorozat eddig eljutott 1Móz 12:1-20-ig: Ábrám elhívása (*lech-lechá*), az első két oltár (Sikem, Bétel-Ai között), a hétrészes áldás-ígéret, majd az éhínség miatti egyiptomi kitérő és a "nővérnek mondalak" típus-jelenet első előfordulása. A 13. fejezet ott veszi fel a fonalat, ahol Ábrám kudarccal, de gazdagon visszatér Egyiptomból — pontosan arra a helyre, ahol korábban Istennel találkozott. A fejezet így egyszerre lezárás (visszatérés az oltárhoz) és új kezdet (az ígéret első nagy megújítása, konkrét földrajzi kiterjesztéssel).
 
 ---
 
