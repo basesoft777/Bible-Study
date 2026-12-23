@@ -5,11 +5,13 @@ teszt_lap_hibaszam.py -- F241-KI16.4: a lapszintű hibaszám kapujának (E56, `e
 
 T1–T7: a terv 5. pontjának hét bukási feltétele, mindegyik egy bukó esettel és a zöld párjával; T8: a teljes zöld út
 (kivételes tábla, egyező sha, nincs növekedés, KI18-kapu); T9: a TEREMT-001/ANTROP-001 „nem nő” és a kivétel-szabály
-(a kivétel nem nulla; a kész állapot csak kivétel nélkül). Mind szintetikus fixtúrán: ideiglenes git-repó, csonk
+(a kivétel nem nulla; a kész állapot csak kivétel nélkül); T10–T11 (KI22.17): a mért lapok az `adat/motivumok.tsv`-ből,
+a nem generálható lapok okkal, és a `--generalj` (hamis `general.py`-vel). Mind szintetikus fixtúrán: ideiglenes git-repó, csonk
 számláló-modulok, kézzel írt lapok; lapgen nincs. A negatív eset a fontosabb: a hibás kapu mindent átenged.
 
 Futtatás: python eszkozok/teszt_lap_hibaszam.py
 """
+import io
 import os
 import shutil
 import subprocess
@@ -27,6 +29,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lap_hibaszam as LH  # noqa: E402
 
 TS = '2026-12-21T00:00:00Z'
+NEGY = ('HAMART-001', 'ISTENTISZT-001', 'TEREMT-001', 'ANTROP-001')
+UJ_OT = ('KIRALY-001', 'ALVIL-001', 'MENNY-001', 'HODIT-001', 'TEREMT-002')
+
+
+ELOF = 'id\tigehely\tstrong\nHAMART-001\t1Móz 1:1\tH1\n'
+
+
+def motivumok_tsv(ids):
+    return '# próba\nid\tazonossag_tipusa\n' + ''.join('%s\tlexikai\n' % i for i in ids)
 
 # Csonk számláló: a lap minden `HIBA <OK>` sora egy találat; a modul csak a saját okait adja.
 CSONK = '''# -*- coding: utf-8 -*-
@@ -58,6 +69,7 @@ class Repo:
         self.ir('eszkozok/lapgen/gen.py', "BE = 'adat/be.tsv'\nKAPU = 'adat/hibaokok.tsv'\n")
         self.ir('adat/be.tsv', 'id\tertek\n1\ta\n')
         self.ir('adat/terv_taskok.tsv', 'szal\ttask\n')
+        self.ir(LH.MOTIVUMOK, motivumok_tsv(NEGY))
         self.ir('motivumok/HAMART-001.md', '# HAMART-001\n')
         self.ir('docs.md', 'x\n')
         self.ir('.gitignore', '__pycache__/\n')
@@ -99,18 +111,26 @@ class Repo:
         with open(p, 'w', encoding='utf-8', newline='\n') as f:
             f.write('# %s\n\nSzöveg.%s\n' % (lap_id, extra) + ''.join('HIBA %s\nJELÖLT %s\n' % (o, o) for o in hibak))
 
-    def lapok_ir(self, hibak=None):
-        hibak = hibak or {}
-        for l in LH.LAPOK:
-            self.lap(l, hibak.get(l, ()))
+    def lapok_ir(self, hibak=None, kimaradt=None):
+        """A motívumlista lapjai a lapmappába; a `kimaradt` ({lap: ok}) lapok helyett `NEM_GENERALHATO.tsv` sor."""
+        hibak, kimaradt = hibak or {}, kimaradt or {}
+        shutil.rmtree(os.path.join(self.lapok, 'lexikon'), ignore_errors=True)
+        for l in LH.lapok(self.dir):
+            if l not in kimaradt:
+                self.lap(l, hibak.get(l, ()))
+        self.nem_generalhato(kimaradt)
+
+    def nem_generalhato(self, kimaradt):
+        with open(os.path.join(self.lapok, LH.NEM_GENERALHATO), 'w', encoding='utf-8', newline='\n') as f:
+            f.write('lap\tok\n' + ''.join('%s\t%s\n' % x for x in kimaradt.items()))
 
     def fej_ir(self, hash_=None):
         """A lapok mappájába a `FEJ` fájl: a generálás commitja (alap: a repó mai HEAD-je)."""
         with open(os.path.join(self.lapok, 'FEJ'), 'w', encoding='utf-8', newline='\n') as f:
             f.write((hash_ or self.git('rev-parse', 'HEAD').strip()) + '\n')
 
-    def mer(self, hibak=None, uzenet='mérés'):
-        self.lapok_ir(hibak)
+    def mer(self, hibak=None, uzenet='mérés', kimaradt=None):
+        self.lapok_ir(hibak, kimaradt)
         self.fej_ir()
         LH.meres(self.dir, self.lapok, 'HEAD', mero_konyvtar=self.mero, ts=TS)
         return self.commit(uzenet)
@@ -227,10 +247,11 @@ class T2Kezi(Alap):
         self.assertIn('F2', feltetelek(buk))
 
     def test_bukik_hianyzo_talalatlista(self):
+        fej_elotte = self.r.git('rev-parse', 'HEAD').strip()[:7]
         fej = self.r.mer(ALAP_HIBAK)
         lista = [f for f in os.listdir(os.path.join(self.r.dir, *LH.LISTA_MAPPA.split('/')))]
-        self.assertEqual(len(lista), 1)
-        os.remove(os.path.join(self.r.dir, *LH.LISTA_MAPPA.split('/'), lista[0]))
+        self.assertEqual(sorted(lista), [fej_elotte + '.tsv', fej_elotte + '_kimaradt.tsv'])
+        os.remove(os.path.join(self.r.dir, *LH.lista_ut(fej_elotte).split('/')))
         self.r.commit('lista törölve %s' % fej[:7])
         buk, _ = self.r.kapu()
         self.assertIn('F2', feltetelek(buk))
@@ -384,7 +405,7 @@ class T3MeroValt(Alap):
         self.r.lap('HAMART-001', ALAP_HIBAK['HAMART-001'], extra='\nREJTETT %s' % self.ok)
         self._ujramer()
         os.remove(os.path.join(self.r.dir, *LH.alap_ujra_lista_ut(
-            LH.tabla_ertelmez(self.r.olvas(LH.TABLA))[0][(LH.OKOK[0], LH.LAPOK[0])][1]['fej'], LH.mero_hash(self.r.dir, 'HEAD')).split('/')))
+            LH.tabla_ertelmez(self.r.olvas(LH.TABLA))[0][(LH.OKOK[0], NEGY[0])][1]['fej'], LH.mero_hash(self.r.dir, 'HEAD')).split('/')))
         self._mer_fejen()
         self.r.commit('lista nélkül')
         buk, _ = self.r.kapu()
@@ -814,7 +835,8 @@ class KijaratEsKeszJeloles(Alap):
         self.r.commit('idegen motívum')
         buk, _ = self.r.kapu()
         self.assertEqual(feltetelek(buk), ['F1'])
-        self.assertIn('Kijárat: python eszkozok/lap_hibaszam.py --meres', buk[0][3])
+        self.assertIn('Kijárat: python eszkozok/lap_hibaszam.py --generalj', buk[0][3])
+        self.assertIn('python eszkozok/lap_hibaszam.py --meres', buk[0][3])
         self.r.mer(ALAP_HIBAK)
         self.assertEqual(self.r.kapu()[0], [])
 
@@ -898,7 +920,7 @@ class B51NemLapbemenet(Alap):
         self.r.ir('eszkozok/lapgen/regresszio.py', "HASH_OR_KIVETEL = frozenset({'B51'})\n")
         self.r.ir(LH.JEGYZEK, 'id\tutvonal\tallapot\nB51\tDONTESEK.md ; dontesek/uj/*.md\taktiv\n'
                               'B03\tadat/elofordulasok.tsv\taktiv\n')
-        self.r.ir('adat/elofordulasok.tsv', 'a\n')
+        self.r.ir('adat/elofordulasok.tsv', ELOF)
         self.r.commit('jegyzék és őr')
         self.r.mer(ALAP_HIBAK)
         self.r.alapra_olvaszt()
@@ -912,7 +934,7 @@ class B51NemLapbemenet(Alap):
         self.assertEqual(self.r.kapu()[0], [])
 
     def test_a_tobbi_jegyzeksor_lapbemenet_marad(self):
-        self.r.ir('adat/elofordulasok.tsv', 'b\n')
+        self.r.ir('adat/elofordulasok.tsv', ELOF + 'HAMART-001\t1Móz 2:1\tH2\n')
         self.r.commit('B03 változik')
         self.assertEqual(feltetelek(self.r.kapu()[0]), ['F1'])
 
@@ -1283,6 +1305,248 @@ class SzabalyBekotes(unittest.TestCase):
             self.assertEqual(SZ.e56_lap_hibaszam(['docs.md'], root=r.dir), [])
         finally:
             r.torol()
+
+
+class T10LapokAdatbol(Alap):
+    """KI22.17: a mért lapok az adatból; a nem generálható lap okkal marad ki; a lazítás bukik."""
+
+    def kilenc(self):
+        self.r.ir(LH.MOTIVUMOK, motivumok_tsv(NEGY + UJ_OT))
+        self.r.commit('öt új motívum')
+
+    def kimaradt_ut(self):
+        sorok = LH.tabla_ertelmez(self.r.olvas(LH.TABLA))[0]
+        return LH.kimaradt_ut(next(iter(sorok.values()))[1]['fej'])
+
+    def test_lapok_az_adatbol(self):
+        self.assertEqual(LH.lapok(self.r.dir), list(NEGY))
+        self.kilenc()
+        self.assertEqual(LH.lapok(self.r.dir, 'HEAD'), list(NEGY + UJ_OT))
+        self.assertEqual(LH.lapok(self.r.dir, 'main'), list(NEGY))
+        for rossz in ('id\tcim\n', 'x\ty\n1\t2\n', motivumok_tsv(('A-1', 'A-1'))):
+            self.r.ir(LH.MOTIVUMOK, rossz)
+            with self.assertRaises(ValueError):
+                LH.lapok(self.r.dir)
+
+    def test_uj_motivum_bekerul_es_nelkule_bukik(self):
+        self.r.mer(ALAP_HIBAK)
+        self.assertEqual(self.r.kapu()[0], [])
+        self.r.ir(LH.MOTIVUMOK, motivumok_tsv(NEGY + ('MENNY-001',)))
+        self.r.commit('új motívum mérés nélkül')
+        buk = self.r.kapu()[0]
+        self.assertIn('F7', feltetelek(buk))
+        self.assertTrue(any('MENNY-001' in x[3] for x in buk))
+        self.r.mer(dict(ALAP_HIBAK, **{'MENNY-001': ('F-TART',)}))
+        buk, allapot = self.r.kapu(elonezet=self.r.lapok)
+        self.assertEqual(buk, [])
+        self.assertEqual(allapot[('F-TART', 'MENNY-001')], 'NYITOTT')
+
+    def test_ures_vagy_hianyzo_motivumlista_bukas(self):
+        self.r.mer(ALAP_HIBAK)
+        os.remove(os.path.join(self.r.dir, *LH.MOTIVUMOK.split('/')))
+        self.r.commit('motívumtábla törölve')
+        self.assertIn('F7', feltetelek(self.r.kapu()[0]))
+
+    def test_negy_lapos_alap_kilenc_lapos_fej(self):
+        self.alapmeres()
+        self.kilenc()
+        self.r.mer(dict(ALAP_HIBAK, **{'KIRALY-001': ('F-TART',)}))
+        buk, allapot = self.r.kapu(elonezet=self.r.lapok)
+        self.assertEqual(buk, [])
+        self.assertEqual(len(allapot), 14 * 9)
+
+    def test_negy_lapos_alap_kilenc_lapos_fej_merovaltozassal(self):
+        self.alapmeres()
+        self.r.ir('eszkozok/ki16_szamlalo/generator.py', CSONK % (LH.OKOK_RETEG['generator'],) + '# új\n')
+        self.kilenc()
+        self.r.lapok_ir(ALAP_HIBAK)
+        for l in UJ_OT:     # az alap lapjai: csak a négy
+            os.remove(LH.lap_ut(self.r.lapok, l))
+        ut = LH.alap_ujramer(self.r.dir, self.r.lapok, alap='main', fej='HEAD', mero_konyvtar=self.r.mero)
+        self.assertEqual(len([x for x in self.r.olvas(ut).split('\n')[2:] if x]), 56)
+        self.r.mer(ALAP_HIBAK)
+        self.assertEqual(self.r.kapu()[0], [])
+
+    def test_kimaradt_okkal_elfogadva(self):
+        self.kilenc()
+        self.r.mer(ALAP_HIBAK, kimaradt={'HODIT-001': 'BUKÁS: nincs forrás', 'ALVIL-001': 'kilépési kód 1'})
+        kimaradt = self.r.olvas(self.kimaradt_ut())
+        self.assertIn('HODIT-001\tBUKÁS: nincs forrás', kimaradt)
+        buk, allapot = self.r.kapu(elonezet=self.r.lapok)
+        self.assertEqual(buk, [])
+        self.assertEqual(len(allapot), 14 * 7)
+
+    def test_ures_kimaradt_fajl_is_megiródik_es_hianya_bukas(self):
+        self.r.mer(ALAP_HIBAK)
+        ut = self.kimaradt_ut()
+        self.assertEqual(self.r.olvas(ut).split('\n')[1:], ['lap\tok', ''])
+        os.remove(os.path.join(self.r.dir, *ut.split('/')))
+        self.r.commit('kimaradt törölve')
+        self.assertEqual(feltetelek(self.r.kapu()[0]), ['F7'])
+
+    def test_hibas_kimaradt_fajl_bukas(self):
+        self.kilenc()
+        self.r.mer(ALAP_HIBAK, kimaradt={'HODIT-001': 'ok'})
+        ut = self.kimaradt_ut()
+        jo = self.r.olvas(ut)
+        for nev, rossz in (('üres ok', jo.replace('HODIT-001\tok', 'HODIT-001\t ')),
+                           ('ismeretlen', jo + 'XYZ-001\tok\n'),
+                           ('a táblában is áll', jo + 'ALVIL-001\tok\n'),
+                           ('kiadandó', jo + 'HAMART-001\tok\n'),
+                           ('hiányzik a sor', jo.replace('HODIT-001\tok\n', '')),
+                           ('rossz fej', jo.replace('# fej=', '# fej=x', 1))):
+            with self.subTest(nev):
+                self.r.ir(ut, rossz)
+                self.r.commit(nev)
+                self.assertTrue(self.r.kapu()[0])
+        self.r.ir(ut, jo)
+        self.r.commit('jó')
+        self.assertEqual(self.r.kapu()[0], [])
+
+    def test_kimaradtnak_jelolt_lap_megvan_a_mappaban(self):
+        self.kilenc()
+        self.r.mer(ALAP_HIBAK, kimaradt={'HODIT-001': 'ok'})
+        self.r.lap('HODIT-001')
+        self.assertEqual(feltetelek(self.r.kapu(elonezet=self.r.lapok)[0]), ['F2'])
+
+    def test_alapon_mert_lap_nem_tunhet_el(self):
+        self.alapmeres()
+        self.r.ir('adat/be.tsv', 'id\tertek\n1\tk\n')
+        self.r.commit('lapbemenet')
+        self.r.mer(ALAP_HIBAK, kimaradt={'ANTROP-001': 'most nem generálható'})
+        buk = self.r.kapu()[0]
+        self.assertEqual(feltetelek(buk), ['F3'])
+        self.assertIn('ANTROP-001', buk[0][3])
+
+    def test_torolt_motivum_mert_lapja_sem_tunhet_el(self):
+        self.alapmeres()
+        self.r.ir(LH.MOTIVUMOK, motivumok_tsv(NEGY[:3]))
+        self.r.commit('motívum törölve')
+        self.r.mer(ALAP_HIBAK)
+        buk = self.r.kapu()[0]
+        self.assertEqual(feltetelek(buk), ['F3'])
+        self.assertIn('ANTROP-001', buk[0][3])
+
+    def test_kimaradt_lista_es_mappa_egyezzen(self):
+        self.kilenc()
+        self.r.mer(ALAP_HIBAK, kimaradt={'HODIT-001': 'ok'})
+        self.assertEqual(self.r.kapu(elonezet=self.r.lapok)[0], [])
+        for nev, kimaradt in (('más lap', {'ALVIL-001': 'ok'}), ('több lap', {'HODIT-001': 'ok', 'ALVIL-001': 'ok'}), ('üres', {})):
+            with self.subTest(nev):
+                self.r.nem_generalhato(kimaradt)
+                self.assertIn('F2', feltetelek(self.r.kapu(elonezet=self.r.lapok)[0]))
+        os.remove(os.path.join(self.r.lapok, LH.NEM_GENERALHATO))
+        self.assertEqual(feltetelek(self.r.kapu(elonezet=self.r.lapok)[0]), ['F2'])
+
+    def test_meres_megall(self):
+        self.kilenc()
+        for nev, kimaradt, lapot_torol, lapot_ir in (
+                ('nincs lap, nincs ok', {}, 'HODIT-001', None),
+                ('megvan és fel is van sorolva', {'HODIT-001': 'ok'}, None, 'HODIT-001'),
+                ('ismeretlen id', {'XYZ-001': 'ok'}, None, None),
+                ('üres ok', {'HODIT-001': ' '}, None, None),
+                ('kiadandó', {'ISTENTISZT-001': 'ok'}, None, None)):
+            with self.subTest(nev):
+                self.r.lapok_ir(ALAP_HIBAK, kimaradt)
+                if lapot_torol:
+                    os.remove(LH.lap_ut(self.r.lapok, lapot_torol))
+                if lapot_ir:
+                    self.r.lap(lapot_ir)
+                self.r.fej_ir()
+                with self.assertRaises(ValueError):
+                    LH.meres(self.r.dir, self.r.lapok, 'HEAD', mero_konyvtar=self.r.mero, ts=TS)
+                self.assertEqual(self.r.git('status', '--porcelain').strip(), '')   # hibánál nem ír
+
+
+# Hamis lapgen: a HODIT-001 BUKÁS-t ad (félig írt lappal), a MENNY-001 nem ír lapot, a többi megírja.
+HAMIS_GENERAL = '''# -*- coding: utf-8 -*-
+import os
+import sys
+a = dict(zip(sys.argv[1::2], sys.argv[2::2]))
+assert a['--cel'] == 'lexikon2'
+lap, d = a['--id'], os.path.join(a['--kimenet'], 'lexikon')
+sys.stdout.reconfigure(encoding='utf-8')
+os.makedirs(d, exist_ok=True)
+mod = ''
+if os.path.isfile('mod.txt'):
+    with open('mod.txt', encoding='utf-8') as f:
+        mod = f.read().strip()
+if lap == 'MENNY-001':
+    print('  %s: nincs kész szakasz, fájl nem készült' % lap)
+    sys.exit(0)
+if lap == 'HODIT-001' and mod == 'traceback':
+    raise MemoryError()
+if lap == 'HODIT-001' and mod == 'jel':
+    os.kill(os.getpid(), 9)
+if lap == 'HODIT-001' and mod in ('ketto', 'nema0', 'nema1', 'mas_id'):
+    if mod == 'mas_id':
+        print('  BUKÁS (MENNY-001): x')
+    sys.exit({'ketto': 2, 'nema0': 0, 'nema1': 1, 'mas_id': 1}[mod])
+with open(os.path.join(d, lap + '_TUDOMANYOS.md'), 'w', encoding='utf-8') as f:
+    f.write('# ' + lap)
+if lap == 'HODIT-001':
+    print('  BUKÁS (HODIT-001):' + chr(9) + 'a forrás hiányzik ' + 'x' * 600)
+    sys.exit(1)
+'''
+
+
+class T11Generalj(Alap):
+    def setUp(self):
+        super().setUp()
+        self.r.ir('eszkozok/general.py', HAMIS_GENERAL)
+        self.r.ir(LH.MOTIVUMOK, motivumok_tsv(NEGY + ('MENNY-001', 'HODIT-001')))
+        self.r.commit('hamis lapgen')
+        self.mappa = tempfile.mkdtemp(prefix='lap_hibaszam_gen_')
+
+    def tearDown(self):
+        shutil.rmtree(self.mappa, ignore_errors=True)
+        super().tearDown()
+
+    def general(self, mappa=None):
+        return LH.generalj(self.r.dir, mappa or self.mappa, ki=io.StringIO())
+
+    def test_generalas_es_meres(self):
+        kimaradt = self.general()
+        self.assertEqual(sorted(kimaradt), ['HODIT-001', 'MENNY-001'])
+        self.assertEqual(kimaradt['MENNY-001'], 'MENNY-001: nincs kész szakasz, fájl nem készült')
+        self.assertIn('BUKÁS (HODIT-001): a forrás hiányzik', kimaradt['HODIT-001'])
+        self.assertLessEqual(len(kimaradt['HODIT-001']), LH.OK_SZOVEG_MAX)
+        self.assertNotIn('\t', kimaradt['HODIT-001'])
+        self.assertIsNone(LH.lap_ut(self.mappa, 'HODIT-001'))     # a félig írt lap törölve
+        for l in NEGY:
+            self.assertIsNotNone(LH.lap_ut(self.mappa, l))
+        with open(os.path.join(self.mappa, 'FEJ'), encoding='utf-8') as f:
+            self.assertEqual(f.read().strip(), self.r.git('rev-parse', 'HEAD').strip())
+        LH.meres(self.r.dir, self.mappa, 'HEAD', mero_konyvtar=self.r.mero, ts=TS)
+        self.r.commit('mérés')
+        self.assertEqual(self.r.kapu(elonezet=self.mappa)[0], [])
+
+    def test_varatlan_hiba_megall_es_nem_ir(self):
+        for mod in ('traceback', 'jel', 'ketto', 'nema0', 'nema1', 'mas_id'):
+            with self.subTest(mod):
+                self.r.ir('mod.txt', mod)
+                mappa = tempfile.mkdtemp(prefix='lap_hibaszam_gen_')
+                try:
+                    with self.assertRaises(ValueError):
+                        self.general(mappa)
+                    self.assertFalse(os.path.exists(os.path.join(mappa, 'FEJ')))
+                    self.assertFalse(os.path.exists(os.path.join(mappa, LH.NEM_GENERALHATO)))
+                finally:
+                    shutil.rmtree(mappa, ignore_errors=True)
+
+    def test_nem_ures_mappa_megall(self):
+        self.general()
+        with self.assertRaises(ValueError):
+            self.general()
+
+    def test_repon_beluli_mappa_megall(self):
+        with self.assertRaises(ValueError):
+            self.general(os.path.join(self.r.dir, 'ki'))
+
+    def test_commitolatlan_lapbemenet_megall(self):
+        self.r.ir('adat/be.tsv', 'id\tertek\n1\tpiszkos\n')
+        with self.assertRaises(ValueError):
+            self.general()
 
 
 if __name__ == '__main__':
