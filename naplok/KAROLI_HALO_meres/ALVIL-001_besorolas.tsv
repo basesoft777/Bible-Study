@@ -1,0 +1,375 @@
+# GENERÁLT: eszkozok/karoli_halo/besorolo.py ALVIL-001 — kézzel nem szerkesztendő; háttérréteg, nem motívum-igazolás (D74)
+# scope=ALVIL-001 Károli-szó háló: Seol+alvilág+koporsó+mélység+pokol+sír | forras=Karoli_1908.tsv, TAHOT/TAGNT_kivonat.tsv, adat/karoli_strong/parok_*.tsv (modell-kimenet), adat/szoto/karoli_szotari_alak.tsv, glosszak_heber_hu.tsv, forditasok.tsv, SDBH/SDGNT_domenek.tsv (CC BY-SA 4.0, © United Bible Societies; konkordancia/SDBH_SDGNT_README.md) | strong=G0086+H7585 | n=372 | ts=2026-12-23T09:42Z
+id	igehely	allapot	csoport	karoli_szavak	lexema	lexema_nev	feltetel	bizonyitek	parositott_strong	rokon_ezzel	motivum_szavai	motivum_szavai_alap	ok
+ALVIL-001	1Kir 2:6	E	motivumszo	koporsóba	H7585	שְׁאוֹל (seól) H7585	a	„koporsóba” → H7585 még 4 versben (1Kir 2:9, 1Móz 42:38)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	1Kir 2:9	E	motivumszo	koporsóba	H7585	שְׁאוֹל (seól) H7585	a	„koporsóba” → H7585 még 4 versben (1Kir 2:6, 1Móz 42:38)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	1Kir 13:31	ELTÉRÉS	rokon	sírba	H6913	קֶ֫בֶר (kever) H6913	a	„sír” → H6913 még 17 versben (1Kir 14:13, 1Móz 50:5)	H6913	H6913: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	1Kir 14:13	ELTÉRÉS	rokon	sírba	H6913	קֶ֫בֶר (kever) H6913	a	„sír” → H6913 még 17 versben (1Kir 13:31, 1Móz 50:5)	H6913	H6913: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	1Kor 2:10	ELTÉRÉS	rokon	mélységeit	G0899	βάθος (bathosz) G0899	b	G0899 magyar jelentése: „mélység” (forditasok.tsv TBESG)	G0899	G0899: G0086 [001003, 012002]	ᾍδης (Hadész) G0086	rokon	
+ALVIL-001	1Kor 7:30	ELTÉRÉS	mas_lexema	sírnak; sírnának	G2799	κλαίω (klaió) G2799	a	„sír” → G2799 még 25 versben (ApCsel 9:39, ApCsel 21:13)	G2799		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	1Kor 15:55	J:elutasítva	lexema_nelkul	Pokol	lexéma nélkül						ᾍδης (Hadész) G0086	azonos_szo	nem minden előforduláshoz van párosítás
+ALVIL-001	1Móz 1:2	ELTÉRÉS	rokon	mélység	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 7:11, 1Móz 8:2)	H8415	H8415: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	
+ALVIL-001	1Móz 7:11	ELTÉRÉS	rokon	mélység	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 8:2)	H8415	H8415: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	
+ALVIL-001	1Móz 8:2	ELTÉRÉS	rokon	mélység	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415	H8415: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	
+ALVIL-001	1Móz 21:16	ELTÉRÉS	mas_lexema	síra	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 27:38, 1Móz 29:11)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	1Móz 27:38	ELTÉRÉS	mas_lexema	sír	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 29:11)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	1Móz 29:11	ELTÉRÉS	mas_lexema	síra	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	1Móz 33:4	ELTÉRÉS	mas_lexema	sírának	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	1Móz 35:20	ELTÉRÉS	mas_lexema	sírja; sírjának	H6900	קְבֻרָה (kevurá) H6900	a	„sír” → H6900 még 4 versben (1Sám 10:2, Ez 32:23); „sírj” → H6900 még 2 versben (1Móz 47:30, 2Kir 21:26)	H6900		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	1Móz 37:35	E	motivumszo	Sírva; sírba	lexéma nélkül				H0057+H7585		שְׁאוֹל (seól) H7585	azonos_szo	„Sírva” → H0057: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	1Móz 42:24	ELTÉRÉS	mas_lexema	síra	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	1Móz 42:38	E	motivumszo	koporsóba	H7585	שְׁאוֹל (seól) H7585	a	„koporsóba” → H7585 még 4 versben (1Kir 2:6, 1Kir 2:9)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	1Móz 43:30	ELTÉRÉS	mas_lexema	sírás; síra	H1058	בָּכָה (báchá) H1058	a	„sírás” → H1058 még 2 versben (1Sám 30:4, Préd 3:4); „sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	1Móz 44:29	E	motivumszo	koporsóba	H7585	שְׁאוֹל (seól) H7585	a	„koporsóba” → H7585 még 4 versben (1Kir 2:6, 1Kir 2:9)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	1Móz 44:31	E	motivumszo	koporsóba	H7585	שְׁאוֹל (seól) H7585	a	„koporsóba” → H7585 még 4 versben (1Kir 2:6, 1Kir 2:9)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	1Móz 45:14	ELTÉRÉS	mas_lexema	síra; síra	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	1Móz 45:15	ELTÉRÉS	mas_lexema	síra	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	1Móz 46:29	ELTÉRÉS	mas_lexema	síra	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	1Móz 49:25	ELTÉRÉS	rokon	mélység	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415	H8415: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	
+ALVIL-001	1Móz 50:5	ELTÉRÉS	rokon	síromba	H6913	קֶ֫בֶר (kever) H6913	a	„sír” → H6913 még 17 versben (1Kir 13:31, 1Kir 14:13)	H6913	H6913: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	1Móz 50:10	ELTÉRÉS	lexema_nelkul	sírással; sírának	lexéma nélkül				H3966+H4553+H5594		שְׁאוֹל (seól) H7585	azonos_szo	a pár nem pontosan egy tartalmi szó: „sírással” H3966+H4553
+ALVIL-001	1Móz 50:17	ELTÉRÉS	mas_lexema	sír	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	1Móz 50:26	ELTÉRÉS	lexema_nelkul	koporsóba	lexéma nélkül				H0727		שְׁאוֹל (seól) H7585	azonos_szo	„koporsóba” → H0727: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	1Sám 1:7	ELTÉRÉS	mas_lexema	sír	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	1Sám 1:8	ELTÉRÉS	mas_lexema	sírsz	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	1Sám 1:10	ELTÉRÉS	mas_lexema	sír	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	1Sám 2:6	E	motivumszo	Sírba	H7585	שְׁאוֹל (seól) H7585	a	„sír” → H7585 még 24 versben (1Móz 37:35, Ez 31:15)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	1Sám 10:2	ELTÉRÉS	mas_lexema	sírja	H6900	קְבֻרָה (kevurá) H6900	a	„sír” → H6900 még 4 versben (1Móz 35:20, Ez 32:23)	H6900		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	1Sám 11:4	ELTÉRÉS	mas_lexema	sírának	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	1Sám 11:5	ELTÉRÉS	mas_lexema	sírnak	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	1Sám 20:41	ELTÉRÉS	mas_lexema	sírtak	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	1Sám 24:17	ELTÉRÉS	mas_lexema	síra	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	1Sám 30:4	ELTÉRÉS	mas_lexema	sírának; sírásra	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38); „sírás” → H1058 még 2 versben (1Móz 43:30, Préd 3:4)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	2Kir 8:11	ELTÉRÉS	mas_lexema	sírni	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	2Kir 8:12	ELTÉRÉS	mas_lexema	sír	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	2Kir 13:14	ELTÉRÉS	mas_lexema	sírt	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	2Kir 20:3	ELTÉRÉS	mas_lexema	sírt; sírással	H1058+H1065	בָּכָה (báchá) H1058; בְּכִי (bechí) H1065	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38); „sírás” → H1065 még 12 versben (1Móz 45:2, Bír 21:2)	H1058+H1065		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	2Kir 22:19	ELTÉRÉS	mas_lexema	sírtál	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	2Kir 22:20	ELTÉRÉS	rokon	sírodba	H6913	קֶ֫בֶר (kever) H6913	a	„sír” → H6913 még 17 versben (1Kir 13:31, 1Kir 14:13)	H6913	H6913: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	2Kir 23:16	ELTÉRÉS	rokon	sírokat; sírokból	H6913	קֶ֫בֶר (kever) H6913	a	„sír” → H6913 még 17 versben (1Kir 13:31, 1Kir 14:13)	H6913	H6913: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	2Kir 23:17	ELTÉRÉS	rokon	síremlék; sírja	lexéma nélkül				H6725+H6913	H6913: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	„síremlék” → H6725: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	2Kor 11:25	ELTÉRÉS	mas_lexema	mélységben	G1037	βυθός (büthosz) G1037	b	G1037 magyar jelentése: „mélység” (forditasok.tsv TBESG)	G1037		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	2Krón 34:27	ELTÉRÉS	mas_lexema	sírtál	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	2Krón 34:28	ELTÉRÉS	rokon	sírodba	H6913	קֶ֫בֶר (kever) H6913	a	„sír” → H6913 még 17 versben (1Kir 13:31, 1Kir 14:13)	H6913	H6913: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	2Móz 2:6	ELTÉRÉS	lexema_nelkul	síró	lexéma nélkül				H1058		שְׁאוֹל (seól) H7585	szolista	„síró” → H1058: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	2Móz 14:11	ELTÉRÉS	rokon	sírok	H6913	קֶ֫בֶר (kever) H6913	a	„sír” → H6913 még 17 versben (1Kir 13:31, 1Kir 14:13)	H6913	H6913: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	2Móz 15:5	ELTÉRÉS	mas_lexema	mélységbe	H4688	מְצוֹלָה (mecólá) H4688	a	„mélység” → H4688 még 5 versben (Jón 2:4, Mik 7:19)	H4688		שְׁאוֹל (seól) H7585	szolista	
+ALVIL-001	2Móz 15:8	ELTÉRÉS	rokon	mélységes	H8415	תְּהוֹם (tehóm) H8415	a	„mélységes” → H8415 még 2 versben (5Móz 33:13, Zsolt 78:15)	H8415	H8415: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	
+ALVIL-001	2Pét 2:4	ELTÉRÉS	rokon	mélységbe	lexéma nélkül				G5020	G5020: G0086 [001003]	ᾍδης (Hadész) G0086	rokon	„mélységbe” → G5020: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	2Sám 1:12	ELTÉRÉS	mas_lexema	sírának	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	2Sám 1:17	ELTÉRÉS	lexema_nelkul	síra; sírással	lexéma nélkül				H6969+H7015		שְׁאוֹל (seól) H7585	azonos_szo	„síra” → H6969: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	2Sám 3:16	ELTÉRÉS	mas_lexema	sírva	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	2Sám 3:31	ELTÉRÉS	lexema_nelkul	sírjatok; koporsó	lexéma nélkül				H4296+H5594		שְׁאוֹל (seól) H7585	azonos_szo	„koporsó” → H4296: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	2Sám 3:32	ELTÉRÉS	rokon	síra; koporsója; síra	lexéma nélkül				H1058+H6913	H6913: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	„koporsója” → H6913: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	2Sám 12:21	ELTÉRÉS	mas_lexema	sírtál	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	2Sám 12:22	ELTÉRÉS	mas_lexema	sírtam	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	2Sám 13:36	ELTÉRÉS	lexema_nelkul	sírának; sírának	lexéma nélkül				H1058+H1065		שְׁאוֹל (seól) H7585	azonos_szo	a pár nem pontosan egy tartalmi szó: „sírának” H1058+H1065
+ALVIL-001	2Sám 15:23	ELTÉRÉS	mas_lexema	sír	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	2Sám 15:30	ELTÉRÉS	mas_lexema	sírva; sírának	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	2Sám 18:33	ELTÉRÉS	mas_lexema	síra	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	2Sám 22:6	E	motivumszo	pokol	H7585	שְׁאוֹל (seól) H7585	a	„pokol” → H7585 még 8 versben (4Móz 16:30, 4Móz 16:33)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	2Sám 22:17	ELTÉRÉS	lexema_nelkul	mélységes	lexéma nélkül				H7227		שְׁאוֹל (seól) H7585	szolista	„mélységes” → H7227: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	4Móz 11:4	ELTÉRÉS	lexema_nelkul	síránkozni	lexéma nélkül				H1058		שְׁאוֹל (seól) H7585	szolista	„síránkozni” → H1058: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	4Móz 11:10	ELTÉRÉS	mas_lexema	sír	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	4Móz 11:13	ELTÉRÉS	mas_lexema	sírnak	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	4Móz 14:1	ELTÉRÉS	mas_lexema	síra	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	4Móz 16:30	E	motivumszo	pokolba	H7585	שְׁאוֹל (seól) H7585	a	„pokol” → H7585 még 8 versben (2Sám 22:6, 4Móz 16:33)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	4Móz 16:33	E	motivumszo	pokolra	H7585	שְׁאוֹל (seól) H7585	a	„pokol” → H7585 még 8 versben (2Sám 22:6, 4Móz 16:30)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	4Móz 19:16	ELTÉRÉS	rokon	sírt	H6913	קֶ֫בֶר (kever) H6913	a	„sír” → H6913 még 17 versben (1Kir 13:31, 1Kir 14:13)	H6913	H6913: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	4Móz 19:18	ELTÉRÉS	rokon	koporsót	lexéma nélkül				H6913	H6913: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	„koporsót” → H6913: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	4Móz 25:6	ELTÉRÉS	mas_lexema	sírnak	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	5Móz 1:45	ELTÉRÉS	mas_lexema	sírátok	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	5Móz 32:22	E	motivumszo	Seol	H7585	שְׁאוֹל (seól) H7585	a	„seol” → H7585 még 18 versben (Hab 2:5, Hós 13:14)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	5Móz 33:13	ELTÉRÉS	rokon	mélységes	H8415	תְּהוֹם (tehóm) H8415	a	„mélységes” → H8415 még 2 versben (2Móz 15:8, Zsolt 78:15)	H8415	H8415: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	
+ALVIL-001	ApCsel 2:27	E	motivumszo	sírban	lexéma nélkül						ᾍδης (Hadész) G0086	szolista	a pár nem pontosan egy tartalmi szó: „sírban” —
+ALVIL-001	ApCsel 2:29	ELTÉRÉS	mas_lexema	sírja	G3418	μνῆμα (mnéma) G3418	a	„sír” → G3418 még 2 versben (ApCsel 7:16, Luk 24:1)	G3418		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	ApCsel 2:31	E	motivumszo	sírban	lexéma nélkül						ᾍδης (Hadész) G0086	szolista	a pár nem pontosan egy tartalmi szó: „sírban” —
+ALVIL-001	ApCsel 7:16	ELTÉRÉS	mas_lexema	sírba	G3418	μνῆμα (mnéma) G3418	a	„sír” → G3418 még 2 versben (ApCsel 2:29, Luk 24:1)	G3418		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	ApCsel 9:39	ELTÉRÉS	mas_lexema	sírva	G2799	κλαίω (klaió) G2799	a	„sír” → G2799 még 25 versben (1Kor 7:30, ApCsel 21:13)	G2799		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	ApCsel 13:29	ELTÉRÉS	mas_lexema	sírba	G3419	μνημεῖον (mnémeion) G3419	a	„sír” → G3419 még 24 versben (Ján 11:17, Ján 11:31)	G3419		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	ApCsel 21:13	ELTÉRÉS	mas_lexema	sírván	G2799	κλαίω (klaió) G2799	a	„sír” → G2799 még 25 versben (1Kor 7:30, ApCsel 9:39)	G2799		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Bír 2:4	ELTÉRÉS	mas_lexema	síra	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Bír 11:37	ELTÉRÉS	mas_lexema	sírjak	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Bír 14:16	ELTÉRÉS	mas_lexema	sírt	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Bír 14:17	ELTÉRÉS	lexema_nelkul	sírdogált	lexéma nélkül				H1058		שְׁאוֹל (seól) H7585	szolista	„sírdogált” → H1058: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Bír 20:23	ELTÉRÉS	mas_lexema	sírtak	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Bír 20:26	ELTÉRÉS	mas_lexema	sírtak	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Bír 21:2	ELTÉRÉS	mas_lexema	sírással; sírt	H1058+H1065	בָּכָה (báchá) H1058; בְּכִי (bechí) H1065	a	„sírás” → H1065 még 12 versben (1Móz 45:2, 2Kir 20:3); „sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058+H1065		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Ef 3:18	ELTÉRÉS	lexema_nelkul	mélysége	lexéma nélkül				G5311		ᾍδης (Hadész) G0086	szolista	„mélysége” → G5311: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Eszt 8:3	ELTÉRÉS	mas_lexema	sírt	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Ez 6:3	ELTÉRÉS	mas_lexema	mélységeknek	H0650	אָפִיק (áfík) H0650	a	„mélység” → H0650 még 6 versben (Ez 31:12, Ez 32:6)	H0650		שְׁאוֹל (seól) H7585	szolista	
+ALVIL-001	Ez 24:16	ELTÉRÉS	lexema_nelkul	sírj	lexéma nélkül				H5594		שְׁאוֹל (seól) H7585	szolista	„sírj” → H5594: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Ez 24:23	ELTÉRÉS	mas_lexema	sírtok	H5594	סָפַד (száfad) H5594	a	„sír” → H5594 még 7 versben (1Móz 50:10, 2Sám 3:31)	H5594		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Ez 26:19	ELTÉRÉS	rokon	mélység	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415	H8415: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	
+ALVIL-001	Ez 26:20	ELTÉRÉS	rokon	sírgödörbe; mélységek; sírgödörbe	H0953+H8482	בּוֹר (bór) H0953; תַּחְתִּי (tachtí) H8482	a	„sírgödör” → H0953 még 9 versben (Ez 31:14, Ez 31:16); „mélység” → H8482 még 7 versben (Ez 31:14, Ez 31:16)	H0953+H8482	H0953: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	
+ALVIL-001	Ez 27:31	ELTÉRÉS	lexema_nelkul	sírnak; sírással	lexéma nélkül				H1058+H4553		שְׁאוֹל (seól) H7585	azonos_szo	„sírással” → H4553: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Ez 27:34	ELTÉRÉS	mas_lexema	mélységébe	H4615	מַעֲמַקִּים (maamakkím) H4615	b	H4615 magyar jelentése: „mélységek” (glosszak_heber_hu.tsv)	H4615		שְׁאוֹל (seól) H7585	szolista	
+ALVIL-001	Ez 31:4	ELTÉRÉS	rokon	mélység	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415	H8415: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	
+ALVIL-001	Ez 31:12	ELTÉRÉS	mas_lexema	mélységében	H0650	אָפִיק (áfík) H0650	a	„mélység” → H0650 még 6 versben (Ez 6:3, Ez 32:6)	H0650		שְׁאוֹל (seól) H7585	szolista	
+ALVIL-001	Ez 31:14	ELTÉRÉS	rokon	mélység; sírgödörbe	H0953+H8482	בּוֹר (bór) H0953; תַּחְתִּי (tachtí) H8482	a	„mélység” → H8482 még 7 versben (Ez 26:20, Ez 31:16); „sírgödör” → H0953 még 9 versben (Ez 26:20, Ez 31:16)	H0953+H8482	H0953: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	
+ALVIL-001	Ez 31:15	E	motivumszo	sírba; mélység	H7585+H8415	שְׁאוֹל (seól) H7585; תְּהוֹם (tehóm) H8415	a	„sír” → H7585 még 24 versben (1Móz 37:35, 1Sám 2:6); „mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H7585+H8415		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Ez 31:16	E	motivumszo	sírba; sírgödörbe; mélység	H0953+H7585+H8482	בּוֹר (bór) H0953; שְׁאוֹל (seól) H7585; תַּחְתִּי (tachtí) H8482	a	„sír” → H7585 még 24 versben (1Móz 37:35, 1Sám 2:6); „sírgödör” → H0953 még 9 versben (Ez 26:20, Ez 31:14); „mélység” → H8482 még 7 versben (Ez 26:20, Ez 31:14)	H0953+H7585+H8482		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Ez 31:17	E	motivumszo	sírba	H7585	שְׁאוֹל (seól) H7585	a	„sír” → H7585 még 24 versben (1Móz 37:35, 1Sám 2:6)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Ez 31:18	ELTÉRÉS	mas_lexema	mélység	H8482	תַּחְתִּי (tachtí) H8482	a	„mélység” → H8482 még 7 versben (Ez 26:20, Ez 31:14)	H8482		שְׁאוֹל (seól) H7585	szolista	
+ALVIL-001	Ez 32:6	ELTÉRÉS	mas_lexema	mélységek	H0650	אָפִיק (áfík) H0650	a	„mélység” → H0650 még 6 versben (Ez 6:3, Ez 31:12)	H0650		שְׁאוֹל (seól) H7585	szolista	
+ALVIL-001	Ez 32:16	ELTÉRÉS	lexema_nelkul	sírva; sírva; sírva	lexéma nélkül				H6969		שְׁאוֹל (seól) H7585	azonos_szo	„sírva” → H6969: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Ez 32:18	ELTÉRÉS	rokon	sírj; mélységek; sírgödörbe	lexéma nélkül				H0953+H5091+H8482	H0953: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	„sírj” → H5091: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Ez 32:21	E	motivumszo	sír	H7585	שְׁאוֹל (seól) H7585	a	„sír” → H7585 még 24 versben (1Móz 37:35, 1Sám 2:6)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Ez 32:23	ELTÉRÉS	rokon	sírjai; sírgödör; sírja	H0953+H6900+H6913	בּוֹר (bór) H0953; קְבֻרָה (kevurá) H6900; קֶ֫בֶר (kever) H6913	a	„sírja” → H6913 még 4 versben (Ez 32:22, Ez 32:25); „sírgödör” → H0953 még 9 versben (Ez 26:20, Ez 31:14); „sír” → H6900 még 4 versben (1Móz 35:20, 1Sám 10:2)	H0953+H6900+H6913	H0953: H7585 [001003]; H6913: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Ez 32:24	ELTÉRÉS	rokon	sírja; mélységek; sírgödörbe	H0953+H6900+H8482	בּוֹר (bór) H0953; קְבֻרָה (kevurá) H6900; תַּחְתִּי (tachtí) H8482	a	„sír” → H6900 még 4 versben (1Móz 35:20, 1Sám 10:2); „mélység” → H8482 még 7 versben (Ez 26:20, Ez 31:14); „sírgödör” → H0953 még 9 versben (Ez 26:20, Ez 31:14)	H0953+H6900+H8482	H0953: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Ez 32:27	E	motivumszo	sírba	H7585	שְׁאוֹל (seól) H7585	a	„sír” → H7585 még 24 versben (1Móz 37:35, 1Sám 2:6)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Ez 34:13	ELTÉRÉS	mas_lexema	mélységekben	H0650	אָפִיק (áfík) H0650	a	„mélység” → H0650 még 6 versben (Ez 6:3, Ez 31:12)	H0650		שְׁאוֹל (seól) H7585	szolista	
+ALVIL-001	Ez 35:8	ELTÉRÉS	mas_lexema	mélységed	H0650	אָפִיק (áfík) H0650	a	„mélység” → H0650 még 6 versben (Ez 6:3, Ez 31:12)	H0650		שְׁאוֹל (seól) H7585	szolista	
+ALVIL-001	Ez 36:4	ELTÉRÉS	mas_lexema	mélységeknek	H0650	אָפִיק (áfík) H0650	a	„mélység” → H0650 még 6 versben (Ez 6:3, Ez 31:12)	H0650		שְׁאוֹל (seól) H7585	szolista	
+ALVIL-001	Ez 36:6	ELTÉRÉS	mas_lexema	mélységeknek	H0650	אָפִיק (áfík) H0650	a	„mélység” → H0650 még 6 versben (Ez 6:3, Ez 31:12)	H0650		שְׁאוֹל (seól) H7585	szolista	
+ALVIL-001	Ezsd 3:12	ELTÉRÉS	mas_lexema	sírnak	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Ezsd 10:1	ELTÉRÉS	mas_lexema	sírva; síra	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Fil 3:18	ELTÉRÉS	mas_lexema	sírva	G2799	κλαίω (klaió) G2799	a	„sír” → G2799 még 25 versben (1Kor 7:30, ApCsel 9:39)	G2799		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Hab 2:5	E	motivumszo	Seol	H7585	שְׁאוֹל (seól) H7585	a	„seol” → H7585 még 18 versben (5Móz 32:22, Hós 13:14)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Hós 12:4	ELTÉRÉS	mas_lexema	sírt	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Hós 13:14	E	motivumszo	Seol; Seol	H7585	שְׁאוֹל (seól) H7585	a	„seol” → H7585 még 18 versben (5Móz 32:22, Hab 2:5)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Jak 4:9	ELTÉRÉS	mas_lexema	sírjatok	G2799	κλαίω (klaió) G2799	a	„sír” → G2799 még 25 versben (1Kor 7:30, ApCsel 9:39)	G2799		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Jak 5:1	ELTÉRÉS	mas_lexema	sírjatok	G2799	κλαίω (klaió) G2799	a	„sír” → G2799 még 25 versben (1Kor 7:30, ApCsel 9:39)	G2799		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Jel 1:18	E	motivumszo	pokolnak	G0086	ᾍδης (Hadész) G0086	a	„pokol” → G0086 még 5 versben (Jel 6:8, Jel 20:13)	G0086		ᾍδης (Hadész) G0086	azonos_szo	
+ALVIL-001	Jel 2:24	ELTÉRÉS	lexema_nelkul	mélységeit	lexéma nélkül						ᾍδης (Hadész) G0086	szolista	nem minden előforduláshoz van párosítás
+ALVIL-001	Jel 5:4	ELTÉRÉS	mas_lexema	sírok	G2799	κλαίω (klaió) G2799	a	„sír” → G2799 még 25 versben (1Kor 7:30, ApCsel 9:39)	G2799		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Jel 5:5	ELTÉRÉS	lexema_nelkul	sírj	lexéma nélkül				G2799		ᾍδης (Hadész) G0086	szolista	„sírj” → G2799: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Jel 6:8	E	motivumszo	pokol	G0086	ᾍδης (Hadész) G0086	a	„pokol” → G0086 még 5 versben (Jel 1:18, Jel 20:13)	G0086		ᾍδης (Hadész) G0086	azonos_szo	
+ALVIL-001	Jel 9:1	ELTÉRÉS	rokon	mélység	G0012	ἄβυσσος (abüsszosz) G0012	a	„mélység” → G0012 még 8 versben (Jel 9:2, Jel 9:11)	G0012	G0012: G0086 [001003]	ᾍδης (Hadész) G0086	rokon	
+ALVIL-001	Jel 9:2	ELTÉRÉS	rokon	mélységnek	G0012	ἄβυσσος (abüsszosz) G0012	a	„mélység” → G0012 még 8 versben (Jel 9:1, Jel 9:11)	G0012	G0012: G0086 [001003]	ᾍδης (Hadész) G0086	rokon	
+ALVIL-001	Jel 9:11	ELTÉRÉS	rokon	mélység	G0012	ἄβυσσος (abüsszosz) G0012	a	„mélység” → G0012 még 8 versben (Jel 9:1, Jel 9:2)	G0012	G0012: G0086 [001003]	ᾍδης (Hadész) G0086	rokon	
+ALVIL-001	Jel 11:7	ELTÉRÉS	rokon	mélységből	G0012	ἄβυσσος (abüsszosz) G0012	a	„mélység” → G0012 még 8 versben (Jel 9:1, Jel 9:2)	G0012	G0012: G0086 [001003]	ᾍδης (Hadész) G0086	rokon	
+ALVIL-001	Jel 11:9	ELTÉRÉS	lexema_nelkul	sírba	lexéma nélkül						ᾍδης (Hadész) G0086	szolista	a pár nem pontosan egy tartalmi szó: „sírba” —
+ALVIL-001	Jel 17:8	ELTÉRÉS	rokon	mélységből	G0012	ἄβυσσος (abüsszosz) G0012	a	„mélység” → G0012 még 8 versben (Jel 9:1, Jel 9:2)	G0012	G0012: G0086 [001003]	ᾍδης (Hadész) G0086	rokon	
+ALVIL-001	Jel 18:15	ELTÉRÉS	mas_lexema	sírván	G2799	κλαίω (klaió) G2799	a	„sír” → G2799 még 25 versben (1Kor 7:30, ApCsel 9:39)	G2799		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Jel 18:19	ELTÉRÉS	mas_lexema	sírván	G2799	κλαίω (klaió) G2799	a	„sír” → G2799 még 25 versben (1Kor 7:30, ApCsel 9:39)	G2799		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Jel 20:1	ELTÉRÉS	rokon	mélységnek	G0012	ἄβυσσος (abüsszosz) G0012	a	„mélység” → G0012 még 8 versben (Jel 9:1, Jel 9:2)	G0012	G0012: G0086 [001003]	ᾍδης (Hadész) G0086	rokon	
+ALVIL-001	Jel 20:3	ELTÉRÉS	rokon	mélységbe	G0012	ἄβυσσος (abüsszosz) G0012	a	„mélység” → G0012 még 8 versben (Jel 9:1, Jel 9:2)	G0012	G0012: G0086 [001003]	ᾍδης (Hadész) G0086	rokon	
+ALVIL-001	Jel 20:13	E	motivumszo	pokol	G0086	ᾍδης (Hadész) G0086	a	„pokol” → G0086 még 5 versben (Jel 1:18, Jel 6:8)	G0086		ᾍδης (Hadész) G0086	azonos_szo	
+ALVIL-001	Jel 20:14	E	motivumszo	pokol	G0086	ᾍδης (Hadész) G0086	a	„pokol” → G0086 még 5 versben (Jel 1:18, Jel 6:8)	G0086		ᾍδης (Hadész) G0086	azonos_szo	
+ALVIL-001	Jer 4:8	ELTÉRÉS	mas_lexema	sírjatok	H5594	סָפַד (száfad) H5594	a	„sír” → H5594 még 7 versben (1Móz 50:10, 2Sám 3:31)	H5594		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Jer 5:16	ELTÉRÉS	rokon	sír	H6913	קֶ֫בֶר (kever) H6913	a	„sír” → H6913 még 17 versben (1Kir 13:31, 1Kir 14:13)	H6913	H6913: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Jer 6:26	ELTÉRÉS	lexema_nelkul	sírj	lexéma nélkül				H6213		שְׁאוֹל (seól) H7585	szolista	„sírj” → H6213: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Jer 8:1	ELTÉRÉS	rokon	sírjaikból	lexéma nélkül				H6913	H6913: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	„sírjaikból” → H6913: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Jer 12:11	ELTÉRÉS	lexema_nelkul	sír	lexéma nélkül				H0056		שְׁאוֹל (seól) H7585	azonos_szo	„sír” → H0056: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Jer 13:17	ELTÉRÉS	mas_lexema	sírni	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Jer 16:5	ELTÉRÉS	mas_lexema	sírni	H5594	סָפַד (száfad) H5594	a	„sír” → H5594 még 7 versben (1Móz 50:10, 2Sám 3:31)	H5594		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Jer 20:17	ELTÉRÉS	rokon	koporsóm	lexéma nélkül				H6913	H6913: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	„koporsóm” → H6913: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Jer 31:15	ELTÉRÉS	mas_lexema	sírás	H1065	בְּכִי (bechí) H1065	a	„sírás” → H1065 még 12 versben (1Móz 45:2, 2Kir 20:3)	H1065		שְׁאוֹל (seól) H7585	szolista	
+ALVIL-001	Jer 41:6	ELTÉRÉS	mas_lexema	sírván	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Jer 49:3	ELTÉRÉS	mas_lexema	sírjatok	H5594	סָפַד (száfad) H5594	a	„sír” → H5594 még 7 versben (1Móz 50:10, 2Sám 3:31)	H5594		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Jer 50:4	ELTÉRÉS	mas_lexema	sírva	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Ján 5:28	ELTÉRÉS	lexema_nelkul	koporsókban	lexéma nélkül				G3419		ᾍδης (Hadész) G0086	szolista	„koporsókban” → G3419: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Ján 11:17	ELTÉRÉS	mas_lexema	sírban	G3419	μνημεῖον (mnémeion) G3419	a	„sír” → G3419 még 24 versben (ApCsel 13:29, Ján 11:31)	G3419		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Ján 11:31	ELTÉRÉS	mas_lexema	sírhoz; sírjon	G2799+G3419	κλαίω (klaió) G2799; μνημεῖον (mnémeion) G3419	a	„sír” → G3419 még 24 versben (ApCsel 13:29, Ján 11:17); „sír” → G2799 még 25 versben (1Kor 7:30, ApCsel 9:39)	G2799+G3419		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Ján 11:33	ELTÉRÉS	mas_lexema	sír; sírnak	G2799	κλαίω (klaió) G2799	a	„sír” → G2799 még 25 versben (1Kor 7:30, ApCsel 9:39)	G2799		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Ján 11:38	ELTÉRÉS	mas_lexema	sírhoz	G3419	μνημεῖον (mnémeion) G3419	a	„sír” → G3419 még 24 versben (ApCsel 13:29, Ján 11:17)	G3419		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Ján 12:17	ELTÉRÉS	lexema_nelkul	koporsóból	lexéma nélkül				G3419		ᾍδης (Hadész) G0086	szolista	„koporsóból” → G3419: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Ján 16:20	ELTÉRÉS	mas_lexema	sírtok	G2799	κλαίω (klaió) G2799	a	„sír” → G2799 még 25 versben (1Kor 7:30, ApCsel 9:39)	G2799		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Ján 19:41	ELTÉRÉS	mas_lexema	sír	G3419	μνημεῖον (mnémeion) G3419	a	„sír” → G3419 még 24 versben (ApCsel 13:29, Ján 11:17)	G3419		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Ján 19:42	ELTÉRÉS	mas_lexema	sír	G3419	μνημεῖον (mnémeion) G3419	a	„sír” → G3419 még 24 versben (ApCsel 13:29, Ján 11:17)	G3419		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Ján 20:1	ELTÉRÉS	mas_lexema	sírhoz; sírról	G3419	μνημεῖον (mnémeion) G3419	a	„sír” → G3419 még 24 versben (ApCsel 13:29, Ján 11:17)	G3419		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Ján 20:2	ELTÉRÉS	mas_lexema	sírból	G3419	μνημεῖον (mnémeion) G3419	a	„sír” → G3419 még 24 versben (ApCsel 13:29, Ján 11:17)	G3419		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Ján 20:3	ELTÉRÉS	mas_lexema	sírhoz	G3419	μνημεῖον (mnémeion) G3419	a	„sír” → G3419 még 24 versben (ApCsel 13:29, Ján 11:17)	G3419		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Ján 20:4	ELTÉRÉS	mas_lexema	sírhoz	G3419	μνημεῖον (mnémeion) G3419	a	„sír” → G3419 még 24 versben (ApCsel 13:29, Ján 11:17)	G3419		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Ján 20:6	ELTÉRÉS	mas_lexema	sírba	G3419	μνημεῖον (mnémeion) G3419	a	„sír” → G3419 még 24 versben (ApCsel 13:29, Ján 11:17)	G3419		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Ján 20:8	ELTÉRÉS	mas_lexema	sírhoz	G3419	μνημεῖον (mnémeion) G3419	a	„sír” → G3419 még 24 versben (ApCsel 13:29, Ján 11:17)	G3419		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Ján 20:11	ELTÉRÉS	lexema_nelkul	sírnál; sírva; sírba	lexéma nélkül				G2799+G3419		ᾍδης (Hadész) G0086	szolista	a pár nem pontosan egy tartalmi szó: „sírnál” —
+ALVIL-001	Ján 20:13	ELTÉRÉS	mas_lexema	sírsz	G2799	κλαίω (klaió) G2799	a	„sír” → G2799 még 25 versben (1Kor 7:30, ApCsel 9:39)	G2799		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Ján 20:15	ELTÉRÉS	mas_lexema	sírsz	G2799	κλαίω (klaió) G2799	a	„sír” → G2799 még 25 versben (1Kor 7:30, ApCsel 9:39)	G2799		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Jób 3:22	ELTÉRÉS	rokon	koporsót	lexéma nélkül				H6913	H6913: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	„koporsót” → H6913: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Jób 5:26	ELTÉRÉS	rokon	koporsóba	H6913	קֶ֫בֶר (kever) H6913	a	„koporsóba” → H6913 még 2 versben (Zsolt 88:6, Zsolt 88:12)	H6913	H6913: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Jób 6:27	ELTÉRÉS	lexema_nelkul	sírt	lexéma nélkül				H3739		שְׁאוֹל (seól) H7585	azonos_szo	„sírt” → H3739: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Jób 7:9	E	motivumszo	sírba	H7585	שְׁאוֹל (seól) H7585	a	„sír” → H7585 még 24 versben (1Móz 37:35, 1Sám 2:6)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Jób 10:19	ELTÉRÉS	rokon	sírba	H6913	קֶ֫בֶר (kever) H6913	a	„sír” → H6913 még 17 versben (1Kir 13:31, 1Kir 14:13)	H6913	H6913: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Jób 11:7	ELTÉRÉS	lexema_nelkul	mélységét	lexéma nélkül				H2714		שְׁאוֹל (seól) H7585	szolista	„mélységét” → H2714: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Jób 11:8	E	motivumszo	alvilágnál	lexéma nélkül				H7585		שְׁאוֹל (seól) H7585	szolista	„alvilágnál” → H7585: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Jób 12:22	ELTÉRÉS	lexema_nelkul	mélységes	lexéma nélkül				H6013		שְׁאוֹל (seól) H7585	szolista	„mélységes” → H6013: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Jób 16:20	ELTÉRÉS	lexema_nelkul	sír	lexéma nélkül				H1811		שְׁאוֹל (seól) H7585	azonos_szo	„sír” → H1811: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Jób 16:22	ELTÉRÉS	lexema_nelkul	sír	lexéma nélkül						שְׁאוֹל (seól) H7585	azonos_szo	nem minden előforduláshoz van párosítás
+ALVIL-001	Jób 17:12	E	motivumszo	sír	H7585	שְׁאוֹל (seól) H7585	a	„sír” → H7585 még 24 versben (1Móz 37:35, 1Sám 2:6)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Jób 17:13	ELTÉRÉS	rokon	sírnak	H7845	שַׁ֫חַת (sachat) H7845	a	„sír” → H7845 még 5 versben (Jób 33:22, Jób 33:24)	H7845	H7845: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Jób 17:15	E	motivumszo	sír	H7585	שְׁאוֹל (seól) H7585	a	„sír” → H7585 még 24 versben (1Móz 37:35, 1Sám 2:6)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Jób 21:13	E	motivumszo	sírba	H7585	שְׁאוֹל (seól) H7585	a	„sír” → H7585 még 24 versben (1Móz 37:35, 1Sám 2:6)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Jób 21:32	ELTÉRÉS	rokon	sírba; sírdomb	lexéma nélkül				H1430+H6913	H6913: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	„sírdomb” → H1430: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Jób 21:33	ELTÉRÉS	lexema_nelkul	sírnak	lexéma nélkül				H5158		שְׁאוֹל (seól) H7585	azonos_szo	„sírnak” → H5158: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Jób 24:19	E	motivumszo	pokol	H7585	שְׁאוֹל (seól) H7585	a	„pokol” → H7585 még 8 versben (2Sám 22:6, 4Móz 16:30)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Jób 26:6	E	motivumszo	alvilág	lexéma nélkül				H7585		שְׁאוֹל (seól) H7585	szolista	„alvilág” → H7585: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Jób 28:14	ELTÉRÉS	rokon	mélység	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415	H8415: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	
+ALVIL-001	Jób 28:22	ELTÉRÉS	rokon	pokol	H0011	אֲבַדּוֹן (avaddón) H0011	a	„pokol” → H0011 még 2 versben (Jób 31:12, Péld 15:11)	H0011	H0011: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Jób 30:25	ELTÉRÉS	lexema_nelkul	sírtam	lexéma nélkül				H1058		שְׁאוֹל (seól) H7585	azonos_szo	kötőjeles összetétel
+ALVIL-001	Jób 31:12	ELTÉRÉS	rokon	pokolig	H0011	אֲבַדּוֹן (avaddón) H0011	a	„pokol” → H0011 még 2 versben (Jób 28:22, Péld 15:11)	H0011	H0011: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Jób 33:22	ELTÉRÉS	rokon	sírhoz	H7845	שַׁ֫חַת (sachat) H7845	a	„sír” → H7845 még 5 versben (Jób 17:13, Jób 33:24)	H7845	H7845: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Jób 33:24	ELTÉRÉS	rokon	sírba	H7845	שַׁ֫חַת (sachat) H7845	a	„sír” → H7845 még 5 versben (Jób 17:13, Jób 33:22)	H7845	H7845: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Jób 33:28	ELTÉRÉS	rokon	sírba	H7845	שַׁ֫חַת (sachat) H7845	a	„sír” → H7845 még 5 versben (Jób 17:13, Jób 33:22)	H7845	H7845: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Jób 33:30	ELTÉRÉS	rokon	sírtól	H7845	שַׁ֫חַת (sachat) H7845	a	„sír” → H7845 még 5 versben (Jób 17:13, Jób 33:22)	H7845	H7845: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Jób 38:16	ELTÉRÉS	rokon	mélységnek	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415	H8415: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	
+ALVIL-001	Jób 40:8	ELTÉRÉS	lexema_nelkul	mélységes	lexéma nélkül				H2934		שְׁאוֹל (seól) H7585	szolista	„mélységes” → H2934: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Jóel 1:5	ELTÉRÉS	mas_lexema	sírjatok	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Jóel 1:13	ELTÉRÉS	mas_lexema	sírjatok	H5594	סָפַד (száfad) H5594	a	„sír” → H5594 még 7 versben (1Móz 50:10, 2Sám 3:31)	H5594		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Jóel 2:12	ELTÉRÉS	mas_lexema	sírással	H1065	בְּכִי (bechí) H1065	a	„sírás” → H1065 még 12 versben (1Móz 45:2, 2Kir 20:3)	H1065		שְׁאוֹל (seól) H7585	szolista	
+ALVIL-001	Jóel 2:17	ELTÉRÉS	mas_lexema	sírjanak	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Jón 2:3	E	motivumszo	Seol	H7585	שְׁאוֹל (seól) H7585	a	„seol” → H7585 még 18 versben (5Móz 32:22, Hab 2:5)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Jón 2:4	ELTÉRÉS	mas_lexema	mélységbe	H4688	מְצוֹלָה (mecólá) H4688	a	„mélység” → H4688 még 5 versben (2Móz 15:5, Mik 7:19)	H4688		שְׁאוֹל (seól) H7585	szolista	
+ALVIL-001	Luk 6:21	ELTÉRÉS	mas_lexema	sírtok	G2799	κλαίω (klaió) G2799	a	„sír” → G2799 még 25 versben (1Kor 7:30, ApCsel 9:39)	G2799		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Luk 6:25	ELTÉRÉS	lexema_nelkul	sírni	lexéma nélkül				G3996		ᾍδης (Hadész) G0086	szolista	„sírni” → G3996: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Luk 7:13	ELTÉRÉS	lexema_nelkul	sírj	lexéma nélkül				G2799		ᾍδης (Hadész) G0086	szolista	„sírj” → G2799: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Luk 7:14	ELTÉRÉS	lexema_nelkul	koporsót	lexéma nélkül				G4673		ᾍδης (Hadész) G0086	szolista	„koporsót” → G4673: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Luk 7:38	ELTÉRÉS	mas_lexema	sírva	G2799	κλαίω (klaió) G2799	a	„sír” → G2799 még 25 versben (1Kor 7:30, ApCsel 9:39)	G2799		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Luk 8:31	ELTÉRÉS	rokon	mélységbe	G0012	ἄβυσσος (abüsszosz) G0012	a	„mélység” → G0012 még 8 versben (Jel 9:1, Jel 9:2)	G0012	G0012: G0086 [001003]	ᾍδης (Hadész) G0086	rokon	
+ALVIL-001	Luk 8:52	ELTÉRÉS	mas_lexema	Sírának; sírjatok	G2799	κλαίω (klaió) G2799	a	„sír” → G2799 még 25 versben (1Kor 7:30, ApCsel 9:39)	G2799		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Luk 10:15	E	motivumszo	pokolig	lexéma nélkül				G0086+G2193		ᾍδης (Hadész) G0086	azonos_szo	a pár nem pontosan egy tartalmi szó: „pokolig” G0086+G2193
+ALVIL-001	Luk 11:44	ELTÉRÉS	mas_lexema	sírok	G3419	μνημεῖον (mnémeion) G3419	a	„sír” → G3419 még 24 versben (ApCsel 13:29, Ján 11:17)	G3419		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Luk 11:48	ELTÉRÉS	lexema_nelkul	sírjaikat	lexéma nélkül				G3419		ᾍδης (Hadész) G0086	szolista	„sírjaikat” → G3419: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Luk 13:28	ELTÉRÉS	mas_lexema	sírás	G2805	κλαυθμός (klauthmosz) G2805	a	„sírás” → G2805 még 7 versben (ApCsel 20:37, Mt 8:12)	G2805		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Luk 16:23	E	motivumszo	pokolban	G0086	ᾍδης (Hadész) G0086	a	„pokol” → G0086 még 5 versben (Jel 1:18, Jel 6:8)	G0086		ᾍδης (Hadész) G0086	azonos_szo	
+ALVIL-001	Luk 19:41	ELTÉRÉS	mas_lexema	síra	G2799	κλαίω (klaió) G2799	a	„sír” → G2799 még 25 versben (1Kor 7:30, ApCsel 9:39)	G2799		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Luk 22:62	ELTÉRÉS	mas_lexema	síra	G2799	κλαίω (klaió) G2799	a	„sír” → G2799 még 25 versben (1Kor 7:30, ApCsel 9:39)	G2799		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Luk 23:28	ELTÉRÉS	mas_lexema	sírjatok; sírjatok	G2799	κλαίω (klaió) G2799	a	„sír” → G2799 még 25 versben (1Kor 7:30, ApCsel 9:39)	G2799		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Luk 23:55	ELTÉRÉS	mas_lexema	sírt	G3419	μνημεῖον (mnémeion) G3419	a	„sír” → G3419 még 24 versben (ApCsel 13:29, Ján 11:17)	G3419		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Luk 24:1	ELTÉRÉS	mas_lexema	sírhoz	G3418	μνῆμα (mnéma) G3418	a	„sír” → G3418 még 2 versben (ApCsel 2:29, ApCsel 7:16)	G3418		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Luk 24:2	ELTÉRÉS	mas_lexema	sírról	G3419	μνημεῖον (mnémeion) G3419	a	„sír” → G3419 még 24 versben (ApCsel 13:29, Ján 11:17)	G3419		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Luk 24:9	ELTÉRÉS	mas_lexema	sírtól	G3419	μνημεῖον (mnémeion) G3419	a	„sír” → G3419 még 24 versben (ApCsel 13:29, Ján 11:17)	G3419		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Luk 24:12	ELTÉRÉS	mas_lexema	sírhoz	G3419	μνημεῖον (mnémeion) G3419	a	„sír” → G3419 még 24 versben (ApCsel 13:29, Ján 11:17)	G3419		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Luk 24:22	ELTÉRÉS	mas_lexema	sírnál	G3419	μνημεῖον (mnémeion) G3419	a	„sír” → G3419 még 24 versben (ApCsel 13:29, Ján 11:17)	G3419		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Luk 24:24	ELTÉRÉS	mas_lexema	sírhoz	G3419	μνημεῖον (mnémeion) G3419	a	„sír” → G3419 még 24 versben (ApCsel 13:29, Ján 11:17)	G3419		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Mal 2:13	ELTÉRÉS	mas_lexema	sírással	H1065	בְּכִי (bechí) H1065	a	„sírás” → H1065 még 12 versben (1Móz 45:2, 2Kir 20:3)	H1065		שְׁאוֹל (seól) H7585	szolista	
+ALVIL-001	Mik 1:10	ELTÉRÉS	mas_lexema	sírván; sírjatok	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Mik 2:4	ELTÉRÉS	lexema_nelkul	sírnak	lexéma nélkül				H5091		שְׁאוֹל (seól) H7585	azonos_szo	„sírnak” → H5091: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Mik 7:19	ELTÉRÉS	mas_lexema	mélységébe	H4688	מְצוֹלָה (mecólá) H4688	a	„mélység” → H4688 még 5 versben (2Móz 15:5, Jón 2:4)	H4688		שְׁאוֹל (seól) H7585	szolista	
+ALVIL-001	Mk 5:38	ELTÉRÉS	lexema_nelkul	síránkozót	lexéma nélkül				G2799		ᾍδης (Hadész) G0086	szolista	„síránkozót” → G2799: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Mk 5:39	ELTÉRÉS	mas_lexema	sírtok	G2799	κλαίω (klaió) G2799	a	„sír” → G2799 még 25 versben (1Kor 7:30, ApCsel 9:39)	G2799		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Mk 6:29	ELTÉRÉS	mas_lexema	sírba	G3419	μνημεῖον (mnémeion) G3419	a	„sír” → G3419 még 24 versben (ApCsel 13:29, Ján 11:17)	G3419		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Mk 7:26	ELTÉRÉS	nem_a_szo	síro	lexéma nélkül						ᾍδης (Hadész) G0086	szolista	összetétel önállóan nem álló tagja: síro
+ALVIL-001	Mk 14:72	ELTÉRÉS	mas_lexema	sírva	G2799	κλαίω (klaió) G2799	a	„sír” → G2799 még 25 versben (1Kor 7:30, ApCsel 9:39)	G2799		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Mk 15:46	ELTÉRÉS	mas_lexema	sírboltba; sírbolt	G3419	μνημεῖον (mnémeion) G3419	a	„sírbolt” → G3419 még 6 versben (Mk 5:2, Mk 16:2)	G3419		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Mk 16:3	ELTÉRÉS	mas_lexema	sírbolt	G3419	μνημεῖον (mnémeion) G3419	a	„sírbolt” → G3419 még 6 versben (Mk 5:2, Mk 15:46)	G3419		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Mk 16:10	ELTÉRÉS	mas_lexema	sírnak	G2799	κλαίω (klaió) G2799	a	„sír” → G2799 még 25 versben (1Kor 7:30, ApCsel 9:39)	G2799		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Mt 2:18	ELTÉRÉS	lexema_nelkul	Sírás	lexéma nélkül				G2355		ᾍδης (Hadész) G0086	szolista	kötőjeles összetétel
+ALVIL-001	Mt 5:4	ELTÉRÉS	lexema_nelkul	sírnak	lexéma nélkül				G3996		ᾍδης (Hadész) G0086	szolista	„sírnak” → G3996: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Mt 8:12	ELTÉRÉS	mas_lexema	sírás	G2805	κλαυθμός (klauthmosz) G2805	a	„sírás” → G2805 még 7 versben (ApCsel 20:37, Luk 13:28)	G2805		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Mt 11:23	E	motivumszo	pokolig	lexéma nélkül				G0086+G2193		ᾍδης (Hadész) G0086	azonos_szo	a pár nem pontosan egy tartalmi szó: „pokolig” G0086+G2193
+ALVIL-001	Mt 13:42	ELTÉRÉS	mas_lexema	sírás	G2805	κλαυθμός (klauthmosz) G2805	a	„sírás” → G2805 még 7 versben (ApCsel 20:37, Luk 13:28)	G2805		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Mt 13:50	ELTÉRÉS	mas_lexema	sírás	G2805	κλαυθμός (klauthmosz) G2805	a	„sírás” → G2805 még 7 versben (ApCsel 20:37, Luk 13:28)	G2805		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Mt 16:18	J:elutasítva	motivumszo	pokol	G0086	ᾍδης (Hadész) G0086	a	„pokol” → G0086 még 5 versben (Jel 1:18, Jel 6:8)	G0086		ᾍδης (Hadész) G0086	azonos_szo	
+ALVIL-001	Mt 18:6	ELTÉRÉS	lexema_nelkul	mélységébe	lexéma nélkül				G3989		ᾍδης (Hadész) G0086	szolista	„mélységébe” → G3989: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Mt 22:13	ELTÉRÉS	mas_lexema	sírás	G2805	κλαυθμός (klauthmosz) G2805	a	„sírás” → G2805 még 7 versben (ApCsel 20:37, Luk 13:28)	G2805		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Mt 23:27	ELTÉRÉS	mas_lexema	sírokhoz	G5028	τάφος (tafosz) G5028	a	„sír” → G5028 még 5 versben (Mt 27:61, Mt 27:64)	G5028		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Mt 23:29	ELTÉRÉS	lexema_nelkul	sírjait; síremlékeit	lexéma nélkül				G3419+G5028		ᾍδης (Hadész) G0086	szolista	„sírjait” → G5028: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Mt 24:30	ELTÉRÉS	lexema_nelkul	sír	lexéma nélkül				G2875		ᾍδης (Hadész) G0086	szolista	„sír” → G2875: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Mt 24:51	ELTÉRÉS	mas_lexema	sírás	G2805	κλαυθμός (klauthmosz) G2805	a	„sírás” → G2805 még 7 versben (ApCsel 20:37, Luk 13:28)	G2805		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Mt 25:30	ELTÉRÉS	mas_lexema	sírás	G2805	κλαυθμός (klauthmosz) G2805	a	„sírás” → G2805 még 7 versben (ApCsel 20:37, Luk 13:28)	G2805		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Mt 26:75	ELTÉRÉS	mas_lexema	síra	G2799	κλαίω (klaió) G2799	a	„sír” → G2799 még 25 versben (1Kor 7:30, ApCsel 9:39)	G2799		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Mt 27:52	ELTÉRÉS	mas_lexema	sírok	G3419	μνημεῖον (mnémeion) G3419	a	„sír” → G3419 még 24 versben (ApCsel 13:29, Ján 11:17)	G3419		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Mt 27:53	ELTÉRÉS	mas_lexema	sírokból	G3419	μνημεῖον (mnémeion) G3419	a	„sír” → G3419 még 24 versben (ApCsel 13:29, Ján 11:17)	G3419		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Mt 27:60	ELTÉRÉS	lexema_nelkul	sírjába; sír	lexéma nélkül				G3419		ᾍδης (Hadész) G0086	szolista	„sírjába” → G3419: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Mt 27:61	ELTÉRÉS	mas_lexema	sír	G5028	τάφος (tafosz) G5028	a	„sír” → G5028 még 5 versben (Mt 23:27, Mt 27:64)	G5028		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Mt 27:64	ELTÉRÉS	mas_lexema	sírt	G5028	τάφος (tafosz) G5028	a	„sír” → G5028 még 5 versben (Mt 23:27, Mt 27:61)	G5028		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Mt 27:66	ELTÉRÉS	mas_lexema	sírt	G5028	τάφος (tafosz) G5028	a	„sír” → G5028 még 5 versben (Mt 23:27, Mt 27:61)	G5028		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Mt 28:1	ELTÉRÉS	mas_lexema	sírt	G5028	τάφος (tafosz) G5028	a	„sír” → G5028 még 5 versben (Mt 23:27, Mt 27:61)	G5028		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Mt 28:2	ELTÉRÉS	lexema_nelkul	sír	lexéma nélkül						ᾍδης (Hadész) G0086	szolista	nem minden előforduláshoz van párosítás
+ALVIL-001	Mt 28:8	ELTÉRÉS	mas_lexema	sírtól	G3419	μνημεῖον (mnémeion) G3419	a	„sír” → G3419 még 24 versben (ApCsel 13:29, Ján 11:17)	G3419		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Neh 1:4	ELTÉRÉS	mas_lexema	sírtam	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Neh 8:9	ELTÉRÉS	mas_lexema	sírjatok; sír	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Neh 9:11	ELTÉRÉS	mas_lexema	mélységbe	H4688	מְצוֹלָה (mecólá) H4688	a	„mélység” → H4688 még 5 versben (2Móz 15:5, Jón 2:4)	H4688		שְׁאוֹל (seól) H7585	szolista	
+ALVIL-001	Náh 1:14	ELTÉRÉS	rokon	sírodat	H6913	קֶ֫בֶר (kever) H6913	a	„sír” → H6913 még 17 versben (1Kir 13:31, 1Kir 14:13)	H6913	H6913: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Préd 7:24	ELTÉRÉS	lexema_nelkul	mélységes	lexéma nélkül				H6013		שְׁאוֹל (seól) H7585	szolista	„mélységes” → H6013: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Préd 9:12	E	motivumszo	Seolban	H7585	שְׁאוֹל (seól) H7585	a	„seol” → H7585 még 18 versben (5Móz 32:22, Hab 2:5)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Préd 12:7	ELTÉRÉS	lexema_nelkul	sírók	lexéma nélkül				H5594		שְׁאוֹל (seól) H7585	szolista	„sírók” → H5594: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Péld 1:12	E	motivumszo	sír; mélységbe	lexéma nélkül				H0953+H7585		שְׁאוֹל (seól) H7585	azonos_szo	„mélységbe” → H0953: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Péld 3:20	ELTÉRÉS	rokon	mélységből	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415	H8415: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	
+ALVIL-001	Péld 5:5	E	motivumszo	sírba	H7585	שְׁאוֹל (seól) H7585	a	„sír” → H7585 még 24 versben (1Móz 37:35, 1Sám 2:6)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Péld 7:27	E	motivumszo	Sírba	H7585	שְׁאוֹל (seól) H7585	a	„sír” → H7585 még 24 versben (1Móz 37:35, 1Sám 2:6)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Péld 8:24	ELTÉRÉS	rokon	mélységek	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415	H8415: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	
+ALVIL-001	Péld 8:27	ELTÉRÉS	rokon	mélységek	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415	H8415: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	
+ALVIL-001	Péld 8:28	ELTÉRÉS	rokon	mélységeknek	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415	H8415: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	
+ALVIL-001	Péld 9:18	E	motivumszo	pokol	H7585	שְׁאוֹל (seól) H7585	a	„pokol” → H7585 még 8 versben (2Sám 22:6, 4Móz 16:30)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Péld 15:11	E	motivumszo	sír; pokol	H0011+H7585	אֲבַדּוֹן (avaddón) H0011; שְׁאוֹל (seól) H7585	a	„sír” → H7585 még 24 versben (1Móz 37:35, 1Sám 2:6); „pokol” → H0011 még 2 versben (Jób 28:22, Jób 31:12)	H0011+H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Péld 15:24	E	motivumszo	pokoltól	H7585	שְׁאוֹל (seól) H7585	a	„pokol” → H7585 még 8 versben (2Sám 22:6, 4Móz 16:30)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Péld 23:14	E	motivumszo	pokolból	H7585	שְׁאוֹל (seól) H7585	a	„pokol” → H7585 még 8 versben (2Sám 22:6, 4Móz 16:30)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Péld 25:3	ELTÉRÉS	mas_lexema	mélységre	H6011	עֹ֫מֶק (ómek) H6011	b	H6011 magyar jelentése: „mélység” (glosszak_heber_hu.tsv)	H6011		שְׁאוֹל (seól) H7585	szolista	
+ALVIL-001	Péld 27:20	E	motivumszo	sír; pokol	lexéma nélkül				H0010+H7585		שְׁאוֹל (seól) H7585	azonos_szo	„pokol” → H0010: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Péld 28:17	ELTÉRÉS	rokon	sírig	H0953	בּוֹר (bór) H0953	a	„sír” → H0953 még 4 versben (Zsolt 28:1, Zsolt 88:5)	H0953	H0953: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Péld 30:16	E	motivumszo	sír	H7585	שְׁאוֹל (seól) H7585	a	„sír” → H7585 még 24 versben (1Móz 37:35, 1Sám 2:6)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Ruth 1:9	ELTÉRÉS	mas_lexema	sírának	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Ruth 1:14	ELTÉRÉS	mas_lexema	sírának	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Róm 3:13	ELTÉRÉS	mas_lexema	sír	G5028	τάφος (tafosz) G5028	a	„sír” → G5028 még 5 versben (Mt 23:27, Mt 27:61)	G5028		ᾍδης (Hadész) G0086	szolista	
+ALVIL-001	Róm 8:38	ELTÉRÉS	lexema_nelkul	mélység	lexéma nélkül						ᾍδης (Hadész) G0086	szolista	nem minden előforduláshoz van párosítás
+ALVIL-001	Róm 10:7	ELTÉRÉS	rokon	mélységbe	G0012	ἄβυσσος (abüsszosz) G0012	a	„mélység” → G0012 még 8 versben (Jel 9:1, Jel 9:2)	G0012	G0012: G0086 [001003]	ᾍδης (Hadész) G0086	rokon	
+ALVIL-001	Róm 11:33	ELTÉRÉS	rokon	mélysége	G0899	βάθος (bathosz) G0899	b	G0899 magyar jelentése: „mélység” (forditasok.tsv TBESG)	G0899	G0899: G0086 [001003, 012002]	ᾍδης (Hadész) G0086	rokon	
+ALVIL-001	Róm 12:15	ELTÉRÉS	lexema_nelkul	sírjatok; sírókkal	lexéma nélkül				G2799		ᾍδης (Hadész) G0086	szolista	„sírókkal” → G2799: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Sir 1:2	ELTÉRÉS	mas_lexema	Sírván; sír	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Sir 1:16	ELTÉRÉS	mas_lexema	sírok	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Sir 2:18	ELTÉRÉS	lexema_nelkul	síró	lexéma nélkül				H1323		שְׁאוֹל (seól) H7585	szolista	„síró” → H1323: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Zak 7:3	ELTÉRÉS	lexema_nelkul	Sírjak	lexéma nélkül				H1058		שְׁאוֹל (seól) H7585	azonos_szo	kötőjeles összetétel
+ALVIL-001	Zak 12:12	ELTÉRÉS	mas_lexema	sír	H5594	סָפַד (száfad) H5594	a	„sír” → H5594 még 7 versben (1Móz 50:10, 2Sám 3:31)	H5594		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Zsolt 5:10	ELTÉRÉS	rokon	sír	H6913	קֶ֫בֶר (kever) H6913	a	„sír” → H6913 még 17 versben (1Kir 13:31, 1Kir 14:13)	H6913	H6913: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Zsolt 6:6	E	motivumszo	seolban	H7585	שְׁאוֹל (seól) H7585	a	„seol” → H7585 még 18 versben (5Móz 32:22, Hab 2:5)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Zsolt 9:18	E	motivumszo	Seolba	H7585	שְׁאוֹל (seól) H7585	a	„seol” → H7585 még 18 versben (5Móz 32:22, Hab 2:5)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Zsolt 16:10	E	motivumszo	Seolban	H7585	שְׁאוֹל (seól) H7585	a	„seol” → H7585 még 18 versben (5Móz 32:22, Hab 2:5)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Zsolt 18:6	E	motivumszo	Seol	H7585	שְׁאוֹל (seól) H7585	a	„seol” → H7585 még 18 versben (5Móz 32:22, Hab 2:5)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Zsolt 28:1	ELTÉRÉS	rokon	sírba	H0953	בּוֹר (bór) H0953	a	„sír” → H0953 még 4 versben (Péld 28:17, Zsolt 88:5)	H0953	H0953: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Zsolt 30:4	E	motivumszo	Seolból; sírbaszállók	lexéma nélkül				H0953+H3381+H7585		שְׁאוֹל (seól) H7585	azonos_szo	a pár nem pontosan egy tartalmi szó: „sírbaszállók” H0953+H3381
+ALVIL-001	Zsolt 30:10	ELTÉRÉS	rokon	sírba	H7845	שַׁ֫חַת (sachat) H7845	a	„sír” → H7845 még 5 versben (Jób 17:13, Jób 33:22)	H7845	H7845: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Zsolt 31:18	E	motivumszo	Seolba	H7585	שְׁאוֹל (seól) H7585	a	„seol” → H7585 még 18 versben (5Móz 32:22, Hab 2:5)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Zsolt 36:7	ELTÉRÉS	rokon	mélységek	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415	H8415: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	
+ALVIL-001	Zsolt 49:15	E	motivumszo	Seolra; Seol	H7585	שְׁאוֹל (seól) H7585	a	„seol” → H7585 még 18 versben (5Móz 32:22, Hab 2:5)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Zsolt 49:16	E	motivumszo	Seol	H7585	שְׁאוֹל (seól) H7585	a	„seol” → H7585 még 18 versben (5Móz 32:22, Hab 2:5)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Zsolt 55:16	E	motivumszo	Seolba	H7585	שְׁאוֹל (seól) H7585	a	„seol” → H7585 még 18 versben (5Móz 32:22, Hab 2:5)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Zsolt 63:10	ELTÉRÉS	mas_lexema	mélységeibe	H8482	תַּחְתִּי (tachtí) H8482	a	„mélység” → H8482 még 7 versben (Ez 26:20, Ez 31:14)	H8482		שְׁאוֹל (seól) H7585	szolista	
+ALVIL-001	Zsolt 68:23	ELTÉRÉS	mas_lexema	mélységéből	H4688	מְצוֹלָה (mecólá) H4688	a	„mélység” → H4688 még 5 versben (2Móz 15:5, Jón 2:4)	H4688		שְׁאוֹל (seól) H7585	szolista	
+ALVIL-001	Zsolt 69:11	ELTÉRÉS	mas_lexema	sírok	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Zsolt 71:20	ELTÉRÉS	rokon	mélységéből	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415	H8415: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	
+ALVIL-001	Zsolt 77:17	ELTÉRÉS	rokon	mélységek	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415	H8415: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	
+ALVIL-001	Zsolt 78:15	ELTÉRÉS	rokon	mélységes	H8415	תְּהוֹם (tehóm) H8415	a	„mélységes” → H8415 még 2 versben (2Móz 15:8, 5Móz 33:13)	H8415	H8415: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	
+ALVIL-001	Zsolt 86:13	E	motivumszo	mélységes; pokolból	lexéma nélkül				H7585+H8482		שְׁאוֹל (seól) H7585	azonos_szo	„mélységes” → H8482: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Zsolt 88:4	E	motivumszo	Seolig	H7585	שְׁאוֹל (seól) H7585	a	„seol” → H7585 még 18 versben (5Móz 32:22, Hab 2:5)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Zsolt 88:5	ELTÉRÉS	rokon	sírba	H0953	בּוֹר (bór) H0953	a	„sír” → H0953 még 4 versben (Péld 28:17, Zsolt 28:1)	H0953	H0953: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Zsolt 88:7	ELTÉRÉS	rokon	sírba	H0953	בּוֹר (bór) H0953	a	„sír” → H0953 még 4 versben (Péld 28:17, Zsolt 28:1)	H0953	H0953: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Zsolt 89:49	E	motivumszo	Seolnak	H7585	שְׁאוֹל (seól) H7585	a	„seol” → H7585 még 18 versben (5Móz 32:22, Hab 2:5)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Zsolt 95:4	ELTÉRÉS	lexema_nelkul	mélységei	lexéma nélkül				H4278		שְׁאוֹל (seól) H7585	szolista	„mélységei” → H4278: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Zsolt 103:4	ELTÉRÉS	rokon	koporsótól	lexéma nélkül				H7845	H7845: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	„koporsótól” → H7845: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Zsolt 106:9	ELTÉRÉS	rokon	mélységeken	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415	H8415: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	
+ALVIL-001	Zsolt 107:24	ELTÉRÉS	mas_lexema	mélységben	H4688	מְצוֹלָה (mecólá) H4688	a	„mélység” → H4688 még 5 versben (2Móz 15:5, Jón 2:4)	H4688		שְׁאוֹל (seól) H7585	szolista	
+ALVIL-001	Zsolt 116:3	E	motivumszo	pokol	H7585	שְׁאוֹל (seól) H7585	a	„pokol” → H7585 még 8 versben (2Sám 22:6, 4Móz 16:30)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Zsolt 119:28	ELTÉRÉS	lexema_nelkul	Sír	lexéma nélkül				H1811		שְׁאוֹל (seól) H7585	azonos_szo	„Sír” → H1811: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Zsolt 126:6	ELTÉRÉS	mas_lexema	sírva	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Zsolt 130:1	ELTÉRÉS	mas_lexema	mélységből	H4615	מַעֲמַקִּים (maamakkím) H4615	b	H4615 magyar jelentése: „mélységek” (glosszak_heber_hu.tsv)	H4615		שְׁאוֹל (seól) H7585	szolista	
+ALVIL-001	Zsolt 135:6	ELTÉRÉS	rokon	mélységben	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415	H8415: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	
+ALVIL-001	Zsolt 137:1	ELTÉRÉS	mas_lexema	sírtunk	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Zsolt 139:8	E	motivumszo	Seolba	H7585	שְׁאוֹל (seól) H7585	a	„seol” → H7585 még 18 versben (5Móz 32:22, Hab 2:5)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Zsolt 141:7	E	motivumszo	Seol	H7585	שְׁאוֹל (seól) H7585	a	„seol” → H7585 még 18 versben (5Móz 32:22, Hab 2:5)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Zsolt 143:7	ELTÉRÉS	rokon	sírba	H0953	בּוֹר (bór) H0953	a	„sír” → H0953 még 4 versben (Péld 28:17, Zsolt 28:1)	H0953	H0953: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Ámós 5:1	ELTÉRÉS	lexema_nelkul	síródalként	lexéma nélkül				H7015		שְׁאוֹל (seól) H7585	szolista	„síródalként” → H7015: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Ámós 5:16	ELTÉRÉS	lexema_nelkul	sírni	lexéma nélkül				H5092		שְׁאוֹל (seól) H7585	azonos_szo	„sírni” → H5092: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Ámós 7:4	ELTÉRÉS	rokon	mélységet	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415	H8415: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	
+ALVIL-001	Ámós 9:2	E	motivumszo	Seolba	H7585	שְׁאוֹל (seól) H7585	a	„seol” → H7585 még 18 versben (5Móz 32:22, Hab 2:5)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Én 8:6	E	motivumszo	sír	H7585	שְׁאוֹל (seól) H7585	a	„sír” → H7585 még 24 versben (1Móz 37:35, 1Sám 2:6)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Ézs 3:27	ELTÉRÉS	lexema_nelkul	sírnak	lexéma nélkül				H0578		שְׁאוֹל (seól) H7585	azonos_szo	„sírnak” → H0578: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Ézs 5:14	E	motivumszo	sír	H7585	שְׁאוֹל (seól) H7585	a	„sír” → H7585 még 24 versben (1Móz 37:35, 1Sám 2:6)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Ézs 7:11	E	motivumszo	mélységben	lexéma nélkül				H7585		שְׁאוֹל (seól) H7585	szolista	„mélységben” → H7585: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Ézs 14:9	E	motivumszo	sír	H7585	שְׁאוֹל (seól) H7585	a	„sír” → H7585 még 24 versben (1Móz 37:35, 1Sám 2:6)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Ézs 14:11	E	motivumszo	sírba	H7585	שְׁאוֹל (seól) H7585	a	„sír” → H7585 még 24 versben (1Móz 37:35, 1Sám 2:6)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Ézs 14:15	E	motivumszo	sírba; sírgödör; mélységébe	lexéma nélkül				H0953+H3411+H7585		שְׁאוֹל (seól) H7585	azonos_szo	„mélységébe” → H3411: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Ézs 14:19	ELTÉRÉS	rokon	sírodtól	H6913	קֶ֫בֶר (kever) H6913	a	„sír” → H6913 még 17 versben (1Kir 13:31, 1Kir 14:13)	H6913	H6913: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Ézs 14:20	ELTÉRÉS	mas_lexema	sírban	H6900	קְבֻרָה (kevurá) H6900	a	„sír” → H6900 még 4 versben (1Móz 35:20, 1Sám 10:2)	H6900		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Ézs 15:2	ELTÉRÉS	lexema_nelkul	sírni	lexéma nélkül				H1065		שְׁאוֹל (seól) H7585	azonos_szo	„sírni” → H1065: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Ézs 15:5	ELTÉRÉS	mas_lexema	sírással	H1065	בְּכִי (bechí) H1065	a	„sírás” → H1065 még 12 versben (1Móz 45:2, 2Kir 20:3)	H1065		שְׁאוֹל (seól) H7585	szolista	
+ALVIL-001	Ézs 16:11	ELTÉRÉS	lexema_nelkul	sír	lexéma nélkül				H1993		שְׁאוֹל (seól) H7585	azonos_szo	„sír” → H1993: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Ézs 22:4	ELTÉRÉS	mas_lexema	sírással	H1065	בְּכִי (bechí) H1065	a	„sírás” → H1065 még 12 versben (1Móz 45:2, 2Kir 20:3)	H1065		שְׁאוֹל (seól) H7585	szolista	
+ALVIL-001	Ézs 22:16	ELTÉRÉS	rokon	sírt; sírját	H6913	קֶ֫בֶר (kever) H6913	a	„sír” → H6913 még 17 versben (1Kir 13:31, 1Kir 14:13); „sírj” → H6913 még 13 versben (1Kir 13:22, 2Kir 13:21)	H6913	H6913: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Ézs 28:15	E	motivumszo	sírral	lexéma nélkül				H5973+H7585		שְׁאוֹל (seól) H7585	azonos_szo	a pár nem pontosan egy tartalmi szó: „sírral” H5973+H7585
+ALVIL-001	Ézs 28:18	E	motivumszo	sírral	lexéma nélkül				H0854+H7585		שְׁאוֹל (seól) H7585	azonos_szo	a pár nem pontosan egy tartalmi szó: „sírral” H0854+H7585
+ALVIL-001	Ézs 30:19	ELTÉRÉS	mas_lexema	sírni	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Ézs 33:7	ELTÉRÉS	mas_lexema	sírnak	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Ézs 33:9	ELTÉRÉS	lexema_nelkul	Sírt	lexéma nélkül				H0056		שְׁאוֹל (seól) H7585	azonos_szo	„Sírt” → H0056: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Ézs 38:3	ELTÉRÉS	mas_lexema	sírt	H1058	בָּכָה (báchá) H1058	a	„sír” → H1058 még 68 versben (1Móz 21:16, 1Móz 27:38)	H1058		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Ézs 38:10	E	motivumszo	sír	H7585	שְׁאוֹל (seól) H7585	a	„sír” → H7585 még 24 versben (1Móz 37:35, 1Sám 2:6)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Ézs 38:18	E	motivumszo	sír; sírverembe	lexéma nélkül				H0953+H7585		שְׁאוֹל (seól) H7585	azonos_szo	„sírverembe” → H0953: sem két másik vers, sem szótári jelentés nem igazolja
+ALVIL-001	Ézs 44:23	ELTÉRÉS	mas_lexema	mélységei	H8482	תַּחְתִּי (tachtí) H8482	a	„mélység” → H8482 még 7 versben (Ez 26:20, Ez 31:14)	H8482		שְׁאוֹל (seól) H7585	szolista	
+ALVIL-001	Ézs 44:27	ELTÉRÉS	mas_lexema	mélységnek	H6683	צוּלָה (cúlá) H6683	b	H6683 magyar jelentése: „mélység” (glosszak_heber_hu.tsv)	H6683		שְׁאוֹל (seól) H7585	szolista	
+ALVIL-001	Ézs 51:10	ELTÉRÉS	rokon	mélység	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415	H8415: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	
+ALVIL-001	Ézs 53:9	ELTÉRÉS	rokon	sírt	H6913	קֶ֫בֶר (kever) H6913	a	„sír” → H6913 még 17 versben (1Kir 13:31, 1Kir 14:13)	H6913	H6913: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Ézs 57:9	E	motivumszo	sírig	H7585	שְׁאוֹל (seól) H7585	a	„sír” → H7585 még 24 versben (1Móz 37:35, 1Sám 2:6)	H7585		שְׁאוֹל (seól) H7585	azonos_szo	
+ALVIL-001	Ézs 63:13	ELTÉRÉS	rokon	mélységekben	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415	H8415: H7585 [001003]	שְׁאוֹל (seól) H7585	rokon	
+ALVIL-001	Ézs 65:4	ELTÉRÉS	rokon	sírokhoz	H6913	קֶ֫בֶר (kever) H6913	a	„sír” → H6913 még 17 versben (1Kir 13:31, 1Kir 14:13)	H6913	H6913: H7585 [001003]	שְׁאוֹל (seól) H7585	azonos_szo	

@@ -1,0 +1,12 @@
+# GENERÁLT: eszkozok/karoli_halo/besorolo.py TEREMT-001 — kézzel nem szerkesztendő; háttérréteg, nem motívum-igazolás (D74)
+# scope=TEREMT-001 Károli-szó háló: fenékig+mély+mélység+mélységes+örvény | forras=Karoli_1908.tsv, TAHOT/TAGNT_kivonat.tsv, adat/karoli_strong/parok_*.tsv (modell-kimenet), adat/szoto/karoli_szotari_alak.tsv, glosszak_heber_hu.tsv, forditasok.tsv, SDBH/SDGNT_domenek.tsv (CC BY-SA 4.0, © United Bible Societies; konkordancia/SDBH_SDGNT_README.md) | strong=G0012+H8415 | n=9 | ts=2026-12-23T09:42Z
+id	lexema	lexema_nev	domen	domen_lexemaszam	rokon_ezzel	versszam	ebbol_megnevezett	versek
+TEREMT-001	G0899	βάθος (bathosz) G0899	001003 Regions Below the Surface of the Earth	26	ἄβυσσος (abüsszosz) G0012	5	5	1Kor 2:10 (ELTÉRÉS); Luk 5:4 (ELTÉRÉS); Mk 4:5 (ELTÉRÉS); Mt 13:5 (ELTÉRÉS); Róm 11:33 (ELTÉRÉS)
+TEREMT-001	G5020	ταρταρόω (tartaroó) G5020	001003 Regions Below the Surface of the Earth	26	ἄβυσσος (abüsszosz) G0012	1	0	2Pét 2:4 (J:elutasítva)
+TEREMT-001	H0953	בּוֹר (bór) H0953	001002005 Waterbodies, 001003 Regions Under the Earth	26	תְּהוֹם (tehóm) H8415	1	0	Péld 1:12 (ELTÉRÉS)
+TEREMT-001	H7585	שְׁאוֹל (seól) H7585	001003 Regions Under the Earth	26	תְּהוֹם (tehóm) H8415	1	0	Ézs 7:11 (ELTÉRÉS)
+TEREMT-001	H4688	מְצוֹלָה (mecólá) H4688	001002005 Waterbodies	60	תְּהוֹם (tehóm) H8415	10	4	Jób 41:31 (ELTÉRÉS); Jón 2:4 (ELTÉRÉS); Mik 7:19 (ELTÉRÉS); Neh 9:11 (ELTÉRÉS); Zak 10:11 (ELTÉRÉS); Zsolt 68:23 (ELTÉRÉS); Zsolt 69:3 (ELTÉRÉS); Zsolt 69:16 (ELTÉRÉS); Zsolt 88:7 (ELTÉRÉS); Zsolt 107:24 (ELTÉRÉS)
+TEREMT-001	H0650	אָפִיק (áfík) H0650	001002005 Waterbodies	60	תְּהוֹם (tehóm) H8415	8	7	2Sám 22:16 (ELTÉRÉS); Ez 6:3 (ELTÉRÉS); Ez 31:12 (ELTÉRÉS); Ez 32:6 (ELTÉRÉS); Ez 34:13 (ELTÉRÉS); Ez 35:8 (ELTÉRÉS); Ez 36:4 (ELTÉRÉS); Ez 36:6 (ELTÉRÉS)
+TEREMT-001	H4113	מַהֲמֹרָה (mahamórá) H4113	001002005 Waterbodies	60	תְּהוֹם (tehóm) H8415	1	0	Zsolt 140:11 (ELTÉRÉS)
+TEREMT-001	H4325	מַי (maj) H4325	001002005 Waterbodies	60	תְּהוֹם (tehóm) H8415	1	0	Zsolt 69:3 (ELTÉRÉS)
+TEREMT-001	H6683	צוּלָה (cúlá) H6683	001002005 Waterbodies	60	תְּהוֹם (tehóm) H8415	1	1	Ézs 44:27 (ELTÉRÉS)

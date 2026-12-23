@@ -1,0 +1,256 @@
+# GENERÁLT: eszkozok/karoli_halo/besorolo.py HAMART-001 — kézzel nem szerkesztendő; háttérréteg, nem motívum-igazolás (D74)
+# scope=HAMART-001 Károli-szó háló: elront+elátkoz+erőszak+megromol+megront+megátkoz+romlás+romol+tövis+átkoz+átkozott+átok | forras=Karoli_1908.tsv, TAHOT/TAGNT_kivonat.tsv, adat/karoli_strong/parok_*.tsv (modell-kimenet), adat/szoto/karoli_szotari_alak.tsv, glosszak_heber_hu.tsv, forditasok.tsv, SDBH/SDGNT_domenek.tsv (CC BY-SA 4.0, © United Bible Societies; konkordancia/SDBH_SDGNT_README.md) | strong=G1311+G1944+G2671+G5351+G5356+H0056+H0127+H0423+H0779+H2403+H2555+H6093+H6975+H7451+H7843 | n=253 | ts=2026-12-23T09:42Z
+id	strong	lexema_nev	karoli_szotari_alak	igazolas	versszam	halon_kivul	peldaversek
+HAMART-001	G1311	διαφθείρω (diaftheiró) G1311	elpusztítsd		1	1	Jel 11:18
+HAMART-001	G1311	διαφθείρω (diaftheiró) G1311	emészt		1	1	Luk 12:33
+HAMART-001	G1311	διαφθείρω (diaftheiró) G1311	megboml		1	1	1Tim 6:5
+HAMART-001	G1311	διαφθείρω (diaftheiró) G1311	nem		1	1	Luk 12:33
+HAMART-001	G1311	διαφθείρω (diaftheiró) G1311	pusztít		1	1	Jel 11:18
+HAMART-001	G5351	φθείρω (ftheiró) G5351	meg		2	1	2Kor 7:2, Ef 4:22
+HAMART-001	G5351	φθείρω (ftheiró) G5351	ront		1	1	2Kor 7:2
+HAMART-001	G5351	φθείρω (ftheiró) G5351	van		1	0	Ef 4:22
+HAMART-001	G5356	φθορά (fthora) G5356	elfogyasztásra		1	1	Kol 2:22
+HAMART-001	G5356	φθορά (fthora) G5356	elpusztításra		1	1	2Pét 2:12
+HAMART-001	G5356	φθορά (fthora) G5356	pusztulás		1	1	2Pét 2:12
+HAMART-001	G5356	φθορά (fthora) G5356	rothadandóság		1	1	Róm 8:21
+HAMART-001	G5356	φθορά (fthora) G5356	veszedelem		1	1	Gal 6:8
+HAMART-001	H0056	אָבַל (ával) H0056	gyászol	a	13	12	1Móz 37:34, 2Sám 19:1, Ezsd 10:6
+HAMART-001	H0056	אָבַל (ával) H0056	kesereg	a	3	3	Jób 14:22, Neh 1:4, Neh 8:9
+HAMART-001	H0056	אָבַל (ával) H0056	sirat	a	3	3	1Krón 7:22, 2Sám 13:37, 2Sám 14:2
+HAMART-001	H0056	אָבַל (ával) H0056	szomorkodik	a	3	3	1Sám 6:19, Ez 7:12, Ez 7:27
+HAMART-001	H0056	אָבַל (ával) H0056	gyász		2	2	2Móz 33:4, Ez 31:15
+HAMART-001	H0056	אָבַל (ával) H0056	sír		2	2	Jer 12:11, Ézs 33:9
+HAMART-001	H0056	אָבַל (ával) H0056	borul		1	1	2Móz 33:4
+HAMART-001	H0056	אָבַל (ával) H0056	bánkódik		1	1	1Sám 15:35
+HAMART-001	H0056	אָבַל (ával) H0056	búsul		1	1	Hós 4:3
+HAMART-001	H0056	אָבַל (ával) H0056	búsuljon		1	1	Ámós 8:8
+HAMART-001	H0056	אָבַל (ával) H0056	elhervad		1	1	Ámós 1:2
+HAMART-001	H0056	אָבַל (ával) H0056	gyászoltatok		1	1	Ézs 66:10
+HAMART-001	H0056	אָבַל (ával) H0056	jajgat		1	1	Ámós 9:5
+HAMART-001	H0056	אָבַל (ával) H0056	jut		1	1	Sir 2:8
+HAMART-001	H0056	אָבַל (ával) H0056	keserge		1	1	4Móz 14:39
+HAMART-001	H0056	אָבַל (ával) H0056	megsirat		1	1	Hós 10:5
+HAMART-001	H0056	אָבַל (ával) H0056	siralom		1	1	Sir 2:8
+HAMART-001	H0056	אָבַל (ával) H0056	siránkozék		1	1	2Krón 35:24
+HAMART-001	H0056	אָבַל (ával) H0056	tetessed		1	1	2Sám 14:2
+HAMART-001	H0127	אֲדָמָה (adámá) H0127	föld	a	189	179	1Kir 7:46, 1Kir 8:34, 1Kir 8:40
+HAMART-001	H0127	אֲדָמָה (adámá) H0127	földjök	a	10	10	1Móz 47:22, 5Móz 29:28, Ez 28:25
+HAMART-001	H0127	אֲדָמָה (adámá) H0127	földünk	a	3	3	1Móz 47:19, Neh 10:35, Neh 10:37
+HAMART-001	H0127	אֲדָמָה (adámá) H0127	földük	b	2	2	3Móz 20:24, Jer 12:14
+HAMART-001	H0127	אֲדָמָה (adámá) H0127	por		2	2	1Sám 4:12, Neh 9:1
+HAMART-001	H0127	אֲדָמָה (adámá) H0127	földművelést		1	1	2Krón 26:10
+HAMART-001	H0127	אֲדָמָה (adámá) H0127	hazámba		1	1	Jón 4:2
+HAMART-001	H0127	אֲדָמָה (adámá) H0127	majorság		1	1	2Sám 9:10
+HAMART-001	H0127	אֲדָמָה (adámá) H0127	szántóföld		1	1	Zsolt 105:35
+HAMART-001	H0423	אָלָה (álá) H0423	eskü	a	8	8	1Kir 8:31, 2Krón 6:22, 5Móz 29:12
+HAMART-001	H0423	אָלָה (álá) H0423	esküvés		2	2	1Móz 26:28, Jer 23:10
+HAMART-001	H0423	אָלָה (álá) H0423	esküvéses		2	2	5Móz 29:14, 5Móz 29:19
+HAMART-001	H0423	אָלָה (álá) H0423	esketés		1	1	1Móz 24:41
+HAMART-001	H0423	אָלָה (álá) H0423	hamis		1	1	Jer 23:10
+HAMART-001	H0423	אָלָה (álá) H0423	káromló		1	1	3Móz 5:1
+HAMART-001	H0423	אָלָה (álá) H0423	megesküd		1	1	2Krón 6:22
+HAMART-001	H0779	אָרַר (árar) H0779	meg	a	3	0	4Móz 22:6, 4Móz 22:12, 4Móz 23:7
+HAMART-001	H0779	אָרַר (árar) H0779	lesz		1	0	4Móz 22:6
+HAMART-001	H2403	חַטָּאת (chattát) H2403	bűn	a	185	184	1Kir 8:35, 1Kir 12:30, 1Kir 15:3
+HAMART-001	H2403	חַטָּאת (chattát) H2403	áldozat	a	68	68	2Krón 29:21, 2Krón 29:24, 3Móz 4:25
+HAMART-001	H2403	חַטָּאת (chattát) H2403	vétek	a	49	48	1Kir 8:34, 1Kir 8:36, 1Kir 13:34
+HAMART-001	H2403	חַטָּאת (chattát) H2403	való	a	29	29	2Krón 29:24, 3Móz 4:21, 3Móz 4:24
+HAMART-001	H2403	חַטָּאת (chattát) H2403	áldoz	a	22	22	2Móz 29:14, 2Móz 30:10, 3Móz 4:21
+HAMART-001	H2403	חַטָּאת (chattát) H2403	bűneit	a	7	7	3Móz 26:18, 3Móz 26:21, 3Móz 26:24
+HAMART-001	H2403	חַטָּאת (chattát) H2403	bűneik	a	5	5	2Krón 6:26, 2Krón 7:14, 4Móz 16:26
+HAMART-001	H2403	חַטָּאת (chattát) H2403	bűnötök	a	4	4	3Móz 16:30, 4Móz 32:23, 5Móz 9:18
+HAMART-001	H2403	חַטָּאת (chattát) H2403	bűnöm	a	3	3	Dán 9:20, Péld 20:9, Zsolt 25:18
+HAMART-001	H2403	חַטָּאת (chattát) H2403	büntetés		2	2	4Móz 32:23, Zak 14:19
+HAMART-001	H2403	חַטָּאת (chattát) H2403	bűnáldozatra		2	2	3Móz 4:8, 3Móz 10:16
+HAMART-001	H2403	חַטָּאת (chattát) H2403	gonoszság		2	2	2Móz 34:9, Hós 9:9
+HAMART-001	H2403	חַטָּאת (chattát) H2403	bűnhődés		1	1	Sir 4:6
+HAMART-001	H2403	חַטָּאת (chattát) H2403	bűnáldozati		1	1	2Móz 29:36
+HAMART-001	H2403	חַטָּאת (chattát) H2403	bűnáldozaton		1	1	4Móz 29:11
+HAMART-001	H2403	חַטָּאת (chattát) H2403	bűnáldozatul		1	0	3Móz 4:3
+HAMART-001	H2403	חַטָּאת (chattát) H2403	bűnös		1	1	Péld 13:6
+HAMART-001	H2403	חַטָּאת (chattát) H2403	bűnük	b	1	1	Zsolt 85:3
+HAMART-001	H2403	חַטָּאת (chattát) H2403	bűnünk	b	1	1	Mik 7:19
+HAMART-001	H2403	חַטָּאת (chattát) H2403	tisztulás		1	1	4Móz 8:7
+HAMART-001	H2403	חַטָּאת (chattát) H2403	vétkes		1	1	Zsolt 59:4
+HAMART-001	H2403	חַטָּאת (chattát) H2403	vétkezném		1	1	Jób 35:3
+HAMART-001	H2555	חָמָס (chámász) H2555	zsarnok	a	3	3	Zsolt 140:2, Zsolt 140:5, Zsolt 140:12
+HAMART-001	H2555	חָמָס (chámász) H2555	hamisság		2	2	Zsolt 58:3, Ézs 53:9
+HAMART-001	H2555	חָמָס (chámász) H2555	kegyetlenség		2	2	Bír 9:24, Mal 2:16
+HAMART-001	H2555	חָמָס (chámász) H2555	miatt		2	0	Hab 1:2, Jób 19:7
+HAMART-001	H2555	חָמָס (chámász) H2555	ragadomány		2	2	Hab 1:9, Mik 6:12
+HAMART-001	H2555	חָמָס (chámász) H2555	álnokság		2	2	Ez 12:19, Zsolt 11:5
+HAMART-001	H2555	חָמָס (chámász) H2555	bosszúság		1	1	Péld 26:6
+HAMART-001	H2555	חָמָס (chámász) H2555	bosszúságtétellel		1	1	Péld 13:2
+HAMART-001	H2555	חָמָס (chámász) H2555	bántódás		1	1	1Móz 16:5
+HAMART-001	H2555	חָמָס (chámász) H2555	gonosz		1	1	5Móz 19:16
+HAMART-001	H2555	חָמָס (chámász) H2555	gonoszság		1	1	1Krón 12:17
+HAMART-001	H2555	חָמָס (chámász) H2555	gyilkos		1	1	Zsolt 25:19
+HAMART-001	H2555	חָמָס (chámász) H2555	hamis		1	1	2Móz 23:1
+HAMART-001	H2555	חָמָס (chámász) H2555	törvénytelenség		1	0	Ez 45:9
+HAMART-001	H2555	חָמָס (chámász) H2555	zsaroló		1	1	Zsolt 74:20
+HAMART-001	H6093	עִצָּבוֹן (iccávón) H6093	fájdalom		1	1	1Móz 3:16
+HAMART-001	H6093	עִצָּבוֹן (iccávón) H6093	fáradozás		1	0	1Móz 5:29
+HAMART-001	H6093	עִצָּבוֹן (iccávón) H6093	fáradságos		1	0	1Móz 3:17
+HAMART-001	H6093	עִצָּבוֹן (iccávón) H6093	munka		1	0	1Móz 3:17
+HAMART-001	H6093	עִצָּבוֹן (iccávón) H6093	terhes		1	0	1Móz 5:29
+HAMART-001	H6975	קוֹץ (kóc) H6975	tüske		2	0	Ez 28:24, Ézs 32:13
+HAMART-001	H7451	רַע (ra) H7451	gonosz	a	237	233	1Kir 3:9, 1Kir 11:6, 1Kir 13:33
+HAMART-001	H7451	רַע (ra) H7451	veszedelem	a	86	82	1Kir 14:10, 1Kir 21:21, 1Kir 21:29
+HAMART-001	H7451	רַע (ra) H7451	gonoszság	a	66	65	1Kir 1:52, 1Kir 2:44, 1Kir 16:7
+HAMART-001	H7451	רַע (ra) H7451	gonoszul	a	41	40	1Kir 14:22, 1Kir 15:26, 1Kir 15:34
+HAMART-001	H7451	רַע (ra) H7451	rossz	a	37	37	1Kir 22:8, 1Kir 22:18, 1Móz 24:50
+HAMART-001	H7451	רַע (ra) H7451	baj	a	21	21	1Sám 6:9, 2Móz 5:19, 2Sám 12:18
+HAMART-001	H7451	רַע (ra) H7451	nyomorúság	a	19	19	1Kir 9:9, 1Kir 11:25, 1Móz 44:34
+HAMART-001	H7451	רַע (ra) H7451	gonoszságuk	a	7	7	Hós 7:2, Hós 7:3, Jer 1:16
+HAMART-001	H7451	רַע (ra) H7451	hitvány	a	6	6	3Móz 27:10, 3Móz 27:12, 3Móz 27:14
+HAMART-001	H7451	רַע (ra) H7451	bűn	a	5	4	1Sám 12:19, Jer 32:32, Jób 1:1
+HAMART-001	H7451	רַע (ra) H7451	roszszal	a	5	5	1Sám 25:21, Jer 18:20, Zsolt 35:12
+HAMART-001	H7451	רַע (ra) H7451	nyavalya	a	4	4	Péld 12:20, Péld 14:32, Péld 24:16
+HAMART-001	H7451	רַע (ra) H7451	veszedelmes	a	4	4	1Kir 22:23, 2Krón 18:22, 5Móz 6:22
+HAMART-001	H7451	רַע (ra) H7451	bűnös	a	3	3	1Sám 15:19, 2Krón 7:14, Hab 2:9
+HAMART-001	H7451	רַע (ra) H7451	dolog	a	3	3	1Kir 22:23, 2Krón 18:22, 2Sám 12:9
+HAMART-001	H7451	רַע (ra) H7451	gonoszabbul	a	3	3	1Kir 16:30, 2Kir 21:9, 2Krón 33:9
+HAMART-001	H7451	רַע (ra) H7451	háborúság	a	3	3	Jer 17:17, Jer 17:18, Jer 29:11
+HAMART-001	H7451	רַע (ra) H7451	rút	a	3	3	1Móz 41:20, 1Móz 41:21, 1Móz 41:27
+HAMART-001	H7451	רַע (ra) H7451	szerencsétlenség	a	3	3	1Krón 7:23, 2Kir 14:10, 2Sám 15:14
+HAMART-001	H7451	רַע (ra) H7451	vesztem	a	3	3	Zsolt 35:4, Zsolt 71:13, Zsolt 71:24
+HAMART-001	H7451	רַע (ra) H7451	bosszút		2	2	Péld 20:22, Zsolt 54:7
+HAMART-001	H7451	רַע (ra) H7451	büntetés		2	2	Jer 40:2, Péld 16:4
+HAMART-001	H7451	רַע (ra) H7451	kárára		2	2	Jer 39:16, Préd 8:9
+HAMART-001	H7451	רַע (ra) H7451	nagy		2	2	2Krón 21:19, Hós 10:15
+HAMART-001	H7451	רַע (ra) H7451	nyomorúságos		2	2	1Móz 47:9, Péld 15:15
+HAMART-001	H7451	רַע (ra) H7451	rosszaság		2	2	Jer 11:17, Zsolt 7:10
+HAMART-001	H7451	רַע (ra) H7451	szomorú		2	2	Neh 2:1, Neh 2:2
+HAMART-001	H7451	רַע (ra) H7451	vesztökre		2	2	2Móz 32:12, Ámós 9:4
+HAMART-001	H7451	רַע (ra) H7451	ártalmas		2	2	2Kir 2:19, 3Móz 26:6
+HAMART-001	H7451	רַע (ra) H7451	aljasság		1	1	Bír 20:12
+HAMART-001	H7451	רַע (ra) H7451	bajaitokból		1	1	1Sám 10:19
+HAMART-001	H7451	רַע (ra) H7451	bosszúság		1	1	Neh 2:10
+HAMART-001	H7451	רַע (ra) H7451	bánatos		1	1	Péld 25:20
+HAMART-001	H7451	רַע (ra) H7451	bántás		1	1	Jón 4:6
+HAMART-001	H7451	רַע (ra) H7451	csalárd		1	1	Ézs 32:7
+HAMART-001	H7451	רַע (ra) H7451	csapás		1	1	2Sám 12:11
+HAMART-001	H7451	רַע (ra) H7451	esem		1	1	Zsolt 10:6
+HAMART-001	H7451	רַע (ra) H7451	gonoszságaikért		1	1	Jer 51:24
+HAMART-001	H7451	רַע (ra) H7451	gonoszságaitokról		1	1	Jer 44:9
+HAMART-001	H7451	רַע (ra) H7451	gonoszságtok		1	1	1Sám 12:17
+HAMART-001	H7451	רַע (ra) H7451	gonoszságtokért		1	1	Ez 20:43
+HAMART-001	H7451	רַע (ra) H7451	hamisság		1	1	1Sám 24:12
+HAMART-001	H7451	רַע (ra) H7451	helytelen		1	1	1Sám 29:7
+HAMART-001	H7451	רַע (ra) H7451	hiba		1	1	5Móz 17:1
+HAMART-001	H7451	רַע (ra) H7451	hévség		1	1	Jón 4:6
+HAMART-001	H7451	רַע (ra) H7451	inség		1	1	Zsolt 107:26
+HAMART-001	H7451	רַע (ra) H7451	irígy		1	1	Péld 23:6
+HAMART-001	H7451	רַע (ra) H7451	kemény		1	1	2Móz 33:4
+HAMART-001	H7451	רַע (ra) H7451	keserűség		1	1	1Móz 44:29
+HAMART-001	H7451	רַע (ra) H7451	komor		1	1	1Móz 40:7
+HAMART-001	H7451	רַע (ra) H7451	kárt		1	1	Bír 15:3
+HAMART-001	H7451	רַע (ra) H7451	kárukra		1	1	Jer 44:27
+HAMART-001	H7451	רַע (ra) H7451	leggonoszabbjait		1	1	Ez 7:24
+HAMART-001	H7451	רַע (ra) H7451	nehéz		1	1	Ez 14:21
+HAMART-001	H7451	רַע (ra) H7451	nem		1	1	1Móz 28:8
+HAMART-001	H7451	רַע (ra) H7451	nyomorúságom	b	1	1	4Móz 11:15
+HAMART-001	H7451	רַע (ra) H7451	rontás		1	1	Bír 2:15
+HAMART-001	H7451	רַע (ra) H7451	rosszal		1	1	1Sám 24:18
+HAMART-001	H7451	רַע (ra) H7451	rosszul		1	1	4Móz 11:1
+HAMART-001	H7451	רַע (ra) H7451	semmi		1	1	1Kir 5:4
+HAMART-001	H7451	רַע (ra) H7451	szenvedő		1	1	5Móz 15:21
+HAMART-001	H7451	רַע (ra) H7451	szerencsétlen		1	1	Préd 5:14
+HAMART-001	H7451	רַע (ra) H7451	teljesség		1	0	Péld 11:15
+HAMART-001	H7451	רַע (ra) H7451	undok		1	1	Jób 2:7
+HAMART-001	H7451	רַע (ra) H7451	vesz		1	1	Eszt 7:7
+HAMART-001	H7451	רַע (ra) H7451	veszté		1	1	4Móz 35:23
+HAMART-001	H7451	רַע (ra) H7451	vesztöket		1	1	Eszt 9:2
+HAMART-001	H7451	רַע (ra) H7451	ártalomra		1	1	Zsolt 56:6
+HAMART-001	H7451	רַע (ra) H7451	útálatos		1	1	2Sám 12:9
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	el	a	23	23	1Móz 18:28, 1Móz 18:31, 1Móz 18:32
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	elveszt	a	11	11	1Móz 6:17, 1Móz 19:13, 1Móz 19:14
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	meg	a	6	5	1Móz 6:12, 2Krón 12:12, 5Móz 9:26
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	pusztít	a	6	6	1Sám 6:5, Dán 8:24, Jer 49:9
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	pusztító	a	6	6	1Krón 21:15, 2Móz 12:23, Jer 2:30
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	elpusztít	a	5	4	1Krón 20:1, Bír 20:35, Dán 8:24
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	vesz	a	5	5	1Móz 18:28, 1Móz 18:31, 1Móz 18:32
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	elvesztés	a	4	4	1Móz 9:11, 1Móz 9:15, 2Sám 1:14
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	veszt	a	4	4	2Krón 25:16, Jer 51:20, Mal 3:11
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	elpusztítsa	a	3	3	1Sám 23:10, 2Sám 24:16, Ézs 36:10
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	elvesz	a	3	2	1Móz 6:13, 1Móz 18:28, Dán 8:25
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	elveszesse	a	3	3	1Sám 26:15, 2Kir 18:25, Jer 51:11
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	veszesd	a	3	3	1Sám 26:9, 2Kir 18:25, Ézs 65:8
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	dúló		2	2	1Sám 13:17, 1Sám 14:15
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	elveszessék		2	2	2Sám 11:1, Józs 22:33
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	elvetemed		2	2	5Móz 4:25, 5Móz 9:12
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	le		2	2	Bír 20:42, Jer 6:5
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	lever		2	2	Bír 20:21, Bír 20:25
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	sereg		2	2	1Sám 13:17, 1Sám 14:15
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	van		2	1	1Móz 6:12, Ez 16:47
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	veszessem		2	2	Ez 20:17, Ruth 4:6
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	veszítsd		2	2	5Móz 20:19, 5Móz 20:20
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	akar		1	1	Péld 6:32
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	csúfítsd		1	1	3Móz 19:27
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	elfajult		1	1	Hós 9:9
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	elfojtá		1	1	Ámós 1:11
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	elhány		1	1	Ez 26:4
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	elpusztul		1	1	2Móz 21:26
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	elpusztítaná		1	1	1Krón 21:15
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	elpusztították		1	1	2Krón 36:19
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	elpusztítsák		1	1	Bír 6:5
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	elpusztítá	b	1	1	Ézs 14:20
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	elvesztelek		1	1	Jer 15:6
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	elvesztett		1	1	1Móz 13:10
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	elvesztitek		1	1	4Móz 32:15
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	elveszít		1	1	2Kir 13:23
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	elveszíts		1	1	1Móz 19:13
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	elvetemültek		1	1	Jer 6:28
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	felbontotta		1	1	Mal 2:8
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	folytat		1	1	Ez 23:11
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	gonosz		1	1	5Móz 32:5
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	gonoszabb		1	1	Ez 16:47
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	gonoszabbul		1	1	Ez 23:11
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	hitvány		1	0	Mal 1:14
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	indították		1	1	Sof 3:7
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	inkább		1	0	5Móz 31:29
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	ki		1	1	5Móz 20:19
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	kiirtották		1	1	2Krón 24:23
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	kivágták		1	1	Náh 2:2
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	lerombolta		1	1	Sir 2:6
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	leront		1	1	Sir 2:8
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	lesz		1	1	2Móz 8:24
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	megfertőztetné		1	1	2Krón 26:16
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	mind		1	0	5Móz 31:29
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	ne		1	1	Zsolt 106:23
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	nemtelen		1	1	Ézs 1:4
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	puszta		1	1	2Móz 8:24
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	pusztulás		1	1	2Sám 14:11
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	pusztított		1	1	Jer 12:10
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	pusztították		1	1	Bír 6:4
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	pusztítsam		1	1	Ez 22:30
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	pusztítsanak		1	1	Jer 15:3
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	pusztítsd		1	1	Ézs 36:10
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	pusztítson		1	1	1Krón 21:12
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	pusztítsuk		1	1	Jer 11:19
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	pusztítást		1	1	Ez 5:16
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	rablók		1	1	Jer 22:7
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	rombolá		1	1	2Sám 20:15
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	romboló		1	1	Péld 28:24
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	ront		1	1	Péld 11:9
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	ronts		1	1	Jer 6:5
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	rontsd		1	1	5Móz 9:26
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	rontsátok		1	1	Jer 5:10
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	rossz		1	1	Sof 3:7
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	rothadt		1	1	Jer 13:7
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	rothasztom		1	1	Jer 13:9
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	semmisít		1	1	Zsolt 78:38
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	semmisülne		1	1	2Krón 12:12
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	veszessen		1	1	2Krón 35:21
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	vesztegeted		1	1	Péld 23:8
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	vesztegeti		1	1	1Móz 38:9
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	veszté		1	1	Hós 11:9
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	veszít		1	1	5Móz 4:31
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	veszítse		1	1	Zsolt 106:23
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	veszítsem		1	1	Jer 13:14
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	vetemedik		1	1	5Móz 4:16
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	vágná		1	1	1Krón 21:15
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	vétkezik		1	1	2Krón 27:2
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	írta		1	1	Ez 9:8
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	öli		1	1	2Sám 24:16
+HAMART-001	H7843	שָׁחַת (sáchat) H7843	ölték		1	1	Bír 20:42

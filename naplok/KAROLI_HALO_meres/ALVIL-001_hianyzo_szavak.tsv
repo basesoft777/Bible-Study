@@ -1,0 +1,6 @@
+# GENERÁLT: eszkozok/karoli_halo/besorolo.py ALVIL-001 — kézzel nem szerkesztendő; háttérréteg, nem motívum-igazolás (D74)
+# scope=ALVIL-001 Károli-szó háló: Seol+alvilág+koporsó+mélység+pokol+sír | forras=Karoli_1908.tsv, TAHOT/TAGNT_kivonat.tsv, adat/karoli_strong/parok_*.tsv (modell-kimenet), adat/szoto/karoli_szotari_alak.tsv, glosszak_heber_hu.tsv, forditasok.tsv, SDBH/SDGNT_domenek.tsv (CC BY-SA 4.0, © United Bible Societies; konkordancia/SDBH_SDGNT_README.md) | strong=G0086+H7585 | n=3 | ts=2026-12-23T09:42Z
+id	strong	lexema_nev	karoli_szotari_alak	igazolas	versszam	halon_kivul	peldaversek
+ALVIL-001	H7585	שְׁאוֹל (seól) H7585	holt		1	1	Jób 14:13
+ALVIL-001	H7585	שְׁאוֹל (seól) H7585	oh		1	0	Hós 13:14
+ALVIL-001	H7585	שְׁאוֹל (seól) H7585	ország		1	1	Jób 14:13

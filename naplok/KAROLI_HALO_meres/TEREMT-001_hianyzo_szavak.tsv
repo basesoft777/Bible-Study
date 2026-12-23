@@ -1,0 +1,10 @@
+# GENERÁLT: eszkozok/karoli_halo/besorolo.py TEREMT-001 — kézzel nem szerkesztendő; háttérréteg, nem motívum-igazolás (D74)
+# scope=TEREMT-001 Károli-szó háló: fenékig+mély+mélység+mélységes+örvény | forras=Karoli_1908.tsv, TAHOT/TAGNT_kivonat.tsv, adat/karoli_strong/parok_*.tsv (modell-kimenet), adat/szoto/karoli_szotari_alak.tsv, glosszak_heber_hu.tsv, forditasok.tsv, SDBH/SDGNT_domenek.tsv (CC BY-SA 4.0, © United Bible Societies; konkordancia/SDBH_SDGNT_README.md) | strong=G0012+H8415 | n=7 | ts=2026-12-23T09:42Z
+id	strong	lexema_nev	karoli_szotari_alak	igazolas	versszam	halon_kivul	peldaversek
+TEREMT-001	H8415	תְּהוֹם (tehóm) H8415	víz	a	7	0	2Móz 15:8, 5Móz 8:7, Ez 31:15
+TEREMT-001	H8415	תְּהוֹם (tehóm) H8415	hullámok		2	1	2Móz 15:5, Zsolt 33:7
+TEREMT-001	H8415	תְּהוֹם (tehóm) H8415	hulla		1	1	Hab 3:10
+TEREMT-001	H8415	תְּהוֹם (tehóm) H8415	tenger		1	1	Jób 41:32
+TEREMT-001	H8415	תְּהוֹם (tehóm) H8415	vízáradattal		1	1	Zsolt 104:6
+TEREMT-001	H8415	תְּהוֹם (tehóm) H8415	ár		1	0	Jón 2:6
+TEREMT-001	H8415	תְּהוֹם (tehóm) H8415	árja		1	0	Ez 26:19
