@@ -25,7 +25,7 @@ indítását a `--keszenlet --taskok` adja. A
 `brief` a teljes task-szerződést a táblákból adja (gh és fetch nélkül); a task-tábla az egyetlen forrás (KU12.3).
 
 A `kesz --pr N[,N]` a PR-ok diffjének uniójára és a merge-commit tiszta worktree-jére ítél (KU12.1); a `--merge SHA[,SHA]` ugyanez
-gh nélkül (tesztre).
+gh nélkül (tesztre). A csak a main-ről behozott fájl nem számít a task írásának (`behozott_utak`).
 
 Kilépési kód: 0 siker; 2 hibás argumentum, ismeretlen szál vagy hibás tábla.
 Alapból csak a `szerep` mezővel bíró (gráfként kezelt) sorok látszanak; a régi sorok (üres szerep) csak `--mind`-del, és
@@ -1731,6 +1731,28 @@ def ok_itelet(ellenorzo, gyoker):
     return ' · %d ok kész' % len(okok), True
 
 
+def behozott_utak(a, b, utak, alap, gyoker):
+    """Az `utak` azon elemei, amelyeket a célpont csak az `alap`-ról (main) hozott be, nem a task írt (F241: gyűjtőágba olvadt
+    PR-nál az `a..b` diff a közben beolvasztott main fájljait is tartalmazza). A behozott main-állapot (M) a célpont
+    merge-éhez tartozik: az `alap` első-szülő láncának legfrissebb, `b`-ből elérhető commitja, nem a mai, továbbment main.
+    Behozott az a fájl, amelynek tartalma `b`-ben azonos az M szerintivel (törlésnél: egyikben sincs), ÉS egyetlen saját
+    (`a`-ból és M-ből sem elérhető, nem merge) commit sem nyúlt hozzá. Ha `b` maga a láncon áll (mainbe olvadt PR), vagy
+    bármelyik git-hívás hibázik, nincs kivétel: a mérés a szigorúbb marad."""
+    lanc = _git(['rev-list', '--first-parent', alap, '^%s' % b], gyoker)
+    if lanc is None or lanc[0] != 0:
+        return set()
+    nem_elert = lanc[1].split()
+    m = _commit_hash('%s^1' % nem_elert[-1] if nem_elert else alap, gyoker)
+    if not m or m == _commit_hash(b, gyoker):
+        return set()
+    eltero = _git(['diff', '--name-only', '--no-renames', m, b], gyoker)
+    sajat = _git(['log', '--no-merges', '--no-renames', '--name-only', '--format=', b, '^%s' % a, '^%s' % m], gyoker)
+    if eltero is None or eltero[0] != 0 or sajat is None or sajat[0] != 0:
+        return set()
+    marad = {x.strip() for r in (eltero, sajat) for x in r[1].split('\n') if x.strip()}
+    return set(utak) - marad
+
+
 def kesz_pr_parancs(szal, task, alap, idokorlat, gyoker, pr, merge):
     """A `kesz --pr` / `--merge` ág: a célpontok diffjeinek uniója és az ellenőrző a mért fa tiszta worktree-jében.
     Kilépési kód: 0 KÉSZ, 1 NEM, 2 hiba."""
@@ -1758,7 +1780,8 @@ def kesz_pr_parancs(szal, task, alap, idokorlat, gyoker, pr, merge):
         if r is None or r[0] != 0:
             print('A diff nem olvasható: %s..%s' % (a[:7], b[:7]), file=sys.stderr)
             return 2
-        utak.update(x.strip() for x in r[1].split('\n') if x.strip())
+        cel_utak = {x.strip() for x in r[1].split('\n') if x.strip()}
+        utak.update(cel_utak - behozott_utak(a, b, cel_utak, alap, gyoker))
     fa = _fa_commit(celok, gyoker)
     if fa is None:
         print('A PR-ok nem egy vonalon', file=sys.stderr)
