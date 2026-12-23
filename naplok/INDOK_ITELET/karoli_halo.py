@@ -2,8 +2,8 @@
 """F241 KI22.18: a Károli-szó háló ÖSSZESÍTŐ sorai (adat/jeloltek.tsv) gépi ellenőrzése és mondatmintája.
 
 Funkció (DT548, DT564, DT683): pozitív cél: kimaradt-e hely a motívumból; negatív cél: határrajz (ugyanaz a magyar szó,
-más lexéma). A szkript NEM ítél a sorokról és nem írja a jeloltek.tsv-t. Kimenet: KAROLI_HALO.md és
-besorolas_eltetesek.jsonl.
+más lexéma). A szkript NEM ítél a sorokról és nem írja a jeloltek.tsv-t. Kimenet: KAROLI_HALO.md,
+karoli_sorlista.jsonl és besorolas_eltetesek.jsonl.
 
 Lexéma „biztos” egy versben, ha a vers minden érintett Károli-szóalak-előfordulásához a Károli–Strong párosítás
 (adat/karoli_strong/parok_*.tsv, modell-kimenet) pontosan egy olyan tartalmas Strong-számot kapcsol, amely a vers
@@ -32,6 +32,7 @@ import kiejtes_szoveg as KSZ  # noqa: E402
 
 KIMENET = os.path.join(ITT, 'KAROLI_HALO.md')
 JSONL = os.path.join(ITT, 'besorolas_eltetesek.jsonl')
+SORLISTA = os.path.join(ITT, 'karoli_sorlista.jsonl')
 MOTIVUMOK = ('HAMART-001', 'TEREMT-001', 'ALVIL-001')
 MERES = {'HAMART-001': 'naplok/F123_teljesseg_HAMART-001.tsv',
          'TEREMT-001': 'naplok/F239_U1_TEREMT-001_teljesseg.tsv',
@@ -96,6 +97,13 @@ TIPUSNEV = {'F': 'folyamatállítás', 'V': 'verdikt-/záró tagmondat', 'S': 'm
             'M': 'meta-megjegyzés (napló, másik csoport)', 'R': 'mellékmegjegyzés más szóról vagy versről',
             'O': 'ok-, illetve magyarázó állítás'}
 
+ELLENORZES = """## Ellenőrzés
+
+Opus-ellenőr köre (az ellenőr adata, nem a generátor mérése): 30 verses vak minta, a „biztos” javaslatok közül 24/25 \
+helyes; 4 eltérést talált, mind javítva a generátorban (tesztekkel): (1) a Károli-szó minden előfordulása számít (Mt \
+23:29, Jer 8:21, Ez 32:23); (2) Mt 2:18 bizonytalan; (3) Mk 7:26 „síro-fenicziai” nem a „sír” szó; (4) Luk 6:25 \
+bizonytalan. A minta a javítás előtti változaton készült; a javított változaton nem ismételték."""
+
 # „Besorolási módszer cikkenként” (leírás; a hivatkozott sorszámok a 2026-12-23-i fájlokra)
 MODSZER = """## Besorolási módszer cikkenként
 
@@ -131,6 +139,50 @@ Leírás a repó fájljai alapján; semmit nem javít. „Nem állapítható meg
 - Károli-szó háló, teljesség-mérés, blokk- vagy összesítő sor **nincs** (nincs `teljesseg_TEREMT-002` fájl, a `jeloltek.tsv`-ben nincs „Összesítő” kezdetű TEREMT-002-sor).
 - A jelöltek forrása H8414-scan, TSK, Károli-kereszthivatkozás (`jeloltek.tsv` `forras_kereses`); soronkénti minősítés a `naplok/T2_TEREMT002_minosites.tsv` (1. sor: „T2.1 minősítés, a 2026.09.25-i döntés szerint”; brief: `TEREMT002_KUTATAS_BRIEF.md` 111. sor: jelöltenkénti javaslat, döntésre). A minősítést végző modell soronként: nem állapítható meg (a brief a fő szálra Opust ír elő, 18. sor).
 """
+
+
+# A Károli-szó tövének MINDEN előfordulása a versben (nem csak a mérésben felsorolt szóalak); igekötővel is.
+_IK = r'(?:meg|el|ki|be|fel|le|össze|szét|vissza|által)?'
+TO = {
+    'átok': _IK + r'(?:átok|átkoz|átkot$|átka(?:$|i|it|t|d|m)|átkaid|átkul)',
+    'romlás': _IK + r'(?:roml|romol)|(?:meg|el)ront',
+    'erőszak': _IK + r'erőszak',
+    'tövis': r'tövis',
+    'teremt': r'mély|örvény|fenék',
+    'sír': _IK + r'sír',
+    'mélység': r'mélység',
+    'koporsó': r'koporsó',
+}
+ALVIL_TOVEK = {'tehom': ('mélység',), 'verem': ('sír', 'mélység'), 'temetkezes': ('sír', 'koporsó'),
+               'siras': ('sír',), 'egyeb': ('sír', 'mélység', 'koporsó')}
+KOTOJELES = re.compile(r'[^\W\d_]+(?:-[^\W\d_]+)*')
+# az ellenőr (Opus) által vitathatónak ítélt hozzárendelés: nem „biztos”
+VITATOTT = {('ALVIL-001', 'Luk 6:25'): 'vitatható: „sírni és jajgatni” — πενθήσετε καὶ κλαύσετε, a „sírni” szóhoz '
+                                       'rendelt görög szó nem dönthető el (Opus-ellenőr)'}
+
+
+def to_minta(mid, blokk):
+    if mid == 'HAMART-001':
+        t = (blokk.split('|')[0],)
+    elif mid == 'TEREMT-001':
+        t = ('teremt',)
+    else:
+        t = ALVIL_TOVEK[blokk]
+    return re.compile(r'^(?:%s)' % '|'.join(TO[x] for x in t))
+
+
+def elofordulasok(szoveg, minta, alakok=()):
+    """[(szóalak, összetett_e)]: a tő (vagy a felsorolt szóalak) minden előfordulása. Kötőjeles szónál az első tag
+    számít; a „síro-” (síro-fenicziai) nem a „sír” szó."""
+    felsorolt = {a.lower() for a in alakok}
+    ki = []
+    for t in KOTOJELES.findall(szoveg):
+        elso = t.split('-')[0]
+        if t.lower().startswith('síro-'):
+            continue
+        if minta.search(elso.lower()) or elso.lower() in felsorolt:
+            ki.append((elso, '-' in t))
+    return ki
 
 
 def olvas_sorok(ut):
@@ -205,7 +257,8 @@ def tisztit(szo):
 def lexema_vers(alakok, parok, tokenek, gloss_rx, grammatikai):
     """(biztos_e, Strong-halmaz, ok). alakok: a vers érintett Károli-szóalakjai; parok: [(hu_sorszam, hu_szo,
     strong, ...)]; tokenek: {Strong: glossza}."""
-    keresett = {tisztit(a) for a in alakok}
+    kell = collections.Counter(tisztit(a) for a in alakok)
+    keresett = set(kell)
     elof = collections.OrderedDict()
     for p in parok:
         n, hu, s = p[:3]
@@ -213,6 +266,9 @@ def lexema_vers(alakok, parok, tokenek, gloss_rx, grammatikai):
             elof.setdefault((n, tisztit(hu)), set()).add(s)
     if not elof or {h for _, h in elof} != keresett:
         return False, set(), 'nincs Károli–Strong párosítás a szóalakra'
+    van = collections.Counter(h for _, h in elof)
+    if any(van[h] < n for h, n in kell.items()):
+        return False, set(), 'a szónak nem minden előfordulásához van párosítás'
     ki, jelolt = set(), set()
     for (_, hu), ss in elof.items():
         tartalmas = {s for s in ss if s not in grammatikai}
@@ -365,32 +421,44 @@ def sor_vizsgalat(ad, r, kulon_versek):
     kis = {x.lower() for x in lemmak}
     e = {'r': r, 'mid': mid, 'blokk': blokk, 'versek': versek, 'kivett': kivett, 'n': versszam(fk),
          'hiba1': [], 'drift': [], 'hiba2': [], 'jelzett': [], 'biztos': collections.OrderedDict(), 'bizonytalan': [],
-         'kszavak': collections.OrderedDict(), 'alakok': {}, 'vers_lex': {}, 'sajatszo': []}
+         'kszavak': collections.OrderedDict(), 'alakok': {}, 'vers_lex': {}, 'sajatszo': [], 'nemszo': []}
     m = re.match(r'Összesítő sor (\d+) versre', r['indoklas'])
     e['n_indok'] = int(m.group(1)) if m else None
     for v in versek:
         if mid == 'ALVIL-001':
-            alakok = ad.blokkok[mid][blokk][v]
+            felsorolt = ad.blokkok[mid][blokk][v]
         else:
-            alakok = [a for a in ad.meres_karoli[mid].get(v, [])
-                      if alak_rx.search(a.lower()) or alak_rx.search(TM.szotari_alak(a, ad.szoto).lower())]
+            felsorolt = [a for a in ad.meres_karoli[mid].get(v, [])
+                         if alak_rx.search(a.lower()) or alak_rx.search(TM.szotari_alak(a, ad.szoto).lower())]
+        elof = elofordulasok(ad.karoli.get(v, ''), to_minta(mid, blokk), felsorolt)
+        alakok = [a for a, _ in elof]
         e['alakok'][v] = alakok
-        tokek = TM.SZO.findall(ad.karoli.get(v, ''))
-        sajat = [t for t in tokek if TM.karoli_egyezik(t, lemmak, kis, ad.szoto)]
-        nincs = [a for a in alakok if a not in tokek]
-        if not alakok or nincs:
+        nincs = [a for a in felsorolt if a not in alakok]
+        if not felsorolt or nincs:
             e['hiba1'].append((v, szamlista(nincs or ['(nincs a csoportba tartozó szóalak a mérésben)'])))
-        e['drift'] += [(v, a) for a in alakok if a in tokek and a not in sajat]
+        e['drift'] += [(v, a) for a in felsorolt
+                       if a in alakok and not TM.karoli_egyezik(a, lemmak, kis, ad.szoto)]
         for a in alakok:
             sa = TM.szotari_alak(a, ad.szoto)
-            e['kszavak'][sa if sa in lemmak else next((x for x in sorted(lemmak, key=len, reverse=True)
-                                                       if a.lower().startswith(x.lower())), a.lower())] = 1
+            x = sa if sa in lemmak else next((x for x in sorted(lemmak, key=len, reverse=True)
+                                              if a.lower().startswith(x.lower())), None)
+            if x or a in felsorolt:
+                e['kszavak'][x or a.lower()] = 1
         for s in sorted(set(ad.tok.get(v, {})) & ad.strong_halmaz[mid]):
             e['hiba2'].append((v, s, szamlista(alakok)))
         if mid == 'HAMART-001':
             for s in sorted(set(ad.tok.get(v, {})) & HAMART_JELZETT):
                 e['jelzett'].append((v, s))
+        if not alakok:
+            e['nemszo'].append(v)
+            e['vers_lex'][v] = (False, set(), 'a Károliban itt nem a csoport szava áll')
+            continue
         biztos, lex, ok = lexema_vers(alakok, ad.parok.get(v, []), ad.tok.get(v, {}), gloss_rx, ad.gramm)
+        if biztos and any(o for _, o in elof) and sum(
+                1 for s, g in ad.tok.get(v, {}).items() if s not in ad.gramm and gloss_rx.search(g)) > 1:
+            biztos, ok = False, 'összetett (kötőjeles) Károli-szó, a versben több szóba jöhető eredeti szó áll'
+        if biztos and (mid, v) in VITATOTT:
+            biztos, ok = False, VITATOTT[(mid, v)]
         e['vers_lex'][v] = (biztos, lex, ok)
         if set(ad.tok.get(v, {})) & ad.strong_halmaz[mid]:
             e['sajatszo'].append(v)
@@ -429,7 +497,9 @@ def eltetes_rekordok(ad, eredmenyek):
     for e in eredmenyek:
         for v in e['versek']:
             biztos, lex, ok = e['vers_lex'][v]
-            if v in e['sajatszo']:
+            if v in e['nemszo']:
+                fajta, javasolt = 'nem_a_karoli_szo', 'olvasandó'
+            elif v in e['sajatszo']:
                 fajta, javasolt = 'motivumszo_a_versben', 'olvasandó'
             elif not biztos:
                 fajta, javasolt = 'bizonytalan', 'olvasandó'
@@ -536,8 +606,13 @@ def general():
     h1 = sum(len(e['hiba1']) for e in er)
     h2 = len({(e['r']['_sor'], v) for e in er for v, _, _ in e['hiba2']})
     bv = sum(len(v) for e in er for v in e['biztos'].values())
+    nsz = sum(len(e['nemszo']) for e in er)
+    bv2 = sum(1 for e in er for vs in e['biztos'].values() for v in vs if v not in e['sajatszo'])
+    biz2 = sum(1 for e in er for v, _ in e['bizonytalan'] if v not in e['sajatszo'])
+    msz = sum(len(e['sajatszo']) for e in er)
     elter = [e for e in er if e['elter']]
     elterv = sum(len(vs) for e in elter for _, vs in e['elter'])
+    elterv2 = sum(1 for e in elter for _, vs in e['elter'] for v in vs if v not in e['sajatszo'])
     nincs_lex = [e for e in er if not e['allitott']]
     elth = [e for e in er if len(e['versek']) != e['n'] or e['n'] != e['n_indok']]
     reszek = [t for e in er for t in tulleposek(e['r']['indoklas'])]
@@ -552,16 +627,20 @@ def general():
         '**Mért lelet:** %d összesítő sor, %d vers(-előfordulás). (1) a Károli-szó nem igazolható: %d vers. (2) a '
         'motívum saját Strong-száma mégis a versben áll: %d vers. Lexéma: %d sor biztos egy lexémával, %d sor biztos, '
         'de több lexémára szétosztandó, %d sor bizonytalan (legalább egy vers); versszinten %d biztos, %d '
-        'bizonytalan. %d sor biztos lexémája tér el a mai mondattól (%d vers); %d sor ma nem nevez meg lexémát. '
+        'bizonytalan, %d nem a Károli-szó. %d sor biztos lexémája tér el a mai mondattól (%d vers); ezek a '
+        'vers-számok (biztos, bizonytalan, eltérő) a %d „motívumszó a versben” verset is tartalmazzák, a soronkénti '
+        'listában ezek külön állnak (nélkülük: %d biztos, %d bizonytalan, %d eltérő). %d sor ma nem nevez meg lexémát. '
         'Versszám-eltérés: %d sor. Pozitív cél: a három Károli-hálóból %d beépített hely áll a motívum Strong-száma '
         'nélkül (az eredetet l. lent).' % (
-            len(er), osszv, h1, h2, db['biztos'], db['biztos, szétosztandó'], db['bizonytalan'], bv, osszv - bv,
-            len(elter), elterv, len(nincs_lex), len(elth), sum(len(v) for v in poz.values())))
+            len(er), osszv, h1, h2, db['biztos'], db['biztos, szétosztandó'], db['bizonytalan'], bv, osszv - bv - nsz, nsz,
+            len(elter), elterv, msz, bv2, biz2, elterv2, len(nincs_lex), len(elth), sum(len(v) for v in poz.values())))
     ki = ['# GENERÁLT: naplok/INDOK_ITELET/karoli_halo.py — kézzel nem szerkesztendő', scope, '', lelet, '',
           'Korlátok: a „biztos” gépi egyezés (modell-párosítás + angol glossza), nem kutatói ítélet; a párosítás '
           'bizonyossága többnyire „alacsony”. Az átírás gépi (`kiejtes_szoveg.kiejtes`). A mondatok javaslatok, a '
           'szöveget a szerkesztő hagyja jóvá; a `jeloltek.tsv` nem változott. Szétosztásnál a `forras_kereses` '
-          'versszámát is módosítani kell (ellenoriz.py 33. szabály). TAHOT/TAGNT-ban nincs A/B betűs Strong-cella. '
+          'versszámát is módosítani kell (ellenoriz.py 33. szabály), a blokkfájlt / blokk-kulcsot is bontani kell '
+          '(`eszkozok/nyilt_mag_export.py` `csoport_tagjai`: a tagok a blokkból jönnek, a darabszámnak egyeznie kell), '
+          'és az új soroknak saját igehely kell. TAHOT/TAGNT-ban nincs A/B betűs Strong-cella. '
           'Géppel olvasható lista: `besorolas_eltetesek.jsonl` (%d rekord: %s).' % (
               len(rekordok), ', '.join('%s %d' % t for t in sorted(
                   collections.Counter(x['fajta'] for x in rekordok).items()))), '']
@@ -638,6 +717,7 @@ def general():
            'a vers nem tartozik a motívumhoz.” / „…, ezért egyik sem tartozik a motívumhoz.”', '',
            '## Soronkénti lista']
 
+    sorlista = []
     for e in er:
         r = e['r']
         elo = elotag(r['indoklas'])
@@ -650,8 +730,24 @@ def general():
             '- Túllépő rész: %s' % ('; '.join('[%s] „%s”' % t for t in tulleposek(r['indoklas'])) or '—'),
             '- Mai lexéma-állítás: %s' % (szamlista(sorted(e['allitott'])) if e['allitott'] else 'nincs'),
             '- Pozitív: a blokk verseiből beépítve: %s' % szamlista(v for v in e['versek'] if v in pv)]
+        neg = {'javaslatok': [], 'bizonytalan': [v for v, _ in e['bizonytalan'] if v not in e['sajatszo']],
+               'motivumszo': list(e['sajatszo']), 'nem_a_karoli_szo': list(e['nemszo'])}
+        for k, vs0 in e['biztos'].items():
+            vs = [v for v in vs0 if v not in e['sajatszo']]
+            if vs:
+                neg['javaslatok'].append({'lexema': list(k), 'versek': vs})
+        sorlista.append({'sor': r['_sor'], 'motivum': e['mid'], 'blokk': e['blokk'], 'versek': e['versek'],
+                         'pozitiv': {'beepitett': [v for v in e['versek'] if v in pv]}, 'negativ': neg})
+        ki.append('- Negatív: kint marad %s; bizonytalan %d vers; motívumszó a versben %d vers%s' % (
+            ', '.join('%s (%d vers)' % ('+'.join(x['lexema']), len(x['versek'])) for x in neg['javaslatok'])
+            or 'biztos lexéma nélkül', len(neg['bizonytalan']), len(neg['motivumszo']),
+            '; nem a Károli-szó: %s' % ', '.join(e['nemszo']) if e['nemszo'] else ''))
         if e['allitott_nincs']:
             ki.append('- A megnevezett lexéma nem áll a versben: %s' % szamlista(e['allitott_nincs']))
+        if e['nemszo']:
+            ki.append('- **figyelem:** %s: a Károliban itt nem a csoport szava áll (az (1) ellenőrzés nem teljesül); az '
+                      'alábbi mondatminták erre a versre nem állnak, a javaslatok versszáma nem számolja, a sor mai '
+                      'versszáma (%d) viszont igen.' % (', '.join(e['nemszo']), len(e['versek'])))
         if e['sajatszo']:
             ki.append('- **a motívum Strong-száma áll a versben, ezért itt nincs mondatjavaslat** (a „nem a motívum '
                       'szaváé” / „saját szava nem áll” fordulat nem igaz volna; olvasandó): %s' % '; '.join(
@@ -667,6 +763,7 @@ def general():
                 c = celsor.get((e['mid'], k[0], e['blokk'].split('|')[0])) if len(k) == 1 else None
                 hova = ' — ELTÉR a mai mondattól; ' + ('a %d. sorba kerülne' % c if c and c != r['_sor']
                                                        else 'külön lexéma-sor kellene')
+                hova += ' (a blokkfájlt / blokk-kulcsot is bontani kell, az új sornak saját igehely kell)'
             ki.append('- biztos `%s`, %d vers%s: %s' % ('+'.join(k), len(vs), hova, szamlista(vs)))
             ki.append('  - javaslat: %s' % mondat(elo, len(vs), szo_szukit(ad, e, vs) or szavak, lex_nev(ad, k)))
             if e['mid'] == 'HAMART-001' and set(k) & HAMART_JELZETT:
@@ -677,11 +774,17 @@ def general():
         if biz:
             vs = [v for v, _ in biz]
             ki.append('- bizonytalan, %d vers: %s' % (len(vs), '; '.join('%s (%s)' % t for t in biz)))
-            ki.append('  - javaslat: %s' % mondat(elo, len(vs), szo_szukit(ad, e, vs) or szavak))
+            ki.append('  - javaslat: %s%s' % (
+                mondat(elo, len(vs), szo_szukit(ad, e, vs) or szavak),
+                ' (figyelem: %s nem tartozik ebbe: ott nem a Károli-szó áll)' % ', '.join(e['nemszo'])
+                if e['nemszo'] else ''))
 
-    ki += ['', '## Nem tartozik ide'] + kizartak(ad) + ['', MODSZER]
+    ki += ['', '## Nem tartozik ide'] + kizartak(ad) + ['', ELLENORZES, '', MODSZER]
     with open(KIMENET, 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(ki))
+    with open(SORLISTA, 'w', encoding='utf-8', newline='\n') as f:
+        for x in sorlista:
+            f.write(json.dumps(x, ensure_ascii=False) + '\n')
     with open(JSONL, 'w', encoding='utf-8', newline='\n') as f:
         for x in rekordok:
             f.write(json.dumps(x, ensure_ascii=False) + '\n')
