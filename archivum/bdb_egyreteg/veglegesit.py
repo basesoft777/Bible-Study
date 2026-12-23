@@ -1754,6 +1754,25 @@ def listak(gyoker, A_, regi_np, nyers, veg, sorok, ell, jel, atolv):
             x[3], x[4] = regi_, uj_
             x[5] += ' (a hely a következő szavakkal együtt azonosítva)'
             bovitve += 1
+    # a rövid, a cellában többször álló tiltott alak a hely következő szavaival együtt egyértelmű (a kapu a
+    # környezettel vet össze)
+    for x in tilt:
+        t = nyers[(x[0], x[1])][x[2]]
+        if len(x[3]) < 16 and t.count(x[3]) > 1:
+            a_ = next((a for a, r in regi_np.items() if (r['tabla'], r['kulcs']) == (x[0], x[1]) and r['regi'] == x[3]
+                       and r['uj'] == x[4]), None)
+            if a_ is None:
+                continue
+            veg_ = hely[a_] + len(x[3])
+            kezd = hely[a_]
+            while t.count(t[kezd:veg_]) > 1:
+                m = re.compile(r'\s*\S+').match(t, veg_)
+                if not m:
+                    break
+                veg_, x[3], x[4] = m.end(), x[3] + m[0], x[4] + m[0]
+                if '(a hely a következő' not in x[5]:
+                    x[5] += ' (a hely a következő szavakkal együtt azonosítva)'
+                    bovitve += 1
     szoveg = {}
     for x in tilt:
         szoveg.setdefault((x[0], x[1], x[2]), nyers[(x[0], x[1])][x[2]])
