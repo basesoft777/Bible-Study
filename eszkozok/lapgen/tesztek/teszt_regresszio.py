@@ -364,11 +364,11 @@ class Regresszio(unittest.TestCase):
         self.assertIn('hiányzik', '%s' % hiba.exception)
 
     def _megszunt_repo(self, jegyzek='adat/uj.tsv', sorok=(('B17', 'adat/bdb_forras_javitas.tsv'), ('B17', 'adat/bdb_szakaszok.tsv')),
-                       fajlok=('adat/bdb_szakaszok.tsv',)):
+                       fajlok=('adat/bdb_szakaszok.tsv',), szoveg='a\n1\n'):
         """Hamis repó a KI23.9 állapotával: a referencia-tábla `sorok`-at ismeri, a fában csak a `fajlok` állnak."""
-        tartalom = {ut: 'a\n' for ut in fajlok}
+        tartalom = {ut: szoveg for ut in fajlok}
         tartalom[R.REFERENCIA_TSV] = tsv('# teszt', R.REFERENCIA_OSZLOPOK,
-                                         *[('bemenet', b, ut, _sha('a\n'), '2') for b, ut in sorok])
+                                         *[('bemenet', b, ut, _sha(szoveg), '2') for b, ut in sorok])
         if jegyzek is not None:
             tartalom[R.JEGYZEK_TSV] = tsv('# teszt', ('id', 'utvonal', 'leiras'), ('B17', jegyzek, 'x'))
         repo = MiniRepo(tartalom)
@@ -405,6 +405,19 @@ class Regresszio(unittest.TestCase):
             with self.subTest(nev), self.assertRaises(R.MerceHiba) as hiba:
                 R.hash_or(self._megszunt_repo(**kw), R.MOD_MUNKA)
             self.assertIn('hiányzik', '%s' % hiba.exception)
+
+    def test_hash_or_ures_utod_hiba(self):
+        """Az utód csak adatsorral utód: a 0 bájtos, a csak fejléces és a csak üres sorokat tartalmazó fájl mellett a megszűnt
+        tábla mindkét módban hiányzó bemenet (a referencia hash-e itt egyezik: egyedül az üresség buktat)."""
+        utod = 'adat/bdb_szakaszok.tsv'
+        esetek = {'0 bájt': '', 'csak fejléc': '# komment\na\tb\n', 'csak üres sorok': '\n \n\t\n',
+                  'fejléc és üres sorok': 'a\tb\n\n\t\n# komment\n'}
+        for nev, szoveg in esetek.items():
+            for mod in (R.MOD_MUNKA, R.MOD_KIADAS):
+                with self.subTest(nev, mod=mod):
+                    with self.assertRaises(R.MerceHiba) as hiba:
+                        R.hash_or(self._megszunt_repo(jegyzek=utod, szoveg=szoveg), mod)
+                    self.assertIn('adat/bdb_forras_javitas.tsv (hiányzik)', '%s' % hiba.exception)
 
     def test_meres_munka_modban_a_hash_figyelmeztet_a_visszaesesi_kapu_bukik(self):
         """A visszaesés-kapu (a régi laphoz mért kategóriák) munka módban is megállít; a hash-eltérés csak

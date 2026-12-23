@@ -77,9 +77,9 @@ NEM_FAJL = '-'
 HASH_OR_KIVETEL = frozenset({'B51'})
 # Ismert, név szerint megadott megszűnés (F241 KI23.9): a javítótábla tartalma beolvadt az utódjába, ezért a fájl
 # hiánya munka módban FIGYELMEZTETÉS, nem HIBA. (b_id, megszűnt útvonal) -> az utód útvonala. Csak akkor érvényes, ha a
-# jegyzék (`adat/lapgen_bemenetek.tsv`) már nem sorolja fel a megszűnt fájlt, és az utódnak ugyanazzal a kóddal sora van a
-# referencia-táblában; minden más hiány mindkét módban HIBA. Kiadási módban ez is HIBA: a referencia-tábla sora a
-# hash-sorok lezáró frissítésekor törlendő, és vele az itteni tétel is.
+# jegyzék (`adat/lapgen_bemenetek.tsv`) már nem sorolja fel a megszűnt fájlt, az utódnak ugyanazzal a kóddal sora van a
+# referencia-táblában, és az utód fájljában a fejlécen túl adatsor áll; minden más hiány mindkét módban HIBA. Kiadási
+# módban ez is HIBA: a referencia-tábla sora a hash-sorok lezáró frissítésekor törlendő, és vele az itteni tétel is.
 MEGSZUNT_BEMENET = {('B17', 'adat/bdb_forras_javitas.tsv'): 'adat/bdb_szakaszok.tsv'}
 JEGYZEK_TSV = 'adat/lapgen_bemenetek.tsv'
 # A hash-őr módja (F0.76; a nyersjel-kapu munka/kiadás mintájára, D43): a központi kapcsolótáblából jön
@@ -176,6 +176,13 @@ def _jegyzek_utvonalai(gyoker):
     return {u.strip() for s in sorok[1:] if len(s) > i for u in s[i].split(';') if u.strip()}
 
 
+def _van_adatsora(utvonal):
+    """Igaz, ha a tábla létezik, és a `#`-sorokon, az üres sorokon és a fejlécen túl legalább egy adatsora van."""
+    if not os.path.isfile(utvonal):
+        return False
+    return len([s for s in _olvas(utvonal).split(b'\n') if s.strip() and not s.startswith(b'#')]) > 1
+
+
 def megszunt_utod(sor, sorok, gyoker=GYOKER):
     """A hiányzó bemenet utódja, ha a megszűnése ismert (`MEGSZUNT_BEMENET`) és teljes; különben None (a hiány HIBA)."""
     utod = MEGSZUNT_BEMENET.get((sor['b_id'], sor['utvonal']))
@@ -184,7 +191,7 @@ def megszunt_utod(sor, sorok, gyoker=GYOKER):
     jegyzek = _jegyzek_utvonalai(gyoker)
     if jegyzek is None or sor['utvonal'] in jegyzek or utod not in jegyzek:
         return None
-    return utod
+    return utod if _van_adatsora(os.path.join(gyoker, *utod.split('/'))) else None
 
 
 def hash_or(gyoker=GYOKER, mod=None):
