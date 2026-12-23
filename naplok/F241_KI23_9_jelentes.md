@@ -28,7 +28,7 @@ scope=bdb_pr | forras=python eszkozok/azonossag/teszt_azonossag.py --negy-szam b
 | BDB-HIVATKOZAS-STRONG-NINCS | 7183 | 7271 | ugyanaz |
 | HEBER-SORREND-MAGYAR-ATRENDEZ | 2 | 29 | egyenként ítélve: romlott hely 0; 28 helyen csak az egyik nyelv javult, a másik változatlanul rossz (magyar 15, angol 13); 1 álpár |
 | BDB-ZAROJEL | 519 | 513 | javult |
-| BDB-IRASJEL-MARADEK (új ok) | 263 | 130 | javult; a találatok nincsenek egyenként ítélve |
+| BDB-IRASJEL-MARADEK (új ok) | 263 | 130 | javult; 30-as mintán mind valódi, 20 a fordított szórend mellé csúszott vessző (a „,;” → „;” csere ott nem javítás; KI23.5, KI23.7) |
 
 scope=teljes adat | forras=eszkozok/folt_szamlalo.py --ok, eszkozok/hibaok_szamlalo.py --ok, mindkét fejen | ts=2026-12-23
 
