@@ -10,7 +10,7 @@ Mindegyik fogadja a `--gyoker` kapcsolót (a repó gyökere). Alapértelmezés a
 python eszkozok/beolvaszto/beolvaszt.py beolvaszt CSERE.tsv --lanc NEV [--naplo UT] [--alap REF] [--elutasitott UT] [--ir]
 python eszkozok/beolvaszto/beolvaszt.py visszavon NAPLO AZON --indok "..." [--ir]
 python eszkozok/beolvaszto/beolvaszt.py visszajatszas NAPLO [NAPLO ...]
-python eszkozok/beolvaszto/beolvaszt.py utomeres NAPLO [NAPLO ...]
+python eszkozok/beolvaszto/beolvaszt.py utomeres NAPLO [NAPLO ...]   # saját sornaplónál az őrző tesztet követeli (lent)
 python eszkozok/beolvaszto/beolvaszt.py hash FAJL.tsv [--ref REF] [--ki UT]
 python eszkozok/beolvaszto/thayer_proba.py
 python eszkozok/beolvaszto/teszt_beolvaszto.py [TESZTNEV ...]
@@ -24,6 +24,10 @@ A tesztfuttató tesztneveket is fogad (ismeretlen név: 2-es kód), így a sor t
 A `hash` a `tabla, kulcs, mezo` oszlopos TSV-hez adja hozzá a `cella_hash` oszlopot (a záró `okkod` elé, különben a végére, a megjegyzéssorokat megtartva) a munkafa vagy a `--ref` cellájából; `--ki` nélkül csak számot ír ki. A `--ki` célja még nem létező fájl: meglévőt (táblát, naplót, a bemenetet) nem ír felül (hiba, semmi nem íródik). Ha a sor provenienciájában `cella_sha1=` áll, azt írja be, nem számol frisset, és ha a cellától eltér, a sort elavultként felsorolja (1-es kód). Meglévő `cella_hash` oszlopot nem ír felül, csak az eltérő sorokat sorolja fel, az üres értékűeket külön, `hiányzó hash` néven (1-es kód).
 
 A hash-t a csere-lista készítésekor kell kitölteni: a parancs a mai cellát bélyegzi a sorra, és azt nem nézi, hogy a `regi` áll-e benne, ezért később egy régi listát is frissnek mutatna.
+
+## Saját sornapló
+
+Ami nem a tanúkapun ment át, hanem saját, visszavonható sornapló, a fejlécében mondja meg: `# BEOLVASZTÁSI NAPLÓ | … | fajta=sajat_sornaplo | orzo=eszkozok/<teszt>.py`. Az `utomeres` ilyenkor nem a tanúkapuval mér: a napló a `beolvaszt.py` `SAJAT_SORNAPLOK` zárt listáján álljon (lánc, tábla, őrző teszt, a napló útja; a napló minden sora a listabeli táblát írja), az őrző teszt létezzen, álljon az `eszkozok/adatvedelem_tesztek.py` `TESZTEK` listájában, és legyen zöld; bármelyik hiánya BUKÁS. Ma egy sora van: `versszam`, `konkordancia/Karoli_versmegfeleltetes.tsv`, `eszkozok/teszt_versmegf_javitas.py`, `naplok/BEOLVASZTAS/versszam/naplo.tsv`. Bővítés (új lánc): új `(lánc, tábla, őrző teszt, a napló útja)` sor a `SAJAT_SORNAPLOK`-ban, saját őrző teszt, amely a láncot és a tábláját méri, és ennek felvétele az `adatvedelem_tesztek.py` `TESZTEK` listájába. Fajta nélküli vagy ismeretlen fajtájú napló a tanúkapus (szigorú) szabállyal mérődik.
 
 ## Csere-TSV
 
@@ -73,7 +77,7 @@ Okkódok: `tanu_nelkul`, `egytanus`, `nincs_szerkesztett`, `ellentmondo`, `tanu_
 
 A kapu nem a `regi` mező szövegét keresi, hanem a cellából ténylegesen eltűnő héber szavakat: a régi és az új cellát szóhatárig kiterjesztve összeveti, tehát a részszó, a változatlan szomszéd szó és a latin környezet nem számít. Eltűntnek számít az a szó is, amely csak más helyre írva marad meg. Két körben keres (szótő, morféma vagy egész szó, pontozással):
 
-1. Görög szócikknél (a kulcsban `G…`) minden eltűnő szót a görög szó **összes** Macula-párjában, a lista helyeitől függetlenül. A Strong nélküli Macula-sor görög szavát az `LXX_OS` azonosítja. Találat: `regi_alak_valos`, a régi alak valódi megfelelő; kézi ítélettel sem írható át. Ha a görög alak több Strong-számé lehet, a találat csak `regi_proba_nem_eldontheto` (pl. Hós 14:6 κρίνον „liliom”, amely a G2919 alakja is lehetne).
+1. Görög szócikknél (a kulcsban `G…`) minden eltűnő szót a görög szó **összes** Macula-párjában, a lista helyeitől függetlenül. A Strong nélküli Macula-sor görög szavát az `LXX_OS` azonosítja. Találat: `regi_alak_valos`, a régi alak valódi megfelelő; kézi ítélettel sem írható át. Ha az LXX_OS a versben a szót Strong-szám nélkül hozza, vagy az alak az LXX_OS-ben sehol nincs meg, a Strong lemmáival közös tövű (rokon) görög alak is pár, de nem biztos (pl. Ruth 1:20 πικράν ~ G4088, Dán 3:28 λατρεύσωσι ~ G2999). Rokon a rövid -ος/-ον lemma ragozott alakja is (λόγῳ ~ λόγος); a többi rövid tőnél (pl. más ragozási osztály, augmentum, tőváltás) a rokonság nem látszik. A rokon pár csak kézi ítéletet kér: magától nem igazol és nem cáfol. Ha a görög alak több Strong-számé lehet vagy csak rokon, a találat csak `regi_proba_nem_eldontheto` (pl. Hós 14:6 κρίνον „liliom”, amely a G2919 alakja is lehetne).
 2. A megadott és a saját tanúhelyek teljes versében. Ha a régi alak ott a vers bármely szavában áll: `regi_proba_nem_eldontheto`; beírni `nem_eldontheto` eredménnyel és kézi ítélettel lehet. A több szavas, csupa héber `regi`-t egyben is keresi (mássalhangzóval, sorrendben); puszta átrendezésnél és beszúrásnál csak ez a szósor-keresés fut.
 
 További okkódok: `regi_proba_hianyzik`, `regi_proba_alak`, `regi_proba_nem_hibas`.
@@ -100,7 +104,7 @@ A gép soronként ellenőrzi, és az első hibánál elutasít:
 | `mert_arany` | a tételben álló arány hiányzik vagy eltér |
 | `mert_jel` | a jegyzék `jel` szava (pl. `kikovetkeztetett`) hiányzik az `indok`-ból |
 
-A mért tanú gépi, nem szerkesztett, és alapból a két tanú egyike. **Magában csak ott elég**, ahol a jegyzéksor `magaban` mezője `igen`, és a `magaban_eleg` a szerkesztő döntésére hivatkozik (`<döntés> | <dátum> | „<szó szerint>”`; enélkül a jegyzék be sem töltődik); ilyen sor ma csak a BDB tábláján lehet: a BDB idézett verse (`BDB_VERS_*`, a BDB eldöntetlen helyein, küszöb nélkül) és a Sefaria BDB-szövege (`SEFARIA_BDB_*`, 98%). A Thayer kiesett igehelyeire nincs mért tanú: azok nyitva maradnak. Bármely tanú `cafol` ítélete a magában elég sort is kizárja.
+A mért tanú gépi, nem szerkesztett, és alapból a két tanú egyike. **Magában csak ott elég**, ahol a jegyzéksor `magaban` mezője `igen`, és a `magaban_eleg` a szerkesztő döntésére hivatkozik (`<döntés> | <dátum> | „<szó szerint>”`; enélkül a jegyzék be sem töltődik); ilyen sor a BDB tábláján lehet, és az LSJ-n (`konkordancia/LSJ_teljes.tsv`, `Teljes_szocikk`) a `PERSEUS_XML` nevű (`perseus` családú), 98%-os küszöbű sor, amely csak az `adat/lsj_forras_javitas.tsv` 292 pótolt (`perseus_csere`, `perseus_szulo`) szócikkén számít, bár a tábla saját családja (a szerkesztő, 2026-12-23; a lista darabszáma és a (`strong`, `tipus`, `modszer`) hármasok lenyomata a kódban kötött; a mérést a KI23.3 írja be). Ha egy módszer (a lista `modszer` oszlopa) minden sorát vak ítélő megítélte (`naplok/BEOLVASZTAS/tobbi/lsj_vak_itelet.tsv`, lenyomata kötött), ott az 50 alatti minta és a 98% alatti arány sem akadály, de csak a „jó” ítéletű sor megy be (G1390, G1650 nem); hiányos ítéletnél a rendes feltételek élnek (a szerkesztő, 2026-12-23: „Igen, elég”). A 292 kulcson a hiányzó ítéletfájl hiba (amíg nincs a fában, ott a `PERSEUS_XML` nem ad ítéletet). A két nem „jó” szócikk (`LSJ_NEM_JO`: G1390, G1650) LSJ-cellája semmilyen úton nem írható: sem mért, sem két másik tanúval, sem alaki szabállyal. A BDB sorai: a BDB idézett verse (`BDB_VERS_*`, a BDB eldöntetlen helyein, küszöb nélkül) és a Sefaria BDB-szövege (`SEFARIA_BDB_*`, 98%). A Thayer kiesett igehelyeire nincs mért tanú: azok nyitva maradnak. Bármely tanú `cafol` ítélete a magában elég sort is kizárja.
 
 - Két 98% alatti módszer nem adódik össze. Az együttes egyezésük külön jegyzéksor, saját névvel és az egyező helyeken együtt mért számpárral.
 - A `BDB_VERS_*` a héber szöveg családjába tartozik (a TAHOT-tal és a Maculával együtt egy tanú), a `SEFARIA_BDB_*` a `SEFARIA_BDB`-ével azonosba.
