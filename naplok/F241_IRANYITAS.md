@@ -759,3 +759,18 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
   5. Kevesebb tábla-PR: a visszatérő fájlok egyszerre kerülnek a láncok `irhato` mezőjébe. **Bevált, ha** a következő két lánc nem kér `irhato`-bővítést, és a koordinációs PR-ok aránya egyharmad alá megy.
 - **Nyitott kérdés:** a Tervező javaslata (a 400 ezer tokenes kapitánycsere próbája) 2026-12-23-án a szerkesztő elé téve, válasz még nincs.
 - **Érinti:** KI22.11, KI23.3, KI23.4, KI23.5, KI23.7, KI23.9, KI24.2, KI26.3.
+
+### D84 — a Thayer javításának öt kérdése (a szerkesztő, 2026-12-23)
+- **Döntések** (szó szerint):
+  1. „Igen, maradjanak”, „maradjanak”: a Thayer kb. 850 élő javítása két független forrás nélkül is marad.
+  2. „Igen, jó így”: a „[…]” magyarázata a szócikk végén egyszer: „A […] helyen a forrásszövegből kiesett egy igehely.”
+  3. „Igen, javítsuk”: a zsoltárszámok a kiadás előtt javulnak; a cikk a Károli-számot írja, mellette a Septuagintáét, a szótár szövege nem változik.
+  4. „Igen, írjátok át”: négy helyen (G0823, G1243, G1365, G1624) Szophoklész helyett Platón, *A szofista*.
+  5. „Mehet”: a zsoltárokon kívüli ószövetségi versszámok is javulnak, a Tervező feltételeivel (a hibás sorok a beírás előtt javulnak, a kétes helyeket második olvasó nézi).
+- **Érinti:** KI23.4 (#1468). A beírás a KI23.3 után.
+
+### D85 — átmeneti kötelező kapitány- és gazdacsere 500 ezer tokennél (a szerkesztő, 2026-12-23)
+- **Döntés** (szó szerint): „500 K-ra tegyünk hard limitet , ekkor mindenképpen cserész”; „ez csak átmeneti mivel csökkent a felügyeletem a gépnél”. Kapcsoló: `kemeny_csere` (`adat/kapu_modok.tsv`); a visszavétel a szerkesztő szavára. A #1478 beolvasztása: „Igen”.
+- **Automatikus átvétel** (a „Nem mehet teljesen automatikusan?” kérdése után, szó szerint: „Igen”): ha az előd leállt, az utód „ÁTVÉTEL” üzenet nélkül is átveszi; külön PR, a #1478 után.
+- **A `CLAUDE.md` „Munkamód” 10. pontja** („Mehet”): a csere mondata bekerül, a 2026-12-13-i idézet kikerül; az idézet helye az `IRANY.md` „Így dolgozunk” szakasza.
+- **Érinti:** `MUNKAMENET.md` „Lépéshatári átadás”; a F241-D42 és D45 300 ezres átadóküszöbe változatlan.
