@@ -606,7 +606,9 @@ KI_L = os.path.join(ITT, 'osz_szamozas_lapok.tsv')
 KI_A = os.path.join(ITT, 'osz_szamozas_atvaltas.tsv')
 KI_M = os.path.join(ITT, 'osz_szamozas_minta_nemzsolt.tsv')
 MAG2 = 20261224
-FOLYT_UJ = r'\s*,\s*(\d{1,3})(?![\d:])(?!\s?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű])(?:\s*[-–]\s*\d{1,3})?'
+# csak a sorszámos könyvnév („3Móz”, „1Kor”) tiltja a folytatást; a pont nélküli felsorolás („2:13, 15 Judit”) marad
+FOLYT_UJ = (r'\s*,\s*(\d{1,3})(?![\d:])(?!\s?(?:Móz|Sám|Kir|Krón|Kor|Thessz?|Tim|Pét|Ján|Makk|Macc|Sa|Ki|Ch|Co|Th|Ti|Pe|Jo)'
+            r'(?![a-záéíóöőúüű]))(?:\s*[-–]\s*\d{1,3})?')
 # kézi olvasás a nem-zsoltár mintához: {(strong, sorszam): (jo|hibas|nem_eldontheto, indok)}
 MINTA = {
     ('G1988', '5'): ('jo', 'felügyelők (LXX Jer 36 = Károli 29)'),
@@ -767,9 +769,53 @@ def szabalyok(extra):
     return ki
 
 
+PAR = re.compile(r'(?:Psa?(?:lm)?s?\.?|\d:\d+)[\s\d,:]*\(\s*(?:from\s+)?(?:Ps[a-z]*\.?\s*)?(\d[\d:, ;]*(?:Ps[a-z]*\.?\s*\d[\d:, ]*)*)>?\s*\)')
+
+
+def zarojeles(extra):
+    """A zsoltárhelyek zárójeles „második szám” sorai és a (zárójel előtti, zárójeles) párok az angol szövegben."""
+    en = {(r['strong'], r['sorszam']): r['szoveg'] for r in tabla('adat/thayer_szakaszok.tsv')}
+    cs = collections.defaultdict(list)
+    for k, x in extra.items():
+        cs[(k[0], x['sz'])].append((int(k[1]), k, x))
+    masod, parok = set(), []
+    for (strong, szk), lista in cs.items():
+        if not any(x['kb'] == 'Zsolt' for _, _, x in lista):
+            continue
+        t = en.get((strong, szk), '')
+        tk = tokenek(t)
+        spans = [m.span(1) for m in PAR.finditer(t)]
+        hasz = {}                                       # token-index -> sorkulcs
+        for _, k, x in sorted(lista):
+            i = next((i for i, u in enumerate(tk) if i not in hasz and u[:2] == x['n']), None)
+            if i is None:
+                continue
+            hasz[i] = k
+            if x['kb'] == 'Zsolt' and any(a <= tk[i][3] <= b for a, b in spans):
+                masod.add(k)
+        for a, b in spans:
+            benn = [i for i, u in enumerate(tk) if a <= u[3] <= b]
+            fej = re.match(r'\s*(\d+)\s*>?\s*$', t[a:b])
+            elott = [i for i, u in enumerate(tk) if u[3] < a]
+            m2s = [tk[i][:2] for i in benn]
+            if fej and elott:
+                m2s = [(int(fej.group(1)), tk[elott[-1]][1])]
+            if not m2s or len(elott) < len(m2s):
+                continue
+            for i, m2 in zip(elott[-len(m2s):], m2s):
+                k = hasz.get(i)
+                if k and extra[k]['kb'] == 'Zsolt':
+                    parok.append((k, extra[k]['n'], m2))
+    return masod, parok
+
+
 def atvaltas(extra):
-    sz = szabalyok(extra)
+    masod, parok = zarojeles(extra)
+    sz = szabalyok({k: x for k, x in extra.items() if k not in masod})     # a szabály a fő (nem zárójeles) számra áll
     o, ervenyes = [], {}
+    for g, d in sorted(szabalyok(extra).items()):
+        if g.startswith(('Zsolt', 'Jer')):
+            o.append(['szabaly_zarojelesekkel_egyutt:' + g, 'lxx egyezik/megkulonbozteto', '%d/%d' % tuple(d['lxx'])])
     for g in sorted(sz):
         for s in ('lxx', 'heber', 'angol'):
             e, n = sz[g][s]
@@ -789,6 +835,9 @@ def atvaltas(extra):
         elif x['vit'] == 'vitas':
             stat['ketes_vitas'] += 1
             g = next((g for g in reversed(csoportok(x)) if g in ervenyes), None)
+            if (strong, sorsz) in masod:
+                g = None
+                stat['ketes_zarojeles_masodik_szam'] += 1
             s_ = ervenyes.get(g)
             versek = x['J'].get(s_, (set(), set()))[0] if s_ else set()
             if len(versek) == 1:
@@ -815,16 +864,15 @@ def atvaltas(extra):
         o.append(['szabaly:' + g, 'elfogadva', s_])
     # kettős szám: „Psa 39:7 (Psa 40:7)” első és második tagja
     M = MODELL[0]
-    for x in extra.values():
-        m2 = x['m2']
-        J = x['J']
-        if not m2 or m2 == x['n'] or x['kb'] != 'Zsolt' or 'lxx' not in J or not J['lxx'][0]:
+    for k, n, m2 in parok:
+        J = M.jeloltek('Zsolt', n)
+        if m2 == n or 'lxx' not in J or not J['lxx'][0]:
             continue
-        J2 = M.jeloltek(x['kb'], m2)
-        elso = J['lxx'][0]
-        egy = [s for s in ('heber', 'angol') if s in J2 and J2[s][0] & elso]
-        stat['kettos_zsolt_sor'] += 1
+        J2 = M.jeloltek('Zsolt', m2)
+        egy = [s_ for s_ in ('heber', 'angol') if s_ in J2 and J2[s_][0] & J['lxx'][0]]
+        stat['kettos_zsolt_par'] += 1
         stat['kettos_masodik_egyezik|' + ('='.join(egy) or 'egyik_sem')] += 1
+    stat['zarojeles_masodik_szam_sor'] = len(masod)
     o += [['atvaltas', k, stat[k]] for k in sorted(stat)]
     return ki, o
 

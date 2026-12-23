@@ -76,6 +76,10 @@ def main():
     lp = tsv(O.KI_L)
     egyenlo('lapok_reszhalmaz', {r['id'] for r in lp} <= {'ALVIL-001', 'ANTROP-001', 'HAMART-001', 'ISTENTISZT-001'}, True)
     egyenlo('lap_korlat_van', any(r['fajta'] == 'felso_korlat' for r in lp), True)
+    # könyvszabály: a Zsolt 10–146 ketes helyei LXX szerint; a zárójeles második számra nem alkalmazzuk
+    egyenlo('szabaly_zsolt', (at['G0603:1']['uj'], at['G0603:1']['alap']), ('Zsolt 37:7', 'konyv_szabaly(Zsolt_10-146:lxx)'))
+    egyenlo('jer_nincs_szabaly', [r for r in at.values() if r['alap'].startswith('konyv_szabaly(Jer')], [])
+    egyenlo('folyt_uj_pont_nelkul', uj.match(', 15 Judit 10:9').group(1), '15')
     for h in hibak:
         print('HIBA', h)
     print('teszt_osz_szamozas: %s' % ('%d hiba' % len(hibak) if hibak else 'rendben'))

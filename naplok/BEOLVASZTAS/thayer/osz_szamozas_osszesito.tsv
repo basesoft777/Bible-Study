@@ -459,6 +459,10 @@ lap:ISTENTISZT-001	lathato_osz	10
 lap:ISTENTISZT-001	thayer_strong	1
 lap:TEREMT-001	thayer_strong	0
 lap:TEREMT-002	thayer_strong	0
+szabaly_zarojelesekkel_egyutt:Jer	lxx egyezik/megkulonbozteto	58/76
+szabaly_zarojelesekkel_egyutt:Jer_25-51	lxx egyezik/megkulonbozteto	58/72
+szabaly_zarojelesekkel_egyutt:Zsolt	lxx egyezik/megkulonbozteto	372/396
+szabaly_zarojelesekkel_egyutt:Zsolt_10-146	lxx egyezik/megkulonbozteto	340/364
 szabaly:1Kir	lxx egyezik/megkulonbozteto	12/17
 szabaly:1Kir	heber egyezik/megkulonbozteto	2/17
 szabaly:1Kir	angol egyezik/megkulonbozteto	5/17
@@ -528,36 +532,44 @@ szabaly:Náh	angol egyezik/megkulonbozteto	3/4
 szabaly:Zak	lxx egyezik/megkulonbozteto	0/1
 szabaly:Zak	heber egyezik/megkulonbozteto	0/1
 szabaly:Zak	angol egyezik/megkulonbozteto	1/1
-szabaly:Zsolt	lxx egyezik/megkulonbozteto	372/396
-szabaly:Zsolt	heber egyezik/megkulonbozteto	62/403
-szabaly:Zsolt	angol egyezik/megkulonbozteto	12/402
-szabaly:Zsolt_10-146	lxx egyezik/megkulonbozteto	340/364
-szabaly:Zsolt_10-146	heber egyezik/megkulonbozteto	31/371
-szabaly:Zsolt_10-146	angol egyezik/megkulonbozteto	12/370
+szabaly:Zsolt	lxx egyezik/megkulonbozteto	342/347
+szabaly:Zsolt	heber egyezik/megkulonbozteto	30/347
+szabaly:Zsolt	angol egyezik/megkulonbozteto	3/347
+szabaly:Zsolt_10-146	lxx egyezik/megkulonbozteto	316/321
+szabaly:Zsolt_10-146	heber egyezik/megkulonbozteto	5/321
+szabaly:Zsolt_10-146	angol egyezik/megkulonbozteto	3/321
 szabaly:Ézs	lxx egyezik/megkulonbozteto	2/5
 szabaly:Ézs	heber egyezik/megkulonbozteto	2/5
 szabaly:Ézs	angol egyezik/megkulonbozteto	3/5
-atvaltas	ketes_marad	197
+szabaly:Zsolt	elfogadva	lxx
+szabaly:Zsolt_10-146	elfogadva	lxx
+atvaltas	ketes_marad	127
+atvaltas	ketes_marad_szabalyos_csoportban	5
+atvaltas	ketes_szaballyal_eldontve	70
+atvaltas	ketes_szaballyal_valtozik	66
 atvaltas	ketes_vitas	197
-atvaltas	kettos_masodik_egyezik|egyik_sem	11
-atvaltas	kettos_masodik_egyezik|heber	7
-atvaltas	kettos_masodik_egyezik|heber=angol	1
-atvaltas	kettos_zsolt_sor	19
-atvaltas	olvaso_nyitott192_marad	192
-atvaltas	valtozik_mai_ures	8
-atvaltas	valtozik_osszes	485
+atvaltas	ketes_zarojeles_masodik_szam	7
+atvaltas	kettos_masodik_egyezik|egyik_sem	4
+atvaltas	kettos_masodik_egyezik|heber	20
+atvaltas	kettos_masodik_egyezik|heber=angol	8
+atvaltas	kettos_zsolt_par	32
+atvaltas	olvaso_nyitott192_eldontve	69
+atvaltas	olvaso_nyitott192_marad	123
+atvaltas	valtozik_mai_ures	9
+atvaltas	valtozik_osszes	551
 atvaltas	valtozik_rend|angol	12
 atvaltas	valtozik_rend|heber=lxx	8
 atvaltas	valtozik_rend|heber=lxx=angol	42
-atvaltas	valtozik_rend|lxx	422
+atvaltas	valtozik_rend|lxx	488
 atvaltas	valtozik_rend|lxx=angol	1
+atvaltas	zarojeles_masodik_szam_sor	66
 minta_nemzsolt	alaphalmaz_biztos_teves	136
 minta_nemzsolt	jo	40
-th_folyt:teljes_hu	elnyelt_javitva	556
+th_folyt:teljes_hu	elnyelt_javitva	555
 th_folyt:teljes_hu	elnyelt_ma	556
-th_folyt:teljes_hu	hamis_token_javitas_utan	0
+th_folyt:teljes_hu	hamis_token_javitas_utan	2
 th_folyt:teljes_hu	hamis_token_ma	600
-th_folyt:teljes_hu	valodi_elveszik	7
+th_folyt:teljes_hu	valodi_elveszik	0
 th_folyt:osz	olvaso_elnyelt_hivatkozas	147 -> 0
 th_folyt:osz	olvaso_nincs_link	159 -> 12
 th_folyt:osz	olvaso_hamis_folytatas_link	25 -> 0
