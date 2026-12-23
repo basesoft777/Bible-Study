@@ -11,6 +11,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import unittest
 
 if hasattr(sys.stdout, 'reconfigure'):
@@ -131,9 +132,53 @@ class Szabaly(unittest.TestCase):
         with self.assertRaises(B.BesorolasHiba):
             egy(harom(), alakok=())
 
-    def test_osszetett_szolista_bukik(self):
-        with self.assertRaises(B.BesorolasHiba):
-            B.besorol('X-001', {'H0001'}, {'hív∧név'}, {}, set(), {}, harom())
+    def test_versben_allo_motivumszo_elol(self):
+        ad = harom()
+        ad.parindex[('romlás', 'H0001')] |= {'Jób 1:4', 'Jób 1:5'}  # ugyanezzel a szóval fordított motívumszó
+        ad.tok['Jób 1:1'] = {'H0002', 'H0009'}                       # a versben egy másik motívumszó áll
+        r = egy(ad, strongok=('H0001', 'H0009'), gerinc=True)
+        self.assertEqual((r['motivum_szavai'], r['motivum_szavai_alap']), ('H0009; H0001', 'a_versben+azonos_szo'))
+        r = egy(ad, strongok=('H0009',), gerinc=True)
+        self.assertEqual((r['motivum_szavai'], r['motivum_szavai_alap']), ('H0009', 'a_versben'))
+        ad.tok['Jób 1:1'] = {'H0002'}
+        r = egy(ad, strongok=('H0001', 'H0009'))
+        self.assertEqual((r['motivum_szavai'], r['motivum_szavai_alap']), ('H0001', 'azonos_szo'))
+
+
+class OsszetettHalo(unittest.TestCase):
+    """Az „A∧B” feltételű háló kimondott okkal bukik, nem kivétel-nyommal."""
+
+    def test_besorol(self):
+        with self.assertRaisesRegex(B.BesorolasHiba, r'összetett feltételű.*hív∧név.*A∧B'):
+            B.besorol('X-001', {'H0001'}, {'segítségül', 'hív∧név'}, {}, set(), {}, harom())
+
+    def test_ures_szolista(self):
+        with self.assertRaisesRegex(B.BesorolasHiba, 'üres'):
+            B.szolista_ellenoriz(set())
+
+    def test_meglevo_meresek(self):
+        for nev in ('F123_teljesseg_ISTENTISZT-001.tsv', 'F194_teljesseg_ISTENTISZT-001.tsv'):
+            with self.assertRaisesRegex(B.BesorolasHiba, 'összetett feltételű'):
+                B.meres_beolvas(os.path.join(NAPLO, nev))
+
+    def test_mas_alaku_tabla(self):
+        with tempfile.TemporaryDirectory() as d:
+            ut = os.path.join(d, 'm.tsv')
+            with open(ut, 'w', encoding='utf-8') as f:
+                f.write('halo\tigehely\tallapot\tkifejezes_a_versben\treszlet\tproveniencia\n'
+                        'karoli\tJób 1:1\tE\tnem\tromlás\tszotari_alak=romlás | n=1\n')
+            with self.assertRaisesRegex(B.BesorolasHiba, 'hiányzó oszlop: gerinc_a_versben'):
+                B.meres_beolvas(ut)
+
+    def test_parancssor(self):
+        for p in (['karoli_halo/besorolo.py', 'ISTENTISZT-001', '--meres',
+                   os.path.join(NAPLO, 'F123_teljesseg_ISTENTISZT-001.tsv')],
+                  ['teljesseg_meres.py', 'ISTENTISZT-001', '--karoli-szavak', 'segítségül,hív∧név']):
+            r = subprocess.run([sys.executable, os.path.join(B.GYOKER, 'eszkozok', p[0])] + p[1:], capture_output=True)
+            hiba = r.stderr.decode('utf-8')
+            self.assertEqual(r.returncode, 1, p[0])
+            self.assertIn('BUKÁS: összetett feltételű Károli-háló', hiba)
+            self.assertNotIn('Traceback', hiba)
 
 
 class Elofordulas(unittest.TestCase):
@@ -192,11 +237,54 @@ class Elszamolas(unittest.TestCase):
     def test_szabad_szoveg_lexema_helyett(self):
         self.bukik('igazolás nélkül', [dict(self.sorok[0], lexema='bizonytalan')] + self.sorok[1:])
 
+
+class Ujraszamolas(unittest.TestCase):
+    """Az --ellenoriz a szabályt a mérésből újraszámolja: a kézzel átírt mező bukik."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.ad, cls.meres = B.Adat(), meres_ut('TEREMT-001')
+        cls.er, cls.strongok, cls.lemmak = B.meresbol('TEREMT-001', cls.meres, cls.ad)
+
+    def hibak(self, atir=None, meres=None):
+        """Friss kimenet, benne egy átírt sor: atir = (igehely, {mező: érték})."""
+        sorok = [dict(r, **atir[1]) if atir and r['igehely'] == atir[0] else r for r in self.er['besorolas']]
+        with tempfile.TemporaryDirectory() as d:
+            B.ir(dict(self.er, besorolas=sorok), os.path.join(d, 'x'), 'TEREMT-001', self.strongok, self.lemmak, 'ts')
+            return B.ellenoriz_fajl(os.path.join(d, 'x_besorolas.tsv'), meres or self.meres, self.ad)
+
+    def test_friss_kimenet_jo(self):
+        self.assertEqual(self.hibak(), [])
+
+    def test_atirt_lexema(self):
+        h = self.hibak(('Ez 26:20', {'lexema': 'H9999'}))
+        self.assertEqual(h, ['eltér az újraszámolttól: Ez 26:20, lexema: „H9999” helyett „H8482”'])
+
+    def test_atirt_csoport(self):
+        h = self.hibak(('Ez 26:20', {'csoport': 'rokon'}))
+        self.assertEqual(h, ['eltér az újraszámolttól: Ez 26:20, csoport: „rokon” helyett „mas_lexema”'])
+
+    def test_minden_mezo_atirasa_bukik(self):
+        for k in B.FEJ:
+            self.assertTrue(self.hibak(('Ez 26:20', {k: 'x'})), k)
+
+    def test_mas_meres(self):
+        self.assertTrue(self.hibak(meres=meres_ut('ALVIL-001')))
+
+    def test_idegen_fejlec(self):
+        self.assertIn('fejléce', B.ellenoriz_fajl(self.meres, self.meres, self.ad)[0])
+
     def test_parancssor(self):
-        e = [sys.executable, os.path.join(B.ITT, 'besorolo.py'), '--ellenoriz',
-             os.path.join(NAPLO, 'KAROLI_HALO_meres', 'TEREMT-001_besorolas.tsv'), '--meres']
-        self.assertEqual(subprocess.run(e + [meres_ut('TEREMT-001')], capture_output=True).returncode, 0)
-        self.assertEqual(subprocess.run(e + [meres_ut('ALVIL-001')], capture_output=True).returncode, 1)
+        with tempfile.TemporaryDirectory() as d:
+            B.ir(self.er, os.path.join(d, 'x'), 'TEREMT-001', self.strongok, self.lemmak, 'ts')
+            ut = os.path.join(d, 'x_besorolas.tsv')
+            e = [sys.executable, os.path.join(B.ITT, 'besorolo.py'), '--ellenoriz', ut, '--meres', self.meres]
+            self.assertEqual(subprocess.run(e, capture_output=True).returncode, 0)
+            with open(ut, encoding='utf-8') as f:
+                s = f.read()
+            with open(ut, 'w', encoding='utf-8', newline='\n') as f:
+                f.write(s.replace('\tH8482\t', '\tH9999\t', 1))
+            self.assertEqual(subprocess.run(e, capture_output=True).returncode, 1)
 
 
 class Naplo(unittest.TestCase):
@@ -248,6 +336,25 @@ class Probahelyek(unittest.TestCase):
     def test_motivum_szavai_nevvel(self):
         for k, r in self.s.items():
             self.assertRegex(r['motivum_szavai'], r'^\S+ \([^)]+\) [HG]\d{4}', k)
+
+    def test_versben_allo_motivumszo_a_mezo_elen(self):
+        """Ha a motívum Strongja a versben áll, a mező élén áll (saját TAHOT/TAGNT-olvasás)."""
+        tok = collections.defaultdict(set)
+        for nev in ('TAHOT_kivonat.tsv', 'TAGNT_kivonat.tsv'):
+            for v, s in B.oszlopok(os.path.join(B.GYOKER, 'konkordancia', nev), 'Igehely', 'Strong-szám'):
+                tok[v].add(s)
+        db = 0
+        for m in ('HAMART-001', 'TEREMT-001', 'ALVIL-001'):
+            strongok = B.meres_beolvas(meres_ut(m))[0]
+            for r in self.er[m]['besorolas']:
+                itt = tok[r['igehely']] & strongok
+                mezo = re.findall(r'[HG]\d{4}', r['motivum_szavai'])
+                self.assertEqual(set(mezo[:len(itt)]), itt, (m, r['igehely'], mezo))
+                db += r['csoport'] == 'motivumszo'
+                self.assertTrue(itt or r['csoport'] != 'motivumszo', r['igehely'])
+        self.assertEqual(db, 256)
+        for v, s in (('2Kor 4:16', 'G1311'), ('1Sám 24:10', 'H7451'), ('3Móz 4:3', 'H2403')):
+            self.assertIn(s, self.s[('HAMART-001', v)]['motivum_szavai'], v)
 
     def test_ki2218_ellentmondo_helyek(self):
         """A KI22.18 saját 14 HAMART- és 7 TEREMT-helye: a javasolt lexéma, vagy lexéma nélkül."""
@@ -307,7 +414,7 @@ class F172(unittest.TestCase):
                 self.assertLessEqual(x[5], 0.02, x)
 
 
-OSZTALYOK = ('Szabaly', 'Elofordulas', 'Elszamolas', 'Naplo', 'Probahelyek', 'F172')
+OSZTALYOK = ('Szabaly', 'OsszetettHalo', 'Elofordulas', 'Elszamolas', 'Ujraszamolas', 'Naplo', 'Probahelyek', 'F172')
 
 
 def parhuzamos():

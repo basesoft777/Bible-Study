@@ -159,7 +159,8 @@ class Adat:
         return '%s (%s) %s' % (l, KSZ.kiejtes(l), s) if l else s
 
     def nevek(self, strongok):
-        return '; '.join(self.nev(s) for s in sorted(strongok))
+        """Halmaz: Strong-szám szerint rendezve; lista: a kapott sorrendben."""
+        return '; '.join(self.nev(s) for s in (strongok if isinstance(strongok, list) else sorted(strongok)))
 
 
 def tovek(lemma):
@@ -235,10 +236,16 @@ class Motivum:
         self.forditott = set().union(*self.szo_strong.values()) if self.szo_strong else set()
 
     def idetartozo(self, vers, elof, rokon=()):
-        """(Strongok, alap): a motívum szavai, amelyeket a Károli ugyanezzel a szóval ad vissza; ha ilyen a vers
-        nyelvén nincs, a rokon jelentésűek, majd a szólista többi szavával fordítottak; végül a másik nyelvé."""
+        """(Strongok, alap): a motívum idetartozó szavai. Elöl a versben ténylegesen álló motívumszavak, utánuk a vers
+        nyelvén azok, amelyeket a Károli ugyanezzel a szóval ad vissza. Ha a versben egy sem áll: az azonos szóval
+        fordítottak; ha ilyen a vers nyelvén nincs, a rokon jelentésűek, majd a szólista többi szavával fordítottak;
+        végül a másik nyelvé."""
         nyelv = 'G' if any(s.startswith('G') for s in self.ad.tok.get(vers, ())) else 'H'
         azonos = set().union(*[self.szo_strong.get(self.ad.to(a), set()) for a, _ in elof]) if elof else set()
+        itt = self.strongok & set(self.ad.tok.get(vers, ()))
+        if itt:
+            tobbi = {s for s in azonos - itt if s.startswith(nyelv)}
+            return sorted(itt) + sorted(tobbi), 'a_versben' + ('+azonos_szo' if tobbi else '')
         for halmaz, alap in ((azonos, 'azonos_szo'), (rokon, 'rokon'), (self.forditott, 'szolista')):
             x = {s for s in halmaz if s.startswith(nyelv)}
             if x:
@@ -316,6 +323,27 @@ def ellenoriz(sorok, talalatok):
     return hibak
 
 
+def ujraszamolt_elteresek(sorok, frissek):
+    """Hibalista: a kész sorok minden mezője egyezik-e a szabály mostani, a mérésből újraszámolt eredményével."""
+    friss = {r['igehely']: r for r in frissek}
+    return ['eltér az újraszámolttól: %s, %s: „%s” helyett „%s”' % (r['igehely'], k, r.get(k), friss[r['igehely']][k])
+            for r in sorok if r['igehely'] in friss for k in FEJ if r.get(k) != friss[r['igehely']][k]]
+
+
+def ellenoriz_fajl(ut, meres, ad=None):
+    """Kész besorolás-TSV ellenőrzése: elszámolás, majd a szabály teljes újraszámolása a mérésből."""
+    with open(ut, encoding='utf-8') as f:
+        fej = next((s.rstrip('\r\n').split('\t') for s in f if not s.startswith('#')), [])
+    if fej != FEJ:
+        return ['a fájl fejléce nem a besorolóé: %s' % ut]
+    sorok = TM.olvas(ut)
+    hibak = ellenoriz(sorok, meres_beolvas(meres)[2])
+    azonositok = sorted({r['id'] for r in sorok})
+    if len(azonositok) != 1:
+        return hibak + ['nem egy motívum sorai: %s' % (azonositok or '(üres)')]
+    return hibak + ujraszamolt_elteresek(sorok, meresbol(azonositok[0], meres, ad)[0]['besorolas'])
+
+
 def rokon_lista(ad, mid, sorok):
     """Az olvasásra menő lista, lexémánként; elöl a szűk közös domén (domen_lexemaszam: hány lexéma áll benne)."""
     def szuk(x):
@@ -367,10 +395,20 @@ def ismert_helyek(e_versek, j_versek):
     return ki
 
 
+def szolista_ellenoriz(lemmak):
+    """BesorolasHiba, ha a szólista üres vagy nem egyszerű szavakból áll."""
+    osszetett = sorted(x for x in lemmak if '∧' in x)
+    if osszetett:
+        raise BesorolasHiba('összetett feltételű Károli-háló („%s”): a találat feltétele két szó együttállása (A∧B), a '
+                            'besoroló csak egyszavas szólistát kezel' % '”, „'.join(osszetett))
+    rossz = sorted(x for x in lemmak if not re.match(r'^[^\W\d_]+$', x))
+    if rossz or not lemmak:
+        raise BesorolasHiba('a szólista üres vagy nem egyszerű szavakból áll: %s' % (rossz or '(üres)'))
+
+
 def besorol(mid, strongok, lemmak, talalatok, halok_versei, ismert, ad=None):
     """talalatok: {vers: (szóalakok, állapot, gerinc_a_versben)}. → a négy lista (dict); hibánál BesorolasHiba."""
-    if not lemmak or any(not re.match(r'^[^\W\d_]+$', x) for x in lemmak):
-        raise BesorolasHiba('a szólista üres vagy nem egyszerű szavakból áll: %s' % sorted(lemmak))
+    szolista_ellenoriz(lemmak)
     ad = ad or Adat()
     mot = Motivum(ad, strongok, lemmak)
     sorok = [besorol_vers(ad, mot, mid, v, *talalatok[v]) for v in sorted(talalatok, key=TM.kulcs)]
@@ -413,13 +451,19 @@ def osszegzes(eredmeny):
 
 
 def meres_beolvas(ut):
-    """A teljesseg_meres.py TSV-je → (strongok, lemmak, talalatok, minden háló versei)."""
+    """A teljesseg_meres.py TSV-je → (strongok, lemmak, talalatok, minden háló versei). BesorolasHiba, ha a mérés
+    Károli-hálója összetett feltételű, vagy a tábla nem a közös mérő alakja."""
     sorok = TM.olvas(ut)
     pk = next((r['proveniencia'] for r in sorok if r['halo'] == 'karoli'), '')
     ps = next((r['proveniencia'] for r in sorok if r['halo'] == 'strong'), '')
     m, k = re.search(r'\bstrong=([^ |]+)', ps), re.search(r'szotari_alak=([^|]+?) \|', pk)
     strongok = set(m.group(1).split('+')) if m else set()
     lemmak = set(k.group(1).split('+')) if k else set()
+    szolista_ellenoriz(lemmak)
+    hianyzik = [o for o in ('igehely', 'allapot', 'gerinc_a_versben', 'reszlet') if o not in sorok[0]]
+    if hianyzik:
+        raise BesorolasHiba('a mérés nem a teljesseg_meres.py táblája, hiányzó oszlop: %s (%s)' % (
+            ', '.join(hianyzik), ut))
     talalatok = {}
     for r in sorok:
         if r['halo'] == 'karoli':
@@ -443,10 +487,13 @@ def main():
     ap.add_argument('id', nargs='?')
     ap.add_argument('--meres', required=True, help='a teljesseg_meres.py TSV-kimenete')
     ap.add_argument('--ki', default='', help='kimeneti előtag; nélküle csak összegzés')
-    ap.add_argument('--ellenoriz', default='', help='kész besorolás-TSV ellenőrzése a mérés találataira')
+    ap.add_argument('--ellenoriz', default='', help='kész besorolás-TSV ellenőrzése: elszámolás és a szabály újraszámolása a mérésből')
     a = ap.parse_args()
     if a.ellenoriz:
-        hibak = ellenoriz(TM.olvas(a.ellenoriz), meres_beolvas(a.meres)[2])
+        try:
+            hibak = ellenoriz_fajl(a.ellenoriz, a.meres)
+        except BesorolasHiba as h:
+            sys.exit('BUKÁS: %s' % h)
         print('\n'.join(hibak) or 'rendben')
         sys.exit(1 if hibak else 0)
     if not a.id:

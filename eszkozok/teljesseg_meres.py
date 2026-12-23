@@ -240,10 +240,16 @@ def kulcs(vers):
         return ('~', 0, 0)
 
 
-def karoli_besorolas(mid, strongok, lemmak, halok, e_versek, j_versek, ki, ad=None):
-    """A Károli-háló találatai a közös besorolóval; a négy lista a <ki>_karoli_*.tsv fájlokba. → összegző sor."""
+def besorolo():
+    """A közös Károli-besoroló modulja (késleltetve, mert az is ezt a modult olvassa)."""
     sys.path.insert(0, os.path.join(GYOKER, 'eszkozok', 'karoli_halo'))
     import besorolo as B
+    return B
+
+
+def karoli_besorolas(mid, strongok, lemmak, halok, e_versek, j_versek, ki, ad=None):
+    """A Károli-háló találatai a közös besorolóval; a négy lista a <ki>_karoli_*.tsv fájlokba. → összegző sor."""
+    B = besorolo()
     talalatok = {v: (alakok, allapot(v, e_versek, j_versek), v in halok['strong'])
                  for v, alakok in halok['karoli'].items()}
     eredmeny = B.besorol(mid, strongok, lemmak, talalatok, set().union(*[set(t) for t in halok.values()]),
@@ -278,6 +284,11 @@ def main():
     print('# a karoli_szo-mezők szótári alakjai (sor/alak): ' + ', '.join(
         '%s %d' % (k, v) for k, v in jelolt_alakok.most_common()))
     lemmak = {x.strip() for x in a.karoli_szavak.split(',') if x.strip()}
+    if lemmak:  # a mérés előtt: a nem besorolható szólista ne adjon félkész kimenetet
+        try:
+            besorolo().szolista_ellenoriz(lemmak)
+        except besorolo().BesorolasHiba as h:
+            sys.exit('BUKÁS: %s' % h)
 
     halok = {}
     vs = {}

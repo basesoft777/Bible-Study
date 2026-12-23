@@ -1,19 +1,19 @@
 # GENERÁLT: eszkozok/karoli_halo/besorolo.py TEREMT-001 — kézzel nem szerkesztendő; háttérréteg, nem motívum-igazolás (D74)
-# scope=TEREMT-001 Károli-szó háló: fenékig+mély+mélység+mélységes+örvény | forras=Karoli_1908.tsv, TAHOT/TAGNT_kivonat.tsv, adat/karoli_strong/parok_*.tsv (modell-kimenet), adat/szoto/karoli_szotari_alak.tsv, glosszak_heber_hu.tsv, forditasok.tsv, SDBH/SDGNT_domenek.tsv (CC BY-SA 4.0, © United Bible Societies; konkordancia/SDBH_SDGNT_README.md) | strong=G0012+H8415 | n=136 | ts=2026-12-23T09:42Z
+# scope=TEREMT-001 Károli-szó háló: fenékig+mély+mélység+mélységes+örvény | forras=Karoli_1908.tsv, TAHOT/TAGNT_kivonat.tsv, adat/karoli_strong/parok_*.tsv (modell-kimenet), adat/szoto/karoli_szotari_alak.tsv, glosszak_heber_hu.tsv, forditasok.tsv, SDBH/SDGNT_domenek.tsv (CC BY-SA 4.0, © United Bible Societies; konkordancia/SDBH_SDGNT_README.md) | strong=G0012+H8415 | n=136 | ts=2026-12-23T10:12Z
 id	igehely	allapot	csoport	karoli_szavak	lexema	lexema_nev	feltetel	bizonyitek	parositott_strong	rokon_ezzel	motivum_szavai	motivum_szavai_alap	ok
 TEREMT-001	1Kir 4:29	ELTÉRÉS	lexema_nelkul	mély	lexéma nélkül				H7341		תְּהוֹם (tehóm) H8415	azonos_szo	„mély” → H7341: sem két másik vers, sem szótári jelentés nem igazolja
 TEREMT-001	1Kor 2:10	ELTÉRÉS	rokon	mélységeit	G0899	βάθος (bathosz) G0899	b	G0899 magyar jelentése: „mélység” (forditasok.tsv TBESG)	G0899	G0899: G0012 [001003]	ἄβυσσος (abüsszosz) G0012	azonos_szo	
-TEREMT-001	1Móz 1:2	E	motivumszo	mélység	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 7:11, 1Móz 8:2)	H8415		תְּהוֹם (tehóm) H8415	azonos_szo	
+TEREMT-001	1Móz 1:2	E	motivumszo	mélység	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 7:11, 1Móz 8:2)	H8415		תְּהוֹם (tehóm) H8415	a_versben	
 TEREMT-001	1Móz 2:21	ELTÉRÉS	mas_lexema	mély	H8639	תַּרְדֵּמָה (tardémá) H8639	a	„mély” → H8639 még 5 versben (1Móz 15:12, 1Sám 26:12)	H8639		תְּהוֹם (tehóm) H8415	azonos_szo	
-TEREMT-001	1Móz 7:11	E	motivumszo	mélység	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 8:2)	H8415		תְּהוֹם (tehóm) H8415	azonos_szo	
-TEREMT-001	1Móz 8:2	E	motivumszo	mélység	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	azonos_szo	
+TEREMT-001	1Móz 7:11	E	motivumszo	mélység	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 8:2)	H8415		תְּהוֹם (tehóm) H8415	a_versben	
+TEREMT-001	1Móz 8:2	E	motivumszo	mélység	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	a_versben	
 TEREMT-001	1Móz 15:12	ELTÉRÉS	mas_lexema	mély	H8639	תַּרְדֵּמָה (tardémá) H8639	a	„mély” → H8639 még 5 versben (1Móz 2:21, 1Sám 26:12)	H8639		תְּהוֹם (tehóm) H8415	azonos_szo	
-TEREMT-001	1Móz 49:25	E	motivumszo	mélység	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	azonos_szo	
+TEREMT-001	1Móz 49:25	E	motivumszo	mélység	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	a_versben	
 TEREMT-001	1Sám 17:49	ELTÉRÉS	lexema_nelkul	mélyede	lexéma nélkül				H2883		תְּהוֹם (tehóm) H8415	szolista	„mélyede” → H2883: sem két másik vers, sem szótári jelentés nem igazolja
 TEREMT-001	1Sám 26:12	ELTÉRÉS	mas_lexema	mély	H8639	תַּרְדֵּמָה (tardémá) H8639	a	„mély” → H8639 még 5 versben (1Móz 2:21, 1Móz 15:12)	H8639		תְּהוֹם (tehóm) H8415	azonos_szo	
 TEREMT-001	2Kor 11:25	ELTÉRÉS	mas_lexema	mélységben	G1037	βυθός (büthosz) G1037	b	G1037 magyar jelentése: „mélység” (forditasok.tsv TBESG)	G1037		ἄβυσσος (abüsszosz) G0012	azonos_szo	
-TEREMT-001	2Móz 15:5	E	motivumszo	mélységbe	H4688	מְצוֹלָה (mecólá) H4688	a	„mélység” → H4688 még 5 versben (Jón 2:4, Mik 7:19)	H4688		תְּהוֹם (tehóm) H8415	azonos_szo	
-TEREMT-001	2Móz 15:8	E	motivumszo	mélységes	H8415	תְּהוֹם (tehóm) H8415	a	„mélységes” → H8415 még 2 versben (5Móz 33:13, Zsolt 78:15)	H8415		תְּהוֹם (tehóm) H8415	azonos_szo	
+TEREMT-001	2Móz 15:5	E	motivumszo	mélységbe	H4688	מְצוֹלָה (mecólá) H4688	a	„mélység” → H4688 még 5 versben (Jón 2:4, Mik 7:19)	H4688		תְּהוֹם (tehóm) H8415	a_versben	
+TEREMT-001	2Móz 15:8	E	motivumszo	mélységes	H8415	תְּהוֹם (tehóm) H8415	a	„mélységes” → H8415 még 2 versben (5Móz 33:13, Zsolt 78:15)	H8415		תְּהוֹם (tehóm) H8415	a_versben	
 TEREMT-001	2Pét 2:4	J:elutasítva	rokon	mélységbe	lexéma nélkül				G5020	G5020: G0012 [001003]	ἄβυσσος (abüsszosz) G0012	azonos_szo	„mélységbe” → G5020: sem két másik vers, sem szótári jelentés nem igazolja
 TEREMT-001	2Sám 22:16	ELTÉRÉS	rokon	örvényei	lexéma nélkül				H0650	H0650: H8415 [001002005]	תְּהוֹם (tehóm) H8415	rokon	„örvényei” → H0650: sem két másik vers, sem szótári jelentés nem igazolja
 TEREMT-001	2Sám 22:17	ELTÉRÉS	lexema_nelkul	mélységes	lexéma nélkül				H7227		תְּהוֹם (tehóm) H8415	azonos_szo	„mélységes” → H7227: sem két másik vers, sem szótári jelentés nem igazolja
@@ -25,8 +25,8 @@ TEREMT-001	3Móz 13:30	ELTÉRÉS	mas_lexema	mélyebben	H6013	עָמֹק (ámók)
 TEREMT-001	3Móz 13:31	ELTÉRÉS	mas_lexema	mélyebben	H6013	עָמֹק (ámók) H6013	a	„mélyebben” → H6013 még 5 versben (3Móz 13:3, 3Móz 13:4)	H6013		תְּהוֹם (tehóm) H8415	szolista	
 TEREMT-001	3Móz 13:32	ELTÉRÉS	lexema_nelkul	mélyebbé	lexéma nélkül				H6013		תְּהוֹם (tehóm) H8415	szolista	„mélyebbé” → H6013: sem két másik vers, sem szótári jelentés nem igazolja
 TEREMT-001	3Móz 13:34	ELTÉRÉS	mas_lexema	mélyebben	H6013	עָמֹק (ámók) H6013	a	„mélyebben” → H6013 még 5 versben (3Móz 13:3, 3Móz 13:4)	H6013		תְּהוֹם (tehóm) H8415	szolista	
-TEREMT-001	5Móz 8:7	E	motivumszo	mély	H8415	תְּהוֹם (tehóm) H8415	a	„mély” → H8415 még 3 versben (Jób 38:30, Jón 2:6)	H8415		תְּהוֹם (tehóm) H8415	azonos_szo	
-TEREMT-001	5Móz 33:13	E	motivumszo	mélységes	H8415	תְּהוֹם (tehóm) H8415	a	„mélységes” → H8415 még 2 versben (2Móz 15:8, Zsolt 78:15)	H8415		תְּהוֹם (tehóm) H8415	azonos_szo	
+TEREMT-001	5Móz 8:7	E	motivumszo	mély	H8415	תְּהוֹם (tehóm) H8415	a	„mély” → H8415 még 3 versben (Jób 38:30, Jón 2:6)	H8415		תְּהוֹם (tehóm) H8415	a_versben	
+TEREMT-001	5Móz 33:13	E	motivumszo	mélységes	H8415	תְּהוֹם (tehóm) H8415	a	„mélységes” → H8415 még 2 versben (2Móz 15:8, Zsolt 78:15)	H8415		תְּהוֹם (tehóm) H8415	a_versben	
 TEREMT-001	ApCsel 20:9	ELTÉRÉS	mas_lexema	mély	G0901	βαθύς (bathüsz) G0901	b	G0901 magyar jelentése: „mély” (forditasok.tsv TBESG)	G0901		ἄβυσσος (abüsszosz) G0012	szolista	
 TEREMT-001	Bír 4:21	ELTÉRÉS	mas_lexema	mélyen	H7290	רָדַם (rádam) H7290	b	H7290 magyar jelentése: „mélyen aludni; elájulni” (glosszak_heber_hu.tsv)	H7290		תְּהוֹם (tehóm) H8415	azonos_szo	
 TEREMT-001	Dán 2:22	ELTÉRÉS	mas_lexema	mély	H5994	עֲמִיק (amík) H5994	b	H5994 magyar jelentése: „mély” (glosszak_heber_hu.tsv)	H5994		תְּהוֹם (tehóm) H8415	azonos_szo	
@@ -34,13 +34,13 @@ TEREMT-001	Ef 3:18	ELTÉRÉS	lexema_nelkul	mélysége	lexéma nélkül				G5311	
 TEREMT-001	Ez 6:3	ELTÉRÉS	rokon	mélységeknek	H0650	אָפִיק (áfík) H0650	a	„mélység” → H0650 még 6 versben (Ez 31:12, Ez 32:6)	H0650	H0650: H8415 [001002005]	תְּהוֹם (tehóm) H8415	azonos_szo	
 TEREMT-001	Ez 23:32	ELTÉRÉS	mas_lexema	mély	H6013	עָמֹק (ámók) H6013	a	„mély” → H6013 még 4 versben (Péld 18:4, Péld 20:5)	H6013		תְּהוֹם (tehóm) H8415	azonos_szo	
 TEREMT-001	Ez 23:34	ELTÉRÉS	lexema_nelkul	fenékig	lexéma nélkül				H4680		תְּהוֹם (tehóm) H8415	szolista	„fenékig” → H4680: sem két másik vers, sem szótári jelentés nem igazolja
-TEREMT-001	Ez 26:19	E	motivumszo	mélység	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	azonos_szo	
+TEREMT-001	Ez 26:19	E	motivumszo	mélység	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	a_versben	
 TEREMT-001	Ez 26:20	ELTÉRÉS	mas_lexema	mélységek	H8482	תַּחְתִּי (tachtí) H8482	a	„mélység” → H8482 még 7 versben (Ez 31:14, Ez 31:16)	H8482		תְּהוֹם (tehóm) H8415	azonos_szo	
 TEREMT-001	Ez 27:34	ELTÉRÉS	mas_lexema	mélységébe	H4615	מַעֲמַקִּים (maamakkím) H4615	b	H4615 magyar jelentése: „mélységek” (glosszak_heber_hu.tsv)	H4615		תְּהוֹם (tehóm) H8415	azonos_szo	
-TEREMT-001	Ez 31:4	E	motivumszo	mélység	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	azonos_szo	
+TEREMT-001	Ez 31:4	E	motivumszo	mélység	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	a_versben	
 TEREMT-001	Ez 31:12	ELTÉRÉS	rokon	mélységében	H0650	אָפִיק (áfík) H0650	a	„mélység” → H0650 még 6 versben (Ez 6:3, Ez 32:6)	H0650	H0650: H8415 [001002005]	תְּהוֹם (tehóm) H8415	azonos_szo	
 TEREMT-001	Ez 31:14	ELTÉRÉS	mas_lexema	mélység	H8482	תַּחְתִּי (tachtí) H8482	a	„mélység” → H8482 még 7 versben (Ez 26:20, Ez 31:16)	H8482		תְּהוֹם (tehóm) H8415	azonos_szo	
-TEREMT-001	Ez 31:15	E	motivumszo	mélység	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	azonos_szo	
+TEREMT-001	Ez 31:15	E	motivumszo	mélység	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	a_versben	
 TEREMT-001	Ez 31:16	ELTÉRÉS	mas_lexema	mélység	H8482	תַּחְתִּי (tachtí) H8482	a	„mélység” → H8482 még 7 versben (Ez 26:20, Ez 31:14)	H8482		תְּהוֹם (tehóm) H8415	azonos_szo	
 TEREMT-001	Ez 31:18	ELTÉRÉS	mas_lexema	mélység	H8482	תַּחְתִּי (tachtí) H8482	a	„mélység” → H8482 még 7 versben (Ez 26:20, Ez 31:14)	H8482		תְּהוֹם (tehóm) H8415	azonos_szo	
 TEREMT-001	Ez 32:6	ELTÉRÉS	rokon	mélységek	H0650	אָפִיק (áfík) H0650	a	„mélység” → H0650 még 6 versben (Ez 6:3, Ez 31:12)	H0650	H0650: H8415 [001002005]	תְּהוֹם (tehóm) H8415	azonos_szo	
@@ -52,13 +52,13 @@ TEREMT-001	Ez 36:4	ELTÉRÉS	rokon	mélységeknek	H0650	אָפִיק (áfík) H0
 TEREMT-001	Ez 36:6	ELTÉRÉS	rokon	mélységeknek	H0650	אָפִיק (áfík) H0650	a	„mélység” → H0650 még 6 versben (Ez 6:3, Ez 31:12)	H0650	H0650: H8415 [001002005]	תְּהוֹם (tehóm) H8415	azonos_szo	
 TEREMT-001	Hós 9:9	ELTÉRÉS	mas_lexema	Mélyen	H6009	עָמֹק (ámók) H6009	a	„mély” → H6009 még 3 versben (Jer 49:8, Jer 49:30)	H6009		תְּהוֹם (tehóm) H8415	azonos_szo	
 TEREMT-001	Jel 2:24	ELTÉRÉS	lexema_nelkul	mélységeit	lexéma nélkül						ἄβυσσος (abüsszosz) G0012	azonos_szo	nem minden előforduláshoz van párosítás
-TEREMT-001	Jel 9:1	E	motivumszo	mélység	G0012	ἄβυσσος (abüsszosz) G0012	a	„mélység” → G0012 még 8 versben (Jel 9:2, Jel 9:11)	G0012		ἄβυσσος (abüsszosz) G0012	azonos_szo	
-TEREMT-001	Jel 9:2	E	motivumszo	mélységnek	G0012	ἄβυσσος (abüsszosz) G0012	a	„mélység” → G0012 még 8 versben (Jel 9:1, Jel 9:11)	G0012		ἄβυσσος (abüsszosz) G0012	azonos_szo	
-TEREMT-001	Jel 9:11	E	motivumszo	mélység	G0012	ἄβυσσος (abüsszosz) G0012	a	„mélység” → G0012 még 8 versben (Jel 9:1, Jel 9:2)	G0012		ἄβυσσος (abüsszosz) G0012	azonos_szo	
-TEREMT-001	Jel 11:7	E	motivumszo	mélységből	G0012	ἄβυσσος (abüsszosz) G0012	a	„mélység” → G0012 még 8 versben (Jel 9:1, Jel 9:2)	G0012		ἄβυσσος (abüsszosz) G0012	azonos_szo	
-TEREMT-001	Jel 17:8	E	motivumszo	mélységből	G0012	ἄβυσσος (abüsszosz) G0012	a	„mélység” → G0012 még 8 versben (Jel 9:1, Jel 9:2)	G0012		ἄβυσσος (abüsszosz) G0012	azonos_szo	
-TEREMT-001	Jel 20:1	E	motivumszo	mélységnek	G0012	ἄβυσσος (abüsszosz) G0012	a	„mélység” → G0012 még 8 versben (Jel 9:1, Jel 9:2)	G0012		ἄβυσσος (abüsszosz) G0012	azonos_szo	
-TEREMT-001	Jel 20:3	E	motivumszo	mélységbe	G0012	ἄβυσσος (abüsszosz) G0012	a	„mélység” → G0012 még 8 versben (Jel 9:1, Jel 9:2)	G0012		ἄβυσσος (abüsszosz) G0012	azonos_szo	
+TEREMT-001	Jel 9:1	E	motivumszo	mélység	G0012	ἄβυσσος (abüsszosz) G0012	a	„mélység” → G0012 még 8 versben (Jel 9:2, Jel 9:11)	G0012		ἄβυσσος (abüsszosz) G0012	a_versben	
+TEREMT-001	Jel 9:2	E	motivumszo	mélységnek	G0012	ἄβυσσος (abüsszosz) G0012	a	„mélység” → G0012 még 8 versben (Jel 9:1, Jel 9:11)	G0012		ἄβυσσος (abüsszosz) G0012	a_versben	
+TEREMT-001	Jel 9:11	E	motivumszo	mélység	G0012	ἄβυσσος (abüsszosz) G0012	a	„mélység” → G0012 még 8 versben (Jel 9:1, Jel 9:2)	G0012		ἄβυσσος (abüsszosz) G0012	a_versben	
+TEREMT-001	Jel 11:7	E	motivumszo	mélységből	G0012	ἄβυσσος (abüsszosz) G0012	a	„mélység” → G0012 még 8 versben (Jel 9:1, Jel 9:2)	G0012		ἄβυσσος (abüsszosz) G0012	a_versben	
+TEREMT-001	Jel 17:8	E	motivumszo	mélységből	G0012	ἄβυσσος (abüsszosz) G0012	a	„mélység” → G0012 még 8 versben (Jel 9:1, Jel 9:2)	G0012		ἄβυσσος (abüsszosz) G0012	a_versben	
+TEREMT-001	Jel 20:1	E	motivumszo	mélységnek	G0012	ἄβυσσος (abüsszosz) G0012	a	„mélység” → G0012 még 8 versben (Jel 9:1, Jel 9:2)	G0012		ἄβυσσος (abüsszosz) G0012	a_versben	
+TEREMT-001	Jel 20:3	E	motivumszo	mélységbe	G0012	ἄβυσσος (abüsszosz) G0012	a	„mélység” → G0012 még 8 versben (Jel 9:1, Jel 9:2)	G0012		ἄβυσσος (abüsszosz) G0012	a_versben	
 TEREMT-001	Jer 49:8	ELTÉRÉS	mas_lexema	mélyen	H6009	עָמֹק (ámók) H6009	a	„mély” → H6009 még 3 versben (Hós 9:9, Jer 49:30)	H6009		תְּהוֹם (tehóm) H8415	azonos_szo	
 TEREMT-001	Jer 49:30	ELTÉRÉS	mas_lexema	mélyen	H6009	עָמֹק (ámók) H6009	a	„mély” → H6009 még 3 versben (Hós 9:9, Jer 49:8)	H6009		תְּהוֹם (tehóm) H8415	azonos_szo	
 TEREMT-001	Ján 4:11	ELTÉRÉS	lexema_nelkul	mély	lexéma nélkül				G0901+G1510		ἄβυσσος (abüsszosz) G0012	szolista	a pár nem pontosan egy tartalmi szó: „mély” G0901+G1510
@@ -69,17 +69,17 @@ TEREMT-001	Jób 11:7	ELTÉRÉS	lexema_nelkul	mélységét	lexéma nélkül				H2
 TEREMT-001	Jób 11:8	ELTÉRÉS	lexema_nelkul	Mélyebb	lexéma nélkül				H6013		תְּהוֹם (tehóm) H8415	szolista	„Mélyebb” → H6013: sem két másik vers, sem szótári jelentés nem igazolja
 TEREMT-001	Jób 12:22	ELTÉRÉS	lexema_nelkul	mélységes	lexéma nélkül				H6013		תְּהוֹם (tehóm) H8415	azonos_szo	„mélységes” → H6013: sem két másik vers, sem szótári jelentés nem igazolja
 TEREMT-001	Jób 13:5	ELTÉRÉS	lexema_nelkul	mélyen	lexéma nélkül				H2790		תְּהוֹם (tehóm) H8415	azonos_szo	„mélyen” → H2790: sem két másik vers, sem szótári jelentés nem igazolja
-TEREMT-001	Jób 28:14	E	motivumszo	mélység	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	azonos_szo	
+TEREMT-001	Jób 28:14	E	motivumszo	mélység	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	a_versben	
 TEREMT-001	Jób 33:15	ELTÉRÉS	mas_lexema	mély	H8639	תַּרְדֵּמָה (tardémá) H8639	a	„mély” → H8639 még 5 versben (1Móz 2:21, 1Móz 15:12)	H8639		תְּהוֹם (tehóm) H8415	azonos_szo	
-TEREMT-001	Jób 38:16	E	motivumszo	mélységnek	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	azonos_szo	
-TEREMT-001	Jób 38:30	E	motivumszo	mély	H8415	תְּהוֹם (tehóm) H8415	a	„mély” → H8415 még 3 versben (5Móz 8:7, Jón 2:6)	H8415		תְּהוֹם (tehóm) H8415	azonos_szo	
+TEREMT-001	Jób 38:16	E	motivumszo	mélységnek	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	a_versben	
+TEREMT-001	Jób 38:30	E	motivumszo	mély	H8415	תְּהוֹם (tehóm) H8415	a	„mély” → H8415 még 3 versben (5Móz 8:7, Jón 2:6)	H8415		תְּהוֹם (tehóm) H8415	a_versben	
 TEREMT-001	Jób 40:8	ELTÉRÉS	lexema_nelkul	mélységes	lexéma nélkül				H2934		תְּהוֹם (tehóm) H8415	azonos_szo	„mélységes” → H2934: sem két másik vers, sem szótári jelentés nem igazolja
 TEREMT-001	Jób 41:31	ELTÉRÉS	rokon	mély	lexéma nélkül				H4688	H4688: H8415 [001002005]	תְּהוֹם (tehóm) H8415	azonos_szo	„mély” → H4688: sem két másik vers, sem szótári jelentés nem igazolja
 TEREMT-001	Jón 2:4	ELTÉRÉS	rokon	mélységbe; örvényeid	lexéma nélkül				H4688+H4867	H4688: H8415 [001002005]	תְּהוֹם (tehóm) H8415	azonos_szo	„örvényeid” → H4867: sem két másik vers, sem szótári jelentés nem igazolja
-TEREMT-001	Jón 2:6	E	motivumszo	mély	H8415	תְּהוֹם (tehóm) H8415	a	„mély” → H8415 még 3 versben (5Móz 8:7, Jób 38:30)	H8415		תְּהוֹם (tehóm) H8415	azonos_szo	
+TEREMT-001	Jón 2:6	E	motivumszo	mély	H8415	תְּהוֹם (tehóm) H8415	a	„mély” → H8415 még 3 versben (5Móz 8:7, Jób 38:30)	H8415		תְּהוֹם (tehóm) H8415	a_versben	
 TEREMT-001	Luk 5:4	ELTÉRÉS	rokon	mélyre	G0899	βάθος (bathosz) G0899	a	„mély” → G0899 még 2 versben (Mk 4:5, Mt 13:5)	G0899	G0899: G0012 [001003]	ἄβυσσος (abüsszosz) G0012	rokon	
 TEREMT-001	Luk 6:48	ELTÉRÉS	mas_lexema	mélyre	G0900	βαθύνω (bathünó) G0900	b	G0900 magyar jelentése: „mélyre ásni” (forditasok.tsv TBESG)	G0900		ἄβυσσος (abüsszosz) G0012	szolista	
-TEREMT-001	Luk 8:31	E	motivumszo	mélységbe	G0012	ἄβυσσος (abüsszosz) G0012	a	„mélység” → G0012 még 8 versben (Jel 9:1, Jel 9:2)	G0012		ἄβυσσος (abüsszosz) G0012	azonos_szo	
+TEREMT-001	Luk 8:31	E	motivumszo	mélységbe	G0012	ἄβυσσος (abüsszosz) G0012	a	„mélység” → G0012 még 8 versben (Jel 9:1, Jel 9:2)	G0012		ἄβυσσος (abüsszosz) G0012	a_versben	
 TEREMT-001	Mik 7:19	ELTÉRÉS	rokon	mélységébe	H4688	מְצוֹלָה (mecólá) H4688	a	„mélység” → H4688 még 5 versben (2Móz 15:5, Jón 2:4)	H4688	H4688: H8415 [001002005]	תְּהוֹם (tehóm) H8415	azonos_szo	
 TEREMT-001	Mk 4:5	ELTÉRÉS	rokon	mélyen	G0899	βάθος (bathosz) G0899	a	„mély” → G0899 még 2 versben (Luk 5:4, Mt 13:5)	G0899	G0899: G0012 [001003]	ἄβυσσος (abüsszosz) G0012	rokon	
 TEREMT-001	Mt 13:5	ELTÉRÉS	rokon	mélyen	G0899	βάθος (bathosz) G0899	a	„mély” → G0899 még 2 versben (Luk 5:4, Mk 4:5)	G0899	G0899: G0012 [001003]	ἄβυσσος (abüsszosz) G0012	rokon	
@@ -87,10 +87,10 @@ TEREMT-001	Mt 18:6	ELTÉRÉS	lexema_nelkul	mélységébe	lexéma nélkül				G39
 TEREMT-001	Neh 9:11	ELTÉRÉS	rokon	mélységbe	H4688	מְצוֹלָה (mecólá) H4688	a	„mélység” → H4688 még 5 versben (2Móz 15:5, Jón 2:4)	H4688	H4688: H8415 [001002005]	תְּהוֹם (tehóm) H8415	azonos_szo	
 TEREMT-001	Préd 7:24	ELTÉRÉS	lexema_nelkul	mélységes	lexéma nélkül				H6013		תְּהוֹם (tehóm) H8415	azonos_szo	„mélységes” → H6013: sem két másik vers, sem szótári jelentés nem igazolja
 TEREMT-001	Péld 1:12	ELTÉRÉS	rokon	mélységbe	lexéma nélkül				H0953	H0953: H8415 [001002005, 001003]	תְּהוֹם (tehóm) H8415	azonos_szo	„mélységbe” → H0953: sem két másik vers, sem szótári jelentés nem igazolja
-TEREMT-001	Péld 3:20	E	motivumszo	mélységből	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	azonos_szo	
-TEREMT-001	Péld 8:24	E	motivumszo	mélységek	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	azonos_szo	
-TEREMT-001	Péld 8:27	E	motivumszo	mélységek	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	azonos_szo	
-TEREMT-001	Péld 8:28	E	motivumszo	mélységeknek	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	azonos_szo	
+TEREMT-001	Péld 3:20	E	motivumszo	mélységből	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	a_versben	
+TEREMT-001	Péld 8:24	E	motivumszo	mélységek	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	a_versben	
+TEREMT-001	Péld 8:27	E	motivumszo	mélységek	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	a_versben	
+TEREMT-001	Péld 8:28	E	motivumszo	mélységeknek	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	a_versben	
 TEREMT-001	Péld 9:18	ELTÉRÉS	lexema_nelkul	mélyébe	lexéma nélkül				H6012		תְּהוֹם (tehóm) H8415	azonos_szo	„mélyébe” → H6012: sem két másik vers, sem szótári jelentés nem igazolja
 TEREMT-001	Péld 18:4	ELTÉRÉS	mas_lexema	Mély	H6013	עָמֹק (ámók) H6013	a	„mély” → H6013 még 4 versben (Ez 23:32, Péld 20:5)	H6013		תְּהוֹם (tehóm) H8415	azonos_szo	
 TEREMT-001	Péld 20:5	ELTÉRÉS	mas_lexema	Mély	H6013	עָמֹק (ámók) H6013	a	„mély” → H6013 még 4 versben (Ez 23:32, Péld 18:4)	H6013		תְּהוֹם (tehóm) H8415	azonos_szo	
@@ -99,34 +99,34 @@ TEREMT-001	Péld 23:27	ELTÉRÉS	mas_lexema	mély	H6013	עָמֹק (ámók) H601
 TEREMT-001	Péld 25:3	ELTÉRÉS	mas_lexema	mélységre	H6011	עֹ֫מֶק (ómek) H6011	b	H6011 magyar jelentése: „mélység” (glosszak_heber_hu.tsv)	H6011		תְּהוֹם (tehóm) H8415	azonos_szo	
 TEREMT-001	Péld 30:19	ELTÉRÉS	lexema_nelkul	mély	lexéma nélkül				H3820		תְּהוֹם (tehóm) H8415	azonos_szo	„mély” → H3820: sem két másik vers, sem szótári jelentés nem igazolja
 TEREMT-001	Róm 8:38	ELTÉRÉS	lexema_nelkul	mélység	lexéma nélkül						ἄβυσσος (abüsszosz) G0012	azonos_szo	nem minden előforduláshoz van párosítás
-TEREMT-001	Róm 10:7	E	motivumszo	mélységbe	G0012	ἄβυσσος (abüsszosz) G0012	a	„mélység” → G0012 még 8 versben (Jel 9:1, Jel 9:2)	G0012		ἄβυσσος (abüsszosz) G0012	azonos_szo	
+TEREMT-001	Róm 10:7	E	motivumszo	mélységbe	G0012	ἄβυσσος (abüsszosz) G0012	a	„mélység” → G0012 még 8 versben (Jel 9:1, Jel 9:2)	G0012		ἄβυσσος (abüsszosz) G0012	a_versben	
 TEREMT-001	Róm 11:33	ELTÉRÉS	rokon	mélysége	G0899	βάθος (bathosz) G0899	b	G0899 magyar jelentése: „mélység” (forditasok.tsv TBESG)	G0899	G0899: G0012 [001003]	ἄβυσσος (abüsszosz) G0012	azonos_szo	
 TEREMT-001	Zak 10:11	ELTÉRÉS	rokon	örvényei	lexéma nélkül				H3605+H4688	H4688: H8415 [001002005]	תְּהוֹם (tehóm) H8415	rokon	a pár nem pontosan egy tartalmi szó: „örvényei” H3605+H4688
 TEREMT-001	Zsolt 7:16	ELTÉRÉS	lexema_nelkul	mélyre	lexéma nélkül						תְּהוֹם (tehóm) H8415	azonos_szo	nem minden előforduláshoz van párosítás
-TEREMT-001	Zsolt 36:7	E	motivumszo	mélységek	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	azonos_szo	
-TEREMT-001	Zsolt 42:8	E	motivumszo	Örvény; örvényt	lexéma nélkül				H8415		תְּהוֹם (tehóm) H8415	szolista	„Örvény” → H8415: sem két másik vers, sem szótári jelentés nem igazolja
+TEREMT-001	Zsolt 36:7	E	motivumszo	mélységek	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	a_versben	
+TEREMT-001	Zsolt 42:8	E	motivumszo	Örvény; örvényt	lexéma nélkül				H8415		תְּהוֹם (tehóm) H8415	a_versben	„Örvény” → H8415: sem két másik vers, sem szótári jelentés nem igazolja
 TEREMT-001	Zsolt 63:10	ELTÉRÉS	mas_lexema	mélységeibe	H8482	תַּחְתִּי (tachtí) H8482	a	„mélység” → H8482 még 7 versben (Ez 26:20, Ez 31:14)	H8482		תְּהוֹם (tehóm) H8415	azonos_szo	
 TEREMT-001	Zsolt 68:23	ELTÉRÉS	rokon	mélységéből	H4688	מְצוֹלָה (mecólá) H4688	a	„mélység” → H4688 még 5 versben (2Móz 15:5, Jón 2:4)	H4688	H4688: H8415 [001002005]	תְּהוֹם (tehóm) H8415	azonos_szo	
 TEREMT-001	Zsolt 69:3	ELTÉRÉS	rokon	Mély; örvénybe	lexéma nélkül				H4325+H4688	H4325: H8415 [001002005]; H4688: H8415 [001002005]	תְּהוֹם (tehóm) H8415	azonos_szo	„Mély” → H4688: sem két másik vers, sem szótári jelentés nem igazolja
 TEREMT-001	Zsolt 69:16	ELTÉRÉS	rokon	örvény	lexéma nélkül				H4688	H4688: H8415 [001002005]	תְּהוֹם (tehóm) H8415	rokon	„örvény” → H4688: sem két másik vers, sem szótári jelentés nem igazolja
-TEREMT-001	Zsolt 71:20	E	motivumszo	mélységéből	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	azonos_szo	
-TEREMT-001	Zsolt 77:17	E	motivumszo	mélységek	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	azonos_szo	
-TEREMT-001	Zsolt 78:15	E	motivumszo	mélységes	H8415	תְּהוֹם (tehóm) H8415	a	„mélységes” → H8415 még 2 versben (2Móz 15:8, 5Móz 33:13)	H8415		תְּהוֹם (tehóm) H8415	azonos_szo	
+TEREMT-001	Zsolt 71:20	E	motivumszo	mélységéből	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	a_versben	
+TEREMT-001	Zsolt 77:17	E	motivumszo	mélységek	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	a_versben	
+TEREMT-001	Zsolt 78:15	E	motivumszo	mélységes	H8415	תְּהוֹם (tehóm) H8415	a	„mélységes” → H8415 még 2 versben (2Móz 15:8, 5Móz 33:13)	H8415		תְּהוֹם (tehóm) H8415	a_versben	
 TEREMT-001	Zsolt 86:13	ELTÉRÉS	lexema_nelkul	mélységes	lexéma nélkül				H8482		תְּהוֹם (tehóm) H8415	azonos_szo	„mélységes” → H8482: sem két másik vers, sem szótári jelentés nem igazolja
 TEREMT-001	Zsolt 88:7	ELTÉRÉS	rokon	Mély; örvények	lexéma nélkül				H4688+H8482	H4688: H8415 [001002005]	תְּהוֹם (tehóm) H8415	azonos_szo	„Mély” → H8482: sem két másik vers, sem szótári jelentés nem igazolja
 TEREMT-001	Zsolt 92:6	ELTÉRÉS	lexema_nelkul	mélységesek	lexéma nélkül				H6009		תְּהוֹם (tehóm) H8415	azonos_szo	„mélységesek” → H6009: sem két másik vers, sem szótári jelentés nem igazolja
 TEREMT-001	Zsolt 95:4	ELTÉRÉS	lexema_nelkul	mélységei	lexéma nélkül				H4278		תְּהוֹם (tehóm) H8415	azonos_szo	„mélységei” → H4278: sem két másik vers, sem szótári jelentés nem igazolja
-TEREMT-001	Zsolt 106:9	E	motivumszo	mélységeken	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	azonos_szo	
+TEREMT-001	Zsolt 106:9	E	motivumszo	mélységeken	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	a_versben	
 TEREMT-001	Zsolt 106:43	ELTÉRÉS	lexema_nelkul	mélyebben	lexéma nélkül						תְּהוֹם (tehóm) H8415	szolista	nem minden előforduláshoz van párosítás
 TEREMT-001	Zsolt 107:24	ELTÉRÉS	rokon	mélységben	H4688	מְצוֹלָה (mecólá) H4688	a	„mélység” → H4688 még 5 versben (2Móz 15:5, Jón 2:4)	H4688	H4688: H8415 [001002005]	תְּהוֹם (tehóm) H8415	azonos_szo	
-TEREMT-001	Zsolt 107:26	E	motivumszo	fenékig	lexéma nélkül				H8415		תְּהוֹם (tehóm) H8415	szolista	„fenékig” → H8415: sem két másik vers, sem szótári jelentés nem igazolja
+TEREMT-001	Zsolt 107:26	E	motivumszo	fenékig	lexéma nélkül				H8415		תְּהוֹם (tehóm) H8415	a_versben	„fenékig” → H8415: sem két másik vers, sem szótári jelentés nem igazolja
 TEREMT-001	Zsolt 130:1	ELTÉRÉS	mas_lexema	mélységből	H4615	מַעֲמַקִּים (maamakkím) H4615	b	H4615 magyar jelentése: „mélységek” (glosszak_heber_hu.tsv)	H4615		תְּהוֹם (tehóm) H8415	azonos_szo	
-TEREMT-001	Zsolt 135:6	E	motivumszo	mélységben	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	azonos_szo	
+TEREMT-001	Zsolt 135:6	E	motivumszo	mélységben	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	a_versben	
 TEREMT-001	Zsolt 137:7	ELTÉRÉS	lexema_nelkul	fenékig	lexéma nélkül				H3247		תְּהוֹם (tehóm) H8415	szolista	„fenékig” → H3247: sem két másik vers, sem szótári jelentés nem igazolja
 TEREMT-001	Zsolt 139:15	ELTÉRÉS	lexema_nelkul	mélyében	lexéma nélkül				H8482		תְּהוֹם (tehóm) H8415	azonos_szo	„mélyében” → H8482: sem két másik vers, sem szótári jelentés nem igazolja
 TEREMT-001	Zsolt 140:11	ELTÉRÉS	rokon	örvényekbe	lexéma nélkül				H4113	H4113: H8415 [001002005]	תְּהוֹם (tehóm) H8415	rokon	„örvényekbe” → H4113: sem két másik vers, sem szótári jelentés nem igazolja
-TEREMT-001	Zsolt 148:7	E	motivumszo	mély	H8415	תְּהוֹם (tehóm) H8415	a	„mély” → H8415 még 3 versben (5Móz 8:7, Jób 38:30)	H8415		תְּהוֹם (tehóm) H8415	azonos_szo	
-TEREMT-001	Ámós 7:4	E	motivumszo	mélységet	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	azonos_szo	
+TEREMT-001	Zsolt 148:7	E	motivumszo	mély	H8415	תְּהוֹם (tehóm) H8415	a	„mély” → H8415 még 3 versben (5Móz 8:7, Jób 38:30)	H8415		תְּהוֹם (tehóm) H8415	a_versben	
+TEREMT-001	Ámós 7:4	E	motivumszo	mélységet	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	a_versben	
 TEREMT-001	Ézs 7:11	ELTÉRÉS	rokon	mélységben	lexéma nélkül				H7585	H7585: H8415 [001003]	תְּהוֹם (tehóm) H8415	azonos_szo	„mélységben” → H7585: sem két másik vers, sem szótári jelentés nem igazolja
 TEREMT-001	Ézs 14:15	ELTÉRÉS	lexema_nelkul	mélységébe	lexéma nélkül				H3411		תְּהוֹם (tehóm) H8415	azonos_szo	„mélységébe” → H3411: sem két másik vers, sem szótári jelentés nem igazolja
 TEREMT-001	Ézs 29:10	ELTÉRÉS	mas_lexema	mély	H8639	תַּרְדֵּמָה (tardémá) H8639	a	„mély” → H8639 még 5 versben (1Móz 2:21, 1Móz 15:12)	H8639		תְּהוֹם (tehóm) H8415	azonos_szo	
@@ -135,5 +135,5 @@ TEREMT-001	Ézs 30:33	ELTÉRÉS	mas_lexema	mélyen	H6009	עָמֹק (ámók) H60
 TEREMT-001	Ézs 42:17	ELTÉRÉS	lexema_nelkul	mélyen	lexéma nélkül				H1322		תְּהוֹם (tehóm) H8415	azonos_szo	„mélyen” → H1322: sem két másik vers, sem szótári jelentés nem igazolja
 TEREMT-001	Ézs 44:23	ELTÉRÉS	mas_lexema	mélységei	H8482	תַּחְתִּי (tachtí) H8482	a	„mélység” → H8482 még 7 versben (Ez 26:20, Ez 31:14)	H8482		תְּהוֹם (tehóm) H8415	azonos_szo	
 TEREMT-001	Ézs 44:27	ELTÉRÉS	rokon	mélységnek	H6683	צוּלָה (cúlá) H6683	b	H6683 magyar jelentése: „mélység” (glosszak_heber_hu.tsv)	H6683	H6683: H8415 [001002005]	תְּהוֹם (tehóm) H8415	azonos_szo	
-TEREMT-001	Ézs 51:10	E	motivumszo	mélység	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	azonos_szo	
-TEREMT-001	Ézs 63:13	E	motivumszo	mélységekben	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	azonos_szo	
+TEREMT-001	Ézs 51:10	E	motivumszo	mélység	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	a_versben	
+TEREMT-001	Ézs 63:13	E	motivumszo	mélységekben	H8415	תְּהוֹם (tehóm) H8415	a	„mélység” → H8415 még 20 versben (1Móz 1:2, 1Móz 7:11)	H8415		תְּהוֹם (tehóm) H8415	a_versben	
