@@ -3698,7 +3698,11 @@ def test_za13_belso_fejek_visszavonas_utan():
 # ---------------------------------------------------------------------------
 # Az engedélylista (F241-KI23.9): név szerint engedett törlések
 # ---------------------------------------------------------------------------
-SEF_EN = ('see also here', 'Psalm \u03c8 34:1 and Isa 5:6', 'see \u062f\u0645 also', 'see […] also')
+SEF_EN = ('see also here', 'Psalm \u03c8 34:1 and Isa 5:6', 'see \u062f\u0645 also', 'see […] also',
+          'Psa 96:13 and Psa 107:12; Josh 8:33; Hos 5:1; Ezra 9:1; 2Chr 5:13; Cant 4:6; Joel 4:2; Joel 3:1; Psa 96:99')
+# (Károli- = TAHOT-hely, MT-szám; üres: azonos)
+VERSEK = (('Zsolt 96:13', ''), ('Zsolt 107:12', ''), ('Józs 8:33', ''), ('Hós 5:1', ''), ('Ezsd 9:1', ''), ('2Krón 5:13', ''),
+          ('Én 4:6', ''), ('Jóel 3:2', '4:2'), ('Jóel 3:1', '4:1'), ('Jóel 2:28', '3:1'), ('Ézs 96:13', ''))
 
 
 def _e(regi, uj, fajta, biz, k=EN_K % 9, elof=1, cella=None, tabla=M.SZAKASZOK, mezo='szoveg', hely=None):
@@ -3733,6 +3737,11 @@ def _eng_repo(cella, sorok, lista, strong='H0001', fejlec='# Engedélylista', ma
             _ir(g, B.FORDITASOK, f + [_ford('BDB', strong, 'H1', 'sz9', _h('', 'angol'), cella)])
         _ir(g, 'sefaria/a.json', [json.dumps([{'parent_lexicon': 'BDB Dictionary', 'headword': 'x', 'content': {'senses': [
             {'definition': x} for x in SEF_EN]}}], ensure_ascii=False)])
+        t = olvas(g, 'konkordancia/TAHOT_kivonat.tsv').decode('utf-8').rstrip('\n').split('\n')
+        _ir(g, 'konkordancia/TAHOT_kivonat.tsv', t + [_sor(*[v, 'H7225', BRESIT] + ['x'] * (len(t[0].split('\t')) - 3))
+                                                      for v, _mt in VERSEK])
+        _ir(g, M.VERSTABLA, [_sor('igehely_karoli', 'igehely_kjv', 'igehely_mt')]
+            + [_sor(v, '', mt) for v, mt in VERSEK])
         commit(g)
         ut = _at_naplo(g, sorok)
         if lista is not None:
@@ -3762,7 +3771,8 @@ def _fajta_esetek():
                             _e('Neh Neh 1:2', 'Neh 1:2', 'kettozott_konyv', M.ISMETLES), 'H0001'),
         'ket_konyv': ('theta Psalm Gen 34:1 end',
                       _at_sor('Psalm Gen 34:1', 'Psalm 34:1', 'hivatkozas', 'ATEMELT::hivatkozas'),
-                      _e('Psalm Gen 34:1', 'Psalm 34:1', 'ket_konyv', SEF + 'Psalm \u03c8 34:1'), 'H0001')}
+                      _e('Psalm Gen 34:1', 'Psalm 34:1', 'ket_konyv', SEF + 'Psalm \u03c8 34:1'), 'H0001'),
+        'konyvcsere': _kcs(*KCS_JOK[0]) + ('H0001',)}
 
 
 def test_zb1_fajtak():
@@ -3882,6 +3892,76 @@ def test_zb6_hely_ellenorzes():
                             engedely=(len(b), hashlib.sha1(b).hexdigest()))
                 _at_mer(g, 1, BUKIK, 'engedélylista: ', 'hibás alak: a `hely_ellenorzes` oszlop `%s`' % fajta,
                         '„igazolt: <szöveg>”' if kezi else 'pontosan „-”')
+
+
+def _tah(hely):
+    return 'TAHOT::%s::igazol::%s' % (hely, BRESIT)
+
+
+def _kcs(regi, uj, sef, tah):
+    "(cella, naplósor, listasor) egy `konyvcsere` esethez; `sef`: a Sefaria-idézet, `tah`: a TAHOT-hely."
+    return ('pi see %s end' % regi, _at_sor(regi, uj, 'hivatkozas', 'ATEMELT::hivatkozas'),
+            _e(regi, uj, 'konyvcsere', '%s%s ;; %s' % (SEF, sef, _tah(tah))))
+
+
+KCS_JOK = (('1Chron 96:13', 'Psa 96:13', 'Psa 96:13', 'Zsolt 96:13'),
+           ('Paslm Isa 107:12', 'Psa 107:12', 'Psa 107:12', 'Zsolt 107:12'),
+           ('Joel Exodus 8:33', 'Josh 8:33', 'Josh 8:33', 'Józs 8:33'),
+           ('(exceptHos Josh 5:1', '(except Hos 5:1', 'Hos 5:1', 'Hós 5:1'),
+           ('pluralEzra Dan 9:1', 'plural Ezra 9:1', 'Ezra 9:1', 'Ezsd 9:1'),
+           ('1Chron 5:13', '2Chr 5:13', '2Chr 5:13', '2Krón 5:13'),
+           ('Songs 2Chr 4:6', 'Songs 4:6', 'Cant 4:6', 'Én 4:6'),
+           ('Isa 4:2', 'Joel 4:2', 'Joel 4:2', 'Jóel 3:2'),               # versszámozás: a meglévő tábla szerint
+           ('Isa 3:1', 'Joel 3:1', 'Joel 3:1', 'Jóel 2:28'))
+
+
+def test_zb7_konyvcsere():
+    "`konyvcsere`: a jó sor átmegy; lista, bármelyik tanú vagy a célvers híján, más változással elbukik."
+    for eset in KCS_JOK:
+        cella, sor, e = _kcs(*eset)
+        _eng(cella, [sor], [e], 0, 'tanúkapun bukott: 0')
+        ki = _eng(cella, [sor], None, 1, BUKIK)
+        assert 'engedélylista' not in ki, ki
+    cella, sor, e = _kcs(*KCS_JOK[0])
+    sef, tah = e['bizonyitek'].split(' ;; ')
+    nincs = 'a `konyvcsere` tanúja mindkettő'
+    for uj_e, resz in (
+            (dict(e, bizonyitek=sef), nincs), (dict(e, bizonyitek=tah), nincs), (dict(e, bizonyitek=sef + ' ;; ' + sef), nincs),
+            (dict(e, cella_hash='a' * 40), 'a `cella_hash` nem a nyers celláé'),
+            (dict(e, elofordulas='2'), 'a 2. előfordulás nincs meg'),
+            (dict(e, bizonyitek=SEF + 'Josh 8:33 ;; ' + tah), 'nem a beírt könyvet és számot'),
+            (dict(e, bizonyitek=sef + ' ;; ' + _tah('Ézs 96:13')), 'a `TAHOT` hely nem a célvers'),
+            (dict(e, bizonyitek=sef + ' ;; ' + _tah('Zsolt 107:12')), 'a `TAHOT` hely nem a célvers'),
+            (dict(e, bizonyitek=sef + ' ;; TAHOT::Zsolt 96:13::igazol::nincs ilyen'), 'az idézet nincs meg: TAHOT')):
+        _eng(cella, [sor], [uj_e], 1, BUKIK, resz, HASZNALATLAN)
+    # nem létező célvers
+    c, s2, e2 = _kcs('1Chron 96:99', 'Psa 96:99', 'Psa 96:99', 'Zsolt 96:99')
+    _eng(c, [s2], [e2], 1, BUKIK, 'az idézet nincs meg: TAHOT Zsolt 96:99', HASZNALATLAN)
+    # MT-szám, amely a táblában más Károli-vers: a betű szerinti hely nem célvers
+    c, s2, e2 = _kcs('Isa 3:1', 'Joel 3:1', 'Joel 3:1', 'Jóel 3:1')
+    _eng(c, [s2], [e2], 1, BUKIK, 'a `TAHOT` hely nem a célvers', HASZNALATLAN)
+    alak = 'nem egyetlen könyvnévre cseréli'
+    for regi, uj in (('1Chron 96:13', 'Psa 96:14'),                 # más szám
+                     ('Isa 1:1; 1Chron 96:13', 'Psa 96:13'),        # eltűnő hivatkozás
+                     ('Pslam Isa 107:12', 'Psa 107:12'),            # nem zárt listás torz szó
+                     ('see Isa 96:13', 'so Psa 96:13'),             # más szó változása
+                     ('Joel Exodus 8:33', 'Joel Josh 8:33'),        # két könyv marad
+                     ('exceptHos Josh 5:1', 'Hos 5:1'),             # a tapadt „except” elveszne
+                     ('1Chron 96:13', 'Paslm 96:13'),               # torz szó beírása
+                     ('1Chron 96:13', 'Psa  96:13')):               # más karakter (szóköz)
+        c, s2, e2 = _kcs(regi, uj, 'Psa 96:13', 'Zsolt 96:13')
+        _eng(c, [s2], [e2], 1, BUKIK, alak, HASZNALATLAN)
+    _eng('rho [BDB: a […] see 1Chron 96:13] end', [sor], [e], 1, BUKIK, '[BDB: …] idézeten belül', HASZNALATLAN)
+    # listán kívüli sor: a másik hely listasora nem engedi
+    _eng('pi see 1Chron 96:13 and Isa 107:12 end', [_at_sor('Isa 107:12', 'Psa 107:12', 'hivatkozas', 'ATEMELT::hivatkozas')],
+         [e], 1, BUKIK, 'nem ezen az előforduláson', HASZNALATLAN)
+    # a sor mást is változtat (szórend): a rendes szabály méri; igazolatlan szám bukik
+    cella = 'sigma %s %s 1Chron 96:13 and 5:6 end' % (SZO2, SZO1)
+    regi = '%s %s 1Chron 96:13 and 5:6' % (SZO2, SZO1)
+    _eng(cella, [_at_sor(regi, '%s %s Psa 96:13 and 5:6' % (SZO1, SZO2), 'heber_sorrend', 'ATEMELT::szorend')], [e], 0)
+    ki = _eng(cella, [_at_sor(regi, '%s %s Psa 96:13 and 5:7' % (SZO1, SZO2), 'heber_sorrend', 'ATEMELT::szorend')], [e], 1,
+              BUKIK, 'szám')
+    assert HASZNALATLAN not in ki, ki
 
 
 def test_zb5_magyar_cella():

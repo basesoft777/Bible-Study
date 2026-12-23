@@ -1926,6 +1926,7 @@ class Rogzitett:
         self.gyoker, self.alap = gyoker, alap
         self.engedelyek, self.engedely_hiba = engedely
         self._ellenorzott, self._allapotok, self._cellasorok = None, {}, None
+        self._versek = None
         self.uj_oszlopok, self.fejsorok = {}, tuple(x for x in fej.get('fejsor', '').split(',') if x)
         for x in fej.get('uj_oszlop', '').split(','):
             if x:
@@ -1964,8 +1965,23 @@ class Rogzitett:
             return None, 'a `regi` %d-szer áll a nyers cellában, a %d. előfordulás nincs meg' % (len(pozik), n)
         if ATEMELT.bdb_idezetben(nyers, pozik[n - 1], e['regi'], e['uj']):
             return None, '[BDB: …] idézeten belül engedély nem adható'
-        baj = ATEMELT.engedely_baj(e, kulcs_bont(e['kulcs']).get('strong'), tanu_bont(e['bizonyitek']), jegyzek.idezet_megvan)
+        baj = ATEMELT.engedely_baj(e, kulcs_bont(e['kulcs']).get('strong'), tanu_bont(e['bizonyitek']), jegyzek.idezet_megvan,
+                                   self.karoli_szamok)
         return pozik[n - 1], baj
+
+    def karoli_szamok(self, konyv, szam):
+        """A könyv `szam` MT-számú versének Károli-számai a meglévő megfeleltetésből (`ATEMELT.VERSTABLA` `igehely_mt`; üres
+        mezőnél a Károli-szám maga az MT-szám); hiányzó tábla vagy vers: üres."""
+        if self._versek is None:
+            self._versek = collections.defaultdict(set)
+            b = fajl_bajtok(os.path.join(self.gyoker, *ATEMELT.VERSTABLA.split('/'))) or b''
+            sorok = [x.rstrip('\r').split('\t') for x in b.decode('utf-8-sig').split('\n') if x.strip() and x[0] != '#']
+            for m in sorok[1:]:
+                d = dict(zip(sorok[0], m))
+                hely = ATEMELT.vers_bont(d.get('igehely_karoli', ''))
+                if hely:
+                    self._versek[hely[0], d.get('igehely_mt') or hely[1]].add(hely[1])
+        return self._versek.get((konyv, szam), set())
 
     def _nyers(self, sor):
         t = Tablak(self.gyoker, git_olvaso(self.gyoker, self.alap)).tabla(sor['tabla'])
@@ -2051,7 +2067,8 @@ def _engedely_sorok(b):
             raise Hiba('%s: hibás alak: a `hely_ellenorzes` oszlop `%s` sornál pontosan „-”' % (hely, e['fajta']))
         if not _SHA_RX.fullmatch(e['cella_hash']) or not re.fullmatch('[1-9][0-9]*', e['elofordulas']) \
                 or not ATEMELT.mezo_illik(ATEMELT.CSERE_MEZOK, e) or not e['bizonyitek'] \
-                or ATEMELT.puszta_torles(e['regi'], e['uj']) is None:
+                or not e['regi'] or e['regi'] == e['uj'] \
+                or e['fajta'] != 'konyvcsere' and ATEMELT.puszta_torles(e['regi'], e['uj']) is None:
             raise Hiba('%s: hibás alak (tábla/mező, cella_hash, elofordulas, bizonyitek, vagy az `uj` nem puszta törlés)' % hely)
         azonossag = _cellanev(e) + (e['regi'], e['elofordulas'])
         if azonossag in latott:

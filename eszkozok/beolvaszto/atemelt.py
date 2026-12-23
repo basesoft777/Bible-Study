@@ -24,7 +24,9 @@ szerint méri. A listasor a nyers cellára szól (`cella_hash`, `elofordulas`), 
 igazolja, fajtánként mérve (`engedely_baj`): `jel_folyamatos` (csak „[…]” jel és szóköz; a `SEFARIA_BDB` megtalált, jel és
 nem latin, nem héber írás nélküli idézete), `jel_hamis` (ugyanez, csak a `HAMIS_STRONGOK`), `kettozott_konyv` (ugyanaz a könyv
 kétszer a hivatkozás előtt), `ket_konyv` (két könyv közül egy; a megmaradó könyv+szám párt `SEFARIA_BDB` idézet együtt mutatja,
-vagy a `TAHOT` hely maga a vers). A `hely_ellenorzes` oszlop a kapu által nem mért hely kézi ellenőrzése: a `KEZI_FAJTAK`
+vagy a `TAHOT` hely maga a vers), `konyvcsere` (az egyetlen fajta, ahol az `uj` nem puszta törlés: a hivatkozás előtti egy
+vagy két könyvnév, illetve `TORZ_SZAVAK` helyére egyetlen könyvnév; mindkét tanú kell: a `SEFARIA_BDB` idézet együtt mutatja a
+könyvet és a számot, a `TAHOT` hely a célvers, a `VERSTABLA` `igehely_mt` megfeleltetése szerint). A `hely_ellenorzes` oszlop a kapu által nem mért hely kézi ellenőrzése: a `KEZI_FAJTAK`
 sorában „igazolt: …”, a többiben „-”; a kapu csak az alakját méri. `[BDB: …]` idézeten belülre nem adható. Ismeretlen fajta, hibás alak, duplikált sor: az egész
 lista hiba; a rögzített napló egyetlen sorához sem tartozó listasor hiba.
 """
@@ -53,9 +55,13 @@ ENGEDELY = 'naplok/BEOLVASZTAS/bdb_pr/engedelyezett_torlesek.tsv'
 ENGEDELY_OSZLOPOK = ('tabla', 'kulcs', 'mezo', 'cella_hash', 'elofordulas', 'regi', 'uj', 'fajta', 'bizonyitek', 'naplo_azon',
                     'hely_ellenorzes')
 # a kapu által nem mért hely kézi ellenőrzése: ezeknél a fajtáknál kötelező „igazolt: …”, a többinél „-”
-KEZI_FAJTAK = ('jel_folyamatos', 'ket_konyv')
+KEZI_FAJTAK = ('jel_folyamatos', 'ket_konyv', 'konyvcsere')
 KEZI_ELEJE = 'igazolt: '
-FAJTAK = ('jel_folyamatos', 'jel_hamis', 'kettozott_konyv', 'ket_konyv')
+FAJTAK = ('jel_folyamatos', 'jel_hamis', 'kettozott_konyv', 'ket_konyv', 'konyvcsere')
+# `konyvcsere`: a hivatkozás előtt álló torz szavak zárt listája; a tapadt alaknál az elöl álló szó megmarad
+TORZ_SZAVAK = {'Paslm': ('', 'zsolt'), 'Songs': ('', 'en'), 'Chron': ('', 'kron'),
+               'exceptHos': ('except ', 'hos'), 'pluralEzra': ('plural ', 'ezsd')}
+VERSTABLA = 'konkordancia/Karoli_versmegfeleltetes.tsv'
 HAMIS_STRONGOK = ('H2498', 'H5471', 'H5953', 'H7139')
 HAMIS_BIZONYITEK = 'D79: ismert hamis jel (dontes_elokeszites.md)'
 ISMETLES = 'ismétlés'
@@ -568,7 +574,10 @@ def bdb_idezetben(szoveg, a, regi, uj):
     """Igaz, ha a `regi` (a `szoveg` `a` helyén) törlése, bármelyik egyenértékű illesztéssel, egy `[BDB: …]` idézetbe ér."""
     elol = next((i for i, (x, y) in enumerate(zip(regi, uj)) if x != y), len(uj))
     hatul = next((i for i, (x, y) in enumerate(zip(regi[::-1], uj[::-1])) if x != y), len(uj))
-    tol, ig = a + min(elol, len(uj) - hatul), a + max(len(regi) - hatul, elol + len(regi) - len(uj))
+    if puszta_torles(regi, uj) is None:                 # csere: a közös eleje és vége közti szakasz
+        tol, ig = a + elol, a + len(regi) - min(hatul, len(regi) - elol, len(uj) - elol)
+    else:
+        tol, ig = a + min(elol, len(uj) - hatul), a + max(len(regi) - hatul, elol + len(regi) - len(uj))
     for m in re.finditer(r'\[BDB:', szoveg):
         melyseg, veg = 0, len(szoveg)
         for i in range(m.start(), len(szoveg)):         # a „[…]” jel is szögletes zárójel: a párt mélység szerint
@@ -635,14 +644,57 @@ def _par_az_idezetben(idezet, konyv, szam):
                for _tol, ig, k in _konyvhelyek(idezet))
 
 
-def _hely_a_vers(hely, konyv, szam):
+def vers_bont(hely):
+    """(könyvazonosító, szám) a „Jóel 3:1” alakú helyből; None, ha nem ilyen."""
     h = _konyvhelyek(hely)
-    return len(h) == 1 and h[0][0] == 0 and h[0][2] == konyv and hely[h[0][1]:].strip() == szam
+    return (h[0][2], hely[h[0][1]:].strip()) if len(h) == 1 and h[0][0] == 0 else None
 
 
-def engedely_baj(e, strong, tetelek, megvan):
+def _hely_a_vers(hely, konyv, szam):
+    return vers_bont(hely) == (konyv, szam)
+
+
+def _konyvtetelek(s):
+    """[(tól, ig, megmaradó előtag, azonosító)]: a könyvnevek és a zárt listás torz szavak helye."""
+    ki = [(tol, ig, '', k) for tol, ig, k in _konyvhelyek(s)]
+    for m in re.finditer(r'(?<![\w:])(?:[1-5] ?(?=Chron))?(%s)(?!\w)' % '|'.join(TORZ_SZAVAK), s):     # „1Chron”: a sorszámmal
+        if not any(tol < m.end() and m.start() < ig for tol, ig, _e, _k in ki):
+            ki.append((m.start(), m.end()) + TORZ_SZAVAK[m[1]])
+    return sorted(ki)
+
+
+def _konyvcserek(regi, uj):
+    """[(a jó könyv, a hivatkozás száma)]: az `uj` a `regi`-ből úgy áll elő, hogy a szám előtti egy vagy két könyvnév (torz szó)
+    helyére egyetlen könyvnév kerül, minden más karakter azonos, és előtte nem marad másik könyv."""
+    tetelek, ki = _konyvtetelek(regi), []
+    for i, elso in enumerate(tetelek):
+        for x in ([elso], tetelek[i:i + 2]):
+            if len(x) == 2 and (x[1][2] or not re.fullmatch(r'\.?\s+', regi[elso[1]:x[1][0]])):
+                continue
+            veg = x[-1][1]
+            for v in {veg, veg + (regi[veg:veg + 1] == '.')}:
+                p, s, eleje = regi[:elso[0]], regi[v:], elso[2]
+                szam = re.match(r'\.?\s*(\d+(?::\d+)?)', s)
+                if not szam or uj == regi or len(uj) < len(p) + len(s) or not uj.startswith(p) or not uj.endswith(s):
+                    continue
+                y = uj[len(p):len(uj) - len(s)]
+                if not y.startswith(eleje):
+                    continue
+                nev = y[len(eleje):]
+                y_t = _konyvtetelek(nev)
+                if len(y_t) != 1 or y_t[0][0] != 0 or nev[y_t[0][1]:] not in ('', '.') or y_t[0][2] or y_t[0][3] == 'kron':
+                    continue
+                if nev.rstrip('.') in TORZ_SZAVAK and not any(regi[t[0]:t[1]] == nev.rstrip('.') == 'Songs' for t in x):
+                    continue                                    # torz szó nem írható be; a `Songs` csak megmaradhat
+                if any(re.fullmatch(r'\.?\s*', p[t[1]:]) for t in _konyvtetelek(p)):
+                    continue                                    # két könyv maradna a szám előtt
+                ki.append((y_t[0][3], szam[1]))
+    return ki
+
+
+def engedely_baj(e, strong, tetelek, megvan, karoli):
     """A listasor saját igazolásának hibája vagy None. `tetelek`: a `bizonyitek` tanútételei (vagy None), `megvan(név, hely,
-    idézet)`: a tanú-visszakeresés."""
+    idézet)`: a tanú-visszakeresés; `karoli(könyv, szám)`: a BDB (MT-) szám Károli- (TAHOT-) számai."""
     fajta, regi, uj = e['fajta'], e['regi'], e['uj']
     if fajta in ('jel_folyamatos', 'jel_hamis'):
         if not _csak_jel(regi, uj):
@@ -659,6 +711,25 @@ def engedely_baj(e, strong, tetelek, megvan):
         if _idegen_iras(idezet):
             return 'az idézetben nem latin és nem héber írás áll'
         return None if megvan('SEFARIA_BDB', hely, idezet) else 'az idézet nincs meg: SEFARIA_BDB %s' % hely
+    if fajta == 'konyvcsere':
+        esetek = _konyvcserek(regi, uj)
+        if not esetek:
+            return 'nem egyetlen könyvnévre cseréli a hivatkozás előtti könyvnevet (torz szót), minden más változatlanul'
+        if not tetelek or {t[0] for t in tetelek} != {'SEFARIA_BDB', 'TAHOT'}:
+            return 'a `konyvcsere` tanúja mindkettő: `SEFARIA_BDB` és `TAHOT` tétel'
+        for nev, hely, itelet, idezet in tetelek:
+            if itelet != 'igazol':
+                return 'a `konyvcsere` tanúja `igazol` ítéletű'
+            if not megvan(nev, hely, idezet):
+                return 'az idézet nincs meg: %s %s' % (nev, hely)
+        sef = [x for x in esetek if any(n == 'SEFARIA_BDB' and _par_az_idezetben(q, *x) for n, _h, _i, q in tetelek)]
+        if not sef:
+            return 'a `SEFARIA_BDB` idézete nem a beírt könyvet és számot mutatja együtt'
+        if not any(n == 'TAHOT' and _hely_a_vers(h, k, m) for k, szam in sef for m in karoli(k, szam)
+                   for n, h, _i, _q in tetelek):
+            return 'a `TAHOT` hely nem a célvers (%s)' % ', '.join(
+                '%s %s -> %s' % (k, szam, '/'.join(sorted(karoli(k, szam))) or 'nincs megfeleltetés') for k, szam in sef)
+        return None
     esetek = _konyvtorlesek(regi, uj)
     if not esetek:
         return 'nem pontosan egy könyvnév esik ki a hivatkozás elől, változatlan szám mellett'
@@ -697,14 +768,22 @@ def torles_alkalmazasa(szoveg, honnan, p, hossz, uj, jeloltek):
             continue
         egyedul = szoveg[:s] + e['uj'] + szoveg[s + m:]
         if len(egyedul) >= p + len(farok) and egyedul[:p] == szoveg[:p] and egyedul.endswith(farok):
-            valaszt.append((e, s, {s + i for i in puszta_torles(e['regi'], e['uj'])}))
+            t, be = puszta_torles(e['regi'], e['uj']), {}
+            if t is None:                                   # könyvcsere: a közös eleje és vége közti szakasz cserélődik
+                r, u = e['regi'], e['uj']
+                elol = next((i for i, (x, y) in enumerate(zip(r, u)) if x != y), min(len(r), len(u)))
+                hatul = next((i for i, (x, y) in enumerate(zip(r[::-1], u[::-1])) if x != y), min(len(r), len(u)))
+                hatul = min(hatul, len(r) - elol, len(u) - elol)
+                t, be = range(elol, len(r) - hatul), {s + elol: u[elol:len(u) - hatul]}
+            valaszt.append((e, s, {s + i for i in t}, be))
     while valaszt:
-        torolt, marad = set(), []
+        torolt, beirt, marad = set(), {}, []
         for x in valaszt:
-            if not torolt & x[2]:
+            if not (torolt | set(beirt)) & (x[2] | set(x[3])):
                 torolt |= x[2]
+                beirt.update(x[3])
                 marad.append(x)
-        ki = ''.join(c for i, c in enumerate(szoveg) if i not in torolt)
+        ki = ''.join(beirt.get(i, '') + ('' if i in torolt else c) for i, c in enumerate(szoveg)) + beirt.get(len(szoveg), '')
         if len(ki) < p + len(farok) or ki[:p] != szoveg[:p] or not ki.endswith(farok):
             valaszt = marad[:-1]
             continue
@@ -713,7 +792,8 @@ def torles_alkalmazasa(szoveg, honnan, p, hossz, uj, jeloltek):
                if op != 'equal']
 
         def erinti(x):
-            tol, ig = (h - sum(t < h for t in torolt) for h in (x[1], x[1] + len(x[0]['regi'])))
+            tol, ig = (h - sum(t < h for t in torolt) + sum(len(u) for t, u in beirt.items() if t < h)
+                       for h in (x[1], x[1] + len(x[0]['regi'])))
             return any(tol <= i <= ig if i == j else i < ig and j > tol for i, j in ops)
         jo = [x for x in marad if not erinti(x)]
         if len(jo) == len(valaszt):
