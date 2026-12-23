@@ -2473,19 +2473,18 @@ def test_y3c_lsj_vak_itelet():
 def test_s1_sajat_sornaplo():
     """A saját sornaplót az őrző teszt méri: létezik, be van kötve és zöld; hiányuk és a fajta nélküli vagy ismeretlen
     fajtájú napló bukik."""
-    orzo = 'eszkozok/teszt_orzo.py'
+    orzo = 'eszkozok/teszt_versmegf_javitas.py'
     with ideiglenes_repo() as g:
         sha = _git(g, 'rev-parse', 'HEAD')
-        sor = _sor('s-00001', 's', 'csere', 'konkordancia/Karoli_versmegfeleltetes.tsv', 'igehely_karoli=1Kir 4:21',
-                   'igehely_mt', '0', '', '5:1', 'x', 'KJV_STRONGS::1Kir 4:21::igazol::0.9', 'i', 'manual', '')
-
-        def naplo(fejlec):
-            _ir(g, 'naplok/BEOLVASZTAS/s/naplo.tsv', [
-                '%s | lanc=s | alap=%s | fogyasztó nem olvassa%s' % (B.NAPLO_CIM, sha, fejlec),
+        def naplo(fejlec, lanc='versszam', tabla='konkordancia/Karoli_versmegfeleltetes.tsv'):
+            sor = _sor(lanc + '-00001', lanc, 'csere', tabla, 'igehely_karoli=1Kir 4:21', 'igehely_mt', '0', '', '5:1',
+                       'x', 'KJV_STRONGS::1Kir 4:21::igazol::0.9', 'i', 'manual', '')
+            _ir(g, 'naplok/BEOLVASZTAS/versszam/naplo.tsv', [
+                '%s | lanc=%s | alap=%s | fogyasztó nem olvassa%s' % (B.NAPLO_CIM, lanc, sha, fejlec),
                 _sor(*B.NAPLO_OSZLOPOK), sor])
 
         def fut():
-            return cli(g, 'utomeres', naplo_ut(g, 's'))
+            return cli(g, 'utomeres', naplo_ut(g, 'versszam'))
 
         def bekot(*tesztek):
             _ir(g, B.VEDELEM_UT, ['TESZTEK = %r' % (tesztek,)])
@@ -2504,6 +2503,17 @@ def test_s1_sajat_sornaplo():
         assert kod == 1 and 'nincs bekötve' in ki, ki
         bekot(orzo)
         _ir(g, orzo, ['raise SystemExit(3)'])                         # 3. piros
+        _ir(g, 'eszkozok/teszt_orzo.py', ['raise SystemExit(0)'])     # zárt lista: más lánc, tábla vagy őrző nem mentesít
+        _ir(g, orzo, ['raise SystemExit(0)'])
+        bekot(orzo, 'eszkozok/teszt_orzo.py')
+        for kw in (dict(lanc='sece_itelet'), dict(tabla='konkordancia/SECE_G_teljes.tsv'),
+                   dict(fejlec=' | fajta=sajat_sornaplo | orzo=eszkozok/teszt_orzo.py')):
+            naplo(**dict(dict(fejlec=jo), **kw))
+            kod, ki = fut()
+            assert kod == 1 and 'nincs a zárt listán' in ki, (kw, ki)
+        naplo(jo)
+        bekot(orzo)
+        _ir(g, orzo, ['raise SystemExit(3)'])
         kod, ki = fut()
         assert kod == 1 and 'bukik (kód 3)' in ki, ki
         _ir(g, orzo, ['raise SystemExit(0)'])

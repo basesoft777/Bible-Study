@@ -91,8 +91,11 @@ LSJ_LISTA_DB, LSJ_LISTA_SHA1 = 292, '357fc060607c646fbb1a6ca0423a77d2ef7de2d5'
 NAPLO_CIM = '# BEOLVASZTÁSI NAPLÓ'
 # Saját, visszavonható sornapló (nem a tanúkapun ment át): a fejlécben `fajta=sajat_sornaplo | orzo=<teszt útvonala>`. Az
 # utómérés nem a tanúkapuval méri, hanem az őrző tesztet követeli: létezik, be van kötve a `VEDELEM_UT` `TESZTEK` listájába,
-# és zöld. Fajta nélküli vagy ismeretlen fajtájú napló a tanúkapus (szigorú) szabállyal mérődik.
+# és zöld. Ez csak a `SAJAT_SORNAPLOK` zárt listájának (lánc, tábla, őrző teszt) hármasaira áll: a fejléc magában nem mentesít. Fajta nélküli vagy ismeretlen fajtájú napló a tanúkapus (szigorú) szabállyal mérődik.
 SAJAT_SORNAPLO = 'sajat_sornaplo'
+SAJAT_SORNAPLOK = (
+    ('versszam', 'konkordancia/Karoli_versmegfeleltetes.tsv', 'eszkozok/teszt_versmegf_javitas.py'),
+)
 VEDELEM_UT = 'eszkozok/adatvedelem_tesztek.py'
 ELUT_CIM = '# ELUTASÍTOTT CSERÉK'
 TANU_FAJTAK = ('szerkesztett', 'gepi', 'szkennelt')
@@ -2286,8 +2289,13 @@ def bekotott_tesztek(gyoker):
 
 
 def sornaplo_hiba(gyoker, n):
-    """A saját sornapló őrző tesztjének hibája, vagy None (létezik, be van kötve, zöld)."""
+    """A saját sornapló hibája, vagy None: a zárt listán áll (lánc, minden érintett tábla, őrző teszt), és az őrző teszt
+    létezik, be van kötve és zöld."""
     orzo = n.fejmezok().get('orzo', '')
+    tablak = {t for lanc, t, o in SAJAT_SORNAPLOK if (lanc, o) == (n.lanc, orzo)}
+    if not tablak or not n.tablak() <= tablak:
+        return 'a saját sornapló nincs a zárt listán (lánc, tábla, őrző teszt): %s; %s; %s' % (
+            n.lanc, ', '.join(sorted(n.tablak())) or '-', orzo or '(a fejlécben nincs `orzo`)')
     if not _repobeli_ut(orzo) or not os.path.isfile(os.path.join(gyoker, *orzo.split('/'))):
         return 'az őrző teszt nem létezik: %s' % (orzo or '(a fejlécben nincs `orzo`)')
     if orzo not in bekotott_tesztek(gyoker):
