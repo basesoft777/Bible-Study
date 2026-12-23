@@ -1,5 +1,36 @@
 # A BDB-ág közös naplójának összegzése (F241-KI23.9)
 
+## A végleges állapot (2026-12-23)
+
+scope=naplo.tsv, nyitott_cserek.tsv, jel_kivetelek.tsv | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23
+
+| osztály | nyelv | megmaradt | nyersre | harmadik alakkal javított | jel visszaírva | jel kivétel |
+|---|---|---|---|---|---|---|
+| B78 | magyar | 665 | 333 | 31 | 0 | 0 |
+| atiras | angol | 40 | 0 | 0 | 0 | 0 |
+| egyeb | angol | 127 | 2 | 0 | 0 | 0 |
+| egyeb | magyar | 154 | 0 | 0 | 0 | 0 |
+| hivatkozas | angol | 1478 | 17 | 1 | 0 | 0 |
+| hivatkozas | magyar | 22 | 5 | 0 | 0 | 0 |
+| igehely | angol | 5 | 0 | 0 | 0 | 0 |
+| igehely | magyar | 0 | 4 | 0 | 0 | 0 |
+| kiesesjel | angol | 1198 | 0 | 0 | 1126 | 52 |
+| kiesesjel | magyar | 1 | 0 | 0 | 0 | 55 |
+| kotojel | angol | 3725 | 0 | 0 | 0 | 0 |
+| kotojel | magyar | 4381 | 0 | 0 | 0 | 0 |
+| mem_pe | angol | 3692 | 2 | 0 | 0 | 0 |
+| mem_pe | magyar | 3956 | 3 | 0 | 0 | 0 |
+| res_dalet | angol | 81 | 19 | 13 | 0 | 0 |
+| res_dalet | magyar | 90 | 21 | 14 | 0 | 0 |
+| szorend | angol | 14103 | 2 | 0 | 0 | 0 |
+| szorend | magyar | 15960 | 2 | 0 | 0 | 0 |
+| **összes** | angol | **24449** | **42** | **14** | **1126** | **52** |
+| **összes** | magyar | **25229** | **368** | **45** | **0** | **55** |
+
+A magyar „jel kivétel” oszlop a magyarból kivett jelet hordozó naplósorokat számolja. Visszaírt angol jel magyar pár nélkül: 51 (`jel_magyar_nelkul.tsv`). Tiltólista: `elutasitott_cserek.tsv` (521 sor).
+
+Az alábbi szakaszok a korábbi állapotok mérései.
+
 ## A szerkesztő döntése utáni állapot (2026-12-23)
 
 scope=naplo.tsv és nyitott_cserek.tsv | forras=archivum/bdb_egyreteg/dontes_vegrehajt.py | ts=2026-12-23
