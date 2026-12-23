@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-23",
-   "commit": "c06b1c81d"
+   "commit": "0989f06ef"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -87,7 +87,7 @@
   {
    "kulcs": "dt",
    "cimke": "Nyitott döntés",
-   "db": 28
+   "db": 33
   }
  ],
  "sor": [],
@@ -626,7 +626,7 @@
    "TERV_BEFOGAD"
   ]
  },
- "terkep": "flowchart LR\n  classDef stop fill:#d93025,stroke:#8c1d18,color:#ffffff,stroke-width:2px\n  classDef run fill:#1e8e3e,stroke:#0d5226,color:#ffffff,stroke-width:2px\n  classDef ready fill:#1a73e8,stroke:#0b3d91,color:#ffffff,stroke-width:2px\n  classDef wait fill:#f9ab00,stroke:#a86f00,color:#2b1d00,stroke-width:2px\n  classDef plan fill:#8e44ad,stroke:#5b2470,color:#ffffff,stroke-width:2px,stroke-dasharray:6 3\n  classDef idle fill:#80868b,stroke:#4a4f54,color:#ffffff\n  classDef dt fill:#ff6d00,stroke:#a34500,color:#ffffff,stroke-width:2px\n\n  P_MCP_BUROK[\"MCP_BUROK\"]:::plan\n  P_SZPA_AUDIT[\"SZPA_AUDIT\"]:::plan\n  P_TERV_BEFOGAD[\"TERV_BEFOGAD\"]:::plan\n  T10[\"#10 LEXIKON_LEZARAS\"]:::wait\n  T123[\"#123 MIGRACIO2\"]:::stop\n  T129[\"#129 BDB_KIADAS\"]:::stop\n  T13[\"#13 1Móz 17-től a…\"]:::idle\n  T138[\"#138 ALAPJELENTES_JAVITAS\"]:::wait\n  T153[\"#153 THAYER_KAROLI_TELJES\"]:::stop\n  T154[\"#154 BDB_H7585_PELD_15_11_HU\"]:::wait\n  T173[\"#173 KAROLI_PAROSITAS_JAVITAS\"]:::ready\n  T205[\"#205 IGESZAKASZ_ELOKESZITES\"]:::wait\n  T237[\"#237 GENERATOR_UJ_B0\"]:::wait\n  T239[\"#239 TEREMT001_CIKK\"]:::wait\n  T241[\"#241 GENERATOR_UJ_C\"]:::wait\n  T273[\"#273 PROZA_S1\"]:::stop\n  T281[\"#281 OLVASOKISERLET\"]:::stop\n  T292[\"#292 HAMART_JAVITO_KIADAS\"]:::wait\n  T297[\"#297 ANTROP001_CIKK\"]:::stop\n  T59[\"#59 SZOSZEDET\"]:::ready\n  T70[\"#70 SZOTAR_S26\"]:::wait\n  T74[\"#74 TANULMANY_JAVITAS_GEPI\"]:::ready\n  T75[\"#75 TANULMANY_JAVITAS\"]:::ready\n  T86[\"#86 ELOFIZETES_FEED\"]:::stop\n  D_DT_M3{{\"DT-M3\"}}:::dt\n  D_DT_M5{{\"DT-M5\"}}:::dt\n  D_DT_M7{{\"DT-M7\"}}:::dt\n  D_DT_M8{{\"DT-M8\"}}:::dt\n  D_DT1011{{\"DT1011\"}}:::dt\n  D_DT1012{{\"DT1012\"}}:::dt\n  D_DT1013{{\"DT1013\"}}:::dt\n  D_DT1014{{\"DT1014\"}}:::dt\n  D_DT1015{{\"DT1015\"}}:::dt\n  D_DT1238{{\"DT1238\"}}:::dt\n  D_DT2{{\"DT2\"}}:::dt\n  D_DT245{{\"DT245\"}}:::dt\n  D_DT246{{\"DT246\"}}:::dt\n  D_DT247{{\"DT247\"}}:::dt\n  D_DT254{{\"DT254\"}}:::dt\n  D_DT298{{\"DT298\"}}:::dt\n  D_DT357{{\"DT357\"}}:::dt\n  D_DT358{{\"DT358\"}}:::dt\n  D_DT359{{\"DT359\"}}:::dt\n  D_DT365{{\"DT365\"}}:::dt\n  D_DT543{{\"DT543\"}}:::dt\n  D_DT546{{\"DT546\"}}:::dt\n  D_DT547{{\"DT547\"}}:::dt\n  D_DT548{{\"DT548\"}}:::dt\n  D_DT549{{\"DT549\"}}:::dt\n  D_DT553{{\"DT553\"}}:::dt\n  D_DT555{{\"DT555\"}}:::dt\n  D_DT563{{\"DT563\"}}:::dt\n  D_DT573{{\"DT573\"}}:::dt\n  D_DT574{{\"DT574\"}}:::dt\n  D_DT74{{\"DT74\"}}:::dt\n  D_DT759{{\"DT759\"}}:::dt\n  D_DT77{{\"DT77\"}}:::dt\n  D_DT803{{\"DT803\"}}:::dt\n\n  P_MCP_BUROK --> D_DT_M3\n  P_MCP_BUROK --> D_DT_M5\n  P_MCP_BUROK --> D_DT_M7\n  P_SZPA_AUDIT --> D_DT77\n  P_TERV_BEFOGAD --> D_DT_M8\n  T10 --> D_DT2\n  T10 --> D_DT245\n  T10 --> D_DT246\n  T10 --> D_DT247\n  T10 --> D_DT547\n  T10 --> D_DT553\n  T10 --> D_DT555\n  T10 --> D_DT74\n  T10 --> D_DT759\n  T10 --> T123\n  T10 --> T239\n  T10 --> T241\n  T10 --> T273\n  T10 --> T292\n  T10 --> T297\n  T123 --> D_DT543\n  T123 --> D_DT546\n  T123 --> D_DT547\n  T123 --> D_DT548\n  T123 --> D_DT549\n  T123 --> D_DT563\n  T123 --> D_DT573\n  T123 --> D_DT574\n  T123 --> T239\n  T123 --> T241\n  T123 --> T273\n  T123 --> T297\n  T129 --> T123\n  T129 --> T153\n  T129 --> T154\n  T129 --> T239\n  T129 --> T241\n  T129 --> T292\n  T13 --> T10\n  T138 --> T239\n  T138 --> T241\n  T138 --> T292\n  T153 --> T239\n  T153 --> T241\n  T153 --> T292\n  T154 --> T239\n  T154 --> T241\n  T154 --> T292\n  T205 --> D_DT1238\n  T205 --> D_DT803\n  T205 --> T123\n  T205 --> T239\n  T205 --> T241\n  T205 --> T273\n  T205 --> T292\n  T205 --> T297\n  T237 --> T239\n  T237 --> T241\n  T237 --> T292\n  T239 --> D_DT1011\n  T239 --> D_DT1012\n  T239 --> D_DT1013\n  T239 --> D_DT1014\n  T239 --> D_DT1015\n  T239 --> T273\n  T239 --> T297\n  T241 --> T239\n  T241 --> T273\n  T273 --> T297\n  T281 --> T153\n  T281 --> T154\n  T281 --> T239\n  T281 --> T241\n  T281 --> T292\n  T292 --> T241\n  T292 --> T273\n  T70 --> D_DT74\n  T70 --> T273\n  T74 --> D_DT1238\n  T75 --> D_DT1238\n  T75 --> D_DT254\n  T86 --> D_DT298\n  T86 --> D_DT357\n  T86 --> D_DT358\n  T86 --> D_DT359\n  T86 --> D_DT365\n  T86 --> T123\n  T86 --> T153\n  T86 --> T154\n  T86 --> T239\n  T86 --> T241\n  T86 --> T273\n  T86 --> T292\n  T86 --> T297",
+ "terkep": "flowchart LR\n  classDef stop fill:#d93025,stroke:#8c1d18,color:#ffffff,stroke-width:2px\n  classDef run fill:#1e8e3e,stroke:#0d5226,color:#ffffff,stroke-width:2px\n  classDef ready fill:#1a73e8,stroke:#0b3d91,color:#ffffff,stroke-width:2px\n  classDef wait fill:#f9ab00,stroke:#a86f00,color:#2b1d00,stroke-width:2px\n  classDef plan fill:#8e44ad,stroke:#5b2470,color:#ffffff,stroke-width:2px,stroke-dasharray:6 3\n  classDef idle fill:#80868b,stroke:#4a4f54,color:#ffffff\n  classDef dt fill:#ff6d00,stroke:#a34500,color:#ffffff,stroke-width:2px\n\n  P_MCP_BUROK[\"MCP_BUROK\"]:::plan\n  P_SZPA_AUDIT[\"SZPA_AUDIT\"]:::plan\n  P_TERV_BEFOGAD[\"TERV_BEFOGAD\"]:::plan\n  T10[\"#10 LEXIKON_LEZARAS\"]:::wait\n  T123[\"#123 MIGRACIO2\"]:::stop\n  T129[\"#129 BDB_KIADAS\"]:::stop\n  T13[\"#13 1Móz 17-től a…\"]:::idle\n  T138[\"#138 ALAPJELENTES_JAVITAS\"]:::wait\n  T153[\"#153 THAYER_KAROLI_TELJES\"]:::stop\n  T154[\"#154 BDB_H7585_PELD_15_11_HU\"]:::wait\n  T173[\"#173 KAROLI_PAROSITAS_JAVITAS\"]:::ready\n  T205[\"#205 IGESZAKASZ_ELOKESZITES\"]:::wait\n  T237[\"#237 GENERATOR_UJ_B0\"]:::wait\n  T239[\"#239 TEREMT001_CIKK\"]:::wait\n  T241[\"#241 GENERATOR_UJ_C\"]:::wait\n  T273[\"#273 PROZA_S1\"]:::stop\n  T281[\"#281 OLVASOKISERLET\"]:::stop\n  T292[\"#292 HAMART_JAVITO_KIADAS\"]:::wait\n  T297[\"#297 ANTROP001_CIKK\"]:::stop\n  T59[\"#59 SZOSZEDET\"]:::ready\n  T70[\"#70 SZOTAR_S26\"]:::wait\n  T74[\"#74 TANULMANY_JAVITAS_GEPI\"]:::ready\n  T75[\"#75 TANULMANY_JAVITAS\"]:::ready\n  T86[\"#86 ELOFIZETES_FEED\"]:::stop\n  D_DT_M3{{\"DT-M3\"}}:::dt\n  D_DT_M5{{\"DT-M5\"}}:::dt\n  D_DT_M7{{\"DT-M7\"}}:::dt\n  D_DT_M8{{\"DT-M8\"}}:::dt\n  D_DT1011{{\"DT1011\"}}:::dt\n  D_DT1012{{\"DT1012\"}}:::dt\n  D_DT1013{{\"DT1013\"}}:::dt\n  D_DT1014{{\"DT1014\"}}:::dt\n  D_DT1015{{\"DT1015\"}}:::dt\n  D_DT1238{{\"DT1238\"}}:::dt\n  D_DT1239{{\"DT1239\"}}:::dt\n  D_DT1240{{\"DT1240\"}}:::dt\n  D_DT1241{{\"DT1241\"}}:::dt\n  D_DT1242{{\"DT1242\"}}:::dt\n  D_DT1243{{\"DT1243\"}}:::dt\n  D_DT2{{\"DT2\"}}:::dt\n  D_DT245{{\"DT245\"}}:::dt\n  D_DT246{{\"DT246\"}}:::dt\n  D_DT247{{\"DT247\"}}:::dt\n  D_DT254{{\"DT254\"}}:::dt\n  D_DT298{{\"DT298\"}}:::dt\n  D_DT357{{\"DT357\"}}:::dt\n  D_DT358{{\"DT358\"}}:::dt\n  D_DT359{{\"DT359\"}}:::dt\n  D_DT365{{\"DT365\"}}:::dt\n  D_DT543{{\"DT543\"}}:::dt\n  D_DT546{{\"DT546\"}}:::dt\n  D_DT547{{\"DT547\"}}:::dt\n  D_DT548{{\"DT548\"}}:::dt\n  D_DT549{{\"DT549\"}}:::dt\n  D_DT553{{\"DT553\"}}:::dt\n  D_DT555{{\"DT555\"}}:::dt\n  D_DT563{{\"DT563\"}}:::dt\n  D_DT573{{\"DT573\"}}:::dt\n  D_DT574{{\"DT574\"}}:::dt\n  D_DT74{{\"DT74\"}}:::dt\n  D_DT759{{\"DT759\"}}:::dt\n  D_DT77{{\"DT77\"}}:::dt\n  D_DT803{{\"DT803\"}}:::dt\n\n  P_MCP_BUROK --> D_DT_M3\n  P_MCP_BUROK --> D_DT_M5\n  P_MCP_BUROK --> D_DT_M7\n  P_SZPA_AUDIT --> D_DT77\n  P_TERV_BEFOGAD --> D_DT_M8\n  T10 --> D_DT2\n  T10 --> D_DT245\n  T10 --> D_DT246\n  T10 --> D_DT247\n  T10 --> D_DT547\n  T10 --> D_DT553\n  T10 --> D_DT555\n  T10 --> D_DT74\n  T10 --> D_DT759\n  T10 --> T123\n  T10 --> T239\n  T10 --> T241\n  T10 --> T273\n  T10 --> T292\n  T10 --> T297\n  T123 --> D_DT543\n  T123 --> D_DT546\n  T123 --> D_DT547\n  T123 --> D_DT548\n  T123 --> D_DT549\n  T123 --> D_DT563\n  T123 --> D_DT573\n  T123 --> D_DT574\n  T123 --> T239\n  T123 --> T241\n  T123 --> T273\n  T123 --> T297\n  T129 --> T123\n  T129 --> T153\n  T129 --> T154\n  T129 --> T239\n  T129 --> T241\n  T129 --> T292\n  T13 --> T10\n  T138 --> T239\n  T138 --> T241\n  T138 --> T292\n  T153 --> T239\n  T153 --> T241\n  T153 --> T292\n  T154 --> T239\n  T154 --> T241\n  T154 --> T292\n  T205 --> D_DT1238\n  T205 --> D_DT803\n  T205 --> T123\n  T205 --> T239\n  T205 --> T241\n  T205 --> T273\n  T205 --> T292\n  T205 --> T297\n  T237 --> T239\n  T237 --> T241\n  T237 --> T292\n  T239 --> D_DT1011\n  T239 --> D_DT1012\n  T239 --> D_DT1013\n  T239 --> D_DT1014\n  T239 --> D_DT1015\n  T239 --> T273\n  T239 --> T297\n  T241 --> T239\n  T241 --> T273\n  T273 --> T297\n  T281 --> T153\n  T281 --> T154\n  T281 --> T239\n  T281 --> T241\n  T281 --> T292\n  T292 --> T241\n  T292 --> T273\n  T70 --> D_DT74\n  T70 --> T273\n  T74 --> D_DT1238\n  T75 --> D_DT1238\n  T75 --> D_DT1239\n  T75 --> D_DT1240\n  T75 --> D_DT1241\n  T75 --> D_DT1242\n  T75 --> D_DT1243\n  T75 --> D_DT254\n  T86 --> D_DT298\n  T86 --> D_DT357\n  T86 --> D_DT358\n  T86 --> D_DT359\n  T86 --> D_DT365\n  T86 --> T123\n  T86 --> T153\n  T86 --> T154\n  T86 --> T239\n  T86 --> T241\n  T86 --> T273\n  T86 --> T292\n  T86 --> T297",
  "dontesek": {
   "nyitott": [
    {
@@ -908,6 +908,56 @@
      "🟡"
     ],
     "sor": 971
+   },
+   {
+    "id": "DT1239",
+    "feladat": "#75 TANULMANY_JAVITAS (T0, a DT61 1. esete; TM4.1)",
+    "kerdes": "1Móz 9:1-17: Isten letett hadi íja-e a szivárvány? A Remez (112. sor) és a Sod (120. sor) jelzés nélkül a hadi íj olvasatra épül. Mért: a *kesét* 76 előfordulásából 4 szivárvány, a többi íj; a szakasz harcot nem említ. Talált hiba: a tanulmány Westermannt és Wenhamot a támogatók közé sorolja, Stander (HTS 58/4, 2002) szerint nem fogadják el; ez bármelyik válasz mellett javul. *(forrás: `naplok/TANULMANY_JAVITAS_T0.md` 1. eset)*",
+    "allapot": "nyitott",
+    "jelek": [
+     "🟡"
+    ],
+    "sor": 1169
+   },
+   {
+    "id": "DT1240",
+    "feladat": "#75 TANULMANY_JAVITAS (T0, a DT61 2. esete; TM3.2)",
+    "kerdes": "1Móz 15:6: betudott igazság vagy szövetségi elismerés az „igazságul tulajdoníttatott”? A tanulmány bemutatja a vitát, és kimondja, hogy a hagyományos olvasatot követi; a Peshat „helyettesítő igazságként” kifejezése (72. sor) többet mond a héber szövegnél. A Sod nem erre épül. Mért: a *chásav* és a *cedaká* két versben áll együtt (1Móz 15:6; Zsolt 106:31). *(forrás: `naplok/TANULMANY_JAVITAS_T0.md` 2. eset)*",
+    "allapot": "nyitott",
+    "jelek": [
+     "🟡"
+    ],
+    "sor": 1170
+   },
+   {
+    "id": "DT1241",
+    "feladat": "#75 TANULMANY_JAVITAS (T0, a DT61 3. esete; TM3.1, részben TM3.3)",
+    "kerdes": "1Móz 1:1: bizonyítja-e a *bará* ige a semmiből teremtést? A tanulmány érve („soha” emberi cselekvésre) proveniencia nélküli, és nem áll: a Qal 38 előfordulásának mindig Isten az alanya, a Piél 5 előfordulása viszont emberi munka (Józs 17:15, 17:18; Ez 21:19; 23:47). Az isteni alany azt mutatja, ki teremt, nem azt, hogy miből. A túl tág állítás az 1Móz 1:2–2:3 tanulmány három sorában is áll. *(forrás: `naplok/TANULMANY_JAVITAS_T0.md` 3. eset)*",
+    "allapot": "nyitott",
+    "jelek": [
+     "🟡"
+    ],
+    "sor": 1171
+   },
+   {
+    "id": "DT1242",
+    "feladat": "#75 TANULMANY_JAVITAS (T0, a DT61 4. esete; TM3.3)",
+    "kerdes": "1Móz 1:2–2:3: az uralomra szóló megbízás-e Isten képmása? A tanulmány lexikai érve Middleton mellett dönt, proveniencia nélkül. Mért: a *celem* 17 előfordulásából 10 tárgyi kép, ebből 6 bálvány; a „túlnyomórészt bálványszobor” túlzás, és a királyszobor-párhuzam már Middleton érve, nem új lelet. A Sod nem erre épül. *(forrás: `naplok/TANULMANY_JAVITAS_T0.md` 4. eset)*",
+    "allapot": "nyitott",
+    "jelek": [
+     "🟡"
+    ],
+    "sor": 1172
+   },
+   {
+    "id": "DT1243",
+    "feladat": "#75 TANULMANY_JAVITAS (T0, a DT61 5. esete, tájékoztató; TM1.2)",
+    "kerdes": "1Móz 14: Krisztus jelent-e meg Melkizedekben? A Sod (92. sor) feltételes, és csak előképet feltételez, tehát nem a vita egyik oldalára épül (DT62 b). Talált hiba: a tanulmány Derek Prince-t a krisztofánia képviselőjének mondja, a két megnyitott tanításában viszont nyitva hagyja a kérdést; ez bármelyik válasz mellett javul. *(forrás: `naplok/TANULMANY_JAVITAS_T0.md` 5. eset)*",
+    "allapot": "nyitott",
+    "jelek": [
+     "🟡"
+    ],
+    "sor": 1173
    }
   ],
   "alkalmazasra_var": [

@@ -4,27 +4,27 @@
 
 Öt tanulmányban olyan következtetés áll, amely egy vitatott kérdés egyik oldalára épül. Mindegyiknél három út van: **marad**, de kiírjuk, hogy ez a mi olvasatunk; **feltételes** lesz („Ha …”); vagy **kikerül** a legmélyebb értelmezési rétegből (Sod).
 
-**1. Isten letett hadi íja-e a szivárvány?** (1Móz 9:1-17; DT-F75bb)
+**1. Isten letett hadi íja-e a szivárvány?** (1Móz 9:1-17; DT1239)
 - Ma: „A szivárvány mint »felfüggesztett hadi íj« képe […] azt sugallja, hogy Isten ítélő haragja nem tűnt el”.
 - Utána: „Ha a szó itt a hadi íjat is felidézi, akkor a félretett íj azt mutatja, hogy Isten özönvízzel többé nem sújt.”
 - **Ajánlás: feltételes.** A szöveg nem mondja ki, hogy Isten fegyvert tesz le. Hibát is találtam: a tanulmány Westermannt és Wenhamot a kép támogatói közé sorolja, a megnyitott szakcikk szerint viszont nem fogadják el.
 
-**2. Mit jelent, hogy Ábrám hite „igazságul tulajdoníttatott”?** (1Móz 15; DT-F75bc)
+**2. Mit jelent, hogy Ábrám hite „igazságul tulajdoníttatott”?** (1Móz 15; DT1240)
 - Ma: Isten a hitet „fogadja el helyettesítő igazságként”.
 - Utána: „Isten ezt a bizalmat igazságul számítja be neki”; a vitánál pedig: „A tanulmány a hagyományos olvasatot követi; ez választás, a héber mondat a betudás módját nem mondja meg.”
 - **Ajánlás: marad, a mi olvasatunkként jelölve.** A tanulmány ma is bemutatja mindkét oldalt, és a Sod nem erre épül.
 
-**3. Bizonyítja-e a „teremtett” ige, hogy Isten a semmiből teremtett?** (1Móz 1:1; DT-F75bd)
+**3. Bizonyítja-e a „teremtett” ige, hogy Isten a semmiből teremtett?** (1Móz 1:1; DT1241)
 - Ma: az ige „soha nem szerepel emberi alkotó cselekvésre”, és ez „lexikai bizonyíték”.
 - Utána: „Az ige megmondja, ki teremt, de azt nem, hogy miből. Ha a vers mindennek a kezdetéről szól, akkor a semmiből teremtés következik belőle.”
 - **Ajánlás: feltételes.** Az ige egy másik igetörzsben emberi munkát is jelöl (erdőt irtani), és ugyanez az ige áll az ember teremtésénél is, akit Isten a föld porából formált. A tanítás maga nem gyengül, csak nem ezen az érven áll.
 
-**4. Az uralkodásra szóló megbízás-e az, hogy az ember Isten képmása?** (1Móz 1:2–2:3; DT-F75be)
+**4. Az uralkodásra szóló megbízás-e az, hogy az ember Isten képmása?** (1Móz 1:2–2:3; DT1242)
 - Ma: a „képmás” szót „túlnyomórészt bálványszobrokra” használják, tehát minden ember Isten „felállított szobra”.
 - Utána: „A szó 17 előfordulásából 10 tárgyi képet jelöl, ezek közül 6 bálványt. A tanulmány munkahipotézise, hogy a képmás az uralomra szóló megbízásban mutatkozik meg.”
 - **Ajánlás: marad, a mi olvasatunkként jelölve, javított számokkal.** A vers maga is összeköti a kettőt („képünkre … és uralkodjék”).
 
-**5. Krisztus jelent-e meg Melkizedekben?** (1Móz 14; DT-F75bf)
+**5. Krisztus jelent-e meg Melkizedekben?** (1Móz 14; DT1243)
 - Ma: „Ha Melkizedek megjelenése valóban Krisztus-előkép […]”; a megjelenés-olvasat képviselője Derek Prince.
 - Utána: a Sod változatlan; a vitánál: „Derek Prince nyitva hagyja, hogy Melkizedek Krisztus megjelenése volt-e.”
 - **Ajánlás: a Sod marad, csak a Prince-re hivatkozás javul.** A mondat ma is feltételes, Prince pedig a megnyitott tanításaiban nem állítja azt, amit a tanulmány neki tulajdonít.
@@ -58,7 +58,7 @@ A cselekvő megállapítása és a jelentés szerinti csoportosítás `manual`, 
 
 ---
 
-## 1. eset — 1Móz 9:1-17: a szivárvány mint hadi íj (DT-F75bb)
+## 1. eset — 1Móz 9:1-17: a szivárvány mint hadi íj (DT1239)
 
 **A vitatott hely, szó szerint** (`genezis/1Moz_9v1-17_bovitett.md`, 112. sor): „a kép mögött valószínűleg az áll, hogy Isten szimbolikusan "leteszi" saját harci fegyverét a felhőkbe, amelyet korábban (az özönvízben) az ítéletnél "használt".”
 
@@ -100,7 +100,7 @@ A Sod második mondata (a jel Istennek szól) **nem** épül a hadi íjra: a 9:1
 
 **112. sor**, első mondat:
 
-> A קֶשֶׁת (*kesét*) szó a Szentírásban a szivárvány helyein kívül íjat, többnyire fegyvert jelent. A tanulmány munkahipotézise (DT-F75bb), hogy a kép mögött ez áll: Isten jelképesen félreteszi a hadi íját a felhőbe az özönvíz ítélete után. Ez vitatott olvasat (lásd a ⚠️ pontot).
+> A קֶשֶׁת (*kesét*) szó a Szentírásban a szivárvány helyein kívül íjat, többnyire fegyvert jelent. A tanulmány munkahipotézise (DT1239), hogy a kép mögött ez áll: Isten jelképesen félreteszi a hadi íját a felhőbe az özönvíz ítélete után. Ez vitatott olvasat (lásd a ⚠️ pontot).
 
 **120. sor**, első mondat:
 
@@ -136,7 +136,7 @@ A Sod második mondata (a jel Istennek szól) **nem** épül a hadi íjra: a 9:1
 
 ---
 
-## 2. eset — 1Móz 15:6: „igazságul tulajdoníttatott” (DT-F75bc)
+## 2. eset — 1Móz 15:6: „igazságul tulajdoníttatott” (DT1240)
 
 **A vitatott hely, szó szerint** (`genezis/1Moz_15_bovitett.md`, 98. sor): „A projekt pünkösdi/karizmatikus munkahipotézise a hagyományos, hit általi igazság-betudás olvasatot követi, de a vita létezését jelezni szükséges.”
 
@@ -176,11 +176,11 @@ Az „idegen igazság” kifejezést Kálvin itteni szövegében nem találtam m
 
 > Ez nem érzelmi bizakodás, hanem konkrét, tárgyi bizalom egy ellenőrizhetetlen ígéretben; Isten ezt a bizalmat igazságul számítja be neki — a *chásav* ige a számvetés, betudás szava. Hogy ez mit jelent pontosan, arról lásd a ⚠️ pontot.
 
-**85. sor**, az első mondat elé: „A tanulmány munkahipotézise szerint (DT-F75bc, lásd ⚠️), amely Pál érvelését követi (Róm 4), ”; a mondat folytatása változatlan („a fejezet teológiai súlypontja a 15:6: …”).
+**85. sor**, az első mondat elé: „A tanulmány munkahipotézise szerint (DT1240, lásd ⚠️), amely Pál érvelését követi (Róm 4), ”; a mondat folytatása változatlan („a fejezet teológiai súlypontja a 15:6: …”).
 
 **98. sor**, utolsó mondat:
 
-> A tanulmány a projekt munkahipotéziseként (DT-F75bc) a hagyományos olvasatot követi: a hit által kapott igazság Isten ajándéka, nem Ábrám teljesítménye. Ez választás, nem bizonyítás: a héber mondat a betudás tényét mondja ki, a módját nem. Ugyanez a szókapcsolat a Zsolt 106:31-ben Fineás tettéről áll. 【NAPLO: scope=TAHOT-teljes+TAGNT-teljes | forras=TAGNT_kivonat.tsv+TAHOT_kivonat.tsv | strong=H2803+H6666 | n=2 | ts=2026-12-23T11:49Z】
+> A tanulmány a projekt munkahipotéziseként (DT1240) a hagyományos olvasatot követi: a hit által kapott igazság Isten ajándéka, nem Ábrám teljesítménye. Ez választás, nem bizonyítás: a héber mondat a betudás tényét mondja ki, a módját nem. Ugyanez a szókapcsolat a Zsolt 106:31-ben Fineás tettéről áll. 【NAPLO: scope=TAHOT-teljes+TAGNT-teljes | forras=TAGNT_kivonat.tsv+TAHOT_kivonat.tsv | strong=H2803+H6666 | n=2 | ts=2026-12-23T11:49Z】
 
 ### B) Feltételesen
 
@@ -202,7 +202,7 @@ A Sod (93. sor) nem erre a vitára épül, onnan nincs mit kivenni. A megfelelő
 
 ---
 
-## 3. eset — 1Móz 1:1: a *bará* és a semmiből teremtés (DT-F75bd)
+## 3. eset — 1Móz 1:1: a *bará* és a semmiből teremtés (DT1241)
 
 **A vitatott hely, szó szerint** (`genezis/1Moz_1v1_bovitett.md`, 91. sor): „A gyök kizárólagos, minden kivétel nélküli teológiai szűkítése […] önmagában **lexikai bizonyíték** […] erősebb érv a hagyományos oldal mellett, mint az etimológiai rokonság önmagában, és eddig egyik tekintély […] nem kötötte össze explicit ezzel a lexikai ténnyel.”
 
@@ -251,7 +251,7 @@ A Sod (93. sor) nem erre a vitára épül, onnan nincs mit kivenni. A megfelelő
 
 **91. sor**, a „**De a BDB tényleges …**” kezdetű résztől a végéig:
 
-> **A használat viszont Isten cselekvését emeli ki:** Qal alakban az igének mindig Isten az alanya. Ez azt mutatja meg, ki teremt, és nem azt, hogy miből; Ibn Ezra az 1Móz 1:21 és 1:27 alapján tagadja is, hogy az ige önmagában semmiből teremtést jelentene, Ramban szerint viszont a hébernek erre nincs más szava. A tanulmány a projekt munkahipotéziseként (DT-F75bd) a hagyományos olvasatot követi; ezt nem egymagában az ige hordozza, hanem az önálló főmondatként olvasott vers és a Zsid 11:3.
+> **A használat viszont Isten cselekvését emeli ki:** Qal alakban az igének mindig Isten az alanya. Ez azt mutatja meg, ki teremt, és nem azt, hogy miből; Ibn Ezra az 1Móz 1:21 és 1:27 alapján tagadja is, hogy az ige önmagában semmiből teremtést jelentene, Ramban szerint viszont a hébernek erre nincs más szava. A tanulmány a projekt munkahipotéziseként (DT1241) a hagyományos olvasatot követi; ezt nem egymagában az ige hordozza, hanem az önálló főmondatként olvasott vers és a Zsid 11:3.
 
 **82. sor**, a „nincs előtte létező anyag” után: „ (a projekt munkahipotézise, lásd ⚠️ 2)”. A **94., 106., 118., 122. sor** marad.
 
@@ -290,7 +290,7 @@ Három hely ismétli a túl tág állítást, bármelyik választ adja is a szer
 
 ---
 
-## 4. eset — 1Móz 1:2–2:3: Isten képmása (DT-F75be)
+## 4. eset — 1Móz 1:2–2:3: Isten képmása (DT1242)
 
 **A vitatott hely, szó szerint** (`genezis/1Moz_1v2-2v3_bovitett.md`, 230. sor): „"kifaragott/kivésett kép", túlnyomórészt bálványszobrokra alkalmazva — közvetlenül alátámasztja és élesíti Middleton érvelését. […] minden ember Isten "felállított szobra" […] nem metafora, hanem a korabeli hallgatóság számára szó szerint érthető, politikai súlyú kijelentés. Ez a lexikai adat eddig nem szerepelt a vita egyik idézett szerzőjénél sem ebben a tanulmányban.”
 
@@ -333,7 +333,7 @@ A 230. sor utolsó mondata („eddig nem szerepelt …”) ezért félrevezető:
 
 **230. sor**, a teljes pont:
 
-> - **📚 Lexikai adalék Middleton nézetéhez:** a *celem* (H6754) 17 előfordulásából 10 tárgyi képet jelöl, köztük 6 bálványt (lásd az eredeti szövegnél). Ez illik ahhoz a párhuzamhoz, amelyre Middleton is épít: az ókori közel-keleti királyok szobrot állítottak a birodalom olyan részein, ahol személyesen nem voltak jelen. Ha az 1Móz 1:26-27 ezt a szókészletet alkalmazza minden emberre, akkor az ember Isten uralmának élő képviselője a teremtésben. A tanulmány a projekt munkahipotéziseként (DT-F75be) ezt az olvasatot követi, mert az 1:26 a képmást és az uralkodást egy mondatban köti össze. Nem zárja ki a másik kettőt: az 1Móz 5:3-ban ugyanez a szó apa és fiú hasonlóságát jelöli, uralom nélkül.
+> - **📚 Lexikai adalék Middleton nézetéhez:** a *celem* (H6754) 17 előfordulásából 10 tárgyi képet jelöl, köztük 6 bálványt (lásd az eredeti szövegnél). Ez illik ahhoz a párhuzamhoz, amelyre Middleton is épít: az ókori közel-keleti királyok szobrot állítottak a birodalom olyan részein, ahol személyesen nem voltak jelen. Ha az 1Móz 1:26-27 ezt a szókészletet alkalmazza minden emberre, akkor az ember Isten uralmának élő képviselője a teremtésben. A tanulmány a projekt munkahipotéziseként (DT1242) ezt az olvasatot követi, mert az 1:26 a képmást és az uralkodást egy mondatban köti össze. Nem zárja ki a másik kettőt: az 1Móz 5:3-ban ugyanez a szó apa és fiú hasonlóságát jelöli, uralom nélkül.
 
 A **212. és a 290. sor** a fenti cserén túl marad.
 
@@ -353,7 +353,7 @@ A Sod (234. sor) a nyugalomról szól, onnan nincs mit kivenni. A megfelelője: 
 
 ---
 
-## 5. eset — 1Móz 14: Melkizedek (DT-F75bf)
+## 5. eset — 1Móz 14: Melkizedek (DT1243)
 
 **A vitatott hely, szó szerint** (`genezis/1Moz_14_bovitett.md`, 92. sor): „Ha Melkizedek megjelenése valóban Krisztus-előkép (lásd a ⚠️ pontot lent), akkor a jelenet egy mélyebb mintázatot is hordoz: **a kenyér és a bor** […] előlegezi azt a mintát, amelyet Jézus az utolsó vacsorán betölt.”
 
