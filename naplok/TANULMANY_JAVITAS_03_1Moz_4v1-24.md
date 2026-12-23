@@ -39,12 +39,21 @@ Modell: `claude-opus-5-6` (gazda, felhő; a kért modell Opus 5.6, egyezik)
 - A Nód-pont és a Lámek-pont átfogalmazása: `manual`, a forráslap alapján.
 - Adattáblában a H1892 és a H1893 nem áll (`adat/elofordulasok.tsv`, `adat/jeloltek.tsv`, `adat/kulcsszavak.tsv`; `manual`, `grep`).
 
+## Javítókör (a 3. kapitány besorolása, a #1486 kommentje, 2026-12-23)
+
+| # | Tétel | Állapot |
+|---|---|---|
+| 1 | 4. szakasz, Remez: a *tesuká* harmadik helye | javítva: Én 7:11 helyett Én 7:10, a proveniencia-sor a bekezdés alatt; a fájlban máshol nem állt |
+| 2 | 3. szakasz, Lámek dala | javítva: kikerült a vitás pontok listájából, a lista alatt megjegyzésként áll, Westermann és Cassuto nevével; új állítás nincs benne |
+| 3 | 6. szakasz, poligámia | javítva: a „minden kommentár szerint” kikerült; az állítás marad, mert a mondat a szövegre hivatkozik (a bűn eszkalálódása, a bosszúdal), `manual` |
+| 4 | 4. szakasz vége, a motívumnapló-kivonatra mutató sor | javítva: törölve, mert a kivonat nem létezik |
+
+**4 tétel, 4 javítva.** Lekérdezés: `lekerdez.py scan H8669`: 1Móz 3:16, 1Móz 4:7, Én 7:10; `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H8669 | n=3 | ts=2026-12-23T17:33Z`
+
 ## Észrevett, nem javított
 
-- 4. szakasz, Remez: „Én 7:11”; a repó adatában a szó az Én 7:10-ben áll (a fenti H8669-lekérdezés). Ugyanott a „két ritka szó” a *másal* igére nem igazolt.
-- 4. szakasz vége: „lásd a fejezet végén mellékelt, frissített motívum-napló kivonatot”; ilyen kivonat a fájlban nincs, a v2-ben sem volt.
+- 4. szakasz, Remez: a „két ritka szó” a *másal* igére nem igazolt.
 - 3. szakasz, „A Kain jele mibenléte”: a jel „valószínűbb értelmezése” mellett nincs megnevezett képviselő; a tanulmány saját mérlegelése, nem vitás oldal, ezért maradt.
-- 6. szakasz: a poligámiáról szóló „minden kommentár szerint” állítás forrás nélkül áll.
 - 7. szakasz: a „hiábavalóvá lenni” származtatás a H1892-é (← H1891), nem a személynévé; a mondat a kulcsszó-tábla szójátékára utal, és így igaz maradt.
 - Önellenőrzés: a „spirituális” szóról azt írja, hogy nincs a szövegben; a Sodban áll („spirituális elvet”).
 

@@ -5,7 +5,9 @@ a versben Ábel személyneve áll; a Nód-kérdésből a nem igazolt jelképes
 olvasat kikerült, a földrajzi olvasat megnevezett képviselőket kapott;
 Lámek dalánál a képviselő nélküli második olvasat kikerült; a Sod angol
 szava magyarra cserélve; az Alkalmazás rész és a nevesített tanítók
-kikerültek.)*
+kikerültek. Javítókör: a tesuká harmadik helye Én 7:10; Lámek dala a vitás
+pontok közül megjegyzésbe került; a poligámiánál a „minden kommentár
+szerint” és a nem létező motívumnapló-kivonatra mutató sor kikerült.)*
 
 *v2 — 2026.09.03 (Új, kötelező 7. szakasz — Lexikai audit — felvéve;
 nincs új tartalmi lelet; a 8 "kiaknázatlan" LXX-jelző [Zsid 11:4/12:24]
@@ -115,8 +117,9 @@ A תְּשׁוּקָה (*tesuká*) szó tudatos megismétlése a 3:16 és a 4:7 
 - **Miért utasította el Isten Kain áldozatát?** Egyesek (pl. Gordon **Wenham**, Derek **Kidner**) a felajánlás *típusára* helyezik a hangsúlyt — Ábel véres, elsőszülött-áldozata szemben Kain gabona-felajánlásával —, míg mások (pl. Victor **Hamilton**, Bruce **Waltke**) hangsúlyozzák, hogy a szöveg nem mond semmit az áldozat típusának hierarchiájáról, és a probléma Kain *szívében/hozzáállásában* keresendő (ezt támogatja a Zsid 11:4 is, amely a *hit* különbségét emeli ki, nem az áldozat anyagát).
 - **A „Kain jele" mibenléte.** A szöveg nem specifikálja a jel formáját; történelmileg léteztek (ma egyöntetűen elutasított, tudományosan és erkölcsileg tarthatatlan) fajgyűlölő félreértelmezések, amelyek a jelet bőrszínnel azonosították — ezeket a mai kommentárirodalom (pl. **Hamilton**, **Westermann**) egyértelműen és határozottan elveti; a jel valószínűbb értelmezése egy védelmet jelző isteni ígéret vagy külső jel (esetleg testi jegy), amelynek pontos formája nyitott kérdés marad.
 - **Nód földrajzi helye.** **Josephus Flavius** (*A zsidók története* I.2.2) valóságos helynek veszi, ahol Kain letelepedett és várost épített. **Keil–Delitzsch** és a *Cambridge Bible* az 1Móz 4:16 magyarázatában a nevet „bujdosás" értelműnek, a vidéket pedig meghatározhatatlannak tartja.
-- **Lámek dalának irodalmi/időbeli besorolása.** A vers (23-24. vers) formailag a Biblia egyik legrégebbi költői töredékének tartható; **Westermann** és **Cassuto** önálló, korábbi eredetű énekbetétnek veszi, amelyet a szerkesztő illesztett be.
 - **A 4. és 5. fejezet genealógiájának viszonya.** A két listában több azonos vagy hasonló név szerepel (Hénok, Lámek, Metusélah/Metusaél) — vitatott, hogy ez két, egymástól független hagyomány párhuzamos lejegyzése-e (**Westermann**), vagy tudatos irodalmi kontraszt a kainita és a sétita vonal között (**Waltke**, **Hamilton**: a Kain-vonal kultúrateremtő, de Istent nem említő nemzedékek; a Séth-vonal az Úr nevének segítségül hívásával zárul).
+
+*Megjegyzés Lámek dalának irodalmi besorolásához:* a vers (23-24. vers) formailag a Biblia egyik legrégebbi költői töredékének tartható; **Westermann** és **Cassuto** önálló, korábbi eredetű énekbetétnek veszi, amelyet a szerkesztő illesztett be.
 
 ---
 
@@ -136,7 +139,9 @@ A תְּשׁוּקָה (*tesuká*) szó tudatos megismétlése a 3:16 és a 4:7 
 > 🔗 „...és a te vágyakozásod a te férjed felé lesz, ő pedig uralkodik te rajtad." (1Móz 3:16, Károli)
 > *(kulcsszó: vágyakozás — héberül tesuká, uralkodás — héberül másal)*
 
-**Miért kapcsolódik:** a 4:7 szó szerint, ugyanazzal a két ritka szóval idézi vissza a 3:16 szerkezetét — a bűn Kainhoz való viszonyát a nő-férfi bukott viszonyának mintájára írja le. *Ismétlődő motívum korábbi tanulmányodból: a „tesuká" szó (H8669) az egész Szentírásban mindössze háromszor fordul elő — 1Móz 3:16, 1Móz 4:7, és Én 7:11 —, ezért ez a kapcsolat különösen erős, konkordancia-alapú azonosítás, nem csupán tartalmi rokonság.*
+**Miért kapcsolódik:** a 4:7 szó szerint, ugyanazzal a két ritka szóval idézi vissza a 3:16 szerkezetét — a bűn Kainhoz való viszonyát a nő-férfi bukott viszonyának mintájára írja le. *Ismétlődő motívum korábbi tanulmányodból: a „tesuká" szó (H8669) az egész Szentírásban mindössze háromszor fordul elő — 1Móz 3:16, 1Móz 4:7, és Én 7:10 —, ezért ez a kapcsolat különösen erős, konkordancia-alapú azonosítás, nem csupán tartalmi rokonság.*
+
+【NAPLO: a *tesuká* harmadik helye 2026-12-23-án javítva (korábban 7:11); 3 igehely, 3 szó-előfordulás: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H8669 | n=3 | ts=2026-12-23T17:33Z】
 
 **Drash szinten:**
 
@@ -157,8 +162,6 @@ A תְּשׁוּקָה (*tesuká*) szó tudatos megismétlése a 3:16 és a 4:7 
 **Összegzés:** a négy kapcsolódás együtt azt mutatja, hogy Kain és Ábel története nem elszigetelt etiológiai epizód, hanem egy olyan mintázat kezdete — a bűn vágyakozó uralma, a testvéri felelősség, a hit általi elfogadás, és a kiáltó vér versus megbékélő vér ellentéte —, amely a Szentírás egészén végigfut egészen a Golgotáig.
 
 📎 Bővebben, önálló tematikus feldolgozásban: `Bun_kovetkezmenyeinek_gyuruzese_tematikus.md` ("A bűn következményeinek gyűrűzése — átok, föld és romlás" — a 4:7 חַטָּאת-jét mint a szó első bibliai előfordulását, és a 4:11 אָרוּר + אֲדָמָה párosát mint a 3:17 felcserélt szereposztású megismétlését tárgyalja).
-
-**A tanulmány után frissítendő `PaRDeS_motivumok.md` bejegyzések:** lásd a fejezet végén mellékelt, frissített motívum-napló kivonatot.
 
 ---
 
@@ -181,7 +184,7 @@ A szöveg műfaja elbeszélés, amelybe egy rövid, költői betét (Lámek dala
 Lásd a 2. pont táblázatát fent — a legfontosabb kiemelés a תְּשׁוּקָה (*tesuká*) és a רֹבֵץ (*rovéc*) szavak, mivel ezek hordozzák a fejezet legmélyebb rétegű, a 3. fejezethez visszakötő jelentését.
 
 **Történelmi és kulturális kontextus** *(konkrét, célzott)*
-A pásztor (Ábel) és földműves (Kain) foglalkozási ellentét az ókori közel-keleti irodalomban ismert toposz (pl. sumér „Pásztor és földműves vitája" szövegtípus) — a bibliai szöveg ugyanakkor nem a foglalkozások versengését, hanem a szív állapotát teszi a történet tétjévé, ezáltal tudatosan eltér a kortárs irodalmi mintától. A poligámia első említése (Lámek két felesége, 4:19) minden kommentár szerint a szöveg saját erkölcsi ívében negatív felhanggal jelenik meg — nem normatív mintaként, hanem a bűn eszkalálódásának egyik jeleként van bemutatva, a bosszúdallal együtt olvasva.
+A pásztor (Ábel) és földműves (Kain) foglalkozási ellentét az ókori közel-keleti irodalomban ismert toposz (pl. sumér „Pásztor és földműves vitája" szövegtípus) — a bibliai szöveg ugyanakkor nem a foglalkozások versengését, hanem a szív állapotát teszi a történet tétjévé, ezáltal tudatosan eltér a kortárs irodalmi mintától. A poligámia első említése (Lámek két felesége, 4:19) a szöveg saját erkölcsi ívében negatív felhanggal jelenik meg — nem normatív mintaként, hanem a bűn eszkalálódásának egyik jeleként van bemutatva, a bosszúdallal együtt olvasva.
 
 **Vitatott pontok jelzése** — lásd a fenti ⚠️ szakaszt a 3. pontban.
 
