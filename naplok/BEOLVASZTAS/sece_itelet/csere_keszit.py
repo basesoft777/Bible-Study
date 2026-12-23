@@ -8,10 +8,12 @@ kimarad, és a jelentés mindkét alakot megnevezi. Tanúhiányos és kétszer �
 Adatot nem ír; csak a `--ki` és a `--jelentes` fájlt. A segédfüggvények a `../sece/csere_keszit.py`-ból jönnek.
 
     python naplok/BEOLVASZTAS/sece_itelet/csere_keszit.py --ki UT.tsv [--jelentes UT.tsv] [--ts ISO]
-        [--tovabbi FAJL] [--csak-tovabbi] [--sin]
+        [--tovabbi FAJL] [--csak-tovabbi] [--sin] [--kezi FAJL]
 
 `--tovabbi`: soronként `strong<TAB>forras_alak<TAB>javitott_alak`. `--sin`: a KI23.2-ben bontott sin/shin-pontos
-betűvel bevitt elemek egybeírt kódpontra igazítása, a `sece` napló élő sorainak tanúival.
+betűvel bevitt elemek egybeírt kódpontra igazítása, a `sece` napló élő sorainak tanúival. `--kezi`: soronként
+`strong<TAB>forras_alak<TAB>ki<TAB>dátum<TAB>miért`; a sor regi_proba mezője `nem_eldontheto` kézi ítélettel.
+`TARTALEK` és `CSAK_ELSO`: név szerinti kivételek (lent).
 """
 import argparse
 import datetime
@@ -39,6 +41,13 @@ SECE_H = 'konkordancia/SECE_H_teljes.tsv'
 OK_ID = 'SECE-HEBER-BETUCSERE'
 VART = 40
 SIN_STRONGOK = 'G0161 G0163 G0447 G0994 G1282 G2062 G2380 G2896 G2933 G2983 G3727 G4907'.split()
+# Tartalék tanúút, ha a szokásos nincs meg: kizárólag az ítélet megnevezett `tanu_hely` tokenjére.
+# 'gorog_lxx': TAHOT héber szó + a Macula görög szóalakja (LXX_OS-sel igazolva); 'tahot_strong': TAHOT Strong-szám és
+# ragozott alak + a Macula görög Strongja (a TAHOT szótöve eltér a javított alaktól).
+TARTALEK = {'G3182': ('gorog_lxx', 'o240310140012'), 'G3708': ('gorog_lxx', 'o230400050012'),
+            'G2513': ('tahot_strong', 'o140090150111')}
+# Kétszer álló régi elemből csak az első cserélhető (KI23.2 G2309/G3474 mintája); minden más kétszer álló kimarad.
+CSAK_ELSO = {('G3568', 'עָטָה')}
 OSZLOPOK = S.OSZLOPOK[:-1] + ['regi_proba', S.OSZLOPOK[-1]]
 JEL_OSZLOPOK = ['strong', 'forras_alak', 'javitott_alak', 'uj_alak', 'allapot', 'megjegyzes', 'tanuhely', 'itelet_token',
                 'kettozes', 'kozos_versek']
@@ -125,6 +134,41 @@ def parositas(sorok, tokenek):
     return jo
 
 
+def tartalek(r, tokenek, lxx):
+    """A `TARTALEK` szerinti tanúpár a `jeloltek` alakjában, vagy None."""
+    mod, xml = TARTALEK.get(r['strong'], (None, None))
+    if not mod or xml not in r['xml']:
+        return None
+    g, uj = r['strong'], r['javitott_alak']
+    for m, gg, javitva in tokenek:
+        if m['xml_id'] != xml:
+            continue
+        for vers in m['karoli'].split(';'):
+            for t in S.tsv(S.TAHOT):
+                if t['Igehely'] != vers or t['Strong-szám'] != m['strong'] or \
+                        S.alap_alak(t['Ragozott alak']) != S.alap_alak(m['szo']):
+                    continue
+                p = {'m': m, 't': t, 'mvers': vers, 'tvers': vers, 'lxx': None, 'szintek': (0, 0), 'tartalek': mod}
+                if mod == 'gorog_lxx':
+                    tt = S.szint(uj, t['Szótő'], t['Ragozott alak'])
+                    alak = m['gorog_lxx']
+                    strongok = {s for s, _l in lxx.get(vers, {}).get(LXJ.alak_norm(alak), ())}
+                    if not tt or tt[0] == 2 or 'G%04d' % int(g[1:]) not in strongok:
+                        continue
+                    p['tanuk'] = [('TAHOT', vers, tt[2]), ('MACULA_HEBER', vers, alak)]
+                    p['indok'] = (' Tartalék tanúút: a Macula görög Strongja %s; a görög szóalak (%s) az LXX_OS-ben '
+                                  'ugyanebben a versben %s alatt áll.' % (gg or 'üres', alak, g))
+                else:
+                    if javitva or g not in gg.split('+'):
+                        continue
+                    p['tanuk'] = [('TAHOT', vers, t['Strong-szám']), ('TAHOT', vers, t['Ragozott alak']),
+                                  ('MACULA_HEBER', vers, g)]
+                    p['indok'] = (' Tartalék tanúút: a TAHOT szótöve %s, nem %s; a TAHOT a Strong-számmal (%s) és a '
+                                  'ragozott alakkal tanú.' % (t['Szótő'], uj, t['Strong-szám']))
+                return p
+    return None
+
+
 class Kozos:
     """Azok a versek, ahol a görög szó és a régi héber alak (Macula vagy TAHOT) is áll."""
 
@@ -159,7 +203,39 @@ def csere_sor(g, elof, regi, uj, tanuk, indok, prov, proba, hash_):
     return [S.SECE, 'Strong_padded=' + g, 'Teljes_szocikk', elof, regi, uj, OK_ID, tanuk, indok, prov, proba, hash_]
 
 
-def itelet_mod(sorok, ts):
+def beolvas_kezi(ut):
+    """{(strong, forras_alak): a `kezi: …` mező}."""
+    ki = {}
+    with open(ut, encoding='utf-8-sig', newline='') as f:
+        for x in f.read().split('\n'):
+            x = x.rstrip('\r')
+            if not x or x.startswith('#'):
+                continue
+            m = x.split('\t')
+            if len(m) != 5 or not all(m) or any('|' in y or '::' in y for y in m[2:]):
+                raise SystemExit('HIBA: a --kezi sora nem strong<TAB>forras_alak<TAB>ki<TAB>dátum<TAB>miért '
+                                 '(| és :: nélkül): %r' % x)
+            if (m[0], m[1]) in ki:
+                raise SystemExit('HIBA: a --kezi kétszer nevezi meg: %s %s' % (m[0], m[1]))
+            kezi = 'kezi: %s | %s | %s' % tuple(m[2:])
+            if B.kezi_itelet_baj(kezi):
+                raise SystemExit('HIBA: %s %s: %s' % (m[0], m[1], B.kezi_itelet_baj(kezi)))
+            ki[m[0], m[1]] = kezi
+    return ki
+
+
+def proba_mezo(helyek, kezi):
+    h = '; '.join(helyek)
+    return 'nem_eldontheto::%s::gepi::%s' % (h, kezi) if kezi else 'hibas::%s::gepi' % h
+
+
+def kezi_maradek(kezi, hasznalt):
+    if set(kezi) - hasznalt:
+        raise SystemExit('HIBA: a --kezi sora nincs a csere-listán: %s' % ', '.join(
+            '%s %s' % k for k in sorted(set(kezi) - hasznalt)))
+
+
+def itelet_mod(sorok, ts, kezi):
     jt = LXJ.javitasok(GYOKER)
     tokenek = list(LXJ.macula_tokenek(KONK, jt))
     cache, eredeti_tsv = {}, S.tsv
@@ -169,7 +245,7 @@ def itelet_mod(sorok, ts):
     sece_h = {x['Strong_padded']: x['Teljes_szocikk'] for x in S.tsv(SECE_H)}
     token_id = {x[0]['xml_id']: x for x in tokenek}
     kozos = Kozos(tokenek)
-    mai, ki, jel = {}, [], []
+    mai, ki, jel, hasznalt = {}, [], [], set()
     for r in sorok:
         g, regi, jav = r['strong'], r['forras_alak'], r['javitott_alak']
         tok = ['%s %s %s gorog=%s' % (i, token_id[i][0]['strong'] or '-', token_id[i][0]['szo'], token_id[i][1] or '-')
@@ -179,17 +255,26 @@ def itelet_mod(sorok, ts):
         jel.append(sor)
         cella = mai.get(g, cellak[g])
         darab = len(S.elem_pozicio(cella, regi))
-        if darab != 1:
+        elso = darab == 2 and (g, regi) in CSAK_ELSO
+        if darab != 1 and not elso:
             sor.update(allapot='ketszer_allo' if darab else 'nincs_elem', megjegyzes='%d listaelem' % darab)
             continue
         p = par.get((g, regi))
+        if not p or max(p['szintek']) == 2 and g not in S.MASSALHANGZOS:
+            p = tartalek(r, tokenek, kozos.lxx) or p
         if not p:
             sor['allapot'] = 'nincs_ket_tanu'
             continue
         m, t = p['m'], p['t']
         mstrong = m.get('macula_strong', m['strong'])
+        megj = []
         if 'macula_strong' in m:
-            sor['megjegyzes'] = 'Macula %s, TAHOT %s ugyanarra a szóra' % (mstrong, m['strong'])
+            megj.append('Macula %s, TAHOT %s ugyanarra a szóra' % (mstrong, m['strong']))
+        if 'tartalek' in p:
+            megj.append('tartalék tanúút: ' + p['tartalek'])
+        if elso:
+            megj.append('kétszer álló elem: csak az első cserélve, a MÁSODIK NYITOTT')
+        sor['megjegyzes'] = '; '.join(megj)
         sor['tanuhely'] = '%s %s %s; TAHOT %s %s' % (m['ref'], mstrong, m['szo'], p['tvers'], t['Ragozott alak'])
         if max(p['szintek']) == 2 and g not in S.MASSALHANGZOS:
             sor.update(allapot='nincs_ket_tanu', megjegyzes='a tanúszó csak mássalhangzóban egyezik')
@@ -207,16 +292,24 @@ def itelet_mod(sorok, ts):
             sor['kettozes'] = 'az új alak már áll a listán: ' + ', '.join(kettoz)
         hely = S.elem_pozicio(cella, regi)[0]
         elof = B.elofordulasok(cella, regi)
-        tanuk = [('MACULA_HEBER', p['mvers'], p['midezet']), ('TAHOT', p['tvers'], p['tidezet']),
-                 ('MACULA_HEBER', p['mvers'], g)]
+        tanuk = p['tanuk'] if 'tartalek' in p else [
+            ('MACULA_HEBER', p['mvers'], p['midezet']), ('TAHOT', p['tvers'], p['tidezet']),
+            ('MACULA_HEBER', p['mvers'], g)]
         if p['lxx']:
             tanuk.append(('LXX_PAROK', p['tvers'], p['lxx']))
         sajat = [p['mvers'], p['tvers']]
         k = kozos.versek(g, regi, sajat)
         sor['kozos_versek'] = '; '.join('%s: %s' % x for x in k)
-        proba = 'hibas::%s::gepi' % '; '.join([v for v, _ in k] or [p['tvers']])
+        if (g, regi) in kezi:
+            if not k:
+                raise SystemExit('HIBA: --kezi olyan sorra, amelynél nincs közös vers: %s %s' % (g, regi))
+            hasznalt.add((g, regi))
+        proba = proba_mezo([v for v, _ in k] or [p['tvers']], kezi.get((g, regi)))
         indok = 'KI22.3 két kéz: hiba. Macula %s: %s %s; TAHOT %s: %s; a %s görög szónál álló %s elem helyett %s.' % (
             m['ref'], mstrong, m['szo'], p['tvers'], t['Ragozott alak'], g, regi, uj)
+        indok += p.get('indok', '')
+        if elso:
+            indok += ' Az elem kétszer áll: csak az első cserélve, a második nyitott.'
         if 'macula_strong' in m:
             indok += ' A TAHOT a szót %s alatt hozza.' % m['strong']
         prov = 'scope=%s %s | forras=konkordancia/Macula_heber_*.tsv (%s) × %s | ts=%s' % (g, p['tvers'], m['ref'],
@@ -225,6 +318,7 @@ def itelet_mod(sorok, ts):
                             ' ;; '.join('%s::%s::igazol::%s' % x for x in tanuk), indok, prov, proba,
                             B.cella_hash(cellak[g])))
         mai[g] = cella[:hely] + uj + cella[hely + len(regi):]
+    kezi_maradek(kezi, hasznalt)
     return ki, jel
 
 
@@ -239,11 +333,11 @@ def egybeirt(szo):
     return re.sub('\u05e9([\u0591-\u05c7]*)', csere, szo)
 
 
-def sin_mod(ts):
+def sin_mod(ts, kezi):
     cellak = {x['Strong_padded']: x['Teljes_szocikk'] for x in S.tsv(S.SECE)}
     naplo = S.tsv(NAPLO)
     vissza = {r['vonatkozik'] for r in naplo if r['fajta'] == 'visszavonas'}
-    mai, ki, jel = {}, [], []
+    mai, ki, jel, hasznalt = {}, [], [], set()
     for r in naplo:
         g = r['kulcs'].split('=')[1]
         regi = r['uj']
@@ -265,8 +359,10 @@ def sin_mod(ts):
         indok = 'Írásmód (KI23.11): a %s elem sin/shin-pontos betűje egybeírt kódpontra, a SECE_G szokása szerint.' % regi
         prov = 'scope=%s | forras=%s (%s) | ts=%s' % (g, NAPLO, r['azon'], ts)
         ki.append(csere_sor(g, '%d/%d' % (elof.index(helyek[0]) + 1, len(elof)), regi, uj, r['tanuk'], indok, prov,
-                            'hibas::%s::gepi' % '; '.join(sajat), B.cella_hash(cellak[g])))
+                            proba_mezo(sajat, kezi.get((g, regi))), B.cella_hash(cellak[g])))
+        hasznalt.add((g, regi))
         mai[g] = cella[:helyek[0]] + uj + cella[helyek[0] + len(regi):]
+    kezi_maradek(kezi, hasznalt)
     return ki, jel
 
 
@@ -287,6 +383,7 @@ def main():
     ap.add_argument('--tovabbi')
     ap.add_argument('--csak-tovabbi', action='store_true')
     ap.add_argument('--sin', action='store_true')
+    ap.add_argument('--kezi')
     a = ap.parse_args()
     tiltott = os.path.realpath(os.path.join(GYOKER, 'naplok', 'BEOLVASZTAS')) + os.sep
     for ut in (a.ki, a.jelentes):
@@ -294,19 +391,22 @@ def main():
             raise SystemExit('HIBA: a %s alá nem írható TSV: %s' % (tiltott, ut))
     if a.csak_tovabbi and not a.tovabbi:
         raise SystemExit('HIBA: --csak-tovabbi mellé --tovabbi kell')
+    kezi = beolvas_kezi(a.kezi) if a.kezi else {}
     if a.sin:
-        ki, jel = sin_mod(a.ts)
+        ki, jel = sin_mod(a.ts, kezi)
     else:
         sorok = [] if a.csak_tovabbi else beolvas_itelet()
         if a.tovabbi:
             sorok += beolvas_tovabbi(a.tovabbi)
-        ki, jel = itelet_mod(sorok, a.ts)
+        ki, jel = itelet_mod(sorok, a.ts, kezi)
     ir(a.ki, OSZLOPOK, ki)
     if a.jelentes:
         ir(a.jelentes, JEL_OSZLOPOK, [[x[o] for o in JEL_OSZLOPOK] for x in jel])
     print('csere-sor: %d / %d elem' % (len(ki), len(jel)))
     print(meres())
     for x in jel:
+        if x['megjegyzes'] and x['allapot'] == 'csere' and not a.sin:
+            print('  + %s %s: %s' % (x['strong'], x['forras_alak'], x['megjegyzes']))
         if x['allapot'] != 'csere' or x['kettozes'] or x['kozos_versek'] or x['megjegyzes'] and x['javitott_alak'] != x['uj_alak']:
             print('  %s %s -> %s | %s | %s %s | tanúhely: %s | token: %s | közös: %s' % (
                 x['strong'], x['forras_alak'], x['javitott_alak'], x['allapot'], x['megjegyzes'], x['kettozes'],
