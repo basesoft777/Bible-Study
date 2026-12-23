@@ -1,5 +1,6 @@
 # 1Móz 7:1-24 — bővített PaRDeS tanulmány
 
+*v4 — 2026-12-23 (F75, TM5.2: az „Alkalmazás és tanítványság” rész és a nevesített tanítóra mutató nyitott kérdés kivéve)*
 *v3 — 2026.09.03 (Retroaktív „7. Lexikai audit — módszertani napló"
 szakasz felvéve, a v16 sablon kötelező elemének visszamenőleges
 pótlása — a 2026.09.03-i eredeti audit eredményének formalizálása, új
@@ -231,11 +232,6 @@ A hét napos vihar-motívum (10, 12. v.) szerkezetileg rokon a Gilgames-eposz XI
 **Vitatott pontok jelzése**
 Lásd a PaRDeS keretrendszer ⚠️ pontjában fent (az özönvíz kiterjedése — Whitcomb & Morris vs. Walton/Wenham; az Elohim/JHVH névhasználat folytatódó kérdése).
 
-**Alkalmazás és tanítványság**
-1. *Mit jelent ez a mai hívő mindennapi életében?* Noé nem értette (nem érthette) az özönvíz teljes valóságát előre, mégis pontosan engedelmeskedett minden részletnek — ez a hit olyan mintázatát mutatja, amely nem a teljes megértéstől, hanem a bizalomtól függ.
-2. *Milyen konkrét lépést, döntést vagy szokásváltozást von maga után?* A háromszoros "amint Isten parancsolta" refrén arra hív, hogy a hívő ne csak a nagy, látványos döntésekben, hanem az apró, gyakorlati részletekben (ki, mikor, hogyan) is keresse a teljes engedelmességet.
-3. *Milyen érzelmi/lelki ellenállás merülhet fel, és hogyan szólítja meg ezt a szöveg?* Az egyetemes pusztulás leírása (21-23. v.) sokakban felveti Isten igazságosságának/szigorúságának kérdését. A szöveg nem kerüli meg ezt a nehézséget, de a "bezárá az Úr utána" (16b. v.) elhelyezése — közvetlenül az ítélet kibontakozása előtt — azt mutatja, hogy Isten gondoskodása nem az ítélet ellenére, hanem azzal egy időben, azt megelőzve működik.
-
 ---
 
 ## 7. Lexikai audit — módszertani napló
@@ -276,7 +272,3 @@ A 2/a-2/e technikasor lefutott a study mind a 6 kulcsszó-sorára (2. pont tábl
 - „nismat chajjím / nismat rúach chajjím — a lehelet motívuma: a teremtés visszafordítása" — új motívum, második dekreáció-adatpont (1Móz 2:7 ↔ 7:22), rokon a *tehóm*-motívummal
 
 Szólj, ha ezeket rögzítsem a `PaRDeS_motivumok.md`-ben (v16).
-
----
-
-**Nyitott kérdés (korábbi körből):** a Derek Prince-integráció (6:1-8-hoz) még válaszra vár.

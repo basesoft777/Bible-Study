@@ -1,5 +1,6 @@
 # 1 Thessz 5:23 — Bővített PaRDeS tanulmány
 
+*v2 — 2026-12-23 (F75, TM5.2: az „Alkalmazás és tanítványság” rész kivéve)*
 *v1 — 2026.07.28*
 
 ---
@@ -129,11 +130,6 @@ A középkori kabbalisztikus *nefes–ruach–nesamá* hármas lélek-felfogás 
 **Történelmi/kulturális kontextus** — A görög filozófiai test-lélek-értelem felosztás jelen volt a korabeli légkörben, de Pál pásztori imát ad, nem filozófiai antropológiát.
 
 **Vitatott pontok** — lásd fent (trichotómia/dichotómia).
-
-**Alkalmazás és tanítványság**
-1. *Mit jelent ez a mai hívő mindennapi életében?* Ne szeletekre bontva élje meg hitét, hanem egész valójában bízza Isten megszentelő munkájára magát.
-2. *Milyen konkrét lépést von maga után?* Testi egészség, érzelmi jóllét és szellemi élet együttes, tudatos gondozása.
-3. *Milyen érzelmi-lelki ellenállás merülhet fel?* A kísértés, hogy a megszentelődést saját erőfeszítésként élje meg valaki — a vers válasza: "Hű az, aki elhív titeket, aki meg is cselekszi azt" (5:24).
 
 ---
 

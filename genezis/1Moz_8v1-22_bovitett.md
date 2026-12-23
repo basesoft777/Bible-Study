@@ -1,5 +1,6 @@
 # 1Móz 8:1-22 — bővített PaRDeS tanulmány
 
+*v3 — 2026-12-23 (F75, TM5.2: az „Alkalmazás és tanítványság” rész és a nevesített tanítóra mutató nyitott kérdés kivéve)*
 *v2 — 2026.09.03 (Sod-pont kiegészítve a נוח gyök-hármas lelettel — Noé
 neve, a galamb מָנוֹחַ-a és a נִיחֹחַ [kedves illat, 21. v.] mind ugyanabból
 a gyökből erednek; új, kötelező 7. szakasz — Lexikai audit — felvéve)*
@@ -219,11 +220,6 @@ A pontos naptári adatok (7 hónap 17 nap → 10 hónap 1 nap → stb.) arra uta
 **Vitatott pontok jelzése**
 Lásd a PaRDeS keretrendszer ⚠️ pontjában fent (Ararát azonosítása — Hamilton, Wenham vs. népszerű hagyomány; az átok visszavonásának mértéke — Kidner, Waltke).
 
-**Alkalmazás és tanítványság**
-1. *Mit jelent ez a mai hívő mindennapi életében?* Noé látta a száraz földet, mégis megvárta Isten kifejezett szavát a kiszálláshoz — ez arra tanít, hogy a látható körülmények kedvező alakulása önmagában nem helyettesíti az Isten vezetésére való várakozást.
-2. *Milyen konkrét lépést, döntést vagy szokásváltozást von maga után?* Noé első cselekedete a szabadulás után nem a saját élete újjászervezése, hanem hála-áldozat bemutatása — ez a mintázat a szabadulás utáni első lépés irányát jelöli ki: hála, nem azonnal saját tervek.
-3. *Milyen érzelmi/lelki ellenállás merülhet fel, és hogyan szólítja meg ezt a szöveg?* Sokakban felmerülhet a kérdés: ha az emberi szív hajlama (*jetzer*) változatlanul gonosz maradt (21. v., szó szerint megismételve a 6:5 diagnózisát), miért lesz Isten mégis türelmesebb? A szöveg nem azt állítja, hogy az ember megváltozott, hanem hogy Isten válasza változott — ez a kegyelem logikája: nem az emberi érdemre, hanem Isten saját elhatározására épül.
-
 ---
 
 ## 7. Lexikai audit — módszertani napló
@@ -269,7 +265,3 @@ A 2/a-2/e technikasor lefutott a study mind a 7 kulcsszó-sorára. 2026.09.05-i 
 - „galamb — a Szellem és az új teremtés jele" — új, tematikus (nem lexikai) kapocs Mt 3:16-hoz
 
 Szólj, ha ezeket rögzítsem a `PaRDeS_motivumok.md`-ben (v17).
-
----
-
-**Nyitott kérdés (korábbi körből):** a Derek Prince-integráció (6:1-8-hoz) még válaszra vár.
