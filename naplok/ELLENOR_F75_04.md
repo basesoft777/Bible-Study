@@ -48,7 +48,7 @@ Tartomány: `bca25fbc669bb9cf1107eefb9aa3991a92aa1132..76f1a4e422611b037c0058ed5
 | 4. Sod | OK | 100. | Feltételes, a Peshat merizmusára, a ⚠️ 1–2-re és az 5. pont Augustinusára épül; új tartalom nincs. |
 | 4. új név | OK | 97. | Csak Ibn Ezra, a T0 forrásával. |
 | 6. leleten kívüli mondat | OK | – | A leletekhez nem köthető módosítás nincs; a két dátum kivétele E12, naplózva. A v3–v6 verziósor változatlan, a v7 pontos (a második csonka hivatkozás a tanítói résszel tűnt el, ezt a napló mondja ki). |
-| Döntésfájl | OK | `dontesek/uj/f75-tm3-1.md` | `DT-F75j` = a 4. menet betűje. |
+| Döntésfájl | OK | `dontesek/uj/f75-tm3-1.md` | `DT1250` = a 4. menet betűje. |
 | ⛔ (⭐-küszöb, vita) | nincs | – | A vita következtetése feltételes. |
 
 **Az eltérések, súlyossági sorrendben, javaslattal:**

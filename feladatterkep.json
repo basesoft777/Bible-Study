@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-23",
-   "commit": "76f20fba7"
+   "commit": "c4903b599"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -9946,6 +9946,18 @@
      "🟢"
     ],
     "sor": 1179,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1250",
+    "feladat": "#75 TANULMANY_JAVITAS, 4. menet (TM3.1): a DT1241 alkalmazása az 1Móz 1:1 tanulmányban",
+    "kerdes": "A DT1241 B) kész szövegén túl mi igazodjon a szűkített *bará*-érvhez, és melyik `n` érték álljon a proveniencia-sorban?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1180,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }
