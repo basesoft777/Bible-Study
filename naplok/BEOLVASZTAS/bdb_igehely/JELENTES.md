@@ -1,4 +1,4 @@
-**Mért: 4968 angol hely írható (szórend 3641, igehely 1309, betűcsere 18), 341 tanúval bíró sor név szerint nyitva; a csak Sefariával igazolt, harmadik rendű szórend (265 sor) megbukott a 0 hibás vak mintán.**
+**Mért: 4968 angol hely írható (szórend 3641, igehely 1308, betűcsere 19), 342 tanúval bíró sor név szerint nyitva; a csak Sefariával igazolt, harmadik rendű szórend (265 sor) megbukott a 0 hibás vak mintán.**
 
 # F241 KI23.5 — írás nélküli előkészítés (claude-opus-5-6, 2026-12-23)
 Alap: `75e281327` (KI23.9, a valódi beírása előtt). Adattábla, konkordancia, kód nem változott. Minden szám a `futtat.py`-ból jön; a bemeneti hash-ek a listák első sorában.
@@ -27,7 +27,7 @@ A KI22.9 251 új szórendsorából 30 + 30 (két külön húzás): 0 hiba.
 - **Új zár:** ha a mai rend a Bibliában szomszédos szavakként áll, az új nem, a sor ellentmondó (36).
 - **Igehely.** A régi mérés a 7183 jelzésen és szűkebb ponton futott; most minden hivatkozás, ahol a szó nincs a versben, vagy a vers nem létezik. A 387-ből 375 azonos alakkal írható, 1 már rendezve, 11 nyitva (`nevsor.tsv`).
 - **A magyar 428 igehelynél már a jó számot írja**, csak az angol hibás.
-- **A KI23.9 végső listája 412 helyet szintén érint** (`ki239_atfedes`): ezek a beírása után kiesnek vagy változnak.
+- **A KI23.9 végső listája 408 helyet szintén érint** (`ki239_atfedes`): ezek a beírása után kiesnek vagy változnak.
 
 ## 3. Mért tévedés ismert jó helyeken
 Sefaria-szórend az írandó fajtán 12166/12204 (99,69%), szócikkszinten 1996/2005 (99,55%); idézett vers 9757/9807 (99,49%); elrontott hivatkozás visszakövetése 22699/22729 (99,87%); betű: Sefaria 2308/2310 és 73/73, vers 1565/1567 és 45/45. Az ismert jó halmaz a TAHOT-tal készült, ezért a versre nem független.
@@ -54,11 +54,11 @@ Sefaria-szórend az írandó fajtán 12166/12204 (99,69%), szócikkszinten 1996/
 1. Írható-e a 101 szomszédos és a 20 számpáros igehely? A 2026-12-22-i szabály a ±1 verset kizárta, a KI22.9 listája nem. Javaslat: igen, két tanú és 70/70.
 2. A 265 harmadik rendű szórend: nyitva marad, vagy friss olvasó mindet megnézi? Javaslat: mind megnézendő.
 3. A terv kiesett 160 sorából az 54 két tanús írható-e? Javaslat: igen, tételes olvasás után.
-4. A 18 csak Sefariával vagy csak verssel igazolt betűcsere kevesebb, mint 50: elég-e, hogy mind meg lett nézve? A D62 4. pontja 50-et kér, a D86 csak a 44 igehelyre szól. Javaslat: a szerkesztő elé (lent).
+4. A 14 egytanús betűcsere (és 4, amely ma egy szórendcserével ütközik) kevesebb, mint 50: elég-e, hogy mind meg lett nézve? A D62 4. pontja 50-et kér, a D86 csak a 44 igehelyre szól. Javaslat: a szerkesztő elé (lent).
 5. 98 szócikknek a szakaszos mellett régi `teljes` magyar sora is van; ezt a lista nem írja. Maradhat? Javaslat: igen, ha megjelenítő nem olvassa.
 6. A KI24.2 versszám-listája (844) ugyanezeket a helyeket érinti: egy író legyen, a KI23.5.
 7. A H0411 könyvnévtörlése felkerülhet-e az engedélylistára? Javaslat: igen.
-8. A vak olvasó 13 + 9 helyen a mai szórendet is elfogadhatónak tartotta, bár a Sefaria az újat írja; ezek nyitva. Elég-e ez, vagy a csoport többi sorára is nézessük?
+8. A vak olvasó 11 + 9 helyen a mai szórendet is elfogadhatónak tartotta, bár a Sefaria az újat írja; ezek nyitva. Elég-e ez, vagy a csoport többi sorára is nézessük?
 
 ## 7. Kérdések a szerkesztőnek
 1. Tizennégy szótári helyen egy elírt betűt csak egyetlen másik forrás igazol (13-at a BDB másik digitális szövege, egyet az idézett bibliai vers), és független olvasó mindet egyenként jónak találta. Beírhatjuk őket, bár a szabály ötvenes mintát kér, és ennyi hely nincs?
