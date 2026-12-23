@@ -303,6 +303,42 @@ def beolvaszto_naplo(tmp):
     var('B2: nem naplózott Strong generált sora HIBA', 'M2 bájtazonosság: HIBA' in ki, ki)
 
 
+def atemelt_szorend(tmp):
+    """A rögzített átemelt napló szórendcseréjét a Macula nélkül is elfogadja; rögzítés nélkül, más cellán, más láncnál nem."""
+    sys.path.append(os.path.join(minoseg.REPO, 'eszkozok', 'beolvaszto'))
+    import beolvaszt
+    fej = 'strong\tsorszam\tjel\tszoveg\tbelso_fejek\n'
+    a, b = 'אבג', 'דהו'
+    extra = {BDB: fej + 'H0001\t1\t\tx %s %s y\t\nH0002\t1\t\tx %s %s y\t\n' % (a, b, a, b),
+             'adat/forditasok.tsv': 'szotar\tstrong\tentry_id\tjelentes_szam\tmezo\tforras_hash\tforditas_hu\tmegjegyzes\n',
+             'eszkozok/beolvaszto/tanuk.tsv': 'nev\tfajta\tcsalad\ttipus\tut\tkulcs_oszlop\tidezet_oszlopok\tkozos_csalad\tmegjegyzes\n'}
+    jegyzek = 'lanc\tnaplo\tbajt\tsha1\tdontes\nbdb_pr\tnaplok/BEOLVASZTAS/bdb_pr/naplo.tsv\t%s\t%s\tF241-KI23.9 | 2026-12-23 | „igen”\n'
+
+    def proba(nev, lanc='bdb_pr', rogzit=True, masik=False, tanuk='ATEMELT::szorend'):
+        gy = uj_repo(tmp, nev, extra)
+        alap = subprocess.run(['git', '-C', gy, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+        uj = extra[BDB].replace('%s %s' % (a, b), '%s %s' % (b, a), 2 if masik else 1)
+        valt(gy, BDB, uj)
+        ut = 'naplok/BEOLVASZTAS/%s/naplo.tsv' % lanc
+        ir(gy, ut, '# BEOLVASZTÁSI NAPLÓ | lanc=%s | alap=%s | x\n' % (lanc, alap) + '\t'.join(beolvaszt.NAPLO_OSZLOPOK) + '\n'
+           + '\t'.join((lanc + '-00001', lanc, 'csere', BDB, 'strong=H0001|sorszam=1', 'szoveg', '2', '%s %s' % (a, b),
+                        '%s %s' % (b, a), 'heber_sorrend', tanuk, 'i', 'manual', '')) + '\n')
+        db_sha = beolvaszt.lenyomat(gy, os.path.join(gy, *ut.split('/'))) if rogzit else ('-', '-')
+        ir(gy, 'eszkozok/beolvaszto/atemelt_naplok.tsv', jegyzek % db_sha)
+        return fut(gy, 'ellenoriz', '--lanc', lanc)[1]
+
+    ki = proba('at1')
+    var('AT1: rögzített átemelt szórendcsere elfogadva', 'M5 szórend: OK' in ki and 'M5: 1 szópár' in ki, ki)
+    ki = proba('at2', rogzit=False)
+    var('AT2: rögzítés nélkül HIBA', 'M5 szórend: HIBA (1)' in ki, ki)
+    ki = proba('at3', lanc='l1', rogzit=False)
+    var('AT3: más lánc HIBA', 'M5 szórend: HIBA (1)' in ki, ki)
+    ki = proba('at4', masik=True)
+    var('AT4: a naplón kívüli második cella miatt nincs kivétel', 'M5 szórend: HIBA (2)' in ki, ki)
+    ki = proba('at5', tanuk='ATEMELT::mem_pe')
+    var('AT5: a tanúkapun bukó átemelt sor HIBA', 'M5 szórend: HIBA (1)' in ki, ki)
+
+
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         gy = repo(tmp, 'a')
@@ -381,6 +417,7 @@ def main():
 
         ellenori_leletek(tmp)
         egesz_szo(tmp)
+        atemelt_szorend(tmp)
 
     valodi = minoseg.REPO
     kod, ki = fut(valodi, 'ellenoriz', '--alap', 'HEAD')

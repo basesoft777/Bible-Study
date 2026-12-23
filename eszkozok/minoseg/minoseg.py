@@ -25,7 +25,9 @@ Mércék (naplok/F241_EGYADAT_TERV_2026-12-22.md, 5. pont):
                      150 szórendcsere-sor és minden nem dönthető szórendcsere; nem az ítéli, aki írta; 0 `hiba`.
   M5 szórend       — minden beírt héber szórendcsere új szomszéd szópárját a Macula EGÉSZ SZAVAKKAL, egy versen
                      belül igazolja (mind, nem minta; a `valodi_sorrend` sorok nem tanúk); ha a
-                     fordított rendet is igazolja, a sor „nem dönthető”, és kötelezően a vak mintába kerül.
+                     fordított rendet is igazolja, a sor „nem dönthető”, és kötelezően a vak mintába kerül. Kivétel
+                     (a szerkesztő, 2026-12-23): a rögzített `bdb_pr` napló érvényes `ATEMELT::` cseréjének helyén álló
+                     szópár (`eszkozok/beolvaszto/atemelt.py`); a számuk a kimenetben áll.
 
 Napló (bemenet; `naplok/BEOLVASZTAS/<lánc>/*.tsv`), fejléces TSV, kétféle alakban:
   (a) a közös beolvasztóé (KI23.1): `tabla`, `kulcs` = `oszlop=érték|…` (a többi oszlopból az `indok` számít);
@@ -515,8 +517,48 @@ def cserelt_parok(regi, uj):
     return sorted((a, b) for a, b in (up - rp) if a != b and ((b, a) in elveszett or (elotte(b, a) and not elotte(a, b))))
 
 
-def szorend_ellenoriz(valtozasok, macula_parok):
-    """({(fajl, kulcs)} szórendcsere-sorok, {(fajl, kulcs)} nem dönthetők, hibák)."""
+def atemelt_parok(gy, ref):
+    """{(fajl, kulcs): {szópár}}: a rögzített átemelt napló élő, a tanúkapun átmenő `ATEMELT::` cseréinek helyén ma álló szomszéd
+    párok, a csere két szomszéd szavával. Rögzített napló nélkül, vagy ha nem játszható vissza a mai táblákra, üres."""
+    if not os.path.isfile(os.path.join(gy, 'eszkozok', 'beolvaszto', 'atemelt_naplok.tsv')):
+        return {}
+    ut = os.path.join(REPO, 'eszkozok', 'beolvaszto')
+    if ut not in sys.path:
+        sys.path.append(ut)
+    import atemelt
+    import beolvaszt
+    try:
+        r = beolvaszt.rogzitett(gy)
+        if r is None or r.hiba:
+            return {}
+        _n, allapot, _t = beolvaszt.visszajatszas(gy, [os.path.join(gy, *atemelt.NAPLO.split('/'))])
+        jegyzek = beolvaszt.Jegyzek.betolt(gy)
+        ki, nsorok = collections.defaultdict(set), []
+        for azon, (sor, ck, _kivett) in allapot.sorok.items():
+            if azon in allapot.visszavont or not sor['tanuk'].startswith(atemelt.JEL) or \
+                    not beolvaszt.tanu_itelet(sor, jegyzek, gy)[0]:
+                continue
+            hely = allapot.cellak[ck].hely(azon, len(sor['uj']))
+            if hely is None:
+                continue
+            t, p = allapot.cellaertek(ck), hely[0]
+            elotte = re.search(r'\S*\s*$', t[:p].rstrip()).start() if t[:p].strip() else 0
+            veg = p + len(sor['uj'])
+            veg = re.compile(r'\S*\s*\S*').match(t, veg).end()
+            parok = set(egysegek(t[elotte:veg])[1])
+            if parok:
+                nsorok.append({'tabla': sor['tabla'], 'kulcs': sor['kulcs'], '_parok': parok})
+    except beolvaszt.Hiba as e:
+        print('  figyelem: az átemelt napló nem ad kivételt: %s' % e)
+        return {}
+    for s in kibont(gy, ref, nsorok):
+        ki[(s['fajl'], s['kulcs'])] |= s['_parok']
+    return ki
+
+
+def szorend_ellenoriz(valtozasok, macula_parok, atemelt=None):
+    """({(fajl, kulcs)} szórendcsere-sorok, {(fajl, kulcs)} nem dönthetők, hibák). `atemelt`: `atemelt_parok`."""
+    kivetel = 0
     csere, nem_dontheto, hibak = set(), set(), []
     for ut, valt in valtozasok.items():
         for kulcs, regi, uj in valt:
@@ -527,11 +569,16 @@ def szorend_ellenoriz(valtozasok, macula_parok):
                 continue
             csere.add((ut, kulcs))
             rossz = [p for p in par if p not in macula_parok]
+            megtartott = [p for p in rossz if p in (atemelt or {}).get((ut, kulcs), ())]
+            kivetel += len(megtartott)
+            rossz = [p for p in rossz if p not in megtartott]
             if rossz:
                 hibak.append('%s %s: a Biblia nem igazolja az új szórendet: %s'
                              % (ut, kulcs, ', '.join(' '.join(p) for p in rossz[:3])))
             elif any((b, a) in macula_parok for a, b in par):
                 nem_dontheto.add((ut, kulcs))
+    if kivetel:
+        print('M5: %d szópár a Macula igazolása nélkül, a rögzített átemelt napló alapján' % kivetel)
     return csere, nem_dontheto, hibak
 
 
@@ -686,7 +733,7 @@ def mind_meres(gy, ref, naplo_dirok, lanc):
     elemek = valtozott_elemek(valtozasok, atszamozas(gy, valtozasok))
     helyek = igazolt_meres(gy, ref)
     aranyok = arany_meres(gy, ref)
-    csere, nem_dontheto, szorend_hibak = szorend_ellenoriz(valtozasok, macula_versparok(gy))
+    csere, nem_dontheto, szorend_hibak = szorend_ellenoriz(valtozasok, macula_versparok(gy), atemelt_parok(gy, ref))
     mercek = (('M1 igazolt hely', igazolt_ellenoriz(helyek, nsorok)), ('M2 bájtazonosság', bajt_hibak),
               ('M3 arány', arany_ellenoriz(aranyok)),
               ('M4 vak minta', minta_ellenoriz(gy, lanc, elemek, nsorok, csere, nem_dontheto)),
