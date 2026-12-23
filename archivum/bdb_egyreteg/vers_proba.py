@@ -216,7 +216,7 @@ class Naplo:
 
     def proba(self, r):
         p, cella = int(r['pozicio']), self.cella(r)
-        return self.v.proba(self.kulcs(r)[0], self.idezett(r), r['regi'], r['uj'], cella[max(p - 60, 0):p],
+        return self.v.proba(self.kulcs(r)[0], self.idezett(r), r['regi'], r['uj'], cella[max(p - 300, 0):p],
                             cella[p + len(r['uj']):p + len(r['uj']) + 12])
 
 
