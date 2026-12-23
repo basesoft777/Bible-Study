@@ -154,66 +154,45 @@ class SzintetikusTeszt(unittest.TestCase):
 
 
 VART_NYITOTT = [
-    'G0101: מוּת ~ מוט',
-    'G0114: אָמַר ~ עמר',
-    'G0308: אָרַג ~ ערג',
     'G0450: אָזַר ~ עזר',
-    'G0654: שָׁוָה ~ שבה',
-    'G0683: גָּאַל ~ געל',
-    'G0683: נָתַשׁ ~ נטש',
     'G0700: עָנָה ~ אנה',
-    'G0746: עַז ~ אז',
-    'G0863: נָתַשׁ ~ נטש',
-    'G0868: גָּאַל ~ געל',
-    'G0948: גָּאַל ~ געל',
-    'G1330: עוּר ~ אור',
-    'G1330: רָמַס ~ רמש',
-    'G1459: נָתַשׁ ~ נטש',
-    'G1578: מוּת ~ מוט',
-    'G1614: נָתַשׁ ~ נטש',
-    'G1632: נָתַשׁ ~ נטש',
-    'G1765: סוּר ~ שור',
-    'G1806: עָבַד ~ אבד',
     'G1839: סָעַר ~ שער',
-    'G1863: חָתַם ~ חטם',
-    'G1911: נָתַשׁ ~ נטש',
-    'G1943: שָׂכָר ~ סכר',
-    'G2073: עָטָה ~ עתה',
     'G2233: אֵל ~ על',
-    'G2400: עָטָה ~ עתה',
-    'G2513: שַׁחַת ~ שחט',
-    'G2597: יָצָא ~ יצע',
     'G2729: אָזַר ~ עזר',
-    'G2902: אָנַק ~ ענק',
     'G3039: סָעַר ~ שער',
-    'G3306: עָרַךְ ~ ארך',
     'G3778: עַז ~ אז',
     'G3860: עָנָה ~ אנה',
     'G4133: עִם ~ אם',  # KI23.2: visszaállított elem, név szerint nyitott
-    'G4160: יָאַל ~ יעל',
-    'G4360: גָּאַל ~ געל',
-    'G4863: עָצָר ~ אצר',
 ]
 
 
 @unittest.skipUnless(os.path.isfile(os.path.join(GYOKER, 'konkordancia', 'SECE_G_teljes.tsv')), 'nincs konkordancia')
 class ElloAdatTeszt(unittest.TestCase):
-    """A repó adatán: a 171 név szerint nyitott tételből pontosan a 38 engedett párú marad nyitott, és a KI23.2-ben visszaállított G4133; hiba (ok None) 0."""
+    """A repó adatán: a KI23.11 (40 beírt csere) után pontosan a lenti 9 tétel marad nyitott; hiba (ok None) 0."""
 
     @classmethod
     def setUpClass(cls):
         cls.jeloltek = FS.sece_betucsere_jeloltek(GYOKER)
 
-    def test_t6_nyitott_pontosan_a_39(self):
+    def test_t6_nyitott_pontosan_a_9(self):
         nyitott = sorted(j for j, ok in self.jeloltek if ok == 'NYITOTT')
         self.assertEqual(nyitott, sorted(VART_NYITOTT))
 
-    def test_t6_hiba_csak_g3568(self):
-        # az (i) hatókör egyetlen új hibája (a T7 élő párja): a SECE עָטָה, a helyes alak עתה (a 171-es ítélet:
-        # VALÓDI). A G0851 סָלַח és a G0996 אָזַר továbbnézve S1 (a שָׁלַח, ill. עֵזֶר a SECE-lista eleme).
-        # A várt kulcs a függvény nyers alakja (kódpontokkal), nem NFC.
-        self.assertEqual([j for j, ok in self.jeloltek if ok is None],
-                         ['G3568: \u05e2\u05b8\u05d8\u05b8\u05d4 ~ \u05e2\u05ea\u05d4'])
+    def test_t6_hiba_nincs(self):
+        # a G3568 (az (i) hatókör egyetlen hibája) első eleme a KI23.11-ben עַתָּה lett
+        self.assertEqual([j for j, ok in self.jeloltek if ok is None], [])
+
+    def test_t6_ki23_11_nyitott_a_szamlalon_kivul(self):
+        # név szerint nyitott, de a számláló nem nyitottnak látja: a G3568 második עָטָה eleme S1 (az עתה már listaelem),
+        # a G4088 מָרָא ~ מרה párja (א/ה) BETUPAR; mindkettőt az ítélettábla tartja nyilván
+        kod = {FS.massalhangzo(j.split(': ')[1].split(' ~ ')[0]) + j[:5]: ok for j, ok in self.jeloltek}
+        for g, alak, ok in (('G3568', 'עָטָה', 'S1'), ('G4088', 'מָרָא', 'BETUPAR')):
+            with self.subTest(strong=g):
+                self.assertEqual(kod[FS.massalhangzo(alak) + g], ok)
+                with open(os.path.join(GYOKER, 'adat', 'sece_betucsere_itelet.tsv'), encoding='utf-8') as f:
+                    sorok = [s.split('\t') for s in f.read().split('\n')]
+                self.assertIn('nem_eldontheto', [s[3] for s in sorok if len(s) == 6 and s[0] == g
+                                                 and FS.massalhangzo(s[1]) == FS.massalhangzo(alak)])
 
     def test_t6_tovabbnezes_s1(self):
         kod = {j.rsplit(' ~ ', 1)[0]: (j, ok) for j, ok in self.jeloltek}
