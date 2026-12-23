@@ -1,6 +1,6 @@
 # 1Móz 14 — bővített PaRDeS-tanulmány
 
-*v4 — 2026.12.23 (F75, 2. menet: az 1Móz 14:22 kulcsszava H5375 helyett H7311, a héber alakkal együtt, a 2. és a 7. szakasz táblájában; a krisztofánia-olvasat állítása kikerült a vitatott pontból és az ismétléséből; az „Alkalmazás és tanítványság” rész és a nevesített tanítói hivatkozások kikerültek; a Sod változatlan)*
+*v4 — 2026.12.23 (F75, 2. menet: az 1Móz 14:22 kulcsszava H5375 helyett H7311, a héber alakkal együtt, a 2. és a 7. szakasz táblájában; a krisztofánia-olvasat állítása kikerült a vitatott pontból és az ismétléséből; az „Alkalmazás és tanítványság” rész és a nevesített tanítói hivatkozások kikerültek; a Sodban két hely igazítva: a hivatkozás az 5. pont patrisztikus olvasatára mutat, és a „kérés nélkül” kikerült)*
 
 *v3 — 2026.09.03 (Új, kötelező 7. szakasz — Lexikai audit — felvéve;
 nincs új tartalmi lelet; a study saját חנך [chanikáv/chanukká]
@@ -93,7 +93,7 @@ A fejezet tanítása kettős. Egyfelől Ábrám bátorságáról és felelőssé
 
 ### Sod (Titok)
 
-Ha Melkizedek megjelenése valóban Krisztus-előkép (lásd a ⚠️ pontot lent), akkor a jelenet egy mélyebb mintázatot is hordoz: **a kenyér és a bor**, amelyet egy név szerint nem genealogizált, örökkévalónak tűnő király-pap ad — ingyen, kérés nélkül, mielőtt bármit kapna — előlegezi azt a mintát, amelyet Jézus az utolsó vacsorán betölt. A Sod-réteg itt fegyelmezetten csak ennyit mond: Isten kegyelme mindig **megelőzi** az ember válaszát — Melkizedek előbb ad, mint ahogy Ábrám tizedet adna.
+Ha Melkizedek megjelenése valóban Krisztus-előkép (lásd az 5. pont patrisztikus olvasatát), akkor a jelenet egy mélyebb mintázatot is hordoz: **a kenyér és a bor**, amelyet egy név szerint nem genealogizált, örökkévalónak tűnő király-pap ad — ingyen, mielőtt bármit kapna — előlegezi azt a mintát, amelyet Jézus az utolsó vacsorán betölt. A Sod-réteg itt fegyelmezetten csak ennyit mond: Isten kegyelme mindig **megelőzi** az ember válaszát — Melkizedek előbb ad, mint ahogy Ábrám tizedet adna.
 
 ### ⚠️ Vitatott pontok
 

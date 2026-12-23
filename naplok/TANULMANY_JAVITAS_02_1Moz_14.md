@@ -1,6 +1,6 @@
 Modell: `claude-opus-5-6`. F75 TM1.2, a 2. menet: `genezis/1Moz_14_bovitett.md` — menetnapló (2026-12-23)
 
-**Mért lelet:** 5 lelet, ebből 4 javítva, 1 (a Sod) a szerkesztő döntése szerint meghagyva; a tanítói nevekre, az „Alkalmazás és tanítványság”-ra és a „képviselő nem azonosítva”-ra a verziósorokon kívül 0 találat.
+**Mért lelet:** 5 lelet, ebből 4 javítva, 1 (a Sod) a szerkesztő döntése szerint megmaradt, a javítókörben két helyen igazítva; a tanítói nevekre, az „Alkalmazás és tanítványság”-ra és a „képviselő nem azonosítva”-ra a verziósorokon kívül 0 találat.
 
 *Brief: `naplok/F75_MENET_BRIEF.md`; terv: `naplok/F75_TERV_2026-12-23.md`; irányítás: `naplok/F75_IRANYITAS.md`. Ág: `claude/determined-allen-4yvfe6` (a környezet adta). A sorszámok a javítás előtti állapoté (`bca25fbc6`). Döntés: DT-F75h.*
 
@@ -9,7 +9,7 @@ Modell: `claude-opus-5-6`. F75 TM1.2, a 2. menet: `genezis/1Moz_14_bovitett.md` 
 | # | Lelet | Forrás | Hely | Állapot |
 |---|---|---|---|---|
 | 1 | Az 1Móz 14:22 szava nem H5375, hanem H7311; a héber alak is téves | audit, 1. pont; a brief 2. szakasza | 62. és 195. sor | **javítva** mindkét sorban: הֲרִימֹתִי יָדִי (*harímóti jádí*), H7311+H3027; a 195. sor száma 656 helyett 190 |
-| 2 | Sod RÉSZBEN: az utolsó vacsora-párhuzam | audit; DT1243 | 92. sor | **meghagyva**: feltételes („Ha …”), és csak előképet feltételez, nem krisztofániát; a sor bájtra változatlan |
+| 2 | Sod RÉSZBEN: az utolsó vacsora-párhuzam | audit; DT1243 | 92. sor | **meghagyva**: feltételes („Ha …”), és csak előképet feltételez, nem krisztofániát; a javítókör két helyen igazította (lent) |
 | 3 | A krisztofánia-olvasat állítása kimarad, a tudósok olvasata marad | DT1243; irányítás, TM1.2 sora | 96. és 154. sor | **javítva**: az olvasat és a két olvasatot összemérő zárómondat kikerült |
 | 4 | Az „Alkalmazás és tanítványság” rész és a rá mutató helyek kikerülnek | irányítás, 1. szabály | 1., 156–174., 203. sor | **javítva** |
 | 5 | Nevesített tanító máshol | irányítás, 2. szabály | 134. sor | **javítva** |
@@ -43,9 +43,15 @@ A v2 verziósor (történet) változatlan.
 - **Adattábla:** az `elofordulasok.tsv`, a `jeloltek.tsv` és a `kulcsszavak.tsv` egyik 1Móz 14-es során sem áll H5375 vagy H7311 (szkriptes keresés, `manual`); visszavezetni való nincs.
 - **A regiszter** (`eszkozok/tanulmany_regiszter.py`) 1663 helyett 1662 hivatkozást ismer fel; a különbség a törölt rész hivatkozásaiból adódik.
 
+## Javítókör: a Sod két helye (92. sor)
+
+A kapitány kérte; közlése szerint a szerkesztő jóváhagyta (2026-12-23: „Mehet”). A Sod többi része változatlan.
+
+- „(lásd a ⚠️ pontot lent)” → „(lásd az 5. pont patrisztikus olvasatát)”. A ⚠️ pont a krisztofánia-olvasat kivétele óta nem beszél előképről; az 5. pont igen („Krisztus örök papságának előképe”; ellenőrizve).
+- „ingyen, kérés nélkül, mielőtt bármit kapna” → „ingyen, mielőtt bármit kapna”. A „kérés nélkül” a törölt tanítói ismertetésben szó szerint állt, a P/R/D nem támasztja alá.
+
 ## Észrevett, nem javított
 
-- A Sod „ingyen, kérés nélkül, mielőtt bármit kapna” fordulata közel áll a törölt tanítói ismertetés egyik gondolatához. A Sod a szerkesztő döntése szerint marad, a sor ezért változatlan; a kapitány figyelmébe.
 - A 96. sorban Wenham, Mathews és Hamilton olvasatához a TD1.1 nem talált forrást (`naplok/TANULMANY_JAVITAS_T0.md` 5. eset); az irányítás 5. szabálya szerint a menet nem ellenőrzi újra.
 - A 114. sorban szerkesztőhöz szóló félmondat áll („ha Basesoft kéri”).
 - A 118. sor Zsid 7:2-idézetének vége („a mi azt teszi: békesség királya”) eltér a repó Károli-szövegétől („azaz békesség királya”).
