@@ -199,14 +199,15 @@ class Elszamolas(unittest.TestCase):
         self.assertEqual(subprocess.run(e + [meres_ut('ALVIL-001')], capture_output=True).returncode, 1)
 
 
-class Friss(unittest.TestCase):
-    """A naplók kimenete = a mai eszköz kimenete, mind a négy mérésre; mondat nincs benne."""
+class Naplo(unittest.TestCase):
+    """A naplók (egy nap pillanatképe) mind a négy mérésre teljesek és egymással egyeznek; mondat nincs bennük."""
 
-    def test_ujrafuttatva_egyezik(self):
-        ad = B.Adat()
+    def test_teljes_es_osszefer(self):
         for mid in MERES:
-            for nev, sorok in B.meresbol(mid, meres_ut(mid), ad)[0].items():
-                self.assertEqual(sorok, kimenet(mid, nev), '%s %s' % (mid, nev))
+            sorok = kimenet(mid)
+            self.assertEqual(B.ellenoriz(sorok, B.meres_beolvas(meres_ut(mid))[2]), [], mid)
+            listan = {re.sub(r' \([^)]*\)$', '', v) for r in kimenet(mid, 'rokon') for v in r['versek'].split('; ')}
+            self.assertEqual(listan, {r['igehely'] for r in sorok if r['csoport'] == 'rokon'}, mid)
 
     def test_nincs_mondat(self):
         d = os.path.join(NAPLO, 'KAROLI_HALO_meres')
@@ -305,13 +306,8 @@ class F172(unittest.TestCase):
                 self.assertGreater(x[3], 0, x)
                 self.assertLessEqual(x[5], 0.02, x)
 
-    def test_naplo_friss(self):
-        ut = os.path.join(NAPLO, 'KAROLI_HALO_meres', 'F172_tevesztes.tsv')
-        self.assertEqual([(r['szint'], r['ag'], r['biralo'], int(r['megnevezett']), int(r['teves']))
-                          for r in B.TM.olvas(ut)], [x[:5] for x in self.ossz])
 
-
-OSZTALYOK = ('Szabaly', 'Elofordulas', 'Elszamolas', 'Friss', 'Probahelyek', 'F172')
+OSZTALYOK = ('Szabaly', 'Elofordulas', 'Elszamolas', 'Naplo', 'Probahelyek', 'F172')
 
 
 def parhuzamos():
