@@ -1,5 +1,9 @@
 # 1Móz 9:1-17 — bővített PaRDeS tanulmány
 
+*v3 — 2026-12-23 (F75, 1. menet: a hadi íj olvasata a Remezben és a Sodban feltételes, DT1239;
+a *kesét* vitájában Wenham és Westermann a másik oldalra került, a képviselők forrással; az
+„Alkalmazás és tanítványság” rész és a nevesített tanítóra mutató nyitott kérdés kivéve)*
+
 *v2 — 2026.09.03 (Új, kötelező 7. szakasz — Lexikai audit — felvéve;
 nincs új tartalmi lelet; két ígéretes etimológia [קֶשֶׁת, עוֹלָם]
 ellenőrizve és elutasítva, mert BDB nem erősíti meg őket)*
@@ -44,7 +48,7 @@ A szakasz szerkezete: (a) áldás és a világrend új elemei — hús, vér, v�
 | 6 | צֶלֶם | *célem* | H6754 | képmás |
 | 9 | בְּרִית | *brít* | H1285 | szövetség |
 | 12 | אוֹת | *ót* | H226 | jel |
-| 13 | קֶשֶׁת | *kesét* | H7198 | ív/szivárvány (elsődlegesen: hadi íj) |
+| 13 | קֶשֶׁת | *kesét* | H7198 | ív, íj; itt: szivárvány |
 | 15 | זָכַר | *zácsár* | H2142 | megemlékezni |
 | 16 | עוֹלָם | *olám* | H5769 | örök(kévaló) |
 
@@ -109,7 +113,7 @@ Isten megáldja Noét és fiait, megismételve a szaporodás-parancsot (1, 7. v.
 
 ### Remez (Utalás)
 
-A קֶשֶׁת (*kesét*) szó a Szentírásban elsődlegesen "hadi íjat" (fegyvert) jelent, nem "szivárványt" — a kép mögött valószínűleg az áll, hogy Isten szimbolikusan "leteszi" saját harci fegyverét a felhőkbe, amelyet korábban (az özönvízben) az ítéletnél "használt". A "megemlékezem" (זָכַרְתִּי, 15. v.) ugyanaz a *zácsár* ige, amely 8:1-ben Isten Noéra való emlékezését jelölte — ez a motívum immár másodszor jelenik meg a Genezisen belül, mielőtt az Exodusban (2:24) visszatérne.
+A קֶשֶׁת (*kesét*) szó a Szentírásban a szivárvány helyein kívül íjat, többnyire fegyvert jelent. Ha az elbeszélő ezt a jelentést is meg akarta szólaltatni, akkor a kép szerint Isten a saját hadi íját teszi félre a felhőbe az özönvíz ítélete után; a szöveg ezt nem mondja ki (lásd a ⚠️ pontot). A "megemlékezem" (זָכַרְתִּי, 15. v.) ugyanaz a *zácsár* ige, amely 8:1-ben Isten Noéra való emlékezését jelölte — ez a motívum immár másodszor jelenik meg a Genezisen belül, mielőtt az Exodusban (2:24) visszatérne.
 
 ### Drash (Keresés) — *részletesen kifejtve*
 
@@ -117,11 +121,11 @@ A vér-tilalom (4. v.) alapvető erkölcsi-teológiai tanítást hordoz: az éle
 
 ### Sod (Titok) — *tömör, fegyelmezett*
 
-A szivárvány mint "felfüggesztett hadi íj" képe (lásd Remez) azt sugallja, hogy Isten ítélő haragja nem tűnt el, hanem — emberi nyelven szólva — önmagára nézve korlátozta annak jövőbeli, özönvíz-szintű alkalmazását. A jel elsődlegesen nem az embernek, hanem Istennek szól ("megemlékezem", nem "hogy ti megemlékezzetek") — Isten önmagát kötelezi egy látható emlékeztetővel, ami a szövetség egyoldalú, isteni kezdeményezésű jellegét hangsúlyozza.
+A jel elsődlegesen nem az embernek, hanem Istennek szól ("megemlékezem", nem "hogy ti megemlékezzetek") — Isten önmagát kötelezi egy látható emlékeztetővel, ami a szövetség egyoldalú, isteni kezdeményezésű jellegét hangsúlyozza. Ha a *kesét* itt a hadi íjat is felidézi (lásd Remez és ⚠️), akkor ugyanez képben is megjelenik: Isten ítélő haragja nem tűnt el, de a félretett íj azt mutatja, hogy özönvízzel többé nem sújt.
 
 ### ⚠️ Vitatott pontok
 
-**A *kesét* (íj/szivárvány) kettős jelentése** — Gordon Wenham (WBC *Genesis 1-15*) és Claus Westermann egyaránt támogatják azt az olvasatot, amely szerint a szerző tudatosan játszik a "hadi íj" jelentéssel (a szó máshol a Szentírásban túlnyomórészt fegyvert jelöl, pl. 1Móz 48:22; Zsolt 7:13-14). Ezzel szemben több konzervatívabb nyelvészeti elemzés óvatosságra int, mivel a közvetlen szövegkörnyezet nem utal explicit módon "fegyverre" — a kérdés nyitott, hogy ez tudatos szimbolika vagy pusztán a természeti jelenség megnevezése.
+**A *kesét* (íj/szivárvány) kettős jelentése** — a szó a szivárvány négy helyén kívül (1Móz 9:13, 9:14, 9:16; Ez 1:28) íjat jelent, többnyire fegyvert (pl. 1Móz 48:22), és néhol Isten íjáról szól (Zsolt 7:13; Hab 3:9). Julius Wellhausen, Gerhard von Rad és H. F. Stander ezért úgy olvassa, hogy Isten a saját hadi íját teszi félre. Claus Westermann ezt elutasítja, mert sem a szövegben, sem a szövegkörnyezetben nem lát rá kapaszkodót; Stander összefoglalása szerint Gordon Wenham sem fogadja el. A kérdés nyitott: lehet tudatos szójáték, és lehet pusztán a természeti jelenség neve. *(Forrás: H. F. Stander, HTS 58/4 [2002], 1448–1449. és 1455–1456. o.; a többi szerzőre másodlagos.)* 【NAPLO: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H7198 | n=74 | ts=2026-12-23T15:24Z; a jelentés szerinti csoportosítás manual】
 
 **A szivárvány fizikai újdonsága vs. új jelentése** — egyes fiatal földes kreacionista olvasatok (a korábban idézett Whitcomb & Morris nyomán) szerint a szivárvány itt fizikailag is új jelenségként jelenik meg (az özönvíz előtti világban nem esett eső, hanem "pára" öntözte a földet, 2:6 alapján). A többségi tudományos exegézis (Wenham, Hamilton) ezt nem tartja szükségszerű olvasatnak — a szöveg csak azt állítja, hogy a szivárvány *jelentést* kap ezen a ponton, nem feltétlenül azt, hogy korábban fizikailag nem létezett.
 
@@ -183,12 +187,7 @@ Lásd a Remez pontban a *kesét* kettős jelentését, valamint a Megjegyzés-do
 Az ókori közel-keleti jogrendszerekben (pl. Hammurapi törvénykönyve) a vérontásért járó büntetés gyakran társadalmi osztály szerint differenciált — a Genezis 9 szövege ezzel szemben egyetemes, minden emberre azonos módon érvényes normát fektet le, amelynek alapja nem a társadalmi státusz, hanem az Isten-képmás.
 
 **Vitatott pontok jelzése**
-Lásd a PaRDeS keretrendszer ⚠️ pontjában fent (a *kesét* kettős jelentése — Wenham, Westermann; a szivárvány fizikai újdonsága — népszerű fiatal földes olvasat vs. többségi exegézis).
-
-**Alkalmazás és tanítványság**
-1. *Mit jelent ez a mai hívő mindennapi életében?* A vér-tilalom arra tanít, hogy az élet Istentől való és szent — ez a mai hívő számára az emberi élet és méltóság tiszteletének alapelvét hordozza minden területen, nem csupán étkezési szabályként.
-2. *Milyen konkrét lépést, döntést vagy szokásváltozást von maga után?* Az emberi élet védelme (5-6. v.) nem csupán jogi elvként, hanem az Isten-képmás gyakorlati tiszteleteként élendő meg a mindennapi emberi kapcsolatokban — abban is, ahogyan másokról beszélünk (vö. Jak 3:9).
-3. *Milyen érzelmi/lelki ellenállás merülhet fel, és hogyan szólítja meg ezt a szöveg?* A szivárvány népszerű, romantikus-esztétikai olvasata nehezen fér össze a "felfüggesztett hadi íj" komolyabb képével. A szöveg nem azt kéri, hogy elvessük a szivárvány szépségét, hanem hogy mélyebben lássuk: Isten türelme nem gyengeség vagy figyelmetlenség, hanem tudatos, önmagára nézve kötelező önkorlátozás.
+Lásd a PaRDeS keretrendszer ⚠️ pontjában fent (a *kesét* kettős jelentése — Wellhausen, von Rad, Stander ↔ Westermann, Wenham; a szivárvány fizikai újdonsága — népszerű fiatal földes olvasat vs. többségi exegézis).
 
 ---
 
@@ -212,10 +211,10 @@ A 2/a-2/e technikasor lefutott a study mind a 7 kulcsszó-sorára. 2026.09.05-i 
 
 ## Formai önellenőrzés (elvégezve)
 - ✅ Kiejtés minden görög/héber szónál feltüntetve
-- ✅ ⚠️ pontok nevesített képviselőkkel (Wenham, Westermann, Hamilton)
+- ✅ ⚠️ pontok nevesített képviselőkkel (Wellhausen, von Rad, Stander, Westermann, Wenham, Hamilton)
 - ✅ Arányok: Peshat + Drash legrészletesebb, Sod tömör, Alapkérdések rövid
 - ✅ 4 formátum: inline blokkok, irányjelölés, félkövér kulcsszó, Károli-idézet, kiejtés
-- ✅ Sod fegyelem: a "felfüggesztett fegyver" kép a Remez rétegből levezetett, nem önkényes
+- ✅ Sod fegyelem: a félretett íj képe feltételes, a jel Istennek szóló volta a 9:15-16-ból levezetett
 - ✅ Fordítási szabály: Károli teljes idézetekhez (hosszabb szakaszoknál összevontan, terjedelmi okból)
 
 ---
@@ -229,10 +228,6 @@ A 2/a-2/e technikasor lefutott a study mind a 7 kulcsszó-sorára. 2026.09.05-i 
 
 *Új motívumok:*
 - „vér tilalma (dam)" — új, Szövetségteológia/Hamartológia (9:4 ⇒ 3Móz 17:11 ⇒ ApCsel 15:20)
-- „kesét — az ív mint felfüggesztett hadi fegyver" — új, Remez/Sod (⚠️ vitatott, Wenham/Westermann)
+- „kesét — az ív mint felfüggesztett hadi fegyver" — új, Remez/Sod (⚠️ vitatott, l. a ⚠️ pontot)
 
 Szólj, ha ezeket rögzítsem a `PaRDeS_motivumok.md`-ben (v18).
-
----
-
-**Nyitott kérdés (korábbi körből):** a Derek Prince-integráció (6:1-8-hoz) még válaszra vár.
