@@ -1,5 +1,6 @@
 # 1Móz 7:1-24 — bővített PaRDeS tanulmány
 
+*v4 — 2026-12-23 (F75, TM5.2: az „Alkalmazás és tanítványság” rész és a nevesített tanítóra mutató nyitott kérdés kivéve; a 7. szakasz táblájában a H7307, a H8415, a H5462 és a H8064 szó-előfordulási száma javítva)*
 *v3 — 2026.09.03 (Retroaktív „7. Lexikai audit — módszertani napló"
 szakasz felvéve, a v16 sablon kötelező elemének visszamenőleges
 pótlása — a 2026.09.03-i eredeti audit eredményének formalizálása, új
@@ -231,11 +232,6 @@ A hét napos vihar-motívum (10, 12. v.) szerkezetileg rokon a Gilgames-eposz XI
 **Vitatott pontok jelzése**
 Lásd a PaRDeS keretrendszer ⚠️ pontjában fent (az özönvíz kiterjedése — Whitcomb & Morris vs. Walton/Wenham; az Elohim/JHVH névhasználat folytatódó kérdése).
 
-**Alkalmazás és tanítványság**
-1. *Mit jelent ez a mai hívő mindennapi életében?* Noé nem értette (nem érthette) az özönvíz teljes valóságát előre, mégis pontosan engedelmeskedett minden részletnek — ez a hit olyan mintázatát mutatja, amely nem a teljes megértéstől, hanem a bizalomtól függ.
-2. *Milyen konkrét lépést, döntést vagy szokásváltozást von maga után?* A háromszoros "amint Isten parancsolta" refrén arra hív, hogy a hívő ne csak a nagy, látványos döntésekben, hanem az apró, gyakorlati részletekben (ki, mikor, hogyan) is keresse a teljes engedelmességet.
-3. *Milyen érzelmi/lelki ellenállás merülhet fel, és hogyan szólítja meg ezt a szöveg?* Az egyetemes pusztulás leírása (21-23. v.) sokakban felveti Isten igazságosságának/szigorúságának kérdését. A szöveg nem kerüli meg ezt a nehézséget, de a "bezárá az Úr utána" (16b. v.) elhelyezése — közvetlenül az ítélet kibontakozása előtt — azt mutatja, hogy Isten gondoskodása nem az ítélet ellenére, hanem azzal egy időben, azt megelőzve működik.
-
 ---
 
 ## 7. Lexikai audit — módszertani napló
@@ -245,11 +241,13 @@ A 2/a-2/e technikasor lefutott a study mind a 6 kulcsszó-sorára (2. pont tábl
 | Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
 | טָהוֹר / táhór (H2889) | ✅ "tiszta, rituálisan" | ← H2891 (*táhér*, "tisztának lenni") — triviális melléknévi alak, nem hoz új tartalmat | 94 | nincs önálló lelet | nem releváns | megerősítve, nincs eltérés |
-| תְּהוֹם / tehóm (H8415) | ✅ | nincs (önálló gyök) | 35 | ✅ már dokumentálva: 1:2↔7:11 dekreáció-adatpont (l. Remez) | — | meglévő lelet megerősítve |
-| אֲרֻבֹּת הַשָּׁמַיִם (H0699+H8064) | ✅ | H0699 ← H0693 ("leselkedni") — triviális | H0699: 9 / H8064: 420 | nincs önálló lelet | nem releváns | megerősítve, nincs eltérés |
-| סָגַר / szágár (H5462) | ✅ "bezárni, elzárni" | primitív gyök, nincs továbbvezethető lánc | 90 | nincs önálló lelet | nem releváns | megerősítve, nincs eltérés |
-| נִשְׁמַת רוּחַ חַיִּים (H5397+H7307+H2416) | ✅ | mind triviális: H5397←H5395 ("zihálni"), H7307←H7306 ("szagolni"), H2416←H2421 ("élni") | H5397: 24 / H7307: 377 / H2416: 498 | ✅ dokumentálva: BDB H5397-szócikk explicit összeveti 1Móz 2:7-tel — második dekreáció-adatpont | nincs önálló lelet ezen felül | beépítve (Remez) |
+| תְּהוֹם / tehóm (H8415) | ✅ | nincs (önálló gyök) | 36 | ✅ már dokumentálva: 1:2↔7:11 dekreáció-adatpont (l. Remez) | — | meglévő lelet megerősítve |
+| אֲרֻבֹּת הַשָּׁמַיִם / arubbot hasámájim (H0699+H8064) | ✅ | H0699 ← H0693 ("leselkedni") — triviális | H0699: 9 / H8064: 421 | nincs önálló lelet | nem releváns | megerősítve, nincs eltérés |
+| סָגַר / szágár (H5462) | ✅ "bezárni, elzárni" | primitív gyök, nincs továbbvezethető lánc | 91 | nincs önálló lelet | nem releváns | megerősítve, nincs eltérés |
+| נִשְׁמַת רוּחַ חַיִּים / nismat rúach chajjím (H5397+H7307+H2416) | ✅ | mind triviális: H5397←H5395 ("zihálni"), H7307←H7306 ("szagolni"), H2416←H2421 ("élni") | H5397: 24 / H7307: 378 / H2416: 498 | ✅ dokumentálva: BDB H5397-szócikk explicit összeveti 1Móz 2:7-tel — második dekreáció-adatpont | nincs önálló lelet ezen felül | beépítve (Remez) |
 | וַיִּשָּׁאֶר אַךְ (H7604+H0389) | ✅ | H0389 ← H0403 ("bizonyára") — triviális | H7604: 133 / H0389: 161 | ✅ dokumentálva: héber שאר-gyök ↔ Ézs 10:20-22 שְׁאָר (H7605); görög λείπω-család ↔ Róm 9:27 | ✅ LXX: κατελείφθη ↔ Róm 9:27 ὑπόλειμμα | beépítve (Sod) |
+
+【NAPLO: javított számok 2026-12-23-án; a tábla szó-előfordulást számol, a lekérdezés n értéke igehelyet. scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H7307 | n=348 | ts=2026-12-23T17:33Z (378 szó); scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H8415 | n=35 | ts=2026-12-23T17:33Z (36 szó); scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H5462 | n=87 | ts=2026-12-23T17:33Z (91 szó); scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H8064 | n=395 | ts=2026-12-23T17:33Z (421 szó)】
 
 **Elutasított leletek:** a Róm 9:27 kereszthivatkozás Strong-szám-szinten üres metszetet ad (a kockázat-riport ezt piros zászlóként jelezte) — ez NEM lett elutasítva, mert emberi ellenőrzés (2026.09.03) gyök-szintű valódi kapcsolatot talált (l. fenti táblázat utolsó sora). A "hamis pozitívnak minősítés" lett elutasítva, nem maga a kereszthivatkozás.
 
@@ -276,7 +274,3 @@ A 2/a-2/e technikasor lefutott a study mind a 6 kulcsszó-sorára (2. pont tábl
 - „nismat chajjím / nismat rúach chajjím — a lehelet motívuma: a teremtés visszafordítása" — új motívum, második dekreáció-adatpont (1Móz 2:7 ↔ 7:22), rokon a *tehóm*-motívummal
 
 Szólj, ha ezeket rögzítsem a `PaRDeS_motivumok.md`-ben (v16).
-
----
-
-**Nyitott kérdés (korábbi körből):** a Derek Prince-integráció (6:1-8-hoz) még válaszra vár.
