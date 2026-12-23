@@ -929,11 +929,25 @@ class Utkozes(Exception):
 
 def egyesit(sajat, regi, uj):
     """Háromutas egyesítés sorlistákon (dict-ek, kulcs: strong + sorszam): (sorok, statisztika); ütközésnél `Utkozes`, semmit nem ad.
-    `sajat`: a gondozott tábla sorai (`eredet` oszloppal), `regi` / `uj`: a régi és az új nyers bontás. A döntés a `szoveg`-en."""
-    def kulcsolt(sorok):
-        return collections.OrderedDict(((r['strong'], r['sorszam']), r) for r in sorok)
-    s, r, u = kulcsolt(sajat), kulcsolt(regi), kulcsolt(uj)
-    ki, utk, stat = collections.OrderedDict(), [], collections.Counter()
+    `sajat`: a gondozott tábla sorai (`eredet` oszloppal), `regi` / `uj`: a régi és az új nyers bontás. A döntés a `szoveg`-en;
+    a duplikált kulcs, és a gondozott sor kézi `utvonal` / `belso_fejek` mezőjének elvesztése ütközés (nem csendes veszteség)."""
+    utk = []
+
+    def kulcsolt(sorok, nev):
+        ki = collections.OrderedDict()
+        for x in sorok:
+            k = (x['strong'], x['sorszam'])
+            if k in ki:
+                utk.append(k + ('duplikált kulcs: %s' % nev,))
+            ki[k] = x
+        return ki
+    s, r, u = kulcsolt(sajat, 'gondozott tábla'), kulcsolt(regi, 'régi bontás'), kulcsolt(uj, 'új bontás')
+    ki, stat = collections.OrderedDict(), collections.Counter()
+
+    def kezi_veszne(a, b, c):
+        """A gondozott sor mezői, amelyek a régi bontástól eltérnek (kézi), és az eredményben (`c`; None: törlés) elvesznének."""
+        return [f for f in ('utvonal', 'belso_fejek')
+                if (a.get(f) or '') != (b.get(f) or '') and (c is None or (a.get(f) or '') != (c.get(f) or ''))]
     for k in list(u) + [k for k in s if k not in u]:
         a, b, c = s.get(k), r.get(k), u.get(k)
         if a is None:
@@ -949,15 +963,21 @@ def egyesit(sajat, regi, uj):
                 ki[k] = a
                 stat['sajat_sor'] += 1
             elif a['szoveg'] == b['szoveg']:
-                stat['forrasbol_torolve'] += 1
+                if kezi_veszne(a, b, None):
+                    utk.append(k + ('a forrásból törölt sor kézi %s mezőt hordoz' % ', '.join(kezi_veszne(a, b, None)),))
+                else:
+                    stat['forrasbol_torolve'] += 1
             else:
                 utk.append(k + ('a forrásból törölt sor a gondozott táblában módosított',))
         elif b is not None and c['szoveg'] == b['szoveg']:
             ki[k] = a
             stat['sajat_marad'] += 1
         elif b is not None and a['szoveg'] == b['szoveg']:
-            ki[k] = dict(c, eredet='nyers')
-            stat['uj_nyers'] += 1
+            if kezi_veszne(a, b, c):
+                utk.append(k + ('a forrás szövege változott, a kézi %s elveszne' % ', '.join(kezi_veszne(a, b, c)),))
+            else:
+                ki[k] = dict(c, eredet='nyers')
+                stat['uj_nyers'] += 1
         elif a['szoveg'] == c['szoveg']:
             ki[k] = a
             stat['sajat_marad'] += 1

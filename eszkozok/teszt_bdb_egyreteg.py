@@ -148,6 +148,25 @@ class Egyesit(unittest.TestCase):
             bont.egyesit([self._s(1, 'mienk', eredet='javitott:x')], [self._s(1, 'regi')], [self._s(1, 'uj')])
         self.assertEqual(h.exception.lista[0][:2], ('H0001', '1'))
 
+    def test_kezi_utvonal_nem_vesz_el_csendben(self):
+        for mezo in ('utvonal', 'belso_fejek'):
+            sajat = [self._s(1, 'a', eredet='javitott:x', **{mezo: 'kezi'})]
+            regi = [self._s(1, 'a', **{mezo: 'gepi'})]
+            for uj in ([self._s(1, 'a uj', **{mezo: 'gepi'})], []):
+                with self.assertRaises(bont.Utkozes) as h:
+                    bont.egyesit(sajat, regi, uj)
+                self.assertIn(mezo, h.exception.lista[0][2])
+            # az új bontás ugyanazt hozza: nincs veszteség
+            ki, _stat = bont.egyesit(sajat, regi, [self._s(1, 'a uj', **{mezo: 'kezi'})])
+            self.assertEqual(ki[0][mezo], 'kezi')
+
+    def test_duplikalt_kulcs_hangos(self):
+        jo, ketto = [self._s(1, 'a', eredet='nyers')], [self._s(1, 'a', eredet='nyers'), self._s(1, 'b', eredet='nyers')]
+        for sajat, regi, uj in ((ketto, jo, jo), (jo, ketto, jo), (jo, jo, ketto)):
+            with self.assertRaises(bont.Utkozes) as h:
+                bont.egyesit(sajat, regi, uj)
+            self.assertIn('duplikált kulcs', h.exception.lista[0][2])
+
     def test_a_gondozott_tabla_nem_irhato_felul(self):
         self.assertTrue(bont.gondozott_e(bont.KI_UT))
 
