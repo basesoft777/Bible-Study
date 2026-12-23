@@ -196,13 +196,33 @@ class Nezet(unittest.TestCase):
         import nezet_general
         cls.ng = nezet_general
 
+    # Az EGYETLEN név szerint nyitott eltérés (F241-KI23.9, a kapitány döntése 2026-12-23): a forrásban két könyvszó áll
+    # („Hab Micah 6:2 Kt”), a javítás (Job 6:2) két tanúval nem igazolható, ezért a gondozott szöveg nyers. Gazda: KI23.5.
+    # (Strong, szakasz, a szakasz mai pontos szövege, (mai darab, a TSV darabja), gazda)
+    NYITOTT = ('H1962', '3', '[הַיָּה] noun feminine only הַיָּתִי Hab Micah 6:2 Kt see הַוָּה.',
+               ('Hab Micah 6:2', 'Job 6:2'), 'KI23.5')
+    ROKON = {'azonos', 'sub', 'szokoz', 'forras_html', 'nincs_a_nezetben'}
+
     def test_nezet_csak_jovahagyott_elteres(self):
         # a gondozott táblában javított (`eredet` != nyers) szócikkek a nyers TSV-től jóváhagyottan eltérnek
         nezet, tab, _stat = self.ng.general()
         nyers = {st: v for st, v in nezet.items() if all(x.get('eredet', 'nyers') == 'nyers' for x in tab[st])}
         self.assertGreater(len(nyers), 0)
-        s, _ = self.ng.osszevet(nyers, tab)
-        self.assertEqual(set(s) - {'azonos', 'sub', 'szokoz', 'forras_html', 'nincs_a_nezetben'}, set())
+        strong, szakasz, szoveg, (mai, tsv), gazda = self.NYITOTT
+        self.assertIn(strong, nyers, 'elavult nyitott tétel (%s): %s már nem nyers szócikk' % (gazda, strong))
+        sorok = [x['szoveg'] for x in tab[strong] if str(x['sorszam']) == szakasz]
+        self.assertEqual(sorok, [szoveg], 'a nyitott tétel (%s) szövege megváltozott: %s sz%s' % (gazda, strong, szakasz))
+        # minden más nyers szócikk a tételen kívül: eltérés nélkül
+        s, minta = self.ng.osszevet({st: v for st, v in nyers.items() if st != strong}, tab)
+        s.pop('nincs_a_nezetben', None)
+        self.assertEqual(set(s) - self.ROKON, set(), minta.get('egyeb'))
+        # a tétel még eltérés (különben elavult, törlendő) ...
+        s, _ = self.ng.osszevet({strong: nyers[strong]}, tab)
+        self.assertIn('egyeb', s, 'elavult nyitott tétel (%s): %s már nem tér el, törlendő' % (gazda, strong))
+        # ... és a szócikk eltérése csak ez a hely
+        self.assertEqual(nyers[strong].count(mai), 1)
+        s, minta = self.ng.osszevet({strong: nyers[strong].replace(mai, tsv)}, tab)
+        self.assertNotIn('egyeb', s, minta.get('egyeb'))
 
 
 NAPLO = os.path.join(GYOKER, 'naplok', 'BDB_BEOLVASZTAS_2026-12-22.tsv')
