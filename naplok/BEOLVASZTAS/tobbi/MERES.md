@@ -105,3 +105,50 @@ Legalább egy forrással eltér: 136 Strong. Név szerint: `lsj_ellentmondas.tsv
 - Tanúk a 23 979 soron: HunKar+MEK (két tanú) **21 315**; csak MEK **2 652**; csak HunKar **12**.
 - A bejövő MEK-sorok közül 530-nak a könyvneve (13 könyv) eltér a tábla alakjától (`Mt`/`Mát`, `ApCsel`/`Csel`, `Ézs`/`Ésa`).
 - A beolvasztó sort nem szúr be és nem töröl: ez a változás cellacserével nem írható le.
+
+## 5. Az LSJ vak mintája és a régi alak próbája (a gazda, 2026-12-23)
+
+`proveniencia: scope=274 tétel, 548 ítélet (mag 2303) | forras=lsj_vak_minta.py; három független Opus-ítélő (claude-opus-5-6), kötegenként egy, manual | ts=2026-12-23`
+
+Az ítélő csak a szót és két kivonatot (szócikkenként 420 karakter) látott, eredet nélkül. Tételesen: `lsj_vak_itelet.tsv`.
+
+| módszer | írandó | mintában | az új jó | a D62 feltételei |
+|---|---|---|---|---|
+| `gepi_lemma_egyezes` | 181 | 60 | 60/60 | teljesülnek |
+| `kezi_lemma_valtozat` | 33 | 33 (mind) | 33/33 | a minta 50 alatti, mert több sor nincs |
+| `dontes_pontos` | 54 | 54 (mind) | 52/54 (96,3%) | 98% alatt; a két hibás: G1390, G1650 (idegen homográf is benne van) |
+| `dontes_szulo` | 24 | 24 (mind) | 24/24 (22 alapszó, 2 saját szócikk: G0211, G2436) | a minta 50 alatti; gépi arány nem mérhető |
+
+- **Csali:** 92-ből 92-t „más szó”-nak ítéltek.
+- **Teljes ép anyag:** gépi egyezés 0,95-ön 4312/4398 (98,0%), 0,99-en 4262/4398 (96,9%). A 86 eltérő sort a vak ítélő nézte: 38-ban a Perseus jó, 48-ban
+  nem; így 4350/4398 (98,9%). A 4312 egyező sort ember vagy modell nem nézte, ott két külön kulcsolás egyezése a bizonyíték.
+- **A hiba oka a többes szócikk:** ahol a kulcs egyetlen szócikket ad, 4271/4274 (99,9%) a jó; szófajonként legalább 99,8%. A több szócikkes
+  124 sorból 45 hibás. A 181 gépi írandó sor mind egy szócikkes; két szócikkes 7 sor van, mind `dontes_pontos`.
+- **G0211, G2436:** a jelzés szerint nincs önálló szócikkük, a vak ítélő szerint a szöveg a saját szócikkük; a jelzés ellenőrizendő.
+
+**A régi alak (84 nem sablonos cella; `lsj_regi_alak.tsv`):** 51 hibás (más szó vagy idegen szócikk), 5 kevert (a jó szöveg mellett idegen többlet), **19 azonos
+az új szöveggel**, 4 kérdéses (G2102, G3305, G3555, G4556), 5 nem volt a mintában (A5: G0858, G1174, G2655, G3660, G4517).
+
+**Ellentmondó lemma-tanú:** a 176 gépi, egy szócikkes, pótszöveges sorból 55-nél a Macula vagy a Strong-szótár más szótári alakot ad. 47-nél ez csak igenem vagy
+nyelvtani nem (πορεύω / πορεύομαι, δίδραχμος / δίδραχμον): ugyanaz a szó. **8-nál más szó vagy más tő: kézi ítéletig nyitott** — G0471 (ἀντεῖπον / ἀντιλέγω),
+G0925 (βαρύνω / βαρέω), G1452 (ἐγγύτερος / ἐγγύς), G2082 (ἐσωτέρω / ἐσώτερος), G2277 (ἤτω / εἰμί), G3391 (μία / εἷς), G4275 (προεῖδον / προοράω),
+G4668 (Σμύρνα / Σμυρναῖος). A szétválasztás a gazda ítélete (manual).
+
+**Betű szerint írható: 168. Nyitott: 124** — 8 ellentmondó lemma, 5 gépi A5, 33 `kezi`, 54 `dontes_pontos`, 24 `dontes_szulo`.
+Ha a teljes egészében megítélt módszernél a soronkénti ítélet elég volna, további 33 `kezi`, 37 `dontes_pontos` és 16 `dontes_szulo` sor volna írható
+(jó új szöveg, hibás vagy kevert régi; ezek lemma-ellentmondását beírás előtt ugyanígy nézni kell); a többi 38 akkor is nyitva marad.
+
+## 6. LXX: mit változtatna az LXX_OS mint tanú
+
+`proveniencia: scope=234 token, azonos Károli-vers és azonos alak | forras=lxx_os_tanu.py | ts=2026-12-23`
+
+- Az `LXX_OS` nincs a tanújegyzékben. Ha volna: a πρωι 90 tokenjéből 89-nek volna két családja (LXX_OS + TAGNT) a mai 20 helyett.
+- 83 sor így is egytanús: μόσχους 42 és az ἄγω 40 alakja az Újszövetségben nem fordul elő, egy πρωι az LXX_OS-ben nincs meg. Az ἀγόμεναι (1) tanú nélkül marad.
+- 39 sor kézi ítéletet kér: a régi Strong ugyanazon az ékezet nélküli alakon máshol valódi, de más szó (Βόες = Boáz, Mt 1:5; Φόρου, ApCsel 28:15;
+  ζητήσεις főnév, 1Tim 6:4; ἀνοίξει, Ef 6:19; Ἀπολλύων, Jel 9:11).
+- 22 token helyes szavának nincs Strong-száma: ott az új cella üres volna.
+
+## 7. Külön kóddal ellenőrizve
+
+A KH számai (23 979; 21 327 / 11 080 / 2652), a versmegfeleltetés 436/436 egyezése, és az `lsj_csere.tsv` (292) és az `lxx_csere.tsv` (234) minden
+kulcsa, régi értéke és hash-e a mai táblákkal: eltérés 0. A független Opus-kör a beírási PR-é, még nem futott.

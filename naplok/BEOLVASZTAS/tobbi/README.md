@@ -24,6 +24,9 @@ Az `lsj` részhez a `--perseus` mappa a 27 Perseus-XML (`PerseusDL/lexica@1c34cd
 | `lxx_fogyasztok.tsv` | a nyers oszlopot és a hidat olvasók | nem |
 | `versmegf_elszamolas.tsv`, `versmegf_helyek.tsv` | a 436 sor elszámolása; rendezendő helyek | nem |
 | `kh_valtozas.tsv` | kieső és bejövő sorok | nem |
+| `lsj_vak_minta.py`, `lsj_vak_itelet.tsv` | a vak minta készítője és a 274 tétel ítélete | nem |
+| `lsj_regi_alak.py`, `lsj_regi_alak.tsv` | a 84 nem sablonos régi cella próbája | nem |
+| `lxx_os_tanu.py` | az LXX_OS mint lehetséges tanú mérése (csak kiír) | nem |
 
 ## A Perseus-tanú neve
 
