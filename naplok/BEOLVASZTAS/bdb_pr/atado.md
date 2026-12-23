@@ -1,4 +1,24 @@
-# F241 KI23.9 — átadó a következő gazdának (2026-12-23, 22:50; claude-opus-5-6; ez a szakasz az irányadó, az alatta álló a történet)
+# F241 KI23.9 — átadó (2026-12-23, 23:20; harmadik gazda, claude-opus-5-6; ez a szakasz az irányadó, az alatta álló a történet)
+
+**Állapot:** a beírás ellenőrizve (utómérés RENDBEN, 1878 változás, listán kívüli 0), az ág feltöltve; hátravan a PR és a független Opus-kör lezárása. Kapitány: `local_d39e7f7b-df12-46b6-abdc-b6499548d15c`. A 241-es feladat szava: „Indítsd” (a szerkesztő, 2026-12-23).
+
+**Kész (3. gazda):** `HELYET_IGAZOLO` átnevezés; a H7121 nyitott zárójele; `BDB-IRASJEL-MARADEK` ok, számlálóval és méréssel; `nyitott_rafe.tsv`; `nyitott_szorend_atrendez.tsv` (29 ítélet, romlott 0); a hibaokok újramért számai; `naplok/F241_KI23_9_jelentes.md`; `leletek.md`; a gyors kapu első futásának három lelete (E9, E26, E51).
+
+**Hátra**
+1. Gyors kapu a fejen (VPS, `~/wt-ki23-9-zaras`, `/tmp/ki239/kapu.sh`, napló: `/tmp/ki239/gyors.log`; kb. 15 perc). Várt bukás csak: E56 F1.
+2. Draft PR: `gh pr create --draft --base claude/f241-egyadat-gyujto`, cím: „[ELLENŐRZŐ] F241-KI23.9: a BDB-szótár javítórétege a gondozott adatban”.
+3. Független Opus-kör (a `80cb0dd9f..3dab99314` diffre elindítva): a jelentés szó szerint a `naplok/F241_KI23_9_jelentes.md` „Független ellenőrzés — 1. ellenőrzés” szakaszába, külön commitban; a leletek javítása teszttel, második kör csak a kapitány döntésére.
+4. A PR nem draft, `KÉSZ:` a kapitánynak: PR-szám, fej, a nyitott listák útja, a kapu új hash-e. Merge a kapitányé: sima, nem squash (a `jelolt_eloallit.py` az ág commitjaira hivatkozik).
+
+**Nyitott listák** (ebben a mappában; KI23.5, a jelzett kivétellel): `nyitott_cserek.tsv` 796, `nyitott_kotesek.tsv` 321, `nyitott_rafe.tsv` 621, `nyitott_szorend_atrendez.tsv` 29, `nyitott_kieg.tsv` 15 (H7121: KI23.7), `m1_hivatkozasok.tsv` „elveszett” 8, `javitotabla_besorolas.tsv` „nyitott” 285 (részben KI23.7). A 29-es lista `indok` oszlopa mellett az olvasó mellékes hivatkozáshibákat is talált: H-tételek 4., 5., 7., 9., 16., 23. sora (pl. „Jer 8:13” helyesen 18:13); ezek is a KI23.5-éi.
+
+**Munkafák, a végén törlendők** (előtte megnézni; mind leválasztott): VPS `~/wt-ki23-9-zaras`, `-gyujto` (ezek a 3. gazdáé), `-proba`, `-atemelt`, `-kapu`, `-meres`, `-m4`, `-mero`; az ág írása a helyi `D:/Claude/Bible-Study/f241-ki23-9-bdb`-ben folyik, a `~/wt-f241-ki23-9-bdb` elavult.
+
+**Tanulság:** a push-őr a VPS-repóba tolt ideiglenes ágat sem engedi; a mentés a saját ágra megy, a VPS onnan veszi át. A `teszt_tervor` index-bukása a VPS-en már nem jön elő.
+
+---
+
+# F241 KI23.9 — átadó a következő gazdának (2026-12-23, 22:50; claude-opus-5-6; történet)
 
 **Állapot: a javító beírás a valódi táblákban áll** (`a59d18489`): 1878 változás, listán kívüli 0, a három adattábla bájtra azonos a próbamásolattal. A gyűjtőág (`80cb0dd9f`), az engedélylista-kapu (`7807b1f12`) és a mérő javítása (`98b8a79bd`) be van hozva, a lenyomat kitöltve (`a8eb96112`), a 11 E27-mutató javítva (`e74983cf2`). **Semmi nincs feltöltve, PR nincs;** a távoli fej 49b52832d. A feltöltés szabad (a szerkesztő: „Maradhatnak”, F241-D92), a szokásos gyors kapu után. A kapitány: local_8cd256ee-49db-4437-bd70-eb2c6249a92d (a VPS-ről a záró üzenet elején írj neki).
 
