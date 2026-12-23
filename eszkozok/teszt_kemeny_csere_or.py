@@ -22,7 +22,8 @@ KAP = 'Kapitány (próba) · indult 2026-12-23 10:00'
 GAZDA = 'Gazda (241 KI1) · indult 2026-12-23 10:00'
 UTOD = 'local_11111111-2222-3333-4444-555555555555'
 SM = 'mcp__ccd_session_mgmt__'
-VALTOZOK = (kf.KUSZOB_VALTOZO, kf.ABLAK_VALTOZO, kf.KENYSZER_VALTOZO)
+HOST = 'CLAUDE_CODE_HOST_SESSION_ID'
+VALTOZOK = (kf.KUSZOB_VALTOZO, kf.ABLAK_VALTOZO, kf.KENYSZER_VALTOZO, HOST)
 
 
 def valasz(cim, sid=UTOD, nev='utod-1'):
@@ -339,9 +340,8 @@ class Javitokor(Alap):
             self.assertIsNone(self.g(e, be), e)
         for e, be in (('Write', {'file_path': 'eszkozok/x.py'}), ('Bash', {'command': 'ls'})):
             self.assertIsNotNone(self.g(e, be), e)
-        kc.van_mentendo = lambda wd: False
+        kc.van_mentendo = lambda wd: False   # ismeretlen saját azonosítónál a mérés dönt
         self.assertIsNotNone(self.g('Bash', {'command': 'git push'}))
-        self.assertIsNotNone(self.g('Write', self.J))
 
     def test_e2_meres_valodi_repon(self):
         meres = self.regi_mentendo
@@ -498,6 +498,38 @@ class Javitokor(Alap):
         self.assertFalse(os.path.exists(kc.allapot_fajl('s1') + '.lock'))
         kc.ment('s1', {'utodok': {}})
         self.assertEqual([x for x in os.listdir(self.d) if x.endswith('.tmp')], [])
+
+    def test_u1_a_keszenleti_sor_megmondja_a_jelet(self):
+        import terv_futtat as T
+        self.assertIn('ÁTVÉTEL', T.KESZENLET_SOR)
+        self.assertTrue(kc.TERV_SOR.search(T.KESZENLET_SOR))
+        with open(os.path.join(GYOKER, '.claude', 'commands', 'terv-futtat.md'), encoding='utf-8') as f:
+            self.assertIn('ÁTVÉTEL', f.read())
+
+    def test_u2_atado_tiszta_fan_es_atvetel_utan_nincs_commit(self):
+        os.environ[HOST] = 'local_4f5f579f-1111'
+        self.jel_gazda(310000)
+        for e, be in (('Write', self.J), ('Bash', {'command': 'git add -A && git commit -F u'}), ('Bash', {'command': 'git push'})):
+            self.assertIsNone(self.g(e, be), e)   # tiszta fán is, az utód átvételéig
+        os.environ[HOST] = 'local_99999999-2222'
+        utodja = GAZDA + ' (4f5f579f után)'
+        self.assertIsNone(self.utod(utodja, 'uj', peer('ÁTVÉTEL: a.md', 'local_k', KAP)))
+        os.environ[HOST] = 'local_4f5f579f-1111'
+        kc.van_mentendo = lambda wd: True
+        for tokenek in (100000, 500000):
+            self.assertIsNotNone(self.g('Bash', {'command': 'git commit -F u'}, tokenek), tokenek)
+            self.assertIsNone(self.g('Bash', {'command': 'git status'}, tokenek), tokenek)
+        self.assertIsNone(self.g('Write', self.J))
+
+    def test_u3_nev_nelkuli_jel(self):
+        cim = GAZDA + ' (4f5f579f után)'
+        os.environ[HOST] = 'local_cccccccc-0000'   # a kapitány: ő indítja és jegyzi az utódot
+        self.post(kc.INDITAS, self.inditas(cim=cim), valasz(cim))
+        os.environ[HOST] = UTOD
+        self.assertIsNone(self.utod(cim, 'n1', peer('ÁTVÉTEL: a.md', 'local_cccccccc-0000', '')))
+        ki = self.utod(cim, 'n2', peer('ÁTVÉTEL: a.md', 'local_eeeeeeee-0000', ''))
+        self.assertIn('a feladó neve hiányzik', ki)
+        self.assertIn('vedd át', ki)
 
 
 class Bekotes(Alap):

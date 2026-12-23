@@ -80,7 +80,7 @@ SZALAK = {
 MODELL_NEVEK = {'opus': 'claude-opus-5-6', 'sonnet': 'claude-sonnet-5-6', 'haiku': 'claude-haiku-5-5'}
 EFFORT_SORREND = ('low', 'medium', 'high', 'xhigh', 'max')
 
-KESZENLET_SOR = 'Várj a kapitány jelére; addig csak olvasol.'
+KESZENLET_SOR = 'Várj a kapitány jelére; addig csak olvasol. Jel: „ÁTVÉTEL”.'
 KESZENLET_MAX_FUGG = 2   # a következő legfeljebb 2 merge után szabaddá váló lépés
 ELETKOR_ORA = 24   # `fut` csak élő munka: a nyitott PR utolsó commitja / az ág utolsó commitja ennél frissebb; régebbi: `áll`
 PR_MINTA = re.compile(r'PR\s*#(\d+)')
