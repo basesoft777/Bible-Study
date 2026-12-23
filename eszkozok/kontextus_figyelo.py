@@ -108,8 +108,9 @@ def utolso_kontextus(atirat):
     return utolso_adatok(atirat)[0]
 
 
-def utolso_adatok(atirat):
-    """(kontextus tokenben vagy None, a session modellje vagy None) az átirat végéről."""
+def utolso_adatok(atirat, tomorites_utan=False):
+    """(kontextus tokenben vagy None, a session modellje vagy None) az átirat végéről. `tomorites_utan` (a kemény csere hookja): a
+    `compact_boundary` előtti usage elavult, addig nem számít, amíg a tömörítés után nincs új."""
     tokenek, modell = None, None
     try:
         meret = os.path.getsize(atirat)
@@ -120,12 +121,15 @@ def utolso_adatok(atirat):
     except OSError:
         return None, None
     for sor in reversed(farok.split('\n')):
-        if '"usage"' not in sor and '"model"' not in sor:
+        hatar = tomorites_utan and 'compact_boundary' in sor
+        if not hatar and '"usage"' not in sor and '"model"' not in sor:
             continue
         try:
             adat = json.loads(sor)
         except ValueError:
             continue
+        if hatar and isinstance(adat, dict) and adat.get('type') == 'system' and adat.get('subtype') == 'compact_boundary':
+            break
         uzenet = adat.get('message') if isinstance(adat, dict) else None
         if not isinstance(uzenet, dict) or uzenet.get('role') != 'assistant':
             continue
@@ -302,17 +306,43 @@ def ablak_kuszob(ablak, modell=None):
     return min(csere_kuszob(), int(ablak * bizt)), int(ablak * tabla_sor(modell, ablak)[1])
 
 
-def kemeny_csere_el():
-    """True, ha az ideiglenes kényszer kapcsolója (`adat/kapu_modok.tsv`, `kemeny_csere`) `bukik`; hiányzó sornál, táblánál False."""
+def _fo_munkafa(gyoker):
+    """A kapcsolt worktree közös git-könyvtárának szülője (a fő munkafa); fő munkafánál, hibánál None. Folyamatindítás nélkül."""
     try:
-        with open(KAPU_MODOK, encoding='utf-8') as f:
+        with open(os.path.join(gyoker, '.git'), encoding='utf-8') as f:   # fő munkafánál könyvtár: OSError
+            sor = f.readline().strip()
+        if not sor.startswith('gitdir:'):
+            return None
+        gitdir = os.path.join(gyoker, sor[len('gitdir:'):].strip())
+        with open(os.path.join(gitdir, 'commondir'), encoding='utf-8') as f:
+            kozos = os.path.join(gitdir, f.read().strip())
+        return os.path.dirname(os.path.abspath(kozos))
+    except (OSError, ValueError):
+        return None
+
+
+def _kapcsolo(tabla):
+    """True/False a tábla `kemeny_csere` sora szerint; None, ha nincs sor vagy a tábla nem olvasható."""
+    try:
+        with open(tabla, encoding='utf-8') as f:
             for sor in f:
                 m = sor.rstrip('\r\n').split('\t')
                 if m[0] == 'kemeny_csere':
                     return len(m) > 1 and m[1].strip() == 'bukik'
     except (OSError, ValueError):
         pass
-    return False
+    return None
+
+
+def kemeny_csere_el():
+    """True, ha az ideiglenes kényszer kapcsolója (`adat/kapu_modok.tsv`, `kemeny_csere`) `bukik`; hiányzó sornál, táblánál False.
+    Kapcsolt worktree-ben a fő munkafa táblájának sora az irányadó (egy átállítás minden helyi munkafára hat), ha ott nincs sor,
+    a sajátja. Másik gépen (VPS) az ottani fő munkafát is frissíteni kell."""
+    fo = _fo_munkafa(os.path.dirname(os.path.dirname(KAPU_MODOK)))
+    ertek = _kapcsolo(os.path.join(fo, 'adat', 'kapu_modok.tsv')) if fo else None
+    if ertek is None:
+        ertek = _kapcsolo(KAPU_MODOK)
+    return bool(ertek)
 
 
 def kemeny_ervenyes(ablak, modell=None):
