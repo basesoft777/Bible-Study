@@ -168,7 +168,8 @@ kulcsa, régi értéke és hash-e a mai táblákkal: eltérés 0. A független O
 
 `proveniencia: scope=lsj_csere_irhato.tsv (255) és mind a 292 sor | forras=beolvaszt.py, a #1450 feje (82cb975c0) és ez az ág egyesítve, külön munkafában, --ir nélkül | ts=2026-12-23`
 
-- **A 255 soros lista: 255 átmegy, 0 elutasítva.** Tanú: `PERSEUS_XML@99.9::Strong_padded=G…`, eredménytábla: `lsj_perseus_eredmeny.tsv`, jegyzéksor: `mert_tanuk.tsv` (D71).
+- **A 255 soros lista: 255 átmegy, 0 elutasítva.** Tanú: `PERSEUS_XML@99.9::Strong_padded=G…`, eredménytábla: `lsj_perseus_eredmeny.tsv`, jegyzéksor: `mert_tanuk_sor.tsv` (D71), a futáskor a
+  `eszkozok/beolvaszto/mert_tanuk.tsv` végén. **A jegyzékbe csak a #1450 beolvasztása után írható:** nélküle a mai beolvasztó be sem töltődik.
 - **A kapu maga 290-et engedne át** (109 vakon megítélt + 181 gépi; elutasítja: G1390, G1650). A 35 sor különbsége név szerint, a kapu ezeket nem látja:
 
 | ok | sor | Strong |
@@ -180,3 +181,8 @@ kulcsa, régi értéke és hash-e a mai táblákkal: eltérés 0. A független O
 | A5: a régi cella kevert, vak ítélet nincs | 5 | G0858, G1174, G2655, G3660, G4517 |
 
 A 109-ből így 87, a 181-ből 168 marad: 255.
+
+**A #1450 tesztje a gyűjtőág adatán, az új sorral: 80-ból 3 bukik.**
+- `test_y4_valodi_mert_jegyzek`: a „magában elég” tanút ma csak a BDB-n engedi meg; a PERSEUS_XML sorhoz bővíteni kell.
+- `test_q1_regi_proba`, `test_q2_regi_lista_valtozatlan`: nem ettől a sortól bukik. A teszt az élő SECE-cella régi szövegét várja, azt a gyűjtőágon már javították. Mindkettő ezen
+  az ágon, a #1450 és az új sor nélkül is ugyanígy bukik.
