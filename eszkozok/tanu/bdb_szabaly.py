@@ -99,10 +99,17 @@ def _nfc(s):
     return unicodedata.normalize('NFC', s)
 
 
+@functools.lru_cache(maxsize=None)
+def _tokenek(szoveg):
+    """A szöveg héber tokenjei (NFC, `darab` szerint vágva); a geres melletti itt is token."""
+    return frozenset(_nfc(sz) for m in TOK.finditer(_nfc(szoveg)) for _p, sz in darab(m))
+
+
 def l12_el(strong, mai_alak, szovegek):
-    """Él-e még a hibás alak: `szovegek` = {strong: [a szakaszok `szoveg` és `szoveg_hu` mezői]}."""
+    """Él-e még a hibás alak (egész tokenként, nem részszóként): `szovegek` = {strong: [a szakaszok `szoveg` és
+    `szoveg_hu` mezői]}."""
     a = _nfc(mai_alak)
-    return any(a in _nfc(s) for s in szovegek.get(strong, ()))
+    return any(a in _nfc(s) and a in _tokenek(s) for s in szovegek.get(strong, ()))     # az első csak gyorsít
 
 
 def vershiv_el(strong, poz, regi, hivatkozasok):
@@ -299,6 +306,7 @@ def pont_szocikk(mi, linklistak, van):
         poz = mi[i][0]
         allapot[poz] = ('-', None)
         if not x:
+            szam['nincs_pont'] += 1
             continue
         found = {}
         for lista, ix in zip(listak, idx):
@@ -311,6 +319,7 @@ def pont_szocikk(mi, linklistak, van):
                 if 0 <= j < len(lista) and T._ponton(cvs, i, lista, j):
                     found[tuple(lista[j][1]) + (lista[j][3],)] = lista[j]
         if not found:
+            szam['nincs_pont'] += 1
             continue
         me = '%s %d:%d' % x
         sajat = [f for f in found if me in f]
@@ -321,6 +330,7 @@ def pont_szocikk(mi, linklistak, van):
             continue
         us = {f[1][0] for f in found.values()}
         if len(us) > 1:
+            szam['nincs_pont'] += 1
             continue
         u = us.pop()
         kesz = T._vers_bont(u)
@@ -532,6 +542,8 @@ def vershiv_merese(a, ts):
         if bej:
             talalat, allapot, cit, n = pont_szocikk(hely[st], T.sefaria_linkek(bej, a.ref_versek), van)
             szam.update(n)
+        else:
+            szam['nincs_szocikk'] += len(ds)
         alak = set().union(*[a.strong_alak.get(int(re.sub(r'\D', '', str(s))), set()) for s in a.strongok(st)])
         nyersek = {d['poz']: d for d in ds}
         for x in talalat:
@@ -569,9 +581,13 @@ def fejlec(cim, ts, tovabbi=()):
 
 def ir(l12, vershiv, szam, ts, gyoker=REPO):
     kulcs = lambda s: (s['strong'], s['poz'])    # noqa: E731
-    T.tsv_ir(os.path.join(gyoker, *L12_TABLA.split('/')), fejlec('L12 betűcsere', ts), L12_OSZLOPOK,
+    T.tsv_ir(os.path.join(gyoker, *L12_TABLA.split('/')),
+             fejlec('L12 betűcsere', ts, ['sorok: %d' % len(l12)]), L12_OSZLOPOK,
              sorted(l12, key=kulcs))
     T.tsv_ir(os.path.join(gyoker, *VERSHIV_TABLA.split('/')), fejlec('VERSHIV versszám', ts, [
+        'sorok: %d' % len(vershiv),
+        'lefedetlen: nincs_szocikk=%d nincs_pont=%d (hivatkozás, amelyen a `pont` próba nem futott le)' % (
+            szam['nincs_szocikk'], szam['nincs_pont']),
         'nem_ide_tartozik: mas_konyv=%d csak_konyv=%d (a Sefaria más könyvet idéz; BDB-KONYVFELOLDAS)' % (
             szam['mas_konyv'], szam['csak_konyv'])]), VERSHIV_OSZLOPOK, sorted(vershiv, key=kulcs))
 
@@ -614,6 +630,7 @@ def main(argv=None):
         ir(l12, vershiv, szam, a.ts)
     print('L12 (él/nem él): ' + osszesito(l12, L12_SZAMITO + L12_JELOLT))
     print('VERSHIV (él/nem él): ' + osszesito(vershiv, VERSHIV_SZAMITO + VERSHIV_JELOLT))
+    print('VERSHIV lefedetlen: nincs_szocikk=%d nincs_pont=%d' % (szam['nincs_szocikk'], szam['nincs_pont']))
     print('VERSHIV nem ide tartozik: mas_konyv=%d csak_konyv=%d' % (szam['mas_konyv'], szam['csak_konyv']))
     if a.minta:
         minta_kiir(l12 + vershiv, adat.cellak, a.minta, a.mag, a.jel)

@@ -59,4 +59,9 @@ Sefaria szövege helyett csak lenyomat áll bennük. Teszt: `teszt_bdb_szabaly.p
   20:13-tól a +3 versre álló cél számozási eltérés). A `regi` MT-számozású (a
   `bdb_vers_jelentes` `mt_vers`-e), az `uj` is az, ha a megfeleltetés egyértelmű. A más könyvet idéző helyek nem ide
   tartoznak (`BDB-KONYVFELOLDAS`); számuk a tábla fejlécében áll.
+- **Lefedettség (a fejlécben):** `nincs_szocikk`: hivatkozás, amelynek Strongjához a Sefariában nincs BDB-szócikk;
+  `nincs_pont`: van szócikk, de a `pont` próbához a hely nem azonosítható (nem bontható a mai vers, nincs egyező
+  szomszédú link) vagy a ponton több eltérő vers áll. Ezeken a `pont` próba nem futott le (a `futam` igen, tanú nélkül).
+- **`bdb_szabaly_nem_hiba.tsv`** (kézi): a tévesnek ítélt számító sorok (`ok_id, strong, poz, alak, indok`); az adatmérő
+  `nem_hiba` állapottal hozza, nem számítja.
 

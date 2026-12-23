@@ -2,6 +2,7 @@
 # forras: konkordancia/BDB_teljes_unabridged.tsv@26fdacd0c107 + adat/bdb_vers_jelentes.tsv@5e3ebbf4826b + adat/bdb_szakaszok.tsv@443623981345 + adat/bdb_szakasz_hu.tsv@5c1905f80937 + konkordancia/TAHOT_kivonat.tsv@4c876f570aad + konkordancia/Karoli_versmegfeleltetes.tsv@31c176a62525 + konkordancia/BDB_strong_alias.tsv@71e40bc8ccaa
 # alap: 040f9f6cdf8d
 # proveniencia: forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+# sorok: 1191
 strong	poz	jel	mai_alak	javasolt_vaz	csere	vers	sefaria	el	cella_hash	proveniencia
 H0006	757	egy_csere	נוע	גוע	נ>ג	4Móz 17:28	sha256:f43eae68e6c21b10	igen	1522c279e53eef790292aa71e7929ff09369b498	scope=H0006 @757 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H0017	209	alak_biblia	אבח	אבה	ח>ה	-	sha256:842149e5bcc03632	igen	1c0044b712a379fe5f87c335e2175e5e9048b3f3	scope=H0017 @209 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23

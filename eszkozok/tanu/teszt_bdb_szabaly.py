@@ -185,9 +185,45 @@ def proba_zarojel():
     allit(S.futam_elol(t, t.index('60:11')) is not None, 'futam_elol: zárójel nélkül van')
 
 
+class _Adat:
+    """Mesterséges `Adat` a `vershiv_merese` lefedettség-számaihoz."""
+
+    def __init__(self, sef):
+        self.sef = sef
+        self.hiv = {'H1': [{'poz': 0, 'nyers': 'x', 'mt_vers': '1Móz 1:1', 'karoli_vers': ''},
+                           {'poz': 5, 'nyers': 'y', 'mt_vers': '1Móz 1:2', 'karoli_vers': ''}]}
+        self.cellak, self.strong_alak = {'H1': 'x    y'}, {}
+        self.m = type('M', (), {'strong_szam': staticmethod(lambda s: 1)})
+        self.ref_versek = lambda r: []
+
+    def strongok(self, st):
+        return {1}
+
+    def van(self, st, vers):
+        return False
+
+
+def proba_lefedettseg():
+    _s, szam = S.vershiv_merese(_Adat({}), 't')
+    allit(szam['nincs_szocikk'] == 2 and szam['nincs_pont'] == 0, 'nincs_szocikk: %s' % dict(szam))
+    _s, szam = S.vershiv_merese(_Adat({'1': [('f', ['semmi'])]}), 't')
+    allit(szam['nincs_szocikk'] == 0 and szam['nincs_pont'] == 2, 'nincs_pont: %s' % dict(szam))
+    mi = [(10, '1Móz 1:1'), (20, '1Móz 2:2'), (30, '1Móz 3:3')]
+    ketto = [[link('1Móz 1:1'), link('1Móz 2:5'), link('1Móz 3:3')], [link('1Móz 1:1'), link('1Móz 2:7'), link('1Móz 3:3')]]
+    egyezo = [[link('1Móz 1:1'), link('1Móz 2:2'), link('1Móz 3:3')]]
+    allit(S.pont_szocikk(mi, egyezo, lambda v: False)[3]['nincs_pont'] == 0
+          and S.pont_szocikk(mi, ketto, lambda v: False)[3]['nincs_pont'] >= 1, 'nincs_pont: több eltérő vers')
+
+
 def proba_el():
     sz = {'H1': ['abc כאש def', 'magyar']}
     allit(S.l12_el('H1', 'כאש', sz) and not S.l12_el('H1', 'באש', sz) and not S.l12_el('H2', 'כאש', sz), 'l12_el')
+    for nev, szoveg, jo in (('egész token', 'x כאש, y', True), ('geres mellett is él', 'כאש׳', True),
+                            ('rafe előtti határ', 'אבכאֿש', False), ('rafe utáni darab', 'אבכֿאש', True),
+                            ('részszó', 'וכאש', False), ('ragozott', 'כאשר', False),
+                            ('makkef', 'כאש־דבר', True)):
+        allit(S.l12_el('H1', 'כאש' if nev != 'rafe utáni darab' else 'כֿאש', {'H1': [szoveg]}) == jo,
+              'l12_el: ' + nev)
     h = {'H1': [(500, '1Móz 1:1')]}
     allit(S.vershiv_el('H1', 700, '1Móz 1:1', h) and not S.vershiv_el('H1', 701, '1Móz 1:1', h)
           and not S.vershiv_el('H1', 500, '1Móz 1:2', h) and not S.vershiv_el('H2', 500, '1Móz 1:1', h), 'vershiv_el')
@@ -269,6 +305,7 @@ def proba_ujra():
 def main():
     for cim, f in (('(a) L12', proba_l12), ('(a) ketiv', proba_ketiv), ('(a) pont', proba_pont), ('(a) futam', proba_futam),
                    ('(a) szamozas', proba_szamozas), ('(a) zárójel', proba_zarojel), ('(a) el', proba_el),
+                   ('(a) lefedettség', proba_lefedettseg),
                    ('(b) táblák', proba_tablak), ('(c) újragenerálás', proba_ujra)):
         print(cim)
         f()

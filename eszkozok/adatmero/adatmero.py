@@ -67,7 +67,12 @@ _GOROG = ['konkordancia/' + f for f in tb.GOROG_FORRASOK] + ['konkordancia/LXX_O
 # KI22.16: a `tanu/bdb_szabaly.py` táblái és az élő `el`-próba bemenetei
 L12_TABLA = 'naplok/TANU_meres/bdb_szabaly_l12.tsv'
 VERSHIV_TABLA = 'naplok/TANU_meres/bdb_szabaly_vershiv.tsv'
-_SZABALY = [L12_TABLA, VERSHIV_TABLA, 'adat/bdb_szakaszok.tsv', 'adat/bdb_szakasz_hu.tsv', 'adat/bdb_vers_jelentes.tsv']
+NEM_HIBA_TABLA = 'naplok/TANU_meres/bdb_szabaly_nem_hiba.tsv'
+# a táblák `# forras:` sorából ezek hash-ének kell a mai fájléval egyeznie (a bdb_szakaszok, bdb_szakasz_hu és
+# bdb_vers_jelentes a javítással jogosan változik)
+SZABALY_OR = ('konkordancia/BDB_teljes_unabridged.tsv', 'konkordancia/TAHOT_kivonat.tsv',
+              'konkordancia/Karoli_versmegfeleltetes.tsv', 'konkordancia/BDB_strong_alias.tsv')
+_SZABALY = [NEM_HIBA_TABLA, L12_TABLA, VERSHIV_TABLA, 'adat/bdb_szakaszok.tsv', 'adat/bdb_szakasz_hu.tsv', 'adat/bdb_vers_jelentes.tsv']
 
 BEMENETEK = {
     'BDB-KONYVFELOLDAS': _BDB_HU + _KONYV + ['naplok/BDB_KONYVFELOLDAS_csere.tsv'],
@@ -190,12 +195,42 @@ BIRO = {
 }
 
 
-def szabaly_sorok(ok, hely, tabla, cellak, el, egybeesik, szamito):
+def tabla_or(gyoker, hash12, tabla, fejsorok=()):
+    """A `bdb_szabaly` tábla elavulás-őre (fail-closed): None, ha használható, különben az ok. Kell: `# forras:`,
+    `# sorok: <n>` és a `fejsorok` előtagjai, oszlopfejléc, legalább egy adatsor, a darabszám egyezése és a
+    `SZABALY_OR` fájlok hash-ének egyezése."""
+    ut = os.path.join(gyoker, *tabla.split('/'))
+    if not os.path.isfile(ut):
+        return 'hiányzó tábla: ' + tabla
+    with open(ut, encoding='utf-8') as f:
+        sorok = [x.rstrip('\r\n') for x in f]
+    megj = [x for x in sorok if x.startswith('#')]
+    for elo in ('forras:', 'sorok:') + tuple(fejsorok):
+        if not any(x.startswith('# ' + elo) for x in megj):
+            return 'hiányzó fejlécsor (# %s): %s' % (elo, tabla)
+    adat = [x for x in sorok if x.strip() and not x.startswith('#')]
+    if len(adat) < 2:
+        return 'üres tábla: ' + tabla
+    m = next(re.match(r'^# sorok: (\d+)$', x) for x in megj if x.startswith('# sorok:'))
+    if not m or int(m.group(1)) != len(adat) - 1:
+        return 'a sorszám eltér (fejléc: %s, tábla: %d): %s' % (m.group(1) if m else '?', len(adat) - 1, tabla)
+    forras = next(x for x in megj if x.startswith('# forras:'))
+    hashek = dict(r.strip().rsplit('@', 1) for r in forras[len('# forras:'):].split(' + ') if '@' in r)
+    for rel in SZABALY_OR:
+        fajl = os.path.join(gyoker, *rel.split('/'))
+        if not os.path.isfile(fajl) or hashek.get(rel) != hash12(fajl):
+            return 'a tábla óta változott vagy hiányzik a bemenet: %s (%s)' % (rel, tabla)
+    return None
+
+
+def szabaly_sorok(ok, hely, tabla, cellak, el, egybeesik, szamito, nem_hiba=None):
     """A `bdb_szabaly` tábla [(fájlsor, dict)] soraiból → (adatmérő-sorok, elavult cella_hash darabszám,
-    {(jel, 'el' | 'nem_el' | 'egybeesik'): darab}). A számító jel csak élő (`el(d)`) és `hiba` sorral egybe nem eső
+    {(jel, 'el' | 'nem_el' | 'egybeesik' | 'nem_hiba'): darab}, árva `nem_hiba` kulcsok). `nem_hiba` =
+    {(strong, poz, NFC alak): indok}: a számító sor `nem_hiba` állapotú. A számító jel csak élő (`el(d)`) és `hiba` sorral egybe nem eső
     (`egybeesik(d)`) sorként kerül be (`szabaly_<jel>`); a nem számító jel `nyitott_<jel>`. Mind `jelolt`."""
     BS = importlib.import_module('bdb_szabaly')
     sorok, elavult, szaml = [], 0, collections.Counter()
+    nem_hiba, talalt = nem_hiba or {}, set()
     for i, d in tabla:
         cella = cellak.get(d['strong'])
         if cella is None or BS.cella_hash(cella) != d['cella_hash']:
@@ -203,11 +238,17 @@ def szabaly_sorok(ok, hely, tabla, cellak, el, egybeesik, szamito):
             continue
         el_e = el(d)
         szaml[(d['jel'], 'el' if el_e else 'nem_el')] += 1
-        if d['jel'] in szamito and not el_e:
-            continue
-        if egybeesik(d):
-            szaml[(d['jel'], 'egybeesik')] += 1
-            continue
+        kulcs = (d['strong'], d['poz'], unicodedata.normalize('NFC', d.get('mai_alak', d.get('nyers', ''))))
+        indok = nem_hiba.get(kulcs) if d['jel'] in szamito else None
+        if indok:
+            talalt.add(kulcs)
+            szaml[(d['jel'], 'nem_hiba')] += 1
+        else:
+            if d['jel'] in szamito and not el_e:
+                continue
+            if egybeesik(d):
+                szaml[(d['jel'], 'egybeesik')] += 1
+                continue
         if 'mai_alak' in d:
             alak = d['mai_alak']
             tanu = '%s → %s (%s), %s' % (alak, d['javasolt_vaz'], d['csere'], d['vers'])
@@ -217,15 +258,15 @@ def szabaly_sorok(ok, hely, tabla, cellak, el, egybeesik, szamito):
         if not el_e:
             tanu += '; el=nem'
         sorok.append(_sor(ok, ('szabaly_' if d['jel'] in szamito else 'nyitott_') + d['jel'], 'BDB', d['strong'], '',
-                          '%s @%s %s' % (d['strong'], d['poz'], alak), alak, '%s:%d' % (hely, i), 'jelolt', tanu,
-                          'TAHOT+SEFARIA_BDB'))
-    return sorok, elavult, szaml
+                          '%s @%s %s' % (d['strong'], d['poz'], alak), alak, '%s:%d' % (hely, i),
+                          'nem_hiba' if indok else 'jelolt', indok or tanu, 'TAHOT+SEFARIA_BDB'))
+    return sorok, elavult, szaml, sorted(set(nem_hiba) - talalt)
 
 
 def _szabaly_megj(szaml, szamito, nem_szamito):
     def egy(jel):
         t = '%s %d/%d' % (jel, szaml[(jel, 'el')], szaml[(jel, 'nem_el')])
-        return t + (' (hiba-sorral egybeesik %d)' % szaml[(jel, 'egybeesik')] if szaml[(jel, 'egybeesik')] else '')
+        return t + (' (kézi nem_hiba %d)' % szaml[(jel, 'nem_hiba')] if szaml[(jel, 'nem_hiba')] else '') + (' (hiba-sorral egybeesik %d)' % szaml[(jel, 'egybeesik')] if szaml[(jel, 'egybeesik')] else '')
 
     return 'szabály (él/nem él), számító: %s; nem számító: %s' % (
         ', '.join(map(egy, szamito)), ', '.join(map(egy, nem_szamito)))
@@ -626,21 +667,43 @@ class Meres:
             veg = kezd + len(unicodedata.normalize('NFC', d['mai_alak']))
             return any(a < veg and b > kezd for a, b in helyek[d['strong']])
 
-        uj, elavult, szaml = szabaly_sorok(
-            'L12-BETUCSERE', L12_TABLA, self._szamozott(*L12_TABLA.split('/')), cellak,
-            lambda d: BS.l12_el(d['strong'], d['mai_alak'], szovegek), egybeesik, BS.L12_SZAMITO)
         forras = 'adat/bdb_forras_javitas.tsv + BDB teljes szöveg + tanu/bdb_szabaly.py'
+        miert = self._szabaly_or('L12-BETUCSERE', L12_TABLA)
+        if miert:
+            return self._elavult('L12-BETUCSERE', forras, L12_TABLA, miert)
+        uj, elavult, szaml, arva = szabaly_sorok(
+            'L12-BETUCSERE', L12_TABLA, self._szamozott(*L12_TABLA.split('/')), cellak,
+            lambda d: BS.l12_el(d['strong'], d['mai_alak'], szovegek), egybeesik, BS.L12_SZAMITO,
+            self._nem_hiba('L12-BETUCSERE'))
         if elavult:
-            return [], _ossz('L12-BETUCSERE', forras, [], meres='ELAVULT', reszletezve='nem',
-                             megjegyzes='%d táblasor cella_hash-e nem egyezik a mai cellával (%s); futtasd újra: '
-                                        'python eszkozok/tanu/bdb_szabaly.py --ir' % (elavult, L12_TABLA))
+            return self._elavult('L12-BETUCSERE', forras, L12_TABLA,
+                                 '%d táblasor cella_hash-e nem egyezik a mai cellával' % elavult)
+        if arva:
+            return self._elavult('L12-BETUCSERE', forras, L12_TABLA, 'árva nem_hiba sor (%s): %s' % (
+                NEM_HIBA_TABLA, ', '.join('%s @%s %s' % k for k in arva)))
         sorok += uj
         return sorok, _ossz('L12-BETUCSERE', forras, sorok,
                             megjegyzes='jelölt (nem számít): %s = %d; ismert alak a BDB teljes szövegén: %d hiba, '
-                                       '%d nem_hiba; %s' % (
+                                       '%d nem_hiba; %s; kézi nem_hiba (nem számít): %d' % (
                                 ', '.join('%s %d' % (k, c[k]) for k in ('pe_mem', 'res_dalet', 'atiras')), jeloltek,
                                 ismert['hiba'], ismert['nem_hiba'],
-                                _szabaly_megj(szaml, BS.L12_SZAMITO, BS.L12_JELOLT)))
+                                _szabaly_megj(szaml, BS.L12_SZAMITO, BS.L12_JELOLT),
+                                sum(s['allapot'] == 'nem_hiba' for s in uj)))
+
+    def _nem_hiba(self, ok):
+        return {(d['strong'], d['poz'], unicodedata.normalize('NFC', d['alak'])): d['indok']
+                for _i, d in self._szamozott(*NEM_HIBA_TABLA.split('/')) if d['ok_id'] == ok}
+
+    def _szabaly_or(self, ok, tabla, fejsorok=()):
+        """A tábla-őr oka, vagy None; a kézi `nem_hiba` tábla hiánya is elavulás."""
+        if not os.path.isfile(os.path.join(self.gy, *NEM_HIBA_TABLA.split('/'))):
+            return 'hiányzó tábla: ' + NEM_HIBA_TABLA
+        return tabla_or(self.gy, self.tar.hash12, tabla, fejsorok)
+
+    def _elavult(self, ok, forras, tabla, miert):
+        return [], _ossz(ok, forras, [], meres='ELAVULT', reszletezve='nem',
+                         megjegyzes='%s; a táblát újra kell generálni: python eszkozok/tanu/bdb_szabaly.py --ir (%s)' % (
+                             miert, tabla))
 
     def _szakasz_szovegek(self):
         """{strong: [a szakaszok angol és magyar szövegei]} az `el`-próbához."""
@@ -675,23 +738,29 @@ class Meres:
             if d['poz'].isdigit():
                 hivatkozasok[d['strong']].append((int(d['poz']), d['mt_vers']))
         hibas = {s['strong'] for s in sorok}
-        uj, elavult, szaml = szabaly_sorok(
+        forras = 'ki16_szamlalo/adat.py alakjai + tanu/bdb_szabaly.py'
+        miert = self._szabaly_or('BDB-VERSHIV', VERSHIV_TABLA, ('lefedetlen:', 'nem_ide_tartozik:'))
+        if miert:
+            return self._elavult('BDB-VERSHIV', forras, VERSHIV_TABLA, miert)
+        uj, elavult, szaml, arva = szabaly_sorok(
             'BDB-VERSHIV', VERSHIV_TABLA, self._szamozott(*VERSHIV_TABLA.split('/')), cellak,
             lambda d: BS.vershiv_el(d['strong'], d['poz'], d['regi'], hivatkozasok),
             lambda d: d['strong'] in hibas and VERSHIV_ISMERT_HELY.get(d['strong']) == int(d['poz']),
-            BS.VERSHIV_SZAMITO)
-        forras = 'ki16_szamlalo/adat.py alakjai + tanu/bdb_szabaly.py'
+            BS.VERSHIV_SZAMITO, self._nem_hiba('BDB-VERSHIV'))
         if elavult:
-            return [], _ossz('BDB-VERSHIV', forras, [], meres='ELAVULT', reszletezve='nem',
-                             megjegyzes='%d táblasor cella_hash-e nem egyezik a mai cellával (%s); futtasd újra: '
-                                        'python eszkozok/tanu/bdb_szabaly.py --ir' % (elavult, VERSHIV_TABLA))
+            return self._elavult('BDB-VERSHIV', forras, VERSHIV_TABLA,
+                                 '%d táblasor cella_hash-e nem egyezik a mai cellával' % elavult)
+        if arva:
+            return self._elavult('BDB-VERSHIV', forras, VERSHIV_TABLA, 'árva nem_hiba sor (%s): %s' % (
+                NEM_HIBA_TABLA, ', '.join('%s @%s %s' % k for k in arva)))
         sorok += uj
         with open(os.path.join(self.gy, *VERSHIV_TABLA.split('/')), encoding='utf-8') as f:
-            nem_ide = ''.join(x[2:].strip() for x in f if x.startswith('# nem_ide_tartozik:'))
+            nem_ide = '; '.join(x[2:].strip() for x in f if x.startswith(('# lefedetlen:', '# nem_ide_tartozik:')))
         return sorok, _ossz('BDB-VERSHIV', forras, sorok,
-                            megjegyzes='hiba: ismert alakok; %s; %s; a BDB-HIVATKOZAS-STRONG-NINCS sorai (%d) a '
+                            megjegyzes='hiba: ismert alakok; %s; kézi nem_hiba (nem számít): %d; %s; a BDB-HIVATKOZAS-STRONG-NINCS sorai (%d) a '
                                        'jeloltek.tsv-ben, itt nem ismételve' % (
-                                           _szabaly_megj(szaml, BS.VERSHIV_SZAMITO, BS.VERSHIV_JELOLT), nem_ide, n))
+                                           _szabaly_megj(szaml, BS.VERSHIV_SZAMITO, BS.VERSHIV_JELOLT),
+                                           sum(s['allapot'] == 'nem_hiba' for s in uj), nem_ide, n))
 
     def _thayer_ismert(self):
         """Az ismert, megerősített Thayer-hibák (G2671; `ki16_szamlalo/adat.py` `_THAYER`) a javított magyar szövegen."""

@@ -36,7 +36,11 @@ THAYER-OCR `hiba` sorai az ismert alakok találatai (nem mind igazolt: az L12-b�
 próba: L12: az alak a strong szakaszaiban vagy azok magyar szövegében áll; VERSHIV: a `bdb_vers_jelentes`-ben a régi vers a
 `poz` ±200-as környezetében) és nem esik egybe `hiba` sorral; a nem számító jelek `nyitott_<jel>` jelöltek. Ha egy táblasor
 `cella_hash`-e nem egyezik a mai cellával, az ok `ELAVULT`: nincs szám, nincs `ÉRTÉK`, a kilépés 3 (a táblát újra kell
-generálni). A megjegyzés jelenként kiírja az él / nem él darabszámot.
+generálni). Ugyanez (fail-closed), ha a tábla hiányzik, üres, nincs `# forras:` / `# sorok:` sora, a sorszám eltér, vagy a
+BDB_teljes_unabridged, TAHOT_kivonat, Karoli_versmegfeleltetes, BDB_strong_alias hash-e nem a mai (a `bdb_szakaszok`,
+`bdb_szakasz_hu`, `bdb_vers_jelentes` a javítással jogosan változik, az nem számít). A kézi
+`bdb_szabaly_nem_hiba.tsv` számító sorai `nem_hiba` állapotúak; a táblában nem található (árva) sora is `ELAVULT`. Az L12
+`el`-próbája egész tokent keres, nem részszót. A megjegyzés jelenként kiírja az él / nem él darabszámot.
 
 Ha a kilépés 4, egy fájlt kétszer olvasott vagy a gyorsítótár sorait átírta valaki.
 

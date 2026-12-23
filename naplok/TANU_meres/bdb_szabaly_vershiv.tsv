@@ -2,6 +2,8 @@
 # forras: konkordancia/BDB_teljes_unabridged.tsv@26fdacd0c107 + adat/bdb_vers_jelentes.tsv@5e3ebbf4826b + adat/bdb_szakaszok.tsv@443623981345 + adat/bdb_szakasz_hu.tsv@5c1905f80937 + konkordancia/TAHOT_kivonat.tsv@4c876f570aad + konkordancia/Karoli_versmegfeleltetes.tsv@31c176a62525 + konkordancia/BDB_strong_alias.tsv@71e40bc8ccaa
 # alap: 040f9f6cdf8d
 # proveniencia: forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+# sorok: 1545
+# lefedetlen: nincs_szocikk=10248 nincs_pont=14690 (hivatkozás, amelyen a `pont` próba nem futott le)
 # nem_ide_tartozik: mas_konyv=332 csak_konyv=874 (a Sefaria más könyvet idéz; BDB-KONYVFELOLDAS)
 strong	poz	jel	nyers	regi	uj	sefaria	sefaria_lenyomat	el	cella_hash	proveniencia
 H0001	2931	pont_ketes	1Kin 15:13	1Kir 15:13	1Kir 15:3	elter	sha256:dd556503b88f5cb2	igen	53712f13836f381e4302da98bd26b5431d4ff01b	scope=H0001 @2931 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
