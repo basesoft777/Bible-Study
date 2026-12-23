@@ -752,7 +752,7 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 ### D83 — a javítási menet szűkítése (a szerkesztő, 2026-12-23)
 - **Kérés** (a szerkesztő): „Az eddigi javitási tapasztalatokat küldd el egy tiszta kontextusú tervézőnek, csináljunk e valamit másképp?”
 - **Döntés** az öt javaslatra (szó szerint: „Igen, álljunk át”). A Tervező teljes szövege: `naplok/F241_JAVITASI_MENET_TERVEZO_2026-12-23.md`, 4. szakasz.
-  1. A `teszt_elszamolas.py` nem része a közös CI-kapunak (a még nyitott #1450 veszi ki a sorát); a KI23.5 előtt és a KI26.3-ban fut, és ott buktat. **Bevált, ha** a következő két lánc nem kér jegyzékjavítást.
+  1. A `teszt_elszamolas.py` nem része a közös CI-kapunak (a sorát a #1450 vette ki, merge f59c5950); a KI23.5 előtt és a KI26.3-ban fut, és ott buktat. **Bevált, ha** a következő két lánc nem kér jegyzékjavítást.
   2. Kódnál egy Opus-kör; második csak akkor, ha a lelet szerint hibás adat juthat be, és azt teszt nem igazolja. KÉSZ előtt próbafésülés a célággal és a gyűjtőággal. **Bevált, ha** a #1456 egy körrel zár, és a gyűjtőágon utána nincs új piros.
   3. A maint csak a kapitány viszi a gyűjtőágba; a KI23.9 után ott egyszer lefut a teljes kapu, merge és lapgenerálás nélkül. **Bevált, ha** a KI23.3 és a KI23.4 `kesz` jelölése elsőre átmegy.
   4. Minden adatlánc írás nélküli előkészítéssel indul. **Bevált, ha** a KI23.4 beírása közben nincs új szerkesztői kérdés, és a listán kívüli változás 0.
