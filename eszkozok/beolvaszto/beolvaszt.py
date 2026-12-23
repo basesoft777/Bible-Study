@@ -94,10 +94,11 @@ LSJ_LISTA_DB, LSJ_LISTA_SHA1 = 292, '663d288694bf67f7f1f8f30c561ed2cfd7a82ebd'
 NAPLO_CIM = '# BEOLVASZTÁSI NAPLÓ'
 # Saját, visszavonható sornapló (nem a tanúkapun ment át): a fejlécben `fajta=sajat_sornaplo | orzo=<teszt útvonala>`. Az
 # utómérés nem a tanúkapuval méri, hanem az őrző tesztet követeli: létezik, be van kötve a `VEDELEM_UT` `TESZTEK` listájába,
-# és zöld. Ez csak a `SAJAT_SORNAPLOK` zárt listájának (lánc, tábla, őrző teszt) hármasaira áll: a fejléc magában nem mentesít. Fajta nélküli vagy ismeretlen fajtájú napló a tanúkapus (szigorú) szabállyal mérődik.
+# és zöld. Ez csak a `SAJAT_SORNAPLOK` zárt listájának (lánc, tábla, őrző teszt, a napló útja) soraira áll: a fejléc magában nem mentesít. Fajta nélküli vagy ismeretlen fajtájú napló a tanúkapus (szigorú) szabállyal mérődik.
 SAJAT_SORNAPLO = 'sajat_sornaplo'
 SAJAT_SORNAPLOK = (
-    ('versszam', 'konkordancia/Karoli_versmegfeleltetes.tsv', 'eszkozok/teszt_versmegf_javitas.py'),
+    ('versszam', 'konkordancia/Karoli_versmegfeleltetes.tsv', 'eszkozok/teszt_versmegf_javitas.py',
+     'naplok/BEOLVASZTAS/versszam/naplo.tsv'),
 )
 VEDELEM_UT = 'eszkozok/adatvedelem_tesztek.py'
 ELUT_CIM = '# ELUTASÍTOTT CSERÉK'
@@ -2305,14 +2306,15 @@ def bekotott_tesztek(gyoker):
     return ()
 
 
-def sornaplo_hiba(gyoker, n):
-    """A saját sornapló hibája, vagy None: a zárt listán áll (lánc, minden érintett tábla, őrző teszt), és az őrző teszt
+def sornaplo_hiba(gyoker, n, ut):
+    """A saját sornapló hibája, vagy None: a zárt listán áll (lánc, minden érintett tábla, őrző teszt, a napló útja), és az őrző teszt
     létezik, be van kötve és zöld."""
     orzo = n.fejmezok().get('orzo', '')
-    tablak = {t for lanc, t, o in SAJAT_SORNAPLOK if (lanc, o) == (n.lanc, orzo)}
+    hely = os.path.relpath(os.path.realpath(ut), os.path.realpath(gyoker)).replace(os.sep, '/')
+    tablak = {t for lanc, t, o, u in SAJAT_SORNAPLOK if (lanc, o, u) == (n.lanc, orzo, hely)}
     if not tablak or not n.tablak() <= tablak:
-        return 'a saját sornapló nincs a zárt listán (lánc, tábla, őrző teszt): %s; %s; %s' % (
-            n.lanc, ', '.join(sorted(n.tablak())) or '-', orzo or '(a fejlécben nincs `orzo`)')
+        return 'a saját sornapló nincs a zárt listán (lánc, tábla, őrző teszt, a napló útja): %s; %s; %s; %s' % (
+            n.lanc, ', '.join(sorted(n.tablak())) or '-', orzo or '(a fejlécben nincs `orzo`)', hely)
     if not _repobeli_ut(orzo) or not os.path.isfile(os.path.join(gyoker, *orzo.split('/'))):
         return 'az őrző teszt nem létezik: %s' % (orzo or '(a fejlécben nincs `orzo`)')
     if orzo not in bekotott_tesztek(gyoker):
@@ -2331,7 +2333,7 @@ def _idegen_hibak(gyoker, ut, jegyzek):
     n = Naplo.olvas(ut)
     ki = []
     if n.fejmezok().get('fajta') == SAJAT_SORNAPLO:
-        hiba = sornaplo_hiba(gyoker, n)
+        hiba = sornaplo_hiba(gyoker, n, ut)
         return ['%s: %s' % (n.lanc, hiba)] if hiba else []
     try:
         alap_ellenoriz(gyoker, n.alap)
@@ -2362,7 +2364,7 @@ def utomeres(gyoker, naplo_utak):
             tanus_utak.append(u)
             continue
         szamok['sajat_sornaplo'] += 1
-        hiba = sornaplo_hiba(gyoker, n)
+        hiba = sornaplo_hiba(gyoker, n, u)
         if hiba:
             hibak.append('%s: %s' % (n.lanc, hiba))
     if not tanus_utak:

@@ -2512,10 +2512,10 @@ def test_s1_sajat_sornaplo():
     orzo = 'eszkozok/teszt_versmegf_javitas.py'
     with ideiglenes_repo() as g:
         sha = _git(g, 'rev-parse', 'HEAD')
-        def naplo(fejlec, lanc='versszam', tabla='konkordancia/Karoli_versmegfeleltetes.tsv'):
+        def naplo(fejlec, lanc='versszam', tabla='konkordancia/Karoli_versmegfeleltetes.tsv', mappa='versszam'):
             sor = _sor(lanc + '-00001', lanc, 'csere', tabla, 'igehely_karoli=1Kir 4:21', 'igehely_mt', '0', '', '5:1',
                        'x', 'KJV_STRONGS::1Kir 4:21::igazol::0.9', 'i', 'manual', '')
-            _ir(g, 'naplok/BEOLVASZTAS/versszam/naplo.tsv', [
+            _ir(g, 'naplok/BEOLVASZTAS/%s/naplo.tsv' % mappa, [
                 '%s | lanc=%s | alap=%s | fogyasztó nem olvassa%s' % (B.NAPLO_CIM, lanc, sha, fejlec),
                 _sor(*B.NAPLO_OSZLOPOK), sor])
 
@@ -2547,6 +2547,10 @@ def test_s1_sajat_sornaplo():
             naplo(**dict(dict(fejlec=jo), **kw))
             kod, ki = fut()
             assert kod == 1 and 'nincs a zárt listán' in ki, (kw, ki)
+        naplo(jo, mappa='hamis')                                      # ugyanaz a lánc, tábla és őrző más helyen: nem mentesít
+        kod, ki = cli(g, 'utomeres', naplo_ut(g, 'hamis'))
+        assert kod == 1 and 'nincs a zárt listán' in ki, ki
+        os.remove(naplo_ut(g, 'hamis'))
         naplo(jo)
         bekot(orzo)
         _ir(g, orzo, ['raise SystemExit(3)'])
@@ -2712,15 +2716,31 @@ SECE_MAS_SZO = (
 )
 
 
+# a három sor a javítás ELŐTTI szövegével, rögzítve: az élő tábla a javítás beolvadása után már nem tartalmazza a régi alakot
+SECE_ROGZITETT = (
+    ('G1658\tG1658\tἐλεύθερος (eleútheros\uff5cel-yoo\'-ther-os\uff5cadjective\uff5cfree) [Grk] ἐλεύθερος LN: 37.134, 87.84 GK: G1801 '
+        'Hebrew: \u05d7\u05b9\u05d5\u05e8, \u05d7\u05c7\u05e4\u05b0\ufb2a\u05b4\u05d9, \u05e0\u05b6\u05e4\u05b6\ufb2a, \ufb2b\u05b7\u05e8 Derivation: probably from the alternate of ἔρχομαι; Strong\'s: unrestrained ('
+        'to go at pleasure), i.e. (as a citizen) not a slave (whether freeborn or manumitted), or (genitive case) exemp'
+        't (from obligation or liability) KJV: --free (man, woman), at liberty. See: ἔρχομαι'),
+    ('G2048\tG2048\tἔρημος (érēmos\uff5cer\'-ay-mos\uff5cadjective\uff5cwilderness) [Grk] ἔρημος LN: 1.86, 35.55, 85.84 GK: G2245 Hebr'
+        'ew: \u05d1\u05b8\u05bc\u05de\u05b8\u05d4, \u05d7\u05b8\u05e8\u05b7\u05d1, \u05d9\u05b0\ufb2a\u05b4\u05d9\u05de\u05b9\u05d5\u05df, \u05db\u05b8\u05bc\u05d7\u05b7\u05d3, \u05de\u05b4\u05d3\u05b0\u05d1\u05b8\u05bc\u05e8, \u05de\u05b4\u05d3\u05b0\u05d1\u05b8\u05bc\u05e8, \u05de\u05b9\u05d5\u05e8\u05b8\ufb2a, \u05de\u05b0\ufb2a\u05b7\u05de\u05b8\u05bc\u05d4, \u05e0\u05b6\u05d2\u05b6\u05d1, \u05e2\u05b2\u05e8\u05b8\u05d1\u05b8\u05d4, \u05e6\u05b4\u05d9\u05b8\u05bc\u05d4, \ufb2a\u05b8\u05de\u05b5\u05dd, \u05ea\u05b9\u05bc'
+        '\u05d4\u05d5\u05bc Derivation: of uncertain affinity; lonesome, i.e. (by implication) waste (usually as a noun, χώρα being im'
+        'plied) KJV: --desert, desolate, solitary, wilderness. See: χώρα'),
+    ('G2671\tG2671\tκατάρα (katára\uff5ckat-ar\'-ah\uff5cnoun\uff5ccurse) [Grk] κατάρα LN: 33.471, 33.473, 33.474 GK: G2932 Hebrew: \u05d1\u05b6'
+        '\u05bc\u05d4\u05b8\u05dc\u05b8\u05d4, \u05de\u05b0\u05d0\u05b5\u05e8\u05b8\u05d4, \u05e2\u05b8\u05dc\u05b8\u05d4, \u05e7\u05b8\u05d1\u05b7\u05d1, \u05e7\u05b0\u05dc\u05b8\u05dc\u05b8\u05d4, \ufb2a\u05b0\u05de\u05b8\u05de\u05b8\u05d4 Derivation: from κατά (intensive) and ἀρά; Strong\'s: imprecati'
+        'on, execration KJV: --curse(-d, ing). See: κατά See: ἀρά'),
+)
+
+
 def _sece_repo(g):
-    """A KI23.2 három valódi sora (naplok/BEOLVASZTAS/sece/naplo.tsv, sece-00024, -00026, -00001) a valódi SECE-,
-    TAHOT- és Macula-sorokkal."""
+    """A KI23.2 három valódi sora (naplok/BEOLVASZTAS/sece/naplo.tsv, sece-00024, -00026, -00001) a rögzített
+    régi SECE-sorokkal és a valódi TAHOT- és Macula-sorokkal."""
     versek = {'1Kir 21:8', 'Jer 29:2', 'Ézs 5:9', 'Ez 36:2', 'Jób 31:30', '1Móz 1:1'}
 
     def masol(rel, oszlop, jo):
         t = B.Tablak(GYOKER).tabla(rel)
         _ir(g, rel, ['\t'.join(t.fej)] + [t.sorok[i].rstrip('\r') for i in t.adat_sorok() if t.cella(i, oszlop) in jo])
-    masol('konkordancia/SECE_G_teljes.tsv', 'Strong_padded', {'G1658', 'G2048', 'G2671'})
+    _ir(g, 'konkordancia/SECE_G_teljes.tsv', ['\t'.join(B.Tablak(GYOKER).tabla('konkordancia/SECE_G_teljes.tsv').fej)] + list(SECE_ROGZITETT))
     masol('konkordancia/TAHOT_kivonat.tsv', 'Igehely', versek)
     for konyv in ('Kiralyok_1', 'Jeremias', 'Ezsaias', 'Ezekiel', 'Job'):
         masol('konkordancia/Macula_heber_%s.tsv' % konyv, 'karoli', versek)
