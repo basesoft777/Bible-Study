@@ -8,8 +8,45 @@ Modell: `claude-opus-5-6` (gazda, felhő; a kért modell Opus 5.6, egyezik)
 
 | # | Lelet | Forrás | Állapot |
 |---|---|---|---|
-| 1 | 3. szakasz, Sod: az Ef 5:31-32 (Krisztus és az egyház) nincs levezetve a P/R/D rétegekből | audit, 4. pont (RÉSZBEN) | nyitott |
-| 2 | 4. szakasz, Sod alatt: az 1. lelet párja (cím, irányjelölés, magyarázó sor) | saját keresés a teljes fájlban | nyitott |
-| 3 | 6. szakasz: az „Alkalmazás és tanítványság” rész | irányítás, 1. pont | nyitott |
-| 4 | 3. szakasz, Remez: a 2:25 és a 3:1 hasonló hangzása „sok kommentátor szerint tudatos irodalmi szójáték”, név és forrás nélkül | irányítás, 3. pont; brief B5; a DT1248 (2) mintája | nyitott |
-| 5 | 7. szakasz, a H6174 sora: a 4. lelet párja („irodalmi szójáték”) | saját keresés a teljes fájlban | nyitott |
+| 1 | 3. szakasz, Sod: az Ef 5:31-32 (Krisztus és az egyház) nincs levezetve a P/R/D rétegekből | audit, 4. pont (RÉSZBEN) | javítva: levezetés a Peshat és a Drash 2:24-ről szóló pontjából, az előremutatás Pál olvasataként |
+| 2 | 4. szakasz, Sod alatt: az 1. lelet párja (cím, irányjelölés, magyarázó sor) | saját keresés a teljes fájlban | javítva: ugyanaz a megkötés |
+| 3 | 6. szakasz: az „Alkalmazás és tanítványság” rész | irányítás, 1. pont | javítva: az egész rész törölve |
+| 4 | 3. szakasz, Remez: a 2:25 és a 3:1 hasonló hangzása „sok kommentátor szerint tudatos irodalmi szójáték”, név és forrás nélkül | irányítás, 3. pont; brief B5; a DT1248 (2) mintája | javítva: az állítás kikerült; a két szó közelsége mint megfigyelés maradt |
+| 5 | 7. szakasz, a H6174 sora: a 4. lelet párja („irodalmi szójáték”) | saját keresés a teljes fájlban | javítva: „hangzásbeli közelség” |
+
+**Mérleg: 5 lelet, 5 javítva, 0 meghagyva.** Döntés: DT-F75r (`dontesek/uj/f75-tm2-7.md`).
+
+## Mi változott, és miért
+
+- **1–2. Sod.** A levezetés két pontra mutat: a Peshatra (2:24: elhagyás, ragaszkodás, egy test) és a Drashra (a házasság teremtési rendelés, erősebb a szülő és a gyermek kötelékénél). Az új elem, Krisztus és az egyház, az Ef 5:31-32-ből jön, és a szöveg ezt ki is mondja. Kikerült, hogy az előremutató jel „már itt, a teremtés hajnalán” a házasságban van, és hogy a következtetés „nem önkényes ráépítés”. A Sod-állítás nem dőlt meg, új Sod-tartalom nincs.
+- **4–5. Remez.** A „sok kommentátor” mögött nincs név, a forráslapon sincs, ezért a narrátor szándékáról szóló állítás kimaradt. A Remez érve (a két szó közel áll, de közös gyökük nem igazolt) nem változott. **A kapitány figyelmébe**, mert az audit leletei közt nem szerepelt; a minta a DT1248 (2).
+
+## Törölt helyek (irányítás, 6. pont)
+
+- 6. szakasz, „Alkalmazás és tanítványság”: mind a három számozott pont. Rá mutató mondat, címrész vagy önellenőrző tétel a tanulmányban nem volt; nevesített tanító sem.
+- 3. szakasz, Remez: a „sok kommentátor szerint tudatos irodalmi szójáték a narrátor részéről” állítás.
+
+## Lekérdezések
+
+- `lekerdez.py karoli "1Móz 2:24"`: 4 kapcsolódó igehely, köztük Ef 5:31. `scope=range:1Móz 2:24 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv+Karoli_KH_MEK.tsv(MEK 00161)+Karoli_KH_javitott.tsv | n=4 | ts=2026-12-23T17:10Z`
+- `lekerdez.py karoli "Ef 5:31"`, n=3, és `"Ef 5:32"`, n=0: a tanulmány idézete egyezik a repó szövegével. `scope=range:Ef 5:31`, ill. `range:Ef 5:32`, ugyanaz a `forras`, `ts=2026-12-23T17:10Z`
+- `lekerdez.py tsk "1Móz 2:24"`: 31 igehely, köztük Ef 5:31 (Votes=60). `scope=range:1Móz 2:24 | forras=TSK_kereszthivatkozasok.tsv+Karoli_versmegfeleltetes.tsv (tsk_kulcs, KJV->Károli) | n=31 | ts=2026-12-23T17:10Z`
+- `lekerdez.py scan H1320` és `scan H0259 --szakasz "1Móz 2:24"`: „egy test”, n=1 és n=1. `scope=range:1Móz 2:24 | forras=TAHOT_kivonat.tsv | ts=2026-12-23T17:10Z`
+- `lekerdez.py scan G3466 --szakasz "Ef 5:32"` (*müsztérion*) és `scan G4561 --szakasz "Ef 5:31"` (*szarx*), n=1 és n=1. `forras=TAGNT_kivonat.tsv | ts=2026-12-23T17:10Z`
+- `lekerdez.py scan H5828`: 21 igehely, 21 szó-előfordulás. `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H5828 | n=21 | ts=2026-12-23T17:10Z`
+- A Sod megfogalmazása és a levezetés: `manual`.
+
+## Észrevett, nem javított
+
+- **7. szakasz, az *ézer kenegdó* sora: „151 / 151”.** Az *ézer* (H5828) száma 21 (a fenti lekérdezés); a 151 csak a *neged* (H5048) szó-előfordulása (`scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H5048 | n=143 | ts=2026-12-23T17:10Z`, 143 igehely, 151 szó). Hibás szám.
+- Ugyanebben a táblában a „Teljes-előfordulás” oszlop szó-előfordulást ad, kivéve a *dávak* (H1692) sorát, ahol 52 igehely áll (54 szó). Több szám eggyel vagy néggyel kisebb a mai lekérdezésnél (H6086: 330, H3808: 5170, H0376: 1664, H1320: 270, H0259: 971 szó; mind `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | ts=2026-12-23T17:10Z`).
+- 7. szakasz, a H6174 sora: az 1Móz 2:9 és a Jel 22:2 LXX-kapcsolata nem ehhez a szóhoz tartozik.
+- **Az *avad*–*sámar* vita egyik oldala több helyen jelzés nélkül áll:** a 2. szakasz megjegyzése („Ez nem véletlen szóhasználat”) és a 4. szakasz Remez-hivatkozása („ami megerősíti a … szentély-párhuzamot”), miközben a Drash ⚠️ (1) nyitva hagyja. Az audit nem jelezte.
+- A Drash ⚠️ (2) „hagyományos olvasat” oldalán fordítások állnak (LXX, Károli), szövegmagyarázó nem; az audit rendben lévőnek ítélte.
+- 4. szakasz: a Jel 22:1-2, a 4Móz 3:7-8 és a Mal 2:14-15 idézete eltér a repó Károli-szövegétől; a Mal 2:15-ben „hiszen egygyé tett titeket” nem áll (`lekerdez.py karoli`, `forras=Karoli_1908.tsv+… | ts=2026-12-23T17:10Z`). A Drash kereszthivatkozása erre a szövegre épít.
+- 4. szakasz, „Új motívum, amit érdemes felvenni”: a két motívum a naplóban már áll (`motivumlog/Alap_bejegyzes_kigyujtes_v1_PISZKOZAT.tsv` 22. és 24. sor, `manual`).
+- `genezis/1Moz_3v1-6_bovitett.md`, 42. és 129. sor: a 4. lelet állítása („tudatos irodalmi eszközöket alkalmaz”) ott is áll; a fájl nem ezé a meneté.
+
+## Ellenőrzés
+
+- A verziósorokon kívül a tanítói lista nevei, az „Alkalmazás és tanítványság”, a „képviselő nem azonosítva” és a „sok kommentátor”: 0 találat (`manual`, szkriptes keresés).

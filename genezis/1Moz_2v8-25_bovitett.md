@@ -1,5 +1,11 @@
 # 1Móz 2:8–25 — Bővített PaRDeS tanulmány
 
+*v5 — 2026-12-23 (F75, 12. menet: a Sod Efézus-hivatkozása levezetést
+kapott a Peshat és a Drash 2:24-ről szóló pontjából, és a 4. szakaszbeli
+párjával együtt Pál olvasataként áll; a 2:25 és a 3:1 hasonló hangzásáról
+szóló, képviselő nélküli „tudatos szójáték” állítás kikerült a Remezből
+és a 7. szakasz táblájából; az Alkalmazás rész kikerült.)*
+
 *v4 — 2026.09.03 (Remez-pont kiegészítve az עֲרוּמִּים [2:25] / עָרוּם [3:1]
 hangzásbeli szójáték óvatos, forrás-fegyelmezett megjegyzésével — Strong
 közös gyököt jelez, BDB nem erősíti meg egyértelműen; a Jel 22:1-2
@@ -132,7 +138,7 @@ Isten kertet ültet Édenben, és oda helyezi a frissen megformált embert (2:8)
 
 *Milyen máshonnan ismert bibliai mintázatra utal ez a szöveg?* A 2:15 *avad*-*sámar* szópárosa ugyanabban a kombinációban a Tórában elsősorban a szent sátor körüli lévita-szolgálatra vonatkozik (4Móz 3:7-8; 8:26; 18:5-6). A kert leírásának más elemei is (kelet felőli bejárat, arany és drágakő a vidéken, 2:11-12) rokonságot mutatnak a szent sátor és a templom leírásával.
 
-A szakasz záró szava, עֲרוּמִּים (*arummím*, "mezítelenek", 2:25), hangzásban és írásképben szorosan rokon a 3:1 nyitó jelzőjével, עָרוּם (*arum*, "ravasz" — a kígyóra vonatkoztatva). A Strong-szótár közös gyököt (H6191) jelez a kettő közt, de ezt a BDB nem erősíti meg egyértelműen a עֲרוּמִּים szócikkében (bizonytalan, más gyökre utaló etimológiát ad) — ez tehát **nem állítható be igazolt közös lexikai gyökként**. Ami viszont megáll: a két szó hangzásbeli/írásképi közelsége (mindkettő ער"ם mássalhangzókkal) sok kommentátor szerint tudatos irodalmi szójáték a narrátor részéről, amely élesen köti össze a fejezethatárt — az ártatlan mezítelenségből a kígyó ravaszságába való átmenetet.
+A szakasz záró szava, עֲרוּמִּים (*arummím*, "mezítelenek", 2:25), hangzásban és írásképben szorosan rokon a 3:1 nyitó jelzőjével, עָרוּם (*arum*, "ravasz" — a kígyóra vonatkoztatva). A Strong-szótár közös gyököt (H6191) jelez a kettő közt, de ezt a BDB nem erősíti meg egyértelműen a עֲרוּמִּים szócikkében (bizonytalan, más gyökre utaló etimológiát ad) — ez tehát **nem állítható be igazolt közös lexikai gyökként**. Ami viszont megáll: a két szó hangzásban és írásképben közel áll egymáshoz (mindkettőben az *ajin*, a *rés* és a *mem* mássalhangzó áll), és ez a közelség összeköti a fejezethatárt: a 2:25 az emberpár szégyen nélküli mezítelenségéről szól, a 3:1 a kígyó ravaszságáról.
 
 ### Drash (Keresés)
 
@@ -149,7 +155,7 @@ A szakasz záró szava, עֲרוּמִּים (*arummím*, "mezítelenek", 2:25),
 
 ### Sod (Titok)
 
-Az "egy testté" (*bászár echád*) válás nem pusztán családi-szociológiai megállapítás — Pál apostol az Efézusi levélben kifejezetten idézi ezt a verset, és **"nagy titoknak"** (μυστήριον μέγα) nevezi, Krisztus és az egyház kapcsolatára vonatkoztatva (Ef 5:31-32). A házasság emberi valósága tehát már itt, a teremtés hajnalán magában hordozza egy nála nagyobb valóság — Krisztus és népe egysége — előremutató jelét. Ez a következtetés nem önkényes ráépítés, hanem magának az apostoli szövegnek az explicit hivatkozásából fakad.
+Az "egy testté" (*bászár echád*) válás a Peshat szerint a férfi és a felesége köteléke (2:24: elhagyás, ragaszkodás, egy test), a Drash szerint teremtési rendelés, amely a szülő és a gyermek kötelékénél is erősebb. Pál apostol az Efézusi levélben ezt a verset idézi (Ef 5:31), majd **"nagy titoknak"** (μυστήριον μέγα, *müsztérion mega*) nevezi, és Krisztus és az egyház kapcsolatára vonatkoztatja (Ef 5:32). Pál olvasatában tehát a teremtéskor rendelt házassági egység egy nála nagyobb valóságra, Krisztus és népe egységére mutat előre. Az 1Móz 2:24 maga erről nem beszél; az előremutató jelentést az Ef 5:31-32 adja hozzá.
 
 ---
 
@@ -175,11 +181,11 @@ Az "egy testté" (*bászár echád*) válás nem pusztán családi-szociológiai
 > *"...pedig ő a te társad és szövetséges feleséged... hiszen egygyé tett titeket..."* **(kulcsszó: egy — héberül *echád*)**
 > A próféta ugyanarra a teremtési **egységre** hivatkozik vissza, amikor a hűtlen házassági gyakorlatot feddi — a 2:24 elve normatív, nem csupán leíró marad az egész Szentíráson át.
 
-**Sod** — [az **egy test** mint Krisztus-egyház misztérium]
+**Sod** — [az **egy test** mint Krisztus-egyház misztérium, Pál olvasatában]
 
 > 🔗 ⇒ **Efézus 5:31-32** *(beteljesedés)*
 > *"Annakokáért elhagyja az ember atyját és anyját, és ragaszkodik az ő feleségéhez; és lesznek ketten egy testté. Felette nagy titok ez: de én a Krisztusról és az egyházról szólok."* **(kulcsszó: egy test — görögül *szarka mian*; titok — görögül *müsztérion*)**
-> Pál szó szerint idézi 1Móz 2:24-et, és kifejezetten **"nagy titoknak"** (μυστήριον) nevezi — ez a legközvetlenebb, legexplicitebb újszövetségi visszautalás a jelen szakaszra.
+> Pál idézi az 1Móz 2:24-et, és kifejezetten **"nagy titoknak"** (μυστήριον, *müsztérion*) nevezi — ez a legközvetlenebb, legexplicitebb újszövetségi visszautalás a jelen szakaszra. A beteljesedés Pál olvasata (l. a Sodot): az 1Móz 2:24 maga Krisztust és az egyházat nem említi. A két verset a Károli-kereszthivatkozás is összeköti (`scope=range:1Móz 2:24 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv+Karoli_KH_MEK.tsv(MEK 00161)+Karoli_KH_javitott.tsv | n=4 | ts=2026-12-23T17:10Z`).
 
 *Összegzés:* Ezek az igehelyek együtt mutatják, hogy 1Móz 2:8-25 nem elszigetelt előtörténet: a kert és az élet fája az új teremtésben tér vissza, a munka-megbízás a szent sátor szolgálatában folytatódik, a házassági egység pedig a Szentírás egészén át — egészen az apostoli "nagy titok" kijelentéséig — normatív és mélyülő jelentést nyer.
 
@@ -208,11 +214,6 @@ A Talmud (Erubin 18a) és több midrás hagyomány szerint az első ember eredet
 
 **Vitatott pontok jelzése** — lásd fent (avad/sámar szentélyi olvasat: Wenham/Walton vs. Hamilton; *cela* "borda" vs. "oldal": hagyományos fordítás vs. Zevit).
 
-**Alkalmazás és tanítványság**
-1. *Mit jelent ez a mai hívő mindennapi életében?* A munka nem szükséges rossz vagy a bűn átka, hanem Isten eredeti, jó rendelése — a hívő a hétköznapi munkáját is szolgálatként, nem csupán megélhetésként végezheti.
-2. *Milyen konkrét lépést von maga után?* Az egyedüllét felismerése ("nem jó") Isten saját megállapítása, nem gyengeség jele — a hívő bátran keresheti és értékelheti a valódi közösséget és társ-kapcsolatokat, ahelyett hogy önelégültséget színlelne.
-3. *Milyen érzelmi-lelki ellenállás merülhet fel?* A szégyen nélküli mezítelenség állapota (2:25) a teljes, leplezetlen elfogadottság képe — ehhez képest a mai tapasztalat gyakran az elrejtőzés és az önvédelem ösztöne; a szöveg emlékeztet arra, hogy ez nem az eredeti, Isten által szánt állapot volt.
-
 ---
 
 ## 7. Lexikai audit — módszertani napló
@@ -234,7 +235,7 @@ A 2/a-2/e technikasor lefutott a study mind a 14 kulcsszavára. 2026.09.05-i ret
 | אִישׁ / is (H376) | ✅ | bizonytalan eredetű gyök (BDB) | 1663 | l. issá sor | nem releváns | megerősítve |
 | דָּבַק / dávak (H1692) | ✅ | nincs (primitív gyök) | 52 | nincs önálló | nem releváns | megerősítve |
 | בָּשָׂר אֶחָד (H1320+H259) | ✅ | H1320←H1319 "hírt hozni" triviális; H259←H258 (szám-gyök) triviális | 269 / 969 | nincs önálló | nem releváns | megerősítve |
-| עֲרוּמִּים / arummím (H6174) | ✅ | ↔ H6175 (3:1) — Strong közös gyököt (H6191) jelez, BDB NEM erősíti meg | 16 | ✅ irodalmi szójáték, nem lexikai gyök (l. Remez) | ✅ 1Móz 2:9 ↔ Jel 22:2 (μέσῳ) | beépítve, etimológiai fenntartással |
+| עֲרוּמִּים / arummím (H6174) | ✅ | ↔ H6175 (3:1) — Strong közös gyököt (H6191) jelez, BDB NEM erősíti meg | 16 | ✅ hangzásbeli közelség, nem lexikai gyök (l. Remez) | ✅ 1Móz 2:9 ↔ Jel 22:2 (μέσῳ, *meszó*) | beépítve, etimológiai fenntartással |
 
 **Forrás-hivatkozási fegyelem:** `Strong_szotar.tsv`, `BDB_teljes_unabridged.tsv`, `TAHOT_kivonat.tsv`, `TAGNT_kivonat.tsv`, `LXX_kivonat_Genezis.tsv`.
 
