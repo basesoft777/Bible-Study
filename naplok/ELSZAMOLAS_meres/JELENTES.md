@@ -1,14 +1,14 @@
 # KI22.11 — elszámolás: ítélet → adat → cikk → olvasó
 
-**Mért lelet:** 8732 bevitelre való ítéletsorból (bevitt + hiányzó) bevitt 935 (teljesen mért 14, adatban bent, de a megjelenítés nem mért 921), hiányzó 7797 (részben, azaz javítórétegben bent 1787; nincs bevíve 2079; nem mérhető 1221). Egyedi (kulcs szerinti) hely: 8159 bevitelre, ebből bevitt 933, részben 1447, nincs bevíve 2021, nem mérhető 1091. A hiányzóból a D62 szerint írható, de még nincs bent (vak minta feltétel) 2662, `mar_kezelt`, de nincs bent 48 (egyedi helyen: 2619, ill. 48).
+**Mért lelet:** 8962 bevitelre való ítéletsorból (bevitt + hiányzó) bevitt 935 (teljesen mért 14, adatban bent, de a megjelenítés nem mért 921), hiányzó 8027 (részben, azaz javítórétegben bent 1787; nincs bevíve 2079; nem mérhető 1451). Egyedi (kulcs szerinti) hely: 8362 bevitelre, ebből bevitt 933, részben 1447, nincs bevíve 2021, nem mérhető 1294. A hiányzóból a D62 szerint írható, de még nincs bent (vak minta feltétel) 2662, `mar_kezelt`, de nincs bent 48 (egyedi helyen: 2619, ill. 48).
 
-`scope=a tablak.tsv minden elszámolt táblája | forras=eszkozok/elszamolas/elszamolas.py (tablak.tsv, profilok.tsv), mérő: eszkozok/azonossag (alap c666ad894, mért: fbdea9466) | ts=2026-12-23T09:45`
+`scope=a tablak.tsv minden elszámolt táblája | forras=eszkozok/elszamolas/elszamolas.py (tablak.tsv, profilok.tsv), mérő: eszkozok/azonossag (alap c666ad894, mért: 7ca5a6172) | ts=2026-12-23T11:16`
 
-Összes ítéletsor: 37112, 179 elszámolt táblában; okkal kimaradt 28380 (nem hiba, nem igazolt, felülírt stb.: nem hiányzó sor); maradék 0.
+Összes ítéletsor: 37378, 181 elszámolt táblában; okkal kimaradt 28416 (nem hiba, nem igazolt, felülírt stb.: nem hiányzó sor); maradék 0.
 
 `bevitt (teljesen mért)` = minden értelmezhető réteg J, az angol nyers adat is. `bevitt (adatban, megjelenítés nem mért)` = az adatban mérten ott a javítás, de a cikkre / olvasóra nincs mérő vagy H. A nyers adattáblát a javítások többsége nem írja át: ami csak javítórétegben (B78, forrásjavítás-tábla, lapgen) van bent, az `részben`.
 
-A mért adat: a `fbdea9466` commit (origin/main, az ágba olvasztva; a saját ág csak `eszkozok/elszamolas/` és `naplok/ELSZAMOLAS_meres/` fájlokat ad hozzá). Az eszköz adatot nem ír, ítéletet nem bírál felül. A négy réteg a KI22.2 mérőé; a cikk a lapgen függvényeivel, lap nélkül mérve.
+A mért adat: a `7ca5a6172` commit (origin/main, az ágba olvasztva; a saját ág csak `eszkozok/elszamolas/` és `naplok/ELSZAMOLAS_meres/` fájlokat ad hozzá). Az eszköz adatot nem ír, ítéletet nem bírál felül. A négy réteg a KI22.2 mérőé; a cikk a lapgen függvényeivel, lap nélkül mérve.
 
 ## 1. Nem gépi ítéletfájlok (nincs benne a fenti számokban)
 
@@ -24,11 +24,11 @@ Soronkénti ítéletet hordoznak, de nem parszolhatók vagy nincs ítéletoszlop
 
 ## 2. Jegyzék
 
-Jelölt fájl: 723 — elszámolt 179, kizárt 502, összefoglaló (`szulo`) 37, nem gépi 5. Minden jelölt fájl pontosan egy besorolást kap (`eszkozok/elszamolas/tablak.tsv`, okkal).
+Jelölt fájl: 734 — elszámolt 181, kizárt 510, összefoglaló (`szulo`) 38, nem gépi 5. Minden jelölt fájl pontosan egy besorolást kap (`eszkozok/elszamolas/tablak.tsv`, okkal).
 
 ## 3. Láncok
 
-`scope=az elszámolt táblák láncai | forras=eszkozok/elszamolas/elszamolas.py (tablak.tsv, profilok.tsv), mérő: eszkozok/azonossag (alap c666ad894, mért: fbdea9466) | ts=2026-12-23T09:45`
+`scope=az elszámolt táblák láncai | forras=eszkozok/elszamolas/elszamolas.py (tablak.tsv, profilok.tsv), mérő: eszkozok/azonossag (alap c666ad894, mért: 7ca5a6172) | ts=2026-12-23T11:16`
 
 | lánc | ítélet | bevitelre | bevitt (teljesen mért) | bevitt (adatban, megj. nem mért) | hiányzó | ebből nincs bevíve | részben | nem mérhető | kimaradt | D62 vak minta | mar_kezelt nincs bent | kimaradt, de bent | maradék |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -46,6 +46,7 @@ Jelölt fájl: 723 — elszámolt 179, kizárt 502, összefoglaló (`szulo`) 37,
 | karoli_lemma | 282 | 262 | 0 | 260 | 2 | 2 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
 | dok | 282 | 35 | 14 | 0 | 21 | 10 | 0 | 11 | 247 | 0 | 0 | 0 | 0 |
 | thayer_belso | 270 | 75 | 0 | 0 | 75 | 0 | 0 | 75 | 195 | 0 | 0 | 0 | 0 |
+| bdb_szabaly | 266 | 230 | 0 | 0 | 230 | 0 | 0 | 230 | 36 | 0 | 0 | 0 | 0 |
 | thayer_dontes | 241 | 10 | 0 | 0 | 10 | 0 | 10 | 0 | 231 | 0 | 0 | 68 | 0 |
 | karoli_strong | 221 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 221 | 0 | 0 | 0 | 0 |
 | gloss_k47 | 210 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 210 | 0 | 0 | 0 | 0 |
@@ -68,7 +69,7 @@ Jelölt fájl: 723 — elszámolt 179, kizárt 502, összefoglaló (`szulo`) 37,
 | probahely | 17 | 12 | 0 | 0 | 12 | 3 | 9 | 0 | 5 | 0 | 0 | 0 | 0 |
 | zsoltar | 15 | 4 | 0 | 0 | 4 | 0 | 0 | 4 | 11 | 0 | 0 | 0 | 0 |
 | glossza_bukott | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
-| **összesen** | 37112 | 8732 | 14 | 921 | 7797 | 2079 | 1787 | 1221 | 28380 | 2662 | 48 | 469 | 0 |
+| **összesen** | 37378 | 8962 | 14 | 921 | 8027 | 2079 | 1787 | 1451 | 28416 | 2662 | 48 | 469 | 0 |
 
 Egyedi hibahelyek (a bevitt és hiányzó sorok kulcsonként, a legrosszabb osztállyal; ugyanaz a hely több táblában egyszer):
 
@@ -81,6 +82,7 @@ Egyedi hibahelyek (a bevitt és hiányzó sorok kulcsonként, a legrosszabb oszt
 | pontcim | 289 | 0 | 0 | 0 | 0 | 289 | 0 | 0 |
 | karoli_lemma | 262 | 0 | 260 | 0 | 2 | 0 | 0 | 0 |
 | karoli_vers | 243 | 0 | 242 | 0 | 1 | 0 | 0 | 0 |
+| bdb_szabaly | 203 | 0 | 0 | 0 | 0 | 203 | 0 | 0 |
 | f34 | 159 | 0 | 0 | 159 | 0 | 0 | 0 | 0 |
 | sece_betu | 156 | 0 | 0 | 104 | 52 | 0 | 0 | 0 |
 | lsj | 82 | 0 | 0 | 82 | 0 | 0 | 0 | 0 |
@@ -106,7 +108,7 @@ Egyedi hibahelyek (a bevitt és hiányzó sorok kulcsonként, a legrosszabb oszt
 
 | okkód | sor |
 |---|---|
-| nem_hiba | 10642 |
+| nem_hiba | 10678 |
 | eldontetlen | 7469 |
 | nem_igazolt | 4932 |
 | elvetett_javaslat | 17 |
@@ -119,14 +121,14 @@ Egyedi hibahelyek (a bevitt és hiányzó sorok kulcsonként, a legrosszabb oszt
 
 | réteg | J | R | H | - (nem jeleníti meg) |
 |---|---|---|---|---|
-| angol | 7 | 6203 | 1451 | 1071 |
-| magyar | 655 | 5256 | 2103 | 718 |
-| cikk | 1360 | 4210 | 3045 | 117 |
-| olvaso | 824 | 3445 | 4352 | 111 |
+| angol | 7 | 6203 | 1681 | 1071 |
+| magyar | 655 | 5256 | 2333 | 718 |
+| cikk | 1360 | 4210 | 3275 | 117 |
+| olvaso | 824 | 3445 | 4582 | 111 |
 
 ## 6. BDB (a KI23.5 bemenete)
 
-`scope=bdb_igehely, bdb_szorend és bdb_betu lánc, bevitt + hianyzo | forras=eszkozok/elszamolas/elszamolas.py (tablak.tsv, profilok.tsv), mérő: eszkozok/azonossag (alap c666ad894, mért: fbdea9466) | ts=2026-12-23T09:45`
+`scope=bdb_igehely, bdb_szorend és bdb_betu lánc, bevitt + hianyzo | forras=eszkozok/elszamolas/elszamolas.py (tablak.tsv, profilok.tsv), mérő: eszkozok/azonossag (alap c666ad894, mért: 7ca5a6172) | ts=2026-12-23T11:16`
 
 **A KI23.5 mutatója:** `nincs_bevive` + `reszben` + `nem_merheto` (3387 sor), és mellettük a `d62_vak_minta` (2662) és a `mar_kezelt_nincs_bent` (48). A `részben` kettébontva: a javítóréteg elfedi a rossz nyers adatot (van J réteg) 1117; semelyik mért réteg nem jó 266. A `részben` sorok közül a nyers magyar R 696, az olvasó R 560.
 
@@ -319,10 +321,12 @@ Teljes oszlopkészlet (alfajok, okkódok, rétegenkénti J/R/H/-): `osszesito.ts
 | naplok/ZSOLTAR_UJRAELLENORZES_helyek.tsv | 15 | 4 | 0 | 0 | 4 | 0 | 0 | 4 | 11 | 0 | 0 | 0 | 0 |
 | naplok/ki167_mero_ellenor/ki167_mero_meres.tsv | 31 | 29 | 0 | 0 | 29 | 0 | 0 | 29 | 2 | 0 | 0 | 0 | 0 |
 | naplok/THAYER_BELSO_meres/mintak.tsv | 270 | 75 | 0 | 0 | 75 | 0 | 0 | 75 | 195 | 0 | 0 | 0 | 0 |
+| naplok/TANU_meres/bdb_szabaly_minta.tsv | 249 | 230 | 0 | 0 | 230 | 0 | 0 | 230 | 19 | 0 | 0 | 0 | 0 |
+| naplok/TANU_meres/bdb_szabaly_nem_hiba.tsv | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 |
 
 ## Próba: látja-e a számláló a független forrásból bent lévő javításokat?
 
-`scope=proba.tsv: a javító commitok diffjéből vett és az ellenőri körhöz felvett 45 sor, közte 9 kontroll | forras=eszkozok/elszamolas/elszamolas.py (tablak.tsv, profilok.tsv), mérő: eszkozok/azonossag (alap c666ad894, mért: fbdea9466) | ts=2026-12-23T09:45`
+`scope=proba.tsv: a javító commitok diffjéből vett és az ellenőri körhöz felvett 45 sor, közte 9 kontroll | forras=eszkozok/elszamolas/elszamolas.py (tablak.tsv, profilok.tsv), mérő: eszkozok/azonossag (alap c666ad894, mért: 7ca5a6172) | ts=2026-12-23T11:16`
 
 **45 sorból a javítás előtt 19, utána 45 látszik a vártnak megfelelően.** Az adatállapot a próbánál rögzített (`035ef16e7`). „Látszik”: a kulcs bevitelre való sorainak osztálya pontosan a várt (a „jobb” sem jó).
 
@@ -397,26 +401,26 @@ A versszámozás-lánc (KI23.13) csak a gyűjtőágon van. A BDB-láncok mérend
 
 Előtte (commit `9059448ea`, mért `33e512160`) / utána. A különbségben a javítások, az új táblák és a main adatváltozása együtt van.
 
-`scope=az összes elszámolt tábla, előtte / utána | forras=eszkozok/elszamolas/elszamolas.py (tablak.tsv, profilok.tsv), mérő: eszkozok/azonossag (alap c666ad894, mért: fbdea9466) | ts=2026-12-23T09:45`
+`scope=az összes elszámolt tábla, előtte / utána | forras=eszkozok/elszamolas/elszamolas.py (tablak.tsv, profilok.tsv), mérő: eszkozok/azonossag (alap c666ad894, mért: 7ca5a6172) | ts=2026-12-23T11:16`
 
 | szám | előtte | utána |
 |---|---|---|
-| ítéletsor | 34497 | 37112 |
-| elszámolt tábla | 175 | 179 |
-| bevitelre | 5897 | 8732 |
+| ítéletsor | 34497 | 37378 |
+| elszámolt tábla | 175 | 181 |
+| bevitelre | 5897 | 8962 |
 | bevitt (teljesen mért) | 15 | 14 |
 | bevitt (adatban) | 924 | 921 |
 | nincs bevíve | 2038 | 2079 |
 | részben | 1783 | 1787 |
-| nem mérhető | 1137 | 1221 |
+| nem mérhető | 1137 | 1451 |
 | D62 vak minta | 0 | 2662 |
 | mar_kezelt, nincs bent | 0 | 48 |
-| kimaradt | 28600 | 28380 |
-| egyedi, bevitelre | 5427 | 8159 |
+| kimaradt | 28600 | 28416 |
+| egyedi, bevitelre | 5427 | 8362 |
 
 ### Nem létező versre mutató, kimaradt, javítótáblában sem lévő kulcsok
 
-`scope=minden lánc BDB-szótárú sorainak igehely-kulcsai; verskészlet: Macula, TAHOT, KJV, Károli együtt | forras=eszkozok/elszamolas/elszamolas.py (tablak.tsv, profilok.tsv), mérő: eszkozok/azonossag (alap c666ad894, mért: fbdea9466) | ts=2026-12-23T09:45`
+`scope=minden lánc BDB-szótárú sorainak igehely-kulcsai; verskészlet: Macula, TAHOT, KJV, Károli együtt | forras=eszkozok/elszamolas/elszamolas.py (tablak.tsv, profilok.tsv), mérő: eszkozok/azonossag (alap c666ad894, mért: 7ca5a6172) | ts=2026-12-23T11:16`
 
 136 (Strong, igehely) kulcs, ebből csak `nem_igazolt` 5. Táblában: `nem_letezo_vers.tsv`. Csak számolva és listázva, az osztályuk nem változott.
 
@@ -430,7 +434,7 @@ H0302 2Sám 21:23; H0352 Ez 45:27; H0352 Ez 45:28; H0371 1Sám 1:640; H0834 3Mó
 
 ### Nem eldöntött javítósor-megfeleltetés
 
-`scope=adat/bdb_forras_javitas.tsv: a szakaszban több előfordulásban nyitott futam | forras=eszkozok/elszamolas/elszamolas.py (tablak.tsv, profilok.tsv), mérő: eszkozok/azonossag (alap c666ad894, mért: fbdea9466) | ts=2026-12-23T09:45`
+`scope=adat/bdb_forras_javitas.tsv: a szakaszban több előfordulásban nyitott futam | forras=eszkozok/elszamolas/elszamolas.py (tablak.tsv, profilok.tsv), mérő: eszkozok/azonossag (alap c666ad894, mért: 7ca5a6172) | ts=2026-12-23T11:16`
 
 A futam a szakaszban többször áll, és nem minden előfordulásához van `javitva` sor, ezért nem döntöttük el, hogy a sor javítása bent van-e: a nyitott sor érvényes marad, a `javitoreteg` üres. 1 sor:
 

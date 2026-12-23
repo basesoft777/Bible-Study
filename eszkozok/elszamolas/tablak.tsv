@@ -728,3 +728,8 @@ naplok/INDOK_ITELET/besorolas_eltetesek.jsonl	kizart					a KAROLI_HALO.md gépi 
 naplok/INDOK_ITELET/karoli_halo.py	kizart					generáló kód
 naplok/INDOK_ITELET/karoli_sorlista.jsonl	kizart					a KAROLI_HALO.md gépi sorlistája, nem ítélet
 naplok/INDOK_ITELET/teszt_karoli_halo.py	kizart					tesztkód
+naplok/TANU_meres/bdb_szabaly_minta.tsv	elszamolt	bdb_szabaly_minta	10			
+naplok/TANU_meres/bdb_szabaly_nem_hiba.tsv	elszamolt	bdb_szabaly_nem_hiba	10			
+naplok/TANU_meres/bdb_szabaly_jelentes.md	szulo			naplok/TANU_meres/bdb_szabaly_minta.tsv		összefoglaló; a kézi ítéletek a minta és a nem_hiba táblában
+naplok/TANU_meres/bdb_szabaly_l12.tsv	kizart					gépi jelöltlista (KI22.16, L12 betűcsere), nem ítélet; a kézi ítéletek a minta és a nem_hiba táblában
+naplok/TANU_meres/bdb_szabaly_vershiv.tsv	kizart					gépi jelöltlista (KI22.16, VERSHIV), nem ítélet; a kézi ítéletek a minta és a nem_hiba táblában
