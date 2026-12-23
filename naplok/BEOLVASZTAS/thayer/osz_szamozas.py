@@ -571,7 +571,8 @@ def meres():
                 stat['eltolas|%s|osszes' % j] += 1
         EXTRA[(strong, r['sorszam'])] = {'n': n, 'kb': kb, 'J': J, 'elter': bool(elteres), 'bizt': bizt, 'cel': cel,
                                          'kh': '%s %d:%d' % kh if kh else '', 'mai': r['karoli_vers'], 'vit': vit,
-                                         'rend': rend, 'biz': biz, 'm2': m2, 'ol': ol, 'sz': sz}
+                                         'rend': rend, 'biz': biz, 'm2': m2, 'ol': ol, 'sz': sz,
+                                         'konyv': konyv, 'link': cel_link}
         if vit == 'vitas' or elteres:
             sz_ = {s: set() for s in REND}
             jk = cel or (set().union(*[v for v, _ in J.values()]) if J else set())
@@ -809,6 +810,38 @@ def zarojeles(extra):
     return masod, parok
 
 
+KETES_KEZI = {
+    ('G0932', '130'): 'a „Psa 104:11-13” tartalmilag bizonytalan (valószínűleg hibás alak), a könyvszabály nem igazolja',
+    ('G2982', '3'): 'héber szó átírása, az LXX-versben nem áll; a könyvszabály a címverset adná (Zsolt 22:1), a tartalom a 22:2',
+}
+ALLAPOT = {'zsoltar': 'irhato (szerkesztői döntés 2026-12-23: Igen, javítsuk)',
+           'egyeb_konyv': 'dontesre (a kérdés csak a zsoltárokat nevezte meg)'}
+
+
+def egy_jelolt(x):
+    """Az egyetlen Károli-vers halmaza, ha minden jelölt számozás ugyanarra az egy versre visz; különben None."""
+    J = x['J']
+    if not J or not all(v for v, _ in J.values()):
+        return None
+    u = set().union(*[v for v, _ in J.values()])
+    return u if len(u) == 1 else None
+
+
+def cikk_alak(M, x, kh, rend):
+    """A biztos hely cikkbeli alakja: Károli-szám, mellette zárójelben a Thayer eltérő száma a rendje nevével."""
+    n, alak, r = x['n'], k_szoveg(kh), rend.split('=')
+    if kh[1:] != n:
+        nev = 'Septuaginta' if 'lxx' in r else 'héber' if 'heber' in r else 'angol' if 'angol' in r else None
+        assert nev, (x['kb'], n, kh, rend)
+        return '%s (%s-számozás: %s)' % (alak, nev, szam(n))
+    m2 = x['m2']                                        # „Psa 115:5 (Ps. 113:13)”: az első szám a Károlié
+    if m2 and m2 != n:
+        J2 = M.jeloltek(x['kb'], m2)
+        if kh in J2.get('lxx', (set(), set()))[0] and kh not in J2.get('heber', (set(), set()))[0]:
+            return '%s (Septuaginta-számozás: %s)' % (alak, szam(m2))
+    return alak
+
+
 def atvaltas(extra):
     masod, parok = zarojeles(extra)
     sz = szabalyok({k: x for k, x in extra.items() if k not in masod})     # a szabály a fő (nem zárójeles) számra áll
@@ -824,14 +857,14 @@ def atvaltas(extra):
             o.append(['szabaly:' + g, '%s egyezik/megkulonbozteto' % s, '%d/%d' % (e, n)])
             if n >= 20 and e / n >= 0.98 and g not in ervenyes:
                 ervenyes[g] = s
-    ki, stat = [], collections.Counter()
+    M = MODELL[0]
+    res, stat = {}, collections.Counter()
     for (strong, sorsz), x in extra.items():
-        uj, alap, oszt, rend = '', '', '', x['rend']
+        uj, alap, oszt, rend, tabla_sor = '', '', 'ketes', x['rend'], True
         if x['bizt'] == 'biztos' and x['kh']:
-            if x['kh'] == x['mai']:
-                continue
             uj, oszt = x['kh'], 'biztos'
             alap = 'zarojeles_par' if x['biz'].startswith('zarojeles') else 'szo_az_lxx_versben'
+            tabla_sor = x['kh'] != x['mai'] or kv3(x['kh'])[1:] != x['n']
         elif x['vit'] == 'vitas':
             stat['ketes_vitas'] += 1
             g = next((g for g in reversed(csoportok(x)) if g in ervenyes), None)
@@ -846,24 +879,117 @@ def atvaltas(extra):
                 if uj != x['mai']:
                     stat['ketes_szaballyal_valtozik'] += 1
             else:
-                oszt = 'ketes'
                 alap = 'szabaly van, de a Károli-vers nem egyértelmű' if s_ else 'nincs 98%-os szabály'
-                stat['ketes_marad'] += 1
                 if x['ol'] == 'nyitott' and s_:
                     stat['ketes_marad_szabalyos_csoportban'] += 1
             if x['ol'] == 'nyitott':
                 stat['olvaso_nyitott192_' + ('eldontve' if uj else 'marad')] += 1
         else:
+            alap = 'egyik számozási rendben sincs eldönthető Károli-vers'
+        res[(strong, sorsz)] = {'uj': uj, 'alap': alap, 'oszt': oszt, 'rend': rend, 'sor': tabla_sor}
+
+    # kézi olvasás: a szabály eredménye a szöveg tartalmával nem igazolható -> kétes
+    for k, indok in KETES_KEZI.items():
+        if k in res:
+            res[k].update(uj='', oszt='ketes', alap='kezi_olvasas: ' + indok, sor=True)
+            stat['kezi_olvasas_miatt_ketes'] += 1
+
+    # ha minden jelölt számozás ugyanarra az egy Károli-versre visz, a hely nem kétes
+    for k, r in res.items():
+        x = extra[k]
+        if r['oszt'] != 'ketes' or k in KETES_KEZI or not egy_jelolt(x):
             continue
-        ki.append([strong + ':' + sorsz, x['mai'], uj, rend, alap, oszt])
+        v = next(iter(egy_jelolt(x)))
+        r.update(uj=k_szoveg(v), oszt='biztos', alap='egyetlen_karoli_jelolt', rend='='.join(s_ for s_ in REND if s_ in x['J']))
+        r['sor'] = r['sor'] or k_szoveg(v) != x['mai'] or v[1:] != x['n']
+        stat['egyetlen_jelolt_miatt_biztos'] += 1
+
+    # kettős szám, mindkét tag külön sor: a két tag ugyanarra a Károli-versre mutat
+    csop = collections.defaultdict(list)
+    for k, x in extra.items():
+        csop[(k[0], x['sz'])].append(k)
+    masodik_tag = {}                                    # második tag sorkulcsa -> első tag sorkulcsa
+    for k, n, m2 in parok:
+        x = extra[k]
+        for a in csop[(k[0], x['sz'])]:
+            if a == k or a not in masod or extra[a]['n'] != m2:
+                continue
+            masodik_tag[a] = k
+            e, m = res[k], res[a]
+            for biz, ket in ((e, a), (m, k)):
+                jk = set().union(*[v for v, _ in extra[ket]['J'].values()]) if extra[ket]['J'] else set()
+                if biz['oszt'] == 'biztos' and res[ket]['oszt'] == 'ketes' and ket not in KETES_KEZI and kv3(biz['uj']) in jk:
+                    res[ket].update(uj=biz['uj'], oszt='biztos', alap='zarojeles_par_masik_tagja', sor=True)
+                    stat['par_tag_a_masikbol'] += 1
+            stat['par_ket_sor'] += 1
+            if e['oszt'] != m['oszt'] or e['uj'] != m['uj']:
+                stat['par_ket_tag_eltero'] += 1
+    for a, k in masodik_tag.items():
+        res[a]['sor'] = res[a]['sor'] or res[k]['sor']
+        res[k]['sor'] = res[k]['sor'] or res[a]['sor']
+
+    parm = {k: m2 for k, n, m2 in parok}
+    for k in parm:
+        res[k]['sor'] = True                            # kettős szám: a cikkbeli alak akkor is kell, ha a vers nem változik
+    ki, teves = [], collections.Counter()
+    for (strong, sorsz), r in res.items():
+        x = extra[(strong, sorsz)]
+        uj, oszt, link = r['uj'], r['oszt'], x['link']
+        hibas = oszt == 'biztos' and link and k_szoveg(link) != uj
+        if not (r['sor'] or oszt == 'ketes' or hibas):
+            continue
+        csoport = 'zsoltar' if x['konyv'] == 'Zsolt' else 'egyeb_konyv'
+        thayer = '%s %s' % (x['konyv'], szam(x['n']))
+        megj = []
+        if oszt == 'ketes':
+            teendo, alak = 'nincs_link', thayer
+            teves[(csoport, 'ketes_link_kiesik')] += bool(link)
+            if link:
+                teves[(csoport, 'ketes_link_kiesik|olvaso_' + x['ol'])] += 1
+        else:
+            kh = kv3(uj)
+            valt = uj != x['mai'] or kh[1:] != x['n'] or bool(hibas)
+            teendo = 'atvaltas' if valt else 'valtozatlan'
+            alak = cikk_alak(M, x, kh, r['rend'])
+            teves[(csoport, 'teves_link_megszunik')] += bool(hibas)
+            teves[(csoport, 'ma_nem_linkel_de_fog')] += not link
+            m2 = x['m2']
+            if m2 and m2 != x['n']:
+                # egyezés: a szám maga, a felsorolás pozíció szerinti párja, vagy (csak versszámként) a cél fejezetében
+                probak = [m2, parm.get((strong, sorsz)), (kh[1], m2[1])]
+                if any(kh in v for p in probak if p for v, _ in M.jeloltek(x['kb'], p).values()):
+                    megj.append('a zárójeles második szám nem ismétlődik az alakban')
+                else:
+                    megj.append('nyitott: a zárójeles második szám (%s) nem vezet a %s vershez' % (szam(m2), uj))
+                    stat['zarojeles_szam_nem_egyezik'] += 1
+        k1 = masodik_tag.get((strong, sorsz))
+        if k1 and oszt == 'biztos' and res[k1]['uj'] == uj:
+            alak = '(nem ismétlődik; az első tag, %s:%s alakja tartalmazza)' % k1
+        ki.append([strong + ':' + sorsz, x['mai'], uj, r['rend'], r['alap'], oszt, strong, x['sz'], thayer, csoport, teendo,
+                   ALLAPOT[csoport], alak, '; '.join(megj)])
         if uj and uj != x['mai']:
             stat['valtozik_osszes'] += 1
-            stat['valtozik_rend|' + rend] += 1
+            stat['valtozik_rend|' + r['rend']] += 1
             stat['valtozik_mai_ures'] += not x['mai']
+    ki.sort(key=lambda s_: (s_[6], int(s_[0].split(':')[1])))
+    stat['ketes_marad'] = sum(s_[5] == 'ketes' for s_ in ki)
+    stat['ketes_marad_egyetlen_jelolttel'] = sum(
+        1 for s_ in ki if s_[5] == 'ketes' and egy_jelolt(extra[tuple(s_[0].split(':'))]))
+    db = collections.Counter((s_[9], s_[10]) for s_ in ki)
+    for cs in ('zsoltar', 'egyeb_konyv'):
+        for t in ('atvaltas', 'nincs_link', 'valtozatlan'):
+            o.append(['csoport_teendo:' + cs, t, db[(cs, t)]])
+    for (cs, m), v in sorted(teves.items()):
+        o.append(['link:' + cs, m, v])
+    for c in collections.Counter(s_[12].split(' (')[1].split(':')[0] for s_ in ki if ' (' in s_[12] and 'számozás' in s_[12]).items():
+        o.append(['cikk_alak_cimke', c[0], c[1]])
+    for lap, strong in (('HAMART-001', 'G5356'), ('ISTENTISZT-001', 'G1941')):
+        for s_ in ki:
+            if s_[6] == strong:
+                o.append(['cikk:' + lap, '%s %s' % (s_[0], s_[8]), '%s | %s' % (s_[10], s_[12])])
     for g, s_ in ervenyes.items():
         o.append(['szabaly:' + g, 'elfogadva', s_])
     # kettős szám: „Psa 39:7 (Psa 40:7)” első és második tagja
-    M = MODELL[0]
     for k, n, m2 in parok:
         J = M.jeloltek('Zsolt', n)
         if m2 == n or 'lxx' not in J or not J['lxx'][0]:
@@ -927,7 +1053,8 @@ def b2(regi_stat):
     f_o = folyt_proba(uj_stat, regi_stat)
     kim = {KI_L: szoveg(['id', 'strong', 'fajta', 'hely', 'karoli_helyes', 'mai_karoli_vers', 'biztos_ketes',
                          'mellette_karoli_szam', 'megjegyzes'], lap_s),
-           KI_A: szoveg(['sorkulcs', 'mai', 'uj', 'rend', 'alap', 'biztos_ketes'], at_s),
+           KI_A: szoveg(['sorkulcs', 'mai', 'uj', 'rend', 'alap', 'biztos_ketes', 'strong', 'szakasz', 'thayer_szam', 'csoport',
+                       'teendo', 'allapot', 'cikk_alak', 'megjegyzes'], at_s),
            KI_M: szoveg(['strong', 'sorszam', 'thayer_szam', 'mai_karoli_vers', 'uj_karoli_vers', 'rend', 'eredmeny',
                          'indok'], mi)}
     return kim, lap_o + at_o + mi_o + f_o, minta_k

@@ -80,6 +80,26 @@ def main():
     egyenlo('szabaly_zsolt', (at['G0603:1']['uj'], at['G0603:1']['alap']), ('Zsolt 37:7', 'konyv_szabaly(Zsolt_10-146:lxx)'))
     egyenlo('jer_nincs_szabaly', [r for r in at.values() if r['alap'].startswith('konyv_szabaly(Jer')], [])
     egyenlo('folyt_uj_pont_nelkul', uj.match(', 15 Judit 10:9').group(1), '15')
+    # 3. szerkesztői döntés (2026-12-23): teendő, csoport, cikkbeli alak
+    egyenlo('dontes_zsolt', (at['G5356:1']['csoport'], at['G5356:1']['teendo'], at['G5356:1']['cikk_alak']),
+            ('zsoltar', 'atvaltas', 'Zsolt 103:4 (Septuaginta-számozás: 102:4)'))
+    egyenlo('dontes_allapot', at['G5356:1']['allapot'].startswith('irhato'), True)
+    egyenlo('dontes_egyeb', sorted({r['allapot'].split()[0] for r in at.values() if r['csoport'] == 'egyeb_konyv'}), ['dontesre'])
+    egyenlo('istentiszt', [(at[k]['teendo'], at[k]['cikk_alak']) for k in ('G1941:34', 'G1941:35', 'G1941:36')],
+            [('valtozatlan', 'Zsolt 3:2'), ('valtozatlan', 'Zsolt 6:2'), ('valtozatlan', 'Zsolt 7:2')])
+    egyenlo('ketes_uj_ures', [r['sorkulcs'] for r in at.values() if (r['teendo'] == 'nincs_link') != (r['uj'] == '')
+                              or (r['teendo'] == 'nincs_link') != (r['biztos_ketes'] == 'ketes')], [])
+    egyenlo('ketes_nincs_alak', [r['sorkulcs'] for r in at.values()
+                                 if r['teendo'] == 'nincs_link' and r['cikk_alak'] != r['thayer_szam']], [])
+    modell = O.MODELL[0]
+    egyenlo('ketes_nincs_egyetlen_jelolt', [k for k in at if at[k]['teendo'] == 'nincs_link'
+                                            and O.egy_jelolt(O.EXTRA[tuple(k.split(':'))])], [])
+    egyenlo('modell_van', modell is not None, True)
+    egyenlo('par_elso', at['G2309:189']['cikk_alak'], 'Zsolt 40:7 (Septuaginta-számozás: 39:7)')
+    egyenlo('par_masodik', (at['G2309:191']['uj'], at['G2309:191']['cikk_alak'].startswith('(nem ismétlődik')),
+            (at['G2309:189']['uj'], True))
+    egyenlo('par_forditott', at['G0880:2']['cikk_alak'], 'Zsolt 115:5 (Septuaginta-számozás: 113:13)')
+    egyenlo('kezi_ketes', (at['G0932:130']['teendo'], at['G2982:3']['teendo']), ('nincs_link', 'nincs_link'))
     for h in hibak:
         print('HIBA', h)
     print('teszt_osz_szamozas: %s' % ('%d hiba' % len(hibak) if hibak else 'rendben'))
