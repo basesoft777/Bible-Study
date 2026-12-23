@@ -2470,6 +2470,49 @@ def test_y3c_lsj_vak_itelet():
             B.LSJ_VAK_SHA1 = eredeti
 
 
+def test_s1_sajat_sornaplo():
+    """A saját sornaplót az őrző teszt méri: létezik, be van kötve és zöld; hiányuk és a fajta nélküli vagy ismeretlen
+    fajtájú napló bukik."""
+    orzo = 'eszkozok/teszt_orzo.py'
+    with ideiglenes_repo() as g:
+        sha = _git(g, 'rev-parse', 'HEAD')
+        sor = _sor('s-00001', 's', 'csere', 'konkordancia/Karoli_versmegfeleltetes.tsv', 'igehely_karoli=1Kir 4:21',
+                   'igehely_mt', '0', '', '5:1', 'x', 'KJV_STRONGS::1Kir 4:21::igazol::0.9', 'i', 'manual', '')
+
+        def naplo(fejlec):
+            _ir(g, 'naplok/BEOLVASZTAS/s/naplo.tsv', [
+                '%s | lanc=s | alap=%s | fogyasztó nem olvassa%s' % (B.NAPLO_CIM, sha, fejlec),
+                _sor(*B.NAPLO_OSZLOPOK), sor])
+
+        def fut():
+            return cli(g, 'utomeres', naplo_ut(g, 's'))
+
+        def bekot(*tesztek):
+            _ir(g, B.VEDELEM_UT, ['TESZTEK = %r' % (tesztek,)])
+        jo = ' | fajta=sajat_sornaplo | orzo=' + orzo
+        naplo(jo)
+        _ir(g, orzo, ['raise SystemExit(0)'])
+        bekot(orzo)
+        var(*fut())
+        assert 'az őrző teszttel mérve' in fut()[1]
+        os.remove(os.path.join(g, *orzo.split('/')))                  # 1. az őrző teszt nem létezik
+        kod, ki = fut()
+        assert kod == 1 and 'nem létezik' in ki, ki
+        _ir(g, orzo, ['raise SystemExit(0)'])
+        bekot('eszkozok/mas.py')                                      # 2. nincs bekötve
+        kod, ki = fut()
+        assert kod == 1 and 'nincs bekötve' in ki, ki
+        bekot(orzo)
+        _ir(g, orzo, ['raise SystemExit(3)'])                         # 3. piros
+        kod, ki = fut()
+        assert kod == 1 and 'bukik (kód 3)' in ki, ki
+        _ir(g, orzo, ['raise SystemExit(0)'])
+        for fejlec in ('', ' | fajta=mas | orzo=' + orzo):            # fajta nélküli, ismeretlen: a szigorú szabály
+            naplo(fejlec)
+            kod, ki = fut()
+            assert kod == 1 and 'az őrző teszttel' not in ki, (fejlec, ki)
+
+
 def test_y4_valodi_mert_jegyzek():
     """Az öt valódi sor: mérés nélkül elutasít, magában elég csak a BDB szakasztábláján; Thayer-sor nincs."""
     j = B.Jegyzek.betolt(GYOKER)

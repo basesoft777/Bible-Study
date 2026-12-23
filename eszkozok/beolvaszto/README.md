@@ -10,7 +10,7 @@ Mindegyik fogadja a `--gyoker` kapcsolót (a repó gyökere). Alapértelmezés a
 python eszkozok/beolvaszto/beolvaszt.py beolvaszt CSERE.tsv --lanc NEV [--naplo UT] [--alap REF] [--elutasitott UT] [--ir]
 python eszkozok/beolvaszto/beolvaszt.py visszavon NAPLO AZON --indok "..." [--ir]
 python eszkozok/beolvaszto/beolvaszt.py visszajatszas NAPLO [NAPLO ...]
-python eszkozok/beolvaszto/beolvaszt.py utomeres NAPLO [NAPLO ...]
+python eszkozok/beolvaszto/beolvaszt.py utomeres NAPLO [NAPLO ...]   # saját sornaplónál az őrző tesztet követeli (lent)
 python eszkozok/beolvaszto/beolvaszt.py hash FAJL.tsv [--ref REF] [--ki UT]
 python eszkozok/beolvaszto/thayer_proba.py
 python eszkozok/beolvaszto/teszt_beolvaszto.py [TESZTNEV ...]
@@ -24,6 +24,10 @@ A tesztfuttató tesztneveket is fogad (ismeretlen név: 2-es kód), így a sor t
 A `hash` a `tabla, kulcs, mezo` oszlopos TSV-hez adja hozzá a `cella_hash` oszlopot (a záró `okkod` elé, különben a végére, a megjegyzéssorokat megtartva) a munkafa vagy a `--ref` cellájából; `--ki` nélkül csak számot ír ki. A `--ki` célja még nem létező fájl: meglévőt (táblát, naplót, a bemenetet) nem ír felül (hiba, semmi nem íródik). Ha a sor provenienciájában `cella_sha1=` áll, azt írja be, nem számol frisset, és ha a cellától eltér, a sort elavultként felsorolja (1-es kód). Meglévő `cella_hash` oszlopot nem ír felül, csak az eltérő sorokat sorolja fel, az üres értékűeket külön, `hiányzó hash` néven (1-es kód).
 
 A hash-t a csere-lista készítésekor kell kitölteni: a parancs a mai cellát bélyegzi a sorra, és azt nem nézi, hogy a `regi` áll-e benne, ezért később egy régi listát is frissnek mutatna.
+
+## Saját sornapló
+
+Ami nem a tanúkapun ment át, hanem saját, visszavonható sornapló, a fejlécében mondja meg: `# BEOLVASZTÁSI NAPLÓ | … | fajta=sajat_sornaplo | orzo=eszkozok/<teszt>.py`. Az `utomeres` ilyenkor nem a tanúkapuval mér: az őrző teszt létezzen, álljon az `eszkozok/adatvedelem_tesztek.py` `TESZTEK` listájában, és legyen zöld; bármelyik hiánya BUKÁS. Fajta nélküli vagy ismeretlen fajtájú napló a tanúkapus (szigorú) szabállyal mérődik.
 
 ## Csere-TSV
 

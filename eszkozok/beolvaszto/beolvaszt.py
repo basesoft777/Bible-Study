@@ -19,6 +19,7 @@ Kilépési kód: 0 rendben, 1 elutasított sor (`--elutasitott` mellett is) vagy
 (semmi nem íródott).
 """
 import argparse
+import ast
 import collections
 import datetime
 import glob
@@ -88,6 +89,11 @@ LSJ_VAK_SHA1 = '6524d60ea4bdc74c364392b822f089a60096cf69'
 LSJ_LISTA_UT = 'adat/lsj_forras_javitas.tsv'
 LSJ_LISTA_DB, LSJ_LISTA_SHA1 = 292, '357fc060607c646fbb1a6ca0423a77d2ef7de2d5'
 NAPLO_CIM = '# BEOLVASZTÁSI NAPLÓ'
+# Saját, visszavonható sornapló (nem a tanúkapun ment át): a fejlécben `fajta=sajat_sornaplo | orzo=<teszt útvonala>`. Az
+# utómérés nem a tanúkapuval méri, hanem az őrző tesztet követeli: létezik, be van kötve a `VEDELEM_UT` `TESZTEK` listájába,
+# és zöld. Fajta nélküli vagy ismeretlen fajtájú napló a tanúkapus (szigorú) szabállyal mérődik.
+SAJAT_SORNAPLO = 'sajat_sornaplo'
+VEDELEM_UT = 'eszkozok/adatvedelem_tesztek.py'
 ELUT_CIM = '# ELUTASÍTOTT CSERÉK'
 TANU_FAJTAK = ('szerkesztett', 'gepi', 'szkennelt')
 ITELETEK = ('igazol', 'cafol', 'nem_dont')
@@ -1713,6 +1719,10 @@ class Naplo:
     def tablak(self):
         return {s['tabla'] for s in self.sorok}
 
+    def fejmezok(self):
+        elso = self.bajtok.split(b'\n', 1)[0].decode('utf-8', errors='replace').rstrip('\r')
+        return dict(x.split('=', 1) for x in elso.split(' | ')[1:] if '=' in x)
+
 
 def visszajatssz(allapot, sorok):
     """A naplósorok lejátszása; a származtatott sorok újraszámolva, pontos egyezéssel. Eltérésnél Hiba."""
@@ -2262,11 +2272,42 @@ def _tanu(s, jegyzek, gyoker):
         return False, 'alak_hibas: %s' % e
 
 
+def bekotott_tesztek(gyoker):
+    """A `VEDELEM_UT` `TESZTEK` listájának elemei (a fájl futtatása nélkül); hiányzó vagy olvashatatlan fájl: üres."""
+    bajtok = fajl_bajtok(os.path.join(gyoker, *VEDELEM_UT.split('/')))
+    try:
+        fa = ast.parse((bajtok or b'').decode('utf-8'))
+        for csp in fa.body:
+            if isinstance(csp, ast.Assign) and [getattr(c, 'id', None) for c in csp.targets] == ['TESZTEK']:
+                return tuple(ast.literal_eval(csp.value))
+    except (SyntaxError, ValueError):
+        pass
+    return ()
+
+
+def sornaplo_hiba(gyoker, n):
+    """A saját sornapló őrző tesztjének hibája, vagy None (létezik, be van kötve, zöld)."""
+    orzo = n.fejmezok().get('orzo', '')
+    if not _repobeli_ut(orzo) or not os.path.isfile(os.path.join(gyoker, *orzo.split('/'))):
+        return 'az őrző teszt nem létezik: %s' % (orzo or '(a fejlécben nincs `orzo`)')
+    if orzo not in bekotott_tesztek(gyoker):
+        return 'az őrző teszt nincs bekötve a %s TESZTEK listájába: %s' % (VEDELEM_UT, orzo)
+    r = subprocess.run([sys.executable, orzo], cwd=gyoker, capture_output=True,
+                       env=dict(os.environ, PYTHONIOENCODING='utf-8'))
+    if r.returncode != 0:
+        return 'az őrző teszt bukik (kód %d): %s\n%s' % (
+            r.returncode, orzo, (r.stdout + r.stderr).decode('utf-8', errors='replace')[-2000:])
+    return None
+
+
 def _idegen_hibak(gyoker, ut, jegyzek):
     """Egy figyelembe vett idegen lánc ellenőrzése: saját visszajátszás az alapjáról (a kiváltó nélküli származtatott
     sort is elkapja) és tanúkapu az élő cseréin. A számai nem számítanak a mért láncokéiba."""
     n = Naplo.olvas(ut)
     ki = []
+    if n.fejmezok().get('fajta') == SAJAT_SORNAPLO:
+        hiba = sornaplo_hiba(gyoker, n)
+        return ['%s: %s' % (n.lanc, hiba)] if hiba else []
     try:
         alap_ellenoriz(gyoker, n.alap)
         _sajat_visszajatszas(gyoker, n)
@@ -2285,6 +2326,23 @@ def utomeres(gyoker, naplo_utak):
     """-> (számok, hibák, az összevetett táblák, {naplóút: lánc} a figyelembe vett további láncokra). A tanúkapu csak az
     élő (vissza nem vont) cseréken fut; a további láncok hibái `idegen lánc:` előtaggal állnak a hibák között."""
     hibak, szamok, nevek = [], collections.Counter(), []
+    tanus_utak = []
+    for u in naplo_utak:
+        try:
+            n = Naplo.olvas(u)
+        except Hiba:
+            tanus_utak.append(u)                    # a hibás napló a szigorú ágon jelentkezik
+            continue
+        if n.fejmezok().get('fajta') != SAJAT_SORNAPLO:
+            tanus_utak.append(u)
+            continue
+        szamok['sajat_sornaplo'] += 1
+        hiba = sornaplo_hiba(gyoker, n)
+        if hiba:
+            hibak.append('%s: %s' % (n.lanc, hiba))
+    if not tanus_utak:
+        return szamok, hibak, nevek, {}
+    naplo_utak = tanus_utak
     try:
         naplok, allapot, nevek = visszajatszas(gyoker, naplo_utak)
     except Hiba as e:
@@ -2489,7 +2547,11 @@ def main(argv=None):
                   % (len(naplok), sum(len(n.sorok) for n in naplok), len(allapot.valtozott_cellak())))
             return 0
         szamok, hibak, nevek, tovabbi = utomeres(gyoker, a.naplo)
-        print('összevetett táblák: %s' % (', '.join(nevek) or '- (a visszajátszás nem futott le)'))
+        sornaplo = szamok['sajat_sornaplo']
+        if sornaplo:
+            print('saját sornapló (nem tanúkapus; az őrző teszttel mérve): %d' % sornaplo)
+        if nevek or sornaplo < len(a.naplo):
+            print('összevetett táblák: %s' % (', '.join(nevek) or '- (a visszajátszás nem futott le)'))
         _kiir_tovabbi(tovabbi)
         print('csere: %d, ebből visszavont: %d, alaki (tanú nélkül, szabályból): %d, visszavonás: %d, származtatott: %d, változott cella: %d, '
               'tanúkapun bukott: %d, tanú elleni ellentmondás: %d'
