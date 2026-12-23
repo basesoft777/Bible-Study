@@ -12,7 +12,7 @@ python eszkozok/beolvaszto/beolvaszt.py visszavon NAPLO AZON --indok "..." [--ir
 python eszkozok/beolvaszto/beolvaszt.py visszajatszas NAPLO [NAPLO ...]
 python eszkozok/beolvaszto/beolvaszt.py utomeres NAPLO [NAPLO ...]   # saját sornaplónál az őrző tesztet követeli (lent)
 python eszkozok/beolvaszto/beolvaszt.py hash FAJL.tsv [--ref REF] [--ki UT]
-python eszkozok/beolvaszto/beolvaszt.py lenyomat naplok/BEOLVASZTAS/bdb_pr/naplo.tsv   # az átemelt napló és a tiltólista `bajt` és `sha1` mezője
+python eszkozok/beolvaszto/beolvaszt.py lenyomat naplok/BEOLVASZTAS/bdb_pr/naplo.tsv   # a jegyzék hat mezője: a napló, a tiltó- és az engedélylista `bajt` és `sha1` értéke
 python eszkozok/beolvaszto/thayer_proba.py
 python eszkozok/beolvaszto/teszt_beolvaszto.py [TESZTNEV ...]
 python eszkozok/beolvaszto/teszt_beolvaszto.py --terv MAPPA [--gyoker MAPPA]
@@ -174,6 +174,30 @@ A minőségőr M5 próbája (`eszkozok/minoseg/minoseg.py`) a rögzített napló
 - Az `ellentmondas.tsv` nem tiltólista, hanem mérés (a Sefaria a régi alakot írja). A 40 sorából 32 él: ezeknél a vers az új alakot igazolja. 8 a tiltólistán áll, és nem él (`scope=ellentmondas.tsv | forras=nyelv, Strong, regi, uj szerint a naplo.tsv élő cseréivel és az elutasitott_cserek.tsv-vel összevetve, 49b52832d | ts=2026-12-23`). Az `azon` oszlopa korábbi számozású.
 
 **Korlát:** a gép azt, hogy egy megtartott osztályú sor a vak mintában rontottnak bizonyult, vagy hogy a Sefaria ellentmond neki, csak a tiltólistából vagy a sor `cafol` tételéből látja. Hogy az idézet a helyes szócikké-e, azt sem nézi.
+
+**Engedélylista (név szerint engedett törlések).** A `naplok/BEOLVASZTAS/bdb_pr/engedelyezett_torlesek.tsv` sorai (a kapitány döntése, 2026-12-23); általános kivétel nincs. Első sora `# ` fejléc, a második az oszlopnevek, LF sorvég. A lenyomata az `atemelt_naplok.tsv` `engedely_bajt`, `engedely_sha1` mezőjében áll (`engedely`: a lista útja); eltérő vagy kitöltetlen lenyomatnál egy sora sem él, és ha a lista megvan, az `utomeres` bukik. A `lenyomat` parancs hat mezőt ad: `bajt`, `sha1` (napló), `tilto_bajt`, `tilto_sha1`, `engedely_bajt`, `engedely_sha1` (lista nélkül az utolsó kettő „-”).
+
+| oszlop | tartalom |
+|---|---|
+| `tabla`, `kulcs`, `mezo` | a cella |
+| `cella_hash` | a nyers (a napló alapján álló) cella teljes szövegének `beolvaszt.cella_hash` értéke |
+| `elofordulas` | a `regi` hányadik előfordulása a nyers cellában (1-től) |
+| `regi`, `uj` | a nyers és a végső alak környezettel; az `uj` a `regi`-ből puszta törléssel áll elő |
+| `fajta` | a lenti négy egyike |
+| `bizonyitek` | fajtánként, lent |
+| `naplo_azon` | a törlő naplósor, csak tájékoztató |
+| `hely_ellenorzes` | kézi ellenőrzés: `jel_folyamatos` és `ket_konyv` sornál „igazolt: <miből látszik>”, a másik kettőnél „-” |
+
+| `fajta` | mit töröl | `bizonyitek` |
+|---|---|---|
+| `jel_folyamatos` | csak „[…]” jelet és a mellette álló szóközt | `SEFARIA_BDB::<hely>::igazol::<idézet>`: az idézet megtalálható, nincs benne „[…]”, sem nem latin, nem héber írás |
+| `jel_hamis` | ugyanaz, csak H2498, H5471, H5953, H7139 cellájában | „D79: ismert hamis jel (dontes_elokeszites.md)” |
+| `kettozott_konyv` | a hivatkozás előtt kétszer álló ugyanazon könyv egyikét (Psalm/Psa, Zsoltár/Zsolt is) | „ismétlés” |
+| `ket_konyv` | két különböző könyv egyikét; a szám nem változik | `SEFARIA_BDB` vagy `TAHOT` tételek (` ;; `), mind megtalált; a Sefaria-idézetben a megmaradó könyv és szám együtt áll, vagy a `TAHOT` hely maga ez a vers |
+
+**Mit mér a kapu.** A listasor akkor tartozik egy naplósorhoz, ha a nyers cella hash-e egyezik, a `regi` a megadott előforduláson érintetlenül áll, a törlés a sor tartományába esik, és a sor más változása az ablakot (a szélét sem) nem érinti. A törlésen túli változást a rendes szabályok mérik. `[BDB: …]` idézeten belülre engedély nem adható. Ismeretlen fajta, hibás alak, duplikált sor: az egész lista HIBA. Az a listasor, amely a rögzített napló egyetlen sorához sem tartozik, HIBA, név szerint.
+
+**Mit nem mér** (ezt a `hely_ellenorzes` hordozza, a kapu csak az alakját nézi): hogy a `jel_folyamatos` idézete a sor szócikkéből és a jel helyéről való; hogy a `ket_konyv` `TAHOT`-idézetének szava a szócikk szava; hogy a Sefaria-idézet ugyanarról a helyről való.
 
 ## Napló
 

@@ -1,3 +1,3 @@
-# A rögzített átemelt napló és a tiltólistája (F241-KI23.9; szabályai: atemelt.py). Pontosan egy sor. bajt, sha1: a napló első `bajt` bájtja; tilto_bajt, tilto_sha1: a teljes tiltólista; LF sorvéggel (`beolvaszt.py lenyomat` adja mind a négyet). „-”: még nincs rögzítve, ilyenkor minden ATEMELT sor, illetve a tiltólista-kapu bukik.
-lanc	naplo	bajt	sha1	dontes	tilto	tilto_bajt	tilto_sha1
-bdb_pr	naplok/BEOLVASZTAS/bdb_pr/naplo.tsv	-	-	F241 D76, módosítja: D79 | 2026-12-23 | „igen”; „mehet”	naplok/BEOLVASZTAS/bdb_pr/elutasitott_cserek.tsv	-	-
+# A rögzített átemelt napló és a tiltólistája (F241-KI23.9; szabályai: atemelt.py). Pontosan egy sor. bajt, sha1: a napló első `bajt` bájtja; tilto_bajt, tilto_sha1: a teljes tiltólista; engedely_bajt, engedely_sha1: a teljes engedélylista (a név szerint engedett törlések); LF sorvéggel (`beolvaszt.py lenyomat` adja mind a hatot). „-”: még nincs rögzítve, ilyenkor minden ATEMELT sor, illetve a tiltólista-kapu bukik, és egy engedély sem él.
+lanc	naplo	bajt	sha1	dontes	tilto	tilto_bajt	tilto_sha1	engedely	engedely_bajt	engedely_sha1
+bdb_pr	naplok/BEOLVASZTAS/bdb_pr/naplo.tsv	-	-	F241 D76, módosítja: D79 | 2026-12-23 | „igen”; „mehet”	naplok/BEOLVASZTAS/bdb_pr/elutasitott_cserek.tsv	-	-	naplok/BEOLVASZTAS/bdb_pr/engedelyezett_torlesek.tsv	-	-
