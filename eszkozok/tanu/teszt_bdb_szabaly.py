@@ -84,6 +84,17 @@ def proba_l12():
           and [v for v in S.valtozatok('הוהב').values() if v[0] == 2], 'L12: két csere csak ≥4 betűnél')
 
 
+def proba_ketiv():
+    def jel(**k):
+        r = l12('כאש', 'באש', vers=['באש'], **k)
+        return r[0][0] if r else None
+
+    for elotte, utana in (('', ' Kt'), ('', ', Kt'), ('', ' [Kt'), ('Kt ', ''), ('Kt (', '')):
+        allit(jel(elotte=elotte, utana=utana) == 'ketiv', 'L12 ketiv: %r … %r' % (elotte, utana))
+    for elotte, utana in (('', ' Qr'), ('', ' Ktx'), ('', ' abcdef Kt'), ('', '       Kt'), ('Kt abc ', '')):
+        allit(jel(elotte=elotte, utana=utana) == 'egy_csere', 'L12 nem ketiv: %r … %r' % (elotte, utana))
+
+
 # --- (a) VERSHIV ------------------------------------------------------------------------------------------------------
 
 def link(vers, idezet='x'):
@@ -148,6 +159,32 @@ def proba_futam():
     allit(S.pont_osztaly(False, True) == 'pont', 'pont_osztaly')
 
 
+def proba_szamozas():
+    def egy(vers, cel):
+        cella = 'x אחר שם 65:11'
+        d = {'poz': cella.index('65:11'), 'nyers': '65:11', 'mt_vers': vers, 'karoli_vers': vers}
+        h = {vers: {S.K._heb('דבר')}, cel: {S.K._heb('אחר'), S.K._heb('שם')}}
+        ki = S.futam_szocikk(cella, [d], {d['poz']: ('egyezik', None)}, set(), lambda v: False, set(), h.get,
+                             lambda w: {k for k, v in h.items() if w in v}, lambda u: {u})
+        return ki[0]['jel'] if ki else None
+
+    allit(egy('5Móz 5:17', '5Móz 5:20') == 'szamozas' and egy('2Móz 20:13', '2Móz 20:16') == 'szamozas',
+          'szamozas: Tízparancsolat, +3')
+    for vers, cel in (('5Móz 5:16', '5Móz 5:19'), ('2Móz 20:12', '2Móz 20:15'), ('5Móz 5:17', '5Móz 5:21'),
+                      ('5Móz 6:17', '5Móz 6:20'), ('5Móz 5:23', '5Móz 5:20')):
+        allit(egy(vers, cel) == 'futam', 'nem szamozas: %s → %s' % (vers, cel))
+
+
+def proba_zarojel():
+    t = '2Chr 34:4, 7 (אחר שם)'
+    allit(S.futam_utan(t, t.index('34:4') + 4) is None, 'futam_utan: felsorolást nem ugrik át')
+    allit(S.futam_utan(t, t.index(', 7') + 3) is not None, 'futam_utan: az utolsó tag zárójele az övé')
+    t = '60:5 (אחר שם) \u200e60:11'
+    allit(S.futam_elol(t, t.index('60:11')) is None, 'futam_elol: `)` után nincs futam')
+    t = '60:5 אחר שם \u200e60:11'
+    allit(S.futam_elol(t, t.index('60:11')) is not None, 'futam_elol: zárójel nélkül van')
+
+
 def proba_el():
     sz = {'H1': ['abc כאש def', 'magyar']}
     allit(S.l12_el('H1', 'כאש', sz) and not S.l12_el('H1', 'באש', sz) and not S.l12_el('H2', 'כאש', sz), 'l12_el')
@@ -181,6 +218,12 @@ def proba_tablak():
     for st, poz in (('H7843', '4549'), ('H8034', '527'), ('H7121', '8086')):
         x = [d for d in v if d['strong'] == st and d['poz'] == poz]
         allit(len(x) == 1 and x[0]['jel'] in S.VERSHIV_SZAMITO, 'ellenpróba VERSHIV: %s @%s' % (st, poz))
+    vk = {(d['strong'], d['poz']): d['jel'] for d in v}
+    for st, poz in (('H5707', '1285'), ('H2205', '341'), ('H7200', '14181'), ('H0183', '1484'), ('H5975', '3840')):
+        allit(vk.get((st, poz)) == 'szamozas', 'valós: %s @%s szamozas (%s)' % (st, poz, vk.get((st, poz))))
+    for st, poz in (('H1854', '1184'), ('H2428', '2374')):
+        allit((st, poz) not in vk, 'valós: %s @%s nem találat (%s)' % (st, poz, vk.get((st, poz))))
+    allit([d['jel'] for d in l if d['strong'] == 'H3622' and d['poz'] == '14'] == ['ketiv'], 'valós: H3622 @14 ketiv')
     allit(not [d for d in l if d['strong'] == 'H0374' and nfc(d['mai_alak']) == nfc('אושׁ')],
           'H0374 `אושׁ` nincs az L12 táblában')
     allit(all(re.match(r'^(sha256:[0-9a-f]{16}|-)$', d['sefaria']) for d in l), 'L12: a sefaria csak lenyomat')
@@ -224,7 +267,8 @@ def proba_ujra():
 
 
 def main():
-    for cim, f in (('(a) L12', proba_l12), ('(a) pont', proba_pont), ('(a) futam', proba_futam), ('(a) el', proba_el),
+    for cim, f in (('(a) L12', proba_l12), ('(a) ketiv', proba_ketiv), ('(a) pont', proba_pont), ('(a) futam', proba_futam),
+                   ('(a) szamozas', proba_szamozas), ('(a) zárójel', proba_zarojel), ('(a) el', proba_el),
                    ('(b) táblák', proba_tablak), ('(c) újragenerálás', proba_ujra)):
         print(cim)
         f()

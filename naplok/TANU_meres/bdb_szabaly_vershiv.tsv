@@ -33,7 +33,7 @@ H0143	241	pont_ketes	, 12	Eszt 3:12	Eszt 3:13	elter	sha256:4ca1d7e3b0e9dfe1	igen
 H0157	2264	pont	Prov 17:1	Péld 17:1	Péld 17:17	elter	sha256:f82112bd4d6d92bd	igen	6c619cf9684c7f68a13d0943883771b501eacbd5	scope=H0157 @2264 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H0157	2433	pont	Gen 27:7	1Móz 27:7	1Móz 27:4	elter	sha256:2879e1029c06f32e	igen	6c619cf9684c7f68a13d0943883771b501eacbd5	scope=H0157 @2433 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H0157	3227	pont	Hosea 4:13	Hós 4:13	Hós 4:18	elter	sha256:3035e8358c5bef4c	igen	6c619cf9684c7f68a13d0943883771b501eacbd5	scope=H0157 @3227 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H0183	1484	futam	Deut 5:18	5Móz 5:18	5Móz 5:21	egyezik	sha256:fe5330f7018f73b8	igen	723fd3e93ccdef1c759bba6e989e15339f5e4afb	scope=H0183 @1484 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H0183	1484	szamozas	Deut 5:18	5Móz 5:18	5Móz 5:21	egyezik	sha256:fe5330f7018f73b8	igen	723fd3e93ccdef1c759bba6e989e15339f5e4afb	scope=H0183 @1484 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H0197	912	futam_tanu_nelkul	41:25	Ez 41:25	Ez 41:15	-	-	igen	eb31575465007dedb45db3852f464f16ad1fb160	scope=H0197 @912 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H0226	1180	pont	Jer 32:31	Jer 32:31	Jer 32:21	elter	sha256:91b9224b793c47a3	igen	b954f9893e5227463c30280ae119eee9fc172489	scope=H0226 @1180 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H0232	454	pont	2Kin 1:18	2Kir 1:18	2Kir 1:8	elter	sha256:b2e4a51d0136ac9b	igen	03c99ae119acab9866f6266722068c6460ff1fe8	scope=H0232 @454 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
@@ -150,8 +150,6 @@ H0929	692	pont_ketes	Job 18:3	Jób 18:3	Jób 18:2	elter	sha256:85e59ac0776b2402	
 H0935	1382	pont	Genesis 30:88	1Móz 30:88	1Móz 30:38	elter	sha256:9784127fd23caad7	igen	8ab539cf3305a83e6c3b1de856e3eb0b862c94e4	scope=H0935 @1382 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H0935	2943	pont_ketes	Lev 16:23	3Móz 16:23	3Móz 16:22	elter	sha256:72015fd18edb40b3	igen	8ab539cf3305a83e6c3b1de856e3eb0b862c94e4	scope=H0935 @2943 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H0935	10124	pont_ketes	1Sam 9:22	1Sám 9:22	1Sám 19:22	elter	sha256:56f904bf767312c5	igen	8ab539cf3305a83e6c3b1de856e3eb0b862c94e4	scope=H0935 @10124 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H0953	1219	futam	Gen 37:20	1Móz 37:20	1Móz 37:24	egyezik	sha256:eb9455ebfe7a25b8	igen	b2876ae5d855fdcfeb3ff0c2a311f9499d4641d5	scope=H0953 @1219 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H0953	1269	futam	37:28	1Móz 37:28	1Móz 37:24	egyezik	sha256:5a1b6529c81ff4b9	igen	b2876ae5d855fdcfeb3ff0c2a311f9499d4641d5	scope=H0953 @1269 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H0953	1545	pont	40:13	1Móz 40:13	1Móz 40:15	elter	sha256:442c3d124827bf9c	igen	b2876ae5d855fdcfeb3ff0c2a311f9499d4641d5	scope=H0953 @1545 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H0959	1167	pont	51:9	Zsolt 51:9	Zsolt 51:19	elter	sha256:0a24e9a0c3dfe127	igen	2ffed600bdf3df56e969d1222485e2a7014b4722	scope=H0959 @1167 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H0970	552	pont	50:3	Jer 50:3	Jer 50:30	elter	sha256:d866cf2653ef5dac	igen	0fdf541797ad13479a91ffc7a7e628b2cfee3e1c	scope=H0970 @552 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
@@ -239,7 +237,7 @@ H1419	3390	pont_ketes	Ezek 17:8	Ez 17:8	Ez 17:3	elter	sha256:7e2ecb35605d85c8	ig
 H1431	369	pont_ketes	Ruth 1:12	Ruth 1:12	Ruth 1:13	elter	sha256:e414005d97c3dd66	igen	9f09ae3870b25a9bb54bc68d7e956a6fab33f4e5	scope=H1431 @369 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H1431	1424	pont_ketes	Song 5:15	Én 5:15	Én 5:13	elter	sha256:0cbbb2a30db1357c	igen	9f09ae3870b25a9bb54bc68d7e956a6fab33f4e5	scope=H1431 @1424 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H1431	1965	futam	1Chr 22:8	1Krón 22:8	1Krón 22:5	egyezik	sha256:5970c752386153ce	igen	9f09ae3870b25a9bb54bc68d7e956a6fab33f4e5	scope=H1431 @1965 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H1433	79	futam	5:21	5Móz 5:21	5Móz 5:24	egyezik	sha256:8e91cab3c162b0f3	igen	038bff5f42d2e137b721152079862e1bf26870f2	scope=H1433 @79 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H1433	79	szamozas	5:21	5Móz 5:21	5Móz 5:24	egyezik	sha256:8e91cab3c162b0f3	igen	038bff5f42d2e137b721152079862e1bf26870f2	scope=H1433 @79 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H1438	1231	pont	Psa 7:5	Zsolt 7:5	Zsolt 75:11	elter	sha256:00ebab73ca57878b	igen	7be2cf595605bf0e9d92f0686012b943eb08eba6	scope=H1438 @1231 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H1444	505	pont	Num 2:24	4Móz 2:24	4Móz 22:24	elter	sha256:c8b34caa11ad65bc	igen	6acd926961d23cfd41621f3f1e0b11d5548ec4d9	scope=H1444 @505 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H1469	113	futam_tanu_nelkul	Gen 15:2	1Móz 15:2	1Móz 15:9	-	-	igen	ee3cc51aa6e44a5f281a4b6ac914c047d775fbf3	scope=H1469 @113 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
@@ -297,8 +295,6 @@ H1818	2948	pont	Psa 31:10	Zsolt 31:10	Zsolt 30:10	elter	sha256:458b4a77c441bfff	
 H1818	7619	pont	2:4	Jóel 2:4	Jóel 3:4	elter	sha256:265ece42c7697d6b	igen	b8a4d08b7c8be750d516e96dc6ea6ad1b3a5f6d3	scope=H1818 @7619 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H1826	391	pont_ketes	Job 31:34	Jób 31:34	Jób 31:14	elter	sha256:8c7af25db7facbda	igen	08594b5b8d25fd92c22f1e961eb6e38fd5be2b8f	scope=H1826 @391 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H1843	116	pont	37:6	Jób 37:6	Jób 37:16	elter	sha256:1ca0c6699cca4442	igen	99d547969d894c2ba16982745ec987dbb07a4992	scope=H1843 @116 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H1847	2084	futam	Hosea 4:1	Hós 4:1	Hós 4:6	egyezik	sha256:f69f66e1aa0c8f1e	igen	bc5dea1f0bc0f013bec20616ac6ac555d43f0b88	scope=H1847 @2084 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H1854	1184	futam	2Chr 34:4	2Krón 34:4	2Krón 34:7	egyezik	sha256:753bc2f2a3c9d710	igen	cc436bdff89e8aebed75b3c904c77fec1604db01	scope=H1854 @1184 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H1864	173	pont_ketes	40:27	Ez 40:27	Ez 21:2	elter	sha256:16251702ce10216a	igen	6aa2fff016cab6b0ff08d7b9eb4bcc07cd961800	scope=H1864 @173 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H1869	1596	futam	Psa 91:3	Zsolt 91:3	Zsolt 91:13	cel_idezve	-	igen	ee6456c5786f2180c11aab8188c910d4817c34a0	scope=H1869 @1596 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H1869	2511	pont	Jer 51:8	Jer 51:8	Jer 51:3	elter	sha256:10357aebf90e699c	igen	ee6456c5786f2180c11aab8188c910d4817c34a0	scope=H1869 @2511 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
@@ -316,7 +312,6 @@ H1870	9175	pont	22:1	Jer 22:1	Jer 22:21	elter	sha256:50d857312b991aa3	igen	d7871
 H1877	413	pont	Prov 21:25	Péld 21:25	Péld 27:25	elter	sha256:5925989e63207e92	igen	8170b3fa4de88c82da042a7625aae3c47ca12508	scope=H1877 @413 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H1908	720	pont_ketes	1Chr 1:47	1Krón 1:47	1Krón 1:50	elter	sha256:62215b77d9e26958	igen	7752e18942d2fdea123eb89b07520dd28e59f15a	scope=H1908 @720 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H1918	294	pont	Isa 41:9	Ézs 41:9	Ézs 41:19	elter	sha256:42bf7416147d9519	igen	505436d539313635cf4bb6af4b1461df953fbcc1	scope=H1918 @294 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H1926	1301	futam	Prov 31:25	Péld 31:25	Péld 31:10	egyezik	sha256:384b97c38edac852	igen	b6b385517149b1e623c8bf76315c75339d36f35f	scope=H1926 @1301 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H1931	7815	pont_ketes	41:26	1Móz 41:26	1Móz 41:25	elter	sha256:ad7f4690d60aa030	igen	a65783d114099b074d5aef1df50544506e304fdd	scope=H1931 @7815 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H1931	7967	pont_ketes	Num 13:32	4Móz 13:32	4Móz 13:22	elter	sha256:3e3608cc1c40783d	igen	a65783d114099b074d5aef1df50544506e304fdd	scope=H1931 @7967 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H1931	8718	pont_ketes	Deut 17:5	5Móz 17:5	5Móz 17:15	elter	sha256:d60a07a166ed5f5e	igen	a65783d114099b074d5aef1df50544506e304fdd	scope=H1931 @8718 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
@@ -389,7 +384,7 @@ H2181	284	pont	Genesis 38:34	1Móz 38:34	1Móz 38:24	elter	sha256:78690d2574257e
 H2184	195	pont	Num 14:38	4Móz 14:38	4Móz 14:33	elter	sha256:a458c2cb3e2e2dda	igen	d6b4fd37d116da776fcd00be59114e6101643eb8	scope=H2184 @195 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H2199	2580	pont_ketes	Judg 6:34	Bír 6:34	Bír 6:35	elter	sha256:e0ad277123242357	igen	c482d1bd9f6dc66860485d480310d739a47c504f	scope=H2199 @2580 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H2199	2678	pont_ketes	Judg 4:10	Bír 4:10	Bír 18:23	elter	sha256:16188653051fdb43	igen	c482d1bd9f6dc66860485d480310d739a47c504f	scope=H2199 @2678 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H2205	341	futam	Deut 5:20	5Móz 5:20	5Móz 5:23	egyezik	sha256:df73e7811e626ef9	igen	b897d59f3ce4ef21d66eb83ae41301c1708b598b	scope=H2205 @341 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H2205	341	szamozas	Deut 5:20	5Móz 5:20	5Móz 5:23	egyezik	sha256:df73e7811e626ef9	igen	b897d59f3ce4ef21d66eb83ae41301c1708b598b	scope=H2205 @341 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H2206	473	pont	Psalm 133:4	Zsolt 133:4	Zsolt 133:2	elter	sha256:c247c1db2f23f9af	igen	48eda458c27740dcb5e04d1f7710e5e9771039a9	scope=H2206 @473 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H2224	604	pont	Nahum 3:7	Náh 3:7	Náh 3:17	elter	sha256:14a01802102725b8	igen	e55281404435595eb896f45c0441f8fed4a6eeff	scope=H2224 @604 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H2230	340	pont_ketes	25:4	Ézs 25:4	Ézs 28:4	elter	sha256:3eec2d2b7c4c4b4e	igen	7b37a6bc37d599a102c1645b3683dd8f18faa180	scope=H2230 @340 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
@@ -420,11 +415,10 @@ H2398	6989	pont_ketes	Eccl 5:4	Préd 5:4	Préd 5:5	elter	sha256:f231c835629461eb
 H2403	7019	pont_ketes	5:12	3Móz 5:12	3Móz 5:6	elter	sha256:c43d36e212b5e450	igen	b273ed8f58c17b5ce95b9510404f1d62b956bf25	scope=H2403 @7019 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H2403	7387	pont_ketes	Num 8:8	4Móz 8:8	4Móz 8:3	elter	sha256:2910b826402d24e7	igen	b273ed8f58c17b5ce95b9510404f1d62b956bf25	scope=H2403 @7387 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H2403	8249	pont_ketes	16:8	3Móz 16:8	3Móz 19:8	elter	sha256:a951aa501d3e83e6	igen	b273ed8f58c17b5ce95b9510404f1d62b956bf25	scope=H2403 @8249 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H2416	394	futam	Deut 5:23	5Móz 5:23	5Móz 5:26	egyezik	sha256:5015eacea03a08f3	igen	3eba4dcb0c238cb4329ea5e7bb3a10244219fe15	scope=H2416 @394 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H2421	1263	futam	5:30	5Móz 5:30	5Móz 5:33	egyezik	sha256:dce99dc454f0b5fe	igen	d828e13a38b104af32681eb540a89356bffb0bcb	scope=H2421 @1263 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H2416	394	szamozas	Deut 5:23	5Móz 5:23	5Móz 5:26	egyezik	sha256:5015eacea03a08f3	igen	3eba4dcb0c238cb4329ea5e7bb3a10244219fe15	scope=H2416 @394 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H2421	1263	szamozas	5:30	5Móz 5:30	5Móz 5:33	egyezik	sha256:dce99dc454f0b5fe	igen	d828e13a38b104af32681eb540a89356bffb0bcb	scope=H2421 @1263 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H2426	286	pont_ketes	Psa 48:14	Zsolt 48:14	Zsolt 48:11	elter	sha256:c9ff537fa7747ff8	igen	442e385b43a4cccec64bfb9d878c74c09f22d92b	scope=H2426 @286 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H2428	1518	pont_ketes	Jer 48:15	Jer 48:15	Jer 48:14	elter	sha256:4b56a8839b06879a	igen	cd51b4294d86fc8d66163f4df0189245bf792de5	scope=H2428 @1518 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H2428	2374	futam	60:11	Ézs 60:11	Ézs 60:5	egyezik	sha256:e737e0262be08d5f	igen	cd51b4294d86fc8d66163f4df0189245bf792de5	scope=H2428 @2374 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H2428	3002	pont_ketes	Isa 36:1	Ézs 36:1	Ézs 36:2	elter	sha256:f8e0a3e56190e7e0	igen	cd51b4294d86fc8d66163f4df0189245bf792de5	scope=H2428 @3002 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H2436	845	pont_ketes	Isa 65:6	Ézs 65:6	Ézs 65:7	elter	sha256:c799fd8d3df254ad	igen	650840755c89308da7c6c0b13f3acb768dea796b	scope=H2436 @845 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H2441	1333	pont	20:18	Jób 20:18	Jób 20:13	elter	sha256:3e7b81cd0eb9c779	igen	2eb092a5256b5f21ff8d096c690aed856a74a1df	scope=H2441 @1333 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
@@ -1001,7 +995,7 @@ H5680	1229	pont	2:17	2Móz 2:17	2Móz 2:7	elter	sha256:6e2c6f01c50b6341	igen	0a7
 H5692	307	pont	Ezek 41:2	Ez 41:2	Ez 4:12	elter	sha256:621817022ba36905	igen	d4a346c037430199bae4f303a231a6d30cb278ba	scope=H5692 @307 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H5704	3021	pont	Genesis 32:35	1Móz 32:35	1Móz 32:25	elter	sha256:0d07ec4a59d743f3	igen	69f433a8bf6056295b7394ae0a2d9af3bc3edf14	scope=H5704 @3021 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H5704	8955	pont	2Chr 16:8	2Krón 16:8	2Krón 26:8	elter	sha256:ff17ccfe90422d57	igen	69f433a8bf6056295b7394ae0a2d9af3bc3edf14	scope=H5704 @8955 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H5707	1285	futam	Deut 5:17	5Móz 5:17	5Móz 5:20	egyezik	sha256:49f86148aad31157	igen	5af086789f3f982b649c6af7f67dbe1c8a70a36c	scope=H5707 @1285 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H5707	1285	szamozas	Deut 5:17	5Móz 5:17	5Móz 5:20	egyezik	sha256:49f86148aad31157	igen	5af086789f3f982b649c6af7f67dbe1c8a70a36c	scope=H5707 @1285 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H5717	174	pont_ketes	1Chr 4:36	1Krón 4:36	1Krón 9:12	elter	sha256:60a5a03baf83637e	igen	0d8287dfe7a370db0bb5232b85c95fbb5841adc1	scope=H5717 @174 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H5725	214	pont	2Chr 11:17	2Krón 11:17	2Krón 11:7	elter	sha256:e9be18ff9317f289	igen	e8cf00f27ecbdb92451781d70c51d85c7535e6ef	scope=H5725 @214 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H5737	1081	pont_ketes	Isa 40:25	Ézs 40:25	Ézs 40:26	elter	sha256:31248965c629947d	igen	7b44d3cadbd718175534a177aeefe3a04417cb8a	scope=H5737 @1081 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
@@ -1064,7 +1058,7 @@ H5973	2042	pont	2 Chron 16:19	2Krón 16:19	2Krón 16:9	elter	sha256:cb140f95f8a8
 H5973	12422	pont_ketes	Daniel 3:32	Dán 3:32	Dán 3:22	elter	sha256:0da243b658236fcb	igen	c38daa5378ad67a1f775d605abaadda39319906c	scope=H5973 @12422 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H5973	12518	pont_ketes	Dan 6:21	Dán 6:21	Dán 5:21	elter	sha256:e2b0d12881b8f33d	igen	c38daa5378ad67a1f775d605abaadda39319906c	scope=H5973 @12518 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H5975	2678	pont_ketes	, 21	2Móz 20:21	2Móz 20:18	elter	sha256:3180cbed2faf5af0	igen	df4e876aa52d3262fd099c8260f4354e6ca17edb	scope=H5975 @2678 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H5975	3840	futam	5:28	5Móz 5:28	5Móz 5:31	egyezik	sha256:f7e3ede04a99dac8	igen	df4e876aa52d3262fd099c8260f4354e6ca17edb	scope=H5975 @3840 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H5975	3840	szamozas	5:28	5Móz 5:28	5Móz 5:31	egyezik	sha256:f7e3ede04a99dac8	igen	df4e876aa52d3262fd099c8260f4354e6ca17edb	scope=H5975 @3840 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H5975	4867	pont	Dan 10:1	Dán 10:1	Dán 10:11	elter	sha256:1f265ca832db91b9	igen	df4e876aa52d3262fd099c8260f4354e6ca17edb	scope=H5975 @4867 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H5975	6459	futam	2Kin 8:1	2Kir 8:1	2Kir 8:9 | 2Kir 8:11	egyezik	sha256:272ca6a2b2008f0b	igen	df4e876aa52d3262fd099c8260f4354e6ca17edb	scope=H5975 @6459 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H6002	446	pont_ketes	28:18	1Sám 28:18	1Sám 14:28	elter	sha256:a4f9f52d98ef8fa5	igen	72265cc6c3189d0b2812fd37a59b4f6813dcc57b	scope=H6002 @446 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
@@ -1087,7 +1081,7 @@ H6113	1504	pont	12:5	Jób 12:5	Jób 12:15	elter	sha256:15d77f664b4bbc30	igen	92c
 H6113	1934	pont	2 Samuel 24:27	2Sám 24:27	2Sám 24:21	elter	sha256:8866fe12e592124f	igen	92c992f0f45dd56dbdbbdd13f46c04c8dc16b062	scope=H6113 @1934 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H6153	230	pont	12:16	2Móz 12:16	2Móz 12:6	elter	sha256:df46306f6ea5eb31	igen	522d4518668e1787b9dc487d00b7e44e4d00f523	scope=H6153 @230 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H6153	805	pont_ketes	59:15	Zsolt 59:15	Zsolt 59:1	elter	sha256:598579963cf17239	igen	522d4518668e1787b9dc487d00b7e44e4d00f523	scope=H6153 @805 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H6172	150	futam	Exod 20:23	2Móz 20:23	2Móz 20:26	egyezik	sha256:32990d424bad2930	igen	b963045ed66927922b88d70c7cb3230390a712e2	scope=H6172 @150 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H6172	150	szamozas	Exod 20:23	2Móz 20:23	2Móz 20:26	egyezik	sha256:32990d424bad2930	igen	b963045ed66927922b88d70c7cb3230390a712e2	scope=H6172 @150 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H6172	524	pont_ketes	20:26	2Móz 20:26	2Móz 20:23	elter	sha256:084a503a1f0921f9	igen	b963045ed66927922b88d70c7cb3230390a712e2	scope=H6172 @524 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H6175	358	pont	13:8	Péld 13:8	Péld 14:8	elter	sha256:0fd6b0cefc3490be	igen	ce2ffda7418c5f26d824b5709e0b7f664859f7c1	scope=H6175 @358 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H6186	1564	pont_ketes	12:36	1Krón 12:36	1Krón 12:33	elter	sha256:2f3625b5e60d5a11	igen	bd28f0e15b3b842dd4b29ec5f5a21d3a2d383002	scope=H6186 @1564 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
@@ -1273,7 +1267,7 @@ H7200	3204	pont	12:4	1Móz 12:4	1Móz 12:14	elter	sha256:0aeb181871f3b613	igen	5
 H7200	4736	pont_ketes	42:18	Ézs 42:18	Ézs 44:18	elter	sha256:e2b949a3fa8c93c1	igen	534b9bb795052c0ac2a7c6169179248cf9f15c47	scope=H7200 @4736 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H7200	10810	pont	Gen 12:17	1Móz 12:17	1Móz 12:7	elter	sha256:e2d723879f1deb3b	igen	534b9bb795052c0ac2a7c6169179248cf9f15c47	scope=H7200 @10810 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H7200	12228	pont	Deut 16:10	5Móz 16:10	5Móz 16:16	elter	sha256:5450db9a052343af	igen	534b9bb795052c0ac2a7c6169179248cf9f15c47	scope=H7200 @12228 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H7200	14181	futam	Deut 5:21	5Móz 5:21	5Móz 5:24	egyezik	sha256:8e91cab3c162b0f3	igen	534b9bb795052c0ac2a7c6169179248cf9f15c47	scope=H7200 @14181 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H7200	14181	szamozas	Deut 5:21	5Móz 5:21	5Móz 5:24	egyezik	sha256:8e91cab3c162b0f3	igen	534b9bb795052c0ac2a7c6169179248cf9f15c47	scope=H7200 @14181 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H7218	891	pont_ketes	40:16	1Móz 40:16	1Móz 3:16	elter	sha256:51f2825d595b55e2	igen	6ea2ac839bbdaa2f59b3f4100e1ca91c869606ef	scope=H7218 @891 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H7218	2635	pont_ketes	7:35	1Kir 7:35	1Kir 7:17	elter	sha256:5fe3cc39dae05bf9	igen	6ea2ac839bbdaa2f59b3f4100e1ca91c869606ef	scope=H7218 @2635 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H7227	971	pont	Genesis 30:48	1Móz 30:48	1Móz 30:43	elter	sha256:fd761c2aa3a73fca	igen	8b3a750ea92fa39f0d3c99202f31dc1b12bb4c0f	scope=H7227 @971 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
@@ -1326,7 +1320,7 @@ H7442	2197	pont_ketes	92:5	Zsolt 92:5	Zsolt 95:5	elter	sha256:606a80764bc1d193	i
 H7445	73	pont_ketes	Psa 100:2	Zsolt 100:2	Zsolt 100:3	elter	sha256:6e4ebf9827a3d36f	igen	fd4db4791b820d9d57a66016bab0c6c9acdb7ede	scope=H7445 @73 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H7451	3066	pont	15:8	Péld 15:8	Péld 15:3	elter	sha256:90d7f5da067eb988	igen	3021e0052a095bf0a580fde78c7f8509072fd427	scope=H7451 @3066 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H7451	3274	pont	1Chr 2:8	1Krón 2:8	1Krón 2:3	elter	sha256:28ef63bf7d34074d	igen	3021e0052a095bf0a580fde78c7f8509072fd427	scope=H7451 @3274 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H7453	159	futam_tanu_nelkul	Deut 5:17	5Móz 5:17	5Móz 5:20 | 5Móz 5:21	-	-	igen	480b9fe562cb3d7f453bb7feb3175c1a649d476d	scope=H7453 @159 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H7453	159	szamozas	Deut 5:17	5Móz 5:17	5Móz 5:20 | 5Móz 5:21	-	-	igen	480b9fe562cb3d7f453bb7feb3175c1a649d476d	scope=H7453 @159 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H7455	501	pont_ketes	Neh 2:3	Neh 2:3	Neh 2:2	elter	sha256:7724c23d8d94a59c	igen	507ab5084dc8bd6525a80f068acc89c81bc78498	scope=H7455 @501 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H7458	627	pont_ketes	Lam 5:10	JSir 5:10	JSir 5:9	elter	sha256:b9babdf8fdb4c889	igen	aa097196e1ed21a55fd444114e8dbee176943a87	scope=H7458 @627 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H7458	877	pont	Jer 32:9	Jer 32:9	Jer 38:9	elter	sha256:280623cc6bb6db1e	igen	aa097196e1ed21a55fd444114e8dbee176943a87	scope=H7458 @877 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23

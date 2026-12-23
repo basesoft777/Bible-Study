@@ -58,9 +58,11 @@ L12_OSZLOPOK = ['strong', 'poz', 'jel', 'mai_alak', 'javasolt_vaz', 'csere', 've
 VERSHIV_OSZLOPOK = ['strong', 'poz', 'jel', 'nyers', 'regi', 'uj', 'sefaria', 'sefaria_lenyomat', 'el', 'cella_hash',
                     'proveniencia']
 L12_SZAMITO = ('egy_csere', 'ket_csere', 'alak_biblia')
-L12_JELOLT = ('betoldas', 'csak_sefaria', 'slot_nelkul')
+L12_JELOLT = ('ketiv', 'betoldas', 'csak_sefaria', 'slot_nelkul')
 VERSHIV_SZAMITO = ('pont', 'futam')
-VERSHIV_JELOLT = ('pont_ketes', 'futam_tanu_nelkul')
+VERSHIV_JELOLT = ('pont_ketes', 'futam_tanu_nelkul', 'szamozas')
+# a Tízparancsolat eltérő versszámozása: ettől a verstől a +3-as „eltérés” nem hiba
+TIZPARANCSOLAT = {'5Móz 5': 17, '2Móz 20': 13}
 EL_ABLAK = 200
 
 V = functools.lru_cache(maxsize=None)(T.vaz)      # a Sefaria-szavak sokszor ismétlődnek
@@ -79,8 +81,11 @@ for _a, _b in K._L12_CSERE:
 # futam-kivágó az összetett (U+FB1D–FB4F) jelekkel együtt: a K._futam_* a sín-jelnél (U+FB2A…) elvágja a szót
 _FUTAM_KAR = re.compile('[\u0591-\u05f4\ufb1d-\ufb4f\\[\\]()\' \u200e\u200f]')
 _FUTAM_HEBER = re.compile('[\u0591-\u05f4\ufb1d-\ufb4f]')
-_FUTAM_UTAN = re.compile('^[ \u200e\u200f]*(?:,\\s*\\d+(?:-\\d+)?)*[ \u200e\u200f]*\\(\\s*'
-                         '((?:[\u0591-\u05f4\ufb1d-\ufb4f]+[ \u200e\u200f]*)+)')
+# felsorolás (`, 7`) átugrása nincs: az utána álló zárójel az utolsó tagé
+_FUTAM_UTAN = re.compile('^[ \u200e\u200f]*\\(\\s*((?:[\u0591-\u05f4\ufb1d-\ufb4f]+[ \u200e\u200f]*)+)')
+# `Kt` a szó mellett (közte legfeljebb 6 elválasztó): a ketív-alak, nem betűcsere
+_KT_UTANA = re.compile('^[ ,()\\[\\]\u200e\u200f]{1,6}Kt(?![A-Za-z])')
+_KT_ELOTTE = re.compile('(?<![A-Za-z])Kt[ ,()\\[\\]\u200e\u200f]{1,6}$')
 
 
 # ------------------------------------------------------------------ közös
@@ -209,6 +214,11 @@ def l12_jel(n, oszt, slot, hely, mai, csere):
     return 'slot_nelkul'
 
 
+def ketiv(cella, kezd, veg):
+    """A [kezd, veg) szó mellett `Kt` áll."""
+    return bool(_KT_UTANA.match(cella[veg:veg + 8]) or _KT_ELOTTE.search(cella[max(0, kezd - 9):kezd]))
+
+
 def l12_szocikk(cella, hivatkozasok, bejegyzesek, alakok, bib_formak):
     """Egy szócikk találatai. `hivatkozasok`: [(kezdet, vég, mt_vers, karoli_vers)] kezdet szerint rendezve;
     `bejegyzesek`: a Sefaria [(név, [HTML])]; `alakok(karoli_vers)` → halmaz | None; `bib_formak`: a teljes TAHOT vázai.
@@ -252,8 +262,9 @@ def l12_szocikk(cella, hivatkozasok, bejegyzesek, alakok, bib_formak):
         szomszedok = {y[2] for y in toks[max(0, i - 3):i] + toks[i + 1:i + 4]}
         ablak = slot_ablak(sorok, x, szomszedok)
         n, csere, hely = va[x]
-        ki.append({'poz': p0, 'mai_alak': sz, 'javasolt_vaz': x, 'csere': csere, 'vers': vers,
-                   'jel': l12_jel(n, oszt, ablak is not None, hely, w, csere), 'ablak': ablak})
+        jel = 'ketiv' if ketiv(cella, p0, e) else l12_jel(n, oszt, ablak is not None, hely, w, csere)
+        ki.append({'poz': p0, 'mai_alak': sz, 'javasolt_vaz': x, 'csere': csere, 'vers': vers, 'jel': jel,
+                   'ablak': ablak})
     return ki
 
 
@@ -323,10 +334,13 @@ def pont_szocikk(mi, linklistak, van):
 
 
 def futam_elol(t, poz):
-    """A `poz` ELŐTT közvetlenül álló héber futam (NFD), vagy None."""
+    """A `poz` ELŐTT közvetlenül álló héber futam (NFD), vagy None. Ha a hivatkozás előtt `)` áll, a zárójeles futam
+    az előtte álló hivatkozásé."""
     v = poz
     while v > 0 and t[v - 1] in ' \u200e\u200f':
         v -= 1
+    if t[v - 1:v] == ')':
+        return None
     k = v
     while k > 0 and _FUTAM_KAR.match(t[k - 1]):
         k -= 1
@@ -367,6 +381,13 @@ def futam_keres(futam_szavak, vers, strong_van, alakok, halmaz, hol):
     return itt
 
 
+def szamozas(vers, celok):
+    """A Tízparancsolat szakaszában a pontosan +3 versre álló cél számozási eltérés."""
+    fej, n = vers.rsplit(':', 1)
+    return (fej in TIZPARANCSOLAT and int(n) >= TIZPARANCSOLAT[fej]
+            and any(u == '%s:%d' % (fej, int(n) + 3) for u in celok))
+
+
 def futam_sefaria(allapot, cit, celok_mt, mt_vers):
     """`egyezik` (a Sefaria ugyanott ugyanazt a hibás helyet idézi), `cel_idezve` (a célverset idézi, a mait nem), `-`."""
     if allapot == 'egyezik':
@@ -398,7 +419,8 @@ def futam_szocikk(cella, ds, allapot, cit, van, alakok, halmaz, hol, mt_alak, ki
             sf = futam_sefaria(a, cit, celok_mt, d['mt_vers'])
             if sf == 'cel_idezve':
                 link = None
-            ki.append({'poz': p, 'jel': 'futam' if sf != '-' else 'futam_tanu_nelkul', 'nyers': d['nyers'],
+            jel = 'szamozas' if szamozas(v, celok) else 'futam' if sf != '-' else 'futam_tanu_nelkul'
+            ki.append({'poz': p, 'jel': jel, 'nyers': d['nyers'],
                        'regi': d['mt_vers'], 'celok': celok_mt, 'link': link, 'sefaria': sf,
                        'uj': ' | '.join(l[0] if len(l) == 1 else u for l, u in zip(mt, celok))})
             break

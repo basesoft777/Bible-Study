@@ -63,7 +63,7 @@ H0539	3520	slot_nelkul	חֵימִן	ימנ	-ח	Dán 6:24	-	igen	c7ab61f33cc6b4b4
 H0560	147	betoldas	אֲמֶ֫רֶר	אמר	-ר	Dán 7:1	sha256:bbbd1dc4ea9b0aa7	igen	03e8a42b6f14848196173176c4e08d87875c34fc	scope=H0560 @147 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H0576	420	egy_csere	חֲוֵית	הוית	ח>ה	Dán 4:1	sha256:74019a09ac23625c	igen	dcdbfbcf5cd9c61183f26bc2be74b8d423acb831	scope=H0576 @420 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H0576	427	egy_csere	שְׁלֵח	שלה	ח>ה	Dán 4:1	sha256:c764e1aec8df8888	igen	dcdbfbcf5cd9c61183f26bc2be74b8d423acb831	scope=H0576 @427 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H0581	416	egy_csere	אַרְכַּע	ארבע	כ>ב	Dán 7:17	sha256:4db67cad1a854461	igen	97d46ebf47c84cbcb9a07c5754c2760930c6845b	scope=H0581 @416 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H0581	416	ketiv	אַרְכַּע	ארבע	כ>ב	Dán 7:17	sha256:4db67cad1a854461	igen	97d46ebf47c84cbcb9a07c5754c2760930c6845b	scope=H0581 @416 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H0582	841	egy_csere	גֶּכֶר	גבר	כ>ב	Jób 4:17	sha256:1835e93900050b62	igen	2127a09bcaa10ee565b99d84d5b74974ee5389b9	scope=H0582 @841 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H0595	2347	egy_csere	אָנֹבִי	אנכי	ב>כ	1Móz 24:34	sha256:562d5a6db5cf3b46	igen	7281bdd3838018fb28b5fd7411284047d5ccf5c7	scope=H0595 @2347 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H0595	2410	egy_csere	אָנֹ֑בִי	אנכי	ב>כ	2Sám 1:8	sha256:ae12749c1022b9b5	igen	7281bdd3838018fb28b5fd7411284047d5ccf5c7	scope=H0595 @2410 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
@@ -110,7 +110,7 @@ H0935	1885	egy_csere	בוֺת	בית	ו>י	Bír 18:18	sha256:ab61e6bc06b353fc	ig
 H0935	9055	slot_nelkul	והבאותי	והבאתי	-ו	Jer 25:13	sha256:12cb8ad2f70ea304	igen	8ab539cf3305a83e6c3b1de856e3eb0b862c94e4	scope=H0935 @9055 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H0959	275	egy_csere	וַתִּכֶז	ותבז	כ>ב	2Sám 6:16	sha256:619195afce59b468	igen	2ffed600bdf3df56e969d1222485e2a7014b4722	scope=H0959 @275 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H0990	2462	slot_nelkul	נִמִּי	מי	-נ	-	sha256:cadf7f2370787211	igen	d18f88f12c054293c5d19bb8534e699245ce4790	scope=H0990 @2462 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H1004	13846	slot_nelkul	כְּלִיא	כלא	-י	-	-	igen	915e7e042c2b6ede2047122fc7ec86273c14c8ca	scope=H1004 @13846 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H1004	13846	ketiv	כְּלִיא	כלא	-י	-	-	igen	915e7e042c2b6ede2047122fc7ec86273c14c8ca	scope=H1004 @13846 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H1004	14151	slot_nelkul	בַּיְהֵתּ	בית	-ה	Dán 2:17	sha256:6154f565fee23388	igen	915e7e042c2b6ede2047122fc7ec86273c14c8ca	scope=H1004 @14151 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H1004	14338	egy_csere	גִּנְוַיָא	גנזיא	ו>ז	Ezsd 5:17	sha256:f1a725d074bef50f	igen	915e7e042c2b6ede2047122fc7ec86273c14c8ca	scope=H1004 @14338 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H1004	14401	slot_nelkul	מִלְכוּ	מלכ	-ו	Ezsd 6:1	-	igen	915e7e042c2b6ede2047122fc7ec86273c14c8ca	scope=H1004 @14401 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
@@ -257,7 +257,7 @@ H2111	661	slot_nelkul	זוּע	זע	-ו	-	sha256:c828353f68bf0349	igen	9bb31b460
 H2113	295	egy_csere	זְהָיִיתָ	והיית	ז>ו	5Móz 28:25	sha256:0d313e0207cf3685	igen	e8ff5cdaa6c3077429f31189881f1e921196e162	scope=H2113 @295 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H2130	14	slot_nelkul	זִיפִי	זיפ	-י	-	sha256:bff25cfe5f0750b5	igen	e7ab66ab8a8d56cdf819b1189a1396f9ca2a20e2	scope=H2130 @14 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H2132	2612	alak_biblia	טזּר	טור	ז>ו	-	sha256:2db19f11a5fb8a37	igen	920dc84210d478e05ce65c9546b4179644482d65	scope=H2132 @2612 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H2140	201	egy_csere	זַבַּי	זכי	ב>כ	Neh 3:20	sha256:c501088cc0be3eb4	igen	000ce409e62038639d8b5b199c82b8843293dcd1	scope=H2140 @201 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H2140	201	ketiv	זַבַּי	זכי	ב>כ	Neh 3:20	sha256:c501088cc0be3eb4	igen	000ce409e62038639d8b5b199c82b8843293dcd1	scope=H2140 @201 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H2142	795	egy_csere	וַיִּוְכְּרֶהָ	ויזכרה	ו>ז	1Sám 1:19	sha256:8083d92da464a70f	igen	180ad7b4097deef96ff7004e39a8090212c3260a	scope=H2142 @795 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H2142	1434	slot_nelkul	בְּזָכְרֵנִי	זכרני	-ב	-	sha256:5e3b0835f2e149c0	igen	180ad7b4097deef96ff7004e39a8090212c3260a	scope=H2142 @1434 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H2142	11354	slot_nelkul	זלא	ולא	ז>ו	-	-	igen	180ad7b4097deef96ff7004e39a8090212c3260a	scope=H2142 @11354 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
@@ -327,7 +327,7 @@ H2427	383	slot_nelkul	חִילָה	חיל	-ה	Jer 22:23	-	igen	0dc58474822f09eed
 H2428	3954	alak_biblia	צְכָא	צבא	כ>ב	-	sha256:49b2e24e42ebef21	igen	cd51b4294d86fc8d66163f4df0189245bf792de5	scope=H2428 @3954 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H2432	14	slot_nelkul	חִילֵן	חלנ	-י	-	-	igen	8cbb2c6104a81eed4e096975bb4325d9b4949dd4	scope=H2432 @14 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H2435	309	slot_nelkul	החיצונךְ	החיצונ	-כ	-	sha256:7019f56aa4aaaa35	igen	864c38e2d75c3437ac3e4477f92b38db984b1f15	scope=H2435 @309 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H2436	501	slot_nelkul	חוקף	חוק	-פ	-	-	igen	650840755c89308da7c6c0b13f3acb768dea796b	scope=H2436 @501 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H2436	501	ketiv	חוקף	חוק	-פ	-	-	igen	650840755c89308da7c6c0b13f3acb768dea796b	scope=H2436 @501 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H2436	770	slot_nelkul	טֵחֵק	חק	-ט	-	-	igen	650840755c89308da7c6c0b13f3acb768dea796b	scope=H2436 @770 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H2436	1275	egy_csere	שׁככת	שכבת	כ>ב	Mik 7:5	sha256:5b4e0e51f4bf67e3	igen	650840755c89308da7c6c0b13f3acb768dea796b	scope=H2436 @1275 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H2440	38	egy_csere	נז	גז	נ>ג	Zsolt 90:10	sha256:036ac4471c1d8656	igen	dfecaf161ecd908ee2c20deacf22da45badb4740	scope=H2440 @38 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
@@ -411,7 +411,7 @@ H3227	72	alak_biblia	הימיגי	הימיני	ג>נ	-	sha256:187c0083f6127ff7	i
 H3238	905	egy_csere	תּיֹנֶה	תונה	י>ו	2Móz 22:20	sha256:8fa67c85b7dc661b	igen	2842d25e3fa816567e6eec5b63b700788edfc609	scope=H3238 @905 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H3245	1618	egy_csere	הִיָּסְדָם	הוסדמ	י>ו	Zsolt 31:14	sha256:9bc0aceec3c02007	igen	c8aec9e5895fd82a4073353c72ee8ab2d650a3c9	scope=H3245 @1618 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H3256	782	ket_csere	הִיָסְרוּ	הוסרי	י>ו,ו>י	Jer 6:8	sha256:fbec8c83b276c662	igen	977bd12664ca3ca249a4365df26e706ee20775c5	scope=H3256 @782 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H3265	12	egy_csere	יָעוֺר	יעיר	ו>י	1Krón 20:5	sha256:64b8f31064ee2909	igen	dd16d0464a22a4032c5383d373e060a98523f32e	scope=H3265 @12 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H3265	12	ketiv	יָעוֺר	יעיר	ו>י	1Krón 20:5	sha256:64b8f31064ee2909	igen	dd16d0464a22a4032c5383d373e060a98523f32e	scope=H3265 @12 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H3276	561	egy_csere	הלבו	הלכו	ב>כ	Jer 2:8	sha256:6c484eba889d1da8	igen	928a69258239a28e96ce884d93597d5c7f72a149	scope=H3276 @561 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H3276	598	egy_csere	כבידו	כבודו	י>ו	Jer 2:11	sha256:21688d70ef1d1bfe	igen	928a69258239a28e96ce884d93597d5c7f72a149	scope=H3276 @598 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H3282	1775	egy_csere	בְּיַעַז	ביענ	ז>נ	Ez 13:10	sha256:c24e2eda077258ad	igen	64844f67ba3953206d8dc0865272b4df32ab5ce6	scope=H3282 @1775 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
@@ -437,15 +437,15 @@ H3541	1711	slot_nelkul	כֹּהכֹּ֗֗֗ה	ככה	-ה	-	sha256:a45d04808b1cca
 H3548	7714	egy_csere	ליחוה	ליהוה	ח>ה	2Krón 26:17	sha256:206ac3c3d0ea9f50	igen	7645e6b92e77b642a6eb877147cc01f044a08fbb	scope=H3548 @7714 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H3556	2094	alak_biblia	אֱלֹחִים	אלהימ	ח>ה	-	sha256:8bb1b6d21eff8260	igen	a6e5bf68a88ef7966d1e2ac947f59f992e92b988	scope=H3556 @2094 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H3559	2851	egy_csere	הָוָה	היה	ו>י	2Móz 34:2	sha256:7653649793c18fe9	igen	3c9f0cb7f589e54945fc1c2735435d61e42ff284	scope=H3559 @2851 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H3562	17	slot_nelkul	כּוֺנַנְיָ֫הוּ	כנניהו	-ו	2Krón 31:12	-	igen	ca36bc90b7a3ecfebda02b3153ef9d7eae6ff84a	scope=H3562 @17 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H3562	17	ketiv	כּוֺנַנְיָ֫הוּ	כנניהו	-ו	2Krón 31:12	-	igen	ca36bc90b7a3ecfebda02b3153ef9d7eae6ff84a	scope=H3562 @17 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H3562	216	slot_nelkul	כּוֺנַנְיָ֫הוּ	כנניהו	-ו	-	-	igen	ca36bc90b7a3ecfebda02b3153ef9d7eae6ff84a	scope=H3562 @216 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H3588	4158	betoldas	אֶפֶם	אמ	-פ	Ruth 2:21	sha256:f4f26ebd45df3b5a	igen	42c345ca7bc21d2cebf8853831f5d722ca74b827	scope=H3588 @4158 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H3591	344	egy_csere	בְּהֶרֶב	בחרב	ה>ח	1Sám 17:45	sha256:896aea2d4b641bac	igen	24398a6c10886b6ac7724c6a13aac07bc5bc8fc2	scope=H3591 @344 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H3605	11687	slot_nelkul	בָבֶכ	בכ	-ב	-	-	igen	1fa26f7b8782f15aa04293639b48166d62b1b008	scope=H3605 @11687 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H3605	12607	betoldas	חַכֹּל	כל	-ח	Józs 21:43	sha256:f6af5e462fa97e0e	igen	1fa26f7b8782f15aa04293639b48166d62b1b008	scope=H3605 @12607 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H3615	4342	ket_csere	יבלי	יכלו	ב>כ,י>ו	Jób 21:13	sha256:110bc3b82a63e9f5	igen	8862ef38fdb9b0e018e4519c4c0a17cf423d6d43	scope=H3615 @4342 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H3615	4342	ketiv	יבלי	יכלו	ב>כ,י>ו	Jób 21:13	sha256:110bc3b82a63e9f5	igen	8862ef38fdb9b0e018e4519c4c0a17cf423d6d43	scope=H3615 @4342 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H3618	205	csak_sefaria	כַּלּוֺתֵיהֶם	כלותיה	-מ	-	sha256:d2959fbafbad9414	igen	6a6ba03da1364fb5293327d17b6349708257b1f4	scope=H3618 @205 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H3622	14	alak_biblia	כלוהי	כלוהו	י>ו	-	sha256:51d6c9a1a98829e8	igen	a0da220a17bb2ab773f77693f3baf522ab31e13f	scope=H3622 @14 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H3622	14	ketiv	כלוהי	כלוהו	י>ו	-	sha256:51d6c9a1a98829e8	igen	a0da220a17bb2ab773f77693f3baf522ab31e13f	scope=H3622 @14 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H3627	4223	alak_biblia	רִכְכּוֺ	רכבו	כ>ב	-	sha256:c662acc995a7f7fe	igen	ef6aa08717935bf24e8900f652805bb866b5e358	scope=H3627 @4223 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H3629	1276	egy_csere	כֹּחֵן	בחנ	כ>ב	Zsolt 7:10	sha256:3e3b324a3b2f8db8	igen	2c08df91b7fe942cf2673f3ac56cc6efc8be19f2	scope=H3629 @1276 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H3639	1485	egy_csere	יְתוֺעֲבוֺתָם	ותועבותמ	י>ו	Ez 44:13	sha256:e9f19a61717a82a3	igen	4ae277251968aa385d70723a0c70247e3a3ef9f3	scope=H3639 @1485 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
@@ -469,7 +469,7 @@ H3820	7351	egy_csere	שׂישׂ	שוש	י>ו	JSir 5:15	sha256:e1b64e8f1753a1c1	ige
 H3824	6402	slot_nelkul	לִבְבָח	לבב	-ח	Dán 2:30	-	igen	d96f9a51c48205ae883c2c358630eb779501d657	scope=H3824 @6402 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H3847	4758	slot_nelkul	הַלְבִּ֫שׁוּ	הלבש	-ו	-	-	igen	e867f708d26f23e7ce4fd646af5b830e12e344f1	scope=H3847 @4758 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H3852	633	egy_csere	כָּעֵר	בער	כ>ב	Hós 7:6	sha256:13993e8d8a16df4c	igen	4d4002f7180524713b771cbcd458e2ea6a0edf6c	scope=H3852 @633 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H3878	2371	slot_nelkul	לְוָאֵי	לוי	-א	Ezsd 6:16	-	igen	6ef9447677ad45e52de912d4ef38967addbc97f4	scope=H3878 @2371 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H3878	2371	ketiv	לְוָאֵי	לוי	-א	Ezsd 6:16	-	igen	6ef9447677ad45e52de912d4ef38967addbc97f4	scope=H3878 @2371 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H3886	844	csak_sefaria	לוץ	לוע	צ>ע	-	-	igen	5e29a3924de01a1ba42dc28f11588142aab03ed5	scope=H3886 @844 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H3896	604	slot_nelkul	לחח	לחה	ח>ה	-	-	igen	9f7be777c1452223d65c81b9e8edfd8e9d7dbb5a	scope=H3896 @604 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H3896	792	slot_nelkul	לֵיחָה	לחה	-י	-	-	igen	9f7be777c1452223d65c81b9e8edfd8e9d7dbb5a	scope=H3896 @792 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
@@ -479,7 +479,7 @@ H3939	108	alak_biblia	לצנת	לענת	צ>ע	-	sha256:8ca037c5cd464b32	igen	bc5
 H3947	6682	egy_csere	עִוִּים	עזימ	ו>ז	1Móz 27:9	sha256:88cdbb5f1a6344f8	igen	0b0861408410a89a41a773562251c9f5b622085c	scope=H3947 @6682 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H3954	157	egy_csere	נִּזֵּי	גזי	נ>ג	Ámós 7:1	sha256:7b4d377c3cdf53da	igen	d7d90d4efa2471ec101d6da28395b3802162c992	scope=H3954 @157 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H3964	268	egy_csere	מח	מה	ח>ה	Dán 2:22	sha256:0043b14e44be9972	igen	34d61d959515f99c17e3aa158c6e88bbf387a1b3	scope=H3964 @268 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H3967	4846	slot_nelkul	מְאָיוֺת	מאות	-י	-	sha256:e56a9abc177faea3	igen	391868b71414f5db234dd604fd5bc0e94a438944	scope=H3967 @4846 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H3967	4846	ketiv	מְאָיוֺת	מאות	-י	-	sha256:e56a9abc177faea3	igen	391868b71414f5db234dd604fd5bc0e94a438944	scope=H3967 @4846 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H3967	5137	csak_sefaria	מָאתַ֫וִן	מאתנ	-ו	-	-	igen	391868b71414f5db234dd604fd5bc0e94a438944	scope=H3967 @5137 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H3968	96	betoldas	הַמֵּאָהב	המאה	-ב	Neh 3:1	sha256:47ab24740872f756	igen	b96b7b7244f632047069154e046baa484eb38d46	scope=H3968 @96 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H4009	105	egy_csere	מִבְטַהִי	מבטחי	ה>ח	Jób 31:24	sha256:1fe76af39c00c71f	igen	548599032b29f2c1b065bba36e16877ffd670782	scope=H4009 @105 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
@@ -487,7 +487,7 @@ H4058	1160	alak_biblia	וּמִדַּ	ימד	ו>י	-	sha256:d88e78bedb15b477	ige
 H4060	1458	slot_nelkul	ךמדֶּה	מדה	-כ	-	sha256:fc4ddfd8b742146e	igen	0dd6daf623d1c406a7e6bee32b33686836ac26c7	scope=H4060 @1458 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H4064	89	egy_csere	מַדְיֵה	מדוה	י>ו	5Móz 28:60	sha256:c990bd7d21f16b41	igen	cab4dc34a07da309fe7e36d80b38f6b051d49fb5	scope=H4064 @89 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H4069	545	slot_nelkul	הֲאִ֗֗֗ם	אמ	-ה	Jer 2:14	sha256:f041aea6cd263045	igen	584d5bfbc3d539fba239c599f3673814dc4e818c	scope=H4069 @545 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H4077	13	slot_nelkul	מדיא	מדי	-א	-	-	igen	5b4c07e8aecee699586c3efc61e4a3ab05cc38b8	scope=H4077 @13 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H4077	13	ketiv	מדיא	מדי	-א	-	-	igen	5b4c07e8aecee699586c3efc61e4a3ab05cc38b8	scope=H4077 @13 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H4100	12150	egy_csere	וֶּֿה	זה	ו>ז	Eszt 4:5	sha256:c816ec9a0c7ec45e	igen	d9a222d1fbea4df4ddd9cbaa7522a525d4a0d4dc	scope=H4100 @12150 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H4102	351	egy_csere	לְהִתְמַחְמֵהַּ	להתמהמה	ח>ה	2Móz 12:39	sha256:40e6c2a182acd220	igen	1fa5aca965ccc53e3334c63da9930948d60dd0f6	scope=H4102 @351 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H4116	2522	slot_nelkul	הַמְּהֵרָה	מהרה	-ה	-	sha256:1de482bc2860dbaa	igen	97747ea55c8c257a2402d786aa4860fa45529d36	scope=H4116 @2522 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
@@ -523,7 +523,7 @@ H4397	1798	slot_nelkul	ה֯א֠להים	אלהימ	-ה	1Móz 21:17	sha256:a743c9
 H4397	2360	egy_csere	הכרית	הברית	כ>ב	Mal 3:1	sha256:2e44b003c2a0028c	igen	09d8d8faaa533e6532fab5b95c4efbef4a19bb96	scope=H4397 @2360 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H4404	273	slot_nelkul	מלכן	מלבנ	כ>ב	Náh 3:14	-	igen	126f8c5c17ea6273d18e9e0cdb193cc78a3808ad	scope=H4404 @273 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H4406	297	egy_csere	כִדְבָח	כדבה	ח>ה	Dán 2:9	sha256:c72a0af44996d3a1	igen	4091f3d6efd08d246a40df8a63806e188eef83b1	scope=H4406 @297 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H4409	201	slot_nelkul	מלוכי	מליכו	ו>י,י>ו	Neh 12:14	-	igen	ff029af0c415d3d0bfb9f5137ad3f1c6c227efa1	scope=H4409 @201 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H4409	201	ketiv	מלוכי	מליכו	ו>י,י>ו	Neh 12:14	-	igen	ff029af0c415d3d0bfb9f5137ad3f1c6c227efa1	scope=H4409 @201 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H4421	108	egy_csere	מִלְהֶ֫מֶת	מלחמת	ה>ח	1Sám 13:22	sha256:04a8035fa4acce32	igen	fc585fd61d9702ad5f19a5ed495e13d2da8bbd81	scope=H4421 @108 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H4427	2302	betoldas	מַמְלִךְֻ	מלכ	-מ	Ez 17:16	sha256:e6ea910a90fd3a7e	igen	443af78c9f013e01424be96431f7d9c75168d73b	scope=H4427 @2302 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H4427	3474	slot_nelkul	מַלְכֵּן	מלכ	-נ	Neh 5:7	sha256:f117245980833aa3	igen	443af78c9f013e01424be96431f7d9c75168d73b	scope=H4427 @3474 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
@@ -640,7 +640,7 @@ H5104	1468	egy_csere	בוּשׁ	כוש	ב>כ	Sof 3:10	sha256:4ceb641b502b65cc	ige
 H5104	1549	betoldas	אַהֲלוא	אהוא	-ל	Ezsd 8:21	sha256:1416e80455b849c6	igen	09c03c8c706fe1d0c19ad5107ccad57f8454cad5	scope=H5104 @1549 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H5109	13	egy_csere	נוֺבָ֑י	ניבי	ו>י	Neh 10:20	sha256:56c8970fa56c1b41	igen	7bdd8bbf90b55c03667f5282ed5646eac06b06be	scope=H5109 @13 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H5110	555	betoldas	פָנ֫וּדִי	נודי	-פ	Zsolt 11:1	sha256:1d0d41e1ecea4660	igen	59ccc687ea238f693421b4641b9d87d0166c72fb	scope=H5110 @555 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H5121	251	csak_sefaria	נוות	נוית	ו>י	-	-	igen	de6864ea9b108b76dfefce080a69b264733fbc1c	scope=H5121 @251 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H5121	251	ketiv	נוות	נוית	ו>י	-	-	igen	de6864ea9b108b76dfefce080a69b264733fbc1c	scope=H5121 @251 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H5133	171	alak_biblia	הַגּ	הנ	ג>נ	-	sha256:383a0d0cefa9fcfe	igen	a9c89cf5ced874cdbf50369daf2366e6a48544dd	scope=H5133 @171 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H5137	1230	slot_nelkul	מְּנֵי	מנ	-י	3Móz 4:6	sha256:0f9943ebd60e95af	igen	3d0b64e9a56889298b38a8a04d87f2dbf18da273	scope=H5137 @1230 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H5148	689	egy_csere	בְּאֹרַה	בארח	ה>ח	Zsolt 27:11	sha256:fa2c6d6a6bacabf8	igen	28ac8f3e65ba6c2781f535e1557d2c3317e36c81	scope=H5148 @689 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
@@ -701,7 +701,7 @@ H5526	2308	csak_sefaria	סוּבָּה	סוכה	ב>כ	-	sha256:68899275924b1373	
 H5532	779	egy_csere	הִסְבַּ֑נְתָּה	הסכנתה	ב>כ	Zsolt 139:3	sha256:8669ab42db31ae70	igen	a6fc45314ec174ad9c78617612dedda2dee1fbc6	scope=H5532 @779 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H5542	131	egy_csere	חִגָּיוֺן	הגיונ	ח>ה	Zsolt 9:17	sha256:8f78c5808310b7fd	igen	7b4541a68ab84c15674fbc8429ec47547d5a5c57	scope=H5542 @131 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H5545	271	egy_csere	אֶסְלַה	אסלח	ה>ח	Jer 31:34	sha256:3a9eb0b87f750d96	igen	e476d049742659db9b35eabb52f99074923753bd	scope=H5545 @271 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H5545	306	csak_sefaria	אֶסְלוֺהַ	אסלוח	ה>ח	-	sha256:489699812950a669	igen	e476d049742659db9b35eabb52f99074923753bd	scope=H5545 @306 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H5545	306	ketiv	אֶסְלוֺהַ	אסלוח	ה>ח	-	sha256:489699812950a669	igen	e476d049742659db9b35eabb52f99074923753bd	scope=H5545 @306 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H5599	77	slot_nelkul	הָאָרֶץ	ארצ	-ה	Jób 14:19	sha256:78bc0fd31006ccc1	igen	864b0e69161bfa8d4ef7d1659818fd64fca8a327	scope=H5599 @77 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H5627	386	slot_nelkul	יסור	סור	-י	Jer 17:13	-	igen	313a629f7c5f3583647572149f5caa4c4ab0c627	scope=H5627 @386 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H5632	286	egy_csere	סָֽרְבֵי	סרכי	ב>כ	Dán 6:8	sha256:1ad6026b70148956	igen	ae6f858898a9023c38a40a2260193877bb968114	scope=H5632 @286 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
@@ -728,7 +728,7 @@ H5750	1263	egy_csere	מְזַכְּחִים	מזבחימ	כ>ב	1Kir 22:44	sha256
 H5750	1275	egy_csere	חעם	העמ	ח>ה	1Kir 22:44	sha256:b4ecf9ade9f14f87	igen	6be7764f454785faae495190a88a1e2c996a44c8	scope=H5750 @1275 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H5753	1194	slot_nelkul	עֲוָיָה	עוה	-י	-	sha256:762325547496e8ae	igen	7f71548e1b1d4f5d0899f5d6cd6d44a12bdd5040	scope=H5753 @1194 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H5759	266	slot_nelkul	עַוְלָא	עול	-א	-	sha256:ed47ac0f3b8c2525	igen	387b7c7241c2fe9aee442bf4b7cef6d8fa6ac782	scope=H5759 @266 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H5778	13	slot_nelkul	עוֺפַי	עיפי	ו>י	Jer 40:8	-	igen	4ed46815233525d6171a33d7f6bfccf6e04a0d82	scope=H5778 @13 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H5778	13	ketiv	עוֺפַי	עיפי	ו>י	Jer 40:8	-	igen	4ed46815233525d6171a33d7f6bfccf6e04a0d82	scope=H5778 @13 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H5787	76	egy_csere	עִיְרִים	עורימ	י>ו	2Sám 5:6	sha256:d9f517fe2024d74b	igen	b896a033f73471c6aaf216f11c5c2b8bf540c2b0	scope=H5787 @76 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H5800	1621	slot_nelkul	חַעַזְבוּ	עזבו	-ח	Ézs 10:3	-	igen	37a2381168e45faf2649c81881f29f5deb75b1f7	scope=H5800 @1621 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H5810	1025	egy_csere	עוּוָּה	עוזה	ו>ז	Zsolt 68:29	sha256:e968a0dd82e4fc12	igen	d531e31208c0db3eb97688f79daf882fabfc665b	scope=H5810 @1025 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
@@ -846,7 +846,7 @@ H6721	14	slot_nelkul	צִידוֺן	צידנ	-ו	1Móz 10:15	sha256:f08ec84cc35e
 H6726	966	egy_csere	יִשְׂרָזֵל	ישראל	ז>א	Zsolt 149:2	sha256:867f82ad541236b0	igen	ea63880a6e64a8601ff0dc75942feece28b761e2	scope=H6726 @966 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H6726	1347	slot_nelkul	נִּבְעָתָהּ	גבעתה	נ>ג	Ézs 31:4	-	igen	ea63880a6e64a8601ff0dc75942feece28b761e2	scope=H6726 @1347 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H6735	1091	slot_nelkul	צֵל	על	צ>ע	Dán 10:16	-	igen	1fa7fc493eebcd7a7c00299a462ed8f1a3b2f476	scope=H6735 @1091 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H6742	24	egy_csere	צלול	צליל	ו>י	Bír 7:13	sha256:4716df648145a76a	igen	bd68b55ed379be0a7775de0ffb9204297874a48c	scope=H6742 @24 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H6742	24	ketiv	צלול	צליל	ו>י	Bír 7:13	sha256:4716df648145a76a	igen	bd68b55ed379be0a7775de0ffb9204297874a48c	scope=H6742 @24 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H6743	1341	egy_csere	לִמְלוּבָה	למלוכה	ב>כ	Ez 16:13	sha256:b6717b5ddeafe993	igen	8ad84582faf19c30cd9f4593f8742eab79f503ed	scope=H6743 @1341 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H6775	434	betoldas	נִעצמָדִים	נצמדימ	-ע	4Móz 25:5	sha256:411fe11e200d914c	igen	b054c85ed455216ba538f22e18ec33a6267ba268	scope=H6775 @434 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H6800	283	csak_sefaria	צָנוּעַ	צניע	ו>י	-	sha256:da2a17d4c3885468	igen	c0eeb3b62a4ae9d8e8bca27f4d700c43fe6ff2da	scope=H6800 @283 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
@@ -883,7 +883,7 @@ H6912	2102	egy_csere	מְקַכֵּר	מקבר	כ>ב	Jer 14:16	sha256:dea0675732
 H6913	536	egy_csere	מִכֶּטֶן	מבטנ	כ>ב	Jób 10:19	sha256:42885c681bb0f18d	igen	9bdc09fd57ee985efd448d037caa6967fda9bb6a	scope=H6913 @536 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H6913	647	egy_csere	כַּקְּבָרִים	בקברימ	כ>ב	Ézs 65:4	sha256:2187b45fab761ad8	igen	9bdc09fd57ee985efd448d037caa6967fda9bb6a	scope=H6913 @647 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H6953	610	egy_csere	למעא	למצא	ע>צ	Préd 12:10	sha256:f6750b2a6715453b	igen	5ea5cd699e624a6046af5cbc6738e49431b0b1ce	scope=H6953 @610 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H6957	622	egy_csere	קיה	קוה	י>ו	Jer 31:39	sha256:edef11a4fa356046	igen	e52d0729b19f4ae7ab9ae12d2c7de010b1115ea3	scope=H6957 @622 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H6957	622	ketiv	קיה	קוה	י>ו	Jer 31:39	sha256:edef11a4fa356046	igen	e52d0729b19f4ae7ab9ae12d2c7de010b1115ea3	scope=H6957 @622 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H6958	905	slot_nelkul	וְקִיאוּ	קיאו	-ו	-	-	igen	d3c9c3489e26e6ca65fb5a95868b4d6eea33f1ad	scope=H6958 @905 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H6960	2150	alak_biblia	קזה	קוה	ז>ו	-	sha256:796634157a17271e	igen	d7ea47ae3de0f110c546ae89ee0885522cc929d1	scope=H6960 @2150 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H6962	13	alak_biblia	קוֺט	קיט	ו>י	-	sha256:fe142374797095e0	igen	1c02fca9377481f877b0c366b14181a762c5f035	scope=H6962 @13 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
@@ -968,7 +968,7 @@ H7264	319	alak_biblia	רְגַו	רגז	ו>ז	-	sha256:ead5ef8f19c3b296	igen	12e
 H7264	570	egy_csere	וַתִּרְגְּוִי	ותרגזי	ו>ז	Ez 16:43	sha256:0ee09d52d650e431	igen	12e2f19a81cee972d9045a6a9e81c95b3fff749b	scope=H7264 @570 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H7264	1409	alak_biblia	הָרַד	חרד	ה>ח	-	sha256:53453f1a562d34ac	igen	12e2f19a81cee972d9045a6a9e81c95b3fff749b	scope=H7264 @1409 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H7267	127	egy_csere	רָנְזֶךָ֑	רגזכ	נ>ג	Ézs 14:3	sha256:1879f534d1b59795	igen	33f27df37bcba709eceddd0626a12179de6005fe	scope=H7267 @127 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H7271	155	slot_nelkul	רגליה	רגלה	-י	Dán 7:7	sha256:058a087400a0d586	igen	fe13dee6ee67af3cac34e2cbf736713a59314dc1	scope=H7271 @155 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H7271	155	ketiv	רגליה	רגלה	-י	Dán 7:7	sha256:058a087400a0d586	igen	fe13dee6ee67af3cac34e2cbf736713a59314dc1	scope=H7271 @155 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H7272	495	egy_csere	רַנְלָ֑יִם	רגלימ	נ>ג	2Sám 4:4	sha256:2c9b5b3ceff8a32c	igen	c25e3dd6f0385ec49be01ba698b784c1037065d0	scope=H7272 @495 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H7272	796	egy_csere	נַּאֲוָה	גאוה	נ>ג	Zsolt 36:12	sha256:0bbf1277ebd38428	igen	c25e3dd6f0385ec49be01ba698b784c1037065d0	scope=H7272 @796 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H7280	561	alak_biblia	אֲרִיעֶנּוּ	אריצנו	ע>צ	-	sha256:6c26958563d5c5f3	igen	28335a331fbe7cf5f49e997abb5a320f6cf54fff	scope=H7280 @561 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
@@ -1054,7 +1054,7 @@ H7737	2383	egy_csere	רַנְלַי	רגלי	נ>ג	2Sám 22:34	sha256:a153009539
 H7737	2391	egy_csere	מְשַׁוֶּח	משוה	ח>ה	2Sám 22:34	sha256:6348f8a46ac68aed	igen	6306fc4ad07a597af3a4842497b9238d7c268056	scope=H7737 @2391 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H7737	2463	csak_sefaria	שַׁוִּי	שזי	ו>ז	-	sha256:e0fe8ed774e32419	igen	6306fc4ad07a597af3a4842497b9238d7c268056	scope=H7737 @2463 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H7737	2783	csak_sefaria	שַׁוִּי	שזי	ו>ז	-	sha256:e0fe8ed774e32419	igen	6306fc4ad07a597af3a4842497b9238d7c268056	scope=H7737 @2783 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H7737	2820	csak_sefaria	שְׁוִי	שזי	ו>ז	-	sha256:e0fe8ed774e32419	igen	6306fc4ad07a597af3a4842497b9238d7c268056	scope=H7737 @2820 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H7737	2820	ketiv	שְׁוִי	שזי	ו>ז	-	sha256:e0fe8ed774e32419	igen	6306fc4ad07a597af3a4842497b9238d7c268056	scope=H7737 @2820 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H7760	11724	egy_csere	לְבֻלְּכֶם	לכלכמ	ב>כ	1Sám 22:7	sha256:14b7617ebc1571c3	igen	e3389735c1b62df259ed0423367a01f03bd289a3	scope=H7760 @11724 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H7789	744	egy_csere	בְּנָמֵר	כנמר	ב>כ	Hós 13:7	sha256:c0bcfaeb9af02167	igen	d5a6ea036fcc01a69453c165f0eee40b9b151e6a	scope=H7789 @744 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H7791	52	slot_nelkul	שׁוּרָא	שור	-א	1Móz 49:22	sha256:1c405d654b27ef53	igen	8f9f12856e4be82748df7730b9cda8f747ff604e	scope=H7791 @52 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
@@ -1169,7 +1169,7 @@ H8416	1020	egy_csere	תַּכַּעְנָה	תבענה	כ>ב	Zsolt 119:171	sha25
 H8416	1267	egy_csere	הָדָשׁ	חדש	ה>ח	Ézs 42:10	sha256:fb6b885671a0aadd	igen	ab48a8c522b16181fe3651a2b5889af6fbe49dfc	scope=H8416 @1267 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H8416	2015	egy_csere	וּתְחִלָּה	ותהלה	ח>ה	2Krón 20:22	sha256:915e3e5f600947e9	igen	ab48a8c522b16181fe3651a2b5889af6fbe49dfc	scope=H8416 @2015 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H8420	121	slot_nelkul	תָּוֺוי	תוי	-ו	Jób 31:35	-	igen	1b64078272171659c5bb2cd6dede414cfe0236d0	scope=H8420 @121 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
-H8427	105	egy_csere	וַוְתָיו	ויתיו	ו>י	1Sám 21:14	sha256:dc2a38ef55b6dfc3	igen	c574d0cd39b057e2bb20d6d8c73863c70c7dbd00	scope=H8427 @105 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
+H8427	105	ketiv	וַוְתָיו	ויתיו	ו>י	1Sám 21:14	sha256:dc2a38ef55b6dfc3	igen	c574d0cd39b057e2bb20d6d8c73863c70c7dbd00	scope=H8427 @105 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H8446	1315	egy_csere	אַהֲרִי	אחרי	ה>ח	4Móz 15:39	sha256:e192b817fcaf1b43	igen	93cacbf87db9fe9f00f15d44e00e8d0099791a3b	scope=H8446 @1315 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H8451	1495	egy_csere	כֹּחֵן	כהנ	ח>ה	2Krón 15:3	sha256:cbcd58dcb922ce87	igen	9d59beff02c61f1d30851c4cd731abc7b0d08dba	scope=H8451 @1495 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23
 H8454	339	egy_csere	חגדיל	הגדיל	ח>ה	Ézs 28:29	sha256:e379e8685d71dda6	igen	8bc603a0e74f675eb07778047c8c957d83f54e8b	scope=H8454 @339 | forras=eszkozok/tanu/bdb_szabaly.py | ts=2026-12-23

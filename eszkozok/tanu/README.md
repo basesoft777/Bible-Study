@@ -50,11 +50,13 @@ Sefaria szövege helyett csak lenyomat áll bennük. Teszt: `teszt_bdb_szabaly.p
 
 - **L12:** a mai alak váza a Sefaria szócikkében sehol, a cserélt alak ugyanazon a helyen ott van (±3 szón belül közös
   szomszéd), a Biblia-oldal a közeli hivatkozásokból dől el. Számít: `egy_csere`, `ket_csere`, `alak_biblia`; jelölt:
-  `betoldas`, `csak_sefaria`, `slot_nelkul`.
+  `ketiv` (a szó mellett `Kt` áll), `betoldas`, `csak_sefaria`, `slot_nelkul`.
 - **VERSHIV:** `pont` (a Sefaria ugyanazon a ponton ugyanabban a könyvben más verset idéz, a Strong csak az újban áll);
   `futam` (a hivatkozás melletti héber futam a versben nem áll, a fejezet más versében igen, ±2 versen túl; két vagy több
   szónál egyetlen célvers, egy szónál csak a szócikk Strongjának alakjával és legfeljebb három célverssel; tanú: a Sefaria
-  ugyanazt a hibás helyet vagy a célverset idézi). Jelölt: `pont_ketes`, `futam_tanu_nelkul`. A `regi` MT-számozású (a
+  ugyanazt a hibás helyet vagy a célverset idézi). A zárójeles futam a felsorolás utolsó tagjáé; `)` utáni hivatkozásnak nincs
+  előtte álló futama. Jelölt: `pont_ketes`, `futam_tanu_nelkul`, `szamozas` (Tízparancsolat: 5Móz 5:17-től és 2Móz
+  20:13-tól a +3 versre álló cél számozási eltérés). A `regi` MT-számozású (a
   `bdb_vers_jelentes` `mt_vers`-e), az `uj` is az, ha a megfeleltetés egyértelmű. A más könyvet idéző helyek nem ide
   tartoznak (`BDB-KONYVFELOLDAS`); számuk a tábla fejlécében áll.
 
