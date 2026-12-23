@@ -722,3 +722,9 @@ naplok/kulso_atnezes/meres.py	kizart					szkript (kód), nem ítélettábla
 naplok/kulso_atnezes/meres_ellenorzott.tsv	kizart					generátorhiba-mechanizmus besorolás (kódelemzés), nem adatítélet
 naplok/plusz-adatblokk-felmeres-7125ca_dontesek.md	kizart					projekt- és szerkesztői döntések naplója, nem adatítélet
 naplok/THAYER_BELSO_meres/mintak.tsv	elszamolt	thayer_belso_minta	10			
+naplok/INDOK_ITELET/KAROLI_HALO.md	kizart					gépi javaslatlista a Károli-szó háló soraira (KI22.18), nem adatítélet; a sorsa kérdés a kapitánynak
+naplok/INDOK_ITELET/PROBA.md	kizart					elvetett próbák naplója, az ítéleteik a fájl szerint nem használhatók
+naplok/INDOK_ITELET/besorolas_eltetesek.jsonl	kizart					a KAROLI_HALO.md gépi besorolás-eltérései (javaslat), nem ítélet
+naplok/INDOK_ITELET/karoli_halo.py	kizart					generáló kód
+naplok/INDOK_ITELET/karoli_sorlista.jsonl	kizart					a KAROLI_HALO.md gépi sorlistája, nem ítélet
+naplok/INDOK_ITELET/teszt_karoli_halo.py	kizart					tesztkód
