@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Az adatjavítások védelme a CI-ben (F241): a beolvasztó tesztje és utómérése, a versmegfeleltetés-javítás és az
-elszámolás tesztje.
+"""Az adatjavítások védelme a CI-ben (F241): a beolvasztó tesztje és utómérése és a versmegfeleltetés-javítás tesztje.
+Az elszámolás tesztje (`eszkozok/elszamolas/teszt_elszamolas.py`) szándékosan nincs itt: minden új ítéletfájlnál és adatírásnál
+bukna; a KI23.5 előtt és a KI26.3-ban fut (a szerkesztő, 2026-12-23: „Igen, álljunk át”).
 
 Ami a fában megvan, lefut, és a hibája buktat. A mainen már meglévő védő tesztek és a beolvasztó kötelezők: hiányuk
 (törlés, átnevezés) bukás. Hiányozni csak a `FUGGO` listán név szerint álló, még be nem olvadt tétel és a beolvasztási
@@ -18,9 +19,8 @@ if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
 TESZTEK = ('eszkozok/beolvaszto/teszt_beolvaszto.py',
-           'eszkozok/teszt_versmegf_javitas.py',
-           'eszkozok/elszamolas/teszt_elszamolas.py')
-FUGGO = ('eszkozok/elszamolas/teszt_elszamolas.py',)        # még be nem olvadt: hiányozhat; beolvadás után innen törlendő
+           'eszkozok/teszt_versmegf_javitas.py')
+FUGGO = ()        # a TESZTEK még be nem olvadt elemei: hiányozhatnak; beolvadás után innen törlendők
 BEOLVASZTO = 'eszkozok/beolvaszto/beolvaszt.py'
 NAPLOK = 'naplok/BEOLVASZTAS/*/naplo.tsv'      # a `beolvaszt.szabvanyos_naplok` helye
 
