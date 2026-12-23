@@ -48,6 +48,8 @@ A hash a cella teljes szövegének SHA-1-e (UTF-8, normalizálás nélkül, 40 k
 - Érvényes hash mellett nem illő `regi` listahiba (hiba). Hash nélküli sor úgy viselkedik, mint eddig; a CLI egy sorban kiírja, hány ilyen jött.
 - A `--terv` módban a `cella_hash` elhagyható záró oszlop; ha a fájl bármely sora hordoz hash-t, minden sorban kell (a `nyitott` és `elvetve` sorokban is), a mappa feldolgozása előtti cellához mérve; az elavult ítélet hiba. Hash nélküli fájlra egy figyelmeztető sor jön.
 
+**Kulcsoszlopot átíró csere külön fájlba való.** Ha egy fájl átír egy oszlopot (pl. Strong-szám), és egy sorának kulcsa ezt az oszlopot használja úgy, hogy az átírás előtt vagy után az átírt sorra illik, az egész fájl megáll (hiba, a sorrendtől függetlenül); a `--terv` ugyanezt a teljes mappára nézi. Ez az átíró sor saját kulcsára is áll: az átíró sort olyan oszlopokkal kell megadni, amelyeket a csere nem ír (pl. `Strong-szám` átírásánál `Szótő`), külön fájl itt nem segít. Az átírás után a többi csere a mai kulccsal, külön fájlban adandó be. **Korlát:** az átírás előtt készült, külön beadott régi listát a gép nem ismeri fel, mert a `cella_hash` a cella szövegét igazolja, a sor azonosságát nem. Kulcsoszlopot író lánc után a korábban készült listák kulcsait újra kell készíteni.
+
 Javítható táblák: `adat/bdb_*`, `adat/thayer_*`, `adat/forditasok.tsv`, `adat/kulso/lxx_bridge.tsv`, `konkordancia/{SECE_,LSJ_,Karoli_,TAHOT,TAGNT,LXX_,Macula_}*.tsv`.
 
 ## Tanúk
@@ -56,11 +58,63 @@ Mező: tételek ` ;; ` jellel, egy tétel `NEV::hely::itelet::idezet`, az ítél
 
 Tanúság csak a `tanuk.tsv` `idezet_oszlopok` mezőjében felsorolt oszlop (metaadat nem): `név+` szóoszlop, a hely sorai összefűzve is kereshetők; `=név` csak teljes cellaegyezés (Strong-számok, kereszthivatkozás; az összetett `G2532+G1473` egy tagja is); jelölő nélkül egy cellán belül. Hiányzó megadott oszlop hiba. Az `LXX_PAROK`-nál csak a görög Strong tanúság: a héber Strong és a hely a TAHOT-ból készül. A Macula `karoli` oszlopa `;`-vel tagolt lista, minden tagja hely; a görög Strongja a javítósegéden át olvasódik (`eszkozok/lxx_strong_javitas.py`, F240 L1), ezért az ismert hibás címke nem tanú, és a javított sem (a javítás az LXX_OS-re támaszkodik, az LXX-tanútól nem független). Ha a javítótábla (`adat/lxx_strong_javitas.tsv`) a KI23.3-ban megszűnik, ez az olvasás is kikerül. A mappa típusú tanúnál a `hely` puszta `.json` fájlnév a tanúmappában. Hiányzó fájl vagy mappa: elutasítás.
 
-Okkódok: `tanu_nelkul`, `egytanus`, `nincs_szerkesztett`, `ellentmondo`, `tanu_ismeretlen`, `idezet_nincs_meg`, `alak_hibas`; az elavulás-őré `elavult`.
+**Közös héber szöveg (D62 6.).** A TAHOT és a Macula ugyanazt a héber szöveget tagolja, ezért a héber szavakra egy tanú. A `tanuk.tsv` `kozos_csalad` mezője (`heber_szoveg:Ragozott alak,Szótő`, ill. `heber_szoveg:szo,lemma`) mondja meg, mely oszlop a közös szöveg: ha az idézet ott (is) megtalálható, a tétel a közös családé. Két tétel akkor független, ha a jegyzékbeli és a közös családjuk is más. TAHOT héber szó + Macula héber szó: `egytanus`; TAHOT héber szó + Macula `gorog_strong`: kettő; ugyanannak a tanúnak két oszlopa: egy.
+
+Okkódok: `tanu_nelkul`, `egytanus`, `nincs_szerkesztett`, `ellentmondo`, `tanu_ismeretlen`, `idezet_nincs_meg`, `alak_hibas`; az elavulás-őré `elavult`; a mért tanúé lent.
+
+## A régi alak próbája (`regi_proba`)
+
+Új tartalmi cserénél kötelező záró oszlop (a `cella_hash` előtt): megnézte-e valaki, hogy a **régi** alak nem valódi-e. A tanúk csak az új alakot igazolják; a KI23.2-ben ezért 14 cserét vissza kellett vonni. Alakja: `<eredmény>::<hely; hely>::<keresés>`, pl. `hibas::Jób 31:30; Jób 31:28::gepi`; kézi ítéletnél a végén `::kezi: <ki> | <ÉÉÉÉ-HH-NN> | <miért>`.
+
+- Eredmény: `hibas`, `valos_hely` vagy `nem_eldontheto`. Beírni a `hibas` sort lehet, a `nem_eldontheto` sort csak megnevezett kézi ítélettel.
+- Helyek: a megnézett bibliai helyek, `;`-vel. Minden olyan hely ide való, ahol a régi alak valódi megfelelő lehet; a csere saját TAHOT- és Macula-tanúhelyét a gép maga hozzáveszi. Ha héber szó változik, minden megadott helynek létező igehelynek kell lennie; más forráshely csak nem héber változásnál állhat itt.
+- Keresés: `gepi`, vagy ahol géppel nem kereshető, `nem_keresheto: <miért>`. Ha héber szó változik, a `nem_keresheto` csak érvényes kézi ítélettel fogadható el.
+- Kézi ítélet: a név betűt tartalmaz, a dátum valós, 2026-01-01 utáni és nem jövőbeli nap, az indok legalább három különböző szó. A gép az alakot nézi, az ítélet helyességét nem.
+
+A kapu nem a `regi` mező szövegét keresi, hanem a cellából ténylegesen eltűnő héber szavakat: a régi és az új cellát szóhatárig kiterjesztve összeveti, tehát a részszó, a változatlan szomszéd szó és a latin környezet nem számít. Eltűntnek számít az a szó is, amely csak más helyre írva marad meg. Két körben keres (szótő, morféma vagy egész szó, pontozással):
+
+1. Görög szócikknél (a kulcsban `G…`) minden eltűnő szót a görög szó **összes** Macula-párjában, a lista helyeitől függetlenül. A Strong nélküli Macula-sor görög szavát az `LXX_OS` azonosítja. Találat: `regi_alak_valos`, a régi alak valódi megfelelő; kézi ítélettel sem írható át. Ha a görög alak több Strong-számé lehet, a találat csak `regi_proba_nem_eldontheto` (pl. Hós 14:6 κρίνον „liliom”, amely a G2919 alakja is lehetne).
+2. A megadott és a saját tanúhelyek teljes versében. Ha a régi alak ott a vers bármely szavában áll: `regi_proba_nem_eldontheto`; beírni `nem_eldontheto` eredménnyel és kézi ítélettel lehet. A több szavas, csupa héber `regi`-t egyben is keresi (mássalhangzóval, sorrendben); puszta átrendezésnél és beszúrásnál csak ez a szósor-keresés fut.
+
+További okkódok: `regi_proba_hianyzik`, `regi_proba_alak`, `regi_proba_nem_hibas`.
+
+- Nem kell az alaki sorhoz (vegyes listában `-`): azt a kapu a cella szövegéből maga számolja újra, a címke nem számít. Nem kell a `regi_listak.tsv`-ben név szerint, hash-sel felsorolt régi listák `csere` soraihoz sem; ez a felsorolás zárt: a három lista neve és hash-e a kódban is áll (`ZART_REGI_LISTAK`), és más sor hiba. A naplót, a visszajátszást és az utómérést a mező nem érinti; az új sor próbája a napló `indok` mezőjének végére kerül.
+- **Korlát:** amit a Macula nem párosít, azt a gép csak akkor látja, ha a lista a helyet megadja. A KI23.2 14 visszavont sorából kettőt fog meg magától: sece-00023 (G1588, Jób 37:11) és sece-00026 (G2048, Ez 36:2). A többi tizenkettő géppel nem fogható meg:
+  - a régi alak valódi vagy valószínű, de a Macula a héber szót nem párosítja a görög szóval: sece-00022 (G1410, Jer 5:4), sece-00024 (G1658, Jer 29:2), sece-00045 (G4128, Zsolt 10:4), sece-00050 (G4383, Jer 9:25, 25:23, 49:32); a sece-00046-nál (G4133, 5Móz 32:39) párosítja, de más szótővel (עִמָּד);
+  - a régi alak hibás, az új nem igazolt: sece-00060 (G0093), sece-00080 (G2309), sece-00091 (G3474);
+  - csak az indok volt téves, a csere változatlanul újra bement: sece-00038 (G3310), sece-00066 (G0877), sece-00073 (G1587), sece-00105 (G4745).
+- A KI23.2 száz élő sorából az 1. körben egy sem akad fenn. A 2. körben a saját tanúhelyükön (a lista helyeitől függetlenül) öt nem eldönthető, új beadásnál kézi ítélet kell hozzájuk: sece-00008, sece-00009, sece-00043, sece-00064, sece-00082.
+
+## Mért tanú (D62)
+
+A szerkesztő döntése (2026-12-22: „elég”; „ha 98% elér ez "smoke-visszakövetés" szerintem elfogadhatjuk atnúnak”): egy gépi visszakövető módszer tanú, ha a mért találati aránya legalább 98%. A módszerek jegyzéke a `mert_tanuk.tsv`; egy sor egy módszer egy hibafajtára. Tanútétel: `NÉV@98.7::hely::igazol::idézet`, ahol az arány a hibafajtán mért arány, egy tizedesre lefelé kerekítve (`fajta_helyes / fajta_osszes`), az idézet pedig a módszer soronkénti eredménytáblájában (`ut`) áll a `hely` alatt.
+
+A gép soronként ellenőrzi, és az első hibánál elutasít:
+
+| okkód | mikor |
+|---|---|
+| `mert_hatokor` | a csere táblája, mezője vagy `ok` mezője nem a jegyzéksor `tabla`, `mezo`, `hibafajta` értéke; magában elég tanúnál az is, ha a `hely` nem a javított sor kulcsa |
+| `mert_nincs_meres` | hiányzik az eredménytábla, a szkript, a mérési napló vagy bármelyik számpár, vagy a mérési naplóban a számpár nem áll szó szerint (`651/662`, szóköz nélkül) |
+| `mert_vak` | a vak minta 50 helynél kisebb, vagy 98% alatti |
+| `mert_arany_alacsony` | a teljes anyagon **vagy** a hibafajtán mért arány 98% alatti (`kuszob` = `-` sornál nem vizsgált) |
+| `mert_arany` | a tételben álló arány hiányzik vagy eltér |
+| `mert_jel` | a jegyzék `jel` szava (pl. `kikovetkeztetett`) hiányzik az `indok`-ból |
+
+A mért tanú gépi, nem szerkesztett, és alapból a két tanú egyike. **Magában csak ott elég**, ahol a jegyzéksor `magaban` mezője `igen`, és a `magaban_eleg` a szerkesztő döntésére hivatkozik (`<döntés> | <dátum> | „<szó szerint>”`; enélkül a jegyzék be sem töltődik); ilyen sor ma csak a BDB tábláján lehet: a BDB idézett verse (`BDB_VERS_*`, a BDB eldöntetlen helyein, küszöb nélkül) és a Sefaria BDB-szövege (`SEFARIA_BDB_*`, 98%). A Thayer kiesett igehelyeire nincs mért tanú: azok nyitva maradnak. Bármely tanú `cafol` ítélete a magában elég sort is kizárja.
+
+- Két 98% alatti módszer nem adódik össze. Az együttes egyezésük külön jegyzéksor, saját névvel és az egyező helyeken együtt mért számpárral.
+- A `BDB_VERS_*` a héber szöveg családjába tartozik (a TAHOT-tal és a Maculával együtt egy tanú), a `SEFARIA_BDB_*` a `SEFARIA_BDB`-ével azonosba.
+- A szórendnél két külön mérce áll: a 98% a D62-ből való, a vak minta 0 hibája a KI22.14 és a KI23.5 tervsorából (`adat/terv_taskok.tsv`). A gép csak a 98%-ot nézi (49/50-et átengedne); a 0 hibát a mérést beíró lánc és az ellenőre igazolja.
+- Az öt jegyzéksor mérés nélkül áll (`-`), ezért ma mind `mert_nincs_meres`-sel elutasít. A mérést a módszert használó lánc írja be, a repóban naplózott számokkal.
+- Az eredménytáblába csak az a hely kerülhet, amelyre a módszer szól (a `BDB_VERS_*`-nál az eldöntetlen helyek): azt, hogy egy hely eldöntetlen, a gép nem látja.
+- Bevezetett sor mérése nem módosítható, mert a rá hivatkozó naplósorok utómérése bukna: új mérés új névvel jön.
 
 ## Alaki osztály: csere tanú nélkül
 
-A szerkesztő döntése (2026-12-22: „mehet igy”): a géppel újraszámolható, tisztán alaki javítás tanú nélkül bemehet; tartalmi cseréhez továbbra is két tanú kell. A `tanuk` mező ilyenkor `ALAKI::<szabály>`, más tétel nem állhat mellette. A szabályok zárt listája az `alaki_szabalyok.py`: `nevalak`, `idezojel` (egy csere a teljes külső idézőjelpár), `zarojel_szokoz`. Hatókör: `adat/forditasok.tsv`, `szotar=Thayer`, `forditas_hu`.
+A szerkesztő döntése (2026-12-22: „mehet igy”): a géppel újraszámolható, tisztán alaki javítás tanú nélkül bemehet; tartalmi cseréhez továbbra is két tanú kell. A `tanuk` mező ilyenkor `ALAKI::<szabály>`, más tétel nem állhat mellette. A szabályok zárt listája az `alaki_szabalyok.py`, szabályonkénti hatókörrel (`HATOKOR`):
+
+- `adat/forditasok.tsv`, `szotar=Thayer`, `forditas_hu`: `nevalak`, `idezojel` (egy csere a teljes külső idézőjelpár), `zarojel_szokoz`, `et_torles` (az `[ET]` jel és az előtte álló egy szóköz törlése; D62 7.). Az `et_torles` cseréjének `regi` mezője pontosan ` [ET]`, az `uj` üres.
+- `adat/bdb_szakaszok.tsv`, `szoveg`: `geres_hely` (a héber futam első szava elé került ׳ a szó végére; D62 7.). A futam belsejében tilos: a „ד ׳בנה” sorban a jel a ד rövidítéséé. A csere pontosan egy szó (`׳בנה` → `בנה׳`). Az `adat/bdb_szakaszok.tsv` 9251 helyén, 5675 szakaszában lép; az `adat/bdb_forras_javitas.tsv` `heber_sorrend` / `jelolt_marad` soraiból 8947-ben, és ebből 8945-ben a javaslattal egyezik, a két H4984-sor kihagyásjele tér el (`scope=bdb_szakaszok.szoveg | forras=teszt_beolvaszto.py test_z3_geres_valodi_adat | ts=2026-12-22`).
 
 A beolvasztó a cella akkori szövegéből maga számolja újra a szabályt, és csak a helyre és bájtra azonos cserét engedi be; a visszajátszás és az utómérés ugyanezt minden alaki naplósoron megismétli. Okkódok: `alaki_ismeretlen`, `alaki_hatokor`, `alaki_nem_szabaly`.
 
@@ -72,9 +126,9 @@ Nem alaki, bár a lapgen ma szabályból végzi, ezért két tanút kér:
 
 A meglévő szabály nem módosítható, ha már napló hivatkozik rá, mert az utómérése bukna; új viselkedés új szabálynévvel kerül be. Azonos alaki csere később is beadható (a már átírt helyre a szabály nem ad szerkesztést). Tartalmi sor nem vonható vissza, amíg a cellában utána írt alaki sor él.
 
-A Thayer mai 3866 cseréjéből 2443 alaki (idézőjel 1798 jel, névalak 637, zárójel-szóköz 8), 1423 tartalmi (B78 708, árva „>” 342, héber szórend 316, kétséges névalak 53, héber betűs idézőjelpár 4 jel). A mai adaton, a tartalmi sorok nélkül 1541 alaki csere menne be 1153 szakaszban (az idézőjelpár itt egy csere).
+A Thayer mai 3866 cseréjéből 2443 alaki (idézőjel 1798 jel, névalak 637, zárójel-szóköz 8), 1423 tartalmi (B78 708, árva „>” 342, héber szórend 316, kétséges névalak 53, héber betűs idézőjelpár 4 jel). A mai adaton, a tartalmi sorok nélkül 1541 alaki csere menne be 1153 szakaszban (az idézőjelpár itt egy csere). Az `et_torles` ezen felül, külön mérve 403 csere 259 szakaszban (`scope=Thayer forditas_hu | forras=thayer_proba.py | ts=2026-12-22`); mind a 259 szakasz angol forrásában ugyanannyi `[ET]` áll.
 
-**A Thayer-lánc (KI23.4) előtt rendezendő:** az alaki cserék után 20 B78-sor `hibas_alak`-ja nem illeszkedik, és a lapgen ott megállna; 194 szakaszban megváltozna az olvasói glossza, mert a kiválasztó csak a „…” idézetet ismeri jelentésnek.
+**A Thayer-lánc (KI23.4) előtt rendezendő:** az alaki cserék után 20 B78-sor `hibas_alak`-ja nem illeszkedik, és a lapgen ott megállna; az `et_torles` után további 403 (ezek ma ugyanazt a jelet törlik, tehát vele együtt kerülnek ki); 194 szakaszban megváltozna az olvasói glossza, mert a kiválasztó csak a „…” idézetet ismeri jelentésnek.
 
 ## Napló
 
@@ -95,7 +149,7 @@ A megállás két esetben mást tanácsol:
 - Ha az ütköző idegen sorok a `HEAD`-ben még nem állnak, nincsenek commitolva: előbb commitolni kell őket (új láncnál más nem kell; ha a láncnak már van sora, a commit után a csere új láncnévvel adandó be, visszavonáshoz pedig előbb az idegen sor vonandó vissza).
 - Ha a saját lánc egy élő sora ugyanazon a cellán az idegen lánc `alap` commitjának naplójában nincs benne, a két lánc párhuzamosan (külön ágon) írta: egyik sem vonhatja vissza, a javítás új láncnévvel adandó be.
 
-Az idegen napló sorának kulcsa a mérő lánc állapotán oldódik fel; ha ott nem pontosan egy sorra illik (közben egy lánc kulcsoszlopot írt át), az idegen lánc saját visszajátszott állapota adja a sort.
+Az idegen napló sorának tábla-sorát mindig az idegen lánc saját visszajátszása adja: a kulcs abban az állapotban érvényes, amelyben a sor íródott. A „már be van írva” ítélet is erre a sorra szól, nem a kulcs szövegére; ha a táblát közben naplón kívül is módosították (pl. sor került bele), a sor helye nem megbízható, ezért ilyenkor a kulcs szövegének egyezése számít.
 
 ## Visszajátszás és utómérés
 

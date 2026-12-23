@@ -601,6 +601,25 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 
   A mérés folyamatban.
 
+### D66 — hatókörbővítés a KI23.13-nál és a KI23.2-nél (a kapitány, 2026-12-22)
+- **KI23.13** írható fájljai közé: `adat/bdb_vers_jelentes.tsv` (újragenerálás a javított versmegfeleltetéssel); `adat/hibaokok.tsv` és `naplok/K54_meres/VERSSZAM-MT-HIANY__2026-12-22.tsv` (a VERSSZAM-MT-HIANY sora és kötelező mérése); `adat/szamlalo_meresek.tsv` (a mérés sora); `eszkozok/teszt_szakasz_cimke_levezet.py` (egy várt érték); `eszkozok/tsk_kulcs.py` (docstring); `naplok/F241_KI23_13_jelentes.md` (jelentés).
+- **KI23.2** írható fájljai közé: `eszkozok/lapgen/tesztek/teszt_sece_javitas.py` és `eszkozok/teszt_folt_kapu.py` (a javítások az adatba kerülnek, a két teszt elvárt állapota változik; a védelem nem gyengülhet); `naplok/F241_KI23_2_jelentes.md` (jelentés). Mind a 107 SECE-sor beírható; a „13 sor nyitva” korábbi kapitányi utasítás keresési hibán alapult.
+- **KI23.5 és KI23.9** írható fájljai közé: `eszkozok/beolvaszto/mert_tanuk.tsv` (a mért tanúk jegyzéke, D62).
+
+### D67 — hatókörbővítés a KI22.17-nél és a KI23.2-nél (a kapitány, 2026-12-22)
+- **KI22.17** írható fájljai közé: `adat/SEMA.md`. A SEMA.md 2.105–2.106 bekezdését írhatja, csak a kész kódhoz igazítva, új szabály nélkül; a KI23.9 ezért utána jön (`fugg`).
+- **KI23.2** írható fájljai közé: `adat/sece_betucsere_itelet.tsv`, `adat/licencek.tsv` és `eszkozok/teszt_ki_sece_betucsere.py` (a visszaállított SECE-sorok ítéletei és a licenctábla hash-e).
+- **KI23.2** eredménye: a 107 sorból 100 csere él, 7 sor eredeti alakon, mert a tanúkapu a régi alak helyességét nem vizsgálta; ezért minden cserélő láncban kötelező a régi alak próbája. Kapitányi döntés, 2026-12-22.
+
+### D68 — a KI23.2 lezárása és a KI23.11 bővítése (a kapitány, 2026-12-23)
+- **KI23.2** írható fájljai közé: `naplok/MINOSEG_meres/vak_sece.tsv`; kész a #1440-nel (gyűjtőági PR, a mainre a gyűjtő-PR viszi).
+- **KI23.11** írható fájljai közé: `adat/sece_homonim_itelet.tsv` (az `adat/hibaokok.tsv` kimaradt: az E45 szerint ütközik a KI23.9-cel); függ a KI23.12-től is. A leírása a KI23.2 és a KI22.3 hagyatékával bővült: a G0246–H0758 és a G2549–H7451 homonim ítélete; a G2928 árva ítéletsora; a G2309, G3474, G4133 és G1658 nyitott eleme; a G0402 és a G2192 kihagyott jelöltje; 12 új héber elem שׁ/שׂ kódolásának igazítása a fájl többi részéhez. Kapitányi döntés, 2026-12-23.
+
+### D69 — a KI23.11 a KI23.9 elé, és a KI23.12 maradékai (a kapitány, 2026-12-23)
+- **Sorrend:** a KI23.11 megy a KI23.9 előtt, mert mindkettő az `adat/hibaokok.tsv`-t írja (`fugg`); ezzel a KI23.11 írható fájljai közé visszakerült.
+- **A KI23.12 két elfogadott maradéka:** kétszer álló szó fölös példányának törlését a kapu elutasítja; `cella_hash` nélkül kettős beírás lehetséges, ezért a hash minden listában kötelező.
+- **Külön PR-ra vár:** az `eszkozok/azonossag/foproba.py` `--beolvaszto` módja. Kapitányi döntés, 2026-12-23.
+
 ## Nyitott kérdések
 
 | azonosító | dátum | kérdező (ág) | kérdés (röviden; a teljes szöveg az ágon) | állapot | válasz |

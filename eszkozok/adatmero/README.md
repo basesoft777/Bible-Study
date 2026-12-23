@@ -48,6 +48,7 @@ Jelöltséma: `ok_id, jel, szotar, strong, szakasz, kulcs, alak, hely, allapot, 
 | `jelolt` | jelölt, nem hibaszám |
 | `nyitott` | név szerint nyitott tétel |
 | `nem_hiba` | ítélettábla vagy feloldó tábla lezárta |
+| `besorolt` | szabály sorolta be (F241 KI23.14, `THAYER-OCR`): a sor megmarad, a `tanu` a szabály nevével; a `jelolt` + `besorolt` a jelzések száma. Mért pontosság: `naplok/THAYER_BELSO_meres/SZABALY_naplo.md` |
 | `kivetel` | `adat/hibaok_kivetel.tsv` |
 
 Az összesítőben a `hibaok_szamlalo` jelöltlista nélküli okai `reszletezve=nem` (csak szám). A `pontcim` sorai mind

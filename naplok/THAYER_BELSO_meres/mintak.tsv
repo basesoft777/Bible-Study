@@ -1,0 +1,273 @@
+# F241 KI23.14: a kézzel ítélt véletlen minták (l. SZABALY_naplo.md). seed: 241; strong_nincs_tagnt: 2414, a szigorított csoportból.
+# proveniencia: scope=a THAYER-OCR jelzések mintái | forras=manual (claude-sonnet-5-6, a szakasz angol szövege, TAGNT-szúrópróba) | ts=2026-12-22
+minta	sorszam	strong	szakasz	hely	alak	itelet
+lxx_igazolt	1	G3803	sz3	Péld 6:5		helyes
+lxx_igazolt	2	G2962	sz3	Bír 19:12		helyes
+lxx_igazolt	3	G4121	sz4	4Móz 26:54		helyes
+lxx_igazolt	4	G0802	sz4	Jer 3:7		helyes
+lxx_igazolt	5	G2150	sz2	Péld 13:11		helyes
+lxx_igazolt	6	G5246	sz2	2Móz 18:26		helyes
+lxx_igazolt	7	G3850	sz5	Péld 1:6		helyes
+lxx_igazolt	8	G4556	sz2	2Móz 39:10		helyes
+lxx_igazolt	9	G3886	sz2	Jer 50:43		helyes
+lxx_igazolt	10	G0473	sz7	2Kir 22:17		helyes
+lxx_igazolt	11	G1559	sz3	Jóel 2:20		helyes
+lxx_igazolt	12	G3350	sz2	Abd 1:20		helyes
+lxx_igazolt	13	G3642	sz2	Péld 18:14		helyes
+lxx_igazolt	14	G4822	sz5	3Móz 10:11		helyes
+lxx_igazolt	15	G3004	sz5	2Móz 22:28		helyes
+lxx_igazolt	16	G4690	sz4	1Móz 13:15		helyes
+lxx_igazolt	17	G1155	sz2	Péld 19:17		helyes
+lxx_igazolt	18	G3560	sz2	Jób 4:3		helyes
+lxx_igazolt	19	G1653	sz2	Péld 21:26		helyes
+lxx_igazolt	20	G4592	sz6	Ézs 20:3		helyes
+lxx_igazolt	21	G1718	sz3	2Móz 33:13		helyes
+lxx_igazolt	22	G4037	sz2	1Móz 49:18		helyes
+lxx_igazolt	23	G2147	sz7	2Krón 15:4		helyes
+lxx_igazolt	24	G3939	sz4	2Móz 6:4		helyes
+lxx_igazolt	25	G1045	sz2	1Móz 49:19		helyes
+lxx_igazolt	26	G3598	sz5	2Krón 6:38		helyes
+lxx_igazolt	27	G4784	sz2	2Móz 23:1		helyes
+lxx_igazolt	28	G0040	sz4	2Móz 26:33		helyes
+lxx_igazolt	29	G1202	sz2	1Móz 39:20		helyes
+lxx_igazolt	30	G3844	sz11	4Móz 11:15		helyes
+zsoltar_szamozas	1	G4561	sz8	Zsolt 55:5		helyes
+zsoltar_szamozas	2	G1269	sz2	Zsolt 34:19		helyes
+zsoltar_szamozas	3	G2974	sz4	Zsolt 37:14		helyes
+zsoltar_szamozas	4	G1031	sz2	Zsolt 34:16		helyes
+zsoltar_szamozas	5	G2107	sz3	Zsolt 50:20		helyes
+zsoltar_szamozas	6	G5087	sz10	Zsolt 109:1		helyes
+zsoltar_szamozas	7	G5526	sz4	Zsolt 103:13		helyes
+zsoltar_szamozas	8	G4638	sz2	Zsolt 45:5		helyes
+zsoltar_szamozas	9	G1781	sz2	Zsolt 90:11		helyes
+zsoltar_szamozas	10	G5356	sz3	Zsolt 102:4		helyes
+zsoltar_szamozas	11	G2298	sz3	Zsolt 92:4		helyes
+zsoltar_szamozas	12	G2309	sz8	Zsolt 146:10		helyes
+zsoltar_szamozas	13	G2936	sz2	Zsolt 50:12		helyes
+zsoltar_szamozas	14	G1474	sz2	Zsolt 136:9		helyes
+zsoltar_szamozas	15	G5462	sz4	Zsolt 43:4		helyes
+zsoltar_szamozas	16	G0142	sz7	Zsolt 90:12		helyes
+zsoltar_szamozas	17	G1791	sz2	Zsolt 68:8		helyes
+zsoltar_szamozas	18	G5297	sz2	Zsolt 68:8		helyes
+zsoltar_szamozas	19	G2106	sz4	Zsolt 84:2		helyes
+zsoltar_szamozas	20	G4315	sz2	Zsolt 92:1		helyes
+zsoltar_szamozas	21	G4221	sz4	Zsolt 22:5		helyes
+zsoltar_szamozas	22	G4881	sz2	Zsolt 25:9		helyes
+zsoltar_szamozas	23	G2097	sz2	Zsolt 39:10		helyes
+zsoltar_szamozas	24	G4622	sz2	Zsolt 136:1		helyes
+zsoltar_szamozas	25	G2980	sz7	Zsolt 33:14		helyes
+zsoltar_szamozas	26	G1651	sz6	Zsolt 37:2		helyes
+zsoltar_szamozas	27	G0740	sz4	Zsolt 40:10		helyes
+zsoltar_szamozas	28	G5158	sz3	Zsolt 41:2		helyes
+zsoltar_szamozas	29	G5544	sz3	Zsolt 13:3		helyes
+zsoltar_szamozas	30	G1188	sz2	Zsolt 44:10		helyes
+strong_nincs_tagnt	1	G1399	sz5	Jel 1:1		helyes
+strong_nincs_tagnt	2	G2548	sz8	Ján 17:24		helyes
+strong_nincs_tagnt	3	G2547	sz3	Luk 11:53		helyes
+strong_nincs_tagnt	4	G0567	sz6	Mk 14:41		helyes
+strong_nincs_tagnt	5	G2504	sz3	ApCsel 22:19		helyes
+strong_nincs_tagnt	6	G0680	sz5	Mt 8:3		helyes
+strong_nincs_tagnt	7	G1400	sz6	Mt 18:23		helyes
+strong_nincs_tagnt	8	G3379	sz4	ApCsel 28:27		helyes
+strong_nincs_tagnt	9	G1400	sz4	1Tim 6:1		helyes
+strong_nincs_tagnt	10	G2547	sz3	ApCsel 20:15		helyes
+strong_nincs_tagnt	11	G2546	sz3	ApCsel 25:20		helyes
+strong_nincs_tagnt	12	G1683	sz2	Filem 1:13		helyes
+strong_nincs_tagnt	13	G5249	sz2	Mk 7:37		helyes
+strong_nincs_tagnt	14	G1400	sz4	Gal 3:28		helyes
+strong_nincs_tagnt	15	G1699	sz3	Ján 16:15		helyes
+strong_nincs_tagnt	16	G3765	sz2	Luk 15:19		helyes
+strong_nincs_tagnt	17	G1399	sz4	Kol 3:22		helyes
+strong_nincs_tagnt	18	G2548	sz8	Mk 16:13		helyes
+strong_nincs_tagnt	19	G4315	sz2	Mk 15:42		helyes
+strong_nincs_tagnt	20	G1699	sz3	Ján 7:16		helyes
+strong_nincs_tagnt	21	G1400	sz5	Róm 6:17		helyes
+strong_nincs_tagnt	22	G1699	sz3	Ján 14:24		helyes
+strong_nincs_tagnt	23	G1699	sz3	Róm 10:1		helyes
+strong_nincs_tagnt	24	G4572	sz2	2Tim 4:11		helyes
+strong_nincs_tagnt	25	G3379	sz4	Zsid 2:1		helyes
+strong_nincs_tagnt	26	G2543	sz2	Zsid 4:3		helyes
+strong_nincs_tagnt	27	G3379	sz4	Mt 7:6		helyes
+strong_nincs_tagnt	28	G4572	sz2	1Tim 4:7		helyes
+strong_nincs_tagnt	29	G0680	sz3	Luk 11:33		helyes
+strong_nincs_tagnt	30	G2504	sz4	1Thessz 3:5		helyes
+szomszed_vers	1	G3831	sz4	Zsid 12:22		valodi_verseltolodas
+szomszed_vers	2	G3004	sz16	Ján 10:35		veletlen_vagy_nem_eldontheto
+szomszed_vers	3	G4183	sz3	Róm 5:18		veletlen_vagy_nem_eldontheto
+szomszed_vers	4	G0846	sz16	Ján 3:34		veletlen_vagy_nem_eldontheto
+szomszed_vers	5	G2189	sz2	Ef 2:14		valodi_verseltolodas
+szomszed_vers	6	G3956	sz8	1Tim 1:16		veletlen_vagy_nem_eldontheto
+szomszed_vers	7	G4983	sz5	Róm 6:13		veletlen_vagy_nem_eldontheto
+szomszed_vers	8	G4074	sz2	Ján 21:18		veletlen_vagy_nem_eldontheto
+szomszed_vers	9	G0403	sz2	ApCsel 3:20		valodi_verseltolodas
+szomszed_vers	10	G1492	sz21	ApCsel 2:30		veletlen_vagy_nem_eldontheto
+szomszed_vers	11	G3531	sz2	Jel 2:14		veletlen_vagy_nem_eldontheto
+szomszed_vers	12	G3739	sz7	1Tim 3:15		veletlen_vagy_nem_eldontheto
+szomszed_vers	13	G3056	sz14	2Kor 1:19		veletlen_vagy_nem_eldontheto
+szomszed_vers	14	G5590	sz8	Luk 12:18		veletlen_vagy_nem_eldontheto
+szomszed_vers	15	G1161	sz5	Zsid 2:5		veletlen_vagy_nem_eldontheto
+szomszed_vers	16	G3624	sz8	Luk 10:6		veletlen_vagy_nem_eldontheto
+szomszed_vers	17	G1510	sz48	Róm 4:11		veletlen_vagy_nem_eldontheto
+szomszed_vers	18	G5083	sz5	1Ján 5:2		veletlen_vagy_nem_eldontheto
+szomszed_vers	19	G1510	sz101	Róm 3:9		veletlen_vagy_nem_eldontheto
+szomszed_vers	20	G4151	sz13	Ján 14:16		veletlen_vagy_nem_eldontheto
+szomszed_vers	21	G2147	sz7	Fil 2:7		valodi_verseltolodas
+szomszed_vers	22	G4100	sz5	Róm 14:1		veletlen_vagy_nem_eldontheto
+szomszed_vers	23	G1096	sz18	ApCsel 2:1		veletlen_vagy_nem_eldontheto
+szomszed_vers	24	G3666	sz3	Mk 4:31		veletlen_vagy_nem_eldontheto
+szomszed_vers	25	G5613	sz17	Ján 19:34		veletlen_vagy_nem_eldontheto
+szomszed_vers	26	G0080	sz4	ApCsel 17:15		veletlen_vagy_nem_eldontheto
+szomszed_vers	27	G1161	sz8	Mk 14:2		veletlen_vagy_nem_eldontheto
+szomszed_vers	28	G3933	sz3	1Kor 7:33		veletlen_vagy_nem_eldontheto
+szomszed_vers	29	G3588	sz17	Luk 2:32		veletlen_vagy_nem_eldontheto
+szomszed_vers	30	G1492	sz21	Mt 26:72		veletlen_vagy_nem_eldontheto
+maradek/usz_hiv_szo_nincs	1	G5100	sz8	Róm 8:24		nem_hiba
+maradek/usz_hiv_szo_nincs	2	G1081	sz2	Mt 26:29		nem_hiba
+maradek/usz_hiv_szo_nincs	3	G3063	sz2	Jel 11:13		nem_hiba
+maradek/usz_hiv_szo_nincs	4	G0500	sz2	2Thessz 2:3		nem_hiba
+maradek/usz_hiv_szo_nincs	5	G2055	sz2	Luk 15:29		nem_hiba
+maradek/usz_hiv_szo_nincs	6	G5272	sz5	Jak 5:12		nem_hiba
+maradek/usz_hiv_szo_nincs	7	G1492	sz21	Ján 19:10		nem_hiba
+maradek/usz_hiv_szo_nincs	8	G2227	sz4	1Tim 6:18		valodi_hiba
+maradek/usz_hiv_szo_nincs	9	G2309	sz8	Fil 1:13		nem_hiba
+maradek/usz_hiv_szo_nincs	10	G3063	sz2	Jel 20:5		nem_hiba
+maradek/usz_hiv_szo_nincs	11	G1439	sz4	Jel 2:20		nem_hiba
+maradek/usz_hiv_szo_nincs	12	G0039	sz6	Luk 4:34		nem_hiba
+maradek/usz_hiv_szo_nincs	13	G1492	sz25	Mt 7:11		nem_hiba
+maradek/usz_hiv_szo_nincs	14	G2018	sz3	ApCsel 25:18		nem_hiba
+maradek/usz_hiv_szo_nincs	15	G4747	sz6	Gal 5:1		nem_hiba
+maradek/usz_hiv_szo_nincs	16	G4559	sz3	Róm 7:14		nem_hiba
+maradek/usz_hiv_szo_nincs	17	G1925	sz3	Luk 24:40		nem_hiba
+maradek/usz_hiv_szo_nincs	18	G5100	sz9	1Thessz 4:9		nem_hiba
+maradek/usz_hiv_szo_nincs	19	G3065	sz2	ApCsel 20:5		nem_hiba
+maradek/usz_hiv_szo_nincs	20	G1492	sz21	Róm 2:2		nem_hiba
+maradek/usz_hiv_szo_nincs	21	G0312	sz2	Mk 5:14		nem_hiba
+maradek/usz_hiv_szo_nincs	22	G0966	sz7	Ján 5:2		nem_hiba
+maradek/usz_hiv_szo_nincs	23	G1492	sz21	Mt 25:13		nem_hiba
+maradek/usz_hiv_szo_nincs	24	G1415	sz7	Róm 14:4		nem_hiba
+maradek/usz_hiv_szo_nincs	25	G1492	sz20	1Kor 7:16		nem_hiba
+maradek/usz_hiv_szo_nincs	26	G3063	sz2	1Kor 11:34		nem_hiba
+maradek/usz_hiv_szo_nincs	27	G1510	sz41	Róm 9:16		nem_hiba
+maradek/usz_hiv_szo_nincs	28	G3004	sz30	Róm 14:9		valodi_hiba
+maradek/usz_hiv_szo_nincs	29	G2064	sz7	Mk 9:7		nem_hiba
+maradek/usz_hiv_szo_nincs	30	G0080	sz3	Mt 1:25		nem_hiba
+maradek/nem_usz_hiv	1	G4697	sz2	5Móz 13:8		nem_hiba
+maradek/nem_usz_hiv	2	G0902	sz2	3Móz 23:40		nem_hiba
+maradek/nem_usz_hiv	3	G2896	sz3	1Móz 4:10		nem_hiba
+maradek/nem_usz_hiv	4	G0586	sz5	5Móz 14:21		nem_hiba
+maradek/nem_usz_hiv	5	G2030	sz3	Eszt 5:1		nem_hiba
+maradek/nem_usz_hiv	6	G5545	sz2	1Sám 16:3		nem_hiba
+maradek/nem_usz_hiv	7	G4906	sz4	1Móz 43:31		nem_hiba
+maradek/nem_usz_hiv	8	G1400	sz5	Zsolt 89:4		nem_hiba
+maradek/nem_usz_hiv	9	G2193	sz20	Eszt 5:6		nem_hiba
+maradek/nem_usz_hiv	10	G2255	sz2	2Móz 25:16		nem_hiba
+maradek/nem_usz_hiv	11	G2889	sz5	Péld 17:6		nem_hiba
+maradek/nem_usz_hiv	12	G1141	sz2	Zsolt 90:6		nem_hiba
+maradek/nem_usz_hiv	13	G0040	sz6	Dán 7:2		valodi_hiba
+maradek/nem_usz_hiv	14	G1412	sz2	Zsolt 64:4		nem_hiba
+maradek/nem_usz_hiv	15	G1996	sz4	Zak 12:1		valodi_hiba
+maradek/nem_usz_hiv	16	G4547	sz2	Józs 5:15		nem_hiba
+maradek/nem_usz_hiv	17	G4523	sz2	1Kir 1:32		nem_hiba
+maradek/nem_usz_hiv	18	G5399	sz4	3Móz 26:1		valodi_hiba
+maradek/nem_usz_hiv	19	G1936	sz2	4Móz 27:18		nem_hiba
+maradek/nem_usz_hiv	20	G4698	sz4	Zsolt 24:6		nem_hiba
+maradek/nem_usz_hiv	21	G2920	sz8	Dán 7:10		nem_hiba
+maradek/nem_usz_hiv	22	G1399	sz5	Zsolt 89:4		nem_hiba
+maradek/nem_usz_hiv	23	G0487	sz2	Zsolt 48:9		nem_hiba
+maradek/nem_usz_hiv	24	G5547	sz2	Zsolt 18:6		valodi_hiba
+maradek/nem_usz_hiv	25	G0896	sz2	Hós 2:8		nem_hiba
+maradek/nem_usz_hiv	26	G1294	sz3	Péld 10:10		nem_hiba
+maradek/nem_usz_hiv	27	G1096	sz5	Préd 7:11		nem_hiba
+maradek/nem_usz_hiv	28	G1286	sz2	Jób 4:14		nem_hiba
+maradek/nem_usz_hiv	29	G2899	sz2	4Móz 15:37		nem_hiba
+maradek/nem_usz_hiv	30	G1453	sz14	5Móz 16:22		nem_hiba
+gorog_ismeretlen	1	G4966	sz4		Αφραιμ	nem_hiba
+gorog_ismeretlen	2	G3971	sz2		πατροως	nem_hiba
+gorog_ismeretlen	3	G5481	sz2		χαρακτηρος	nem_hiba
+gorog_ismeretlen	4	G0829	sz2		ἀυθαδες	nem_hiba
+gorog_ismeretlen	5	G2464	sz2		ἰσαγγελον	nem_hiba
+gorog_ismeretlen	6	G5057	sz2		δεκατωνης	nem_hiba
+gorog_ismeretlen	7	G5135	sz2		τραυματισας	nem_hiba
+gorog_ismeretlen	8	G0529	sz2		ἀπαντεως	valodi_hiba
+gorog_ismeretlen	9	G1647	sz2		ἐλαχιστερα	valodi_hiba
+gorog_ismeretlen	10	G4419	sz4		ἐξικνουμενης	nem_hiba
+gorog_ismeretlen	11	G4809	sz2		συκομωρεα	nem_hiba
+gorog_ismeretlen	12	G4085	sz2		πεπιεσμενος	nem_hiba
+gorog_ismeretlen	13	G1258	sz4		ὀνομαατων	valodi_hiba
+gorog_ismeretlen	14	G4686	sz4		κωρτις	nem_hiba
+gorog_ismeretlen	15	G1786	sz2		ἐντοπιον	nem_hiba
+gorog_ismeretlen	16	G1834	sz2		ἐξηγουμην	nem_hiba
+gorog_ismeretlen	17	G5368	sz5		ἀγαπωη	nem_hiba
+gorog_ismeretlen	18	G2443	sz18		ἐκβατικως	nem_hiba
+gorog_ismeretlen	19	G5245	sz2		ὑπερνίκω	nem_hiba
+gorog_ismeretlen	20	G1083	sz2		γεννησεως	nem_hiba
+gorog_ismeretlen	21	G4776	sz2		συνεκαθισα	nem_hiba
+gorog_ismeretlen	22	G0129	sz9		έ᾿κχειν	valodi_hiba
+gorog_ismeretlen	23	G1275	sz5		διαπαραλαμβάνω	nem_hiba
+gorog_ismeretlen	24	G5041	sz2		τεκνογόνω	nem_hiba
+gorog_ismeretlen	25	G4603	sz2		σιδηρεους	nem_hiba
+gorog_ismeretlen	26	G1632	sz3		έ᾿κχειν	valodi_hiba
+gorog_ismeretlen	27	G3795	sz2		ὀψαριου	nem_hiba
+gorog_ismeretlen	28	G3686	sz4		φανερουν	nem_hiba
+gorog_ismeretlen	29	G4265	sz2		προβλεψαμενος	nem_hiba
+gorog_ismeretlen	30	G1581	sz2		ἐκκόπτομαι	nem_hiba
+kieso_elem	1	G5359	sz2		, ,	valodi_hiba
+kieso_elem	2	G1135	sz3		()	valodi_hiba
+kieso_elem	3	G3747	sz2		cf.,	valodi_hiba
+kieso_elem	4	G0746	sz5		()	valodi_hiba
+kieso_elem	5	G2455	sz8		,;	valodi_hiba
+kieso_elem	6	G5480	sz3		( )	valodi_hiba
+kieso_elem	7	G1722	sz27		, ;	valodi_hiba
+kieso_elem	8	G2744	sz2		, ;	valodi_hiba
+kieso_elem	9	G2802	sz4		( )	valodi_hiba
+kieso_elem	10	G3739	sz12		()	valodi_hiba
+kieso_elem	11	G1510	sz8		, ;	valodi_hiba
+kieso_elem	12	G0129	sz11		cf. )	valodi_hiba
+kieso_elem	13	G1854	sz7		()	valodi_hiba
+kieso_elem	14	G2453	sz4		,;	valodi_hiba
+kieso_elem	15	G5089	sz2		cf.,	valodi_hiba
+kieso_elem	16	G5037	sz5		,;	valodi_hiba
+kieso_elem	17	G2392	sz2		( )	valodi_hiba
+kieso_elem	18	G5376	sz4		()	valodi_hiba
+kieso_elem	19	G3753	sz3		, ;	valodi_hiba
+kieso_elem	20	G1654	sz3		( )	valodi_hiba
+kieso_elem	21	G0575	sz21		( )	valodi_hiba
+kieso_elem	22	G1097	sz10		()	valodi_hiba
+kieso_elem	23	G1520	sz4		()	valodi_hiba
+kieso_elem	24	G1484	sz6		, ;	valodi_hiba
+kieso_elem	25	G1516	sz3		( )	valodi_hiba
+kieso_elem	26	G3748	sz3		, ;	valodi_hiba
+kieso_elem	27	G1996	sz5		()	valodi_hiba
+kieso_elem	28	G3666	sz4		, ;	valodi_hiba
+kieso_elem	29	G2462	sz2		,;	valodi_hiba
+kieso_elem	30	G0294	sz2		()	valodi_hiba
+zarojel_paratlan	1	G4956	sz2	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	2	G0333	sz2	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	3	G2828	sz2	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	4	G0186	sz2	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	5	G1507	sz2	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	6	G5064	sz4	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	7	G1103	sz2	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	8	G1622	sz4	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	9	G1722	sz27	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	10	G2795	sz4	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	11	G0846	sz23	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	12	G0037	sz2	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	13	G1128	sz2	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	14	G1492	sz21	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	15	G4862	sz23	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	16	G4788	sz3	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	17	G5501	sz2	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	18	G1487	sz11	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	19	G4975	sz2	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	20	G2909	sz2	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	21	G1097	sz10	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	22	G0154	sz2	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	23	G0302	sz12	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	24	G1028	sz2	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	25	G0799	sz2	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	26	G0991	sz13	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	27	G2889	sz5	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	28	G1209	sz8	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	29	G2627	sz2	lapgen nyersjel-kapu		valodi_hiba
+zarojel_paratlan	30	G1510	sz14	lapgen nyersjel-kapu		valodi_hiba
