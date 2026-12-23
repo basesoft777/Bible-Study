@@ -171,4 +171,4 @@ döntések, a kihagyott és naplózott tételek). `tanulmany_audit.py` teljes fu
 - 2026-12-23, T0 kész (TD1.1, PR #1465): az öt eset tétele DT1239–DT1243, a sorrend változatlan (`1Moz_9v1-17`, `1Moz_15`, `1Moz_1v1`, `1Moz_1v2-2v3`, `1Moz_14`); az ív: `naplok/TANULMANY_JAVITAS_T0.md`. A menetek kiegészítő leletei: `naplok/F75_IRANYITAS.md`.
 - 2026-12-23, a szerkesztő: a nevesített tanítók és az Alkalmazás rész mind a 23 tanulmányból kikerül; vitás állítás csak szövegmagyarázó, tudós, rabbinikus vagy egyházatyai képviselővel marad, különben kimarad. Ez a 2. szakasz 2. szabályának „képviselő nem azonosítva” ágát felülírja, és a hét tiszta tanulmányra is szól (TM5).
 - (helyőrző a futáskor: DT-F75b–f — a DT61 öt esete, T0; DT-F75g… — a menetek 4. lépésének ⛔-jei)
-- 2026-12-23, lezárás (TZ1): `naplok/F75_jelentes.md`; a TV1 lépés a 205-ös szálra került (DT-F75zd).
+- 2026-12-23, lezárás (TZ1): `naplok/F75_jelentes.md`; a TV1 lépés a 205-ös szálra került (DT1262).

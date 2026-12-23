@@ -28,5 +28,5 @@ Proveniencia: `naplok/TANULMANY_AUDIT.md` és `naplok/TANULMANY_AUDIT_2026-12-23
 - Megdőlt érv, változott motívumhatár: 0.
 - **Marad, indokkal:** `genezis/1Moz_7v1-24_bovitett.md`, „Whitcomb & Morris”: a régi tudós-hivatkozást a menet nem ellenőrizte újra (`naplok/F75_IRANYITAS.md`, 5. pont).
 - **Nyitott tételként megy tovább** (`nyitott/uj/f75-tz1.md`): a három tematikus tanulmány Alkalmazás része, a `tanito-kereso` ügynök, két elavult útvonal lapbemeneti fájlban.
-- **A TV1 lépés a 205-ös szálra került** (DT-F75zd); a #205 nyitva marad, a kiadás után folytatódik.
+- **A TV1 lépés a 205-ös szálra került** (DT1262); a #205 nyitva marad, a kiadás után folytatódik.
 - **Nem ennek a feladatnak a tárgya, de itt kerül a repóba:** `naplok/ELLENOR_N181_N183.md`, a #1499 független ellenőrének jelentése. A három eltérése a #1499-ben javult; a jelentésben csak a helyőrző cserélődött a kiosztott számra (N324).
