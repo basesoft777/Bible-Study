@@ -199,6 +199,8 @@ naplok/ALLITAS_ANTROP-001_itelet.md	elszamolt	allitas_antrop	10
 naplok/ALLITAS_ANTROP-001_itelet_javitas.md	elszamolt	allitas_antrop	20			
 naplok/ALLITAS_TEREMT-001_itelet.md	elszamolt	allitas_teremt	10			
 naplok/BDB_HEBER_JELOLT_itelet.tsv	elszamolt	szorend_jelolt	10			
+naplok/BDB_KONYVFELOLDAS_csere.tsv	elszamolt	bdb_konyvfeloldas	5			
+naplok/BDB_KONYVFELOLDAS_kezi.tsv	kizart					döntés nélküli kézi átadólista (nincs ítélet- vagy döntésoszlop); 779 sorából 738 a csere-táblában dt_f46 nélkül vagy `kezi`-ként számolva, 41 csak itt
 naplok/BDB_MARADEK_2026-12-10_jelentes.md	kizart					összefoglaló jelentés (számok, soronkénti ítélet nélkül)
 naplok/BDB_MARADEK_koltseg.tsv	kizart					költségnapló
 naplok/BDB_SZAKASZ_HU_JAVITAS_naplo.md	nem_gepi				15	illesztőhiba-ítélet szabad szövegben (F144, lezárt javítás naplója)
@@ -358,6 +360,7 @@ naplok/F34_M2_csere.tsv	elszamolt	f34	10
 naplok/F34_M2_maradek.tsv	elszamolt	f34	5			
 naplok/F90_karoli_dontesek.tsv	kizart					projekt- és szerkesztői döntések naplója, nem adatítélet
 naplok/FORRAS_FJ2_szamozas.tsv	kizart					motívum LXX-számozás javaslat, nem hibaítélet
+naplok/GLOSSZA_FORDITAS_atnezes.tsv	elszamolt	glossza_atnezes	5			
 naplok/GLOSSZA_FORDITAS_ige_kozos_DTF140c.tsv	elszamolt	glossza	20			
 naplok/GLOSSZA_FORDITAS_minta2_ige_DTF140c.tsv	elszamolt	glossza	15			
 naplok/GLOSSZA_FORDITAS_minta_DTF140c.tsv	elszamolt	glossza	10			
@@ -470,7 +473,7 @@ naplok/KOZVETETT_TANU_meres/hiv_sorok.tsv	elszamolt	bdb_kozvetett_hiv	80
 naplok/KOZVETETT_TANU_meres/l11_dontes.tsv	elszamolt	szorend_l11	30			
 naplok/KOZVETETT_TANU_meres/l11_ellentmondo.tsv	szulo			naplok/KOZVETETT_TANU_meres/l11_dontes.tsv#strong,sorszam,elof=elofordulas,mai		az l11_dontes részhalmaza
 naplok/KOZVETETT_TANU_meres/l11_irhato.tsv	szulo			naplok/KOZVETETT_TANU_meres/l11_dontes.tsv#strong,sorszam,elof=elofordulas,mai		az l11_dontes „csere” részhalmaza
-naplok/KOZVETETT_TANU_meres/l12_sorok.tsv	nem_gepi				467	tanúolvasatok ítéletoszlop nélkül; a JELENTES szerinti 38 írható betűcsere soronként nincs megjelölve
+naplok/KOZVETETT_TANU_meres/l12_sorok.tsv	elszamolt	l12_betu	30			
 naplok/KOZVETETT_TANU_meres/valodi_sorrend_gyanus.tsv	kizart					átadó vagy gyanúlista, ítéletoszlop nélkül
 naplok/KULSO_ATNEZES_2026-11-25/dont_sablon.py	kizart					szkript (kód), nem ítélettábla
 naplok/KULSO_ATNEZES_2026-11-25/dont_sablon2.py	kizart					szkript (kód), nem ítélettábla

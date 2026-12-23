@@ -16,7 +16,8 @@ sys.path.insert(0, ITT)
 import elszamolas as E  # noqa: E402
 
 PROBA_ALLAPOT = '035ef16e7'
-RANG = {'bevitt/': 6, 'bevitt/' + E.ADATBAN: 5, 'hianyzo/reszben': 4, 'hianyzo/nincs_bevive': 3, 'hianyzo/nem_merheto': 2}
+RANG = {'bevitt/': 8, 'bevitt/' + E.ADATBAN: 7, 'hianyzo/reszben': 6, 'hianyzo/nem_merheto': 5,
+        'hianyzo/d62_vak_minta': 4, 'hianyzo/mar_kezelt_nincs_bent': 3, 'hianyzo/nincs_bevive': 2}
 
 
 def probasorok():
@@ -40,7 +41,8 @@ def kulcs_egyezik(s, p):
 
 
 def merj(jegy, prof):
-    """[(próbasor, legjobb osztály/alfaj a kulcs összes ítéletsorán)] a PROBA_ALLAPOT adatán."""
+    """[(próbasor, a kulcs osztálya a PROBA_ALLAPOT adatán)]: a kulcs bevitelre való (bevitt / hiányzó) sorainak osztálya;
+    ha eltérnek, mind felsorolva (a próba akkor bukik); ha mind kimaradt, a kimaradt okok."""
     import allapot
     probak = probasorok()
     sorok = E.beolvasas(E.REPO, jegy, prof)
@@ -52,16 +54,15 @@ def merj(jegy, prof):
     E.rangsorol(valasztott, E.negyreteg_meres(valasztott, allapot_nev=PROBA_ALLAPOT))
     ki = []
     for p, ss in zip(probak, talalt):
-        osztalyok = ['%s/%s' % (s.osztaly, s.alfaj) for s in ss]
-        ki.append((p, max(osztalyok, key=lambda o: RANG.get(o, 0)) if osztalyok else 'nincs ítéletsor'))
+        osztalyok = {'%s/%s' % (s.osztaly, s.alfaj) for s in ss}
+        bent = sorted((o for o in osztalyok if not o.startswith('kimaradt/')), key=lambda o: -RANG.get(o, 0))
+        ki.append((p, ' + '.join(bent or sorted(osztalyok)) or 'nincs ítéletsor'))
     return ki
 
 
 def jo(p, kapott):
-    """A próbasor látszik-e. Kontroll (független forrás szerint nincs bent): pontosan a várt; különben a várt vagy jobb."""
-    if p['jelleg'] == 'kontroll':
-        return kapott == p['vart']
-    return RANG.get(kapott, 0) >= RANG[p['vart']]
+    """A próbasor látszik-e: pontosan a várt osztály. A vártnál „jobb” sem jó."""
+    return kapott == p['vart']
 
 
 def ir(ut, eredmeny):

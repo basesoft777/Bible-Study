@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""A KI22.11 elszámolás tesztje: (a) teljesség, (b) a táblák újraparszolása a tárolt sorok.tsv-vel, (c) szintetikus és
-rontási próbák, (d) valódi próbahelyek a rögzített c666ad894 állapoton, (e) független próba (proba.tsv, git-történetből). `--teljes`: a teljes újramérés és a tárolt
-rétegértékek összevetése (percek). Helyi fájltól nem függ."""
+"""A KI22.11 elszámolás tesztje: (a) teljesség, (b) a tárolt sorok.tsv és osszesito.tsv teljes visszaellenőrzése (és a
+`bevitt` sorok újramérése), (c) szintetikus és rontási próbák, (d) valódi próbahelyek a rögzített c666ad894 állapoton,
+(e) független próba (proba.tsv, git-történetből, pontos egyezéssel), (f) az ellenőri kör 7 tételének próbái.
+`--teljes`: a teljes újramérés és a tárolt rétegértékek összevetése (percek). Helyi fájltól nem függ."""
 import argparse
 import collections
 import os
@@ -44,9 +45,9 @@ def teljesseg_es_ujraparszolas():
     ut = os.path.join(E.REPO, E.KI_MAPPA, 'sorok.tsv')
     tarolt = E.tsv_dict(ut)
     all_(tarolt, 'üres vagy hiányzó sorok.tsv')
-    sorok = E.beolvasas(E.REPO, jegy, prof)
-    h = E.vesd_ossze(sorok, tarolt)
-    all_(not h, 'újraparszolás: %d eltérés, pl. %s' % (len(h), h[:5]))
+    fej, cellak = E.tsv_tabla(os.path.join(E.REPO, E.KI_MAPPA, 'osszesito.tsv'))
+    sorok, h = E.visszaellenorzes(E.REPO, jegy, prof, tarolt, [fej] + [m for _n, m in cellak])
+    all_(not h, 'visszaellenőrzés: %d eltérés, pl. %s' % (len(h), h[:5]))
     ossz = E.tsv_dict(os.path.join(E.REPO, E.KI_MAPPA, 'osszesito.tsv'))
     all_(all(r['maradek'] == '0' for r in ossz), 'osszesito: nem 0 maradék')
     for r in ossz:
@@ -125,7 +126,8 @@ def szintetikus():
         all_(E.osztalyoz('nem_igazolt', 'negyreteg', list('RRJR'), '') == ('hianyzo', 'reszben'),
              'nem igazolt, de bent: eltűnt')
         all_(E.osztalyoz('nem_igazolt', 'negyreteg', list('RRRR'), '') == ('kimaradt', 'nem_igazolt'), 'nem igazolt, nincs bent')
-        all_(E.osztalyoz('mar_kezelt', 'negyreteg', list('HHHH'), '') == ('kimaradt', 'mar_kezelt'), 'mar_kezelt üresen')
+        all_(E.osztalyoz('mar_kezelt', 'negyreteg', list('HHHH'), '') == ('hianyzo', 'mar_kezelt_nincs_bent'),
+             'mar_kezelt, mérés szerint nincs bent: nem hiányzó')
         all_(E.osztalyoz('mar_kezelt', 'negyreteg', list('RRHR'), '', 'bdb_forras_javitas') == ('hianyzo', 'reszben'),
              'mar_kezelt, de bent: eltűnt')
         # javítósor-egyezés: igehely, héber szórend, szövegcsere; hamis párok
@@ -155,6 +157,9 @@ def szintetikus():
         rossz[0]['ok'] = 'egyeb'
         all_(E.vesd_ossze(ujra, rossz), 'rontás: az ismeretlen ok nem bukik')
 
+        # 5. tétel: a rontott kimenetet a teljes visszaellenőrzés elkapja
+        rontasok(d, jegy, prof, sorok, tarolt, mero)
+
         # ismeretlen ítéletérték -> maradék
         ir(os.path.join(d, 'naplok', 'KULSO_b_itelet.tsv'),
            [['strong', 'ma', 'helyes', 'itelet'], ['H8', 'Gen 8:1', 'Gen 8:3', 'talan']])
@@ -177,6 +182,137 @@ def szintetikus():
              'rontás: a szülőben nem szereplő sor nem bukik')
     finally:
         shutil.rmtree(d, ignore_errors=True)
+
+
+def rontasok(d, jegy, prof, sorok, tarolt, mero):
+    """A tárolt sorok és az összesítő rontásai mind bukjanak."""
+    def ossz(t):
+        lanc = {(s.tabla, E.cella(s.sorkulcs())): s.lanc for s in sorok}
+        ss = [E.Sor(tabla=r['tabla'], lanc=lanc[(r['tabla'], r['sorkulcs'])], osztaly=r['osztaly'], alfaj=r['ok'],
+                    retegek=[r[n] for n in E.RETEGEK], jav=r['javitoreteg'], adat=r['adat']) for r in t]
+        return E.osszesito_sorok(ss, jegy)
+
+    jo_ossz = ossz(tarolt)
+    all_(not E.visszaellenorzes(d, jegy, prof, tarolt, jo_ossz, mero)[1], 'rontás: a jó kimenetre hiba')
+
+    def rontott(i, **valt):
+        t = [dict(r) for r in tarolt]
+        t[i].update(valt)
+        return t
+    i = next(n for n, r in enumerate(tarolt) if r['strong'] == 'H0002')          # hianyzo/reszben (RJJJ)
+    hamis = rontott(i, osztaly='bevitt', ok='', angol='J')
+    all_(E.visszaellenorzes(d, jegy, prof, hamis, jo_ossz, mero)[1], 'rontás: a hamis bevitt (régi összesítő) nem bukik')
+    all_(E.visszaellenorzes(d, jegy, prof, hamis, ossz(hamis), mero)[1],
+         'rontás: a következetesen átírt hamis bevitt nem bukik (az újramérés nem fog)')
+    kitalalt = rontott(i, javitoreteg='szotar_hu_javitas')
+    all_(E.visszaellenorzes(d, jegy, prof, kitalalt, ossz(kitalalt), mero)[1], 'rontás: a kitalált javitoreteg nem bukik')
+    atirt = rontott(i, itelet='rossz')
+    all_(E.visszaellenorzes(d, jegy, prof, atirt, jo_ossz, mero)[1], 'rontás: az átírt itelet cella nem bukik')
+    elcsuszott = [list(r) for r in jo_ossz]
+    k = elcsuszott[0].index('bevitt')
+    elcsuszott[1][k] = str(int(elcsuszott[1][k]) + 1)
+    all_(E.visszaellenorzes(d, jegy, prof, tarolt, elcsuszott, mero)[1], 'rontás: az elcsúszott összesítő nem bukik')
+
+
+# (f) az ellenőri kör (naplok/ELSZAMOLAS_meres/ellenor.md) próbái, tételenként
+def t1_d62(jegy, prof, sorok, tarolt):
+    """D62: az írható sor nem marad `kimaradt / nem_igazolt` vagy `eldontetlen`."""
+    irhato = {(r['strong'], r['sorszam'], r['elof'], r['mai'])
+              for r in E.tsv_dict(os.path.join(E.REPO, 'naplok/KOZVETETT_TANU_meres/l11_irhato.tsv'))}
+    t = {(r['tabla'], r['sorkulcs']): r for r in tarolt}
+    rossz, db = [], collections.Counter()
+    for s in sorok:
+        r = t[(s.tabla, E.cella(s.sorkulcs()))]
+        c = s.cellak
+        d62 = (s.profil == 'szorend_l11' and c.get('dontes') in ('csak Sefaria: csere', 'csak vers: csere')
+               and (c.get('strong'), c.get('sorszam'), c.get('elofordulas'), c.get('mai')) in irhato) \
+            or (s.profil == 'bdb_kozvetett_hiv' and c.get('dontes', '').startswith('gyanús')) \
+            or (s.profil == 'l12_betu' and s.ertek in ('csak_sefaria', 'csak_vers'))
+        if d62:
+            db[s.profil] += 1
+            if r['osztaly'] == 'kimaradt' and r['ok'] != 'felulirta' and r['ok'] != 'ellentmondas':
+                rossz.append((s.azon(), r['ok']))
+    all_(not rossz, 'D62: %d írható sor kimaradt, pl. %s' % (len(rossz), rossz[:3]))
+    all_(db['bdb_kozvetett_hiv'] == 44, 'D62: a közvetett igehely nem 44: %d' % db['bdb_kozvetett_hiv'])
+    l12 = collections.Counter(s.ertek for s in sorok if s.profil == 'l12_betu')
+    all_((l12['ket_tanu'], l12['csak_sefaria'], l12['csak_vers']) == (9, 20, 9),
+         'D62: a betűcsere nem 9 + 20 + 9 (a KOZVETETT_TANU jelentés 38 írható sora): %s' % dict(l12))
+    for fajta, vart in (('HHHH', ('hianyzo', 'd62_vak_minta')), ('RRRR', ('hianyzo', 'd62_vak_minta')),
+                        ('RRJR', ('hianyzo', 'reszben')), ('JJJJ', ('bevitt', ''))):
+        all_(E.osztalyoz('vak_mintara', 'negyreteg', list(fajta), '') == vart, 'D62: %s -> nem %s' % (fajta, vart))
+
+
+def t2_szakasz(jegy, prof, sorok, tarolt):
+    """A javítósor ugyanarra a szakaszra szóljon; a két szakaszolás eltérését a javítótábla számozása oldja fel."""
+    d = tempfile.mkdtemp(prefix='elszamolas_szakasz_')
+    try:
+        ir(os.path.join(d, 'adat', 'bdb_szakaszok.tsv'), [['strong', 'sorszam', 'szoveg'], ['H0001', '2', 'see Gen 1:1'],
+                                                        ['H0001', '3', 'see Gen 1:1'], ['H0002', '3', 'see Gen 1:1']])
+        ir(os.path.join(d, 'adat', 'bdb_forras_javitas.tsv'),
+           [['strong', 'sorszam', 'forras_alak', 'javitott_alak', 'allapot'], ['H0001', '3', 'Gen 1:1', 'Gen 1:2', 'javitva'],
+            ['H0002', '3', 'Gen 1:1', 'Gen 1:2', 'javitva']])
+        ctx = E.Kornyezet(d)
+
+        def jav(strong, szakasz):
+            return E.javitoreteg(E.Sor(strong=strong, szotar='BDB', ma='Gen 1:1', helyes='Gen 1:2', szakasz=szakasz,
+                                       cellak={}), ctx)
+        all_(jav('H0001', '2') == '', 'szakasz: más szakasz javítósora egyezik')
+        all_(jav('H0001', '3') == 'bdb_forras_javitas', 'szakasz: a saját szakasz javítósora nem egyezik')
+        all_(jav('H0002', '2') == 'bdb_forras_javitas', 'szakasz: az eltérő számozású sor (ma csak a 3.-ban) nem egyezik')
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+    t = {(r['strong'], r['ma'], r['tabla'].split('/')[-1]): r for r in tarolt}
+    r = t.get(('H0637', 'כִּי אַף', 'szorend.tsv'))
+    all_(r and r['javitoreteg'] == '' and r['ok'] != 'reszben', 'szakasz: H0637 5. szakasz a 8. javítósorától részben: %s' % r)
+
+
+def t3_bdb_mutato(jegy, prof, sorok, tarolt):
+    """A KI23.5 mutatója: a `részben` kettébontva; a jelentés mindhárom hiányzó-alfajt kéri."""
+    ss = [E.Sor(osztaly='hianyzo', alfaj='reszben', retegek=list(v)) for v in ('RRJR', 'RRRR', 'RRHH')]
+    ss.append(E.Sor(osztaly='hianyzo', alfaj='nincs_bevive', retegek=list('RRRR')))
+    all_(E.reszben_bontas(ss) == (1, 2), 'mutató: a részben bontása: %s' % (E.reszben_bontas(ss),))
+    with open(os.path.join(E.REPO, E.KI_MAPPA, 'JELENTES.md'), encoding='utf-8') as f:
+        j = f.read()
+    for x in ('a javítóréteg elfedi', 'semelyik mért réteg nem jó', '`nincs_bevive` + `reszben` + `nem_merheto`'):
+        all_(x in j, 'mutató: a jelentésben nincs: %s' % x)
+
+
+def t4_mar_kezelt(jegy, prof, sorok, tarolt):
+    """A mérés szerint be nem vitt „már kezelt” hiányzó; a nem létező versek számolhatók."""
+    all_(not [r for r in tarolt if r['osztaly'] == 'kimaradt' and r['itelet'] == 'mar_kezelt' and r['ok'] != 'felulirta'],
+         'mar_kezelt: maradt kimaradt sor')
+    all_(any(r['strong'] == 'H4421' and r['ma'] == 'Judg 22:35' and r['osztaly'] == 'hianyzo' for r in tarolt),
+         'mar_kezelt: H4421 Judg 22:35 nem hiányzó')
+    v = E.vers_keszlet(E.REPO)
+    for k in (('Bír', 22, 35), ('Jer', 58, 8), ('Hab', 63, 1)):
+        all_(k not in v, 'vers: a nem létező %s szerepel' % (k,))
+    for k in (('Bír', 21, 1), ('Zsolt', 3, 9), ('Jóel', 4, 1), ('Jóel', 3, 1), ('Mt', 1, 1)):
+        all_(k in v, 'vers: a létező %s hiányzik' % (k,))
+    n = E.nem_letezo_versek(sorok, v)
+    all_(('H4421', 'Bír 22:35') in n, 'vers: a H4421 Bír 22:35 nincs a nem létezők közt')
+
+
+def t6_azonos(jegy, prof, sorok, tarolt):
+    """A javítás előtti értékkel azonos javaslat nem hiba és nem bevitt."""
+    rossz = [r for r in tarolt if r['osztaly'] in ('bevitt', 'hianyzo') and r['ma'] and r['ma'] == r['helyes']]
+    all_(not rossz, 'azonos: %d bevitelre való sorban ma == helyes, pl. %s' % (
+        len(rossz), [(r['strong'], r['ma']) for r in rossz[:3]]))
+    r = [x for x in tarolt if x['strong'] == 'H6994' and x['ma'] == 'Neh 7:65' and x['helyes'] == 'Neh 7:65']
+    all_(r and all(x['osztaly'] == 'kimaradt' for x in r), 'azonos: H6994 Neh 7:65 nem kimaradt: %s' % r)
+    r = [x for x in tarolt if x['tabla'].startswith('naplok/KULSO_CODEX_karoli_') and x['ma'] == 'hoztok']
+    all_(r and all(x['osztaly'] == 'kimaradt' for x in r), 'azonos: a Károli „hoztok” (eddig is „hoz”) bevitt')
+
+
+def t7_jelolt(jegy, prof, sorok, tarolt):
+    """A három korábban kimaradó tábla jelölt, és besorolt."""
+    jegyzekben = {j['fajl']: j for j in jegy}
+    for f in ('naplok/BDB_KONYVFELOLDAS_csere.tsv', 'naplok/BDB_KONYVFELOLDAS_kezi.tsv',
+              'naplok/GLOSSZA_FORDITAS_atnezes.tsv'):
+        all_(E.jelolt(E.REPO, f), 'jelölt-szabály: nem jelölt: %s' % f)
+        all_(f in jegyzekben, 'jelölt-szabály: nincs a jegyzékben: %s' % f)
+
+
+TETELEK = (t1_d62, t2_szakasz, t3_bdb_mutato, t4_mar_kezelt, t6_azonos, t7_jelolt)    # az 5. a `rontasok`
 
 
 # (e) független próba: javítások, amelyekről a git-történetből tudható, hogy az adatban vannak (proba.py)
@@ -243,6 +379,11 @@ def main():
     valodi(jegy, prof)
     valodi_tarolt(sorok, tarolt)
     proba(jegy, prof)
+    for tetel in TETELEK:
+        try:
+            tetel(jegy, prof, sorok, tarolt)
+        except Exception as e:                  # egy tétel próbájának hibája nem nyeli el a többit
+            all_(False, '%s: %s: %s' % (tetel.__name__, type(e).__name__, str(e)[:200]))
     if a.teljes:
         teljes(jegy, prof, tarolt)
     for h in HIBAK:
