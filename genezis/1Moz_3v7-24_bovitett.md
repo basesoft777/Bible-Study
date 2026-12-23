@@ -1,5 +1,6 @@
 # 1Móz 3:7-24 — bővített PaRDeS-tanulmány
 
+*v4 — 2026.12.23 (F75, TM5.1. menet: a 6. szakasz „Alkalmazás és tanítványság” része a nevesített tanítókkal törölve, a „Kiegészítő megjegyzés” alszakasszal együtt; más tartalmi változás nincs)*
 *v3 — 2026.09.04 (Teljes lexikai audit [protokoll 2/a-2/f] elvégezve,
 retroaktívan: mind a 18 kulcsszó BDB-ellenőrizve. A v.7 עֵרֻמִּם
 Strong-számának 2026.08.24 óta nyitott kérdése LEZÁRVA — a felhasználó
@@ -206,27 +207,6 @@ Az ókori Közel-Keleten a mezőgazdasági munka már eleve fáradságos volt (k
 
 **Vitatott pontok jelzése**
 ⚠️ Lásd a 3. pont végén — a bőr ruha áldozati olvasata és a protoevangélium messiási olvasata.
-
-**Alkalmazás és tanítványság**
-
-1. *Mit jelent ez a mai hívő mindennapi életében?* A szégyen és az elrejtőzés ösztöne (v.7-8) ma is az első reakció bűn vagy kudarc után — a szöveg arra mutat rá, hogy Isten nem a mi keresésünkre vár, hanem Ő maga keres meg minket ("Hol vagy?"), mielőtt bármit rendeznénk.
-2. *Milyen konkrét lépést von maga után?* A "fügefalevél"-stratégiák (saját erőből, felszínesen eltakarni a bűnt vagy szégyent) helyett a szöveg azt tanítja, hogy engedjük, hogy Isten gondoskodása fedezze azt, amit magunk nem tudunk megoldani — konkrétan: az önigazolás és vádaskodás (v.12-13 mintázata) helyett őszinte, félelem nélküli feltárás.
-3. *Milyen érzelmi-lelki ellenállás merülhet fel?* A kiűzetés (v.23-24) érzelmileg elutasításnak tűnhet, de a szöveg maga jelzi (v.22), hogy ez védelmi intézkedés — nehéz lehet elfogadni, hogy egy fájdalmas következmény (távolság, korlátozás) valójában kegyelmi eredetű, nem büntető harag.
-
-### Kiegészítő megjegyzés — nevesített tanítói szemszög ⚠️ nem a szakasz saját tartalmából
-
-A fenti 3 kérdés a szakasz saját Peshat/Remez/Drash/Sod megállapításaiból vezetve készült, a sablon alapértelmezése szerint. Kifejezett felhasználói kérésre alább egy **másik, rokon motívumhoz** (a "pneuma/pszükhé megkülönböztetés" — 1Thessz 5:23, Zsid 4:12) kapcsolódó, nevesített tanítói alkalmazás is bekerül — fontos jelezni, hogy **ez a jelen szakasz (1Móz 3:7-24) szövegéből nem következik közvetlenül**, mivel — ahogy a 2. pont is jelzi — ebben a szakaszban nem fordul elő sem a *pneuma*, sem a *pszükhé* megfelelője. A tartalom inkább egy jövőbeli, önálló tematikus tanulmány előkészítő anyagaként illeszkedik ide, Basesoft kifejezett kérésére.
-
-**Kenneth Hagin szemszögéből** *(forrás: Man on Three Dimensions — A Study of the Spirit, Soul and Body, I. kötet)*
-Hagin a szellemet Isten-ismerő, a lelket értelem/érzelem/akarat, a testet fizikai valóság-dimenzióként mutatja be; az újjászületés a szellemben történik, a lélek folyamatos megújulásra szorul. Alkalmazásként: a mindennapi döntéseket gyakran érzelmi/értelmi (lelki), nem szellemi alapon hozzuk — a szellem "edzése" (Ige-meditáció, gyakorlás, engedelmesség a belső hangnak) konkrét, ismételhető gyakorlat. Ellenállás: a természetes elme ("látás szerint járás") ellenáll a hit szerinti járásnak, ez fokozatosan oldódik.
-
-**Derek Prince szemszögéből** *(forrás: „Are You Spiritual Or Soulish?", „Functions Of Spirit, Soul And Body", „Why You Have A Body" — Zsid 4:12 alapú prédikáció-sorozat)*
-Prince szerint egyedül Isten Igéje választja el a szellemet és a lelket — nem introspekció vagy érzés kérdése; a szellem Isten-tudatos, a lélek önmaga-tudatos, a test világ-tudatos. Alkalmazásként: minden döntési helyzetben releváns kérdés — "szellemi vagy lelki vagyok most?" — és a válasz kizárólag rendszeres, alapos Igetanulmányozásból születik. Ellenállás: Prince maga is elismeri, ez az egyik legnehezebben megragadható terület — csak "a tanulmány szélére" tud elvezetni, onnan mindenkinek magának kell továbbmennie.
-
-**Charles Capps szemszögéből — ⚠️ forrás-hiány**
-Célzott keresés nem talált elsődleges Capps-forrást, amely kifejezetten a pneuma/pszükhé megkülönböztetést exegetikailag tárgyalná. Ismert művei (*Faith and Confession*, *Your Spiritual Authority*) a hit, a szavak ereje és a hívő hatalma témákra fókuszálnak; a hármas felosztás nála elsősorban a hívő hatalmi/uralmi pozíciójáról szól (föld-menny-pokol), nem a szellem/lélek belső elhatárolásáról. Ezt a hiányt a szabály szerint nyíltan jelzem, nem pótoltam gyengébb anyaggal.
-
-*Ez a kiegészítés készen áll egy jövőbeli, önálló „pneuma/pszükhé megkülönböztetés" tematikus tanulmány (4_PaRDeS_tematikus_sablon.md szerint) Alkalmazás pontjaként is felhasználásra — szólj, ha ezt a teljes tematikus tanulmányt szeretnéd elkészíttetni.*
 
 ---
 

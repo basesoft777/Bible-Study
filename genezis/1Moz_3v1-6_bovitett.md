@@ -1,5 +1,6 @@
 # 1Móz 3:1-6 — Bővített PaRDeS tanulmány
 
+*v7 — 2026.12.23 (F75, TM5.1. menet: a 6. szakasz „Alkalmazás és tanítványság” része a nevesített tanítókkal törölve; más tartalmi változás nincs)*
 *v6 — 2026.09.03 (Új megjegyzés a נָחָשׁ/נָחַשׁ gyök-kapcsolat helyes
 irányáról — a Strong-szótár fordított levezetést ad, mint a BDB; új,
 kötelező 7. szakasz — Lexikai audit — felvéve)*
@@ -133,25 +134,6 @@ A Genesis Rabbah (18:6 és környéke) hagyománya szerint a kígyó indítéka 
 **Történelmi és kulturális kontextus** *(konkrét, célzott)* — Az ókori közel-keleti mitológiában a kígyó gyakran a káosz vagy egy rivális istenség szimbóluma (pl. a mezopotámiai *Adapa*-mítoszban egy kígyó rabolja el az élet növényét). Az 1Mózes szövege tudatosan alárendeli a kígyót: „melyet az Úr Isten **teremtett** vala" — ez a kifejezés kifejezetten leszereli a kígyó bármiféle önálló, istenséggel vetekedő státuszát, és ez a teológiai különbségtétel alakítja alapvetően a vers jelentését.
 
 **Vitatott pontok jelzése** — lásd fent (a kígyó azonosítása: Westermann vs. Wenham).
-
-**Alkalmazás és tanítványság**
-
-*Nevesített tanítók (kérésre bekerülve):*
-
-**Derek Prince** tanítása (*"Unbelief Was the Root of the Fall"*) igen közvetlenül kapcsolódik a szakaszhoz: végigmegy magán az 1Móz 3:1-6 szövegen, és rámutat, hogy a fa háromféle vonzereje — jó eledelre, kívánatos a szemnek, kívánatos a bölcsességért — „a kísértés három alapformája, amely folyamatosan visszatér az emberi tapasztalatban", és kifejezetten összeköti ezt 1Ján 2:15-16-tal — pontosan azzal a kereszthivatkozással, amit a tanulmány Drash rétege önállóan is azonosított. Prince szerint a bűnbeesés lényege a hitetlenség (*unbelief*): a hit útjáról a látás/érzékelés útjára való áttérés — Éva már nem hitből, hanem érzéki benyomás alapján döntött. Egy másik tanítása (*"The Sin of Independence"*) ezt tovább mélyíti: a bűnbeesés gyökere Isten jóságába vetett bizalom elvesztése és a függetlenség (autonómia) vágya — ez közvetlenül megerősíti a tanulmány Sod rétegének meglátását.
-
-**Kenneth Hagin** tanítása (Jak 4:7 alapján, *"Resist the Devil — That's Using Your Authority"*) szerint a hívőnek nem saját erejéből kell megküzdenie a kísértéssel, hanem a Krisztusban már megadott tekintélyt kell gyakorolnia — nem a kísértővel „vitatkozunk", hanem ellenállunk neki a Krisztusban elfoglalt pozíciónk tudatában. Alkalmazás: Éva pontosan az ellenkezőjét tette — vitába, mérlegelésbe bocsátkozott a kígyóval, ahelyett hogy azonnal ellenállt volna neki.
-
-**Charles Capps** tanítása (*The Whole Bible Unlocked in 3 Chapters*) szerint a bűnbeesés sorrendje nem véletlen: „Először engedetlenség történt, majd megtévesztés" — Ádám engedetlensége nyitotta meg az utat ahhoz, hogy Éva megtévesztve legyen. Capps fő üzenete (a szavak teremtő ereje) ide konkrétan is illeszkedik: az asszony már saját válaszában elkezdte torzítani Isten szavát („azt meg se illessétek" — amit Isten nem mondott), mielőtt a kígyó egyetlen hazugságot is kimondott volna. Alkalmazás: nem csak arra kell figyelnünk, mit *mond* a kísértő, hanem arra is, mi magunk milyen szavakkal alakítjuk (esetleg torzítjuk) tovább Isten beszédét — mert a szavainknak formáló erejük van.
-
-**Kenneth Copeland** (KCM, *"Oppose the Devil"* c. hivatalos tanítás, Jak 4:7 alapján) szerint a hívő nem passzívan várja, hogy Isten távolítsa el a kísértőt, hanem aktívan szembeszáll vele: „amikor a Sátán hazugságot mond, cáfold meg Isten Igéjével." Alkalmazás: az Éva-jelenet fordítottja ez — ahelyett hogy engednénk, hogy a kísértő szava átformálja a saját meggyőződésünket, konkrét, kimondott igei válasszal szálljunk szembe minden torzítással.
-
-⚠️ **Forrás-megbízhatósági megjegyzés:** létezik egy Copelandnak tulajdonított, „Sátán három hazugsága" című tanítás (1Móz 3:4-5 alapján: „Csakugyan azt mondta Isten?" / „Nem haltok meg" / „Olyanok lesztek, mint Isten"), amely szemléletesen illeszkedne ehhez a szakaszhoz. Ez azonban nem KCM saját kiadványából, hanem egy harmadik fél (nem hivatalos) összefoglaló oldaláról származik, ezért forrás-kritikai okokból nem tulajdonítom megbízható idézetként Copelandnak — csupán jelzem, hogy ilyen tartalmú, neki tulajdonított tanítás kering, eredetének megerősítése nélkül.
-
-*Saját meglátásokból (PaRDeS-elemzés alapján):*
-1. *Mit jelent ez a mai hívő mindennapi életében?* Éberség a szó apró torzításaira — mind Isten szavának hozzátoldására vagy tagadására, mind a saját szív önigazoló magyarázataira, amelyek utat nyithatnak az engedetlenségnek.
-2. *Milyen konkrét lépést von maga után?* A hallott vagy elgondolt „isteni beszédet" mindig vissza kell mérni magára a kinyilatkoztatott igére — nem elég, ha valami vallásosan hangzik; és a kísértő gondolattal szemben nem passzív tűrés, hanem kimondott igei válasz a helyes reakció.
-3. *Milyen érzelmi-lelki ellenállás merülhet fel?* Az autonómia vágya — a kísértés, hogy az ember saját megítélésére bízza a jó és rossz meghatározását, ahelyett hogy bízna Isten már kinyilatkoztatott szavában.
 
 ---
 
