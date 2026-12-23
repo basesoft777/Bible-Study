@@ -39,9 +39,9 @@ def cimke_sor(szotar, strong, szakasz, ljsz='', cimke='', bdb_id=''):
             'megjegyzes': ''}
 
 
-def vj_sor(strong, sorszam, vers, utvonal, szurt='0', okkod='', mt_vers=None):
+def vj_sor(strong, sorszam, vers, utvonal, szurt='0', okkod='', mt_vers=None, szakasz_sorszam=''):
     return {'strong': strong, 'sorszam': str(sorszam), 'karoli_vers': vers, 'mt_vers': vers if mt_vers is None else mt_vers,
-            'utvonal': utvonal, 'szurt': szurt, 'okkod': okkod}
+            'utvonal': utvonal, 'szurt': szurt, 'okkod': okkod, 'szakasz_sorszam': szakasz_sorszam}
 
 
 def adat(cimkek=(), vj=(), bdb_sz=None, bdb_hu=None):
@@ -789,7 +789,7 @@ def _szocikk_adat():
           'II. אָב noun the second head word 1 second meaning of the word Gen 2:2')
     a = adat(bdb_sz=bdb_sz, bdb_hu=bdb_hu)
     a['bdb_en'] = {'H9999': en}
-    r = dict(vj_sor('H9999', 2, '1Móz 2:2', '-/1'), poz=str(LG._lapit(en).index('Gen 2:2')), okkod='', nyers='Gen 2:2')
+    r = dict(vj_sor('H9999', 2, '1Móz 2:2', '-/1', szakasz_sorszam='5'), poz=str(LG._lapit(en).index('Gen 2:2')), nyers='Gen 2:2')
     a['bdb_vj'][('H9999', '1Móz 2:2')] = [r]
     return a, r
 
@@ -806,15 +806,19 @@ class SzocikkKulcs(unittest.TestCase):
         self.assertEqual(szocikkek[1]['szakaszok'][0][2], '1 második jelentés 1Móz 2:2')
         self.assertEqual(elnyelt, {('BDB2', 'fej'): ('BDB1', '-/1/-')})
 
-    def test_peldahely_szocikke_a_helybol(self):
-        # az útvonal (`-/1`) mindkét szócikkben áll: a hely (`poz`) dönt
+    def test_peldahely_szocikke_a_szakaszkulcsbol(self):
+        # az útvonal (`-/1`) mindkét szócikkben áll: a `szakasz_sorszam` sorának szócikke dönt, nem a nyers szöveg
         a, r = _szocikk_adat()
         self.assertEqual(LG.bdb_vers_szocikk(a, 'H9999', r), ('BDB2', ''))
         self.assertEqual(LG.szakasz_kulcs_jel(a, 'BDB', 'H9999', ('BDB2', '-/1/-')), 'BDB2 1')
-        # hely nélkül nem választ
-        b, ok = LG.bdb_vers_szocikk(dict(a, bdb_en={}, _bdb_kezdet={}, _bdb_poz_ok={}), 'H9999', r)
+        self.assertEqual(LG.bdb_vers_szocikk(dict(a, bdb_en={}, _bdb_kezdet={}), 'H9999', r), ('BDB2', ''))
+        # üres kulccsal nem választ
+        b, ok = LG.bdb_vers_szocikk(a, 'H9999', dict(r, szakasz_sorszam=''))
         self.assertIsNone(b)
         self.assertIn('BDB1, BDB2', ok)
+        # nem létező sorra mutató kulcs (elavult 2.29): hiba
+        with self.assertRaises(LG.GerincHiba):
+            LG.bdb_vers_szocikk(a, 'H9999', dict(r, szakasz_sorszam='99'))
 
     def test_gerinc_blokk(self):
         a, _r = _szocikk_adat()
@@ -841,7 +845,7 @@ class SzocikkKulcs(unittest.TestCase):
                          ['BDB2716', 'BDB2717', 'BDB2718', 'BDB2719', 'BDB2721', 'BDB9522', 'BDB9523'])
         egyes = sorted(k for s in szocikkek for k, *_x in s['szakaszok'] if k[1] == '-/1/-')
         self.assertEqual(egyes, [('BDB2718', '-/1/-'), ('BDB2721', '-/1/-'), ('BDB9522', '-/1/-')])
-        # az 1Móz 2:7 a חַיִּים (BDB2721) `1`-ében: a 2.29 `-/1` útvonala három szócikkben áll, a hely dönt
+        # az 1Móz 2:7 a חַיִּים (BDB2721) `1`-ében: a 2.29 `-/1` útvonala három szócikkben áll, a szakaszkulcs dönt
         r = next(x for x in a['bdb_vj'][('H2416', '1Móz 2:7')] if x['utvonal'] == '-/1')
         self.assertEqual(LG.bdb_vers_szocikk(a, 'H2416', r)[0], 'BDB2721')
 

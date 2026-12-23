@@ -64,7 +64,9 @@ EZS3.update({'Ézs 3:%d' % v: 'Ézs 3:%d' % (v + 1) for v in range(1, 27)})
 # F103 (DT-F103a (A), orkesztrátori döntés, 2026-11-09): a használati csoport két új oszlopban (`csoport`: „+<n>”, a jelentésponton belüli
 # sorszám; `csoport_jel`: a bevezető kulcsa vagy a zárójeles jelölő), az `utvonal` és a többi oszlop változatlan
 FEJ = ['strong', 'bdb_id', 'sorszam', 'poz', 'nyers', 'konyv_feloldas', 'mt_vers', 'karoli_vers', 'vers_feloldas', 'szakasz', 'resz',
-       'utvonal', 'okkod', 'szurt', 'csoport', 'csoport_jel', 'proveniencia', 'bizonyossag']
+       'utvonal', 'okkod', 'szurt', 'csoport', 'csoport_jel', 'proveniencia', 'bizonyossag',
+       # F241-KI23.9: a szócikk stabil kulcsa: annak a 2.30-sornak a `sorszam`-a, amelyben a hivatkozás áll (üres: nincs illesztés)
+       'szakasz_sorszam']
 SZURENDO = {'nem_bibliai'}
 # DT-F99k (felhasználó, 2026-10-15): a sigla melletti (tapadt, közeli vagy listás) hivatkozás akkor szűrődik, ha a TAHOT szerint a vers
 # NEM tartalmazza a szócikk Strong-számát; ha tartalmazza, bibliai hivatkozás marad, okkód `sigla_igazolt`. A TAHOT `Igehely` kulcsa a
@@ -273,7 +275,7 @@ class TablaPont:
 
     def __init__(self, sorok, en_hossz=None):
         self.en_hossz = en_hossz               # F240 L5: az angol szócikk hossza (a várt táblapozícióhoz)
-        self.darabok, self.fejek = [], []      # (kezdet, vég, sor, szakasz) ; (abszolút eltolás, útvonal, szakasz, rész)
+        self.darabok, self.fejek = [], []      # (kezdet, a 2.30 sorának `sorszam`-a) ; (abszolút eltolás, útvonal, szakasz, rész)
         p, alcim, fo = 0, '', ''
         szoveg = []
         self.javitott = collections.Counter()   # a javítások alkalmazásainak száma (a teszt rögzíti)
@@ -351,6 +353,7 @@ class TablaPont:
                         aktualis = n
                         ut = n + '/-/-'
                         self.javitott['torzsfej'] += 1
+            self.darabok.append((kezd, x['sorszam']))
             eff = ut
             elozo = x['szoveg']
             szoveg.append(t)
@@ -407,6 +410,13 @@ class TablaPont:
         self.kurzor = k + len(nyers)
         self.utolso = k
         return k, True
+
+    def sor_sorszam(self, poz):
+        """A 2.30 annak a sorának a `sorszam`-a, amelyben a táblaszöveg `poz` pozíciója áll; '' pozíció vagy sor nélkül."""
+        if poz is None:
+            return ''
+        i = bisect.bisect_right([d[0] for d in self.darabok], poz) - 1
+        return self.darabok[i][1] if i >= 0 else ''
 
     def pont(self, poz):
         """-> (szakasz, rész, útvonal, határ-közeli-e) a pozíción."""
@@ -645,6 +655,7 @@ def general(ts, strongok=None, sefaria_tanu=None):
             tp.tavol = False
             tpoz, illeszt = tp.keres(h)
             szak, resz, ut, hatar = tp.pont(tpoz)
+            szakasz_sorszam = tp.sor_sorszam(tpoz) if illeszt else ''
             if not tabla.get(strong):
                 # a Strong nincs a 2.30-ban: nincs tábla-pont (explicit hiány), a sor `ketes`
                 szak, resz, ut, illeszt = '', '', 'fej', False
@@ -747,7 +758,7 @@ def general(ts, strongok=None, sefaria_tanu=None):
                     ketes = ['jp_tanu_sefaria']
             sorok.append([strong, ','.join(bdb_id.get(strong, [])), str(n), str(h['poz']), h['nyers'], kmod, mt, kar, vmod,
                           szak, resz, ut, ok, '1' if szurt else '0', cs[3].rsplit('/', 1)[1] if cs else '', cs[5] if cs else '', prov,
-                          ('ketes:' + ketes[0]) if ketes else 'biztos'])
+                          ('ketes:' + ketes[0]) if ketes else 'biztos', szakasz_sorszam])
     hianyzo = sorted((set(FORRAS_HIBA) | set(JELENTESPONT_KEZI)) - hasznalt_kulcs)
     if strongok is None and hianyzo:
         raise SystemExit('HIBA: kézi (Strong, poz) kulcs sor nélkül (a TSV-szöveg pozíciója elcsúszott?): %s' % hianyzo)

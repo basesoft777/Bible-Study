@@ -3356,96 +3356,37 @@ def bdb_szocikk_fejcim(adat, strong, bdb_id):
 
 
 def _bdb_sor_kezdetek(adat, strong):
-    """[(bdb_id, kezdet vagy None)] a 2.30 sorrendjében: a sor szövegének kezdete a teljes angol szócikk `lapit`-alakjában
-    (a 2.29 `poz`-ának koordinátái), sorban előre keresve; None, ha a szöveg nem található vagy rövid (15 karakter alatt)."""
+    """[(bdb_id, sorszam)] a 2.30 sorrendjében: a 2.29 `szakasz_sorszam` kulcsának feloldója (F241-KI23.9: a nyers
+    szócikkben nem keresünk)."""
     cache = adat.setdefault('_bdb_kezdet', {})
     if strong not in cache:
-        s = _lapit((adat.get('bdb_en') or {}).get(strong, ''))
-        ki, kurzor = [], 0
-        for r in sorted(adat['bdb_sz'].get(strong, []), key=lambda x: int(x['sorszam'])):
-            t = _lapit(r.get('szoveg') or '')[:40]
-            i = s.find(t, kurzor) if s and len(t) >= 15 else -1
-            ki.append((r.get('bdb_id', ''), i if i >= 0 else None))
-            if i >= 0:
-                kurzor = i + 1
-        cache[strong] = ki
+        cache[strong] = [(r.get('bdb_id', ''), int(r['sorszam'])) for r in
+                         sorted(adat['bdb_sz'].get(strong, []), key=lambda x: int(x['sorszam']))]
     return cache[strong]
 
 
-def _bdb_poz_szocikkei(adat, strong, poz):
-    """A szócikkek, amelyekben a `poz` állhat: az előtte kezdődő utolsó megtalált sor szócikke és a következő megtalált
-    sorig a nem megtalált sorok szócikkei (szöveg nélkül: mind)."""
-    sorok = _bdb_sor_kezdetek(adat, strong)
-    elotte = [k for k, (_b, i) in enumerate(sorok) if i is not None and i <= poz]
-    utana = [k for k, (_b, i) in enumerate(sorok) if i is not None and i > poz]
-    tol = elotte[-1] if elotte else 0
-    ig = utana[0] if utana else len(sorok)
-    return {sorok[k][0] for k in range(tol, ig)}
-
-
-def _vers_ut_szocikkei(adat, strong, ut):
-    """Az útvonal szerint szóba jövő szócikkek: `fej` — amelynek van feje; `tagolatlan` — amelynek csak feje van."""
-    sorok = adat['bdb_sz'].get(strong, [])
-    if ut == 'fej':
-        return {x.get('bdb_id', '') for x in sorok if x['utvonal'] == 'fej'}
-    if ut == 'tagolatlan':
-        return {b for b in bdb_szocikkek(adat, strong)
-                if all(x['utvonal'] in ('cim', 'fej') for x in sorok if x.get('bdb_id', '') == b)}
-    return _utvonal_szocikkei(adat, strong, ut)
-
-
-def _bdb_poz_megbizhato(adat, strong):
-    """A hely (`poz`) szerinti szócikk-sávok megbízhatók-e a Strongban: az útvonalból egyértelmű minden 2.29-sorban a
-    hely szerinti jelöltek között ott van az útvonal szócikke (a két forrás szócikkhatára egyezik). Ha valahol nem,
-    a hely a Strongban nem dönt (mérés: naplok/F123_BDBGER_meres.md)."""
-    cache = adat.setdefault('_bdb_poz_ok', {})
-    if '_bdb_vj_strong' not in adat:
-        idx = {}
-        for (st, _v), sorok in adat['bdb_vj'].items():
-            idx.setdefault(st, []).append(sorok)
-        adat['_bdb_vj_strong'] = idx
-    if strong not in cache:
-        ok = True
-        for sorok in adat['_bdb_vj_strong'].get(strong, []):
-            for r in sorok:
-                if r['utvonal'] in ('fej', 'tagolatlan'):
-                    continue
-                ut_j = _utvonal_szocikkei(adat, strong, r['utvonal'])
-                try:
-                    if len(ut_j) == 1 and not ut_j <= _bdb_poz_szocikkei(adat, strong, int(r.get('poz'))):
-                        ok = False
-                except (TypeError, ValueError):
-                    pass
-        cache[strong] = ok
-    return cache[strong]
+def _bdb_poz_szocikkei(adat, strong, szakasz_sorszam):
+    """A `szakasz_sorszam` kulcsú 2.30-sor szócikke (egyelemű halmaz); üres kulcsnál üres halmaz. Nem létező sorra
+    mutató kulcs elavult 2.29: hiba, nem választás."""
+    if not szakasz_sorszam:
+        return set()
+    ki = {b for b, i in _bdb_sor_kezdetek(adat, strong) if i == int(szakasz_sorszam)}
+    if not ki:
+        raise GerincHiba('%s: a `szakasz_sorszam` %s nincs a szakasztáblában (elavult 2.29)' % (strong, szakasz_sorszam))
+    return ki
 
 
 def bdb_vers_szocikk(adat, strong, r):
-    """A 2.29 sorának szócikke: (bdb_id vagy None, ok). A 2.29 nem a 2.30 szócikk-azonosítóját hordozza; a szócikk az
-    útvonalból jön, ha az a Strongnak csak egy szócikkében áll, különben a hivatkozás helyéből (`poz`) is, ha az a
-    Strongban megbízható: az a szócikk, amely mindkettőnek megfelel (ha az útvonal a 2.30-ban nincs meg, csak a helyé).
-    Ha nem egyértelmű, None: a példa nem rendelhető szakaszhoz (választás nélkül)."""
+    """A 2.29 sorának szócikke: (bdb_id vagy None, ok). Több szócikkű Strongnál a `szakasz_sorszam` 2.30-sorának
+    `bdb_id`-je; üres kulcsnál None: a példa nem rendelhető szakaszhoz (választás nélkül)."""
     ids = bdb_szocikkek(adat, strong)
     if len(ids) <= 1:
         return (ids[0] if ids else None), ''
-    ut = r['utvonal']
-    ut_j = _vers_ut_szocikkei(adat, strong, ut)
-    if len(ut_j) == 1:
-        return next(iter(ut_j)), ''
-    if not _bdb_poz_megbizhato(adat, strong):
-        return None, ('a %s útvonal a %s szócikkei közül %s; a hivatkozás helye (`poz`) itt nem dönt, mert a 2.29 és a '
-                      '2.30 szócikkhatára a Strongban máshol eltér'
-                      % (ut, strong, ('ezekben áll: ' + ', '.join(b for b in ids if b in ut_j)) if ut_j else 'egyikben sem áll'))
-    try:
-        p_j = _bdb_poz_szocikkei(adat, strong, int(r.get('poz')))
-    except (TypeError, ValueError):
-        p_j = set(ids)
-    j = (ut_j & p_j) if ut_j else p_j
+    j = _bdb_poz_szocikkei(adat, strong, r['szakasz_sorszam'])
     if len(j) == 1:
         return next(iter(j)), ''
-    return None, ('a %s útvonal a %s szócikkében áll (%s), a hivatkozás helye (`poz` %s) szerint: %s'
-                  % (ut, strong, ', '.join(b for b in ids if b in ut_j) or EM_DASH, r.get('poz'),
-                     ', '.join(b for b in ids if b in p_j) or EM_DASH))
+    return None, ('a %s szócikkei (%s) közül nem azonosítható: a hivatkozás a szakasztábla szövegére nem illeszthető '
+                  '(`szakasz_sorszam` üres; útvonal %s)' % (strong, ', '.join(ids), r['utvonal']))
 
 
 def kutatoi_szakasz(adat, szotar, strong, kulcs):
