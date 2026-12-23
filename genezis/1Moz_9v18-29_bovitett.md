@@ -1,5 +1,11 @@
 # 1Móz 9:18-29 — bővített PaRDeS tanulmány
 
+*v3 — 2026-12-23 (F75, 13. menet: a Sod forrás nélküli „sok értelmező
+szerint” állítása és a párja a 4. szakaszban kikerült; Jáfet sátorban
+lakásának olvasata és az Ef 2:13 feltételes alakot és levezetést kapott;
+a Kánaán-átok kérdésének képviselő nélküli harmadik olvasata kikerült;
+az Alkalmazás rész és a nevesített tanítók kikerültek.)*
+
 *v2 — 2026.09.04 (Teljes lexikai audit [protokoll 2/a-2/f] elvégezve,
 retroaktívan: mind a 6 kulcsszó BDB-ellenőrizve. Új ⚠️ vitatott pont
 felvéve a "## 3." szakaszba [Khám vétkének természete, BDB-lexikai
@@ -97,13 +103,13 @@ Sém és Jáfet magatartása (aktív tisztelet, a szégyen elkerülése) élesen
 
 ### Sod (Titok) — *tömör, fegyelmezett*
 
-"Lakozzék Sém sátraiban" (27. v.) — bár a szöveg ezt nem mondja ki explicit módon — sok értelmező szerint a nemzsidók (Jáfet leszármazottai) jövőbeli befogadását sejteti Izráel (Sém vonalának) szövetségi áldásaiba. Ez a mag a Peshat/Remez rétegekből ténylegesen levezethető (a Sém-vonal messiási jelentősége, Jáfet "kiterjesztése" a szövegben kimondott ígéret), és később a páli teológiában (a pogányok befogadása, Ef 2:13) teljesedik ki, anélkül hogy a szöveg maga ezt a beteljesedést állítaná.
+"Lakozzék Sém sátraiban" (27. v.): a szöveg Jáfetnek tágasságot és Sém sátraiban lakást kíván (Peshat), közvetlenül azután, hogy az Urat Sém Istenének nevezte (26. v.; Drash). Ha Sém sátrai itt azt a közösséget jelentik, amelynek Istene „Sém Istene”, akkor Jáfet ott lakása azt sejteti, hogy Sém vonalán kívüli népek is részesülnek ennek a közösségnek az áldásában. Ha ez az olvasat áll, akkor az Ef 2:13 ugyanezt a mozgást írja le a Krisztusban: a távol valók közelvalókká lesznek. Ez tematikus párhuzam; az 1Móz 9:27 maga nem beszél a pogányok befogadásáról.
 
 ### ⚠️ Vitatott pontok
 
 **A Kánaán-átok történelmi félreértelmezése és visszaélése** — ez az egyik legsúlyosabban félreértelmezett bibliai szakasz a történelemben. A 17-19. századi rabszolgatartó ideológia (különösen az amerikai és dél-afrikai kontextusban) ezt a szöveget használta fel a fekete-afrikai népek rabszolgasorba vetésének állítólagos "isteni igazolására", Khámot fajelméleti alapon a fekete-afrikai népek ősatyjaként azonosítva. **Ez az olvasat exegetikailag és történelmileg megalapozatlan**: a szöveg maga Kánaánt (nem Khámot) nevezi meg, és Kánaán leszármazottai a Szentírásban következetesen a Levante térségének népeivel azonosíthatók (10:15-19: hettiták, jebuzeusok, emoreusok stb.), nem szubszaharai-afrikai népekkel. David M. Goldenberg (*The Curse of Ham: Race and Slavery in Early Judaism, Christianity, and Islam*, 2003) részletesen dokumentálja, hogy ez az azonosítás jóval későbbi, ideológiailag motivált konstrukció, nem a szöveg tartalma vagy az ókori zsidó-keresztény értelmezési hagyomány eredeti olvasata.
 
-**Miért Kánaán kap átkot, és nem közvetlenül Khám?** — ezen belül is genuinely nyitott exegetikai kérdés, függetlenül a fenti félreértelmezéstől: (a) Gordon Wenham és Victor Hamilton szerint az ókori közel-keleti gondolkodásban egy fiú sorsa hordozhatja apja tettének következményét (családi-nemzetségi felelősség elve), és a szöveg funkciója elsősorban etiológiai — magyarázatot ad arra, miért van Izráelnek felhatalmazása Kánaán földjének elfoglalására a honfoglaláskor; ez tehát elsődlegesen földrajzi-politikai, nem faji kérdés; (b) a korai rabbinikus hagyomány (lásd 5) felveti, hogy maga Kánaán volt a tényleges elkövető vagy társtettes; (c) mások a naplóban már ⭐ küszöbön túli "bűn következményeinek gyűrűzése" motívum egy újabb, nemzedéken átívelő megnyilvánulásaként értik.
+**Miért Kánaán kap átkot, és nem közvetlenül Khám?** — ezen belül is genuinely nyitott exegetikai kérdés, függetlenül a fenti félreértelmezéstől: (a) Gordon Wenham és Victor Hamilton szerint az ókori közel-keleti gondolkodásban egy fiú sorsa hordozhatja apja tettének következményét (családi-nemzetségi felelősség elve), és a szöveg funkciója elsősorban etiológiai — magyarázatot ad arra, miért van Izráelnek felhatalmazása Kánaán földjének elfoglalására a honfoglaláskor; ez tehát elsődlegesen földrajzi-politikai, nem faji kérdés; (b) a korai rabbinikus hagyomány (lásd 5) felveti, hogy maga Kánaán volt a tényleges elkövető vagy társtettes.
 
 **Khám vétkének pontos természete — lexikai alapú kiegészítés (ÚJ, 2026.09.04, retroaktív lexikai audit).** A fenti (5. pontban idézett) rabbinikus hagyomány mellett létezik egy modern kritikai olvasat is, amely nem hagyományra, hanem magára a szóhasználatra épít: a "látta atyja szemérmét" (עֶרְוַת אָבִיו רָאָה, 22. v.) kifejezés ugyanazt a עֶרְוָה (H6172) szót használja, amelyet 3Móz 18 és 20 rendszeresen euphemizmusként alkalmaz a nemi érintkezésre ("valakinek a szemérmét felfedni" = vele hálni). A BDB szócikk maga is **egy szemantikai mezőbe** sorolja az 1Móz 9:22-t és a 3Móz 18/20-beli euphemisztikus használatot. Erre alapozva egyes kritikai kutatók — például **Frederick W. Bassett** ("Noah's Nakedness and the Curse of Canaan: A Case of Incest?", *Vetus Testamentum* 21, 1971) — azt javasolják, hogy Khám vétke a szöveg saját szóhasználata szerint is súlyosabb lehetett puszta "látásnál", ami lexikai (nem csak rabbinikus-hagyományi) alátámasztást adna az 5. pontban idézett Bereseit Rabbá olvasatnak. **Ellenkező oldalon** áll a többségi modern kommentár-hagyomány (pl. **Gordon Wenham**, *Genesis 1-15*, WBC): a עֶרְוָה szó önmagában, kontextus nélkül nem elegendő bizonyíték az euphemisztikus olvasatra, mert a szó szó szerinti "meztelenség" jelentésben is gyakori (l. a fenti táblázat, 15+ nem-euphemisztikus előfordulás); a szöveg egyszerű elbeszélői logikája (részegség → véletlen leleplezés → tapintatlan "meglátás" és elmondás, szemben a másik két fiú tapintatos, hátrafelé menő betakarásával) önmagában is megmagyarázza az átok súlyosságát tiszteletlenségként, incesztus feltételezése nélkül.
 
@@ -133,9 +139,9 @@ Sém és Jáfet magatartása (aktív tisztelet, a szégyen elkerülése) élesen
 
 > 🔗 **Efézus 2:13** — „Most pedig a Krisztus Jézusban ti, kik régen távol valátok, közelvalókká lettetek a Krisztus vére által."
 
-*Miért kapcsolódik:* **tematikus, nem lexikai kapocs** — sok értelmező Jáfet Sém sátraiban lakását a nemzsidók jövőbeli befogadásának előképeként érti; irányjelölés: ⇒ beteljesedés (tipológiai, nem a szöveg által explicit módon állított).
+*Miért kapcsolódik:* **tematikus, nem lexikai kapocs** — ha Jáfet lakása Sém sátraiban a Sém Istenéhez tartozó közösségbe való befogadást jelenti (l. a Sod feltételét), akkor az Ef 2:13 ennek a krisztusi beteljesedése; irányjelölés: ⇒ beteljesedés (tipológiai, feltételes, nem a szöveg által explicit módon állított). A két verset a TSK kereszthivatkozás-gyűjtemény is összeköti, gyenge súllyal (Votes=1; `scope=range:1Móz 9:27 | forras=TSK_kereszthivatkozasok.tsv+Karoli_versmegfeleltetes.tsv (tsk_kulcs, KJV->Károli) | n=13 | ts=2026-12-23T15:21Z`).
 
-**Összegzés:** a szakasz kereszthivatkozásai egyszerre mutatnak vissza (Ádám, a bűneset mezítelensége) és előre (a pátriárkai szövetség-formula, a pogányok jövőbeli befogadása) — Noé alakja a régi és az új world-order közötti átmenetet testesíti meg, saját gyarlóságával együtt.
+**Összegzés:** a szakasz kereszthivatkozásai egyszerre mutatnak vissza (Ádám, a bűneset mezítelensége) és előre (a pátriárkai szövetség-formula, és a Sod feltételével a pogányok befogadása) — Noé alakja a régi és az új world-order közötti átmenetet testesíti meg, saját gyarlóságával együtt.
 
 ---
 
@@ -160,12 +166,6 @@ Az ókori közel-keleti kultúrákban egy szülő mezítelenségének nyilvános
 
 **Vitatott pontok jelzése**
 Lásd a PaRDeS keretrendszer ⚠️ pontjában fent — kiemelt figyelemmel a szakasz történelmi félreértelmezésére és visszaélésére, amelyet a tanulmány nem hallgat el, hanem explicit módon megnevez és elutasít.
-
-**Alkalmazás és tanítványság**
-1. *Mit jelent ez a mai hívő mindennapi életében?* Sém és Jáfet példája arra tanít, hogy mások gyengeségének vagy szégyenének védelme — nem kihasználása vagy továbbadása — az igazi tisztelet jele.
-2. *Milyen konkrét lépést, döntést vagy szokásváltozást von maga után?* Amikor másvalaki hibáját vagy gyengeségét látjuk, a "hátrafelé menve betakarni" mintázata — aktív, de tapintatos segítségnyújtás, bámészkodás vagy pletyka nélkül — követendő minta a mindennapi kapcsolatokban.
-3. *Milyen érzelmi/lelki ellenállás merülhet fel, és hogyan szólítja meg ezt a szöveg?* A Kánaán-átok szakasz sokakban jogos történelmi fájdalmat és bizalmatlanságot kelt a szöveg rabszolgaság-igazoló félreértelmezésének öröksége miatt. A tanulmány szándékosan nem hallgatja el ezt a történelmi sebet — a szöveg maga nem támogatja a faji alapú rabszolgaságot, és ennek explicit kimondása maga is a szöveg iránti tisztelet része, nem gyengítése.
-4. *Nevesített tanítói szemszög — Charles Capps (tematikus alkalmazás)* **Fontos módszertani megjegyzés: Capps sehol nem tárgyalja kifejezetten az 1Móz 9:18-29 szakaszt** — az alábbi nem a szöveg kommentárja, hanem egy tőle vett elv alkalmazása rá. *The Tongue: A Creative Force* c. művében Capps azt tanítja, hogy a kimondott szó (áldás vagy átok formájában) teremtő, ható erővel bír a beszélő és a hallgató életében (5Móz 30:19 nyomán). Ebben a keretben Nóé kimondott átka (9:25) nem puszta érzelmi kifakadás, hanem — Capps elve szerint — egy szó-aktus, amelynek saját súlya és következménye van, függetlenül attól, hogy erkölcsileg indokolt volt-e. Ez a szemszög hangsúlyozza a kimondott szó felelősségét, de **nem old fel semmit a fenti ⚠️ pontban jelzett történelmi-etikai problémából**, és nem tekinthető a szakasz elsődleges forrásmagyarázatának. *Forrás:* Charles Capps, *The Tongue: A Creative Force* (1976).
 
 ---
 
@@ -209,4 +209,4 @@ Szólj, ha ezeket rögzítsem a `PaRDeS_motivumok.md`-ben (v19).
 
 ---
 
-**Lezárt kérdés:** a Derek Prince-integráció (6:1-8-hoz) megtörtént — lásd `1Moz_6v1-8_bovitett.md`, Alkalmazás 4. pont. A Noé-*toledot* ezzel a szakasszal lezárul (6:9-9:29) — a következő logikai egység az 1Móz 10 (népek táblázata) lenne.
+A Noé-*toledot* ezzel a szakasszal lezárul (6:9-9:29) — a következő logikai egység az 1Móz 10 (népek táblázata) lenne.
