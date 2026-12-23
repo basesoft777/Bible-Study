@@ -1,7 +1,7 @@
 # 1Móz 6:9-22 — bővített PaRDeS tanulmány
 
-*v3 — 2026.12.23 (F75, 5. menet: a 17. v. kulcsszava נֶפֶשׁ חַיָּה [H5315+H2416]
-helyett רוּחַ חַיִּים [H7307+H2416] a kulcsszó-táblában és a 7. szakaszban, a
+*v3 — 2026-12-23 (F75, 5. menet: a 17. v. kulcsszava nefesh chajjá [H5315+H2416]
+helyett rúach chajjim [H7307+H2416] a kulcsszó-táblában és a 7. szakaszban, a
 két ráépülő megjegyzés ehhez igazítva; az „Alkalmazás és tanítványság" rész
 és a nevesített tanítóra mutató „Nyitott kérdés" kivéve [DT1244])*
 *v2 — 2026.09.03 (Új, kötelező 7. szakasz — Lexikai audit — felvéve;

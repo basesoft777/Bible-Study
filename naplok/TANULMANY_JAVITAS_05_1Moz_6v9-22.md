@@ -47,3 +47,7 @@ Keresés a tanulmányban a tanítói lista neveire, az „Alkalmazás és tanít
 
 - A 17. v. Károli-idézete „elvesszek”; a `Karoli_1908.tsv`-ben „elveszessek”.
 - Az `1Moz_6v1-8` és az `1Moz_7v1-24` audittáblája a H7307-re 377 előfordulást ad; a mai lekérdezés 378-at.
+
+## Kapu
+
+- Az E12 a tanulmány új proveniencia-soraira figyelmeztet, mert `.tsv` fájlnevet tartalmaznak. A sorokat a brief B. 4. pontja kéri, ezért maradnak.
