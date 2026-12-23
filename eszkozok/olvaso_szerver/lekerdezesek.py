@@ -724,9 +724,13 @@ _GYAKORISAG_ERTEK = r'(?:c\. )?\d+'
 _NYERS_GYAKORISAG_RE = re.compile(r'(\S+?)_(%s?(?=3(?:masculine|feminine))|%s)' % (_GYAKORISAG_ERTEK, _GYAKORISAG_ERTEK))
 
 
+# a nyers forrásban a dagesses pe (és a pe sofit) helyén mem áll; a gondozott szöveg javítja, ezért a kulcsban egy betű
+_PE_MEM = str.maketrans('\u05e4\u05e3\u05dd', '\u05de\u05de\u05de')
+
+
 def _szokulcs(szo):
-    """A szó betűi és számjegyei (ékezet, pont és írásjel nélkül): a nyers és a gondozott szöveg szavai ezen egyeznek."""
-    return ''.join(c for c in szo if c.isalnum())
+    """A szó betűi és számjegyei (ékezet, pont és írásjel nélkül, pe = mem): a nyers és a gondozott szöveg szavai ezen egyeznek."""
+    return ''.join(c for c in szo if c.isalnum()).translate(_PE_MEM)
 
 
 def _nyers_helyek(nyers):

@@ -49,6 +49,15 @@ class TestThayerJavitas(unittest.TestCase):
             q.thayer_javitas('ab', [('zz', 'X')])
 
 
+class TestGyakorisagHelye(unittest.TestCase):
+    def test_pe_mem_javitott_szo_utan(self):
+        # H6440 sz2 (F241-KI23.9): a nyers szöveg „מָּנִים_2123”, a gondozott „פָּנִים”: a szám a többes szám után áll
+        helyek = q._nyers_helyek('or paneh [\u05de\u05b8\u05bc\u05e0\u05b6\u05d4], plural \u05de\u05b8\u05bc\u05e0\u05b4\u05d9\u05dd_2123 noun')
+        szoveg = 'or paneh [\u05e4\u05b8\u05bc\u05e0\u05b6\u05d4], plural \u05e4\u05b8\u05bc\u05e0\u05b4\u05d9\u05dd noun'
+        self.assertEqual(q._gyakorisaggal('', szoveg, '2123', helyek),
+                         ('', szoveg.replace(' noun', '_2123 noun')))
+
+
 @unittest.skipUnless(VAN_DB, 'nincs pardes.db')
 class TestAngolAdatbazis(unittest.TestCase):
     @classmethod

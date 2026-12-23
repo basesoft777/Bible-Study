@@ -629,6 +629,24 @@ class F202Szocikkhatar(unittest.TestCase):
                 self.assertEqual(k['utvonal'], 'fej', (st, kov))
 
 
+class EgyesitKeziMezo(unittest.TestCase):
+    """F241-KI23.9: a gondozott sor kézi `jel` mezője nem veszhet el csendben a háromutas egyesítésben."""
+
+    @staticmethod
+    def sor(jel, szoveg):
+        return {'strong': 'H0001', 'sorszam': '1', 'jel': jel, 'szoveg': szoveg, 'utvonal': '1', 'belso_fejek': ''}
+
+    def test_kezi_jel_utkozik(self):
+        for uj in ([self.sor('1.', 'b')], []):
+            with self.assertRaises(bont.Utkozes) as h:
+                bont.egyesit([self.sor('2.', 'a')], [self.sor('1.', 'a')], uj)
+            self.assertIn('jel', h.exception.lista[0][2])
+
+    def test_kezi_jel_marad_vagy_egyezik(self):
+        self.assertEqual(bont.egyesit([self.sor('2.', 'a')], [self.sor('1.', 'a')], [self.sor('1.', 'a')])[0][0]['jel'], '2.')
+        self.assertEqual(bont.egyesit([self.sor('2.', 'a')], [self.sor('1.', 'a')], [self.sor('2.', 'b')])[0][0]['jel'], '2.')
+
+
 class Determinizmus(unittest.TestCase):
     def test_ellenoriz(self):
         import tempfile

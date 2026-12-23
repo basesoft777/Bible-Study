@@ -930,7 +930,7 @@ class Utkozes(Exception):
 def egyesit(sajat, regi, uj):
     """Háromutas egyesítés sorlistákon (dict-ek, kulcs: strong + sorszam): (sorok, statisztika); ütközésnél `Utkozes`, semmit nem ad.
     `sajat`: a gondozott tábla sorai (`eredet` oszloppal), `regi` / `uj`: a régi és az új nyers bontás. A döntés a `szoveg`-en;
-    a duplikált kulcs, és a gondozott sor kézi `utvonal` / `belso_fejek` mezőjének elvesztése ütközés (nem csendes veszteség)."""
+    a duplikált kulcs, és a gondozott sor kézi `jel` / `utvonal` / `belso_fejek` mezőjének elvesztése ütközés (nem csendes veszteség)."""
     utk = []
 
     def kulcsolt(sorok, nev):
@@ -946,7 +946,7 @@ def egyesit(sajat, regi, uj):
 
     def kezi_veszne(a, b, c):
         """A gondozott sor mezői, amelyek a régi bontástól eltérnek (kézi), és az eredményben (`c`; None: törlés) elvesznének."""
-        return [f for f in ('utvonal', 'belso_fejek')
+        return [f for f in ('jel', 'utvonal', 'belso_fejek')
                 if (a.get(f) or '') != (b.get(f) or '') and (c is None or (a.get(f) or '') != (c.get(f) or ''))]
     for k in list(u) + [k for k in s if k not in u]:
         a, b, c = s.get(k), r.get(k), u.get(k)

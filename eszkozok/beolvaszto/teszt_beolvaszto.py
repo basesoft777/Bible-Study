@@ -766,6 +766,66 @@ def _atir(ut, a, b, db=1):
     return regi
 
 
+LEKERULT_UT = 'naplok/BEOLVASZTAS/bdb_pr/listak/tilto_lekerult.tsv'
+ENGEDELY_UT = 'naplok/BEOLVASZTAS/bdb_pr/engedelyezett_torlesek.tsv'
+
+
+def _lekerult_sorok(rel):
+    with open(os.path.join(GYOKER, *rel.split('/')), encoding='utf-8-sig') as f:
+        sorok = [x.rstrip('\r\n') for x in f if x.strip() and not x.startswith('#')]
+    fej = sorok[0].split('\t')
+    return [dict(zip(fej, x.split('\t'))) for x in sorok[1:]]
+
+
+def _lekerult_bajok(sorok, engedelyek, jegyzek, sefaria_van):
+    """A tiltólistáról lekerült sor vagy pontosan egy, azonos kulcsú engedélysorral, vagy két megnevezett tanúval
+    (SEFARIA_BDB és TAHOT, `igazol`, az idézet a tanúfájlban megtalálható) mehet át; a hibás sorok leírása."""
+    bajok = []
+    for r in sorok:
+        nev = '%s %s → %s' % (r['strong'], r['tiltott_regi'], r['tiltott_uj'])
+        if 'strong=%s|' % r['strong'] not in r['kulcs'] + '|':
+            bajok.append(nev + ': a `kulcs` nem a Strong-számé')
+        elif r['engedelysor'] != '-':
+            jel = r['engedelysor'].split(': ', 1)[-1]
+            db = sum((e['tabla'], e['kulcs'], e['mezo']) == (r['tabla'], r['kulcs'], r['mezo'])
+                     and '%s → %s (%s)' % (e['regi'], e['uj'], e['fajta']) == jel for e in engedelyek)
+            if db != 1:
+                bajok.append(nev + ': az azonos kulcsú engedélysorok száma %d, nem 1' % db)
+        else:
+            tanuk = B.tanu_bont(r['ok'].partition('tanuk: ')[2]) or []
+            for tanu in ('SEFARIA_BDB', 'TAHOT'):
+                megvan = [t for t in tanuk if t[0] == tanu and t[2] == 'igazol' and
+                          (tanu == 'SEFARIA_BDB' and not sefaria_van or jegyzek.idezet_megvan(t[0], t[1], t[3]))]
+                if not megvan:
+                    bajok.append(nev + ': nincs megtalálható %s tanú' % tanu)
+    return bajok
+
+
+def test_n_tilto_lekerult():
+    sorok, engedelyek = _lekerult_sorok(LEKERULT_UT), _lekerult_sorok(ENGEDELY_UT)
+    j = B.Jegyzek.betolt(GYOKER)
+    archivum = os.path.join(GYOKER, j.ut('SEFARIA_BDB'))          # abszolút útnál a GYOKER elmarad
+    sefaria_van = os.path.isdir(archivum)
+    if not sefaria_van:
+        print('FIGYELEM test_n_tilto_lekerult: nincs tanúarchívum, a Sefaria-idézetek keresése kimarad')
+    assert sorok and not _lekerult_bajok(sorok, engedelyek, j, sefaria_van), \
+        _lekerult_bajok(sorok, engedelyek, j, sefaria_van)
+    # próbasértés az engedélysoros ágon: másik kulcs, illetve kétszeres engedélysor
+    e = next(r for r in sorok if r['engedelysor'] != '-')
+    assert _lekerult_bajok([dict(e, mezo='nincs_ilyen')], engedelyek, j, sefaria_van)
+    assert _lekerult_bajok([e], engedelyek * 2, j, sefaria_van)
+    # próbasértés a tanús ágon: hiányzó tanú, cáfoló tanú, meg nem található idézet
+    t = next(r for r in sorok if r['engedelysor'] == '-')
+    fej, _, tetelek = t['ok'].partition('tanuk: ')
+    sef, tahot = tetelek.split(' ;; ', 1)
+    rosszak = [sef, tahot, tetelek.replace('::igazol::', '::cafol::'),
+               sef + ' ;; ' + tahot.rsplit('::', 1)[0] + '::nincs ilyen szó']
+    if sefaria_van:
+        rosszak.append(sef.rsplit('::', 1)[0] + '::nincs ilyen idézet ;; ' + tahot)
+    for rossz in rosszak:
+        assert _lekerult_bajok([dict(t, ok=fej + 'tanuk: ' + rossz)], engedelyek, j, sefaria_van), rossz
+
+
 def test_m_tanu_oszlopok():
     with ideiglenes_repo() as g:
         _ir(g, 'konkordancia/Macula_heber_X.tsv', [
