@@ -236,6 +236,11 @@ def idez(parok):
 
 
 def tsv_ir(nev, megj, fej, sorok):
+    for n, s_ in enumerate(sorok):     # a repóba csak rövid Sefaria-idézet kerülhet (a szerkesztő, 2026-12-23)
+        for t in ' ;; '.join(map(str, s_)).split(' ;; '):
+            i = t.find('SEFARIA_BDB::')
+            if i >= 0 and len(t[i:].split('::', 3)[-1].split('\t')[0]) > 300:
+                raise SystemExit('HIBA: %s %d. sor: 300 karakternél hosszabb Sefaria-idézet' % (nev, n + 3))
     with open(os.path.join(GY, MAPPA, nev), 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(['# ' + megj, '\t'.join(fej)] + ['\t'.join(' '.join(x.split()) if '\t' in x or '\n' in x
                                                             else x for x in s) for s in sorok]) + '\n')

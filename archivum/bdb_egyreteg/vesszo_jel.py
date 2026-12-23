@@ -120,11 +120,29 @@ def _helyek(idezo, st):
             yield fajl, q, a, b, db
 
 
-def tanu(idezo, st, t, i, j):
+_SZO_ES_KOZ = re.compile(r'([^\s,;:.()\[\]]+)([\s,;:.()\[\]]*)$')
+
+
+def _zaro_jelek(koz):
+    return koz.count(';') + koz.count(':')
+
+
+def _kozvetlen(q, a, elvart):
+    """A `q[a:]` idegen futam ott áll-e, ahol nálunk a jel: a megelőző szó és a futam közt pontosan annyi „;”/„:” van, mint
+    a mi szövegünkben a megelőző szó és a „, ;” közt (`elvart`), és „.” csak latin betűs rövidítés végén („id.”, „NPers.”)."""
+    m = _SZO_ES_KOZ.search(q[:a])
+    if not m or _zaro_jelek(m[2]) != elvart:
+        return False
+    return '.' not in m[2] or not any('\u05d0' <= c <= '\u05ea' for c in m[1])
+
+
+def tanu(idezo, st, t, i, j, szigoru=True):
     """(fájl, idézet, kiesett szavak száma, egyezés módja) a szócikk Sefaria-szövegéből, ha ugyanazon a helyen idegen írás áll
     a „, ;” helyén: ugyanaz a megelőző szó (héber szópárnál a sorrend eltérhet), és vagy ugyanaz a következő szó, vagy a
     megelőző szó után az egész szócikkben egyetlen ilyen hely van; különben None."""
     elott, utan = szomszedok(t, i, j)
+    m_ = _SZO_ES_KOZ.search(t[:i])
+    elvart = _zaro_jelek(m_[2]) if m_ else 0
     if not elott:
         return None
     heber = lambda w: any('\u05d0' <= c <= '\u05ea' for c in w)
@@ -132,7 +150,7 @@ def tanu(idezo, st, t, i, j):
     jeloltek = []
     for fajl, q, b, a, db in _helyek(idezo, st):
         bal = szavak_elott(q, b, 2)
-        if not bal:
+        if not bal or (szigoru and not _kozvetlen(q, b, elvart)):
             continue
         if egyezik(elott, bal[-1]):
             mod = 'azonos megelőző szó'
@@ -189,6 +207,7 @@ def helyek_jelolese(idezo, nyers, vegso, EN, HU):
     """A végső cellák „, ;” helyei: ahol a Sefaria mutatja a kiesett szót, új csereelem a `vegso`-ba. Vissza:
     (bejelölt sorok, kimaradt sorok) [(nyelv, strong, kulcs, szöveg-környezet, megjegyzés)]."""
     be, ki = [], []
+    nem_itt = 'a Sefaria idegen szava nem a jel helyén áll (a „;” után): nyitva, KI23.5'
     cella = {c: vegso_szoveg(nyers[c]['szoveg' if c[0] == EN else 'forditas_hu'], vegso.get(c, [])) for c in nyers}
     angol = {}                                              # (strong, szakasz) -> [(előtte, utána, tanú | None, héber előtte)]
     n = 0
@@ -226,13 +245,15 @@ def helyek_jelolese(idezo, nyers, vegso, EN, HU):
         veg, sav = cella[c]
         for m in reversed(list(VESSZO.finditer(veg))):
             r = tanu(idezo, d['strong'], veg, m.start(), m.end())
+            mashol = not r and tanu(idezo, d['strong'], veg, m.start(), m.end(), szigoru=False)
             kulcs = (d['strong'], d['sorszam'])
-            angol.setdefault(kulcs, []).insert(0, (szomszedok(veg, m.start(), m.end()), r))
+            angol.setdefault(kulcs, []).insert(0, (szomszedok(veg, m.start(), m.end()), r, bool(mashol)))
             sor = ('en', d['strong'], d['sorszam'], veg[max(m.start() - 30, 0):m.end() + 15])
             if r and betesz(c, veg, sav, m, r, r[3]):
                 be.append(sor + ('%d kiesett szó; %s' % (r[2], r[3]),))
             else:
-                ki.append(sor + ('a Sefaria nem mutat ugyanitt kiesett szót' if not r else 'a hely más javítás darabjában áll',))
+                ki.append(sor + (nem_itt if mashol else 'a Sefaria nem mutat ugyanitt kiesett szót' if not r
+                                 else 'a hely más javítás darabjában áll',))
     for c in sorted(c for c in nyers if c[0] == HU):
         d = nyers[c]
         veg, sav = cella[c]
@@ -259,7 +280,7 @@ def helyek_jelolese(idezo, nyers, vegso, EN, HU):
             if p is None:
                 ki.append(sor + ('az angol párban a hely nincs meg vagy nem egyértelmű',))
             elif p[1] is None:
-                ki.append(sor + ('az angol párnál sincs Sefaria-tanú',))
+                ki.append(sor + (nem_itt if p[2] else 'az angol párnál sincs Sefaria-tanú',))
             elif betesz(c, veg, sav, m, p[1], p[1][3]):
                 be.append(sor + ('az angol párral',))
             else:

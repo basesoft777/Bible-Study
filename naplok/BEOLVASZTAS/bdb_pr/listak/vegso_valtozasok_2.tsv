@@ -5,7 +5,7 @@ adat/bdb_szakaszok.tsv	strong=H0006|sorszam=4	szoveg	1/1	1053	21:18	21:28	mai	pa
 adat/bdb_szakaszok.tsv	strong=H0006|sorszam=8	szoveg	1/1	193	Ezek 22:17	Ezek 22:27	mai	par:143:bdb_pr-46394
 adat/bdb_szakaszok.tsv	strong=H0006|sorszam=8	szoveg	1/1	354	Job 12:13	Job 12:23	mai	par:144:bdb_pr-46395
 adat/bdb_szakaszok.tsv	strong=H0011|sorszam=3	szoveg	1/1	63	Job 28:32	Job 28:22	mai	par:438:bdb_pr-59996
-adat/bdb_szakaszok.tsv	strong=H0040|sorszam=4	szoveg	1/1	13	Psa 34:1	Psalm 34:1	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-00070;eng:15:en:H0040
+adat/bdb_szakaszok.tsv	strong=H0040|sorszam=4	szoveg	1/1	13	Psa 34:1	Psalm 34:1	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-00070;eng:14:en:H0040
 adat/bdb_szakaszok.tsv	strong=H0047|sorszam=4	szoveg	1/1	0	angels  Psa 78:25	angels Psa 78:25	saját igazolás nélkül; engedélyezett törlés (kettozott_konyv)	bdb_pr-00081;eng:0:en:H0047
 adat/bdb_szakaszok.tsv	strong=H0056|sorszam=3	szoveg	1/1	323	1Sam 24:4	Isa 24:4	mai	par:272:bdb_pr-51317
 adat/bdb_szakaszok.tsv	strong=H0068|sorszam=2	szoveg	1/1	145	אֶבֶן, ;	אֶבֶן, […];	kiesett idegen szó jelölése	vv:1:H0068
@@ -20,11 +20,11 @@ adat/bdb_szakaszok.tsv	strong=H0251|sorszam=3	szoveg	1/1	182	אַח, ;	אַח, [
 adat/bdb_szakaszok.tsv	strong=H0259|sorszam=2	szoveg	1/1	119	חַד, ;	חַד, […];	kiesett idegen szó jelölése	vv:4:H0259
 adat/bdb_szakaszok.tsv	strong=H0303|sorszam=2	szoveg	1/1	186	Judges 1:37	Judges 1:31	mai	par:446:bdb_pr-63537
 adat/bdb_szakaszok.tsv	strong=H0312|sorszam=2	szoveg	1/1	1445	Hosea 6:14	Deut 6:14	mai	par:155:bdb_pr-46656
-adat/bdb_szakaszok.tsv	strong=H0319|sorszam=3	szoveg	1/1	15	Psa 139:9	Psalm 139:9	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-00746;eng:16:en:H0319
+adat/bdb_szakaszok.tsv	strong=H0319|sorszam=3	szoveg	1/1	15	Psa 139:9	Psalm 139:9	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-00746;eng:15:en:H0319
 adat/bdb_szakaszok.tsv	strong=H0398|sorszam=7	szoveg	1/1	35	2Sam 22:26	2Sam 2:26	mai	par:56:bdb_pr-42413
 adat/bdb_szakaszok.tsv	strong=H0423|sorszam=2	szoveg	1/1	62	24:11	24:41	mai	par:352:bdb_pr-54788
 adat/bdb_szakaszok.tsv	strong=H0430|sorszam=15	szoveg	1/1	520	149:9	108:14	mai	par:15:bdb_pr-38912
-adat/bdb_szakaszok.tsv	strong=H0430|sorszam=6	szoveg	1/1	7	Psa 97:7	Psalm 97:7	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-01266;eng:17:en:H0430
+adat/bdb_szakaszok.tsv	strong=H0430|sorszam=6	szoveg	1/1	7	Psa 97:7	Psalm 97:7	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-01266;eng:16:en:H0430
 adat/bdb_szakaszok.tsv	strong=H0446|sorszam=5	szoveg	1/1	28	17:3	17:13	mai	par:379:bdb_pr-56478
 adat/bdb_szakaszok.tsv	strong=H0457|sorszam=4	szoveg	2/2	659	Psa	1Chron	saját igazolás nélkül	bdb_pr-01316
 adat/bdb_szakaszok.tsv	strong=H0461|sorszam=6	szoveg	1/1	35	Ezek 10:18	Ezra 10:18	mai	par:401:bdb_pr-57648
@@ -41,7 +41,7 @@ adat/bdb_szakaszok.tsv	strong=H0595|sorszam=3	szoveg	1/1	2498	Gen 24:14	Gen 24:1
 adat/bdb_szakaszok.tsv	strong=H0622|sorszam=4	szoveg	1/1	236	Josh 2:16	Joel 2:16	mai	par:134:bdb_pr-46167
 adat/bdb_szakaszok.tsv	strong=H0622|sorszam=9	szoveg	1/1	552	Habakkuk 1:25	Habakkuk 1:15	mai	par:135:bdb_pr-46173
 adat/bdb_szakaszok.tsv	strong=H0653|sorszam=3	szoveg	1/1	209	Jer 23:18	Jer 23:12	mai	par:419:bdb_pr-58523
-adat/bdb_szakaszok.tsv	strong=H0689|sorszam=3	szoveg	1/1	18	Amos  8:8	Amos 8:8	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-02043;eng:18:en:H0689
+adat/bdb_szakaszok.tsv	strong=H0689|sorszam=3	szoveg	1/1	18	Amos  8:8	Amos 8:8	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-02043;eng:17:en:H0689
 adat/bdb_szakaszok.tsv	strong=H0702|sorszam=3	szoveg	1/1	256	אַרְבַּע,, , ;	אַרְבַּע,, , […];	kiesett idegen szó jelölése	vv:5:H0702
 adat/bdb_szakaszok.tsv	strong=H0713|sorszam=4	szoveg	1/1	205	35:8	35:6	mai	par:274:bdb_pr-51443
 adat/bdb_szakaszok.tsv	strong=H0727|sorszam=13	szoveg	1/1	132	7:84	7:89	mai	par:133:bdb_pr-46132
@@ -61,12 +61,12 @@ adat/bdb_szakaszok.tsv	strong=H0948|sorszam=2	szoveg	1/1	69	בּוּץ, ;	בּו
 adat/bdb_szakaszok.tsv	strong=H0953|sorszam=6	szoveg	1/1	78	40:13	40:15	mai	par:231:bdb_pr-49665
 adat/bdb_szakaszok.tsv	strong=H0954|sorszam=6	szoveg	1/1	50	Ezekiel 8:22	Ezra 8:22	mai	par:179:bdb_pr-47634
 adat/bdb_szakaszok.tsv	strong=H0957|sorszam=2	szoveg	1/1	189	Exod 29:19	Ezek 29:19	mai	par:367:bdb_pr-55770
-adat/bdb_szakaszok.tsv	strong=H0974|sorszam=7	szoveg	1/1	41	Psa 26:2	Psalm 26:2	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-03012;eng:19:en:H0974
-adat/bdb_szakaszok.tsv	strong=H0974|sorszam=8	szoveg	1/1	31	Psa 95:9	Psalm 95:9	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-03015;eng:20:en:H0974
+adat/bdb_szakaszok.tsv	strong=H0974|sorszam=7	szoveg	1/1	41	Psa 26:2	Psalm 26:2	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-03012;eng:18:en:H0974
+adat/bdb_szakaszok.tsv	strong=H0974|sorszam=8	szoveg	1/1	31	Psa 95:9	Psalm 95:9	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-03015;eng:19:en:H0974
 adat/bdb_szakaszok.tsv	strong=H0977|sorszam=12	szoveg	1/1	62	13:12	13:2	mai	par:152:bdb_pr-46572
 adat/bdb_szakaszok.tsv	strong=H0977|sorszam=16	szoveg	1/1	22	Exodus 18:28	Exodus 18:25	mai	par:153:bdb_pr-46573
 adat/bdb_szakaszok.tsv	strong=H0982|sorszam=10	szoveg	1/1	7	Deut 28:32	Deut 28:52	mai	par:183:bdb_pr-47775
-adat/bdb_szakaszok.tsv	strong=H0982|sorszam=11	szoveg	1/1	19	Psa 33:21	Psalm 33:21	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-03039;eng:21:en:H0982
+adat/bdb_szakaszok.tsv	strong=H0982|sorszam=11	szoveg	1/1	19	Psa 33:21	Psalm 33:21	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-03039;eng:20:en:H0982
 adat/bdb_szakaszok.tsv	strong=H0990|sorszam=3	szoveg	1/1	573	15:19	32:19	mai	par:221:bdb_pr-49382
 adat/bdb_szakaszok.tsv	strong=H0995|sorszam=21	szoveg	1/1	11	Isa 10:12	Isa 10:13	mai	par:341:bdb_pr-54113
 adat/bdb_szakaszok.tsv	strong=H0996|sorszam=4	szoveg	1/1	68	בֵּינֵי, , ;	בֵּינֵי, , […];	kiesett idegen szó jelölése	vv:8:H0996
@@ -94,7 +94,7 @@ adat/bdb_szakaszok.tsv	strong=H1272|sorszam=8	szoveg	1/1	104	1Chr 8:18	1Chr 8:13
 adat/bdb_szakaszok.tsv	strong=H1272|sorszam=8	szoveg	1/1	133	Prov 19:16	Prov 19:26	mai	par:237:bdb_pr-49736
 adat/bdb_szakaszok.tsv	strong=H1300|sorszam=4	szoveg	1/1	145	Exod 21:15	Ezek 21:15	mai	par:380:bdb_pr-56480
 adat/bdb_szakaszok.tsv	strong=H1303|sorszam=2	szoveg	1/1	432	וְאֶת קוֺצֵי	וְאֶתקֿוֺצֵי	saját igazolás nélkül	bdb_pr-04333
-adat/bdb_szakaszok.tsv	strong=H1310|sorszam=3	szoveg	1/1	15	Joel  4:13	Joel 4:13	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-04353;eng:22:en:H1310
+adat/bdb_szakaszok.tsv	strong=H1310|sorszam=3	szoveg	1/1	15	Joel  4:13	Joel 4:13	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-04353;eng:21:en:H1310
 adat/bdb_szakaszok.tsv	strong=H1314|sorszam=3	szoveg	1/1	224	Isaiah 39:9	Isaiah 39:2	mai	par:363:bdb_pr-55371
 adat/bdb_szakaszok.tsv	strong=H1396|sorszam=4	szoveg	1/1	92	2Sam 1:24	2Sam 1:23	mai	par:368:bdb_pr-55783
 adat/bdb_szakaszok.tsv	strong=H1397|sorszam=2	szoveg	1/1	77	גְּבַר, ;	גְּבַר, […];	kiesett idegen szó jelölése	vv:14:H1397
@@ -184,16 +184,16 @@ adat/bdb_szakaszok.tsv	strong=H2388|sorszam=28	szoveg	1/1	64	2Sam 11:5	2Sam 15:5
 adat/bdb_szakaszok.tsv	strong=H2406|sorszam=4	szoveg	1/1	63	חִנְטִין,, ;	חִנְטִין,, […];	kiesett idegen szó jelölése	vv:47:H2406
 adat/bdb_szakaszok.tsv	strong=H2406|sorszam=4	szoveg	1/1	667	1 Chronicles 20:21	1 Chronicles 21:20	mai	par:4:bdb_pr-55306
 adat/bdb_szakaszok.tsv	strong=H2450|sorszam=4	szoveg	1/1	105	Judg 16:19	judges 16:19	mai	par:175:bdb_pr-47392
-adat/bdb_szakaszok.tsv	strong=H2505|sorszam=17	szoveg	1/1	24	Joel  4:2	Joel 4:2	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-10461;eng:24:en:H2505
+adat/bdb_szakaszok.tsv	strong=H2505|sorszam=17	szoveg	1/1	24	Joel  4:2	Joel 4:2	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-10461;eng:23:en:H2505
 adat/bdb_szakaszok.tsv	strong=H2543|sorszam=5	szoveg	1/1	81	Genesis 30:48	Genesis 30:43	mai	par:202:bdb_pr-48475
 adat/bdb_szakaszok.tsv	strong=H2554|sorszam=5	szoveg	1/1	43	Exod 22:26	Ezek 22:26	mai	par:427:bdb_pr-59069
 adat/bdb_szakaszok.tsv	strong=H2568|sorszam=3	szoveg	1/1	72	חֲמֵשׁ,, , ;	חֲמֵשׁ,, , […];	kiesett idegen szó jelölése	vv:48:H2568
 adat/bdb_szakaszok.tsv	strong=H2572|sorszam=5	szoveg	1/1	76	Ezek 27:18	Exod 27:18	mai	par:342:bdb_pr-54203
 adat/bdb_szakaszok.tsv	strong=H2583|sorszam=3	szoveg	1/1	248	Exodus 13:26	Exodus 13:20	mai	par:167:bdb_pr-47128
 adat/bdb_szakaszok.tsv	strong=H2595|sorszam=2	szoveg	1/1	70	2Sam 13:19	1Sam 13:19	mai	par:254:bdb_pr-50743
-adat/bdb_szakaszok.tsv	strong=H2595|sorszam=7	szoveg	1/1	27	Psa 57:5	Psalm 57:5	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-10828;eng:25:en:H2595
+adat/bdb_szakaszok.tsv	strong=H2595|sorszam=7	szoveg	1/1	27	Psa 57:5	Psalm 57:5	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-10828;eng:24:en:H2595
 adat/bdb_szakaszok.tsv	strong=H2617|sorszam=16	szoveg	1/1	121	41:11	40:11	mai	par:323:bdb_pr-53854
-adat/bdb_szakaszok.tsv	strong=H2617|sorszam=23	szoveg	1/1	37	Psa 89:50	Psalm 89:50	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-10932;eng:26:en:H2617
+adat/bdb_szakaszok.tsv	strong=H2617|sorszam=23	szoveg	1/1	37	Psa 89:50	Psalm 89:50	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-10932;eng:25:en:H2617
 adat/bdb_szakaszok.tsv	strong=H2625|sorszam=2	szoveg	1/1	158	Josh 1:4	Joel 1:4	mai	par:434:bdb_pr-59696
 adat/bdb_szakaszok.tsv	strong=H2645|sorszam=5	szoveg	1/1	26	Psa 3:8	2Chr 3:8	mai	par:412:bdb_pr-58079
 adat/bdb_szakaszok.tsv	strong=H2645|sorszam=5	szoveg	1/1	35	Psalm 3:9	2Chr 3:9	mai	par:413:bdb_pr-58080
@@ -201,7 +201,7 @@ adat/bdb_szakaszok.tsv	strong=H2648|sorszam=3	szoveg	1/1	93	Psalm 31:28	Psalm 31
 adat/bdb_szakaszok.tsv	strong=H2651|sorszam=2	szoveg	1/1	79	חָפְנִי,, ;	חָפְנִי,, […];	kiesett idegen szó jelölése	vv:49:H2651
 adat/bdb_szakaszok.tsv	strong=H2658|sorszam=3	szoveg	1/1	231	יַחְפְּרוּ  Job 39:21	יַחְמְּרוּ Job 39:21	saját igazolás nélkül; engedélyezett törlés (kettozott_konyv)	bdb_pr-11141;eng:1:en:H2658
 adat/bdb_szakaszok.tsv	strong=H2717|sorszam=11	szoveg	1/1	17	Ezekiel 19:17	Ezekiel 19:7	mai	par:270:bdb_pr-51280
-adat/bdb_szakaszok.tsv	strong=H2742|sorszam=5	szoveg	1/1	50	עֵמֶק הֶחָרוּץ Joel  4:14	הֶחָרוּץ עֵמֶק Joel 4:14	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-11516;eng:27:en:H2742
+adat/bdb_szakaszok.tsv	strong=H2742|sorszam=5	szoveg	1/1	50	עֵמֶק הֶחָרוּץ Joel  4:14	הֶחָרוּץ עֵמֶק Joel 4:14	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-11516;eng:26:en:H2742
 adat/bdb_szakaszok.tsv	strong=H2775|sorszam=3	szoveg	1/1	66	חַרְסָא, ;	חַרְסָא, […];	kiesett idegen szó jelölése	vv:50:H2775
 adat/bdb_szakaszok.tsv	strong=H2803|sorszam=15	szoveg	1/1	332	Gen 31:13	Gen 31:15	mai	par:182:bdb_pr-47761
 adat/bdb_szakaszok.tsv	strong=H2803|sorszam=2	szoveg	1/1	52	חֲשַׁב, ;	חֲשַׁב, […];	kiesett idegen szó jelölése	vv:51:H2803
@@ -225,7 +225,7 @@ adat/bdb_szakaszok.tsv	strong=H3045|sorszam=9	szoveg	1/1	72	Deut 1:29	Deut 1:39	
 adat/bdb_szakaszok.tsv	strong=H3051|sorszam=2	szoveg	1/1	27	יְהַב, ;	יְהַב, […];	kiesett idegen szó jelölése	vv:57:H3051
 adat/bdb_szakaszok.tsv	strong=H3063|sorszam=11	szoveg	1/1	84	4:20;	4:30;	saját igazolás nélkül	bdb_pr-12912
 adat/bdb_szakaszok.tsv	strong=H3068|sorszam=10	szoveg	1/1	147	19:10	19:19	mai	par:281:bdb_pr-51739
-adat/bdb_szakaszok.tsv	strong=H3092|sorszam=12	szoveg	1/1	27	עֵמֶק יְהוֺשָׁפָט Joel  4:2	יְהוֺשָׁפָט עֵמֶק Joel 4:2	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-12952;eng:28:en:H3092
+adat/bdb_szakaszok.tsv	strong=H3092|sorszam=12	szoveg	1/1	27	עֵמֶק יְהוֺשָׁפָט Joel  4:2	יְהוֺשָׁפָט עֵמֶק Joel 4:2	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-12952;eng:27:en:H3092
 adat/bdb_szakaszok.tsv	strong=H3117|sorszam=2	szoveg	1/1	58	יומָא, ;	יומָא, […];	kiesett idegen szó jelölése	vv:58:H3117
 adat/bdb_szakaszok.tsv	strong=H3205|sorszam=2	szoveg	1/1	69	יְלִיד,, ;	יְלִיד,, […];	kiesett idegen szó jelölése	vv:59:H3205
 adat/bdb_szakaszok.tsv	strong=H3205|sorszam=5	szoveg	1/1	506	Jer 31:18	Jer 31:8	mai	par:73:bdb_pr-43558
@@ -251,7 +251,7 @@ adat/bdb_szakaszok.tsv	strong=H3318|sorszam=42	szoveg	1/1	355	Numbers 17:28	Numb
 adat/bdb_szakaszok.tsv	strong=H3318|sorszam=43	szoveg	1/1	61	15:3	15:13	mai	par:41:bdb_pr-41857
 adat/bdb_szakaszok.tsv	strong=H3318|sorszam=44	szoveg	1/1	81	Jeremiah 5:44	Jeremiah 51:44	mai	par:42:bdb_pr-41862
 adat/bdb_szakaszok.tsv	strong=H3318|sorszam=8	szoveg	1/1	116	1Sam 25:27	1Sam 25:37	mai	par:36:bdb_pr-41806
-adat/bdb_szakaszok.tsv	strong=H3336|sorszam=5	szoveg	1/1	32	Psa 103:14	Psalm 103:14	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-14061;eng:29:en:H3336
+adat/bdb_szakaszok.tsv	strong=H3336|sorszam=5	szoveg	1/1	32	Psa 103:14	Psalm 103:14	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-14061;eng:28:en:H3336
 adat/bdb_szakaszok.tsv	strong=H3341|sorszam=9	szoveg	1/2	27	[…]	[…] ()	jel vissza	bdb_pr-14069
 adat/bdb_szakaszok.tsv	strong=H3368|sorszam=4	szoveg	1/1	279	24:1	24:4	mai	par:278:bdb_pr-51672
 adat/bdb_szakaszok.tsv	strong=H3368|sorszam=7	szoveg	1/1	88	1:11	10:11	mai	par:279:bdb_pr-51677
@@ -317,7 +317,7 @@ adat/bdb_szakaszok.tsv	strong=H3844|sorszam=3	szoveg	1/1	1065	Jer 22:26	Jer 22:2
 adat/bdb_szakaszok.tsv	strong=H3847|sorszam=11	szoveg	1/1	562	1Sam 1:24	2Sam 1:24	mai	par:193:bdb_pr-48093
 adat/bdb_szakaszok.tsv	strong=H3847|sorszam=5	szoveg	1/1	803	35:18	109:18	mai	par:192:bdb_pr-48089
 adat/bdb_szakaszok.tsv	strong=H3852|sorszam=3	szoveg	1/1	573	Jer 48:4	Jer 48:45	mai	par:384:bdb_pr-56777
-adat/bdb_szakaszok.tsv	strong=H3856|sorszam=6	szoveg	1/1	62	הַיֹּרֶה זִקִים Prov  26:18	זִקִים הַיֹּרֶה Prov 26:18	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-17054;eng:35:en:H3856
+adat/bdb_szakaszok.tsv	strong=H3856|sorszam=6	szoveg	1/1	62	הַיֹּרֶה זִקִים Prov  26:18	זִקִים הַיֹּרֶה Prov 26:18	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-17054;eng:34:en:H3856
 adat/bdb_szakaszok.tsv	strong=H3871|sorszam=2	szoveg	1/1	77	לוּחָא, ;	לוּחָא, […];	kiesett idegen szó jelölése	vv:76:H3871
 adat/bdb_szakaszok.tsv	strong=H3915|sorszam=3	szoveg	1/1	70	לֵילָא, , ;	לֵילָא, , […];	kiesett idegen szó jelölése	vv:77:H3915
 adat/bdb_szakaszok.tsv	strong=H3915|sorszam=5	szoveg	1/1	1340	Psalm 16:17	Psalm 16:7	mai	par:121:bdb_pr-45635
@@ -372,7 +372,7 @@ adat/bdb_szakaszok.tsv	strong=H4480|sorszam=9	szoveg	1/1	413	סְגֻלָּה מ
 adat/bdb_szakaszok.tsv	strong=H4493|sorszam=3	szoveg	1/1	62	[…]	[…] ()	jel vissza	bdb_pr-19660
 adat/bdb_szakaszok.tsv	strong=H4557|sorszam=3	szoveg	1/1	1057	Ecclesiastes 6:18	Ecclesiastes 6:12	mai	par:176:bdb_pr-47489
 adat/bdb_szakaszok.tsv	strong=H4578|sorszam=3	szoveg	1/1	99	מְעָא,, , ;	מְעָא,, , […];	kiesett idegen szó jelölése	vv:83:H4578
-adat/bdb_szakaszok.tsv	strong=H4649|sorszam=14	szoveg	1/1	22	Isa  16:4	Isa 16:4	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-20273;eng:38:en:H4649
+adat/bdb_szakaszok.tsv	strong=H4649|sorszam=14	szoveg	1/1	22	Isa  16:4	Isa 16:4	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-20273;eng:37:en:H4649
 adat/bdb_szakaszok.tsv	strong=H4672|sorszam=22	szoveg	1/1	9	Eccl 25:8	1Sam 25:8	mai	par:312:bdb_pr-53439
 adat/bdb_szakaszok.tsv	strong=H4687|sorszam=2	szoveg	1/1	136	Numbers 15:81	Numbers 15:31	mai	par:147:bdb_pr-46438
 adat/bdb_szakaszok.tsv	strong=H4690|sorszam=3	szoveg	1/1	47	[…]	[…] ()	jel vissza	bdb_pr-20427
@@ -422,7 +422,7 @@ adat/bdb_szakaszok.tsv	strong=H5315|sorszam=25	szoveg	1/1	186	Job 30:35	Job 30:2
 adat/bdb_szakaszok.tsv	strong=H5315|sorszam=37	szoveg	1/1	455	Psalm 13:8	Psalm 13:3	mai	par:350:bdb_pr-54706
 adat/bdb_szakaszok.tsv	strong=H5315|sorszam=9	szoveg	1/1	611	14:9	14:19	mai	par:347:bdb_pr-54644
 adat/bdb_szakaszok.tsv	strong=H5324|sorszam=4	szoveg	1/1	376	נְצַב, ;	נְצַב, […];	kiesett idegen szó jelölése	vv:88:H5324
-adat/bdb_szakaszok.tsv	strong=H5327|sorszam=8	szoveg	1/1	24	Lev  1:16	Lev 1:16	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-23177;eng:40:en:H5327
+adat/bdb_szakaszok.tsv	strong=H5327|sorszam=8	szoveg	1/1	24	Lev  1:16	Lev 1:16	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-23177;eng:39:en:H5327
 adat/bdb_szakaszok.tsv	strong=H5337|sorszam=8	szoveg	1/1	111	Micah 4:30	Micah 4:10	mai	par:131:bdb_pr-46023
 adat/bdb_szakaszok.tsv	strong=H5352|sorszam=10	szoveg	1/1	45	10:4	10:14	mai	par:260:bdb_pr-50934
 adat/bdb_szakaszok.tsv	strong=H5365|sorszam=3	szoveg	1/1	75	1Sam 11:3	1Sam 11:2	mai	par:435:bdb_pr-59802
@@ -473,20 +473,19 @@ adat/bdb_szakaszok.tsv	strong=H5750|sorszam=6	szoveg	3/3	335	Gen	2Chron	saját i
 adat/bdb_szakaszok.tsv	strong=H5769|sorszam=12	szoveg	1/1	357	1 Chronicles 26:34	1 Chronicles 16:34	mai	par:80:bdb_pr-43858
 adat/bdb_szakaszok.tsv	strong=H5769|sorszam=12	szoveg	1/1	377	1 Chronicles 26:41	1 Chronicles 16:41	mai	par:81:bdb_pr-43859
 adat/bdb_szakaszok.tsv	strong=H5771|sorszam=2	szoveg	1/1	89	Exodus 21:43	Exodus 28:43	mai	par:123:bdb_pr-45639
-adat/bdb_szakaszok.tsv	strong=H5782|sorszam=2	szoveg	1/1	62	עוּר, ;	עוּר, […];	kiesett idegen szó jelölése	vv:92:H5782
-adat/bdb_szakaszok.tsv	strong=H5782|sorszam=2	szoveg	1/1	92	עיר,;	עיר, […];	kiesett idegen szó jelölése	vv:91:H5782
+adat/bdb_szakaszok.tsv	strong=H5782|sorszam=2	szoveg	1/1	62	עוּר, ;	עוּר, […];	kiesett idegen szó jelölése	vv:91:H5782
 adat/bdb_szakaszok.tsv	strong=H5800|sorszam=14	szoveg	1/1	44	Josh 2:21	Judg 2:21	mai	par:129:bdb_pr-45956
-adat/bdb_szakaszok.tsv	strong=H5848|sorszam=4	szoveg	1/1	70	עֲטַף, ;	עֲטַף, […];	kiesett idegen szó jelölése	vv:93:H5848
+adat/bdb_szakaszok.tsv	strong=H5848|sorszam=4	szoveg	1/1	70	עֲטַף, ;	עֲטַף, […];	kiesett idegen szó jelölése	vv:92:H5848
 adat/bdb_szakaszok.tsv	strong=H5848|sorszam=5	szoveg	1/1	108	Psalm 65:15	Psalm 65:14	mai	par:394:bdb_pr-57412
 adat/bdb_szakaszok.tsv	strong=H5861|sorszam=2	szoveg	1/1	22	Jer 12:19	Jer 12:9	mai	par:430:bdb_pr-59186
 adat/bdb_szakaszok.tsv	strong=H5916|sorszam=3	szoveg	1/1	493	Josh 7:18	Josh 6:18	mai	par:406:bdb_pr-57744
-adat/bdb_szakaszok.tsv	strong=H5920|sorszam=4	szoveg	1/1	680	עָלָיו,  1Sam 2:10	עָלָיו, 1Sam 2:10	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-25801;eng:41:en:H5920
+adat/bdb_szakaszok.tsv	strong=H5920|sorszam=4	szoveg	1/1	680	עָלָיו,  1Sam 2:10	עָלָיו, 1Sam 2:10	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-25801;eng:40:en:H5920
 adat/bdb_szakaszok.tsv	strong=H5930|sorszam=3	szoveg	1/1	1142	3:5;  Neh 10:34	3:5; Neh 10:34	saját igazolás nélkül; engedélyezett törlés (kettozott_konyv)	bdb_pr-26320;eng:6:en:H5930
 adat/bdb_szakaszok.tsv	strong=H5973|sorszam=12	szoveg	1/1	406	2Sam 26:16	1Chr 26:16	mai	par:43:bdb_pr-41966
 adat/bdb_szakaszok.tsv	strong=H5973|sorszam=25	szoveg	1/1	511	Pharaoh	Phoenician	saját igazolás nélkül	bdb_pr-26621
 adat/bdb_szakaszok.tsv	strong=H5973|sorszam=31	szoveg	1/1	56	[…]	[…] ()	mai	bdb_pr-26635
 adat/bdb_szakaszok.tsv	strong=H5975|sorszam=48	szoveg	1/1	213	2Ki 31:2	2Chr 31:2	mai	par:68:bdb_pr-43490
-adat/bdb_szakaszok.tsv	strong=H5998|sorszam=2	szoveg	1/1	128	עֲמַל, ;	עֲמַל, […];	kiesett idegen szó jelölése	vv:94:H5998
+adat/bdb_szakaszok.tsv	strong=H5998|sorszam=2	szoveg	1/1	128	עֲמַל, ;	עֲמַל, […];	kiesett idegen szó jelölése	vv:93:H5998
 adat/bdb_szakaszok.tsv	strong=H6031|sorszam=21	szoveg	1/1	203	Ezekiel 8:21	Ezra 8:21	mai	par:213:bdb_pr-48906
 adat/bdb_szakaszok.tsv	strong=H6051|sorszam=4	szoveg	1/1	188	11:35	11:25	mai	par:209:bdb_pr-48758
 adat/bdb_szakaszok.tsv	strong=H6106|sorszam=5	szoveg	1/1	98	Judg 9:29	Judg 19:29	mai	par:181:bdb_pr-47666
@@ -498,10 +497,10 @@ adat/bdb_szakaszok.tsv	strong=H6213|sorszam=26	szoveg	1/1	67	31:5	31:1	mai	par:2
 adat/bdb_szakaszok.tsv	strong=H6213|sorszam=26	szoveg	1/1	116	Ezek 22:18	Ezek 22:13	mai	par:292:bdb_pr-52138
 adat/bdb_szakaszok.tsv	strong=H6213|sorszam=6	szoveg	1/1	131	Proverbs 31:39	Proverbs 31:29	mai	par:288:bdb_pr-52121
 adat/bdb_szakaszok.tsv	strong=H6235|sorszam=7	szoveg	1/1	726	Gen 18:23	Gen 18:32	mai	par:149:bdb_pr-46493
-adat/bdb_szakaszok.tsv	strong=H6238|sorszam=2	szoveg	1/1	89	עֲתַר, ;	עֲתַר, […];	kiesett idegen szó jelölése	vv:95:H6238
+adat/bdb_szakaszok.tsv	strong=H6238|sorszam=2	szoveg	1/1	89	עֲתַר, ;	עֲתַר, […];	kiesett idegen szó jelölése	vv:94:H6238
 adat/bdb_szakaszok.tsv	strong=H6240|sorszam=35	szoveg	1/1	391	Nah 5:14	Neh 5:14	mai	par:320:bdb_pr-53684
 adat/bdb_szakaszok.tsv	strong=H6242|sorszam=10	szoveg	1/1	12	Zechariah 5:12	Zechariah 5:2	mai	par:321:bdb_pr-53751
-adat/bdb_szakaszok.tsv	strong=H6242|sorszam=2	szoveg	1/1	199	עשרין, ;	עשרין, […];	kiesett idegen szó jelölése	vv:96:H6242
+adat/bdb_szakaszok.tsv	strong=H6242|sorszam=2	szoveg	1/1	199	עשרין, ;	עשרין, […];	kiesett idegen szó jelölése	vv:95:H6242
 adat/bdb_szakaszok.tsv	strong=H6256|sorszam=11	szoveg	1/1	332	Psa 103:14	Psa 102:14	mai	par:113:bdb_pr-45170
 adat/bdb_szakaszok.tsv	strong=H6285|sorszam=5	szoveg	1/1	201	קֵדְמָה פ׳	פ ׳קֵדְמָה	a mi láncunk rontása: a helyes rend a „פ׳ קֵדְמָה” (Sefaria ugyanott: Ex 27:13; 2Móz 27:13 „לִפְאַת קֵדְמָה”); a lánc előtti alak marad	bdb_pr-27726
 adat/bdb_szakaszok.tsv	strong=H6307|sorszam=2	szoveg	1/1	312	פַּדַּן אֲרָם	מַּדַּןאֲֿרָם	saját igazolás nélkül	bdb_pr-27921
@@ -526,11 +525,11 @@ adat/bdb_szakaszok.tsv	strong=H6659|sorszam=8	szoveg	1/1	35	2Chr 27:1.	2Chron 27
 adat/bdb_szakaszok.tsv	strong=H6680|sorszam=2	szoveg	1/1	957	Num 32:23	Num 32:25	mai	par:74:bdb_pr-43650
 adat/bdb_szakaszok.tsv	strong=H6680|sorszam=21	szoveg	1/1	92	2Sam 17:4	2Sam 17:14	mai	par:76:bdb_pr-43670
 adat/bdb_szakaszok.tsv	strong=H6680|sorszam=8	szoveg	1/1	233	32:38	32:28	mai	par:75:bdb_pr-43658
-adat/bdb_szakaszok.tsv	strong=H6681|sorszam=2	szoveg	1/1	83	צְוַח, ;	צְוַח, […];	kiesett idegen szó jelölése	vv:97:H6681
-adat/bdb_szakaszok.tsv	strong=H6687|sorszam=2	szoveg	1/1	65	טוּף, ;	טוּף, […];	kiesett idegen szó jelölése	vv:98:H6687
+adat/bdb_szakaszok.tsv	strong=H6681|sorszam=2	szoveg	1/1	83	צְוַח, ;	צְוַח, […];	kiesett idegen szó jelölése	vv:96:H6681
+adat/bdb_szakaszok.tsv	strong=H6687|sorszam=2	szoveg	1/1	65	טוּף, ;	טוּף, […];	kiesett idegen szó jelölése	vv:97:H6687
 adat/bdb_szakaszok.tsv	strong=H6693|sorszam=2	szoveg	1/3	139	[…]	[…] ()	mai	bdb_pr-30859
-adat/bdb_szakaszok.tsv	strong=H6693|sorszam=2	szoveg	1/1	186	עִיק, ;	עִיק, […];	kiesett idegen szó jelölése	vv:99:H6693
-adat/bdb_szakaszok.tsv	strong=H6696|sorszam=9	szoveg	1/1	64	צוּר, , ;	צוּר, , […];	kiesett idegen szó jelölése	vv:100:H6696
+adat/bdb_szakaszok.tsv	strong=H6693|sorszam=2	szoveg	1/1	186	עִיק, ;	עִיק, […];	kiesett idegen szó jelölése	vv:98:H6693
+adat/bdb_szakaszok.tsv	strong=H6696|sorszam=9	szoveg	1/1	64	צוּר, , ;	צוּר, , […];	kiesett idegen szó jelölése	vv:99:H6696
 adat/bdb_szakaszok.tsv	strong=H6778|sorszam=2	szoveg	1/1	152	2 Samuel 12:40	1Chr 12:40	mai	par:442:bdb_pr-60938
 adat/bdb_szakaszok.tsv	strong=H6779|sorszam=4	szoveg	1/1	293	Isa 5:6	Job 5:6	mai	par:356:bdb_pr-55024
 adat/bdb_szakaszok.tsv	strong=H6785|sorszam=2	szoveg	1/1	404	Psa 147:6	Psa 147:16	mai	par:396:bdb_pr-57445
@@ -549,8 +548,8 @@ adat/bdb_szakaszok.tsv	strong=H6963|sorszam=6	szoveg	1/1	40	1Kin 19:3	1Kin 19:13
 adat/bdb_szakaszok.tsv	strong=H6965|sorszam=76	szoveg	1/1	172	בְּכָל הַמָּקוֺם אֲשֶׁר	אֲשֶׁר בְּכָלהַֿמָּקוֺם	saját igazolás nélkül	bdb_pr-31764
 adat/bdb_szakaszok.tsv	strong=H6975|sorszam=3	szoveg	1/1	239	Jeremiah 12:18	Jeremiah 12:13	mai	par:11:bdb_pr-38617
 adat/bdb_szakaszok.tsv	strong=H6979|sorszam=4	szoveg	1/1	33	[…]	[…] ()	mai	bdb_pr-31789
-adat/bdb_szakaszok.tsv	strong=H6985|sorszam=2	szoveg	1/1	4	Ezek 16:47	Ez 16:47	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-31801;eng:44:en:H6985
-adat/bdb_szakaszok.tsv	strong=H6991|sorszam=2	szoveg	1/1	156	קְטַל, ;	קְטַל, […];	kiesett idegen szó jelölése	vv:101:H6991
+adat/bdb_szakaszok.tsv	strong=H6985|sorszam=2	szoveg	1/1	4	Ezek 16:47	Ez 16:47	saját igazolás nélkül; engedélyezett törlés (ket_konyv)	bdb_pr-31801;eng:43:en:H6985
+adat/bdb_szakaszok.tsv	strong=H6991|sorszam=2	szoveg	1/1	156	קְטַל, ;	קְטַל, […];	kiesett idegen szó jelölése	vv:100:H6991
 adat/bdb_szakaszok.tsv	strong=H7068|sorszam=5	szoveg	1/1	45	2Kin 10:26	2Kin 10:16	mai	par:262:bdb_pr-51039
 adat/bdb_szakaszok.tsv	strong=H7088|sorszam=2	szoveg	1/2	166	[…]	[…] ()	jel vissza	bdb_pr-32090
 adat/bdb_szakaszok.tsv	strong=H7105|sorszam=4	szoveg	1/1	575	Isa 1:11	Joel 1:11	mai	par:250:bdb_pr-50305
@@ -569,7 +568,7 @@ adat/bdb_szakaszok.tsv	strong=H7243|sorszam=5	szoveg	1/1	85	Zech 6:8	Zech 6:3	ma
 adat/bdb_szakaszok.tsv	strong=H7257|sorszam=4	szoveg	1/1	306	Isa 13:10	Isa 13:20	mai	par:362:bdb_pr-55335
 adat/bdb_szakaszok.tsv	strong=H7272|sorszam=10	szoveg	1/1	115	Deut 33:8	Deut 33:3	mai	par:120:bdb_pr-45481
 adat/bdb_szakaszok.tsv	strong=H7291|sorszam=14	szoveg	1/1	245	Proverbs 13:31	Proverbs 13:21	mai	par:168:bdb_pr-47189
-adat/bdb_szakaszok.tsv	strong=H7291|sorszam=2	szoveg	1/1	62	רְדַף, ;	רְדַף, […];	kiesett idegen szó jelölése	vv:102:H7291
+adat/bdb_szakaszok.tsv	strong=H7291|sorszam=2	szoveg	1/1	62	רְדַף, ;	רְדַף, […];	kiesett idegen szó jelölése	vv:101:H7291
 adat/bdb_szakaszok.tsv	strong=H7300|sorszam=2	szoveg	1/1	50	[…]	[…] ()	mai	bdb_pr-32996
 adat/bdb_szakaszok.tsv	strong=H7307|sorszam=23	szoveg	1/1	415	רוּחַ עִוְעִיםIsa	עִוְעִים רוּחַIsa	saját igazolás nélkül	bdb_pr-33074
 adat/bdb_szakaszok.tsv	strong=H7311|sorszam=24	szoveg	1/1	191	Job 38:84	Job 38:34	mai	par:138:bdb_pr-46298
@@ -582,12 +581,12 @@ adat/bdb_szakaszok.tsv	strong=H7368|sorszam=3	szoveg	1/1	1004	Job 5:14	Job 5:4	m
 adat/bdb_szakaszok.tsv	strong=H7378|sorszam=3	szoveg	1/3	37	[…]	[…] ()	mai	bdb_pr-33340
 adat/bdb_szakaszok.tsv	strong=H7400|sorszam=2	szoveg	1/1	115	Lev 9:16	Lev 19:16	mai	par:436:bdb_pr-59898
 adat/bdb_szakaszok.tsv	strong=H7418|sorszam=6	szoveg	1/1	63	בַּעֲלַת בְּאֵר	בַּעֲלַתבְּֿאֵר	saját igazolás nélkül	bdb_pr-33496
-adat/bdb_szakaszok.tsv	strong=H7420|sorszam=2	szoveg	1/1	65	רוּמְחָא, ;	רוּמְחָא, […];	kiesett idegen szó jelölése	vv:103:H7420
+adat/bdb_szakaszok.tsv	strong=H7420|sorszam=2	szoveg	1/1	65	רוּמְחָא, ;	רוּמְחָא, […];	kiesett idegen szó jelölése	vv:102:H7420
 adat/bdb_szakaszok.tsv	strong=H7429|sorszam=3	szoveg	1/1	633	Isa 63:13	Isa 63:3	mai	par:385:bdb_pr-56856
 adat/bdb_szakaszok.tsv	strong=H7450|sorszam=2	szoveg	1/1	52	[…]	[…] ()	jel vissza	bdb_pr-33596
 adat/bdb_szakaszok.tsv	strong=H7462|sorszam=3	szoveg	1/1	203	Isaiah 27:20	Isaiah 27:10	mai	par:150:bdb_pr-46499
 adat/bdb_szakaszok.tsv	strong=H7479|sorszam=2	szoveg	1/1	49	Arabic	Arabic […]	jel vissza	bdb_pr-33758
-adat/bdb_szakaszok.tsv	strong=H7503|sorszam=2	szoveg	1/1	87	Aph`el, ;	Aph`el, […];	kiesett idegen szó jelölése	vv:104:H7503
+adat/bdb_szakaszok.tsv	strong=H7503|sorszam=2	szoveg	1/1	87	Aph`el, ;	Aph`el, […];	kiesett idegen szó jelölése	vv:103:H7503
 adat/bdb_szakaszok.tsv	strong=H7507|sorszam=2	szoveg	1/1	50	Arabic	Arabic […]	jel vissza	bdb_pr-33881
 adat/bdb_szakaszok.tsv	strong=H7533|sorszam=8	szoveg	1/1	318	Isa 42:2	Isa 42:4	mai	par:386:bdb_pr-56864
 adat/bdb_szakaszok.tsv	strong=H7551|sorszam=3	szoveg	1/1	180	Exodus 26:69	Exodus 26:36	mai	par:425:bdb_pr-58931
@@ -600,14 +599,14 @@ adat/bdb_szakaszok.tsv	strong=H7589|sorszam=2	szoveg	1/1	190	בְּכָל שָֽ
 adat/bdb_szakaszok.tsv	strong=H7626|sorszam=5	szoveg	1/1	281	1Chr 11:3	1Chr 11:23	mai	par:339:bdb_pr-54095
 adat/bdb_szakaszok.tsv	strong=H7650|sorszam=7	szoveg	1/1	26	me 	me Psalms;	saját igazolás nélkül	bdb_pr-34411
 adat/bdb_szakaszok.tsv	strong=H7651|sorszam=15	szoveg	1/1	337	Genesis 23:25	Genesis 25:17	mai	par:318:bdb_pr-53606
-adat/bdb_szakaszok.tsv	strong=H7651|sorszam=3	szoveg	1/1	244	שְׁבַע,, , ;	שְׁבַע,, , […];	kiesett idegen szó jelölése	vv:105:H7651
+adat/bdb_szakaszok.tsv	strong=H7651|sorszam=3	szoveg	1/1	244	שְׁבַע,, , ;	שְׁבַע,, , […];	kiesett idegen szó jelölése	vv:104:H7651
 adat/bdb_szakaszok.tsv	strong=H7651|sorszam=7	szoveg	1/1	76	Job 42:19	Job 42:13	mai	par:317:bdb_pr-53596
 adat/bdb_szakaszok.tsv	strong=H7655|sorszam=4	szoveg	1/1	15	plural Ezra 7:14; חַד שִׁבְעָה עַל־דִּי Dan 3:19	plural Ezra 7:14; עַלדִּֿי שִׁבְעָה חַד Dan 3:19	saját igazolás nélkül; engedélyezett könyvnév-csere; igazolt hivatkozás visszaállítása (szám)	bdb_pr-34449;kcs:24:en:H7655;szj:7:H7655
 adat/bdb_szakaszok.tsv	strong=H7657|sorszam=14	szoveg	1/1	51	Exodus 38:38	Exodus 38:28	mai	par:345:bdb_pr-54451
-adat/bdb_szakaszok.tsv	strong=H7665|sorszam=2	szoveg	1/1	163	תְּבַר, ;	תְּבַר, […];	kiesett idegen szó jelölése	vv:106:H7665
+adat/bdb_szakaszok.tsv	strong=H7665|sorszam=2	szoveg	1/1	163	תְּבַר, ;	תְּבַר, […];	kiesett idegen szó jelölése	vv:105:H7665
 adat/bdb_szakaszok.tsv	strong=H7676|sorszam=10	szoveg	1/1	100	Lev 28:8	Lev 25:8	mai	par:191:bdb_pr-48084
 adat/bdb_szakaszok.tsv	strong=H7676|sorszam=2	szoveg	1/1	21	Ex 31:41	Ex 31:14	mai	par:190:bdb_pr-48068
-adat/bdb_szakaszok.tsv	strong=H7676|sorszam=2	szoveg	1/1	181	שַׁבְּתָא, ;	שַׁבְּתָא, […];	kiesett idegen szó jelölése	vv:107:H7676
+adat/bdb_szakaszok.tsv	strong=H7676|sorszam=2	szoveg	1/1	181	שַׁבְּתָא, ;	שַׁבְּתָא, […];	kiesett idegen szó jelölése	vv:106:H7676
 adat/bdb_szakaszok.tsv	strong=H7704|sorszam=19	szoveg	1/1	21	Micah 5:2	Micah 2:2	mai	par:102:bdb_pr-44838
 adat/bdb_szakaszok.tsv	strong=H7725|sorszam=10	szoveg	1/1	126	2Sam 12:13	2Sam 12:23	mai	par:295:bdb_pr-53186
 adat/bdb_szakaszok.tsv	strong=H7725|sorszam=54	szoveg	1/1	54	Job 33:20	Job 33:30	mai	par:296:bdb_pr-53214
@@ -618,7 +617,7 @@ adat/bdb_szakaszok.tsv	strong=H7725|sorszam=63	szoveg	1/1	48	Job 15:43	Job 15:13
 adat/bdb_szakaszok.tsv	strong=H7725|sorszam=65	szoveg	1/1	104	Jeremiah 46:39	Jeremiah 49:39	mai	par:301:bdb_pr-53232
 adat/bdb_szakaszok.tsv	strong=H7743|sorszam=2	szoveg	1/3	66	[…]	[…] ()	mai	bdb_pr-34840
 adat/bdb_szakaszok.tsv	strong=H7743|sorszam=2	szoveg	2/3	260	[…]	[…] ()	mai	bdb_pr-34841
-adat/bdb_szakaszok.tsv	strong=H7752|sorszam=2	szoveg	1/1	124	שׁוֺטֶא, ;	שׁוֺטֶא, […];	kiesett idegen szó jelölése	vv:108:H7752
+adat/bdb_szakaszok.tsv	strong=H7752|sorszam=2	szoveg	1/1	124	שׁוֺטֶא, ;	שׁוֺטֶא, […];	kiesett idegen szó jelölése	vv:107:H7752
 adat/bdb_szakaszok.tsv	strong=H7760|sorszam=3	szoveg	1/3	156	[…]	[…] ()	mai	bdb_pr-34876
 adat/bdb_szakaszok.tsv	strong=H7760|sorszam=4	szoveg	1/1	778	Deut 45:7	Gen 45:7	mai	par:63:bdb_pr-43091
 adat/bdb_szakaszok.tsv	strong=H7760|sorszam=6	szoveg	1/1	199	Lev 40:15	Gen 40:15	mai	par:64:bdb_pr-43092
@@ -630,7 +629,7 @@ adat/bdb_szakaszok.tsv	strong=H7843|sorszam=8	szoveg	1/1	890	Isa 36:10 (twice in
 adat/bdb_szakaszok.tsv	strong=H7867|sorszam=2	szoveg	1/2	80	[…]	[…] ()	mai	bdb_pr-35167
 adat/bdb_szakaszok.tsv	strong=H7874|sorszam=5	szoveg	1/1	149	[…]	[…] ()	jel vissza	bdb_pr-35182
 adat/bdb_szakaszok.tsv	strong=H7901|sorszam=15	szoveg	1/1	135	3:12	3:13	mai	par:328:bdb_pr-54054
-adat/bdb_szakaszok.tsv	strong=H7901|sorszam=3	szoveg	1/1	45	שְׁכַב, ;	שְׁכַב, […];	kiesett idegen szó jelölése	vv:109:H7901
+adat/bdb_szakaszok.tsv	strong=H7901|sorszam=3	szoveg	1/1	45	שְׁכַב, ;	שְׁכַב, […];	kiesett idegen szó jelölése	vv:108:H7901
 adat/bdb_szakaszok.tsv	strong=H7903|sorszam=3	szoveg	1/1	164	בְּכָל־בְּהֵמָה לֹא תִתֵּן שׁ׳ Lev 18:23,	שׁ תִתֵּן לֹא ׳בְּכָלבְּֿהֵמָה Leviticus 18:23,	saját igazolás nélkül; igazolt hivatkozás visszaállítása (szám)	bdb_pr-35284;szj:3:H7903
 adat/bdb_szakaszok.tsv	strong=H7927|sorszam=3	szoveg	1/1	259	Genesis 33:47	Judg 9:47	mai	par:239:bdb_pr-49756
 adat/bdb_szakaszok.tsv	strong=H7931|sorszam=18	szoveg	1/1	32	Ezek 3:24	Ezek 32:4	mai	par:178:bdb_pr-47603
@@ -643,15 +642,15 @@ adat/bdb_szakaszok.tsv	strong=H8040|sorszam=5	szoveg	1/1	83	Ezek 39:8	Ezek 39:3	
 adat/bdb_szakaszok.tsv	strong=H8045|sorszam=6	szoveg	1/1	256	2Kin 14:16	2Sam 14:16	mai	par:206:bdb_pr-48747
 adat/bdb_szakaszok.tsv	strong=H8052|sorszam=3	szoveg	1/1	328	Ezekiel 7:28	Ezekiel 7:26	mai	par:366:bdb_pr-55682
 adat/bdb_szakaszok.tsv	strong=H8081|sorszam=2	szoveg	1/1	128	Genesis 28:28	Genesis 28:18	mai	par:136:bdb_pr-46213
-adat/bdb_szakaszok.tsv	strong=H8083|sorszam=3	szoveg	1/1	202	תְּמָנֵי,, , ;	תְּמָנֵי,, , […];	kiesett idegen szó jelölése	vv:110:H8083
+adat/bdb_szakaszok.tsv	strong=H8083|sorszam=3	szoveg	1/1	202	תְּמָנֵי,, , ;	תְּמָנֵי,, , […];	kiesett idegen szó jelölése	vv:109:H8083
 adat/bdb_szakaszok.tsv	strong=H8089|sorszam=2	szoveg	1/1	145	וְשׁ׳ הוֺלֵךְ בְּכָל הַמְּדִינוֺת	׳וְשׁ בְּכָלהַֿמְּדִינוֺת הוֺלֵךְ	saját igazolás nélkül	bdb_pr-35948
 adat/bdb_szakaszok.tsv	strong=H8104|sorszam=20	szoveg	2/2	178	תִּשָּׁמֵר	הִשָּׁמֵר	harmadik alak	bdb_pr-35971
 adat/bdb_szakaszok.tsv	strong=H8104|sorszam=21	szoveg	1/1	460	Exod 10:23	Exod 10:28	mai	par:79:bdb_pr-43762
 adat/bdb_szakaszok.tsv	strong=H8104|sorszam=6	szoveg	1/1	332	Proverbs 21:33	Proverbs 21:23	mai	par:78:bdb_pr-43747
 adat/bdb_szakaszok.tsv	strong=H8128|sorszam=4	szoveg	1/1	55	3)  Dan 3:28	3) Dan 3:28	saját igazolás nélkül; engedélyezett törlés (kettozott_konyv)	bdb_pr-36031;eng:7:en:H8128
 adat/bdb_szakaszok.tsv	strong=H8128|sorszam=8	szoveg	1/1	10	Dan  2:21	Dan 2:21	saját igazolás nélkül; engedélyezett törlés (kettozott_konyv)	bdb_pr-36036;eng:8:en:H8128
-adat/bdb_szakaszok.tsv	strong=H8138|sorszam=2	szoveg	1/1	346	שְׁנַא,, , ;	שְׁנַא,, , […];	kiesett idegen szó jelölése	vv:111:H8138
-adat/bdb_szakaszok.tsv	strong=H8138|sorszam=8	szoveg	1/1	125	teach, ;	teach, […];	kiesett idegen szó jelölése	vv:112:H8138
+adat/bdb_szakaszok.tsv	strong=H8138|sorszam=2	szoveg	1/1	346	שְׁנַא,, , ;	שְׁנַא,, , […];	kiesett idegen szó jelölése	vv:110:H8138
+adat/bdb_szakaszok.tsv	strong=H8138|sorszam=8	szoveg	1/1	125	teach, ;	teach, […];	kiesett idegen szó jelölése	vv:111:H8138
 adat/bdb_szakaszok.tsv	strong=H8144|sorszam=2	szoveg	1/1	715	Num 4:3	Num 4:8	mai	par:265:bdb_pr-51162
 adat/bdb_szakaszok.tsv	strong=H8145|sorszam=3	szoveg	1/1	254	Leviticus 13:93	Leviticus 13:33	mai	par:161:bdb_pr-46938
 adat/bdb_szakaszok.tsv	strong=H8147|sorszam=7	szoveg	1/1	426	Zechariah 3:18	Zechariah 13:8	mai	par:59:bdb_pr-42552
@@ -659,15 +658,15 @@ adat/bdb_szakaszok.tsv	strong=H8152|sorszam=2	szoveg	1/1	394	Gen 14:2	Gen 14:1	m
 adat/bdb_szakaszok.tsv	strong=H8179|sorszam=12	szoveg	1/1	53	Psalm 100:19	Psalm 118:19	mai	par:96:bdb_pr-44592
 adat/bdb_szakaszok.tsv	strong=H8181|sorszam=3	szoveg	1/1	37	Gen 25:5	Gen 25:25	mai	par:364:bdb_pr-55582
 adat/bdb_szakaszok.tsv	strong=H8193|sorszam=4	szoveg	1/1	1389	Psalm 16:14	Psalm 16:4	mai	par:151:bdb_pr-46545
-adat/bdb_szakaszok.tsv	strong=H8242|sorszam=2	szoveg	1/1	256	סַקָּא, ;	סַקָּא, […];	kiesett idegen szó jelölése	vv:113:H8242
+adat/bdb_szakaszok.tsv	strong=H8242|sorszam=2	szoveg	1/1	256	סַקָּא, ;	סַקָּא, […];	kiesett idegen szó jelölése	vv:112:H8242
 adat/bdb_szakaszok.tsv	strong=H8251|sorszam=2	szoveg	1/1	537	Ezekiel 7:30	Ezekiel 7:20	mai	par:365:bdb_pr-55586
-adat/bdb_szakaszok.tsv	strong=H8259|sorszam=2	szoveg	1/1	122	שְׁקִיפָא, ;	שְׁקִיפָא, […];	kiesett idegen szó jelölése	vv:114:H8259
+adat/bdb_szakaszok.tsv	strong=H8259|sorszam=2	szoveg	1/1	122	שְׁקִיפָא, ;	שְׁקִיפָא, […];	kiesett idegen szó jelölése	vv:113:H8259
 adat/bdb_szakaszok.tsv	strong=H8267|sorszam=5	szoveg	1/1	193	שְׁבֻעַת שׁ׳ Zech	שׁ ׳שְׁבֻעַת Ze	saját igazolás nélkül	bdb_pr-36634
 adat/bdb_szakaszok.tsv	strong=H8278|sorszam=2	szoveg	1/1	401	Exodus 39:49	Exodus 39:41	mai	par:443:bdb_pr-61052
-adat/bdb_szakaszok.tsv	strong=H8281|sorszam=2	szoveg	1/1	164	שְׁרָא, ;	שְׁרָא, […];	kiesett idegen szó jelölése	vv:115:H8281
+adat/bdb_szakaszok.tsv	strong=H8281|sorszam=2	szoveg	1/1	164	שְׁרָא, ;	שְׁרָא, […];	kiesett idegen szó jelölése	vv:114:H8281
 adat/bdb_szakaszok.tsv	strong=H8313|sorszam=5	szoveg	1/1	1398	19:3	19:8	mai	par:186:bdb_pr-47915
-adat/bdb_szakaszok.tsv	strong=H8362|sorszam=2	szoveg	1/1	50	שְׁתַל, ;	שְׁתַל, […];	kiesett idegen szó jelölése	vv:116:H8362
-adat/bdb_szakaszok.tsv	strong=H8384|sorszam=2	szoveg	1/1	78	תֵּינְתָא, ;	תֵּינְתָא, […];	kiesett idegen szó jelölése	vv:117:H8384
+adat/bdb_szakaszok.tsv	strong=H8362|sorszam=2	szoveg	1/1	50	שְׁתַל, ;	שְׁתַל, […];	kiesett idegen szó jelölése	vv:115:H8362
+adat/bdb_szakaszok.tsv	strong=H8384|sorszam=2	szoveg	1/1	78	תֵּינְתָא, ;	תֵּינְתָא, […];	kiesett idegen szó jelölése	vv:116:H8384
 adat/bdb_szakaszok.tsv	strong=H8384|sorszam=4	szoveg	1/1	160	Neh 8:13	Neh 13:15	mai	par:273:bdb_pr-51435
 adat/bdb_szakaszok.tsv	strong=H8393|sorszam=3	szoveg	1/1	84	23:29	23:39	mai	par:266:bdb_pr-51164
 adat/bdb_szakaszok.tsv	strong=H8393|sorszam=4	szoveg	1/1	191	דָּגָן2Chr 32:28;	דָּגָן2Chron 32:28;	saját igazolás nélkül; igazolt hivatkozás visszaállítása (szám)	bdb_pr-36942;szj:4:H8393
@@ -687,7 +686,7 @@ adat/bdb_szakaszok.tsv	strong=H8548|sorszam=4	szoveg	1/1	512	Psalm 40:109	Psalm 
 adat/bdb_szakaszok.tsv	strong=H8548|sorszam=5	szoveg	1/1	80	2Kin 4:19	2Kin 4:9	mai	par:200:bdb_pr-48267
 adat/bdb_szakaszok.tsv	strong=H8548|sorszam=8	szoveg	1/1	368	Neh  10:35	Neh 10:35	saját igazolás nélkül; engedélyezett törlés (kettozott_konyv)	bdb_pr-37503;eng:9:en:H8548
 adat/bdb_szakaszok.tsv	strong=H8551|sorszam=6	szoveg	1/1	33	Exod 17:2	Exod 17:12	mai	par:382:bdb_pr-56604
-adat/bdb_szakaszok.tsv	strong=H8581|sorszam=7	szoveg	1/1	185	Job  19:19	Job 19:19	saját igazolás nélkül; engedélyezett törlés (kettozott_konyv)	bdb_pr-37595;eng:10:en:H8581
+adat/bdb_szakaszok.tsv	strong=H8581|sorszam=7	szoveg	1/1	185	Job 	Job Job	saját igazolás nélkül	bdb_pr-37595
 adat/bdb_szakaszok.tsv	strong=H8610|sorszam=4	szoveg	1/1	434	Josh 8:28	Josh 8:23	mai	par:232:bdb_pr-49720
 adat/bdb_szakaszok.tsv	strong=H8610|sorszam=4	szoveg	1/1	599	Deut 20:9	Deut 20:19	mai	par:233:bdb_pr-49721
 adat/bdb_szakaszok.tsv	strong=H8610|sorszam=5	szoveg	1/1	460	Jer 34:8	Jer 34:3	mai	par:234:bdb_pr-49727
@@ -710,9 +709,9 @@ adat/bdb_szakaszok.tsv	strong=H9005|sorszam=44	szoveg	1/1	1358	לְכָל חֶפ
 adat/bdb_szakaszok.tsv	strong=H9005|sorszam=7	szoveg	4/4	626	Isa	Psa	átolvasás ig-079/1	bdb_pr-37968
 adat/bdb_szakaszok.tsv	strong=H9009|sorszam=15	szoveg	6/8	290	1Ki	Psa	átolvasás ig-082/1	bdb_pr-38407
 adat/bdb_szakaszok.tsv	strong=H9009|sorszam=15	szoveg	7/8	306	1Ki	Psa	átolvasás ig-082/2	bdb_pr-38408
-adat/forditasok.tsv	szotar=BDB|strong=H0068|entry_id=H68|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	127	אֶבֶן, ;	אֶבֶן, […];	kiesett idegen szó jelölése	vv:118:H0068
-adat/forditasok.tsv	szotar=BDB|strong=H0068|entry_id=H68|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	142	אֶבֶן, ;	אֶבֶן, […];	kiesett idegen szó jelölése	vv:119:H0068
-adat/forditasok.tsv	szotar=BDB|strong=H0101|entry_id=H101|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	59	אַגָּנָא, ;	אַגָּנָא, […];	kiesett idegen szó jelölése	vv:120:H0101
+adat/forditasok.tsv	szotar=BDB|strong=H0068|entry_id=H68|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	127	אֶבֶן, ;	אֶבֶן, […];	kiesett idegen szó jelölése	vv:117:H0068
+adat/forditasok.tsv	szotar=BDB|strong=H0068|entry_id=H68|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	142	אֶבֶן, ;	אֶבֶן, […];	kiesett idegen szó jelölése	vv:118:H0068
+adat/forditasok.tsv	szotar=BDB|strong=H0101|entry_id=H101|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	59	אַגָּנָא, ;	אַגָּנָא, […];	kiesett idegen szó jelölése	vv:119:H0101
 adat/forditasok.tsv	szotar=BDB|strong=H0116|entry_id=H116|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	242	דִּכֵּן;	דִּכֵּן,;	saját igazolás nélkül	bdb_pr-50035
 adat/forditasok.tsv	szotar=BDB|strong=H0127|entry_id=H127|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	143	أَدَمَة,	[…],	saját igazolás nélkül	bdb_pr-38669
 adat/forditasok.tsv	szotar=BDB|strong=H0127|entry_id=H127|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	216	دَمَّ	[…]	saját igazolás nélkül	bdb_pr-38670
@@ -722,9 +721,9 @@ adat/forditasok.tsv	szotar=BDB|strong=H0157|entry_id=H157|jelentes_szam=teljes|m
 adat/forditasok.tsv	szotar=BDB|strong=H0171|entry_id=H171|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	73	אהלבעל;	אהלבעל,;	saját igazolás nélkül	bdb_pr-59946
 adat/forditasok.tsv	szotar=BDB|strong=H0183|entry_id=H183|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	788	בֵּית רֵעֲךָ Ámós	רֵעֲךָ בֵּית 5Móz	saját igazolás nélkül	bdb_pr-55692
 adat/forditasok.tsv	szotar=BDB|strong=H0220|entry_id=H220|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	531	(כל בהמה)	(כלבֿהמה)	saját igazolás nélkül	bdb_pr-63708
-adat/forditasok.tsv	szotar=BDB|strong=H0251|entry_id=H251|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	245	אַח, ;	אַח, […];	kiesett idegen szó jelölése	vv:121:H0251
-adat/forditasok.tsv	szotar=BDB|strong=H0259|entry_id=H259|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	105	חַד, ;	חַד, […];	kiesett idegen szó jelölése	vv:122:H0259
-adat/forditasok.tsv	szotar=BDB|strong=H0259|entry_id=H259|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	116	חַד, ;	חַד, […];	kiesett idegen szó jelölése	vv:123:H0259
+adat/forditasok.tsv	szotar=BDB|strong=H0251|entry_id=H251|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	245	אַח, ;	אַח, […];	kiesett idegen szó jelölése	vv:120:H0251
+adat/forditasok.tsv	szotar=BDB|strong=H0259|entry_id=H259|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	105	חַד, ;	חַד, […];	kiesett idegen szó jelölése	vv:121:H0259
+adat/forditasok.tsv	szotar=BDB|strong=H0259|entry_id=H259|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	116	חַד, ;	חַד, […];	kiesett idegen szó jelölése	vv:122:H0259
 adat/forditasok.tsv	szotar=BDB|strong=H0282|entry_id=H282|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	92	הוֺד;	הוֺד,;	saját igazolás nélkül	bdb_pr-62868
 adat/forditasok.tsv	szotar=BDB|strong=H0288|entry_id=H288|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	66	חמלך;	חמלך,;	saját igazolás nélkül	bdb_pr-57036
 adat/forditasok.tsv	szotar=BDB|strong=H0352|entry_id=H352|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	1/1	298	אֵילָיו;	אֵילָיו,;	saját igazolás nélkül	bdb_pr-54104
@@ -736,10 +735,10 @@ adat/forditasok.tsv	szotar=BDB|strong=H0535|entry_id=H535|jelentes_szam=sz4|mezo
 adat/forditasok.tsv	szotar=BDB|strong=H0541|entry_id=H541|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	1/1	642	עזר;	עזר,;	saját igazolás nélkül	bdb_pr-63683
 adat/forditasok.tsv	szotar=BDB|strong=H0567|entry_id=H567|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2/2	865	4Móz 21:1	4Móz 21:21	harmadik alak	bdb_pr-48755
 adat/forditasok.tsv	szotar=BDB|strong=H0581|entry_id=H581|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	209	הינון;	הינון,;	saját igazolás nélkül	bdb_pr-60361
-adat/forditasok.tsv	szotar=BDB|strong=H0702|entry_id=H702|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	239	אַרְבַּע,, , ;	אַרְבַּע,, , […];	kiesett idegen szó jelölése	vv:124:H0702
-adat/forditasok.tsv	szotar=BDB|strong=H0702|entry_id=H702|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	275	אַרְבַּע,, , ;	אַרְבַּע,, , […];	kiesett idegen szó jelölése	vv:125:H0702
+adat/forditasok.tsv	szotar=BDB|strong=H0702|entry_id=H702|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	239	אַרְבַּע,, , ;	אַרְבַּע,, , […];	kiesett idegen szó jelölése	vv:123:H0702
+adat/forditasok.tsv	szotar=BDB|strong=H0702|entry_id=H702|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	275	אַרְבַּע,, , ;	אַרְבַּע,, , […];	kiesett idegen szó jelölése	vv:124:H0702
 adat/forditasok.tsv	szotar=BDB|strong=H0819|entry_id=H819|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	100	33:23;	32:23;	saját igazolás nélkül	bdb_pr-56733
-adat/forditasok.tsv	szotar=BDB|strong=H0825|entry_id=H825|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	128	אָשַׁף, ;	אָשַׁף, […];	kiesett idegen szó jelölése	vv:126:H0825
+adat/forditasok.tsv	szotar=BDB|strong=H0825|entry_id=H825|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	128	אָשַׁף, ;	אָשַׁף, […];	kiesett idegen szó jelölése	vv:125:H0825
 adat/forditasok.tsv	szotar=BDB|strong=H0828|entry_id=H828|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	36	רַב סָרִיסִים,	רַבסָֿרִיסִים,	saját igazolás nélkül	bdb_pr-62594
 adat/forditasok.tsv	szotar=BDB|strong=H0834|entry_id=H834|jelentes_szam=sz24|mezo=forditas_hu	forditas_hu	1/1	1124	Préd 7:29;	Ruth 2:29;	átolvasás me-386/1: cafolt	bdb_pr-51781
 adat/forditasok.tsv	szotar=BDB|strong=H0834|entry_id=H834|jelentes_szam=sz24|mezo=forditas_hu	forditas_hu	1/1	1135	Ruth 8:12	Préd 8:12	harmadik alak	bdb_pr-51782
@@ -747,24 +746,24 @@ adat/forditasok.tsv	szotar=BDB|strong=H0834|entry_id=H834|jelentes_szam=sz24|mez
 adat/forditasok.tsv	szotar=BDB|strong=H0834|entry_id=H834|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	10705	Ruth 8:12	Préd 8:12	mai	par:458:bdb_pr-51782
 adat/forditasok.tsv	szotar=BDB|strong=H0834|entry_id=H834|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	10716	Ruth 8:14	Préd 8:14	mai	par:460:bdb_pr-51783
 adat/forditasok.tsv	szotar=BDB|strong=H0926|entry_id=H926|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	1/1	159	אַל־תְּבַהֵל Préd	אַלתְּֿבַהֵל 2Móz	saját igazolás nélkül	bdb_pr-51330
-adat/forditasok.tsv	szotar=BDB|strong=H0948|entry_id=H948|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	67	בּוּץ, ;	בּוּץ, […];	kiesett idegen szó jelölése	vv:127:H0948
-adat/forditasok.tsv	szotar=BDB|strong=H0982|entry_id=H982|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	1220	Psalm Zsolt 33:21	Zsolt 33:21	engedélyezett törlés (kettozott_konyv)	eng:12:hu:H0982
+adat/forditasok.tsv	szotar=BDB|strong=H0948|entry_id=H948|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	67	בּוּץ, ;	בּוּץ, […];	kiesett idegen szó jelölése	vv:126:H0948
+adat/forditasok.tsv	szotar=BDB|strong=H0982|entry_id=H982|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	1220	Psalm Zsolt 33:21	Zsolt 33:21	engedélyezett törlés (kettozott_konyv)	eng:11:hu:H0982
 adat/forditasok.tsv	szotar=BDB|strong=H0995|entry_id=H995|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	1699	Ézs 10:12	Ézs 10:13	mai	par:574:bdb_pr-54113
-adat/forditasok.tsv	szotar=BDB|strong=H0996|entry_id=H996|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	645	בֵּינֵי, , ;	בֵּינֵי, , […];	kiesett idegen szó jelölése	vv:128:H0996
+adat/forditasok.tsv	szotar=BDB|strong=H0996|entry_id=H996|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	645	בֵּינֵי, , ;	בֵּינֵי, , […];	kiesett idegen szó jelölése	vv:127:H0996
 adat/forditasok.tsv	szotar=BDB|strong=H1004|entry_id=H1004|jelentes_szam=sz27|mezo=forditas_hu	forditas_hu	1/1	122	בֵּית(ֿ)	בֵּית(ֿׅ	saját igazolás nélkül	bdb_pr-52394
 adat/forditasok.tsv	szotar=BDB|strong=H1004|entry_id=H1004|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	1017	1:17;	1:7;	saját igazolás nélkül	bdb_pr-52302
 adat/forditasok.tsv	szotar=BDB|strong=H1012|entry_id=H1012|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	54	וְאֶת הַיַּרְדֵּן	וְאֶתהַֿיַּרְדֵּן	saját igazolás nélkül	bdb_pr-60372
 adat/forditasok.tsv	szotar=BDB|strong=H1061|entry_id=H1061|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	79	Náh	Neh	saját igazolás nélkül	bdb_pr-57057
-adat/forditasok.tsv	szotar=BDB|strong=H1069|entry_id=H1069|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	40	בַּכֵּר, ;	בַּכֵּר, […];	kiesett idegen szó jelölése	vv:129:H1069
-adat/forditasok.tsv	szotar=BDB|strong=H1104|entry_id=H1104|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	140	בְּלַע, ;	בְּלַע, […];	kiesett idegen szó jelölése	vv:130:H1104
-adat/forditasok.tsv	szotar=BDB|strong=H1121|entry_id=H1121|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	258	בְּנִין, ;	בְּנִין, […];	kiesett idegen szó jelölése	vv:131:H1121
+adat/forditasok.tsv	szotar=BDB|strong=H1069|entry_id=H1069|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	40	בַּכֵּר, ;	בַּכֵּר, […];	kiesett idegen szó jelölése	vv:128:H1069
+adat/forditasok.tsv	szotar=BDB|strong=H1104|entry_id=H1104|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	140	בְּלַע, ;	בְּלַע, […];	kiesett idegen szó jelölése	vv:129:H1104
+adat/forditasok.tsv	szotar=BDB|strong=H1121|entry_id=H1121|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	258	בְּנִין, ;	בְּנִין, […];	kiesett idegen szó jelölése	vv:130:H1121
 adat/forditasok.tsv	szotar=BDB|strong=H1129|entry_id=H1129|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	6304	Jób 22:33	Jób 22:23	mai	par:530:bdb_pr-53652
 adat/forditasok.tsv	szotar=BDB|strong=H1197|entry_id=H1197|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	1538	JSir 2:5	JSir 2:3	mai	par:580:bdb_pr-54372
 adat/forditasok.tsv	szotar=BDB|strong=H1211|entry_id=H1211|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	125	(׳וְאֶת הַבּ וְאֵת הַשּׁוּמִים וְאֶת הֶחָצִיר	(׳וְאֶתהַֿבּ וְאֵתהַֿשּׁוּמִים וְאֶתהֶֿחָצִיר	saját igazolás nélkül	bdb_pr-63257
 adat/forditasok.tsv	szotar=BDB|strong=H1219|entry_id=H1219|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	826	עיר-val;	עיר-val,;	saját igazolás nélkül	bdb_pr-51555
-adat/forditasok.tsv	szotar=BDB|strong=H1239|entry_id=H1239|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	50	בְּקַר, ;	בְּקַר, […];	kiesett idegen szó jelölése	vv:132:H1239
+adat/forditasok.tsv	szotar=BDB|strong=H1239|entry_id=H1239|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	50	בְּקַר, ;	בְּקַר, […];	kiesett idegen szó jelölése	vv:131:H1239
 adat/forditasok.tsv	szotar=BDB|strong=H1248|entry_id=H1248|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	409	(מוֺסָרוֺ)	(מוֺסָרוֺׅ	saját igazolás nélkül	bdb_pr-64069
-adat/forditasok.tsv	szotar=BDB|strong=H1259|entry_id=H1259|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	58	בְּרַד, ;	בְּרַד, […];	kiesett idegen szó jelölése	vv:133:H1259
+adat/forditasok.tsv	szotar=BDB|strong=H1259|entry_id=H1259|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	58	בְּרַד, ;	בְּרַד, […];	kiesett idegen szó jelölése	vv:132:H1259
 adat/forditasok.tsv	szotar=BDB|strong=H1285|entry_id=H1285|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	1595	בעל ברית Józs	ברית בעל Bír	saját igazolás nélkül	bdb_pr-45264
 adat/forditasok.tsv	szotar=BDB|strong=H1297|entry_id=H1297|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/2	164	helyett;	helyett,;	saját igazolás nélkül	bdb_pr-59981
 adat/forditasok.tsv	szotar=BDB|strong=H1299|entry_id=H1299|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	202	בָּרָק;	בָּרָק,;	saját igazolás nélkül	bdb_pr-63845
@@ -774,39 +773,39 @@ adat/forditasok.tsv	szotar=BDB|strong=H1320|entry_id=H1320|jelentes_szam=sz5|mez
 adat/forditasok.tsv	szotar=BDB|strong=H1330|entry_id=H1330|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	732	בתולת ישׂראל Ámós	ישׂראל בתולת Jer	saját igazolás nélkül	bdb_pr-50453
 adat/forditasok.tsv	szotar=BDB|strong=H1369|entry_id=H1369|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2/3	387	2Móz	Préd	átolvasás ig-243/1	bdb_pr-49892
 adat/forditasok.tsv	szotar=BDB|strong=H1389|entry_id=H1389|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2/3	1168	Józs	Jóel	átolvasás ig-234/1	bdb_pr-49545
-adat/forditasok.tsv	szotar=BDB|strong=H1397|entry_id=H1397|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	97	גְּבַר, ;	גְּבַר, […];	kiesett idegen szó jelölése	vv:134:H1397
+adat/forditasok.tsv	szotar=BDB|strong=H1397|entry_id=H1397|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	97	גְּבַר, ;	גְּבַר, […];	kiesett idegen szó jelölése	vv:133:H1397
 adat/forditasok.tsv	szotar=BDB|strong=H1419|entry_id=H1419|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	1622	2Kir 5:12	2Kir 5:13	mai	par:512:bdb_pr-53411
 adat/forditasok.tsv	szotar=BDB|strong=H1419|entry_id=H1419|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	3554	Ez 17:8	Ez 17:3	mai	par:514:bdb_pr-53423
-adat/forditasok.tsv	szotar=BDB|strong=H1423|entry_id=H1423|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	86	גַּדְיָא, ;	גַּדְיָא, […];	kiesett idegen szó jelölése	vv:135:H1423
-adat/forditasok.tsv	szotar=BDB|strong=H1475|entry_id=H1475|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	54	גּוּמְצָא, ;	גּוּמְצָא, […];	kiesett idegen szó jelölése	vv:136:H1475
+adat/forditasok.tsv	szotar=BDB|strong=H1423|entry_id=H1423|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	86	גַּדְיָא, ;	גַּדְיָא, […];	kiesett idegen szó jelölése	vv:134:H1423
+adat/forditasok.tsv	szotar=BDB|strong=H1475|entry_id=H1475|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	54	גּוּמְצָא, ;	גּוּמְצָא, […];	kiesett idegen szó jelölése	vv:135:H1475
 adat/forditasok.tsv	szotar=BDB|strong=H1504|entry_id=H1504|jelentes_szam=sz10|mezo=forditas_hu	forditas_hu	1/1	63	JSir 3:24,	JSir 3:54	harmadik alak	bdb_pr-57863
-adat/forditasok.tsv	szotar=BDB|strong=H1517|entry_id=H1517|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	58	גִּידָא, ;	גִּידָא, […];	kiesett idegen szó jelölése	vv:137:H1517
+adat/forditasok.tsv	szotar=BDB|strong=H1517|entry_id=H1517|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	58	גִּידָא, ;	גִּידָא, […];	kiesett idegen szó jelölése	vv:136:H1517
 adat/forditasok.tsv	szotar=BDB|strong=H1558|entry_id=H1558|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	227	szírben	szírben […]	magyar jel ki	jel:bdb_pr-05164
 adat/forditasok.tsv	szotar=BDB|strong=H1568|entry_id=H1568|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	3508	2Kir 10:38	2Kir 10:33	mai	par:578:bdb_pr-54289
-adat/forditasok.tsv	szotar=BDB|strong=H1572|entry_id=H1572|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	69	גְּמָא,, ;	גְּמָא,, […];	kiesett idegen szó jelölése	vv:138:H1572
-adat/forditasok.tsv	szotar=BDB|strong=H1581|entry_id=H1581|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	151	גַּמְלָא, ;	גַּמְלָא, […];	kiesett idegen szó jelölése	vv:139:H1581
-adat/forditasok.tsv	szotar=BDB|strong=H1584|entry_id=H1584|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	155	גְּמַר, ;	גְּמַר, […];	kiesett idegen szó jelölése	vv:140:H1584
-adat/forditasok.tsv	szotar=BDB|strong=H1588|entry_id=H1588|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	174	גִּנָּא,, ;	גִּנָּא,, […];	kiesett idegen szó jelölése	vv:141:H1588
-adat/forditasok.tsv	szotar=BDB|strong=H1589|entry_id=H1589|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	43	גְּנַב, ;	גְּנַב, […];	kiesett idegen szó jelölése	vv:142:H1589
+adat/forditasok.tsv	szotar=BDB|strong=H1572|entry_id=H1572|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	69	גְּמָא,, ;	גְּמָא,, […];	kiesett idegen szó jelölése	vv:137:H1572
+adat/forditasok.tsv	szotar=BDB|strong=H1581|entry_id=H1581|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	151	גַּמְלָא, ;	גַּמְלָא, […];	kiesett idegen szó jelölése	vv:138:H1581
+adat/forditasok.tsv	szotar=BDB|strong=H1584|entry_id=H1584|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	155	גְּמַר, ;	גְּמַר, […];	kiesett idegen szó jelölése	vv:139:H1584
+adat/forditasok.tsv	szotar=BDB|strong=H1588|entry_id=H1588|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	174	גִּנָּא,, ;	גִּנָּא,, […];	kiesett idegen szó jelölése	vv:140:H1588
+adat/forditasok.tsv	szotar=BDB|strong=H1589|entry_id=H1589|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	43	גְּנַב, ;	גְּנַב, […];	kiesett idegen szó jelölése	vv:141:H1589
 adat/forditasok.tsv	szotar=BDB|strong=H1612|entry_id=H1612|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	983	אֶשְׁכְּלוֺת הַגֶּפֶן 5Móz	הַגֶּפֶן אֶשְׁכְּלוֺת Én	saját igazolás nélkül	bdb_pr-50218
-adat/forditasok.tsv	szotar=BDB|strong=H1614|entry_id=H1614|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	66	כבריתא,, , ;	כבריתא,, , […];	kiesett idegen szó jelölése	vv:143:H1614
+adat/forditasok.tsv	szotar=BDB|strong=H1614|entry_id=H1614|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	66	כבריתא,, , ;	כבריתא,, , […];	kiesett idegen szó jelölése	vv:142:H1614
 adat/forditasok.tsv	szotar=BDB|strong=H1639|entry_id=H1639|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	1/1	209	arab	arab […]	magyar jel ki	jel:bdb_pr-05493
-adat/forditasok.tsv	szotar=BDB|strong=H1641|entry_id=H1641|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	58	גְּרַר, ;	גְּרַר, […];	kiesett idegen szó jelölése	vv:144:H1641
+adat/forditasok.tsv	szotar=BDB|strong=H1641|entry_id=H1641|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	58	גְּרַר, ;	גְּרַר, […];	kiesett idegen szó jelölése	vv:143:H1641
 adat/forditasok.tsv	szotar=BDB|strong=H1653|entry_id=H1653|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/2	223	Ezsd	Ez	saját igazolás nélkül	bdb_pr-54793
 adat/forditasok.tsv	szotar=BDB|strong=H1663|entry_id=H1663|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	3/3	186	2Sám	1Sám	saját igazolás nélkül	bdb_pr-58535
-adat/forditasok.tsv	szotar=BDB|strong=H1676|entry_id=H1676|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	99	דַּיְתָא, ;	דַּיְתָא, […];	kiesett idegen szó jelölése	vv:145:H1676
-adat/forditasok.tsv	szotar=BDB|strong=H1677|entry_id=H1677|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	155	דּוּבָּא, ;	דּוּבָּא, […];	kiesett idegen szó jelölése	vv:146:H1677
-adat/forditasok.tsv	szotar=BDB|strong=H1758|entry_id=H1758|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	158	ua., ;	ua., […];	kiesett idegen szó jelölése	vv:147:H1758
-adat/forditasok.tsv	szotar=BDB|strong=H1760|entry_id=H1760|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	54	דְּחִי,, ;	דְּחִי,, […];	kiesett idegen szó jelölése	vv:148:H1760
-adat/forditasok.tsv	szotar=BDB|strong=H1802|entry_id=H1802|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	48	דְּלָא, ;	דְּלָא, […];	kiesett idegen szó jelölése	vv:149:H1802
-adat/forditasok.tsv	szotar=BDB|strong=H1819|entry_id=H1819|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	67	דְּמֵי,, ;	דְּמֵי,, […];	kiesett idegen szó jelölése	vv:150:H1819
-adat/forditasok.tsv	szotar=BDB|strong=H1832|entry_id=H1832|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	176	דִּמְעָא, ;	דִּמְעָא, […];	kiesett idegen szó jelölése	vv:151:H1832
+adat/forditasok.tsv	szotar=BDB|strong=H1676|entry_id=H1676|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	99	דַּיְתָא, ;	דַּיְתָא, […];	kiesett idegen szó jelölése	vv:144:H1676
+adat/forditasok.tsv	szotar=BDB|strong=H1677|entry_id=H1677|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	155	דּוּבָּא, ;	דּוּבָּא, […];	kiesett idegen szó jelölése	vv:145:H1677
+adat/forditasok.tsv	szotar=BDB|strong=H1758|entry_id=H1758|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	158	ua., ;	ua., […];	kiesett idegen szó jelölése	vv:146:H1758
+adat/forditasok.tsv	szotar=BDB|strong=H1760|entry_id=H1760|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	54	דְּחִי,, ;	דְּחִי,, […];	kiesett idegen szó jelölése	vv:147:H1760
+adat/forditasok.tsv	szotar=BDB|strong=H1802|entry_id=H1802|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	48	דְּלָא, ;	דְּלָא, […];	kiesett idegen szó jelölése	vv:148:H1802
+adat/forditasok.tsv	szotar=BDB|strong=H1819|entry_id=H1819|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	67	דְּמֵי,, ;	דְּמֵי,, […];	kiesett idegen szó jelölése	vv:149:H1819
+adat/forditasok.tsv	szotar=BDB|strong=H1832|entry_id=H1832|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	176	דִּמְעָא, ;	דִּמְעָא, […];	kiesett idegen szó jelölése	vv:150:H1832
 adat/forditasok.tsv	szotar=BDB|strong=H1836|entry_id=H1836|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	67	זן;	זן,;	saját igazolás nélkül	bdb_pr-49990
-adat/forditasok.tsv	szotar=BDB|strong=H1869|entry_id=H1869|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	47	דְּרַךְ, ;	דְּרַךְ, […];	kiesett idegen szó jelölése	vv:152:H1869
-adat/forditasok.tsv	szotar=BDB|strong=H1887|entry_id=H1887|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	44	ott), ;	ott), […];	kiesett idegen szó jelölése	vv:153:H1887
-adat/forditasok.tsv	szotar=BDB|strong=H1918|entry_id=H1918|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	130	אָסָה, ;	אָסָה, […];	kiesett idegen szó jelölése	vv:154:H1918
+adat/forditasok.tsv	szotar=BDB|strong=H1869|entry_id=H1869|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	47	דְּרַךְ, ;	דְּרַךְ, […];	kiesett idegen szó jelölése	vv:151:H1869
+adat/forditasok.tsv	szotar=BDB|strong=H1887|entry_id=H1887|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	44	ott), ;	ott), […];	kiesett idegen szó jelölése	vv:152:H1887
+adat/forditasok.tsv	szotar=BDB|strong=H1918|entry_id=H1918|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	130	אָסָה, ;	אָסָה, […];	kiesett idegen szó jelölése	vv:153:H1918
 adat/forditasok.tsv	szotar=BDB|strong=H1932|entry_id=H1932|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	67	הוּא;	הוּא,;	saját igazolás nélkül	bdb_pr-56271
-adat/forditasok.tsv	szotar=BDB|strong=H1961|entry_id=H1961|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	148	הֲוָא, ;	הֲוָא, […];	kiesett idegen szó jelölése	vv:155:H1961
+adat/forditasok.tsv	szotar=BDB|strong=H1961|entry_id=H1961|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	148	הֲוָא, ;	הֲוָא, […];	kiesett idegen szó jelölése	vv:154:H1961
 adat/forditasok.tsv	szotar=BDB|strong=H1961|entry_id=H1961|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2/2	20403	20:26;	20:25;	saját igazolás nélkül	bdb_pr-40027
 adat/forditasok.tsv	szotar=BDB|strong=H1980|entry_id=H1980|jelentes_szam=sz17|mezo=forditas_hu	forditas_hu	1/1	2485	Úr ládájáról (אֲרוֺן י׳)	י י׳אֲרוֺן ׳ ládájáról)	saját igazolás nélkül	bdb_pr-52642
 adat/forditasok.tsv	szotar=BDB|strong=H1980|entry_id=H1980|jelentes_szam=sz17|mezo=forditas_hu	forditas_hu	1/1	2736	14:7	14:3	saját igazolás nélkül	bdb_pr-52644
@@ -814,8 +813,8 @@ adat/forditasok.tsv	szotar=BDB|strong=H1980|entry_id=H1980|jelentes_szam=sz2|mez
 adat/forditasok.tsv	szotar=BDB|strong=H1980|entry_id=H1980|jelentes_szam=sz33|mezo=forditas_hu	forditas_hu	1/1	178	29:3; קֹדֵר אֵלֵךְ	29:8; אֵלֵךְ קֹדֵר	saját igazolás nélkül	bdb_pr-52703
 adat/forditasok.tsv	szotar=BDB|strong=H1980|entry_id=H1980|jelentes_szam=sz8|mezo=forditas_hu	forditas_hu	1/1	148	23:27;	23:17;	saját igazolás nélkül	bdb_pr-52564
 adat/forditasok.tsv	szotar=BDB|strong=H1984|entry_id=H1984|jelentes_szam=sz24|mezo=forditas_hu	forditas_hu	1/1	224	בְּשֵׁם קָדְשׁוֺ	קָדְשׁוֺ בְּשֵׁם	saját igazolás nélkül	bdb_pr-54196
-adat/forditasok.tsv	szotar=BDB|strong=H1992|entry_id=H1992|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	785	ott; , ;	ott; , […];	kiesett idegen szó jelölése	vv:156:H1992
-adat/forditasok.tsv	szotar=BDB|strong=H1994|entry_id=H1994|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	300	זֶה,, ;	זֶה,, […];	kiesett idegen szó jelölése	vv:157:H1994
+adat/forditasok.tsv	szotar=BDB|strong=H1992|entry_id=H1992|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	785	ott; , ;	ott; , […];	kiesett idegen szó jelölése	vv:155:H1992
+adat/forditasok.tsv	szotar=BDB|strong=H1994|entry_id=H1994|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	300	זֶה,, ;	זֶה,, […];	kiesett idegen szó jelölése	vv:156:H1994
 adat/forditasok.tsv	szotar=BDB|strong=H2000|entry_id=H2000|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	1/1	193	בְּכָל צָרָה	בְּכָלצָֿרָה	saját igazolás nélkül	bdb_pr-57680
 adat/forditasok.tsv	szotar=BDB|strong=H2048|entry_id=H2048|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	205	הֵ֫תֶל (בִּי)	(בִּיׅ הֵ֫תֶל	saját igazolás nélkül	bdb_pr-58538
 adat/forditasok.tsv	szotar=BDB|strong=H2063|entry_id=H2063|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	7873	מִי זֹאת	מִיזֹֿאת	saját igazolás nélkül	bdb_pr-42912
@@ -824,60 +823,60 @@ adat/forditasok.tsv	szotar=BDB|strong=H2063|entry_id=H2063|jelentes_szam=teljes|
 adat/forditasok.tsv	szotar=BDB|strong=H2063|entry_id=H2063|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	8632	לָמָּה זֶּה	לָמָּהזֶּֿה	saját igazolás nélkül	bdb_pr-42919
 adat/forditasok.tsv	szotar=BDB|strong=H2063|entry_id=H2063|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	10540	בְּכָל זֹאת	בְּכָלזֹֿאת	saját igazolás nélkül	bdb_pr-42932
 adat/forditasok.tsv	szotar=BDB|strong=H2085|entry_id=H2085|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	309	זג;	זג,;	saját igazolás nélkül	bdb_pr-63449
-adat/forditasok.tsv	szotar=BDB|strong=H2094|entry_id=H2094|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	96	זְהַר, ;	זְהַר, […];	kiesett idegen szó jelölése	vv:158:H2094
-adat/forditasok.tsv	szotar=BDB|strong=H2111|entry_id=H2111|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	66	ua., ;	ua., […];	kiesett idegen szó jelölése	vv:159:H2111
-adat/forditasok.tsv	szotar=BDB|strong=H2119|entry_id=H2119|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	42	דְּחַל, ;	דְּחַל, […];	kiesett idegen szó jelölése	vv:160:H2119
-adat/forditasok.tsv	szotar=BDB|strong=H2135|entry_id=H2135|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	86	דְּכָא, , ;	דְּכָא, , […];	kiesett idegen szó jelölése	vv:161:H2135
-adat/forditasok.tsv	szotar=BDB|strong=H2145|entry_id=H2145|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	119	דִּכְרָא, ;	דִּכְרָא, […];	kiesett idegen szó jelölése	vv:162:H2145
+adat/forditasok.tsv	szotar=BDB|strong=H2094|entry_id=H2094|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	96	זְהַר, ;	זְהַר, […];	kiesett idegen szó jelölése	vv:157:H2094
+adat/forditasok.tsv	szotar=BDB|strong=H2111|entry_id=H2111|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	66	ua., ;	ua., […];	kiesett idegen szó jelölése	vv:158:H2111
+adat/forditasok.tsv	szotar=BDB|strong=H2119|entry_id=H2119|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	42	דְּחַל, ;	דְּחַל, […];	kiesett idegen szó jelölése	vv:159:H2119
+adat/forditasok.tsv	szotar=BDB|strong=H2135|entry_id=H2135|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	86	דְּכָא, , ;	דְּכָא, , […];	kiesett idegen szó jelölése	vv:160:H2135
+adat/forditasok.tsv	szotar=BDB|strong=H2145|entry_id=H2145|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	119	דִּכְרָא, ;	דִּכְרָא, […];	kiesett idegen szó jelölése	vv:161:H2145
 adat/forditasok.tsv	szotar=BDB|strong=H2174|entry_id=H2174|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	15	1Krón	2Krón	saját igazolás nélkül	bdb_pr-57520
 adat/forditasok.tsv	szotar=BDB|strong=H2206|entry_id=H2206|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	191	פאת זקנ(ך)	זקנ(ךׅ פאת	saját igazolás nélkül	bdb_pr-56751
-adat/forditasok.tsv	szotar=BDB|strong=H2210|entry_id=H2210|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	54	זְקַף, ;	זְקַף, […];	kiesett idegen szó jelölése	vv:163:H2210
-adat/forditasok.tsv	szotar=BDB|strong=H2219|entry_id=H2219|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	109	דְּרָא, ;	דְּרָא, […];	kiesett idegen szó jelölése	vv:164:H2219
-adat/forditasok.tsv	szotar=BDB|strong=H2220|entry_id=H2220|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	210	דְּרָעָא, ;	דְּרָעָא, […];	kiesett idegen szó jelölése	vv:165:H2220
-adat/forditasok.tsv	szotar=BDB|strong=H2220|entry_id=H2220|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	212	דְּרָעָא, ;	דְּרָעָא, […];	kiesett idegen szó jelölése	vv:166:H2220
-adat/forditasok.tsv	szotar=BDB|strong=H2233|entry_id=H2233|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	90	זְרַע, ;	זְרַע, […];	kiesett idegen szó jelölése	vv:167:H2233
+adat/forditasok.tsv	szotar=BDB|strong=H2210|entry_id=H2210|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	54	זְקַף, ;	זְקַף, […];	kiesett idegen szó jelölése	vv:162:H2210
+adat/forditasok.tsv	szotar=BDB|strong=H2219|entry_id=H2219|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	109	דְּרָא, ;	דְּרָא, […];	kiesett idegen szó jelölése	vv:163:H2219
+adat/forditasok.tsv	szotar=BDB|strong=H2220|entry_id=H2220|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	210	דְּרָעָא, ;	דְּרָעָא, […];	kiesett idegen szó jelölése	vv:164:H2220
+adat/forditasok.tsv	szotar=BDB|strong=H2220|entry_id=H2220|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	212	דְּרָעָא, ;	דְּרָעָא, […];	kiesett idegen szó jelölése	vv:165:H2220
+adat/forditasok.tsv	szotar=BDB|strong=H2233|entry_id=H2233|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	90	זְרַע, ;	זְרַע, […];	kiesett idegen szó jelölése	vv:166:H2233
 adat/forditasok.tsv	szotar=BDB|strong=H2254|entry_id=H2254|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/2	109	2Móz	Ez	saját igazolás nélkül	bdb_pr-55610
 adat/forditasok.tsv	szotar=BDB|strong=H2292|entry_id=H2292|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	50	חגי;	חגי,;	saját igazolás nélkül	bdb_pr-58278
 adat/forditasok.tsv	szotar=BDB|strong=H2315|entry_id=H2315|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	78	חדר;	חדר,;	saját igazolás nélkül	bdb_pr-51481
 adat/forditasok.tsv	szotar=BDB|strong=H2336|entry_id=H2336|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	1/1	516	מְעָרוֺת;	מְעָרוֺת,;	saját igazolás nélkül	bdb_pr-58281
 adat/forditasok.tsv	szotar=BDB|strong=H2388|entry_id=H2388|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	4759	2Sám 11:5	2Sám 15:5	mai	par:536:bdb_pr-53781
 adat/forditasok.tsv	szotar=BDB|strong=H2389|entry_id=H2389|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	1/1	306	בְּכֹחַ גָּדוֺל וּבְיָד חֲזָקָה Jer	חֲזָקָה וּבְיָד גָּדוֺל בְּכֹחַ 2Móz	saját igazolás nélkül	bdb_pr-50199
-adat/forditasok.tsv	szotar=BDB|strong=H2406|entry_id=H2406|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	63	חִנְטִין,, ;	חִנְטִין,, […];	kiesett idegen szó jelölése	vv:168:H2406
+adat/forditasok.tsv	szotar=BDB|strong=H2406|entry_id=H2406|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	63	חִנְטִין,, ;	חִנְטִין,, […];	kiesett idegen szó jelölése	vv:167:H2406
 adat/forditasok.tsv	szotar=BDB|strong=H2415|entry_id=H2415|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	122	(נֵצֶר);	(נֵצֶרׅ;	saját igazolás nélkül	bdb_pr-61935
 adat/forditasok.tsv	szotar=BDB|strong=H2474|entry_id=H2474|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	790	קָרַע לוֺ חַלּוֺנָי(ו)	חַלּוֺנָי(וׅ לוֺ קָרַע	saját igazolás nélkül	bdb_pr-55167
-adat/forditasok.tsv	szotar=BDB|strong=H2568|entry_id=H2568|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	64	חֲמֵשׁ,, , ;	חֲמֵשׁ,, , […];	kiesett idegen szó jelölése	vv:169:H2568
-adat/forditasok.tsv	szotar=BDB|strong=H2568|entry_id=H2568|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	118	חֲמֵשׁ,, , ;	חֲמֵשׁ,, , […];	kiesett idegen szó jelölése	vv:170:H2568
+adat/forditasok.tsv	szotar=BDB|strong=H2568|entry_id=H2568|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	64	חֲמֵשׁ,, , ;	חֲמֵשׁ,, , […];	kiesett idegen szó jelölése	vv:168:H2568
+adat/forditasok.tsv	szotar=BDB|strong=H2568|entry_id=H2568|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	118	חֲמֵשׁ,, , ;	חֲמֵשׁ,, , […];	kiesett idegen szó jelölése	vv:169:H2568
 adat/forditasok.tsv	szotar=BDB|strong=H2572|entry_id=H2572|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	607	Ez 27:18	2Móz 27:18	mai	par:576:bdb_pr-54203
 adat/forditasok.tsv	szotar=BDB|strong=H2603|entry_id=H2603|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	286	אלחנן;	אלחנן,;	saját igazolás nélkül	bdb_pr-49064
 adat/forditasok.tsv	szotar=BDB|strong=H2617|entry_id=H2617|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	4291	41:11	40:11	mai	par:538:bdb_pr-53854
 adat/forditasok.tsv	szotar=BDB|strong=H2645|entry_id=H2645|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	229	(אָבֵל)	(אָבֵלׅ	saját igazolás nélkül	bdb_pr-58076
-adat/forditasok.tsv	szotar=BDB|strong=H2651|entry_id=H2651|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	75	חָפְנִי,, ;	חָפְנִי,, […];	kiesett idegen szó jelölése	vv:171:H2651
+adat/forditasok.tsv	szotar=BDB|strong=H2651|entry_id=H2651|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	75	חָפְנִי,, ;	חָפְנִי,, […];	kiesett idegen szó jelölése	vv:170:H2651
 adat/forditasok.tsv	szotar=BDB|strong=H2720|entry_id=H2720|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	360	הַנְשַׁמּוֺת;	הַנְשַׁמּוֺת,;	saját igazolás nélkül	bdb_pr-58561
-adat/forditasok.tsv	szotar=BDB|strong=H2775|entry_id=H2775|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	66	חַרְסָא, ;	חַרְסָא, […];	kiesett idegen szó jelölése	vv:172:H2775
-adat/forditasok.tsv	szotar=BDB|strong=H2803|entry_id=H2803|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	73	חֲשַׁב, ;	חֲשַׁב, […];	kiesett idegen szó jelölése	vv:173:H2803
-adat/forditasok.tsv	szotar=BDB|strong=H2820|entry_id=H2820|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	62	חֲסַךְ, ;	חֲסַךְ, […];	kiesett idegen szó jelölése	vv:174:H2820
-adat/forditasok.tsv	szotar=BDB|strong=H2821|entry_id=H2821|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	58	חֲשַׁךְ, ;	חֲשַׁךְ, […];	kiesett idegen szó jelölése	vv:175:H2821
-adat/forditasok.tsv	szotar=BDB|strong=H2856|entry_id=H2856|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	84	חֲתַם, ;	חֲתַם, […];	kiesett idegen szó jelölése	vv:176:H2856
-adat/forditasok.tsv	szotar=BDB|strong=H2937|entry_id=H2937|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	67	טְעָא, ;	טְעָא, […];	kiesett idegen szó jelölése	vv:177:H2937
+adat/forditasok.tsv	szotar=BDB|strong=H2775|entry_id=H2775|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	66	חַרְסָא, ;	חַרְסָא, […];	kiesett idegen szó jelölése	vv:171:H2775
+adat/forditasok.tsv	szotar=BDB|strong=H2803|entry_id=H2803|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	73	חֲשַׁב, ;	חֲשַׁב, […];	kiesett idegen szó jelölése	vv:172:H2803
+adat/forditasok.tsv	szotar=BDB|strong=H2820|entry_id=H2820|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	62	חֲסַךְ, ;	חֲסַךְ, […];	kiesett idegen szó jelölése	vv:173:H2820
+adat/forditasok.tsv	szotar=BDB|strong=H2821|entry_id=H2821|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	58	חֲשַׁךְ, ;	חֲשַׁךְ, […];	kiesett idegen szó jelölése	vv:174:H2821
+adat/forditasok.tsv	szotar=BDB|strong=H2856|entry_id=H2856|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	84	חֲתַם, ;	חֲתַם, […];	kiesett idegen szó jelölése	vv:175:H2856
+adat/forditasok.tsv	szotar=BDB|strong=H2937|entry_id=H2937|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	67	טְעָא, ;	טְעָא, […];	kiesett idegen szó jelölése	vv:176:H2937
 adat/forditasok.tsv	szotar=BDB|strong=H2986|entry_id=H2986|jelentes_szam=sz7|mezo=forditas_hu	forditas_hu	1/1	42	יוּבַל(ֿ)	יוּבַל(ֿׅ	saját igazolás nélkül	bdb_pr-56937
 adat/forditasok.tsv	szotar=BDB|strong=H3027|entry_id=H3027|jelentes_szam=sz28|mezo=forditas_hu	forditas_hu	1/1	114	11:14;	11:4;	saját igazolás nélkül	bdb_pr-52533
-adat/forditasok.tsv	szotar=BDB|strong=H3027|entry_id=H3027|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	186	יְדָא, ;	יְדָא, […];	kiesett idegen szó jelölése	vv:178:H3027
+adat/forditasok.tsv	szotar=BDB|strong=H3027|entry_id=H3027|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	186	יְדָא, ;	יְדָא, […];	kiesett idegen szó jelölése	vv:177:H3027
 adat/forditasok.tsv	szotar=BDB|strong=H3027|entry_id=H3027|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	244	יַד שְׂמאֹל(וֺ)	שְׂמאֹל(וֺׅ יַד	saját igazolás nélkül	bdb_pr-52439
 adat/forditasok.tsv	szotar=BDB|strong=H3027|entry_id=H3027|jelentes_szam=sz7|mezo=forditas_hu	forditas_hu	1/1	1506	21:19	21:9	saját igazolás nélkül	bdb_pr-52470
-adat/forditasok.tsv	szotar=BDB|strong=H3027|entry_id=H3027|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	208	יְדָא, ;	יְדָא, […];	kiesett idegen szó jelölése	vv:179:H3027
+adat/forditasok.tsv	szotar=BDB|strong=H3027|entry_id=H3027|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	208	יְדָא, ;	יְדָא, […];	kiesett idegen szó jelölése	vv:178:H3027
 adat/forditasok.tsv	szotar=BDB|strong=H3045|entry_id=H3045|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	4661	Hós 13:14	Hós 13:4	harmadik alak	bdb_pr-42097
-adat/forditasok.tsv	szotar=BDB|strong=H3051|entry_id=H3051|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	22	יְהַב, ;	יְהַב, […];	kiesett idegen szó jelölése	vv:180:H3051
+adat/forditasok.tsv	szotar=BDB|strong=H3051|entry_id=H3051|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	22	יְהַב, ;	יְהַב, […];	kiesett idegen szó jelölése	vv:179:H3051
 adat/forditasok.tsv	szotar=BDB|strong=H3063|entry_id=H3063|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	1987	4:20;	4:30;	saját igazolás nélkül	bdb_pr-42397
 adat/forditasok.tsv	szotar=BDB|strong=H3068|entry_id=H3068|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	5814	19:10	19:19	mai	par:456:bdb_pr-51739
 adat/forditasok.tsv	szotar=BDB|strong=H3088|entry_id=H3088|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	80	בעלרם;	בעלרם,;	saját igazolás nélkül	bdb_pr-55396
 adat/forditasok.tsv	szotar=BDB|strong=H3117|entry_id=H3117|jelentes_szam=sz12|mezo=forditas_hu	forditas_hu	1/1	167	Hag 2:18;	Hag 1:18;	átolvasás me-401: cafolt	bdb_pr-52163
 adat/forditasok.tsv	szotar=BDB|strong=H3117|entry_id=H3117|jelentes_szam=sz24|mezo=forditas_hu	forditas_hu	1/1	69	29:20	29:10	saját igazolás nélkül	bdb_pr-52217
-adat/forditasok.tsv	szotar=BDB|strong=H3117|entry_id=H3117|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	56	יומָא, ;	יומָא, […];	kiesett idegen szó jelölése	vv:181:H3117
+adat/forditasok.tsv	szotar=BDB|strong=H3117|entry_id=H3117|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	56	יומָא, ;	יומָא, […];	kiesett idegen szó jelölése	vv:180:H3117
 adat/forditasok.tsv	szotar=BDB|strong=H3117|entry_id=H3117|jelentes_szam=sz45|mezo=forditas_hu	forditas_hu	1/1	832	30:2	20:2	saját igazolás nélkül	bdb_pr-52283
-adat/forditasok.tsv	szotar=BDB|strong=H3117|entry_id=H3117|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	73	יומָא, ;	יומָא, […];	kiesett idegen szó jelölése	vv:182:H3117
+adat/forditasok.tsv	szotar=BDB|strong=H3117|entry_id=H3117|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	73	יומָא, ;	יומָא, […];	kiesett idegen szó jelölése	vv:181:H3117
 adat/forditasok.tsv	szotar=BDB|strong=H3163|entry_id=H3163|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	1/1	0	יְחִזְקִיָּה(וּ)	יְחִזְקִיָּה(וּׅ	saját igazolás nélkül	bdb_pr-62903
-adat/forditasok.tsv	szotar=BDB|strong=H3205|entry_id=H3205|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	90	יְלִיד,, ;	יְלִיד,, […];	kiesett idegen szó jelölése	vv:183:H3205
-adat/forditasok.tsv	szotar=BDB|strong=H3225|entry_id=H3225|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	134	יַמִּינָא, ;	יַמִּינָא, […];	kiesett idegen szó jelölése	vv:184:H3225
+adat/forditasok.tsv	szotar=BDB|strong=H3205|entry_id=H3205|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	90	יְלִיד,, ;	יְלִיד,, […];	kiesett idegen szó jelölése	vv:182:H3205
+adat/forditasok.tsv	szotar=BDB|strong=H3225|entry_id=H3225|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	134	יַמִּינָא, ;	יַמִּינָא, […];	kiesett idegen szó jelölése	vv:183:H3225
 adat/forditasok.tsv	szotar=BDB|strong=H3254|entry_id=H3254|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	2158	Józs 23:18	Józs 23:13	mai	par:556:bdb_pr-54073
 adat/forditasok.tsv	szotar=BDB|strong=H3254|entry_id=H3254|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	4503	23:23	23:28	mai	par:558:bdb_pr-54083
 adat/forditasok.tsv	szotar=BDB|strong=H3254|entry_id=H3254|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	4881	18:20	18:29	mai	par:560:bdb_pr-54086
@@ -891,36 +890,36 @@ adat/forditasok.tsv	szotar=BDB|strong=H3372|entry_id=H3372|jelentes_szam=teljes|
 adat/forditasok.tsv	szotar=BDB|strong=H3384|entry_id=H3384|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	161	וַיֹּרִאוּ;	וַיֹּרִאוּ,;	saját igazolás nélkül	bdb_pr-54473
 adat/forditasok.tsv	szotar=BDB|strong=H3414|entry_id=H3414|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	29	יִרְמְיָ֫ה(וּ)_147	יִרְמְיָ֫ה(וּׅ_147	saját igazolás nélkül	bdb_pr-47052
 adat/forditasok.tsv	szotar=BDB|strong=H3423|entry_id=H3423|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	1761	Józs 18:13	Józs 18:3	mai	par:540:bdb_pr-53936
-adat/forditasok.tsv	szotar=BDB|strong=H3426|entry_id=H3426|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	783	לַיִת,, ;	לַיִת,, […];	kiesett idegen szó jelölése	vv:185:H3426
+adat/forditasok.tsv	szotar=BDB|strong=H3426|entry_id=H3426|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	783	לַיִת,, ;	לַיִת,, […];	kiesett idegen szó jelölése	vv:184:H3426
 adat/forditasok.tsv	szotar=BDB|strong=H3426|entry_id=H3426|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	812	עת;	עת,;	saját igazolás nélkül	bdb_pr-47318
-adat/forditasok.tsv	szotar=BDB|strong=H3427|entry_id=H3427|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	75	יְתֵיב, ;	יְתֵיב, […];	kiesett idegen szó jelölése	vv:186:H3427
+adat/forditasok.tsv	szotar=BDB|strong=H3427|entry_id=H3427|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	75	יְתֵיב, ;	יְתֵיב, […];	kiesett idegen szó jelölése	vv:185:H3427
 adat/forditasok.tsv	szotar=BDB|strong=H3427|entry_id=H3427|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	2732	לִימִינוֺ(י)	לִימִינוֺ(יׅ	saját igazolás nélkül	bdb_pr-41682
 adat/forditasok.tsv	szotar=BDB|strong=H3427|entry_id=H3427|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	7976	Jer 34:23	Jer 34:22	harmadik alak	bdb_pr-41721
 adat/forditasok.tsv	szotar=BDB|strong=H3457|entry_id=H3457|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	0	יִשְׁמַעְיָה(וּ)	יִשְׁמַעְיָה(וּׅ	saját igazolás nélkül	bdb_pr-62908
 adat/forditasok.tsv	szotar=BDB|strong=H3460|entry_id=H3460|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	16	יִשְׁמַעְיָ֫ה(וּ)	יִשְׁמַעְיָ֫ה(וּׅ	saját igazolás nélkül	bdb_pr-62035
 adat/forditasok.tsv	szotar=BDB|strong=H3476|entry_id=H3476|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	136	בישׁר(ו)	בישׁר(וׅ	saját igazolás nélkül	bdb_pr-57696
 adat/forditasok.tsv	szotar=BDB|strong=H3478|entry_id=H3478|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	668	שְׂרָיָה(וּ);	שְׂרָיָה(וּׅ;	saját igazolás nélkül	bdb_pr-40188
-adat/forditasok.tsv	szotar=BDB|strong=H3490|entry_id=H3490|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	52	יַתְמָא, ;	יַתְמָא, […];	kiesett idegen szó jelölése	vv:187:H3490
+adat/forditasok.tsv	szotar=BDB|strong=H3490|entry_id=H3490|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	52	יַתְמָא, ;	יַתְמָא, […];	kiesett idegen szó jelölése	vv:186:H3490
 adat/forditasok.tsv	szotar=BDB|strong=H3499|entry_id=H3499|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	975	יֶתֶר הָעָם הַנִּשְׁאָרִים 2Krón	הַנִּשְׁאָרִים הָעָם יֶתֶר Jer	saját igazolás nélkül	bdb_pr-48299
-adat/forditasok.tsv	szotar=BDB|strong=H3548|entry_id=H3548|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	79	כָּהֵין,, , ;	כָּהֵין,, , […];	kiesett idegen szó jelölése	vv:188:H3548
-adat/forditasok.tsv	szotar=BDB|strong=H3563|entry_id=H3563|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	127	כָּס, ;	כָּס, […];	kiesett idegen szó jelölése	vv:189:H3563
-adat/forditasok.tsv	szotar=BDB|strong=H3564|entry_id=H3564|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	84	ua., ;	ua., […];	kiesett idegen szó jelölése	vv:190:H3564
+adat/forditasok.tsv	szotar=BDB|strong=H3548|entry_id=H3548|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	79	כָּהֵין,, , ;	כָּהֵין,, , […];	kiesett idegen szó jelölése	vv:187:H3548
+adat/forditasok.tsv	szotar=BDB|strong=H3563|entry_id=H3563|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	127	כָּס, ;	כָּס, […];	kiesett idegen szó jelölése	vv:188:H3563
+adat/forditasok.tsv	szotar=BDB|strong=H3564|entry_id=H3564|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	84	ua., ;	ua., […];	kiesett idegen szó jelölése	vv:189:H3564
 adat/forditasok.tsv	szotar=BDB|strong=H3583|entry_id=H3583|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	43	ua;	ua,;	saját igazolás nélkül	bdb_pr-63497
-adat/forditasok.tsv	szotar=BDB|strong=H3583|entry_id=H3583|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	53	כְּחַל, ;	כְּחַל, […];	kiesett idegen szó jelölése	vv:191:H3583
+adat/forditasok.tsv	szotar=BDB|strong=H3583|entry_id=H3583|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	53	כְּחַל, ;	כְּחַל, […];	kiesett idegen szó jelölése	vv:190:H3583
 adat/forditasok.tsv	szotar=BDB|strong=H3584|entry_id=H3584|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	1/1	148	יְכַ֫חֶשּׁ (בָּהּ)	(בָּהּׅ יְכַ֫חֶשּׁ	saját igazolás nélkül	bdb_pr-56311
 adat/forditasok.tsv	szotar=BDB|strong=H3588|entry_id=H3588|jelentes_szam=sz32|mezo=forditas_hu	forditas_hu	2/4	366	1Móz	1Kir	saját igazolás nélkül	bdb_pr-52105
 adat/forditasok.tsv	szotar=BDB|strong=H3588|entry_id=H3588|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	12296	1Móz 2:28	1Móz 2:23	mai	par:468:bdb_pr-52094
 adat/forditasok.tsv	szotar=BDB|strong=H3603|entry_id=H3603|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	1248	2Kir 9:14	1Kir 9:14	mai	par:228:bdb_pr-15371
-adat/forditasok.tsv	szotar=BDB|strong=H3605|entry_id=H3605|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	93	כּוֺל, ;	כּוֺל, […];	kiesett idegen szó jelölése	vv:192:H3605
-adat/forditasok.tsv	szotar=BDB|strong=H3605|entry_id=H3605|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	107	כּוֺל, ;	כּוֺל, […];	kiesett idegen szó jelölése	vv:193:H3605
-adat/forditasok.tsv	szotar=BDB|strong=H3607|entry_id=H3607|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	65	כְּלָא, ;	כְּלָא, […];	kiesett idegen szó jelölése	vv:194:H3607
+adat/forditasok.tsv	szotar=BDB|strong=H3605|entry_id=H3605|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	93	כּוֺל, ;	כּוֺל, […];	kiesett idegen szó jelölése	vv:191:H3605
+adat/forditasok.tsv	szotar=BDB|strong=H3605|entry_id=H3605|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	107	כּוֺל, ;	כּוֺל, […];	kiesett idegen szó jelölése	vv:192:H3605
+adat/forditasok.tsv	szotar=BDB|strong=H3607|entry_id=H3607|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	65	כְּלָא, ;	כְּלָא, […];	kiesett idegen szó jelölése	vv:193:H3607
 adat/forditasok.tsv	szotar=BDB|strong=H3627|entry_id=H3627|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	4131	בִּכְלֵי עֹז (ליהוה)	(ליהוהׅ עֹז בִּכְלֵי	saját igazolás nélkül	bdb_pr-44960
-adat/forditasok.tsv	szotar=BDB|strong=H3629|entry_id=H3629|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	127	szám), ;	szám), […];	kiesett idegen szó jelölése	vv:195:H3629
-adat/forditasok.tsv	szotar=BDB|strong=H3646|entry_id=H3646|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	181	כַּמּוֺנָא, ;	כַּמּוֺנָא, […];	kiesett idegen szó jelölése	vv:196:H3646
-adat/forditasok.tsv	szotar=BDB|strong=H3655|entry_id=H3655|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	77	כְּנָא, ;	כְּנָא, […];	kiesett idegen szó jelölése	vv:197:H3655
-adat/forditasok.tsv	szotar=BDB|strong=H3658|entry_id=H3658|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	96	כִּנָּרָא, ;	כִּנָּרָא, […];	kiesett idegen szó jelölése	vv:198:H3658
-adat/forditasok.tsv	szotar=BDB|strong=H3671|entry_id=H3671|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	171	כַּנְפָֿא, ;	כַּנְפָֿא, […];	kiesett idegen szó jelölése	vv:199:H3671
-adat/forditasok.tsv	szotar=BDB|strong=H3678|entry_id=H3678|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	140	כּוּרְסְיָא, ;	כּוּרְסְיָא, […];	kiesett idegen szó jelölése	vv:200:H3678
+adat/forditasok.tsv	szotar=BDB|strong=H3629|entry_id=H3629|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	127	szám), ;	szám), […];	kiesett idegen szó jelölése	vv:194:H3629
+adat/forditasok.tsv	szotar=BDB|strong=H3646|entry_id=H3646|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	181	כַּמּוֺנָא, ;	כַּמּוֺנָא, […];	kiesett idegen szó jelölése	vv:195:H3646
+adat/forditasok.tsv	szotar=BDB|strong=H3655|entry_id=H3655|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	77	כְּנָא, ;	כְּנָא, […];	kiesett idegen szó jelölése	vv:196:H3655
+adat/forditasok.tsv	szotar=BDB|strong=H3658|entry_id=H3658|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	96	כִּנָּרָא, ;	כִּנָּרָא, […];	kiesett idegen szó jelölése	vv:197:H3658
+adat/forditasok.tsv	szotar=BDB|strong=H3671|entry_id=H3671|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	171	כַּנְפָֿא, ;	כַּנְפָֿא, […];	kiesett idegen szó jelölése	vv:198:H3671
+adat/forditasok.tsv	szotar=BDB|strong=H3678|entry_id=H3678|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	140	כּוּרְסְיָא, ;	כּוּרְסְיָא, […];	kiesett idegen szó jelölése	vv:199:H3678
 adat/forditasok.tsv	szotar=BDB|strong=H3722|entry_id=H3722|jelentes_szam=sz12|mezo=forditas_hu	forditas_hu	1/1	284	על שׁגגתוֺ	עלשֿׁגגתוֺ	saját igazolás nélkül	bdb_pr-54351
 adat/forditasok.tsv	szotar=BDB|strong=H3722|entry_id=H3722|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	4350	על שׁגגתוֺ	עלשֿׁגגתוֺ	saját igazolás nélkül	bdb_pr-48331
 adat/forditasok.tsv	szotar=BDB|strong=H3733|entry_id=H3733|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	372	בְּכַר הַגָּמָל	בְּכַרהַֿגָּמָל	saját igazolás nélkül	bdb_pr-57352
@@ -934,24 +933,24 @@ adat/forditasok.tsv	szotar=BDB|strong=H3789|entry_id=H3789|jelentes_szam=teljes|
 adat/forditasok.tsv	szotar=BDB|strong=H3808|entry_id=H3808|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	1130	Jób 3:1	Jób 3:11	mai	par:462:bdb_pr-51950
 adat/forditasok.tsv	szotar=BDB|strong=H3808|entry_id=H3808|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	3237	1Móz 29:49	1Móz 24:49	mai	par:464:bdb_pr-51963
 adat/forditasok.tsv	szotar=BDB|strong=H3808|entry_id=H3808|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	5481	Ézs 44:9	Ézs 44:19	mai	par:466:bdb_pr-51986
-adat/forditasok.tsv	szotar=BDB|strong=H3871|entry_id=H3871|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	77	לוּחָא, ;	לוּחָא, […];	kiesett idegen szó jelölése	vv:201:H3871
+adat/forditasok.tsv	szotar=BDB|strong=H3871|entry_id=H3871|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	77	לוּחָא, ;	לוּחָא, […];	kiesett idegen szó jelölése	vv:200:H3871
 adat/forditasok.tsv	szotar=BDB|strong=H3913|entry_id=H3913|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	1/1	96	מַחֲרֶשֶׁת;	מַחֲרֶשֶׁת,;	saját igazolás nélkül	bdb_pr-60099
-adat/forditasok.tsv	szotar=BDB|strong=H3915|entry_id=H3915|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	131	לֵילָא, , ;	לֵילָא, , […];	kiesett idegen szó jelölése	vv:202:H3915
+adat/forditasok.tsv	szotar=BDB|strong=H3915|entry_id=H3915|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	131	לֵילָא, , ;	לֵילָא, , […];	kiesett idegen szó jelölése	vv:201:H3915
 adat/forditasok.tsv	szotar=BDB|strong=H3940|entry_id=H3940|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	946	לַפִּיד Zak	לַמִּיד Jób	saját igazolás nélkül	bdb_pr-58120
 adat/forditasok.tsv	szotar=BDB|strong=H3947|entry_id=H3947|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	8246	2Sám 8:3	2Sám 8:8	mai	par:494:bdb_pr-53168
 adat/forditasok.tsv	szotar=BDB|strong=H3963|entry_id=H3963|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	73	חֹמֶר שְׂעֹרִים וְל׳	וְל ׳חֹמֶרשְֿׂעֹרִים	saját igazolás nélkül	bdb_pr-63289
-adat/forditasok.tsv	szotar=BDB|strong=H3967|entry_id=H3967|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	317	מְאָה, ;	מְאָה, […];	kiesett idegen szó jelölése	vv:203:H3967
-adat/forditasok.tsv	szotar=BDB|strong=H3967|entry_id=H3967|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	327	מְאָה, ;	מְאָה, […];	kiesett idegen szó jelölése	vv:204:H3967
+adat/forditasok.tsv	szotar=BDB|strong=H3967|entry_id=H3967|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	317	מְאָה, ;	מְאָה, […];	kiesett idegen szó jelölése	vv:202:H3967
+adat/forditasok.tsv	szotar=BDB|strong=H3967|entry_id=H3967|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	327	מְאָה, ;	מְאָה, […];	kiesett idegen szó jelölése	vv:203:H3967
 adat/forditasok.tsv	szotar=BDB|strong=H3967|entry_id=H3967|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	3765	1Krón 25:9	2Krón 25:9	mai	par:500:bdb_pr-53361
 adat/forditasok.tsv	szotar=BDB|strong=H4136|entry_id=H4136|jelentes_szam=sz9|mezo=forditas_hu	forditas_hu	1/1	280	részén, 26:9	részén, 2Móz 26:9	öröklő hivatkozás a magyarban	szj:hu0:H4136
 adat/forditasok.tsv	szotar=BDB|strong=H4148|entry_id=H4148|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	58	חכמה ומ׳ Péld	ומ ׳חכמה Ez	saját igazolás nélkül	bdb_pr-50472
-adat/forditasok.tsv	szotar=BDB|strong=H4191|entry_id=H4191|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	115	מוּת,, ;	מוּת,, […];	kiesett idegen szó jelölése	vv:205:H4191
+adat/forditasok.tsv	szotar=BDB|strong=H4191|entry_id=H4191|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	115	מוּת,, ;	מוּת,, […];	kiesett idegen szó jelölése	vv:204:H4191
 adat/forditasok.tsv	szotar=BDB|strong=H4191|entry_id=H4191|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	2594	5Móz 17:2	5Móz 17:5	harmadik alak	bdb_pr-42352
 adat/forditasok.tsv	szotar=BDB|strong=H4204|entry_id=H4204|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	291	מַכְמֹר;	מַכְמֹר,;	saját igazolás nélkül	bdb_pr-63598
-adat/forditasok.tsv	szotar=BDB|strong=H4229|entry_id=H4229|jelentes_szam=sz12|mezo=forditas_hu	forditas_hu	1/1	32	(II), ;	(II), […];	kiesett idegen szó jelölése	vv:206:H4229
+adat/forditasok.tsv	szotar=BDB|strong=H4229|entry_id=H4229|jelentes_szam=sz12|mezo=forditas_hu	forditas_hu	1/1	32	(II), ;	(II), […];	kiesett idegen szó jelölése	vv:205:H4229
 adat/forditasok.tsv	szotar=BDB|strong=H4306|entry_id=H4306|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	507	2Krón	1Krón	saját igazolás nélkül	bdb_pr-51506
-adat/forditasok.tsv	szotar=BDB|strong=H4355|entry_id=H4355|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	53	מְכַךְ, ;	מְכַךְ, […];	kiesett idegen szó jelölése	vv:207:H4355
-adat/forditasok.tsv	szotar=BDB|strong=H4359|entry_id=H4359|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	83	כַּלְּתָא, ;	כַּלְּתָא, […];	kiesett idegen szó jelölése	vv:208:H4359
+adat/forditasok.tsv	szotar=BDB|strong=H4355|entry_id=H4355|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	53	מְכַךְ, ;	מְכַךְ, […];	kiesett idegen szó jelölése	vv:206:H4355
+adat/forditasok.tsv	szotar=BDB|strong=H4359|entry_id=H4359|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	83	כַּלְּתָא, ;	כַּלְּתָא, […];	kiesett idegen szó jelölése	vv:207:H4359
 adat/forditasok.tsv	szotar=BDB|strong=H4383|entry_id=H4383|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	1/1	45	Paslm Zsolt 119:165	Zsolt 119:165	engedélyezett könyvnév-csere	kcs:15:hu:H4383
 adat/forditasok.tsv	szotar=BDB|strong=H4417|entry_id=H4417|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	525	(ֿ)	(ֿׅ	saját igazolás nélkül	bdb_pr-55491
 adat/forditasok.tsv	szotar=BDB|strong=H4427|entry_id=H4427|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	2513	23:34 	23:34 [BDB: 2Kir 33:34] 	saját igazolás nélkül	bdb_pr-44716
@@ -972,7 +971,7 @@ adat/forditasok.tsv	szotar=BDB|strong=H4480|entry_id=H4480|jelentes_szam=teljes|
 adat/forditasok.tsv	szotar=BDB|strong=H4480|entry_id=H4480|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	31984	חָלִילָה לִי מֵעֲשׂוֺת-ban:	מֵעֲשׂוֺת חָלִילָהלִֿי-ban:	saját igazolás nélkül	bdb_pr-41574
 adat/forditasok.tsv	szotar=BDB|strong=H4480|entry_id=H4480|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	33036	מִזְּבֻל לוֺ	מִזְּבֻללֿוֺ	saját igazolás nélkül	bdb_pr-41579
 adat/forditasok.tsv	szotar=BDB|strong=H4521|entry_id=H4521|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	528	מְנָתוֺ(הּֿ)	מְנָתוֺ(הּֿׅ	saját igazolás nélkül	bdb_pr-59140
-adat/forditasok.tsv	szotar=BDB|strong=H4578|entry_id=H4578|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	97	מְעָא,, , ;	מְעָא,, , […];	kiesett idegen szó jelölése	vv:209:H4578
+adat/forditasok.tsv	szotar=BDB|strong=H4578|entry_id=H4578|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	97	מְעָא,, , ;	מְעָא,, , […];	kiesett idegen szó jelölése	vv:208:H4578
 adat/forditasok.tsv	szotar=BDB|strong=H4672|entry_id=H4672|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	7341	Préd 25:8	1Sám 25:8	mai	par:516:bdb_pr-53439
 adat/forditasok.tsv	szotar=BDB|strong=H4676|entry_id=H4676|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	1/1	567	1Kir	2Kir	saját igazolás nélkül	bdb_pr-55097
 adat/forditasok.tsv	szotar=BDB|strong=H4709|entry_id=H4709|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	1/1	69	בִּקְעַת מִצְפֶּה	בִּקְעַתמִֿצְמֶּה	saját igazolás nélkül	bdb_pr-51290
@@ -987,12 +986,12 @@ adat/forditasok.tsv	szotar=BDB|strong=H4985|entry_id=H4985|jelentes_szam=sz6|mez
 adat/forditasok.tsv	szotar=BDB|strong=H4990|entry_id=H4990|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	1/1	0	מַתִּתְיָה(וּ)	מַתִּתְיָה(וּׅ	saját igazolás nélkül	bdb_pr-62170
 adat/forditasok.tsv	szotar=BDB|strong=H5002|entry_id=H5002|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	1403	51:57; נ׳ אדני יהוה	51:57 [BDB: Jer 57:57]; ׳נ יהוה אדני	saját igazolás nélkül	bdb_pr-44564
 adat/forditasok.tsv	szotar=BDB|strong=H5048|entry_id=H5048|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	757	נגד (כל) ישׂראל	ישׂראל (כלׅ נגד	saját igazolás nélkül	bdb_pr-46996
-adat/forditasok.tsv	szotar=BDB|strong=H5117|entry_id=H5117|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	57	נוּחַ, ;	נוּחַ, […];	kiesett idegen szó jelölése	vv:210:H5117
-adat/forditasok.tsv	szotar=BDB|strong=H5123|entry_id=H5123|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	62	נוּם, ;	נוּם, […];	kiesett idegen szó jelölése	vv:211:H5123
-adat/forditasok.tsv	szotar=BDB|strong=H5181|entry_id=H5181|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	59	נְחֵת, ;	נְחֵת, […];	kiesett idegen szó jelölése	vv:212:H5181
+adat/forditasok.tsv	szotar=BDB|strong=H5117|entry_id=H5117|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	57	נוּחַ, ;	נוּחַ, […];	kiesett idegen szó jelölése	vv:209:H5117
+adat/forditasok.tsv	szotar=BDB|strong=H5123|entry_id=H5123|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	62	נוּם, ;	נוּם, […];	kiesett idegen szó jelölése	vv:210:H5123
+adat/forditasok.tsv	szotar=BDB|strong=H5181|entry_id=H5181|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	59	נְחֵת, ;	נְחֵת, […];	kiesett idegen szó jelölése	vv:211:H5181
 adat/forditasok.tsv	szotar=BDB|strong=H5197|entry_id=H5197|jelentes_szam=sz7|mezo=forditas_hu	forditas_hu	1/1	114	Ez	2Móz	saját igazolás nélkül	bdb_pr-56970
 adat/forditasok.tsv	szotar=BDB|strong=H5221|entry_id=H5221|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	7/17	5248	2Kir	1Kir	saját igazolás nélkül	bdb_pr-43543
-adat/forditasok.tsv	szotar=BDB|strong=H5266|entry_id=H5266|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	43	סְלֵיק, ;	סְלֵיק, […];	kiesett idegen szó jelölése	vv:213:H5266
+adat/forditasok.tsv	szotar=BDB|strong=H5266|entry_id=H5266|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	43	סְלֵיק, ;	סְלֵיק, […];	kiesett idegen szó jelölése	vv:212:H5266
 adat/forditasok.tsv	szotar=BDB|strong=H5307|entry_id=H5307|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	453	בְּלֵב יַמִּים Jer 25:27; szemben קוּם-val 8:4	בְּלֵב יַמִּים Ez 27:27 (a tírusziakról); önállóan 2Sám 4:4; 1Móz 14:10; Jer 25:27; szemben קוּם-val Jer 8:4	mai	bdb_pr-53494;h5307:hu
 adat/forditasok.tsv	szotar=BDB|strong=H5307|entry_id=H5307|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	7181	Józs 21:43	Józs 21:45	mai	par:520:bdb_pr-53512
 adat/forditasok.tsv	szotar=BDB|strong=H5307|entry_id=H5307|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	7879	Bír 9:12	Bír 7:12	mai	par:522:bdb_pr-53516
@@ -1001,12 +1000,12 @@ adat/forditasok.tsv	szotar=BDB|strong=H5315|entry_id=H5315|jelentes_szam=teljes|
 adat/forditasok.tsv	szotar=BDB|strong=H5315|entry_id=H5315|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	3584	1Sám 20:21	1Sám 20:1	mai	par:450:bdb_pr-54651
 adat/forditasok.tsv	szotar=BDB|strong=H5315|entry_id=H5315|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	9483	Jób 30:35	Jób 30:25	mai	par:452:bdb_pr-54683
 adat/forditasok.tsv	szotar=BDB|strong=H5315|entry_id=H5315|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	12507	Zsolt 13:8	Zsolt 13:3	mai	par:454:bdb_pr-54706
-adat/forditasok.tsv	szotar=BDB|strong=H5324|entry_id=H5324|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	355	נְצַב, ;	נְצַב, […];	kiesett idegen szó jelölése	vv:214:H5324
-adat/forditasok.tsv	szotar=BDB|strong=H5324|entry_id=H5324|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	435	נְצַב, ;	נְצַב, […];	kiesett idegen szó jelölése	vv:215:H5324
+adat/forditasok.tsv	szotar=BDB|strong=H5324|entry_id=H5324|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	355	נְצַב, ;	נְצַב, […];	kiesett idegen szó jelölése	vv:213:H5324
+adat/forditasok.tsv	szotar=BDB|strong=H5324|entry_id=H5324|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	435	נְצַב, ;	נְצַב, […];	kiesett idegen szó jelölése	vv:214:H5324
 adat/forditasok.tsv	szotar=BDB|strong=H5377|entry_id=H5377|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	1/1	521	1:7; אַל־יַשִּׁאֲךָ	1:7 [BDB: Abd 3:7]; אַליַֿשִּׁאֲךָ	saját igazolás nélkül	bdb_pr-57396
 adat/forditasok.tsv	szotar=BDB|strong=H5399|entry_id=H5399|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	70	לְרוּחַ הַיּוֺם Jób	הַיּוֺם לְרוּחַ 1Móz	saját igazolás nélkül	bdb_pr-58157
 adat/forditasok.tsv	szotar=BDB|strong=H5414|entry_id=H5414|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2/2	2459	22:10;	2:10;	saját igazolás nélkül	bdb_pr-40586
-adat/forditasok.tsv	szotar=BDB|strong=H5427|entry_id=H5427|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	101	נִתְרָא, ;	נִתְרָא, […];	kiesett idegen szó jelölése	vv:216:H5427
+adat/forditasok.tsv	szotar=BDB|strong=H5427|entry_id=H5427|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	101	נִתְרָא, ;	נִתְרָא, […];	kiesett idegen szó jelölése	vv:215:H5427
 adat/forditasok.tsv	szotar=BDB|strong=H5462|entry_id=H5462|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	3/3	2746	2Krón	1Krón	saját igazolás nélkül	bdb_pr-48662
 adat/forditasok.tsv	szotar=BDB|strong=H5511|entry_id=H5511|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/2	245	Józs	Bír	saját igazolás nélkül	bdb_pr-51619
 adat/forditasok.tsv	szotar=BDB|strong=H5518|entry_id=H5518|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	1/1	34	2Móz	Ez	saját igazolás nélkül	bdb_pr-54989
@@ -1023,22 +1022,22 @@ adat/forditasok.tsv	szotar=BDB|strong=H5674|entry_id=H5674|jelentes_szam=teljes|
 adat/forditasok.tsv	szotar=BDB|strong=H5674|entry_id=H5674|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	13347	17:7	17:17	mai	par:508:bdb_pr-53403
 adat/forditasok.tsv	szotar=BDB|strong=H5674|entry_id=H5674|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	16104	Zsolt 88:39	Zsolt 89:39	mai	par:510:bdb_pr-53408
 adat/forditasok.tsv	szotar=BDB|strong=H5698|entry_id=H5698|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	77	לֵאָה;	לֵאָה,;	saját igazolás nélkül	bdb_pr-62244
-adat/forditasok.tsv	szotar=BDB|strong=H5699|entry_id=H5699|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	114	עֲגַלְתָּא, ;	עֲגַלְתָּא, […];	kiesett idegen szó jelölése	vv:217:H5699
+adat/forditasok.tsv	szotar=BDB|strong=H5699|entry_id=H5699|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	114	עֲגַלְתָּא, ;	עֲגַלְתָּא, […];	kiesett idegen szó jelölése	vv:216:H5699
 adat/forditasok.tsv	szotar=BDB|strong=H5704|entry_id=H5704|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	3583	עַד כַּלּוֺתָ(ם)	כַּלּוֺתָ(םׅ עַד	saját igazolás nélkül	bdb_pr-41307
 adat/forditasok.tsv	szotar=BDB|strong=H5704|entry_id=H5704|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	4070	עַד בֹּאָ(ם)-ban,	בֹּאָ(םׅ עַד-ban,	saját igazolás nélkül	bdb_pr-41311
 adat/forditasok.tsv	szotar=BDB|strong=H5723|entry_id=H5723|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	10	עִדּוֺ(א)	עִדּוֺ(אׅ	saját igazolás nélkül	bdb_pr-63374
 adat/forditasok.tsv	szotar=BDB|strong=H5723|entry_id=H5723|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	1/1	0	עֲדָיָה(ו)	עֲדָיָה(וׅ	saját igazolás nélkül	bdb_pr-63375
-adat/forditasok.tsv	szotar=BDB|strong=H5782|entry_id=H5782|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	66	עוּר, ;	עוּר, […];	kiesett idegen szó jelölése	vv:219:H5782
-adat/forditasok.tsv	szotar=BDB|strong=H5782|entry_id=H5782|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	93	עיר;	עיר, […];	saját igazolás nélkül; kiesett idegen szó jelölése	bdb_pr-49005;vv:218:H5782
+adat/forditasok.tsv	szotar=BDB|strong=H5782|entry_id=H5782|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	66	עוּר, ;	עוּר, […];	kiesett idegen szó jelölése	vv:217:H5782
+adat/forditasok.tsv	szotar=BDB|strong=H5782|entry_id=H5782|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	93	עיר;	עיר,;	saját igazolás nélkül	bdb_pr-49005
 adat/forditasok.tsv	szotar=BDB|strong=H5783|entry_id=H5783|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	64	עָרָה;	עָרָה,;	saját igazolás nélkül	bdb_pr-63660
-adat/forditasok.tsv	szotar=BDB|strong=H5848|entry_id=H5848|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	66	עֲטַף, ;	עֲטַף, […];	kiesett idegen szó jelölése	vv:220:H5848
+adat/forditasok.tsv	szotar=BDB|strong=H5848|entry_id=H5848|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	66	עֲטַף, ;	עֲטַף, […];	kiesett idegen szó jelölése	vv:218:H5848
 adat/forditasok.tsv	szotar=BDB|strong=H5869|entry_id=H5869|jelentes_szam=sz38|mezo=forditas_hu	forditas_hu	1/1	177	עינא;	עינא,;	saját igazolás nélkül	bdb_pr-53134
 adat/forditasok.tsv	szotar=BDB|strong=H5871|entry_id=H5871|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	3	Józs	1Krón	saját igazolás nélkül	bdb_pr-60173
 adat/forditasok.tsv	szotar=BDB|strong=H5920|entry_id=H5920|jelentes_szam=sz23|mezo=forditas_hu	forditas_hu	1/1	371	מלך;	מלך,;	saját igazolás nélkül	bdb_pr-60705
 adat/forditasok.tsv	szotar=BDB|strong=H5920|entry_id=H5920|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	661	עָלָו;	עָלָו,;	saját igazolás nélkül	bdb_pr-60622
 adat/forditasok.tsv	szotar=BDB|strong=H5927|entry_id=H5927|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	12204	מזבח(לׅ	מזבח(ה)	harmadik alak	bdb_pr-42220
 adat/forditasok.tsv	szotar=BDB|strong=H5973|entry_id=H5973|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	6442	2Sám 26:16	1Krón 26:16	harmadik alak	bdb_pr-41966
-adat/forditasok.tsv	szotar=BDB|strong=H5998|entry_id=H5998|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	139	עֲמַל, ;	עֲמַל, […];	kiesett idegen szó jelölése	vv:221:H5998
+adat/forditasok.tsv	szotar=BDB|strong=H5998|entry_id=H5998|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	139	עֲמַל, ;	עֲמַל, […];	kiesett idegen szó jelölése	vv:219:H5998
 adat/forditasok.tsv	szotar=BDB|strong=H6082|entry_id=H6082|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	96	(צְבִי)	(צְבִיׅ	saját igazolás nélkül	bdb_pr-60178
 adat/forditasok.tsv	szotar=BDB|strong=H6083|entry_id=H6083|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	2288	1:17;	1:7;	saját igazolás nélkül	bdb_pr-48140
 adat/forditasok.tsv	szotar=BDB|strong=H6086|entry_id=H6086|jelentes_szam=sz9|mezo=forditas_hu	forditas_hu	1/1	165	עֵץ חֲנִית(וֺ)	חֲנִית(וֺׅ עֵץ	saját igazolás nélkül	bdb_pr-53730
@@ -1052,10 +1051,10 @@ adat/forditasok.tsv	szotar=BDB|strong=H6213|entry_id=H6213|jelentes_szam=teljes|
 adat/forditasok.tsv	szotar=BDB|strong=H6213|entry_id=H6213|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/3	9075	13:5	13:15	mai	par:474:bdb_pr-52134
 adat/forditasok.tsv	szotar=BDB|strong=H6213|entry_id=H6213|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	10508	31:5	31:1	mai	par:476:bdb_pr-52137
 adat/forditasok.tsv	szotar=BDB|strong=H6213|entry_id=H6213|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	10557	Ez 22:18	Ez 22:13	mai	par:478:bdb_pr-52138
-adat/forditasok.tsv	szotar=BDB|strong=H6238|entry_id=H6238|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	96	עֲתַר, ;	עֲתַר, […];	kiesett idegen szó jelölése	vv:222:H6238
+adat/forditasok.tsv	szotar=BDB|strong=H6238|entry_id=H6238|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	96	עֲתַר, ;	עֲתַר, […];	kiesett idegen szó jelölése	vv:220:H6238
 adat/forditasok.tsv	szotar=BDB|strong=H6240|entry_id=H6240|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	2530	Náh 5:14	Neh 5:14	mai	par:532:bdb_pr-53684
-adat/forditasok.tsv	szotar=BDB|strong=H6242|entry_id=H6242|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	195	עשרין, ;	עשרין, […];	kiesett idegen szó jelölése	vv:223:H6242
-adat/forditasok.tsv	szotar=BDB|strong=H6242|entry_id=H6242|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	202	עשרין, ;	עשרין, […];	kiesett idegen szó jelölése	vv:224:H6242
+adat/forditasok.tsv	szotar=BDB|strong=H6242|entry_id=H6242|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	195	עשרין, ;	עשרין, […];	kiesett idegen szó jelölése	vv:221:H6242
+adat/forditasok.tsv	szotar=BDB|strong=H6242|entry_id=H6242|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	202	עשרין, ;	עשרין, […];	kiesett idegen szó jelölése	vv:222:H6242
 adat/forditasok.tsv	szotar=BDB|strong=H6242|entry_id=H6242|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	903	Zak 5:12	Zak 5:2	mai	par:534:bdb_pr-53751
 adat/forditasok.tsv	szotar=BDB|strong=H6270|entry_id=H6270|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	9	עֲתַלְיָ֫ה(וּ),	עֲתַלְיָ֫ה(וּׅ,	saját igazolás nélkül	bdb_pr-62777
 adat/forditasok.tsv	szotar=BDB|strong=H6285|entry_id=H6285|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	1345	קֵדְמָה פ׳	פ ׳קֵדְמָה	a mi láncunk rontása: a helyes rend a „פ׳ קֵדְמָה” (Sefaria ugyanott: Ex 27:13; 2Móz 27:13 „לִפְאַת קֵדְמָה”); a lánc előtti alak marad	bdb_pr-48800
@@ -1065,16 +1064,16 @@ adat/forditasok.tsv	szotar=BDB|strong=H6327|entry_id=H6327|jelentes_szam=teljes|
 adat/forditasok.tsv	szotar=BDB|strong=H6435|entry_id=H6435|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	850	הִשָׁמֶר לְךָ	הִשָׁמֶרלְֿךָ	saját igazolás nélkül	bdb_pr-47580
 adat/forditasok.tsv	szotar=BDB|strong=H6440|entry_id=H6440|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	20227	Zak 17:3	1Kir 17:3	harmadik alak	bdb_pr-40481
 adat/forditasok.tsv	szotar=BDB|strong=H6440|entry_id=H6440|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	20237	Zak 17:5	1Kir 17:5	harmadik alak	bdb_pr-40482
-adat/forditasok.tsv	szotar=BDB|strong=H6539|entry_id=H6539|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	158	újperzsa , ;	újperzsa , […];	kiesett idegen szó jelölése	vv:249:H6539
+adat/forditasok.tsv	szotar=BDB|strong=H6539|entry_id=H6539|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	158	újperzsa , ;	újperzsa , […];	kiesett idegen szó jelölése	vv:247:H6539
 adat/forditasok.tsv	szotar=BDB|strong=H6607|entry_id=H6607|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	1909	1Kir 17:20	1Kir 17:10	harmadik alak	bdb_pr-46739
 adat/forditasok.tsv	szotar=BDB|strong=H6626|entry_id=H6626|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	26	kenyérről:	kenyér	saját igazolás nélkül	bdb_pr-63422
 adat/forditasok.tsv	szotar=BDB|strong=H6626|entry_id=H6626|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	62	פָּתוֺת	מָּתוֺת esetén	saját igazolás nélkül	bdb_pr-63424
 adat/forditasok.tsv	szotar=BDB|strong=H6631|entry_id=H6631|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	30	תֵּבל וְכָל צֶאֱצָאֶ֑יהָ	וְכָלצֶֿאֱצָאֶ֑יהָ תֵּבל	saját igazolás nélkül	bdb_pr-58461
 adat/forditasok.tsv	szotar=BDB|strong=H6666|entry_id=H6666|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	1534	+(ה)צַדִּיק(ים)	+(ה)צַדִּיק(יםׅ	saját igazolás nélkül	bdb_pr-46915
-adat/forditasok.tsv	szotar=BDB|strong=H6681|entry_id=H6681|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	82	צְוַח, ;	צְוַח, […];	kiesett idegen szó jelölése	vv:225:H6681
-adat/forditasok.tsv	szotar=BDB|strong=H6687|entry_id=H6687|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	66	טוּף, ;	טוּף, […];	kiesett idegen szó jelölése	vv:226:H6687
-adat/forditasok.tsv	szotar=BDB|strong=H6693|entry_id=H6693|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	161	עִיק, ;	עִיק, […];	kiesett idegen szó jelölése	vv:227:H6693
-adat/forditasok.tsv	szotar=BDB|strong=H6696|entry_id=H6696|jelentes_szam=sz9|mezo=forditas_hu	forditas_hu	1/1	66	צוּר, , ;	צוּר, , […];	kiesett idegen szó jelölése	vv:228:H6696
+adat/forditasok.tsv	szotar=BDB|strong=H6681|entry_id=H6681|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	82	צְוַח, ;	צְוַח, […];	kiesett idegen szó jelölése	vv:223:H6681
+adat/forditasok.tsv	szotar=BDB|strong=H6687|entry_id=H6687|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	66	טוּף, ;	טוּף, […];	kiesett idegen szó jelölése	vv:224:H6687
+adat/forditasok.tsv	szotar=BDB|strong=H6693|entry_id=H6693|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	161	עִיק, ;	עִיק, […];	kiesett idegen szó jelölése	vv:225:H6693
+adat/forditasok.tsv	szotar=BDB|strong=H6696|entry_id=H6696|jelentes_szam=sz9|mezo=forditas_hu	forditas_hu	1/1	66	צוּר, , ;	צוּר, , […];	kiesett idegen szó jelölése	vv:226:H6696
 adat/forditasok.tsv	szotar=BDB|strong=H6904|entry_id=H6904|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	261	קָֽטָבְךָ;	קָֽטָבְךָ,;	saját igazolás nélkül	bdb_pr-63580
 adat/forditasok.tsv	szotar=BDB|strong=H6908|entry_id=H6908|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2/2	1542	3:8	3:3	saját igazolás nélkül	bdb_pr-47659
 adat/forditasok.tsv	szotar=BDB|strong=H6908|entry_id=H6908|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	3718	Zsolt 106:4,	Zsolt 106:47,	mai	par:2:bdb_pr-31526
@@ -1082,7 +1081,7 @@ adat/forditasok.tsv	szotar=BDB|strong=H6942|entry_id=H6942|jelentes_szam=teljes|
 adat/forditasok.tsv	szotar=BDB|strong=H6965|entry_id=H6965|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	905	וְיָ֫קָם (לָ֑ךְ)	(לָ֑ךְׅ וְיָ֫קָם	saját igazolás nélkül	bdb_pr-42816
 adat/forditasok.tsv	szotar=BDB|strong=H6965|entry_id=H6965|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	14567	בְּכָל הַמָּקוֺם אֲשֶׁר	אֲשֶׁר בְּכָלהַֿמָּקוֺם	saját igazolás nélkül	bdb_pr-42851
 adat/forditasok.tsv	szotar=BDB|strong=H6965|entry_id=H6965|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	15844	הַמּ׳ אֲשֶׁר יִבְחַר (אֱלֹהֵיכֶם בּוֺ Zsolt	׳הַמּ יִבְחַר אֲשֶׁר (בּוֺ אֱלֹהֵיכֶם 5Móz	saját igazolás nélkül	bdb_pr-42857
-adat/forditasok.tsv	szotar=BDB|strong=H6991|entry_id=H6991|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	156	קְטַל, ;	קְטַל, […];	kiesett idegen szó jelölése	vv:229:H6991
+adat/forditasok.tsv	szotar=BDB|strong=H6991|entry_id=H6991|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	156	קְטַל, ;	קְטַל, […];	kiesett idegen szó jelölése	vv:227:H6991
 adat/forditasok.tsv	szotar=BDB|strong=H7058|entry_id=H7058|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	333	חִטִּם;	חִטִּם,;	saját igazolás nélkül	bdb_pr-57809
 adat/forditasok.tsv	szotar=BDB|strong=H7084|entry_id=H7084|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	141	1Krón	2Krón	saját igazolás nélkül	bdb_pr-56992
 adat/forditasok.tsv	szotar=BDB|strong=H7092|entry_id=H7092|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	239	15:8);	15:80);	saját igazolás nélkül	bdb_pr-59638
@@ -1098,15 +1097,15 @@ adat/forditasok.tsv	szotar=BDB|strong=H7230|entry_id=H7230|jelentes_szam=teljes|
 adat/forditasok.tsv	szotar=BDB|strong=H7235|entry_id=H7235|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	6479	(לְהַרְבֵּה (מְאֹד))	((מְאֹדׅ לְהַרְבֵּה)	saját igazolás nélkül	bdb_pr-45790
 adat/forditasok.tsv	szotar=BDB|strong=H7235|entry_id=H7235|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	7009	רִבּוֺ(א),	רִבּוֺ(אׅ,	saját igazolás nélkül	bdb_pr-45793
 adat/forditasok.tsv	szotar=BDB|strong=H7243|entry_id=H7243|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	2/2	325	Ezsd	Ez	mai	bdb_pr-50094
-adat/forditasok.tsv	szotar=BDB|strong=H7291|entry_id=H7291|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	75	רְדַף, ;	רְדַף, […];	kiesett idegen szó jelölése	vv:230:H7291
+adat/forditasok.tsv	szotar=BDB|strong=H7291|entry_id=H7291|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	75	רְדַף, ;	רְדַף, […];	kiesett idegen szó jelölése	vv:228:H7291
 adat/forditasok.tsv	szotar=BDB|strong=H7311|entry_id=H7311|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	8279	Ez 4:20	Ez 48:20	harmadik alak	bdb_pr-46304
 adat/forditasok.tsv	szotar=BDB|strong=H7323|entry_id=H7323|jelentes_szam=sz8|mezo=forditas_hu	forditas_hu	1/1	282	הָרָצִין (הָעָם)	(הָעָםׅ הָרָצִין	saját igazolás nélkül	bdb_pr-54324
 adat/forditasok.tsv	szotar=BDB|strong=H7378|entry_id=H7378|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	513	לוֺ(בּוֺ)	לוֺ(בּוֺׅ	saját igazolás nélkül	bdb_pr-49624
 adat/forditasok.tsv	szotar=BDB|strong=H7418|entry_id=H7418|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	1/1	65	בַּעֲלַת בְּאֵר	בַּעֲלַתבְּֿאֵר	saját igazolás nélkül	bdb_pr-56437
-adat/forditasok.tsv	szotar=BDB|strong=H7420|entry_id=H7420|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	68	רוּמְחָא, ;	רוּמְחָא, […];	kiesett idegen szó jelölése	vv:231:H7420
+adat/forditasok.tsv	szotar=BDB|strong=H7420|entry_id=H7420|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	68	רוּמְחָא, ;	רוּמְחָא, […];	kiesett idegen szó jelölése	vv:229:H7420
 adat/forditasok.tsv	szotar=BDB|strong=H7479|entry_id=H7479|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	50	arab	arab […]	magyar jel ki	jel:bdb_pr-33758
 adat/forditasok.tsv	szotar=BDB|strong=H7502|entry_id=H7502|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	1/1	19	egyes szám, a heverőről	a heverő déli oldala	saját igazolás nélkül	bdb_pr-62477
-adat/forditasok.tsv	szotar=BDB|strong=H7503|entry_id=H7503|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	103	Aph`el, ;	Aph`el, […];	kiesett idegen szó jelölése	vv:232:H7503
+adat/forditasok.tsv	szotar=BDB|strong=H7503|entry_id=H7503|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	103	Aph`el, ;	Aph`el, […];	kiesett idegen szó jelölése	vv:230:H7503
 adat/forditasok.tsv	szotar=BDB|strong=H7507|entry_id=H7507|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	43	arab	arab […]	magyar jel ki	jel:bdb_pr-33881
 adat/forditasok.tsv	szotar=BDB|strong=H7531|entry_id=H7531|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	158	szír	szír […]	magyar jel ki	jel:bdb_pr-33946
 adat/forditasok.tsv	szotar=BDB|strong=H7549|entry_id=H7549|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	219	szír	szír […]	magyar jel ki	jel:bdb_pr-34011
@@ -1118,15 +1117,15 @@ adat/forditasok.tsv	szotar=BDB|strong=H7602|entry_id=H7602|jelentes_szam=sz7|mez
 adat/forditasok.tsv	szotar=BDB|strong=H7626|entry_id=H7626|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	705	1Krón 11:3	1Krón 11:23	mai	par:570:bdb_pr-54095
 adat/forditasok.tsv	szotar=BDB|strong=H7645|entry_id=H7645|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	16	שְׁבַנְיָה(וּ)	שְׁבַנְיָה(וּׅ	saját igazolás nélkül	bdb_pr-59653
 adat/forditasok.tsv	szotar=BDB|strong=H7649|entry_id=H7649|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	1/1	20	bajjal telve	megelégelte a bajt	saját igazolás nélkül	bdb_pr-58719
-adat/forditasok.tsv	szotar=BDB|strong=H7651|entry_id=H7651|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	224	שְׁבַע,, , ;	שְׁבַע,, , […];	kiesett idegen szó jelölése	vv:233:H7651
+adat/forditasok.tsv	szotar=BDB|strong=H7651|entry_id=H7651|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	224	שְׁבַע,, , ;	שְׁבַע,, , […];	kiesett idegen szó jelölése	vv:231:H7651
 adat/forditasok.tsv	szotar=BDB|strong=H7651|entry_id=H7651|jelentes_szam=sz7|mezo=forditas_hu	forditas_hu	1/1	89	Jób 42:19	Jób 42:13	harmadik alak	bdb_pr-53596
-adat/forditasok.tsv	szotar=BDB|strong=H7651|entry_id=H7651|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	265	שְׁבַע,, , ;	שְׁבַע,, , […];	kiesett idegen szó jelölése	vv:234:H7651
+adat/forditasok.tsv	szotar=BDB|strong=H7651|entry_id=H7651|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	265	שְׁבַע,, , ;	שְׁבַע,, , […];	kiesett idegen szó jelölése	vv:232:H7651
 adat/forditasok.tsv	szotar=BDB|strong=H7651|entry_id=H7651|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	1334	Jób 42:19	Jób 42:13	mai	par:526:bdb_pr-53596
 adat/forditasok.tsv	szotar=BDB|strong=H7651|entry_id=H7651|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	3202	1Móz 23:25	1Móz 25:17	mai	par:528:bdb_pr-53606
 adat/forditasok.tsv	szotar=BDB|strong=H7657|entry_id=H7657|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	1334	2Móz 38:38	2Móz 38:28	mai	par:582:bdb_pr-54451
-adat/forditasok.tsv	szotar=BDB|strong=H7665|entry_id=H7665|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	176	תְּבַר, ;	תְּבַר, […];	kiesett idegen szó jelölése	vv:235:H7665
+adat/forditasok.tsv	szotar=BDB|strong=H7665|entry_id=H7665|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	176	תְּבַר, ;	תְּבַר, […];	kiesett idegen szó jelölése	vv:233:H7665
 adat/forditasok.tsv	szotar=BDB|strong=H7667|entry_id=H7667|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	438	(רָעָה)	(רָעָהׅ	saját igazolás nélkül	bdb_pr-50947
-adat/forditasok.tsv	szotar=BDB|strong=H7676|entry_id=H7676|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	201	שַׁבְּתָא, ;	שַׁבְּתָא, […];	kiesett idegen szó jelölése	vv:236:H7676
+adat/forditasok.tsv	szotar=BDB|strong=H7676|entry_id=H7676|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	201	שַׁבְּתָא, ;	שַׁבְּתָא, […];	kiesett idegen szó jelölése	vv:234:H7676
 adat/forditasok.tsv	szotar=BDB|strong=H7676|entry_id=H7676|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	3211	3Móz 28:8	3Móz 25:8	harmadik alak	bdb_pr-48084
 adat/forditasok.tsv	szotar=BDB|strong=H7689|entry_id=H7689|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	95	שַׂגִּיא־כֹח 37:23.	שַׂגִּיאכֹֿח 37:24.	saját igazolás nélkül	bdb_pr-62501
 adat/forditasok.tsv	szotar=BDB|strong=H7704|entry_id=H7704|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	4129	Mik 5:2	Mik 2:2	harmadik alak	bdb_pr-44838
@@ -1138,24 +1137,24 @@ adat/forditasok.tsv	szotar=BDB|strong=H7725|entry_id=H7725|jelentes_szam=teljes|
 adat/forditasok.tsv	szotar=BDB|strong=H7725|entry_id=H7725|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	20606	2Sám 26:23	1Sám 26:23	mai	par:488:bdb_pr-53223
 adat/forditasok.tsv	szotar=BDB|strong=H7725|entry_id=H7725|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	22120	Jób 15:43	Jób 15:13	mai	par:490:bdb_pr-53229
 adat/forditasok.tsv	szotar=BDB|strong=H7725|entry_id=H7725|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	22434	Jer 46:39	Jer 49:39	mai	par:492:bdb_pr-53232
-adat/forditasok.tsv	szotar=BDB|strong=H7752|entry_id=H7752|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	113	שׁוֺטֶא, ;	שׁוֺטֶא, […];	kiesett idegen szó jelölése	vv:237:H7752
+adat/forditasok.tsv	szotar=BDB|strong=H7752|entry_id=H7752|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	113	שׁוֺטֶא, ;	שׁוֺטֶא, […];	kiesett idegen szó jelölése	vv:235:H7752
 adat/forditasok.tsv	szotar=BDB|strong=H7797|entry_id=H7797|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	932	Zsolt 68:14	Ézs 66:14	mai	par:3:bdb_pr-34977
 adat/forditasok.tsv	szotar=BDB|strong=H7832|entry_id=H7832|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	51	שָׂחַק;	שָׂחַק,;	saját igazolás nélkül	bdb_pr-54931
 adat/forditasok.tsv	szotar=BDB|strong=H7843|entry_id=H7843|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	171	سَحَتَ	[…]	saját igazolás nélkül	bdb_pr-38718
 adat/forditasok.tsv	szotar=BDB|strong=H7843|entry_id=H7843|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	194	ሰሐጠ	[…]	saját igazolás nélkül	bdb_pr-38719
 adat/forditasok.tsv	szotar=BDB|strong=H7854|entry_id=H7854|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	27	שָׂטָן;	שָׂטָן,;	saját igazolás nélkül	bdb_pr-55680
 adat/forditasok.tsv	szotar=BDB|strong=H7878|entry_id=H7878|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	1/1	116	שִׁיר;	שִׁיר,;	saját igazolás nélkül	bdb_pr-56720
-adat/forditasok.tsv	szotar=BDB|strong=H7889|entry_id=H7889|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	107	arámi is , ;	arámi is , […];	kiesett idegen szó jelölése	vv:250:H7889
-adat/forditasok.tsv	szotar=BDB|strong=H7901|entry_id=H7901|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	44	שְׁכַב, ;	שְׁכַב, […];	kiesett idegen szó jelölése	vv:238:H7901
-adat/forditasok.tsv	szotar=BDB|strong=H7901|entry_id=H7901|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	226	שְׁכַב, ;	שְׁכַב, […];	kiesett idegen szó jelölése	vv:239:H7901
+adat/forditasok.tsv	szotar=BDB|strong=H7889|entry_id=H7889|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	107	arámi is , ;	arámi is , […];	kiesett idegen szó jelölése	vv:248:H7889
+adat/forditasok.tsv	szotar=BDB|strong=H7901|entry_id=H7901|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	44	שְׁכַב, ;	שְׁכַב, […];	kiesett idegen szó jelölése	vv:236:H7901
+adat/forditasok.tsv	szotar=BDB|strong=H7901|entry_id=H7901|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	226	שְׁכַב, ;	שְׁכַב, […];	kiesett idegen szó jelölése	vv:237:H7901
 adat/forditasok.tsv	szotar=BDB|strong=H7901|entry_id=H7901|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	3647	3:12	3:13	mai	par:548:bdb_pr-54054
 adat/forditasok.tsv	szotar=BDB|strong=H7971|entry_id=H7971|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	2412	2Kir 11:14	2Kir 11:4	mai	par:496:bdb_pr-53236
 adat/forditasok.tsv	szotar=BDB|strong=H7971|entry_id=H7971|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	6585	1Sám 10:23	1Sám 10:25	mai	par:498:bdb_pr-53242
 adat/forditasok.tsv	szotar=BDB|strong=H8018|entry_id=H8018|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	16	שֶׁלֶמְיָה(וּ)	שֶׁלֶמְיָה(וּׅ	saját igazolás nélkül	bdb_pr-58724
 adat/forditasok.tsv	szotar=BDB|strong=H8034|entry_id=H8034|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	6550	Jastr^a címszónál	Jastr^s.see	saját igazolás nélkül	bdb_pr-38773
 adat/forditasok.tsv	szotar=BDB|strong=H8045|entry_id=H8045|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2/3	1956	2Kir	2Sám	mai	bdb_pr-48747
-adat/forditasok.tsv	szotar=BDB|strong=H8083|entry_id=H8083|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	188	תְּמָנֵי,, , ;	תְּמָנֵי,, , […];	kiesett idegen szó jelölése	vv:240:H8083
-adat/forditasok.tsv	szotar=BDB|strong=H8083|entry_id=H8083|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	257	תְּמָנֵי,, , ;	תְּמָנֵי,, , […];	kiesett idegen szó jelölése	vv:241:H8083
+adat/forditasok.tsv	szotar=BDB|strong=H8083|entry_id=H8083|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	188	תְּמָנֵי,, , ;	תְּמָנֵי,, , […];	kiesett idegen szó jelölése	vv:238:H8083
+adat/forditasok.tsv	szotar=BDB|strong=H8083|entry_id=H8083|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	257	תְּמָנֵי,, , ;	תְּמָנֵי,, , […];	kiesett idegen szó jelölése	vv:239:H8083
 adat/forditasok.tsv	szotar=BDB|strong=H8089|entry_id=H8089|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	156	וְשׁ׳ הוֺלֵךְ בְּכָל הַמְּדִינוֺת	׳וְשׁ בְּכָלהַֿמְּדִינוֺת הוֺלֵךְ	saját igazolás nélkül	bdb_pr-61042
 adat/forditasok.tsv	szotar=BDB|strong=H8098|entry_id=H8098|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	15	שְׁמַעְיָ֫ה(וּ)	שְׁמַעְיָ֫ה(וּׅ	saját igazolás nélkül	bdb_pr-51237
 adat/forditasok.tsv	szotar=BDB|strong=H8104|entry_id=H8104|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2/2	6937	תִּשָּׁמֵר	הִשָּׁמֵר	harmadik alak	bdb_pr-43759
@@ -1163,24 +1162,24 @@ adat/forditasok.tsv	szotar=BDB|strong=H8114|entry_id=H8114|jelentes_szam=sz2|mez
 adat/forditasok.tsv	szotar=BDB|strong=H8120|entry_id=H8120|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	149	שִׁמֵּשׁ;	שִׁמֵּשׁ,;	saját igazolás nélkül	bdb_pr-63863
 adat/forditasok.tsv	szotar=BDB|strong=H8121|entry_id=H8121|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/3	2006	Préd	2Móz	saját igazolás nélkül	bdb_pr-47523
 adat/forditasok.tsv	szotar=BDB|strong=H8138|entry_id=H8138|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	223	שנת;	שנת,;	saját igazolás nélkül	bdb_pr-56446
-adat/forditasok.tsv	szotar=BDB|strong=H8138|entry_id=H8138|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	321	שְׁנַא,, , ;	שְׁנַא,, , […];	kiesett idegen szó jelölése	vv:242:H8138
-adat/forditasok.tsv	szotar=BDB|strong=H8138|entry_id=H8138|jelentes_szam=sz8|mezo=forditas_hu	forditas_hu	1/1	136	is, ;	is, […];	kiesett idegen szó jelölése	vv:243:H8138
+adat/forditasok.tsv	szotar=BDB|strong=H8138|entry_id=H8138|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	321	שְׁנַא,, , ;	שְׁנַא,, , […];	kiesett idegen szó jelölése	vv:240:H8138
+adat/forditasok.tsv	szotar=BDB|strong=H8138|entry_id=H8138|jelentes_szam=sz8|mezo=forditas_hu	forditas_hu	1/1	136	is, ;	is, […];	kiesett idegen szó jelölése	vv:241:H8138
 adat/forditasok.tsv	szotar=BDB|strong=H8181|entry_id=H8181|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	232	ראֹשׁ;	ראֹשׁ,;	saját igazolás nélkül	bdb_pr-55585
 adat/forditasok.tsv	szotar=BDB|strong=H8193|entry_id=H8193|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	2108	Zsolt 16:14	Zsolt 16:4	harmadik alak	bdb_pr-46545
 adat/forditasok.tsv	szotar=BDB|strong=H8203|entry_id=H8203|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	17	שְׁפַטְיָה(וּ)	שְׁפַטְיָה(וּׅ	saját igazolás nélkül	bdb_pr-58029
 adat/forditasok.tsv	szotar=BDB|strong=H8213|entry_id=H8213|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	1/1	19	16:19	16:9	saját igazolás nélkül	bdb_pr-55251
-adat/forditasok.tsv	szotar=BDB|strong=H8242|entry_id=H8242|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	243	סַקָּא, ;	סַקָּא, […];	kiesett idegen szó jelölése	vv:244:H8242
-adat/forditasok.tsv	szotar=BDB|strong=H8259|entry_id=H8259|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	116	שְׁקִיפָא, ;	שְׁקִיפָא, […];	kiesett idegen szó jelölése	vv:245:H8259
+adat/forditasok.tsv	szotar=BDB|strong=H8242|entry_id=H8242|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	243	סַקָּא, ;	סַקָּא, […];	kiesett idegen szó jelölése	vv:242:H8242
+adat/forditasok.tsv	szotar=BDB|strong=H8259|entry_id=H8259|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	116	שְׁקִיפָא, ;	שְׁקִיפָא, […];	kiesett idegen szó jelölése	vv:243:H8259
 adat/forditasok.tsv	szotar=BDB|strong=H8275|entry_id=H8275|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	2/2	101	Eszt	1Krón	saját igazolás nélkül	bdb_pr-61049
-adat/forditasok.tsv	szotar=BDB|strong=H8281|entry_id=H8281|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	184	שְׁרָא, ;	שְׁרָא, […];	kiesett idegen szó jelölése	vv:246:H8281
+adat/forditasok.tsv	szotar=BDB|strong=H8281|entry_id=H8281|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	184	שְׁרָא, ;	שְׁרָא, […];	kiesett idegen szó jelölése	vv:244:H8281
 adat/forditasok.tsv	szotar=BDB|strong=H8288|entry_id=H8288|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	115	arab	arab […]	magyar jel ki	jel:bdb_pr-36706
 adat/forditasok.tsv	szotar=BDB|strong=H8289|entry_id=H8289|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	1/1	74	גִּלְעָד;	גִּלְעָד,;	saját igazolás nélkül	bdb_pr-59671
 adat/forditasok.tsv	szotar=BDB|strong=H8296|entry_id=H8296|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	1/1	0	שְׂרָיָה(וּ)	שְׂרָיָה(וּׅ	saját igazolás nélkül	bdb_pr-62548
 adat/forditasok.tsv	szotar=BDB|strong=H8304|entry_id=H8304|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	14	שְׂרָיָה(וּ)	שְׂרָיָה(וּׅ	saját igazolás nélkül	bdb_pr-56729
 adat/forditasok.tsv	szotar=BDB|strong=H8308|entry_id=H8308|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	79	שׂרג;	שׂרג,;	saját igazolás nélkül	bdb_pr-63242
 adat/forditasok.tsv	szotar=BDB|strong=H8337|entry_id=H8337|jelentes_szam=sz10|mezo=forditas_hu	forditas_hu	1/1	187	29:17.	29:27.	saját igazolás nélkül	bdb_pr-54022
-adat/forditasok.tsv	szotar=BDB|strong=H8362|entry_id=H8362|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	44	שְׁתַל, ;	שְׁתַל, […];	kiesett idegen szó jelölése	vv:247:H8362
-adat/forditasok.tsv	szotar=BDB|strong=H8384|entry_id=H8384|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	73	תֵּינְתָא, ;	תֵּינְתָא, […];	kiesett idegen szó jelölése	vv:248:H8384
+adat/forditasok.tsv	szotar=BDB|strong=H8362|entry_id=H8362|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	44	שְׁתַל, ;	שְׁתַל, […];	kiesett idegen szó jelölése	vv:245:H8362
+adat/forditasok.tsv	szotar=BDB|strong=H8384|entry_id=H8384|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	73	תֵּינְתָא, ;	תֵּינְתָא, […];	kiesett idegen szó jelölése	vv:246:H8384
 adat/forditasok.tsv	szotar=BDB|strong=H8415|entry_id=H8415|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	1/1	243	מִשְׁבָּרִים;	מִשְׁבָּרִים,;	saját igazolás nélkül	bdb_pr-54560
 adat/forditasok.tsv	szotar=BDB|strong=H8415|entry_id=H8415|jelentes_szam=sz8|mezo=forditas_hu	forditas_hu	1/1	221	l. a 2. pontot.	l.	saját igazolás nélkül	bdb_pr-54567
 adat/forditasok.tsv	szotar=BDB|strong=H8415|entry_id=H8415|jelentes_szam=sz9|mezo=forditas_hu	forditas_hu	1/1	0	5. örvény (ha az olvasat helyes): תְּהוֺמוֺת הָאָרֶץ	2. 5. örvény (si vera lectio): הָאָרֶץ תְּהוֺמוֺת	saját igazolás nélkül	bdb_pr-54568
@@ -1380,6 +1379,7 @@ adat/bdb_szakaszok.tsv	strong=H8251|sorszam=2	eredet	-	0	nyers	javitott:hivatkoz
 adat/bdb_szakaszok.tsv	strong=H8267|sorszam=5	eredet	-	0	javitott:heber_sorrend,hivatkozas	javitott:heber_sorrend	kisero	
 adat/bdb_szakaszok.tsv	strong=H8393|sorszam=3	eredet	-	0	nyers	javitott:hivatkozas	kisero	
 adat/bdb_szakaszok.tsv	strong=H8478|sorszam=10	eredet	-	0	javitott:heber_sorrend,maqqef	javitott:maqqef	kisero	
+adat/bdb_szakaszok.tsv	strong=H8581|sorszam=7	eredet	-	0	javitott:hivatkozas	nyers	kisero	
 adat/bdb_szakaszok.tsv	strong=H8628|sorszam=3	eredet	-	0	nyers	javitott:hivatkozas	kisero	
 adat/bdb_szakaszok.tsv	strong=H9005|sorszam=7	eredet	-	0	javitott:heber_sorrend	javitott:heber_sorrend,hivatkozas	kisero	
 adat/bdb_szakaszok.tsv	strong=H9005|sorszam=37	eredet	-	0	javitott:heber_sorrend,hivatkozas,pe_mem	javitott:heber_sorrend,pe_mem	kisero	
@@ -1584,7 +1584,7 @@ adat/forditasok.tsv	szotar=BDB|strong=H7568|entry_id=H7568|jelentes_szam=sz5|mez
 adat/forditasok.tsv	szotar=BDB|strong=H8138|entry_id=H8138|jelentes_szam=sz2|mezo=forditas_hu	forras_hash	-	0	b5fcaa5a289e9d777a67d2932f383307f5a40684	ff68fbf64007f2d1f26c600bae68645fd3a788f5	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H8138|entry_id=H8138|jelentes_szam=sz8|mezo=forditas_hu	forras_hash	-	0	9182ddc69141ae243aad05ffba7729ec8f7d83ba	8bea419135fa16957587c22642af4d5bffbf9f81	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H8259|entry_id=H8259|jelentes_szam=sz2|mezo=forditas_hu	forras_hash	-	0	ce4c896c5cdcf8992cc6b372d39e4615eaf91ce8	707b7f18f85aefe520440ee4323d3add58a38034	kisero	
-adat/forditasok.tsv	szotar=BDB|strong=H8581|entry_id=H8581|jelentes_szam=sz7|mezo=forditas_hu	forras_hash	-	0	491dab8fda6472d4196c9ccee6f155872f6db9dc	0e5e3216473edc6a6f98c9e2bfee8f206b210ba1	kisero	
+adat/forditasok.tsv	szotar=BDB|strong=H8581|entry_id=H8581|jelentes_szam=sz7|mezo=forditas_hu	forras_hash	-	0	491dab8fda6472d4196c9ccee6f155872f6db9dc	cc640ca1d5e8d22764e77a8a85a351d94b65c0c4	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H0446|entry_id=H446|jelentes_szam=sz5|mezo=forditas_hu	forras_hash	-	0	227d96174213f59b2b2903377d83248ee122bc87	0eb75cfd7c6774cfc6188d67efd8ebc2aa83df71	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H1300|entry_id=H1300|jelentes_szam=sz4|mezo=forditas_hu	forras_hash	-	0	01b8fdf56b63712a1571269c88132f8aacd9747e	e614e9043db72ec9431b33cbd5bbe5c02d4cbcf0	kisero	
 adat/forditasok.tsv	szotar=BDB|strong=H4039|entry_id=H4039|jelentes_szam=sz2|mezo=forditas_hu	forras_hash	-	0	eda08eeb3f98bba4bc500407c2ff7f9380919b95	7bf5919442bc8fbc26f995f99dc1a3db6e8ba163	kisero	

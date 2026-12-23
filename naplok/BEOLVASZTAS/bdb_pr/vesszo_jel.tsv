@@ -90,7 +90,6 @@ jelolve	en	H5266	3	(loan-word from Aramaic סְלֵיק, ; Palmyrene סלק 	1 k
 jelolve	en	H5324	4	na, Wkl^TA 24*b; Aramaic נְצַב, ; Arabic نَصَبَ 	1 kiesett szó; azonos megelőző szó és következő szó
 jelolve	en	H5427	2	blical Hebrew; Aramaic נִתְרָא, ; compare Greek 	1 kiesett szó; azonos megelőző szó és következő szó
 jelolve	en	H5699	2	?) Lzb^336; Aramaic עֲגַלְתָּא, ; Semitic loan-w	1 kiesett szó; azonos megelőző szó és következő szó
-jelolve	en	H5782	2	ר, ; Arabic […], see עַיִר עיר,; , , is be jeal	2 kiesett szó; azonos megelőző szó és következő szó
 jelolve	en	H5782	2	(Late Hebrew id.; Aramaic עוּר, ; Arabic […], se	1 kiesett szó; azonos megelőző szó és következő szó
 jelolve	en	H5848	4	Late Hebrew id.; Aramaic עֲטַף, ; Ethiopic ዕጡፍ c	1 kiesett szó; azonos megelőző szó és következő szó
 jelolve	en	H5998	2	CIS^iv. No. 250; Aramaic עֲמַל, ; Zinjirli עמל; 	1 kiesett szó; azonos megelőző szó és következő szó
@@ -217,7 +216,6 @@ jelolve	hu	H5324	sz4	arna, Wkl^TA 24*b; arámi נְצַב, ; arab نَصَبَ f
 jelolve	hu	H5324	teljes	arna, Wkl^TA 24*b; arámi נְצַב, ; arab felállít,	az angol párral
 jelolve	hu	H5427	sz2	= bibliai héber; arámi נִתְרָא, ; vö. görög νίτρ	az angol párral
 jelolve	hu	H5699	sz2	 (?) Lzb^336; arámi עֲגַלְתָּא, ; sémi jövevénys	az angol párral
-jelolve	hu	H5782	teljes	עוּר, ; arab […], l. עַיִר עיר,; , , irigykedik	az angol párral
 jelolve	hu	H5782	teljes	z (késői héber ua.; arámi עוּר, ; arab […], l. ע	az angol párral
 jelolve	hu	H5848	sz4	 (késői héber ua.; arámi עֲטַף, ; etióp ዕጡፍ beta	az angol párral
 jelolve	hu	H5998	sz2	) CIS^iv. No. 250; arámi עֲמַל, ; Zendzsirli עמל	az angol párral
@@ -323,6 +321,7 @@ marad	en	H5564	2	me Lzb^317, 329; Aramaic סְמַח, ; also Ethiopic 	a Sefaria
 marad	en	H5698	2	nse heifer compare רָחֵל לֵאָה,; see also Gray^	a Sefaria nem mutat ugyanitt kiesett szót
 marad	en	H5728	3	(from עַלהֵֿן עַד־הֵנָּה,; compare Late H	a Sefaria nem mutat ugyanitt kiesett szót
 marad	en	H5753	9	(Biblical Hebrew II. עָוֺן עוה,; compare עֲוָיָ	a Sefaria nem mutat ugyanitt kiesett szót
+marad	en	H5782	2	ר, ; Arabic […], see עַיִר עיר,; , , is be jeal	a Sefaria idegen szava nem a jel helyén áll (a „;” után): nyitva, KI23.5
 marad	en	H5783	2	posed, bare (akin to ערר עָרָה,; Arabic […] = p	a Sefaria nem mutat ugyanitt kiesett szót
 marad	en	H5869	38	yrene עַיְינָא עֵינָא, ᵑ7 עינא,; Syriac […]); —	a Sefaria nem mutat ugyanitt kiesett szót
 marad	en	H5892	7	:6 +, etc., see מִבְצָר בָּצַר,; עִיר מִבְצַר־צ	a Sefaria nem mutat ugyanitt kiesett szót
@@ -448,6 +447,7 @@ marad	hu	H5549	sz6	:5, לְ személlyel (|| זמּר שׁיר,; többnyire mint	a
 marad	hu	H5564	sz2	vben Lzb^317, 329; arámi סְמַח, ; továbbá etióp 	az angol párnál sincs Sefaria-tanú
 marad	hu	H5698	sz2	sző értelemről vö. רָחֵל לֵאָה,; l. még Gray^Pr	az angol párnál sincs Sefaria-tanú
 marad	hu	H5753	sz9	g (bibliai héber II. עָוֺן עוה,; vö. עֲוָיָא ᵑ7	az angol párnál sincs Sefaria-tanú
+marad	hu	H5782	teljes	עוּר, ; arab […], l. עַיִר עיר,; , , irigykedik	a Sefaria idegen szava nem a jel helyén áll (a „;” után): nyitva, KI23.5
 marad	hu	H5783	sz2	 válni (rokon ezzel: ערר עָרָה,; arab […] = sze	az angol párnál sincs Sefaria-tanú
 marad	hu	H5869	sz38	mürai עַיְינָא עֵינָא, ᵑ7 עינא,; szír […]); — a	az angol párnál sincs Sefaria-tanú
 marad	hu	H5869	teljes	mürai עַיְינָא עֵינָא, ᵑ7 עינא,; szír ); — stat	az angol párnál sincs Sefaria-tanú

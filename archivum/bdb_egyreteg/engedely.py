@@ -35,7 +35,6 @@ TORLES = [
     ('en', 'H8128', '4', 'Dan Dan 3:28', 'Dan 3:28', 'kettozott_konyv', None),
     ('en', 'H8128', '8', 'Dan Dan 2:21', 'Dan 2:21', 'kettozott_konyv', None),
     ('en', 'H8548', '8', 'Neh Neh 10:35', 'Neh 10:35', 'kettozott_konyv', None),
-    ('en', 'H8581', '7', 'Job Job 19:19', 'Job 19:19', 'kettozott_konyv', None),
     ('hu', 'H0040', None, 'zsoltár Zsolt 34:1', 'Zsolt 34:1', 'kettozott_konyv', None),
     ('hu', 'H0982', None, 'Psalm Zsolt 33:21', 'Zsolt 33:21', 'kettozott_konyv', None),
     ('hu', 'H3781', None, 'Paslm Zsolt 74:6', 'Zsolt 74:6', 'kettozott_konyv', None),
@@ -179,6 +178,56 @@ BESZURAS_HU = [
     ('H4136', '9', 'részén, 26:9', 'részén, 2Móz 26:9', '2Móz 26:9', '2Móz 26:9'),
     ('H8659', '3', '|| 9:21', '|| 2Krón 9:21', '2Krón 9:21', '2Krón 9:21'),
 ]
+
+
+# a `kettozott_konyv` sorok tanúi (a kapitány, 2026-12-23): két tanú (Sefaria egy könyvnévvel + TAHOT-vers a szócikk
+# szavával); ZÁRT négy sornál csak a vers: (strong, szakasz) -> a TAHOT-ban jelölt Strong
+KETT_EGYTANUS = {('H5384', '2'): 'H5384', ('H8128', '4'): 'H8133', ('H8128', '8'): 'H8133', ('H3491', '5'): 'H8455'}
+# H8548: a kettőzött „Neh” törölhető, de a versszám (10:35) hibás; a tanú a 10:34-re szól
+KETT_VERSSZAM = {('H8548', '8'): ('10:35', '10:34')}
+
+
+def kett_indok(L, idezo, v, st, szakasz, regi):
+    """A `kettozott_konyv` sor indokának tanúrésze; kéttanús igazolás nélkül (a zárt négyen kívül) megáll."""
+    k = kapu()
+    konyv_szo, cv = regi.split()[-2], regi.split()[-1]
+    konyv = k.vers_bont(konyv_szo + ' ' + cv) or k.vers_bont({'Psa': 'Zsolt', 'Psalm': 'Zsolt'}.get(konyv_szo, konyv_szo)
+                                                              + ' ' + cv)
+    if not konyv:
+        raise SystemExit('HIBA: kettőzött könyv: ismeretlen könyv: %s' % regi)
+    konyv = konyv[0]
+    nyitott_szam = KETT_VERSSZAM.get((st, szakasz))
+    if nyitott_szam and nyitott_szam[0] == cv:
+        cv = nyitott_szam[1]
+    egy = KETT_EGYTANUS.get((st, szakasz))
+    s = L.V.strong_kulcs(egy or st)
+    tahot = None
+    for h in v.vers:
+        b = k.vers_bont(h)
+        if b and b[0] == konyv and b[1] in karoli(konyv, cv):
+            szo = [w[1].strip() for w in v.vers[h] if s in w[2]]
+            if szo:
+                tahot = 'TAHOT %s: „%s” (%s)%s' % (h, szo[0], egy or st,
+                                                   '' if b[1] == cv else ', héber %s' % cv)
+    if not tahot:
+        raise SystemExit('HIBA: kettőzött könyv: nincs vers-tanú: %s %s' % (st, regi))
+    if egy:
+        return ('tisztán alaki javítás: a két név ugyanaz a könyv, a fejezet:vers nem változik; egy tanú (a vers), a kapitány '
+                'döntése, 2026-12-23, zárt négy sor | %s' % tahot)
+    for _f, t, _l in idezo.szovegek(st):
+        for m in re.finditer(r'(?<![\d:])%s(?!\d)' % re.escape(cv), t):
+            for w in (20, 40, 80, 160):
+                i, j = max(m.start() - w, 0), min(m.end() + 1, len(t))
+                while i > 0 and not t[i - 1].isspace():
+                    i -= 1
+                q = ' '.join(t[i:j].split())
+                if len(q) <= 200 and (k._par_az_idezetben(q, konyv, cv) or k._orokolt(q, konyv, cv)):
+                    ki = 'két tanú: Sefaria „%s”; %s' % (q, tahot)
+                    if nyitott_szam:
+                        ki = ('a kettőzött „Neh” törölve (a tanúk a könyvet és a %s-et igazolják); a %s versszám nyitva, '
+                              'javasolt %s, KI23.5 | %s' % (nyitott_szam[1], nyitott_szam[0], nyitott_szam[1], ki))
+                    return ki
+    raise SystemExit('HIBA: kettőzött könyv kéttanús igazolás nélkül, a zárt négy soron kívül: %s %s' % (st, regi))
 
 
 def puszta_torles(regi, uj):

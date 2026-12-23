@@ -725,6 +725,90 @@ def ok_norm(ok):
     return '+'.join(ki)
 
 
+# a repóba csak rövid, bizonyító Sefaria-idézet kerülhet (a szerkesztő, 2026-12-23)
+IDEZET_HATAR = 300
+
+
+def hosszu_ellenorzes(sorok, hol):
+    """Megáll, ha egy `SEFARIA_BDB` tétel idézete hosszabb a korlátnál; `sorok`: [(a sor neve, mezők)]."""
+    for nev, mezok_ in sorok:
+        for x in mezok_:
+            for t in str(x).split(' ;; '):
+                i = t.find('SEFARIA_BDB::')
+                if i >= 0:
+                    q = t[i:].split('::', 3)[-1]
+                    if len(q) > IDEZET_HATAR:
+                        raise SystemExit('HIBA: %s: %s: a Sefaria-idézet %d karakter (legfeljebb %d)'
+                                         % (hol, nev, len(q), IDEZET_HATAR))
+
+
+def rovidit(idezo, tetelek, regi, uj, cella):
+    """A korlátnál hosszabb `SEFARIA_BDB` idézetek helyett ugyanabból a szövegből vett rövid darabok: annyi és akkora, hogy
+    a csere új elemei továbbra is mind igazoltak legyenek. Ha nem sikerül, a lista változatlan (az író megáll rajta)."""
+    if not any(t.startswith('SEFARIA_BDB::') and len(t.split('::', 3)[-1]) > IDEZET_HATAR for t in tetelek):
+        return tetelek
+    ki = [t for t in tetelek if not (t.startswith('SEFARIA_BDB::') and len(t.split('::', 3)[-1]) > IDEZET_HATAR)]
+    jo = lambda l: hianyzik([x for x in l if x.startswith(('TAHOT::', 'SEFARIA_BDB::'))] or [], regi, uj, cella) is None
+    for t in tetelek:
+        if t in ki:
+            continue
+        _n, fajl, itelet, q = t.split('::', 3)
+        sz = q.split()
+        tet = lambda a, b: 'SEFARIA_BDB::%s::%s::%s' % (fajl, itelet, ' '.join(sz[a:b]))
+        uj_elem = set()
+        for f in (AT.szamok, AT.szavak, AT.mssh):
+            uj_elem |= {(f.__name__, x) for x in collections.Counter(f(uj)) - collections.Counter(f(regi))}
+        fed_ = lambda a, b: {e for f in (AT.szamok, AT.szavak, AT.mssh) for x in f(' '.join(sz[a:b]))
+                             for e in [(f.__name__, x)] if e in uj_elem}
+        ablakok = []
+        for a in range(len(sz)):
+            b = a
+            while b < len(sz) and len(' '.join(sz[a:b + 1])) <= IDEZET_HATAR:
+                b += 1
+            ablakok.append((a, b))
+        szomszed = set(cella.split())
+        maradek = set(uj_elem)
+        valasztott = []
+        while ablakok and len(valasztott) < 12 and not jo(ki + [tet(*x) for x in valasztott]):
+            a, b = max(ablakok, key=lambda x: (len(fed_(*x) & maradek), len(szomszed & set(sz[x[0]:x[1]]))))
+            if uj_elem and not fed_(a, b) & maradek:
+                break
+            maradek -= fed_(a, b)
+            valasztott.append((a, b))
+            ablakok.remove((a, b))
+        # a darabok szűkítése a szükséges mennyiségre
+        for n in range(len(valasztott)):
+            a, b = valasztott[n]
+            for irany in (0, 1):
+                while b - a > 4:
+                    a2, b2 = (a + 1, b) if irany == 0 else (a, b - 1)
+                    uj_v = valasztott[:n] + [(a2, b2)] + valasztott[n + 1:]
+                    if not jo(ki + [tet(*x) for x in uj_v]):
+                        break
+                    a, b, valasztott = a2, b2, uj_v
+        if not jo(ki + [tet(*x) for x in valasztott]) or not all(
+                idezo.jegyzek.idezet_megvan('SEFARIA_BDB', fajl, ' '.join(sz[a:b])) for a, b in valasztott):
+            return tetelek
+        ki += [tet(*x) for x in valasztott]
+    return ki
+
+
+# „[…]” jel a nyelvnév után, az üres zárójel előtt (a kapitány, 2026-12-23): 5 helyen a kiesés igazolt, a jel helye
+# pontatlan; 9 helyen nem igazolt (nincs Sefaria-szócikk, a D79 alapján marad)
+JEL_PONTATLAN = {('H5110', '2'): 'a zárójel után („() […]”)', ('H5123', '2'): 'a zárójel után („() […]”)',
+                 ('H5564', '2'): 'a zárójel után („() […]”)', ('H5710', '2'): 'a zárójel után („() […]”)',
+                 ('H5973', '31'): 'a zárójelben („([…])”)'}
+JEL_IGAZOLATLAN = [('H3341', '9'), ('H4493', '3'), ('H4690', '3'), ('H4726', '11'), ('H5106', '2'), ('H7450', '2'),
+                   ('H7557', '4'), ('H7874', '5'), ('H7951', '2')]
+JEL_NYITVA = list(JEL_PONTATLAN) + JEL_IGAZOLATLAN
+
+
+def jel_indok(kulcs):
+    if kulcs in JEL_PONTATLAN:
+        return 'a kiesés igazolt, a jel helye pontatlan: a szó %s esett ki; nyitva, KI23.5' % JEL_PONTATLAN[kulcs]
+    return 'NEM IGAZOLT: nincs Sefaria-szócikk, a D79 alapján marad; nem számít a jó sorok közé; nyitva, KI23.5'
+
+
 # ------------------------------------------------------------------------------------------------ magyar jel
 NYELV = {'arabic': 'arab', 'ethiopic': 'etióp', 'syriac': 'szír'}
 
@@ -1654,6 +1738,9 @@ def lista():
              'pozicio: a mai cellában; `kisero`: kísérő mező. | forras=archivum/bdb_egyreteg/veglegesit.py | '
              'ts=2026-12-23' % KIND,
              ['cel_tabla', 'cel_kulcs', 'mezo', 'elofordulas', 'pozicio', 'regi', 'uj', 'ok', 'forras_azon'], valtozasok + kisero)
+    hosszu_ellenorzes([(m_['azon'], [m_.get('tanuk', ''), m_.get('extra', '')]) for l_ in vegso.values()
+                       for *_y, m_ in l_], 'lista (vegso_allapot.json)')
+    hosszu_ellenorzes([(x[7], x) for x in valtozasok], 'listak/vegso_valtozasok_2.tsv')
     with open(os.path.join(GY, ADAT), 'w', encoding='utf-8') as f:
         json.dump({'vegso': [[c[0], c[1], l] for c, l in sorted(vegso.items())], 'ok_miert': ok_miert,
                    'kivetel': kivetel, 'magyar_ki': [[x[0][1], x[4], x[5], x[6]] for x in magyar_ki],
@@ -1759,6 +1846,7 @@ def beir(gyoker):
 
 # ------------------------------------------------------------------------------------------------ napló
 def ki_tsv(gyoker, nev, megj, fej, sorok):
+    hosszu_ellenorzes([('%d. sor (%s)' % (n + 3, x[0]), x) for n, x in enumerate(sorok)], nev)
     with open(os.path.join(gyoker, MAPPA, nev), 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(['# ' + megj, '\t'.join(fej)]
                           + ['\t'.join(' '.join(x.split()) if ('\t' in x or '\n' in x or '\r' in x) else x
@@ -1830,6 +1918,8 @@ def naplo(gyoker):
                 tanuk = ['ATEMELT::hivatkozas'] + [t_ for t_ in meta['tanuk'].split(' ;; ') if t_]
                 indok = ('engedélyezett csere (%s): „%s” → „%s”; döntés: a kapitány, 2026-12-23'
                          % (meta['engedely'], regi, uj))
+                if meta['engedely'] == 'kettozott_konyv':
+                    indok += ' | ' + E.kett_indok(sys.modules[__name__], idezo, v, st, re.sub('^sz', '', sz), regi)
                 prov = 'scope=%s | forras=archivum/bdb_egyreteg/engedely.py | ts=2026-12-23' % st
             elif a.startswith('szj:'):
                 sorszam[0] += 1
@@ -1965,6 +2055,7 @@ def naplo(gyoker):
                         indok += ' | a Sefaria-cikk a nyers alakot (is) írja; a helyet a vers, ill. a soronkénti átolvasás dönti el'
                     indok += ' | döntés: ' + DONTES
             stat[('marad', osz, c_t == EN)] += 1
+            tanuk = rovidit(idezo, tanuk, regi, uj, cella)
             if meta.get('engedely'):
                 fajta = meta['engedely']
                 sefaria = [x for x in tanuk if x.startswith(('TAHOT::', 'SEFARIA_BDB::'))]
@@ -2004,6 +2095,19 @@ def naplo(gyoker):
             sorok.append(dict(alap_sor, azon=B.azonosito('bdb_pr', sorszam[0]), regi=mid, ok='hivatkozas',
                               tanuk='ATEMELT::kiesesjel', indok='a kiesett szó helyén a „[…]” jel (%s mellől leválasztva); '
                               'döntés: %s' % (a, DONTES)))
+
+    # a „[…] ()” 14 nyitva maradó jele (JEL_NYITVA): az indok megmondja; a szöveg nem változik
+    jelolt_14 = collections.Counter()
+    for r_ in sorok:
+        if r_['tabla'] != EN and r_['tabla'] != HU:
+            continue
+        k_ = dict(z.split('=') for z in r_['kulcs'].split('|'))
+        kulcs_ = (k_['strong'], k_.get('sorszam') or re.sub('^sz', '', k_['jelentes_szam']))
+        if kulcs_ in JEL_NYITVA and r_['uj'].count(POT) > r_['regi'].count(POT) and '()' in r_['uj']:
+            r_['indok'] += ' | ' + jel_indok(kulcs_)
+            jelolt_14[kulcs_] += 1
+    if set(jelolt_14) != set(JEL_NYITVA):
+        raise SystemExit('HIBA: nyitva maradó jel napló sora hiányzik: %s' % sorted(set(JEL_NYITVA) - set(jelolt_14)))
 
     # származtatott és pótló sorok
     alap_sha = subprocess.run(['git', '-C', GY, 'rev-parse', ALAP], capture_output=True, check=True,
@@ -2087,6 +2191,7 @@ def naplo(gyoker):
     print('forras_hash pótlás, amelynek a szakaszát a napló nem írta:', len(nem))
     fej = ('%s | lanc=bdb_pr | alap=%s | fogyasztó nem olvassa | uj_oszlop=%s:eredet | fejsor=%s'
            % (B.NAPLO_CIM, alap_sha, EN, EN))
+    hosszu_ellenorzes([(s_['azon'], [s_['tanuk'], s_['indok']]) for s_ in ki], 'naplo.tsv')
     with open(os.path.join(gyoker, MAPPA, 'naplo.tsv'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join([fej, '\t'.join(B.NAPLO_OSZLOPOK)]
                           + ['\t'.join(s[o] for o in B.NAPLO_OSZLOPOK) for s in ki]) + '\n')
@@ -2109,6 +2214,7 @@ def naplo(gyoker):
     for x, y in sorted(stat.items(), key=str):
         print(x, y)
     print('saját igazolás hiányos:', len(bukik), dict(collections.Counter((b[4], b[9]) for b in bukik)))
+    A_['vv_mashol'] = [x for x in vv_ki_(GY) if 'KI23.5' in x[5]]
     A_['eng_sorok'] = [(n_ + 3, s_) for n_, (s_, _a, _h) in enumerate(eng_sorok)]      # a fájlbeli sorszám
     listak(gyoker, A_, regi_np, nyers, veg, [dict(r, azon=terkep[r['azon']]) for r in sorok], ell, jel, atolv)
     ellentmondas_frissit(gyoker, terkep)
@@ -2250,6 +2356,39 @@ def nyitott_jelek(veg, A_):
     return ki
 
 
+def vv_ki_(gy):
+    """A `vesszo_jel.tsv` sorai (a `lista` írja)."""
+    return [x.split('\t') for x in olvas_fajl(os.path.join(gy, MAPPA, 'vesszo_jel.tsv')).rstrip('\n').split('\n')[2:]]
+
+
+def nyitott_jel14(veg):
+    ki = []
+    for st, sz in JEL_NYITVA:
+        ok = 'jel_pontatlan' if (st, sz) in JEL_PONTATLAN else 'jel_nem_igazolt'
+        t = veg[(EN, 'strong=%s|sorszam=%s' % (st, sz))]['szoveg']
+        if '[…] ()' not in t:
+            raise SystemExit('HIBA: jel: %s %s: nincs „[…] ()”' % (st, sz))
+        ki.append(['angol', st, sz, '[…] ()', '()', ok, jel_indok((st, sz)), '-', '', ''])
+        # a magyar pár: a sz<n> sor, ennek híján a `teljes`; a nyelvnév a jel előtt
+        alak = {'H5973': 'ᵑ7 szír […]', 'H5564': 'etióp […]'}.get(st, 'arab […]')
+        sorai = {d['jelentes_szam']: d['forditas_hu'] for c, d in veg.items() if c[0] == HU and d['strong'] == st}
+        jsz = 'sz' + sz if 'sz' + sz in sorai else 'teljes'
+        if alak not in sorai.get(jsz, ''):
+            raise SystemExit('HIBA: jel (magyar): %s %s: nincs „%s”' % (st, jsz, alak))
+        ki.append(['magyar', st, sz if jsz != 'teljes' else 'teljes', alak, alak.replace(' […]', ''), ok,
+                   jel_indok((st, sz)), '-', '', ''])
+    for ny_, cella in (('angol', veg[(EN, 'strong=H8548|sorszam=8')]['szoveg']),
+                       ('magyar', next(d['forditas_hu'] for c, d in veg.items() if c[0] == HU and d['strong'] == 'H8548'
+                                       and 'Neh 10:35' in d['forditas_hu']))):
+        if 'Neh 10:35' not in cella:
+            raise SystemExit('HIBA: H8548: nincs „Neh 10:35”')
+        sz_ = '8' if ny_ == 'angol' else next(d['jelentes_szam'].replace('sz', '') for c, d in veg.items()
+                                              if c[0] == HU and d['strong'] == 'H8548' and 'Neh 10:35' in d['forditas_hu'])
+        ki.append([ny_, 'H8548', sz_, 'Neh 10:35', 'Neh 10:34', 'versszam', 'a kettőzött „Neh” törölve; a 10:35 versszám '
+                   'nyitva, javasolt 10:34, KI23.5', '-', 'Neh 10:34', ''])
+    return ki
+
+
 def nyitott_egyeb(veg):
     t = veg[(EN, 'strong=H0411|sorszam=2')]['szoveg']
     alak = 'Deut 93:3'
@@ -2323,7 +2462,19 @@ def listak(gyoker, A_, regi_np, nyers, veg, sorok, ell, jel, atolv):
         eltol = lambda q: q + sum(len(y[2]) - (y[1] - y[0]) for y in lista_ if y[1] <= q)
         x[3] = mai[eltol(rs_):eltol(re2)]
         x[6] += ' (a helyet más javítás is érinti)'
-    nyitott += nyitott_jelek(veg, A_) + nyitott_egyeb(veg)
+    nyitott += nyitott_jelek(veg, A_) + nyitott_egyeb(veg) + nyitott_jel14(veg)
+    for _all, ny_, st_, kulcs_, korny, megj in A_['vv_mashol']:
+        sz_ = re.sub('^sz', '', kulcs_)
+        if ny_ == 'en':
+            cella = veg[(EN, 'strong=%s|sorszam=%s' % (st_, sz_))]['szoveg']
+        else:
+            cella = next(d['forditas_hu'] for c, d in veg.items() if c[0] == HU and d['strong'] == st_
+                         and d['jelentes_szam'] == kulcs_)
+        m_ = min(VJ.VESSZO.finditer(korny), key=lambda m: abs(m.start() - 30))   # a környezet a hely előtt 30 jel
+        alak = korny[korny.rfind(' ', 0, m_.start()) + 1:m_.end()]
+        if alak not in cella:
+            raise SystemExit('HIBA: kiesés-hely: %s %s: nincs „%s”' % (st_, kulcs_, alak))
+        nyitott.append(['angol' if ny_ == 'en' else 'magyar', st_, sz_, alak, alak, 'kieses_hely', megj, '-', '', ''])
     nyitott += [['angol' if ny_ == 'en' else 'magyar', st_, sz_, regi_, uj_, 'konyvcsere', 'a két tanú (Sefaria ugyanott + '
                  'TAHOT célvers) nincs meg: nyers, nyitva' + ('; gazda: KI23.5' if st_ == 'H1962' else ''), '-', '', '']
                 for ny_, st_, sz_, regi_, uj_, _baj in A_['kcs_nyers']]
@@ -2481,8 +2632,12 @@ def listak(gyoker, A_, regi_np, nyers, veg, sorok, ell, jel, atolv):
         o = AT.ok_osztaly(ok_norm(ok))
         return o
     mai_azon = {r['azon'] for r in naplo_sorok(git(KIND, MAPPA + 'naplo.tsv'))}
+    nem_igazolt = 0
     for s in sorok:
         ny = 'angol' if s['tabla'] == EN else 'magyar'
+        if 'NEM IGAZOLT' in s['indok']:
+            nem_igazolt += 1
+            continue
         if s['tanuk'].startswith('ATEMELT::kiesesjel'):
             st[('kiesesjel', ny)]['jel kivétel' if s['uj'].count(POT) < s['regi'].count(POT)
                                   else 'marad' if s['azon'] in mai_azon else 'jel visszaírva'] += 1
@@ -2512,6 +2667,9 @@ def listak(gyoker, A_, regi_np, nyers, veg, sorok, ell, jel, atolv):
             ossz[(ny, k)] += c[k]
     for ny in ('angol', 'magyar'):
         md.append('| **összes** | %s | %s |' % (ny, ' | '.join('**%d**' % ossz[(ny, k)] for k in oszlopok)))
+    md += ['', 'Nem igazolt „[…]” jel (nincs Sefaria-szócikk, a D79 alapján marad; a táblázat nem számolja, nyitva, '
+           'KI23.5): %d naplósor, %d hely (%s).' % (nem_igazolt, len(JEL_IGAZOLATLAN),
+                                                  ', '.join('%s sz%s' % x for x in JEL_IGAZOLATLAN))]
     md += ['', 'A magyar „jel kivétel” oszlop a magyarból kivett jelet hordozó naplósorokat számolja. Visszaírt angol '
            'jel magyar pár nélkül: %d (`jel_magyar_nelkul.tsv`). Tiltólista: `elutasitott_cserek.tsv` (%d sor).'
            % (len(hu_nelkul), len(tilt)), '', 'Az alábbi szakaszok a korábbi állapotok mérései.', '']
