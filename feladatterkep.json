@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-23",
-   "commit": "1241ad478"
+   "commit": "b16abe0f5"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -6855,6 +6855,26 @@
      "🟢"
     ],
     "sor": 1174
+   },
+   {
+    "id": "DT1251",
+    "feladat": "F75 TM1.2: az 1Móz 14 tanulmány javításának két technikai kérdése",
+    "kerdes": "A 14:22 kulcsszavának melyik héber alakja kerüljön a tanulmányba (a brief jód nélkül írja, a TAHOT jóddal), és mi legyen a vitatott pont zárómondatával, ha a krisztofánia-olvasat a DT1243 szerint kimarad.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1181
+   },
+   {
+    "id": "DT1252",
+    "feladat": "F241: átmeneti kötelező session-csere 500 ezer tokennél, készenléti utóddal",
+    "kerdes": "A 300 ezres jelzés nem kényszerít, a kapitány a határ fölött tovább dolgozott; hook sessiont nem tud indítani, a `start_session`-t az app távoli vezérlésnél és automatikus körben elutasítja.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1182
    }
   ],
   "javasolt": [],
@@ -9910,6 +9930,54 @@
      "🟢"
     ],
     "sor": 1176,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1247",
+    "feladat": "F75 TM1.1: mi legyen a hibás kulcsszóra épülő két megjegyzéssel (1Móz 6:9-22)",
+    "kerdes": "Az audit csak a kulcsszó Strong-számát jelezte (6:17, H5315), de a „Megjegyzés” és a „Bibliai nyelvek” pont is a versben nem szereplő *nefesh chajjá* kifejezésről szólt.",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1177,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1248",
+    "feladat": "F75 TM1.4: az 1Móz 9:18-29 Sodja és a Kánaán-átok harmadik olvasata",
+    "kerdes": "(1) A Sod „sok értelmező szerint” állításának nincs forrása, és az Ef 2:13 a P/R/D rétegekben nem szerepel: kikerüljön, vagy feltételes alakban maradjon? (2) A „Miért Kánaán kap átkot” pont (c) olvasatának csak „mások” a képviselője; az audit ezt a pontot rendben lévőnek ítélte, a DT1244 (3) szabálya viszont a képviselő nélküli állítást kizárja.",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1178,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1249",
+    "feladat": "#75 TM4.1: a DT1239 átvezetése az 1Móz 9:1-17 tanulmányba",
+    "kerdes": "A forráslap a T0 jóváhagyott szövegénél több képviselőt ad (van Wolde, Hendel, Day). Bekerüljenek-e a vitapontba?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1179,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1250",
+    "feladat": "#75 TANULMANY_JAVITAS, 4. menet (TM3.1): a DT1241 alkalmazása az 1Móz 1:1 tanulmányban",
+    "kerdes": "A DT1241 B) kész szövegén túl mi igazodjon a szűkített *bará*-érvhez, és melyik `n` érték álljon a proveniencia-sorban?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1180,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }
