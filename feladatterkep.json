@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-23",
-   "commit": "eeb100e84"
+   "commit": "e8805ddf0"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -9898,6 +9898,18 @@
      "🟢"
     ],
     "sor": 1175,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1246",
+    "feladat": "F74 TG1.1: az E8-csere besorolása a régi tanulmányokban",
+    "kerdes": "A 32 jelzett sor 41 hibás versalakja közül melyik próza és melyik dataset-sorkulcs, és honnan jön a két E13-soron hiányzó kiejtés.",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1176,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }

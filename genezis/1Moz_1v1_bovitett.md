@@ -1,4 +1,4 @@
-# 1 Mózes 1:1 — Bővített PaRDeS tanulmány
+# 1Móz 1:1 — Bővített PaRDeS tanulmány
 
 *v6 — 2026.09.04 (Retroaktív 2/f-audit [protokoll v5] elvégezve: a
 study szövegében ténylegesen együtt szereplő הַשָּׁמַיִם/הָאָרֶץ merizmus
