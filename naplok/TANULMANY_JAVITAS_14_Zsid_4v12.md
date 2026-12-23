@@ -22,7 +22,9 @@ A Sod régi zárómondata („nem önkényes ráépítés”) kikerült, mert a 
 - 4. pont, Összegzés: a „személyes valóság” a feltétellel együtt áll.
 - 5. pont, Órigenész: az olvasat „patrisztikus előzménye”, nem „megalapozza”.
 
-A Ján 1:1, 14 kereszthivatkozása változatlan: a „megtestesült valóság” ott a Ján 1:14 saját állítása.
+A Ján 1:1, 14 kereszthivatkozásának mondata változatlan: a „megtestesült valóság” ott a Ján 1:14 saját állítása.
+
+**Javítókör (2026-12-23, a független ellenőr 1 tétele, a kapitány besorolása szerint):** a 4. pont Ján 1:1, 14 kereszthivatkozásának jelölése „(beteljesedés)” helyett „(beteljesedés, feltételes: lásd a Sod feltételét)”.
 
 ## Törölt helyek
 

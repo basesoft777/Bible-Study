@@ -106,7 +106,7 @@ Isten élő igéje (*logosz*) megítéli a szívet (lásd Peshat), és a szakasz
 
 **Sod** — [az élő ige és a megtestesült Logosz]
 
-> 🔗 ⇒ **Ján 1:1, 14** *(beteljesedés)*
+> 🔗 ⇒ **Ján 1:1, 14** *(beteljesedés, feltételes: lásd a Sod feltételét)*
 > *"Kezdetben vala az Íge, és az Íge vala az Istennél... És az Íge testté lett..."* **(kulcsszó: ige — görögül *logosz*)**
 > A "élő és ható **ige**" leírása Zsid 4:12-ben rezonál azzal, hogy Isten végső önkinyilatkoztatása nem elvont eszme, hanem **megtestesült valóság** Krisztusban.
 
