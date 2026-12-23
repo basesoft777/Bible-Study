@@ -6,7 +6,7 @@ model: sonnet
 ---
 
 A `sablonok/7_PaRDeS_tanitoi_kereses_sablon.md` szerint dolgozol. Bemeneted egy
-motívum-ID és a hozzá tartozó study-fájl. A `sablonok/PaRDeS_tanitok_lista.md`
+motívum-ID és a hozzá tartozó study-fájl. Az `archivum/sablonok/PaRDeS_tanitok_lista.md`
 jóváhagyott listájából választasz tanítókat, a választást indokolva — más
 forrást nem vonsz be.
 

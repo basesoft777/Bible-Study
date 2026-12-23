@@ -1,5 +1,7 @@
 # 1Móz 16:1-16 — Hágár és Ismáel születése
 
+*v4 — 2026-12-23 (F75, TM6. menet: a Hágár-tipológia kereszthivatkozása „Drash/Sod” helyett újszövetségi visszatekintés, mert sem a Drash, sem a Sod nem tárgyalja; egy szerkesztőhöz szóló tagmondat törölve; az előfordulás-oszlop neve kimondja, hogy szót számol)*
+
 *v3 — 2026.12.23 (F75, 10. menet: a Sod pusztai mintázata a Remezre vezetve, Illés és Krisztus párhuzama feltételes alakban; öt Strong-szám négyjegyűre javítva; az elavult motívumnapló-jegyzet helyén állapotmondat; az „Alkalmazás és tanítványság” rész kikerült; a vitatott pontból kikerült az 1Móz 14 krisztofánia-kérdésére mutató hivatkozás, mert az a rész ott már nem áll. Az ellenőrzés után: a Sodból kikerült a „névtelen” szó, és a Mózes-párhuzam az ApCsel 7:30-ra épül; az *inná* második helye 16:11 helyett 16:9; a H0410 száma 241; a 2Móz 3:2 a Károli szövegével áll; az Úr angyala-mintázat mondata a Remez három igehelyéhez igazítva)*
 
 *v2 — 2026.09.03 (Új, kötelező 7. szakasz — Lexikai audit — felvéve;
@@ -130,9 +132,9 @@ A **málach JHVH** kifejezés az 1Móz 16-ban, az 1Móz 22:11-18-ban és itt is 
 
 > 🔗 **2Móz 3:7** "Mondá továbbá az Úr: Látván láttam az én népemnek nyomorúságát, mely Égyiptomban vagyon, és meghallottam az ő sanyargatóik miatt való kiáltását; sőt ismerem szenvedéseit." *(kulcsszó: nyomorúság/sanyargatás — héberül oni, ugyanaz a gyök, mint az inná)*
 
-**Ismétlődő motívum korábbi tanulmányodból:** a *inná* gyök itt ugyanaz, mint amelyet a 15:13-as prófécia használt Izráel egyiptomi elnyomására — a 3:7 azt mutatja meg, hogy Isten ugyanolyan figyelemmel hallja meg Izráel kiáltását, mint ahogy itt meghallotta Hágárét. **Ez a kapcsolat érdemes lenne egy önálló összevetésre — szólj, ha szeretnéd.**
+**Ismétlődő motívum korábbi tanulmányodból:** a *inná* gyök itt ugyanaz, mint amelyet a 15:13-as prófécia használt Izráel egyiptomi elnyomására — a 3:7 azt mutatja meg, hogy Isten ugyanolyan figyelemmel hallja meg Izráel kiáltását, mint ahogy itt meghallotta Hágárét. **Ez a kapcsolat érdemes lenne egy önálló összevetésre.**
 
-**Drash/Sod — Hágár mint tipológiai alak:**
+**Újszövetségi visszatekintés — Hágár mint tipológiai alak:**
 
 > 🔗 **Gal 4:24-25** "Melyek mást példáznak: mert azok a szövetségek, egyik a Sinai hegyről való, szolgaságra szűlő, ez Hágár. Mert Hágár a Sinai hegy Arábiában, hasonlatos pedig a mostani Jeruzsálemhez, nevezetesen pedig szolgál az ő fiaival együtt." *(kulcsszó: Hágár — Ἁγάρ, Hagár)*
 
@@ -176,7 +178,7 @@ Lásd a 3. pont ⚠️ alpontjait — az Úr angyalának kiléte és Szárai/Áb
 
 A 2/a-2/e technikasor lefutott a study mind a 7 kulcsszó-sorára. 2026.09.05-i retroaktív ellenőrzés (3/b terv) lezárta a korábban dokumentálatlan עָצַר, מַלְאָךְ, בְּאֵר לַחַי רֹאִי Origin-lánc-lépéseit.
 
-| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
+| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás (szó) | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
 | עָצַר / ácar (H6113) | ✅ | nincs (primitív gyök) | 47 | nincs önálló | nem releváns | megerősítve |
 | חָמָס / chámász (H2555) | ✅ | ← "megsérteni" triviális (l. `1Moz_6v9-22` is) | 60 | nincs önálló | nem releváns | megerősítve |

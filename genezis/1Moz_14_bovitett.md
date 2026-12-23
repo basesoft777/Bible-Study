@@ -1,5 +1,7 @@
 # 1Móz 14 — bővített PaRDeS-tanulmány
 
+*v5 — 2026-12-23 (F75, TM6. menet: a „Melkizedek kiléte” pont vitatott pont helyett megjegyzés, mert egyetlen olvasat áll benne; a Zsid 7:2 idézete a Károli szövege szerint; a H0410 száma; a szerkesztőhöz szóló félmondat törölve; négyjegyű Strong-számok; az előfordulás-oszlop neve kimondja, hogy szót számol)*
+
 *v4 — 2026.12.23 (F75, 2. menet: az 1Móz 14:22 kulcsszava H5375 helyett H7311, a héber alakkal együtt, a 2. és a 7. szakasz táblájában; a krisztofánia-olvasat állítása kikerült a vitatott pontból és az ismétléséből; az „Alkalmazás és tanítványság” rész és a nevesített tanítói hivatkozások kikerültek; a Sodban két hely igazítva: a hivatkozás az 5. pont patrisztikus olvasatára mutat, és a „kérés nélkül” kikerült)*
 
 *v3 — 2026.09.03 (Új, kötelező 7. szakasz — Lexikai audit — felvéve;
@@ -58,7 +60,7 @@ Elbeszélő (narratív) próza, amely műfajilag eltér a Genezis megelőző fej
 | 14:14 | חֲנִיכָיו | *chanikáv* | H2593 | "kiképzett/beavatott emberei" — a Bibliában **itt egyetlen egyszer** előforduló szó |
 | 14:18 | כֹּהֵן | *kohén* | H3548 | "pap" — **első előfordulás** a Szentírásban |
 | 14:18 | לֶחֶם וָיַיִן | *lechem vö-jájin* | H3899/H3196 | "kenyér és bor" |
-| 14:18 | אֵל עֶלְיוֹן | *Él Eljón* | H410+H5945 | "Felséges Isten" — **első előfordulás** |
+| 14:18 | אֵל עֶלְיוֹן | *Él Eljón* | H0410+H5945 | "Felséges Isten" — **első előfordulás** |
 | 14:19 | קֹנֵה שָׁמַיִם וָאָרֶץ | *konéh sámájim vá-árec* | H7069 | "az ég és föld birtokosa/alkotója" |
 | 14:20 | מַעֲשֵׂר | *ma'aszér* | H4643 | "tized" — **első előfordulás** |
 | 14:22 | הֲרִימֹתִי יָדִי | *harímóti jádí* | H7311+H3027 | "felemeltem kezemet" — esküformula |
@@ -95,9 +97,7 @@ A fejezet tanítása kettős. Egyfelől Ábrám bátorságáról és felelőssé
 
 Ha Melkizedek megjelenése valóban Krisztus-előkép (lásd az 5. pont patrisztikus olvasatát), akkor a jelenet egy mélyebb mintázatot is hordoz: **a kenyér és a bor**, amelyet egy név szerint nem genealogizált, örökkévalónak tűnő király-pap ad — ingyen, mielőtt bármit kapna — előlegezi azt a mintát, amelyet Jézus az utolsó vacsorán betölt. A Sod-réteg itt fegyelmezetten csak ennyit mond: Isten kegyelme mindig **megelőzi** az ember válaszát — Melkizedek előbb ad, mint ahogy Ábrám tizedet adna.
 
-### ⚠️ Vitatott pontok
-
-**Melkizedek kiléte.** A Zsid 7:3 azt írja Melkizedekről, hogy „sem napjainak kezdete, sem életének vége nincs”. A legtöbb történeti-kritikai és sok konzervatív kommentátor (**Gordon Wenham**, **Kenneth Mathews**, **Victor Hamilton**) úgy értelmezi, hogy ez nem szó szerinti öröklétet állít, hanem azt, hogy a Genezis-szöveg **nem közöl genealógiát** Melkizedekről — ez irodalmi-retorikai érv (a *qal va-chomer* jellegű levezetéshez), nem metafizikai állítás egy konkrét történelmi király-papról.
+*Megjegyzés Melkizedek kilétéhez:* a Zsid 7:3 azt írja Melkizedekről, hogy „sem napjainak kezdete, sem életének vége nincs”. A legtöbb történeti-kritikai és sok konzervatív kommentátor (**Gordon Wenham**, **Kenneth Mathews**, **Victor Hamilton**) úgy értelmezi, hogy ez nem szó szerinti öröklétet állít, hanem azt, hogy a Genezis-szöveg **nem közöl genealógiát** Melkizedekről — ez irodalmi-retorikai érv (a *qal va-chomer* jellegű levezetéshez), nem metafizikai állítás egy konkrét történelmi király-papról.
 
 ---
 
@@ -115,11 +115,11 @@ Ez a zsoltár megerősíti a hagyományos azonosítást: Sálem, Melkizedek vár
 
 > 🔗 **Zsolt 110:4** — *"Megesküdt az Úr és meg nem másítja: Te vagy pap örökké **Melkhisédek** rendje szerint."* (kulcsszó: Melkizedek rendje — héberül *al-divrátí Malki-Cedek*)
 
-Ez a leggazdagabb és legjobban dokumentált kapcsolat a fejezetben — annyira gazdag, hogy önálló elmélyítést is megérne, ha Basesoft kéri (a Zsid 5-7 teljes érvelése erre épül). Itt csak annyit jegyzünk meg: a **király-pap** kettős szerep (14:18, Melkizedek Sálem királya *és* a Felséges Isten papja egyszerre — ami a lévita rendben tiltott kombináció volt) az, amit Dávid próféciailag megismétel, és amit a Zsidókhoz írt levél a Messiásra alkalmaz.
+Ez a leggazdagabb és legjobban dokumentált kapcsolat a fejezetben — annyira gazdag, hogy önálló elmélyítést is megérne (a Zsid 5-7 teljes érvelése erre épül). Itt csak annyit jegyzünk meg: a **király-pap** kettős szerep (14:18, Melkizedek Sálem királya *és* a Felséges Isten papja egyszerre — ami a lévita rendben tiltott kombináció volt) az, amit Dávid próféciailag megismétel, és amit a Zsidókhoz írt levél a Messiásra alkalmaz.
 
 **Drash alatt:**
 
-> 🔗 **Zsid 7:2** — *"a kinek tizedet is adott Ábrahám mindenből: a ki elsőben is magyarázat szerint igazság királya, azután pedig Sálem királya is, a mi azt teszi: békesség királya."* (kulcsszó: tized — héberül *ma'aszér*, görögül δεκάτη *dekaté*)
+> 🔗 **Zsid 7:2** — *"a kinek tizedet is adott Ábrahám mindenből: a ki elsőben is magyarázat szerint igazság királya, azután pedig Sálem királya is, azaz békesség királya…"* (kulcsszó: tized — héberül *ma'aszér*, görögül δεκάτη *dekaté*)
 
 A Zsidókhoz írt levél szerzője pontosan azt a Drash-tanítást bontja ki, amit fentebb megfogalmaztunk: a tized nem törvényi kényszer volt (a Sínai-törvény előtt vagyunk!), hanem Ábrám szabad elismerése arról, hogy Melkizedek nagyobb — vagyis hogy az áldás forrása Isten, és a hála neki, illetve az ő reprezentánsának jár. **Ismétlődő motívum korábbi tanulmányodból:** a "segítségül hívni az Úr nevét" motívum (4:26 → 12:8 → 13:4) rokon szálon fut ezzel — mindkettő Ábrám tudatos, ismételt istentiszteleti gyakorlatát mutatja.
 
@@ -155,7 +155,7 @@ A fejezet szerzői szándéka kettős: egyfelől történeti-politikai legitimá
 A "318 házában született, kiképzett embere" (14:14) arra utal, hogy Ábrám ekkorra már egy jelentős, klán-méretű, félig katonai szervezettségű háznépet vezetett — ez magyarázza, miért fogadhatják őt egyenrangú félként a régió királyai. A Sidim-völgy "szurokgödrei" (bitumen) geológiailag is igazolt jellemzője a Holt-tenger déli medencéjének.
 
 **Vitatott pontok jelzése**
-Lásd fent (Melkizedek kiléte, ⚠️) — a legtöbb konzervatív történeti-nyelvészeti kommentátor (Wenham, Mathews, Hamilton) irodalmi-retorikai olvasatot ajánl a Zsid 7:3-hoz.
+A tanulmány nem jelöl vitatott pontot; a Zsid 7:3 irodalmi-retorikai olvasatához (Wenham, Mathews, Hamilton) lásd a 3. pont végén álló megjegyzést.
 
 ---
 
@@ -168,12 +168,12 @@ Alkalmazva: „Szent Szellem", „spirituális" (Sod), kiejtések mindenütt, ig
 
 A 2/a-2/e technikasor lefutott a study mind a 7 kulcsszó-sorára. 2026.09.05-i retroaktív ellenőrzés (3/b terv) lezárta a korábban dokumentálatlan יַיִן, קֹנֵה, יָד Origin-lánc-lépéseit.
 
-| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
+| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás (szó) | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
 | חֲנִיכָיו / chanikáv (H2593) | ✅ "train up, dedicate" | ← H2596 (*chanach*) — valódi, standard inflexiós kapcsolat | 1 | ✅ beépítve: Péld 22:6 *chanók* / *chanukká* párhuzam | nem releváns | beépítve |
 | כֹּהֵן / kohén (H3548) | ✅ | ← "papi szolgálatot végezni" triviális | 750 | nincs önálló | nem releváns | megerősítve |
 | לֶחֶם וָיַיִן (H3899+H3196) | ✅ | H3899 ← "harcolni" valódi gyök-egybeesés, BDB nem ad etimológiát, study nem is állítja; H3196 elveszett gyökből ("pezsegni") | 298 / 141 | nincs önálló | nem releváns | H3899 elutasítva; H3196 megerősítve |
-| אֵל עֶלְיוֹן (H410+H5945) | ✅ | H5945 ← עלה "felemelkedni" triviális | 240 / 53 | nincs önálló | nem releváns | megerősítve |
+| אֵל עֶלְיוֹן / Él Eljón (H0410+H5945) | ✅ | H5945 ← עלה (*alá*) "felemelkedni" triviális | 241 / 53 | nincs önálló | nem releváns | megerősítve |
 | קֹנֵה שָׁמַיִם וָאָרֶץ (H7069) | ✅ | nincs (primitív gyök, "venni/birtokolni" — a study már tárgyalja a "birtokosa/alkotója" kettős fordítást) | 84 | ✅ már a study saját fordítás-döntésében | nem releváns | megerősítve |
 | מַעֲשֵׂר / maaszér (H4643) | ✅ | ← עֶשֶׂר "tíz" triviális | 32 | nincs önálló | nem releváns | megerősítve |
 | הֲרִימֹתִי יָדִי / harímóti jádí (H7311+H3027) | ✅ | mindkettő primitív, nincs lánc | 190 / 1619 | nincs önálló | nem releváns | megerősítve |
@@ -186,4 +186,6 @@ A 2/a-2/e technikasor lefutott a study mind a 7 kulcsszó-sorára. 2026.09.05-i 
 
 ---
 
-*A tanulmány önellenőrzése lezajlott: kiejtés ✓, ⚠️ nevesített képviselőkkel ✓, arányok ✓ (Peshat/Drash kifejtve, Sod tömör), kereszthivatkozás-formátum ✓, motívum napló frissítés felajánlva ✓, lexikai vs. tematikus megkülönböztetés ✓ (Rafeusok/óriás-népek explicit tematikusként jelölve a fő szövegben; a chanikav-kapcsolat valódi lexikai gyökazonosság).*
+*A tanulmány önellenőrzése lezajlott: kiejtés ✓, a Melkizedek kilétéről szóló megjegyzés nevesített képviselőkkel ✓, arányok ✓ (Peshat/Drash kifejtve, Sod tömör), kereszthivatkozás-formátum ✓, lexikai vs. tematikus megkülönböztetés ✓ (Rafeusok/óriás-népek explicit tematikusként jelölve a fő szövegben; a chanikav-kapcsolat valódi lexikai gyökazonosság).*
+
+【NAPLO, F75 TM6: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H0410 | n=231 | ts=2026-12-23T21:36Z (241 szó); scope=range:Zsid 7:2 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv+Karoli_KH_MEK.tsv(MEK 00161)+Karoli_KH_javitott.tsv | n=0 | ts=2026-12-23T21:37Z】

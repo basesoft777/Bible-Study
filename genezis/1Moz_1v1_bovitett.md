@@ -1,5 +1,7 @@
 # 1Móz 1:1 — Bővített PaRDeS tanulmány
 
+*v8 — 2026-12-23 (F75, TM6. menet: az *elohím* többes alakjának képviselő nélküli két olvasata kikerült a 6. szakaszból; az *ét* partikula jelentése pontosítva; a H8064 száma; a „Gen” rövidítés 1Móz; négyjegyű Strong-számok; a motívumnaplóra váró, elavult mondat javítva; az előfordulás-oszlop neve kimondja, hogy szót számol)*
+
 *v7 — 2026-12-23 (F75, 4. menet: az *ét* tárgyjelölő Strong-száma H0853; a *bará* igéről szóló állítás igetörzsre szűkítve, a
 semmiből teremtés a Drashban és az idő kezdete a Sodban feltételes alakban [DT1241]; a szerzőségre mutató csonka ⚠️-hivatkozás
 törölve; az „Alkalmazás és tanítványság” rész a nevesített tanítókkal együtt kikerült. Az ellenőrzés után: a Peshat az
@@ -59,10 +61,10 @@ kiegészítő idézetként felvéve a Remez-rétegbe.)*
 |---|---|---|---|---|
 | 1:1 | בְּרֵאשִׁית | *bereshít* | H7225 | kezdetben, a kezdetkor |
 | 1:1 | בָּרָא | *bará* | H1254 | teremtett — ebben az igetörzsben (Qal) mindig Isten az alanya |
-| 1:1 | אֱלֹהִים | *elohím* | H430 | Isten — alaktanilag többes szám, egyes számú igével |
-| 1:1 | אֵת | *ét* | H0853 | jelöletlen tárgyeset-jelölő partikula |
+| 1:1 | אֱלֹהִים | *elohím* | H0430 | Isten — alaktanilag többes szám, egyes számú igével |
+| 1:1 | אֵת | *ét* | H0853 | tárgyeset-jelölő partikula |
 | 1:1 | הַשָּׁמַיִם | *hasamájim* | H8064 | az egek, az ég |
-| 1:1 | הָאָרֶץ | *haárec* | H776 | a föld |
+| 1:1 | הָאָרֶץ | *haárec* | H0776 | a föld |
 
 【NAPLO: az *ét* Strong-száma: scope=range:1Móz 1:1 | forras=TAHOT_kivonat.tsv | strong=H0853 | n=1 | ts=2026-12-23T15:21Z】
 
@@ -94,7 +96,7 @@ A mondat kijelenti: Isten (*elohím*) megteremtette (*bará*) "az egeket és a f
 - A hagyományos fordítói vonal (Septuaginta, Vulgata, KJV, Károli) és olyan modern kommentátorok, mint **Umberto Cassuto** (*A Commentary on the Book of Genesis*) és **E. J. Young**, az önálló főmondat-olvasatot (abszolút kezdet) részesítik előnyben.
 
 ⚠️ **Vitatott pont (2): creatio ex nihilo.** Tanítja-e a vers a semmiből való teremtést, vagy csupán a már meglévő káosz rendezéséről szól?
-- **Jon D. Levenson** (zsidó bibliatudós, *Creation and the Persistence of Evil*) amellett érvel, hogy Gen 1:1 önmagában nem feltétlenül állítja a semmiből teremtést — a hangsúly inkább a rend kialakításán van, hasonlóan más ókori közel-keleti teremtéselbeszélésekhez.
+- **Jon D. Levenson** (zsidó bibliatudós, *Creation and the Persistence of Evil*) amellett érvel, hogy az 1Móz 1:1 önmagában nem feltétlenül állítja a semmiből teremtést — a hangsúly inkább a rend kialakításán van, hasonlóan más ókori közel-keleti teremtéselbeszélésekhez.
 - A patrisztikus és a legtöbb hagyományos keresztény olvasat (pl. **Órigenész**, majd a 2Makk 7:28-ra és Zsid 11:3-ra támaszkodó későbbi teológia) a *creatio ex nihilo*-t vallja: Isten előzetesen létező anyag nélkül alkotta meg a mindenséget.
 - **📚 Új lexikai adalék a vitához (teljes BDB-szócikk alapján):** a *bará* gyök sémi rokonai (arab: "vágással formázni, kifaragni — nádtollat hegyezni, nyílvesszőt formázni"; föníciai: "vésnök, metsző mesterség") önmagukban **formálásra, alakításra** utalnak — ez elsőre Levenson olvasatát támasztaná alá. **A használat viszont Isten cselekvését emeli ki:** Qal alakban az igének mindig Isten az alanya. Ez azt mutatja meg, *ki* teremt, és nem azt, hogy *miből*: ugyanez az ige áll az 1Móz 1:27-ben az emberről, akit a 2:7 szerint Isten a föld porából formált. **Ibn Ezra** az 1:21 és az 1:27 alapján tagadja, hogy a *bará* önmagában semmiből teremtést jelentene ([kommentár az 1Móz 1:1-hez](https://www.sefaria.org/Ibn_Ezra_on_Genesis.1.1)); **Ramban** szerint viszont a hébernek erre nincs más szava ([kommentár az 1Móz 1:1-hez](https://www.sefaria.org/Ramban_on_Genesis.1.1)). Ha a vers önálló főmondat (⚠️ 1), és az „ég és föld” a teljes mindenséget jelöli (Peshat), akkor a semmiből teremtés következik belőle; az ige ezt megengedi, de egymaga nem bizonyítja.
 
@@ -111,13 +113,13 @@ Ha a vers mindennek a kezdetéről szól (lásd ⚠️ 1 és 2), akkor a „kezd
 
 > 🔗 ↔ **Zsolt 33:6** *(párhuzam)*
 > *"Az Úr szavára lettek az egek, és szájának leheletére minden seregök."* **(kulcsszó: egek — héberül *samájim*)**
-> Ugyanaz a valóság fejeződik ki itt is, mint Gen 1:1-ben: az **egek** léte közvetlenül Isten cselekvő szavának eredménye.
+> Ugyanaz a valóság fejeződik ki itt is, mint az 1Móz 1:1-ben: az **egek** léte közvetlenül Isten cselekvő szavának eredménye.
 
 **Remez** — [a "kezdetben" szó tudatos visszhangja]
 
 > 🔗 ⇒ **Ján 1:1-3** *(beteljesedés)*
 > *"Kezdetben vala az Íge... Minden ő általa lett és nála nélkül semmi sem lett, a mi lett."* **(kulcsszó: kezdetben — görögül *en arché*, héberül *bereshít*)**
-> János evangélista szó szerint a Genezis nyitószavát idézi, hogy Krisztust — mint megtestesült Igét — állítsa a teremtés cselekvőjének helyére. **Lexikailag is igazolt**: a LXX Gen 1:1 és Ján 1:1 azonos görög szót (ἀρχή, G0746) használ, azonos jelentésárnyalatban.
+> János evangélista szó szerint a Genezis nyitószavát idézi, hogy Krisztust — mint megtestesült Igét — állítsa a teremtés cselekvőjének helyére. **Lexikailag is igazolt**: a LXX 1Móz 1:1 és Ján 1:1 azonos görög szót (ἀρχή, *arché*, G0746) használ, azonos jelentésárnyalatban.
 
 > 🔗 ⇒ **Zsid 1:10** *(beteljesedés, ÚJ, 2026.09.02)*
 > *"...Te Uram kezdetben (κατ' ἀρχάς) alapítottad a földet és a te kezeidnek művei az egek..."* **(kulcsszó: kezdetben — ugyanaz az ἀρχή, G0746, ugyanaz a jelentésárnyalat)**
@@ -133,13 +135,13 @@ Ha a vers mindennek a kezdetéről szól (lásd ⚠️ 1 és 2), akkor a „kezd
 
 > 🔗 ⇒ **Kol 1:16-17** *(beteljesedés)*
 > *"Mert Ő benne teremtetett minden, a mi van a mennyekben és a földön... Ő előbb volt mindennél, és minden Ő benne áll fenn."* **(kulcsszó: minden Ő benne — görögül *ta panta en autó*)**
-> A mélyebb, krisztológiai olvasat szerint a Gen 1:1 teremtő munkája már magában hordozza a Fiú közreműködését és célját — a teremtés nemcsak *általa*, hanem *érte* is történt.
+> A mélyebb, krisztológiai olvasat szerint az 1Móz 1:1 teremtő munkája már magában hordozza a Fiú közreműködését és célját — a teremtés nemcsak *általa*, hanem *érte* is történt.
 >
 > ⚠️ **Lexikai figyelmeztetés (2026.09.02):** a Kol 1:16 idézet **helyesen NEM** a ἀρχή-szóegyezésre épül (bár a vers később, a "ἀρχαὶ" — "fejedelemségek" — szóalakban tartalmazza ugyanazt a Strong-számot, G0746). Ez a konkrét előfordulás a BDB/TBESG **3. jelentésében** áll ("sovereignty, principality, rule"), NEM az 1. jelentésben ("beginning") — tehát ha valaha lexikai érvvel akarnánk megerősíteni ezt az idézetet, a ἀρχή-egyezés **nem használható fel**, mert két különböző jelentésárnyalatról van szó. A fenti idézet tartalmi ("minden Ő benne teremtetett") indoklása érintetlen és helyes marad.
 >
 > *Ismétlődő motívum korábbi tanulmányodból: Zsid 4:12 (2026.07.28) — "ige mint megtestesült Logosz", ott Ján 1:1,14 kapcsolódással. Ez a 2. előfordulás.*
 
-*Összegzés:* Ezek az igehelyek együtt mutatják, hogy Gen 1:1 nem elszigetelt kozmológiai kijelentés, hanem olyan alapige, amelyre az egész bibliai kánon — a zsoltárok teremtés-dicséretétől a jánosi Logosz-teológián át a páli/kolosséi krisztológiáig — visszatérően épít.
+*Összegzés:* Ezek az igehelyek együtt mutatják, hogy az 1Móz 1:1 nem elszigetelt kozmológiai kijelentés, hanem olyan alapige, amelyre az egész bibliai kánon — a zsoltárok teremtés-dicséretétől a jánosi Logosz-teológián át a páli/kolosséi krisztológiáig — visszatérően épít.
 
 ---
 
@@ -159,9 +161,9 @@ Ha a vers mindennek a kezdetéről szól (lásd ⚠️ 1 és 2), akkor a „kezd
 
 **Hermeneutika** — A Genezis 1 műfaja elsősorban nem tudományos-történeti leírás, hanem teológiai hitvallás/polémia a korabeli politeista teremtésmítoszokkal szemben; a hét napos, ismétlődő szerkezet (liturgikus ritmus, refrén: "és látá Isten, hogy jó") irodalmi-teológiai keretezés, nem lineáris naplófeljegyzés.
 
-**Bibliai nyelvek** — A בָּרָא (*bará*) ige sajátossága (Qal alakban mindig Isten az alanya) és az אֱלֹהִים (*elohím*) többes alakja egyes számú igével ("majestic plural" vagy a későbbi trinitárius olvasatok kiindulópontja) mindketten kulcsfontosságúak a vers értelmezésében.
+**Bibliai nyelvek** — A בָּרָא (*bará*) ige sajátossága (Qal alakban mindig Isten az alanya) és az אֱלֹהִים (*elohím*) többes alakja egyes számú igével egyaránt kulcsfontosságú a vers értelmezésében.
 
-**Történelmi és kulturális kontextus** *(konkrét, célzott)* — A babiloni *Enuma Elish* teremtéseposzhoz képest Gen 1:1 radikálisan más: nincs istenek közötti harc, nincs a világ egy legyőzött istenség testéből formálva — Isten szava/akarata önmagában elegendő. Ez a kontraszt teszi érthetővé, miért olvasható a fejezet Izrael monoteista hitvallásaként a mezopotámiai politeizmussal szemben.
+**Történelmi és kulturális kontextus** *(konkrét, célzott)* — A babiloni *Enuma Elish* teremtéseposzhoz képest az 1Móz 1:1 radikálisan más: nincs istenek közötti harc, nincs a világ egy legyőzött istenség testéből formálva — Isten szava/akarata önmagában elegendő. Ez a kontraszt teszi érthetővé, miért olvasható a fejezet Izrael monoteista hitvallásaként a mezopotámiai politeizmussal szemben.
 
 **Vitatott pontok jelzése** — lásd fent (nyelvtani szerkezet: Rasi vs. hagyományos fordítások; creatio ex nihilo: Levenson vs. patrisztikus konszenzus; a *bará* ige önmagában nem dönti el).
 
@@ -171,13 +173,13 @@ Ha a vers mindennek a kezdetéről szól (lásd ⚠️ 1 és 2), akkor a „kezd
 
 *Ez a szakasz nem PaRDeS-tartalom, hanem a teljes újraaudit átlátható dokumentálása.*
 
-| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
+| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás (szó) | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
 | בְּרֵאשִׁית (H7225) | ✅ | nincs | 51 | nincs önálló | nem releváns | megerősítve, nincs eltérés |
 | בָּרָא (*bará*, H1254) | ✅ | nincs | 55 | l. Drash 2. (az érv szűkítve, F75) | nem releváns | beépítve |
-| אֱלֹהִים (H430) | ✅ | nincs | 2603 | nincs önálló | nem releváns | megerősítve, nincs eltérés |
-| הַשָּׁמַיִם (H8064) | ✅ | nincs | 420 | ✅ 2/f: הַשָּׁמַיִם/הָאָרֶץ merizmus, 180 közös igehely — túl gyakori, nem rejtett minta | nem releváns | megerősítve |
-| הָאָרֶץ (H776) | ✅ | nincs | 2504 | l. fenti sor (2/f) | nem releváns | megerősítve |
+| אֱלֹהִים (*elohím*, H0430) | ✅ | nincs | 2603 | nincs önálló | nem releváns | megerősítve, nincs eltérés |
+| הַשָּׁמַיִם (*hasamájim*, H8064) | ✅ | nincs | 421 | ✅ 2/f: הַשָּׁמַיִם/הָאָרֶץ (*hasamájim*/*haárec*) merizmus, 180 közös igehely — túl gyakori, nem rejtett minta | nem releváns | megerősítve |
+| הָאָרֶץ (*haárec*, H0776) | ✅ | nincs | 2504 | l. fenti sor (2/f) | nem releváns | megerősítve |
 
 **NT-idézetek LXX-alapú lexikai ellenőrzése (kiegészítő, verse-szintű axis, nem kulcsszó-szintű):**
 
@@ -188,4 +190,6 @@ Ha a vers mindennek a kezdetéről szól (lásd ⚠️ 1 és 2), akkor a „kezd
 | Kol 1:16 | ἀρχή (G0746) | igen | **NEM** (3. jelentés ott) | ⚠️ hamis pozitív, dokumentálva |
 | Zsid 11:3 | — | — | — | nincs releváns közös szó (csak generikus θεός) |
 
-**Amit ez a módszer NEM tett meg** (átláthatóság kedvéért): nem futott le formális "13-as kör" szűrés (ez a tanulmány nem tagja annak a listának); a motívumnapló (`PaRDeS_motivumok.md`) ÉRINTETLEN maradt — az ἀρχή-lelet oda még nem került be, ez külön, még hátralévő lépés.
+**Amit ez a módszer NEM tett meg** (átláthatóság kedvéért): nem futott le formális "13-as kör" szűrés (ez a tanulmány nem tagja annak a listának). Az ἀρχή-lelet (*arché*) azóta a motívumnaplóban (`PaRDeS_motivumok.md`) is szerepel.
+
+【NAPLO, F75 TM6: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H8064 | n=395 | ts=2026-12-23T21:36Z (421 szó)】

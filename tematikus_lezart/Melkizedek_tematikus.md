@@ -10,6 +10,8 @@ A motívum azt a lexikai azonosságot követi, amelyet a BDB H3548 (*kohén*) "p
 
 ## Tematikus PaRDeS-tanulmány (`4_PaRDeS_tematikus_sablon.md` v12 szerint)
 
+*v3 — 2026-12-23 (F75 TM6: a krisztofánia-olvasat képviselője Derek Prince helyett három korai újkori magyarázó, másodlagos forrással; a módszertani részből kikerült a Kenneth Copelandra mutató pont. A motívum határa, az 1. pont táblázata és a két nyelvtani érv nem változott.)*
+
 *v2 — 2026.09.08 — a v1 (2026.08.22) kiegészítése két új lelettel
 (2Móz 19:6, Zak 6:13/BDB H3548 "priest-king" ["pap-király"] kategorizálás) és a
 kötelező "3. A PaRDeS keretrendszer" szakasz teljes átdolgozásával, a
@@ -48,7 +50,6 @@ Az 1. pont friss keresése előtt végignézve a kötelező forrásokat:
 - **`PaRDeS_motivumok.md`** — a motívum meglévő bejegyzése (l. 1. pont).
 - **`genezis/1Moz_14_bovitett.md` 4. pontja** — három 🔗-blokk: Zsolt 76:3 (Sálem-azonosítás, Peshat), Zsolt 110:4 (már ismert), Zsid 7:2 (tized, Drash). **Zsolt 76:3 eddig hiányzott a tematikus táblázatból** — most pótolva.
 - **`genezis/1Moz_14_bovitett.md` 7. pontja (Lexikai audit napló)** — a קֹנֵה (H7069, 1Móz 14:19) szót ott a bővített tanulmány már tárgyalja: a gyök elsődleges jelentése "venni/birtokolni", de a Károli "teremtőjétől" fordítást választja — a bővített tanulmány szerint ez tudatos kettősség (nem fordítási pontatlanság): a szó egyszerre hordozza a "birtokosa" és az "alkotója" jelentést, és Ábrám a 22. versben pont ezt a kettősséget használja ki, amikor a kánaáni "Felséges Isten" címet minden átmenet nélkül JHVH-ra vonatkoztatja. Ez pontosítja (nem cáfolja) a lenti ⚡ mellőzési döntést a jelen studyban: a szó nem "kiaknázatlan", csak a *jelen, Melkizedek-motívum* szempontjából nem hordoz önálló többletet.
-- **Named teacher, más igehelyre, ezért a jelen motívum szempontjából nem releváns:** a bővített tanulmány szerint **Kenneth Copeland** (kcm.org, *"70 Scriptures That Prove God Is Your Source"*) az 1Móz 14:22-23-at (Ábrám esküje Sodoma királyának) tárgyalja "forrás-reveláció" témában — ez a fejezet egy másik jelenete (nem Melkizedek papsága/tizede), ezért a jelen motívum 5. pontjába nem kerül be.
 - **"Nyitva maradó szál" jelzés:** nincs a bővített tanulmányban.
 - **Kockázat-szűrő riport:** friss verzió nem található a repóban erre a motívumra.
 <!-- RÉS-VÉGE: modszertan -->
@@ -154,7 +155,7 @@ Nincs kiegészítő szótári adat.
 
 ⚠️ **Vitatott pontok**
 
-**(a) Melkizedek kiléte** — krisztofánia (Krisztus pre-inkarnációs megjelenése, a Zsid 7:3-at szó szerint véve — **Derek Prince** és a hagyományos pünkösdi/karizmatikus olvasat) vs. irodalmi-retorikai olvasat (a Zsid 7:3 a Genezis hallgatásából épített *argumentum e silentio*, nem metafizikai állítás egy konkrét történelmi király-papról — **Gordon Wenham, Kenneth Mathews, Victor Hamilton**). A rabbinikus hagyomány (Rási, *Nedárim* 32b) egy harmadik utat követ: Melkizedeket **Sémmel**, Noé fiával azonosítja, elkerülve egy azonosítatlan pogány pap teológiai problémáját.
+**(a) Melkizedek kiléte** — krisztofánia (Krisztus pre-inkarnációs megjelenése, a Zsid 7:3-at szó szerint véve — **Molinaeus, Cunaeus, Hottinger**, a Meyer-féle kommentár közlése szerint; másodlagos forrás: [a Zsid 7:3 magyarázatai](https://biblehub.com/commentaries/hebrews/7-3.htm)) vs. irodalmi-retorikai olvasat (a Zsid 7:3 a Genezis hallgatásából épített *argumentum e silentio*, nem metafizikai állítás egy konkrét történelmi király-papról — **Gordon Wenham, Kenneth Mathews, Victor Hamilton**). A rabbinikus hagyomány (Rási, *Nedárim* 32b) egy harmadik utat követ: Melkizedeket **Sémmel**, Noé fiával azonosítja, elkerülve egy azonosítatlan pogány pap teológiai problémáját.
 
 **Két konkrét nyelvtani érv, mindkét fél számára — a Zsid 7:3 és 7:8 szó szerinti elemzéséből:**
 

@@ -1,5 +1,7 @@
 # 1 Thessz 5:23 — Bővített PaRDeS tanulmány
 
+*v3 — 2026-12-23 (F75, TM6. menet: egy szerkesztőhöz szóló tagmondat törölve; négyjegyű Strong-szám)*
+
 *v2 — 2026-12-23 (F75, TM5.2: az „Alkalmazás és tanítványság” rész kivéve; a Drash vitatott pontjában a trichotomista oldal megnevezett képviselői cserélve)*
 *v1 — 2026.07.28*
 
@@ -35,7 +37,7 @@
 | Görög szó | Kiejtés | Strong-szám | Jelentés |
 |---|---|---|---|
 | Θεὸς | *theosz* | G2316 | Isten |
-| ἁγιάσαι | *hagiaszai* | G37 | megszentelni |
+| ἁγιάσαι | *hagiaszai* | G0037 | megszentelni |
 | ὁλοτελεῖς | *holoteleisz* | G3651 | teljesen, egészen |
 | πνεῦμα | *pneuma* | G4151 | szellem |
 | ψυχὴ | *pszükhé* | G5590 | lélek |
@@ -91,7 +93,7 @@ Isten megszentelő munkája átfogja az ember teljes valóját — a **test** (*
 > *"...élesebb minden kétélű fegyvernél, és elhat a szívnek és léleknek, az ízeknek és a velőknek megoszlásáig..."* **(kulcsszó: lélek — görögül *pszükhé*)**
 > A **lélek és szellem** megkülönböztetése itt is megjelenik.
 
-*Ez a kapcsolat (πνεῦμα/ψυχή Zsid 4:12-nél és 1Thessz 5:23-nál) érdemes lenne egy önálló összevetésre — szólj, ha szeretnéd.*
+*Ez a kapcsolat (πνεῦμα/ψυχή Zsid 4:12-nél és 1Thessz 5:23-nál) érdemes lenne egy önálló összevetésre.*
 
 **Drash** — [a megszentelődés Isten kezdeményezésű]
 

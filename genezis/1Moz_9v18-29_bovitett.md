@@ -1,5 +1,7 @@
 # 1Móz 9:18-29 — bővített PaRDeS tanulmány
 
+*v4 — 2026-12-23 (F75, TM6. menet: új vitatott pont a 9:27 „lakozzék” igéjének alanyáról, megnevezett képviselőkkel, a Sod nem változott; a 9:26-27 és az Ef 2:13 idézete a Károli szövege szerint; két angol szó magyarul; a H0376 és a H1540 száma; a motívumnaplóra váró, elavult részek törölve; négyjegyű Strong-számok; az előfordulás-oszlop neve kimondja, hogy szót számol)*
+
 *v3 — 2026-12-23 (F75, 13. menet: a Sod forrás nélküli „sok értelmező
 szerint” állítása és a párja a 4. szakaszban kikerült; Jáfet sátorban
 lakásának olvasata és az Ef 2:13 feltételes alakot és levezetést kapott;
@@ -47,11 +49,11 @@ A szakasz szerkezete: (a) Noé fiainak bemutatása, előretekintés a népek sz�
 
 | Vers | Héber szó | Kiejtés | Strong | Szó szerinti jelentés |
 |---|---|---|---|---|
-| 20 | אִישׁ הָאֲדָמָה | *is há'adámá* | H376+H127 | "a föld embere" |
+| 20 | אִישׁ הָאֲדָמָה | *is há'adámá* | H0376+H0127 | "a föld embere" |
 | 21 | וַיִּתְגַּל | *vajjitgál* | H1540 (Hitpael) | "és fedetlenné vált" |
 | 22 | עֶרְוָה | *ervá* | H6172 | szemérem, mezítelenség |
-| 25 | אָרוּר | *árúr* | H779 | átkozott |
-| 26 | אֱלֹהֵי שֵׁם | *Elohé Shém* | H430+H8035 | "Sém Istene" |
+| 25 | אָרוּר | *árúr* | H0779 | átkozott |
+| 26 | אֱלֹהֵי שֵׁם | *Elohé Shém* | H0430+H8035 | "Sém Istene" |
 | 27 | יַפְתְּ | *jaft* | H6601 | "kiterjeszti" (névjáték יֶפֶת-tel) |
 
 ### Vers szerinti szöveg (eredeti / szó szerinti tükörfordítás / Károli)
@@ -74,7 +76,7 @@ A szakasz szerkezete: (a) Noé fiainak bemutatása, előretekintés a népek sz�
 **24-27. v.**
 - Héber: וַיִּיקֶץ נֹחַ מִיֵּינוֹ וַיֵּדַע אֵת אֲשֶׁר־עָשָׂה־לוֹ בְּנוֹ הַקָּטָן וַיֹּאמֶר אָרוּר כְּנָעַן עֶבֶד עֲבָדִים יִהְיֶה לְאֶחָיו וַיֹּאמֶר בָּרוּךְ יְהוָה אֱלֹהֵי שֵׁם וִיהִי כְנַעַן עֶבֶד לָמוֹ יַפְתְּ אֱלֹהִים לְיֶפֶת וְיִשְׁכֹּן בְּאָהֳלֵי־שֵׁם וִיהִי כְנַעַן עֶבֶד לָמוֹ
 - Tükörfordítás: "És felébredt Noé borából, és megtudta, amit vele kisebbik fia cselekedett. És mondta: Átkozott Kánaán! Szolgák szolgája legyen testvéreinek. És mondta: Áldott az ÚR, Sém Istene, és legyen Kánaán szolgájuk. Terjessze ki Isten Jáfetet, és lakozzék Sém sátraiban, és legyen Kánaán szolgájuk."
-- Károli: „Hogy felserkene Noé mámorából, és megtudá amit vele az ő kisebbik fia cselekedett vala, Monda: Átkozott Kanaán! Szolgák szolgája legyen atyjafiai közt. Azután monda: Áldott az Úr, Sém Istene, néki légyen szolgája Kanaán! Terjessze ki Isten Jáfetet, lakozzék Sémnek sátraiban; légyen néki szolgája a Kanaán!"
+- Károli: „Hogy felserkene Noé mámorából, és megtudá amit vele az ő kisebbik fia cselekedett vala, Monda: Átkozott Kanaán! Szolgák szolgája legyen atyjafiai közt. Azután monda: Áldott az Úr, Sémnek Istene, néki légyen szolgája Kanaán! Terjeszsze ki Isten Jáfetet, lakozzék Sémnek sátraiban; légyen néki szolgája a Kanaán!"
 
 **28-29. v.**
 - Héber: וַיְחִי־נֹחַ אַחַר הַמַּבּוּל שְׁלֹשׁ מֵאוֹת שָׁנָה וַחֲמִשִּׁים שָׁנָה וַיִּהְיוּ כָּל־יְמֵי־נֹחַ תְּשַׁע מֵאוֹת שָׁנָה וַחֲמִשִּׁים שָׁנָה וַיָּמֹת
@@ -109,9 +111,11 @@ Sém és Jáfet magatartása (aktív tisztelet, a szégyen elkerülése) élesen
 
 **A Kánaán-átok történelmi félreértelmezése és visszaélése** — ez az egyik legsúlyosabban félreértelmezett bibliai szakasz a történelemben. A 17-19. századi rabszolgatartó ideológia (különösen az amerikai és dél-afrikai kontextusban) ezt a szöveget használta fel a fekete-afrikai népek rabszolgasorba vetésének állítólagos "isteni igazolására", Khámot fajelméleti alapon a fekete-afrikai népek ősatyjaként azonosítva. **Ez az olvasat exegetikailag és történelmileg megalapozatlan**: a szöveg maga Kánaánt (nem Khámot) nevezi meg, és Kánaán leszármazottai a Szentírásban következetesen a Levante térségének népeivel azonosíthatók (10:15-19: hettiták, jebuzeusok, emoreusok stb.), nem szubszaharai-afrikai népekkel. David M. Goldenberg (*The Curse of Ham: Race and Slavery in Early Judaism, Christianity, and Islam*, 2003) részletesen dokumentálja, hogy ez az azonosítás jóval későbbi, ideológiailag motivált konstrukció, nem a szöveg tartalma vagy az ókori zsidó-keresztény értelmezési hagyomány eredeti olvasata.
 
-**Miért Kánaán kap átkot, és nem közvetlenül Khám?** — ezen belül is genuinely nyitott exegetikai kérdés, függetlenül a fenti félreértelmezéstől: (a) Gordon Wenham és Victor Hamilton szerint az ókori közel-keleti gondolkodásban egy fiú sorsa hordozhatja apja tettének következményét (családi-nemzetségi felelősség elve), és a szöveg funkciója elsősorban etiológiai — magyarázatot ad arra, miért van Izráelnek felhatalmazása Kánaán földjének elfoglalására a honfoglaláskor; ez tehát elsődlegesen földrajzi-politikai, nem faji kérdés; (b) a korai rabbinikus hagyomány (lásd 5) felveti, hogy maga Kánaán volt a tényleges elkövető vagy társtettes.
+**Miért Kánaán kap átkot, és nem közvetlenül Khám?** — ezen belül is valóban nyitott exegetikai kérdés, függetlenül a fenti félreértelmezéstől: (a) Gordon Wenham és Victor Hamilton szerint az ókori közel-keleti gondolkodásban egy fiú sorsa hordozhatja apja tettének következményét (családi-nemzetségi felelősség elve), és a szöveg funkciója elsősorban etiológiai — magyarázatot ad arra, miért van Izráelnek felhatalmazása Kánaán földjének elfoglalására a honfoglaláskor; ez tehát elsődlegesen földrajzi-politikai, nem faji kérdés; (b) a korai rabbinikus hagyomány (lásd 5) felveti, hogy maga Kánaán volt a tényleges elkövető vagy társtettes.
 
 **Khám vétkének pontos természete — lexikai alapú kiegészítés (ÚJ, 2026.09.04, retroaktív lexikai audit).** A fenti (5. pontban idézett) rabbinikus hagyomány mellett létezik egy modern kritikai olvasat is, amely nem hagyományra, hanem magára a szóhasználatra épít: a "látta atyja szemérmét" (עֶרְוַת אָבִיו רָאָה, 22. v.) kifejezés ugyanazt a עֶרְוָה (H6172) szót használja, amelyet 3Móz 18 és 20 rendszeresen euphemizmusként alkalmaz a nemi érintkezésre ("valakinek a szemérmét felfedni" = vele hálni). A BDB szócikk maga is **egy szemantikai mezőbe** sorolja az 1Móz 9:22-t és a 3Móz 18/20-beli euphemisztikus használatot. Erre alapozva egyes kritikai kutatók — például **Frederick W. Bassett** ("Noah's Nakedness and the Curse of Canaan: A Case of Incest?", *Vetus Testamentum* 21, 1971) — azt javasolják, hogy Khám vétke a szöveg saját szóhasználata szerint is súlyosabb lehetett puszta "látásnál", ami lexikai (nem csak rabbinikus-hagyományi) alátámasztást adna az 5. pontban idézett Bereseit Rabbá olvasatnak. **Ellenkező oldalon** áll a többségi modern kommentár-hagyomány (pl. **Gordon Wenham**, *Genesis 1-15*, WBC): a עֶרְוָה szó önmagában, kontextus nélkül nem elegendő bizonyíték az euphemisztikus olvasatra, mert a szó szó szerinti "meztelenség" jelentésben is gyakori (l. a fenti táblázat, 15+ nem-euphemisztikus előfordulás); a szöveg egyszerű elbeszélői logikája (részegség → véletlen leleplezés → tapintatlan "meglátás" és elmondás, szemben a másik két fiú tapintatos, hátrafelé menő betakarásával) önmagában is megmagyarázza az átok súlyosságát tiszteletlenségként, incesztus feltételezése nélkül.
+
+**Ki lakik Sém sátraiban (9:27)?** A héber mondat nem nevezi meg külön a „lakozzék" ige alanyát. Albert Barnes, valamint Keil és Delitzsch Jáfetre érti. Az Onkelosz-targum Istenre: az ő jelenléte lakik Sém sátraiban; John Gill szerint Rási is így olvassa (az Onkelosz- és a Rási-hely Gill közlése, másodlagos forrás). A tanulmány az első olvasatot követi. *(Forrás: a kommentárok az 1Móz 9:27-hez, biblehub.com/commentaries/genesis/9-27.htm.)*
 
 ---
 
@@ -137,11 +141,11 @@ Sém és Jáfet magatartása (aktív tisztelet, a szégyen elkerülése) élesen
 
 **Sod alatt — Jáfet sátorban lakása és a pogányok befogadása**
 
-> 🔗 **Efézus 2:13** — „Most pedig a Krisztus Jézusban ti, kik régen távol valátok, közelvalókká lettetek a Krisztus vére által."
+> 🔗 **Efézus 2:13** — „Most pedig a Krisztus Jézusban ti, kik egykor távol valátok, közelvalókká lettetek a Krisztus vére által."
 
 *Miért kapcsolódik:* **tematikus, nem lexikai kapocs** — ha Jáfet lakása Sém sátraiban a Sém Istenéhez tartozó közösségbe való befogadást jelenti (l. a Sod feltételét), akkor az Ef 2:13 ennek a krisztusi beteljesedése; irányjelölés: ⇒ beteljesedés (tipológiai, feltételes, nem a szöveg által explicit módon állított). A két verset a TSK kereszthivatkozás-gyűjtemény is összeköti, gyenge súllyal (Votes=1; `scope=range:1Móz 9:27 | forras=TSK_kereszthivatkozasok.tsv+Karoli_versmegfeleltetes.tsv (tsk_kulcs, KJV->Károli) | n=13 | ts=2026-12-23T15:21Z`).
 
-**Összegzés:** a szakasz kereszthivatkozásai egyszerre mutatnak vissza (Ádám, a bűneset mezítelensége) és előre (a pátriárkai szövetség-formula, és a Sod feltételével a pogányok befogadása) — Noé alakja a régi és az új world-order közötti átmenetet testesíti meg, saját gyarlóságával együtt.
+**Összegzés:** a szakasz kereszthivatkozásai egyszerre mutatnak vissza (Ádám, a bűneset mezítelensége) és előre (a pátriárkai szövetség-formula, és a Sod feltételével a pogányok befogadása) — Noé alakja a régi és az új világrend közötti átmenetet testesíti meg, saját gyarlóságával együtt.
 
 ---
 
@@ -173,22 +177,20 @@ Lásd a PaRDeS keretrendszer ⚠️ pontjában fent — kiemelt figyelemmel a sz
 
 *Ez a szakasz nem PaRDeS-tartalom, hanem a retroaktív 2/a-2/f technikasor átlátható dokumentálása.*
 
-| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
+| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás (szó) | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
-| אִישׁ הָאֲדָמָה (H376+H127) | ✅ | H127 ← H119 (bizonytalan, vitatott levezetés) | 1663 / 225 | nincs önálló | nem releváns | megerősítve, nincs eltérés |
-| וַיִּתְגַּל (H1540) | ✅ | nincs (primitív gyök) | 185 | nincs önálló | nem releváns | megerősítve, nincs eltérés |
+| אִישׁ הָאֲדָמָה / is há'adámá (H0376+H0127) | ✅ | H0127 ← H0119 (bizonytalan, vitatott levezetés) | 1664 / 225 | nincs önálló | nem releváns | megerősítve, nincs eltérés |
+| וַיִּתְגַּל (H1540) | ✅ | nincs (primitív gyök) | 186 | nincs önálló | nem releváns | megerősítve, nincs eltérés |
 | עֶרְוָה (H6172) | ✅ | igen → H6168 (*áráh*, "lemeztelenít") | 54 | ✅ új ⚠️ vitatott pont a "## 3." szakaszban | nem releváns | beépítve |
-| אָרוּר (H779) | ✅ | nincs (primitív gyök) | 63 | nincs önálló | nem releváns | megerősítve, nincs eltérés |
-| אֱלֹהֵי שֵׁם (H430+H8035) | ✅ | nincs | 2603 / 17 | nincs önálló | nem releváns | megerősítve, nincs eltérés |
-| יַפְתְּ (H6601) | ✅ | nincs (primitív gyök) | 28 | ✅ BDB alátámasztja a "kiterjeszt/nagy örökséget ad" jelentést (Hiphil, Gen 9:27) — pontos egyezés | nem releváns | megerősítve |
-
-**Amit ez a módszer NEM tett meg:** a motívumnapló (`PaRDeS_motivumok.md`) érintetlen maradt, ez külön, hátralévő lépés.
+| אָרוּר (H0779) | ✅ | nincs (primitív gyök) | 63 | nincs önálló | nem releváns | megerősítve, nincs eltérés |
+| אֱלֹהֵי שֵׁם / Elohé Shém (H0430+H8035) | ✅ | nincs | 2603 / 17 | nincs önálló | nem releváns | megerősítve, nincs eltérés |
+| יַפְתְּ (H6601) | ✅ | nincs (primitív gyök) | 28 | ✅ BDB alátámasztja a "kiterjeszt/nagy örökséget ad" jelentést (Hiphil, 1Móz 9:27) — pontos egyezés | nem releváns | megerősítve |
 
 ---
 
 ## Formai önellenőrzés (elvégezve)
 - ✅ Kiejtés minden görög/héber szónál feltüntetve
-- ✅ ⚠️ pontok nevesített képviselőkkel (Wenham, Hamilton, Goldenberg), a történelmi visszaélés explicit megnevezésével és elutasításával
+- ✅ ⚠️ pontok nevesített képviselőkkel (Wenham, Hamilton, Goldenberg, Bassett, Barnes, Keil és Delitzsch, Onkelosz, Rási), a történelmi visszaélés explicit megnevezésével és elutasításával
 - ✅ Arányok: Peshat + Drash legrészletesebb, Sod tömör, Alapkérdések rövid
 - ✅ 4 formátum: inline blokkok, irányjelölés, félkövér kulcsszó, Károli-idézet, kiejtés
 - ✅ Sod fegyelem: a Jáfet/pogányok kapcsolat tipológiaiként jelölve, nem a szöveg állításaként
@@ -196,17 +198,6 @@ Lásd a PaRDeS keretrendszer ⚠️ pontjában fent — kiemelt figyelemmel a sz
 
 ---
 
-**Motívum-napló frissítésre váró elemek** (a napló tényleges frissítése megerősítésed után):
-
-*Meglévő motívum frissítése:*
-- „mezítelenség/szégyen és fedés mintázata" → **2. előfordulás** (3:7,21 ↔ 9:20-23, a naplóban előre jelzett kapcsolat beteljesült)
-
-*Új motívumok:*
-- „Kánaán-átok — Khám vétke és a leszármazott átka" ⚠️ — új, Hamartológia (kiemelt történelmi-etikai óvatossággal kezelve)
-- „Jáfet-szójáték — kiterjesztés és Sém sátrai" — új, Remez/Sod (tematikus, Ef 2:13-hoz)
-
-Szólj, ha ezeket rögzítsem a `PaRDeS_motivumok.md`-ben (v19).
-
----
-
 A Noé-*toledot* ezzel a szakasszal lezárul (6:9-9:29) — a következő logikai egység az 1Móz 10 (népek táblázata) lenne.
+
+【NAPLO, F75 TM6: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H0376 | n=1431 | ts=2026-12-23T21:37Z (1664 szó); scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1540 | n=167 | ts=2026-12-23T21:37Z (186 szó); scope=range:1Móz 9:26 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv+Karoli_KH_MEK.tsv(MEK 00161)+Karoli_KH_javitott.tsv | n=0 | ts=2026-12-23T21:37Z; scope=range:1Móz 9:27 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv+Karoli_KH_MEK.tsv(MEK 00161)+Karoli_KH_javitott.tsv | n=0 | ts=2026-12-23T21:37Z; scope=range:Ef 2:13 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv+Karoli_KH_MEK.tsv(MEK 00161)+Karoli_KH_javitott.tsv | n=1 | ts=2026-12-23T21:37Z】

@@ -1,5 +1,7 @@
 # 1Móz 6:9-22 — bővített PaRDeS tanulmány
 
+*v4 — 2026-12-23 (F75, TM6. menet: a 6:17 idézete a Károli szövege szerint; a H1980 és a H1285 száma; a motívumnaplóra váró, elavult rész törölve; az előfordulás-oszlop neve kimondja, hogy szót számol)*
+
 *v3 — 2026-12-23 (F75, 5. menet: a 17. v. kulcsszava nefesh chajjá [H5315+H2416]
 helyett rúach chajjim [H7307+H2416] a kulcsszó-táblában és a 7. szakaszban, a
 két ráépülő megjegyzés ehhez igazítva; az „Alkalmazás és tanítványság" rész
@@ -105,7 +107,7 @@ A szakasz öt mozzanatra tagolódik: (a) Noé jellemzése (9-10. v.), (b) a föl
 **17. v.**
 - Héber: וַאֲנִי הִנְנִי מֵבִיא אֶת־הַמַּבּוּל מַיִם עַל־הָאָרֶץ לְשַׁחֵת כָּל־בָּשָׂר אֲשֶׁר־בּוֹ רוּחַ חַיִּים מִתַּחַת הַשָּׁמָיִם כֹּל אֲשֶׁר־בָּאָרֶץ יִגְוָע
 - Tükörfordítás: "Én pedig íme hozom az özönvizet, vizet a földre, hogy elpusztítsak minden testet, amelyben élet szelleme van az ég alatt; minden, ami a földön van, kimúlik."
-- Károli: „Én pedig ímé özönvizet hozok a földre, hogy elvesszek minden testet, amelyben élő lélek van az ég alatt; valami a földön van, elvész."
+- Károli: „Én pedig ímé özönvizet hozok a földre, hogy elveszessek minden testet, amelyben élő lélek van az ég alatt; valami a földön van, elvész."
 
 **18. v.**
 - Héber: וַהֲקִמֹתִי אֶת־בְּרִיתִי אִתָּךְ וּבָאתָ אֶל־הַתֵּבָה אַתָּה וּבָנֶיךָ וְאִשְׁתְּךָ וּנְשֵׁי־בָנֶיךָ אִתָּךְ
@@ -224,18 +226,18 @@ Lásd a PaRDeS keretrendszer ⚠️ pontjában fent (gófer-fa azonosítása; El
 
 A 2/a-2/e technikasor lefutott a study mind a 10 kulcsszó-sorára. 2026.09.05-i retroaktív ellenőrzés (3/b terv) lezárta a korábban dokumentálatlan שָׁחַת, תֵּבָה, עֲצֵי־גֹפֶר Origin-lánc-lépéseit.
 
-| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
+| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás (szó) | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
 | צַדִּיק / tzaddik (H6662) | ✅ | ← "igazságosnak lenni" triviális | 206 | nincs önálló | nem releváns | megerősítve |
 | תָּמִים / tamim (H8549) | ✅ | ← "befejezni/teljesnek lenni" triviális | 91 | ✅ már beépítve: *hithalech*+*tamim* szópár ↔ 1Móz 17:1 (Ábrahám) | nem releváns | beépítve |
-| הִתְהַלֵּךְ / hithalech (H1980) | ✅ | ← "menni" triviális | 1548 | ✅ már beépítve: 5:24 Énokh-visszhang (küszöb-figyelés lezárva) | nem releváns | beépítve |
+| הִתְהַלֵּךְ / hithalech (H1980) | ✅ | ← "menni" triviális | 1549 | ✅ már beépítve: 5:24 Énokh-visszhang (küszöb-figyelés lezárva) | nem releváns | beépítve |
 | חָמָס / chamász (H2555) | ✅ | ← "megsérteni" triviális | 60 | nincs önálló | nem releváns | megerősítve |
 | שָׁחַת / sáchat (H7843) | ✅ | nincs (primitív gyök) | 146 | nincs önálló | nem releváns | megerősítve |
 | תֵּבָה / tevá (H8392) | ✅ | "perhaps of foreign derivation" — nincs héber gyök | 28 | ✅ már beépítve: 2Móz 2:3 (Mózes-kosár), egyetlen másik előfordulás (l. Remez, motívum-javaslat is) | nem releváns | beépítve |
 | עֲצֵי־גֹפֶר / atzé-gófer (H1613) | ✅ | "from an unused root" — hapax legomenon, már jelezve a study saját táblázatában | 1 | nincs önálló | nem releváns | megerősítve |
 | מַבּוּל / mabbúl (H3999) | ✅ | ← יבל BDB "derivation dubious... but improbable" | 13 | nincs önálló | nem releváns | elutasítva |
 | רוּחַ חַיִּים / rúach chajjim (H7307+H2416) | ✅ (H7307 1.e: „breath of life", 1Móz 6:17; 7:15) | ← H7306 "szagolni", H2416 ← H2421 "élni", mindkettő triviális | 378 / 498 | 7:15 azonos kifejezés, 7:22 bővített alak (l. `1Moz_7v1-24`) | nem releváns | megerősítve |
-| בְּרִית / brít (H1285) | ✅ | ← "vágás értelmében" — BDB nem ad etimológiát, elutasítva (ua. mint `1Moz_15`, `1Moz_9v1-17`, `1Moz_4v1-24`) | 283 | nincs önálló | nem releváns | elutasítva |
+| בְּרִית / brít (H1285) | ✅ | ← "vágás értelmében" — BDB nem ad etimológiát, elutasítva (ua. mint `1Moz_15`, `1Moz_9v1-17`, `1Moz_4v1-24`) | 284 | nincs önálló | nem releváns | elutasítva |
 
 **A 17. v. sorának lekérdezései (2026-12-23):**
 - `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H7307 | n=348 | ts=2026-12-23T15:20Z` (348 vers, 378 szó)
@@ -254,13 +256,4 @@ A 2/a-2/e technikasor lefutott a study mind a 10 kulcsszó-sorára. 2026.09.05-i
 - ✅ Sod fegyelem: a *tevá*-párhuzam és az 1Pét 3:20-21 kapcsolat a szövegből és az Újszövetség saját értelmezéséből levezetett, nem önkényes
 - ✅ Fordítási szabály: Károli teljes idézetekhez
 
----
-
-**Motívum-napló frissítésre váró elemek** (a napló tényleges frissítése megerősítésed után):
-- „Istennel járás (hithalech) és elragadtatás — Énokh" → **2. előfordulásra nő** (Noé megerősíti), a naplóban jelzett küszöb-figyelés lezárva
-- „bűn következményeinek gyűrűzése" ⭐ → **4. előfordulás/megerősítés**: a *chamász* (erőszak) mint a 6:1-8-ban már jelzett folytatás konkrét beteljesülése
-- „tamim/hithalech szópár — Noé és Ábrahám" — új motívum (6:9 ↔ 17:1)
-- „*tevá* — bárka/menedék-edény mint ismétlődő szó" — új motívum (6:14 ↔ 2Móz 2:3)
-- „*brít* — a szövetség első előfordulása" — új, alapvető motívum (6:18 ↔ 17:2 és tovább)
-
-Szólj, ha ezeket rögzítsem a `PaRDeS_motivumok.md`-ben (v15).
+【NAPLO, F75 TM6: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1980 | n=1349 | ts=2026-12-23T21:36Z (1549 szó); scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1285 | n=264 | ts=2026-12-23T21:36Z (284 szó); scope=range:1Móz 6:17 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv+Karoli_KH_MEK.tsv(MEK 00161)+Karoli_KH_javitott.tsv | n=0 | ts=2026-12-23T21:37Z】

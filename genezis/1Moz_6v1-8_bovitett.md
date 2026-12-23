@@ -1,5 +1,7 @@
 # 1Móz 6:1-8 — bővített PaRDeS tanulmány
 
+*v4 — 2026-12-23 (F75, TM6. menet: a motívumnaplóra váró, elavult rész és egy szerkesztőhöz szóló tagmondat törölve; négyjegyű Strong-számok; az előfordulás-oszlop neve kimondja, hogy szót számol)*
+
 *v3 — 2026-12-23 (F75, 16. menet: a 3. szakaszban a 6:3 *yadon* igéjének
 mindkét olvasata és a 120 év élettartam-olvasata megnevezett képviselőt
 kapott, a képviselő nélküli gyökmagyarázat és a „többségi vélemény”
@@ -50,8 +52,8 @@ Elbeszélő próza, amely az 5. fejezet genealógiai listáját (*toledot*-szerk
 
 | Vers | Héber szó | Kiejtés | Strong | Szó szerinti jelentés |
 |---|---|---|---|---|
-| 2 | בְּנֵי־הָאֱלֹהִים | *bené ha'Elohim* | H1121+H430 | "Isten(ség) fiai" |
-| 2 | בְּנוֹת הָאָדָם | *benot ha'adam* | H1323+H120 | "az ember lányai" |
+| 2 | בְּנֵי־הָאֱלֹהִים | *bené ha'Elohim* | H1121+H0430 | "Isten(ség) fiai" |
+| 2 | בְּנוֹת הָאָדָם | *benot ha'adam* | H1323+H0120 | "az ember lányai" |
 | 3 | רוּחַ | *ruach* | H7307 | szellem/lehelet |
 | 3 | בָּשָׂר | *basar* | H1320 | hús, test |
 | 4 | נְפִלִים | *Nefilim* | H5303 | "elesettek/óriások" (bizonytalan etimológia) |
@@ -169,7 +171,7 @@ A Peshat/Remez rétegekből ténylegesen levezethető mélység: Isten "bánkód
 
 > 🔗 **Júdás levele 1:6** — „És az angyalokat is, a kik nem tartották meg fejedelemségöket, hanem elhagyták az ő lakóhelyöket, a nagy nap ítéletére örök bilincseken, sötétségben tartotta."
 
-*Miért kapcsolódik:* Júdás (és párhuzamosan 2Pét 2:4) explicit módon "lakóhelyüket elhagyó" angyalokról beszél ítélet előzményeként — a legtöbb kommentátor (lásd fent) ezt a 6:1-4 eseményére vonatkoztatja, így ez a legerősebb újszövetségi támpont az angyali olvasat mellett, bár maga a vita ettől nem dől el egyértelműen (lásd ⚠️ fent). Ez a kapcsolat kivételesen gazdag és vitatott is egyben — *érdemes lenne egy önálló mélyelemzésre (1Móz 6:1-4 ↔ Júd 1:6, ill. 2Pét 2:4-5) — szólj, ha szeretnéd.*
+*Miért kapcsolódik:* Júdás (és párhuzamosan 2Pét 2:4) explicit módon "lakóhelyüket elhagyó" angyalokról beszél ítélet előzményeként — a legtöbb kommentátor (lásd fent) ezt a 6:1-4 eseményére vonatkoztatja, így ez a legerősebb újszövetségi támpont az angyali olvasat mellett, bár maga a vita ettől nem dől el egyértelműen (lásd ⚠️ fent). Ez a kapcsolat kivételesen gazdag és vitatott is egyben — *érdemes lenne egy önálló mélyelemzésre (1Móz 6:1-4 ↔ Júd 1:6, ill. 2Pét 2:4-5).*
 
 **Összegzés:** a szakasz kereszthivatkozásai egy koherens ívet rajzolnak ki: a teremtéskor gondosan "formált" ember szíve önmaga ellen fordítja ezt a "formálást"; Isten a bűn saját maga által kimondott fájdalmát hordozza tovább; és mégis, a mélypontban egyetlen ember kegyelmet talál — ez a minta a teljes Szentírás kegyelem-ívének (Ef 2:8) ószövetségi gyökere.
 
@@ -218,10 +220,10 @@ Lásd a PaRDeS keretrendszer ⚠️ pontjában fent — három önálló vitatot
 
 A 2/a-2/e technikasor lefutott a study mind a 11 kulcsszó-sorára. 2026.09.05-i retroaktív ellenőrzés (3/b terv) lezárta a נִחַם, עָצַב, מָחָה kulcsszavak korábban dokumentálatlan Origin-lánc-lépését — mindhárom primitív gyök, nincs továbbvezethető lánc.
 
-| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
+| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás (szó) | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
 | בְּנֵי־הָאֱלֹהִים / bené ha'Elohim (H1121+H0430) | ✅ | H1121←H1129 "építeni" triviális; H0430 korábbi studyban (1v1) lezárva | 4943 / 2603 | nincs önálló | nem releváns | megerősítve |
-| בְּנוֹת הָאָדָם (H1323+H120) | ✅ | H1323←H1129 triviális; H120←H119 (adam/adamah, korábban lezárva) | 588 / 551 | nincs önálló | nem releváns | megerősítve |
+| בְּנוֹת הָאָדָם / benot ha'adam (H1323+H0120) | ✅ | H1323←H1129 triviális; H0120←H0119 (adam/adamah, korábban lezárva) | 588 / 551 | nincs önálló | nem releváns | megerősítve |
 | רוּחַ / ruach (H7307) | ✅ | ← H7306 "szagolni" triviális | 378 | nincs önálló | nem releváns | megerősítve |
 | בָּשָׂר / basar (H1320) | ✅ | ← H1319 "hírt hozni" triviális | 270 | nincs önálló | nem releváns | megerősítve |
 | נְפִלִים / Nefilim (H5303) | ✅ BDB: "etymology dubious... all very precarious" | nincs megbízható lánc — BDB explicit megerősíti a bizonytalanságot | 3 | nincs önálló | nem releváns | megerősítve, study saját jelzése pontos |
@@ -238,14 +240,3 @@ A 2/a-2/e technikasor lefutott a study mind a 11 kulcsszó-sorára. 2026.09.05-i
 - `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H7307 | n=348 | ts=2026-12-23T17:06Z` (348 igehely, 378 szó-előfordulás)
 
 **Forrás-hivatkozási fegyelem:** `Strong_szotar.tsv`, `BDB_teljes_unabridged.tsv`, `TAHOT_kivonat.tsv`.
-
----
-
-**Motívum-napló frissítésre váró elemek** (a napló tényleges frissítése megerősítésed után):
-- „bűn következményeinek gyűrűzése" — 3. előfordulás (immár egyetemes, "kol basar" szintű) → **eléri a ⭐ küszöböt**
-- „jetzer — a szív romlott hajlama" — új motívum, rokon a por/formáltatás gyökkel (יצ״ר), de új szemantikai mezőben
-- „Isten fájdalma (עצ״ב) — a kimondott átok visszhangja Istenben" — új Sod-motívum, 3:16-17 ↔ 6:6
-- „chen — az első kegyelem-előfordulás" — új Szoteriológia-motívum, előremutat Ef 2:8-ra
-- „Isten fiai — angyali/Séthita vita" — új ⚠️ motívum, kapcsolódik Júd 1:6, 2Pét 2:4-5-höz
-
-Szólj, ha ezeket rögzítsem a `PaRDeS_motivumok.md`-ben, vagy ha előbb finomítanál valamit a tanulmányon.
