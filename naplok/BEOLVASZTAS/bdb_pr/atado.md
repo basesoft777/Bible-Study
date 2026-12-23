@@ -19,6 +19,24 @@
 ## Hátra, sorrendben
 1. A még futó ellenőrzések eredménye. 2. H7121: igazolt-e a „(” (ha igen, a rendes úton írandó, új listával; ha nem, a teszt egyetlen, szöveghez kötött nyitott tétele, a H1962 mintájára; ez új engedély, a kapitányé). 3. `KEZI_FAJTAK` átnevezése a kapuban (pl. `HELYET_IGAZOLO`); a hash változik, a KI23.4 gazdája erre épít: jelezni. A gyűjtőág új fejét is behozni, ha változott. 4. H8415|5 ok_id-je ma `L12-BETUCSERE`, nem illik; javaslat új okra: `BDB-IRASJEL-MARADEK`. 5. Jelentés: `naplok/F241_KI23_9_jelentes.md`, első tartalmi sora „**Hibajavítás (ok):** N; folt (kézi sor/kivétel): M”, M ≥ 260; `leletek.md` végleges táblázata; SEMA 2.31 és a hibaokok számai újramérve; HEBER-SORREND-MAGYAR-ATRENDEZ 0 → 29 (tételes ítélet kell). 6. A törölt tesztek 12 nyitott tétele (`naplok/F241_KI23_9_torolt_tesztek.md`). 7. SEMA 2.30–2.31: „TÖRLÉS-SZÁNDÉKOS:” (E5). 8. Opus-kör (`fuggetlen-ellenor`, `model: opus`), egyszer; külön kérdései: nyit-e kiskaput az engedélylista; a `hely_ellenorzes` igaz-e; a tiltólistáról levett sorokhoz pontosan egy engedélysor tartozik-e; törölt tesztek lefedettsége; csendes nulla. 9. Gyors kapu (háttérben, kb. 15 perc). Várt bukás csak: E56 F1 és a `teszt_tervor` index-bukása; minden más megállít. 10. Push, draft PR a `claude/f241-egyadat-gyujto` ágra, „[ELLENŐRZŐ]” előtaggal; KÉSZ.
 
+## Kiegészítés (2026-12-23, a kapitány kérésére)
+- **A négy feltétel a beíráskor:** kapu 0 bukó sor, tiltólistás találat 0, listán kívüli változás 0 (angol, magyar), `ellenoriz.py` 0 SÉRTÉS; a behozás után az utómérés és az `ellenoriz.py` ismét zöld.
+- **További záró eredmények:** `teszt_szotari_gerinc`, `teszt_ellenoriz_13`, `teszt_hu_illeszt` zöld. A `teszt_azonossag_egyseg` 0 mp alatt, kiírás nélkül adott 0-s kódot: NEM számít zöldnek, `python3 -m unittest -v`-vel újra kell futtatni.
+- **Futó folyamatok az átadáskor (a mieink, `xargs … zaro/fut.sh`):** minőségőr, `teszt_folt_kapu`, `teszt_beolvaszto`; csak naplót írnak a `/tmp/claude-1001/zaro/` alá. Más folyamat, alágens nem fut.
+- **Név szerint nyitott helyek** (mind ebben a mappában): `nyitott_cserek.tsv` (a fő lista), `nyitott_kieg.tsv` (a mérésben talált helyek), `m1_hivatkozasok.tsv` (`elveszett`: 8), `javitotabla_besorolas.tsv` (`nyitott`: 285), `vak/konyvszam_itelet.tsv` (23 „egyik sem”), `nyitott_kotesek.tsv`; a tiltólistáról levett sorok: `listak/tilto_lekerult.tsv`.
+- **Opus-kör, külön kérdések:** (1) az engedélylista öt fajtája és a négysoros `EGYTANUS` lista nyit-e általános kiskaput; (2) a 83 engedélysor `hely_ellenorzes` mezője igaz-e; (3) a levett tiltósorokhoz pontosan egy, azonos kulcsú engedélysor tartozik-e; (4) a `nyitott_kieg.tsv` romlásai a D76-ból jönnek-e; (5) a mérő gyorsítása (`eszkozok/azonossag/naplo.py`); (6) a törölt tesztek lefedettsége és a csendes nullák.
+- **Parancsok** (a munkafa gyökerében; `export PARDES_TANU_BDB=$HOME/tanu_archivum/pardes_tanu/bdb/api`):
+```
+python3 eszkozok/beolvaszto/beolvaszt.py utomeres naplok/BEOLVASZTAS/bdb_pr/naplo.tsv
+python3 eszkozok/beolvaszto/beolvaszt.py lenyomat naplok/BEOLVASZTAS/bdb_pr/naplo.tsv   # a napló vagy a listák változása után az atemelt_naplok.tsv-be
+python3 eszkozok/ellenoriz.py; python3 eszkozok/folt_kapu.py; python3 eszkozok/teszt_bdb_egyreteg.py
+python3 eszkozok/minoseg/minoseg.py ellenoriz --lanc bdb_pr
+python3 archivum/bdb_egyreteg/jelolt_eloallit.py --repo $PWD
+python3 eszkozok/push_elott.py
+```
+- **Szövegváltozásnál** (pl. H7121) a `veglegesit.py beir` a `49b52832d` tábláit várja, a beírt állapotra már nem fut: a változás a rendes beolvasztón vagy új kiindulással megy, utána `hu_illeszt.py`, `bdb_vers_jelentes.py`, `javitotabla.py --ir`, lenyomat.
+- **Amit csak a munka közben tanultunk:** a `naplo.tsv` futásonként más bájtú (időbélyeg), a lenyomat mindig az utolsó naplóból való; a `veglegesit.py` a `~/wt-ki23-9-atemelt` és `~/wt-ki23-9-kapu` munkafát is olvassa; a minőségőr M4-mintája minden adatváltozás után újrasorsolódik; a teljes négy szám futása kb. 41 perc.
+
 ## A jelentésbe
 - **Vak minta** (friss Opus-ítélők): párba átvitt hivatkozás 60/60, harmadik alak 50/50, könyvnév- és számcsere, alef 45/45, két könyvnév 19/19, „[…]” 59/60, kettőzött könyvnév 12-ből 10 (egyenként ítélve); a két hibás (H8581, H5782) nem íródott be. A 32 megváltozott „[…] ()”: 18 jó, 5 pontatlan helyű, 9 nem igazolt. A 97 cáfolt könyv- és versszám-javítósor: 72 nyers jó, 23 egyik sem, 2 mindkettő, 0 javított jó.
 - **Javítótábla:** 1118 sorból 575 benne, 258 visszakerült (713 → 972), 285 nyitott; valódi visszaeső 0. A H8415|5 sora rövidítve. Ma és utána: `lap_ma_es_utana.tsv` (20 369 hely; 146 címkézetlenből mind naplózott, egy csak kódolásban tér el).
