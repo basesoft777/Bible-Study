@@ -299,9 +299,11 @@ def t4_mar_kezelt(jegy, prof, sorok, tarolt):
 
 def t6_azonos(jegy, prof, sorok, tarolt):
     """A javítás előtti értékkel azonos javaslat nem hiba és nem bevitt."""
-    rossz = [r for r in tarolt if r['osztaly'] in ('bevitt', 'hianyzo') and r['ma'] and r['ma'] == r['helyes']]
+    t = {(r['tabla'], r['sorkulcs']): r['osztaly'] for r in tarolt}      # a tárolt cella csonkolt: a teljes érték számít
+    rossz = [s for s in sorok if s.lanc != 'karoli_lemma' and s.ma and t[(s.tabla, E.cella(s.sorkulcs()))] != 'kimaradt'
+             and E.elemzo.normalizal(s.ma) == E.elemzo.normalizal(s.helyes)]
     all_(not rossz, 'azonos: %d bevitelre való sorban ma == helyes, pl. %s' % (
-        len(rossz), [(r['strong'], r['ma']) for r in rossz[:3]]))
+        len(rossz), [(s.strong, s.ma[:40]) for s in rossz[:3]]))
     r = [x for x in tarolt if x['strong'] == 'H6994' and x['ma'] == 'Neh 7:65' and x['helyes'] == 'Neh 7:65']
     all_(r and all(x['osztaly'] == 'kimaradt' for x in r), 'azonos: H6994 Neh 7:65 nem kimaradt: %s' % r)
     r = [x for x in tarolt if x['tabla'].startswith('naplok/KULSO_CODEX_karoli_') and x['ma'] == 'hoztok']

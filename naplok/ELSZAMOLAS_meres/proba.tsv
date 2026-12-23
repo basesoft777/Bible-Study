@@ -35,3 +35,11 @@ lxxbdb_konyv	H8128	Dan Dan 3:28	Dan 3:28		hianyzo/reszben	hianyzo/nem_merheto	hi
 lxxbdb_konyv	H8581	Job Job 19:19	Job 19:19		hianyzo/reszben	hianyzo/nem_merheto	hianyzo/reszben	nem	igen	2e6ca4965 adat/bdb_forras_javitas.tsv:7206
 bdb_igehely	H5462	Préd 12:14	Préd 12:4	kontroll	hianyzo/nincs_bevive	hianyzo/nincs_bevive	hianyzo/nincs_bevive	igen	igen	e488ccf08 adat/szotar_hu_javitas.tsv (a b63d613fe sora törölve)
 probahely	G0890	Fil 1:11	Filem 1:11	kontroll	hianyzo/nincs_bevive	hianyzo/nincs_bevive	hianyzo/nincs_bevive	igen	igen	naplok/F241_EGYADAT_probahelyek.tsv 6. sor: mind a négy réteg R, azóta nem javították
+bdb_szorend	H0637	כִּי אַף	אַף כִּי	kontroll	hianyzo/d62_vak_minta	hianyzo/reszben	hianyzo/d62_vak_minta	nem	igen	ellenőr 2.: adat/bdb_forras_javitas.tsv H0637 5. szakasz `כִּי אַף` = jelolt_marad (javított sor csak a 8. szakaszban); l11_irhato.tsv (D62)
+bdb_igehely	H0595	Gen 24:14	1Móz 24:13		hianyzo/reszben	hianyzo/reszben	hianyzo/reszben	igen	igen	ellenőr 2.: adat/szotar_hu_javitas.tsv H0595 kulcs 2 `1Móz 24:14`→`1Móz 24:13` (magyar szakaszolás 2., nyers 3.)
+bdb_igehely	H4421	Judg 22:35	2Sám 22:35	kontroll	hianyzo/mar_kezelt_nincs_bent	kimaradt/mar_kezelt	hianyzo/mar_kezelt_nincs_bent	nem	igen	ellenőr 4.: a Bírák 22 nem létezik; adat/bdb_szakaszok.tsv-ben szó szerint áll, javítótáblás sora nincs
+bdb_igehely	H6994	Neh 7:65	Neh 7:65	kontroll	kimaradt/nem_hiba	bevitt/	kimaradt/nem_hiba	nem	igen	ellenőr 6.: a maradek_2 660. sorában ma = javaslat
+karoli_lemma		hoztok	hoz	kontroll	kimaradt/nem_hiba	bevitt/adatban_megjelenites_nem_mert	kimaradt/nem_hiba	nem	igen	ellenőr 6.: git 6237b632c^ adat/szoto/karoli_szotari_alak.tsv már `hoztok` = `hoz`
+bdb_szorend	H0079	עִם וַיֵּאָבֵק	וַיֵּאָבֵק עִם	kontroll	hianyzo/d62_vak_minta	kimaradt/nem_igazolt	hianyzo/d62_vak_minta	nem	igen	ellenőr 1.: naplok/KOZVETETT_TANU_meres/l11_irhato.tsv (D62, csak vers)
+bdb_betu	H2719	הַמִּתְהַמֶּכֶת		kontroll	hianyzo/d62_vak_minta	nincs ítéletsor	hianyzo/d62_vak_minta	nem	igen	ellenőr 1.: l12_sorok.tsv vers ≠ mai, Sefaria = másik (D62, a 20 csak-Sefaria betűcsere egyike)
+glossza	H9034	H9034	őt (női)		bevitt/adatban_megjelenites_nem_mert	nincs ítéletsor	bevitt/adatban_megjelenites_nem_mert	nem	igen	ellenőr 7.: naplok/GLOSSZA_FORDITAS_javit_naplo.tsv 3. sor; adat/glosszak_heber_hu.tsv `őt (női)`

@@ -1,5 +1,7 @@
-# gyűjtőág: origin/claude/f241-egyadat-gyujto f6040d797; mért sor: 10142; eltérő osztályú: 0; eltérő osztályú vagy rétegű: 38
+# gyűjtőág: origin/claude/f241-egyadat-gyujto f6040d797; mért sor: 10368; eltérő osztályú: 0; eltérő osztályú vagy rétegű: 40
 tabla	sorkulcs	fo_osztaly	fo_ok	fo_angol	fo_magyar	fo_cikk	fo_olvaso	gyujto_osztaly	gyujto_ok	gyujto_angol	gyujto_magyar	gyujto_cikk	gyujto_olvaso
+naplok/BDB_KONYVFELOLDAS_csere.tsv	L13 H0088|4Móz 34:43	hianyzo	reszben	R	J	H	J	hianyzo	reszben	R	J	J	J
+naplok/BDB_KONYVFELOLDAS_csere.tsv	L659 H5682|5Móz 33:47	hianyzo	reszben	R	J	H	J	hianyzo	reszben	R	J	J	J
 naplok/KULSO_CLAUDEAPI_BDB_masodik_kez_vegso_2026-12-16.tsv	L71 H2717|Ez 19:17	hianyzo	reszben	R	R	H	R	hianyzo	reszben	R	R	J	R
 naplok/KULSO_DEEPSEEK_BDB_maradek_2_itelet_2026-12-16.tsv	L5 H0088|4Móz 34:43	hianyzo	reszben	R	J	H	J	hianyzo	reszben	R	J	J	J
 naplok/KULSO_DEEPSEEK_BDB_maradek_2_itelet_2026-12-16.tsv	L319 H5542|Hab 32:7	hianyzo	reszben	R	J	H	J	hianyzo	reszben	R	J	J	J
