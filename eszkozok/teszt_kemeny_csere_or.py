@@ -2,11 +2,14 @@
 # -*- coding: utf-8 -*-
 """teszt_kemeny_csere_or.py -- az 500 ezres kényszercsere (eszkozok/kemeny_csere_or.py) minden ága, a kapcsoló mindkét állásában.
 Futtatás: python eszkozok/teszt_kemeny_csere_or.py"""
+import contextlib
+import io
 import json
 import os
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 
 sys.stdout.reconfigure(encoding='utf-8')
@@ -530,6 +533,179 @@ class Javitokor(Alap):
         ki = self.utod(cim, 'n2', peer('ÁTVÉTEL: a.md', 'local_eeeeeeee-0000', ''))
         self.assertIn('a feladó neve hiányzik', ki)
         self.assertIn('vedd át', ki)
+
+
+class AutoAtvetel(Alap):
+    ELOD_ID = 'b7ad8861'
+    CIM = 'Kapitány (x) · indult 2026-12-23 14:00 (b7ad8861 után)'
+
+    def setUp(self):
+        super().setUp()
+        self.regi_temp = kc.TEMP_GYOKER
+        kc.TEMP_GYOKER = os.path.join(self.d, 'tmp')
+
+    def tearDown(self):
+        kc.TEMP_GYOKER = self.regi_temp
+        super().tearDown()
+
+    def host(self, id8):
+        os.environ[HOST] = 'local_%s-0000' % id8
+
+    def fajl(self, ut, sorok=(), perc=30):
+        os.makedirs(os.path.dirname(ut), exist_ok=True)
+        with open(ut, 'w', encoding='utf-8') as f:
+            f.write(''.join(json.dumps(s, ensure_ascii=False, separators=(',', ':')) + '\n' for s in sorok))
+        ido = os.path.getmtime(ut) - perc * 60
+        os.utime(ut, (ido, ido))
+        return ut
+
+    def elod(self, tokenek=510000, hiba=False, perc=30, bejegyez=True):
+        """Az előd átirata (`perc` perce nem változott), a hookja által bejegyezve."""
+        sorok = [{'type': 'assistant', 'message': {'role': 'assistant', 'usage': {'input_tokens': tokenek}}}]
+        if hiba:
+            sorok.append({'type': 'assistant', 'isApiErrorMessage': True, 'error': 'rate_limit', 'message': {
+                'role': 'assistant', 'model': '<synthetic>', 'usage': {'input_tokens': 0}}})
+        sorok.append({'type': 'system', 'subtype': 'turn_duration'})
+        p = self.fajl(os.path.join(self.d, 'projekt', 'elod-sid.jsonl'), sorok, perc)
+        if bejegyez:
+            self.host(self.ELOD_ID)
+            kc.atirat_bejegyzes({'transcript_path': p})
+        return p
+
+    def ir(self, sid='u', cim=CIM, id8='cccccccc', **k):
+        self.host(id8)
+        return self.pre(50000, 'Write', {'file_path': 'a'}, cimek=(cim,), sid=sid, uzenetek=(kc.MINTA_PROMPT,), **k)
+
+    def atvette(self, id8='cccccccc'):
+        return kc.jelzo_olvas('atvett', self.ELOD_ID) == kc.AUTO + id8
+
+    def test_mind_egyutt(self):
+        self.elod()
+        self.assertIsNone(self.ir())
+        self.assertTrue(self.atvette())
+        self.assertIsNone(self.ir())
+
+    def test_hibaval_szakadt_kor(self):
+        self.elod(tokenek=200000, hiba=True)
+        self.assertIsNone(self.ir())
+
+    def test_hianyzo_feltetel(self):
+        esetek = (dict(tokenek=300000),                  # tétlen, 300 ezres, a szerkesztőre vár
+                  dict(tokenek=499999), dict(perc=19), dict(hiba=True, perc=19), dict(bejegyez=False))
+        for k in esetek:
+            self.elod(**k)
+            self.assertIsNotNone(self.ir(), k)
+            self.assertIsNone(kc.jelzo_olvas('atvett', self.ELOD_ID), k)
+            if os.path.exists(kc.jelzo_fajl('atirat', self.ELOD_ID)):
+                os.remove(kc.jelzo_fajl('atirat', self.ELOD_ID))
+        p = self.elod()
+        self.assertIsNotNone(self.ir(cim=KAP))           # (a) nincs ismert előd
+        gazda = GAZDA                                    # gazda-utódnál az indító nem előd
+        kc.jelzo_ir('indito', 'cccccccc', self.ELOD_ID)
+        self.assertIsNotNone(self.ir(sid='g', cim=gazda))
+        os.remove(p)                                     # hiányzó átirat
+        self.assertIsNotNone(self.ir())
+        self.elod()
+        self.host('cccccccc')                            # ismeretlen saját azonosító
+        os.environ.pop(HOST)
+        self.assertIsNotNone(self.pre(50000, 'Write', {'file_path': 'a'}, cimek=(self.CIM,), sid='n', uzenetek=(kc.MINTA_PROMPT,)))
+
+    def test_indito_mint_elod(self):
+        self.elod()
+        kc.jelzo_ir('indito', 'cccccccc', self.ELOD_ID)
+        self.assertIsNone(self.ir(cim=KAP))
+
+    def test_futo_alagens_es_hatterfeladat(self):
+        p = self.elod()
+        for ut in (os.path.join(os.path.splitext(p)[0], 'subagents', 'agent-a.jsonl'),
+                   os.path.join(kc.TEMP_GYOKER, 'h', 'elod-sid', 'tasks', 'b.output')):
+            self.fajl(ut, perc=1)
+            self.assertIsNotNone(self.ir(), ut)
+            self.fajl(ut, perc=25)
+        self.assertIsNone(self.ir())
+
+    def test_ket_utod_versenye(self):
+        self.elod()
+        self.assertIsNone(self.ir(sid='u1', id8='cccccccc'))
+        self.assertIsNotNone(self.ir(sid='u2', id8='dddddddd'))
+        self.assertFalse(kc.foglal(self.ELOD_ID, 'dddddddd'))
+        self.assertTrue(self.atvette('cccccccc'))
+        os.remove(kc.jelzo_fajl('atvett', self.ELOD_ID))
+        szalak, ki = [], []
+        for i in range(8):
+            szalak.append(threading.Thread(target=lambda i=i: ki.append(kc.foglal(self.ELOD_ID, 'utod%04d' % i))))
+        for s in szalak:
+            s.start()
+        for s in szalak:
+            s.join()
+        self.assertEqual(ki.count(True), 1)
+
+    def test_ujraeledo_elod_tiltva(self):
+        self.elod()
+        self.assertIsNone(self.ir())
+        self.host(self.ELOD_ID)
+        for cim in (KAP, GAZDA):
+            for e, be in (('Write', {'file_path': 'eszkozok/x.py'}), ('Edit', {'file_path': 'naplok/f241_atado_x.md'}),
+                          ('Bash', {'command': 'git commit -F u'}), ('PowerShell', {'command': 'git push'})):
+                for t in ({}, {'agent_id': 'a'}):
+                    ki = self.pre(100000, e, be, cimek=(cim,), sid='e', **t)
+                    self.assertIn('cccccccc', ki or '', (cim, e, t))
+        j = os.path.join(self.d, 'side-session-notes', 'a.md')
+        for e, be in (('Write', {'file_path': j}), ('Bash', {'command': 'git status'}), ('SendMessage', {'to': 'x', 'message': 'y'})):
+            self.assertIsNone(self.pre(100000, e, be, sid='e'), e)
+
+    def test_var_atvetel(self):
+        script = os.path.abspath(kc.__file__).replace('\\', '/')
+        be = {'command': 'python "%s" --var-atvetel' % script}
+        self.elod(perc=1)
+        self.host('cccccccc')
+        self.assertIsNone(self.pre(50000, 'Bash', be, cimek=(self.CIM,), sid='u', uzenetek=(kc.MINTA_PROMPT,)))
+        self.assertEqual(kc.jelzo_olvas('varo', 'cccccccc'), self.ELOD_ID)
+        korok = []
+
+        def alszik(mp):   # valódi várakozás helyett: az előd időközben leáll
+            korok.append(mp)
+            self.fajl(os.path.join(self.d, 'projekt', 'elod-sid.jsonl'),
+                      [{'type': 'assistant', 'message': {'role': 'assistant', 'usage': {'input_tokens': 510000}}}])
+        regi = kc.time.sleep
+        kc.time.sleep = alszik
+        try:
+            with contextlib.redirect_stdout(io.StringIO()) as ki:
+                self.assertEqual(kc.main(['x', '--var-atvetel']), 0)
+        finally:
+            kc.time.sleep = regi
+        self.assertEqual(korok, [kc.VARAKOZAS_MP])
+        self.assertIn('ÁTVÉVE', ki.getvalue())
+        self.assertTrue(self.atvette())
+        self.assertIsNone(self.ir())
+        for id8, vart in (('cccccccc', 'te vetted át'), ('dddddddd', 'más utód')):
+            kc.jelzo_ir('varo', id8, self.ELOD_ID)
+            self.host(id8)
+            with contextlib.redirect_stdout(io.StringIO()) as ki:
+                kc.var_atvetel()
+            self.assertIn(vart, ki.getvalue())
+        self.host('eeeeeeee')
+        with contextlib.redirect_stdout(io.StringIO()) as ki:
+            kc.var_atvetel()
+        self.assertIn('nem ismert', ki.getvalue())
+
+    def test_kikapcsolt_allas(self):
+        self.elod()
+        os.remove(kc.jelzo_fajl('atirat', self.ELOD_ID))
+        for mod in ('figyelmeztet', None):
+            self.kapcsolo(mod)
+            self.host(self.ELOD_ID)
+            self.assertIsNone(self.hook('PreToolUse', 510000, 'Bash', {'command': 'ls'}))
+            self.assertIsNone(kc.jelzo_olvas('atirat', self.ELOD_ID))
+            self.assertIsNone(self.ir())
+            self.assertIsNone(kc.jelzo_olvas('atvett', self.ELOD_ID))
+            kc.jelzo_ir('atvett', self.ELOD_ID, kc.AUTO + 'cccccccc')
+            self.host(self.ELOD_ID)
+            self.assertIsNone(self.pre(100000, 'Write', {'file_path': 'a'}))
+            os.remove(kc.jelzo_fajl('atvett', self.ELOD_ID))
+            with contextlib.redirect_stdout(io.StringIO()) as ki:
+                kc.var_atvetel()
+            self.assertIn('nem él', ki.getvalue())
 
 
 class Bekotes(Alap):

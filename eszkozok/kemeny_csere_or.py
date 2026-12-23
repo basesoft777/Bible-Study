@@ -42,6 +42,16 @@ PreToolUse:
   (a címbeli „(<id> után)” vagy az indító, akit a PostToolUse az utód azonosítójához jegyzett; gazda-utódnál vagy cím nélküli előd-jelölésnél
   a kapitány címe is elég) vagy a szerkesztőtől begépelve; alágens-jelentés,
   task-notification, eszközkimenet nem. A Bash-ból írt fájlt ez nem ismeri fel: csak a szerkesztőeszközöket és a git/gh írást tiltja.
+Automatikus átvétel (a szerkesztő, 2026-12-23: „Nem mehet teljesen automatikusan?”, „Igen”): az utód „ÁTVÉTEL” nélkül is átveheti az írást,
+ha mind egyszerre áll: (a) az elődje ismert (a címbeli „(<id> után)”; kapitány-utódnál cím híján a feljegyzett indító); (b) az előd átirata,
+alágens-átiratai és ideiglenes mappája (háttérfeladat-kimenetek) legalább LEALLAS_PERC perce nem változott; (c) az előd utolsó mért
+kontextusa eléri a kemény határt, vagy az utolsó köre API-hibával, keretkimerüléssel szakadt meg. Ha bármelyik nem mérhető (más gép, az előd
+hookja nem jegyezte fel az átiratát, hiányzó átirat, ismeretlen saját azonosító), nincs automatikus átvétel. A jelző (`atvett_<előd>`)
+atomi, egyszer foglalható; az automatikusan leváltott előd (alágense is) a jegyzetmappán és a scratchpaden kívül nem ír fájlt, gitet, gh-t,
+akkor sem, ha újraéled (a jelző az ideiglenes mappában áll; a szerkesztő törlésével oldható). A készenléti utód háttérparancsként indítja:
+    python eszkozok/kemeny_csere_or.py --var-atvetel
+amely kilép, amikor átvette az írást (vagy más vette át, ill. nem mérhető).
+
 PostToolUse: a sikeres `start_session` válaszából feljegyzi az utódot (kártyánál a javaslatot), az elküldött jelet; archiváláskor/törléskor
 kiveszi az utódot, a kapitány-utóddal együtt a jelet is. A hook csak a saját session hívásait látja: kézzel archivált utódnál `--utod-torles`.
 UserPromptSubmit: 300 ezer fölött, amíg a kapitánynak nincs feljegyzett utódja, minden üzenetnél kéri; 500 ezertől a beilleszthető szöveget adja.
@@ -53,12 +63,14 @@ Kézi próba (csak számot és döntést ír ki, tartalmat nem):
     python eszkozok/kemeny_csere_or.py --proba <átirat.jsonl> [eszköznév]
 """
 import contextlib
+import glob
 import json
 import os
 import re
 import shlex
 import subprocess
 import sys
+import tempfile
 import time
 
 sys.stdout.reconfigure(encoding='utf-8')
@@ -102,7 +114,13 @@ GH_MEZO = re.compile(r'(?:^|\s)(?:-[fF](?=\s|[^\s=]*=)|--(?:field|raw-field|inpu
 MINTA_PROMPT = ('alap: a szerkesztő, 2026-12-23: „500 K-ra tegyünk hard limitet , ekkor mindenképpen cserész”\n'
                 'Szerep: kapitány, kért modell claude-opus-5-6 — első lépés a CLAUDE.md modell-ellenőrzése.\n'
                 'Függés: main-en kell: semmi; lapot generál: nem; ütközik: nem.\n'
-                'Átadó: <az átadó fájl teljes útja>\n' + KESZENLETI_MONDAT)
+                'Átadó: <az átadó fájl teljes útja>\n' + KESZENLETI_MONDAT + '\n'
+                'Első teendő háttérparancsként, önállóan: python eszkozok/kemeny_csere_or.py --var-atvetel')
+VAR_PARANCS = re.compile(r'^\s*python3?\s+(?:"([^"]+)"|([^\s"]+))\s+--var-atvetel\s*$')
+LEALLAS_PERC = 20       # ennyi percnyi mozdulatlanság után számít az előd leálltnak
+VARAKOZAS_MP = 60       # a --var-atvetel mérési időköze
+AUTO = 'auto:'          # az automatikus átvétel jelzőjének előtagja
+TEMP_GYOKER = os.path.join(tempfile.gettempdir(), 'claude')   # <mappa>/<session>/tasks: a háttérfeladatok kimenete
 
 
 # ---- állapot ----------------------------------------------------------------------------------------------------------------------
@@ -245,6 +263,149 @@ def atvettek_tolem():
     return None if not sajat else jelzo_olvas('atvett', sajat) is not None
 
 
+# ---- automatikus átvétel ----------------------------------------------------------------------------------------------------------
+
+def atirat_bejegyzes(b):
+    """A session átiratának útját a saját app-azonosítója alá jegyzi, hogy az utódja mérhesse."""
+    sajat, atirat = sajat_id(), b.get('transcript_path')
+    if sajat and isinstance(atirat, str) and atirat and jelzo_olvas('atirat', sajat) != atirat:
+        jelzo_ir('atirat', sajat, atirat)
+
+
+def elod_auto(cim):
+    """Az automatikus átvétel elődje: a címbeli azonosító; kapitány-utódnál cím híján az indító; különben None. (Gazda-utódot a kapitány
+    indít, az indító ott nem előd.)"""
+    e = ELOD.search(cim or '')
+    sajat = sajat_id()
+    if e:
+        elod = rovid(e.group(1))
+    else:
+        elod = jelzo_olvas('indito', sajat) if sajat and sz.kapitany_e(cim) else None
+    return elod if elod and elod != sajat else None
+
+
+def utolso_iras(atirat):
+    """Az átirat, az alágens-átiratok és a háttérfeladat-kimenetek legutóbbi módosítása; None, ha az átirat nem mérhető."""
+    try:
+        utolso = os.path.getmtime(atirat)
+    except OSError:
+        return None
+    sajat_mappa = os.path.splitext(atirat)[0]
+    mappak = [sajat_mappa] + glob.glob(os.path.join(glob.escape(TEMP_GYOKER), '*', glob.escape(os.path.basename(sajat_mappa))))
+    for mappa in mappak:
+        for gyoker, _, fajlok in os.walk(mappa):
+            for nev in fajlok:
+                try:
+                    utolso = max(utolso, os.path.getmtime(os.path.join(gyoker, nev)))
+                except OSError:
+                    return time.time()   # éppen változik: nem leállt
+    return utolso
+
+
+def hibaval_szakadt(atirat):
+    """True, ha a fő szál utolsó üzenete API-hiba (keretkimerülés, hitelesítés stb.)."""
+    try:
+        with open(atirat, 'rb') as f:
+            f.seek(max(0, os.path.getsize(atirat) - kf.OLVASOTT_FAROK))
+            farok = f.read().decode('utf-8', errors='replace')
+    except OSError:
+        return False
+    for sor in reversed(farok.split('\n')):
+        try:
+            d = json.loads(sor)
+        except ValueError:
+            continue
+        if isinstance(d, dict) and d.get('type') in ('user', 'assistant') and not d.get('isSidechain') and not d.get('isMeta'):
+            return bool(d.get('isApiErrorMessage'))
+    return False
+
+
+def leallt(elod):
+    """True: az előd leállt; False: nem; None: nem mérhető."""
+    atirat = jelzo_olvas('atirat', elod)
+    utolso = utolso_iras(atirat) if atirat else None
+    if utolso is None:
+        return None
+    if time.time() - utolso < LEALLAS_PERC * 60:
+        return False
+    tokenek = kf.utolso_adatok(atirat, True)[0]
+    return bool(tokenek and tokenek >= kemeny_kuszob()) or hibaval_szakadt(atirat)
+
+
+def foglal(elod, sajat):
+    """Az átvétel-jelző atomi, egyszeri lefoglalása (kész tartalmú fájl hivatkozása); True, ha az enyém."""
+    cel = jelzo_fajl('atvett', elod)
+    ideiglenes = '%s.%d.tmp' % (cel, os.getpid())
+    try:
+        with open(ideiglenes, 'w', encoding='utf-8') as f:
+            f.write(AUTO + sajat)
+        os.link(ideiglenes, cel)   # létező célnál hibázik: csak egy nyerhet
+    except OSError:
+        pass
+    finally:
+        with contextlib.suppress(OSError):
+            os.remove(ideiglenes)
+    return jelzo_olvas('atvett', elod) == AUTO + sajat
+
+
+def auto_atvetel(cim):
+    """True, ha ez az utód automatikusan átvette (most vagy korábban)."""
+    sajat, elod = sajat_id(), elod_auto(cim)
+    if not sajat or not elod:
+        return False
+    if jelzo_olvas('atvett', elod) is not None:
+        return jelzo_olvas('atvett', elod) == AUTO + sajat
+    return leallt(elod) is True and foglal(elod, sajat)
+
+
+def var_atvetel():
+    """A készenléti utód háttérparancsa: kilép, amikor átvette az írást, más vette át, vagy az átvétel nem mérhető."""
+    marad = 'Automatikus átvétel nincs; marad az „ÁTVÉTEL” üzenet vagy a szerkesztő „vedd át” szava.'
+    sajat = sajat_id()
+    elod = jelzo_olvas('varo', sajat) if sajat else None
+    while kf.kemeny_csere_el():
+        if not elod:
+            print('Az előd nem ismert (a parancsot a hook csak készenléti utódnál, önálló parancsként jegyzi fel). ' + marad)
+            return 0
+        gazda = jelzo_olvas('atvett', elod)
+        if gazda is None:
+            allas = leallt(elod)
+            if allas is None:
+                print('Az előd (%s) állapota nem mérhető. %s' % (elod, marad))
+                return 0
+            if allas and foglal(elod, sajat):
+                print('ÁTVÉVE: az előd (%s) leállt; az írást te vetted át. Olvasd el az átadót, és dolgozz tovább.' % elod)
+                return 0
+        else:
+            print('Az írást %s (előd: %s).' % ('te vetted át' if gazda.endswith(sajat) else 'más utód vette át, te csak olvasol', elod))
+            return 0
+        time.sleep(VARAKOZAS_MP)
+    print('A kapcsoló (kemeny_csere) nem él. ' + marad)
+    return 0
+
+
+def elod_tiltas(b):
+    """Az automatikusan leváltott előd írásának elutasítása (alágense hívásánál is) vagy None."""
+    eszkoz, be = b.get('tool_name'), b.get('tool_input')
+    sajat = sajat_id()
+    gazda = jelzo_olvas('atvett', sajat) if sajat else None
+    if not gazda or not gazda.startswith(AUTO) or not isinstance(be, dict):
+        return None
+    if eszkoz in HEJAK:
+        if not iro_parancs(be.get('command')):
+            return None
+    elif eszkoz in IROK:
+        ut = be.get('file_path') or be.get('notebook_path')
+        if isinstance(ut, str) and ut:
+            reszek = os.path.realpath(push_or._ut(ut, b.get('cwd'))).replace('\\', '/').lower().split('/')[:-1]
+            if 'side-session-notes' in reszek or 'scratchpad' in reszek:
+                return None
+    else:
+        return None
+    return ('Leálltnak számítottál, és az utód (%s) átvette az írást: a közös munkafába már nem írsz és nem commitolsz; `SendMessage` az '
+            'utódnak (%s).' % (gazda[len(AUTO):], SZABALY))
+
+
 def atvetel_e(t, origin, cim):
     """True, ha a bejövő üzenet az átvétel jele: az elődtől (kapitány) jövő session-üzenet vagy a szerkesztő begépelt sora."""
     fajta = origin.get('kind')
@@ -262,8 +423,8 @@ def atvetel_e(t, origin, cim):
     return fajta != 'peer' and not s.startswith('<') and bool(ATVETEL.match(s))
 
 
-def keszenletben(atirat, sid):
-    """True, ha a session készenléti utód, és az átvétel még nem jött meg."""
+def keszenletben(atirat, sid, automata=True):
+    """True, ha a session készenléti utód, és az átvétel még nem jött meg (`automata`: a leállt elődtől itt átveheti)."""
     a = allapot(sid)
     if a.get('atvett'):
         return False
@@ -289,10 +450,18 @@ def keszenletben(atirat, sid):
                     a['atvett'] = True
                     ment(sid, a)
                 e = ELOD.search(cim or '')
-                if e:
-                    jelzo_ir('atvett', rovid(e.group(1)))   # az előd innentől nem ír gitet
+                if e and not str(jelzo_olvas('atvett', rovid(e.group(1)))).startswith(AUTO):
+                    jelzo_ir('atvett', rovid(e.group(1)), sajat_id() or '')   # az előd innentől nem ír gitet
                 return False
-    return not elso
+    if elso:
+        return False
+    if automata and auto_atvetel(cim):
+        with zar(sid):
+            a = allapot(sid)
+            a['atvett'] = True
+            ment(sid, a)
+        return False
+    return True
 
 
 def kemeny_kuszob():
@@ -397,6 +566,14 @@ def git_mentes(parancs, cwd, powershell=False, mappak=None):
                 return False
         volt = True
     return volt
+
+
+def var_parancs(be, cwd):
+    """True, ha a parancs az önálló `--var-atvetel` hívás."""
+    m = VAR_PARANCS.match(str(be.get('command') or ''))
+    if not m:
+        return False
+    return os.path.realpath(push_or._ut(m.group(1) or m.group(2), cwd)).replace('\\', '/').endswith('/eszkozok/kemeny_csere_or.py')
 
 
 def utod_parancs(eszkoz, be, cwd):
@@ -560,13 +737,19 @@ def pre(b):
     atirat, sid, cwd = b.get('transcript_path'), b.get('session_id'), b.get('cwd')
     if not isinstance(be, dict) or not atirat or not sid or not eszkoz:
         return None
+    if eszkoz in HEJAK and var_parancs(be, cwd) and sajat_id() and keszenletben(atirat, sid, False):
+        elod = elod_auto(kf.session_cim(atirat))
+        if elod:
+            jelzo_ir('varo', sajat_id(), elod)   # a --var-atvetel folyamat ebből tudja, kire várjon
     if eszkoz in IROK + HEJAK + (INDITAS,) and keszenletben(atirat, sid):
         if eszkoz not in HEJAK or iro_parancs(be.get('command')):
             return ('Készenléti utód vagy: az átvételig csak olvasol, nem írsz fájlt, nem commitolsz, nem indítasz. A jel az „ÁTVÉTEL” kezdetű '
                     'üzenet az elődtől. Ha a jel megjött és mégsem old fel (a feladó neve hiányzik, és az azonosítója sem ismert elődé), a kiút: '
                     'a szerkesztő írja ide, hogy „vedd át” (%s).' % SZABALY)
     if eszkoz in HEJAK and atvettek_tolem() and iro_parancs(be.get('command')) and szerep(atirat) == 'gazda':
-        return 'Az utód átvette a munkát: a közös munkafába már nem commitolsz; `SendMessage` az utódnak vagy a kapitánynak (%s).' % SZABALY
+        kie = jelzo_olvas('atvett', sajat_id())
+        return ('Az utód%s átvette a munkát: a közös munkafába már nem commitolsz; `SendMessage` az utódnak vagy a kapitánynak (%s).'
+                % (' (%s)' % kie if kie else '', SZABALY))
     tokenek, modell = kf.utolso_adatok(atirat, True)
     jegyzes = utod_parancs(eszkoz, be, cwd)
     hatar = kemeny_kuszob()
@@ -691,11 +874,16 @@ def feldolgoz(nyers):
     """A hook kimenete (JSON-szöveg) vagy None; bármely hibánál None (átenged)."""
     try:
         b = json.loads(nyers or b'{}')
-        if not isinstance(b, dict) or b.get('agent_id') or not kf.kemeny_csere_el():
+        if not isinstance(b, dict) or not kf.kemeny_csere_el():
             return None
         esemeny = b.get('hook_event_name')
+        tiltas = elod_tiltas(b) if esemeny == 'PreToolUse' else None
+        if not tiltas:
+            if b.get('agent_id'):
+                return None
+            atirat_bejegyzes(b)
         if esemeny == 'PreToolUse':
-            ok = pre(b)
+            ok = tiltas or pre(b)
             ki = {'permissionDecision': 'deny', 'permissionDecisionReason': ok} if ok else None
         elif esemeny == 'PostToolUse':
             post(b)
@@ -711,12 +899,14 @@ def feldolgoz(nyers):
 
 
 def main(argv):
+    if len(argv) == 2 and argv[1] == '--var-atvetel':
+        return var_atvetel()
     if len(argv) >= 3 and argv[1] == '--proba':
         t, modell = kf.utolso_adatok(argv[2], True)
         b = {'hook_event_name': 'PreToolUse', 'tool_name': argv[3] if len(argv) > 3 else 'Bash', 'tool_input': {'command': 'ls'},
              'transcript_path': argv[2], 'session_id': 'proba-%d' % os.getpid(), 'cwd': os.getcwd()}
         print('kapcsoló él: %s; kontextus: %s; modell: %s; szerep: %s; készenlétben: %s; határ: %d; %s: %s'
-              % (kf.kemeny_csere_el(), t, modell, szerep(argv[2]), keszenletben(argv[2], b['session_id']), kemeny_kuszob(), b['tool_name'],
+              % (kf.kemeny_csere_el(), t, modell, szerep(argv[2]), keszenletben(argv[2], b['session_id'], False), kemeny_kuszob(), b['tool_name'],
                  'ELUTASÍTVA' if feldolgoz(json.dumps(b)) else 'átengedve'))
         return 0
     if len(argv) >= 2 and argv[1] in ('--utod', '--utod-torles'):

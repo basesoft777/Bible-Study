@@ -32,6 +32,7 @@ A szabály és a gép: `eszkozok/kemeny_csere_or.py` docstringje. Ez a szakasz a
 
 - **Kapitány, 300 ezernél:** átadó a jegyzetmappába, és egy `start_session`: cím `Kapitány (<szál>) · indult ÉÉÉÉ-HH-NN ÓÓ:PP (<saját rövid id> után)`, `context: "fresh"`, `use_worktree: false`, a prompt a lenti minta. **Gazdának** csak az `UTÓD KELL (<lépés>)` jelzésére, a kapitány indítja, a gazda munkafájára: cím `Gazda (<lépés>) · indult … (<a gazda rövid id-je> után)`, a promptban `Szerep: gazda`, a munkafa és az ág.
 - **500 ezernél:** `SendMessage` az utódnak, első szava `ÁTVÉTEL`, benne az átadó teljes útja. A gazda előbb ment, átadót ír, és `CSERE KELL (<lépés>)` üzenettel megáll; az ő utódjának az `ÁTVÉTEL`-t a kapitány küldi.
+- **Várakozás (az utód, készenlétben):** első teendőként háttérparancsként (`run_in_background`), önállóan: `python eszkozok/kemeny_csere_or.py --var-atvetel`. Kilép, ha az előd leállt és az utód átvette az írást (a feltételek: a docstring „Automatikus átvétel” bekezdése), más vette át, vagy az állapot nem mérhető; az utóbbi kettőnél, és amíg nem lép ki, az `ÁTVÉTEL` / „vedd át” marad a jel. Az app session-indítási tiltását ez nem kerüli meg.
 - **A jel feladója:** az utód csak az elődje (a címbeli „(<id> után)”; gazda-utódnál a kapitány) vagy a szerkesztő `ÁTVÉTEL` / „vedd át” kezdetű üzenetére ír. A `terv_futtat.py --keszenlet` gazdájának is `ÁTVÉTEL` kezdetű üzenet a jel.
 - **Fölösleges utód:** a kapitány archiválja; elveszett vagy a szerkesztő által kézzel archivált utódnál `--utod-torles`.
 
@@ -41,6 +42,7 @@ Szerep: kapitány, kért modell claude-opus-5-6 — első lépés a CLAUDE.md mo
 Függés: main-en kell: semmi; lapot generál: nem; ütközik: nem.
 Átadó: <az átadó fájl teljes útja>
 Várj a kapitány jelére; az átvételig csak olvasol: a jel az „ÁTVÉTEL” kezdetű üzenet.
+Első teendő háttérparancsként, önállóan: python eszkozok/kemeny_csere_or.py --var-atvetel
 ```
 
 ## Jelentés — legfeljebb 6 sor
