@@ -147,6 +147,7 @@ A szerkesztő döntése (D76, 2026-12-23: „igen”, erre: „a már élő BDB-
 |---|---|---|
 | `szorend`, `kotojel`, `mem_pe`, `atiras`, `egyeb` | `heber_sorrend`, `maqqef`, `pe_mem`, `atiras`, a többi | magában, ha a csere mást nem változtat |
 | `massalhangzos` | bármelyik | a `SEFARIA_BDB` idézete is kell, az új alakkal mássalhangzósan |
+| `kiesesjel` (D79) | `hivatkozas` | magában, ha a csere csak „[…]” jelet ír be (a kiesett szó vesszője elmaradhat); jelet kivevő sor nem ilyen |
 | `igehely`, `hivatkozas`, `B78`, `res_dalet` | ugyanaz (`hivatkozas_kezi` is) | csak a sor saját igazolásával |
 
 A gép a csere tartalmát is nézi: ha a megtartott osztály sora számot, könyvnevet, más nem héber szót, „[…]”-t, rés–dáletet vagy (az `egyeb` kivételével) az osztályától idegen héber betűt is változtat, saját igazolás kell. Saját igazolás: számító tanú (nem szkennelt, nem mért, nem a BDB családja), megtalált idézettel, amelyben vagy amelynek igehelyében minden új elem ott áll (a könyvnevek angol, Sefaria- és Károli-alakja egyenértékű); „[…]”-hez az idézetben a kiesett idegen írású szó és a cella egy szava; új elem nélkül a teljes új alak. Csak törlő cserét idézet nem igazol. Okkódok: `atemelt_nincs_rogzitve`, `atemelt_uj_csere`, `atemelt_hatokor`, `atemelt_osztaly`, `atemelt_igazolas`; `cafol` tétel: `ellentmondo`.

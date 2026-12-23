@@ -46,6 +46,7 @@ META_MEZOK = {(SZAKASZOK, 'belso_fejek'): None, (FORDITASOK, 'megjegyzes'): 'szo
 
 MEGTARTOTT = ('szorend', 'kotojel', 'mem_pe', 'atiras', 'egyeb', 'massalhangzos')
 IGAZOLANDO = ('igehely', 'hivatkozas', 'B78', 'res_dalet')
+KIESESJEL = 'kiesesjel'                                 # a visszaírt „[…]” jel (D79); a kivételei a tiltólistán állnak
 # az `ok` tagja -> osztály; ami itt nem áll, `egyeb` (a vak minta felosztása: archivum/bdb_egyreteg/vak_minta.py)
 _OK_OSZTALY = {'heber_sorrend': 'szorend', 'maqqef': 'kotojel', 'pe_mem': 'mem_pe', 'atiras': 'atiras', 'B78': 'B78',
                'res_dalet': 'res_dalet', 'igehely': 'igehely', 'hivatkozas': 'hivatkozas', 'hivatkozas_kezi': 'hivatkozas'}
@@ -168,6 +169,12 @@ def idegen_valtozas(regi, uj, ok):
     if (el or be) and 'egyeb' not in _ok_osztalyok(ok):
         ki.append('héber betű')
     return ki
+
+
+def csak_jelet_ir(regi, uj):
+    """Igaz, ha a csere csak „[…]” jelet ír be; a kiesett szó helyén maradt vesszőt és szóközt elhagyhatja, mást nem érint."""
+    a, b = (re.sub(r'[\s,]', '', x.replace('[…]', '')) for x in (regi, uj))
+    return uj.count('[…]') > regi.count('[…]') and a == b and regi.count(',') >= uj.count(',')
 
 
 def igazolas_hianya(regi, uj, tetelek, cella=''):

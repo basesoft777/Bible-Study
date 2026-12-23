@@ -1006,7 +1006,7 @@ def regi_alak_parja(r, jegyzek, szo=None):
 def atemelt_itelet(sor, jegyzek, gyoker):
     """Az `ATEMELT::<osztály>[ ;; saját tanúk]` sor ítélete (`atemelt.py`): csak a rögzített napló saját, változatlan sora."""
     osztaly, _, sajat = sor['tanuk'][len(ATEMELT.JEL):].partition(' ;; ')
-    if osztaly not in ATEMELT.MEGTARTOTT + ATEMELT.IGAZOLANDO:
+    if osztaly not in ATEMELT.MEGTARTOTT + ATEMELT.IGAZOLANDO + (ATEMELT.KIESESJEL,):
         return False, 'atemelt_osztaly: ismeretlen osztály: %s' % osztaly[:40]
     if not hasattr(jegyzek, 'atemelt'):                 # futásonként egyszer: a napló hash-e soronként drága
         jegyzek.atemelt = rogzitett(gyoker)
@@ -1018,7 +1018,10 @@ def atemelt_itelet(sor, jegyzek, gyoker):
     if not ATEMELT.mezo_illik(ATEMELT.CSERE_MEZOK, sor):
         return False, 'atemelt_hatokor: %s %s' % (sor['tabla'], sor['mezo'])
     ok_osztaly = ATEMELT.ok_osztaly(sor['ok'])
-    if ok_osztaly is None or osztaly not in (ok_osztaly, 'massalhangzos') and \
+    if osztaly == ATEMELT.KIESESJEL:
+        if ok_osztaly != 'hivatkozas' or not ATEMELT.csak_jelet_ir(sor['regi'], sor['uj']):
+            return False, 'atemelt_osztaly: a `%s` sor csak „[…]” jelet írhat be, `hivatkozas` okkal' % osztaly
+    elif ok_osztaly is None or osztaly not in (ok_osztaly, 'massalhangzos') and \
             {osztaly, ok_osztaly} != {'igehely', 'hivatkozas'}:
         return False, 'atemelt_osztaly: a sor `ok` mezője (%s) nem `%s` osztályú' % (sor['ok'], osztaly)
     tetelek = tanu_bont(sajat) if sajat else []
@@ -1041,7 +1044,7 @@ def atemelt_itelet(sor, jegyzek, gyoker):
         if not uj or not any(n == 'SEFARIA_BDB' and ' %s ' % uj in ' %s ' % ' '.join(ATEMELT.mssh(q)) for n, _h, q in szamit):
             return False, 'atemelt_igazolas: a `massalhangzos` osztályhoz a SEFARIA_BDB idézete kell az új alakkal'
     idegen = ATEMELT.idegen_valtozas(sor['regi'], sor['uj'], sor['ok'])
-    if ok_osztaly in ATEMELT.MEGTARTOTT and not idegen:
+    if osztaly == ATEMELT.KIESESJEL or ok_osztaly in ATEMELT.MEGTARTOTT and not idegen:
         return True, 'rendben'
     hiany = ATEMELT.igazolas_hianya(sor['regi'], sor['uj'], [(h, q) for _n, h, q in szamit], r.mai_cella(sor))
     if hiany:

@@ -3325,6 +3325,15 @@ def test_za3_osztalyok():
             ('q', 'q […]', 'hivatkozas', 'ATEMELT::hivatkozas ;; ' + SEF + 'Ex 7:8', 'atemelt_igazolas'),
             ('q', 'q […]', 'hivatkozas', 'ATEMELT::hivatkozas ;; ' + SEF + '\u062f\u0645, 5:6; Ex', 'atemelt_igazolas'),
             ('q', 'q […]', 'hivatkozas', 'ATEMELT::hivatkozas ;; ' + SEF + 'Arabic \u062f\u0645', 'rendben'),
+            # a visszaírt jel (D79): csak a jel, legfeljebb a kiesett szó vesszője helyén
+            ('q', 'q […]', 'hivatkozas', 'ATEMELT::kiesesjel', 'rendben'),
+            ('q , ,', 'q […],', 'hivatkozas', 'ATEMELT::kiesesjel', 'rendben'),
+            ('q , ;', 'q […];', 'hivatkozas+pe_mem', 'ATEMELT::kiesesjel', 'rendben'),
+            ('q', 'q […]', 'heber_sorrend', 'ATEMELT::kiesesjel', 'atemelt_osztaly'),
+            ('q […]', 'q', 'hivatkozas', 'ATEMELT::kiesesjel', 'atemelt_osztaly'),
+            ('q 7:9', 'q […] 7:8', 'hivatkozas', 'ATEMELT::kiesesjel', 'atemelt_osztaly'),
+            ('q', 'q […] \u062f\u0645', 'hivatkozas', 'ATEMELT::kiesesjel', 'atemelt_osztaly'),
+            ('q', 'q […],', 'hivatkozas', 'ATEMELT::kiesesjel', 'atemelt_osztaly'),
             # a megtartott osztály sora mást is változtat
             (rend[0] + ' 5:7', rend[1] + ' 5:6', 'heber_sorrend', 'ATEMELT::szorend', 'atemelt_igazolas'),
             (rend[0] + ' Hos', rend[1] + ' Joel', 'heber_sorrend', 'ATEMELT::szorend', 'atemelt_igazolas'),
