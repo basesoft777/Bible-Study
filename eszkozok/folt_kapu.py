@@ -111,6 +111,13 @@ LELTAR_TABLAK = {
     'adat/sece_homonim_alsor.tsv': ('gorog_strong', 'heber_strong'),  # B81
     'adat/sece_javitas.tsv': ('strong', 'forras_alak'),  # B82 (a szotari.py `_SECE_JAVITAS` szótárából, F241-D20)
 }
+# Ismert, név szerint megadott megszűnés: a leltározott tábla, amelynek fájlja hiányozhat, mert a tartalma beolvadt a
+# forrásadatba (tábla -> hova). A fájl ilyenkor az `archivum/` alá kerülhet; más helyre átnevezve továbbra is HIBA. Amíg a
+# fájl megvan, a tábla ugyanúgy kötésköteles, mint a többi; minden más leltározott tábla hiánya HIBA.
+MEGSZUNT_TABLAK = {
+    'adat/bdb_forras_javitas.tsv': 'adat/bdb_szakaszok.tsv, adat/bdb_szakasz_hu.tsv (F241 KI23.9)',
+}
+ARCHIVUM = 'archivum/'
 # Kódbeli javítószótárak: az `eszkozok/lapgen/` (a tesztek nélkül) modulszintű `*_JAVITAS*` / `*_KIVETEL*` nevű dict-,
 # set- vagy frozenset-literálja; a tábla neve a javitosor_ok-ban `<fájl>:<név>`.
 KOD_KONYVTAR = 'eszkozok/lapgen/'
@@ -388,6 +395,11 @@ def leltar_tartalma(root, ref):
     return ki, hibak
 
 
+def hianyzo_tablak(root, ref):
+    """[tábla]: a leltározott, de a ref-nél nem álló táblák, az ismert megszűnések (`MEGSZUNT_TABLAK`) nélkül."""
+    return [ut for ut in LELTAR_TABLAK if ut not in MEGSZUNT_TABLAK and fajl_refnel(root, ref, ut) is None]
+
+
 def leltar_kulcsai(root, ref):
     """({tábla: {kulcs: sor}}, [hibaüzenet]) a teljes leltárra a ref-nél."""
     t, hibak = leltar_tartalma(root, ref)
@@ -571,11 +583,20 @@ def fagyasztas_vizsgalat(root, alap, fej):
     sajat = 'eszkozok/folt_kapu.py'
     regi_leltar = _leltar_kodbol(fajl_refnel(root, alap, sajat))
     uj_kod = fajl_refnel(root, fej, sajat)
+    atnevezett = set()
     for s in git_kell(root, '-c', 'core.quotepath=false', 'diff', '--name-status', '-M', '--diff-filter=R', alap,
                       *([fej] if fej else [])).split('\n'):
         m = s.split('\t')
         if len(m) == 3 and m[1] in LELTAR_TABLAK:
+            atnevezett.add(m[1])
+            if m[1] in MEGSZUNT_TABLAK and m[2].startswith(ARCHIVUM):
+                continue        # ismert megszűnés: a régi fájl archiválva, élő eszköz nem olvassa
             hibak.append((m[2], 0, 'a leltározott %s átnevezve: a javítótábla új néven is javítóréteg -- %s' % (m[1], miert)))
+    mai_leltar = set(LELTAR_TABLAK) if uj_kod is None else _leltar_kodbol(uj_kod)
+    for ut in hianyzo_tablak(root, fej):
+        if ut in mai_leltar and ut not in atnevezett and fajl_refnel(root, alap, ut) is not None:
+            hibak.append((ut, 0, 'a leltározott tábla megszűnt, de nem ismert megszűnés (MEGSZUNT_TABLAK): a kapu némán nulla '
+                          'sort látna; a tartalma csak a forrásadatba olvasztva szűnhet meg, név szerint'))
     if regi_leltar and uj_kod is not None:
         for ut in sorted(regi_leltar - _leltar_kodbol(uj_kod)):
             if fajl_refnel(root, fej, ut) is not None:
@@ -809,7 +830,11 @@ def main():
     if a.leltar:
         k, h = leltar_kulcsai(ROOT, fej)
         for tabla in sorted(k):
-            print('%s\t%d kulcs' % (tabla, len(k[tabla])))
+            if tabla in MEGSZUNT_TABLAK and fajl_refnel(ROOT, fej, tabla) is None:
+                print('%s\tmegszűnt, beolvadt: %s' % (tabla, MEGSZUNT_TABLAK[tabla]))
+            else:
+                print('%s\t%d kulcs' % (tabla, len(k[tabla])))
+        h += [(ut, 0, 'a leltározott tábla hiányzik') for ut in hianyzo_tablak(ROOT, fej)]
         for f, n, u in h:
             print('HIBA  %s:%d  %s' % (f, n, u))
         return 1 if h else 0
