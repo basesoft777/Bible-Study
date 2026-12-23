@@ -2071,7 +2071,7 @@ def _engedely_sorok(b):
         if e['fajta'] not in ATEMELT.FAJTAK:
             raise Hiba('%s: ismeretlen fajta: %s' % (hely, e['fajta']))
         kezi = e['hely_ellenorzes']
-        if e['fajta'] in ATEMELT.KEZI_FAJTAK:
+        if e['fajta'] in ATEMELT.HELYET_IGAZOLO:
             if not kezi.startswith(ATEMELT.KEZI_ELEJE) or not kezi[len(ATEMELT.KEZI_ELEJE):].strip():
                 raise Hiba('%s: hibás alak: a `hely_ellenorzes` oszlop `%s` sornál „%s<szöveg>”' % (hely, e['fajta'], ATEMELT.KEZI_ELEJE))
         elif kezi != '-':

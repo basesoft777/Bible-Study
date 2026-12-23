@@ -28,7 +28,7 @@ vagy a `TAHOT` hely maga a vers), `konyvcsere` (az egyetlen fajta, ahol az `uj` 
 vagy két könyvnév, illetve `TORZ_SZAVAK` helyére egyetlen könyvnév; mindkét tanú kell: a `SEFARIA_BDB` idézet együtt mutatja a
 könyvet és a számot, a `TAHOT` hely a célvers, a `VERSTABLA` `igehely_mt` megfeleltetése szerint; a zárt `EGYTANUS` listán a
 `TAHOT` egyedül is elég; a Sefaria-idézetben a könyvnév öröklődhet egy csak számokból és elválasztójelekből álló láncon, ha a
-célversben áll a szócikk Strong-száma). A `hely_ellenorzes` oszlop a kapu által nem mért hely kézi ellenőrzése: a `KEZI_FAJTAK`
+célversben áll a szócikk Strong-száma). A `hely_ellenorzes` oszlop a kapu által nem mért hely kézi ellenőrzése: a `HELYET_IGAZOLO`
 sorában „igazolt: …”, a többiben „-”; a kapu csak az alakját méri. `[BDB: …]` idézeten belülre nem adható. Ismeretlen fajta, hibás alak, duplikált sor: az egész
 lista hiba; a rögzített napló egyetlen sorához sem tartozó listasor hiba.
 """
@@ -57,7 +57,7 @@ ENGEDELY = 'naplok/BEOLVASZTAS/bdb_pr/engedelyezett_torlesek.tsv'
 ENGEDELY_OSZLOPOK = ('tabla', 'kulcs', 'mezo', 'cella_hash', 'elofordulas', 'regi', 'uj', 'fajta', 'bizonyitek', 'naplo_azon',
                     'hely_ellenorzes')
 # a kapu által nem mért hely kézi ellenőrzése: ezeknél a fajtáknál kötelező „igazolt: …”, a többinél „-”
-KEZI_FAJTAK = ('jel_folyamatos', 'ket_konyv', 'konyvcsere')
+HELYET_IGAZOLO = ('jel_folyamatos', 'ket_konyv', 'konyvcsere')
 KEZI_ELEJE = 'igazolt: '
 FAJTAK = ('jel_folyamatos', 'jel_hamis', 'kettozott_konyv', 'ket_konyv', 'konyvcsere')
 # `konyvcsere`: a hivatkozás előtt álló torz szavak zárt listája; a tapadt alaknál az elöl álló szó megmarad

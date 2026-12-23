@@ -152,11 +152,31 @@ class RegiMegjelenites(unittest.TestCase):
                 k = t.find(alak, k + 1)
         return False
 
-    def test_atiras_zarojel_alef_nem_ir_at(self):
+    # Az EGYETLEN név szerint, szöveghez kötött nyitott zárójel-eltérés (F241-KI23.9, a kapitány döntése 2026-12-23,
+    # gazda: KI23.7): a Sefaria „(cf. Qal 4)”-et ír, de a nyitó zárójelhez nincs szerkesztett tanú, ezért a gondozott
+    # szöveg nyers marad; a megjelenítésben az adat/szotar_hu_javitas.tsv H7121|40 sora pótolja.
+    # (cellák, a mai pontos darab, a három szabály szerinti darab, gazda)
+    NYITOTT_ZAROJEL = ((('magyar', 'H7121', 'teljes/forditas_hu'), ('magyar', 'H7121', '40/szakasz_hu')),
+                       'felolvastatni vö. Qal 4)', 'felolvastatni (vö. Qal 4)', 'KI23.7')
+
+    def _atirna(self, ny, st, t):
         A = self.A
+        return (A.atiras_javit(t, st, self.parok['atiras'], magyar=ny == 'magyar') != t
+                or A.zarojel_javit(t, st, self.parok['zarojel']) != t or A.maqqef_alef_javit(t) != t)
+
+    def test_atiras_zarojel_alef_nem_ir_at(self):
+        cellak, mai, javitott, gazda = self.NYITOTT_ZAROJEL
+        for kulcs in cellak:
+            talalat = [t for ny, st, n, t in self.cellak if (ny, st, n) == kulcs]
+            elavult = 'elavult nyitott tétel (%s): %s' % (gazda, '|'.join(kulcs))
+            self.assertEqual(len(talalat), 1, elavult)
+            t = talalat[0]
+            self.assertEqual(t.count(mai), 1, elavult + ': a szöveg megváltozott')
+            self.assertTrue(self._atirna(kulcs[0], kulcs[1], t), elavult + ': már nem tér el, törlendő')
+            # a cella minden más eltérése továbbra is bukás
+            self.assertFalse(self._atirna(kulcs[0], kulcs[1], t.replace(mai, javitott)), '|'.join(kulcs))
         rossz = [(ny, st, n) for ny, st, n, t in self.cellak
-                 if A.atiras_javit(t, st, self.parok['atiras'], magyar=ny == 'magyar') != t
-                 or A.zarojel_javit(t, st, self.parok['zarojel']) != t or A.maqqef_alef_javit(t) != t]
+                 if (ny, st, n) not in cellak and self._atirna(ny, st, t)]
         self.assertEqual(rossz, [])
 
     def test_a_sorrend_parok_a_szovegben_allnak(self):
@@ -179,17 +199,23 @@ class RegiMegjelenites(unittest.TestCase):
                       if nfd(m.group(0)) in tabla and not self._nyitott_helyen(ny, st, t, m.start(), m.end())]
         self.assertEqual(rossz, [])
 
-    @unittest.expectedFailure  # NYITOTT (F241-KI23.9): naplok/F241_KI23_9_torolt_tesztek.md 3. szakasz; adatdöntés
     def test_a_rafe_maqqef_a_szovegben_all(self):
-        rossz = []
+        # A tanú nélküli helyek név szerint nyitottak (nyitott_rafe.tsv, gazda: KI23.5): új hely és elavult tétel is bukás.
+        rossz = collections.Counter()
         for ny, st, n, t in self.cellak:
             if self.A.maqqef_javit(t) == t:
                 continue
             for m in re.finditer(r'\S*\u05bf\S*(?: \S+)?', t):
                 if self.A.maqqef_javit(m.group(0)) != m.group(0) \
                         and not self._nyitott_helyen(ny, st, t, m.start(), m.end()):
-                    rossz.append((ny, st, n, m.group(0)))
-        self.assertEqual(rossz, [])
+                    rossz[(ny, st, n, m.group(0))] += 1
+        with open(os.path.join(GYOKER, 'naplok', 'BEOLVASZTAS', 'bdb_pr', 'nyitott_rafe.tsv'), encoding='utf-8',
+                  newline='') as f:
+            s = [x.rstrip('\r').split('\t') for x in f.read().split('\n') if x and not x.startswith('#')]
+        lista = collections.Counter({tuple(x[:4]): int(x[5]) for x in s[1:]})
+        self.assertGreater(len(lista), 0)
+        self.assertEqual(sorted((rossz - lista).items()), [], 'listán kívüli hely')
+        self.assertEqual(sorted((lista - rossz).items()), [], 'elavult nyitott tétel (KI23.5)')
 
 
 class NincsJavitoreteg(unittest.TestCase):

@@ -631,6 +631,16 @@ class HibaokSzamlaloTeszt(unittest.TestCase):
         self.assertEqual((db, lap), (2, None))
         self.assertIn('H9999 sz2', peldak[1])
 
+    def test_bdb_irasjel_maradek(self):
+        """F241-KI23.9: a vegyes „,;” / „, ;” / „;,” maradék számít (egy futam egy találat); a „[…]” jeles kihagyás,
+        az azonos jel kettőzése és a rendes írásjelezés nem."""
+        sor = lambda sz, t: '\t'.join(['H9999', sz] + [''] * 9 + [t, '', ''])
+        self._ir_bdb([sor('1', 'a,; b'), sor('2', 'a, ; b ;, c'), sor('3', 'köves; , , talaj'),
+                      sor('4', 'szír […], […]; a,, b; c, d;; e')])
+        db, lap, peldak = HS.szamol_bdb_irasjel_maradek()
+        self.assertEqual((db, lap), (4, None))
+        self.assertTrue(peldak[0].startswith('H9999|1: '))
+
 
 # --- folt_szamlalo.py SECE-HEBER-BETUCSERE (F241-D20 merok: B82-tábla, nyers kulcs, S1/VALTOZAT szűkítés) ---
 import folt_szamlalo as FS  # noqa: E402

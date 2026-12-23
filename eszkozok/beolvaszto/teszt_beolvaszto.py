@@ -3715,7 +3715,7 @@ def _e(regi, uj, fajta, biz, k=EN_K % 9, elof=1, cella=None, tabla=M.SZAKASZOK, 
 def _engedely_ir(g, cellak, lista, fejlec='# Engedélylista'):
     sorok = [dict(e, cella_hash=e['cella_hash'] or B.cella_hash(cellak[e['kulcs']]),           # None: a fajta rendes alakja
                   hely_ellenorzes=e['hely_ellenorzes'] if e['hely_ellenorzes'] is not None else
-                  'igazolt: teszt' if e['fajta'] in M.KEZI_FAJTAK else '-') for e in lista]
+                  'igazolt: teszt' if e['fajta'] in M.HELYET_IGAZOLO else '-') for e in lista]
     return _ir(g, M.ENGEDELY, [fejlec, _sor(*M.ENGEDELY_OSZLOPOK)]
                + [_sor(*[e[o] for o in M.ENGEDELY_OSZLOPOK]) for e in sorok])
 
@@ -3884,7 +3884,7 @@ def test_zb3_onigazolas():
 def test_zb6_hely_ellenorzes():
     "`jel_folyamatos`, `ket_konyv`: „igazolt: …” kötelező; a másik két fajtánál pontosan „-”. Eltérésnél az egész lista hiba."
     for fajta, (cella, sor, e, strong) in _fajta_esetek().items():
-        kezi = fajta in M.KEZI_FAJTAK
+        kezi = fajta in M.HELYET_IGAZOLO
         rosszak = ('', '-', 'igazolt: ', 'igazolt:   ', 'igazolt:x', 'nem igazolt') if kezi else ('', 'igazolt: x', '- ')
         _eng(cella, [sor], [dict(e, hely_ellenorzes='igazolt: a fejszó' if kezi else '-')], 0, strong=strong)
         for rossz in rosszak:

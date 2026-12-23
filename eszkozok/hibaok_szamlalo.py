@@ -1097,6 +1097,30 @@ def szamol_bdb_maqqef_alef(gyoker=None):
     return db, None, peldak[:3]
 
 
+# --- BDB-IRASJEL-MARADEK: kettőzött írásjel a magyar BDB-szakaszszövegben ---
+OK_BDB_IRASJEL_MARADEK = 'BDB-IRASJEL-MARADEK'
+_IRASJEL_FUTAM = re.compile('[,;](?:[ \u200e\u200f]*[,;])+')
+
+
+def szamol_bdb_irasjel_maradek(hu_ut=None):
+    """BDB-IRASJEL-MARADEK (F241-KI23.9): a `bdb_szakasz_hu.tsv` `szoveg_hu` oszlopában a vessző és a pontosvessző
+    közvetlen (legfeljebb szóközzel, irányjellel elválasztott) „,;”, „, ;”, „;,”, „; ,” találkozásainak száma: egy
+    kiesett rész (szó, idegen írású alak) utáni maradék írásjel. A két azonos jel (`,,`, `;;`) nem számít, csak a
+    vegyes pár; a „[…]” jellel jelölt kihagyás nem találat, mert a jel a két írásjel között áll. A forrásból örökölt
+    (az angol `bdb_szakaszok.tsv`-ben is meglévő) helyet is számolja: az is a lapra kerül. A megjelenítéskori javítást
+    (`szotar_hu_javitas.tsv`) nem alkalmazza. `hu_ut`: másik tábla (a javítás előtti állapot méréséhez)."""
+    sorok = tsv_sorok(hu_ut or os.path.join(ADAT, 'bdb_szakasz_hu.tsv'))
+    fej = sorok[0]
+    i_strong, i_sor, i_hu = fej.index('strong'), fej.index('sorszam'), fej.index('szoveg_hu')
+    db, peldak = 0, []
+    for s in sorok[1:]:
+        for m in _IRASJEL_FUTAM.finditer(s[i_hu]):  # egy írásjelfutam („; , ,”) egy találat
+            if ',' in m.group() and ';' in m.group():
+                db += 1
+                peldak.append('%s|%s: %s' % (s[i_strong], s[i_sor], s[i_hu][max(0, m.start() - 15):m.end() + 5]))
+    return db, None, peldak[:3]
+
+
 # --- Fő futtatás ---
 REGISZTER = {
     OK_SZOTARI_JEL: szamol_szotari_jel,
@@ -1113,6 +1137,7 @@ REGISZTER = {
     OK_S9_USZ_EGYELEMU: szamol_s9_usz_egyelemu,
     OK_BDB_GLOSSZA_ELSO_ALANY: szamol_bdb_glossza_elso_alany,
     OK_BDB_MAQQEF_ALEF: szamol_bdb_maqqef_alef,
+    OK_BDB_IRASJEL_MARADEK: szamol_bdb_irasjel_maradek,
 }
 
 
