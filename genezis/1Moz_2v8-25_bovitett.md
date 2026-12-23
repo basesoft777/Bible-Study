@@ -185,7 +185,9 @@ Az "egy testté" (*bászár echád*) válás a Peshat szerint a férfi és a fel
 
 > 🔗 ⇒ **Efézus 5:31-32** *(beteljesedés)*
 > *"Annakokáért elhagyja az ember atyját és anyját, és ragaszkodik az ő feleségéhez; és lesznek ketten egy testté. Felette nagy titok ez: de én a Krisztusról és az egyházról szólok."* **(kulcsszó: egy test — görögül *szarka mian*; titok — görögül *müsztérion*)**
-> Pál idézi az 1Móz 2:24-et, és kifejezetten **"nagy titoknak"** (μυστήριον, *müsztérion*) nevezi — ez a legközvetlenebb, legexplicitebb újszövetségi visszautalás a jelen szakaszra. A beteljesedés Pál olvasata (l. a Sodot): az 1Móz 2:24 maga Krisztust és az egyházat nem említi. A két verset a Károli-kereszthivatkozás is összeköti (`scope=range:1Móz 2:24 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv+Karoli_KH_MEK.tsv(MEK 00161)+Karoli_KH_javitott.tsv | n=4 | ts=2026-12-23T17:10Z`).
+> Pál idézi az 1Móz 2:24-et, és kifejezetten **"nagy titoknak"** (μυστήριον, *müsztérion*) nevezi — ez a legközvetlenebb, legexplicitebb újszövetségi visszautalás a jelen szakaszra. A beteljesedés Pál olvasata (l. a Sodot): az 1Móz 2:24 maga Krisztust és az egyházat nem említi. A két verset a Károli-kereszthivatkozás is összeköti.
+
+【NAPLO: Ef 5:31 az 1Móz 2:24 kereszthivatkozásai közt: scope=range:1Móz 2:24 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv+Karoli_KH_MEK.tsv(MEK 00161)+Karoli_KH_javitott.tsv | n=4 | ts=2026-12-23T17:10Z】
 
 *Összegzés:* Ezek az igehelyek együtt mutatják, hogy 1Móz 2:8-25 nem elszigetelt előtörténet: a kert és az élet fája az új teremtésben tér vissza, a munka-megbízás a szent sátor szolgálatában folytatódik, a házassági egység pedig a Szentírás egészén át — egészen az apostoli "nagy titok" kijelentéséig — normatív és mélyülő jelentést nyer.
 
