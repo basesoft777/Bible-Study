@@ -4,7 +4,7 @@
 
 Cserénként a szócikk SAJÁT Sefaria-cikkében (BDB / BDB Aramaic Dictionary, `strong_numbers`; ennek híján címszó)
 keresi az új és a régi alakot egész szavakként: héber futam pontosan (NFC) és mássalhangzósan, igehely a cikk
-`data-ref` hivatkozásai között, egyéb változásnál a szó szerinti darab. Ha bármelyik alak pontosan megvan, a pontos
+`data-ref` hivatkozásai között (a bdb_jp_sefaria.tsv nem tanú: az `mt_vers` oszlopa a saját adatunkból való), egyéb változásnál a szó szerinti darab. Ha bármelyik alak pontosan megvan, a pontos
 egyezés dönt, különben a mássalhangzós. A `tanuk` mezőbe csak pontos, egyoldalú (új igen, régi nem) egyezés kerül:
 `SEFARIA_BDB::fájl.json::igazol::idézet`, a tanúkapu idézetkeresőjével ellenőrizve. A kimenet: a naplo.tsv `tanuk`
 mezője, ellentmondas.tsv és a naplo_osszegzes.md táblázata. Archívum: PARDES_TANU_BDB. `[--ir]`; TSV: split / join.
@@ -27,6 +27,7 @@ sys.path[:0] = [os.path.join(GY, 'eszkozok', 'beolvaszto'), ITT]
 os.environ.setdefault('PARDES_TANU_BDB', os.path.expanduser('~/tanu_archivum/pardes_tanu/bdb/api'))
 import beolvaszt as B  # noqa: E402
 import beolvaszt_maqqef_javit as M  # noqa: E402
+import vers_proba as V  # noqa: E402
 
 MAPPA = 'naplok/BEOLVASZTAS/bdb_pr/'
 NAPLO, ELL, OSSZ = MAPPA + 'naplo.tsv', MAPPA + 'ellentmondas.tsv', MAPPA + 'naplo_osszegzes.md'
@@ -118,13 +119,14 @@ class Cikkek:
 
     HIV = re.compile(r'(?<![\w:])(?:((?:[1-5] ?)?[A-ZÁÉÍÓÖŐÚÜ][A-Za-záéíóöőúüű]+)\.? ?)?(\d{1,3})[:·](\d{1,3})')
 
-    def hivek(self, elozo, darab):
-        """A `darab` igehelyei (a könyv a megelőző szövegből is öröklődik); a csonka számok nem számítanak."""
-        t, konyv, ki = elozo + darab, None, set()
+    def hivek(self, elozo, darab, utana=''):
+        """A `darab`-ot érintő igehelyek (a könyv a megelőző szövegből is öröklődik; a könyvnév-csere fejezet:verse az
+        utána álló szövegből jön)."""
+        t, konyv, ki = elozo + darab + utana, None, set()
         for m in self.HIV.finditer(t):
             if m[1]:
                 konyv = self.konyv.get(m[1].replace(' ', ''), konyv if m[1] in ('Qr', 'Kt') else None)
-            if m.end() > len(elozo) and konyv:
+            if m.end() > len(elozo) and m.start() < len(elozo) + len(darab) and konyv:
                 ki.add((konyv, int(m[2]), int(m[3])))
         return ki
 
@@ -137,7 +139,7 @@ def keres_heber(szovegek, f, pontos):
     return None
 
 
-def itel(ck, st, elozo, regi, uj):
+def itel(ck, st, elozo, regi, uj, utana):
     """(kategória-alap, tanútétel vagy '', régi-idézet, fajta): alap = 'uj' | 'regi' | 'mindketto' | 'egyik_sem' |
     'nincs_cikk'."""
     szovegek, refek = ck(st)
@@ -146,9 +148,9 @@ def itel(ck, st, elozo, regi, uj):
     fr, fu = futamok(regi), futamok(uj)
     hr = [x for x in fr if x not in fu]
     hu = [x for x in fu if x not in fr]
-    rr, ru = ck.hivek(elozo, regi), ck.hivek(elozo, uj)
+    rr, ru = ck.hivek(elozo, regi, utana), ck.hivek(elozo, uj, utana)
     rr, ru = rr - ru, ru - rr
-    uj_t, regi_t, idezet = [], [], None
+    idezet = None
     if hu or hr or ru or rr:
         fajta = 'héber' if hu or hr else 'igehely'
         pontos = {'u': bool(hu or ru) and all(keres_heber(szovegek, x, True) for x in hu) and all(x in refek for x in ru),
@@ -191,7 +193,7 @@ def itel(ck, st, elozo, regi, uj):
         van, idezet, ridez = {'u': bool(ua), 'r': bool(ra)}, ua, ra
     alap = ('mindketto' if van['u'] and van['r'] else 'uj' if van['u'] else 'regi' if van['r'] else 'egyik_sem')
     tetel = ''
-    if alap == 'uj' and szint == 'pontos' and idezet:
+    if alap == 'uj' and szint == 'pontos' and idezet and idezet[0]:
         fajl, q = idezet
         q = q.strip()
         if len(''.join(q.split())) >= 2 and '::' not in q and ';;' not in q:
@@ -212,7 +214,9 @@ def main():
     jegyzek = B.Jegyzek.betolt(GY)
     ma = B.Tablak(GY)
     tabla_i = {}
-    tabla, ell = collections.defaultdict(collections.Counter), []
+    tabla, ell, kategoriak = collections.defaultdict(collections.Counter), [], []
+    versek = V.Versek()
+    vn = V.Naplo(versek)
     stat = collections.Counter()
     for n in range(2, len(sorok)):
         m = sorok[n].split('\t')
@@ -228,7 +232,19 @@ def main():
         ny = 'angol' if r['tabla'].endswith('bdb_szakaszok.tsv') else 'magyar'
         tanuk = [x for x in r['tanuk'].split(' ;; ') if x and not x.startswith('SEFARIA_BDB::')]
         tahot = any(x.startswith('TAHOT::') for x in tanuk)
-        alap, tetel, ridez, szint, fajta = itel(ck, kulcs['strong'], cella[max(p - 200, 0):p], r['regi'], r['uj'])
+        alap, tetel, ridez, szint, fajta = itel(ck, kulcs['strong'], cella[max(p - 200, 0):p], r['regi'], r['uj'],
+                                                cella[p + len(r['uj']):p + len(r['uj']) + 12])
+        res = 'res_dalet' in r['ok'].split('+')
+        proba = vn.proba(r) if alap == 'regi' or (res and not tetel) else None
+        # verstanú: a res_dalet és az ellentmondó cseréknél, ha az idézett vers az újat igazolja, a régit nem
+        if proba and proba['eredmeny'] == 'uj':
+            h, q = proba['uj'][0]
+            item = 'TAHOT::%s::igazol::%s' % (h, q.strip())
+            if jegyzek.idezet_megvan('TAHOT', h, q.strip()):
+                stat['verstanú ' + ny] += 1
+                if item not in tanuk and not tahot:
+                    tanuk.insert(0, item)
+                    tahot = True
         if tetel:
             _nev, fajl, _i, q = tetel.split('::', 3)
             if jegyzek.idezet_megvan('SEFARIA_BDB', fajl, q):
@@ -248,6 +264,11 @@ def main():
             kat = '7 nincs cikk' if alap == 'nincs_cikk' else '6 egyik sem'
         ok = r['ok']
         osztalyok = ['azonositatlan'] if ok.startswith('azonositatlan') else ok.split('+')
+        if fajta != 'igehely':
+            osztalyok = ['hivatkozas (nem igehely: pótjel, idegen írás)' if o == 'hivatkozas' else o
+                         for o in osztalyok]
+        kategoriak.append([r['azon'], ny, kulcs['strong'], kulcs.get('sorszam') or kulcs.get('jelentes_szam', ''),
+                           ok, kat, szint if alap in ('uj', 'regi', 'mindketto') else '', fajta])
         for o in osztalyok:
             tabla[(o, ny)][kat] += 1
         tabla[('ÖSSZES CSERE', ny)][kat] += 1
@@ -258,7 +279,10 @@ def main():
         if kat == '4 ELLENTMOND':
             fajl, q = ridez
             ell.append([r['azon'], ny, kulcs['strong'], kulcs.get('sorszam') or kulcs.get('jelentes_szam', ''), ok,
-                        r['regi'], r['uj'], szint, fajl, q, 'TAHOT' if tahot else ''])
+                        r['regi'], r['uj'], szint, fajl, q, 'TAHOT' if tahot else '', ', '.join(proba['versek']),
+                        ' | '.join('%s: %s' % (h, versek.szoveg(h)) for h in proba['versek'] if h in versek.vers),
+                        proba['eredmeny']])
+            stat['ellentmondó, vers: %s %s' % (proba['eredmeny'], ny)] += 1
         m[ix['tanuk']] = ' ;; '.join(tanuk)
         sorok[n] = '\t'.join(m)
     for k, v in sorted(stat.items()):
@@ -285,7 +309,10 @@ def main():
         with open(os.path.join(GY, ELL), 'w', encoding='utf-8', newline='\n') as f:
             f.write('\n'.join(['# A Sefaria BDB-cikk a RÉGI alakot írja, az újat nem (F241-KI23.9). Mérés, nem javítás.',
                                'azon\tnyelv\tstrong\tszakasz\tok\tregi\tuj\tegyezes\tsefaria_fajl\tsefaria_idezet\t'
-                               'masik_tanu'] + ['\t'.join(x) for x in ell]) + '\n')
+                               'masik_tanu\tidezett_vers\tvers_szavai\tvers_igazolja'] + ['\t'.join(x) for x in ell])
+                    + '\n')
+        V.tsv_ir('kategoriak.tsv', 'A cserék Sefaria-kategóriája (F241-KI23.9). Fogyasztó nem olvassa.',
+                 ['azon', 'nyelv', 'strong', 'szakasz', 'ok', 'kategoria', 'egyezes', 'fajta'], kategoriak)
         with open(os.path.join(GY, OSSZ), encoding='utf-8') as f:
             regi = f.read().split('\n## Sefaria BDB mint második tanú')[0]
         regi = regi.replace('Két független tanúval: **0** (angol 0, magyar 0).',
