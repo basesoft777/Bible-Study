@@ -44,7 +44,9 @@ def _betuszam(t):
 _R0 = re.compile('(%s)([%s][%s]*)%s(\\s+)%s(?=[%s])' % ('[%s][%s%s]*?' % (BETU, BETU, JEL), BETU, JEL.replace(RAFE, ''), RAFE,
                                                          GERES, BETU))
 # R1: magában álló rövid (1–2 betűs) szó, utána szóköz (vessző) és a következő szó elején a geres: a geres a rövid szóé
-_R1 = re.compile('(?<![%s%s%s])((?:[%s][%s]*){1,2})(\\s*,?\\s+)%s(?=[%s])' % (BETU, JEL, GERES, BETU, JEL, GERES, BETU))
+# Kivétel: a magában álló „׳י” maga a rövidítés (יהוה): ott a geres nem a megelőző szóé, az R2 teszi a jód után (H5127)
+_R1 = re.compile('(?<![%s%s%s])((?:[%s][%s]*){1,2})(\\s*,?\\s+)%s(?!י[%s]*(?![%s%s]))(?=[%s])'
+                 % (BETU, JEL, GERES, BETU, JEL, GERES, JEL, BETU, JEL, BETU))
 # R2: a szó elején álló geres egy legfeljebb háromjegyű szón: a szó végére („׳הַבּ” → „הַבּ׳”)
 _R2 = re.compile('(?<![%s%s%s])%s((?:[%s][%s]*){1,3})(?![%s%s%s])' % (BETU, JEL, GERES, GERES, BETU, JEL, BETU, JEL, GERES))
 # R3: hosszú szó elején álló geres egy héber futamban, amelyben magában álló egybetűs szó van geres nélkül: a geres azé
