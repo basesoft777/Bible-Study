@@ -1,0 +1,138 @@
+# GENERÁLT: eszkozok/karoli_halo/besorolo.py ANTROP-001 — kézzel nem szerkesztendő; háttérréteg, nem motívum-igazolás (D74)
+# scope=ANTROP-001 Károli-szó háló: lelki+lélek+szellem+szellemi | forras=Karoli_1908.tsv, TAHOT/TAGNT_kivonat.tsv, adat/karoli_strong/parok_*.tsv (modell-kimenet), adat/szoto/karoli_szotari_alak.tsv, glosszak_heber_hu.tsv, forditasok.tsv, SDBH/SDGNT_domenek.tsv (CC BY-SA 4.0, © United Bible Societies; konkordancia/SDBH_SDGNT_README.md) | strong=G4151+G4152+G5590+G5591+H2416+H5315 | n=135 | ts=2026-12-23T10:12Z
+id	strong	lexema_nev	karoli_szotari_alak	igazolas	versszam	halon_kivul	peldaversek
+ANTROP-001	G4151	πνεῦμα (pneuma) G4151	szerint	a	4	0	1Pét 3:18, 2Kor 12:18, Gal 5:16
+ANTROP-001	G4151	πνεῦμα (pneuma) G4151	szent		2	0	Ef 5:18, Júd 1:19
+ANTROP-001	G4151	πνεῦμα (pneuma) G4151	ajándék		1	0	1Kor 14:12
+ANTROP-001	G4151	πνεῦμα (pneuma) G4151	felett		1	0	Mt 10:1
+ANTROP-001	G4151	πνεῦμα (pneuma) G4151	lehellet		1	1	2Thessz 2:8
+ANTROP-001	G4151	πνεῦμα (pneuma) G4151	maga		1	1	ApCsel 19:21
+ANTROP-001	G4151	πνεῦμα (pneuma) G4151	szelek		1	1	Zsid 1:7
+ANTROP-001	G4151	πνεῦμα (pneuma) G4151	szél		1	1	Ján 3:8
+ANTROP-001	G4151	πνεῦμα (pneuma) G4151	valót		1	0	1Thessz 5:23
+ANTROP-001	G4151	πνεῦμα (pneuma) G4151	által		1	0	Gal 5:5
+ANTROP-001	G4152	πνευματικός (pneumatikosz) G4152	ajándék	a	3	0	1Kor 12:1, 1Kor 14:1, 1Kor 14:37
+ANTROP-001	G4152	πνευματικός (pneumatikosz) G4152	részes		1	0	1Kor 14:37
+ANTROP-001	G5590	ψυχή (pszükhé) G5590	élet	a	21	21	1Ján 3:16, ApCsel 15:26, ApCsel 20:24
+ANTROP-001	G5590	ψυχή (pszükhé) G5590	lelkeit	a	3	3	Jak 1:21, Mt 11:29, Zsid 12:3
+ANTROP-001	G5590	ψυχή (pszükhé) G5590	éle	a	3	3	Jel 8:9, Luk 12:23, Mt 6:25
+ANTROP-001	G5590	ψυχή (pszükhé) G5590	halál		2	2	Mt 2:20, Róm 11:3
+ANTROP-001	G5590	ψυχή (pszükhé) G5590	életünk		2	2	1Ján 3:16, ApCsel 27:10
+ANTROP-001	G5590	ψυχή (pszükhé) G5590	élt		2	2	Luk 12:22, Mt 6:25
+ANTROP-001	G5590	ψυχή (pszükhé) G5590	bizonytalanság		1	1	Ján 10:24
+ANTROP-001	G5590	ψυχή (pszükhé) G5590	felől		1	1	Mt 6:25
+ANTROP-001	G5590	ψυχή (pszükhé) G5590	szerint		1	0	ApCsel 27:37
+ANTROP-001	G5590	ψυχή (pszükhé) G5590	szív		1	0	Zsid 4:12
+ANTROP-001	G5590	ψυχή (pszükhé) G5590	áll		1	1	Jel 16:3
+ANTROP-001	G5590	ψυχή (pszükhé) G5590	érzés		1	0	Fil 1:27
+ANTROP-001	G5591	ψυχικός (pszükhikosz) G5591	érzéki	a	4	0	1Kor 2:14, 1Kor 15:44, 1Kor 15:46
+ANTROP-001	G5591	ψυχικός (pszükhikosz) G5591	test		1	1	Jak 3:15
+ANTROP-001	H2416	חַי (chaj) H2416	élet	a	108	92	1Kir 4:21, 1Kir 11:34, 1Kir 15:5
+ANTROP-001	H2416	חַי (chaj) H2416	él	a	66	53	1Kir 1:29, 1Kir 2:24, 1Kir 3:22
+ANTROP-001	H2416	חַי (chaj) H2416	élő	a	56	48	1Kir 3:26, 1Kir 3:27, 1Móz 1:20
+ANTROP-001	H2416	חַי (chaj) H2416	vad	a	51	50	1Móz 1:24, 1Móz 1:25, 1Móz 1:30
+ANTROP-001	H2416	חַי (chaj) H2416	élek	a	26	25	1Sám 20:14, 4Móz 14:21, 4Móz 14:28
+ANTROP-001	H2416	חַי (chaj) H2416	élők	a	26	25	1Sám 25:29, 4Móz 16:48, Ez 7:13
+ANTROP-001	H2416	חַי (chaj) H2416	áll	a	22	19	1Móz 1:28, 1Móz 8:19, 3Móz 11:2
+ANTROP-001	H2416	חַי (chaj) H2416	éle	a	14	12	1Móz 2:9, 1Móz 3:22, 1Móz 3:24
+ANTROP-001	H2416	חַי (chaj) H2416	eleven	a	10	10	1Kir 20:18, 2Kir 7:12, 2Kir 10:14
+ANTROP-001	H2416	חַי (chaj) H2416	lelkes	a	10	7	Ez 1:5, Ez 1:13, Ez 1:14
+ANTROP-001	H2416	חַי (chaj) H2416	élt	a	10	9	1Móz 25:6, 2Sám 1:23, 2Sám 12:21
+ANTROP-001	H2416	חַי (chaj) H2416	állat	a	5	4	1Móz 8:21, 1Móz 9:2, 4Móz 35:3
+ANTROP-001	H2416	חַי (chaj) H2416	élve	a	4	4	1Sám 15:8, 2Krón 25:12, Ez 7:13
+ANTROP-001	H2416	חַי (chaj) H2416	esztendő	a	3	3	1Móz 18:10, 1Móz 18:14, 2Kir 4:16
+ANTROP-001	H2416	חַי (chaj) H2416	élne	a	3	2	2Sám 19:6, Jón 4:3, Jón 4:8
+ANTROP-001	H2416	חַי (chaj) H2416	élnek	a	3	3	2Móz 4:18, Préd 9:5, Zsolt 38:20
+ANTROP-001	H2416	חַי (chaj) H2416	eleve		2	2	1Kir 3:25, 2Móz 21:35
+ANTROP-001	H2416	חַי (chaj) H2416	gyülekezet		2	1	Zsolt 68:11, Zsolt 74:19
+ANTROP-001	H2416	חַי (chaj) H2416	nyers		2	2	1Sám 2:15, Zsolt 58:10
+ANTROP-001	H2416	חַי (chaj) H2416	vadállatokat		2	2	Ez 5:17, Ez 14:15
+ANTROP-001	H2416	חַי (chaj) H2416	élj		2	0	2Sám 11:11, 5Móz 30:6
+ANTROP-001	H2416	חַי (chaj) H2416	egész		1	0	Jób 33:28
+ANTROP-001	H2416	חַי (chaj) H2416	ember		1	1	Préd 7:2
+ANTROP-001	H2416	חַי (chaj) H2416	fenevad		1	0	Zsolt 74:19
+ANTROP-001	H2416	חַי (chaj) H2416	fáj		1	1	Péld 3:18
+ANTROP-001	H2416	חַי (chaj) H2416	hosszú		1	1	Ez 7:13
+ANTROP-001	H2416	חַי (chaj) H2416	ki		1	1	Ézs 38:19
+ANTROP-001	H2416	חַי (chaj) H2416	megújulás		1	1	Ézs 57:10
+ANTROP-001	H2416	חַי (chaj) H2416	sereg		1	1	2Sám 23:11
+ANTROP-001	H2416	חַי (chaj) H2416	tábor		1	1	2Sám 23:13
+ANTROP-001	H2416	חַי (chaj) H2416	vadállat		1	1	Jób 37:7
+ANTROP-001	H2416	חַי (chaj) H2416	vadállatok		1	1	Ez 14:15
+ANTROP-001	H2416	חַי (chaj) H2416	való		1	0	Jób 33:28
+ANTROP-001	H2416	חַי (chaj) H2416	világ		1	1	Préd 6:12
+ANTROP-001	H2416	חַי (chaj) H2416	éhség		1	1	Jób 39:1
+ANTROP-001	H2416	חַי (chaj) H2416	élethossziglan		1	1	Zsolt 30:6
+ANTROP-001	H2416	חַי (chaj) H2416	életű		1	1	Ez 7:13
+ANTROP-001	H2416	חַי (chaj) H2416	élsz		1	1	1Móz 46:30
+ANTROP-001	H2416	חַי (chaj) H2416	élünk		1	1	5Móz 5:3
+ANTROP-001	H2416	חַי (chaj) H2416	ételül		1	1	Péld 27:27
+ANTROP-001	H2416	חַי (chaj) H2416	íny		1	0	Jób 33:20
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	élet	a	67	65	1Kir 1:12, 1Kir 2:23, 1Kir 19:2
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	maga	a	35	35	3Móz 11:43, 3Móz 11:44, 3Móz 16:29
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	ember	a	22	22	2Móz 12:16, 3Móz 7:20, 3Móz 7:21
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	valaki	a	16	16	3Móz 2:1, 3Móz 4:2, 3Móz 5:1
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	szív	a	9	6	1Sám 1:15, 2Kir 4:27, 2Sám 3:21
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	áll	a	7	7	1Móz 1:20, 1Móz 1:24, 1Móz 9:12
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	kivánság	a	6	6	5Móz 21:14, Péld 6:30, Péld 13:25
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	lelkű	a	4	4	Bír 5:18, Jer 3:11, Ézs 49:7
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	halál	a	3	3	1Kir 19:10, 1Sám 22:22, 2Móz 4:19
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	ilyen	a	3	3	3Móz 22:6, 3Móz 23:30, 4Móz 9:13
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	mag	a	3	3	Eszt 4:13, Eszt 9:31, Józs 23:11
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	saját	a	3	0	1Sám 18:1, 1Sám 18:3, 1Sám 20:17
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	én	a	3	3	1Kir 19:14, Jer 18:20, Zsolt 88:15
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	agyon		2	2	1Móz 37:21, 5Móz 19:6
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	az		2	2	2Kir 10:24, 4Móz 15:30
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	hal		2	2	2Kir 10:24, 3Móz 22:4
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	holttest		2	2	4Móz 5:2, 4Móz 6:11
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	kívánság		2	2	5Móz 23:24, Préd 6:7
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	személy		2	2	2Kir 12:4, 3Móz 27:2
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	állat		2	2	1Móz 2:19, 3Móz 11:46
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	akarat		1	1	1Sám 2:35
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	barom		1	1	3Móz 24:18
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	bosszúm		1	1	2Móz 15:9
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	cselédeket		1	1	1Móz 12:5
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	csúfolás		1	1	Ez 16:27
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	elevenítő		1	1	1Móz 9:4
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	ellen		1	1	3Móz 17:10
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	elme		1	1	Én 6:9
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	falat		1	1	Ézs 58:10
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	fel		1	1	Zsolt 124:4
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	felől		1	1	Zsolt 142:5
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	halottal		1	1	3Móz 21:1
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	harag		1	1	Péld 19:18
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	hasa		1	0	Ézs 29:8
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	hol		1	1	3Móz 19:28
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	holtember		1	1	4Móz 9:10
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	hull		1	1	Hag 2:13
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	kedv		1	1	1Krón 28:9
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	kell		1	1	2Kir 10:24
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	ki		1	1	3Móz 7:20
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	lehellet		1	1	Jób 41:21
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	lelkendezve		1	1	Zsolt 17:9
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	meg		1	1	2Kir 10:24
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	mi		1	1	Zsolt 124:5
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	más		1	0	Ez 13:18
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	nép		1	1	1Móz 14:21
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	senki		1	1	4Móz 35:30
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	szab		1	1	Jer 34:16
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	szivűeknek		1	1	Jób 3:20
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	száj		1	1	Hab 2:5
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	szám		1	0	1Móz 46:15
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	szívű		1	1	Péld 31:6
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	tartozók		1	1	2Móz 16:16
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	test		1	1	4Móz 6:6
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	tetszés		1	1	Zsolt 105:22
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	torok		1	1	Ézs 5:14
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	utolsó		1	1	Ézs 58:10
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	valamely		1	0	Ez 33:6
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	veszélyeztetés		1	1	Sir 5:9
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	által		1	1	Hag 2:13
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	éle		1	1	3Móz 17:11
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	életünk		1	1	Józs 9:24
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	élt		1	1	1Móz 9:5
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	érzékiség		1	1	Jer 2:24
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	érzés		1	1	Péld 12:9
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	étvágyuknak		1	1	Hós 9:4
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	önlelkét		1	1	Ézs 53:10
+ANTROP-001	H5315	נֶ֫פֶשׁ (nefes) H5315	önmaga		1	1	Péld 13:3
