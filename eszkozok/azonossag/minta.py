@@ -52,6 +52,8 @@ def kartya_szavak(lap):
 def szamozas(lista):
     e = T.mero(T.REPO, {'szamozas': True})['szamozas']
     print('BDB-szócikk: %d, a cikk nem renderelhető: %d' % (e['strongok'], len(e['hibak'])))
+    if len(e['hibak']) * 100 > e['strongok']:       # a mérő hibája soha nem adhat néma nullát
+        raise SystemExit('HIBA: a szócikkek több mint 1%%-a nem renderelhető, a számok nem érvényesek; pl. %s' % e['hibak'][:3])
     halmazok = [('minden BDB-szócikk', None)] + [('%s 4.2 kártyák' % lap, kartya_szavak(lap)) for lap in LAPOK]
     for nev, szavak in halmazok:
         s = [x for x in e['sorok'] if szavak is None or x[0] in szavak]

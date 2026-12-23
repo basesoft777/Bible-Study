@@ -237,7 +237,8 @@ class Fa:
         L = self.lap()
         s, K = L['Strong'](strong), L['K']
         bek = K.Bekezdes([L['KL']._jelolt(L['k'], s, szoveg)])
-        K.forrasjavitas(bek, strong, L['g'].javitasok)
+        if hasattr(K, 'forrasjavitas'):      # a KI23.9 után a javítás az adatban van, a lap-láncnak nincs ilyen lépése
+            K.forrasjavitas(bek, strong, L['g'].javitasok)
         K.izolal(bek)
         K.karoli_szamozas(bek, self.terkep(strong) if terkep is None else terkep, L['karoli'], L['b'], s)
         K.takaritas(bek)
