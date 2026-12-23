@@ -66,7 +66,7 @@ ELTÉRÉS: 2 tétel
 | A2 | OK | 276, 346 | Az elavult „hátralévő” jegyzetek a mai állapotot mondják. |
 | A3–A5 | OK | 234 | Új tematikus párhuzam és új tanító nincs; a Remez változatlan. |
 | A6 | OK | – | A CI E2–E37 jobja zöld; a megérintett sorokon tartalmi gondot az 1–2. tételen kívül nem láttam. |
-| ⛔ pontok, döntési pont | OK | – | Merge, `adat/` írása, végleges döntésszám nincs; a helyőrző `DT-F75m`. |
+| ⛔ pontok, döntési pont | OK | – | Merge, `adat/` írása, végleges döntésszám nincs; a helyőrző `DT1259`. |
 
 **Látott, a hatókörön kívüli (tájékoztatás):**
 - Az Ef 4:24 mint *eikón*-hely a menetnapló szerint a kereszthivatkozás-naplóban és a motívumnaplóban is áll; a gazda a TZ1 listájára adta.

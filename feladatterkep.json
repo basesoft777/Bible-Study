@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-23",
-   "commit": "0c7341c4d"
+   "commit": "88c4aa61f"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -10042,6 +10042,18 @@
      "🟢"
     ],
     "sor": 1184,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1259",
+    "feladat": "#75 TANULMANY_JAVITAS, 7. menet (TM3.3): a DT1242 és a DT1241 alkalmazása az 1Móz 1:2–2:3 tanulmányban",
+    "kerdes": "A jóváhagyott kész szövegen túl mi igazodjon a javított *celem*- és *bará*-érvhez?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1189,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }
