@@ -13,6 +13,10 @@ A visszakerülő sor tiltólista-ütközése (`elutasitott_cserek.tsv`) a tiltá
 javított alak hibás (cáfolt átolvasás, vak mintában rontott, harmadik alak) → `nyitott`, a tanú idézetével; `C` az ok a
 naplókból nem derül ki → visszakerül, gazda KI23.5; `–` nincs ütközés. A kézzel visszaellenőrzött kivételek: `KEZI`.
 
+A kapitány két későbbi listája felülírja a csoportosítást: `vak/konyvszam_itelet.tsv` (a cáfolt könyv- és versszámsorok
+vak ítélete, `sorsa`), `vesszo_javitosorok.tsv` (ahol a „, ;” helyére nem került „[…]” jel, a sor visszakerül). A
+mai szöveghez rövidített sorok: `ROVIDITETT`; az ok nélkül álló sorok ok_id-je: `OK_POTLAS`.
+
   (alap) csak besorolás és összesítő · --ir a három fájl kiírása G-be
 TSV: split('\\t') / '\\t'.join, csv modul nélkül.
 """
@@ -41,6 +45,10 @@ JEL = '[…]'
 _ZAROJEL = 'a tanú a javítósor cseréjét (a csukó zárójel helyreállítását) igazolja; a kifogás a sor nem érintett részére szól'
 _IGEVERS = ('a Sefaria a nyomtatott mű alakját írja, az idézett vers viszont a nyers alakot cáfolja (átolvasás: igazolt): '
             'a javított alakot tanú nem mondja hibásnak')
+MEGJEGYZES = 'a hibás alak a mai szöveghez rövidítve (F241-KI23.9)'
+# (Strong, kulcs): (a régi hosszú sor hibás alakjának vége, a mai cellára illő rövid alak mintája, törlendő jel, ok_id)
+ROVIDITETT = {('H8415', '5'): ('; de itt', r'\S+,; de itt', ',', 'L12-BETUCSERE')}
+OK_POTLAS = {('H8415', '10'): 'pontcim', ('H6340', '7'): 'pontcim'}
 _IGEVERS_HELYEK = {('H2174', '4'), ('H5871', '4'), ('H7084', '2'), ('H7597', '2'), ('H8040', '3'), ('H8275', '2'),
                    ('H8559', '5')}
 KEZI = {k: ('A', _ZAROJEL) for k in (
@@ -122,6 +130,10 @@ def osztaly(elotte, t, hibas, javitott):
         not javitott or t.count(javitott) >= utana.count(javitott))
     if darab and jo in t and (rossz not in t or rossz in jo):
         return 'benne', 'a javított alak a környezetével a cellában áll'
+    if n_t == 0:
+        hely = lekepez(elotte, t, max(p - KORNYEZET, 0), p + len(hibas) + KORNYEZET)
+        if hely.count(JEL) > elotte[max(p - KORNYEZET, 0):p + len(hibas) + KORNYEZET].count(JEL):
+            return 'nyitott', 'a helyre „[…]” jel került (D79), a régi sor nem kell; a helyén: „%s”' % hely[:160]
     if darab and n_t == 0:
         return 'benne', 'darabra: a javított alak megvan, a hibás nincs (a környezete átírva)'
     if darab and not (n_t == 1 and fedetlen(t, hibas, javitott)):  # a hibás alak a javítotton belül áll
@@ -257,6 +269,15 @@ class Tanuk:
         return 'A', 'csak a két tanú hiánya; ellentétes tanú nincs'
 
 
+def listak(gyoker):
+    """({(Strong, kulcs, régi, új): sorsa} a könyvszám-ítéletből, {(Strong, kulcs, hibás, javított)} a vesszőlistából)."""
+    konyvszam = {(d['strong'], d['kulcs'], d['nyers'], d['javitott']): (d['sorsa'], d['eredmeny'], d['indok'])
+                 for d in tsv_dict(gyoker, BDB_PR + 'vak/konyvszam_itelet.tsv')}
+    vesszo = {(d['strong'], d['kulcs'], d['hibas_alak'], d['javitott_alak'])
+              for d in tsv_dict(gyoker, BDB_PR + 'vesszo_javitosorok.tsv')}
+    return konyvszam, vesszo
+
+
 def konyvek(gyoker):
     nevek = set()
     for s in fajl(gyoker, 'konkordancia/Konyv_normalizalo_tabla.tsv').split('\n')[1:]:
@@ -294,6 +315,7 @@ def main():
     torolt_utan = {s for s, _d in tabla(git_szoveg(g, a.torolt, JAVITAS))[1]}
     torolt = {s for s, d in alap_sorok if s not in torolt_utan and d['szotar'] == 'BDB'}
     mai_fej, mai_sorok = tabla(fajl(g, JAVITAS))
+    mai_sorok = [(s, d) for s, d in mai_sorok if not d['indok'].endswith(MEGJEGYZES)]  # a szkript saját sorai
     megtartott = [(s, d) for s, d in mai_sorok if s not in torolt]
     alap_halmaz = {s for s, _d in alap_sorok}
     hianyzik = [s for s, _d in alap_sorok if s not in torolt and s not in {m for m, _x in megtartott}]
@@ -315,6 +337,9 @@ def main():
             tiltott[m.group(1)].append((d['regi'], d['uj'], d['ok']))
     rx = konyvek(g)
     tanuk = Tanuk(g)
+    konyvszam, vesszo = listak(g)
+    latott_konyvszam, latott_vesszo = set(), set()
+    rovid_sorok = []
 
     alap_fut, mai_fut = dict(alap_cella), dict(mai_cella)
     eredmeny, ki_sorok = [], []
@@ -341,6 +366,11 @@ def main():
             else:
                 o, ok = osztaly(elotte, t, d['hibas_alak'], d['javitott_alak'])
             cs = '–'
+            negyes = (d['strong'], d['kulcs'], d['hibas_alak'], d['javitott_alak'])
+            if negyes in konyvszam:
+                latott_konyvszam.add(negyes)
+            if negyes in vesszo:
+                latott_vesszo.add(negyes)
             if o == 'visszakerul':
                 utk = []
                 for regi, uj, tok in tiltott.get(d['strong'], ()):
@@ -349,11 +379,32 @@ def main():
                 cs, indok = tanuk.csoport(d['strong'], d['kulcs'], t, d['hibas_alak'], d['javitott_alak'], utk)
                 if utk:
                     ok += '; tiltólista: %s' % utk[0][2]
-                if cs == 'B':
+                if negyes in vesszo:
+                    ok += '; vesszo_javitosorok: nincs tanú kiesett szóra, a sor visszakerül'
+                elif negyes in konyvszam:
+                    sorsa, eredmeny_vak, miert = konyvszam[negyes]
+                    if sorsa.startswith('visszakerül'):
+                        cs, ok = 'A', ok + '; könyvszám-vakítélet (%s): %s' % (eredmeny_vak, sorsa)
+                    else:
+                        cs, o, ok = 'B', 'nyitott', 'könyvszám-vakítélet (%s): %s; %s' % (eredmeny_vak, sorsa, miert)
+                elif cs == 'B':
                     o, ok = 'nyitott', indok
                 elif cs != '–':
                     ok += '; %s' % indok
-            elif o == 'nyitott' and not utod and t is not None and ('nem illik (0)' in ok or 'más áll' in ok):
+            elif o == 'nyitott' and k in ROVIDITETT and d['hibas_alak'].endswith(ROVIDITETT[k][0]):
+                _veg, minta, torlendo, ok_id = ROVIDITETT[k]
+                talalat = re.findall(minta, t)
+                if len(talalat) != 1:
+                    raise SystemExit('a rövidített sor mintája nem pontosan egyszer illik: %s %r' % (k, talalat))
+                uj = dict(d, hibas_alak=talalat[0], javitott_alak=talalat[0].replace(torlendo, '', 1),
+                          indok=d['indok'] + '; ' + MEGJEGYZES)
+                nyers = '\t'.join(uj.values())
+                alkalmaz(mai_fut, k, uj, 'mai')
+                ki_sorok.append(nyers)
+                rovid_sorok.append((uj, ok_id))
+                ok = 'helyette rövidített sor áll a táblában: „%s” → „%s”' % (uj['hibas_alak'], uj['javitott_alak'])
+            elif o == 'nyitott' and not utod and t is not None and 'jel került' not in ok and (
+                    'nem illik (0)' in ok or 'más áll' in ok):
                 ok = 'javított hely: harmadik (vagy átrendezett) alak áll a szövegben; ' + ok
             if o == 'visszakerul':
                 alkalmaz(mai_fut, k, d, 'mai')
@@ -370,6 +421,12 @@ def main():
         if d['szotar'] == 'BDB':
             alkalmaz(mai_fut, (d['strong'], d['kulcs']), d, 'mai')
 
+    for k, v in (('konyvszam_itelet', set(konyvszam) - latott_konyvszam), ('vesszo_javitosorok',
+                                                                              vesszo - latott_vesszo)):
+        print('%s: a törölt sorok között nem talált: %d %s' % (k, len(v), sorted(v)[:5]))
+    vissza_vesszo = sum(e[1] == 'visszakerul' and (e[0]['strong'], e[0]['kulcs'], e[0]['hibas_alak'],
+                                                   e[0]['javitott_alak']) in vesszo for e in eredmeny)
+    print('vesszőlista visszakerült: %d / %d' % (vissza_vesszo, len(vesszo)))
     print('törölt sor:', len(torolt), '| osztály:', dict(collections.Counter(e[1] for e in eredmeny)))
     print('tiltólista-csoport:', dict(collections.Counter(e[4] for e in eredmeny)),
           '| osztály × csoport:', sorted(collections.Counter((e[1], e[4]) for e in eredmeny).items()))
@@ -397,6 +454,15 @@ def main():
             uj_ok += 1
         if s in benn:
             elozo = s
+    potlas = [('|'.join((d['szotar'], d['strong'], d['kulcs'], d['hibas_alak'])), okid) for d, okid in rovid_sorok]
+    potlas += [(sor_kulcs(d), OK_POTLAS[(d['strong'], d['kulcs'])]) for _s, d in ujak
+               if (d['strong'], d['kulcs']) in OK_POTLAS]
+    kulcsok = {s.split('\t')[1] for s in ki_ok if s.startswith(JAVITAS + '\t')}
+    for kulcs, okid in potlas:
+        if kulcs not in kulcsok:
+            utolso = max(i for i, s in enumerate(ki_ok) if s.startswith(JAVITAS + '\t'))
+            ki_ok.insert(utolso + 1, '\t'.join((JAVITAS, kulcs, okid)))
+            print('pótolt ok-sor:', kulcs, okid)
     okidk = {s.split('\t')[0] for s in fajl(g, HIBAOKOK).split('\n')}
     hiany = {s.split('\t')[2] for s in ki_ok if s.startswith(JAVITAS + '\t')} - okidk
     print('visszakerülő ok-sor:', uj_ok, '| ok nélkül (az alapban sem volt):',

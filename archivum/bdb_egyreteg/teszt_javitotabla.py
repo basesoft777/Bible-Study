@@ -54,6 +54,11 @@ class Besorolas(unittest.TestCase):
         self.assertEqual(o, 'nyitott')
         self.assertIn('D79', ok)
 
+    def test_jel_kerult_a_helyre(self):
+        o, ok = J.osztaly('arám אֶבֶן, ; etióp', 'arám אֶבֶן, […]; etióp', ', ;', ';')
+        self.assertEqual(o, 'nyitott')
+        self.assertIn('D79', ok)
+
     def test_tiltolista(self):
         self.assertEqual(J.tilto_utkozes(ELOTTE, HIBAS, JAVITOTT, [(',;', ';', 'saját igazolás nélkül')]),
                          [('azonos', 'saját igazolás nélkül')])
