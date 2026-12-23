@@ -158,19 +158,27 @@ def konyv_tanuk(L, idezo, v, st, regi, uj, cel, kornyezet):
     sajat = {szam}
     for fajl, t, links in idezo.szovegek(st):
         for m in re.finditer(r'(?<![\d:])%s(?!\d)' % re.escape(szam), t):
-            for w in (30, 60, 100):
+            for w in (30, 60, 100, 160, 240):
                 i, j = max(m.start() - w, 0), min(m.end() + 8, len(t))
                 while i > 0 and not t[i - 1].isspace():
                     i -= 1
                 while j < len(t) and not t[j].isspace():
                     j += 1
                 q = ' '.join(t[i:j].split())
-                if not q or ';;' in q or '::' in q or not k._par_az_idezetben(q, konyv, szam):
+                if not q or ';;' in q or '::' in q or not (k._par_az_idezetben(q, konyv, szam) or k._orokolt(q, konyv, szam)):
                     continue
-                pont = len(kozos(kornyezet, q, sajat))
+                pont = (k._par_az_idezetben(q, konyv, szam), len(kozos(kornyezet, q, sajat)), -len(q))
                 if (legjobb is None or pont > legjobb[0]) and idezo.jegyzek.idezet_megvan('SEFARIA_BDB', fajl, q):
                     legjobb = (pont, fajl, q)
-    return tahot + (['SEFARIA_BDB::%s::igazol::%s' % legjobb[1:]] if legjobb and legjobb[0] else [])
+    return tahot + (['SEFARIA_BDB::%s::igazol::%s' % legjobb[1:]] if legjobb and legjobb[0][1] else [])
+
+
+# a fenti könyvcserék öröklő hivatkozásai a magyarban (az angol beszúrás párja): a `SZAMOK` mintájára, két tanúval
+# (strong, angol szakasz, magyar regi, magyar uj, megmaradó vers, TAHOT-vers)
+BESZURAS_HU = [
+    ('H4136', '9', 'részén, 26:9', 'részén, 2Móz 26:9', '2Móz 26:9', '2Móz 26:9'),
+    ('H8659', '3', '|| 9:21', '|| 2Krón 9:21', '2Krón 9:21', '2Krón 9:21'),
+]
 
 
 def puszta_torles(regi, uj):
@@ -197,11 +205,18 @@ def biz(fajta, tanu):
     return ' ;; '.join(tanu)
 
 
-def kapu_baj(cella, st, regi, uj, fajta, tanu, idezo):
+def all_a_versben(L, v, konyv, szam, st):
+    """A TAHOT szerint a (Károli-számú) vers hordozza-e a Strong-számot."""
+    s = L.V.strong_kulcs(st)
+    return any(kapu().vers_bont(h) == (konyv, szam) and any(s in w[2] for w in v.vers[h]) for h in v.vers)
+
+
+def kapu_baj(L, v, cella, nyers_t, st, regi, uj, fajta, tanu, idezo):
     """A kapu saját mérése a listasorra (None: elfogadja)."""
-    e = {'fajta': fajta, 'regi': regi, 'uj': uj, 'bizonyitek': biz(fajta, tanu)}
+    e = {'fajta': fajta, 'regi': regi, 'uj': uj, 'bizonyitek': biz(fajta, tanu), 'tabla': cella[0], 'kulcs': cella[1],
+         'cella_hash': L.B.cella_hash(nyers_t)}
     return kapu().engedely_baj(e, st, [tuple(t.split('::', 3)) for t in tanu] or None, idezo.jegyzek.idezet_megvan,
-                              karoli)
+                              karoli, lambda k_, sz_, st_: all_a_versben(L, v, k_, sz_, st_))
 
 
 def szavak(t):
@@ -310,6 +325,11 @@ def hely_szoveg(idezo, st, meta, fajta, nyers_t, rs, regi, tanu, nyers, regi_np)
         else:
             reszek.append('TAHOT %s: „%s” %s' % (hely, idezet, 'a sorban idézett alak (a %s sor utaló bejegyzése)' % st
                           if st in IDEZETT_ALAK else 'a %s szócikk szava (a versben a %s Strong-szám)' % (st, st)))
+    if fajta == 'konyvcsere' and not any(t.startswith('SEFARIA_BDB::') for t in tanu):   # zárt egytanús lista
+        masik = regi.rsplit(' ', 1)[0]
+        reszek.append('eldöntetlen: a szócikk Sefaria-szövegében nincs hely a jó könyvvel és számmal; egytanús helyként '
+                      '(zárt lista, a kapitány, 2026-12-23) a célversben ott a szócikk szava, a nyersben álló másik könyv '
+                      '(„%s”) ugyanezen versében nincs (géppel mérve)' % masik)
     if fajta in ('ket_konyv', 'konyvcsere'):
         reszek.insert(0, 'a %s gondozott nyers cellája, a hely: „%s”'
                       % (st, ' '.join(nyers_t[max(rs - 45, 0):rs + len(regi) + 15].split())))

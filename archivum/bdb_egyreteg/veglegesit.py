@@ -27,6 +27,7 @@ os.environ.setdefault('PARDES_TANU_BDB', os.path.expanduser('~/tanu_archivum/par
 ESZKOZ = os.path.expanduser('~/wt-ki23-9-atemelt/eszkozok/beolvaszto')
 import engedely as E  # noqa: E402
 import vers_proba as V  # noqa: E402
+import vesszo_jel as VJ  # noqa: E402
 import dontes_vegrehajt as D  # noqa: E402
 import jel_igen_eset as J  # noqa: E402
 import sefaria_tanu_meres as S  # noqa: E402
@@ -1376,7 +1377,7 @@ def lista():
             if tan:
                 tanuk_ = E.tanuk(sys.modules[__name__], idezo, v, st, *tan,
                                  kornyezet=t[max(i - 70, 0):i] + ' ' + t[i + len(regi_):i + len(regi_) + 70])
-            baj_ = E.kapu_baj(c, st, regi_, uj_, fajta, tanuk_, idezo)
+            baj_ = E.kapu_baj(sys.modules[__name__], v, c, t, st, regi_, uj_, fajta, tanuk_, idezo)
             if baj_:
                 print('  engedély kimarad (nyers):', st, regi_, baj_, tanuk_)
                 continue
@@ -1416,7 +1417,9 @@ def lista():
             if ny_ == 'hu':                                     # a Sefaria-környezet az angol párból
                 korny = ' '.join(nyers[k]['szoveg'] for k in nyers if k[0] == EN and nyers[k]['strong'] == st)
             tanuk_ = E.konyv_tanuk(sys.modules[__name__], idezo, v, st, regi_, uj_, cel_, korny)
-            baj_ = E.kapu_baj(c, st, regi_, uj_, 'konyvcsere', tanuk_, idezo)
+            if (c[0], c[1], B.cella_hash(t), regi_, uj_) in E.kapu().EGYTANUS:
+                tanuk_ = [x for x in tanuk_ if x.startswith('TAHOT::')]
+            baj_ = E.kapu_baj(sys.modules[__name__], v, c, t, st, regi_, uj_, 'konyvcsere', tanuk_, idezo)
             if baj_:
                 kcs_nyers.append([ny_, st, sz or '', regi_, uj_, baj_])
                 print('  könyvcsere nyers:', ny_, st, regi_, '|', baj_[:80])
@@ -1462,6 +1465,28 @@ def lista():
         lista_.sort(key=lambda x: x[0])
         ok_miert[meta['azon']] = 'igazolt hivatkozás visszaállítása (szám)'
 
+    # a magyar pár öröklő hivatkozásai (engedely.py BESZURAS_HU)
+    for n_, (st, sz, regi_, uj_, ref_, th_) in enumerate(E.BESZURAS_HU):
+        cimek = [(t_, k_) for (t_, k_), h in nyers.items() if t_ == HU and h['strong'] == st and regi_ in h['forditas_hu']]
+        if not cimek:
+            raise SystemExit('HIBA: beszúrás (magyar): nincs cella: %s %s' % (st, regi_))
+        en_ = nyers[(EN, 'strong=%s|sorszam=%s' % (st, sz))]['szoveg']
+        for c in cimek:
+            t = nyers[c]['forditas_hu']
+            if t.count(regi_) != 1:
+                raise SystemExit('HIBA: beszúrás (magyar): %s %s %d-szer áll' % (st, regi_, t.count(regi_)))
+            i = t.index(regi_)
+            tanuk_ = E.tanuk(sys.modules[__name__], idezo, v, st, ref_, th_, None, kornyezet=en_)
+            if len(tanuk_) != 2 or hianyzik(tanuk_, regi_, uj_, t) is not None:
+                raise SystemExit('HIBA: beszúrás (magyar): nincs két saját tanú: %s %s %s' % (st, regi_, tanuk_))
+            lista_ = vegso.setdefault(c, [])
+            if [x for x in lista_ if x[0] < i + len(regi_) and i < x[1]]:
+                raise SystemExit('HIBA: beszúrás (magyar) átfed: %s %s' % (st, regi_))
+            meta = dict(azon='szj:hu%d:%s' % (n_, st), tanuk=' ;; '.join(tanuk_), ig='eng')
+            lista_.append((i, i + len(regi_), uj_, meta))
+            lista_.sort(key=lambda x: x[0])
+            ok_miert[meta['azon']] = 'öröklő hivatkozás a magyarban'
+
     # a pár-pótlás nem írhat be könyvnevet oda, ahol egy szomszédos javítás ugyanazt már beírta (H8415 „Zsolt Zsolt 42:8”)
     for c, lista_ in vegso.items():
         t = nyers[c][MEZO[c[0]]]
@@ -1478,6 +1503,18 @@ def lista():
             if elott and uj.split()[0] == elott[-1] and uj.split()[1:] == t[rs:re_].split():
                 print('  pár-pótlás elhagyva (a könyvnév már ott áll):', c[1][-60:], uj)
                 lista_.remove(x)
+
+    # a „, ;” helyek jelölése (vesszo_jel.py): csak ott, ahol a Sefaria ugyanott mutatja a kiesett szót
+    vv_be, vv_ki = VJ.helyek_jelolese(idezo, nyers, vegso, EN, HU)
+    for c, lista_ in vegso.items():
+        for x in lista_:
+            if x[3]['azon'].startswith('vv:'):
+                ok_miert[x[3]['azon']] = 'kiesett idegen szó jelölése'
+    V.tsv_ir('vesszo_jel.tsv', 'A „, ;” helyek (F241-KI23.9): `jelolve` = „[…]” került be (Sefaria-tanúval), `marad` = a hely '
+             'nem változott. | forras=archivum/bdb_egyreteg/vesszo_jel.py | ts=2026-12-23',
+             ['allapot', 'nyelv', 'strong', 'kulcs', 'kornyezet', 'megjegyzes'],
+             [['jelolve'] + list(x) for x in vv_be] + [['marad'] + list(x) for x in vv_ki])
+    print('„, ;”: jel', dict(collections.Counter(x[0] for x in vv_be)), 'marad', dict(collections.Counter(x[0] for x in vv_ki)))
 
     # a mai cellához mért változások
     valtozasok = []
@@ -1543,7 +1580,7 @@ def lista():
     def osztaly_nev(a):
         if a.startswith('alef:'):
             return ['maqqef']
-        if a.startswith(('l8:', 'h5307:', 'par:', 'hely:', 'eng:', 'szj:', 'kcs:')):
+        if a.startswith(('l8:', 'h5307:', 'par:', 'hely:', 'eng:', 'szj:', 'kcs:', 'vv:')):
             return ['hivatkozas']
         return [x for x in ok_norm(regi_np[a]['ok']).replace('azonositatlan:', '').split('+')] if a in regi_np else ['egyeb']
     kisero = []
@@ -1785,7 +1822,7 @@ def naplo(gyoker):
             if cella[p:p + len(uj)] != uj:
                 raise SystemExit('HIBA: %s: a napló nem egyezik a cellával' % meta['azon'])
             a = meta['azon']
-            alap_ = None if a.startswith(('alef:', 'l8:', 'h5307:', 'par:', 'hely:', 'eng:', 'szj:', 'kcs:')) else regi_np.get(a) or regi_np[a[4:]]
+            alap_ = None if a.startswith(('alef:', 'l8:', 'h5307:', 'par:', 'hely:', 'eng:', 'szj:', 'kcs:', 'vv:')) else regi_np.get(a) or regi_np[a[4:]]
             if a.startswith(('eng:', 'kcs:')):
                 sorszam[0] += 1
                 azon = B.azonosito('bdb_pr', sorszam[0])
@@ -1801,6 +1838,14 @@ def naplo(gyoker):
                 tanuk = ['ATEMELT::hivatkozas'] + meta['tanuk'].split(' ;; ')
                 indok = 'igazolt hivatkozás-javítás saját tanúval („%s” → „%s”)' % (regi, uj)
                 prov = 'scope=%s | forras=archivum/bdb_egyreteg/engedely.py | ts=2026-12-23' % st
+            elif a.startswith('vv:'):
+                sorszam[0] += 1
+                azon = B.azonosito('bdb_pr', sorszam[0])
+                ok, osz = 'hivatkozas', 'kiesesjel'
+                tanuk = ['ATEMELT::kiesesjel', meta['tanuk']]
+                indok = ('a „, ;” helyén kiesett idegen szó: „[…]” (a Sefaria ugyanott mutatja, %d szó, egy jel; %s); '
+                         'döntés: a kapitány, 2026-12-23' % (meta['szavak'], meta['mod']))
+                prov = 'scope=%s | forras=archivum/bdb_egyreteg/vesszo_jel.py (Sefaria BDB) | ts=2026-12-23' % st
             elif a.startswith('par:'):
                 sorszam[0] += 1
                 azon = B.azonosito('bdb_pr', sorszam[0])
@@ -1915,7 +1960,7 @@ def naplo(gyoker):
                 if meta.get('extra'):
                     tanuk = tanuk + [t_ for t_ in meta['extra'].split(' ;; ')
                                      if t_.startswith(('TAHOT::', 'SEFARIA_BDB::')) and t_ not in tanuk]
-                if osz != 'harmadik' and osz != 'ket_tanu' and not a.startswith(('alef:', 'l8:', 'h5307:', 'par:', 'hely:', 'eng:', 'szj:', 'kcs:')):
+                if osz != 'harmadik' and osz != 'ket_tanu' and not a.startswith(('alef:', 'l8:', 'h5307:', 'par:', 'hely:', 'eng:', 'szj:', 'kcs:', 'vv:')):
                     if a in ell_mind:
                         indok += ' | a Sefaria-cikk a nyers alakot (is) írja; a helyet a vers, ill. a soronkénti átolvasás dönti el'
                     indok += ' | döntés: ' + DONTES
@@ -1924,7 +1969,7 @@ def naplo(gyoker):
                 fajta = meta['engedely']
                 sefaria = [x for x in tanuk if x.startswith(('TAHOT::', 'SEFARIA_BDB::'))]
                 meresre = sefaria if fajta in ('jel_folyamatos', 'ket_konyv', 'konyvcsere') else []
-                baj_ = E.kapu_baj(c, st, regi, uj, fajta, meresre, idezo)
+                baj_ = E.kapu_baj(sys.modules[__name__], v, c, t, st, regi, uj, fajta, meresre, idezo)
                 if baj_:
                     raise SystemExit('HIBA: engedély: %s %s → %s: %s %s' % (st, regi, uj, baj_, meresre))
                 eng_sorok.append(([c_t, c_k, MEZO[c_t], B.cella_hash(t),
@@ -1942,7 +1987,7 @@ def naplo(gyoker):
             mid = jel_nelkul(regi, uj) if c_t == EN and uj.count(POT) > regi.count(POT) \
                 and not AT.csak_jelet_ir(regi, uj) else regi
             if mid == regi:
-                if c_t == EN and uj.count(POT) > regi.count(POT) and AT.csak_jelet_ir(regi, uj):
+                if c_t == EN and uj.count(POT) > regi.count(POT) and AT.csak_jelet_ir(regi, uj) and not a.startswith('vv:'):
                     alap_sor.update(ok='hivatkozas', tanuk='ATEMELT::kiesesjel')
                 sorok.append(alap_sor)
                 continue
@@ -2224,6 +2269,7 @@ def listak(gyoker, A_, regi_np, nyers, veg, sorok, ell, jel, atolv):
     harm_elvetett = {m['azon']: m for _t, _k, l in A_['vegso'] for *_y, m in l if m.get('rejected')}
     kulcs_of_ = lambda r: dict(z.split('=') for z in r['kulcs'].split('|'))
     nyitott, tilt = [], []
+    mai_hely_ = nyers_hely(regi_np, nyers)
     for a, r in sorted(regi_np.items()):
         if a in elo and a not in harm_elvetett:
             continue
@@ -2245,8 +2291,12 @@ def listak(gyoker, A_, regi_np, nyers, veg, sorok, ell, jel, atolv):
         mai_alak = r['regi']
         if a in harm_elvetett:
             mai_alak = next(uj for _t, _k, l in A_['vegso'] for _a, _z, uj, m in l if m is harm_elvetett[a])
-        nyitott.append([nyelv, k['strong'], sz, mai_alak, r['uj'], r['ok'], miert, a,
-                        jav[0] if jav else '', jav[1] if jav else ''])
+        megoldott = (VJ.VESSZO.search(r['regi']) and not VJ.VESSZO.search(r['uj']) and any(
+            m['azon'].startswith('vv:') and rs < mai_hely_[a] + len(r['regi']) and mai_hely_[a] < re_
+            for t_, k_, l in A_['vegso'] if (t_, k_) == (r['tabla'], r['kulcs']) for rs, re_, _u, m in l))
+        if not megoldott:
+            nyitott.append([nyelv, k['strong'], sz, mai_alak, r['uj'], r['ok'], miert, a,
+                            jav[0] if jav else '', jav[1] if jav else ''])
         tilt.append([r['tabla'], r['kulcs'], MEZO[r['tabla']], r['regi'], r['uj'], miert, forras, a])
     for st_, jsz, mai_, elv, a_, ok_ in A_.get('magyar_nyers', []):
         nyitott.append(['magyar', st_, jsz.replace('sz', ''), mai_, elv, 'hivatkozas',
@@ -2275,7 +2325,8 @@ def listak(gyoker, A_, regi_np, nyers, veg, sorok, ell, jel, atolv):
         x[6] += ' (a helyet más javítás is érinti)'
     nyitott += nyitott_jelek(veg, A_) + nyitott_egyeb(veg)
     nyitott += [['angol' if ny_ == 'en' else 'magyar', st_, sz_, regi_, uj_, 'konyvcsere', 'a két tanú (Sefaria ugyanott + '
-                 'TAHOT célvers) nincs meg: nyers, nyitva', '-', '', ''] for ny_, st_, sz_, regi_, uj_, _baj in A_['kcs_nyers']]
+                 'TAHOT célvers) nincs meg: nyers, nyitva' + ('; gazda: KI23.5' if st_ == 'H1962' else ''), '-', '', '']
+                for ny_, st_, sz_, regi_, uj_, _baj in A_['kcs_nyers']]
     ki_tsv(gyoker, 'nyitott_cserek.tsv', 'Elvetett, nyitott BDB-cserék (F241-KI23.9): a mai alak a nyers, ill. a két '
            'tanúval beírt harmadik alak. | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23',
            ['nyelv', 'strong', 'szakasz', 'mai_alak', 'elvetett_alak', 'osztaly', 'ok', 'naplo_azon', 'javasolt_alak',
@@ -2355,7 +2406,8 @@ def listak(gyoker, A_, regi_np, nyers, veg, sorok, ell, jel, atolv):
     # a kapu a nyers és a végső szöveg nettó eltérését méri: ahol a helyen két tanús harmadik alak áll, amely a
     # tiltott változás egy részét is elvégzi, a listasor nem mérhető; az ilyen sor lekerül, név szerint feljegyezve
     harmas = [(t_, k_, rs, re_, m) for t_, k_, l in A_['vegso'] for rs, re_, _u, m in l
-              if m.get('tanuk') or (m.get('engedely') and m['azon'].startswith('eng:'))]
+              if (m.get('tanuk') and not m['azon'].startswith('vv:'))
+              or (m.get('engedely') and m['azon'].startswith('eng:'))]
     marad_, lekerul, elter = [], [], []
     for x in tilt:
         t, mai = nyers[(x[0], x[1])][x[2]], veg[(x[0], x[1])][x[2]]
