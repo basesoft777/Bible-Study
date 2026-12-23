@@ -152,3 +152,8 @@ A 2–6. leletnél közös: rossz sor csak úgy jut be, ha már a lenyomat rögz
 | `naplok/F241_KI23_4_beolvaszto_jelentes.md` | ELTÉRÉS-ként nem számolva | – | a brief „Kész” sora kéri, a diffben még nincs; feltehetően e kör után készül |
 
 Reprodukáló szkriptek: `C:/Users/bases/AppData/Local/Temp/claude/s/796257004839/scratchpad/fe/` alatt az `a2.py` (egységpróbák), `a3.py` (tiltólista-változatok), `a4.py` (beírás és kerülőutak), `a5.py` (G1487 láncokon), `a6.py` (más sorrendek), `a7.py` (a valódi sorok mérése), `w.py` (rögzített óra). Futtatás a `fe/m2` klón gyökeréből.
+
+## Zárás
+- Kész: az eszköz, a tiltólista, a tesztek és a leírás; helyi commit, feltöltés nincs.
+- Nyitott: a rebase a KI23.9 új kapujára (`konyvcsere`), utána a BDB-lánc teljes tesztsora újra; próbafésülés a gyűjtőággal; PR a `claude/f241-egyadat-gyujto` ágra. Mindhárom a kapitány jelére.
+- Nem futott: teljes kapu, CI, `/code-review`.
