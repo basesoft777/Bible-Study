@@ -1,5 +1,7 @@
 # Zsidókhoz írt levél 4:12 — Bővített PaRDeS tanulmány
 
+*v4 — 2026-12-23 (F75, 14. menet: a Sod két állítása javítva: a megtestesült Logosz olvasata feltételes alakot kapott, a főpapi Krisztus-téma a Drashra van visszavezetve; a rá épülő három mondat a 4. és az 5. pontban ehhez igazítva; az Alkalmazás és tanítványság rész a nevesített tanítóval együtt kivéve)*
+
 *v1 — 2026.07.28*
 
 ---
@@ -68,7 +70,9 @@ Isten igéje (*logosz*) nem holt betű, hanem élő (*dzón*) és ható (*energ�
 - **F. F. Bruce** (evangéliumi újszövetség-kutató, *The Epistle to the Hebrews* kommentár szerzője) szerint a kifejezés nem anatómiai-lélektani felosztást ad, hanem az "ízületek és velők" párhuzamos képéhez hasonlóan retorikai fokozás: a szó olyan mélyre hatol, ahová emberi szem nem lát — nem arról van szó, hogy a lelket és szellemet ténylegesen szét lehetne "vágni".
 
 ### Sod (Titok)
-Isten élő igéje (*logosz*) nemcsak megítél, hanem — a *logosz* szó további újszövetségi teológiai súlyát tekintve — magában hordozza azt a mélyebb valóságot, hogy Isten önkinyilatkoztatása személyes: a szó, amely átvizsgál, végső soron Krisztusban ölt testet. Ez a következtetés magából a *logosz* szóhasználatból és a szakasz utáni főpapi Krisztus-témára való átvezetésből fakad, nem önkényes ráépítés.
+Isten élő igéje (*logosz*) megítéli a szívet (lásd Peshat), és a szakasz mégsem az ítéletnél áll meg: a 4:14-16-ba vezet át, a kegyelem trónjához való járuláshoz (lásd Drash), amelyet a szöveg azzal indokol, hogy Jézus a főpapunk (4:14-15). Ha a Zsid 4:12 *logosz* szavát a Ján 1:1, 14 *logosz*-szóhasználata felől olvassuk, akkor Isten önkinyilatkoztatása személyes: a szó, amely átvizsgál, végső soron Krisztusban ölt testet. A Zsid 4:12 ezt az azonosítást maga nem mondja ki, ezért az olvasat a feltétellel együtt érvényes.
+
+【NAPLO: a 4:14-15 főpap-szava (G0749) és a Ján 1:1, 14 logosz-szava (G3056) lekérdezve: scope=range:Zsid 4:14-16 | forras=TAGNT_kivonat.tsv | strong=G0749 | n=2 | ts=2026-12-23T15:21Z; scope=range:Ján 1:1-14 | forras=TAGNT_kivonat.tsv | strong=G3056 | n=2 | ts=2026-12-23T15:21Z】
 
 ---
 
@@ -90,7 +94,7 @@ Isten élő igéje (*logosz*) nemcsak megítél, hanem — a *logosz* szó tová
 
 > 🔗 ↔ **Jel 1:16** *(párhuzam)*
 > *"...és szájából kétélű éles kard jő vala ki..."* **(kulcsszó: kétélű kard — görögül *rhomphaia distomos*)**
-> Itt ugyanaz a **kétélű** (görögül δίστομος — *distomos*) jelző szerepel, mint Zsid 4:12-ben, méghozzá szó szerint a feltámadt Krisztus **szájából kijövő** kardként — ez a párhuzam a Sod rétegben javasolt olvasatot (az élő ige mint megtestesült Logosz) is megerősíti.
+> Itt ugyanaz a **kétélű** (görögül δίστομος — *distomos*) jelző szerepel, mint Zsid 4:12-ben, méghozzá szó szerint a feltámadt Krisztus **szájából kijövő** kardként — ez a párhuzam a Sod rétegben feltételesen adott olvasatot (az élő ige mint megtestesült Logosz) is támogatja.
 
 **Drash** — [semmi nem marad rejtve Isten előtt, ezért a szív állapota számít]
 
@@ -106,7 +110,7 @@ Isten élő igéje (*logosz*) nemcsak megítél, hanem — a *logosz* szó tová
 > *"Kezdetben vala az Íge, és az Íge vala az Istennél... És az Íge testté lett..."* **(kulcsszó: ige — görögül *logosz*)**
 > A "élő és ható **ige**" leírása Zsid 4:12-ben rezonál azzal, hogy Isten végső önkinyilatkoztatása nem elvont eszme, hanem **megtestesült valóság** Krisztusban.
 
-*Összegzés:* Ezek az igehelyek együtt mutatják, hogy Isten igéje nem passzív szöveg, hanem élő, vizsgáló és végső soron személyes valóság — ami összhangban áll a szakasz figyelmeztető-bátorító kettős céljával: nincs hova elrejtőzni, de van kihez fordulni (4:14-16).
+*Összegzés:* Ezek az igehelyek együtt mutatják, hogy Isten igéje nem passzív szöveg, hanem élő és vizsgáló valóság — és ha a *logosz* szót a Ján 1:1, 14 felől olvassuk (lásd Sod), személyes is —, ami összhangban áll a szakasz figyelmeztető-bátorító kettős céljával: nincs hova elrejtőzni, de van kihez fordulni (4:14-16).
 
 ---
 
@@ -116,7 +120,7 @@ Isten élő igéje (*logosz*) nemcsak megítél, hanem — a *logosz* szó tová
 A Talmud (Sabbat 88b) egy hagyománya szerint Isten hangja a Sínai-hegyen kimondáskor hetven nyelvre "hasadt szét" — ez a "szétosztó/megosztó" isteni beszéd képzete távoli, de figyelemre méltó rokonságot mutat a Zsid 4:12 "megoszlásig" (μερισμός) kifejezésével, bár nem közvetlen forrás.
 
 **Patrisztikus hangok:**
-- **Órigenész** a *logosz* fogalmát következetesen Krisztussal, a megtestesült isteni Igével azonosítja, ami megalapozza a Sod rétegben javasolt olvasatot.
+- **Órigenész** a *logosz* fogalmát következetesen Krisztussal, a megtestesült isteni Igével azonosítja, ami a Sod rétegben feltételesen adott olvasat patrisztikus előzménye.
 - **Aranyszájú Szent János** (Khrüszosztomosz) Zsidókhoz írt levélről szóló homíliáiban az ige megítélő erejét hangsúlyozza: semmilyen bűn nem maradhat rejtve előtte, ez pedig komolyságra és őszinte megtérésre szólít.
 
 ---
@@ -130,16 +134,6 @@ A Talmud (Sabbat 88b) egy hagyománya szerint Isten hangja a Sínai-hegyen kimon
 **Történelmi és kulturális kontextus** *(konkrét, célzott)* — Az "ízületek és velők" (ἁρμῶν καὶ μυελῶν) kifejezés a levitikus áldozati rendszer nyelvezetét idézi: az áldozati állatot ízületeinél fogva vágták szét, hogy a pap alaposan megvizsgálhassa. Ez a kép különösen erős egy olyan levélben, amely hamarosan (4:14) a főpapi Krisztus-témára tér át — az ige "papi vizsgálatként" működik a hallgató szívén.
 
 **Vitatott pontok jelzése** — lásd fent (trichotómia-kérdés: Delitzsch vs. Bruce).
-
-**Alkalmazás és tanítványság** *(Derek Prince tanítása alapján — Analysis of Hebrews: Chapter 4 prédikáció, God's Last Word: An Exposition of Hebrews sorozat)*
-
-1. *Mit jelent ez a mai hívő mindennapi életében?* Prince a verset nem elszigetelten, hanem a 4:11 folytatásaként kezeli: az ige éles, átható jellege azért fontos, mert ez indokolja a 4:11 "igyekezzünk bemenni" felszólítását. Isten igéje behatol létünk minden területére, és rendszeres kitettség esetén felszínre hozza a fel nem ismert hitetlenség vagy engedetlenség területeit. Prince tanácsa: ne magunk ítéljük meg magunkat, hanem tegyük ki magunkat az igének, hadd ítélje meg gondolatainkat és szándékainkat. Ahogy fogalmaz: miközben a Bibliánkat olvassuk, a Bibliánk is olvas minket.
-
-2. *Milyen konkrét lépést, döntést vagy szokásváltozást von maga után?* Két elem Prince tanításából: (a) a hallott igét hittel kell "vegyíteni" (4:2 alapján) — nem elég hallani/olvasni, tudatosan hittel kell fogadni; (b) a napi, fenntartott bibliaolvasás — Prince szerint vagy a Biblia tart távol a bűntől, vagy a bűn tart távol a Bibliától, ezért az ige iránti érdeklődés elvesztése önmagában figyelmeztető jel.
-
-3. *Milyen érzelmi-lelki ellenállás vagy nehézség merülhet fel, és hogyan szólítja meg ezt a szöveg?* Prince szemléletes képekkel írja le az ellenállást: a birkózó, aki ellenfele torkát felfedi, vagy a levágásra előkészített csirke — nincs hova menekülni az ige elől, ez félelmet kelthet. Prince viszont explicit módon a szakasz folytatásához (4:14-16) köti a választ: mivel van főpapunk, bátorsággal — szabad szólással — járuljunk a kegyelem trónjához; ne engedjük, hogy az ördög bűntudatossá, félénkké tegyen minket.
-
-*Forrás: Derek Prince, Analysis of Hebrews: Chapter 4 (derekprince.com/sermons/164); The Active and Powerful Word (hiskingdomprophecy.com); What God's Word Will Do for You, Part 1 (global.derekprince.com/teaching/15-7).*
 
 ---
 
