@@ -367,6 +367,12 @@ class MegfeleloKinyero(unittest.TestCase):
     # Károli-vers -> a Targum_PD.tsv (forrás-, azaz MT-számozású) kulcsa
     KULCSPAROK = {'Jóel 2:32': 'Jóel 3:5', 'Jóel 3:5': 'Jóel 4:5', '1Móz 31:55': '1Móz 32:1', 'Mal 4:1': 'Mal 3:19',
                   '2Móz 20:17': '2Móz 20:14', '2Móz 20:26': '2Móz 20:23', '5Móz 5:33': '5Móz 5:30'}
+    # a térkép ezeknél több MT-verset ad, de a Károli-vers csak az elsőnek felel meg
+    EGY_VERSUEK = {'1Móz 5:31': '1Móz 5:31', '1Móz 50:22': '1Móz 50:22', '2Móz 35:15': '2Móz 35:15',
+                   '2Móz 37:13': '2Móz 37:13', '5Móz 23:24': '5Móz 23:25', '5Móz 23:25': '5Móz 23:26'}
+    # a Károli-vers két MT-verset von össze (f22/versosszevonas.tsv), ill. a térkép nem ad párt (Zak 3:2)
+    POTOLTAK = {'4Móz 29:39': ('4Móz 29:39', '4Móz 30:1'), 'Hós 1:11': ('Hós 2:2', 'Hós 2:3'),
+                'Hós 11:11': ('Hós 11:11', 'Hós 12:1'), 'Zak 3:2': ('Zak 3:2',)}
 
     @classmethod
     def setUpClass(cls):
@@ -414,14 +420,32 @@ class MegfeleloKinyero(unittest.TestCase):
                 self.assertTrue(self.nyers[forras])
                 self.assertEqual(self.targum.get(karoli), self.nyers[forras])
 
+    def test_targum_csak_a_sajat_verse(self):
+        for karoli, forras in self.EGY_VERSUEK.items():
+            with self.subTest(karoli=karoli):
+                self.assertTrue(self.nyers[forras])
+                self.assertEqual(self.targum.get(karoli), self.nyers[forras])
+
+    def test_targum_potolt_versek(self):
+        for karoli, forrasok in self.POTOLTAK.items():
+            with self.subTest(karoli=karoli):
+                self.assertEqual(self.targum.get(karoli), ' '.join(self.nyers[k] for k in forrasok))
+
+    def test_targum_minden_verse_kulcsra_kerul(self):
+        """Az Ézs 9 kihagyott szakaszán (MT 8:23–9:20) kívül nincs Targum-vers, amely egyetlen Károli-kulcson sem áll."""
+        ossz = '\n'.join(self.targum.values())
+        sehol = {k for k, v in self.nyers.items() if v not in ossz}
+        self.assertTrue(sehol)
+        self.assertEqual({k for k in sehol if k != 'Ézs 8:23' and not k.startswith('Ézs 9:')}, set())
+
     def test_targum_hianyzo_versek(self):
-        """Szöveg nélkül csak az Ézs 9 (a versmegfeleltetés eltolt, N-F146a) és a Zak 3:2 (nincs MT-párja) marad."""
+        """Szöveg nélkül csak az Ézs 9 marad (a versmegfeleltetés ott eltolt, N-F146a)."""
         konyvek = {k.rpartition(' ')[0] for k in self.nyers}
         karoli = {r['Igehely'] for r in olvas('Karoli_1908.tsv')[1] if r['Igehely'].rpartition(' ')[0] in konyvek}
         ezs9 = {k for k in karoli if k.startswith('Ézs 9:')}
         self.assertTrue(ezs9)
         self.assertEqual({k for k in self.targum if k.startswith('Ézs 9:')}, set())
-        elter = (karoli - set(self.targum)) ^ (ezs9 | {'Zak 3:2'})
+        elter = (karoli - set(self.targum)) ^ ezs9
         self.assertEqual((len(elter), sorted(elter)[:10]), (0, []))
         self.assertEqual(sorted(set(self.targum) - karoli)[:10], [])
 
