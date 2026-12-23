@@ -259,6 +259,11 @@ def t2_szakasz(jegy, prof, sorok, tarolt):
         all_(jav('H0001', '2') == '', 'szakasz: más szakasz javítósora egyezik')
         all_(jav('H0001', '3') == 'bdb_forras_javitas', 'szakasz: a saját szakasz javítósora nem egyezik')
         all_(jav('H0002', '2') == 'bdb_forras_javitas', 'szakasz: az eltérő számozású sor (ma csak a 3.-ban) nem egyezik')
+        ir(os.path.join(d, 'adat', 'bdb_forras_javitas.tsv'),
+           [['strong', 'sorszam', 'elofordulas', 'forras_alak', 'javitott_alak', 'allapot'],
+            ['H0001', '3', '1', 'Gen 1:1', '', 'jelolt_marad'], ['H0001', '3', '2', 'Gen 1:1', 'Gen 1:2', 'javitva']])
+        ctx = E.Kornyezet(d)
+        all_(jav('H0001', '3') == '', 'szakasz: a nyitottnak jelölt hely más előfordulás javítósorától bent van')
     finally:
         shutil.rmtree(d, ignore_errors=True)
     t = {(r['strong'], r['ma'], r['tabla'].split('/')[-1]): r for r in tarolt}

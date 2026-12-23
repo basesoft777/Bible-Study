@@ -63,7 +63,15 @@ Oszlopok: `itelet` (kifejezés), `terkep` (érték => fajta, `||` elválasztva),
    `osszesito.tsv` `kimaradt_de_bent` oszlopa számolja.
 
 Zárt okkódlista: `nem_hiba`, `eldontetlen`, `nem_igazolt`, `elvetett_javaslat`, `felulirta`, `ellentmondas`,
-`befagyasztott`, `mar_kezelt`, `nem_adatjavitas`.
+`befagyasztott`, `nem_adatjavitas`.
+
+További `hianyzo` alfajok és szabályok:
+- `d62_vak_minta`: a D62 szerint írható sor (profil `irhato` lista, ill. `vak_mintara` érték), amely nincs bent; a
+  `sorok.tsv` `feltetel` oszlopa minden D62-sort jelöl.
+- `mar_kezelt_nincs_bent`: „már kezelt” ítélet, a mérés szerint nincs bent.
+- A javítás előtti értékkel azonos javaslat `nem_hiba` (Károli-lemmánál a `6237b632c^` tábla a mérce).
+- A javítósor szakaszszáma (profil `szakasz`) a javítótábla saját számozásában egyezzen (`szotar_hu_javitas`: magyar,
+  `bdb_forras_javitas`: nyers szakaszolás); a `jelolt_marad` helyre más előfordulás javítósora nem számít.
 
 ## Független próba
 

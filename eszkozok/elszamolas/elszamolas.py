@@ -693,6 +693,20 @@ def sor_szakaszai(s, ctx, rel):
     return ki
 
 
+def nyitott_hely(s, szakasz, ctx):
+    """A `bdb_forras_javitas` magát ezt a helyet (Strong, szakasz, alak, előfordulás) nyitottnak (`jelolt_marad`) jelöli-e:
+    ekkor egy azonos alakú `javitva` sor más előfordulásé. Előfordulás nélküli ítéletsor (betűcsere) a nyitott sorokból való."""
+    if 'marad' not in ctx._m:
+        d = set()
+        for r in ctx.tabla('adat/bdb_forras_javitas.tsv'):
+            if r.get('allapot') == 'jelolt_marad':
+                k = (strong_alak(r.get('strong', '')), r.get('sorszam', ''), elemzo.normalizal(r.get('forras_alak', '')))
+                d.update((k + (r.get('elofordulas', ''),), k + ('',)))
+        ctx._m['marad'] = d
+    el = (s.cellak or {}).get('elofordulas', '')
+    return (s.strong, szakasz, elemzo.normalizal(s.ma), el) in ctx._m['marad']
+
+
 def javitoreteg(s, ctx):
     """A javítótábla neve, amelyben a sor javítása áll; '' ha egyikben sem."""
     if not re.fullmatch(r'[HG]\d{4}', s.strong):
@@ -720,6 +734,8 @@ def javitoreteg(s, ctx):
                 if szakasz[1] not in megengedett:
                     megengedett[szakasz[1]] = sor_szakaszai(s, ctx, szakasz[1])
                 if sz not in megengedett[szakasz[1]]:
+                    continue
+                if rel.endswith('bdb_forras_javitas.tsv') and nyitott_hely(s, sz, ctx):
                     continue
             return rel.split('/')[-1][:-4]
     return ''
