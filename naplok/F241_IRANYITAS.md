@@ -774,3 +774,29 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Automatikus átvétel** (a „Nem mehet teljesen automatikusan?” kérdése után, szó szerint: „Igen”): ha az előd leállt, az utód „ÁTVÉTEL” üzenet nélkül is átveszi; külön PR, a #1478 után.
 - **A `CLAUDE.md` „Munkamód” 10. pontja** („Mehet”): a csere mondata bekerül, a 2026-12-13-i idézet kikerül; az idézet helye az `IRANY.md` „Így dolgozunk” szakasza.
 - **Érinti:** `MUNKAMENET.md` „Lépéshatári átadás”; a F241-D42 és D45 300 ezres átadóküszöbe változatlan.
+
+### D86 — a BDB 44 igehelye egyenkénti átnézéssel (a szerkesztő, 2026-12-23)
+- **Döntés** (szó szerint: „Egyenként”, erre: „Egyenként nézessem át a 44 igehelyet, vagy maradjanak javítatlanul, nyitott tételként?”).
+- **Hatása:** a D62 mintafeltételét csak ennél a 44 BDB-igehelynél a teljes, egyenkénti átnézés váltja; csak az igazolt sor írható be, a többi név szerint nyitva marad.
+- **Érinti:** KI23.5, D62.
+
+### D87 — sessionindítás, amíg a szerkesztő távolról dolgozik (a szerkesztő, 2026-12-23)
+- **Döntés** (szó szerint): „Most a remote sessiont vesszük igénybe erre. Ez lesz az áthidaló”; a felhős szálakra: „Ha lehet párhuzamosan a felhőben”, „Én magam nyitnom”.
+- **Hatása:** új helyi sessiont a szerkesztő indít a távoli sessionjéből, a kapitány az indítószöveget készíti elő; felhős sessiont a szerkesztő maga nyit. Az automatikus átvétel (D85) munkája félretéve, csak a szerkesztő szavára folytatódik.
+- **Érinti:** D85.
+
+### D88 — a KI23.4 beolvasztójának bővítése a helyi gépen (a szerkesztő, 2026-12-23)
+- **Döntés** (szó szerint: „Menjen mégis local”).
+- **Érinti:** KI23.4.
+
+### D89 — a KI23.5 és a KI23.7 írás nélküli előkészítése előrehozva (a szerkesztő, 2026-12-23)
+- **Döntés** (szó szerint: „Igen”, erre: „Átadjam a kiadás kapitányának, hogy indítsa el mindkét BDB-előkészítést (KI23.5 és KI23.7), vagy csak a KI23.5-öt?”).
+- **Hatása:** csak a D83 4. pontja szerinti első, írás nélküli lépés indul a KI23.9 beolvadása előtt; a beírások sorrendje nem változik, és a listák a beolvadás után újrafutnak.
+- **Érinti:** KI23.5, KI23.7, D83.
+
+### D90 — a szövegbe be nem került BDB-javítósorok átmenetileg maradnak (kapitányi döntés, 2026-12-23)
+- **Kérdés** (a KI23.9 gazdája): az ág mind az 1118 BDB-javítósort törölte, a D76 miatt viszont az igazolatlan javítások szövege nyersre állt vissza; a gazda mérése szerint így legalább 349, ma javítva megjelenő hely esne vissza, 147 sor tisztázatlan.
+- **Döntés:** csak az a javítósor törlődik az `adat/szotar_hu_javitas.tsv`-ből, amelynek a javítása a saját cellájában igazoltan benne áll; a többi visszakerül, a szótár szövege a D76 szerint nyers marad. A 147 sor a beírás előtt soronként besorolva. A D79 vagy a tiltólista ellen szóló sor nem kerül vissza.
+- **Indok:** a D76 a szótár szövegéről szól; a javítótábla kiürítése a KI23.7 és a KI26.1 mércéje, addig a lap nem eshet vissza.
+- **Mellette:** a H6285 5. szakasza most javul, mert a saját láncunk rontotta el; a másik 24 fordított héber hely név szerint a KI23.5-höz.
+- **Érinti:** KI23.9, KI23.5, KI23.7, KI26.1, D76, D79.
