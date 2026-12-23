@@ -2,11 +2,19 @@
 
 **Állás:** az előkészítés kész, adattábla nem változott. Ág: `claude/f241-ki23-4-thayer-elokeszites` (alap: `bf3ead404`). Beírás csak a `JELENTES.md` 6. pontjának válaszai után, a kapitány jelzésére, a KI23.3 beolvadása után.
 
+## Kapitányi döntések (local_98f69cea, 2026-12-23), a listába átvezetve
+- **Pótlás:** 60 igazolt sor írható, 6 eldönthetetlen „[…]” jelet kap.
+- **Glossza:** 43 idézőjelcsere név szerint kimarad; a csak jelalakban eltérő glossza nem változás.
+- **Elnyelt hivatkozás** (`eszkozok/olvaso_szerver/blokkok.py:2478`, `_TH_FOLYT`): a beíráskor javul, külön commitban, saját teszttel. A fájl a task írható körében van (`eszkozok/olvaso_szerver/`). A kipróbált minta: `FOLYT_UJ` az `osz_szamozas.py`-ban (556-ból 555 visszajön).
+- **G2007 és G2409** hamis versszáma név szerint nyitva marad.
+
+A szerkesztőnél: a `JELENTES.md` 1–4. kérdése.
+
 ## Mi van kész
 | Fájl | Mire való |
 |---|---|
 | `valtozaslista.tsv` | minden csere, állapottal (`irhato` / `dontesre` / `nyitott`) és okkal |
-| `irhato_csereterv.tsv` | a ma írható 2225 sor a beolvasztó formájában, `cella_hash`-sel |
+| `irhato_csereterv.tsv` | a ma írható 2309 sor a beolvasztó formájában, `cella_hash`-sel |
 | `be_kezi.tsv` | kézi felülbírálatok; döntés után itt vagy a szkriptben változik az állapot, a listát nem szerkesztjük |
 | `normalizalo_hamis.tsv` | a mai cikk 16 hamis helye, a helyes alakkal; a normalizáló kivezetésekor ezek nem kerülhetnek az adatba |
 | `vak/` | feladat, kulcs, válasz, eredmény; `rontott*.tsv` a rossz cserék |

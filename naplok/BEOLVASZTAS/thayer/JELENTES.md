@@ -1,6 +1,6 @@
 # 241 KI23.4 — a Thayer-javítás előkészítése (2026-12-23)
 
-**Mért lelet:** 3093 magyar és 313 angol csere áll a teljes változáslistán; ebből 2066 magyar és 159 angol írható ma tanúkapun át, 875 szakasz szövege viszont ezután is eltérne a mai cikktől, tehát a „futó javító lépés 0” mérce új döntések nélkül nem érhető el.
+**Mért lelet:** 3093 magyar és 313 angol csere áll a teljes változáslistán; ebből 2108 magyar és 201 angol írható ma tanúkapun át, 875 szakasz szövege viszont ezután is eltérne a mai cikktől, tehát a „futó javító lépés 0” mérce új döntések nélkül nem érhető el.
 
 `scope=F241-KI23.4 előkészítés, másolaton | forras=naplok/BEOLVASZTAS/thayer/{valtozaslista,osz_szamozas,vak_kiertekel}.py (adat: bf3ead404; a gyűjtőág eefb2e1ae fején a Thayer-sorok bájtra azonosak) | ts=2026-12-23`
 
@@ -23,14 +23,14 @@ Listán kívüli változás: 0.
 ## 2. A változáslista (`valtozaslista.tsv`), magyar
 | Osztály | Sor | Írható | Nem írható, ok |
 |---|---|---|---|
-| idézőjel (alaki) | 897 | 854 | 43: megváltoztatná a glosszát |
+| idézőjel (alaki) | 897 | 854 | 43: megváltoztatná a glosszát, név szerint nyitva |
 | névalak (alaki) | 636 | 635 | 1 függő sor |
 | `[ET]` (alaki) | 401 | 401 | |
 | zárójel-szóköz (alaki) | 4 | 4 | |
 | Filemon | 134 | 128 | 5: a szó nincs mindkét tanúnál; 1 hamis |
 | versszám | 13 | 13 | |
-| pótlás a jelzőből | 66 | 18 | 42 döntésre, 6 nem dönthető el |
-| „[…]” jel | 85 | 0 | 85: a látszó szöveg jóváhagyása |
+| pótlás a jelzőből | 60 | 60 | |
+| „[…]” jel | 91 | 0 | 91 (85 + a 6 eldönthetetlen): a látszó szöveg jóváhagyása |
 | árva „>” törlése | 342 | 0 | nincs tanú |
 | héber szórend | 316 | 0 | egy tanúcsalád vagy nincs tanú |
 | zárójel (B78) | 101 | 10 | 91: nincs két tanú |
@@ -38,9 +38,9 @@ Listán kívüli változás: 0.
 | egyéb (B78) | 37 | 0 | 37 |
 | kétséges név | 43 | 0 | 43 |
 
-Angol: 128 Filemon, 13 versszám, 18 pótlás írható; a 15 beszúrás nyitott (tanú nélkül), 82 „[…]” döntésre, 3-nak nincs egyértelmű angol párja.
+Angol: 128 Filemon, 13 versszám, 60 pótlás írható; a 15 beszúrás nyitott (tanú nélkül), 88 „[…]” döntésre, 3-nak nincs egyértelmű angol párja.
 
-- **Kieső jelek:** `kieso_jelek.tsv`. **Kieső hivatkozás:** 1 (G1944, „3:12 (… 3:13)” → „3:12–13”), megváltozott 150, új 66 (`kieso_hivatkozasok.tsv`).
+- **Kieső jelek:** `kieso_jelek.tsv`. **Kieső hivatkozás:** 1 (G1944, „3:12 (… 3:13)” → „3:12–13”), megváltozott 150, új 60 (`kieso_hivatkozasok.tsv`).
 - **Elavuló hash:** 242 sort a beolvasztó magától követ, 14 már az új; 12 elavul: 11 eleve elavult állapotú, 1 élő: G4151 6. szakasz.
 - **Glossza a mai cikkhez képest:** az írható sorokkal 28 eltérés: 18 csak idézőjel-alak, 8 eltűnik (a nem írható zárójelsorok miatt), 1 új, 1 rövidül. Minden sorral, a 43 idézőjelcsere nélkül: 19 (18 csak jel, 1 rövidül). A mérce (0) a szavakra így teljesíthető, a jelalakra nem.
 
@@ -57,7 +57,7 @@ Angol: 128 Filemon, 13 versszám, 18 pótlás írható; a 15 beszúrás nyitott 
 | egyéb (B78) | 37 | 34; G1188 és G1105 rossz csere, G4750 mindkét alakja hibás |
 
 - **A régi alak hibás-e:** az idézőjelnél 46-ból csak 11, a névalaknál 47-ből 20 esetben: ezek egységesítések, nem hibajavítások.
-- **A 66 jelző-javaslat:** 60 igazolt, 6 nem dönthető el, hamis 0. Fajtánként: görög kifejezés után 18/18, puszta hivatkozás után 12/13, megjegyzés után 30/35. A kapitány 98%-os szabályával 18 írható.
+- **A 66 jelző-javaslat:** 60 igazolt, 6 nem dönthető el, hamis 0. Fajtánként: görög kifejezés után 18/18, puszta hivatkozás után 12/13, megjegyzés után 30/35. A kapitány döntése szerint a 60 igazolt írható (6. pont, 5.).
 - **Korlát:** két ítélő fájllistát kért a `vak/` mappáról (neveket látott, tartalmat nem). A nyomtatott Thayert senki nem látta. A pótlásnál a minta a régi („, ;”) alakhoz mér, ezért a pótlás helyességét csak a 66-os ítélet igazolja.
 
 ## 4. Új leletek
@@ -85,8 +85,9 @@ Angol: 128 Filemon, 13 versszám, 18 pótlás írható; a 15 beszúrás nyitott 
 3. **Javítsuk most, a kiadás előtt a Thayer zsoltárszámait is?** A szöveg nem változna; a cikk a Károli-számot írná, mellette a Septuagintáét, az olvasó a jó versre vinne. Javaslat: igen, a KI23.4 külön lépéseként; a kétes helyeken nincs átváltás és nincs link.
 4. **Írhatunk Platón *A szofista* című művére javított utalást a négy Szophoklész-helyen?** Egy tanú (LSJ) igazolja, az angol forrás is téves. Javaslat: igen, ezen a négy helyen.
 
-**A kapitánynak:**
-5. **A 66 pótlásból** a „nem dönthető el” hibának számít-e a 98%-os szabályban? Javaslat: nem; ekkor a 60 igazolt sor írható (hamis egy sem volt), a 6 eldönthetetlen „[…]” jelet kap. Szigorúan 18 írható, 48 kap jelet.
-6. **Glossza:** a 43 idézőjelcsere megváltoztatná 34 szakasz glosszáját, ezért maradjon ki név szerint. A 18 csak jelalakban eltérő glossza ne számítson változásnak. Javaslat: mindkettő igen.
-7. **A második olvasóhiba** (elnyelt hivatkozás) a KI23.4-ben javuljon-e, külön commitban? Javaslat: igen, független a 3. kérdéstől.
-8. **A két nyitott hamis versszám** (G2007, G2409) „[…]” jelet nem kap, mert ott nem hiány van, hanem téves szám. Javaslat: név szerint nyitva.
+**Eldöntve** (a kapitány, local_98f69cea, 2026-12-23; mind a javaslat szerint):
+
+5. A 66 pótlásból a „nem dönthető el” nem számít hibának: a 60 egyenként igazolt sor írható, a 6 eldönthetetlen „[…]” jelet kap (a jel szövege a 2. kérdéstől függ).
+6. A glosszát megváltoztató 43 idézőjelcsere név szerint kimarad; a 18 csak jelalakban eltérő glossza nem változás.
+7. Az elnyelt hivatkozás a KI23.4-ben javul, külön commitban, saját teszttel, a beíráskor.
+8. A két hamis versszám (G2007, G2409) név szerint nyitva marad.

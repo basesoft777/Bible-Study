@@ -8,6 +8,9 @@
 (kézi felülbírálat) és a `vak/jelzo66_*.tsv`-ből olvas.
 `--ellenoriz`: nem ír, a tárolt listákkal bájtra összevet (eltérés: 1).
 
+A 66 javasolt pótlásból a vak ítéletben `nem_eldontheto` 6 nem pótlás, hanem „[…]” jel (`dontesre`); az `igazolt` 60
+sora `irhato`, ha a tanúkapu átengedi. A glosszát változtató idézőjelcsere `nyitott` (kapitányi döntés, 2026-12-23).
+
 A cserék sorrendje egy magyar cellán: (1) a B78 sorai a tábla rendjében (a 151 elveszett elemnél pótlás vagy jelölés),
 (2) a normalizáló négy lépése, de a tíz ismert és az újonnan talált hamis helyen csere nélkül, (3) a hivatkozás-javítás
 (versszám, Filemon). Az angol táblán: 15 beszúrás, a 13 versszám, a Filemon és a 66+85 hely párja.
@@ -70,6 +73,10 @@ EN_KONYV = {'Mt': 'Mat', 'Mk': 'Mar', 'Luk': 'Luk', 'Ján': 'Joh', 'ApCsel': 'Ac
             '2Kor': '2Co', 'Gal': 'Gal', 'Ef': 'Eph', 'Fil': 'Phi', 'Kol': 'Col', '1Thessz': '1Th', '2Thessz': '2Th',
             '1Tim': '1Ti', '2Tim': '2Ti', 'Tit': 'Tit', 'Filem': 'Phm', 'Zsid': 'Heb', 'Jak': 'Jas', '1Pét': '1Pe',
             '2Pét': '2Pe', '1Ján': '1Jo', '2Ján': '2Jo', '3Ján': '3Jo', 'Júd': 'Jude', 'Jel': 'Rev'}
+
+
+GLOSSZA_OK = 'kapitányi döntés 6.: név szerint kimarad, a glosszát változtatná'
+HAMIS_VERSSZAM_NYITOTT = ('G2007', 'G2409')     # kapitányi döntés 8.: név szerint nyitva marad
 
 
 def sha1(s):
@@ -370,7 +377,7 @@ class Epito:
                 if n in elvesz:
                     m = re.search(r',(?: ?;)+', hibas)
                     darab = m.group().count(';')
-                    if n in javasolt:
+                    if n in javasolt and n not in self.nem_dontheto:
                         assert darab == 1, n
                         uj = hibas[:m.start()] + ', %s;' % javasolt[n]['jelolt'] + hibas[m.end():]
                         osztaly = 'potlas'
@@ -522,27 +529,18 @@ class Epito:
                 self.hamis_lista.append(uj)
 
     # --- kézi felülbírálat, vak ítélet, glosszaváltozás --------------------
-    def pot_itelet(self):
-        """A 66 pótlás vak ítélete (`vak/jelzo66_valasz.tsv`, sorszám -> B78 a `vak/jelzo66_kulcs.tsv`-ből) és a
-        `be_jelzo.tsv` `fajta` oszlopa szerint."""
+    def nem_dontheto_betolt(self):
+        """A 66 pótlás vak ítélete (`vak/jelzo66_valasz.tsv`, sorszám -> B78 a `vak/jelzo66_kulcs.tsv`-ből).
+        -> {B78 sor: más jelöltek} a `nem_eldontheto` sorokra; a többi `igazolt`."""
         valasz = {r['sorszam']: r for r in tsv_olvas(os.path.join(ITT, 'vak', 'jelzo66_valasz.tsv'))}
         itelet = {int(r['b78_sor']): valasz[r['sorszam']]
                   for r in tsv_olvas(os.path.join(ITT, 'vak', 'jelzo66_kulcs.tsv'))}
-        assert set(itelet) == set(self.javasolt), 'a vak ítélet nem fedi a javasolt pótlásokat'
-        for c in self.cellak.values():
-            for op in c['ops']:
-                if op['osztaly'] != 'potlas' or not op['regi']:
-                    continue
-                n = op['b78']
-                v = itelet[n]
-                if v['itelet'] == 'nem_eldontheto':
-                    op['allapot'], op['ok'] = 'nyitott', 'vak ítélet: nem eldönthető; más jelöltek: %s' % v['mas_jelolt']
-                elif v['itelet'] == 'igazolt':
-                    if self.javasolt[n]['fajta'] != 'gorog' and op['allapot'] == 'irhato':
-                        op['allapot'], op['ok'] = 'dontesre', ('vak ítélet: igazolt, de a fajta 98% alatti '
-                                                               '(megjegyzés 30/35, puszta 12/13)')
-                else:
-                    raise ValueError('ismeretlen vak ítélet: %r' % v['itelet'])
+        javasolt = {int(r['b78_sor']) for r in self.be_jelzo if r['dontes'] == 'javasolt'}
+        assert set(itelet) == javasolt, 'a vak ítélet nem fedi a javasolt pótlásokat'
+        ismeretlen = {v['itelet'] for v in itelet.values()} - {'igazolt', 'nem_eldontheto'}
+        if ismeretlen:
+            raise ValueError('ismeretlen vak ítélet: %r' % sorted(ismeretlen))
+        return {n: v['mas_jelolt'] for n, v in itelet.items() if v['itelet'] == 'nem_eldontheto'}
 
     def kezi_felulbiralat(self):
         for r in tsv_olvas(os.path.join(ITT, 'be_kezi.tsv')):
@@ -555,7 +553,7 @@ class Epito:
 
     def idezojel_glossza(self):
         """Az a cella, ahol a (II) végleges glossza az idézőjelcsere miatt tér el szóban a mai laptól (nem csak az
-        idézőjel alakjában): ott az `alaki:idezojel` sorok `dontesre`."""
+        idézőjel alakjában): ott az `alaki:idezojel` sorok `nyitott`."""
         glossza, _ = glossza_fuggveny(self)
         utvonal = {(self.sz.cella(i, 'strong'), 'sz' + self.sz.cella(i, 'sorszam')): self.sz.cella(i, 'utvonal')
                    for i in self.sz.adat_sorok()}
@@ -574,7 +572,7 @@ class Epito:
             if szavak(g2) != szavak(mai_lap) and szavak(g2) != szavak(nelkul):
                 self.glossza_szavas.append((strong, sz))
                 for o in idez:
-                    o['allapot'], o['ok'] = 'dontesre', 'glosszaváltozás'
+                    o['allapot'], o['ok'] = 'nyitott', GLOSSZA_OK
 
     # --- versszám és Filemon (magyar + angol) ------------------------------
     def en_cella(self, strong, sz):
@@ -767,7 +765,7 @@ class Epito:
             kulcs, c = self.en_cella(strong, sz)
             res = K.res_parosit(c['most'], cella, p, q)
             par = 'p%04d' % n
-            potlas = n in self.javasolt
+            potlas = n in self.javasolt and n not in self.nem_dontheto
             osztaly = 'potlas' if potlas else 'jel'
             if res is None or (kulcs, res[0]) in hasznalt:
                 self.helyorzo(SZ_TABLA, kulcs, 'szoveg', c, osztaly, 'b78:%d jelzo' % n, par,
@@ -808,7 +806,10 @@ class Epito:
                         op['allapot'], op['ok'] = 'nyitott', 'a szócikk szava nem áll mindkét tanúnál: %s' % jelolt
                 elif op['osztaly'] == 'jel' and op['regi']:
                     op['tanuk'] = el[op['b78']]['tanuk'].split(' ;; ')[-1]
-                    op['allapot'], op['ok'] = 'dontesre', 'a látszó jelölés szövege a szerkesztőé (D62 5.)'
+                    mas = self.nem_dontheto.get(op['b78'])
+                    op['allapot'] = 'dontesre'
+                    op['ok'] = 'a látszó jelölés szövege a szerkesztőé (D62 5.)' if mas is None \
+                        else 'nem dönthető el: %s' % mas
 
     def kapu(self):
         hely_tanu = {}
@@ -960,6 +961,7 @@ class Epito:
         self.be_jelzo = tsv_olvas(os.path.join(ITT, 'be_jelzo.tsv'))
         self.be_versszam = tsv_olvas(os.path.join(ITT, 'be_versszam.tsv'))
         self.elveszett = self.K.elveszett_elem()[0]
+        self.nem_dontheto = self.nem_dontheto_betolt()
         self.magyar()
         self.beszuras()
         self.angol_par()
@@ -968,7 +970,6 @@ class Epito:
         self.allapotok()
         self.kapu()
         self.sofista_helyek()
-        self.pot_itelet()
         self.idezojel_glossza()
         self.kezi_felulbiralat()
         self.reszhalmaz_probaja()
@@ -983,7 +984,7 @@ class Epito:
         utvonal = {(self.sz.cella(i, 'strong'), 'sz' + self.sz.cella(i, 'sorszam')): self.sz.cella(i, 'utvonal')
                    for i in self.sz.adat_sorok()}
         kell = (lambda o: o['allapot'] == 'irhato') if mezo == 'vegleges_I' else \
-            (lambda o: o['ok'] != 'glosszaváltozás')
+            (lambda o: o['ok'] != GLOSSZA_OK)
         ki = []
         for (strong, sz), (_kulcs, c) in self.hu.items():
             ut = utvonal.get((strong, sz))
@@ -1360,14 +1361,23 @@ def osszesito(e, lista, mh):
         for k in ('csere_hivatkozas', 'mar_jo', 'nyitott'):
             s('Filemon %s: %s' % (ny, k), '', m[k])
     s('elveszett elem (B78)', 151, len(e.elveszett))
-    s('pótlás (javasolt), magyar', 66, sum(1 for o in lista if o['nyelv'] == 'hu' and o['osztaly'] == 'potlas'))
-    s('jelölés […], magyar', 85, sum(1 for o in lista if o['nyelv'] == 'hu' and o['osztaly'] == 'jel'))
+    s('pótlás (igazolt), magyar', 60, sum(1 for o in lista if o['nyelv'] == 'hu' and o['osztaly'] == 'potlas'),
+      '66 javasoltból 6 nem dönthető el')
+    s('jelölés […], magyar', 91, sum(1 for o in lista if o['nyelv'] == 'hu' and o['osztaly'] == 'jel'),
+      '85 + 6 nem dönthető el')
     for osztaly in ('potlas', 'jel'):
         s('angol pár, %s' % osztaly, '', sum(1 for o in lista if o['nyelv'] == 'en' and o['osztaly'] == osztaly and o['regi']))
         s('angol pár nélkül, %s' % osztaly, '', sum(1 for o in lista if o['nyelv'] == 'en' and o['osztaly'] == osztaly and not o['regi']))
     v = [r for r in e.be_versszam if r['nalunk_szo'] == 'nem' and r['csv_szo'] == 'igen']
     s('hamis :1 versszám (javítandó)', 13, len(v))
     s('hamis :1, nyitott a 15-ből', 2, len(e.be_versszam) - len(v))
+    for st in HAMIS_VERSSZAM_NYITOTT:
+        r = next(r for r in e.be_versszam if r['strong'] == st)
+        assert r not in v, st
+        ok = 'a szócikk szava egyik versben sem áll' if (r['nalunk_szo'], r['csv_szo']) == ('nem', 'nem') \
+            else 'a szócikk szava a nálunk álló versben (%s) is áll, a javasoltban (%s) is' % (r['nalunk'], r['csv_vers'])
+        s('versszám %s: %s (javasolt: %s)' % (st, r['nalunk'], r['csv_vers']), '', 'nyitott',
+          'kapitányi döntés 8.: név szerint nyitva; %s; nem dönthető el' % ok)
     for ny in ('hu', 'en'):
         s('versszám-csere %s' % ny, 13, sum(1 for o in lista if o['nyelv'] == ny and o['osztaly'] == 'versszam' and o['regi']))
     ism = [h for h in e.hamis_lista if h['fajta'] == 'ismert']
@@ -1432,8 +1442,13 @@ def osszesito(e, lista, mh):
         s('glossza eltérő a mai olvasótól (%s)' % nev, '', sum(1 for g in e.glossza if g['vegleges_' + nev] != g['mai_olvaso']))
         s('glossza eltérő a mai laptól (%s)' % nev, '', sum(1 for g in e.glossza if g['vegleges_' + nev] != g['mai_lap']))
     s('glossza: eltérő szakasz (a listában)', '', len(e.glossza))
-    s('idézőjel: glosszaváltozás miatt `dontesre` cella', '', len(e.glossza_szavas),
-      '%d csere' % sum(1 for o in lista if o['ok'] == 'glosszaváltozás'))
+    s('idézőjel: glosszaváltozás miatt `nyitott` cella', '', len(e.glossza_szavas),
+      '%d csere' % sum(1 for o in lista if o['ok'] == GLOSSZA_OK))
+    for nev, mezo in (('I', 'vegleges_I'), ('II, a 43 nélkül', None)):
+        parok = e.glossza_minden(mezo)
+        szo = sum(1 for g, mai in parok if szavak(g) != szavak(mai))
+        s('glossza szóváltozás a mai laptól (%s)' % nev, '', szo, 'az idézőjel alakja nem számít')
+        s('glossza csak idézőjel-alak eltérés a mai laptól (%s)' % nev, '', len(parok) - szo)
     for nev, mezo in (('I (csak írható)', 'vegleges_I'), ('II, a glosszaváltozásos idézőjelcsere nélkül', None)):
         ertekek = []
         for g in e.glossza_minden(mezo):

@@ -55,9 +55,27 @@ def angol_ablak(K, en, hu, p, kor=150):
     return lap(('…' if a else '') + en[a:b] + ('…' if b < len(en) else ''))
 
 
+def rogzitett_lista():
+    """A lista a minta rögzítésekori osztályokkal: a kapitányi döntés 5. óta a `nem_eldontheto` 6 hely `jel` („[…]”),
+    a `kulcs.tsv`-be rögzített mintában pótlásként szerepel; itt a pótlás alakja áll vissza a `be_jelzo.tsv`-ből."""
+    lista = V.tsv_olvas(os.path.join(ITT, 'valtozaslista.tsv'))
+    jelolt = {'b78:%s jelzo' % r['b78_sor']: r['jelolt']
+              for r in V.tsv_olvas(os.path.join(ITT, 'be_jelzo.tsv')) if r['dontes'] == 'javasolt'}
+    for r in lista:
+        if r['osztaly'] != 'jel' or not r['ok'].startswith('nem dönthető el'):
+            continue
+        hely = jelolt[r['eredet']]
+        if r['nyelv'] == 'en':
+            konyv, cv = hely.rsplit(' ', 1)
+            hely = '%s %s' % (V.EN_KONYV[konyv], cv)
+        assert r['uj'].count(', […];') == 1, r['azon']
+        r['osztaly'], r['uj'] = 'potlas', r['uj'].replace(', […];', ', %s;' % hely)
+    return lista
+
+
 def adatok():
     import keszit as K
-    lista = V.tsv_olvas(os.path.join(ITT, 'valtozaslista.tsv'))
+    lista = rogzitett_lista()
     tablak = B.Tablak(V.GYOKER)
     f, elo, _ = V.TP._szakaszok(tablak)
     sz = tablak.tabla(V.SZ_TABLA)

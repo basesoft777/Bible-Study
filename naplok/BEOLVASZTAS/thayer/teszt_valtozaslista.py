@@ -122,7 +122,8 @@ def test_listan_kivuli():
 def test_valodi_lista():
     sorok = V.tsv_olvas(os.path.join(ITT, 'valtozaslista.tsv'))
     potlas = [r for r in sorok if r['osztaly'] == 'potlas' and r['nyelv'] == 'hu']
-    assert len(potlas) == 66
+    assert len(potlas) == 60
+    assert sum(1 for r in sorok if r['osztaly'] == 'jel' and r['nyelv'] == 'hu') == 91
     for r in potlas:
         assert ', ' in r['uj'] and '[' not in r['uj'] and r['uj'].count(';') == 1, r
     hamis = {('G4521', 'sz6'), ('G3756', 'sz2'), ('G1007', 'sz2'), ('G1048', 'sz2')}
@@ -166,18 +167,29 @@ def test_glossza_fajta():
 
 def test_potlas_es_glossza_allapot():
     sorok = V.tsv_olvas(os.path.join(ITT, 'valtozaslista.tsv'))
-    fajta = {r['b78_sor']: r['fajta'] for r in V.tsv_olvas(os.path.join(ITT, 'be_jelzo.tsv'))}
     for nyelv in ('hu', 'en'):
         p = [r for r in sorok if r['osztaly'] == 'potlas' and r['nyelv'] == nyelv]
         c = collections.Counter(r['allapot'] for r in p)
-        assert c == {'irhato': 18, 'dontesre': 42, 'nyitott': 6}, (nyelv, c)
-        for r in p:
-            if r['allapot'] == 'irhato':
-                assert fajta[r['eredet'].split()[0][4:]] == 'gorog', r
+        assert len(p) == 60 and set(c) <= {'irhato', 'nyitott'}, (nyelv, c)
+        # az igazolt sor csak a tanúkapun (vagy a magyar párján) bukhat el
+        assert all('vak ítélet' not in r['ok'] for r in p), nyelv
+        hat = [r for r in sorok if r['nyelv'] == nyelv and r['ok'].startswith('nem dönthető el: ')]
+        assert len(hat) == 6, (nyelv, len(hat))
+        assert all((r['osztaly'], r['allapot']) == ('jel', 'dontesre') and r['uj'].count(', […];') == 1 for r in hat), hat
+    idez = [r for r in sorok if r['ok'] == V.GLOSSZA_OK]
+    assert len(idez) == 43 and {(r['osztaly'], r['allapot']) for r in idez} == {('alaki:idezojel', 'nyitott')}
+    assert not any(r['ok'] == 'glosszaváltozás' for r in sorok)
+    ossz = {r['meroszam']: r for r in V.tsv_olvas(os.path.join(ITT, 'osszesito.tsv'))}
+    for st in V.HAMIS_VERSSZAM_NYITOTT:
+        sor = [r for k, r in ossz.items() if k.startswith('versszám %s:' % st)]
+        assert len(sor) == 1 and sor[0]['mert'] == 'nyitott' and sor[0]['ok'], (st, sor)
+    for nev in ('I', 'II, a 43 nélkül'):
+        assert 'glossza szóváltozás a mai laptól (%s)' % nev in ossz
     irhato = {(r['tabla'], r['kulcs'], r['regi']) for r in V.tsv_olvas(os.path.join(ITT, 'irhato_csereterv.tsv'))}
     for r in sorok:
-        if r['ok'] == 'glosszaváltozás' or r['osztaly'] == 'potlas' and r['allapot'] != 'irhato':
+        if r['ok'] == V.GLOSSZA_OK or r['osztaly'] == 'potlas' and r['allapot'] != 'irhato':
             assert (r['tabla'], r['kulcs'], r['regi']) not in irhato, r
+    assert not any(r['ok'] == 'jel' for r in V.tsv_olvas(os.path.join(ITT, 'irhato_csereterv.tsv')))
     sof = [h for h in V.tsv_olvas(os.path.join(ITT, 'normalizalo_hamis.tsv')) if 'Pl. Sph' in h['fajta']]
     assert len(sof) == 4 and all('A szofista' in h['helyes'] for h in sof), sof
 
