@@ -1,4 +1,6 @@
-# 1Mózes 14 — bővített PaRDeS-tanulmány (nevesített tanítói alkalmazással)
+# 1Móz 14 — bővített PaRDeS-tanulmány
+
+*v4 — 2026.12.23 (F75, 2. menet: az 1Móz 14:22 kulcsszava H5375 helyett H7311, a héber alakkal együtt, a 2. és a 7. szakasz táblájában; a krisztofánia-olvasat állítása kikerült a vitatott pontból és az ismétléséből; az „Alkalmazás és tanítványság” rész és a nevesített tanítói hivatkozások kikerültek; a Sodban két hely igazítva: a hivatkozás az 5. pont patrisztikus olvasatára mutat, és a „kérés nélkül” kikerült)*
 
 *v3 — 2026.09.03 (Új, kötelező 7. szakasz — Lexikai audit — felvéve;
 nincs új tartalmi lelet; a study saját חנך [chanikáv/chanukká]
@@ -59,7 +61,9 @@ Elbeszélő (narratív) próza, amely műfajilag eltér a Genezis megelőző fej
 | 14:18 | אֵל עֶלְיוֹן | *Él Eljón* | H410+H5945 | "Felséges Isten" — **első előfordulás** |
 | 14:19 | קֹנֵה שָׁמַיִם וָאָרֶץ | *konéh sámájim vá-árec* | H7069 | "az ég és föld birtokosa/alkotója" |
 | 14:20 | מַעֲשֵׂר | *ma'aszér* | H4643 | "tized" — **első előfordulás** |
-| 14:22 | נָשָׂאתִי יָדִי | *násáti jádí* | H5375+H3027 | "felemeltem kezemet" — esküformula |
+| 14:22 | הֲרִימֹתִי יָדִי | *harímóti jádí* | H7311+H3027 | "felemeltem kezemet" — esküformula |
+
+【NAPLO: a 14:22 szava 2026.12.23-án javítva (korábban H5375). A versben: scope=range:1Móz 14:22 | forras=TAHOT_kivonat.tsv | strong=H7311 | n=1 | ts=2026-12-23T15:20Z; a korábbi szám a fejezetben: scope=range:1Móz 14 | forras=TAHOT_kivonat.tsv | strong=H5375 | n=0 | ts=2026-12-23T15:20Z】
 
 **A teljes szöveg (Károli) — 18-20. vers, összehasonlításban a szó szerinti tükörfordítással:**
 
@@ -89,11 +93,11 @@ A fejezet tanítása kettős. Egyfelől Ábrám bátorságáról és felelőssé
 
 ### Sod (Titok)
 
-Ha Melkizedek megjelenése valóban Krisztus-előkép (lásd a ⚠️ pontot lent), akkor a jelenet egy mélyebb mintázatot is hordoz: **a kenyér és a bor**, amelyet egy név szerint nem genealogizált, örökkévalónak tűnő király-pap ad — ingyen, kérés nélkül, mielőtt bármit kapna — előlegezi azt a mintát, amelyet Jézus az utolsó vacsorán betölt. A Sod-réteg itt fegyelmezetten csak ennyit mond: Isten kegyelme mindig **megelőzi** az ember válaszát — Melkizedek előbb ad, mint ahogy Ábrám tizedet adna.
+Ha Melkizedek megjelenése valóban Krisztus-előkép (lásd az 5. pont patrisztikus olvasatát), akkor a jelenet egy mélyebb mintázatot is hordoz: **a kenyér és a bor**, amelyet egy név szerint nem genealogizált, örökkévalónak tűnő király-pap ad — ingyen, mielőtt bármit kapna — előlegezi azt a mintát, amelyet Jézus az utolsó vacsorán betölt. A Sod-réteg itt fegyelmezetten csak ennyit mond: Isten kegyelme mindig **megelőzi** az ember válaszát — Melkizedek előbb ad, mint ahogy Ábrám tizedet adna.
 
 ### ⚠️ Vitatott pontok
 
-**Melkizedek kiléte.** A hagyományos pünkösdi/karizmatikus és sok evangelikál olvasat (pl. **Derek Prince**) szerint Melkizedek megjelenése *krisztofánia* — Krisztus pre-inkarnációs megjelenése, mivel a Zsid 7:3 azt írja róla, hogy "sem kezdete, sem vége" nincs. Ezzel szemben a legtöbb történeti-kritikai és sok konzervatív kommentátor (**Gordon Wenham**, **Kenneth Mathews**, **Victor Hamilton**) úgy értelmezi, hogy a Zsid 7:3 nem szó szerinti öröklétet állít, hanem azt, hogy a Genezis-szöveg **nem közöl genealógiát** Melkizedekről — ez irodalmi-retorikai érv (a *qal va-chomer* jellegű levezetéshez), nem metafizikai állítás egy konkrét történelmi király-papról. Mindkét olvasat tiszteletben tartja a szöveg tekintélyét; a különbség abban áll, mennyire szó szerint kell venni a Zsidókhoz írt levél csendjét.
+**Melkizedek kiléte.** A Zsid 7:3 azt írja Melkizedekről, hogy „sem napjainak kezdete, sem életének vége nincs”. A legtöbb történeti-kritikai és sok konzervatív kommentátor (**Gordon Wenham**, **Kenneth Mathews**, **Victor Hamilton**) úgy értelmezi, hogy ez nem szó szerinti öröklétet állít, hanem azt, hogy a Genezis-szöveg **nem közöl genealógiát** Melkizedekről — ez irodalmi-retorikai érv (a *qal va-chomer* jellegű levezetéshez), nem metafizikai állítás egy konkrét történelmi király-papról.
 
 ---
 
@@ -131,7 +135,7 @@ A Zsidókhoz írt levél szerzője pontosan azt a Drash-tanítást bontja ki, am
 
 **Rabbinikus hagyomány:** a klasszikus zsidó exegézis (pl. Rási, a Talmud nyomán, *Nedárim* 32b) Melkizedeket gyakran **Sémmel**, Noé fiával azonosítja — ezáltal elkerülve, hogy egy Ábrahám előtti, azonosítatlan igaz pogány pap teológiai problémát okozzon. Ez az azonosítás magyarázatot ad arra is, miért veszíti el (a rabbinikus olvasat szerint) Melkizedek/Sém a papságot: mert az áldás sorrendjében (14:19-20) előbb áldotta Ábrámot, mint Istent — ez tiszteletlenségnek számított, és a papság ezután átszáll Ábrahámra és utódaira.
 
-**Patrisztikus hagyomány:** az egyházatyák (pl. **Alexandriai Kelemen**, **Jusztinosz mártír**) tipológiailag olvasták a jelenetet: a kenyér és bor előképe az eucharisztiának, Melkizedek pedig — mivel genealógia nélkül jelenik meg — Krisztus örök papságának előképe. Ez a vonal folytatódik a mai pünkösdi/karizmatikus olvasatban is (lásd Derek Prince tanítását a 4. pontban).
+**Patrisztikus hagyomány:** az egyházatyák (pl. **Alexandriai Kelemen**, **Jusztinosz mártír**) tipológiailag olvasták a jelenetet: a kenyér és bor előképe az eucharisztiának, Melkizedek pedig — mivel genealógia nélkül jelenik meg — Krisztus örök papságának előképe.
 
 Mindkét hagyomány releváns és jelen van; nem szükséges egyik hiányát jelezni.
 
@@ -151,27 +155,7 @@ A fejezet szerzői szándéka kettős: egyfelől történeti-politikai legitimá
 A "318 házában született, kiképzett embere" (14:14) arra utal, hogy Ábrám ekkorra már egy jelentős, klán-méretű, félig katonai szervezettségű háznépet vezetett — ez magyarázza, miért fogadhatják őt egyenrangú félként a régió királyai. A Sidim-völgy "szurokgödrei" (bitumen) geológiailag is igazolt jellemzője a Holt-tenger déli medencéjének.
 
 **Vitatott pontok jelzése**
-Lásd fent (Melkizedek kiléte, ⚠️) — Derek Prince és a karizmatikus hagyomány a krisztofánia-olvasatot képviseli; a legtöbb konzervatív történeti-nyelvészeti kommentátor (Wenham, Mathews, Hamilton) óvatosabb, irodalmi-retorikai olvasatot ajánl a Zsid 7:3-hoz.
-
-**Alkalmazás és tanítványság** *(nevesített tanítói forrásra alapozva, felhasználói kérésre)*
-
-*A módszertan öt lépését követve: (1) motívum-kiemelés a fenti PaRDeS-rétegekből → Melkizedek/tized/kenyér-bor, illetve az Ábrám-Sodoma-oath integritás motívuma; (2) a jóváhagyott tanítói listából dolgozom; (3) célzott keresés motívumonként; (4) forrás-ellenőrzés; (5) hiány explicit jelzése, ahol szükséges.*
-
-**Melkizedek és a tized — Derek Prince** (elsődleges forrás: derekprince.com prédikáció-átiratok, köztük *"The Ministry Of A Priest"*, *"The Power of Communion"*, *"By Tithing We Acknowledge The Lord As Our God"*, *"Melchizedek, Christ And The Priesthood"*)
-
-Derek Prince — az elmentett tanítói kör alapító tagja — visszatérően tanított erről a szakaszról. Ő a Melkizedek-jelenetet **kommunió-előképként** olvassa: rámutat, hogy a lévita papok soha nem adhattak semmit a népnek, amit előbb ne kaptak volna tőlük, Melkizedek viszont **kérés nélkül, elsőként** ad kenyeret és bort Ábrámnak — ugyanazokat az elemeket, amelyeket Jézus az utolsó vacsorán az új szövetség jeleivé tesz. Prince szerint amikor Jézus a bort és a kenyeret adta a tanítványoknak, ezzel gyakorlatilag kijelentette: "bennem a Melkizedek-papság tért vissza." A tizeddel kapcsolatban Prince azt hangsúlyozza, hogy Ábrám **önként**, minden törvényi kényszer előtt ismerte el Melkizedek szellemi tekintélyét — ez nála nem "adóügy", hanem hódolat-cselekedet, amely az újjászületett hívőre nézve azt jelenti: nem a lévita rendbe, hanem a Melkizedek rendjébe, "papok királyságába" kerülünk be.
-
-1. *Mit jelent ez a mai hívő mindennapi életében?* — Az istentisztelet és a hála elsőbbséget élveznek a saját erőfeszítés eredményének élvezete előtt; a hívő elismeri, hogy minden győzelem és áldás forrása Istené.
-2. *Milyen konkrét lépést, döntést vagy szokásváltozást von maga után?* — Tudatos, önkéntes hálaadás gyakorlása (idő, erőforrás, figyelem formájában) azonnal a győzelmek/áldások után, mielőtt az ember "beépítené" azokat a saját érdemeként.
-3. *Milyen érzelmi/lelki ellenállás merülhet fel?* — A birtoklási ösztön ("ezt én harcoltam ki") ellenállása a hála/átadás gesztusával szemben — a szöveg ezt azzal szólítja meg, hogy Ábrám maga is *előbb* kapott (Melkizedektől), mielőtt adott volna.
-
-**Ábrám esküje a Sodoma királyának — Kenneth Copeland: "Isten a te Forrásod"** (elsődleges forrás: kcm.org, *"70 Scriptures That Prove God Is Your Source"*)
-
-A korábbi keresés során nem került elő megbízható forrás erre a motívumra; egy célzottabb, ismételt kereséssel azonban azonosítható lett elsődleges anyag: a Kenneth Copeland Ministries hivatalos oldala kifejezetten forrásigeként idézi az 1Móz 14:22-23-at a *"God is your Source"* (Isten a te Forrásod) tanításhoz, közvetlenül az 1Móz 15:1-gyel párosítva ("Ne félj Ábrám, én paizsod vagyok tenéked, jutalmad felette igen bőséges"). Copeland tanítása szerint Ábrám esküje azt a mintázatot demonstrálja, amelyet ő "forrás-revelációnak" nevez: a hívő tudatosan visszautasítja, hogy bármely emberi/körülménybeli tényező (itt: Sodoma királya) kaphassa meg azt a dicsőséget, amely egyedül Istent illeti, mint a gazdagság és ellátás forrását. Copeland ezt a jelenetet közvetlenül összeköti a következő fejezet elejével — Ábrám hite ebben az olvasatban egy tudatos döntésben nyilvánul meg: nem enged teret annak, hogy bárki más, mint Isten, "forrásként" lépjen a helyébe.
-
-1. *Mit jelent ez a mai hívő mindennapi életében?* — A hívő tudatosan megkülönbözteti, honnan származik az ellátása; nem köt olyan "üzletet", amely elhomályosítaná, hogy Isten a forrás.
-2. *Milyen konkrét lépést, döntést vagy szokásváltozást von maga után?* — Olyan ajánlatok/függőségi viszonyok tudatos elutasítása, amelyek — még ha anyagilag előnyösek is — azt sugallnák, hogy nem Isten, hanem egy ember/rendszer "tett gazdaggá".
-3. *Milyen érzelmi/lelki ellenállás merülhet fel?* — A rövid távú biztonság csábítása egy bizonytalan, hitre épülő függés helyett — a szöveg ezt azzal szólítja meg, hogy Ábrámot közvetlenül ez után nyugtatja meg Isten (1Móz 15:1).
+Lásd fent (Melkizedek kiléte, ⚠️) — a legtöbb konzervatív történeti-nyelvészeti kommentátor (Wenham, Mathews, Hamilton) irodalmi-retorikai olvasatot ajánl a Zsid 7:3-hoz.
 
 ---
 
@@ -192,7 +176,9 @@ A 2/a-2/e technikasor lefutott a study mind a 7 kulcsszó-sorára. 2026.09.05-i 
 | אֵל עֶלְיוֹן (H410+H5945) | ✅ | H5945 ← עלה "felemelkedni" triviális | 240 / 53 | nincs önálló | nem releváns | megerősítve |
 | קֹנֵה שָׁמַיִם וָאָרֶץ (H7069) | ✅ | nincs (primitív gyök, "venni/birtokolni" — a study már tárgyalja a "birtokosa/alkotója" kettős fordítást) | 84 | ✅ már a study saját fordítás-döntésében | nem releváns | megerősítve |
 | מַעֲשֵׂר / maaszér (H4643) | ✅ | ← עֶשֶׂר "tíz" triviális | 32 | nincs önálló | nem releváns | megerősítve |
-| נָשָׂאתִי יָדִי (H5375+H3027) | ✅ | mindkettő primitív, nincs lánc | 656 / 1619 | nincs önálló | nem releváns | megerősítve |
+| הֲרִימֹתִי יָדִי / harímóti jádí (H7311+H3027) | ✅ | mindkettő primitív, nincs lánc | 190 / 1619 | nincs önálló | nem releváns | megerősítve |
+
+【NAPLO: az utolsó sor 2026.12.23-án javítva; a tábla szó-előfordulást számol, a lekérdezés n értéke igehelyet. scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H7311 | n=185 | ts=2026-12-23T15:20Z (190 szó); scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H3027 | n=1447 | ts=2026-12-23T15:20Z (1619 szó)】
 
 **LXX-híd, ellenőrizve, nincs teendő:** Zsid 7:2 ↔ βασιλεύς (G0935) és G4532 — a study 4. pontja már explicit idézi és tárgyalja ezt a verset.
 
@@ -200,4 +186,4 @@ A 2/a-2/e technikasor lefutott a study mind a 7 kulcsszó-sorára. 2026.09.05-i 
 
 ---
 
-*A tanulmány önellenőrzése lezajlott: kiejtés ✓, ⚠️ nevesített képviselőkkel ✓, arányok ✓ (Peshat/Drash kifejtve, Sod tömör), kereszthivatkozás-formátum ✓, motívum napló frissítés felajánlva ✓, lexikai vs. tematikus megkülönböztetés ✓ (Rafeusok/óriás-népek explicit tematikusként jelölve a fő szövegben; a chanikav-kapcsolat valódi lexikai gyökazonosság), nevesített tanítói alkalmazás mindkét azonosított motívumra teljes (Derek Prince — Melkizedek/tized; Kenneth Copeland — Ábrám esküje/forrás-revelláció).*
+*A tanulmány önellenőrzése lezajlott: kiejtés ✓, ⚠️ nevesített képviselőkkel ✓, arányok ✓ (Peshat/Drash kifejtve, Sod tömör), kereszthivatkozás-formátum ✓, motívum napló frissítés felajánlva ✓, lexikai vs. tematikus megkülönböztetés ✓ (Rafeusok/óriás-népek explicit tematikusként jelölve a fő szövegben; a chanikav-kapcsolat valódi lexikai gyökazonosság).*
