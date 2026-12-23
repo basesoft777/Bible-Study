@@ -7,17 +7,18 @@ fazis: folyamat
 munka: folyamat
 modell: opus
 sav: CONTENT
-allapot: fut
+allapot: lezarva
 ag: claude/f284-a-csomag
 alap: e43de6aa
 merce_vakfolt: a Z19 helylista utáni új hibát az F282 helyszáma nem látja; azt csak a záró olvasás (F286) hozza
 szerkeszto_szava: „A javaslat szerint megyünk tovább. Te készítesz el minden feladat briefet. És inditod el őket. Párhozamosan ha lehetséges.” (2026-12-09, chat az integrátoron át)
 ad: a mintaív (`naplok/F280_MINTAIV.md`) G4, G5, G7, G8 okcsoportjának jóváhagyott mondatai a három lapon; kb. 39 látható hibahely eltűnik, egy PR-ban, egy teljes kapuval és egy független ellenőrrel
-kovetkezo: "az integrátor: a PR merge-e (DT1127 nem teljesül; DT1138); utána az F285 (a G7 az első tétele), ugyanazon a gazda-vonalon"
+kovetkezo: "lezárva"
 olvas: [naplok/F241_IRANYITAS.md, naplok/KULSO_MODSZER_2026-12-09/OSSZEVETES.md, naplok/F280_MINTAIV.md, naplok/F280_jelentes.md, naplok/S2S4_FELMERES_2026-12-07.md, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv, adat/sablon_osztalykapu_ismert.tsv]
 ir: [naplok/F284_jelentes.md, naplok/F284_kerdes.md, eszkozok/lapgen/, eszkozok/lapgen/tesztek/, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv, adat/sablon_osztalykapu_ismert.tsv, adat/olvasoi_nevtabla.tsv, dontesek/uj/f284-a-csomag.md]
 fugg: [282]
 nem_fugg: [236, 237, 241, 251, 263, 270, 274, 275, 278, 280, 283, 285, 286, 291, 292]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): elkészült: PR #1151 (583b0add0) beolvadt; naplok/F284_jelentes.md; a G7 az F285-be került (DT1136). A brief és a FELADATOK.md állapotmezője elavult."
 ---
 
 # Az enyhe kör A csomagja (G4+G5+G7+G8)

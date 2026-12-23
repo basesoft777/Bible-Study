@@ -103,22 +103,22 @@
 | # | javaslat | mit szolgál | ár session-órában | állapot |
 |---|---|---|---|---|
 | 1 | Az értékkészlet a módszerből és a `lekerdez.py`/`teljesseg_meres.py` módjaiból, három csoportban (gépi, ajánlás, kézi) | nem a 3 laphoz igazítunk | 1 | elvetve: a DT1028 az új mezős normalizálást (B) nem választotta, csak a generátor-oldali hiányokat |
-| 2 | A 142 alak besorolása mind a 9 motívumon, előre rögzített küszöbbel, három kimenettel | független lefedettség-mérce | 1–1,5 | N271 (rád vár) |
-| 3 | Bővítés csak módszer-indokkal; a ±1 verses rokon párról szerkesztői döntés | az értékkészlet nem a sorokból nő | 0,3 + a szerkesztő ideje | N271 (rád vár) |
+| 2 | A 142 alak besorolása mind a 9 motívumon, előre rögzített küszöbbel, három kimenettel | független lefedettség-mérce | 1–1,5 | elvetve: a mai célhoz nem ad (N271, KU6-takarítás, 2026-12-22) |
+| 3 | Bővítés csak módszer-indokkal; a ±1 verses rokon párról szerkesztői döntés | az értékkészlet nem a sorokból nő | 0,3 + a szerkesztő ideje | elvetve: a mai célhoz nem ad (N271, KU6-takarítás, 2026-12-22) |
 | 4 | Szerződés-próbasorok: értékenként mesterséges sor, jóváhagyott elvárt mondattal | a hibát nem betanító generátor-teszt | 3–4 | DT1028 (a gazda-kör próbasoros tesztje; új mondat csak szerkesztői jóváhagyással) |
 | 5 | Kétrészes elfogadás: bájtazonos, ahol egyezik; jóváhagyott eltéréslista, ahol a szerződés mást mond | a mai lap hibája nem öröklődik | 1 | DT1028 (mérce: a 3 kész lap bájtra változatlan) |
-| 6 | Fogyasztás-napló: (tábla, oszlop, sor) egy futásban, a `SEMA.md` típusával összevetve | a szabad szöveges bemenetek teljes listája | 1–1,5 | N271 (rád vár) |
+| 6 | Fogyasztás-napló: (tábla, oszlop, sor) egy futásban, a `SEMA.md` típusával összevetve | a szabad szöveges bemenetek teljes listája | 1–1,5 | elvetve: a mai célhoz nem ad (N271, KU6-takarítás, 2026-12-22) |
 | 7 | A kapu hatóköre: minden sor, amelyet a 3 lap generálása elolvas | a parkolókra mutató sorok is szerződésben | 0,5 | DT1028 (kapu minden jelöltsorra) |
 | 8 | Két új oszlop a `jeloltek.tsv` végén; a `forras_kereses` marad leírásnak | olcsó, a 39 fogyasztót nem töri | 2–3 | elvetve: a DT1028 az új mezős normalizálást (B) nem választotta |
 | 9 | Migráció-igazolás: 1–14. oszlop változatlan, soronkénti objektum-egyenlőség, bájtazonos lap | teljes átírás-ellenőrzés | 1,5–2 | elvetve: a DT1028 szerint nincs migráció, a parkolók régi adata nem javul |
 | 10 | Kapu: a `lapgen/` alatt semmi nem bontja a `forras_kereses`-t | nincs két igazság | 0,5 | elvetve: a DT1028 az új mezős normalizálást (B) nem választotta, a mező szerkezete nem változik |
-| 11 | Gyűjtő felmérés: soronkénti gyűjtés és hámozó hurok, gépi sorazonosítós hibával, „nem mért réteg” záró sorral | a felmérés nem számol alul | 3–4 | N271 (rád vár) |
-| 12 | A gyűjtő felmérés kontrollja a 3 kész motívumon (0 az elvárt) | a mérő hitelessége | 0,3 | N271 (rád vár) |
-| 13 | `lekepezetlen` érték az adatban, számláló kapuval; a lap addig nem generálható | a kutatás nem akad meg, a hiány látszik | 1 | N271 (rád vár) |
-| 14 | Szótárkártya-lefedettség: a kártyaolvasók a 9 motívum minden Strong-számán | az új motívum második előre látható bukása | 1,5–2 | N271 (rád vár) |
-| 15 | A `lap_befagyasztas.tsv` rendbetétele a parkoló lista helyett | egy lista, nem kettő | 0,5 | N271 (rád vár) |
+| 11 | Gyűjtő felmérés: soronkénti gyűjtés és hámozó hurok, gépi sorazonosítós hibával, „nem mért réteg” záró sorral | a felmérés nem számol alul | 3–4 | elvetve: a mai célhoz nem ad (N271, KU6-takarítás, 2026-12-22) |
+| 12 | A gyűjtő felmérés kontrollja a 3 kész motívumon (0 az elvárt) | a mérő hitelessége | 0,3 | elvetve: a mai célhoz nem ad (N271, KU6-takarítás, 2026-12-22) |
+| 13 | `lekepezetlen` érték az adatban, számláló kapuval; a lap addig nem generálható | a kutatás nem akad meg, a hiány látszik | 1 | elvetve: a mai célhoz nem ad (N271, KU6-takarítás, 2026-12-22) |
+| 14 | Szótárkártya-lefedettség: a kártyaolvasók a 9 motívum minden Strong-számán | az új motívum második előre látható bukása | 1,5–2 | elvetve: a mai célhoz nem ad (N271, KU6-takarítás, 2026-12-22) |
+| 15 | A `lap_befagyasztas.tsv` rendbetétele a parkoló lista helyett | egy lista, nem kettő | 0,5 | elvetve: a mai célhoz nem ad (N271, KU6-takarítás, 2026-12-22) |
 | 16 | Az `IRANY.md` mércéjének módosítása kimondva (próbalap helyett előről írt motívum; a 3 lap ismerten nem általános generátorral jelenik meg) | a szerkesztő dönt, nem a terv | a szerkesztő szava | DT1028 (az IRANY.md 1. pontja kimondva kiegészítve) |
-| 17 | A két tétellé nem vált előrejelzés tételbe | az előre látott hiba ne vesszen el újra | 0,2 | N271 (rád vár) |
-| 18 | Az `indoklas` mező és a próza-kulcsú névtábla-illesztés (`ok_cella`) a szerződés körébe | a következő réteg ne legyen meglepetés | 2–3 | N271 (rád vár) |
+| 17 | A két tétellé nem vált előrejelzés tételbe | az előre látott hiba ne vesszen el újra | 0,2 | elvetve: a mai célhoz nem ad (N271, KU6-takarítás, 2026-12-22) |
+| 18 | Az `indoklas` mező és a próza-kulcsú névtábla-illesztés (`ok_cella`) a szerződés körébe | a következő réteg ne legyen meglepetés | 2–3 | elvetve: a mai célhoz nem ad (N271, KU6-takarítás, 2026-12-22) |
 | 19 | A nyílt adatmag exportjának ellenőrzése az új oszlopok előtt | külső séma nem változik észrevétlenül | 0,5 | elvetve: a DT1028 szerint új oszlop nem készül, az export sémája nem változik |
 <!-- /JAVASLAT-MUTATO -->

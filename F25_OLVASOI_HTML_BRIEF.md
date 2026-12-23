@@ -6,12 +6,13 @@ tipus: feladat
 fazis: 2
 modell: sonnet
 sav: SERVER
-allapot: brief_kell
+allapot: lezarva
 olvas: [ADATVAGYON_TERV.md, MUNKATERV.md]
 nem_fugg: [52]
 ad: a motívumforrásból generált statikus HTML-oldalak (Netlify), lenyitható apparátussal és mélységi szintekkel; később PWA
-kovetkezo: brief a #11 1. lépcsője (ISTENTISZT-001) után, a MOTIVUM_FORRAS szintjelölésére építve
+kovetkezo: "lezárva"
 fugg: [11, 12, 23]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad"
 ---
 
 # F<nn>_OLVASOI_HTML_BRIEF — csonk

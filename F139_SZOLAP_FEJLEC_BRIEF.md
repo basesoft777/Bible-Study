@@ -6,13 +6,14 @@ tipus: feladat
 fazis: 1
 modell: opus
 sav: SERVER
-allapot: nem_indult
+allapot: lezarva
 ad: a héber szó-lap fejléce három sorban, egységes rendben: címsor = héber szótő + magyar átírás (a döntés szerinti forrásból, gépi esetben jelölve); kiemelt sor = az alapjelentés a szófaji előtag nélkül; alcím = Strong-szám · szófaj (magyarul); a STEP/Strong-szótár angol szótagolású kiejtése (pl. `cha.Rum`) a fejlécből kikerül
-kovetkezo: "A /kovetkezo a #134 zárása után indíthatja (M0 ⛔: mérés és terv; ⛔ DT-F139a: a héber átírás forrása)"
+kovetkezo: "lezárva"
 munka: folyamat
 olvas: [F134_OLVASO_ALAPNEZET_BRIEF.md, F138_ALAPJELENTES_JAVITAS_BRIEF.md, F05_SZOTAR_BRIEF.md, adat/kiejtes_kivetelek.tsv, adat/kiejtes_heber_kivetelek.tsv, eszkozok/heber_kiejtes_jeloltek.py, konkordancia/OSHL_lexikalis_index.tsv, konkordancia/Strong_szotar.tsv]
 ir: [eszkozok/olvaso_szerver/sablonok/_szo_panel.html, eszkozok/olvaso_szerver/statikus/, eszkozok/olvaso_szerver/oldalak.py, eszkozok/olvaso_szerver/lekerdezesek.py, eszkozok/olvaso_szerver/blokkok.py, eszkozok/olvaso_szerver/teszt_olvaso_szerver.py, eszkozok/olvaso_szerver/teszt_szolap_fejlec.py, eszkozok/heber_atiras_general.py, adat/kiejtes_heber_atiras.tsv, adat/kiejtes_heber_jeloltszabalyok.tsv]
 fugg: [134, 140]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad"
 ---
 
 # F139_SZOLAP_FEJLEC_BRIEF.md — A szó-lap fejlécének átrendezése

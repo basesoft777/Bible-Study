@@ -7,13 +7,14 @@ fazis: 2
 modell: sonnet
 sav: SERVER
 munka: adat
-allapot: nem_indult
+allapot: lezarva
 ad: "az olvasó-szerver keresője a ma néma nem-találatot adó bemenetekre is helyesen reagál: az igehelyet szóköz nélkül, vesszővel, STEPBible-/angol rövidítéssel, teljes magyar könyvnévvel és verstartománnyal is felismeri (a könyvnevek a `Konyv_normalizalo_tabla.tsv`-ből); az üres találat lapja megmondja, miért üres, és a másik keresési módra vagy típusra mutató linket ad; elgépelt vagy ékezet nélküli magyar szóra a létező Károli-alakokból determinisztikus javaslatot ad — csak linkként, a keresett szót soha nem cseréli ki. MI nincs a láncban (a 2. és 3. szint: N-F147a, N-F147b, későbbi döntés)"
-kovetkezo: "Te: befogadás a /befogad-dal; utána M0 mérés, ⛔ a mérés után (a javaslatok szabályai: elgépelési küszöb, ékezet-tolerancia, a tartomány-ugrás célja)"
+kovetkezo: "lezárva"
 olvas: [eszkozok/olvaso_szerver/kereses.py, eszkozok/olvaso_szerver/teszt_kereses.py, eszkozok/olvaso_szerver/oldalak.py, eszkozok/olvaso_szerver/lekerdezesek.py, eszkozok/olvaso_szerver/alkalmazas.py, eszkozok/olvaso_szerver/sablonok/, eszkozok/olvaso_szerver/README.md, konkordancia/Konyv_normalizalo_tabla.tsv, adat/SEMA.md, F76_OLVASOI_KONKORDANCIA_BRIEF.md, F95_SZOTOVEZES_DB_BRIEF.md, F134_OLVASO_ALAPNEZET_BRIEF.md, naplok/OLVASOI_KONKORDANCIA_M3.md, naplok/OLVASOI_KONKORDANCIA_meres.md]
 ir: [eszkozok/olvaso_szerver/kereses.py, eszkozok/olvaso_szerver/teszt_kereses.py, eszkozok/olvaso_szerver/oldalak.py, eszkozok/olvaso_szerver/lekerdezesek.py, eszkozok/olvaso_szerver/sablonok/, eszkozok/olvaso_szerver/README.md, naplok/OLVASO_KERESO_naplo.md, naplok/OLVASO_KERESO_meres.py]
 fugg: []
 nem_fugg: [38, 236]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad"
 ---
 
 # F147_OLVASO_KERESO_BRIEF.md — az olvasó keresőjének bemenet-tűrése

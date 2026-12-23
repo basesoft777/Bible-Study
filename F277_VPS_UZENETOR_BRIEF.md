@@ -7,16 +7,17 @@ fazis: folyamat
 munka: folyamat
 modell: sonnet
 sav: SYSTEMS
-allapot: nem_indult
+allapot: lezarva
 alap: 9983eed8
 merce_vakfolt: az őr csak a VPS-napló „unconfirmed/undelivered” eredményét látja; ha az app a hibát más alakban írja a naplóba, vagy a VPS-ről a helyire küldött üzenet eredménye „delivered”, de mégsem ér célba, az őr nem szól
 szerkeszto_szava: „Igen, építsük meg” (2026-12-07, chat az integrátoron át; a mért hiba: a VPS-sessionök SendMessage-üzenete a helyi integrátorhoz nem ér át)
 ad: a helyi integrátor háttérben futó őre kiolvassa a VPS-naplókból az el nem kézbesített üzeneteket, és új találatnál kilépve felébreszti
-kovetkezo: szkript, egységteszt, CSAPDAK-bekezdés, élő --egyszer próba, PR, független ellenőr
+kovetkezo: "lezárva"
 olvas: [CSAPDAK.md]
 ir: [eszkozok/vps_uzenet_or.py, eszkozok/teszt_vps_uzenet_or.py, CSAPDAK.md, naplok/F277_jelentes.md]
 fugg: []
 nem_fugg: [243, 245, 251, 264, 265, 294]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: Belső üzenetkezelés."
 ---
 
 # F277_VPS_UZENETOR_BRIEF.md — VPS-üzenetőr
