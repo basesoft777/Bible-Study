@@ -1,6 +1,6 @@
 # 1 Thessz 5:23 — Bővített PaRDeS tanulmány
 
-*v2 — 2026-12-23 (F75, TM5.2: az „Alkalmazás és tanítványság” rész kivéve)*
+*v2 — 2026-12-23 (F75, TM5.2: az „Alkalmazás és tanítványság” rész kivéve; a Drash vitatott pontjában a trichotomista oldal megnevezett képviselői cserélve)*
 *v1 — 2026.07.28*
 
 ---
@@ -63,7 +63,7 @@ Pál imádkozik, hogy Isten (*theosz*) szentelje meg (*hagiaszai*) a híveket te
 *Milyen tanítás vezethető le belőle?* A megszentelődés (*hagiaszmosz*) **Isten munkája**, nem emberi teljesítmény — egyensúly a hívő felelőssége (5:16-22) és Isten hűséges munkája (5:24) között.
 
 ⚠️ **Vitatott pont:** trichotomista vs. dichotomista antropológia.
-- **Trichotomista** (pl. **Watchman Nee** hatása nyomán elterjedt karizmatikus körökben) — az ember szellem-lélek-test valóban hármas felépítésű.
+- **Trichotomista** (pl. **Órigenész**, **Nüsszai Gergely**; l. az 5. szakaszt) — az ember szellem-lélek-test valóban hármas felépítésű.
 - **Dichotomista** (pl. **Gordon Fee**, a legtöbb evangéliumi kommentátor) — Pál itt nem antropológiai rendszert ad, hanem retorikai teljesség-kifejezést használ.
 
 ### Sod (Titok)

@@ -1,6 +1,6 @@
 # 1Móz 8:1-22 — bővített PaRDeS tanulmány
 
-*v3 — 2026-12-23 (F75, TM5.2: az „Alkalmazás és tanítványság” rész és a nevesített tanítóra mutató nyitott kérdés kivéve)*
+*v3 — 2026-12-23 (F75, TM5.2: az „Alkalmazás és tanítványság” rész és a nevesített tanítóra mutató nyitott kérdés kivéve; a 7. szakasz táblájában a H7307, a H2142 és a H7235 szó-előfordulási száma javítva)*
 *v2 — 2026.09.03 (Sod-pont kiegészítve a נוח gyök-hármas lelettel — Noé
 neve, a galamb מָנוֹחַ-a és a נִיחֹחַ [kedves illat, 21. v.] mind ugyanabból
 a gyökből erednek; új, kötelező 7. szakasz — Lexikai audit — felvéve)*
@@ -228,13 +228,15 @@ A 2/a-2/e technikasor lefutott a study mind a 7 kulcsszó-sorára. 2026.09.05-i 
 
 | Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
-| זָכַר / zácsár (H2142) | ✅ | ← "emlék" triviális, önreferens | 231 | nincs önálló | nem releváns | megerősítve |
-| רוּחַ / rúach (H7307) | ✅ | ← H7306 "szagolni" triviális (ua. mint `1Moz_7v1-24`, `1Moz_6v1-8`) | 377 | nincs önálló | nem releváns | megerősítve |
+| זָכַר / zácsár (H2142) | ✅ | ← "emlék" triviális, önreferens | 232 | nincs önálló | nem releváns | megerősítve |
+| רוּחַ / rúach (H7307) | ✅ | ← H7306 "szagolni" triviális (ua. mint `1Moz_7v1-24`, `1Moz_6v1-8`) | 378 | nincs önálló | nem releváns | megerősítve |
 | עֲלֵה־זַיִת (H5929+H2132) | ✅ | H5929 ← "felemelkedni" triviális; H2132 ← H2099 nem ad új tartalmat | 18 / 38 | nincs önálló | nem releváns | megerősítve |
-| פָּרוּ וְרָבוּ (H6509+H7235) | ✅ | mindkettő primitív gyök, nincs lánc | 29 / 226 | ✅ visszhangozza az 1:22/1:28 áldás-formulát (Remez) | nem releváns | megerősítve |
+| פָּרוּ וְרָבוּ / párú vörávú (H6509+H7235) | ✅ | mindkettő primitív gyök, nincs lánc | 29 / 227 | ✅ visszhangozza az 1:22/1:28 áldás-formulát (Remez) | nem releváns | megerősítve |
 | מִזְבֵּחַ / mizbéach (H4196) | ✅ | ← "áldozni" triviális | 401 | nincs önálló | nem releváns | megerősítve |
 | רֵיחַ הַנִּיחֹחַ (H7381+H5207) | ✅ | H5207 ← H5117 (*nuach*, "pihenni") — Noé nevével (נֹחַ) és a study saját *manoach* leletével azonos gyök | 58 / 43 | ✅ beépítve: manoach/Noach-lelet kiegészítése | nem releváns | beépítve |
 | יֵצֶר / jetzer (H3336) | ✅ | ← H3335 (*jacar*) — már lezárva `1Moz_6v1-8` 7. szakaszában | 9 | l. hivatkozott study | nem releváns | megerősítve, meglévő |
+
+【NAPLO: javított számok 2026-12-23-án; a tábla szó-előfordulást számol, a lekérdezés n értéke igehelyet. scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H7307 | n=348 | ts=2026-12-23T17:33Z (378 szó); scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H2142 | n=223 | ts=2026-12-23T17:33Z (232 szó); scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H7235 | n=212 | ts=2026-12-23T17:33Z (227 szó)】
 
 **Forrás-hivatkozási fegyelem:** `Strong_szotar.tsv`, `BDB_teljes_unabridged.tsv`.
 
