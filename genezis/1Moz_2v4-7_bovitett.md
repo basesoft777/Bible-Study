@@ -1,4 +1,4 @@
-# 1 Mózes 2:4-7 — Bővített PaRDeS tanulmány
+# 1Móz 2:4-7 — Bővített PaRDeS tanulmány
 
 *v4 — 2026.09.03 (Pontosítás a 7. szakaszban: a נֶפֶשׁ←נָפַשׁ [H5314]
 származtatás Strong-only állítás, a BDB nem erősíti meg expliciten —

@@ -1,4 +1,4 @@
-# 1 Mózes 3:1-6 — Bővített PaRDeS tanulmány
+# 1Móz 3:1-6 — Bővített PaRDeS tanulmány
 
 *v6 — 2026.09.03 (Új megjegyzés a נָחָשׁ/נָחַשׁ gyök-kapcsolat helyes
 irányáról — a Strong-szótár fordított levezetést ad, mint a BDB; új,
@@ -47,7 +47,7 @@ Ez már a negyedik önálló tanulmány az 1Mózes könyvéből: 1Móz 1:1 (a te
 | 3:6 | נֶחְמָד | *nechmád* | H2530 | kívánatos (a *chámad* gyökből — ua. gyök, mint a X. parancsolatban) |
 | 3:6 | וַתִּתֵּן | *vattittén* | H5414 | és adá |
 
-**⚠️ Megjegyzés a נָחָשׁ (nachás, "kígyó") vershez rendeléséről:** a szó a `TAHOT_kivonat.tsv` szerint háromszor fordul elő a szakaszban — Gen.3.1-ben ("a kígyó pedig ravasz vala"), Gen.3.2-ben (az asszony megszólítja) és Gen.3.4-ben (a kígyó válaszol). A táblázat egységes "נָחָשׁ" alakja nem választja külön ezeket — emberi döntésre bízva, hogy a join-táblába melyik (vagy mindhárom) előfordulás kerüljön be.
+**⚠️ Megjegyzés a נָחָשׁ (nachás, "kígyó") vershez rendeléséről:** a szó a `TAHOT_kivonat.tsv` szerint háromszor fordul elő a szakaszban — 1Móz 3:1-ben ("a kígyó pedig ravasz vala"), 1Móz 3:2-ben (az asszony megszólítja) és 1Móz 3:4-ben (a kígyó válaszol). A táblázat egységes "נָחָשׁ" alakja nem választja külön ezeket — emberi döntésre bízva, hogy a join-táblába melyik (vagy mindhárom) előfordulás kerüljön be.
 
 **Megjegyzés a נָחָשׁ gyök-kapcsolatáról:** a Strong-szótár a נָחָשׁ ("kígyó") főnevet a נָחַשׁ ("jósolni, varázsolni") igéből származtatja — ez alapján a kígyó neve eleve az okkult/megtévesztő konnotációt hordozná. A BDB ellenőrzése azonban fordított irányt mutat: a נָחַשׁ ("jósolni") ige szócikke saját maga "denominative from נָחָשׁ" jelzéssel áll, vagyis az ige származik a főnévből, nem fordítva. A kapcsolat tartalmilag mindkét irányban fennáll (a "kígyó" és a "varázslás/jóslás" fogalma összefügg a héber nyelvben), de a helyes levezetési irány: a "kígyó"-ból ered a "kígyó módjára viselkedni, azaz jósolni/sziszegve varázsolni" jelentés, nem fordítva.
 

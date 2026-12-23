@@ -1,4 +1,4 @@
-# 1 Mózes 1:2 – 2:3 — Bővített PaRDeS tanulmány
+# 1Móz 1:2 – 2:3 — Bővített PaRDeS tanulmány
 
 *v6 — 2026.09.04 (Retroaktív 2/f-audit [protokoll v5] elvégezve: a
 תֹהוּ וָבֹהוּ [H8414/H0922] szópár teljes körű együttes-előfordulás
@@ -36,7 +36,7 @@ estek át: φῶς [Ján 1:5, 2Kor 4:6], εἰκών [Kol 1:15 + Kol 3:10, Ef 4:
 
 ## 0. Sorozat-kontextus
 
-*Ellenőrzés a `PaRDeS_motivumok.md` alapján: már készült tanulmány 1Mózesből (1Mózes 1:1), ezért ez a pont aktiválódik.* Az előző tanulmány a "Kezdetben" (*bereshít*) nyitószót és a *creatio ex nihilo* tanítást vizsgálta, valamint felvetette, hogy a teremtő "szó" (Ján 1:1-3; Kol 1:16-17) végső soron Krisztusban azonosítható. A most következő szakasz (1:2–2:3) ugyanennek a teremtéshétnek a kibontását adja: a formátlan, üres kezdőállapottól (1:2) a hat munkanapon át a hetedik napi nyugalomig (2:1-3) — vagyis a 1:1-ben bemutatott egyetlen teremtő cselekedet strukturált, hét részre bontott kibontakozása.
+*Ellenőrzés a `PaRDeS_motivumok.md` alapján: már készült tanulmány 1Mózesből (1Móz 1:1), ezért ez a pont aktiválódik.* Az előző tanulmány a "Kezdetben" (*bereshít*) nyitószót és a *creatio ex nihilo* tanítást vizsgálta, valamint felvetette, hogy a teremtő "szó" (Ján 1:1-3; Kol 1:16-17) végső soron Krisztusban azonosítható. A most következő szakasz (1:2–2:3) ugyanennek a teremtéshétnek a kibontását adja: a formátlan, üres kezdőállapottól (1:2) a hat munkanapon át a hetedik napi nyugalomig (2:1-3) — vagyis a 1:1-ben bemutatott egyetlen teremtő cselekedet strukturált, hét részre bontott kibontakozása.
 
 ---
 
@@ -126,7 +126,7 @@ A szerkezet két hármas blokkra oszlik: az 1-3. nap a **terek kialakítása** (
 | 1:27 | בָּרָא | *bará* | H1254 | teremtett (kizárólag Istenre alkalmazott ige) |
 | 1:27 | זָכָר וּנְקֵבָה | *zachár u-nekévá* | H2145/H5347 | férfi és nő |
 
-**⚠️ Megjegyzés a צֶלֶם (celem) vershez rendeléséről (TÖBBSZÖRÖS ELŐFORDULÁS, PONTOSÍTANDÓ):** a szó a `TAHOT_kivonat.tsv` szerint mindkét versben előfordul ebben a szakaszban — Gen.1.26-ban egyszer (*"בְּצַלְמֵנוּ"*, "a mi képünkre"), Gen.1.27-ben kétszer (*"בְּצַלְמוֹ"*, "az ő képére"; *"בְּצֶלֶם אֱלֹהִים"*, "Isten képére"). A táblázat eredeti, egységes "צֶלֶם" alakja (szótári/idéző forma) nem választja külön, melyik konkrét előfordulásra utal elsődlegesen — ez a pontosítás továbbra is emberi döntésre vár, a mai audit nem oldotta meg (nem lexikai, hanem adattáblázási kérdés).
+**⚠️ Megjegyzés a צֶלֶם (celem) vershez rendeléséről (TÖBBSZÖRÖS ELŐFORDULÁS, PONTOSÍTANDÓ):** a szó a `TAHOT_kivonat.tsv` szerint mindkét versben előfordul ebben a szakaszban — 1Móz 1:26-ban egyszer (*"בְּצַלְמֵנוּ"*, "a mi képünkre"), 1Móz 1:27-ben kétszer (*"בְּצַלְמוֹ"*, "az ő képére"; *"בְּצֶלֶם אֱלֹהִים"*, "Isten képére"). A táblázat eredeti, egységes "צֶלֶם" alakja (szótári/idéző forma) nem választja külön, melyik konkrét előfordulásra utal elsődlegesen — ez a pontosítás továbbra is emberi döntésre vár, a mai audit nem oldotta meg (nem lexikai, hanem adattáblázási kérdés).
 
 **📚 Lexikai kiegészítés a צֶלֶם (celem) etimológiájáról (ÚJ, 2026.09.02, teljes BDB-szócikk alapján):** a BDB szerint a szó eredeti jelentése *"valami kivésett/kifaragott"* (összevetve a פֶּסֶל [*pészel*, "faragott bálványkép"] szóval; a német szakirodalom "*Schnitzbild*"-nek, azaz "faragott képnek" nevezi). A szó tényleges ószövetségi használatának túlnyomó többsége (BDB 1. jelentés) **szó szerint bálványszobrokra** vonatkozik: aranyból készült daganat- és egérformák (1Sám 6:5), pogány istenek szobrai (Ám 5:26, 2Kir 11:18, Ez 7:20), férfi alakú bálványképek (Ez 16:17), festett férfiképmások (Ez 23:14). **Csak a 2. jelentés** vonatkozik "képmásra/hasonlatosságra" — kifejezetten és kizárólag az 1Móz 1:26-27, 5:3 és 9:6 versekre. **Ez azt jelenti: a szöveg egy olyan szót alkalmaz az emberre, amit egyébként túlnyomórészt bálványszobrokra használnak** — l. bővebben a Drash "Vitatott pont 2" kiegészítésénél.
 

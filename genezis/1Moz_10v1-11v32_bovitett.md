@@ -1,4 +1,4 @@
-# 1Mózes 10:1–11:32 — Népek táblázata, Bábel tornya, Sém toledotja
+# 1Móz 10:1–11:32 — Népek táblázata, Bábel tornya, Sém toledotja
 ## Bővített PaRDeS tanulmány
 
 *v7 — 2026.09.03 (Sod-pont kiegészítve a מִגְדָּל/אֲגַדְּלָה [11:4↔12:2] közös
