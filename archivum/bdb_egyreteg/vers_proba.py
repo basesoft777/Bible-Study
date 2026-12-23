@@ -59,6 +59,13 @@ class Versek:
         konyv = M.konyvtabla()
         konyv.update({a.replace('_', ''): h for a, h in (x.split('=') for x in ANGOL.split())})
         konyv.update({h: h for h in list(konyv.values())})
+        # a BDB-szöveg hosszú angol nevei („1 Chronicles”, „2 Samuel”)
+        for x in ANGOL.split():
+            a_, h_ = x.split('=')
+            for r_, n_ in (('II_', '2'), ('I_', '1')):
+                if a_.startswith(r_):
+                    konyv[n_ + a_[len(r_):]] = h_
+        konyv.update({'1Ki': '1Kir', '2Ki': '2Kir', '1Kings': '1Kir', '2Kings': '2Kir', '1Samuel': '1Sám', '2Samuel': '2Sám', 'Psalm': 'Zsolt'})
         self.konyv = konyv
         sorok = collections.OrderedDict()
         self.lemma = {}
@@ -88,6 +95,10 @@ class Versek:
                 self.lemma.setdefault(k, M.nv(lemma))
                 elo = None
             self.vers[hely] = w
+        # a TAHOT könyvjelei három könyvnél eltérnek a BDB-szövegben és a normalizáló táblában használttól
+        for tahot, kanon in (('Sir', 'JSir'), ('Ámós', 'Ám'), ('Sof', 'Zof')):
+            for hely in [h for h in self.vers if h.startswith(tahot + ' ')]:
+                self.vers[kanon + hely[len(tahot):]] = self.vers[hely]
         self._szakasz = {}
 
     def hivek(self, t):
