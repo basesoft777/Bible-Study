@@ -218,6 +218,47 @@ class RegiMegjelenites(unittest.TestCase):
         self.assertEqual(sorted((lista - rossz).items()), [], 'elavult nyitott tétel (KI23.5)')
 
 
+class EllenoriKor(unittest.TestCase):
+    """F241-KI23.9, az 1. független ellenőrzés E1–E3 javításai. A zárt lista a beolvasztott csere-TSV
+    (`naplok/BEOLVASZTAS/bdb_pr/listak/ellenori_kor_javitas.tsv`); a tiltólistán álló, ezért nyitva maradt helyek
+    az `ellenori_kor_tiltott.tsv`-ben állnak, azokat ez a teszt nem méri."""
+
+    LISTA = 'naplok/BEOLVASZTAS/bdb_pr/listak/ellenori_kor_javitas.tsv'
+    DARAB = 36
+
+    @classmethod
+    def setUpClass(cls):
+        cls.en = {(r['strong'], r['sorszam']): r['szoveg'] for r in _sorok('bdb_szakaszok.tsv')}
+        cls.hu = {(r['strong'], r['jelentes_szam']): r['forditas_hu'] for r in _sorok('forditasok.tsv')
+                  if r['szotar'] == 'BDB' and r['mezo'] == 'forditas_hu'}
+        with open(os.path.join(GYOKER, *cls.LISTA.split('/')), encoding='utf-8', newline='') as f:
+            s = [x.rstrip('\r') for x in f.read().split('\n') if x and not x.startswith('#')]
+        cls.lista = [dict(zip(s[0].split('\t'), x.split('\t'))) for x in s[1:]]
+
+    def _cella(self, r):
+        k = dict(x.split('=', 1) for x in r['kulcs'].split('|'))
+        if r['mezo'] == 'szoveg':
+            return self.en[(k['strong'], k['sorszam'])]
+        return self.hu[(k['strong'], k['jelentes_szam'])]
+
+    def test_a_javitott_alak_all_a_rossz_nem(self):
+        self.assertEqual(len(self.lista), self.DARAB)
+        for r in self.lista:
+            t = nfd(self._cella(r))
+            self.assertIn(nfd(r['uj']), t, r['kulcs'])
+            self.assertNotIn(nfd(r['regi']), t, r['kulcs'])
+
+    def test_h5532_vers_es_ketszer(self):
+        for t, jo in ((self.en[('H5532', '3')], 'Job 22:2 2t.'), (self.hu[('H5532', 'sz3')], 'Jób 22:2 2-szer')):
+            self.assertIn(jo, t)
+            self.assertNotIn('22:22', t)
+
+    def test_h8611_a_nyers_szorend_all(self):
+        for t in (self.en[('H8611', '2')], self.hu[('H8611', 'sz2')]):
+            self.assertIn(nfd('וְת ׳לְפָנִים'), nfd(t))
+            self.assertNotIn(nfd('לְפָנִים וְת׳'), nfd(t))
+
+
 class NincsJavitoreteg(unittest.TestCase):
     KIVETEL = (
         'folt_kapu.py',                                                # a megszűnt táblák sorkulcs-listája (folt-őr)
