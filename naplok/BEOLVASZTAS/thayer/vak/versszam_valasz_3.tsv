@@ -1,0 +1,114 @@
+# scope=vak ítélet | modell=claude-opus-5-6 | ts=2026-12-23
+sorszam	itelet	karoli_vers	biztossag	tanu	indok
+229	atvaltas	Préd 9:10	biztos	λευκά; LXX/MT Préd 9:8 = Károli 9:10	Fehér ruhák: „A te ruháid mindenkor legyenek fejérek”; a mai 9:8 másról szól.
+230	atvaltas	Ézs 3:4	biztos	σοφὸν ἀρχιτέκτονα; LXX/MT Ézs 3:3 = Károli 3:4	„az ügyes mestert”: a mesterember itt áll, a mai versben harcos és bíró.
+231	atvaltas	Zsolt 102:28	biztos	ἐκλείψουσιν / תמם; LXX 101:28 = Károli 102:28	Zsid 1:12 idézete: „a te esztendeid el nem fogynak”; a szám csonka (101[102]:28).
+232	atvaltas	Jer 42:17	biztos	ἐκλείψουσιν / מות; LXX Jer 49:17 = Károli 42:17	„meghalnak fegyver, éhség és döghalál miatt”; a mai vers Edom pusztulása.
+233	atvaltas	Jer 42:22	biztos	ἐκλείψετε / מות; LXX Jer 49:22 = Károli 42:22	„fegyverrel, éhséggel és döghalállal haltok meg”; a mai vers a saskeselyűről szól.
+234	atvaltas	1Kir 11:5	biztos	βδελύγματι Σιδωνίων; LXX 1Kir 11:6 = Károli 11:5	Bálvány mint utálatosság: „Ammoniták útálatos bálványát”; a mai versben nincs bálvány.
+235	atvaltas	Zsolt 14:1	valoszinu	οὐκ ἔστιν ἕως ἑνός; LXX Zsolt 13:1 = Károli 14:1	A kifejezés az LXX 13:1-ben is áll; a Károliban a párhuzamos 14:3 mondja: „nincsen csak egy sem”.
+236	atvaltas	Zsolt 119:5	biztos	ὄφελον; LXX Zsolt 118:5 = Károli 119:5	Óhajtó mondat: „Vajha igazgattatnának az én útaim”.
+237	atvaltas	Zsolt 96:2	biztos	εὐαγγελίζεσθε τὸ σωτήριον; LXX Zsolt 95:2 = Károli 96:2	„hirdessétek napról-napra az ő szabadítását”.
+238	nincs_link		biztos	χριστοῦ; Salamon zsoltárai 18:5 (LXX_OS)	A Salamon zsoltárai 17:36 folytatása (18:6), nem kanonikus zsoltár; Károli-verse nincs.
+239	nincs_link		biztos	χριστοῦ; Salamon zsoltárai 18:7 (LXX_OS)	A Salamon zsoltárai 18:8-ról van szó, nem kanonikus zsoltárról; Károli-verse nincs.
+240	atvaltas	1Kir 7:20	valoszinu	כתרת, ἐπίθεμα; LXX 1Kir 7:9 = Károli 7:20	Oszlopfő: „Gömbök voltak a két oszlopon”; a κεφαλίς a szövegtanúban nincs, a tartalom dönt.
+241	nem_eldontheto		valoszinu	LXX 1Kir 7:31 = Károli 7:45; MT 7:31 כתרת a mosdóállványon	Egyik 7:31 sem oszlopfőről szól; a κεφαλίς a tanúban nincs, több oszlopfő-vers jöhet szóba.
+242	marad	Jer 31:16	biztos	שכר; MT Jer 31:16	A „jutalom” szó a tárgy: „meglesz a te cselekedetednek jutalma”.
+243	atvaltas	Zsolt 113:2	biztos	εὐλογημένον; LXX Zsolt 112:2 = Károli 113:2	Istenre mondott áldás: „Áldott legyen az Úr neve”.
+244	marad	Józs 8:31	biztos	עבד; MT Józs 8:31	„Mózes, az Úrnak szolgája” áll a versben.
+245	marad	Józs 8:33	biztos	עבד; MT Józs 8:33	„a mint megparancsolta Mózes az Úr szolgája” áll a versben.
+246	marad	1Krón 6:3	valoszinu	angol 1Krón 6:3 = Károli 6:3	Az Árontól induló főpapi nemzetségsor kezdete, Ezsd 7:1 párhuzama; a héber 6:3 más leszármazás.
+247	atvaltas	Jóel 3:13	biztos	שלחו מגל / δρέπανα; MT Jóel 4:13 = Károli 3:13	„Ereszszétek néki a sarlót”; a 3:18 téves szám, a mellette álló 4:13 a jó.
+248	atvaltas	1Kir 21:2	biztos	κῆπον λαχάνων; LXX 1Kir 20:2 = Károli 21:2	Nábót szőlője „veteményes kertem” legyen; a mai vers Benhadád követeiről szól.
+249	atvaltas	Jer 34:18	biztos	παρεληλυθότας τὴν διαθήκην; LXX Jer 41:18 = Károli 34:18	„a kik megszegték az én szövetségemet”.
+250	marad	2Sám 19:24	biztos	angol 2Sám 19:24 = Károli 19:24; MT/LXX 19:25	Mosás: Méfibóset „ruháját meg nem mosatta”; a héber 19:24 Sémei esküje.
+251	nincs_link		biztos	κοιτών; 1 Esdr 3:3; a 2Móz 8:3 külön áll előtte	Az „Exo 8:1 Esdr. 3:3” valójában 1 Ezdrás 3:3 (apokrif); a 2Móz 8:1-ben nincs hálószoba.
+252	atvaltas	Jer 50:15	biztos	παρελύθησαν αἱ χεῖρες; LXX Jer 27:15 = Károli 50:15	Babilon: „kezét adta”; a Thayer zárójele is Jer 50:15-öt ad.
+253	atvaltas	Jer 32:3	biztos	κατέκλεισεν; LXX Jer 39:3 = Károli 32:3	„Sedékiás, a Júda királya záratta be őt”.
+254	marad	Jer 38:7	biztos	איש סריס; MT Jer 38:7	Ebed-Melek, „a ki udvari szolga vala”; a héber kifejezés itt áll.
+255	atvaltas	Jer 31:14	biztos	ἐμπλησθήσεται; LXX Jer 38:14 = Károli 31:14	„az én népem eltelik javaimmal”.
+256	marad	5Móz 13:8	biztos	חמל/חוס; MT 13:9 = angol és Károli 13:8	Szánalom: „ne nézz reá szánalommal, ne kíméld”; Symmachos szava, a tartalom dönt.
+257	atvaltas	Préd 12:3	biztos	τοῦ κτίσαντός σε; LXX/MT Préd 12:1 = Károli 12:3	„emlékezzél meg a te Teremtődről”.
+258	atvaltas	Ézs 9:2	biztos	σκιᾷ θανάτου / צלמות; MT/LXX Ézs 9:1 = Károli 9:2	„a halál árnyékának földében”; Mt 4:16 idézete.
+259	marad	5Móz 22:30	biztos	גלה כנף; MT 23:1 = angol és Károli 22:30	Takaró felfedése: „az ő atyjának takaróját fel ne takarja”.
+260	atvaltas	Préd 9:14	biztos	παγιδεύονται; LXX/MT Préd 9:12 = Károli 9:14	„mint a madarak, melyek megfogatnak a tőrben”.
+261	atvaltas	4Móz 30:2	biztos	ὀμόσῃ ὅρκον; LXX/MT 4Móz 30:3 = Károli 30:2	Eskü teljesítése: „esküt tesz … a mint az ő szájából kijött, egészen úgy cselekedjék”.
+262	atvaltas	Ézs 3:27	biztos	εἰς τὴν γῆν ἐδαφισθήσῃ; LXX/MT Ézs 3:26 = Károli 3:27	„elpusztíttatván, a földön ül”; a mai vers a férfiak elestéről szól.
+263	atvaltas	Hós 14:1	biztos	ἐδαφισθήσονται; angol Hós 13:16 = MT/LXX/Károli 14:1	„csecsemőik földhöz veretnek”; Hós 13:16 a Károliban nincs.
+264	atvaltas	Jer 31:15	biztos	φωνὴ ἐν Ραμα; LXX Jer 38:15 = Károli 31:15	„Szó hallatszott Rámában”; Mt 2:18 idézete.
+265	marad	1Sám 17:30	biztos	מאצל; MT 1Sám 17:30	„elfordula tőle egy másikhoz”: a מֵאֵצֶל itt áll.
+266	atvaltas	1Kir 21:1	biztos	παρὰ τῷ ἅλῳ / אצל; LXX 1Kir 20:1 = Károli 21:1	Nábót szőlője „Akhábnak … a háza mellett”.
+267	atvaltas	Zsolt 22:2	biztos	אלי; LXX Zsolt 21:2 = MT/Károli 22:2	„Én Istenem, én Istenem, miért hagytál el engemet?”
+268	atvaltas	Jer 37:15	biztos	ἐπικράνθησαν ἐπὶ Ιερεμιαν; LXX Jer 44:15 = Károli 37:15	„a fejedelmek megharaguvának Jeremiásra”.
+269	atvaltas	2Móz 37:1	biztos	LXX 2Móz 38:1 (Alex.) = Károli 37:1	Másfél sing a láda mérete; a mai vers oltára öt és három sing.
+270	atvaltas	Jer 46:21	biztos	μόσχοι σιτευτοί; LXX Jer 26:21 = Károli 46:21	„mint a hízlalt borjúk”.
+271	atvaltas	2Móz 36:18	biztos	מכסה; MT/angol 2Móz 36:19 = Károli 36:18	Sátortakaró: „Csinálának takarót is a sátorra”, 2Móz 26:14 párhuzama; a mai vers a deszkákról szól.
+272	atvaltas	Jer 32:18	biztos	εἰς κόλπους; LXX Jer 39:18 = Károli 32:18	„az atyák bűnéért az ő fiaik keblében fizetsz meg”.
+273	atvaltas	Zsolt 91:6	biztos	δαιμονίου μεσημβρινοῦ; LXX Zsolt 90:6 = Károli 91:6	Symmachos szava a déli döghalálról, az LXX-ben δαιμόνιον; a mai vers a fűről szól.
+274	atvaltas	Jób 41:3	biztos	ἱκετηρίᾳ; LXX/MT Jób 40:27 = Károli 41:3	„járul-é elődbe sok könyörgéssel”; Jób 40:22 a Károliban nincs, a szám eltér.
+275	atvaltas	Jer 25:15	biztos	οἴνου τοῦ ἀκράτου; LXX Jer 32:15 (más kiadásban 32:1) = Károli 25:15	„Vedd el kezemből e harag borának poharát”.
+276	marad	Zsolt 39:6	valoszinu	הבל; MT Zsolt 39:6 = Károli 39:6	Rövid élet: „tenyérnyivé tetted napjaimat … merő hiábavalóság”; a héber 39:7-ben is áll הבל.
+277	atvaltas	Jer 36:3	biztos	ἵλεως ἔσομαι; LXX Jer 43:3 = Károli 36:3	„megbocsássam az ő bűnöket és vétköket”.
+278	atvaltas	2Móz 38:8	valoszinu	σκηνῆς τοῦ μαρτυρίου; LXX 2Móz 38:26 = Károli 38:8	„a gyülekezet sátorának nyílása”; a héber itt מועד, nem עדות, de a mai versben sátor sincs.
+279	atvaltas	Péld 12:3	biztos	στέφανος; MT/LXX Péld 12:4 = Károli 12:3	„A derék asszony koronája az ő férjének”.
+280	marad	2Móz 22:11	biztos	καθ᾿ ὅλης τῆς παρακαταθήκης; LXX/MT 22:10 = angol és Károli 22:11	Eskü a letétről: a καθ᾿ ὅλης itt áll; a következő vers a lopásról szól.
+281	atvaltas	Jer 31:15	biztos	Ραχηλ; LXX Jer 38:15 = Károli 31:15	„Rákhel siratta az ő fiait”; Mt 2:18 idézete.
+282	atvaltas	Hós 2:10	biztos	πανηγύρεις / מועד; MT/LXX Hós 2:13 = angol 2:11 = Károli 2:10	„megszüntetem minden örömét, ünnepét … minden ünnepe napját”.
+283	atvaltas	Zsolt 110:4	biztos	οὐ μεταμεληθήσεται; LXX Zsolt 109:4 = Károli 110:4	„Megesküdt az Úr és meg nem másítja”; Zsid 7:21 idézete.
+284	atvaltas	2Móz 36:11	biztos	מקבילת; MT/angol 2Móz 36:12 = Károli 36:11	„a hurkokat egymás ellenébe”, 2Móz 26:5 párhuzama; a mai vers a horgocskákról szól.
+285	atvaltas	Dán 4:24	biztos	ἀδικίας; LXX/MT Dán 4:24 = Károli 4:24	„a te hamisságaidtól” szabadulj; a Thayer zárójeles 24-es száma ezt adja.
+286	atvaltas	Ézs 3:11	biztos	τοίνυν; LXX/MT Ézs 3:10 = Károli 3:11	„cselekedeteik gyümölcsével élnek”: a τοίνυν mondata.
+287	atvaltas	Zsolt 52:9	biztos	ἐδυναμώθη; LXX Zsolt 51:9 = Károli 52:9	Rossz értelmű erő: „ereje az ő gonoszságában volt”.
+288	marad	1Krón 12:18	biztos	רוח לבשה; MT 12:19 = angol és Károli 12:18	„A lélek pedig felindítá Amásait”, Bír 6:34 párhuzama; az Alex. szava, a tartalom dönt.
+289	marad	2Móz 21:17	biztos	מות יומת; MT/angol 2Móz 21:17 = LXX 21:16	„A ki szidalmazza az ő atyját vagy anyját, halállal lakoljon”; Mt 15:4 idézete.
+290	atvaltas	Zsolt 49:11	valoszinu	מות; LXX Zsolt 48:11 = Károli 49:11	A bölcsek is „meghalnak”: halálról szól, a mai vers Isten dicséretéről; a Targum itt nem ellenőrizhető.
+291	marad	Zsolt 18:26	valoszinu	חסד; MT Zsolt 18:26 = Károli 18:26	Symmachos szava: „Az irgalmashoz irgalmas vagy”; a tartalom dönt.
+292	atvaltas	Zsolt 95:7	biztos	σήμερον ἐὰν ἀκούσητε; LXX Zsolt 94:7 = Károli 95:7	„vajha ma hallanátok az ő szavát”; az idézett ἐάν-mondat itt áll, nem a 95:8-ban.
+293	atvaltas	Préd 2:7	biztos	βλαστῶντα; LXX/MT Préd 2:6 = Károli 2:7	„a fáknak sarjadó erdejét”.
+294	marad	Péld 28:22	biztos	רע עין; MT Péld 28:22	„a gonosz szemű ember” áll a versben.
+295	atvaltas	Jer 26:5	biztos	ὄρθρου; LXX Jer 33:5 = Károli 26:5	„jó reggel küldém” a prófétákat.
+296	atvaltas	Hós 2:5	biztos	φράσσω τὴν ὁδὸν ἐν σκόλοψιν; LXX/MT 2:8 = angol 2:6 = Károli 2:5	„tövissel rekesztem el útadat”.
+297	atvaltas	Zsolt 144:4	biztos	παράγουσιν; LXX Zsolt 143:4 = Károli 144:4	Elmúlás: „napjai, mint az átfutó árnyék”; a 143:5 száma eggyel eltér.
+298	atvaltas	Jób 39:31	biztos	ἐπ᾿ ἐξοχῇ πέτρας; LXX/MT Jób 39:28 = Károli 39:31	„a sziklák párkányain és bércztetőkön”.
+299	atvaltas	Jóel 2:28	biztos	ἐκχεῶ; MT/LXX Jóel 3:1 = Károli 2:28	„kiöntöm lelkemet minden testre”; a Thayer is Joe 2:28-cal azonosítja.
+300	atvaltas	Jóel 2:29	biztos	ἐκχεῶ; MT/LXX Jóel 3:2 = Károli 2:29	„kiöntöm azokban a napokban az én lelkemet”; a Thayer is Joe 2:29-cel azonosítja.
+301	atvaltas	Náh 2:5	biztos	μεγιστᾶνες / אדיריו; MT/LXX Náh 2:6 = Károli 2:5	„Emlegeti vitézlő hőseit”; a mai vers a folyóvizek kapuiról szól.
+302	atvaltas	Zsolt 66:1	biztos	ἀλαλάξατε; LXX Zsolt 65:1 = Károli 66:1	„Örvendezz Istennek, oh te egész föld”; a szám egy verssel eltér.
+303	atvaltas	Jer 25:34	biztos	ἀλαλάξατε / הילילו; LXX Jer 32:34 (más kiadásban 32:20) = Károli 25:34	„Jajgassatok pásztorok”; a mai vers az égyiptomi jelekről szól.
+304	marad	1Móz 32:25	biztos	ותקע; MT/LXX 32:26 = angol és Károli 32:25	„megilleté csípőjének forgócsontját”; a héber 32:25 még csak a tusakodás.
+305	marad	1Móz 32:32	biztos	נגע; MT/LXX 32:33 = angol és Károli 32:32	„illetve vala Jákób csípője forgócsontjának inahúsa”; a héber 32:32 a napfelkelte.
+306	atvaltas	Hós 14:3	biztos	שפתינו / καρπὸν χειλέων; MT/LXX 14:3 = angol 14:2 = Károli 14:3	Ajkak áldozata: „ajkaink tulkaival áldozunk néked”.
+307	atvaltas	Péld 12:13	biztos	καρπῶν στόματος; MT/LXX Péld 12:14 = Károli 12:13	„Az ő szájának gyümölcséből elégedik meg a férfi”.
+308	atvaltas	Zsolt 45:7	biztos	ῥάβδος / שבט; LXX 44:7 = MT/Károli 45:7	Királyi pálca: „igazságnak pálczája”; a 45:8-ban nincs pálca.
+309	atvaltas	Zsolt 45:7	biztos	ῥάβδος; LXX 44:7 = MT/Károli 45:7	Zsid 1:8 idézete: „Trónod oh Isten örökkévaló; igazságnak pálczája”; a 45:8 a Zsid 1:9-é.
+310	atvaltas	Jer 48:25	biztos	κατεάχθη; LXX Jer 31:25 = Károli 48:25	„Letöretett a Moáb szarva”.
+311	atvaltas	Zsolt 25:6	biztos	οἰκτιρμῶν / רחמיך; LXX Zsolt 24:6 = Károli 25:6	„Emlékezzél meg, Uram, irgalmasságodról”.
+312	atvaltas	Zsolt 40:12	biztos	οἰκτιρμούς / רחמיך; LXX Zsolt 39:12 = Károli 40:12	„ne tartsd vissza tőlem irgalmadat”.
+313	atvaltas	Péld 12:9	biztos	σπλάγχνα / רחמי; MT/LXX Péld 12:10 = Károli 12:9	„az istentelenek szíve pedig kegyetlen”.
+314	atvaltas	Jer 34:8	biztos	συντελέσαι διαθήκην; LXX Jer 41:8 = Károli 34:8	„Sedékiás király szövetséget köte”; a Thayer zárójele is Jer 34:8-at ad.
+315	atvaltas	Jer 34:15	biztos	συνετέλεσαν διαθήκην; LXX Jer 41:15 = Károli 34:15	„szövetséget kötöttetek”; a Thayer zárójele is 34:15-öt ad.
+316	atvaltas	Jer 49:33	valoszinu	οὐ μὴ καθίσῃ ἐκεῖ; LXX Jer 30:28 (más kiadásban 30:11) = Károli 49:33	„senki nem lakik ott”; ugyanez a fordulat a 49:18-ban (LXX 30:12) is áll.
+317	marad	Péld 25:7	biztos	עלה הנה; MT Péld 25:7	„jer ide fel”: Lk 14:10 párhuzama.
+318	atvaltas	Préd 2:21	biztos	ἀποτάξασθαι; LXX/MT Préd 2:20 = Károli 2:21	Az Aldina változata az ἀποτάξασθαι helyén: „elfordulék én, megfogván reménységtől az én szívemet”.
+319	marad	Zsolt 45:9	biztos	אהלות; MT Zsolt 45:9 = Károli 45:9	„Mirrha, áloe, kácziaillatú minden öltözeted”.
+320	atvaltas	Zsolt 102:5	biztos	ἐξηράνθη ἡ καρδία μου; LXX Zsolt 101:5 = Károli 102:5	Testi életerő: „megszáradt, mint a fű az én szívem”, kenyérevésről szólva.
+321	marad	Zsolt 7:10	biztos	ἐτάζων καρδίας; LXX/MT/Károli 7:10	„az igaz Isten vizsgálja meg a szíveket és veséket”.
+322	atvaltas	Jób 17:3	biztos	καρδίαν / לב; LXX/MT Jób 17:4 = Károli 17:3	„az ő szívöket elzártad az értelem elől”.
+323	atvaltas	Zsolt 22:2	biztos	למה; MT/Károli Zsolt 22:2 = LXX 21:2, angol 22:1	„miért hagytál el engemet?”; a 22:1 a Károliban csak felirat.
+324	atvaltas	Zsolt 49:9	biztos	τιμὴν τῆς λυτρώσεως; LXX Zsolt 48:9 = Károli 49:9	„lelköknek váltsága drága”; ismeretlen fordító szava, a tartalom dönt.
+325	atvaltas	Jer 31:15	biztos	ὀδυρμοῦ / תמרורים; LXX Jer 38:15 = Károli 31:15	„sírás és keserves jajgatás”; Mt 2:18 idézete.
+326	atvaltas	Jer 49:27	biztos	ἄμφοδα; LXX Jer 30:33 (más kiadásban 30:16) = Károli 49:27	Damaskus: „megemészti a Ben-Hadád palotáit”; a mai vers másról szól.
+327	marad	Jer 9:23	valoszinu	καυχάσθω ἐν; LXX/MT 9:22 = angol és Károli 9:23	„Ne dicsekedjék a bölcs az ő bölcseségével”; a héber 9:23 (Károli 9:24) is lehetséges.
+328	marad	Péld 26:11	biztos	קא; MT Péld 26:11	„Mint az eb megtér a maga okádására”; 2Pt 2:22 párhuzama.
+329	marad	Dán 4:24	biztos	צדקה; MT Dán 4:24 = Károli 4:24	„vétkeidtől igazság által szabadulj”: jótékonyság értelemben.
+330	atvaltas	1Kir 21:3	biztos	μή μοι γένοιτο; LXX 1Kir 20:3 = Károli 21:3	Nábót: „Isten őrizzen, hogy néked adjam” örökségemet.
+331	marad	Péld 26:21	valoszinu	איש מדינים; MT Péld 26:21	„háborúságszerző ember”; Theodotion és Symmachos szava nem ellenőrizhető, számozási eltérés nincs.
+332	marad	Péld 26:20	biztos	נרגן; MT Péld 26:20	„ha nincs súsárló, megszűnik a háborgás”.
+333	marad	Péld 26:22	biztos	נרגן; MT Péld 26:22	„A fondorlónak beszédei hízelkedők”.
+334	atvaltas	Ézs 3:4	biztos	ἀρχιτέκτονα; LXX/MT Ézs 3:3 = Károli 3:4	„az ügyes mestert”.
+335	atvaltas	Jer 25:30	biztos	χρηματιεῖ; LXX Jer 32:30 (más kiadásban 32:16) = Károli 25:30	„Az Úr a magasságból harsog”: a jövő idejű alak itt áll.
+336	atvaltas	Jer 26:2	biztos	χρηματιεῖς; LXX Jer 33:2 = Károli 26:2	„mondd el … mindazokat az igéket”: a jövő idejű alak itt áll.
+337	atvaltas	Jer 25:30	biztos	χρηματιεῖ; LXX Jer 32:30 (más kiadásban 32:16) = Károli 25:30	Isten szól az égből: „az ő szent lakhelyéből dörög”.
+338	atvaltas	Jer 30:2	biztos	λόγους οὓς ἐχρημάτισα πρὸς σέ; LXX Jer 37:2 = Károli 30:2	„Mindama szókat, a melyeket mondottam néked”.
+339	atvaltas	Jer 26:2	biztos	χρηματιεῖς / χρηματίσαι; LXX Jer 33:2 = Károli 26:2	A próféta Isten szavait hirdeti: „mondd el nékik”.
+340	atvaltas	Jer 29:23	biztos	λόγον ἐχρημάτισαν; LXX Jer 36:23 = Károli 29:23	„az én nevemben hazugságot szóltak”.
