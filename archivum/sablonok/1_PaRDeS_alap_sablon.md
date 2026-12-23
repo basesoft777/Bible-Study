@@ -1,3 +1,6 @@
+<!-- ARCHÍV: sablonok/1_PaRDeS_alap_sablon.md @ f24cdf84 · F74 TG2.1 · 2026-12-23 · nem sablon, nem szerkesztendő -->
+> **ARCHÍV (2026-12-23, #74 TG2.1; elavult a DT-F37-1 óta).** A Tanulmány sablon által hivatkozott négy hely szövege és a PaRDeS-rétegek öt átvett szabályrésze a `sablonok/2_PaRDeS_bovitett_sablon.md` v26-ban él; az Alkalmazás pont a DT1244 szerint megszűnt. A lenti szöveg változatlan, az ELAVULT-jegyzete a v26 előtti állapotot írja le.
+
 # 1. PaRDeS sablon (alap) — teljes, részletes verzió
 
 > **ELAVULT (2026.10.07, DT-F37-1, #37 T1).** Alap tanulmány nem készül többé; minden tanulmány a Tanulmány sablon (`sablonok/2_PaRDeS_bovitett_sablon.md`) szerint íródik. A fájl nem törölt: a Tanulmány sablon néhány pontja („mint az alap sablonban”) még erre hivatkozik. A sorsáról a #37 T6 utófeladat-javaslata szól.
