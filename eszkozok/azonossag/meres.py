@@ -8,6 +8,7 @@ Feladat: {"helyek": [{"szotar", "strong", "hivek": [[könyv, fej, vers], ...]}]}
 import argparse
 import html
 import importlib.util
+import inspect
 import json
 import os
 import re
@@ -27,6 +28,24 @@ _BLOKK = {'p', 'div', 'li', 'details', 'summary', 'h1', 'h2', 'h3', 'h4', 'ol', 
 _URES_TAG = {'br', 'hr', 'img', 'wbr', 'input', 'meta'}
 _TELJES_OSZTALY = 'szk-teljes'
 _EN_OSZTALY = {'szk-en', 'szk-en-szoveg', 'angol-eredeti', 'angol-sor', 'angol-kis'}
+HIBAKUSZOB = 1          # %: ennél több renderelési kivétel fölött a mérés nem ad számot
+HIBA_KOD = 3
+
+
+def hibakapu(renderek):
+    """(hibaszöveg vagy None, {fajta: [hibás, próbált, példák]} a hibás fajtákra). `renderek`: {fajta: {kulcs: hiba vagy
+    None}}. Fajtánként külön arány, hogy a jó rétegek ne hígítsák a hibásat."""
+    hibas, sulyos = {}, []
+    for fajta, d in sorted(renderek.items()):
+        h = ['%s: %s' % (k, v) for k, v in d.items() if v is not None]
+        if h:
+            hibas[fajta] = [len(h), len(d), h[:3]]
+            if len(h) * 100 > len(d) * HIBAKUSZOB:
+                sulyos.append('%s %d/%d, pl. %s' % (fajta, len(h), len(d), h[:3]))
+    if sulyos:
+        return ('a renderelés több mint %d%%-a hibára futott, a számok nem érvényesek: %s'
+                % (HIBAKUSZOB, '; '.join(sulyos))), hibas
+    return None, hibas
 
 
 # „Versszámozás: … 2Krón 2:6 = Károli 2Krón 2:7”: a vers-jelentés táblából készült megjegyzés, nem a szócikk szövege; a
@@ -130,6 +149,15 @@ class Fa:
         sys.path[:0] = [os.path.join(gyoker, 'eszkozok'), os.path.join(gyoker, 'eszkozok', 'olvaso_szerver')]
         os.chdir(gyoker)
         self._tablak, self._lap, self._con, self._cs = {}, None, None, {}
+
+    def jo(self, fajta, kulcs):
+        self.__dict__.setdefault('renderek', {}).setdefault(fajta, {}).setdefault(kulcs, None)
+
+    def kivetel(self, fajta, kulcs, e, elotag=''):
+        """A renderelési kivétel feljegyzése; a visszaadott réteg `kivetel` jelet visel (nem azonos a „nincs adat”-tal)."""
+        uzenet = '%s%s: %s' % (elotag, type(e).__name__, str(e)[:300])
+        self.__dict__.setdefault('renderek', {}).setdefault(fajta, {})[kulcs] = uzenet
+        return {'h': uzenet, 'kivetel': True}
 
     def tabla(self, rel):
         if rel not in self._tablak:
@@ -249,6 +277,7 @@ class Fa:
         if szotar == 'LSJ':
             return {'x': 'az LSJ nincs a cikkben'}
         try:
+            self.jo('cikk', '%s|%s' % (szotar, strong))
             L = self.lap()
             if szotar == 'SECE':
                 lista = L['SZ'].b28_sece(L['b'])._megfelelok.get(strong)
@@ -273,7 +302,7 @@ class Fa:
                         ki.append(bek.szoveg())
             return {'t': '\n'.join(ki)} if ki else {'h': 'a cikkben nincs magyar szöveg'}
         except Exception as e:  # a hiba H, soha nem néma J
-            return {'h': 'lapgen: %s: %s' % (type(e).__name__, str(e)[:300])}
+            return self.kivetel('cikk', '%s|%s' % (szotar, strong), e, 'lapgen: ')
 
     # --- olvasó ---
     def con(self):
@@ -314,6 +343,7 @@ class Fa:
 
     def olvaso(self, szotar, strong):
         try:
+            self.jo('olvaso', '%s|%s' % (szotar, strong))
             import blokkok
             kk = self.kontext(strong)
             if szotar == 'BDB':
@@ -332,15 +362,16 @@ class Fa:
                 return {'h': 'az olvasó erre a szóra nem ad blokkot'}
             return szetvalaszt(r(d, kk))
         except Exception as e:
-            return {'h': 'olvasó: %s: %s' % (type(e).__name__, str(e)[:300])}
+            return self.kivetel('olvaso', '%s|%s' % (szotar, strong), e, 'olvasó: ')
 
     def retegek(self, szotar, strong):
-        def biztos(f):
+        def biztos(fajta, f):
             try:
+                self.jo(fajta, '%s|%s' % (szotar, strong))
                 return f(szotar, strong)
             except Exception as e:
-                return {'h': '%s: %s' % (type(e).__name__, str(e)[:300])}
-        return {'angol': biztos(self.angol), 'magyar': biztos(self.magyar),
+                return self.kivetel(fajta, '%s|%s' % (szotar, strong), e)
+        return {'angol': biztos('angol', self.angol), 'magyar': biztos('magyar', self.magyar),
                 'cikk': self.cikk(szotar, strong), 'olvaso': self.olvaso(szotar, strong)}
 
     # --- héber -> Károli ---
@@ -532,9 +563,10 @@ class Fa:
         L = self.lap()
         # a „^” a felső index jelölése (az olvasó <sup>-ként mutatja): jelölés, nem szöveg
         sima = lambda t: _IRANYJEL.sub('', unicodedata.normalize('NFC', t)).replace('^', '')
-        thayer = []
+        thayer, vizsgalt = [], {'Thayer': 0, 'BDB': 0}
         con = self.con()
         for st in sorted(self.csoport('adat/thayer_szakaszok.tsv', 'strong')):
+            self.jo('azonossag Thayer-szócikk', st)
             olv = {}
             for _s, jsz, fh, _m in q.magyar_gorog(con, st):
                 if re.fullmatch(r'sz\d+', jsz or ''):
@@ -547,9 +579,11 @@ class Fa:
                 fa = L['g'].thayer_fa(st, L['k'].forditasok)[0][0]
                 lap = {x[4]: x[2] for x in ([fa['fej']] if fa['fej'] else []) + fa['szakaszok']}
             except Exception as e:
+                self.kivetel('azonossag Thayer-szócikk', st, e)
                 thayer.append([st, '*', 'hiba: %s' % e, ''])
                 continue
             for k in sorted(set(lap) | set(olv), key=lambda k: int(k[2:])):
+                vizsgalt['Thayer'] += 1
                 if (lap.get(k) or '') != (olv.get(k) or ''):
                     thayer.append([st, k, lap.get(k) or '', olv.get(k) or ''])
         bdb = []
@@ -559,6 +593,7 @@ class Fa:
         def lapos(fa):
             return {x[0]: x[2] for s in fa for x in ([s['fej']] if s['fej'] else []) + s['szakaszok'] if x[2]}
         for st in sorted(hu):
+            self.jo('azonossag BDB-szócikk', st)
             try:
                 terkep = self.terkep(st)
                 kk = self.kontext(st)
@@ -567,19 +602,28 @@ class Fa:
                 olvfa = lapos(bdb_tagolas.szocikkek(sz.get(st, []), nyers, lambda u: u)[0])
                 for k in sorted(set(lapfa) | set(olvfa)):
                     a = b = ''
+                    vizsgalt['BDB'] += 1
+                    self.jo('azonossag BDB-szakasz', (st, k))
                     try:
                         if k in lapfa:
                             a = sima(re.sub(r'<[^>]+>', '', self.lap_bdb(st, lapfa[k], terkep)))
                         if k in olvfa:
-                            h = blokkok._rovidites(kk, str(html.escape(blokkok._heber_sorrend(olvfa[k], st))),
-                                                   magyar=True)
+                            t = olvfa[k]
+                            if hasattr(blokkok, '_heber_sorrend'):  # a KI23.9 óta a sorrend az adatban javított
+                                t = blokkok._heber_sorrend(t, st)
+                            h = blokkok._rovidites(kk, str(html.escape(t)),
+                                                   **({'magyar': True} if 'magyar' in inspect.signature(
+                                                       blokkok._rovidites).parameters else {}))
                             b = sima(html.unescape(re.sub(r'<[^>]+>', '', str(h))))
                     except Exception as e:
+                        self.kivetel('azonossag BDB-szakasz', (st, k), e)
                         a, b = 'hiba: %s: %s' % (type(e).__name__, str(e)[:200]), None
                     if a != b:
                         bdb.append([st, '/'.join(k), a, b or ''])
             except Exception as e:
+                self.kivetel('azonossag BDB-szócikk', st, e)
                 bdb.append([st, '*', 'hiba: %s: %s' % (type(e).__name__, str(e)[:200]), ''])
+        self.vizsgalt = vizsgalt
         return {'Thayer': thayer, 'BDB': bdb}
 
 
@@ -594,13 +638,26 @@ def main():
     ki = {}
     if feladat.get('azonossag'):
         ki['azonossag'] = fa.azonossag()
+        ki['vizsgalt'] = fa.vizsgalt
+        ures = [k for k, n in fa.vizsgalt.items() if not n]
     elif feladat.get('szamozas'):
         ki['szamozas'] = fa.szamozas()
+        ures = [] if ki['szamozas']['strongok'] else ['BDB-szócikk']
+    elif not feladat.get('helyek'):
+        ures = ['hely']
     else:
+        ures = []
         ki['retegek'] = {'%s|%s' % (h['szotar'], h['strong']): fa.retegek(h['szotar'], h['strong'])
                          for h in feladat['helyek']}
         ki['tanu'] = fa.tanuk(feladat['helyek'])
         ki['karoli'] = fa.karoli(feladat['helyek'])
+    if ures:
+        sys.stderr.write('HIBA: 0 vizsgált elem (%s), a mérés nem ad számot\n' % ', '.join(ures))
+        sys.exit(HIBA_KOD)
+    hiba, ki['renderhiba'] = hibakapu(fa.__dict__.get('renderek', {}))
+    if hiba:
+        sys.stderr.write('HIBA: %s\n' % hiba)
+        sys.exit(HIBA_KOD)
     kimenet.write(json.dumps(ki, ensure_ascii=False))
 
 
