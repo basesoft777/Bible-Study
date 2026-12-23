@@ -6,10 +6,53 @@ Modell: `claude-opus-5-6`. F75 TM2.2, a 8. menet: `genezis/1Moz_10v1-11v32_bovit
 
 | # | Lelet | Forrás | Hely | Állapot |
 |---|---|---|---|---|
-| 1 | „Hetven nép”: egyik oldalnak sincs megnevezett képviselője | audit, 5. pont (ELTÉRÉS) | 127. sor | nyitott |
-| 2 | Az 1. lelet párja: a Peshat és a Drash a jelképes, hetvenes számot vita-jelzés nélkül állítja | saját keresés a teljes fájlban | 90. és 110. sor | nyitott |
-| 3 | Nyelvzavar: az egyik oldal név nélkül; Walton a rossz oldalon áll | audit, 5. pont (RÉSZBEN); irányítás, TM2.2 sora | 126. sor | nyitott |
-| 4 | `Jób 38:41` a Károliban `Jób 39:3` | audit, 3. pont | 121. sor | nyitott |
-| 5 | Az „Alkalmazás és tanítványság” rész és a nevesített tanítók | irányítás, 1–2. szabály | 203–218. sor | nyitott |
-| 6 | Nimród azonosítása, (c) olvasat: „kritikai ellenvetés”, képviselő nélkül | irányítás, 3. szabály | 122. sor | nyitott |
-| 7 | Az önellenőrzés névsora a 3. lelet régi állapotát írja le | a 3. lelet párja | 244. sor | nyitott |
+| 1 | „Hetven nép”: egyik oldalnak sincs megnevezett képviselője | audit, 5. pont (ELTÉRÉS) | 127. sor | **javítva**: Day a jelképes, Augustinus a szó szerinti oldalon, a saját számával (73, pontosabban 72) |
+| 2 | Az 1. lelet párja: a Peshat és a Drash a jelképes, hetvenes számot vita-jelzés nélkül állítja | saját keresés a teljes fájlban | 90. és 110. sor | **javítva**: a Peshat vitatottnak jelöli és a 4. pontra utal; a Drashból a „70 nép” kikerült |
+| 3 | Nyelvzavar: az egyik oldal név nélkül; Walton a rossz oldalon áll | audit, 5. pont (RÉSZBEN); irányítás, TM2.2 sora | 126. sor | **javítva**: Walton a történeti alap, Greenstein az etiológiai oldal képviselője; a név nélküli „hagyományos/fiatal-föld nézet” kikerült |
+| 4 | `Jób 38:41` a Károliban `Jób 39:3` | audit, 3. pont | 121. sor | **javítva** |
+| 5 | Az „Alkalmazás és tanítványság” rész és a nevesített tanítók | irányítás, 1–2. szabály | 203–218. sor | **javítva**: az egész rész törölve |
+| 6 | Nimród azonosítása, (c) olvasat: „kritikai ellenvetés”, képviselő nélkül | irányítás, 3. szabály | 122. sor | **javítva**: az olvasat törölve, a (d) jele (c) lett |
+| 7 | Az önellenőrzés névsora a 3. lelet régi állapotát írja le | a 3. lelet párja | 244. sor | **javítva**: Greenstein, Day és Augustinus is szerepel |
+
+**Mérleg: 7 lelet, 7 javítva, 0 meghagyva.** Döntés: DT-F75n (`dontesek/uj/f75-tm2-2.md`). A Sod nem változott; a kivételek egyetlen érvet vagy Sod-állítást sem döntenek meg.
+
+## Mi változott, és miért
+
+- **1–2. Hetven nép.** A két oldal neve a forráslap 4a. és 4b. pontjából való. Augustinus nem vitázik a jelképes olvasattal, és nem hetvenet számol; a tanulmány mindkettőt kimondja. Modern, a szó szerinti olvasat mellett érvelő képviselőt a forráslap nem talált, ezért ilyet a szöveg nem állít. A „hetvenre szokás számolni” fordulat a forráslap mellékletére épül (Sperber, *Encyclopaedia Judaica*: a 70 a tábla megszámlálásán alapuló hagyomány, a szöveg nem mond összeget).
+- **3. Nyelvzavar.** A forráslap 4d. pontja szerint a tanulmány Walton-mondata a forrás ellentéte volt. Az „egyetlen, csodás történelmi esemény” olvasatnak csak szervezeti oldal (Answers in Genesis) a képviselője, ez nem használható; a történeti oldalt ezért Walton szűkebb állítása adja.
+- **6. A (c) olvasat** (Nimród mint Sargon és Naram-Szín hagyományának összeolvadása) név nélküli „kritikai ellenvetés” volt. Az irányítás 3. szabálya szerint kimarad, ahogy a TM1.4 (c) olvasata is. Az audit nem jelezte. Más mondat nem épül rá. Vele kikerült a Speiser-azonosítás (Tukulti-Ninurta I) említése is, mert csak a cáfolat tárgyaként állt ott. **A kapitány figyelmébe.**
+
+## Törölt helyek (irányítás, 6. pont)
+
+- 6. szakasz, „Alkalmazás és tanítványság”: a három kérdés-válasz; a „Nevesített tanítói szemszögek” alrész (Derek Prince; Kenneth Copeland a CRI-kritikával; Charles Capps); a „Forráskritikai összegzés”.
+- 3. szakasz: a Nimród-azonosítások (c) olvasata; a nyelvzavar pontjában a „hagyományos/fiatal-föld nézet” és a „nem-konkordista irány” mondata.
+
+A korábbi verziósorok változatlanok. A törölt részre mutató „lásd …” nem maradt.
+
+## Lekérdezések
+
+- `lekerdez.py karoli "Jób 39:3"` (a holló-vers): `scope=range:Jób 39:3 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv+Karoli_KH_MEK.tsv(MEK 00161)+Karoli_KH_javitott.tsv | n=2 | ts=2026-12-23T17:08Z` (az n a kereszthivatkozásoké)
+- `lekerdez.py scan H6718 --szakasz "Jób 39:3"` (a *cajid* ott áll): `scope=range:Jób 39:3 | forras=TAHOT_kivonat.tsv | strong=H6718 | n=1 | ts=2026-12-23T17:10Z`
+- `lekerdez.py scan H6718 --szakasz "Jób 38:41"`: `scope=range:Jób 38:41 | forras=TAHOT_kivonat.tsv | strong=H6718 | n=0 | ts=2026-12-23T17:08Z`
+- `lekerdez.py karoli "1Móz 46:27"` („hetven lélek”) és `karoli "2Móz 24:1"` („vénei közül hetvenen”): `forras=Karoli_1908.tsv+… | ts=2026-12-23T17:08Z`; mindkét párhuzam áll.
+- A 7. szakasz számai szó-előfordulások (nem igehelyek), egységesen; ellenőrizve `scan`-nel (2026-12-23T17:08–17:09Z), egy eltérés lent.
+- A vitatott pontok szövege: `manual`, a forráslap alapján. A négy forrásoldalt ebben a sessionben nem nyitottam meg: a felhő hálózati szabálya nem engedi (403).
+
+## Kérdés a kapitánynak
+
+- A Szemiramisz-hagyomány cáfolata két helyen (3. szakasz és 3/d) a *Christian Research Institute*-ot nevezi meg a „modern kutatás” példájaként. Ez szervezet, nem tudós. Érintetlenül hagytam, mert az audit nem jelezte, és nem vitás olvasat képviselője. Ajánlásom: a két zárójeles említés maradjon ki; a cáfolat a kronológiára és az ókori forrás hiányára épül, nélküle is megáll.
+
+## Észrevett, nem javított
+
+- 3. szakasz, „vadász”-adalék: az `1Sám 24:11` a repó számozásában `1Sám 24:12`, és igéje nem H6679, hanem H6658 (`scope=range:1Sám 24:12 | forras=TAHOT_kivonat.tsv | strong=H6658 | n=1 | ts=2026-12-23T17:10Z`; ugyanott `strong=H6679 | n=0`). A 4. szakasz is hozza.
+- Ugyanott: a *cúd* igét a szöveg „jellemzően” emberre vonatkoztatja, de a H6679 a 1Móz 27:3, 27:5, 27:33 és 3Móz 17:13 versben állatra is áll (`scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H6679 | n=15 | ts=2026-12-23T17:08Z`; a besorolás `manual`).
+- 7. szakasz: a H0259 száma 969, a mai lekérdezés 971 szó-előfordulást ad (`scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H0259 | n=740 | ts=2026-12-23T17:09Z`).
+- 3. szakasz, a 10:32 idézete („ezekből váltak ki a népek”) nem a Károli 1908 szövege („ezektől szaporodának el a népek”).
+- 4. szakasz, Összegzés: „négy kereszthivatkozás”, de öt áll ott; a *migdal*–12:2 kapcsolat kimarad a felsorolásból.
+- A 3/d szakasz az 5. és a 6. között áll, előtte kettős elválasztóval; a Szemiramisz-anyag kétszer szerepel.
+- Az önellenőrzés utolsó sora a motívumnapló v27→v28 frissítését várja; elavult.
+
+## Ellenőrzés
+
+- A verziósorokon kívül a tanítói lista nevei, az „Alkalmazás” és a „képviselő nem azonosítva”: 0 találat (szkriptes keresés, `manual`).
+- A megérintett sorokon E8, E9 és E13: 0 találat; az E12 csak az új verziósor dátumát jelzi, mint a korábbiaknál.
