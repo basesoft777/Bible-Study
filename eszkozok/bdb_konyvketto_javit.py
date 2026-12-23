@@ -81,6 +81,7 @@ MARAD = {
 MARAD_HELY = {
     ('H1605', '3', 'Ruth Ruth 2:16'): 'személynév + könyvrövidítés; Sefaria: „reapers Ruth Ru 2:16”',
     ('H3384', '22', 'Job Job 8:10'): 'személynév + könyvrövidítés; Sefaria: „the ancients Job Jb 8:10”',
+    ('H8581', '7', 'Job Job 19:19'): 'tartalmi szó: az első „Job” a mondat szereplője, nem kettőzött könyvnév; Sefaria: „Job Jb 19:19”',
 }
 EZRA_SZEMELY = 'személynév: Ezsdrás (a kortársa, társa, kódexe, ideje)'
 
