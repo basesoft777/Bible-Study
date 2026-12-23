@@ -1,6 +1,6 @@
 # F241 KI23.9 — döntés-előkészítés: az átemelt BDB-javítások két tanú nélkül
 
-**Mért lelet:** a vak mintában a rés–dálet és a B78 osztály hibás: ott a 118 cseréből 25-nél a régi alak volt a jobb; a többi hét osztály 438 cseréjéből 6-nál.
+**Mért lelet:** a vak mintában a rés–dálet és a B78 osztály hibás: ott a 118 cseréből 25-nél a régi alak volt a jobb; a többi hét osztály 538 cseréjéből 6-nál.
 Állapot: a szerkesztő válaszáig adat nem változik, a napló nincs lezárva. Ítélő: három Opus-alágens a kulcs nélkül (`claude-opus-5-6`), a javításokat nem ők írták. Mag 20261223; kiértékelő: `archivum/bdb_egyreteg/vak_kiertekel.py`.
 
 ## 1. Vak minta: a Sefaria által nem igazolt és a szócikk nélküli cserék
@@ -18,7 +18,7 @@
 
 - „Az új a jobb, de nem hibátlan”: a cserén kívüli másik hiba maradt a helyen (rafe, elszakadt geres, másik betű); ez nem a csere hibája.
 - A 31 rontott csere név szerint: `vak/rontott.tsv`.
-- A B78 14 rontott cseréjéből 9 könyvnév (pl. H1046: „1Krón” → „Neh”, a Sefaria szerint 1Krón 11:27), 4 vers- vagy fejezetszám, 1 zárójel. A 40 egyformából 32-nél mindkét alak csak írásjelben tér el egy kiesett szír szó helyén.
+- A B78 14 rontott cseréjéből 10 könyvnév (pl. H1046: „1Krón” → „Neh”, a Sefaria szerint 1Krón 11:27), 3 versszám, 1 zárójel. A 40 egyformából 32-nél mindkét alak csak írásjelben tér el egy kiesett szír szó helyén.
 - A hivatkozás-osztály 4 rontott cseréje mind hamis „[…]”: a nyomtatottban nincs kiesett szó (H2498, H7139, H5471, H5953). A 94 eldöntött sorból 59-nél csak a szövegkörnyezet döntött.
 - Korlátok: a szövegkörnyezet a mai, javított szöveg; osztályonként egy ítélő; 0 hiba 100 sorból kb. 3%-os felső hibakorlátot jelent, 50-ből kb. 6%-ost.
 
