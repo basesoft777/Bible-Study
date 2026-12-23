@@ -434,8 +434,8 @@ class BdbKonyvkettoKapu(unittest.TestCase):
                         'terminologia_verzio', 'megjegyzes']
             for en, hu, vart in (('c. angels Psalm Psa 97:7', 'c. angyalok Zsolt Zsolt 97:7', 'SÉRTÉS'),
                                  ('c. angels Psa 97:7', 'c. angyalok Zsolt 97:7', 'RENDBEN')):
-                _ir(os.path.join(d, 'konkordancia', 'BDB_teljes_unabridged.tsv'),
-                    [['Strong_padded', 'Strong_eredeti', 'Teljes_szocikk'], ['H0430', 'H430', en]])
+                _ir(os.path.join(d, 'adat', 'bdb_szakaszok.tsv'),
+                    [['strong', 'sorszam', 'jel', 'szoveg'], ['H0430', '1', '', en]])
                 _ir(os.path.join(d, 'adat', 'forditasok.tsv'),
                     [ford_fej, ['BDB', 'H0430', 'H430', 'teljes', 'forditas_hu', 'x', hu, '', '', '', '', '']])
                 self.assertEqual(E.szabaly47_bdb_konyvketto(os.path.join(d, 'adat')).verdict, vart, en)
@@ -476,6 +476,19 @@ class BdbKonyvfeloldasKapu(unittest.TestCase):
         self.assertEqual(KF.en_maradek('H9999', 'angels Psalm Psa 97:7'), [])                           # kettőzés: a 47. méri
         self.assertEqual([x[0] for x in KF.hu_maradek('H9999', 'csak Jóel 1Sám 4:13')], ['4:13'])
         self.assertEqual(KF.hu_maradek('H9999', 'csak Jóel 4:13'), [])
+
+
+class NyersIrasTiltas(unittest.TestCase):
+    """F241-KI23.9: a nyers BDB TSV archívum; a három javítóeszköz `--ir` ága megáll, a gondozott táblát megnevezve."""
+
+    def test_ir_megall(self):
+        import subprocess
+        d = os.path.dirname(os.path.abspath(__file__))
+        for nev in ('bdb_konyvketto_javit.py', 'bdb_konyvfeloldas_javit.py', 'bdb_rokon_kieses.py'):
+            r = subprocess.run([sys.executable, os.path.join(d, nev), '--ir'], capture_output=True, text=True, encoding='utf-8')
+            self.assertNotEqual(r.returncode, 0, nev)
+            self.assertIn('adat/bdb_szakaszok.tsv', r.stderr, nev)
+            self.assertIn('eszkozok/beolvaszto/beolvaszt.py', r.stderr, nev)
 
 
 class BdbRokonKiesesKapu(unittest.TestCase):
@@ -531,14 +544,13 @@ class BdbRokonKiesesKapu(unittest.TestCase):
         import tempfile
         import bdb_rokon_kieses as RK
         with tempfile.TemporaryDirectory() as d:
-            os.makedirs(os.path.join(d, 'konkordancia'))
             os.makedirs(os.path.join(d, 'adat'))
-            sorok_en = ['Strong_padded', 'Strong_eredeti', 'Teljes_szocikk'], ['H0001', 'H1', 'Assyrian abu, Arabic , Sabean'], \
-                ['H0002', 'H2', 'Arabic […] be']
+            sorok_en = ['strong', 'sorszam', 'jel', 'szoveg'], ['H0001', '1', '', 'Assyrian abu, Arabic , Sabean'], \
+                ['H0002', '1', '', 'Arabic […] be']
             sorok_hu = (['szotar', 'strong', 'entry_id', 'jelentes_szam', 'mezo', 'forras_hash', 'forditas_hu', 'allapot'],
                         ['BDB', 'H0001', 'H0001', 'teljes', 'forditas_hu', 'x', 'asszír abu, arab , szabeus', 'sonnet'],
                         ['BDB', 'H0003', 'H0003', 'teljes', 'forditas_hu', 'x', 'arab , régi', 'elavult'])
-            for ut, sorok in ((os.path.join(d, 'konkordancia', 'BDB_teljes_unabridged.tsv'), sorok_en),
+            for ut, sorok in ((os.path.join(d, 'adat', 'bdb_szakaszok.tsv'), sorok_en),
                               (os.path.join(d, 'adat', 'forditasok.tsv'), sorok_hu)):
                 with open(ut, 'w', encoding='utf-8') as f:
                     f.write(''.join('\t'.join(x) + '\n' for x in sorok))
