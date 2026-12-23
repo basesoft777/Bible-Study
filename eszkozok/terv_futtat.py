@@ -1787,17 +1787,21 @@ def behozott_utak(a, b, utak, alap, gyoker):
 
 
 def visszacsinalt_utak(a, b, alap, gyoker):
-    """A main változtatásai, amelyek a célpontban elvesztek: amit a main a gyűjtőággal (`a`) közös alap óta változtatott, a
-    gyűjtőág pedig nem, annak `b`-ben a behozott main-állapot szerinti tartalma kell (törlés is). Ez az írhatóságtól
-    független. Mainbe olvadt célpontnál üres; None, ha a git-hívás hibázik."""
+    """(elveszett, továbbírt): a main olyan változtatásai, amelyekhez a gyűjtőág (`a`) a közös alap óta nem nyúlt, és `b`-ben
+    nem a behozott main-állapot szerint állnak. Elveszett, ami `b`-ben a gyűjtőág régi állapotára (a main változtatása
+    előttire) állt vissza, törlés is: ez az írhatóságtól függetlenül NEM. Továbbírt a többi: azt az írhatóság ítéli meg, a
+    main változtatásának részleges elvesztését ez a mérés nem látja. Mainbe olvadt célpontnál mindkettő üres; None, ha a
+    git-hívás hibázik."""
     m = _main_allapot(b, alap, gyoker)
     if not m:
-        return None if m is None else set()
+        return None if m is None else (set(), set())
     eltero = _diff_utak(m, b, gyoker)
     gyujto, fo = _valtozas_alap_ota(a, m, gyoker)
-    if eltero is None or gyujto is None:
+    irt = _diff_utak(a, b, gyoker)
+    if eltero is None or gyujto is None or irt is None:
         return None
-    return (fo - gyujto) & eltero
+    erintett = (fo - gyujto) & eltero
+    return erintett - irt, erintett & irt
 
 
 def kesz_pr_parancs(szal, task, alap, idokorlat, gyoker, pr, merge):
@@ -1829,11 +1833,14 @@ def kesz_pr_parancs(szal, task, alap, idokorlat, gyoker, pr, merge):
             return 2
         cel_utak = {x.strip() for x in r[1].split('\n') if x.strip()}
         utak.update(cel_utak - behozott_utak(a, b, cel_utak, alap, gyoker))
-        elveszett = visszacsinalt_utak(a, b, alap, gyoker)
-        if elveszett is None:
+        main_utak = visszacsinalt_utak(a, b, alap, gyoker)
+        if main_utak is None:
             print('A main behozott változtatásai nem mérhetők: %s..%s' % (a[:7], b[:7]), file=sys.stderr)
             return 2
-        visszacsinalt |= elveszett
+        visszacsinalt |= main_utak[0]
+        if main_utak[1]:
+            print('FIGYELEM: a main által is módosított, a task által továbbírt fájl, nézd meg, hogy a main változtatása '
+                  'megmaradt-e: %s' % ', '.join(sorted(main_utak[1])), file=sys.stderr)
     fa = _fa_commit(celok, gyoker)
     if fa is None:
         print('A PR-ok nem egy vonalon', file=sys.stderr)

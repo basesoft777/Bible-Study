@@ -774,6 +774,46 @@ class KeszPrTeszt(KeszTeszt):
         s = self.gyujto_merge(g, main_muvelet=torol, tovabbi=vissza)
         self.assertIn('a main változtatása visszacsinálva: adat/hibaokok.tsv ·', self.nem_sor(g, s))
 
+    def tovabbiro_merge(self, g, ut):
+        """A main módosítja az `ut` fájlt, a taskág a main beolvasztása után a main tartalmát megtartva továbbírja."""
+        def main_ir():
+            self.ir(g, ut, 'main sora\n')
+            self.git(g, 'add', '-A')
+            self.git(g, 'commit', '-q', '-m', 'main ir')
+
+        def tovabb():
+            self.ir(g, ut, 'main sora\ntask sora\n')
+            self.git(g, 'commit', '-q', '-a', '-m', 'task tovabbirja')
+        return self.gyujto_merge(g, main_muvelet=main_ir, tovabbi=tovabb)
+
+    def test_gyujtoag_irhato_main_fajl_tovabbirasa_kesz(self):
+        # a main által is módosított, a tasknak írható fájl jogos továbbírása KÉSZ, figyelmeztetéssel
+        g = self.repo()
+        kod, ki, hiba = self.kesz(g, 'KI10.1', '--merge', self.tovabbiro_merge(g, 'naplok/kozos.md'))
+        self.assertEqual(kod, 0, (ki, hiba))
+        self.assertNotIn('visszacsinálva', ki)
+        self.assertIn('FIGYELEM: a main által is módosított', hiba)
+        self.assertIn('naplok/kozos.md', hiba)
+
+    def test_gyujtoag_tiltott_main_fajl_tovabbirasa_bukik(self):
+        g = self.repo()
+        sor = self.nem_sor(g, self.tovabbiro_merge(g, 'adat/hibaokok.tsv'))
+        self.assertIn('írhatón kívül: adat/hibaokok.tsv ·', sor)
+        self.assertNotIn('visszacsinálva', sor)
+
+    def test_gyujtoag_irhato_main_fajl_visszacsinalasa_bukik(self):
+        # az írhatóság nem menti fel a main változtatásának teljes elvesztését
+        g = self.repo()
+
+        def main_ir():
+            self.commit(g, 'main uj', 'naplok/kozos.md')
+
+        def torol():
+            os.remove(os.path.join(g, 'naplok', 'kozos.md'))
+            self.git(g, 'commit', '-q', '-a', '-m', 'torles')
+        s = self.gyujto_merge(g, main_muvelet=main_ir, tovabbi=torol)
+        self.assertIn('a main változtatása visszacsinálva: naplok/kozos.md ·', self.nem_sor(g, s))
+
     def test_gyujtoag_main_uj_fajljanak_torlese_bukik(self):
         # A6b: a main új fájlját a task törölte
         g = self.repo()
