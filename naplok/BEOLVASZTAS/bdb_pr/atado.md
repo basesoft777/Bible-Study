@@ -7,7 +7,7 @@
 - Próbamásolat: `~/wt-ki23-9-proba` (leválasztott, `49b52832d` + a lista). A kapu eszköze: `~/wt-ki23-9-atemelt` (#1456, `b512d53b1`). Mindkettő a miénk, a végén törlendő.
 - Kapitány: `local_98f69cea-6ca5-4c7f-bc80-f1c8fb3cd215`. A VPS-ről a SendMessage nem ér át: a KÉRDÉS/ÁLLAPOT/KÉSZ a záró üzenet elején álljon.
 - Kapitányi iratok: `~/.pardes/briefek/`: `KI23_9_brief.md`, `EJSZAKAI_KOZOS.md` (4., 11., 14–16.), `ATEMELT_1456_jelentes.md`, `_2.md`, `_3.md`, `ATEMELT_1456_bukok_2.tsv`, `_3.tsv`.
-- A javító beírás megbízása: a gazda scratchpadjában volt; a tartalma lent, a „Mi megy a listába” pontban.
+- A javító beírás megbízása: `javito_brief.md` (ugyanitt), a későbbi kapitányi pontokkal együtt lent.
 
 ## Döntések (forrás: a szerkesztő, a kapitányon át)
 1. 2026-12-23 „igen”: a már élő BDB-javítás marad, ha a csoportja mintája legalább 98%-ban jó. Marad: szórend, kötőjel, mém–pé, átírás, egyéb, csak mássalhangzós egyezés, valódi igehelycsere. Nyers, név szerint nyitva: a rés–dálet-, B78- és hivatkozáscsere, amelyet sem a Sefaria az adott helyen, sem az idézett vers nem igazol; az ellentmondó hely, ahol a vers nem az új alakot igazolja; a vak minták rontott sorai (31 + 4).
