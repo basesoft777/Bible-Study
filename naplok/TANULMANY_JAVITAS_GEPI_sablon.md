@@ -1,6 +1,6 @@
 Modell: `claude-opus-5-6`. F74 TG2.1: az alap sablon kivezetése — menetnapló (2026-12-23)
 
-**Mért lelet:** 9 tételből 8 kész; 1 a kapitány válaszára vár: az alap sablon három mondata nincs meg a Tanulmány sablonban. A Tanulmány sablonban a verziósorokon kívül 0 „alap sablon” és 0 nevesített tanító maradt, a kötelező szakaszok listája változatlan.
+**Mért lelet:** 10 tételből 10 kész; ebből az alap sablon három, a Tanulmány sablonból hiányzó mondata a kapitány válasza után került át. A Tanulmány sablonban a verziósorokon kívül 0 „alap sablon” és 0 nevesített tanító maradt, a kötelező szakaszok listája változatlan.
 
 *Brief: `F74_TANULMANY_JAVITAS_GEPI_BRIEF.md` 2. (2.) és 3. (4.) pont; terv: `naplok/F75_TERV_2026-12-23.md` 9.2, TG2.1; irányítás: `naplok/F75_IRANYITAS.md`, TG2.1 bekezdés. Ág: `claude/f74-tg2-1`. Döntés: DT-F74d (a brief `b` betűje az E26 szerint foglalt).*
 
@@ -16,9 +16,10 @@ Modell: `claude-opus-5-6`. F74 TG2.1: az alap sablon kivezetése — menetnapló
 | 6 | A gyorsreferencia megfelelő helyei | 39–41., 157–163., 175. sor (a régi állapoté) | **kész** |
 | 7 | Az alap sablon archívumba | `archivum/sablonok/1_PaRDeS_alap_sablon.md` | **kész**: a fejléc alatt bájtra azonos az eredetivel |
 | 8 | A rá mutató briefek | `F37_TANULMANY_ELLENORZES_BRIEF.md` (`ir`), `F125_GERINC_KARTYA_SZOVEG_BRIEF.md` (`olvas`, `ir`) | **kész**: az új út áll bennük |
-| 9 | Nem hivatkozott normatív mondat az alap sablonban (a brief ⛔ pontja) | lent | **kérdés** |
+| 9 | Nem hivatkozott normatív mondat az alap sablonban (a brief ⛔ pontja) | 2. sablon, 3. pont | **kész**: három mondat szó szerint átvéve |
+| 10 | A feltöltési útmutató könyvtárfája és az F74-brief `olvas`, `ir` mezője | `GitHub_feltoltesi_workflow.md`, `F74_TANULMANY_JAVITAS_GEPI_BRIEF.md` | **kész**, a kapitány engedélyével |
 
-## ⛔ Kérdés: az alap sablon három mondata
+## Az alap sablon három mondata (⛔, eldöntve)
 
 A két sablon minden szakaszát összevetettem. A terminológiai és a konfliktuskezelési szabályok megvannak a 2. sablonban, a záró önellenőrzés ott részletesebb. A PaRDeS-rétegek leírásában három mondat hiányzik onnan, és egyik sem tartozik a hivatkozott négy helyhez:
 
@@ -26,7 +27,7 @@ A két sablon minden szakaszát összevetettem. A terminológiai és a konfliktu
 2. **Drash:** „a Peshat és Remez felismeréseiből milyen teológiai igazság vagy erkölcsi tanítás következik.” A 2. sablon nem mondja ki, hogy a Drash az előző két rétegre épül.
 3. **Peshat:** „a mondat/szakasz logikai szerkezete, kulcsszavak elsődleges jelentése”. A 2. sablon a szerzőt, a címzettet és a nyelvtani-kontextuális elemzést nevezi meg.
 
-**Ajánlás:** mindhárom kerüljön át szó szerint a 2. sablon 3. pontjába. Egyik sem mond ellent a mai szövegnek, és az első a rétegfegyelem egyetlen gyakorlati próbája. A válaszig a 2. sablonban nem állnak; az archívumban megvannak, tehát nem vesztek el.
+**Döntés:** a kapitány a PR #1493-ban mindhármat elfogadta (2026-12-23); szó szerint a 2. sablon 3. pontjában állnak.
 
 ## Ellenőrzés
 
@@ -44,6 +45,4 @@ A két sablon minden szakaszát összevetettem. A terminológiai és a konfliktu
 - `sablonok/PaRDeS_tanitok_lista.md`: archiválandó. Ma a 2. sablon megszűnt Alkalmazás pontjára és tanítói módszerére hivatkozik.
 - `sablonok/4_PaRDeS_tematikus_sablon.md` 5. pontja „a Tanulmány sablon logikája szerint” kezdetű, és ez a hivatkozás üresre mutat; a P7, a Q5 és a tanítói módszer is itt áll.
 - `.claude/agents/fuggetlen-ellenor.md` A5 pontja a jóváhagyott tanítói listát kéri számon; a DT1244 után tárgytalan.
-- `GitHub_feltoltesi_workflow.md` könyvtárfája (14. sor) még a régi helyen mutatja az alap sablont.
-- `F74_TANULMANY_JAVITAS_GEPI_BRIEF.md` `olvas` és `ir` mezője a régi utat tartalmazza; ezt a briefet csak a kapitány írja.
 - `naplok/CI_E5_teszt.py` (régi, egyszeri próba) a régi utat keresi, ezért újrafuttatva megállna.
