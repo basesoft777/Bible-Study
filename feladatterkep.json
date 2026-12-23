@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-23",
-   "commit": "1241ad478"
+   "commit": "e87124fde"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -9910,6 +9910,18 @@
      "🟢"
     ],
     "sor": 1176,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1247",
+    "feladat": "F75 TM1.1: mi legyen a hibás kulcsszóra épülő két megjegyzéssel (1Móz 6:9-22)",
+    "kerdes": "Az audit csak a kulcsszó Strong-számát jelezte (6:17, H5315), de a „Megjegyzés” és a „Bibliai nyelvek” pont is a versben nem szereplő *nefesh chajjá* kifejezésről szólt.",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1177,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }

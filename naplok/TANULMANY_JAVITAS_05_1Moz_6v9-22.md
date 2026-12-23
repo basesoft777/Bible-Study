@@ -20,7 +20,7 @@
 | 3. Alkalmazás és tanítványság | **törölve:** a 6. szakasz utolsó pontja, a cím és mindhárom válasz |
 | 4. nevesített tanító | **törölve:** a fájl végi „Nyitott kérdés (előző körből)” (Derek Prince) és az előtte álló elválasztó |
 
-A hibás kulcsszóra két további mondat épült, ezek a lelettel együtt javultak (DT-F75k):
+A hibás kulcsszóra két további mondat épült, ezek a lelettel együtt javultak (DT1247):
 
 - **2. szakasz, „Megjegyzés a πνεῦμα/ψυχή-párhuzamról” (*pneuma*/*pszükhé*):** azt állította, hogy a 17. versben a *nefesh chajjá* áll. Most a két kifejezést külön nevezi meg. A megjegyzés állítása (állatra és emberre közös életkategória) megmarad: a *rúach chajjim* a 6:17-ben is „minden testre” vonatkozik.
 - **6. szakasz, „Bibliai nyelvek”:** a hivatkozott kifejezés *rúach chajjim*.
