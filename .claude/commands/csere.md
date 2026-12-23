@@ -32,7 +32,8 @@ A szabály és a gép: `eszkozok/kemeny_csere_or.py` docstringje. Ez a szakasz a
 
 - **Kapitány, 300 ezernél:** átadó a jegyzetmappába, és egy `start_session`: cím `Kapitány (<szál>) · indult ÉÉÉÉ-HH-NN ÓÓ:PP (<saját rövid id> után)`, `context: "fresh"`, `use_worktree: false`, a prompt a lenti minta. **Gazdának** csak az `UTÓD KELL (<lépés>)` jelzésére, a kapitány indítja, a gazda munkafájára: cím `Gazda (<lépés>) · indult … (<a gazda rövid id-je> után)`, a promptban `Szerep: gazda`, a munkafa és az ág.
 - **500 ezernél:** `SendMessage` az utódnak, első szava `ÁTVÉTEL`, benne az átadó teljes útja. A gazda előbb ment, átadót ír, és `CSERE KELL (<lépés>)` üzenettel megáll; az ő utódjának az `ÁTVÉTEL`-t a kapitány küldi.
-- **Fölösleges utód:** a kapitány archiválja; elveszett utódnál `--utod-torles`.
+- **A jel feladója:** az utód csak az elődje (a címbeli „(<id> után)”; gazda-utódnál a kapitány) vagy a szerkesztő `ÁTVÉTEL` / „vedd át” kezdetű üzenetére ír. A `terv_futtat.py --keszenlet` gazdájának is `ÁTVÉTEL` kezdetű üzenet a jel.
+- **Fölösleges utód:** a kapitány archiválja; elveszett vagy a szerkesztő által kézzel archivált utódnál `--utod-torles`.
 
 ```
 alap: a szerkesztő, 2026-12-23: „500 K-ra tegyünk hard limitet , ekkor mindenképpen cserész”

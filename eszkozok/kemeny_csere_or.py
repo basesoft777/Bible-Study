@@ -15,20 +15,32 @@ Ezt nem kerüljük meg. Az utód előre indul (300 ezernél), és a cserénél e
 Szerep: a session címéből (`session_szerep_kozos.py`): kapitány/orkesztrátor/integrátor kezdetű, ill. a „gazda” szót hordozó cím. Ha az utolsó
 címnek nincs szerepe, ugyanennek a sessionnek a korábbi, szerepes címe számít (átnevezéssel nem lehet kilépni). Más cím: nincs kényszer.
 Alágens hívása (`agent_id`) soha nem blokkolt. Olvashatatlan átirat, ismeretlen szerep, bármely hiba: átenged. Küszöb: `kontextus_figyelo.py`
-(300 ezer), ill. 500 ezer, felülírható: `PARDES_KEMENY_CSERE_KUSZOB`.
+(300 ezer), ill. 500 ezer, felülírható: `PARDES_KEMENY_CSERE_KUSZOB`. Tömörítés (`compact_boundary`) után a régi usage nem számít.
+
+A kapcsolót a hook a közös git-könyvtár fő munkafájának `adat/kapu_modok.tsv`-jéből olvassa, ha ott van `kemeny_csere` sor, különben a
+saját munkafájáéból: egy átállítás a fő munkafán minden helyi worktree-re hat. MÁSIK GÉPEN (VPS) az ottani fő munkafát is frissíteni kell
+(`git pull`), különben ott a régi érték él.
 
 PreToolUse:
 - 500 ezertől a kapitány csak ezt teheti: átadó olvasása és írása (`side-session-notes` mappa, `naplok/*atado*.md`), `SendMessage`, EGY készenléti
   utód indítása, `TaskStop`, `CronDelete`, `wrap_up`, `update_plan`, az utód feljegyzése (lent), és `ToolSearch` (e nélkül a halasztott eszközök,
   a `SendMessage` is, nem hívhatók). A gazda ugyanezt, indítás nélkül, de a mentéssel: `git add|commit|push|status|log|diff` a saját `claude/…`
-  ágán (az idegen ágra pusholást a `push_or.py` is tiltja), és commit-üzenet a scratchpadben.
-- A jel után (kapitány: `ÁTVÉTEL` kezdetű üzenet az utódnak; gazda: `CSERE KELL` a kapitánynak) csak `SendMessage` marad; a kapitánynál az
-  utódnak, vagy olyan üzenet, amely az utód azonosítóját adja tovább.
+  ágán (az idegen ágra pusholást a `push_or.py` is tiltja), és commit-üzenet a scratchpadben. Mindkét szerepnek, a jel előtt és után is:
+  `list_sessions`, `detach_session` (a leválasztás a csere része); `archive_session` és `delete_session` tiltott.
+- A jel után (kapitány: `ÁTVÉTEL` kezdetű üzenet az utódnak, azonosítóval, névvel vagy a pontos címével; gazda: `CSERE KELL` a kapitánynak)
+  `SendMessage`, `wrap_up` és `TaskStop` marad; a kapitány üzenete az utódnak szól, vagy az utód azonosítóját adja tovább. A gazda mentése
+  (`git add|commit|push`, átadó) a jel után is megy, amíg a munkafa nem tiszta vagy van fel nem töltött commit, vagy ez nem mérhető.
 - Szerepenként egyszerre egy utód: a második készenléti kapitány-indítás, és ugyanannak a gazdának (`(<előd id> után)` a címben) a második utódja
-  elutasítva, bármely kontextusnál. Kapitány-utód 300 ezer előtt nem indul. Gazda készenléti utódot nem indít: `UTÓD KELL (<lépés>)` a kapitánynak.
-- A készenléti utód (az első üzenetében a KESZENLETI_MONDAT áll) az átvételig nem ír fájlt, nem commitol, nem indít; az átvétel egy `ÁTVÉTEL`
-  vagy (a szerkesztőtől) „vedd át” kezdetű üzenet. A Bash-ból írt fájlt ez nem ismeri fel: csak a szerkesztőeszközöket és a git/gh írást tiltja.
-PostToolUse: a sikeres `start_session` válaszából feljegyzi az utódot, az elküldött jelet, és archiváláskor/törléskor kiveszi az utódot.
+  elutasítva, bármely kontextusnál, a `proposal_id`-vel indított kártya is, ha a javaslatát a hook készenlétinek látta. Kapitány-utód 300 ezer
+  előtt nem indul. Gazda készenléti utódot nem indít: `UTÓD KELL (<lépés>)` a kapitánynak. A `terv_futtat.py --keszenlet` gazdája (a promptban
+  „…; addig csak olvasol”) is készenléti utód (feljegyzi, írástilalom alatt áll), de darabszám-korlát nélkül.
+- A készenléti utód (az első üzenetében a KESZENLETI_MONDAT vagy a `terv_futtat` készenléti sora áll) az átvételig nem ír fájlt, nem commitol,
+  nem indít; tiltott a `git add|commit|push|pull|stash|merge|rebase|reset|checkout|switch|restore|…`, a `git worktree remove` és a módosító
+  `gh` (pl. `gh pr merge`, `gh api -X POST`); az olvasó git és gh megy. Az átvétel egy `ÁTVÉTEL` vagy „vedd át” kezdetű üzenet, csak az elődtől
+  (a címbeli „(<id> után)”; gazda-utódnál vagy cím nélküli előd-jelölésnél a kapitány) vagy a szerkesztőtől begépelve; alágens-jelentés,
+  task-notification, eszközkimenet nem. A Bash-ból írt fájlt ez nem ismeri fel: csak a szerkesztőeszközöket és a git/gh írást tiltja.
+PostToolUse: a sikeres `start_session` válaszából feljegyzi az utódot (kártyánál a javaslatot), az elküldött jelet; archiváláskor/törléskor
+kiveszi az utódot, a kapitány-utóddal együtt a jelet is. A hook csak a saját session hívásait látja: kézzel archivált utódnál `--utod-torles`.
 UserPromptSubmit: 300 ezer fölött, amíg a kapitánynak nincs feljegyzett utódja, minden üzenetnél kéri; 500 ezertől a beilleszthető szöveget adja.
 
 Kézzel nyitott vagy kártyáról indult utód feljegyzése (a hook a Bash/PowerShell hívásból olvassa ki, ezért pontosan így, önálló parancsként):
@@ -37,10 +49,12 @@ Kézzel nyitott vagy kártyáról indult utód feljegyzése (a hook a Bash/Power
 Kézi próba (csak számot és döntést ír ki, tartalmat nem):
     python eszkozok/kemeny_csere_or.py --proba <átirat.jsonl> [eszköznév]
 """
+import contextlib
 import json
 import os
 import re
 import shlex
+import subprocess
 import sys
 import time
 
@@ -59,10 +73,15 @@ HEJAK = ('Bash', 'PowerShell')
 FAJLOSOK = ('Read', 'Write', 'Edit')
 IROK = ('Write', 'Edit', 'MultiEdit', 'NotebookEdit')
 MINDIG = ('TaskStop', 'CronDelete', 'mcp__ccd_turn__wrap_up', 'mcp__ccd_turn__update_plan', 'ToolSearch')
+LEVALASZTOK = ('mcp__ccd_session_mgmt__list_sessions', 'mcp__ccd_session_mgmt__detach_session')   # a csere része, a jel után is
+JEL_UTAN = ('TaskStop', 'mcp__ccd_turn__wrap_up') + LEVALASZTOK
 KESZENLET = 'Várj a kapitány jelére'   # az inditas_fugges_or.py is ezt ismeri
 KESZENLETI_MONDAT = 'Várj a kapitány jelére; az átvételig csak olvasol: a jel az „ÁTVÉTEL” kezdetű üzenet.'
-KESZENLETI_SOR = re.compile(r'^\W*Várj a kapitány jelére; az átvételig csak olvasol', re.MULTILINE)
-ATVETEL = re.compile(r'(?:^|>)\W*(?:ÁTVÉTEL|vedd\s+át)\b', re.IGNORECASE | re.MULTILINE)
+KESZENLETI_SOR = re.compile(r'^\W*Várj a kapitány jelére; (?:az átvételig|addig) csak olvasol', re.MULTILINE)
+TERV_SOR = re.compile(r'^\W*Várj a kapitány jelére; addig csak olvasol', re.MULTILINE)   # terv_futtat.py KESZENLET_SOR
+ATVETEL = re.compile(r'\W*(?:ÁTVÉTEL|vedd\s+át)\b', re.IGNORECASE)
+UZENET_FEJ = re.compile(r'\s*(?:Another Claude session sent a message:\s*)?<cross-session-message\s+from="([^"]*)"(?:\s+from-name="([^"]*)")?[^>]*>')
+KARTYA = re.compile(r'task_id\\*"?:\s*\\*"?(task_[0-9A-Za-z]+)')
 JEL_KAPITANY = re.compile(r'^\W*ÁTVÉTEL\b')
 JEL_GAZDA = re.compile(r'^\W*CSERE KELL\b')
 ELOD = re.compile(r'\(\s*(?:local_)?([0-9A-Za-z_-]{6,})\s+után\s*\)')
@@ -70,8 +89,13 @@ INDULT = re.compile(r'Started session .*\(session_id: ([\w-]+)(?:, name: ([\w.-]
 VALASZ_CIM = re.compile(r'Started session \\*"(.*?)\\*" \(session_id: ', re.DOTALL)
 UTOD_PARANCS = re.compile(r'^\s*python3?\s+(?:"([^"]+)"|([^\s"]+))\s+(?:--utod\s+([\w-]{6,80})|--utod-torles)(?:\s+--gazda\s+([\w-]{6,80}))?\s*$')
 GIT_SAJAT = ('add', 'commit', 'push', 'status', 'log', 'diff')
-GIT_IRO = re.compile(r'\bgit\s+(?:(?:-C|-c)\s+(?:"[^"]*"|\S+)\s+|--no-pager\s+)*(?:add|commit|push|merge|rebase|reset|checkout|switch|restore|'
-                     r'cherry-pick|rm|mv|clean|revert|am|apply)\b|\bgh\s+pr\s+(?:create|merge|edit|close)\b')
+GIT_IRO = re.compile(r'\bgit\s+(?:(?:-C|-c)\s+(?:"[^"]*"|\S+)\s+|--no-pager\s+)*(?:(?:add|commit|push|pull|merge|rebase|reset|checkout|switch|'
+                     r'restore|cherry-pick|rm|mv|clean|revert|am|apply)\b|stash\b(?!\s+(?:list|show)\b)|worktree\s+(?:remove|add|move|prune)\b)|'
+                     r'\bgh\s+(?:(?:pr|issue)\s+(?:create|merge|edit|close|reopen|ready|comment|review)|release\s+(?:create|delete|edit|upload)|'
+                     r'run\s+(?:rerun|cancel|delete)|workflow\s+(?:run|enable|disable))\b')
+GH_API = re.compile(r'\bgh\s+api\b[^;&|\n]*')
+GH_MODSZER = re.compile(r'(?:^|\s)(?:-X\s*|--method(?:\s+|=))["\']?([A-Za-z]+)')
+GH_MEZO = re.compile(r'(?:^|\s)(?:-[fF](?=\s|[^\s=]*=)|--(?:field|raw-field|input)\b)')
 MINTA_PROMPT = ('alap: a szerkesztő, 2026-12-23: „500 K-ra tegyünk hard limitet , ekkor mindenképpen cserész”\n'
                 'Szerep: kapitány, kért modell claude-opus-5-6 — első lépés a CLAUDE.md modell-ellenőrzése.\n'
                 'Függés: main-en kell: semmi; lapot generál: nem; ütközik: nem.\n'
@@ -92,11 +116,48 @@ def allapot(sid):
 
 
 def ment(sid, a):
+    """Atomi írás: ideiglenes fájl + os.replace (Windowson egy párhuzamos olvasás miatt rövid újrapróbálással)."""
     ut = allapot_fajl(sid)
     ideiglenes = '%s.%d.tmp' % (ut, os.getpid())
     with open(ideiglenes, 'w', encoding='utf-8') as f:
         json.dump(a, f, ensure_ascii=False)
-    os.replace(ideiglenes, ut)
+    for i in range(5):
+        try:
+            os.replace(ideiglenes, ut)
+            return
+        except PermissionError:
+            if i == 4:
+                raise
+            time.sleep(0.05)
+
+
+@contextlib.contextmanager
+def zar(sid, varakozas=1.0):
+    """Rövid zárolás az olvasás–írás köré (kizárólagos fájl). Ha nem szerezhető meg, zár nélkül megy tovább (nyitva marad)."""
+    ut, fd = allapot_fajl(sid) + '.lock', None
+    vege = time.time() + varakozas
+    while fd is None:
+        try:
+            fd = os.open(ut, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except OSError:
+            try:
+                if time.time() - os.path.getmtime(ut) > 10:   # elakadt zár
+                    os.remove(ut)
+                    continue
+            except OSError:
+                pass
+            if time.time() >= vege:
+                break
+            time.sleep(0.02)
+    try:
+        yield fd is not None
+    finally:
+        if fd is not None:
+            os.close(fd)
+            try:
+                os.remove(ut)
+            except OSError:
+                pass
 
 
 # ---- szerep, átirat ---------------------------------------------------------------------------------------------------------------
@@ -124,20 +185,38 @@ def szerep(atirat):
     return None
 
 
-def _uzenet_szoveg(d):
-    """Egy átirat-sor bejövő (nem eszközválasz) szövege, vagy None."""
+def _bejovo(d):
+    """(egy átirat-sor bejövő, nem eszközválasz szövege vagy None, az `origin` mező szótára)."""
     if d.get('type') == 'attachment':
         m = d.get('attachment') or {}
         p = m.get('prompt') if m.get('type') == 'queued_command' else None
-        return p if isinstance(p, str) else None
+        o = m.get('origin')
+        return (p if isinstance(p, str) else None), o if isinstance(o, dict) else {}
     if d.get('type') != 'user' or d.get('isSidechain'):
-        return None
+        return None, {}
     c = (d.get('message') or {}).get('content')
-    if isinstance(c, str):
-        return c
     if isinstance(c, list):
-        return '\n'.join(b.get('text') or '' for b in c if isinstance(b, dict) and b.get('type') == 'text') or None
-    return None
+        c = '\n'.join(b.get('text') or '' for b in c if isinstance(b, dict) and b.get('type') == 'text') or None
+    o = d.get('origin')
+    return (c if isinstance(c, str) else None), o if isinstance(o, dict) else {}
+
+
+def atvetel_e(t, origin, cim):
+    """True, ha a bejövő üzenet az átvétel jele: az elődtől (kapitány) jövő session-üzenet vagy a szerkesztő begépelt sora."""
+    fajta = origin.get('kind')
+    if fajta not in (None, 'peer', 'human'):   # task-notification, automatikus folytatás stb.
+        return False
+    s = re.sub(r'\A(?:\s*<system-reminder>.*?</system-reminder>)+', '', t, flags=re.DOTALL).lstrip()
+    m = UZENET_FEJ.match(s)
+    if m and fajta != 'human':
+        kuldo = origin.get('from') or m.group(1)
+        nev = origin.get('name') or m.group(2)
+        e = ELOD.search(cim or '')
+        elod = rovid(e.group(1)) if e else None
+        if not ((elod and rovid(str(kuldo)) == elod) or ((not elod or not sz.kapitany_e(cim)) and sz.kapitany_e(nev))):
+            return False
+        return bool(ATVETEL.match(s[m.end():]))
+    return fajta != 'peer' and not s.startswith('<') and bool(ATVETEL.match(s))
 
 
 def keszenletben(atirat, sid):
@@ -146,12 +225,13 @@ def keszenletben(atirat, sid):
     if a.get('atvett'):
         return False
     elso = True
+    cim = kf.session_cim(atirat)
     with open(atirat, encoding='utf-8', errors='replace') as f:
         for sor in f:
             if '"type":"user"' not in sor.replace('": "', '":"') and 'queued_command' not in sor:
                 continue
             try:
-                t = _uzenet_szoveg(json.loads(sor))
+                t, origin = _bejovo(json.loads(sor))
             except (ValueError, AttributeError):
                 continue
             if not t:
@@ -160,9 +240,11 @@ def keszenletben(atirat, sid):
                 if not KESZENLETI_SOR.search(t):
                     return False
                 elso = False
-            elif ATVETEL.search(t):
-                a['atvett'] = True
-                ment(sid, a)
+            elif atvetel_e(t, origin, cim):
+                with zar(sid):
+                    a = allapot(sid)
+                    a['atvett'] = True
+                    ment(sid, a)
                 return False
     return not elso
 
@@ -185,8 +267,45 @@ def atado_ut(ut, cwd, gazda=False):
     return len(reszek) > 1 and reszek[-2] == 'naplok' and 'atado' in nev and nev.endswith('.md')
 
 
-def git_mentes(parancs, cwd, powershell=False):
-    """True, ha a parancs csak a saját ág mentése (`git add|commit|push|status|log|diff`, `cd`), más művelet nélkül."""
+def iro_parancs(parancs):
+    """True, ha a héjparancs git- vagy gh-írás (a készenléti utódnak tiltott)."""
+    p = re.sub(r'[\\`]\r?\n', ' ', str(parancs or ''))
+    if GIT_IRO.search(p):
+        return True
+    for m in GH_API.finditer(p):
+        mod = GH_MODSZER.search(m.group(0))
+        if (mod and mod.group(1).upper() != 'GET') or (not mod and GH_MEZO.search(m.group(0))):
+            return True
+    return False
+
+
+def van_mentendo(wd):
+    """True, ha a munkafa nem tiszta, van fel nem töltött commit, vagy ez nem mérhető; False csak a mérten tiszta, feltöltött munkafára."""
+    for args, ures in ((['status', '--porcelain'], ''), (['rev-list', '--count', 'HEAD', '--not', '--remotes'], '0')):
+        try:
+            r = subprocess.run(['git'] + args, cwd=wd or None, capture_output=True, timeout=10)
+        except (OSError, subprocess.SubprocessError):
+            return True
+        if r.returncode != 0 or r.stdout.decode('utf-8', errors='replace').strip() != ures:
+            return True
+    return False
+
+
+def _nincs_hook(arg):
+    """True, ha a `git commit` rövid kapcsolói között ott a `-n` (--no-verify)."""
+    for x in arg:
+        if x.startswith('-') and not x.startswith('--'):
+            for c in x[1:]:
+                if c == 'n':
+                    return True
+                if c in 'mFCctSu':   # a többi már a kapcsoló értéke
+                    break
+    return False
+
+
+def git_mentes(parancs, cwd, powershell=False, mappak=None):
+    """True, ha a parancs csak a saját ág mentése (`git add|commit|push|status|log|diff`, `cd`), más művelet nélkül. A `mappak`
+    listába a git-hívások munkakönyvtára kerül."""
     if not isinstance(parancs, str):
         return False
     p = parancs.replace('2>&1', ' ')
@@ -222,6 +341,10 @@ def git_mentes(parancs, cwd, powershell=False):
         parancsnev, arg = sz_[i], sz_[i + 1:]
         if any(x.startswith(('--ou', '--ext', '--no-i', '--no-v', '--rec', '--exe')) for x in arg):
             return False
+        if parancsnev == 'commit' and _nincs_hook(arg):
+            return False
+        if mappak is not None:
+            mappak.append(gwd)
         if parancsnev in ('add', 'commit', 'push'):
             ag = push_or.aktualis_ag(gwd)
             if ag and not ag.startswith('claude/'):
@@ -248,13 +371,17 @@ def rovid(sid):
 
 
 def utod_kulcs(cim, prompt):
-    """A készenléti utód kulcsa ('kapitany' | 'gazda:<előd>') vagy None (nem utód; a lépések készenléti gazdája sem az)."""
+    """A készenléti utód kulcsa ('kapitany' | 'gazda:<előd>' | 'terv': a tervlépés készenléti gazdája) vagy None (nem utód)."""
     if not isinstance(prompt, str) or KESZENLET not in prompt or not isinstance(cim, str):
         return None
     if sz.kapitany_e(cim):
         return 'kapitany'
+    if not sz.gazda_e(cim):
+        return None
     m = ELOD.search(cim)
-    return 'gazda:' + rovid(m.group(1)) if m and sz.gazda_e(cim) else None
+    if m:
+        return 'gazda:' + rovid(m.group(1))
+    return 'terv' if TERV_SOR.search(prompt) else None
 
 
 def utod_szoveg(u):
@@ -293,7 +420,8 @@ GAZDA_TEENDO = ('Következő lépés: (1) mentsd a munkát: `git add`, `git comm
                 'átirányítás nélkül; (2) írd meg az átadót (`naplok/<tétel>_atado_<dátum>.md` vagy a jegyzetmappa); (3) `SendMessage` a '
                 'kapitánynak, első szavai: „CSERE KELL (<lépés>)”, benne az átadó útja (VPS-ről a záró üzenet elején); (4) állj meg. Utódot a '
                 'kapitány indít.')
-GAZDA_JEL_UTAN = 'A `CSERE KELL` jelzés elment: a munkafát már az utód írja, neked csak a `SendMessage` maradt.'
+GAZDA_JEL_UTAN = ('A `CSERE KELL` jelzés elment. A mentés (`git add|commit|push`, átadó) csak addig megy, amíg a munkafa nem tiszta vagy van '
+                  'fel nem töltött commit; egyébként a munkafát már az utód írja: `SendMessage`, `wrap_up`, `TaskStop` maradt.')
 
 
 def elutasito(tokenek, sz_, a):
@@ -307,12 +435,16 @@ def elutasito(tokenek, sz_, a):
 def inditas_hiba(be, a, sz_, tokenek, ablak, modell):
     """A készenléti utód indításának szabályai, bármely kontextusnál: hibaszöveg vagy None."""
     cim, prompt = be.get('title'), be.get('prompt')
-    if not isinstance(prompt, str) or KESZENLET not in prompt or not sz_:
+    kartya = a.get('kartyak', {}).get(str(be.get('proposal_id'))) if be.get('proposal_id') else None
+    if kartya and sz_:
+        kulcs = kartya.get('kulcs')
+    elif not isinstance(prompt, str) or KESZENLET not in prompt or not sz_:
         return None
-    kulcs = utod_kulcs(cim, prompt)
+    else:
+        kulcs = utod_kulcs(cim, prompt)
     if sz_ == 'gazda':
         return ('Gazda nem indít készenléti utódot: `SendMessage` a kapitánynak, első szavai „UTÓD KELL (<lépés>)”; ő indítja (%s).' % SZABALY)
-    if not kulcs:
+    if not kulcs or kulcs == 'terv':
         return None
     if kulcs in a['utodok']:
         return ('Már van feljegyzett készenléti utód: %s. Szerepenként egyszerre egy lehet. Ha az az utód már nem él: '
@@ -322,7 +454,7 @@ def inditas_hiba(be, a, sz_, tokenek, ablak, modell):
     if kulcs == 'kapitany' and tokenek and tokenek < kf.ablak_kuszob(ablak, modell)[0]:
         return ('Készenléti kapitány-utód %d ezer tokennél indul, nem előbb (most: %d ezer; %s).'
                 % (kf.ablak_kuszob(ablak, modell)[0] // 1000, tokenek // 1000, SZABALY))
-    if not KESZENLETI_SOR.search(prompt):
+    if not kartya and not KESZENLETI_SOR.search(prompt):
         return ('A készenléti utód promptjában önálló sorként ez áll: „%s” Ez tartja az utódot az átvételig olvasó módban (%s).'
                 % (KESZENLETI_MONDAT, SZABALY))
     return None
@@ -332,13 +464,24 @@ def engedett(eszkoz, be, sz_, a, cwd):
     """True, ha a határ fölött ez a hívás még szabad."""
     if eszkoz == 'ToolSearch':
         return True
+    if eszkoz in LEVALASZTOK:
+        return True
     if a.get('jel'):
+        if eszkoz in JEL_UTAN:
+            return True
+        if sz_ == 'gazda' and eszkoz not in UZENOK:
+            mappak = []
+            if eszkoz in FAJLOSOK and atado_ut(be.get('file_path'), cwd, True):
+                return van_mentendo(cwd)
+            if eszkoz in HEJAK and git_mentes(be.get('command'), cwd, eszkoz == 'PowerShell', mappak):
+                return any(van_mentendo(m) for m in mappak)
+            return False
         if eszkoz not in UZENOK:
             return False
         u = a['utodok'].get('kapitany')
         if sz_ != 'kapitany' or not u:
             return True
-        return cimzett_e(be, u) or u['id'] in str(be.get('message'))
+        return cimzett_e(be, u, a) or u['id'] in str(be.get('message'))
     if eszkoz in MINDIG or eszkoz in UZENOK:
         return True
     if eszkoz in FAJLOSOK:
@@ -352,9 +495,14 @@ def engedett(eszkoz, be, sz_, a, cwd):
     return False
 
 
-def cimzett_e(be, u):
+def cimzett_e(be, u, a):
+    """A címzett a feljegyzett utód: azonosító, név vagy a pontos, a feljegyzett utódok között egyértelmű cím."""
     cel = str(be.get('to') or be.get('session_id') or '').strip()
-    return bool(cel) and (cel == u.get('id') or (bool(u.get('nev')) and cel.split(' [', 1)[0] == u['nev']))
+    if not cel:
+        return False
+    if cel == u.get('id') or (u.get('nev') and cel.split(' [', 1)[0] == u['nev']):
+        return True
+    return cel == u.get('cim') and sum(x.get('cim') == cel for x in a['utodok'].values()) == 1
 
 
 def pre(b):
@@ -364,10 +512,10 @@ def pre(b):
     if not isinstance(be, dict) or not atirat or not sid or not eszkoz:
         return None
     if eszkoz in IROK + HEJAK + (INDITAS,) and keszenletben(atirat, sid):
-        if eszkoz not in HEJAK or GIT_IRO.search(str(be.get('command') or '')):
+        if eszkoz not in HEJAK or iro_parancs(be.get('command')):
             return ('Készenléti utód vagy: az átvételig csak olvasol, nem írsz fájlt, nem commitolsz, nem indítasz. A jel az „ÁTVÉTEL” kezdetű '
                     'üzenet (a szerkesztőtől: „vedd át”) (%s).' % SZABALY)
-    tokenek, modell = kf.utolso_adatok(atirat)
+    tokenek, modell = kf.utolso_adatok(atirat, True)
     jegyzes = utod_parancs(eszkoz, be, cwd)
     hatar = kemeny_kuszob()
     if not jegyzes and eszkoz != INDITAS and (not tokenek or tokenek < hatar):
@@ -375,6 +523,11 @@ def pre(b):
     sz_ = szerep(atirat)
     if not sz_:
         return None
+    with zar(sid):
+        return _pre_allapottal(eszkoz, be, sid, cwd, sz_, tokenek, modell, jegyzes, hatar)
+
+
+def _pre_allapottal(eszkoz, be, sid, cwd, sz_, tokenek, modell, jegyzes, hatar):
     a = allapot(sid)
     if jegyzes:
         kulcs, uid = jegyzes
@@ -411,17 +564,30 @@ def post(b):
         return
     v = b.get('tool_response')
     v = v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)
+    with zar(sid):
+        _post_allapottal(b, eszkoz, be, sid, v)
+
+
+def _post_allapottal(b, eszkoz, be, sid, v):
     a = allapot(sid)
     if eszkoz == INDITAS:
         m = INDULT.search(v)
+        kartya = a.get('kartyak', {}).get(str(be.get('proposal_id'))) if be.get('proposal_id') else None
         if not m:
+            k, kulcs = KARTYA.search(v), utod_kulcs(be.get('title'), be.get('prompt'))
+            if not (k and kulcs):
+                return
+            a.setdefault('kartyak', {})[k.group(1)] = {'kulcs': kulcs, 'cim': be.get('title')}
+            ment(sid, a)
             return
         c = VALASZ_CIM.search(v)
-        cim = be.get('title') or (c.group(1) if c else None)
+        cim = be.get('title') or (c.group(1) if c else None) or (kartya or {}).get('cim')
         prompt = be.get('prompt') or (a.get('prompt') if cim and cim == a.get('prompt_cim') else None)
-        kulcs = utod_kulcs(cim, prompt)
+        kulcs = kartya['kulcs'] if kartya else utod_kulcs(cim, prompt)
         if not kulcs:
             return
+        if kulcs == 'terv':
+            kulcs = 'terv:' + m.group(1)
         a['utodok'][kulcs] = {'id': m.group(1), 'nev': m.group(2), 'cim': cim, 'ido': int(time.time())}
         if kulcs == 'kapitany':
             a.pop('jel', None)
@@ -430,7 +596,7 @@ def post(b):
         u = a['utodok'].get('kapitany')
         if not re.search(r'"success\\*":\s*true|Message (?:delivered|queued)', v):
             return
-        if not (u and JEL_KAPITANY.match(szoveg) and cimzett_e(be, u)) and not (
+        if not (u and JEL_KAPITANY.match(szoveg) and cimzett_e(be, u, a)) and not (
                 JEL_GAZDA.match(szoveg) and szerep(b['transcript_path']) == 'gazda'):
             return
         a['jel'] = int(time.time())
@@ -441,6 +607,8 @@ def post(b):
             return
         for k in kulcsok:
             del a['utodok'][k]
+        if 'kapitany' in kulcsok:
+            a.pop('jel', None)   # az átadás címzettje megszűnt: új utód indítható
     else:
         return
     ment(sid, a)
@@ -451,7 +619,7 @@ def prompt_jelzes(b):
     atirat, sid = b.get('transcript_path'), b.get('session_id')
     if not atirat or not sid:
         return None
-    tokenek, modell = kf.utolso_adatok(atirat)
+    tokenek, modell = kf.utolso_adatok(atirat, True)
     if not tokenek or tokenek < kf.ablak_kuszob(kf.ablak_meret(modell, b.get('cwd'))[0], modell)[0] or szerep(atirat) != 'kapitany':
         return None
     a = allapot(sid)
@@ -488,7 +656,7 @@ def feldolgoz(nyers):
 
 def main(argv):
     if len(argv) >= 3 and argv[1] == '--proba':
-        t, modell = kf.utolso_adatok(argv[2])
+        t, modell = kf.utolso_adatok(argv[2], True)
         b = {'hook_event_name': 'PreToolUse', 'tool_name': argv[3] if len(argv) > 3 else 'Bash', 'tool_input': {'command': 'ls'},
              'transcript_path': argv[2], 'session_id': 'proba-%d' % os.getpid(), 'cwd': os.getcwd()}
         print('kapcsoló él: %s; kontextus: %s; modell: %s; szerep: %s; készenlétben: %s; határ: %d; %s: %s'
