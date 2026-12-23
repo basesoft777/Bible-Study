@@ -92,7 +92,9 @@ def main():
     egyenlo('ketes_nincs_alak', [r['sorkulcs'] for r in at.values()
                                  if r['teendo'] in ('nincs_link', 'nyitott') and r['cikk_alak'] != r['thayer_szam']], [])
     modell = O.MODELL[0]
+    itel = O.itelet_tabla()                                  # két egyező ítélet az egyetlen jelöltet is felülírhatja
     egyenlo('ketes_nincs_egyetlen_jelolt', [k for k in at if at[k]['teendo'] == 'nincs_link'
+                                            and itel.get(tuple(k.split(':')), {}).get('vegso') != 'nincs_link'
                                             and O.egy_jelolt(O.EXTRA[tuple(k.split(':'))])], [])
     egyenlo('modell_van', modell is not None, True)
     egyenlo('par_elso', at['G2309:189']['cikk_alak'], 'Zsolt 40:7 (Septuaginta-számozás: 39:7)')
@@ -105,11 +107,19 @@ def main():
             [('valtozatlan', 'Dán 4:23'), ('atvaltas', 'Jób 41:3'), ('valtozatlan', 'Sof 1:18'), ('atvaltas', 'Jer 25:15'),
              ('atvaltas', 'Jer 25:15'), ('atvaltas', 'Jer 27:9')])
     egyenlo('gyenge_szabaly_magaban', [k for k, r in at.items() if r['alap'].startswith(O.NEM_BIZONYITEK)], [])
-    itel = O.itelet_tabla()
     egyenlo('nyitott_sorok', {k for k, r in at.items() if r['teendo'] == 'nyitott'},
             {':'.join(k) for k, i in itel.items() if i['vegso'] == 'nyitott'})
     egyenlo('nyitott_allapot', [k for k, r in at.items() if (r['teendo'] == 'nyitott') == r['allapot'].startswith('irhato')], [])
     egyenlo('itelet_ervenyesul', [':'.join(k) for k, i in itel.items() if i['vegso_vers'] and at[':'.join(k)]['uj'] != i['vegso_vers']], [])
+    # második vak kör: a szóegyezéses zsoltársorok mind olvasva; két egyező vak ítélet dönt, különben a sor nyitott
+    egyenlo('szoegyezes_magaban', [k for k, r in at.items() if r['alap'] == 'szo_az_lxx_versben' and r['teendo'] == 'atvaltas'], [])
+    egyenlo('masodik_olvaso', [(at[k]['teendo'], at[k]['uj'], at[k]['alap']) for k in ('G4172:21', 'G2535:1', 'G5547:16')],
+            [('atvaltas', 'Zsolt 48:3', 'ket_itelet(vak+vak2)'), ('valtozatlan', 'Zsolt 104:24', 'ket_itelet(vak+vak2)'),
+             ('nincs_link', '', 'ket_itelet(vak+vak2)')])
+    egyenlo('masodik_olvaso_elter', [at[k]['teendo'] for k in ('G0214:2', 'G2288:80', 'G3053:5')], ['nyitott'] * 3)
+    # a kiírás A mintája: a Septuaginta-felirat csak ott áll, ahol a szám nem közös a héberrel és az angollal
+    egyenlo('a_thayernel', (at['G0026:2']['cikk_alak'], at['G5555:3']['cikk_alak']),
+            ('Préd 9:3 (a Thayernél: 9:1)', '2Móz 39:13 (Septuaginta-számozás: 36:20)'))
     for h in hibak:
         print('HIBA', h)
     print('teszt_osz_szamozas: %s' % ('%d hiba' % len(hibak) if hibak else 'rendben'))

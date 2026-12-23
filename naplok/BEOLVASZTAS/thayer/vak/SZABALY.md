@@ -16,3 +16,20 @@ A Thayer egy ószövetségi hivatkozása áll ⟦…⟧ között. Az olvasóban 
 - Ha a Károli a verset kettéosztja vagy összevonja, az a vers a jó, amelyben az idézett kifejezés áll.
 Oszlopok: sorszam | itelet (`marad`: a mai szám Károli-verse a jó; `atvaltas`: másik Károli-vers a jó; `nincs_link`: a hivatkozás hibás, vagy nincs megfelelő Károli-vers; `nem_eldontheto`) | karoli_vers (`marad` és `atvaltas` esetén, pl. „Jer 1:2”; különben üres) | biztossag (biztos / valoszinu) | tanu (melyik szó, melyik LXX-, MT- vagy Károli-helyen) | indok (max 20 szó, a vers tartalmával).
 ## Záró válasz: legfeljebb 12 sor: darabszámok, a gyanús minták, korlátok.
+## D) Versszám, második kör (versszam2_feladat_<n>.txt → versszam2_valasz_<n>.tsv)
+Az olvasó csak ezt a szakaszt és a saját feladatlapját kapta meg, a munkafán kívüli mappában; a kulcs helyét nem.
+
+A `feladat.txt` minden sora egy görög–angol szótár (Thayer) szócikkéből vett részlet, angolul és magyar fordításban. A szócikk egy ószövetségi versre hivatkozik; a hivatkozás helyén `⟦???⟧` áll, a száma le van takarva (ahol máshol is feltűnne, ott `[szám]` áll). Alatta betűvel jelölt versek: a Károli-fordítás szövege, `|` után a Septuaginta görög szövege, néhol `|` után a héber szöveg is.
+
+**Kérdés:** melyik betűvel jelölt verset idézi a szótár a `⟦???⟧` helyen?
+
+- A mondat tartalma dönt: milyen jelentésről, milyen szerkezetről, melyik héber szó fordításáról beszél a szócikk, melyik kifejezést idézi, milyen alany vagy tárgy mellett. Ha egy újszövetségi hely idéz belőle, annak tartalma is tanú.
+- Hogy a címszó áll-e a versben, fontos tanú, de nem elég: a jelentésnek és a szerkezetnek is illenie kell. Több versben is állhat a szó; akkor az a jó, amelyikre a mondat illik.
+- A szótár hivatkozásában lehet hiba. Ha egyik vers sem illik: `egyik_sem`. Ha kettő vagy több egyformán illik, vagy a szövegből nem dönthető el: `nem_eldontheto`. Ne tippelj; ezek teljes értékű válaszok.
+- A versek sorrendje véletlen, a betű nem jelent semmit. A részletben álló többi igehely segíthet a mondat megértésében; a hiányzó számot ne próbáld belőlük kikövetkeztetni.
+- Magad olvass és ítélj, soronként; szkripttel ne dönts (szókereséssel sem). Szkript csak a válaszfájl kiírására és a sorok megszámolására jó.
+- Csak ezt az előírást és a neked megnevezett `feladat.txt`-t nyithatod meg. Más fájlt, mappát, repót, webet ne nyiss meg, ne listázz, ne keress. Alágenst nem indítasz, gittel nem dolgozol. Ez az előírás elsőbbséget élvez a projekt általános olvasási útmutatójával szemben.
+
+**Válaszfájl** (`valasz.tsv` a feladat mellett; UTF-8, tabulált, LF): első sor `# modell=<a tényleges modellneved>`, második sor `sorszam	itelet	biztossag	indok`, utána minden feladatsorra pontosan egy sor. `itelet`: a betű, vagy `egyik_sem`, vagy `nem_eldontheto`. `biztossag`: `biztos`, `valoszinu` vagy `nem_eldontheto` (az utóbbi csak a `nem_eldontheto` ítélethez). `indok`: legfeljebb 15 szó magyarul, a vers szövegéből; tabulátor nélkül. Részletekben mentsd (kb. 40 soronként), hogy ne vesszen el.
+
+**Zárójelentés:** legfeljebb 5 sor: hány sor készült el, hány `egyik_sem` és `nem_eldontheto`, megnyitottál-e a kettőn kívül más fájlt, a tényleges modellneved.

@@ -836,10 +836,12 @@ def itelettel(M, extra, res, stat):
         r.update(sor=True, itelet=i['vegso'], uj=i['vegso_vers'], oszt='biztos' if i['vegso_vers'] else 'ketes')
         stat['itelet|' + i['vegso']] += 1
         if i['vegso'] == 'nyitott':
-            r['alap'] = 'eltérő_ítélet(%s:%s | vak:%s)' % (
-                i['elso_olvaso'], i['elso_vers'] or i['elso_itelet'], i['vak_vers'] or i['vak_itelet'])
+            r['alap'] = 'eltérő_ítélet(%s:%s | vak:%s%s)' % (
+                i['elso_olvaso'], i['elso_vers'] or i['elso_itelet'], i['vak_vers'] or i['vak_itelet'],
+                ' | vak2:' + (i['vak2_vers'] or i['vak2_itelet']) if i['vak2_itelet'] else '')
             continue
-        r['alap'] = 'ket_itelet(%s+vak)%s' % (i['elso_olvaso'], '; ' + gepi if i['elso_olvaso'] == 'gep' else '')
+        r['alap'] = 'ket_itelet(vak+vak2)' if i['vak2_itelet'] else 'ket_itelet(%s+vak)%s' % (
+            i['elso_olvaso'], '; ' + gepi if i['elso_olvaso'] == 'gep' else '')
         if i['vegso_vers']:
             kh = kv3(i['vegso_vers'])
             rend = [s for s in REND if s in x['J'] and kh in x['J'][s][0]]
@@ -858,11 +860,19 @@ def egy_jelolt(x):
     return u if len(u) == 1 else None
 
 
+def harom_azonos(M, kh, n):
+    """A vers héber, görög és angol száma egyaránt `n`: csak a Károlié más."""
+    z = M.szamok(kh)
+    return all(z[s] and n in z[s] for s in ('heber', 'lxx', 'angol'))
+
+
 def cikk_alak(M, x, kh, rend):
     """A biztos hely cikkbeli alakja: Károli-szám, mellette zárójelben a Thayer eltérő száma a rendje nevével."""
     n, alak, r = x['n'], k_szoveg(kh), rend.split('=')
     if kh[0] != x['kb'] or kh[1:] != n and r == ['egyik_sem']:     # a Thayer száma egyik ismert számozásban sem ez a vers
         return '%s (a Thayernél: %s)' % (alak, szam(n) if kh[0] == x['kb'] else k_szoveg((x['konyv'],) + n))
+    if kh[1:] != n and harom_azonos(M, kh, n):      # a szám nem csak a Septuagintáé (szerkesztői döntés)
+        return '%s (a Thayernél: %s)' % (alak, szam(n))
     if kh[1:] != n:
         nev = 'Septuaginta' if 'lxx' in r else 'héber' if 'heber' in r else 'angol' if 'angol' in r else None
         assert nev, (x['kb'], n, kh, rend)
