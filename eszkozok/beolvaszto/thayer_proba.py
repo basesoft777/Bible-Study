@@ -196,9 +196,12 @@ def _alaki_e(t, p, regi, uj):
     return None
 
 
-def alaki_meres(gyoker=B.GYOKER):
+REGI_SZABALYOK = ('nevalak', 'idezojel', 'zarojel_szokoz')      # a lapgen szabályaiból átvett három
+
+
+def alaki_meres(gyoker=B.GYOKER, szabalyok=REGI_SZABALYOK):
     """A csereszám megoszlása alaki szabályokra és tartalmi okokra; és ami a valódi kapun, a tartalmi sorok NÉLKÜL, a mai
-    adatra ma bemenne. -> (sorok Counter, kapu Counter). Nem ír."""
+    adatra ma bemenne; ez utóbbi csak a megadott `szabalyok`-ra. -> (sorok Counter, kapu Counter). Nem ír."""
     szotar_javitas, tn = _lapgen(gyoker)
     _jav, b78 = _b78(gyoker, szotar_javitas)
     tablak = B.Tablak(gyoker)
@@ -233,7 +236,7 @@ def alaki_meres(gyoker=B.GYOKER):
         sorok['tartalmi: héber szórend'] += len(tn.heber_sorrend_szerkesztesek(utana))
         # (b) csak az alaki szabályok, a mai adaton
         t = nyers
-        for nev in A.SZABALYOK:
+        for nev in szabalyok:
             while True:
                 szerk = A.szerkesztesek(nev, t)
                 if not szerk:
@@ -276,6 +279,7 @@ def main(argv=None):
     try:
         m, okok = meres(os.path.abspath(a.gyoker))
         sorok, kapu = alaki_meres(os.path.abspath(a.gyoker))
+        _s, et = alaki_meres(os.path.abspath(a.gyoker), ('et_torles',))
     except B.Hiba as e:
         print('HIBA: %s' % e, file=sys.stderr)
         return 2
@@ -300,11 +304,15 @@ def main(argv=None):
     print('  összesen: %d' % sum(sorok.values()))
     print('csak az alaki szabályok, a valódi kapun, a mai adaton: %d csere, bement %d, elutasítva %d, %d szakasz (%s)'
           % (kapu['javasolt'], kapu['bement'], kapu['elutasitva'], kapu['szakasz'],
-             ', '.join('%s %d' % (x, kapu['szabaly:' + x]) for x in A.SZABALYOK)))
+             ', '.join('%s %d' % (x, kapu['szabaly:' + x]) for x in REGI_SZABALYOK)))
     print('  visszajátszás egyezik: %s; mind visszavonva az eredeti: %s; utána nem illeszkedő B78-sor: %d; '
           'megváltozó olvasói glossza: %d'
           % ('igen' if kapu['visszajatszas_egyezik'] else 'NEM', 'igen' if kapu['visszavonas_eredeti'] else 'NEM',
              kapu['b78_nem_illik_utana'], kapu['glossza_valtozna']))
+    print('csak az et_torles szabály, ugyanígy: %d csere, bement %d, elutasítva %d, %d szakasz; utána nem illeszkedő '
+          'B78-sor: %d; megváltozó olvasói glossza: %d'
+          % (et['javasolt'], et['bement'], et['elutasitva'], et['szakasz'], et['b78_nem_illik_utana'],
+             et['glossza_valtozna']))
     return 0
 
 
