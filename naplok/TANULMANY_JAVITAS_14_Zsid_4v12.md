@@ -41,7 +41,7 @@ A Ján 1:1, 14 kereszthivatkozása változatlan: a „megtestesült valóság”
 ## Ellenőrzés
 
 - A tanítói lista neveire, az „Alkalmazás és tanítványság”-ra és a „képviselő nem azonosítva”-ra futtatott keresés a verziósorokon kívül 0 találat.
-- A `DT-F75t` helyőrzőt a menet nem használta: a javítás alakját a brief adja.
+- Új döntés nem született, ezért döntésfájl sincs: a javítás alakját a brief adja (B. 6. pont).
 
 ## Látott, nem javított (a hatókörön kívül)
 
