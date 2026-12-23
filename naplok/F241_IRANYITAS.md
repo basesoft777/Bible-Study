@@ -800,3 +800,9 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Indok:** a D76 a szótár szövegéről szól; a javítótábla kiürítése a KI23.7 és a KI26.1 mércéje, addig a lap nem eshet vissza.
 - **Mellette:** a H6285 5. szakasza most javul, mert a saját láncunk rontotta el; a másik 24 fordított héber hely név szerint a KI23.5-höz.
 - **Érinti:** KI23.9, KI23.5, KI23.7, KI26.1, D76, D79.
+
+### D91 — a Thayer eltérő versszámának felirata (a szerkesztő, 2026-12-23)
+- **Döntés** (szó szerint: „Mehet”, erre: „Jó így az 50 helyen a »Préd 9:3 (a Thayernél: 9:1)« forma, vagy más szöveget szeretnél?”).
+- **Hatása:** ahol a Thayer száma a héber, a görög és az angol szövegben ugyanaz, a felirat „a Thayernél”, nem „Septuaginta-számozás”; a többi helyen a D84 3. pontja változatlan.
+- **Mellette, kapitányi döntés:** ahol a Thayer a Károlival egyező számot maga is kiírja (26 hely), az egyszer áll, nem kétszer.
+- **Érinti:** KI23.4 (#1468), D84 3. pontja.
