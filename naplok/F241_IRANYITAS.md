@@ -694,3 +694,8 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
   - **negatív:** a határ megrajzolása: ugyanaz a magyar szó áll, de más lexéma van mögötte, ezért a vers kint marad. A másik lexéma megnevezése a funkció része, ezért pontosnak kell lennie.
 - **A KI22.18 terméke:** sorlista a két céllal; a megnevezett lexéma ellenőrzése csak a Károli-háló soraiban; javasolt helyes lexéma, bizonytalannál lexéma nélküli mondat; mondatminta a szerkesztő jóváhagyására, a beírás a KI16.7-é.
 - **Érinti:** KI22.18, KI16.7. A K-INDOK négy ismert sora (`adat/jeloltek.tsv` 660, 661, 693, 927) változatlanul a KI16.7 dolga.
+
+### D74 — közös besoroló a Károli-réteghez (a szerkesztő, 2026-12-23)
+- **Döntés** (szó szerint: „De ez minden cikkirásban fix layer”; a kérdésre: „Készüljön közös, minden cikkre érvényes eszköz a Károli-réteg besorolására?”; a válasz: „Igen, készüljön”).
+- **Lelet:** a keresés közös (`eszkozok/teljesseg_meres.py`, DT548), a lexéma-besorolás viszont cikkenként eseti szkript (`F123_ALVIL2_karoli_osztaly.py`, `F123_HAMART2_u1_blokkok.py`, `F239_U1_02_osztaly.py`: angol glossza-minta; `F123_ANTROP2_osztaly.py`: a vers Strongjai); a Károli–Strong párosítást egyik glossza-mintás szkript sem használja.
+- **Task:** KU21.2 (a KU21 alatt, mert minden cikkre érvényes kapu); a KU5 és a KU20 előtt kész kell legyen, kiadást nem tart vissza.
