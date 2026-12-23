@@ -1062,7 +1062,7 @@ class F185BetuJavitas(unittest.TestCase):
     def test_h0127_blokk_a_javitott_alakokkal(self):
         for mid in ('HAMART-001', 'ANTROP-001'):
             szov = self._blokk(mid)
-            self.assertIn('(מִן־הָא ׳עָפָר)', szov)        # a HAMART-001 1606. sorának esete (rés/dálet)
+            self.assertIn('(עָפָר מִן־הָא׳)', szov)        # HAMART-001 1606. sor; F241-KI23.9: Sefaria „(עָפָר מִן־הָא׳)” és 1Móz 2:7
             self.assertNotIn('עָפָד', szov)
             self.assertIn('vö. még פְּנֵי הָא׳', szov)       # a 1616. sor esete (pe/mem)
             self.assertNotIn('מְּנֵי', szov)
