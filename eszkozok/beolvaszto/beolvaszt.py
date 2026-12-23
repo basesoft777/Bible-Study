@@ -1926,7 +1926,7 @@ class Rogzitett:
         self.gyoker, self.alap = gyoker, alap
         self.engedelyek, self.engedely_hiba = engedely
         self._ellenorzott, self._allapotok, self._cellasorok = None, {}, None
-        self._versek = None
+        self._versek, self._strongok = None, None
         self.uj_oszlopok, self.fejsorok = {}, tuple(x for x in fej.get('fejsor', '').split(',') if x)
         for x in fej.get('uj_oszlop', '').split(','):
             if x:
@@ -1966,7 +1966,7 @@ class Rogzitett:
         if ATEMELT.bdb_idezetben(nyers, pozik[n - 1], e['regi'], e['uj']):
             return None, '[BDB: …] idézeten belül engedély nem adható'
         baj = ATEMELT.engedely_baj(e, kulcs_bont(e['kulcs']).get('strong'), tanu_bont(e['bizonyitek']), jegyzek.idezet_megvan,
-                                   self.karoli_szamok)
+                                   self.karoli_szamok, lambda k, m, s: s in self.vers_strongjai(jegyzek, k, m))
         return pozik[n - 1], baj
 
     def karoli_szamok(self, konyv, szam):
@@ -1982,6 +1982,17 @@ class Rogzitett:
                 if hely:
                     self._versek[hely[0], d.get('igehely_mt') or hely[1]].add(hely[1])
         return self._versek.get((konyv, szam), set())
+
+    def vers_strongjai(self, jegyzek, konyv, szam):
+        """A Károli-számú vers Strong-számai a `TAHOT` tanú fájljából."""
+        if self._strongok is None:
+            index, fejek = jegyzek._tsv_index('TAHOT')
+            self._strongok = collections.defaultdict(set)
+            for hely, sorok in index.items():
+                h = ATEMELT.vers_bont(hely)
+                for ut, s in sorok if h else ():
+                    self._strongok[h].add(s.rstrip('\r').split('\t')[fejek[ut].index('Strong-szám')])
+        return self._strongok.get((konyv, szam), set())
 
     def _nyers(self, sor):
         t = Tablak(self.gyoker, git_olvaso(self.gyoker, self.alap)).tabla(sor['tabla'])

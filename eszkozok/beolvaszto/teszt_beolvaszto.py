@@ -3699,6 +3699,8 @@ def test_za13_belso_fejek_visszavonas_utan():
 # Az engedélylista (F241-KI23.9): név szerint engedett törlések
 # ---------------------------------------------------------------------------
 SEF_EN = ('see also here', 'Psalm \u03c8 34:1 and Isa 5:6', 'see \u062f\u0645 also', 'see […] also',
+          '2 Ch 14:7; 17:17; 23:9; 26:14; 32:5', '\u03c8 19:5; 77:19 = 97:4, 90:2; 96:13', '2 Ch 14:7\u00d72, 17:17',
+          '2 Ch 14:7 and 17:17', '2 Ch 14:7 (17:17)', '2 Ch 14:7; \u05d0; 17:17', '2 Ch 14:7; Isa 1:1; 17:17',
           'Psa 96:13 and Psa 107:12; Josh 8:33; Hos 5:1; Ezra 9:1; 2Chr 5:13; Cant 4:6; Joel 4:2; Joel 3:1; Psa 96:99')
 # (Károli- = TAHOT-hely, MT-szám; üres: azonos)
 VERSEK = (('Zsolt 96:13', ''), ('Zsolt 107:12', ''), ('Józs 8:33', ''), ('Hós 5:1', ''), ('Ezsd 9:1', ''), ('2Krón 5:13', ''),
@@ -3719,29 +3721,32 @@ def _engedely_ir(g, cellak, lista, fejlec='# Engedélylista'):
 
 
 @contextlib.contextmanager
-def _eng_repo(cella, sorok, lista, strong='H0001', fejlec='# Engedélylista', magyar=False):
+def _eng_repo(cella, sorok, lista, strong='H0001', fejlec='# Engedélylista', magyar=False, sorszam='9', entry='H1',
+              versben=(), versek=()):
     "Tesztrepó a 9. szakaszban `cella` nyers szöveggel, a `sorok` naplójával és a `lista` engedélyeivel."
-    k = 'strong=%s|sorszam=9' % strong
+    k = 'strong=%s|sorszam=%s' % (strong, sorszam)
     hely = dict(kulcs=k)
     if magyar:
-        hely = dict(kulcs=_hu_k(9).replace('H0001', strong), tabla=B.FORDITASOK, mezo='forditas_hu')
+        hely = dict(kulcs='szotar=BDB|strong=%s|entry_id=%s|jelentes_szam=sz%s|mezo=forditas_hu' % (strong, entry, sorszam),
+                    tabla=B.FORDITASOK, mezo='forditas_hu')
         k = hely['kulcs']
     sorok = [dict(r, **hely) for r in sorok]
     lista = None if lista is None else [dict(e, **hely) for e in lista]
     with ideiglenes_repo() as g:
         _at_alap(g)
         t = olvas(g, M.SZAKASZOK).decode('utf-8').split('\n')[:-1]
-        _ir(g, M.SZAKASZOK, t + [_sor(strong, '9', '', 'angol' if magyar else cella, '')])
+        _ir(g, M.SZAKASZOK, t + [_sor(strong, sorszam, '', 'angol' if magyar else cella, '')])
         if magyar:
             f = olvas(g, B.FORDITASOK).decode('utf-8').split('\n')[:-1]
-            _ir(g, B.FORDITASOK, f + [_ford('BDB', strong, 'H1', 'sz9', _h('', 'angol'), cella)])
+            _ir(g, B.FORDITASOK, f + [_ford('BDB', strong, entry, 'sz' + sorszam, _h('', 'angol'), cella)])
         _ir(g, 'sefaria/a.json', [json.dumps([{'parent_lexicon': 'BDB Dictionary', 'headword': 'x', 'content': {'senses': [
             {'definition': x} for x in SEF_EN]}}], ensure_ascii=False)])
         t = olvas(g, 'konkordancia/TAHOT_kivonat.tsv').decode('utf-8').rstrip('\n').split('\n')
         _ir(g, 'konkordancia/TAHOT_kivonat.tsv', t + [_sor(*[v, 'H7225', BRESIT] + ['x'] * (len(t[0].split('\t')) - 3))
-                                                      for v, _mt in VERSEK])
+                                                      for v, _mt in VERSEK]
+            + [_sor(*[v, st, BRESIT] + ['x'] * (len(t[0].split('\t')) - 3)) for v, st in versben])
         _ir(g, M.VERSTABLA, [_sor('igehely_karoli', 'igehely_kjv', 'igehely_mt')]
-            + [_sor(v, '', mt) for v, mt in VERSEK])
+            + [_sor(v, '', mt) for v, mt in VERSEK + tuple((v, '') for v in versek)])
         commit(g)
         ut = _at_naplo(g, sorok)
         if lista is not None:
@@ -3962,6 +3967,74 @@ def test_zb7_konyvcsere():
     ki = _eng(cella, [_at_sor(regi, '%s %s Psa 96:13 and 5:7' % (SZO1, SZO2), 'heber_sorrend', 'ATEMELT::szorend')], [e], 1,
               BUKIK, 'szám')
     assert HASZNALATLAN not in ki, ki
+
+
+EGY_CELLAK = {
+    'strong=H3781|sorszam=2':
+        '\u05db\u05b7\u05e9\u05b4\u05bc\u05c1\u05d9\u05dc noun [masculine] axe (according to Vrss and context; Late Hebrew id.; \u1d517 Jer 46:22; probably from felling; Aramaic loan-word according to Fr\xe4^74; but word not commonin Aramaic) \u2014 \u05f3\u05d1\u05b0\u05bc\u05db \u05d9\u05b7\u05d4\u05b2\u05dc\u05b9\u05de\u05d5\u05bc\u05df \u05d5\u05b0\u05db\u05b7\u05d9\u05dc\u05b7\u05de\u05bc\u05d5\u05ba\u05ea Paslm Jer 74:6.',
+    'strong=H4709|sorszam=2':
+        '\u05de\u05b4\u05e6\u05b0\u05de\u05b8\u05bc\u05d4 proper name, of a location (properly outlook-point or +?; with article (exceptHos Josh 5:1)); \u2014',
+    'strong=H6981|sorszam=3':
+        'Chron Judg 9:19; Judg 26:1; (\u05e7\u05b9\u05e8\u05b5\u05d0);',
+    'szotar=BDB|strong=H3781|entry_id=H3781|jelentes_szam=sz2|mezo=forditas_hu':
+        '\u05db\u05b7\u05e9\u05b4\u05bc\u05c1\u05d9\u05dc [h\xedmnem\u0171] f\u0151n\xe9v fejsze (Vrss \xe9s a sz\xf6veg\xf6sszef\xfcgg\xe9s szerint; k\xe9s\u0151i h\xe9ber ua.; \u1d517 Jer 46:22; val\xf3sz\xedn\u0171leg a led\xf6nt\xe9sb\u0151l; ar\xe1mi j\xf6vev\xe9nysz\xf3 Fr\xe4^74 szerint, de a sz\xf3 nem gyakori az ar\xe1miban) \u2014 \u05f3\u05d1\u05b0\u05bc\u05db \u05d9\u05b7\u05d4\u05b2\u05dc\u05b9\u05de\u05d5\u05bc\u05df \u05d5\u05b0\u05db\u05b7\u05d9\u05dc\u05b7\u05de\u05bc\u05d5\u05ba\u05ea Paslm Zsolt 74:6.',
+}
+EGY_VERSEK = ('Zsolt 74:6', '1Krón 9:19', 'Józs 5:1', 'Bír 9:19', 'Jer 74:6')
+
+
+def _egy(kulcs, regi, uj, hely, versben=None, cella=None, strong=None, **e_uj):
+    "(args, kw) egy egytanús listahelyhez: a valódi nyers cella, a saját kulcsán, `TAHOT`-tanúval."
+    d = B.kulcs_bont(kulcs)
+    magyar = 'szotar' in d
+    strong = strong or d['strong']
+    e = dict(_e(regi, uj, 'konyvcsere', _tah(hely)), **e_uj)
+    return ((cella or EGY_CELLAK[kulcs], [_at_sor(regi, uj, 'hivatkozas', 'ATEMELT::hivatkozas')], [e]),
+            dict(strong=strong, magyar=magyar, sorszam=(d.get('sorszam') or d['jelentes_szam'][2:]),
+                 entry=d.get('entry_id', 'H1'), versben=((hely, strong),) if versben is None else versben, versek=EGY_VERSEK))
+
+
+CELVERS = {'Psa 74:6': 'Zsolt 74:6', 'Zsolt 74:6': 'Zsolt 74:6', '(except Hos 5:1': 'Hós 5:1', '1Chr 9:19': '1Krón 9:19'}
+
+
+def test_zb8_egytanus_helyek():
+    "A zárt listás helyen a TAHOT egyedül elég; más helyen, hash-sel, alakkal, Strong híján vagy két jelölt verssel nem."
+    assert len(M.EGYTANUS) == 4
+    nincs = 'egyedül a `TAHOT` csak a zárt listán'
+    for _tabla, kulcs, hash_, regi, uj in sorted(M.EGYTANUS):
+        assert B.cella_hash(EGY_CELLAK[kulcs]) == hash_, kulcs
+        args, kw = _egy(kulcs, regi, uj, CELVERS[uj])
+        _eng(*args, 0, 'tanúkapun bukott: 0', **kw)
+    _tabla, kulcs, _hash, regi, uj = next(x for x in sorted(M.EGYTANUS) if 'H6981' in x[1])
+    cella = EGY_CELLAK[kulcs]
+
+    def bukik(resz, k=kulcs, r=regi, u=uj, **kw_uj):
+        args, kw = _egy(k, r, u, CELVERS.get(u, '1Krón 9:19'), **kw_uj)
+        _eng(*args, 1, BUKIK, resz, HASZNALATLAN, **kw)
+    bukik(nincs, k='strong=H6981|sorszam=4', cella=cella)               # negyedik hely ugyanilyen indokkal
+    bukik(nincs, cella=cella + ' x')                                    # eltérő cella_hash
+    bukik(nincs, r=regi + ';', u=uj + ';')                              # más régi/új alak
+    bukik(nincs, u='2Chr 9:19')
+    bukik('az egytanús helyen a szócikk Strong-száma (H6981) nem áll a célversben', versben=(('1Krón 9:19', 'H7225'),))
+    bukik('a nyersben álló másik könyv versében', versben=(('1Krón 9:19', 'H6981'), ('Bír 9:19', 'H6981')))
+
+
+OROKOLT = 'öröklött könyvnévnél a szócikk Strong-száma (H0001) nem áll a célversben'
+
+
+def test_zb9_orokolt_konyvnev():
+    "Öröklött könyvnév a Sefaria-idézetben: csak számlánc, és a szócikk Strong-száma a célversben; a közvetlen alak változatlan."
+    def fut(idezet, regi, uj, tah, vart, *reszek, strong='H0001'):
+        c, sor, e = _kcs(regi, uj, idezet, tah)
+        _eng(c, [sor], [e], vart, *reszek, versben=((tah, strong),), versek=('2Krón 32:5', '2Krón 17:17', 'Zsolt 96:13'))
+    lanc = '2 Ch 14:7; 17:17; 23:9; 26:14; 32:5'
+    zsolt = '\u03c8 19:5; 77:19 = 97:4, 90:2; 96:13'
+    fut(lanc, 'Isa 32:5', '2Chr 32:5', '2Krón 32:5', 0)
+    fut('2 Ch 14:7\u00d72, 17:17', 'Isa 17:17', '2Chr 17:17', '2Krón 17:17', 0)
+    fut(zsolt, '1Chron 96:13', 'Psa 96:13', 'Zsolt 96:13', 0)
+    fut(lanc, 'Isa 32:5', '2Chr 32:5', '2Krón 32:5', 1, BUKIK, OROKOLT, HASZNALATLAN, strong='H0002')
+    for rossz in ('2 Ch 14:7 and 17:17', '2 Ch 14:7 (17:17)', '2 Ch 14:7; \u05d0; 17:17', '2 Ch 14:7; Isa 1:1; 17:17'):
+        fut(rossz, 'Isa 17:17', '2Chr 17:17', '2Krón 17:17', 1, BUKIK, 'nem a beírt könyvet és számot', HASZNALATLAN)
+    fut('2Chr 5:13', 'Isa 5:13', '2Chr 5:13', '2Krón 5:13', 0, strong='H0002')     # közvetlenül: Strong-mérés nélkül
 
 
 def test_zb5_magyar_cella():
