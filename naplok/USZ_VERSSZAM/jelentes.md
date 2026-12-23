@@ -85,7 +85,14 @@ A megfeleltető tábláról (DT197) ez a jelentés nem dönt.
 - Hiányzott: git-hook nincs telepítve (csak a minták). A `gh` itt csak REST-hívást enged, a `gh pr …` parancsokat nem.
 - A MEK szövege nincs a repóban, ezért maradt nyitva a 3. pont.
 
-**Kapuk.** KAPUK_HELYE
+**Kapuk.** A push előtti teljes kapu (`push_elott.py`) a felhőben is lefut, kb. 5 és fél perc alatt, de a munkamenet sekély klónja kevés hozzá. Két lépés hamisan bukott miatta:
+
+- E27: két régi commitot (`1f420a7c`, `bfd94bdb`) nem létezőnek látott; ezeket külön le kellett kérni.
+- `teszt_lepes_jelzes.py`: az F231 2026-11-22-i commitjait kereste a main naplójában.
+
+A fájltartalom nélküli mélyítés (`--filter=tree:0`) zsákutca volt: attól a `teszt_akadaly_szemle.py` bukott el időtúllépéssel. A megoldás egy külön, szűretlen klón 2026-11-20-ig visszamenő előzménnyel; ez 46 másodperc alatt készült el, a `.git` mérete 337 MB. **Javaslat:** a felhős klón ilyen mélységű legyen. A kapu végső futása ebben a klónban történt; az eredménye a PR leírásában áll.
+
+Kimaradt a helyszám-kapu (F282), mert a diff nem érinti a lapot. Külön független ellenőr nem futott.
 
 **Kontextus.** A 300 ezres küszöböt a jelölt határok elolvasása lépte át. A feladat zárólépésénél jártam, és a kérés a befejezés volt, ezért nem írtam külön átadót.
 
