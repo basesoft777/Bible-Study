@@ -33,3 +33,22 @@ sor	hash	igehely	itelet	tanu	megjegyzes
 805	f2c9bc2c6087	1Krón 2:8	hamis	H7451 mind a 6 versben hiányzik (TAHOT). H7489: 2Móz 21:8 רָעָה, Mik 3:4 הֵרֵעוּ, Ézs 3:12 רָע (BDB „Isa 3:11”). 1Krón 2:8: H0387 אֵיתָן H5838; BDB „Gen 38:7 = 1Chr 2:8” (H7451 רַע a 1Krón 2:3-ban). 2Móz 11:2: H7453 רֵעֵהוּ; BDB „רע עֲצַת Exod 11:2” (a H7451 + H6098 az Ez 11:2-ben). Péld 15:8: H7563 רְשָׁעִים; a H7451 רָעִים a Péld 15:3-ban	Gépi 6/6: a szó nem áll, és a BDB idézi (6/6). Az ok (versszámozás vagy rokon alak) csak 3/6-ra áll (2Móz 21:8, Mik 3:4, Ézs 3:12); 1Krón 2:8, 2Móz 11:2, Péld 15:8 hibás szótári/adatbeli hivatkozásnak látszik.
 639	3d526eb0a809	1Kir 2:24	igaz	1Kir 2:24: H2416 חַי; 359/359 versben H2416 (חַי 192, חַיִּים 114, חַיָּה 86 előfordulás), H5315 0, H7307 0, G4151/G5590/G4152/G5591 0; BDB H2416 vers_jelentes 359/359	Gépi 359/359, a blokk-TSV halmaza egyezik. Nem gépi: a motívum-kritérium és a „módszertani naplóban a teljes lista”.
 ```
+
+## Második próba (2026-12-23, `45c0bb3a7`): MEGÁLLÁS, hibás ítélet van a mintán
+
+**Lelet:** az Opus-ellenőr szerint a 20 sorból 13 helyes, 2 hibás (396, 805), 5 vitatható (853, 918, 715, 441, 539). A teljes olvasás nem indult el.
+
+Ár (13 modellsor, 2 alágens): 108 957 cache-írás, 172 313 cache-olvasás, 7 854 kimeneti token.
+
+### A két hibás ítélet (mindkettő oka a gépi csomagoló vagy a csomag utasítása)
+- **396** (`hamis`, helyesen `igaz`): a `csomag.py` `cimke()` az előfordulást csak pontos versre keresi, tartományra nem. A Zsid 6:8 a `HAMART-001 | Zsid 6:7-8` sorban a motívumban van (`adat/elofordulasok.tsv:242`), a csomag mégis „nincs sora”-t írt. Az ellenőr mérése: a 183 ilyen címkéből 120 téves (nem mértem újra).
+- **805** (`igaz`, helyesen `hamis`): a modell „a blokkból nem ellenőrizhető” megjegyzéssel is `igaz`-at adott. A szó az 1Krón 2:3-ban áll, nem a 2:8-ban (TAHOT), az ellenőr szerint a 2Móz 11:2 helyett Ez 11:2, a Péld 15:8 helyett 15:3.
+
+### A gépi előszűrő a teljes anyagon (151 sor) nem fűzhető össze (az ellenőr lelete, csak a fenti két pontot ellenőriztem)
+- A `_karoli` 55 gépi `igaz` sorából 18-ban a „fordítja” állítás legalább egy versre hamis (a gép csak a szó meglétét nézi): 746, 747, 750, 751, 757, 761, 762, 767, 769, 773, 777, 778, 780, 781, 787, 794, 800, 803.
+- A `_karoli` `sajat` ellenőrzése újszövetségi versnél üres (744, 778).
+- 690: gépi `igaz`, de a „hívás, kiáltás vagy meghívás” tagmondatot a gép nem nézte.
+- `_kapcsolat`: a 14 gépi `hamis` a szó szerinti olvasat; az F182 küszöbe (legalább két nem köznapi szó) szerint mind `igaz` volna. További 12 azonos indokú sor a modellhez megy.
+
+### Javítási javaslatok
+1. `cimke()` bontsa ki a tartományokat. 2. `_karoli`: `igaz` csak a `adat/karoli_strong/parok_*.tsv` versenkénti megerősítésével. 3. `sajat` görög megfelelőkkel. 4. Gépi `igaz` csak akkor, ha minden tagmondathoz van vizsgálat. 5. Egy fogalom a „szó szerinti visszatérés”-re (döntés kell). 6. Utasítás: nem igazolt ok-állítás soha nem `igaz`. 7. Szótár-sorokhoz a szó valódi helye a fejezetben. 8. Visszatérésnél két tanú; a gépi hiány-tanú is „horgony” jelölésű.
