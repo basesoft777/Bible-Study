@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-23",
-   "commit": "88c4aa61f"
+   "commit": "20f6a6b1b"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -10054,6 +10054,18 @@
      "🟢"
     ],
     "sor": 1189,
+    "oszlopszam": 7,
+    "fejlec_oszlopszam": 8
+   },
+   {
+    "id": "DT1260",
+    "feladat": "#75 TANULMANY_JAVITAS, 6. menet (TM3.2): a DT1240 alkalmazása az 1Móz 15 tanulmányban",
+    "kerdes": "A DT1240 A) kész szövegén túl mi kapjon jelölést, és hogyan maradjon a Sodban a golgotai sötétség (Mt 27:45), amely a P/R/D rétegekben nem áll?",
+    "allapot": "ellenorizendo",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1190,
     "oszlopszam": 7,
     "fejlec_oszlopszam": 8
    }

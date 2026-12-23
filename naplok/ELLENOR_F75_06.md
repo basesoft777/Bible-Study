@@ -53,7 +53,7 @@ Eltérést nem találtam.
 | A2 | OK | – | A diffben nincs nyitott tétel. |
 | A3–A5 | OK | 85–87, 120 | A tematikus párhuzamok jelölése változatlan; új tanító nincs. |
 | A6 | OK | – | A CI E2–E37 jobja zöld. |
-| ⛔ pontok, döntési pont | OK | – | Merge, `adat/` írása, végleges döntésszám nincs; a helyőrző `DT-F75l`. |
+| ⛔ pontok, döntési pont | OK | – | Merge, `adat/` írása, végleges döntésszám nincs; a helyőrző `DT1260`. |
 
 **Látott, a hatókörön kívüli (tájékoztatás):**
 - `:29`: két angol szó a magyar szövegben („later Jer 34:18-19”, „still a pátriárka-korban”); a gazda is naplózta.
