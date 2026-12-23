@@ -188,7 +188,7 @@ def main():
             with open(ut, encoding='utf-8') as f:
                 regi = [x.split('\t') for x in f.read().split('\n')[2:] if x]
         V.tsv_ir('listak/par_potlas.tsv', 'A pár másik nyelvébe átvitt igehely-javítások, két tanúval (F241-KI23.9).',
-                 ['tabla', 'kulcs', 'rs', 're', 'regi', 'uj', 'tanuk', 'forras_azon', 'elvett', 'uj_hely'],
+                 ['cel_tabla', 'cel_kulcs', 'rs', 're', 'regi', 'uj', 'tanuk', 'forras_azon', 'elvett', 'uj_hely'],
                  regi + [x for x in potlas if x[:4] not in [y[:4] for y in regi]])
         ut = os.path.join(L.GY, L.FORCED)
         with open(ut, encoding='utf-8') as f:

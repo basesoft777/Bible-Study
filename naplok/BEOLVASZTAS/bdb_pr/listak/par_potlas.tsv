@@ -1,5 +1,5 @@
 # A pár másik nyelvébe átvitt igehely-javítások, két tanúval (F241-KI23.9).
-tabla	kulcs	rs	re	regi	uj	tanuk	forras_azon	elvett	uj_hely
+cel_tabla	cel_kulcs	rs	re	regi	uj	tanuk	forras_azon	elvett	uj_hely
 adat/forditasok.tsv	szotar=BDB|strong=H5650|entry_id=H5650|jelentes_szam=teljes|mezo=forditas_hu	2160	2171	Zsolt 69:13	Ézs 65:13	TAHOT::Ézs 65:13::igazol::עֲבָדַ֤י ;; SEFARIA_BDB::f24a754e5a2ab1e219fe1facbbf8d647.json::igazol::32:43; עֲבָדַי Is 65:8, 9, 13(×3), 14; עֲבָדֶיךָ 1 K 8:23;	bdb_pr-24585	kezi	
 adat/forditasok.tsv	szotar=BDB|strong=H5650|entry_id=H5650|jelentes_szam=teljes|mezo=forditas_hu	2173	2184	Zsolt 69:14	Ézs 65:14	TAHOT::Ézs 65:14::igazol::עֲבָדַ֛י ;; SEFARIA_BDB::f24a754e5a2ab1e219fe1facbbf8d647.json::igazol::עֲבָדַי Is 65:8, 9, 13(×3), 14; עֲבָדֶיךָ 1 K 8:23; Is 63:17	bdb_pr-24586	kezi	
 adat/forditasok.tsv	szotar=BDB|strong=H6908|entry_id=H6908|jelentes_szam=teljes|mezo=forditas_hu	3718	3730	Zsolt 106:4,	Zsolt 106:47,	TAHOT::Zsolt 106:47::igazol::וְקַבְּצֵנוּ֮ ;; SEFARIA_BDB::9224f2e5ea523f0353168e7c93ac7dbf.json::igazol::sf. קַבְּצֵנוּ 1 Ch 16:35, ψ 106:47; Inf. abs. קַבֵּץ Mi 2:12;	bdb_pr-31526	kezi	

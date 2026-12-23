@@ -530,13 +530,13 @@ def veszit(regi, uj):
     """Igaz, ha a cserében egy szám, könyvnév vagy szó csak kiesik (nincs helyette más): az ilyen csere igazolással sem
     mehet be. A puszta írásjel, a „[…]” jel, az összeírás és a szétírás nem veszteség."""
     for a_, b_ in _KONYV_TORZ:
-        regi, uj = regi.replace(a_, b_), uj.replace(a_, b_)
+        regi, uj = (re.sub(r'(?<![A-Za-z])%s(?![a-z])' % a_, b_, x) for x in (regi, uj))
     regi, uj = regi.replace(POT, ' '), uj.replace(POT, ' ')
 
     def fogy(f):
         r, u = collections.Counter(f(regi)), collections.Counter(f(uj))
         return sum((r - u).values()) > sum((u - r).values())
-    if fogy(AT.szamok) or fogy(lambda t: [x for x in AT.szavak(t) if x.startswith('könyv:')]):
+    if fogy(AT.szamok):
         return True
     if not AT._TORZ_ATIRAS.search(regi) and fogy(AT.szavak):
         return True
@@ -1078,8 +1078,9 @@ def lista():
                 # a kapu a törlést csak a teljes új alakot adó idézettel fogadja el; magyar szöveghez ilyen nincs:
                 # a jel a magyarban marad (nyers), a hely név szerint nyitva
                 st_ = c[1].split('|')[0].split('=')[1]
-                magyar_nyers.append([st_, d[1].split('jelentes_szam=')[1].split('|')[0], t[max(i - 40, 0):i + 3],
-                                     t[max(i - 40, 0):i].rstrip(), a, ok])
+                q_ = t.rfind(' ', 0, max(i - 1, 0)) + 1
+                magyar_nyers.append([st_, d[1].split('jelentes_szam=')[1].split('|')[0], t[q_:i + 3],
+                                     t[q_:i].rstrip(), a, ok])
                 continue
             magyar_ki.append((d, rs, re_, uj, a, ok, t[max(i - 50, 0):i + 40]))
     for d, rs, re_, uj, a, ok, idez in magyar_ki:
@@ -1128,7 +1129,7 @@ def lista():
     extra, par_kimaradt = {}, []
     if os.path.exists(os.path.join(GY, MAPPA, 'listak/par_potlas.tsv')):
         for n_, x in enumerate(tsv(MAPPA + 'listak/par_potlas.tsv')):
-            c, rs, re_ = (x['tabla'], x['kulcs']), int(x['rs']), int(x['re'])
+            c, rs, re_ = (x['cel_tabla'], x['cel_kulcs']), int(x['rs']), int(x['re'])
             if x['forras_azon'] in forced and x['elvett'] != 'kezi':
                 continue
             if nyers[c][MEZO[c[0]]][rs:re_] != x['regi']:
@@ -1442,7 +1443,7 @@ def lista():
     V.tsv_ir('listak/' + os.path.basename(LISTA), 'A végleges beírás teljes változáslistája a %s állapothoz képest (F241-KI23.9). '
              'pozicio: a mai cellában; `kisero`: kísérő mező. | forras=archivum/bdb_egyreteg/veglegesit.py | '
              'ts=2026-12-23' % KIND,
-             ['tabla', 'kulcs', 'mezo', 'elofordulas', 'pozicio', 'regi', 'uj', 'ok', 'forras_azon'], valtozasok + kisero)
+             ['cel_tabla', 'cel_kulcs', 'mezo', 'elofordulas', 'pozicio', 'regi', 'uj', 'ok', 'forras_azon'], valtozasok + kisero)
     with open(os.path.join(GY, ADAT), 'w', encoding='utf-8') as f:
         json.dump({'vegso': [[c[0], c[1], l] for c, l in sorted(vegso.items())], 'ok_miert': ok_miert,
                    'kivetel': kivetel, 'magyar_ki': [[x[0][1], x[4], x[5], x[6]] for x in magyar_ki],
@@ -2011,7 +2012,7 @@ def listak(gyoker, A_, regi_np, nyers, veg, sorok, ell, jel, atolv):
         c = (r['tabla'], r['kulcs'])
         mai = veg[c][MEZO[c[0]]]
         cella_ = ' '.join(y for y in (veg[c].get('jel', ''), mai) if y)
-        if x[3] in cella_:
+        if x[3] in cella_ or (x[0] == 'magyar' and r['tabla'] == EN):
             continue
         t = nyers[c][MEZO[c[0]]]
         rs_, re2 = mai_hely[a], mai_hely[a] + len(r['regi'])

@@ -1,5 +1,5 @@
 # A végleges beírás teljes változáslistája a a735301f1 állapothoz képest (F241-KI23.9). pozicio: a mai cellában; `kisero`: kísérő mező. | forras=archivum/bdb_egyreteg/veglegesit.py | ts=2026-12-23
-tabla	kulcs	mezo	elofordulas	pozicio	regi	uj	ok	forras_azon
+cel_tabla	cel_kulcs	mezo	elofordulas	pozicio	regi	uj	ok	forras_azon
 adat/bdb_szakaszok.tsv	strong=H0003|sorszam=2	szoveg	2/3	106	;	[…];	jel vissza	bdb_pr-00014
 adat/bdb_szakaszok.tsv	strong=H0012|sorszam=2	szoveg	2/4	69	)	[…])	jel vissza	bdb_pr-00038
 adat/bdb_szakaszok.tsv	strong=H0020|sorszam=2	szoveg	1/6	74	;	[…];	jel vissza	bdb_pr-00059
