@@ -740,8 +740,9 @@ def _nyers_helyek(nyers):
 def _szo_vege(szoveg, kulcs, tol):
     """A `tol` utáni első, `kulcs` kulcsú szó utolsó betűjének vége (az ékezetekkel és a záró „]”-lel), különben None."""
     for m in re.finditer(r'\S+', szoveg):
-        if m.start() >= tol and _szokulcs(m.group(0)) == kulcs:
-            return m.start() + len(m.group(0).rstrip('.,;:?!'))
+        szo = re.split(r'(?=3(?:masculine|feminine))', m.group(0), maxsplit=1)[0]
+        if m.start() >= tol and _szokulcs(szo) == kulcs:
+            return m.start() + len(szo.rstrip('.,;:?!'))
     return None
 
 
