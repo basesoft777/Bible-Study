@@ -1,0 +1,59 @@
+# A Sefaria BDB-cikk a RÉGI alakot írja, az újat nem (F241-KI23.9). Mérés, nem javítás.
+azon	nyelv	strong	szakasz	ok	regi	uj	egyezes	sefaria_fajl	sefaria_idezet	masik_tanu
+bdb_pr-00148	angol	H0068	10	heber_sorrend	גְּדֹלוֺת אֲבָנִים	אֲבָנִים גְּדֹלוֺת	mássalhangzós	7f8f82ba0135229079aa9de31a21384a.json	גְּדֹלוֺת אֲבָנִים	
+bdb_pr-01280	angol	H0430	13	heber_sorrend	האלהים (ברית) ארון	ארון (ברית) האלהים	pontos	f9a2f6b5da2adcbc09428dc470faa995.json	האלהים (ברית) ארון	
+bdb_pr-02899	angol	H0935	22	heber_sorrend	יָבִיא (יָבִא)	(יָבִא) יָבִיא	pontos	f7a116624bfadcbb8d4b1ff59cce02f8.json	יָבִיא (יָבִא)	
+bdb_pr-03102	angol	H0996	4	heber_sorrend	אוּלַי בֵּין	בֵּין אוּלַי	pontos	bb6061a8628449c45f61dbc1e6971056.json	אוּלַי בֵּין	
+bdb_pr-03164	angol	H1004	5	heber_sorrend	מָשׂוֺשׂ בָּֽתֵּי	בָּֽתֵּי מָשׂוֺשׂ	mássalhangzós	bb6061a8628449c45f61dbc1e6971056.json	מָשׂוֺשׂ בָּֽתֵּי	
+bdb_pr-04816	angol	H1430	4	res_dalet	גֶּדֶשׁ.	גֶּרֶשׁ.	pontos	3bcfd44ed1ef30499cff7044709f4c07.json	גֶּדֶשׁ	
+bdb_pr-05371	angol	H1605	3	azonositatlan:egyeb	reapers Ruth	reapers 	pontos	652ed8e7b2cbdff65e245f253c7e9ad7.json	reapers Ruth	
+bdb_pr-06813	angol	H1909	2	res_dalet	הֲדַרְעֶזֶר	הֲדַדְעֶזֶר	pontos	ba92304839e37a2092482c7001796f0d.json	הֲדַרְעֶזֶר	
+bdb_pr-08545	angol	H2094	6	pe_mem	מִמֶּנִּי,	מִפֶּנִּי,	pontos	65c23102f2bd615cd93294214059e216.json	מִמֶּנִּי	
+bdb_pr-10518	angol	H2518	9	hivatkozas	4:8;	8:4;	pontos	68bde016781bf627a98f8ee909806f69.json	Ne 4:8	
+bdb_pr-17273	angol	H3908	3	heber_sorrend	לָ֑חַשׁ נְבוֺן	נְבוֺן לָ֑חַשׁ	mássalhangzós	11003439f9d9ec82077b72cd26ee632f.json	לָ֑חַשׁ נְבוֺן	
+bdb_pr-19569	angol	H4480	39	pe_mem	מֶּן),	פֶּן),	mássalhangzós	9ee6fdaab7625143f62882945f558aac.json	מֶּן	
+bdb_pr-19781	angol	H4532	2	heber_sorrend	מְרִיבָה (מֵי)	(מֵי) מְרִיבָה	pontos	fdc4ab57463bfdd62d3cf00a320ab041.json	מְרִיבָה (מֵי)	
+bdb_pr-20694	angol	H4784	5	heber_sorrend	פי (את) מרה	מרה (את) פי	pontos	7e62b15a55ed7186a68ca9fdeb4e9ccd.json	פי (את) מרה	
+bdb_pr-20825	angol	H4828	2	heber_sorrend	מֵרָעָה (יָסֻר),	(יָסֻר) מֵרָעָה,	pontos	d8494f53696b4bd95baf8aa1ac2ba9b4.json	מֵרָעָה (יָסֻר),	
+bdb_pr-20950	angol	H4866	2	heber_sorrend	בָּנִים מִשְׁבַּר	מִשְׁבַּר בָּנִים	pontos	6ce8efd8e18f7e98772236e4d5866159.json	בָּנִים מִשְׁבַּר	
+bdb_pr-21510	angol	H4997	3	res_dalet	נוֺדָא);	נוֺרָא);	mássalhangzós	763b6b6f9f6a9999dad35c0f06b33a2d.json	נוֺדָא	
+bdb_pr-21642	angol	H5035	7	hivatkozas	Amos	Isa	pontos	60f9ba8ff0694714b06e3ed5fbfa4f1f.json	Amos	
+bdb_pr-25063	angol	H5749	2	res_dalet	עִיד	עִיר	pontos	b639aad6af2c1a8c76643aeefaca93fa.json	עִיד	
+bdb_pr-25065	angol	H5749	2	res_dalet	עִידָא	עִירָא	pontos	b639aad6af2c1a8c76643aeefaca93fa.json	עִידָא	
+bdb_pr-26028	angol	H5920	34	pe_mem	מּ	פּ	mássalhangzós	fbbc221ccfbc557faf36ba93a90ed030.json	מּ	
+bdb_pr-27350	angol	H6202	3	heber_sorrend	הָעֲרוּפָה הָעֶגְלָה	הָעֶגְלָה הָעֲרוּפָה	pontos	0271b5243afae0b31c6e970718779571.json	הָעֲרוּפָה הָעֶגְלָה	
+bdb_pr-27621	angol	H6256	11	heber_sorrend	30:3,מְזֻמָּנִים לְעִתִּים	30:3,לְעִתִּים מְזֻמָּנִים	pontos	ea78799cb90054d8c4f2967bb7e3bc1a.json	מְזֻמָּנִים לְעִתִּים	
+bdb_pr-31246	angol	H6823	3	heber_sorrend	הַצָּפִית צָפֹה	צָפֹה הַצָּפִית	pontos	6de7169d94cd0c1a3342ebae82b928bd.json	הַצָּפִית צָפֹה	
+bdb_pr-34184	angol	H7585	7	hivatkozas	Ezek	Psa	pontos	ed431060c54223b30a03c60ac989f579.json	Ezek	
+bdb_pr-34186	angol	H7585	7	hivatkozas	Ezek	Psa	pontos	ed431060c54223b30a03c60ac989f579.json	Ezek	
+bdb_pr-34187	angol	H7585	7	hivatkozas	Ezek	Psa	pontos	ed431060c54223b30a03c60ac989f579.json	Ezek	
+bdb_pr-34188	angol	H7585	7	hivatkozas	Ezek	Psa	pontos	ed431060c54223b30a03c60ac989f579.json	Ezek	
+bdb_pr-34536	angol	H7686	11	heber_sorrend	(רָ֑ע בְּדֶרֶךְ);	(בְּדֶרֶךְ רָ֑ע);	pontos	a0e82fac013ab0f46203444e8d3ef5f0.json	רָ֑ע בְּדֶרֶךְ	
+bdb_pr-35715	angol	H8034	7	hivatkozas_kezi	26:35	26:25	pontos	ce9e7b4081a03f978b115e3d0303f444.json	26:35	
+bdb_pr-38757	magyar	H8034	teljes	hivatkozas_kezi	26:35	26:25	pontos	ce9e7b4081a03f978b115e3d0303f444.json	26:35	
+bdb_pr-38909	magyar	H0430	teljes	heber_sorrend	האלהים (ברית) ארון	ארון (ברית) האלהים	pontos	f9a2f6b5da2adcbc09428dc470faa995.json	האלהים (ברית) ארון	
+bdb_pr-40151	magyar	H0935	teljes	heber_sorrend	יָבִיא (יָבִא)	(יָבִא) יָבִיא	pontos	f7a116624bfadcbb8d4b1ff59cce02f8.json	יָבִיא (יָבִא)	
+bdb_pr-40508	magyar	H1004	teljes	heber_sorrend	מָשׂוֺשׂ בָּֽתֵּי	בָּֽתֵּי מָשׂוֺשׂ	mássalhangzós	bb6061a8628449c45f61dbc1e6971056.json	מָשׂוֺשׂ בָּֽתֵּי	
+bdb_pr-41571	magyar	H4480	teljes	pe_mem	מֶּן),	פֶּן),	mássalhangzós	9ee6fdaab7625143f62882945f558aac.json	מֶּן	
+bdb_pr-43427	magyar	H2896	teljes	B78	(ה)טוב(הׅ (הַ)דֶּרֶךְ	(הַ)דֶּרֶךְ (ה)טוב(ה)	mássalhangzós	fad314848e4ad5c3a6d237541765a167.json	הׅ	
+bdb_pr-44163	magyar	H0996	teljes	heber_sorrend	אוּלַי בֵּין	בֵּין אוּלַי	pontos	bb6061a8628449c45f61dbc1e6971056.json	אוּלַי בֵּין	
+bdb_pr-45168	magyar	H6256	teljes	heber_sorrend	30:3,מְזֻמָּנִים לְעִתִּים	30:3,לְעִתִּים מְזֻמָּנִים	pontos	ea78799cb90054d8c4f2967bb7e3bc1a.json	מְזֻמָּנִים לְעִתִּים	
+bdb_pr-45352	magyar	H0068	teljes	heber_sorrend	גְּדֹלוֺת אֲבָנִים	אֲבָנִים גְּדֹלוֺת	mássalhangzós	7f8f82ba0135229079aa9de31a21384a.json	גְּדֹלוֺת אֲבָנִים	
+bdb_pr-50718	magyar	H6823	sz3	heber_sorrend	הַצָּפִית צָפֹה	צָפֹה הַצָּפִית	pontos	6de7169d94cd0c1a3342ebae82b928bd.json	הַצָּפִית צָפֹה	
+bdb_pr-50833	magyar	H4784	sz5	heber_sorrend	פי (את) מרה	מרה (את) פי	pontos	7e62b15a55ed7186a68ca9fdeb4e9ccd.json	פי (את) מרה	
+bdb_pr-50938	magyar	H5749	sz2	res_dalet	עִיד	עִיר	pontos	b639aad6af2c1a8c76643aeefaca93fa.json	עִיד	
+bdb_pr-50939	magyar	H5749	sz2	res_dalet	עִידָא	עִירָא	pontos	b639aad6af2c1a8c76643aeefaca93fa.json	עִידָא	
+bdb_pr-52316	magyar	H1004	sz5	heber_sorrend	מָשׂוֺשׂ בָּֽתֵּי	בָּֽתֵּי מָשׂוֺשׂ	mássalhangzós	bb6061a8628449c45f61dbc1e6971056.json	מָשׂוֺשׂ בָּֽתֵּי	
+bdb_pr-53039	magyar	H4480	sz39	pe_mem	מֶּן),	פֶּן),	mássalhangzós	9ee6fdaab7625143f62882945f558aac.json	מֶּן	
+bdb_pr-53826	magyar	H0068	sz10	heber_sorrend	גְּדֹלוֺת אֲבָנִים	אֲבָנִים גְּדֹלוֺת	mássalhangzós	7f8f82ba0135229079aa9de31a21384a.json	גְּדֹלוֺת אֲבָנִים	
+bdb_pr-54569	magyar	H8415	sz9	B78	Ol We	Olshausen és Wellhausen olvasata:	pontos	c0be01ebb89898077e820c39a37be89b.json	Ol We	
+bdb_pr-56282	magyar	H2094	sz6	pe_mem	מִמֶּנִּי,	מִפֶּנִּי,	pontos	65c23102f2bd615cd93294214059e216.json	מִמֶּנִּי	
+bdb_pr-56568	magyar	H7686	sz11	heber_sorrend	(רָ֑ע בְּדֶרֶךְ);	(בְּדֶרֶךְ רָ֑ע);	pontos	a0e82fac013ab0f46203444e8d3ef5f0.json	רָ֑ע בְּדֶרֶךְ	
+bdb_pr-58776	magyar	H1909	sz2	res_dalet	הֲדַרְעֶזֶר	הֲדַדְעֶזֶר	pontos	ba92304839e37a2092482c7001796f0d.json	הֲדַרְעֶזֶר	
+bdb_pr-59783	magyar	H4997	sz3	res_dalet	נוֺדָא);	נוֺרָא);	mássalhangzós	763b6b6f9f6a9999dad35c0f06b33a2d.json	נוֺדָא	
+bdb_pr-59839	magyar	H6202	sz3	heber_sorrend	הָעֲרוּפָה הָעֶגְלָה	הָעֶגְלָה הָעֲרוּפָה	pontos	0271b5243afae0b31c6e970718779571.json	הָעֲרוּפָה הָעֶגְלָה	
+bdb_pr-60095	magyar	H3908	sz3	heber_sorrend	לָ֑חַשׁ נְבוֺן	נְבוֺן לָ֑חַשׁ	mássalhangzós	11003439f9d9ec82077b72cd26ee632f.json	לָ֑חַשׁ נְבוֺן	
+bdb_pr-60115	magyar	H4532	sz2	heber_sorrend	מְרִיבָה (מֵי)	(מֵי) מְרִיבָה	pontos	fdc4ab57463bfdd62d3cf00a320ab041.json	מְרִיבָה (מֵי)	
+bdb_pr-60398	magyar	H1430	sz4	res_dalet	גֶּדֶשׁ	גֶּרֶשׁ	pontos	3bcfd44ed1ef30499cff7044709f4c07.json	גֶּדֶשׁ	
+bdb_pr-60742	magyar	H5920	sz34	pe_mem	מּ	פּ	mássalhangzós	fbbc221ccfbc557faf36ba93a90ed030.json	מּ	
+bdb_pr-61373	magyar	H4866	sz2	heber_sorrend	בָּנִים מִשְׁבַּר	מִשְׁבַּר בָּנִים	pontos	6ce8efd8e18f7e98772236e4d5866159.json	בָּנִים מִשְׁבַּר	
