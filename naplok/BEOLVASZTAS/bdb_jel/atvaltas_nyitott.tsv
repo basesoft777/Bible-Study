@@ -1,0 +1,60 @@
+# proveniencia: scope=a teljes BDB, 8090 szócikk | forras=osszevet.py + adat/bdb_vers_jelentes.tsv@0c97644a8648, adat/bdb_szakaszok.tsv@dbda6a53cfde, adat/bdb_szakasz_hu.tsv@565cfee5b9f2, adat/forditasok.tsv@d33ee735832b, konkordancia/Karoli_versmegfeleltetes.tsv@f6f93dbc8232 (a két maszoréta verset fedő Károli-versek második fele: naplok/BEOLVASZTAS/versszam/osszevont_versek.tsv) | ts=2026-12-23
+strong	sorszam	nyers	mt_vers	karoli_vers	vers_feloldas
+H0157	109	12:1	Péld 12:1	Péld 11:31	atkulcsolt_f85
+H0269	9	Hosea 2:3	Hós 2:3	Hós 1:11	atkulcsolt_f85
+H0269	32	Hosea 2:3	Hós 2:3	Hós 1:11	atkulcsolt_f85
+H0410	150	12:1	Hós 12:1	Hós 11:11	atkulcsolt_f85
+H0498	1	1Chr 12:5	1Krón 12:5	1Krón 12:5	azonos_tahot
+H0539	62	Hosea 12:1	Hós 12:1	Hós 11:11	atkulcsolt_f85
+H1004	356	12:1	Hós 12:1	Hós 11:11	atkulcsolt_f85
+H1183	1	1Chr 12:5	1Krón 12:5	1Krón 12:5	azonos_tahot
+H1198	2	Prov 12:1	Péld 12:1	Péld 11:31	atkulcsolt_f85
+H1198	6	Prov 12:1	Péld 12:1	Péld 11:31	atkulcsolt_f85
+H1847	70	12:1	Péld 12:1	Péld 11:31	atkulcsolt_f85
+H1847	78	, 26	Préd 2:26	Préd 2:26	atkulcsolt_f85
+H2063	307	9:20	Ézs 9:20	Ézs 9:20	atkulcsolt_f85
+H2193	1	Job 17:1	Jób 17:1	Jób 16:22	atkulcsolt_f85
+H2254	46	Job 17:1	Jób 17:1	Jób 16:22	atkulcsolt_f85
+H2398	83	Eccl 2:26	Préd 2:26	Préd 2:26	atkulcsolt_f85
+H2451	103	Eccl 2:26	Préd 2:26	Préd 2:26	atkulcsolt_f85
+H2538	3	Num 26:1	4Móz 26:1	—	nincs_karoli
+H2729	8	Job 37:1	Jób 37:1	Jób 36:33	atkulcsolt_f85
+H2729	29	Job 37:1	Jób 37:1	Jób 36:33	atkulcsolt_f85
+H2896	63	Eccl 2:26	Préd 2:26	Préd 2:26	atkulcsolt_f85
+H3027	214	9:20	Ézs 9:20	Ézs 9:20	atkulcsolt_f85
+H3075	3	1Chr 12:5	1Krón 12:5	—	nincs_karoli
+H3076	32	1Chr 12:5	1Krón 12:5	—	nincs_karoli
+H3162	106	Isa 9:20	Ézs 9:20	Ézs 9:20	atkulcsolt_f85
+H3585	2	Hosea 12:1	Hós 12:1	Hós 11:11	atkulcsolt_f85
+H3585	8	12:1	Hós 12:1	Hós 11:11	atkulcsolt_f85
+H3664	11	2:26	Préd 2:26	Préd 2:26	atkulcsolt_f85
+H3818	4	2:3	Hós 2:3	Hós 1:11	atkulcsolt_f85
+H3819	4	2:3	Hós 2:3	Hós 1:11	atkulcsolt_f85
+H4148	36	12:1	Péld 12:1	Péld 11:31	atkulcsolt_f85
+H4519	39	Isa 9:20	Ézs 9:20	Ézs 9:20	atkulcsolt_f85
+H4714	33	12:1	Hós 12:1	Hós 11:11	atkulcsolt_f85
+H4725	44	Job 37:1	Jób 37:1	Jób 36:33	atkulcsolt_f85
+H4820	17	Hosea 12:1	Hós 12:1	Hós 11:11	atkulcsolt_f85
+H5186	64	9:20	Ézs 9:20	Ézs 9:20	atkulcsolt_f85
+H5425	1	Job 37:1	Jób 37:1	Jób 36:33	atkulcsolt_f85
+H5437	112	Hosea 12:1	Hós 12:1	Hós 11:11	atkulcsolt_f85
+H5920	1001	Isa 9:20	Ézs 9:20	Ézs 9:20	atkulcsolt_f85
+H5973	179	Hosea 12:1	Hós 12:1	Hós 11:11	atkulcsolt_f85
+H6045	2	2:26	Préd 2:26	Préd 2:26	atkulcsolt_f85
+H6440	277	Eccl 2:26	Préd 2:26	Préd 2:26	atkulcsolt_f85
+H6913	28	Job 17:1	Jób 17:1	Jób 16:22	atkulcsolt_f85
+H6918	9	Hosea 12:1	Hós 12:1	Hós 11:11	atkulcsolt_f85
+H6918	70	Hosea 12:1	Hós 12:1	Hós 11:11	atkulcsolt_f85
+H6965	397	37:1	Jób 37:1	Jób 36:33	atkulcsolt_f85
+H7300	1	Hosea 12:1	Hós 12:1	Hós 11:11	atkulcsolt_f85
+H7307	103	, 26	Préd 2:26	Préd 2:26	atkulcsolt_f85
+H7307	201	Job 17:1	Jób 17:1	Jób 16:22	atkulcsolt_f85
+H7355	52	Hosea 2:3	Hós 2:3	Hós 1:11	atkulcsolt_f85
+H7355	57	2:3	Hós 2:3	Hós 1:11	atkulcsolt_f85
+H7469	4	, 26	Préd 2:26	Préd 2:26	atkulcsolt_f85
+H7725	294	9:20	Ézs 9:20	Ézs 9:20	atkulcsolt_f85
+H8040	30	Isa 9:20	Ézs 9:20	Ézs 9:20	atkulcsolt_f85
+H8203	11	1Chr 12:5	1Krón 12:5	1Krón 12:5	azonos_tahot
+H8433	23	12:1	Péld 12:1	Péld 11:31	atkulcsolt_f85
+H9003	350	9:20	Ézs 9:20	Ézs 9:20	atkulcsolt_f85
+H9005	985	Job 37:1	Jób 37:1	Jób 36:33	atkulcsolt_f85
