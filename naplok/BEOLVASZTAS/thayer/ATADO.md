@@ -5,7 +5,7 @@
 ## A versszám-lista: kész, három dolog vár döntésre
 A lista (`osz_szamozas_atvaltas.tsv`) a kétféle ítélet szerint javítva: 577 átváltás, 93 marad, 3 link nélkül, 34 nyitott. A mérés: `JELENTES.md` 5a. Döntésre vár:
 1. **A 34 nyitott sor** (`teendo=nyitott`; a javaslat a `megjegyzes`-ben). Döntés után az ítélet a `vak_versszam_ertekel.py`-ba kerül (a `TERVEZO` mintájára), a listát nem szerkesztjük.
-2. **A kiírás alakja** (`kiiras_minta.tsv`): ahol a héber, a görög és az angol szám azonos (50 hely), és ahol a Károli-szám már ott áll (26 hely). A listában ma mindkettő a „Septuaginta-számozás” (egy helyen az „angol-számozás”) alakot hordozza; ahol egyik ismert számozás sem adja ki a verset, „(a Thayernél: …)” áll.
+2. **A kiírás alakja** (`kiiras_minta.tsv`): ahol a héber, a görög és az angol szám azonos (50 hely), és ahol a Károli-szám már ott áll (26 hely). A listában ma mindkettő a „Septuaginta-számozás” (néhány helyen „angol-” vagy „héber-számozás”) alakot hordozza; ahol egyik ismert számozás sem adja ki a verset, „(a Thayernél: …)” áll.
 3. **A szóegyezéses 344 zsoltárátváltást** nem olvasta vak olvasó: kell-e.
 
 **A beíró kód dolga (`eszkozok/thayer_jelolt/vers_jelentes.py`):**
