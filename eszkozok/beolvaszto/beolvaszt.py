@@ -72,7 +72,12 @@ MERT_OSZLOPOK = ('nev', 'csalad', 'magaban', 'magaban_eleg', 'tabla', 'mezo', 'h
                  'fajta_osszes', 'vak_helyes', 'vak_osszes', 'megjegyzes')
 MERT_SZAMPAROK = (('helyes', 'osszes'), ('fajta_helyes', 'fajta_osszes'), ('vak_helyes', 'vak_osszes'))
 MERT_KUSZOB, MERT_VAK_MIN = 98, 50                  # százalék; a vak minta legkisebb mérete
-MERT_MAGABAN_TABLA = 'adat/bdb_'                    # magában elég mért tanú csak a BDB-n lehet (a szerkesztő, 2026-12-22)
+MERT_MAGABAN_TABLA = 'adat/bdb_'                    # magában elég mért tanú a BDB-n (a szerkesztő, 2026-12-22) ...
+# ... és az LSJ 292 pótolt szócikkén a Perseus-tanú (a szerkesztő, 2026-12-23: „Igen, így”). A 292 kulcs: az `LSJ_LISTA_UT`
+# `perseus_csere` és `perseus_szulo` sorai; darabszáma és lenyomata kötött, eltérő lista megállítja a futást.
+LSJ_TABLA, LSJ_MEZO, LSJ_CSALAD = 'konkordancia/LSJ_teljes.tsv', 'Teljes_szocikk', 'perseus'
+LSJ_LISTA_UT = 'adat/lsj_forras_javitas.tsv'
+LSJ_LISTA_DB, LSJ_LISTA_SHA1 = 292, '357fc060607c646fbb1a6ca0423a77d2ef7de2d5'
 NAPLO_CIM = '# BEOLVASZTÁSI NAPLÓ'
 ELUT_CIM = '# ELUTASÍTOTT CSERÉK'
 TANU_FAJTAK = ('szerkesztett', 'gepi', 'szkennelt')
@@ -354,8 +359,10 @@ def mert_tanuk(gyoker, foglalt):
                 (r['magaban'] == 'igen') != bool(_DONTES_RX.fullmatch(r['magaban_eleg'])) or \
                 r['magaban'] == 'nem' and r['magaban_eleg'] != '-':
             hiba('„magában elég” csak szerkesztői döntésre hivatkozva lehet: <döntés> | <dátum> | „<szó szerint>”')
-        if r['magaban'] == 'igen' and not r['tabla'].startswith(MERT_MAGABAN_TABLA):
-            hiba('magában elég mért tanú csak a BDB tábláján lehet')
+        lsj = (r['tabla'], r['mezo'], r['csalad'], r['kuszob']) == (LSJ_TABLA, LSJ_MEZO, LSJ_CSALAD, str(MERT_KUSZOB))
+        if r['magaban'] == 'igen' and not r['tabla'].startswith(MERT_MAGABAN_TABLA) and not lsj:
+            hiba('magában elég mért tanú csak a BDB tábláján lehet, és az LSJ-n a Perseus-tanú %d%%-os küszöbbel'
+                 % MERT_KUSZOB)
         if r['kuszob'] != str(MERT_KUSZOB) and not (r['kuszob'] == '-' and r['magaban'] == 'igen'):
             hiba('a küszöb %d; „-” csak magában elég sornál lehet' % MERT_KUSZOB)
         for a, b in MERT_SZAMPAROK:
@@ -401,7 +408,7 @@ class Jegyzek:
         self.tanuk, self.gyoker = tanuk, gyoker
         self._index = {}
         self._lxx_jav = None
-        self._regi = self._parok = None
+        self._regi = self._parok = self._lsj = None
 
     @classmethod
     def betolt(cls, gyoker):
@@ -452,6 +459,26 @@ class Jegyzek:
         if oszlopok and self.idezet_megvan(nev, hely, idezet, set(oszlopok.split(','))):
             return csalad
         return t['csalad']
+
+    def lsj_kivetel(self, t, sor):
+        """Igaz, ha a `t` a magában elég Perseus mért tanú, és a sor az LSJ 292 pótolt szócikkének egyikét javítja: csak
+        itt számít a tábla saját családjából való tanú."""
+        if not (t.get('mert') and t['magaban'] == 'igen' and t['csalad'] == LSJ_CSALAD
+                and t['tabla'] == sor['tabla'] == LSJ_TABLA):
+            return False
+        if self._lsj is None:
+            bajtok = fajl_bajtok(os.path.join(self.gyoker, *LSJ_LISTA_UT.split('/')))
+            sorok = [x.rstrip('\r').split('\t') for x in (bajtok or b'').decode('utf-8-sig').split('\n')]
+            sorok = [x for x in sorok if x != [''] and not x[0].startswith('#')]
+            if not sorok or sorok[0][:2] != ['strong', 'tipus']:
+                raise Hiba('az LSJ szócikklistája nem olvasható: %s' % LSJ_LISTA_UT)
+            kulcsok = {x[0] for x in sorok[1:] if len(x) > 1 and x[1] in ('perseus_csere', 'perseus_szulo')}
+            lenyomat = hashlib.sha1('\n'.join(sorted(kulcsok)).encode('utf-8')).hexdigest()
+            if (len(kulcsok), lenyomat) != (LSJ_LISTA_DB, LSJ_LISTA_SHA1):
+                raise Hiba('az LSJ szócikklistája eltér a jóváhagyott %d kulcstól: %s (%d kulcs)'
+                           % (LSJ_LISTA_DB, LSJ_LISTA_UT, len(kulcsok)))
+            self._lsj = kulcsok
+        return kulcs_bont(sor['kulcs']).get('Strong_padded') in self._lsj
 
     def mert_baj(self, t, hely, arany, sor):
         """A mért tanú elutasításának oka ehhez a sorhoz, vagy None. Egész számokkal, kerekítés nélkül számol."""
@@ -733,7 +760,8 @@ def tanu_itelet(sor, jegyzek, gyoker):
     szamit, magaban = [], False
     for nev, hely, itelet, idezet in tetelek:
         t, arany = jegyzek.tetel_tanuja(nev)
-        if itelet == 'igazol' and t['fajta'] != 'szkennelt' and t['csalad'] != sajat and \
+        if itelet == 'igazol' and t['fajta'] != 'szkennelt' and \
+                (t['csalad'] != sajat or jegyzek.lsj_kivetel(t, sor)) and \
                 not jegyzek.sajat_tabla(t['nev'], sor['tabla']):
             if t.get('mert'):
                 baj = jegyzek.mert_baj(t, hely, arany, sor)

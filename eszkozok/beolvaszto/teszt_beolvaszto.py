@@ -2366,6 +2366,52 @@ def test_y3_magaban_eleg():
             _hiba_varhato(lambda: B.Jegyzek.betolt(g), resz)
 
 
+def test_y3b_lsj_perseus_magaban():
+    """Magában elég a Perseus mért tanú az LSJ-n is, de csak a 292 pótolt szócikkre; a küszöbök változatlanok."""
+    LSJ = 'konkordancia/LSJ_teljes.tsv'
+    with ideiglenes_repo() as g:
+        os.makedirs(os.path.join(g, 'adat'), exist_ok=True)
+        lista = os.path.join(g, *B.LSJ_LISTA_UT.split('/'))
+        shutil.copyfile(os.path.join(GYOKER, *B.LSJ_LISTA_UT.split('/')), lista)
+        benne, kivul = 'G0089', 'G0002'                             # perseus_csere, ill. nincs_szocikk
+        _ir(g, LSJ, [_sor('Strong_padded', 'Strong_eredeti', 'Teljes_szocikk'),
+                     _sor(benne, 'x', 'angol'), _sor(kivul, 'x', 'angol')])
+        lsj_sor = dict(MAGABAN, csalad='perseus', tabla=LSJ, mezo='Teljes_szocikk')
+
+        def jegyzek(**t):
+            _mert_repo(g, dict(lsj_sor, **t))
+            _ir(g, 'naplok/M/eredmeny.tsv', [_sor('kulcs', 'alak')] +
+                [_sor('Strong_padded=' + s, 'section') for s in (benne, kivul)])
+
+        def itelet(strong=benne, tobbi='', tabla=LSJ, tanu=None, **s):
+            k = 'Strong_padded=' + strong
+            tanuk = (tanu or 'M1@99.1::%s::igazol::section' % k) + tobbi
+            r = cs('angol', 'ANGOL', tabla=tabla, k=k, mezo='Teljes_szocikk', tanuk=tanuk)
+            return B.tanu_itelet(dict(r, **s), B.Jegyzek.betolt(g), g)
+
+        def okkod(*a, **t):
+            return B.okkod(itelet(*a, **t)[1])
+        jegyzek()
+        assert itelet() == (True, 'rendben'), itelet()
+        assert okkod(kivul) == 'tanu_nelkul'                        # a 292-n kívüli szócikk
+        assert okkod(tabla='konkordancia/SECE_G_teljes.tsv') == 'mert_hatokor'                       # más tábla
+        assert okkod(tanu='LSJ::%s::igazol::angol' % benne) == 'tanu_nelkul'                         # más (nem mért) tanú
+        assert okkod(tobbi=' ;; TAHOT::1Móz 1:1::cafol::x') == 'ellentmondo'
+        jegyzek(vak_helyes='49', vak_osszes='49')
+        assert okkod() == 'mert_vak'
+        jegyzek(fajta_helyes='13', fajta_osszes='15')
+        assert okkod() == 'mert_arany_alacsony'
+        jegyzek(helyes='97', osszes='100')
+        assert okkod() == 'mert_arany_alacsony'
+        for t in (dict(csalad='m1'), dict(kuszob='-'), dict(mezo='jel'), dict(tabla='konkordancia/SECE_G_teljes.tsv')):
+            jegyzek(**t)
+            _hiba_varhato(lambda: B.Jegyzek.betolt(g), 'csak a BDB')
+        jegyzek()
+        with open(lista, 'a', encoding='utf-8', newline='\n') as f:    # a lista nem bővíthető csendben
+            f.write(_sor(kivul, 'perseus_csere') + '\n')
+        _hiba_varhato(itelet, '292 kulcstól')
+
+
 def test_y4_valodi_mert_jegyzek():
     """Az öt valódi sor: mérés nélkül elutasít, magában elég csak a BDB szakasztábláján; Thayer-sor nincs."""
     j = B.Jegyzek.betolt(GYOKER)
