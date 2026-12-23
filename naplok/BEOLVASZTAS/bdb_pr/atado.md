@@ -45,3 +45,10 @@ Nem futott: lapot generáló tesztek, adatbázisos olvasótesztek.
 
 ## A KI23.5-nek átadandó mellékleletek
 H0413 „1Sám 15:22” (Jób 15:22); H5704 „Ez 19:14” (Ezsd 9:14); me-257, 339, 386 szomszédos hivatkozásai; H7122 „53” (5 + „3”); H1320 „RS_k” elveszett „k”; H2015 sz6 „יֲמֹרָה”; a harmadik alakok két tanú nélkül (`nyitott_cserek.tsv`).
+
+## Gyors kapu az `acd74edf2` fejen: 4 bukott lépés, ezért az ág NINCS feltöltve
+Napló: `gyors_kapu_acd74edf2.log` (ugyanitt; kb. 15 perc, háttérben futtatandó).
+1. **E2–E39:** E5: a SEMA 2.30 és 2.31 átírt címsorához „TÖRLÉS-SZÁNDÉKOS:” jelölés kell; E16: a PR címe „[ELLENŐRZŐ]” előtaggal; E27: 11 mutató a megszűnt fájlokra (`NYITOTT_FELADATOK.md:155`, F12, F128, F129, F133, F197, F202 … briefek `olvas` mezője). Az utóbbi fájlok nincsenek az `irhato` körben: kapitányi engedély kell.
+2. **F218 mérce hash-őr:** a mérce bemenete (B17, `adat/bdb_forras_javitas.tsv`) hiányzik; a mérce mérőfájl, kapitányi döntés kell, ki igazítja.
+3. **teszt_tervor:** a strong-index külön feladat. 4. **teszt_folt_kapu:** a törölt tábla, külön kis feladat.
+A `cd18f0280` commit az alágensé: szerinte a szigorított kapu a próbamásolaton zöld; a zárójelentése még nem érkezett meg.
