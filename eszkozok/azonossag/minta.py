@@ -52,6 +52,8 @@ def kartya_szavak(lap):
 def szamozas(lista):
     e = T.mero(T.REPO, {'szamozas': True})['szamozas']
     print('BDB-szócikk: %d, a cikk nem renderelhető: %d' % (e['strongok'], len(e['hibak'])))
+    if not e['strongok']:
+        raise SystemExit('HIBA: 0 vizsgált BDB-szócikk')
     if len(e['hibak']) * 100 > e['strongok']:       # a mérő hibája soha nem adhat néma nullát
         raise SystemExit('HIBA: a szócikkek több mint 1%%-a nem renderelhető, a számok nem érvényesek; pl. %s' % e['hibak'][:3])
     halmazok = [('minden BDB-szócikk', None)] + [('%s 4.2 kártyák' % lap, kartya_szavak(lap)) for lap in LAPOK]
@@ -59,10 +61,13 @@ def szamozas(lista):
         s = [x for x in e['sorok'] if szavak is None or x[0] in szavak]
         biztos = [x for x in s if not x[5]]
         kettos = [x for x in s if x[5]]
+        if szavak is not None and not szavak:
+            raise SystemExit('HIBA: %s: 0 vizsgált szó' % nev)
+        nem = sum(1 for x in e['hibak'] if szavak is None or x[0] in szavak)
         print('%s%s: jelöletlen héber szám %d (%d szócikkben); Károli-számként is értelmes (külön): %d '
-              '(ebből a nyers magyarban nem áll: %d)'
+              '(ebből a nyers magyarban nem áll: %d); nem renderelhető szócikk: %d'
               % (nev, '' if szavak is None else ' (%d szó)' % len(szavak), len(biztos), len({x[0] for x in biztos}),
-                 len(kettos), sum(1 for x in kettos if not x[6])))
+                 len(kettos), sum(1 for x in kettos if not x[6]), nem))
         ism = [x for x in e['ismeretlen'] if szavak is None or x[0] in szavak]
         print('  jelöletlen szám, amelynek a Károli-párja nem ismert (nem mérhető): %d' % len(ism))
     print('másik kiadás („van d. H.”, Baer, Ginsburg) száma, külön szabály szerint, itt nem számolva: %d' % e['kiadas'])
@@ -90,6 +95,8 @@ def main():
         return
     helyek = minta(a.rossz, a.jo)
     print('helyek', len(helyek))
+    if not helyek:
+        raise SystemExit('HIBA: 0 vizsgált hely')
     c, ki = collections.Counter(), []
     for h, it, _ret, tanu in T.mer_helyek(helyek, T.ALAP_ALLAPOT):
         k = ''.join(it[n][0] for n in itelet.RETEGEK)
