@@ -40,7 +40,7 @@ A mai állapot a gyűjtőág újramérése; zárójelben a `JELENTES.md` main-be
 - **(c), javaslat:** a 20 + 9 betűcsere levezetése jó, de javasolt alak nélkül nem írható: előbb a KI23.5 előkészítése adja meg az alakot.
 - **Indok:** a D62 1. pontja legalább 98%-ot kér, 4. pontja legalább 50 soros mintát. A 44 sornál a mért tévedés 1 a 31-ből (3,2%, kis próba), és 44 sorból 50-es minta nem vehető.
 
-## Tartalmi: a kapitány döntése
+## Tartalmi: a kapitányé
 
 ### 1. Kell-e elszámolás az új motívumadat átnézésére és a jelöltdöntésekre?
 - **Ma:** 13 tábla 237 sora és 12 tábla 1434 sora kizárva; változatlan.
