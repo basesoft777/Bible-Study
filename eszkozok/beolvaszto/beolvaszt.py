@@ -80,22 +80,29 @@ MERT_MAGABAN_TABLA = 'adat/bdb_'                    # magában elég mért tanú
 # ... és az LSJ 292 pótolt szócikkén a `PERSEUS_XML` (PerseusDL/lexica@1c34cdf756c63cf37db61bd366d733431dbd7aa0; a szerkesztő,
 # 2026-12-23: „Igen, így”). Kivétel: a családja azonos az LSJ-tábláéval, mégis számít, de csak itt, csak ez a tanú és csak a
 # 292 kulcson. A 292 kulcs: az `LSJ_LISTA_UT` `perseus_csere` és `perseus_szulo` sorai (a KI23.3 `lsj_csere.tsv`-jével azonos
-# halmaz); darabszáma és lenyomata kötött, eltérő lista megállítja a futást.
+# halmaz); darabszáma és a (strong, tipus, modszer) hármasok lenyomata kötött (a felmentés a `modszer` szerint dől el),
+# eltérő lista megállítja a futást.
 LSJ_TABLA, LSJ_MEZO, LSJ_CSALAD = 'konkordancia/LSJ_teljes.tsv', 'Teljes_szocikk', 'perseus'
 LSJ_TANU = 'PERSEUS_XML'
+# A két nem „jó” ítéletű pótolt szócikk: az LSJ-cellájuk semmilyen úton (mért tanú, két tanú, alaki szabály) nem írható.
+LSJ_NEM_JO = ('G1390', 'G1650')
 # A KI23.3 vak ítéletei (a szerkesztő, 2026-12-23: „Igen, elég”): ha egy módszer (a lista `modszer` oszlopa) MINDEN sorát vak
 # ítélő megítélte, a 292 kulcson az 50 alatti vak minta és a 98% alatti arány sem akadály, de csak a „jó” ítéletű sor megy be.
-# Hiányos ítéletnél (vagy hiányzó fájlnál) a mért tanú rendes feltételei élnek. A lenyomat a nem `ep_` csoportok (strong, ítélet)
+# Hiányos ítéletnél a mért tanú rendes feltételei élnek; a 292 kulcson a hiányzó ítéletfájl hiba. A lenyomat a nem `ep_` csoportok (strong, ítélet)
 # párjaié; eltérő tartalom megállítja a futást.
 LSJ_VAK_UT = 'naplok/BEOLVASZTAS/tobbi/lsj_vak_itelet.tsv'
 LSJ_VAK_SHA1 = '6524d60ea4bdc74c364392b822f089a60096cf69'
 LSJ_LISTA_UT = 'adat/lsj_forras_javitas.tsv'
-LSJ_LISTA_DB, LSJ_LISTA_SHA1 = 292, '357fc060607c646fbb1a6ca0423a77d2ef7de2d5'
+LSJ_LISTA_DB, LSJ_LISTA_SHA1 = 292, '663d288694bf67f7f1f8f30c561ed2cfd7a82ebd'
 NAPLO_CIM = '# BEOLVASZTÁSI NAPLÓ'
 # Saját, visszavonható sornapló (nem a tanúkapun ment át): a fejlécben `fajta=sajat_sornaplo | orzo=<teszt útvonala>`. Az
 # utómérés nem a tanúkapuval méri, hanem az őrző tesztet követeli: létezik, be van kötve a `VEDELEM_UT` `TESZTEK` listájába,
-# és zöld. Fajta nélküli vagy ismeretlen fajtájú napló a tanúkapus (szigorú) szabállyal mérődik.
+# és zöld. Ez csak a `SAJAT_SORNAPLOK` zárt listájának (lánc, tábla, őrző teszt, a napló útja) soraira áll: a fejléc magában nem mentesít. Fajta nélküli vagy ismeretlen fajtájú napló a tanúkapus (szigorú) szabállyal mérődik.
 SAJAT_SORNAPLO = 'sajat_sornaplo'
+SAJAT_SORNAPLOK = (
+    ('versszam', 'konkordancia/Karoli_versmegfeleltetes.tsv', 'eszkozok/teszt_versmegf_javitas.py',
+     'naplok/BEOLVASZTAS/versszam/naplo.tsv'),
+)
 VEDELEM_UT = 'eszkozok/adatvedelem_tesztek.py'
 ELUT_CIM = '# ELUTASÍTOTT CSERÉK'
 TANU_FAJTAK = ('szerkesztett', 'gepi', 'szkennelt')
@@ -432,13 +439,19 @@ def mert_arany(t):
 # A görög igekötők: közös tő csak az igekötőn TÚL számít (különben minden κατα-/προσ- szó rokonnak látszana).
 _IGEKOTOK = 'προσ προ ανα αντι απο δια εισ εκ εξ εν επι κατα μετα παρα περι συν συγ συμ υπερ υπο'.split()
 _TO_HOSSZ = 4
+# A rövid (négy betűnél rövidebb tövű) -ος/-ον lemmánál a közös kezdet a ragot is tartalmazná: itt a tő azonos, a rag más
+_RAGOS_VEG = ('οσ', 'ον')
+_RAGOK = 'οσ ου ω ον ε οι ων οισ ουσ α'.split()
 
 
 def _rokon_gorog(szo, lemmak):
-    """Igaz, ha a (normalizált) görög szó valamelyik lemmával azonos, vagy az igekötőn túl legalább `_TO_HOSSZ` betűs
-    közös kezdetük van (F241-KI23.11)."""
+    """Igaz, ha a (normalizált) görög szó valamelyik lemmával azonos, az igekötőn túl legalább `_TO_HOSSZ` betűs közös
+    kezdetük van, vagy rövid -ος/-ον lemma ragozott alakja (λογω ~ λογος) (F241-KI23.11)."""
     for lem in lemmak:
         if szo == lem:
+            return True
+        to = lem[:-2]
+        if lem[-2:] in _RAGOS_VEG and 2 <= len(to) < _TO_HOSSZ and szo.startswith(to) and szo[len(to):] in _RAGOK:
             return True
         ik = next((i for i in _IGEKOTOK if lem.startswith(i)), '')
         n = len(ik) + _TO_HOSSZ
@@ -519,9 +532,10 @@ class Jegyzek:
             if not sorok or sorok[0][:2] != ['strong', 'tipus']:
                 raise Hiba('az LSJ szócikklistája nem olvasható: %s' % LSJ_LISTA_UT)
             m = sorok[0].index('modszer') if 'modszer' in sorok[0] else None
-            kulcsok = {x[0]: x[m] if m is not None and len(x) > m else '' for x in sorok[1:]
-                       if len(x) > 1 and x[1] in ('perseus_csere', 'perseus_szulo')}
-            lenyomat = hashlib.sha1('\n'.join(sorted(kulcsok)).encode('utf-8')).hexdigest()
+            harmasok = sorted((x[0], x[1], x[m] if m is not None and len(x) > m else '') for x in sorok[1:]
+                              if len(x) > 1 and x[1] in ('perseus_csere', 'perseus_szulo'))
+            kulcsok = {s: mod for s, _tipus, mod in harmasok}
+            lenyomat = hashlib.sha1('\n'.join('\t'.join(h) for h in harmasok).encode('utf-8')).hexdigest()
             if (len(kulcsok), lenyomat) != (LSJ_LISTA_DB, LSJ_LISTA_SHA1):
                 raise Hiba('az LSJ szócikklistája eltér a jóváhagyott %d kulcstól: %s (%d kulcs)'
                            % (LSJ_LISTA_DB, LSJ_LISTA_UT, len(kulcsok)))
@@ -533,15 +547,15 @@ class Jegyzek:
         None (nincs ítélet vagy a módszer ítélete hiányos: a rendes feltételek élnek)."""
         if self._lsj_vak is None:
             bajtok = fajl_bajtok(os.path.join(self.gyoker, *LSJ_VAK_UT.split('/')))
-            itelet = {}
-            if bajtok is not None:
-                sorok = [x.rstrip('\r').split('\t') for x in bajtok.decode('utf-8-sig').split('\n')]
-                sorok = [x for x in sorok if x != [''] and not x[0].startswith('#')]
-                itelet = {d['strong']: d['perseus_itelet'] for d in (dict(zip(sorok[0], x)) for x in sorok[1:])
-                          if not d.get('csoport', '').startswith('ep_')} if sorok else {}
-                lenyomat = hashlib.sha1('\n'.join(sorted('%s\t%s' % p for p in itelet.items())).encode('utf-8')).hexdigest()
-                if lenyomat != LSJ_VAK_SHA1:
-                    raise Hiba('az LSJ vak ítéletei eltérnek a jóváhagyottól: %s' % LSJ_VAK_UT)
+            if bajtok is None:
+                raise Hiba('az LSJ vak ítéletei hiányoznak: %s' % LSJ_VAK_UT)
+            sorok = [x.rstrip('\r').split('\t') for x in bajtok.decode('utf-8-sig').split('\n')]
+            sorok = [x for x in sorok if x != [''] and not x[0].startswith('#')]
+            itelet = {d['strong']: d['perseus_itelet'] for d in (dict(zip(sorok[0], x)) for x in sorok[1:])
+                      if not d.get('csoport', '').startswith('ep_')} if sorok else {}
+            lenyomat = hashlib.sha1('\n'.join(sorted('%s\t%s' % p for p in itelet.items())).encode('utf-8')).hexdigest()
+            if lenyomat != LSJ_VAK_SHA1:
+                raise Hiba('az LSJ vak ítéletei eltérnek a jóváhagyottól: %s' % LSJ_VAK_UT)
             self._lsj_vak = itelet
         if strong not in self._lsj_vak:
             return None
@@ -690,8 +704,8 @@ class Jegyzek:
         """[(hely, leírás, héber alakok, biztos-e)]: a görög szó összes Macula-párja; nem biztos, ha a görög alak több
         Strong-számé lehet. A Strong nélküli Macula-sor görög szavát az
         LXX_OS azonosítja (ugyanazon vers azonos alakja, ennek híján az alak bármely Strongja). Ha az LXX_OS a versben a
-        szót Strong-szám nélkül hozza (pl. Ruth 1:20 πικράν ~ „Πικρά”), a görög szó rokon alakja (közös tő a Strong
-        lemmáival) nem biztos párként szintén pár. A héber alak: szótő, morféma és az egész szó."""
+        szót Strong-szám nélkül hozza (pl. Ruth 1:20 πικράν ~ „Πικρά”), vagy az alak az LXX_OS-ben sehol nincs meg, a görög
+        szó rokon alakja (közös tő a Strong lemmáival) nem biztos párként szintén pár. A héber alak: szótő, morféma és az egész szó."""
         if self._parok is None:
             ut = os.path.join(GYOKER, 'eszkozok')
             if ut not in sys.path:
@@ -724,6 +738,9 @@ class Jegyzek:
                     alak = LXJ.alak_norm(r['gorog_lxx'])
                     bejegyzes = vers.get(r['karoli'], {}).get(alak, ())
                     strongok = {s for s, _l in bejegyzes if s} or alak_strong[alak]
+                    if not bejegyzes and not strongok:          # az alak az LXX_OS-ben sehol nincs meg
+                        strongtalan.append((alak, alak, strongok,
+                                            (r['karoli'], r['ref'], r['gorog_lxx'], r['lemma'], r['szo'])))
                     for s, lem in bejegyzes:
                         if not s:
                             strongtalan.append((alak, LXJ.alak_norm(lem), strongok,
@@ -812,6 +829,10 @@ def tanu_bont(mezo):
 
 def tanu_itelet(sor, jegyzek, gyoker):
     """(elfogadva, ok-szöveg). Az ok-szöveg első szava az okkód (`OKKODOK`), elfogadásnál 'rendben'."""
+    if (sor['tabla'], sor['mezo']) == (LSJ_TABLA, LSJ_MEZO):
+        tiltott = sorted(set(kulcs_bont(sor['kulcs']).values()) & set(LSJ_NEM_JO))
+        if tiltott:
+            return False, 'mert_vak: a %s saját vak ítélete nem „jó”: semmilyen úton nem írható be' % ', '.join(tiltott)
     mezo = sor.get('tanuk') or ''
     if not mezo.strip():
         return False, 'tanu_nelkul'
@@ -2466,9 +2487,15 @@ def bekotott_tesztek(gyoker):
     return ()
 
 
-def sornaplo_hiba(gyoker, n):
-    """A saját sornapló őrző tesztjének hibája, vagy None (létezik, be van kötve, zöld)."""
+def sornaplo_hiba(gyoker, n, ut):
+    """A saját sornapló hibája, vagy None: a zárt listán áll (lánc, minden érintett tábla, őrző teszt, a napló útja), és az őrző teszt
+    létezik, be van kötve és zöld."""
     orzo = n.fejmezok().get('orzo', '')
+    hely = os.path.relpath(os.path.realpath(ut), os.path.realpath(gyoker)).replace(os.sep, '/')
+    tablak = {t for lanc, t, o, u in SAJAT_SORNAPLOK if (lanc, o, u) == (n.lanc, orzo, hely)}
+    if not tablak or not n.tablak() <= tablak:
+        return 'a saját sornapló nincs a zárt listán (lánc, tábla, őrző teszt, a napló útja): %s; %s; %s; %s' % (
+            n.lanc, ', '.join(sorted(n.tablak())) or '-', orzo or '(a fejlécben nincs `orzo`)', hely)
     if not _repobeli_ut(orzo) or not os.path.isfile(os.path.join(gyoker, *orzo.split('/'))):
         return 'az őrző teszt nem létezik: %s' % (orzo or '(a fejlécben nincs `orzo`)')
     if orzo not in bekotott_tesztek(gyoker):
@@ -2487,7 +2514,7 @@ def _idegen_hibak(gyoker, ut, jegyzek):
     n = Naplo.olvas(ut)
     ki = []
     if n.fejmezok().get('fajta') == SAJAT_SORNAPLO:
-        hiba = sornaplo_hiba(gyoker, n)
+        hiba = sornaplo_hiba(gyoker, n, ut)
         return ['%s: %s' % (n.lanc, hiba)] if hiba else []
     try:
         alap_ellenoriz(gyoker, n.alap)
@@ -2518,7 +2545,7 @@ def utomeres(gyoker, naplo_utak):
             tanus_utak.append(u)
             continue
         szamok['sajat_sornaplo'] += 1
-        hiba = sornaplo_hiba(gyoker, n)
+        hiba = sornaplo_hiba(gyoker, n, u)
         if hiba:
             hibak.append('%s: %s' % (n.lanc, hiba))
     if not tanus_utak:

@@ -7,17 +7,18 @@ fazis: folyamat
 munka: folyamat
 modell: opus
 sav: CONTENT
-allapot: nem_indult
+allapot: lezarva
 ag: claude/f285-b-csomag
 alap: e43de6aa
 merce_vakfolt: a G6 (kártya jelentésfája) és a G11 (pont-hozzárendelés) oka a mintaív szerint nem mért; a sablontábla-osztálykapu a valós kitöltést nem látja
 szerkeszto_szava: „A javaslat szerint megyünk tovább. Te készítesz el minden feladat briefet. És inditod el őket. Párhozamosan ha lehetséges.” (2026-12-09, chat az integrátoron át)
 ad: a mintaív G6, G11, egyedi (9.1–9.7, 10.) tételei és az adatlépések (G10, HF56) a három lapon; kb. 18–26 látható hibahely eltűnik, egy PR-ban
-kovetkezo: "indítás: a 241 generátor-gazda 4 (VPS), az F284 után"
+kovetkezo: "lezárva"
 olvas: [naplok/F241_IRANYITAS.md, naplok/KULSO_MODSZER_2026-12-09/OSSZEVETES.md, naplok/F280_MINTAIV.md, naplok/S2S4_FELMERES_2026-12-07.md, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv, adat/sablon_osztalykapu_ismert.tsv]
 ir: [naplok/F285_jelentes.md, naplok/F285_kerdes.md, eszkozok/lapgen/, eszkozok/lapgen/tesztek/, eszkozok/lapgen/TERKEP.md, adat/lapgen_sablonok.tsv, adat/sablon_osztalykapu_ismert.tsv, adat/visszhang_tanuk.tsv, dontesek/uj/f285-b-csomag.md]
 fugg: [284]
 nem_fugg: [205, 236, 237, 241, 251, 263, 270, 274, 275, 278, 280, 282, 283, 286, 291, 292]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): elkészült: PR #1156 (c8237d4e4) beolvadt (DT1142, a küszöb alatti hozammal); naplok/F285_jelentes.md. A brief és a FELADATOK.md állapotmezője elavult."
 ---
 
 # Az enyhe kör B csomagja (G6+G11, egyedi tételek, adat)

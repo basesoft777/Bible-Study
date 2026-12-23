@@ -6,13 +6,14 @@ tipus: feladat
 fazis: folyamat
 modell: sonnet
 sav: SYSTEMS
-allapot: nem_indult
+allapot: lezarva
 ad: modellhívás nélküli szkript és jelöltlista könyvcsoportonként (döntés nélkül), arányokkal a 7 könyvcsoportra; az 1.2 alapanyaga
-kovetkezo: "Te: `/kovetkezo`"
+kovetkezo: "lezárva"
 munka: adat
 olvas: [konkordancia/KJV_Strongs_teljes.tsv, konkordancia/Karoli_versmegfeleltetes.tsv, adat/karoli_strong/, eszkozok/karoli_strong/forras_kjv_ellenorzes.py, eszkozok/karoli_strong/kjv_osszevet.py, eszkozok/karoli_strong/meres_kjv.py, adat/grammatikai_strongok.tsv]
 ir: [eszkozok/karoli_strong/kjv_tanu_jeloltek.py, eszkozok/karoli_strong/teszt_kjv_tanu_jeloltek.py]
 fugg: []
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: FELADATOK.md: #228 nem indult, #48, #240, #292 után; csak jelöltlista az 1.2 adatverzióhoz, a Károli–Strong adat a JOHD-beküldésig amúgy sem változhat. A két lap kiadásához és a három új cikkhez nem ad."
 ---
 
 # F228_KJV_TANU_BRIEF.md — KJV mint harmadik tanú (jelöltlista)

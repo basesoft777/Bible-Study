@@ -1,0 +1,35 @@
+# GENERÁLT: eszkozok/karoli_halo/f172_meres.py — kézzel nem szerkesztendő
+# scope=F172-minta, 1599 Károli-szó | forras=f172/kulso_biralo/harom_biralo_itelet.tsv, f172/keret.tsv, adat/karoli_strong/ (modell-kimenet) | ts=2026-12-23T09:42Z
+szint	ag	biralo	megnevezett	teves	arany	wilson_also95	wilson_felso95	retegzett_arany
+szo	a	opus	905	12	0.0133	0.0076	0.0230	0.0132
+szo	a	gemini	905	12	0.0133	0.0076	0.0230	0.0121
+szo	a	gpt	905	13	0.0144	0.0084	0.0244	0.0132
+szo	a	tobbseg	905	13	0.0144	0.0084	0.0244	0.0132
+szo	b	opus	20	0	0.0000	0.0000	0.1611	0.0000
+szo	b	gemini	20	0	0.0000	0.0000	0.1611	0.0000
+szo	b	gpt	20	0	0.0000	0.0000	0.1611	0.0000
+szo	b	tobbseg	20	0	0.0000	0.0000	0.1611	0.0000
+szo	osszes	opus	925	12	0.0130	0.0074	0.0225	0.0129
+szo	osszes	gemini	925	12	0.0130	0.0074	0.0225	0.0118
+szo	osszes	gpt	925	13	0.0141	0.0082	0.0239	0.0128
+szo	osszes	tobbseg	925	13	0.0141	0.0082	0.0239	0.0128
+szo	b_a-tol_fuggetlenul	opus	448	3	0.0067	0.0023	0.0195	0.0063
+szo	b_a-tol_fuggetlenul	gemini	448	3	0.0067	0.0023	0.0195	0.0063
+szo	b_a-tol_fuggetlenul	gpt	448	3	0.0067	0.0023	0.0195	0.0063
+szo	b_a-tol_fuggetlenul	tobbseg	448	3	0.0067	0.0023	0.0195	0.0063
+vers	a	opus	862	8	0.0093	0.0047	0.0182	0.0081
+vers	a	gemini	862	10	0.0116	0.0063	0.0212	0.0107
+vers	a	gpt	862	10	0.0116	0.0063	0.0212	0.0107
+vers	a	tobbseg	862	10	0.0116	0.0063	0.0212	0.0107
+vers	b	opus	19	0	0.0000	0.0000	0.1682	0.0000
+vers	b	gemini	19	0	0.0000	0.0000	0.1682	0.0000
+vers	b	gpt	19	0	0.0000	0.0000	0.1682	0.0000
+vers	b	tobbseg	19	0	0.0000	0.0000	0.1682	0.0000
+vers	osszes	opus	881	8	0.0091	0.0046	0.0178	0.0078
+vers	osszes	gemini	881	10	0.0114	0.0062	0.0208	0.0104
+vers	osszes	gpt	881	10	0.0114	0.0062	0.0208	0.0104
+vers	osszes	tobbseg	881	10	0.0114	0.0062	0.0208	0.0104
+vers	b_a-tol_fuggetlenul	opus	430	2	0.0047	0.0013	0.0168	0.0045
+vers	b_a-tol_fuggetlenul	gemini	430	2	0.0047	0.0013	0.0168	0.0045
+vers	b_a-tol_fuggetlenul	gpt	430	2	0.0047	0.0013	0.0168	0.0045
+vers	b_a-tol_fuggetlenul	tobbseg	430	2	0.0047	0.0013	0.0168	0.0045

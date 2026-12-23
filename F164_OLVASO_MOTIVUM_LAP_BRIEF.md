@@ -7,12 +7,13 @@ fazis: folyamat
 modell: opus
 sav: SERVER
 munka: folyamat
-allapot: nem_indult
+allapot: lezarva
 ad: az olvasó `/motivum/<ID>` motívum-lapja a 12-es lelet-blokkkal (A, B, ★ = A−B, beépített / elutasított / gépi kizárás / nem vizsgált), a teljesség-mérés blokk-fájljából is olvasva, az apparátus-kapcsolóval (D36 olvasói / apparátus szint); a hiányzó útvonalú lekérdezések (8, 10, 12, 18, 21, 24, 25, 26) útvonalat kapnak, a nem igazolt öt (2, 3, 5, 15, 16) kézi ellenőrzése lezárul
-kovetkezo: "Te: indítás a /kovetkezo-val; előbb a 2, 3, 5, 15, 16 lekérdezés kézi ellenőrzése (lehet, hogy csak a próbaminta hibás)"
+kovetkezo: "lezárva"
 olvas: [ADATVAGYON_TERV.md, naplok/F123_teljesseg_ISTENTISZT-001_blokkok.tsv, eszkozok/teljesseg_meres.py, adat/SEMA.md, eszkozok/olvaso_szerver/]
 ir: [eszkozok/olvaso_szerver/oldalak.py, eszkozok/olvaso_szerver/alkalmazas.py, eszkozok/olvaso_szerver/lekerdezesek.py, eszkozok/olvaso_szerver/adatbazis.py, eszkozok/olvaso_szerver/sablonok/, eszkozok/olvaso_szerver/teszt_olvaso_szerver.py]
 fugg: []
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad"
 ---
 
 # F164_OLVASO_MOTIVUM_LAP_BRIEF.md — Olvasó: motívum-lap (#25b) a 12-es lelet-blokkal

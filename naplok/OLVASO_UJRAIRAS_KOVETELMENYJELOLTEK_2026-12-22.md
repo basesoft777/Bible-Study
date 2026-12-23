@@ -1,0 +1,75 @@
+# Az olvasó újraírásának követelményjelöltjei a régi feladatlistákból (2026-12-22)
+
+Ezek a mai olvasó feladatai voltak; a szerkesztő szavára kiestek: „Az olvasó felület kérdései szerintem törlendőek. Mert az újraírás mellet döntöttünk.” Nem feladatok: az újraírás tervezésekor egyszer átnézendő lista. A teljes szöveg: `archivum/NYITOTT_FELADATOK_lezart.md`, ill. a feladat briefje.
+
+- N-F147a: Ötlet: az olvasó keresőjében egy nyelvi modell a köznyelvi kérdést látható, szerkeszthető lekérdezéssé alakítaná.
+- N-F147b: Ötlet: „hasonló szakaszok” ajánlása a lexikonon és a tanulmányokon belül, „nem ellenőrzött” jelöléssel, külön sávban.
+- N-F131e: Az olvasó szónézetén jelenjen meg a teljes szócikk, a motívumhoz tartozó BDB-hely megjelölve, a többi szótárral együtt.
+- N-F131f: A szótári részek szakaszolása lehetne finomabb, durvább vagy a motívumot hordozó részeknél részletesebb; korábbi szavad: „nagyobb bontást szeretnék majd”.
+- N-F131g: A szótári rész formázással jobban elkülönülhetne (szakaszcímek, keretes blokkok, a jelentés és a funkció elválasztása).
+- N-F76d: Az olvasóban két pont nyitva: a magyar BDB bontása az adatbázisba építve és a magyar igetörzsnevek, valamint a webszerver-szoftver kiválasztása.
+- N-F76f: Az olvasó nem rajzolta ki a mintaváltozat minden elemét; a nagy része pótolva, a végső szemrevételezés még hiányzik.
+- N-F76g: Az olvasó tesztjei ugyanabból az adatból készült mintához mérnek, ezért nem független ellenőrzés.
+- N-F76h: Kisebb formai eltérések az olvasó és a mintaváltozat között (igehely-alak, a hivatkozások száma, egy állandó megjegyzés).
+- N-F76j: Az olvasó „LXX többlet és számozási eltérés” blokkja üres, mert az adat még nincs az adatbázisban; a következő újraépítéskor kerülhet be.
+- N-F76i (hibás tartalmat jelzett): Az olvasó újszövetségi fejezetein félrevezető számlálók jelenhetnek meg (pl. „0 héber + 0 görög”); teszt- és címgyengeségek is maradtak.
+- N-F76k (hibás tartalmat jelzett): Az olvasó héber kifejezéskeresése a Préd 2:26-nál téves találatot adhat, és a vers héber szórendje sem a szövegé; kilenc összevont versnél a belső vershatár elvész.
+- N-F76l (hibás tartalmat jelzett): Az olvasó a Károli-kereszthivatkozás tartományának végét elhagyja (1Móz 2:4-5 helyett 2:4), és egyes névsorokat többször mutat.
+- N-F76m (hibás tartalmat jelzett): Az olvasó adatbázisa elavult (a kereszthivatkozásoknál kb. 9 ezer sor az eltérés), és a teljes újraépítést most egy ellenőrzés leállítja.
+- N-F76n: Az olvasó indítás után lassú (egy verslap közel 5 másodperc); az adatbázis előtöltése gyorsítaná.
+- N-F76a: Ötlet: az olvasó adatbázisa külső felhőszolgáltatáson (Supabase) is futhatna; a méret miatt az ingyenes keret érve újramérendő.
+- N-F76b: Az olvasó link- és keresési próbája, valamint egy automatikus biztonsági ellenőrzés el van halasztva; helyi tesztek pótolják.
+- N-F99b: A szótári táblázat mobilon kilóg a képernyőről.
+- N145: Ha egy Strong-számnak két azonos című BDB-szócikke van (pl. H7451), a webes olvasó nem tudja eldönteni, melyikhez tartozik a vers, és „nem azonosítható”-nak mutatja.
+- N156: A lapnézet és a lektor-felület megjelenésének átállítása az olvasó stílusára; elvetetted.
+- N-F204a (hibás tartalmat jelzett): Négy webes olvasó-teszt piros, valószínűleg az elavult helyi adatbázis miatt; újraépítés után újra kell futtatni.
+- N171: Az angol BSB fordításból hiányzik a 2Sámuel, az Ezsdrás és a Dániel; a forrást újra le kellene tölteni.
+- N172: A webes keresőben a modern Károli és a régi–modern versnézet-kapcsoló használhatná a már kész modern szöveget.
+- N173: A keresőből ugorva nem marad meg a választott Biblia, és a görög Eszter-kiegészítések nem olvashatók.
+- N174: A BSB három könyve egyenértékű Strong-számokkal már megfelelne, de a BSB nem választható, amíg az Újszövetség nem teljes.
+- N175: A BSB 117 hiányzó első verse megvan egy másik forrásban, de használat előtt licencet kell ellenőrizni.
+- N-F175d (hibás tartalmat jelzett): A webes olvasó három helyén még „alacsony/magas bizonyosság” címke áll a mért pontosság helyett.
+- N-F220c: A tanulmányok megjelenítése a webes olvasóban kész, de a te asztali és mobil próbád még hátravan.
+- N187: A mai webes felület 13 tesztjéből 2 hibás: a szó-lap részletes szótári darabja és az „Ebben a versben” blokk láthatósága.
+- N198: A mai webes felület két visszhang-tesztje hibás, mert egy megváltozott szöveget a teszt nem követett.
+- N-F232a: A mai webes felület tesztjei nem futnak automatikusan a beadott módosításokon.
+- N-F232c: A webes felület egyik tesztje terhelés alatt ingadozik, ezért hamis hibát jelezhet feltöltés előtt.
+- N-F232d: A webes felület egyik szótári tesztje gyakorlatilag üresen fut, mert a mintájában nincs megfelelő szócikk.
+- N224 (hibás tartalmat jelzett): A tagolt BDB-kártyából egyes szavaknál hiányzik a magyar fordítás egy része (pl. H4723); a teljes szöveg csak lenyitva látszik.
+- N225: Kilenc héber szónak van magyar BDB-fordítása, de nincs tagolt kártyája; nyers szövegként jelenik meg.
+- N226: A versnézetben a héber előtagoknak nincs saját kiejtése; a kiejtés csak a szótőnél áll.
+- N227: Ötlet későbbre: egy homiletikai műhelyeszköz felületi elvei (pl. igeszakasz-műhely nézet) mintának.
+- N229: Ötlet: hibajelző gomb a webes felületen, amellyel olvasás közben lehet megjelölni a hibát.
+- N230: A webes felület több lekérdezése nagy táblákat olvas végig, ami lassú; indexeket kell hozzáadni.
+- N231: A webes felület szókapcsolat-keresője esetleg az egész szótáblát végigolvassa, bár a mért idő gyors.
+- N232: A webes felület első, hideg lekérése lassú (2–5 mp többlet); gyorsítani kellene.
+- N233: A webes felület sebességtesztje csak helyben fut, az automatikus ellenőrzésben nem.
+- N259: Az új olvasó követelményei közé kerül a magyar és héber kifejezéskeresés, a tanulmányok szöveges keresése és a szókártya versbeli környezete.
+- N263 (hibás tartalmat jelzett): Hat olvasó-teszt bukik a fő ágon, és az automatikus ellenőrzés nem futtatja őket; az egyik valódi visszaesést is jelezhet (G0264 egyik sora eltűnt).
+- N274: Az új olvasóban a Károli és a héber szöveg keresése kis letölthető indexből is megoldható; a nem fizetők köre és az árazás még nyitott.
+- N275: Az új olvasóban a szó összes előfordulását mutató lista szavanként előre elkészített fájlból jöhet.
+- N276: Az új olvasó közös adatcsomagokat kapna (Károli-versek, nevek, motívumcímek), hogy ne töltse le ugyanazt kétszer.
+- N277: A tervrajz ígér egy „Munkaasztal” nézetet, de nincs leírva, mit tud. Ki kell mondani, kell-e.
+- N278: A párhuzamos fordítás-nézethez dönteni kell a KJV licencéről, és meg kell nézni, miért fed le a BSB csak a versek egy részét.
+- N279: Az új olvasóban a fejezetszintű összesítéseket előre kell kiszámolni, mert a böngészőben a teljes Bibliára nem bírná.
+- N285: Az angol nyelvű változat olvasója később külön tervet kap; ez most csak feljegyzés.
+- N296 (hibás tartalmat jelzett): Az egységesített Thayer-szöveget az új olvasóba kell bekötni; addig a mai olvasó a nyers szöveget mutatja.
+- N299: A mai olvasó egyik szódoboza nyelvtani szónál két mondatot ír egymás után (H3605 Józs 8:24, G1722 Gal 4:19).
+- N-F152a: Az olvasóban a lexikonlap részei legyenek ki-be csukhatók: a próza nyitva, a táblák csukva.
+- #101 (hibás tartalmat jelzett): A mai olvasó adatbázisa magától frissüljön, ha az adat változik, és jelezze, ha elavult.
+- #134: A mai olvasóban a Károli-szöveg legyen az alapnézet, a szó és a vers részletei egy lapon. Telefonos próbára vár.
+- #135: Az olvasói felület telepítése saját szerverre és nyilvános közzététele.
+- #137: A modernizált Károli-szöveg bekerülne az olvasóba: a keresés abban is találna, és át lehetne váltani a két szöveg között.
+- #139: A héber szólap fejlécének átrendezése: szótő magyar átírással, kiemelt magyar jelentés, alatta Strong-szám és szófaj.
+- #59: Jóváhagyott magyarázó szószedet az olvasói nézet szakszavaihoz.
+- #25: Motívumos olvasói weboldal állítható részletességgel, a motívumforrásból generálva.
+- #147: Az olvasó keresője értse a szóköz nélkül vagy elgépelve beírt igehelyet és szót, és mondja meg, miért nincs találat.
+- #281: Kísérleti felület a Jónás 1-en: ki-be kapcsolhatod az adatblokkokat és nézeteket, a választásaid rögzülnek.
+- #122: A teljes angol KJV-szöveg párhuzamos hasábként jelenne meg a Károli mellett az olvasóban.
+- #164: Motívumlap az olvasóban, amely azt is mutatja, mely helyek kerültek be, maradtak ki vagy nincsenek még megvizsgálva.
+- #233: A versnézetben a héber szavak elemei írott szó szerint csoportosítva jelennének meg, több más megjelenési ponttal együtt.
+- #235: Az olvasó gyorsítása: fejezet, vers és szólap töredék másodperc alatt, gépi sebességőrrel.
+- #236: Az olvasó ugyanabból a számításból kapja a kiejtést, fordítást és neveket, mint a lexikonlap, így nem térnek el.
+- v): A Thayer-szöveg rendezése a lapokon működik, a webes felületen viszont még a nyers szöveg látszik.
+- x): A webes felület magyarázó dobozában néha két mondat áll egymás után (pl. Józs 8:24, Gal 4:19).
+- ah): A webes versnézetben (1Móz 1:5, H0259) két jelentéskör sora betöltésenként más sorrendben jelenik meg.

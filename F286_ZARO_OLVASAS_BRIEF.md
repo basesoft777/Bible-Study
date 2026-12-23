@@ -7,17 +7,18 @@ fazis: folyamat
 munka: folyamat
 modell: opus
 sav: CONTENT
-allapot: fut
+allapot: lezarva
 ag: claude/f286-zaro-olvasas
 alap: e43de6aa
 merce_vakfolt: egy olvasó egy menete; a próza értelmezési hibáit nem keresi, csak a lapon látható hibát
 szerkeszto_szava: „A javaslat szerint megyünk tovább. Te készítesz el minden feladat briefet. És inditod el őket. Párhozamosan ha lehetséges.” (2026-12-09, chat az integrátoron át)
 ad: friss helylista a három lapról a Z19 módszerével; az F282 helyszáma ezzel frissül; a szerkesztő látja, mennyi hiba maradt és milyen fajtából
-kovetkezo: "indítás: új session (nem a javító), az F283 és az F285 után"
+kovetkezo: "lezárva"
 olvas: [naplok/F241_IRANYITAS.md, naplok/Z19_FRISS_OLVASO_BRIEF_tervezet.md, naplok/F267_jelentes.md, naplok/F267_hibafajtak.tsv, naplok/KULSO_MODSZER_2026-12-09/OSSZEVETES.md]
 ir: [naplok/F286_jelentes.md, naplok/F286_olvasoi_talalatok.tsv, adat/lapgen_helyszam.tsv]
 fugg: [283, 285]
 nem_fugg: [282, 284]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): elkészült: PR #1158 (29ed286ae); naplok/F286_jelentes.md és F286_olvasoi_talalatok.tsv. A brief és a FELADATOK.md állapotmezője elavult."
 ---
 
 # Záró friss olvasás a három próbalapon
