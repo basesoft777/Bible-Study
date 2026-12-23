@@ -113,7 +113,7 @@ Isten megáldja Noét és fiait, megismételve a szaporodás-parancsot (1, 7. v.
 
 ### Remez (Utalás)
 
-A קֶשֶׁת (*kesét*) szó a Szentírásban a szivárvány helyein kívül íjat, többnyire fegyvert jelent. Ha az elbeszélő ezt a jelentést is meg akarta szólaltatni, akkor a kép szerint Isten a saját hadi íját teszi félre a felhőbe az özönvíz ítélete után; a szöveg ezt nem mondja ki (lásd a ⚠️ pontot). A "megemlékezem" (זָכַרְתִּי, 15. v.) ugyanaz a *zácsár* ige, amely 8:1-ben Isten Noéra való emlékezését jelölte — ez a motívum immár másodszor jelenik meg a Genezisen belül, mielőtt az Exodusban (2:24) visszatérne.
+A קֶשֶׁת (*kesét*) szó a Szentírásban a szivárvány helyein kívül íjat, többnyire fegyvert jelent. Ha az elbeszélő ezt a jelentést is meg akarta szólaltatni, akkor a kép szerint Isten a saját hadi íját teszi félre a felhőbe az özönvíz ítélete után; a szöveg ezt nem mondja ki (lásd a ⚠️ pontot). A "megemlékezem" (זָכַרְתִּי, *zácharti*, 15. v.) ugyanaz a *zácsár* ige, amely 8:1-ben Isten Noéra való emlékezését jelölte — ez a motívum immár másodszor jelenik meg a Genezisen belül, mielőtt az Exodusban (2:24) visszatérne.
 
 ### Drash (Keresés) — *részletesen kifejtve*
 

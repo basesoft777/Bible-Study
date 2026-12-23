@@ -36,6 +36,7 @@
 
 ## Ellenőrzés
 
+- E13 a megérintett 112. soron: a 15. vers igéje kiejtést kapott (*zácharti*), a TAHOT „Kiejtés” oszlopából (`za.khar.Ti`): `scope=1Móz 9:15 | forras=TAHOT_kivonat.tsv | strong=H2142 | ts=2026-12-23` (közvetlen sorolvasás). A tanulmány a szótári alakot *zácsár*-nak írja; ez változatlan.
 - A verziósorok nélküli szövegben a tanítói lista neveire, az „Alkalmazás és tanítványság”-ra és a „képviselő nem azonosítva”-ra futtatott keresés: 0 találat.
 - A tanulmánynak nincs kereszthivatkozás-naplója a `genezis/naplok/` alatt.
 
