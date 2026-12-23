@@ -1,5 +1,6 @@
 # PaRDeS gyorsreferencia
 
+*v13 — 2026-12-23 (F75 TM6: a tematikus tanulmány „(5) Alkalmazás” pontja kikerült, mert a 4. sablonban megszűnt, DT1244.)*
 *v12 — 2026.12.23 (F74 TG2.1, DT1258: az alap sablon archívumban; az Alkalmazás pont
 és a nevesített tanítói forrás helyei kikerültek; a vitatott pontnál a hivatkozható
 hangok köre, DT1244.)*
@@ -166,7 +167,7 @@ pontjaiban.
 
 ## Tematikus (motívum-alapú) sablon — v3
 - Használat: ha egy motívum eléri a PaRDeS_motivumok.md ⭐ Emlékeztető küszöbét (3+ előfordulás), és a felhasználó explicit kéri az önálló feldolgozást
-- Szerkezet (részletesen: `4_PaRDeS_tematikus_sablon.md`): (1) előfordulások táblázata, (2) eredeti nyelvi ÉS strukturális összevetés — feltételes: lexikai motívumnál (konkrét szópár/kulcsszó) nyelvi/kiejtéses összevetés; strukturális/narratív mintázatnál (pl. "bűn következményeinek gyűrűzése") a szerkezeti elemek (indító lépés, súlyosbodás lépcsői, lezárás) egymás mellé állítása, (3) PaRDeS keret a motívum egészére alkalmazva (nem egy versre), (4) opcionális kapcsolódás a research sablonhoz, (5) Alkalmazás, (6) napló-frissítés: motívum megjelölése "lezárt/önállóan feldolgozott témaként" + fájlnév `[Motívum]_tematikus.md` formátumban + `Lezart_tematikus_tanulmanyok_index.md` frissítése
+- Szerkezet (részletesen: `4_PaRDeS_tematikus_sablon.md`): (1) előfordulások táblázata, (2) eredeti nyelvi ÉS strukturális összevetés — feltételes: lexikai motívumnál (konkrét szópár/kulcsszó) nyelvi/kiejtéses összevetés; strukturális/narratív mintázatnál (pl. "bűn következményeinek gyűrűzése") a szerkezeti elemek (indító lépés, súlyosbodás lépcsői, lezárás) egymás mellé állítása, (3) PaRDeS keret a motívum egészére alkalmazva (nem egy versre), (4) opcionális kapcsolódás a research sablonhoz, (6) napló-frissítés: motívum megjelölése "lezárt/önállóan feldolgozott témaként" + fájlnév `[Motívum]_tematikus.md` formátumban + `Lezart_tematikus_tanulmanyok_index.md` frissítése
 - Elkülönül a Mélyelemzéstől: az utóbbi két igehelyet vet össze, ez egy egész motívumot dolgoz fel
 
 ## Napló-jelölés — a folyamat-infó és a próza szétválasztása

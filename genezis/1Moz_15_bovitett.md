@@ -1,5 +1,7 @@
 # 1Móz 15:1-21 — bővített PaRDeS tanulmány
 
+*v4 — 2026-12-23 (F75, TM6. menet: a H4043, a H2803 és a H1285 száma a mai lekérdezés szerint; két szerkesztőhöz szóló tagmondat törölve; egy könyvnév-rövidítés; az előfordulás-oszlop neve kimondja, hogy szót számol)*
+
 *v3 — 2026-12-23 (F75, 6. menet: a 15:6 hagyományos olvasata a projekt munkahipotéziseként
 jelölve, DT1240; a Peshat „helyettesítő igazság” kifejezése kivéve; Kálvin és Wright a
 helyével; a Sod golgotai párhuzama feltételes, levezetéssel; az „Alkalmazás és
@@ -114,7 +116,7 @@ A szövetség megkötése **sötétségben** történik (napnyugta után, „nag
 > 🔗 „Mert mit mond az Írás? Hitt pedig Ábrahám az Istennek, és tulajdoníttaték az ő néki igazságul." (Róm 4:3)
 > *(kulcsszó: betudás — héberül chásav / görögül λογίζομαι, logidzomai)*
 
-Ez nem csupán tematikus visszhang, hanem **szó szerinti idézet**: Pál a Septuaginta szövegét idézi, amely a héber *chásav*-ot a görög *logidzomai* igével adja vissza — ugyanaz a „könyvelési/betudási" fogalom, amelyre Pál egész igazolástani érvelését (Róm 4) építi. Ez a kapcsolat kivételesen gazdag — érdemes lenne egy önálló összevetésre (1Móz 15:6 ↔ Róm 4:1-25 ↔ Gal 3:6 ↔ Jak 2:23) — szólj, ha szeretnéd.
+Ez nem csupán tematikus visszhang, hanem **szó szerinti idézet**: Pál a Septuaginta szövegét idézi, amely a héber *chásav*-ot a görög *logidzomai* igével adja vissza — ugyanaz a „könyvelési/betudási" fogalom, amelyre Pál egész igazolástani érvelését (Róm 4) építi. Ez a kapcsolat kivételesen gazdag — érdemes lenne egy önálló összevetésre (1Móz 15:6 ↔ Róm 4:1-25 ↔ Gal 3:6 ↔ Jak 2:23).
 
 **Remez réteg — szövetségkötési forma:**
 
@@ -153,19 +155,19 @@ Ez a kapcsolat megmutatja, hogy Ábrám szövetségkötése egy jól ismert kora
 
 A 2/a-2/e technikasor lefutott a study mind a 11 kulcsszó-sorára. 2026.09.05-i retroaktív ellenőrzés (3/b terv) lezárta a korábban dokumentálatlan אָמַן, חָשַׁב, צְדָקָה, עָנָה Origin-lánc-lépéseit.
 
-| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
+| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás (szó) | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
-| מָגֵן / magén (H4043) | ✅ | ← "védeni" triviális | 62 | nincs önálló | nem releváns | megerősítve |
+| מָגֵן / magén (H4043) | ✅ | ← "védeni" triviális | 63 | nincs önálló | nem releváns | megerősítve |
 | שָׂכָר / sákár (H7939) | ✅ | ← "bérelni" triviális | 28 | nincs önálló | nem releváns | megerősítve |
 | אָמַן (hiph.) / he'emín (H0539) | ✅ | nincs (primitív gyök) | 106 | ✅ study saját Drash-pontja | nem releváns | megerősítve |
-| חָשַׁב / chásav (H2803) | ✅ | nincs (primitív gyök) | 121 | nincs önálló | nem releváns | megerősítve |
+| חָשַׁב / chásav (H2803) | ✅ | nincs (primitív gyök) | 124 | nincs önálló | nem releváns | megerősítve |
 | צְדָקָה / cedaká (H6666) | ✅ | ← H6663 (*tsadaq*, "igaznak lenni") — standard, várt névszóképzés | 157 | ✅ Róm 4:3 | ✅ Róm 4:3 δικαιοσύνη | beépítve |
 | בָּתַר / bátar (H1334) | ✅ | nincs (primitív gyök) — a study már tudatosan elkülöníti a *karat*-tól (tematikus, nem lexikai) | 2 | ✅ már a study saját Remez pontjában | nem releváns | megerősítve |
 | תַּרְדֵּמָה / tardémá (H8639) | ✅ | ← "aludni" triviális | 7 | nincs önálló | nem releváns | megerősítve |
 | גֵּר / gér (H1616) | ✅ | ← "tartózkodni/jövevénykedni" triviális | 92 | nincs önálló | nem releváns | megerősítve |
 | עָנָה (pi.) / inná (H6031) | ✅ | nincs (primitív gyök, esetleg H6030-tal rokon) | 82 | nincs önálló | nem releváns | megerősítve |
 | עָוֺן / ávón (H5771) | ✅ | ← "elferdíteni" triviális | 233 | nincs önálló | nem releváns | megerősítve |
-| בְּרִית / brít (H1285) | ✅ | ← "vágás" — BDB nem ad etimológiát, elutasítva (ua. mint `1Moz_6v9-22`, `1Moz_9v1-17`, `1Moz_4v1-24`) | 283 | nincs önálló | nem releváns | elutasítva |
+| בְּרִית / brít (H1285) | ✅ | ← "vágás" — BDB nem ad etimológiát, elutasítva (ua. mint `1Moz_6v9-22`, `1Moz_9v1-17`, `1Moz_4v1-24`) | 284 | nincs önálló | nem releváns | elutasítva |
 
 **LXX-híd, ellenőrizve, nincs teendő:** Róm 4:3 ↔ δικαιοσύνη (G1343) és λογίζομαι (G3049) — a study 4. pontja már explicit idézi és tárgyalja ezt a verset.
 
@@ -179,4 +181,6 @@ Ez a tanulmány több új, illetve ismétlődő motívumot azonosított (hit min
 
 ---
 
-**Következő igeszakasz:** a sorozat logikus folytatása 1Mózes 16 (Hágár és Ismáel születése) — szólj, ha ezzel folytassuk.
+**Következő igeszakasz:** a sorozat logikus folytatása 1Móz 16 (Hágár és Ismáel születése).
+
+【NAPLO, F75 TM6: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H4043 | n=60 | ts=2026-12-23T21:36Z (63 szó); scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H2803 | n=122 | ts=2026-12-23T21:36Z (124 szó); scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1285 | n=264 | ts=2026-12-23T21:36Z (284 szó)】

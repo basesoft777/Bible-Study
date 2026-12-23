@@ -1,5 +1,7 @@
 # 1Móz 2:4-7 — Bővített PaRDeS tanulmány
 
+*v6 — 2026-12-23 (F75, TM6. menet: egy hiányzó kiejtés és egy négyjegyű Strong-szám)*
+
 *v5 — 2026-12-23 (F75, 11. menet: a Sod görög kontrasztja levezetést
 kapott a Peshatból és a 2. pont megjegyzéséből, az utolsó Ádámra mutató
 olvasat pedig feltételes alakot; a párja a 4. szakaszban ehhez igazítva;
@@ -54,7 +56,7 @@ definíciójával, ami Walton érvét támasztja alá; új, kötelező 7. szakas
 | 2:4 | תוֹלְדוֹת | *toldot* | H8435 | nemzetségek, eredettörténet |
 | 2:7 | יָצַר (וַיִּיצֶר) | *jacar* (*vajjícer*) | H3335 | formálni (mint fazekas az agyagot) |
 | 2:7 | עָפָר | *afar* | H6083 | por |
-| 2:7 | אֲדָמָה | *adamá* | H127 | termőföld |
+| 2:7 | אֲדָמָה | *adamá* | H0127 | termőföld |
 | 2:7 | נָפַח (וַיִּפַּח) | *nafach* (*vajjipach*) | H5301 | lehelni, befújni |
 | 2:7 | נִשְׁמַת חַיִּים | *nismat chajjim* | H5397/H2416 | élet lehelete |
 | 2:7 | נֶפֶשׁ חַיָּה | *nefes chajjá* | H5315/H2416 | élő lélek, élőlény |
@@ -63,7 +65,7 @@ definíciójával, ami Walton érvét támasztja alá; új, kötelező 7. szakas
 
 **Károli-fordítás:** *2:4:* "Ez az égnek és a földnek eredete, a mikor teremtettek. Mikor az Úr Isten a földet és az eget teremté," *2:5-6:* "és a mezőnek semmi fűszála sem vala még a földön, mert az Úr Isten még nem bocsátott vala esőt a földre; és ember sem vala, ki a földet mívelje; azonban pára szállott vala fel a földről, és megnedvesíté a föld egész színét." *2:7:* "És formálta vala az Úr Isten az embert a földnek porából, és lehellett vala az ő orrába életnek lehelletét. Így lőn az ember élő lélekké."
 
-**⚠️ Megjegyzés a héber נֶפֶשׁ (*nefes*) és a görög fordítás kapcsolatáról:** A Septuaginta a נֶפֶשׁ חַיָּה kifejezést ψυχὴν ζῶσαν (*pszükhén zószan*, "élő lélek") szavakkal adja vissza — ez az a pont, amelyre Pál később, 1Kor 15:45-ben szó szerint hivatkozik, amikor az első Ádámot (*pszükhé*) az utolsó Ádámmal, Krisztussal (*pneuma zóopoiun*, "megelevenítő szellem") állítja szembe. Lásd a Sod réteg kereszthivatkozását lent.
+**⚠️ Megjegyzés a héber נֶפֶשׁ (*nefes*) és a görög fordítás kapcsolatáról:** A Septuaginta a נֶפֶשׁ חַיָּה (*nefes chajjá*) kifejezést ψυχὴν ζῶσαν (*pszükhén zószan*, "élő lélek") szavakkal adja vissza — ez az a pont, amelyre Pál később, 1Kor 15:45-ben szó szerint hivatkozik, amikor az első Ádámot (*pszükhé*) az utolsó Ádámmal, Krisztussal (*pneuma zóopoiun*, "megelevenítő szellem") állítja szembe. Lásd a Sod réteg kereszthivatkozását lent.
 
 **Megjegyzés a יְהוָה אֱלֹהִים (*JHVH Elohím*, "Úr Isten") összetett névről:** Ez az első hely a Tórában, ahol a transzcendens teremtő-név (Elohím) és a személyes szövetségi név (JHVH) együtt szerepel — összhangban a szakasz közeli, személyes hangvételével, szemben az 1:1-2:3 kozmikus léptékű "Elohím"-elbeszélésével.
 

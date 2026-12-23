@@ -1,5 +1,7 @@
 # 1Móz 4:1-24 — bővített PaRDeS tanulmány
 
+*v4 — 2026-12-23 (F75, TM6. menet: a *másal* nem ritka szó; a Kain-jel képviselő nélküli „valószínűbb értelmezése” helyett a 4:15 szövege; az önellenőrzés terminológiai sora; egy szerkesztőhöz szóló tagmondat törölve; négyjegyű Strong-szám)*
+
 *v3 — 2026-12-23 (F75, 3. menet: a 4:2 kulcsszava H1892 helyett H1893, mert
 a versben Ábel személyneve áll; a Nód-kérdésből a nem igazolt jelképes
 olvasat kikerült, a földrajzi olvasat megnevezett képviselőket kapott;
@@ -72,7 +74,7 @@ Elbeszélés (narratíva), amely a bűnbeesés (3. fejezet) közvetlen folytatá
 | 4:7 | מָשַׁל | *másal* | H4910 | „uralkodni" |
 | 4:10 | דְּמֵי | *demé* | H1818 (tsz.) | „vérek" (többes szám — a szöveg hagyományos zsidó magyarázata szerint Ábel és utódainak ki nem folyt vére) |
 | 4:12 | נָע וָנָד | *ná vánád* | H5128/H5110 | „bujdosó és kóborló" — igepár, gyök szerint rokon a „Nód" (נוֹד) helynévvel |
-| 4:15 | אוֹת | *ot* | H226 | „jel" |
+| 4:15 | אוֹת | *ot* | H0226 | „jel" |
 | 4:16 | נוֹד | *Nod* | H5113 | „bujdosás (földje)" — helynév, de jelentése szerint önmaga is „bolyongást" jelent |
 
 【NAPLO: a 4:2 Strong-száma 2026-12-23-án javítva (korábban H1892). A versben: scope=range:1Móz 4:2 | forras=TAHOT_kivonat.tsv | strong=H1893 | n=1 | ts=2026-12-23T17:08Z; a korábbi szám a fejezetben: scope=range:1Móz 4 | forras=TAHOT_kivonat.tsv | strong=H1892 | n=0 | ts=2026-12-23T17:08Z】
@@ -115,7 +117,7 @@ A תְּשׁוּקָה (*tesuká*) szó tudatos megismétlése a 3:16 és a 4:7 
 ### ⚠️ Vitatott pontok
 
 - **Miért utasította el Isten Kain áldozatát?** Egyesek (pl. Gordon **Wenham**, Derek **Kidner**) a felajánlás *típusára* helyezik a hangsúlyt — Ábel véres, elsőszülött-áldozata szemben Kain gabona-felajánlásával —, míg mások (pl. Victor **Hamilton**, Bruce **Waltke**) hangsúlyozzák, hogy a szöveg nem mond semmit az áldozat típusának hierarchiájáról, és a probléma Kain *szívében/hozzáállásában* keresendő (ezt támogatja a Zsid 11:4 is, amely a *hit* különbségét emeli ki, nem az áldozat anyagát).
-- **A „Kain jele" mibenléte.** A szöveg nem specifikálja a jel formáját; történelmileg léteztek (ma egyöntetűen elutasított, tudományosan és erkölcsileg tarthatatlan) fajgyűlölő félreértelmezések, amelyek a jelet bőrszínnel azonosították — ezeket a mai kommentárirodalom (pl. **Hamilton**, **Westermann**) egyértelműen és határozottan elveti; a jel valószínűbb értelmezése egy védelmet jelző isteni ígéret vagy külső jel (esetleg testi jegy), amelynek pontos formája nyitott kérdés marad.
+- **A „Kain jele" mibenléte.** A szöveg nem specifikálja a jel formáját; történelmileg léteztek (ma egyöntetűen elutasított, tudományosan és erkölcsileg tarthatatlan) fajgyűlölő félreértelmezések, amelyek a jelet bőrszínnel azonosították — ezeket a mai kommentárirodalom (pl. **Hamilton**, **Westermann**) egyértelműen és határozottan elveti; a szöveg a jelnek csak a célját mondja meg: senki meg ne ölje Kaint, aki rátalál (4:15). A formája nyitott kérdés marad.
 - **Nód földrajzi helye.** **Josephus Flavius** (*A zsidók története* I.2.2) valóságos helynek veszi, ahol Kain letelepedett és várost épített. **Keil–Delitzsch** és a *Cambridge Bible* az 1Móz 4:16 magyarázatában a nevet „bujdosás" értelműnek, a vidéket pedig meghatározhatatlannak tartja.
 - **A 4. és 5. fejezet genealógiájának viszonya.** A két listában több azonos vagy hasonló név szerepel (Hénok, Lámek, Metusélah/Metusaél) — vitatott, hogy ez két, egymástól független hagyomány párhuzamos lejegyzése-e (**Westermann**), vagy tudatos irodalmi kontraszt a kainita és a sétita vonal között (**Waltke**, **Hamilton**: a Kain-vonal kultúrateremtő, de Istent nem említő nemzedékek; a Séth-vonal az Úr nevének segítségül hívásával zárul).
 
@@ -139,7 +141,7 @@ A תְּשׁוּקָה (*tesuká*) szó tudatos megismétlése a 3:16 és a 4:7 
 > 🔗 „...és a te vágyakozásod a te férjed felé lesz, ő pedig uralkodik te rajtad." (1Móz 3:16, Károli)
 > *(kulcsszó: vágyakozás — héberül tesuká, uralkodás — héberül másal)*
 
-**Miért kapcsolódik:** a 4:7 szó szerint, ugyanazzal a két ritka szóval idézi vissza a 3:16 szerkezetét — a bűn Kainhoz való viszonyát a nő-férfi bukott viszonyának mintájára írja le. *Ismétlődő motívum korábbi tanulmányodból: a „tesuká" szó (H8669) az egész Szentírásban mindössze háromszor fordul elő — 1Móz 3:16, 1Móz 4:7, és Én 7:10 —, ezért ez a kapcsolat különösen erős, konkordancia-alapú azonosítás, nem csupán tartalmi rokonság.*
+**Miért kapcsolódik:** a 4:7 szó szerint, ugyanazzal a két szóval idézi vissza a 3:16 szerkezetét — a bűn Kainhoz való viszonyát a nő-férfi bukott viszonyának mintájára írja le. *Ismétlődő motívum korábbi tanulmányodból: a „tesuká" szó (H8669) az egész Szentírásban mindössze háromszor fordul elő — 1Móz 3:16, 1Móz 4:7, és Én 7:10 —, ezért ez a kapcsolat különösen erős, konkordancia-alapú azonosítás, nem csupán tartalmi rokonság.*
 
 【NAPLO: a *tesuká* harmadik helye 2026-12-23-án javítva (korábban 7:11); 3 igehely, 3 szó-előfordulás: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H8669 | n=3 | ts=2026-12-23T17:33Z】
 
@@ -150,7 +152,7 @@ A תְּשׁוּקָה (*tesuká*) szó tudatos megismétlése a 3:16 és a 4:7 
 
 **Miért kapcsolódik:** János apostol Kaint kifejezetten *erkölcsi minta-ellentétként* állítja a testvéri szeretet parancsa mellé — a Drash-ban levezetett „vagyunk-e egymás őrzői" tanítás újszövetségi, direkt alkalmazása.
 
-**Ez a kapcsolat érdemes lenne egy önálló összevetésre** — szólj, ha szeretnéd, mivel az 1Ján 3:11-15 tágabb szakasza (a szeretet-gyűlölet ellentétpár egészen a „lelki gyilkosságig" való kiterjesztéssel) messze túlmutat egyetlen igehelyen.
+**Ez a kapcsolat érdemes lenne egy önálló összevetésre**, mivel az 1Ján 3:11-15 tágabb szakasza (a szeretet-gyűlölet ellentétpár egészen a „lelki gyilkosságig" való kiterjesztéssel) messze túlmutat egyetlen igehelyen.
 
 **Sod szinten:**
 
@@ -207,7 +209,7 @@ A 2/a-2/e technikasor lefutott a study mind a 12 kulcsszó-sorára (2. pont táb
 ## Terminológiai és formai önellenőrzés
 
 - Kiejtés minden görög/héber szó mellett: ✔
-- „Szent Szellem"/„spirituális" terminológia: nem volt releváns előfordulás ebben a szakaszban (nincs πνεῦμα-hivatkozás), ezért nem alkalmazandó — jelezve.
+- „Szent Szellem": nem volt releváns előfordulás ebben a szakaszban; „spirituális": a Sodban, a szabály szerint — ✔
 - Igehely-rövidítések szóköz nélkül: ✔
 - ⚠️ csak érdemi vitánál, nevesített képviselőkkel: ✔
 - 4 formai szabályok (inline elhelyezés, irányjelölés, félkövér közös szó, 🔗 blokk, zárójeles kiejtés, max 1-2/szint, összegző mondat): ✔
@@ -219,3 +221,5 @@ A 2/a-2/e technikasor lefutott a study mind a 12 kulcsszó-sorára (2. pont táb
 ## Javasolt következő igeszakasz
 
 A `PaRDeS_motivumok.md` „Feldolgozott igeszakaszok" táblázata szerint a sorozat logikus következő lépése **1Móz 4:25 – 5:32** (Séth vonala, a Sétita genealógia) volna — ez közvetlenül folytatná a most megnyitott Kain-vonal/Séth-vonal kontrasztot, és várhatóan tovább bővítené a „por/formáltatás" motívumot (a genealógiai halál-refrén: „és meghala").
+
+【NAPLO, F75 TM6: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H4910 | n=74 | ts=2026-12-23T21:37Z (81 szó); scope=range:1Móz 4:15 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv+Karoli_KH_MEK.tsv(MEK 00161)+Karoli_KH_javitott.tsv | n=0 | ts=2026-12-23T21:37Z】

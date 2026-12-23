@@ -1,8 +1,10 @@
-# PaRDeS motívum-napló — Changelog (v1–v56)
+# PaRDeS motívum-napló — Changelog (v1–v57)
 
 *Kiszervezve a `motivumlog/PaRDeS_motivumok.md`-ből (F0.6, 2026.09.13) — a fő fájl 149,9 KB-jának jelentős részét (a teljes ív egy motívumra vetítve háromszor is beolvasódó fájl, l. `ATALAKITASI_TERV.md.md` 8.1) a verziónkénti változástörténet tette ki, amely egyetlen tanulmány megírásához sem szükséges. Az aktuális állapotot mindig `PaRDeS_motivumok.md` tartalmazza; ez a fájl csak a történeti nyomkövetéshez kell.*
 
 ---
+
+*v57 — 2026-12-23 (F75 TM6: az *inná* [H6031] második helye 16:11 helyett 16:9, négy helyen; az Ef 4:24 az *eikón* [G1504] igehelyei közül kikerült, mert a szó nem áll benne, tematikus párhuzamként marad. A motívumok határa, számlálása és küszöbe nem változott.)*
 
 *v56 — 2026.09.11 (a "bűn következményeinek gyűrűzése" motívum
 [`[ID: HAMART-001]`] ✅ LEZÁRVA, önálló tematikus tanulmányban

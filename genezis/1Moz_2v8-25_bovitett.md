@@ -1,5 +1,7 @@
 # 1Móz 2:8–25 — Bővített PaRDeS tanulmány
 
+*v6 — 2026-12-23 (F75, TM6. menet: a Jel 22:1-2 és a 4Móz 3:7-8 idézete a Károli szövege szerint; a μέσῳ (*meszó*) lelete az élet fája sorába került; öt elavult előfordulásszám; a *cela* egységes átírása; a motívumnaplóra váró, elavult bekezdés törölve; négyjegyű Strong-számok; az előfordulás-oszlop neve kimondja, hogy szót számol)*
+
 *v5 — 2026-12-23 (F75, 12. menet: a Sod Efézus-hivatkozása levezetést
 kapott a Peshat és a Drash 2:24-ről szóló pontjából, és a 4. szakaszbeli
 párjával együtt Pál olvasataként áll; a 2:25 és a 3:1 hasonló hangzásáról
@@ -106,10 +108,10 @@ Az előző tanulmány (1Móz 2:4-7) az ember porból való megformálását (*ja
 | Vers | Héber szó | Kiejtés | Strong-szám | Jelentés |
 |---|---|---|---|---|
 | 2:21/2:22 ⚠️ | צֵלָע | *cela* | H6763 | oldalborda / oldal — **TÖBBSZÖRÖS ELŐFORDULÁS, PONTOSÍTANDÓ** (lásd megjegyzés a táblázat után) |
-| 2:22/2:23 ⚠️ | אִשָּׁה | *issá* | H802 | asszony — **TÖBBSZÖRÖS ELŐFORDULÁS, PONTOSÍTANDÓ** (lásd megjegyzés a táblázat után) |
-| 2:23 | אִישׁ | *is* | H376 | férfi |
+| 2:22/2:23 ⚠️ | אִשָּׁה | *issá* | H0802 | asszony — **TÖBBSZÖRÖS ELŐFORDULÁS, PONTOSÍTANDÓ** (lásd megjegyzés a táblázat után) |
+| 2:23 | אִישׁ | *is* | H0376 | férfi |
 
-**⚠️ Megjegyzés a צֵלָע (*cela*) és az אִשָּׁה (*issá*) vershez rendeléséről:** mindkét szó két egymást követő versben is előfordul ebben a szakaszban — צֵלָע (H6763) 1Móz 2:21-ben (amikor JHVH kiveszi a bordát) és 1Móz 2:22-ben is (amikor "megépíti" belőle az asszonyt); אִשָּׁה (H802) 1Móz 2:22-ben (amikor asszonnyá formálja) és 1Móz 2:23-ban is (amikor az ember "asszonynak" nevezi). A táblázat egységes alakjai nem választják külön a konkrét előfordulást — emberi döntésre bízva, hogy a join-táblába melyik (vagy mindkét) előfordulás kerüljön be.
+**⚠️ Megjegyzés a צֵלָע (*cela*) és az אִשָּׁה (*issá*) vershez rendeléséről:** mindkét szó két egymást követő versben is előfordul ebben a szakaszban — צֵלָע (H6763) 1Móz 2:21-ben (amikor JHVH kiveszi a bordát) és 1Móz 2:22-ben is (amikor "megépíti" belőle az asszonyt); אִשָּׁה (H0802) 1Móz 2:22-ben (amikor asszonnyá formálja) és 1Móz 2:23-ban is (amikor az ember "asszonynak" nevezi). A táblázat egységes alakjai nem választják külön a konkrét előfordulást — emberi döntésre bízva, hogy a join-táblába melyik (vagy mindkét) előfordulás kerüljön be.
 
 **Szó szerinti tükörfordítás:** "És hullatott (*vajjapél*) JHVH Isten mély álmot (*tardémá*) az emberre (*al-ha-adám*), és elaludt (*vajjisan*); és vett (*vajjikkach*) egyet (*achat*) oldalbordái közül (*mictzalotáv*), és bezárta (*vajjiszgor*) hússal (*bászár*) a helyét (*tachténná*). És építette (*vajjíven*) JHVH Isten az oldalbordát (*et-ha-cela*), amit vett (*aser-lakach*) az emberből (*min-ha-adám*), asszonnyá (*le-issá*), és hozta (*vajviéhá*) az emberhez (*el-ha-adám*). És mondta (*vajjómer*) az ember (*ha-adám*): ez most (*zot happaam*) csont (*ecem*) csontjaimból (*meacamáj*) és hús (*uvászár*) húsomból (*mibszárí*); ennek neveztetik (*lezot jiqqaré*) asszony (*issá*), mert (*ki*) férfiból (*meis*) vétetett ez (*lukachá-zot*)."
 
@@ -122,7 +124,7 @@ Az előző tanulmány (1Móz 2:4-7) az ember porból való megformálását (*ja
 | Vers | Héber szó | Kiejtés | Strong-szám | Jelentés |
 |---|---|---|---|---|
 | 2:24 | דָּבַק | *dávak* | H1692 | ragaszkodni, hozzátapadni |
-| 2:24 | בָּשָׂר אֶחָד | *bászár echád* | H1320/H259 | egy test |
+| 2:24 | בָּשָׂר אֶחָד | *bászár echád* | H1320/H0259 | egy test |
 | 2:25 | עֲרוּמִּים | *arummím* | H6174 | mezítelenek |
 
 **Szó szerinti tükörfordítás:** "Ezért (*al-kén*) elhagyja (*jaazov*) a férfi (*is*) atyját (*et-avív*) és anyját (*veet-immó*), és ragaszkodik (*vedavaq*) feleségéhez (*beistó*), és lesznek (*vehajú*) egy testté (*levászár echád*). És voltak (*vajjihjú*) ketten meztelenek (*sneihem arummím*), az ember (*ha-adám*) és felesége (*veistó*), és nem szégyenkeztek (*velo jitboszászú*)."
@@ -169,14 +171,14 @@ Az "egy testté" (*bászár echád*) válás a Peshat szerint a férfi és a fel
 **Peshat** — [az **élet fája** eszkatologikus visszatérése]
 
 > 🔗 ⇒ **Jel 22:1-2** *(beteljesedés)*
-> *"...és mutata nékem tiszta életnek folyóvizét... az élet fája, mely tizenkét gyümölcsöt terem..."* **(kulcsszó: élet fája — görögül *xülon tész zóész*, a héber *ec ha-chajjím* megfelelője)**
+> *"És megmutatá nékem az élet vizének tiszta folyóját… életnek fája vala, mely tizenkét gyümölcsöt terem vala…"* **(kulcsszó: élet fája — görögül *xülon tész zóész*, a héber *ec ha-chajjím* megfelelője)**
 > Az Éden kertjéből kitiltott **élet fája** a Jelenések könyvében, az új teremtésben tér vissza — a kezdet és a vég összekapcsolódik. A kapcsolat egy második lexikai szálon is megerősíthető: az LXX 1Móz 2:9 szerint az élet fája **"a paradicsom közepén"** (ἐν **μέσῳ** τῷ παραδείσῳ) állt — ugyanez a görög szó (**μέσῳ**, "közepette") tér vissza Jel 22:2-ben is, a várost átszelő utca leírásánál. Nemcsak a tárgy (élet fája), hanem a térbeli elhelyezés kifejezése is lexikailag egyezik.
 
 **Remez** — [a **munka és őrzés** mint szentélyi szolgálat]
 
 > 🔗 ↔ **4Móz 3:7-8** *(párhuzam)*
-> *"És őrizzék [*sámar*] a mi reájok bízatott, és az egész gyülekezetnek őrizetit... hogy szolgálják [*avad*] a sátor szolgálatját."*
-> Ugyanaz a két ige — **munkálni** (*avad*) és **őrizni** (*sámar*) — együtt, ugyanabban a kombinációban, itt a léviták szent sátor körüli szolgálatára vonatkozik. Erre épül a Remez rétegben javasolt szentély-párhuzam, amely vitatott (l. a Drash ⚠️ (1) pontját).
+> *"És ügyeljenek az ő ügyére… hogy végezhessék a hajlék körül való szolgálatot. Ügyeljenek pedig a gyülekezet sátorának minden eszközére is…"*
+> A héber szövegben ugyanaz a két ige — **munkálni** (*avad*) és **őrizni** (*sámar*) — áll együtt, ugyanabban a kombinációban, itt a léviták szent sátor körüli szolgálatára vonatkozik. Erre épül a Remez rétegben javasolt szentély-párhuzam, amely vitatott (l. a Drash ⚠️ (1) pontját).
 
 **Drash** — [a házasság mint Istentől rendelt **szövetség**]
 
@@ -195,8 +197,6 @@ Az "egy testté" (*bászár echád*) válás a Peshat szerint a férfi és a fel
 【NAPLO: Ef 5:31 az 1Móz 2:24 kereszthivatkozásai közt: scope=range:1Móz 2:24 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv+Karoli_KH_MEK.tsv(MEK 00161)+Karoli_KH_javitott.tsv | n=4 | ts=2026-12-23T17:10Z】
 
 *Összegzés:* Ezek az igehelyek együtt mutatják, hogy 1Móz 2:8-25 nem elszigetelt előtörténet: a kert és az élet fája az új teremtésben tér vissza, a munka-megbízás a szent sátor szolgálatában folytatódik, a házassági egység pedig a Szentírás egészén át — egészen az apostoli "nagy titok" kijelentéséig — normatív és mélyülő jelentést nyer.
-
-**Új motívum, amit érdemes felvenni a `PaRDeS_motivumok.md` naplóba:** "munka mint szentélyi szolgálat (avad-sámar)" és "egy test — házasság mint Krisztus-egyház misztériuma".
 
 ---
 
@@ -227,22 +227,22 @@ A Talmud (Erubin 18a) és több midrás hagyomány szerint az első ember eredet
 
 A 2/a-2/e technikasor lefutott a study mind a 14 kulcsszavára. 2026.09.05-i retroaktív ellenőrzés (3/b terv) lezárta a korábban a prózában nem explicit dokumentált hat kulcsszót (לֹא, טוֹב, אִשָּׁה, אִישׁ, דָּבַק, אֶחָד) — mindegyik triviálisnak/lezártnak bizonyult, nincs új tartalom.
 
-| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
+| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás (szó) | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
 | גַּן / gan (H1588) | ✅ | ← H1598 "védeni" — triviális | 42 | nincs önálló | nem releváns | megerősítve |
 | עֵדֶן / éden (H5731) | ✅ | ← H5730 "gyönyör" — triviális (már a jelentés-oszlopban) | 16 | nincs önálló | nem releváns | megerősítve |
-| עֵץ הַחַיִּים (H6086+H2416) | ✅ | H6086←H6095 "bezárni" triviális; H2416←H2421 "élni" triviális | 329 / 498 | nincs önálló | nem releváns | megerősítve |
+| עֵץ הַחַיִּים / ec ha-chajjím (H6086+H2416) | ✅ | H6086←H6095 "bezárni" triviális; H2416←H2421 "élni" triviális | 330 / 498 | nincs önálló | ✅ 1Móz 2:9 ↔ Jel 22:2 (μέσῳ, *meszó*; a közös szó a fa helyét jelöli) | megerősítve |
 | עֵץ הַדַּעַת טוֹב וָרָע (H6086+H1847) | ✅ | H1847←H3045 "tudni" triviális | 92 | nincs önálló | nem releváns | megerősítve |
 | עָבַד / avad (H5647) | ✅ | nincs (primitív gyök) | 288 | nincs önálló | nem releváns | megerősítve |
 | שָׁמַר / sámár (H8104) | ✅ | nincs (primitív gyök) | 469 | nincs önálló | nem releváns | megerősítve |
-| לֹא־טוֹב (H3808+H2896) | ✅ | H3808 nincs (primitív partikula); H2896←H2895 "kedvesnek lenni" triviális | 5166 / 538 | nincs önálló | nem releváns | megerősítve |
+| לֹא־טוֹב / ló tóv (H3808+H2896) | ✅ | H3808 nincs (primitív partikula); H2896←H2895 "kedvesnek lenni" triviális | 5170 / 538 | nincs önálló | nem releváns | megerősítve |
 | עֵזֶר כְּנֶגְדּוֹ / ézer kenegdó (H5828+H5048) | ✅ | H5828←H5826 "segíteni" triviális; H5048←H5046 "közölni" triviális | 21 / 151 | nincs önálló | nem releváns | megerősítve |
-| צֵלָע / céla (H6763) | ✅ | ← H6760 "sántítani" — denominatív irány fordított, nem ad új tartalmat | 40 | nincs önálló | nem releváns | elutasítva |
-| אִשָּׁה / issá (H802) | ✅ | feminine of H376 — a study saját Peshat pontja explicit tárgyalja (2:23 szójáték) | 781 | ✅ már a study fő szövegében (2:23) | nem releváns | beépítve a fő szövegben |
-| אִישׁ / is (H376) | ✅ | bizonytalan eredetű gyök (BDB) | 1663 | l. issá sor | nem releváns | megerősítve |
-| דָּבַק / dávak (H1692) | ✅ | nincs (primitív gyök) | 52 | nincs önálló | nem releváns | megerősítve |
-| בָּשָׂר אֶחָד / bászár echád (H1320+H0259) | ✅ | H1320←H1319 "hírt hozni" triviális; H0259←H0258 (szám-gyök) triviális | 269 / 971 | nincs önálló | nem releváns | megerősítve |
-| עֲרוּמִּים / arummím (H6174) | ✅ | ↔ H6175 (3:1) — Strong közös gyököt (H6191) jelez, BDB NEM erősíti meg | 16 | ✅ hangzásbeli közelség, nem lexikai gyök (l. Remez) | ✅ 1Móz 2:9 ↔ Jel 22:2 (μέσῳ, *meszó*) | beépítve, etimológiai fenntartással |
+| צֵלָע / cela (H6763) | ✅ | ← H6760 "sántítani" — denominatív irány fordított, nem ad új tartalmat | 40 | nincs önálló | nem releváns | elutasítva |
+| אִשָּׁה / issá (H0802) | ✅ | feminine of H0376 — a study saját Peshat pontja explicit tárgyalja (2:23 szójáték) | 781 | ✅ már a study fő szövegében (2:23) | nem releváns | beépítve a fő szövegben |
+| אִישׁ / is (H0376) | ✅ | bizonytalan eredetű gyök (BDB) | 1664 | l. issá sor | nem releváns | megerősítve |
+| דָּבַק / dávak (H1692) | ✅ | nincs (primitív gyök) | 54 | nincs önálló | nem releváns | megerősítve |
+| בָּשָׂר אֶחָד / bászár echád (H1320+H0259) | ✅ | H1320←H1319 "hírt hozni" triviális; H0259←H0258 (szám-gyök) triviális | 270 / 971 | nincs önálló | nem releváns | megerősítve |
+| עֲרוּמִּים / arummím (H6174) | ✅ | ↔ H6175 (3:1) — Strong közös gyököt (H6191) jelez, BDB NEM erősíti meg | 16 | ✅ hangzásbeli közelség, nem lexikai gyök (l. Remez) | nem releváns | beépítve, etimológiai fenntartással |
 
 【NAPLO: a javított előfordulásszámok, szó-előfordulásban (az n igehelyet számol): *ézer* 21: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H5828 | n=21 | ts=2026-12-23T17:33Z; *echád* 971: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H0259 | n=740 | ts=2026-12-23T17:33Z】
 
@@ -250,8 +250,10 @@ A 2/a-2/e technikasor lefutott a study mind a 14 kulcsszavára. 2026.09.05-i ret
 
 ---
 
-*Belső önellenőrzés: kiejtés ✓, ⚠️ + nevesített képviselők ✓, arányok ✓, kereszthivatkozás-formátum, cím, idézett szöveg és kulcsszó-zárójel ✓, motívum-napló-frissítés szükségessége jelezve ✓, Sod fegyelmezettsége (a "titok" kifejezetten a szövegből, Ef 5:32-ből fakad, nem önkényes) ✓, fordítás-szabály ✓, igehely-formátum ✓, 0. és 1/b. pontok indoklással aktiválva ✓.*
+*Belső önellenőrzés: kiejtés ✓, ⚠️ + nevesített képviselők ✓, arányok ✓, kereszthivatkozás-formátum, cím, idézett szöveg és kulcsszó-zárójel ✓, Sod fegyelmezettsége (a "titok" kifejezetten a szövegből, Ef 5:32-ből fakad, nem önkényes) ✓, fordítás-szabály ✓, igehely-formátum ✓, 0. és 1/b. pontok indoklással aktiválva ✓.*
 
 ---
 
-**Sorozat-folytatás:** a logikailag következő szakasz **1Mózes 3** (a bűneset elbeszélése) — a 2:25 záró mondata (mezítelenség szégyen nélkül) közvetlenül ebbe vezet át.
+**Sorozat-folytatás:** a logikailag következő szakasz **1Móz 3** (a bűneset elbeszélése) — a 2:25 záró mondata (mezítelenség szégyen nélkül) közvetlenül ebbe vezet át.
+
+【NAPLO, F75 TM6: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H6086 | n=289 | ts=2026-12-23T21:37Z (330 szó); scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H3808 | n=3952 | ts=2026-12-23T21:37Z (5170 szó); scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H0376 | n=1431 | ts=2026-12-23T21:37Z (1664 szó); scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1692 | n=52 | ts=2026-12-23T21:37Z (54 szó); scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1320 | n=241 | ts=2026-12-23T21:37Z (270 szó); scope=range:4Móz 3:7 | forras=TAHOT_kivonat.tsv | strong=H5647 | n=1 | ts=2026-12-23T21:37Z; scope=range:4Móz 3:7 | forras=TAHOT_kivonat.tsv | strong=H8104 | n=1 | ts=2026-12-23T21:37Z; scope=range:4Móz 3:8 | forras=TAHOT_kivonat.tsv | strong=H5647 | n=1 | ts=2026-12-23T21:37Z; scope=range:4Móz 3:8 | forras=TAHOT_kivonat.tsv | strong=H8104 | n=1 | ts=2026-12-23T21:37Z; scope=range:Jel 22:1 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv+Karoli_KH_MEK.tsv(MEK 00161)+Karoli_KH_javitott.tsv | n=0 | ts=2026-12-23T21:37Z; scope=range:Jel 22:2 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv+Karoli_KH_MEK.tsv(MEK 00161)+Karoli_KH_javitott.tsv | n=3 | ts=2026-12-23T21:37Z; scope=range:4Móz 3:7 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv+Karoli_KH_MEK.tsv(MEK 00161)+Karoli_KH_javitott.tsv | n=4 | ts=2026-12-23T21:37Z; scope=range:4Móz 3:8 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv+Karoli_KH_MEK.tsv(MEK 00161)+Karoli_KH_javitott.tsv | n=0 | ts=2026-12-23T21:37Z】

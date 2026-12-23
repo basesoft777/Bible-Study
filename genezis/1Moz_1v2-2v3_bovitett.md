@@ -1,5 +1,7 @@
 # 1Móz 1:2 – 2:3 — Bővített PaRDeS tanulmány
 
+*v8 — 2026-12-23 (F75, TM6. menet: a teremtés napjainak vitájában a két szervezet, Henry Morris és Hugh Ross helyett Keil és Delitzsch, illetve az Ellicott-féle kommentár képviseli az olvasatokat, a két olvasat marad; a H8415 és a H0216 száma; két archív tanulmány teljes útvonala; négyjegyű Strong-számok; az előfordulás-oszlop neve kimondja, hogy szót számol)*
+
 *v7 — 2026-12-23 (F75, 7. menet: az Isten képmásáról szóló lexikai érv javított számokkal, a projekt
 olvasataként jelölve, a királyszobor-párhuzam Middletonnál megnevezve [DT1242]; a *bará* igéről szóló
 állítás igetörzsre szűkítve [DT1241]; a *tohú vavohú* elavult naplójegyzete a mai állapotra cserélve
@@ -88,9 +90,9 @@ A szerkezet két hármas blokkra oszlik: az 1-3. nap a **terek kialakítása** (
 
 | Vers | Héber szó | Kiejtés | Strong-szám | Jelentés |
 |---|---|---|---|---|
-| 1:2 | תֹהוּ וָבֹהוּ | *tohú vavohú* | H8414/H922 | kietlen és puszta, formátlan üresség |
+| 1:2 | תֹהוּ וָבֹהוּ | *tohú vavohú* | H8414/H0922 | kietlen és puszta, formátlan üresség |
 | 1:2 | תְהוֹם | *tehóm* | H8415 | mélység, őstenger |
-| 1:2 | רוּחַ אֱלֹהִים | *ruach elohím* | H7307/H430 | Isten Szelleme/Lehelete |
+| 1:2 | רוּחַ אֱלֹהִים | *ruach elohím* | H7307/H0430 | Isten Szelleme/Lehelete |
 | 1:2 | מְרַחֶפֶת | *merachefet* | H7363 | lebegett, ráborult (madár fészke fölött szárnyaló mozdulat) |
 
 **⚠️ Megjegyzés a תְהוֹם (*tehóm*) gyökeréről (helyesbítve, 2026.09.02):** a szó a הום-gyökből ered — ezt a BDB **nem** a תְהוֹם (H8415) szócikke alatt, hanem **külön, H1949 Strong-szám alatt** hozza (a H8415 szócikk "Origin: from H1949" hivatkozással utal rá). A H1949 gyök jelentése: "morajlani, zúgni" (*murmur, roar* — TBESH és a teljes BDB egyaránt megerősíti). A *tehóm* tehát nemcsak térbeli mélységet, hanem hangzó, morajló minőséget is hordoz — ez korábban tévesen "forrás nélkülinek" lett minősítve egy hiányos ellenőrzés miatt; most, a helyes Strong-számon (H1949) megerősítve.
@@ -110,9 +112,9 @@ A szerkezet két hármas blokkra oszlik: az 1-3. nap a **terek kialakítása** (
 
 | Vers | Héber szó | Kiejtés | Strong-szám | Jelentés |
 |---|---|---|---|---|
-| 1:3 | וַיֹּאמֶר | *vajjómer* | H559 | és mondta |
+| 1:3 | וַיֹּאמֶר | *vajjómer* | H0559 | és mondta |
 | 1:3 | יְהִי | *jehí* | H1961 | legyen (jussiv alak) |
-| 1:3 | אוֹר | *ór* | H216 | fény, világosság |
+| 1:3 | אוֹר | *ór* | H0216 | fény, világosság |
 
 **Szó szerinti tükörfordítás:** "És mondta (*vajjómer*) Isten: legyen (*jehí*) fény (*ór*), és lett fény."
 
@@ -224,8 +226,8 @@ tartalmát — enélkül az ember léte a zsoltáros szavával csak "árnyék",
 "látszat" marad.
 
 ⚠️ **Vitatott pont 1 — a teremtés napjainak értelmezése:**
-- **Henry Morris és John Whitcomb** (*The Genesis Flood*, ifjú-föld kreacionizmus, Institute for Creation Research) szerint a hat nap szó szerinti, egymást követő 24 órás nap, a föld kora néhány ezer év.
-- **Hugh Ross** (nap-korszak/*day-age* elmélet, Reasons to Believe) szerint a héber *jom* (nap) hosszú korszakokat is jelenthet, összhangban a modern geológiai-kozmológiai kormeghatározással.
+- **Keil és Delitzsch** egyszerű földi napoknak veszi a hat napot, mert este és reggel határolja őket ([kommentár az 1Móz 1:5-höz](https://biblehub.com/commentaries/kad/genesis/1.htm)). **John Whitcomb** (*The Genesis Flood*, ifjú-föld kreacionizmus) szerint is szó szerinti, egymást követő 24 órás napok ezek, a föld kora pedig néhány ezer év.
+- Az **Ellicott-féle kommentár** (az 1Móz magyarázója R. Payne Smith) a nap-korszak (*day-age*) olvasatot képviseli: a teremtés napja nem 24 óra, hanem meghatározatlan hosszúságú korszak, mert a héber *jom* (nap) szó tágabb időt is jelölhet ([kommentár az 1Móz 1:5-höz](https://biblehub.com/commentaries/ellicott/genesis/1.htm)).
 - **Meredith Kline** (keret-hipotézis/*framework hypothesis*) szerint a hat nap nem kronológiai, hanem irodalmi-topikus keret (a fent bemutatott tér/betöltés-párhuzam erre épül), amely teológiai igazságot közöl, nem tudományos idővonalat.
 
 ⚠️ **Vitatott pont 2 — mit jelent az "Isten képmására" kifejezés:**
@@ -296,7 +298,7 @@ A hetedik napi nyugalom (2:2-3) — amelyet Isten maga tart, nem fáradtságból
 
 **Ismétlődő motívum korábbi tanulmányodból:** az "ige mint megtestesült Logosz" motívum (Ján 1:1,14 ⇒ Zsid 4:12; Kol 1:16-17 ⇒ 1Móz 1:1) rokon az itt bemutatott "Isten képmása" motívummal (Kol 1:15) — mindkettő Krisztust a teremtő/kinyilatkoztató Isten végső, személyes megnyilvánulásaként azonosítja; a *celem*/*eikón* (képmás) motívum a motívumnaplóban önálló tétel (`ANTROP-003`).
 
-📎 Bővebben, önálló tematikus feldolgozásban: `Tehom_tematikus.md` (a *tehóm*/ábüσσος — mélység motívuma — az 1:2-ben dokumentált teremtés-előtti mélységet a teljes genezisi/Tóra-szintű ívbe és a görög ábüσσος-kiterjesztésbe helyezve, egyetlen fájlban tárgyalja; a hádész/seól önálló motívumhoz l. `Hadesz_Seol_tematikus.md`).
+📎 Bővebben, önálló tematikus feldolgozásban: `archivum/TEREMT-001/Tehom_tematikus.md` (a *tehóm*/ἄβυσσος [*abüsszosz*] — mélység motívuma — az 1:2-ben dokumentált teremtés-előtti mélységet a teljes genezisi/Tóra-szintű ívbe és a görög ἄβυσσος (*abüsszosz*) kiterjesztésébe helyezve, egyetlen fájlban tárgyalja; a hádész/seól önálló motívumhoz l. `archivum/ALVIL-001/Hadesz_Seol_tematikus.md`).
 
 ---
 
@@ -329,11 +331,11 @@ A hetedik napi nyugalom (2:2-3) — amelyet Isten maga tart, nem fáradtságból
 
 *Ez a szakasz nem PaRDeS-tartalom, hanem a teljes újraaudit átlátható dokumentálása.*
 
-| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
+| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás (szó) | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
-| תְהוֹם (H8415) | ✅ | igen → H1949 | 35 | ✅ helyesbítve, הום-gyök megerősítve | nem releváns | helyesbítve |
+| תְהוֹם (*tehóm*, H8415) | ✅ | igen → H1949 | 36 | ✅ helyesbítve, הום (*húm*) gyök megerősítve | nem releváns | helyesbítve |
 | רוּחַ (*ruach*, H7307) | ✅ | nincs | 378 (348 igehely) | nincs önálló | nem releváns | megerősítve |
-| אוֹר (H216) | ✅ | nincs | 120 | nincs önálló | ✅ φῶς (G5457), Ján 1:5/2Kor 4:6 | megerősítve |
+| אוֹר (*ór*, H0216) | ✅ | nincs | 121 | nincs önálló | ✅ φῶς (*phósz*, G5457), Ján 1:5/2Kor 4:6 | megerősítve |
 | צֶלֶם (*celem*, H6754) | ✅ | nincs | 17 (15 igehely) | l. Drash, Vitatott pont 2 (az érv szűkítve, F75); + 3. jelentés feltárva (l. Remez) | ✅ εἰκών (*eikón*, G1504), 4 idézet | beépítve |
 | זָכָר/נְקֵבָה (H2145+H5347) | ✅ | nincs | 82 / 22 | nincs önálló | ✅ θῆλυ (G2338), Mt 19:4/Mk 10:6 | megerősítve |
 | שָׁבַת (H7673) | ✅ | nincs | 71 | nincs önálló | ✅ ἕβδομος+καταπαύω, Zsid 4:4 | megerősítve |
@@ -345,3 +347,5 @@ A hetedik napi nyugalom (2:2-3) — amelyet Isten maga tart, nem fáradtságból
 **2/f — Rögzült szópár együttes-előfordulás ellenőrzése (2026.09.04, protokoll v5):** a תֹהוּ וָבֹהוּ (H8414/H0922) szópár teljes körű ellenőrzése (`TAHOT_kivonat.tsv`) megerősítette: a pár a teljes Ószövetségben **kizárólag 3 igehelyen** fordul elő együtt — **1Móz 1:2, Jer 4:23, Ézs 34:11**. Beépítve a "## 4." Remez-szakaszába.
 
 **Amit ez a módszer NEM tett meg:** az audit a motívumnaplóba (`PaRDeS_motivumok.md`) nem írt. Azóta mindkét lelet szerepel benne: a *tohú vavohú* `TEREMT-002`, az Isten képmása (*eikón*/*celem*) `ANTROP-003` azonosítóval.
+
+【NAPLO, F75 TM6: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H8415 | n=35 | ts=2026-12-23T21:36Z (36 szó); scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H0216 | n=110 | ts=2026-12-23T21:37Z (121 szó)】

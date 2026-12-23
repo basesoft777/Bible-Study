@@ -1,5 +1,7 @@
 # Zsidókhoz írt levél 4:12 — Bővített PaRDeS tanulmány
 
+*v5 — 2026-12-23 (F75, TM6. menet: a három lehetséges szerző megnevezett képviselővel áll; három görög kifejezés kiejtést kapott; egy szerkesztőhöz szóló tagmondat törölve)*
+
 *v4 — 2026-12-23 (F75, 14. menet: a Sod két állítása javítva: a megtestesült Logosz olvasata feltételes alakot kapott, a főpapi Krisztus-téma a Drashra van visszavezetve; a rá épülő három mondat a 4. és az 5. pontban ehhez igazítva; az Alkalmazás és tanítványság rész a nevesített tanítóval együtt kivéve)*
 
 *v1 — 2026.07.28*
@@ -13,13 +15,13 @@
 
 ## 1. Alapkérdések
 
-👤 **Ki írja ezt?** A szerző kiléte a kereszténység kezdete óta vitatott — nem Pál stílusát mutatja (a legtöbb modern kutató elveti a páli szerzőséget), lehetséges jelöltek: Apollós, Barnabás, Priscilla. A szerző mély ószövetségi (különösen kultuszi-papi) ismerettel rendelkező tanító, aki üldözött/megfáradt közösségnek ír.
+👤 **Ki írja ezt?** A szerző kiléte a kereszténység kezdete óta vitatott — nem Pál stílusát mutatja (a legtöbb modern kutató elveti a páli szerzőséget), lehetséges jelöltek: Barnabás (Tertullianus, *De pudicitia* 20), Apollós (Luther óta sok kutató) és Priscilla, Akvilával együtt (Adolf von Harnack); az utóbbi kettőhöz a forrás másodlagos: az *International Standard Bible Encyclopedia* „Hebrews, Epistle to the” szócikke. A szerző mély ószövetségi (különösen kultuszi-papi) ismerettel rendelkező tanító, aki üldözött/megfáradt közösségnek ír.
 
 👂 **Kinek szól?** Zsidó-keresztény hívőknek, akik a hitük elhagyásának veszélyében voltak — vagy mert visszavágytak a zsidó kultuszi rendszerbe, vagy mert az üldözés miatt megfáradtak és csüggedtek.
 
 🌍 **Történelmi és kulturális háttér** Újszövetségi irat, feltámadás utáni. Valószínűleg a jeruzsálemi templom lerombolása (Kr. u. 70) előtt íródott, mivel a szerző jelen idejű kultuszi nyelvezetet használ. Címzettjei a Római Birodalom területén éltek.
 
-📖 **Irodalmi kontextus** A 3:7–4:11 szakasz a pusztai nemzedék hitetlenségét állítja példaként a "nyugalomba" (κατάπαυσις) való bemenetel elmulasztására. A 4:12-13 ennek a figyelmeztető szakasznak a záró csúcspontja — Isten igéjének élő, mindent átható jellegét mutatja be —, majd közvetlenül átvezet a főpapi Krisztus-témára (4:14-16).
+📖 **Irodalmi kontextus** A 3:7–4:11 szakasz a pusztai nemzedék hitetlenségét állítja példaként a "nyugalomba" (κατάπαυσις, *katapauszisz*) való bemenetel elmulasztására. A 4:12-13 ennek a figyelmeztető szakasznak a záró csúcspontja — Isten igéjének élő, mindent átható jellegét mutatja be —, majd közvetlenül átvezet a főpapi Krisztus-témára (4:14-16).
 
 ## 1/b. Idővonal / térkép
 *Nem releváns — a vers nem köthető konkrét helyszínhez vagy időponthoz, és nincs olyan eseménysor, amelynek sorrendje kulcsfontosságú lenne a megértéshez.*
@@ -102,7 +104,7 @@ Isten élő igéje (*logosz*) megítéli a szívet (lásd Peshat), és a szakasz
 > *"Csalárdabb a szív mindennél, és gonosz az; kicsoda ismerhetné azt? Én, az Úr vagyok az, a ki a szívet fürkészem és a veséket vizsgálom..."* **(kulcsszó: szív vizsgálata — héberül *chakár lev*)**
 > Jeremiásnál is Isten az, aki a **szívet fürkészi** — ugyanaz a figyelmeztetés áll a háttérben: az ember önmagát nem ismerheti félelmetesen jól, de Isten igéje igen.
 
-*Ez a kapcsolat (a szív vizsgálatának motívuma Jeremiásnál és Zsid 4:12-nél) érdemes lenne egy önálló összevetésre — szólj, ha szeretnéd.*
+*Ez a kapcsolat (a szív vizsgálatának motívuma Jeremiásnál és Zsid 4:12-nél) érdemes lenne egy önálló összevetésre.*
 
 **Sod** — [az élő ige és a megtestesült Logosz]
 
@@ -117,7 +119,7 @@ Isten élő igéje (*logosz*) megítéli a szívet (lásd Peshat), és a szakasz
 ## 5. Rabbinikus és patrisztikus hangok
 
 **Rabbinikus hang:**
-A Talmud (Sabbat 88b) egy hagyománya szerint Isten hangja a Sínai-hegyen kimondáskor hetven nyelvre "hasadt szét" — ez a "szétosztó/megosztó" isteni beszéd képzete távoli, de figyelemre méltó rokonságot mutat a Zsid 4:12 "megoszlásig" (μερισμός) kifejezésével, bár nem közvetlen forrás.
+A Talmud (Sabbat 88b) egy hagyománya szerint Isten hangja a Sínai-hegyen kimondáskor hetven nyelvre "hasadt szét" — ez a "szétosztó/megosztó" isteni beszéd képzete távoli, de figyelemre méltó rokonságot mutat a Zsid 4:12 "megoszlásig" (μερισμός, *meriszmosz*) kifejezésével, bár nem közvetlen forrás.
 
 **Patrisztikus hangok:**
 - **Órigenész** a *logosz* fogalmát következetesen Krisztussal, a megtestesült isteni Igével azonosítja, ami a Sod rétegben feltételesen adott olvasat patrisztikus előzménye.
@@ -131,7 +133,7 @@ A Talmud (Sabbat 88b) egy hagyománya szerint Isten hangja a Sínai-hegyen kimon
 
 **Bibliai nyelvek** — A πνεῦμα (*pneuma*)/ψυχή (*pszükhé*) megkülönböztetés mellett érdemes figyelni a κριτικός (*kritikosz*, "megítélő") szóra is — ebből ered a magyar "kritikus" szó, és jelzi, hogy az ige nemcsak áthatol, hanem aktívan meg is ítél.
 
-**Történelmi és kulturális kontextus** *(konkrét, célzott)* — Az "ízületek és velők" (ἁρμῶν καὶ μυελῶν) kifejezés a levitikus áldozati rendszer nyelvezetét idézi: az áldozati állatot ízületeinél fogva vágták szét, hogy a pap alaposan megvizsgálhassa. Ez a kép különösen erős egy olyan levélben, amely hamarosan (4:14) a főpapi Krisztus-témára tér át — az ige "papi vizsgálatként" működik a hallgató szívén.
+**Történelmi és kulturális kontextus** *(konkrét, célzott)* — Az "ízületek és velők" (ἁρμῶν καὶ μυελῶν, *harmón kai müelón*) kifejezés a levitikus áldozati rendszer nyelvezetét idézi: az áldozati állatot ízületeinél fogva vágták szét, hogy a pap alaposan megvizsgálhassa. Ez a kép különösen erős egy olyan levélben, amely hamarosan (4:14) a főpapi Krisztus-témára tér át — az ige "papi vizsgálatként" működik a hallgató szívén.
 
 **Vitatott pontok jelzése** — lásd fent (trichotómia-kérdés: Delitzsch vs. Bruce).
 

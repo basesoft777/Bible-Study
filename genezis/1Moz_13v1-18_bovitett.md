@@ -1,6 +1,8 @@
 # 1Móz 13:1-18 — Ábrám és Lót elválása; az ígéret megújítása
 ### Bővített PaRDeS-tanulmány
 
+*v5 — 2026-12-23 (F75, TM6. menet: a motívumnapló-frissítést váró, elavult javaslat törölve, mert a tételei a naplóban állnak; egy könyvnév-rövidítés; az előfordulás-oszlop neve kimondja, hogy szót számol)*
+
 *v4 — 2026-12-23 (F75, 9. menet: a „mint a föld pora” ígéret
 hatókörének vitájában mindkét oldal megnevezett, forrással igazolt
 magyarázót kapott; az üres visszautalás és a 2Krón 1:9 mint a
@@ -161,7 +163,7 @@ Ugyanaz a szókapcsolat, amellyel Lót a Jordán-síkságot választotta (13:10)
 
 A 2/a-2/e technikasor lefutott a study mind a 7 kulcsszó-sorára. A 2/f (rögzült szópár együttes-előfordulás) már korábban (2026.09.04) lefutott. 2026.09.05-i retroaktív ellenőrzés (3/b terv) táblázatba rendezte az eredményeket, lezárva a korábban dokumentálatlan קָרָא, נָשָׂא, עַיִן, רָאָה, אֶרֶץ Origin-lánc-lépéseit.
 
-| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
+| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás (szó) | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
 | קָרָא בְשֵׁם יְהוָה (H7121+H3068) | ✅ | H7121 nincs (primitív gyök); H3068 ← "lenni" közismert, nem hoz új tartalmat | 733 / 6528 | nincs önálló ezen felül | nem releváns | megerősítve |
 | וַיִּשָּׂא / vajissá … וַיַּרְא / vajjár (H5375+H5869+H7200) | ✅ | mind primitív gyök/szó, nincs lánc | 656 / 887 / 1300 | ✅ 2/f: szópár teljes-előfordulás ellenőrizve, 60+ közös igehely — túl gyakori idióma, "FIGYELEM" besorolás megerősítve | nem releváns | megerősítve, meglévő |
@@ -184,21 +186,10 @@ A 2/a-2/e technikasor lefutott a study mind a 7 kulcsszó-sorára. A 2/f (rögz�
 - Kiejtés minden héber szónál ✔
 - ⚠️ csak érdemi, nevesített vitáknál ✔ (Lót megítélése, ígéret hatóköre)
 - 4 formátum és fejléc ✔, max 1-2 legerősebb kapcsolat szintenként ✔
-- Motívum-napló frissítése **még nem történt meg** — az alábbi javaslat vár jóváhagyásra
 - Sod-fegyelem: nincs önkényes allegorizálás, a mélyebb réteg a Peshat/Remez/Drash-ból vezethető le ✔
 - Fordítási szabály: Károli teljes versekhez, rövid idézetek máshonnan ✔
 - Lexikai/tematikus megkülönböztetés: a Fil 2:3 párhuzam explicit "tematikus, nem lexikai"-ként jelölve; a "szemek felemelése" 22:4-gyel valódi lexikai egyezésként jelölve ✔
 
 ---
 
-## Javasolt motívum-napló frissítés *(csak jóváhagyás után kerül be a `PaRDeS_motivumok.md` fájlba — mondd, hogy "Motívum fájlt", ha szeretnéd)*
-
-1. **"segítségül hívta az Úr nevét"** → ⭐ **küszöbön túl, 3. előfordulás** (4:26 → 12:8 → 13:4).
-2. **"szemek felemelése — döntő pillanat mintázata (nasá énájim)"** → új motívum, első rögzített előfordulás (13:10, Lót), előre jelzett folytatás: 1Móz 22:4 (Ábrahám) és 24:64 (Rebeka).
-3. **"oltárépítés — Ábrám vándorlásának jelölői"** → új motívum, ⭐ **küszöbön, 3. előfordulás** (12:7 Sikem → 12:8 Bétel-Ai → 13:18 Mamré/Hebron).
-4. **"mag-sokasítás ígérete — por/csillagok/homok"** → új motívum, 1. előfordulás (13:16, "mint a föld pora"), előre jelzett folytatás: 1Móz 22:17 (csillagok és tengerpart fövénye).
-5. **Sodoma bűnössége (13:13)** → új, tematikus előretartás, előre jelzett folytatás: 1Móz 18-19.
-
----
-
-**A sorozatban a következő logikus szakasz: 1Mózes 14 (a királyok háborúja és Melkisédek).**
+**A sorozatban a következő logikus szakasz: 1Móz 14 (a királyok háborúja és Melkisédek).**

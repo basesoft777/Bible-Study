@@ -1,5 +1,7 @@
 # Róma 8:10 — Bővített PaRDeS tanulmány
 
+*v4 — 2026-12-23 (F75, TM6. menet: egy szerkesztőhöz szóló tagmondat törölve; négyjegyű Strong-szám)*
+
 *v3 — 2026-12-23 (F75, TM5.2: az „Alkalmazás és tanítványság” rész a nevesített tanítóval és az önellenőrző sor rá mutató tagja kivéve)*
 *v2 — 2026.07.30 (Alkalmazás pont Derek Prince tanítása alapján)*
 
@@ -37,7 +39,7 @@
 | Χριστὸς | *khrisztosz* | G5547 | Krisztus, Felkent |
 | σῶμα | *szóma* | G4983 | test |
 | νεκρὸν | *nekron* | G3498 | halott |
-| ἁμαρτίαν | *hamartian* | G266 | bűn |
+| ἁμαρτίαν | *hamartian* | G0266 | bűn |
 | πνεῦμα | *pneuma* | G4151 | szellem |
 | ζωὴ | *zoé* | G2222 | élet |
 | δικαιοσύνην | *dikaioszünén* | G1343 | igazságosság, megigazulás |
@@ -93,7 +95,7 @@ A test jelenlegi halandósága nem végleges állapot, hanem átmeneti feszülts
 > *"Élek pedig többé nem én, hanem él bennem a Krisztus..."* **(kulcsszó: Krisztus bennünk — görögül *Khrisztosz en emoi*)**
 > Ugyanaz a bennlakozás-teológia (**Krisztus a hívőben**) jelenik meg itt is, mint Róma 8:10 nyitó feltételes mondatában ("Ha pedig Krisztus ti bennetek van").
 
-*Ez a kapcsolat (a "Krisztus bennünk" motívum Galatákban és Rómaiakban) érdemes lenne egy önálló összevetésre — szólj, ha szeretnéd.*
+*Ez a kapcsolat (a "Krisztus bennünk" motívum Galatákban és Rómaiakban) érdemes lenne egy önálló összevetésre.*
 
 **Sod** — [a test jelenlegi halandósága átmeneti, a feltámadásra mutat]
 

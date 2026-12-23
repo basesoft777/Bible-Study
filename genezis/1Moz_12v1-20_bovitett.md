@@ -1,5 +1,7 @@
 # 1Móz 12:1-20 — bővített PaRDeS tanulmány
 
+*v6 — 2026-12-23 (F75, TM6. menet: a 7. szakasz H1980- és G1484-száma a mai lekérdezés szerint; az előfordulás-oszlop neve kimondja, hogy szót számol)*
+
 *v5 — 2026.12.23 (F75, TM5.1. menet: a 6. szakasz „Alkalmazás és tanítványság” része a nevesített tanítókkal törölve; más tartalmi változás nincs)*
 *v4 — 2026.09.03 (Retroaktív „7. Lexikai audit — módszertani napló"
 szakasz felvéve, a v16 sablon kötelező elemének visszamenőleges
@@ -174,9 +176,9 @@ Az "segítségül hívta az Úr nevét" (12:8) formula nem első előfordulás:
 
 A 2/a-2/e technikasor lefutott a study kulcsszavaira. 2026.09.05-i retroaktív ellenőrzés (3/b terv) lezárt két korábban dokumentálatlan Origin-lánc-hivatkozást: גּוֹי (H1471) ← H1465 és שֵׁם (H8034) ← H7760 — mindkettő Strong-only javaslat, a BDB egyiket sem erősíti meg.
 
-| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
+| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás (szó) | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
-| לֶךְ־לְךָ / lech-lechá (H1980) | ✅ | ← H3212 "menni" triviális | 1548 | nincs önálló | nem releváns | megerősítve |
+| לֶךְ־לְךָ / lech-lechá (H1980) | ✅ | ← H3212 "menni" triviális | 1549 | nincs önálló | nem releváns | megerősítve |
 | מוֹלֶדֶת / moledet (H4138) | ✅ | ← H3205 "nemzeni" triviális | 22 | nincs önálló | nem releváns | megerősítve |
 | בְּרָכָה / berachá (H1293) | ✅ | ← H1288 (*barakh*, "áldani") triviális (a H1288-kérdés önálló, nagyobb téma, l. korrekciós Code-prompt) | 69 | nincs önálló | nem releváns | megerősítve |
 | גּוֹי גָּדוֹל (H1471+H1419) | ✅ | H1471 ← H1465 "hátrész/tömeg" — **Strong-only, BDB nem ad gyököt** — elutasítva; H1419 ← H1431 valódi (l. lent) | 561 / 526 | H1471: nincs önálló; H1419: l. lent | nem releváns | H1471 elutasítva; H1419 beépítve |
@@ -190,8 +192,10 @@ A 2/a-2/e technikasor lefutott a study kulcsszavaira. 2026.09.05-i retroaktív e
 **Forrás-hivatkozási fegyelem:** `Strong_szotar.tsv`, `BDB_teljes_unabridged.tsv`, `TAHOT_kivonat.tsv`.
 
 **Elutasított lelet (LXX-kereszthivatkozás):**
-- גּוֹי (H1471, "nemzet") ↔ Gal 3:8 ἔθνη (G1484): valódi LXX-fordítási lánc, de nagyon gyakori szó (164 NT-előfordulás), és Ábrám saját leendő nemzetére, míg Pálnál a *más* nemzetekre vonatkozik — terminológiai visszhang, nem tartalmi lelet, kihagyva.
+- גּוֹי (*gój*, H1471, "nemzet") ↔ Gal 3:8 ἔθνη (*ethné*, G1484): valódi LXX-fordítási lánc, de nagyon gyakori szó (165 újszövetségi szó-előfordulás), és Ábrám saját leendő nemzetére, míg Pálnál a *más* nemzetekre vonatkozik — terminológiai visszhang, nem tartalmi lelet, kihagyva.
 
 ---
 
 *Belső önellenőrzés elvégezve: kiejtés minden héber szónál feltüntetve; ⚠️ pontok nevesített képviselőkkel; arányok betartva (Peshat/Drash legrészletesebb, Sod tömör); 4 formátum és cím szabályszerű; lexikai vs. tematikus kapcsolatok explicit elkülönítve (Gal 3:8 és 4:26 lexikai, a József-előremutatás és nővér-motívum tematikus/nyitott szálként jelölve); terminológia (Szent Szellem, spirituális) — nem volt releváns előfordulás ebben a szakaszban; igehely-formátum egységes.*
+
+【NAPLO, F75 TM6: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1980 | n=1349 | ts=2026-12-23T21:36Z (1549 szó); scope=TAGNT-teljes | forras=TAGNT_kivonat.tsv | strong=G1484 | n=153 | ts=2026-12-23T21:36Z (165 szó)】

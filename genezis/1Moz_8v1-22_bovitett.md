@@ -1,5 +1,7 @@
 # 1Móz 8:1-22 — bővített PaRDeS tanulmány
 
+*v4 — 2026-12-23 (F75, TM6. menet: a *záchar* ige átírása egységes; a motívumnaplóra váró, elavult rész törölve; az előfordulás-oszlop neve kimondja, hogy szót számol)*
+
 *v3 — 2026-12-23 (F75, TM5.2: az „Alkalmazás és tanítványság” rész és a nevesített tanítóra mutató nyitott kérdés kivéve; a 7. szakasz táblájában a H7307, a H2142 és a H7235 szó-előfordulási száma javítva)*
 *v2 — 2026.09.03 (Sod-pont kiegészítve a נוח gyök-hármas lelettel — Noé
 neve, a galamb מָנוֹחַ-a és a נִיחֹחַ [kedves illat, 21. v.] mind ugyanabból
@@ -55,7 +57,7 @@ A sorrend teológiai súlya: Noé **nem** saját megítélése alapján (bár l�
 
 | Vers | Héber szó | Kiejtés | Strong | Szó szerinti jelentés |
 |---|---|---|---|---|
-| 1 | זָכַר | *zácsár* | H2142 | megemlékezni |
+| 1 | זָכַר | *záchar* | H2142 | megemlékezni |
 | 1 | רוּחַ | *rúach* | H7307 | szél/szellem |
 | 11 | עֲלֵה־זַיִת | *álé-zájit* | H5929+H2132 | olajfalevél |
 | 17 | פָּרוּ וְרָבוּ | *párú vörávú* | H6509+H7235 | "szaporodjanak és sokasodjanak" |
@@ -160,7 +162,7 @@ Ez a gyök-mintázat a fejezet zárómondatában is folytatódik: amikor Isten "
 
 > 🔗 **2Móz 2:24** — „Meghallá Isten az ő fohászkodásukat és megemlékezék Isten az Ábrahámmal, Izsákkal és Jákóbbal kötött szövetségéről."
 
-*Miért kapcsolódik:* ugyanaz a זָכַר (*zácsár*, "megemlékezni") ige jelzi mindkét helyen Isten aktív, szövetség-hű beavatkozását — irányjelölés: ⇒ folytatás; ez nem az emlékezet hiányát feltételezi Istenben, hanem technikus kifejezés az isteni cselekvő jelenlétre.
+*Miért kapcsolódik:* ugyanaz a זָכַר (*záchar*, "megemlékezni") ige jelzi mindkét helyen Isten aktív, szövetség-hű beavatkozását — irányjelölés: ⇒ folytatás; ez nem az emlékezet hiányát feltételezi Istenben, hanem technikus kifejezés az isteni cselekvő jelenlétre.
 
 **Remez alatt — a *rúach* mint teremtés-visszhang**
 
@@ -212,7 +214,7 @@ Ez a gyök-mintázat a fejezet zárómondatában is folytatódik: amikor Isten "
 A fejezet szoros strukturális tükörképe az 1. fejezet teremtés-elbeszélésének (vizek visszahúzódása → száraz föld → élőlények "kibocsátása" a szaporodás-áldással) — több kommentátor (Wenham, Waltke) ezt tudatos irodalmi eszköznek tartja, amely a özönvíz utáni világot explicit "új teremtésként" azonosítja.
 
 **Bibliai nyelvek**
-Lásd a fenti táblázatban a *zácsár*, *rúach*, *réach nichóach* szavakat, valamint a Remez/Drash pontokban ezek kifejtését.
+Lásd a fenti táblázatban a *záchar*, *rúach*, *réach nichóach* szavakat, valamint a Remez/Drash pontokban ezek kifejtését.
 
 **Történelmi és kulturális kontextus** *(konkrét, célzott)*
 A pontos naptári adatok (7 hónap 17 nap → 10 hónap 1 nap → stb.) arra utalnak, hogy a szöveg mögött feltehetően egy 30 napos hónapokból álló naptári rendszer állhat — Umberto Cassuto (*A Commentary on the Book of Genesis*) ezt tudatos, számszerűen kimunkált irodalmi struktúraként azonosítja (pl. az 5 hónap = 150 nap pontos egyezése a 7:24 adatával).
@@ -226,9 +228,9 @@ Lásd a PaRDeS keretrendszer ⚠️ pontjában fent (Ararát azonosítása — H
 
 A 2/a-2/e technikasor lefutott a study mind a 7 kulcsszó-sorára. 2026.09.05-i retroaktív ellenőrzés (3/b terv) lezárta a korábban dokumentálatlan פָּרוּ וְרָבוּ Origin-lánc-lépését.
 
-| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
+| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás (szó) | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
-| זָכַר / zácsár (H2142) | ✅ | ← "emlék" triviális, önreferens | 232 | nincs önálló | nem releváns | megerősítve |
+| זָכַר / záchar (H2142) | ✅ | ← "emlék" triviális, önreferens | 232 | nincs önálló | nem releváns | megerősítve |
 | רוּחַ / rúach (H7307) | ✅ | ← H7306 "szagolni" triviális (ua. mint `1Moz_7v1-24`, `1Moz_6v1-8`) | 378 | nincs önálló | nem releváns | megerősítve |
 | עֲלֵה־זַיִת (H5929+H2132) | ✅ | H5929 ← "felemelkedni" triviális; H2132 ← H2099 nem ad új tartalmat | 18 / 38 | nincs önálló | nem releváns | megerősítve |
 | פָּרוּ וְרָבוּ / párú vörávú (H6509+H7235) | ✅ | mindkettő primitív gyök, nincs lánc | 29 / 227 | ✅ visszhangozza az 1:22/1:28 áldás-formulát (Remez) | nem releváns | megerősítve |
@@ -249,21 +251,3 @@ A 2/a-2/e technikasor lefutott a study mind a 7 kulcsszó-sorára. 2026.09.05-i 
 - ✅ 4 formátum: inline blokkok, irányjelölés, félkövér kulcsszó, Károli-idézet, kiejtés (a galamb/Mt 3:16 kapcsolat tematikusként jelölve)
 - ✅ Sod fegyelem: a galamb-értelmezés a Peshat/Remez rétegekből levezetett, nem önkényes allegorizálás
 - ✅ Fordítási szabály: Károli teljes idézetekhez (hosszabb szakaszoknál összevontan, terjedelmi okból)
-
----
-
-**Motívum-napló frissítésre váró elemek** (a napló tényleges frissítése megerősítésed után):
-
-*Meglévő motívumok frissítése:*
-- „jetzer — a szív romlott hajlama" → **2. előfordulás** (1Móz 6:5 ↔ 8:21, szó szerinti megismétlődés, a naplóban előre jelzett kapcsolat beteljesült)
-- „tiszta/tisztátalan megkülönböztetés Sínai előtt" → **2. előfordulás** (7:2-3 ↔ 8:20, a naplóban előre jelzett kapcsolat beteljesült)
-- „uralom-megbízás / emberi méltóság" → **3. előfordulás, ⭐ küszöb elérve** (1Móz 1:28 ↔ 8:17, a korábbi Zsolt 8:5-6 és 1Móz 2:19-20 mellett)
-- „Isten Szelleme mint formáló/megújító erő" → **2. előfordulás** (1Móz 1:2 ↔ 8:1, *rúach*)
-
-*Új motívumok:*
-- „Isten megemlékezett (*zácsár*)" — új, alapvető szövetségi kifejezés (8:1 ⇒ 2Móz 2:24)
-- „kedves illat (*réach nichóach*)" — új, első áldozati terminológia (8:21 ⇒ Ef 5:2)
-- „átok visszavonása/módosítása" — új, közvetlen 3:17-visszhang (⚠️ vitatott mértékkel)
-- „galamb — a Szellem és az új teremtés jele" — új, tematikus (nem lexikai) kapocs Mt 3:16-hoz
-
-Szólj, ha ezeket rögzítsem a `PaRDeS_motivumok.md`-ben (v17).

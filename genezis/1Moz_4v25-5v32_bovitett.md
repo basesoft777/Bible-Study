@@ -1,5 +1,7 @@
 # 1Móz 4:25–5:32 — Séth nemzetségtáblája
 
+*v4 — 2026-12-23 (F75, TM6. menet: Henry Morris olvasata kikerült a Metusélah-pontból és az önellenőrzésből; a motívumnaplóra váró, elavult részek és egy szerkesztőhöz szóló tagmondat törölve; az előfordulás-oszlop neve kimondja, hogy szót számol)*
+
 *v3 — 2026-12-23 (F75, 15. menet: Énokh 365 évének vitás pontja
 megnevezett, forrással igazolt képviselőket kapott; a „népszerű, nem
 akadémiai” megszorítás, valamint Westermann és Hamilton nem igazolt
@@ -123,7 +125,7 @@ A halál refrénjének nyolc ismétlődése és az egyetlen kivétel (Énokh) eg
 
 **A genealógia kronológiai funkciója.** Kidner (Tyndale OT Commentaries) és Wenham (Word Biblical Commentary) is óvatosságra intenek azzal kapcsolatban, hogy a nemzedékek adatait szigorú, hézagmentes kronológiai számításra használjuk (pl. „a világ kora"): rámutatnak, hogy az ókori közel-keleti genealógiák gyakran szelektívek, kihagyásokkal (teloszkópozással) élnek, formai/szimbolikus számokat is használhatnak. Ezzel szemben más konzervatív exegéták (pl. hagyományosan Ussher érsek nyomán haladók, és részben Sailhamer korábbi munkái is) az adatokat szó szerinti, folyamatos kronológiaként kezelik. A maszoréta, szamaritánus és szeptuagintás szövegváltozatok eltérő kor-adatai (különösen a fiú születésekori életkorokban, gyakran 100 évvel eltolva) tovább nehezítik az egyértelmű állásfoglalást — ez a kérdés textus-kritikai, nem csupán teológiai.
 
-**Metusélah nevének és halála időpontjának özönvíz-összefüggése.** Néhány konzervatív kommentátor (pl. Henry Morris a *The Genesis Record* c. munkájában) figyelemre méltónak tartja, hogy a maszoréta adatok szerint Metusélah halálának éve egybeesik az özönvíz évével, és a nevét is („amikor ő meghal, elküldetik/eljön") ehhez köti. Ezzel szemben a főáramú tudományos kommentárok (Wenham, Hamilton) ezt bizonytalan etimológiai és numerológiai spekulációnak tekintik, amelyet a szöveg maga nem erősít meg explicit módon.
+**Metusélah nevének és halála időpontjának özönvíz-összefüggése.** A maszoréta adatok szerint Metusélah halálának éve egybeesik az özönvíz évével (5:25-28; 7:6). Az ebből és a nevéből („amikor ő meghal, elküldetik/eljön") levont következtetést a főáramú tudományos kommentárok (Wenham, Hamilton) bizonytalan etimológiai és numerológiai spekulációnak tekintik, amelyet a szöveg maga nem erősít meg explicit módon.
 
 **Énokh 365 éves életkora és a napév.** A szöveg a számot nem magyarázza; a kérdés az, hogy hordoz-e külön jelentést. John Gill az 1Móz 5:23-hoz csak az egyezést rögzíti: Énokh annyi évet élt, ahány nap van egy évben. A *Cambridge Bible for Schools and Colleges* ugyanehhez a vershez mezopotámiai hátteret is ad: Enmeduranki alakját és a napistent. James C. VanderKam szerint a papi szerző ismerte az Enmeduranki-hagyományt, és Énokh jelképes 365 éve a pátriárkát Samas napisten tiszteletéhez fűzi (másodlagos forrásból: Andrei A. Orlov összefoglalása, *The Enoch-Metatron Tradition*, 2005, 26–27. o., az intertextual.bible idézetében). A tanulmány a számra nem épít következtetést. *(források: biblehub.com/commentaries/genesis/5-23.htm; intertextual.bible/p/5403)*
 
@@ -147,7 +149,7 @@ A halál refrénjének nyolc ismétlődése és az egyetlen kivétel (Énokh) eg
 
 > 🔗 *„Hit által vitetett fel Énokh, hogy ne lásson halált, és nem találták meg, mert az Isten felvitte őt. Mert felvitetése előtt bizonyságot nyert afelől, hogy kedves volt Istennek."* (Zsid 11:5, Károli) *(kulcsszó: felvitetett — görögül μετετέθη, kiejtés: metetethé; a héber szövegben: laqach — elvette)*
 
-**Miért kapcsolódik:** ez a Zsidókhoz írt levél explicit teológiai kommentárja Énokh 1Móz 5:24-beli történetére — a szerző kifejezetten a *hit* kategóriájával magyarázza azt, amit a Genezis csak elbeszél. Énokh sorsa (halál nélküli „elvétetés") **tematikusan/tipológiailag** rokon Illés próféta későbbi történetével (2Kir 2:11) is — *ez a kapcsolat érdemes lenne egy önálló összevetésre — szólj, ha szeretnéd.*
+**Miért kapcsolódik:** ez a Zsidókhoz írt levél explicit teológiai kommentárja Énokh 1Móz 5:24-beli történetére — a szerző kifejezetten a *hit* kategóriájával magyarázza azt, amit a Genezis csak elbeszél. Énokh sorsa (halál nélküli „elvétetés") **tematikusan/tipológiailag** rokon Illés próféta későbbi történetével (2Kir 2:11) is — *ez a kapcsolat érdemes lenne egy önálló összevetésre.*
 
 **Módszertani pontosítás (konkordancia-ellenőrzés után):** a לָקַח *laqach* (H3947) ige, amellyel 5:24 Isten cselekvését leírja, **966-szor** fordul elő az Ószövetségben, 909 igehelyen (`scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H3947 | n=909 | ts=2026-12-23T17:33Z`; az `n` az igehelyek száma) — az egyik leggyakoribb héber ige, ezért önmagában **nem** alkalmas erős, lexikai konkordancia-alapú kapcsolat igazolására (szemben pl. a *tesuká* szóval, amely mindössze 3-szor fordul elő, és ezért erős, egyedi kapcsolatot igazol 1Móz 3:16 és 4:7 között). Az Énokh–Illés kapcsolat tehát elsősorban **motivikus/elbeszélés-szerkezeti** (mindkét esetben: halál nélküli, Isten általi „eltűnés"), nem pedig szigorú lexikai egyezés — 2Kir 2:11-ben egyébként elsődlegesen az עָלָה *alá* („felment") ige szerepel a forgószélben történő felvitelre, nem a *laqach*. A kapcsolat valódi, tartós lexikai kapcsa inkább a **הִתְהַלֵּךְ** *hithalek* („Istennel járt") ige, amely jóval ritkább ebben a specifikus, teológiai használatban (1Móz 5:22,24; 6:9; és csak elvétve máshol, pl. 1Móz 17:1, 24:40).
 
@@ -185,7 +187,7 @@ Lásd a 3. pont ⚠️ alpontjait.
 
 *Ez a szakasz nem PaRDeS-tartalom, hanem a retroaktív 2/a-2/f technikasor átlátható dokumentálása.*
 
-| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
+| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás (szó) | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
 | קָרָא בְשֵׁם (H7121) | ✅ | nincs (primitív gyök) | 733 | nincs önálló | nem releváns | megerősítve, nincs eltérés |
 | תּוֹלְדֹת (H8435) | ✅ | igen → H3205 (*jálad*, "szülni") | 39 | nincs önálló | nem releváns | triviális, megerősítve |
@@ -199,14 +201,12 @@ Lásd a 3. pont ⚠️ alpontjait.
 
 **2/f — Rögzült szópár együttes-előfordulás ellenőrzése:** a צֶלֶם (H6754) és דְּמוּת (H1823) szavak teljes körű ellenőrzése (`TAHOT_kivonat.tsv`) megerősítette: a pár **kizárólag 2 igehelyen** fordul elő együtt a teljes Ószövetségben — **1Móz 1:26 és 1Móz 5:3**. Ez konkordancia-alapon igazolja, hogy 5:3 tudatos, kizárólagos visszautalás 1:26-ra.
 
-**Amit ez a módszer NEM tett meg:** a motívumnapló (`PaRDeS_motivumok.md`) érintetlen maradt — sem a celem/demut, sem a többi jelen study-beli motívum nem került be, ez külön, hátralévő lépés.
-
 ---
 
 ## Formai önellenőrzés
 
 - Kiejtés minden görög/héber szónál: ✔️
-- ⚠️ nevesített képviselőkkel: ✔️ (Kidner, Wenham, Morris, Hamilton, Gill, VanderKam)
+- ⚠️ nevesített képviselőkkel: ✔️ (Kidner, Wenham, Hamilton, Gill, VanderKam)
 - Arányok (Peshat+Drash legrészletesebb, Sod tömör): ✔️
 - 4 formátum (inline, blokk, 🔗, Károli-idézet, zárójeles kulcsszó): ✔️
 - 5 mindkét hagyomány (rabbinikus + patrisztikus): ✔️
@@ -216,15 +216,10 @@ Lásd a 3. pont ⚠️ alpontjait.
 
 ---
 
-*A motívum-napló (`PaRDeS_motivumok.md`) frissítése az alábbi új/ismétlődő motívumokkal indokolt — lásd a következő üzenetben a v13 frissítést:*
-- **Isten képmása (celem/demut)** — újabb (Genezisen belüli) előfordulás, 1Móz 1:26-27 ↔ 1Móz 5:1-3
-- **halál refrénje / halál egyetemessége** — új motívum, kapcsolódik a meglévő „Ádám mint szövetségszegő" ⚠️ ághoz (Róm 5:12-14)
-- **Istennel járás (hithalek) és elragadtatás (Énokh)** — új motívum, erős (lexikai) előremutatással Nóéra (6:9, ugyanaz a *hithalek* ige); Illésre (2Kir 2) csak **tematikus/tipológiai**, nem lexikai kapcsolat — a *laqach* (966 előfordulás) konkordancia-ellenőrzés után nem tekinthető erős egyedi kapcsolatnak
-- **Nóé névadása — vigasztalás az átok alól** — új motívum, visszautal 1Móz 3:17-re
-- **segítségül hívni az Úr nevét (Énós kora)** — új motívum, az istentisztelet/imádság kezdete
-
 **Következő igeszakasz a sorozatban:** 1Móz 6:1-8 (az „Isten fiai" és a romlás fokozódása, közvetlenül az özönvíz-elbeszélés előtt).
 
 ---
 
 **Kapcsolódó motívum-forrás:** 📎 Bővebben, a motívum kézi forrásában: `motivumok/ISTENTISZT-001.md`, „3. A PaRDeS keretrendszer — a motívum egészére alkalmazva” szakasz (Segítségül hívni az Úr nevét) — a 4:26-ban dokumentált "az Úr nevének segítségül hívása" motívum teljes kánoni ívét (Genezis → próféták → ApCsel/Róma) ez a szakasz dolgozza fel.
+
+【NAPLO, F75 TM6: scope=range:1Móz 5:27 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv+Karoli_KH_MEK.tsv(MEK 00161)+Karoli_KH_javitott.tsv | n=0 | ts=2026-12-23T21:37Z; scope=range:1Móz 7:6 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv+Karoli_KH_MEK.tsv(MEK 00161)+Karoli_KH_javitott.tsv | n=0 | ts=2026-12-23T21:37Z】

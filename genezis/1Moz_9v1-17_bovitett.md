@@ -1,5 +1,7 @@
 # 1Móz 9:1-17 — bővített PaRDeS tanulmány
 
+*v4 — 2026-12-23 (F75, TM6. menet: az igazolhatatlan Ágoston-hivatkozás kikerült, a szövetség egyetemessége a szövegre hivatkozik; egy üres visszautalás törölve; a *záchar* ige átírása egységes; négy elavult előfordulásszám; a motívumnaplóra váró, elavult rész törölve; négyjegyű Strong-számok; az előfordulás-oszlop neve kimondja, hogy szót számol)*
+
 *v3 — 2026-12-23 (F75, 1. menet: a hadi íj olvasata a Remezben és a Sodban feltételes, DT1239;
 a *kesét* vitájában Wenham és Westermann a másik oldalra került, a képviselők forrással; az
 „Alkalmazás és tanítványság” rész és a nevesített tanítóra mutató nyitott kérdés kivéve)*
@@ -12,7 +14,7 @@ ellenőrizve és elutasítva, mert BDB nem erősíti meg őket)*
 
 ## 0. Sorozat-kontextus
 
-A 8. fejezet a teremtés tudatos tükörképeként zárult: Isten "megemlékezett" (*zácsár*, 8:1), a vizek visszahúzódtak, az élőlények kaptak egy teremtés-visszhangú áldást (8:17), és Noé áldozata Isten ígéretét váltotta ki (8:21-22). A jelen szakasz ezt az ígéretet formális szövetséggé emeli, és egyúttal új elemekkel egészíti ki a világrendet (hús fogyasztása, vér tilalma, vérontás számonkérése) — mindezt az Isten-képmás (*celem Elohim*) tanára alapozva, amely a naplóban már két helyen (1:26-27, 5:1-3) megjelent.
+A 8. fejezet a teremtés tudatos tükörképeként zárult: Isten "megemlékezett" (*záchar*, 8:1), a vizek visszahúzódtak, az élőlények kaptak egy teremtés-visszhangú áldást (8:17), és Noé áldozata Isten ígéretét váltotta ki (8:21-22). A jelen szakasz ezt az ígéretet formális szövetséggé emeli, és egyúttal új elemekkel egészíti ki a világrendet (hús fogyasztása, vér tilalma, vérontás számonkérése) — mindezt az Isten-képmás (*celem Elohim*) tanára alapozva, amely a naplóban már két helyen (1:26-27, 5:1-3) megjelent.
 
 ---
 
@@ -47,9 +49,9 @@ A szakasz szerkezete: (a) áldás és a világrend új elemei — hús, vér, v�
 | 4 | דָּם | *dám* | H1818 | vér |
 | 6 | צֶלֶם | *célem* | H6754 | képmás |
 | 9 | בְּרִית | *brít* | H1285 | szövetség |
-| 12 | אוֹת | *ót* | H226 | jel |
+| 12 | אוֹת | *ót* | H0226 | jel |
 | 13 | קֶשֶׁת | *kesét* | H7198 | ív, íj; itt: szivárvány |
-| 15 | זָכַר | *zácsár* | H2142 | megemlékezni |
+| 15 | זָכַר | *záchar* | H2142 | megemlékezni |
 | 16 | עוֹלָם | *olám* | H5769 | örök(kévaló) |
 
 ### Vers szerinti szöveg (eredeti / szó szerinti tükörfordítás / Károli)
@@ -113,7 +115,7 @@ Isten megáldja Noét és fiait, megismételve a szaporodás-parancsot (1, 7. v.
 
 ### Remez (Utalás)
 
-A קֶשֶׁת (*kesét*) szó a Szentírásban a szivárvány helyein kívül íjat, többnyire fegyvert jelent. Ha az elbeszélő ezt a jelentést is meg akarta szólaltatni, akkor a kép szerint Isten a saját hadi íját teszi félre a felhőbe az özönvíz ítélete után; a szöveg ezt nem mondja ki (lásd a ⚠️ pontot). A "megemlékezem" (זָכַרְתִּי, *zácharti*, 15. v.) ugyanaz a *zácsár* ige, amely 8:1-ben Isten Noéra való emlékezését jelölte — ez a motívum immár másodszor jelenik meg a Genezisen belül, mielőtt az Exodusban (2:24) visszatérne.
+A קֶשֶׁת (*kesét*) szó a Szentírásban a szivárvány helyein kívül íjat, többnyire fegyvert jelent. Ha az elbeszélő ezt a jelentést is meg akarta szólaltatni, akkor a kép szerint Isten a saját hadi íját teszi félre a felhőbe az özönvíz ítélete után; a szöveg ezt nem mondja ki (lásd a ⚠️ pontot). A "megemlékezem" (זָכַרְתִּי, *zácharti*, 15. v.) ugyanaz a *záchar* ige, amely 8:1-ben Isten Noéra való emlékezését jelölte — ez a motívum immár másodszor jelenik meg a Genezisen belül, mielőtt az Exodusban (2:24) visszatérne.
 
 ### Drash (Keresés) — *részletesen kifejtve*
 
@@ -127,7 +129,7 @@ A jel elsődlegesen nem az embernek, hanem Istennek szól ("megemlékezem", nem 
 
 **A *kesét* (íj/szivárvány) kettős jelentése** — a szó a szivárvány négy helyén kívül (1Móz 9:13, 9:14, 9:16; Ez 1:28) íjat jelent, többnyire fegyvert (pl. 1Móz 48:22), és néhol Isten íjáról szól (Zsolt 7:13; Hab 3:9). Julius Wellhausen, Gerhard von Rad és H. F. Stander ezért úgy olvassa, hogy Isten a saját hadi íját teszi félre. Claus Westermann ezt elutasítja, mert sem a szövegben, sem a szövegkörnyezetben nem lát rá kapaszkodót; Stander összefoglalása szerint Gordon Wenham sem fogadja el. A kérdés nyitott: lehet tudatos szójáték, és lehet pusztán a természeti jelenség neve. *(Forrás: H. F. Stander, HTS 58/4 [2002], 1448–1449. és 1455–1456. o.; a többi szerzőre másodlagos.)* 【NAPLO: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H7198 | n=74 | ts=2026-12-23T15:24Z; a jelentés szerinti csoportosítás manual】
 
-**A szivárvány fizikai újdonsága vs. új jelentése** — egyes fiatal földes kreacionista olvasatok (a korábban idézett Whitcomb & Morris nyomán) szerint a szivárvány itt fizikailag is új jelenségként jelenik meg (az özönvíz előtti világban nem esett eső, hanem "pára" öntözte a földet, 2:6 alapján). A többségi tudományos exegézis (Wenham, Hamilton) ezt nem tartja szükségszerű olvasatnak — a szöveg csak azt állítja, hogy a szivárvány *jelentést* kap ezen a ponton, nem feltétlenül azt, hogy korábban fizikailag nem létezett.
+**A szivárvány fizikai újdonsága vs. új jelentése** — egyes fiatal földes kreacionista olvasatok (John Whitcomb nyomán) szerint a szivárvány itt fizikailag is új jelenségként jelenik meg (az özönvíz előtti világban nem esett eső, hanem "pára" öntözte a földet, 2:6 alapján). A többségi tudományos exegézis (Wenham, Hamilton) ezt nem tartja szükségszerű olvasatnak — a szöveg csak azt állítja, hogy a szivárvány *jelentést* kap ezen a ponton, nem feltétlenül azt, hogy korábban fizikailag nem létezett.
 
 ---
 
@@ -137,7 +139,7 @@ A jel elsődlegesen nem az embernek, hanem Istennek szól ("megemlékezem", nem 
 
 > 🔗 **1Móz 8:1** — „Megemlékezék (וַיִּזְכֹּר, *vajjizkor*) pedig az Isten Noéról... és szelet bocsáta az Isten a földre, és a vizek megapadának."
 
-*Miért kapcsolódik:* ugyanaz a *zácsár* ige jelenik meg itt Isten önmagára vonatkozó ígéreteként — irányjelölés: ↔ Genezisen belüli visszhang. **Ismétlődő motívum korábbi tanulmányodból:** a naplóban rögzített "Isten megemlékezett" motívum 2. előfordulása.
+*Miért kapcsolódik:* ugyanaz a *záchar* ige jelenik meg itt Isten önmagára vonatkozó ígéreteként — irányjelölés: ↔ Genezisen belüli visszhang. **Ismétlődő motívum korábbi tanulmányodból:** a naplóban rögzített "Isten megemlékezett" motívum 2. előfordulása.
 
 **Remez alatt — a szivárvány Isten dicsőségének leírásában**
 
@@ -171,7 +173,7 @@ A jel elsődlegesen nem az embernek, hanem Istennek szól ("megemlékezem", nem 
 
 **Rabbinikus hang:** a klasszikus rabbinikus hagyomány (Talmud, Szanhedrin 56a-60a) ebből a szakaszból (különösen a vér-tilalomból és a gyilkosság tilalmából) vezeti le a "Noé fiainak hét törvényét" (*sevá micvot bné Noách*) — azt a hét alaptörvényt, amelyet a hagyomány szerint minden nem-zsidónak be kell tartania ahhoz, hogy "igaz" (*chászid umót ha'olám*) legyen. Ez az egyik legfontosabb rabbinikus jogi-teológiai konstrukció, amely közvetlenül erre a szakaszra épül.
 
-**Patrisztikus hang:** Ágoston (*Isten városa* 16.mint. előszavak) és mások kiemelik, hogy ez a szövetség — szemben a későbbi, etnikai-specifikus Ábrahámi és Mózesi szövetségekkel — kifejezetten egyetemes: "minden testnek" (*kol basar*) szól, beleértve az állatvilágot is. Ezt sokan Isten univerzális gondviselésének első explicit szentírási kijelentéseként értelmezik.
+**Patrisztikus hang:** ehhez a szakaszhoz nincs igazolt patrisztikus hely. A szöveg maga mondja egyetemesnek ezt a szövetséget: „minden testnek" (*kol basar*) szól, az állatvilágot is beleértve (9:9-17), szemben a későbbi ábrahámi és mózesi szövetséggel.
 
 ---
 
@@ -195,15 +197,15 @@ Lásd a PaRDeS keretrendszer ⚠️ pontjában fent (a *kesét* kettős jelenté
 
 A 2/a-2/e technikasor lefutott a study mind a 7 kulcsszó-sorára. 2026.09.05-i retroaktív ellenőrzés (3/b terv) lezárta a korábban dokumentálatlan צֶלֶם és אוֹת Origin-lánc-lépéseit.
 
-| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
+| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás (szó) | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
 | דָּם / dám (H1818) | ✅ | ← "elhallgattatni" — BDB nem ad etimológiát, elutasítva | 360 | nincs önálló | nem releváns | elutasítva |
 | צֶלֶם / célem (H6754) | ✅ | "from an unused root meaning to shade" — nincs élő gyök | 17 | tematikusan összefügg a Zsolt 39:7/73:20 celem-lelettel (külön, még nem integrált nyitott tétel) | nem releváns | megerősítve, nincs itt új beépítés |
-| בְּרִית / brít (H1285) | ✅ | ← "vágás" elutasítva (ua. mint `1Moz_6v9-22`, `1Moz_15`, `1Moz_4v1-24`) | 283 | nincs önálló | nem releváns | elutasítva |
-| אוֹת / ót (H226) | ✅ | ← H225 "megjelenni" — valószínű, triviális | 80 | nincs önálló | nem releváns | megerősítve |
-| קֶשֶׁת / kesét (H7198) | ✅ "meaning unknown" | Strong "hajlítani" javaslatát a BDB NEM erősíti meg — közvetlenül érinti a study ⚠️ vitatott pontját, de nem alátámasztásra | 75 | ⚠️ vitatott pont, study már tárgyalja | nem releváns | elutasítva mint alátámasztás |
-| זָכַר / zácsár (H2142) | ✅ | ← "emlék" triviális | 231 | nincs önálló | nem releváns | megerősítve |
-| עוֹלָם / olám (H5769) | ✅ | ← עלם "elrejteni" — Strong-only, BDB nem ad explicit gyök-jelölést, elutasítva | 437 | nincs önálló | nem releváns | elutasítva |
+| בְּרִית / brít (H1285) | ✅ | ← "vágás" elutasítva (ua. mint `1Moz_6v9-22`, `1Moz_15`, `1Moz_4v1-24`) | 284 | nincs önálló | nem releváns | elutasítva |
+| אוֹת / ót (H0226) | ✅ | ← H0225 "megjelenni" — valószínű, triviális | 80 | nincs önálló | nem releváns | megerősítve |
+| קֶשֶׁת / kesét (H7198) | ✅ "meaning unknown" | Strong "hajlítani" javaslatát a BDB NEM erősíti meg — közvetlenül érinti a study ⚠️ vitatott pontját, de nem alátámasztásra | 76 | ⚠️ vitatott pont, study már tárgyalja | nem releváns | elutasítva mint alátámasztás |
+| זָכַר / záchar (H2142) | ✅ | ← "emlék" triviális | 232 | nincs önálló | nem releváns | megerősítve |
+| עוֹלָם / olám (H5769) | ✅ | ← עלם (*alam*) "elrejteni" — Strong-only, BDB nem ad explicit gyök-jelölést, elutasítva | 438 | nincs önálló | nem releváns | elutasítva |
 
 **Forrás-hivatkozási fegyelem:** `Strong_szotar.tsv`, `BDB_teljes_unabridged.tsv`.
 
@@ -217,17 +219,4 @@ A 2/a-2/e technikasor lefutott a study mind a 7 kulcsszó-sorára. 2026.09.05-i 
 - ✅ Sod fegyelem: a félretett íj képe feltételes, a jel Istennek szóló volta a 9:15-16-ból levezetett
 - ✅ Fordítási szabály: Károli teljes idézetekhez (hosszabb szakaszoknál összevontan, terjedelmi okból)
 
----
-
-**Motívum-napló frissítésre váró elemek** (a napló tényleges frissítése megerősítésed után):
-
-*Meglévő motívumok frissítése:*
-- „Isten képmása (celem/eikón)" → **3. előfordulás, ⭐ küszöb elérve** (1:26-27, 5:1-3, 9:6 — immár normatív-etikai alkalmazásban)
-- „brít — a szövetség első előfordulása" → **2. nagy szakasz** (6:18 ígéret → 9:9-17 formális kihirdetés/ratifikáció)
-- „Isten megemlékezett (zácsár)" → **2. előfordulás** (8:1 ↔ 9:15, Genezisen belüli visszhang, Exodus előtt)
-
-*Új motívumok:*
-- „vér tilalma (dam)" — új, Szövetségteológia/Hamartológia (9:4 ⇒ 3Móz 17:11 ⇒ ApCsel 15:20)
-- „kesét — az ív mint felfüggesztett hadi fegyver" — új, Remez/Sod (⚠️ vitatott, l. a ⚠️ pontot)
-
-Szólj, ha ezeket rögzítsem a `PaRDeS_motivumok.md`-ben (v18).
+【NAPLO, F75 TM6: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1285 | n=264 | ts=2026-12-23T21:36Z (284 szó); scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H7198 | n=74 | ts=2026-12-23T21:37Z (76 szó); scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H2142 | n=223 | ts=2026-12-23T21:37Z (232 szó); scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H5769 | n=413 | ts=2026-12-23T21:37Z (438 szó)】

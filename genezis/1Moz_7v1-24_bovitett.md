@@ -1,5 +1,7 @@
 # 1Móz 7:1-24 — bővített PaRDeS tanulmány
 
+*v5 — 2026-12-23 (F75, TM6. menet: a motívumnaplóra váró, elavult rész törölve; négyjegyű Strong-számok; az előfordulás-oszlop neve kimondja, hogy szót számol)*
+
 *v4 — 2026-12-23 (F75, TM5.2: az „Alkalmazás és tanítványság” rész és a nevesített tanítóra mutató nyitott kérdés kivéve; a 7. szakasz táblájában a H7307, a H8415, a H5462 és a H8064 szó-előfordulási száma javítva)*
 *v3 — 2026.09.03 (Retroaktív „7. Lexikai audit — módszertani napló"
 szakasz felvéve, a v16 sablon kötelező elemének visszamenőleges
@@ -56,10 +58,10 @@ A sorrend maga hordozza a teológiai üzenetet: a bemenetel és az ajtó bezár�
 |---|---|---|---|---|
 | 2 | טָהוֹר | *táhór* | H2889 | tiszta (rituálisan) |
 | 11 | תְּהוֹם | *tehóm* | H8415 | (ős)mélység, óceán |
-| 11 | אֲרֻבֹּת הַשָּׁמַיִם | *arubbot hasámájim* | H699+H8064 | "az ég csatornái/ablakai" |
+| 11 | אֲרֻבֹּת הַשָּׁמַיִם | *arubbot hasámájim* | H0699+H8064 | "az ég csatornái/ablakai" |
 | 16 | סָגַר | *szágár* | H5462 | bezárni, elzárni |
 | 22 | נִשְׁמַת רוּחַ חַיִּים | *nismat rúach chajjím* | H5397+H7307+H2416 | "élet szellemének lehelete" |
-| 23 | וַיִּשָּׁאֶר אַךְ | *vajjisáér ách* | H7604+H389 | "és csak... maradt meg" |
+| 23 | וַיִּשָּׁאֶר אַךְ | *vajjisáér ách* | H7604+H0389 | "és csak... maradt meg" |
 
 ### Vers szerinti szöveg (eredeti / szó szerinti tükörfordítás / Károli)
 
@@ -238,7 +240,7 @@ Lásd a PaRDeS keretrendszer ⚠️ pontjában fent (az özönvíz kiterjedése 
 
 A 2/a-2/e technikasor lefutott a study mind a 6 kulcsszó-sorára (2. pont táblázatai: táhór, tehóm, arubbot hasámájim, szágár, nismat rúach chajjím, vajjisáér ách). 2026.09.05-i retroaktív ellenőrzés (3/b terv) lezárta a korábban dokumentálatlan táhór/szágár Origin-lánc-lépéseket.
 
-| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
+| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás (szó) | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
 | טָהוֹר / táhór (H2889) | ✅ "tiszta, rituálisan" | ← H2891 (*táhér*, "tisztának lenni") — triviális melléknévi alak, nem hoz új tartalmat | 94 | nincs önálló lelet | nem releváns | megerősítve, nincs eltérés |
 | תְּהוֹם / tehóm (H8415) | ✅ | nincs (önálló gyök) | 36 | ✅ már dokumentálva: 1:2↔7:11 dekreáció-adatpont (l. Remez) | — | meglévő lelet megerősítve |
@@ -263,14 +265,3 @@ A 2/a-2/e technikasor lefutott a study mind a 6 kulcsszó-sorára (2. pont tábl
 - ✅ Sod fegyelem: a bezárt ajtó/Egyiptom párhuzam tematikusként jelölve, nem lexikai kényszerkapcsolatként
 - ✅ Fordítási szabály: Károli teljes idézetekhez (a hosszabb, ismétlődő szakaszoknál összevontan, terjedelmi okból, jelezve)
 - ✅ Sod fegyelem: a maradék-elv (Róm 9:27) kapcsolat gyök-szintű lexikai adatokkal (héber שאר, görög λείπω) alátámasztva, nem puszta fogalmi párhuzam
-
----
-
-**Motívum-napló frissítésre váró elemek** (a napló tényleges frissítése megerősítésed után):
-- „tehóm — a mélység motívuma: a teremtés visszafordítása" — új motívum (1Móz 1:2 ↔ 7:11)
-- „bezárt ajtó — isteni oltalom" — új Sod-motívum, tematikus kapcsolat (7:16 ↔ 2Móz 12:23)
-- „maradék-elv (she'erit)" — új motívum, első bibliai előfordulás (7:23 ↔ Róm 9:27), gyök-szintű lexikai alátámasztás: héber שאר, görög λείπω
-- „tiszta/tisztátalan megkülönböztetés Sínai előtt" — új Drash-motívum (7:2-3 ↔ 3Móz 11)
-- „nismat chajjím / nismat rúach chajjím — a lehelet motívuma: a teremtés visszafordítása" — új motívum, második dekreáció-adatpont (1Móz 2:7 ↔ 7:22), rokon a *tehóm*-motívummal
-
-Szólj, ha ezeket rögzítsem a `PaRDeS_motivumok.md`-ben (v16).

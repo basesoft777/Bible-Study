@@ -168,7 +168,7 @@ Az `adat/SEMA.md` 2.8-ban a `(l. 2.4, L4)` helyébe `(l. 2.4 és \`F8_BRIEF.md\`
 - `MUNKAMENET.md`: az A3b sor „Ma mivel fut" oszlopa `eszkozok/jelolt.py --szakasz "…"`.
 
 #### F8.7 — tanítói sablon (G8) + a jelmagyarázat általánosítása
-- Új fájl: `sablonok/7_PaRDeS_tanitoi_kereses_sablon.md`, v1. Kötelező szakaszai: **fejléc** (motívum-ID, study-fájl, dátum, modell); **1. Kiinduló motívum-kivonat** — a study-ból, nem a webről; **2. Névsor** — a `sablonok/PaRDeS_tanitok_lista.md`-ből, a választás indoklásával; **3. Keresések tanítónként** — kereső-kifejezés, forrás (mű + pontos hely), erősség (✅ / ⚠️ / gap), saját szavas összefoglalás; **4. Összegzés** — az üres eredmény elfogadott, kimondottan jelölt kimenet.
+- Új fájl: `sablonok/7_PaRDeS_tanitoi_kereses_sablon.md`, v1. Kötelező szakaszai: **fejléc** (motívum-ID, study-fájl, dátum, modell); **1. Kiinduló motívum-kivonat** — a study-ból, nem a webről; **2. Névsor** — a `archivum/sablonok/PaRDeS_tanitok_lista.md`-ből, a választás indoklásával; **3. Keresések tanítónként** — kereső-kifejezés, forrás (mű + pontos hely), erősség (✅ / ⚠️ / gap), saját szavas összefoglalás; **4. Összegzés** — az üres eredmény elfogadott, kimondottan jelölt kimenet.
 - Az öt lépést és a ✅/⚠️ definíciót **nem másolja**, hanem a `sablonok/4_PaRDeS_tematikus_sablon.md` „Nevesített tanítói egyezés-keresés módszere" szakaszára hivatkozik. Szó szerinti idézet csak kivételesen és egy mondatnál rövidebben; egyébként összefoglalás.
 - A kimenet helye a sablonban: `[study-mappa]/naplok/[motívum]_tanitoi_kereses.md`.
 - `MUNKAMENET.md`: a B9 sor Megjegyzése: „a sablon megvan (`sablonok/7_PaRDeS_tanitoi_kereses_sablon.md`); a `tanito-kereso` subagent a 3. menetben". Az oszlopa `F8 — nincs eszköz` marad.

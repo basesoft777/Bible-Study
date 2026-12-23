@@ -1,5 +1,7 @@
 # 1Móz 3:1-6 — Bővített PaRDeS tanulmány
 
+*v8 — 2026-12-23 (F75, TM6. menet: a „tudatos irodalmi eszközök” képviselő nélküli állítása kikerült, a két szó hasonló hangzása marad; az élet növényét elvivő kígyó a Gilgames-eposzé, nem az Adapa-mítoszé, forrással; az önellenőrzésből egy téves tétel törölve; az előfordulás-oszlop neve kimondja, hogy szót számol)*
+
 *v7 — 2026.12.23 (F75, TM5.1. menet: a 6. szakasz „Alkalmazás és tanítványság” része a nevesített tanítókkal törölve; más tartalmi változás nincs)*
 *v6 — 2026.09.03 (Új megjegyzés a נָחָשׁ/נָחַשׁ gyök-kapcsolat helyes
 irányáról — a Strong-szótár fordított levezetést ad, mint a BDB; új,
@@ -40,7 +42,7 @@ Ez már a negyedik önálló tanulmány az 1Mózes könyvéből: 1Móz 1:1 (a te
 | Vers | Héber szó | Kiejtés | Strong-szám | Jelentés |
 |---|---|---|---|---|
 | 3:1/3:2/3:4 ⚠️ | נָחָשׁ | *nachás* | H5175 | kígyó — **TÖBBSZÖRÖS ELŐFORDULÁS, PONTOSÍTANDÓ** (lásd megjegyzés a táblázat után) |
-| 3:1 | עָרוּם | *árúm* | H6175 | ravasz, agyafúrt (szójáték az előző vers *arummim*, „mezítelen" szavával) |
+| 3:1 | עָרוּם | *árúm* | H6175 | ravasz, agyafúrt (hasonlóan hangzik, mint az előző vers *arummim*, „mezítelen" szava) |
 | 3:3 | תִגְּעוּ | *tiggeú* | H5060 | érinteni |
 | 3:3 | פֶּן־תְּמֻתוּן | *pen-temutún* | H6435/H4191 | nehogy meghaljatok |
 | 3:5 | יֹדְעֵי טוֹב וָרָע | *jodeéj tov vára* | H3045/H2896/H7451 | jó és rossz tudói |
@@ -127,11 +129,11 @@ A Genesis Rabbah (18:6 és környéke) hagyománya szerint a kígyó indítéka 
 
 ## 6. Kiegészítő szempontok
 
-**Hermeneutika** — A szakaszt elbeszélő (narratív) műfajként kell olvasni, nem elvont filozófiai tézisként; a szerző tudatos irodalmi eszközöket alkalmaz (az *árúm* „ravasz" és az előző vers *arummim* „mezítelen" szavai közti héber szójáték), amelyek fordításban elvesznek, de az értelmezésben számolni kell velük.
+**Hermeneutika** — A szakaszt elbeszélő (narratív) műfajként kell olvasni, nem elvont filozófiai tézisként. Az *árúm* „ravasz" és az előző vers *arummim* „mezítelen" szava a héberben hasonlóan hangzik; ez a közelség a fordításban elvész.
 
 **Bibliai nyelvek** — A Septuaginta a *nachás* szót következetesen *ofisz*-nak fordítja, ugyanazzal a görög szóval, amit Pál (2Kor 11:3) és János (Jel 12:9) is használ — ez a lexikai folytonosság erősíti a 4. pontban bemutatott kereszthivatkozásokat.
 
-**Történelmi és kulturális kontextus** *(konkrét, célzott)* — Az ókori közel-keleti mitológiában a kígyó gyakran a káosz vagy egy rivális istenség szimbóluma (pl. a mezopotámiai *Adapa*-mítoszban egy kígyó rabolja el az élet növényét). Az 1Mózes szövege tudatosan alárendeli a kígyót: „melyet az Úr Isten **teremtett** vala" — ez a kifejezés kifejezetten leszereli a kígyó bármiféle önálló, istenséggel vetekedő státuszát, és ez a teológiai különbségtétel alakítja alapvetően a vers jelentését.
+**Történelmi és kulturális kontextus** *(konkrét, célzott)* — Az ókori közel-keleti mitológiában a kígyó gyakran a káosz vagy egy rivális istenség szimbóluma; a *Gilgames-eposz* XI. táblájában pedig egy kígyó viszi el azt a növényt, amely Gilgamest megfiatalította volna ([Maureen Gallery Kovacs fordítása](http://www.ancienttexts.org/library/mesopotamian/gilgamesh/tab11.htm)). Az 1Mózes szövege tudatosan alárendeli a kígyót: „melyet az Úr Isten **teremtett** vala" — ez a kifejezés kifejezetten leszereli a kígyó bármiféle önálló, istenséggel vetekedő státuszát, és ez a teológiai különbségtétel alakítja alapvetően a vers jelentését.
 
 **Vitatott pontok jelzése** — lásd fent (a kígyó azonosítása: Westermann vs. Wenham).
 
@@ -141,14 +143,14 @@ A Genesis Rabbah (18:6 és környéke) hagyománya szerint a kígyó indítéka 
 
 A 2/a-2/e technikasor lefutott a study kulcsszavaira. 2026.09.05-i retroaktív ellenőrzés (3/b terv) lezárta a korábban dokumentálatlan עָרוּם, תִגְּעוּ, פֶּן־תְּמֻתוּן, יֹדְעֵי טוֹב וָרָע, נֶחְמָד, וַתִּתֵּן Origin-lánc-lépéseit.
 
-| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
+| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás (szó) | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
 | נָחָשׁ / nachás (H5175) | ✅ | ↔ H5172 ("jósolni") — Strong fordított irányt ad, BDB "denominative from נָחָשׁ" a helyes irányt mutatja | 31 | ✅ beépítve, korrigált irányban (l. 2. pont) | nincs önálló ezen felül | beépítve |
-| עָרוּם / árúm (H6175) | ✅ | passive participle of H6191 — ugyanaz a Strong-közös-gyök, mint a 2:25 arummim (H6174), BDB nem erősíti meg | 11 | ✅ már dokumentálva `1Moz_2v8-25` 7. szakaszában (azonos indoklás) | nem releváns | megerősítve, meglévő szójáték |
+| עָרוּם / árúm (H6175) | ✅ | passive participle of H6191 — ugyanaz a Strong-közös-gyök, mint a 2:25 arummim (H6174), BDB nem erősíti meg | 11 | ✅ már dokumentálva `1Moz_2v8-25` 7. szakaszában (azonos indoklás) | nem releváns | megerősítve, hangzásbeli közelség |
 | תִגְּעוּ / tiggeu (H5060) | ✅ | nincs (primitív gyök) | 150 | nincs önálló | nem releváns | megerősítve |
 | פֶּן־תְּמֻתוּן (H6435+H4191) | ✅ | H6435←H6437 "fordulni" triviális; H4191 nincs (primitív gyök) | 133 / 840 | nincs önálló | nem releváns | megerősítve |
 | יֹדְעֵי טוֹב וָרָע (H3045+H2896+H7451) | ✅ | H3045 nincs (primitív gyök); H2896←H2895 triviális (l. `1Moz_2v8-25`); H7451←H7489 "rossznak lenni" triviális | 945 / 538 / 662 | nincs önálló | nem releváns | megerősítve |
-| תַּאֲוָה / taavá (H8378) | ✅ | ← H183, nem ad új tartalmat | 20 | nincs önálló | nem releváns | megerősítve |
+| תַּאֲוָה / taavá (H8378) | ✅ | ← H0183, nem ad új tartalmat | 20 | nincs önálló | nem releváns | megerősítve |
 | נֶחְמָד / nechmád (H2530) | ✅ | nincs (primitív gyök) — a study saját maga jelzi a X. parancsolat gyökkapcsolatát | 25 | ✅ már a study saját táblázatában (X. parancsolat) | nem releváns | megerősítve |
 | וַתִּתֵּן / vattittén (H5414) | ✅ | nincs (primitív gyök) | 2011 | nincs önálló | nem releváns | megerősítve |
 
@@ -158,4 +160,4 @@ A 2/a-2/e technikasor lefutott a study kulcsszavaira. 2026.09.05-i retroaktív e
 
 ---
 
-*Belső önellenőrzés: kiejtés ✓, ⚠️ + nevesített képviselők ✓, arányok ✓, kereszthivatkozás-formátum, cím, idézett szöveg és kulcsszó-zárójel ✓, Sod fegyelmezettsége ✓, fordítás-szabály ✓, igehely-formátum ✓, 1/b. pont indoklással kihagyva ✓, 0. pont aktiválva (1Móz 5 és 10-11 korábbi tanulmányok alapján) ✓, motívum-napló ellenőrzés és frissítés ✓ (lásd `PaRDeS_motivumok.md` v9).*
+*Belső önellenőrzés: kiejtés ✓, ⚠️ + nevesített képviselők ✓, arányok ✓, kereszthivatkozás-formátum, cím, idézett szöveg és kulcsszó-zárójel ✓, Sod fegyelmezettsége ✓, fordítás-szabály ✓, igehely-formátum ✓, 1/b. pont indoklással kihagyva ✓, motívum-napló ellenőrzés és frissítés ✓ (lásd `PaRDeS_motivumok.md` v9).*
