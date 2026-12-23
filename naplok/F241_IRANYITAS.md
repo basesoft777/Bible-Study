@@ -757,5 +757,5 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
   3. A maint csak a kapitány viszi a gyűjtőágba; a KI23.9 után ott egyszer lefut a teljes kapu, merge és lapgenerálás nélkül. **Bevált, ha** a KI23.3 és a KI23.4 `kesz` jelölése elsőre átmegy.
   4. Minden adatlánc írás nélküli előkészítéssel indul. **Bevált, ha** a KI23.4 beírása közben nincs új szerkesztői kérdés, és a listán kívüli változás 0.
   5. Kevesebb tábla-PR: a visszatérő fájlok egyszerre kerülnek a láncok `irhato` mezőjébe. **Bevált, ha** a következő két lánc nem kér `irhato`-bővítést, és a koordinációs PR-ok aránya egyharmad alá megy.
-- **Nyitott kérdés:** a Tervező javaslata (a 400 ezer tokenes kapitánycsere próbája) még nincs a szerkesztő elé téve.
+- **Nyitott kérdés:** a Tervező javaslata (a 400 ezer tokenes kapitánycsere próbája) 2026-12-23-án a szerkesztő elé téve, válasz még nincs.
 - **Érinti:** KI22.11, KI23.3, KI23.4, KI23.5, KI23.7, KI23.9, KI24.2, KI26.3.
