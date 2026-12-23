@@ -171,7 +171,7 @@ A minőségőr M5 próbája (`eszkozok/minoseg/minoseg.py`) a rögzített napló
 - A lista sorának `regi` alakja a nyers szövegben keresendő; ha ott nem áll, a sor nem mérhető, és a kapu bukik. Környezet nélkül a sor a cella minden azonos helyére szól. Ha ugyanaz a csere a cella egy másik helyén jogos, a `regi` és az `uj` mezőbe a tiltott hely nyers szomszéd szavai is kellenek.
 - Vissza nem játszható naplónál a sorok saját tartalma is számít.
 - A minőségőr a tiltólistát nem tekinti naplónak: a rajta álló sor nem engedi meg a cella átírását.
-- Az `ellentmondas.tsv` nem tiltólista, hanem mérés (a Sefaria a régi alakot írja). A 40 sorából 32 él: ezeknél a vers az új alakot igazolja. 8 a tiltólistán áll, és nem él. Az `azon` oszlopa korábbi számozású.
+- Az `ellentmondas.tsv` nem tiltólista, hanem mérés (a Sefaria a régi alakot írja). A 40 sorából 32 él: ezeknél a vers az új alakot igazolja. 8 a tiltólistán áll, és nem él (`scope=ellentmondas.tsv | forras=nyelv, Strong, regi, uj szerint a naplo.tsv élő cseréivel és az elutasitott_cserek.tsv-vel összevetve, 49b52832d | ts=2026-12-23`). Az `azon` oszlopa korábbi számozású.
 
 **Korlát:** a gép azt, hogy egy megtartott osztályú sor a vak mintában rontottnak bizonyult, vagy hogy a Sefaria ellentmond neki, csak a tiltólistából vagy a sor `cafol` tételéből látja. Hogy az idézet a helyes szócikké-e, azt sem nézi.
 
