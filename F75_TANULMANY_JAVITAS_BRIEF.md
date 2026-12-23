@@ -7,9 +7,11 @@ fazis: folyamat
 munka: ertelmezo
 modell: opus
 sav: CONTENT
-allapot: fut
+allapot: lezarva
 ad: a #37 T5-auditjának leletei tanulmányonként javítva (Strong-eltérés, ⚠️ képviselő, Sod-levezetés, elavult jegyzet); a DT61 öt ⚠️-vita-esete tételenként eldöntve
-kovetkezo: "Folytatás: a terv hullámai szerint (naplok/F75_TERV_2026-12-23.md)"
+kovetkezo: nincs
+pr: "#1473–#1477, #1479, #1483–#1492, #1496, #1497, #1502"
+lezarva_osszegzes: a 34 októberi leletből 30 javítva, 4 a szerkesztő döntésével meghagyva; mind a 23 régi tanulmányból kikerült az Alkalmazás rész és a nevesített tanítók; jelentés `naplok/F75_jelentes.md`
 olvas: [naplok/TANULMANY_ELLENORZES_utofeladat.md, naplok/TANULMANY_AUDIT_ugynok.md, naplok/TANULMANY_AUDIT.md, .claude/agents/fuggetlen-ellenor.md, sablonok/2_PaRDeS_bovitett_sablon.md, sablonok/PaRDeS_gyorsreferencia.md, archivum/sablonok/PaRDeS_tanitok_lista.md, motivumlog/PaRDeS_motivumok.md, adat/motivumok.tsv, adat/elofordulasok.tsv, adat/jeloltek.tsv, adat/kulcsszavak.tsv, adat/SEMA.md, konkordancia/, eszkozok/lekerdez.py, eszkozok/ellenorzes/tanulmany_audit.py, eszkozok/ellenorzes/futtat.py, genezis/naplok/, genezis/1Moz_9v1-17_bovitett.md, genezis/1Moz_14_bovitett.md, genezis/1Moz_4v1-24_bovitett.md, genezis/1Moz_1v1_bovitett.md, genezis/1Moz_6v9-22_bovitett.md, genezis/1Moz_15_bovitett.md, genezis/1Moz_1v2-2v3_bovitett.md, genezis/1Moz_10v1-11v32_bovitett.md, genezis/1Moz_13v1-18_bovitett.md, genezis/1Moz_16_bovitett.md, genezis/1Moz_2v4-7_bovitett.md, genezis/1Moz_2v8-25_bovitett.md, genezis/1Moz_9v18-29_bovitett.md, ujszovetseg/Zsid_4v12_bovitett.md, genezis/1Moz_4v25-5v32_bovitett.md, genezis/1Moz_6v1-8_bovitett.md]
 ir: [genezis/1Moz_9v1-17_bovitett.md, genezis/1Moz_14_bovitett.md, genezis/1Moz_4v1-24_bovitett.md, genezis/1Moz_1v1_bovitett.md, genezis/1Moz_6v9-22_bovitett.md, genezis/1Moz_15_bovitett.md, genezis/1Moz_1v2-2v3_bovitett.md, genezis/1Moz_10v1-11v32_bovitett.md, genezis/1Moz_13v1-18_bovitett.md, genezis/1Moz_16_bovitett.md, genezis/1Moz_2v4-7_bovitett.md, genezis/1Moz_2v8-25_bovitett.md, genezis/1Moz_9v18-29_bovitett.md, ujszovetseg/Zsid_4v12_bovitett.md, genezis/1Moz_4v25-5v32_bovitett.md, genezis/1Moz_6v1-8_bovitett.md]
 fugg: [37]
@@ -169,3 +171,4 @@ döntések, a kihagyott és naplózott tételek). `tanulmany_audit.py` teljes fu
 - 2026-12-23, T0 kész (TD1.1, PR #1465): az öt eset tétele DT1239–DT1243, a sorrend változatlan (`1Moz_9v1-17`, `1Moz_15`, `1Moz_1v1`, `1Moz_1v2-2v3`, `1Moz_14`); az ív: `naplok/TANULMANY_JAVITAS_T0.md`. A menetek kiegészítő leletei: `naplok/F75_IRANYITAS.md`.
 - 2026-12-23, a szerkesztő: a nevesített tanítók és az Alkalmazás rész mind a 23 tanulmányból kikerül; vitás állítás csak szövegmagyarázó, tudós, rabbinikus vagy egyházatyai képviselővel marad, különben kimarad. Ez a 2. szakasz 2. szabályának „képviselő nem azonosítva” ágát felülírja, és a hét tiszta tanulmányra is szól (TM5).
 - (helyőrző a futáskor: DT-F75b–f — a DT61 öt esete, T0; DT-F75g… — a menetek 4. lépésének ⛔-jei)
+- 2026-12-23, lezárás (TZ1): `naplok/F75_jelentes.md`; a TV1 lépés a 205-ös szálra került (DT-F75zd).
