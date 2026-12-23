@@ -1,5 +1,11 @@
 # 1Móz 4:25–5:32 — Séth nemzetségtáblája
 
+*v3 — 2026-12-23 (F75, 15. menet: Énokh 365 évének vitás pontja
+megnevezett, forrással igazolt képviselőket kapott; a „népszerű, nem
+akadémiai” megszorítás, valamint Westermann és Hamilton nem igazolt
+elutasítása kikerült; az Alkalmazás rész és a nevesített tanítók
+kikerültek.)*
+
 *Bővített PaRDeS-tanulmány — v2, 2026.09.04 (Teljes lexikai audit
 [protokoll 2/a-2/f] elvégezve, retroaktívan: mind a 7 kulcsszó BDB-
 ellenőrizve, Origin-lánc követve. Új 2/f-lelet: a צֶלֶם/דְּמוּת szópár
@@ -117,7 +123,7 @@ A halál refrénjének tíz ismétlődése és az egyetlen kivétel (Énokh) egy
 
 **Metusélah nevének és halála időpontjának özönvíz-összefüggése.** Néhány konzervatív kommentátor (pl. Henry Morris a *The Genesis Record* c. munkájában) figyelemre méltónak tartja, hogy a maszoréta adatok szerint Metusélah halálának éve egybeesik az özönvíz évével, és a nevét is („amikor ő meghal, elküldetik/eljön") ehhez köti. Ezzel szemben a főáramú tudományos kommentárok (Wenham, Hamilton) ezt bizonytalan etimológiai és numerológiai spekulációnak tekintik, amelyet a szöveg maga nem erősít meg explicit módon.
 
-**Énokh 365 éves életkora és a napév.** Néhány értelmező (főként népszerű, nem akadémiai irodalomban) szimbolikus jelentőséget tulajdonít annak, hogy Énokh életének éveinek száma megegyezik a napév napjainak számával. A főáramú akadémiai kommentárok (Westermann, Hamilton) ezt nem tartják exegetikailag megalapozottnak, és óva intenek az önkényes numerológiától.
+**Énokh 365 éves életkora és a napév.** A szöveg a számot nem magyarázza; a kérdés az, hogy hordoz-e külön jelentést. John Gill az 1Móz 5:23-hoz csak az egyezést rögzíti: Énokh annyi évet élt, ahány nap van egy évben. A *Cambridge Bible for Schools and Colleges* ugyanehhez a vershez mezopotámiai hátteret is ad: Enmeduranki alakját és a napistent. James C. VanderKam szerint a papi szerző ismerte az Enmeduranki-hagyományt, és Énokh jelképes 365 éve a pátriárkát Samas napisten tiszteletéhez fűzi (másodlagos forrásból: Andrei A. Orlov összefoglalása, *The Enoch-Metatron Tradition*, 2005, 26–27. o., az intertextual.bible idézetében). A tanulmány a számra nem épít következtetést. *(források: biblehub.com/commentaries/genesis/5-23.htm; intertextual.bible/p/5403)*
 
 ---
 
@@ -171,20 +177,6 @@ Az ókori közel-keleti királylisták (pl. a sumér királylista, amely az öz�
 **Vitatott pontok jelzése**
 Lásd a 3. pont ⚠️ alpontjait.
 
-**Alkalmazás és tanítványság**
-
-1. *Mit jelent ez a mai hívő mindennapi életében?* A genealógia formulaszerű „és meghala" ismétlése emlékeztet arra, hogy a halál univerzális valóság — de Énokh élete azt mutatja, hogy a napi, folyamatos Isten-közelség (nem egyszeri, hanem tartós „járás") minőségileg más életformát eredményez, függetlenül attól, hogy Isten mikor és hogyan „veszi el" az embert.
-2. *Milyen konkrét lépést, döntést vagy szokásváltozást von maga után?* Az „Istennel járás" (*hithalek*) a szövegben nem egyszeri döntés, hanem tartós, ismétlődő életforma — ez konkrétan a napi, folyamatos kapcsolattartás gyakorlatára (imádság, Ige, engedelmesség) irányítja a figyelmet, szemben az alkalmi, eseményszerű vallásossággal.
-3. *Milyen érzelmi/lelki ellenállás vagy nehézség merülhet fel ezzel kapcsolatban, és hogyan szólítja meg ezt a szöveg?* A halál refrénjének súlya (tíz „és meghala") könnyen kiválthat fatalizmust vagy reménytelenséget. A szöveg pontosan ez ellen szól: a kivétel (Énokh) és Lámek reménykedő névadása (Nóé — „ez megvigasztal minket") azt mutatja, hogy a halál uralma alatt is legitim és a szöveg által támogatott a remény megfogalmazása.
-
-**Nevesített tanító szemszöge (opcionális, kutatás alapján ellenőrzött forrásokkal)**
-
-*Derek Prince — Énokh „Istennel járása" (1Móz 5:24):* Prince több tanításában (pl. *Invited to Walk with God*, *God Shows The Way* tanítói levél) is visszatérő példaként emeli ki Énokhot, mint az „Isten után az első nagy szentet" a bűneset után, aki olyan intimitásra jutott Istennel, hogy végül „természetesebb volt számára fenntartani a szakadatlan közösséget Istennel, mint visszatérni földi otthonába". Prince kifejezetten a Zsid 11:5-öt idézve mutatja be, hogy Énokh „Istennel járásának" titka a hit volt — nem egyszeri esemény, hanem tartós életforma, amely megelőzte az elragadtatást. *(forrás: derekprince.com/teaching/12-5; derekprince.com/inspirations/c-r112-101)*
-
-*Derek Prince — Nóé névadása és az átok (1Móz 5:29):* bár Prince nem tesz közvetlenül idézhető, kifejezett kommentárt erre a konkrét versre, jól dokumentált, önálló tanítási anyaga (*Blessing or Curse: You Can Choose* c. könyve) közvetlenül releváns keretet ad a „megátkozott föld" (1Móz 3:17) és a tőle való megszabadulás reménye (5:29, Nóé neve) témájához: Prince rendszeres bibliai tanulmányt épít arra, hogy az átok valóságos, generációkon átívelő erő, amelytől Krisztusban lehet szabadulni. *(forrás: derekprince.com/books/blessing-or-curse-you-can-choose)* — **forráskritikai megjegyzés:** ez a kapcsolat *tematikus alkalmazás*, nem Prince közvetlen, e vershez fűzött kommentárja; a tanulmány ezt nem állítja be egzegétikai forrásnak.
-
-**Forráskritikai megjegyzés a kutatás korlátairól:** más, a listán szereplő nevesített tanítóknál (pl. Kenneth Hagin, Charles Capps, Smith Wigglesworth) nem található kifejezetten Énokhhoz vagy ehhez a genealógiához köthető, ellenőrizhető tanítási anyag — ezt a hiányt a forrás-integritás elve miatt nyíltan jelezzük, nem töltjük ki gyengébb vagy bizonytalan hivatkozással.
-
 ---
 
 ## 7. Lexikai audit — módszertani napló (2026.09.04, oszlop-bővítve 2026.09.05, 3/b terv)
@@ -210,7 +202,7 @@ Lásd a 3. pont ⚠️ alpontjait.
 ## Formai önellenőrzés
 
 - Kiejtés minden görög/héber szónál: ✔️
-- ⚠️ nevesített képviselőkkel: ✔️ (Kidner, Wenham, Morris, Westermann, Hamilton)
+- ⚠️ nevesített képviselőkkel: ✔️ (Kidner, Wenham, Morris, Hamilton, Gill, VanderKam)
 - Arányok (Peshat+Drash legrészletesebb, Sod tömör): ✔️
 - 4 formátum (inline, blokk, 🔗, Károli-idézet, zárójeles kulcsszó): ✔️
 - 5 mindkét hagyomány (rabbinikus + patrisztikus): ✔️
