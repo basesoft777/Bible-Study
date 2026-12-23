@@ -2391,6 +2391,9 @@ def listak(gyoker, A_, regi_np, nyers, veg, sorok, ell, jel, atolv):
 
 
 if __name__ == '__main__':
+    if os.environ.get('PYTHONHASHSEED') != '0':     # a tanúidézet választása halmaz-sorrendfüggő: a napló így ismételhető
+        os.environ['PYTHONHASHSEED'] = '0'
+        os.execv(sys.executable, [sys.executable] + sys.argv)
     if sys.argv[1] == 'naplo':
         naplo(sys.argv[sys.argv.index('--gyoker') + 1])
     elif sys.argv[1] == 'lista':
