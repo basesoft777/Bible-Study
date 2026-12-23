@@ -1,6 +1,6 @@
 # F75: a tanulmány-szál irányítása és kapitány-átadó
 
-*Kelt: 2026-12-23 13:20. Írta: a tanulmány-szál 1. kapitánya (`claude-opus-5-6`), 303 ezer tokennél. A cseréről a szerkesztő szól. Az állás a tábláé (`adat/terv_lepesek.tsv`, 75-ös szál), a rend a tervé (`naplok/F75_TERV_2026-12-23.md`, a 0. szakasz az irányadó); itt csak az áll, ami azokban nincs.*
+*Kelt: 2026-12-23 13:30. Írta: a tanulmány-szál 1. kapitánya (`claude-opus-5-6`). A csere 400 ezer tokennél (a szerkesztő, 2026-12-23: „Készitsd elő az úk klapitányt készénlétben 400k nálk csere”). Az állás a tábláé (`adat/terv_lepesek.tsv`, 75-ös szál), a rend a tervé (`naplok/F75_TERV_2026-12-23.md`, a 0. szakasz az irányadó); itt csak az áll, ami azokban nincs.*
 
 ## Felhatalmazás
 
@@ -69,3 +69,14 @@ Az indító prompt erre a szakaszra mutasson.
 - **TL1.1** (`claude/f75-tl1-1`, fej `4a014170c`): a kód kész, a kapitány átnézte; független ellenőr fut, a jelentése a `naplok/ELLENOR_F75_TL1-1.md`-be kerül. A TG1.1 ugyanannál a gazdánál helyben kész (`claude/f75-tg1-1`), a TL1.1 merge-ére vár.
 - A helyi gazdabriefek a session-jegyzetmappában: `BRIEF_TL1-TG1.md`; a TD1.1, a TD2.1 és a TK1.1 lezárult.
 - Ötórás keret: 80% fölött nincs új indítás.
+
+## A kapitánycsere
+
+1. Az utód készenlétben olvas, és semmit nem indít, ír, pushol vagy merge-el az előd „ÁTVESZED” üzenetéig. Az üzenet megadja az élő PR-okat, az ellenőr eredményét és a futó gazdát.
+2. A csere pillanatában az előd a TL1.1/TG1.1 gazdájának megírja az új címzettet; a felhős sessionök nem írnak vissza, azokat az utód olvassa.
+3. Az utód első dolga a szerkesztőtől kérni az indítási szót a saját sessionjében, mert az app csak így enged új menetet indítani.
+4. Az előd sessionjét, munkafáit és a gazdákét az utód nem archiválja és nem takarítja a szerkesztő szava nélkül.
+
+**A következő lépések sorrendje:** TL1.1 beolvasztása (ellenőr RENDBEN, zöld CI) → TG1.1 push, PR, ellenőr, merge. A TL1.1 után azonnal indítható, legfeljebb négy felhős egyszerre: TM1.1, TM1.2, TM1.4, TM1.5, TM1.3, TG2.1, TM5.2; helyben (legfeljebb kettő): TM4.1. A TG1.1 után: TM2.1–TM2.7, TM5.1 a felhőben, TM3.1–TM3.3 helyben. Végül az ellenőrkörök és a TZ1.
+
+**Tanulság:** a kapu és a push két külön hívás; a kapu kimenetét szűrő csővezeték elnyeli a kilépési kódot.
