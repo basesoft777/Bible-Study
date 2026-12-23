@@ -19,9 +19,9 @@
 2. **A leletek:** `F75_TANULMANY_JAVITAS_BRIEF.md` 2. szakasz (a menet sora és a 10 szabály) és `naplok/TANULMANY_AUDIT_ugynok.md` (a tanulmányod ELTÉRÉS- és RÉSZBEN-sorai). A leletet a szövegében keresed, nem a sorszámán, és a teljes fájlban: a párja máshol is állhat (terv, 2. pont, 4. lelet).
 3. **Az első commit a menetnapló**, első sorában a tényleges modellnévvel, alatta a leletek listája.
 4. **Adat csak lekérdezésből**, a saját proveniencia-sorával, a tanulmányban és a naplóban is. Ha nem futott lekérdezés: `manual`.
-5. **Név csak forrással.** A név nélküli vitás oldal képviselőjét a `naplok/TANULMANY_JAVITAS_FORRASLAP.md` adja. Ha ott nincs, a szövegbe „képviselő nem azonosítva” kerül, vagy az oldal kikerül. Emlékezetből nevet nem írsz.
+5. **Név csak forrással.** A név nélküli vitás oldal képviselőjét a `naplok/TANULMANY_JAVITAS_FORRASLAP.md` adja. Ha ott nincs szövegmagyarázó, tudós, rabbinikus vagy egyházatyai hang, az állítás kimarad. Emlékezetből nevet nem írsz.
 6. **Sod:** levezetés a P/R/D megfelelő pontjára, vagy feltételes alak („Ha …”); ha egyik sem megy, az állítás kikerül. Új Sod-tartalom nincs.
-7. **A nevesített tanítók kikerülnek** (a szerkesztő, 2026-12-23: „Változás: A tanitókat - ahogy a lexikon cikkból is kivesszük”): a szabály és a menetenkénti kiegészítő leletek a `naplok/F75_IRANYITAS.md`-ben; elolvasása kötelező.
+7. **A nevesített tanítók és az egész „Alkalmazás és tanítványság” rész kikerül** (a szerkesztő, 2026-12-23). A szabály, a szerkesztő döntései és a menetenkénti kiegészítő leletek a `naplok/F75_IRANYITAS.md`-ben állnak: elolvasása kötelező, és ahol eltér, felülírja a briefet, a T0-t és a forráslapot.
 8. **Csak a leletek és a 7. pont javul.** Más hibát a naplóba írsz, javítás nélkül. A megérintett soron az E8, az E12 és az E13 is rendben van, és a Strong-szám négyjegyű.
 9. **Verziósor** a fejlécben: `*v<n> — <dátum> (F75, <menet>. menet: …)*`, a javított leletekkel.
 10. **Kész:** minden lelet javítva, vagy a naplóban indokoltan meghagyva; a `futtat.py` a tanulmányon 0 HIBA; a teljes kapu zöld.
