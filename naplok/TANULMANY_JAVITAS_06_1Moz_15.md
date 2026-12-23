@@ -50,10 +50,15 @@ A kihagyás érvet és Sod-állítást nem döntött meg: a Sod sem a tanítói 
 
 A két webes forrást (Kálvin, Wright) ez a menet nem nyitotta meg újra; a hivatkozásuk a T0-ból való. A Sod levezetése `manual`.
 
+## Javítókör (az ellenőr 1. köre után, a kapitány besorolása, 2026-12-23)
+
+Az ellenőr ítélete RENDBEN; a naplózott apró hibákból négy javult:
+
+1. **1. szakasz:** a „later” helyett „később”, a „still” helyett „még”.
+2. **Peshat:** „chásav le-cedaká” helyett „chásav cedaká”. A TAHOT szerint a H6666 előtt az 1Móz 15:6-ban nincs elöljáró, a Zsolt 106:31-ben van (H9005). `scope=range:1Móz 15:6 | forras=TAHOT_kivonat.tsv | strong=H6666 | n=1 | ts=2026-12-23T18:17Z`; `scope=range:Zsolt 106:31 | forras=TAHOT_kivonat.tsv | strong=H9005 | n=1 | ts=2026-12-23T18:18Z`. A 15:6-ban is van egy H9005, de az a „neki” (לוֹ, *ló*) része; a szavak sorrendjének olvasása `manual`.
+3. **2. szakasz, tükörfordítás:** „számította-őt” helyett „számította-azt”. A rag nőnemű: a TAHOT-ban H9034 (Os3f), a Maculában Sp3fs; a sorok olvasása `manual`. A javítás a két olvasat egyik érvét sem érinti, mert a tanulmány a ragra nem épít.
+4. **Strong-szám:** H539 helyett H0539 mindkét helyen (kulcsszótábla, 7. szakasz). `scope=range:1Móz 15:6 | forras=TAHOT_kivonat.tsv | strong=H0539 | n=1 | ts=2026-12-23T18:18Z`.
+
 ## Észrevett, nem javított
 
-- Peshat: a „chásav le-cedaká” alak *le-* elöljárója a Zsolt 106:31-ben áll, az 1Móz 15:6 héberjében nincs.
-- 2. szakasz: a 15:6 tükörfordításában az „őt” nőnemű rag („azt”).
-- 1. szakasz: két angol szó maradt a magyar szövegben („later Jer 34:18-19”, „still a pátriárka-korban”).
 - ⚠️, első pont: a teofánia három képviselője (Wenham, Mathews, Hamilton) forrás nélkül áll; az audit nem jelölte.
-- Nullázatlan Strong-szám (H539) a nem érintett sorokon marad (terv, 2. pont).
