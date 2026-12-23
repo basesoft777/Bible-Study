@@ -1,0 +1,62 @@
+# proveniencia: scope=ÚSZ, 27 könyv, a jelzett vershatárok két szövegének elolvasása | forras=konkordancia/Karoli_1908.tsv + konkordancia/KJV_teljes_szoveg.tsv + konkordancia/TAGNT_kivonat.tsv | ts=manual (ítélet, 2026-12-23) | modell=claude-opus-5-6
+id	osztaly	karoli_hely	kjv_hely	karoli_szoveg	kjv_szoveg	tagnt_hatara	bizonyossag	megjegyzes
+U01	bevezető szó	Mt 2:1	Mt 2:2	ezt mondván:	Saying,	KJV	biztos	
+U02	részleges	Mt 15:5	Mt 15:6	az olyan akár ne is tisztelje az ő atyját vagy anyját.	And honour not his father or his mother, he shall be free.	Károli	biztos	
+U03	bevezető szó	Mt 17:15	Mt 17:14	És mondván:	and saying,	Károli	biztos	
+U04	részleges	Mt 20:5	Mt 20:4	Azok pedig elmenének.	And they went their way.	Károli	biztos	
+U05	részleges	Mk 3:20	Mk 3:19	Azután haza térének.	and they went into an house.	Károli	biztos	
+U06	részleges	Mk 6:28	Mk 6:27	Ez pedig elmenvén, fejét vevé annak a börtönben,	and he went and beheaded him in the prison,	KJV	biztos	
+U07	részleges	Mk 12:14	Mk 12:15	Fizessünk-é vagy ne fizessünk?	Shall we give, or shall we not give?	Károli	biztos	
+U08	részleges	Mk 13:9	Mk 13:8	Nyomorúságoknak kezdetei ezek.	these are the beginnings of sorrows.	KJV	biztos	
+U09	részleges	Luk 1:73	Luk 1:74	hogy ő megadja nékünk,	That he would grant unto us,	Károli	biztos	
+U10	részleges	Luk 7:18	Luk 7:19	És János az ő tanítványai közül kettőt előszólítván,	And John calling unto him two of his disciples	Károli	biztos	
+U11	bevezető szó	Luk 22:67	Luk 22:66	Mondván:	saying,	Károli	biztos	
+U12	egész vers	Ján 1:39	Ján 1:38	Mit kerestek?	What seek ye?	KJV	biztos	a KJV 1:38 a Károliban két vers, ezért innen a Károli-szám eggyel nagyobb
+U13	egész vers	Ján 1:40	Ján 1:39	Monda nékik: Jőjjetek és lássátok meg.	He saith unto them, Come and see.	KJV	biztos	az egész vers; a szövegrész a kezdete
+U14	egész vers	Ján 1:41	Ján 1:40	A kettő közül,	One of the two	KJV	biztos	az egész vers; a szövegrész a kezdete
+U15	egész vers	Ján 1:42	Ján 1:41	Találkozék ez először	He first findeth	KJV	biztos	az egész vers; a szövegrész a kezdete
+U16	egész vers	Ján 1:43	Ján 1:42	És vezeté őt Jézushoz.	And he brought him to Jesus.	KJV	biztos	az egész vers; a szövegrész a kezdete
+U17	egész vers	Ján 1:44	Ján 1:43	A következő napon	The day following	KJV	biztos	az egész vers; a szövegrész a kezdete
+U18	egész vers	Ján 1:45	Ján 1:44	Filep pedig Bethsaidából,	Now Philip was of Bethsaida,	KJV	biztos	az egész vers; a szövegrész a kezdete
+U19	egész vers	Ján 1:46	Ján 1:45	Találkozék Filep Nátánaellel,	Philip findeth Nathanael,	KJV	biztos	az egész vers; a szövegrész a kezdete
+U20	egész vers	Ján 1:47	Ján 1:46	És monda néki Nátánael:	And Nathanael said unto him,	KJV	biztos	az egész vers; a szövegrész a kezdete
+U21	egész vers	Ján 1:48	Ján 1:47	Látá Jézus Nátánaelt	Jesus saw Nathanael	KJV	biztos	az egész vers; a szövegrész a kezdete
+U22	egész vers	Ján 1:49	Ján 1:48	Monda néki Nátánael: Honnan ismersz engem?	Nathanael saith unto him, Whence knowest thou me?	KJV	biztos	az egész vers; a szövegrész a kezdete
+U23	egész vers	Ján 1:50	Ján 1:49	Felele Nátánael	Nathanael answered	KJV	biztos	az egész vers; a szövegrész a kezdete
+U24	egész vers	Ján 1:51	Ján 1:50	Felele Jézus és monda néki: Hogy azt mondám néked: láttalak a fügefa alatt, hiszel? Nagyobbakat látsz majd ezeknél.	Jesus answered and said unto him, Because I said unto thee, I saw thee under the fig tree, believest thou? thou shalt see greater things than these.	KJV	biztos	a Károli-tábla 1:51-e a KJV 1:50 és 1:51 együtt; a MEK szerint a fejezet 52 vers, ezért a tábla itt valószínűleg két Károli-verset von össze (51 és 52)
+U25	részleges	ApCsel 4:5	ApCsel 4:6	egybegyűlének	were gathered together at Jerusalem.	Károli	biztos	a „Jeruzsálembe” és az egybegyűlés a Károliban a 4:5-ben, a KJV-ben a 4:6 végén
+U26	bevezető szó	ApCsel 4:15	ApCsel 4:16	mondván:	Saying,	KJV	biztos	
+U27	részleges	ApCsel 11:25	ApCsel 11:26	és rátalálván, elvivé őt Antiókhiába.	And when he had found him, he brought him unto Antioch.	KJV	biztos	
+U28	részleges	ApCsel 13:32	ApCsel 13:33	hogy azt az Isten betöltötte nékünk, az ő fiaiknak feltámasztván Jézust:	God hath fulfilled the same unto us their children, in that he hath raised up Jesus again;	KJV	biztos	
+U29	összevonás	ApCsel 19:40	ApCsel 19:41	És ezeket mondván, feloszlatá a gyűlést.	And when he had thus spoken, he dismissed the assembly.	Károli	biztos	a Károli 19:40 a KJV 19:40 és 19:41 együtt; a MEK szerint is 40 vers
+U30	részleges	ApCsel 24:3	ApCsel 24:2	hogy te általad nagy békességet nyerünk, és a te gondoskodásod folytán igen jó intézkedések történnek e népre nézve,	Seeing that by thee we enjoy great quietness, and that very worthy deeds are done unto this nation by thy providence,	KJV	biztos	
+U31	bevezető szó	ApCsel 28:25	ApCsel 28:26	mondván:	Saying,	KJV	biztos	
+U32	részleges	Róm 1:4	Róm 1:3	a mi Urunk Jézus Krisztus felől,	Jesus Christ our Lord,	Károli	biztos	a görög szórendet a Károli tartja; a KJV az 1:3-ba előrehozta
+U33	részleges	Róm 1:10	Róm 1:9	Imádkozásaimban mindenkor	always in my prayers;	Károli	biztos	
+U34	részleges	Róm 1:30	Róm 1:29	Súsárlók,	whisperers,	KJV	biztos	egyetlen szó
+U35	részleges	Róm 3:26	Róm 3:25	Az Isten hosszútűrésénél fogva,	through the forbearance of God;	Károli	biztos	
+U36	összevonás	Róm 3:30	Róm 3:31	A törvényt tehát hiábavalóvá tesszük-é a hit által? Távol legyen! Sőt inkább a törvényt megerősítjük.	Do we then make void the law through faith? God forbid: yea, we establish the law.	KJV	biztos	a Károli-tábla 3:30-a a KJV 3:30 és 3:31 együtt; a MEK szerint a fejezet 31 vers, ezért az összevonás valószínűleg a Karoli_1908 tábla hibája, nem a kiadás számozása
+U37	részleges	Róm 7:10	Róm 7:9	Én pedig meghalék;	and I died.	Károli	biztos	
+U38	részleges	Róm 8:21	Róm 8:20	Azzal a reménységgel,	in hope,	KJV	biztos	
+U39	összevonás	Róm 8:38	Róm 8:39	Sem magasság, sem mélység, sem semmi más teremtmény nem szakaszthat el minket az Istennek szerelmétől, mely vagyon a mi Urunk Jézus Krisztusban.	Nor height, nor depth, nor any other creature, shall be able to separate us from the love of God, which is in Christ Jesus our Lord.	KJV	biztos	a Károli-tábla 8:38-a a KJV 8:38 és 8:39 együtt; a MEK szerint a fejezet 39 vers, ezért az összevonás valószínűleg a Karoli_1908 tábla hibája, nem a kiadás számozása
+U40	összevonás	1Kor 3:22	1Kor 3:23	Ti pedig Krisztusé, Krisztus pedig Istené.	And ye are Christ’s; and Christ is God’s.	KJV	biztos	a Károli-tábla 3:22-e a KJV 3:22 és 3:23 együtt; a MEK szerint a fejezet 23 vers, ezért az összevonás valószínűleg a Karoli_1908 tábla hibája, nem a kiadás számozása
+U41	részleges	2Kor 1:6	2Kor 1:7	És a mi reménységünk erős felőletek.	And our hope of you is stedfast,	Károli	biztos	
+U42	részleges	2Kor 2:10	2Kor 2:11	hogy meg ne csaljon minket a Sátán:	Lest Satan should get an advantage of us:	KJV	biztos	
+U43	részleges	2Kor 2:12	2Kor 2:13	nem volt lelkemnek nyugodalma, mivelhogy nem találtam Titust, az én atyámfiát;	I had no rest in my spirit, because I found not Titus my brother:	KJV	biztos	
+U44	részleges	2Kor 5:15	2Kor 5:14	Úgy vélekedvén, hogy ha egy meghalt mindenkiért, tehát mindazok meghaltak;	because we thus judge, that if one died for all, then were all dead:	KJV	biztos	
+U45	részleges	2Kor 8:13	2Kor 8:14	hanem egyenlőség szerint; e mostani időben a ti bőségtek pótolja amazoknak fogyatkozását;	But by an equality, that now at this time your abundance may be a supply for their want,	egyik sem	biztos	a TAGNT az „egyenlőség” után vágja el
+U46	részleges	2Kor 11:8	2Kor 11:9	és mikor nálatok voltam és szűkölködtem, nem voltam terhére senkinek.	And when I was present with you, and wanted, I was chargeable to no man:	KJV	biztos	
+U47	egész vers	2Kor 13:12	2Kor 13:13	Köszöntenek titeket a szentek mindnyájan.	All the saints salute you.	Károli	biztos	a Károli 13:12 a KJV 13:12 és 13:13 együtt; a MEK szerint is 13 vers
+U48	egész vers	2Kor 13:13	2Kor 13:14	Az Úr Jézus Krisztusnak kegyelme, és az Istennek szeretete, és a Szent Léleknek közössége mindnyájatokkal. Ámen.	The grace of the Lord Jesus Christ, and the love of God, and the communion of the Holy Ghost, be with you all. Amen.	Károli	biztos	az egész vers; a 13:13 szám a két oldalon teljesen más szöveg
+U49	részleges	Gal 5:22	Gal 5:23	szelídség, mértékletesség.	Meekness, temperance:	KJV	biztos	
+U50	részleges	Ef 1:11	Ef 1:10	Ő benne,	even in him:	Károli	biztos	
+U51	részleges	Ef 3:18	Ef 3:17	A szeretetben meggyökerezvén és alapot vevén,	that ye, being rooted and grounded in love,	KJV	biztos	
+U52	részleges	Fil 3:14	Fil 3:13	De egyet cselekszem, azokat, a melyek hátam megett vannak, elfelejtvén, azoknak pedig, a melyek előttem vannak, nékik dőlvén,	but this one thing I do, forgetting those things which are behind, and reaching forth unto those things which are before,	KJV	biztos	
+U53	részleges	Tit 1:3	Tit 1:4	Titusnak, a közös hit szerint való igaz fiamnak:	To Titus, mine own son after the common faith:	KJV	biztos	
+U54	részleges	Zsid 1:1	Zsid 1:2	ez utolsó időkben szólott nékünk Fia által,	Hath in these last days spoken unto us by his Son,	KJV	biztos	
+U55	részleges	Zsid 7:20	Zsid 7:21	mert amazok esküvés nélkül lettek papokká,	(For those priests were made without an oath;	Károli	biztos	
+U56	részleges	Zsid 10:23	Zsid 10:22	És testök meg van mosva tiszta vízzel;	and our bodies washed with pure water.	KJV	biztos	
+U57	részleges	1Pét 2:7	1Pét 2:8	és megütközésnek kövévé s botránkozásnak sziklájává;	And a stone of stumbling, and a rock of offence,	KJV	biztos	
+U58	egész vers	3Ján 1:15	3Ján 1:14	Békesség néked! Köszöntenek téged a te barátaid. Köszöntsd a barátainkat név szerint.	Peace be to thee. Our friends salute thee. Greet the friends by name.	Károli	biztos	a KJV 1:14 a Károli 1:14 és 1:15 együtt; a MEK szerint is 15 vers
+U59	egész vers	Jel 12:18	Jel 13:1	És álla a tengernek fövenyére.	And I stood upon the sand of the sea,	Károli	biztos	a KJV 13:1 a Károli 12:18 és 13:1 együtt; az alany is más (Károli: „álla”, KJV: „I stood”)
+U60	részleges	Jel 18:16	Jel 18:17	hogy elpusztult egy órában annyi gazdagság!	For in one hour so great riches is come to nought.	KJV	biztos	
