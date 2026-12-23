@@ -6,14 +6,15 @@ tipus: feladat
 fazis: 1
 modell: opus
 sav: SERVER
-allapot: megallt
+allapot: lezarva
 ag: claude/olvaso-alapnezet
 ad: az olvasó-szerver a mockup 9. változata szerint működik — kis képernyőn csak a Károli-szöveg, a navigáció és a részletek felugró lapon; nagy képernyőn állandó oldalblokk, kijelölés nélkül rövid útmutatóval (DT464); világos alaptéma; mérve 375/768/1280 px-en és valódi telefonon
-kovetkezo: "Te: telefonos próba (naplok/OLVASO_ALAPNEZET_M4.md 8. szakasz), utána M5"
+kovetkezo: "lezárva"
 munka: folyamat
 olvas: [F76_OLVASOI_KONKORDANCIA_BRIEF.md, F98_TERVEZO_MOD_BRIEF.md, naplok/OLVASOI_KONKORDANCIA_pilot_osszevetes.md, naplok/OLVASOI_KONKORDANCIA_meres.md, naplok/TERVEZO_MOD_zaras.md]
 ir: [eszkozok/olvaso_szerver/sablonok/, eszkozok/olvaso_szerver/statikus/, eszkozok/olvaso_szerver/konfig/arculat.json, eszkozok/olvaso_szerver/konfig/elemek.toml, eszkozok/olvaso_szerver/arculat.py, eszkozok/olvaso_szerver/oldalak.py, eszkozok/olvaso_szerver/alkalmazas.py, eszkozok/olvaso_szerver/teszt_olvaso_szerver.py, eszkozok/olvaso_szerver/teszt_arculat.py, eszkozok/olvaso_szerver/blokkok.py, eszkozok/olvaso_szerver/regiszter_or.py, eszkozok/olvaso_szerver/export.py, eszkozok/olvaso_szerver/konfig/szerver.toml, eszkozok/olvaso_szerver/teszt_tervezo.py, eszkozok/olvaso_szerver/teszt_pilot_aranymintaval.py, eszkozok/olvaso_szerver/teszt_kereses.py, eszkozok/olvaso_szerver/teszt_indito.py, eszkozok/olvaso_szerver/m4_meres.py, eszkozok/olvaso_szerver/README.md, "naplok/OLVASO_ALAPNEZET_*.md"]
 fugg: [76]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad"
 ---
 
 # F134_OLVASO_ALAPNEZET_BRIEF.md — Olvasófelület: a Károli-szöveg az alapnézet

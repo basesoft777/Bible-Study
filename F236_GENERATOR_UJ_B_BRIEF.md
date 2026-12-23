@@ -6,14 +6,15 @@ tipus: feladat
 fazis: folyamat
 modell: opus
 sav: SERVER
-allapot: nem_indult
+allapot: lezarva
 ad: az olvasó szerver kiejtése, szótári fordítása, olvasói nevei és alakosztály-kapuja ugyanabból a lapgen-számításból és bemeneti pontból jön, mint a lexikonlapé; a szerver és a lap számai gépi összevetésben azonosak; az F235 sebességhatárai és az F232 mércéje a 218b után is teljesülnek
-kovetkezo: "A B0 (lapgen-felület) közvetlenül a #218 (F218.13) merge-e után fut, az F231 3. lépése megvárja (DT907); a B-M0–B5 a #231, a #233 és a #235 merge-e után; az M0 bemenetenként méri a számítás helyét (DT905; ha bármely bemenet a (b) változatot kéri: ⛔ az orkesztrátornál)"
+kovetkezo: "lezárva"
 munka: folyamat
 olvas: [eszkozok/lapgen/, adat/lapgen_bemenetek.tsv, adat/olvasoi_nevtabla.tsv, adat/lapgen_sablonok.tsv, eszkozok/olvaso_szerver/teszt_sebesseg.py, eszkozok/olvaso_szerver/teszt_tervor.py, eszkozok/kiejtes.py, eszkozok/heber_kiejtes.py]
 ir: [eszkozok/olvaso_szerver/blokkok.py, eszkozok/olvaso_szerver/lekerdezesek.py, eszkozok/olvaso_szerver/kiejtes_szolg.py, eszkozok/olvaso_szerver/bdb_szokartya.py, eszkozok/olvaso_szerver/alkalmazas.py, eszkozok/olvaso_szerver/sablonok/, eszkozok/olvaso_szerver/merce/, eszkozok/olvaso_szerver/teszt_lapmodell_egyezes.py, eszkozok/olvaso_szerver/teszt_olvasoi_alakosztaly.py]
 fugg: [218, 231, 233, 235, 237]
 nem_fugg: [122]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad"
 ---
 
 # Fnn_GENERATOR_UJ_B_BRIEF.md — A lapgenerátor újraírása, 2. rész: a szerver átkötése

@@ -7,16 +7,17 @@ fazis: folyamat
 munka: folyamat
 modell: sonnet
 sav: SYSTEMS
-allapot: nem_indult
+allapot: lezarva
 alap: 4e8cece0
 merce_vakfolt: a parancs a saját munkakönyvtár jegyeit a jegy munkakönyvtár-mezője alapján találja meg, a futó leállítása a pid-egyezésre épül; azt nem méri, hogy a gazda valóban hívja-e átadás előtt
 szerkeszto_szava: „Igen, most” (2026-12-05, chat az integrátoron át; a három gépi javítás indítására)
 ad: a session átadás előtt egy paranccsal leveszi a saját elavuló (várakozó, kérésre futó) jegyeit a gépsorról, így a következő gazda nem vár rájuk
-kovetkezo: tesztek, push_elott, PR, független ellenőr
+kovetkezo: "lezárva"
 olvas: [eszkozok/gepsor.py, eszkozok/teszt_gepsor.py, MUNKAMENET.md, CSAPDAK.md]
 ir: [eszkozok/gepsor.py, eszkozok/teszt_gepsor.py, naplok/F265_jelentes.md]
 fugg: []
 nem_fugg: [123, 205, 241, 243, 245, 251, 257, 258, 264, 294]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: Belső kényelem."
 ---
 
 # F265_GEPSOR_LESZED_BRIEF.md — Elavult futás ki a gépsorból

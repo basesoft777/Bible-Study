@@ -6,15 +6,16 @@ tipus: feladat
 fazis: folyamat
 modell: sonnet
 sav: SERVER
-allapot: fut
+allapot: lezarva
 ag: claude/f235-sebesseg-1-c6fd61
 pr: 799
 ad: az olvasó új fejezete legfeljebb 300 ms, verse legfeljebb 400 ms, szó-lapja legfeljebb 250 ms alatt jelenik meg meleg szerveren (gyorsítótár nélkül); laponként legfeljebb 100 lekérdezés; a kéréskor futó lekérdezések egyike sem olvas végig index nélkül 1000 sornál nagyobb táblát; mindezt teszt őrzi, a tervellenőr a CI-ben is fut
-kovetkezo: "Folytatás: a 2. rész (a #101 merge-e megtörtént; az 1. rész a #799-ben, a merge a felhasználóé/orkesztrátoré, utána indítható): az sqlite_epit.py indexei és átírt lekérdezések (nyitott/uj/f235-sebesseg-1-c6fd61.md N230, N231: a teszt_tervor.py ELFOGADOTT listájának 23 tétele, utána --sema-ment), az előre számolt elérhetőségi tábla (bibliak.Tar), a token_macula fedő index, a natív futtatás és az indításkori háttér-beolvasás az indit.sh-ban (a /mnt/e-s 539 ms ettől tűnik el), a hideg DB újramérése (N232); N233: a teszt_sebesseg.py a CI-ben (#232)"
+kovetkezo: "lezárva"
 munka: folyamat
 olvas: [eszkozok/bdb_rovidites.py, adat/SEMA.md]
 ir: [eszkozok/sqlite_epit.py, eszkozok/olvaso_szerver/lekerdezesek.py, eszkozok/olvaso_szerver/blokkok.py, eszkozok/olvaso_szerver/bibliak.py, eszkozok/olvaso_szerver/allapot.py, eszkozok/olvaso_szerver/alkalmazas.py, eszkozok/olvaso_szerver/indit.sh, eszkozok/olvaso_szerver/teszt_sebesseg.py, eszkozok/olvaso_szerver/teszt_tervor.py]
 fugg: []
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad"
 ---
 
 # F235_OLVASO_SEBESSEG_BRIEF.md — Az olvasó sebessége

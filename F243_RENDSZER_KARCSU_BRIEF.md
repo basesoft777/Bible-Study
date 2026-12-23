@@ -6,15 +6,16 @@ tipus: feladat
 fazis: folyamat
 modell: opus
 sav: SYSTEMS
-allapot: fut
+allapot: lezarva
 alap: b016009f
 ad: minden session kisebb, mindig betöltött szabálytesttel indul (a CLAUDE.md legfeljebb 12 000 bájt, a memória egy legfeljebb 4 000 bájtos tanulságfájl), a lezárt tételek és a régi memória archívumban, a méretet gépi kapu őrzi
-kovetkezo: "Indul a kis adatjavítás (F240) lezárása után, az IRANY „Következő szálak” sorrendje szerint; utána jön a push előtti kapu kettévágása"
+kovetkezo: "lezárva"
 munka: folyamat
 olvas: [CLAUDE.md, IRANY.md, MUNKAMENET.md, BRIEF_SABLON.md, CSAPDAK.md, NYITOTT_FELADATOK.md, sablonok/KESZ_LAP_KOVETELMENY.md, RENDER_BRIEF.md, .claude/commands/kovetkezo.md, .claude/agents/vegrehajto-sonnet.md, eszkozok/szamkiosztas.py, eszkozok/brief_lezaras.py]
 ir: [CLAUDE.md, CSAPDAK.md, MUNKAMENET.md, BRIEF_SABLON.md, sablonok/KESZ_LAP_KOVETELMENY.md, .claude/commands/kovetkezo.md, archivum/NYITOTT_FELADATOK_lezart.md, eszkozok/indulo_teher.py, eszkozok/teszt_indulo_teher.py, eszkozok/szamkiosztas.py, .github/workflows/ellenorzes.yml]
 fugg: []
 nem_fugg: [294]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: Belső karcsúsítás, a mai célhoz közvetlenül nem ad."
 ---
 
 # F243_RENDSZER_KARCSU_BRIEF.md — A rendszer karcsúsítása
