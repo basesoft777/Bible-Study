@@ -1,0 +1,27 @@
+# KI22.11 — független ellenőri kör (2026-12-23)
+
+**Lelet: ELTÉRÉS 7 tétel (2 magas, 3 közepes, 2 alacsony).** Ellenőr: `fuggetlen-ellenor`, modell `claude-opus-5-6`; tartomány `33e512160..6cad6c47b`. A hívó tömörítve mentette az ellenőr válaszát; a számok az ellenőré.
+
+A kapitány kérdésére (bevitt-felismerés): az „adatban bent, megjelenítés nem mért” alfaj mind a 924 sora valódi adategyezés, nem részszöveg. A téves „jó” kockázata a `reszben` osztályban van (2. tétel).
+
+1. **MAGAS — D62.** A `profilok.tsv` `szorend_l11` sora a `csak Sefaria: csere` és `csak vers: csere` értéket `nem_igazolt`-nak veszi, ezért 2414 + 137 sor `kimaradt`, pedig a D62 (`naplok/F241_IRANYITAS.md`) és a KI23.5 szerződése szerint vak minta után írható (`naplok/KOZVETETT_TANU_meres/l11_irhato.tsv`, 4048 sor). Javítás: külön, látható osztály vagy alfaj („írható a D62 feltételeivel”), a számuk a jelentés BDB-pontjában.
+2. **MAGAS — más szakasz javítósora.** A `javitoreteg()` / `javitas_egyezik()` csak Strongra és részszövegre illeszt, a `sorszam` oszlopot nem nézi. 96 sornál csak más `sorszam`-ú javítósor illeszkedik, ebből 56 (38 egyedi hely) csak emiatt `reszben`. Példák (ítélet szakasza → talált javítósor): H0637 5. → 8.; H1697 29. → 35.; H1931 11. → 15.; H2896 25. → 34. Javítás: ahol az ítélettábla ad `sorszam`-ot, az egyezés követelje meg; kontroll-próbasor más szakaszú javítósorral. Azonos szakaszú egyezésnél is van 50 RRRR sor (nem vizsgált).
+3. **KÖZEPES — a KI23.5-nek adott szűrő.** A jelentés 6. pontja csak a `nincs_bevive` sorokat ajánlja, pedig az 1573 BDB-szótárú `reszben` sorból 831-ben a nyers magyar R, 650-ben az olvasó R; 449 `reszben` sorban egy réteg sem J. Javítás: a mutató `nincs_bevive` + `reszben` + `nem_merheto`, a `reszben` kettébontva (nyers réteg rossz, a javítóréteg elfedi / semelyik réteg nem jó).
+4. **KÖZEPES — `mar_kezelt`.** Mind a 48 sor `ma` alakja szó szerint áll a mai `adat/bdb_szakaszok.tsv`-ben, javítótáblás egyezés nincs (pl. H4421 `Judg 22:35`, H3318 `Jer 58:8`, H6805 `Hab 63:1`: nem létező versek). Javítás: a mérés szerint be nem vitt `mar_kezelt` sor ne `kimaradt` legyen. Tágabban 164 (Strong, igehely) kulcs verse nem létezik, nincs javítótáblában, és minden sora `kimaradt` (33 `mar_kezelt`, 113 csak `nem_igazolt`): a jelentés számolja meg és sorolja fel.
+5. **KÖZEPES — a teszt átenged rontást.** Átmegy: `bevitt` + mind a négy réteg J-re írva; `reszben` + kitalált `javitoreteg`; átírt `itelet` cella. Az `osszesito.tsv` osztályonkénti számait a teszt nem veti össze a `sorok.tsv`-vel. Javítás: a `javitoreteg`, az `itelet` és az `osszesito.tsv` teljes újraszámolása az alaptesztben. (A teszt nincs bekötve a CI-ba: írható körön kívül, jelzés.)
+6. **ALACSONY — álbevitt.** `KULSO_DEEPSEEK_BDB_maradek_2_itelet` 660. sor, H6994: `ma` = `helyes` = `Neh 7:65`, `valtozott`=`nem`. Javítás: az azonos alakú sor nem `bevitt`. (A 279 bevitt Károli-alakból 19 már a bevitel előtt a helyes alakon állt.)
+7. **ALACSONY — a jelölt-szabály kihagy táblákat.** `naplok/BDB_KONYVFELOLDAS_csere.tsv` (1032 sor, jóváhagyott cseretábla), `naplok/BDB_KONYVFELOLDAS_kezi.tsv` (779), `naplok/GLOSSZA_FORDITAS_atnezes.tsv` (`javitas_hu`, 38 kitöltött). Javítás: jegyzékbe, elszámoltként vagy megnevezett okkal.
+
+Megjegyzés a próbához: a `proba.py` `jo()` függvénye a kulcs legjobb sorát és a vártnál jobb osztályt is elfogadja; a `6cad6c47b` a H0056 elvárását az eredményhez igazította (mind a négy réteg R, `reszben`).
+
+Rendben talált: a 924 adat-egyezés pontos cellaegyezés; 1790 javítótáblás egyező sorból egy sem `nincs_bevive`; az `osszesito.tsv` 176 sorának osztály- és rétegoszlopai újraszámolva egyeznek; a helyi fájlok tartalma nincs a repóban; írható körön kívüli módosítás nincs. A `--teljes` próbát és az E1–E25 kaput az ellenőr nem futtatta.
+
+## 2. kör
+
+**Ellenőr:** modell `claude-opus-5-6`; tartomány `6cad6c47b..de1bdbdd4`. A hívó tömörítve adta át a leleteket. A javítás commitja: `6a8593edb` (kód, tesztek, próbasor); mindegyik új teszt a `de1bdbdd4` kódján bukik.
+
+1. **KÖZEPES — a `nyitott_hely()` valódi javítósort dob el.** A `bdb_forras_javitas.tsv`-ben ugyanarra a helyre lehet `jelolt_marad` sor (záró írásjellel) és `javitva` sor (a futam vessző nélkül). Érintett: `l11_dontes.tsv` L497, L1667, L3342, L5244, L6370, L6400, L7085; `szorend_202.tsv` L93; üres `javitoreteg`: l11 L2675, L2921, L3701, L5863. — **Javítva:** a nyitott sor csak `javitva` pár nélkül zár ki (teszt: `k2_nyitott`; próbasor: H0571). Mind a 12 sor javítórétege kitöltött. **L6395 H6212 nincs eldöntve:** a futam kétszer áll, az 1. előfordulásnak nincs `javitva` sora, ezért a nyitott sor érvényes marad, a jelentés név szerint felsorolja. Ez a szabálytól eltérő, óvatos kivétel: a betű szerinti szabály a 2. előfordulást bent lévőnek venné.
+2. **ALACSONY — a `nem_letezo_versek()` csak a BDB-láncokat nézi.** — **Javítva:** minden lánc BDB-szótárú sora számít (teszt: `k2_nem_letezo`). Levezetés: `nem_letezo_elteres.md`.
+3. **ALACSONY — a D62-hely felülírása nem nézi a szakaszt.** L1081 H1285, L3370 H3588, L1448 H1768 más hely sorától lett `felulirta`. — **Javítva:** a szakasz és az előfordulás egyezzen, ha mindkét sor megadja (teszt: `k2_felulir`). Mindhárom sor most a saját helyének `szorend.tsv` sorától `felulirta`, az osztályuk nem változott; ugyanígy a `szorend_202.tsv` L222, L339, L355.
+
+**Apróság:** a `JELENTES.md`-ben `%%` helyett `%` (generátor); a 9. pont kérdései sorrendben (teszt: `k2_jelentes`).
