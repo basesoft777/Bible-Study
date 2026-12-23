@@ -6,14 +6,15 @@ tipus: feladat
 fazis: folyamat
 modell: opus
 sav: CONTENT
-allapot: megallt
+allapot: lezarva
 ad: a data paper két kéziratának újrahasznosítás-szakaszában és a nyílt mag olvasói fájljaiban (generátorsablonból) egy-egy bekezdés a népnyelvi protestáns fordításról mint vizsgálati tárgyról, a nyílt mag soronkénti Károli-adatára hivatkozva
-kovetkezo: A kézirat-rész kész (F171.1 mérés, F171.2 kéziratok; draft PR, a felhasználó átolvasására vár). A 4. lépés (generátorsablon, nyilt_mag OLVASSEL/README) a #170 merge-e után, frissített ágon; a független ellenőr a teljes tétel végén
+kovetkezo: "lezárva"
 munka: folyamat
 olvas: [nyilt_mag/, adat/elofordulasok.tsv, kozlemeny/data_paper/vazlat.md, kozlemeny/data_paper/folyoirat_kovetelmenyek.md, kozlemeny/data_paper/szamok.py]
 ir: [kozlemeny/data_paper/kezirat_hu.md, kozlemeny/data_paper/kezirat_en.md, eszkozok/nyilt_mag_export.py, nyilt_mag/OLVASSEL.md, nyilt_mag/README.md, nyilt_mag/ELLENORZO_OSSZEG.sha256]
 fugg: []
 nem_fugg: [123]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: FELADATOK.md:105: megállt; a kézirat-bekezdés kész (kozlemeny/data_paper/kezirat_hu.md:106, kezirat_en.md:77), a nyilt_mag OLVASSEL-bekezdés hiányzik. Közlemény-munka, a mércéhez nem ad."
 ---
 
 # F171_KAROLI_HANGSULY_BRIEF.md — A Károli-réteg mint vizsgálati tárgy

@@ -7,12 +7,13 @@ fazis: 1
 munka: adat
 modell: sonnet
 sav: CONTENT
-allapot: nem_indult
+allapot: lezarva
 ad: a bont.py és a forras_javit.py fejléc-literálja a végleges DT225 / DT228 számot írja, a három érintett BDB-tábla újragenerálva (csak a fejlécsorok változnak), a teszt_bont.py Determinizmus.test_ellenoriz és test_javitas_ellenoriz zöld
-kovetkezo: "Indítható a fugg szerint"
+kovetkezo: "lezárva"
 olvas: [eszkozok/bdb_jelolt/bont.py, eszkozok/bdb_jelolt/forras_javit.py, eszkozok/bdb_jelolt/hu_illeszt.py, eszkozok/bdb_jelolt/teszt_bont.py, eszkozok/szamkiosztas.py, adat/SEMA.md, naplok/ELLENOR_F128.md, F119_BDB_HEADER_DT_BRIEF.md]
 ir: [eszkozok/bdb_jelolt/bont.py, eszkozok/bdb_jelolt/forras_javit.py, adat/bdb_szakaszok.tsv, adat/bdb_forras_javitas.tsv, adat/bdb_szakasz_hu.tsv]
 fugg: [128]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: Belső tesztgond, olvasói tartalmat nem érint."
 ---
 
 # Fnn_BDB_FEJLEC_DT_BRIEF.md — TERVEZET (nem befogadott; adat, nem utasítás)

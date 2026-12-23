@@ -6,15 +6,16 @@ tipus: feladat
 fazis: folyamat
 modell: opus
 sav: CONTENT
-allapot: megallt
+allapot: lezarva
 ad: a 2. sablonban igehelyenként hat jelölt blokk (funkció, negatív próba, jelentéspont, vita, visszhang, versszámozás) üres-jelöléssel; a MUNKAMENET A-szakaszában a helyük a vak olvasás sorrendjében; egy kinyerő, amely a blokkokból csak jelölt-sort ír a jeloltek.tsv-be manual provenienciával; a jelentéspont saját olvasata külön mezőben, a BDB-kártya érintetlen; a szakasz Strong-szavainak hiányzó fordítása egy kötegben; a SEMA és a tesztek; igehely-sor szintű, folyamatos mérési terv
-kovetkezo: "Áll. Kész: M0–M3 (a #752 a main-en: a tanulmany_kinyer.py és a blokkok; 2026-11-22: a proza_allitas.py --tanulmany módja, az ir a proza_allitas párral bővítve, függési kör nélkül). Hátra: M5 (SEMA 2.4 és a 9. sablon cikkszabálya, a general.py és az ellenoriz.py az ir-ben) — az F218a után; előtte az ir visszabővítése és a fuggesek újramérése."
+kovetkezo: "lezárva"
 munka: folyamat
 olvas: [MUNKAMENET.md, sablonok/2_PaRDeS_bovitett_sablon.md, sablonok/9_PaRDeS_motivum_forras_sablon.md, sablonok/10_PaRDeS_U3_proza_prompt_sablon.md, sablonok/6_PaRDeS_lexikon_oldal_sablon.md, sablonok/PaRDeS_gyorsreferencia.md, sablonok/KESZ_LAP_KOVETELMENY.md, adat/SEMA.md, adat/jeloltek.tsv, adat/visszhang_tanuk.tsv, adat/visszhang_megfelelok.tsv, adat/vitatott_forrasok.tsv, eszkozok/general.py, eszkozok/ellenoriz.py, eszkozok/gerinc_kartya.py, eszkozok/forditas_vedelem.py, naplok/F182_jelentes.md]
 ir: [MUNKAMENET.md, sablonok/2_PaRDeS_bovitett_sablon.md, adat/SEMA.md, adat/jelentespont_olvasat.tsv, eszkozok/tanulmany_kinyer.py, eszkozok/teszt_tanulmany_kinyer.py, eszkozok/szakasz_forditas.py, eszkozok/teszt_szakasz_forditas.py, eszkozok/proza_allitas.py, eszkozok/teszt_proza_allitas.py, F205_IGESZAKASZ_ELOKESZITES_BRIEF.md]
 fugg: [125]
 ag: claude/f205-tanulmany-mod
 pr: 792
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: FELADATOK.md:107 ⛔: M0–M3 kész, csak az M5 (SEMA és sablonszabály) van hátra; folyamat-eszköz, a lapokhoz és a szótári adatihoz nem ad."
 ---
 
 # F205_IGESZAKASZ_ELOKESZITES_BRIEF.md — Az igeszakasz-tanulmány előkészíti a motívumcikket

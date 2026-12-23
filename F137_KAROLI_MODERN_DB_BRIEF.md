@@ -7,12 +7,13 @@ fazis: 1
 modell: opus
 sav: SERVER
 munka: adat
-allapot: brief_kell
+allapot: lezarva
 ad: a #96 modernizált Károli-rétege a pardes.db-ben (token-szintű tábla, hash meta-sorral), és az olvasói kereső a modern szövegben is keres, a szótári alakos kereséssel egyesítve; a vers-lap kapcsolója a modern és az 1908-as szöveg között (DT-F96b)
-kovetkezo: "brief kell a #96 lezárása után (a #92 és a #76 lezárva); a brief dönti el, hogy a vers-lap kapcsolója ennek része vagy külön csonk"
+kovetkezo: "lezárva"
 olvas: [adat/karoli_modern/, adat/SEMA.md, eszkozok/sqlite_epit.py, eszkozok/olvaso_szerver/kereses.py, F96_KAROLI_MODERN_BRIEF.md, F95_SZOTOVEZES_DB_BRIEF.md]
 ir: [eszkozok/sqlite_epit.py, eszkozok/olvaso_szerver/kereses.py, adat/SEMA.md, naplok/KAROLI_MODERN_DB_meres.md]
 fugg: [96]
+lezarva_osszegzes: "KU6-takarítás (2026-12-22): nem lesz rá szükség: az olvasó újraírása miatt; ami az új olvasóhoz hasznos, követelményként marad"
 ---
 
 # F137_KAROLI_MODERN_DB_BRIEF — csonk
