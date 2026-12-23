@@ -14,7 +14,7 @@ python eszkozok/adatmero/teszt_adatmero.py
 ```
 
 Ha `--ok` pontosan egy ismert, `MERT` okot kér, a kimenet utolsó sora `ÉRTÉK: <n>` (a `hiba` száma, `L11-SORREND`-nél a
-`heber_sorrend` jelű jelöltek + `hiba`); ezt olvassa a `szamlalo_pontossag.py` és a `folt_kapu.py --futtat`.
+`heber_sorrend` jelű jelöltek + `hiba`; `L12-BETUCSERE` és `BDB-VERSHIV`-nél `hiba` + a `szabaly_` jelű jelöltek); ezt olvassa a `szamlalo_pontossag.py` és a `folt_kapu.py --futtat`.
 
 Az `L11-SORREND` sorainak három jele van: `heber_sorrend` (legalább két elem sorrendje kérdéses; ez az `ÉRTÉK`); ha a
 forrásalakban kettőnél kevesebb héber szó áll, vagy a javaslat héber betű- és pontozássora a forrásévval azonos (nem
@@ -29,7 +29,14 @@ mappája a lapot olvasó okokhoz. Lap nélkül az ok `LAP_KELL`: a számok üres
 szám.
 
 A jelölt nem hiba, ezért a 0-s kilépés nem jelenti, hogy nincs jelölt: a számuk a kimenetben áll. Az L12, a BDB-VERSHIV és a
-THAYER-OCR `hiba` sorai az ismert alakok találatai (nem mind igazolt: a KI22.6 mérésében az L12 16 sorából 1 álpozitív, a THAYER-OCR 2 sorából 1 nem eldönthető); a lista nem teljes hibaszám.
+THAYER-OCR `hiba` sorai az ismert alakok találatai (nem mind igazolt: az L12-ből a KI22.6-ban álpozitívnak mért H0374 `אושׁ` `nem_hiba`, a THAYER-OCR 2 sorából 1 nem eldönthető); a lista nem teljes hibaszám.
+
+**L12 és BDB-VERSHIV szabály (KI22.16).** A `naplok/TANU_meres/bdb_szabaly_{l12,vershiv}.tsv` (írja:
+`eszkozok/tanu/bdb_szabaly.py --ir`) számító sorai `jelolt`, `szabaly_<jel>` jellel, ha a hiba még él az adatban (élő
+próba: L12: az alak a strong szakaszaiban vagy azok magyar szövegében áll; VERSHIV: a `bdb_vers_jelentes`-ben a régi vers a
+`poz` ±200-as környezetében) és nem esik egybe `hiba` sorral; a nem számító jelek `nyitott_<jel>` jelöltek. Ha egy táblasor
+`cella_hash`-e nem egyezik a mai cellával, az ok `ELAVULT`: nincs szám, nincs `ÉRTÉK`, a kilépés 3 (a táblát újra kell
+generálni). A megjegyzés jelenként kiírja az él / nem él darabszámot.
 
 Ha a kilépés 4, egy fájlt kétszer olvasott vagy a gyorsítótár sorait átírta valaki.
 

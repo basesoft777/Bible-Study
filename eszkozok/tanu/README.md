@@ -41,3 +41,20 @@ megfordítás; TAHOT a szócikk verseiben), és a `naplok/TANU_meres/szorend_202
 - Archívum vagy alap commit nélkül a teszt a forrás-ellenőrzést kiírva kihagyja; a teszt nincs a CI-ben.
 - A Macula és a TAHOT ugyanarra a héber alapszövegre épül (Westminster): a héber szórendre egy tanúnak számít.
 - A nem mért osztályok nem javaslatok.
+
+## bdb_szabaly.py (F241 KI22.16): betűcsere és versszám a nyers BDB-ben
+
+`python eszkozok/tanu/bdb_szabaly.py [--ir] [--ts D] [--minta N --mag M --jel J]`, a Sefaria-archívummal
+(`PARDES_TANU_BDB`); nélküle 2-es kilépés, írás nélkül. Kimenet: `naplok/TANU_meres/bdb_szabaly_{l12,vershiv}.tsv`; a
+Sefaria szövege helyett csak lenyomat áll bennük. Teszt: `teszt_bdb_szabaly.py`.
+
+- **L12:** a mai alak váza a Sefaria szócikkében sehol, a cserélt alak ugyanazon a helyen ott van (±3 szón belül közös
+  szomszéd), a Biblia-oldal a közeli hivatkozásokból dől el. Számít: `egy_csere`, `ket_csere`, `alak_biblia`; jelölt:
+  `betoldas`, `csak_sefaria`, `slot_nelkul`.
+- **VERSHIV:** `pont` (a Sefaria ugyanazon a ponton ugyanabban a könyvben más verset idéz, a Strong csak az újban áll);
+  `futam` (a hivatkozás melletti héber futam a versben nem áll, a fejezet más versében igen, ±2 versen túl; két vagy több
+  szónál egyetlen célvers, egy szónál csak a szócikk Strongjának alakjával és legfeljebb három célverssel; tanú: a Sefaria
+  ugyanazt a hibás helyet vagy a célverset idézi). Jelölt: `pont_ketes`, `futam_tanu_nelkul`. A `regi` MT-számozású (a
+  `bdb_vers_jelentes` `mt_vers`-e), az `uj` is az, ha a megfeleltetés egyértelmű. A más könyvet idéző helyek nem ide
+  tartoznak (`BDB-KONYVFELOLDAS`); számuk a tábla fejlécében áll.
+

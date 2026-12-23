@@ -17,6 +17,7 @@ mérés vagy táblaellenőrzés, az `adatmero.py` kilépési kódjával: ezt hí
 """
 import concurrent.futures
 import contextlib
+import importlib
 import io
 import os
 import re
@@ -24,6 +25,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import unicodedata
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -167,6 +169,95 @@ def proba_l11_elo(m):
         c[s['jel']] = c.get(s['jel'], 0) + 1
     allit(set(c) == {'heber_sorrend', 'geres_helyzet', 'sziglum_helyzet'} and sum(c.values()) == 19269,
           'L11: a három jel összege 19269: %s' % c)
+
+
+def proba_szabaly_sorok():
+    """A `szabaly_sorok` mesterséges táblán (KI22.16): jelek, `el`, egybeesés, elavult cella_hash; az ÉRTÉK-képlet."""
+    hash_ = importlib.import_module('bdb_szabaly').cella_hash
+    cellak = {'H1': 'cella'}
+
+    def sor(poz, jel, **kw):
+        d = {'strong': 'H1', 'poz': str(poz), 'jel': jel, 'mai_alak': 'a%d' % poz, 'javasolt_vaz': 'b', 'csere': 'c',
+             'vers': 'v', 'cella_hash': hash_('cella')}
+        d.update(kw)
+        return (poz, d)
+
+    tabla = [sor(1, 'egy_csere'), sor(2, 'egy_csere'), sor(3, 'egy_csere'), sor(4, 'betoldas'), sor(5, 'ket_csere')]
+    uj, elavult, szaml = A.szabaly_sorok('L12-BETUCSERE', 'x.tsv', tabla, cellak, lambda d: d['poz'] not in ('2', '4'),
+                                         lambda d: d['poz'] == '3', ('egy_csere', 'ket_csere'))
+    allit([s['jel'] for s in uj] == ['szabaly_egy_csere', 'nyitott_betoldas', 'szabaly_ket_csere'],
+          'szabaly_sorok: a nem élő és a hiba-sorral egybeeső számító sor kimarad, a nem számító megmarad')
+    allit(elavult == 0 and all(s['allapot'] == 'jelolt' for s in uj) and uj[0]['kulcs'] == 'H1 @1 a1',
+          'szabaly_sorok: jelölt, egyedi `Strong @poz alak` kulcs')
+    allit(szaml[('egy_csere', 'nem_el')] == 1 and szaml[('egy_csere', 'egybeesik')] == 1, 'szabaly_sorok: számok')
+    _u, elavult, _s = A.szabaly_sorok('L12-BETUCSERE', 'x.tsv', [sor(1, 'egy_csere', cella_hash='x'),
+                                                                 sor(2, 'egy_csere', strong='H9')], cellak,
+                                      lambda d: True, lambda d: False, ('egy_csere',))
+    allit(elavult == 2 and not _u, 'szabaly_sorok: eltérő vagy hiányzó cella → elavult')
+    o = {'meres': 'MERT', 'hiba': 10}
+    allit(A._ertek('L12-BETUCSERE', uj + [{'allapot': 'jelolt', 'jel': 'pe_mem'}], o) == 12,
+          'ÉRTÉK: L12 = hiba + a `szabaly_` jelű jelöltek')
+    allit(A._ertek('BDB-VERSHIV', uj, o) == 12 and A._ertek('L11-SORREND', uj, o) == 10
+          and A._ertek('L12-BETUCSERE', uj, {'meres': 'ELAVULT', 'hiba': ''}) is None,
+          'ÉRTÉK: VERSHIV ugyanígy; L11 nem számol `szabaly_` jelet; ELAVULT-nál nincs')
+
+
+def proba_elavult():
+    eredeti = A.Meres._szamozott
+
+    def rontott(self, *reszek):
+        ki = eredeti(self, *reszek)
+        if reszek[-1].startswith('bdb_szabaly_'):
+            ki = [(ki[0][0], dict(ki[0][1], cella_hash='0'))] + ki[1:]
+        return ki
+
+    A.Meres._szamozott = rontott
+    try:
+        for ok in ('L12-BETUCSERE', 'BDB-VERSHIV'):
+            ki = elnyelo()
+            with contextlib.redirect_stdout(ki), contextlib.redirect_stderr(elnyelo()):
+                rc = A.main(['--ok', ok, '--elonezet', ''])
+            ki.flush()
+            s = ki.buffer.getvalue().decode('utf-8')
+            allit(rc == 3 and 'ELAVULT' in s and '1 táblasor' in s and 'ÉRTÉK:' not in s,
+                  '%s: elavult cella_hash → ELAVULT, 3-as kilépés, nincs ÉRTÉK (rc %s)' % (ok, rc))
+    finally:
+        A.Meres._szamozott = eredeti
+
+
+def proba_szabaly_elo(m):
+    """Ellenpróba a teljes adaton: a KI22.6 VALÓDI L12-helyei, Zsolt 118:12 és a három VERSHIV-hely a mérésben."""
+    n = lambda s: unicodedata.normalize('NFC', s)
+    l12, o = m.eredmeny['L12-BETUCSERE']
+    with open(os.path.join(REPO, 'naplok', 'K54_meres', 'L12-BETUCSERE__2026-12-22_ki226.tsv'), encoding='utf-8') as f:
+        itelet = [x.rstrip('\n').split('\t') for x in f if x.startswith('konkordancia/')]
+    helyek = [x for x in itelet if x[3] in ('VALÓDI', 'ÁLNEGATÍV')]
+    hianyzik = []
+    for x in helyek:
+        sor = 'konkordancia/BDB_teljes_unabridged.tsv:' + x[1]
+        alak = n(re.search('`([^`]+)`', x[5]).group(1))
+        st = next((s['strong'] for s in l12 if s['hely'] == sor), None)
+        if st is None:
+            with open(os.path.join(REPO, 'konkordancia', 'BDB_teljes_unabridged.tsv'), encoding='utf-8') as f:
+                st = f.read().split('\n')[int(x[1]) - 1].split('\t')[0]
+        if not any(s['strong'] == st and s['allapot'] in ('hiba', 'jelolt') and s['alak']
+                   and (n(s['alak']) in alak or alak in n(s['alak'])) for s in l12):
+            hianyzik.append((st, alak))
+    allit(len(helyek) == 16 and not hianyzik, 'ellenpróba L12: mind a 16 hely a mérésben: %s' % hianyzik)
+    allit([s['jel'] for s in l12 if s['strong'] == 'H6975' and n(s['alak']) == n('בְּאֵשׁ')] == ['szabaly_egy_csere'],
+          'L12: Zsolt 118:12 `בְּאֵשׁ` a szabály találata')
+    allit([s['allapot'] for s in l12 if s['strong'] == 'H0374' and n(s['alak']) == n('אושׁ')] == ['nem_hiba'],
+          'L12: a H0374 `אושׁ` nem_hiba')
+    for ok in ('L12-BETUCSERE', 'BDB-VERSHIV'):
+        sorok, o = m.eredmeny[ok]
+        allit(o['meres'] == 'MERT' and A._ertek(ok, sorok, o) == o['hiba'] + sum(
+            1 for s in sorok if s['jel'].startswith('szabaly_')), '%s: ÉRTÉK = hiba + szabály-jelöltek' % ok)
+        kulcsok = [s['kulcs'] for s in sorok if s['jel'].startswith(('szabaly_', 'nyitott_'))]
+        allit(len(kulcsok) == len(set(kulcsok)), '%s: a szabály-sorok kulcsa egyedi' % ok)
+    v = m.eredmeny['BDB-VERSHIV'][0]
+    allit(sum(1 for s in v if s['allapot'] == 'hiba') == 3 and not [
+        s for s in v if s['jel'].startswith('szabaly_') and s['kulcs'].startswith(
+            ('H7843 @4549 ', 'H8034 @527 ', 'H7121 @8086 '))], 'VERSHIV: a három ismert hely egyszer számít')
 
 
 def proba_illesztes(m):
@@ -477,6 +568,7 @@ def main():
     t0 = time.perf_counter()
     print('(a) szabálypróbák')
     proba_szabalyok()
+    proba_szabaly_sorok()
     with tempfile.TemporaryDirectory() as ideig:
         print('(e) olvasásszámláló, (f) ellenőrzők')
         os.makedirs(os.path.join(ideig, 'e'))
@@ -503,6 +595,7 @@ def main():
                               'régi számláló nyitott %s: %s, mérő: %s' % (ok, nyitott['nyitott'],
                                                                           m.eredmeny[ok][1]['nyitott']))
                 proba_l11_elo(m)
+                proba_szabaly_elo(m)
                 proba_illesztes(m)
                 print('(b) referencia')
                 proba_referencia(m, regi)
@@ -521,6 +614,7 @@ def main():
     proba_kilepes()
     print('(g) ÉRTÉK-sor')
     proba_ertek_sor()
+    proba_elavult()
     print('%d eset, %d bukás; futásidő %.1f s' % (ESETEK[0], len(HIBAK), time.perf_counter() - t0))
     for h in HIBAK:
         print('  BUKÁS: ' + h)
