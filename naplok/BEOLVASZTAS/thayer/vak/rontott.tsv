@@ -1,0 +1,17 @@
+# GENERÁLT: naplok/BEOLVASZTAS/thayer/vak_kiertekel.py — kézzel nem szerkesztendő
+# scope=ahol nem az új alak a jobb | forras=vak/valasz_*.tsv, vak/kulcs.tsv | ts=2026-12-23
+sorszam	azon	osztaly	itelet	alap	indok
+48	thj-02441	hu:alaki:idezojel	regi	szövegkörnyezet	A párja is 'skiff'; egy felsorolásban egyféle jel kell
+49	thj-00610	hu:b78:egyeb	regi	TAHOT 1Kir 2:19 וַתֵּשֶׁב לִימִינוֹ	Helyesen יָשַׁב לִימִין פּ׳; A-ban a פּ rossz helyen, B teljesen fordított
+73	thj-01272	hu:alaki:idezojel	regi	szövegkörnyezet	A párja is 'birtok'; egy felsorolásban egyféle jel kell
+213	thj-00588	hu:b78:egyeb	regi	szövegkörnyezet	A folytatás „és a עֲרָפֶל szóra”; B megtöri a párhuzamot
+287	thj-03166	en:filemon	regi	TAGNT Fil 1:18	εἴτε … εἴτε ige nélkül a Filippiben; Filem 1:18-ban csak εἰ δέ
+319	thj-01180	hu:alaki:nevalak	egyforma	szövegkörnyezet	Aelianus latin, Ailianosz görögös alak; magyarul mindkettő használatos
+409	thj-02506	hu:heber_sorrend	regi	TAHOT 5Móz 7:14	hímnem, majd nőnem, mint a versben; felsorolásként a fordított is érthető
+456	thj-02522	hu:b78:egyeb	egyforma	TAHOT 4Móz 12:8	a versben פה אל־פה és ige; mindkét változat szórendje rossz
+462	thj-03006	hu:alaki:nevalak	egyforma	szövegkörnyezet	Aelianus latin, Ailianosz görögös alak; magyarul mindkettő használatos
+464	thj-01789	hu:alaki:nevalak	egyforma	szövegkörnyezet	Aelianus latin, Ailianosz görögös alak; magyarul mindkettő használatos
+556	thj-01656	hu:alaki:idezojel	egyforma	szövegkörnyezet	jelentésadás; a szomszédos szavak is egyszeres jelben állnak
+568	thj-00687	hu:ketseges_nev	nem_eldontheto	LSJ διστάζω: Pl. Sph. 235a	LSJ csak Platón Szophistáját adja; mindkét alak téves feloldás lehet
+621	thj-00896	hu:alaki:idezojel	egyforma	szövegkörnyezet	jelentésadás; a folytatása egyszeres jelben áll
+734	thj-03047	hu:heber_sorrend	egyforma	szövegkörnyezet	két önálló szinonima, sorrendjük közömbös; közülük hiányzik a vessző
