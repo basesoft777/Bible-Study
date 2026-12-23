@@ -81,8 +81,31 @@ Angol: 201 kapun át (128 Filemon, 13 versszám, 60 pótlás), 103 átemelt (15 
 - **Küszöbös cikkek:** látszó eltérő szám: HAMART-001 1 (G5356, Zsolt 102:4 → 103:4), ANTROP-001 2 (G4151, Zsolt 50:13 → 51:13, 105:33 → 106:33), ISTENTISZT-001 0 biztos, 3 kétes (G1941, Zsolt 3:2, 6:2, 7:2); ALVIL-001 0; a két TEREMT-cikkben nincs Thayer-szócikk. Rossz versre kötött példahely: 0.
 - **Átváltás a D80 mintájára:** megoldható, a Thayer szövege nem változik. 551 `karoli_vers` változna: 485 biztos, 66 a zsoltárszabályból (Zsolt 10–146 Septuaginta-számozású: 316/321 = 98,4%, de csak a zárójeles kettős számok nélkül; velük 93,4%). A 192 kétes olvasói helyből 69 dől el, 123 kétes marad; a Jeremiás-szabály 80,6%, ezért nem használható.
 - **Minta a zsoltárokon kívül:** 136 biztos téves helyből 40, mind jó (egy olvasó, nem vak). A kapitány 9 zsoltárhelye és a gazda 8 vegyes helye szintén jó.
-- **Átvezetve a döntés szerint** (`osz_szamozas_atvaltas.tsv`): zsoltár 408 átváltás, 9 kétes hely link nélkül, 31 változatlan; 404 mai téves link szűnik meg. Más könyv: 143 átváltás, 89 link nélkül, 27 változatlan, „döntésre” jelzéssel. A HAMART-001-ben: „Zsolt 103:4 (Septuaginta-számozás: 102:4)”; az ISTENTISZT-001 három helye egyezik a Károlival, nem változik.
+- **Átvezetve a kétféle olvasat szerint** (`osz_szamozas_atvaltas.tsv`, 707 sor): 577 átváltás (395 zsoltár, 182 más könyv), 93 marad, 3 link nélkül, 34 név szerint nyitva (21 zsoltár, 13 más könyv). Részletek: 5a. A HAMART-001-ben: „Zsolt 103:4 (Septuaginta-számozás: 102:4)”; az ISTENTISZT-001 három helye egyezik a Károlival, nem változik.
 - **Hova való:** a KI23.4-be. Ott írható a `thayer_vers_jelentes.tsv`, a `thayer_jelolt/`, a `lapgen/` és az `olvaso_szerver/`; a KI23.7 az első kettőt nem írhatja.
+
+## 5a. A versszám-lista vak olvasása (2026-12-23)
+`scope=340 listasor, három friss Opus-olvasó (114+114+112) | forras=vak/versszam_{feladat,valasz}_1..3.tsv, versszam_kulcs.tsv, versszam_elso98.tsv; értékelő: vak_versszam_ertekel.py → vak/versszam_itelet.tsv | ts=2026-12-23`
+
+| Csoport | Sor | Átváltás | Marad | Nincs link | Nyitott |
+|---|---|---|---|---|---|
+| más könyv, jónak talált | 140 | 140 | | | |
+| más könyv, a Tervező javítása (Dán 4:23, Jób 40:22, Sof 1:18) | 3 | 1 | 2 | | |
+| más könyv, kétes | 89 | 38 | 40 | 3 | 8 |
+| más könyv, „változatlan” | 27 | 3 | 19 | | 5 |
+| zsoltár, csak könyvszabályon | 68 | 44 | 4 | | 20 |
+| zsoltár, egyetlen jelölt | 4 | | 3 | | 1 |
+| zsoltár, kétes | 9 | 7 | 2 | | |
+| **összesen** | **340** | **233** | **70** | **3** | **34** |
+
+- **A 140 jónak talált sorban a vak olvasó 0 hibát talált.** A Tervező mind a hat javítását a vak olvasó is ugyanígy ítélte.
+- **A zsoltárok könyvszabálya nem megbízható:** a 68 sorból 20-at a vak olvasó másként ítélt (8-nál a mai szám a jó, 10-nél másik vers, 2 hely a Salamon zsoltáraira utal). A szabály 98,4%-a a szóegyezéses sorokon jött ki; a maradékon, ahol a szó nem segít, 48/68. Ezért sem ez, sem az „egyetlen jelölt” nem ad többé „biztos”-t.
+- **Az első ítélet:** a 98 kétes sornál a gazda olvasata, a vak válaszok soronkénti megnézése előtt rögzítve (külön commit), de az olvasók zárójelentésének ismeretében, ezért nem teljesen független. Egyezik 90/98.
+- **A nyitott 34 sor** mai száma és linkje nem változik; a vak olvasó javaslata a `megjegyzes` mezőben áll.
+- **Nem olvasta végig vak olvasó:** a szóegyezéssel eldöntött zsoltársorokat (344 átváltás). Más könyvben ugyanez a módszer 141 sorból 1-et rontott el (Dán 4:23; a Sof 1:18 üres átváltás volt).
+- **Korlát:** a régi Septuaginta-kiadások, Aquila, Symmachos, a Complutensis és az Aldina szövege nincs a repóban; ott a tartalom döntött.
+- **Kapu:** `kapu_versszam.py`: másolaton 580 `karoli_vers` változik, a második futás 0; a 11 próbasértést (köztük a Dán 4:23 és a „Jer 33:8 (Jer 26:8)”) mind elkapja.
+- **A kiírás alakja** (`kiiras_minta.tsv`, eldöntetlen): a héber, a görög és az angol szám azonos 50 helyen (a korábbi 43-ból 42 maradt, a Jób 40:22 kiesett; 8 új a kétesekből); a Károli-szám már ott áll 26 helyen (a Tervező 23-at írt, az újraszámolás a 143 sorból 22-t ad, a különbség valószínűleg az önmagával egyező Sof 1:18; 4 új).
 
 ## 6. Döntések
 **A szerkesztő, 2026-12-23:**
@@ -98,6 +121,7 @@ Angol: 201 kapun át (128 Filemon, 13 versszám, 60 pótlás), 103 átemelt (15 
 7. Az elnyelt hivatkozás a KI23.4-ben javul, külön commitban, saját teszttel, a beíráskor.
 8. A két hamis versszám (G2007, G2409) nyitva marad.
 
-9. **A szerkesztő, 2026-12-23**, a zsoltárokon kívüli versszámokra: „Mehet”, erre: „Javítsák-e most a zsoltárokon kívüli versszámokat is, a Tervező feltételeivel?”. A feltételek: `naplok/THAYER_143_VERSSZAM_tervezo.md`. **Még nincs átvezetve:** a lista ma a Tervező szerint 2 rossz átváltást (Dán 4:23, Jób 40:22), 1 üreset (Sof 1:18) és 3 kimaradót (Jeremiás) tartalmaz; a teendők az `ATADO.md` elején.
+9. **A szerkesztő, 2026-12-23**, a zsoltárokon kívüli versszámokra: „Mehet”, erre: „Javítsák-e most a zsoltárokon kívüli versszámokat is, a Tervező feltételeivel?”. A feltételek: `naplok/THAYER_143_VERSSZAM_tervezo.md`; átvezetve (5a).
+10. **A kapitány (local_15dd5c79):** a csak könyvszabályon álló 68 zsoltársor is menjen a vak olvasó elé; eltérő ítéletnél a sor név szerint nyitva marad, jó mai linket nem veszünk le.
 
 **A gazda technikai döntése:** ahol a zárójeles második szám nem a célversre visz (G1577, G2298, G4679, G5428), az első szám a mérvadó, a második nem kap linket.

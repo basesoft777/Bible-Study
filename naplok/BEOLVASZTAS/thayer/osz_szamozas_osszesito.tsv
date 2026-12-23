@@ -541,21 +541,22 @@ szabaly:Zsolt_10-146	angol egyezik/megkulonbozteto	3/321
 szabaly:Ézs	lxx egyezik/megkulonbozteto	2/5
 szabaly:Ézs	heber egyezik/megkulonbozteto	2/5
 szabaly:Ézs	angol egyezik/megkulonbozteto	3/5
-csoport_teendo:zsoltar	atvaltas	408
-csoport_teendo:zsoltar	nincs_link	9
-csoport_teendo:zsoltar	valtozatlan	31
-csoport_teendo:egyeb_konyv	atvaltas	143
-csoport_teendo:egyeb_konyv	nincs_link	89
-csoport_teendo:egyeb_konyv	valtozatlan	27
-link:egyeb_konyv	ketes_link_kiesik	84
-link:egyeb_konyv	ketes_link_kiesik|olvaso_nyitott	84
-link:egyeb_konyv	ma_nem_linkel_de_fog	7
-link:egyeb_konyv	teves_link_megszunik	136
-link:zsoltar	ketes_link_kiesik	9
-link:zsoltar	ketes_link_kiesik|olvaso_nyitott	9
+csoport_teendo:zsoltar	atvaltas	395
+csoport_teendo:zsoltar	nincs_link	0
+csoport_teendo:zsoltar	valtozatlan	32
+csoport_teendo:zsoltar	nyitott	21
+csoport_teendo:egyeb_konyv	atvaltas	182
+csoport_teendo:egyeb_konyv	nincs_link	3
+csoport_teendo:egyeb_konyv	valtozatlan	61
+csoport_teendo:egyeb_konyv	nyitott	13
+link:egyeb_konyv	ketes_link_kiesik	3
+link:egyeb_konyv	ketes_link_kiesik|olvaso_nyitott	3
+link:egyeb_konyv	ma_nem_linkel_de_fog	11
+link:egyeb_konyv	teves_link_megszunik	174
 link:zsoltar	ma_nem_linkel_de_fog	4
-link:zsoltar	teves_link_megszunik	404
-cikk_alak_cimke	Septuaginta-számozás	539
+link:zsoltar	teves_link_megszunik	391
+cikk_alak_cimke	Septuaginta-számozás	536
+cikk_alak_cimke	héber-számozás	2
 cikk_alak_cimke	angol-számozás	12
 cikk:HAMART-001	G5356:1 Zsolt 102:4	atvaltas | Zsolt 103:4 (Septuaginta-számozás: 102:4)
 cikk:ISTENTISZT-001	G1941:34 Zsolt 3:2	valtozatlan | Zsolt 3:2
@@ -564,7 +565,11 @@ cikk:ISTENTISZT-001	G1941:36 Zsolt 7:2	valtozatlan | Zsolt 7:2
 szabaly:Zsolt	elfogadva	lxx
 szabaly:Zsolt_10-146	elfogadva	lxx
 atvaltas	egyetlen_jelolt_miatt_biztos	32
-atvaltas	ketes_marad	98
+atvaltas	itelet|atvaltas	233
+atvaltas	itelet|marad	70
+atvaltas	itelet|nincs_link	3
+atvaltas	itelet|nyitott	34
+atvaltas	ketes_marad	37
 atvaltas	ketes_marad_egyetlen_jelolttel	0
 atvaltas	ketes_marad_szabalyos_csoportban	5
 atvaltas	ketes_szaballyal_eldontve	70
@@ -580,15 +585,16 @@ atvaltas	olvaso_nyitott192_eldontve	69
 atvaltas	olvaso_nyitott192_marad	123
 atvaltas	par_ket_sor	22
 atvaltas	par_tag_a_masikbol	1
-atvaltas	valtozik_mai_ures	10
-atvaltas	valtozik_osszes	550
+atvaltas	valtozik_mai_ures	12
+atvaltas	valtozik_osszes	577
 atvaltas	valtozik_rend|angol	12
-atvaltas	valtozik_rend|heber=lxx	8
-atvaltas	valtozik_rend|heber=lxx=angol	43
-atvaltas	valtozik_rend|lxx	486
-atvaltas	valtozik_rend|lxx=angol	1
+atvaltas	valtozik_rend|egyik_sem	28
+atvaltas	valtozik_rend|heber=angol	2
+atvaltas	valtozik_rend|heber=lxx	13
+atvaltas	valtozik_rend|heber=lxx=angol	50
+atvaltas	valtozik_rend|lxx	472
 atvaltas	zarojeles_masodik_szam_sor	66
-atvaltas	zarojeles_szam_nem_egyezik	4
+atvaltas	zarojeles_szam_nem_egyezik	2
 minta_nemzsolt	alaphalmaz_biztos_teves	136
 minta_nemzsolt	jo	40
 th_folyt:teljes_hu	elnyelt_javitva	555

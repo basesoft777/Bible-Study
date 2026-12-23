@@ -1,21 +1,21 @@
 # KI23.4 — átadó a beíró gazdának (2026-12-23, claude-opus-5-6)
 
-**Állás:** az előkészítés kész, a döntések átvezetve, adattábla nem változott. Ág: `claude/f241-ki23-4-thayer-elokeszites` (a gyűjtőág `140f5d1f2` fejével), draft PR a gyűjtőágra: #1468. Beírás a kapitány jelzésére, a KI23.3 beolvadása után. Döntések: `JELENTES.md` 6. pont. **Az előkészítésből egy lépés hátravan: a versszám-lista javítása (lent); ezt utód viszi, mert az első gazda kontextusa betelt.** A lépés után a #1468 a gyűjtőágba mehet.
+**Állás:** az előkészítés kész, a döntések átvezetve, adattábla nem változott. Ág: `claude/f241-ki23-4-thayer-elokeszites` (a gyűjtőág `140f5d1f2` fejével), draft PR a gyűjtőágra: #1468. Beírás a kapitány jelzésére, a KI23.3 beolvadása után. Döntések: `JELENTES.md` 6. pont. A versszám-lista is javítva (lent).
 
-## ELSŐ TEENDŐ: a versszám-lista javítása (adattábla írása nélkül)
-A szerkesztő, 2026-12-23: „Mehet”, erre: „Javítsák-e most a zsoltárokon kívüli versszámokat is, a Tervező feltételeivel?”. A Tervező szövege: `naplok/THAYER_143_VERSSZAM_tervezo.md`. A lista: `osz_szamozas_atvaltas.tsv`, a szkript: `osz_szamozas.py`. A kapitány pontjai (local_76a8613f); még egyik sincs elkezdve:
-1. Az `egyetlen_karoli_jelolt` szabály nem adhat „biztos”-t. Mind a 32 sorát el kell olvasni (köztük 4 zsoltár: G1067:11, G2038:48, G2816:13, G4221:20).
-2. A Tervező javításait előbb a szövegen ellenőrizd: Dán 4:23 marad; Jób 40:22 → 41:3; Sof 1:18 kikerül; G0194:2 és G2372:20 → Jer 25:15; G5578:19 → Jer 27:9.
-3. A 89 kétes és a 27 „változatlan” sort egyenként második, vak olvasó ítéli: marad / átváltás / nincs link. Eltérésnél nyitva, név szerint; ahol a mai link jó, nem vesszük le.
-4. A 140 jónak talált sort is megnézi a vak olvasó. 3-nál több hibánál megállás és jelzés.
-5. Kapu a beíráshoz: csak a listán lévő sorok változnak; a `szoveg`, a `forditas_hu` és a `forras_hash` bájtra azonos; a második futás 0 változás; fejezetszabály nincs; próbasértés a Dán 4:23-ra és a „Jer 33:8 (Jer 26:8)” párra.
-6. A kiírás alakjára előbb minta megy a kapitánynak, 3 példával: ahol a héber, a görög és az angol szám azonos (43 hely; a Tervező javaslata: „(a Thayernél: 9:1)”), és ahol a Károli-szám már ott áll mellette (23 hely).
+## A versszám-lista: kész, három dolog vár döntésre
+A lista (`osz_szamozas_atvaltas.tsv`) a kétféle ítélet szerint javítva: 577 átváltás, 93 marad, 3 link nélkül, 34 nyitott. A mérés: `JELENTES.md` 5a. Döntésre vár:
+1. **A 34 nyitott sor** (`teendo=nyitott`; a javaslat a `megjegyzes`-ben). Döntés után az ítélet a `vak_versszam_ertekel.py`-ba kerül (a `TERVEZO` mintájára), a listát nem szerkesztjük.
+2. **A kiírás alakja** (`kiiras_minta.tsv`): ahol a héber, a görög és az angol szám azonos (50 hely), és ahol a Károli-szám már ott áll (26 hely). A listában ma mindkettő a „Septuaginta-számozás” (egy helyen az „angol-számozás”) alakot hordozza; ahol egyik ismert számozás sem adja ki a verset, „(a Thayernél: …)” áll.
+3. **A szóegyezéses 344 zsoltárátváltást** nem olvasta vak olvasó: kell-e.
 
-Az első gazda megjegyzései:
-- A vak olvasó nem nyithatja meg a Tervező fájlját, a `JELENTES.md`-t, az `ATADO.md`-t és az `osz_szamozas*` fájlokat: mind elárulja a választ. A feladatfájlban csak a Thayer angol és magyar mondata, a címszó és a mai hivatkozás álljon. A közös ítélőszabály: `vak/SZABALY.md`.
-- A zsoltároknál a `konyv_szabaly` alapú sorokat senki nem olvasta végig, csak 12-es mintát; a szabály 98,4%-a csak a zárójeles sorok nélkül jön ki. Javaslat: ezek is menjenek a vak olvasónak.
-- A gépi szóegyezés a rokon szót nem ismeri (οὐρανός / οὐράνιος): ezért lett rossz a Dán 4:23.
-- A kapitány üzenete legfeljebb 1200 karakter lehet; a részlet fájlba megy.
+**A beíró kód dolga (`eszkozok/thayer_jelolt/vers_jelentes.py`):**
+- A listát soronként, `strong:sorszam` kulccsal alkalmazza, a mai érték ellenőrzésével (minta: `kapu_versszam.py` `beir`). Csak a `karoli_vers` változik; a `konyv`, `fejezet`, `vers` a Thayer száma marad. Könyv- vagy fejezetszabályt nem írhat.
+- A `nincs_link` sor `karoli_vers`-e üres; a `nyitott` és a `valtozatlan` sor nem ír.
+- A kapu a beírás után: `python naplok/BEOLVASZTAS/thayer/kapu_versszam.py --alap <a beírás előtti commit>`. Ez a szövegmezőket is összeveti, ezért a versszámok külön commitban menjenek, a szövegcserék után. Állandó kapu csak a beíró gazda `eszkozok/` alatti tesztjével lesz belőle.
+- **Más könyvre visz:** G3319:10, „Jer 44:4 (Psa 37:4)” → Jer 37:4. Az olvasó és a cikk ne a `konyv` mezőből építse a linket.
+- **Tartomány:** ahol a hivatkozás tartomány (pl. G0932:130, „104:11-13” → 145:11), a kiírt alaknak a végét is át kell váltania.
+
+Futtatás: `vak_versszam.py`, `vak_versszam_ertekel.py`, `osz_szamozas.py`, `kiiras_minta.py` (`--ellenoriz`), `kapu_versszam.py`, `teszt_osz_szamozas.py`; ebben a sorrendben. Az `elojavit.py --ir` az egész repót javítja: az `eszkozok/versmegf_javitas.py`-t is átírta, ezt visszaállítottuk.
 
 ## Mi van kész
 | Fájl | Mire való |
@@ -27,7 +27,7 @@ Az első gazda megjegyzései:
 | `be_kezi.tsv` | kézi felülbírálatok; döntés után itt vagy a szkriptben változik az állapot, a listát nem szerkesztjük |
 | `normalizalo_hamis.tsv` | a mai cikk 16 hamis helye, a helyes alakkal; a normalizáló kivezetésekor ezek nem kerülhetnek az adatba |
 | `vak/` | feladat, kulcs, válasz, eredmény; `rontott*.tsv` a rossz cserék |
-| `osz_szamozas*.tsv` | a versszámozás mérése; `_atvaltas` a kész átváltási lista |
+| `osz_szamozas*.tsv` | a versszámozás mérése; `_atvaltas` a kész átváltási lista; `vak/versszam_itelet.tsv` a kétféle ítélet, `kapu_versszam.py` a beírás kapuja, `kiiras_minta.tsv` a kiírás mintája |
 
 Futtatás: `python naplok/BEOLVASZTAS/thayer/<szkript>.py [--ellenoriz]`. Idő: a változáslista kb. 2 perc, a tesztje kb. 5 perc (háttérben), a többi 1 percen belül.
 

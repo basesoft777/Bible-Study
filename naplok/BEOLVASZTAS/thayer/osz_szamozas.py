@@ -815,7 +815,38 @@ KETES_KEZI = {
     ('G2982', '3'): 'héber szó átírása, az LXX-versben nem áll; a könyvszabály a címverset adná (Zsolt 22:1), a tartalom a 22:2',
 }
 ALLAPOT = {'zsoltar': 'irhato (szerkesztői döntés 2026-12-23: Igen, javítsuk)',
-           'egyeb_konyv': 'dontesre (a kérdés csak a zsoltárokat nevezte meg)'}
+           'egyeb_konyv': 'irhato (szerkesztői döntés 2026-12-23: Mehet)'}
+NYITOTT = 'nyitott (eltérő ítélet; a mai szám és link nem változik)'
+ITELET = os.path.join(ITT, 'vak', 'versszam_itelet.tsv')     # a kétféle olvasat összevetése: vak_versszam_ertekel.py
+NEM_BIZONYITEK = ('konyv_szabaly', 'egyetlen_karoli_jelolt')  # önmagában egyik sem ad „biztos”-t: egyező vak olvasat kell
+
+
+def itelet_tabla():
+    with open(ITELET, encoding='utf-8', newline='') as f:
+        s = [x.split('\t') for x in f.read().split('\n') if x and not x.startswith('#')]
+    return {tuple(r[0].split(':')): dict(zip(s[0], r)) for r in s[1:]}
+
+
+def itelettel(M, extra, res, stat):
+    """A kétféle olvasat ítélete a gépi válasz helyére lép; amit nem olvasott vak olvasó, ott a gyenge szabály nem marad."""
+    itel = itelet_tabla()
+    for k, i in itel.items():
+        x, r = extra[k], res[k]
+        gepi = r['alap']
+        r.update(sor=True, itelet=i['vegso'], uj=i['vegso_vers'], oszt='biztos' if i['vegso_vers'] else 'ketes')
+        stat['itelet|' + i['vegso']] += 1
+        if i['vegso'] == 'nyitott':
+            r['alap'] = 'eltérő_ítélet(%s:%s | vak:%s)' % (
+                i['elso_olvaso'], i['elso_vers'] or i['elso_itelet'], i['vak_vers'] or i['vak_itelet'])
+            continue
+        r['alap'] = 'ket_itelet(%s+vak)%s' % (i['elso_olvaso'], '; ' + gepi if i['elso_olvaso'] == 'gep' else '')
+        if i['vegso_vers']:
+            kh = kv3(i['vegso_vers'])
+            rend = [s for s in REND if s in x['J'] and kh in x['J'][s][0]]
+            r['rend'] = '='.join(rend) or 'egyik_sem'
+    gyenge = [k for k, r in res.items() if k not in itel and r['alap'].startswith(NEM_BIZONYITEK) and r['sor']]
+    assert not gyenge, gyenge
+    return itel
 
 
 def egy_jelolt(x):
@@ -830,6 +861,8 @@ def egy_jelolt(x):
 def cikk_alak(M, x, kh, rend):
     """A biztos hely cikkbeli alakja: Károli-szám, mellette zárójelben a Thayer eltérő száma a rendje nevével."""
     n, alak, r = x['n'], k_szoveg(kh), rend.split('=')
+    if kh[0] != x['kb'] or kh[1:] != n and r == ['egyik_sem']:     # a Thayer száma egyik ismert számozásban sem ez a vers
+        return '%s (a Thayernél: %s)' % (alak, szam(n) if kh[0] == x['kb'] else k_szoveg((x['konyv'],) + n))
     if kh[1:] != n:
         nev = 'Septuaginta' if 'lxx' in r else 'héber' if 'heber' in r else 'angol' if 'angol' in r else None
         assert nev, (x['kb'], n, kh, rend)
@@ -904,6 +937,8 @@ def atvaltas(extra):
         r['sor'] = r['sor'] or k_szoveg(v) != x['mai'] or v[1:] != x['n']
         stat['egyetlen_jelolt_miatt_biztos'] += 1
 
+    itel = itelettel(M, extra, res, stat)
+
     # kettős szám, mindkét tag külön sor: a két tag ugyanarra a Károli-versre mutat
     csop = collections.defaultdict(list)
     for k, x in extra.items():
@@ -918,7 +953,7 @@ def atvaltas(extra):
             e, m = res[k], res[a]
             for biz, ket in ((e, a), (m, k)):
                 jk = set().union(*[v for v, _ in extra[ket]['J'].values()]) if extra[ket]['J'] else set()
-                if biz['oszt'] == 'biztos' and res[ket]['oszt'] == 'ketes' and ket not in KETES_KEZI and kv3(biz['uj']) in jk:
+                if biz['oszt'] == 'biztos' and res[ket]['oszt'] == 'ketes' and ket not in KETES_KEZI and ket not in itel and kv3(biz['uj']) in jk:
                     res[ket].update(uj=biz['uj'], oszt='biztos', alap='zarojeles_par_masik_tagja', sor=True)
                     stat['par_tag_a_masikbol'] += 1
             stat['par_ket_sor'] += 1
@@ -941,14 +976,18 @@ def atvaltas(extra):
         csoport = 'zsoltar' if x['konyv'] == 'Zsolt' else 'egyeb_konyv'
         thayer = '%s %s' % (x['konyv'], szam(x['n']))
         megj = []
-        if oszt == 'ketes':
+        if r.get('itelet') == 'nyitott':
+            teendo, alak = 'nyitott', thayer
+            megj.append('javaslat (vak olvasó, %s): %s; %s' % (itel[(strong, sorsz)]['vak_biztossag'], itel[(strong, sorsz)][
+                'vak_vers'] or itel[(strong, sorsz)]['vak_itelet'], itel[(strong, sorsz)]['vak_indok']))
+        elif oszt == 'ketes':
             teendo, alak = 'nincs_link', thayer
             teves[(csoport, 'ketes_link_kiesik')] += bool(link)
             if link:
                 teves[(csoport, 'ketes_link_kiesik|olvaso_' + x['ol'])] += 1
         else:
             kh = kv3(uj)
-            valt = uj != x['mai'] or kh[1:] != x['n'] or bool(hibas)
+            valt = uj != x['mai'] or kh[1:] != x['n'] or bool(hibas) and r.get('itelet') != 'marad'
             teendo = 'atvaltas' if valt else 'valtozatlan'
             alak = cikk_alak(M, x, kh, r['rend'])
             teves[(csoport, 'teves_link_megszunik')] += bool(hibas)
@@ -966,7 +1005,7 @@ def atvaltas(extra):
         if k1 and oszt == 'biztos' and res[k1]['uj'] == uj:
             alak = '(nem ismétlődik; az első tag, %s:%s alakja tartalmazza)' % k1
         ki.append([strong + ':' + sorsz, x['mai'], uj, r['rend'], r['alap'], oszt, strong, x['sz'], thayer, csoport, teendo,
-                   ALLAPOT[csoport], alak, '; '.join(megj)])
+                   NYITOTT if teendo == 'nyitott' else ALLAPOT[csoport], alak, '; '.join(megj)])
         if uj and uj != x['mai']:
             stat['valtozik_osszes'] += 1
             stat['valtozik_rend|' + r['rend']] += 1
@@ -974,10 +1013,10 @@ def atvaltas(extra):
     ki.sort(key=lambda s_: (s_[6], int(s_[0].split(':')[1])))
     stat['ketes_marad'] = sum(s_[5] == 'ketes' for s_ in ki)
     stat['ketes_marad_egyetlen_jelolttel'] = sum(
-        1 for s_ in ki if s_[5] == 'ketes' and egy_jelolt(extra[tuple(s_[0].split(':'))]))
+        1 for s_ in ki if s_[10] == 'nincs_link' and egy_jelolt(extra[tuple(s_[0].split(':'))]))
     db = collections.Counter((s_[9], s_[10]) for s_ in ki)
     for cs in ('zsoltar', 'egyeb_konyv'):
-        for t in ('atvaltas', 'nincs_link', 'valtozatlan'):
+        for t in ('atvaltas', 'nincs_link', 'valtozatlan', 'nyitott'):
             o.append(['csoport_teendo:' + cs, t, db[(cs, t)]])
     for (cs, m), v in sorted(teves.items()):
         o.append(['link:' + cs, m, v])
