@@ -741,3 +741,21 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 ### D81 — a TE1 külön szava megvan (a szerkesztő, 2026-12-23)
 - **Döntés** (szó szerint: „Igen, most írjuk le”, a „Leírjuk most egy naplóba a TEREMT-001 december 2-i lapját?” kérdésre): csak napló (`naplok/TEREMT_FOLYT/`), ítélet nélkül. A két cikkterv többi lépése a kiadás után indul.
 - **Érinti:** a #239 TE1. (A D75 „Nincs még szó” sorát módosítja.)
+
+### D82 — három lezárt kérdés (a szerkesztő, 2026-12-23)
+- **Döntés** (szó szerint: „mindhárommal egyetértek, továbbítsd neki”, az előd kapitány három javaslatára).
+- **KU7** (a BDB páratlan zárójeleinek félbehagyott megjelenítési feladata) lezárva; a hibás zárójeleket a kiadás után az adatban a KU17.2 javítja; a félkész ág (`claude/f241-bdb-zarojel-megjelenites`) marad.
+- **A lezárt #1399 ága** (`claude/f241-ki22-9-tanu`, 79f7b5b3b) törölhető; előtte átnézve, csak a #1415-tel lecserélt változat volt rajta. A szerkesztő közvetlen szava: „Igen, törölheted”. Helyben törölve; a GitHubon a szerkesztő törli, mert a push-őr a sessionöknek tiltja.
+- **A Thayer ószövetségi versszámozásának mérése** a KI23.4 mellett, csak mérés.
+- **Érinti:** KU7, KU17.2, KI23.4.
+
+### D83 — a javítási menet szűkítése (a szerkesztő, 2026-12-23)
+- **Kérés** (a szerkesztő): „Az eddigi javitási tapasztalatokat küldd el egy tiszta kontextusú tervézőnek, csináljunk e valamit másképp?”
+- **Döntés** az öt javaslatra (szó szerint: „Igen, álljunk át”). A Tervező teljes szövege: `naplok/F241_JAVITASI_MENET_TERVEZO_2026-12-23.md`, 4. szakasz.
+  1. A `teszt_elszamolas.py` nem része a közös CI-kapunak (a még nyitott #1450 veszi ki a sorát); a KI23.5 előtt és a KI26.3-ban fut, és ott buktat. **Bevált, ha** a következő két lánc nem kér jegyzékjavítást.
+  2. Kódnál egy Opus-kör; második csak akkor, ha a lelet szerint hibás adat juthat be, és azt teszt nem igazolja. KÉSZ előtt próbafésülés a célággal és a gyűjtőággal. **Bevált, ha** a #1456 egy körrel zár, és a gyűjtőágon utána nincs új piros.
+  3. A maint csak a kapitány viszi a gyűjtőágba; a KI23.9 után ott egyszer lefut a teljes kapu, merge és lapgenerálás nélkül. **Bevált, ha** a KI23.3 és a KI23.4 `kesz` jelölése elsőre átmegy.
+  4. Minden adatlánc írás nélküli előkészítéssel indul. **Bevált, ha** a KI23.4 beírása közben nincs új szerkesztői kérdés, és a listán kívüli változás 0.
+  5. Kevesebb tábla-PR: a visszatérő fájlok egyszerre kerülnek a láncok `irhato` mezőjébe. **Bevált, ha** a következő két lánc nem kér `irhato`-bővítést, és a koordinációs PR-ok aránya egyharmad alá megy.
+- **Nyitott kérdés:** a Tervező javaslata (a 400 ezer tokenes kapitánycsere próbája) még nincs a szerkesztő elé téve.
+- **Érinti:** KI22.11, KI23.3, KI23.4, KI23.5, KI23.7, KI23.9, KI24.2, KI26.3.
