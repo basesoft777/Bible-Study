@@ -363,6 +363,49 @@ class Regresszio(unittest.TestCase):
             R.hash_or(repo.gyoker, R.MOD_MUNKA)
         self.assertIn('hiányzik', '%s' % hiba.exception)
 
+    def _megszunt_repo(self, jegyzek='adat/uj.tsv', sorok=(('B17', 'adat/bdb_forras_javitas.tsv'), ('B17', 'adat/bdb_szakaszok.tsv')),
+                       fajlok=('adat/bdb_szakaszok.tsv',)):
+        """Hamis repó a KI23.9 állapotával: a referencia-tábla `sorok`-at ismeri, a fában csak a `fajlok` állnak."""
+        tartalom = {ut: 'a\n' for ut in fajlok}
+        tartalom[R.REFERENCIA_TSV] = tsv('# teszt', R.REFERENCIA_OSZLOPOK,
+                                         *[('bemenet', b, ut, _sha('a\n'), '2') for b, ut in sorok])
+        if jegyzek is not None:
+            tartalom[R.JEGYZEK_TSV] = tsv('# teszt', ('id', 'utvonal', 'leiras'), ('B17', jegyzek, 'x'))
+        repo = MiniRepo(tartalom)
+        self.repok.append(repo)
+        return repo.gyoker
+
+    def test_hash_or_ismert_megszunes(self):
+        """F241 KI23.9: a név szerint megadott, az utódjába olvadt bemenet hiánya munka módban figyelmeztetés (nem
+        hallgatja el), kiadási módban HIBA; ha a fájl megvan, a hash-e ugyanúgy mérődik."""
+        utod = 'adat/bdb_szakaszok.tsv'
+        gy = self._megszunt_repo(jegyzek=utod)
+        db, megvaltozott = R.hash_or_reszletes(gy, R.MOD_MUNKA)
+        self.assertEqual((db, megvaltozott),
+                         (1, [('B17', 'adat/bdb_forras_javitas.tsv', 'megszűnt, beolvadt: %s' % utod)]))
+        with self.assertRaises(R.MerceHiba) as hiba:
+            R.hash_or(gy, R.MOD_KIADAS)
+        self.assertIn('megszűnt', '%s' % hiba.exception)
+        mind = ('adat/bdb_forras_javitas.tsv', utod)
+        self.assertEqual(R.hash_or_reszletes(self._megszunt_repo(jegyzek=' ; '.join(mind), fajlok=mind), R.MOD_MUNKA), (2, []))
+
+    def test_hash_or_felig_megszunt_bemenet_hiba(self):
+        """A megszűnés csak teljesen elfogadott: a jegyzék nem sorolja fel a fájlt, az utódnak sora és fájlja van."""
+        javitas, utod = 'adat/bdb_forras_javitas.tsv', 'adat/bdb_szakaszok.tsv'
+        esetek = {
+            'a jegyzék még felsorolja': {'jegyzek': '%s ; %s' % (utod, javitas)},
+            'a jegyzék az utódot nem ismeri': {'jegyzek': 'adat/mas.tsv'},
+            'nincs jegyzék': {'jegyzek': None},
+            'az utódnak nincs sora': {'jegyzek': utod, 'sorok': (('B17', javitas),)},
+            'az utód fájlja hiányzik': {'jegyzek': utod, 'fajlok': ()},
+            'más kód alatt': {'jegyzek': utod, 'sorok': (('B18', javitas), ('B17', utod))},
+            'más tábla hiányzik': {'jegyzek': utod, 'sorok': (('B17', 'adat/mas.tsv'), ('B17', utod))},
+        }
+        for nev, kw in esetek.items():
+            with self.subTest(nev), self.assertRaises(R.MerceHiba) as hiba:
+                R.hash_or(self._megszunt_repo(**kw), R.MOD_MUNKA)
+            self.assertIn('hiányzik', '%s' % hiba.exception)
+
     def test_meres_munka_modban_a_hash_figyelmeztet_a_visszaesesi_kapu_bukik(self):
         """A visszaesés-kapu (a régi laphoz mért kategóriák) munka módban is megállít; a hash-eltérés csak
         figyelmeztetés a jelentésben."""

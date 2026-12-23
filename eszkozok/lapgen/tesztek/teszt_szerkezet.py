@@ -32,7 +32,10 @@ UTVONAL_KIVETEL = {
                       'konkordancia/LXX_OS', 'adat/lxx_dontesek.tsv',
                       # a számlálók mondatmintái (Z16): a lap szövegét a sablontábla mondataiból ismeri fel,
                       # a számot maga számolja
-                      'adat/lapgen_sablonok.tsv'},
+                      'adat/lapgen_sablonok.tsv',
+                      # a hash-őr ismert megszűnése (F241 KI23.9): a megszűnt bemenet, az utódja és a jegyzék, amely
+                      # igazolja, hogy a generátor a megszűnt fájlt már nem olvassa
+                      'adat/bdb_forras_javitas.tsv', 'adat/bdb_szakaszok.tsv', 'adat/lapgen_bemenetek.tsv'},
     # a mérce hash-őre (a regresszió része, a push előtti kapuban és a CI-ben): a generátor saját tábláinak előtagja
     'hash_or_kapu.py': {'adat/lapgen_', 'adat/kiadasok.tsv', 'adat/lap_javitasok.tsv'},
 }

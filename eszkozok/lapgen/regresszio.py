@@ -75,6 +75,13 @@ NEM_FAJL = '-'
 # megváltozik, a lap szövege változik, és azt a szakasz-diff méri. A referencia-táblában ezért B51-sor nem áll, és
 # az olvasási napló B51-sorai nem vetődnek össze.
 HASH_OR_KIVETEL = frozenset({'B51'})
+# Ismert, név szerint megadott megszűnés (F241 KI23.9): a javítótábla tartalma beolvadt az utódjába, ezért a fájl
+# hiánya munka módban FIGYELMEZTETÉS, nem HIBA. (b_id, megszűnt útvonal) -> az utód útvonala. Csak akkor érvényes, ha a
+# jegyzék (`adat/lapgen_bemenetek.tsv`) már nem sorolja fel a megszűnt fájlt, és az utódnak ugyanazzal a kóddal sora van a
+# referencia-táblában; minden más hiány mindkét módban HIBA. Kiadási módban ez is HIBA: a referencia-tábla sora a
+# hash-sorok lezáró frissítésekor törlendő, és vele az itteni tétel is.
+MEGSZUNT_BEMENET = {('B17', 'adat/bdb_forras_javitas.tsv'): 'adat/bdb_szakaszok.tsv'}
+JEGYZEK_TSV = 'adat/lapgen_bemenetek.tsv'
 # A hash-őr módja (F0.76; a nyersjel-kapu munka/kiadás mintájára, D43): a központi kapcsolótáblából jön
 # (`adat/kapu_modok.tsv`, `kapcsolo` = `hash_or`; `figyelmeztet` = munka mód, `bukik` = kiadási mód), nem a kódból. A
 # hiányzó tábla vagy sor kiadási mód (a biztonságos alap). Munka módban a megváltozott bemenet FIGYELMEZTETÉS (kiírt
@@ -157,6 +164,29 @@ def kapu_mod(kapcsolo=HASH_OR_KAPCSOLO, gyoker=GYOKER):
     return KAPU_MOD_ALAK[talalt[0]['mod']]
 
 
+def _jegyzek_utvonalai(gyoker):
+    """A jegyzék `utvonal` oszlopának útvonalai (`;`-vel tagolva); hiányzó vagy ismeretlen fejű jegyzéknél None."""
+    ut = os.path.join(gyoker, *JEGYZEK_TSV.split('/'))
+    if not os.path.isfile(ut):
+        return None
+    sorok = [s.split('\t') for s in _olvas(ut).decode('utf-8').split('\n') if s and not s.startswith('#')]
+    if not sorok or 'utvonal' not in sorok[0]:
+        return None
+    i = sorok[0].index('utvonal')
+    return {u.strip() for s in sorok[1:] if len(s) > i for u in s[i].split(';') if u.strip()}
+
+
+def megszunt_utod(sor, sorok, gyoker=GYOKER):
+    """A hiányzó bemenet utódja, ha a megszűnése ismert (`MEGSZUNT_BEMENET`) és teljes; különben None (a hiány HIBA)."""
+    utod = MEGSZUNT_BEMENET.get((sor['b_id'], sor['utvonal']))
+    if utod is None or not any((s['b_id'], s['utvonal']) == (sor['b_id'], utod) for s in sorok):
+        return None
+    jegyzek = _jegyzek_utvonalai(gyoker)
+    if jegyzek is None or sor['utvonal'] in jegyzek or utod not in jegyzek:
+        return None
+    return utod
+
+
 def hash_or(gyoker=GYOKER, mod=None):
     """A referencia és a mérce bemeneteinek hash-ellenőrzése. Kiadási módban eltérésnél MerceHiba a fájlok
     listájával; munka módban az eltérés nem hiba (l. `hash_or_reszletes`). Visszaadja az egyező sorok számát."""
@@ -166,7 +196,8 @@ def hash_or(gyoker=GYOKER, mod=None):
 def hash_or_reszletes(gyoker=GYOKER, mod=None):
     """(egyező sorok száma, [(b_id, útvonal, ok)] a megváltozott bemenetekről). `mod`: `MOD_MUNKA` / `MOD_KIADAS`;
     elhagyva a `kapu_mod` (a `adat/kapu_modok.tsv` `hash_or` sora). Kiadási módban a megváltozott bemenet MerceHiba; munka módban a lista
-    nem üres, és a hívó figyelmeztet. A hiányzó fájl és a kivétel-sor mindkét módban hiba."""
+    nem üres, és a hívó figyelmeztet. A hiányzó fájl és a kivétel-sor mindkét módban hiba; az ismert megszűnés
+    (`MEGSZUNT_BEMENET`) munka módban figyelmeztetés."""
     mod = kapu_mod(HASH_OR_KAPCSOLO, gyoker) if mod is None else mod
     if mod not in (MOD_MUNKA, MOD_KIADAS):
         raise MerceHiba('ismeretlen hash-őr mód: %r' % (mod,))
@@ -178,7 +209,14 @@ def hash_or_reszletes(gyoker=GYOKER, mod=None):
                             % (sor['b_id'], sor['utvonal']))
         teljes = os.path.join(gyoker, *sor['utvonal'].split('/'))
         if not os.path.isfile(teljes):
-            elteres.append('%s %s (hiányzik)' % (sor['b_id'], sor['utvonal']))
+            utod = megszunt_utod(sor, sorok, gyoker)
+            if utod is None:
+                elteres.append('%s %s (hiányzik)' % (sor['b_id'], sor['utvonal']))
+            elif mod == MOD_MUNKA:
+                megvaltozott.append((sor['b_id'], sor['utvonal'], 'megszűnt, beolvadt: %s' % utod))
+            else:
+                elteres.append('%s %s (megszűnt, beolvadt: %s; a referencia-sor törlendő)'
+                               % (sor['b_id'], sor['utvonal'], utod))
             continue
         if hashlib.sha256(_olvas(teljes)).hexdigest() != sor['sha256']:
             if mod == MOD_MUNKA:
