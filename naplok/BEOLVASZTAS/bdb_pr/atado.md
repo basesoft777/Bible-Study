@@ -1,3 +1,34 @@
+# F241 KI23.9 — átadó a következő gazdának (2026-12-23, 22:50; claude-opus-5-6; ez a szakasz az irányadó, az alatta álló a történet)
+
+**Állapot: a javító beírás a valódi táblákban áll** (`a59d18489`): 1878 változás, listán kívüli 0, a három adattábla bájtra azonos a próbamásolattal. A gyűjtőág (`80cb0dd9f`), az engedélylista-kapu (`7807b1f12`) és a mérő javítása (`98b8a79bd`) be van hozva, a lenyomat kitöltve (`a8eb96112`), a 11 E27-mutató javítva (`e74983cf2`). **Semmi nincs feltöltve, PR nincs;** a távoli fej 49b52832d. A feltöltés szabad (a szerkesztő: „Maradhatnak”, F241-D92), a szokásos gyors kapu után. A kapitány: local_8cd256ee-49db-4437-bd70-eb2c6249a92d (a VPS-ről a záró üzenet elején írj neki).
+
+- Döntések: `dontesek/uj/f241-ki23-9-bdb.md` (a, b, c). Hasonló, név szerint nyitva hagyható egyedi sorról a gazda dönt ugyanezzel a mércével; KÉRDÉS csak új hibafajtánál vagy adatvesztésnél.
+- Beolvasztás: sima merge, nem squash (a `jelolt_eloallit.py` az ág commitjaira hivatkozik). A távoli előzményt nem írjuk át.
+- Munkaanyag: `~/.pardes/ki23_9_atado2/` (vak minta lapjai és ítéletei `m4/`, `v98/`; kulcsok; `mero/negy_vegso.log`; `b_j/` próbaszkriptek; `hatra.md`; `fut.sh`). Záró futások naplói: `/tmp/claude-1001/zaro/` (`ossz.txt` a kódokkal).
+- Munkafák, a végén törlendők (előtte megnézni): `~/wt-ki23-9-proba`, `-atemelt`, `-kapu`, `-meres`, `-m4`, `-mero`.
+
+## Záró ellenőrzések a behozás utáni fejen (a8eb96112)
+| Futás | Eredmény |
+|---|---|
+| kapu, utómérés | RENDBEN |
+| `ellenoriz.py`, `teszt_bont`, `teszt_minoseg` | zöld |
+| `teszt_bdb_egyreteg` | 1 bukás: H7121 sz40, hiányzó „(” („felolvastatni vö. Qal 4)”); a javítósor pótolja, a szöveg nyers |
+| `folt_kapu` | 2 HIBA: (a) `atemelt.py:60` `KEZI_FAJTAK` „új kódbeli javítószótár”: a neve miatt, fajtalista, nem javítás; (b) hiányzó „Hibajavítás (ok)” jelentéssor |
+| minőségőr, `teszt_hu_illeszt`, `teszt_szotari_gerinc`, `teszt_ellenoriz_13`, `teszt_folt_kapu`, `teszt_azonossag_egyseg`, `teszt_beolvaszto` | az átadáskor még futottak: `ossz.txt` |
+
+## Hátra, sorrendben
+1. A még futó ellenőrzések eredménye. 2. H7121: igazolt-e a „(” (ha igen, a rendes úton írandó, új listával; ha nem, a teszt egyetlen, szöveghez kötött nyitott tétele, a H1962 mintájára; ez új engedély, a kapitányé). 3. `KEZI_FAJTAK` átnevezése a kapuban (pl. `HELYET_IGAZOLO`); a hash változik, a KI23.4 gazdája erre épít: jelezni. A gyűjtőág új fejét is behozni, ha változott. 4. H8415|5 ok_id-je ma `L12-BETUCSERE`, nem illik; javaslat új okra: `BDB-IRASJEL-MARADEK`. 5. Jelentés: `naplok/F241_KI23_9_jelentes.md`, első tartalmi sora „**Hibajavítás (ok):** N; folt (kézi sor/kivétel): M”, M ≥ 260; `leletek.md` végleges táblázata; SEMA 2.31 és a hibaokok számai újramérve; HEBER-SORREND-MAGYAR-ATRENDEZ 0 → 29 (tételes ítélet kell). 6. A törölt tesztek 12 nyitott tétele (`naplok/F241_KI23_9_torolt_tesztek.md`). 7. SEMA 2.30–2.31: „TÖRLÉS-SZÁNDÉKOS:” (E5). 8. Opus-kör (`fuggetlen-ellenor`, `model: opus`), egyszer; külön kérdései: nyit-e kiskaput az engedélylista; a `hely_ellenorzes` igaz-e; a tiltólistáról levett sorokhoz pontosan egy engedélysor tartozik-e; törölt tesztek lefedettsége; csendes nulla. 9. Gyors kapu (háttérben, kb. 15 perc). Várt bukás csak: E56 F1 és a `teszt_tervor` index-bukása; minden más megállít. 10. Push, draft PR a `claude/f241-egyadat-gyujto` ágra, „[ELLENŐRZŐ]” előtaggal; KÉSZ.
+
+## A jelentésbe
+- **Vak minta** (friss Opus-ítélők): párba átvitt hivatkozás 60/60, harmadik alak 50/50, könyvnév- és számcsere, alef 45/45, két könyvnév 19/19, „[…]” 59/60, kettőzött könyvnév 12-ből 10 (egyenként ítélve); a két hibás (H8581, H5782) nem íródott be. A 32 megváltozott „[…] ()”: 18 jó, 5 pontatlan helyű, 9 nem igazolt. A 97 cáfolt könyv- és versszám-javítósor: 72 nyers jó, 23 egyik sem, 2 mindkettő, 0 javított jó.
+- **Javítótábla:** 1118 sorból 575 benne, 258 visszakerült (713 → 972), 285 nyitott; valódi visszaeső 0. A H8415|5 sora rövidítve. Ma és utána: `lap_ma_es_utana.tsv` (20 369 hely; 146 címkézetlenből mind naplózott, egy csak kódolásban tér el).
+- **Négy szám** (`teszt_azonossag.py --negy-szam bdb_pr`, 41 perc): angol 26668/26768, magyar 26131/26197, cikk 874/882, olvasó 37064/38991; NEM tiszta: 49 bizonyított bukás, a többi nem mérhető. Jelöletlen / kétértelmű / nem mérhető héber szám: gyűjtőág 31/238/410 → 29/230/409. Nem létező versre mutató sor: 476 → 328, de 12 új, név szerint: `nyitott_kieg.tsv` és `nyitott_cserek.tsv`. A korábbi mérés az ágon érvénytelen nulla volt (megszűnt függvény).
+- **Minőségőr, ismert pirosak:** M4 (a kapitány döntése: a 2114 soros mintát nem ítéljük); M2: `bdb_forras_jelolt` (a `jelolt_eloallit.py` bájtra előállítja; a Sefaria-archívum nincs a gitben, a mappa hash-e a futás kimenetében: a naplóba írandó) és `szotar_hu_javitas`; M5: a régi mérővel 10 431, a #1456-osal kb. 3715 (a generált `bdb_szakasz_hu`-ra nem terjed ki a kivétel). A mintákban 24 fordított héber hely a KI23.5-é (`~/.pardes/ki23_9_atado2/m5_forditott_kezi.tsv`; a két nagy csoport csak mintán nézve: 754-ből 14, 3009-ből 10).
+- **Nem ellenőrzött:** a mérő gyorsítása a nagy celláknál (a régi kód nem ért végig); a vak ítélők „szomszédos hiba” megjegyzései (`m4/itelet*.tsv` indok) a KI23.5-nek.
+- **Csendes nulla, javítás nélkül:** `eszkozok/elszamolas/elszamolas.py` `tabla()`. A CI és a `push_elott.py` az azonossági mérőt nem hívja.
+
+---
+
 # F241 KI23.9 — átadó a következő gazdának (2026-12-23, 15:10; claude-opus-5-6)
 
 **Állapot:** a BDB javítórétege az adatban van, az első végső beírás kész (`5138a4a60`, `4a140624f`), a két generált tábla utána újraépült (`5fda403e8`). Egy javító beírás van hátra: a próbamásolaton készül, a VALÓDI táblák a kapitány merge-jelzéséig nem írhatók. PR nincs.
