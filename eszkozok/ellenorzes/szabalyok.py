@@ -1195,7 +1195,8 @@ def e19_szotari_forditas_hiany(fajlok):
 # HIBA, ha (a) a kotelezo szakasz szama hianyzik, (b) a szam megvan, de a cim
 # magja mas, (c) a szakasz torzse ures. Fajlszintu (FAJLSZINTU_SZABALYOK).
 # F75 TL1.1: az "uj tanulmanyban kotelezo" jelu szakaszt (4/b.) csak a diffben
-# uj tanulmanytol keri (e20_uj_tanulmanyok); a regit ezen a ponton nem iteli.
+# uj tanulmanytol keri (e20_uj_tanulmanyok); a regiben csak a hianya nem hiba,
+# a meglevo ilyen szakasz cimet es torzset ugyanugy iteli, mint a tobbiet.
 
 _E20_CIMSOR = re.compile(r'^##\s+(\d+(?:/[a-z])?)\.\s+(.*?)\s*$')
 
@@ -1229,7 +1230,9 @@ def tanulmany_sablon_szakaszai(sablon_relut=None):
 def e20_uj_tanulmanyok(base_ref, head_ref):
     """F75 TL1.1: a diffben uj tanulmanyfajlok halmaza (repo-relativ, `/`-es
     ut); None, ha a git hibazik. Atnevezett regi tanulmany nem uj, mas
-    fajlbol (pl. naplo) tanulmannya atnevezett viszont igen."""
+    fajlbol (pl. naplo) tanulmannya atnevezett viszont igen. Az atnevezes
+    kuszobe 90%: a torolt regi + hasonlo uj tanulmany ujnak szamit, a
+    tevedes iranya a hangos HIBA."""
     try:
         try:
             bazis = subprocess.check_output(
@@ -1239,7 +1242,7 @@ def e20_uj_tanulmanyok(base_ref, head_ref):
             bazis = base_ref
         # -z: az ekezetes utat a git kulonben idezojelezi
         mezok = subprocess.check_output(
-            ['git', 'diff', '--name-status', '-M', '-z', bazis, head_ref, '--', '*.md'],
+            ['git', 'diff', '--name-status', '-M90%', '-z', bazis, head_ref, '--', '*.md'],
             cwd=ROOT, stderr=subprocess.DEVNULL).decode('utf-8', errors='replace').split('\0')
     except (subprocess.CalledProcessError, OSError):
         return None
@@ -1261,8 +1264,9 @@ def e20_uj_tanulmanyok(base_ref, head_ref):
 
 
 def e20_kotelezo_szakaszok(fajlok, uj_fajlok=()):
-    """Az `uj tanulmanyban kotelezo` szakaszt csak az `uj_fajlok`-ban allo
-    tanulmanytol keri, a tobbi kotelezot mindegyiktol."""
+    """Az `uj tanulmanyban kotelezo` szakasz meglétét csak az `uj_fajlok`-ban
+    allo tanulmanytol keri, a tobbi kotelezot mindegyiktol; a meglevo ilyen
+    szakaszt mindenkinel ugyanugy iteli."""
     talalatok = []
     tanulmanyok = [f for f in fajlok if tanulmany_fajl_e(f)]
     if not tanulmanyok:
@@ -1293,7 +1297,7 @@ def e20_kotelezo_szakaszok(fajlok, uj_fajlok=()):
                 cimek[m.group(1)] = (i + 1, _e20_mag(m.group(2)), torzs)
         uj = relut.replace('\\', '/') in uj_fajlok
         for szam, mag, _k, teljes, csak_uj in kotelezok:
-            if csak_uj and not uj:
+            if csak_uj and not uj and szam not in cimek:
                 continue
             if szam not in cimek:
                 talalatok.append(Talalat('E20', SZINT['E20'], relut, 0,

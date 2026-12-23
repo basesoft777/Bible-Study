@@ -145,8 +145,16 @@ class E20UjTanulmanyTeszt(unittest.TestCase):
             _ir(gy, K.TANULMANY_SABLON, SABLON_UJ)
             rel = _ir(gy, REGI, JO_TANULMANY)
             self.assertEqual(SZ.e20_kotelezo_szakaszok([rel]), [])
-            # a régiben a 4/b. címét és törzsét sem ítéli
-            _ir(gy, REGI, JO_TANULMANY + "\n## 4/b. Egészen más\n")
+            # a meglévő 4/b.-t a régiben is ugyanúgy ítéli, mint a többit
+            _ir(gy, REGI, JO_TANULMANY + "\n## 4/b. Jelölt blokkok\n")
+            t = SZ.e20_kotelezo_szakaszok([rel])
+            self.assertEqual([x.szint for x in t], ['HIBA'])
+            self.assertIn('ures', t[0].reszlet)
+            _ir(gy, REGI, JO_TANULMANY + "\n## 4/b. Egészen más\n\nblokk\n")
+            t = SZ.e20_kotelezo_szakaszok([rel])
+            self.assertEqual([x.szint for x in t], ['HIBA'])
+            self.assertIn('nem a sablon szerinti', t[0].reszlet)
+            _ir(gy, REGI, JO_TANULMANY + BLOKK)
             self.assertEqual(SZ.e20_kotelezo_szakaszok([rel]), [])
 
     def test_uj_tanulmany_jelolt_szakasszal_es_nelkul(self):
@@ -178,6 +186,19 @@ class E20UjTanulmanyTeszt(unittest.TestCase):
             _ir(gy, UJ, "# egészen új\n")
             _commit(gy)
             self.assertEqual(SZ.e20_uj_tanulmanyok('alap', 'HEAD'), {UJ, NAPLOBOL})
+
+    def test_torolt_regi_es_hasonlo_uj_tanulmany_uj(self):
+        with _IdeiglenesGyoker() as gy:
+            self._repo(gy)
+            _git(gy, 'rm', '-q', 'genezis/1Móz_94v1_bovitett.md')
+            _ir(gy, UJ, ''.join(_hosszu('átnevezendő').splitlines(True)[:-9])
+                + ''.join('egészen más anyag %d.\n' % i for i in range(9)))
+            _commit(gy)
+            # a git alapküszöbével átnevezésnek látná
+            allapot = subprocess.check_output(
+                ['git', 'diff', '--name-status', '-M50%', 'alap', 'HEAD'], cwd=gy).decode('ascii')
+            self.assertTrue(allapot.startswith('R'), allapot)
+            self.assertEqual(SZ.e20_uj_tanulmanyok('alap', 'HEAD'), {UJ})
 
     def test_futtat_vegig(self):
         import futtat as FU
