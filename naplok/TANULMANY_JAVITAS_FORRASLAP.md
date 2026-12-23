@@ -1,6 +1,6 @@
 # F75 TD2.1 — forráslap a név nélküli vitás oldalakhoz
 
-**Lelet:** 6 tanulmány 8 vitás pontjának 16 oldalából 14-hez van megnyitott forrás, köztük minden eddig név nélkül álló oldalhoz; 2 oldal, ahol a tanulmány már nevet mond, nem igazolt (Nód: Westermann; Énok: Westermann, Hamilton). 2 helyen a tanulmány mai mondata ellentmond a forrásnak (Walton; Énok 365 éve). (2026-12-23, modell: `claude-sonnet-5-6`)
+**Lelet:** 6 tanulmány 8 vitás pontjának 16 oldalából 14-hez van megnyitott forrás, köztük minden eddig név nélkül álló oldalhoz; 2 oldal, ahol a tanulmány már nevet mond, nem igazolt (Nód: Westermann; Énok: Westermann, Hamilton). 3 helyen a tanulmány mai mondata ellentmond a forrásnak (Wenham és Westermann a hadi íjnál; Walton; Énok 365 éve). (2026-12-23, modell: `claude-sonnet-5-6`)
 
 A tanulmányok nem változtak; a felhasználásról a menet gazdája dönt.
 
@@ -18,17 +18,21 @@ A tanulmányok nem változtak; a felhasználásról a menet gazdája dönt.
 - **Ellen J. van Wolde**, „One Bow or Another? A Study of the Bow in Genesis 9:8-17”, *Vetus Testamentum* 63/1 (2013), 124–149. https://doi.org/10.1163/15685330-12341094 (zárt). Elsődleges, **csak absztrakt**, az OpenAlex fordított indexéből visszarakva (alügynök). Szerinte a *qesét* itt egy harcos íja, amely Isten hatalmát és annak a földön élőkre átruházására való készségét jeleníti meg; a szöveg nem szivárványról szól.
 - **Ronald Hendel**, „The Rainbow in Ancient Context”, TheTorah.com (2016), „A Weapon in the Sky” és „A Bow of Peace after the Flood” szakasz. https://thetorah.com/article/the-rainbow-in-ancient-context Elsődleges (böngésző). Szerinte a szó elsődleges jelentése fegyver, az *Enúma elis* Marduk-íja ad hátteret, de az özönvíz utáni íj a béke jele, nem a diadalé.
 
-### 1b. A hadi íj ellen
+- **Hennie F. Stander**, „Die reën(boog) na die sondvloed (Gen 9:12-17)”, *HTS Teologiese Studies* 58/4 (2002), 1447–1458 (afrikaans, nyílt). https://hts.org.za/index.php/hts/article/download/711/614 Elsődleges (PDF). Az ókori értelmezők mind hadi íjnak olvasták, és szerinte a modern ellenérvek nem meggyőzők. A támogatók között Wellhausent (1883) és von Radot (1976, 101) nevezi meg.
 
+### 1b. A hadi íj ellen — ⚠️ a tanulmány Wenhamot és Westermannt a rossz oldalra teszi
+
+- **Claus Westermann** (1974, 634–640) és **Gordon J. Wenham** (WBC, 1987, 196), Stander összefoglalásában (1448. o., az előbbi PDF). **Másodlagos** (a kommentárokat nem nyitottam meg). Stander mindkettőt azok közé sorolja, akik **nem** fogadják el a hadi íj magyarázatot (mellettük Van Selms, Gispen); Westermann szerint annak sem a szövegben, sem a szövegösszefüggésben nincs kapaszkodója (1455. o.).
 - **John Day**, *From Creation to Abraham* (LHBOTS 726, T&T Clark, 2022), 151–152; idézi: Robert Boylan blogja (2023). https://scripturalmormonism.blogspot.com/2023/06/john-day-on-symbolism-of-rainbow-in.html **Másodlagos** (alügynök; a könyvet nem nyitottam meg). Day elveti a hadi íj olvasatot: az özönvíz-történetben nincs harcos isten képe, és a szivárvány ívéről hiányzik a húr.
 
 ### Nem igazolt
 
-- A tanulmány Wenhamet és Westermannt nevezi meg a hadi íj mellett: a műveiket nem nyitottam meg.
-- L. A. Turner: a saját cikkét az OpenAlex-keresés olvasott részében nem találtam (a találatok nagy része olvasatlan maradt); Day idézete szerint Turner az égboltozat képének tartja az ívet, ez harmadik álláspont.
-- Ellenvetés kifejezetten „nyelvészeti” alapon (a tanulmány szóhasználata): képviselő nem azonosítva; Day érve szövegösszefüggésbeli és tárgyi.
+- Wenham és Westermann saját kommentárját nem nyitottam meg; az 1b Stander közlésén áll.
+- L. A. Turner cikkét (*Vetus Testamentum* 43/1, 1993, 119–124; az adat Stander irodalomjegyzékéből) nem nyitottam meg; Day idézete szerint Turner az égboltozat képének tartja az ívet, ez harmadik álláspont.
+- Ellenvetés kifejezetten „nyelvészeti” alapon (a tanulmány szóhasználata): képviselő nem azonosítva; Westermann és Day érve a szövegösszefüggésre és a tárgyra épül.
 
-`scope=1Moz 9:13 qeset | forras=OpenAlex, TheTorah.com, scripturalmormonism.blogspot.com | ts=2026-12-23`
+`scope=1Moz 9:13 qeset | forras=OpenAlex, TheTorah.com, scripturalmormonism.blogspot.com, HTS 58/4 (hts.org.za PDF) | ts=2026-12-23`
+A Stander-cikkre a TD1.1 menet jelzése hívta fel a figyelmet; a fenti adatokat a PDF-ből magam ellenőriztem.
 
 ## 2. `genezis/1Moz_6v1-8_bovitett.md`
 
