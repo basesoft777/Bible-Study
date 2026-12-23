@@ -1,6 +1,6 @@
 # F75, 11. menet (TM2.6): `genezis/1Moz_2v4-7_bovitett.md` — modell: `claude-opus-5-6`
 
-**Lelet:** az audit 1 RÉSZBEN-lelete (a Sodban) javítva; 1 tanítói rész egészében kivéve; megdőlt érv vagy Sod-állítás: 0; új döntés: 0. A hatókörön kívül 1 hamis lexikai állítás látszik (Jób 10:8-9), a kapitány döntésére vár.
+**Lelet:** az audit 1 RÉSZBEN-lelete (a Sodban) javítva; 1 tanítói rész egészében kivéve; megdőlt érv vagy Sod-állítás: 0; új döntés: 0. A javítókörben a kapitány 3 tétele javítva (köztük 1 hamis lexikai állítás, Jób 10:8-9).
 
 *2026-12-23 · ág: `claude/f75-tm2-6` · brief: `naplok/F75_MENET_BRIEF.md`, `naplok/F75_IRANYITAS.md`*
 
@@ -41,6 +41,22 @@ ELTÉRÉS-lelet nincs; a tanulmánynak nincs kereszthivatkozás-naplója a `gene
 
 ## Észrevett, nem javított (a hatókörön kívül)
 
-- **4. pont, Jób 10:8-9: hamis lexikai állítás.** A tanulmány szerint „Jób szó szerint ugyanazt a gyökeret (*jacar*) használja”, és a kulcsszó is „héberül *jacar*”; a pont eleji zárójeles bevezető is „lexikailag is közvetlen” kapcsolódásról beszél. A Jób 10:8-9 igéje עָצַב (*acav*, H6087) és עָשָׂה (*ászá*, H6213); a *jacar* (H3335) Jób könyvében sehol sem áll. A „por” (עָפָר, *afar*, H6083) valódi közös szó (10:9). scope=range:Jób 1:1-42:17 | forras=TAHOT_kivonat.tsv | strong=H3335 | n=0 | ts=2026-12-23T17:11Z; scope=range:Jób 10:8-9 | forras=TAHOT_kivonat.tsv | strong=H6083 | n=1 | ts=2026-12-23T17:11Z. Javaslat: a kapcsolat maradjon, a közös szó az *afar* legyen, a formálás képe tematikus párhuzam.
-- 6. pont, Hermeneutika: a „toldot” „összesen tízszer” fordul elő; a szó 13 igehelyen áll a Genezisben. A tíz a formula hagyományos szakaszszáma lehet, a mondat ezt nem mondja ki. scope=range:1Móz 1:1-50:26 | forras=TAHOT_kivonat.tsv | strong=H8435 | n=13 | ts=2026-12-23T17:11Z.
 - E13, meg nem érintett soron: נֶפֶשׁ חַיָּה (*nefes chajjá*) kiejtés nélkül a 2. pont megjegyzésében.
+
+## Javítókör (2026-12-23, a 3. kapitány besorolása a #1484 kommentjében; a független ellenőr ítélete: RENDBEN)
+
+| # | Tétel | Állapot |
+|---|---|---|
+| 1 | 4. pont, Jób 10:8-9: a „szó szerint ugyanazt a gyökeret (*jacar*)” állítás hamis | **javítva**: a közös szó a „por” (*afar*, H6083), a formálás tematikus párhuzam; a kulcsszó, a pont eleji bevezető és az idézet (a Károli szövege szerint) is igazítva; proveniencia-sor a tanulmányban |
+| 2 | 5. pont, Iréneusz: angol „later” a magyar mondatban | **javítva**: „későbbi” |
+| 3 | 6. pont, Hermeneutika: a „toldot” „összesen tízszer” | **javítva**: a szó 13 igehelyen áll, ebből tízben az *elle toldot* képletben; a maradék három az 1Móz 5:1, 10:32 és 25:13 |
+
+Lekérdezések:
+
+- `scan H3335`: scope=range:Jób 1:1-42:17 | forras=TAHOT_kivonat.tsv | strong=H3335 | n=0 | ts=2026-12-23T17:27Z
+- `scan H6083`: scope=range:Jób 10:8-9 | forras=TAHOT_kivonat.tsv | strong=H6083 | n=1 | ts=2026-12-23T17:27Z (10:9)
+- `scan H6087`: scope=range:Jób 10:8-9 | forras=TAHOT_kivonat.tsv | strong=H6087 | n=1 | ts=2026-12-23T17:27Z (10:8)
+- `scan H6213`: scope=range:Jób 10:8-9 | forras=TAHOT_kivonat.tsv | strong=H6213 | n=2 | ts=2026-12-23T17:27Z (10:8, 10:9)
+- `karoli "Jób 10:9"`: scope=range:Jób 10:9 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv+Karoli_KH_MEK.tsv(MEK 00161)+Karoli_KH_javitott.tsv | n=0 | ts=2026-12-23T17:27Z (az n a kereszthivatkozásoké)
+- `scan H8435`: scope=range:1Móz 1:1-50:26 | forras=TAHOT_kivonat.tsv | strong=H8435 | n=13 | ts=2026-12-23T17:27Z
+- `kollokacio H0428 H8435`: scope=TAHOT-teljes+TAGNT-teljes | forras=TAGNT_kivonat.tsv+TAHOT_kivonat.tsv | strong=H0428+H8435 | n=20 | ts=2026-12-23T17:27Z (ebből 12 a Genezisben; a 10:32 és a 25:13 versében a két szó nem egymás mellett áll, ezért ott nincs képlet; a szórend megítélése `manual`)

@@ -3,7 +3,10 @@
 *v5 — 2026-12-23 (F75, 11. menet: a Sod görög kontrasztja levezetést
 kapott a Peshatból és a 2. pont megjegyzéséből, az utolsó Ádámra mutató
 olvasat pedig feltételes alakot; a párja a 4. szakaszban ehhez igazítva;
-az Alkalmazás és tanítványság rész a nevesített tanítókkal együtt kivéve)*
+az Alkalmazás és tanítványság rész a nevesített tanítókkal együtt kivéve;
+javítókör: a Jób 10:8-9 közös szava a „por”, nem a *jacar*, az idézete a
+Károli szövege szerint; a "toldot" előfordulásai lekérdezés szerint; egy
+angol szó magyarra cserélve az 5. pontban)*
 *v4 — 2026.09.03 (Pontosítás a 7. szakaszban: a נֶפֶשׁ←נָפַשׁ [H5314]
 származtatás Strong-only állítás, a BDB nem erősíti meg expliciten —
 a "←" jelölés félrevezető volt, javítva)*
@@ -93,13 +96,15 @@ A Peshat szerint az ember a por és az isteni lehelet találkozásában maga vá
 
 *Az alábbi kereszthivatkozások megmutatják, mely más igehelyek erősítik meg vagy világítják meg az egyes PaRDeS-rétegek meglátásait — irányjelöléssel: ← előkép, ↔ párhuzam, ⇒ beteljesedés.*
 
-*(Konkordancia-jellegű ellenőrzés: a ritkább *jacar*/*afar* szópár és a *nismat chajjim* kifejezés előfordulásait végignézve a legerősebb, lexikailag is közvetlen kapcsolódások Jób és a Zsoltárok könyvéből, illetve — a *nefes chajjá* LXX-fordítása nyomán — 1Korinthusból adódtak.)*
+*(Konkordancia-jellegű ellenőrzés: a ritkább *jacar*/*afar* szópár és a *nismat chajjim* kifejezés előfordulásait végignézve a legerősebb, lexikailag is közvetlen kapcsolódások a Zsolt 103:14-ből és a Jób 33:4-ből, illetve — a *nefes chajjá* LXX-fordítása nyomán — 1Korinthusból adódtak. A Jób 10:8-9 közös szava csak az *afar*, a formálás képe ott tematikus párhuzam.)*
 
 **Peshat** — [az ember mint Isten közvetlen, kézzel-formáló alkotása]
 
 > 🔗 ↔ **Jób 10:8-9** *(párhuzam)*
-> *"Kezeid formáltak engem és készítének engem egészen köröskörül... Emlékezzél, kérlek, hogy mint valami agyagot, úgy készítettél engem, és ismét porrá tész engem!"* **(kulcsszó: formálás — héberül *jacar*)**
-> Jób szó szerint ugyanazt a gyökeret (*jacar*) használja, amit 1Móz 2:7 — és ugyanúgy összeköti a **formálást** a **porrá-válással**, mint a teremtéstörténet.
+> *"Kezeid formáltak engem és készítének engem egészen köröskörül... Emlékezzél, kérlek, hogy mint valami agyagedényt, úgy készítettél engem, és ismét porrá tennél engem?"* **(kulcsszó: por — héberül *afar*)**
+> A közös szó a **por** (*afar*, H6083; Jób 10:9). A **formálás** képe tematikus párhuzam: Jób más igéket használ (*acav*, H6087; *ászá*, H6213), nem az 1Móz 2:7 *jacar* igéjét, de ő is Isten kezének művéhez és a porhoz köti az embert.
+>
+> 【NAPLO: scope=range:Jób 10:8-9 | forras=TAHOT_kivonat.tsv | strong=H6083 | n=1 | ts=2026-12-23T17:27Z; strong=H6087 | n=1; strong=H6213 | n=2; scope=range:Jób 1:1-42:17 | forras=TAHOT_kivonat.tsv | strong=H3335 | n=0 | ts=2026-12-23T17:27Z】
 
 **Remez** — [por, formáltatás — emberi esendőség és mulandóság]
 
@@ -131,13 +136,15 @@ A Peshat szerint az ember a por és az isteni lehelet találkozásában maga vá
 A *Bereshit Rabbá* (14:8) és a Talmud (Szanhedrin 38a) hagyománya szerint Isten a por anyagát a föld négy sarkából gyűjtötte össze az ember megformálásához — azért, hogy bárhol haljon is meg valaki, "ott van az ő földje", és hogy senki ne mondhassa: "az én földem nemesebb, mint a tiéd." Ez a hagyomány az emberi egyenlőséget és alázatot köti a 2:7 por-motívumához.
 
 **Patrisztikus hang:**
-**Iréneusz** (*Adversus Haereses*, V. könyv) a gnosztikus tanításokkal szemben hangsúlyozza, hogy az embert nem alárendelt angyalok vagy egy alsóbbrendű teremtő-erő (démiurgosz) formálta, hanem közvetlenül Isten "saját kezei" (a Fiú és a Szellem) — ez alapozza meg számára a test méltóságát és a megtestesülés later teológiai lehetőségét: az, akit Isten saját kezével formált, méltó arra, hogy Isten maga öltsön testet benne.
+**Iréneusz** (*Adversus Haereses*, V. könyv) a gnosztikus tanításokkal szemben hangsúlyozza, hogy az embert nem alárendelt angyalok vagy egy alsóbbrendű teremtő-erő (démiurgosz) formálta, hanem közvetlenül Isten "saját kezei" (a Fiú és a Szellem) — ez alapozza meg számára a test méltóságát és a megtestesülés későbbi teológiai lehetőségét: az, akit Isten saját kezével formált, méltó arra, hogy Isten maga öltsön testet benne.
 
 ---
 
 ## 6. Kiegészítő szempontok
 
-**Hermeneutika** — A "toldot" (תוֹלְדוֹת) egy visszatérő szerkesztői formula a Genezisben (összesen tízszer fordul elő), amely nem egy versengő, ellentmondó teremtéstörténetet vezet be, hanem a már elmondottak közelebbi, antropocentrikus kibontását — a kamera, hogy úgy mondjuk, ráközelít az 1:26-27-ben még csak tömören említett eseményre.
+**Hermeneutika** — A "toldot" (תוֹלְדוֹת, *toldot*) egy visszatérő szerkesztői formula a Genezisben (maga a szó 13 igehelyen áll, ebből tízben az "ezek a nemzetségei" [*elle toldot*] képletben), amely nem egy versengő, ellentmondó teremtéstörténetet vezet be, hanem a már elmondottak közelebbi, antropocentrikus kibontását — a kamera, hogy úgy mondjuk, ráközelít az 1:26-27-ben még csak tömören említett eseményre.
+
+【NAPLO: scope=range:1Móz 1:1-50:26 | forras=TAHOT_kivonat.tsv | strong=H8435 | n=13 | ts=2026-12-23T17:27Z; a képlet (a H0428 közvetlenül a H8435 előtt): 2:4, 6:9, 10:1, 11:10, 11:27, 25:12, 25:19, 36:1, 36:9, 37:2, a TAHOT szórendjéből, `manual`】
 
 **Bibliai nyelvek** — A יְהוָה אֱלֹהִים (*JHVH Elohím*, "Úr Isten") összetett név itt jelenik meg először a Tórában, és a fejezet végéig következetesen használatos — a transzcendens teremtő-név (Elohím) és a személyes szövetségi név (JHVH) összekapcsolása illik a szakasz közeli, személyes hangvételéhez.
 
