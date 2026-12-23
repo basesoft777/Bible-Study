@@ -418,6 +418,91 @@ def szigor_tetelek(v, idezo, st, regi, uj, kornyezet, tanuk):
     return ki
 
 
+def rafe_kotesek(v, gyoker, kot):
+    """A gondozott szövegben két szót összetapasztó rafe-s helyek, amelyek nincsenek a nyitott listán: a két fél
+    külön-külön szóként áll a TAHOT-ban, az egész egyben nem. Sorok a nyitott_kotesek.tsv alakjában; a szöveg nem
+    változik."""
+    szavak_ = {w[0] for l in v.vers.values() for w in l}
+    van = {(x.split('\t')[1], x.split('\t')[3]) for x in kot if x.count('\t') == 5}
+    cellak = [('en', d['strong'], d['sorszam'], d['szoveg'])
+              for c, d in tablak(lambda p: olvas_fajl(os.path.join(gyoker, p))).items() if c[0] == EN]
+    for x in olvas_fajl(os.path.join(gyoker, HU)).split('\n'):
+        m = x.rstrip('\r').split('\t')
+        if m[0] == 'BDB' and m[7] != 'elavult':
+            cellak.append(('hu', m[1], re.sub(r'^sz(?=\d)', '', m[3]), m[6]))
+    ki, latott = [], set()
+    for ny, st, hely, t in cellak:
+        for tok in re.findall('[\u0591-\u05f4]*\u05bf[\u0591-\u05f4]*', t):
+            for m in re.finditer('\u05bf', tok):
+                betu = m.start() - 1                        # a rafét hordozó betű
+                while betu >= 0 and not '\u05d0' <= tok[betu] <= '\u05ea':
+                    betu -= 1
+                e = m.end()
+                while e < len(tok) and not '\u05d0' <= tok[e] <= '\u05ea':
+                    e += 1
+                jo = None
+                for q in (betu, e):                         # a kötés a betű előtt vagy mögött
+                    a_, b_ = tok[:max(q, 0)], tok[max(q, 0):]
+                    elso, masodik = a_.split('\u05be')[-1], b_.split('\u05be')[0]
+                    # több egybetapadt szónál a szomszéd szó a végbetűs határig
+                    elso = re.split('[ךםןףץ][\u0591-\u05c7]*(?=[\u05d0-\u05ea])', elso)[-1]
+                    vb = re.search('[ךםןףץ][\u0591-\u05c7]*', masodik)
+                    masodik = masodik[:vb.end()] if vb else masodik
+                    betuk = re.findall('[\u05d0-\u05ea]', elso)
+                    na, nb = V.M.nv(elso), V.M.nv(masodik)
+                    if len(betuk) > 1 and betuk[-1] not in 'כמנפצ' and len(nb) > 1 and na in szavak_ \
+                            and nb in szavak_ and (na == 'כל' or V.M.nv(elso + masodik) not in szavak_):
+                        jo = (a_, b_)
+                        break
+                if not jo:
+                    continue
+                a_, b_ = jo
+                kulcs = (st, tok)
+                if kulcs in van or (ny,) + kulcs in latott:
+                    continue
+                latott.add((ny,) + kulcs)
+                ki.append('\t'.join([ny, st, hely, tok, a_.replace('\u05bf', '') + '\u05be' + b_,
+                                     'rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem '
+                                     'változott']))
+    return ki
+
+
+def ellentmondas_frissit(gyoker, terkep):
+    """Az ellentmondas.tsv `azon` oszlopa a végleges számozásra, `allapot` és `korabbi_azon` oszloppal."""
+    s = olvas_fajl(os.path.join(GY, MAPPA, 'ellentmondas.tsv')).rstrip('\n').split('\n')
+    fej = s[1].split('\t')
+    if 'korabbi_azon' not in fej:
+        fej += ['allapot', 'korabbi_azon']
+        s[2:] = [x + '\t\t' + x.split('\t')[0] for x in s[2:]]
+    vissza = {r: u for u, r in terkep.items()}
+    tilt = set()
+    for x in tsv_fajl(os.path.join(gyoker, MAPPA, 'nyitott_cserek.tsv')):
+        tilt.add(x['naplo_azon'])
+    ki = [s[0], '\t'.join(fej)]
+    for x in s[2:]:
+        m = x.split('\t')
+        d = dict(zip(fej, m))
+        a = d['korabbi_azon']
+        d['azon'] = vissza.get(a, '-')
+        d['allapot'] = ('tiltólistás' if a in tilt else 'élő' if a in vissza else 'nyers')
+        ki.append('\t'.join(d[o] for o in fej))
+    with open(os.path.join(gyoker, MAPPA, 'ellentmondas.tsv'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n'.join(ki) + '\n')
+
+
+def tsv_fajl(ut):
+    s = olvas_fajl(ut).rstrip('\n').split('\n')
+    s = [x for x in s if not x.startswith('#')]
+    return [dict(zip(s[0].split('\t'), x.split('\t'))) for x in s[1:]]
+
+
+def ell_azonok(szoveg):
+    """Az ellentmondás-lista sorainak korábbi azonosítói (a régi, ill. a `korabbi_azon` oszlopos alakból)."""
+    s = [x.split('\t') for x in szoveg.split('\n')[1:] if x]
+    i = s[0].index('korabbi_azon') if 'korabbi_azon' in s[0] else 0
+    return [(m[i], m) for m in s[1:]]
+
+
 def git(ref, p):
     return subprocess.run(['git', '-C', GY, 'show', ref + ':' + p], capture_output=True, check=True).stdout.decode('utf-8')
 
@@ -1403,11 +1488,9 @@ def naplo(gyoker):
     jel = {x['naplo_azon']: x for x in tsv(MAPPA + 'jel_igen_eset.tsv')}
     ell = set()
     for ref in (ELOTTE, KIND):
-        s = git(ref, MAPPA + 'ellentmondas.tsv').split('\n')
-        ell |= {x.split('\t')[0] for x in s[2:] if x and x.split('\t')[-1] != 'uj'}
-    with open(os.path.join(GY, MAPPA, 'ellentmondas.tsv'), encoding='utf-8') as f:
-        ell_mind = {x.split('\t')[0] for x in f.read().split('\n')[2:] if x}
-    ell_mind |= {x.split('\t')[0] for x in git(ELOTTE, MAPPA + 'ellentmondas.tsv').split('\n')[2:] if x}
+        ell |= {a_ for a_, m in ell_azonok(git(ref, MAPPA + 'ellentmondas.tsv')) if m[-1] != 'uj'}
+    ell_mind = {a_ for a_, _m in ell_azonok(olvas_fajl(os.path.join(GY, MAPPA, 'ellentmondas.tsv')))}
+    ell_mind |= {a_ for a_, _m in ell_azonok(git(ELOTTE, MAPPA + 'ellentmondas.tsv'))}
 
     # az angol szakaszok a magyar `teljes` sorok idézett verseihez
     parok = collections.defaultdict(list)
@@ -1676,9 +1759,16 @@ def naplo(gyoker):
         print(x, y)
     print('saját igazolás hiányos:', len(bukik), dict(collections.Counter((b[4], b[9]) for b in bukik)))
     listak(gyoker, A_, regi_np, nyers, veg, [dict(r, azon=terkep[r['azon']]) for r in sorok], ell, jel, atolv)
+    ellentmondas_frissit(gyoker, terkep)
     with open(os.path.join(GY, MAPPA, 'nyitott_kotesek.tsv'), encoding='utf-8') as f:
         kot = f.read().split('\n')
     kot = [x for x in kot if '(álef áll a határon)' not in x]
+    while kot and not kot[-1]:
+        kot.pop()
+    kot = [x for x in kot if '\trafe_maradt:' not in x]
+    uj_kot = rafe_kotesek(v, gyoker, kot)
+    kot += uj_kot + ['']
+    print('rafe-s összetapadás a nyitott listára:', len(uj_kot))
     with open(os.path.join(gyoker, MAPPA, 'nyitott_kotesek.tsv'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(kot))
     print('nyitott kötés:', sum(1 for x in kot if x and not x.startswith('#')) - 1)
@@ -1880,14 +1970,22 @@ def listak(gyoker, A_, regi_np, nyers, veg, sorok, ell, jel, atolv):
                 bovitve += 1
     print('tiltólista: környezettel bővített sor', bovitve, 'maradt találat', len(tilto_el(
         [dict(zip(AT.TILTO_OSZLOPOK, x)) for x in tilt], sorok)))
-    ki_tsv(gyoker, 'elutasitott_cserek.tsv', 'Tiltólista (F241-KI23.9): elvetett cserék; egy sem lehet élő naplósor.',
-           ['tabla', 'kulcs', 'mezo', 'regi', 'uj', 'ok', 'forras'], tilt)
+    # a jelkivételek magyar oldala: a jel visszaírása tiltott; a hely a cellában egyértelmű szakasszal
     for c_t, c_k, l in A_['vegso']:
         for rs, re_, uj, m in l:
-            if m['azon'].startswith('jel:'):
-                regi = nyers[(c_t, c_k)][MEZO[c_t]][rs:re_]
-                tilt.append([c_t, c_k, MEZO[c_t], uj, regi, 'jel kivétel (a magyar oldal): ' + m['magyar_jel'],
-                             'jel_igen_eset.tsv'])
+            if not m['azon'].startswith('jel:'):
+                continue
+            t, mai = nyers[(c_t, c_k)][MEZO[c_t]], veg[(c_t, c_k)][MEZO[c_t]]
+            z, uj2 = re_, uj
+            while mai.count(uj2) > 1:
+                m2 = re.compile(r'\s*\S+').match(t, z)
+                if not m2:
+                    break
+                z, uj2 = m2.end(), uj2 + m2[0]
+            tilt.append([c_t, c_k, MEZO[c_t], uj2, t[rs:z], 'jel kivétel (a magyar oldal): ' + m['magyar_jel'],
+                         'jel_igen_eset.tsv'])
+    ki_tsv(gyoker, 'elutasitott_cserek.tsv', 'Tiltólista (F241-KI23.9): elvetett cserék; egy sem lehet élő naplósor.',
+           ['tabla', 'kulcs', 'mezo', 'regi', 'uj', 'ok', 'forras'], tilt)
     tiltott = {tuple(x[:5]) for x in tilt}
     metszet = [s for s in sorok if (s['tabla'], s['kulcs'], s['mezo'], s['regi'], s['uj']) in tiltott]
     print('tiltólista:', len(tilt), 'metszet az élő cserékkel:', len(metszet), [s['azon'] for s in metszet[:8]])
