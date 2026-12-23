@@ -6,28 +6,30 @@ scope=naplo.tsv, nyitott_cserek.tsv, jel_kivetelek.tsv | forras=archivum/bdb_egy
 
 | osztály | nyelv | megmaradt | nyersre | harmadik alakkal javított | jel visszaírva | jel kivétel |
 |---|---|---|---|---|---|---|
-| B78 | magyar | 665 | 333 | 31 | 0 | 0 |
+| B78 | magyar | 458 | 475 | 47 | 0 | 0 |
 | atiras | angol | 40 | 0 | 0 | 0 | 0 |
-| egyeb | angol | 127 | 2 | 0 | 0 | 0 |
-| egyeb | magyar | 154 | 0 | 0 | 0 | 0 |
-| hivatkozas | angol | 1478 | 17 | 1 | 0 | 0 |
-| hivatkozas | magyar | 22 | 5 | 0 | 0 | 0 |
+| egyeb | angol | 84 | 56 | 0 | 0 | 0 |
+| egyeb | magyar | 111 | 47 | 0 | 0 | 0 |
+| hivatkozas | angol | 1985 | 40 | 6 | 0 | 0 |
+| hivatkozas | magyar | 193 | 3 | 1 | 0 | 0 |
 | igehely | angol | 5 | 0 | 0 | 0 | 0 |
 | igehely | magyar | 0 | 4 | 0 | 0 | 0 |
-| kiesesjel | angol | 1198 | 0 | 0 | 1126 | 52 |
-| kiesesjel | magyar | 1 | 0 | 0 | 0 | 55 |
-| kotojel | angol | 3725 | 0 | 0 | 0 | 0 |
-| kotojel | magyar | 4381 | 0 | 0 | 0 | 0 |
-| mem_pe | angol | 3692 | 2 | 0 | 0 | 0 |
-| mem_pe | magyar | 3956 | 3 | 0 | 0 | 0 |
-| res_dalet | angol | 81 | 19 | 13 | 0 | 0 |
-| res_dalet | magyar | 90 | 21 | 14 | 0 | 0 |
-| szorend | angol | 14103 | 2 | 0 | 0 | 0 |
-| szorend | magyar | 15960 | 2 | 0 | 0 | 0 |
-| **összes** | angol | **24449** | **42** | **14** | **1126** | **52** |
-| **összes** | magyar | **25229** | **368** | **45** | **0** | **55** |
+| kiesesjel | angol | 1332 | 0 | 0 | 1104 | 47 |
+| kiesesjel | magyar | 133 | 0 | 0 | 0 | 0 |
+| kotojel | angol | 3724 | 2 | 0 | 0 | 0 |
+| kotojel | magyar | 4374 | 7 | 0 | 0 | 0 |
+| mem_pe | angol | 3705 | 3 | 0 | 0 | 0 |
+| mem_pe | magyar | 3954 | 5 | 0 | 0 | 0 |
+| res_dalet | angol | 80 | 19 | 14 | 0 | 0 |
+| res_dalet | magyar | 89 | 21 | 15 | 0 | 0 |
+| szorend | angol | 14094 | 14 | 0 | 0 | 0 |
+| szorend | magyar | 15942 | 18 | 0 | 0 | 0 |
+| **összes** | angol | **25049** | **134** | **20** | **1104** | **47** |
+| **összes** | magyar | **25254** | **580** | **63** | **0** | **0** |
 
-A magyar „jel kivétel” oszlop a magyarból kivett jelet hordozó naplósorokat számolja. Visszaírt angol jel magyar pár nélkül: 51 (`jel_magyar_nelkul.tsv`). Tiltólista: `elutasitott_cserek.tsv` (521 sor).
+Nem igazolt „[…]” jel (nincs Sefaria-szócikk, a D79 alapján marad; a táblázat nem számolja, nyitva, KI23.5): 9 naplósor, 9 hely (H3341 sz9, H4493 sz3, H4690 sz3, H4726 sz11, H5106 sz2, H7450 sz2, H7557 sz4, H7874 sz5, H7951 sz2).
+
+A magyar „jel kivétel” oszlop a magyarból kivett jelet hordozó naplósorokat számolja. Visszaírt angol jel magyar pár nélkül: 52 (`jel_magyar_nelkul.tsv`). Tiltólista: `elutasitott_cserek.tsv` (859 sor).
 
 Az alábbi szakaszok a korábbi állapotok mérései.
 

@@ -1,448 +1,705 @@
 # Tiltólista (F241-KI23.9): elvetett cserék; egy sem lehet élő naplósor.
 tabla	kulcs	mezo	regi	uj	ok	forras
+adat/bdb_szakaszok.tsv	strong=H0040|sorszam=4	szoveg	Psalm Gen	Psa	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H0127|sorszam=5	szoveg	(מִןהָֿא ׳עָפָד);	(מִן־הָא ׳עָפָר);	harmadik alak került be helyette	atolvasas.tsv me-001
+adat/bdb_szakaszok.tsv	strong=H0220|sorszam=2	szoveg	(כלבֿהמה)	(כל בהמה)	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H0319|sorszam=3	szoveg	Psalm Eccl	Psa	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H0386|sorszam=2	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
-adat/bdb_szakaszok.tsv	strong=H0411|sorszam=2	szoveg	Deut	Psa	átolvasás ig-002	atolvasas.tsv
+adat/bdb_szakaszok.tsv	strong=H0411|sorszam=2	szoveg	Deut 93:3(האל),	Psa 93:3(האל),	átolvasás ig-002/1 (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/bdb_szakaszok.tsv	strong=H0430|sorszam=6	szoveg	Psalm Job	Psa	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H0457|sorszam=4	szoveg	1Chron	Psa	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H0520|sorszam=3	szoveg	חָמֵשׁ לְאַמּוֺת2Chr	לְאַמּוֺת חָמֵשׁ2Chr	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H0549|sorszam=3	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
 adat/bdb_szakaszok.tsv	strong=H0637|sorszam=9	szoveg	אֵפוֺר).	אֵפוֺד).	átolvasás ig-006	atolvasas.tsv
 adat/bdb_szakaszok.tsv	strong=H0766|sorszam=2	szoveg	ארנים)	אדנים)	a vak mintában rontott	vak minta
+adat/bdb_szakaszok.tsv	strong=H0828|sorszam=2	szoveg	רַבסָֿרִיסִים,	רַב סָרִיסִים,	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H0935|sorszam=22	szoveg	יָבִיא (יָבִא)	(יָבִא) יָבִיא	átolvasás ig-009; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/bdb_szakaszok.tsv	strong=H0974|sorszam=7	szoveg	Psalm Zech	Psa	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H0974|sorszam=8	szoveg	Psalm Jer	Psa	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H0982|sorszam=11	szoveg	Psalm Amos	Psa	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H1012|sorszam=2	szoveg	וְאֶתהַֿיַּרְדֵּן	וְאֶת הַיַּרְדֵּן	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H1211|sorszam=2	szoveg	(׳וְאֶתהַֿבּ וְאֵתהַֿשּׁוּמִים וְאֶתהֶֿחָצִיר	(׳וְאֶת הַבּ וְאֵת הַשּׁוּמִים וְאֶת הֶחָצִיר	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H1257|sorszam=2	szoveg	(ברברי	(בדברי	a vak mintában rontott	vak minta
+adat/bdb_szakaszok.tsv	strong=H1303|sorszam=2	szoveg	וְאֶתקֿוֺצֵי	וְאֶת קוֺצֵי	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H1350|sorszam=22	szoveg	Syriac	Syriac […]	jel kivétel	jel_igen_eset.tsv
 adat/bdb_szakaszok.tsv	strong=H1414|sorszam=2	szoveg	Syriac	Syriac […]	jel kivétel	jel_igen_eset.tsv
 adat/bdb_szakaszok.tsv	strong=H1430|sorszam=4	szoveg	גֶּדֶשׁ.	גֶּרֶשׁ.	átolvasás ig-011; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
 adat/bdb_szakaszok.tsv	strong=H1446|sorszam=6	szoveg	גָּדַשׁ,	גָּרַשׁ,	a vak mintában rontott	vak minta
 adat/bdb_szakaszok.tsv	strong=H1558|sorszam=2	szoveg	Syriac	Syriac […]	jel kivétel	jel_igen_eset.tsv
-adat/bdb_szakaszok.tsv	strong=H1566|sorszam=4	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
-adat/bdb_szakaszok.tsv	strong=H1566|sorszam=4	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
+adat/bdb_szakaszok.tsv	strong=H1566|sorszam=4	szoveg	Arabic b;	Arabic […] b;	jel kivétel (a hely a következő szavakkal együtt azonosítva)	jel_igen_eset.tsv
+adat/bdb_szakaszok.tsv	strong=H1566|sorszam=4	szoveg	Arabic b;	Arabic […] b;	jel kivétel (a hely a következő szavakkal együtt azonosítva)	jel_igen_eset.tsv
 adat/bdb_szakaszok.tsv	strong=H1605|sorszam=3	szoveg	reapers Ruth	reapers 	átolvasás ig-013; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
 adat/bdb_szakaszok.tsv	strong=H1639|sorszam=5	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
 adat/bdb_szakaszok.tsv	strong=H1798|sorszam=2	szoveg	רִין	דִין	harmadik alak került be helyette	atolvasas.tsv ig-014
 adat/bdb_szakaszok.tsv	strong=H1909|sorszam=2	szoveg	הֲדַרְעֶזֶר	הֲדַדְעֶזֶר	a vak mintában rontott	vak minta
 adat/bdb_szakaszok.tsv	strong=H1928|sorszam=2	szoveg	הֲדַרְעֶ֫זֶר	הֲדַדְעֶ֫זֶר	a vak mintában rontott	vak minta
 adat/bdb_szakaszok.tsv	strong=H1928|sorszam=2	szoveg	הֲדַרְעָ֑זֶר	הֲדַדְעָ֑זֶר	a vak mintában rontott	vak minta
-adat/bdb_szakaszok.tsv	strong=H2063|sorszam=20	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
+adat/bdb_szakaszok.tsv	strong=H1962|sorszam=3	szoveg	Hab Micah	Job	saját igazolás nélkül	atolvasas.tsv
+adat/bdb_szakaszok.tsv	strong=H1980|sorszam=21	szoveg	תֵּלַכְנָה וְטָפֹף הָלוֺךְIsa	הָלוֺךְ וְטָפֹף תֵּלַכְנָהIsa	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H2000|sorszam=5	szoveg	בְּכָלצָֿרָה	בְּכָל צָרָה	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H2063|sorszam=18	szoveg	מִיזֹֿאת	מִי זֹאת	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H2063|sorszam=19	szoveg	לְבֶןקִֿישׁ	מַה־זֶּה	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H2063|sorszam=19	szoveg	מַהזֶּֿה; עַלמַֿהאזֶּה	לְבֶן־קִישׁ; עַל־מַה־זֶּה	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H2063|sorszam=20	szoveg	Arabic grammarians	Arabic […] grammarians	jel kivétel (a hely a következő szavakkal együtt azonosítva)	jel_igen_eset.tsv
+adat/bdb_szakaszok.tsv	strong=H2063|sorszam=21	szoveg	לָמָּהזֶּֿה	לָמָּה זֶּה	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H2063|sorszam=29	szoveg	בְּכָלזֹֿאת	בְּכָל זֹאת	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H2094|sorszam=6	szoveg	מִמֶּנִּי,	מִפֶּנִּי,	átolvasás ig-016; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/bdb_szakaszok.tsv	strong=H2205|sorszam=8	szoveg	32Chronicles	3 2Chr	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H2342|sorszam=25	szoveg	Ethiopic	Ethiopic የለ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H2498|sorszam=8	szoveg	Arabic	Arabic […]	a vak mintában rontott	vak minta
+adat/bdb_szakaszok.tsv	strong=H2595|sorszam=7	szoveg	Psalm 2Sam	Psa	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H2617|sorszam=23	szoveg	Psalm Isa	Psa	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H2631|sorszam=2	szoveg	(Syriac	(Syriac […]	jel kivétel	jel_igen_eset.tsv
+adat/bdb_szakaszok.tsv	strong=H2658|sorszam=3	szoveg	יַחְמְּרוּ Job	יַחְפְּרוּ 	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H2664|sorszam=2	szoveg	Syriac	Syriac […]	jel kivétel	jel_igen_eset.tsv
+adat/bdb_szakaszok.tsv	strong=H2742|sorszam=5	szoveg	הֶחָרוּץ עֵמֶק Joel Dan	עֵמֶק הֶחָרוּץ Joel 	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H2767|sorszam=2	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
 adat/bdb_szakaszok.tsv	strong=H2819|sorszam=2	szoveg	(Syriac	(Syriac […]	jel kivétel	jel_igen_eset.tsv
 adat/bdb_szakaszok.tsv	strong=H2973|sorszam=5	szoveg	אֶלהַֿבַּדִּים חֶדֶב	אֶל־הַבַּדִּים חֶרֶב	harmadik alak került be helyette	atolvasas.tsv me-018
+adat/bdb_szakaszok.tsv	strong=H3063|sorszam=11	szoveg	4:30;	4:20;	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H3092|sorszam=12	szoveg	יְהוֺשָׁפָט עֵמֶק Joel 1Chr	עֵמֶק יְהוֺשָׁפָט Joel 	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H3100|sorszam=2	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
+adat/bdb_szakaszok.tsv	strong=H3336|sorszam=5	szoveg	Psalm Hab	Psa	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H3346|sorszam=2	szoveg	[יְקֵדָה]	[יְקֵרָה]	a vak mintában rontott	vak minta
-adat/bdb_szakaszok.tsv	strong=H3384|sorszam=8	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
+adat/bdb_szakaszok.tsv	strong=H3384|sorszam=8	szoveg	Arabic warra;	Arabic […] warra;	jel kivétel (a hely a következő szavakkal együtt azonosítva)	jel_igen_eset.tsv
 adat/bdb_szakaszok.tsv	strong=H3384|sorszam=22	szoveg	Job Job	Job 	átolvasás ig-019; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/bdb_szakaszok.tsv	strong=H3486|sorszam=2	szoveg	וְיָשֵׁשׁ זָקֵן2Chr	זָקֵן וְיָשֵׁשׁ2Chr	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H3566|sorszam=5	szoveg	רִין כִּכְּ	כִּכְּ דִין	átolvasás ig-021	atolvasas.tsv
 adat/bdb_szakaszok.tsv	strong=H3604|sorszam=2	szoveg	רִין כִּכְּ	כִּכְּ דִין	átolvasás ig-022	atolvasas.tsv
+adat/bdb_szakaszok.tsv	strong=H3678|sorszam=7	szoveg	הַמַּמְלָכָה2Chron 23:30;	הַמַּמְלָכָה2Chr 23:20;	saját igazolás nélkül	atolvasas.tsv
+adat/bdb_szakaszok.tsv	strong=H3722|sorszam=12	szoveg	עלשֿׁגגתוֺ	על שׁגגתוֺ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H3733|sorszam=2	szoveg	בְּכַרהַֿגָּמָל	בְּכַר הַגָּמָל	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H3742|sorszam=3	szoveg	עַלכְּֿרוּב וַיִּדְכַּב	עַל־כְּרוּב וַיִּרְכַּב	harmadik alak került be helyette	atolvasas.tsv me-024
+adat/bdb_szakaszok.tsv	strong=H3781|sorszam=2	szoveg	וְכַילַמּוֺת Paslm Jer	וְכַילַפּוֺת Psa	saját igazolás nélkül	atolvasas.tsv
+adat/bdb_szakaszok.tsv	strong=H3856|sorszam=6	szoveg	זִקִים הַיֹּרֶה Prov Gen	הַיֹּרֶה זִקִים Prov 	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H3942|sorszam=3	szoveg	הַדְּבִיד	הַדְּבִיר	átolvasás ig-028	atolvasas.tsv
+adat/bdb_szakaszok.tsv	strong=H3963|sorszam=2	szoveg	וְל ׳חֹמֶרשְֿׂעֹרִים	חֹמֶר שְׂעֹרִים וְל׳	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H4039|sorszam=2	szoveg	Ze	Zech	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H4080|sorszam=4	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
+adat/bdb_szakaszok.tsv	strong=H4136|sorszam=9	szoveg	אלמֿול וְאַליִֿרְעוּ, Joel Exodus	אל־מול וְאַל־יִרְעוּ, Josh	saját igazolás nélkül	atolvasas.tsv
 adat/bdb_szakaszok.tsv	strong=H4438|sorszam=3	szoveg	בְּבוֺד	בְּבוֺר	harmadik alak került be helyette	atolvasas.tsv ig-030
 adat/bdb_szakaszok.tsv	strong=H4478|sorszam=3	szoveg	(Ethiopic	(Ethiopic […]	jel kivétel	jel_igen_eset.tsv
 adat/bdb_szakaszok.tsv	strong=H4480|sorszam=2	szoveg	מִּ	פִּ	a vak mintában rontott	vak minta
-adat/bdb_szakaszok.tsv	strong=H4480|sorszam=8	szoveg	2Sam	Psa	átolvasás ig-032	atolvasas.tsv
-adat/bdb_szakaszok.tsv	strong=H4480|sorszam=14	szoveg	Job	Psa	átolvasás ig-033	atolvasas.tsv
+adat/bdb_szakaszok.tsv	strong=H4480|sorszam=9	szoveg	מכלהֿעמים סְגֻלָּה	סְגֻלָּה מכל העמים	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H4480|sorszam=14	szoveg	יַפְרִחַ	מֵרֵיחַ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H4480|sorszam=14	szoveg	מֵרֵיחַ,	יַפְרִחַ,	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H4480|sorszam=33	szoveg	מִכָּלבָּֿנָיו	מִכָּל בָּנָיו	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H4480|sorszam=36	szoveg	1Ki 32:47	Deut 32:47	saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H4480|sorszam=39	szoveg	מֵעֲשׂוֺת חָלִילָהלִֿי	חָלִילָה לִי מֵעֲשׂוֺת	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H4480|sorszam=39	szoveg	מִזְּבֻללֿוֺ	מִזְּבֻל לוֺ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H4503|sorszam=2	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
+adat/bdb_szakaszok.tsv	strong=H4709|sorszam=6	szoveg	בִּקְעַתמִֿצְמֶּה	בִּקְעַת מִצְפֶּה	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H4828|sorszam=2	szoveg	מֵרָעָה (יָסֻר),	(יָסֻר) מֵרָעָה,	átolvasás ig-037; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/bdb_szakaszok.tsv	strong=H4839|sorszam=2	szoveg	שְׁפוֺךְ וְאֶתהַֿמָּרָק	וְאֶת הַמָּרָק שְׁפוֺךְ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H4854|sorszam=4	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
 adat/bdb_szakaszok.tsv	strong=H4985|sorszam=6	szoveg	above) רִמָּה מְתָקוֺ	[…] above) מְתָקוֺ רִמָּה	jel kivétel	jel_igen_eset.tsv
 adat/bdb_szakaszok.tsv	strong=H4997|sorszam=3	szoveg	נוֺדָא);	נוֺרָא);	átolvasás ig-039; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/bdb_szakaszok.tsv	strong=H5057|sorszam=6	szoveg	2 Chron	1Chr	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H5084|sorszam=2	szoveg	אֶלנְֿדָנָהּ׃ חַדְבּוֺ	אֶל־נְדָנָהּ׃ חַרְבּוֺ	harmadik alak került be helyette	atolvasas.tsv me-040
 adat/bdb_szakaszok.tsv	strong=H5122|sorszam=2	szoveg	נְוָלִר	נְוָלִד	harmadik alak került be helyette	atolvasas.tsv ig-041
-adat/bdb_szakaszok.tsv	strong=H5307|sorszam=4	szoveg	יַמִּים בְּלֵב Ezekiel	בְּלֵב יַמִּים Jer	átolvasás ig-044	atolvasas.tsv
+adat/bdb_szakaszok.tsv	strong=H5158|sorszam=5	szoveg	Chron	2Chr	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H5315|sorszam=13	szoveg	נפשׁ מלּט1Sam	מלּט נפשׁ1Sam	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H5347|sorszam=3	szoveg	זָבָר),	זָבָד),	harmadik alak került be helyette	atolvasas.tsv ig-045
+adat/bdb_szakaszok.tsv	strong=H5384|sorszam=2	szoveg	הַנָּשֶׁה גִּיד Gen Genesis	גִּיד הַנָּשֶׁה Gen 	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H5401|sorszam=3	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
 adat/bdb_szakaszok.tsv	strong=H5471|sorszam=2	szoveg	Arabic	Arabic […]	a vak mintában rontott	vak minta
-adat/bdb_szakaszok.tsv	strong=H5542|sorszam=2	szoveg	Hab 80:8	Psa 80:8	átolvasás ig-046 (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/bdb_szakaszok.tsv	strong=H5592|sorszam=3	szoveg	סִמָּא, Arabic	סִפָּא, Arabic […]	jel kivétel	jel_igen_eset.tsv
-adat/bdb_szakaszok.tsv	strong=H5650|sorszam=5	szoveg	Isa	Psa	átolvasás ig-047	atolvasas.tsv
-adat/bdb_szakaszok.tsv	strong=H5650|sorszam=5	szoveg	Isa	Psa	átolvasás ig-047	atolvasas.tsv
+adat/bdb_szakaszok.tsv	strong=H5650|sorszam=5	szoveg	Isa 69:13;	Psa 69:13;	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv ig-047/1
+adat/bdb_szakaszok.tsv	strong=H5650|sorszam=5	szoveg	Isa 69:13;	Psa 69:13;	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv ig-047/2
 adat/bdb_szakaszok.tsv	strong=H5651|sorszam=4	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
+adat/bdb_szakaszok.tsv	strong=H5656|sorszam=7	szoveg	2Chron	Num	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H5724|sorszam=3	szoveg	עדל	ערל	a vak mintában rontott	vak minta
-adat/bdb_szakaszok.tsv	strong=H5749|sorszam=2	szoveg	עִיד	עִיר	átolvasás ig-050; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/bdb_szakaszok.tsv	strong=H5749|sorszam=2	szoveg	עִיד festival,	עִיר festival,	átolvasás ig-050; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/bdb_szakaszok.tsv	strong=H5749|sorszam=2	szoveg	עִידָא	עִירָא	átolvasás ig-051; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/bdb_szakaszok.tsv	strong=H5750|sorszam=6	szoveg	חַי אֲבִיכֶם הַעוֺד, 2Chron	הַעוֺד אֲבִיכֶם חַי, Gen	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H5750|sorszam=6	szoveg	2Chron 45:3;	Gen 45:3;	saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H5920|sorszam=65	szoveg	הַבְּאֵד מִּי	הַבְּאֵר פִּי	harmadik alak került be helyette	atolvasas.tsv me-048
 adat/bdb_szakaszok.tsv	strong=H5953|sorszam=7	szoveg	Arabic	Arabic […]	a vak mintában rontott	vak minta
+adat/bdb_szakaszok.tsv	strong=H5973|sorszam=25	szoveg	Phoenician	Pharaoh	saját igazolás nélkül	atolvasas.tsv
 adat/bdb_szakaszok.tsv	strong=H6016|sorszam=2	szoveg	(Syriac	(Syriac […]	jel kivétel	jel_igen_eset.tsv
 adat/bdb_szakaszok.tsv	strong=H6031|sorszam=4	szoveg	Syriac	Syriac […]	jel kivétel	jel_igen_eset.tsv
-adat/bdb_szakaszok.tsv	strong=H6137|sorszam=2	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
+adat/bdb_szakaszok.tsv	strong=H6133|sorszam=2	szoveg	׳ע גֵּר מִשְׁמַּחַת Leviticus 23:47	ע׳ מִשְׁפַּחַת גֵּר Lev 25:47	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H6137|sorszam=2	szoveg	Arabic (Levy	Arabic […] (Levy	jel kivétel (a hely a következő szavakkal együtt azonosítva)	jel_igen_eset.tsv
 adat/bdb_szakaszok.tsv	strong=H6151|sorszam=2	szoveg	Syriac	Syriac […]	jel kivétel	jel_igen_eset.tsv
 adat/bdb_szakaszok.tsv	strong=H6192|sorszam=2	szoveg	(Syriac	(Syriac […]	jel kivétel	jel_igen_eset.tsv
-adat/bdb_szakaszok.tsv	strong=H6307|sorszam=3	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
+adat/bdb_szakaszok.tsv	strong=H6285|sorszam=5	szoveg	פ ׳קֵדְמָה	קֵדְמָה פ׳	a mi láncunk rontása: a helyes rend a „פ׳ קֵדְמָה” (Sefaria ugyanott: Ex 27:13; 2Móz 27:13 „לִפְאַת קֵדְמָה”); a lánc előtti alak marad	a döntés (2026-12-23)
+adat/bdb_szakaszok.tsv	strong=H6307|sorszam=2	szoveg	מַּדַּןאֲֿרָם	פַּדַּן אֲרָם	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H6434|sorszam=4	szoveg	הַמּ ׳שַׁעַד	הַפּ ׳שַׁעַר	harmadik alak került be helyette	atolvasas.tsv me-051
+adat/bdb_szakaszok.tsv	strong=H6435|sorszam=4	szoveg	הִשָׁמֶרלְֿךָ	הִשָׁמֶר לְךָ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H6466|sorszam=2	szoveg	Syriac	Syriac […]	jel kivétel	jel_igen_eset.tsv
 adat/bdb_szakaszok.tsv	strong=H6504|sorszam=2	szoveg	Syriac	Syriac […]	jel kivétel	jel_igen_eset.tsv
 adat/bdb_szakaszok.tsv	strong=H6529|sorszam=3	szoveg	הָאֲרָמָה מְּרִי	הָאֲדָמָה פְּרִי	harmadik alak került be helyette	atolvasas.tsv me-052
 adat/bdb_szakaszok.tsv	strong=H6573|sorszam=2	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
+adat/bdb_szakaszok.tsv	strong=H6631|sorszam=4	szoveg	וְכָלצֶֿאֱצָאֶ֑יהָ תֵּבל	תֵּבל וְכָל צֶאֱצָאֶ֑יהָ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H6659|sorszam=8	szoveg	2Chron 27:11.	2Chr 27:1.	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H6751|sorszam=2	szoveg	Ethiopic	Ethiopic ለለ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H6806|sorszam=4	szoveg	מִסְמַּרעָֿדַי Proverbs	מִסְפַּר־עָדַי Job	harmadik alak került be helyette	atolvasas.tsv ig-059
-adat/bdb_szakaszok.tsv	strong=H6908|sorszam=10	szoveg	Neh	Psa	átolvasás ig-060	atolvasas.tsv
+adat/bdb_szakaszok.tsv	strong=H6965|sorszam=76	szoveg	אֲשֶׁר בְּכָלהַֿמָּקוֺם	בְּכָל הַמָּקוֺם אֲשֶׁר	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H6985|sorszam=2	szoveg	Ez 1 Chronicles	Ezek	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H7001|sorszam=2	szoveg	(Syriac	(Syriac […]	jel kivétel	jel_igen_eset.tsv
-adat/bdb_szakaszok.tsv	strong=H7001|sorszam=2	szoveg	Syriac	Syriac […]	jel kivétel	jel_igen_eset.tsv
+adat/bdb_szakaszok.tsv	strong=H7001|sorszam=2	szoveg	Syriac PS^l.c.,	Syriac […] PS^l.c.,	jel kivétel (a hely a következő szavakkal együtt azonosítva)	jel_igen_eset.tsv
 adat/bdb_szakaszok.tsv	strong=H7122|sorszam=8	szoveg	קדא.	קרא.	átolvasás ig-062	atolvasas.tsv
+adat/bdb_szakaszok.tsv	strong=H7130|sorszam=14	szoveg	כָּלקְֿרָבַי	כָּל קְרָבַי	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H7139|sorszam=2	szoveg	(Arabic	(Arabic […]	a vak mintában rontott	vak minta
 adat/bdb_szakaszok.tsv	strong=H7283|sorszam=2	szoveg	Syriac	Syriac […]	jel kivétel	jel_igen_eset.tsv
 adat/bdb_szakaszok.tsv	strong=H7284|sorszam=2	szoveg	Syriac	Syriac […]	jel kivétel	jel_igen_eset.tsv
-adat/bdb_szakaszok.tsv	strong=H7479|sorszam=2	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
-adat/bdb_szakaszok.tsv	strong=H7507|sorszam=2	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
+adat/bdb_szakaszok.tsv	strong=H7307|sorszam=23	szoveg	עִוְעִים רוּחַIsa	רוּחַ עִוְעִיםIsa	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H7418|sorszam=6	szoveg	בַּעֲלַתבְּֿאֵר	בַּעֲלַת בְּאֵר	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H7531|sorszam=3	szoveg	Syriac	Syriac […]	jel kivétel	jel_igen_eset.tsv
 adat/bdb_szakaszok.tsv	strong=H7549|sorszam=2	szoveg	Syriac	Syriac […]	jel kivétel	jel_igen_eset.tsv
-adat/bdb_szakaszok.tsv	strong=H7559|sorszam=4	szoveg	Syriac	Syriac […]	jel kivétel	jel_igen_eset.tsv
-adat/bdb_szakaszok.tsv	strong=H7797|sorszam=3	szoveg	Isa	Psa	átolvasás ig-067	atolvasas.tsv
-adat/bdb_szakaszok.tsv	strong=H7843|sorszam=10	szoveg	Prov	Psa	átolvasás ig-068	atolvasas.tsv
-adat/bdb_szakaszok.tsv	strong=H7872|sorszam=6	szoveg	סִיד	סִיר	a vak mintában rontott	vak minta
+adat/bdb_szakaszok.tsv	strong=H7589|sorszam=2	szoveg	בְּנ ׳בְּכָלשָֽֿׁאטְךָ	בְּכָל שָֽׁאטְךָ בְּנ׳	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H7650|sorszam=7	szoveg	me Psalms;	me 	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H7655|sorszam=4	szoveg	pluralEzra Dan 7:14; עַלדִּֿי שִׁבְעָה חַד	plural Ezra 7:14; חַד שִׁבְעָה עַל־דִּי Dan	saját igazolás nélkül	atolvasas.tsv
+adat/bdb_szakaszok.tsv	strong=H7797|sorszam=3	szoveg	Isa 68:14;	Psa 68:14;	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv ig-067/1
+adat/bdb_szakaszok.tsv	strong=H7872|sorszam=6	szoveg	סִיד lime,	סִיר lime,	a vak mintában rontott (a hely a következő szavakkal együtt azonosítva)	vak minta
+adat/bdb_szakaszok.tsv	strong=H7903|sorszam=3	szoveg	שׁ תִתֵּן לֹא ׳בְּכָלבְּֿהֵמָה Leviticus 18:33,	בְּכָל־בְּהֵמָה לֹא תִתֵּן שׁ׳ Lev 18:23,	saját igazolás nélkül	atolvasas.tsv
 adat/bdb_szakaszok.tsv	strong=H7999|sorszam=19	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
 adat/bdb_szakaszok.tsv	strong=H8034|sorszam=6	szoveg	יִוָּרַע	יִוָּדַע	harmadik alak került be helyette	atolvasas.tsv ig-072
 adat/bdb_szakaszok.tsv	strong=H8045|sorszam=6	szoveg	הָאֲרָמָה מֵעַלמְּֿנֵי),	הָאֲדָמָה מֵעַל־פְּנֵי),	harmadik alak került be helyette	atolvasas.tsv me-080
-adat/bdb_szakaszok.tsv	strong=H8104|sorszam=2	szoveg	Arabic	Arabic ثَمَلَ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H8089|sorszam=2	szoveg	׳וְשׁ בְּכָלהַֿמְּדִינוֺת הוֺלֵךְ	וְשׁ׳ הוֺלֵךְ בְּכָל הַמְּדִינוֺת	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H8104|sorszam=2	szoveg	Arabic support,	Arabic ثَمَلَ support,	saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H8104|sorszam=20	szoveg	תִּשָּׁמֵד Isa	תִּשָּׁמֵר Isa	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv me-083/2
+adat/bdb_szakaszok.tsv	strong=H8267|sorszam=5	szoveg	שׁ ׳שְׁבֻעַת Ze	שְׁבֻעַת שׁ׳ Zech	saját igazolás nélkül	atolvasas.tsv
 adat/bdb_szakaszok.tsv	strong=H8288|sorszam=2	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
-adat/bdb_szakaszok.tsv	strong=H8314|sorszam=2	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
+adat/bdb_szakaszok.tsv	strong=H8314|sorszam=2	szoveg	Arabic parallels	Arabic […] parallels	jel kivétel (a hely a következő szavakkal együtt azonosítva)	jel_igen_eset.tsv
+adat/bdb_szakaszok.tsv	strong=H8393|sorszam=4	szoveg	דָּגָן2Chron 32:38;	דָּגָן2Chr 32:28;	saját igazolás nélkül	atolvasas.tsv
 adat/bdb_szakaszok.tsv	strong=H8400|sorszam=2	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
+adat/bdb_szakaszok.tsv	strong=H8581|sorszam=7	szoveg	Job Job	Job 	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H8622|sorszam=2	szoveg	הַשָּׁנָה2Chron 24:33;	הַשָּׁנָה2Chr 24:23;	saját igazolás nélkül	atolvasas.tsv
 adat/bdb_szakaszok.tsv	strong=H9003|sorszam=30	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
-adat/bdb_szakaszok.tsv	strong=H9004|sorszam=5	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
-adat/bdb_szakaszok.tsv	strong=H9005|sorszam=7	szoveg	Isa	Psa	átolvasás ig-079	atolvasas.tsv
-adat/bdb_szakaszok.tsv	strong=H9005|sorszam=34	szoveg	Syriac	Syriac […]	jel kivétel	jel_igen_eset.tsv
-adat/bdb_szakaszok.tsv	strong=H9000|sorszam=18	szoveg	Job	Psa	átolvasás ig-081	atolvasas.tsv
-adat/bdb_szakaszok.tsv	strong=H9009|sorszam=15	szoveg	1Ki	Psa	átolvasás ig-082	atolvasas.tsv
-adat/bdb_szakaszok.tsv	strong=H9009|sorszam=15	szoveg	1Ki	Psa	átolvasás ig-082	atolvasas.tsv
+adat/bdb_szakaszok.tsv	strong=H9003|sorszam=44	szoveg	בְּכָלזֿאת	בְּכָל זאת	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H9004|sorszam=17	szoveg	אתמֿרימיו	את מרימיו	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H9005|sorszam=34	szoveg	לְכָלנֶֿפֶשׁ	לְכָל נֶפֶשׁ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H9005|sorszam=34	szoveg	יֵחָבֶללֿוֺ	יֵחָבֶל לוֺ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H9005|sorszam=34	szoveg	Syriac even	Syriac […] even	jel kivétel (a hely a következő szavakkal együtt azonosítva)	jel_igen_eset.tsv
+adat/bdb_szakaszok.tsv	strong=H9005|sorszam=36	szoveg	לָנֶפֶשׁ כָּלטָֿמֵא	כָּל טָמֵא לָנֶפֶשׁ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H9005|sorszam=37	szoveg	Phoenician	Pharaoh	saját igazolás nélkül	atolvasas.tsv
+adat/bdb_szakaszok.tsv	strong=H9005|sorszam=42	szoveg	וַתָּבֶןלָֿהּ,	וַתָּבֶן לָהּ,	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H9005|sorszam=42	szoveg	הִשָּׁמֶרלְֿךָ	הִשָּׁמֶר לְךָ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H9005|sorszam=44	szoveg	נַפְשְׁךָ לְכָלאַֿוַּת	לְכָל אַוַּת נַפְשְׁךָ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H9005|sorszam=44	szoveg	לְכָלחֶֿפְצוֺ,	לְכָל חֶפְצוֺ,	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/bdb_szakaszok.tsv	strong=H9000|sorszam=18	szoveg	מִסְמָּר וְאֵין, Job	וְאֵין מִסְפָּר, Psa	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H9009|sorszam=18	szoveg	יֵצֶד	יֵצֶר	átolvasás ig-083	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7121|entry_id=H7121|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	vö. Qal 4):	(vö. Qal 4):	saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7121|entry_id=H7121|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	vers); 		saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1121|entry_id=H1121|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	בְּנִין, ;	בְּנִין;	átolvasás ig-088	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H1121|entry_id=H1121|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	3Móz	4Móz	harmadik alak került be helyette	atolvasas.tsv me-088
+adat/forditasok.tsv	szotar=BDB|strong=H1121|entry_id=H1121|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	3Móz 7:83;	4Móz 7:83;	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv me-088/1
+adat/forditasok.tsv	szotar=BDB|strong=H0127|entry_id=H127|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	[…],	أَدَمَة,	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0127|entry_id=H127|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	[…] bekenni	دَمَّ bekenni	saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H0127|entry_id=H127|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	(מִןהָֿא ׳עָפָד);	(מִן־הָא ׳עָפָר);	harmadik alak került be helyette	atolvasas.tsv me-001
 adat/forditasok.tsv	szotar=BDB|strong=H3678|entry_id=H3678|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	כּוּרְסְיָא, ;	כּוּרְסְיָא;	átolvasás ig-089	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7843|entry_id=H7843|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	[…] kiirtani;	سَحَتَ kiirtani;	saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7843|entry_id=H7843|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	[…] megsérteni,	ሰሐጠ megsérteni,	saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8034|entry_id=H8034|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	יִוָּרַע	יִוָּדַע	harmadik alak került be helyette	atolvasas.tsv ig-072
+adat/forditasok.tsv	szotar=BDB|strong=H8034|entry_id=H8034|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Jastr^s.see	Jastr^a címszónál	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3548|entry_id=H3548|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	כָּהֵין,, , ;	כָּהֵין;	átolvasás ig-091	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0413|entry_id=H413|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	(עלׅ;	(על);	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H9009|entry_id=H9009|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	הַצּאֹן,;	הַצּאֹן;	átolvasás ig-094	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H9009|entry_id=H9009|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1Kir	Ez	átolvasás ig-095	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H9009|entry_id=H9009|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1Kir	Ez	átolvasás ig-095	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H9009|entry_id=H9009|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1Kir 45:14;	Ez 45:14;	átolvasás ig-095/1 (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H9009|entry_id=H9009|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1Kir 45:14;	Ez 45:14;	átolvasás ig-095/2 (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H9009|entry_id=H9009|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	יֵצֶד	יֵצֶר	átolvasás ig-083	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H9003|entry_id=H9003|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	5:22;	5:2;	a vak mintában rontott	vak minta
-adat/forditasok.tsv	szotar=BDB|strong=H9005|entry_id=H9005|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Hab	1Móz	átolvasás ig-099	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H9003|entry_id=H9003|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	בְּכָלזֿאת	בְּכָל זאת	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H9005|entry_id=H9005|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	meg(ךׅ	meg(ך)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H9005|entry_id=H9005|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	לְכָלנֶֿפֶשׁ	לְכָל נֶפֶשׁ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H9005|entry_id=H9005|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	יֵחָבֶללֿוֺ	יֵחָבֶל לוֺ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H9005|entry_id=H9005|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	לָנֶפֶשׁ כָּלטָֿמֵא	כָּל טָמֵא לָנֶפֶשׁ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H9005|entry_id=H9005|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	וַתָּבֶןלָֿהּ,	וַתָּבֶן לָהּ,	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H9005|entry_id=H9005|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	הִשָּׁמֶרלְֿךָ	הִשָּׁמֶר לְךָ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H9005|entry_id=H9005|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Hab 41:47	1Móz 41:47	saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H9005|entry_id=H9005|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	נַפְשְׁךָ לְכָלאַֿוַּת	לְכָל אַוַּת נַפְשְׁךָ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H9005|entry_id=H9005|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	לְכָלחֶֿפְצוֺ,	לְכָל חֶפְצוֺ,	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1961|entry_id=H1961|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	הֲוָא, ;	הֲוָא;	átolvasás ig-102	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H1961|entry_id=H1961|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Hós	1Sám	átolvasás ig-103	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H1961|entry_id=H1961|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Ez	2Sám	átolvasás ig-104	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1961|entry_id=H1961|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Hós 2:33;	1Sám 2:33;	átolvasás ig-103/1 (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1961|entry_id=H1961|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Ez 11:26;	2Sám 11:26;	átolvasás ig-104/1 (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1961|entry_id=H1961|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	20:25;	20:26;	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H9004|entry_id=H9004|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	כָּזֶה,;	כָּזֶה;	átolvasás ig-105	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H9004|entry_id=H9004|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	כָּהֵ֫מָּה,;	כָּהֵ֫מָּה;	átolvasás ig-106	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H9004|entry_id=H9004|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	כִּמְעַט,;	כִּמְעַט;	átolvasás ig-107	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H9004|entry_id=H9004|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Dán	2Kir	átolvasás ig-108	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H9004|entry_id=H9004|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Dán 23:22	2Kir 23:22	átolvasás ig-108/1 (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H9004|entry_id=H9004|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	אתמֿרימיו	את מרימיו	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H0935|entry_id=H935|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	יָבִיא (יָבִא)	(יָבִא) יָבִיא	átolvasás ig-009; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H4428|entry_id=H4428|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Préd	1Kir	átolvasás ig-109	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H6440|entry_id=H6440|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Zak	4Móz	átolvasás ig-111	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H6440|entry_id=H6440|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Zak	4Móz	átolvasás ig-111	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4428|entry_id=H4428|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	14:7	36:31	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4428|entry_id=H4428|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Préd 15:26;	1Kir 15:26;	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv ig-109/1
+adat/forditasok.tsv	szotar=BDB|strong=H3478|entry_id=H3478|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	שְׂרָיָה(וּׅ;	שְׂרָיָה(וּ);	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6440|entry_id=H6440|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Zak 17:3;	4Móz 17:3;	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv ig-111/1
+adat/forditasok.tsv	szotar=BDB|strong=H6440|entry_id=H6440|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Zak 17:3;	4Móz 17:3;	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv ig-111/2
+adat/forditasok.tsv	szotar=BDB|strong=H5414|entry_id=H5414|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2:10; 3Móz	22:10; 3Móz	saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1931|entry_id=H1931|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	הֵ֫מָּה,;	הֵ֫מָּה;	átolvasás ig-113	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H0001|entry_id=H1|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Eszt	1Kir	átolvasás ig-114	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H4480|entry_id=H4480|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	מִּ	פִּ	átolvasás ig-031	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5704|entry_id=H5704|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	כַּלּוֺתָ(םׅ עַד	עַד כַּלּוֺתָ(ם)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5704|entry_id=H5704|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	בֹּאָ(םׅ עַד-ban,	עַד בֹּאָ(ם)-ban,	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0001|entry_id=H1|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Eszt 11:32);	1Kir 11:32);	átolvasás ig-114/1 (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4480|entry_id=H4480|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	מִּ ,	פִּ ,	átolvasás ig-031 (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4480|entry_id=H4480|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	מכלהֿעמים סְגֻלָּה	סְגֻלָּה מכל העמים	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4480|entry_id=H4480|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	יַפְרִחַ	מֵרֵיחַ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4480|entry_id=H4480|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	מֵרֵיחַ,	יַפְרִחַ,	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4480|entry_id=H4480|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	מִכָּלבָּֿנָיו,	מִכָּל בָּנָיו,	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4480|entry_id=H4480|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	מֵעֲשׂוֺת חָלִילָהלִֿי-ban:	חָלִילָה לִי מֵעֲשׂוֺת-ban:	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4480|entry_id=H4480|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	מִזְּבֻללֿוֺ	מִזְּבֻל לוֺ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8085|entry_id=H8085|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	(לַמֶּלֶחׅ	(לַמֶּלֶח)	harmadik alak került be helyette	atolvasas.tsv ig-116
 adat/forditasok.tsv	szotar=BDB|strong=H3427|entry_id=H3427|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	יְתֵיב, ;	יְתֵיב;	átolvasás ig-119	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H3427|entry_id=H3427|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Jer	2Krón	a vak mintában rontott	vak minta
+adat/forditasok.tsv	szotar=BDB|strong=H3427|entry_id=H3427|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	לִימִינוֺ(יׅ	לִימִינוֺ(י)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3427|entry_id=H3427|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Jer 34:23;	2Krón 34:23;	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv ig-121/1
 adat/forditasok.tsv	szotar=BDB|strong=H5973|entry_id=H5973|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	עִמּוֺ,;	עִמּוֺ;	átolvasás ig-122	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H5973|entry_id=H5973|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2Sám	2Krón	átolvasás ig-123	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H3045|entry_id=H3045|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Hós	5Móz	átolvasás ig-124	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H5927|entry_id=H5927|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	מזבח(לׅ	מזבח(ל)	átolvasás ig-126	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3045|entry_id=H3045|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Hós 13:14;	5Móz 13:14;	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv ig-124/1
+adat/forditasok.tsv	szotar=BDB|strong=H5927|entry_id=H5927|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	מזבח(לׅ	מזבח(ל)	harmadik alak került be helyette	atolvasas.tsv ig-126
 adat/forditasok.tsv	szotar=BDB|strong=H4191|entry_id=H4191|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	מוּת,, ;	מוּת;	átolvasás ig-127	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H4191|entry_id=H4191|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	5Móz	2Móz	a vak mintában rontott	vak minta
-adat/forditasok.tsv	szotar=BDB|strong=H4191|entry_id=H4191|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	4Móz	1Sám	harmadik alak került be helyette	atolvasas.tsv me-139
+adat/forditasok.tsv	szotar=BDB|strong=H4191|entry_id=H4191|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	5Móz 17:2,	2Móz 17:2,	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv ig-128/1
+adat/forditasok.tsv	szotar=BDB|strong=H4191|entry_id=H4191|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	4Móz 17:35;	1Sám 17:35;	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv me-139/1
 adat/forditasok.tsv	szotar=BDB|strong=H4191|entry_id=H4191|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	9:10;	13:11;	harmadik alak került be helyette	atolvasas.tsv ig-129
-adat/forditasok.tsv	szotar=BDB|strong=H0398|entry_id=H398|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2Sám	Zsolt	harmadik alak került be helyette	atolvasas.tsv ig-130
+adat/forditasok.tsv	szotar=BDB|strong=H3063|entry_id=H3063|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	4:30;	4:20;	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0398|entry_id=H398|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2Sám 22:26;	Zsolt 22:26;	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv ig-130
+adat/forditasok.tsv	szotar=BDB|strong=H5650|entry_id=H5650|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	ב(ארץׅ	ב(ארץ)	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H0802|entry_id=H802|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	אַתִּין, ;	אַתִּין;	átolvasás ig-132	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H3651|entry_id=H3651|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Ézs	Jer	átolvasás ig-133; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3651|entry_id=H3651|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Ézs 51:6,	Jer 51:6,	átolvasás ig-133/1; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8147|entry_id=H8147|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Zak	1Kir	harmadik alak került be helyette	atolvasas.tsv ig-134
 adat/forditasok.tsv	szotar=BDB|strong=H4714|entry_id=H4714|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	מצרימ(הׅ	מצרימ(ה)	átolvasás ig-135	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H0251|entry_id=H251|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	אַח, ;	אַח;	átolvasás ig-136	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H6965|entry_id=H6965|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Jób	1Kir	átolvasás ig-137	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H6965|entry_id=H6965|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Neh	Ruth	átolvasás ig-138	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H6965|entry_id=H6965|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Ez	Zsolt	átolvasás me-146: cafolt	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H6965|entry_id=H6965|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1Kir	Józs	átolvasás me-147: cafolt	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H6965|entry_id=H6965|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Ez	1Móz	átolvasás ig-139	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6965|entry_id=H6965|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	(לָ֑ךְׅ וְיָ֫קָם	וְיָ֫קָם (לָ֑ךְ)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6965|entry_id=H6965|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Jób 9:6,	1Kir 9:6,	átolvasás ig-137/1 (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6965|entry_id=H6965|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Neh 4:6;	Ruth 4:6;	átolvasás ig-138/1 (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6965|entry_id=H6965|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	אֲשֶׁר בְּכָלהַֿמָּקוֺם	בְּכָל הַמָּקוֺם אֲשֶׁר	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6965|entry_id=H6965|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Ez 41:11b	Zsolt 41:11b	átolvasás me-146/1: cafolt (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6965|entry_id=H6965|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	׳הַמּ יִבְחַר אֲשֶׁר (בּוֺ אֱלֹהֵיכֶם 5Móz	הַמּ׳ אֲשֶׁר יִבְחַר (אֱלֹהֵיכֶם בּוֺ Zsolt	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6965|entry_id=H6965|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1Kir 8:29	Józs 8:29	átolvasás me-147/1: cafolt (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6965|entry_id=H6965|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Ez 43:7;	1Móz 43:7;	átolvasás ig-139/1 (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2063|entry_id=H2063|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	-ból), ;	-ból);	átolvasás ig-140	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H2063|entry_id=H2063|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Préd	2Sám	átolvasás me-148: cafolt	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H2063|entry_id=H2063|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2Kir	5Móz	a vak mintában rontott	vak minta
-adat/forditasok.tsv	szotar=BDB|strong=H2063|entry_id=H2063|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1Móz	3Móz	átolvasás me-149: cafolt	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H2063|entry_id=H2063|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Jób	3Móz	átolvasás ig-142	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H2063|entry_id=H2063|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Jób	Jer	átolvasás me-150: cafolt	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H7760|entry_id=H7760|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	40:4; Jób 40:40,	40:4,	átolvasás me-154: cafolt	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2063|entry_id=H2063|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Préd	2Sám	átolvasás me-148/1: cafolt	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2063|entry_id=H2063|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2Kir 4:43	5Móz 4:43	a vak mintában rontott (a hely a következő szavakkal együtt azonosítva)	vak minta
+adat/forditasok.tsv	szotar=BDB|strong=H2063|entry_id=H2063|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1Móz 7:1	3Móz 7:1	átolvasás me-149/1: cafolt (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2063|entry_id=H2063|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Jób 14:3	3Móz 14:3	átolvasás ig-142/1 (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2063|entry_id=H2063|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Jób 38:2;	Jer 38:2;	átolvasás me-150/1: cafolt (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2063|entry_id=H2063|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	מִיזֹֿאת	מִי זֹאת	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2063|entry_id=H2063|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	לְבֶןקִֿישׁ	מַה־זֶּה	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2063|entry_id=H2063|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	מַהזֶּֿה; עַלמַֿהאזֶּה	לְבֶן־קִישׁ; עַל־מַה־זֶּה	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2063|entry_id=H2063|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	לָמָּהזֶּֿה	לָמָּה זֶּה	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2063|entry_id=H2063|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	בְּכָלזֹֿאת	בְּכָל זֹאת	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7760|entry_id=H7760|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	40:4; Jób 40:40,	40:4,	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H7760|entry_id=H7760|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	4:23b),	4:20b),	átolvasás me-155: cafolt	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1992|entry_id=H1992|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	ott; , ;	ott;;	átolvasás ig-143	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H1992|entry_id=H1992|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Ézs	Jer	átolvasás ig-144; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1992|entry_id=H1992|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Ézs 51:19	Jer 51:19	átolvasás ig-144/1; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2022|entry_id=H2022|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	הָרִים,;	הָרִים;	átolvasás ig-145	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5221|entry_id=H5221|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1Kir 8:28,	2Kir 8:28,	saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3205|entry_id=H3205|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	יְלִיד,, ;	יְלִיד;	átolvasás ig-151	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H8104|entry_id=H8104|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	תִּשָּׁמֵד Ézs	תִּשָּׁמֵר Ézs	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv me-083/4
 adat/forditasok.tsv	szotar=BDB|strong=H0996|entry_id=H996|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	בֵּינֵי, , ;	בֵּינֵי;	átolvasás ig-157	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H3381|entry_id=H3381|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Zsolt	Jer	átolvasás ig-158; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H3381|entry_id=H3381|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1Kir	2Kir	átolvasás ig-159; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3381|entry_id=H3381|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Zsolt 49:15	Jer 49:15	átolvasás ig-158/1; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3381|entry_id=H3381|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1Kir 6:32	2Kir 6:32	átolvasás ig-159/1; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H7307|entry_id=H7307|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Én	Préd	átolvasás ig-161	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5002|entry_id=H5002|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	51:57 [BDB: Jer 57:57]; ׳נ יהוה אדני	51:57; נ׳ אדני יהוה	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8179|entry_id=H8179|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	100:19;	107:19;	harmadik alak került be helyette	atolvasas.tsv ig-162
-adat/forditasok.tsv	szotar=BDB|strong=H5046|entry_id=H5046|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1Móz	Ézs	átolvasás me-186: cafolt	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5046|entry_id=H5046|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1Móz 21:6;	Ézs 21:6;	átolvasás me-186/1: cafolt (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H5046|entry_id=H5046|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2:41 [BDB: 1Kir 29:41].	2:41.	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H0595|entry_id=H595|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	3Móz	1Móz	átolvasás ig-164; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H0595|entry_id=H595|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Zsolt	5Móz	átolvasás ig-165; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H7704|entry_id=H7704|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Mik	Neh	átolvasás ig-166	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H0113|entry_id=H113|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Neh	2Sám	átolvasás ig-167; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H3372|entry_id=H3372|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Péld	1Móz	átolvasás ig-169; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0595|entry_id=H595|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	3Móz 20:5;	1Móz 20:5;	átolvasás ig-164; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0595|entry_id=H595|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Zsolt 30:7;	5Móz 30:7;	átolvasás ig-165/1; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4427|entry_id=H4427|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	[BDB: 2Kir 33:34] 		saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7704|entry_id=H7704|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Mik 5:2;	Neh 5:2;	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv ig-166/1
+adat/forditasok.tsv	szotar=BDB|strong=H0113|entry_id=H113|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Neh 1:11;	2Sám 1:11;	átolvasás ig-167/1; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3627|entry_id=H3627|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	(ליהוהׅ עֹז בִּכְלֵי	בִּכְלֵי עֹז (ליהוה)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3372|entry_id=H3372|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Péld 31:30;	1Móz 31:30;	átolvasás ig-169/1; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3372|entry_id=H3372|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	׳י (אלהיםׅ מלפני	י׳ מלפני (אלהים)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1285|entry_id=H1285|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	ברית בעל Bír	בעל ברית Józs	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H6629|entry_id=H6629|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	גְּדֵרָה,;	גְּדֵרָה;	átolvasás ig-174	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3915|entry_id=H3915|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	לֵילָא, , ;	לֵילָא;	átolvasás ig-176	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H5771|entry_id=H5771|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	ע ׳זכר (לׅ	זכר ע׳ (ל)	átolvasás ig-177	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2233|entry_id=H2233|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	זְרַע, ;	זְרַע;	átolvasás ig-178	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2233|entry_id=H2233|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	דַּיִשׁ,;	דַּיִשׁ;	átolvasás ig-179	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H0517|entry_id=H517|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Ruth	1Móz	harmadik alak került be helyette	atolvasas.tsv me-219
-adat/forditasok.tsv	szotar=BDB|strong=H3091|entry_id=H3091|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Ezsd	Józs	átolvasás ig-181; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7130|entry_id=H7130|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	כָּלקְֿרָבַי	כָּל קְרָבַי	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7235|entry_id=H7235|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	((מְאֹדׅ לְהַרְבֵּה)	(לְהַרְבֵּה (מְאֹד))	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7235|entry_id=H7235|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	רִבּוֺ(אׅ,	רִבּוֺ(א),	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0517|entry_id=H517|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Ruth 2:24;	1Móz 2:24;	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv me-219/1
+adat/forditasok.tsv	szotar=BDB|strong=H3091|entry_id=H3091|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Ezsd 2:2;	Józs 2:2;	átolvasás ig-181; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3091|entry_id=H3091|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	b.2Krón	b.5Móz	átolvasás ig-182; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8354|entry_id=H8354|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	[], ;	[];	átolvasás ig-183	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H0622|entry_id=H622|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Ézs	Jer	átolvasás ig-185; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H7311|entry_id=H7311|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Ez	3Móz	átolvasás ig-186	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0622|entry_id=H622|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Ézs 40:11	Jer 40:11	átolvasás ig-185/1; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7311|entry_id=H7311|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Ez 4:20;	3Móz 4:20;	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv ig-186/1
 adat/forditasok.tsv	szotar=BDB|strong=H7223|entry_id=H7223|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	7:10 [BDB: Préd 17:10];	7:10;	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H6235|entry_id=H6235|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	עֲשַׂר,;	עֲשַׂר;	átolvasás ig-187	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H7462|entry_id=H7462|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	13:17	13:7	átolvasás me-241: cafolt	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H8193|entry_id=H8193|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Zsolt	Péld	a vak mintában rontott	vak minta
-adat/forditasok.tsv	szotar=BDB|strong=H6607|entry_id=H6607|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1Kir	Péld	a vak mintában rontott	vak minta
-adat/forditasok.tsv	szotar=BDB|strong=H7230|entry_id=H7230|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	3Móz	Ez	átolvasás me-256: cafolt	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7462|entry_id=H7462|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	13:17	13:7	átolvasás me-241/1: cafolt	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H8193|entry_id=H8193|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Zsolt 16:14;	Péld 16:14;	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv ig-188/1
+adat/forditasok.tsv	szotar=BDB|strong=H6607|entry_id=H6607|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1Kir 17:20;	Péld 17:20;	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv ig-189/1
+adat/forditasok.tsv	szotar=BDB|strong=H6666|entry_id=H6666|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	+(ה)צַדִּיק(יםׅ	+(ה)צַדִּיק(ים)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5048|entry_id=H5048|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	ישׂראל (כלׅ נגד	נגד (כל) ישׂראל	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3414|entry_id=H3414|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	יִרְמְיָ֫ה(וּׅ_147	יִרְמְיָ֫ה(וּ)_147	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H7665|entry_id=H7665|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	תְּבַר, ;	תְּבַר;	átolvasás ig-192	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H5656|entry_id=H5656|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	31:31;	31:21;	harmadik alak került be helyette	atolvasas.tsv me-257
+adat/forditasok.tsv	szotar=BDB|strong=H5656|entry_id=H5656|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	31:31;	31:21;	harmadik alak került be helyette	atolvasas.tsv me-257/1
 adat/forditasok.tsv	szotar=BDB|strong=H5656|entry_id=H5656|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	31:33;	31:3;	harmadik alak került be helyette	atolvasas.tsv ig-194
 adat/forditasok.tsv	szotar=BDB|strong=H5656|entry_id=H5656|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	31:39;	31:3;	harmadik alak került be helyette	atolvasas.tsv ig-195
 adat/forditasok.tsv	szotar=BDB|strong=H5656|entry_id=H5656|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	31:43;	31:3;	harmadik alak került be helyette	atolvasas.tsv ig-196
 adat/forditasok.tsv	szotar=BDB|strong=H7291|entry_id=H7291|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	רְדַף, ;	רְדַף;	átolvasás ig-197	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H5117|entry_id=H5117|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	נוּחַ, ;	נוּחַ;	átolvasás ig-198	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H5117|entry_id=H5117|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1Kir	1Sám	átolvasás ig-199; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H3196|entry_id=H3196|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	5Móz	Jób	átolvasás ig-200; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5117|entry_id=H5117|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1Kir 10:26	1Sám 10:26	átolvasás ig-199/1; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3196|entry_id=H3196|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	5Móz 32:18	Jób 32:18	átolvasás ig-200; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3225|entry_id=H3225|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	יַמִּינָא, ;	יַמִּינָא;	átolvasás ig-201	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3426|entry_id=H3426|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	לַיִת,, ;	לַיִת;	átolvasás ig-202	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3426|entry_id=H3426|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	עת,;	עת;	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3426|entry_id=H3426|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	14:22;	14:2;	harmadik alak került be helyette	atolvasas.tsv me-263
-adat/forditasok.tsv	szotar=BDB|strong=H4908|entry_id=H4908|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2Móz	Zsolt	átolvasás ig-204	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4908|entry_id=H4908|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Ézs 46:5;	Zsolt 46:5;	saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H7122|entry_id=H7122|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	קדא.	קרא.	átolvasás ig-062	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H2450|entry_id=H2450|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Bír	5Móz	harmadik alak került be helyette	atolvasas.tsv me-266
 adat/forditasok.tsv	szotar=BDB|strong=H0637|entry_id=H637|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	אֵפוֺר	אֵפוֺד	átolvasás ig-205	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H8121|entry_id=H8121|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2Móz 6:5;	Préd 6:5;	saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6435|entry_id=H6435|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	הִשָׁמֶרלְֿךָ	הִשָׁמֶר לְךָ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6908|entry_id=H6908|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	3:3	3:8	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2534|entry_id=H2534|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	חֲמָתוֺ(ת־ִיׅ	חֲמָתוֺ(ת־ִי)	átolvasás ig-207	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2803|entry_id=H2803|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	חֲשַׁב, ;	חֲשַׁב;	átolvasás ig-208	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H6529|entry_id=H6529|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	הָאֲרָמָה מְּרִי	הָאֲדָמָה פְּרִי	harmadik alak került be helyette	atolvasas.tsv me-052
 adat/forditasok.tsv	szotar=BDB|strong=H7676|entry_id=H7676|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	שַׁבְּתָא, ;	שַׁבְּתָא;	átolvasás ig-210	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H7676|entry_id=H7676|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2Móz	3Móz	átolvasás ig-211; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H7676|entry_id=H7676|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	3Móz	4Móz	átolvasás ig-213	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7676|entry_id=H7676|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2Móz 23:12	3Móz 23:12	átolvasás ig-211/1; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7676|entry_id=H7676|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	3Móz 28:8	4Móz 28:8	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv ig-213/1
 adat/forditasok.tsv	szotar=BDB|strong=H3671|entry_id=H3671|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	כַּנְפָֿא, ;	כַּנְפָֿא;	átolvasás ig-214	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H7489|entry_id=H7489|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Dán	2Sám	átolvasás me-288: cafolt	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H7992|entry_id=H7992|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2Sám	1Krón	átolvasás ig-215; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6083|entry_id=H6083|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1:7;	1:17;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7489|entry_id=H7489|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Dán	2Sám	átolvasás me-288/1: cafolt	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7992|entry_id=H7992|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2Sám 23:18	1Krón 23:18	átolvasás ig-215/1; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3499|entry_id=H3499|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	הַנִּשְׁאָרִים הָעָם יֶתֶר Jer	יֶתֶר הָעָם הַנִּשְׁאָרִים 2Krón	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3722|entry_id=H3722|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	עלשֿׁגגתוֺ	על שׁגגתוֺ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H4758|entry_id=H4758|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1Krón	Ez	átolvasás ig-217; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H7911|entry_id=H7911|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Zak	Jób	átolvasás ig-218; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8334|entry_id=H8334|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	(2Sám	(2Krón	átolvasás ig-219; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H1616|entry_id=H1616|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1Móz	4Móz	harmadik alak került be helyette	atolvasas.tsv me-301
+adat/forditasok.tsv	szotar=BDB|strong=H1616|entry_id=H1616|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1Móz 15:16	4Móz 15:16	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv me-301/1
 adat/forditasok.tsv	szotar=BDB|strong=H4438|entry_id=H4438|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	בְּבוֺד	בְּבוֺר	harmadik alak került be helyette	atolvasas.tsv ig-030
 adat/forditasok.tsv	szotar=BDB|strong=H3742|entry_id=H3742|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	עַלכְּֿרוּב וַיִּדְכַּב	עַל־כְּרוּב וַיִּרְכַּב	harmadik alak került be helyette	atolvasas.tsv me-024
-adat/forditasok.tsv	szotar=BDB|strong=H5676|entry_id=H5676|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1Kir	1Sám	átolvasás ig-221; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5462|entry_id=H5462|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1Krón	2Krón	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5676|entry_id=H5676|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1Kir 14:5	1Sám 14:5	átolvasás ig-221/1; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8045|entry_id=H8045|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	הָאֲרָמָה מֵעַלמְּֿנֵי),	הָאֲדָמָה מֵעַל־פְּנֵי),	harmadik alak került be helyette	atolvasas.tsv me-080
-adat/forditasok.tsv	szotar=BDB|strong=H8045|entry_id=H8045|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2Kir	2Sám	átolvasás me-304: igazolt	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H0567|entry_id=H567|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	4Móz	2Sám	átolvasás ig-222	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0567|entry_id=H567|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	4Móz 21:1 és	2Sám 21:1 és	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv ig-222/1
+adat/forditasok.tsv	szotar=BDB|strong=H6285|entry_id=H6285|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	פ ׳קֵדְמָה	קֵדְמָה פ׳	a mi láncunk rontása: a helyes rend a „פ׳ קֵדְמָה” (Sefaria ugyanott: Ex 27:13; 2Móz 27:13 „לִפְאַת קֵדְמָה”); a lánc előtti alak marad	a döntés (2026-12-23)
 adat/forditasok.tsv	szotar=BDB|strong=H6285|entry_id=H6285|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	נ֫גְבָּה)	נ֫גְבָּ(ה)	átolvasás ig-223	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2145|entry_id=H2145|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	דִּכְרָא, ;	דִּכְרָא;	átolvasás ig-224	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H0349|entry_id=H349|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2Kir	2Móz	átolvasás ig-225; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H7819|entry_id=H7819|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2Krón	3Móz	átolvasás me-312: cafolt	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H7819|entry_id=H7819|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Ézs	1Móz	átolvasás ig-226	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H5826|entry_id=H5826|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	5Móz	2Krón	átolvasás me-313: cafolt	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H1964|entry_id=H1964|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1Kir	Ézs	átolvasás me-315: cafolt	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0349|entry_id=H349|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2Kir 6:13	2Móz 6:13	átolvasás ig-225/1; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7819|entry_id=H7819|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2Krón 9:15a	3Móz 9:15a	átolvasás me-312/1: cafolt (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7819|entry_id=H7819|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Ézs 37:30	1Móz 37:30	átolvasás ig-226/1 (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5826|entry_id=H5826|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	5Móz	2Krón	átolvasás me-313/1: cafolt	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1964|entry_id=H1964|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1Kir 6:1-2,	Ézs 6:1-2,	átolvasás me-315/1: cafolt (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H5782|entry_id=H5782|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	עוּר, ;	עוּר;	átolvasás ig-227	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H7794|entry_id=H7794|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Hós	1Sám	átolvasás ig-229	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H7794|entry_id=H7794|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	5Móz	Neh	átolvasás me-317: cafolt	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H7998|entry_id=H7998|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Ézs	Józs	átolvasás ig-232; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5782|entry_id=H5782|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	עיר,;	עיר;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7794|entry_id=H7794|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Hós 12:2;	1Sám 12:2;	átolvasás ig-229 (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7794|entry_id=H7794|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	5Móz 5:18,	Neh 5:18,	átolvasás me-317/1: cafolt (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2603|entry_id=H2603|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	אלחנן,;	אלחנן;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5542|entry_id=H5542|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	לעלמא,;	לעלמא;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7998|entry_id=H7998|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Ézs 8:1,	Józs 8:1,	átolvasás ig-232/1; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H0631|entry_id=H631|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	אֱסוּר, ;	אֱסוּר;	átolvasás ig-233	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H3669|entry_id=H3669|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Hós	Józs	átolvasás me-324: cafolt	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H1389|entry_id=H1389|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Józs	Jóel	átolvasás ig-234	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H4116|entry_id=H4116|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Bír	2Móz	átolvasás ig-235	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3669|entry_id=H3669|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Hós	Józs	átolvasás me-324/1: cafolt	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4116|entry_id=H4116|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Bír 2:17,	2Móz 2:17,	átolvasás ig-235/1 (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6327|entry_id=H6327|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	שׁמ(הׅ	שׁמ(ה)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7378|entry_id=H7378|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	לוֺ(בּוֺׅ	לוֺ(בּוֺ)	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1397|entry_id=H1397|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	גְּבַר, ;	גְּבַר;	átolvasás ig-238	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H1272|entry_id=H1272|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2Sám	1Sám	átolvasás ig-239; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H5262|entry_id=H5262|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	28:33;	28:31;	harmadik alak került be helyette	atolvasas.tsv me-339
+adat/forditasok.tsv	szotar=BDB|strong=H1272|entry_id=H1272|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2Sám 21:11;	1Sám 21:11;	saját igazolás nélkül; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5262|entry_id=H5262|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	28:33;	28:31;	harmadik alak került be helyette	atolvasas.tsv me-339/1
 adat/forditasok.tsv	szotar=BDB|strong=H7927|entry_id=H7927|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	33:47),	33:17),	harmadik alak került be helyette	atolvasas.tsv ig-240
 adat/forditasok.tsv	szotar=BDB|strong=H1869|entry_id=H1869|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	דְּרַךְ, ;	דְּרַךְ;	átolvasás ig-241	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H7919|entry_id=H7919|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Hós	Dán	átolvasás ig-242; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H1369|entry_id=H1369|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2Móz	Préd	átolvasás ig-243	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H5019|entry_id=H5019|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	29:30;	29:20;	harmadik alak került be helyette	atolvasas.tsv ig-244
 adat/forditasok.tsv	szotar=BDB|strong=H0734|entry_id=H734|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	(mellék-)	(mellék-	a vak mintában rontott	vak minta
+adat/forditasok.tsv	szotar=BDB|strong=H1836|entry_id=H1836|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	זן,;	זן;	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1836|entry_id=H1836|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Eszt	Dán	átolvasás ig-248; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H5553|entry_id=H5553|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Ézs	Zsolt	átolvasás ig-249; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H7243|entry_id=H7243|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	Ezsd	Ez	átolvasás me-344: igazolt	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H0490|entry_id=H490|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	Jób	5Móz	átolvasás ig-252	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5553|entry_id=H5553|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	Ézs 42:11;	Zsolt 42:11;	átolvasás ig-249/1; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0116|entry_id=H116|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	דִּכֵּן,;	דִּכֵּן;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H8416|entry_id=H8416|jelentes_szam=sz10|mezo=forditas_hu	forditas_hu	שֵׁם,;	שֵׁם;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0490|entry_id=H490|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	Jób 27:18,	5Móz 27:18,	átolvasás ig-252 (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1097|entry_id=H1097|jelentes_szam=sz10|mezo=forditas_hu	forditas_hu	(4Móz	(Ez	átolvasás ig-253; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2389|entry_id=H2389|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	חֲזָקָה וּבְיָד גָּדוֺל בְּכֹחַ 2Móz	בְּכֹחַ גָּדוֺל וּבְיָד חֲזָקָה Jer	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1612|entry_id=H1612|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	הַגֶּפֶן אֶשְׁכְּלוֺת Én	אֶשְׁכְּלוֺת הַגֶּפֶן 5Móz	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1581|entry_id=H1581|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	גַּמְלָא, ;	גַּמְלָא;	átolvasás ig-255	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8040|entry_id=H8040|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	Bír	Józs	átolvasás me-350: igazolt	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H5560|entry_id=H5560|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	2Móz	4Móz	a vak mintában rontott	vak minta
-adat/forditasok.tsv	szotar=BDB|strong=H7723|entry_id=H7723|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	Hós	5Móz	átolvasás me-352: cafolt	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5560|entry_id=H5560|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	2Móz 29:9	4Móz 29:9	a vak mintában rontott (a hely a következő szavakkal együtt azonosítva)	vak minta
+adat/forditasok.tsv	szotar=BDB|strong=H7723|entry_id=H7723|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	Hós	5Móz	átolvasás me-352/1: cafolt	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H7723|entry_id=H7723|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1b	1b (	átolvasás ig-260	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H7723|entry_id=H7723|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	5Móz	Ézs	átolvasás ig-261; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7723|entry_id=H7723|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	5Móz	Ézs	átolvasás ig-261/1; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3077|entry_id=H3077|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	Neh	2Kir	átolvasás ig-263	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1330|entry_id=H1330|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	ישׂראל בתולת Jer	בתולת ישׂראל Ámós	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4148|entry_id=H4148|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	ומ ׳חכמה Ez	חכמה ומ׳ Péld	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1104|entry_id=H1104|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	בְּלַע, ;	בְּלַע;	átolvasás ig-264	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1104|entry_id=H1104|jelentes_szam=sz11|mezo=forditas_hu	forditas_hu	1Móz	5Móz	átolvasás ig-265; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H5234|entry_id=H5234|jelentes_szam=sz15|mezo=forditas_hu	forditas_hu	Ézs	Jer	átolvasás me-353: cafolt	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H5381|entry_id=H5381|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	3Móz	2Kir	átolvasás ig-266	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5234|entry_id=H5234|jelentes_szam=sz15|mezo=forditas_hu	forditas_hu	Ézs	Jer	átolvasás me-353/1: cafolt	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5381|entry_id=H5381|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	3Móz 25:6,	2Kir 25:6,	átolvasás ig-266 (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8242|entry_id=H8242|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	סַקָּא, ;	סַקָּא;	átolvasás ig-267	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H5564|entry_id=H5564|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	סְמַח, ;	סְמַח;	átolvasás ig-269	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H7354|entry_id=H7354|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	׳קְבֻרַת(ֿׅ	׳קְבֻרַת(ֿ)	átolvasás ig-270	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H7523|entry_id=H7523|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	(צ־ַחׅ	(צ־ַח)	átolvasás ig-271	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H7617|entry_id=H7617|jelentes_szam=sz8|mezo=forditas_hu	forditas_hu	1Sám	2Krón	átolvasás ig-272	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H7503|entry_id=H7503|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	Aph`el, ;	Aph`el;	átolvasás ig-273	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H7503|entry_id=H7503|jelentes_szam=sz16|mezo=forditas_hu	forditas_hu	Jób	2Móz	átolvasás ig-274	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H2549|entry_id=H2549|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	3Móz	4Móz	átolvasás ig-275	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7503|entry_id=H7503|jelentes_szam=sz16|mezo=forditas_hu	forditas_hu	Jób 5:18;	2Móz 5:18;	átolvasás ig-274/1 (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2549|entry_id=H2549|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	3Móz 5:6;	4Móz 5:6;	átolvasás ig-275 (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2895|entry_id=H2895|jelentes_szam=sz8|mezo=forditas_hu	forditas_hu	Eszt	1Móz	átolvasás ig-276; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H4818|entry_id=H4818|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	Bír	Jer	harmadik alak került be helyette	atolvasas.tsv me-361
-adat/forditasok.tsv	szotar=BDB|strong=H5749|entry_id=H5749|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	עִיד	עִיר	átolvasás ig-050; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4818|entry_id=H4818|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	Bír 4:13	Jer 4:13	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv me-361/1
+adat/forditasok.tsv	szotar=BDB|strong=H5749|entry_id=H5749|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	עִיד ünnep,	עִיר ünnep,	átolvasás ig-050; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H5749|entry_id=H5749|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	עִידָא	עִירָא	átolvasás ig-051; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H3245|entry_id=H3245|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	Ezsd	1Kir	átolvasás ig-281; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7667|entry_id=H7667|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	(רָעָהׅ	(רָעָה)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3245|entry_id=H3245|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	Ezsd 7:9	1Kir 7:9	átolvasás ig-281/1; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3871|entry_id=H3871|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	לוּחָא, ;	לוּחָא;	átolvasás ig-282	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1588|entry_id=H1588|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	גִּנָּא,, ;	גִּנָּא;	átolvasás ig-283	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3490|entry_id=H3490|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	יַתְמָא, ;	יַתְמָא;	átolvasás ig-284	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3658|entry_id=H3658|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	כִּנָּרָא, ;	כִּנָּרָא;	átolvasás ig-285	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H8144|entry_id=H8144|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	4Móz	Én	harmadik alak került be helyette	atolvasas.tsv me-367
+adat/forditasok.tsv	szotar=BDB|strong=H8144|entry_id=H8144|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	4Móz 4:3	Én 4:3	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv me-367/1
+adat/forditasok.tsv	szotar=BDB|strong=H8098|entry_id=H8098|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	שְׁמַעְיָ֫ה(וּׅ	שְׁמַעְיָ֫ה(וּ)	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H0558|entry_id=H558|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	volt	volt)	átolvasás ig-288	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1589|entry_id=H1589|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	גְּנַב, ;	גְּנַב;	átolvasás ig-289	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4709|entry_id=H4709|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	בִּקְעַתמִֿצְמֶּה	בִּקְעַת מִצְפֶּה	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0926|entry_id=H926|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	אַלתְּֿבַהֵל 2Móz	אַל־תְּבַהֵל Préd	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2219|entry_id=H2219|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	דְּרָא, ;	דְּרָא;	átolvasás ig-290	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8384|entry_id=H8384|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	תֵּינְתָא, ;	תֵּינְתָא;	átolvasás ig-291	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H8384|entry_id=H8384|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	Neh	Jer	harmadik alak került be helyette	atolvasas.tsv me-375
+adat/forditasok.tsv	szotar=BDB|strong=H8384|entry_id=H8384|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	Neh	Jer	harmadik alak került be helyette	atolvasas.tsv me-375/1
+adat/forditasok.tsv	szotar=BDB|strong=H2315|entry_id=H2315|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	חדר,;	חדר;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4306|entry_id=H4306|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1Krón	2Krón	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H6696|entry_id=H6696|jelentes_szam=sz9|mezo=forditas_hu	forditas_hu	צוּר, , ;	צוּר;	átolvasás ig-294	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1219|entry_id=H1219|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	עיר-val,;	עיר-val;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5511|entry_id=H5511|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	Bír 2:10	Józs 2:10	saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H4229|entry_id=H4229|jelentes_szam=sz12|mezo=forditas_hu	forditas_hu	(II), ;	(II);	átolvasás ig-296	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H0834|entry_id=H834|jelentes_szam=sz24|mezo=forditas_hu	forditas_hu	Ruth	5Móz	harmadik alak került be helyette	atolvasas.tsv me-386
-adat/forditasok.tsv	szotar=BDB|strong=H0834|entry_id=H834|jelentes_szam=sz24|mezo=forditas_hu	forditas_hu	Ruth	5Móz	átolvasás ig-297	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H0834|entry_id=H834|jelentes_szam=sz24|mezo=forditas_hu	forditas_hu	Ruth	5Móz	átolvasás ig-297	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H0834|entry_id=H834|jelentes_szam=sz24|mezo=forditas_hu	forditas_hu	Ruth	5Móz	átolvasás ig-297	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0834|entry_id=H834|jelentes_szam=sz24|mezo=forditas_hu	forditas_hu	Ruth 2:29;	5Móz 2:29;	átolvasás me-386/1: cafolt (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0834|entry_id=H834|jelentes_szam=sz24|mezo=forditas_hu	forditas_hu	Ruth 2:29;	5Móz 2:29;	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv ig-297/1
+adat/forditasok.tsv	szotar=BDB|strong=H0834|entry_id=H834|jelentes_szam=sz24|mezo=forditas_hu	forditas_hu	Ruth 2:29;	5Móz 2:29;	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv ig-297/2
+adat/forditasok.tsv	szotar=BDB|strong=H0834|entry_id=H834|jelentes_szam=sz24|mezo=forditas_hu	forditas_hu	Ruth 2:29;	5Móz 2:29;	átolvasás ig-297/3 (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3605|entry_id=H3605|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	כּוֺל, ;	כּוֺל;	átolvasás ig-298	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3588|entry_id=H3588|jelentes_szam=sz32|mezo=forditas_hu	forditas_hu	1Kir 47:18	1Móz 47:18	saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6213|entry_id=H6213|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	עשיו,;	עשיו;	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H6213|entry_id=H6213|jelentes_szam=sz15|mezo=forditas_hu	forditas_hu	32:23	32:22	a vak mintában rontott	vak minta
-adat/forditasok.tsv	szotar=BDB|strong=H6213|entry_id=H6213|jelentes_szam=sz33|mezo=forditas_hu	forditas_hu	Ez	2Móz	harmadik alak került be helyette	atolvasas.tsv me-398
-adat/forditasok.tsv	szotar=BDB|strong=H6213|entry_id=H6213|jelentes_szam=sz33|mezo=forditas_hu	forditas_hu	Ez	2Móz	átolvasás ig-300	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6213|entry_id=H6213|jelentes_szam=sz33|mezo=forditas_hu	forditas_hu	Ez 12:35;	2Móz 12:35;	átolvasás me-398/1: cafolt (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6213|entry_id=H6213|jelentes_szam=sz33|mezo=forditas_hu	forditas_hu	Ez 12:35;	2Móz 12:35;	átolvasás ig-300/1 (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6213|entry_id=H6213|jelentes_szam=sz33|mezo=forditas_hu	forditas_hu	17:28;	17:23;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6213|entry_id=H6213|jelentes_szam=sz38|mezo=forditas_hu	forditas_hu	4:36	4:26	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3117|entry_id=H3117|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	יומָא, ;	יומָא;	átolvasás ig-301	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H3117|entry_id=H3117|jelentes_szam=sz12|mezo=forditas_hu	forditas_hu	Hag	Sof	harmadik alak került be helyette	atolvasas.tsv me-401
+adat/forditasok.tsv	szotar=BDB|strong=H3117|entry_id=H3117|jelentes_szam=sz12|mezo=forditas_hu	forditas_hu	Hag 1:18;	Sof 1:18;	átolvasás me-401: cafolt (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3117|entry_id=H3117|jelentes_szam=sz24|mezo=forditas_hu	forditas_hu	29:10	29:20	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3117|entry_id=H3117|jelentes_szam=sz45|mezo=forditas_hu	forditas_hu	20:2	30:2	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1004|entry_id=H1004|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1:7;	1:17;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1004|entry_id=H1004|jelentes_szam=sz27|mezo=forditas_hu	forditas_hu	בֵּית(ֿׅ	בֵּית(ֿ)	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3027|entry_id=H3027|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	יְדָא, ;	יְדָא;	átolvasás ig-303	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3027|entry_id=H3027|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	שְׂמאֹל(וֺׅ יַד	יַד שְׂמאֹל(וֺ)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3027|entry_id=H3027|jelentes_szam=sz7|mezo=forditas_hu	forditas_hu	21:9	21:19	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3027|entry_id=H3027|jelentes_szam=sz28|mezo=forditas_hu	forditas_hu	11:4;	11:14;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1980|entry_id=H1980|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	ואהלך,;	ואהלך;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1980|entry_id=H1980|jelentes_szam=sz8|mezo=forditas_hu	forditas_hu	23:17;	23:27;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1980|entry_id=H1980|jelentes_szam=sz17|mezo=forditas_hu	forditas_hu	י י׳אֲרוֺן ׳ ládájáról)	Úr ládájáról (אֲרוֺן י׳)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1980|entry_id=H1980|jelentes_szam=sz17|mezo=forditas_hu	forditas_hu	14:3	14:7	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1980|entry_id=H1980|jelentes_szam=sz33|mezo=forditas_hu	forditas_hu	29:8; אֵלֵךְ קֹדֵר	29:3; קֹדֵר אֵלֵךְ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H4480|entry_id=H4480|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	מִּ	פִּ	átolvasás ig-031	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H4480|entry_id=H4480|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	מִמְּךָ,;	מִמְּךָ;	átolvasás ig-307	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H4480|entry_id=H4480|jelentes_szam=sz21|mezo=forditas_hu	forditas_hu	Eszt	2Krón	átolvasás me-415: cafolt	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H4480|entry_id=H4480|jelentes_szam=sz36|mezo=forditas_hu	forditas_hu	1Kir	5Móz	átolvasás ig-308	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4480|entry_id=H4480|jelentes_szam=sz9|mezo=forditas_hu	forditas_hu	מכלהֿעמים סְגֻלָּה	סְגֻלָּה מכל העמים	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4480|entry_id=H4480|jelentes_szam=sz14|mezo=forditas_hu	forditas_hu	יַפְרִחַ	מֵרֵיחַ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4480|entry_id=H4480|jelentes_szam=sz14|mezo=forditas_hu	forditas_hu	מֵרֵיחַ,	יַפְרִחַ,	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4480|entry_id=H4480|jelentes_szam=sz21|mezo=forditas_hu	forditas_hu	Eszt 6:23	2Krón 6:23	átolvasás me-415/1: cafolt (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4480|entry_id=H4480|jelentes_szam=sz33|mezo=forditas_hu	forditas_hu	מִכָּלבָּֿנָיו	מִכָּל בָּנָיו	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4480|entry_id=H4480|jelentes_szam=sz39|mezo=forditas_hu	forditas_hu	מֵעֲשׂוֺת חָלִילָהלִֿי-ban	חָלִילָה לִי מֵעֲשׂוֺת-ban	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4480|entry_id=H4480|jelentes_szam=sz39|mezo=forditas_hu	forditas_hu	מִזְּבֻללֿוֺ	מִזְּבֻל לוֺ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H4480|entry_id=H4480|jelentes_szam=sz47|mezo=forditas_hu	forditas_hu	מִנֶּגֶד,;	מִנֶּגֶד;	átolvasás ig-309	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H0259|entry_id=H259|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	חַד, ;	חַד;	átolvasás ig-310	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H3947|entry_id=H3947|jelentes_szam=sz12|mezo=forditas_hu	forditas_hu	1Móz	Ez	a vak mintában rontott	vak minta
-adat/forditasok.tsv	szotar=BDB|strong=H7725|entry_id=H7725|jelentes_szam=sz22|mezo=forditas_hu	forditas_hu	Hós	2Sám	átolvasás ig-313	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H7218|entry_id=H7218|jelentes_szam=sz17|mezo=forditas_hu	forditas_hu	כשׂמ(יםׅ,	כשׂמ(ים),	átolvasás ig-316	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5869|entry_id=H5869|jelentes_szam=sz38|mezo=forditas_hu	forditas_hu	עינא,;	עינא;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3947|entry_id=H3947|jelentes_szam=sz12|mezo=forditas_hu	forditas_hu	1Móz 16:21;	Ez 16:21;	a vak mintában rontott (a hely a következő szavakkal együtt azonosítva)	vak minta
+adat/forditasok.tsv	szotar=BDB|strong=H7725|entry_id=H7725|jelentes_szam=sz13|mezo=forditas_hu	forditas_hu	15:9	15:19	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7725|entry_id=H7725|jelentes_szam=sz22|mezo=forditas_hu	forditas_hu	Hós 3:15;	2Sám 3:15;	átolvasás ig-313 (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7218|entry_id=H7218|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	רִישׁוֺן,;	רִישׁוֺן;	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3967|entry_id=H3967|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	מְאָה, ;	מְאָה;	átolvasás ig-317	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7227|entry_id=H7227|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	רֹב,;	רֹב;	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H7969|entry_id=H7969|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	תְּלָתָא, ;	תְּלָתָא;	átolvasás ig-319	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H7969|entry_id=H7969|jelentes_szam=sz7|mezo=forditas_hu	forditas_hu	שְׁלשׁ,;	שְׁלשׁ;	átolvasás ig-320	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H7651|entry_id=H7651|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	שְׁבַע,, , ;	שְׁבַע;	átolvasás ig-321	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H7651|entry_id=H7651|jelentes_szam=sz7|mezo=forditas_hu	forditas_hu	42:19	42:9	átolvasás ig-322	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7651|entry_id=H7651|jelentes_szam=sz7|mezo=forditas_hu	forditas_hu	42:19	42:9	harmadik alak került be helyette	atolvasas.tsv ig-322
 adat/forditasok.tsv	szotar=BDB|strong=H7651|entry_id=H7651|jelentes_szam=sz15|mezo=forditas_hu	forditas_hu	23:25	23:2	harmadik alak került be helyette	atolvasas.tsv ig-323
 adat/forditasok.tsv	szotar=BDB|strong=H2091|entry_id=H2091|jelentes_szam=sz8|mezo=forditas_hu	forditas_hu	28:29	28:19	a vak mintában rontott	vak minta
 adat/forditasok.tsv	szotar=BDB|strong=H2568|entry_id=H2568|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	חֲמֵשׁ,, , ;	חֲמֵשׁ;	átolvasás ig-325	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6086|entry_id=H6086|jelentes_szam=sz9|mezo=forditas_hu	forditas_hu	חֲנִית(וֺׅ עֵץ	עֵץ חֲנִית(וֺ)	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H0702|entry_id=H702|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	אַרְבַּע,, , ;	אַרְבַּע;	átolvasás ig-326	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H0702|entry_id=H702|jelentes_szam=sz11|mezo=forditas_hu	forditas_hu	(וְׅ4+?	(וְ)4+?	átolvasás ig-327	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H6242|entry_id=H6242|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	עשרין, ;	עשרין;	átolvasás ig-328	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H0068|entry_id=H68|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	אֶבֶן, ;	אֶבֶן;	átolvasás ig-329	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H0410|entry_id=H410|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	Ez	5Móz	átolvasás me-446: cafolt	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H2398|entry_id=H2398|jelentes_szam=sz7|mezo=forditas_hu	forditas_hu	4Móz	2Móz	átolvasás me-447: cafolt	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1320|entry_id=H1320|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	1Kir	2Kir	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0410|entry_id=H410|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	אֶל,;	אֶל;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0410|entry_id=H410|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	Ez 32:21	5Móz 32:21	átolvasás me-446: cafolt (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2398|entry_id=H2398|jelentes_szam=sz7|mezo=forditas_hu	forditas_hu	4Móz 32:33	2Móz 32:33	átolvasás me-447/1: cafolt (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3789|entry_id=H3789|jelentes_szam=sz7|mezo=forditas_hu	forditas_hu	(אֶלֿׅ	(אֶלֿ)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3789|entry_id=H3789|jelentes_szam=sz7|mezo=forditas_hu	forditas_hu	רִבּוֺ(אׅ	רִבּוֺ(א)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3789|entry_id=H3789|jelentes_szam=sz8|mezo=forditas_hu	forditas_hu	אֶתהָֿאָרֶץ Bír	אֶת־הָאָרֶץ Józs	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H8337|entry_id=H8337|jelentes_szam=sz10|mezo=forditas_hu	forditas_hu	29:27.	29:17.	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H7901|entry_id=H7901|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	שְׁכַב, ;	שְׁכַב;	átolvasás ig-333	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0352|entry_id=H352|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	אֵילָיו,;	אֵילָיו;	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1984|entry_id=H1984|jelentes_szam=sz20|mezo=forditas_hu	forditas_hu	Péld	Jób	a vak mintában rontott	vak minta
+adat/forditasok.tsv	szotar=BDB|strong=H1984|entry_id=H1984|jelentes_szam=sz24|mezo=forditas_hu	forditas_hu	קָדְשׁוֺ בְּשֵׁם	בְּשֵׁם קָדְשׁוֺ	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H7122|entry_id=H7122|jelentes_szam=sz8|mezo=forditas_hu	forditas_hu	קדא.	קרא.	átolvasás ig-062	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H0637|entry_id=H637|jelentes_szam=sz9|mezo=forditas_hu	forditas_hu	אֵפוֺר	אֵפוֺד	átolvasás ig-205	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8083|entry_id=H8083|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	תְּמָנֵי,, , ;	תְּמָנֵי;	átolvasás ig-338	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8083|entry_id=H8083|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	Jer	1Móz	átolvasás ig-339; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H0539|entry_id=H539|jelentes_szam=sz8|mezo=forditas_hu	forditas_hu	2Sám	2Krón	átolvasás ig-340; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7323|entry_id=H7323|jelentes_szam=sz8|mezo=forditas_hu	forditas_hu	(הָעָםׅ הָרָצִין	הָרָצִין (הָעָם)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3722|entry_id=H3722|jelentes_szam=sz12|mezo=forditas_hu	forditas_hu	עלשֿׁגגתוֺ	על שׁגגתוֺ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2220|entry_id=H2220|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	דְּרָעָא, ;	דְּרָעָא;	átolvasás ig-341	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3742|entry_id=H3742|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	עַלכְּֿרוּב וַיִּדְכַּב	עַל־כְּרוּב וַיִּרְכַּב	harmadik alak került be helyette	atolvasas.tsv me-024
 adat/forditasok.tsv	szotar=BDB|strong=H3742|entry_id=H3742|jelentes_szam=sz14|mezo=forditas_hu	forditas_hu	Ézs	2Sám	átolvasás me-472: cafolt	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3092|entry_id=H3092|jelentes_szam=sz10|mezo=forditas_hu	forditas_hu	1Krón	1Kir	átolvasás me-474: cafolt	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H3384|entry_id=H3384|jelentes_szam=sz15|mezo=forditas_hu	forditas_hu	Ézs	Jób	átolvasás ig-343; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3384|entry_id=H3384|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	וַיֹּרִאוּ,;	וַיֹּרִאוּ;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3384|entry_id=H3384|jelentes_szam=sz15|mezo=forditas_hu	forditas_hu	Ézs 30:20	Jób 30:20	átolvasás ig-343/1; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H5324|entry_id=H5324|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	נְצַב, ;	נְצַב;	átolvasás ig-344	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8415|entry_id=H8415|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	(Albr^ZAW xvi	(Albrecht, ZAW 16	átolvasás ig-347	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8415|entry_id=H8415|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	62 Kö^ii. 2. 167 Ency. Bib.^DEEP)	62; König, Lehrgebäude II/2, 167; Encyclopaedia Biblica, DEEP szócikk)	átolvasás ig-348	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H8415|entry_id=H8415|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	מִשְׁבָּרִים,;	מִשְׁבָּרִים;	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8415|entry_id=H8415|jelentes_szam=sz7|mezo=forditas_hu	forditas_hu	Gunk^Schöpfung u.	Gunkel, Schöpfung und	átolvasás ig-350	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8415|entry_id=H8415|jelentes_szam=sz7|mezo=forditas_hu	forditas_hu	kk. OCWhitehouse^Hast. DB	kk.; O. C. Whitehouse, Hastings' Dictionary of the Bible,	átolvasás ig-351	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8415|entry_id=H8415|jelentes_szam=sz7|mezo=forditas_hu	forditas_hu	Zim^KAT3.	szócikk; Zimmern, KAT³	átolvasás ig-352	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H8415|entry_id=H8415|jelentes_szam=sz8|mezo=forditas_hu	forditas_hu	l.	l. a 2. pontot.	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H8415|entry_id=H8415|jelentes_szam=sz9|mezo=forditas_hu	forditas_hu	2. 5. örvény (si vera lectio): הָאָרֶץ תְּהוֺמוֺת	5. örvény (ha az olvasat helyes): תְּהוֺמוֺת הָאָרֶץ	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8415|entry_id=H8415|jelentes_szam=sz9|mezo=forditas_hu	forditas_hu	Ol We	Olshausen és Wellhausen olvasata:	átolvasás ig-354; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1653|entry_id=H1653|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	Ez 10:9,	Ezsd 10:9,	saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2574|entry_id=H2574|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	47:48	47:18	átolvasás ig-357	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3051|entry_id=H3051|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	יְהַב, ;	יְהַב;	átolvasás ig-358	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3563|entry_id=H3563|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	כָּס, ;	כָּס;	átolvasás ig-359	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7832|entry_id=H7832|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	שָׂחַק,;	שָׂחַק;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5518|entry_id=H5518|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	Ez	2Móz	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H4578|entry_id=H4578|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	מְעָא,, , ;	מְעָא;	átolvasás ig-361	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4676|entry_id=H4676|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	2Kir 14:23;	1Kir 14:23;	saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H5592|entry_id=H5592|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	Hab	Sof	átolvasás ig-362; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2474|entry_id=H2474|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	חַלּוֺנָי(וׅ לוֺ קָרַע	קָרַע לוֺ חַלּוֺנָי(ו)	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3629|entry_id=H3629|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	szám), ;	szám);	átolvasás ig-363	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H7857|entry_id=H7857|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	Ez	Dán	átolvasás ig-364	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H8213|entry_id=H8213|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	16:9	16:19	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1819|entry_id=H1819|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	דְּמֵי,, ;	דְּמֵי;	átolvasás ig-365	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2406|entry_id=H2406|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	חִנְטִין,, ;	חִנְטִין;	átolvasás ig-366	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2406|entry_id=H2406|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	20:21	21:21	harmadik alak került be helyette	atolvasas.tsv ig-367
 adat/forditasok.tsv	szotar=BDB|strong=H1259|entry_id=H1259|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	בְּרַד, ;	בְּרַד;	átolvasás ig-368	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H3836|entry_id=H3836|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	Jóel	Zak	átolvasás ig-370; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3088|entry_id=H3088|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	בעלרם,;	בעלרם;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3836|entry_id=H3836|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	Jóel 1:7);	Zak 1:7);	átolvasás ig-370; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2820|entry_id=H2820|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	חֲסַךְ, ;	חֲסַךְ;	átolvasás ig-371	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4417|entry_id=H4417|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	(ֿׅ	(ֿ)	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H6539|entry_id=H6539|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	újperzsa , ;	újperzsa;	átolvasás ig-374	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H8181|entry_id=H8181|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	ראֹשׁ,;	ראֹשׁ;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2254|entry_id=H2254|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	Ez 22:25;	2Móz 22:25;	saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7854|entry_id=H7854|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	שָׂטָן,;	שָׂטָן;	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H7967|entry_id=H7967|jelentes_szam=sz19|mezo=forditas_hu	forditas_hu	Neh	1Krón	átolvasás me-503: cafolt	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H0138|entry_id=H138|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	Ezsd	1Kir	átolvasás me-505: cafolt	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0183|entry_id=H183|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	רֵעֲךָ בֵּית 5Móz	בֵּית רֵעֲךָ Ámós	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2856|entry_id=H2856|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	חֲתַם, ;	חֲתַם;	átolvasás ig-378	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H5774|entry_id=H5774|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	5Móz	Ez	átolvasás ig-379; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H5774|entry_id=H5774|jelentes_szam=sz18|mezo=forditas_hu	forditas_hu	1Sám	Ézs	átolvasás ig-380; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H3489|entry_id=H3489|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	Jób	Bír	átolvasás me-510: cafolt	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3489|entry_id=H3489|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	Jób	Bír	átolvasás me-510/1: cafolt	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4775|entry_id=H4775|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	ugyanaz,;	ugyanaz;	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H5699|entry_id=H5699|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	עֲגַלְתָּא, ;	עֲגַלְתָּא;	átolvasás ig-383	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H3518|entry_id=H3518|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	Péld	2Sám	átolvasás ig-384; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H8559|entry_id=H8559|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	2Krón	1Krón	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3518|entry_id=H3518|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	Péld 21:18;	2Sám 21:18;	átolvasás ig-384; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1832|entry_id=H1832|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	דִּמְעָא, ;	דִּמְעָא;	átolvasás ig-386	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H1438|entry_id=H1438|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	Zsolt	5Móz	harmadik alak került be helyette	atolvasas.tsv me-517
+adat/forditasok.tsv	szotar=BDB|strong=H1438|entry_id=H1438|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	Zsolt 7:5;	5Móz 7:5;	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv me-517/1
+adat/forditasok.tsv	szotar=BDB|strong=H1932|entry_id=H1932|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	הוּא,;	הוּא;	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2094|entry_id=H2094|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	זְהַר, ;	זְהַר;	átolvasás ig-389	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2094|entry_id=H2094|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	מִמֶּנִּי,	מִפֶּנִּי,	átolvasás ig-016; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2094|entry_id=H2094|jelentes_szam=sz8|mezo=forditas_hu	forditas_hu	Préd	Dán	átolvasás ig-390	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3584|entry_id=H3584|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	(בָּהּׅ יְכַ֫חֶשּׁ	יְכַ֫חֶשּׁ (בָּהּ)	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H5347|entry_id=H5347|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	זָבָר-val),	זָבָד-val),	harmadik alak került be helyette	atolvasas.tsv ig-391
+adat/forditasok.tsv	szotar=BDB|strong=H5619|entry_id=H5619|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	Ez	2Móz	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7418|entry_id=H7418|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	בַּעֲלַתבְּֿאֵר	בַּעֲלַת בְּאֵר	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H8138|entry_id=H8138|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	שנת,;	שנת;	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8138|entry_id=H8138|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	שְׁנַא,, , ;	שְׁנַא;	átolvasás ig-393	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8138|entry_id=H8138|jelentes_szam=sz8|mezo=forditas_hu	forditas_hu	is, ;	is;	átolvasás ig-394	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8259|entry_id=H8259|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	שְׁקִיפָא, ;,	שְׁקִיפָא;,	átolvasás ig-395	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8259|entry_id=H8259|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	1Krón	4Móz	átolvasás ig-396; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H4686|entry_id=H4686|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	1Sám	2Sám	átolvasás ig-397; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H5768|entry_id=H5768|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	2Kir	Zsolt	átolvasás ig-398; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4686|entry_id=H4686|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	1Sám 22:1;	2Sám 22:1;	átolvasás ig-397/1; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5768|entry_id=H5768|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	2Kir 8:2	Zsolt 8:2	átolvasás ig-398; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6184|entry_id=H6184|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	עָרִיצִ(יםׅ	עָרִיצִ(ים)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7878|entry_id=H7878|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	שִׁיר,;	שִׁיר;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H8304|entry_id=H8304|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	שְׂרָיָה(וּׅ	שְׂרָיָה(וּ)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0819|entry_id=H819|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	32:23;	33:23;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2206|entry_id=H2206|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	זקנ(ךׅ פאת	פאת זקנ(ך)	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H4634|entry_id=H4634|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	4Móz	1Sám	átolvasás ig-403	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2986|entry_id=H2986|jelentes_szam=sz7|mezo=forditas_hu	forditas_hu	יוּבַל(ֿׅ	יוּבַל(ֿ)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4726|entry_id=H4726|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	Ez	Zak	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5197|entry_id=H5197|jelentes_szam=sz7|mezo=forditas_hu	forditas_hu	2Móz	Ez	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H6679|entry_id=H6679|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	Hós	Józs	átolvasás ig-405; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H7872|entry_id=H7872|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	סִיד	סִיר	átolvasás ig-070	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7084|entry_id=H7084|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	2Krón	1Krón	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7872|entry_id=H7872|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	סִיד mész,	סִיר mész,	átolvasás ig-070 (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0288|entry_id=H288|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	חמלך,;	חמלך;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1061|entry_id=H1061|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	Neh 3:12;	Náh 3:12;	saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2821|entry_id=H2821|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	חֲשַׁךְ, ;	חֲשַׁךְ;	átolvasás ig-408	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3607|entry_id=H3607|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	כְּלָא, ;	כְּלָא;	átolvasás ig-409	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4475|entry_id=H4475|jelentes_szam=sz7|mezo=forditas_hu	forditas_hu	מְשֶׁלֶמְיָה(וּׅ	מְשֶׁלֶמְיָה(וּ)	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H5753|entry_id=H5753|jelentes_szam=sz9|mezo=forditas_hu	forditas_hu	עוה,;	עוה;	átolvasás ig-411	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H6238|entry_id=H6238|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	עֲתַר, ;	עֲתַר;	átolvasás ig-412	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0535|entry_id=H535|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	שׁדד,;	שׁדד;	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1423|entry_id=H1423|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	גַּדְיָא, ;	גַּדְיָא;	átolvasás ig-414	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1758|entry_id=H1758|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	ua., ;	ua.;	átolvasás ig-415	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3733|entry_id=H3733|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	בְּכַרהַֿגָּמָל	בְּכַר הַגָּמָל	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5377|entry_id=H5377|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	1:7 [BDB: Abd 3:7]; אַליַֿשִּׁאֲךָ	1:7; אַל־יַשִּׁאֲךָ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H5848|entry_id=H5848|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	עֲטַף, ;	עֲטַף;	átolvasás ig-416	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H6218|entry_id=H6218|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	2Kir	3Móz	átolvasás ig-417; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6218|entry_id=H6218|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	2Kir 25:8-ban).	3Móz 25:8-ban).	átolvasás ig-417/1; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2174|entry_id=H2174|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	2Krón	1Krón	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3566|entry_id=H3566|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	רִין כִּכְּ	כִּכְּ דִין	átolvasás ig-021	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H7420|entry_id=H7420|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	רוּמְחָא, ;	רוּמְחָא;	átolvasás ig-418	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0461|entry_id=H461|jelentes_szam=sz9|mezo=forditas_hu	forditas_hu	Ez 8:16;	Ezsd 8:16;	saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H0479|entry_id=H479|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	6:8b [BDB: Ezsd 16:8b];	6:8b;	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2000|entry_id=H2000|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	בְּכָלצָֿרָה	בְּכָל צָרָה	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3476|entry_id=H3476|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	בישׁר(וׅ	בישׁר(ו)	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H4803|entry_id=H4803|jelentes_szam=sz7|mezo=forditas_hu	forditas_hu	9:20	9:2	átolvasás ig-420	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H6895|entry_id=H6895|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	3Móz	4Móz	átolvasás ig-421; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7058|entry_id=H7058|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	חִטִּם,;	חִטִּם;	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H7386|entry_id=H7386|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	Zsolt	2Kir	átolvasás me-555: cafolt	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7602|entry_id=H7602|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	שׁוּף,;	שׁוּף;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7602|entry_id=H7602|jelentes_szam=sz7|mezo=forditas_hu	forditas_hu	לְַעֲֿפַראֶֿרֶץ-t,	לְַעֲֿפַר־אֶרֶץ-t,	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1459|entry_id=H1459|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	בְּגוֺ,;	בְּגוֺ;	átolvasás ig-424	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H1504|entry_id=H1504|jelentes_szam=sz10|mezo=forditas_hu	forditas_hu	JSir	1Kir	átolvasás ig-425	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H4490|entry_id=H4490|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	Dán	1Sám	átolvasás me-557: cafolt	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H4829|entry_id=H4829|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	Ézs	Ez	harmadik alak került be helyette	atolvasas.tsv me-558
+adat/forditasok.tsv	szotar=BDB|strong=H1504|entry_id=H1504|jelentes_szam=sz10|mezo=forditas_hu	forditas_hu	JSir	1Kir	harmadik alak került be helyette	atolvasas.tsv ig-425
+adat/forditasok.tsv	szotar=BDB|strong=H4490|entry_id=H4490|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	Dán	1Sám	átolvasás me-557/1: cafolt	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4829|entry_id=H4829|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	Ézs 34:14;	Ez 34:14;	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv me-558/1
+adat/forditasok.tsv	szotar=BDB|strong=H8203|entry_id=H8203|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	שְׁפַטְיָה(וּׅ	שְׁפַטְיָה(וּ)	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1677|entry_id=H1677|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	דּוּבָּא, ;	דּוּבָּא;	átolvasás ig-430	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1928|entry_id=H1928|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	הֲדַרְעֶ֫זֶר	הֲדַדְעֶ֫זֶר	a vak mintában rontott	vak minta
 adat/forditasok.tsv	szotar=BDB|strong=H1928|entry_id=H1928|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	הֲדַרְעָ֑זֶר	הֲדַדְעָ֑זֶר	a vak mintában rontott	vak minta
-adat/forditasok.tsv	szotar=BDB|strong=H1988|entry_id=H1988|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	Bír	1Sám	átolvasás ig-431; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1988|entry_id=H1988|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	Bír 14:15	1Sám 14:15	átolvasás ig-431/1; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1994|entry_id=H1994|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	זֶה,, ;	זֶה;	átolvasás ig-432	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H5532|entry_id=H5532|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	4Móz	Jób	harmadik alak került be helyette	atolvasas.tsv ig-438
+adat/forditasok.tsv	szotar=BDB|strong=H2645|entry_id=H2645|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	(אָבֵלׅ	(אָבֵל)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3940|entry_id=H3940|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	לַמִּיד Jób	לַפִּיד Zak	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5399|entry_id=H5399|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	הַיּוֺם לְרוּחַ 1Móz	לְרוּחַ הַיּוֺם Jób	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5532|entry_id=H5532|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	4Móz 22:20;	Jób 22:20;	harmadik alak került be helyette (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv ig-438
+adat/forditasok.tsv	szotar=BDB|strong=H5549|entry_id=H5549|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	שׁיר,;	שׁיר;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7131|entry_id=H7131|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	אֶלדָּֿוִד 1Sám	אֶל־דָּוִד 4Móz	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2292|entry_id=H2292|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	חגי,;	חגי;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2336|entry_id=H2336|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	מְעָרוֺת,;	מְעָרוֺת;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3365|entry_id=H3365|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	תִּיקַר(נָֿאׅ	תִּיקַר(נָֿא)	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H5181|entry_id=H5181|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	נְחֵת, ;	נְחֵת;	átolvasás ig-444	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H5998|entry_id=H5998|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	עֲמַל, ;	עֲמַל;	átolvasás ig-445	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6307|entry_id=H6307|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	מַּדַּןאֲֿרָם	פַּדַּן אֲרָם	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6631|entry_id=H6631|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	וְכָלצֶֿאֱצָאֶ֑יהָ תֵּבל	תֵּבל וְכָל צֶאֱצָאֶ֑יהָ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H6693|entry_id=H6693|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	עִיק, ;	עִיק;	átolvasás ig-446	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H7752|entry_id=H7752|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	שׁוֺטֶא, ;	שׁוֺטֶא;	átolvasás ig-447	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1663|entry_id=H1663|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1Sám	2Sám	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2048|entry_id=H2048|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	(בִּיׅ הֵ֫תֶל	הֵ֫תֶל (בִּי)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2720|entry_id=H2720|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	הַנְשַׁמּוֺת,;	הַנְשַׁמּוֺת;	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H4635|entry_id=H4635|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	עוּרְלְתָא, ;	עוּרְלְתָא;	átolvasás ig-449	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H6340|entry_id=H6340|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	Eszt	Jóel	harmadik alak került be helyette	atolvasas.tsv ig-450
+adat/forditasok.tsv	szotar=BDB|strong=H7649|entry_id=H7649|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	megelégelte a bajt	bajjal telve	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H8018|entry_id=H8018|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	שֶׁלֶמְיָה(וּׅ	שֶׁלֶמְיָה(וּ)	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8362|entry_id=H8362|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	שְׁתַל, ;	שְׁתַל;	átolvasás ig-455	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1909|entry_id=H1909|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	הֲדַרְעֶזֶר	הֲדַדְעֶזֶר	a vak mintában rontott	vak minta
 adat/forditasok.tsv	szotar=BDB|strong=H3564|entry_id=H3564|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	ua., ;	ua.;	átolvasás ig-457	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H6622|entry_id=H6622|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	40:41	40:21	átolvasás ig-460	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7597|entry_id=H7597|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	Ez	Ezsd	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H8539|entry_id=H8539|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	2Móz	Préd	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H0865|entry_id=H865|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	(תּמֹלׅ	(תּמֹל)	átolvasás ig-461	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H0948|entry_id=H948|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	בּוּץ, ;	בּוּץ;	átolvasás ig-462	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1760|entry_id=H1760|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	דְּחִי,, ;	דְּחִי;	átolvasás ig-463	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2135|entry_id=H2135|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	דְּכָא, , ;	דְּכָא;	átolvasás ig-464	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2851|entry_id=H2851|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	26:26;	26:16;	harmadik alak került be helyette	atolvasas.tsv ig-465
-adat/forditasok.tsv	szotar=BDB|strong=H0830|entry_id=H830|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	Jób	1Sám	átolvasás me-578: cafolt	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4521|entry_id=H4521|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	מְנָתוֺ(הּֿׅ	מְנָתוֺ(הּֿ)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0830|entry_id=H830|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	Jób	1Sám	átolvasás me-578/1: cafolt	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1239|entry_id=H1239|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	בְּקַר, ;	בְּקַר;	átolvasás ig-470	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1446|entry_id=H1446|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	גָּדַשׁ,	גָּרַשׁ,	átolvasás ig-471	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1517|entry_id=H1517|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	גִּידָא, ;	גִּידָא;	átolvasás ig-473	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1614|entry_id=H1614|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	כבריתא,, , ;	כבריתא;	átolvasás ig-474	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2779|entry_id=H2779|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	(ןׅ	(ן)	átolvasás ig-475	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H4828|entry_id=H4828|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	מֵרָעָה-t (יָסֻר)	(יָסֻר) מֵרָעָה-t	a vak mintában rontott	vak minta
+adat/forditasok.tsv	szotar=BDB|strong=H1309|entry_id=H1309|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1Kir	2Kir	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1405|entry_id=H1405|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	גְּבָא, ;	גְּבָא;	átolvasás ig-477	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1641|entry_id=H1641|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	גְּרַר, ;	גְּרַר;	átolvasás ig-478	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1918|entry_id=H1918|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	אָסָה, ;	אָסָה;	átolvasás ig-479	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7092|entry_id=H7092|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	15:80);	15:8);	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7645|entry_id=H7645|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	שְׁבַנְיָה(וּׅ	שְׁבַנְיָה(וּ)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H8289|entry_id=H8289|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	גִּלְעָד,;	גִּלְעָד;	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2651|entry_id=H2651|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	חָפְנִי,, ;	חָפְנִי;	átolvasás ig-483	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H4800|entry_id=H4800|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	רִיחְיָא, ;	רִיחְיָא;	átolvasás ig-484	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H4997|entry_id=H4997|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	נוֺדָא);	נוֺרָא);	átolvasás ig-039; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H5123|entry_id=H5123|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	נוּם, ;	נוּם;	átolvasás ig-485	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0171|entry_id=H171|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	אהלבעל,;	אהלבעל;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0485|entry_id=H485|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	אֲלֻמִּים,;	אֲלֻמִּים;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1297|entry_id=H1297|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	helyett,;	helyett;	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1584|entry_id=H1584|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	גְּמַר, ;	גְּמַר;	átolvasás ig-490	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1802|entry_id=H1802|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	דְּלָא, ;	דְּלָא;	átolvasás ig-491	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2994|entry_id=H2994|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	יְבָמָה,;	יְבָמָה;	átolvasás ig-492	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3913|entry_id=H3913|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	מַחֲרֶשֶׁת,;	מַחֲרֶשֶׁת;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5871|entry_id=H5871|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1Krón	Józs	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6082|entry_id=H6082|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	(צְבִיׅ	(צְבִי)	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H6998|entry_id=H6998|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	קְטֹרֶת,;	קְטֹרֶת;	átolvasás ig-495	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8105|entry_id=H8105|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	is), ;	is);	átolvasás ig-498	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H5456|entry_id=H5456|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	44:46)	44:16)	átolvasás ig-499	atolvasas.tsv
@@ -450,16 +707,22 @@ adat/forditasok.tsv	szotar=BDB|strong=H5456|entry_id=H5456|jelentes_szam=sz2|mez
 adat/forditasok.tsv	szotar=BDB|strong=H8324|entry_id=H8324|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	תֿור(ןׅ	תֿור(ן)	átolvasás ig-501	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8324|entry_id=H8324|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	תּוֺרָא, ;	תּוֺרָא;	átolvasás ig-502	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H0581|entry_id=H581|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	nőnemű , ;	nőnemű;	átolvasás ig-503	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0581|entry_id=H581|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	הינון,;	הינון;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1012|entry_id=H1012|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	וְאֶתהַֿיַּרְדֵּן	וְאֶת הַיַּרְדֵּן	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1046|entry_id=H1046|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1Krón	Neh	a vak mintában rontott	vak minta
 adat/forditasok.tsv	szotar=BDB|strong=H1069|entry_id=H1069|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	בַּכֵּר, ;	בַּכֵּר;	átolvasás ig-506	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1430|entry_id=H1430|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	גֶּדֶשׁ	גֶּרֶשׁ	átolvasás ig-507; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1474|entry_id=H1474|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	árnyalat, , ;	árnyalat;	átolvasás ig-508	atolvasas.tsv
-adat/forditasok.tsv	szotar=BDB|strong=H4920|entry_id=H4920|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	מְשֶׁלֶיָ֫ה(וּׅ	מְשֶׁלֶיָ֫ה(וּ)	átolvasás ig-509	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2597|entry_id=H2597|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	6:17 [BDB: Ezsd 16:17].	6:17.	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2973|entry_id=H2973|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	אֶלהַֿבַּדִּים חֶדֶב	אֶל־הַבַּדִּים חֶרֶב	harmadik alak került be helyette	atolvasas.tsv me-018
 adat/forditasok.tsv	szotar=BDB|strong=H3655|entry_id=H3655|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	כְּנָא, ;	כְּנָא;	átolvasás ig-512	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5920|entry_id=H5920|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	עָלָו,;	עָלָו;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5920|entry_id=H5920|jelentes_szam=sz23|mezo=forditas_hu	forditas_hu	מלך,;	מלך;	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H5920|entry_id=H5920|jelentes_szam=sz65|mezo=forditas_hu	forditas_hu	הַבְּאֵד מִּי	הַבְּאֵר פִּי	harmadik alak került be helyette	atolvasas.tsv me-048
 adat/forditasok.tsv	szotar=BDB|strong=H6778|entry_id=H6778|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	עַמְרָא, ;	עַמְרָא;	átolvasás ig-516	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H8089|entry_id=H8089|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	׳וְשׁ בְּכָלהַֿמְּדִינוֺת הוֺלֵךְ	וְשׁ׳ הוֺלֵךְ בְּכָל הַמְּדִינוֺת	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H8114|entry_id=H8114|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	שְׁמַרְיָ֫ה(וּׅ	שְׁמַרְיָ֫ה(וּ)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H8275|entry_id=H8275|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1Krón	Eszt	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H0101|entry_id=H101|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	אַגָּנָא, ;	אַגָּנָא;	átolvasás ig-518	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1798|entry_id=H1798|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	רִין	דִין	harmadik alak került be helyette	atolvasas.tsv ig-014
 adat/forditasok.tsv	szotar=BDB|strong=H2111|entry_id=H2111|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	ua., ;	ua.;	átolvasás ig-519	atolvasas.tsv
@@ -470,54 +733,129 @@ adat/forditasok.tsv	szotar=BDB|strong=H3646|entry_id=H3646|jelentes_szam=sz2|mez
 adat/forditasok.tsv	szotar=BDB|strong=H3698|entry_id=H3698|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	ᵑ7, ;	ᵑ7;	átolvasás ig-526	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3758|entry_id=H3758|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	(ו־ָןׅ	(ו־ָן)	átolvasás ig-527	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H4355|entry_id=H4355|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	מְכַךְ, ;	מְכַךְ;	átolvasás ig-528	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4839|entry_id=H4839|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	שְׁפוֺךְ וְאֶתהַֿמָּרָק	וְאֶת הַמָּרָק שְׁפוֺךְ	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H5122|entry_id=H5122|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	נְוָלִר	נְוָלִד	harmadik alak került be helyette	atolvasas.tsv ig-041
 adat/forditasok.tsv	szotar=BDB|strong=H6244|entry_id=H6244|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	נַפְשִׁי,;	נַפְשִׁי;	átolvasás ig-530	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H6658|entry_id=H6658|jelentes_szam=sz7|mezo=forditas_hu	forditas_hu	צְדֵיק, ;	צְדֵיק;	átolvasás ig-532	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H6687|entry_id=H6687|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	טוּף, ;	טוּף;	átolvasás ig-533	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H6991|entry_id=H6991|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	קְטַל, ;	קְטַל;	átolvasás ig-534	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H7042|entry_id=H7042|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	קָלִי(אׅ	קָלִי(א)	átolvasás ig-535	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7589|entry_id=H7589|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	בְּנ ׳בְּכָלשָֽֿׁאטְךָ	בְּכָל שָֽׁאטְךָ בְּנ׳	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H0640|entry_id=H640|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	(חגרׅ	(חגר)	átolvasás ig-536	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H0825|entry_id=H825|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	אָשַׁף, ;	אָשַׁף;	átolvasás ig-537	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1303|entry_id=H1303|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	וְאֶתקֿוֺצֵי	וְאֶת קוֺצֵי	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1484|entry_id=H1484|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	2:14)	2:13)	a vak mintában rontott	vak minta
 adat/forditasok.tsv	szotar=BDB|strong=H1572|entry_id=H1572|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	גְּמָא,, ;	גְּמָא;	átolvasás ig-539	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1659|entry_id=H1659|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	Pa`el, ;	Pa`el;	átolvasás ig-540	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1887|entry_id=H1887|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	ott), ;	ott);	átolvasás ig-542	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2210|entry_id=H2210|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	זְקַף, ;	זְקַף;	átolvasás ig-543	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2415|entry_id=H2415|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	(נֵצֶרׅ;	(נֵצֶר);	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2614|entry_id=H2614|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	חֲנַק, ;	חֲנַק;	átolvasás ig-545	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3203|entry_id=H3203|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	יְכָנְיָח(וּׅ	יְכָנְיָח(וּ)	átolvasás ig-546	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3356|entry_id=H3356|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	(5Móz	(1Krón	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3460|entry_id=H3460|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	יִשְׁמַעְיָ֫ה(וּׅ	יִשְׁמַעְיָ֫ה(וּ)	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3521|entry_id=H3521|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	ua., , ;	ua.;	átolvasás ig-548	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H4955|entry_id=H4955|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	(fűszerek) égetései;	égetések (fűszereké;	átolvasás ig-549	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4990|entry_id=H4990|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	מַתִּתְיָה(וּׅ	מַתִּתְיָה(וּ)	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H5427|entry_id=H5427|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	נִתְרָא, ;	נִתְרָא;	átolvasás ig-551	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5581|entry_id=H5581|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	ססמ(יׅ	ססמ(י)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5698|entry_id=H5698|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	לֵאָה,;	לֵאָה;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7502|entry_id=H7502|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	a heverő déli oldala	egyes szám, a heverőről	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7689|entry_id=H7689|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	שַׂגִּיאכֹֿח 37:24.	שַׂגִּיא־כֹח 37:23.	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8174|entry_id=H8174|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	תַּרְעָא, ;	תַּרְעָא;	átolvasás ig-555	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8281|entry_id=H8281|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	שְׁרָא, ;	שְׁרָא;	átolvasás ig-556	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H8296|entry_id=H8296|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	שְׂרָיָה(וּׅ	שְׂרָיָה(וּ)	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8312|entry_id=H8312|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	(׳שׂ), , ;	(׳שׂ);	átolvasás ig-558	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0828|entry_id=H828|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	רַבסָֿרִיסִים,	רַב סָרִיסִים,	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3346|entry_id=H3346|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	[יְקֵדָה]	[יְקֵרָה]	átolvasás ig-018	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3604|entry_id=H3604|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	רִין כִּכְּ	כִּכְּ דִין	átolvasás ig-022	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H4260|entry_id=H4260|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	((פניוׅ	((פניו)	átolvasás ig-561	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1257|entry_id=H1257|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	(ברברי	(בדברי	átolvasás ig-010	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6270|entry_id=H6270|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	עֲתַלְיָ֫ה(וּׅ,	עֲתַלְיָ֫ה(וּ),	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0282|entry_id=H282|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	הוֺד,;	הוֺד;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3163|entry_id=H3163|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	יְחִזְקִיָּה(וּׅ	יְחִזְקִיָּה(וּ)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3457|entry_id=H3457|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	יִשְׁמַעְיָה(וּׅ	יִשְׁמַעְיָה(וּ)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H8308|entry_id=H8308|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	שׂרג,;	שׂרג;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1211|entry_id=H1211|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	(׳וְאֶתהַֿבּ וְאֵתהַֿשּׁוּמִים וְאֶתהֶֿחָצִיר	(׳וְאֶת הַבּ וְאֵת הַשּׁוּמִים וְאֶת הֶחָצִיר	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1475|entry_id=H1475|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	גּוּמְצָא, ;	גּוּמְצָא;	átolvasás ig-568	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H4197|entry_id=H4197|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	מִזְנָא,; ;	מִזְנָא;	átolvasás ig-569	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H4197|entry_id=H4197|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	(Frä^l.c.,	(Frä^l.c.),	átolvasás ig-570	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H4934|entry_id=H4934|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	שׁוּעָל,;	שׁוּעָל;	átolvasás ig-571	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3963|entry_id=H3963|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	וְל ׳חֹמֶרשְֿׂעֹרִים	חֹמֶר שְׂעֹרִים וְל׳	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H5084|entry_id=H5084|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	אֶלנְֿדָנָהּ׃ חַדְבּוֺ	אֶל־נְדָנָהּ׃ חַרְבּוֺ	harmadik alak került be helyette	atolvasas.tsv me-040
+adat/forditasok.tsv	szotar=BDB|strong=H5723|entry_id=H5723|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	עִדּוֺ(אׅ	עִדּוֺ(א)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5723|entry_id=H5723|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	עֲדָיָה(וׅ	עֲדָיָה(ו)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6626|entry_id=H6626|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	kenyér	kenyérről:	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6626|entry_id=H6626|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	מָּתוֺת esetén	פָּתוֺת	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H5724|entry_id=H5724|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	עדל	ערל	átolvasás ig-049	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2085|entry_id=H2085|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	זג,;	זג;	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H0766|entry_id=H766|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	ארנים)	אדנים)	átolvasás ig-008	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H1676|entry_id=H1676|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	דַּיְתָא, ;	דַּיְתָא;	átolvasás ig-575	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2937|entry_id=H2937|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	טְעָא, ;	טְעָא;	átolvasás ig-576	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3583|entry_id=H3583|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	ua,;	ua;	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3583|entry_id=H3583|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	כְּחַל, ;	כְּחַל;	átolvasás ig-578	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2936|entry_id=H2936|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	טַנֵּף, ;	טַנֵּף;	átolvasás ig-579	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H6681|entry_id=H6681|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	צְוַח, ;	צְוַח;	átolvasás ig-580	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H7889|entry_id=H7889|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	is , ;	is;	átolvasás ig-581	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6904|entry_id=H6904|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	קָֽטָבְךָ,;	קָֽטָבְךָ;	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8238|entry_id=H8238|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	ua.,;	ua.;	átolvasás ig-584	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4204|entry_id=H4204|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	מַכְמֹר,;	מַכְמֹר;	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H4359|entry_id=H4359|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	כַּלְּתָא, ;	כַּלְּתָא;	átolvasás ig-586	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5783|entry_id=H5783|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	עָרָה,;	עָרָה;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0541|entry_id=H541|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	עזר,;	עזר;	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3822|entry_id=H3822|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	gyöke,;	gyöke;	átolvasás ig-590	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H0688|entry_id=H688|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	קדמ(הוׅ	קדמ(הו)	átolvasás ig-591	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0220|entry_id=H220|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	(כלבֿהמה)	(כל בהמה)	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H6434|entry_id=H6434|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	הַמּ ׳שַׁעַד	הַפּ ׳שַׁעַר	harmadik alak került be helyette	atolvasas.tsv ig-593
 adat/forditasok.tsv	szotar=BDB|strong=H5266|entry_id=H5266|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	סְלֵיק, ;	סְלֵיק;	átolvasás ig-594	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H7559|entry_id=H7559|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	רְשַׁם, ;	רְשַׁם;	átolvasás ig-595	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H2926|entry_id=H2926|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	טְלַם, ;	טְלַם;	átolvasás ig-596	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H5395|entry_id=H5395|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	נְשִׁימָה,;	נְשִׁימָה;	átolvasás ig-597	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H7450|entry_id=H7450|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	רְסַס, ;	רְסַס;	átolvasás ig-598	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1299|entry_id=H1299|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	בָּרָק,;	בָּרָק;	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H8120|entry_id=H8120|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	שִׁמֵּשׁ,;	שִׁמֵּשׁ;	saját igazolás nélkül	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H8623|entry_id=H8623|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	תַּקִּיף, ;	תַּקִּיף;	átolvasás ig-601	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H3942|entry_id=H3942|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	הַדְּבִיד	הַדְּבִיר	átolvasás ig-028	atolvasas.tsv
 adat/forditasok.tsv	szotar=BDB|strong=H5134|entry_id=H5134|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	Lane^2864, ;	Lane^2864;	átolvasás ig-602	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4984|entry_id=H4984|jelentes_szam=sz7|mezo=forditas_hu	forditas_hu	(אֶלֿׅ	(אֶלֿ)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1248|entry_id=H1248|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	(מוֺסָרוֺׅ	(מוֺסָרוֺ)	saját igazolás nélkül	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0386|entry_id=H386|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	arab	arab […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H0549|entry_id=H549|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	arab	arab […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1350|entry_id=H1350|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	szír	szír […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1414|entry_id=H1414|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	szír	szír […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1566|entry_id=H1566|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	az arab	az arab […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H1566|entry_id=H1566|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	(vö. arab	(vö. arab […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2063|entry_id=H2063|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	(Az arab	(Az arab […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2498|entry_id=H2498|jelentes_szam=sz8|mezo=forditas_hu	forditas_hu	arab	arab […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2631|entry_id=H2631|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	(szír	(szír […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2664|entry_id=H2664|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	palesztinai, szír	palesztinai, szír […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2767|entry_id=H2767|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	arab	arab […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H2819|entry_id=H2819|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	(szír	(szír […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3100|entry_id=H3100|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	arab	arab […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H3384|entry_id=H3384|jelentes_szam=sz8|mezo=forditas_hu	forditas_hu	mai arab	mai arab […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4080|entry_id=H4080|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	arab	arab […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4478|entry_id=H4478|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	(etióp	(etióp […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4503|entry_id=H4503|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	arabhoz	arabhoz […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4854|entry_id=H4854|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	észak-arab	észak-arab […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5401|entry_id=H5401|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	arab	arab […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5471|entry_id=H5471|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	arab	arab […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5592|entry_id=H5592|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	arab	arab […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5651|entry_id=H5651|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	arab	arab […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H5953|entry_id=H5953|jelentes_szam=sz7|mezo=forditas_hu	forditas_hu	arab	arab […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6016|entry_id=H6016|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	(szír	(szír […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6031|entry_id=H6031|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	elnyom; szír	elnyom; szír […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6137|entry_id=H6137|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	arabban	arabban […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6151|entry_id=H6151|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	szír	szír […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6192|entry_id=H6192|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	(szír	(szír […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6466|entry_id=H6466|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	szíriai	szíriai […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6504|entry_id=H6504|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	szír	szír […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H6573|entry_id=H6573|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	arab	arab […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7001|entry_id=H7001|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	(szír	(szír […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7001|entry_id=H7001|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	(szintén szír	(szintén szír […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7139|entry_id=H7139|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	(arab	(arab […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7283|entry_id=H7283|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	szír	szír […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7284|entry_id=H7284|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	szír	szír […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7999|entry_id=H7999|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	√, arab	√, arab […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H8314|entry_id=H8314|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	arab	arab […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H8400|entry_id=H8400|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	arab	arab […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H9003|entry_id=H9003|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	(Az arabban	(Az arabban […]	jel kivétel (a magyar oldal): 2. csoport: a Sefaria folyamatos szöveget ír	jel_igen_eset.tsv

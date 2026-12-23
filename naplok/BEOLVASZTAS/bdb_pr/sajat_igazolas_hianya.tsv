@@ -1,209 +1,33 @@
 # Cserék, amelyeknek a saját tanúja nem fed le minden új elemet (F241-KI23.9).
 naplo_azon	nyelv	strong	szakasz	osztaly	ok	regi	uj	hiany	idezet
-bdb_pr-00070 (korábbi: bdb_pr-00070)	angol	H0040	4	hivatkozas	hivatkozas	Psalm Gen	Psa	elemet törlő vagy átrendező csere (szó): idézet nem igazolja	van
-bdb_pr-00081 (korábbi: bdb_pr-00081)	angol	H0047	4	egyeb	azonositatlan:egyeb	angels Psalm	angels 	elemet törlő vagy átrendező csere (szó): idézet nem igazolja	van
-bdb_pr-00746 (korábbi: bdb_pr-00746)	angol	H0319	3	hivatkozas	hivatkozas	Psalm Eccl	Psa	elemet törlő vagy átrendező csere (szó): idézet nem igazolja	van
-bdb_pr-01264 (korábbi: bdb_pr-01266)	angol	H0430	6	hivatkozas	hivatkozas	Psalm Job	Psa	elemet törlő vagy átrendező csere (szó): idézet nem igazolja	van
-bdb_pr-01314 (korábbi: bdb_pr-01316)	angol	H0457	4	hivatkozas	hivatkozas	1Chron	Psa	elemet törlő vagy átrendező csere (szám): idézet nem igazolja	van
-bdb_pr-02038 (korábbi: bdb_pr-02043)	angol	H0689	3	egyeb	azonositatlan:egyeb	Amos Deut	Amos 	a sornak nincs saját tanúja	nincs
-bdb_pr-03004 (korábbi: bdb_pr-03012)	angol	H0974	7	hivatkozas	hivatkozas	Psalm Zech	Psa	elemet törlő vagy átrendező csere (szó): idézet nem igazolja	van
-bdb_pr-03007 (korábbi: bdb_pr-03015)	angol	H0974	8	hivatkozas	hivatkozas	Psalm Jer	Psa	elemet törlő vagy átrendező csere (szó): idézet nem igazolja	van
-bdb_pr-03031 (korábbi: bdb_pr-03039)	angol	H0982	11	hivatkozas	hivatkozas	Psalm Amos	Psa	elemet törlő vagy átrendező csere (szó): idézet nem igazolja	van
-bdb_pr-04343 (korábbi: bdb_pr-04353)	angol	H1310	3	egyeb	azonositatlan:hivatkozas_vagy_irasjel	Joel 1Sam	Joel 	a sornak nincs saját tanúja	nincs
-bdb_pr-05886 (korábbi: bdb_pr-05907)	angol	H1740	4	egyeb	azonositatlan:egyeb	40:38, Songs	40:38, 	elemet törlő vagy átrendező csere (szó): idézet nem igazolja	van
-bdb_pr-08305 (korábbi: bdb_pr-08332)	angol	H2063	19	kotojel	maqqef	לְבֶןקִֿישׁ	מַה־זֶּה	a sor tanúinál nem áll az új héber szó: זה, מה	van
-bdb_pr-08306 (korábbi: bdb_pr-08333)	angol	H2063	19	kotojel	maqqef	מַהזֶּֿה; עַלמַֿהאזֶּה	לְבֶן־קִישׁ; עַל־מַה־זֶּה	a sor tanúinál nem áll az új héber szó: זה, לבנ, מה, על, קיש	van
-bdb_pr-10431 (korábbi: bdb_pr-10461)	angol	H2505	17	egyeb	azonositatlan:hivatkozas_vagy_irasjel	Joel 1Chr	Joel 	a sornak nincs saját tanúja	nincs
-bdb_pr-10798 (korábbi: bdb_pr-10828)	angol	H2595	7	hivatkozas	hivatkozas	Psalm 2Sam	Psa	elemet törlő vagy átrendező csere (szó): idézet nem igazolja	van
-bdb_pr-10902 (korábbi: bdb_pr-10932)	angol	H2617	23	hivatkozas	hivatkozas	Psalm Isa	Psa	elemet törlő vagy átrendező csere (szó): idézet nem igazolja	van
-bdb_pr-11110 (korábbi: bdb_pr-11141)	angol	H2658	3	mem_pe	pe_mem	יַחְמְּרוּ Job	יַחְפְּרוּ 	a sornak nincs saját tanúja	nincs
-bdb_pr-11484 (korábbi: bdb_pr-11516)	angol	H2742	5	szorend	heber_sorrend	הֶחָרוּץ עֵמֶק Joel Dan	עֵמֶק הֶחָרוּץ Joel 	elemet törlő vagy átrendező csere (szó): idézet nem igazolja	van
-bdb_pr-12049 (korábbi: bdb_pr-12083)	angol	H2898	14	egyeb	azonositatlan:egyeb	saints Psalm	saints 	elemet törlő vagy átrendező csere (szó): idézet nem igazolja	van
-bdb_pr-12878 (korábbi: bdb_pr-12912)	angol	H3063	11	hivatkozas	hivatkozas_kezi	4:30;	4:20;	a sor tanúinál nem áll az új szám: 4:20	van
-bdb_pr-12918 (korábbi: bdb_pr-12952)	angol	H3092	12	szorend	heber_sorrend	יְהוֺשָׁפָט עֵמֶק Joel 1Chr	עֵמֶק יְהוֺשָׁפָט Joel 	a sornak nincs saját tanúja	nincs
-bdb_pr-14026 (korábbi: bdb_pr-14061)	angol	H3336	5	hivatkozas	hivatkozas	Psalm Hab	Psa	elemet törlő vagy átrendező csere (szó): idézet nem igazolja	van
-bdb_pr-14609 (korábbi: bdb_pr-14649)	angol	H3467	11	egyeb	azonositatlan:egyeb	not Psalm	not 	elemet törlő vagy átrendező csere (szó): idézet nem igazolja	van
-bdb_pr-14733 (korábbi: bdb_pr-14773)	angol	H3491	5	egyeb	azonositatlan:egyeb	Job Job	Job 	a sornak nincs saját tanúja	nincs
-bdb_pr-16418 (korábbi: bdb_pr-16462)	angol	H3781	2	hivatkozas	hivatkozas+pe_mem	וְכַילַמּוֺת Paslm Jer	וְכַילַפּוֺת Psa	a sor tanúinál nem áll az új héber szó: וכילפות	van
-bdb_pr-16421 (korábbi: bdb_pr-16465)	angol	H3782	3	hivatkozas	hivatkozas	Paslm 2 Chron	Psa	elemet törlő vagy átrendező csere (szám): idézet nem igazolja	van
-bdb_pr-16429 (korábbi: bdb_pr-16473)	angol	H3782	5	hivatkozas	hivatkozas	Paslm 2 Chron	Psa	elemet törlő vagy átrendező csere (szám): idézet nem igazolja	van
-bdb_pr-17010 (korábbi: bdb_pr-17054)	angol	H3856	6	szorend	heber_sorrend	זִקִים הַיֹּרֶה Prov Gen	הַיֹּרֶה זִקִים Prov 	a sornak nincs saját tanúja	nincs
-bdb_pr-17750 (korábbi: bdb_pr-17796)	angol	H4043	2	hivatkozas	hivatkozas	1Chron	2Chr	elemet törlő vagy átrendező csere (szám): idézet nem igazolja	van
-bdb_pr-18287 (korábbi: bdb_pr-18333)	angol	H4196	17	egyeb	azonositatlan:egyeb	30, Songs	30, 	elemet törlő vagy átrendező csere (szó): idézet nem igazolja	van
-bdb_pr-19327 (korábbi: bdb_pr-19376)	angol	H4480	14	szorend	heber_sorrend	יַפְרִחַ	מֵרֵיחַ	a sornak nincs saját tanúja	nincs
-bdb_pr-19503 (korábbi: bdb_pr-19553)	angol	H4480	36	egyeb	azonositatlan:hivatkozas_vagy_irasjel	1Ki	Deut	a sornak nincs saját tanúja	nincs
-bdb_pr-20044 (korábbi: bdb_pr-20095)	angol	H4603	10	hivatkozas	hivatkozas	1Chron	2Chr	elemet törlő vagy átrendező csere (szám): idézet nem igazolja	van
-bdb_pr-20222 (korábbi: bdb_pr-20273)	angol	H4649	14	egyeb	azonositatlan:hivatkozas_vagy_irasjel	Isa 1Chr	Isa 	a sornak nincs saját tanúja	nincs
-bdb_pr-20445 (korábbi: bdb_pr-20496)	angol	H4709	2	hivatkozas	hivatkozas	(exceptHos Josh	(except Hos	a sor tanúinál nem áll az új szó: except	van
-bdb_pr-21743 (korábbi: bdb_pr-21800)	angol	H5057	6	hivatkozas	hivatkozas	2 Chron	1Chr	elemet törlő vagy átrendező csere (szám): idézet nem igazolja	van
-bdb_pr-23119 (korábbi: bdb_pr-23177)	angol	H5327	8	egyeb	azonositatlan:egyeb	Lev Jer	Lev 	a sornak nincs saját tanúja	nincs
-bdb_pr-23363 (korábbi: bdb_pr-23421)	angol	H5384	2	szorend	heber_sorrend	הַנָּשֶׁה גִּיד Gen Genesis	גִּיד הַנָּשֶׁה Gen 	a sornak nincs saját tanúja	nincs
-bdb_pr-24346 (korábbi: bdb_pr-24408)	angol	H5608	14	hivatkozas	hivatkozas	1Chron	2Chr	elemet törlő vagy átrendező csere (szám): idézet nem igazolja	van
-bdb_pr-24537 (korábbi: bdb_pr-24602)	angol	H5656	7	hivatkozas	hivatkozas	2Chron	Num	elemet törlő vagy átrendező csere (szám): idézet nem igazolja	van
-bdb_pr-25006 (korábbi: bdb_pr-25076)	angol	H5750	6	hivatkozas	heber_sorrend+hivatkozas	חַי אֲבִיכֶם הַעוֺד, 2Chron	הַעוֺד אֲבִיכֶם חַי, Gen	elemet törlő vagy átrendező csere (szám): idézet nem igazolja	van
-bdb_pr-25007 (korábbi: bdb_pr-25077)	angol	H5750	6	hivatkozas	hivatkozas	2Chron	Gen	elemet törlő vagy átrendező csere (szám): idézet nem igazolja	van
-bdb_pr-25731 (korábbi: bdb_pr-25801)	angol	H5920	4	egyeb	azonositatlan:egyeb	עָלָיו, Psalm	עָלָיו, 	elemet törlő vagy átrendező csere (szó): idézet nem igazolja	van
-bdb_pr-26250 (korábbi: bdb_pr-26320)	angol	H5930	3	egyeb	azonositatlan:egyeb	3:5; Neh	3:5; 	elemet törlő vagy átrendező csere (szó): idézet nem igazolja	van
-bdb_pr-26549 (korábbi: bdb_pr-26621)	angol	H5973	25	hivatkozas	hivatkozas	Phoenician	Pharaoh	a sor tanúinál nem áll az új szó: Pharaoh	van
-bdb_pr-27087 (korábbi: bdb_pr-27161)	angol	H6133	2	hivatkozas	hivatkozas+pe_mem	׳ע גֵּר מִשְׁמַּחַת Leviticus 23:47	ע׳ מִשְׁפַּחַת גֵּר Lev 25:47	a sor tanúinál nem áll az új héber szó: משפחת	van
-bdb_pr-31717 (korábbi: bdb_pr-31801)	angol	H6985	2	hivatkozas	hivatkozas	Ez 1 Chronicles	Ezek	elemet törlő vagy átrendező csere (szó): idézet nem igazolja	van
-bdb_pr-34315 (korábbi: bdb_pr-34411)	angol	H7650	7	egyeb	azonositatlan:hivatkozas_vagy_irasjel	me Psalms;	me 	a sornak nincs saját tanúja	nincs
-bdb_pr-34353 (korábbi: bdb_pr-34449)	angol	H7655	4	hivatkozas	hivatkozas+maqqef	pluralEzra Dan 7:14; עַלדִּֿי שִׁבְעָה חַד	plural Ezra 7:14; חַד שִׁבְעָה עַל־דִּי Dan	a sor tanúinál nem áll az új szó: plural	van
-bdb_pr-35185 (korábbi: bdb_pr-35284)	angol	H7903	3	hivatkozas	hivatkozas+maqqef	שׁ תִתֵּן לֹא ׳בְּכָלבְּֿהֵמָה Leviticus 18:33,	בְּכָל־בְּהֵמָה לֹא תִתֵּן שׁ׳ Lev 18:23,	a sor tanúinál nem áll az új héber szó: בכל	van
-bdb_pr-35931 (korábbi: bdb_pr-36031)	angol	H8128	4	egyeb	azonositatlan:egyeb	3) Dan	3) 	a sornak nincs saját tanúja	nincs
-bdb_pr-35936 (korábbi: bdb_pr-36036)	angol	H8128	8	egyeb	azonositatlan:egyeb	Dan Dan	Dan 	a sornak nincs saját tanúja	nincs
-bdb_pr-36680 (korábbi: bdb_pr-36785)	angol	H8319	2	egyeb	azonositatlan:egyeb	Lev	Lam	a sornak nincs saját tanúja	nincs
-bdb_pr-36866 (korábbi: bdb_pr-36971)	angol	H8398	2	hivatkozas	hivatkozas	1Chron	Psa	elemet törlő vagy átrendező csere (szám): idézet nem igazolja	van
-bdb_pr-36867 (korábbi: bdb_pr-36972)	angol	H8398	2	hivatkozas	hivatkozas	1Chron	Psa	elemet törlő vagy átrendező csere (szám): idézet nem igazolja	van
-bdb_pr-37400 (korábbi: bdb_pr-37503)	angol	H8548	8	egyeb	azonositatlan:egyeb	Neh Neh	Neh 	a sornak nincs saját tanúja	nincs
-bdb_pr-37492 (korábbi: bdb_pr-37595)	angol	H8581	7	egyeb	azonositatlan:egyeb	Job Job	Job 	a sornak nincs saját tanúja	nincs
-bdb_pr-37693 (korábbi: bdb_pr-37796)	angol	H8659	3	hivatkozas	hivatkozas	2 Chron	1Kin	elemet törlő vagy átrendező csere (szám): idézet nem igazolja	van
-bdb_pr-38000 (korábbi: bdb_pr-38107)	angol	H9005	37	hivatkozas	hivatkozas	Phoenician	Pharaoh	a sor tanúinál nem áll az új szó: Pharaoh	van
-bdb_pr-38228 (korábbi: bdb_pr-38336)	angol	H9000	18	hivatkozas	hivatkozas+pe_mem	מִסְמָּר וְאֵין, Job	וְאֵין מִסְפָּר, Psa	a sor tanúinál nem áll az új héber szó: מספר	van
-bdb_pr-38349 (korábbi: bdb_pr-38458)	magyar	H7121	teljes	B78	B78+zarojel	vö.	(vö.	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-38351 (korábbi: bdb_pr-38460)	magyar	H7121	teljes	B78	B78	vers); 		elemet törlő vagy átrendező csere (szó): idézet nem igazolja	van
-bdb_pr-38663 (korábbi: bdb_pr-38773)	magyar	H8034	teljes	B78	B78	Jastr^s.see	Jastr^a címszónál	a sor tanúinál nem áll az új szó: a, címszónál	van
-bdb_pr-39010 (korábbi: bdb_pr-39121)	magyar	H0413	teljes	B78	B78	(עלׅ;	(על);	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-39397 (korábbi: bdb_pr-39512)	magyar	H9005	teljes	B78	B78	meg(ךׅ	meg(ך)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-40064 (korábbi: bdb_pr-40188)	magyar	H3478	teljes	B78	B78	שְׂרָיָה(וּׅ;	שְׂרָיָה(וּ);	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-41180 (korábbi: bdb_pr-41307)	magyar	H5704	teljes	B78	B78	כַּלּוֺתָ(םׅ עַד	עַד כַּלּוֺתָ(ם)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-41184 (korábbi: bdb_pr-41311)	magyar	H5704	teljes	B78	B78	בֹּאָ(םׅ עַד-ban,	עַד בֹּאָ(ם)-ban,	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-41336 (korábbi: bdb_pr-41465)	magyar	H4480	teljes	szorend	heber_sorrend	יַפְרִחַ	מֵרֵיחַ	a sornak nincs saját tanúja	nincs
-bdb_pr-41552 (korábbi: bdb_pr-41682)	magyar	H3427	teljes	B78	B78	לִימִינוֺ(יׅ	לִימִינוֺ(י)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-41658 (korábbi: bdb_pr-41789)	magyar	H3318	teljes	kotojel	maqqef	מִןהַֿמִּקְדָּשׁ 21:22	מִן־הַמִּקְדָּשׁ 21:12	a sor tanúinál nem áll az új szám: 21:12	van
-bdb_pr-42260 (korábbi: bdb_pr-42397)	magyar	H3063	teljes	hivatkozas	hivatkozas_kezi	4:30;	4:20;	a sor tanúinál nem áll az új szám: 4:20	van
-bdb_pr-42283 (korábbi: bdb_pr-42420)	magyar	H5650	teljes	B78	B78	ב(ארץׅ	ב(ארץ)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-42676 (korábbi: bdb_pr-42816)	magyar	H6965	teljes	B78	B78	(לָ֑ךְׅ וְיָ֫קָם	וְיָ֫קָם (לָ֑ךְ)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-42714 (korábbi: bdb_pr-42857)	magyar	H6965	teljes	szorend	heber_sorrend	׳הַמּ יִבְחַר אֲשֶׁר (בּוֺ אֱלֹהֵיכֶם 5Móz	הַמּ׳ אֲשֶׁר יִבְחַר (אֱלֹהֵיכֶם בּוֺ Zsolt	a sornak nincs saját tanúja	nincs
-bdb_pr-42764 (korábbi: bdb_pr-42915)	magyar	H2063	teljes	kotojel	maqqef	לְבֶןקִֿישׁ	מַה־זֶּה	a sor tanúinál nem áll az új héber szó: זה, מה	van
-bdb_pr-42765 (korábbi: bdb_pr-42916)	magyar	H2063	teljes	kotojel	maqqef	מַהזֶּֿה; עַלמַֿהאזֶּה	לְבֶן־קִישׁ; עַל־מַה־זֶּה	a sor tanúinál nem áll az új héber szó: זה, לבנ, מה, על, קיש	van
-bdb_pr-43859 (korábbi: bdb_pr-44015)	magyar	H4941	teljes	szorend	heber_sorrend	16:68 נאפות משׁפטֵי;	16:38 משׁפטֵי נאפות;	a sor tanúinál nem áll az új szám: 16:38	van
-bdb_pr-43992 (korábbi: bdb_pr-44148)	magyar	H8432	teljes	kotojel	maqqef	8:54 הֶחָצֵר תּוֺךְ אֶתֿ הַמֶּלֶךְ קִדַּשׁ,	8:64 קִדַּשׁ הַמֶּלֶךְ אֶת־תּוֺךְ הֶחָצֵר,	a sornak nincs saját tanúja	nincs
-bdb_pr-44406 (korábbi: bdb_pr-44564)	magyar	H5002	teljes	szorend	heber_sorrend	51:57 [BDB: Jer 57:57]; ׳נ יהוה אדני	51:57; נ׳ אדני יהוה	elemet törlő vagy átrendező csere (szám): idézet nem igazolja	van
-bdb_pr-44554 (korábbi: bdb_pr-44716)	magyar	H4427	teljes	egyeb	azonositatlan:hivatkozas_vagy_irasjel	[BDB: 2Kir 33:34] 		a sornak nincs saját tanúja	nincs
-bdb_pr-44796 (korábbi: bdb_pr-44960)	magyar	H3627	teljes	B78	B78	(ליהוהׅ עֹז בִּכְלֵי	בִּכְלֵי עֹז (ליהוה)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-44869 (korábbi: bdb_pr-45034)	magyar	H3372	teljes	B78	B78	׳י (אלהיםׅ מלפני	י׳ מלפני (אלהים)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-45153 (korábbi: bdb_pr-45318)	magyar	H6629	teljes	szorend	heber_sorrend	(הַצּ ׳כִּבְשׂת), 31:28 (צ ׳אֵילֵי)	(כִּבְשׂת הַצּ׳), 31:38 (אֵילֵי צ׳)	a sor tanúinál nem áll az új szám: 31:38	van
-bdb_pr-45621 (korábbi: bdb_pr-45790)	magyar	H7235	teljes	B78	B78	((מְאֹדׅ לְהַרְבֵּה)	(לְהַרְבֵּה (מְאֹד))	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-45624 (korábbi: bdb_pr-45793)	magyar	H7235	teljes	B78	B78	רִבּוֺ(אׅ,	רִבּוֺ(א),	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-46434 (korábbi: bdb_pr-46611)	magyar	H1755	teljes	kotojel	maqqef	וָדֹר בְּכָלדֹּֿר Jer	בְּכָל־דֹּר וָדֹר Zsolt	a sor tanúinál nem áll az új szó: könyv:zsolt	van
-bdb_pr-46737 (korábbi: bdb_pr-46915)	magyar	H6666	teljes	B78	B78	+(ה)צַדִּיק(יםׅ	+(ה)צַדִּיק(ים)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-46818 (korábbi: bdb_pr-46996)	magyar	H5048	teljes	B78	B78	ישׂראל (כלׅ נגד	נגד (כל) ישׂראל	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-46873 (korábbi: bdb_pr-47052)	magyar	H3414	teljes	B78	B78	יִרְמְיָ֫ה(וּׅ_147	יִרְמְיָ֫ה(וּ)_147	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-47132 (korábbi: bdb_pr-47318)	magyar	H3426	teljes	B78	B78	עת,;	עת;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-48104 (korábbi: bdb_pr-48299)	magyar	H3499	teljes	szorend	heber_sorrend	הַנִּשְׁאָרִים הָעָם יֶתֶר Jer	יֶתֶר הָעָם הַנִּשְׁאָרִים 2Krón	a sor tanúinál nem áll az új szó: könyv:2kron	van
-bdb_pr-48797 (korábbi: bdb_pr-49005)	magyar	H5782	teljes	B78	B78	עיר,;	עיר;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-48854 (korábbi: bdb_pr-49064)	magyar	H2603	teljes	B78	B78	אלחנן,;	אלחנן;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-49075 (korábbi: bdb_pr-49284)	magyar	H5542	teljes	B78	B78	לעלמא,;	לעלמא;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-49368 (korábbi: bdb_pr-49582)	magyar	H6327	teljes	B78	B78	שׁמ(הׅ	שׁמ(ה)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-49410 (korábbi: bdb_pr-49624)	magyar	H7378	teljes	B78	B78	לוֺ(בּוֺׅ	לוֺ(בּוֺ)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-49547 (korábbi: bdb_pr-49764)	magyar	H1869	teljes	kotojel	maqqef	91:3 (וָפֶתֶן עַלשַֿׁחַל);	91:13 (עַל־שַׁחַל וָפֶתֶן);	a sor tanúinál nem áll az új szám: 91:13	van
-bdb_pr-49771 (korábbi: bdb_pr-49990)	magyar	H1836	teljes	B78	B78	זן,;	זן;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-49814 (korábbi: bdb_pr-50035)	magyar	H0116	teljes	B78	B78	דִּכֵּן,;	דִּכֵּן;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-49922 (korábbi: bdb_pr-50143)	magyar	H8416	sz10	B78	B78	שֵׁם,;	שֵׁם;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-49995 (korábbi: bdb_pr-50218)	magyar	H1612	sz2	szorend	heber_sorrend	הַגֶּפֶן אֶשְׁכְּלוֺת Én	אֶשְׁכְּלוֺת הַגֶּפֶן 5Móz	a sornak nincs saját tanúja	nincs
-bdb_pr-50047 (korábbi: bdb_pr-50271)	magyar	H4791	sz3	szorend	heber_sorrend	שָׂדֶה מְרוֺמֵי Jób	מְרוֺמֵי שָׂדֶה Bír	a sornak nincs saját tanúja	nincs
-bdb_pr-50702 (korábbi: bdb_pr-50947)	magyar	H7667	sz3	B78	B78	(רָעָהׅ	(רָעָה)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-50987 (korábbi: bdb_pr-51237)	magyar	H8098	sz2	B78	B78	שְׁמַעְיָ֫ה(וּׅ	שְׁמַעְיָ֫ה(וּ)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-51078 (korábbi: bdb_pr-51330)	magyar	H0926	sz6	kotojel	maqqef	אַלתְּֿבַהֵל 2Móz	אַל־תְּבַהֵל Préd	a sor tanúinál nem áll az új szó: könyv:pred	van
-bdb_pr-51227 (korábbi: bdb_pr-51481)	magyar	H2315	sz2	B78	B78	חדר,;	חדר;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-51300 (korábbi: bdb_pr-51555)	magyar	H1219	sz3	B78	B78	עיר-val,;	עיר-val;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-51860 (korábbi: bdb_pr-52120)	magyar	H6213	sz2	B78	B78	עשיו,;	עשיו;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-52131 (korábbi: bdb_pr-52394)	magyar	H1004	sz27	B78	B78	בֵּית(ֿׅ	בֵּית(ֿ)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-52175 (korábbi: bdb_pr-52439)	magyar	H3027	sz4	B78	B78	שְׂמאֹל(וֺׅ יַד	יַד שְׂמאֹל(וֺ)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-52299 (korábbi: bdb_pr-52563)	magyar	H1980	sz2	B78	B78	ואהלך,;	ואהלך;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-52378 (korábbi: bdb_pr-52642)	magyar	H1980	sz17	B78	B78	י י׳אֲרוֺן ׳ ládájáról)	Úr ládájáról (אֲרוֺן י׳)	a sor tanúinál nem áll az új szó: Úr	van
-bdb_pr-52663 (korábbi: bdb_pr-52929)	magyar	H4480	sz14	szorend	heber_sorrend	יַפְרִחַ	מֵרֵיחַ	a sornak nincs saját tanúja	nincs
-bdb_pr-52864 (korábbi: bdb_pr-53134)	magyar	H5869	sz38	B78	B78	עינא,;	עינא;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-53048 (korábbi: bdb_pr-53320)	magyar	H7218	sz2	B78	B78	רִישׁוֺן,;	רִישׁוֺן;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-53176 (korábbi: bdb_pr-53450)	magyar	H7227	sz2	B78	B78	רֹב,;	רֹב;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-53404 (korábbi: bdb_pr-53684)	magyar	H6240	sz35	szorend	heber_sorrend	עֶשְׂרֵה שְׁתֵּים שָׁנִים Náh	שָׁנִים שְׁתֵּים עֶשְׂרֵה Neh	a sor tanúinál nem áll az új szó: könyv:neh	van
-bdb_pr-53450 (korábbi: bdb_pr-53730)	magyar	H6086	sz9	B78	B78	חֲנִית(וֺׅ עֵץ	עֵץ חֲנִית(וֺ)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-53583 (korábbi: bdb_pr-53867)	magyar	H0410	sz3	B78	B78	אֶל,;	אֶל;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-53707 (korábbi: bdb_pr-53993)	magyar	H3789	sz7	B78	B78	(אֶלֿׅ	(אֶלֿ)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-53709 (korábbi: bdb_pr-53995)	magyar	H3789	sz7	B78	B78	רִבּוֺ(אׅ	רִבּוֺ(א)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-53817 (korábbi: bdb_pr-54104)	magyar	H0352	sz6	B78	B78	אֵילָיו,;	אֵילָיו;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-53908 (korábbi: bdb_pr-54196)	magyar	H1984	sz24	B78	B78	קָדְשׁוֺ בְּשֵׁם	בְּשֵׁם קָדְשׁוֺ	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-54031 (korábbi: bdb_pr-54324)	magyar	H7323	sz8	B78	B78	(הָעָםׅ הָרָצִין	הָרָצִין (הָעָם)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-54177 (korábbi: bdb_pr-54473)	magyar	H3384	sz4	B78	B78	וַיֹּרִאוּ,;	וַיֹּרִאוּ;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-54259 (korábbi: bdb_pr-54559)	magyar	H8415	sz5	kotojel	maqqef	׳ת ׳אֶלתֿ קוֺרַא	ת׳ אֶל־ת׳ קוֺרֵא Zsolt	a sornak nincs saját tanúja	nincs
-bdb_pr-54260 (korábbi: bdb_pr-54560)	magyar	H8415	sz5	B78	B78	מִשְׁבָּרִים,;	מִשְׁבָּרִים;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-54264 (korábbi: bdb_pr-54567)	magyar	H8415	sz8	B78	B78	l.	l. a 2. pontot.	a sor tanúinál nem áll az új szó: a, pontot	van
-bdb_pr-54265 (korábbi: bdb_pr-54568)	magyar	H8415	sz9	B78	B78	2. 5. örvény (si vera lectio): הָאָרֶץ תְּהוֺמוֺת	5. örvény (ha az olvasat helyes): תְּהוֺמוֺת הָאָרֶץ	elemet törlő vagy átrendező csere (szám): idézet nem igazolja	van
-bdb_pr-54625 (korábbi: bdb_pr-54931)	magyar	H7832	sz2	B78	B78	שָׂחַק,;	שָׂחַק;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-54860 (korábbi: bdb_pr-55167)	magyar	H2474	sz2	B78	B78	חַלּוֺנָי(וׅ לוֺ קָרַע	קָרַע לוֺ חַלּוֺנָי(ו)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-55084 (korábbi: bdb_pr-55396)	magyar	H3088	sz3	B78	B78	בעלרם,;	בעלרם;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-55177 (korábbi: bdb_pr-55491)	magyar	H4417	sz2	B78	B78	(ֿׅ	(ֿ)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-55270 (korábbi: bdb_pr-55585)	magyar	H8181	sz4	B78	B78	ראֹשׁ,;	ראֹשׁ;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-55365 (korábbi: bdb_pr-55680)	magyar	H7854	sz4	B78	B78	שָׂטָן,;	שָׂטָן;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-55375 (korábbi: bdb_pr-55692)	magyar	H0183	sz4	szorend	heber_sorrend	רֵעֲךָ בֵּית 5Móz	בֵּית רֵעֲךָ Ámós	a sornak nincs saját tanúja	nincs
-bdb_pr-55523 (korábbi: bdb_pr-55844)	magyar	H4775	sz2	B78	B78	ugyanaz,;	ugyanaz;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-55948 (korábbi: bdb_pr-56271)	magyar	H1932	sz3	B78	B78	הוּא,;	הוּא;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-55985 (korábbi: bdb_pr-56311)	magyar	H3584	sz5	B78	B78	(בָּהּׅ יְכַ֫חֶשּׁ	יְכַ֫חֶשּׁ (בָּהּ)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-56120 (korábbi: bdb_pr-56446)	magyar	H8138	sz2	B78	B78	שנת,;	שנת;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-56351 (korábbi: bdb_pr-56682)	magyar	H6184	sz2	B78	B78	עָרִיצִ(יםׅ	עָרִיצִ(ים)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-56389 (korábbi: bdb_pr-56720)	magyar	H7878	sz6	B78	B78	שִׁיר,;	שִׁיר;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-56398 (korábbi: bdb_pr-56729)	magyar	H8304	sz2	B78	B78	שְׂרָיָה(וּׅ	שְׂרָיָה(וּ)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-56420 (korábbi: bdb_pr-56751)	magyar	H2206	sz4	B78	B78	זקנ(ךׅ פאת	פאת זקנ(ך)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-56605 (korábbi: bdb_pr-56937)	magyar	H2986	sz7	B78	B78	יוּבַל(ֿׅ	יוּבַל(ֿ)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-56702 (korábbi: bdb_pr-57036)	magyar	H0288	sz2	B78	B78	חמלך,;	חמלך;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-56825 (korábbi: bdb_pr-57161)	magyar	H4475	sz7	B78	B78	מְשֶׁלֶמְיָה(וּׅ	מְשֶׁלֶמְיָה(וּ)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-56946 (korábbi: bdb_pr-57284)	magyar	H0535	sz4	B78	B78	שׁדד,;	שׁדד;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-57056 (korábbi: bdb_pr-57396)	magyar	H5377	sz5	kotojel	maqqef	1:7 [BDB: Abd 3:7]; אַליַֿשִּׁאֲךָ	1:7; אַל־יַשִּׁאֲךָ	elemet törlő vagy átrendező csere (szám): idézet nem igazolja	van
-bdb_pr-57351 (korábbi: bdb_pr-57696)	magyar	H3476	sz4	B78	B78	בישׁר(וׅ	בישׁר(ו)	a sornak nincs saját tanúja	nincs
-bdb_pr-57463 (korábbi: bdb_pr-57809)	magyar	H7058	sz2	B78	B78	חִטִּם,;	חִטִּם;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-57477 (korábbi: bdb_pr-57824)	magyar	H7602	sz6	B78	B78	שׁוּף,;	שׁוּף;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-57679 (korábbi: bdb_pr-58029)	magyar	H8203	sz2	B78	B78	שְׁפַטְיָה(וּׅ	שְׁפַטְיָה(וּ)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-57721 (korábbi: bdb_pr-58076)	magyar	H2645	sz3	B78	B78	(אָבֵלׅ	(אָבֵל)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-57724 (korábbi: bdb_pr-58079)	magyar	H2645	sz5	mem_pe	pe_mem	חִמָּה2Che Zsolt	חִפָּה2Che 2Krón	a sor tanúinál nem áll az új szó: könyv:2kron	van
-bdb_pr-57802 (korábbi: bdb_pr-58157)	magyar	H5399	sz2	szorend	heber_sorrend	הַיּוֺם לְרוּחַ 1Móz	לְרוּחַ הַיּוֺם Jób	a sor tanúinál nem áll az új szó: könyv:job	van
-bdb_pr-57815 (korábbi: bdb_pr-58170)	magyar	H5549	sz6	B78	B78	שׁיר,;	שׁיר;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-57842 (korábbi: bdb_pr-58197)	magyar	H7131	sz3	kotojel	maqqef	אֶלדָּֿוִד 1Sám	אֶל־דָּוִד 4Móz	a sornak nincs saját tanúja	nincs
-bdb_pr-57923 (korábbi: bdb_pr-58278)	magyar	H2292	sz2	B78	B78	חגי,;	חגי;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-57926 (korábbi: bdb_pr-58281)	magyar	H2336	sz5	B78	B78	מְעָרוֺת,;	מְעָרוֺת;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-57967 (korábbi: bdb_pr-58322)	magyar	H3365	sz3	B78	B78	תִּיקַר(נָֿאׅ	תִּיקַר(נָֿא)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-58180 (korábbi: bdb_pr-58538)	magyar	H2048	sz4	B78	B78	(בִּיׅ הֵ֫תֶל	הֵ֫תֶל (בִּי)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-58203 (korábbi: bdb_pr-58561)	magyar	H2720	sz3	B78	B78	הַנְשַׁמּוֺת,;	הַנְשַׁמּוֺת;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-58360 (korábbi: bdb_pr-58719)	magyar	H7649	sz5	B78	B78	megelégelte a bajt	bajjal telve	a sor tanúinál nem áll az új szó: bajjal, telve	van
-bdb_pr-58365 (korábbi: bdb_pr-58724)	magyar	H8018	sz2	B78	B78	שֶׁלֶמְיָה(וּׅ	שֶׁלֶמְיָה(וּ)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-58773 (korábbi: bdb_pr-59140)	magyar	H4521	sz2	B78	B78	מְנָתוֺ(הּֿׅ	מְנָתוֺ(הּֿ)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-59262 (korábbi: bdb_pr-59638)	magyar	H7092	sz4	B78	B78	15:80);	15:8);	a sor tanúinál nem áll az új szám: 15:8	van
-bdb_pr-59266 (korábbi: bdb_pr-59642)	magyar	H7156	sz3	szorend	heber_sorrend	13:9; קִרְיָתָ֑יִם שָׁוֵה	13:19; שָׁוֵה קִרְיָתָ֑יִם	a sor tanúinál nem áll az új szám: 13:19	van
-bdb_pr-59277 (korábbi: bdb_pr-59653)	magyar	H7645	sz2	B78	B78	שְׁבַנְיָה(וּׅ	שְׁבַנְיָה(וּ)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-59295 (korábbi: bdb_pr-59671)	magyar	H8289	sz5	B78	B78	גִּלְעָד,;	גִּלְעָד;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-59569 (korábbi: bdb_pr-59946)	magyar	H0171	sz2	B78	B78	אהלבעל,;	אהלבעל;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-59581 (korábbi: bdb_pr-59958)	magyar	H0485	sz2	B78	B78	אֲלֻמִּים,;	אֲלֻמִּים;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-59604 (korábbi: bdb_pr-59981)	magyar	H1297	sz2	B78	B78	helyett,;	helyett;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-59719 (korábbi: bdb_pr-60099)	magyar	H3913	sz5	B78	B78	מַחֲרֶשֶׁת,;	מַחֲרֶשֶׁת;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-59798 (korábbi: bdb_pr-60178)	magyar	H6082	sz2	B78	B78	(צְבִיׅ	(צְבִי)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-59975 (korábbi: bdb_pr-60361)	magyar	H0581	sz2	B78	B78	הינון,;	הינון;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-60229 (korábbi: bdb_pr-60622)	magyar	H5920	sz4	B78	B78	עָלָו,;	עָלָו;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-60312 (korábbi: bdb_pr-60705)	magyar	H5920	sz23	B78	B78	מלך,;	מלך;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-60650 (korábbi: bdb_pr-61044)	magyar	H8114	sz2	B78	B78	שְׁמַרְיָ֫ה(וּׅ	שְׁמַרְיָ֫ה(וּ)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-61521 (korábbi: bdb_pr-61935)	magyar	H2415	sz2	B78	B78	(נֵצֶרׅ;	(נֵצֶר);	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-61619 (korábbi: bdb_pr-62035)	magyar	H3460	sz2	B78	B78	יִשְׁמַעְיָ֫ה(וּׅ	יִשְׁמַעְיָ֫ה(וּ)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-61752 (korábbi: bdb_pr-62170)	magyar	H4990	sz5	B78	B78	מַתִּתְיָה(וּׅ	מַתִּתְיָה(וּ)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-61810 (korábbi: bdb_pr-62229)	magyar	H5581	sz2	B78	B78	ססמ(יׅ	ססמ(י)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-61825 (korábbi: bdb_pr-62244)	magyar	H5698	sz2	B78	B78	לֵאָה,;	לֵאָה;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-62058 (korábbi: bdb_pr-62477)	magyar	H7502	sz5	B78	B78	a heverő déli oldala	egyes szám, a heverőről	a sornak nincs saját tanúja	nincs
-bdb_pr-62082 (korábbi: bdb_pr-62501)	magyar	H7689	sz2	kotojel	maqqef	שַׂגִּיאכֹֿח 37:24.	שַׂגִּיא־כֹח 37:23.	a sornak nincs saját tanúja	nincs
-bdb_pr-62127 (korábbi: bdb_pr-62548)	magyar	H8296	sz6	B78	B78	שְׂרָיָה(וּׅ	שְׂרָיָה(וּ)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-62351 (korábbi: bdb_pr-62777)	magyar	H6270	sz2	B78	B78	עֲתַלְיָ֫ה(וּׅ,	עֲתַלְיָ֫ה(וּ),	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-62442 (korábbi: bdb_pr-62868)	magyar	H0282	sz2	B78	B78	הוֺד,;	הוֺד;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-62477 (korábbi: bdb_pr-62903)	magyar	H3163	sz6	B78	B78	יְחִזְקִיָּה(וּׅ	יְחִזְקִיָּה(וּ)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-62482 (korábbi: bdb_pr-62908)	magyar	H3457	sz3	B78	B78	יִשְׁמַעְיָה(וּׅ	יִשְׁמַעְיָה(וּ)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-62816 (korábbi: bdb_pr-63242)	magyar	H8308	sz2	B78	B78	שׂרג,;	שׂרג;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-62944 (korábbi: bdb_pr-63374)	magyar	H5723	sz4	B78	B78	עִדּוֺ(אׅ	עִדּוֺ(א)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-62945 (korábbi: bdb_pr-63375)	magyar	H5723	sz5	B78	B78	עֲדָיָה(וׅ	עֲדָיָה(ו)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-62992 (korábbi: bdb_pr-63422)	magyar	H6626	sz3	egyeb	azonositatlan:hivatkozas_vagy_irasjel	kenyér	kenyérről:	a sornak nincs saját tanúja	nincs
-bdb_pr-62994 (korábbi: bdb_pr-63424)	magyar	H6626	sz3	mem_pe	pe_mem	מָּתוֺת esetén	פָּתוֺת	elemet törlő vagy átrendező csere (szó): idézet nem igazolja	van
-bdb_pr-63018 (korábbi: bdb_pr-63449)	magyar	H2085	sz2	B78	B78	זג,;	זג;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-63063 (korábbi: bdb_pr-63497)	magyar	H3583	sz2	B78	B78	ua,;	ua;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-63143 (korábbi: bdb_pr-63580)	magyar	H6904	sz3	B78	B78	קָֽטָבְךָ,;	קָֽטָבְךָ;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-63160 (korábbi: bdb_pr-63598)	magyar	H4204	sz2	B78	B78	מַכְמֹר,;	מַכְמֹר;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-63221 (korábbi: bdb_pr-63660)	magyar	H5783	sz2	B78	B78	עָרָה,;	עָרָה;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-63244 (korábbi: bdb_pr-63683)	magyar	H0541	sz6	B78	B78	עזר,;	עזר;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-63399 (korábbi: bdb_pr-63845)	magyar	H1299	sz3	B78	B78	בָּרָק,;	בָּרָק;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-63418 (korábbi: bdb_pr-63863)	magyar	H8120	sz3	B78	B78	שִׁמֵּשׁ,;	שִׁמֵּשׁ;	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-63551 (korábbi: bdb_pr-63999)	magyar	H4984	sz7	B78	B78	(אֶלֿׅ	(אֶלֿ)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
-bdb_pr-63621 (korábbi: bdb_pr-64069)	magyar	H1248	sz2	B78	B78	(מוֺסָרוֺׅ	(מוֺסָרוֺ)	új elem nélküli cserénél a teljes új alaknak az idézetben kell állnia	van
+bdb_pr-03302 (korábbi: bdb_pr-03268)	angol	H1004	17	egyeb	azonositatlan:hivatkozas_vagy_irasjel	2 Chronicles 10:20; 2 Chronicles 10:26;	1Kin 12:20; 1Kin 12:26;	a sor tanúinál nem áll az új szám: 12:20, 12:26	van
+bdb_pr-39082 (korábbi: bdb_pr-38441)	magyar	H7121	teljes	egyeb	azonositatlan:egyeb	'†or°¹n),	Korán),	a sornak nincs saját tanúja	nincs
+bdb_pr-39083 (korábbi: bdb_pr-38442)	magyar	H7121	teljes	egyeb	azonositatlan:egyeb	†or°a¹n;	Korán;	a sornak nincs saját tanúja	nincs
+bdb_pr-39594 (korábbi: bdb_pr-38958)	magyar	H2416	teljes	egyeb	azonositatlan:egyeb	Leµi	Lehi	a sornak nincs saját tanúja	nincs
+bdb_pr-40833 (korábbi: bdb_pr-40206)	magyar	H0776	teljes	egyeb	azonositatlan:egyeb	Sh®°ôl-ról	Seól-ról	a sornak nincs saját tanúja	nincs
+bdb_pr-41160 (korábbi: bdb_pr-40532)	magyar	H1004	teljes	szorend	heber_sorrend	sh®°ôl-ról, בֵּיתִי שְׁאוֺל	seól-ról, שְׁאוֺל בֵּיתִי	a sornak nincs saját tanúja	nincs
+bdb_pr-41389 (korábbi: bdb_pr-40763)	magyar	H5971	teljes	egyeb	azonositatlan:egyeb	Sh®°ôl-ban).	Seól-ban).	a sornak nincs saját tanúja	nincs
+bdb_pr-41407 (korábbi: bdb_pr-40781)	magyar	H5971	teljes	egyeb	azonositatlan:egyeb	Sh®°ôl-ban),	Seól-ban),	a sornak nincs saját tanúja	nincs
+bdb_pr-43693 (korábbi: bdb_pr-43087)	magyar	H1323	teljes	egyeb	azonositatlan:egyeb	Sh®°ôl	Seól	a sornak nincs saját tanúja	nincs
+bdb_pr-44195 (korábbi: bdb_pr-43585)	magyar	H6310	teljes	egyeb	azonositatlan:egyeb	Sh®°ôlé	Seólé	a sornak nincs saját tanúja	nincs
+bdb_pr-44231 (korábbi: bdb_pr-43621)	magyar	H6310	teljes	egyeb	azonositatlan:egyeb	Sh®°ôlé	Seólé	a sornak nincs saját tanúja	nincs
+bdb_pr-46650 (korábbi: bdb_pr-46037)	magyar	H7901	teljes	egyeb	azonositatlan:egyeb	sh®°ôl-ban	seól-ban	a sornak nincs saját tanúja	nincs
+bdb_pr-47826 (korábbi: bdb_pr-47205)	magyar	H5117	teljes	egyeb	azonositatlan:egyeb	Sh®°ôlban	Seólban	a sornak nincs saját tanúja	nincs
+bdb_pr-47828 (korábbi: bdb_pr-47207)	magyar	H5117	teljes	egyeb	azonositatlan:egyeb	Sh®°ôlban).	Seólban).	a sornak nincs saját tanúja	nincs
+bdb_pr-48262 (korábbi: bdb_pr-47648)	magyar	H2706	teljes	egyeb	azonositatlan:egyeb	Sh®°ôl	Seól	a sornak nincs saját tanúja	nincs
+bdb_pr-49065 (korábbi: bdb_pr-48456)	magyar	H7646	teljes	egyeb	azonositatlan:egyeb	Sh®°ôl-ról	Seól-ról	a sornak nincs saját tanúja	nincs
+bdb_pr-50739 (korábbi: bdb_pr-50153)	magyar	H1097	sz3	egyeb	azonositatlan:egyeb	Sh®°ôl-é).	Seól-é).	a sornak nincs saját tanúja	nincs
+bdb_pr-52872 (korábbi: bdb_pr-52340)	magyar	H1004	sz8	szorend	heber_sorrend	sh®°ôlról, בֵּיתִי שְׁאוֺל	seólról, שְׁאוֺל בֵּיתִי	a sornak nincs saját tanúja	nincs
+bdb_pr-52900 (korábbi: bdb_pr-52368)	magyar	H1004	sz17	hivatkozas	hivatkozas_kezi	2Krón 10:20; 2Krón 10:26;	1Kir 12:20; 1Kir 12:26;	a sor tanúinál nem áll az új szám: 12:20, 12:26	van
+bdb_pr-52940 (korábbi: bdb_pr-52409)	magyar	H5971	sz11	egyeb	azonositatlan:egyeb	Sh®°ôlban).	Seólban).	a sornak nincs saját tanúja	nincs
+bdb_pr-52958 (korábbi: bdb_pr-52427)	magyar	H5971	sz23	egyeb	azonositatlan:egyeb	Sh®°ôlban),	Seólban),	a sornak nincs saját tanúja	nincs
+bdb_pr-54532 (korábbi: bdb_pr-54056)	magyar	H7901	sz17	egyeb	azonositatlan:egyeb	sh®°ôlban	seólban	a sornak nincs saját tanúja	nincs
+bdb_pr-55058 (korábbi: bdb_pr-54611)	magyar	H2416	sz21	egyeb	azonositatlan:egyeb	Leµi	Lehi	a sornak nincs saját tanúja	nincs
+bdb_pr-56628 (korábbi: bdb_pr-56207)	magyar	H7845	sz4	egyeb	azonositatlan:egyeb	Sh®°ôl	Seól	a sornak nincs saját tanúja	nincs
+bdb_pr-57803 (korábbi: bdb_pr-57419)	magyar	H6174	sz2	egyeb	azonositatlan:egyeb	Sh®°ôlról,	Seólról,	a sornak nincs saját tanúja	nincs
+bdb_pr-57884 (korábbi: bdb_pr-57501)	magyar	H1086	sz5	egyeb	azonositatlan:egyeb	Sh®°ôlé,	Seólé,	a sornak nincs saját tanúja	nincs
+bdb_pr-60316 (korábbi: bdb_pr-59997)	magyar	H0011	sz3	egyeb	azonositatlan:egyeb	Sh®°ôlban	Seólban	a sornak nincs saját tanúja	nincs
+bdb_pr-60317 (korábbi: bdb_pr-59998)	magyar	H0011	sz3	egyeb	azonositatlan:egyeb	Sh®°ôlbeli	Seólbeli	a sornak nincs saját tanúja	nincs
+bdb_pr-60331 (korábbi: bdb_pr-60013)	magyar	H1802	sz4	egyeb	azonositatlan:egyeb	(Sh®°ôlból,	(Seólból,	a sornak nincs saját tanúja	nincs
+bdb_pr-60860 (korábbi: bdb_pr-60559)	magyar	H3331	sz3	egyeb	azonositatlan:egyeb	Sh®°ôl-t	Seól-t	a sornak nincs saját tanúja	nincs
+bdb_pr-62817 (korábbi: bdb_pr-62562)	magyar	H8371	sz3	egyeb	azonositatlan:egyeb	Sh®°ôl	Seól	a sornak nincs saját tanúja	nincs
