@@ -15,7 +15,7 @@ Modell: `claude-opus-5-6` (gazda, felhő; a kért modell Opus 5.6, egyezik)
 | 5 | záró jegyzet: Derek Prince és az „Alkalmazás 4. pont” említése | irányítás, 1–2. pont | javítva: a mondat törölve |
 | 6 | 3. szakasz, „Miért Kánaán kap átkot”, (c) olvasat: „mások”, képviselő nélkül | irányítás, 3. pont; brief B5 | javítva: az olvasat törölve |
 
-**Mérleg: 6 lelet, 6 javítva, 0 meghagyva.** Döntés: DT-F75s (`dontesek/uj/sleepy-wright-t40jq1.md`).
+**Mérleg: 6 lelet, 6 javítva, 0 meghagyva.** Döntés: DT1248 (`dontesek/uj/sleepy-wright-t40jq1.md`).
 
 ## Mi változott, és miért
 
