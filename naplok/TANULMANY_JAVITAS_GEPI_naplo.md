@@ -2,7 +2,7 @@
 
 **Mért lelet:** 32 jelzett sorban 41 hibás versformátum állt 13 tanulmányban; a csere után az E8-találat 0 mind a 23 tanulmányon. A tanulmány-regiszter kimenete nem azonos a korábbival: 1660 helyett 1663 hivatkozást ismer fel (lent).
 
-*Gazda, besorolás, átnézés: `claude-opus-5-6`; a szkriptet írta: `claude-sonnet-5-6`. Terv: `naplok/F75_TERV_2026-12-23.md` 2. pont, 2. lelet; brief: `F74_TANULMANY_JAVITAS_GEPI_BRIEF.md` 2. (1.) és 3. (2–3., 5.) pont. Döntés: DT-F74c (a brief `a` betűje az E26 szerint nem használható, mert a main-en álló brief már tartalmazza).*
+*Gazda, besorolás, átnézés: `claude-opus-5-6`; a szkriptet írta: `claude-sonnet-5-6`. Terv: `naplok/F75_TERV_2026-12-23.md` 2. pont, 2. lelet; brief: `F74_TANULMANY_JAVITAS_GEPI_BRIEF.md` 2. (1.) és 3. (2–3., 5.) pont. Döntés: DT1246 (a brief `a` betűje az E26 szerint nem használható, mert a main-en álló brief már tartalmazza).*
 
 ## Csere
 

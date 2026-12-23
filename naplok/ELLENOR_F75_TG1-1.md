@@ -20,7 +20,7 @@ A rövidítés: B = `eeb100e84` (a fő munkafa HEAD-je), H = `589061478` (a `f75
 | 7. kérdés: a régi verziósorok változatlanok | **ELTÉRÉS** (alacsony) | `genezis/1Moz_3v7-24_bovitett.md:10` | A 23 tanulmány verziósorai a két végponton összevetve: egy megváltozott. A „v2 — 2026.08.24” sorban `Gen.2.25` → `1Móz 2:25`, és bekerült az (*erumím*). A tartalma nem változott, és a terv 2. pontjának 2. lelete meg a tábla is megnevezi ezt a sort: az E8 = 0 enélkül nem érhető el. A két mérce tehát ezen a soron ütközik. |
 | 7. kérdés: shell- és TSV-szabály | OK | `eszkozok/f74_e8_csere.py:22-34, 60-75` | UTF-8 wrapper az importok után; olvasás `split('\t')`, `csv` modul nincs; TSV-t nem ír. Írás előtt a teljes munkafát összeveti, eltérésnél megáll. `--ellenoriz --alap eeb100e84`: táblán kívül 0, E8 0, kilépés 0. |
 | Brief 2. (1.), 3/3. pont | OK | csere-tábla | Címsorok, rövidített folytatás (295. sor), `kulcs`/`proza` besorolás a brief szerint. |
-| Döntés helye | OK | `dontesek/uj/f75-tg1-1.md` | Helyőrző: DT-F74c (a terv „a” betűje helyett, az E26 miatt; a napló megindokolja). Az `f60a7b51e` commit üzenete még DT-F74a-t ír. |
+| Döntés helye | OK | `dontesek/uj/f75-tg1-1.md` | Helyőrző: DT1246 (a terv „a” betűje helyett, az E26 miatt; a napló megindokolja). Az `f60a7b51e` commit üzenete még DT-F74a-t ír. |
 | Napló: „Rontási próba … 1-es kilépés” | NEM ELLENŐRIZHETŐ | `naplok/TANULMANY_JAVITAS_GEPI_naplo.md` | Fájlmódosítás kellene hozzá; a kód olvasata szerint `most != vart` esetén 1 a kilépés. |
 | A1 | OK | napló | A számok saját méréssel egyeznek. |
 | A2 | OK | napló „Észrevett, nem javított” | Mindkét hely valóban nyitott: `1Moz_3v7-24:290` *arummim*, `1Moz_2v8-25:232` *céla*. |
