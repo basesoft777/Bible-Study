@@ -620,6 +620,12 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **A KI23.12 két elfogadott maradéka:** kétszer álló szó fölös példányának törlését a kapu elutasítja; `cella_hash` nélkül kettős beírás lehetséges, ezért a hash minden listában kötelező.
 - **Külön PR-ra vár:** az `eszkozok/azonossag/foproba.py` `--beolvaszto` módja. Kapitányi döntés, 2026-12-23.
 
+### D70 — a KI23.11 a gyűjtőágban, kész-jelölés még nem (a kapitány, 2026-12-23)
+- **KI23.11:** a 40 cseréje bent a `claude/f241-egyadat-gyujto` ágban (#1445, merge bf3ead404); az írható fájljai közé: `adat/licencek.tsv`, `naplok/MINOSEG_meres/vak_sece.tsv`, `naplok/MINOSEG_meres/vak_sece_itelet.tsv`, `eszkozok/teszt_ki_sece_betucsere.py`.
+- **Név szerint nyitott:** a G0700, a G4088, a G3568 második eleme, a G4531–H7363 és 12 elem שׁ/שׂ kódolása.
+- **Külön PR:** a közös beolvasztó keresése a Strong nélküli LXX-szavakat nem látja (bukó minta: `naplok/BEOLVASZTAS/sece_itelet/bukominta_g4088.txt` a gyűjtőágon).
+- **A kész-jelölés elmaradt:** a `terv_futtat.py kesz 241 KI23.11 --pr 1445` elutasította, mert a merge-commit diffjében a gyűjtőágba beolvasztott main fájljai is benne vannak (írhatón kívül: `FELADATOK.md`, `naplok/F241_IRANYITAS.md`, `naplok/F241_KI23_12/`). Kapitányi döntés, 2026-12-23.
+
 ## Nyitott kérdések
 
 | azonosító | dátum | kérdező (ág) | kérdés (röviden; a teljes szöveg az ágon) | állapot | válasz |
