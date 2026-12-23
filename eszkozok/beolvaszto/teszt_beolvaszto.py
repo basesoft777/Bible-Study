@@ -2366,11 +2366,29 @@ def test_y3_magaban_eleg():
             _hiba_varhato(lambda: B.Jegyzek.betolt(g), resz)
 
 
+@contextlib.contextmanager
+def _visszaallit_vak(sha):
+    try:
+        yield
+    finally:
+        B.LSJ_VAK_SHA1 = sha
+
+
+def _lsj_vak_ir(g, sorok):
+    """Teszt-ítéletfájl a `(csoport, strong, ítélet)` sorokból; a lenyomata (a `LSJ_VAK_SHA1` alakjában)."""
+    _ir(g, B.LSJ_VAK_UT, ['# teszt', _sor('tetel', 'csoport', 'strong', 'perseus_itelet')] +
+        [_sor('T', *x) for x in sorok])
+    par = sorted('%s\t%s' % x[1:] for x in sorok if not x[0].startswith('ep_'))
+    return hashlib.sha1('\n'.join(par).encode('utf-8')).hexdigest()
+
+
 def test_y3b_lsj_perseus_magaban():
     """Magában elég a Perseus mért tanú az LSJ-n is, de csak a 292 pótolt szócikkre; a küszöbök változatlanok."""
     LSJ = 'konkordancia/LSJ_teljes.tsv'
-    with ideiglenes_repo() as g:
+    eredeti_vak = B.LSJ_VAK_SHA1
+    with ideiglenes_repo() as g, _visszaallit_vak(eredeti_vak):
         os.makedirs(os.path.join(g, 'adat'), exist_ok=True)
+        B.LSJ_VAK_SHA1 = _lsj_vak_ir(g, [('gepi', 'G0153', 'sajat')])    # más módszer sora: a rendes feltételek élnek
         lista = os.path.join(g, *B.LSJ_LISTA_UT.split('/'))
         shutil.copyfile(os.path.join(GYOKER, *B.LSJ_LISTA_UT.split('/')), lista)
         benne, kivul = 'G0089', 'G0002'                             # perseus_csere, ill. nincs_szocikk
@@ -2443,12 +2461,14 @@ def test_y3c_lsj_vak_itelet():
         _mert_repo(g, gyenge)
 
         def itelet_fajl(kulcsok):
-            rossz = ('G1390', 'G1650')
-            _ir(g, B.LSJ_VAK_UT, ['# teszt', _sor('tetel', 'csoport', 'strong', 'perseus_itelet')] +
-                [_sor('T', 'dontes_pontos', k, 'vegyes' if k in rossz else 'sajat') for k in kulcsok] +
-                [_sor('T', 'gepi', gepi, 'sajat')])
-            par = sorted('%s\t%s' % (k, 'vegyes' if k in rossz else 'sajat') for k in kulcsok) + ['%s\tsajat' % gepi]
-            return hashlib.sha1('\n'.join(sorted(par)).encode('utf-8')).hexdigest()
+            return _lsj_vak_ir(g, [('dontes_pontos', k, 'vegyes' if k in B.LSJ_NEM_JO else 'sajat') for k in kulcsok] +
+                               [('gepi', gepi, 'sajat')])
+
+        def mas_uton(strong):
+            """Két független tanúval, Perseus nélkül."""
+            r = cs('angol', 'ANGOL', tabla=LSJ, k='Strong_padded=' + strong, mezo='Teljes_szocikk',
+                   tanuk='TAHOT::1Móz 1:1::igazol::%s ;; KAROLI::1Móz 1:1::igazol::Kezdetben' % BRESIT)
+            return B.tanu_itelet(r, B.Jegyzek.betolt(g), g)
 
         def itelet(strong):
             _ir(g, 'naplok/M/eredmeny.tsv', [_sor('kulcs', 'alak'), _sor('Strong_padded=' + strong, 'section')])
@@ -2459,7 +2479,14 @@ def test_y3c_lsj_vak_itelet():
 
         eredeti = B.LSJ_VAK_SHA1
         try:
-            assert B.okkod(itelet(pontos_jo)[1]) == 'mert_vak'      # nincs ítéletfájl: rendes feltételek
+            _hiba_varhato(lambda: itelet(pontos_jo), 'vak ítéletei hiányoznak')     # hiányzó ítéletfájl a 292 kulcson: hiba
+            _mert_repo(g, dict(gyenge, vak_helyes='50', vak_osszes='50', fajta_helyes='50', fajta_osszes='50'))
+            _hiba_varhato(lambda: itelet(pontos_jo), 'vak ítéletei hiányoznak')     # jó arányokkal is
+            for k in B.LSJ_NEM_JO:                                  # a két nem jó sor ítéletfájl nélkül sem megy be
+                assert B.okkod(itelet(k)[1]) == 'mert_vak' and 'semmilyen úton' in itelet(k)[1], itelet(k)
+                assert B.okkod(mas_uton(k)[1]) == 'mert_vak', mas_uton(k)
+            assert mas_uton(pontos_jo) == (True, 'rendben'), mas_uton(pontos_jo)
+            _mert_repo(g, gyenge)
             B.LSJ_VAK_SHA1 = itelet_fajl(pontos)
             assert itelet(pontos_jo) == (True, 'rendben'), itelet(pontos_jo)
             for k in ('G1390', 'G1650'):

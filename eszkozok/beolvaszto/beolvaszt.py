@@ -81,9 +81,11 @@ MERT_MAGABAN_TABLA = 'adat/bdb_'                    # magában elég mért tanú
 # eltérő lista megállítja a futást.
 LSJ_TABLA, LSJ_MEZO, LSJ_CSALAD = 'konkordancia/LSJ_teljes.tsv', 'Teljes_szocikk', 'perseus'
 LSJ_TANU = 'PERSEUS_XML'
+# A két nem „jó” ítéletű pótolt szócikk: az LSJ-cellájuk semmilyen úton (mért tanú, két tanú, alaki szabály) nem írható.
+LSJ_NEM_JO = ('G1390', 'G1650')
 # A KI23.3 vak ítéletei (a szerkesztő, 2026-12-23: „Igen, elég”): ha egy módszer (a lista `modszer` oszlopa) MINDEN sorát vak
 # ítélő megítélte, a 292 kulcson az 50 alatti vak minta és a 98% alatti arány sem akadály, de csak a „jó” ítéletű sor megy be.
-# Hiányos ítéletnél (vagy hiányzó fájlnál) a mért tanú rendes feltételei élnek. A lenyomat a nem `ep_` csoportok (strong, ítélet)
+# Hiányos ítéletnél a mért tanú rendes feltételei élnek; a 292 kulcson a hiányzó ítéletfájl hiba. A lenyomat a nem `ep_` csoportok (strong, ítélet)
 # párjaié; eltérő tartalom megállítja a futást.
 LSJ_VAK_UT = 'naplok/BEOLVASZTAS/tobbi/lsj_vak_itelet.tsv'
 LSJ_VAK_SHA1 = '6524d60ea4bdc74c364392b822f089a60096cf69'
@@ -515,15 +517,15 @@ class Jegyzek:
         None (nincs ítélet vagy a módszer ítélete hiányos: a rendes feltételek élnek)."""
         if self._lsj_vak is None:
             bajtok = fajl_bajtok(os.path.join(self.gyoker, *LSJ_VAK_UT.split('/')))
-            itelet = {}
-            if bajtok is not None:
-                sorok = [x.rstrip('\r').split('\t') for x in bajtok.decode('utf-8-sig').split('\n')]
-                sorok = [x for x in sorok if x != [''] and not x[0].startswith('#')]
-                itelet = {d['strong']: d['perseus_itelet'] for d in (dict(zip(sorok[0], x)) for x in sorok[1:])
-                          if not d.get('csoport', '').startswith('ep_')} if sorok else {}
-                lenyomat = hashlib.sha1('\n'.join(sorted('%s\t%s' % p for p in itelet.items())).encode('utf-8')).hexdigest()
-                if lenyomat != LSJ_VAK_SHA1:
-                    raise Hiba('az LSJ vak ítéletei eltérnek a jóváhagyottól: %s' % LSJ_VAK_UT)
+            if bajtok is None:
+                raise Hiba('az LSJ vak ítéletei hiányoznak: %s' % LSJ_VAK_UT)
+            sorok = [x.rstrip('\r').split('\t') for x in bajtok.decode('utf-8-sig').split('\n')]
+            sorok = [x for x in sorok if x != [''] and not x[0].startswith('#')]
+            itelet = {d['strong']: d['perseus_itelet'] for d in (dict(zip(sorok[0], x)) for x in sorok[1:])
+                      if not d.get('csoport', '').startswith('ep_')} if sorok else {}
+            lenyomat = hashlib.sha1('\n'.join(sorted('%s\t%s' % p for p in itelet.items())).encode('utf-8')).hexdigest()
+            if lenyomat != LSJ_VAK_SHA1:
+                raise Hiba('az LSJ vak ítéletei eltérnek a jóváhagyottól: %s' % LSJ_VAK_UT)
             self._lsj_vak = itelet
         if strong not in self._lsj_vak:
             return None
@@ -797,6 +799,10 @@ def tanu_bont(mezo):
 
 def tanu_itelet(sor, jegyzek, gyoker):
     """(elfogadva, ok-szöveg). Az ok-szöveg első szava az okkód (`OKKODOK`), elfogadásnál 'rendben'."""
+    if (sor['tabla'], sor['mezo']) == (LSJ_TABLA, LSJ_MEZO):
+        tiltott = sorted(set(kulcs_bont(sor['kulcs']).values()) & set(LSJ_NEM_JO))
+        if tiltott:
+            return False, 'mert_vak: a %s saját vak ítélete nem „jó”: semmilyen úton nem írható be' % ', '.join(tiltott)
     mezo = sor.get('tanuk') or ''
     if not mezo.strip():
         return False, 'tanu_nelkul'
