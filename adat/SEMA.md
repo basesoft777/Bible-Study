@@ -3542,9 +3542,12 @@ fölötti, a mért növekménynél kisebb vagy nem mért alapra hivatkozó (mér
 
 **Gépi** tábla: csak a `python eszkozok/lap_hibaszam.py --meres --elonezet-gyoker <mappa> [--fej <commit>]` írja, kézzel
 szerkeszteni tilos (a kézi szám az E56 F2-je). Egy sor egy (ok, lap) pár: a terv (`naplok/F241_KI16_TERV_2026-12-21.md`)
-3. pontjának 14 oka × a négy lap (HAMART-001, ISTENTISZT-001: kiadandó; TEREMT-001, ANTROP-001: a szám nem nőhet), mindig
-mind az 56 sor. A számot a kész lap szövegén a mérő három modulja adja (`eszkozok/ki16_szamlalo/{generator,adat,proza}.py`,
-`talalatok(lap_id, szoveg)`); a lapot a mérés nem generálja, a mappában kell állnia (`lexikon/<ID>_TUDOMANYOS.md` vagy
+3. pontjának 14 oka × minden mért lap, mindig teljes téglalap. A lapok köre az `adat/motivumok.tsv` `id` oszlopa (HAMART-001,
+ISTENTISZT-001: kiadandó, nem maradhat ki), a nem generálható lapok nélkül: ezeket a gép a
+`naplok/KI16_meres/lapmeres/<fej7>_kimaradt.tsv` fájlba írja (első sora `# fej=<40 hex> | <proveniencia>`, fejléce `lap ok`,
+üresen is áll; a lapok mappájának `NEM_GENERALHATO.tsv`-jéből). Az alapon mért lap nem tűnhet el (F3). A számot a kész lap szövegén a mérő három modulja adja (`eszkozok/ki16_szamlalo/{generator,adat,proza}.py`,
+`talalatok(lap_id, szoveg)`); a lapot a mérés nem generálja (azt a `--generalj --elonezet-gyoker <repón kívüli mappa>`
+végzi a HEAD-hez), a mappában kell állnia (`lexikon/<ID>_TUDOMANYOS.md` vagy
 `lap/lexikon/…`). A mérés mellé a gép a találatlistát is írja: `naplok/KI16_meres/lapmeres/<fej7>.tsv` (első sora
 `# fej=<40 hex> | <proveniencia>`, fejléce `lap sor ok_id idezet`, soronként egy találat). Az alapmérés a KI16.5. Az első
 sorok `#` megjegyzések. A tábla üres (csak fejléc) a KI16.5 előtt.
@@ -3552,7 +3555,7 @@ sorok `#` megjegyzések. A tábla üres (csak fejléc) a KI16.5 előtt.
 | Oszlop | Tartalom |
 |---|---|
 | `ok_id` | a 14 ok egyike (`KI-ATLAG`, `EREDET-SZURO`, `F-TART`, `OSHL-BDB`, `LXX-TOCSALAD`, `LXX-TOKEN`, `NEV-DOMAIN`, `K-INDOK`, `THAYER-OCR`, `L11-SORREND`, `L12-BETUCSERE`, `BDB-VERSHIV`, `USZ-ONOMA`, `PROZA-TENY`) |
-| `lap` | a négy lapazonosító egyike |
+| `lap` | egy mért lap azonosítója (`adat/motivumok.tsv`) |
 | `szam` | a találatok száma a lapon (nemnegatív egész); egyezik a találatlista (ok, lap) sorainak számával |
 | `fej` | a commit teljes (40 jegyű) hash-e, amelyből a mért lapok generálódtak; a táblában egy érték |
 | `lap_sha256` | a mért lap fájljának SHA-256-ja (64 kis hex); laponként egy érték |
@@ -3593,12 +3596,12 @@ fogadja el, ha a diff lapbemenetet nem érint, az alapon sincs mérés, és kés
 (merge-base) még nincs `eszkozok/lap_hibaszam.py`, vagyis a PR hozza be a kaput, a CI-ben a „nincs
 mérés” nem bukik (nincs mihez mérni); amint a kapu a main-en áll, a szabály teljes. A CLI (`--kapu`, `--ki18-kapu`)
 az üres táblán mindig bukik. **Kijárat (gépi):** a lapbemenetet vagy mérőt érintő PR akkor zöld, ha a saját fejére
-újramérték: `python eszkozok/lap_hibaszam.py --meres --elonezet-gyoker <a fej négy lapjának mappája> --fej HEAD`, majd a
-tábla és a találatlista commitja (a mérés utáni commit lapbemenetet nem érinthet); a bukási üzenet ezt a parancsot
+újramérték: `python eszkozok/lap_hibaszam.py --generalj --elonezet-gyoker <mappa>`, majd `--meres --elonezet-gyoker <mappa>
+--fej HEAD`, majd a tábla és a `lapmeres/` fájlok commitja (a mérés utáni commit lapbemenetet nem érinthet); a bukási üzenet ezt a parancsot
 kiírja. **Következmény, szándékosan:** a KI16.5 alapmérése előtt minden lapbemenetet érintő PR bukik (az üzenet: „a KI16.5
 alapmérés hiányzik”); utána minden ilyen PR újramérést kíván (a csak döntést hozó, `DONTESEK.md`-t vagy `dontesek/uj/*.md`-t író PR nem: a B51 nem lapbemenet), a lapgenerálás a VPS gépsorán megy (a CI lapot nem
 generál). **Állapot** (a kimenet táblája): `KÉSZ` (0), `KIVÉTEL` (a szám legfeljebb a kivétel `db`-je), `NYITOTT`.
-**KI18:** `--ki18-kapu --egyezes <mappa>`: a KI18-ban generált négy lap sha256-ja a táblabeli; eltérésnél BUKÁS és
+**KI18:** `--ki18-kapu --egyezes <mappa>`: a KI18-ban generált mért lapok sha256-ja a táblabeli; eltérésnél BUKÁS és
 megállás. **A Codex-bírálat (#1354) után:** a lap sha256-ja a CRLF -> LF normalizált bájtokra készül (platformfüggetlen);
 a Git-utak idézőjel nélkül (`core.quotepath=false`), az idézőjelezett ékezetes út visszafejtve; a TSV-fejléc BOM-ja nem
 hiba; a törölt fájl is lapbemenet, ha a lapkód a nevét említi (`adat/`) vagy a modulját importálja (`eszkozok/*.py`); az
@@ -3614,7 +3617,7 @@ repóban hiányzik az `eszkozok/lap_hibaszam.py`, HIBA; a változáslista nélk�
 
 **Kézi** tábla, csak döntéssel. Egy sor azt mondja ki, hogy a kiadandó lapon (HAMART-001, ISTENTISZT-001) egy kész ok
 legfeljebb `db` találata a kiadásban maradhat. A kivétel nem nulla: a szám a 2.105-ben változatlanul áll, a pár állapota
-`KIVÉTEL`, nem `KÉSZ`; a kész állapot csak kivétel nélkül áll (a 0-s pár kivételsora F4). A TEREMT-001 és az ANTROP-001
+`KIVÉTEL`, nem `KÉSZ`; a kész állapot csak kivétel nélkül áll (a 0-s pár kivételsora F4). A többi mért
 lapra kivétel nem áll: ott a szám nem nőhet (F3), kivétellel sem. A fájl fejléccel, üresen is áll (a hiánya F7). Az első
 sorok `#` megjegyzések.
 

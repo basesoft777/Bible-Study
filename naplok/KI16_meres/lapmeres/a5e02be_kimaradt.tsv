@@ -1,0 +1,7 @@
+# fej=a5e02be66500823418a69884f09eaa378cb4581c | scope=ISTENTISZT-001, TEREMT-001, ANTROP-001, HAMART-001 | forras=python eszkozok/lap_hibaszam.py --meres (eszkozok/ki16_szamlalo/{generator,adat,proza}.py) | ts=2026-12-22T22:43:31Z
+lap	ok
+KIRALY-001	BUKÁS (KIRALY-001): B47: a(z) kivonat rés forrása (tematikus_lezart/Melkizedek_tematikus.md) nem a motívum kézi forrása (motivumok/KIRALY-001.md)
+ALVIL-001	BUKÁS (ALVIL-001): B47: a kézi forrássor `forras=` értéke nem fájl és nem ismert beolvasási mód: 'LXX_OS/*.tsv'
+MENNY-001	BUKÁS (MENNY-001): B47: a(z) kivonat rés forrása (tematikus_lezart/Isten_fiai_Nefilim_Gibborim_tematikus.md) nem a motívum kézi forrása (motivumok/MENNY-001.md)
+HODIT-001	BUKÁS (HODIT-001): B47: a(z) kivonat rés forrása (tematikus_lezart/Rafaim_tematikus.md) nem a motívum kézi forrása (motivumok/HODIT-001.md)
+TEREMT-002	BUKÁS (TEREMT-002): B47: a(z) TEREMT-002 Kivonatában kézi forrássor vagy belső jelölő áll (a Kivonat próza)
