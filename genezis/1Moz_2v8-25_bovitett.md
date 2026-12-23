@@ -231,7 +231,7 @@ A 2/a-2/e technikasor lefutott a study mind a 14 kulcsszavára. 2026.09.05-i ret
 |---|---|---|---|---|---|---|
 | גַּן / gan (H1588) | ✅ | ← H1598 "védeni" — triviális | 42 | nincs önálló | nem releváns | megerősítve |
 | עֵדֶן / éden (H5731) | ✅ | ← H5730 "gyönyör" — triviális (már a jelentés-oszlopban) | 16 | nincs önálló | nem releváns | megerősítve |
-| עֵץ הַחַיִּים / ec ha-chajjím (H6086+H2416) | ✅ | H6086←H6095 "bezárni" triviális; H2416←H2421 "élni" triviális | 330 / 498 | nincs önálló | ✅ 1Móz 2:9 ↔ Jel 22:2 (μέσῳ, *meszó*; a közös szó a fa helyét jelöli) | megerősítve |
+| עֵץ הַחַיִּים / ec ha-chajjím (H6086+H2416) | ✅ | H6086←H6095 "bezárni" triviális; H2416←H2421 "élni" triviális | 330 / 498 | nincs önálló | ✅ 1Móz 2:9 ↔ Jel 22:2 (μέσῳ, *meszó*; a 2:9-ben a fa, a Jel 22:2-ben az utca közepe) | megerősítve |
 | עֵץ הַדַּעַת טוֹב וָרָע (H6086+H1847) | ✅ | H1847←H3045 "tudni" triviális | 92 | nincs önálló | nem releváns | megerősítve |
 | עָבַד / avad (H5647) | ✅ | nincs (primitív gyök) | 288 | nincs önálló | nem releváns | megerősítve |
 | שָׁמַר / sámár (H8104) | ✅ | nincs (primitív gyök) | 469 | nincs önálló | nem releváns | megerősítve |

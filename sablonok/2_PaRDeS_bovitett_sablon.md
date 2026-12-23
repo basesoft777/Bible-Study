@@ -1,5 +1,7 @@
 # 2. Tanulmány sablon (PaRDeS) — teljes, részletes verzió
 
+*v27 — 2026-12-23 (F75 TM6: a 7. szakasz mintatáblájában az előfordulás-oszlop neve kimondja, hogy szót számol, nem igehelyet.)*
+
 *v26 — 2026.12.23 (F74 TG2.1, DT1258: az elavult alap sablon archívumban, a hivatkozott négy hely szövege ide került (1. pont; a 6. pontban a Hermeneutika, a Bibliai nyelvek, a Történelmi és kulturális kontextus), és öt szabályrésze a 3. pontba (Peshat, Remez, Drash, Sod). A 6. pontból kikerült az „Alkalmazás és tanítványság” és a nevesített tanítói keresés módszere; a „Vitatott pontok jelzése” kimondja, kire lehet hivatkozni (DT1244). A címsor-példák a rövid könyvnévvel állnak (E8).)*
 
 *v25 — 2026.11.16 (F224, a független ellenőrzés javítóköre): a pótolt blokk jelölése a fejléc helyett külön sorban, a kezdőjelölő előtt (a kinyerő a fejlécben pontosan három mezőt fogad el); a funkció-pont az érvnaplóra hivatkozik (`naplok/ERVNAPLO_<ID>.md`).*

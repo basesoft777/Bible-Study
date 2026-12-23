@@ -1,6 +1,6 @@
 Modell: `claude-opus-5-6`. F75 TM6.1, zárómenet: a 23 régi tanulmány maradék hibái — menetnapló (2026-12-23)
 
-**Mért lelet:** 88 élő sorból 83 javítva, 2 meghagyva (a szerkesztő 2. döntése), 1 elvetve, 1 javaslat, 1 a kapitányé; megdőlt érv, Sod-állítás vagy motívumhatár: 0; kérdés nyitva: 1 (a Melkizedek-tanulmány tanítói része).
+**Mért lelet:** 88 élő sorból 83 javítva, 2 meghagyva (a szerkesztő 2. döntése), 1 elvetve, 1 javaslat, 1 a kapitányé; megdőlt érv, Sod-állítás vagy motívumhatár: 0; kérdés nyitva: 2 (a Melkizedek-tanulmány tanítói része, a `tanito-kereso` ügynök), mindkettő a szerkesztőnél. A független ellenőr 7 eltérést talált, mind javítva; az „Észrevett” listából további 3 javítva, 1 elvetve, 1 a zárójelentésbe kerül.
 
 *Bemenet: `naplok/TANULMANY_JAVITAS_TM6_lista.tsv` (106 sor, ebből 18 `MAR_JAVITVA`). Szabályok: `naplok/F75_MENET_BRIEF.md`, `naplok/F75_IRANYITAS.md`; a nyolc döntés a feladatleírásé (TM6.1). Ág: `claude/f75-tm6-1`. A „hely” a javítás előtti sorszám, a „#” a lista sora.*
 
@@ -41,8 +41,8 @@ Modell: `claude-opus-5-6`. F75 TM6.1, zárómenet: a 23 régi tanulmány maradé
 | 26 | `1Moz_9v18-29_bovitett.md` | 179 | GEPIES | **javítva**: 185 → 186 |
 | 27 | `1Moz_12v1-20_bovitett.md` | 193 | GEPIES | **javítva**: 164 → 165 |
 | 28 | `1Moz_9v1-17_bovitett.md` | 174 | SZOVEG | **javítva**: a hely nem igazolható (az *Isten városa* XV–XVI. könyve megnyitva, a Noé-szövetségről nem szól, a XV. 17–27. és a XVI. 22–43. fejezet csak gépi összefoglalóból nézve), ezért a hivatkozás kikerült; a szövetség egyetemessége a 9:9-17 szövegére hivatkozik |
-| 29 | `1Moz_9v1-17_bovitett.md` | 130 | SZOVEG | **javítva**: a visszautalás törölve, a képviselő John Whitcomb |
-| 30 | `1Moz_9v1-17_bovitett.md` | 116 | SZOVEG | **javítva**: *záchar* mindkét tanulmányban (8:1-22 is); az „Isten megemlékezett (*zácsár*)” a motívumnaplóban változatlan |
+| 29 | `1Moz_9v1-17_bovitett.md` | 130 | SZOVEG | **javítva**: a visszautalás törölve; a képviselő Keil és Delitzsch, megnyitott forrással (javítókör) |
+| 30 | `1Moz_9v1-17_bovitett.md` | 116 | SZOVEG | **javítva**: *záchar* mindkét tanulmányban (8:1-22 is); a motívumnapló élő szövegében is (javítókör) |
 | 31 | `1Moz_14_bovitett.md` | 118 | SZOVEG | **javítva**: a félmondat törölve |
 | 32 | `1Moz_14_bovitett.md` | 122 | GEPIES | **javítva**: „a mi azt teszi: békesség királya” → „azaz békesség királya” |
 | 33 | `1Moz_14_bovitett.md` | 100 | DONTES | **javítva**: 1. döntés: a három név marad, a pont megjegyzés; a 6. pont és az önellenőrzés igazítva |
@@ -65,7 +65,7 @@ Modell: `claude-opus-5-6`. F75 TM6.1, zárómenet: a 23 régi tanulmány maradé
 | 50 | `1Moz_16_bovitett.md` | 135 | SZOVEG | **javítva**: a címke „Újszövetségi visszatekintés” |
 | 51 | `1Moz_16_bovitett.md` | 133 | SZOVEG | **javítva**: mind a felsorolt helyen, és ugyanez a 3:7-24, a 4:25–5:32 és a 6:1-8 tanulmányban |
 | 52 | `1Moz_2v4-7_bovitett.md` | 66 | GEPIES | **javítva**: נֶפֶשׁ חַיָּה (*nefes chajjá*) |
-| 53 | `1Moz_2v8-25_bovitett.md` | 245 | SZOVEG | **javítva**: a lelet a H6086 sorában, a H6174 cellája „nem releváns” |
+| 53 | `1Moz_2v8-25_bovitett.md` | 245 | SZOVEG | **javítva**: a lelet a H6086 sorában (a cella szövege a javítókörben pontosítva), a H6174 cellája „nem releváns” |
 | 54 | `1Moz_2v8-25_bovitett.md` | 172 | GEPIES | **javítva**: „És megmutatá nékem az élet vizének tiszta folyóját… életnek fája vala, mely tizenkét gyümölcsöt terem vala…” |
 | 55 | `1Moz_2v8-25_bovitett.md` | 178 | SZOVEG | **javítva**: Károli-szöveg, a héber igék a magyarázatban |
 | 56 | `1Moz_2v8-25_bovitett.md` | 199 | SZOVEG | **javítva**: a bekezdés törölve, az önellenőrzés igazítva |
@@ -76,7 +76,7 @@ Modell: `claude-opus-5-6`. F75 TM6.1, zárómenet: a 23 régi tanulmány maradé
 | 61 | `1Moz_3v7-24_bovitett.md` | 137 | SZOVEG | **javítva**: feltételes alak („ha … egyénileg olvassuk”) |
 | 62 | `1Moz_3v7-24_bovitett.md` | 175 | SZOVEG | **javítva**: a „tudatosan” kikerült, a ⇒ jel feltételhez kötve; az idézet Károli |
 | 63 | `1Moz_3v7-24_bovitett.md` | 270 | GEPIES | **javítva**: a cím az egész szakasszal törölve |
-| 64 | `1Moz_3v7-24_bovitett.md` | 280 | SZOVEG | **javítva**: a teljes fájlvégi szakasz törölve (a tartalma a 7. szakaszban áll) |
+| 64 | `1Moz_3v7-24_bovitett.md` | 280 | SZOVEG | **javítva**: a teljes fájlvégi szakasz törölve (a tartalma a 7. szakaszban áll; a H5903 3:10-es és 3:11-es helye a javítókörben került vissza) |
 | 65 | `1Moz_9v18-29_bovitett.md` | 140 | GEPIES | **javítva**: régen → egykor |
 | 66 | `1Moz_9v18-29_bovitett.md` | 77 | GEPIES | **javítva**: Sém Istene, néki → Sémnek Istene, néki |
 | 67 | `1Moz_9v18-29_bovitett.md` | 76 | DONTES | **javítva**: 6. döntés: új vitatott pont megnyitott forrású képviselőkkel; a Sod nem változott |
@@ -144,11 +144,25 @@ A forrásokat olvasó alágens nyitotta meg és idézte; én a jelentését hasz
 
 ## Észrevett, nem javított
 
-- `1Moz_7v1-24`: az önellenőrzés és a vitatott pont a „Whitcomb & Morris” párost nevezi meg; a 8. döntés csak az 1Móz 4:25–5:32-re szólt.
-- `1Moz_3v7-24`, Máté 27:51: „a szöveg tudatosan idézi fel”, képviselő nélkül.
-- `1Moz_7v1-24`: a *nismat rúach chajjím* mint motívumjavaslat a motívumnaplóban nem szerepel; a lelet a tanulmány Remez részében megmaradt.
-- `sablonok/2_PaRDeS_bovitett_sablon.md`: a 7. szakasz mintatáblájának oszlopneve még „2/c Teljes-előfordulás”; a fájl nem volt az írható körben.
-- A motívumnapló a *záchar* igét *zácsár* alakban írja.
+- `1Moz_7v1-24`: „Whitcomb & Morris”: marad a kapitány döntésével, a zárójelentésbe kerül.
+- `1Moz_7v1-24`: a *nismat rúach chajjím* mint motívumjavaslat: elvetve (a kapitány); a lelet a tanulmány Remez részében megmaradt.
+
+## Javítókör (2026-12-23, `naplok/ELLENOR_F75_TM6-1.md` és a 4. kapitány besorolása szerint)
+
+| # | Tétel | Állapot |
+|---|---|---|
+| 1 | 3:7-24: a H5903 a 3:10-ben és a 3:11-ben is áll | **javítva**, proveniencia-sorral |
+| 2 | 9:18-29: elszakadt visszautalás | **javítva**: a „Ki lakik Sém sátraiban” bekezdés a „Khám vétkének” bekezdés után áll, szövegváltozás nélkül |
+| 3 | 2:8-25: a μέσῳ (*meszó*) cellája | **javítva**, a kapitány szövegével |
+| 4 | 9:1-17: Whitcomb forrás nélkül | **javítva**: az olvasat képviselője Keil és Delitzsch (biblehub.com/commentaries/kad/genesis/9.htm, a gazda maga nyitotta meg). Ők az eső hiányára épülő indokot elvetik, ezért az kikerült; érv, Sod-állítás nem épült rá |
+| 5 | 7. sablon: a megszűnt 5. pontra mutat | **javítva**, az ellenőr mondatával |
+| 6 | két `motivumok/naplok/` fájl régi útvonala | **javítva**, csak az útvonal és a névelő |
+| 7 | névelő két briefben | **javítva** |
+| 8 | 3:7-24, Mt 27:51: „tudatosan idézi fel” | **javítva** |
+| 9 | 2. sablon: az oszlop neve | **javítva** (v27) |
+| 10 | motívumnapló: zácsár | **javítva** az élő szövegben: *záchar*; a régi changelog-bejegyzések és a PISZKOZAT-tábla változatlan |
+
+- scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H5903 | n=10 | ts=2026-12-23T22:18Z (10 szó; köztük 1Móz 3:7, 3:10, 3:11)
 
 ## Ellenőrzés
 

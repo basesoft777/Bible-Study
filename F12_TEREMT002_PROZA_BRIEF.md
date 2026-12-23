@@ -130,7 +130,7 @@ A generátor DT187-mutatójának kivezetése itt történik: `_TEREMT002_MUTATO`
 
 A régi 58 `lxx-hid` audit-sor kivezetett forrásra mutat; a három vers sora friss `lekerdez.py lxx-hid` futással újraírandó (az `auditok.tsv`-be). Commit: `F12.4: TEREMT-002 LXX-döntések`.
 
-**5. 7. lépés (nevesített tanító).** A DT529 szerint. Ha fut: `tanito-kereso` subagent (webes lépés, a felhasználó tapasztalata szerint Sonnet), a `sablonok/7_PaRDeS_tanitoi_kereses_sablon.md` és a `archivum/sablonok/PaRDeS_tanitok_lista.md` szerint, kimenet: `motivumok/naplok/TEREMT-002_tanitoi_kereses.md`, önálló menet, saját fájl. Ha nem fut: `INAKTÍV` hiányjelzés a forrásban (a #64 L5-mintája). Commit: `F12.5: …`.
+**5. 7. lépés (nevesített tanító).** A DT529 szerint. Ha fut: `tanito-kereso` subagent (webes lépés, a felhasználó tapasztalata szerint Sonnet), a `sablonok/7_PaRDeS_tanitoi_kereses_sablon.md` és az `archivum/sablonok/PaRDeS_tanitok_lista.md` szerint, kimenet: `motivumok/naplok/TEREMT-002_tanitoi_kereses.md`, önálló menet, saját fájl. Ha nem fut: `INAKTÍV` hiányjelzés a forrásban (a #64 L5-mintája). Commit: `F12.5: …`.
 
 **6. Forrás: `motivumok/TEREMT-002.md` a 9_ sablon szerint (értelmező próza, egy kézben).**
 - A #64 prózája a sablon 4. pontjának szakaszrendjébe kerül, `<!-- RÉS-KEZDET: [rés] --> … <!-- RÉS-VÉGE -->` jelölőkkel (a `motivumok/ISTENTISZT-001.md` mintája).

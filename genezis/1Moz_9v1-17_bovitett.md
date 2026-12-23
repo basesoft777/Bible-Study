@@ -1,6 +1,6 @@
 # 1Móz 9:1-17 — bővített PaRDeS tanulmány
 
-*v4 — 2026-12-23 (F75, TM6. menet: az igazolhatatlan Ágoston-hivatkozás kikerült, a szövetség egyetemessége a szövegre hivatkozik; egy üres visszautalás törölve; a *záchar* ige átírása egységes; négy elavult előfordulásszám; a motívumnaplóra váró, elavult rész törölve; négyjegyű Strong-számok; az előfordulás-oszlop neve kimondja, hogy szót számol)*
+*v4 — 2026-12-23 (F75, TM6. menet: az igazolhatatlan Ágoston-hivatkozás kikerült, a szövetség egyetemessége a szövegre hivatkozik; a szivárvány újdonságának olvasatát a forrás nélküli Whitcomb & Morris helyett Keil és Delitzsch képviseli, az eső hiányára épülő indoklás kikerült; a *záchar* ige átírása egységes; négy elavult előfordulásszám; a motívumnaplóra váró, elavult rész törölve; négyjegyű Strong-számok; az előfordulás-oszlop neve kimondja, hogy szót számol)*
 
 *v3 — 2026-12-23 (F75, 1. menet: a hadi íj olvasata a Remezben és a Sodban feltételes, DT1239;
 a *kesét* vitájában Wenham és Westermann a másik oldalra került, a képviselők forrással; az
@@ -129,7 +129,7 @@ A jel elsődlegesen nem az embernek, hanem Istennek szól ("megemlékezem", nem 
 
 **A *kesét* (íj/szivárvány) kettős jelentése** — a szó a szivárvány négy helyén kívül (1Móz 9:13, 9:14, 9:16; Ez 1:28) íjat jelent, többnyire fegyvert (pl. 1Móz 48:22), és néhol Isten íjáról szól (Zsolt 7:13; Hab 3:9). Julius Wellhausen, Gerhard von Rad és H. F. Stander ezért úgy olvassa, hogy Isten a saját hadi íját teszi félre. Claus Westermann ezt elutasítja, mert sem a szövegben, sem a szövegkörnyezetben nem lát rá kapaszkodót; Stander összefoglalása szerint Gordon Wenham sem fogadja el. A kérdés nyitott: lehet tudatos szójáték, és lehet pusztán a természeti jelenség neve. *(Forrás: H. F. Stander, HTS 58/4 [2002], 1448–1449. és 1455–1456. o.; a többi szerzőre másodlagos.)* 【NAPLO: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H7198 | n=74 | ts=2026-12-23T15:24Z; a jelentés szerinti csoportosítás manual】
 
-**A szivárvány fizikai újdonsága vs. új jelentése** — egyes fiatal földes kreacionista olvasatok (John Whitcomb nyomán) szerint a szivárvány itt fizikailag is új jelenségként jelenik meg (az özönvíz előtti világban nem esett eső, hanem "pára" öntözte a földet, 2:6 alapján). A többségi tudományos exegézis (Wenham, Hamilton) ezt nem tartja szükségszerű olvasatnak — a szöveg csak azt állítja, hogy a szivárvány *jelentést* kap ezen a ponton, nem feltétlenül azt, hogy korábban fizikailag nem létezett.
+**A szivárvány fizikai újdonsága vs. új jelentése** — Keil és Delitzsch szerint a szivárvány itt fizikailag is új jelenség; ebből nem arra következtetnek, hogy az özönvíz előtt nem esett eső, hanem arra, hogy a légkör más volt ([kommentár az 1Móz 9-hez](https://biblehub.com/commentaries/kad/genesis/9.htm)). A többségi tudományos exegézis (Wenham, Hamilton) ezt nem tartja szükségszerű olvasatnak — a szöveg csak azt állítja, hogy a szivárvány *jelentést* kap ezen a ponton, nem feltétlenül azt, hogy korábban fizikailag nem létezett.
 
 ---
 
@@ -189,7 +189,7 @@ Lásd a Remez pontban a *kesét* kettős jelentését, valamint a Megjegyzés-do
 Az ókori közel-keleti jogrendszerekben (pl. Hammurapi törvénykönyve) a vérontásért járó büntetés gyakran társadalmi osztály szerint differenciált — a Genezis 9 szövege ezzel szemben egyetemes, minden emberre azonos módon érvényes normát fektet le, amelynek alapja nem a társadalmi státusz, hanem az Isten-képmás.
 
 **Vitatott pontok jelzése**
-Lásd a PaRDeS keretrendszer ⚠️ pontjában fent (a *kesét* kettős jelentése — Wellhausen, von Rad, Stander ↔ Westermann, Wenham; a szivárvány fizikai újdonsága — népszerű fiatal földes olvasat vs. többségi exegézis).
+Lásd a PaRDeS keretrendszer ⚠️ pontjában fent (a *kesét* kettős jelentése — Wellhausen, von Rad, Stander ↔ Westermann, Wenham; a szivárvány fizikai újdonsága — Keil és Delitzsch ↔ Wenham, Hamilton).
 
 ---
 
@@ -213,7 +213,7 @@ A 2/a-2/e technikasor lefutott a study mind a 7 kulcsszó-sorára. 2026.09.05-i 
 
 ## Formai önellenőrzés (elvégezve)
 - ✅ Kiejtés minden görög/héber szónál feltüntetve
-- ✅ ⚠️ pontok nevesített képviselőkkel (Wellhausen, von Rad, Stander, Westermann, Wenham, Hamilton)
+- ✅ ⚠️ pontok nevesített képviselőkkel (Wellhausen, von Rad, Stander, Westermann, Wenham, Hamilton, Keil és Delitzsch)
 - ✅ Arányok: Peshat + Drash legrészletesebb, Sod tömör, Alapkérdések rövid
 - ✅ 4 formátum: inline blokkok, irányjelölés, félkövér kulcsszó, Károli-idézet, kiejtés
 - ✅ Sod fegyelem: a félretett íj képe feltételes, a jel Istennek szóló volta a 9:15-16-ból levezetett

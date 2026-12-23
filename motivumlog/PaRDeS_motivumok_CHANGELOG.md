@@ -4,7 +4,7 @@
 
 ---
 
-*v57 — 2026-12-23 (F75 TM6: az *inná* [H6031] második helye 16:11 helyett 16:9, négy helyen; az Ef 4:24 az *eikón* [G1504] igehelyei közül kikerült, mert a szó nem áll benne, tematikus párhuzamként marad. A motívumok határa, számlálása és küszöbe nem változott.)*
+*v57 — 2026-12-23 (F75 TM6: az *inná* [H6031] második helye 16:11 helyett 16:9, négy helyen; az Ef 4:24 az *eikón* [G1504] igehelyei közül kikerült, mert a szó nem áll benne, tematikus párhuzamként marad; a *záchar* [H2142] átírása egységes, korábban zácsár. A motívumok határa, számlálása és küszöbe nem változott.)*
 
 *v56 — 2026.09.11 (a "bűn következményeinek gyűrűzése" motívum
 [`[ID: HAMART-001]`] ✅ LEZÁRVA, önálló tematikus tanulmányban
