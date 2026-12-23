@@ -52,3 +52,10 @@ sor	hash	igehely	itelet	tanu	megjegyzes
 
 ### Javítási javaslatok
 1. `cimke()` bontsa ki a tartományokat. 2. `_karoli`: `igaz` csak a `adat/karoli_strong/parok_*.tsv` versenkénti megerősítésével. 3. `sajat` görög megfelelőkkel. 4. Gépi `igaz` csak akkor, ha minden tagmondathoz van vizsgálat. 5. Egy fogalom a „szó szerinti visszatérés”-re (döntés kell). 6. Utasítás: nem igazolt ok-állítás soha nem `igaz`. 7. Szótár-sorokhoz a szó valódi helye a fejezetben. 8. Visszatérésnél két tanú; a gépi hiány-tanú is „horgony” jelölésű.
+
+## Megállás (2026-12-23, kapitány)
+
+A 631 sor olvasói ítélete és az új próba nem indul; új hatókör a szerkesztő döntése után jön. A javító alágens leállítva, a `csomag.py` a `45c0bb3a7` állapotában maradt (a fenti hibákkal; a gépi ítéletei nem használhatók).
+
+- Összesítő sorok eltérése (60/58, 18/15, 68/67): a hiányzó versek a `jeloltek.tsv`-ben külön sorban állnak (Jób 12:10, Jón 4:8: 628–629. sor; a 731. és 732. sor `forras_kereses`-e nevezi meg a sajátjait).
+- Glossza-mintából származó indokok: `F123_HAMART2_u1_blokkok.py` (HAMART-001, 735–811 közötti sorok) és `F239_U1_02_osztaly.py` (TEREMT-001, 933–962).
