@@ -86,7 +86,7 @@ A Sod második mondata (a jel Istennek szól) **nem** épül a hadi íjra: a 9:1
 | nem dönthető el | Roop (1987, 72. o.), vö. Kenneth Mathews | Stander, uo. 1449. o.; másodlagos |
 | régi zsidó olvasat | Ramban: a lefelé fordított íj a béke jele, de a szivárvány természeti jelenség | Ramban az 1Móz 9:12-höz ([Sefaria](https://www.sefaria.org/Ramban_on_Genesis.9.12), Chavel fordítása) |
 
-⚠️ **A tanulmány 124. sora Wenhamot és Westermannt a hadi íj támogatóinak mondja; a megnyitott forrás szerint ennek az ellenkezője igaz.** Wenham és Westermann saját szövegét nem nyitottam meg. A TD2.1 forráslapja ugyanezt a helyet nézi; ha elsődleges forrást talál, az az irányadó.
+⚠️ **A tanulmány 124. sora Wenhamot és Westermannt a hadi íj támogatóinak mondja; a megnyitott forrás szerint ennek az ellenkezője igaz.** Wenham és Westermann saját szövegét nem nyitottam meg. A `naplok/TANULMANY_JAVITAS_FORRASLAP.md` 1. pontja külön ellenőrzéssel ugyanerre jutott, és további képviselőket ad (mellette: Ellen J. van Wolde, Ronald Hendel; ellene: John Day); a 124. sorba onnan bővíthető a névsor.
 
 ### Mindenképp
 
