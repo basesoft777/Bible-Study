@@ -54,7 +54,7 @@ class AdatvedelemTeszt(unittest.TestCase):
 
     def test_kotelezo_hianya_buktat(self):
         for t in ('eszkozok/beolvaszto/teszt_beolvaszto.py', 'eszkozok/teszt_versmegf_javitas.py',
-                  'eszkozok/beolvaszto/beolvaszt.py'):
+                  'eszkozok/minoseg/teszt_minoseg.py', 'eszkozok/beolvaszto/beolvaszt.py'):
             with tempfile.TemporaryDirectory() as g:
                 kotelezok(g)
                 os.remove(os.path.join(g, *t.split('/')))

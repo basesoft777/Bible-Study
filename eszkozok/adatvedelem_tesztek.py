@@ -19,7 +19,8 @@ if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
 TESZTEK = ('eszkozok/beolvaszto/teszt_beolvaszto.py',
-           'eszkozok/teszt_versmegf_javitas.py')
+           'eszkozok/teszt_versmegf_javitas.py',
+           'eszkozok/minoseg/teszt_minoseg.py')
 FUGGO = ()        # a TESZTEK még be nem olvadt elemei: hiányozhatnak; beolvadás után innen törlendők
 BEOLVASZTO = 'eszkozok/beolvaszto/beolvaszt.py'
 NAPLOK = 'naplok/BEOLVASZTAS/*/naplo.tsv'      # a `beolvaszt.szabvanyos_naplok` helye

@@ -125,7 +125,7 @@ A „ma mivel fut” oszlop csak létező parancsot nevezhet meg (a fájl szabá
 - **összevetés:** minden új motívumcikknél a sorok két csoportja. Blokkos az a sor, amelynek versére bármely tanulmány adott blokkot; blokk nélküli a többi. A két csoport soronkénti késői leleteit vetjük össze, pontonként is: melyik blokkpont előzött meg leletet.
 - **lefedettség:** a cikk sorainak hány százaléka blokkos. Eleinte kicsi, mert a hatás a tanulmányok számával nő. Ezt a mérés külön kimondja, hogy a kis minta ne tűnjön hatástalanságnak.
 - **siker és szűkítés:** a blokkos sorokon kevesebb a késői lelet. Az a blokkpont, amely több cikk után sem előz meg leletet, kikerül, mert nem térül meg.
-A mérés folyamatos: minden cikk lezárásakor fut, és nem egy próbatanulmányhoz kötött. Erre a menet nyitott tételt nyit (`nyitott/uj/<ágnév>.md`, N-F205a), és megadja, melyik eszköz számolja a soronkénti leleteket. Ha ez új eszköz, az külön feladat.
+A mérés folyamatos: minden cikk lezárásakor fut, és nem egy próbatanulmányhoz kötött. Erre a menet nyitott tételt nyit (`nyitott/uj/<ágnév>.md`, N323), és megadja, melyik eszköz számolja a soronkénti leleteket. Ha ez új eszköz, az külön feladat.
 
 **M7 — ellenőrzés és zárás.** Tesztek (`teszt_tanulmany_kinyer`, `teszt_szakasz_forditas`, a `general.py`/`ellenoriz.py` érintett tesztjei), `python eszkozok/ellenoriz.py` (0 új SÉRTÉS), `python eszkozok/feladatok.py ellenoriz` 0. Egy `fuggetlen-ellenor` futás, legfeljebb egy javítókör (a `/kovetkezo` szerint), jelentés a `naplok/F205_jelentes.md`-be. Draft PR; **a merge nem ennek a sessionnek a dolga.**
 
@@ -138,7 +138,7 @@ A mérés folyamatos: minden cikk lezárásakor fut, és nem egy próbatanulmán
 - G5: a jelentéspont saját olvasata külön helyen áll; a `bdb_vers_jelentes.tsv`, a `JELENTESPONT_KEZI` és a BDB-kártya változatlan.
 - G6: a szakasz-fordítás egy meglévő szakaszon kiadja a hiányzó Strongok listáját és a száraz becslést; fordítás és API-hívás nem fut.
 - G7: a `SEMA.md` és a 9. sablon a K6 szerint egy helyen mondja ki a szabályt; a 3.11 generált listája friss.
-- G8: a mérési terv alapvonala csak mért számot tartalmaz; az N-F205a nyitva.
+- G8: a mérési terv alapvonala csak mért számot tartalmaz; az N323 nyitva.
 - ⛔ Az M0 séma-döntése nélkül adatséma nem változik.
 
 ## 6. Döntésnapló

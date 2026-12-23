@@ -1,4 +1,4 @@
-# 1Mózes 15:1-21 — bővített PaRDeS tanulmány
+# 1Móz 15:1-21 — bővített PaRDeS tanulmány
 *v2 — 2026.09.03 (Formázási hiba javítva: két nyers, meg nem jelenített
 idézet-tag eltávolítva a Kenneth Copeland/Derek Prince szakaszból; új,
 kötelező 7. szakasz — Lexikai audit — felvéve, nincs új tartalmi lelet)*
