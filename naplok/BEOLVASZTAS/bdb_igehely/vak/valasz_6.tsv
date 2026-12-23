@@ -1,0 +1,88 @@
+azon	valasz	biztos	masik_is_jo	indok
+T1001	2	nem	nem	A tagadószó csak az ige előtt állhat; de a versben (Mal 3:4) nincs לא, a szó maga gyanús.
+T1002	2	igen	nem	A jelző a főnév után áll, a vers is לחמנו חם.
+T1003	1	igen	nem	A vers sorrendje: ערב עבדך לטוב.
+T1004	1	igen	nem	A vers szó szerinti sorrendje: יהי דרכם חשך וחלקלקות.
+T1005	2	igen	nem	Birtokos szerkezet: בני אפרים.
+T1006	1	igen	nem	A vers sorrendje: לך זרוע עם גבורה.
+T1007	2	igen	nem	Birtokos szerkezet, a versben אל נכר.
+T1008	1	igen	nem	A vers sorrendje: משפטי יהוה אמת.
+T1009	1	igen	nem	A versben ופשעי אל תזכר; a kötőszós alak nem állhat az ige után.
+T1010	2	igen	nem	Birtokos szerkezet: מחללי חרב.
+T1011	2	igen	nem	A vers sorrendje: לרצון ... לפני יהוה.
+T1012	2	igen	igen	A versben והתיחשם בצבא, az ige áll elöl.
+T1013	2	igen	nem	A versben וזה אשר, a vonatkozó szó a mutató névmás után áll.
+T1014	2	igen	nem	Az elöljáró a főnév előtt áll: מן החוץ.
+T1015	1	igen	nem	Birtokos szerkezet: חקות החיים.
+T1016	1	igen	nem	Birtokos szerkezet, mindkét versben שם יהוה.
+T1017	1	igen	nem	Szövegjavítás, birtokos szerkezet (a tenger hullámai): a status constructus áll elöl.
+T1018	1	igen	nem	2Móz 30:15 rendes mondatsorrendje, a végén וגו׳.
+T1019	2	igen	nem	Birtokos szerkezet, a versben בית נכתה.
+T1020	1	igen	nem	Ige, tárgy, elöljárós bővítmény; az angol fordítás is ezt a rendet követi.
+T1021	1	igen	nem	A tagadószó az ige előtt áll: לא כסה.
+T1022	1	igen	nem	Az Úr neve az angol mondathoz tartozik, utána a vers rendje: והלכתם עמי קרי.
+T1023	2	igen	nem	A vers sorrendje: ונשא נס לגוים.
+T1024	1	igen	nem	A versben די לא, a kötőszó áll elöl.
+T1025	1	igen	nem	Jób 17:8 javított olvasata a vers mondatrendjével: alany, על, ige.
+T1026	2	igen	nem	A vers sorrendje: יפיפית מבני אדם; a másik széttöri a birtokos szerkezetet.
+T1027	1	igen	nem	A kötőszó az ige előtt áll: בטרם תבא.
+T1028	2	igen	nem	Birtokos szerkezet, a versben מדוה מצרים.
+T1029	2	igen	igen	Dán 2:5 sorrendje: מלתה מני אזדא; a fordított rend a 2:8-ra jellemző.
+T1030	2	igen	nem	A vers sorrendje: ארור לפני יהוה.
+T1031	1	igen	nem	Birtokos szerkezet, Zsolt 122:4-ben לשם יהוה.
+T1032	2	igen	nem	Birtokos szerkezet: גורל הצדיקים.
+T1033	1	igen	igen	A versben ויבער ... באש, az ige áll elöl.
+T1034	1	igen	nem	A kérdő névmás áll elöl, a וג׳ a végén.
+T1035	1	igen	nem	5Móz 24:10 sorrendje: כי תשה ברעך משאת מאומה.
+T1036	1	igen	igen	A vers sorrendje: קבר פתוח גרונם; nyelvtanilag a másik is lehetséges.
+T1037	2	igen	nem	Birtokos szerkezet: מראה הערב והבקר.
+T1038	1	igen	nem	Birtokos szerkezet és hátul álló jelző: ראש האשמרת התיכונה.
+T1039	1	igen	nem	A vers sorrendje: דרך נחש עלי צור.
+T1040	2	igen	nem	1Móz 50:3 sorrendje: כי כן ימלאו ימי החנטים.
+T1041	2	igen	nem	Jer 49:19 sorrendje: ומי בחור אליה אפקד.
+T1042	2	igen	nem	A vers sorrendje: וצדקתו עמדת לעד.
+T1043	1	igen	nem	A korai könyvek szokása המלך דוד, a késeieké a fordított; a környezet épp ezt állítja szembe.
+T1044	1	igen	nem	Ige, majd a birtokos szerkezet: תאות לב; a másik szétborítja a szerkezetet.
+T1045	1	igen	nem	A vers sorrendje: נתן דויד ... להדות ליהוה.
+T1046	2	igen	igen	A versben תענו את נפשתיכם, az ige áll elöl.
+T1047	2	igen	nem	Birtokos szerkezet: מדבר פארן.
+T1048	1	igen	igen	A versben ידברו אליך טובות, az ige áll elöl.
+T1049	2	igen	nem	A versben ככל ... כן, a hasonlítás elöl áll.
+T1050	1	igen	nem	Birtokos lánc: ראש עפרות תבל.
+T1051	1	igen	nem	Az elöljáró a főnév előtt áll: בתוך אהלה.
+T1052	2	igen	igen	A vers sorrendje: ונשא בו אלה.
+T1053	1	igen	nem	A vers szó szerinti sorrendje.
+T1054	2	igen	nem	A vers sorrendje: הבמות אשר קטרו שמה.
+T1055	1	igen	nem	1Móz 20:13 sorrendje: אמרי לי.
+T1056	1	igen	igen	2Sám 3:9 sorrendje: וכה יסיף לו.
+T1057	1	igen	nem	A vers sorrendje: קול העם ברעה.
+T1058	2	igen	nem	Zsolt 8:2 sorrendje: מה אדיר שמך בכל הארץ.
+T1059	2	igen	nem	1Móz 6:16 sorrendje: ואל אמה תכלנה מלמעלה.
+T1060	2	igen	nem	Birtokos szerkezet: תורת הנזיר.
+T1061	1	igen	nem	Ige, tárgy, elöljárós bővítmény, az angol fordítással egyezően.
+T1062	1	igen	igen	A vers sorrendje: ראשיתך מצער.
+T1063	2	igen	nem	A מהם alak feloldása מה הם.
+T1064	2	igen	nem	5Móz 12:9 sorrendje: לא באתם עד עתה אל הנחלה.
+T1065	1	igen	nem	A vers sorrendje: אם לא התלים עמדי.
+T1066	1	igen	nem	Birtokos szerkezet: ברכת שדים ורחם.
+T1067	2	igen	nem	Birtokos szerkezet: רמש האדמה.
+T1068	1	igen	nem	A vers sorrendje: ונכרתה הנפש ההוא, majd מן.
+T1069	1	igen	nem	A kötőszós tag a második: דר ודר.
+T1070	2	igen	nem	Birtokos szerkezet: שלישית השקל.
+T1071	1	igen	nem	Birtokos szerkezet: כל האדם.
+T1072	2	igen	nem	A vers sorrendje: כתועפת ראם לו.
+T1073	1	igen	nem	A vers sorrendje: כלה חשיבין, a tagadás áll elöl.
+T1074	1	igen	nem	A versben מהר מצער, a „hegy” szó áll elöl.
+T1075	2	igen	nem	A vers sorrendje: שרי רכבו ופרשיו.
+T1076	1	igen	nem	Birtokos szerkezet: עם הצבא.
+T1077	1	igen	nem	Ezsd 5:17 sorrendje: הן על מלכא טב; a feltételes kötőszó áll elöl.
+T1078	1	nem	igen	Abd 15 sorrendje גמלך ישוב בראשך, egyik alak sem követi; az ige-alany-bővítmény rend a természetesebb.
+T1079	2	igen	nem	Birtokos szerkezet: ים פלשתים.
+T1080	2	igen	nem	Péld 17:4: birtokos szerkezet, לשון הוות.
+T1081	2	igen	nem	A vers sorrendje: המעמיקים ... לסתר.
+T1082	2	igen	nem	A vers sorrendje: ובשנת שמנה עשרה ל.
+T1083	1	igen	nem	A vers sorrendje: עבד עבדים.
+T1084	2	igen	nem	A vers sorrendje: ועזוזו ונפלאותיו, a kötőszós tag a második.
+T1085	2	igen	nem	Birtokos szerkezet: מלוא הספל.
+T1086	2	igen	nem	1Sám 13:20 sorrendje: ללטוש איש את מחרשתו.
+T1087	2	igen	nem	A versben ונסלח לו, az ige áll elöl.

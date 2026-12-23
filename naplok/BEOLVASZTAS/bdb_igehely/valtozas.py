@@ -16,10 +16,15 @@ import kozos
 import bdb_szelet as B  # noqa: E402
 
 C = collections.Counter
-NEV = {'SZ2': 'szórend, két tanú', 'SZS': 'szórend, csak a Sefaria', 'SZV': 'szórend, csak az idézett vers',
+# csoportdöntés a vak minta alapján (a szórend mércéje 0 hiba): a csoport minden sora nyitva
+BUKOTT = {'SZSH': 'a csoport vak mintája nem 0 hiba (1. kör 2/50, 2. kör 1/50)'}
+NEV = {'SZSH': 'szórend, csak a Sefaria, harmadik rend',
+       'SZ2': 'szórend, két tanú', 'SZS': 'szórend, csak a Sefaria', 'SZV': 'szórend, csak az idézett vers',
        'IG2': 'igehely, két tanú', 'IG2H': 'igehely, két tanú, a kiírt héber szóval', 'IG2SZ': 'igehely, két tanú, szomszédos vers',
-       'IG44': 'igehely, egy tanú (D86)', 'KISERO': 'kísérő könyvnév (öröklés megőrzése)', 'BT2': 'betűcsere, két tanú',
-       'BTS': 'betűcsere, csak a Sefaria', 'BTV': 'betűcsere, csak az idézett vers', 'KEZI': 'név szerinti hely, kézi igazolással'}
+       'IG2K': 'igehely, két tanú, a két szám héber–Károli számpár',
+       'IG44': 'igehely, egy tanú (D86)', 'IG44U': 'igehely, egy tanú, a D86 listáján kívül', 'KISERO': 'kísérő könyvnév (öröklés megőrzése)', 'BT2': 'betűcsere, két tanú',
+       'BTS': 'betűcsere, csak a Sefaria', 'BTV': 'betűcsere, csak az idézett vers', 'KEZI': 'név szerinti hely, két tanú, kézi igazolással', 'KEZI44': 'név szerinti hely, a D86 listájáról (H3051)',
+       'SZ87': 'szórend, a DT445 87 gyanús sora (tételesen)'}
 OKNEV = {'SZ': 'szorend', 'IG': 'igehely', 'KI': 'igehely', 'BT': 'betucsere', 'KE': 'igehely'}
 
 # ---------------------------------------------------------------- a magyar hivatkozás párja
@@ -101,11 +106,11 @@ def alkalmaz(t, cserek):
 
 # ---------------------------------------------------------------- ítéletek
 def iteletek():
-    """{(csoport, strong, sorszam, regi, uj): (ítélet, ok, forrás)}"""
+    """{(a csoport első két betűje, strong, sorszam, regi, uj): (ítélet, ok, forrás)}"""
     ki = {}
     for f in ['itelet_kezi.tsv'] + sorted(os.path.relpath(x, ITT) for x in glob.glob(ITT + '/vak/itelet_*.tsv')):
         for d in itt(f):
-            ki.setdefault((d['csoport'], d['strong'], d['sorszam'], d['regi'], d['uj']), []).append((d['itelet'], d['indok'], f))
+            ki.setdefault((d['csoport'][:2], d['strong'], d['sorszam'], d['regi'], d['uj']), []).append((d['itelet'], d['indok'], f))
     return ki
 
 
@@ -115,9 +120,9 @@ def jeloltek():
         if d['csoport'] == 'nyitott':
             continue
         t = []
-        if d['csoport'] != 'SZV':
+        if d['csoport'] != 'SZV' and not (d['csoport'] == 'SZ87' and d['dontes'] == 'csak vers'):
             t.append('SEFARIA_BDB::%s::igazol::(szint: %s)' % (d['sefaria_fajl'], d['szint']))
-        if d['csoport'] != 'SZS':
+        if d['csoport'] != 'SZS' and not (d['csoport'] == 'SZ87' and d['dontes'] == 'csak Sefaria'):
             t.append('MACULA_HEBER::%s::igazol::(a szavak rendje)' % d['vers_hely'])
         yield dict(d, k=int(d['hanyadik']), regi=d['mai'], tanuk=' ;; '.join(t), indok=d['dontes'] + ', ' + d['rend'] + ' rend',
                    regi_v=None, uj_v=None)
@@ -128,7 +133,7 @@ def jeloltek():
         if d['csoport'] == 'KISERO':
             t.append('ALAKI: a mai feloldás kiírva')
         else:
-            if d['csoport'] != 'IG44':
+            if d['csoport'] not in ('IG44', 'IG44U'):
                 t.append('SEFARIA_BDB::%s::igazol::(ugyanazon a ponton)' % d['sefaria_fajl'])
             t.append('MACULA_HEBER::%s::igazol::%s' % (d['uj_vers'], versszo(d['strong'], pv(d['uj_vers']))))
         yield dict(d, k=int(d['hanyadik']), tanuk=' ;; '.join(t), indok='%s: %s → %s' % (d['dontes'], d['regi_vers'], d['uj_vers']),
@@ -143,9 +148,7 @@ def jeloltek():
             t.append('MACULA_HEBER::%s::igazol::(a szó a versben)' % d['vers_hely'])
         yield dict(d, k=int(d['hanyadik']), regi=d['mai'], tanuk=' ;; '.join(t), indok=d['dontes'], regi_v=None, uj_v=None)
     for d in itt('nevsor_kezi.tsv'):
-        if d['csoport'] != 'KEZI':
-            continue
-        yield dict(d, k=int(d['hanyadik']), regi_v=pv(d['regi_vers']), uj_v=pv(d['uj_vers']))
+        yield dict(d, k=int(d['hanyadik']), regi_v=None, uj_v=None)
 
 
 def versszo(strong, v):
@@ -171,9 +174,9 @@ def futtat():
     def foglalt(t, k, p, hossz):
         return any(q < p + hossz and p < q + len(r) for q, r, u, s in cellak.get((t, k), ['', []])[1])
     J = list(jeloltek())
-    J.sort(key=lambda d: (0 if d['csoport'] in ('KEZI',) else 1 if d['csoport'][:2] in ('IG', 'KI') else 2))
+    J.sort(key=lambda d: (0 if d['csoport'] in ('KEZI', 'KEZI44') else 1 if d['csoport'][:2] in ('IG', 'KI') else 2))
     for d in J:
-        kulcs = (d['csoport'], d['strong'], d['sorszam'], d['regi'], d['uj'])
+        kulcs = (d['csoport'][:2], d['strong'], d['sorszam'], d['regi'], d['uj'])
         it = IT.get(kulcs, [])
         if it:
             hasznalt.add(kulcs)
@@ -185,8 +188,17 @@ def futtat():
         def nyit(ok):
             nyitott.append([d['csoport'], d['strong'], d['sorszam'], d['k'], d['regi'], d['uj'], ok, d['tanuk'], d['indok']])
             c[d['csoport'], 'nyitott', ok.split(':')[0].split('(')[0]] += 1
-        if rossz:
+        if rossz and d['csoport'] not in BUKOTT:
             nyit('ítélet szerint nem igazolt: %s (%s)' % (rossz[0][1], rossz[0][2]))
+            continue
+        if d['csoport'] in BUKOTT:
+            nyit(BUKOTT[d['csoport']])
+            continue
+        if d['csoport'] == 'SZ87' and not any(x[0] == 'igazolt' for x in it):
+            nyit('a DT445 gyanús sora: tételes ítélet kell')
+            continue
+        if d['csoport'] == 'IG44U' and not any(x[1].startswith('két tanú') for x in it):
+            nyit('a D86 44 soros listáján kívül: döntés kell (%s)' % (it[0][0] + ', egyenként átnézve' if it else 'nincs átnézve'))
             continue
         if d['csoport'] == 'IG44' and not any(x[2] == 'itelet_kezi.tsv' for x in it):
             nyit('nincs egyenkénti ítélet (D86)')
@@ -195,7 +207,12 @@ def futtat():
             nyit('a régi alak nem áll a cellában')
             continue
         p = h[d['k'] - 1]
-        if d['uj_v']:
+        if d['csoport'].startswith('KEZI'):
+            X = [x for x in magyar().get(d['strong'], []) if x[1] == 'sz' + d['sorszam']] or magyar().get(d['strong'], [])
+            hk, _, hu = X[0]
+            q = helyek(hu, d['hu_regi'])
+            allapot, hcs = ('par', [(q[0], d['hu_regi'], d['hu_uj'])]) if len(q) == 1 else ('nyitott: a kézi magyar hely %d-szer áll' % len(q), [])
+        elif d['uj_v']:
             allapot, hk, hu, hcs = magyar_hivatkozas(d['strong'], d['sorszam'], d['regi'], d['k'], d['regi_v'], d['uj_v']) \
                 if d['csoport'] != 'KISERO' else ('kisero', '', '', [])
         else:
@@ -269,6 +286,9 @@ def feloldas(cellak, IT):
     for d in itt('igehely_osszes.tsv'):
         if d['csoport'] not in ('nyitott',) and d['uj_vers']:
             cel[d['strong']][int(d['hiv'])] = pv(d['uj_vers'])
+    kezi = collections.defaultdict(set)
+    for d in itt('nevsor_kezi.tsv'):
+        kezi[d['strong']] |= {pv(x) for x in d['cel_versek'].split('|') if x}
     import igehely as IG
     B_ = B.hivatkozasok
     szov = collections.defaultdict(dict)
@@ -291,12 +311,15 @@ def feloldas(cellak, IT):
         if len(a) != len(alap):
             sm = difflib.SequenceMatcher(None, [x[:3] for x in alap], [x[:3] for x in a], autojunk=False)
             idx = {q.b + z: idx[q.a + z] for q in sm.get_matching_blocks() for z in range(q.size) if q.a + z in idx}
+        if len(a) != len(b):        # kézi csere által felszabadított, a kézi listán álló hivatkozás
+            for x in [x for x in b if x[:3] in kezi[strong] and x[:3] not in {y[:3] for y in a}][:max(0, len(b) - len(a))]:
+                b.remove(x)
         if len(a) != len(b):
             baj = 'a hivatkozások száma változik'
         else:
             for m, (u, w) in enumerate(zip(a, b)):
                 j = idx.get(m)
-                if u[:3] != w[:3] and cel[strong].get(j) != w[:3] and not (j is not None and H[j]['vers'] == w[:3]):
+                if u[:3] != w[:3] and cel[strong].get(j) != w[:3] and w[:3] not in kezi[strong] and not (j is not None and H[j]['vers'] == w[:3]):
                     baj = 'nem igazolt hivatkozás is elmozdul (%s → %s)' % (st(u[:3]) if u[0] else u, st(w[:3]) if w[0] else w)
                     break
         if baj:

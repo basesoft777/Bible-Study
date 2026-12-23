@@ -136,6 +136,11 @@ def itel(fe, je, versek, S):
     if a and b:
         return 'mindketto', hol, None
     if b:
+        # az 1. vak kör lelete (H4691, Sof 1:15): ha a vers más sorrendet is igazol, nem dönt
+        if 3 <= len(je) <= 5 and len({e[0] for e in je}) == 1 and not any(e[3] for e in je):
+            jv = [x[1] for x in je]
+            if any([x[1] for x in p] != jv and van(list(p), v, S) for p in itertools.permutations(je) for v in versek):
+                return 'tobb_rend', hol, None
         return 'javasolt', hol, tuple(x[1] for x in je)
     if a:
         return 'mai', hol, tuple(x[1] for x in fe)
@@ -352,6 +357,14 @@ def vizsgal(strong, sorszam, F, J, hanyadik):
     r['S'] = r['szint'] if not ablak else 'mindketto' if srend is None else 'mai' if srend == fv else \
         'javasolt' if srend == jv else 'mas_rend'
     vr = [itel(fe, je, x, S) for x in (A1, A2, A3)] if fv != jv else [('nem_dont', '', None)] * 3
+    if srend and srend not in (jv, fv) and vr[0][0] not in D:
+        # az 1. vak kör lelete (H4932, H0113): a harmadik rendnél a rövidítés szerepe a Sefaria szavaiból jön, nem a gépi javaslatból
+        jelo = next(g for o, g in sorted(ablak) if o == srend)
+        se = [(0, v, g, False) for v, g in zip(srend, jelo)]
+        tar, me = list(se), []
+        for v in fv:
+            me.append(tar.pop(next(i for i, x in enumerate(tar) if x[1] == v)))
+        vr = [itel(me, se, x, S) for x in (A1, A2, A3)]
     r['V'] = '/'.join(x[0] for x in vr)
     av = [x for x in vr if x[2]]
     vrend = av[0][2] if av and len({x[2] for x in av}) == 1 else None
@@ -414,6 +427,8 @@ def futtat():
             for d in tsv('naplok/KOZVETETT_TANU_meres/l11_dontes.tsv')}
     regi_ir = {(d['strong'], d['sorszam'], tuple(x[0] for x in atomok(d['mai'])))
                for d in tsv('naplok/KOZVETETT_TANU_meres/l11_irhato.tsv')}
+    gy87 = {(d['strong'], d['sorszam'], tuple(x[0] for x in atomok(d['mai'])))
+            for d in tsv('naplok/KOZVETETT_TANU_meres/valodi_sorrend_gyanus.tsv')}
     ki, szam = [], C()
     for h in tsv('adat/bdb_forras_jelolt.tsv'):
         if not h['hiba'].startswith('heber_sorrend'):
@@ -442,12 +457,12 @@ def futtat():
         k9 = ki229.get(kulcs)
         jel = 'kiesett_160' if kulcs in kiesett else 'uj_251' if kulcs in uj251 else 'kozos_42' if k9 and k9['beirhato'] == 'igen' else ''
         csop = 'nyitott'
-        if uj and h['allapot'] == 'valodi_sorrend':
-            csop, akad = 'nyitott', 'DT445 valodi_sorrend: tételesen nézendő'
+        if uj and (kulcs in gy87 or h['allapot'] == 'valodi_sorrend'):
+            csop = 'SZ87' if d in ('két tanú', 'csak Sefaria', 'csak vers') else 'nyitott'
         elif uj and jel == 'kiesett_160':
             akad = 'a terv 202-es listájából kiesett 160 egyike: nyitott jelölt marad'
         elif uj and d in ('két tanú', 'csak Sefaria', 'csak vers'):
-            csop = {'két tanú': 'SZ2', 'csak Sefaria': 'SZS', 'csak vers': 'SZV'}[d]
+            csop = {'két tanú': 'SZ2', 'csak Sefaria': 'SZSH' if r['harmadik'] else 'SZS', 'csak vers': 'SZV'}[d]
         ki.append([h['strong'], h['sorszam'], k, h['allapot'], F, uj, d, csop, akad,
                    '' if not r.get('uj') else 'harmadik' if r['harmadik'] else 'javasolt', r.get('S', ''), r.get('szint', ''),
                    r.get('fajl', ''), r.get('V', ''), r.get('Vhely', ''), r.get('idezett', ''),

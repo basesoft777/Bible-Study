@@ -209,8 +209,8 @@ def itel(strong, i):
         elif not r['sef_szo']:
             d = 'egy tanú: a Sefaria mást ír, a szó ott sincs'
         elif karoli_szama(r['sefv']) == v or karoli_szama(v) == r['sefv']:
-            d = 'számozási gyanú: a két szám a héber és a Károli-számozás párja'
-        elif r['szomszed']:
+            d = 'két tanú, a két szám a héber és a Károli-számozás párja'
+        elif r['sefv'][:2] == v[:2] and abs(r['sefv'][2] - v[2]) == 1:
             d = 'két tanú, a szó a mai szám szomszédjában áll'
         elif r['csere'] and r['sefv'] not in r['csere']:
             d = 'ellentmondó: a kiírt héber szó harmadik helyen áll'
@@ -228,6 +228,14 @@ def itel(strong, i):
         d = 'egy tanú: a kiírt héber szó'
     else:
         d = 'eldöntetlen'
+    # a Tízparancsolat kétféle versbeosztása (KI22.16): a +3 vers nem hiba
+    cel = r['sefv'] if r['sef'] == 'más' else r['csere'][0] if len(r['csere']) == 1 else None
+    if d in CSOPORT and cel and cel[:2] == v[:2] and cel[2] == v[2] + 3 and \
+            (v[:2] == ('5Móz', 5) and v[2] >= 17 or v[:2] == ('2Móz', 20) and v[2] >= 13):
+        d = 'számozási gyanú: a Tízparancsolat kétféle beosztása'
+    # az 1. vak kör lelete (H1137): „3 Ezra 5:26” = az apokrif 3Ezsdrás; a számot a könyvnév elől nem választjuk el
+    if d in CSOPORT and re.match(r'(Ezra|Macc|Esdr)', x['nyers']) and re.search(r'(?:^|[\s(])[1-4] $', s[:x['poz']][-4:]):
+        d = 'apokrif könyv lehet (szám áll a könyvnév előtt)'
     r['d'] = d
     return r
 
@@ -381,7 +389,7 @@ BEM = ['adat/bdb_szakaszok.tsv', 'adat/bdb_vers_jelentes.tsv', 'adat/forditasok.
 
 
 CSOPORT = {'két tanú': 'IG2', 'két tanú (a kiírt héber szó)': 'IG2H', 'két tanú, a szó a mai szám szomszédjában áll': 'IG2SZ',
-           'egy tanú: a kiírt héber szó': 'IG44'}
+           'két tanú, a két szám a héber és a Károli-számozás párja': 'IG2K', 'egy tanú: a kiírt héber szó': 'IG44'}
 
 
 def futtat():
@@ -406,6 +414,8 @@ def futtat():
             i, v, uj = r['i'], r['vers'], r['uj']
             regi_, n, k, db, ak, kis = V.get(i, (r['nyers'], '', 0, 0, '', ''))
             cs = CSOPORT.get(r['d'], 'nyitott')
+            if cs == 'IG44' and not regi.get((strong, st(v)), {}).get('dontes', '').startswith('gyanús'):
+                cs = 'IG44U'        # a D86 44 soros listáján nem szerepelt
             a, b = ig229.get((strong, st(v))), regi.get((strong, st(v)))
             ki.append([strong, r['sorszam'], i, regi_, n if not ak else '', k, db, st(v), st(uj) if uj else '',
                        'igen' if r['letezik'] else 'nem', r['d'], cs if not ak else 'nyitott', ak, kis, r['mod'], r['sef'], r['fajl'],
