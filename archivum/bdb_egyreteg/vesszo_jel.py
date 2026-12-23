@@ -176,6 +176,15 @@ def _nyersbe(q, sav):
     return q - sum((b - a) - (x[1] - x[0]) for a, b, x in sav if b <= q)
 
 
+# (strong, magyar régi, magyar új, Sefaria-fájl, idézet)
+PAR_JEL = [
+    ('H6539', 'újperzsa , ;', 'újperzsa , […];', 'c6ca6c42e4e3c09f84897bee57fae162.json',
+     'NPers. پَارْسِ, فَارْسِ; Arabic'),
+    ('H7889', 'arámi is , ;', 'arámi is , […];', 'dba7b020fc8e4e67771671f9ecc838a7.json',
+     'Aramaic ܬܘܢ, ܬܳܢ; v. Arabic'),
+]
+
+
 def helyek_jelolese(idezo, nyers, vegso, EN, HU):
     """A végső cellák „, ;” helyei: ahol a Sefaria mutatja a kiesett szót, új csereelem a `vegso`-ba. Vissza:
     (bejelölt sorok, kimaradt sorok) [(nyelv, strong, kulcs, szöveg-környezet, megjegyzés)]."""
@@ -255,4 +264,22 @@ def helyek_jelolese(idezo, nyers, vegso, EN, HU):
                 be.append(sor + ('az angol párral',))
             else:
                 ki.append(sor + ('a hely más javítás darabjában áll',))
+    # a pár, ahol az angolban már áll a jel, a magyarban „, ;” maradt: ugyanaz a jel, a Sefaria saját idézetével
+    for st, regi, uj, fajl, idezet in PAR_JEL:
+        if not idezo.jegyzek.idezet_megvan('SEFARIA_BDB', fajl, idezet):
+            raise SystemExit('HIBA: pár-jel: nincs meg az idézet: %s %s' % (st, idezet))
+        cimek = [c for c, d in nyers.items() if c[0] == HU and d['strong'] == st and d['forditas_hu'].count(regi) == 1]
+        if not cimek:
+            raise SystemExit('HIBA: pár-jel: nincs cella: %s %s' % (st, regi))
+        for c in cimek:
+            i = nyers[c]['forditas_hu'].index(regi)
+            if any(x[0] < i + len(regi) and i < x[1] for x in vegso.get(c, [])):
+                raise SystemExit('HIBA: pár-jel átfed: %s %s' % (st, regi))
+            n += 1
+            vegso.setdefault(c, []).append((i, i + len(regi), uj, dict(
+                azon='vv:%d:%s' % (n, st), tanuk='SEFARIA_BDB::%s::igazol::%s' % (fajl, idezet), ig='eng', szavak=1,
+                mod='az angol párban a jel már ott áll')))
+            vegso[c].sort(key=lambda x: x[0])
+            be.append(('hu', st, nyers[c]['jelentes_szam'], regi, 'az angol pár jele szerint'))
+            ki[:] = [x for x in ki if not (x[0] == 'hu' and x[1] == st and x[2] == nyers[c]['jelentes_szam'] and regi[-6:] in x[3])]
     return be, ki

@@ -1065,6 +1065,7 @@ adat/forditasok.tsv	szotar=BDB|strong=H6327|entry_id=H6327|jelentes_szam=teljes|
 adat/forditasok.tsv	szotar=BDB|strong=H6435|entry_id=H6435|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	850	הִשָׁמֶר לְךָ	הִשָׁמֶרלְֿךָ	saját igazolás nélkül	bdb_pr-47580
 adat/forditasok.tsv	szotar=BDB|strong=H6440|entry_id=H6440|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	20227	Zak 17:3	1Kir 17:3	harmadik alak	bdb_pr-40481
 adat/forditasok.tsv	szotar=BDB|strong=H6440|entry_id=H6440|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	20237	Zak 17:5	1Kir 17:5	harmadik alak	bdb_pr-40482
+adat/forditasok.tsv	szotar=BDB|strong=H6539|entry_id=H6539|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	158	újperzsa , ;	újperzsa , […];	kiesett idegen szó jelölése	vv:249:H6539
 adat/forditasok.tsv	szotar=BDB|strong=H6607|entry_id=H6607|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	1909	1Kir 17:20	1Kir 17:10	harmadik alak	bdb_pr-46739
 adat/forditasok.tsv	szotar=BDB|strong=H6626|entry_id=H6626|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	26	kenyérről:	kenyér	saját igazolás nélkül	bdb_pr-63422
 adat/forditasok.tsv	szotar=BDB|strong=H6626|entry_id=H6626|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	62	פָּתוֺת	מָּתוֺת esetén	saját igazolás nélkül	bdb_pr-63424
@@ -1144,6 +1145,7 @@ adat/forditasok.tsv	szotar=BDB|strong=H7843|entry_id=H7843|jelentes_szam=teljes|
 adat/forditasok.tsv	szotar=BDB|strong=H7843|entry_id=H7843|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	194	ሰሐጠ	[…]	saját igazolás nélkül	bdb_pr-38719
 adat/forditasok.tsv	szotar=BDB|strong=H7854|entry_id=H7854|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	27	שָׂטָן;	שָׂטָן,;	saját igazolás nélkül	bdb_pr-55680
 adat/forditasok.tsv	szotar=BDB|strong=H7878|entry_id=H7878|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	1/1	116	שִׁיר;	שִׁיר,;	saját igazolás nélkül	bdb_pr-56720
+adat/forditasok.tsv	szotar=BDB|strong=H7889|entry_id=H7889|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	107	arámi is , ;	arámi is , […];	kiesett idegen szó jelölése	vv:250:H7889
 adat/forditasok.tsv	szotar=BDB|strong=H7901|entry_id=H7901|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	44	שְׁכַב, ;	שְׁכַב, […];	kiesett idegen szó jelölése	vv:238:H7901
 adat/forditasok.tsv	szotar=BDB|strong=H7901|entry_id=H7901|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	226	שְׁכַב, ;	שְׁכַב, […];	kiesett idegen szó jelölése	vv:239:H7901
 adat/forditasok.tsv	szotar=BDB|strong=H7901|entry_id=H7901|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	3647	3:12	3:13	mai	par:548:bdb_pr-54054
