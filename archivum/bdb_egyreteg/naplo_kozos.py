@@ -9,6 +9,7 @@ csak ott, ahol a régi sor TAHOT-verset nevez meg, és az új alak ott a tanúka
 A napló tanúkapun nem ment át (utólagos napló). Minden cella visszajátszása ellenőrzött. `[--ir]`.
 TSV: split / join.
 """
+import bisect
 import collections
 import difflib
 import os
@@ -29,6 +30,7 @@ LANC = 'bdb_pr'
 EN, HU = 'adat/bdb_szakaszok.tsv', 'adat/forditasok.tsv'
 KI = 'naplok/BEOLVASZTAS/bdb_pr/naplo.tsv'
 OSSZ = 'naplok/BEOLVASZTAS/bdb_pr/naplo_osszegzes.md'
+GAZDATLAN = 'naplok/BEOLVASZTAS/bdb_pr/gazdatlan.tsv'
 nfd = lambda t: unicodedata.normalize('NFD', t)
 TAHOT_HELY = re.compile(r'((?:[1-5] ?)?[A-ZÁÉÍÓÖŐÚÜ][a-záéíóöőúüű]+ \d{1,3}:\d{1,3})')
 
@@ -84,6 +86,76 @@ def regi_sorok():
 def betusor(tokenek):
     """A tokenek mássalhangzó-multihalmaza, a pe/mem és rés/dálet csere nélkül (a szócsere felismeréséhez)."""
     return collections.Counter(re.sub('[^א-ת]', '', nfd(''.join(tokenek))).translate(str.maketrans('ךםןףץפד', 'כמנמצמר')))
+
+
+def nyers_sorok(p):
+    """[{oszlop: érték}] a bf3ead404 egy táblájából, és a mai tábla (strong, kulcs, régi alak) kulcsai."""
+    s = subprocess.run(['git', '-C', GY, 'show', 'bf3ead404:' + p], capture_output=True, check=True).stdout
+    s = [x for x in s.decode('utf-8-sig').split('\n') if x and not x.startswith('#')]
+    h = s[0].split('\t')
+    return [dict(zip(h, x.split('\t'))) for x in s[1:]]
+
+
+def potlo_sorok():
+    """A második kör forrásai: a bf3ead404 javítótáblái. B78: a mai táblából kikerült BDB-sorok."""
+    with open(os.path.join(GY, 'adat/szotar_hu_javitas.tsv'), encoding='utf-8') as f:
+        ma = {tuple(x.split('\t')[:4]) for x in f.read().split('\n')}
+    ki = collections.defaultdict(list)                       # (nyelv, strong) -> [sor]
+    for d in nyers_sorok('adat/szotar_hu_javitas.tsv'):
+        if d['szotar'] != 'BDB' or (d['szotar'], d['strong'], d['kulcs'], d['hibas_alak']) in ma:
+            continue
+        ki[('hu', d['strong'])].append(dict(forras='szotar_hu_javitas', osztaly='B78', sz=d['kulcs'],
+                                             regi=d['hibas_alak'], uj=d['javitott_alak'],
+                                             indok='B78 %s: %s' % (d['tetel'], d['indok']), prov=d['proveniencia']))
+    for ny in ('en', 'hu'):
+        for d in nyers_sorok('adat/bdb_forras_javitas.tsv'):
+            if d['allapot'] in ('javitva', 'javitva_alak_szerint', 'kezi') and d['javitott_alak']:
+                ki[(ny, d['strong'])].append(dict(forras='bdb_forras_javitas', osztaly=d['hiba'], sz=d['sorszam'],
+                                                  regi=d['forras_alak'], uj=d['javitott_alak'], indok=d['indok'],
+                                                  prov=d['proveniencia']))
+        for d in nyers_sorok('adat/bdb_igehely_javitas.tsv'):
+            if d['allapot'] == 'javitva':
+                ki[(ny, d['strong'])].append(dict(forras='bdb_igehely_javitas', osztaly='igehely', sz='',
+                                                  regi=d['forras_hivatkozas'], uj=d['javitott_hivatkozas'],
+                                                  indok=d['indok'], prov=d['proveniencia']))
+    return ki
+
+
+def nmap(t):
+    """(összevetési alak, eredeti pozíciók): pontozás, hangsúly, geres nélkül, a maqqéf szóköz."""
+    ki, poz = [], []
+    for i, c in enumerate(t):
+        for d in nfd(c):
+            if '\u0591' <= d <= '\u05bd' or d in '\u05bf\u05c1\u05c2\u05c7\u05f3':
+                continue
+            ki.append(' ' if d == '\u05be' else d)
+            poz.append(i)
+    return ''.join(ki), poz
+
+
+def helybeli(sorok, ncella, poz, p, q, rovid_o):
+    """Azok a sorok, amelyeknek a javított alakja a mai cellában a [p, q) csere helyén áll (a változó szakaszon)."""
+    lo, hi = bisect.bisect_left(poz, p), bisect.bisect_left(poz, q)
+    ki = []
+    for x in sorok:
+        a, b = x.setdefault('_n', (nmap(x['regi'])[0].strip(), nmap(x['uj'])[0].strip()))
+        if not b or a == b:
+            continue
+        e = 0
+        while e < min(len(a), len(b)) and a[e] == b[e]:
+            e += 1
+        v = 0
+        while v < min(len(a), len(b)) - e and a[-1 - v] == b[-1 - v]:
+            v += 1
+        if len(b) < 6 and a not in rovid_o:
+            continue
+        i = ncella.find(b)
+        while i >= 0:
+            if lo <= i + max(e, len(b) - v) + 1 and hi >= i + e - 1:
+                ki.append(x)
+                break
+            i = ncella.find(b, i + 1)
+    return ki
 
 
 def darabol(regi, uj):
@@ -179,6 +251,8 @@ def main():
     allapot = B.Allapot(B.Tablak(GY, B.git_olvaso(GY, alap)))
     jegyzek = B.Jegyzek.betolt(GY)
     regiek = regi_sorok()
+    potlo = potlo_sorok()
+    gazdatlan, hasznalt_b78 = [], set()
     idezet_memo = {}
 
     def megvan(hely, idezet):
@@ -223,6 +297,9 @@ def main():
         else:
             jel = [r for s in strong_sz.get((ny, strong), []) for r in regiek[(ny, strong, s)]]
         stat['cella %s %s' % (ny, mezo)] += 1
+        ncella, poz = nmap(uj)
+        szurok = [x for x in potlo.get((ny, strong), []) + jel
+                  if not (x['forras'] == 'szotar_hu_javitas' and sz.startswith('sz') and x['sz'] != sz[2:])]
         for p, r, u in darabol(regi, uj):
             most = allapot.tablak.tabla(tabla).cella(i, mezo)
             O, N = bovit(most, p, len(r)), bovit(most[:p] + u + most[p + len(r):], p, len(u))
@@ -235,17 +312,31 @@ def main():
                           and not cv(x['uj']) <= cv(O)]
             n += 1
             azon = B.azonosito(LANC, n)
-            osztalyok = sorted({x['osztaly'] for x in talalt})
-            oszt = sorted({'maqqef' if o.endswith(('_kotve', 'maqqef')) else o for o in osztalyok})
+            if not talalt:
+                talalt = helybeli(szurok, ncella, poz, p, p + len(u), nmap(O)[0])
+                if not talalt:
+                    # a hivatkozás-javítás a fejezet:vers számokkal (a könyvnév nyelvenként más)
+                    cv = lambda t: set(re.findall(r'\d+:\d+', t))
+                    talalt = [x for x in szurok if x['osztaly'] == 'igehely' and cv(x['uj']) <= cv(u) - cv(r)
+                              and cv(x['regi']) <= cv(r)]
+                if talalt:
+                    stat['második körben kötve %s' % ny] += 1
+                    for f in sorted({x['forras'] for x in talalt[:1]}):
+                        stat['második kör forrása %s %s' % (f, ny)] += 1
             tanuk, helyek = [], []
             for x in talalt:
-                for h in x['helyek']:
+                for h in x.get('helyek', []):
                     q = x['uj'].strip()
                     if h not in helyek and q in nfd(u) and len(q) >= 2 and megvan(h, q):
                         helyek.append(h)
                         tanuk.append('TAHOT::%s::igazol::%s' % (h, q))
-            indokok = list(dict.fromkeys(x['indok'] for x in talalt))
+            for x in talalt:
+                if x['forras'] == 'szotar_hu_javitas':
+                    hasznalt_b78.add((x['sz'], x['regi'], x['uj']))
             if talalt:
+                osztalyok = sorted({x['osztaly'] for x in talalt})
+                oszt = sorted({'maqqef' if o.endswith(('_kotve', 'maqqef')) else o for o in osztalyok})
+                indokok = list(dict.fromkeys(x['indok'] for x in talalt))
                 indok = ' | '.join(indokok[:3]) + (' (+%d további)' % (len(indokok) - 3) if len(indokok) > 3 else '')
                 prov = talalt[0]['prov']
                 ok = '+'.join(oszt)
@@ -256,6 +347,7 @@ def main():
                 oszt = sorted(alaki_osztaly(r, u))
                 ok = 'azonositatlan:' + '+'.join(oszt)
                 stat['azonosítatlan %s' % ny] += 1
+                gazdatlan.append([azon, ny, strong, sz, mezo, r, u, ok])
             tanusag = 'egy' if tanuk else 'nincs'
             stat['összes %s %s' % (ny, tanusag)] += 1
             for o in oszt:
@@ -273,6 +365,8 @@ def main():
         if allapot.tablak.tabla(tabla).cella(i, mezo) != uj:
             raise SystemExit('HIBA: a cserék nem adják a mai cellát: %s %s %s' % (tabla, kulcs, mezo))
 
+    print('B78 kikerült BDB-sor:', sum(x['forras'] == 'szotar_hu_javitas' for v in potlo.values() for x in v),
+          'ebből cseréhez kötve:', len(hasznalt_b78))
     elter = collections.Counter()
     for tabla in (EN, HU):
         a, t = allapot.tablak.tabla(tabla), ma.tabla(tabla)
@@ -332,6 +426,10 @@ def main():
                '`forras_hash` cellánkénti egyezését a generáló szkript ellenőrzi.', '']
         with open(os.path.join(GY, OSSZ), 'w', encoding='utf-8', newline='\n') as f:
             f.write('\n'.join(md))
+        with open(os.path.join(GY, GAZDATLAN), 'w', encoding='utf-8', newline='\n') as f:
+            f.write('\n'.join(['# A közös napló cseréi, amelyekhez nincs eredeti javítósor (F241-KI23.9). Fogyasztó nem olvassa.',
+                               'azon\tnyelv\tstrong\tszakasz\tmezo\tregi\tuj\tszerkezeti_osztaly']
+                              + ['\t'.join(x) for x in gazdatlan]) + '\n')
         print('írva', os.path.getsize(os.path.join(GY, KI)))
     return 0
 

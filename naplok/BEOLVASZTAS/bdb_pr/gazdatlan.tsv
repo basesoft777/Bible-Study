@@ -1,0 +1,79 @@
+# A közös napló cseréi, amelyekhez nincs eredeti javítósor (F241-KI23.9). Fogyasztó nem olvassa.
+azon	nyelv	strong	szakasz	mezo	regi	uj	szerkezeti_osztaly
+bdb_pr-00081	en	H0047	4	szoveg	angels Psalm	angels 	azonositatlan:egyeb
+bdb_pr-00261	en	H0127	2	szoveg	,	أَدَمَة,	azonositatlan:egyeb
+bdb_pr-00262	en	H0127	2	szoveg	Arabic	Arabic دَمَّ	azonositatlan:egyeb
+bdb_pr-02043	en	H0689	3	szoveg	Amos Deut	Amos 	azonositatlan:egyeb
+bdb_pr-03268	en	H1004	17	szoveg	2 Chronicles 10:20; 2 Chronicles 10:26;	1Kin 12:20; 1Kin 12:26;	azonositatlan:hivatkozas_vagy_irasjel
+bdb_pr-04353	en	H1310	3	szoveg	Joel 1Sam	Joel 	azonositatlan:hivatkozas_vagy_irasjel
+bdb_pr-04651	en	H1369	3	szoveg	Exod	Eccl	azonositatlan:egyeb
+bdb_pr-04699	en	H1389	5	szoveg	Josh	Joel	azonositatlan:egyeb
+bdb_pr-05371	en	H1605	3	szoveg	reapers Ruth	reapers 	azonositatlan:egyeb
+bdb_pr-05907	en	H1740	4	szoveg	40:38, Songs	40:38, 	azonositatlan:egyeb
+bdb_pr-07447	en	H1980	21	szoveg	וְקָרֵב חָלוֺךְ וַיֵּלֶךְ	וַיֵּלֶךְ חָלוֺךְ וְקָרֵב	azonositatlan:szorend
+bdb_pr-10461	en	H2505	17	szoveg	Joel 1Chr	Joel 	azonositatlan:hivatkozas_vagy_irasjel
+bdb_pr-12083	en	H2898	14	szoveg	saints Psalm	saints 	azonositatlan:egyeb
+bdb_pr-13154	en	H3117	32	szoveg	אוֺיָֿמִים	יֹמַיִם אוֺ	azonositatlan:egyeb
+bdb_pr-14298	en	H3384	22	szoveg	Job Job	Job 	azonositatlan:egyeb
+bdb_pr-14649	en	H3467	11	szoveg	not Psalm	not 	azonositatlan:egyeb
+bdb_pr-14773	en	H3491	5	szoveg	Job Job	Job 	azonositatlan:egyeb
+bdb_pr-15371	en	H3603	10	szoveg	2Kin	1Kin	azonositatlan:hivatkozas_vagy_irasjel
+bdb_pr-18333	en	H4196	17	szoveg	30, Songs	30, 	azonositatlan:egyeb
+bdb_pr-19553	en	H4480	36	szoveg	1Ki	Deut	azonositatlan:hivatkozas_vagy_irasjel
+bdb_pr-20273	en	H4649	14	szoveg	Isa 1Chr	Isa 	azonositatlan:hivatkozas_vagy_irasjel
+bdb_pr-23177	en	H5327	8	szoveg	Lev Jer	Lev 	azonositatlan:egyeb
+bdb_pr-23258	en	H5352	9	szoveg	Josh	Joel	azonositatlan:egyeb
+bdb_pr-24227	en	H5591	2	szoveg	Joel	Jonah	azonositatlan:egyeb
+bdb_pr-25801	en	H5920	4	szoveg	עָלָיו, Psalm	עָלָיו, 	azonositatlan:egyeb
+bdb_pr-26320	en	H5930	3	szoveg	3:5; Neh	3:5; 	azonositatlan:egyeb
+bdb_pr-31798	en	H6981	4	szoveg	31:4.	31:14.	azonositatlan:hivatkozas_vagy_irasjel
+bdb_pr-34411	en	H7650	7	szoveg	me Psalms;	me 	azonositatlan:hivatkozas_vagy_irasjel
+bdb_pr-36031	en	H8128	4	szoveg	3) Dan	3) 	azonositatlan:egyeb
+bdb_pr-36036	en	H8128	8	szoveg	Dan Dan	Dan 	azonositatlan:egyeb
+bdb_pr-36785	en	H8319	2	szoveg	Lev	Lam	azonositatlan:egyeb
+bdb_pr-37503	en	H8548	8	szoveg	Neh Neh	Neh 	azonositatlan:egyeb
+bdb_pr-37595	en	H8581	7	szoveg	Job Job	Job 	azonositatlan:egyeb
+bdb_pr-38441	hu	H7121	teljes	forditas_hu	'†or°¹n),	Korán),	azonositatlan:egyeb
+bdb_pr-38442	hu	H7121	teljes	forditas_hu	†or°a¹n;	Korán;	azonositatlan:egyeb
+bdb_pr-38669	hu	H0127	teljes	forditas_hu	[…],	أَدَمَة,	azonositatlan:hivatkozas_vagy_irasjel
+bdb_pr-38670	hu	H0127	teljes	forditas_hu	[…]	دَمَّ	azonositatlan:hivatkozas_vagy_irasjel
+bdb_pr-38718	hu	H7843	teljes	forditas_hu	[…]	سَحَتَ	azonositatlan:hivatkozas_vagy_irasjel
+bdb_pr-38719	hu	H7843	teljes	forditas_hu	[…]	ሰሐጠ	azonositatlan:hivatkozas_vagy_irasjel
+bdb_pr-38747	hu	H8034	teljes	forditas_hu	עַדלְֿ שְׁמוֺ ׳וַיֵּלֶךְ;	וַיֵּלֶךְ שְׁמוֺ עַד־לְ׳;	azonositatlan:maqqef
+bdb_pr-38750	hu	H8034	teljes	forditas_hu	בְלִישֵֿׁ בְּנֵי	בְּנֵי בְלִישֵֿׁ	azonositatlan:szorend
+bdb_pr-38867	hu	H2403	teljes	forditas_hu	16:10; Jer	Jer 16:10;	azonositatlan:egyeb
+bdb_pr-38958	hu	H2416	teljes	forditas_hu	Leµi	Lehi	azonositatlan:egyeb
+bdb_pr-40206	hu	H0776	teljes	forditas_hu	Sh®°ôl-ról	Seól-ról	azonositatlan:egyeb
+bdb_pr-40308	hu	H3117	teljes	forditas_hu	אוֺיָֿמִים	יֹמַיִם אוֺ	azonositatlan:egyeb
+bdb_pr-40763	hu	H5971	teljes	forditas_hu	Sh®°ôl-ban).	Seól-ban).	azonositatlan:egyeb
+bdb_pr-40781	hu	H5971	teljes	forditas_hu	Sh®°ôl-ban),	Seól-ban),	azonositatlan:egyeb
+bdb_pr-41027	hu	H1980	teljes	forditas_hu	וְקָרֵב חָלוֺךְ וַיֵּלֶךְ	וַיֵּלֶךְ חָלוֺךְ וְקָרֵב	azonositatlan:szorend
+bdb_pr-43087	hu	H1323	teljes	forditas_hu	Sh®°ôl	Seól	azonositatlan:egyeb
+bdb_pr-43585	hu	H6310	teljes	forditas_hu	Sh®°ôlé	Seólé	azonositatlan:egyeb
+bdb_pr-43621	hu	H6310	teljes	forditas_hu	Sh®°ôlé	Seólé	azonositatlan:egyeb
+bdb_pr-44716	hu	H4427	teljes	forditas_hu	[BDB: 2Kir 33:34] 		azonositatlan:hivatkozas_vagy_irasjel
+bdb_pr-46037	hu	H7901	teljes	forditas_hu	sh®°ôl-ban	seól-ban	azonositatlan:egyeb
+bdb_pr-47205	hu	H5117	teljes	forditas_hu	Sh®°ôlban	Seólban	azonositatlan:egyeb
+bdb_pr-47207	hu	H5117	teljes	forditas_hu	Sh®°ôlban).	Seólban).	azonositatlan:egyeb
+bdb_pr-47648	hu	H2706	teljes	forditas_hu	Sh®°ôl	Seól	azonositatlan:egyeb
+bdb_pr-48456	hu	H7646	teljes	forditas_hu	Sh®°ôl-ról	Seól-ról	azonositatlan:egyeb
+bdb_pr-50153	hu	H1097	sz3	forditas_hu	Sh®°ôl-é).	Seól-é).	azonositatlan:egyeb
+bdb_pr-52242	hu	H3117	sz32	forditas_hu	אוֺיָֿמִים	יֹמַיִם אוֺ	azonositatlan:egyeb
+bdb_pr-52409	hu	H5971	sz11	forditas_hu	Sh®°ôlban).	Seólban).	azonositatlan:egyeb
+bdb_pr-52427	hu	H5971	sz23	forditas_hu	Sh®°ôlban),	Seólban),	azonositatlan:egyeb
+bdb_pr-52631	hu	H1980	sz17	forditas_hu	(נָהָר בַּצִיּוֺת ָ הלְכוּ,	(ָהלְכוּ בַּצִיּוֺת נָהָר,	azonositatlan:szorend
+bdb_pr-52660	hu	H1980	sz21	forditas_hu	וְקָרֵב חָלוֺךְ וַיֵּלֶךְ	וַיֵּלֶךְ חָלוֺךְ וְקָרֵב	azonositatlan:szorend
+bdb_pr-54056	hu	H7901	sz17	forditas_hu	sh®°ôlban	seólban	azonositatlan:egyeb
+bdb_pr-54262	hu	H0637	sz8	forditas_hu	וְחוֺטֵא רָשָׁע כִּי ַ אֹף	ַאֹף כִּי רָשָׁע וְחוֺטֵא	azonositatlan:szorend
+bdb_pr-54611	hu	H2416	sz21	forditas_hu	Leµi	Lehi	azonositatlan:egyeb
+bdb_pr-56207	hu	H7845	sz4	forditas_hu	Sh®°ôl	Seól	azonositatlan:egyeb
+bdb_pr-57419	hu	H6174	sz2	forditas_hu	Sh®°ôlról,	Seólról,	azonositatlan:egyeb
+bdb_pr-57501	hu	H1086	sz5	forditas_hu	Sh®°ôlé,	Seólé,	azonositatlan:egyeb
+bdb_pr-57825	hu	H7602	sz7	forditas_hu	לְַעֲֿפַראֶֿרֶץ-t,	לְַעֲֿפַר־אֶרֶץ-t,	azonositatlan:maqqef
+bdb_pr-59997	hu	H0011	sz3	forditas_hu	Sh®°ôlban	Seólban	azonositatlan:egyeb
+bdb_pr-59998	hu	H0011	sz3	forditas_hu	Sh®°ôlbeli	Seólbeli	azonositatlan:egyeb
+bdb_pr-60013	hu	H1802	sz4	forditas_hu	(Sh®°ôlból,	(Seólból,	azonositatlan:egyeb
+bdb_pr-60559	hu	H3331	sz3	forditas_hu	Sh®°ôl-t	Seól-t	azonositatlan:egyeb
+bdb_pr-62562	hu	H8371	sz3	forditas_hu	Sh®°ôl	Seól	azonositatlan:egyeb
+bdb_pr-63422	hu	H6626	sz3	forditas_hu	kenyér	kenyérről:	azonositatlan:hivatkozas_vagy_irasjel
+bdb_pr-64026	hu	H9000	sz5	forditas_hu	וָשׁוּבוּ עִבְרוּ	עִבְרוּ וָשׁוּבוּ	azonositatlan:szorend

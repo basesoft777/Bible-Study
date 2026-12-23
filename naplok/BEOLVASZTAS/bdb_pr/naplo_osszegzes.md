@@ -6,42 +6,42 @@ Cserék: **51312**; származtatott `forras_hash` sor: 12762. Két független tan
 
 | nyelv | cella | csere | két tanú | egy tanú (TAHOT) | tanú nélkül | régi sorhoz nem köthető |
 |---|---|---|---|---|---|---|
-| angol | 11713 | 25673 | 0 | 169 | 25504 | 269 |
-| magyar | 7691 | 25639 | 0 | 174 | 25465 | 1183 |
+| angol | 11713 | 25673 | 0 | 169 | 25504 | 33 |
+| magyar | 7691 | 25639 | 0 | 174 | 25465 | 44 |
 
 ## Osztályonként
 
-Egy csere több osztályba is tartozhat (angol 267, magyar 295 ilyen), ezért az oszlopok összege a cserék számánál nagyobb. Az `azonositatlan:` osztály a szövegrészek szerkezetéből képzett, nem a régi napló ítélete.
+Egy csere több osztályba is tartozhat (angol 269, magyar 269 ilyen), ezért az oszlopok összege a cserék számánál nagyobb. Az `azonositatlan:` osztály a szövegrészek szerkezetéből képzett, nem a régi napló ítélete.
 
 | osztály | nyelv | két tanú | egy tanú | tanú nélkül |
 |---|---|---|---|---|
+| B78 | magyar | 0 | 0 | 1029 |
 | atiras | angol | 0 | 0 | 40 |
-| azonositatlan:betu | angol | 0 | 0 | 85 |
-| azonositatlan:betu | magyar | 0 | 0 | 88 |
-| azonositatlan:egyeb | angol | 0 | 0 | 84 |
-| azonositatlan:egyeb | magyar | 0 | 0 | 125 |
-| azonositatlan:hivatkozas_vagy_irasjel | angol | 0 | 0 | 49 |
-| azonositatlan:hivatkozas_vagy_irasjel | magyar | 0 | 0 | 944 |
-| azonositatlan:maqqef | angol | 0 | 0 | 1 |
+| azonositatlan:egyeb | angol | 0 | 0 | 24 |
+| azonositatlan:egyeb | magyar | 0 | 0 | 30 |
+| azonositatlan:hivatkozas_vagy_irasjel | angol | 0 | 0 | 8 |
+| azonositatlan:hivatkozas_vagy_irasjel | magyar | 0 | 0 | 6 |
 | azonositatlan:maqqef | magyar | 0 | 0 | 2 |
-| azonositatlan:szorend | angol | 0 | 0 | 50 |
-| azonositatlan:szorend | magyar | 0 | 0 | 53 |
+| azonositatlan:szorend | angol | 0 | 0 | 1 |
+| azonositatlan:szorend | magyar | 0 | 0 | 6 |
 | betu | angol | 0 | 0 | 4 |
 | betu | magyar | 0 | 0 | 9 |
-| heber_sorrend | angol | 0 | 132 | 14002 |
-| heber_sorrend | magyar | 0 | 137 | 15881 |
-| hivatkozas | angol | 0 | 0 | 3760 |
+| heber_sorrend | angol | 0 | 132 | 14055 |
+| heber_sorrend | magyar | 0 | 137 | 15903 |
+| hivatkozas | angol | 0 | 0 | 3854 |
 | hivatkozas | magyar | 0 | 0 | 2 |
 | hivatkozas_kezi | angol | 0 | 0 | 14 |
 | hivatkozas_kezi | magyar | 0 | 0 | 25 |
+| igehely | angol | 0 | 0 | 5 |
+| igehely | magyar | 0 | 0 | 4 |
 | kezi | angol | 0 | 0 | 5 |
 | kezi | magyar | 0 | 0 | 5 |
-| maqqef | angol | 0 | 34 | 3816 |
+| maqqef | angol | 0 | 34 | 3817 |
 | maqqef | magyar | 0 | 34 | 4500 |
-| pe_mem | angol | 0 | 0 | 3644 |
-| pe_mem | magyar | 0 | 0 | 3879 |
-| res_dalet | angol | 0 | 0 | 112 |
-| res_dalet | magyar | 0 | 0 | 124 |
+| pe_mem | angol | 0 | 0 | 3726 |
+| pe_mem | magyar | 0 | 0 | 3963 |
+| res_dalet | angol | 0 | 0 | 113 |
+| res_dalet | magyar | 0 | 0 | 125 |
 | rokon_szo | angol | 0 | 0 | 1 |
 | sef_rend | angol | 0 | 0 | 66 |
 | sef_rend | magyar | 0 | 0 | 76 |
@@ -49,6 +49,8 @@ Egy csere több osztályba is tartozhat (angol 267, magyar 295 ilyen), ezért az
 | sef_szokoz | magyar | 0 | 0 | 5 |
 | vers_szokoz | angol | 0 | 3 | 37 |
 | vers_szokoz | magyar | 0 | 3 | 45 |
+| zarojel | angol | 0 | 0 | 2 |
+| zarojel | magyar | 0 | 0 | 2 |
 
 ## Korlátok
 
