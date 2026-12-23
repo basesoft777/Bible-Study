@@ -1,6 +1,21 @@
 # KI23.4 — átadó a beíró gazdának (2026-12-23, claude-opus-5-6)
 
-**Állás:** az előkészítés kész, a döntések átvezetve, adattábla nem változott. Ág: `claude/f241-ki23-4-thayer-elokeszites` (a gyűjtőág `140f5d1f2` fejével), draft PR a gyűjtőágra: #1468. Beírás a kapitány jelzésére, a KI23.3 beolvadása után. Döntések: `JELENTES.md` 6. pont. Nyitva: a zsoltárokon kívüli versszámok.
+**Állás:** az előkészítés kész, a döntések átvezetve, adattábla nem változott. Ág: `claude/f241-ki23-4-thayer-elokeszites` (a gyűjtőág `140f5d1f2` fejével), draft PR a gyűjtőágra: #1468. Beírás a kapitány jelzésére, a KI23.3 beolvadása után. Döntések: `JELENTES.md` 6. pont. **Az előkészítésből egy lépés hátravan: a versszám-lista javítása (lent); ezt utód viszi, mert az első gazda kontextusa betelt.** A lépés után a #1468 a gyűjtőágba mehet.
+
+## ELSŐ TEENDŐ: a versszám-lista javítása (adattábla írása nélkül)
+A szerkesztő, 2026-12-23: „Mehet”, erre: „Javítsák-e most a zsoltárokon kívüli versszámokat is, a Tervező feltételeivel?”. A Tervező szövege: `naplok/THAYER_143_VERSSZAM_tervezo.md`. A lista: `osz_szamozas_atvaltas.tsv`, a szkript: `osz_szamozas.py`. A kapitány pontjai (local_76a8613f); még egyik sincs elkezdve:
+1. Az `egyetlen_karoli_jelolt` szabály nem adhat „biztos”-t. Mind a 32 sorát el kell olvasni (köztük 4 zsoltár: G1067:11, G2038:48, G2816:13, G4221:20).
+2. A Tervező javításait előbb a szövegen ellenőrizd: Dán 4:23 marad; Jób 40:22 → 41:3; Sof 1:18 kikerül; G0194:2 és G2372:20 → Jer 25:15; G5578:19 → Jer 27:9.
+3. A 89 kétes és a 27 „változatlan” sort egyenként második, vak olvasó ítéli: marad / átváltás / nincs link. Eltérésnél nyitva, név szerint; ahol a mai link jó, nem vesszük le.
+4. A 140 jónak talált sort is megnézi a vak olvasó. 3-nál több hibánál megállás és jelzés.
+5. Kapu a beíráshoz: csak a listán lévő sorok változnak; a `szoveg`, a `forditas_hu` és a `forras_hash` bájtra azonos; a második futás 0 változás; fejezetszabály nincs; próbasértés a Dán 4:23-ra és a „Jer 33:8 (Jer 26:8)” párra.
+6. A kiírás alakjára előbb minta megy a kapitánynak, 3 példával: ahol a héber, a görög és az angol szám azonos (43 hely; a Tervező javaslata: „(a Thayernél: 9:1)”), és ahol a Károli-szám már ott áll mellette (23 hely).
+
+Az első gazda megjegyzései:
+- A vak olvasó nem nyithatja meg a Tervező fájlját, a `JELENTES.md`-t, az `ATADO.md`-t és az `osz_szamozas*` fájlokat: mind elárulja a választ. A feladatfájlban csak a Thayer angol és magyar mondata, a címszó és a mai hivatkozás álljon. A közös ítélőszabály: `vak/SZABALY.md`.
+- A zsoltároknál a `konyv_szabaly` alapú sorokat senki nem olvasta végig, csak 12-es mintát; a szabály 98,4%-a csak a zárójeles sorok nélkül jön ki. Javaslat: ezek is menjenek a vak olvasónak.
+- A gépi szóegyezés a rokon szót nem ismeri (οὐρανός / οὐράνιος): ezért lett rossz a Dán 4:23.
+- A kapitány üzenete legfeljebb 1200 karakter lehet; a részlet fájlba megy.
 
 ## Mi van kész
 | Fájl | Mire való |

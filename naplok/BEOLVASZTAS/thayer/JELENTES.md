@@ -98,6 +98,6 @@ Angol: 201 kapun át (128 Filemon, 13 versszám, 60 pótlás), 103 átemelt (15 
 7. Az elnyelt hivatkozás a KI23.4-ben javul, külön commitban, saját teszttel, a beíráskor.
 8. A két hamis versszám (G2007, G2409) nyitva marad.
 
-**Nyitva a szerkesztőnél:** a zsoltárokon kívüli könyvek versszámai is javuljanak-e (143 átváltás, 89 kétes hely link nélkül). Ha igen: 12 hely angol számozású, itt a cikkben „(angol számozás: …)” állna.
+9. **A szerkesztő, 2026-12-23**, a zsoltárokon kívüli versszámokra: „Mehet”, erre: „Javítsák-e most a zsoltárokon kívüli versszámokat is, a Tervező feltételeivel?”. A feltételek: `naplok/THAYER_143_VERSSZAM_tervezo.md`. **Még nincs átvezetve:** a lista ma a Tervező szerint 2 rossz átváltást (Dán 4:23, Jób 40:22), 1 üreset (Sof 1:18) és 3 kimaradót (Jeremiás) tartalmaz; a teendők az `ATADO.md` elején.
 
 **A gazda technikai döntése:** ahol a zárójeles második szám nem a célversre visz (G1577, G2298, G4679, G5428), az első szám a mérvadó, a második nem kap linket.
