@@ -12,3 +12,45 @@
 | 4 | a *bará* „soha” állítása és a rá épülő érv a semmiből teremtés mellett | DT61 3. eset, DT1241 |
 | 5 | Sod: az idő teremtése levezetés nélkül | audit, 5. pont |
 | 6 | a nevesített tanítók és az „Alkalmazás” rész kivétele | `naplok/F75_IRANYITAS.md` |
+
+## Elszámolás
+
+| # | Eredmény | Mi változott |
+|---|---|---|
+| 1 | javítva | a kulcsszótábla cellája H0853; a tábla alatt a lekérdezés sora |
+| 2 | javítva | a „lásd lent a ⚠️ jelzésnél” kikerült: a tanulmányban nincs ilyen pont |
+| 3 | javítva | a hivatkozás a tanítói résszel együtt kikerült |
+| 4 | javítva, feltételes alakban | kulcsszótábla; a 2. pont ⚠️ megjegyzése; a lexikai teljesség-ellenőrzés utolsó mondata; Drash első mondata; Drash ⚠️ 2 lexikai adaléka; Zsolt 33:6; a Drash-idézet címe és a Zsid 11:3 magyarázata; 6. pont, „Bibliai nyelvek” és „Vitatott pontok jelzése”; 7. pont, a *bará* sora |
+| 5 | javítva, feltételes alakban | a Sod a Peshat merizmusára, a ⚠️ 1–2. pontra és Augustinusra (5. pont) épül |
+| 6 | javítva | lásd „Törölt helyek” |
+
+A kihagyás érvet és Sod-állítást nem döntött meg: a Sod sem a tanítói részre, sem az Alkalmazás részre nem hivatkozott.
+
+## Eltérés a T0 kész szövegétől
+
+- **A *bará* proveniencia-sora saját futásból való, `n=47`.** A T0-ban `n=55` áll; a `lekerdez.py` `n` mezője az igehelyek száma (47), az 55 a szó-előfordulásoké.
+- A Drash ⚠️ 2-ben Ibn Ezra és Ramban mellé bekerült a kommentár hivatkozása, a T0 képviselő-táblájából. A két oldalt ez a menet nem nyitotta meg újra.
+- Három, a T0-ban szöveggel nem megadott hely a szűkített érvhez igazodott: a lexikai teljesség-ellenőrzés utolsó mondata („új, eddig ki nem használt megfigyelés”), a „Vitatott pontok jelzése” zárójele, és a „Bibliai nyelvek” zárójeles mondata (törölve, a T0 szerint).
+
+## Törölt helyek
+
+- 6. pont, „Alkalmazás és tanítványság”: a három kérdés a válaszokkal.
+- 6. pont, „Nevesített tanítói szemszög”: Derek Prince, Kenneth Hagin, Charles Capps, a forrássor és az összegzés.
+- A korábbi verziósorok (v3–v6) változatlanok.
+
+## Lekérdezések
+
+| Mit | Proveniencia |
+|---|---|
+| az *ét* a versben (1 igehely, 2 szó) | `scope=range:1Móz 1:1 \| forras=TAHOT_kivonat.tsv \| strong=H0853 \| n=1 \| ts=2026-12-23T15:21Z` |
+| a *bará* minden előfordulása (47 igehely, 55 szó) | `scope=TAHOT-teljes \| forras=TAHOT_kivonat.tsv \| strong=H1254 \| n=47 \| ts=2026-12-23T15:21Z` |
+| a *bará* igetörzsei: Qal 38, Nifal 10, Piél 5, Hifil 1 | `scope=Macula_heber-teljes \| forras=Macula_heber_*.tsv (strong, morf oszlop) \| strong=H1254 \| n=54 \| ts=2026-12-23T15:24Z` (saját olvasó szkript) |
+
+A Piél öt helye: Józs 17:15, 17:18; Ez 21:19 (kétszer); 23:47. A cselekvő megállapítása `manual`, a T0 és a BDB nyomán.
+
+## Észrevett, nem javított
+
+- 4. pont, Zsid 11:3: a kulcsszó átírása (*ex phainoménon*) mellett „nem a láthatóból” áll, de az átírásból a tagadószó hiányzik.
+- 2. pont: az אֵת (*ét*) jelentése „jelöletlen tárgyeset-jelölő partikula”; a „jelöletlen” itt félreérthető.
+- 6. pont: az *elohím* többes alakjának két olvasata („majestic plural”, trinitárius) képviselő nélkül áll; az audit nem jelölte.
+- Két nullázatlan Strong-szám (H430, H776) a nem érintett sorokon marad (terv, 2. pont).
