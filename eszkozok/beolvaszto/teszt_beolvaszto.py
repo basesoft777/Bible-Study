@@ -2412,6 +2412,15 @@ def test_y3b_lsj_perseus_magaban():
         with open(lista, 'a', encoding='utf-8', newline='\n') as f:    # a lista nem bővíthető csendben
             f.write(_sor(kivul, 'perseus_csere') + '\n')
         _hiba_varhato(itelet, '292 kulcstól')
+        with open(os.path.join(GYOKER, *B.LSJ_LISTA_UT.split('/')), encoding='utf-8') as f:
+            eredeti = f.read()
+        for regi, uj in (('gepi_lemma_egyezes', 'dontes_pontos'), ('perseus_szulo', 'perseus_csere')):   # modszer, tipus
+            sorok = eredeti.split('\n')
+            n = next(i for i, x in enumerate(sorok) if regi in x.split('\t') and x.split('\t')[1].startswith('perseus_'))
+            sorok[n] = '\t'.join(uj if x == regi else x for x in sorok[n].split('\t'))
+            with open(lista, 'w', encoding='utf-8', newline='\n') as f:
+                f.write('\n'.join(sorok))
+            _hiba_varhato(itelet, '292 kulcstól')
 
 
 def test_y3c_lsj_vak_itelet():

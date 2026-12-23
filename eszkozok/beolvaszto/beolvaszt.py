@@ -77,7 +77,8 @@ MERT_MAGABAN_TABLA = 'adat/bdb_'                    # magában elég mért tanú
 # ... és az LSJ 292 pótolt szócikkén a `PERSEUS_XML` (PerseusDL/lexica@1c34cdf756c63cf37db61bd366d733431dbd7aa0; a szerkesztő,
 # 2026-12-23: „Igen, így”). Kivétel: a családja azonos az LSJ-tábláéval, mégis számít, de csak itt, csak ez a tanú és csak a
 # 292 kulcson. A 292 kulcs: az `LSJ_LISTA_UT` `perseus_csere` és `perseus_szulo` sorai (a KI23.3 `lsj_csere.tsv`-jével azonos
-# halmaz); darabszáma és lenyomata kötött, eltérő lista megállítja a futást.
+# halmaz); darabszáma és a (strong, tipus, modszer) hármasok lenyomata kötött (a felmentés a `modszer` szerint dől el),
+# eltérő lista megállítja a futást.
 LSJ_TABLA, LSJ_MEZO, LSJ_CSALAD = 'konkordancia/LSJ_teljes.tsv', 'Teljes_szocikk', 'perseus'
 LSJ_TANU = 'PERSEUS_XML'
 # A KI23.3 vak ítéletei (a szerkesztő, 2026-12-23: „Igen, elég”): ha egy módszer (a lista `modszer` oszlopa) MINDEN sorát vak
@@ -87,7 +88,7 @@ LSJ_TANU = 'PERSEUS_XML'
 LSJ_VAK_UT = 'naplok/BEOLVASZTAS/tobbi/lsj_vak_itelet.tsv'
 LSJ_VAK_SHA1 = '6524d60ea4bdc74c364392b822f089a60096cf69'
 LSJ_LISTA_UT = 'adat/lsj_forras_javitas.tsv'
-LSJ_LISTA_DB, LSJ_LISTA_SHA1 = 292, '357fc060607c646fbb1a6ca0423a77d2ef7de2d5'
+LSJ_LISTA_DB, LSJ_LISTA_SHA1 = 292, '663d288694bf67f7f1f8f30c561ed2cfd7a82ebd'
 NAPLO_CIM = '# BEOLVASZTÁSI NAPLÓ'
 # Saját, visszavonható sornapló (nem a tanúkapun ment át): a fejlécben `fajta=sajat_sornaplo | orzo=<teszt útvonala>`. Az
 # utómérés nem a tanúkapuval méri, hanem az őrző tesztet követeli: létezik, be van kötve a `VEDELEM_UT` `TESZTEK` listájába,
@@ -499,9 +500,10 @@ class Jegyzek:
             if not sorok or sorok[0][:2] != ['strong', 'tipus']:
                 raise Hiba('az LSJ szócikklistája nem olvasható: %s' % LSJ_LISTA_UT)
             m = sorok[0].index('modszer') if 'modszer' in sorok[0] else None
-            kulcsok = {x[0]: x[m] if m is not None and len(x) > m else '' for x in sorok[1:]
-                       if len(x) > 1 and x[1] in ('perseus_csere', 'perseus_szulo')}
-            lenyomat = hashlib.sha1('\n'.join(sorted(kulcsok)).encode('utf-8')).hexdigest()
+            harmasok = sorted((x[0], x[1], x[m] if m is not None and len(x) > m else '') for x in sorok[1:]
+                              if len(x) > 1 and x[1] in ('perseus_csere', 'perseus_szulo'))
+            kulcsok = {s: mod for s, _tipus, mod in harmasok}
+            lenyomat = hashlib.sha1('\n'.join('\t'.join(h) for h in harmasok).encode('utf-8')).hexdigest()
             if (len(kulcsok), lenyomat) != (LSJ_LISTA_DB, LSJ_LISTA_SHA1):
                 raise Hiba('az LSJ szócikklistája eltér a jóváhagyott %d kulcstól: %s (%d kulcs)'
                            % (LSJ_LISTA_DB, LSJ_LISTA_UT, len(kulcsok)))
