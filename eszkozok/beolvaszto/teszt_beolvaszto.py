@@ -2773,6 +2773,23 @@ def test_r3_sajat_hely_es_ketes_strong():
     assert baj('שָׁפַט', susan, 'G2919', JO_TANU, kezi) == 'regi_alak_valos'          # az egyértelmű pár tiltás marad
 
 
+def test_r4_strong_nelkuli_lxx_szo():
+    """A Strong-szám nélküli LXX-szó (Ruth 1:20 πικράν ~ „Πικρά”) rokon alakja a G4088 (πικρία) nem biztos párja: a régi
+    alak (מָרָא) nem írható át kézi ítélet nélkül (F241-KI23.11 bukó mintája)."""
+    j = B.Jegyzek.betolt(GYOKER)
+    mara, uj = '\u05de\u05b8\u05e8\u05b8\u05d0', '\u05de\u05b8\u05e8\u05b8\u05d4'
+    r = cs(mara, uj, tabla='konkordancia/SECE_G_teljes.tsv', k='Strong_padded=G4088', mezo='Teljes_szocikk',
+           tanuk='TAHOT::2Móz 15:23::igazol::%s ;; MACULA_HEBER::2Móz 15:23::igazol::%s' % (uj, uj),
+           regi_proba='hibas::2Móz 15:23::gepi')
+    assert any(p[1].startswith('RUT 1:20!9') and not p[3] for p in j.gorog_parok('G4088'))
+    assert B.okkod(B.regi_proba_baj(r, j) or 'rendben') == 'regi_proba_nem_eldontheto', B.regi_proba_baj(r, j)
+    kezi = dict(r, regi_proba='nem_eldontheto::2Móz 15:23::gepi::kezi: X | 2026-12-23 | a vers másik szava')
+    assert B.regi_proba_baj(kezi, j) is None
+    # nem rokon görög szónál (λόγος) a Strong nélküli πικράν nem pár
+    assert not any(p[1].startswith('RUT 1:20!9') for p in j.gorog_parok('G3056'))
+    assert B._rokon_gorog('πικραν', {'πικρια'}) and not B._rokon_gorog('καταρα', {'καταβαινω'})
+
+
 def test_x4_mar_beirt_beszurt_sor_utan():
     """Naplón kívül beszúrt vagy törölt sor után a sorindex nem azonosít: a már beírt csere új láncon sem írható be
     kétszer. Más sorra, a naplózott állapotban továbbra is mehet (`test_x3`)."""

@@ -376,6 +376,26 @@ def mert_arany(t):
     return '%d.%d' % divmod(int(t['fajta_helyes']) * 1000 // int(t['fajta_osszes']), 10)
 
 
+# A görög igekötők: közös tő csak az igekötőn TÚL számít (különben minden κατα-/προσ- szó rokonnak látszana).
+_IGEKOTOK = 'προσ προ ανα αντι απο δια εισ εκ εξ εν επι κατα μετα παρα περι συν συγ συμ υπερ υπο'.split()
+_TO_HOSSZ = 4
+
+
+def _rokon_gorog(szo, lemmak):
+    """Igaz, ha a (normalizált) görög szó valamelyik lemmával azonos, vagy az igekötőn túl legalább `_TO_HOSSZ` betűs
+    közös kezdetük van (F241-KI23.11)."""
+    for lem in lemmak:
+        if szo == lem:
+            return True
+        ik = next((i for i in _IGEKOTOK if lem.startswith(i)), '')
+        n = len(ik) + _TO_HOSSZ
+        if ik:                          # rövid lemma (καταρα): ne érje be magával az igekötővel
+            n = min(n, max(len(ik) + 2, len(lem) - 1))
+        if len(lem) >= n and szo.startswith(lem[:n]):
+            return True
+    return False
+
+
 class Jegyzek:
     def __init__(self, tanuk, gyoker):
         self.tanuk, self.gyoker = tanuk, gyoker
@@ -566,8 +586,9 @@ class Jegyzek:
     def gorog_parok(self, strong):
         """[(hely, leírás, héber alakok, biztos-e)]: a görög szó összes Macula-párja; nem biztos, ha a görög alak több
         Strong-számé lehet. A Strong nélküli Macula-sor görög szavát az
-        LXX_OS azonosítja (ugyanazon vers azonos alakja, ennek híján az alak bármely Strongja). A héber alak: szótő,
-        morféma és az egész szó."""
+        LXX_OS azonosítja (ugyanazon vers azonos alakja, ennek híján az alak bármely Strongja). Ha az LXX_OS a versben a
+        szót Strong-szám nélkül hozza (pl. Ruth 1:20 πικράν ~ „Πικρά”), a görög szó rokon alakja (közös tő a Strong
+        lemmáival) nem biztos párként szintén pár. A héber alak: szótő, morféma és az egész szó."""
         if self._parok is None:
             ut = os.path.join(GYOKER, 'eszkozok')
             if ut not in sys.path:
@@ -581,25 +602,40 @@ class Jegyzek:
             vers = LXJ.lxx_os_index(konk)[0]
             if not vers:
                 raise Hiba('a régi alak keresése: nincs LXX_OS-tábla')
-            alak_strong = collections.defaultdict(set)
+            alak_strong, lemmak = collections.defaultdict(set), collections.defaultdict(set)
             for alakok in vers.values():
                 for alak, c in alakok.items():
                     alak_strong[alak] |= {s for s, _l in c if s}
+                    for s, lem in c:
+                        if s:
+                            lemmak[s].add(LXJ.alak_norm(lem))
+            if os.path.isfile(os.path.join(konk, 'Strong_szotar.tsv')):
+                for s, szt in LXJ.strong_szotar(konk).items():
+                    lemmak[s].update(LXJ.alak_norm(x) for x in szt.split(','))
             egesz, parok = collections.defaultdict(str), collections.defaultdict(list)
+            strongtalan = []
             for r, g, _jav in LXJ.macula_tokenek(konk, jt):
                 egesz[r['karoli'], r['ref']] += r['szo']
                 strongok = {g} if g else set()
                 if not r['gorog_strong'] and r['gorog_lxx']:
                     alak = LXJ.alak_norm(r['gorog_lxx'])
-                    strongok = {s for s, _l in vers.get(r['karoli'], {}).get(alak, ()) if s} or alak_strong[alak]
+                    bejegyzes = vers.get(r['karoli'], {}).get(alak, ())
+                    strongok = {s for s, _l in bejegyzes if s} or alak_strong[alak]
+                    for s, lem in bejegyzes:
+                        if not s:
+                            strongtalan.append((alak, LXJ.alak_norm(lem), strongok,
+                                                (r['karoli'], r['ref'], r['gorog_lxx'], r['lemma'], r['szo'])))
                 for s in strongok:
                     parok[s].append((r['karoli'], r['ref'], r['gorog_lxx'], r['lemma'], r['szo'], len(strongok) == 1))
             if not egesz:
                 raise Hiba('a régi alak keresése: nincs Macula-tábla')
-            self._parok = parok, egesz
-        parok, egesz = self._parok
+            self._parok = parok, egesz, lemmak, strongtalan
+        parok, egesz, lemmak, strongtalan = self._parok
+        sajat_lemmak = {x for x in lemmak.get(strong, ()) if x}
+        rokon = [p + (False,) for alak, lem, strongok, p in strongtalan
+                 if strong not in strongok and (_rokon_gorog(alak, sajat_lemmak) or _rokon_gorog(lem, sajat_lemmak))]
         return [(k, '%s, %s ~ %s' % (ref, lemma, gorog), (lemma, szo, egesz[k, ref]), biztos)
-                for k, ref, gorog, lemma, szo, biztos in parok.get(strong, ())]
+                for k, ref, gorog, lemma, szo, biztos in itertools.chain(parok.get(strong, ()), rokon)]
 
     def igehely_letezik(self, hely):
         """Igaz, ha a hely bármelyik verskulcsú tanútáblában áll."""
@@ -910,7 +946,7 @@ def regi_proba_baj(r, jegyzek, szoveg=None, poz=0):
         if biztos:
             return 'regi_alak_valos: a régi alak a görög szó valódi megfelelője (%s)' % leiras
         if not kezi:
-            return ('regi_proba_nem_eldontheto: a régi alak egy többértelmű görög szó párja (%s); beírni csak '
+            return ('regi_proba_nem_eldontheto: a régi alak egy nem biztosan azonosított (többértelmű vagy Strong nélküli rokon) görög szó párja (%s); beírni csak '
                     '`nem_eldontheto` eredménnyel és megnevezett kézi ítélettel lehet' % leiras)
     keresendo = szavak + ([szosor] if szosor else [])
     if not keresendo:                                   # héber szó nem változik
