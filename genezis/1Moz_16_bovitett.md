@@ -1,6 +1,6 @@
 # 1Móz 16:1-16 — Hágár és Ismáel születése
 
-*v3 — 2026.12.23 (F75, 10. menet: a Sod pusztai mintázata a Remezre vezetve, Illés és Krisztus párhuzama feltételes alakban; öt Strong-szám négyjegyűre javítva; az elavult motívumnapló-jegyzet helyén állapotmondat; az „Alkalmazás és tanítványság” rész kikerült; a vitatott pontból kikerült az 1Móz 14 krisztofánia-kérdésére mutató hivatkozás, mert az a rész ott már nem áll)*
+*v3 — 2026.12.23 (F75, 10. menet: a Sod pusztai mintázata a Remezre vezetve, Illés és Krisztus párhuzama feltételes alakban; öt Strong-szám négyjegyűre javítva; az elavult motívumnapló-jegyzet helyén állapotmondat; az „Alkalmazás és tanítványság” rész kikerült; a vitatott pontból kikerült az 1Móz 14 krisztofánia-kérdésére mutató hivatkozás, mert az a rész ott már nem áll. Az ellenőrzés után: a Sodból kikerült a „névtelen” szó, és a Mózes-párhuzam az ApCsel 7:30-ra épül; az *inná* második helye 16:11 helyett 16:9; a H0410 száma 241; a 2Móz 3:2 a Károli szövegével áll; az Úr angyala-mintázat mondata a Remez három igehelyéhez igazítva)*
 
 *v2 — 2026.09.03 (Új, kötelező 7. szakasz — Lexikai audit — felvéve;
 tartalmi lelet nincs, a study lexikailag tiszta; a kockázat-riport
@@ -10,7 +10,9 @@ J4-torzítása [יהוה gyakorisága] tisztázva)*
 
 ## 0. Sorozat-kontextus
 
-Az előző tanulmány (1Móz 15) az Ábrahámi szövetség formális megkötését dolgozta fel: Isten a füstölgő kemence és tüzes fáklya rituáléjában egyoldalúan, önmagát kötelezve pecsételte meg az utód- és földígéretet, miközben Ábrám mély álomban (*tardémá*) volt. A 15. fejezet végén a szövetség szava világos — de a beteljesedés módja még nyitva marad. A 16. fejezet pontosan ebbe a résbe lép be: Szárai és Ábrám emberi eszközzel próbálják "segíteni" Isten ígéretét, és ennek a döntésnek a következményei generációkon át gyűrűznek. Fontos lexikai visszhang köti össze a két fejezetet: a 15:13-ban megjövendölt *inná* (elnyomás/nyomorgatás) ige szó szerint tér vissza a 16:6-ban és 16:11-ben — itt azonban nem Egyiptom nyomorgatja Ábrám magvát, hanem Szárai nyomorgatja Hágárt, Ábrám (leendő) magvának anyját. A szöveg tudatosan élezi ezt az iróniát.
+Az előző tanulmány (1Móz 15) az Ábrahámi szövetség formális megkötését dolgozta fel: Isten a füstölgő kemence és tüzes fáklya rituáléjában egyoldalúan, önmagát kötelezve pecsételte meg az utód- és földígéretet, miközben Ábrám mély álomban (*tardémá*) volt. A 15. fejezet végén a szövetség szava világos — de a beteljesedés módja még nyitva marad. A 16. fejezet pontosan ebbe a résbe lép be: Szárai és Ábrám emberi eszközzel próbálják "segíteni" Isten ígéretét, és ennek a döntésnek a következményei generációkon át gyűrűznek. Fontos lexikai visszhang köti össze a két fejezetet: a 15:13-ban megjövendölt *inná* (elnyomás/nyomorgatás) ige szó szerint tér vissza a 16:6-ban és 16:9-ben — itt azonban nem Egyiptom nyomorgatja Ábrám magvát, hanem Szárai nyomorgatja Hágárt, Ábrám (leendő) magvának anyját. A szöveg tudatosan élezi ezt az iróniát.
+
+【NAPLO: az *inná* helyei a fejezetben, 2026.12.23-án javítva: scope=range:1Móz 16 | forras=TAHOT_kivonat.tsv | strong=H6031 | n=2 | ts=2026-12-23T17:27Z】
 
 ---
 
@@ -105,7 +107,7 @@ Másrészt a fejezet erőteljes tanítást hordoz Isten jelleméről: **Isten l�
 
 ### Sod (Titok)
 
-Az "Él Rói" — "a látás/engem-látás Istene" — névadás mélyebb rétege abban áll, hogy Hágár nem passzív tárgyként éli meg a látást, hanem kölcsönösségként fogalmazza meg: "vajon itt is láttam-e a Látó *után*" — vagyis ő maga is látott, miután Isten már látta őt. A pusztai, névtelen, kitaszított állapot lesz az a hely, ahol a legmélyebb istenismeret megnyílik: a Peshat második jelenetében az Úr angyala a pusztai forrásnál keresi fel Hágárt. A Remez teofánia-mintázatából Mózes csipkebokra (2Móz 3:2-6) is pusztai helyszínű: Mózes a juhokat „a pusztán túl” hajtva jut a Hórebhez (2Móz 3:1). Ha ugyanebbe a mintázatba soroljuk Illés hórebi találkozását (1Kir 19:8-13) és Krisztus pusztai megkísértését (Mt 4:1-11) is, amelyekről a Peshat, a Remez és a Drash nem szól, akkor a puszta nem Isten távolléte, hanem gyakran a legközvetlenebb találkozás helyszíne.
+Az "Él Rói" — "a látás/engem-látás Istene" — névadás mélyebb rétege abban áll, hogy Hágár nem passzív tárgyként éli meg a látást, hanem kölcsönösségként fogalmazza meg: "vajon itt is láttam-e a Látó *után*" — vagyis ő maga is látott, miután Isten már látta őt. A pusztai, kitaszított állapot lesz az a hely, ahol a legmélyebb istenismeret megnyílik: a Peshat második jelenetében az Úr angyala a pusztai forrásnál keresi fel Hágárt. A Remez teofánia-mintázatából Mózes csipkebokra (2Móz 3:2-6) is pusztai helyszínű: az ApCsel 7:30 szerint az Úr angyala „a Sínai hegy pusztájában” jelent meg neki. Ha ugyanebbe a mintázatba soroljuk Illés hórebi találkozását (1Kir 19:8-13) és Krisztus pusztai megkísértését (Mt 4:1-11) is, amelyekről a Peshat, a Remez és a Drash nem szól, akkor a puszta nem Isten távolléte, hanem gyakran a legközvetlenebb találkozás helyszíne.
 
 ### ⚠️ Vitatott pontok
 
@@ -120,9 +122,9 @@ Az "Él Rói" — "a látás/engem-látás Istene" — névadás mélyebb réteg
 
 **Peshat/Remez — az Úr angyalának megjelenése:**
 
-> 🔗 **2Móz 3:2** "És megjelenék néki az Úrnak angyala tűznek lángjában egy csipkebokor közepéből, és látá, hogy ímé a csipkebokor ég vala; de a csipkebokor meg nem emésztetnék." *(kulcsszó: az Úr angyala — héberül málach JHVH)*
+> 🔗 **2Móz 3:2** "És megjelenék néki az Úr angyala tűznek lángjában egy csipkebokor közepéből, és látá, hogy ímé a csipkebokor ég vala; de a csipkebokor meg nem emésztetik vala." *(kulcsszó: az Úr angyala — héberül málach JHVH)*
 
-Ez az első és a második olyan eset a Szentírásban, ahol az **málach JHVH** kifejezés nyelvtanilag felcserélődik Isten közvetlen megszólalásával — a mintázat itt kezdődik, és Mózesnél nyer első nagy megerősítést.
+A **málach JHVH** kifejezés az 1Móz 16-ban, az 1Móz 22:11-18-ban és itt is nyelvtanilag felcserélődik Isten közvetlen megszólalásával — a mintázat Hágárnál kezdődik, és Mózesnél nyer nagy megerősítést.
 
 **Drash — Isten meghallja a nyomorultat:**
 
@@ -181,8 +183,10 @@ A 2/a-2/e technikasor lefutott a study mind a 7 kulcsszó-sorára. 2026.09.05-i 
 | עָנָה (Piél) / inná (H6031) | ✅ | nincs (primitív gyök, l. `1Moz_15` is) | 82 | ✅ visszhang 15:13-hoz (előre jelzett beteljesedés) | nem releváns | beépítve |
 | מַלְאַךְ יְהוָה (H4397+H3068) | ✅ | H4397 ← "elküldeni, mint megbízottat" — elveszett gyök; H3068 ← "lenni" közismert | 214 / 6528 | nincs önálló | nem releváns | megerősítve |
 | יִשְׁמָעֵאל / Jismáél (H3458) | ✅ | ← שמע "hallani" — már kifejtve a 6. pontban | 48 | ✅ már beépítve ("Isten meghallja") | nem releváns | beépítve |
-| אֵל רֳאִי / Él Rói (H0410+H7210) | ✅ | H7210 ← ראה (*ráá*) "látni" — már kifejtve a 6. pontban | 240 / 5 | ✅ már beépítve ("a látás Istene") | nem releváns | beépítve |
+| אֵל רֳאִי / Él Rói (H0410+H7210) | ✅ | H7210 ← ראה (*ráá*) "látni" — már kifejtve a 6. pontban | 241 / 5 | ✅ már beépítve ("a látás Istene") | nem releváns | beépítve |
 | בְּאֵר לַחַי רֹאִי / Beér lachaj rói (H0883) | ✅ | összetett tulajdonnév: H0875 (kút) + H2416 (élő) + H7203 (látó) — a study saját fordítása pontosan visszaadja | 9 | ✅ már a study saját fordításában | nem releváns | megerősítve |
+
+【NAPLO: a H0410 száma 2026.12.23-án javítva (korábban 240); a tábla szó-előfordulást számol, a lekérdezés n értéke igehelyet: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H0410 | n=231 | ts=2026-12-23T17:27Z (241 szó)】
 
 **LXX-híd, ellenőrizve, nincs teendő:** Gal 4:24-25 ↔ Ἁγάρ (G0028) — a 4. pont már explicit, névvel tárgyalja ezt a kapcsolatot.
 
