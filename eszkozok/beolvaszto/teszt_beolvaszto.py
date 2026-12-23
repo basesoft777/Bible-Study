@@ -2366,6 +2366,203 @@ def test_y3_magaban_eleg():
             _hiba_varhato(lambda: B.Jegyzek.betolt(g), resz)
 
 
+@contextlib.contextmanager
+def _visszaallit_vak(sha):
+    try:
+        yield
+    finally:
+        B.LSJ_VAK_SHA1 = sha
+
+
+def _lsj_vak_ir(g, sorok):
+    """Teszt-ítéletfájl a `(csoport, strong, ítélet)` sorokból; a lenyomata (a `LSJ_VAK_SHA1` alakjában)."""
+    _ir(g, B.LSJ_VAK_UT, ['# teszt', _sor('tetel', 'csoport', 'strong', 'perseus_itelet')] +
+        [_sor('T', *x) for x in sorok])
+    par = sorted('%s\t%s' % x[1:] for x in sorok if not x[0].startswith('ep_'))
+    return hashlib.sha1('\n'.join(par).encode('utf-8')).hexdigest()
+
+
+def test_y3b_lsj_perseus_magaban():
+    """Magában elég a Perseus mért tanú az LSJ-n is, de csak a 292 pótolt szócikkre; a küszöbök változatlanok."""
+    LSJ = 'konkordancia/LSJ_teljes.tsv'
+    eredeti_vak = B.LSJ_VAK_SHA1
+    with ideiglenes_repo() as g, _visszaallit_vak(eredeti_vak):
+        os.makedirs(os.path.join(g, 'adat'), exist_ok=True)
+        B.LSJ_VAK_SHA1 = _lsj_vak_ir(g, [('gepi', 'G0153', 'sajat')])    # más módszer sora: a rendes feltételek élnek
+        lista = os.path.join(g, *B.LSJ_LISTA_UT.split('/'))
+        shutil.copyfile(os.path.join(GYOKER, *B.LSJ_LISTA_UT.split('/')), lista)
+        benne, kivul = 'G0089', 'G0002'                             # perseus_csere, ill. nincs_szocikk
+        _ir(g, LSJ, [_sor('Strong_padded', 'Strong_eredeti', 'Teljes_szocikk'),
+                     _sor(benne, 'x', 'angol'), _sor(kivul, 'x', 'angol')])
+        lsj_sor = dict(MAGABAN, nev='PERSEUS_XML', csalad='perseus', tabla=LSJ, mezo='Teljes_szocikk')
+
+        def jegyzek(**t):
+            _mert_repo(g, dict(lsj_sor, **t))
+            _ir(g, 'naplok/M/eredmeny.tsv', [_sor('kulcs', 'alak')] +
+                [_sor('Strong_padded=' + s, 'section') for s in (benne, kivul)])
+
+        def itelet(strong=benne, tobbi='', tabla=LSJ, tanu=None, **s):
+            k = 'Strong_padded=' + strong
+            tanuk = (tanu or 'PERSEUS_XML@99.1::%s::igazol::section' % k) + tobbi
+            r = cs('angol', 'ANGOL', tabla=tabla, k=k, mezo='Teljes_szocikk', tanuk=tanuk)
+            return B.tanu_itelet(dict(r, **s), B.Jegyzek.betolt(g), g)
+
+        def okkod(*a, **t):
+            return B.okkod(itelet(*a, **t)[1])
+        jegyzek()
+        assert itelet() == (True, 'rendben'), itelet()
+        assert okkod(kivul) == 'tanu_nelkul'                        # a 292-n kívüli szócikk
+        assert okkod(tabla='konkordancia/SECE_G_teljes.tsv') == 'mert_hatokor'                       # más tábla
+        assert okkod(tanu='LSJ::%s::igazol::angol' % benne) == 'tanu_nelkul'                         # más (nem mért) tanú
+        assert okkod(tobbi=' ;; TAHOT::1Móz 1:1::cafol::x') == 'ellentmondo'
+        jegyzek(vak_helyes='49', vak_osszes='49')
+        assert okkod() == 'mert_vak'
+        jegyzek(fajta_helyes='13', fajta_osszes='15')
+        assert okkod() == 'mert_arany_alacsony'
+        jegyzek(helyes='97', osszes='100')
+        assert okkod() == 'mert_arany_alacsony'
+        for t in (dict(nev='M1'), dict(kuszob='-'), dict(mezo='jel'), dict(tabla='konkordancia/SECE_G_teljes.tsv')):
+            jegyzek(**t)
+            _hiba_varhato(lambda: B.Jegyzek.betolt(g), 'csak a BDB')
+        jegyzek(csalad='m1')
+        _hiba_varhato(lambda: B.Jegyzek.betolt(g), 'családja `perseus`')
+        jegyzek()
+        with open(lista, 'a', encoding='utf-8', newline='\n') as f:    # a lista nem bővíthető csendben
+            f.write(_sor(kivul, 'perseus_csere') + '\n')
+        _hiba_varhato(itelet, '292 kulcstól')
+        with open(os.path.join(GYOKER, *B.LSJ_LISTA_UT.split('/')), encoding='utf-8') as f:
+            eredeti = f.read()
+        for regi, uj in (('gepi_lemma_egyezes', 'dontes_pontos'), ('perseus_szulo', 'perseus_csere')):   # modszer, tipus
+            sorok = eredeti.split('\n')
+            n = next(i for i, x in enumerate(sorok) if regi in x.split('\t') and x.split('\t')[1].startswith('perseus_'))
+            sorok[n] = '\t'.join(uj if x == regi else x for x in sorok[n].split('\t'))
+            with open(lista, 'w', encoding='utf-8', newline='\n') as f:
+                f.write('\n'.join(sorok))
+            _hiba_varhato(itelet, '292 kulcstól')
+
+
+def test_y3c_lsj_vak_itelet():
+    """Teljesen megítélt módszernél az 50 alatti minta és a 98% alatti arány elég, de csak a „jó” sorra; hiányos ítéletnél a
+    rendes feltételek élnek."""
+    LSJ = 'konkordancia/LSJ_teljes.tsv'
+    pontos_jo, gepi = 'G0111', 'G0153'                              # dontes_pontos; megítélt gepi sor (60/181: hiányos)
+    with ideiglenes_repo() as g:
+        os.makedirs(os.path.join(g, 'adat'), exist_ok=True)
+        lista = os.path.join(g, *B.LSJ_LISTA_UT.split('/'))
+        shutil.copyfile(os.path.join(GYOKER, *B.LSJ_LISTA_UT.split('/')), lista)
+        with open(lista, encoding='utf-8') as f:
+            sorok = [x.split('\t') for x in f.read().split('\n') if x and not x.startswith('#')]
+        d = [dict(zip(sorok[0], x)) for x in sorok[1:]]
+        pontos = [x['strong'] for x in d if x['modszer'] == 'dontes_pontos' and x['tipus'].startswith('perseus_')]
+        assert len(pontos) == 54 and pontos_jo in pontos
+        gyenge = dict(MAGABAN, nev='PERSEUS_XML', csalad='perseus', tabla=LSJ, mezo='Teljes_szocikk',
+                      vak_helyes='49', vak_osszes='49', fajta_helyes='13', fajta_osszes='15')
+        _ir(g, LSJ, [_sor('Strong_padded', 'Strong_eredeti', 'Teljes_szocikk')])
+        _mert_repo(g, gyenge)
+
+        def itelet_fajl(kulcsok):
+            return _lsj_vak_ir(g, [('dontes_pontos', k, 'vegyes' if k in B.LSJ_NEM_JO else 'sajat') for k in kulcsok] +
+                               [('gepi', gepi, 'sajat')])
+
+        def mas_uton(strong):
+            """Két független tanúval, Perseus nélkül."""
+            r = cs('angol', 'ANGOL', tabla=LSJ, k='Strong_padded=' + strong, mezo='Teljes_szocikk',
+                   tanuk='TAHOT::1Móz 1:1::igazol::%s ;; KAROLI::1Móz 1:1::igazol::Kezdetben' % BRESIT)
+            return B.tanu_itelet(r, B.Jegyzek.betolt(g), g)
+
+        def itelet(strong):
+            _ir(g, 'naplok/M/eredmeny.tsv', [_sor('kulcs', 'alak'), _sor('Strong_padded=' + strong, 'section')])
+            k = 'Strong_padded=' + strong
+            r = cs('angol', 'ANGOL', tabla=LSJ, k=k, mezo='Teljes_szocikk',
+                   tanuk='PERSEUS_XML@86.6::%s::igazol::section' % k)
+            return B.tanu_itelet(r, B.Jegyzek.betolt(g), g)
+
+        eredeti = B.LSJ_VAK_SHA1
+        try:
+            _hiba_varhato(lambda: itelet(pontos_jo), 'vak ítéletei hiányoznak')     # hiányzó ítéletfájl a 292 kulcson: hiba
+            _mert_repo(g, dict(gyenge, vak_helyes='50', vak_osszes='50', fajta_helyes='50', fajta_osszes='50'))
+            _hiba_varhato(lambda: itelet(pontos_jo), 'vak ítéletei hiányoznak')     # jó arányokkal is
+            for k in B.LSJ_NEM_JO:                                  # a két nem jó sor ítéletfájl nélkül sem megy be
+                assert B.okkod(itelet(k)[1]) == 'mert_vak' and 'semmilyen úton' in itelet(k)[1], itelet(k)
+                assert B.okkod(mas_uton(k)[1]) == 'mert_vak', mas_uton(k)
+            assert mas_uton(pontos_jo) == (True, 'rendben'), mas_uton(pontos_jo)
+            _mert_repo(g, gyenge)
+            B.LSJ_VAK_SHA1 = itelet_fajl(pontos)
+            assert itelet(pontos_jo) == (True, 'rendben'), itelet(pontos_jo)
+            for k in ('G1390', 'G1650'):
+                assert B.okkod(itelet(k)[1]) == 'mert_vak' and 'nem „jó”' in itelet(k)[1], itelet(k)
+            assert B.okkod(itelet(gepi)[1]) == 'mert_vak'           # hiányosan megítélt módszer
+            B.LSJ_VAK_SHA1 = itelet_fajl([k for k in pontos if k != 'G0124'])
+            assert B.okkod(itelet(pontos_jo)[1]) == 'mert_vak'      # egy sor ítélete hiányzik: rendes feltételek
+            _mert_repo(g, dict(gyenge, vak_helyes='50', vak_osszes='50'))
+            assert B.okkod(itelet(pontos_jo)[1]) == 'mert_arany_alacsony'
+            _mert_repo(g, dict(gyenge, fajta_helyes='-', fajta_osszes='-'))
+            B.LSJ_VAK_SHA1 = itelet_fajl(pontos)
+            assert B.okkod(itelet(pontos_jo)[1]) == 'mert_nincs_meres'       # a mérés továbbra is kötelező
+            _mert_repo(g, gyenge)
+            B.LSJ_VAK_SHA1 = eredeti                                # a fájl eltér a jóváhagyottól
+            _hiba_varhato(lambda: itelet(pontos_jo), 'vak ítéletei eltérnek')
+        finally:
+            B.LSJ_VAK_SHA1 = eredeti
+
+
+def test_s1_sajat_sornaplo():
+    """A saját sornaplót az őrző teszt méri: létezik, be van kötve és zöld; hiányuk és a fajta nélküli vagy ismeretlen
+    fajtájú napló bukik."""
+    orzo = 'eszkozok/teszt_versmegf_javitas.py'
+    with ideiglenes_repo() as g:
+        sha = _git(g, 'rev-parse', 'HEAD')
+        def naplo(fejlec, lanc='versszam', tabla='konkordancia/Karoli_versmegfeleltetes.tsv', mappa='versszam'):
+            sor = _sor(lanc + '-00001', lanc, 'csere', tabla, 'igehely_karoli=1Kir 4:21', 'igehely_mt', '0', '', '5:1',
+                       'x', 'KJV_STRONGS::1Kir 4:21::igazol::0.9', 'i', 'manual', '')
+            _ir(g, 'naplok/BEOLVASZTAS/%s/naplo.tsv' % mappa, [
+                '%s | lanc=%s | alap=%s | fogyasztó nem olvassa%s' % (B.NAPLO_CIM, lanc, sha, fejlec),
+                _sor(*B.NAPLO_OSZLOPOK), sor])
+
+        def fut():
+            return cli(g, 'utomeres', naplo_ut(g, 'versszam'))
+
+        def bekot(*tesztek):
+            _ir(g, B.VEDELEM_UT, ['TESZTEK = %r' % (tesztek,)])
+        jo = ' | fajta=sajat_sornaplo | orzo=' + orzo
+        naplo(jo)
+        _ir(g, orzo, ['raise SystemExit(0)'])
+        bekot(orzo)
+        var(*fut())
+        assert 'az őrző teszttel mérve' in fut()[1]
+        os.remove(os.path.join(g, *orzo.split('/')))                  # 1. az őrző teszt nem létezik
+        kod, ki = fut()
+        assert kod == 1 and 'nem létezik' in ki, ki
+        _ir(g, orzo, ['raise SystemExit(0)'])
+        bekot('eszkozok/mas.py')                                      # 2. nincs bekötve
+        kod, ki = fut()
+        assert kod == 1 and 'nincs bekötve' in ki, ki
+        bekot(orzo)
+        _ir(g, orzo, ['raise SystemExit(3)'])                         # 3. piros
+        _ir(g, 'eszkozok/teszt_orzo.py', ['raise SystemExit(0)'])     # zárt lista: más lánc, tábla vagy őrző nem mentesít
+        _ir(g, orzo, ['raise SystemExit(0)'])
+        bekot(orzo, 'eszkozok/teszt_orzo.py')
+        for kw in (dict(lanc='sece_itelet'), dict(tabla='konkordancia/SECE_G_teljes.tsv'),
+                   dict(fejlec=' | fajta=sajat_sornaplo | orzo=eszkozok/teszt_orzo.py')):
+            naplo(**dict(dict(fejlec=jo), **kw))
+            kod, ki = fut()
+            assert kod == 1 and 'nincs a zárt listán' in ki, (kw, ki)
+        naplo(jo, mappa='hamis')                                      # ugyanaz a lánc, tábla és őrző más helyen: nem mentesít
+        kod, ki = cli(g, 'utomeres', naplo_ut(g, 'hamis'))
+        assert kod == 1 and 'nincs a zárt listán' in ki, ki
+        os.remove(naplo_ut(g, 'hamis'))
+        naplo(jo)
+        bekot(orzo)
+        _ir(g, orzo, ['raise SystemExit(3)'])
+        kod, ki = fut()
+        assert kod == 1 and 'bukik (kód 3)' in ki, ki
+        _ir(g, orzo, ['raise SystemExit(0)'])
+        for fejlec in ('', ' | fajta=mas | orzo=' + orzo):            # fajta nélküli, ismeretlen: a szigorú szabály
+            naplo(fejlec)
+            kod, ki = fut()
+            assert kod == 1 and 'az őrző teszttel' not in ki, (fejlec, ki)
+
+
 def test_y4_valodi_mert_jegyzek():
     """Az öt valódi sor: mérés nélkül elutasít, magában elég csak a BDB szakasztábláján; Thayer-sor nincs."""
     j = B.Jegyzek.betolt(GYOKER)
@@ -2519,15 +2716,31 @@ SECE_MAS_SZO = (
 )
 
 
+# a három sor a javítás ELŐTTI szövegével, rögzítve: az élő tábla a javítás beolvadása után már nem tartalmazza a régi alakot
+SECE_ROGZITETT = (
+    ('G1658\tG1658\tἐλεύθερος (eleútheros\uff5cel-yoo\'-ther-os\uff5cadjective\uff5cfree) [Grk] ἐλεύθερος LN: 37.134, 87.84 GK: G1801 '
+        'Hebrew: \u05d7\u05b9\u05d5\u05e8, \u05d7\u05c7\u05e4\u05b0\ufb2a\u05b4\u05d9, \u05e0\u05b6\u05e4\u05b6\ufb2a, \ufb2b\u05b7\u05e8 Derivation: probably from the alternate of ἔρχομαι; Strong\'s: unrestrained ('
+        'to go at pleasure), i.e. (as a citizen) not a slave (whether freeborn or manumitted), or (genitive case) exemp'
+        't (from obligation or liability) KJV: --free (man, woman), at liberty. See: ἔρχομαι'),
+    ('G2048\tG2048\tἔρημος (érēmos\uff5cer\'-ay-mos\uff5cadjective\uff5cwilderness) [Grk] ἔρημος LN: 1.86, 35.55, 85.84 GK: G2245 Hebr'
+        'ew: \u05d1\u05b8\u05bc\u05de\u05b8\u05d4, \u05d7\u05b8\u05e8\u05b7\u05d1, \u05d9\u05b0\ufb2a\u05b4\u05d9\u05de\u05b9\u05d5\u05df, \u05db\u05b8\u05bc\u05d7\u05b7\u05d3, \u05de\u05b4\u05d3\u05b0\u05d1\u05b8\u05bc\u05e8, \u05de\u05b4\u05d3\u05b0\u05d1\u05b8\u05bc\u05e8, \u05de\u05b9\u05d5\u05e8\u05b8\ufb2a, \u05de\u05b0\ufb2a\u05b7\u05de\u05b8\u05bc\u05d4, \u05e0\u05b6\u05d2\u05b6\u05d1, \u05e2\u05b2\u05e8\u05b8\u05d1\u05b8\u05d4, \u05e6\u05b4\u05d9\u05b8\u05bc\u05d4, \ufb2a\u05b8\u05de\u05b5\u05dd, \u05ea\u05b9\u05bc'
+        '\u05d4\u05d5\u05bc Derivation: of uncertain affinity; lonesome, i.e. (by implication) waste (usually as a noun, χώρα being im'
+        'plied) KJV: --desert, desolate, solitary, wilderness. See: χώρα'),
+    ('G2671\tG2671\tκατάρα (katára\uff5ckat-ar\'-ah\uff5cnoun\uff5ccurse) [Grk] κατάρα LN: 33.471, 33.473, 33.474 GK: G2932 Hebrew: \u05d1\u05b6'
+        '\u05bc\u05d4\u05b8\u05dc\u05b8\u05d4, \u05de\u05b0\u05d0\u05b5\u05e8\u05b8\u05d4, \u05e2\u05b8\u05dc\u05b8\u05d4, \u05e7\u05b8\u05d1\u05b7\u05d1, \u05e7\u05b0\u05dc\u05b8\u05dc\u05b8\u05d4, \ufb2a\u05b0\u05de\u05b8\u05de\u05b8\u05d4 Derivation: from κατά (intensive) and ἀρά; Strong\'s: imprecati'
+        'on, execration KJV: --curse(-d, ing). See: κατά See: ἀρά'),
+)
+
+
 def _sece_repo(g):
-    """A KI23.2 három valódi sora (naplok/BEOLVASZTAS/sece/naplo.tsv, sece-00024, -00026, -00001) a valódi SECE-,
-    TAHOT- és Macula-sorokkal."""
+    """A KI23.2 három valódi sora (naplok/BEOLVASZTAS/sece/naplo.tsv, sece-00024, -00026, -00001) a rögzített
+    régi SECE-sorokkal és a valódi TAHOT- és Macula-sorokkal."""
     versek = {'1Kir 21:8', 'Jer 29:2', 'Ézs 5:9', 'Ez 36:2', 'Jób 31:30', '1Móz 1:1'}
 
     def masol(rel, oszlop, jo):
         t = B.Tablak(GYOKER).tabla(rel)
         _ir(g, rel, ['\t'.join(t.fej)] + [t.sorok[i].rstrip('\r') for i in t.adat_sorok() if t.cella(i, oszlop) in jo])
-    masol('konkordancia/SECE_G_teljes.tsv', 'Strong_padded', {'G1658', 'G2048', 'G2671'})
+    _ir(g, 'konkordancia/SECE_G_teljes.tsv', ['\t'.join(B.Tablak(GYOKER).tabla('konkordancia/SECE_G_teljes.tsv').fej)] + list(SECE_ROGZITETT))
     masol('konkordancia/TAHOT_kivonat.tsv', 'Igehely', versek)
     for konyv in ('Kiralyok_1', 'Jeremias', 'Ezsaias', 'Ezekiel', 'Job'):
         masol('konkordancia/Macula_heber_%s.tsv' % konyv, 'karoli', versek)
@@ -2771,6 +2984,28 @@ def test_r3_sajat_hely_es_ketes_strong():
     assert baj(susan, 'שָׁפַט', 'G2919', JO_TANU, 'hibas::1Móz 1:1::gepi') == 'regi_proba_nem_eldontheto'
     assert baj(susan, 'שָׁפַט', 'G2919', JO_TANU, kezi) == 'rendben'
     assert baj('שָׁפַט', susan, 'G2919', JO_TANU, kezi) == 'regi_alak_valos'          # az egyértelmű pár tiltás marad
+
+
+def test_r4_strong_nelkuli_lxx_szo():
+    """A Strong-szám nélküli LXX-szó (Ruth 1:20 πικράν ~ „Πικρά”) rokon alakja a G4088 (πικρία) nem biztos párja: a régi
+    alak (מָרָא) nem írható át kézi ítélet nélkül (F241-KI23.11 bukó mintája)."""
+    j = B.Jegyzek.betolt(GYOKER)
+    mara, uj = '\u05de\u05b8\u05e8\u05b8\u05d0', '\u05de\u05b8\u05e8\u05b8\u05d4'
+    r = cs(mara, uj, tabla='konkordancia/SECE_G_teljes.tsv', k='Strong_padded=G4088', mezo='Teljes_szocikk',
+           tanuk='TAHOT::2Móz 15:23::igazol::%s ;; MACULA_HEBER::2Móz 15:23::igazol::%s' % (uj, uj),
+           regi_proba='hibas::2Móz 15:23::gepi')
+    assert any(p[1].startswith('RUT 1:20!9') and not p[3] for p in j.gorog_parok('G4088'))
+    assert B.okkod(B.regi_proba_baj(r, j) or 'rendben') == 'regi_proba_nem_eldontheto', B.regi_proba_baj(r, j)
+    kezi = dict(r, regi_proba='nem_eldontheto::2Móz 15:23::gepi::kezi: X | 2026-12-23 | a vers másik szava')
+    assert B.regi_proba_baj(kezi, j) is None
+    # nem rokon görög szónál (λόγος) a Strong nélküli πικράν nem pár
+    assert not any(p[1].startswith('RUT 1:20!9') for p in j.gorog_parok('G3056'))
+    assert B._rokon_gorog('πικραν', {'πικρια'}) and not B._rokon_gorog('καταρα', {'καταβαινω'})
+    # az LXX_OS-ben sehol meg nem levő alakú Strong nélküli Macula-token is nem biztos pár (Dán 3:28 λατρεύσωσι ~ G2999)
+    assert any(p[1].startswith('DAN') and 'λατρε' in p[1] and not p[3] for p in j.gorog_parok('G2999'))
+    for szo, lemma in (('λογω', 'λογοσ'), ('οδον', 'οδοσ'), ('υιου', 'υιοσ'), ('θεου', 'θεοσ')):   # rövid szavak ragozva
+        assert B._rokon_gorog(szo, {lemma}), (szo, lemma)
+    assert not B._rokon_gorog('λογιζομαι', {'λογοσ'}) and not B._rokon_gorog('υιοθεσια', {'υιοσ'})
 
 
 def test_x4_mar_beirt_beszurt_sor_utan():
