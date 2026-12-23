@@ -2841,7 +2841,7 @@ hiányzó tábla vagy sor kiadási mód (bukik). Oka: a szerkesztő szava („m�
 
 | Oszlop | Tartalom |
 |---|---|
-| `kapcsolo` | a kapu azonosítója (`hash_or` · `szamlalo_pontossag`) |
+| `kapcsolo` | a kapu azonosítója (`hash_or` · `szamlalo_pontossag` · `kemeny_csere`: az 500 ezres kötelező session-csere hookja, `eszkozok/kemeny_csere_or.py`; itt `bukik` = kényszer, `figyelmeztet` vagy hiányzó sor = nincs kényszer) |
 | `mod` | `figyelmeztet` (munka mód: az eltérés FIGYELMEZTETÉS, kilépési kód 0) · `bukik` (kiadási mód: BUKÁS) |
 | `meddig` | a feltétel, amikor a sor `bukik`-re vált (szabad szöveg, kötelező) |
 | `szerkeszto_szava` | a szerkesztő szava szó szerint, idézőjelben (kötelező) |

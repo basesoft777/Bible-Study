@@ -55,6 +55,9 @@ class KuszobTeszt(unittest.TestCase):
         self._regi_beall = kf.FELHASZNALOI_BEALLITAS
         kf.FELHASZNALOI_BEALLITAS = os.path.join(tempfile.gettempdir(), 'nincs_ilyen_%d' % os.getpid(), 'settings.json')
         os.environ[kf.ABLAK_VALTOZO] = '1M'
+        # a régi próbák a tartós szabályt mérik: az ideiglenes kényszer kapcsolósora nélkül (F241, 2026-12-23)
+        self._regi_modok = kf.KAPU_MODOK
+        kf.KAPU_MODOK = os.path.join(tempfile.gettempdir(), 'nincs_ilyen_%d.tsv' % os.getpid())
         # saját állapotmappa: a jelzőfájlok (kettős futás elleni őr) a futások között ne maradjanak meg
         self._mappa = tempfile.TemporaryDirectory()
         self._regi_mappa = kf.ALLAPOT_MAPPA
@@ -63,6 +66,7 @@ class KuszobTeszt(unittest.TestCase):
 
     def tearDown(self):
         kf.ALLAPOT_MAPPA = self._regi_mappa
+        kf.KAPU_MODOK = self._regi_modok
         self._mappa.cleanup()
         os.environ.pop(kf.KUSZOB_VALTOZO, None)
         if self._regi is not None:
@@ -210,6 +214,24 @@ class KuszobTeszt(unittest.TestCase):
         for m in ('claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-4-5', 'claude-fable-1'):
             self.assertEqual(kf.ablak_kuszob(1000000, m)[1], 970000, m)
             self.assertEqual(kf.ablak_kuszob(400000, m)[1], 368000, m)
+
+    def test_kemeny_csere_kapcsolo(self):
+        """`bukik`: a 300-as üzenet az utódról szól, 850-es ág nincs; `figyelmeztet` és hiányzó sor: a tartós szabály."""
+        fej = 'kapcsolo\tmod\tmeddig\tszerkeszto_szava\tdatum\n'
+        kf.KAPU_MODOK = os.path.join(self._mappa.name, 'kapu_modok.tsv')
+        for tartalom, el in ((fej + 'kemeny_csere\tbukik\tx\ty\tz\n', True), (fej + 'kemeny_csere\tfigyelmeztet\tx\ty\tz\n', False),
+                             (fej + 'hash_or\tbukik\tx\ty\tz\n', False)):
+            with open(kf.KAPU_MODOK, 'w', encoding='utf-8') as f:
+                f.write(tartalom)
+            self.assertEqual(kf.kemeny_csere_el(), el)
+            self.assertEqual(kf.kuszob_szint(860000, 1000000, 'claude-opus-5-6'), 300000 if el else 850000)
+            gazda = kf.uzenet(310000, 300000, 1000000, 'gazda', 'claude-opus-5-6')
+            ork = kf.uzenet(310000, 300000, 1000000, 'orkesztrator', 'claude-opus-5-6')
+            self.assertEqual('UTÓD KELL' in gazda, el)
+            self.assertEqual('850' in gazda, not el)
+            self.assertEqual('EGY készenléti utódot' in ork, el)
+            self.assertEqual('kemény határ nincs' in ork, not el)
+            self.assertIn('azonnal', kf.uzenet(310000, 300000, 400000, 'gazda', 'claude-sonnet-5'))
 
     def test_kemeny_850(self):
         """1 milliós ablakon (env) a gazda első üzenete 850 ezerig enged, 850-nél kemény jelzés; 400 ezres ablakon nincs 850-es ág."""
