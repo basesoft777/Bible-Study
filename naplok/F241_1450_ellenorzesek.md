@@ -163,3 +163,64 @@ A `kesz`-próbák a `4ca5847f5`-ön futottak. A beolvasztó, az LSJ- és a CI-sz
 - `python eszkozok/beolvaszto/teszt_beolvaszto.py test_q1_regi_proba test_q2_regi_lista_valtozatlan` (a `bf3ead404`-en: 2 teszt, 2 hiba)
 - `gh run view 51312121548 --json headSha,conclusion,jobs`
 - saját próbák: `kesz3.py`, `lsj_proba.py`, `rovid.py`, `rp.py` (a munkamenet ideiglenes mappájában)
+
+## Független ellenőrzés — 3. ellenőrzés
+
+ELTÉRÉS: 2 tétel
+
+Tárgy: basesoft777/Bible-Study#1450, 3. ellenőrzés: szűk utóellenőrzés a 2. ellenőrzés három tételére. Tartomány: `4ca5847f5..e801f2dc3` (egy commit, 5 fájl). Brief nincs. Modell: Claude Opus 5.6 (`claude-opus-5-6`), a kért `opus`-szal egyezik.
+Módszer: próbák ideiglenes repókban és leválasztott munkafában (eltávolítva). A teljes tesztsort a megbízás szerint nem futtattam, és a tartományra CI-eredményt nem néztem.
+
+## A 2. ellenőrzés három tétele
+
+| # | tárgy | állapot |
+|---|---|---|
+| 1 | a main változtatása elveszhet | C1, C2, B3: most NEM. C4 (a task törölte a fájlt): KÉSZ, a kiírt sorban FIGYELEM. Az eredeti esetek megszűntek; a javítás két új, szűkebb hibája lent |
+| 2 | a gyűjtőágon bukó `test_q1`, `test_q2` | megszűnt: a #1451 fejével (`519c7f191`) egyesítve zöld |
+| 3 | második `versszam` napló | megszűnt: a kitalált napló bukik (`..`-os útvonallal is), a valódi RENDBEN (abszolút úttal is) |
+
+## Eltérések
+
+1. **Szabályos eset tévesen NEM: a main új sorát a task áthelyezi.** Ha a merge-próba tisztán lefut, de az eredmény eltér, az ítélet „elveszett”, a sorhalmazt ilyenkor semmi nem nézi. Pedig a main sora megvan, csak máshol áll.
+   - Próba végponttól végpontig (E2): a main a tábla végére fűzte az `r15` sort, a task a rendezett helyére tette. Eredmény: `NEM … a main változtatása visszacsinálva`.
+   - Ugyanez, ha a task közben saját sort is ad, vagy ha a main új függvényét a fájl más helyére teszi.
+   - Rendezett TSV-knél valós helyzet, és a NEM alól nincs felmentés.
+2. **Elvesztés FIGYELEM nélkül KÉSZ, a sorhalmaz-összevetésen át.** Ütközésnél a sorok darabszáma dönt, a helyük nem:
+   - **Áthelyezés (E3, végponttól végpontig):** a main egy sort előbbre vitt (`zar()` a műveletek elé), a task a régi helyen hagyta, és mellé írt. A két sorhalmaz azonos, ezért nincs mit ellenőrizni, az eredmény „megvan”: KÉSZ, FIGYELEM nélkül. Két felcserélt sornál ugyanez.
+   - **Ismétlődő sor (csak a függvényen próbálva):** a main a `g`-be tett egy `return None` sort, a task azt kihagyta, de az `f`-be írt egyet. A darabszám kijön: „megvan”.
+   - Kódfájlnál ez valódi vesztés, de szűk eset: csak ütközésnél, és csak ha a main változtatása áthelyezés vagy a fájlban már meglévő sor.
+
+**Közös javaslat a `main_megmaradt`-ra** (nem próbáltam ki). Mindkét helyen a „kérdéses” (KÉSZ, FIGYELEM a kiírt sorban) a jó ítélet:
+   - Tiszta, de eltérő merge-nél: ha a main minden új sora megvan és minden törölt sora hiányzik, „kérdéses”, különben „elveszett”. A C1 így is NEM marad.
+   - Ütközésnél: „megvan” csak akkor, ha a két sorhalmaz különbözik, és a main egyetlen új sora sem állt már a régi fájlban; különben „kérdéses”.
+
+## Táblázat
+
+| pont | eredmény | parancs / indok |
+|---|---|---|
+| C1, C2, B3 | OK | `NEM … a main változtatása visszacsinálva` |
+| C4 | OK | `KÉSZ … FIGYELEM, nézd meg, megmaradt-e a main változtatása: eszkozok/a.py` |
+| C3, A1, A2b, A3, A6b | OK | NEM, mint korábban |
+| B1, B5 | OK | KÉSZ, FIGYELEM nélkül |
+| B4 (a gyűjtőág és a main ugyanazt a nem írható fájlt írta) | OK (megjegyzés) | továbbra is NEM az írhatóság miatt; nem új |
+| hozzáfűzött TSV-sor (main és task is a végére, mindkét sorrend) | OK | megvan |
+| rendezett táblába beszúrt sorok, távol és szomszédosan | OK | megvan |
+| teljes sorrend megfordítása; a main átírt sorának áthelyezése | OK | megvan |
+| a main új sorának vagy blokkjának áthelyezése | ELTÉRÉS | 1. eltérés |
+| sorcsere, sor áthelyezése, ismétlődő sor elvesztése | ELTÉRÉS | 2. eltérés |
+| behúzás átírása; a main által törölt sor visszahozása | OK | kérdéses, tehát FIGYELEM |
+| ékezetes fájlnév (`adat/árvíz.tsv`) | OK | NEM, az elvesztést látja |
+| `test_q1`, `test_q2`, `test_s1` a gyűjtőággal egyesítve | OK | `3 teszt, 0 hiba` |
+| `utomeres` a `versszam`, `sece`, `sece_itelet` naplón | OK | mind RENDBEN |
+| kitalált `naplok/BEOLVASZTAS/hamis/naplo.tsv` | OK | `nincs a zárt listán`, HIBA: 1 |
+
+## Megjegyzés
+
+A gyűjtőág CI-lépése a #1451 beolvadásáig a `versszam` fejléce miatt piros maradna: a #1451 kerüljön be előbb, vagy ezzel együtt.
+
+## Fő parancsok
+
+- `git diff 4ca5847f5..e801f2dc3`
+- `python eszkozok/beolvaszto/teszt_beolvaszto.py test_q1_regi_proba test_q2_regi_lista_valtozatlan test_s1_sajat_sornaplo`
+- `python eszkozok/beolvaszto/beolvaszt.py utomeres naplok/BEOLVASZTAS/<lánc>/naplo.tsv`
+- saját próbák: `e2e.py` (végponttól végpontig), `mm.py` (a `main_megmaradt` 17 bemenete), a munkamenet ideiglenes mappájában
