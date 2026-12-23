@@ -203,6 +203,17 @@ class BdbAngol(unittest.TestCase):
                         [('H1', '1', '', 'I. אָבַל verb mourn', '39'), ('H1', '2', 'a.', 'אבל text', '9,19'), ('H1', '3', '', 'x', 'k')])
         self.assertEqual(Q.bdb_angol(con, 'H1'), 'I. אָבַל_39 verb mourn a._9_19 אבל text x')
 
+    def test_gyakorisag_a_nyers_helyen(self):
+        con = sqlite3.connect(':memory:')
+        con.execute('CREATE TABLE bdb_szakaszok (strong TEXT, sorszam TEXT, jel TEXT, szoveg TEXT, gyakorisag TEXT)')
+        con.execute('CREATE TABLE bdb (strong TEXT, teljes_szocikk TEXT)')
+        con.executemany('INSERT INTO bdb_szakaszok VALUES (?, ?, ?, ?, ?)',
+                        [('H1', '1', '', 'אָב אֵם noun; 1 x. 2', '5,7,9'), ('H1', '2', 'a.', 'מֵאַחֲרֵי text', '57'),
+                         ('H1', '3', '', 'יהוה i.e. word', 'c. 6823')])
+        con.execute("INSERT INTO bdb VALUES ('H1', 'אָב_5 אֵם_7 noun; 1 x. 2_9 a. מֵאַחֲרֵי_57 text יהוה_c. 6823 i.e.')")
+        self.assertEqual(Q.bdb_angol(con, 'H1'),
+                         'אָב_5 אֵם_7 noun; 1 x. 2_9 a. מֵאַחֲרֵי_57 text יהוה_c. 6823 i.e. word')
+
     def test_hianyzo_szakasztabla_hangos_hiba(self):
         con = sqlite3.connect(':memory:')
         con.execute('CREATE TABLE bdb (strong TEXT, teljes_szocikk TEXT)')

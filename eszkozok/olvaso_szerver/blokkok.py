@@ -1013,7 +1013,7 @@ def _rovidites(K, html):
 
 # F104 (HAMART-001 F10 (5)): a BDB gyakoriságszáma a forrásban alsó index (<sub>), az átalakított szövegben `_226` a héber szó
 # után (a magyar fordításban a szófaj után is: „főnév_79”): a lapon újra alsó index, súgóval; az aláhúzásjel nem jelenik meg
-_GYAKORISAG_RE = re.compile(r'(?<=[^\s_])_(\d+)(?!\d)')
+_GYAKORISAG_RE = re.compile(r'(?<=[^\s_])_((?:c\. )?\d+)(?!\d)')      # „c. 6823”: a BDB „kb.” jele a számmal marad
 _GYAKORISAG_HTML = r'<sub title="a szó előfordulásainak száma a BDB szerint">\1</sub>'
 # a BDB-sor eleje a forrásfájl kulcsa (Strong-szám és STEP-átírás: „H7451. ra ' ”), nem a szócikk szövege; a projekt kiejtése
 # nem ez (kiejtés-szabály), ezért a nyers blokkban nem áll (a Strong-szám a lap címében van)

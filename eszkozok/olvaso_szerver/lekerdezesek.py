@@ -719,25 +719,69 @@ def strong_van(con, s):
 
 _HEBER_CIMSZO_RE = re.compile(r'[\u0590-\u05ff\ufb1d-\ufb4f]+\]?')
 _ELSO_SZO_RE = re.compile(r'[^\s,;:]+')
+_GYAKORISAG_ERTEK = r'(?:c\. )?\d+'
+# a nyers szövegben a szám és a személyjel összetapadhat („Imperfect_43masculine” = 4 + „3masculine”)
+_NYERS_GYAKORISAG_RE = re.compile(r'(\S+?)_(%s?(?=3(?:masculine|feminine))|%s)' % (_GYAKORISAG_ERTEK, _GYAKORISAG_ERTEK))
 
 
-def _gyakorisaggal(jel, szoveg, gyakorisag):
-    """(jel, szoveg) a BDB gyakoriságszámával (`_N`, több értéknél mind, ahogy a `blokkok._GYAKORISAG_RE` várja): a `jel`
-    után, jel nélkül a címszó (az első héber szó), héber szó nélkül az első szó után. A nem számjegy érték nem jelenik meg."""
-    n = ''.join('_' + x for x in re.findall(r'\d+', gyakorisag or ''))
-    if not n:
+def _szokulcs(szo):
+    """A szó betűi és számjegyei (ékezet, pont és írásjel nélkül): a nyers és a gondozott szöveg szavai ezen egyeznek."""
+    return ''.join(c for c in szo if c.isalnum())
+
+
+def _nyers_helyek(nyers):
+    """{szám: [a szám előtti szó kulcsa, a nyers szócikk sorrendjében]}."""
+    ki = defaultdict(list)
+    for m in _NYERS_GYAKORISAG_RE.finditer(nyers or ''):
+        ki[m.group(2)].append(_szokulcs(m.group(1)))
+    return ki
+
+
+def _szo_vege(szoveg, kulcs, tol):
+    """A `tol` utáni első, `kulcs` kulcsú szó utolsó betűjének vége (az ékezetekkel és a záró „]”-lel), különben None."""
+    for m in re.finditer(r'\S+', szoveg):
+        if m.start() >= tol and _szokulcs(m.group(0)) == kulcs:
+            return m.start() + len(m.group(0).rstrip('.,;:?!'))
+    return None
+
+
+def _gyakorisaggal(jel, szoveg, gyakorisag, helyek=None):
+    """(jel, szoveg) a BDB gyakoriságszámával (`_N`, ahogy a `blokkok._GYAKORISAG_RE` várja). Helye: az a szó, amely után a
+    nyers szócikkben áll (`helyek`: `_nyers_helyek`; a felhasznált hely kikerül belőle). Ha ott nem köthető: a `jel` után,
+    jel nélkül a címszó (az első héber szó), héber szó nélkül az első szó után. A nem számjegy érték nem jelenik meg."""
+    ertekek = re.findall(_GYAKORISAG_ERTEK, gyakorisag or '')
+    if not ertekek:
         return jel, szoveg
-    if jel:
-        return jel + n, szoveg
-    m = _HEBER_CIMSZO_RE.search(szoveg) or _ELSO_SZO_RE.search(szoveg)
-    if not m:
-        return jel, szoveg
-    return jel, szoveg[:m.end()] + n + szoveg[m.end():]
+    beszur, marad = defaultdict(str), ''
+    tol = 0
+    for n in ertekek:
+        kulcsok = (helyek or {}).get(n)
+        hol = None
+        if kulcsok and kulcsok[0]:
+            hol = _szo_vege(szoveg, kulcsok[0], tol)
+        if kulcsok:
+            kulcsok.pop(0)
+        if hol is None:
+            marad += '_' + n
+        else:
+            beszur[hol] += '_' + n
+            tol = hol
+    if marad:
+        if jel:
+            jel += marad
+        else:
+            m = _HEBER_CIMSZO_RE.search(szoveg) or _ELSO_SZO_RE.search(szoveg)
+            if m:
+                beszur[m.end()] += marad
+    for hol in sorted(beszur, reverse=True):
+        szoveg = szoveg[:hol] + beszur[hol] + szoveg[hol:]
+    return jel, szoveg
 
 
 def _szakasz_szovegek(con, strongok):
     """{strong: angol szócikkszöveg} a gondozott `bdb_szakaszok` táblából (sorszám szerint `jel` + `szoveg`, egy szóközzel, a
-    gyakoriságszámmal); csak azoknak, akiknek van sora. A hiányzó tábla hiba: a nyers szöveg nem léphet a helyére."""
+    gyakoriságszámmal); csak azoknak, akiknek van sora. A hiányzó tábla hiba: a nyers szöveg nem léphet a helyére (a nyers
+    `bdb` tábla itt csak a gyakoriságszám helyét adja)."""
     ki = defaultdict(list)
     try:
         sorok = list(_in(con, 'SELECT * FROM bdb_szakaszok WHERE strong IN ', ' ORDER BY strong, CAST(sorszam AS INTEGER)',
@@ -746,9 +790,13 @@ def _szakasz_szovegek(con, strongok):
     except sqlite3.OperationalError as e:
         raise RuntimeError('a gondozott `bdb_szakaszok` tábla nem olvasható (%s): az adatbázist újra kell építeni '
                            '(eszkozok/sqlite_epit.py); a nyers BDB-szöveg nem adható helyette' % e) from e
-    for sor in sorok:
-        r = dict(zip(oszl, sor))
-        ki[r['strong']].extend(t for t in _gyakorisaggal(r['jel'], r['szoveg'], r.get('gyakorisag')) if t)
+    sorok = [dict(zip(oszl, sor)) for sor in sorok]
+    helyek = {}
+    szamos = sorted({r['strong'] for r in sorok if r.get('gyakorisag')})
+    if szamos and con.execute("SELECT 1 FROM sqlite_master WHERE name='bdb'").fetchone():
+        helyek = {s: _nyers_helyek(t) for s, t in _in(con, 'SELECT strong, teljes_szocikk FROM bdb WHERE strong IN ', '', szamos)}
+    for r in sorok:
+        ki[r['strong']].extend(t for t in _gyakorisaggal(r['jel'], r['szoveg'], r.get('gyakorisag'), helyek.get(r['strong'])) if t)
     return {s: ' '.join(t) for s, t in ki.items()}
 
 
