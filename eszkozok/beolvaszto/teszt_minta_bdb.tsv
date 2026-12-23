@@ -1,0 +1,790 @@
+# Rögzített minta a beolvasztó két alaki szabályának tesztjéhez (az élő tábla a javítással változik) | scope=adat/bdb_szakaszok.tsv, adat/bdb_forras_javitas.tsv | forras=a main bc8493da4 adata; a várt alak: `geres_hely` a mai szabály, a KI22 szórend-javaslata mellett; `maqqef_rafe` a bdb_rovidites.maqqef_javit | ts=2026-12-23
+strong	szabaly	bemenet	vart	javaslat
+H7651	geres_hely	׳שׁ מִּעָמִים	שׁ׳ מִּעָמִים	שׁ׳ מִּעָמִים
+H3027	geres_hely	׳י	י׳	י׳
+H0226	geres_hely	׳א	א׳	א׳
+H7097	geres_hely	׳הָא ׳אֶלקֿ	הָא׳ ׳אֶלקֿ	הָא׳ אֶלקֿ׳
+H3143	geres_hely	׳י	י׳	י׳
+H2266	geres_hely	׳ח אישׁ	ח׳ אישׁ	ח׳ אישׁ
+H5414	geres_hely	׳נ ׳ב	נ׳ ׳ב	נ׳ ב׳
+H3639	geres_hely	׳כ	כ׳	כ׳
+H0646	geres_hely	׳א	א׳	א׳
+H4735	geres_hely	׳מ	מ׳	מ׳
+H7651	geres_hely	׳שׁ שָׁנִים	שׁ׳ שָׁנִים	שׁ׳ שָׁנִים
+H6440	geres_hely	׳י	י׳	י׳
+H6153	geres_hely	׳ע	ע׳	ע׳
+H7121	geres_hely	׳ק	ק׳	ק׳
+H7965	geres_hely	׳י ׳שׁ	י׳ ׳שׁ	י׳ שׁ׳
+H4095	geres_hely	׳מ	מ׳	מ׳
+H3247	geres_hely	׳שׁ הַסּוּסִים	שׁ׳ הַסּוּסִים	שׁ׳ הַסּוּסִים
+H3899	geres_hely	׳ל (הַ)מָּנִים	ל׳ (הַ)מָּנִים	ל׳ (הַ)מָּנִים
+H6629	geres_hely	׳י	י׳	י׳
+H0734	geres_hely	׳א ישֶׁר	א׳ ישֶׁר	א׳ ישֶׁר
+H2461	geres_hely	׳ח	ח׳	ח׳
+H1644	geres_hely	׳י	י׳	י׳
+H0197	geres_hely	׳א הַהֵיכָל	א׳ הַהֵיכָל	א׳ הַהֵיכָל
+H5643	geres_hely	׳י	י׳	י׳
+H3335	geres_hely	׳י	י׳	י׳
+H5766	geres_hely	׳בע	בע׳	בע׳
+H5414	geres_hely	׳נ בַּזּוֺנָךְ הַיֶּלֶדּ	נ׳ בַּזּוֺנָךְ הַיֶּלֶדּ	נ׳ הַיֶּלֶדּ בַּזּוֺנָךְ
+H2860	geres_hely	׳ח	ח׳	ח׳
+H7264	geres_hely	׳וְר וְשָׂחַק	וְר׳ וְשָׂחַק	וְר׳ וְשָׂחַק
+H1898	geres_hely	׳י	י׳	י׳
+H4217	geres_hely	׳מ (ה)שׁמשׁ	מ׳ (ה)שׁמשׁ	מ׳ (ה)שׁמשׁ
+H1323	geres_hely	׳ב יְהוּרָה	ב׳ יְהוּרָה	ב׳ יְהוּרָה
+H7301	geres_hely	׳ור דָּ֑שֶׁן הַכֹּהֲנִים וֶפֶשׁ	ור׳ דָּ֑שֶׁן הַכֹּהֲנִים וֶפֶשׁ	ור׳ וֶפֶשׁ הַכֹּהֲנִים דָּ֑שֶׁן
+H4941	geres_hely	׳מ צֶדֶק	מ׳ צֶדֶק	מ׳ צֶדֶק
+H4740	geres_hely	׳מ	מ׳	מ׳
+H8610	geres_hely	׳ת הַתּוֺרָה	ת׳ הַתּוֺרָה	ת׳ הַתּוֺרָה
+H7646	geres_hely	׳י	י׳	י׳
+H7704	geres_hely	׳שׂ	שׂ׳	שׂ׳
+H2723	geres_hely	׳ח	ח׳	ח׳
+H5656	geres_hely	׳ע אדניהם	ע׳ אדניהם	ע׳ אדניהם
+H6508	geres_hely	׳הַמּ	הַמּ׳	הַמּ׳
+H8064	geres_hely	׳צ	צ׳	צ׳
+H0699	geres_hely	׳א הַשָּׁמַיִם	א׳ הַשָּׁמַיִם	א׳ הַשָּׁמַיִם
+H5333	geres_hely	׳נ	נ׳	נ׳
+H6256	geres_hely	׳לְע מָּנְיךָ	לְע׳ מָּנְיךָ	לְע׳ מָּנְיךָ
+H3027	geres_hely	׳י	י׳	י׳
+H8213	geres_hely	׳הַשׁ שֵׁ֑בוּ	הַשׁ׳ שֵׁ֑בוּ	הַשׁ׳ שֵׁ֑בוּ
+H8034	geres_hely	׳לְשׁ ׳י	לְשׁ׳ ׳י	לְשׁ׳ י׳
+H4720	geres_hely	׳מ	מ׳	מ׳
+H6566	geres_hely	׳פ	פ׳	פ׳
+H3899	geres_hely	׳ל אִשֶּׁה	ל׳ אִשֶּׁה	ל׳ אִשֶּׁה
+H0441	geres_hely	׳א נְעוּרֶיהָ	א׳ נְעוּרֶיהָ	א׳ נְעוּרֶיהָ
+H1004	geres_hely	׳בּ הַכְּליּ֯א	בּ׳ הַכְּליּ֯א	בּ׳ הַכְּליּ֯א
+H0430	geres_hely	׳א מרום	א׳ מרום	א׳ מרום
+H5203	geres_hely	׳י	י׳	י׳
+H7834	geres_hely	׳שׁ	שׁ׳	שׁ׳
+H4289	geres_hely	׳מ	מ׳	מ׳
+H3080	geres_hely	׳יוֺ	יוֺ׳	יוֺ׳
+H3789	geres_hely	׳כ	כ׳	כ׳
+H7360	geres_hely	׳הָר	הָר׳	הָר׳
+H6108	geres_hely	׳בְּי רוּחז	בְּי׳ רוּחז	בְּי׳ רוּחז
+H2136	geres_hely	׳ז	ז׳	ז׳
+H3187	geres_hely	׳בְּהִתְי	בְּהִתְי׳	בְּהִתְי׳
+H3804	geres_hely	׳כ מַלְכוּת	כ׳ מַלְכוּת	כ׳ מַלְכוּת
+H2940	geres_hely	׳ט	ט׳	ט׳
+H7004	geres_hely	׳ק רֹקַח	ק׳ רֹקַח	ק׳ רֹקַח
+H1280	geres_hely	׳ב ברזל	ב׳ ברזל	ב׳ ברזל
+H5348	geres_hely	׳נ	נ׳	נ׳
+H7592	geres_hely	׳לי הִשְׁאִלְתִּהוּ	לי׳ הִשְׁאִלְתִּהוּ	לי׳ הִשְׁאִלְתִּהוּ
+H1870	geres_hely	׳ד הַבָּשָׁן	ד׳ הַבָּשָׁן	ד׳ הַבָּשָׁן
+H6635	geres_hely	׳צ	צ׳	צ׳
+H5358	geres_hely	׳י	י׳	י׳
+H5734	geres_hely	׳ע	ע׳	ע׳
+H5092	geres_hely	׳י	י׳	י׳
+H7752	geres_hely	׳מִשּׁ	מִשּׁ׳	מִשּׁ׳
+H7922	geres_hely	׳שֵׂ֫	שֵׂ֫׳	שֵׂ֫׳
+H2232	geres_hely	׳ז אֶתזַֿרְעֲךָ	ז׳ אֶתזַֿרְעֲךָ	ז׳ אֶתזַֿרְעֲךָ
+H4217	geres_hely	׳אֶלהַֿמּ	אֶלהַֿמּ׳	אֶלהַֿמּ׳
+H6963	geres_hely	׳ק גָּדוֺל	ק׳ גָּדוֺל	ק׳ גָּדוֺל
+H7708	geres_hely	׳ע הַשֵּׁדִים	ע׳ הַשֵּׁדִים	ע׳ הַשֵּׁדִים
+H3615	geres_hely	׳י	י׳	י׳
+H5775	geres_hely	׳ע הַשָּׁמַיִם	ע׳ הַשָּׁמַיִם	ע׳ הַשָּׁמַיִם
+H6862	geres_hely	׳נ מִצֹּר	נ׳ מִצֹּר	נ׳ מִצֹּר
+H3389	geres_hely	׳י	י׳	י׳
+H1980	geres_hely	׳ה אֶלנַֿפְשׁוֺ אֶל,	ה׳ אֶלנַֿפְשׁוֺ אֶל,	ה׳ אֶל, אֶלנַֿפְשׁוֺ
+H4399	geres_hely	׳מ השׂדה	מ׳ השׂדה	מ׳ השׂדה
+H6525	geres_hely	׳פ	פ׳	פ׳
+H6194	geres_hely	׳ע חִטִּים	ע׳ חִטִּים	ע׳ חִטִּים
+H6726	geres_hely	׳י	י׳	י׳
+H0730	geres_hely	׳א	א׳	א׳
+H2662	geres_hely	׳הַח	הַח׳	הַח׳
+H2708	geres_hely	׳ח הגוי(םׅ	ח׳ הגוי(םׅ	ח׳ הגוי(םׅ
+H3157	geres_hely	׳יִז	יִז׳	יִז׳
+H2091	geres_hely	׳ז	ז׳	ז׳
+H7752	geres_hely	׳י	י׳	י׳
+H8147	geres_hely	׳שנ	שנ׳	שנ׳
+H2534	geres_hely	׳ח נָחָשׁ	ח׳ נָחָשׁ	ח׳ נָחָשׁ
+H3679	geres_hely	׳הַכּ	הַכּ׳	הַכּ׳
+H6965	geres_hely	׳בִּמְ אֲשֶׁר	בִּמְ׳ אֲשֶׁר	בִּמְ׳ אֲשֶׁר
+H0734	geres_hely	׳א מִשְׁמָּט	א׳ מִשְׁמָּט	א׳ מִשְׁמָּט
+H7392	geres_hely	׳מ	מ׳	מ׳
+H7336	geres_hely	׳רוֺ	רוֺ׳	רוֺ׳
+H7494	geres_hely	׳ר גָּרוֺל קוֺל	ר׳ גָּרוֺל קוֺל	ר׳ גָּרוֺל קוֺל
+H2638	geres_hely	׳ח	ח׳	ח׳
+H1931	geres_hely	׳י נַחֲלָתְךָ הוּא לָכֶם, ׳י הַנִּלְחָם הוּא ׳י, הָאֱלֹהִים הוּא	י׳ נַחֲלָתְךָ הוּא לָכֶם, ׳י הַנִּלְחָם הוּא ׳י, הָאֱלֹהִים הוּא	י׳ י לָכֶם, הוּא נַחֲלָתְךָ׳ י, הוּא הַנִּלְחָם׳ הוּא הָאֱלֹהִים
+H5975	geres_hely	׳י	י׳	י׳
+H5647	geres_hely	׳י	י׳	י׳
+H4510	geres_hely	׳מ	מ׳	מ׳
+H7979	geres_hely	׳שׁ אֲדֹנָֻ	שׁ׳ אֲדֹנָֻ	שׁ׳ אֲדֹנָֻ
+H5944	geres_hely	׳ע הַמִּנָּה	ע׳ הַמִּנָּה	ע׳ הַמִּנָּה
+H0123	geres_hely	׳א שְׂדֵה	א׳ שְׂדֵה	א׳ שְׂדֵה
+H5808	geres_hely	׳י	י׳	י׳
+H5087	geres_hely	׳נ	נ׳	נ׳
+H5414	geres_hely	׳נ עַלֿ גֹּרָלֹת	נ׳ עַלֿ גֹּרָלֹת	נ׳ גֹּרָלֹת עַלֿ
+H7653	geres_hely	׳לְשׂ	לְשׂ׳	לְשׂ׳
+H6306	geres_hely	׳מּ נֶפֶשׁ	מּ׳ נֶפֶשׁ	מּ׳ נֶפֶשׁ
+H2790	geres_hely	׳ח נחשׁת	ח׳ נחשׁת	ח׳ נחשׁת
+H3842	geres_hely	׳ל	ל׳	ל׳
+H7126	geres_hely	׳ק לָבוֺא	ק׳ לָבוֺא	ק׳ לָבוֺא
+H6913	geres_hely	׳ק ׳פ גְּרֹנָם	ק׳ ׳פ גְּרֹנָם	ק׳ פ׳ גְּרֹנָם
+H5046	geres_hely	׳ולס הֻגַּד	ולס׳ הֻגַּד	ולס׳ הֻגַּד
+H2898	geres_hely	׳י	י׳	י׳
+H7621	geres_hely	׳בַּעֲלֵישׁ לוֺ	בַּעֲלֵישׁ׳ לוֺ	בַּעֲלֵישׁ׳ לוֺ
+H2543	geres_hely	׳ח לֶחֶם	ח׳ לֶחֶם	ח׳ לֶחֶם
+H5982	geres_hely	׳עַמֻּ	עַמֻּ׳	עַמֻּ׳
+H8453	geres_hely	׳ת כֹּהֵן	ת׳ כֹּהֵן	ת׳ כֹּהֵן
+H2856	geres_hely	׳י	י׳	י׳
+H2142	geres_hely	׳ז	ז׳	ז׳
+H5826	geres_hely	׳י	י׳	י׳
+H8263	geres_hely	׳שׁ	שׁ׳	שׁ׳
+H7725	geres_hely	׳שׁ לִשְׁא֑וֺלָה	שׁ׳ לִשְׁא֑וֺלָה	שׁ׳ לִשְׁא֑וֺלָה
+H7592	geres_hely	׳שׁ	שׁ׳	שׁ׳
+H3651	geres_hely	׳י	י׳	י׳
+H5828	geres_hely	׳ע י ׳מִצָּרָיו	ע׳ י ׳מִצָּרָיו	ע׳ מִצָּרָיו י׳
+H7626	geres_hely	׳י	י׳	י׳
+H4261	geres_hely	׳כלימֿ	כלימֿ׳	כלימֿ׳
+H7024	geres_hely	׳ק חֲדָ֑שֶׂת	ק׳ חֲדָ֑שֶׂת	ק׳ חֲדָ֑שֶׂת
+H2319	geres_hely	׳ח	ח׳	ח׳
+H4904	geres_hely	׳מ נִדָּתָהּ	מ׳ נִדָּתָהּ	מ׳ נִדָּתָהּ
+H7017	geres_hely	׳ק	ק׳	ק׳
+H5850	geres_hely	׳ע	ע׳	ע׳
+H4557	geres_hely	׳מ	מ׳	מ׳
+H6010	geres_hely	׳הָע אֶרֶץ	הָע׳ אֶרֶץ	הָע׳ אֶרֶץ
+H5080	geres_hely	׳י	י׳	י׳
+H3318	geres_hely	׳י	י׳	י׳
+H4747	geres_hely	׳מ	מ׳	מ׳
+H1875	geres_hely	׳י	י׳	י׳
+H5774	geres_hely	׳י	י׳	י׳
+H8199	geres_hely	׳י צִדְקִי כְּ שָׁפְטֵנִי	י׳ צִדְקִי כְּ שָׁפְטֵנִי	י׳ כְּ צִדְקִי שָׁפְטֵנִי
+H4634	geres_hely	׳מ מְּלִשְׁתִּים	מ׳ מְּלִשְׁתִּים	מ׳ מְּלִשְׁתִּים
+H4984	geres_hely	׳נ	נ׳	נ׳
+H4984	geres_hely	׳י	י׳	י׳
+H4984	geres_hely	׳נ וַיֵּלֶךְ רַגְלָיו	נ׳ וַיֵּלֶךְ רַגְלָיו	נ׳ רַגְלָיו וַיֵּלֶךְ
+H4984	geres_hely	׳נ בְּמאֹזְנַיִם	נ׳ בְּמאֹזְנַיִם	נ׳ בְּמאֹזְנַיִם
+H4984	geres_hely	׳נ אָלָה בוֺ	נ׳ אָלָה בוֺ	נ׳ בוֺ אָלָה
+H4984	geres_hely	׳י	י׳	י׳
+H4984	geres_hely	׳י	י׳	י׳
+H4984	geres_hely	׳י	י׳	י׳
+H4984	geres_hely	׳נ כָלכֹּֿפֶר מְּנֵי	נ׳ כָלכֹּֿפֶר מְּנֵי	נ׳ מְּנֵי כָלכֹּֿפֶר
+H4984	geres_hely	׳י (אֶלֿׅ	י׳ (אֶלֿׅ	י׳ (אֶלֿׅ
+H4984	geres_hely	׳נ מָשָׁל	נ׳ מָשָׁל	נ׳ מָשָׁל
+H4984	geres_hely	׳י ׳נ הַזֶּה הַמַּשָּׂא עָלָיו	י׳ ׳נ הַזֶּה הַמַּשָּׂא עָלָיו	י׳ נ׳ עָלָיו הַמַּשָּׂא הַזֶּה
+H4984	geres_hely	׳נ קִינָה	נ׳ קִינָה	נ׳ קִינָה
+H4984	geres_hely	׳נ עֲלֵיפִֿיךָ בְּרִיתִי	נ׳ עֲלֵיפִֿיךָ בְּרִיתִי	נ׳ בְּרִיתִי עֲלֵיפִֿיךָ
+H4984	geres_hely	׳נ שָׁוְא שֵׁמַע	נ׳ שָׁוְא שֵׁמַע	נ׳ שֵׁמַע שָׁוְא
+H4984	geres_hely	׳אֶליֿ	אֶליֿ׳	אֶליֿ׳
+H4984	geres_hely	׳נ אֶתֿ	נ׳ אֶתֿ	נ׳ אֶתֿ
+H4984	geres_hely	׳נ עָוֺן	נ׳ עָוֺן	נ׳ עָוֺן
+H4984	geres_hely	׳נ חֵטְא	נ׳ חֵטְא	נ׳ חֵטְא
+H4984	geres_hely	׳נ כְּלִמָּה	נ׳ כְּלִמָּה	נ׳ כְּלִמָּה
+H4984	geres_hely	׳נ עֹנֶשׁ	נ׳ עֹנֶשׁ	נ׳ עֹנֶשׁ
+H4984	geres_hely	׳נ	נ׳	נ׳
+H4984	geres_hely	׳נ ֗֗֗ עֲוֺן	נ׳ ֗֗֗ עֲוֺן	נ׳עֲוֺן ֗֗֗
+H4984	geres_hely	׳נ זְנוּתֵיכֶם	נ׳ זְנוּתֵיכֶם	נ׳ זְנוּתֵיכֶם
+H4984	geres_hely	׳נ חֵטְא	נ׳ חֵטְא	נ׳ חֵטְא
+H4984	geres_hely	׳נ חֳלָיֵנוּ	נ׳ חֳלָיֵנוּ	נ׳ חֳלָיֵנוּ
+H4984	geres_hely	׳נ ֗֗֗ בַּעֲוֺן	נ׳ ֗֗֗ בַּעֲוֺן	נ׳בַּעֲוֺן ֗֗֗
+H4984	geres_hely	׳נ	נ׳	נ׳
+H4984	geres_hely	׳נ	נ׳	נ׳
+H4984	geres_hely	׳נ	נ׳	נ׳
+H4984	geres_hely	׳וְנ	וְנ׳	וְנ׳
+H4984	geres_hely	׳י	י׳	י׳
+H4984	geres_hely	׳י	י׳	י׳
+H4984	geres_hely	׳י	י׳	י׳
+H4984	geres_hely	׳י	י׳	י׳
+H4984	geres_hely	׳ל ה	ל׳ ה	ל׳ ה
+H4984	geres_hely	׳נ נֶפֶשׁ	נ׳ נֶפֶשׁ	נ׳ נֶפֶשׁ
+H4984	geres_hely	׳י	י׳	י׳
+H7565	geres_hely	קִנְאָה אַהֲבָה,	קִנְאָה אַהֲבָה,	אַהֲבָה, קִנְאָה
+H4745	geres_hely	מִקְרֶה ᵑ0	מִקְרֶה ᵑ0	ᵑ0 מִקְרֶה
+H1727	geres_hely	נפשׁך את לְהָדִיב	נפשׁך את לְהָדִיב	לְהָדִיב את נפשׁך
+H4422	geres_hely	מְלַט ᵑ7	מְלַט ᵑ7	ᵑ7 מְלַט
+H2855	geres_hely	׳דֶּרֶךְ(ֿ)ח	׳דֶּרֶךְ(ֿ)ח	דֶּרֶךְ(ֿ)ח׳
+H3722	geres_hely	לְטַהֲרָם עֲלֵיהֶם וַיְכַמֵּר	לְטַהֲרָם עֲלֵיהֶם וַיְכַמֵּר	וַיְכַמֵּר עֲלֵיהֶם לְטַהֲרָם
+H7462	geres_hely	רֹעִי ׳י,	רֹעִי ׳י,	י, רֹעִי׳
+H9009	geres_hely	אֱמֶת צֶדֶק, חֶסֶד,	אֱמֶת צֶדֶק, חֶסֶד,	חֶסֶד, צֶדֶק, אֱמֶת
+H7280	geres_hely	אַקְרִיב אַרְגִּיעַ	אַקְרִיב אַרְגִּיעַ	אַרְגִּיעַ אַקְרִיב
+H7023	geres_hely	בַּדְוֶל קִיר	בַּדְוֶל קִיר	קִיר בַּדְוֶל
+H5756	geres_hely	בְּ לַחְסוֺת	בְּ לַחְסוֺת	לַחְסוֺת בְּ
+H2009	geres_hely	הוּא הִנֵּה	הוּא הִנֵּה	הִנֵּה הוּא
+H1481	geres_hely	גְּדָיִם גָּרִים,	גְּדָיִם גָּרִים,	גָּרִים, גְּדָיִם
+H7239	geres_hely	רִבּוֺא רִבּוֺ,	רִבּוֺא רִבּוֺ,	רִבּוֺ, רִבּוֺא
+H5676	geres_hely	הַשֶּׁמֶשׁ מְכוֺא	הַשֶּׁמֶשׁ מְכוֺא	מְכוֺא הַשֶּׁמֶשׁ
+H0113	geres_hely	אֲדֹנִי (אֲדֹנַי)	אֲדֹנִי (אֲדֹנַי)	(אֲדֹנַי) אֲדֹנִי
+H6130	geres_hely	עֲקַר ᵑ7	עֲקַר ᵑ7	ᵑ7 עֲקַר
+H3334	geres_hely	הַחַיִּים בִּצְרוֺר צְרוּרָה נֶפֶשׁ ׳י,	הַחַיִּים בִּצְרוֺר צְרוּרָה נֶפֶשׁ ׳י,	י, נֶפֶשׁ צְרוּרָה בִּצְרוֺר הַחַיִּים׳
+H4100	geres_hely	מַהיָּֿבִין וְאָדָם דַּרְכּוֺ	מַהיָּֿבִין וְאָדָם דַּרְכּוֺ	דַּרְכּוֺ וְאָדָם מַהיָּֿבִין
+H4611	geres_hely	מ ׳רֹעַ	מ ׳רֹעַ	רֹעַ מ׳
+H3899	geres_hely	ל ׳ארץ	ל ׳ארץ	ארץ ל׳
+H3820	geres_hely	לב שׁת	לב שׁת	שׁת לב
+H3605	geres_hely	כֹל עיני	כֹל עיני	עיני כֹל
+H2244	geres_hely	יִתְחַ ׳מים כאבן	יִתְחַ ׳מים כאבן	מים יִתְחַ׳ כאבן
+H7200	geres_hely	רֻוְּ לֹא עַצְמֹתָיו	רֻוְּ לֹא עַצְמֹתָיו	עַצְמֹתָיו לֹא רֻוְּ
+H5355	geres_hely	חנקי דם	חנקי דם	דם חנקי
+H3601	geres_hely	כּוּנְשְׁרָא ᵑ7	כּוּנְשְׁרָא ᵑ7	ᵑ7 כּוּנְשְׁרָא
+H5920	geres_hely	על ֗֗֗ אל	על ֗֗֗ אל	אל ֗֗֗ על
+H4886	geres_hely	לְמֶלֶךְ עַל,	לְמֶלֶךְ עַל,	עַל, לְמֶלֶךְ
+H9005	geres_hely	לי וג׳קצף ׳על	לי וג׳קצף ׳על	קצף לי׳על וג׳
+H3417	geres_hely	רֹק רָקַק,	רֹק רָקַק,	רָקַק, רֹק
+H8104	geres_hely	לָכֶם הִשָּֽׁטְרוּ	לָכֶם הִשָּֽׁטְרוּ	הִשָּֽׁטְרוּ לָכֶם
+H4310	geres_hely	יקום מי יעקב	יקום מי יעקב	יעקב מי יקום
+H0031	geres_hely	עַמִּיהוּד הוֺד,	עַמִּיהוּד הוֺד,	הוֺד, עַמִּיהוּד
+H0430	geres_hely	ל ׳היה לאלהים	ל ׳היה לאלהים	היה ל׳ לאלהים
+H2233	geres_hely	יעקב בני	יעקב בני	בני יעקב
+H3932	geres_hely	לְעֵג ᵑ7	לְעֵג ᵑ7	ᵑ7 לְעֵג
+H0413	geres_hely	אֶל תַּם	אֶל תַּם	תַּם אֶל
+H8269	geres_hely	מֵאוֺת שָׂרֵי	מֵאוֺת שָׂרֵי	שָׂרֵי מֵאוֺת
+H6393	geres_hely	הָרֶכֶב בְּאֵשׁמְּֿלָדֹת	הָרֶכֶב בְּאֵשׁמְּֿלָדֹת	בְּאֵשׁמְּֿלָדֹת הָרֶכֶב
+H5274	geres_hely	׃דְּלָתוֺת דֶּלֶת,	׃דְּלָתוֺת דֶּלֶת,	דֶּלֶת, ׃דְּלָתוֺת
+H1259	geres_hely	ב ׳אוצרות	ב ׳אוצרות	אוצרות ב׳
+H2233	geres_hely	יֶאֱסֹף וְגָרְנְךָ זַרְעֶ֑ךָ יָשִׁו֯ב	יֶאֱסֹף וְגָרְנְךָ זַרְעֶ֑ךָ יָשִׁו֯ב	יָשִׁו֯ב זַרְעֶ֑ךָ וְגָרְנְךָ יֶאֱסֹף
+H1153	geres_hely	בֵֿסָ֑י׳ב	בֵֿסָ֑י׳ב	ב׳בֵֿסָ֑י
+H2569	geres_hely	ᵐ5 לְחַמֵּשׁ	ᵐ5 לְחַמֵּשׁ	לְחַמֵּשׁ ᵐ5
+H6440	geres_hely	אֲכַוֵּב אם ועלפֿניכם	אֲכַוֵּב אם ועלפֿניכם	ועלפֿניכם אם אֲכַוֵּב
+H6153	geres_hely	׳בָּע(ֿ)בָּע	׳בָּע(ֿ)בָּע	בָּע(ֿ)בָּע׳
+H4735	geres_hely	מ ׳רֹקעי	מ ׳רֹקעי	רֹקעי מ׳
+H1892	geres_hely	ᵑ9 ᵐ5	ᵑ9 ᵐ5	ᵐ5 ᵑ9
+H1303	geres_hely	סֻכּוֺת אַנְשֵׁי אֵת בָּהֶם הַבּ וְאֶת הַמִּדְבָּר וְאֶתקֿוֺצֵי הָעִיר אֶתזִֿקְנֵי ׳וַיִּקַּח וַיֹּדַע	סֻכּוֺת אַנְשֵׁי אֵת בָּהֶם הַבּ וְאֶת הַמִּדְבָּר וְאֶתקֿוֺצֵי הָעִיר אֶתזִֿקְנֵי ׳וַיִּקַּח וַיֹּדַע	בָּהֶם אֵת אַנְשֵׁי סֻכּוֺת וַיִּקַּח אֶתזִֿקְנֵי הָעִיר וְאֶתקֿוֺצֵי הַמִּדְבָּר וְאֶת הַבּ׳ וַיֹּדַע
+H9005	geres_hely	לָכֶם קְחוּ קַחלְֿךָ,	לָכֶם קְחוּ קַחלְֿךָ,	קַחלְֿךָ, קְחוּ לָכֶם
+H1544	geres_hely	בְּגִלּ ׳טִמֵּא	בְּגִלּ ׳טִמֵּא	טִמֵּא בְּגִלּ׳
+H4080	geres_hely	מִרְיָן אֶרֶץ	מִרְיָן אֶרֶץ	אֶרֶץ מִרְיָן
+H8034	geres_hely	שְׁמֶ֑ךָ יֹדְעֵי	שְׁמֶ֑ךָ יֹדְעֵי	יֹדְעֵי שְׁמֶ֑ךָ
+H7944	geres_hely	שְׁלָא שְׁלִי,	שְׁלָא שְׁלִי,	שְׁלִי, שְׁלָא
+H1121	geres_hely	צדוק מנגי הַמְֿקֻדָּשׁ הכהנים	צדוק מנגי הַמְֿקֻדָּשׁ הכהנים	הכהנים הַמְֿקֻדָּשׁ מנגי צדוק
+H3188	geres_hely	יִחוּס יַחַס	יִחוּס יַחַס	יַחַס יִחוּס
+H4425	geres_hely	מְלִילוֺת הַמּוֺלֵל	מְלִילוֺת הַמּוֺלֵל	הַמּוֺלֵל מְלִילוֺת
+H7304	geres_hely	מִדּוֺת בֵּות	מִדּוֺת בֵּות	בֵּות מִדּוֺת
+H5927	geres_hely	מִןהָֿאָרֶץ ע ׳אֵד	מִןהָֿאָרֶץ ע ׳אֵד	מִןהָֿאָרֶץ אֵד ע׳
+H0370	geres_hely	כָּמוֺהוּ מֵאַיִן	כָּמוֺהוּ מֵאַיִן	מֵאַיִן כָּמוֺהוּ
+H7926	geres_hely	שׁ לְךָ ׳נָתַתִּי עַלאַֿחֶיךָ אַהַד	שׁ לְךָ ׳נָתַתִּי עַלאַֿחֶיךָ אַהַד	נָתַתִּי לְךָ שׁ׳ אַהַד עַלאַֿחֶיךָ
+H7489	geres_hely	הִתְמוֺטְטָה מוֺט תִתְמּוֺרְרָה, מּוֺר	הִתְמוֺטְטָה מוֺט תִתְמּוֺרְרָה, מּוֺר	מּוֺר תִתְמּוֺרְרָה, מוֺט הִתְמוֺטְטָה
+H5310	geres_hely	נְפַע ᵑ7	נְפַע ᵑ7	ᵑ7 נְפַע
+H5186	geres_hely	אֲחֹרַנִּית שׁוּב	אֲחֹרַנִּית שׁוּב	שׁוּב אֲחֹרַנִּית
+H3236	geres_hely	מֹרָה מָרָּה, מָרָה,	מֹרָה מָרָּה, מָרָה,	מָרָה, מָרָּה, מֹרָה
+H6965	geres_hely	ᵐ5 הַמִּקְדָּשִׁים	ᵐ5 הַמִּקְדָּשִׁים	הַמִּקְדָּשִׁים ᵐ5
+H7200	geres_hely	ᵐ5 ׳ר	ᵐ5 ׳ר	ר ᵐ5׳
+H1332	geres_hely	יָהּ בַּת	יָהּ בַּת	בַּת יָהּ
+H3123	geres_hely	הוֺגִיּוֺת כיונים	הוֺגִיּוֺת כיונים	כיונים הוֺגִיּוֺת
+H7650	geres_hely	אֶלֿ לְהִשָּׁבֵעַ	אֶלֿ לְהִשָּׁבֵעַ	לְהִשָּׁבֵעַ אֶלֿ
+H2651	geres_hely	ה ׳מַלֵּא	ה ׳מַלֵּא	מַלֵּא ה׳
+H5594	geres_hely	סְפַד ᵑ7	סְפַד ᵑ7	ᵑ7 סְפַד
+H5432	geres_hely	בְּסַאסְּאָה ᵑ0	בְּסַאסְּאָה ᵑ0	ᵑ0 בְּסַאסְּאָה
+H2719	geres_hely	לפיחֿ ׳הרג	לפיחֿ ׳הרג	הרג לפיחֿ׳
+H3409	geres_hely	ירך תַּחַת יַד שִׂים	ירך תַּחַת יַד שִׂים	שִׂים יַד תַּחַת ירך
+H0119	geres_hely	אָדֵם אָדֹם,	אָדֵם אָדֹם,	אָדֹם, אָדֵם
+H5971	geres_hely	⅏ ᵐ5 עַמְּךָ	⅏ ᵐ5 עַמְּךָ	עַמְּךָ ᵐ5 ⅏
+H0019	geres_hely	אֲבִיּוֺנָה אֶבְיוֺן,	אֲבִיּוֺנָה אֶבְיוֺן,	אֶבְיוֺן, אֲבִיּוֺנָה
+H4820	geres_hely	שְׁלֵמָה קֶבֶן	שְׁלֵמָה קֶבֶן	קֶבֶן שְׁלֵמָה
+H8549	geres_hely	וּבְת עֲשִׂיתֶם׳אִםבֶּֿאֱמֶת	וּבְת עֲשִׂיתֶם׳אִםבֶּֿאֱמֶת	אִםבֶּֿאֱמֶת וּבְת׳עֲשִׂיתֶם
+H0314	geres_hely	(הַ)דּוֺר ׳(הָ)אַ	(הַ)דּוֺר ׳(הָ)אַ	(הַ)דּוֺר (הָ)אַ׳
+H3824	geres_hely	ל ׳אמּץ	ל ׳אמּץ	אמּץ ל׳
+H8175	geres_hely	רָֽעֲמוּ עַל, שָׁמַם	רָֽעֲמוּ עַל, שָׁמַם	שָׁמַם עַל, רָֽעֲמוּ
+H7951	geres_hely	שָׁלוּ ᵑ7	שָׁלוּ ᵑ7	ᵑ7 שָׁלוּ
+H4912	geres_hely	מָשָׁל נָשָׂא	מָשָׁל נָשָׂא	נָשָׂא מָשָׁל
+H4310	geres_hely	אשׁר מי	אשׁר מי	מי אשׁר
+H1478	geres_hely	אבותיו אל יאסף	אבותיו אל יאסף	יאסף אל אבותיו
+H7677	geres_hely	שַׁבָּתוֺן שַׁבַּת	שַׁבָּתוֺן שַׁבַּת	שַׁבַּת שַׁבָּתוֺן
+H3772	geres_hely	י ׳יַכְרֵת יַעֲקֹב מֵאָֽהֳלֵי לָאִישׁ	י ׳יַכְרֵת יַעֲקֹב מֵאָֽהֳלֵי לָאִישׁ	יַכְרֵת י׳ לָאִישׁ מֵאָֽהֳלֵי יַעֲקֹב
+H8570	geres_hely	ת ׳פְנֵיתֵֿבֵל וּמָֽלְאוּ	ת ׳פְנֵיתֵֿבֵל וּמָֽלְאוּ	פְנֵיתֵֿבֵל ת׳ וּמָֽלְאוּ
+H0803	geres_hely	אוּשְּׁוָותָא אוּשָּׁיָיתָא,	אוּשְּׁוָותָא אוּשָּׁיָיתָא,	אוּשָּׁיָיתָא, אוּשְּׁוָותָא
+H5920	geres_hely	נְדָרֶיךָ עָלַי	נְדָרֶיךָ עָלַי	עָלַי נְדָרֶיךָ
+H8034	geres_hely	שׁ לָנוּ ׳וְנַעֲשֶׂח	שׁ לָנוּ ׳וְנַעֲשֶׂח	וְנַעֲשֶׂח לָנוּ שׁ׳
+H0802	geres_hely	נָשִׁים דֶּרֶח	נָשִׁים דֶּרֶח	דֶּרֶח נָשִׁים
+H0953	geres_hely	חפר כרה,	חפר כרה,	כרה, חפר
+H4592	geres_hely	מִמְּשֹׁחַ מְעַט וְיֶחְדְּלוּ	מִמְּשֹׁחַ מְעַט וְיֶחְדְּלוּ	וְיֶחְדְּלוּ מְעַט מִמְּשֹׁחַ
+H2617	geres_hely	חֶסֶד נַנְשֵׁי	חֶסֶד נַנְשֵׁי	נַנְשֵׁי חֶסֶד
+H2617	geres_hely	ח ׳מַלְכֵּי	ח ׳מַלְכֵּי	מַלְכֵּי ח׳
+H8389	geres_hely	ת ׳יְפֵיפֵה	ת ׳יְפֵיפֵה	יְפֵיפֵה ת׳
+-	maqqef_rafe	בַהֿ|	בַהֿ|	
+-	maqqef_rafe	בַהֿ |	בַהֿ |	
+-	maqqef_rafe	בַהֿו|	בַהֿו|	
+-	maqqef_rafe	בַהֿאר|	בַה־אר|	
+-	maqqef_rafe	בַהֿ א|	בַה־א|	
+-	maqqef_rafe	בַהֿ׳|	בַהֿ׳|	
+-	maqqef_rafe	בַהֿx|	בַהֿx|	
+-	maqqef_rafe	בַהָֿ|	בַהָֿ|	
+-	maqqef_rafe	בַהָֿ |	בַהָֿ |	
+-	maqqef_rafe	בַהָֿו|	בַ־הָו|	
+-	maqqef_rafe	בַהָֿאר|	בַ־הָאר|	
+-	maqqef_rafe	בַהָֿ א|	בַהָ־א|	
+-	maqqef_rafe	בַהָֿ׳|	בַ־הָ׳|	
+-	maqqef_rafe	בַהָֿx|	בַהָֿx|	
+-	maqqef_rafe	בַאֿ|	בַאֿ|	
+-	maqqef_rafe	בַאֿ |	בַאֿ |	
+-	maqqef_rafe	בַאֿו|	בַאֿו|	
+-	maqqef_rafe	בַאֿאר|	בַאֿאר|	
+-	maqqef_rafe	בַאֿ א|	בַאֿ א|	
+-	maqqef_rafe	בַאֿ׳|	בַאֿ׳|	
+-	maqqef_rafe	בַאֿx|	בַאֿx|	
+-	maqqef_rafe	בַאָֿ|	בַאָֿ|	
+-	maqqef_rafe	בַאָֿ |	בַאָֿ |	
+-	maqqef_rafe	בַאָֿו|	בַ־אָו|	
+-	maqqef_rafe	בַאָֿאר|	בַ־אָאר|	
+-	maqqef_rafe	בַאָֿ א|	בַאָ־א|	
+-	maqqef_rafe	בַאָֿ׳|	בַ־אָ׳|	
+-	maqqef_rafe	בַאָֿx|	בַאָֿx|	
+-	maqqef_rafe	בַכֿ|	בַכֿ|	
+-	maqqef_rafe	בַכֿ |	בַכֿ |	
+-	maqqef_rafe	בַכֿו|	בַכֿו|	
+-	maqqef_rafe	בַכֿאר|	בַכ־אר|	
+-	maqqef_rafe	בַכֿ א|	בַכ־א|	
+-	maqqef_rafe	בַכֿ׳|	בַכֿ׳|	
+-	maqqef_rafe	בַכֿx|	בַכֿx|	
+-	maqqef_rafe	בַכָֿ|	בַכָֿ|	
+-	maqqef_rafe	בַכָֿ |	בַכָֿ |	
+-	maqqef_rafe	בַכָֿו|	בַ־כָו|	
+-	maqqef_rafe	בַכָֿאר|	בַ־כָאר|	
+-	maqqef_rafe	בַכָֿ א|	בַכָ־א|	
+-	maqqef_rafe	בַכָֿ׳|	בַ־כָ׳|	
+-	maqqef_rafe	בַכָֿx|	בַכָֿx|	
+-	maqqef_rafe	בַךֿ|	בַךֿ|	
+-	maqqef_rafe	בַךֿ |	בַךֿ |	
+-	maqqef_rafe	בַךֿו|	בַךֿו|	
+-	maqqef_rafe	בַךֿאר|	בַך־אר|	
+-	maqqef_rafe	בַךֿ א|	בַך־א|	
+-	maqqef_rafe	בַךֿ׳|	בַךֿ׳|	
+-	maqqef_rafe	בַךֿx|	בַךֿx|	
+-	maqqef_rafe	בַךָֿ|	בַךָֿ|	
+-	maqqef_rafe	בַךָֿ |	בַךָֿ |	
+-	maqqef_rafe	בַךָֿו|	בַךָ־ו|	
+-	maqqef_rafe	בַךָֿאר|	בַךָ־אר|	
+-	maqqef_rafe	בַךָֿ א|	בַךָ־א|	
+-	maqqef_rafe	בַךָֿ׳|	בַךָֿ׳|	
+-	maqqef_rafe	בַךָֿx|	בַךָֿx|	
+-	maqqef_rafe	בַתֿ|	בַתֿ|	
+-	maqqef_rafe	בַתֿ |	בַתֿ |	
+-	maqqef_rafe	בַתֿו|	בַתֿו|	
+-	maqqef_rafe	בַתֿאר|	בַת־אר|	
+-	maqqef_rafe	בַתֿ א|	בַת־א|	
+-	maqqef_rafe	בַתֿ׳|	בַתֿ׳|	
+-	maqqef_rafe	בַתֿx|	בַתֿx|	
+-	maqqef_rafe	בַתָֿ|	בַתָֿ|	
+-	maqqef_rafe	בַתָֿ |	בַתָֿ |	
+-	maqqef_rafe	בַתָֿו|	בַ־תָו|	
+-	maqqef_rafe	בַתָֿאר|	בַ־תָאר|	
+-	maqqef_rafe	בַתָֿ א|	בַתָ־א|	
+-	maqqef_rafe	בַתָֿ׳|	בַ־תָ׳|	
+-	maqqef_rafe	בַתָֿx|	בַתָֿx|	
+-	maqqef_rafe	מִנהֿ|	מִנהֿ|	
+-	maqqef_rafe	מִנהֿ |	מִנהֿ |	
+-	maqqef_rafe	מִנהֿו|	מִן־הו|	
+-	maqqef_rafe	מִנהֿאר|	מִן־האר|	
+-	maqqef_rafe	מִנהֿ א|	מִנה־א|	
+-	maqqef_rafe	מִנהֿ׳|	מִן־ה׳|	
+-	maqqef_rafe	מִנהֿx|	מִנהֿx|	
+-	maqqef_rafe	מִנהָֿ|	מִנהָֿ|	
+-	maqqef_rafe	מִנהָֿ |	מִנהָֿ |	
+-	maqqef_rafe	מִנהָֿו|	מִן־הָו|	
+-	maqqef_rafe	מִנהָֿאר|	מִן־הָאר|	
+-	maqqef_rafe	מִנהָֿ א|	מִנהָ־א|	
+-	maqqef_rafe	מִנהָֿ׳|	מִן־הָ׳|	
+-	maqqef_rafe	מִנהָֿx|	מִנהָֿx|	
+-	maqqef_rafe	מִנאֿ|	מִנאֿ|	
+-	maqqef_rafe	מִנאֿ |	מִנאֿ |	
+-	maqqef_rafe	מִנאֿו|	מִן־או|	
+-	maqqef_rafe	מִנאֿאר|	מִן־אאר|	
+-	maqqef_rafe	מִנאֿ א|	מִנא־א|	
+-	maqqef_rafe	מִנאֿ׳|	מִן־א׳|	
+-	maqqef_rafe	מִנאֿx|	מִנאֿx|	
+-	maqqef_rafe	מִנאָֿ|	מִנאָֿ|	
+-	maqqef_rafe	מִנאָֿ |	מִנאָֿ |	
+-	maqqef_rafe	מִנאָֿו|	מִן־אָו|	
+-	maqqef_rafe	מִנאָֿאר|	מִן־אָאר|	
+-	maqqef_rafe	מִנאָֿ א|	מִנאָ־א|	
+-	maqqef_rafe	מִנאָֿ׳|	מִן־אָ׳|	
+-	maqqef_rafe	מִנאָֿx|	מִנאָֿx|	
+-	maqqef_rafe	מִנכֿ|	מִנכֿ|	
+-	maqqef_rafe	מִנכֿ |	מִנכֿ |	
+-	maqqef_rafe	מִנכֿו|	מִן־כו|	
+-	maqqef_rafe	מִנכֿאר|	מִן־כאר|	
+-	maqqef_rafe	מִנכֿ א|	מִנכ־א|	
+-	maqqef_rafe	מִנכֿ׳|	מִן־כ׳|	
+-	maqqef_rafe	מִנכֿx|	מִנכֿx|	
+-	maqqef_rafe	מִנכָֿ|	מִנכָֿ|	
+-	maqqef_rafe	מִנכָֿ |	מִנכָֿ |	
+-	maqqef_rafe	מִנכָֿו|	מִן־כָו|	
+-	maqqef_rafe	מִנכָֿאר|	מִן־כָאר|	
+-	maqqef_rafe	מִנכָֿ א|	מִנכָ־א|	
+-	maqqef_rafe	מִנכָֿ׳|	מִן־כָ׳|	
+-	maqqef_rafe	מִנכָֿx|	מִנכָֿx|	
+-	maqqef_rafe	מִנךֿ|	מִנךֿ|	
+-	maqqef_rafe	מִנךֿ |	מִנךֿ |	
+-	maqqef_rafe	מִנךֿו|	מִנך־ו|	
+-	maqqef_rafe	מִנךֿאר|	מִנך־אר|	
+-	maqqef_rafe	מִנךֿ א|	מִנך־א|	
+-	maqqef_rafe	מִנךֿ׳|	מִנךֿ׳|	
+-	maqqef_rafe	מִנךֿx|	מִנךֿx|	
+-	maqqef_rafe	מִנךָֿ|	מִנךָֿ|	
+-	maqqef_rafe	מִנךָֿ |	מִנךָֿ |	
+-	maqqef_rafe	מִנךָֿו|	מִנךָ־ו|	
+-	maqqef_rafe	מִנךָֿאר|	מִנךָ־אר|	
+-	maqqef_rafe	מִנךָֿ א|	מִנךָ־א|	
+-	maqqef_rafe	מִנךָֿ׳|	מִנךָֿ׳|	
+-	maqqef_rafe	מִנךָֿx|	מִנךָֿx|	
+-	maqqef_rafe	מִנתֿ|	מִנתֿ|	
+-	maqqef_rafe	מִנתֿ |	מִנתֿ |	
+-	maqqef_rafe	מִנתֿו|	מִן־תו|	
+-	maqqef_rafe	מִנתֿאר|	מִן־תאר|	
+-	maqqef_rafe	מִנתֿ א|	מִנת־א|	
+-	maqqef_rafe	מִנתֿ׳|	מִן־ת׳|	
+-	maqqef_rafe	מִנתֿx|	מִנתֿx|	
+-	maqqef_rafe	מִנתָֿ|	מִנתָֿ|	
+-	maqqef_rafe	מִנתָֿ |	מִנתָֿ |	
+-	maqqef_rafe	מִנתָֿו|	מִן־תָו|	
+-	maqqef_rafe	מִנתָֿאר|	מִן־תָאר|	
+-	maqqef_rafe	מִנתָֿ א|	מִנתָ־א|	
+-	maqqef_rafe	מִנתָֿ׳|	מִן־תָ׳|	
+-	maqqef_rafe	מִנתָֿx|	מִנתָֿx|	
+-	maqqef_rafe	לוהֿ|	לוהֿ|	
+-	maqqef_rafe	לוהֿ |	לוהֿ |	
+-	maqqef_rafe	לוהֿו|	לו־הו|	
+-	maqqef_rafe	לוהֿאר|	לו־האר|	
+-	maqqef_rafe	לוהֿ א|	לוה־א|	
+-	maqqef_rafe	לוהֿ׳|	לו־ה׳|	
+-	maqqef_rafe	לוהֿx|	לוהֿx|	
+-	maqqef_rafe	לוהָֿ|	לוהָֿ|	
+-	maqqef_rafe	לוהָֿ |	לוהָֿ |	
+-	maqqef_rafe	לוהָֿו|	לו־הָו|	
+-	maqqef_rafe	לוהָֿאר|	לו־הָאר|	
+-	maqqef_rafe	לוהָֿ א|	לוהָ־א|	
+-	maqqef_rafe	לוהָֿ׳|	לו־הָ׳|	
+-	maqqef_rafe	לוהָֿx|	לוהָֿx|	
+-	maqqef_rafe	לואֿ|	לואֿ|	
+-	maqqef_rafe	לואֿ |	לואֿ |	
+-	maqqef_rafe	לואֿו|	לו־או|	
+-	maqqef_rafe	לואֿאר|	לו־אאר|	
+-	maqqef_rafe	לואֿ א|	לוא־א|	
+-	maqqef_rafe	לואֿ׳|	לו־א׳|	
+-	maqqef_rafe	לואֿx|	לואֿx|	
+-	maqqef_rafe	לואָֿ|	לואָֿ|	
+-	maqqef_rafe	לואָֿ |	לואָֿ |	
+-	maqqef_rafe	לואָֿו|	לו־אָו|	
+-	maqqef_rafe	לואָֿאר|	לו־אָאר|	
+-	maqqef_rafe	לואָֿ א|	לואָ־א|	
+-	maqqef_rafe	לואָֿ׳|	לו־אָ׳|	
+-	maqqef_rafe	לואָֿx|	לואָֿx|	
+-	maqqef_rafe	לוכֿ|	לוכֿ|	
+-	maqqef_rafe	לוכֿ |	לוכֿ |	
+-	maqqef_rafe	לוכֿו|	לו־כו|	
+-	maqqef_rafe	לוכֿאר|	לו־כאר|	
+-	maqqef_rafe	לוכֿ א|	לוכ־א|	
+-	maqqef_rafe	לוכֿ׳|	לו־כ׳|	
+-	maqqef_rafe	לוכֿx|	לוכֿx|	
+-	maqqef_rafe	לוכָֿ|	לוכָֿ|	
+-	maqqef_rafe	לוכָֿ |	לוכָֿ |	
+-	maqqef_rafe	לוכָֿו|	לו־כָו|	
+-	maqqef_rafe	לוכָֿאר|	לו־כָאר|	
+-	maqqef_rafe	לוכָֿ א|	לוכָ־א|	
+-	maqqef_rafe	לוכָֿ׳|	לו־כָ׳|	
+-	maqqef_rafe	לוכָֿx|	לוכָֿx|	
+-	maqqef_rafe	לוךֿ|	לוךֿ|	
+-	maqqef_rafe	לוךֿ |	לוךֿ |	
+-	maqqef_rafe	לוךֿו|	לוך־ו|	
+-	maqqef_rafe	לוךֿאר|	לוך־אר|	
+-	maqqef_rafe	לוךֿ א|	לוך־א|	
+-	maqqef_rafe	לוךֿ׳|	לוךֿ׳|	
+-	maqqef_rafe	לוךֿx|	לוךֿx|	
+-	maqqef_rafe	לוךָֿ|	לוךָֿ|	
+-	maqqef_rafe	לוךָֿ |	לוךָֿ |	
+-	maqqef_rafe	לוךָֿו|	לוךָ־ו|	
+-	maqqef_rafe	לוךָֿאר|	לוךָ־אר|	
+-	maqqef_rafe	לוךָֿ א|	לוךָ־א|	
+-	maqqef_rafe	לוךָֿ׳|	לוךָֿ׳|	
+-	maqqef_rafe	לוךָֿx|	לוךָֿx|	
+-	maqqef_rafe	לותֿ|	לותֿ|	
+-	maqqef_rafe	לותֿ |	לותֿ |	
+-	maqqef_rafe	לותֿו|	לו־תו|	
+-	maqqef_rafe	לותֿאר|	לו־תאר|	
+-	maqqef_rafe	לותֿ א|	לות־א|	
+-	maqqef_rafe	לותֿ׳|	לו־ת׳|	
+-	maqqef_rafe	לותֿx|	לותֿx|	
+-	maqqef_rafe	לותָֿ|	לותָֿ|	
+-	maqqef_rafe	לותָֿ |	לותָֿ |	
+-	maqqef_rafe	לותָֿו|	לו־תָו|	
+-	maqqef_rafe	לותָֿאר|	לו־תָאר|	
+-	maqqef_rafe	לותָֿ א|	לותָ־א|	
+-	maqqef_rafe	לותָֿ׳|	לו־תָ׳|	
+-	maqqef_rafe	לותָֿx|	לותָֿx|	
+-	maqqef_rafe	אהֿ|	אהֿ|	
+-	maqqef_rafe	אהֿ |	אהֿ |	
+-	maqqef_rafe	אהֿו|	א־הו|	
+-	maqqef_rafe	אהֿאר|	א־האר|	
+-	maqqef_rafe	אהֿ א|	אה־א|	
+-	maqqef_rafe	אהֿ׳|	א־ה׳|	
+-	maqqef_rafe	אהֿx|	אהֿx|	
+-	maqqef_rafe	אהָֿ|	אהָֿ|	
+-	maqqef_rafe	אהָֿ |	אהָֿ |	
+-	maqqef_rafe	אהָֿו|	א־הָו|	
+-	maqqef_rafe	אהָֿאר|	א־הָאר|	
+-	maqqef_rafe	אהָֿ א|	אהָ־א|	
+-	maqqef_rafe	אהָֿ׳|	א־הָ׳|	
+-	maqqef_rafe	אהָֿx|	אהָֿx|	
+-	maqqef_rafe	אאֿ|	אאֿ|	
+-	maqqef_rafe	אאֿ |	אאֿ |	
+-	maqqef_rafe	אאֿו|	א־או|	
+-	maqqef_rafe	אאֿאר|	א־אאר|	
+-	maqqef_rafe	אאֿ א|	אא־א|	
+-	maqqef_rafe	אאֿ׳|	א־א׳|	
+-	maqqef_rafe	אאֿx|	אאֿx|	
+-	maqqef_rafe	אאָֿ|	אאָֿ|	
+-	maqqef_rafe	אאָֿ |	אאָֿ |	
+-	maqqef_rafe	אאָֿו|	א־אָו|	
+-	maqqef_rafe	אאָֿאר|	א־אָאר|	
+-	maqqef_rafe	אאָֿ א|	אאָ־א|	
+-	maqqef_rafe	אאָֿ׳|	א־אָ׳|	
+-	maqqef_rafe	אאָֿx|	אאָֿx|	
+-	maqqef_rafe	אכֿ|	אכֿ|	
+-	maqqef_rafe	אכֿ |	אכֿ |	
+-	maqqef_rafe	אכֿו|	א־כו|	
+-	maqqef_rafe	אכֿאר|	א־כאר|	
+-	maqqef_rafe	אכֿ א|	אכ־א|	
+-	maqqef_rafe	אכֿ׳|	א־כ׳|	
+-	maqqef_rafe	אכֿx|	אכֿx|	
+-	maqqef_rafe	אכָֿ|	אכָֿ|	
+-	maqqef_rafe	אכָֿ |	אכָֿ |	
+-	maqqef_rafe	אכָֿו|	א־כָו|	
+-	maqqef_rafe	אכָֿאר|	א־כָאר|	
+-	maqqef_rafe	אכָֿ א|	אכָ־א|	
+-	maqqef_rafe	אכָֿ׳|	א־כָ׳|	
+-	maqqef_rafe	אכָֿx|	אכָֿx|	
+-	maqqef_rafe	אךֿ|	אךֿ|	
+-	maqqef_rafe	אךֿ |	אךֿ |	
+-	maqqef_rafe	אךֿו|	אך־ו|	
+-	maqqef_rafe	אךֿאר|	אך־אר|	
+-	maqqef_rafe	אךֿ א|	אך־א|	
+-	maqqef_rafe	אךֿ׳|	אךֿ׳|	
+-	maqqef_rafe	אךֿx|	אךֿx|	
+-	maqqef_rafe	אךָֿ|	אךָֿ|	
+-	maqqef_rafe	אךָֿ |	אךָֿ |	
+-	maqqef_rafe	אךָֿו|	אךָ־ו|	
+-	maqqef_rafe	אךָֿאר|	אךָ־אר|	
+-	maqqef_rafe	אךָֿ א|	אךָ־א|	
+-	maqqef_rafe	אךָֿ׳|	אךָֿ׳|	
+-	maqqef_rafe	אךָֿx|	אךָֿx|	
+-	maqqef_rafe	אתֿ|	אתֿ|	
+-	maqqef_rafe	אתֿ |	אתֿ |	
+-	maqqef_rafe	אתֿו|	א־תו|	
+-	maqqef_rafe	אתֿאר|	א־תאר|	
+-	maqqef_rafe	אתֿ א|	את־א|	
+-	maqqef_rafe	אתֿ׳|	א־ת׳|	
+-	maqqef_rafe	אתֿx|	אתֿx|	
+-	maqqef_rafe	אתָֿ|	אתָֿ|	
+-	maqqef_rafe	אתָֿ |	אתָֿ |	
+-	maqqef_rafe	אתָֿו|	א־תָו|	
+-	maqqef_rafe	אתָֿאר|	א־תָאר|	
+-	maqqef_rafe	אתָֿ א|	אתָ־א|	
+-	maqqef_rafe	אתָֿ׳|	א־תָ׳|	
+-	maqqef_rafe	אתָֿx|	אתָֿx|	
+-	maqqef_rafe	הֿ|	הֿ|	
+-	maqqef_rafe	הֿ |	הֿ |	
+-	maqqef_rafe	הֿו|	הֿו|	
+-	maqqef_rafe	הֿאר|	הֿאר|	
+-	maqqef_rafe	הֿ א|	ה־א|	
+-	maqqef_rafe	הֿ׳|	הֿ׳|	
+-	maqqef_rafe	הֿx|	הֿx|	
+-	maqqef_rafe	הָֿ|	הָֿ|	
+-	maqqef_rafe	הָֿ |	הָֿ |	
+-	maqqef_rafe	הָֿו|	הָֿו|	
+-	maqqef_rafe	הָֿאר|	הָֿאר|	
+-	maqqef_rafe	הָֿ א|	הָ־א|	
+-	maqqef_rafe	הָֿ׳|	הָֿ׳|	
+-	maqqef_rafe	הָֿx|	הָֿx|	
+-	maqqef_rafe	אֿ|	אֿ|	
+-	maqqef_rafe	אֿ |	אֿ |	
+-	maqqef_rafe	אֿו|	אֿו|	
+-	maqqef_rafe	אֿאר|	אֿאר|	
+-	maqqef_rafe	אֿ א|	א־א|	
+-	maqqef_rafe	אֿ׳|	אֿ׳|	
+-	maqqef_rafe	אֿx|	אֿx|	
+-	maqqef_rafe	אָֿ|	אָֿ|	
+-	maqqef_rafe	אָֿ |	אָֿ |	
+-	maqqef_rafe	אָֿו|	אָֿו|	
+-	maqqef_rafe	אָֿאר|	אָֿאר|	
+-	maqqef_rafe	אָֿ א|	אָ־א|	
+-	maqqef_rafe	אָֿ׳|	אָֿ׳|	
+-	maqqef_rafe	אָֿx|	אָֿx|	
+-	maqqef_rafe	כֿ|	כֿ|	
+-	maqqef_rafe	כֿ |	כֿ |	
+-	maqqef_rafe	כֿו|	כֿו|	
+-	maqqef_rafe	כֿאר|	כֿאר|	
+-	maqqef_rafe	כֿ א|	כ־א|	
+-	maqqef_rafe	כֿ׳|	כֿ׳|	
+-	maqqef_rafe	כֿx|	כֿx|	
+-	maqqef_rafe	כָֿ|	כָֿ|	
+-	maqqef_rafe	כָֿ |	כָֿ |	
+-	maqqef_rafe	כָֿו|	כָֿו|	
+-	maqqef_rafe	כָֿאר|	כָֿאר|	
+-	maqqef_rafe	כָֿ א|	כָ־א|	
+-	maqqef_rafe	כָֿ׳|	כָֿ׳|	
+-	maqqef_rafe	כָֿx|	כָֿx|	
+-	maqqef_rafe	ךֿ|	ךֿ|	
+-	maqqef_rafe	ךֿ |	ךֿ |	
+-	maqqef_rafe	ךֿו|	ך־ו|	
+-	maqqef_rafe	ךֿאר|	ך־אר|	
+-	maqqef_rafe	ךֿ א|	ך־א|	
+-	maqqef_rafe	ךֿ׳|	ךֿ׳|	
+-	maqqef_rafe	ךֿx|	ךֿx|	
+-	maqqef_rafe	ךָֿ|	ךָֿ|	
+-	maqqef_rafe	ךָֿ |	ךָֿ |	
+-	maqqef_rafe	ךָֿו|	ךָ־ו|	
+-	maqqef_rafe	ךָֿאר|	ךָ־אר|	
+-	maqqef_rafe	ךָֿ א|	ךָ־א|	
+-	maqqef_rafe	ךָֿ׳|	ךָֿ׳|	
+-	maqqef_rafe	ךָֿx|	ךָֿx|	
+-	maqqef_rafe	תֿ|	תֿ|	
+-	maqqef_rafe	תֿ |	תֿ |	
+-	maqqef_rafe	תֿו|	תֿו|	
+-	maqqef_rafe	תֿאר|	תֿאר|	
+-	maqqef_rafe	תֿ א|	ת־א|	
+-	maqqef_rafe	תֿ׳|	תֿ׳|	
+-	maqqef_rafe	תֿx|	תֿx|	
+-	maqqef_rafe	תָֿ|	תָֿ|	
+-	maqqef_rafe	תָֿ |	תָֿ |	
+-	maqqef_rafe	תָֿו|	תָֿו|	
+-	maqqef_rafe	תָֿאר|	תָֿאר|	
+-	maqqef_rafe	תָֿ א|	תָ־א|	
+-	maqqef_rafe	תָֿ׳|	תָֿ׳|	
+-	maqqef_rafe	תָֿx|	תָֿx|	
+H1144	maqqef_rafe	o died at Benjamin's birth, called בֶּןאֿוֺנִי (q. v.) Gen 35:18; own brother of 	o died at Benjamin's birth, called בֶּן־אוֺנִי (q. v.) Gen 35:18; own brother of 	
+H5729	maqqef_rafe	ע, compare WMM^As.u.Eur.291); — ׳בְּנֵיעֿ 2Kin 19:12 (ᵐ5 υιὁὺς Ἔδεμ) = Isa 37:12 	ע, compare WMM^As.u.Eur.291); — ׳בְּנֵיעֿ 2Kin 19:12 (ᵐ5 υιὁὺς Ἔδεμ) = Isa 37:12 	
+H5441	maqqef_rafe	[masculine] id.; — construct ִבּסֲבָךְעֵֿץ Psa 74:5 in the thicket of trees; suff	[masculine] id.; — construct ִבּסֲבָךְ־עֵץ Psa 74:5 in the thicket of trees; suff	
+H4310	maqqef_rafe	 understood or implied: Gen 33:8 הזה כלהֿמחנה לך מי who (or what) to thee is all 	 understood or implied: Gen 33:8 הזה כל־המחנה לך מי who (or what) to thee is all 	
+H6258	maqqef_rafe	5:8; 2Sam 19:11; Psa 39:8 אֲדֹנָי מַהקִּֿזִּיתִי ועתה, Isa 52:5,	5:8; 2Sam 19:11; Psa 39:8 אֲדֹנָי מַה־קִּזִּיתִי ועתה, Isa 52:5,	
+H5378	maqqef_rafe	nd, usually with ב person: וְלֹאנָֿשׁוּבִֿי לֹאנָֿשִׁיתִי Jer 15:10 I have not lent	nd, usually with ב person: וְלֹאנָֿשׁוּ־בִי לֹאנָֿשִׁיתִי Jer 15:10 I have not lent	
+H8179	maqqef_rafe	ouse, outside the city), hence שׁ ׳כָּליֹֿצְאֵי Gen 34:24 (twice in verse) (P; com	ouse, outside the city), hence שׁ ׳כָּל־יֹצְאֵי Gen 34:24 (twice in verse) (P; com	
+H3335	maqqef_rafe	ect יִצְלָ֑ח לֹא עָלַיִךְ יוּצַר כָּלכְּֿלִי Isa 54:17 any weapon that is formed 	ect יִצְלָ֑ח לֹא עָלַיִךְ יוּצַר כָּל־כְּלִי Isa 54:17 any weapon that is formed 	
+H4100	maqqef_rafe	 verbs, Gen 28:17 הַזֶּה הַמָּקוֺם מַהנּֿוֺרָא how dreadful is this place! 38:29;	 verbs, Gen 28:17 הַזֶּה הַמָּקוֺם מַה־נּוֺרָא how dreadful is this place! 38:29;	
+H1121	maqqef_rafe	a^§ 183) — absolute ׳בּ Gen 4:25 +; ֵבּןֿ Ezek 18:10; construct בֵּן Gen 49:22 (t	a^§ 183) — absolute ׳בּ Gen 4:25 +; ֵבּןֿ Ezek 18:10; construct בֵּן Gen 49:22 (t	
+H3225	maqqef_rafe	9, so Psa 110:1; 45:10; 109:31; with עַלֿ Zech 3:1; 1Chr 6:24; 2Chr 18:18 (= 1Kin	9, so Psa 110:1; 45:10; 109:31; with עַלֿ Zech 3:1; 1Chr 6:24; 2Chr 18:18 (= 1Kin	
+H0935	maqqef_rafe	e Exod 26:33; 2Kin 20:20 הָעִ֑ירָה אֶתהַֿמַּיִם וַיָּבֵא; followed by accusative 	e Exod 26:33; 2Kin 20:20 הָעִ֑ירָה אֶת־הַמַּיִם וַיָּבֵא; followed by accusative 	
+H3802	maqqef_rafe	slope side, of mountain, יָםכִּֿנֶּרֶת כֶּתֶף Num 34:11, i.e. the mounta	slope side, of mountain, יָם־כִּנֶּרֶת כֶּתֶף Num 34:11, i.e. the mounta	
+H5028	maqqef_rafe	ee נָבַט above); — only in phrase בֶּןנְֿבָט יָָֽרָבְעָם 1Kin 11:26; 12:2, 15; 15	ee נָבַט above); — only in phrase בֶּן־נְבָט יָָֽרָבְעָם 1Kin 11:26; 12:2, 15; 15	
+H3559	maqqef_rafe	direct one's face towards (אֶלֿ) Ezek 4:3, 7; in moral and spiritual se	direct one's face towards (אֶלֿ) Ezek 4:3, 7; in moral and spiritual se	
+H6955	maqqef_rafe	 compare Exod 6:18; Num 26:58 and ׳בֶּןקֿ 16:1; 1Chr 6:23; ק ׳בְּנֵי Exod 6:18 4t	 compare Exod 6:18; Num 26:58 and ׳בֶּןקֿ 16:1; 1Chr 6:23; ק ׳בְּנֵי Exod 6:18 4t	
+H2022	maqqef_rafe	ַר Josh 13:19 (P), & גֵּיהָֿרִים גֵּיאהָֿרַי, Zech 14:5 (twice in verse); further	ַר Josh 13:19 (P), & גֵּי־הָרִים גֵּיא־הָרַי, Zech 14:5 (twice in verse); further	
+H6721	maqqef_rafe	:6 (compare 24:7), Isa 23:2, 4 and בַּתצֿ ׳בְּתוּלַת 23:12 (compare 23:5 etc.), J	:6 (compare 24:7), Isa 23:2, 4 and בַּתצֿ ׳בְּתוּלַת 23:12 (compare 23:5 etc.), J	
+H4100	maqqef_rafe	22; for what ?2Chr 7:21 (|| 1Kin 9:8 עלמֿה).	22; for what ?2Chr 7:21 (|| 1Kin 9:8 על־מה).	
+H0475	maqqef_rafe	 restores, compare Nes^Eg 194 & Sabean תֿובאל DHM^ZMG 1883, 16)	 restores, compare Nes^Eg 194 & Sabean תֿובאל DHM^ZMG 1883, 16)	
+H7311	maqqef_rafe	ift, take up, stone Josh 4:5 (J E; עַלשִֿׁכְמוֺ), leg (of sacrificial meal) 1Sam 	ift, take up, stone Josh 4:5 (J E; עַל־שִׁכְמוֺ), leg (of sacrificial meal) 1Sam 	
+H4422	maqqef_rafe	Sam 23:13; 2Sam 1:3; Psa 124:7; with אֶלֿ = whither 1Sam 22:1; 27:1 (twice in ver	Sam 23:13; 2Sam 1:3; Psa 124:7; with אֶלֿ = whither 1Sam 22:1; 27:1 (twice in ver	
+H1608	maqqef_rafe	ּ֫עַשׁ] proper name, of a location הַרגָּֿ֑עַשׁ Josh 24:30; Judg 2:9 mountain in Ep	ּ֫עַשׁ] proper name, of a location הַר־גָּ֑עַשׁ Josh 24:30; Judg 2:9 mountain in Ep	
+H8040	maqqef_rafe	eft, Gen 13:9 (J); on the left is ׳עַלשּֿׂ 2Kin 23:8; Ezek 16:46; Zech 4:3, 11, ׳	eft, Gen 13:9 (J); on the left is ׳עַלשּֿׂ 2Kin 23:8; Ezek 16:46; Zech 4:3, 11, ׳	
+H6442	maqqef_rafe	 (but dubious, see Co and others); אֶלהַֿמְּנִימִית 42:4 toward the inside (strik	 (but dubious, see Co and others); אֶל־הַמְּנִימִית 42:4 toward the inside (strik	
+H7218	maqqef_rafe	sub דָּם 2i, compare Nehemiah 3:36 (אֶלרֿאֹשָׁם), see also 2Sam 3:29 below 1. חוּל	sub דָּם 2i, compare Nehemiah 3:36 (אֶל־ראֹשָׁם), see also 2Sam 3:29 below 1. חוּל	
+H4480	maqqef_rafe	 מִשְּׁנֵי on both their sides, מִכָּלעֲֿבָרָיו Jer 49:32 + (see further the word	 מִשְּׁנֵי on both their sides, מִכָּל־עֲבָרָיו Jer 49:32 + (see further the word	
+H7225	maqqef_rafe	0b Neh 10:38, wool Deut 18:4; of כָּלתְּֿבוּאָתֶ֑ךָ Prov 3:9; Israel is ׳ר תְּבוּ	0b Neh 10:38, wool Deut 18:4; of כָּל־תְּבוּאָתֶ֑ךָ Prov 3:9; Israel is ׳ר תְּבוּ	
+H0645	maqqef_rafe	, 23 מִלָּי֑ וְיִכָּֽתְבוּן אֵפוֺ מִיּיִֿתֵּן would, then, that my words were wri	, 23 מִלָּי֑ וְיִכָּֽתְבוּן אֵפוֺ מִיּ־יִתֵּן would, then, that my words were wri	
+H6311	maqqef_rafe	עַדמֹּֿה Job 38:11 a.	עַד־מֹּה Job 38:11 a.	
+H4100	maqqef_rafe	se); 2Kin 6:33; 7:3; Psa 42:6 עלי מַהתִּֿשְׁתּוֺחֲחִי, Job 15:12 +; Song 8:4 I adj	se); 2Kin 6:33; 7:3; Psa 42:6 עלי מַהתִּֿשְׁתּוֺחֲחִי, Job 15:12 +; Song 8:4 I adj	
+H2022	maqqef_rafe	5:1 (see also צִיּוֺן); compare בַּ֯יתצִֿיּוֺן הַר Isa 10:32, צ בַּת ׳הַר 16:1; ׳	5:1 (see also צִיּוֺן); compare בַּ֯ית־צִיּוֺן הַר Isa 10:32, צ בַּת ׳הַר 16:1; ׳	
+H2938	maqqef_rafe	 אֹכַל אֶתאֲֿשֶׁר 2Sam 19:36; so יִטְעַםלֿוֺ אֹכֶל חֵךְ Job 12:11; לֶאֱכֹל יִטְעַם	 אֹכַל אֶתאֲֿשֶׁר 2Sam 19:36; so יִטְעַם־לוֺ אֹכֶל חֵךְ Job 12:11; לֶאֱכֹל יִטְעַם	
+H5428	maqqef_rafe	נָתוֺשׁ 12:17; infinitive construct לִנְתֿוֺשׁ 1:10 = 18:7; compare 31:28 (see נתץ 	נָתוֺשׁ 12:17; infinitive construct לִןְ־תוֺשׁ 1:10 = 18:7; compare 31:28 (see נתץ 	
+H3588	maqqef_rafe	terrogative Isa 42:19 who is blind אִםעַֿבְדִּי כִּי but my servant ? (who is bli	terrogative Isa 42:19 who is blind אִם־עַבְדִּי כִּי but my servant ? (who is bli	
+H3027	maqqef_rafe	בְּעַם; compare below of God); קִצְרֵייָֿד small in power 2Kin 19:26 = Isa 37:27 	בְּעַם; compare below of God); קִצְרֵי־יָד small in power 2Kin 19:26 = Isa 37:27 	
+H1980	maqqef_rafe	grity; ׳אֶתְה בֵּיתִּי בְּקֶרֶב בְּתָםלְֿבָבִי Psa 101:2; compare also 119:45 and	grity; ׳אֶתְה בֵּיתִּי בְּקֶרֶב בְּתָם־לְבָבִי Psa 101:2; compare also 119:45 and	
+H4136	maqqef_rafe	xod 34:3 (pregnantly) ההר אלמֿול וְאַליִֿרְעוּ, Joel Exodus 8:33 (twice in verse)	xod 34:3 (pregnantly) ההר אל־מול וְאַל־יִרְעוּ, Joel Exodus 8:33 (twice in verse)	
+H1588	maqqef_rafe	en 13:10; Isa 51:3 (both in simile); גןאֿלהים Ezek 28:13 (גןאֿל ׳עֵדֶן), 31:8 (tw	en 13:10; Isa 51:3 (both in simile); גן־אלהים Ezek 28:13 (גן־אל ׳עֵדֶן), 31:8 (tw	
+H3820	maqqef_rafe	 9:7 (J); לב כּכּד 1Sam 6:6; הַזֶה לֵבהָֿעָם הַשְׁמֵן make the heart of this peopl	 9:7 (J); לב כּכּד 1Sam 6:6; הַזֶה לֵב־הָעָם הַשְׁמֵן make the heart of this peopl	
+H2091	maqqef_rafe	il of war Josh 6:19 (+ בַּרְזֶל כְּלֵינְֿחשֶׁת, כֶּסֶף,) so 6:24, compare 7:21, 24	il of war Josh 6:19 (+ בַּרְזֶל כְּלֵי־נְחשֶׁת, כֶּסֶף,) so 6:24, compare 7:21, 24	
+H7186	maqqef_rafe	חִזְקֵילֵֿב), קְשֵׁאלֵֿב 3:7 (+ חִזְקֵימְֿצַח); ׳ק alone = stubborn Isa 48:4.	חִזְקֵי־לֵב), קְשֵׁא־לֵב 3:7 (+ חִזְקֵי־מְצַח); ׳ק alone = stubborn Isa 48:4.	
+H4480	maqqef_rafe	:3; Josh 6:21; Judg 15:5 זָ֑יִת וְעַדכֶּֿרֶם וְעַדקָֿמָה מִגָּדִישׁ, 20:48; 1Sam 3	:3; Josh 6:21; Judg 15:5 זָ֑יִת וְעַד־כֶּרֶם וְעַד־קָמָה מִגָּדִישׁ, 20:48; 1Sam 3	
+H5608	maqqef_rafe	ּר Job 39:2, תִּסְמּוֺר 14:16, תִּסְמָּרֿ Deut 16:9, etc.; Imperative masculine s	ּר Job 39:2, תִּסְמּוֺר 14:16, תִּסְמָּרֿ Deut 16:9, etc.; Imperative masculine s	
+H3365	maqqef_rafe	49:9; וְיֵיקַר 72:14; jussive תִּיקַר(נָֿאׅ 2Kin 1:13-14, —	49:9; וְיֵיקַר 72:14; jussive תִּיקַר(נָֿאׅ 2Kin 1:13-14, —	
+H4100	maqqef_rafe	I will, etc., 20:10 קָשָׁה אָבִיךָ מַהיַּֿעַנִךָ אוֺ if perchance thy father shall	I will, etc., 20:10 קָשָׁה אָבִיךָ מַה־יַּעַנִךָ אוֺ if perchance thy father shall	
+H4591	maqqef_rafe	xod 12:4 מִשֶּׂה מִהְיוֺת הַבַּיִת אִסיִֿמְעַט if the house be too small for a la	xod 12:4 מִשֶּׂה מִהְיוֺת הַבַּיִת אִס־יִמְעַט if the house be too small for a la	
+H3672	maqqef_rafe	יָםכִּֿנֶּרֶת, lake near the city, Num 34:11 (P	יָם־כִּנֶּרֶת, lake near the city, Num 34:11 (P	
+H7786	maqqef_rafe	govern (prince it) justly (|| יִמְלָךְמֶֿלֶךְ), compare Prov 8:16; Participle שׂרֵ	govern (prince it) justly (|| יִמְלָךְ־מֶלֶךְ), compare Prov 8:16; Participle שׂרֵ	
+H5920	maqqef_rafe	resting) on one, Exod 10:17 הַזֶּה אֶתהַֿמָּוֶת מֵעָלַי וְיָסֵר, Num 21:7; 25:8 י	resting) on one, Exod 10:17 הַזֶּה אֶת־הַמָּוֶת מֵעָלַי וְיָסֵר, Num 21:7; 25:8 י	
+H4166	maqqef_rafe	a casting (compare יְצֻקָה) בְּמֻעַֿקְתּוֺ יְצוּקִים2Chr 4:3.	a casting (compare יְצֻקָה) בְּםֻ־עַקְתּוֺ יְצוּקִים2Chr 4:3.	
+H0268	maqqef_rafe	s, of his heart (|| כְסִיל יוֺצִיא כָּלרֿוּחוֺ).	s, of his heart (|| כְסִיל יוֺצִיא כָּל־רוּחוֺ).	
+H6605	maqqef_rafe	es^Anal. 28. 42 Kit (in Di) read בֵּיתהַֿכֶּלֶא לאֹפֿ ׳לַאֲסִירָיו; > Bu Che Mart	es^Anal. 28. 42 Kit (in Di) read בֵּית־הַכֶּלֶא לאֹפֿ ׳לַאֲסִירָיו; > Bu Che Mart	
+H4310	maqqef_rafe	:37; 39:5; 41:5; 41:6; Psa 6:6 יוֺדֶהלָּֿ֑ךְ מִי בִּשְׁאוֺל, 19:13; and with the n	:37; 39:5; 41:5; 41:6; Psa 6:6 יוֺדֶה־לָּ֑ךְ מִי בִּשְׁאוֺל, 19:13; and with the n	
+H7743	maqqef_rafe	שׁ בֵּיתָהּ אֶלמָֿוֶת Prov 2:18 (|| אֶלרְֿפָאִים; but ׳ב masculine, read שָׁחָה, √ 	שׁ בֵּיתָהּ אֶל־מָוֶת Prov 2:18 (|| אֶל־רְפָאִים; but ׳ב masculine, read שָׁחָה, √ 	
+H1004	maqqef_rafe	טֹבִים בָּֽתִּים בנה Deut 8:12; בַּיִתחָֿדָשׁ בּנה 20:5; compare 22:8; also with ב	טֹבִים בָּֽתִּים בנה Deut 8:12; בַּיִת־חָדָשׁ בּנה 20:5; compare 22:8; also with ב	
+H1767	maqqef_rafe	מַדַּי (i.e. מַהדַּֿי) 2Chr 30:3, see מה	מַדַּי (i.e. מַה־דַּי) 2Chr 30:3, see מה	
+H1961	maqqef_rafe	 or prove oneself as לְבֶןחַֿיִל הֱיֵהלִֿי 1Sam 18:17 shew thyself for me a valia	 or prove oneself as לְבֶן־חַיִל הֱיֵה־לִי 1Sam 18:17 shew thyself for me a valia	
+H7725	maqqef_rafe	1Sam 25:39; 1Kin 2:44; Joel 4:4, 7, עַלרֿאֹשׁ 2:32, אֶלרֿאֹשׁ Nehemiah 3:36; ל pers	1Sam 25:39; 1Kin 2:44; Joel 4:4, 7, עַל־ראֹשׁ 2:32, אֶל־ראֹשׁ Nehemiah 3:36; ל pers	
+H7462	maqqef_rafe	3); — הָרִעִיס בֵּידעֵֿקֶד. (2) figurative of ruler (as often A	3); — הָרִעִיס בֵּיד־עֵקֶד. (2) figurative of ruler (as often A	
+H5137	maqqef_rafe	לֿ 14:51 (blood and water), מְּנֵי אֶלנֹֿכַח Num 19:4 (blood); followed byלִפְנֵי	לֿ 14:51 (blood and water), מְּנֵי אֶל־נֹכַח Num 19:4 (blood); followed byלִפְנֵי	
+H7282	maqqef_rafe	חְשֹׁבוּן מִרְמוֺת דִּבְרֵי אֶרֶץ רִגְעֵיֿ וְעַל of the peaceful worshippers of ׳י	חְשֹׁבוּן מִרְמוֺת דִּבְרֵי אֶרֶץ רִגְעֵי־וְעַל of the peaceful worshippers of ׳י	
+H5414	maqqef_rafe	(ל) for wife (ל) 1Kin 2:21 (Abishag, אֶתֿ with accusative).	(ל) for wife (ל) 1Kin 2:21 (Abishag, אֶתֿ with accusative).	
+H1100	maqqef_rafe	23:6; Job 34:18; וּבְלִיַּעַל רַע כָּלאִֿישׁ 1Sam 30:22; בְּלִיַּעַל אָדָם Prov 6:	23:6; Job 34:18; וּבְלִיַּעַל רַע כָּל־אִישׁ 1Sam 30:22; בְּלִיַּעַל אָדָם Prov 6:	
+H0249	maqqef_rafe	collective, with article, ׳הָא בישׂראל כלֿ Lev 23:42 (H), compare Num 15:13 (P); e	collective, with article, ׳הָא בישׂראל כלֿ Lev 23:42 (H), compare Num 15:13 (P); e	
+H6437	maqqef_rafe	:4; for help 19:31; 20:6; Job 5:1; אֶלאָֿוֶן 36:21; with accusative יִפְנֶה אֲשֶׁר	:4; for help 19:31; 20:6; Job 5:1; אֶל־אָוֶן 36:21; with accusative יִפְנֶה אֲשֶׁר	
+H3532	maqqef_rafe	e of Israel Hosea 4:16; in predict. עִםכֿ זְאֵב ׳וְגָר Isa 11:6.	e of Israel Hosea 4:16; in predict. עִםכ־זְאֵב ׳וְגָר Isa 11:6.	
+H6965	maqqef_rafe	ccording to Bu, reading עָלַי for עִַליָֿמִין), + (of ׳י) Amos 7:9 (ב instrumenta	ccording to Bu, reading עָלַי for עִַל־יָמִין), + (of ׳י) Amos 7:9 (ב instrumenta	
+H3709	maqqef_rafe	5:6), אֶלכַּֿף כַּף הִכָּה 21:19, אֶלכַּֿמִּי כַמִּי אַכֶּה 21:22 (of ׳י). (2) בַ	5:6), אֶל־כַּף כַּף הִכָּה 21:19, אֶל־כַּמִּי כַמִּי אַכֶּה 21:22 (of ׳י). (2) בַ	
+H5437	maqqef_rafe	oward (אֶלֿ) 2Sam 5:23, away from (מֵעַלֿ) || 1Chr 14:14 (where, however, perhaps	oward (אֶלֿ) 2Sam 5:23, away from (מֵעַלֿ) || 1Chr 14:14 (where, however, perhaps	
+H7287	maqqef_rafe	Num 24:19 (מִיַעֲקֹב), Jer 5:31 (+ עַליְֿדֵיהֶם, see יָד 5h (2); see also ingenio	Num 24:19 (מִיַעֲקֹב), Jer 5:31 (+ עַל־יְדֵיהֶם, see יָד 5h (2); see also ingenio	
+H1145	maqqef_rafe	m בִּנָימִן 1 1Sam 9:21; Psa 7:1; בֶּןהַֿיְמִינִי Judg 3:15; 2Sam 16:11; 19:17; 1	m בִּנָימִן 1 1Sam 9:21; Psa 7:1; בֶּן־הַיְמִינִי Judg 3:15; 2Sam 16:11; 19:17; 1	
+H4428	maqqef_rafe	 1Kin 14:2; 1Chr 29:25; 2Sam 2:11 (מ עלהֿיה ׳בחברון) 1Kin 11:37; 2Chr 28:4; Eccl 	 1Kin 14:2; 1Chr 29:25; 2Sam 2:11 (מ על־היה ׳בחברון) 1Kin 11:37; 2Chr 28:4; Eccl 	
+H1984	maqqef_rafe	; 52:3; Prov 25:14, מָחָר בְּיוֺם אַלתִּֿתְהַלֵּל 27:1; of glorying in idols בָּא	; 52:3; Prov 25:14, מָחָר בְּיוֺם אַל־תִּתְהַלֵּל 27:1; of glorying in idols בָּא	
+H7311	maqqef_rafe	alm 21:14; 46:11 (twice in verse), + עַלֿ(הַ)שָּׁמַיִם 57:6; Psalm 57:12; 108:6; 	alm 21:14; 46:11 (twice in verse), + עַלֿ(הַ)שָּׁמַיִם 57:6; Psalm 57:12; 108:6; 	
+H3117	maqqef_rafe	e Di VB; rarely singular e.g. יוֺם קְשֵׁהֿ Job 30:25 one hurd of day, i.e. whose d	e Di VB; rarely singular e.g. יוֺם קְשֵׁהֿ Job 30:25 one hurd of day, i.e. whose d	
+H7725	maqqef_rafe	bring back words of people, ׳אֶליֿ Exod 19:8 (E); then, in General, bring 	bring back words of people, ׳אֶליֿ Exod 19:8 (E); then, in General, bring 	
+H1961	maqqef_rafe	Fall out, happen הַדָּבָר מֶההָֿיָה 1Sam 4:16 how has the matter fallen 	Fall out, happen הַדָּבָר מֶה־הָיָה 1Sam 4:16 how has the matter fallen 	
+H4100	maqqef_rafe	or ma- or meh מָה, rarely מָהֿ (e.g. Gen 31:43; Josh 22:16; Judg 8:1),	or ma- or meh מָה, rarely מָהֿ (e.g. Gen 31:43; Josh 22:16; Judg 8:1),	
+H9005	maqqef_rafe	h verbs of motion, Gen 12:1; 22:2 לֶךְלְֿךָ get thee away, 27:43 לְךָ בְרַח Amos 	h verbs of motion, Gen 12:1; 22:2 לֶךְ־לְךָ get thee away, 27:43 לְךָ בְרַח Amos 	
+H6440	maqqef_rafe	ה); פ ׳נָתַן י ׳לִדְרוֺשׁ2Chr 20:3; אֶלאֲֿדֹנָי אֶתפֿ ׳נָתַן Dan 9:3; פָנִים קְשֵׁי	ה); פ ׳נָתַן י ׳לִדְרוֺשׁ2Chr 20:3; אֶל־אֲדֹנָי אֶתפֿ ׳נָתַן Dan 9:3; פָנִים קְשֵׁי	
+H5066	maqqef_rafe	 purpose), 2Kin 4:5-6, followed by אֶלהַֿמִּוְבֵּךְַ Lev 2:8 (P; of sacrifice); ע	 purpose), 2Kin 4:5-6, followed by אֶל־הַמִּוְבֵּךְַ Lev 2:8 (P; of sacrifice); ע	
+H6985	maqqef_rafe	קָטָן; Krae conjectures עָטַפְתְּ כִּיאִֿם for במעטקט.	קָטָן; Krae conjectures עָטַפְתְּ כִּי־אִם for במעטקט.	
+H5439	maqqef_rafe	 about, 49:5 ירושׁלם בִּסְבִיבֵי מִכָּלסְֿבִיבָ֑יִךְ, 32:44; 33:13; 21:14 כָּלסְֿב	 about, 49:5 ירושׁלם בִּסְבִיבֵי מִכָּל־סְבִיבָ֑יִךְ, 32:44; 33:13; 21:14 כָּל־סְב	
+H2594	maqqef_rafe	oun feminine favour חֲנִינָה לָכֶם לֹאאֶֿתֵּן I will shew you no favour Jer 16:13	oun feminine favour חֲנִינָה לָכֶם לֹא־אֶתֵּן I will shew you no favour Jer 16:13	
+H3190	maqqef_rafe	her יִיטַב; on this and on following אֶתֿ see We Dr.	her יִיטַב; on this and on following אֶתֿ see We Dr.	
+H4480	maqqef_rafe	19 (Psa 110:1), Deut 4:35 אתֿ השׁמיעך מןהֿשׁמים קלו, Amos 1:2 ׳י ישׁאג מציון, Psa 14	19 (Psa 110:1), Deut 4:35 את־השׁמיעך מןהֿשׁמים קלו, Amos 1:2 ׳י ישׁאג מציון, Psa 14	
+H3474	maqqef_rafe	 Imperfect יְיַשֵּׁר Prov 3:6; יְיַשֶּׁרֿ 15:21; suffix וַיְיַשְּׁרֵם (Masoretes 	 Imperfect יְיַשֵּׁר Prov 3:6; יְיַשֶּׁרֿ 15:21; suffix וַיְיַשְּׁרֵם (Masoretes 	
+H5414	maqqef_rafe	te money (accusative) מוֺעֵד אֹהֶל עַלעֲֿבֹדַת Exod 30:16 (P).	te money (accusative) מוֺעֵד אֹהֶל עַל־עֲבֹדַת Exod 30:16 (P).	
+H3709	maqqef_rafe	7:23; so עלֿ כַּף תָּקַע Nahum 3:19, אֶלֿ כַמִּי הִכָּה Ezek 22:13 (of ׳י); absol	7:23; so על־כַּף תָּקַע Nahum 3:19, אֶל־כַמִּי הִכָּה Ezek 22:13 (of ׳י); absol	
+H2495	maqqef_rafe	. 165, 361; only חַלָּמוּת בְּרִיר אִםיֶֿשׁטַֿעַם 6:6 is there any taste in the ju	. 165, 361; only חַלָּמוּת בְּרִיר אִםיֶֿשׁטַֿעַם 6:6 is there any taste in the ju	
+H1665	maqqef_rafe	ng (si vera lectio) only in phrase עַלהַֿגִּתִּית in three Psalm titles: Psa 8:1;	ng (si vera lectio) only in phrase עַל־הַגִּתִּית in three Psalm titles: Psa 8:1;	
+H5027	maqqef_rafe	 regard, shew regard to 1Sam 16:7 (אֶלמַֿרְאֵהוּ), compare 2Kin 3:14 (|| רָאָה); 	 regard, shew regard to 1Sam 16:7 (אֶל־מַרְאֵהוּ), compare 2Kin 3:14 (|| רָאָה); 	
+H3394	maqqef_rafe	neither sun nor stars only יָרֵחַ עַדבְּֿלִי Psa 72:7.	neither sun nor stars only יָרֵחַ עַד־בְּלִי Psa 72:7.	
+H3932	maqqef_rafe	ג Prov 1:26; 3masculine plural יִלְעֲגוּֿ Psa 80:7; Participle לֹעֵג Prov 17:5; J	ג Prov 1:26; 3masculine plural יִלְעֲגוּֿ Psa 80:7; Participle לֹעֵג Prov 17:5; J	
+H3117	maqqef_rafe	 3:8 coll of the day; הַיּ ׳מַחֲצִית עַדֿ מִןהָֿאוֺר Neh 8:3 from dawn until mid-	 3:8 coll of the day; הַיּ ׳מַחֲצִית עַד־מִן־הָאוֺר Neh 8:3 from dawn until mid-	
+H3789	maqqef_rafe	19; once, with יִכָּתֵ֑בוּ כֻּלָּם עַלסִֿפְרְךָ עַלֿ, Psa 139:16 in thy ׳י's book	19; once, with יִכָּתֵ֑בוּ כֻּלָּם עַל־סִפְרְךָ עַלֿ, Psa 139:16 in thy ׳י's book	
+H2142	maqqef_rafe	43:25 (Psa 77:12 Qr see infra), אֶזְכָּרֿ Jer 31:34, וָאֶזְכֹּר Exod 6:5; suffix 	43:25 (Psa 77:12 Qr see infra), אֶזְכָּרֿ Jer 31:34, וָאֶזְכֹּר Exod 6:5; suffix 	
+H1026	maqqef_rafe	בָתִי 2Sam 23:31 (perhaps read ׳בֵּיתהָֽֿע Klo compare Dr) = 1Chr 11:32; — site u	בָתִי 2Sam 23:31 (perhaps read ׳בֵּית־הָֽע Klo compare Dr) = 1Chr 11:32; — site u	
+H4445	maqqef_rafe	r מֹלֶךְ ᵑ0) 11:7 (|| כְּמוֺשׁ); בְּנֵיעַֿמּוֺן ׳מ תּוֺעֲבַת 2Kin 23:13 (|| as 1Ki	r מֹלֶךְ ᵑ0) 11:7 (|| כְּמוֺשׁ); בְּנֵי־עַמּוֺן ׳מ תּוֺעֲבַת 2Kin 23:13 (|| as 1Ki	
+H1984	maqqef_rafe	late), apparently liturgical; הַלֲלוּיָהֿ֑ 104:35 (|| אֶתיֿ נַפְשִׁי ׳בָּֽרְכִי), 	late), apparently liturgical; הַלֲלוּיָהֿ֑ 104:35 (|| אֶתי־נַפְשִׁי ׳בָּֽרְכִי), 	
+H1768	maqqef_rafe	 6:4 +; as predicate Dan 2:32 טָב דִּידְֿהַב רֵאשֵׁהּ his head (was) of fine gold,	 6:4 +; as predicate Dan 2:32 טָב דִּי־דְהַב רֵאשֵׁהּ his head (was) of fine gold,	
+H4731	maqqef_rafe	ab ׳מ תִּבְּאָרָה Jer 48:17 (|| מַטֵּהעֹֿז).	ab ׳מ תִּבְּאָרָה Jer 48:17 (|| מַטֵּה־עֹז).	
+H4480	maqqef_rafe	arly defined): Exod 2:23 they sighed מןהֿעבדה on account of the bondage, 6:9; 15:	arly defined): Exod 2:23 they sighed מן־העבדה on account of the bondage, 6:9; 15:	
+H3678	maqqef_rafe	 Psa 89:37; more fully, ׳י subject, אֶתכֿ ׳וְכֹנַנְתִּי מַמְלַכְתּוֺ 2Sam 7:13 (כ	 Psa 89:37; more fully, ׳י subject, אֶתכֿ ׳וְכֹנַנְתִּי מַמְלַכְתּוֺ 2Sam 7:13 (כ	
+H1984	maqqef_rafe	a 3:10 (priests & Levites: דָּוִיד עַליְֿדֵי), Neh 5:13 (people).	a 3:10 (priests & Levites: דָּוִיד עַל־יְדֵי), Neh 5:13 (people).	
+H2470	maqqef_rafe	; Imperative חַלנָֿא 1Kin 13:6, חַלּוּנָֿא Mal 1:9; Infinitive construct לְחַלּוֺ	; Imperative חַל־נָא 1Kin 13:6, חַלּוּ־נָא Mal 1:9; Infinitive construct לְחַלּוֺ	
+H5066	maqqef_rafe	compare Jer 30:21b, also followed by אֶלֿ of altar Exod 28:43; 30:20; Lev 21:23 a	compare Jer 30:21b, also followed by אֶלֿ of altar Exod 28:43; 30:20; Lev 21:23 a	
+H0096	maqqef_rafe	line] usually transitive drop, אֶגְלֵיטָֿ֑ל dew-drops Job 38:28 (|| מָטָר) so Vrs	line] usually transitive drop, אֶגְלֵי־טָ֑ל dew-drops Job 38:28 (|| מָטָר) so Vrs	
+H4229	maqqef_rafe	ּלַּחַת יִמְחֶה כַּאֲשֶׁר יְרוּשָׁלִַם אֶתֿ וּמָחִיתִי 2Kin 21:13 and I will wipe J	ּלַּחַת יִמְחֶה כַּאֲשֶׁר יְרוּשָׁלִַם אֶת־וּמָחִיתִי 2Kin 21:13 and I will wipe J	
+H1004	maqqef_rafe	 family of handicraftsmen הַבֻּץ בֵּיתעֲֿבֹדַת מִשְׁמְּחוֺת 1Chr 4:21 (see בוץ); a	 family of handicraftsmen הַבֻּץ בֵּית־עֲבֹדַת מִשְׁמְּחוֺת 1Chr 4:21 (see בוץ); a	
+H0834	maqqef_rafe	either alone or preceded by כָּלֿ to express (all) that (belongs) to, as 	either alone or preceded by כָּלֿ to express (all) that (belongs) to, as 	
+H6419	maqqef_rafe	Dan 9:20; 2Chr 6:24; 7:1, 14, with ׳אֶליֿ 1Sam 1:26; 8:6; 2Kin 4:33; 6:18; 20:2 =	Dan 9:20; 2Chr 6:24; 7:1, 14, with ׳אֶליֿ 1Sam 1:26; 8:6; 2Kin 4:33; 6:18; 20:2 =	
+H0750	maqqef_rafe	w to anger Prov 14:29 (opposed to קְצַררֿוּחַ), so 15:18 (opposed to חֵמָה אִישׁ),	w to anger Prov 14:29 (opposed to קְצַר־רוּחַ), so 15:18 (opposed to חֵמָה אִישׁ),	
+H5414	maqqef_rafe	od 25:16; 28:30 (P); put water upon (עַלֿ) something into (אֶלֿ) vessel Num 19:17	od 25:16; 28:30 (P); put water upon (עַלֿ) something into (אֶלֿ) vessel Num 19:17	
+H5066	maqqef_rafe	oach, bring near, bring, followed by אֶלֿ person (usually object accusative of th	oach, bring near, bring, followed by אֶלֿ person (usually object accusative of th	
+H7158	maqqef_rafe	e of דְּבִיר (see II. ׳ד 2c) (perhaps סֹֿפֵר׳ק scribe-town, compare ᵐ5 above also	e of דְּבִיר (see II. ׳ד 2c) (perhaps סֹֿפֵר׳ק scribe-town, compare ᵐ5 above also	
+H8484	maqqef_rafe	 with וּמִןֿ לַהִּיכוֺנָה יַעֲלוּ וּמִןהֿתחתונה עלהֿעליונה הַתִּיכוֺנָה ᵑ6 ᵐ5), 4	 with וּמִן־לַהִּיכוֺנָה יַעֲלוּ וּמִן־התחתונה על־העליונה הַתִּיכוֺנָה ᵑ6 ᵐ5), 4	
+H1516	maqqef_rafe	its article) 1Chr 18:12; 2Chr 25:11 = מֶֿלַךְ׳ג 2Sam 8:13; Psa 60:2 (title); sout	its article) 1Chr 18:12; 2Chr 25:11 = מֶֿלַךְ׳ג 2Sam 8:13; Psa 60:2 (title); sout	
+H7725	maqqef_rafe	פ ׳אֶתשְֿׁבוּת הֵשִׁיב Jer 32:44; 33:7, 11; 49:6; 	פ ׳אֶת־שְׁבוּת הֵשִׁיב Jer 32:44; 33:7, 11; 49:6; 	
+H4994	maqqef_rafe	ָּרֶדֿ מֵעָלַי נָא, 13:14 עֵינֶיךָ שָׂאנָֿא, 15:5 השׁמימה הַבֶּטנָֿא, 24:2 + often,	ָּרֶד־מֵעָלַי נָא, 13:14 עֵינֶיךָ שָׂא־נָא, 15:5 השׁמימה הַבֶּט־נָא, 24:2 + often,	
+H1969	maqqef_rafe	ith capacity of hin Lev 19:36 (H) הִיןצֶֿדֶק a just hin (|| צ ׳אֵיפַת ׳אַבְנֵיצֿ,	ith capacity of hin Lev 19:36 (H) הִין־צֶדֶק a just hin (|| צ ׳אֵיפַת ׳אַבְנֵיצֿ,	
+H4519	maqqef_rafe	בֶט ׳חֲצִי 1Chr 27:20; with article הַמְֿ ׳הַשֵּׁבֶט Josh 13:7 (D). (2) of Manass	בֶט ׳חֲצִי 1Chr 27:20; with article הַמְֿ ׳הַשֵּׁבֶט Josh 13:7 (D). (2) of Manass	
+H4802	maqqef_rafe	ַת Lev 2:7, בַּמּ ׳נַעֲשָׂה [מִנְחָה]כָּלֿ 7:9.	ַת Lev 2:7, בַּמּ ׳נַעֲשָׂה [מִנְחָה]כָּלֿ 7:9.	
+H4672	maqqef_rafe	t Lachish = Isa 37:8; ׳וּמ נֶאֱמָן אֶתלְֿבָבוֺ Neh 9:8; ׳מ בספר כָּתוּב 7:5; 8:14	t Lachish = Isa 37:8; ׳וּמ נֶאֱמָן אֶת־לְבָבוֺ Neh 9:8; ׳מ בספר כָּתוּב 7:5; 8:14	
+H1811	maqqef_rafe	feminine singular עֵינִי דָּֽלְפָה אֶלאֱֿלוֺהַּ Job 16:20 i.e. weeps (drops in te	feminine singular עֵינִי דָּֽלְפָה אֶל־אֱלוֺהַּ Job 16:20 i.e. weeps (drops in te	
+H2845	maqqef_rafe	בְּנֵיחֵֿת according to P lived at Mamre (Hebron)	בְּנֵי־חֵת according to P lived at Mamre (Hebron)	
+H0834	maqqef_rafe	r father's, 32:24 & sent over אֶתאֲֿשֶׁרלֿוֺ that which he had, + often	r father's, 32:24 & sent over אֶתאֲֿשֶׁר־לוֺ that which he had, + often	
+H7604	maqqef_rafe	37; 10:39; 10:40 (all D), so הִשׁ ׳דְַבִּֿלְתִּי ׳שׂ (sometimes with ל person) Num 	37; 10:39; 10:40 (all D), so הִשׁ ׳דְַ־בִּלְתִּי ׳שׂ (sometimes with ל person) Num 	
+H3885	maqqef_rafe	d ox (רְאֵם) Job 39:9 (followed by עַלאֲֿבוּסֶ֑ךָ ), porcupine (קִמֹּד) Zeph 2:14	d ox (רְאֵם) Job 39:9 (followed by עַל־אֲבוּסֶ֑ךָ ), porcupine (קִמֹּד) Zeph 2:14	
+H7665	maqqef_rafe	; Jer 49:35, and sword Hosea 2:20 (מִןהָֿאָרֶץ), bone of lamb Exod 12:46; Num 9:1	; Jer 49:35, and sword Hosea 2:20 (מִן־הָאָרֶץ), bone of lamb Exod 12:46; Num 9:1	
+H8034	maqqef_rafe	n verse); ׳תָּפַשׁ ׳י Prov 30:9; שְׁמִיעַלֿ נִקְרָא, etc., in token of ownership (c	n verse); ׳תָּפַשׁ ׳י Prov 30:9; שְׁמִיעַל־נִקְרָא, etc., in token of ownership (c	
+H2340	maqqef_rafe	ַעֲנִי 2Sam 24:7 (note צִידוֺן מִבְצַרצֹֿר, just preceding); applied specifically	ַעֲנִי 2Sam 24:7 (note צִידוֺן מִבְצַר־צֹר, just preceding); applied specifically	
+H7714	maqqef_rafe	שׁדשׁ (√of following; Sabean סתֿ סדתֿ,, six SabDenkm^90 Hom^Chrest. 47. 	שׁדשׁ (√of following; Sabean סת־סדתֿ,, six SabDenkm^90 Hom^Chrest. 47. 	
+H1121	maqqef_rafe	characteristic, etc. especially (α) בֶּןֿ(בני)חַיִל = mighty man 1Sam 14:52; 18:1	characteristic, etc. especially (α) בֶּןֿ(בני)חַיִל = mighty man 1Sam 14:52; 18:1	
+H4916	maqqef_rafe	׳בְּכָלמֿ פ ׳יַד in every outstretching of one's 	׳בְּכָלמ־פ ׳יַד in every outstretching of one's 	
+H2779	maqqef_rafe	ׅ חֿרפ DHM^ZMG 1875, xxix. 597; Sabean חֿרפם חֿרף, = year, compare Ethiopic annus	ׅ חֿרפ DHM^ZMG 1875, xxix. 597; Sabean חֿרפם חֿרף, = year, compare Ethiopic annus	
+H6440	maqqef_rafe	19 (50:13), Exod 16:14; often in ֗֗֗ עלפֿני אשׁר Gen 25:9 (49:30), מצרים 49:18 a (	19 (50:13), Exod 16:14; often in ֗֗֗ על־פני אשׁר Gen 25:9 (49:30), מצרים 49:18 a (	
+H5927	maqqef_rafe	self: Imperfect3masculine singular אֶליִֿתְעַל Jer 51:3 against (him that) lifts 	self: Imperfect3masculine singular אֶל־יִתְעַל Jer 51:3 against (him that) lifts 	
+H2719	maqqef_rafe	am 15:14; לפיחֿ ׳הרג Gen 34:26 (J); לפיחֿ ׳החרים Deut 13:16b (including הָעִיר in	am 15:14; לפיחֿ ׳הרג Gen 34:26 (J); לפיחֿ ׳החרים Deut 13:16b (including הָעִיר in	
+H1121	maqqef_rafe	ְמָּתוֺ בְּנֵי Lam 3:13; compare בֶּןגָּֿרְנִי i.e. corn of my threshing-floor Is	ְמָּתוֺ בְּנֵי Lam 3:13; compare בֶּן־גָּרְנִי i.e. corn of my threshing-floor Is	
+H0241	maqqef_rafe	by אֶלֿ Neh 1:6, 11; verb omitted ׳א אֶלֿ Psa 34:16; compare Isa 59:1 א כָֽבְדָה 	by אֶלֿ Neh 1:6, 11; verb omitted ׳א אֶלֿ Psa 34:16; compare Isa 59:1 א כָֽבְדָה 	
+H0175	maqqef_rafe	erse), see also 13:9-10, & compare בֶּןאֿ ׳הַכֹּהֵן Neh 10:39; so א ׳בֵּית Psa 11	erse), see also 13:9-10, & compare בֶּןאֿ ׳הַכֹּהֵן Neh 10:39; so א ׳בֵּית Psa 11	
+H4257	maqqef_rafe	noun feminine only in Psalm titles ׳עַלמֿ Psa 53:1; 88:1; apparently a catchword 	noun feminine only in Psalm titles ׳עַלמֿ Psa 53:1; 88:1; apparently a catchword 	
+H2374	maqqef_rafe	eaties; see חָזוּת 1), — See also כָּלחֹֿזֶה	eaties; see חָזוּת 1), — See also כָּל־חֹזֶה	
+H3254	maqqef_rafe	tion לך וְאֹסִפָה 2Sam 12:8; לָךְ מַהיֹּֿסִיף) Psa 120:4 (|| לְךָ מַהיִּֿתֵּן); e	tion לך וְאֹסִפָה 2Sam 12:8; לָךְ מַה־יֹּסִיף) Psa 120:4 (|| לְךָ מַה־יִּתֵּן); e	
+H5428	maqqef_rafe	ecially of nation, הָאֲדָמָה ׳וְנ ׳אֶתיִֿשׂ מֵעַל 1Kin 14:15, so Deut 29:27; Jer 1	ecially of nation, הָאֲדָמָה ׳וְנ ׳אֶתיִֿשׂ מֵעַל 1Kin 14:15, so Deut 29:27; Jer 1	
+H1792	maqqef_rafe	, for suffix reference not to בָּֽתֵּיחֹֿמֶר, but rather to שֹׁכְנֵי, i.e. men inh	, for suffix reference not to בָּֽתֵּי־חֹמֶר, but rather to שֹׁכְנֵי, i.e. men inh	
+H2691	maqqef_rafe	a 42:11 (|| עָרִים); סָבִיב חֹמָה אֵיןלָֿהֶם אֲשֶׁר הַחֲצֵרִים בָּתֵּי Lev 25:31 (	a 42:11 (|| עָרִים); סָבִיב חֹמָה אֵין־לָהֶם אֲשֶׁר הַחֲצֵרִים בָּתֵּי Lev 25:31 (	
+H3411	maqqef_rafe	extreme parts, recesses; — suffix יַרְכָֿתוֺ Gen 49:13; dual יַרְכָתַיִם Exod 26:	extreme parts, recesses; — suffix יַרְ־כָתוֺ Gen 49:13; dual יַרְכָתַיִם Exod 26:	

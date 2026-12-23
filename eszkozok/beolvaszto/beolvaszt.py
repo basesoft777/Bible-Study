@@ -7,11 +7,13 @@ Parancsok (mindegyiknél `--gyoker` a repó gyökere):
   visszajatszas NAPLO [NAPLO ...]
   utomeres NAPLO [NAPLO ...]
   hash FAJL.tsv [--ref REF] [--ki UT]
+  lenyomat NAPLO            az átemelt napló és a tiltólista jegyzéksora (`atemelt_naplok.tsv`); semmit nem ír
 
 A napló alapértelmezett helye: `<gyoker>/naplok/BEOLVASZTAS/<lánc>/naplo.tsv`.
 Alapértelmezés a próba (semmit nem ír). Tanú nélküli tartalmi csere nem kerülhet adatba: a tanúkapu megkerülésére nincs
 kapcsoló; a legalább 98%-os mért módszer is tanú (`mert_tanuk.tsv`; D62, a szerkesztő, 2026-12-22); tanú nélkül csak az `alaki_szabalyok.py` géppel újraszámolt cseréje megy be (`ALAKI::<szabály>`); a próbamódú eredmény (`ProbaEredmeny`) nem írható ki (`iras` Hiba). Az `iras` a kiírás előtt az új
-csere-sorok tanúkapuját és a teljes napló visszajátszását újra lefuttatja. TSV: split / join, csv modul nélkül.
+csere-sorok tanúkapuját és a teljes napló visszajátszását újra lefuttatja. A rögzített `bdb_pr` napló átemelt sorait az
+`atemelt.py` zárt szabályai mérik (`ATEMELT::<osztály>`; a szerkesztő, 2026-12-23); új csere így nem jöhet be. A tiltólistás csere élő sora bukás. TSV: split / join, csv modul nélkül.
 A munkafa = a napló alap commitja + a napló + a többi szabványos helyű napló alap utáni sorai; idegen lánc által írt
 cellát ez a lánc nem ír, és az utómérés a figyelembe vett idegen láncokat is ellenőrzi. Elavulás-őr: a `cella_hash` oszlop (vagy a `proveniencia` `cella_sha1=` értéke) a cella
 szövegének SHA-1-e a lánc kiinduló állapotában; az elavult sor az elutasítottak közé kerül.
@@ -43,6 +45,7 @@ ITT = os.path.dirname(os.path.abspath(__file__))
 if ITT not in sys.path:
     sys.path.insert(0, ITT)
 import alaki_szabalyok as ALAKI  # noqa: E402
+import atemelt as ATEMELT  # noqa: E402
 
 GYOKER = os.path.dirname(os.path.dirname(ITT))
 JEGYZEK_UT = 'eszkozok/beolvaszto/tanuk.tsv'
@@ -108,7 +111,8 @@ OKKODOK = ('tanu_nelkul', 'egytanus', 'nincs_szerkesztett', 'ellentmondo', 'tanu
            'alak_hibas', 'alaki_ismeretlen', 'alaki_hatokor', 'alaki_nem_szabaly', 'elavult',
            'regi_proba_hianyzik', 'regi_proba_alak', 'regi_proba_nem_hibas', 'regi_alak_valos',
            'regi_proba_nem_eldontheto',
-           'mert_hatokor', 'mert_nincs_meres', 'mert_vak', 'mert_arany_alacsony', 'mert_arany', 'mert_jel')
+           'mert_hatokor', 'mert_nincs_meres', 'mert_vak', 'mert_arany_alacsony', 'mert_arany', 'mert_jel',
+           'atemelt_nincs_rogzitve', 'atemelt_uj_csere', 'atemelt_hatokor', 'atemelt_osztaly', 'atemelt_igazolas')
 _PROV_RX = re.compile(r'^(?:manual\b|scope=)')
 _LANC_RX = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.-]*')
 _ELOF_RX = re.compile(r'(\d+)/(\d+)')
@@ -319,7 +323,32 @@ def elso_elteres(vart, kapott):
     return 'a sorok száma eltér'
 
 
+def sema_nezet(vart, kapott, nevek):
+    """A `kapott` táblái a `vart` sémájában: csak a rögzített átemelt napló fejlécében kért, név szerint engedett új oszlop
+    marad ki, és csak az engedett tábla eleji `#` sorok (azonos darabszámmal) nem számítanak. Engedély nélkül a `kapott`."""
+    r = rogzitett(kapott.gyoker) if set(nevek) & set(ATEMELT.UJ_OSZLOPOK) else None
+    if r is None or r.hiba or not (r.uj_oszlopok or r.fejsorok):
+        return kapott
+
+    def olvas(rel):
+        k = kapott.tabla(rel)
+        if rel not in nevek:
+            return k.bajtok()
+        v, sorok = vart.tabla(rel), list(k.sorok)
+        ki = [k.oszlop[o] for o in r.uj_oszlopok.get(rel, ()) if o in k.oszlop and o not in v.oszlop]
+        for i in [k.fej_i] + list(k.adat_sorok()) if ki else ():
+            m = k._cellak(i)
+            if len(m) != len(k.fej):
+                raise Hiba('%s: a(z) %d. sorban %d mező áll (%d kell)' % (rel, i + 1, len(m), len(k.fej)))
+            sorok[i] = '\t'.join(x for j, x in enumerate(m) if j not in ki) + ('\r' if sorok[i].endswith('\r') else '')
+        if rel in r.fejsorok and k.fej_i == v.fej_i:
+            sorok[:k.fej_i] = v.sorok[:v.fej_i]
+        return '\n'.join(sorok).encode('utf-8')
+    return Tablak(kapott.gyoker, olvas)
+
+
 def egyezik_vagy_hiba(vart, kapott, tablak_nevei):
+    kapott = sema_nezet(vart, kapott, tablak_nevei)
     for nev in sorted(tablak_nevei):
         e = elso_elteres(vart.tabla(nev).bajtok(), kapott.tabla(nev).bajtok())
         if e:
@@ -815,6 +844,8 @@ def tanu_itelet(sor, jegyzek, gyoker):
         if not ALAKI.hatokorben(szabaly, sor):
             return False, 'alaki_hatokor: %s %s' % (sor['tabla'], sor['mezo'])
         return True, 'rendben'
+    if mezo.startswith(ATEMELT.JEL):
+        return atemelt_itelet(sor, jegyzek, gyoker)
     tetelek = tanu_bont(mezo)
     if tetelek is None:
         return False, 'alak_hibas: %s' % mezo[:80]
@@ -970,6 +1001,55 @@ def regi_alak_parja(r, jegyzek, szo=None):
                 return True, leiras
             ketes = ketes or (False, leiras)
     return ketes
+
+
+def atemelt_itelet(sor, jegyzek, gyoker):
+    """Az `ATEMELT::<osztály>[ ;; saját tanúk]` sor ítélete (`atemelt.py`): csak a rögzített napló saját, változatlan sora."""
+    osztaly, _, sajat = sor['tanuk'][len(ATEMELT.JEL):].partition(' ;; ')
+    if osztaly not in ATEMELT.MEGTARTOTT + ATEMELT.IGAZOLANDO + (ATEMELT.KIESESJEL,):
+        return False, 'atemelt_osztaly: ismeretlen osztály: %s' % osztaly[:40]
+    if not hasattr(jegyzek, 'atemelt'):                 # futásonként egyszer: a napló hash-e soronként drága
+        jegyzek.atemelt = rogzitett(gyoker)
+    r = jegyzek.atemelt
+    if r is None or r.hiba:
+        return False, 'atemelt_nincs_rogzitve: %s' % (r.hiba if r else 'nincs jegyzék: %s' % ATEMELT.JEGYZEK_UT)
+    if r.sorok.get(sor.get('azon')) != {o: sor.get(o) for o in NAPLO_OSZLOPOK}:
+        return False, 'atemelt_uj_csere: a sor nem a rögzített %s napló sora' % ATEMELT.LANC
+    if not ATEMELT.mezo_illik(ATEMELT.CSERE_MEZOK, sor):
+        return False, 'atemelt_hatokor: %s %s' % (sor['tabla'], sor['mezo'])
+    ok_osztaly = ATEMELT.ok_osztaly(sor['ok'])
+    if osztaly == ATEMELT.KIESESJEL:
+        if ok_osztaly != 'hivatkozas' or not ATEMELT.csak_jelet_ir(sor['regi'], sor['uj']):
+            return False, 'atemelt_osztaly: a `%s` sor csak „[…]” jelet írhat be, `hivatkozas` okkal' % osztaly
+    elif ok_osztaly is None or osztaly not in (ok_osztaly, 'massalhangzos') and \
+            {osztaly, ok_osztaly} != {'igehely', 'hivatkozas'}:
+        return False, 'atemelt_osztaly: a sor `ok` mezője (%s) nem `%s` osztályú' % (sor['ok'], osztaly)
+    tetelek = tanu_bont(sajat) if sajat else []
+    if tetelek is None:
+        return False, 'alak_hibas: %s' % sajat[:80]
+    szamit = []
+    for nev, hely, itelet, idezet in tetelek:
+        t = jegyzek.tetel_tanuja(nev)[0]
+        if t is None:
+            return False, 'tanu_ismeretlen: %s' % nev
+        if itelet == 'cafol':
+            return False, 'ellentmondo: %s %s cáfol' % (nev, hely)
+        if itelet == 'igazol' and t['fajta'] != 'szkennelt' and not t.get('mert') and \
+                t['csalad'] != tabla_csalad(sor['tabla'], sor['kulcs']) and not jegyzek.sajat_tabla(t['nev'], sor['tabla']):
+            if not jegyzek.idezet_megvan(nev, hely, idezet):
+                return False, 'idezet_nincs_meg: %s %s' % (nev, hely)
+            szamit.append((nev, hely, idezet))
+    if osztaly == 'massalhangzos':
+        uj = ' '.join(ATEMELT.mssh(sor['uj']))
+        if not uj or not any(n == 'SEFARIA_BDB' and ' %s ' % uj in ' %s ' % ' '.join(ATEMELT.mssh(q)) for n, _h, q in szamit):
+            return False, 'atemelt_igazolas: a `massalhangzos` osztályhoz a SEFARIA_BDB idézete kell az új alakkal'
+    idegen = ATEMELT.idegen_valtozas(sor['regi'], sor['uj'], sor['tabla'])
+    if osztaly == ATEMELT.KIESESJEL or ok_osztaly in ATEMELT.MEGTARTOTT and not idegen:
+        return True, 'rendben'
+    hiany = ATEMELT.igazolas_hianya(sor['regi'], sor['uj'], [(h, q) for _n, h, q in szamit], r.mai_cella(sor))
+    if hiany:
+        return False, 'atemelt_igazolas: %s: %s' % (', '.join(idegen) or ok_osztaly, hiany)
+    return True, 'rendben'
 
 
 def proba_kell(r, jegyzek):
@@ -1132,7 +1212,8 @@ class Allapot:
         self.regi_azonok = set()    # a saját napló meglévő sorai (a most készülők nélkül)
         self.head = None            # a HEAD commitja: ami az idegen naplóból ott nem áll, nincs commitolva
         self.tovabbi = {}           # {naplóút: lánc}: a figyelembe vett további láncok
-        self.szarm_index = {}       # származtatott sor azonosítója -> a fordítástábla sorindexe
+        self.szarm_index = {}       # származtatott sor azonosítója -> a táblája sorindexe
+        self.szel_bajok = {}        # átemelt csere azonosítója -> a széle számot vagy szót olvaszt össze vagy vág ketté
 
     def _forditas_sorok(self, tabla, i):
         t = self.tablak.tabla(tabla)
@@ -1310,7 +1391,7 @@ class Allapot:
                        % (sor['azon'], p, tabla, sor['kulcs'], mezo))
         szabaly = ALAKI.szabaly_neve(sor['tanuk']) if sor['fajta'] == 'csere' else None
         if szabaly is not None and (szabaly not in ALAKI.SZABALYOK or not ALAKI.hatokorben(szabaly, sor)
-                                    or not ALAKI.szabaly_szerint(szabaly, szoveg, p, regi, uj)):
+                                    or not ALAKI.szabaly_szerint(szabaly, szoveg, p, regi, uj, tabla)):
             raise Hiba('%s: a csere nem az `%s` alaki szabály eredménye' % (sor['azon'], szabaly))
         tortenet = None
         if hash_elott is not None:
@@ -1325,6 +1406,11 @@ class Allapot:
                 raise Hiba('ismételt sorazonosító: %s' % sor['azon'])
             kivett = cella.csere(p, len(regi), len(uj), sor['azon'])
             self.sorok[sor['azon']] = (sor, ck, kivett)
+            if sor['tanuk'].startswith(ATEMELT.JEL):
+                bal, jobb = szoveg[max(0, p - 80):p], szoveg[p + len(regi):p + len(regi) + 80]
+                baj = ATEMELT.szel_baj(bal, regi, uj, jobb)
+                if baj:
+                    self.szel_bajok[sor['azon']] = baj
         elif sor['fajta'] == 'visszavonas':
             x = self.sorok.get(sor['vonatkozik'])
             if x is None or x[1] != ck or x[0]['lanc'] != sor['lanc']:
@@ -1412,6 +1498,8 @@ class Allapot:
                 for elotte, utana in lancolat:
                     if cel == elotte:
                         cel = utana
+                if j in tortenet.get('potolt', ()):         # a kiinduló hash nem a szakaszé volt: nincs mire visszaállni
+                    cel = hash_utan
                 if cel != hash_utan:
                     self.hash_kimaradt.append((tabla, i, j))
                 celok.append((j, cel))
@@ -1428,6 +1516,67 @@ class Allapot:
             ki.append({'tabla': FORDITASOK, 'kulcs': kulcs_szoveg, 'mezo': 'forras_hash', 'pozicio': '0',
                        'regi': regi, 'uj': cel, 'vonatkozik': sor['azon'], '_index': j})
         return ki
+
+    def fej_lep(self, sor):
+        """A `lep` után: az átemelt lánc `szoveg`-írását követő `belso_fejek` származtatott cellacseréje (még nem alkalmazva),
+        vagy None, ha a pozíciók nem mozdulnak, vagy géppel nem követhetők."""
+        if (sor['lanc'], sor['tabla'], sor['mezo']) != (ATEMELT.LANC, ATEMELT.SZAKASZOK, 'szoveg'):
+            return None
+        t = self.tablak.tabla(sor['tabla'])
+        if ATEMELT.FEJ_KOVETES not in t.oszlop:
+            return None
+        i = t.keres(sor['kulcs'])
+        regi = t.cella(i, ATEMELT.FEJ_KOVETES)
+        uj = ATEMELT.fej_kovetes(regi, t.cella(i, 'szoveg'), int(sor['pozicio']), sor['regi'], sor['uj'])
+        if uj is None or uj == regi:
+            return None
+        return {'tabla': sor['tabla'], 'kulcs': sor['kulcs'], 'mezo': ATEMELT.FEJ_KOVETES, 'pozicio': '0', 'regi': regi,
+                'uj': uj, 'vonatkozik': sor['azon'], '_index': i}
+
+    def fej_ir(self, d):
+        self._ir((d['tabla'], d['_index'], d['mezo']), d['uj'])
+
+    def fej_bajok(self, tablak):
+        """A lánc által írt szakaszok, amelyeknek a `belso_fejek` mezője a `tablak` VÉGSŐ szövegében nem a saját jelére mutat."""
+        ki = []
+        irt = sorted({ck[1] for ck in self.eredeti if ck[0] == ATEMELT.SZAKASZOK and ck[2] in ('szoveg', ATEMELT.FEJ_KOVETES)})
+        t = tablak.tabla(ATEMELT.SZAKASZOK) if irt else None
+        for i in irt if irt and ATEMELT.FEJ_KOVETES in t.oszlop else ():
+            baj = ATEMELT.fej_baj(t.cella(i, ATEMELT.FEJ_KOVETES), t.cella(i, 'szoveg'))
+            if baj:
+                ki.append('belso_fejek: strong=%s|sorszam=%s: a végső szövegben nem a jelére mutat: %s'
+                          % (t.cella(i, 'strong'), t.cella(i, 'sorszam'), baj))
+        return ki
+
+    def potlo_lep(self, s):
+        """A rögzített átemelt napló `metaadat` vagy `forras_hash_potlas` sora: kiváltó csere nélküli, teljes cellás írás."""
+        t = self.tablak.tabla(s['tabla'])
+        i = t.keres(s['kulcs'])
+        cella, baj = t.cella(i, s['mezo']), None
+        if s['vonatkozik'] or not s['indok'].strip() or not _PROV_RX.match(s['proveniencia']):
+            baj = 'a pótló sornak `indok` és `proveniencia` kell, `vonatkozik` nem lehet'
+        elif s['ok'] == ATEMELT.METAADAT:
+            szakasz = s['tabla'] in SZAKASZ_TABLAK
+            baj = ATEMELT.metaadat_baj(s, cella, t.cella(i, 'szoveg') if szakasz else '')
+        else:
+            k = kulcs_bont(s['kulcs'])
+            sz = re.fullmatch('sz([0-9]+)', k.get('jelentes_szam', ''))
+            if (s['tabla'], s['mezo'], k.get('szotar')) != (FORDITASOK, 'forras_hash', 'BDB') or not sz:
+                baj = 'a `%s` sor csak a BDB-szakasz `forras_hash`-ére szólhat' % ATEMELT.HASH_POTLAS
+            else:
+                j = self.tablak.tabla(ATEMELT.SZAKASZOK).keres('strong=%s|sorszam=%s' % (k.get('strong'), sz[1]))
+                tortenet = self.tortenet.get((s['lanc'], ATEMELT.SZAKASZOK, j))
+                if tortenet is None or i not in tortenet['hash']:
+                    baj = 'a szakaszt ez a lánc előtte nem írta'
+                elif s['pozicio'] != '0' or s['regi'] != cella or s['uj'] != self._szakasz_hash(ATEMELT.SZAKASZOK, j) \
+                        or s['uj'] == cella:
+                    baj = 'a `regi` a cella mai értéke, az `uj` a szakasz mai SHA-1-e'
+                else:
+                    tortenet.setdefault('potolt', set()).add(i)
+        if baj:
+            raise Hiba('%s: %s' % (s['azon'], baj))
+        self._ir((s['tabla'], i, s['mezo']), s['uj'])
+        self.szarm_index[s['azon']] = i
 
     def elavult_hashek(self):
         """A nem követett fordítássorok, amelyek hash-e a VÉGÁLLAPOTBAN sem a szakaszé (a javítóréteg beolvasztása után a
@@ -1548,6 +1697,9 @@ def _szarmaztatott_sor(azon, lanc, d):
              indok='a szakasz forras_hash-ének újraszámolása',
              proveniencia='scope=%s | forras=eszkozok/beolvaszto/beolvaszt.py (SHA-1) | ts=%s'
              % (d['kulcs'].replace(' | ', ' '), _most()))
+    if d['mezo'] == ATEMELT.FEJ_KOVETES:
+        s.update(ok=ATEMELT.FEJ_KOVETES, indok='a szakasz belső fejeinek pozíciója a szöveggel elmozdult',
+                 proveniencia=s['proveniencia'].replace('(SHA-1)', '(fej_kovetes)'))
     return s
 
 
@@ -1656,7 +1808,8 @@ def cserek_alkalmazasa(allapot, cserek, lanc, kezdo, jegyzek=None, kapu=True, ne
             if mar:
                 raise Hiba('ez a csere már be van írva (%s); kétszer beadva kettőzné a szöveget' % mar)
             szabaly = ALAKI.szabaly_neve(r.get('tanuk') or '')
-            if kapu and szabaly is not None and not ALAKI.szabaly_szerint(szabaly, szoveg, pozik[k - 1], r['regi'], r['uj']):
+            if kapu and szabaly is not None and not ALAKI.szabaly_szerint(szabaly, szoveg, pozik[k - 1], r['regi'], r['uj'],
+                                                                          r['tabla']):
                 elutasitott.append((r, 'alaki_nem_szabaly: a csere nem a(z) %s szabály eredménye; tartalmi cseréhez két tanú '
                                        'kell' % szabaly))
                 continue
@@ -1670,7 +1823,7 @@ def cserek_alkalmazasa(allapot, cserek, lanc, kezdo, jegyzek=None, kapu=True, ne
                 sor['indok'] += ' | régi alak próbája: %s' % r['regi_proba'].strip()
             sor.update(azon=azonosito(lanc, kezdo + len(uj_sorok)), lanc=lanc, fajta='csere',
                        pozicio=str(pozik[k - 1]), vonatkozik='')
-            szarm = allapot.lep(sor)
+            szarm = _lep_fejjel(allapot, sor)
             for d in szarm:
                 allapot.utkozes(d)
         except Hiba as e:
@@ -1679,6 +1832,16 @@ def cserek_alkalmazasa(allapot, cserek, lanc, kezdo, jegyzek=None, kapu=True, ne
         for d in szarm:
             uj_sorok.append(_szarmaztatott_sor(azonosito(lanc, kezdo + len(uj_sorok)), lanc, d))
     return uj_sorok, elutasitott
+
+
+def _lep_fejjel(allapot, sor):
+    """Az új sor és minden származtatottja alkalmazva: a hash-sorok és utánuk a `belso_fejek` pozíciókövetése."""
+    ki = allapot.lep(sor)
+    fej = allapot.fej_lep(sor)
+    if fej:
+        allapot.fej_ir(fej)
+        ki.append(fej)
+    return ki
 
 
 def visszavonas_sorok(allapot, x, n, indok):
@@ -1691,7 +1854,7 @@ def visszavonas_sorok(allapot, x, n, indok):
     sor.update(azon=azonosito(lanc, n), lanc=lanc, fajta='visszavonas', pozicio=str(pozicio), regi=x['uj'],
                uj=x['regi'], tanuk='', indok=indok, proveniencia='manual', vonatkozik=x['azon'])
     ki = [sor]
-    for d in allapot.lep(sor):
+    for d in _lep_fejjel(allapot, sor):
         allapot.utkozes(d)
         ki.append(_szarmaztatott_sor(azonosito(lanc, n + len(ki)), lanc, d))
     return ki
@@ -1745,11 +1908,196 @@ class Naplo:
         return dict(x.split('=', 1) for x in elso.split(' | ')[1:] if '=' in x)
 
 
+class Rogzitett:
+    """Az `atemelt_naplok.tsv` egyetlen sora és a napló rögzített eleje. `hiba`: miért nem érvényes (None: érvényes);
+    érvénytelennél minden engedély üres."""
+
+    def __init__(self, gyoker, hiba, sorok=(), fej=None):
+        self.hiba, self.sorok = hiba, {s['azon']: s for s in sorok}
+        fej = fej or {}
+        self.uj_oszlopok, self.fejsorok = {}, tuple(x for x in fej.get('fejsor', '').split(',') if x)
+        for x in fej.get('uj_oszlop', '').split(','):
+            if x:
+                tabla, _, oszlop = x.partition(':')
+                if oszlop not in ATEMELT.UJ_OSZLOPOK.get(tabla, ()):
+                    raise Hiba('az átemelt napló nem engedett új oszlopot kér: %s' % x)
+                self.uj_oszlopok.setdefault(tabla, []).append(oszlop)
+        if set(self.fejsorok) - set(ATEMELT.FEJSOROK):
+            raise Hiba('az átemelt napló nem engedett fejsort kér: %s' % ', '.join(self.fejsorok))
+        self._mai = Tablak(gyoker)
+
+    def mai_cella(self, sor):
+        try:
+            t = self._mai.tabla(sor['tabla'])
+            return t.cella(t.keres(sor['kulcs']), sor['mezo'])
+        except Hiba:
+            return ''
+
+
+def _jegyzeksor(gyoker):
+    """Az `atemelt_naplok.tsv` egyetlen sora; None, ha nincs jegyzék; más tartalomnál Hiba."""
+    jegyzek = fajl_bajtok(os.path.join(gyoker, *ATEMELT.JEGYZEK_UT.split('/')))
+    if jegyzek is None:
+        return None
+    nev = os.path.basename(ATEMELT.JEGYZEK_UT)
+    sorok = tsv_sorok(jegyzek, ATEMELT.JEGYZEK_OSZLOPOK, nev)
+    if len(sorok) != 1 or [sorok[0][o] for o in ('lanc', 'naplo', 'dontes', 'tilto')] != \
+            [ATEMELT.LANC, ATEMELT.NAPLO, ATEMELT.DONTES, ATEMELT.TILTO]:
+        raise Hiba('%s: pontosan egy sor lehet: a %s lánc naplója és tiltólistája, a szerkesztő döntésével (%s)'
+                   % (nev, ATEMELT.LANC, ATEMELT.DONTES))
+    return sorok[0]
+
+
+def tiltolista(gyoker):
+    """(a tiltólista sorai, hiba). Ha a gyökérben nincs `bdb_pr` napló, üres és hibátlan; ha van, a listának a jegyzékben
+    rögzített lenyomattal (LF sorvéggel, a teljes fájlra) és legalább egy sorral ott kell állnia."""
+    if not os.path.isfile(os.path.join(gyoker, *ATEMELT.NAPLO.split('/'))):
+        return [], None
+    j, nev = _jegyzeksor(gyoker), os.path.basename(ATEMELT.JEGYZEK_UT)
+    if j is None:
+        return [], 'nincs jegyzék: %s' % ATEMELT.JEGYZEK_UT
+    b = fajl_bajtok(os.path.join(gyoker, *ATEMELT.TILTO.split('/')))
+    if b is None:
+        return [], 'nincs meg: %s' % ATEMELT.TILTO
+    b = _lf(b)
+    try:
+        sorok = tsv_sorok(b, ATEMELT.TILTO_OSZLOPOK, ATEMELT.TILTO)
+    except Hiba as e:
+        return [], str(e)
+    hiba = None
+    if not sorok:
+        hiba = 'üres: %s' % ATEMELT.TILTO
+    elif not _SHA_RX.fullmatch(j['tilto_sha1']) or not re.fullmatch('[1-9][0-9]*', j['tilto_bajt']):
+        hiba = '%s: a tiltólista lenyomata nincs kitöltve' % nev
+    elif (str(len(b)), hashlib.sha1(b).hexdigest()) != (j['tilto_bajt'], j['tilto_sha1']):
+        hiba = 'nem a rögzített lista (lenyomat-eltérés): %s' % ATEMELT.TILTO
+    elif any(not s['regi'] or s['regi'] == s['uj'] for s in sorok):
+        hiba = 'üres vagy változatlan csere a listán: %s' % ATEMELT.TILTO
+    return sorok, hiba
+
+
+def tilto_talalatok(gyoker, tilto, vegso):
+    """[(tiltólista-sor, a nyers szöveg helyei, [azon])]: a listán álló, élő cserék. A `bdb_pr` napló alapján álló (nyers) és a
+    `vegso` táblák szövegének nettó változását nézi (`atemelt.tilto_el`), bármelyik lánc írta; az azonosítók a cella élő
+    naplósorai, elsőként amelyek a tiltott alakot érintik."""
+    if not tilto:
+        return []
+    nyers = Tablak(gyoker, git_olvaso(gyoker, Naplo.olvas(os.path.join(gyoker, *ATEMELT.NAPLO.split('/'))).alap))
+    ki, elo = [], None
+    for t in tilto:
+        a, b = nyers.tabla(t['tabla']), vegso.tabla(t['tabla'])
+        szoveg = a.cella(a.keres(t['kulcs']), t['mezo'])
+        helyek = ATEMELT.tilto_el(t, szoveg, b.cella(b.keres(t['kulcs']), t['mezo']))
+        if helyek is None:
+            raise Hiba('a lista %d. sorának `regi` alakja nem áll a nyers szövegben (%s %s): ezt a sort a kapu nem tudná mérni'
+                       % (t['_sor'], t['kulcs'], t['mezo']))
+        if helyek:
+            elo = _elo_cserek(gyoker) if elo is None else elo
+            sorok = elo.get(_cellanev(t), [])
+            erint = [s['azon'] for s in sorok if t['regi'] in s['regi'] or t['uj'] in s['uj'] or s['regi'] in t['regi']]
+            ki.append((t, helyek, erint or [s['azon'] for s in sorok]))
+    return ki
+
+
+def _cellanev(s):
+    return s['tabla'], frozenset(s['kulcs'].split('|')), s['mezo']
+
+
+def _elo_cserek(gyoker):
+    """{cella: [élő csere-sor]} a gyökér minden szabványos naplójából."""
+    ki = collections.defaultdict(list)
+    for ut in szabvanyos_naplok(gyoker):
+        sorok = Naplo.olvas(ut).sorok
+        halott = {s['vonatkozik'] for s in sorok if s['fajta'] == 'visszavonas'}
+        for s in sorok:
+            if s['fajta'] == 'csere' and s['azon'] not in halott:
+                ki[_cellanev(s)].append(s)
+    return ki
+
+
+def tilto_naplosorok(tilto, naplosorok):
+    """[(tiltólista-sor, [azon])] a sorok saját tartalma szerint: ha a visszajátszás elbukott, a tábla nem tanúja a naplónak."""
+    ki, elo = [], collections.defaultdict(list)
+    halott = {s['vonatkozik'] for s in naplosorok if s['fajta'] == 'visszavonas'}
+    for s in naplosorok:
+        if s['fajta'] == 'csere' and s['azon'] not in halott:
+            elo[_cellanev(s)].append(s)
+    for t in tilto:
+        azonok = [s['azon'] for s in elo.get(_cellanev(t), ()) if ATEMELT.azonos_csere(t, s['regi'], s['uj'])]
+        if azonok:
+            ki.append((t, azonok))
+    return ki
+
+
+def _tilto_szoveg(t, azonok):
+    return 'tiltólistás csere él: %s: %s %s %s: „%s” → „%s” (%s; %s; a lista %d. sora)' % (
+        ', '.join(azonok), t['tabla'], t['kulcs'], t['mezo'], t['regi'], t['uj'], t['ok'], t['forras'], t['_sor'])
+
+
+def tilto_hibak(gyoker, tablak, naplosorok=()):
+    """A tiltólista-kapu hibái a mért láncok tábláira (`tablak`), a mai tartalmukon, bármelyik lánc írta; `naplosorok`: a vissza
+    nem játszható naplók sorai, a saját tartalmuk szerint. A lista épsége mindig kell."""
+    sorok, hiba = tiltolista(gyoker)
+    sorok = [t for t in sorok if t['tabla'] in tablak]
+    ki = ['tiltólista: %s' % hiba] if hiba else []
+    try:
+        talalat = [(t, azonok) for t, _helyek, azonok in tilto_talalatok(gyoker, sorok, Tablak(gyoker))]
+    except Hiba as e:
+        ki.append('tiltólista: %s' % e)
+        talalat = []
+    van = {t['_sor'] for t, _a in talalat}
+    talalat += [x for x in tilto_naplosorok(sorok, naplosorok) if x[0]['_sor'] not in van]
+    return ki + [_tilto_szoveg(t, azonok) for t, azonok in talalat]
+
+
+def rogzitett(gyoker):
+    """A gyökér rögzített átemelt naplója (`Rogzitett`); None, ha nincs jegyzék. A jegyzék pontosan egy sor, a `bdb_pr`
+    láncé; a hash a napló első `bajt` bájtjának SHA-1-e, LF sorvéggel."""
+    j, nev = _jegyzeksor(gyoker), os.path.basename(ATEMELT.JEGYZEK_UT)
+    if j is None:
+        return None
+    db, sha = j['bajt'], j['sha1']
+    if not _SHA_RX.fullmatch(sha) or not re.fullmatch('[1-9][0-9]*', db):
+        return Rogzitett(gyoker, '%s: a napló hash-e nincs kitöltve' % nev)
+    eleje = _lf(fajl_bajtok(os.path.join(gyoker, *ATEMELT.NAPLO.split('/'))) or b'')[:int(db)]
+    if len(eleje) != int(db) or not eleje.endswith(b'\n') or hashlib.sha1(eleje).hexdigest() != sha:
+        return Rogzitett(gyoker, '%s: a napló eleje nem a rögzített (hash-eltérés): %s' % (nev, ATEMELT.NAPLO))
+    n = Naplo.ertelmez(eleje, ATEMELT.NAPLO)
+    if n.lanc != ATEMELT.LANC:
+        raise Hiba('%s: a napló lánca %s' % (nev, n.lanc))
+    return Rogzitett(gyoker, None, n.sorok, n.fejmezok())
+
+
+def lenyomat(gyoker, naplo_ut):
+    """(bajt, sha1, tilto_bajt, tilto_sha1): az `atemelt_naplok.tsv` kitöltendő mezői a napló és a tiltólista mai teljes
+    tartalmára."""
+    if not _azonos_ut(naplo_ut, os.path.join(gyoker, *ATEMELT.NAPLO.split('/'))):
+        raise Hiba('csak a %s rögzíthető' % ATEMELT.NAPLO)
+    n = Naplo.olvas(naplo_ut)
+    b = _lf(n.bajtok)
+    if n.lanc != ATEMELT.LANC or not b.endswith(b'\n'):
+        raise Hiba('a napló lánca nem %s, vagy az utolsó sora nincs lezárva' % ATEMELT.LANC)
+    Rogzitett(gyoker, None, (), n.fejmezok())               # a fejléc engedélykéréseinek ellenőrzése
+    t = _lf(fajl_bajtok(os.path.join(gyoker, *ATEMELT.TILTO.split('/'))) or b'')
+    if not t or not tsv_sorok(t, ATEMELT.TILTO_OSZLOPOK, ATEMELT.TILTO):
+        raise Hiba('hiányzó vagy üres tiltólista: %s' % ATEMELT.TILTO)
+    return len(b), hashlib.sha1(b).hexdigest(), len(t), hashlib.sha1(t).hexdigest()
+
+
 def visszajatssz(allapot, sorok):
-    """A naplósorok lejátszása; a származtatott sorok újraszámolva, pontos egyezéssel. Eltérésnél Hiba."""
-    i = 0
+    """A naplósorok lejátszása; a származtatott sorok újraszámolva, pontos egyezéssel. Eltérésnél Hiba. A pótló sorokat
+    (`metaadat`, `forras_hash_potlas`) a motor csak ellenőrzi: a rögzített átemelt napló saját sorai lehetnek."""
+    i, rogz = 0, None
     while i < len(sorok):
         s = sorok[i]
+        if s['fajta'] == 'szarmaztatott' and s['ok'] in ATEMELT.POTLO_OKOK:
+            rogz = rogz or rogzitett(allapot.tablak.gyoker)
+            if rogz is None or rogz.hiba or rogz.sorok.get(s['azon']) != s:
+                raise Hiba('%s: `%s` sor csak a rögzített átemelt naplóban állhat%s'
+                           % (s['azon'], s['ok'], ' (%s)' % rogz.hiba if rogz and rogz.hiba else ''))
+            allapot.potlo_lep(s)
+            i += 1
+            continue
         if s['fajta'] == 'szarmaztatott':
             raise Hiba('%s: származtatott sor kiváltó nélkül (vagy fölös)' % s['azon'])
         vart = allapot.lep(s)
@@ -1760,6 +2108,14 @@ def visszajatssz(allapot, sorok):
                 raise Hiba('%s: a várt származtatott sor hiányzik vagy eltér (%s)' % (s['azon'], d['kulcs']))
             allapot.szarm_index[x['azon']] = d['_index']
         i += 1 + len(vart)
+        x = sorok[i] if i < len(sorok) else None
+        if x and x['fajta'] == 'szarmaztatott' and x['ok'] == ATEMELT.FEJ_KOVETES:      # elhagyható, de csak a számolt lehet
+            d = allapot.fej_lep(s)
+            if d is None or any(x[o] != d[o] for o in ('tabla', 'kulcs', 'mezo', 'pozicio', 'regi', 'uj', 'vonatkozik')):
+                raise Hiba('%s: a `%s` sor nem a gép számolta pozíciókövetés' % (x['azon'], ATEMELT.FEJ_KOVETES))
+            allapot.fej_ir(d)
+            allapot.szarm_index[x['azon']] = d['_index']
+            i += 1
     return allapot
 
 
@@ -1964,6 +2320,11 @@ def ellenoriz_eredmeny(e):
         raise Hiba('a napló csak bővülhet')
     alap_ellenoriz(e.gyoker, uj.alap)
     a = visszajatssz(Allapot(Tablak(e.gyoker, git_olvaso(e.gyoker, uj.alap))), uj.sorok)
+    ujak = {s['azon'] for s in e.uj_sorok if s['fajta'] == 'csere'}
+    if ujak:                                                            # visszavonásnál nem: az épp a hiba javítása
+        tilto, hiba = tiltolista(e.gyoker)
+        if hiba:
+            raise Hiba('tiltólista: %s' % hiba)
     t = Tablak(e.gyoker)
     for ut, rel in e.tabla_utak.items():
         if rel not in uj.tablak() or ut != os.path.abspath(t.ut(rel)):
@@ -1974,13 +2335,19 @@ def ellenoriz_eredmeny(e):
         ut = os.path.abspath(t.ut(rel))
         return (e.fajlok[ut][1] if ut in e.fajlok else fajl_bajtok(ut)) or b''
 
+    if ujak and tilto:
+        elotte = {(x['_sor'], h) for x, helyek, _a in tilto_talalatok(e.gyoker, tilto, t) for h in helyek}
+        for x, helyek, azonok in tilto_talalatok(e.gyoker, tilto, Tablak(e.gyoker, kapott)):
+            if any((x['_sor'], h) not in elotte for h in helyek):
+                raise Hiba(_tilto_szoveg(x, azonok + sorted(ujak)))
     a.idegen = idegen_hatasok(e.gyoker, e.naplo_ut, uj.alap, nevek)     # a naplók frissen olvasva
     _lanc_kornyezet(a, e.gyoker, e.naplo_ut, elozo.sorok)
     for s in e.uj_sorok:
         a.utkozes(s)
     vart = varhato_tablak(a.tablak, Tablak(e.gyoker, kapott), a.idegen, nevek)
+    nezet = sema_nezet(vart, Tablak(e.gyoker, kapott), nevek)
     for rel in sorted(nevek):
-        elteres = elso_elteres(vart.tabla(rel).bajtok(), kapott(rel))
+        elteres = elso_elteres(vart.tabla(rel).bajtok(), nezet.tabla(rel).bajtok())
         if elteres:
             raise Hiba('%s: a visszajátszás nem egyezik az előállított táblával (%s)' % (rel, elteres))
 
@@ -2327,6 +2694,11 @@ def sornaplo_hiba(gyoker, n, ut):
     return None
 
 
+def _szel_hibak(allapot):
+    return ['%s: tanúkapu: atemelt_szel: %s' % (azon, baj) for azon, baj in allapot.szel_bajok.items()
+            if azon not in allapot.visszavont]
+
+
 def _idegen_hibak(gyoker, ut, jegyzek):
     """Egy figyelembe vett idegen lánc ellenőrzése: saját visszajátszás az alapjáról (a kiváltó nélküli származtatott
     sort is elkapja) és tanúkapu az élő cseréin. A számai nem számítanak a mért láncokéiba."""
@@ -2337,9 +2709,11 @@ def _idegen_hibak(gyoker, ut, jegyzek):
         return ['%s: %s' % (n.lanc, hiba)] if hiba else []
     try:
         alap_ellenoriz(gyoker, n.alap)
-        _sajat_visszajatszas(gyoker, n)
+        allapot = _sajat_visszajatszas(gyoker, n)
+        ki += _szel_hibak(allapot) + allapot.fej_bajok(Tablak(gyoker))
     except Hiba as e:
         ki.append('%s: visszajátszás: %s' % (n.lanc, e))
+        ki += [_tilto_szoveg(*x) for x in tilto_naplosorok(tiltolista(gyoker)[0], n.sorok)]
     halott = {s['vonatkozik'] for s in n.sorok if s['fajta'] == 'visszavonas'}
     for s in n.sorok:
         if s['fajta'] == 'csere' and s['azon'] not in halott:
@@ -2380,13 +2754,23 @@ def utomeres(gyoker, naplo_utak):
         except Hiba as e2:
             return szamok, hibak + [str(e2)], nevek, {}
     jegyzek = Jegyzek.betolt(gyoker)
+    tiltott = tilto_hibak(gyoker, set(nevek).union(*(n.tablak() for n in naplok)),
+                          [s for n in naplok for s in n.sorok] if allapot is None else ())
+    szamok['tiltott'] = len(tiltott)
+    hibak = tiltott + hibak                         # elöl: a kimenet a tiltólista minden sorát kiírja
+    for x in getattr(allapot, 'allapotok', [allapot] if allapot else []):
+        szel = _szel_hibak(x)
+        szamok['tanu_bukott'] += len(szel)
+        hibak += szel + x.fej_bajok(Tablak(gyoker))
     for n in naplok:
         visszavontak = {s['vonatkozik'] for s in n.sorok if s['fajta'] == 'visszavonas'}
         for s in n.sorok:
             szamok[s['fajta']] += 1
+            szamok['potlo'] += int(s['fajta'] == 'szarmaztatott' and s['ok'] in ATEMELT.POTLO_OKOK)
             if s['fajta'] != 'csere':
                 continue
             szamok['alaki'] += int(ALAKI.szabaly_neve(s['tanuk']) is not None)
+            szamok['atemelt'] += int(s['tanuk'].startswith(ATEMELT.JEL))
             if s['azon'] in visszavontak:
                 szamok['visszavont_csere'] += 1
                 continue
@@ -2403,6 +2787,22 @@ def utomeres(gyoker, naplo_utak):
         for ut in sorted(tovabbi):
             hibak += ['idegen lánc: %s' % x for x in _idegen_hibak(gyoker, ut, jegyzek)]
     return szamok, hibak, nevek, tovabbi
+
+
+def atemelt_irasok(naplo_utak):
+    """{'írásjel' | 'pontozás': [azon]}: a magukban elfogadott osztályok élő cseréi, amelyek ilyet is változtatnak. Nem hiba, de
+    kiírandó."""
+    ki = collections.defaultdict(list)
+    magaban = ATEMELT.MEGTARTOTT + (ATEMELT.KIESESJEL,)
+    for ut in naplo_utak:
+        sorok = Naplo.olvas(ut).sorok
+        halott = {s['vonatkozik'] for s in sorok if s['fajta'] == 'visszavonas'}
+        for s in sorok:
+            if s['fajta'] == 'csere' and s['tanuk'].startswith(ATEMELT.JEL) and s['azon'] not in halott and \
+                    s['tanuk'][len(ATEMELT.JEL):].partition(' ;; ')[0] in magaban:
+                for nev in ATEMELT.iras_valtozas(s['regi'], s['uj']):
+                    ki[nev].append(s['azon'])
+    return ki
 
 
 def hash_kitolt(gyoker, ut, ref=None, ki_ut=None):
@@ -2505,7 +2905,7 @@ def _kiir_eredmeny(e, ir):
 def _parser():
     ap = argparse.ArgumentParser(description='Közös adat-beolvasztó.')
     al = ap.add_subparsers(dest='parancs', required=True)
-    for nev in ('beolvaszt', 'visszavon', 'visszajatszas', 'utomeres', 'hash'):
+    for nev in ('beolvaszt', 'visszavon', 'visszajatszas', 'utomeres', 'hash', 'lenyomat'):
         p = al.add_parser(nev, allow_abbrev=False)
         p.add_argument('--gyoker', default=GYOKER)
         if nev == 'beolvaszt':
@@ -2519,6 +2919,8 @@ def _parser():
             p.add_argument('fajl')
             p.add_argument('--ref')
             p.add_argument('--ki')
+        elif nev == 'lenyomat':
+            p.add_argument('naplo')
         elif nev == 'visszavon':
             p.add_argument('naplo')
             p.add_argument('azon')
@@ -2566,6 +2968,9 @@ def main(argv=None):
             else:
                 print('írva: %s' % a.ki if a.ki else 'próba: --ki nélkül semmi nem íródott')
             return 1 if elteroek or hianyzo else 0
+        if a.parancs == 'lenyomat':
+            print('bajt=%d sha1=%s tilto_bajt=%d tilto_sha1=%s' % lenyomat(gyoker, a.naplo))
+            return 0
         if a.parancs == 'visszajatszas':
             naplok, allapot, nevek = visszajatszas(gyoker, a.naplo)
             print('összevetett táblák: %s' % ', '.join(nevek))
@@ -2584,7 +2989,19 @@ def main(argv=None):
               'tanúkapun bukott: %d, tanú elleni ellentmondás: %d'
               % (szamok['csere'], szamok['visszavont_csere'], szamok['alaki'], szamok['visszavonas'], szamok['szarmaztatott'],
                  szamok['valtozott_cella'], szamok['tanu_bukott'], szamok['ellentmondas']))
-        for h in hibak[:50]:
+        if szamok['atemelt'] or szamok['potlo']:
+            print('ebből átemelt (a rögzített %s napló sora): %d, pótló származtatott sor: %d'
+                  % (ATEMELT.LANC, szamok['atemelt'], szamok['potlo']))
+            for nev, azonok in sorted(atemelt_irasok(a.naplo).items()):
+                print('átemelt sor, amely %s-változást is hordoz (nem hiba, nézendő): %d: %s' % (nev, len(azonok), ', '.join(azonok)))
+        r = rogzitett(gyoker)
+        if r and (r.uj_oszlopok or r.fejsorok) and set(nevek) & set(ATEMELT.UJ_OSZLOPOK):
+            print('nem összevetett (a rögzített napló engedélye): új oszlop: %s; fejsor: %s' % (
+                ', '.join('%s:%s' % (t, o) for t, oo in sorted(r.uj_oszlopok.items()) for o in oo) or '-',
+                ', '.join(r.fejsorok) or '-'))
+        if szamok['tiltott']:
+            print('tiltólista-kapu: %d hiba' % szamok['tiltott'])
+        for h in hibak[:szamok['tiltott'] + 50]:
             print('HIBA', h)
         print('RENDBEN' if not hibak else 'HIBA: %d' % len(hibak))
         return 1 if hibak else 0
