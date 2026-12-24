@@ -1,0 +1,222 @@
+diff --git a/eszkozok/beolvaszto/beolvaszt.py b/eszkozok/beolvaszto/beolvaszt.py
+index 7300e3d02..27d697fd0 100644
+--- a/eszkozok/beolvaszto/beolvaszt.py
++++ b/eszkozok/beolvaszto/beolvaszt.py
+@@ -132,7 +132,16 @@ OKKODOK = ('tanu_nelkul', 'egytanus', 'nincs_szerkesztett', 'ellentmondo', 'tanu
+            'regi_proba_nem_eldontheto',
+            'mert_hatokor', 'mert_nincs_meres', 'mert_vak', 'mert_arany_alacsony', 'mert_arany', 'mert_jel',
+            'atemelt_nincs_rogzitve', 'atemelt_uj_csere', 'atemelt_hatokor', 'atemelt_osztaly', 'atemelt_igazolas',
+-           'atemelt_szel')
++           'atemelt_szel', 'kieses_jel')
++# DT-F241kibdca: a kiesett arab, szír vagy etióp szó helyére „[…]” egyetlen tanúval (Sefaria) csak a zárt lista sorain mehet be.
++# A listát a `naplok/BEOLVASZTAS/bdb_jel/kieses_csere.py` írja (a lenyomatát kiírja); eltérő tartalom megállítja a futást.
++KIESES_LISTA_UT = 'naplok/BEOLVASZTAS/bdb_jel/csere/kieses_egytanu.tsv'
++KIESES_LISTA_SHA1 = 'f60f32d28f2c606275be3754233e52d6d9051cbb'
++KIESES_OSZLOPOK = ('tabla', 'kulcs', 'elofordulas', 'cella_hash', 'sefaria_fajl')
++KIESES_MEZOK = (('adat/bdb_szakaszok.tsv', 'szoveg'), ('adat/forditasok.tsv', 'forditas_hu'))
++_KIESES_HELY_RX = re.compile(r'elofordulas=(\d+/\d+) \| cella_sha1=([0-9a-f]{40})')
++_KIESES_IRAS_RX = re.compile('[\u0600-\u06ff\u0700-\u074f\u0750-\u077f\u1200-\u137f]')
++_KIESES_SZO_RX = re.compile('(?:[^\\W_]|[\u0300-\u036f\u0591-\u05c7\u064b-\u065f\u0670\u0711\u0730-\u074a])+')
+ _PROV_RX = re.compile(r'^(?:manual\b|scope=)')
+ _LANC_RX = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.-]*')
+ _ELOF_RX = re.compile(r'(\d+)/(\d+)')
+@@ -497,6 +506,19 @@ class Jegyzek:
+         self.archivum_lista = None      # csak az `utomeres --archivum-nelkul` tölti ki: az archívum hash-listájának fájlnevei
+         self.kihagyott = set()          # az ilyenkor vissza nem keresett (hely, idézet) párok
+ 
++    def kieses_lista(self):
++        """A „[…]” egytanús zárt listája (`KIESES_LISTA_UT`) sorok halmazaként; hiányzó fájl: üres."""
++        if not hasattr(self, '_kieses'):
++            bajtok = fajl_bajtok(os.path.join(self.gyoker, *KIESES_LISTA_UT.split('/')))
++            if bajtok is None:
++                self._kieses = frozenset()
++            elif hashlib.sha1(_lf(bajtok)).hexdigest() != KIESES_LISTA_SHA1:
++                raise Hiba('%s: a zárt lista tartalma eltér a rögzítettől' % KIESES_LISTA_UT)
++            else:
++                self._kieses = frozenset(tuple(r[o] for o in KIESES_OSZLOPOK)
++                                         for r in tsv_sorok(bajtok, KIESES_OSZLOPOK, KIESES_LISTA_UT))
++        return self._kieses
++
+     def archivum_nelkul(self):
+         """Az utómérés CI-módja: hiányzó Sefaria-archívumnál az idézetet nem keresi vissza, csak a fájlnevet méri a követett
+         hash-listához. Ha az archívum megvan (akár egyetlen fájllal), semmi nem változik."""
+@@ -880,6 +902,58 @@ def tanu_bont(mezo):
+     return ki
+ 
+ 
++def kieses_tetel(sor, jegyzek):
++    """A sor egyetlen `SEFARIA_BDB` tétele, ha a zárt listán áll (tábla, kulcs, előfordulás, cella-hash, Sefaria-fájl);
++    különben None. Az előfordulást és a hash-t a `proveniencia` hordozza (a naplóban is megmarad)."""
++    tetelek = tanu_bont(sor.get('tanuk') or '')
++    hely = _KIESES_HELY_RX.search(sor.get('proveniencia') or '')
++    if not tetelek or len(tetelek) != 1 or not hely or (sor['tabla'], sor['mezo']) not in KIESES_MEZOK:
++        return None
++    nev, fajl, itelet, _idezet = tetelek[0]
++    if nev != ARCHIVUM_TANU or itelet != 'igazol' or \
++            (sor['tabla'], sor['kulcs'], hely[1], hely[2], fajl) not in jegyzek.kieses_lista():
++        return None
++    if (sor.get('elofordulas') or hely[1]) != hely[1] or (sor.get('cella_hash') or hely[2]) != hely[2]:
++        return None
++    return tetelek[0]
++
++
++def csak_jelet_szur(regi, uj):
++    """Igaz, ha az `uj` a `regi` + „[…]” jel(ek), legfeljebb a jel melletti új szóközzel: semmi nem tűnik el vagy cserélődik,
++    és szó nem vágódik ketté."""
++    a, b = (re.findall(r'\[…\]|.', s, re.S) for s in (regi, uj))
++    if uj.count('[…]') <= regi.count('[…]') or \
++            re.findall(r'\w+', regi.replace('[…]', ' ')) != re.findall(r'\w+', uj.replace('[…]', ' ')):
++        return False
++    elert = {0}                         # a `regi` hány egysége fogyott el az `uj` eddigi egységei alatt
++    for j, x in enumerate(b):
++        uj_lehet = x == '[…]' or x.isspace() and '[…]' in b[max(j - 1, 0):j] + b[j + 1:j + 2]
++        elert = {i for i in elert if uj_lehet} | {i + 1 for i in elert if i < len(a) and a[i] == x}
++    return len(a) in elert
++
++
++def _idegen_szavak(szoveg):
++    """Az arab, szír és etióp szavak mellékjel nélkül."""
++    s = ''.join(c for c in unicodedata.normalize('NFKD', szoveg) if unicodedata.category(c)[0] not in 'MC')
++    return [w for w in re.findall(r'[^\W\d_]+', s) if _KIESES_IRAS_RX.match(w)]
++
++
++def kieses_hely_baj(sor, idezet, szoveg, p):
++    """A listás sor helyfüggő próbája: az idézet legalább annyi, a cellából azon a helyen hiányzó szót mutat, ahány jel
++    bekerül. A hely a `regi` két szomszédos (nem arab, szír, etióp) szava közti rész. `szoveg`: a cella a csere előtt,
++    `p`: a `regi` helye benne."""
++    q = p + len(sor['regi'])
++    szavak = [m for m in _KIESES_SZO_RX.finditer(szoveg) if not _idegen_szavak(m[0])]
++    a = max((m.end() for m in szavak if m.end() <= p), default=0)
++    b = min((m.start() for m in szavak if m.start() >= q), default=len(szoveg))
++    van = set(_idegen_szavak(szoveg[a:b]))
++    hiany = [w for w in _idegen_szavak(idezet) if w not in van]
++    kell = sor['uj'].count('[…]') - sor['regi'].count('[…]')
++    if len(hiany) < kell:
++        return 'kieses_jel: az idézet %d hiányzó arab/szír/etióp szót mutat, a csere %d jelet ír be' % (len(hiany), kell)
++    return None
++
++
+ def tanu_itelet(sor, jegyzek, gyoker):
+     """(elfogadva, ok-szöveg). Az ok-szöveg első szava az okkód (`OKKODOK`), elfogadásnál 'rendben'."""
+     if (sor['tabla'], sor['mezo']) == (LSJ_TABLA, LSJ_MEZO):
+@@ -908,6 +982,15 @@ def tanu_itelet(sor, jegyzek, gyoker):
+     for nev, hely, itelet, _q in tetelek:
+         if itelet == 'cafol':
+             return False, 'ellentmondo: %s %s cáfol' % (nev, hely)
++    listas = kieses_tetel(sor, jegyzek)
++    if listas:                          # egy tanú elég, de a csere tartalmát és az idézetet a gép méri
++        if not csak_jelet_szur(sor['regi'], sor['uj']):
++            return False, 'kieses_jel: a csere nem csak „[…]” jelet ír be'
++        if not _idegen_szavak(listas[3]):
++            return False, 'kieses_jel: az idézet nem mutat arab, szír vagy etióp szót'
++        if not jegyzek.idezet_megvan(listas[0], listas[1], listas[3]):
++            return False, 'idezet_nincs_meg: %s %s' % (listas[0], listas[1])
++        return True, 'rendben'
+     sajat = tabla_csalad(sor['tabla'], sor['kulcs'])
+     szamit, magaban = [], False
+     for nev, hely, itelet, idezet in tetelek:
+@@ -2042,7 +2125,9 @@ def cserek_alkalmazasa(allapot, cserek, lanc, kezdo, jegyzek=None, kapu=True, ne
+                 continue
+             # átemelt sor idáig csak a `thayer` lánc első felvételekor jut: a régi alakot a vak ítélet és a lenyomat fedi
+             atemelt = r['tanuk'].startswith(ATEMELT.JEL)
+-            baj = None if atemelt else proba_bont(r, jegyzek)[0]
++            # a listás kiesésjelnél semmi nem tűnik el (a kapu méri), ezért a régi alak próbájának nincs tárgya
++            listas = kieses_tetel(r, jegyzek)
++            baj = None if atemelt or listas else proba_bont(r, jegyzek)[0]
+             if baj:
+                 elutasitott.append((r, baj))
+                 continue
+@@ -2069,11 +2154,16 @@ def cserek_alkalmazasa(allapot, cserek, lanc, kezdo, jegyzek=None, kapu=True, ne
+                 elutasitott.append((r, 'alaki_nem_szabaly: a csere nem a(z) %s szabály eredménye; tartalmi cseréhez két tanú '
+                                        'kell' % szabaly))
+                 continue
++            listas = kieses_tetel(r, jegyzek) if kapu else None
++            baj = listas and kieses_hely_baj(r, listas[3], szoveg, pozik[k - 1])
++            if baj:
++                elutasitott.append((r, baj))
++                continue
+             if kapu and atemelt:
+                 baj = atemelt_szel(lanc, r['tanuk'], szoveg, pozik[k - 1], r['regi'], r['uj'])
+                 baj = baj and 'atemelt_szel: %s' % baj
+             else:
+-                baj = regi_proba_baj(r, jegyzek, szoveg, pozik[k - 1]) if kapu else None
++                baj = regi_proba_baj(r, jegyzek, szoveg, pozik[k - 1]) if kapu and not listas else None
+             if baj:
+                 elutasitott.append((r, baj))
+                 continue
+diff --git a/eszkozok/beolvaszto/teszt_beolvaszto.py b/eszkozok/beolvaszto/teszt_beolvaszto.py
+index 060dc4c08..05c80ef80 100644
+--- a/eszkozok/beolvaszto/teszt_beolvaszto.py
++++ b/eszkozok/beolvaszto/teszt_beolvaszto.py
+@@ -5059,6 +5059,71 @@ def test_ze9_jahve_tanu_kiosztott_donteszammal():
+     assert 'DT445' in tanu and 'DT-F' not in tanu, tanu
+ 
+ 
++def test_x_kiesesjel_egytanu():
++    """DT-F241kibdca: a zárt listás sor egy Sefaria-tanúval megy be, ha csak jelet ír be és a szó a helyén hiányzik."""
++    arab, szir = '\u0635\u064e\u063a\u064e\u0627', '\u072b\u0712\u0710'
++    k = kulcs('H0001', 'sz1', 'BDB')
++    h = B.cella_hash('bdb magyar')
++    with ideiglenes_repo() as g:
++        _ir(g, 'sefaria/b.json', ['[{"parent_lexicon": "BDB Dictionary", "headword": "x", "content": {"senses": '
++                                  '[{"definition": "bdb %s magyar"}]}}]' % arab])
++        env = {'PARDES_TANU_BDB': os.path.join(g, 'sefaria')}
++        idezet = 'bdb %s magyar' % arab
++
++        def sor(uj='bdb […] magyar', q=idezet, hash_=h):
++            return cs('bdb magyar', uj, k=k, tanuk='SEFARIA_BDB::b.json::igazol::' + q, cella_hash=hash_,
++                      proveniencia='scope=teszt | forras=teszt | elofordulas=1/1 | cella_sha1=%s | ts=2026-12-24' % hash_,
++                      regi_proba='-')
++
++        def fut(r):
++            ut = csere_fajl(g, [r], oszlopok=B.CSERE_OSZLOPOK + ('regi_proba', 'cella_hash'))
++            return cli(g, 'beolvaszt', ut, '--lanc', 'kieses', '--ir', env=env)
++
++        def lista(*sorok):
++            ut = _ir(g, B.KIESES_LISTA_UT, [_sor(*B.KIESES_OSZLOPOK)] + [_sor(*x) for x in sorok])
++            B.KIESES_LISTA_SHA1 = hashlib.sha1(B.fajl_bajtok(ut)).hexdigest()
++
++        eredeti = B.KIESES_LISTA_SHA1
++        jo = (B.FORDITASOK, k, '1/1', h, 'b.json')
++        try:
++            elotte = pillanat(g)
++            kod, ki = fut(sor())                                    # nincs lista: ma sem megy át
++            var(kod, ki, 1)
++            assert 'egytanus=1' in ki and pillanat(g) == elotte, ki
++            lista((B.FORDITASOK, k, '1/1', h, 'mas.json'))         # a listán más tanúfájl áll
++            elotte = pillanat(g)
++            kod, ki = fut(sor())
++            var(kod, ki, 1)
++            assert 'egytanus=1' in ki and pillanat(g) == elotte, ki
++            lista(jo)
++            elotte = pillanat(g)
++            for vart, r in (('kieses_jel', sor('bdb […], magyar')),                    # írásjelet is beszúr
++                            ('kieses_jel', sor('bdb […] magyarul')),                   # szót változtat
++                            ('kieses_jel', sor('bdbmagyar […]')),                      # szóközt vesz el
++                            ('kieses_jel', sor(q='bdb magyar')),                       # az idézetben nincs idegen szó
++                            ('kieses_jel', sor('bdb […] […] magyar')),                 # több jel, mint hiányzó szó
++                            ('idezet_nincs_meg', sor(q='bdb %s magyar' % szir)),       # rossz idézet
++                            ('elavult', sor(hash_=B.cella_hash('mas szoveg')))):
++                kod, ki = fut(r)
++                var(kod, ki, 1)
++                assert vart + '=1' in ki and pillanat(g) == elotte, '%s helyett: %s' % (vart, ki)
++            _ir(g, B.KIESES_LISTA_UT, [_sor(*B.KIESES_OSZLOPOK), _sor(*jo), _sor(*jo)])   # átírt lista
++            kod, ki = fut(sor())
++            var(kod, ki, 2)
++            lista(jo)
++            kod, ki = fut(sor())
++            var(kod, ki)
++            assert cella(g, B.FORDITASOK, k, 'forditas_hu') == 'bdb […] magyar', ki
++            kod, ki = cli(g, 'utomeres', naplo_ut(g, 'kieses'), env=env)
++            var(kod, ki)
++        finally:
++            B.KIESES_LISTA_SHA1 = eredeti
++    # a helyfüggő próba: a szó a `regi` helyén (a két szomszéd szó között) hiányozzon; máshol állhat
++    r = {'regi': ' , ', 'uj': ' […], '}
++    assert B.kieses_hely_baj(r, arab, 'x ' + arab + ' , y', len('x ' + arab))
++    assert not B.kieses_hely_baj(r, arab, arab + ' x , y', len(arab + ' x'))
++
++
+ def main(argv=None):
+     argv = sys.argv[1:] if argv is None else argv
+     if argv[:1] == ['--terv']:

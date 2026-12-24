@@ -1,0 +1,146 @@
+# proveniencia: scope=kieses_igazolt.tsv nem írt sorai | forras=kieses_csere.py | alap=c2d0a6feb221058caf0ecf74d8356b7c254d26c7 | ts=2026-12-24
+nyelv	iras	strong	tabla	kulcs	elofordulas	regi	hianyzo_szo	allapot	ok
+angol	arab	H1830	adat/bdb_szakaszok.tsv	strong=H1830|sorszam=2	1	 ;	دَمَعَ دَمِعَ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	arab	H1975	adat/bdb_szakaszok.tsv	strong=H1975|sorszam=2	2	 ,	اَلْ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	arab	H4448	adat/bdb_szakaszok.tsv	strong=H4448|sorszam=2	1	()	ملو مَلَا	nyitva	a jel helye nem egyértelmű
+angol	arab	H5710	adat/bdb_szakaszok.tsv	strong=H5710|sorszam=2	1	()	عدو عَدَا	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	arab	H5782	adat/bdb_szakaszok.tsv	strong=H5782|sorszam=2	1	 ,	غير غَارَ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	arab	H5782	adat/bdb_szakaszok.tsv	strong=H5782|sorszam=2	1	, ,	غير غَارَ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	arab	H5782	adat/bdb_szakaszok.tsv	strong=H5782|sorszam=2	2	 ,	غير غَارَ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	arab	H6186	adat/bdb_szakaszok.tsv	strong=H6186|sorszam=2	1	 ,	مَعْرَكٌ مَعْرَكَةٌ	nyitva	a jel helye nem egyértelmű
+angol	arab	H6186	adat/bdb_szakaszok.tsv	strong=H6186|sorszam=2	1	, ,	مَعْرَكٌ مَعْرَكَةٌ	nyitva	a jel helye nem egyértelmű
+angol	arab	H6393	adat/bdb_szakaszok.tsv	strong=H6393|sorszam=2	1	 ,	فوُلَاذٌ فالَوُذ	nyitva	a jel helye nem egyértelmű
+angol	arab	H7264	adat/bdb_szakaszok.tsv	strong=H7264|sorszam=2	1	 ,	رجز	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	arab	H7462	adat/bdb_szakaszok.tsv	strong=H7462|sorszam=20	1	 ,	أُرْعُوَّةٌ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	arab	H7493	adat/bdb_szakaszok.tsv	strong=H7493|sorszam=2	1	 ,	رَعِشَ رَعَشَ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	arab	H7493	adat/bdb_szakaszok.tsv	strong=H7493|sorszam=2	1	, ,	رَعِشَ رَعَشَ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	arab	H7493	adat/bdb_szakaszok.tsv	strong=H7493|sorszam=2	2	 ,	رَعِشَ رَعَشَ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	etiop	H0116	adat/bdb_szakaszok.tsv	strong=H0116|sorszam=2	1	 :	ይእዜ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	etiop	H5564	adat/bdb_szakaszok.tsv	strong=H5564|sorszam=2	1	()	ሰመከ አስመከ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H0116	adat/bdb_szakaszok.tsv	strong=H0116|sorszam=2	1	 ,	ܗܳܝܕܶܝܢ	nyitva	a jel helye nem egyértelmű
+angol	szir	H0269	adat/bdb_szakaszok.tsv	strong=H0269|sorszam=2	1	 ,	ܚܳܬܳܐ	nyitva	a jel helye nem egyértelmű
+angol	szir	H0354	adat/bdb_szakaszok.tsv	strong=H0354|sorszam=2	1	 ,	ܐܰܝܠܴܐ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H0354	adat/bdb_szakaszok.tsv	strong=H0354|sorszam=2	1	, ,	ܐܰܝܠܴܐ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H0383	adat/bdb_szakaszok.tsv	strong=H0383|sorszam=3	1	 ,	ܠܰܝܬ	nyitva	a jel helye nem egyértelmű
+angol	szir	H1129	adat/bdb_szakaszok.tsv	strong=H1129|sorszam=2	1	 ,	ܒܢܳܐ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H1129	adat/bdb_szakaszok.tsv	strong=H1129|sorszam=2	1	, ,	ܒܢܳܐ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H1777	adat/bdb_szakaszok.tsv	strong=H1777|sorszam=3	1	 ,	ܕܰܝܳܢܳܐ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H1777	adat/bdb_szakaszok.tsv	strong=H1777|sorszam=3	1	, ,	ܕܰܝܳܢܳܐ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H1964	adat/bdb_szakaszok.tsv	strong=H1964|sorszam=2	1	 ,	ܗܰܝܟܰܠ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H1964	adat/bdb_szakaszok.tsv	strong=H1964|sorszam=2	1	,,	ܗܰܝܟܰܠ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H1994	adat/bdb_szakaszok.tsv	strong=H1994|sorszam=3	1	 ,	ܐܶܢܽܘܢ ܗܶܢܽܘܢ	nyitva	a jel helye nem egyértelmű
+angol	szir	H1994	adat/bdb_szakaszok.tsv	strong=H1994|sorszam=3	1	, ,	ܐܶܢܽܘܢ ܗܶܢܽܘܢ	nyitva	a jel helye nem egyértelmű
+angol	szir	H1994	adat/bdb_szakaszok.tsv	strong=H1994|sorszam=3	2	 ,	ܐܶܢܽܘܢ ܗܶܢܽܘܢ	nyitva	a jel helye nem egyértelmű
+angol	szir	H2015	adat/bdb_szakaszok.tsv	strong=H2015|sorszam=2	1	 ,	ܗܦܰܟ	nyitva	a hely nem azonosítható a Sefariában
+angol	szir	H2015	adat/bdb_szakaszok.tsv	strong=H2015|sorszam=2	1	, ,	ܗܦܰܟ	nyitva	a hely nem azonosítható a Sefariában
+angol	szir	H2118	adat/bdb_szakaszok.tsv	strong=H2118|sorszam=2	1	 ,	ܙܳܚ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H2118	adat/bdb_szakaszok.tsv	strong=H2118|sorszam=2	1	, ,	ܙܳܚ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H3045	adat/bdb_szakaszok.tsv	strong=H3045|sorszam=2	1	 ;	ܝܺܕܰܥ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H3205	adat/bdb_szakaszok.tsv	strong=H3205|sorszam=2	1	,,	ܝܺܠܶܕ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H3423	adat/bdb_szakaszok.tsv	strong=H3423|sorszam=2	1	 ,	ܝܺܪܶܬ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H3423	adat/bdb_szakaszok.tsv	strong=H3423|sorszam=2	1	, ,	ܝܺܪܶܬ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H3599	adat/bdb_szakaszok.tsv	strong=H3599|sorszam=2	1	 ,	ܟܻܝܣܳܐ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H3599	adat/bdb_szakaszok.tsv	strong=H3599|sorszam=2	1	, ,	ܟܻܝܣܳܐ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H3611	adat/bdb_szakaszok.tsv	strong=H3611|sorszam=2	1	 ,	ܟܰܠܒܳܐ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H3611	adat/bdb_szakaszok.tsv	strong=H3611|sorszam=2	1	, ,	ܟܰܠܒܳܐ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H4252	adat/bdb_szakaszok.tsv	strong=H4252|sorszam=2	1	 ,	ܚܠܳܦܳܐ ܚܠܘܽܦܬܳܐ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H4252	adat/bdb_szakaszok.tsv	strong=H4252|sorszam=2	1	, ,	ܚܠܳܦܳܐ ܚܠܘܽܦܬܳܐ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H4252	adat/bdb_szakaszok.tsv	strong=H4252|sorszam=2	2	 ,	ܚܠܳܦܳܐ ܚܠܘܽܦܬܳܐ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H5473	adat/bdb_szakaszok.tsv	strong=H5473|sorszam=2	1	 ,	ܣܘܓ ܣܳܓ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H5473	adat/bdb_szakaszok.tsv	strong=H5473|sorszam=2	1	, ,	ܣܘܓ ܣܳܓ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H5473	adat/bdb_szakaszok.tsv	strong=H5473|sorszam=2	2	 ,	ܣܘܓ ܣܳܓ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H6680	adat/bdb_szakaszok.tsv	strong=H6680|sorszam=2	1	 ,	ܨܘܳܝܳܐ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H6680	adat/bdb_szakaszok.tsv	strong=H6680|sorszam=2	1	, ,	ܨܘܳܝܳܐ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H7528	adat/bdb_szakaszok.tsv	strong=H7528|sorszam=2	1	 ,	ܪܨܰܦ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H7528	adat/bdb_szakaszok.tsv	strong=H7528|sorszam=2	1	, ,	ܪܨܰܦ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H7651	adat/bdb_szakaszok.tsv	strong=H7651|sorszam=3	1	 ,	ܫܒܰܥ ܫܰܒܥܳܐ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H7651	adat/bdb_szakaszok.tsv	strong=H7651|sorszam=3	1	,,	ܫܒܰܥ ܫܰܒܥܳܐ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H7893	adat/bdb_szakaszok.tsv	strong=H7893|sorszam=2	1	 ,	ܫܺܝܫܳܐ	nyitva	a jel helye nem egyértelmű
+angol	szir	H7947	adat/bdb_szakaszok.tsv	strong=H7947|sorszam=2	1	 ,	ܫܰܠܒܳܐ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H7947	adat/bdb_szakaszok.tsv	strong=H7947|sorszam=2	1	, ,	ܫܰܠܒܳܐ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H8175	adat/bdb_szakaszok.tsv	strong=H8175|sorszam=9	1	 ,	ܣܥܰܪ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H8175	adat/bdb_szakaszok.tsv	strong=H8175|sorszam=9	1	, ,	ܣܥܰܪ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
+angol	szir	H8295	adat/bdb_szakaszok.tsv	strong=H8295|sorszam=2	1	 ,	ܣܪܰܛ ܣܪܶܛ	nyitva	a jel helye nem egyértelmű
+angol	szir	H8295	adat/bdb_szakaszok.tsv	strong=H8295|sorszam=2	1	, ,	ܣܪܰܛ ܣܪܶܛ	nyitva	a jel helye nem egyértelmű
+angol	szir	H8672	adat/bdb_szakaszok.tsv	strong=H8672|sorszam=3	1	 ,	ܬܫܰܥ	nyitva	a jel helye nem egyértelmű
+magyar	arab	H0605	adat/forditasok.tsv	szotar=BDB|strong=H0605|entry_id=H605|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	سَيْف أَنِيث	nyitva	nincs azonos írásjelsorú és szomszédú angol pár
+magyar	arab	H1830	adat/forditasok.tsv	szotar=BDB|strong=H1830|entry_id=H1830|jelentes_szam=sz2|mezo=forditas_hu	1	 ;	دَمَعَ دَمِعَ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	arab	H1975	adat/forditasok.tsv	szotar=BDB|strong=H1975|entry_id=H1975|jelentes_szam=sz2|mezo=forditas_hu	2	 ,	اَلْ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	arab	H1992	adat/forditasok.tsv	szotar=BDB|strong=H1992|entry_id=H1992|jelentes_szam=teljes|mezo=forditas_hu	1	 ,	هُنَّ هُمْ	nyitva	nincs azonos írásjelsorú és szomszédú angol pár
+magyar	arab	H3266	adat/forditasok.tsv	szotar=BDB|strong=H3266|entry_id=H3266|jelentes_szam=sz2|mezo=forditas_hu	1	 ;	ع	nyitva	nincs azonos írásjelsorú és szomszédú angol pár
+magyar	arab	H4448	adat/forditasok.tsv	szotar=BDB|strong=H4448|entry_id=H4448|jelentes_szam=sz2|mezo=forditas_hu	1	()	ملو مَلَا	nyitva	az angol pár nyitva: a jel helye nem egyértelmű
+magyar	arab	H5739	adat/forditasok.tsv	szotar=BDB|strong=H5739|entry_id=H5739|jelentes_szam=sz2|mezo=forditas_hu	1	()	غدر	nyitva	nincs azonos írásjelsorú és szomszédú angol pár
+magyar	arab	H5774	adat/forditasok.tsv	szotar=BDB|strong=H5774|entry_id=H5774|jelentes_szam=sz2|mezo=forditas_hu	2	 ,	عيف عَافَ	nyitva	nincs azonos írásjelsorú és szomszédú angol pár
+magyar	arab	H6808	adat/forditasok.tsv	szotar=BDB|strong=H6808|entry_id=H6808|jelentes_szam=sz2|mezo=forditas_hu	1	 )	صَغَا و ى	nyitva	nyitva az átadó szerint
+magyar	arab	H6808	adat/forditasok.tsv	szotar=BDB|strong=H6808|entry_id=H6808|jelentes_szam=sz2|mezo=forditas_hu	1	(, )	صَغَا و ى	nyitva	nyitva az átadó szerint
+magyar	arab	H6808	adat/forditasok.tsv	szotar=BDB|strong=H6808|entry_id=H6808|jelentes_szam=sz2|mezo=forditas_hu	2	 )	صَغَا و ى	nyitva	nyitva az átadó szerint
+magyar	arab	H7264	adat/forditasok.tsv	szotar=BDB|strong=H7264|entry_id=H7264|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	رجز	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	arab	H7462	adat/forditasok.tsv	szotar=BDB|strong=H7462|entry_id=H7462|jelentes_szam=teljes|mezo=forditas_hu	2	 ,	أُرْعُوَّةٌ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	arab	H7493	adat/forditasok.tsv	szotar=BDB|strong=H7493|entry_id=H7493|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	رَعِشَ رَعَشَ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	arab	H7493	adat/forditasok.tsv	szotar=BDB|strong=H7493|entry_id=H7493|jelentes_szam=sz2|mezo=forditas_hu	1	, ,	رَعِشَ رَعَشَ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	arab	H7493	adat/forditasok.tsv	szotar=BDB|strong=H7493|entry_id=H7493|jelentes_szam=sz2|mezo=forditas_hu	2	 ,	رَعِشَ رَعَشَ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	arab	H8297	adat/forditasok.tsv	szotar=BDB|strong=H8297|entry_id=H8297|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	شراة	nyitva	nincs azonos írásjelsorú és szomszédú angol pár
+magyar	etiop	H0116	adat/forditasok.tsv	szotar=BDB|strong=H0116|entry_id=H116|jelentes_szam=teljes|mezo=forditas_hu	1	 :	ይእዜ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H0116	adat/forditasok.tsv	szotar=BDB|strong=H0116|entry_id=H116|jelentes_szam=teljes|mezo=forditas_hu	1	 ,	ܗܳܝܕܶܝܢ	nyitva	az angol pár nyitva: a jel helye nem egyértelmű
+magyar	szir	H0269	adat/forditasok.tsv	szotar=BDB|strong=H0269|entry_id=H269|jelentes_szam=teljes|mezo=forditas_hu	1	 ,	ܚܳܬܳܐ	nyitva	az angol pár nyitva: a jel helye nem egyértelmű
+magyar	szir	H0354	adat/forditasok.tsv	szotar=BDB|strong=H0354|entry_id=H354|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	ܐܰܝܠܴܐ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H0354	adat/forditasok.tsv	szotar=BDB|strong=H0354|entry_id=H354|jelentes_szam=sz2|mezo=forditas_hu	1	, ,	ܐܰܝܠܴܐ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H0383	adat/forditasok.tsv	szotar=BDB|strong=H0383|entry_id=H383|jelentes_szam=sz3|mezo=forditas_hu	1	 ,	ܠܰܝܬ	nyitva	az angol pár nyitva: a jel helye nem egyértelmű
+magyar	szir	H0996	adat/forditasok.tsv	szotar=BDB|strong=H0996|entry_id=H996|jelentes_szam=teljes|mezo=forditas_hu	1	 )	ܒܰܝܢܰܝ ܒܰܝܢܳܬ በበይናት	nyitva	a tiltólista a jel beírása után a cellát tiltottnak méri
+magyar	szir	H0996	adat/forditasok.tsv	szotar=BDB|strong=H0996|entry_id=H996|jelentes_szam=teljes|mezo=forditas_hu	1	 ,	ܒܰܝܢܰܝ ܒܰܝܢܳܬ በበይናት	nyitva	a tiltólista a jel beírása után a cellát tiltottnak méri
+magyar	szir	H0996	adat/forditasok.tsv	szotar=BDB|strong=H0996|entry_id=H996|jelentes_szam=teljes|mezo=forditas_hu	1	, ,	ܒܰܝܢܰܝ ܒܰܝܢܳܬ በበይናት	nyitva	a tiltólista a jel beírása után a cellát tiltottnak méri
+magyar	szir	H0996	adat/forditasok.tsv	szotar=BDB|strong=H0996|entry_id=H996|jelentes_szam=teljes|mezo=forditas_hu	1	; )	ܒܰܝܢܰܝ ܒܰܝܢܳܬ በበይናት	nyitva	a tiltólista a jel beírása után a cellát tiltottnak méri
+magyar	szir	H1058	adat/forditasok.tsv	szotar=BDB|strong=H1058|entry_id=H1058|jelentes_szam=teljes|mezo=forditas_hu	1	 ,	ܒܟܳܐ	nyitva	nincs azonos írásjelsorú és szomszédú angol pár
+magyar	szir	H1058	adat/forditasok.tsv	szotar=BDB|strong=H1058|entry_id=H1058|jelentes_szam=teljes|mezo=forditas_hu	1	, ,	ܒܟܳܐ	nyitva	nincs azonos írásjelsorú és szomszédú angol pár
+magyar	szir	H1129	adat/forditasok.tsv	szotar=BDB|strong=H1129|entry_id=H1129|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	ܒܢܳܐ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H1129	adat/forditasok.tsv	szotar=BDB|strong=H1129|entry_id=H1129|jelentes_szam=sz2|mezo=forditas_hu	1	, ,	ܒܢܳܐ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H1129	adat/forditasok.tsv	szotar=BDB|strong=H1129|entry_id=H1129|jelentes_szam=teljes|mezo=forditas_hu	1	, ,	ܒܢܳܐ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H1129	adat/forditasok.tsv	szotar=BDB|strong=H1129|entry_id=H1129|jelentes_szam=teljes|mezo=forditas_hu	2	 ,	ܒܢܳܐ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H1777	adat/forditasok.tsv	szotar=BDB|strong=H1777|entry_id=H1777|jelentes_szam=sz3|mezo=forditas_hu	1	 ,	ܕܰܝܳܢܳܐ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H1777	adat/forditasok.tsv	szotar=BDB|strong=H1777|entry_id=H1777|jelentes_szam=sz3|mezo=forditas_hu	1	, ,	ܕܰܝܳܢܳܐ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H1964	adat/forditasok.tsv	szotar=BDB|strong=H1964|entry_id=H1964|jelentes_szam=teljes|mezo=forditas_hu	1	 ,	ܗܰܝܟܰܠ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H1964	adat/forditasok.tsv	szotar=BDB|strong=H1964|entry_id=H1964|jelentes_szam=teljes|mezo=forditas_hu	1	,,	ܗܰܝܟܰܠ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H1994	adat/forditasok.tsv	szotar=BDB|strong=H1994|entry_id=H1994|jelentes_szam=sz3|mezo=forditas_hu	1	 ,	ܐܶܢܽܘܢ ܗܶܢܽܘܢ	nyitva	az angol pár nyitva: a jel helye nem egyértelmű
+magyar	szir	H1994	adat/forditasok.tsv	szotar=BDB|strong=H1994|entry_id=H1994|jelentes_szam=sz3|mezo=forditas_hu	1	, ,	ܐܶܢܽܘܢ ܗܶܢܽܘܢ	nyitva	az angol pár nyitva: a jel helye nem egyértelmű
+magyar	szir	H1994	adat/forditasok.tsv	szotar=BDB|strong=H1994|entry_id=H1994|jelentes_szam=sz3|mezo=forditas_hu	2	 ,	ܐܶܢܽܘܢ ܗܶܢܽܘܢ	nyitva	az angol pár nyitva: a jel helye nem egyértelmű
+magyar	szir	H2015	adat/forditasok.tsv	szotar=BDB|strong=H2015|entry_id=H2015|jelentes_szam=teljes|mezo=forditas_hu	1	 ,	ܗܦܰܟ	nyitva	nincs azonos írásjelsorú és szomszédú angol pár
+magyar	szir	H2015	adat/forditasok.tsv	szotar=BDB|strong=H2015|entry_id=H2015|jelentes_szam=teljes|mezo=forditas_hu	1	, ,	ܗܦܰܟ	nyitva	nincs azonos írásjelsorú és szomszédú angol pár
+magyar	szir	H2118	adat/forditasok.tsv	szotar=BDB|strong=H2118|entry_id=H2118|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	ܙܳܚ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H2118	adat/forditasok.tsv	szotar=BDB|strong=H2118|entry_id=H2118|jelentes_szam=sz2|mezo=forditas_hu	1	, ,	ܙܳܚ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H3123	adat/forditasok.tsv	szotar=BDB|strong=H3123|entry_id=H3123|jelentes_szam=sz2|mezo=forditas_hu	1	 )	ܝܰܘܢܳܐ	nyitva	nincs azonos írásjelsorú és szomszédú angol pár
+magyar	szir	H3123	adat/forditasok.tsv	szotar=BDB|strong=H3123|entry_id=H3123|jelentes_szam=sz2|mezo=forditas_hu	1	, )	ܝܰܘܢܳܐ	nyitva	nincs azonos írásjelsorú és szomszédú angol pár
+magyar	szir	H3205	adat/forditasok.tsv	szotar=BDB|strong=H3205|entry_id=H3205|jelentes_szam=teljes|mezo=forditas_hu	1	,,	ܝܺܠܶܕ	nyitva	nincs azonos írásjelsorú és szomszédú angol pár
+magyar	szir	H3423	adat/forditasok.tsv	szotar=BDB|strong=H3423|entry_id=H3423|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	ܝܺܪܶܬ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H3423	adat/forditasok.tsv	szotar=BDB|strong=H3423|entry_id=H3423|jelentes_szam=sz2|mezo=forditas_hu	1	, ,	ܝܺܪܶܬ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H3532	adat/forditasok.tsv	szotar=BDB|strong=H3532|entry_id=H3532|jelentes_szam=teljes|mezo=forditas_hu	1	 ,	ܫ	nyitva	nincs azonos írásjelsorú és szomszédú angol pár
+magyar	szir	H3599	adat/forditasok.tsv	szotar=BDB|strong=H3599|entry_id=H3599|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	ܟܻܝܣܳܐ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H3599	adat/forditasok.tsv	szotar=BDB|strong=H3599|entry_id=H3599|jelentes_szam=sz2|mezo=forditas_hu	1	, ,	ܟܻܝܣܳܐ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H3611	adat/forditasok.tsv	szotar=BDB|strong=H3611|entry_id=H3611|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	ܟܰܠܒܳܐ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H3611	adat/forditasok.tsv	szotar=BDB|strong=H3611|entry_id=H3611|jelentes_szam=sz2|mezo=forditas_hu	1	, ,	ܟܰܠܒܳܐ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H3644	adat/forditasok.tsv	szotar=BDB|strong=H3644|entry_id=H3644|jelentes_szam=sz3|mezo=forditas_hu	1	 )	ܐܰܝܟ݂ ܡܳܐ	nyitva	nincs azonos írásjelsorú és szomszédú angol pár
+magyar	szir	H3849	adat/forditasok.tsv	szotar=BDB|strong=H3849|entry_id=H3849|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	ܠܰܓܳܐ ܠܰܓܬܳܐ	nyitva	nincs azonos írásjelsorú és szomszédú angol pár
+magyar	szir	H4252	adat/forditasok.tsv	szotar=BDB|strong=H4252|entry_id=H4252|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	ܚܠܳܦܳܐ ܚܠܘܽܦܬܳܐ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H4252	adat/forditasok.tsv	szotar=BDB|strong=H4252|entry_id=H4252|jelentes_szam=sz2|mezo=forditas_hu	1	, ,	ܚܠܳܦܳܐ ܚܠܘܽܦܬܳܐ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H4252	adat/forditasok.tsv	szotar=BDB|strong=H4252|entry_id=H4252|jelentes_szam=sz2|mezo=forditas_hu	2	 ,	ܚܠܳܦܳܐ ܚܠܘܽܦܬܳܐ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H4479	adat/forditasok.tsv	szotar=BDB|strong=H4479|entry_id=H4479|jelentes_szam=sz4|mezo=forditas_hu	1	 ,	ܡܰܢ ܗܽܘ	nyitva	a hely az angol és a magyar cellában nem ugyanannyiszor áll (1/2)
+magyar	szir	H5473	adat/forditasok.tsv	szotar=BDB|strong=H5473|entry_id=H5473|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	ܣܘܓ ܣܳܓ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H5473	adat/forditasok.tsv	szotar=BDB|strong=H5473|entry_id=H5473|jelentes_szam=sz2|mezo=forditas_hu	1	, ,	ܣܘܓ ܣܳܓ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H5473	adat/forditasok.tsv	szotar=BDB|strong=H5473|entry_id=H5473|jelentes_szam=sz2|mezo=forditas_hu	2	 ,	ܣܘܓ ܣܳܓ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H6680	adat/forditasok.tsv	szotar=BDB|strong=H6680|entry_id=H6680|jelentes_szam=teljes|mezo=forditas_hu	1	 ,	ܨܘܳܝܳܐ	nyitva	nincs azonos írásjelsorú és szomszédú angol pár
+magyar	szir	H6680	adat/forditasok.tsv	szotar=BDB|strong=H6680|entry_id=H6680|jelentes_szam=teljes|mezo=forditas_hu	1	, ,	ܨܘܳܝܳܐ	nyitva	nincs azonos írásjelsorú és szomszédú angol pár
+magyar	szir	H6696	adat/forditasok.tsv	szotar=BDB|strong=H6696|entry_id=H6696|jelentes_szam=sz9|mezo=forditas_hu	1	 ,	ܨܘܪ ܨܳܪ ܨܽܘܪܬܳܐ	nyitva	a tiltólista a jel beírása után a cellát tiltottnak méri
+magyar	szir	H6696	adat/forditasok.tsv	szotar=BDB|strong=H6696|entry_id=H6696|jelentes_szam=sz9|mezo=forditas_hu	1	, ,	ܨܘܪ ܨܳܪ ܨܽܘܪܬܳܐ	nyitva	a tiltólista a jel beírása után a cellát tiltottnak méri
+magyar	szir	H7528	adat/forditasok.tsv	szotar=BDB|strong=H7528|entry_id=H7528|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	ܪܨܰܦ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H7528	adat/forditasok.tsv	szotar=BDB|strong=H7528|entry_id=H7528|jelentes_szam=sz2|mezo=forditas_hu	1	, ,	ܪܨܰܦ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H7651	adat/forditasok.tsv	szotar=BDB|strong=H7651|entry_id=H7651|jelentes_szam=sz3|mezo=forditas_hu	1	 ,	ܫܒܰܥ ܫܰܒܥܳܐ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H7651	adat/forditasok.tsv	szotar=BDB|strong=H7651|entry_id=H7651|jelentes_szam=sz3|mezo=forditas_hu	1	,,	ܫܒܰܥ ܫܰܒܥܳܐ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H7651	adat/forditasok.tsv	szotar=BDB|strong=H7651|entry_id=H7651|jelentes_szam=teljes|mezo=forditas_hu	1	,,	ܫܒܰܥ ܫܰܒܥܳܐ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H7651	adat/forditasok.tsv	szotar=BDB|strong=H7651|entry_id=H7651|jelentes_szam=teljes|mezo=forditas_hu	3	 ,	ܫܒܰܥ ܫܰܒܥܳܐ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H7893	adat/forditasok.tsv	szotar=BDB|strong=H7893|entry_id=H7893|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	ܫܺܝܫܳܐ	nyitva	az angol pár nyitva: a jel helye nem egyértelmű
+magyar	szir	H7947	adat/forditasok.tsv	szotar=BDB|strong=H7947|entry_id=H7947|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	ܫܰܠܒܳܐ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H7947	adat/forditasok.tsv	szotar=BDB|strong=H7947|entry_id=H7947|jelentes_szam=sz2|mezo=forditas_hu	1	, ,	ܫܰܠܒܳܐ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H8175	adat/forditasok.tsv	szotar=BDB|strong=H8175|entry_id=H8175|jelentes_szam=sz9|mezo=forditas_hu	1	 ,	ܣܥܰܪ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H8175	adat/forditasok.tsv	szotar=BDB|strong=H8175|entry_id=H8175|jelentes_szam=sz9|mezo=forditas_hu	1	, ,	ܣܥܰܪ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
+magyar	szir	H8295	adat/forditasok.tsv	szotar=BDB|strong=H8295|entry_id=H8295|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	ܣܪܰܛ ܣܪܶܛ	nyitva	az angol pár nyitva: a jel helye nem egyértelmű
+magyar	szir	H8295	adat/forditasok.tsv	szotar=BDB|strong=H8295|entry_id=H8295|jelentes_szam=sz2|mezo=forditas_hu	1	, ,	ܣܪܰܛ ܣܪܶܛ	nyitva	az angol pár nyitva: a jel helye nem egyértelmű
+magyar	szir	H8672	adat/forditasok.tsv	szotar=BDB|strong=H8672|entry_id=H8672|jelentes_szam=sz3|mezo=forditas_hu	1	 ,	ܬܫܰܥ	nyitva	az angol pár nyitva: a jel helye nem egyértelmű
