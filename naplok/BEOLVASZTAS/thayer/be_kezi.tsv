@@ -4,3 +4,6 @@ nyelv	strong	szakasz	osztaly	regi	allapot	ok
 hu	G1487	sz55	filemon	Fil 1:18	nyitott	hamis Filemon: a szakasz az εἴτε-ről szól (Fil 1:18), a címszó εἰ; a thayer_vers_jelentes filemon_atkulcs hibája
 en	G1487	sz55	filemon	Phi 1:18	nyitott	hamis Filemon: a szakasz az εἴτε-ről szól (Fil 1:18), a címszó εἰ; a thayer_vers_jelentes filemon_atkulcs hibája
 hu	G1365	sz2	ketseges_nev	Sophocles	nyitott	Platón A szofista (LSJ: Pl. Sph. 235a), nem Sophocles; helyes: „Platón, A szofista, …”; csere nem készül, javaslat
+hu	G2899	sz2	jel	, ;	nyitott	szótári címszó esett ki, nem igehely (vak ítélet: 431., 421. sor): „A […] helyen … igehely” mondat itt nem igaz; más mondat szerkesztői döntés (D84 2.)
+en	G2899	sz2	jel	, ;	nyitott	szótári címszó esett ki, nem igehely (vak ítélet: 431., 421. sor): „A […] helyen … igehely” mondat itt nem igaz; más mondat szerkesztői döntés (D84 2.)
+hu	G2882	sz2	jel	, ;	nyitott	évszám esett ki, nem igehely (szövegkörnyezetből, értelmezés): „A […] helyen … igehely” mondat itt nem igaz; más mondat szerkesztői döntés (D84 2.)

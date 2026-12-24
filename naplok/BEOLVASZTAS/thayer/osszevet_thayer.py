@@ -155,7 +155,7 @@ def main():
     osszevont = {re.search(r'strong=(G\d+)', r['kulcs'])[1]: r['regi_hivatkozas']
                  for r in sorok(mai('naplok/BEOLVASZTAS/thayer/kieso_hivatkozasok.tsv')) if r['fajta'] == 'kieso'}
     lapszoveg, laphiba = {}, set()
-    KOTES = {"'…'": {'alaki:idezojel'}, 'angol név': {'alaki:idezojel', 'ketseges_nev'}, 'páratlan zárójel': set(),
+    KOTES = {"'…'": {'alaki:idezojel'}, 'angol név': {'alaki:idezojel', 'alaki:nevalak', 'ketseges_nev'}, 'páratlan zárójel': set(),
              'futam': {'heber_sorrend', 'b78:egyeb'}, 'hivatkozas': {'filemon'}, 'glossza': set(), 'jel': {'jel'}}
     ki, elter = [], collections.Counter()
 

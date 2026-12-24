@@ -59,7 +59,11 @@ def rogzitett_lista():
     """A lista a minta rögzítésekori osztályokkal: a kapitányi döntés 5. óta a `nem_eldontheto` 6 hely `jel` („[…]”),
     a `kulcs.tsv`-be rögzített mintában pótlásként szerepel; itt a pótlás alakja áll vissza a `be_jelzo.tsv`-ből."""
     lista = [r for r in V.tsv_olvas(os.path.join(ITT, 'valtozaslista.tsv'))
-             if r['osztaly'] != 'sofista']                  # a minta rögzítése után felvett sorok
+             if r['osztaly'] not in V.SORREND_VEGE]         # a minta rögzítése után felvett sorok
+    for r in lista:                                         # a B78 alakja, amelyet a vak ítélő látott (G1944: „3:12–13”)
+        for (strong, sz, hibas), uj in V.B78_FELULIRAS.items():
+            if r['regi'] == hibas and r['uj'] == uj and 'strong=%s|' % strong in r['kulcs'] and 'jelentes_szam=%s|' % sz in r['kulcs']:
+                r['uj'] = V.B78_VAK_ALAK[strong, sz, hibas]
     jelolt = {'b78:%s jelzo' % r['b78_sor']: r['jelolt']
               for r in V.tsv_olvas(os.path.join(ITT, 'be_jelzo.tsv')) if r['dontes'] == 'javasolt'}
     alak = {'thayer_forras_javitas %s#%s' % (r['strong'], r['sorszam']): r['javitott_alak']

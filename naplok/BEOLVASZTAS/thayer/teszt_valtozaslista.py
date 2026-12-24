@@ -204,13 +204,13 @@ def _lista(nev='valtozaslista.tsv'):
 def test_atemelt_darabszamok():
     sorok = _lista()
     c = collections.Counter((r['tanuk'].split(' ;; ')[0], r['nyelv']) for r in sorok if r['allapot'] == 'atemelt')
-    vart = {('szorend', 'hu'): 309, ('arva_jel', 'hu'): 342, ('zarojel', 'hu'): 91, ('heber_betu', 'hu'): 15,
-            ('egyeb', 'hu'): 34, ('ketseges_nev', 'hu'): 42, ('beszuras', 'en'): 15, ('kiesesjel', 'hu'): 91,
-            ('kiesesjel', 'en'): 88, ('sofista', 'hu'): 4}
+    vart = {('szorend', 'hu'): 309, ('arva_jel', 'hu'): 342, ('zarojel', 'hu'): 101, ('heber_betu', 'hu'): 15,
+            ('egyeb', 'hu'): 40, ('ketseges_nev', 'hu'): 42, ('beszuras', 'en'): 15, ('kiesesjel', 'hu'): 89,
+            ('kiesesjel', 'en'): 87, ('sofista', 'hu'): 4}
     assert c == {('ATEMELT::' + k, n): v for (k, n), v in vart.items()}, c
     for r in sorok:
         if r['allapot'] == 'atemelt':
-            assert r['ok'] == V.MARADJANAK_OK or r['ok'].endswith(V.JEL_OK) or r['ok'] == V.SOFISTA_OK, r
+            assert r['ok'] == V.MARADJANAK_OK or r['ok'].endswith(V.JEL_OK) or r['ok'] in (V.SOFISTA_OK, V.SZOKOZ_OK), r
     # a 3 + 5 + 1 kizárt sor
     ny = _lista('nyitott_nev_szerint.tsv')
     vak = [r for r in ny if r['ok'].startswith('vak ítélet')]
@@ -234,8 +234,8 @@ def test_sofista():
     assert all(r['allapot'] == 'atemelt' and r['tanuk'].startswith('ATEMELT::sofista ;; LSJ::') for r in s), s
     # ötödik nincs: „A szofista” csak ez a négy csere hoz be; a számozás a sor végén, a korábbiak után
     assert sum(r['uj'].count('A szofista') - r['regi'].count('A szofista') > 0 for r in sorok) == 4
-    assert [r['azon'] for r in sorok[-4:]] == [r['azon'] for r in s]
-    assert [int(r['azon'][4:]) for r in s] == list(range(len(sorok) - 3, len(sorok) + 1))
+    assert [r['azon'] for r in sorok[-10:-6]] == [r['azon'] for r in s]
+    assert [int(r['azon'][4:]) for r in s] == list(range(len(sorok) - 9, len(sorok) - 5))
 
 
 def test_beszuras_szokoz():
@@ -252,9 +252,43 @@ def test_beszuras_szokoz():
 
 def test_jel_magyarazat():
     sorok = _lista('jel_magyarazat.tsv')
-    assert len(sorok) == 72 and sum(int(r['jelek_szama']) for r in sorok) == 114, len(sorok)
+    assert len(sorok) == 70 and sum(int(r['jelek_szama']) for r in sorok) == 112, len(sorok)
     assert all(r['mondat'] == V.JEL_MONDAT and r['szakaszok'] for r in sorok)
     assert len({r['strong'] for r in sorok}) == len(sorok)
+
+
+def test_javitokor():
+    """A független kör hét eltérése (2026-12-24)."""
+    sorok = _lista()
+    terv = _lista('irhato_csereterv.tsv')
+
+    def cellaban(strong, sz):
+        return [r for r in sorok if 'strong=%s|' % strong in r['kulcs'] and ('jelentes_szam=%s|' % sz in r['kulcs'] or
+                                                                            r['kulcs'].endswith('sorszam=' + sz[2:]))]
+    g = [r for r in cellaban('G1944', 'sz2') if 'Bölcs' in r['regi']]
+    assert [(r['uj'], r['allapot']) for r in g] == [('(Bölcs 3:12 (3:13); 14:8;', 'atemelt')], g
+    for strong, db in (('G2899', 2), ('G2882', 1)):
+        g = [r for r in cellaban(strong, 'sz2') if r['osztaly'] == 'jel' and r['regi']]
+        assert len(g) == db and all(r['allapot'] == 'nyitott' and 'nem igehely' in r['ok'] for r in g), g
+        assert strong not in {r['strong'] for r in _lista('jel_magyarazat.tsv')}
+    latin = [r for r in sorok if r['ok'] == V.LATIN_OK]
+    assert sorted((r['kulcs'].split('strong=')[1].split('|')[0], r['regi'], r['allapot']) for r in latin) == [
+        ('G0445', 'Demosthenes', 'nyitott'), ('G2309', 'Diodorus', 'nyitott'), ('G2532', 'Lucian', 'nyitott'),
+        ('G4893', 'Thucydides', 'nyitott')], latin
+    assert not V._LATIN_MUCIM.search('Schol. ad ') and not V._LATIN_MUCIM.search('schol. ') and V._LATIN_MUCIM.search('Fritzsche, Quaest. ')
+    szokoz = sorok[-6:]
+    assert {(r['regi'], r['uj']) for r in szokoz} == {x[2:] for x in V.SZOKOZ_CSERE}, szokoz
+    assert all(r['regi'].count(' ') + 1 == r['uj'].count(' ') and r['regi'].replace(' ', '') == r['uj'].replace(' ', '') for r in szokoz)
+    probas = [r for r in terv if r['ok'] in ('filemon', 'versszam', 'potlas')]
+    assert len(probas) == 402 and all(r['regi_proba'].startswith('hibas::') and '; mérés: ' in r['regi_proba'] and
+                                      '| forras=' in r['regi_proba'] and '| ts=' in r['regi_proba'] for r in probas), len(probas)
+    assert all('egyik tanúnál sem áll' in r['regi_proba'] and 'mindkét tanúnál áll' in r['regi_proba'] for r in probas if r['ok'] != 'potlas')
+    sz = [r['tanuk'].split('::igazol::')[1] for r in terv if r['ok'] == 'heber_sorrend' and 'TAHOT::' in r['tanuk']]
+    assert len(sz) >= 188 and all(x.count(' ') >= 2 for x in sz), (len(sz), [x for x in sz if x.count(' ') < 2])
+    zarojel = [r for r in terv if r['ok'] == 'b78:zarojel']
+    assert len(zarojel) == 101 and all(r['tanuk'] == 'ATEMELT::zarojel' for r in zarojel)
+    betu = {r['kulcs'].split('strong=')[1].split('|')[0]: r['tanuk'] for r in terv if r['ok'] == 'b78:heber_betu'}
+    assert '3Móz 7:13::igazol' in betu['G0133'] and '1Móz 24:11::igazol' in betu['G3796'], betu
 
 
 def main(argv):
@@ -262,7 +296,7 @@ def main(argv):
     nevek = [n for n in list(globals()) if n.startswith('test_')]
     for n in nevek:
         if n in ('test_valodi_lista', 'test_potlas_es_glossza_allapot', 'test_atemelt_darabszamok', 'test_sofista',
-                 'test_beszuras_szokoz', 'test_jel_magyarazat') and '--gyors' in argv:
+                 'test_beszuras_szokoz', 'test_jel_magyarazat', 'test_javitokor') and '--gyors' in argv:
             continue
         try:
             globals()[n]()
