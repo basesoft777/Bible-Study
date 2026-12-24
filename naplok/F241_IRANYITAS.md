@@ -812,3 +812,25 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Hatása:** kivétel a DT728 „a repóba Sefaria-szöveg nem kerül” szabálya alól, csak a BDB-re és csak a javítási naplók bizonyító idézeteire; más Sefaria-szövegre a DT728 változatlan. A KI23.9 ága feltölthető.
 - **Alap:** a szótár 1906-os, közkincs; a Sefaria BDB-verziójának licencmezője „Public Domain” (`adat/licencek.tsv`, `BDB_rokon_irasok`). A Sefaria felhasználási feltételeinek kereskedelmi mondata a lexikon eladása előtt jogi átnézést kér.
 - **Érinti:** KI23.9, KI23.5, KI23.7, KI24.2, DT728.
+
+### D93 — a görög „átok” szócikk (G2671) két magyarázatának javítása (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint: „a tervező vélerménye szerint”, erre: „Javítsuk így mindkét helyet?”). Zsid 6:8: „közel ahhoz, hogy Isten megátkozza, azaz hogy a terméketlenségnek adja át”; Jak 3:10: „szemben az εὐλογία szóval (l. ott)”.
+- **Ok:** az angol szövegben a „to being cursed” elcsúszott. A tanúk (LSJ, Károli, TAGNT) az értelmet igazolják, nem a Thayer szavait; a naplóba: „helyreállított szórend; a tanúk az értelmet igazolják”.
+- **Érinti:** KI24.2.
+
+### D94 — a héber „név” szócikk téves igehelye megjegyzést kap (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint: „Igen, megjegyzés”, erre: „Kerüljön a téves igehely mellé egy rövid helyesbítő megjegyzés?”). A H8034 magyar szövegében: „1Móz 32:9 [helyesen 32:28; a héber számozásban 32:29]”; a szótár adata marad.
+- **Ok:** a Sefaria is 32:9-et ír, a hiba valószínűleg a szótáré; a „neved” alak a Károli 32:28-ban áll.
+- **Érinti:** KI24.2, KI23.7.
+
+### D95 — a BDB 14 egytanús betűcseréje beírható (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint: „Igen, beírhatjátok”, erre: „Beírhatjuk ezt a 14 betűjavítást?”). Csak erre a 14 helyre szól: kivétel a D62 ötvensoros mintája alól, mert mindet egyenként megnézte egy független olvasó. Más tanú ellentmondásánál a hely nyitva marad.
+- **Érinti:** KI23.5, D62.
+
+### D96 — a BDB további 13 igehelye az idézett verssel javítható (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint: „Igen, beírhatjátok”, erre: „Beírhatjuk ezt a 13 igehely-javítást?”). H0739, H0852, H0988, H1870, H2167, H4686, H5311, H5568, H6408, H6607, H8163, H8540, H8658, egy-egy hely; a D86 44 helyén kívül. Más tanú ellentmondásánál a hely nyitva marad.
+- **Érinti:** KI23.5, D86.
+
+### D97 — két BDB-szócikk végére átcsúszott utaló marad, elrejtve (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint: „Maradjon elrejtve”, erre: „Maradjon a két idegen utaló elrejtve, törlés nélkül?”). H8415 (sz10–11) és H6340 (sz7).
+- **Érinti:** KI23.7.
