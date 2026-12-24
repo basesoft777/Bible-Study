@@ -13,10 +13,10 @@ Gazda: claude-opus-5-6. Adattábla nem változott, valódi jegyzéksor nem kész
 | 2. két soros jegyzék | láncanként egy sor, kötött sorrendben, a `bdb_pr` kötelező |
 | 3. osztályok | kilenc, mind tartalmi szabállyal: `atemelt_thayer.py` |
 | 4. `ok` → osztály | `OK_OSZTALY`, egy az egyhez; más párosítás bukik |
-| 5. tiltólista | `naplok/BEOLVASZTAS/thayer/elutasitott_cserek.tsv`: 10 hely (8 a 10 kizárt sorból, 2 a G1487), ezeken semmilyen átírás nem mehet be, a `thayer` napló megléte után más láncról sem |
+| 5. tiltólista | `naplok/BEOLVASZTAS/thayer/elutasitott_cserek.tsv`: 10 hely (8 a 10 kizárt sorból, 2 a G1487), ezeknek a helyükön, változatlan szélekkel kell megmaradniuk (7. pont), a `thayer` napló megléte után más láncról sem |
 | 6. lenyomat | `lenyomat <napló> --csere <terv> --alap <commit>` előre kiszámolja; a beírás csak pontosan ezt a naplót engedi |
 | 7. minőségőr | az `atemelt_parok` mindkét rögzített naplót olvassa |
-| 8. tesztek | `test_zc1`–`test_zc7`, a minőségőrnél AT7 és AT8 |
+| 8. tesztek | `test_zc1`–`test_zc12`, a minőségőrnél AT7 és AT8 |
 
 Átemelt sorok osztályonként: árva jel 342, héber szórend 309, „[…]” 179, zárójel 91, kétséges név 42, egyéb 34, héber betű 15, beszúrás 15, *A szofista* 4.
 
@@ -46,7 +46,7 @@ Egy Opus-kör, 8 lelet, mind javítva (`8dbeccdc3`). Második kör nem volt; a j
 | 4. zárójel | szám és szó nem olvadhat össze; egy kivétel név szerint (G2775) | `zc4` |
 | 5. „[…]” | a BDB `csak_jelet_ir` szabálya is feltétel | `zc4` |
 | 6. kétséges név | zárt lista, 42 hely | `zc4`, `zc5` |
-| 7. tiltólista más alakban | a tíz helyen bármilyen átírás bukik | `zc7` |
+| 7. tiltólista más alakban | a tíz helyen a felsorolt más alakok buknak; a mai szabály: 7. pont | `zc7` |
 | 8. elavult jegyzékfejléc | javítva | – |
 
 ## 6. Az új alapon mérve (B0, 2026-12-24)
@@ -165,4 +165,139 @@ Reprodukáló szkriptek: `C:/Users/bases/AppData/Local/Temp/claude/s/79625700483
 ## Zárás
 - Kész: az eszköz, a tiltólista, a tesztek és a leírás; az ág fel van töltve.
 - Az új alapon mérve: 6. pont (2026-12-24); a PR a `claude/f241-egyadat-gyujto` ágra megy.
-- Nem futott: teljes kapu, CI, `/code-review`.
+- A CI a `8d3380ef0` fejen zöld volt (run 51602287147), a `/code-review` a 2. ellenőrzés részeként lefutott.
+- Nem futott: teljes kapu; a 7. pont javítása után új független ellenőrzés; a javított fej CI-je a jelentés írásakor még nem ismert.
+
+## Független ellenőrzés — 2. ellenőrzés
+
+ELTÉRÉS: 5 tétel
+
+Brief: F241-KI23.4, B szál 1. pont (B0), #1511 | tartomány: `af58be493..8d3380ef0` | szint: teljes, a hívó négy pontjára szűkítve | modell: claude-opus-5-6 (kért: opus) | futtatás: eldobható klónok a `D:/Claude/scratch/ell1511/` alatt, a végén törölve; a munkafa tiszta.
+
+## Röviden
+- **A mérés számai és a tesztek igazak**, saját futással. A mai csereterv egyetlen sorát sem érinti az öt eltérés.
+- **A BDB-, a SECE- és a versszám-lánc kapui nem gyengültek:** a négy meglévő napló utómérése az alapon és a fejen szó szerint azonos.
+- **Hibás adat két úton juthat be:** a tiltott helyen két tanúval, más láncról is, bármikor (1.); a nyitott mintájú osztályokon csak a `thayer` lenyomatának rögzítése előtt (2–5.).
+
+## Leletek, súlyosság szerint
+
+### 1. A „*” tiltás kikerülhető: a hamis Filemon beírható, ha a régi alak is a cellában marad
+- **Hely:** `eszkozok/beolvaszto/atemelt.py:487` (`tilto_el`), ugyanígy `:426` (`azonos_csere`). A kapu csak azt számolja, hányszor áll a `regi` a cellában (`b.count(r) < a.count(r)`); a helyét és a szélét nem nézi.
+- **Teljes láncon, valódi cellán (G1487 sz55), az `l1` láncról, két tanúval (TAGNT és MACULA_GOROG, Filem 1:18, εἰ):**
+  - „Fil 1:18” → „Filem 1:18”: `tiltólistás csere él`, helyesen bukik;
+  - „Fil 1:18” → „Filem 1:18, Fil 1:18”: `elutasított: 0`, `írva: 2 fájl`, az `l1` napló utómérése `RENDBEN`.
+- **Egységpróbán a valódi cellán átment még:** „Fil 1:189”, „2Fil 1:18”, „Fil 1:18 (Filem 1:18)”; az angol cellán ugyanezek „Phi” alakkal. A nyolc szórendhelyen a megfordított szósor is átmegy, ha a régi alak zárójelben utána áll.
+- **Következmény:** a README („a `regi` bármilyen átírását tiltja”) és a jelentés 5. pontjának 7. sora („a tíz helyen bármilyen átírás bukik”) nem áll. A lenyomat rögzítése után is nyitva marad.
+- **Javaslat:** a `regi` helyét és a két szélét kell összevetni, nem a darabszámot; a `test_zc7` kapja meg a fenti négy alakot.
+
+### 2. `egyeb`: a szóköz-minta igehelyet is szétvág
+- **Hely:** `atemelt_thayer.py`, `_egyeb`, az utolsó minta.
+- **Teljes láncon beíródott, `RENDBEN`:** G5590 „1Móz 9:4” → „1[szóköz]Móz 9:4”; G5356 „2:12a” → „2:12 a”. Tanú és névvel megadott kivétel egyikhez sincs.
+- **A mai terv:** 4 ilyen sor van (G4561, G4893, G0804, G1896), igehelyet egyik sem érint.
+- **Javaslat:** a 4 sor kerüljön az `EGYEB_ZART` listára, a minta megszűnhet.
+
+### 3. `zarojel`: a megmaradó zárójel másik szóhoz kerülhet
+- **Hely:** `atemelt_thayer.py`, `_zarojel`. A jelek sorát és a zárójel nélküli szöveget külön veti össze, a jelek helyét nem.
+- **Teljes láncon beíródott, `RENDBEN`:** G5100 sz8~9 „(223) jegyzet)” → „223 (jegyzet)”; G2889 sz5 „(Ján 17:21; Ef 1:4; 1Pét 1:20) (ehhez l” → „Ján 17:21; Ef 1:4; 1Pét 1:20 (ehhez l)”.
+- **A mai terv:** mind a 101 `b78:zarojel` sor egyetlen helyen tér el.
+- **Javaslat:** legyen feltétel, hogy az `uj` a `regi`-ből egyetlen helyen végzett cserével álljon elő (szóköz nélkül mérve).
+
+### 4. `szorend`: bármely összefüggő héber szósor megfordítható, a kötőjel is átkerülhet
+- **Hely:** `atemelt_thayer.py`, `_atrendezes`.
+- **Teljes láncon beíródott, `RENDBEN`:** G1941 „teljes” „פ עַל” → „עַל פ”. Erre a helyre nincs vak ítélet, tanú és kivétel.
+- **Egységpróbán átment:** „אֶל־פֶּה דִּבֶּר” → „דִּבֶּר־אֶל פֶּה” (a maqqef csak darabra egyezik, más szópárt köt össze).
+- **Hasonlóan nyitott az `egyeb` „… szóra” mintája:** a tervben 13 sor. A G1105-nél ugyanezt a cserét a vak ítélet elvetette, ott csak a tiltólista fogja meg.
+- **A mai terv:** a 309 szórendsor a vak ítélet teljes sokaságából jön (az előkészítő jelentés 3. pontja szerint; az ítéleteket nem olvastam újra).
+- **Javaslat:** zárt lista vagy lenyomat az engedett sorokra, ahogy a `heber_betu`, a `ketseges_nev` és a `beszuras` már működik.
+
+### 5. `kiesesjel`: bármely görög vers elég megnézett tanúnak
+- **Hely:** `atemelt_thayer.py`, `_kiesesjel`. A `THAYER` tanú helyének a címszóval egyeznie kell, a `MACULA_GOROG` tanúénak semmivel.
+- **Teljes láncon beíródott, `RENDBEN`:** G4151 „teljes” „, ;” → „, […];”, tanú: Filem 1:25, `nem_dont`. A cella és a vers kapcsolatát a kapu nem nézi. Egységpróbán G0001 a Mt 1:1 tanúval is átment.
+- **A mai terv:** 179 sorból 10 áll `MACULA_GOROG` tanún, ezeket egyenként nem néztem meg.
+- **Javaslat:** a vers álljon a cellában, vagy tartalmazza a címszó Strong-számát.
+
+**A 2–5. közös határa:** a hat rossz próbasor együtt ment át (`csere: 6 … elutasított: 0`, beírás, `RENDBEN`). Jegyzéksor nélkül mind bukott (`atemelt_nincs_rogzitve`), a rögzítés után új átemelt sor nem jöhet. Az egyetlen védelem tehát az, hogy a lenyomatot rögzítő ember a jó cseretervet használja. A docstring osztályonként szigorú szabályt ígér.
+
+## A 8 korábbi eltérés
+
+| Korábbi lelet | Állapot | Teszt |
+|---|---|---|
+| 1. percfüggő lenyomat | javítva; két futás más percben azonos: `sha1=0296f8f1…`, `bajt=1368447` | `zc1`, léptetett órával |
+| 2. szórend magyar szövegen át, „szóra” minta | javítva, az eredeti példák buknak; a maradék: 4. lelet | `zc4` |
+| 3. héber betű | javítva, zárt lista | `zc4` |
+| 4. összeolvadó szám és szó | javítva, az eredeti példák buknak; a maradék: 3. lelet | `zc4` |
+| 5. „[…]” és a szóköz | javítva | `zc4` |
+| 6. modern szerző | javítva: a 7 helyből a megpróbált 6 bukik (a sz10~11-et nem próbáltam). „Plat. Sophocles” a 42 engedett helyen belül még átmegy; a terv 42 sora mind átment a kapun | `zc4`, `zc5` |
+| 7. tiltott tartalom más alakban | **részben**: a felsorolt alakok buknak, a régi alak megtartásával kikerülhető (1. lelet) | `zc7`, a kerülőutat nem méri |
+| 8. elavult jegyzékfejléc | javítva | – |
+
+## Táblázat
+
+| pont | eredmény | fájl:sor | parancs / indok |
+|---|---|---|---|
+| 0. modell | OK | `.claude/agents/fuggetlen-ellenor.md:5` | kért `opus`, tényleges claude-opus-5-6; adattábla `modell` mezője a diffben nem változik |
+| 1. az összefésülés két helye | OK | `beolvaszt.py:13`, `:3328` | `git show --remerge-diff d9f8a2ab5 d1f99cf14 -- eszkozok`: csak a parancslista és a `_parser()` ütközött, mindkét oldal megmaradt; a feloldáson kívül kézi változás nincs |
+| 1. `KEZI_FAJTAK` | OK | – | `git grep` a `.py` és `.tsv` fájlokon: üres |
+| 1. BDB-, SECE-, versszám-lánc | OK | – | `beolvaszt.py utomeres` a `bdb_pr`, `sece`, `sece_itelet`, `versszam` naplóra, az alapon és a fejen: a négy kimenet azonos, mind `RENDBEN`. BDB: 51611 csere, 50722 átemelt, 0 bukott |
+| 1. elavulás-őr | OK | `beolvaszt.py` `cserek_alkalmazasa` | hamis `cella_hash`-ű átemelt sor nem megy át. `cella_hash` nélküli sor igen, ezt az eszköz kiírja; a tervben minden sornak van hash-e |
+| 1. idegen lánc | OK | `beolvaszt.py:1037` | átemelt sor `bdb_pr`, `l1` és `sece` láncról: `atemelt_uj_csere`, semmi nem íródott |
+| 1. tanúkövetelmény | OK | `beolvaszt.py:1881` | a régi alak próbája csak a `thayer` első felvételének átemelt soránál marad el; más sorra változatlan |
+| 1. tiltólista, BDB | OK | `atemelt.py:485` | a „*” a BDB listáján közönséges szöveg; a BDB szabálya nem változott |
+| 2. tiltólista, Thayer | ELTÉRÉS | `atemelt.py:487`, `:426` | 1. lelet |
+| 2. `egyeb` | ELTÉRÉS | `atemelt_thayer.py` `_egyeb` | 2. lelet |
+| 2. `zarojel` | ELTÉRÉS | `atemelt_thayer.py` `_zarojel` | 3. lelet |
+| 2. `szorend` | ELTÉRÉS | `atemelt_thayer.py` `_atrendezes` | 4. lelet |
+| 2. `kiesesjel` | ELTÉRÉS | `atemelt_thayer.py` `_kiesesjel` | 5. lelet |
+| 2. `heber_betu`, `ketseges_nev`, `beszuras`, `sofista` | OK | `atemelt_thayer.py` | zárt lista, hely és szöveg (a beszúrásnál SHA-1) kötött |
+| 2. `arva_jel` | OK | `atemelt_thayer.py` `hely_baj` | csak egyetlen „>” törölhető, nyitó „<” után nem |
+| 3. a 8 korábbi eltérés | 7 javítva, 1 részben | – | fenti táblázat; a részben javított az 1. leletben számolva |
+| 4. tesztek | OK | `teszt_beolvaszto.py` | 113 teszt öt párhuzamos részben: 22+23+23+23+22, 0 hiba; `teszt_minoseg.py`: `MIND OK`. A régi tesztek szövege nem változott (298 új, 0 törölt sor) |
+| 4. csereterv | OK | – | `lenyomat --csere` kétszer, jegyzéksor, `beolvaszt --ir`, `utomeres` klónban: 3341 csere, 1031 átemelt, 1895 alaki, 288 származtatott, 2460 cella, 0 elutasított, `RENDBEN` |
+| 4. átemelt sorok osztályonként | OK | – | a megírt naplóból: 342, 309, 179, 91, 42, 34, 15, 15, 4; egyezik a jelentéssel |
+| 4. „54952 csere” együtt | részben igazolva | – | a két napló külön mérve 51611 + 3341 = 54952; együtt nem futtattam |
+| 4. 14 fordítássor régi `forras_hash`-sel | OK | – | az eszköz a beíráskor kiírja, a jelentés közli; a beíró gazdára vár |
+| CI | OK | – | `gh run view 51602287147`: `headSha` = `8d3380ef0`, `success`, mind a nyolc lépés zöld. A jelentés zárása („Nem futott: … CI”) ezzel elavult |
+| code-review | lefutott (`medium`) | – | 5 lelet; mindet saját próbával újramértem, ezekből áll a fenti öt tétel |
+| döntések (D56, D62, D78, D82, D84, D91) | OK | `atemelt.py:59` | az átemelt sorok kivétele a D84 1., 2. és 4. pontja; a profil idézetei egyeznek. A D82, a D91 és a versszám-kiírás nem ennek a diffnek a tárgya |
+| A1–A2 | OK | – | az átadó nyitott pontjai közül a feltöltés, a PR és a CI azóta kész; a beírás és a valódi jegyzéksor nyitott |
+| A3–A6 | nem érintett | – | nincs lexikonlap, motívum vagy tanulmány a diffben |
+| kiszűrt vagy törölt sorok | OK | – | adatsor törlése 0; kódban a `beolvaszt.py` 91, a `minoseg.py` 4, a README 2, a jegyzék 1 sora cserélődött |
+| kulcstartomány | OK | `elutasitott_cserek.tsv` | mind a tíz tiltott hely `regi` alakja pontosan egyszer áll a mai cellában |
+| „nulla-diff” hatóköre | OK | – | `git diff --numstat … -- adat konkordancia`: üres; a `naplok/` alatt három új fájl |
+| adattábla sorszáma (E17) | OK | – | minden `adat/` és `konkordancia/` tábla a diffben: Δ = 0 |
+| tiltott lépések | OK | `atemelt_naplok.tsv` | a jegyzékben csak a fejléc változott, valódi `thayer` sor nincs; a `naplok/BEOLVASZTAS/bdb_pr/` érintetlen |
+
+## Az eltérések sorrendje
+1. A tiltott hely kikerülhető, két tanúval, bármikor, más láncról is.
+2. `egyeb`: igehely szétvágása.
+3. `zarojel`: a zárójel áthelyezése.
+4. `szorend`: megítéletlen megfordítás, kötőjel.
+5. `kiesesjel`: a vers nincs a cellához kötve.
+
+## 7. A 2. ellenőrzés javítása (2026-12-24)
+
+**Mért lelet:** mind az öt eltérés javítva; a 3341 soros csereterv a javított kóddal is 0 elutasítottal megy, a lenyomat változatlan (`0296f8f1…`, `bajt=1368447`); az 5. lelet egyik példája (G4151, Filem 1:25) a kapott szabály szerint továbbra is átmegy, mert a vers tartalmazza a G4151-et.
+
+`scope=241 KI23.4 javítókör, eldobható klónban a D: meghajtón (alap: 8d3380ef0 + a javítás) | forras=naplok/BEOLVASZTAS/thayer/irhato_csereterv.tsv, vak/{kulcs,kulcs_teljes,valasz_1..5}.tsv, konkordancia/Macula_gorog.tsv | ts=2026-12-24`
+
+| Lelet | Javítás | Próba |
+|---|---|---|
+| 1. a „*” tiltás kikerülhető | a darabszám helyett a hely és a két szél: `r` betűre azonosan, a szomszéd szó (számaival) változatlan, vagy a két szomszéd szó csak helyet cserélt (`atemelt._helyben_modosult`, `tilto_el` és `azonos_csere`) | `zc8`; `zc7` változatlanul zöld |
+| 2. `egyeb` szóköz-minta | a minta megszűnt; G4561, G4893, G0804, G1896 az `EGYEB_ZART` listán (17 sor) | `zc9` |
+| 3. `zarojel` | egy helyen, egy zárójel törlése, beírása vagy cseréje, szóköz nélkül mérve | `zc10` |
+| 4. `szorend`, „… szóra” | zárt `VAK_ELFOGADOTT` lista (326 lenyomat: Strong, jelentés, `regi`, `uj`) az ítélettáblákból; az `egyeb` héber szórendsorai is ide tartoznak | `zc11`, a lista újraszámolásával |
+| 5. `kiesesjel` | `MACULA_GOROG` tanúnál a vers a cellában áll, vagy tartalmazza a címszó Strong-számát | `zc12` |
+
+- Mind az öt új próba (`zc8`–`zc12`) a `8d3380ef0` kódján bukott, a javítotton zöld.
+- **Vak ítélet:** a terv 309 `szorend`, 13 „szóra” és 4 héber szórendű `egyeb` sora mind „uj” ítéletű; ítélet nélküli sor nincs.
+- **A szél szabálya a terven mérve:** az első, sorrendtartó változat a G3056 sz17 helyen megállította a tervet, mert a tiltott szópár előtti zárójelben a terv jóváhagyott szórendcseréje fut. Ezért mehet a két szomszéd szó egymás közti cseréje.
+- **A „*” korlátja:** a szomszéd szón túl beírt új alakot a szabály nem látja; a tiltott hely közvetlen szomszédjában törölt szó bukást ad.
+- **A `kiesesjel` korlátja:** a címszót tartalmazó, de a hiány helyéhez nem tartozó verset a szabály nem zárja ki. A G0001 + Mt 1:1 példa bukik, a G4151 + Filem 1:25 nem. A terv 10 `MACULA_GOROG` tanús sora mind átmegy.
+- **Meglévő próbák:** a `zc1`–`zc7` és a minőségőr AT7 mesterséges szórendsorai a próba idejére kerülnek a vak listára; a `zc4` `Sept.622γέροντα` esete most bukást vár, az `EGYEB_ZART` mérete 17.
+
+**Mérések**
+- `teszt_beolvaszto.py`: 118 teszt öt párhuzamos részben, 0 hiba; `teszt_minoseg.py`: `MIND OK`.
+- Csereterv: 3341 csere, 1031 átemelt, 1895 alaki, 288 származtatott, 2460 változott cella, 0 elutasított; az utómérés `RENDBEN`. 14 fordítássor `forras_hash`-e a beírás után sem a mai szakaszé (változatlan).
+- `utomeres` a `bdb_pr`, `sece`, `sece_itelet`, `versszam` naplóra a javítás előtt és után: a négy kimenet azonos, mind `RENDBEN`.
+- A tíz tiltott hely valódi celláján helyenként hat kerülő alak (átírás, mellé írt alak, tapadó szám elöl és hátul, zárójeles alak mindkét sorrendben): 60 próbából 0 ment át.
+- Adattábla, `konkordancia/`, `naplok/BEOLVASZTAS/` és az `atemelt_naplok.tsv` a commitban nem változik.

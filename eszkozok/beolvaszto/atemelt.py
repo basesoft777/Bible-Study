@@ -417,13 +417,54 @@ def _tomor(s):
     return re.sub(r'\s+', ' ', unicodedata.normalize('NFC', s))
 
 
+def _helyben_modosult(a, b, r):
+    """Az `uj` = „*” tiltás mérése: `r` azon `a`-beli előfordulásai, amelyek nem maradtak meg a helyükön, változatlan
+    szélekkel. `b`-ben `r` betűre azonosan kell, hogy álljon, ugyanannyiszor, mindkét oldalán vagy a szomszéd szóval és a
+    köztük levő számokkal változatlanul, vagy úgy, hogy a két szomszéd szó (számaival) csak egymás közt cserélt helyet; szó
+    híján a szöveg széléig. Az írásjel, a zárójel és a „[…]” változhat, új betű vagy szám (így könyvrövidítés, zárójeles
+    átírás sem) nem kerülhet oda."""
+    egyseg = re.compile(r'(?:[^\W\d_][%s]*)+|\d+' % _JELEK)
+
+    def szel(egysegek, hatra, szavak):
+        """Az `r` felőli `szavak` szónyi szél (`hatra`: az `r` előtti oldal) és az, hogy a szöveg széléig ér-e."""
+        szo = 0
+        for n in range(1, len(egysegek) + 1):
+            szo += not egysegek[-n if hatra else n - 1].isdigit()
+            if szo == szavak:
+                return (egysegek[-n:] if hatra else egysegek[:n]), False
+        return egysegek, True
+
+    def oldal_illik(x, minta, hatra):
+        for szavak, alak in ((1, list), (2, sorted)):
+            sz, teljes = szel(minta, hatra, szavak)
+            resz = x[len(x) - len(sz):] if hatra else x[:len(sz)]
+            if (not teljes or len(x) == len(sz)) and alak(resz) == alak(sz):
+                return True
+        return False
+
+    def helyek(s):
+        p = s.find(r)
+        while p >= 0:
+            yield p, egyseg.findall(s[:p]), egyseg.findall(s[p + len(r):])
+            p = s.find(r, p + 1)
+
+    a_helyek, b_helyek = list(helyek(a)), list(helyek(b))
+    ki = []
+    for p, elotte, utana in a_helyek:
+        def darab(x):
+            return sum(oldal_illik(e, elotte, True) and oldal_illik(u, utana, False) for _q, e, u in x)
+        if darab(b_helyek) < darab(a_helyek):
+            ki.append(p)
+    return ki
+
+
 def azonos_csere(tilto, elotte, utana):
     """Igaz, ha az `elotte` -> `utana` szövegváltozás a tiltott csere: a `regi` egy előfordulásának `uj`-ra írása pontosan
     ezt adja (akármekkora környezettel írták a sort), vagy a változás ezt is elvégzi, mással együtt. Csak a vissza nem
     játszható napló soraihoz; különben `tilto_el` mér."""
     a, b, r, u = (_tomor(x) for x in (elotte, utana, tilto['regi'], tilto['uj']))
     if tilto.get('_barmely'):
-        return b.count(r) < a.count(r)
+        return bool(_helyben_modosult(a, b, r))
     p = a.find(r)
     while p >= 0:
         if _tomor(a[:p] + u + a[p + len(r):]) == b:
@@ -482,9 +523,9 @@ def tilto_el(tilto, nyers, vegso):
     """A tiltott csere élő helyei: [a nyers szöveg egységének sorszáma]. A lista `regi` alakjának minden nyersbeli
     előfordulásán azt nézi, hogy a nyers és a végső szöveg nettó eltérése ott elvégzi-e a tiltott változást; „[…]” beírásánál
     akkor is, ha a jel a szomszéd szó vagy írásjel másik oldalára került. None, ha a `regi` nem áll a nyers szövegben."""
-    if tilto.get('_barmely'):                           # `uj` = „*”: a `regi` helyén semmi nem változhat
+    if tilto.get('_barmely'):                           # `uj` = „*”: a `regi` helyén és szélein semmi nem változhat
         a, b, r = map(_tomor, (nyers, vegso, tilto['regi']))
-        return None if r not in a else [a.index(r)] if b.count(r) < a.count(r) else []
+        return None if r not in a else _helyben_modosult(a, b, r)
     a, r, u = (_tomor(x) for x in (nyers, tilto['regi'], tilto['uj']))
     szokoz = _egysegek(r) == _egysegek(u)
     ea, eb, eltero = _netto(nyers, vegso, szokoz)

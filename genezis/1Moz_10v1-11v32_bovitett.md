@@ -1,6 +1,10 @@
 # 1Móz 10:1–11:32 — Népek táblázata, Bábel tornya, Sém toledotja
 ## Bővített PaRDeS tanulmány
 
+*v9 — 2026-12-23 (F75, TM6. menet: a 10:32 idézete a Károli szövege szerint; a 3/d. szakasz a 3. pont után került, és a Szemiramisz-anyag egyszer áll; az összegzés mind az öt kereszthivatkozást felsorolja; az önellenőrzés elavult naplósora törölve; négyjegyű Strong-szám; az előfordulás-oszlop neve kimondja, hogy szót számol)*
+
+*v8 — 2026.12.23 (F75, 8. menet: a „hetven nép” vitatott pontja megnevezett képviselőkkel [John Day; Augustinus, a saját számával], a Peshat erre utal, a Drashból a hetvenes szám kikerült; a nyelvzavar vitatott pontjában Walton a történeti alap oldalán áll, az etiológiai oldalt Greenstein képviseli; a holló-vers a Károli-számozás szerint Jób 39:3; a Nimród-azonosítások képviselő nélküli, Sargon–Naram-Szín olvasata kikerült; az „Alkalmazás és tanítványság” rész és a nevesített tanítói hivatkozások kikerültek; javítókör: a Christian Research Institute két említése kikerült, a *cúd* ige [H6679] bizonyítékai közül az 1Sám 24:11 kikerült, és az állítás a mai lekérdezéshez igazodik, a kereszthivatkozások száma öt, a H0259 száma 971, „zikkurat” írásmód)*
+
 *v7 — 2026.09.03 (Sod-pont kiegészítve a מִגְדָּל/אֲגַדְּלָה [11:4↔12:2] közös
 גדל gyök lelettel — ellentétes visszhang: Bábel önerőből, Ábrám ajándékba
 kapja a nagyságot/nevet; új 🔗 kereszthivatkozás felvéve a 4. pontban;
@@ -61,7 +65,7 @@ Két műfaj fonódik össze: genealógiai lista (10. fejezet, 11:10-32) és elbe
 | 10:8-9 | גִּבֹּר | *gibbor* | H1368 | hős, erős, hatalmas (ua. szótő mint 6:4 gibborim) |
 | 10:9 | צַיִד | *tsajid* | H6718 | vadászat/vad (ua. gyök mint Ez 13:18 *cúd*, H6679 — "lelkeket vadászni") |
 | 10:10 | מַמְלָכָה | *mamlachah* | H4467 | királyság, uralom |
-| 11:1 | שָׂפָה אֶחָת | *safá echát* | H8193/H259 | "egy ajak/nyelv" |
+| 11:1 | שָׂפָה אֶחָת | *safá echát* | H8193/H0259 | "egy ajak/nyelv" |
 | 11:4 | מִגְדָּל | *migdal* | H4026 | torony |
 | 11:4 | שֵׁם | *sém* | H8034 | név |
 | 11:7 | נָבְלָה | *návelá* (→Bábel népetim.) | H1101 | összezavarni |
@@ -87,7 +91,7 @@ Két műfaj fonódik össze: genealógiai lista (10. fejezet, 11:10-32) és elbe
 
 ### Peshat (Szó szerinti)
 
-A 10. fejezet három nagy ágra bontva sorolja fel Noé fiainak leszármazottait — Jáfet (10:2-5, röviden), Khám (10:6-20, részletesen, benne Nimród epizódja), Sém (10:21-31) —, majd a 10:32 összegzi: "Ezek a Noé fiainak családjai az ő nemzetségeik szerint, az ő népeik szerint, és ezekből váltak ki a népek a földön az özönvíz után." A táblázat hetven népet sorol fel (kerek, szimbolikus teljesség-szám), ami az elbeszélői keretben a teremtett világ teljes emberiségét reprezentálja.
+A 10. fejezet három nagy ágra bontva sorolja fel Noé fiainak leszármazottait — Jáfet (10:2-5, röviden), Khám (10:6-20, részletesen, benne Nimród epizódja), Sém (10:21-31) —, majd a 10:32 összegzi: "Ezek a Noé fiainak családjai az ő nemzetségeik szerint, az ő népeik között, és ezektől szaporodának el a népek a földön, az özönvíz után." A táblázat népeit hetvenre szokás számolni. Hogy ez jelképes teljesség-szám-e, amely a teremtett világ teljes emberiségét képviseli, vitatott (l. ⚠️ 4. pont).
 
 Nimród (10:8-10) kiemelt figyelmet kap: "ő kezde **hatalmassá** lenni a földön. Ez hatalmas vadász vala az Úr előtt... birodalmának kezdete volt Bábel, Erek, Akkád és Kálno, a Sineár földén." Ő az első névvel nevezett birodalomépítő a Bibliában — és éppen az ő birodalmának központja Sineár/Bábel, ami közvetlenül átvezet a 11. fejezet elbeszéléséhez.
 
@@ -107,7 +111,7 @@ A torony és a "nevet szerezzünk" törekvés felidézi Kain városépítését 
 
 A Bábel-elbeszélés a normatív tanítás szintjén az emberi egység két típusát állítja szembe: az Isten nélküli, önmagát dicsőítő egységet (amely félelemből — a szétszóródástól való félelemből — fakad, és amelyet Isten éppen ítéletként bont meg), illetve — előrevetítve — az Isten Szelleme által teremtett egységet, amely a nemzetek sokféleségét nem eltörli, hanem megszenteli (lásd 4, Pünkösd).
 
-A 10-11. fejezet együttes szerkezete teológiai ívet rajzol: az egyetemes emberiség (70 nép) önerős lázadása szétszóráshoz vezet, mire a narratíva radikálisan leszűkül egyetlen családra (Sém → Terach → Ábrám) — ez a mag, amelyből majd (12:3) "megáldatnak a föld minden nemzetségei". A partikuláris választás tehát nem az egyetemes ígéret ellentéte, hanem annak eszköze.
+A 10-11. fejezet együttes szerkezete teológiai ívet rajzol: az egyetemes emberiség (a népek táblázata) önerős lázadása szétszóráshoz vezet, mire a narratíva radikálisan leszűkül egyetlen családra (Sém → Terach → Ábrám) — ez a mag, amelyből majd (12:3) "megáldatnak a föld minden nemzetségei". A partikuláris választás tehát nem az egyetemes ígéret ellentéte, hanem annak eszköze.
 
 ### Sod (Titok)
 
@@ -118,13 +122,24 @@ Ehhez a mintázathoz egy önálló lexikai szál is társul: a **migdal** ("toro
 ### ⚠️ Vitatott pontok
 
 1. **Nimród megítélése (10:8-9)** — a "hatalmas vadász **az Úr előtt**" kifejezés (héberül *lifné JHVH*) lehet semleges/pozitív ("Isten színe előtt, Isten szemében kiemelkedő") vagy kihívó/negatív ("Isten ellenében, dacosan"). Wenham (WBC) és Hamilton (NICOT) a kifejezést inkább semlegesen, dicsérő formulaként olvassák; a rabbinikus hagyomány (Talmud, Szanhedrin 109a; Midrás Rabbah) és sok korai egyházatya egyöntetűen zsarnok-lázadóként, Isten elleni háború kezdeményezőjeként mutatja be.
-   **Lexikai adalék a "vadász" szóhoz:** a 10:9 **צַיִד** (*tsajid*, H6718, "vadászat/vad") ugyanabból a triliterális gyökből ered, mint az Ezékiel 13:18,20-ban használt ige, **צוד** (*cúd*, H6679) — "vadászni, csapdába ejteni". Ez valódi, közös szócsalád (azonos gyök, eltérő grammatikai forma), nem csupán tematikus párhuzam. **Fontos ellensúly:** konkordancia-ellenőrzés megmutatta, hogy a *névszói* tsajid alak a Szentírásban túlnyomórészt szó szerinti, állatokra vonatkozó vadászatot jelöl (Ézsau-epizód, 1Móz 27; 3Móz 17:13; Józs 9:5,14; Neh 13:15; Jób 38:41), míg az *igei* cúd alak (Ez 13:18,20; Péld 6:26; 1Sám 24:11; Jer 16:16; Zsolt 140:12; Jób 10:16; JSir 3:52,4:18; Mik 7:2) jellemzően emberre, negatív, ragadozó értelemben alkalmazódik. A kapcsolat tehát valódi **jelentésmező-rokonság**, nem bizonyított azonos jelentés — a 10:9 önmagában elsődlegesen a szó szokásos (állatvadászati) jelentését hordozza, de a gyök tágabb, emberre irányuló negatív felhangja (amelyet a rabbinikus zsarnok-olvasat már önmagában is sugall) lexikai alátámasztást nyer. Wenham/Hamilton a többségi, szó szerinti jelentésre hivatkozva óvatosságra intenek az automatikus átvitt olvasattal szemben.
-   **Kiegészítő research — Nimród történelmi azonosítása (vitatott, nincs konszenzus):** a név etimológiája vitatott — a hagyományos zsidó olvasat a מרד (*marad*, "fellázadni") gyökből eredezteti (rabbinikus hagyomány, sok népszerű forrás), míg a modern összehasonlító sémi nyelvészet (van der Toorn, van der Horst) inkább egy mezopotámiai istenség — **Ninurta** — nevének héberesített alakjaként magyarázza; a kettő nem zárja ki egymást (tudatos népetimológiai szójáték is elképzelhető). Történelmi azonosítási kísérletek: (a) isteni/mitikus alak (Ninurta vagy Marduk emberré szelídített visszhangja); (b) **Sargon Akkádi király** (Douglas Petrovich, 2013, *JETS* 56/2 — részletes exegetikai-régészeti érveléssel, mindkettő Kús/Kish régióból indul, dél→észak terjeszkedéssel); (c) kritikai ellenvetés, amely szerint a Ninurta- és a Tukulti-Ninurta I-azonosítás (Speiser) kronológiai problémákba ütközik, és Nimród alakja inkább Sargon és unokája, Naram-Szín hagyományainak összeolvadásából született az asszír kollektív emlékezetben; (d) **Gilgames-azonosítás** (David Livingston, Associates for Biblical Research) — mindketten hatalmas, város-/birodalomépítő vadász-harcosok, Nimród Erek városa azonos Gilgames székhelyével, Urukkal; kritikai ellenvetés (Petrovich és mások): kronológiai eltérés a Sumér Királylista Gilgames-datálásával (kb. Kr. e. 2700-2500) szemben, és a "Gilgames" név valószínűleg utólagos epitheton, nem a történeti király tényleges neve.
+   **Lexikai adalék a "vadász" szóhoz:** a 10:9 **צַיִד** (*tsajid*, H6718, "vadászat/vad") ugyanabból a triliterális gyökből ered, mint az Ezékiel 13:18,20-ban használt ige, **צוד** (*cúd*, H6679) — "vadászni, csapdába ejteni". Ez valódi, közös szócsalád (azonos gyök, eltérő grammatikai forma), nem csupán tematikus párhuzam. **Fontos ellensúly:** konkordancia-ellenőrzés megmutatta, hogy a *névszói* tsajid alak a Szentírásban túlnyomórészt szó szerinti, állatokra vonatkozó vadászatot jelöl (Ézsau-epizód, 1Móz 27; 3Móz 17:13; Józs 9:5,14; Neh 13:15; Jób 39:3), míg az *igei* cúd alak tizenöt igehelyéből kilencben (Ez 13:18,20; Péld 6:26; Jer 16:16; Zsolt 140:12; Jób 10:16; JSir 3:52,4:18; Mik 7:2) emberre, negatív, ragadozó értelemben alkalmazódik; az 1Móz 27:3,5,33 és a 3Móz 17:13 versben viszont ez az ige is szó szerinti állatvadászatot jelent. A kapcsolat tehát valódi **jelentésmező-rokonság**, nem bizonyított azonos jelentés — a 10:9 önmagában elsődlegesen a szó szokásos (állatvadászati) jelentését hordozza, de a gyök tágabb, emberre irányuló negatív felhangja (amelyet a rabbinikus zsarnok-olvasat már önmagában is sugall) lexikai alátámasztást nyer. Wenham/Hamilton a többségi, szó szerinti jelentésre hivatkozva óvatosságra intenek az automatikus átvitt olvasattal szemben.
+   【NAPLO: az ige előfordulásai 2026.12.23-án ellenőrizve: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H6679 | n=15 | ts=2026-12-23T17:33Z; a korábban itt álló 1Sám 24:11 (a repó számozásában 24:12) igéje más: scope=range:1Sám 24:12 | forras=TAHOT_kivonat.tsv | strong=H6658 | n=1 | ts=2026-12-23T17:33Z; scope=range:1Sám 24:12 | forras=TAHOT_kivonat.tsv | strong=H6679 | n=0 | ts=2026-12-23T17:33Z. Az igehelyek jelentés szerinti besorolása: manual】
+   **Kiegészítő research — Nimród történelmi azonosítása (vitatott, nincs konszenzus):** a név etimológiája vitatott — a hagyományos zsidó olvasat a מרד (*marad*, "fellázadni") gyökből eredezteti (rabbinikus hagyomány, sok népszerű forrás), míg a modern összehasonlító sémi nyelvészet (van der Toorn, van der Horst) inkább egy mezopotámiai istenség — **Ninurta** — nevének héberesített alakjaként magyarázza; a kettő nem zárja ki egymást (tudatos népetimológiai szójáték is elképzelhető). Történelmi azonosítási kísérletek: (a) isteni/mitikus alak (Ninurta vagy Marduk emberré szelídített visszhangja); (b) **Sargon Akkádi király** (Douglas Petrovich, 2013, *JETS* 56/2 — részletes exegetikai-régészeti érveléssel, mindkettő Kús/Kish régióból indul, dél→észak terjeszkedéssel); (c) **Gilgames-azonosítás** (David Livingston, Associates for Biblical Research) — mindketten hatalmas, város-/birodalomépítő vadász-harcosok, Nimród Erek városa azonos Gilgames székhelyével, Urukkal; kritikai ellenvetés (Petrovich és mások): kronológiai eltérés a Sumér Királylista Gilgames-datálásával (kb. Kr. e. 2700-2500) szemben, és a "Gilgames" név valószínűleg utólagos epitheton, nem a történeti király tényleges neve.
 
-**⚠️ Forráskritikai megjegyzés — Szemiramisz és a Tamuz-reinkarnáció hagyománya:** a népszerű forrásokban terjedő állítás, hogy Nimród felesége Szemiramisz volt, aki férje halála után szült fiát, Tamuzt Nimród reinkarnációjaként hirdette ki, **nem áll történelmi alapon**. A "Szemiramisz" név mögötti valós történelmi alak, **Sammu-ramat**, dokumentált asszír királynő (kb. Kr. e. 811-806, III. Adad-nirári anyja/régense) — ha Nimródot Sargonnal vagy Ninurtával azonosítjuk, ez több mint ezerötszáz éves kronológiai szakadékot jelent, házasságuk fizikai lehetetlenség. Az összekapcsolás Eusebiuson (Kr. u. 4. sz.) át **Alexander Hislop** *The Two Babylons* (1853) című, kifejezetten antikatolikus polemikus művére vezethető vissza; ezt a módszertant — amely egymástól földrajzilag és időben független alakokat olvas össze egyetlen "ős-vallás" bizonyítékaként — a modern kutatás felekezeti hovatartozástól függetlenül (pl. a *Christian Research Institute* evangelikál teológiai intézmény is) áltörténelemnek (*panbabylonism*) minősíti. A Tamuz-kultusz maga valós és a Biblia is igazolja (Ez 8:14, az asszonyok siratják Tamuzt a jeruzsálemi templomnál), de a "Nimród reinkarnációja" specifikus állítás ókori forrás nélküli, Hislop saját szintézise.
-2. **A torony jellege** — kultikus-vallási lázadás (csillagimádó ziggurat, "az égig érő" építmény mint istenkihívás) vagy egyszerűen politikai önvédelem/biztonságkeresés? Von Rad és Westermann inkább az utóbbit, a biztonságkeresést hangsúlyozza; mások (pl. Sarna) a ziggurat kultikus funkciójára és az ókori Bábel vallási önreprezentációjára ("Bab-ili" = "Isten kapuja") mutatnak rá, amit a narratíva tudatosan ironikusan fordít át "zavargássá".
-3. **A nyelvzavar történetisége** — a hagyományos/fiatal-föld nézet egyetlen konkrét, csodás történelmi eseményként olvassa; a nem-konkordista irány (Walton) inkább etiológiai (a nyelvi sokféleség teológiai okmagyarázataként funkcionáló) elbeszélésként értelmezi, a történeti mag részleteit nyitva hagyva.
-4. **A "hetven nép" száma** — szimbolikus teljesség-szám (párhuzamban a Jákob házának 70 lelkével, 1Móz 46:27, és a 70 vénnel, 2Móz 24:1) vagy szigorúan literál etnográfiai számbavétel; a Septuaginta eltérő (72-höz közelítő) számadatai tovább árnyalják a kérdést.
+   *(Nimród, Szemiramisz és Tamuz összekapcsolásához, amely nem áll történelmi alapon, lásd a 3/d. szakaszt.)*
+2. **A torony jellege** — kultikus-vallási lázadás (csillagimádó zikkurat, "az égig érő" építmény mint istenkihívás) vagy egyszerűen politikai önvédelem/biztonságkeresés? Von Rad és Westermann inkább az utóbbit, a biztonságkeresést hangsúlyozza; mások (pl. Sarna) a zikkurat kultikus funkciójára és az ókori Bábel vallási önreprezentációjára ("Bab-ili" = "Isten kapuja") mutatnak rá, amit a narratíva tudatosan ironikusan fordít át "zavargássá".
+3. **A nyelvzavar történetisége** — történeti alapú beszámoló vagy etiológiai (eredetmagyarázó) elbeszélés? **John H. Walton** („The Mesopotamian Background of the Tower of Babel Account and Its Implications”, *Bulletin for Biblical Research* 5, 1995, 155–175) szerint a beszámolónak szilárd történeti alapja van a korai Mezopotámiában: a tornyot zikkuratnak tartja, az eseményt a Kr. e. 4. évezred vége elé helyezi, a nyelvzavart pedig lehetségesen helyi jelenségnek látja, amelyhez nem kell minden nyelvcsaládnak innen erednie. **Edward L. Greenstein** („Language Is Baffling – The Story of the Tower of Babel”, TheTorah.com) szerint a történet egyebek mellett etiológiai elbeszélés arról, hogyan lett többféle a nyelv.
+4. **A "hetven nép" száma** — jelképes teljesség-szám vagy szó szerinti számbavétel? **John Day** („The Table of Nations: The Geography of the World in Genesis 10”, TheTorah.com, 2022) szerint Nimród epizódja nélkül hetven nép- és városnév áll a listában, és a szám a teljességet jelképezi. **Augustinus** (*Isten városáról* XVI.3 és XVI.6) valóságos népeket számol össze a nemzetségekből, de nem hetvenet: hetvenhármat, pontosabban hetvenkettőt; a jelképes olvasattal nem vitázik. A hetvenes szám bibliai párhuzama a Jákob házának 70 lelke (1Móz 46:27) és a 70 vén (2Móz 24:1); a Septuaginta eltérő (72-höz közelítő) számadatai tovább árnyalják a kérdést.
+
+---
+
+## 3/d. Későbbi (19. századi) protestáns hagyomány — forráskritikai jelöléssel
+
+**Fontos előzetes megjegyzés:** az alábbi hagyomány **nem** rabbinikus vagy patrisztikus forrás, és **nem** támasztható alá ókori mezopotámiai vagy klasszikus szöveggel — kifejezetten **népi/teológiai hagyományként**, nem történeti tényként szerepel itt, a teljesség kedvéért és mert széles körben terjed keresztény körökben.
+
+A hagyomány szerint Nimród felesége Szemiramisz volt; férje halála után fiukat, Tamuzt szülte, akiről azt állította, hogy természetfölötti módon fogant, és Nimród reinkarnációja — ezzel indult volna el a Tamuz-kultusz. Ez a narratíva **Alexander Hislop** skót protestáns lelkész *The Two Babylons* (1853) című, kifejezetten antikatolikus polemikus művéből ered (korábbi előzménye Eusebiusnál, Kr. u. 4. sz., de a részletes kidolgozás Hislopé). A "Szemiramisz" név mögötti valós történelmi alak, **Sammu-ramat**, dokumentált asszír királynő (kb. Kr. e. 811-806, III. Adad-nirári anyja/régense) — bármely Nimród-datálással (Sargon Kr. e. 24. sz., Ninurta) szemben ez **több mint ezerötszáz éves kronológiai szakadékot** jelent, a házasság fizikai lehetetlenség. Semmilyen ékírásos vagy klasszikus forrás nem társítja Szemiramiszt Tamuz anyjaként vagy a "reinkarnáció" állítással. A modern kutatás Hislop módszertanát áltörténelemnek (*panbabylonism*) minősíti: időben és térben egymástól teljesen független alakokat (egyiptomi Ízisz-Hórusz, római Ceres, mezopotámiai Tamuz, keresztény Mária-Jézus) olvas össze egyetlen állítólagos "ős-vallás" bizonyítékaként.
+
+Amiben van valós mag: **a Tamuz-kultusz maga valós és bibliailag igazolt** — Ezékiel próféta látomásában asszonyokat lát, akik a jeruzsálemi templom északi kapujánál "siratják a Tammuzt" (Ez 8:14), jelezve, hogy ez a mezopotámiai eredetű, haldokló-feltámadó vegetációs istenkultusz Ezékiel korára (Kr. e. 6. sz.) már Izrael vallási életébe is behatolt — ez önmagában is súlyos bálványimádás-vád a próféta szövegkörnyezetében, Nimródtól és Szemiramisztól függetlenül.
 
 ---
 
@@ -142,7 +157,7 @@ Ez valódi lexikai kapcsolat (nem csupán tematikus): a *gibbor* (10:9) és a *g
 > 🔗 *Ez 13:18* (kulcsszó: **vadászni** — héberül *cúd*, ugyanaz a gyök mint a *tsajid*)
 > "Ezt mondja az Úr Isten: Jaj azoknak, kik... vadásznak lelkekre! Vadásztok-e lelkekre az én népem közül...?"
 
-Ez valódi lexikai kapcsolat (azonos hárombetűs gyök, צוד — Gen 10:9 névszói, Ez 13:18 igei alakban), nem csupán tematikus rokonság. **Pontosítás:** a névszói alak túlnyomórészt szó szerinti állatvadászatot jelöl a Szentírásban, az igei alak viszont jellemzően negatív, emberre irányuló értelemben fordul elő (Ez 13:18 mellett: Péld 6:26, 1Sám 24:11, Jer 16:16, Zsolt 140:12, Jób 10:16 és mások) — a kapcsolat tehát jelentésmező-rokonság, nem bizonyított azonos jelentés. Ezzel együtt is konkrét lexikai alapot ad a Nimród-zsarnok olvasatnak a puszta rabbinikus legendán túl.
+Ez valódi lexikai kapcsolat (azonos hárombetűs gyök, צוד (*cúd*) — 1Móz 10:9 névszói, Ez 13:18 igei alakban), nem csupán tematikus rokonság. **Pontosítás:** a névszói alak túlnyomórészt szó szerinti állatvadászatot jelöl a Szentírásban, az igei alak viszont tizenöt igehelyéből kilencben negatív, emberre irányuló értelemben fordul elő (Ez 13:18 mellett: Péld 6:26, Jer 16:16, Zsolt 140:12, Jób 10:16 és mások), négyben pedig szintén állatvadászatot jelent (1Móz 27:3,5,33; 3Móz 17:13) — a kapcsolat tehát jelentésmező-rokonság, nem bizonyított azonos jelentés. Ezzel együtt is konkrét lexikai alapot ad a Nimród-zsarnok olvasatnak a puszta rabbinikus legendán túl.
 
 **Drash alatt — a nyelvzavar és a Pünkösd fordított mintázata:**
 
@@ -165,7 +180,7 @@ A מִגְדָּל ("torony", 11:4) és az אֲגַדְּלָה ("naggyá teszem
 
 **Ismétlődő motívum korábbi tanulmányodból**: a Kánaán-átok (9:18-29 tanulmány) itt nyeri el a konkrét névsort — a 10:15-19 felsorolja Kánaán fiait (Sidon, Khét, jebuzeusok, emoreusok és mások), akikkel Izrael a honfoglaláskor ténylegesen szembekerül. Ez lexikai kapcsolat (ugyanaz a név, Kena'an), Genezisen belüli előrejelzés beteljesülése.
 
-**Összegzés:** a négy kereszthivatkozás több irányba mutat — visszafelé (Nimród ↔ vízözön előtti hatalmasok; Nimród "vadász" gyöke ↔ Ezékiel embervadászat-vádja), előre a törvény és honfoglalás felé (Kánaán fiai), és messze előre, az Újszövetségig (Bábel ↔ Pünkösd) —, ezzel a 10-11. fejezet valódi csuklópontként mutatkozik meg a Genezis és az egész Szentírás elbeszélésében.
+**Összegzés:** az öt kereszthivatkozás több irányba mutat — visszafelé (Nimród ↔ vízözön előtti hatalmasok; Nimród "vadász" gyöke ↔ Ezékiel embervadászat-vádja), előre Ábrám elhívására (a *migdal* gyöke ↔ a 12:2 „naggyá teszem" igéje) és a honfoglalás felé (Kánaán fiai), és messze előre, az Újszövetségig (Bábel ↔ Pünkösd) —, ezzel a 10-11. fejezet valódi csuklópontként mutatkozik meg a Genezis és az egész Szentírás elbeszélésében.
 
 ---
 
@@ -176,16 +191,6 @@ A מִגְדָּל ("torony", 11:4) és az אֲגַדְּלָה ("naggyá teszem
 **Patrisztikus hagyomány:** Augustinus (*Isten városáról*, XVI. könyv) Bábelt a "földi város" (*civitas terrena*) archetípusaként tárgyalja — az önmagát dicsőítő, Isten nélküli emberi közösség mintapéldájaként, szembeállítva az "Isten városával" (*civitas Dei*), amely nem önmaga nevét, hanem Isten dicsőségét keresi. Ez a keret közvetlenül táplálja a fenti Drash-réteg egység-szembeállítását (önerős vs. Szellem általi egység).
 
 ---
-
----
-
-## 3/d. Későbbi (19. századi) protestáns hagyomány — forráskritikai jelöléssel
-
-**Fontos előzetes megjegyzés:** az alábbi hagyomány **nem** rabbinikus vagy patrisztikus forrás, és **nem** támasztható alá ókori mezopotámiai vagy klasszikus szöveggel — kifejezetten **népi/teológiai hagyományként**, nem történeti tényként szerepel itt, a teljesség kedvéért és mert széles körben terjed keresztény körökben.
-
-A hagyomány szerint Nimród felesége Szemiramisz volt; férje halála után fiukat, Tamuzt szülte, akiről azt állította, hogy természetfölötti módon fogant, és Nimród reinkarnációja — ezzel indult volna el a Tamuz-kultusz. Ez a narratíva **Alexander Hislop** skót protestáns lelkész *The Two Babylons* (1853) című, kifejezetten antikatolikus polemikus művéből ered (korábbi előzménye Eusebiusnál, Kr. u. 4. sz., de a részletes kidolgozás Hislopé). A "Szemiramisz" név mögötti valós történelmi alak, **Sammu-ramat**, dokumentált asszír királynő (kb. Kr. e. 811-806) — bármely Nimród-datálással (Sargon Kr. e. 24. sz., Ninurta) szemben ez **több mint ezerötszáz éves kronológiai szakadékot** jelent, a házasság fizikai lehetetlenség. Semmilyen ékírásos vagy klasszikus forrás nem társítja Szemiramiszt Tamuz anyjaként vagy a "reinkarnáció" állítással. A modern kutatás — felekezeti hovatartozástól függetlenül, evangelikál teológiai intézményeket (pl. Christian Research Institute) is beleértve — Hislop módszertanát áltörténelemnek (*panbabylonism*) minősíti: időben és térben egymástól teljesen független alakokat (egyiptomi Ízisz-Hórusz, római Ceres, mezopotámiai Tamuz, keresztény Mária-Jézus) olvas össze egyetlen állítólagos "ős-vallás" bizonyítékaként.
-
-Amiben van valós mag: **a Tamuz-kultusz maga valós és bibliailag igazolt** — Ezékiel próféta látomásában asszonyokat lát, akik a jeruzsálemi templom északi kapujánál "siratják a Tammuzt" (Ez 8:14), jelezve, hogy ez a mezopotámiai eredetű, haldokló-feltámadó vegetációs istenkultusz Ezékiel korára (Kr. e. 6. sz.) már Izrael vallási életébe is behatolt — ez önmagában is súlyos bálványimádás-vád a próféta szövegkörnyezetében, Nimródtól és Szemiramisztól függetlenül.
 
 ---
 
@@ -200,39 +205,24 @@ Lásd a 2. pont táblázatát — a *gibbor* és a *balal/Bábel* népetimológi
 **Történelmi és kulturális kontextus** *(célzott)*
 Az égetett tégla és szurok-habarcs (11:3) valódi mezopotámiai/sumér építési technológiát tükröz (szemben a levantei kő+habarcs építkezéssel) — ez a részlet a szöveg történeti hitelességét támasztja alá, és Sineárt (Sumér/Babilónia síksága) azonosítja a helyszínként. A "nevet szerezzünk magunknak" kifejezés (11:4) szó szerint megfelel az ókori közel-keleti királyi feliratok tipikus önreprezentációs formulájának (akkád *šumu*, "név" — uralkodói dicsőség-nyelvezet), amit a narratíva itt tudatosan az egész emberiségre vetít ki, mielőtt ironikusan megfordítja.
 
-**Alkalmazás és tanítványság**
-
-1. *Mit jelent ez a mai hívő mindennapi életében?* — Bábel figyelmeztet: az emberi büszkeségből, önerős biztonságkeresésből fakadó "egységépítés" — legyen az egy karrier, egy szervezet vagy akár egy közösség, amely a saját nevét építi Isten neve helyett — szükségszerűen szétesik.
-2. *Milyen konkrét lépést von ez maga után?* — Érdemes megvizsgálni, hogy egy adott közös vállalkozás (munkahelyi, gyülekezeti, családi) mozgatórugója a félelem (szétszóródástól, jelentéktelenségtől) és az önmagunknak szerzett név-e, vagy az Isten által adott küldetés és az Ő dicsőségének keresése.
-3. *Milyen érzelmi ellenállás merülhet fel?* — A szétszóródástól, elszigeteltségtől való félelem nagyon is emberi és jogos érzés — a szöveg nem tagadja ezt, hanem azt mutatja meg, hogy Isten a szétszóratást is a saját nagyobb, megváltó terve szolgálatába állítja (a hetven nép szétszóródásából végül egy ember, Ábrám kiválasztásán át jut el minden nemzetség megáldásához, 12:3).
-
-**Nevesített tanítói szemszögek (kiegészítő, forrásmegjelöléssel):**
-
-- **Derek Prince — "Blessing and Curses" (Áldások és átkok)**: Prince jelmondat-jellegű, önálló tanítássorozata közvetlenül kapcsolódik a Kánaán-átok motívumhoz (9:25-27, beteljesülve 10:15-19-ben). Prince tanítása szerint a kimondott átok szellemi-jogi erővel bír a nemzedékeken át, egészen addig, amíg valaki hitben, Krisztus keresztje alapján meg nem töri azt (vö. Gal 3:13). A 10:15-19 névsora — Kánaán fiainak konkrét felsorolása — ebből a szemszögből nem puszta etnográfiai adat, hanem annak illusztrációja, hogy egy kimondott átok generációkon át, konkrét néven nevezhető módon "beteljesedik", míg a Golgotán meg nem törik.
-
-- **Kenneth Copeland — a "szavak teremtő ereje" tanítás, Bábel-hivatkozással**: Copeland saját tanításában explicit módon hivatkozik a Bábel-elbeszélésre: *"Amikor Isten odajött Bábelhez, azt mondta: bármit el tudnak képzelni, meg is tudják tenni."* (idézi kritikailag: Christian Research Institute). Copeland ezt a vizualizáció/pozitív hitvallás tanítás alátámasztására használja — érvelése szerint ha az egységes, lázadó emberiség pusztán elképzelt szavakkal ilyen hatalmat ért el, a hívő ember hitben kimondott szava mennyivel inkább teremtő erővel bír.
-  **⚠️ Forráskritikai megjegyzés:** ez a hivatkozás vitatott, nem semleges exegézis. A CRI kritikája szerint Copeland figyelmen kívül hagyja, hogy a 11:3 szerint az építők ténylegesen anyagot használtak (tégla, szurok) — nem puszta "elképzelést" —, és a 11:6 ("semmi sem lesz lehetetlen nékik, amit elgondolnak, hogy megtennének") elsődlegesen az emberi *egység* (nem a *képzelet* önmagában) veszélyes potenciálját írja le Isten szemszögéből, ítéletet kiváltó okként, nem követendő spirituális technikaként. Ez az alkalmazás tehát inkább arra példa, hogyan lehet egy szöveget a Peshat-tól eltávolodva, célzottan egy már meglévő tanítási rendszer alátámasztására felhasználni — érdemes a hallgatónak/olvasónak ezt tudatosítania.
-
-- **Charles Capps — "The Tongue: A Creative Force" (A nyelv mint teremtő erő)**: Capps tanítása az 1Móz 1 teremtési mintájára ("Legyen világosság") épül — Isten szava által teremt, az ember (Isten képmására teremtve) hasonlóan "teremtő" erővel bír a kimondott szó által. Nincs dokumentált, közvetlen Capps-hivatkozás magára a Bábel-elbeszélésre, de a 11:1-9 tematikusan éles kontrasztot kínál Capps tanításához: Bábelben az emberek *egy nyelvvel, egy szóval* ("Jertek, építsünk... szerezzünk magunknak nevet") önmaguk dicsőségére használják a beszéd erejét — ez Capps rendszerében a "hitvallás" negatív, Isten-ellenes párja lehetne: nem hitből, hanem lázadásból fakadó, mégis valós következményekkel járó kimondott szó, amelyet Isten ítélettel zár le.
-
-**Forráskritikai összegzés:** a fenti három tanító közül Prince alkalmazása áll legközelebb a szöveg saját logikájához (a Kánaán-átok motívum valóban a szöveg centrális témája ebben a szakaszban); Copeland alkalmazása dokumentáltan a szövegtől eltávolodó, vitatott felhasználás; Capps esetében nincs közvetlen forrás, a kapcsolat tematikus konstrukció, nem idézett tanítás. Ezt a különbségtételt fontos megőrizni — nem minden nevesített tanítói hivatkozás egyenrangú exegetikai súlyú.
-
 ---
 
 ## 7. Lexikai audit — módszertani napló
 
 A 2/a-2/e technikasor lefutott a study kulcsszavaira. 2026.09.05-i retroaktív ellenőrzés (3/b terv) lezárt két korábban dokumentálatlan Origin-lánc-hivatkozást: שֵׁם (H8034) ← H7760 és בָּלַל (H1101) ← H1098 — mindkettő Strong-only javaslat, a BDB egyiket sem erősíti meg.
 
-| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
+| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás (szó) | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
 | תּוֹלְדֹת / toledot (H8435) | ✅ | ← H3205 "nemzeni" triviális | 39 | nincs önálló | nem releváns | megerősítve |
 | גִּבֹּר / gibbor (H1368) | ✅ | ← H1397 "nagy ember" triviális (fedi a study saját gibbor-pontja) | 159 | nincs önálló | nem releváns | megerősítve |
 | צַיִד גִּבּוֹר (H6679/H6718) | ✅ | H6679↔H6718 kölcsönös/denominatív, egy gyökcsalád — triviális | 18 / 19 | nincs önálló | nem releváns | megerősítve |
 | מַמְלָכָה / mamlachá (H4467) | ✅ | ← H4427 "uralkodni" triviális | 117 | nincs önálló | nem releváns | megerősítve |
-| שָׂפָה אֶחָת (H8193+H259) | ✅ | H8193 ← H5595/H8192/H5490 (3 Strong-only javaslat) — BDB egyiket sem erősíti meg, önálló "vég/határ" gyök; H259←H258 triviális | 176 / 969 | nincs önálló | nem releváns | Strong-only javaslatok elutasítva |
+| שָׂפָה אֶחָת / safá echát (H8193+H0259) | ✅ | H8193 ← H5595/H8192/H5490 (3 Strong-only javaslat) — BDB egyiket sem erősíti meg, önálló "vég/határ" gyök; H0259←H0258 triviális | 176 / 971 | nincs önálló | nem releváns | Strong-only javaslatok elutasítva |
 | מִגְדָּל / migdál (H4026) | ✅ | ← H1431 (*gadal*, "naggyá lenni") — valódi kapcsolat | 48 | ✅ beépítve: azonos gyök mint a 12:2 אֲגַדְּלָה (Sod + kereszthiv.) | nincs önálló ezen felül | beépítve |
 | שֵׁם / sém (H8034) | ✅ | két Strong-only javaslat (← H7760 "elhelyezni"; ← H8064 "ég") — **egyik sem BDB-igazolt** ("√ unknown") | 864 | ✅ már dokumentálva: שָׁמַיִם-kapcsolat elutasítva (l. 1Moz_12v1-20 is) | nem releváns | mindkét javaslat elutasítva |
 | בָּלַל / balal (H1101) | ✅ | ← H1098 (*belil*, "abrak") — Strong körkörös/denominatív javaslata, **BDB nem erősíti meg** (önálló szemita gyökcsalád, nincs "√"-jelölés) | 43 | nincs önálló | nem releváns | elutasítva |
+
+【NAPLO: a H0259 száma 2026.12.23-án javítva (korábban 969), 971 szó-előfordulás: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H0259 | n=740 | ts=2026-12-23T17:33Z (az n igehely)】
 
 **Forrás-hivatkozási fegyelem:** `Strong_szotar.tsv`, `BDB_teljes_unabridged.tsv`, `TAHOT_kivonat.tsv`.
 
@@ -241,11 +231,11 @@ A 2/a-2/e technikasor lefutott a study kulcsszavaira. 2026.09.05-i retroaktív e
 ## Belső önellenőrzés
 
 - ✅ Kiejtés minden héber szónál feltüntetve
-- ✅ ⚠️ pontok nevesített képviselőkkel (Wenham, Hamilton, Von Rad, Westermann, Sarna, Walton)
+- ✅ ⚠️ pontok nevesített képviselőkkel (Wenham, Hamilton, Von Rad, Westermann, Sarna, Walton, Greenstein, Day, Augustinus)
 - ✅ Arányok: Peshat és Drash a legrészletesebb, Sod tömör
 - ✅ 4 fix cím, iránynyilak, max 1-2 hivatkozás rétegenként, Károli-idézet, 🔗 jelölés, kiemelt kulcsszó, összegző mondat
 - ✅ "Szent Szellem" és "spirituális" terminológia követve
 - ✅ Igehely-formátum szóköz nélkül
 - ✅ Lexikai vs. tematikus kapcsolatok explicit elhatárolva (gibbor=lexikai; Bábel↔Pünkösd=tematikus)
-- ✅ Motívum-napló frissítése **külön lépésként** vár — szólj, ha mehet a `PaRDeS_motivumok.md` frissítése (v27→v28)
 
+【NAPLO, F75 TM6: scope=range:1Móz 10:32 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv+Karoli_KH_MEK.tsv(MEK 00161)+Karoli_KH_javitott.tsv | n=0 | ts=2026-12-23T21:37Z】

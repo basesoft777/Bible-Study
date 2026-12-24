@@ -791,6 +791,13 @@ class Jegyzek:
         return [(k, '%s, %s ~ %s' % (ref, lemma, gorog), (lemma, szo, egesz[k, ref]), biztos)
                 for k, ref, gorog, lemma, szo, biztos in itertools.chain(parok.get(strong, ()), rokon)]
 
+    def vers_strongok(self, nev, hely):
+        """A `tsv` tanú `strong` oszlopának számai a `hely` versében."""
+        if nev not in self.tanuk:
+            return set()
+        index, fejek = self._tsv_index(nev)
+        return {x for ut, s in index.get(hely, ()) for x in s.rstrip('\r').split('\t')[fejek[ut].index('strong')].split('+')}
+
     def igehely_letezik(self, hely):
         """Igaz, ha a hely bármelyik verskulcsú tanútáblában áll."""
         return any(self._tsv_index(nev)[0].get(hely) for nev in HEBER_TANUK + ('KAROLI', 'TAGNT') if nev in self.tanuk)
@@ -1128,7 +1135,8 @@ def thayer_itelet(sor, jegyzek, gyoker):
         if t.get('mert') or t['fajta'] == 'szkennelt' or not jegyzek.idezet_megvan(nev, hely, idezet):
             return False, 'idezet_nincs_meg: %s %s' % (nev, hely)
     baj = THAYER.tartalom_baj(osztaly, sor['tabla'], kulcs_bont(sor['kulcs']), sor['ok'], sor['regi'], sor['uj'],
-                              [(n, h, q) for n, h, _i, q in tetelek])
+                              [(n, h, q) for n, h, _i, q in tetelek], r.mai_cella(sor),
+                              lambda hely: jegyzek.vers_strongok('MACULA_GOROG', hely))
     return (False, 'atemelt_osztaly: %s' % baj) if baj else (True, 'rendben')
 
 

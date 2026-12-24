@@ -1,5 +1,8 @@
 # 1Móz 12:1-20 — bővített PaRDeS tanulmány
 
+*v6 — 2026-12-23 (F75, TM6. menet: a 7. szakasz H1980- és G1484-száma a mai lekérdezés szerint; az előfordulás-oszlop neve kimondja, hogy szót számol)*
+
+*v5 — 2026.12.23 (F75, TM5.1. menet: a 6. szakasz „Alkalmazás és tanítványság” része a nevesített tanítókkal törölve; más tartalmi változás nincs)*
 *v4 — 2026.09.03 (Retroaktív „7. Lexikai audit — módszertani napló"
 szakasz felvéve, a v16 sablon kötelező elemének visszamenőleges
 pótlása — a 2026.09.03-i eredeti audit eredményének formalizálása, új
@@ -167,43 +170,15 @@ Az "segítségül hívta az Úr nevét" (12:8) formula nem első előfordulás:
 
 **Vitatott pontok jelzése:** lásd fentebb, a 3. pont ⚠️ alpontjai.
 
-**Alkalmazás és tanítványság**
-
-1. *Mit jelent ez a mai hívő mindennapi életében?* A *lech-lechá* mintázat — elindulni ígéret alapján, mielőtt a cél teljesen látható lenne — ma is a hitéletet jellemzi: Isten gyakran előbb szólít, mint ahogy minden részletet feltárna.
-2. *Milyen konkrét lépést, döntést vagy szokásváltozást von maga után?* Az oltárépítés mintája konkrét, rendszeres imádati/megállási pontok beépítését sugallja az élet vándorlásaiba — ne csak a célnál, hanem minden jelentős állomáson tudatosan Isten elé kerülni.
-3. *Milyen érzelmi/lelki ellenállás vagy nehézség merülhet fel ezzel kapcsolatban, és hogyan szólítja meg ezt a szöveg?* Az Egyiptom-epizód nyíltan megmutatja a félelemből fakadó kompromisszumot — a szöveg nem ítéli el elhallgatva, hanem beépíti a történetbe, jelezve: a hit útja nem a félelem hiányát, hanem Isten hűségét feltételezi a hívő gyarlósága ellenére is.
-
-**Alkalmazás — nevesített tanítók szemszögéből** *(felhasználói kérésre, kiegészítő pont)*
-
-*Forrás: az egyes szerzők fellelhető, ellenőrizhető tanításai — nem a tanulmány saját PaRDeS-megállapításai.*
-
-**Derek Prince szemszögéből** (elsődleges forrás: *"Curse vs Blessing"* prédikáció és *"The Blessing of Abraham Is Yours"* áhítat, Derek Prince Ministries)
-
-Prince az 1Móz 12:2-3 áldás-ígéretét szorosan összeköti Gal 3:13-14-gyel: a kereszten Jézus átokká lett, hogy megváltson minket az átok alól, és mi az Ábrahám áldásába kerülhessünk. Az "Ábrahám áldásának" tartalmát Prince nem elméleti, hanem gyakorlati kategóriaként határozza meg: az áldás minden területre kiterjed — nem kell találgatni, mit takar, mivel az Írás konkrétan kijelenti (1Móz 24:1), hogy Ábrahám "mindenben" áldott volt.
-
-1. *Mai jelentés:* a hívő ember jogilag ugyanabba az áldás-szövetségbe lép be, amit Isten Ábrámnak ígért 12:2-3-ban — nem saját érdemből, hanem a Krisztussal való azonosulás által.
-2. *Konkrét lépés:* Prince szerint ez tudatos hit-igénybevételt (claim) kíván — nem passzív várakozást, hanem annak elismerését, hogy Krisztusban most már elérhető számunkra az Ábrahámnak ígért áldás, és ennek teljesebb megértéséért imádkozni is érdemes.
-3. *Érzelmi ellenállás:* Prince tapasztalata szerint sokan a "poverty curse" (szegénység-átok) alóli szabadulást nehezen hiszik el maguknak — ő ezt a hitetlenséget nevezi a legfőbb akadálynak az áldás gyakorlati megtapasztalásában.
-
-**Kenneth Copeland szemszögéből** (elsődleges forrás: *"God Made a Promise to Uphold His Covenant"* prédikáció, Believer's Voice of Victory)
-
-Copeland kifejezetten az 1Móz 12:1-3-at veszi alapigéül egy többrészes sorozathoz, és hangsúlyozza az elhívás hit-jellegét: Isten nem mutatta meg előre Ábrámnak a célt — azt csak hit által lehetett elfogadni, mielőtt bármi látható lett volna belőle. Az áldás-ígéretet ("naggyá teszem nevedet... áldás leszel") Copeland tágabb "THE BLESSING" tanításának alapjaként kezeli: Isten szándéka nem az volt, hogy Ábrám az áldást csak saját magára tartsa meg, hanem hogy másoknak is továbbadja — "áldott vagy, hogy áldás lehess."
-
-1. *Mai jelentés:* a hívő "THE BLESSING" hordozója — ugyanaz az áldás, amit Ábrahám, majd Krisztus hordozott, ma is átruházott állapot, nem csak jövőbeli remény.
-2. *Konkrét lépés:* Copeland szerint ez a hit szerinti járás (walking in it by faith) gyakorlati megélését kívánja — az áldás tudatos "kiengedését" mások felé, nem önmagában tartását.
-3. *Érzelmi ellenállás:* Copeland tanítása szerint a leggyakoribb ellenállás a kétely: "velem is működik ez, mint Jézussal?" — amire ő igenlő választ ad, az áldást minden újjászületett hívőre kiterjesztve.
-
-**Charles Capps szemszögéből** — *forrás-megjegyzés:* nem található Capps-tól konkrét, közvetlenül az 1Móz 12:1-3-ra vagy a 12:10-20 szakaszra vonatkozó, ellenőrizhető tanítás. A legközelebbi releváns, fellelhető anyaga (*"Calling Things That Are Not"*, Capps Ministries) Ábrahám hitéletét a Róm 4:17 ("Isten... azokat, amik nincsenek, előszólítja mintha volnának") elve alapján tárgyalja, közvetlenül az 1Móz 17-hez (névváltoztatás, "sok nép atyjává tettelek") kötve, nem a 12. fejezethez: Capps szerint Isten soha nem tesz semmit anélkül, hogy előbb ki ne mondaná — a kimondott szó hordozza a végeredményt. Mivel ez az elv csak közvetve (a "légy áldás" performatív isteni kijelentésen keresztül) kapcsolódik a 12. fejezethez, és nem magára a szakaszra vonatkozó konkrét Capps-tanítás, ezt a forrás-hiányt jelzem, nem pótlom gyengébb anyaggal.
-
 ---
 
 ## 7. Lexikai audit — módszertani napló
 
 A 2/a-2/e technikasor lefutott a study kulcsszavaira. 2026.09.05-i retroaktív ellenőrzés (3/b terv) lezárt két korábban dokumentálatlan Origin-lánc-hivatkozást: גּוֹי (H1471) ← H1465 és שֵׁם (H8034) ← H7760 — mindkettő Strong-only javaslat, a BDB egyiket sem erősíti meg.
 
-| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
+| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás (szó) | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
-| לֶךְ־לְךָ / lech-lechá (H1980) | ✅ | ← H3212 "menni" triviális | 1548 | nincs önálló | nem releváns | megerősítve |
+| לֶךְ־לְךָ / lech-lechá (H1980) | ✅ | ← H3212 "menni" triviális | 1549 | nincs önálló | nem releváns | megerősítve |
 | מוֹלֶדֶת / moledet (H4138) | ✅ | ← H3205 "nemzeni" triviális | 22 | nincs önálló | nem releváns | megerősítve |
 | בְּרָכָה / berachá (H1293) | ✅ | ← H1288 (*barakh*, "áldani") triviális (a H1288-kérdés önálló, nagyobb téma, l. korrekciós Code-prompt) | 69 | nincs önálló | nem releváns | megerősítve |
 | גּוֹי גָּדוֹל (H1471+H1419) | ✅ | H1471 ← H1465 "hátrész/tömeg" — **Strong-only, BDB nem ad gyököt** — elutasítva; H1419 ← H1431 valódi (l. lent) | 561 / 526 | H1471: nincs önálló; H1419: l. lent | nem releváns | H1471 elutasítva; H1419 beépítve |
@@ -217,8 +192,10 @@ A 2/a-2/e technikasor lefutott a study kulcsszavaira. 2026.09.05-i retroaktív e
 **Forrás-hivatkozási fegyelem:** `Strong_szotar.tsv`, `BDB_teljes_unabridged.tsv`, `TAHOT_kivonat.tsv`.
 
 **Elutasított lelet (LXX-kereszthivatkozás):**
-- גּוֹי (H1471, "nemzet") ↔ Gal 3:8 ἔθνη (G1484): valódi LXX-fordítási lánc, de nagyon gyakori szó (164 NT-előfordulás), és Ábrám saját leendő nemzetére, míg Pálnál a *más* nemzetekre vonatkozik — terminológiai visszhang, nem tartalmi lelet, kihagyva.
+- גּוֹי (*gój*, H1471, "nemzet") ↔ Gal 3:8 ἔθνη (*ethné*, G1484): valódi LXX-fordítási lánc, de nagyon gyakori szó (165 újszövetségi szó-előfordulás), és Ábrám saját leendő nemzetére, míg Pálnál a *más* nemzetekre vonatkozik — terminológiai visszhang, nem tartalmi lelet, kihagyva.
 
 ---
 
 *Belső önellenőrzés elvégezve: kiejtés minden héber szónál feltüntetve; ⚠️ pontok nevesített képviselőkkel; arányok betartva (Peshat/Drash legrészletesebb, Sod tömör); 4 formátum és cím szabályszerű; lexikai vs. tematikus kapcsolatok explicit elkülönítve (Gal 3:8 és 4:26 lexikai, a József-előremutatás és nővér-motívum tematikus/nyitott szálként jelölve); terminológia (Szent Szellem, spirituális) — nem volt releváns előfordulás ebben a szakaszban; igehely-formátum egységes.*
+
+【NAPLO, F75 TM6: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1980 | n=1349 | ts=2026-12-23T21:36Z (1549 szó); scope=TAGNT-teljes | forras=TAGNT_kivonat.tsv | strong=G1484 | n=153 | ts=2026-12-23T21:36Z (165 szó)】

@@ -87,6 +87,8 @@ A hiányzó, az üres (0 bájt) és a csak fejléces segédtábla hiba, nem null
 
 - **Megszűnt tábla** (`MEGSZUNT_TABLAK`, egy helyen: `eszkozok/folt_kapu.py`): a fájlja hiányozhat, ha minden utódja
   legalább egy adatsorral áll; a futás `JELZÉS` sort ír a stderr-re. Ma egy ilyen van: `adat/bdb_forras_javitas.tsv`.
+  A `javitoreteg` ennél nem csendes nulla: a javítás a szótárszövegben áll, a bevitelt az angol és a magyar réteg méri; a
+  jelentés „Nem eldöntött javítósor-megfeleltetés” pontja ilyenkor „Tárgytalan, nem mért”.
 - **Jogosan csak fejléces tábla** (`elszamolas.py` `CSAK_FEJLECES_LEHET`): ma az `adat/sece_javitas.tsv` (a KI23.2 a
   javításokat az adatba írta). Hiányozni és 0 bájtos lenni ez sem lehet.
 

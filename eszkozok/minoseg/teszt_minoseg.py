@@ -371,6 +371,9 @@ def atemelt_szorend(tmp):
     # a `thayer` lánc rögzített naplója ugyanezt a kivételt adja, a saját táblájára
     tp, hu = atemelt.THAYER_PROFIL, 'adat/forditasok.tsv'
     extra2 = dict(extra, **{hu: extra[hu] + 'Thayer\tG0001\tG0001\tsz1\tforditas_hu\th\tx %s %s y\t\n' % (a, b)})
+    import atemelt_thayer  # a Thayer-lánc szórendsora zárt listás: a mesterséges sor a próba idejére kerül rá
+    vak = atemelt_thayer.VAK_ELFOGADOTT
+    atemelt_thayer.VAK_ELFOGADOTT = vak | {atemelt_thayer.vak_lenyomat('G0001', 'sz1', '%s %s' % (a, b), '%s %s' % (b, a))}
     for nev, rogzit, vart in (('at7', True, 'M5 szórend: OK'), ('at8', False, 'M5 szórend: HIBA (1)')):
         gy = uj_repo(tmp, nev, extra2)
         alap = subprocess.run(['git', '-C', gy, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
@@ -385,6 +388,7 @@ def atemelt_szorend(tmp):
             (tp.lanc, tp.naplo, str(l[0]), l[1], tp.dontes, tp.tilto, str(l[2]), l[3], '-', '-', '-')) + '\n')
         ki = fut(gy, 'ellenoriz', '--lanc', 'thayer')[1]
         var('%s: a Thayer-napló szórendcseréje (rögzítve: %s)' % (nev.upper(), rogzit), vart in ki, ki)
+    atemelt_thayer.VAK_ELFOGADOTT = vak
     ki = proba('at5', tanuk='ATEMELT::mem_pe')
     var('AT5: a tanúkapun bukó átemelt sor HIBA', 'M5 szórend: HIBA (1)' in ki, ki)
 

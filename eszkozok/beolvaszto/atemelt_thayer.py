@@ -8,14 +8,17 @@ Az engedély a `thayer` lánc rögzített naplójára szól (`atemelt.PROFILOK`)
 osztály magában szigorú: ami a szabályán túl változtat, bukik; „magában elég, a többi igazolással” ág nincs.
 
   arva_jel      a `regi` egyetlen „>”, az `uj` üres; a cellában nincs hozzá nyitó „<”
-  zarojel       egyetlen zárójel („<>” is) törlése, beírása vagy cseréje; szám és szó nem olvad össze; a cella
+  zarojel       egyetlen helyen egyetlen zárójel („<>” is) törlése, beírása vagy cseréje; szám és szó nem olvad össze; a cella
                 párosítatlan zárójeleinek száma csökken
-  szorend       egy összefüggő héber szósor ugyanazokkal a szavakkal, pontozással együtt, más sorrendben; minden más a helyén
+  szorend       egy összefüggő héber szósor ugyanazokkal a szavakkal, pontozással együtt, más sorrendben; minden más a helyén;
+                csak a `VAK_ELFOGADOTT` sora
   heber_betu    a `BETU_ZART` 15 sora
-  egyeb         mondatcsonk („… szóra” -> „… fordítására használja”), héber szórend, szóköz a szám mellett, vagy az `EGYEB_ZART` sora
+  egyeb         az `EGYEB_ZART` sora; vagy mondatcsonk („… szóra” -> „… fordítására használja”), ill. héber szórend, és akkor
+                a `VAK_ELFOGADOTT` sora
   ketseges_nev  a `NEVEK` zárt táblája, csak a `NEV_HELYEK` 42 helyén; Platón művénél és a modern szótárcímnél ott sem
   beszuras      a `BESZURASOK` 15 helye, a szöveg lenyomatával
-  kiesesjel     csak „[…]” (és szóköze) a „, ;” alakú üres helyre; a sor megnézett tanúja (Thayer-szócikk vagy vers) megvan
+  kiesesjel     csak „[…]” (és szóköze) a „, ;” alakú üres helyre; a sor megnézett tanúja megvan: a címszó Thayer-szócikke,
+                vagy olyan vers, amely a cellában áll vagy tartalmazza a címszó Strong-számát
   sofista       a `SOFISTA` négy helye, az LSJ „Pl. Sph.” idézetével
 """
 import hashlib
@@ -92,7 +95,83 @@ EGYEB_ZART = {
     ('G0012', 'sz2', "Innen: 'a mélység' tengere:", 'Innen a tengerről mint „mélységről”:'),
     ('G1944', 'sz2', '(Bölcs 3:12 ( Bölcs 3:13 ); Bölcs 14:8>;', '(Bölcs 3:12–13; 14:8;'),
     ('G0647', 'sz4', 'a helyen, We egy ilyennek a másolata.', 'a helyen, közlik egy ilyennek a másolatát.'),
-    ('G3857', 'sz2', 'Delitzsch, We lag das Paradies?', 'Delitzsch, Wo lag das Paradies?')}
+    ('G3857', 'sz2', 'Delitzsch, We lag das Paradies?', 'Delitzsch, Wo lag das Paradies?'),
+    # szóköz a szám mellett
+    ('G4561', 'sz4', 'Sept.622γέροντα', 'Sept. 622 γέροντα'),
+    ('G4893', 'sz4', 'Thucydides8ἅπασιν', 'Thucydides 8 ἅπασιν'),
+    ('G0804', 'sz3', 'Tdf.7ἀσφαλην', 'Tdf.7 ἀσφαλην'),
+    ('G1896', 'sz2', 'Tdf.7ἐφειδον', 'Tdf.7 ἐφειδον')}
+
+# A `szorend` sorai, és az `egyeb` héber szórend- és „… szóra” sorai: csak amit a vak ítélet elfogadott (az új alak a jobb),
+# és nem maradt nyitott. Forrás az ítélettábla, nem a csereterv: naplok/BEOLVASZTAS/thayer/vak/{kulcs,kulcs_teljes,valasz_1..5}.tsv;
+# a sor szövegét az `azon` alapján a valtozaslista.tsv adja. A `test_zc11` újraszámolja. Egy tétel: `vak_lenyomat`.
+VAK_ELFOGADOTT = frozenset('''
+    02e8c511e2110b8c 04332ed5355bc39b 0518af08bf92bb4f 06db259ede21c281 07f5f41f50a5534f 0848fdde9db10fe7
+    08f11405603aca8e 0928a5278099cb40 09bce1575a57fd6a 09e3feb5eddf98ee 0abc563342a37363 0b0787d2ba0725a2
+    0c00f2454403c78d 0c9e4b6a53bbc4e8 0e710e977b7fe302 0fc3f930475df8bf 1135218a07b8f5a4 115a030a03291d30
+    115b9747e37b3715 115f80ad4bb85a65 117f47452ac571dd 133e0ab9e524f451 135b8dd373363662 13fcebb3bd902e03
+    14ac328fb1be2eb6 181013af28a6af62 18dbccfb4f71a99b 198847ead7f02404 19935001b01ec771 19bc5f7fe778d4dd
+    1a447f14bc4169ed 1b488671f250026b 1d05c688b0fb4f14 1e4f5927ca7f9417 1f32774de4503b1c 1fbd3b6b9a8af50d
+    208fcc7e2a647ee9 223c4338784cea6c 23a1a2156496c2d1 2401a6b41a13f836 24bf9a57ce2865b1 2779274ca9b63749
+    279318c251bfbd66 283048659fa932a2 28375c5208b26267 28cd8fabbbbeb6e1 2a713043e18e1bcf 2acc949224c77032
+    2c2d69a3dc6c4021 2c90ebfec9b6227e 2cf656bdb11a7fca 2e0fa8ee015f749b 2e2d9b56c469c9d4 2f6625660ff17623
+    2f74c4e0ceb341e6 31da60a933ff046e 32754157a46fdffc 372ea1142451b3c9 380e2799fd6f3407 38378bb9d8887ac7
+    38fa0df368ec9056 398e878c26a731b8 39ef40c0a34f48e9 3a12f2a8856cca82 3a4f8902ce0f6ff1 3b068cada07bb7f4
+    3c28ea4a7bc84630 3cb9f0f79f6f33be 3ce9c39e8bb9b857 3e659c15382ec344 3e69d0c735dc40a2 3f18f0e04e451712
+    3f371ea9357971e8 3fcd2cae9430639b 40458a50190f0e92 40c517c4d0551fab 40f9297d1ec1a3db 41048f707407cf06
+    41166f5669f0dca2 42b6b401979e10ea 43c6f351a434e089 4466b1232dc8efee 44813329b6339f1a 454434af849dbf29
+    45b12363bff303b6 46a9e33964bd8341 46e368facd5f7f5e 46fc7bdb939cca8f 476ca600b2931ba7 476f781442a8fc60
+    4a6e910f2969027f 4ac6db8013544841 4ae079adbcc8cd17 4b11630c9b538bcf 4bc41411863080cc 4d2f3aad5889a921
+    4d74d466afb6df6f 4da04887f6ce432b 4e2487ca24054eaa 4ea139b0c5dd7521 4efb6079fb199e3b 4f3894742f2ebfde
+    4f3944db7dfaa81a 50697174034d1d99 50f61629596b4dde 52d7aa0ea867e7a3 5389831d684dc455 54973bbf8bd64241
+    54fbb4eeccfac39b 55223a0a894945ea 55729940861501d7 57263533c3194656 5805e7ef4fbcdd3f 582f476a4fae22b4
+    587cda9f16fe8a67 59da0306d141399f 5c3e4ab430a1ba5b 5e735aa60e53d1eb 5f687c877d9d2f81 60f0183f93132fc1
+    61c5ced60e521f3e 61dc00e75ae2a4f2 63600867af7418e6 64043fb5b944fb1c 641faf81911b3326 644ff3c645da9351
+    64add1cf9aca0369 6660f3d89bd28015 6665e3dd57581fb0 670942d3e4bc7747 69088aaf0652d7f2 692f8003fb6eec23
+    6d1e89259107b22b 6dd6dca1a0cb662b 6de2800fc8250c2e 6f757fb863c9206d 7063b319ee4a22e6 70bd7bf26b6ef23b
+    7126f4f2d3f80064 71a04ac0933a8348 71e2cca35c4018a0 72a871b885ea9129 72f9d0607c48ed4d 732b6b392384ab3c
+    737407288dff09b8 73b97c7950f9de69 7503779a0e003776 769b607a0ef2068d 785327dea779ad11 7926db2bca169206
+    795ef1e6d4eaedb0 7aa2ef3b00d77a8c 7aa96b14070c4f92 7ad6fb6d0d2c1dcc 7b31b61e9d33095b 7b4786a1a2e72b0d
+    7c50bb6f8dd7e1f6 7cda90ebf487717c 7e2d075c35697b26 7f6ed2668c075dd6 7fcd87d835e56bd2 807d6fb33ed03bbe
+    818ff028a5c0bb55 820f33a3a4d672f0 83ad10944ae169ba 84f3351fb52229ce 8526d900d7c2b991 852b7d46f6138698
+    858558039b7f9439 85c3077ee99c18d3 8697e28f8f17e17f 86e00aac8cd579cd 86f817e9c09e3bf6 8752e8667cf7a595
+    87d333079f015e7a 88c8a2570e24db0e 8b7ec7f962a7825e 8c2f66c29b812549 8cb1290c0ee2d0e7 8d5a71d25f6c75ee
+    8ddb7bd3449b0b1a 8de7db49acb1b879 8dfc5d83d83f3152 91fa9b0f0862591a 9305b1a4f45971dd 944681dde93f6f05
+    94a48ccbbda8e58e 95230b938d122774 95aa7c190e2df2d5 95b02d6606cac14b 95be4b2822a5e025 965f9a199379b0c3
+    977cdfdceb4bb179 98a4318f2adfff74 9a1b0c22421779f8 9a69895b6b302a7d 9c35a0915e3c5384 9c59505207ea102f
+    9ceb34d0d8c6dd8e 9e31b1664794d10e 9e854136ce6ada5f 9eb57566fe3cb8ce 9ecee30ffd9bd7a8 a16c92463a6a4953
+    a19660ec9613313e a4a8baea506a7ed6 a509f9fd671e8d2a a52083b0c82e4830 a7fd268ea99ce85a a81b978a848454e7
+    a8adba0ef6dc1221 a947e594df835d25 a9a0f82129d320c4 a9ce22df2a1fcc4e a9f51576767b4025 aa787bdeb740964f
+    ac0287a274f6296d ac56d03a14ccda52 af683e436c1ed87b afec936826a6e745 b006d4b54ae7320a b13ce3077cf2730f
+    b1b4128762568ea9 b2005980ee6a49a0 b221fa49ffdb0fca b251ea633ec6d2de b312c44f7141e3e0 b39e0623c7d16865
+    b3e4dfb00df67516 b4687bc58d514cf8 b586c054feeef863 b591dc39955bb9d8 b5de411caaf31306 b5ea8abbb0a5ea69
+    b655da35d48f777e b7b553ffa3bcf863 b9b33d7536c203b8 ba47c10d0ba57139 ba57e31ef247c19d bac50432260fd85b
+    bace43267f15966a bb4ca227f4db25dc bb7e144690f05e8e bb966b2d4ed3390f bbe84bc3ace706e3 bdf4eec47af528a7
+    be63f6a1654fcf56 be66d16db8092a44 befce71a3f99d6b3 bf8919ec0fe940a8 c00665177c2097bc c12a08201de0edf5
+    c1a0dad2b3d7c5dc c3c6d6a00b2cb70f c4db9c9c8fdee841 c599bc98f7ac4440 c78531aafcc2de9a c82859f4a1d5a1ae
+    c88987ef7ccd9cf5 cb4303096743b92c cd4d42a478380171 ce36fd09762e87d1 cedd0495b0d7af4d cf1bef8471c58b23
+    cfb2f9d5782c32d4 d01b9b5f004a448e d17a614ca0389f22 d4141087e1a6bab6 d45b2a4a4d9340d2 d4c634d93bd174e4
+    d5ef41cebb370435 d6233f37e72f215c d62446a385625e4c d6911f7f98cacdf3 d7929b9e2328b876 d7bb8088b6e8853b
+    d88d1209a7608ddd d9ac41fe487ec633 d9b57e511676ef70 da0c23ceb1fb1af0 db6309de5fe68442 dc0b7711a7b74d36
+    dc1095edfe98561c dc5f658de3583700 dcbad3a1324b2cf4 dccedbb935cec5ab dd07ffa4b443fb8a ddc57808b544b8fc
+    e257e3fe624182e3 e37792048cd89655 e3e1e8be8f24b272 e52a6800baec3665 e742a2596004b28d e78ac56f7eaa5976
+    e7e84d8b9467c23d e7f5abf6b1877175 e7fff8776c9548d1 ea768917671c00ee eb0978ef33190e83 eb8a516451140f7d
+    ed58f4f338f66e00 ee2145305210007d ee548c55e537c064 ef2f6f067f941a4e ef8fc43d7e6b41c4 f03ddd8f0657568d
+    f0ba4f7f7fab42a9 f185571aba68a4c1 f233614203fd0285 f30d8cb44e071185 f350bb31c5931420 f4578b7a790b8dcc
+    f559738b3ac075f2 f562eb9dd5c21b6a f5c1b84423e27204 f8786fc3a1669146 f8ba93aa706a185b fafb020b196d94a2
+    fb39e7add5f1f299 fb63f49313bc578d fb98768d2a9f4eac fc7601187f4a1441 fd69fa8840db487a fd6e9c297f2fc1d1
+    fe9c0e9bebfada66 ff9e8f0bbac68fc4
+    '''.split())
+
+
+def vak_lenyomat(strong, jelentes_szam, regi, uj):
+    """A sorhoz kötött lenyomat: a Strong-szám, a jelentés száma és a csere szövege."""
+    return hashlib.sha1('\t'.join((strong, jelentes_szam or '', regi, uj)).encode('utf-8')).hexdigest()[:16]
+
+
+def _vakon_elfogadott(k, regi, uj):
+    return vak_lenyomat(k['strong'], k.get('jelentes_szam'), regi, uj) in VAK_ELFOGADOTT
+
 
 # (strong, sorszam) -> SHA-1(`regi` TAB `uj`); a szöveg az adat/thayer_forras_javitas.tsv jóváhagyott pótlása, elöl egy szóközzel
 BESZURASOK = {
@@ -131,14 +210,20 @@ def _szavak(s):
     return re.findall(r'[^\W\d_]+|\d+', s)
 
 
+def _egy_zarojel(a, b):
+    """Igaz, ha `b` az `a`-ból pontosan egy helyen, egyetlen zárójel törlésével, beírásával vagy cseréjével áll elő
+    („<”, „>” csak törölhető)."""
+    e = len(os.path.commonprefix((a, b)))
+    v = min(len(os.path.commonprefix((a[::-1], b[::-1]))), min(len(a), len(b)) - e)
+    ki, be = a[e:len(a) - v], b[e:len(b) - v]
+    return (len(ki), len(be)) in ((1, 0), (0, 1), (1, 1)) and (not ki or ki in '()[]<>') and (not be or be in '()[]')
+
+
 def _zarojel(k, regi, uj, tanuk):
     if re.sub(r'\s', '', _ZAROJEL.sub('', regi)) != re.sub(r'\s', '', _ZAROJEL.sub('', uj)):
         return 'a zárójelen kívül mást is változtat'
-    a, b = _ZAROJEL.findall(regi), _ZAROJEL.findall(uj)
-    egy = [a[:i] + x + a[i + n:] for i in range(len(a) + 1)
-           for n, x in [(1, [])] + [(n, [z]) for n in (0, 1) for z in '()[]']]      # „<”, „>” csak törölhető
-    if a == b or b not in egy:
-        return 'nem pontosan egy zárójelet töröl, ír be vagy cserél'
+    if not _egy_zarojel(re.sub(r'\s', '', regi), re.sub(r'\s', '', uj)):
+        return 'nem pontosan egy helyen töröl, ír be vagy cserél egy zárójelet'
     if any(f(_ZAROJEL.sub(' ', regi)) != f(_ZAROJEL.sub(' ', uj)) if f is _szavak else f(regi) != f(uj)
            for f in (_szavak, ATEMELT.szamok, ATEMELT.versreszek)) and (k['strong'], k.get('jelentes_szam'), regi, uj) not in ZAROJEL_ZART:
         return 'számot vagy szót olvaszt össze vagy vág ketté'
@@ -146,7 +231,9 @@ def _zarojel(k, regi, uj, tanuk):
 
 
 def _szorend(k, regi, uj, tanuk):
-    return None if _atrendezes(regi, uj) else 'nem csak a héber szavak sorrendje változik'
+    if not _atrendezes(regi, uj):
+        return 'nem csak a héber szavak sorrendje változik'
+    return None if _vakon_elfogadott(k, regi, uj) else 'a sor nincs a vak ítélettel elfogadottak közt'
 
 
 def _heber_betu(k, regi, uj, tanuk):
@@ -156,13 +243,8 @@ def _heber_betu(k, regi, uj, tanuk):
 def _egyeb(k, regi, uj, tanuk):
     if (k['strong'], k.get('jelentes_szam'), regi, uj) in EGYEB_ZART:
         return None
-    if _SZORA.fullmatch(regi) and uj == regi.replace('szóra', 'fordítására használja'):
-        return None
-    if _atrendezes(regi, uj):
-        return None
-    # csak beszúrt szóköz, szám és betű vagy pont és szám között („Sept.622γέροντα”)
-    if uj != regi and uj == re.sub(r'(?<=\d)(?=[^\W\d_])|(?<=[^\W\d_])(?=\d)|(?<=[^\W\d_]{4}\.)(?=\d)', ' ', regi):
-        return None
+    if _SZORA.fullmatch(regi) and uj == regi.replace('szóra', 'fordítására használja') or _atrendezes(regi, uj):
+        return None if _vakon_elfogadott(k, regi, uj) else 'a sor nincs a vak ítélettel elfogadottak közt'
     return 'nem ismert mintájú, és nem áll a zárt listán'
 
 
@@ -183,14 +265,16 @@ def _beszuras(k, regi, uj, tanuk):
     return None
 
 
-def _kiesesjel(k, regi, uj, tanuk):
+def _kiesesjel(k, regi, uj, tanuk, cella, vers_strongok):
     if uj.count(JEL) <= regi.count(JEL) or re.sub(r'\s', '', uj.replace(JEL, '')) != re.sub(r'\s', '', regi.replace(JEL, '')) \
             or not ATEMELT.csak_jelet_ir(regi, uj):
         return 'nem csak „[…]” jelet ír be'
     if any(not re.search(r'[,;]\s*$', uj[:m.start()]) or not re.match(r'\s*;', uj[m.end():]) for m in re.finditer(re.escape(JEL), uj)):
         return 'a jel nem két írásjel közti üres helyen áll'
-    if not any(nev == 'MACULA_GOROG' or nev == 'THAYER' and hely == k['strong'] for nev, hely, _idezet in tanuk):
-        return 'nincs megnézett tanúja (a szócikk Thayer-szövege vagy a vers)'
+    if not any(nev == 'THAYER' and hely == k['strong'] or nev == 'MACULA_GOROG'
+               and (re.search(r'(?<![^\W_])%s(?!\d)' % re.escape(hely), cella) or k['strong'] in vers_strongok(hely))
+               for nev, hely, _idezet in tanuk):
+        return 'nincs megnézett tanúja (a szócikk Thayer-szövege, vagy a cellában álló, ill. a címszót tartalmazó vers)'
     return None
 
 
@@ -206,9 +290,10 @@ _SZABALYOK = {'arva_jel': _arva_jel, 'zarojel': _zarojel, 'szorend': _szorend, '
               'ketseges_nev': _ketseges_nev, 'beszuras': _beszuras, 'kiesesjel': _kiesesjel, 'sofista': _sofista}
 
 
-def tartalom_baj(osztaly, tabla, kulcs, ok, regi, uj, tanuk):
+def tartalom_baj(osztaly, tabla, kulcs, ok, regi, uj, tanuk, cella='', vers_strongok=lambda hely: ()):
     """Az osztály tartalmi szabályának hibája vagy None. `kulcs`: a kulcs mezői; `tanuk`: [(név, hely, idézet)], a sor
-    megtalált tételei."""
+    megtalált tételei. A `kiesesjel` vers-tanújához: `cella` a cella mai szövege, `vers_strongok(hely)` a vers
+    Strong-számai."""
     if osztaly not in _SZABALYOK:
         return 'ismeretlen osztály: %s' % osztaly[:40]
     if OK_OSZTALY.get(ok) != osztaly:
@@ -217,7 +302,8 @@ def tartalom_baj(osztaly, tabla, kulcs, ok, regi, uj, tanuk):
         return 'a `%s` osztály nem írhatja ezt a táblát: %s' % (osztaly, tabla)
     if not re.fullmatch(r'G\d{4}', kulcs.get('strong', '')):
         return 'a kulcsban nincs Strong-szám'
-    baj = _SZABALYOK[osztaly](kulcs, regi, uj, tanuk)
+    tobbi = (cella, vers_strongok) if osztaly == 'kiesesjel' else ()
+    baj = _SZABALYOK[osztaly](kulcs, regi, uj, tanuk, *tobbi)
     return baj and '`%s`: %s' % (osztaly, baj)
 
 
