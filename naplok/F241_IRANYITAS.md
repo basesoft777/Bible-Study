@@ -896,5 +896,6 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **KI16.8:** mind a 16 javasolt mondat (`naplok/KI16_8_ELOKESZITES/javasolt_mondatok.tsv`, a `claude/f241-ki16-8-elokeszites` ágon) jóváhagyva; beírás a KI16.8-ban, a legutolsó adatírás után.
 - **N137:** „1.a — ember ellen (a teljes szakaszban 5 hivatkozás)”
 - **N149:** „A többi szónál egyetlen szótári alak sem éri el ezt az arányt (a rokon alakok, például az »erőszak« és az »erőszakosság«, itt külön számítanak), vagy a szó kevesebb mint 3 helyen áll, ezért…” (a mondat folytatása változatlan).
-- **NEM volt a kérdésben:** az N218 hat „Forrás:” sora és a 4.H2 „a teljes szócikk magyar fordítása olvasható” mondata.
+- **N218, a hat „Forrás:” sor** (a kérdés: „Megjelenhet a két cikkben a hat teljesebb »Forrás:« sor?”; a szerkesztő, 2026-12-24, szó szerint: „Igen, megjelenhet a hat teljesebb forrássor”): a hat sor (`naplok/KI16_8_ELOKESZITES/n218.tsv`, a `claude/f241-ki16-8-elokeszites` ágon) jóváhagyva; beírás a KI16.8-ban, a legutolsó adatírás után.
+- **NEM volt a kérdésben, nyitott marad:** a 4.H2 „a teljes szócikk magyar fordítása olvasható” mondata.
 - **Érinti:** KI16.8, KI25.1.
