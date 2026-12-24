@@ -169,14 +169,18 @@ SIRALMAK_FEJEZETEI = 5
 
 
 def _sir_sirak(rest):
-    """A „Sir” utáni rész („24:5”, „4:1-6:3”, „24”) túlnyúlik-e a Siralmak 5 fejezetén."""
-    fejezetek, volt_vers = [], False
-    for resz in rest.split("-"):
-        fejezet, kettospont, _ = resz.partition(":")
-        if kettospont or not volt_vers:  # a „2:8-10” 10-e vers, nem fejezet
-            fejezetek.append(fejezet.strip())
-        volt_vers = volt_vers or bool(kettospont)
-    return any(f.isdigit() and int(f) > SIRALMAK_FEJEZETEI for f in fejezetek)
+    """A „Sir” utáni rész („24:5”, „24,5”, „4:1-6:3”, „24”) túlnyúlik-e a Siralmak 5 fejezetén.
+
+    Megengedőbb, mint a `parse_igehely`: a `tsk` a nem elemezhető alakra is n=0 sort írna."""
+    volt_vers = False
+    for resz in re.split(r"[-–—]", rest):
+        m = re.match(r"\s*(\d+)\s*([:.,]?)", resz)
+        if not m:
+            continue
+        if (m.group(2) or not volt_vers) and int(m.group(1)) > SIRALMAK_FEJEZETEI:
+            return True  # a „2:8-10” 10-e vers, nem fejezet
+        volt_vers = volt_vers or bool(m.group(2))
+    return False
 
 
 def sir_ellenorzes(args):

@@ -151,7 +151,8 @@ class SirakKonyve(unittest.TestCase):
 
     def test_6_fejezettol_hiba_proveniencia_nelkul(self):
         for nev, args in ALPARANCSOK.items():
-            for hely in ('Sir 6:1', 'Sir 24:5', 'Sir.24.5', 'Sir.2.8'):
+            for hely in ('Sir 6:1', 'Sir 24:5', 'Sir 24,5', 'Sir 24.5', 'Sir 24', 'Sir 24:5a', 'Sir 4:1-6:3',
+                         'Sir 4:1–6:3', 'Sir 5–7', 'Sir.24.5', 'Sir.2.8'):
                 with self.subTest(nev, hely=hely):
                     kod, ki, hiba = futtat(*args(hely))
                     self.assertNotEqual(kod, 0)
@@ -172,6 +173,12 @@ class SirakKonyve(unittest.TestCase):
             for hely in ('Sir 2:8-10', 'Sir 1:20-2:8', 'Sir 5'):
                 with self.subTest(nev, hely=hely):
                     self.assertEqual(futtat(*ALPARANCSOK[nev](hely))[0], 0)
+
+    def test_sir_sirak(self):
+        for resz, vart in (('5', False), ('6', True), ('2:8-10', False), ('2:8–10', False), ('2,17', False),
+                           ('2.17', False), ('5:1-24:5', True), ('1-24', True), ('2:8-6,1', True)):
+            with self.subTest(resz):
+                self.assertEqual(L._sir_sirak(resz), vart)
 
     def test_mas_konyvet_nem_erint(self):
         self.assertEqual(futtat('tsk', 'Jób 24:5')[2], '')
