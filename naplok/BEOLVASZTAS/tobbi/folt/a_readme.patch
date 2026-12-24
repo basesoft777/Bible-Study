@@ -1,0 +1,50 @@
+diff --git a/konkordancia/Karoli_kereszthivatkozasok_README.md b/konkordancia/Karoli_kereszthivatkozasok_README.md
+index 0d60d7879..1c6e1b6f2 100644
+--- a/konkordancia/Karoli_kereszthivatkozasok_README.md
++++ b/konkordancia/Karoli_kereszthivatkozasok_README.md
+@@ -70,7 +70,7 @@ nyitott, tényleges összevetéssel eldöntendő kérdés.
+ |---|---|
+ | Feldolgozott versek (teljes Biblia) | 31 168 |
+ | Versek, amikhez van kereszthivatkozás | 19 817 |
+-| Generált sorok (= összes kereszthivatkozás) | 32 407 |
++| Generált sorok (= összes kereszthivatkozás) | 32 407 (a KI23.3 rövidítése óta a táblában 23 979) |
+ | Fájlméret | ~1,1 MB |
+ 
+ **Validáció — Gen.1.1:** pontosan **8** kereszthivatkozás generálódott, számjegyre
+@@ -88,14 +88,20 @@ fájlból — nincs üres sor.
+ 
+ ## Forráshiba: másolt jegyzet-listák (N-F156a, 2026-11-02)
+ 
+-A tábla a forrás XML-hez **hű**: az `eszkozok/karoli_kh_osis_konverzio.py` (a fenti módszer újraírása) a HunKar
+-commit `0e244494dd190e4a6b132c1afddfa307e73792f8` `hunkaroli_rev.osis.xml`-jéből mind a 32 407 sort a jelenlegi táblával soronként
++A generált (nyers) tábla a forrás XML-hez **hű**: az `eszkozok/karoli_kh_osis_konverzio.py` (a fenti módszer újraírása) a HunKar
++commit `0e244494dd190e4a6b132c1afddfa307e73792f8` `hunkaroli_rev.osis.xml`-jéből mind a 32 407 sort a nyers táblával soronként
+ azonosan állítja elő (0 eltérés). A hiba a **forrásban** van: sok vershez a jegyzet másik vers listáját hordozza (pl. `Act.2.18`–`2.47`
+-= `Act.7.5`–`7.34` listái). Az eredeti, helyes listák ebből a forrásból nem nyerhetők vissza, ezért a főtábla változatlan (nyers-hű), a
++= `Act.7.5`–`7.34` listái). Az eredeti, helyes listák ebből a forrásból nem nyerhetők vissza, ezért a főtábla akkor változatlan maradt (nyers-hű), a
+ gyanús forrásversek a `Karoli_kereszthivatkozasok_gyanus.tsv`-ben állnak (`eszkozok/karoli_kh_gyanus_general.py`; osztály `blokk`:
+ konstans eltolású másolat-blokk, a legerősebb bizonyíték; `egyedi`: nagyobb hamis-pozitív kockázat). **A fogyasztók a gyanús
+ forrásverseket kihagyják** (`eszkozok/karoli_kh_szuro.py`). Jelentés: `naplok/N_F156a_jelentes.md`.
+ 
++**Frissítés (KI23.3): a főtábla rövidült.** A MEK 00161 által meg nem erősített sorok kikerültek, a megerősített MEK-sorok
++bekerültek: a `Karoli_kereszthivatkozasok.tsv` ma 23 979 sor (13 132 forrásvers), a változás soronként visszavonható
++(`naplok/BEOLVASZTAS/karoli_kh/naplo.tsv`). A nyers HunKar-tábla a git-objektumból olvasható
++(`eszkozok/karoli_kh_mek.py` `hunkar_nyers`, SHA-256-tal ellenőrizve; teljes git-történet kell hozzá); a másolt
++jegyzet-listákat mérő eszközök ezt olvassák.
++
+ **Frissítés (F177, 2026-11-09): a karantén megszűnt.** A fogyasztók a MEK 00161 kiadással összevetett, háromszintű
+ `konkordancia/Karoli_KH_javitott.tsv`-ből szűrnek (`eszkozok/karoli_kh_szuro.py`: a `megerositett` szint jut át, a `kiesik` és
+ a `jelolt` nem); a `Karoli_kereszthivatkozasok_gyanus.tsv` archív. Leírás: `konkordancia/Karoli_KH_MEK_README.md`.
+diff --git a/konkordancia/README.md b/konkordancia/README.md
+index 9cb5e76b5..47d9184a2 100644
+--- a/konkordancia/README.md
++++ b/konkordancia/README.md
+@@ -75,7 +75,7 @@ Generált tábla (`naplok/KAROLI_KK4_tabla_veglegesit.py`; kézzel nem szerkeszt
+ 
+ - **F146 (DT-F146b):** a Jóel Károli 2:28–3:21 = MT 3:1–4:21 (26 sor) is `KEZI` kitöltött `igehely_mt`-vel, `forras=macula_mt_f146`; itt a Károli-szám **azonos** a KJV-számmal, csak az MT tér el (Károli = KJV ≠ MT). Az `igehely_mt` a TAHOT↔Macula-MT mérésből (`naplok/F146_mt_felmeres.tsv`), KJV-tanúval (`naplok/F146_joel_kjv_tanu.py`). A felmérésben még üresen álló, eltérő számozású sorokat (pl. Mal 4, Jób 41, Neh 4/10, 1Krón 6) a KI23.13 töltötte ki: 924 hibás vagy hiányzó MT-szám javítva, két tanúval (`naplok/F241_KI23_13_jelentes.md`).
+ 
+-A javított sorok verziózott kézi bemenete a `Karoli_versmegfeleltetes_javitas.tsv` (372 sor: F117 346, F146 26; soronkénti proveniencia), az alkalmazó modul az `eszkozok/versmegf_javitas.py` (halmaz-őrrel). Ismert korlát: a KJV-oldalt a szöveg-összevetés csak a Strong-címkézett szavakból olvasta (`KJV_Strongs_teljes.tsv`); a versfélen, mondathatáron vagy fejezetváltón múló 28 ítélet a teljes KJV-szövegen újraellenőrizendő (N-F117c).
++A javított sorok (436: F117 346, F146 és F241.Z16 90) a táblában állnak; a korábbi kézi bemenet, a `Karoli_versmegfeleltetes_javitas.tsv` a KI23.3 óta üres (csak a fejléce és a megjegyzései maradtak), a sorokat a `naplok/BEOLVASZTAS/tobbi/versmegf_zar.tsv` sorhash-zára őrzi (`eszkozok/versmegf_javitas.py`, `naplo_or`). Ismert korlát: a KJV-oldalt a szöveg-összevetés csak a Strong-címkézett szavakból olvasta (`KJV_Strongs_teljes.tsv`); a versfélen, mondathatáron vagy fejezetváltón múló 28 ítélet a teljes KJV-szövegen újraellenőrizendő (N-F117c).
+ 
+ ## Forrás
+ 

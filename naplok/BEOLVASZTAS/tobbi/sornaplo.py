@@ -13,7 +13,11 @@ beolvasztó) nem elég: a Károli-kereszthivatkozás nyers táblája és az LXX-
     python …/sornaplo.py ujramer LISTA [--tokenek FAJL]                        a mai fán a helyek és hash-ek állnak-e
 Mindenhol: `--gyoker MAPPA` (a tábla gyökere; alapértelmezés a repó; más gyökérnél a `lista` `--ki`-t kér).
 
-FORMÁTUM. Lista és napló: `#` fejlécsor (`tabla=`, `alap_sha256=`, `alap_sorok=`), oszlopfej, TSV-sorok. A régi és az új
+FORMÁTUM. Lista: `#` fejlécsor (`tabla=`, `alap_sha256=`, `alap_sorok=`, `alap=<commit>`), oszlopfej, TSV-sorok. A napló a
+közös beolvasztó naplóalakja (`beolvaszt.Naplo`), saját sornaplóként: `# BEOLVASZTÁSI NAPLÓ | lanc=… | alap=… |
+fogyasztó nem olvassa | fajta=sajat_sornaplo | orzo=eszkozok/teszt_sornaplok.py | tabla=… | alap_sha256=… | alap_sorok=…`;
+oszlopai a közös `NAPLO_OSZLOPOK`: `mezo` = a művelet, `kulcs` = `hely=…|sor_hash=…|lista_azon=…`, `pozicio` = 0,
+`fajta` = `csere` vagy `visszavonas`, `azon` = `<lánc>-00001`. A régi és az új
 sor JSON-karakterláncként áll (tab = `\\t`), így tab nélküli és visszaalakítható. `hely`: a sor sorszáma az ALAP-fájlban
 (1 = az első sor, az oszlopfej); beszúrásnál `N.k` = az alap N. sora után a k. helyen. `sor_hash`: a régi sor (beszúrásnál
 az új sor) SHA-1-e. Az alap a naplóból és a mai táblából visszafejthető (git nem kell); a tábla = alap + az élő
@@ -25,6 +29,7 @@ import collections
 import hashlib
 import json
 import os
+import subprocess
 import sys
 
 sys.stdout.reconfigure(encoding='utf-8')
@@ -38,9 +43,13 @@ sys.path.insert(0, os.path.join(ROOT, 'eszkozok'))
 SAJAT = 'naplok/BEOLVASZTAS/tobbi/sornaplo.py'
 TS = '2026-12-23'
 LISTA_CIM = '# GENERÁLT: ' + SAJAT
-NAPLO_CIM = '# SORNAPLÓ'
+NAPLO_CIM = '# BEOLVASZTÁSI NAPLÓ'
+ORZO = 'eszkozok/teszt_sornaplok.py'
+LANCNEV = {'kh': 'karoli_kh', 'hid': 'lxx_hid'}
 LISTA_OSZLOPOK = ('azon', 'muvelet', 'tabla', 'hely', 'regi', 'uj', 'sor_hash', 'ok', 'tanuk', 'indok', 'proveniencia')
-NAPLO_OSZLOPOK = LISTA_OSZLOPOK + ('lista_azon', 'vonatkozik')
+# a közös naplóalak (beolvaszt.NAPLO_OSZLOPOK; a teszt összeveti)
+NAPLO_OSZLOPOK = ('azon', 'lanc', 'fajta', 'tabla', 'kulcs', 'mezo', 'pozicio', 'regi', 'uj', 'ok', 'tanuk', 'indok',
+                  'proveniencia', 'vonatkozik')
 INVERZ = {'sor_torles': 'sor_beszuras', 'sor_beszuras': 'sor_torles', 'sor_modositas': 'sor_modositas'}
 KH_FEJ = ['Igehely', 'Kapcsolódó igehely', 'Kapcsolódó igehely magyar megjelenítése']
 HID_FEJ = ['hebrew_strong', 'greek_strong', 'count']
@@ -237,8 +246,8 @@ def lista_olvas(ut):
     if not cimek or not cimek[0].startswith(LISTA_CIM) or tuple(oszlop) != LISTA_OSZLOPOK:
         raise Hiba('%s: nem sorlista (fejléc)' % ut)
     fej = fejmezok(cimek[0])
-    if not all(fej.get(x) for x in ('tabla', 'alap_sha256', 'alap_sorok')):
-        raise Hiba('%s: a fejlécből hiányzik a tabla / alap_sha256 / alap_sorok' % ut)
+    if not all(fej.get(x) for x in ('tabla', 'alap_sha256', 'alap_sorok', 'alap')):
+        raise Hiba('%s: a fejlécből hiányzik a tabla / alap_sha256 / alap_sorok / alap' % ut)
     if any(s['tabla'] != fej['tabla'] for s in sorok):
         raise Hiba('%s: idegen tábla egy sorban' % ut)
     if len({s['azon'] for s in sorok}) != len(sorok):
@@ -248,13 +257,35 @@ def lista_olvas(ut):
 
 
 def naplo_olvas(ut):
+    """-> (fejléc-mezők, sorok a belső alakban: a közös naplóoszlopokból a `mezo` a művelet, a `kulcs` bontva)."""
     cimek, oszlop, sorok = tsv_olvas(ut)
     if not cimek or not cimek[0].startswith(NAPLO_CIM) or tuple(oszlop) != NAPLO_OSZLOPOK:
         raise Hiba('%s: nem sornapló (fejléc)' % ut)
+    fej = fejmezok(cimek[0])
+    if fej.get('fajta') != 'sajat_sornaplo' or not all(fej.get(x) for x in ('lanc', 'alap', 'tabla', 'alap_sha256',
+                                                                             'alap_sorok')):
+        raise Hiba('%s: nem saját sornapló, vagy hiányos a fejléce' % ut)
+    ki = []
     for n, s in enumerate(sorok, 1):
-        if s['azon'] != 's-%05d' % n:
+        if s['azon'] != '%s-%05d' % (fej['lanc'], n) or s['lanc'] != fej['lanc']:
             raise Hiba('%s: a %d. naplósor azonosítója hibás: %s' % (ut, n, s['azon']))
-    return fejmezok(cimek[0]), sorok
+        if s['fajta'] != ('visszavonas' if s['vonatkozik'] else 'csere'):
+            raise Hiba('%s: %s: a fajta nem illik a `vonatkozik` mezőhöz' % (ut, s['azon']))
+        k = dict(x.partition('=')[::2] for x in s['kulcs'].split('|'))
+        if set(k) != {'hely', 'sor_hash', 'lista_azon'}:
+            raise Hiba('%s: %s: hibás kulcs: %r' % (ut, s['azon'], s['kulcs']))
+        ki.append(dict(azon=s['azon'], muvelet=s['mezo'], tabla=s['tabla'], hely=k['hely'], regi=s['regi'], uj=s['uj'],
+                       sor_hash=k['sor_hash'], ok=s['ok'], tanuk=s['tanuk'], indok=s['indok'],
+                       proveniencia=s['proveniencia'], lista_azon=k['lista_azon'], vonatkozik=s['vonatkozik']))
+    return fej, ki
+
+
+def naplo_sor(lanc, e):
+    """A belső alak -> a közös naplóoszlopok."""
+    return dict(azon=e['azon'], lanc=lanc, fajta='visszavonas' if e['vonatkozik'] else 'csere', tabla=e['tabla'],
+                kulcs='hely=%s|sor_hash=%s|lista_azon=%s' % (e['hely'], e['sor_hash'], e['lista_azon']),
+                mezo=e['muvelet'], pozicio='0', regi=e['regi'], uj=e['uj'], ok=e['ok'], tanuk=e['tanuk'],
+                indok=e['indok'], proveniencia=e['proveniencia'], vonatkozik=e['vonatkozik'])
 
 
 def elok(sorok):
@@ -291,10 +322,11 @@ def helyet_keres(e, alap, hashek):
     return dict(e, hely=str(talalat[0]))
 
 
-def tervez(gyoker, lista_ut, naplo=None):
+def tervez(gyoker, lista_ut, naplo=None, lanc=None, orzo=None):
     """A lista alkalmazásának terve, írás nélkül: -> (tabla_rel, uj_naplosorok, uj_bajt, fej, mai_sorszam, uj_sorszam)."""
     lfej, lsorok = lista_olvas(lista_ut)
     rel = lfej['tabla']
+    nfej = None
     if naplo and os.path.exists(naplo):
         nfej, regi_sorok, elo, alap, mai, eol = allapot(gyoker, naplo)
         if nfej['tabla'] != rel:
@@ -307,22 +339,27 @@ def tervez(gyoker, lista_ut, naplo=None):
     hashek = collections.defaultdict(list)
     for i, s in enumerate(alap, 1):
         hashek[sha1(s)].append(i)
+    lanc = (nfej or {}).get('lanc') or lanc or LANCNEV.get(lfej['lista'], lfej['lista'])
     ujak = []
     for n, e in enumerate(lsorok, 1):
         e = helyet_keres(e, alap, hashek)
-        ujak.append(dict(e, azon='s-%05d' % (len(regi_sorok) + n), lista_azon=e['azon'], vonatkozik=''))
+        ujak.append(dict(e, azon='%s-%05d' % (lanc, len(regi_sorok) + n), lista_azon=e['azon'], vonatkozik=''))
     uj = alkalmaz_sorok(alap, elo + ujak)
-    fej = {'tabla': rel, 'alap_sha256': lfej['alap_sha256'], 'alap_sorok': lfej['alap_sorok']}
+    fej = {'tabla': rel, 'alap_sha256': lfej['alap_sha256'], 'alap_sorok': lfej['alap_sorok'], 'lanc': lanc,
+           'alap': (nfej or lfej)['alap'], 'orzo': (nfej or {}).get('orzo') or orzo or ORZO}
     return rel, ujak, tabla_bajt(uj, eol), fej, len(mai), len(uj)
 
 
 def naplo_bovit(naplo, fej, ujak):
     elo = ''
     if not os.path.exists(naplo):
-        elo = '%s | tabla=%s | alap_sha256=%s | alap_sorok=%s | fogyasztó nem olvassa\n%s\n' % (
-            NAPLO_CIM, fej['tabla'], fej['alap_sha256'], fej['alap_sorok'], '\t'.join(NAPLO_OSZLOPOK))
+        os.makedirs(os.path.dirname(os.path.abspath(naplo)), exist_ok=True)
+        elo = ('%s | lanc=%s | alap=%s | fogyasztó nem olvassa | fajta=sajat_sornaplo | orzo=%s | tabla=%s | '
+               'alap_sha256=%s | alap_sorok=%s\n%s\n') % (NAPLO_CIM, fej['lanc'], fej['alap'], fej['orzo'], fej['tabla'],
+                                                        fej['alap_sha256'], fej['alap_sorok'],
+                                                        '\t'.join(NAPLO_OSZLOPOK))
     with open(naplo, 'ab') as f:
-        f.write((elo + sorok_szoveg(NAPLO_OSZLOPOK, ujak)).encode('utf-8'))
+        f.write((elo + sorok_szoveg(NAPLO_OSZLOPOK, [naplo_sor(fej['lanc'], e) for e in ujak])).encode('utf-8'))
 
 
 def kiir(gyoker, rel, naplo, fej, ujak, bajt):
@@ -350,7 +387,7 @@ def cmd_proba(a):
 
 
 def cmd_alkalmaz(a):
-    rel, ujak, bajt, fej, regi_db, uj_db = tervez(a.gyoker, a.lista_ut, a.naplo)
+    rel, ujak, bajt, fej, regi_db, uj_db = tervez(a.gyoker, a.lista_ut, a.naplo, a.lanc, a.orzo)
     if not ujak:
         print('üres lista, nincs teendő')
         return
@@ -368,7 +405,7 @@ def cmd_ellenoriz(a):
           % (fej['tabla'], len(alap), fej['alap_sha256'][:12], len(elo), len(sorok), len(mai)))
 
 
-def visszavonas_sorok(sorok, azon, indok):
+def visszavonas_sorok(sorok, azon, indok, lanc):
     if not indok.strip() or '\t' in indok or '\n' in indok or '\r' in indok:
         raise Hiba('az indok kötelező, tab és sortörés nélkül')
     elo = {s['azon']: s for s in elok(sorok)}
@@ -385,14 +422,14 @@ def visszavonas_sorok(sorok, azon, indok):
         if azon not in elo:
             raise Hiba('%s: már vissza van vonva' % azon)
         cel = [x]
-    return [dict(s, azon='s-%05d' % (len(sorok) + n), muvelet=INVERZ[s['muvelet']], regi=s['uj'], uj=s['regi'],
+    return [dict(s, azon='%s-%05d' % (lanc, len(sorok) + n), muvelet=INVERZ[s['muvelet']], regi=s['uj'], uj=s['regi'],
                  ok='VISSZAVONAS', tanuk='', indok=indok, proveniencia='manual', vonatkozik=s['azon'])
             for n, s in enumerate(cel, 1)]
 
 
 def cmd_visszavon(a):
     fej, sorok, elo, alap, mai, eol = allapot(a.gyoker, a.naplo)
-    ujak = visszavonas_sorok(sorok, a.azon, a.indok)
+    ujak = visszavonas_sorok(sorok, a.azon, a.indok, fej['lanc'])
     halott = {s['vonatkozik'] for s in ujak}
     uj = alkalmaz_sorok(alap, [s for s in elo if s['azon'] not in halott])
     print('%s: %d naplósor visszavonása; %d -> %d sor' % (fej['tabla'], len(ujak), len(mai), len(uj)))
@@ -414,9 +451,26 @@ def bejegyzes(muvelet, tabla, hely, regi, uj, ok, tanuk, indok, proveniencia):
                 indok=indok, proveniencia=proveniencia)
 
 
-def lista_szoveg(nev, rel, alap, eol, sorok, scope, forras, elotag, tovabbi=''):
-    cim = '%s lista %s | tabla=%s | alap_sha256=%s | alap_sorok=%d%s | scope=%s | forras=%s | ts=%s' % (
-        LISTA_CIM, nev, rel, sha256(tabla_bajt(alap, eol)), len(alap), tovabbi, scope, forras, TS)
+def alap_commit(*relek):
+    """A megnevezett táblákat utoljára módosító commit a repóban (a lista alapja). Ha egy tábla a munkafában eltér a
+    commitban állótól (nem commitolt módosítás), Hiba."""
+    def git(*argv):
+        r = subprocess.run(['git', '-C', ROOT] + list(argv), capture_output=True)
+        if r.returncode:
+            raise Hiba('git %s: %s' % (' '.join(argv), r.stderr.decode('utf-8', 'replace').strip()))
+        return r.stdout
+    sha = git('log', '-1', '--format=%H', '--', *relek).decode().strip()
+    if not sha:
+        raise Hiba('nincs commit a táblákra: %s' % ', '.join(relek))
+    for rel in relek:
+        if git('show', '%s:%s' % (sha, rel)) != olvas_bajt(tabla_ut(ROOT, rel)):
+            raise Hiba('%s: a tábla eltér az utolsó módosító commitban állótól' % rel)
+    return sha
+
+
+def lista_szoveg(nev, rel, alap, eol, sorok, scope, forras, elotag, tovabbi='', commit='0' * 40):
+    cim = '%s lista %s | tabla=%s | alap_sha256=%s | alap_sorok=%d | alap=%s%s | scope=%s | forras=%s | ts=%s' % (
+        LISTA_CIM, nev, rel, sha256(tabla_bajt(alap, eol)), len(alap), commit, tovabbi, scope, forras, TS)
     for n, s in enumerate(sorok, 1):
         s['azon'] = '%s-%05d' % (elotag, n)
     return cim + '\n' + '\t'.join(LISTA_OSZLOPOK) + '\n' + sorok_szoveg(LISTA_OSZLOPOK, sorok)
@@ -470,7 +524,8 @@ def kh_lista(gyoker):
                                '\t'.join(r[o] for o in KH_FEJ), 'KH_MEK_UJ', 'MEK',
                                'DT650, DT651: csak a MEK-ben álló, megerősített sor; %s' % j[4], j[5]))
     szoveg = lista_szoveg('kh', rel, alap, eol, sorok, '%s × %s' % (rel, javitott_rel),
-                          'eszkozok/karoli_kh_szuro.py (egyedi, elfogad, mek_sorok)', 'kh')
+                          'eszkozok/karoli_kh_szuro.py (egyedi, elfogad, mek_sorok)', 'kh',
+                          commit=alap_commit(rel))
     ossz = 'kh: alap %d adatsor; törlés %d (%s), beszúrás %d; marad %d; utána %d adatsor' % (
         len(alap) - 1, len(sorok) - sorszam, ', '.join('%s %d' % x for x in sorted(db.items()) if x[0] != 'KH_MEK_UJ'),
         sorszam, marad, marad + sorszam)
@@ -563,7 +618,8 @@ def hid_lista(gyoker, tokenek_ut):
                              'HID_UJ', k, ('0', db)))
     szoveg = lista_szoveg('hid', rel, alap, eol, sorok, '%s × %d token × konkordancia/Macula_heber_*.tsv'
                           % (rel, len(tokenek)), 'eszkozok/lxx_strong_javitas.py bridge_sorok', 'hid',
-                          ' | tokenek=%d | tokenek_sha256=%s' % (len(tokenek), tsha))
+                          ' | tokenek=%d | tokenek_sha256=%s' % (len(tokenek), tsha),
+                          commit=alap_commit(rel))
     # önellenőrzés: a lista alkalmazása pontosan a bridge_sorok kimenete, sorrenddel
     vart = [alap[0]] + ['\t'.join((r['hebrew_strong'], r['greek_strong'], r['count'])) for r in ujsorok]
     if alkalmaz_sorok(alap, sorok) != vart:
@@ -674,6 +730,8 @@ def parancssor():
     p = mod('alkalmaz', cmd_alkalmaz)
     p.add_argument('lista_ut')
     p.add_argument('naplo')
+    p.add_argument('--lanc', help='a napló lánca (alap: kh -> karoli_kh, hid -> lxx_hid)')
+    p.add_argument('--orzo', help='az őrző teszt (alap: %s)' % ORZO)
     p.add_argument('--ir', action='store_true')
     p = mod('ellenoriz', cmd_ellenoriz)
     p.add_argument('naplo')

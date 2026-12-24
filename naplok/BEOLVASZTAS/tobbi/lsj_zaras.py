@@ -6,6 +6,7 @@ import collections, os, sys
 sys.stdout.reconfigure(encoding='utf-8'); sys.stderr.reconfigure(encoding='utf-8')
 ITT = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ITT)
 from lsj_vak_minta import tabla, J, GY  # noqa: E402
+from sornaplo import alap_commit  # noqa: E402
 # a gazda ítélete (manual): a Macula vagy a Strong-szótár itt más szót vagy más tövet ad (MERES.md 5.)
 ELLENTMOND = {'G0471', 'G0925', 'G1452', 'G2082', 'G2277', 'G3391', 'G4275', 'G4668',
               'G2046', 'G2442', 'G4483', 'G4833', 'G5315'}
@@ -47,7 +48,7 @@ J_JAV, eredmeny = J.betolt(os.path.join(GY, J.TABLA)), []
 ARANY = '%.1f' % (4271 * 1000 // 4274 / 10)     # a hibafajtán (egy szócikkes kulcs) mért arány, lefelé kerekítve (MERES.md 5.)
 fej = list(sorok[0])
 with open(os.path.join(ITT, 'lsj_csere_irhato.tsv'), 'w', encoding='utf-8', newline='\n') as f:
-    f.write('# GENERÁLT: naplok/BEOLVASZTAS/tobbi/lsj_zaras.py | scope=a lsj_zaras.tsv `irhato` perseus_* sorai | forras=lsj_csere.tsv + lsj_vak_itelet.tsv + lsj_regi_alak.tsv | ts=2026-12-23\n' + '\t'.join(fej) + '\n')
+    f.write('# GENERÁLT: naplok/BEOLVASZTAS/tobbi/lsj_zaras.py | scope=a lsj_zaras.tsv `irhato` perseus_* sorai | forras=lsj_csere.tsv + lsj_vak_itelet.tsv + lsj_regi_alak.tsv | alap=%s | ts=2026-12-23\n' % alap_commit('konkordancia/LSJ_teljes.tsv') + '\t'.join(fej) + '\n')
     for r in sorok:
         s = r['kulcs'].split('=')[1]
         if s not in jo:

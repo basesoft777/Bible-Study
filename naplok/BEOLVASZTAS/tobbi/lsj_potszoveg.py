@@ -10,6 +10,7 @@ import collections, os, re, sys, unicodedata
 sys.stdout.reconfigure(encoding='utf-8'); sys.stderr.reconfigure(encoding='utf-8')
 ITT = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ITT)
 from lsj_vak_minta import tabla  # noqa: E402
+from sornaplo import alap_commit  # noqa: E402
 # a megjelölt, de átnézés után helykitöltőnek bizonyult sor: G3801 (a kifejezés maga hat görög szó, utána csak „no Definition found”)
 ATNEZVE = {'G3801'}
 KEZI = {'G4555': 'jelentés is áll benne („sardine”)', 'G0095': 'LSJ-szerű utaló („see …”)', 'G0147': 'LSJ-szerű utaló, határozói alakkal („see … Adv.”)',
@@ -40,7 +41,7 @@ def main():
             csere.append(('konkordancia/LSJ_teljes.tsv', 'Strong_padded=' + s, 'Teljes_szocikk', '1/1', t, '', 'lsj_potszoveg_torles', '-',
                           'a modul helykitöltő szövege, nem LSJ (%s); a szerkesztő, 2026-12-23: „Igen, törölhető”' % o,
                           'scope=lsj_nincs_szocikk A1–A4 | forras=lsj_potszoveg.py | ts=2026-12-23', '-', r['cella_hash']))
-    fejsor = '# GENERÁLT: naplok/BEOLVASZTAS/tobbi/lsj_potszoveg.py | scope=732 nincs_szocikk sor | forras=lsj_nincs_szocikk.tsv + manual átnézés (claude-opus-5-6) | ts=2026-12-23'
+    fejsor = '# GENERÁLT: naplok/BEOLVASZTAS/tobbi/lsj_potszoveg.py | scope=732 nincs_szocikk sor | forras=lsj_nincs_szocikk.tsv + manual átnézés (claude-opus-5-6) | alap=%s | ts=2026-12-23' % alap_commit('konkordancia/LSJ_teljes.tsv')
     for nev, fej, sorok in (('lsj_potszoveg.tsv', 'strong osztaly allapot ok cella_hash regi', ki),
                             ('lsj_potszoveg_csere.tsv', 'tabla kulcs mezo elofordulas regi uj ok tanuk indok proveniencia regi_proba cella_hash', csere)):
         with open(os.path.join(ITT, nev), 'w', encoding='utf-8', newline='\n') as f:

@@ -1,0 +1,234 @@
+diff --git a/eszkozok/adatvedelem_tesztek.py b/eszkozok/adatvedelem_tesztek.py
+index fff63bb1d..3cc57ad9d 100644
+--- a/eszkozok/adatvedelem_tesztek.py
++++ b/eszkozok/adatvedelem_tesztek.py
+@@ -23,6 +23,7 @@ if hasattr(sys.stderr, 'reconfigure'):
+ 
+ TESZTEK = ('eszkozok/beolvaszto/teszt_beolvaszto.py',
+            'eszkozok/teszt_versmegf_javitas.py',
++           'eszkozok/teszt_sornaplok.py',
+            'eszkozok/minoseg/teszt_minoseg.py')
+ FUGGO = ()        # a TESZTEK még be nem olvadt elemei: hiányozhatnak; beolvadás után innen törlendők
+ BEOLVASZTO = 'eszkozok/beolvaszto/beolvaszt.py'
+diff --git a/eszkozok/beolvaszto/README.md b/eszkozok/beolvaszto/README.md
+index a232e5173..99f7676c0 100644
+--- a/eszkozok/beolvaszto/README.md
++++ b/eszkozok/beolvaszto/README.md
+@@ -28,7 +28,7 @@ A hash-t a csere-lista készítésekor kell kitölteni: a parancs a mai cellát
+ 
+ ## Saját sornapló
+ 
+-Ami nem a tanúkapun ment át, hanem saját, visszavonható sornapló, a fejlécében mondja meg: `# BEOLVASZTÁSI NAPLÓ | … | fajta=sajat_sornaplo | orzo=eszkozok/<teszt>.py`. Az `utomeres` ilyenkor nem a tanúkapuval mér: a napló a `beolvaszt.py` `SAJAT_SORNAPLOK` zárt listáján álljon (lánc, tábla, őrző teszt, a napló útja; a napló minden sora a listabeli táblát írja), az őrző teszt létezzen, álljon az `eszkozok/adatvedelem_tesztek.py` `TESZTEK` listájában, és legyen zöld; bármelyik hiánya BUKÁS. Ma egy sora van: `versszam`, `konkordancia/Karoli_versmegfeleltetes.tsv`, `eszkozok/teszt_versmegf_javitas.py`, `naplok/BEOLVASZTAS/versszam/naplo.tsv`. Bővítés (új lánc): új `(lánc, tábla, őrző teszt, a napló útja)` sor a `SAJAT_SORNAPLOK`-ban, saját őrző teszt, amely a láncot és a tábláját méri, és ennek felvétele az `adatvedelem_tesztek.py` `TESZTEK` listájába. Fajta nélküli vagy ismeretlen fajtájú napló a tanúkapus (szigorú) szabállyal mérődik.
++Ami nem a tanúkapun ment át, hanem saját, visszavonható sornapló, a fejlécében mondja meg: `# BEOLVASZTÁSI NAPLÓ | … | fajta=sajat_sornaplo | orzo=eszkozok/<teszt>.py`. Az `utomeres` ilyenkor nem a tanúkapuval mér: a napló a `beolvaszt.py` `SAJAT_SORNAPLOK` zárt listáján álljon (lánc, tábla, őrző teszt, a napló útja; a napló minden sora a listabeli táblát írja), az őrző teszt létezzen, álljon az `eszkozok/adatvedelem_tesztek.py` `TESZTEK` listájában, és legyen zöld; bármelyik hiánya BUKÁS. Sorai: `versszam` (`konkordancia/Karoli_versmegfeleltetes.tsv`, őr: `eszkozok/teszt_versmegf_javitas.py`), `lsj_uritett` (`konkordancia/LSJ_teljes.tsv`), `karoli_kh` (`konkordancia/Karoli_kereszthivatkozasok.tsv`), `lxx_hid` (`adat/kulso/lxx_bridge.tsv`), az utóbbi három őre `eszkozok/teszt_sornaplok.py`; a napló mindegyiknél `naplok/BEOLVASZTAS/<lánc>/naplo.tsv`. Bővítés (új lánc): új `(lánc, tábla, őrző teszt, a napló útja)` sor a `SAJAT_SORNAPLOK`-ban, saját őrző teszt, amely a láncot és a tábláját méri, és ennek felvétele az `adatvedelem_tesztek.py` `TESZTEK` listájába. Fajta nélküli vagy ismeretlen fajtájú napló a tanúkapus (szigorú) szabállyal mérődik.
+ 
+ ## Csere-TSV
+ 
+diff --git a/eszkozok/beolvaszto/beolvaszt.py b/eszkozok/beolvaszto/beolvaszt.py
+index cbd5a4646..207edb932 100644
+--- a/eszkozok/beolvaszto/beolvaszt.py
++++ b/eszkozok/beolvaszto/beolvaszt.py
+@@ -109,6 +109,11 @@ SAJAT_SORNAPLO = 'sajat_sornaplo'
+ SAJAT_SORNAPLOK = (
+     ('versszam', 'konkordancia/Karoli_versmegfeleltetes.tsv', 'eszkozok/teszt_versmegf_javitas.py',
+      'naplok/BEOLVASZTAS/versszam/naplo.tsv'),
++    ('lsj_uritett', 'konkordancia/LSJ_teljes.tsv', 'eszkozok/teszt_sornaplok.py',
++     'naplok/BEOLVASZTAS/lsj_uritett/naplo.tsv'),
++    ('karoli_kh', 'konkordancia/Karoli_kereszthivatkozasok.tsv', 'eszkozok/teszt_sornaplok.py',
++     'naplok/BEOLVASZTAS/karoli_kh/naplo.tsv'),
++    ('lxx_hid', 'adat/kulso/lxx_bridge.tsv', 'eszkozok/teszt_sornaplok.py', 'naplok/BEOLVASZTAS/lxx_hid/naplo.tsv'),
+ )
+ VEDELEM_UT = 'eszkozok/adatvedelem_tesztek.py'
+ ELUT_CIM = '# ELUTASÍTOTT CSERÉK'
+diff --git a/eszkozok/teszt_sornaplok.py b/eszkozok/teszt_sornaplok.py
+new file mode 100644
+index 000000000..011d4be44
+--- /dev/null
++++ b/eszkozok/teszt_sornaplok.py
+@@ -0,0 +1,187 @@
++#!/usr/bin/env python3
++# -*- coding: utf-8 -*-
++"""Őrző teszt a KI23.3 saját sornaplóihoz (`beolvaszt.py` `SAJAT_SORNAPLOK`): az utómérés ezeket nem a tanúkapuval, hanem
++ezzel a teszttel méri, ezért a teszt a naplót és a mai táblát veti össze.
++
++- `lsj_uritett` (cellanapló): a naplósorok az `alap` commit celláiból indulva sorban lejátszhatók, és a mai cella a
++  végállapot; az `ok` mindig `lsj_potszoveg_torles`, a csere új értéke üres.
++- `karoli_kh`, `lxx_hid` (sorműveletek, `naplok/BEOLVASZTAS/tobbi/sornaplo.py`): a mai tábla = alap + élő naplósorok,
++  bájtra, és a visszafejtett alap az `alap` commit táblája.
++
++Hiányzó naplónál nincs mit őrizni, kivéve a kiürítést: a `lsj_potszoveg_csere.tsv` cellája napló nélkül nem lehet üres.
++
++    python eszkozok/teszt_sornaplok.py
++"""
++import contextlib
++import hashlib
++import io
++import os
++import subprocess
++import sys
++import tempfile
++import unittest
++
++if hasattr(sys.stdout, 'reconfigure'):
++    sys.stdout.reconfigure(encoding='utf-8')
++if hasattr(sys.stderr, 'reconfigure'):
++    sys.stderr.reconfigure(encoding='utf-8')
++sys.dont_write_bytecode = True
++
++GYOKER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++for _ut in (os.path.join(GYOKER, 'eszkozok'), os.path.join(GYOKER, 'eszkozok', 'beolvaszto'),
++            os.path.join(GYOKER, 'naplok', 'BEOLVASZTAS', 'tobbi')):
++    if _ut not in sys.path:
++        sys.path.insert(0, _ut)
++import beolvaszt as B  # noqa: E402
++import sornaplo as N  # noqa: E402
++
++ORZO = 'eszkozok/teszt_sornaplok.py'
++LSJ = 'konkordancia/LSJ_teljes.tsv'
++LSJ_MEZO = 'Teljes_szocikk'
++LSJ_OK = 'lsj_potszoveg_torles'
++LSJ_LISTA = 'naplok/BEOLVASZTAS/tobbi/lsj_potszoveg_csere.tsv'
++SORLANCOK = {'karoli_kh': 'konkordancia/Karoli_kereszthivatkozasok.tsv', 'lxx_hid': 'adat/kulso/lxx_bridge.tsv'}
++
++
++def _ut(gyoker, rel):
++    return os.path.join(gyoker, *rel.split('/'))
++
++
++def _naplo_ut(gyoker, lanc):
++    return _ut(gyoker, 'naplok/BEOLVASZTAS/%s/naplo.tsv' % lanc)
++
++
++def _fej_hiba(n, lanc):
++    f = n.fejmezok()
++    if n.lanc != lanc or f.get('fajta') != B.SAJAT_SORNAPLO or f.get('orzo') != ORZO:
++        return '%s: a napló fejléce nem ennek az őrnek a saját sornaplója' % lanc
++    return None
++
++
++def uritett_hiba(gyoker):
++    """A `lsj_uritett` lánc hibája, vagy None."""
++    lanc = 'lsj_uritett'
++    ut = _naplo_ut(gyoker, lanc)
++    mai = B.Tablak(gyoker).tabla(LSJ)
++    if not os.path.isfile(ut):
++        lista = _ut(gyoker, LSJ_LISTA)
++        if not os.path.isfile(lista):
++            return None
++        ures = []
++        for r in B.tsv_sorok(B.fajl_bajtok(lista), B.CSERE_OSZLOPOK, LSJ_LISTA, zaro=B.CSERE_ZARO):
++            i = mai.keres_mind(B.kulcs_bont(r['kulcs']))
++            if len(i) == 1 and mai.cella(i[0], LSJ_MEZO) == '':
++                ures.append(r['kulcs'])
++        return '%d kiürített LSJ-cella napló nélkül (%s …)' % (len(ures), ', '.join(ures[:3])) if ures else None
++    n = B.Naplo.olvas(ut)
++    baj = _fej_hiba(n, lanc)
++    if baj:
++        return baj
++    B.alap_ellenoriz(gyoker, n.alap)
++    alap = B.Tablak(gyoker, B.git_olvaso(gyoker, n.alap)).tabla(LSJ)
++    cellak = {}
++    for s in n.sorok:
++        if (s['tabla'], s['mezo']) != (LSJ, LSJ_MEZO) or s['ok'] != LSJ_OK or \
++                s['fajta'] not in ('csere', 'visszavonas'):
++            return '%s: %s: nem kiürítő naplósor' % (lanc, s['azon'])
++        if s['fajta'] == 'csere' and s['uj'] != '':
++            return '%s: %s: a kiürítés új értéke nem üres' % (lanc, s['azon'])
++        k = s['kulcs']
++        most = cellak[k] if k in cellak else alap.cella(alap.keres(k), LSJ_MEZO)
++        if most != s['regi']:
++            return '%s: %s: a `regi` nem a cella előző állapota (%s)' % (lanc, s['azon'], k)
++        cellak[k] = s['uj']
++    elter = [k for k, v in cellak.items() if mai.cella(mai.keres(k), LSJ_MEZO) != v]
++    if elter:
++        return '%s: %d cella eltér a naplótól (%s …)' % (lanc, len(elter), ', '.join(elter[:3]))
++    return None
++
++
++def sorlanc_hiba(gyoker, lanc, tabla):
++    """A sorműveletes sornapló hibája, vagy None."""
++    ut = _naplo_ut(gyoker, lanc)
++    if not os.path.isfile(ut):
++        return None
++    try:
++        n = B.Naplo.olvas(ut)
++        baj = _fej_hiba(n, lanc)
++        if baj:
++            return baj
++        B.alap_ellenoriz(gyoker, n.alap)
++        fej = N.allapot(gyoker, ut)[0]
++        if fej['tabla'] != tabla or n.tablak() - {tabla}:
++            return '%s: a napló nem a(z) %s táblát írja' % (lanc, tabla)
++        if hashlib.sha256(B.git_olvaso(gyoker, n.alap)(tabla)).hexdigest() != fej['alap_sha256']:
++            return '%s: a napló alapja nem az `alap` commit táblája' % lanc
++    except (B.Hiba, N.Hiba, OSError) as e:
++        return '%s: %s' % (lanc, e)
++    return None
++
++
++class Repo(unittest.TestCase):
++    """A repó mai állapota."""
++
++    def test_kiurites(self):
++        self.assertIsNone(uritett_hiba(GYOKER))
++
++    def test_sorlancok(self):
++        for lanc, tabla in SORLANCOK.items():
++            self.assertIsNone(sorlanc_hiba(GYOKER, lanc, tabla), lanc)
++
++
++class Ellenpelda(unittest.TestCase):
++    """Ideiglenes repón: a jó állapot átmegy, a naplón kívüli módosítás és a napló nélküli ürítés bukik."""
++
++    def setUp(self):
++        self._d = tempfile.TemporaryDirectory()
++        self.addCleanup(self._d.cleanup)
++        self.g = self._d.name
++        self.ir(LSJ, 'Strong_padded\t%s\nG0001\tx pótszöveg\nG0002\ty\n' % LSJ_MEZO)
++        self.ir(SORLANCOK['lxx_hid'], 'hebrew_strong\tgreek_strong\tcount\nH1\tG1\t2\nH2\tG2\t3\n')
++        for argv in (['init', '-q'], ['add', '-A'],
++                     ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '-m', 'alap']):
++            subprocess.run(['git', '-C', self.g] + argv, check=True, capture_output=True)
++        self.sha = subprocess.run(['git', '-C', self.g, 'rev-parse', 'HEAD'], check=True,
++                                  capture_output=True).stdout.decode().strip()
++
++    def ir(self, rel, szoveg):
++        os.makedirs(os.path.dirname(_ut(self.g, rel)), exist_ok=True)
++        with open(_ut(self.g, rel), 'w', encoding='utf-8', newline='\n') as f:
++            f.write(szoveg)
++
++    def kiurit(self):
++        sor = dict(azon='lsj_uritett-00001', lanc='lsj_uritett', fajta='csere', tabla=LSJ, kulcs='Strong_padded=G0001',
++                   mezo=LSJ_MEZO, pozicio='0', regi='x pótszöveg', uj='', ok=LSJ_OK, tanuk='-', indok='t',
++                   proveniencia='manual', vonatkozik='')
++        self.ir('naplok/BEOLVASZTAS/lsj_uritett/naplo.tsv', '%s | lanc=lsj_uritett | alap=%s | fogyasztó nem olvassa | '
++                'fajta=%s | orzo=%s\n%s\n%s\n' % (B.NAPLO_CIM, self.sha, B.SAJAT_SORNAPLO, ORZO,
++                                                   '\t'.join(B.NAPLO_OSZLOPOK),
++                                                   '\t'.join(sor[o] for o in B.NAPLO_OSZLOPOK)))
++
++    def test_kiurites(self):
++        self.assertIsNone(uritett_hiba(self.g))
++        self.kiurit()
++        self.assertIn('eltér', uritett_hiba(self.g))                    # napló van, a cella még a régi
++        self.ir(LSJ, 'Strong_padded\t%s\nG0001\t\nG0002\ty\n' % LSJ_MEZO)
++        self.assertIsNone(uritett_hiba(self.g))
++        os.remove(_naplo_ut(self.g, 'lsj_uritett'))
++        self.ir(LSJ_LISTA, '\t'.join(B.CSERE_OSZLOPOK) + '\n' + '\t'.join(
++            (LSJ, 'Strong_padded=G0001', LSJ_MEZO, '1/1', 'x pótszöveg', '', LSJ_OK, '-', 't', 'manual')) + '\n')
++        self.assertIn('napló nélkül', uritett_hiba(self.g))
++
++    def test_sorlanc(self):
++        rel, lanc = SORLANCOK['lxx_hid'], 'lxx_hid'
++        alap = ['hebrew_strong\tgreek_strong\tcount', 'H1\tG1\t2', 'H2\tG2\t3']
++        lista = os.path.join(self.g, 'l.tsv')
++        sor = N.bejegyzes('sor_modositas', rel, '2', alap[1], 'H1\tG1\t9', 'T', 't', 't', 'manual')
++        with open(lista, 'wb') as f:
++            f.write(N.lista_szoveg('hid', rel, alap, '\n', [sor], 's', 'f', 'hid', commit=self.sha).encode('utf-8'))
++        with contextlib.redirect_stdout(io.StringIO()):
++            self.assertEqual(N.main(['alkalmaz', lista, _naplo_ut(self.g, lanc), '--ir', '--gyoker', self.g]), 0)
++        self.assertIsNone(sorlanc_hiba(self.g, lanc, rel))
++        self.ir(rel, 'hebrew_strong\tgreek_strong\tcount\nH1\tG1\t9\nH2\tG2\t4\n')
++        self.assertIsNotNone(sorlanc_hiba(self.g, lanc, rel))
++
++
++if __name__ == '__main__':
++    unittest.main()

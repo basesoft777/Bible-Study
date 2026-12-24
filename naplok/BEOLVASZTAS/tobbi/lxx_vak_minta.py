@@ -10,6 +10,7 @@ ITT = os.path.dirname(os.path.abspath(__file__)); GY = os.path.dirname(os.path.d
 sys.path[:0] = [ITT, os.path.join(GY, 'eszkozok')]
 import lxx_strong_javitas as L  # noqa: E402
 from lsj_vak_minta import tabla  # noqa: E402
+from sornaplo import alap_commit  # noqa: E402
 
 
 def lista():
@@ -84,9 +85,11 @@ def csere():
     for r in sorok:
         tagnt = [t for t in r['tanuk'].split(' ;; ') if t.startswith('TAGNT::')]
         assert tagnt and r['regi_proba'].startswith('hibas'), r['kulcs']
-        r['tanuk'] = ' ;; '.join(['LXX_OS::%s::igazol::%s' % (ver[r['kulcs'].split('=')[1]], r['uj'])] + tagnt)
+        # az LXX_OS `strong` cellája G nélkül áll (`4404`)
+        r['tanuk'] = ' ;; '.join(['LXX_OS::%s::igazol::%s' % (ver[r['kulcs'].split('=')[1]], r['uj'].lstrip('G'))] + tagnt)
     with open(os.path.join(ITT, 'lxx_csere_irhato.tsv'), 'w', encoding='utf-8', newline='\n') as f:
-        f.write('# GENERÁLT: naplok/BEOLVASZTAS/tobbi/lxx_vak_minta.py csere | scope=lxx_irhato.tsv | forras=lxx_csere.tsv + LXX_OS; az LXX_OS tanúsora a tanuk.tsv-ben még hiányzik | ts=2026-12-23\n')
+        f.write('# GENERÁLT: naplok/BEOLVASZTAS/tobbi/lxx_vak_minta.py csere | scope=lxx_irhato.tsv | forras=lxx_csere.tsv + LXX_OS (tanúsor: folt/a_tanuk.patch) | alap=%s | ts=2026-12-23\n'
+                % alap_commit(*sorted({r['tabla'] for r in sorok})))
         f.write('\n'.join(['\t'.join(fej)] + ['\t'.join(r[o] for o in fej) for r in sorok]) + '\n')
     print('beadandó LXX-csere:', len(sorok))
 

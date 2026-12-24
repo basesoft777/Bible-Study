@@ -9,6 +9,7 @@ import contextlib
 import io
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -20,6 +21,7 @@ sys.dont_write_bytecode = True
 ITT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ITT)
 import sornaplo as N  # noqa: E402
+sys.path.insert(0, os.path.join(N.ROOT, 'eszkozok', 'beolvaszto'))
 
 REL = 't.tsv'
 ALAP = ['fej', 'a\t1', 'b\t2', 'a\t1', 'c\t3']
@@ -108,12 +110,12 @@ class Szintetikus(unittest.TestCase):
         self.rendben()
         naplo1, utana = bajt(self.naplo), bajt(self.tabla)
         # egy sor visszavonása (a törlésé), majd kétszer: hiba, írás nélkül
-        self.assertEqual(self.visszavon('s-00001')[0], 0)
+        self.assertEqual(self.visszavon('proba-00001')[0], 0)
         self.assertEqual(self.sorok(), ['e\t0', 'fej', 'a\t1', 'b\t2', 'a\t1', 'c\t9', 'x\t1', 'y\t\\"ő\\'])
         self.rendben()
         t, n = bajt(self.tabla), bajt(self.naplo)
         self.assertTrue(n.startswith(naplo1), 'a napló csak bővülhet')
-        for azon in ('s-00001', 's-00006', 's-09999'):
+        for azon in ('proba-00001', 'proba-00006', 'proba-09999'):
             self.assertEqual(self.visszavon(azon)[0], 1, azon)
         self.assertEqual((bajt(self.tabla), bajt(self.naplo)), (t, n))
         self.assertEqual(self.visszavon('mind')[0], 0)
@@ -128,7 +130,7 @@ class Szintetikus(unittest.TestCase):
     def test_beszurasok_sorrendje_ujraalkalmazas_utan(self):
         lista = self.lista(beszur('5.1', 'x'), beszur('5.2', 'y'))
         self.assertEqual(self.alkalmaz(lista)[0], 0)
-        self.assertEqual(self.visszavon('s-00001')[0], 0)
+        self.assertEqual(self.visszavon('proba-00001')[0], 0)
         self.assertEqual(self.alkalmaz(self.lista(beszur('5.1', 'x')))[0], 0)
         self.assertEqual(self.sorok()[-2:], ['x', 'y'])
 
@@ -139,7 +141,7 @@ class Szintetikus(unittest.TestCase):
                 os.remove(self.naplo)
             self.assertEqual(self.alkalmaz(self.lista(torol(hely, 'a\t1')))[0], 0)
             self.assertEqual(self.sorok(), vart)
-            self.assertEqual(self.visszavon('s-00001')[0], 0)
+            self.assertEqual(self.visszavon('proba-00001')[0], 0)
             self.assertEqual(self.sorok(), ALAP)
 
     def test_elavult_es_ketertelmu_megall(self):
@@ -171,7 +173,7 @@ class Szintetikus(unittest.TestCase):
         self.ir_tabla(['fej', 'a\t1', 'a\t1', 'c\t4'])
         naplo = bajt(self.naplo)
         self.assertEqual(fut('ellenoriz', self.naplo, '--gyoker', self.d)[0], 1)
-        self.assertEqual(self.visszavon('s-00001')[0], 1)
+        self.assertEqual(self.visszavon('proba-00001')[0], 1)
         self.assertEqual(bajt(self.naplo), naplo)
 
     def test_crlf_sorveg_marad(self):
@@ -183,8 +185,29 @@ class Szintetikus(unittest.TestCase):
         self.assertEqual(bajt(self.tabla), elotte)
 
 
+    def test_kozos_naploalak(self):
+        """A naplót a közös beolvasztó naplóolvasója is olvassa, saját sornaplóként."""
+        import beolvaszt as B
+        self.assertEqual(N.NAPLO_OSZLOPOK, B.NAPLO_OSZLOPOK)
+        self.assertEqual(self.alkalmaz(self.vegyes())[0], 0)
+        self.assertEqual(self.visszavon('mind')[0], 0)
+        n = B.Naplo.olvas(self.naplo)
+        self.assertEqual(n.fejmezok()['fajta'], B.SAJAT_SORNAPLO)
+        self.assertEqual(n.fejmezok()['orzo'], N.ORZO)
+        self.assertEqual(n.tablak(), {REL})
+        self.assertEqual({s['fajta'] for s in n.sorok}, {'csere', 'visszavonas'})
+        self.assertEqual(len(n.sorok), 10)
+
+
+def beirt_naplo(lanc):
+    """A repóban álló (beírt) sornapló útja, vagy None."""
+    ut = os.path.join(N.ROOT, 'naplok', 'BEOLVASZTAS', lanc, 'naplo.tsv')
+    return ut if os.path.isfile(ut) else None
+
+
 class Valodi(unittest.TestCase):
-    """A repó tábláinak ideiglenes másolatán."""
+    """A repó tábláinak ideiglenes másolatán. Beírás után (a lánc naplója megvan) a lista már nem alkalmazható: akkor a
+    teszt a naplót méri, és a teljes visszavonással visszakapott táblát veti össze a napló `alap` commitjának táblájával."""
 
     def setUp(self):
         self._d = tempfile.TemporaryDirectory()
@@ -216,7 +239,24 @@ class Valodi(unittest.TestCase):
         self.assertEqual(bajt(tabla), alap)
         self.assertTrue(bajt(naplo).startswith(elotte))
 
+    def beiras_utan(self, lanc):
+        naplo = beirt_naplo(lanc)
+        fej = N.naplo_olvas(naplo)[0]
+        self.assertEqual(fej['lanc'], lanc)
+        tabla = self.masol(fej['tabla'])
+        masolat = os.path.join(self.d, 'sn.tsv')
+        shutil.copyfile(naplo, masolat)
+        for argv in (('ellenoriz', masolat), ('visszavon', masolat, 'mind', '--indok', 'teszt', '--ir'),
+                     ('ellenoriz', masolat)):
+            kod, ki = fut(*argv, '--gyoker', self.d)
+            self.assertEqual(kod, 0, ki)
+        alap = subprocess.run(['git', '-C', N.ROOT, 'show', '%s:%s' % (fej['alap'], fej['tabla'])], check=True,
+                              capture_output=True).stdout
+        self.assertEqual(bajt(tabla), alap)
+
     def test_kh(self):
+        if beirt_naplo('karoli_kh'):
+            return self.beiras_utan('karoli_kh')
         import karoli_kh_szuro as K
         rel = 'konkordancia/Karoli_kereszthivatkozasok.tsv'
         self.masol(rel)
@@ -244,6 +284,8 @@ class Valodi(unittest.TestCase):
         self.vissza(tabla, naplo, alap)
 
     def test_hid(self):
+        if beirt_naplo('lxx_hid'):
+            return self.beiras_utan('lxx_hid')
         import lxx_strong_javitas as L
         self.masol('adat/kulso/lxx_bridge.tsv')
         tokenek = os.path.join(self.d, 'tok.tsv')
