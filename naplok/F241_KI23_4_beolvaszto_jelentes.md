@@ -192,7 +192,7 @@ Brief: F241-KI23.4, B szál 1. pont (B0), #1511 | tartomány: `af58be493..8d3380
 
 ### 2. `egyeb`: a szóköz-minta igehelyet is szétvág
 - **Hely:** `atemelt_thayer.py`, `_egyeb`, az utolsó minta.
-- **Teljes láncon beíródott, `RENDBEN`:** G5590 „1Móz 9:4” → „1 Móz 9:4”; G5356 „2:12a” → „2:12 a”. Tanú és névvel megadott kivétel egyikhez sincs.
+- **Teljes láncon beíródott, `RENDBEN`:** G5590 „1Móz 9:4” → „1[szóköz]Móz 9:4”; G5356 „2:12a” → „2:12 a”. Tanú és névvel megadott kivétel egyikhez sincs.
 - **A mai terv:** 4 ilyen sor van (G4561, G4893, G0804, G1896), igehelyet egyik sem érint.
 - **Javaslat:** a 4 sor kerüljön az `EGYEB_ZART` listára, a minta megszűnhet.
 
