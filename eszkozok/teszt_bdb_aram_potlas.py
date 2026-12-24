@@ -62,8 +62,11 @@ def main():
     assert r['indok'].startswith('forráscímke: H259 (téves)')
     assert r['Teljes_szocikk'].startswith('H2298. had ')
     assert A.szocikk_elemzes('BDB9285')['szoveg'] and r['Teljes_szocikk'].endswith(A.szocikk_elemzes('BDB9285')['szoveg'])
-    # nincs ütközés: a BDB9285 egyetlen alias/elvetett/más sorban sem szerepel
-    for f in ('BDB_strong_alias.tsv', 'BDB_strong_alias_elvetett.tsv', 'BDB_strong_potlas.tsv'):
+    # F72 (N51) óta a H2298 beemelve alias-sorként (H2298 -> H0259; BDB_teljes_unabridged_README.md,
+    # „Arámi beemelés (F72)”): a BDB9285 pontosan ebben az egy alias-sorban áll, máshol nem
+    _, alias_sorok = olvas(B.ALIAS)
+    assert [r[:4] for r in alias_sorok if r[2] == 'BDB9285'] == [['H2298', 'H0259', 'BDB9285', 'aram']]
+    for f in ('BDB_strong_alias_elvetett.tsv', 'BDB_strong_potlas.tsv'):
         assert 'BDB9285' not in open(os.path.join(A.GYOKER, 'konkordancia', f), encoding='utf-8').read(), f
     assert sum(1 for x in d.values() if x['bdb_id'] == 'BDB9285') == 1
     # H0004 továbbra is jelölt

@@ -13,8 +13,8 @@ Módok:
   --m2       az egyértelmű párok sorainak hozzáfűzése a BDB_teljes_unabridged.tsv-hez (csak új sorok)
 
 Az --m0 és --m1 csak olvas a BDB-táblából; az --m2 ÍR a BDB_teljes_unabridged.tsv-be
-(csak a jóváhagyott párok sorait cseréli/fűzi hozzá a végén, a meglévő sorok bájtra
-változatlanok, idempotens), az --alias két TSV-t ír újra (alias és elvetett lista). Az alias-tábla
+(a jóváhagyott párok meglévő sorát a helyén frissíti, a hiányzót a végére fűzi, a többi sor
+bájtra változatlan, idempotens), az --alias két TSV-t ír újra (alias és elvetett lista). Az alias-tábla
 más eszköztől származó sorait (ma a bdb_aram_beemeles.py 164 arámi sora) bájtra megtartja, a saját
 sorai után; ha egy megtartott sor kulcsa ütközik egy újonnan számolttal, írás nélkül megáll (N-F72a).
 A TSV-ket split('\t')-tel olvassa.
@@ -668,16 +668,18 @@ def m2():
     sorok = elotte.decode('utf-8').split('\n')[:-1]
     uj = m2_sorok()
     ujkulcsok = {s for s, _ in uj}
+    ujsorok = dict(uj)
     regi = [l for l in sorok if l.split('\t')[0] not in ujkulcsok]
-    # a pótolt Strongok sorai a tábla végén állnak (a kulcsok egyediek)
-    eredmeny = regi + [sor for _, sor in uj]
+    # a meglévő sor a helyén marad (utána más eszköz is fűzhetett a tábla végére); csak a hiányzó kerül a végére
+    megvan = {l.split('\t')[0] for l in sorok} & ujkulcsok
+    eredmeny = [ujsorok.get(l.split('\t')[0], l) for l in sorok] + [sor for s, sor in uj if s not in megvan]
     utana = ('\n'.join(eredmeny) + '\n').encode('utf-8')
     if utana == elotte:
         print('M2: nincs változás (már pótolva)')
         return
     # ellenőrzés: a nem pótolt sorok sorrendben, bájtra azonosak
     assert [l for l in utana.decode('utf-8').split('\n')[:-1] if l.split('\t')[0] not in ujkulcsok] == regi
-    assert len(eredmeny) == len(regi) + len(uj)
+    assert len(eredmeny) == len(regi) + len(uj), 'duplikált pótolt kulcs a táblában'
     with open(TABLA, 'wb') as f:
         f.write(utana)
     print('M2 kész: %d pótolt sor (%s), a többi %d sor változatlan' % (len(uj), ', '.join(sorted(ujkulcsok)), len(regi)))
