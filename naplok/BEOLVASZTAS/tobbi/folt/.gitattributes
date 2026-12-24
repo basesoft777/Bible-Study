@@ -1,0 +1,3 @@
+# A foltok minden checkouton LF-esek. CRLF-es folt (core.autocrlf=true) nem illeszkedik a .tsv fájlokra, mert azok eol=lf:
+# a `a_tanuk.patch` így bukott a `mert_tanuk.tsv` 5. és a `tanuk.tsv` 14. soránál. LF-es folt a CRLF-es .py-ra is illeszkedik.
+*.patch text eol=lf
