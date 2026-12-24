@@ -21,9 +21,12 @@ jelzésére, a KI23.9 és a #1450 beolvasztása után. Számok: `MERES.md`, `SOR
    `sornaplo.py ujramer` a két sorlistára. Eltérésnél a lista újra készül, nem a hash íródik át.
 2. `mert_tanuk_sor.tsv` utolsó sora az `eszkozok/beolvaszto/mert_tanuk.tsv` végére, **csak ha a #1450 már bent van** (nélküle a beolvasztó nem töltődik be).
 3. Az LSJ-cellákkal együtt az `adat/lsj_forras_javitas.tsv` is változik, különben az `lsj` tábla nem épül fel (`modul_hash`): a 652 sor marad, `modul_hash` = `e3b0c44298fc1c14`.
-   A 255 beírt sor javítósorának sorsát (törlés vagy új hash) ugyanígy, száraz próbával kell eldönteni; ezt még nem mértem.
+   **A 255 beírt sor javítósora is marad, új hash-sel** (megmérve 2026-12-24, ajánlás a kapitánynak: `LSJ_JAVITOSOR_PROBA.md`): `modul_hash` = `lsj_forras_javit.modul_hash(uj)`, a teljes új cellára. Törléssel a
+   tábla szintén felépül, de a lapgen 18 szülő-jelzést veszít, és 8 teszt bukik. Csere egyik úton sem megy rá kétszer. A Perseus-XML a gépen nincs meg: az 1. pont `lsj --ellenoriz` lépéséhez be kell szerezni.
 4. Az `eszkozok/azonossag/naplo.py` ma a kiürített cellát hibának méri (angol 0/652): kis ág kell bele (1. döntés).
-5. A KH beírása előtt a `eszkozok/karoli_kh_mek.py` bemenete a nyers HunKar-másolat legyen (2. döntés); a rövidített táblán a tesztjéből 4 bukik.
+5. **Kész (2026-12-24):** az `eszkozok/karoli_kh_mek.py` bemenete a nyers HunKar-tábla (2. döntés): a mai fájl, amíg változatlan, utána a git-objektum (`c6eba1322`, 32 407 sor, SHA-256-tal ellenőrizve; új adatfájl nincs).
+   A sorlistával rövidített táblán (ideiglenes másolat) az `osszevet` előtte 24 168 sort adott (11 076 kulcs elveszett), utána 35 200-at, bájtra a tárolt `Karoli_KH_javitott.tsv`-t; a teszt 65/65. Teljes git-történet kell hozzá
+   (sekély klónon hibával megáll). A kimenet proveniencia-sora továbbra is a tábla nevét írja, nem a git-objektumot. A `karoli_kh_epseg.py` és a `karoli_kh_osis_konverzio.py --osszevet` a rövidített táblát olvasná: nem mértem.
 6. Napló, négy szám, tesztek, minőségőr, egy független Opus-kör, gyors kapu; utána KÉSZ a kapitánynak.
 
 ## Kapitányi döntések (local_46bec7a6, 2026-12-23), mindhárom a javaslat szerint
