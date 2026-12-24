@@ -47,6 +47,12 @@ def csere(s, regi, uj):
     return s.replace(regi, uj)
 
 
+def szsh_sorok():
+    """A `SEFARIA_BDB_SZOREND` tanúra hivatkozó SZSH-helyek száma a kész csere-listában."""
+    return len({(d['kulcs'].split('|')[0], d['kulcs'].split('|')[1], d['regi'], d['uj']) for d in itt('csere/ki23_5.tsv')
+                if d['indok'].startswith('SZSH ') and 'SEFARIA_BDB_SZOREND@' in d['tanuk']})
+
+
 def mert_tanuk():
     M = C.meresek()
     sorok = olvas(M_UT).split('\n')
@@ -63,6 +69,8 @@ def mert_tanuk():
                  fajta_helyes=str(m['fajta'][0]), fajta_osszes=str(m['fajta'][1]), vak_helyes=str(m['vak'][0]),
                  vak_osszes=str(m['vak'][1]))
         d['megjegyzes'] = d['megjegyzes'].split('; a mérést')[0] + '; mérés: KI23.5, MERES.md'
+        if d['nev'] in C.meres_megjegyzes():
+            d['megjegyzes'] += '. ' + C.meres_megjegyzes(szsh_sorok())[d['nev']]
         ki.append('\t'.join(d[o] for o in fej))
         hu.append('\t'.join(dict(d, nev=d['nev'] + '_HU', tabla='adat/forditasok.tsv', mezo='forditas_hu',
                                  megjegyzes='a(z) %s magyar párja: ugyanaz a mérés, a magyar cella az angol hely párja' % d['nev'])[o]

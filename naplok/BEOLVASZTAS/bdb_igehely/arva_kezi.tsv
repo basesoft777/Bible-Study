@@ -1,0 +1,6 @@
+# proveniencia: scope=árva ítéletek kézi rendezése, ahol a gép nem tud dönteni (KI23.5 javítókör) | forras=adat/bdb_szakaszok.tsv | ts=2026-12-24
+# manual; sors: rendezett | nyitott (ekkor `ok` is kell)
+strong	sorszam	regi	uj	sors	ok	indok
+H2645	5	Psa 3:8	2Chr 3:5	rendezett		a „3:5, 8” a mai szövegen a „2Chr 3:7” után áll, a 2Chr 3 a könyv: nincs mit cserélni
+H4069	2	Exod 18:19	Exod 18:14	rendezett		a mai szöveg „Ezek 18:19”, ami a jó hely; a javaslat téves volt (itelet_kezi.tsv, kapitányi döntés 10.)
+H3781	2	׳בְּכ יַהֲלֹמוּן וְכַילַפּוֺת	בְּכ׳ וְכַילַפּוֺת יַהֲלֹמוּן	rendezett		a cella ma „וְכַילַמּוֺת”-ot ír; ugyanezt a helyet a mai SZV jelölt kezeli

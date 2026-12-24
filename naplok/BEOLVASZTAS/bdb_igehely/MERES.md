@@ -12,3 +12,6 @@
 
 A `_HU` sor ugyanaz a mérés: a magyar cella az angol hely párja, külön ítélet nem készült róla.
 Ahol a `kuszob` „-” (idézett vers), a gép a teljes és a hibafajta arányát nem küszöbli, csak a vak mintát.
+
+- `BDB_VERS_IGEHELY`: A vak 42/42 csak az IG44 csoporté; az IG44U saját mintája 15/17 volt, a két rossz helyet kihagytuk, a többit az F241-D96 engedi.
+- `SEFARIA_BDB_SZOREND`: A vak 50/50 az SZS javasolt rendű mintájáé; az erre hivatkozó 254 SZSH-sorok saját mintái 48/50 és 49/50 voltak, ezek a sorok mind egyenkénti `igazolt` ítélettel írhatók.

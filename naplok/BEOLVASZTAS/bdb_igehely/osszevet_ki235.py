@@ -9,6 +9,8 @@ import importlib.util
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
 if hasattr(sys.stderr, 'reconfigure'):
@@ -40,5 +42,61 @@ def megjelenites(alap, ki_mappa):
 
 
 O.megjelenites = megjelenites
+
+
+# ---------------------------------------------------------------- gépi besorolás (ELLENOR_KI23_5, 7. tétel)
+def heber_szamozas(strong, regi, ujak, strongok, mt_strongok, karoli, tanuhelyek):
+    """A `regi` (a szövegből eltűnő) hivatkozást váltó új hivatkozás, ha a csere héber számozásra váltás; különben None.
+    Négy feltétel együtt: (1) azonos könyv; (2) az új hely a héber számozás szerint a szócikk szavát tartalmazza; (3) a régi
+    hely héber számozás szerint olvasva NEM tartalmazza; (4) az új hely Károli-megfelelőjét a csere-lista vers-tanúja
+    megnevezi. `mt_strongok`: {héber számozású vers: {Strong-szám}}; `karoli`: héber vers → Károli-név."""
+    S = strongok(strong)
+    if mt_strongok.get(regi, set()) & S:
+        return None
+    for u in ujak:
+        if u[0] == regi[0] and mt_strongok.get(u, set()) & S and karoli(u) in tanuhelyek.get(strong, set()):
+            return u
+    return None
+
+
+def besorol(ki_mappa):
+    import csere_ir as C
+    from kozos import itt, macula, pv, st, strongok
+    mt = {v: {m[1] for w in ws for m in w if m[1]} for v, ws in macula().items()}
+    tanuhelyek = collections.defaultdict(set)
+    for d in itt('csere/ki23_5.tsv'):
+        m = dict(x.split('=', 1) for x in d['kulcs'].split('|'))
+        for t in d['tanuk'].split(' ;; '):
+            r = t.split('::')
+            if r[0] in ('MACULA_HEBER', 'TAHOT'):
+                tanuhelyek[m['strong']].add(r[1])
+    with open(os.path.join(ki_mappa, 'hivatkozas.tsv'), encoding='utf-8', newline='') as f:
+        sorok = [s.split('\t') for s in f.read().split('\n') if s]
+    fej, maradt, romlo, igazolt = sorok[0], [], collections.Counter(), 0
+    for x in sorok[1:]:
+        d = dict(zip(fej, x))
+        if d['besorolas'] != 'nincs sor':
+            x.append('-')
+            continue
+        regiek = [pv(y) for y in d['eltunt_jo_hivatkozasok'].split('; ')]
+        ujak = [pv(y) for y in d['uj_hivatkozasok'].split('; ') if pv(y)]
+        par = [(r, heber_szamozas(d['strong'], r, ujak, strongok, mt, lambda v: C.kar(st(v)), tanuhelyek)) for r in regiek]
+        rossz = [st(r) for r, u in par if u is None]
+        if rossz:
+            x.append('igazolatlan: ' + '; '.join(rossz))
+            maradt.append('%s %s sz%s: %s' % (d['nyelv'], d['strong'], d['szakasz'], '; '.join(rossz)))
+            romlo[d['nyelv']] += len(rossz)
+        else:
+            x.append('héber számozás: ' + '; '.join('%s → %s (Károli %s)' % (st(r), st(u), C.kar(st(u))) for r, u in par))
+            igazolt += 1
+    with open(os.path.join(ki_mappa, 'hivatkozas.tsv'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n'.join('\t'.join(x) for x in [fej + ['gepi_besorolas']] + sorok[1:]) + '\n')
+    print('gépi besorolás: héber számozásra váltás %d sor; igazolatlan %d sor (romló hely: en %d, hu %d)'
+          % (igazolt, len(maradt), romlo['en'], romlo['hu']))
+    for s_ in maradt:
+        print('  igazolatlan: ' + s_)
+
+
 if __name__ == '__main__':
     O.main()
+    besorol(os.path.abspath(sys.argv[sys.argv.index('--ki') + 1]))

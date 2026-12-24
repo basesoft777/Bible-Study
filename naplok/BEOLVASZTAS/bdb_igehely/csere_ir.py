@@ -15,6 +15,7 @@ Tanúidézet: a Sefaria-idézet a fájl címke nélküli szövegének szó szeri
 Macula-idézet a vers `szo` alakjai. Mindkettőt a beolvasztó `idezet_megvan` függvénye itt is visszakeresi. A régi alak
 próbáját (`regi_proba`) a beolvasztó `regi_proba_baj` függvénye itt is lefuttatja: ami fennakad, a `kimaradt.tsv`-be megy."""
 import collections
+import difflib
 import functools
 import glob
 import importlib.util
@@ -35,6 +36,7 @@ from kozos import (ITT, REPO, SEF_MAPPA, TS, betu, fajl_hash, helyek, ir, itt, m
 sys.path.insert(0, ITT)
 sys.path.insert(1, os.path.join(REPO, 'eszkozok', 'beolvaszto'))
 import beolvaszt as BO  # noqa: E402
+import csonk  # noqa: E402
 import igehely as IG  # noqa: E402
 import magyar_par as MP  # noqa: E402
 import valtozas as V  # noqa: E402
@@ -91,7 +93,20 @@ def arany(p):
     return '%d.%d' % divmod(p[0] * 1000 // p[1], 10)
 
 
-def meres_md(M):
+def meres_megjegyzes(szsh=None):
+    """A két mért tanú vak számpárjának korlátja (ELLENOR_KI23_5, 6. tétel): {módszer: mondat}. `szsh`: az erre hivatkozó
+    SZSH-sorok száma a listában (None: szám nélkül)."""
+    vak = {d['csoport']: '%d/%d' % (int(d['jó']), int(d['minta'])) for d in itt('vak/eredmeny.tsv')}
+    return collections.OrderedDict([
+        ('BDB_VERS_IGEHELY', 'A vak %s csak az IG44 csoporté; az IG44U saját mintája %s volt, a két rossz helyet kihagytuk, a '
+                             'többit az F241-D96 engedi.' % (vak['IG44'], vak['IG44U'])),
+        ('SEFARIA_BDB_SZOREND', 'A vak %s az SZS javasolt rendű mintájáé; az erre hivatkozó %sSZSH-sorok saját mintái %s és '
+                                '%s voltak, ezek a sorok mind egyenkénti `igazolt` ítélettel írhatók.' % (
+                                    vak['2. kör: SZS-javasolt'], '' if szsh is None else '%d ' % szsh, vak['SZS-harmadik'],
+                                    vak['2. kör: SZS-harmadik']))])
+
+
+def meres_md(M, szsh=None):
     sorok = ['# KI23.5 — a mért tanúk mérése (a `csere_ir.py` állítja elő; kézzel nem szerkeszthető)', '',
              '# proveniencia: scope=a mért módszerek számpárjai | forras=%s | ts=%s' % (' + '.join(
                  '%s@%s' % (f, fajl_hash(LISTA + '/' + f)) for f in
@@ -102,6 +117,9 @@ def meres_md(M):
             (nev,) + m['teljes'] + m['fajta'] + m['vak'] + (arany(m['fajta']), m['forras'])))
     sorok += ['', 'A `_HU` sor ugyanaz a mérés: a magyar cella az angol hely párja, külön ítélet nem készült róla.',
               'Ahol a `kuszob` „-” (idézett vers), a gép a teljes és a hibafajta arányát nem küszöbli, csak a vak mintát.', '']
+    for nev, mondat in meres_megjegyzes(szsh).items():
+        sorok += ['- `%s`: %s' % (nev, mondat)]
+    sorok += ['']
     with open(os.path.join(ITT, 'MERES.md'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(sorok))
 
@@ -399,8 +417,10 @@ def sef_idezet(d, ok):
             return '', ''
         t, a, b = q[5]
         return q[1], farok(tiszta(t[:a]), tiszta(t[a:b]))
-    # KEZI: a sor fájlja
+    # KEZI: a sor fájlja; a `sef_idezet` oszlop a javított pont kézzel választott idézete
     f = re.search(r'SEFARIA_BDB::([0-9a-f]+\.json)', d['tanuk']).group(1)
+    if d.get('sef_idezet'):
+        return f, d['sef_idezet']
     if ok == 'betucsere':
         return f, sef_szavak(f, d['uj'])
     celok = [pv(x) for x in d.get('cel_versek', '').split('|') if pv(x)]
@@ -506,10 +526,33 @@ def kezi_mezo(d, helyek_, kereses):
     return 'nem_eldontheto::%s::%s::kezi: %s | %s | %s' % ('; '.join(helyek_), kereses, ki, datum, miert)
 
 
+# {(strong, sorszam): {a csere előtti vers: a cserék utáni vers}} azokra a hivatkozásokra, amelyek a végső cellában már sehol
+# nem állnak; a `futtat` tölti
+VEGSO = {}
+
+
+def vegso_versek(strong, sorszam, uj_szoveg):
+    """A szakasz cseréi után eltűnő hivatkozások és az őket a helyükön váltó hivatkozások."""
+    a = [x[:3] for x in IG.verslista(strong)]
+    b = [x[:3] for x in IG.verslista(strong, {sorszam: uj_szoveg})]
+    ki, ott = {}, set(b)
+    for t, i, j, k, l in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if t == 'replace' and j - i == l - k:
+            ki.update((x, y) for x, y in zip(a[i:j], b[k:l]) if x not in ott and y[0])
+    return ki
+
+
+def proba_vers(d, x):
+    """A próba helye a cella végső állapotának hivatkozása szerint (ELLENOR_KI23_5, 4. tétel)."""
+    v = pv(x)
+    y = VEGSO.get((d['strong'], d['sorszam']), {}).get(v)
+    return st(y) if y else x
+
+
 def helyei(d, ok):
     """A gépi keresés helyei héber szót változtató sornál (Károli-név): a tanúversek, ennek híján a szócikkben a hely utáni
     (előtti) első létező hivatkozás."""
-    ki = [kar(x) for x in (d.get('vers_hely'), d.get('idezett_vers')) if x and x != '-' and pv(x)]
+    ki = [kar(proba_vers(d, x)) for x in (d.get('vers_hely'), d.get('idezett_vers')) if x and x != '-' and pv(x)]
     ki = [x for x in ki if JEGYZEK.igehely_letezik(x)]
     if not ki:
         s, ofs, _ = lap(d['strong'])
@@ -519,12 +562,12 @@ def helyei(d, ok):
         p = a if p < 0 else p
         refs = IG.B.hivatkozasok(s)
         for r in [r for r in refs if r['poz'] >= p] + [r for r in refs if r['poz'] < p][::-1]:
-            h = kar(st((r['konyv'], r['c'], r['v']))) if r['konyv'] else ''
+            h = kar(proba_vers(d, st((r['konyv'], r['c'], r['v'])))) if r['konyv'] else ''
             if h and JEGYZEK.igehely_letezik(h):
                 ki = [h]
                 break
     if not ki:
-        ki = [h for _n, h, _i, _q in BO.tanu_bont(d['tanuk']) or () if pv(h)][:1]
+        ki = [kar(proba_vers(d, h)) for _n, h, _i, _q in BO.tanu_bont(d['tanuk']) or () if pv(h)][:1]
     return list(dict.fromkeys(ki))
 
 
@@ -591,6 +634,25 @@ def proba(d, ok, r, szoveg, poz):
     elif baj is None and d['strong'] == 'H6985' and kezi_mezo(d, mezo.split('::')[1].split('; '), 'gepi'):
         mezo = kezi_mezo(d, mezo.split('::')[1].split('; '), 'gepi')
     return (mezo, '') if baj is None else ('', baj)
+
+
+# ---------------------------------------------------------------- nyitott
+KIMARADT_OK = 'a csere-listából kimaradt: '
+
+
+def nyitott_kimaradt(L):
+    """A `csere/kimaradt.tsv` sorai is nyitott helyek: a `nyitott.tsv` végére kerülnek (az előző futás ilyen sorai helyett)."""
+    with open(os.path.join(ITT, 'nyitott.tsv'), encoding='utf-8', newline='') as f:
+        sorok = f.read().split('\n')
+    fej = next(s for s in sorok if s.startswith('csoport\t')).split('\t')
+    i_ok = fej.index('ok')
+    ki = [s for s in sorok if s and not (s[0] != '#' and s.split('\t')[i_ok].startswith(KIMARADT_OK))]
+    for x, h in L:
+        uj = [x['csoport'], x['strong'], x['sorszam'], '0', x['j_regi'], x['j_uj'], KIMARADT_OK + h, '-', '-']
+        ki.append('\t'.join(uj + V.nyitott_cella(x['strong'], x['sorszam'], x['j_regi'], 0)))
+    with open(os.path.join(ITT, 'nyitott.tsv'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n'.join(ki) + '\n')
+    print('  -> nyitott.tsv: +%d kimaradt sor' % len(L))
 
 
 # ---------------------------------------------------------------- futtatás
@@ -839,7 +901,6 @@ D_LISTA = {'IG44': 'D86', 'KEZI44': 'D86', 'IG44U': 'D96', 'BTS': 'D95', 'BTV': 
 
 def futtat():
     M = meresek()
-    meres_md(M)
     JI = jelolt_index()
     alap = subprocess.run(['git', '-C', REPO, 'rev-parse', 'HEAD'], capture_output=True, text=True, check=True).stdout.strip()
     # a cellák eredeti szövege és a `valtozas.tsv` sorainak helye benne (hátulról előre: a hely a köztes szövegen is ugyanaz)
@@ -859,6 +920,10 @@ def futtat():
         p = helyek(t, x['regi'])[int(x['elofordulas'].split('/')[0]) - 1]
         mai[ck] = t[:p] + x['uj'] + t[p + len(x['regi']):]
         cellak.setdefault(ck, []).append((p, x))
+    for (t_, k_), uj_szoveg in mai.items():
+        if t_.endswith('bdb_szakaszok.tsv'):
+            m_ = dict(y.split('=', 1) for y in k_.split('|'))
+            VEGSO[m_['strong'], m_['sorszam']] = vegso_versek(m_['strong'], m_['sorszam'], uj_szoveg)
     kimarad, keszek, tablak, c = {}, {}, collections.defaultdict(list), collections.Counter()
     naplo_ut = BO.naplo_alapertelmezett(REPO, 'bdb_igehely')
     beirt = BO.mar_beirt(REPO, BO.Naplo.uj('bdb_igehely', alap), naplo_ut)
@@ -921,6 +986,8 @@ def futtat():
             if dl and any('@' in q.split('::')[0] for q in r['tanuk'].split(' ;; ')):
                 lista.append([r['tabla'], r['kulcs'], r['mezo'], r['regi'], r['uj'], 'igazolt', dl])
     orokles_ellenorzes(cellak, keszek, set(kimarad))
+    baj = csonk.maradek(vegso_cellak(cellak, keszek, set(kimarad)))
+    assert not baj, ('könyvnév-csonk a végső listában', baj)
     nincs_par = magyar_parok(parhoz)
     assert not nincs_par, ('magyar sor angol pár nélkül', nincs_par)
     # az angol cellák elöl: a kapu a magyar sorhoz már elfogadott angol párt kér (a `k/n` cellánként értendő)
@@ -931,6 +998,9 @@ def futtat():
     ir('csere/kimaradt.tsv', 'a valtozas.tsv-ből a csere-listába nem került sorok', bem,
        ['csoport', 'strong', 'sorszam', 'regi', 'uj', 'ok'],
        [[x['csoport'], x['strong'], x['sorszam'], x['j_regi'], x['j_uj'], h] for x, h in kimarad.values()])
+    nyitott_kimaradt([(x, h) for x, h in kimarad.values()])
+    meres_md(M, len({(jk[1], jk[2], jk[4], jk[5]) for jk, r, _m, _p in parhoz
+                     if jk[0] == 'SZSH' and 'SEFARIA_BDB_SZOREND@' in r['tanuk']}))
     fej = ['kulcs', 'strong', 'sorszam', 'regi', 'uj', 'sefaria_idezet', 'sefaria_fajl', 'vers', 'vers_idezet']
     for nev, L in sorted(tablak.items()):
         ir(nev, 'a mért tanúk soronkénti eredménye', bem, fej, [[x[o] for o in fej] for x in L])

@@ -1,0 +1,41 @@
+# proveniencia: scope=a nyitott listából törölt, rendezett árva ítéletek | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + adat/bdb_vers_jelentes.tsv@ccfcd3bdff38 + adat/bdb_forras_jelolt.tsv@94fe9346c1dd | ts=2026-12-24
+csoport	strong	sorszam	regi	uj	miert
+IG	H0011	3	Job 28:32	Job 28:22	a javasolt alak már áll, a régi nincs
+IG	H0212	2	Exod 1:16	Ezek 1:16	a javasolt alak már áll, a régi nincs
+IG	H0739	4	1Chr 11:26	1Chr 11:22	a javasolt alak már áll, a régi nincs
+IG	H0995	21	Isa 10:12	Isa 10:13	a javasolt alak már áll, a régi nincs
+IG	H1245	13	Psa 37:22	Psa 37:32	a javasolt alak már áll, a régi nincs
+IG	H1396	4	2Sam 1:24	2Sam 1:23	a javasolt alak már áll, a régi nincs
+IG	H1419	9	2Kin 5:12	2Kin 5:13	a javasolt alak már áll, a régi nincs
+IG	H1431	10	Ezek 9:6	Ezra 9:6	a javasolt alak már áll, a régi nincs
+IG	H1474	2	Josh 20:9	Josh 20:8	a javasolt alak már áll, a régi nincs
+IG	H1486	3	Joshua 16:11	Joshua 16:1	a javasolt alak már áll, a régi nincs
+IG	H1696	15	Neh 9:18	Neh 9:13	a javasolt alak már áll, a régi nincs
+IG	H1818	8	Psa 31:10	Psa 30:10	a javasolt alak már áll, a régi nincs
+IG	H1961	21	Gen 12:15	Gen 12:16	a javasolt alak már áll, a régi nincs
+IG	H1961	3	Deut 26:10	Deut 26:19	a javasolt alak már áll, a régi nincs
+IG	H2645	5	Psa 3:8	2Chr 3:5	a „3:5, 8” a mai szövegen a „2Chr 3:7” után áll, a 2Chr 3 a könyv: nincs mit cserélni
+IG	H3220	13	Isa 11:5	Isa 11:15	a javasolt alak már áll, a régi nincs
+IG	H3303	2	Cant 4:17	Cant 4:7	a javasolt alak már áll, a régi nincs
+IG	H3381	31	Ezekiel 26:30	Ezekiel 26:20	a javasolt alak már áll, a régi nincs
+IG	H3499	4	3:12	13:12	a javasolt alak már áll, a régi nincs
+IG	H3782	4	Jer 46:13	Jer 46:12	a javasolt alak már áll, a régi nincs
+IG	H3988	5	Exod 20:24	Ezek 20:24	a javasolt alak már áll, a régi nincs
+IG	H4069	2	Exod 18:19	Exod 18:14	a mai szöveg „Ezek 18:19”, ami a jó hely; a javaslat téves volt (itelet_kezi.tsv, kapitányi döntés 10.)
+IG	H4310	8	Job 35:25	Job 38:25	a javasolt alak már áll, a régi nincs
+IG	H4853	8	9:36	Jer 23:36	a csere a listában áll
+IG	H5186	8	2Chr 1:14	2Chr 1:4	a javasolt alak már áll, a régi nincs
+IG	H5493	7	Exod 25:16	Exod 25:15	a javasolt alak már áll, a régi nincs
+IG	H5640	7	Gen 26:16	Gen 26:15	a javasolt alak már áll, a régi nincs
+IG	H5916	3	Josh 7:18	Josh 6:18	a javasolt alak már áll, a régi nincs
+IG	H6544	4	Ezek 32:25	Exod 32:25	a javasolt alak már áll, a régi nincs
+IG	H6607	2	1Kin 17:20	1Kin 17:10	a javasolt alak már áll, a régi nincs
+IG	H6654	2	Ezek 34:12	Ezek 34:21	a javasolt alak már áll, a régi nincs
+IG	H6785	2	Prov 31:12	Prov 31:13	a javasolt alak már áll, a régi nincs
+IG	H6828	2	Ezekiel 25:23	Prov 25:23	a javasolt alak már áll, a régi nincs
+IG	H7339	2	Song 3:3	Song 3:2	a javasolt alak már áll, a régi nincs
+IG	H7797	3	Isa 68:14	Isa 66:14	a javasolt alak már áll, a régi nincs
+IG	H7901	15	3:12	3:13	a javasolt alak már áll, a régi nincs
+IG	H8152	2	Gen 14:2	Gen 14:1	a javasolt alak már áll, a régi nincs
+IG	H8548	8	Neh  10:35	Neh  10:34	a csere a listában áll
+SZ	H3781	2	׳בְּכ יַהֲלֹמוּן וְכַילַפּוֺת	בְּכ׳ וְכַילַפּוֺת יַהֲלֹמוּן	a cella ma „וְכַילַמּוֺת”-ot ír; ugyanezt a helyet a mai SZV jelölt kezeli

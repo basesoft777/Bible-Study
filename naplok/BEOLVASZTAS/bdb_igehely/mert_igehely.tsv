@@ -1,11 +1,11 @@
-# proveniencia: scope=a mért tanúk soronkénti eredménye | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv@fe8016d05b33 | ts=2026-12-24
+# proveniencia: scope=a mért tanúk soronkénti eredménye | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv@17758efee2d1 | ts=2026-12-24
 kulcs	strong	sorszam	regi	uj	sefaria_idezet	sefaria_fajl	vers	vers_idezet
-strong=H3051|sorszam=16	H3051	16	 5:14; be given	 Ezra 5:14; be given			Ezsd 5:14	וִיהִ֨יבוּ֙
-strong=H3051|sorszam=16	H3051	16	Ezra 5:28	Dan 5:28			Dán 5:28	וִיהִיבַ֖ת
 strong=H3051|sorszam=16	H3051	16	Ezra 7:4, 6	Dan 7:4, 6			Dán 7:4	יְהִ֥יב
-szotar=BDB|strong=H3051|entry_id=H3051|jelentes_szam=sz16|mezo=forditas_hu	H3051	16	 5:14; be given	 Ezra 5:14; be given			Ezsd 5:14	וִיהִ֨יבוּ֙
-szotar=BDB|strong=H3051|entry_id=H3051|jelentes_szam=sz16|mezo=forditas_hu	H3051	16	Ezra 5:28	Dan 5:28			Dán 5:28	וִיהִיבַ֖ת
 szotar=BDB|strong=H3051|entry_id=H3051|jelentes_szam=sz16|mezo=forditas_hu	H3051	16	Ezra 7:4, 6	Dan 7:4, 6			Dán 7:4	יְהִ֥יב
+strong=H1870|sorszam=6	H1870	6	43:24	40:24			Ez 40:24	דֶּ֣רֶךְ
+strong=H1870|sorszam=6	H1870	6	43:20	40:20			Ez 40:20	דֶּ֣רֶךְ
+szotar=BDB|strong=H1870|entry_id=H1870|jelentes_szam=sz6|mezo=forditas_hu	H1870	6	43:24	40:24			Ez 40:24	דֶּ֣רֶךְ
+szotar=BDB|strong=H1870|entry_id=H1870|jelentes_szam=sz6|mezo=forditas_hu	H1870	6	43:20	40:20			Ez 40:20	דֶּ֣רֶךְ
 strong=H0002|sorszam=5	H0002	5	Dan 2:33	Dan 2:23			Dán 2:23	אֲבָהָתִ֗י
 szotar=BDB|strong=H0002|entry_id=H2|jelentes_szam=sz5|mezo=forditas_hu	H0002	5	Dan 2:33	Dan 2:23			Dán 2:23	אֲבָהָתִ֗י
 strong=H0244|sorszam=3	H0244	3	Num 16:16	Num 26:16			4Móz 26:16	לְאָזְנִ֕י
@@ -24,10 +24,6 @@ strong=H1469|sorszam=2	H1469	2	Gen 15:2	Gen 15:9			1Móz 15:9	וְגוֹזָֽל
 szotar=BDB|strong=H1469|entry_id=H1469|jelentes_szam=sz2|mezo=forditas_hu	H1469	2	Gen 15:2	Gen 15:9			1Móz 15:9	וְגוֹזָֽל
 strong=H1720|sorszam=2	H1720	2	Isa 21:3	Isa 21:13			Ézs 21:13	דְּדָנִֽים
 szotar=BDB|strong=H1720|entry_id=H1720|jelentes_szam=sz2|mezo=forditas_hu	H1720	2	Isa 21:3	Isa 21:13			Ézs 21:13	דְּדָנִֽים
-strong=H1870|sorszam=6	H1870	6	43:24	40:24			Ez 40:24	דֶּ֣רֶךְ
-strong=H1870|sorszam=6	H1870	6	43:20	40:20			Ez 40:20	דֶּ֣רֶךְ
-szotar=BDB|strong=H1870|entry_id=H1870|jelentes_szam=sz6|mezo=forditas_hu	H1870	6	43:24	40:24			Ez 40:24	דֶּ֣רֶךְ
-szotar=BDB|strong=H1870|entry_id=H1870|jelentes_szam=sz6|mezo=forditas_hu	H1870	6	43:20	40:20			Ez 40:20	דֶּ֣רֶךְ
 strong=H2105|sorszam=2	H2105	2	1Chr 4:29	1Chr 4:20			1Krón 4:20	זוֹחֵ֖ת
 szotar=BDB|strong=H2105|entry_id=H2105|jelentes_szam=sz2|mezo=forditas_hu	H2105	2	1Chr 4:29	1Chr 4:20			1Krón 4:20	זוֹחֵ֖ת
 strong=H2167|sorszam=4	H2167	4	131:1	138:1			Zsolt 138:1	אֲזַמְּרֶֽךָּ

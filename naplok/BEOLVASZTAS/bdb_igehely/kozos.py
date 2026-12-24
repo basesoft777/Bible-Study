@@ -241,7 +241,64 @@ def helyek(szoveg, alak):
     return ki
 
 
-def magyar_par(strong, sorszam, alak, hanyadik):
+def furtok(t):
+    """[(eleje, vége)]: alapjel a hozzá tartozó kombinálójelekkel (a kanonikus egyenértékűség egysége)."""
+    ki = []
+    for i, c in enumerate(t):
+        if ki and unicodedata.combining(c):
+            ki[-1] = (ki[-1][0], i + 1)
+        else:
+            ki.append((i, i + 1))
+    return ki
+
+
+def nfd(s):
+    return unicodedata.normalize('NFD', s)
+
+
+@functools.lru_cache(maxsize=None)
+def _nfd_cella(s):
+    return nfd(s)
+
+
+def kan_helyek(szoveg, alak):
+    """[(hely, a szöveg ott álló saját bájtjai)]: az alak bájtos előfordulásai és a vele kanonikusan egyenértékű (NFD-azonos)
+    részek: pl. az összevont U+FB2B és a felbontott ש+pont."""
+    ki = {p: alak for p in helyek(szoveg, alak)}
+    cel = nfd(alak)
+    if len(helyek(_nfd_cella(szoveg), cel)) == len(ki):        # gyors út: nincs a bájtosnál több egyenértékű előfordulás
+        return sorted(ki.items())
+    F = furtok(szoveg)
+    for a in range(len(F)):
+        gyujt = ''
+        for i, j in F[a:]:
+            gyujt += nfd(szoveg[i:j])
+            if not cel.startswith(gyujt):
+                break
+            if gyujt == cel:
+                p = F[a][0]
+                if not any(p < q + len(r) and q < j for q, r in ki.items()):
+                    ki[p] = szoveg[p:j]
+                break
+    return sorted(ki.items())
+
+
+def atir(reszlet, regi, uj):
+    """Az `uj` a cella saját bájtjaival: a `reszlet` (a cellában álló, a `regi`-vel egyenértékű rész) fürtjei állnak minden
+    egyenértékű helyen; a `reszlet`-ben nem szereplő fürt a cella szokása szerint bontva vagy összevontan."""
+    if reszlet == regi:
+        return uj
+    sajat = {nfd(reszlet[i:j]): reszlet[i:j] for i, j in furtok(reszlet)}
+    osszevont = any('\ufb1d' <= c <= '\ufb4e' for c in reszlet)
+    ki = ''
+    for i, j in furtok(uj):
+        x = uj[i:j]
+        ki += sajat.get(nfd(x), x if osszevont else ''.join(nfd(c) if '\ufb1d' <= c <= '\ufb4e' else c for c in x))
+    assert nfd(ki) == nfd(uj), (reszlet, regi, uj, ki)
+    return ki
+
+
+def magyar_par(strong, sorszam, alak, hanyadik, keres=helyek):
     """Az angol cella `hanyadik` (1-től) `alak`-jának magyar párja: (állapot, kulcs, cella szövege, k, n).
 
     állapot: `par` | `nincs_magyar` | `alak_nincs` | `darab_elter`. Csak darabszámra azonos párosítás számít párnak."""
@@ -251,8 +308,8 @@ def magyar_par(strong, sorszam, alak, hanyadik):
     sajat = [x for x in sorok if x[1] == 'sz%s' % sorszam]
     en = szakaszok()[strong][sorszam]['szoveg']
     if len(sajat) == 1:
-        p = helyek(sajat[0][2], alak)
-        n = len(helyek(en, alak))
+        p = keres(sajat[0][2], alak)
+        n = len(keres(en, alak))
         if len(p) == n and p:
             return 'par', sajat[0][0], sajat[0][2], hanyadik, n
         return ('darab_elter' if p else 'alak_nincs'), sajat[0][0], sajat[0][2], 0, len(p)
@@ -261,18 +318,18 @@ def magyar_par(strong, sorszam, alak, hanyadik):
     # összefüggő fordítás: az egész szócikkben kell a darabszámnak egyeznie
     elotte = ossz = 0
     for n, d in szakaszok()[strong].items():
-        db = len(helyek(d['szoveg'], alak))
+        db = len(keres(d['szoveg'], alak))
         ossz += db
         if int(n) < int(sorszam):
             elotte += db
     cel = elotte + hanyadik
-    hu = [(k, sz, p) for k, _, sz in sorok for p in range(1, len(helyek(sz, alak)) + 1)]
+    hu = [(k, sz, p) for k, _, sz in sorok for p in range(1, len(keres(sz, alak)) + 1)]
     if not hu:
         return 'alak_nincs', '', '', 0, 0
     if len(hu) != ossz:
         return 'darab_elter', '', '', 0, len(hu)
     k, sz, p = hu[cel - 1]
-    return 'par', k, sz, p, len(helyek(sz, alak))
+    return 'par', k, sz, p, len(keres(sz, alak))
 
 
 VART_FEJ = ['csoport', 'tabla', 'kulcs', 'mezo', 'elofordulas', 'regi', 'uj', 'ok', 'tanuk', 'indok', 'cella_hash']

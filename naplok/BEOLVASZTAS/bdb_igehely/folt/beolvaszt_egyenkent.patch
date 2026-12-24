@@ -11,7 +11,7 @@ diff --git a/eszkozok/beolvaszto/beolvaszt.py b/eszkozok/beolvaszto/beolvaszt.py
 +# ítéletű, betűre azonos (tábla, kulcs, mező, régi, új) sorra.
 +EGYENKENT_UT = 'naplok/BEOLVASZTAS/bdb_igehely/egyenkent_atnezett.tsv'
 +EGYENKENT_OSZLOPOK = ('tabla', 'kulcs', 'mezo', 'regi', 'uj', 'itelet', 'dontes')
-+EGYENKENT_DB, EGYENKENT_SHA1 = 140, '5e0d5177e59f48623720433025ae8d01ffbe2835'
++EGYENKENT_DB, EGYENKENT_SHA1 = 136, '672efd816653cde7804d87350ae860d12b54f9bc'
 +EGYENKENT_TANUK = tuple(n + u for n in ('BDB_VERS_IGEHELY', 'BDB_VERS_BETU', 'SEFARIA_BDB_BETU') for u in ('', '_HU'))
  NAPLO_CIM = '# BEOLVASZTÁSI NAPLÓ'
  # Saját, visszavonható sornapló (nem a tanúkapun ment át): a fejlécben `fajta=sajat_sornaplo | orzo=<teszt útvonala>`. Az

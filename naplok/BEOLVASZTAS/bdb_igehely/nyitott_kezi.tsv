@@ -1,0 +1,11 @@
+# proveniencia: scope=név szerint nyitott helyek kézi sorai (KI23.5 javítókör; az azonos helyű gépi sort felülírják) | forras=KI23_5_dontesek.md + ELLENOR_KI23_5.md + az ikerhely-mérés egy_tanu sorai + adat/bdb_szakaszok.tsv | ts=2026-12-24
+# manual
+csoport	strong	sorszam	hanyadik	regi	uj	ok	tanuk	indok
+IG	H4671	2	1	Hosea 13:8	Hosea 13:3	a Sefaria nem igazolja a javasolt számot (kapitányi döntés: név szerint nyitva)	-	KI23.7-olvasás: H4671/7
+IG	H8382	4	1	Song 5:2	Song 4:2	a Sefaria ugyanazt a téves számot írja: csak egy tanú (kapitányi döntés: név szerint nyitva)	-	KI23.7-olvasás: H8382/5; Én 5:2 → 4:2
+IG	H3190	12	1	Deut 5:25	Deut 5:28	számozási gyanú: a Tízparancsolat kétféle beosztása (5Móz 5:25 / 5:28); a D86 44 helyéből az egyetlen nem írt	-	igehely_osszes.tsv: eldöntetlen
+IG	H8313	5	1	Neh 3:24	Neh 3:34	egy tanú (a vers): a Sefaria is 3:24-et ír	SEFARIA_BDB::328bdc1bd145::-::(a mait írja)	a szó a Neh 3:34-ben áll, a 3:24-ben nincs
+BT	H6471	8	1	חֲמִישִׁית ׳מ	פ׳ חֲמִישִׁית	betűhiba gyanúja, egy tanú: a Sefaria „פ׳”-t ír; a szórendcsere után is megmarad	-	ELLENOR_KI23_5: mellékes lelet; nincs a vers-tanú mérve
+BT	H0113	3	1	אֲרוֺן	אֲדוֺן	betűhiba gyanúja: a versben „אדון” áll; a szórendcsere után is megmarad, külön tanú kell	-	ELLENOR_KI23_5: mellékes lelet
+IG	H3176	4	1	1Sam 13:18	1Sam 13:8	egy tanú (a vers): a Sefaria ugyanott a mait írja	-	az ikerhely-mérés egy_tanu sora
+IG	H6285	2	1	37:23	37:13	egy tanú (a vers): a Sefaria ugyanott a mait írja	-	az ikerhely-mérés egy_tanu sora; 2Móz 37:23 → 37:13
