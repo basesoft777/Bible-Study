@@ -40,7 +40,7 @@ class Alap(unittest.TestCase):
         self.naplo(self.sorok)
         self.szoveg('naplok/F241_IRANYITAS.md', '### D1 — proba (2026)\n')
         self.szoveg('DONTESEK.md', '| DT650 | x |\n')
-        self.szoveg('dontesek/uj/ag.md', '| DT-F241proba | x |\n')
+        self.szoveg('dontesek/uj/' + 'ag.md', '| DT-F241proba | x |\n')
 
     def szoveg(self, nev, tartalom):
         os.makedirs(os.path.dirname(self.ut(nev)) or self.gy, exist_ok=True)
