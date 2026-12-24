@@ -33,11 +33,17 @@ SZAKSZO = re.compile(r'\bqal\b|perfectum|participium|consecutivum|\b(?:niph|pi|p
 FEJRESZ = re.compile(r'^\W*(?:főnév|ige|melléknév|határozószó|indulatszó|tulajdonnév|elöljárószó|hímnemű|nőnemű)\b', re.IGNORECASE)
 ANGOL_MF = re.compile(r'\b(?:noun|verb|adjective|adverb|preposition|conjunction|particle|pronoun|suffix|article|unknown)\b', re.IGNORECASE)
 NYERS_KOD = re.compile(r'\[[^\]]*\?\]|\b[A-Z][a-z]{0,2}[a-z0-9]*\d[a-z]{1,3}\b|\b(?:Nc|Vq|Vh|Vp|Vn|Sp|Rd|Td|To)[a-z0-9]*\b')
+SZOFTVERNEV = re.compile(r'\b(?:Logos|Accordance|BLB|Blue Letter|BibleHub|e-Sword|STEP|Olive Tree|Bible Gateway|YouVersion)\b')
 SZAB_FELIRAT = 'szokás szerint nincs bekötve'
 
 
 def massal(t):
     return re.sub('[^א-ת]', '', t or '')
+
+
+def itt(t):
+    """A kártyán álló rövid jelentés: az elöljárós összetétel vers-szabálya (`jp.o` = szabaly) megelőzi a szó rövid jelentését."""
+    return t['jp']['szoveg'] if (t.get('jp') or {}).get('o') == 'szabaly' else t['gl']
 
 
 def tsv(ut):
@@ -140,6 +146,8 @@ def adat_kapu(d, fo):
             jp = (t['jp'] or {}).get('szoveg') or ''
             if not jp:
                 bukas('JELENTESPONT', '%s: üres jelentéspont' % hely)
+            if jp.lower() in (fo['en'][t['s']] | fo['en'][alap]) - {gl.lower()} or angol.angol_futamok(jp):
+                bukas('ANGOL', '%s: angol szöveg a jelentéspontban: „%s”' % (hely, jp[:80]))
             if SZAKSZO.search(jp):
                 bukas('JELENTESPONT', '%s: nyelvtani szakszó: „%s”' % (hely, jp[:80]))
             if FEJRESZ.search(jp):
@@ -156,7 +164,20 @@ def adat_kapu(d, fo):
     for g, n in ELEMSZAM.items():
         if len(d['elemek'][g]) != n:
             bukas('JEGYZEK', '%s: %d elem, a várt %d' % (g, len(d['elemek'][g]), n))
+        for x in d['elemek'][g]:
+            if SZOFTVERNEV.search(x.get('nev', '') + ' ' + x.get('leiras', '')):
+                bukas('SZOFTVERNEV', '%s: más szoftver neve a feliraton: „%s”' % (x['id'], x['nev']))
     hs = {t['s'] for v in versek.values() for t in v['el']}
+    nevek = {t['s'] for v in versek.values() for t in v['el'] if t['nev']}
+    szavak = [('strongok', s, x.get('hu')) for s, x in d.get('strongok', {}).items()]
+    szavak += [('kalauz', x['s'], x['hu']) for m in ('kulcsszavak', 'nevek', 'ritka_szavak') for x in d.get('kalauz', {}).get(m, ())]
+    for hol, s, hu in szavak:
+        alap = re.sub(r'[A-Za-z]$', '', s)
+        if s[0] == 'H' and (hu or '') not in fo['hu'][s] | fo['hu'][alap] or angol.angol_futamok(hu or ''):
+            bukas('ANGOL', '%s %s: „%s” nem a glosszatábla magyar jelentése' % (hol, s, hu))
+        elif s[0] == 'H' and hu.lower() in fo['en'][s] | fo['en'][alap] and s not in nevek:
+            bukas('ANGOL', '%s %s: angol jelentés: „%s”' % (hol, s, hu))
+    minden_szo = set(d.get('strongok', {}))
     for tar, elemek in (('blokk', d['elemek']['kartyak']), ('valasz', d['elemek']['lekerdezesek'])):
         for e in elemek:
             kid = e['id']
@@ -169,6 +190,8 @@ def adat_kapu(d, fo):
                 bukas('BLOKK', '%s: nem minden versre készült' % kid)
             if bl['hatokor'] == 'szo' and not (any('@' in x for x in kulcs) or hs <= kulcs or all(x[0] == 'G' for x in kulcs)):
                 bukas('BLOKK', '%s: nem minden szóra készült' % kid)
+            if tar == 'valasz' and bl['hatokor'] == 'szo' and not minden_szo <= kulcs:
+                bukas('BLOKK', '%s: %d kiválasztható szóra nem futott le' % (kid, len(minden_szo - kulcs)))
             for x, h in bl['adat'].items():
                 if h is None:
                     sz['nincs_adat'] += 1
@@ -186,7 +209,10 @@ def adat_kapu(d, fo):
     elemek = {(t['s'], ig): t for ig, v in versek.items() for t in reversed(v['el'])}
     for x, h in d['blokk'].get('szo.ebben', {'adat': {}})['adat'].items():
         s, ig = x.split('@')
-        t = elemek[(s, ig)]
+        t = elemek.get((s, ig))
+        if t is None:
+            bukas('EBBEN', '%s: a kártya szava nem áll a vers szóadatában' % x)
+            continue
         kod = re.search(r'\(([A-Za-z0-9]+)\)</p>', h or '')
         lxx = re.search(r'\(LXX\): <[^>]+>([^<]*)<', h or '')
         if not kod or kod.group(1) != t['kod'] or (lxx.group(1) if lxx else None) != t['lxx']:
@@ -250,7 +276,8 @@ def html_kapu(nyers, d):
                 bukas('KERET', '%s %s: a szó elemei nem külön kártyán állnak' % (ig, egesz))
                 continue
             if len(el) > 1:
-                if len(fej) != 1 or fej[0].szoveg().strip() != egesz:
+                gyerek = [x for x in ker.gy if isinstance(x, angol.Csomo)]
+                if len(fej) != 1 or fej[0].szoveg().strip() != egesz or gyerek[0] is not fej[0]:
                     bukas('KERET', '%s %s: nincs az egész írott szó az elemek fölött' % (ig, egesz))
                 else:
                     sz['bontva'] += 1
@@ -261,7 +288,7 @@ def html_kapu(nyers, d):
             for t, c in zip(el, kart):
                 sz['kartya'] += 1
                 par = ', '.join(hu[h] for h, e in v['parok'] if e == t['n']) or (SZAB_FELIRAT if t['szab'] else '—')
-                for oszt, vart in (('alak', t['a'].rstrip('/')), ('str', t['s']), ('gl', t['gl']), ('mf', t['mf']), ('hu', par)):
+                for oszt, vart in (('alak', t['a'].rstrip('/')), ('str', t['s']), ('gl', itt(t) or ''), ('mf', t['mf']), ('hu', par)):
                     x = mind(c, oszt)
                     if len(x) != 1 or x[0].szoveg().strip() != vart.strip():
                         bukas('KARTYA', '%s %s: a(z) %s mező „%s”, a várt „%s”' % (ig, t['a'], oszt, x[0].szoveg() if x else 'nincs', vart))

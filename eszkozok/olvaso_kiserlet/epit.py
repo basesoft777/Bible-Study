@@ -107,13 +107,15 @@ def versek_html(d):
                         '<span class="alak" lang="he" dir="rtl">%s</span>' % e(massal(t['a']))]
                 if t['k']:
                     resz.append('<span class="kiej">%s</span>' % e(t['k']))
-                resz += ['<span class="str">%s</span>' % e(t['s']), '<span class="gl">%s</span>' % e(t['gl']),
+                resz += ['<span class="str">%s</span>' % e(t['s']), '<span class="gl">%s</span>' % e(kapu.itt(t)),
                          '<span class="mf">%s</span>' % e(t['mf'])]
                 if (t['s'], ig) in hibak:
                     resz.append('<span class="hibajel" title="%s">ismert hiba</span>' % e(hibak[(t['s'], ig)]))
                 resz.append('<span class="hu%s">%s</span>' % (' szab' if szab else '', e(par)))
                 if t['lxx']:
                     resz.append('<span class="lx"><span lang="grc">%s</span> %s</span>' % (e(t['lxx']), e(t['lxx_s'] or '')))
+                else:
+                    resz.append('<span class="lx">LXX: nincs adat</span>')
                 if not t['nyt']:
                     resz.append('<span class="szolap"><a data-ut="/Jon/1/%s?szo=%s&amp;ful=szo#v%s">szó-lap (%s)</a> <small>csak futó helyi olvasóval nyílik</small></span>'
                                 % (szam, e(t['s']), szam, e(t['s'])))

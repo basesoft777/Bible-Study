@@ -293,7 +293,8 @@ def formak():
     ellenoriz('F1–F21', [c[0] for c in f21], ['F%d' % i for i in range(1, 22)])
     hat = {x['id']: x['hatokor'] for x in ki}
     for c in f21:
-        ki.append({'id': c[0], 'nev': c[1], 'leiras': c[3], 'csoport': 'mas_szoftver', 'indok': 'más szoftverek felületi funkciója (%s)' % c[2],
+        # a zárójelben a forrásul szolgáló szoftverek neve áll: a felületre nem kerül (brief 2. szakasz 2. pont)
+        ki.append({'id': c[0], 'nev': re.sub(r'\s*\([^()]*(?:\([^()]*\)[^()]*)*\)\s*$', '', c[1]).split('Guide: ')[-1].strip(), 'leiras': '', 'csoport': 'mas_szoftver', 'indok': 'más szoftverek felületi funkciója (%s)' % c[2],
                    'nyelv': 'hu', 'hatokor': hat.get(F_FM.get(c[0]), 'fejezet'), 'alap': 'ki', 'kiemelt': False, 'vitatott': None,
                    'megjegyzes': None, 'megfelel': F_FM.get(c[0])})
     return ki

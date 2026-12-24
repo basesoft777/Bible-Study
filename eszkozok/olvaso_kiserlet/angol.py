@@ -32,10 +32,17 @@ ELEM = {
     'szo.ubs_dntg': {('p', '')}, 'szo.ebben': {('span', 'dom')},
 }
 # a magyar fordításban benn maradt angol töredék: csak ezekben a szótárakban jelölhető szövegcsomónként (máshol a kapu buktat)
-MARADEK = {'szo.bdb_apparatus', 'szo.bdb_angol', 'szo.magyar_gorog'}
-EN_SZO = re.compile(r"\b(the|of|and|to|in|with|from|by|for|is|was|which|that|as|or|on|at|be|verb|noun|see|word|conjunction|preposition|"
-                    r"names|god|action|people|father|speak|dead|root|article|names?|person|human)\b", re.IGNORECASE)
-HU_SZO = re.compile(r"\b(az?|és|hogy|nem|egy|is|volt|meg|el|mint|vagy|ige|főnév|való)\b|[őűáéíóöúü]", re.IGNORECASE)
+SZOCIKK = {'szo.bdb_apparatus', 'szo.bdb_angol', 'szo.magyar_gorog'}
+MARADEK = SZOCIKK | {'t.bdb_aranyminta', 't.bdb_forras_javitas'}   # a két utóbbi a forrást idézi
+# angol felismerés futamonként: a magyar ékezetes betűs vagy jellegzetesen magyar szó megszakítja a futamot. Az „a”, „is”, „be”, „as” mindkét
+# nyelvben szó, ezért egyik oldalra sem számít.
+SZO = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)?")
+EN_SZO = frozenset("""the of and to in with from by for was were which that or on at are this these his her him he she it they them their not but into
+when who whom whose after before verb noun adjective adverb conjunction preposition see word names name god people father speak dead root article
+person human followed especially used denoting between elsewhere only usually often also compare read without against has have had been one
+if then than through under over upon would should shall will may might must can could out up down such so all any some each both""".split())
+HU_SZO = frozenset("az és hogy nem egy volt meg el mint vagy ige csak itt ott aki ami amely ez ezek azok lesz lenni valaki valami valamit vö ill stb".split())
+HU_BETU = re.compile('[őűáéíóöúü]', re.IGNORECASE)
 
 
 class Csomo:
@@ -128,9 +135,30 @@ def jelol(kid, html):
     return html_ir(fa)
 
 
-def _angolnak_latszik(g):
-    t = re.sub(r'-?(?:on|en|be)/-?\w+|/-?(?:on|en|be)\b', ' ', g)
-    return len(EN_SZO.findall(t)) >= 2 and not HU_SZO.search(t)
+def angol_futamok(g):
+    """[(kezdet, vég)]: az angolnak látszó részek egy szövegben (legalább 3 szó, köztük legalább 2 angol jelzőszó)."""
+    szegmensek, akt = [], []
+    for m in SZO.finditer(g):
+        w = m.group(0).lower()
+        if not re.match('[a-zà-ɏ]', w):
+            continue   # héber, görög: nem szakít meg és nem számít
+        if m.start() and g[m.start() - 1] == '-':
+            continue   # magyar rag („-on”, „-to”)
+        if HU_BETU.search(w) or w in HU_SZO:
+            szegmensek.append(akt)
+            akt = []
+        else:
+            akt.append((m.start(), m.end(), w in EN_SZO))
+    szegmensek.append(akt)
+    ki = []
+    for s in szegmensek:
+        en = [i for i, x in enumerate(s) if x[2]]
+        if len(en) < 2:
+            continue
+        s = s[max(0, en[0] - 3):en[-1] + 7]
+        if len(s) >= 3 and len(en) / len(s) >= 0.15:
+            ki.append((s[0][0], s[-1][1]))
+    return ki
 
 
 def _magyar_csomok(cs, nyelv='hu'):
@@ -146,13 +174,24 @@ def _magyar_csomok(cs, nyelv='hu'):
 
 
 def _maradek_jelol(fa):
+    csere = {}
     for cs, i, g in list(_magyar_csomok(fa)):
-        if _angolnak_latszik(g):
-            sp = Csomo('span', {'class': 'en-maradek', 'lang': 'en'})
-            sp.gy.append(g)
-            cs.gy[i] = sp
+        f = angol_futamok(g)
+        if f:
+            csere.setdefault(id(cs), (cs, {}))[1][i] = f
+    for cs, helyek in csere.values():
+        uj = []
+        for i, g in enumerate(cs.gy):
+            hely = 0
+            for k, v in helyek.get(i, ()):
+                sp = Csomo('span', {'class': 'en-maradek', 'lang': 'en'})
+                sp.gy.append(g[k:v])
+                uj += [g[hely:k], sp]
+                hely = v
+            uj.append(g[hely:] if hely else g)
+        cs.gy = uj
 
 
 def gyanus(html):
     """A magyarként álló, de angolnak látszó szövegrészek (a forrássor nélkül)."""
-    return [g.strip() for _cs, _i, g in _magyar_csomok(Fa(html).gyoker) if _angolnak_latszik(g)]
+    return [g[k:v] for _cs, _i, g in _magyar_csomok(Fa(html).gyoker) for k, v in angol_futamok(g)]

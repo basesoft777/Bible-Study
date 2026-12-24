@@ -99,6 +99,9 @@ class KapuTeszt(unittest.TestCase):
                 ('angol glossza', e(1, gl='to be'), 'ANGOL'),
                 ('üres glossza', e(1, gl=''), 'GLOSSZA'),
                 ('fejrész a jelentéspontban', e(1, jp={'o': 'egy_jelentes', 'szoveg': 'főnév nőnemű hajó'}), 'JELENTESPONT'),
+                ('angol jelentéspont', e(1, jp={'o': 'rovid', 'szoveg': 'to be'}), 'ANGOL'),
+                ('vers szóadat nélkül', lambda d: d['versek'][0].update(el=[]), 'SZOADAT'),
+                ('hiányzó vers', lambda d: d['versek'].clear(), 'VERS'),
                 ('szakszó a jelentéspontban', e(1, jp={'o': 'bdb_idezi', 'szoveg': 'Qal: lenni'}), 'JELENTESPONT'),
                 ('nyers kód', e(1, mf='Vqw3ms'), 'NYELVTAN'),
                 ('Macula-kód eltérése', e(1, kod='Vqp3ms'), 'HEBER'),
@@ -108,6 +111,7 @@ class KapuTeszt(unittest.TestCase):
                 ('sablonjel', blokk('vers.x', IG, '<p>{{ nev }}</p>'), 'SABLONJEL'),
                 ('üres blokk', blokk('vers.x', IG, '<p> </p>'), 'BLOKK'),
                 ('hiányzó blokk', lambda d: d['blokk'].pop('vers.x'), 'BLOKK'),
+                ('más szoftver neve', lambda d: d['elemek']['kartyak'][1].update(nev='Szókártya (Logos)'), 'SZOFTVERNEV'),
                 ('jelöletlen angol', blokk('vers.x', IG, '<p>the word of the Lord</p>'), 'ANGOL'),
                 ('más szó alaktana', blokk('szo.ebben', 'H1961@' + IG, '<p>Alak: x (Np)</p>'), 'EBBEN'),
                 ('más szó görög párja', blokk('szo.ebben', 'H1961@' + IG, '<p>x (Vqw3ms)</p><p>(LXX): <a>καὶ</a></p>'), 'EBBEN')):
@@ -122,6 +126,7 @@ class KapuTeszt(unittest.TestCase):
         jo = html(d)
         for nev, rossz, kod in (
                 ('nincs egész szó', jo.replace('<div class="eszo-egesz">', '<div class="mas">'), 'KERET'),
+                ('az egész szó alul áll', jo.replace('<div class="eszo"><div class="eszo-egesz">', '<div class="eszo"><i></i><div class="eszo-egesz">'), 'KERET'),
                 ('hiányzó magyar pár', jo.replace('<div class="hu">lőn</div>', ''), 'KARTYA'),
                 ('sablonjel', jo.replace('<p>', '<p>{{x}}', 1), 'SABLONJEL'),
                 ('hiányzó vers', jo.replace('data-ig=', 'data-x='), 'KARTYASOR'),
@@ -139,6 +144,9 @@ class KapuTeszt(unittest.TestCase):
         self.assertIn('<td>Vég <span lang="en">End</span></td>', j)
         self.assertIn('Domén (ahol nincs magyar: angol eredeti)', j)
         self.assertEqual(angol.gyanus('<p>of the word</p>'), ['of the word'])
+        # egy magyar szó a bekezdésben nem rejti el az angol részt; a magyar mondat nem gyanús
+        self.assertEqual(angol.gyanus('<p>két párhuzamos alak: appear to be two parallel formations of the word</p>')[0][-48:], 'appear to be two parallel formations of the word')
+        self.assertEqual(angol.gyanus('<p>a mi be is van -on/-en és to</p>'), [])
         self.assertEqual(angol.gyanus('<p lang="en">of the word</p><p>ige: a szó</p>'), [])
         self.assertIn('en-maradek', angol.jelol('szo.bdb_apparatus', '<p>of the word</p>'))
         self.assertNotIn('en-maradek', angol.jelol('vers.x', '<p>of the word</p>'))
