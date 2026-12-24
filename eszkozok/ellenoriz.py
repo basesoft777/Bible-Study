@@ -2907,6 +2907,37 @@ def szabaly51_besorolo(adat_dir):
                            '(egy szabály, két helyen, a régi generátor archiválásáig)' if hibak else None))
 
 
+# 52–53. szabály (F241-KI23.21): a hamis BDB-szakaszhatár jele (K1) és az indokolt üres magyar cella (K2). A szabály és a
+# név szerinti listák helye: `bdb_folytatas.py`; a K1 a beolvasztó utómérésének is része.
+def szabaly52_bdb_folytatas(adat_dir):
+    cim = '52. Jelöletlen hamis BDB-szakaszhatár (K1, F241-KI23.21)'
+    sorok = _tsv_ha_van(adat_dir, 'bdb_szakaszok.tsv')
+    if sorok is None:
+        return Sor(cim, 'KÉZI', megjegyzes='nincs bdb_szakaszok.tsv')
+    import bdb_folytatas as FOLY
+    lista = FOLY.lista_olvas(os.path.dirname(os.path.abspath(adat_dir)))
+    hibak = FOLY.tabla_hibak(sorok, lista)
+    varhato = sum(x['allapot'] == FOLY.VARHATO for x in lista)
+    jelentes = ['%s %s: %s' % (x['strong'], x['sorszam'], x['ok']) for x in lista]
+    return Sor(cim, _verdikt(hibak, jelentes), (len(hibak) or len(jelentes)) or None, hibak or jelentes,
+               megjegyzes='név szerint: %d várt (a jel beírásáig), %d nyitott; %s' % (varhato, len(lista) - varhato, FOLY.LISTA_UT))
+
+
+def szabaly53_ures_magyar(adat_dir):
+    cim = '53. Üres magyar BDB-cella csak névvel és okkal (K2, F241-KI23.21)'
+    sorok, hu = _tsv_ha_van(adat_dir, 'bdb_szakaszok.tsv'), _tsv_ha_van(adat_dir, 'bdb_szakasz_hu.tsv')
+    if sorok is None or hu is None:
+        return Sor(cim, 'KÉZI', megjegyzes='nincs szakasztábla vagy magyar illesztés')
+    import bdb_folytatas as FOLY
+    lista = FOLY.lista_olvas(os.path.dirname(os.path.abspath(adat_dir)), FOLY.URES_LISTA_UT)
+    hibak = FOLY.ures_hu_hibak(sorok, hu, lista)
+    varhato = sum(x['allapot'] == FOLY.VARHATO for x in lista)
+    jelentes = ['%s %s: %s' % (x['strong'], x['sorszam'], x['ok']) for x in lista]
+    return Sor(cim, _verdikt(hibak, jelentes), (len(hibak) or len(jelentes)) or None, hibak or jelentes,
+               megjegyzes='név szerint: %d várt (a jel és az újragenerálás megszünteti), %d indokolt; %s'
+               % (varhato, len(lista) - varhato, FOLY.URES_LISTA_UT))
+
+
 # 41. szabály (F178.6): a munkafolyamat szereplője (felhasználó, orkesztrátor) nem áll a közleményben; a kapu jelez
 # (JELENTÉS), a szöveg a közlemény javítókörében javul (a lapon: olvasói kapu, a nyílt magban: SZERKESZTO).
 def szabaly41_kozlemeny_szerkeszto(adat_dir):
@@ -3042,6 +3073,8 @@ def main():
         tabla_sorok.append(szabaly49_bdb_konyvfeloldas(args.adat))
         tabla_sorok.append(szabaly50_bdb_rokon_kieses(args.adat))
         tabla_sorok.append(szabaly51_besorolo(args.adat))
+        tabla_sorok.append(szabaly52_bdb_folytatas(args.adat))
+        tabla_sorok.append(szabaly53_ures_magyar(args.adat))
     except Exception as exc:
         print('HIBA: %s' % exc, file=sys.stderr)
         sys.exit(2)

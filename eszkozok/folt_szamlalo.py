@@ -872,6 +872,29 @@ def ok_bdb_hivatkozas_strong_nincs(gy):
     return bdb_hivatkozas_strong_nincs(gy)
 
 
+def _bdb_folytatas(gy):
+    """(a szakasztábla sorai, a K1 listája) a közös szabály moduljával (`bdb_folytatas.py`, F241-KI23.21)."""
+    sys.path.insert(0, os.path.join(ITT, 'eszkozok'))
+    import bdb_folytatas as FOLY
+    s = tsv(os.path.join(gy, 'adat', 'bdb_szakaszok.tsv'))
+    return FOLY, [dict(zip(s[0], x)) for x in s[1:]], FOLY.lista_olvas(gy)
+
+
+def ok_bdb_hamis_szakasz(gy):
+    """Jelöletlen hamis szakaszhatár a BDB szakasztáblájában: a sor az előző sor zárójelének vagy hivatkozásának közepén kezdődik
+    (a nyers forrás ott bekezdést tör), és nincs `folytatas` jele. A tanú nélküli és a nem egyértelmű sor a nyitott listán áll."""
+    FOLY, sorok, lista = _bdb_folytatas(gy)
+    nyitott = {(x['strong'], x['sorszam']) for x in lista if x['allapot'] == FOLY.NYITOTT}
+    return ['%s %s' % (r['strong'], r['sorszam']) for cs in FOLY.strongonkent(sorok).values() for r, b, _e in FOLY.bizonyitekok(cs)
+            if b and not FOLY.folytatas_e(r) and (r['strong'], r['sorszam']) not in nyitott]
+
+
+def nyitott_bdb_hamis_szakasz(gy):
+    """A név szerint nyitott sorok: a tanú nélküli, a tanúval ellentmondó és a vegyes folytatás."""
+    FOLY, _sorok, lista = _bdb_folytatas(gy)
+    return ['%s %s: %s' % (x['strong'], x['sorszam'], x['ok']) for x in lista if x['allapot'] == FOLY.NYITOTT]
+
+
 OKOK = collections.OrderedDict([
     ('BDB-KONYVFELOLDAS', ok_bdb_konyvfeloldas),
     ('THAYER-FORRAS-OCR', ok_thayer_forras_ocr),
@@ -884,6 +907,7 @@ OKOK = collections.OrderedDict([
     ('SECE-HEBER-BETUCSERE', ok_sece_heber_betucsere),
     ('KAROLI-SZOTARI-ALAK', ok_karoli_szotari_alak),
     ('BDB-HIVATKOZAS-STRONG-NINCS', ok_bdb_hivatkozas_strong_nincs),
+    ('BDB-HAMIS-SZAKASZ', ok_bdb_hamis_szakasz),
 ])
 
 
@@ -922,7 +946,7 @@ def kivetel_szetvalaszt(talalat, kulcsok):
 
 # Okok, amelyeknek a hibán kívül név szerinti nyitott tételük is van (nem hiba, nem nulla; DT-F241tma).
 NYITOTT = {'SECE-HEBER-BETUCSERE': nyitott_sece_heber_betucsere, 'BDB-KONYVFELOLDAS': nyitott_bdb_konyvfeloldas,
-           'THAYER-FORRAS-OCR': nyitott_thayer_forras_ocr}
+           'THAYER-FORRAS-OCR': nyitott_thayer_forras_ocr, 'BDB-HAMIS-SZAKASZ': nyitott_bdb_hamis_szakasz}
 
 
 def main():

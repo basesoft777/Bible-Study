@@ -753,8 +753,12 @@ class TablaJavitasok(unittest.TestCase):
         # „i.e. Niph`al …”, „(c. Niph`al Imperfect)”, zárójeles mondat folytatása: nem törzsfej
         self.assertEqual(V.torzs_fejek('is תישׁבנה, i.e. Niph`al תִּוָּשַׁבְנָה (compare 36:10)'), [])
         self.assertEqual(V.torzs_fejek('Infinitive absolute כָּשׁוֺל Isa 40:30 (c. Niph`al Imperfect); Participle'), [])
-        self.assertTrue(V._zarojel_folytatas('x (compare Hithpa. y', 'Qal Imperfect above) 2Kin 24:15'))
-        self.assertFalse(V._zarojel_folytatas('Perfect Lam 1:12 my pain.', 'Hithpa. Perfect'))
+        for oszlop in ({}, {'folytatas': ''}):         # az oszlop beírása előtt a régi, utána a közös szabály: ugyanaz az ítélet
+            for elozo, szoveg, vart in (('x (compare Hithpa. y', 'Qal Imperfect above) 2Kin 24:15', True),
+                                        ('Perfect Lam 1:12 my pain.', 'Hithpa. Perfect', False)):
+                sor = dict(oszlop, szoveg=szoveg, jel='', jelolo='bekezdes')
+                self.assertEqual(V._folytatas(sor, elozo, elozo), vart, (oszlop, szoveg))
+        self.assertTrue(V._folytatas({'folytatas': 'utalas', 'szoveg': 'x', 'jel': '', 'jelolo': 'bekezdes'}, 'a.', 'a.'))
 
     def test_egyes_jelentes_a_fej_soraban(self):
         # (4) „שׁוּנִי 1. proper name … Num 26:15 … 2. adjective” — az 1. jelentést a 2.30 nem bontotta ki

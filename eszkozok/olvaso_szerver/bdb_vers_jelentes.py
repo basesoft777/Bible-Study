@@ -36,6 +36,7 @@ REPO = os.path.dirname(os.path.dirname(D))
 sys.path.insert(0, D)
 sys.path.insert(0, os.path.join(REPO, 'eszkozok'))
 
+import bdb_folytatas as FOLY  # noqa: E402
 import bdb_szelet as B  # noqa: E402
 import bdb_sefaria_tanu as ST  # noqa: E402
 
@@ -213,8 +214,13 @@ def torzs_fejek(szoveg, aram=False):
     return ki
 
 
-def _zarojel_folytatas(elozo, szoveg):
-    """A bekezdés az előző sor zárójeles mondatának folytatása („… (compare Hithpa. … </p><p>Qal Imperfect above) 2Kin”)."""
+def _folytatas(sor, elozo, logikai):
+    """A bekezdés az előző szakasz folytatása-e („… (compare Hithpa. … </p><p>Qal Imperfect above) 2Kin”): a közös szabály
+    (`eszkozok/bdb_folytatas.py`; F241-KI23.21) a `folytatas` jel és a szövegbeli bizonyíték szerint. `elozo`: az előző sor, `logikai`:
+    az előző logikai szakasz szövege. Amíg a táblában nincs `folytatas` oszlop, a régi, helyi zárójel-szabály él."""
+    if FOLY.OSZLOP in sor:
+        return FOLY.folytatas_e(sor) or bool(FOLY.bizonyitek(logikai, sor))
+    szoveg = sor['szoveg']
     return elozo.count('(') > elozo.count(')') or (')' in szoveg and ('(' not in szoveg or szoveg.index(')') < szoveg.index('(')))
 
 
@@ -275,12 +281,14 @@ class TablaPont:
 
     def __init__(self, sorok, en_hossz=None):
         self.en_hossz = en_hossz               # F240 L5: az angol szócikk hossza (a várt táblapozícióhoz)
+        sorok = FOLY.utvonal_oroklo(sorok)     # a `folytatas` jelű sor a logikai szakasza útvonalán (F241-KI23.21)
         self.darabok, self.fejek = [], []      # (kezdet, a 2.30 sorának `sorszam`-a) ; (abszolút eltolás, útvonal, szakasz, rész)
         p, alcim, fo = 0, '', ''
         szoveg = []
         self.javitott = collections.Counter()   # a javítások alkalmazásainak száma (a teszt rögzíti)
         osszegzo = osszegzo_sorok(sorok) if 'osszegzo' in TABLA_JAVITASOK else set()
         aram = any(x['utvonal'].split('/')[0].split('.')[0] in _ARAMI for x in sorok)
+        logikai = ''                           # az előző logikai szakasz szövege
         eff, ovr, elozo = 'fej', None, ''     # az előző sor tényleges útvonala; (régi törzs, új törzs); az előző sor szövege
         egyes = None                           # (4) a fej sorában álló, külön sorra nem bontott 1. jelentés: (abszolút eltolás, szakasz, rész)
         for i, x in enumerate(sorok):
@@ -317,7 +325,7 @@ class TablaPont:
                 r0 = ut.split('/')[0]
                 ut = 'fej' if r0 in ('-', '') else r0 + '/-/-'
                 self.javitott['osszegzo'] += 1
-            if 'torzsfej' in TABLA_JAVITASOK and x['jelolo'] == 'bekezdes' and not _zarojel_folytatas(elozo, x['szoveg']):
+            if 'torzsfej' in TABLA_JAVITASOK and x['jelolo'] == 'bekezdes' and not _folytatas(x, elozo, logikai):
                 # (1) a bekezdés elején álló, fel nem ismert törzsfej
                 for o, n in torzs_fejek(x['szoveg'], aram)[:1]:
                     if o == 0 and n != eff.split('/')[0].split('.')[0]:
@@ -355,6 +363,7 @@ class TablaPont:
                         self.javitott['torzsfej'] += 1
             self.darabok.append((kezd, x.get('sorszam', '')))
             eff = ut
+            logikai = FOLY.osszefuz((logikai if FOLY.folytatas_e(x) else '', t))
             elozo = x['szoveg']
             szoveg.append(t)
             p += len(t)
@@ -523,7 +532,8 @@ def fajlok_hash(utak):
 
 # ELLENOR_F99 4.: a kód-hash a tábla előállításában részt vevő minden kódot fed
 KOD_FAJLOK = [os.path.join(D, 'bdb_szelet.py'), os.path.abspath(__file__), os.path.join(REPO, 'eszkozok', 'bdb_konyv_javit.py'),
-              os.path.join(REPO, 'eszkozok', 'normalizal.py'), os.path.join(D, 'bdb_sefaria_tanu.py')]
+              os.path.join(REPO, 'eszkozok', 'normalizal.py'), os.path.join(D, 'bdb_sefaria_tanu.py'),
+              os.path.join(REPO, 'eszkozok', 'bdb_folytatas.py')]
 
 
 def macula_fajlok():
@@ -788,7 +798,7 @@ def kiir(sorok, modhash, ts, sefaria_tanu=False):
            'Karoli_versmegfeleltetes.tsv@%s + Karoli_1908.tsv@%s (Károli-versek; az Ézs 3 eltolásának forrása is, DT179) + naplok/F85_macula_elvetve.tsv@%s + naplok/F85_esetlista.tsv@%s '
            '(DT173) + OSHL_lexikalis_index.tsv@%s (bdb_id) + Strong_szotar.tsv@%s (lemma) + TAHOT_kivonat.tsv@%s (DT173, DT176; az Ézs 3 eltolásának megerősítése, DT179) + '
            'adat/bdb_szakaszok.tsv@%s (a jelentéspont forrása: a szakasztábla, F185; a hivatkozas_kezi eredetű sorok verse, DT381 (a)); '
-           'kód: bdb_szelet.py+bdb_vers_jelentes.py+bdb_konyv_javit.py+normalizal.py+bdb_sefaria_tanu.py@%s (LF-re normalizált tartalom; DT172: a kód-hash csak itt áll, a sorok proveniencia-mezője erre a fejlécre hivatkozik); szabály: DT166, DT173, DT174, DT175, DT176, DT179, DT167 + F103 (csoport) + F185 (a szakasztábla és a sorbelső fejek; bizonyosság: P2)'
+           'kód: bdb_szelet.py+bdb_vers_jelentes.py+bdb_konyv_javit.py+normalizal.py+bdb_sefaria_tanu.py+bdb_folytatas.py@%s (LF-re normalizált tartalom; DT172: a kód-hash csak itt áll, a sorok proveniencia-mezője erre a fejlécre hivatkozik); szabály: DT166, DT173, DT174, DT175, DT176, DT179, DT167 + F103 (csoport) + F185 (a szakasztábla és a sorbelső fejek; bizonyosság: P2)'
            % (fajl_hash(BDB_EN), len(macula_fajlok()), fajlok_hash(macula_fajlok()), fajl_hash(VERSMEGF), fajl_hash(KAROLI), fajl_hash(F85_ELVETVE),
               fajl_hash(F85_ESETLISTA), fajl_hash(OSHL_INDEX), fajl_hash(STRONG_SZOTAR), fajl_hash(TAHOT), fajl_hash(SZAKASZOK), modhash)
            + ((' + F197 harmadik tanú BEKAPCSOLVA: adat/bdb_jp_sefaria.tsv@%s (Sefaria BDB; eltérés → ketes, egyezésnél változatlan, F197)'

@@ -1,0 +1,242 @@
+# KULCS, az olvasónak NEM adandó. seed=24122; `vart`: F folytatás, O önálló, ? mérendő (nincs előre ismert ítélet).
+azon	osztaly	strong	sorszam	kontroll	vart
+T001	nem_hamis	H5784	3	-	?
+T002	nem_hamis	H3342	3	-	?
+T003	vegyes	H3201	5	ismert folytatás	F
+T004	nem_hamis	H8059	3	-	?
+T005	vegyes	H3588	9	ismert folytatás	F
+T006	zarojel	H7626	10	-	F
+T007	zarojel	H4390	8	-	F
+T008	utalas	H2697	4	-	F
+T009	zarojel	H2010	3	-	F
+T010	zarojel	H6258	20	-	F
+T011	nem_hamis	H7105	8	-	?
+T012	utalas	H4899	7	-	F
+T013	utalas	H1556	10	-	F
+T014	zarojel	H7971	8	-	F
+T015	utalas	H7725	48	-	F
+T016	utalas	H8127	5	-	F
+T017	zarojel	H7126	20	rontott: H7760 26 vége	O
+T018	nem_hamis	H4067	3	-	?
+T019	zarojel	H6912	4	-	F
+T020	vegyes	H1568	23	-	?
+T021	zarojel	H3176	10	-	F
+T022	utalas	H4984	9	rontott: H5975 30 vége	O
+T023	utalas	H7216	5	-	F
+T024	zarojel	H3091	4	rontott: H2142 9 vége	O
+T025	zarojel	H3045	24	-	F
+T026	zarojel	H4998	6	-	F
+T027	utalas	H8064	5	-	F
+T028	zarojel	H1641	5	-	F
+T029	vegyes	H9000	21	-	?
+T030	zarojel	H2659	5	-	F
+T031	utalas	H5674	64	-	F
+T032	vegyes	H6884	8	-	?
+T033	vegyes	H0246	3	-	?
+T034	utalas	H5826	8	-	F
+T035	nem_hamis	H4469	3	-	?
+T036	vegyes	H8410	3	-	?
+T037	utalas	H5242	3	-	F
+T038	utalas	H7417	6	-	F
+T039	vegyes	H4627	3	-	?
+T040	utalas	H2697	6	rontott: H7068 9 vége	O
+T041	zarojel	H8128	8	-	F
+T042	zarojel	H4196	21	-	F
+T043	vegyes	H4605	4	-	?
+T044	nem_hamis	H3656	5	-	?
+T045	vegyes	H9000	24	-	?
+T046	zarojel	H7235	20	-	F
+T047	utalas	H3441	3	-	F
+T048	zarojel	H1980	15	-	F
+T049	utalas	H7751	4	-	F
+T050	nem_hamis	H3437	3	-	?
+T051	vegyes	H6924	14	-	?
+T052	vegyes	H3457	4	-	?
+T053	nem_hamis	H6756	4	-	?
+T054	nem_hamis	H6105	3	-	?
+T055	nem_hamis	H7888	3	-	?
+T056	zarojel	H7379	5	-	F
+T057	utalas	H6845	8	-	F
+T058	nem_hamis	H5936	3	-	?
+T059	vegyes	H5956	9	ismert folytatás	F
+T060	nem_hamis	H7351	5	-	?
+T061	vegyes	H1641	5	ismert folytatás	F
+T062	nem_hamis	H3051	7	ismert folytatás	F
+T063	nem_hamis	H7503	6	ismert folytatás	F
+T064	nem_hamis	H4936	3	-	?
+T065	vegyes	H5117	12	-	?
+T066	zarojel	H4100	12	-	F
+T067	utalas	H1696	12	-	F
+T068	utalas	H5975	57	-	F
+T069	zarojel	H5674	65	-	F
+T070	vegyes	H6440	32	-	?
+T071	vegyes	H6237	6	-	?
+T072	nem_hamis	H4851	3	-	?
+T073	utalas	H4828	4	rontott: H1719 4 vége	O
+T074	vegyes	H0739	5	-	?
+T075	nem_hamis	H3229	9	-	?
+T076	zarojel	H5704	8	-	F
+T077	utalas	H1980	34	rontott: H5475 9 vége	O
+T078	vegyes	H5700	4	-	?
+T079	utalas	H3588	6	-	F
+T080	nem_hamis	H7884	5	-	?
+T081	nem_hamis	H6574	3	-	?
+T082	nem_hamis	H2903	3	-	?
+T083	nem_hamis	H7701	5	-	?
+T084	zarojel	H7414	5	-	F
+T085	nem_hamis	H6078	3	-	?
+T086	vegyes	H3886	4	-	?
+T087	nem_hamis	H6778	3	-	?
+T088	vegyes	H4480	43	-	?
+T089	utalas	H6258	17	-	F
+T090	vegyes	H4984	10	ismert folytatás	F
+T091	zarojel	H5973	7	-	F
+T092	vegyes	H7142	3	-	?
+T093	vegyes	H8147	10	-	?
+T094	zarojel	H7592	15	rontott: H4437 4 vége	O
+T095	nem_hamis	H2022	21	-	?
+T096	vegyes	H5980	3	-	?
+T097	vegyes	H6440	19	-	?
+T098	zarojel	H6789	3	-	F
+T099	nem_hamis	H1961	19	ismert folytatás	F
+T100	zarojel	H5920	56	rontott: H1366 6 vége	O
+T101	vegyes	H4692	5	-	?
+T102	utalas	H3092	5	-	F
+T103	nem_hamis	H6808	6	ismert folytatás	F
+T104	utalas	H3655	4	-	F
+T105	vegyes	H2991	3	-	?
+T106	utalas	H1991	3	-	F
+T107	nem_hamis	H5704	19	ismert folytatás	F
+T108	zarojel	H5973	23	-	F
+T109	zarojel	H5645	3	-	F
+T110	nem_hamis	H3332	5	ismert folytatás	F
+T111	nem_hamis	H6160	12	-	?
+T112	vegyes	H3063	3	-	?
+T113	utalas	H1770	4	-	F
+T114	vegyes	H9000	5	-	?
+T115	utalas	H7159	4	-	F
+T116	nem_hamis	H4188	3	-	?
+T117	nem_hamis	H4713	7	-	?
+T118	nem_hamis	H2490	4	ismert folytatás	F
+T119	zarojel	H8257	5	-	F
+T120	vegyes	H0503	9	-	?
+T121	utalas	H6529	4	-	F
+T122	nem_hamis	H3513	7	ismert folytatás	F
+T123	vegyes	H5377	3	-	?
+T124	utalas	H3967	9	-	F
+T125	utalas	H6440	45	-	F
+T126	vegyes	H7723	4	ismert folytatás	F
+T127	vegyes	H7534	5	-	?
+T128	zarojel	H1543	4	rontott: H3722 12 vége	O
+T129	vegyes	H7927	5	ismert folytatás	F
+T130	utalas	H8141	3	-	F
+T131	utalas	H6279	7	-	F
+T132	utalas	H6558	3	-	F
+T133	vegyes	H6830	3	-	?
+T134	zarojel	H3117	41	-	F
+T135	utalas	H5647	16	-	F
+T136	zarojel	H7043	3	rontott: H3198 11 vége	O
+T137	nem_hamis	H1767	10	-	?
+T138	nem_hamis	H8673	3	-	?
+T139	vegyes	H6440	33	-	?
+T140	zarojel	H5770	4	-	F
+T141	zarojel	H0006	14	-	F
+T142	zarojel	H7196	4	-	F
+T143	utalas	H7650	15	-	F
+T144	nem_hamis	H7126	3	-	?
+T145	nem_hamis	H1264	3	-	?
+T146	vegyes	H2310	3	ismert folytatás	F
+T147	nem_hamis	H0570	3	-	?
+T148	zarojel	H4481	16	-	F
+T149	utalas	H7126	32	-	F
+T150	vegyes	H2174	8	-	?
+T151	utalas	H8254	5	rontott: H2251 5 vége	O
+T152	vegyes	H0518	6	-	?
+T153	nem_hamis	H8430	3	-	?
+T154	nem_hamis	H3967	19	-	?
+T155	nem_hamis	H0823	6	-	?
+T156	zarojel	H5971	15	rontott: H3318 14 vége	O
+T157	vegyes	H3175	3	-	?
+T158	utalas	H3885	4	-	F
+T159	zarojel	H8179	4	rontott: H5892 15 vége	O
+T160	vegyes	H4477	3	-	?
+T161	nem_hamis	H7737	9	-	?
+T162	nem_hamis	H2992	7	-	?
+T163	utalas	H3757	3	-	F
+T164	zarojel	H3782	15	-	F
+T165	vegyes	H0369	9	-	?
+T166	nem_hamis	H4077	4	-	?
+T167	vegyes	H3117	10	ismert folytatás	F
+T168	vegyes	H0260	3	-	?
+T169	nem_hamis	H6647	4	-	?
+T170	nem_hamis	H3832	4	-	?
+T171	zarojel	H7323	5	-	F
+T172	zarojel	H5319	4	-	F
+T173	zarojel	H8128	6	-	F
+T174	utalas	H8388	4	-	F
+T175	utalas	H5315	42	-	F
+T176	zarojel	H4422	3	-	F
+T177	vegyes	H0865	4	-	?
+T178	nem_hamis	H3680	14	-	?
+T179	zarojel	H4984	40	-	F
+T180	vegyes	H4605	15	-	?
+T181	zarojel	H3588	18	-	F
+T182	utalas	H8179	19	-	F
+T183	utalas	H5526	12	rontott: H6504 12 vége	O
+T184	vegyes	H5920	50	-	?
+T185	utalas	H3060	5	-	F
+T186	utalas	H7533	9	-	F
+T187	zarojel	H4783	4	rontott: H7307 31 vége	O
+T188	nem_hamis	H8083	3	-	?
+T189	utalas	H3117	49	rontott: H9004 13 vége	O
+T190	nem_hamis	H3608	3	ismert folytatás	F
+T191	utalas	H7857	5	-	F
+T192	utalas	H3190	17	-	F
+T193	zarojel	H3256	4	-	F
+T194	vegyes	H7969	11	-	?
+T195	utalas	H6949	5	-	F
+T196	zarojel	H5637	4	-	F
+T197	nem_hamis	H7109	3	-	?
+T198	zarojel	H3320	8	-	F
+T199	zarojel	H5973	30	-	F
+T200	utalas	H7247	4	-	F
+T201	utalas	H0646	5	rontott: H8003 7 vége	O
+T202	vegyes	H5439	8	-	?
+T203	utalas	H8064	4	rontott: H5117 4 vége	O
+T204	zarojel	H2603	22	rontott: H2142 51 vége	O
+T205	vegyes	H0310	8	-	?
+T206	nem_hamis	H2992	4	-	?
+T207	zarojel	H8034	8	-	F
+T208	vegyes	H1075	5	-	?
+T209	zarojel	H5892	5	-	F
+T210	nem_hamis	H4063	3	-	?
+T211	zarojel	H5619	9	-	F
+T212	vegyes	H8601	3	-	?
+T213	vegyes	H7673	18	-	?
+T214	vegyes	H3637	3	-	?
+T215	nem_hamis	H8296	6	-	?
+T216	utalas	H4294	7	-	F
+T217	zarojel	H3190	4	-	F
+T218	nem_hamis	H8423	3	-	?
+T219	nem_hamis	H2044	3	-	?
+T220	nem_hamis	H3010	4	-	?
+T221	vegyes	H6903	12	-	?
+T222	nem_hamis	H7533	14	ismert folytatás	F
+T223	utalas	H2505	10	rontott: H1818 16 vége	O
+T224	nem_hamis	H5723	7	-	?
+T225	utalas	H9004	5	-	F
+T226	nem_hamis	H4672	49	-	?
+T227	zarojel	H0290	6	-	F
+T228	zarojel	H5782	10	-	F
+T229	zarojel	H3964	9	-	F
+T230	vegyes	H0834	6	-	?
+T231	utalas	H3426	10	-	F
+T232	utalas	H3402	4	-	F
+T233	zarojel	H3520	3	-	F
+T234	vegyes	H9005	42	ismert folytatás	F
+T235	utalas	H0646	12	-	F
+T236	vegyes	H2549	3	-	?
+T237	vegyes	H1992	4	-	?
+T238	utalas	H6440	31	-	F
+T239	zarojel	H7451	22	-	F
+T240	utalas	H1995	4	-	F

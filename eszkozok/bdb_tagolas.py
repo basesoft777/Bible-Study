@@ -17,10 +17,18 @@ ez a fej szövegének elemzése, nem a tagolás.
 
 A `szakasz_szerint` és az `ut3` szabálya a 2.29 generátoráé; a `bdb_vers_jelentes.py` itt nem változik, mert a fájl a
 tábla kód-hash bemenete (`KOD_FAJLOK`). Az egyezést teszt őrzi (`eszkozok/teszt_bdb_tagolas.py`). Csak standard könyvtár.
+
+A `folytatas` jelű sor (F241-KI23.21; `bdb_folytatas.py`) nem önálló szakasz: minden itteni függvény a logikai szakasza fő
+sorának útvonalával olvassa. Magyar nézetben az üres magyar cella üres marad: a szövege a 2.32 szerint az előző sorban áll.
 """
+import os
 import re
 import sys
 import unicodedata
+
+if os.path.dirname(os.path.abspath(__file__)) not in sys.path:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bdb_folytatas as FOLY  # noqa: E402
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -37,7 +45,8 @@ def kons(x):
 
 
 def rendez(sorok):
-    return sorted(sorok, key=lambda x: int(x['sorszam']))
+    """A sorok sorszám szerint; a `folytatas` jelű sor a logikai szakasza útvonalát örökli (`FOLY.utvonal_oroklo`)."""
+    return FOLY.utvonal_oroklo(sorok)
 
 
 def szakasz_szerint(sorok):
@@ -153,6 +162,8 @@ def szeletelo_alak(sorok, hu, nyelv, fej_elemzo, ref_szam):
         h = hu.get(r['sorszam']) or {}
         if nyelv == 'hu' and h.get('szoveg_hu') and h.get('kategoria') != 'elakad':
             return _jel_le(h['szoveg_hu'], r.get('jel'))
+        if nyelv == 'hu' and h and h.get('kategoria') != 'elakad':
+            return ''           # a magyar az előző sorban áll; az angol itt a magyar kártyára kerülne (F241-KI23.21, K3)
         return (r.get('szoveg') or '').strip()
 
     def fa(sz):

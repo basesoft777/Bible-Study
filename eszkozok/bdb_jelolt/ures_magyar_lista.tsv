@@ -1,0 +1,634 @@
+# proveniencia: scope=az üres `szoveg_hu` cellák, címsor nélkül | forras=adat/bdb_szakasz_hu.tsv + naplok/F241_KI23_21_JELOLES/jeloltek.tsv + naplok/F241_KI23_21/angol_szakasz_osztaly.tsv | ts=2026-12-24 | GENERÁLT: naplok/F241_KI23_21_JELOLES/listak.py
+strong	sorszam	allapot	fajta	ok
+H0001	7	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H0001	8	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H0001	15	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H0006	14	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H0040	7	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H0176	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H0176	8	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H0214	11	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H0256	5	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H0310	8	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H0310	9	nyitott	valodi_bekezdes	valódi bekezdés jelölő nélkül; a magyar az előző sorban áll
+H0347	3	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H0347	4	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H0347	5	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H0347	6	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H0347	7	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H0349	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H0349	6	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H0349	10	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H0369	3	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H0369	4	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H0369	6	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H0369	9	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H0389	12	nyitott	megjegyzes	megjegyzés jelölő nélkül; a magyar az előző sorban áll
+H0413	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H0413	13	nyitott	megjegyzes	megjegyzés jelölő nélkül; a magyar az előző sorban áll
+H0413	14	nyitott	megjegyzes	megjegyzés jelölő nélkül; a magyar az előző sorban áll
+H0413	15	nyitott	valodi_bekezdes	valódi bekezdés jelölő nélkül; a magyar az előző sorban áll
+H0428	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H0433	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H0518	5	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H0518	6	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H0518	7	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H0518	8	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H0518	14	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H0518	15	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H0559	3	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H0560	3	nyitott	jeloletlen_igeto	jelöletlen igetörzs; a magyar az előző sorban áll
+H0595	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H0622	11	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H0622	13	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H0631	13	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H0669	10	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H0681	3	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H0727	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H0727	16	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H0727	17	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H0784	10	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H0853	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H0854	3	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H0854	18	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H0859	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H0859	8	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H0905	11	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H0935	10	nyitott	valodi_bekezdes	valódi bekezdés jelölő nélkül; a magyar az előző sorban áll
+H0953	10	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H0996	4	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H0996	15	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H0996	17	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H1115	3	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H1121	10	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H1157	3	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H1285	27	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H1285	28	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H1285	29	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H1323	15	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H1350	22	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H1471	10	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H1481	11	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H1540	32	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H1696	4	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H1696	12	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H1696	18	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H1696	25	nyitott	megjegyzes	megjegyzés jelölő nélkül; a magyar az előző sorban áll
+H1697	22	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H1732	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H1755	3	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H1768	3	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H1768	4	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H1768	8	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H1768	10	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H1835	6	nyitott	megjegyzes	megjegyzés jelölő nélkül; a magyar az előző sorban áll
+H1931	4	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H1931	5	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H1931	16	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H1931	22	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H1934	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H1961	16	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H1961	19	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H1961	31	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H1992	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H1992	4	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H1992	21	nyitott	megjegyzes	megjegyzés jelölő nélkül; a magyar az előző sorban áll
+H1995	4	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H2005	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H2005	4	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H2005	12	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H2009	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H2022	17	nyitott	valodi_bekezdes	valódi bekezdés jelölő nélkül; a magyar az előző sorban áll
+H2022	21	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H2063	5	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H2063	35	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H2063	36	nyitott	megjegyzes	megjegyzés jelölő nélkül; a magyar az előző sorban áll
+H2114	5	nyitott	jeloletlen_igeto	jelöletlen igetörzs; a magyar az előző sorban áll
+H2145	3	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H2199	12	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H2256	14	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H2320	7	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H2342	3	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H2351	6	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H2403	13	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H2403	19	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H2428	7	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H2428	11	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H2490	4	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H2490	34	nyitott	megjegyzes	megjegyzés jelölő nélkül; a magyar az előző sorban áll
+H2505	10	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H2505	18	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H2534	13	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H2534	14	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H2543	3	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H2603	14	nyitott	jeloletlen_igeto	jelöletlen igetörzs; a magyar az előző sorban áll
+H2603	22	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H2603	23	nyitott	jeloletlen_igeto	jelöletlen igetörzs; a magyar az előző sorban áll
+H2691	5	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H2691	13	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H2734	10	nyitott	megjegyzes	megjegyzés jelölő nélkül; a magyar az előző sorban áll
+H2896	12	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H2896	15	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H2896	26	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H2896	35	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H2896	38	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H2896	43	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3001	9	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H3045	5	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H3045	8	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H3045	15	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3045	24	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3045	27	nyitott	valodi_bekezdes	valódi bekezdés jelölő nélkül; a magyar az előző sorban áll
+H3045	29	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3045	32	nyitott	valodi_bekezdes	valódi bekezdés jelölő nélkül; a magyar az előző sorban áll
+H3063	3	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H3064	3	nyitott	valodi_bekezdes	valódi bekezdés jelölő nélkül; a magyar az előző sorban áll
+H3091	3	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H3091	4	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3162	5	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H3162	10	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H3162	13	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3190	4	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3190	17	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3201	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H3201	5	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3205	17	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3282	4	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H3282	5	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H3282	7	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H3282	9	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H3290	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H3290	4	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H3290	6	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H3290	8	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H3318	5	nyitott	valodi_bekezdes	valódi bekezdés jelölő nélkül; a magyar az előző sorban áll
+H3318	11	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3318	30	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3318	33	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3327	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H3381	35	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3381	37	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3389	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H3405	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H3426	8	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3426	9	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H3426	10	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3478	6	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3513	7	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3513	28	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3548	11	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3548	15	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3559	10	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3581	15	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3615	12	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3651	3	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3651	24	nyitott	valodi_szakasz	valódi szakasz; a magyar az előző sorban áll
+H3667	3	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H3667	5	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H3669	3	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H3669	5	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H3678	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H3680	3	nyitott	hamis_ellenorzendo	folytatásgyanús, ellenőrzendő; a magyar az előző sorban áll
+H3680	14	nyitott	megjegyzes	megjegyzés jelölő nélkül; a magyar az előző sorban áll
+H3754	3	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H3754	4	nyitott	valodi_szakasz	valódi szakasz; a magyar az előző sorban áll
+H3782	10	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3782	13	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3782	15	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3820	7	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3844	3	nyitott	valodi_alcimszo	alcímszó; a magyar az előző sorban áll
+H3885	4	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3885	15	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3899	4	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3915	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H3956	6	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3956	14	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H3956	15	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H3988	9	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H3988	11	varhato	hatar	a határ helyretétele (tábla-újragenerálás) megszünteti
+H3988	12	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H3988	14	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H4054	3	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H4069	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H4100	3	nyitott	valodi_alcimszo	alcímszó; a magyar az előző sorban áll
+H4100	4	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H4100	7	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4100	8	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4100	12	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4100	13	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4100	15	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H4100	16	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4100	21	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4100	26	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4116	9	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4116	11	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4124	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H4150	6	nyitott	megjegyzes	megjegyzés jelölő nélkül; a magyar az előző sorban áll
+H4150	13	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4191	14	nyitott	megjegyzes	megjegyzés jelölő nélkül; a magyar az előző sorban áll
+H4191	29	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H4196	17	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4196	21	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4196	22	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H4196	26	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H4294	7	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4310	11	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4390	8	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4390	10	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4390	15	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4390	23	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H4422	3	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4427	8	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H4427	9	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H4467	6	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4481	9	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4481	10	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4481	14	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4481	16	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4481	19	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4481	21	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H4503	7	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4503	15	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H4503	16	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H4503	17	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H4503	21	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H4592	4	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4616	3	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H4616	4	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H4616	8	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4616	13	nyitott	megjegyzes	megjegyzés jelölő nélkül; a magyar az előző sorban áll
+H4616	15	nyitott	megjegyzes	megjegyzés jelölő nélkül; a magyar az előző sorban áll
+H4713	5	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H4713	6	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H4713	7	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H4714	3	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H4714	4	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H4714	7	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H4714	8	nyitott	valodi_bekezdes	valódi bekezdés jelölő nélkül; a magyar az előző sorban áll
+H4720	3	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4735	5	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4735	6	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4758	8	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4782	5	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H4853	7	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H4872	3	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H4872	4	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H4872	5	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H4872	6	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H4872	7	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H4886	11	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H4886	12	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H4886	13	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H4931	7	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H4994	3	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H4994	17	varhato	hatar	a határ helyretétele (tábla-újragenerálás) megszünteti
+H4994	18	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H4994	20	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H4994	21	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H4994	22	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H4994	23	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H5002	5	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5048	3	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H5048	4	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H5048	12	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H5048	13	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5048	14	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H5060	13	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5066	12	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H5088	9	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H5117	12	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H5117	13	varhato	hatar	a határ helyretétele (tábla-újragenerálás) megszünteti
+H5117	21	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H5158	5	nyitott	valodi_bekezdes	valódi bekezdés jelölő nélkül; a magyar az előző sorban áll
+H5162	9	nyitott	megjegyzes	megjegyzés jelölő nélkül; a magyar az előző sorban áll
+H5221	3	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5221	7	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5265	9	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5291	5	nyitott	megjegyzes	megjegyzés jelölő nélkül; a magyar az előző sorban áll
+H5337	3	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H5341	9	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H5375	4	nyitott	jeloletlen_igeto	jelöletlen igetörzs; a magyar az előző sorban áll
+H5375	5	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H5414	7	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5414	14	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5414	26	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5414	61	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5437	7	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H5437	17	nyitott	valodi_bekezdes	valódi bekezdés jelölő nélkül; a magyar az előző sorban áll
+H5437	28	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5439	3	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H5439	4	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H5439	8	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H5439	10	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H5439	12	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5439	15	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H5439	17	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H5493	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H5493	9	nyitott	valodi_bekezdes	valódi bekezdés jelölő nélkül; a magyar az előző sorban áll
+H5608	12	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5647	4	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5647	16	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5647	18	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H5647	20	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5647	22	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5656	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H5676	4	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5676	5	varhato	hatar	a határ helyretétele (tábla-újragenerálás) megszünteti
+H5676	6	varhato	hatar	a határ helyretétele (tábla-újragenerálás) megszünteti
+H5704	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H5704	6	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5704	8	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5704	9	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5704	12	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5704	13	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5704	17	nyitott	valodi_bekezdes	valódi bekezdés jelölő nélkül; a magyar az előző sorban áll
+H5704	19	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5704	20	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5715	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H5750	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H5750	4	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H5750	7	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5750	14	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5769	23	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H5769	24	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H5771	8	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H5771	9	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5771	14	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5775	3	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H5782	10	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5782	11	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5782	12	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5782	13	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5785	5	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H5795	3	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H5800	21	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5800	26	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5800	31	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5800	34	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H5826	4	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5826	5	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5826	8	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5892	5	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5892	19	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H5922	5	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5922	8	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5922	10	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5922	15	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5922	16	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5927	36	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H5930	3	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5930	4	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5973	4	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5973	7	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5973	13	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5973	23	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5973	29	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5973	30	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5975	44	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5975	57	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H5982	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H6030	13	nyitott	valodi_bekezdes	valódi bekezdés jelölő nélkül; a magyar az előző sorban áll
+H6030	16	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6031	6	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6106	12	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6153	6	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H6160	12	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H6186	11	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6186	15	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H6235	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H6256	5	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6256	6	nyitott	valodi_bekezdes	valódi bekezdés jelölő nélkül; a magyar az előző sorban áll
+H6258	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H6258	12	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6258	13	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6258	17	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6258	20	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6285	7	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H6299	12	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6299	15	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6310	17	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H6310	19	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H6310	21	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6310	23	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6310	24	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6310	26	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H6311	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H6327	16	nyitott	valodi_bekezdes	valódi bekezdés jelölő nélkül; a magyar az előző sorban áll
+H6435	3	nyitott	valodi_alcimszo	alcímszó; a magyar az előző sorban áll
+H6440	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H6440	12	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6440	17	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H6440	18	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6440	19	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H6440	21	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H6440	22	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H6440	23	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6440	24	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6440	25	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H6440	26	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6440	27	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H6440	28	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6440	29	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6440	30	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H6440	31	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6440	32	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H6440	33	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H6440	34	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H6440	35	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H6440	44	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H6440	45	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6440	50	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6440	51	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6440	54	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6440	59	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6440	60	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6440	65	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6440	67	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H6440	69	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H6485	8	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6485	12	varhato	hatar	a határ helyretétele (tábla-újragenerálás) megszünteti
+H6499	8	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H6499	9	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H6529	4	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6529	7	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H6529	8	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H6605	4	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6605	15	nyitott	jeloletlen_igeto	jelöletlen igetörzs; a magyar az előző sorban áll
+H6635	16	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H6635	17	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H6667	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H6680	6	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H6697	8	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H6726	3	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H6908	11	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6908	13	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6912	4	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6918	8	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H6924	13	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H6924	14	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H6963	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H6965	7	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H6965	38	nyitott	jeloletlen_igeto	jelöletlen igetörzs; a magyar az előző sorban áll
+H6965	65	nyitott	valodi_alcimszo	alcímszó; a magyar az előző sorban áll
+H6999	4	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7043	3	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7097	4	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7121	9	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7126	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H7126	11	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7126	13	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7126	20	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7126	32	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7130	7	nyitott	valodi_bekezdes	valódi bekezdés jelölő nélkül; a magyar az előző sorban áll
+H7138	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H7161	8	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7198	9	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7235	3	nyitott	hamis_ellenorzendo	folytatásgyanús, ellenőrzendő; a magyar az előző sorban áll
+H7235	4	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H7235	11	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7235	15	nyitott	valodi_bekezdes	valódi bekezdés jelölő nélkül; a magyar az előző sorban áll
+H7235	17	nyitott	valodi_bekezdes	valódi bekezdés jelölő nélkül; a magyar az előző sorban áll
+H7235	19	nyitott	valodi_bekezdes	valódi bekezdés jelölő nélkül; a magyar az előző sorban áll
+H7235	20	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7235	22	nyitott	valodi_bekezdes	valódi bekezdés jelölő nélkül; a magyar az előző sorban áll
+H7235	26	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H7272	10	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H7272	11	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7291	14	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7307	11	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7307	25	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7307	26	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7307	39	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7311	12	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7311	29	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7311	35	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7311	40	nyitott	jeloletlen_igeto	jelöletlen igetörzs; a magyar az előző sorban áll
+H7311	42	nyitott	valodi_bekezdes	valódi bekezdés jelölő nélkül; a magyar az előző sorban áll
+H7350	3	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H7350	8	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7378	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H7378	8	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7379	5	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7451	17	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7451	22	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7462	4	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7462	10	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7489	11	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7489	15	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7489	18	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7496	4	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H7497	3	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H7592	5	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H7592	12	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7592	15	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7604	9	nyitott	hamis_ellenorzendo	folytatásgyanús, ellenőrzendő; a magyar az előző sorban áll
+H7637	3	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H7646	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H7646	16	nyitott	valodi_bekezdes	valódi bekezdés jelölő nélkül; a magyar az előző sorban áll
+H7650	6	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7650	10	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7650	12	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7650	14	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7650	15	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7665	4	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7665	12	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H7704	7	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7704	24	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H7760	5	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7760	17	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H7782	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H7819	10	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7819	11	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H7819	12	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H7843	10	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7891	4	nyitott	jeloletlen_igeto	jelöletlen igetörzs; a magyar az előző sorban áll
+H7927	5	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7931	6	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7970	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H7979	4	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H7992	3	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H8033	6	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H8034	8	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H8034	9	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H8055	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H8085	5	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H8085	17	nyitott	valodi_bekezdes	valódi bekezdés jelölő nélkül; a magyar az előző sorban áll
+H8085	32	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H8085	35	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H8104	6	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H8104	14	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H8104	22	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H8121	3	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H8121	5	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H8121	6	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H8121	7	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H8121	8	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H8121	10	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H8141	3	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H8141	4	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H8145	3	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H8147	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H8147	4	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H8147	9	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H8147	10	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H8179	4	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H8179	12	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H8179	19	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H8199	18	nyitott	valodi_bekezdes	valódi bekezdés jelölő nélkül; a magyar az előző sorban áll
+H8199	20	nyitott	utalosor	önálló utalósor; a magyar az előző sorban áll
+H8269	13	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H8313	9	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H8478	3	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H8478	4	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H8478	6	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H8478	7	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H8478	9	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H8478	20	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H8478	22	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H8478	25	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H8478	29	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H8478	30	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H8478	31	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H8478	34	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H8552	13	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H8610	9	varhato	hatar	a határ helyretétele (tábla-újragenerálás) megszünteti
+H9003	3	varhato	hatar	a határ helyretétele (tábla-újragenerálás) megszünteti
+H9003	4	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H9003	19	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H9003	50	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H9003	56	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H9003	58	nyitott	megjegyzes	megjegyzés jelölő nélkül; a magyar az előző sorban áll
+H9004	4	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H9004	5	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H9004	8	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H9004	10	varhato	hatar	a határ helyretétele (tábla-újragenerálás) megszünteti
+H9004	12	varhato	hatar	a határ helyretétele (tábla-újragenerálás) megszünteti
+H9004	13	varhato	hatar	a határ helyretétele (tábla-újragenerálás) megszünteti
+H9004	14	varhato	hatar	a határ helyretétele (tábla-újragenerálás) megszünteti
+H9004	15	varhato	hatar	a határ helyretétele (tábla-újragenerálás) megszünteti
+H9004	16	varhato	hatar	a határ helyretétele (tábla-újragenerálás) megszünteti
+H9004	17	varhato	hatar	a határ helyretétele (tábla-újragenerálás) megszünteti
+H9004	18	varhato	hatar	a határ helyretétele (tábla-újragenerálás) megszünteti
+H9004	19	nyitott	megjegyzes	megjegyzés jelölő nélkül; a magyar az előző sorban áll
+H9004	20	varhato	hatar	a határ helyretétele (tábla-újragenerálás) megszünteti
+H9004	21	varhato	hatar	a határ helyretétele (tábla-újragenerálás) megszünteti
+H9005	4	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H9005	5	nyitott	valodi_bekezdes	valódi bekezdés jelölő nélkül; a magyar az előző sorban áll
+H9005	11	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H9005	23	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H9005	25	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H9005	26	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H9005	31	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H9005	32	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H9005	38	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H9005	39	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H9005	40	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H9005	42	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H9005	44	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H9005	54	varhato	folytatas	a `folytatas` jel beírása megszünteti
+H9005	55	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H9005	57	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H9005	58	nyitott	megjegyzes	megjegyzés jelölő nélkül; a magyar az előző sorban áll
+H9009	3	nyitott	cimszo_folytatas	a címszó folytatása; a magyar az előző sorban áll
+H9009	9	nyitott	hamis	folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll
+H9009	15	nyitott	megjegyzes	megjegyzés jelölő nélkül; a magyar az előző sorban áll

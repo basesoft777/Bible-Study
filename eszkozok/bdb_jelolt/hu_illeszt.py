@@ -47,6 +47,7 @@ ITT = os.path.dirname(os.path.abspath(__file__))
 GYOKER = os.path.dirname(os.path.dirname(ITT))
 sys.path.insert(0, ITT)
 sys.path.insert(0, os.path.join(GYOKER, 'eszkozok'))
+import bdb_folytatas as FOLY  # noqa: E402
 import bont  # noqa: E402
 import forditas_kapuk as kapu  # noqa: E402
 
@@ -558,6 +559,7 @@ def hatar_hibak(sorok_szak, sorok_hu, kivetel=frozenset(HATAR_KIVETEL)):
             strongonkent.setdefault(r['strong'], []).append(r)
     ki = []
     for st, sorok in strongonkent.items():
+        sorok = FOLY.utvonal_oroklo(sorok)
         magyar = [hu_k[(st, r['sorszam'])]['szoveg_hu'] for r in sorok]
         szakasz = [(r['bdb_id'], r['utvonal']) for r in sorok]
         a = [(w, i) for i, r in enumerate(sorok) for w, _k, _v in tanujelek(r['jel'] + ' ' + re.sub(r'<[^>]+>', '', r['szoveg']))]
@@ -688,7 +690,8 @@ def general(ts, csak=None, egy_az_egyhez=True, tabla=None, ford_ut=None):
         if egy_az_egyhez and ford[st]['nem_igazolt']:
             jeloles = '; szakaszos fordítás, 1:1 nem igazolt: %s' % ford[st]['nem_igazolt']
         eredmeny, szigoru, horgonyos = strong_illeszt(sorok, hu)
-        javitott, nyitva = tanus_hatarok(sorok, eredmeny, hu)
+        # a `folytatas` jelű sor nem nyit szakaszt: a határ a logikai szakasz szerint kell (F241-KI23.21)
+        javitott, nyitva = tanus_hatarok(FOLY.utvonal_oroklo(sorok), eredmeny, hu)
         HATAR_NYITOTT.extend((st, sorok[i]['sorszam'], ok) for i, ok in nyitva)
         stat[('szigoru', szigoru)] += 1
         stat[('horgonyos', horgonyos)] += 1
@@ -712,7 +715,9 @@ def general(ts, csak=None, egy_az_egyhez=True, tabla=None, ford_ut=None):
                        szoveg_hu.replace('\t', ' ').replace('\n', ' '), ford[st]['forras_hash'],
                        'scope=%s | forras=bdb_jelolt/hu_illeszt.py (fejléc%s%s) | ts=%s'
                        % (st, jeloles, ('; szócikkfej a címszónál' if kat == 'jelolo_nelkul' and horgony else '')
-                          + ('; határ az igehelyek és a héber szavak szerint' if i in javitott else ''), ts)])
+                          + ('; határ az igehelyek és a héber szavak szerint' if i in javitott else '')
+                          + ('; folytatás (%s), a szövege az előző sorban' % x[FOLY.OSZLOP]
+                             if FOLY.folytatas_e(x) and not szoveg_hu else ''), ts)])
     return szocikkhatar_kezi(ki, ts), stat, sor_stat, nincs, len(ford)
 
 
@@ -853,6 +858,9 @@ def main():
         print('határkapu: %d hiba, %s; név szerinti kivétel: %d' % (len(hibak), dict(collections.Counter(h[2] for h in hibak)), len(HATAR_KIVETEL)))
         for h in hibak[:10]:
             print('  %s %s [%s] %s' % h)
+        # a `folytatas` jel után a hivatkozás-csonk kivétele fölöslegessé válhat: név szerint kiírva, a listából kézzel kerül ki
+        kell = {h[:2] for h in hatar_hibak(tabla_sorok(TABLA), tabla_sorok(KI_UT), frozenset())}
+        print('fölösleges kivétel: %s' % (', '.join('%s %s' % k for k in sorted(HATAR_KIVETEL - kell)) or 'nincs'))
         return 1 if hibak else 0
     csak = set(x.strip() for x in a.strong.split(',') if x.strip()) or None
     sorok, stat, sor_stat, nincs, n = general(a.ts, csak)
