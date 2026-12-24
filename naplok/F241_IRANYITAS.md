@@ -1,6 +1,6 @@
 # F241 — irányítás: a generátor gazdáinak szóló döntések és a gazdák nyitott kérdései
 
-**Integrátor:** local_fb3b42c6-b35f-432f-a1dc-9d645a0f7915 (kapitány, átvette 2026-12-24 20:01; előd: local_ca2628c4). A VPS-ről küldött üzenet a helyi integrátorhoz nem ér át: a kérdés a lenti táblán át megy (`F241-K<n>`, `var`).
+**Integrátor:** local_9abed60c-00b7-49d9-9955-e7be483fc183 (kapitány, átvette 2026-12-24; előd: local_fb3b42c6). A VPS-ről küldött üzenet a helyi integrátorhoz nem ér át: a kérdés a lenti táblán át megy (`F241-K<n>`, `var`).
 
 *A koordináció közös magja (DT1063; a szerkesztő, 2026-12-06: „Igen, a közös mag”). Szabály: `MUNKAMENET.md` „Az integrátor munkarendje”, „Koordináció”. Ez a fájl váltja a repón kívüli döntésfájlt (`INTEGRATOR_DONTESEK_218c.md`) és annak VPS-re másolt példányát (`~/jegyzetek/`); a lezárt Z16-szakaszok nem kerültek át, a Z16 bent van (PR #1029, tervtábla 241 Z16 `kesz`).*
 
@@ -899,3 +899,22 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **N218, a hat „Forrás:” sor** (a kérdés: „Megjelenhet a két cikkben a hat teljesebb »Forrás:« sor?”; a szerkesztő, 2026-12-24, szó szerint: „Igen, megjelenhet a hat teljesebb forrássor”): a hat sor (`naplok/KI16_8_ELOKESZITES/n218.tsv`, a `claude/f241-ki16-8-elokeszites` ágon) jóváhagyva; beírás a KI16.8-ban, a legutolsó adatírás után.
 - **NEM volt a kérdésben, nyitott marad:** a 4.H2 „a teljes szócikk magyar fordítása olvasható” mondata.
 - **Érinti:** KI16.8, KI25.1.
+
+### D107 — a szakaszoló és a magyar szakasz megjelenítése a mostani kör része (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint, diktált: „ebbe a körbe javuljam meg mindkét probléma szakaszolót is. Most javítsuk, mert hát ha rejtett hibát előhoz.”).
+- **A mostani kör része:** (1) a kísérleti olvasófelület (#1516) megjelenítési hibája: üres magyar szakasznál ne az angol jelenjen meg, ha a magyar a cikkben máshol megvan; (2) a BDB szakaszolásának hibája, adathibaként.
+- **Tervsor:** KI23.21, ág `claude/f241-ki23-21-szakaszolo`.
+- **Kapitányi végrehajtás (a D109 szerint igazítva):** a jelölés a KI23.5 és a KI23.7 után íródik be, mert a tábla minden sorát érinti, és a zárójel-bizonyítékot a végleges szövegen kell újraszámolni. A 86 elcsúszott sor (47 szó) javítása mehet. A hamis angol szakaszok sorait a kiadás előtt nem vonjuk össze és nem számozzuk át, ezért a kétváltozatos hatásmérés tárgytalan. A tervtáblában a KI22.7 és a KI24.1 a KI23.21-re is vár (közös írt fájlok).
+- **A számok forrása:** a KI23.21 alágensének első jelentése (`KI23_21_ELSO_JELENTES.md`, a repón kívül, a `local_a296cdc6` session jegyzetmappájában); független ellenőrzés még nem volt.
+- **Érinti:** KI23.5, KI23.7, KI23.21, #1516.
+
+### D108 — az ideiglenes mappák tartósan a D: meghajtón (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint: „állítsd át tartósan a D-re az ideiglenes mappákat”).
+- **Végrehajtva:** `D:/Claude/tmp`; az alágensek klónja és ideiglenes fájlja a `D:/Claude/scratch/<session>/` alá megy.
+
+### D109 — a hamis szakaszhatárok most jelölést kapnak, az összevonás a kiadás után (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint: „Mehet most a jelölés, az összevonás a kiadás után”). Alap: `naplok/F241_KI23_21_FABLE_TERV_2026-12-24.md` (Fable-terv).
+- **Most:** a BDB hamis szakaszhatárainál a tábla jelöli, melyik sor az előző folytatása, és minden megjelenítő egy közös szabállyal fűzi össze (KI23.21).
+- **A kiadás után:** a sorok tényleges összevonása (tervsor: KU25).
+- **Nyitott marad a kiadásnál:** a nem egyértelmű sorok név szerint (a terv becslése szerint kb. 250–560).
+- **Érinti:** KI23.21, KU25, D107.
