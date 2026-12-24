@@ -79,6 +79,17 @@ HIBAOSZT = 'LSJ_HIBAOSZTALYOK_2026-11-24_strongok.tsv'
 BDONT = 'LSJ_B_DONTESEK_2026-11-24.tsv'
 
 
+# A már kiosztott helyőrzők végleges száma (`adat/szamkiosztas_naplo.tsv`; E26). A források (`adat/lxx_strong_javitas.tsv`,
+# `eszkozok/` sorai) még a régi alakot hordozzák, a listákba a végleges kerül (mint a `helyorzo_atiras.py` után).
+KIOSZTOTT = (('N-F231a', 'N247'), ('DT-F117a', 'DT204'), ('DT-F146b', 'DT398'))
+
+
+def vegleges(s):
+    for regi, uj in KIOSZTOTT:
+        s = s.replace(regi, uj)
+    return s
+
+
 def sha1(s):
     return hashlib.sha1(s.encode('utf-8')).hexdigest()
 
@@ -111,8 +122,9 @@ class Kimenet:
         return ''.join(x + '\n' for x in [self.cim, '\t'.join(self.fej)] + ['\t'.join(r) for r in self.sorok])
 
     def ir(self):
+        szoveg = self.szoveg()
         with open(os.path.join(ITT, self.nev), 'w', encoding='utf-8', newline='\n') as f:
-            f.write(self.szoveg())
+            f.write(szoveg)
 
     def ellenoriz(self):
         """[eltérés-leírás] a tárolt fájlhoz képest."""
@@ -641,7 +653,7 @@ def lxx():
             allapot = eredmeny
         else:
             allapot = hianya or 'irhato'
-        indok = '%s Macula %s: %s → %s.' % (sz['indok'], r['ref'], r['szo'], r['gorog_lxx'])
+        indok = vegleges('%s Macula %s: %s → %s.' % (sz['indok'], r['ref'], r['szo'], r['gorog_lxx']))
         sor = [nev, 'xml_id=' + r['xml_id'], 'gorog_strong', '1/1', regi, uj, 'lxx_strong_' + sz['ok'], ' ;; '.join(tanuk),
                indok, 'scope=xml_id=%s %s | forras=adat/lxx_strong_javitas.tsv (%s, %s) × konkordancia/LXX_versszintu_parok.tsv'
                ' × konkordancia/TAGNT_kivonat.tsv × konkordancia/LXX_OS/*.tsv | ts=%s'
@@ -763,7 +775,7 @@ def versmegf():
     for s in r.stdout.split('\n'):
         if s:
             f, n, szoveg = s.split(':', 2)
-            helyek.append([f, n, 'név szerinti hivatkozás', ' '.join(szoveg.split())[:160]])
+            helyek.append([f, n, 'név szerinti hivatkozás', vegleges(' '.join(szoveg.split())[:160])])
     for f, minta in (('eszkozok/versmegf_javitas.py', r'def betolt|def naplo_or|def halmaz_or|def javit|naplo_or\(ki'),
                      ('naplok/KAROLI_KK4_tabla_veglegesit.py', r'versmegf_javitas'),
                      ('eszkozok/teszt_versmegf_javitas.py', r'V\.betolt\(|def test_javitas_halmaz_teljes|436|def test_javitotabla'
@@ -773,7 +785,7 @@ def versmegf():
                      ('adat/SEMA.md', r'F117|versmegfeleltetes_javitas')):
         for i, s in enumerate(olvas_sorok(rel(f))):
             if re.search(minta, s):
-                helyek.append([f, str(i + 1), 'rendezendő hely', ' '.join(s.split())[:160]])
+                helyek.append([f, str(i + 1), 'rendezendő hely', vegleges(' '.join(s.split())[:160])])
     helyek.sort(key=lambda x: (x[0], int(x[1]), x[2]))
     print('versmegf: helyek: %d sor, %d fájl' % (len(helyek), len({x[0] for x in helyek})))
     return [

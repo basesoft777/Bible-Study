@@ -15,7 +15,7 @@ index 66b77f709..85440f715 100644
  SECE_G	gepi	sece	tsv	konkordancia/SECE_G_teljes.tsv	Strong_padded	Teljes_szocikk	-	SECE görög
  SEFARIA_BDB	gepi	sefaria_bdb	mappa	D:/pardes_tanu/bdb/api	-	@parent_lexicon=BDB Dictionary/BDB Aramaic Dictionary,headword,definition	-	repón kívüli Sefaria-archívum, egy fájlban több szótár: csak a két BDB szócikke tanú; PARDES_TANU_BDB felülírja; hely = fájlnév
  THAYER_1889	szkennelt	thayer	-	-	-	-	-	szkennelt kiadás: soha nem tanú (D56)
-+LXX_OS	gepi	lxx	tsv	konkordancia/LXX_OS/[!k]*.tsv	igehely_karoli	=strong,szoalak+,lemma	-	LXX-szöveg soronként egy szóval; a Strong gépi lemma-hozzárendelés (N-F240a), cellája G nélkül
++LXX_OS	gepi	lxx	tsv	konkordancia/LXX_OS/[!k]*.tsv	igehely_karoli	=strong,szoalak+,lemma	-	LXX-szöveg soronként egy szóval; a Strong gépi lemma-hozzárendelés (N249), cellája G nélkül
 diff --git a/eszkozok/beolvaszto/teszt_beolvaszto.py b/eszkozok/beolvaszto/teszt_beolvaszto.py
 index d55a38c03..4f9b35992 100644
 --- a/eszkozok/beolvaszto/teszt_beolvaszto.py
