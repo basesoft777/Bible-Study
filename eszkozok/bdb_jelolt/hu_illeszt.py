@@ -26,12 +26,13 @@ A Strong-szintű mérés a kiinduló számhoz (355 / 89 / 230, 2026-10-16, `manu
 talált kötelező jelölőnél megáll) a tábla jelölősorozatán: `illeszkedik` / `tagolatlan` (nincs jelölő) / `elakad`; és a horgonnyal
 kiegészítve: `illeszkedik` / `horgonnyal` (minden jelölős sor illeszkedik vagy horgonnyal) / `elakad` / `tagolatlan`.
 
-  (alap) írás · --meres csak számok · --ellenoriz bájtos összevetés · --ts NAP
+  (alap) írás · --meres csak számok · --ellenoriz bájtos összevetés · --ts NAP · --hatar-lista UT · --hatar-kapu (F241-KI23.21)
 TSV: split('\\t') / '\\t'.join, csv modul nélkül.
 """
 import argparse
 import collections
 import datetime
+import difflib
 import hashlib
 import os
 import re
@@ -441,6 +442,179 @@ def szocikkfej_horgony(sorok, eredmeny, hu):
             break
 
 
+# F241-KI23.21: a szakaszhatár két tanúja. A mohó jelölő-illesztés a sor jelét a szócikkfej egy számához is kötheti („H0559 2”:
+# a fej 91. karakterén, a valódi 2. pont a 4491.-en), és onnan minden további határ csúszik (H9004: 15 sor). Az igehelyek
+# (fejezet:vers) és a héber szavak mássalhangzói a fordításban változatlanul, sorrendben állnak, ezért a teljes szócikken
+# illesztve megmondják, hol lehet a határ: az előző sorok utolsó és a sor (vagy a későbbiek) első tanúja között. A kapott
+# pozíció csak akkor változik, ha ezen a szakaszon kívül esik, vagy hiányzik, pedig a sor új lap-szakaszt (szócikk +
+# útvonal) nyit. Új határ csak egyértelmű helyen: a sor saját jele a szakaszban pontosan egyszer áll, vagy a szócikkfej a
+# címszavával (a `hi` tanúval) nyit. Minden más név szerint nyitott (`HATAR_NYITOTT`), a szöveg ott marad, ahol volt.
+TANU_JEL = re.compile(r'\d+:\d+|[\u0590-\u05FF\uFB1D-\uFB4F]+')
+# az angol sor kereszthivatkozás csonkjával nyit („3c) the outside”, „I. חלל); made”, „9b); …”): a sor nem valódi szakasz, a
+# magyar szövege a helyén, az előző sorban van (az ok az import tagolása, `bont.py`; naplok/F241_KI23_21_jelentes.md)
+HIV_CSONK = re.compile(r'^\s*[^()]{0,40}\)|^\s*(?:\d+\s?[a-z]?|[a-z])\s*[;,](?=\s)')
+
+
+def tanujelek(szoveg):
+    """A szöveg tanúi: [(jel, kezdet, vég)] — fejezet:vers, ill. héber szó csupasz mássalhangzókkal."""
+    ki = []
+    for m in TANU_JEL.finditer(szoveg):
+        w = m.group(0)
+        if not w[0].isdigit():
+            w = re.sub('[^\u05D0-\u05EA]', '', w)
+            if not w:
+                continue
+        ki.append((w, m.start(), m.end()))
+    return ki
+
+
+def tanu_szakaszok(sorok, hu):
+    """Soronként (lo, hi): a sor magyar kezdete csak ezen a szakaszon belül lehet (a tanúk teljes illesztéséből)."""
+    a = [(w, i) for i, x in enumerate(sorok) for w, _k, _v in tanujelek(x['jel'] + ' ' + re.sub(r'<[^>]+>', '', x['szoveg']))]
+    b = tanujelek(hu)
+    elso, utolso = {}, {}
+    for p, q, n in difflib.SequenceMatcher(None, [x[0] for x in a], [x[0] for x in b], False).get_matching_blocks():
+        for d in range(n):
+            elso.setdefault(a[p + d][1], b[q + d][1])
+            utolso[a[p + d][1]] = b[q + d][2]
+    ki, lo = [], 0
+    hik = [len(hu)] * (len(sorok) + 1)
+    for i in range(len(sorok) - 1, -1, -1):
+        hik[i] = elso.get(i, hik[i + 1])
+    for i in range(len(sorok)):
+        ki.append((lo, hik[i]))
+        lo = utolso.get(i, lo)
+    return ki
+
+
+def sajat_jel_helyei(jel, hu, lo, hi):
+    """A sor félkövér fejének pozíciói a hu[lo:hi] szakaszon (a gyakoriságszámmal is: „1_109”); a fej minden eleme egymás
+    után; ha a fej hivatkozás-maradékkal kezdődik („3b. b.”, H9004), az utolsó eleme. A pontos alak („a.”) elsőbbséget kap a
+    pont nélkülivel („a” névelő) szemben; az utalás („B. lent”) nem jelölő."""
+    if re.fullmatch(r'\d+[a-z]\.? [a-z]\.', jel):
+        jel = jel.split(' ')[-1]
+    reszek = [r.rstrip('.') for r in jel.split()]
+    if not reszek:
+        return []
+    for pont in ((r'\.', r'\.?') if jel.endswith('.') else (r'\.?',)):
+        rx = (r'(?<![^\s(\[—])' + r'\s+'.join(re.escape(r).replace('`', _APO) + pont for r in reszek)
+              + r'(?=[\s_:])(?! (?:lent|fent)\b)')
+        hely = [m.start() for m in re.finditer(rx, hu) if lo <= m.start() < hi]
+        if hely:
+            return hely
+    return []
+
+
+def tanus_hatarok(sorok, eredmeny, hu):
+    """A tanúkkal ellentmondó vagy hiányzó határok javítása helyben; vissza: ({sorindex: régi pozíció}, [(sorindex, ok)] nyitva)."""
+    szak = tanu_szakaszok(sorok, hu)
+    javitott, nyitott = {}, []
+    for i in range(2, len(sorok)):
+        x, e, (lo, hi) = sorok[i], eredmeny[i], szak[i]
+        uj_szakasz = (x.get('bdb_id'), x.get('utvonal')) != (sorok[i - 1].get('bdb_id'), sorok[i - 1].get('utvonal'))
+        if lo <= e[2] <= hi if e[2] is not None else not uj_szakasz:
+            continue
+        if not x['jel'] and HIV_CSONK.match(x['szoveg']):
+            if e[2] is None:
+                nyitott.append((i, 'az angol sor hivatkozás-csonk'))
+                continue
+        hely = sajat_jel_helyei(x['jel'], hu, lo, hi)
+        if len(hely) == 1:
+            javitott[i] = e[2]
+            e[:] = ['illeszkedik', ' '.join(forras_jelolok(x['jel'])) or x['jel'], hely[0]]
+            continue
+        cim = None if x['jel'] else SZOCIKKFEJ_ELOTAG.match(x['szoveg'])
+        if not hely and cim:
+            for rx, horgony in szocikkfej_elotag(x):
+                t = [m.start() for m in rx.finditer(hu, lo) if m.start() <= hi]
+                if t:
+                    javitott[i] = e[2]
+                    e[:] = ['jelolo_nelkul', horgony, t[-1]]
+                    break
+            if i in javitott:
+                continue
+        nyitott.append((i, 'a saját jel %d helyen áll a tanúk között' % len(hely) if x['jel'] else 'jelölő nélküli sor'))
+    return javitott, nyitott
+
+
+HATAR_NYITOTT = []         # a `general` tölti: (strong, sorszam, ok)
+
+
+# A határkapu név szerinti kivételei (F241-KI23.21): 7 sor, ahol az angol sor hivatkozás-csonk (az import tagolása, nem a
+# magyar határ hibás), és a H3651 24, ahol a fordítás a szócikkfejet egy mondatba vonta az előző szócikk utalásával.
+HATAR_KIVETEL = {('H0854', '18'), ('H1323', '15'), ('H2351', '6'), ('H3651', '24'), ('H3754', '4'), ('H3899', '4'),
+                 ('H7307', '39'), ('H7650', '6')}
+
+
+def hatar_hibak(sorok_szak, sorok_hu, kivetel=frozenset(HATAR_KIVETEL)):
+    """A határkapu (F241-KI23.21) minden soron: [(strong, sorszam, fajta, leírás)]. `ures`: a magyar cella üres, pedig a sor
+    új lap-szakaszt (szócikk + útvonal) nyit és van angol szövege; `csuszott`: a sor igehelye vagy héber szava a magyarban
+    egy másik lap-szakasz cellájában áll. A címsor és a `kivetel` kimarad; az azonos lap-szakaszon belüli üres folytatás
+    nem hiba (a lap a szakaszt összefűzve mutatja)."""
+    hu_k = {(r['strong'], r['sorszam']): r for r in sorok_hu}
+    strongonkent = collections.OrderedDict()
+    for r in sorok_szak:
+        if (r['strong'], r['sorszam']) in hu_k:
+            strongonkent.setdefault(r['strong'], []).append(r)
+    ki = []
+    for st, sorok in strongonkent.items():
+        magyar = [hu_k[(st, r['sorszam'])]['szoveg_hu'] for r in sorok]
+        szakasz = [(r['bdb_id'], r['utvonal']) for r in sorok]
+        a = [(w, i) for i, r in enumerate(sorok) for w, _k, _v in tanujelek(r['jel'] + ' ' + re.sub(r'<[^>]+>', '', r['szoveg']))]
+        b = [(w, i) for i, t in enumerate(magyar) for w, _k, _v in tanujelek(t)]
+        mashol = {}
+        if [x[0] for x in a] != [x[0] for x in b] or [x[1] for x in a] != [x[1] for x in b]:
+            for p, q, n in difflib.SequenceMatcher(None, [x[0] for x in a], [x[0] for x in b], False).get_matching_blocks():
+                for d in range(n):
+                    i, j = a[p + d][1], b[q + d][1]
+                    if szakasz[i] != szakasz[j]:
+                        mashol.setdefault(i, (sorok[j]['sorszam'], a[p + d][0]))
+        for i, r in enumerate(sorok):
+            if r['utvonal'] == 'cim' or (st, r['sorszam']) in kivetel:
+                continue
+            if i in mashol:
+                ki.append((st, r['sorszam'], 'csuszott', 'a(z) %s a magyarban a %s. sorban áll' % (mashol[i][1], mashol[i][0])))
+            elif i and not magyar[i].strip() and r['szoveg'].strip() and szakasz[i] != szakasz[i - 1]:
+                ki.append((st, r['sorszam'], 'ures', 'új szakasz magyar szöveg nélkül'))
+    return ki
+
+
+def tabla_sorok(ut):
+    with open(ut, encoding='utf-8', newline='') as f:
+        s = [x.rstrip('\r').split('\t') for x in f.read().split('\n') if x and not x.startswith('#')]
+    return [dict(zip(s[0], x)) for x in s[1:]]
+
+
+def hatar_lista(regi, uj, ut):
+    """A mai tábla és a friss generálás eltérő cellái (F241-KI23.21), egy sor egy cella; állító ellenőrzés: a Strong összefűzött
+    magyar szövege szóköz nélkül karakterre azonos (csak a határ mozdul). -> a sorok száma."""
+    uj = [dict(zip(FEJLEC, r)) for r in uj]
+    if [(r['strong'], r['sorszam']) for r in regi] != [(r['strong'], r['sorszam']) for r in uj]:
+        raise ValueError('a tábla és a generálás sorkulcsai eltérnek')
+    osszes = [collections.defaultdict(str), collections.defaultdict(str)]
+    for o, sorok in zip(osszes, (regi, uj)):
+        for r in sorok:
+            o[r['strong']] += ''.join(r['szoveg_hu'].split())
+    elter = [st for st in osszes[0] if osszes[0][st] != osszes[1][st]]
+    if elter:
+        raise ValueError('nem csak a határ mozdul: %s' % elter[:5])
+
+    def sha(t):
+        return hashlib.sha1(t.encode('utf-8')).hexdigest()
+    ki = ['\t'.join(('strong', 'sorszam', 'utvonal', 'regi_kategoria', 'uj_kategoria', 'regi_kezdet', 'uj_kezdet', 'regi_hossz',
+                     'uj_hossz', 'regi_sha1', 'uj_sha1', 'uj_eleje'))]
+    for a, b in zip(regi, uj):
+        if a['szoveg_hu'] != b['szoveg_hu']:
+            ki.append('\t'.join((a['strong'], a['sorszam'], a['utvonal'], a['kategoria'], b['kategoria'], a['hu_kezdet'],
+                                 b['hu_kezdet'], a['hu_hossz'], b['hu_hossz'], sha(a['szoveg_hu']), sha(b['szoveg_hu']),
+                                 b['szoveg_hu'][:80])))
+    with open(ut, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('# proveniencia: scope=a bdb_szakasz_hu.tsv eltérő cellái a javított illesztővel | forras=adat/bdb_szakaszok.tsv@%s + '
+                'adat/forditasok.tsv@%s + kód@%s\n' % (sha256_fajl(TABLA)[:12], sha256_fajl(FORD)[:12], kod_hash()[:12]))
+        f.write('\n'.join(ki) + '\n')
+    return len(ki) - 1
+
+
 def szocikkhatar_jelentesek(sorok_szak, sorok_hu):
     """A 2.32 szócikkhatáron át elnyelt sorai (az `ellenoriz.py` 27. szabályának mérése minden Strongra, nem csak a lapokéra):
     [(strong, sorszam, bdb_id, az elnyelő sor bdb_id-je, sorszáma)]. `sorok_szak`: a 2.30 sorai (dict), `sorok_hu`: a 2.32-éi."""
@@ -492,6 +666,7 @@ def general(ts, csak=None, egy_az_egyhez=True, tabla=None, ford_ut=None):
     ford = forditasok(ford_ut, tabla)
     ki, stat, sor_stat = [], collections.Counter(), collections.Counter()
     nincs = []
+    del HATAR_NYITOTT[:]
     for st in sorted(ford):
         if csak is not None and st not in csak:
             continue
@@ -513,10 +688,12 @@ def general(ts, csak=None, egy_az_egyhez=True, tabla=None, ford_ut=None):
         if egy_az_egyhez and ford[st]['nem_igazolt']:
             jeloles = '; szakaszos fordítás, 1:1 nem igazolt: %s' % ford[st]['nem_igazolt']
         eredmeny, szigoru, horgonyos = strong_illeszt(sorok, hu)
+        javitott, nyitva = tanus_hatarok(sorok, eredmeny, hu)
+        HATAR_NYITOTT.extend((st, sorok[i]['sorszam'], ok) for i, ok in nyitva)
         stat[('szigoru', szigoru)] += 1
         stat[('horgonyos', horgonyos)] += 1
         poziciok = sorted(set([0] + [e[2] for e in eredmeny if e[2] is not None]))
-        for x, e in zip(sorok, eredmeny):
+        for i, (x, e) in enumerate(zip(sorok, eredmeny)):
             kat, horgony, p = e
             if x['sorszam'] in ('1', '2') and kat == 'jelolo_nelkul' and x['utvonal'] in ('cim', 'fej'):
                 p = 0 if x['sorszam'] == '1' or x['utvonal'] == 'fej' else None
@@ -534,7 +711,8 @@ def general(ts, csak=None, egy_az_egyhez=True, tabla=None, ford_ut=None):
                        '' if p is None else str(p), '' if p is None else str(len(szoveg_hu)),
                        szoveg_hu.replace('\t', ' ').replace('\n', ' '), ford[st]['forras_hash'],
                        'scope=%s | forras=bdb_jelolt/hu_illeszt.py (fejléc%s%s) | ts=%s'
-                       % (st, jeloles, '; szócikkfej a címszónál' if kat == 'jelolo_nelkul' and horgony else '', ts)])
+                       % (st, jeloles, ('; szócikkfej a címszónál' if kat == 'jelolo_nelkul' and horgony else '')
+                          + ('; határ az igehelyek és a héber szavak szerint' if i in javitott else ''), ts)])
     return szocikkhatar_kezi(ki, ts), stat, sor_stat, nincs, len(ford)
 
 
@@ -667,7 +845,15 @@ def main():
     ap.add_argument('--meres', action='store_true')
     ap.add_argument('--ellenoriz', action='store_true')
     ap.add_argument('--strong', default='', help='részleges frissítés: csak ezek a Strongok (vesszővel), a többi sor marad')
+    ap.add_argument('--hatar-lista', default='', metavar='UT', help='az eltérő cellák listája; a tábla nem íródik')
+    ap.add_argument('--hatar-kapu', action='store_true', help='a határkapu a mai táblán; a tábla nem íródik')
     a = ap.parse_args()
+    if a.hatar_kapu:
+        hibak = hatar_hibak(tabla_sorok(TABLA), tabla_sorok(KI_UT))
+        print('határkapu: %d hiba, %s; név szerinti kivétel: %d' % (len(hibak), dict(collections.Counter(h[2] for h in hibak)), len(HATAR_KIVETEL)))
+        for h in hibak[:10]:
+            print('  %s %s [%s] %s' % h)
+        return 1 if hibak else 0
     csak = set(x.strip() for x in a.strong.split(',') if x.strip()) or None
     sorok, stat, sor_stat, nincs, n = general(a.ts, csak)
     print('Strong (fordítással): %d; a táblában nincs: %d %s' % (n, len(nincs), nincs))
@@ -675,6 +861,9 @@ def main():
     print('Strong-szint, horgonnyal: %s' % {k[1]: v for k, v in stat.items() if k[0] == 'horgonyos'})
     print('sor: %d; %s' % (len(sorok), dict(sor_stat)))
     if a.meres:
+        return 0
+    if a.hatar_lista:
+        print('eltérő cella: %d -> %s' % (hatar_lista(tabla_sorok(KI_UT), sorok, a.hatar_lista), a.hatar_lista))
         return 0
     if csak:
         with open(KI_UT, encoding='utf-8', newline='') as f:
