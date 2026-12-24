@@ -1,6 +1,6 @@
 """BDB héber szórend: a `jelolt_marad` tételek közül hány jelenik meg generált lapon (DT445 B, 2. lépés (a)).
 
-Proveniencia: scope=adat/bdb_forras_javitas.tsv heber_sorrend jelolt_marad × lexikon/*.md + generalt_proba/**/*.md
+Proveniencia: scope=adat/bdb_forras_jelolt.tsv heber_sorrend jelolt_marad × lexikon/*.md + generalt_proba/**/*.md
 | forras=eszkozok/bdb_heber_jelolt_lapon_meres.py | ts=<a futás napja>
 
 Kimenet: naplok/BDB_HEBER_JELOLT_LAPON_2026-12-10.tsv. Csak héber futamot számol (legalább 2 szó, 4 héber betű): a sziglumsorok
@@ -31,7 +31,7 @@ def main():
     for p in lapok():
         szovegek[p] = nfd(open(p, encoding='utf-8').read())
     sorok = []
-    with open('adat/bdb_forras_javitas.tsv', encoding='utf-8') as f:
+    with open('adat/bdb_forras_jelolt.tsv', encoding='utf-8') as f:
         for l in f:
             if l.startswith('#') or l.startswith('strong\t') or not l.strip():
                 continue

@@ -63,7 +63,7 @@
 - **nyom** — a lap szövegdarabjainak forrásnyoma mellékfájlban (F266, a #241 Z17 lépése).
   ny: iras(), olvas() · imp: md/iro, szoveg
 - **regresszio** — az új lap összevetése a referenciával (F218a brief 8.1).
-  ny: MerceHiba, olvas(), van_fajl(), szoveget_ir(), tsv_sorok(), sor_hash(), kapu_mod(), hash_or(), hash_or_reszletes(), naplo_or(), alblokkok(), szakaszol(), sor_diff(), osszevet(), hibaok_tabla(), hibaok_azonositok(), engedelyek_betolt(), meres(), jelentes_szoveg(), reszletes_szoveg(), szamlalok(), szamlalo_jelentes(), main() · imp: bemenet, bemenet/hibaok · kulcs: d13(5), s5(8) · →sz 1, 5
+  ny: MerceHiba, olvas(), van_fajl(), szoveget_ir(), tsv_sorok(), sor_hash(), kapu_mod(), megszunt_utod(), hash_or(), hash_or_reszletes(), naplo_or(), alblokkok(), szakaszol(), sor_diff(), osszevet(), hibaok_tabla(), hibaok_azonositok(), engedelyek_betolt(), meres(), jelentes_szoveg(), reszletes_szoveg(), szamlalok(), szamlalo_jelentes(), main() · imp: bemenet, bemenet/hibaok · kulcs: d13(5), s5(8) · →sz 1, 5
 - **szakaszok** — a lap szakaszmodellje: a szakaszok rendje, száma, nézete és a hozzájuk tartozó számító és megjelenítő függvény.
   ny: SzakaszLeiro, Szakaszrend · imp: konfig, szoveg · kulcs: cim.*
 - **szerkezet** — a pozitív szerkezeti kapu a kész lapon (GK-25 futásidejű része; a GK-26 mutációs próba kapuja a fajta-térkép nélkül felismerhető hibákra).
@@ -110,7 +110,7 @@
 - **bemenet/karoli_szo** — a Károli-fordítás magyar szavainak bemenetei (a 4.13 és a 4.14 ponthoz).
   ny: SzotariAlakok, b55_szotari_alakok(), b53_karoli_pontok(), Nyelvtani, b69_nyelvtani(), szavak(), szoalak(), kotelezo_karoli_szo()
 - **bemenet/kartya** — a 4.2 kártya szövegeinek feldolgozása (S3b): a szótári szöveg szegmentált idézetként.
-  ny: hivatkozasok(), szotari_hivatkozasok(), elso_tagmondat(), alak_utani_glossza(), gondolatjel_utani_glossza(), alakkal_nyilik(), Bekezdes, mark_nyit(), csonk(), kiejtes_jel(), kiemel(), futam_javit(), forrasjavitas(), izolal(), rovidites(), szakszavak(), karoli_szamozas(), azonosito_kapu(), takaritas(), belso_jelek_torlese(), digitalizalas_jelei(), bdb_jelek(), nfc(), Keret, Pontok, bizonytalan_kodok(), idezo_pontok(), ketes_pont(), bdb_pontok(), utvonal_vag(), hivatkozas_szam(), latott_kulcsok(), kiejtes_potlas(), thayer_pontok() · imp: bemenet/bdb_jelek, bemenet/gerinc, bemenet/jegyzek, bemenet/jelolt, bemenet/szavak, ertekek, szoveg
+  ny: hivatkozasok(), szotari_hivatkozasok(), elso_tagmondat(), alak_utani_glossza(), gondolatjel_utani_glossza(), alakkal_nyilik(), Bekezdes, mark_nyit(), csonk(), kiejtes_jel(), kiemel(), izolal(), rovidites(), szakszavak(), karoli_szamozas(), azonosito_kapu(), takaritas(), belso_jelek_torlese(), digitalizalas_jelei(), bdb_jelek(), nfc(), Keret, Pontok, bizonytalan_kodok(), idezo_pontok(), ketes_pont(), bdb_pontok(), utvonal_vag(), hivatkozas_szam(), latott_kulcsok(), kiejtes_potlas(), thayer_pontok() · imp: bemenet/bdb_jelek, bemenet/gerinc, bemenet/jegyzek, bemenet/jelolt, bemenet/szavak, ertekek, szoveg
 - **bemenet/kartya_lap** — a 4.2 Mélységi szócikk kártyáinak tartalma (S3b: BDB; S3c: Thayer).
   ny: b58_tiltott_fordulatok(), OlvasoiSor, PontNev, HelyCsoport, Osszecsukott, AppElem, Kartya, Kornyezet, Glossza, reszletek(), szakasz_token_glossza(), sajat_cimszo_kell(), tartomany_bontas(), bdb_kartya(), thayer_kartya(), kiejtes_menet() · imp: bemenet/gerinc, bemenet/jelolt, bemenet/kartya, szoveg
 - **bemenet/kereszthiv** — a két hagyományos kereszthivatkozás-gyűjtemény a 6. szakaszhoz és a Minősítéshez (S5).

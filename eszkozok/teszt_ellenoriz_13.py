@@ -106,12 +106,12 @@ class Szabaly13Teljes(unittest.TestCase):
         self.assertEqual(self._futtat([self._sor(), self._sor()]).verdict, 'SÉRTÉS')
 
 
-SZ1, SZ2 = 'H1. ab', '1 father Gn 1:1'   # a 2. szakasz a `hivatkozas` javítással (Gen -> Gn); pe/mem nélkül
+SZ1, SZ2 = 'H1. ab', '1 father Gn 1:1'
 
 
 class Szabaly13Szakasz(Szabaly13Teljes):
     """F128 (DT-F128a (a), DT-F128b (1), DT-F128g (a)): a BDB `sz<sorszam>` sorainak forrásszövege a szakasztábla
-    szakasza a hivatkozás-javítással; a nem `elavult` szakaszsorok együtt a Strong összes szakaszát fedik."""
+    szakasza (a javítás a táblában van); a nem `elavult` szakaszsorok együtt a Strong összes szakaszát fedik."""
 
     def setUp(self):
         super().setUp()
@@ -119,12 +119,7 @@ class Szabaly13Szakasz(Szabaly13Teljes):
             fh.write('# GENERÁLT: teszt\n# forras: teszt\n')
             fh.write('strong\tbdb_id\tsorszam\tutvonal\tjelolo\tjel\tszoveg\tillesztes\n')
             fh.write('H0001\tBDB17\t1\tcim\tcim\t\tH1. ab\tegyezik\n')
-            fh.write('H0001\tBDB17\t2\t-/1/-\tpoint\t1\tfather Gen 1:1\tegyezik\n')
-        with open(os.path.join(self.adat, 'bdb_forras_javitas.tsv'), 'w', encoding='utf-8', newline='\n') as fh:
-            fh.write('# GENERÁLT: teszt\n# forras: teszt\n')
-            fh.write('strong\tsorszam\tbdb_id\thiba\tszo_sorszam\telofordulas\tforras_alak\tjavitott_alak\tallapot\n')
-            fh.write('H0001\t2\tBDB17\thivatkozas\t\t1\tGen\tGn\tjavitva\n')
-            fh.write('H0001\t2\tBDB17\tpe_mem\t1\t1\tfather\tfathxr\tjavitva\n')   # pe/mem: nem alkalmazódik
+            fh.write('H0001\tBDB17\t2\t-/1/-\tpoint\t1\tfather Gn 1:1\tegyezik\n')
 
     def _sz(self, n, szoveg, **kw):
         alap = {'szotar': 'BDB', 'strong': 'H0001', 'entry_id': 'H1', 'jelentes_szam': 'sz%d' % n,

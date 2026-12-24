@@ -244,9 +244,7 @@ def meleg(a):
     ex = app.extensions['pardes']
     c = app.test_client()
     cache = ex['cache']
-    # a bemelegítés: a BDB-javítótábla és a kozos, a sablonok (nem számít bele)
-    import blokkok
-    blokkok.bdb_rovidites.betolt_javitasok()
+    # a bemelegítés: a kozos és a sablonok (nem számít bele)
     for _, _, ut in OLDALAK:
         cache.urit()
         kerj(c, ut, profil=False)
@@ -289,8 +287,6 @@ def hideg(a):
         ex['elomelegitve'].wait(120)
         elomelegit_s = perf() - t
     if a.valt == 'uj_lap':
-        import blokkok
-        blokkok.bdb_rovidites.betolt_javitasok()
         kerj(c, '/1Moz/2', profil=False)
         kerj(c, '/szo/H0216', profil=False)
         kerj(c, '/kereses?szo=szeretet', profil=False)

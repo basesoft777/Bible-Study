@@ -1,0 +1,224 @@
+# A `valodi_sorrend` sorok szóhatáros TAHOT-próbája (F241-KI23.9; archivum/bdb_egyreteg/valodi_sorrend_proba.py). Fogyasztó nem olvassa.
+# scope=adat/bdb_forras_jelolt.tsv valodi_sorrend | forras=TAHOT_kivonat.tsv | ts=2026-12-23
+strong	sorszam	bdb_id	szo_sorszam	elofordulas	forras_alak	vers	keresett_szavak	eredmeny	elotag_elhagyasaval
+H0205	4	BDB223		1	בֵּית אָוֶן	Józs 7:2	בית אונ	igazolt	
+H0241	5	BDB263		1	א ׳הִקְשִׁיב	2Krón 33:10	א׳ הקשיב	nem_igazolt	nem
+H0241	6	BDB263		1	א ׳הִקְשִׁיב	2Krón 33:10	א׳ הקשיב	nem_igazolt	nem
+H0310	11	BDB336		1	ראֹשׁ הֵנִיעַ	2Kir 19:21	ראש הניע	nem_igazolt	nem
+H0314	3	BDB341		1	הַיָּם הָאַחֲרוֺן	5Móz 11:24	הימ האחרונ	igazolt	
+H0413	6	BDB420		1	אֶל לָמַד	5Móz 4:14	אל למד	nem_igazolt	nem
+H0413	9	BDB420		1	אֶל הַשְּׁמוּעָה	1Kir 10:7	אל השמועה	igazolt	
+H0423	3	BDB472		1	אלה נשׂא	Ezsd 10:44	אלה נשא	nem_igazolt	nem
+H0528	2	BDB514		1	נֹא אָמוֺן	Náh 3:8	נא אמונ	nem_igazolt	igen
+H0541	8	BDB548		1	רוּחוֺ הִקְשָׁה	Ézs 27:8	רוחו הקשה	nem_igazolt	igen
+H0571	5	BDB539		1	אמת עשׂה	1Móz 26:29	אמת עשה	nem_igazolt	nem
+H0589	2	BDB591		1	הַאֲנִי הֲֶ	Bír 19:18	האני ה	nem_igazolt	nem
+H0595	3	BDB593		1	הֶאָנֹכִי הֲ	1Móz 25:32	האנכי ה	nem_igazolt	nem
+H0605	3	BDB607		1	מַכָּה נַחְלָה	Jer 14:17	מכה נחלה	igazolt	
+H0606	4	BDB9320		1	א ׳ןְרַע	Jer 42:14	א׳ נרע	nem_igazolt	nem
+H0646	5	BDB652		1	א דוד ׳וְעַל	Ézs 9:7	א דוד׳ ועל	nem_igazolt	nem
+H0834	66	BDB8356		1	די בדיל	Ez 39:14	די בדיל	nem_igazolt	nem
+H0854	4	BDB854		1	אֶת־הָאֱלֹהִים הִתְהַלֵּךְ	1Móz 6:9	את האלהימ התהלכ	igazolt	
+H1004	5	BDB1045		1	בּ ׳הַקָּ֑יִץ	Zsolt 17:15	ב׳ הקיצ	nem_igazolt	nem
+H1004	5	BDB1045		1	נְכֹתֹה בֵּית	Zsolt 30:1	נכתה בית	nem_igazolt	nem
+H1077	2	BDB1126		1	עתי בל	1Móz 21:26	עתי בל	nem_igazolt	nem
+H1265	2	BDB1359		1	בשם אי	Jer 49:18	בשמ אי	nem_igazolt	nem
+H1285	26	BDB1315		1	ברית מאס	Ézs 33:8	ברית מאס	igazolt	
+H1288	12	BDB1330		1	שׁם ברך	2Krón 20:26	שמ ברכ	nem_igazolt	nem
+H1396	9	BDB1461		1	לִלְשֹׁנֵנוּ נַגְבִּיר	Zsolt 12:5	ללשננו נגביר	igazolt	
+H1410	5	BDB1480		1	גד אש	1Krón 21:19	גד אש	nem_igazolt	nem
+H1497	3	BDB1588		1	מִשֹּׁד יתום	Jób 24:9	משד יתומ	igazolt	
+H1524	3	BDB1622		1	גילו בן	1Krón 2:16	גילו בנ	nem_igazolt	nem
+H1696	18	BDB1815		1	דִּבֶּר בְּשֵׁם	2Móz 5:23	דבר בשמ	nem_igazolt	nem
+H1697	6	BDB1816		1	עשׂה כדבר	1Móz 47:30	עשה כדבר	nem_igazolt	nem
+H1697	34	BDB1816		1	מ דבר ׳לא	Neh 9:21	מ דבר׳ לא	nem_igazolt	nem
+H1715	2	BDB1846		1	יֵין לְבָנוֺן	Hós 14:8	יינ לבנונ	nem_igazolt	igen
+H1755	5	BDB1892		1	ימי קדם	2Kir 19:25	ימי קדמ	nem_igazolt	igen
+H1755	12	BDB1892		1	דּוֺר בָּנֶיךָ	Zsolt 73:15	דור בניכ	igazolt	
+H1768	6	BDB9440		1	ָ(מן־דִּי־לָא יִמֵּל	Dán 3:6	מנ די לא ימל	nem_igazolt	nem
+H1818	15	BDB1960		1	ד ׳מָּקַד עַלֿ	1Móz 41:34	ד׳ מקד על	nem_igazolt	nem
+H1847	10	BDB3458		1	מוּסָר חָכְמָה	Péld 15:33	מוסר חכמה	igazolt	
+H1980	15	BDB2162		1	מְּנֵי קִדֵּם	Zsolt 78:2	מני קדמ	igazolt	
+H1980	28	BDB2162		1	לְכָה נַשְׁקֶה	1Móz 19:32	לכה נשקה	igazolt	
+H1980	52	BDB2162		1	וְהִתְה לְכוּ ׳בָּאָרֶץ	Józs 18:8	והתה לכו׳ בארצ	nem_igazolt	nem
+H1980	62	BDB2162		1	׃אל אֶל־גוֺי	Ez 2:3	אל אל גוי	nem_igazolt	nem
+H1993	4	BDB2189		1	הגה כיונה	Ézs 38:14	הגה כיונה	nem_igazolt	nem
+H1993	7	BDB2189		1	ראֹשׁ הֹמִיּוֺת	Péld 1:21	ראש המיות	nem_igazolt	igen
+H1993	7	BDB2189		1	אַךְ־בְּצֶלֶם יִתְהָלֶּךְ־אִישׁ	Zsolt 39:7	אכ בצלמ יתהלכ איש	igazolt	
+H2026	6	BDB2223		1	חָצַבְתִּי בַּנְּבִיאִים	Hós 6:5	חצבתי בנביאימ	igazolt	
+H2086	2	BDB2338		1	עשֵֹׁה רִשְׁעָה	Mal 4:1	עשה רשעה	igazolt	
+H2086	2	BDB2338		1	הַשֹּׁגִים מִמִּצְוֺתֶיךָ	Zsolt 119:21	השגימ ממצותיכ	igazolt	
+H2141	4	BDB2350		1	צַחוּ מֵחָלָב	Sir 4:7	צחו מחלב	igazolt	
+H2142	14	BDB2354		1	עשׂות חסד	Zsolt 109:16	עשות חסד	igazolt	
+H2142	51	BDB2354		1	בְּהִגָּלוֺת מִּשְׁעֵיכֶם	Ez 21:24	בהגלות משעיכמ	nem_igazolt	nem
+H2143	8	BDB2357		1	יְמֵי הַמּוּרִים	Eszt 9:28	ימי המורימ	nem_igazolt	nem
+H2186	3	BDB2411		1	מִשָּׁלוֺם נַפְשִׁי	Sir 3:17	משלומ נפשי	igazolt	
+H2416	3	BDB2716		1	י ׳תי צבאות	1Sám 4:4	י׳ תי צבאות	nem_igazolt	nem
+H2474	2	BDB2780		1	בח ׳עלה	Józs 22:10	בח׳ עלה	nem_igazolt	nem
+H2710	7	BDB3071		1	עמל כתב	Ézs 10:1	עמל כתב	nem_igazolt	nem
+H2896	28	BDB3305		1	וַנּהיה טובים	Jer 44:17	ונהיה טובימ	igazolt	
+H3027	8	BDB3437		1	כָּֽבְדָה שָׁם	Zsolt 86:12	כבדה שמ	nem_igazolt	nem
+H3027	32	BDB3437		1	דָּרַשׁ מִיַּד	1Móz 9:5	דרש מיד	nem_igazolt	nem
+H3084	7	BDB3600		1	בית יעקב	1Móz 46:27	בית יעקב	nem_igazolt	igen
+H3117	46	BDB3494		1	׃מִן מִיּוֺם	Eszt 3:7	מנ מיומ	nem_igazolt	nem
+H3220	5	BDB3567		1	מֶלַח יָם	4Móz 6:3	מלח ימ	nem_igazolt	nem
+H3295	2	BDB3643		1	יַעְרַת הַדְּבָשׁ	1Sám 14:27	יערת הדבש	nem_igazolt	igen
+H3510	7	BDB3873		1	סִלּוֺן מַמְאִיר	Ez 28:24	סלונ ממאיר	igazolt	
+H3513	11	BDB3882		1	נִכְבָּד וַיְהִי	2Sám 23:19	נכבד ויהי	igazolt	
+H3524	2	BDB3900		1	צַדִּיק כַּבִּיר	Jób 34:17	צדיק כביר	igazolt	
+H3548	15	BDB3931		1	כֹּהֵן (ה)מִשְׁנֶה	Jer 52:24	כהנ המשנה	igazolt	
+H3651	10	BDB4076		1	כֵּן אָהֵב	Zsolt 119:119	כנ אהב	nem_igazolt	nem
+H3651	20	BDB4076		1	לכן ֗֗֗ הנני	4Móz 25:12	לכנ הנני	nem_igazolt	nem
+H3658	2	BDB4102		1	בְּ זמּר	Zsolt 95:2	ב זמר	nem_igazolt	nem
+H3701	16	BDB4136		1	בכ ׳כרה	1Kir 7:46	בכ׳ כרה	nem_igazolt	nem
+H3722	11	BDB4155		1	על־נפשׁתיכם	2Móz 30:15	על נפשתיכמ	igazolt	
+H3734	2	BDB4178		1	שֶׁמֶן בַּת	2Krón 2:10	שמנ בת	nem_igazolt	nem
+H3824	10	BDB4294		1	לבב שׂם	Jób 34:10	לבב שמ	nem_igazolt	nem
+H3824	11	BDB4294		1	מל ׳סוּר	2Krón 35:15	מל׳ סור	nem_igazolt	nem
+H3868	3	BDB4357		1	אַל־יָלֻזוּ מֵעֵינֶ֑יךָ	Péld 3:21	אל ילזו מעיניכ	igazolt	
+H3872	3	BDB4363		1	מַעֲלֵה הַלּוּחִית	Ézs 15:5	מעלה הלוחית	igazolt	
+H3913	5	BDB4407		1	׳ל לִי עֵינַיִם	1Móz 49:12	ל׳ לי עינימ	nem_igazolt	nem
+H3915	6	BDB4409		1	מֵחָזוֺן לַיְלָה	Ézs 29:7	מחזונ לילה	nem_igazolt	nem
+H3966	5	BDB4483		1	וַיִּגְבְּרוּ הַמַּיִם וַיִּרְבּוּ מְאֹד	1Móz 7:18	ויגברו המימ וירבו מאד	igazolt	
+H3966	5	BDB4483		1	וְאַבְרָם כָּבֵד מְאֹד בַּמִּקְנֶה	1Móz 13:2	ואברמ כבד מאד במקנה	igazolt	
+H3967	5	BDB4484		1	מ ׳עִוִּים	Józs 2:11	מ׳ עוימ	nem_igazolt	nem
+H3972	2	BDB4489		1	לֹא־תִתֶּן־לִי מאומה	1Móz 30:31	לא תתנ לי מאומה	igazolt	
+H4100	27	BDB4522		1	דִּי לְמָה	Ezsd 7:23	די למה	nem_igazolt	igen
+H4131	4	BDB4542		1	שֹׁרֶשׁ צַדִּיקִים	Péld 12:2	שרש צדיקימ	nem_igazolt	igen
+H4131	7	BDB4542		1	מוֺט הִתְמוֺטְטָה	Ézs 24:19	מוט התמוטטה	igazolt	
+H4209	6	BDB2383		1	אישׁ מְזִמּוֺת	Péld 12:1	איש מזמות	nem_igazolt	igen
+H4310	3	BDB4615		1	מִי שְׁכֶם	1Móz 24:49	מי שכמ	nem_igazolt	nem
+H4421	2	BDB4394		1	הַמּ ׳וַתְּהִי עִם	Zsolt 73:22	המ׳ ותהי עמ	nem_igazolt	nem
+H4428	2	BDB4669		1	מלכא מלך	Dán 2:37	מלכא מלכ	nem_igazolt	nem
+H4428	10	BDB4669		1	מ ׳הִמְלִיךְ לְ	Hós 8:4	מ׳ המליכ ל	nem_igazolt	nem
+H4428	10	BDB4669		1	עַל מ ׳מָשַׁח	Jób 24:5	על מ׳ משח	nem_igazolt	nem
+H4428	10	BDB4669		1	מ ׳הֵקִים על	Zsolt 88:18	מ׳ הקימ על	nem_igazolt	nem
+H4467	4	BDB4679		1	בְּיַד חָֽזְקָה	2Móz 3:19	ביד חזקה	igazolt	
+H4477	3	BDB4906		1	אִכְלוּ מַשְׁמַנִּים	Neh 8:10	אכלו משמנימ	igazolt	
+H4480	4			1	מִשְׁמַנֵּי הָאָרֶץ	1Móz 27:28	משמני הארצ	nem_igazolt	nem
+H4480	6			1	מֵרָחוֺק ברחו	Ézs 22:3	מרחוק ברחו	igazolt	
+H4480	6			1	מִיָּם לָעִיר	Józs 8:12	מימ לעיר	igazolt	
+H4480	12			1	עָנְיִי מִשּׂנְאַי	Zsolt 9:14	עניי משנאי	igazolt	
+H4480	21			1	וּמִןֿ שָׂרָיו	Dán 11:5	ומנ שריו	igazolt	
+H4480	21			1	אַחֶיךָ מֵאַחַר	1Móz 43:14	אחיכ מאחר	nem_igazolt	nem
+H4480	28			1	מִנָּבִיא וְעַד־כֹּהֵן	Jer 6:13	מנביא ועד כהנ	nem_igazolt	nem
+H4480	33			1	מִן בָּחַר	4Móz 20:18	מנ בחר	nem_igazolt	nem
+H4480	36			1	מִכֶּם רֵק	Jób 41:31	מכמ רק	nem_igazolt	nem
+H4480	39			1	מִהְיוֺת מֶלֶךְ	1Sám 15:26	מהיות מלכ	igazolt	
+H4480	49			1	למן־עולם ועד עולם	Jer 7:7	למנ עולמ ועד עולמ	igazolt	
+H4521	2	BDB4715		1	מְנָת כּוֺסָם	Zsolt 11:6	מנת כוסמ	igazolt	
+H4602	2	BDB4766		1	בֶּן־הַמַּעֲכָתִי	2Sám 23:34	בנ המעכתי	igazolt	
+H4671	2	BDB4551		1	דַּךְ אָבָק	Ez 3:18	דכ אבק	nem_igazolt	nem
+H4834	3	BDB4824		1	קְלָלָה נִמְרֶצֶת	1Kir 2:8	קללה נמרצת	igazolt	
+H4899	3	BDB4864		1	׳מ עַקב אלהי	1Móz 32:9	מ׳ עקב אלהי	nem_igazolt	nem
+H4902	2	BDB4870		1	וּמ ׳תּוּבַל	Ézs 55:12	ומ׳ תובל	nem_igazolt	nem
+H4906	3	BDB8227		1	צַלְמֵי מַסֵּכֹתָם	4Móz 33:52	צלמי מסכתמ	igazolt	
+H4941	16	BDB8959		1	מ ׳הִטָּה	1Móz 8:20	מ׳ הטה	nem_igazolt	nem
+H4962	3	BDB4890		1	עִיר מְתִם (וְ)הַנָּשִׁים וְהַטָּף	5Móz 2:34	עיר מתמ והנשימ והטפ	igazolt	
+H4984	7	BDB5385		1	פ ׳הִכִּיר	2Sám 3:36	פ׳ הכיר	nem_igazolt	nem
+H4984	25	BDB5385		1	עָוֺן סלח	3Móz 5:18	עונ סלח	nem_igazolt	nem
+H5002	3	BDB4915		1	לִבּוֺ בְּקֶרֶב	1Sám 25:37	לבו בקרב	nem_igazolt	nem
+H5030	3	BDB4928		1	עבדי(וׅ הנביאים	2Kir 17:23	עבדיו הנביאימ	igazolt	
+H5046	3	BDB4962		1	הִגִּיד וּלְדָוִד	2Sám 17:16	הגיד ולדוד	nem_igazolt	nem
+H5048	6	BDB4963		1	לְ נֶגְדָּה	2Móz 19:2	ל נגדה	nem_igazolt	nem
+H5057	3	BDB4964		1	׳נ צִוָּהוּ עַל	Eszt 4:5	נ׳ צוהו על	nem_igazolt	nem
+H5157	6	BDB5109		1	נחלה נחל	Zsolt 135:12	נחלה נחל	nem_igazolt	nem
+H5212	2	BDB5181		1	הַחֹדֶשׁ הָרִאשׁוֺן	2Móz 40:2	החדש הראשונ	igazolt	
+H5237	3	BDB5211		1	אָתִיךָ לֹא	Zsolt 119:104	אתיכ לא	nem_igazolt	nem
+H5238	2	BDB5213		1	נְכֹתֹה בֵּית	Zsolt 30:1	נכתה בית	nem_igazolt	nem
+H5315	13	BDB5310		1	נפשׁ הִכָּה	Jer 31:14	נפש הכה	nem_igazolt	nem
+H5315	16	BDB5310		1	כנ ׳אהב	Zsolt 119:119	כנ׳ אהב	nem_igazolt	nem
+H5315	17	BDB5310		1	נ ׳על כמּר	Ez 36:29	נ׳ על כמר	nem_igazolt	nem
+H5337	13	BDB5336		1	וְהִצִּיל עֵינֵנוּ	2Sám 20:6	והציל עיננו	igazolt	
+H5360	3	BDB5371		1	נִקְמַת דַּם	Zsolt 79:10	נקמת דמ	igazolt	
+H5363	2	BDB5374		1	כְּנֹקֶף זַיִת	Ézs 17:6	כנקפ זית	igazolt	
+H5414	9	BDB5441		1	מָטָר עַל־אַרְצְךָ	1Kir 8:36	מטר על ארצכ	igazolt	
+H5437	5	BDB5475		1	גַם סָֽבְבוּ	Zsolt 118:11	גמ סבבו	nem_igazolt	nem
+H5561	2	BDB5636		1	קְטֹרֶת (הַ)סַּמִּים	2Móz 25:6	קטרת הסמימ	nem_igazolt	igen
+H5602	2	BDB5682		1	הַסּ ׳מְלֹא	2Krón 33:7	הס׳ מלא	nem_igazolt	nem
+H5608	7	BDB5695		1	לֹא יִמָּנֶה	1Kir 3:8	לא ימנה	igazolt	
+H5608	7	BDB5695		1	לֹאֿ יִמַּד	3Móz 27:29	לא ימד	nem_igazolt	nem
+H5627	5	BDB5547		1	בִּלְתִּי סָרָה	Ézs 14:6	בלתי סרה	igazolt	
+H5656	7	BDB5744		1	׳ע י ׳בית (ה)אלהים	Ezsd 10:6	ע׳ י׳ בית האלהימ	nem_igazolt	nem
+H5674	65	BDB5765		1	מַעֲבִיר נוֺגֵשׂ	Dán 11:20	מעביר נוגש	igazolt	
+H5704	11	BDB5808		1	ערב עֲרֵי	Jer 44:6	ערב ערי	nem_igazolt	nem
+H5704	18	BDB5808		1	סִם עַד	Jóel 2:2	סמ עד	nem_igazolt	nem
+H5704	29	BDB5808		1	עַד לְמֵרָחוֺק	2Krón 26:15	עד למרחוק	igazolt	
+H5750	11	BDB5855		1	לה אמה	Ez 43:17	לה אמה	igazolt	
+H5769	11	BDB6119		1	לע ׳ישׁב	Jer 48:28	לע׳ ישב	nem_igazolt	nem
+H5769	15	BDB6119		1	ע ׳דֶּרֶח	4Móz 13:22	ע׳ דרח	nem_igazolt	nem
+H5892	10	BDB6035		1	עָרֵי הַשָּׁדֶה	1Sám 27:5	ערי השדה	igazolt	
+H5913	2	BDB6058		1	וּבְרַגְלֵיהֶם תְּעַכַּסְנָה	Ézs 3:17	וברגליהמ תעכסנה	igazolt	
+H5920	18	BDB6085		1	על משׁפטי	Jób 34:6	על משפטי	igazolt	
+H5920	22	BDB6085		1	עַל לְבַר	Péld 25:20	על לבר	nem_igazolt	nem
+H5920	65	BDB6085		1	מעל האהל	4Móz 9:17	מעל האהל	igazolt	
+H5920	65	BDB6085		1	מֵעַל הַכִּסֵּא	Bír 3:20	מעל הכסא	igazolt	
+H5922	6	BDB9768		1	עַל־דְּנָה מִּתְגָּם	Dán 3:16	על דנה מתגמ	nem_igazolt	nem
+H5930	3	BDB6072		1	עֹלַת (הַ)תָּמִיד	4Móz 28:10	עלת התמיד	igazolt	
+H5999	3	BDB6137		1	ע ׳נַשַּׁנִי	Zak 4:12	ע׳ נשני	nem_igazolt	nem
+H6031	16	BDB6209		1	דִּין עִנָּה	Dán 5:17	דינ ענה	nem_igazolt	nem
+H6041	6	BDB6213		1	עינים רמות	Péld 6:17	עינימ רמות	igazolt	
+H6119	4	BDB6309		1	עֲקֵבַי יִשְׁמְרוּ	Zsolt 56:7	עקבי ישמרו	igazolt	
+H6186	7	BDB6381		1	׳ע לִקְרַאת מַעֲרָכָה	1Sám 17:21	ע׳ לקראת מערכה	nem_igazolt	nem
+H6219	2	BDB6469		1	ע ׳בַּרְוֶל	5Móz 2:13	ע׳ ברול	nem_igazolt	nem
+H6279	5	BDB6494		1	וְנַעְתּוֺר לָהֶם	1Krón 5:20	ונעתור להמ	igazolt	
+H6285	3	BDB6503		1	קְצוּצֵי פֵאָה	Jer 25:23	קצוצי פאה	igazolt	
+H6310	6	BDB6536		1	מִמּ ׳כָּתַב	Hós 13:2	ממ׳ כתב	nem_igazolt	nem
+H6331	23	BDB6819		1	מָּרָה מַּר	4Móz 19:9	מרה מר	nem_igazolt	nem
+H6341	5	BDB6584		1	פ ׳טָמַן לְ	2Krón 19:8	פ׳ טמנ ל	nem_igazolt	nem
+H6395	5	BDB6633		1	לִי חֶסֶד	Zsolt 94:18	לי חסד	nem_igazolt	nem
+H6440	59	BDB6680		1	משׁפטי יֵצֵא	Zsolt 17:2	משפטי יצא	igazolt	
+H6440	71	BDB6680		1	יִפְרְצֵנִי מֶּרֶץעַלמְּֿנֵיפֶֿרֶץ	Jób 16:14	יפרצני מרצעלמניפרצ	nem_igazolt	nem
+H6586	5	BDB6849		1	על תּוֺרָתִי	Hós 8:1	על תורתי	nem_igazolt	igen
+H6620	2	BDB6886		1	ראֹשׁ מְּתָנִים	5Móz 32:33	ראש מתנימ	nem_igazolt	nem
+H6635	4	BDB6904		1	שָׂרֵי (ה)צבאות	1Krón 27:3	שרי הצבאות	igazolt	
+H6726	2	BDB7051		1	בְּנוֺת יְהוֺדָה	Zsolt 97:8	בנות יהודה	igazolt	
+H6728	2	BDB7044		1	צ ׳לְעַם	Péld 25:3	צ׳ לעמ	nem_igazolt	nem
+H6769	2	BDB7081		1	יָהּ צִלַּת	2Sám 12:7	יה צלת	nem_igazolt	nem
+H6918	5	BDB7323		1	בְּקִרְבְּךָ קדושׁ	Ézs 12:6	בקרבכ קדוש	igazolt	
+H6962	5	BDB7358		1	קוֺל בֵּת	Jer 4:31	קול בת	igazolt	
+H6994	19	BDB7322		1	קדשׁ קדשׁים	2Móz 29:37	קדש קדשימ	igazolt	
+H7015	2	BDB7427		1	ק ׳למּד	Ézs 26:9	ק׳ למד	nem_igazolt	nem
+H7145	3	BDB7592		1	בְּנֵי הַקָּרְחִי	1Krón 26:19	בני הקרחי	nem_igazolt	igen
+H7264	7	BDB7738		1	הִתְרַגֶּזְךָ אלי	2Kir 19:27	התרגזכ אלי	igazolt	
+H7307	11	BDB7797		1	ר ׳בְּעֹצֶם	Jób 4:14	ר׳ בעצמ	nem_igazolt	nem
+H7307	37	BDB7797		1	נָכוֺן לֵב	2Móz 34:2	נכונ לב	nem_igazolt	nem
+H7311	8	BDB7803		1	גָּבַהְתָּ בְּקוֺמָה	Ez 31:10	גבהת בקומה	igazolt	
+H7356	7	BDB7863		1	ר ׳נתן ל	1Móz 28:4	ר׳ נתנ ל	nem_igazolt	nem
+H7364	4	BDB7880		1	׳אֶר בְּנַקָּיוֺן כַּמַּי	Zsolt 26:6	אר׳ בנקיונ כמי	nem_igazolt	nem
+H7386	4	BDB7913		1	ר ׳דָּבָר מִן	1Móz 27:19	ר׳ דבר מנ	nem_igazolt	nem
+H7451	26	BDB8034		1	רעה מַעֲשֵׂה	1Móz 40:17	רעה מעשה	nem_igazolt	nem
+H7453	4	BDB8001		1	שָׁכֵן וְרֵעוֺ	Jer 6:21	שכנ ורעו	igazolt	
+H7462	9	BDB7994		1	רֹעֵה צאֹן	1Móz 4:2	רעה צאנ	igazolt	
+H7462	12	BDB7994		1	הַיָּם עֲלֵי	1Móz 28:12	הימ עלי	nem_igazolt	nem
+H7462	21	BDB8000		1	רֹעֶה כְסִילִים	Péld 13:20	רעה כסילימ	nem_igazolt	igen
+H7543	3	BDB8097		1	רֹקְחֵי הַמִּרְקַחַת	1Krón 9:30	רקחי המרקחת	igazolt	
+H7563	3	BDB8124		1	ר ׳מוֺשֵׁל	2Móz 22:5	ר׳ מושל	nem_igazolt	nem
+H7563	3	BDB8124		1	ר ׳הִצְדִּיק	Péld 12:12	ר׳ הצדיק	nem_igazolt	nem
+H7577	2	BDB8140		1	רְתֻקוֺת כֶּסֶף	Ézs 40:19	רתקות כספ	nem_igazolt	igen
+H7607	6	BDB8386		1	הַקָּרֹב אֵלָיו	3Móz 21:2	הקרב אליו	igazolt	
+H7626	5	BDB8410		1	בַשּׁ ׳הִכָּה	3Móz 6:10	בש׳ הכה	nem_igazolt	nem
+H7628	3	BDB8396		1	שְׁבִי הָלַךְ	Ézs 46:2	שבי הלכ	nem_igazolt	nem
+H7697	2	BDB8469		1	בְּשׁ ׳הִכָּה	3Móz 6:10	בש׳ הכה	nem_igazolt	nem
+H7745	2	BDB8527		1	שׁ ׳כָּרָה לי	1Krón 11:35	ש׳ כרה לי	nem_igazolt	nem
+H7883	2	BDB8635		1	קְצִיר יְאוֺר	Ézs 23:3	קציר יאור	igazolt	
+H7914	2	BDB8226		1	שְׂכִיּוֺת הַחֶמְדָּה	Ézs 2:16	שכיות החמדה	igazolt	
+H7965	6	BDB8734		1	הַשְׁקֵט וָבֶטַח	Ézs 32:17	השקט ובטח	igazolt	
+H7966	4	BDB8743		1	בַּשׁ ׳שֹׁפֵמ	Ez 7:27	בש׳ שפמ	nem_igazolt	nem
+H8027	2	BDB8763		1	בַּ ׳אֲשַׁלֵּשׁ	2Krón 26:13	ב׳ אשלש	nem_igazolt	nem
+H8034	9	BDB8776		1	שׁ ׳נִאֵץ	1Krón 3:18	ש׳ נאצ	nem_igazolt	nem
+H8104	6	BDB8848		1	עַל חַטָאתִי	3Móz 26:18	על חטאתי	nem_igazolt	nem
+H8127	5	BDB8891		1	שׁ ׳חָרַק	Ézs 23:3	ש׳ חרק	nem_igazolt	nem
+H8210	10	BDB8962		1	לִבֵח כַּמַּיִם	Préd 7:4	לבח כמימ	nem_igazolt	nem
+H8319	3	BDB9046		1	ראֹשׁ הֵנִיעַ	2Kir 19:21	ראש הניע	nem_igazolt	nem
+H8389	2	BDB9099		1	ת ׳וִיפוֺת	Ez 3:20	ת׳ ויפות	nem_igazolt	nem
+H8416	8	BDB2178		1	אֵ֔בֶל מַעֲטֵה	Ézs 61:3	אבל מעטה	igazolt	
+H8447	2	BDB9130		1	אדם תּוֺר	Zsolt 119:51	אדמ תור	nem_igazolt	nem
+H8548	8	BDB4540		1	מ ׳אֲרֻחַת	Péld 22:25	מ׳ ארחת	nem_igazolt	nem
+H8548	8	BDB4540		1	ת ׳מִנְחַת	1Móz 33:10	ת׳ מנחת	nem_igazolt	nem
+H8643	5	BDB7825		1	ת ׳יֹדְעֵי	1Kir 9:27	ת׳ ידעי	nem_igazolt	nem
+H8650	2	BDB9252		1	חֲבָלִים נֵם	Zsolt 16:6	חבלימ נמ	nem_igazolt	nem
+H9003	41	BDB871		1	ראֹשׁ הֵנִיעַ	2Kir 19:21	ראש הניע	nem_igazolt	nem
+H9005	23	BDB4264		1	לְ הזכיר	1Kir 17:18	ל הזכיר	nem_igazolt	nem
+H9005	54	BDB4264		1	לַעֲשׂוֺת הֵרַע	5Móz 9:18	לעשות הרע	igazolt	
+H9005	57	BDB4264		1	וְלֵאמֹר ֗֗֗ הָאוֺמֵר	Neh 6:8	ולאמר האומר	nem_igazolt	nem

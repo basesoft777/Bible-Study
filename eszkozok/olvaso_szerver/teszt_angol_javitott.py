@@ -8,10 +8,10 @@
 
 Futtatás: `python eszkozok/teszt_futtat.py --fajl teszt_angol_javitott` (a WSL-natív PARDES_DB-vel). Adatbázis nélkül kihagyódik.
 """
-import collections
 import os
 import re
 import sqlite3
+import unicodedata
 import sys
 import unittest
 
@@ -24,13 +24,13 @@ D = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, D)
 sys.path.insert(0, os.path.join(os.path.dirname(D), 'thayer_jelolt'))
 sys.path.insert(0, os.path.join(os.path.dirname(D), 'bdb_jelolt'))
+sys.path.insert(1, os.path.dirname(D))
 
 import lekerdezesek as q
+import teszt_bdb_nyitott_seged as NY
 from teszt_olvaso_szerver import DB, VAN_DB
 
 _NOWS = re.compile(r'\s+')
-_KONYV = re.compile(r'(?<![A-Za-z])[1-3]?(?:Gen|Exod|Lev|Num|Deut|Josh|Judg|Ruth|[12]?Sam|[12]?Kgs|[12]?Chr|Ezra|Neh|Esth|Job|'
-                    r'Psa|Prov|Eccl|Cant|Isa|Jer|Lam|Ezek|Dan|Hos|Joel|Amos|Obad|Jon|Mic|Nah|Hab|Zeph|Hag|Zech|Mal)(?![a-z])')
 
 
 def _nows(s):
@@ -47,6 +47,15 @@ class TestThayerJavitas(unittest.TestCase):
             q.thayer_javitas('ab ab', [('ab', 'X')])
         with self.assertRaises(ValueError):
             q.thayer_javitas('ab', [('zz', 'X')])
+
+
+class TestGyakorisagHelye(unittest.TestCase):
+    def test_pe_mem_javitott_szo_utan(self):
+        # H6440 sz2 (F241-KI23.9): a nyers szöveg „מָּנִים_2123”, a gondozott „פָּנִים”: a szám a többes szám után áll
+        helyek = q._nyers_helyek('or paneh [\u05de\u05b8\u05bc\u05e0\u05b6\u05d4], plural \u05de\u05b8\u05bc\u05e0\u05b4\u05d9\u05dd_2123 noun')
+        szoveg = 'or paneh [\u05e4\u05b8\u05bc\u05e0\u05b6\u05d4], plural \u05e4\u05b8\u05bc\u05e0\u05b4\u05d9\u05dd noun'
+        self.assertEqual(q._gyakorisaggal('', szoveg, '2123', helyek),
+                         ('', szoveg.replace(' noun', '_2123 noun')))
 
 
 @unittest.skipUnless(VAN_DB, 'nincs pardes.db')
@@ -90,26 +99,56 @@ class TestAngolAdatbazis(unittest.TestCase):
         self.assertIn('Kt 1Sam 25:18', t)
         self.assertNotIn('Kt 2Sam 25:18', t)
 
-    def test_bdb_hivatkozas_javitasok_az_angol_szovegben(self):
-        """Mind a 271 Strongon (F240 L3: +11 a kettőzött könyvszó törlésével; F240.L7: +11 a könyvfeloldás javításával): az angol szöveg könyvrövidítés-sora a javított nézetével egyezik (a szakasz-összefűzés szóköz-
-        zaját leszámítva), a nyers JSON-szakaszokétól viszont eltér."""
+    def test_bdb_angol_a_szakasztablabol(self):
+        """F241-BDB1: ha a Strongnak van sora a `bdb_szakaszok` táblában, az angol szöveg abból áll (a javítások ott vannak)."""
         import szakasz_bemenet
-        tab, jav = szakasz_bemenet._betolt()
-        # F240.L8: a kiesett rokon nyelvi szó jelölője („[…]”) is `hivatkozas` sor, de könyvrövidítést nem érint; itt csak a
-        # hivatkozás-javítások Strongjai számítanak
-        l8 = {st for st, v in jav.items() if any('F240.L8' in d['indok'] or 'F0.81.B6' in d['indok'] for d in v)}
-        jav = {st: v for st, v in jav.items() if any('F240.L8' not in d['indok'] and 'F0.81.B6' not in d['indok'] for d in v)}
-        self.assertGreater(len(l8), 2000)
-        eltero_javitott = eltero_nyers = 0
-        for strong in jav:
-            en = collections.Counter(_KONYV.findall(q.bdb_angol(self.con, strong)))
-            javitott = collections.Counter(_KONYV.findall(' '.join(x['szoveg'] for x in szakasz_bemenet.szakaszok(strong))))
-            nyers = collections.Counter(_KONYV.findall(' '.join(x['szoveg'] for x in tab[strong])))
-            eltero_javitott += en != javitott
-            eltero_nyers += en != nyers
-        self.assertEqual(len(jav), 271)   # F240.L8: a main (bf193740) javítótáblája 271-et ad (az L7 javítókörének +2-je)
-        self.assertLessEqual(eltero_javitott, 2, 'a javított nézettől eltérő Strong (tokenhatár-zaj legfeljebb 1-2)')
-        self.assertGreater(eltero_nyers, 200, 'a nyers nézettől a javítandó Strongok többségében el kell térnie')
+        for strong in ('H0001', 'H0026', 'H1004', 'H8034'):
+            vart = ' '.join(x['szoveg'] for x in szakasz_bemenet.szakaszok(strong))
+            kapott = q.bdb_angol(self.con, strong)
+            self.assertIn('_', kapott, strong)                    # a gyakoriságszám (F241-KI23.9)
+            self.assertEqual(re.sub(r'_\d+', '', kapott), vart, strong)
+
+
+class TestNaplozottHivatkozasok(unittest.TestCase):
+    """F241-KI23.9: a beolvasztás naplójának minden könyvhivatkozás-javítása az olvasó angol BDB-szövegében áll (adatbázis
+    nélkül: a memóriában a gondozott szakasztáblából). A nyitott (visszaállított) helyen a hiányt a nyitott lista magyarázza."""
+
+    ADAT = os.path.join(os.path.dirname(os.path.dirname(D)), 'adat', 'bdb_szakaszok.tsv')
+    NAPLO = os.path.join(os.path.dirname(os.path.dirname(D)), 'naplok', 'BDB_BEOLVASZTAS_2026-12-22.tsv')
+    @staticmethod
+    def _sorok(ut):
+        with open(ut, encoding='utf-8', newline='') as f:
+            s = [x.rstrip('\r') for x in f.read().split('\n') if x and not x.startswith('#')]
+        fej = s[0].split('\t')
+        return [dict(zip(fej, x.split('\t'))) for x in s[1:]]
+
+    def test_a_javitasok_az_angol_szovegben(self):
+        # a rokon nyelvi szó jelölője (F240.L8, F0.81.B6) nem könyvhivatkozás
+        jav = [s for s in self._sorok(self.NAPLO) if s['hiba'] == 'hivatkozas' and s['allapot'] == 'javitva' and s['javitott_alak']
+               and 'F240.L8' not in s['indok'] and 'F0.81.B6' not in s['indok']]
+        strongok = sorted({s['strong'] for s in jav})
+        self.assertGreater(len(strongok), 0)
+        nyitott, sorok = NY.cserek('angol'), self._sorok(self.ADAT)
+
+        def angol(valtozat):
+            """{strong: olvasói angol szöveg}; `valtozat` None: a mai tábla, 0/1: a nyitott cserékkel visszaírva."""
+            con = sqlite3.connect(':memory:')
+            con.execute('CREATE TABLE bdb_szakaszok (strong TEXT, sorszam TEXT, jel TEXT, szoveg TEXT, gyakorisag TEXT)')
+            for r in sorok:
+                t = r['szoveg'] if valtozat is None else NY.javitott_valtozatok(
+                    r['szoveg'], nyitott.get((r['strong'], r['sorszam']), []))[valtozat]
+                con.execute('INSERT INTO bdb_szakaszok VALUES (?, ?, ?, ?, ?)',
+                            (r['strong'], r['sorszam'], r['jel'], t, r['gyakorisag']))
+            con.execute('CREATE INDEX ix ON bdb_szakaszok (strong)')
+            ki = {st: vaz(q.bdb_angol(con, st)) for st in strongok}
+            con.close()
+            return ki
+
+        def vaz(t):
+            return re.sub('_\\d+|[\u0591-\u05c7\u05f3 ]', '', unicodedata.normalize('NFD', t))
+        valtozatok = [angol(v) for v in (None, 0, 1)]
+        self.assertEqual([(s['strong'], s['javitott_alak']) for s in jav
+                          if not any(vaz(s['javitott_alak']) in v[s['strong']] for v in valtozatok)], [])
 
 
 if __name__ == '__main__':

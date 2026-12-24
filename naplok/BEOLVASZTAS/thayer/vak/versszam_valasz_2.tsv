@@ -1,0 +1,116 @@
+# scope=vak ítélet | modell=claude-opus-5-6 | ts=2026-12-23
+sorszam	itelet	karoli_vers	biztossag	tanu	indok
+115	atvaltas	Zsolt 91:13	biztos	LXX Zsolt 90:13 ἐπιβήσῃ, καταπατήσεις	Áspiskígyón járás, sárkány megtaposása; a mai 90:13 („Térj vissza Uram”) nem illik.
+116	atvaltas	Jer 50:6	biztos	LXX Jer 27:6 πρόβατα ἀπολωλότα	Elveszett juhnyáj volt az én népem: pontosan a nyájhasonlat.
+117	marad	2Sám 19:27	biztos	LXX 2Sám 19:28 (KJV 19:27) μεθώδευσεν	„Rágalmazott engem”: a μεθοδεύω helye; a héber 19:27 (Károli 19:26) más igét hoz.
+118	nincs_link		valoszinu	LXX Péld 28:2-ben nincs ἄσωτος/ἀσωτία; csak 28:7-ben	„28:2 Macc. 6:4”: a 2 a Makkabeusok könyvszáma, nem versszám; a 28:2 tartalma sem illik.
+119	atvaltas	Hós 2:5	biztos	LXX/MT Hós 2:8 (KJV 2:6) σκόλοψιν	„Tövissel rekesztem el útadat”; a Thayer (8) zárójele is ezt a verset adja.
+120	atvaltas	Jer 28:6	biztos	LXX Jer 35:6 ἀληθῶς; MT Jer 28:6 ámen	Jeremiás: „Úgy legyen, úgy cselekedjék az Úr”; a mai 35:6 a rékábitákról szól.
+121	atvaltas	4Móz 30:14	biztos	LXX/MT 4Móz 30:15 ἡμέραν ἐξ ἡμέρας	„Egy naptól fogva más napig” hallgat a férj: az idézett kifejezés helye.
+122	atvaltas	Préd 10:17	biztos	LXX/MT Préd 10:20 ἐν συνειδήσει σου	„Még a te gondolatodban is a királyt ne átkozd”; Károli 10:20 nincs.
+123	marad	Jer 51:34	biztos	MT Jer 51:34; LXX 28:34 ἔπλησεν … ἀπὸ τῆς τρυφῆς	„Betöltötte a hasát az én csemegéimmel”: a megtölteni valamivel szerkezet; LXX 51:34 nem illik.
+124	marad	5Móz 23:4	biztos	LXX 5Móz 23:5 (KJV 23:4) Βεωρ	„Bálámot, a Beór fiát”; a héber 23:4 (Károli 23:3) nem említi Beórt.
+125	marad	Náh 2:13	valoszinu	LXX Náh 2:14 (KJV 2:13) τοὺς λέοντάς σου	Oroszlánok mint harcosok, kard emészti meg; a héber 2:13 (Károli 2:12) ragadozó oroszlánja is lehetséges.
+126	atvaltas	Zsolt 72:17	biztos	LXX Zsolt 71:17 εὐλογηθήσονται ἐν αὐτῷ (Ald., Compl. összetett ige)	„Vele áldják magokat mind a nemzetek”; a mai 71:17 nem szól áldásról.
+127	atvaltas	Zsolt 30:5	biztos	LXX Zsolt 29:5 ἐξομολογεῖσθε	„Dicsőítsétek szent emlékezetét”; a mai 29:5 cédrustördelésről szól.
+128	atvaltas	Zsolt 122:4	biztos	LXX Zsolt 121:4 ἐξομολογήσασθαι τῷ ὀνόματι	A nemzetségek feljárnak az Úr nevének tiszteletére; a mai 121:4 nem illik.
+129	atvaltas	1Kir 7:38	biztos	LXX 1Kir 7:24 χωροῦντα	Mosdómedence, „negyven báth fér vala”; a Thayer (38) zárójele is ezt adja.
+130	atvaltas	Zsolt 140:4	biztos	LXX Zsolt 139:4 ἰὸς ἀσπίδων ὑπὸ τὰ χείλη	„Áspiskígyó mérge van ajkaik alatt”: Róm 3:13 forrása; a LXX 139:3 egy verssel előbb áll.
+131	atvaltas	Préd 9:3	biztos	LXX/MT Préd 9:1 ἀγάπην	„Szeretet is, gyűlölet is, nem tudják az emberek”; a mai 9:1 más.
+132	atvaltas	Préd 9:8	biztos	LXX/MT Préd 9:6 ἀγάπη αὐτῶν	„Mind szeretetök, mind gyűlöletök … elveszett”; a mai 9:6 az élő ebről szól.
+133	atvaltas	Jer 45:3	biztos	LXX Jer 51:33 κόπον	„Bánatomra fájdalmat adott”: Báruk jajszava; a mai 51:33 Babilon szérűje.
+134	marad	4Móz 13:24	valoszinu	LXX 4Móz 13:23–24 βότρυς (Károli 13:24–25)	„Egy szőlőfürttel”; az „f.” két fürtös verset kíván, ez Károliban 13:24–25.
+135	marad	5Móz 29:23	biztos	MT 5Móz 29:22 (KJV 29:23); LXX κατακεκαυμένον	„Kénkő és só égette ki egész földjét”: a tűzzel, kénkővel megégetett föld.
+136	atvaltas	Zsolt 114:1	biztos	LXX Zsolt 113:1 λαοῦ βαρβάρου (Aq. ἑτερόγλωσσος)	Izráel kijön az „idegen nép közül”; a mai 113:1 dicséretre hív.
+137	atvaltas	Zsolt 45:5	biztos	LXX Zsolt 44:5 (KJV 45:4) πραΰτητος	„Az igazságért, a szelídségért és jogért”: a szó Károlinál a 45:5-ben áll.
+138	marad	2Móz 8:14	biztos	LXX 2Móz 8:10 (KJV 8:14) θιμωνιὰς θιμωνιάς	„Rakásokba gyűjték azokat össze”: az idézett kifejezés helye.
+139	atvaltas	Dán 3:31	biztos	Theod. Dán 4:1 εἰρήνη ὑμῖν πληθυνθείη	„Békességetek bőséges legyen!”; a 3:98 ugyanennek görög száma, Károliban nincs.
+140	atvaltas	1Móz 32:25	biztos	MT/LXX 1Móz 32:26 οὐ δύναται	„Nem vehet rajta erőt”; a Thayer (25) zárójele is ezt adja.
+141	atvaltas	Jer 44:3	biztos	LXX Jer 51:3 παραπικρᾶναί με	„Hogy felingereljenek engem”; a zárójeles 44:3 is ezt adja.
+142	atvaltas	Jer 44:8	biztos	LXX Jer 51:8 παραπικρᾶναί με	„Ingerelvén engem a ti kezeitek alkotásaival”; a zárójeles 44:8 is ezt adja.
+143	marad	5Móz 29:18	biztos	LXX 5Móz 29:17 (KJV 29:18) ἐν χολῇ	„Méreg- és ürömtermő gyökér”: a Zsid 12:15 forrása.
+144	marad	5Móz 29:23	biztos	LXX 5Móz 29:22 (KJV 29:23) ἐν θυμῷ καὶ ὀργῇ	A θυμὸς καὶ ὀργή sorrend helye; a LXX 29:23 birtokos szerkezetű (θυμὸς τῆς ὀργῆς).
+145	atvaltas	Jer 25:15	biztos	LXX Jer 32:15 ποτήριον τοῦ οἴνου (Rahlfs száma)	„E harag borának pohara”; a mai 32:1 évszámos bevezetés.
+146	marad	5Móz 23:14	valoszinu	LXX 5Móz 23:15 (KJV 23:14) ἀσχημοσύνη πράγματος	„Ne lásson te közted valami rútságot”; a héber 23:14 (Károli 23:13) szintén hordozza a szót.
+147	marad	2Móz 38:18	valoszinu	MT 2Móz 38:18; LXX 37:16 καταπέτασμα τῆς πύλης	A pitvarkapu leple, héber mászák, mint 4Móz 3:26; a LXX 38:18 oszlopsorának nincs Károli-párja.
+148	atvaltas	Ézs 3:15	biztos	LXX/MT Ézs 3:14 ἁρπαγή	„Szegénytől rablott marha van házaitokban”; a mai 3:14 csak perről szól.
+149	atvaltas	Jer 41:7	biztos	LXX Jer 48:7 φρέαρ	Ismáel az árokba hányja a megölteket; a zárójeles 41:7 is ezt adja.
+150	atvaltas	Jer 41:9	biztos	LXX Jer 48:9 φρέαρ	„Az árok pedig, a melybe behányá Ismáel”; a zárójeles 41:9 is ezt adja.
+151	atvaltas	Zsolt 78:2	biztos	LXX Zsolt 77:2 φθέγξομαι προβλήματα	„Rejtett dolgokat szólok”: a Mt 13:35 forrása; a szó LXX-ben nem áll, a tartalom egyértelmű.
+152	atvaltas	1Kir 4:31	biztos	LXX 1Kir 5:11 (KJV 4:31) ἐσοφίσατο ὑπὲρ πάντας	„Bölcsebb volt minden embereknél”; a Thayer (31) zárójele is ezt adja.
+153	atvaltas	Préd 2:16	biztos	LXX/MT Préd 2:15 ἐσοφισάμην	„Miért valék tehát én is bölcsebb?”; a mai 2:15 a bölcs szemeiről szól.
+154	atvaltas	Zsolt 40:9	biztos	LXX Zsolt 39:9 ἐβουλήθην (héber 40:9)	„Hogy teljesítsem a te akaratodat; ezt kedvelem”; a θέλω szó nem, csak a tartalom van ott.
+155	marad	Zsolt 3:2	biztos	LXX/MT Zsolt 3:2 κύριε	Az imádság az „Uram!” megszólítással kezdődik; ezt példázza a Thayer.
+156	marad	Zsolt 6:2	biztos	LXX/MT Zsolt 6:2 κύριε	Az imádság az „Uram” megszólítással kezdődik; ezt példázza a Thayer.
+157	marad	Zsolt 7:2	biztos	LXX/MT Zsolt 7:2 κύριε ὁ θεός μου	„Én Uram Istenem” megszólítással kezdődik az imádság.
+158	nincs_link		valoszinu	LXX 5Móz 29:18 ἀναμάρτητον (Károli 29:19), a 29:2-ben nincs	„29:2 Macc. 8:4”: a 2 a Makkabeusok könyvszáma; a 29:2 nem szól bűntelenről.
+159	atvaltas	Jer 46:3	biztos	LXX Jer 26:3 προσαγάγετε εἰς πόλεμον	„Induljatok a harczra”: a közeledni, felvonulni jelentés; a mai 26:3 nem illik.
+160	atvaltas	Zsolt 65:10	valoszinu	LXX Zsolt 64:10 (héber 65:10); Symm. szövege nem ellenőrizhető	A föld megöntözése, gabona adása illik a termésérleléshez; a mai 64:10 nem.
+161	atvaltas	2Móz 20:15	biztos	LXX 2Móz 20:14 κλέψεις	„Ne lopj.”; a mai 20:14 a paráználkodás tilalma.
+162	atvaltas	2Móz 37:6	valoszinu	LXX 2Móz 38:5 ἱλαστήριον (Rahlfs 38:7 = Károli 37:8)	„Csinála fedelet is tiszta aranyból”; a zárójeles 37:6 dönt, a mai 38:7 az oltár rúdjairól szól.
+163	marad	2Móz 37:6	biztos	MT 2Móz 37:6 kapporet; LXX 38:5 ἱλαστήριον	„Csinála fedelet is tiszta aranyból”; a LXX 37:6 oszlopokról szól.
+164	atvaltas	Jób 39:3	biztos	LXX/MT Jób 38:41 νεοσσοί	A holló fiai Istenhez kiáltoznak; Károli 38:41 nincs.
+165	atvaltas	Zsolt 109:16	biztos	LXX Zsolt 108:16 κατανενυγμένον τῇ καρδίᾳ	„A megkeseredett szívűt”; a 118 elírás, sem LXX, sem héber 118:16 nem illik.
+166	marad	Péld 29:13	biztos	LXX Péld 29:13 (Rahlfs 36:13) χρεοφειλέτου	„A szegény és az uzsorás ember összetalálkoznak”: hitelező és adós verse.
+167	marad	3Móz 6:23	biztos	MT 3Móz 6:16 (KJV 6:23) kálil; LXX ὁλόκαυτος	„Mindenestől meg kell égettetni”; a héber 6:23 (Károli 6:30) nem hordozza.
+168	atvaltas	Zsolt 51:21	biztos	LXX/héber Zsolt 50:21 = 51:21, kálil, LXX ὁλοκαυτώματα	„Az égő és egész áldozat”: ugyanaz a héber szó, mint 3Móz 6:23-ban.
+169	marad	1Sám 24:5	biztos	LXX/MT 1Sám 24:5 πτερύγιον	„Elmetszé orozva Saul ruhájának szárnyát”; a 24:6 ugyanezt csak ismétli.
+170	atvaltas	2Krón 14:4	biztos	LXX/MT 2Krón 14:3 ποιῆσαι τὸν νόμον	„Cselekedjék az Isten törvényét”; a Thayer (4) zárójele is ezt adja.
+171	atvaltas	2Móz 39:13	biztos	LXX 2Móz 36:20 βηρύλλιον	A mellvért negyedik kősora; a mai 36:20 deszkák méretéről szól.
+172	atvaltas	Jer 49:5	biztos	LXX Jer 30:21 περιοίκου (Rahlfs; régi kiadásban 30:5)	„Minden szomszédod felől”: Ammón elleni prófécia; a mai 30:5 nem illik.
+173	atvaltas	Zsolt 34:13	biztos	LXX Zsolt 33:13 ἡμέρας ἰδεῖν ἀγαθάς	„Szeret napokat, hogy jót láthasson”: az 1Pét 3:10 forrása.
+174	nincs_link		valoszinu	LXX Jer 36:29 = Károli 29:29; ott sincs ἀποστασία vagy szárá	A 29 a 36. (29.) fejezet párhuzamos száma lehet, nem vers; a szándékolt hely Jer 29:32.
+175	atvaltas	Jer 29:32	biztos	LXX Jer 36:32; MT Jer 29:32 szárá	Semája „az Úr ellen való szót szólott”: elpártolás; a mai 36:32 a könyv újraírása.
+176	atvaltas	Jer 51:8	biztos	LXX Jer 28:8 ἔπεσεν Βαβυλών	„Hamar elesett Babilon”; a mai 28:8 a korábbi prófétákról szól.
+177	atvaltas	Jer 33:6	biztos	LXX Jer 40:6 ἴαμα	„Hozok néki kötést és orvosságot”; a mai 40:6 Gedáliásról szól.
+178	marad	Zsolt 23:5	biztos	LXX Zsolt 22:5 ἐλίπανας ἐν ἐλαίῳ	„Elárasztod fejem olajjal”, terített asztal mellett: a lakomai megkenés; a LXX 23:5 nem illik.
+179	marad	Ez 21:21	biztos	MT Ez 21:26 (KJV 21:21); LXX ἐπ᾿ ἀρχῆς τῶν δύο ὁδῶν	„Az útak kezdetén, a két út fejénél”: az útelágazás verse.
+180	atvaltas	1Kir 7:15	biztos	LXX 1Kir 7:3 πήχεις	Oszlopok „tizennyolcz sing” magassága; a Thayer (15) zárójele is ezt adja.
+181	atvaltas	Jer 26:8	biztos	LXX Jer 33:8 ψευδοπροφῆται	A papok és próféták megragadják Jeremiást; a zárójeles 26:8 is ezt adja.
+182	atvaltas	Jer 26:11	biztos	LXX Jer 33:11 ψευδοπροφῆται	A papok és próféták halált kérnek; a zárójeles 26:11 is ezt adja.
+183	atvaltas	Jer 26:16	biztos	LXX Jer 33:16 ψευδοπροφήτας	A fejedelmek a papoknak és prófétáknak felelnek; a zárójeles 26:16 is ezt adja.
+184	atvaltas	Jer 27:9	biztos	LXX Jer 34:9 ψευδοπροφητῶν (Rahlfs; a 34. fejezet egyetlen helye)	„Ne hallgassatok a ti prófétáitokra”; a mai 34:7 ostromról szól, a versszám kiadásonként eltér.
+185	atvaltas	Jer 29:1	biztos	LXX Jer 36:1 ψευδοπροφήτας	Jeremiás levele a papoknak és prófétáknak; a zárójeles 29:1 is ezt adja.
+186	atvaltas	Jer 29:8	biztos	LXX Jer 36:8 ψευδοπροφῆται	„Ne hitessenek el titeket a ti prófétáitok”; a zárójeles 29:8 is ezt adja.
+187	atvaltas	Péld 12:11	biztos	LXX/MT Péld 12:12 ἐπιθυμίαι … κακαί	„Kivánja az istentelen a gonoszok prédáját”: a gonosz kívánság; a mai 12:12 az ajkak vétke.
+188	atvaltas	Péld 12:27	biztos	LXX/MT Péld 12:28 ζωή	„Az igazságnak útjában van élet”; Károli 12:28 nincs.
+189	atvaltas	Zsolt 145:11	biztos	LXX Zsolt 144:11–13 βασιλεία	„Országodnak dicsőségéről szólnak”, folytatása 145:12–13; a 104 elírás, sem ott, sem 105-ben nem illik.
+190	marad	Ézs 3:19	valoszinu	MT Ézs 3:18 tif'eret; LXX 3:18 κόσμους	A Thayer a tif'eret szót nevezi meg: „lábaik zengő ékességét”; a LXX 3:19 κόσμον (Károli 3:20) alatt az nincs.
+191	atvaltas	2Móz 39:36	biztos	LXX 2Móz 39:17 (Rahlfs) τράπεζαν τῆς προθέσεως, ἄρτους	„Az asztalt … és a szent kenyeret”; a mai 39:18 az efód fonatékairól szól.
+192	marad	1Kir 7:48	biztos	MT 1Kir 7:48; LXX 7:34 ἄρτοι τῆς προσφορᾶς	„Arany asztalt, melyen a szent kenyerek állottak”; a LXX 7:48 kövekről szól.
+193	marad	Neh 10:33	biztos	LXX 2Ezsd 20:34 (KJV Neh 10:33) ἄρτους τοῦ προσώπου	„A szent kenyerekre”; a héber 10:33 (Károli 10:32) a siklusadóról szól.
+194	marad	5Móz 23:5	biztos	LXX 5Móz 23:6 (KJV 23:5) Βαλααμ	Isten az átkot áldásra fordította: épp ezt mondja a Thayer; a 23:4 csak a felbérlés.
+195	atvaltas	Préd 10:8	biztos	LXX/MT Préd 10:11 ψιθυρισμῷ	Kígyó harap, „a míg meg nem varázsoltatott”; a mai 10:11 a bolond beszédéről szól.
+196	marad	Zsolt 104:24	biztos	MT Zsolt 104:24 qinján; LXX 103:24 κτήσεως	„Betelt a föld a te gazdagságoddal”: a megnevezett héber szó helye.
+197	atvaltas	Jób 17:7	biztos	LXX/MT Jób 17:8 θαῦμα	„Elálmélkodnak ezen a becsületesek”; a mai 17:8 az igaz kitartásáról szól.
+198	atvaltas	Zsolt 110:1	biztos	LXX Zsolt 109:1 ὑποπόδιον	„Ellenségeidet zsámolyul vetem a te lábaid alá”; a LXX 109:2 egy verssel későbbi, téves szám.
+199	atvaltas	Hós 2:11	biztos	LXX/MT Hós 2:14 (KJV 2:12) μισθώματα	„Ez az én bérem, a mit az én szeretőim adtak”; a mai 2:12 a Baálok napjairól szól.
+200	marad	1Sám 21:1	biztos	MT/LXX 1Sám 21:2 (KJV 21:1) Akhimélek	Dávid Nóbba megy Akhimélek paphoz; a héber 21:1 (Károli 20:43) nem említi őt.
+201	atvaltas	2Móz 39:10	biztos	LXX 2Móz 36:17 σάρδιον	„Szárdiusz, topáz, smaragd”; a zárójeles 39:10 is ezt adja.
+202	atvaltas	Préd 9:12	biztos	LXX/MT Préd 9:10 ὅπου σὺ πορεύῃ ἐκεῖ	„Nincs a Seolban, a hová menendő vagy”; a mai 9:10 a fehér ruháról szól.
+203	atvaltas	Józs 19:47	biztos	LXX (B) Józs 19:48 ἐν στόματι μαχαίρας; MT 19:47	„Veték azt fegyver élére”; a mai 19:48 zárómondatában nincs kard.
+204	atvaltas	1Kir 4:29	biztos	LXX 1Kir 5:9 (KJV 4:29) φρόνησιν … καὶ σοφίαν	„Bölcseséget … és igen nagy értelmet”; a Thayer (29) zárójele is ezt adja.
+205	atvaltas	Jer 33:7	biztos	LXX Jer 40:7 οἰκοδομήσω αὐτούς	„Felépítem őket, mint azelőtt”; a mai 40:7 Gedáliásról szól.
+206	atvaltas	Zsolt 69:5	biztos	LXX Zsolt 68:5 δωρεάν	„A kik ok nélkül gyűlölnek engem”: a Jn 15:25 forrása.
+207	atvaltas	Jer 32:14	biztos	LXX Jer 39:14 ὀστράκινον	A vételi levelet „tedd azokat cserépedénybe”; a mai 39:14 nem illik.
+208	atvaltas	Zsolt 22:2	biztos	LXX/héber Zsolt 21:2 = 22:2 ἐγκατέλιπές με	„Én Istenem, miért hagytál el engemet?”: Jézus kiáltásának forrása.
+209	atvaltas	Zsolt 81:4	biztos	LXX Zsolt 80:4 ἐν νεομηνίᾳ	„Fújjatok kürtöt új holdra”; összetett szó, de az újholdünnep tartalma egyértelmű.
+210	marad	Péld 25:1	biztos	MT Péld 25:1 mislé; LXX 25:1 (Rahlfs 32:1) παιδεῖαι, Alex. eltér	„Még ezek is Salamon példabeszédei”: a megnevezett héber szó helye.
+211	atvaltas	Zsolt 110:4	biztos	LXX Zsolt 109:4 κατὰ τὴν τάξιν	„Pap vagy te örökké Melkhisedek rendje szerint”; a 109:5 egy verssel későbbi, téves szám.
+212	atvaltas	Jer 50:7	biztos	LXX Jer 27:7 κατανάλισκον	„A ki csak reájok talált, emésztette őket”; a szó itt összetétel, a tartalom illik.
+213	atvaltas	Hós 2:7	biztos	LXX/MT Hós 2:10 (KJV 2:8) τῇ Βααλ	„A mit ők a Baálra költöttek”: a nőnemű Baál helye; a mai 2:8 nem említi.
+214	atvaltas	Jer 46:19	biztos	LXX Jer 26:19 θύγατερ Αἰγύπτου	„Égyiptom leányának lakosa”: a leány mint nép; a mai 26:19 Ezékiásról szól.
+215	atvaltas	Zsolt 73:6	biztos	LXX Zsolt 72:6 περιεβάλοντο (Symm. más ige)	„Ruha gyanánt erőszak borítja őket”: öltözés; a mai 72:6 esőről szól.
+216	atvaltas	Jóel 3:19	biztos	LXX Jóel 4:19 αἷμα δίκαιον (KJV 3:19)	„Ártatlan vért ontottak”; a mellette álló 3:19-cel azonos, Károli 3:24 nincs.
+217	atvaltas	Hós 2:4	biztos	LXX/MT Hós 2:7 (KJV 2:5) τὰ ὀθόνιά μου	„Gyapjúmat és lenemet” adják a szeretők; a mai 2:5 a tövises útról szól.
+218	atvaltas	Péld 12:14	biztos	LXX/MT Péld 12:15 ὀρθαί, héber jásár	„A bolondnak úta helyes az ő szeme előtt”; a mai 12:15 a haragról szól.
+219	atvaltas	Zsolt 69:24	biztos	LXX Zsolt 68:24 τὸν νῶτον	„Az ő derekukat tedd mindenkorra roskataggá”: a Róm 11:10 forrása.
+220	marad	Jer 33:11	biztos	MT Jer 33:11 tób; LXX 40:11 χρηστὸς κύριος	„Mert jó az Úr”: a jóságos jelentés; a LXX 33:11 (Károli 26:11) nem illik.
+221	marad	Zsolt 34:9	biztos	MT Zsolt 34:9 tób; LXX 33:9	„Lássátok meg, hogy jó az Úr!”: a jóságos jelentés; a LXX 34:9 nem illik.
+222	atvaltas	Jer 35:5	biztos	LXX Jer 42:5 κεράμιον οἴνου	„Borral telt kancsókat” tesz a rékábiták elé; a mai 42:5 eskü.
+223	marad	Dán 4:16	biztos	Theod. Dán 4:19 (arám 4:16) ἀπηνεώθη	„Dániel … közel egy óráig rémüldözék”: a megnémulás verse.
+224	atvaltas	Ézs 9:15	biztos	LXX/MT Ézs 9:14 τὰ πρόσωπα θαυμάζοντας	„A vén és a főember”: a tekintélyes arc héber kifejezése; a mai 9:14 fő és fark.
+225	atvaltas	Zsolt 136:3	biztos	LXX Zsolt 135:3 τῷ κυρίῳ τῶν κυρίων	„Magasztaljátok az uraknak Urát”; a mai 135:3-ban ez a cím nincs.
+226	atvaltas	Jer 37:4	biztos	LXX Jer 44:4 διὰ μέσου τῆς πόλεως	Jeremiás „be- és kimegy vala a nép között”; a mai 44:4 nem illik.
+227	atvaltas	Jer 37:4	valoszinu	LXX Jer 44:4 διὰ μέσου = Jer 37:4; Zsolt 37:4 és 38:4 nem hordozza	A zárójel a Jer 44:4 angol száma, a könyvnév téves; a zsoltárversek nem illenek.
+228	atvaltas	Jer 32:9	biztos	LXX Jer 39:9 ἔστησα … σίκλους	„Kifizettem néki a pénzt, tizenhét ezüst siklust”: kimérni, fizetni; folytatása 32:10.

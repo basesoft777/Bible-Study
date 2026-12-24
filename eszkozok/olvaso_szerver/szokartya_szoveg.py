@@ -14,7 +14,7 @@ jelöléseit oldjuk fel olvasói alakra, mindig ugyanazzal a szabállyal (a list
   nyomtatott alakja), a nyers „^” nem marad.
 
 A feliratok (a „párhuzamos hely”, „ellentétben” stb.) a fordítótáblából jönnek (DT897, `feliratok.py`).
-Csak standard könyvtár és a közös `bdb_rovidites`; SQL nincs benne.
+Csak standard könyvtár; SQL nincs benne.
 """
 import re
 import sys
@@ -44,7 +44,9 @@ def _betuszam(t):
 _R0 = re.compile('(%s)([%s][%s]*)%s(\\s+)%s(?=[%s])' % ('[%s][%s%s]*?' % (BETU, BETU, JEL), BETU, JEL.replace(RAFE, ''), RAFE,
                                                          GERES, BETU))
 # R1: magában álló rövid (1–2 betűs) szó, utána szóköz (vessző) és a következő szó elején a geres: a geres a rövid szóé
-_R1 = re.compile('(?<![%s%s%s])((?:[%s][%s]*){1,2})(\\s*,?\\s+)%s(?=[%s])' % (BETU, JEL, GERES, BETU, JEL, GERES, BETU))
+# Kivétel: a magában álló „׳י” maga a rövidítés (יהוה): ott a geres nem a megelőző szóé, az R2 teszi a jód után (H5127)
+_R1 = re.compile('(?<![%s%s%s])((?:[%s][%s]*){1,2})(\\s*,?\\s+)%s(?!י[%s]*(?![%s%s]))(?=[%s])'
+                 % (BETU, JEL, GERES, BETU, JEL, GERES, JEL, BETU, JEL, BETU))
 # R2: a szó elején álló geres egy legfeljebb háromjegyű szón: a szó végére („׳הַבּ” → „הַבּ׳”)
 _R2 = re.compile('(?<![%s%s%s])%s((?:[%s][%s]*){1,3})(?![%s%s%s])' % (BETU, JEL, GERES, GERES, BETU, JEL, BETU, JEL, GERES))
 # R3: hosszú szó elején álló geres egy héber futamban, amelyben magában álló egybetűs szó van geres nélkül: a geres azé
@@ -199,11 +201,9 @@ def _elso_tagmondat(s, hatar, heber_ki):
     return t + '…' if vagott and t else t
 
 
-def olvasoi(s, magyar=True, elotte=None):
-    """A szakaszszöveg olvasói alakja (a linkelés és az escape előtt): rövidítőjel, párhuzam, ellentét, tanú-jel, takarítás.
-    `elotte`: a Biblia által igazolt héber javítás (`bdb_rovidites.heber_sorrend_javit` a Strongra kötve), amely a forrás alakját
-    keresi, ezért a rövidítőjel áthelyezése ELŐTT kell lefutnia (különben a „׳א אברהם אדני” forrásalak nem ismerhető fel)."""
-    s = elotte(s or '') if elotte else (s or '')
+def olvasoi(s, magyar=True):
+    """A szakaszszöveg olvasói alakja (a linkelés és az escape előtt): rövidítőjel, párhuzam, ellentét, tanú-jel, takarítás."""
+    s = s or ''
     s = re.sub(r'^\s*_\d+\s*', '', s)    # a pont elején álló BDB-gyakoriság („_140”): a törzs fejében már áll
     s = geresh_javit(s)
     s = nemi_tanu(s)
