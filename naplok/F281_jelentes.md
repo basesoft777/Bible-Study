@@ -2,18 +2,18 @@
 
 **A szerkesztő szava:** „világos hogy abból amink van a modellel szeretném megterveztetni a felületet” / „igen csakhogy én inkább kisérletezek magam sem tudom mivel adat blokkal gazdagodnak az oldal” / „és az adat terve lekeérdezései és a biblia appook mockupjai?” / „írd meg a kísérleti felület briefjét” — a mért eredmény: a kísérleti felület elkészült, 233 elem (136 adatblokk, 29 lekérdezés, 68 forma) kapcsolható rajta valós adattal, a választás exportálható és visszatölthető; hogy mely blokk gazdagítja az oldalt, azt a szerkesztő próbája dönti el, ez még hátravan.
 
-**Mért lelet:** a 30 szavas mintaolvasásban csak 18 szó magyar jelentése jó; 6 félrevezető, 5 pontatlan, 1 nem eldönthető. A gépi kapu 0 bukással fut.
+**Mért lelet:** a 30 szavas mintaolvasásban csak 18 szó magyar jelentése jó; 6 félrevezető, 5 pontatlan, 1 nem eldönthető. A független ellenőr 13 eltérést, a saját code-review 11 hibát talált; mind javítva, és az újrafuttatott kivonaton, illetve a böngészőben igazolva. A gépi kapu 0 bukással fut.
 
-*Gazda: `claude-opus-5-6` (két session); a felületet `claude-sonnet-5-6` alágens építette. Az adat commitja: `d93d7d62f`; a BDB- és Thayer-táblák a kiadási szál javításai előtti állapotban vannak.*
+*Gazda: `claude-opus-5-6` (három menet); a felületet `claude-sonnet-5-6` alágens építette. Az adat commitja: `d93d7d62f`; a BDB- és Thayer-táblák a kiadási szál javításai előtti állapotban vannak.*
 
 ## A kapu
 
 Proveniencia: scope=Jón 1 | forras=`naplok/f268_kiserlet/adat.json`, `adat_nagy.json.gz`, `kiserlet.html`; elvárt érték: `konkordancia/Macula_heber_Jonas.tsv`, `adat/glosszak_heber_hu.tsv`, `konkordancia/Karoli_1908.tsv`; `eszkozok/olvaso_kiserlet/kapu.py` | ts=2026-12-24
 
 - 16 vers, 409 héber elem, 254 írott szó; a 139 többelemű szóból 139 jelenik meg részeire bontva, az egész szóval fölötte.
-- 5594 kitöltött blokk, 2061 „nincs adat”.
-- 74 helyen angol töredék maradt a magyar szótári szövegben (BDB, Thayer); ezek jelölve vannak, a többi magyar mezőben jelöletlen angolt a kapu nem talált.
-- A kapu tesztje (`eszkozok/teszt_olvaso_kiserlet.py`) 4 teszt, 20 ismerten rossz esettel; a push előtti listában és a CI-ben is benne van.
+- 6302 kitöltött blokk, 2671 „nincs adat”.
+- 368 helyen angol töredék maradt a magyar szótári szövegben (BDB, Thayer és két, a forrást idéző kártya); ezek jelölve vannak. Az első változat 74-es száma alábecsült volt: a felismerő az egész bekezdést magyarnak vette, ha egy magyar szó állt benne. A többi magyar mezőben jelöletlen angolt a kapu nem talált; az ellenőr szigorúbb keresése a javított adaton csak egy magyar szövegre („erre is, arra is”) jelez.
+- A kapu tesztje (`eszkozok/teszt_olvaso_kiserlet.py`) 5 teszt, 26 ismerten rossz adat- és felületesettel (19 adat, 6 felület, 1 beágyazás) és a felület kódjának névütközés-vizsgálatával; a push előtti listában és a CI-ben is benne van.
 
 ## Mintaolvasás
 
@@ -32,15 +32,20 @@ Mind a 11 „ismert hiba” címkét kapott (`eszkozok/olvaso_kiserlet/mintaolva
 
 ## Böngészős nézés
 
-1440 és 375 képpont szélességen, világos és sötét témában. Képek: `naplok/f268_kiserlet/kep_asztal.jpg`, `kep_telefon.jpg`.
+A javítások utáni felületen újramérve, 1440 és 375 képpont szélességen. Képek: `naplok/f268_kiserlet/kep_asztal.jpg`, `kep_telefon.jpg`.
+
+Proveniencia: scope=Jón 1, a teljes felület | forras=`naplok/f268_kiserlet/kiserlet.html` a beépített böngészőben, helyi kiszolgálóról; a várt számok a beágyazott adatból | ts=2026-12-24
 
 - Mind a 68 forma egyenként ki-be kapcsolva: 67 látható változást vagy magyarázó üzenetet ad; az FM6 (motívum-javaslat) kikapcsolása nem látszik, mert a fejezetben nincs motívum.
-- Mind a 163 blokk és lekérdezés bekapcsolva mind a hat megjelenítési formában: JavaScript-hiba 0, egy váltás legfeljebb 1,3 mp. Az export visszatöltése után az állapot azonos.
-- Párkiemelés mindkét irányban, a többszavas „Egymásnak” ↔ אִישׁ אֶל רֵעֵהוּ megfelelésen (Jón 1:7) is.
+- Mind a 163 blokk és lekérdezés bekapcsolva mind a hat megjelenítési formában: JavaScript-hiba 0, egy váltás legfeljebb 1 mp, mindkét szélességen. Az export visszatöltése után az állapot azonos.
+- Párkiemelés mindkét irányban, a többszavas „Egymásnak” ↔ אִישׁ אֶל רֵעֵהוּ megfelelésen (Jón 1:7) is; billentyűzettel az Enter rögzíti, a második Enter oldja.
 - Az öt összevonás a validációs ív sablonjának kódjával összevetve; a két felület képe egymás mellett nem készült.
-- Telefonon vízszintes görgetés nincs. A mért szövegkontraszt legalább 5:1; névtelen vezérlő 0. A `design:*` bírálati eszközök ebben a sessionben nem voltak elérhetők, a nézés azok nélkül ment.
+- Vízszintes görgetés egyik szélességen sincs. Névtelen vezérlő 0. A legkisebb szövegkontraszt világosban 5,05:1, sötétben 4,82:1 (alapállás, egy kijelölt szóval, asztali szélességen; sötét téma telefonon nem mérve). A `design:*` bírálati eszközök nem voltak elérhetők.
+- Kiszolgáló nélkül, `file://` címről, fej nélküli Edge-ben megnyitva a vezérlősáv és a blokkok betöltődnek; külső kérés nincs.
 
-A nézés közben javítva: az oldalsávok görgetéskor eltűntek; minden vers egyszerre nyílt ki (31 ezer képpontos oldal); a szókártyán a hosszú szótári hivatkozáslista állt elöl; telefonon a két fő gomb elgörgött; a kártyák billentyűzettel nem voltak elérhetők.
+A javítások utáni első megnyitás két hibát adott, amelyet a kapu nem látott, mindkettő javítva: a „nincs adat” feliratot adó függvényt egy azonos nevű helyi változó elfedte, ezért a vezérlősáv be sem töltődött (a teszt azóta méri); az azonosítók és a sötét kiemelés kontrasztja 3,4–3,8:1 volt, a korábbi „legalább 5:1” állítás tehát nem állt meg.
+
+Az első nézés közben javítva: az oldalsávok görgetéskor eltűntek; minden vers egyszerre nyílt ki (31 ezer képpontos oldal); a szókártyán a hosszú szótári hivatkozáslista állt elöl; telefonon a két fő gomb elgörgött.
 
 Csak „nincs adat” vagy indoksor: FM6, FM43–FM47 (nincs motívum a fejezetben), FM10b (nincs leírása), FM12, F13, F20 (szerver vagy fiók kellene).
 
@@ -50,6 +55,23 @@ Csak „nincs adat” vagy indoksor: FM6, FM43–FM47 (nincs motívum a fejezetb
 - **BDB magyar fordítása:** fordítatlan angol részletek, pl. H9003, H0559, H3201, H1961; a kapitányra vár.
 - **A mai olvasó szópárosítása** (`_heber_csempek`): Jónásban 9 versben rossz pár; a mérését a kapitány indítja. A kivonatot nem érinti: az „Ebben a versben” kártya 314 esetből 314-ben a versbeli szó adatát adja, ezt a kapu is méri.
 - A kapu mércéje csak a formát nézi; a fenti félrevezető jelentéseket nem veszi észre.
+- A görög szavak gyakorisága csak az Újszövetségből számol, és ezt a felület nem írja ki (az ellenőr megjegyzése, nem eltérés); a kapitányra vár.
+
+## Code-review
+
+`/code-review high` a `479c336ca..b7cdc954e` tartomány kódján: 11 lelet, mind javítva (`83630c0eb`), és a böngészőben az új adaton kipróbálva.
+
+1. A három szótári kártya minden szónál „ismert hiba” címkét kapott: javítva; H3124-nél nincs címke, H7307-nél csak a hibás szócikken.
+2. Az Enter a párkiemelést rögtön feloldotta (kettős kezelő): javítva; valódi billentyűvel rögzít, majd old.
+3. Más szoftverek neve a formák listájában: javítva, a kapu is méri.
+4. A kereszthivatkozások száma kisebb volt a valósnál: javítva; mind a 16 versnél egyezik az adattal.
+5. A témák száma eggyel több volt: javítva; mind a 16 versnél egyezik.
+6. A konkordancia szűrője szóváltáskor megmaradt: javítva; H6440 2 / 60 sor után H3220 60 / 60.
+7. A gyorsugró nem fogadta a számmal kezdődő könyveket: javítva („1Ján 1:1”).
+8. A teljes szólap a kikapcsolt blokkokat is mutatta: javítva; kikapcsolt blokk 0.
+9. A teljes szólap hivatkozása a réteg mögött váltott: javítva; a réteg bezárul, a szó vált.
+10. A rövid jelentés hibája a szó minden kártyájára címkét tett: javítva; csak a jelentést mutató négy kártyán áll.
+11. A szó-lap link Enterre nem nyílt: javítva; a kattintás megtörténik, a kijelölés nem változik.
 
 ## Független ellenőrzés — 1. ellenőrzés
 
@@ -109,3 +131,25 @@ Az `e1`–`e7` jelű lekérdezések a scratchpadban futó, csak olvasó Python-s
 - A Vitatott csoportban a modellek indoka egy lenyíló mögött áll; a sorban csak a mi besorolásunk látszik, rövidítve („igen (1)”).
 - A görög szavak gyakorisága csak az Újszövetségből számol (pl. G2830: 2); a felületen ezt semmi nem írja ki.
 - A `meta.adat_commit` a munkafa commitja, nem az adatbázisé; a kettő egyezését a kivonat nem ellenőrzi. Most eltérésre nem találtam jelet.
+
+### Válasz az 1. ellenőrzéshez
+
+Proveniencia: scope=az ellenőr 13 tétele | forras=az újrafuttatott `adat.json`, `adat_nagy.json.gz`, `kiserlet.html`, saját lekérdezéssel, illetve böngészőben | ts=2026-12-24
+
+| Tétel | Állapot | A mért eredmény a javított kimeneten |
+|---|---|---|
+| 1. jelöletlen angol | javítva | az ellenőr felismerője szerint a BDB-ben 274 helyből 0 valódi (2 jelzés magyar szövegre), a Thayerben 0; a kalauz és a `strongok` angolja bukik |
+| 2. jelentéspont | javítva | Jón 1:4 H1961: a II. rész „támadni, megjelenni” pontja, amely idézi a verset; a többi BDB-pont is idézi a versét |
+| 3. `szoveg.par` | javítva | nyelvtani elemre mutató szó tartalmas pár mellett: 34-ből 0 |
+| 4. `biblia.tahot` | javítva | 16 versből 16 azonos az egybeírt folyószöveggel |
+| 5. H6440 | javítva | 1:2 „előtt, színe előtt”, 1:3 (kétszer) és 1:10 „elől, színe elől” |
+| 6. P3 | javítva | 108 hosszabb válasz, mind a 108-on ott a levágás felirata |
+| 7. P19 | javítva | elöljáró vagy névelő „más szóként”: 155 válaszból 0; más nyelvű szó 0 |
+| 8. kapu | javítva | üres szóadat → SZOADAT, hiányzó vers → VERS, összeomlás nélkül, a valódi adaton; a sorrendet a teszt méri |
+| 9. Enter | javítva | valódi billentyűvel rögzít, majd old |
+| 10. „nincs adat” | javítva | interlineáris sorban 410 kivonatból 151 „nincs adat”, üres 0; LXX nélküli elem 75, felirat 75; a fejezetre szóló hamis felirat a három próbált szónál 0 |
+| 11. görög szavak | javítva | mind a 8 szó-lekérdezés lefutott mind a 122 görög szóra; a gyökcsalád (P6) mindnél „nincs adat”, mert görög tábla nincs |
+| 12. „Code-review” szakasz | javítva | fent |
+| 13. ismert hiba címkéje | javítva | a kalauz ritka szavainál, a panel fejlécében, az előzményekben és az Elemzésben is áll |
+
+Újraellenőrzés: friss ellenőr végzi, még hátravan.

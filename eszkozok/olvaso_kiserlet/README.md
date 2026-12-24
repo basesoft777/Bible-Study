@@ -52,7 +52,7 @@ konyvek[]   kk, nev, fejezetek, mufaj
 ismert_hibak[]  strong | kartya, ig, leiras, forras
 ```
 
-`null` = lefutott, nincs találat: a felület „nincs adat ehhez a fejezethez”-t ír. Hiányzó kulcs = hiba, a kapu elbuktatja.
+`null` = lefutott, nincs találat: a felület a szóra, a versre vagy, ha a blokk sehol nem ad adatot, a fejezetre szóló „nincs adat” feliratot ír. Hiányzó kulcs = hiba, a kapu elbuktatja.
 
 ## Szabályok
 
