@@ -57,3 +57,14 @@ A négy kísérőtábla szkriptje nála készül (`claude/f241-szotar-kiserotabl
 1. `nyitott.tsv`: három új oszlop a `valtozas.py`-ból: `tabla`, `nyelv`, `cella_hash`. Amelyik cellát a gép nem találja, ott `-`; kézzel ne keresd.
 2. A KI23.7 jellistája beolvasztó-alakban: `ok` = a csoportkód (G0–G3, I1, J1), az `indok` megnevezi a döntést (DT-F241kibdcc, KI23_7 4. pont), az `elofordulas` `k/n` alakú. (Nézd meg, hogy az alaki kapu ezt az `ok`-ot elfogadja-e.)
 3. A KÉSZ-ben a végleges listák fájlja és commitja: a közös beírásba pontosan ez a változat kerül.
+
+## A rövidítőjelek: a kapitány kérése a KI23.18 ellenőrzése után (local_ca2628c4, 2026-12-24)
+A kódág (#1513) 1fe0d343b fejét a független ellenőr 9 eltéréssel visszaadta. **A beadható jellistát és az `alaki_mintak.tsv` foltját csak a kapitány jelzése után, a JAVÍTOTT fejre építsd.** A KI23.5 listáját nem érinti, de a kapufolt (`spec/spec_tilto.md` 3.) ugyanerre az ágra készül: a javított fejen újra illesztendő és tesztelendő.
+1. G0: soronkénti vak ítélet az új `eszkozok/beolvaszto/alaki_iteletek.tsv`-ben (tabla, kulcs, mezo, elofordulas, regi, uj, itelet, naplo); a csoportminta nem elég.
+2. A Jahve-tanús sorok önálló csoportja `JAHVE`, nyelvenként saját mintával; a G1–G3 korábbi mintája rájuk nem érvényes.
+3. A tanúmezőben `DT-F131z` helyett DT445.
+4. Az X11 hely (két elcsúszott jel) akkor sem írható, ha a szomszédos jel javítása után már nem X11: 106 angol, 127 magyar.
+5. Címszó-tanú csak a lemma vagy a szócikk fő címsora; a `bekezdes` és `alcimszo` fej-sor nem. 19 angol és 20 magyar hely emiatt nyitott.
+6. A mintanapló minden aránya mellett a csoport és a nyelv; egy bukó mintasor a csoportot megállítja.
+
+**A 6–7. vak lap kész** (193 új tétel + 20 kontroll, `bdb_jel/vak/kulcs_jel4.tsv`, `valasz_j6.tsv`, `valasz_j7.tsv`): Jahve-csoport G1J 34/34 angol, 41/41 magyar, G2J 45/45 és 43/43; G1 16/17 és 11/11; G3 1/1 és 1/1; kontroll 20/20. Az egy eltérés H5265 (׳נ, X11-minta), nyitva. A szűkítések (4., 5.) után újra kell számolni, csoportonként és nyelvenként megvan-e az 50.
