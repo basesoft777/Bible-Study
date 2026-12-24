@@ -49,6 +49,15 @@ Egy Opus-kör, 8 lelet, mind javítva (`8dbeccdc3`). Második kör nem volt; a j
 | 7. tiltólista más alakban | a tíz helyen bármilyen átírás bukik | `zc7` |
 | 8. elavult jegyzékfejléc | javítva | – |
 
+## 6. Az új alapon mérve (B0, 2026-12-24)
+`scope=241 KI23.4 beolvasztó, eldobható klónban (alap: d9f8a2ab5, benne a #1508 feje, 3c4e54d13) | forras=irhato_csereterv.tsv (origin/claude/f241-ki23-4-thayer-elokeszites, a 4b9bc5cd2 óta változatlan), eszkozok/beolvaszto/beolvaszt.py d9f8a2ab5 | ts=2026-12-24`
+
+- Rebase helyett sima merge, mert az ág már fel volt töltve. Ütközés egy fájlban, két helyen; mindkét oldal megmaradt. A `KEZI_FAJTAK` név a kódban és a táblákban nincs meg, csak két naplófájl szövegében említik.
+- Csereterv: 3341 csere, ebből 1031 átemelt és 1895 alaki, 288 származtatott, 2460 változott cella, 0 elutasított; az utómérés `RENDBEN`.
+- A BDB- és a Thayer-napló együtt mérve: 54952 csere, 0 bukott, `RENDBEN`. Archívum nélkül (`--archivum-nelkul`, üres archívummappával) `RENDBEN (a kimaradt rész nélkül)`; ott 3061 egyedi Sefaria-idézet szövege nincs ellenőrizve.
+- Tesztek: a beolvasztó 113 tesztje és a `teszt_minoseg.py` zöld.
+- A klón lenyomata próbaérték: a valódi beíráskor újra kell számolni.
+
 ## Független ellenőrzés — 1. ellenőrzés
 
 ELTÉRÉS: 8 tétel
@@ -155,5 +164,5 @@ Reprodukáló szkriptek: `C:/Users/bases/AppData/Local/Temp/claude/s/79625700483
 
 ## Zárás
 - Kész: az eszköz, a tiltólista, a tesztek és a leírás; helyi commit, feltöltés nincs.
-- Nyitott: a rebase a KI23.9 új kapujára (`konyvcsere`), utána a BDB-lánc teljes tesztsora újra; próbafésülés a gyűjtőággal; PR a `claude/f241-egyadat-gyujto` ágra. Mindhárom a kapitány jelére.
+- Az új alapon mérve: 6. pont (2026-12-24); a PR a `claude/f241-egyadat-gyujto` ágra megy.
 - Nem futott: teljes kapu, CI, `/code-review`.
