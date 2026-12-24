@@ -1,4 +1,4 @@
-# proveniencia: scope=adat/bdb_szakaszok.tsv, a kitöltött belso_fejek mezők | forras=belso_fejek.py + adat/bdb_szakaszok.tsv@fbc0fc4fdab9 | ts=2026-12-24
+# proveniencia: scope=adat/bdb_szakaszok.tsv, a kitöltött belso_fejek mezők | forras=belso_fejek.py + adat/bdb_szakaszok.tsv@14ccba6526d4 | ts=2026-12-24
 kulcs	fejek	belso_fejek	a_jelere_mutat	a_jel_egyszer_all	jel_valtozas	eltolodas	cella_hash	belso_fejek_hash
 strong=H0530|sorszam=3	2	102|2.|-/2/-;176|3.|-/3/-	igen	igen	0	0	5d5dbab88701e197671e46841817af7210f0772c	6798ed55bf279f4bcbe28dbb67e4377b6fd110c6
 strong=H0530|sorszam=4	1	529|b.|-/3/b	igen	igen	1	0	41f1d432a83114a35e2d2d81b3a8b5002aebdc9c	0a943991042793cb04234ff45978ef2f7d46980f

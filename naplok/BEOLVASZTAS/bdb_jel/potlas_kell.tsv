@@ -1,0 +1,12 @@
+# proveniencia: scope=G0–G3 és JAHVE | forras=vak_meres.py | ts=2026-12-24
+csoport	nyelv	jelolt	itelt	helyes	potlando
+G0	angol	19	19	19	0
+G0	magyar	21	21	21	0
+G1	angol	4857	50	49	0
+G1	magyar	5409	50	50	0
+G2	angol	307	53	53	0
+G2	magyar	414	51	51	0
+G3	angol	1039	50	50	0
+G3	magyar	1153	50	50	0
+JAHVE	angol	1972	108	108	0
+JAHVE	magyar	2241	112	112	0

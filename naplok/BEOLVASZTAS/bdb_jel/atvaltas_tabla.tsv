@@ -1,4 +1,4 @@
-# proveniencia: scope=a teljes BDB, 8090 szócikk | forras=osszevet.py + adat/bdb_vers_jelentes.tsv@35b8432db014, adat/bdb_szakaszok.tsv@fbc0fc4fdab9, adat/bdb_szakasz_hu.tsv@0e6404d356e2, adat/forditasok.tsv@de2c90d4cc49, konkordancia/Karoli_versmegfeleltetes.tsv@f6f93dbc8232 | ts=2026-12-24
+# proveniencia: scope=a teljes BDB, 8090 szócikk | forras=osszevet.py + adat/bdb_vers_jelentes.tsv@44c02de096bf, adat/bdb_szakaszok.tsv@14ccba6526d4, adat/bdb_szakasz_hu.tsv@d1e5b1888e49, adat/forditasok.tsv@44dc0f16174e, konkordancia/Karoli_versmegfeleltetes.tsv@f6f93dbc8232 | ts=2026-12-24
 csoport	strong	sorszam	poz	nyers	mt_vers	karoli_regi	karoli_uj	feloldas_regi	feloldas_uj	okkod_regi	okkod_uj	tahot_a_regi_versben	tahot_az_uj_versben	motivum_helye	sor_hash
 A: a verstábla eltérő számot ad	H0006	100	2162	Eccl 5:13	Préd 5:13	—	Préd 5:14	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	152182062b76ea8bb4377fb6664a76d63cd41158
 A: a verstábla eltérő számot ad	H0157	34	1073	Eccl 5:9	Préd 5:9	—	Préd 5:10	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	66196f2fd975647b4948c8497eacd7206bf99e11

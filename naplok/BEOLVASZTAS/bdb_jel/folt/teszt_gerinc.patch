@@ -1,0 +1,22 @@
+diff --git a/eszkozok/teszt_szotari_gerinc.py b/eszkozok/teszt_szotari_gerinc.py
+index 09a9f4076..71598f1a2 100644
+--- a/eszkozok/teszt_szotari_gerinc.py
++++ b/eszkozok/teszt_szotari_gerinc.py
+@@ -1014,12 +1014,14 @@ class KetreteguBdbKartya(unittest.TestCase):
+                          ['a BDB nyomtatott igehelye hibás'])
+ 
+     def test_bizonytalan_okkod_valodi_adat(self):
+-        # a táblában a H1802 2Móz 2:6 sora `forras_hiba` okkódú (Qal): a 4.2-ben gyenge szinten áll
++        # a táblában a H3051 Ezsd 7:6 sora `forras_hiba` okkódú (Pe'il): a 4.2-ben gyenge szinten áll. (F241-KI23.7: a korábbi
++        # példa, a H1802 2Móz 2:6, a KI23.5-ben 2:16-ra javult. A H3051 forrása ma is Ezsd-t ír Dániel helyett; a javítása a
++        # `belso_fejek` bővítésére vár, utána ide másik hibás hely kell.)
+         a = LG.gerinc_adat()
+-        szov = '\n\n'.join(LG.gerinc_blokk(a, 'BDB', 'H1802', [elo('2Móz 2:6', '', strong='H1802', entry='')],
++        szov = '\n\n'.join(LG.gerinc_blokk(a, 'BDB', 'H3051', [elo('Ezsd 7:6', '', strong='H3051', entry='')],
+                                              {'bdb_kartya': True, 'fl': {}})[0])
+         sor = next(s for s in szov.split('\n\n') if s.startswith('**A motívum helyein:**'))
+-        self.assertRegex(sor, r'2Móz 2:6 → Qal[^·]*\*\(vonatkozhat; a hivatkozás bizonytalan: a BDB nyomtatott igehelye hibás\)\*')
++        self.assertRegex(sor, r"Ezsd 7:6 → [^·]*Pe'il \*\(vonatkozhat; a hivatkozás bizonytalan: a BDB nyomtatott igehelye hibás\)\*")
+ 
+     def test_h7843_valodi_adat(self):
+         # ELLENOR_F104 1.: a H7843 Hiph'il magyar bontása az „1 singular”-t pontnak vette (a szövegben 1 hely maradt); a

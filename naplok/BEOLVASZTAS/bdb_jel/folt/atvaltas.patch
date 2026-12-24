@@ -70,7 +70,7 @@ index e58d77ddc..86f08201e 100644
      """A BDB példahelyei versenként ({(Strong, Károli-vers): [sorok]}, a kiszűrt és a Károli-vers nélküli sorok
      nélkül); a `torzsek` a versenkénti törzsek a kiszűrt sorokkal együtt (a régi `bdb_vers_torzs` mércéje); a
 diff --git a/eszkozok/lapgen/bemenet/kartya.py b/eszkozok/lapgen/bemenet/kartya.py
-index deec925d8..484d8362a 100644
+index deec925d8..f7fc1f250 100644
 --- a/eszkozok/lapgen/bemenet/kartya.py
 +++ b/eszkozok/lapgen/bemenet/kartya.py
 @@ -57,9 +57,34 @@ def hivatkozasok(szoveg):
@@ -111,7 +111,19 @@ index deec925d8..484d8362a 100644
  
  
  def szotari_hivatkozasok(szoveg):
-@@ -497,8 +522,17 @@ def karoli_szamozas(bek, terkep, karoli, b, strong):
+@@ -79,7 +104,10 @@ def szotari_hivatkozasok(szoveg):
+                 continue
+             vers = m.group('v3')
+         elozo_veg = m.end()
+-        ki.append((m, konyv, fej, vers))
++        # F241-KI23.7: a szótár szövegében a „Sir” a Sirák fia (Ecclus.), nem a Siralmak (azt a forrás „Lam”, a fordítás „JSir”
++        # alakban írja): a száma és a folytatása nem vizsgált hivatkozás (sem átváltás, sem „nincs ilyen vers” jel)
++        if konyv != 'Sir':
++            ki.append((m, konyv, fej, vers))
+     return ki
+ 
+ 
+@@ -497,8 +525,17 @@ def karoli_szamozas(bek, terkep, karoli, b, strong):
      if not terkep and not versek:
          return
      muveletek = []
@@ -130,7 +142,7 @@ index deec925d8..484d8362a 100644
          if not cel:
              if versek and konyv in konyvek and '%s %s:%s' % (konyv, fej, vers) not in versek:
                  muveletek.append((m.end(), m.end(), None, None, None))
-@@ -507,12 +541,13 @@ def karoli_szamozas(bek, terkep, karoli, b, strong):
+@@ -507,12 +544,13 @@ def karoli_szamozas(bek, terkep, karoli, b, strong):
          if m.group('k'):
              uj = '%s %s:%s' % (konyv, cel[0], cel[1])
              adat = (konyv, _egesz(cel[0]), _egesz(cel[1]))
@@ -174,8 +186,31 @@ index 4f147c7fc..36cba2d91 100644
  
  def b34_versmegfeleltetes(b):
      """B34 — a Károli-vers és a masszoréta vers megfeleltetése."""
+diff --git a/eszkozok/lapgen/tesztek/teszt_kartya.py b/eszkozok/lapgen/tesztek/teszt_kartya.py
+index 062d72c15..46ce58623 100644
+--- a/eszkozok/lapgen/tesztek/teszt_kartya.py
++++ b/eszkozok/lapgen/tesztek/teszt_kartya.py
+@@ -647,6 +647,18 @@ class AtvettTetelek(unittest.TestCase):
+         self.assertEqual(szoveg.count(jel), 1)
+ 
+ 
++class SirNemSiralmak(unittest.TestCase):
++    """F241-KI23.7: a szótár szövegének „Sir”-je a Sirák fia; a Siralmak „Lam” / „JSir”."""
++
++    def test_sirak_hivatkozas_es_folytatasa_nem_siralmak(self):
++        import lexikon_general
++        from lapgen.bemenet import kartya
++        szoveg = 'Ecclus. שחיתה Sir 30:11: romlottan; (így Sir 42:3; 43:2, 5).'
++        for f in (kartya.szotari_hivatkozasok, lexikon_general.szotari_hivatkozasok):
++            self.assertEqual([x[1:] for x in f(szoveg)], [])
++            self.assertEqual([x[1] for x in f('Zak 9:9; JSir 2:13; Sirach Sir 3:18')], ['Zak', 'JSir'])
++
++
+ class Thayer(unittest.TestCase):
+     """GK-N178 és HN-12 (S9c): a Thayer-kártya szakaszai a javított forrásból; nyers angol Thayer nem kerül a lapra."""
+ 
 diff --git a/eszkozok/lexikon_general.py b/eszkozok/lexikon_general.py
-index 427b4bc92..27c7f08dd 100644
+index 427b4bc92..965752d12 100644
 --- a/eszkozok/lexikon_general.py
 +++ b/eszkozok/lexikon_general.py
 @@ -4414,7 +4414,7 @@ def gerinc_blokk(adat, szotar, strong, motivum_sorai, ctx=None):
@@ -263,7 +298,19 @@ index 427b4bc92..27c7f08dd 100644
      return ki
  
  
-@@ -4555,8 +4601,16 @@ def karoli_szamozas(szoveg, terkep, versek=None):
+@@ -4527,7 +4573,10 @@ def szotari_hivatkozasok(szoveg):
+                 continue
+             vers = m.group('v3')
+         elozo_veg = m.end()
+-        ki.append((m, konyv, fej, vers))
++        # F241-KI23.7: a szótár szövegében a „Sir” a Sirák fia (Ecclus.), nem a Siralmak (azt a forrás „Lam”, a fordítás „JSir”
++        # alakban írja): a száma és a folytatása nem vizsgált hivatkozás (sem átváltás, sem „nincs ilyen vers” jel)
++        if konyv != 'Sir':
++            ki.append((m, konyv, fej, vers))
+     return ki
+ 
+ 
+@@ -4555,8 +4604,16 @@ def karoli_szamozas(szoveg, terkep, versek=None):
      if not terkep and not versek:
          return szoveg
      ki, poz = [], 0
@@ -280,7 +327,7 @@ index 427b4bc92..27c7f08dd 100644
          if not cel:
              if (versek and konyv in versek['konyvek'] and '%s %s:%s' % (konyv, fej, vers) not in versek['versek']):
                  ki.append(szoveg[poz:m.end()] + NINCS_KAROLI_JEL)
-@@ -4565,10 +4619,11 @@ def karoli_szamozas(szoveg, terkep, versek=None):
+@@ -4565,10 +4622,11 @@ def karoli_szamozas(szoveg, terkep, versek=None):
          eredeti = '%s:%s' % (fej, vers)
          if m.group('k'):
              uj = '%s %s:%s' % (konyv, cel[0], cel[1])
@@ -405,3 +452,18 @@ index 62659ce61..2f5fd12ed 100644
      return sorok, modhash
  
  
+diff --git a/eszkozok/olvaso_szerver/teszt_bdb_vers_jelentes.py b/eszkozok/olvaso_szerver/teszt_bdb_vers_jelentes.py
+index fec72b666..f8fad57cd 100644
+--- a/eszkozok/olvaso_szerver/teszt_bdb_vers_jelentes.py
++++ b/eszkozok/olvaso_szerver/teszt_bdb_vers_jelentes.py
+@@ -640,7 +640,9 @@ class CsoportOszlop(unittest.TestCase):
+     # F0.81 B6: a Sefaria-csere a TSV-szöveg karakterpozícióit tolja (a `poz` oszlop 38 151 sorban; más oszlop nem változott): új érték
+     # F241-D20 (D20-KONYVFELOLDAS): a 14 kézi hivatkozás-javítás (H0215, H1369, H1389, H2530, H3032, H3603, H3808, H4103, H4480, H5193, H5352, H5591, H6605, H7043) a tábla verseit és az okkódot változtatja: új érték
+     # F241 (DT-F241kf): a 6 kézi hivatkozás-javítás (H3063, H4480, H5186, H5930, H7725, H8319) a tábla verseit és az okkódot változtatja: új érték
+-    REGI_OSZLOPOK_SHA256 = '2f0ff6ffd7b8813ae63c91e7d376f8ccb4e1d891754a95ee11b7556930fba4a6'
++    # F241-KI23.7: az átváltás új értéke. A régi érték a folt előtti alapon is elavult volt (a teszt ott is bukott); a
++    # `test_karoli_f85_es_tahot` hibája ettől független és megmarad.
++    REGI_OSZLOPOK_SHA256 = '225f7381e54a92e6f35dcc43f9af4cf52d92ec51becfb79adf6993e636b43e94'
+ 
+     @classmethod
+     def setUpClass(cls):

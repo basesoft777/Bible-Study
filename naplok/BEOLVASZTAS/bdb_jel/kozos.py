@@ -1,4 +1,5 @@
 """kozos.py — a KI23.7 előkészítésének közös segédjei (táblaolvasás, hash, másolat). Adattáblát nem ír."""
+import datetime
 import hashlib
 import os
 import subprocess
@@ -42,7 +43,7 @@ def ir(nev, scope, fej, sorok, forras):
             if '\t' in str(x) or '\n' in str(x):
                 raise SystemExit('HIBA: tab vagy sortörés a mezőben: %r' % (s,))
     with open(os.path.join(ITT, nev), 'w', encoding='utf-8', newline='\n') as f:
-        f.write('# proveniencia: scope=%s | forras=%s | ts=2026-12-24\n' % (scope, forras))
+        f.write('# proveniencia: scope=%s | forras=%s | ts=%s\n' % (scope, forras, datetime.date.today()))
         f.write('\t'.join(fej) + '\n')
         for s in sorok:
             f.write('\t'.join(str(x) for x in s) + '\n')

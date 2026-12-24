@@ -27,10 +27,8 @@ TETEL = [
     ('H3334', '8', ('לוֺ, לְעֶזְרָה', 'לְעֶזְרָה לוֺ,'), ('לוֺ, לְעֶזְרָה', 'לְעֶזְרָה לוֺ,'),
      'לְעֶזְרָה לוֹ', '2Krón 28:21', 'עֶזְרָ֖ה', 'csak a sorrend (az ᵐ5 jel helye nem változik)'),
 ]
-NYITVA = [('H0423', '2', 'אָלָתוֺ אָלָתִי, → אָלָתִי, אָלָתוֺ',
-           'egytanús: a két felsorolt alak sorrendjét csak a Sefaria mutatja, a vers (1Móz 24:41) nem tanúsíthatja; mért sorrend-tanú '
-           'sora a bdb_igehely/mert_szorend.tsv-be kellene (a KI23.5 listájának gazdája)'),
-          ('H3334', '8', 'לִצָרָה pontozása', 'a döntés szerint nyitva'),
+# a H0423 sz2 sorrendje külön listában megy (csere/h0423_szorend.tsv): a mért sorrend-tanú sora a KI23.5 táblájába kell
+NYITVA = [('H3334', '8', 'לִצָרָה pontozása', 'a döntés szerint nyitva'),
           ('H8415', '10, 11', 'átcsúszott utaló', 'a szerkesztő: „Maradjon elrejtve”'),
           ('H6340', '7', 'átcsúszott utaló', 'a szerkesztő: „Maradjon elrejtve”'),
           ('H3051', '16', 'Ezra 7:4, 6 → Dan 7:4, 6 (és az együtt írandó helyek)', 'fej_lep-re vár (a KI23.5 kimaradt.tsv-ben is)')]
@@ -64,6 +62,9 @@ for st, sz, e, h, sef, hely, tah, indok in TETEL:
             (EN, 'strong=%s|sorszam=%s' % (st, sz), 'szoveg', e, en[(st, sz)]),
             (FO, 'szotar=BDB|strong=%s|entry_id=%s|jelentes_szam=sz%s|mezo=forditas_hu' % (st, r['entry_id'], sz), 'forditas_hu', h,
              r['forditas_hu'])):
+        if alakja(s, par[1]) in s and alakja(s, par[0]) not in s:
+            print('%s %s: már kész' % (tabla, kulcs))
+            continue
         regi = alakja(s, par[0])
         par = (regi, atrendez(regi, par[0], par[1]))
         if s.count(par[0]) != 1:

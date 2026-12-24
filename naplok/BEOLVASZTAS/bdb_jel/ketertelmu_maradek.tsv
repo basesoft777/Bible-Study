@@ -1,4 +1,4 @@
-# proveniencia: scope=a teljes BDB, 8090 szócikk | forras=osszevet.py + adat/bdb_vers_jelentes.tsv@35b8432db014, adat/bdb_szakaszok.tsv@fbc0fc4fdab9, adat/bdb_szakasz_hu.tsv@0e6404d356e2, adat/forditasok.tsv@de2c90d4cc49, konkordancia/Karoli_versmegfeleltetes.tsv@f6f93dbc8232 | ts=2026-12-24
+# proveniencia: scope=a teljes BDB, 8090 szócikk | forras=osszevet.py + adat/bdb_vers_jelentes.tsv@44c02de096bf, adat/bdb_szakaszok.tsv@14ccba6526d4, adat/bdb_szakasz_hu.tsv@d1e5b1888e49, adat/forditasok.tsv@44dc0f16174e, konkordancia/Karoli_versmegfeleltetes.tsv@f6f93dbc8232 | ts=2026-12-24
 strong	szam	karoli_par	tahot_a_szamon	tahot_a_paron	kornyezet
 H0446	1Krón 6:19	6:34	nem	nem	7:18). d. egy kéhátita 1Krón 6:27 (héber számozás: 6:12) = אֱלִיאֵל v.6:19 vö. אֱלִיהוּ‎ 1Sám 1:1. e. egy gádita 1Krón 1
 H0447	1Krón 6:12	6:27	nem	nem	a kóhátiták egy vezére 1Krón 6:34 (héber számozás: 6:19) = אֱלִיאָב v.6:12 vö. אֱלִיהוּ‎ 1Sám 1:1. nőnemű egy lévita 2Kr
