@@ -23,7 +23,8 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 TESZTEK = ('eszkozok/beolvaszto/teszt_beolvaszto.py',
            'eszkozok/teszt_versmegf_javitas.py',
-           'eszkozok/minoseg/teszt_minoseg.py')
+           'eszkozok/minoseg/teszt_minoseg.py',
+           'eszkozok/teszt_szotar_kisero.py')
 FUGGO = ()        # a TESZTEK még be nem olvadt elemei: hiányozhatnak; beolvadás után innen törlendők
 BEOLVASZTO = 'eszkozok/beolvaszto/beolvaszt.py'
 NAPLOK = 'naplok/BEOLVASZTAS/*/naplo.tsv'      # a `beolvaszt.szabvanyos_naplok` helye
