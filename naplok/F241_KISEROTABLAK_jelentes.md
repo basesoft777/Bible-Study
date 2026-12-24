@@ -109,10 +109,48 @@ A fájl:sor a PR fejére szól; a sor nélküli hivatkozás függvénynév.
 - Nyitott-tábla: 16 794 sor = 11 998 helyezhető + 4637 nem egyértelmű + 159 nem; elveszett sor 0.
 - A pozíció-ellenőrzés a KI23.5 listán szimulált beírással (9772 sor, ebből 103 ismétlődő öt mezős): hamis megállás 0.
 
-### Nyitott
+### Nyitott az 1. javítás után
+
+A lenti „52 pár” hibás szám volt: a `bdb_pr` naplón 55 pár állt döntéssor nélkül (a kapu a térképsor nélküli sorok három párját eltakarta; 2. kör, Ú9). A lista minden tételét a 2. javítás rendezte vagy lent megnevezi.
 
 - `ellenoriz` a valódi `bdb_pr` naplón 1-es kóddal áll meg: 112 `csere` sornak nincs sora a `bdb_pr/azon_terkep.tsv`-ben, és 52 `bdb_pr` párnak nincs döntéssora. Egyik sem tartozik a 18 tételhez; a kapitány dönt.
 - Valódi KI23.3–KI23.5 beírási napló még nincs, ezért a `terkep` és a `koteg` valódi naplón nem futott; a sornaplós út csak mintán.
 - A KI24.2 listájának nincs döntéssora (a lista a repón kívül).
 - A `KI23_5_dontesek.md` a repón kívül áll; a döntéstérkép három sora erre hivatkozik.
 - A `bdb_pr` térképalakban nincs hash, ott az elavulás nem ellenőrizhető.
+
+## A 2. javítás (2026-12-24, Sonnet; a 2. ellenőri kör Ú1–Ú9 tétele)
+
+**Mért lelet:** a 9 tételből 9 javítva; a 11 új próba a baee52aec kódján mind bukik (8 bukás, 3 hiba), a javított kódon 52/52 zöld. A `bdb_pr` naplón a kapu 0-val zár: 51 611 `csere` sor, mindnek egy térképsora és döntéssora.
+
+`proveniencia: scope=origin/claude/f241-ki23-3-szal@34d436c13, f241-ki23-4-szal@72caf7162, f241-ki23-5-szal@83aec7205 | forras=eszkozok/szotar_kisero.py (potlas, ellenoriz, nyitott) és ideiglenes mérőszkript | ts=2026-12-24`
+
+| tétel | javítás |
+|---|---|
+| Ú1 | a sorlista-kulcsot csak a `kh`, `hid` alakú sornaplón kéri; a `versszam` sima cellakulcsa olvasható |
+| Ú2 | a git kimenetéről csak a sortörést vágja le, a sorvégi tab a sor része marad |
+| Ú3 | ismétlés csak azonos beíró commitnál; a generátoros út elutasítja a listát nem változtató commitot |
+| Ú4 | új `elvetett_uj` oszlop (1138 sor); elvetett alak nem kerül `javasolt_uj`-ba, másik láncból sem |
+| Ú5 | a fejléc szerint a repó másik táblájából generált tábla (`# GENERÁLT` + `# forras:` tábla) nem célhely: `bdb_szakasz_hu` → `forditasok.tsv`, `thayer_szakaszok` → `Thayer_teljes.tsv`. A külső adathalmazból importált tábla (pl. Macula) célhely marad |
+| Ú6 | a `tabla`, `kulcs`, `mezo` oszlopban helyenként egy elem, azonos sorrendben |
+| Ú7 | a térkép (és a pótlás) fejlécébe a feloldott commit-azonosító kerül |
+| Ú8 | ha két azonos csere közt egy sor újra előállította a régi alakot, a k/n nem vethető össze, nincs megállás |
+| Ú9 | a döntés nélküli párokat minden `csere` soron számolja |
+
+### A `bdb_pr` napló
+
+- Térképsor: a 112 kimaradt sor a `bdb_pr/kisero_terkep.tsv`-ben (új `potlas` parancs): 87 listasorhoz kötve, 25 `visszavont`. A napló és az `azon_terkep.tsv` nem változott.
+- Döntéssor: mind az 55 pár sort kapott a `dontes_terkep.tsv`-ben, a sorok `indok` mezője alapján (`manual`): D76, D79, D56, D62, DT-F241kibdba, DT-F241kibdbb, DT-F241kibdbf.
+
+### Nyitott-tábla a mai fejeken
+
+16 776 sor = 12 360 helyezhető + 4294 nem egyértelmű + 122 nem (a baee52aec kódján ugyanezen a bemeneten 12 016 + 4638 + 122).
+
+### Nyitott
+
+- Két sornak nincs fedő döntése (a páruk fedett, ezért a kapu nem jelzi): `bdb_pr-35656` és `bdb_pr-39014`, hivatkozás-javítás egyedül TAHOT-tanúval; a kapitány dönt.
+- A D76 a rés–dálet, B78, hivatkozás és „[…]” csoportban csak az igazolt cserét hagyja meg. A döntéstérkép a napló `indok` mondata alapján rendeli a D76-ot; hogy az egytanús sor igazoltnak számít-e, nincs ellenőrizve.
+- A pótlás és a térkép a `bdb_pr` saját alakú `azon_terkep.tsv`-jén továbbra sem tud hash-t ellenőrizni.
+- A `thayer_szakaszok` helyett a teljes szócikk a célhely, ezért ott a többször álló alak `nem_egyertelmu`.
+- Valódi KI23.3–KI23.5 beírási napló még nincs.
+- A KI24.2 listájának nincs döntéssora (a lista a repón kívül); a `KI23_5_dontesek.md` a repón kívül áll.
