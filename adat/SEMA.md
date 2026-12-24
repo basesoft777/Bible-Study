@@ -2829,7 +2829,7 @@ hiányzó tábla vagy sor kiadási mód (bukik). Oka: a szerkesztő szava („m�
 
 | Oszlop | Tartalom |
 |---|---|
-| `kapcsolo` | a kapu azonosítója (`hash_or` · `szamlalo_pontossag` · `javitoreteg`: a javítóréteg-kapu, `eszkozok/folt_kapu.py --javitoreteg`, F241-KI26.1: betöltés és megjelenítés között nincs adatjavítás, nincs cikkazonosítós feltétel, a javítótábla üres · `kemeny_csere`: az 500 ezres kötelező session-csere hookja, `eszkozok/kemeny_csere_or.py`; itt `bukik` = kényszer, `figyelmeztet` vagy hiányzó sor = nincs kényszer) |
+| `kapcsolo` | a kapu azonosítója (`hash_or` · `szamlalo_pontossag` · `javitoreteg`: a javítóréteg-kapu, `eszkozok/folt_kapu.py --javitoreteg`, F241-KI26.1: betöltés és megjelenítés között nincs adatjavítás, nincs cikkazonosítós feltétel, a javítótábla üres, nincs elszámolatlan mérés (`eszkozok/elszamolas/`); kivétel csak a `JAVITORETEG_KIVETEL` zárt listán · `kemeny_csere`: az 500 ezres kötelező session-csere hookja, `eszkozok/kemeny_csere_or.py`; itt `bukik` = kényszer, `figyelmeztet` vagy hiányzó sor = nincs kényszer) |
 | `mod` | `figyelmeztet` (munka mód: az eltérés FIGYELMEZTETÉS, kilépési kód 0) · `bukik` (kiadási mód: BUKÁS) |
 | `meddig` | a feltétel, amikor a sor `bukik`-re vált (szabad szöveg, kötelező) |
 | `szerkeszto_szava` | a szerkesztő szava szó szerint, idézőjelben (kötelező) |

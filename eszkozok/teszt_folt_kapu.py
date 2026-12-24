@@ -10,6 +10,7 @@ logikája), és az E49 bekötése a `szabalyok.py`-ba. KI16-K: a `kesz`/`egyedi`
 mezőjének és a kódbeli értéknek a módosítása, a befagyasztott leltár (új tábla, új kódbeli szótár, KEZI-sor, levett tábla),
 a két kivételtábla (osztály, besorolta, hatókör, régi sor) és a jelentés első sora („Hibajavítás (ok)”, szakasz-első sor, foltszám, „0 találat”). Futtatás: python eszkozok/teszt_folt_kapu.py
 """
+import ast
 import contextlib
 import io
 import os
@@ -18,6 +19,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -26,6 +28,7 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 ESZKOZOK = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ESZKOZOK)
+sys.path.insert(0, os.path.join(ESZKOZOK, 'elszamolas'))
 sys.path.insert(0, os.path.join(ESZKOZOK, 'ellenorzes'))
 import folt_kapu as FK  # noqa: E402
 
@@ -695,11 +698,77 @@ class Javitoreteg(unittest.TestCase):
                     self.assertIn('cikkazonosítós feltétel', ki)
                     self.ir(ut, 'x = 1\n')
 
-    def test_javito_nevu_fuggveny_csak_jelzes(self):
-        self.ir('eszkozok/lapgen/bemenet/minta.py', 'x = nevelo_javit(1)\n')
+    def test_listan_kivuli_javito_hivas_bukik(self):
+        for kod in ('x = nevelo_javit(1)\n', 'x = geresh_javit(1)\n', 'x = f(1, javit=g)\n'):
+            with self.subTest(kod=kod):
+                self.ir('eszkozok/lapgen/bemenet/minta.py', kod)     # a lista (modul, név) szerint zár
+                rc, ki = self.fut()
+                self.assertEqual(rc, 1, ki)
+                self.assertIn('javító hívás', ki)
+
+    def test_listan_allo_hivas_atmegy_uj_nev_nem(self):
+        ut = 'eszkozok/olvaso_szerver/szokartya_szoveg.py'
+        self.ir(ut, 'x = geresh_javit(1)\n')
+        self.assertEqual(self.fut()[0], 0)
+        self.ir(ut, 'x = geresh_javit(1)\ny = masik_javit(2)\n')
         rc, ki = self.fut()
-        self.assertEqual(rc, 0, ki)
-        self.assertIn('JELZÉS', ki)
+        self.assertEqual(rc, 1, ki)
+        self.assertIn('masik_javit', ki)
+        self.assertNotIn('geresh_javit', ki)
+
+    def test_listan_allo_feltetel_atmegy_uj_nev_nem(self):
+        ut = 'eszkozok/lexikon_general.py'
+        self.ir('eszkozok/lapgen/bemenet/minta.py', 'import lexikon_general\n')
+        self.ir(ut, "UJ_LAPSZERKEZET = frozenset({'HAMART-001'})\n")
+        self.assertEqual(self.fut()[0], 0)
+        self.ir(ut, "UJ_LAPSZERKEZET = frozenset({'HAMART-001'})\nSAJAT = {('HAMART-001', 'Jel 22:3'): 'G2652'}\n")
+        rc, ki = self.fut()
+        self.assertEqual(rc, 1, ki)
+        self.assertIn('HIBA  %s:2' % ut, ki)
+        self.assertIn('(SAJAT)', ki)
+
+    def test_listan_kivuli_kiveteltabla_bukik(self):
+        self.ir('adat/kiejtes_kivetelek.tsv', 'a\nb\n')
+        self.ir('adat/uj_kivetelek.tsv', 'a\nb\n')
+        self.ir('eszkozok/lapgen/bemenet/minta.py', "A = 'adat/kiejtes_kivetelek.tsv'\n")
+        self.assertEqual(self.fut()[0], 0)
+        self.ir('eszkozok/lapgen/bemenet/minta.py', "A = 'adat/uj_kivetelek.tsv'\n")
+        rc, ki = self.fut()
+        self.assertEqual(rc, 1, ki)
+        self.assertIn('uj_kivetelek', ki)
+
+    def test_elszamolatlan_meres_bukik(self):
+        import elszamolas as E
+        with mock.patch.object(E, 'jegyzek_hibak', return_value=['nincs besorolva (új jelölt fájl): naplok/x_itelet.tsv']), \
+                mock.patch.object(E, 'jegyzek', return_value=[]), mock.patch.object(E, 'profilok', return_value={}):
+            ki = io.StringIO()
+            with contextlib.redirect_stdout(ki):
+                rc = FK.javitoreteg_futtat(self.d, elszamolas=True)
+        self.assertEqual(rc, 1, ki.getvalue())
+        self.assertIn('elszámolatlan mérés', ki.getvalue())
+
+
+class JavitoretegKivetel(unittest.TestCase):
+    """A zárt kivétellista a valódi fán: nincs halott bejegyzés, mindegyiknek van indoka."""
+
+    def test_nincs_halott_bejegyzes(self):
+        kivetel = FK.JAVITORETEG_KIVETEL
+        self.assertEqual(set(kivetel), {'tabla', 'feltetel', 'hivas'})
+        for fajta in kivetel.values():
+            self.assertTrue(all(fajta.values()))
+        for ut in kivetel['tabla']:
+            self.assertTrue(os.path.isfile(os.path.join(FK.ROOT, ut)), ut)
+        megj = set(FK.megjelenitesi_modulok(FK.ROOT))
+        idk = set(FK.MOTIVUM_ID_RX.findall(FK._szoveg(FK.ROOT, FK.MOTIVUMOK).replace('\r\n', '\n')))
+        for ut, nev in kivetel['feltetel']:
+            self.assertIn(ut, megj)
+            self.assertIn(nev, {x[2] for x in FK.cikkazonosito_feltetelek(FK._szoveg(FK.ROOT, ut).lstrip('\ufeff'), idk)}, ut)
+        for ut, fn in kivetel['hivas']:
+            self.assertIn(ut, megj)
+            self.assertIn(fn, FK.javito_hivasok(ast.parse(FK._szoveg(FK.ROOT, ut).lstrip('\ufeff'))), ut)
+
+    def test_a_tematikus_sajat_szo_lelet_marad(self):
+        self.assertNotIn(('eszkozok/lexikon_general.py', 'TEMATIKUS_SAJAT_SZO'), FK.JAVITORETEG_KIVETEL['feltetel'])
 
 
 if __name__ == '__main__':
