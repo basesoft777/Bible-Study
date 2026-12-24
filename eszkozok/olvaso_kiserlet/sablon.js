@@ -140,7 +140,7 @@ function tartalom(html, uresSzoveg) {
   return t;
 }
 /* az üres blokk felirata: a fejezethez, a vershez vagy csak ehhez a szóhoz nincs adat */
-function ures(e) {
+function uresFelirat(e) {
   var b = tar(e), h = hatokor(e), van_ = b && Object.keys(b.adat).some(function (k) { return b.adat[k] !== null; });
   if (!van_ || (h !== "szo" && h !== "vers")) return "nincs adat ehhez a fejezethez";
   return h === "vers" ? "nincs adat ehhez a vershez" : "nincs adat ehhez a szóhoz";
@@ -148,11 +148,11 @@ function ures(e) {
 /* egy blokk doboza: nyitva vagy lenyíló (a tartalom csak nyitáskor kerül a DOM-ba) */
 function doboz(e, sel, csukva) {
   var a = blokkAdat(e, sel);
-  if (!csukva) return el("div", { class: "ablokk", "data-blokk": e.id }, [el("div", { class: "afej" }, fejlec(e, sel)), tartalom(a.html, ures(e))]);
+  if (!csukva) return el("div", { class: "ablokk", "data-blokk": e.id }, [el("div", { class: "afej" }, fejlec(e, sel)), tartalom(a.html, uresFelirat(e))]);
   var kulcs = e.id + "|" + a.kulcs;
   var d = el("details", { class: "ablokk", "data-blokk": e.id }, el("summary", { class: "afej" }, fejlec(e, sel)));
   var kesz = false;
-  function epit() { if (!kesz) { kesz = true; d.appendChild(tartalom(a.html, ures(e))); } }
+  function epit() { if (!kesz) { kesz = true; d.appendChild(tartalom(a.html, uresFelirat(e))); } }
   d.addEventListener("toggle", function () { NYITOTT[kulcs] = d.open; if (d.open) epit(); });
   if (NYITOTT[kulcs]) { d.open = true; epit(); }
   return d;
@@ -300,7 +300,7 @@ function blokkPopupTartalom(f, fajta) {
     if (fajta === "szo" ? h !== "szo" : h === "szo") return;
     var a = blokkAdat(e, SEL);
     if (a.html !== null) f.appendChild(doboz(e, SEL, false));
-    else f.appendChild(el("p", { class: "halvany", text: blokkCim(e) + ": " + ures(e) }));
+    else f.appendChild(el("p", { class: "halvany", text: blokkCim(e) + ": " + uresFelirat(e) }));
   });
 }
 function popup(fajta) {
@@ -518,7 +518,7 @@ function blokkFul(test, ful) {
   if (ures.length) {
     var d = el("details", { class: "nincs-lista" }, el("summary", { text: "Nincs adat (" + ures.length + ")" }));
     var ul = el("ul");
-    ures.forEach(function (e) { ul.appendChild(el("li", null, [blokkCim(e), " ", el("span", { class: "vit-id", text: e.id }), ": " + ures(e)])); });
+    ures.forEach(function (e) { ul.appendChild(el("li", null, [blokkCim(e), " ", el("span", { class: "vit-id", text: e.id }), ": " + uresFelirat(e)])); });
     d.appendChild(ul); test.appendChild(d);
   }
   if (!lista.length) test.appendChild(el("p", { class: "halvany", text: "Ezen a fülön nincs bekapcsolt blokk. Bal oldalt kapcsolhatsz be blokkot." }));

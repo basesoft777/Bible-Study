@@ -11,6 +11,7 @@ import copy
 import gzip
 import json
 import os
+import re
 import sys
 import unittest
 
@@ -150,6 +151,17 @@ class KapuTeszt(unittest.TestCase):
         self.assertEqual(angol.gyanus('<p lang="en">of the word</p><p>ige: a szó</p>'), [])
         self.assertIn('en-maradek', angol.jelol('szo.bdb_apparatus', '<p>of the word</p>'))
         self.assertNotIn('en-maradek', angol.jelol('vers.x', '<p>of the word</p>'))
+
+    def test_felulet_nevutkozes(self):
+        """A felület függvényét nem fedheti el azonos nevű helyi változó (2026-12-24: `ures`, a vezérlősáv be sem töltődött)."""
+        with open(os.path.join(os.path.dirname(os.path.abspath(kapu.__file__)), 'sablon.js'), encoding='utf-8') as f:
+            js = f.read()
+
+        def utkozok(js):
+            fv = set(re.findall(r'^function (\w+)\(', js, re.M))
+            return [n for v in re.findall(r'\bvar ([^;]*);', js) for n in re.findall(r'(?:^|,)\s*(\w+)\s*(?==|,|$)', v) if n in fv]
+        self.assertEqual(utkozok(js), [])
+        self.assertEqual(utkozok('function ures(e) { return 1; }\nfunction b() { var ures = [], x; }\n'), ['ures'])
 
 
 if __name__ == '__main__':

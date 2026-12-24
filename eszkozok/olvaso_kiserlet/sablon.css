@@ -1,7 +1,7 @@
 /* a kísérlet saját stílusai; a blokkok osztályai az olvaso.css-ből jönnek, a tokenek az arculat.json-ból */
 :root { --cel-bg: #fff0a6; --cel-keret: #c99a00; --betu: 1; --sorkoz: 1.6; --olvaso-betu: var(--font-text); --szelesseg: 56rem; }
-@media (prefers-color-scheme: dark) { :root:not([data-tema="light"]) { --cel-bg: #5a4a00; --cel-keret: #e2b25a; } }
-:root[data-tema="dark"] { --cel-bg: #5a4a00; --cel-keret: #e2b25a; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="light"]) { --cel-bg: #3f3400; --cel-keret: #e2b25a; } }
+:root[data-tema="dark"] { --cel-bg: #3f3400; --cel-keret: #e2b25a; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { margin: 0; padding: 0; }
@@ -34,7 +34,7 @@ button[aria-pressed="true"], button[aria-selected="true"] { background: var(--ac
 .vsor label { display: flex; gap: 8px; align-items: flex-start; min-height: 28px; cursor: pointer; }
 .vsor input[type="checkbox"] { width: 18px; height: 18px; margin-top: 3px; flex: 0 0 auto; }
 .vsor .nev { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.vsor .id { color: var(--muted); font-size: var(--fs-strong-szam); opacity: .75; }
+.vsor .id { color: var(--muted); font-size: var(--fs-strong-szam); }
 .vsor select { min-height: 26px; padding: 0 4px; font-size: var(--fs-megjegyzes); margin-left: 26px; }
 .csillag { color: var(--gold); }
 .vit-mod { margin: 2px 0 2px 26px; font-size: var(--fs-megjegyzes); }
@@ -105,7 +105,7 @@ body.f-fm33 .vb .ek.nev .alak::after { content: " ◆"; color: var(--gold); font
 .ablokk { margin: 8px 0; min-width: 0; }
 .ablokk > .afej { font-weight: 600; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .ablokk > summary.afej { cursor: pointer; min-height: 32px; }
-.ablokk .id, .vit-id { color: var(--muted); font-weight: 400; font-size: var(--fs-strong-szam); opacity: .7; }
+.ablokk .id, .vit-id { color: var(--muted); font-weight: 400; font-size: var(--fs-strong-szam); }
 .nyelvjel { font-size: var(--fs-jel-cimke); font-weight: 400; font-style: italic; color: var(--muted); border: 1px solid var(--rule); border-radius: var(--radius-pill); padding: 0 6px; }
 .en-er, .en-maradek { color: var(--muted); font-style: italic; }
 .en-maradek::after { content: " (angol)"; font-size: .75em; }

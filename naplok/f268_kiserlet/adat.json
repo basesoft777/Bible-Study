@@ -1251,10 +1251,10 @@
     "id": "F1",
     "indok": "más szoftverek felületi funkciója (S)",
     "kiemelt": false,
-    "leiras": "fejezetenkénti statikus adat; csak címkézett szövegnél",
+    "leiras": "",
     "megfelel": "FM30",
     "megjegyzes": null,
-    "nev": "Interlineáris sor (BLB, STEP, Logos reverse interlinear)",
+    "nev": "Interlineáris sor",
     "nyelv": "hu",
     "vitatott": null
    },
@@ -1265,10 +1265,10 @@
     "id": "F2",
     "indok": "más szoftverek felületi funkciója (K)",
     "kiemelt": false,
-    "leiras": "fordításonként fejezetfájl, kliens-összefésülés; BibleHub verslapja ~42 fordítást mutat egymás alatt (S)",
+    "leiras": "",
     "megfelel": "FM35",
     "megjegyzes": null,
-    "nev": "Párhuzamos fordítások oszlopokban (Bible Gateway, BibleHub 5-ig, e-Sword, STEP, Olive Tree)",
+    "nev": "Párhuzamos fordítások oszlopokban",
     "nyelv": "hu",
     "vitatott": null
    },
@@ -1279,10 +1279,10 @@
     "id": "F3",
     "indok": "más szoftverek felületi funkciója (S)",
     "kiemelt": false,
-    "leiras": "JS a közös vers-horgonyra; a két oszlop szinkronjára nincs MDN-forrás, mérni kell; Logosnál helyi",
+    "leiras": "",
     "megfelel": null,
     "megjegyzes": null,
-    "nev": "Szinkron görgetés (Logos link sets, Olive Tree Parallel)",
+    "nev": "Szinkron görgetés",
     "nyelv": "hu",
     "vitatott": null
    },
@@ -1293,10 +1293,10 @@
     "id": "F4",
     "indok": "más szoftverek felületi funkciója (S)",
     "kiemelt": false,
-    "leiras": "előre gyártott töredék; érintésen `@media (hover: none)`",
+    "leiras": "",
     "megfelel": null,
     "megjegyzes": null,
-    "nev": "Szóra mutatás: gyors szókártya (Accordance Instant Details, e-Sword Strong-tooltip, STEP hover, BibleHub hover)",
+    "nev": "Szóra mutatás: gyors szókártya",
     "nyelv": "hu",
     "vitatott": null
    },
@@ -1307,10 +1307,10 @@
     "id": "F5",
     "indok": "más szoftverek felületi funkciója (S)",
     "kiemelt": false,
-    "leiras": "14 347 szó-lap",
+    "leiras": "",
     "megfelel": null,
     "megjegyzes": null,
-    "nev": "Strong-lexikonlap külön oldalon (BLB `/lexicon/g26/…`, BibleHub `/greek/26.htm`)",
+    "nev": "Strong-lexikonlap külön oldalon",
     "nyelv": "hu",
     "vitatott": null
    },
@@ -1321,10 +1321,10 @@
     "id": "F6",
     "indok": "más szoftverek felületi funkciója (S)",
     "kiemelt": false,
-    "leiras": "a szólap előre gyártott listája (KWIC szűrők K, M38)",
+    "leiras": "",
     "megfelel": "FM36",
     "megjegyzes": null,
-    "nev": "Egy Strong összes előfordulása, lapozott konkordancia (BLB 116 előfordulás, BibleHub)",
+    "nev": "Egy Strong összes előfordulása, lapozott konkordancia",
     "nyelv": "hu",
     "vitatott": null
    },
@@ -1335,10 +1335,10 @@
     "id": "F7",
     "indok": "más szoftverek felületi funkciója (S)",
     "kiemelt": false,
-    "leiras": "a fejezeten belül; a STEP-nél a kiemelés megvalósítása nem ell.",
+    "leiras": "",
     "megfelel": "FM26",
     "megjegyzes": null,
-    "nev": "Strong előfordulásainak kiemelése a szövegben (Accordance, STEP)",
+    "nev": "Strong előfordulásainak kiemelése a szövegben",
     "nyelv": "hu",
     "vitatott": null
    },
@@ -1349,10 +1349,10 @@
     "id": "F8",
     "indok": "más szoftverek felületi funkciója (S)",
     "kiemelt": false,
-    "leiras": "előre gyártott blokk",
+    "leiras": "",
     "megfelel": null,
     "megjegyzes": null,
-    "nev": "Kereszthivatkozás-panel / betűjelű jegyzetek (BLB, Bible Gateway, BibleHub, STEP)",
+    "nev": "Kereszthivatkozás-panel / betűjelű jegyzetek",
     "nyelv": "hu",
     "vitatott": null
    },
@@ -1363,10 +1363,10 @@
     "id": "F9",
     "indok": "más szoftverek felületi funkciója (K)",
     "kiemelt": false,
-    "leiras": "Károli csomag vagy a lapba tett célvers",
+    "leiras": "",
     "megfelel": "FM28",
     "megjegyzes": null,
-    "nev": "Hivatkozás-előnézet hoverre (Accordance, Logos, Olive Tree)",
+    "nev": "Hivatkozás-előnézet hoverre",
     "nyelv": "hu",
     "vitatott": null
    },
@@ -1377,10 +1377,10 @@
     "id": "F10",
     "indok": "más szoftverek felületi funkciója (A)",
     "kiemelt": false,
-    "leiras": "online élő; offline FTS-index (K); a STEP szerver Java/Lucene",
+    "leiras": "",
     "megfelel": null,
     "megjegyzes": null,
-    "nev": "Szöveges keresés (BLB `/search/search.cfm`, STEP `/rest/search/masterSearch/`, e-Sword Super Search)",
+    "nev": "Szöveges keresés",
     "nyelv": "hu",
     "vitatott": null
    },
@@ -1391,10 +1391,10 @@
     "id": "F11",
     "indok": "más szoftverek felületi funkciója (K)",
     "kiemelt": false,
-    "leiras": "az FTS-index könyvoszlopa; hogy a mi tervünk ezt tartalmazza-e, nem ell.",
+    "leiras": "",
     "megfelel": null,
     "megjegyzes": null,
-    "nev": "Keresés-szűrők: könyv-/testamentum-tartomány (BibleHub NT/OT, e-Sword, Accordance)",
+    "nev": "Keresés-szűrők: könyv-/testamentum-tartomány",
     "nyelv": "hu",
     "vitatott": null
    },
@@ -1405,10 +1405,10 @@
     "id": "F12",
     "indok": "más szoftverek felületi funkciója (N)",
     "kiemelt": false,
-    "leiras": "az adat megvan (`token_macula`), a szűrő előre nem gyártható; az ADATVAGYON nem tartalmazza (PRE); a token-index kliensméret nem mért",
+    "leiras": "",
     "megfelel": null,
     "megjegyzes": null,
-    "nev": "Szabad morfológiai szűrés (BLB szófaj, igeidő, mód…; Accordance címkés keresés)",
+    "nev": "Szabad morfológiai szűrés",
     "nyelv": "hu",
     "vitatott": null
    },
@@ -1419,10 +1419,10 @@
     "id": "F13",
     "indok": "más szoftverek felületi funkciója (N)",
     "kiemelt": false,
-    "leiras": "héber szintaxis-adatbázis és szerveres/nagy kliensindex kell; nincs terv",
+    "leiras": "",
     "megfelel": null,
     "megjegyzes": null,
-    "nev": "Szerkezeti keresés oszloponként (Accordance Construct)",
+    "nev": "Szerkezeti keresés oszloponként",
     "nyelv": "hu",
     "vitatott": null
    },
@@ -1433,10 +1433,10 @@
     "id": "F14",
     "indok": "más szoftverek felületi funkciója (S)",
     "kiemelt": false,
-    "leiras": "rögzített lekérdezésekre SVG (M37); tetszőleges keresésre nem",
+    "leiras": "",
     "megfelel": null,
     "megjegyzes": null,
-    "nev": "Keresési eredmény grafikonja (Accordance Analytics)",
+    "nev": "Keresési eredmény grafikonja",
     "nyelv": "hu",
     "vitatott": null
    },
@@ -1447,10 +1447,10 @@
     "id": "F15",
     "indok": "más szoftverek felületi funkciója (S)",
     "kiemelt": false,
-    "leiras": "fejezet-kalauz (M28), vers-töredék; Logosnál egy szakasz internetet kér",
+    "leiras": "",
     "megfelel": "FM31",
     "megjegyzes": null,
-    "nev": "Passage/Resource/Exegetical Guide: egy igehelyre minden anyag (Logos, Olive Tree)",
+    "nev": "egy igehelyre minden anyag",
     "nyelv": "hu",
     "vitatott": null
    },
@@ -1461,10 +1461,10 @@
     "id": "F16",
     "indok": "más szoftverek felületi funkciója (S)",
     "kiemelt": false,
-    "leiras": "szólap, motívumlap; a szófelhők mechanizmusa nem ell.",
+    "leiras": "",
     "megfelel": null,
     "megjegyzes": null,
-    "nev": "Szó- és témalap (Logos Bible Word Study, Factbook; STEP lexikon, szófelhő)",
+    "nev": "Szó- és témalap",
     "nyelv": "hu",
     "vitatott": null
    },
@@ -1475,10 +1475,10 @@
     "id": "F17",
     "indok": "más szoftverek felületi funkciója (U)",
     "kiemelt": false,
-    "leiras": "helyi tár + export; a Safari 7 nap után törölhet",
+    "leiras": "",
     "megfelel": null,
     "megjegyzes": null,
-    "nev": "Jegyzet (Bible Gateway fiókkal, e-Sword helyi, Logos felhő)",
+    "nev": "Jegyzet",
     "nyelv": "hu",
     "vitatott": null
    },
@@ -1489,10 +1489,10 @@
     "id": "F18",
     "indok": "más szoftverek felületi funkciója (U)",
     "kiemelt": false,
-    "leiras": "`localStorage`/IndexedDB; az átfedő kiemelés tárolási alakját nem vizsgáltam",
+    "leiras": "",
     "megfelel": null,
     "megjegyzes": null,
-    "nev": "Kiemelés színnel, címkékkel (e-Sword, Olive Tree, BLB app)",
+    "nev": "Kiemelés színnel, címkékkel",
     "nyelv": "hu",
     "vitatott": null
    },
@@ -1503,10 +1503,10 @@
     "id": "F19",
     "indok": "más szoftverek felületi funkciója (U)",
     "kiemelt": false,
-    "leiras": "helyi tár",
+    "leiras": "",
     "megfelel": null,
     "megjegyzes": null,
-    "nev": "Könyvjelző, előzmény, olvasási hely (STEP süti, BLB app)",
+    "nev": "Könyvjelző, előzmény, olvasási hely",
     "nyelv": "hu",
     "vitatott": null
    },
@@ -1517,10 +1517,10 @@
     "id": "F20",
     "indok": "más szoftverek felületi funkciója (A)",
     "kiemelt": false,
-    "leiras": "a DT988 szerint 2. változat; fiók és szerver",
+    "leiras": "",
     "megfelel": null,
     "megjegyzes": null,
-    "nev": "Szinkron eszközök közt (Logos Faithlife, Accordance Dropbox, Olive Tree, Bible Gateway fiók)",
+    "nev": "Szinkron eszközök közt",
     "nyelv": "hu",
     "vitatott": null
    },
@@ -1531,10 +1531,10 @@
     "id": "F21",
     "indok": "más szoftverek felületi funkciója (U)",
     "kiemelt": false,
-    "leiras": "`<a download>` blobból; a Safari-törlés miatt az egyetlen biztos mentés",
+    "leiras": "",
     "megfelel": null,
     "megjegyzes": null,
-    "nev": "Jegyzet-export / biztonsági mentés (e-Sword „Backup User Files”)",
+    "nev": "Jegyzet-export / biztonsági mentés",
     "nyelv": "hu",
     "vitatott": null
    }
@@ -4431,6 +4431,14 @@
    "kartya": "szo.bdb_angol",
    "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
    "megszunt": false,
+   "strong": "H3201"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.bdb_angol",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
    "strong": "H5210"
   },
   {
@@ -4440,6 +4448,22 @@
    "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
    "megszunt": false,
    "strong": "H5680"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.bdb_angol",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "H9005"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.bdb_apparatus",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "H0413"
   },
   {
    "forras": "gépi keresés (angol.py)",
@@ -4455,7 +4479,55 @@
    "kartya": "szo.bdb_apparatus",
    "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
    "megszunt": false,
+   "strong": "H0595"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.bdb_apparatus",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "H0853"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.bdb_apparatus",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "H0859"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.bdb_apparatus",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "H0935"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.bdb_apparatus",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
    "strong": "H1961"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.bdb_apparatus",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "H2063"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.bdb_apparatus",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "H2199"
   },
   {
    "forras": "gépi keresés (angol.py)",
@@ -4471,6 +4543,14 @@
    "kartya": "szo.bdb_apparatus",
    "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
    "megszunt": false,
+   "strong": "H3068"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.bdb_apparatus",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
    "strong": "H3201"
   },
   {
@@ -4479,7 +4559,39 @@
    "kartya": "szo.bdb_apparatus",
    "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
    "megszunt": false,
+   "strong": "H4100"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.bdb_apparatus",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "H4310"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.bdb_apparatus",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "H4994"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.bdb_apparatus",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
    "strong": "H5210"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.bdb_apparatus",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "H5375"
   },
   {
    "forras": "gépi keresés (angol.py)",
@@ -4496,6 +4608,14 @@
    "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
    "megszunt": false,
    "strong": "H5680"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.bdb_apparatus",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "H5973"
   },
   {
    "forras": "gépi keresés (angol.py)",
@@ -4535,7 +4655,23 @@
    "kartya": "szo.bdb_apparatus",
    "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
    "megszunt": false,
+   "strong": "H7126"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.bdb_apparatus",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
    "strong": "H7307"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.bdb_apparatus",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "H7451"
   },
   {
    "forras": "gépi keresés (angol.py)",
@@ -4572,6 +4708,30 @@
   {
    "forras": "gépi keresés (angol.py)",
    "ig": null,
+   "kartya": "szo.bdb_apparatus",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "H9009"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G0575"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G0846"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
    "kartya": "szo.magyar_gorog",
    "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
    "megszunt": false,
@@ -4583,7 +4743,271 @@
    "kartya": "szo.magyar_gorog",
    "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
    "megszunt": false,
+   "strong": "G1097"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G1161"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G1223"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G1295"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G1510"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G1519"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G1537"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G1722"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G1909"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G1941"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G1994"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G2316"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G2476"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G2784"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G2962"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G2983"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G2992"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G3056"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G3123"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G3173"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G3361"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G3365"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G3588"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G3704"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G3754"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G3756"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G4151"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G4160"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G4198"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
    "strong": "G4314"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G4334"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G4383"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G5100"
+  },
+  {
+   "forras": "gépi keresés (angol.py)",
+   "ig": null,
+   "kartya": "szo.magyar_gorog",
+   "leiras": "a magyar szócikkben fordítatlan angol részlet maradt",
+   "megszunt": false,
+   "strong": "G5101"
   },
   {
    "forras": "mintaolvasás, 2026-12-24 (mintaolvasas.tsv)",
@@ -5304,7 +5728,7 @@
   "jp_visszaeses": 18,
   "kivonat_parancs": "python eszkozok/olvaso_kiserlet/kivonat.py --db <pardes.db>",
   "proveniencia": "scope=Jón 1, 16 vers | forras=pardes.db (sqlite_epit.py --mod teljes), konkordancia/*.tsv, naplok/ jegyzékek | ts=2026-12-24T14:12:36Z (adatbázis-építés)",
-  "ts": "2026-12-24T16:13:26Z"
+  "ts": "2026-12-24T17:30:29Z"
  },
  "parhuzamos": {
   "Jón 1:1": {
@@ -8124,8 +8548,8 @@
      "gl_forras": "glosszak_heber_hu:H6440H (claude-sonnet-5-5)",
      "gyak": 2127,
      "jp": {
-      "o": "rovid",
-      "szoveg": "arc",
+      "o": "szabaly",
+      "szoveg": "előtt, színe előtt",
       "utvonal": null
      },
      "k": "lepánáj",
@@ -8548,8 +8972,8 @@
      "gl_forras": "glosszak_heber_hu:H6440H (claude-sonnet-5-5)",
      "gyak": 2127,
      "jp": {
-      "o": "rovid",
-      "szoveg": "arc",
+      "o": "szabaly",
+      "szoveg": "elől, színe elől",
       "utvonal": null
      },
      "k": "millipné",
@@ -9146,8 +9570,8 @@
      "gl_forras": "glosszak_heber_hu:H6440H (claude-sonnet-5-5)",
      "gyak": 2127,
      "jp": {
-      "o": "rovid",
-      "szoveg": "arc",
+      "o": "szabaly",
+      "szoveg": "elől, színe elől",
       "utvonal": null
      },
      "k": "millipné",
@@ -9761,7 +10185,7 @@
      "gyak": 3562,
      "jp": {
       "o": "bdb_idezi",
-      "szoveg": "I. 1. a. Megesni, történni הַדָּבָר מֶההָֿיָה 1Sám 4:16 hogyan esett meg a dolog (hogyan ment, hogyan fordult) ? így 2Sám 1:4; לוֺ מֶההָֿיָה 2Móz 32:1, 23 (mindkettő J E) mi történt vele? vö. 1Sám 10:12; לָנוּ הָיָה הוּא מִקְרֶה 6:9 véletlen az, ami velünk történt; továbbá כֵּן וַיְהִילֿוֺ 2Kir 7:20 és így történt vele, vö. וַיְהִיכֵֿן lent",
+      "szoveg": "1. a. abszolút használatban, élénk elbeszélésben: támadni, megjelenni, eljönni גְדֹלָה צְעָקָה וַתְּהִי 2Móz 12:80 (J) és nagy kiáltás támadt Egyiptomban; וַיְהִיקֿוֺל Ez 1:25 (törli Co, vö. Da), 37:7 (törli ᵐ5 קוֺל Co); הָֽרְוָחָה הָֽיְתָה כִּי 2Móz 8:11 (J) látta a fáraó, hogy könnyebbség jött; Mik 7:4 most jön el zavarodásuk (|| בוא); konkrét tárgyakról is בֶּעָנָן הַקֶּשֶׁת וְהָֽיְתָה 1Móz 9:16 (P) és megjelenik az ív a felhőkben (|| וְנִרְאֲתָה) בּוֺ הָֽיְתָה לֹא וְרִמָּה 2Móz 16:24 (P) és nem lett benne féreg; elkezdődött és tartó állapotról vagy cselekvésről, mint: éhínség 1Móz 12:10; 26:1 (a versben kétszer) (mind J), 41:54 (E), Ruth 1:1; 2Sám 21:1; 2Kir 6:25; viszály 1Móz 13:7-8, (J), Hab 1:3 (|| יִשָּׂא מָדוֺן); gyakran az elemek működéséről, mint a jégeső jötte 2Móz 9:18, 24, 26 (mind J), mennydörgés és villámlás stb., 19:16 (E), eső 1Kir 18:45, vihar Jón 1:4; különösen a teremtő parancsokról אוֺר וַיְהִי אוֺר יְהִי 1Móz 1:3 legyen világosság, és lett világosság, vö. 1:5; 1:8; 1:13; 1:19; 1:23; 1:31 (mind P); továbbá: fellépni, színre lépni, שַׁמְגַּר הָיָה וְאַחֲרָיו Bír 3:31 és utána Samgar lépett fel (= וַיָּקָם 10:1); továbbá הָיָה וַעֲלָטָה 1Móz 15:17 (JE) és sötétség lett; הָיָה הַבֹּקֶר 2Móz 10:13 (J) eljött a reggel, 19:16 (E); הַיּוֺם וַיְהִי 1Sám 1:4 és eljött a nap, amikor (l. Dr), 14:1; 2Kir 4:8, 11, 18; Jób 1:6, 18; 2:1.",
       "utvonal": "Qal/1/a"
      },
      "k": "vajehí",
@@ -15704,8 +16128,8 @@
      "gl_forras": "glosszak_heber_hu:H6440H (claude-sonnet-5-5)",
      "gyak": 2127,
      "jp": {
-      "o": "rovid",
-      "szoveg": "arc",
+      "o": "szabaly",
+      "szoveg": "elől, színe elől",
       "utvonal": null
      },
      "k": "millipné",
