@@ -78,9 +78,11 @@ def hivatkozas(ut):
 def elem_adat(ut):
     """(bájt, legfrissebb módosítás) egy elemre, a teljes részfával; hivatkozást nem követ. A közben eltűnő fájl kimarad."""
     s = os.lstat(ut)
-    meret, friss = (0 if stat.S_ISDIR(s.st_mode) else s.st_size), s.st_mtime
-    if not stat.S_ISDIR(s.st_mode) or hivatkozas(ut):
-        return meret, friss
+    if hivatkozas(ut):
+        return 0, s.st_mtime
+    if not stat.S_ISDIR(s.st_mode):
+        return s.st_size, s.st_mtime
+    meret, friss = 0, s.st_mtime
     verem = [ut]
     while verem:
         try:
