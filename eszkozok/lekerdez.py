@@ -207,6 +207,44 @@ def sir_ellenorzes(args):
               file=sys.stderr)
 
 
+KONYV_ELLENORZOTT = ("tsk", "gerinc", "scan")  # ezek ismeretlen könyvre némán n=0 sort írnának
+
+
+def _ismert_konyv(book):
+    _, hu2step = book_tables()
+    return SCOPE_TABLA_KONYV.get(book, book) in hu2step
+
+
+def konyv_ellenorzes(args):
+    """Ismeretlen könyv vagy nem elemezhető igehely a `tsk`, a `gerinc` és a `scan --szakasz`
+    alatt: hiba még a lekérdezés előtt, hogy n=0 proveniencia-sor ne keletkezzen. A könyv a
+    Konyv_normalizalo_tabla.tsv magyar rövidítése (és a „Sir”); ismert könyv üres találata
+    továbbra is n=0. A könyvtári függvényeket (parse_*) nem érinti."""
+    if args.parancs not in KONYV_ELLENORZOTT:
+        return
+    for nev in IGEHELY_ARGUMENTUMOK:
+        ertek = getattr(args, nev, None) or []
+        for hely in [ertek] if isinstance(ertek, str) else ertek:
+            try:
+                if args.parancs == "tsk":  # egy igehely, „Könyv fejezet:vers” alakban
+                    resz = hely.strip().rsplit(None, 1)
+                    if len(resz) != 2 or not resz[1][0].isdigit():
+                        raise ValueError(hely)
+                    book = resz[0]
+                else:
+                    book = parse_range(hely)[1]
+            except ValueError:
+                _konyv_hiba(hely, "nem elemezhető igehely")
+            if not _ismert_konyv(book):
+                _konyv_hiba(hely, f"ismeretlen könyv-rövidítés: {book!r}")
+
+
+def _konyv_hiba(hely, ok):
+    print(f"hiba: {hely!r} — {ok}. A Károli-rövidítés kell, szóközzel (pl. '1Móz 3:16'); a STEPBible-alak "
+          "('Gen.1.1') itt nem használható. Nem futott lekérdezés.", file=sys.stderr)
+    sys.exit(1)
+
+
 def scope_range(spec):
     """parse_range a parancssori tartományra, a könyv az adat alakjában."""
     rng = parse_range(spec)
@@ -997,6 +1035,7 @@ def futtat_naplozva(args, auditok=None, naplok_mappa=None, motivumok_tsv=None):
     """Az alparancs futtatása; --naplo esetén a kiírt proveniencia-sor(ok) naplózása.
     Hiba (érvénytelen ID/lépés, sikertelen alparancs) esetén semmit nem ír."""
     sir_ellenorzes(args)
+    konyv_ellenorzes(args)
     naplo_id = getattr(args, "naplo", None)
     lepes = getattr(args, "lepes", None)
     if naplo_id is None:
