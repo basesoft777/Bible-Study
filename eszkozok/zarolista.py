@@ -18,9 +18,11 @@ lépéseivel (`LANCOK`) beírja, és a VÉGÁLLAPOTOT méri. A repó munkafájá
 Tételek: 0. tiszta fa, érintetlen `adat/` és `konkordancia/` · 1. csere-lista (alap-commit, `cella_hash`, tanú, `regi_proba`,
 proveniencia, elavulás) · 2. próbamásolat (foltok, beírás, 0 elutasított, minden beadott sor a naplóban) · 3. utómérés
 archívummal és nélküle · 4. tesztek · 5. olvasói összevetés, 0 romlott hely · 6. négy szám · 7. minőségőr · 8. a négy lap nyitott
-helyei név szerint (D98) · 9. nincs nyitott kérdés · 12. gyors kapu.
+helyei név szerint (D98) · 9. nincs nyitott kérdés · 10. közös listaszűrő (a K5 hét tétele) · 11. gyanúlisták · 12. gyors kapu.
 
-Állapot: ÁTMENT / KIVÉTEL (név szerint várt bukás, `KIVETELEK`) / BUKOTT / NEM MÉRHETŐ / KIHAGYVA. Ami hiányzik, nem futott vagy
+Állapot: ÁTMENT / KIVÉTEL (név szerint várt bukás, `KIVETELEK`) / BUKOTT / GYANÚ / NEM MÉRHETŐ / KIHAGYVA. A GYANÚ géppel el nem
+dönthető, név szerint kiírt hely; nem átmenés, amíg a szál mappájának `zarolista_atnezett.tsv`-je (szuro, azon, itelet, indok,
+atnezte) indokkal le nem zárja; az `azon` a kiírt azonosító. Ami hiányzik, nem futott vagy
 nem olvasható, az NEM MÉRHETŐ, és az összesítő BUKOTT. A kivétel csak pontosan a felsorolt hibajelekre áll, és teszt esetén
 csak akkor, ha az alap fáján is ugyanaz bukik; a nem használt kivétel maga is bukás. Kilépési kód: 0 csak ÁTMENT összesítőnél;
 1 különben; 2, ha a futás el sem indult.
@@ -34,6 +36,7 @@ import collections
 import concurrent.futures
 import difflib
 import glob
+import hashlib
 import importlib.util
 import json
 import os
@@ -44,6 +47,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import unicodedata
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -56,7 +60,7 @@ sys.path.insert(0, ITT)
 import lxx_strong_javitas  # noqa: E402  (a nyers LXX-híd útvonala; a zárólista a tábla tartalmát nem olvassa)
 import push_elott  # noqa: E402  (a modul-említés felismerése: `gyors_tesztek`)
 
-ATMENT, BUKOTT, NEM_MERHETO, KIHAGYVA, KIVETEL = 'ÁTMENT', 'BUKOTT', 'NEM MÉRHETŐ', 'KIHAGYVA', 'KIVÉTEL'
+ATMENT, BUKOTT, NEM_MERHETO, KIHAGYVA, KIVETEL, GYANU = 'ÁTMENT', 'BUKOTT', 'NEM MÉRHETŐ', 'KIHAGYVA', 'KIVÉTEL', 'GYANÚ'
 SZALAK = 3
 GYUJTO = 'origin/claude/f241-egyadat-gyujto'
 NAPLO_CIM = '# BEOLVASZTÁSI NAPLÓ'
@@ -875,6 +879,476 @@ def tetel_kerdes(k):
     return Tetel(nev, BUKOTT if jelek else ATMENT, '', tuple(jelek))
 
 
+# ---------------------------------------------------------------- 10–11. közös listaszűrő (a két ellenőri kör ismétlődő hibái)
+HB, GR, LA = 'א-ת\u0591-\u05c7\ufb1d-\ufb4f', '\u0370-\u03ff\u1f00-\u1fff', 'A-Za-zÀ-ɏ'
+HIV_RX = re.compile(r'(?<![\d:])(\d{1,3}):(\d{1,3})((?:\s?(?:[,–-])\s?\d{1,3}(?![\d:]))*)')
+VEG = str.maketrans('ךםןףץ', 'כמנפצ')
+SZOTAR_SZAKASZ = {'Thayer': 'adat/thayer_szakaszok.tsv', 'BDB': 'adat/bdb_szakaszok.tsv'}
+FORDITASOK, BDB_HU = 'adat/forditasok.tsv', 'adat/bdb_szakasz_hu.tsv'
+LXX_KONYV = {'Bölcs': 'Wisdom of Solomon', 'Wis': 'Wisdom of Solomon', 'Sirák': 'Sirach', 'Bar': 'Baruch', 'Tób': 'Tobit', 'Jud': 'Judith',
+             '1Mak': '1 Maccabees', '2Mak': '2 Maccabees', '3Mak': '3 Maccabees', '4Mak': '4 Maccabees'}
+# a könyvnevek szótárbeli alakjai és csonkjai, amelyek a normalizáló táblában nem állnak
+KONYV_ALAK = {'Én': 'song ct cant', 'Préd': 'eccl ec', 'Mik': 'micah mi', 'Zak': 'zech ze', 'Sof': 'zeph', 'Péld': 'prov', '1Krón': '1chr 1ch', '2Krón': '2chr 2ch',
+              '1Kir': '1kin 1kings 1k', '2Kir': '2kin 2kings 2k', '1Sám': '1sam 1s', '2Sám': '2sam 2s', 'Bír': 'judg ju', 'Józs': 'josh jos', '2Móz': 'exod ex',
+              '5Móz': 'deut dt', 'Ámós': 'amos am', 'Jóel': 'joel jo', 'Jón': 'jonah jon', 'Ézs': 'isaiah is', 'Abd': 'obad ob', 'Ez': 'ezek ez', 'Zsolt': 'psalm ps',
+              '1Móz': 'gn', '3Móz': 'lv', '4Móz': 'nu', 'Ruth': 'ruth ru', 'Eszt': 'esth', 'Neh': 'ne', 'Jer': 'je', 'Hós': 'hosea ho', 'Mal': 'ma', 'Dán': 'dn'}
+NEM_CSONK = {'a', 'az', 'e', 'és', 'i', 'in', 'is', 'o', 'as', 'at', 'on', 'so', 'of', 'pl'}     # „is”: angol ige is; a többi kötő- vagy elöljárószó
+GEPI_OK_RX = re.compile(r'ELÁRVULT|nem található|Traceback|KeyError|jelöltek közt nincs')
+LATIN_CIM_RX = re.compile(r'\b(?:Quaest|Index|Indic|Lex|Lexic|Observ|Observat|Opusc|Comm|Comment|Commentt|Animadv|Disput|Dissert|Vindic|Proleg|Prolegom|Schol|Gramm|'
+                          r'Graec|graec|graecit|Thes|Thesaur|Spicil|Exercit|Epist|Specim|Synon|Emendat|Anecd|Bibl|Hist|Vit|Fragm|ad|sub)\.?(?:\s+[a-z]+\.?){0,2}\s*$')
+
+
+def commit_szoveg(gyoker, ref, rel):
+    r = subprocess.run(['git', '-C', gyoker, 'show', '%s:%s' % (ref, rel)], capture_output=True)
+    if r.returncode:
+        raise ValueError('nem olvasható: %s:%s' % (ref[:9], rel))
+    return r.stdout.decode('utf-8-sig')
+
+
+class TablaOlvaso:
+    """Egy TSV cellái kulcsoszlopok szerint; `ref` nélkül a fa mai állapota, különben a commité."""
+
+    def __init__(self, gyoker, rel, ref=None):
+        if ref:
+            szoveg = commit_szoveg(gyoker, ref, rel)
+        else:
+            with open(ut(gyoker, rel), encoding='utf-8-sig', newline='') as f:
+                szoveg = f.read()
+        sorok = [s.rstrip('\r') for s in szoveg.split('\n')]
+        sorok = [s for s in sorok if s and not (s.startswith('#') and '\t' not in s)]
+        self.fej = sorok[0].split('\t')
+        self.sorok = [s.split('\t') for s in sorok[1:]]
+        self.i = {o: n for n, o in enumerate(self.fej)}
+        self._index = {}
+
+    def mind(self, **kulcs):
+        o = tuple(sorted(kulcs))
+        if o not in self._index:
+            d, hely = collections.defaultdict(list), [self.i[x] for x in o]
+            for s in self.sorok:
+                d[tuple(s[h] if h < len(s) else '' for h in hely)].append(s)
+            self._index[o] = d
+        return self._index[o].get(tuple(kulcs[x] for x in o), [])
+
+    def cella(self, sor, mezo):
+        return sor[self.i[mezo]] if self.i[mezo] < len(sor) else ''
+
+
+class Vegallapot:
+    """A próbamásolat végállapota a szűrőnek: a lista által írt cellák előtte és utána, és az angol–magyar párok."""
+
+    def __init__(self, gyoker, ref, listak):
+        """`listak`: [(a lista neve, [sor-dict])] a beolvasztó csere-alakjában."""
+        self.gy, self.ref, self._t, self._tanu, self._mt = gyoker, ref, {}, None, None
+        self.sorok = [dict(r, _lista=nev) for nev, l in listak for r in l]
+        self.cellak = {}                                        # (tábla, kulcs, mező) -> (előtte, utána)
+        for r in self.sorok:
+            k = (r['tabla'], r['kulcs'], r['mezo'])
+            if k not in self.cellak:
+                self.cellak[k] = (self._cella(k, ref), self._cella(k, None))
+        self.konyvek = self._konyvek()
+
+    def tabla(self, rel, ref=None):
+        if (rel, ref) not in self._t:
+            self._t[rel, ref] = TablaOlvaso(self.gy, rel, ref)
+        return self._t[rel, ref]
+
+    def _cella(self, k, ref):
+        t = self.tabla(k[0], ref)
+        s = t.mind(**dict(x.split('=', 1) for x in k[1].split('|')))
+        if len(s) != 1:
+            raise ValueError('%s: a kulcs %d sorra illik: %s' % (k[0], len(s), k[1]))
+        return t.cella(s[0], k[2])
+
+    def _konyvek(self):
+        """{kisbetűs, szóköz nélküli alak: magyar rövidítés}"""
+        t, ki = self.tabla('konkordancia/Konyv_normalizalo_tabla.tsv'), {}
+        for s in t.sorok:
+            hu = t.cella(s, 'Magyar rövidítés')
+            for x in [hu, t.cella(s, 'STEPBible-rövidítés')] + t.cella(s, 'Forrás-alakok').split(',') + KONYV_ALAK.get(hu, '').split():
+                if x.strip():
+                    ki.setdefault(re.sub(r'[\s.]', '', x).lower(), hu)
+        ki.update({x.lower(): x for x in LXX_KONYV})
+        return ki
+
+    def konyv(self, szoveg):
+        """A hivatkozás előtti szövegben az utolsó könyvnév magyar rövidítése; '' , ha nincs."""
+        for m in reversed(list(re.finditer(r'((?:[1-5]\s?)?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{1,11})\.?\s+(?=\d)', szoveg))):
+            if self.konyvek.get(re.sub(r'\s', '', m[1]).lower()):
+                return self.konyvek[re.sub(r'\s', '', m[1]).lower()]
+        return ''
+
+    def tanu(self):
+        """{igehely: a versben álló Strong-számok} a TAGNT, a TAHOT és az LXX_OS bibliai kánonon kívüli könyveiből."""
+        if self._tanu is None:
+            d = collections.defaultdict(set)
+            for rel in ('konkordancia/TAGNT_kivonat.tsv', 'konkordancia/TAHOT_kivonat.tsv'):
+                t = self.tabla(rel)
+                for s in t.sorok:
+                    d[t.cella(s, 'Igehely')] |= {'%s%04d' % (a, int(n)) for a, n in re.findall(r'([GH])0*(\d+)', t.cella(s, 'Strong-szám'))}
+            vissza = {v: k for k, v in reversed(list(LXX_KONYV.items()))}
+            for u in glob.glob(ut(glob.escape(self.gy), 'konkordancia/LXX_OS/*.tsv')):
+                if os.path.basename(u).startswith('karoli_'):
+                    continue
+                t = TablaOlvaso(self.gy, 'konkordancia/LXX_OS/' + os.path.basename(u))
+                if 'igehely_lxx' not in t.i:
+                    continue
+                for s in t.sorok:
+                    k, _, cv = t.cella(s, 'igehely_lxx').rpartition(' ')
+                    if k in vissza and t.cella(s, 'strong').isdigit():
+                        d['%s %s' % (vissza[k], cv)].add('G%04d' % int(t.cella(s, 'strong')))
+            self._tanu = d
+        return self._tanu
+
+    def szamai(self, hely):
+        """Egy „Jer 9:12” alakú hely (fejezet, vers) számai a Károli és a héber számozásban is."""
+        if self._mt is None:
+            self._mt, t = collections.defaultdict(set), self.tabla('konkordancia/Karoli_versmegfeleltetes.tsv')
+            for s in t.sorok:
+                kar, mt = t.cella(s, 'igehely_karoli'), t.cella(s, 'igehely_mt')
+                if re.fullmatch(r'\d+:\d+', mt):
+                    konyv = kar.rpartition(' ')[0]
+                    self._mt[kar] |= hivatkozasok(mt)
+                    self._mt['%s %s' % (konyv, mt)] |= hivatkozasok(kar.rpartition(' ')[2])
+        return hivatkozasok(hely) | self._mt.get(hely, set())
+
+    def par(self, k):
+        """(szótár, strong, szakasz, angol mai, magyar mai) egy szakaszcellához; None, ha nem szakasz."""
+        m = dict(x.split('=', 1) for x in k[1].split('|'))
+        szotar = m.get('szotar') or next((s for s, t in SZOTAR_SZAKASZ.items() if t == k[0]), 'BDB' if k[0] == BDB_HU else '')
+        n = m.get('sorszam') or re.sub(r'^sz', '', m.get('jelentes_szam', ''))
+        if szotar not in SZOTAR_SZAKASZ or not n.isdigit():
+            return None
+        t = self.tabla(SZOTAR_SZAKASZ[szotar])
+        a = t.mind(strong=m['strong'], sorszam=n)
+        f = self.tabla(FORDITASOK)
+        h = [s for st in dict.fromkeys((m['strong'], m['strong'][0] + str(int(m['strong'][1:])))) for s in
+             f.mind(szotar=szotar, strong=st, jelentes_szam='sz' + n, mezo='forditas_hu')]
+        return (szotar, m['strong'], n, ' '.join(x for x in (t.cella(a[0], 'jel'), t.cella(a[0], 'szoveg')) if x) if a else '',
+                f.cella(h[0], 'forditas_hu') if h else '')
+
+
+def hely_nev(k):
+    m = dict(x.split('=', 1) for x in k[1].split('|') if '=' in x)
+    nyelv = 'en' if k[0] in SZOTAR_SZAKASZ.values() else 'hu' if k[0] in (FORDITASOK, BDB_HU) else os.path.basename(k[0])
+    return '%s/%s %s' % (m.get('strong') or k[1], re.sub(r'^sz', '', m.get('sorszam') or m.get('jelentes_szam') or ''), nyelv)
+
+
+def hivatkozasok(szoveg):
+    """A szövegben álló (fejezet, vers) párok, a felsorolások és tartományok kibontva."""
+    ki = set()
+    for m in HIV_RX.finditer(szoveg):
+        f, v = int(m[1]), int(m[2])
+        ki.add((f, v))
+        for jel, x in re.findall(r'([,–-])\s?(\d{1,3})', m[3]):
+            ki |= {(f, y) for y in (range(v, int(x) + 1) if jel != ',' and v < int(x) < v + 60 else [int(x)])}
+            v = int(x)
+    return ki
+
+
+def vaz(s):
+    """Héber mássalhangzóváz vagy ékezet nélküli görög szó."""
+    s = unicodedata.normalize('NFD', unicodedata.normalize('NFKC', s))
+    return ''.join(c for c in s.translate(VEG).lower() if 'א' <= c <= 'ת' or 'α' <= c <= 'ω').replace('ς', 'σ')
+
+
+def szavai(s):
+    return [x for x in (vaz(w) for w in re.split(r'[\s־,;.()\[\]]+', s)) if x]
+
+
+def rokon(a, b):
+    """Két szóváz lehet-e ugyanaz a szó (a teljes és a hiányos írás, a toldalék nem számít)."""
+    a, b = (re.sub('[וי]', '', x) or x for x in (a, b))
+    return a in b or b in a
+
+
+# Egy szűrő: Vegallapot, a nyitott lista sorai, a lánc neve -> (biztos hibák, gyanúk, megjegyzés). A gyanú géppel el nem dönthető.
+def szuro_tartomany(v, _nyitott, _lanc):
+    """K5/1: zárójeles második számból („3:12 (13)”: más számozás) tartomány („3:12–13”)."""
+    biztos, gyanu, uj_db = [], [], 0
+    rx = re.compile(r'(?<![\d:])(\d{1,3}):(\d{1,3})\s?[–-]\s?(\d{1,3})(?![\d:])')
+    for k, (elott, utan) in v.cellak.items():
+        regi = collections.Counter(m.groups() for m in rx.finditer(elott))
+        for m in rx.finditer(utan):
+            if regi[m.groups()] > 0:
+                regi[m.groups()] -= 1
+                continue
+            uj_db += 1
+            f, a, b = m.groups()
+            if not re.search(r'(?<![\d:])%s:%s\s*[(\[]\s*(?:(?:[1-5]\s?)?[^\W\d]{1,12}\.?\s+)?(?:%s:)?%s(?![\d:])' % (f, a, f, b), elott):
+                continue
+            konyv, strong = v.konyv(utan[:m.start()] + ' 1'), hely_nev(k).split('/')[0]
+            strong = strong[0] + strong[1:].zfill(4)
+            versek = [v.tanu().get('%s %s:%s' % (konyv, f, x)) for x in (a, b)]
+            nev = '%s: „%s” (%s): a régi alakban a %s zárójeles, eltérő számozású szám' % (hely_nev(k), m[0], konyv or 'ismeretlen könyv', b)
+            if None in versek:
+                gyanu.append(nev + '; tanú nem dönt')
+            elif not all(strong in x for x in versek):
+                biztos.append(nev + '; a címszó nem áll mindkét versben')
+    return biztos, gyanu, 'új tartomány: %d' % uj_db
+
+
+def hivatkozas_kornyezet(v, bal, jobb):
+    """A „[…]” szomszédja hivatkozás-e: közvetlenül előtte vagy utána könyvnév, vagy fejezet:vers áll."""
+    bal = re.sub(r'(?:\[…\]|[\s;,>().])+$', '', re.sub(r'\([^()]{0,60}\)\s*[,;]?\s*$', '', bal))
+    jobb = re.sub(r'^(?:\[…\]|[\s;,>().])+', '', re.sub(r'^\s*[,;]?\s*\([^()]{0,60}\)', '', jobb))
+    if re.search(r'\d{1,3}:\d{1,3}[\d,\s–-]*f{0,2}$', bal[-24:]) or re.match(r'(?:(?:[1-5]\s?)?[^\W\d]{1,12}\.?\s+)?\d{1,3}:\d{1,3}', jobb):
+        return True
+    m = re.search(r'((?:[1-5]\s?)?[^\W\d]{2,12})\.?$', bal)
+    return bool(m and re.sub(r'\s', '', m[1]).lower() in v.konyvek and m[1][:1].upper() == m[1][:1])
+
+
+def szuro_mondat(v, nyitott, lanc):
+    """K5/2: a szócikk végi mondat („… kiesett egy igehely”) csak ott igaz, ahol a jel hivatkozások között áll."""
+    gyanu, db = [], 0
+    if lanc not in MONDATOS_LANCOK:
+        uj = sum(b.count('[…]') > a.count('[…]') for a, b in v.cellak.values())
+        return [], [], 'a lánc nem ír igehely-mondatot; új „[…]” jelű cella: %d' % uj
+    nyitva = {(r['strong'], r['szakasz']) for r in nyitott if '[…]' in r.get('uj', '')}
+    for k, (elott, utan) in v.cellak.items():
+        if k[0] not in (FORDITASOK, BDB_HU) or utan.count('[…]') <= elott.count('[…]'):
+            continue                                            # a mondat a magyar szócikk végén áll
+        for m in re.finditer(re.escape('[…]'), utan):
+            db += 1
+            if not hivatkozas_kornyezet(v, utan[max(0, m.start() - 90):m.start()], utan[m.end():m.end() + 90]):
+                h = hely_nev(k)
+                if tuple(h.split(' ')[0].split('/')) not in nyitva:
+                    gyanu.append('%s: „%s”: a jel környezete nem hivatkozás' % (h, utan[max(0, m.start() - 40):m.end() + 25]))
+    return [], gyanu, 'megnézett jel: %d' % db
+
+
+def szuro_osszetapadt(v, _nyitott, _lanc):
+    """K5/3: ahol az angol szakaszban a görög vagy héber szó mellett szóköz áll, a magyar pár ne írja egybe; és a lista írta cellában a
+    görög–héber futam ne tapadjon latin betűhöz."""
+    biztos, gyanu, latott = [], [], set()
+    idegen = re.compile('[%s%s]' % (HB, GR))
+    tapad = re.compile('(?:[%s]+[%s]+|[%s]+[%s]+)(?=[%s])' % (HB, LA, GR, LA, LA) + '|[%s][%s%s]' % (LA, HB, GR))
+    for k, (elott, utan) in v.cellak.items():
+        p = v.par(k)
+        if p and p[:3] not in latott:
+            latott.add(p[:3])
+            angol, magyar = p[3], p[4]
+            szavak = angol.split()
+            for a, b in zip(szavak, szavak[1:]):
+                a, b = a.strip('.,;:()[]<>'), b.strip('.,;:()[]<>')
+                if a and b and idegen.search(a[-1]) and idegen.search(b) and a + b in magyar and a + ' ' + b not in magyar and a + b not in angol:
+                    biztos.append('%s/%s hu: „%s” az angolban külön: „%s %s”' % (p[1], p[2], a + b, a, b))
+        regi = collections.Counter(m[0] for m in tapad.finditer(elott))
+        for m in tapad.finditer(utan):
+            uj = regi[m[0]] < 1
+            regi[m[0]] -= 1
+            resz = utan[max(0, m.start() - 12):m.end() + 12]
+            (biztos if uj else gyanu).append('%s: „%s”: %s összetapadt írások' % (hely_nev(k), resz, 'a lista írta' if uj else 'már előtte is'))
+    return biztos, gyanu, 'megnézett szakaszpár: %d' % len(latott)
+
+
+def szuro_hash(v, _nyitott, _lanc):
+    """K5/4: a végállapot minden szakaszos fordítássorának `forras_hash`-e a mai angol szakaszé, akár írta a lánc, akár nem."""
+    biztos, db = [], 0
+    szotarak = {s for s, t in SZOTAR_SZAKASZ.items() if any(k[0] == t or k[0] == FORDITASOK and 'szotar=' + s in k[1] or k[0] == BDB_HU and s == 'BDB'
+                                                              for k in v.cellak)}
+    if not szotarak:
+        return [], [], 'a lista nem ír szakaszt'
+    f = v.tabla(FORDITASOK)
+    regi_f = {tuple(s[f.i[o]] for o in ('szotar', 'strong', 'entry_id', 'jelentes_szam')): f.cella(s, 'forras_hash') for s in v.tabla(FORDITASOK, v.ref).sorok
+              if len(s) == len(f.fej) and f.cella(s, 'mezo') == 'forditas_hu'}
+
+    def sha(t, strong, n):
+        s = t.mind(strong=strong, sorszam=n)
+        return hashlib.sha1(' '.join(x for x in (t.cella(s[0], 'jel'), t.cella(s[0], 'szoveg')) if x).encode('utf-8')).hexdigest() if len(s) == 1 else None
+    for s in f.sorok:
+        szotar, n = f.cella(s, 'szotar'), f.cella(s, 'jelentes_szam')
+        if szotar not in szotarak or f.cella(s, 'mezo') != 'forditas_hu' or not re.fullmatch(r'sz\d+', n):
+            continue
+        strong = f.cella(s, 'strong')
+        strong = strong[0] + strong[1:].zfill(4)
+        mai = sha(v.tabla(SZOTAR_SZAKASZ[szotar]), strong, n[2:])
+        if mai is None:
+            continue
+        db += 1
+        if f.cella(s, 'forras_hash') != mai:
+            regen = regi_f.get(tuple(f.cella(s, o) for o in ('szotar', 'strong', 'entry_id', 'jelentes_szam')))
+            elotte = regen == sha(v.tabla(SZOTAR_SZAKASZ[szotar], v.ref), strong, n[2:])
+            biztos.append('%s %s/%s: elavult forras_hash (%s)' % (szotar, strong, n[2:], 'a lista után lett az' if elotte else 'már a lista előtt'))
+    return biztos, [], 'megnézett fordítássor: %d; a lista után lett elavult: %d' % (db, sum('a lista után' in x for x in biztos))
+
+
+def szuro_proba(v, _nyitott, _lanc):
+    """K5/5: a „hibás” ítélet mögött lefutott próba áll, és a héber alak próbája a cella végső hivatkozásán futott."""
+    biztos, gyanu, db = [], [], 0
+    for r in v.sorok:
+        x = r.get('regi_proba', '').split('::')
+        if len(x) < 3:
+            continue
+        db += 1
+        nev = '%s %s. sor, %s' % (r['_lista'], r['_sor'], hely_nev((r['tabla'], r['kulcs'], r['mezo'])))
+        if x[0] == 'hibas' and x[2].startswith('nem_keresheto'):
+            biztos.append('%s: „hibas” ítélet lefutott próba nélkül (%s)' % (nev, x[2][:70]))
+        elif x[2] == 'gepi':
+            helyek = set().union(*(v.szamai(h.strip()) for h in x[1].split(';')))
+            if helyek and not helyek & hivatkozasok(v.cellak[r['tabla'], r['kulcs'], r['mezo']][1]):
+                gyanu.append('%s: a próba helye (%s) nem áll a cella végső szövegében' % (nev, x[1]))
+    return biztos, gyanu, 'megnézett próba: %d' % db
+
+
+KETTOZOTT_RX = re.compile(r'(?<![^\W\d_])((?:(?<![\d:])[1-5]\s?)?[^\W\d_]{1,8})\.?\s+((?:[1-5]\s?)?[A-ZÁÉÍÓÖŐÚÜŰ][^\W\d_]{0,11})\.?\s+\d{1,3}:\d{1,3}')
+
+
+def kettozottek(v, szoveg):
+    """[(csonk, könyvnév, környezet)]: a hivatkozás könyvneve előtt ugyanannak a könyvnek a csonkja vagy neve áll."""
+    ki = []
+    for m in KETTOZOTT_RX.finditer(szoveg):
+        cs, k = (re.sub(r'\s', '', x).lower() for x in m.groups())
+        konyv = v.konyvek.get(k)
+        if not konyv or cs in NEM_CSONK or len(cs) < 2:
+            continue
+        nevek = [n for n, h in v.konyvek.items() if h == konyv]
+        szam = cs[:1] if cs[:1].isdigit() else ''
+        if any(n.startswith(cs) for n in nevek) or szam and any(n.startswith(szam) and set(cs[1:]) <= set(n[1:]) for n in nevek):
+            ki.append((m[1], m[2], m[0]))
+    return ki
+
+
+def szuro_kettozott(v, _nyitott, _lanc):
+    """K5/6: az új könyvnév előtt nem maradhat a régi csonk („Jer Jer 8:2”)."""
+    biztos, gyanu = [], []
+    for k, (elott, utan) in v.cellak.items():
+        regi = collections.Counter(kettozottek(v, elott))
+        for x in kettozottek(v, utan):
+            if regi[x] > 0:
+                regi[x] -= 1
+                gyanu.append('%s: „%s”: már a lista előtt is kettőzött' % (hely_nev(k), x[2]))
+            else:
+                biztos.append('%s: „%s”: kettőzött könyvnév' % (hely_nev(k), x[2]))
+    return biztos, gyanu, 'megnézett cella: %d' % len(v.cellak)
+
+
+# Döntés szerint név szerint nyitott helyek, amelyeknek a nyitott listán állniuk kell (forrás: ELLENOR_KI23_5.md 2. tétele, a KI23_5_dontesek alapján)
+NYITOTT_KELL = {'bdb_igehely': ('H4671/7', 'H8382/5', 'H3190/', 'H6213/15', 'H1931/13', 'H4758/5')}
+MONDATOS_LANCOK = ('thayer',)       # a szócikk végén: „A […] helyen a forrásszövegből kiesett egy igehely.” (D84)
+
+
+def szuro_nyitott(v, nyitott, lanc):
+    """K5/7: a nyitott sor cellájában ma a régi alak áll, az oka tartalmi, és minden döntés szerint nyitott hely rajta van."""
+    biztos, gyanu, van = [], [], set()
+    irt = {(k[0], hely_nev(k).split(' ')[0]) for k in v.cellak}
+    for r in nyitott:
+        hely = '%s/%s' % (r['strong'], r['szakasz'])
+        van |= {hely, r['strong'] + '/'}
+        if not r['ok'].strip() or r['ok'].strip() == '-':
+            biztos.append('%s: nyitott sor ok nélkül' % hely)
+        elif GEPI_OK_RX.search(r['ok']):
+            biztos.append('%s: gépi üzenet az ok helyén: %s' % (hely, r['ok'][:80]))
+        if not r.get('regi') or not r['szakasz'].isdigit() or r['regi'] == r.get('uj'):
+            continue
+        szotar = 'Thayer' if r['strong'].startswith('G') else 'BDB'
+        rel = SZOTAR_SZAKASZ[szotar]
+        p = v.par((rel, 'strong=%s|sorszam=%s' % (r['strong'], r['szakasz']), 'szoveg'))
+        szovegek = [x for x, nyelv in zip(p[3:], ('angol', 'magyar')) if r.get('nyelv', '') in ('', '-', nyelv, {'angol': 'en', 'magyar': 'hu'}[nyelv], 'hu+en')]
+        sz = [unicodedata.normalize('NFD', x) for x in szovegek if x]
+        regi, uj = (unicodedata.normalize('NFD', r.get(o, '')) for o in ('regi', 'uj'))
+        if sz and not any(regi in x for x in sz):
+            if uj and any(uj in x for x in sz):
+                biztos.append('%s: rendezett, mégis nyitott: a cellában már a „%s” áll' % (hely, r['uj'][:60]))
+            else:
+                gyanu.append('%s: a régi alak nem áll a cellában: „%s”%s' % (hely, r['regi'][:60], ' (a lista írta a szakaszt)' if (rel, hely) in irt else ''))
+    biztos += ['%s: döntés szerint nyitott, de nincs a listán' % x for x in NYITOTT_KELL.get(lanc, ()) if x not in van]
+    return biztos, gyanu, 'nyitott sor: %d' % len(nyitott)
+
+
+def szuro_tanuidezet(v, _nyitott, _lanc):
+    """Gyanúlista: a tanúidézet egyetlen betű, más szó, a sorrendet nem mutató egy szó, vagy nem írja ki az új számot."""
+    gyanu, db = [], 0
+    for r in v.sorok:
+        tetelek = [t.split('::', 3) for t in r['tanuk'].split(' ;; ')]
+        tetelek = [t for t in tetelek if len(t) == 4 and t[0] not in ('THAYER', 'ATEMELT', 'ALAKI')]
+        if not tetelek:
+            continue
+        db += 1
+        regi, uj = szavai(r['regi']), szavai(r['uj'])
+        igazol = [t for t in tetelek if t[2] == 'igazol']
+        baj = []
+        if (regi or uj) and regi != uj and not igazol:
+            baj.append('egy tanú sem igazol')
+        for t in tetelek:
+            q = szavai(t[3])
+            if q and sum(map(len, q)) == 1 and '׳' not in t[3]:          # a „פ׳” a szócikk szavának rövidítése
+                baj.append('egybetűs idézet: %s %s „%s”' % (t[0], t[1], t[3]))
+            elif q and (regi or uj) and regi != uj and not any(rokon(a, b) for a in q for b in set(regi + uj) if min(len(a), len(b)) > 1):
+                baj.append('más szó: %s %s „%s”' % (t[0], t[1], t[3][:40]))
+        if len(uj) > 1 and sorted(regi) == sorted(uj) and regi != uj and igazol and not any(len(szavai(t[3])) > 1 for t in igazol):
+            baj.append('a sorrendet egyetlen szó idézete nem igazolja')
+        if r['ok'] == 'igehely':
+            for t in tetelek:
+                # a fejezet az idézet előtt is állhat („v 22”), a versszámnak benne kell lennie
+                hianyzik = {h[1] for h in hivatkozasok(r['uj']) - hivatkozasok(r['regi'])} - {int(x) for x in re.findall(r'\d+', t[3])}
+                if t[0] == 'SEFARIA_BDB' and hianyzik:
+                    baj.append('az idézetben nincs benne: %s: „%s”' % (', '.join(map(str, sorted(hianyzik))), t[3][:40]))
+        if baj:
+            gyanu.append('%s %s. sor, %s: %s' % (r['_lista'], r['_sor'], hely_nev((r['tabla'], r['kulcs'], r['mezo'])), '; '.join(baj)))
+    return [], gyanu, 'megnézett tanús sor: %d' % db
+
+
+def szuro_latin_cim(v, _nyitott, _lanc):
+    """Gyanúlista: névalak-magyarítás latin műcím vagy rövidítés mellett („Quaest. Lucian” → „Quaest. Lukianosz”)."""
+    gyanu, db = [], 0
+    for r in v.sorok:
+        if not re.fullmatch(r'[%s .\'’-]+' % LA, r['regi']) or not re.fullmatch(r'[%s .\'’-]+' % LA, r['uj']) or r['tabla'] not in (FORDITASOK, BDB_HU):
+            continue
+        db += 1
+        utan = v.cellak[r['tabla'], r['kulcs'], r['mezo']][1]
+        for m in re.finditer(r'(?<!\w)%s(?!\w)' % re.escape(r['uj']), utan):
+            if LATIN_CIM_RX.search(utan[max(0, m.start() - 40):m.start()]):
+                gyanu.append('%s %s. sor, %s: „%s” → „%s”: „%s”' % (r['_lista'], r['_sor'], hely_nev((r['tabla'], r['kulcs'], r['mezo'])), r['regi'], r['uj'],
+                                                            utan[max(0, m.start() - 30):m.end() + 10]))
+                break
+    return [], gyanu, 'megnézett névcsere: %d' % db
+
+
+SZUROK = (('10. szűrő: hamis tartomány', szuro_tartomany), ('10. szűrő: hamis „kiesett igehely” mondat', szuro_mondat),
+          ('10. szűrő: összetapadt szavak', szuro_osszetapadt), ('10. szűrő: elavult forras_hash', szuro_hash),
+          ('10. szűrő: próba nélküli „hibas”', szuro_proba), ('10. szűrő: kettőzött könyvnév', szuro_kettozott),
+          ('10. szűrő: a nyitott lista valódisága', szuro_nyitott), ('11. gyanúlista: tanúidézet', szuro_tanuidezet),
+          ('11. gyanúlista: latin műcím magyarítása', szuro_latin_cim))
+ATNEZETT = 'zarolista_atnezett.tsv'     # a szál mappájában: szuro, azon, itelet (jo), indok, atnezte; soronként egy átnézett gyanú
+
+
+def gyanu_azon(nev, szoveg):
+    return hashlib.sha1((nev + '|' + szoveg).encode('utf-8')).hexdigest()[:12]
+
+
+def szuro_tetelek(v, nyitott, lanc, atnezett=()):
+    """A szűrők tételei. Biztos hiba: BUKOTT. Gyanú: GYANÚ, név szerint, azonosítóval; csak a szál átnézett-listájának indokolt sora
+    zárja le. A lista nem használt sora is hiba (elavult vagy téves átnézés)."""
+    ki, jo, baj = [], {}, []
+    for r in atnezett:
+        if r['itelet'] != 'jo' or len(r['indok'].split()) < 3 or not r['atnezte'].strip():
+            baj.append('%s: hiányos átnézés (jo ítélet, legalább háromszavas indok és név kell)' % r['azon'])
+        else:
+            jo[r['azon']] = r
+    for nev, f in SZUROK:
+        try:
+            biztos, gyanu, megj = f(v, nyitott, lanc)
+        except Exception as e:                      # egy szűrő hibája ne vigye el a többit; átmenés nem lehet belőle
+            ki.append(Tetel(nev, NEM_MERHETO, '%s: %s' % (type(e).__name__, str(e)[:200])))
+            continue
+        nyers = [(gyanu_azon(nev, g), g) for g in dict.fromkeys(gyanu)]
+        elo = [(a, g) for a, g in nyers if jo.pop(a, None) is None]
+        jelek = ['hiba: ' + b for b in dict.fromkeys(biztos)] + ['gyanú [%s]: %s' % x for x in elo]
+        megj += '; biztos hiba: %d, gyanú: %d, átnézve: %d' % (len(set(biztos)), len(elo), len(nyers) - len(elo))
+        ki.append(Tetel(nev, BUKOTT if biztos else GYANU if elo else ATMENT, megj, tuple(jelek)))
+    baj += ['%s: az átnézett gyanú ma nem áll fenn' % a for a in jo]
+    if baj:
+        ki.append(Tetel('11. átnézett gyanúk listája', BUKOTT, '', tuple(baj)))
+    return ki
+
+
+def tetel_szuro(k):
+    listak = [(f, tsv(ut(k.proba, k.rel(f)))[2]) for f, _l, fajta in k.leiras['listak'] if fajta != 'sorlista']
+    atnezett = tsv(ut(k.proba, k.rel(ATNEZETT)))[2] if os.path.exists(ut(k.proba, k.rel(ATNEZETT))) else []
+    return szuro_tetelek(Vegallapot(k.proba, k.alap, listak), nyitott_sorok(k), k.lanc, atnezett)
+
+
 # ---------------------------------------------------------------- 12. kapu
 def tetel_kapu(k, nelkul, pr_cim):
     """A gyors kapu ír a fába (`helyorzo_atiras.py --ir`, `generalt_nezetek.py --ir`), ezért saját klónban fut."""
@@ -917,7 +1391,7 @@ def kivetelek_alkalmazasa(k, tetelek, kivetelek=None):
 # ezek nélkül nincs ÁTMENT, akkor sem, ha a futás hibából kihagyta őket (a név eleje)
 KOTELEZO = ('0. tiszta fa', '1. csere-lista', '2. próbamásolat', '3. utómérés, archívummal', '3. utómérés, --archivum-nelkul',
             '4. teszt: ', '5. olvasói összevetés', '6. négy szám', '7. minőségőr', '8. a négy lap', '9. nincs nyitott kérdés',
-            '12. gyors kapu')
+            '10. szűrő: ', '11. gyanúlista: ', '12. gyors kapu')
 
 
 def vegeredmeny(tetelek, reszleges=False):
@@ -954,7 +1428,8 @@ def masolat_feladatok(k):
     ki += [('4. teszt: ' + m, Tetel, '4. teszt: ' + m, NEM_MERHETO, 'a lánc leírásában áll, de nincs ilyen fájl ezen az ágon') for m in hianyzo]
     ki += [('5. olvasói összevetés: %s' % (o if o == 'BDB' else o[0]), tetel_olvaso, k, o, i) for i, o in enumerate(k.leiras['olvaso'])]
     ki += [('6. négy szám: ' + x, tetel_negy, k, x) for x in k.leiras['negy_szam']]
-    ki += [('8. a négy lap nyitott helyei (D98)', tetel_negy_lap, k), ('9. nincs nyitott kérdés', tetel_kerdes, k)]
+    ki += [('8. a négy lap nyitott helyei (D98)', tetel_negy_lap, k), ('9. nincs nyitott kérdés', tetel_kerdes, k),
+           ('10. szűrő', tetel_szuro, k)]
     return ki
 
 
@@ -971,7 +1446,7 @@ def futas(k, ref_adott=False, csak=(), kapu_nelkul=False, pr_cim=''):
         tetelek += [Tetel(n, NEM_MERHETO, k.hiba) for n in KOTELEZO[3:-1]]
     else:
         elotte = git(k.proba, 'status', '--porcelain', '-uno')
-        feladatok = [f for f in masolat_feladatok(k) if kell(f[0]) or f[0].startswith('6.') and kell('7.')]
+        feladatok = [f for f in masolat_feladatok(k) if kell(f[0]) or f[0].startswith('6.') and kell('7.') or f[0].startswith('10.') and kell('11.')]
         with concurrent.futures.ThreadPoolExecutor(SZALAK) as tar:
             for j in [tar.submit(biztosan, f[0], f[1], *f[2:]) for f in feladatok]:
                 tetelek += j.result()

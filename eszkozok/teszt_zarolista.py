@@ -103,7 +103,7 @@ PROV = 'scope=x | forras=y | ts=2026-12-24'
 def sor(**kw):
     r = dict(tabla='adat/proba_tabla.tsv', kulcs='strong=G0001', mezo='szoveg', elofordulas='1/1', regi='1:1', uj='1:2',
              ok='igehely', tanuk='TAGNT::Mt 1:2::igazol::x', indok='indok', proveniencia=PROV,
-             regi_proba='hibas::Mt 1:1::gepi', cella_hash=SHA)
+             regi_proba='hibas::Mt 1:2::gepi', cella_hash=SHA)
     r.update(kw)
     return '\t'.join(r[o] for o in FEJ.strip().split('\t')) + '\n'
 
@@ -141,11 +141,13 @@ class Proba(unittest.TestCase):
                        ('eszkozok/azonossag/teszt_azonossag.py', AZON), ('eszkozok/lexikon_general.py', LG),
                        ('eszkozok/ellenoriz.py', '_strong_padded = str\n'),
                        ('eszkozok/general.py', 'tsv_beolvas = lambda u: (0, [])\nelofordulasok_id_szerint = lambda s: {}\n'),
-                       ('adat/proba_tabla.tsv', 'strong\tszoveg\nG0001\trégi 1:1\n'), ('adat/masik.tsv', 'a\n1\n')):
+                       ('adat/proba_tabla.tsv', 'strong\tszoveg\nG0001\trégi 1:1\n'), ('adat/masik.tsv', 'a\n1\n'),
+                       ('konkordancia/Konyv_normalizalo_tabla.tsv', 'STEPBible-rövidítés\tMagyar rövidítés\tForrás-alakok\nMat\tMt\t\n'),
+                       ('konkordancia/Karoli_versmegfeleltetes.tsv', 'igehely_karoli\tigehely_mt\n')):
             ir(self.g, rel, t)
         self.alap = self.commit()
         for rel, t in ((M + 'csere.tsv', '# alap=%s | ts=2026-12-24\n%s%s' % (self.alap, FEJ, sor())), (M + 'osszevet.py', OLVASO),
-                       (M + 'nyitott.tsv', '# p\nstrong\tszakasz\tregi\tuj\tok\nG0001\tsz1\ta\tb\tnem dönthető\n'),
+                       (M + 'nyitott.tsv', '# p\nstrong\tszakasz\tregi\tuj\tok\nG0001\tsz1\t\t\tnem dönthető\n'),
                        (M + 'negy_lap.tsv', '# p\nlap\tstrong\tok\nHAMART-001\tG0001\tnem dönthető\n'),
                        (M + 'JELENTES.md', 'Kész.\n\nNyitott kérdés: nincs\n'),
                        (M + 'folt/01.patch', '--- a/eszkozok/modul_x.py\n+++ b/eszkozok/modul_x.py\n@@ -1 +1 @@\n-A = 1\n+A = 2\n')):
@@ -242,6 +244,10 @@ class Proba(unittest.TestCase):
                 self.assertIn(nev, ' | '.join(Z.lista_hibak(k, 'csere.tsv', 'csere', self.g)[0]))
         self.commit()
         self.bukik('1. csere-lista', Z.BUKOTT, '--csak', '1.')
+        # a listaszűrő a teljes menetben is fut, és a hibája az összesítőt buktatja
+        ir(self.g, M + 'csere.tsv', fej + sor(regi_proba='hibas::Mt 1:2::nem_keresheto: nem héber szó változik'))
+        self.commit()
+        self.bukik('10. szűrő: próba nélküli', Z.BUKOTT, '--csak', '10.')
 
     def test_fajlhianyok(self):
         R, N = Z.BUKOTT, Z.NEM_MERHETO
@@ -378,6 +384,155 @@ class Egyseg(unittest.TestCase):
             with self.subTest(lanc):
                 self.assertTrue(all(l[m] for m in ('mappa', 'listak', 'lepesek', 'tablak', 'tesztek', 'olvaso', 'negy_szam', 'nyitott',
                                                    'negy_lap', 'jelentes')))
+
+
+class Szuro(unittest.TestCase):
+    """A közös listaszűrő: minden tételre a két ellenőri kör valódi lelete (bukik vagy gyanú) és a javított alakja (átmegy)."""
+
+    def setUp(self):
+        d = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.addCleanup(d.cleanup)
+        self.g = d.name
+        # az „előtte” állapot git nélkül, a memóriából jön
+        self.enterContext(mock.patch.object(Z, 'commit_szoveg', lambda _g, _ref, rel: self.elotte[rel]))
+        for rel, t in (
+                ('konkordancia/Konyv_normalizalo_tabla.tsv', 'STEPBible-rövidítés\tMagyar rövidítés\tTeljes magyar könyvnév\tForrás-alakok\n'
+                 'Jer\tJer\tx\t\nSng\tÉn\tx\tCant, Songs\nLuk\tLuk\tx\t\nMic\tMik\tx\t\nEcc\tPréd\tx\t\n1Ki\t1Kir\tx\t1 Ki\n2Ch\t2Krón\tx\t\nMat\tMt\tx\t\n'),
+                ('konkordancia/TAGNT_kivonat.tsv', 'Igehely\tStrong-szám\nMt 1:1\tG0976\nMt 1:2\tG0976\n'),
+                ('konkordancia/TAHOT_kivonat.tsv', 'Igehely\tStrong-szám\nJer 8:2\tH6912\n'),
+                ('konkordancia/Karoli_versmegfeleltetes.tsv', 'igehely_karoli\tigehely_mt\nJer 9:12\t9:11\n'),
+                ('konkordancia/LXX_OS/wisdom.tsv', 'igehely_lxx\tstrong\nWisdom of Solomon 3:12\t1944\nWisdom of Solomon 3:13\t2919\n')):
+            ir(self.g, rel, t)
+
+    def tablak(self, cellak, i):
+        """`cellak`: {(strong, szakasz): (angol előtte, angol utána, magyar előtte, magyar utána[, a fordítás hash-e])}"""
+        sor = {'Thayer': [], 'BDB': []}
+        ford = []
+        for (st, n), c in cellak.items():
+            sz = 'Thayer' if st[0] == 'G' else 'BDB'
+            sor[sz].append('\t'.join((st, n, '', c[i])))
+            h = c[4] if len(c) > 4 else hashlib.sha1(c[i].encode()).hexdigest()
+            ford.append('\t'.join((sz, st, st, 'sz' + n, 'forditas_hu', c[2 + i], h)))
+        for sz, rel in Z.SZOTAR_SZAKASZ.items():
+            ir(self.g, rel, '\n'.join(['strong\tsorszam\tjel\tszoveg'] + sor[sz]) + '\n')
+        ir(self.g, Z.FORDITASOK, '\n'.join(['# gyorsítótár', 'szotar\tstrong\tentry_id\tjelentes_szam\tmezo\tforditas_hu\tforras_hash'] + ford) + '\n')
+
+    def szur(self, f, cellak, nyitott=(), lanc='thayer', **mezok):
+        """Egy szűrő (biztos, gyanú) száma; minden megváltozott cellára egy listasor kerül, a `mezok` értékeivel."""
+        self.tablak(cellak, 0)
+        self.elotte = {}
+        for rel in (Z.FORDITASOK, *Z.SZOTAR_SZAKASZ.values()):
+            with open(os.path.join(self.g, *rel.split('/')), encoding='utf-8') as x:
+                self.elotte[rel] = x.read()
+        self.tablak(cellak, 1)
+        sorok = []
+        for (st, n), c in cellak.items():
+            sz = 'Thayer' if st[0] == 'G' else 'BDB'
+            for a, b, rel, kulcs, mezo in ((c[0], c[1], Z.SZOTAR_SZAKASZ[sz], 'strong=%s|sorszam=%s' % (st, n), 'szoveg'),
+                                           (c[2], c[3], Z.FORDITASOK, 'szotar=%s|strong=%s|entry_id=%s|jelentes_szam=sz%s|mezo=forditas_hu' % (sz, st, st, n), 'forditas_hu')):
+                if a != b:
+                    sorok.append(dict(dict(tabla=rel, kulcs=kulcs, mezo=mezo, regi=a, uj=b, ok='x', tanuk='-', regi_proba='-', _sor='1'), **mezok))
+        v = Z.Vegallapot(self.g, 'HEAD', [('lista', sorok)])
+        return tuple(map(len, f(v, list(nyitott), lanc)[:2]))
+
+    def test_tartomany(self):
+        regi, hu = '(Bölcs 3:12 ( Bölcs 3:13 ); Bölcs 14:8>;', '(Bölcs %s; 14:8;'
+        self.assertEqual(self.szur(Z.szuro_tartomany, {('G1944', '2'): ('x', 'x', regi, hu % '3:12–13')}), (1, 0))
+        self.assertEqual(self.szur(Z.szuro_tartomany, {('G1944', '2'): ('x', 'x', regi, hu % '3:12 (3:13)')}), (0, 0))
+        # mindkét versben ott a szó: valódi tartomány; tanú nélkül gyanú; zárójel nélküli felsorolásból lett tartomány rendben
+        self.assertEqual(self.szur(Z.szuro_tartomany, {('G0976', '2'): ('x', 'x', 'Mt 1:1 (2);', 'Mt 1:1-2;')}), (0, 0))
+        self.assertEqual(self.szur(Z.szuro_tartomany, {('G0976', '2'): ('x', 'x', 'Mt 9:1 (2);', 'Mt 9:1-2;')}), (0, 1))
+        self.assertEqual(self.szur(Z.szuro_tartomany, {('G1944', '2'): ('x', 'x', 'Bölcs 3:12, 13;', 'Bölcs 3:12–13;')}), (0, 0))
+
+    def test_mondat(self):
+        cimszo = {('G2899', '2'): ('x', 'x', '(B. D. a kifejezésnél, ; Edersheim, Jesus the', '(B. D. a kifejezésnél, […]; Edersheim, Jesus the')}
+        evszam = {('G2882', '2'): ('x', 'x', 'az akhájai háborúban, ; de egy évszázad', 'az akhájai háborúban, […]; de egy évszázad')}
+        jo = {('G0565', '4'): ('x', 'x', 'Mt 26:36; Mt 27:5 (), ; Luk 5:14. b.', 'Mt 26:36; Mt 27:5 (), […]; Luk 5:14. b.')}
+        self.assertEqual(self.szur(Z.szuro_mondat, cimszo), (0, 1))
+        self.assertEqual(self.szur(Z.szuro_mondat, evszam), (0, 1))
+        self.assertEqual(self.szur(Z.szuro_mondat, jo), (0, 0))
+        # név szerint nyitott hely nem gyanú; más lánc nem ír mondatot
+        self.assertEqual(self.szur(Z.szuro_mondat, cimszo, [{'strong': 'G2899', 'szakasz': '2', 'uj': ', […];'}]), (0, 0))
+        self.assertEqual(self.szur(Z.szuro_mondat, cimszo, lanc='bdb_jel'), (0, 0))
+
+    def test_osszetapadt(self):
+        self.assertEqual(self.szur(Z.szuro_osszetapadt, {('G4407', '2'): ('ἀστήρ πρωι', 'ἀστήρ πρωι ὁ πρωινός', 'csillag πρωιὁ πρωινός', 'csillag πρωιὁ πρωινός')}), (1, 0))
+        self.assertEqual(self.szur(Z.szuro_osszetapadt, {('G4407', '2'): ('ἀστήρ πρωι', 'ἀστήρ πρωι ὁ πρωινός', 'csillag πρωιὁ πρωινός', 'csillag πρωι ὁ πρωινός')}), (0, 0))
+        # a lista írta latin–görög és héber tapadás; a régebbi csak gyanú
+        self.assertEqual(self.szur(Z.szuro_osszetapadt, {('G4404', '2'): ('ἅμα Mat 20:1', 'ἅμα πρωιMat 20:1', 'x', 'x')}), (1, 0))
+        self.assertEqual(self.szur(Z.szuro_osszetapadt, {('H4478', '2'): ('accusative אֲ', 'accusativeהֶאֱכִילְךָ', 'x', 'x')}), (1, 0))
+        self.assertEqual(self.szur(Z.szuro_osszetapadt, {('G4102', '8'): ('πιστόςet a', 'πιστόςet b', 'x', 'x')}), (0, 1))
+
+    def test_hash(self):
+        c = {('G4151', '6'): ('a', 'ab', 'x', 'x', hashlib.sha1(b'a').hexdigest()), ('G3778', '4'): ('c', 'c', 'y', 'y', '0' * 40), ('G0001', '1'): ('d', 'd', 'z', 'z')}
+        self.assertEqual(self.szur(Z.szuro_hash, c), (2, 0))        # a lista után elavult, és a régen elavult is
+        self.assertEqual(self.szur(Z.szuro_hash, {('G4151', '6'): ('a', 'ab', 'x', 'x', hashlib.sha1(b'ab').hexdigest())}), (0, 0))
+
+    def test_proba(self):
+        c = {('H8609', '3'): ('Eccl 3:6; x', 'Eccl 3:7; y', 'x', 'x')}
+        for proba, vart in (('hibas::Préd 3:7::nem_keresheto: nem héber szó változik', (1, 0)), ('hibas::Préd 3:6::gepi', (0, 1)),
+                            ('hibas::Préd 3:7::gepi', (0, 0)), ('nem_eldontheto::Préd 3:7::nem_keresheto: x::kezi: a | 2026-12-24 | b c d', (0, 0))):
+            self.assertEqual(self.szur(Z.szuro_proba, c, regi_proba=proba), vart, proba)
+        self.assertEqual(self.szur(Z.szuro_proba, {('H2450', '7'): ('Jer 9:11 x', 'Jer 9:11 y', 'x', 'x')}, regi_proba='hibas::Jer 9:12::gepi'), (0, 0))
+
+    def test_kettozott(self):
+        for a, b in (('15:15Jer 8:2', '15:15Jer Jer 8:2'), ('ct 4:8', 'ct Song 4:8'), ('MI 1:11', 'MI Micah 1:11'), ('EC 1:17', 'EC Eccl 1:17'),
+                     ('1 k 7:1', '1 k 1Kin 7:1'), ('2 h 26:20', '2 h 2Chr 26:20')):
+            self.assertEqual(self.szur(Z.szuro_kettozott, {('H6912', '5'): (a, b, 'x', 'x')}), (1, 0), b)
+        for b in ('15:15; Jer 8:2', 'in Jer 8:2', 'pl. Préd 1:1', 'L Luk 12:27', 'Song 4:8; Eccl 1:17', 'cf. Luk 5:14'):
+            self.assertEqual(self.szur(Z.szuro_kettozott, {('H6912', '5'): ('x', b, 'x', 'x')}), (0, 0), b)
+
+    def test_nyitott(self):
+        c = {('H0739', '2'): ('régi', 'új', 'x', 'x'), ('H7580', '4'): ('marad Joel 3:16', 'marad Joel 3:16', 'x', 'x')}
+        n = lambda **k: [dict(dict(strong='H7580', szakasz='4', regi='Joel 3:16', uj='Joel 4:16', ok='két tanú ellentmond', nyelv='angol'), **k)]  # noqa: E731
+        f = lambda s, lanc='thayer': self.szur(Z.szuro_nyitott, c, s, lanc)  # noqa: E731
+        self.assertEqual(f(n()), (0, 0))
+        self.assertEqual(f(n(ok='ELÁRVULT ÍTÉLET: a mai jelöltek közt nincs ilyen sor')), (1, 0))
+        self.assertEqual(f(n(ok='')), (1, 0))
+        self.assertEqual(f(n(strong='H0739', szakasz='2', regi='régi', uj='új')), (1, 0))      # már rendezett
+        self.assertEqual(f(n(regi='Joel 9:9')), (0, 1))
+        kell = Z.NYITOTT_KELL['bdb_igehely']
+        self.assertEqual(f(n(), 'bdb_igehely'), (len(kell), 0))
+        mind = [n(strong=x.split('/')[0], szakasz=x.split('/')[1], regi='', uj='')[0] for x in kell]
+        self.assertEqual(f(mind, 'bdb_igehely'), (0, 0))
+
+    def test_tanuidezet(self):
+        def f(regi, uj, tanuk, ok='x'):
+            return self.szur(Z.szuro_tanuidezet, {('G3796', '3'): ('x', 'x', regi, uj)}, tanuk=tanuk, ok=ok)
+        self.assertEqual(f('עֶבֶר', 'עֶרֶב', 'ATEMELT::heber_betu ;; MACULA_HEBER::1Kir 10:15::nem_dont::עֶ֖רֶב'), (0, 1))
+        self.assertEqual(f('עֶבֶר', 'עֶרֶב', 'MACULA_HEBER::1Móz 24:11::igazol::עֶ֖רֶב'), (0, 0))
+        self.assertEqual(f('הָאִישׁ זֶה', 'זֶה הָאִישׁ', 'TAHOT::1Móz 24:11::igazol::הַ'), (0, 1))                 # egybetűs
+        self.assertEqual(f('הַתּודָה זֶבַח', 'זֶבַח הַתּודָה', 'TAHOT::3Móz 7:12::igazol::זֶ֣בַח'), (0, 1))          # egy szó nem sorrend
+        self.assertEqual(f('הַתּודָה זֶבַח', 'זֶבַח הַתּודָה', 'TAHOT::3Móz 7:12::igazol::זֶ֣בַח הַתּוֹדָ֔ה'), (0, 0))
+        self.assertEqual(f('אָב', 'אֵם', 'TAHOT::3Móz 7:12::igazol::שָׁלוֹם'), (0, 1))                              # más szó
+        self.assertEqual(f('Mik 2:2; 5:4', 'Mik 2:2; 2:4', 'SEFARIA_BDB::a.json::igazol::sim.) Ru 2:2', 'igehely'), (0, 1))
+        self.assertEqual(f('Mik 2:2; 5:4', 'Mik 2:2; 2:4', 'SEFARIA_BDB::a.json::igazol::Mi 2:2, 4', 'igehely'), (0, 0))
+
+    def test_latin_cim(self):
+        for bal, vart in (('Fritzsche, Quaest. ', (0, 1)), ('Schol. ad ', (0, 1)), ('így írja ', (0, 0))):
+            with self.subTest(bal):
+                c = {('G2532', '17'): ('x', 'x', bal + 'Lucian, o. 9', bal + 'Lukianosz, o. 9')}
+                self.assertEqual(self.szur(Z.szuro_latin_cim, c, regi='Lucian', uj='Lukianosz'), vart)
+
+    def test_tetelek_es_atnezes(self):
+        self.szur(Z.szuro_mondat, {('G2899', '2'): ('x', 'x', 'a kifejezésnél, ; Edersheim', 'a kifejezésnél, […]; Edersheim')})
+        sor = dict(tabla=Z.FORDITASOK, kulcs='szotar=Thayer|strong=G2899|entry_id=G2899|jelentes_szam=sz2|mezo=forditas_hu', mezo='forditas_hu', regi=', ;',
+                   uj=', […];', ok='jel', tanuk='-', regi_proba='-', _sor='1')
+        v = Z.Vegallapot(self.g, 'HEAD', [('lista', [sor])])
+        nev = '10. szűrő: hamis „kiesett igehely” mondat'
+        t = {x.nev: x for x in Z.szuro_tetelek(v, [], 'thayer')}
+        self.assertEqual({n for n, x in t.items() if x.allapot != Z.ATMENT}, {nev})
+        self.assertEqual((t[nev].allapot, Z.vegeredmeny([t[nev]])), (Z.GYANU, Z.BUKOTT))
+        azon = t[nev].jelek[0].split('[')[1].split(']')[0]
+        atnezett = dict(szuro=nev, azon=azon, itelet='jo', indok='a kiesett elem igehely volt', atnezte='olvasó')
+        t = {x.nev: x.allapot for x in Z.szuro_tetelek(v, [], 'thayer', [atnezett])}
+        self.assertEqual(set(t.values()), {Z.ATMENT})
+        for rossz in (dict(atnezett, azon='0' * 12), dict(atnezett, indok='jó'), dict(atnezett, atnezte='')):
+            t = {x.nev: x.allapot for x in Z.szuro_tetelek(v, [], 'thayer', [rossz])}
+            self.assertEqual((t['11. átnézett gyanúk listája'], t[nev]), (Z.BUKOTT, Z.GYANU))
+        # a hibára futó szűrő nem átmenés
+        with mock.patch.object(Z, 'SZUROK', (('10. szűrő: x', lambda *a: 1 / 0),)):
+            self.assertEqual(Z.szuro_tetelek(v, [], 'thayer')[0].allapot, Z.NEM_MERHETO)
 
 
 if __name__ == '__main__':
