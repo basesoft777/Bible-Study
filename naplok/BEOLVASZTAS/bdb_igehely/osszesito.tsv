@@ -1,19 +1,19 @@
-# proveniencia: scope=csoportonkénti számok | forras=adat/bdb_szakaszok.tsv@dbda6a53cfde + adat/forditasok.tsv@d33ee735832b + adat/bdb_vers_jelentes.tsv@0c97644a8648 + adat/bdb_forras_jelolt.tsv@4509eb0e65fa | ts=2026-12-23
+# proveniencia: scope=csoportonkénti számok | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + adat/bdb_vers_jelentes.tsv@ccfcd3bdff38 + adat/bdb_forras_jelolt.tsv@94fe9346c1dd | ts=2026-12-23
 csoport	leiras	irhato	ebbol_ki239_listan	magyar_par	magyar_mar_jo	nincs_magyar	nyitott
-SZSH	szórend, csak a Sefaria, harmadik rend	0	0	0	0	0	265
-SZ2	szórend, két tanú	1341	5	1340	1	0	11
-SZS	szórend, csak a Sefaria	2104	12	2104	0	0	22
-SZV	szórend, csak az idézett vers	136	1	136	0	0	2
-IG2	igehely, két tanú	1106	362	701	405	0	8
+SZSH	szórend, csak a Sefaria, harmadik rend	0	0	0	0	0	264
+SZ2	szórend, két tanú	1347	9	1347	0	0	11
+SZS	szórend, csak a Sefaria	2098	8	2098	0	0	22
+SZV	szórend, csak az idézett vers	135	0	135	0	0	3
+IG2	igehely, két tanú	757	12	727	30	0	6
 IG2H	igehely, két tanú, a kiírt héber szóval	11	0	11	0	0	0
-IG2SZ	igehely, két tanú, szomszédos vers	101	23	78	23	0	4
+IG2SZ	igehely, két tanú, szomszédos vers	78	0	78	0	0	4
 IG2K	igehely, két tanú, a két szám héber–Károli számpár	20	2	20	0	0	0
 IG44	igehely, egy tanú (D86)	42	0	42	0	0	0
-IG44U	igehely, egy tanú, a D86 listáján kívül	1	0	1	0	0	16
+IG44U	igehely, egy tanú, a D86 listáján kívül	1	0	1	0	0	13
 KISERO	kísérő könyvnév (öröklés megőrzése)	16	0	0	0	16	0
 BT2	betűcsere, két tanú	4	0	4	0	0	1
 BTS	betűcsere, csak a Sefaria	13	0	13	0	0	4
 BTV	betűcsere, csak az idézett vers	1	0	1	0	0	0
-KEZI	név szerinti hely, két tanú, kézi igazolással	9	3	9	0	0	0
+KEZI	név szerinti hely, két tanú, kézi igazolással	6	0	6	0	0	3
 KEZI44	név szerinti hely, a D86 listájáról (H3051)	3	0	3	0	0	0
 SZ87	szórend, a DT445 87 gyanús sora (tételesen)	60	0	60	0	0	9

@@ -1,12 +1,12 @@
-# proveniencia: scope=ismert jó (javitva) szórend-sorok a mai szövegben | forras=adat/bdb_szakaszok.tsv@dbda6a53cfde + archivum/bdb_egyreteg/bdb_forras_javitas.tsv@7946cbacf784 | ts=2026-12-23
+# proveniencia: scope=ismert jó (javitva) szórend-sorok a mai szövegben | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + archivum/bdb_egyreteg/bdb_forras_javitas.tsv@7946cbacf784 | ts=2026-12-23
 meres	helyes	osszes	szampar	szazalek
-Sefaria, az írandó fajta (írásjel, zárójel, szigla nélkül)	12166	12204	12166/12204	99.69
-Sefaria, az írandó fajta, a rendet az idézett vers is igazolja	8565	8584	8565/8584	99.78
-Sefaria, az írandó fajta, két szó	7778	7793	7778/7793	99.81
-Sefaria, az írandó fajta, pont	10170	10199	10170/10199	99.72
-Sefaria, az írandó fajta, szocikk	1996	2005	1996/2005	99.55
-Sefaria, minden sor	12357	12443	12357/12443	99.31
-idézett vers, ahol a Sefaria a mai rendet igazolja	8565	8600	8565/8600	99.59
-idézett vers, az írandó fajta	9757	9807	9757/9807	99.49
-ismert jó, azonosított	15093	15093		
-ismert jó, a mai szövegben nem azonosítható	1736	1736		
+Sefaria, az írandó fajta (írásjel, zárójel, szigla nélkül)	12168	12198	12168/12198	99.75
+Sefaria, az írandó fajta, a rendet az idézett vers is igazolja	8584	8602	8584/8602	99.79
+Sefaria, az írandó fajta, két szó	7780	7794	7780/7794	99.82
+Sefaria, az írandó fajta, pont	10196	10217	10196/10217	99.79
+Sefaria, az írandó fajta, szocikk	1972	1981	1972/1981	99.55
+Sefaria, minden sor	12359	12442	12359/12442	99.33
+idézett vers, ahol a Sefaria a mai rendet igazolja	8584	8619	8584/8619	99.59
+idézett vers, az írandó fajta	9774	9818	9774/9818	99.55
+ismert jó, azonosított	15090	15090		
+ismert jó, a mai szövegben nem azonosítható	1739	1739		

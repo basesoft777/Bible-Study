@@ -1,69 +1,69 @@
-# proveniencia: scope=a KI23.5-höz utalt névsorok | forras=adat/bdb_szakaszok.tsv@dbda6a53cfde + adat/forditasok.tsv@d33ee735832b + naplok/TANU_meres/igehely.tsv@815a1a6f18ec + naplok/TANU_meres/szorend_202.tsv@928afdf0b75b | ts=2026-12-23
+# proveniencia: scope=a KI23.5-höz utalt névsorok | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + naplok/TANU_meres/igehely.tsv@815a1a6f18ec + naplok/TANU_meres/szorend_202.tsv@928afdf0b75b | ts=2026-12-23
 lista	strong	mai	javaslat	itelet_vagy_szakasz	angolban	magyarban	sajat_meres	allapot
 KI22.9 vegyes	H0001	1Kir 50:1	1Móz 50:1	vegyes	régi	új	nyitott→?	nyitott: eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
 KI22.9 vegyes	H0001	1Kir 50:5	1Móz 50:5	vegyes	régi	új	nyitott→?	nyitott: eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
 KI22.9 vegyes	H0001	Eszt 11:32	1Kir 11:32	vegyes	régi	régi	nyitott→?	nyitott: eldöntetlen
-KI22.9 beírható	H0006	5Móz 20:22	5Móz 28:22	ket_tanu	régi+új	új	IG2→5Móz 28:22	írható, a javasolt alakkal
+KI22.9 beírható	H0006	5Móz 20:22	5Móz 28:22	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 beírható	H0056	1Sám 3:26	Ézs 3:26	ket_tanu	régi	új	IG2→Ézs 3:26	írható, a javasolt alakkal
-KI22.9 beírható	H0056	1Sám 24:4	Ézs 24:4	ket_tanu	régi	új	IG2→Ézs 24:4	írható, a javasolt alakkal
+KI22.9 beírható	H0056	1Sám 24:4	Ézs 24:4	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 gyanus_magyar	H0113	Neh 1:11	2Sám 1:11	gyanus_magyar	régi	régi	-	a mai hely jó: a szó a versben áll
 KI22.9 ellentmondo	H0138	Ezsd 2:13	1Kir 2:13	ellentmondo	régi+új	régi+új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 ellentmondo	H0183	5Móz 5:18	Ámós 5:18	ellentmondo	régi+új	új	nyitott→5Móz 5:17	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
-KI22.9 vegyes	H0212	2Móz 1:16	Ez 1:16	vegyes	régi	új	IG2→Ez 1:16	írható, a javasolt alakkal
-KI22.9 beírható	H0312	Hós 6:14	5Móz 6:14	ket_tanu	régi	új	IG2→5Móz 6:14	írható, a javasolt alakkal
+KI22.9 ellentmondo	H0183	5Móz 5:18	Ámós 5:18	ellentmondo	régi+új	régi+új	nyitott→5Móz 5:17	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
+KI22.9 vegyes	H0212	2Móz 1:16	Ez 1:16	vegyes	új	új	-	az angolban rendezve
+KI22.9 beírható	H0312	Hós 6:14	5Móz 6:14	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 vegyes	H0349	2Kir 6:13	2Móz 6:13	vegyes	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 mas_helyet_idez	H0398	2Sám 22:26	Zsolt 22:26	mas_helyet_idez	régi	-	IG2→2Sám 2:26	írható, MÁS alakkal
+KI22.9 mas_helyet_idez	H0398	2Sám 22:26	Zsolt 22:26	mas_helyet_idez	-	-	-	a régi hely a mai angolban nem áll
 KI22.9 ellentmondo	H0410	Ez 32:21	5Móz 32:21	ellentmondo	régi+új	régi+új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 beírható	H0413	1Sám 3:22	Jób 3:22	ket_tanu	régi+új	új	IG2→Jób 3:22	írható, a javasolt alakkal
 KI22.9 beírható	H0413	1Sám 5:26	Jób 5:26	ket_tanu	régi	új	IG2→Jób 5:26	írható, a javasolt alakkal
 KI22.9 beírható	H0413	1Sám 29:19	Jób 29:19	ket_tanu	régi	új	IG2→Jób 29:19	írható, a javasolt alakkal
 KI22.9 beírható	H0413	5Móz 37:36	1Móz 37:36	ket_tanu	régi	új	IG2→1Móz 37:36	írható, a javasolt alakkal
-KI22.9 beírható	H0461	Ez 10:18	Ezsd 10:18	ket_tanu	régi	új	IG2→Ezsd 10:18	írható, a javasolt alakkal
-KI22.9 beírható	H0461	Ez 8:16	Ezsd 8:16	ket_tanu	régi	új	IG2→Ezsd 8:16	írható, a javasolt alakkal
+KI22.9 beírható	H0461	Ez 10:18	Ezsd 10:18	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H0461	Ez 8:16	Ezsd 8:16	ket_tanu	régi	régi	IG2→Ezsd 8:16	írható, a javasolt alakkal
 KI22.9 mas_helyet_idez	H0490	Jób 27:18	5Móz 27:18	mas_helyet_idez	régi	régi	IG2→Jób 27:15	írható, MÁS alakkal
-KI22.9 mas_helyet_idez	H0517	Ruth 2:24	1Móz 2:24	mas_helyet_idez	régi+új	új	IG2→Ruth 2:11	írható, MÁS alakkal
-KI22.9 vegyes	H0520	1Kir 17:31	1Kir 7:31	vegyes	régi	új	IG2→1Kir 7:31	írható, a javasolt alakkal
-KI22.9 vegyes	H0520	1Kir 17:32	1Kir 7:32	vegyes	régi	új	IG2→1Kir 7:32	írható, a javasolt alakkal
+KI22.9 mas_helyet_idez	H0517	Ruth 2:24	1Móz 2:24	mas_helyet_idez	új	új	-	az angolban rendezve
+KI22.9 vegyes	H0520	1Kir 17:31	1Kir 7:31	vegyes	új	új	-	az angolban rendezve
+KI22.9 vegyes	H0520	1Kir 17:32	1Kir 7:32	vegyes	új	új	-	az angolban rendezve
 KI22.9 gyanus_magyar	H0539	2Sám 20:19	2Krón 20:19	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 mas_helyet_idez	H0567	4Móz 21:1	2Sám 21:1	mas_helyet_idez	régi	régi	IG2→4Móz 21:21	írható, MÁS alakkal
-KI22.9 vegyes	H0567	1Sám 21:2	2Sám 21:2	vegyes	régi	új	IG2→2Sám 21:2	írható, a javasolt alakkal
+KI22.9 mas_helyet_idez	H0567	4Móz 21:1	2Sám 21:1	mas_helyet_idez	-	-	-	a régi hely a mai angolban nem áll
+KI22.9 vegyes	H0567	1Sám 21:2	2Sám 21:2	vegyes	új	új	-	az angolban rendezve
 KI22.9 gyanus_magyar	H0595	3Móz 20:5	1Móz 20:5	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 gyanus_magyar	H0595	Zsolt 30:7	5Móz 30:7	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 gyanus_magyar	H0622	Ézs 40:11	Jer 40:11	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 mas_helyet_idez	H0622	Hab 1:25	Hab 1:15	mas_helyet_idez	régi+új	új	nyitott→Hab 1:16	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
+KI22.9 mas_helyet_idez	H0622	Hab 1:25	Hab 1:15	mas_helyet_idez	új	új	-	az angolban rendezve
 KI22.9 ellentmondo	H0830	Jób 2:8	1Sám 2:8	ellentmondo	régi+új	régi+új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 mas_helyet_idez	H0834	Ruth 2:29	5Móz 2:29	mas_helyet_idez	régi	-	nyitott→?	nyitott: eldöntetlen
-KI22.9 vegyes	H0834	Ruth 8:12	5Móz 8:12	vegyes	régi	régi	IG2→Préd 8:12	írható, MÁS alakkal
-KI22.9 mas_helyet_idez	H0834	Ruth 8:14	5Móz 8:14	mas_helyet_idez	régi	régi	IG2→Préd 8:14	írható, MÁS alakkal
+KI22.9 mas_helyet_idez	H0834	Ruth 2:29	5Móz 2:29	mas_helyet_idez	régi	régi	IG2→Préd 7:29	írható, MÁS alakkal
+KI22.9 vegyes	H0834	Ruth 8:12	5Móz 8:12	vegyes	-	-	-	a régi hely a mai angolban nem áll
+KI22.9 mas_helyet_idez	H0834	Ruth 8:14	5Móz 8:14	mas_helyet_idez	-	-	-	a régi hely a mai angolban nem áll
 KI22.9 mas_helyet_idez	H0834	Ruth 9:1	5Móz 9:1	mas_helyet_idez	régi	régi	IG2→Préd 9:1	írható, MÁS alakkal
-KI22.9 gyanus_magyar	H0926	2Móz 5:1	Préd 5:1	gyanus_magyar	régi+új	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
+KI22.9 gyanus_magyar	H0926	2Móz 5:1	Préd 5:1	gyanus_magyar	régi+új	régi+új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 beírható	H0935	1Móz 30:88	1Móz 30:38	ket_tanu	régi+új	új	IG2→1Móz 30:38	írható, a javasolt alakkal
-KI22.9 beírható	H0954	Ez 8:22	Ezsd 8:22	ket_tanu	régi	új	IG2→Ezsd 8:22	írható, a javasolt alakkal
-KI22.9 beírható	H0957	2Móz 29:19	Ez 29:19	ket_tanu	régi+új	új	IG2→Ez 29:19	írható, a javasolt alakkal
+KI22.9 beírható	H0954	Ez 8:22	Ezsd 8:22	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H0957	2Móz 29:19	Ez 29:19	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 vegyes	H1004	2Krón 10:26	2Kir 10:26	vegyes	új	-	-	az angolban rendezve
 KI22.9 vegyes	H1046	1Krón 11:27	Neh 11:27	vegyes	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 beírható	H1061	Neh 3:12	Náh 3:12	ket_tanu	régi	új	IG2→Náh 3:12	írható, a javasolt alakkal
+KI22.9 beírható	H1061	Neh 3:12	Náh 3:12	ket_tanu	régi	régi	IG2→Náh 3:12	írható, a javasolt alakkal
 KI22.9 vegyes	H1097	4Móz 14:16	Ez 14:16	vegyes	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 gyanus_magyar	H1104	1Móz 11:7	5Móz 11:7	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 mas_helyet_idez	H1121	3Móz 7:83	4Móz 7:83	mas_helyet_idez	régi	-	IG2→3Móz 7:33	írható, MÁS alakkal
-KI22.9 beírható	H1129	Jób 22:33	Jób 22:23	ket_tanu	régi+új	új	IG2→Jób 22:23	írható, a javasolt alakkal
+KI22.9 mas_helyet_idez	H1121	3Móz 7:83	4Móz 7:83	mas_helyet_idez	-	-	-	a régi hely a mai angolban nem áll
+KI22.9 beírható	H1129	Jób 22:33	Jób 22:23	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 vegyes	H1157	Jób 9:10	Ámós 9:10	vegyes	új	új	-	az angolban rendezve
-KI22.9 beírható	H1241	1Krón 21:33	1Krón 21:23	ket_tanu	régi	új	IG2→1Krón 21:23	írható, a javasolt alakkal
-KI22.9 beírható	H1245	Péld 7:28	Préd 7:28	ket_tanu	régi+új	új	IG2→Préd 7:28	írható, a javasolt alakkal
+KI22.9 beírható	H1241	1Krón 21:33	1Krón 21:23	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H1245	Péld 7:28	Préd 7:28	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 ellentmondo	H1272	2Sám 21:11	1Sám 21:11	ellentmondo	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 ellentmondo	H1285	Bír 8:33	Józs 8:33	ellentmondo	régi	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 beírható	H1300	2Móz 21:15	Ez 21:15	ket_tanu	régi	új	IG2→Ez 21:15	írható, a javasolt alakkal
-KI22.9 vegyes	H1309	1Kir 7:9	2Kir 7:9	vegyes	régi	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 beírható	H1320	1Kir 4:34	2Kir 4:34	ket_tanu	régi	új	IG2→2Kir 4:34	írható, a javasolt alakkal
-KI22.9 mas_helyet_idez	H1330	Jer 8:13	Ámós 8:13	mas_helyet_idez	régi+új	új	IG2→Jer 18:13	írható, MÁS alakkal
-KI22.9 mas_helyet_idez	H1438	Zsolt 7:5	5Móz 7:5	mas_helyet_idez	régi+új	új	IG2→Zsolt 75:11	írható, MÁS alakkal
-KI22.9 vegyes	H1504	Eszt 3:24	1Kir 3:24	vegyes	-	régi	-	a régi hely a mai angolban nem áll
-KI22.9 beírható	H1540	Jób 33:6	Jer 33:6	ket_tanu	régi+új	új	IG2→Jer 33:6	írható, a javasolt alakkal
-KI22.9 mas_helyet_idez	H1612	Én 8:9	5Móz 8:9	mas_helyet_idez	régi	új	IG2→Én 7:9	írható, MÁS alakkal
-KI22.9 mas_helyet_idez	H1616	1Móz 15:16	4Móz 15:16	mas_helyet_idez	régi+új	új	IG2→1Móz 15:13	írható, MÁS alakkal
-KI22.9 beírható	H1653	Ez 10:9	Ezsd 10:9	ket_tanu	régi+új	új	IG2→Ezsd 10:9	írható, a javasolt alakkal
-KI22.9 vegyes	H1663	1Sám 15:18	2Sám 15:18	vegyes	régi	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 beírható	H1755	Jer 45:18	Zsolt 45:18	ket_tanu	régi	új	IG2→Zsolt 45:18	írható, a javasolt alakkal
+KI22.9 ellentmondo	H1285	Bír 8:33	Józs 8:33	ellentmondo	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
+KI22.9 beírható	H1300	2Móz 21:15	Ez 21:15	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H1309	1Kir 7:9	2Kir 7:9	vegyes	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
+KI22.9 beírható	H1320	1Kir 4:34	2Kir 4:34	ket_tanu	régi	régi	IG2→2Kir 4:34	írható, a javasolt alakkal
+KI22.9 mas_helyet_idez	H1330	Jer 8:13	Ámós 8:13	mas_helyet_idez	régi+új	régi+új	IG2→Jer 18:13	írható, MÁS alakkal
+KI22.9 mas_helyet_idez	H1438	Zsolt 7:5	5Móz 7:5	mas_helyet_idez	új	új	-	az angolban rendezve
+KI22.9 vegyes	H1504	Eszt 3:24	1Kir 3:24	vegyes	-	-	-	a régi hely a mai angolban nem áll
+KI22.9 beírható	H1540	Jób 33:6	Jer 33:6	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 mas_helyet_idez	H1612	Én 8:9	5Móz 8:9	mas_helyet_idez	régi	régi	IG2→Én 7:9	írható, MÁS alakkal
+KI22.9 mas_helyet_idez	H1616	1Móz 15:16	4Móz 15:16	mas_helyet_idez	új	új	-	az angolban rendezve
+KI22.9 beírható	H1653	Ez 10:9	Ezsd 10:9	ket_tanu	régi+új	régi+új	IG2→Ezsd 10:9	írható, a javasolt alakkal
+KI22.9 vegyes	H1663	1Sám 15:18	2Sám 15:18	vegyes	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
+KI22.9 beírható	H1755	Jer 45:18	Zsolt 45:18	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 gyanus_magyar	H1836	Eszt 4:14	Dán 4:14	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 vegyes	H1931	2Kir 33:23	2Krón 33:23	vegyes	régi	új	IG2→2Krón 33:23	írható, a javasolt alakkal
 KI22.9 beírható	H1931	Hós 10:18	Péld 10:18	ket_tanu	régi	új	IG2→Péld 10:18	írható, a javasolt alakkal
@@ -84,573 +84,573 @@ KI22.9 vegyes	H2063	2Kir 4:43	5Móz 4:43	vegyes	régi	régi	-	nyitott: a mai hel
 KI22.9 vegyes	H2063	1Móz 7:1	3Móz 7:1	vegyes	régi+új	régi+új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 vegyes	H2063	Jób 14:3	3Móz 14:3	vegyes	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 vegyes	H2063	Jób 38:2	Jer 38:2	vegyes	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 ellentmondo	H2077	Ez 34:15	2Móz 34:15	ellentmondo	régi+új	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
+KI22.9 ellentmondo	H2077	Ez 34:15	2Móz 34:15	ellentmondo	új	új	-	az angolban rendezve
 KI22.9 vegyes	H2091	1Krón 28:29	1Krón 28:19	vegyes	régi	régi	nyitott→?	nyitott: eldöntetlen
 KI22.9 mas_helyet_idez	H2094	Préd 12:2	Dán 12:2	mas_helyet_idez	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 ellentmondo	H2174	2Krón 2:6	1Krón 2:6	ellentmondo	régi	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 ellentmondo	H2224	Jóel 4:8	Jón 4:8	ellentmondo	régi+új	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 beírható	H2254	Ez 22:25	2Móz 22:25	ket_tanu	régi+új	új	IG2→2Móz 22:25	írható, a javasolt alakkal
-KI22.9 vegyes	H2365	1Sám 17:6	2Sám 17:6	vegyes	régi	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 mas_helyet_idez	H2389	2Móz 31:11	Jer 31:11	mas_helyet_idez	régi+új	új	IG2→2Móz 32:11	írható, MÁS alakkal
+KI22.9 ellentmondo	H2174	2Krón 2:6	1Krón 2:6	ellentmondo	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
+KI22.9 ellentmondo	H2224	Jóel 4:8	Jón 4:8	ellentmondo	új	új	-	az angolban rendezve
+KI22.9 beírható	H2254	Ez 22:25	2Móz 22:25	ket_tanu	régi+új	régi+új	IG2→2Móz 22:25	írható, a javasolt alakkal
+KI22.9 vegyes	H2365	1Sám 17:6	2Sám 17:6	vegyes	új	új	-	az angolban rendezve
+KI22.9 mas_helyet_idez	H2389	2Móz 31:11	Jer 31:11	mas_helyet_idez	régi+új	régi+új	IG2→2Móz 32:11	írható, MÁS alakkal
 KI22.9 ellentmondo	H2398	4Móz 32:33	2Móz 32:33	ellentmondo	régi+új	régi+új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 vegyes	H2406	1Krón 20:21	1Krón 21:21	vegyes	régi	-	IG2→1Krón 21:20	írható, MÁS alakkal
-KI22.9 beírható	H2450	Bír 16:19	5Móz 16:19	ket_tanu	régi	új	IG2→5Móz 16:19	írható, a javasolt alakkal
+KI22.9 vegyes	H2406	1Krón 20:21	1Krón 21:21	vegyes	-	-	-	a régi hely a mai angolban nem áll
+KI22.9 beírható	H2450	Bír 16:19	5Móz 16:19	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 mas_helyet_idez	H2549	3Móz 5:6	4Móz 5:6	mas_helyet_idez	régi	régi	IG2→3Móz 5:16	írható, MÁS alakkal
-KI22.9 vegyes	H2554	2Móz 22:26	Ez 22:26	vegyes	régi+új	új	IG2→Ez 22:26	írható, a javasolt alakkal
-KI22.9 ellentmondo	H2572	Ez 27:18	2Móz 27:18	ellentmondo	régi	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
+KI22.9 vegyes	H2554	2Móz 22:26	Ez 22:26	vegyes	új	új	-	az angolban rendezve
+KI22.9 ellentmondo	H2572	Ez 27:18	2Móz 27:18	ellentmondo	új	új	-	az angolban rendezve
 KI22.9 vegyes	H2574	Ez 47:48	Ez 47:18	vegyes	régi	régi	nyitott→?	nyitott: eldöntetlen
-KI22.9 vegyes	H2595	2Sám 13:19	1Sám 13:19	vegyes	régi+új	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 beírható	H2625	Józs 1:4	Jóel 1:4	ket_tanu	régi	új	IG2→Jóel 1:4	írható, a javasolt alakkal
-KI22.9 vegyes	H2645	Zsolt 3:8	2Krón 3:8	vegyes	régi+új	új	IG2→2Krón 3:5	írható, MÁS alakkal
-KI22.9 mas_helyet_idez	H2645	Zsolt 3:9	2Krón 3:9	mas_helyet_idez	régi+új	új	IG2→2Krón 3:9	írható, a javasolt alakkal
-KI22.9 vegyes	H2851	Ez 26:26	Ez 26:16	vegyes	régi	-	nyitott→?	nyitott: eldöntetlen
+KI22.9 vegyes	H2595	2Sám 13:19	1Sám 13:19	vegyes	új	új	-	az angolban rendezve
+KI22.9 beírható	H2625	Józs 1:4	Jóel 1:4	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H2645	Zsolt 3:8	2Krón 3:8	vegyes	új	új	-	az angolban rendezve
+KI22.9 mas_helyet_idez	H2645	Zsolt 3:9	2Krón 3:9	mas_helyet_idez	új	új	-	az angolban rendezve
+KI22.9 vegyes	H2851	Ez 26:26	Ez 26:16	vegyes	-	-	-	a régi hely a mai angolban nem áll
 KI22.9 gyanus_magyar	H2895	Eszt 1:19	1Móz 1:19	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 beírható	H2902	2Móz 22:28	Ez 22:28	ket_tanu	régi+új	új	IG2→Ez 22:28	írható, a javasolt alakkal
-KI22.9 ellentmondo	H2919	1Sám 1:21	2Sám 1:21	ellentmondo	régi+új	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 mas_helyet_idez	H3045	Hós 13:14	5Móz 13:14	mas_helyet_idez	régi+új	régi+új	IG2→Hós 13:4	írható, MÁS alakkal
+KI22.9 beírható	H2902	2Móz 22:28	Ez 22:28	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 ellentmondo	H2919	1Sám 1:21	2Sám 1:21	ellentmondo	új	új	-	az angolban rendezve
+KI22.9 mas_helyet_idez	H3045	Hós 13:14	5Móz 13:14	mas_helyet_idez	új	új	-	az angolban rendezve
 KI22.9 beírható	H3068	1Móz 21:83	1Móz 21:33	ket_tanu	régi+új	új	IG2→1Móz 21:33	írható, a javasolt alakkal
 KI22.9 vegyes	H3077	Neh 12:10	2Kir 12:10	vegyes	régi+új	régi+új	-	a mai hely jó: a szó a versben áll
 KI22.9 gyanus_magyar	H3091	Ezsd 2:2	Józs 2:2	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 gyanus_magyar	H3091	2Krón 31:15	5Móz 31:15	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 ellentmondo	H3092	1Krón 15:24	1Kir 15:24	ellentmondo	régi+új	régi+új	-	a mai hely jó: a szó a versben áll
-KI22.9 mas_helyet_idez	H3117	Hag 1:18	Sof 1:18	mas_helyet_idez	régi+új	új	IG2→Hag 2:18	írható, MÁS alakkal
+KI22.9 mas_helyet_idez	H3117	Hag 1:18	Sof 1:18	mas_helyet_idez	régi+új	régi+új	IG2→Hag 2:18	írható, MÁS alakkal
 KI22.9 gyanus_magyar	H3196	5Móz 32:18	Jób 32:18	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 beírható	H3225	Zsolt 62:8	Ézs 62:8	ket_tanu	régi	új	IG2→Ézs 62:8	írható, a javasolt alakkal
+KI22.9 beírható	H3225	Zsolt 62:8	Ézs 62:8	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 gyanus_magyar	H3245	Ezsd 7:9	1Kir 7:9	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 beírható	H3254	4Móz 25:25	4Móz 22:25	ket_tanu	régi	új	IG2→4Móz 22:25	írható, a javasolt alakkal
-KI22.9 beírható	H3254	Bír 2:31	Bír 2:21	ket_tanu	régi	új	IG2→Bír 2:21	írható, a javasolt alakkal
-KI22.9 beírható	H3289	Náh 7:5	Ézs 7:5	ket_tanu	régi+új	új	IG2→Ézs 7:5	írható, a javasolt alakkal
-KI22.9 vegyes	H3356	5Móz 24:12	1Krón 24:12	vegyes	régi+új	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
+KI22.9 beírható	H3254	4Móz 25:25	4Móz 22:25	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3254	Bír 2:31	Bír 2:21	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3289	Náh 7:5	Ézs 7:5	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H3356	5Móz 24:12	1Krón 24:12	vegyes	régi+új	régi+új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 gyanus_magyar	H3372	Péld 31:30	1Móz 31:30	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 beírható	H3381	1Sám 1:38	1Kir 1:38	ket_tanu	régi	új	IG2→1Kir 1:38	írható, a javasolt alakkal
+KI22.9 beírható	H3381	1Sám 1:38	1Kir 1:38	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 gyanus_magyar	H3381	Zsolt 49:15	Jer 49:15	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 gyanus_magyar	H3381	1Kir 6:32	2Kir 6:32	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 gyanus_magyar	H3384	Ézs 30:20	Jób 30:20	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 mas_helyet_idez	H3427	Jer 34:23	2Krón 34:23	mas_helyet_idez	régi	régi	IG2SZ→Jer 34:22	írható, MÁS alakkal
-KI22.9 beírható	H3467	Jer 36:29	Ez 36:29	ket_tanu	régi	új	IG2→Ez 36:29	írható, a javasolt alakkal
+KI22.9 mas_helyet_idez	H3427	Jer 34:23	2Krón 34:23	mas_helyet_idez	-	-	-	a régi hely a mai angolban nem áll
+KI22.9 beírható	H3467	Jer 36:29	Ez 36:29	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 ellentmondo	H3489	Jób 4:21	Bír 4:21	ellentmondo	régi+új	régi+új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 beírható	H3498	1Krón 22:20	1Krón 24:20	ket_tanu	régi	új	IG2→1Krón 24:20	írható, a javasolt alakkal
-KI22.9 ellentmondo	H3498	2Krón 18:4	1Krón 18:4	ellentmondo	régi+új	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 gyanus_magyar	H3499	Jer 36:9	2Krón 36:9	gyanus_magyar	régi	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
+KI22.9 beírható	H3498	1Krón 22:20	1Krón 24:20	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 ellentmondo	H3498	2Krón 18:4	1Krón 18:4	ellentmondo	új	új	-	az angolban rendezve
+KI22.9 gyanus_magyar	H3499	Jer 36:9	2Krón 36:9	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 vegyes	H3518	Péld 21:18	2Sám 21:18	vegyes	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 vegyes	H3588	1Kir 47:18	1Móz 47:18	vegyes	régi	új	nyitott→?	nyitott: eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
+KI22.9 vegyes	H3588	1Kir 47:18	1Móz 47:18	vegyes	régi	régi	nyitott→?	nyitott: eldöntetlen
 KI22.9 gyanus_magyar	H3651	Ézs 51:6	Jer 51:6	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 ellentmondo	H3669	Hós 12:8	Józs 12:8	ellentmondo	régi+új	régi+új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 ellentmondo	H3742	Ézs 6:2	2Sám 6:2	ellentmondo	régi+új	régi+új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 beírható	H3789	Jer 38:29	Jer 36:29	ket_tanu	régi	új	IG2→Jer 36:29	írható, a javasolt alakkal
-KI22.9 beírható	H3789	Bír 18:4	Józs 18:4	ket_tanu	régi	új	IG2→Józs 18:4	írható, a javasolt alakkal
-KI22.9 beírható	H3820	Zsolt 24:17	Péld 24:17	ket_tanu	régi	új	IG2→Péld 24:17	írható, a javasolt alakkal
+KI22.9 beírható	H3789	Jer 38:29	Jer 36:29	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3789	Bír 18:4	Józs 18:4	ket_tanu	régi	régi	IG2→Józs 18:4	írható, a javasolt alakkal
+KI22.9 beírható	H3820	Zsolt 24:17	Péld 24:17	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 vegyes	H3836	Jóel 1:7	Zak 1:7	vegyes	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 ellentmondo	H3847	1Sám 1:24	2Sám 1:24	ellentmondo	régi+új	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 beírható	H3915	Zsolt 16:17	Zsolt 16:7	ket_tanu	régi+új	új	IG2→Zsolt 16:7	írható, a javasolt alakkal
-KI22.9 gyanus_magyar	H3940	Jób 12:5	Zak 12:5	gyanus_magyar	régi	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
+KI22.9 ellentmondo	H3847	1Sám 1:24	2Sám 1:24	ellentmondo	új	új	-	az angolban rendezve
+KI22.9 beírható	H3915	Zsolt 16:17	Zsolt 16:7	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 gyanus_magyar	H3940	Jób 12:5	Zak 12:5	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 gyanus_magyar	H3947	1Móz 16:21	Ez 16:21	gyanus_magyar	régi	régi	IG2→1Móz 14:21	írható, MÁS alakkal
-KI22.9 beírható	H3988	2Móz 20:24	Ez 20:24	ket_tanu	régi	új	IG2→Ez 20:24	írható, a javasolt alakkal
-KI22.9 vegyes	H4069	2Móz 18:19	Ez 18:19	vegyes	régi	új	IG44U→2Móz 18:14	nyitott: egy tanú: a kiírt héber szó || A MAGYAR ELTÉR: ott a javaslat áll
+KI22.9 beírható	H3988	2Móz 20:24	Ez 20:24	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H4069	2Móz 18:19	Ez 18:19	vegyes	új	új	-	az angolban rendezve
 KI22.9 vegyes	H4116	Bír 2:17	2Móz 2:17	vegyes	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 beírható	H4148	Ez 1:2	Péld 1:2	ket_tanu	régi	új	IG2→Péld 1:2	írható, a javasolt alakkal
-KI22.9 beírható	H4186	2Móz 34:13	Ez 34:13	ket_tanu	régi+új	új	IG2→Ez 34:13	írható, a javasolt alakkal
-KI22.9 mas_helyet_idez	H4191	5Móz 17:2	2Móz 17:2	mas_helyet_idez	régi	régi	IG2→5Móz 17:5	írható, MÁS alakkal
-KI22.9 vegyes	H4191	4Móz 17:35	1Sám 17:35	vegyes	régi+új	új	nyitott→?	nyitott: eldöntetlen
-KI22.9 beírható	H4191	Józs 17:50	1Sám 17:50	ket_tanu	régi	új	IG2→1Sám 17:50	írható, a javasolt alakkal
-KI22.9 beírható	H4196	Bír 22:28	Józs 22:28	ket_tanu	régi	új	IG2→Józs 22:28	írható, a javasolt alakkal
-KI22.9 vegyes	H4306	1Krón 6:26	2Krón 6:26	vegyes	régi	új	IG2→2Krón 6:26	írható, a javasolt alakkal
-KI22.9 beírható	H4306	Zsolt 28:3	Péld 28:3	ket_tanu	régi	új	IG2→Péld 28:3	írható, a javasolt alakkal
-KI22.9 vegyes	H4310	Jób 35:25	Jób 38:25	vegyes	régi	új	IG2→Jób 38:25	írható, a javasolt alakkal
-KI22.9 vegyes	H4325	3Móz 12:32	3Móz 11:32	vegyes	régi	új	IG2→3Móz 11:32	írható, a javasolt alakkal
-KI22.9 vegyes	H4325	3Móz 12:34	3Móz 11:34	vegyes	régi+új	új	IG2→3Móz 11:34	írható, a javasolt alakkal
-KI22.9 ellentmondo	H4421	Ez 32:37	Ez 32:27	ellentmondo	régi	új	nyitott→Ez 32:17	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 mas_helyet_idez	H4428	Préd 15:26	1Kir 15:26	mas_helyet_idez	régi	régi	IG2→1Sám 15:26	írható, MÁS alakkal
+KI22.9 beírható	H4148	Ez 1:2	Péld 1:2	ket_tanu	régi	régi	IG2→Péld 1:2	írható, a javasolt alakkal
+KI22.9 beírható	H4186	2Móz 34:13	Ez 34:13	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 mas_helyet_idez	H4191	5Móz 17:2	2Móz 17:2	mas_helyet_idez	-	-	-	a régi hely a mai angolban nem áll
+KI22.9 vegyes	H4191	4Móz 17:35	1Sám 17:35	vegyes	új	új	-	az angolban rendezve
+KI22.9 beírható	H4191	Józs 17:50	1Sám 17:50	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H4196	Bír 22:28	Józs 22:28	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H4306	1Krón 6:26	2Krón 6:26	vegyes	régi	régi	IG2→2Krón 6:26	írható, a javasolt alakkal
+KI22.9 beírható	H4306	Zsolt 28:3	Péld 28:3	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H4310	Jób 35:25	Jób 38:25	vegyes	új	új	-	az angolban rendezve
+KI22.9 vegyes	H4325	3Móz 12:32	3Móz 11:32	vegyes	új	új	-	az angolban rendezve
+KI22.9 vegyes	H4325	3Móz 12:34	3Móz 11:34	vegyes	új	új	-	az angolban rendezve
+KI22.9 ellentmondo	H4421	Ez 32:37	Ez 32:27	ellentmondo	új	új	-	az angolban rendezve
+KI22.9 mas_helyet_idez	H4428	Préd 15:26	1Kir 15:26	mas_helyet_idez	-	-	-	a régi hely a mai angolban nem áll
 KI22.9 vegyes	H4480	Eszt 6:23	2Krón 6:23	vegyes	régi	régi	nyitott→?	nyitott: eldöntetlen
 KI22.9 ellentmondo	H4490	Dán 1:5	1Sám 1:5	ellentmondo	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 vegyes	H4634	4Móz 23:4	1Sám 23:4	vegyes	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 beírható	H4672	Préd 25:8	1Sám 25:8	ket_tanu	régi	új	IG2→1Sám 25:8	írható, a javasolt alakkal
-KI22.9 beírható	H4676	2Kir 14:23	1Kir 14:23	ket_tanu	régi	új	IG2→1Kir 14:23	írható, a javasolt alakkal
+KI22.9 beírható	H4672	Préd 25:8	1Sám 25:8	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H4676	2Kir 14:23	1Kir 14:23	ket_tanu	régi	régi	IG2→1Kir 14:23	írható, a javasolt alakkal
 KI22.9 gyanus_magyar	H4686	1Sám 22:1	2Sám 22:1	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 beírható	H4726	Ez 13:1	Zak 13:1	ket_tanu	régi+új	új	IG2→Zak 13:1	írható, a javasolt alakkal
+KI22.9 beírható	H4726	Ez 13:1	Zak 13:1	ket_tanu	régi+új	régi+új	IG2→Zak 13:1	írható, a javasolt alakkal
 KI22.9 gyanus_magyar	H4758	1Krón 11:23	Ez 11:23	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 beírható	H4791	Jób 5:18	Bír 5:18	ket_tanu	régi+új	új	IG2→Bír 5:18	írható, a javasolt alakkal
+KI22.9 beírható	H4791	Jób 5:18	Bír 5:18	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 vegyes	H4803	Ezsd 9:20	Ezsd 9:2	vegyes	régi	régi	nyitott→?	nyitott: eldöntetlen
-KI22.9 mas_helyet_idez	H4818	Bír 4:13	Jer 4:13	mas_helyet_idez	régi+új	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 mas_helyet_idez	H4829	Ézs 34:14	Ez 34:14	mas_helyet_idez	régi+új	új	nyitott→Ézs 32:14	nyitott: ellentmondó: a Sefaria mást, a vers a mait
-KI22.9 vegyes	H4908	2Móz 46:6	Zsolt 46:6	vegyes	régi	régi	nyitott→Zsolt 46:6	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
-KI22.9 beírható	H4908	Ézs 46:5	Zsolt 46:5	ket_tanu	régi	új	IG2→Zsolt 46:5	írható, a javasolt alakkal
-KI22.9 beírható	H4941	Ez 16:68	Ez 16:38	ket_tanu	régi	új	IG2→Ez 16:38	írható, a javasolt alakkal
-KI22.9 mas_helyet_idez	H5019	Ez 29:30	Ez 29:20	mas_helyet_idez	régi	-	IG2→Ez 30:10	írható, MÁS alakkal
-KI22.9 beírható	H5034	Neh 3:6	Náh 3:6	ket_tanu	régi+új	új	IG2→Náh 3:6	írható, a javasolt alakkal
+KI22.9 mas_helyet_idez	H4818	Bír 4:13	Jer 4:13	mas_helyet_idez	új	új	-	az angolban rendezve
+KI22.9 mas_helyet_idez	H4829	Ézs 34:14	Ez 34:14	mas_helyet_idez	új	új	-	az angolban rendezve
+KI22.9 vegyes	H4908	2Móz 46:6	Zsolt 46:6	vegyes	új	új	-	az angolban rendezve
+KI22.9 beírható	H4908	Ézs 46:5	Zsolt 46:5	ket_tanu	régi	régi	IG2→Zsolt 46:5	írható, a javasolt alakkal
+KI22.9 beírható	H4941	Ez 16:68	Ez 16:38	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 mas_helyet_idez	H5019	Ez 29:30	Ez 29:20	mas_helyet_idez	-	-	-	a régi hely a mai angolban nem áll
+KI22.9 beírható	H5034	Neh 3:6	Náh 3:6	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 ellentmondo	H5046	1Móz 21:6	Ézs 21:6	ellentmondo	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 vegyes	H5090	1Krón 25:11	2Krón 25:11	vegyes	régi	új	IG2→2Krón 25:11	írható, a javasolt alakkal
 KI22.9 gyanus_magyar	H5117	1Kir 10:26	1Sám 10:26	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 vegyes	H5158	1Kir 23:6	2Kir 23:6	vegyes	régi	új	IG2→2Kir 23:6	írható, a javasolt alakkal
-KI22.9 beírható	H5158	2Sám 23:12	2Kir 23:12	ket_tanu	régi	új	IG2→2Kir 23:12	írható, a javasolt alakkal
-KI22.9 beírható	H5197	2Móz 21:2	Ez 21:2	ket_tanu	régi	új	IG2→Ez 21:2	írható, a javasolt alakkal
-KI22.9 beírható	H5221	1Kir 8:28	2Kir 8:28	ket_tanu	régi	új	nyitott→2Kir 8:28	nyitott: két tanú (a csere más, nem igazolt hivatkozást is elmozdít (öröklött könyvnév)) || A MAGYAR ELTÉR: ott a javaslat áll
+KI22.9 vegyes	H5158	1Kir 23:6	2Kir 23:6	vegyes	új	új	-	az angolban rendezve
+KI22.9 beírható	H5158	2Sám 23:12	2Kir 23:12	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5197	2Móz 21:2	Ez 21:2	ket_tanu	régi	régi	IG2→Ez 21:2	írható, a javasolt alakkal
+KI22.9 beírható	H5221	1Kir 8:28	2Kir 8:28	ket_tanu	régi	régi	nyitott→2Kir 8:28	nyitott: két tanú (a csere más, nem igazolt hivatkozást is elmozdít (öröklött könyvnév))
 KI22.9 vegyes	H5234	Ézs 19:4	Jer 19:4	vegyes	régi+új	régi+új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 ellentmondo	H5275	Bír 9:13	Józs 9:13	ellentmondo	régi+új	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 beírható	H5337	Mik 4:30	Mik 4:10	ket_tanu	régi	új	IG2→Mik 4:10	írható, a javasolt alakkal
+KI22.9 ellentmondo	H5275	Bír 9:13	Józs 9:13	ellentmondo	új	új	-	az angolban rendezve
+KI22.9 beírható	H5337	Mik 4:30	Mik 4:10	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 vegyes	H5381	3Móz 25:6	2Kir 25:6	vegyes	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 gyanus_magyar	H5399	1Móz 3:8	Jób 3:8	gyanus_magyar	régi	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
+KI22.9 gyanus_magyar	H5399	1Móz 3:8	Jób 3:8	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 vegyes	H5456	Ézs 44:46	Ézs 44:16	vegyes	régi	régi	nyitott→?	nyitott: eldöntetlen
-KI22.9 beírható	H5462	1Krón 9:20	2Krón 9:20	ket_tanu	régi	új	nyitott→2Krón 9:20	nyitott: két tanú (a kiírt héber szó) (a csere más, nem igazolt hivatkozást is elmozdít (öröklött könyvnév)) || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 beírható	H5493	1Kir 3:31	1Kir 2:31	ket_tanu	régi+új	új	IG2→1Kir 2:31	írható, a javasolt alakkal
-KI22.9 ellentmondo	H5511	Bír 2:10	Józs 2:10	ellentmondo	régi	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 beírható	H5518	Ez 27:3	2Móz 27:3	ket_tanu	régi+új	új	IG2→2Móz 27:3	írható, a javasolt alakkal
-KI22.9 mas_helyet_idez	H5532	Préd 22:22	Jób 22:22	mas_helyet_idez	régi	új	IG2→Jób 22:2	írható, MÁS alakkal
-KI22.9 gyanus_magyar	H5532	4Móz 22:20	Jób 22:20	gyanus_magyar	régi	-	nyitott→4Móz 22:30	nyitott: a mű is ezt írja, a kiírt héber szó máshol áll
+KI22.9 beírható	H5462	1Krón 9:20	2Krón 9:20	ket_tanu	régi	régi	nyitott→2Krón 9:20	nyitott: két tanú (a kiírt héber szó) (a csere más, nem igazolt hivatkozást is elmozdít (öröklött könyvnév))
+KI22.9 beírható	H5493	1Kir 3:31	1Kir 2:31	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 ellentmondo	H5511	Bír 2:10	Józs 2:10	ellentmondo	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
+KI22.9 beírható	H5518	Ez 27:3	2Móz 27:3	ket_tanu	régi+új	régi+új	IG2→2Móz 27:3	írható, a javasolt alakkal
+KI22.9 mas_helyet_idez	H5532	Préd 22:22	Jób 22:22	mas_helyet_idez	-	-	-	a régi hely a mai angolban nem áll
+KI22.9 gyanus_magyar	H5532	4Móz 22:20	Jób 22:20	gyanus_magyar	-	-	-	a régi hely a mai angolban nem áll
 KI22.9 gyanus_magyar	H5553	Ézs 42:11	Zsolt 42:11	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 mas_helyet_idez	H5560	2Móz 29:9	4Móz 29:9	mas_helyet_idez	régi	régi	IG2→2Móz 29:2	írható, MÁS alakkal
 KI22.9 gyanus_magyar	H5592	Hab 2:15	Sof 2:15	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 vegyes	H5619	Ez 19:13	2Móz 19:13	vegyes	régi+új	új	IG2→2Móz 19:13	írható, a javasolt alakkal
-KI22.9 beírható	H5650	Jer 47:28	Jer 46:28	ket_tanu	régi	új	IG2→Jer 46:28	írható, a javasolt alakkal
-KI22.9 vegyes	H5656	2Krón 31:33	2Krón 31:3	vegyes	régi	-	nyitott→?	nyitott: eldöntetlen
-KI22.9 vegyes	H5656	2Krón 31:39	2Krón 31:3	vegyes	régi	-	nyitott→?	nyitott: eldöntetlen
-KI22.9 vegyes	H5656	2Krón 31:43	2Krón 31:3	vegyes	régi	-	nyitott→?	nyitott: eldöntetlen
-KI22.9 beírható	H5674	4Móz 6:50	4Móz 6:5	ket_tanu	régi	új	IG2→4Móz 6:5	írható, a javasolt alakkal
-KI22.9 vegyes	H5674	Zsolt 88:39	Zsolt 89:39	vegyes	régi+új	új	IG2→Zsolt 89:39	írható, a javasolt alakkal
+KI22.9 vegyes	H5619	Ez 19:13	2Móz 19:13	vegyes	régi+új	régi+új	IG2→2Móz 19:13	írható, a javasolt alakkal
+KI22.9 beírható	H5650	Jer 47:28	Jer 46:28	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H5656	2Krón 31:33	2Krón 31:3	vegyes	-	-	-	a régi hely a mai angolban nem áll
+KI22.9 vegyes	H5656	2Krón 31:39	2Krón 31:3	vegyes	-	-	-	a régi hely a mai angolban nem áll
+KI22.9 vegyes	H5656	2Krón 31:43	2Krón 31:3	vegyes	-	-	-	a régi hely a mai angolban nem áll
+KI22.9 beírható	H5674	4Móz 6:50	4Móz 6:5	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H5674	Zsolt 88:39	Zsolt 89:39	vegyes	új	új	-	az angolban rendezve
 KI22.9 gyanus_magyar	H5676	1Kir 14:5	1Sám 14:5	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 gyanus_magyar	H5768	2Kir 8:2	Zsolt 8:2	gyanus_magyar	régi	régi	nyitott→2Kir 8:12	nyitott: a mű is ezt írja, a kiírt héber szó máshol áll
-KI22.9 vegyes	H5769	1Krón 26:34	1Krón 16:34	vegyes	régi	új	IG2→1Krón 16:34	írható, a javasolt alakkal
-KI22.9 vegyes	H5769	1Krón 26:41	1Krón 16:41	vegyes	régi	új	IG2→1Krón 16:41	írható, a javasolt alakkal
-KI22.9 beírható	H5771	2Móz 21:43	2Móz 28:43	ket_tanu	régi+új	új	IG2→2Móz 28:43	írható, a javasolt alakkal
+KI22.9 vegyes	H5769	1Krón 26:34	1Krón 16:34	vegyes	új	új	-	az angolban rendezve
+KI22.9 vegyes	H5769	1Krón 26:41	1Krón 16:41	vegyes	új	új	-	az angolban rendezve
+KI22.9 beírható	H5771	2Móz 21:43	2Móz 28:43	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 gyanus_magyar	H5774	5Móz 32:11	Ez 32:11	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 gyanus_magyar	H5774	1Sám 14:28	Ézs 14:28	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 ellentmondo	H5826	5Móz 32:8	2Krón 32:8	ellentmondo	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 ellentmondo	H5871	1Krón 19:7	Józs 19:7	ellentmondo	régi	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 mas_helyet_idez	H5973	2Sám 26:16	2Krón 26:16	mas_helyet_idez	régi	régi	IG2→1Krón 26:16	írható, MÁS alakkal
-KI22.9 beírható	H5975	2Kir 31:2	2Krón 31:2	ket_tanu	régi	új	IG2→2Krón 31:2	írható, a javasolt alakkal
-KI22.9 vegyes	H6031	Ez 8:21	Ezsd 8:21	vegyes	régi+új	új	IG2→Ezsd 8:21	írható, a javasolt alakkal
-KI22.9 vegyes	H6213	Ez 12:35	2Móz 12:35	vegyes	régi	-	IG2→Ez 12:25	írható, MÁS alakkal
+KI22.9 ellentmondo	H5871	1Krón 19:7	Józs 19:7	ellentmondo	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
+KI22.9 mas_helyet_idez	H5973	2Sám 26:16	2Krón 26:16	mas_helyet_idez	-	-	-	a régi hely a mai angolban nem áll
+KI22.9 beírható	H5975	2Kir 31:2	2Krón 31:2	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H6031	Ez 8:21	Ezsd 8:21	vegyes	új	új	-	az angolban rendezve
+KI22.9 vegyes	H6213	Ez 12:35	2Móz 12:35	vegyes	régi	régi	IG2→Ez 12:25	írható, MÁS alakkal
 KI22.9 vegyes	H6213	Ez 12:38	2Móz 12:38	vegyes	régi	régi	IG2→Ez 12:28	írható, MÁS alakkal
 KI22.9 gyanus_magyar	H6218	2Kir 25:8	3Móz 25:8	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 beírható	H6240	Náh 5:14	Neh 5:14	ket_tanu	régi	új	IG2→Neh 5:14	írható, a javasolt alakkal
-KI22.9 mas_helyet_idez	H6340	Eszt 3:3	Jóel 3:3	mas_helyet_idez	régi	-	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 beírható	H6440	2Kir 36:12	2Krón 36:12	ket_tanu	régi	új	IG2→2Krón 36:12	írható, a javasolt alakkal
-KI22.9 mas_helyet_idez	H6440	Zak 17:3	4Móz 17:3	mas_helyet_idez	régi	régi	IG2→1Kir 17:3	írható, MÁS alakkal
-KI22.9 mas_helyet_idez	H6440	Zak 17:5	4Móz 17:5	mas_helyet_idez	régi	régi	IG2→1Kir 17:5	írható, MÁS alakkal
-KI22.9 beírható	H6459	2Móz 4:16	5Móz 4:16	ket_tanu	régi	új	IG2→5Móz 4:16	írható, a javasolt alakkal
-KI22.9 beírható	H6544	Ez 32:25	2Móz 32:25	ket_tanu	régi+új	új	IG2→2Móz 32:25	írható, a javasolt alakkal
-KI22.9 vegyes	H6586	Ez 10:13	Ezsd 10:13	vegyes	régi+új	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 beírható	H6607	Ez 4:22	2Krón 4:22	ket_tanu	régi	új	IG2→2Krón 4:22	írható, a javasolt alakkal
-KI22.9 mas_helyet_idez	H6607	1Kir 17:20	Péld 17:20	mas_helyet_idez	régi	régi	IG44U→1Kir 17:10	nyitott: egy tanú: a kiírt héber szó
+KI22.9 beírható	H6240	Náh 5:14	Neh 5:14	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 mas_helyet_idez	H6340	Eszt 3:3	Jóel 3:3	mas_helyet_idez	-	-	-	a régi hely a mai angolban nem áll
+KI22.9 beírható	H6440	2Kir 36:12	2Krón 36:12	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 mas_helyet_idez	H6440	Zak 17:3	4Móz 17:3	mas_helyet_idez	-	-	-	a régi hely a mai angolban nem áll
+KI22.9 mas_helyet_idez	H6440	Zak 17:5	4Móz 17:5	mas_helyet_idez	-	-	-	a régi hely a mai angolban nem áll
+KI22.9 beírható	H6459	2Móz 4:16	5Móz 4:16	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H6544	Ez 32:25	2Móz 32:25	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H6586	Ez 10:13	Ezsd 10:13	vegyes	új	új	-	az angolban rendezve
+KI22.9 beírható	H6607	Ez 4:22	2Krón 4:22	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 mas_helyet_idez	H6607	1Kir 17:20	Péld 17:20	mas_helyet_idez	-	-	-	a régi hely a mai angolban nem áll
 KI22.9 vegyes	H6622	1Móz 40:41	1Móz 40:21	vegyes	régi	régi	nyitott→?	nyitott: eldöntetlen
-KI22.9 beírható	H6635	1Sám 7:27	2Sám 7:27	ket_tanu	régi	új	IG2→2Sám 7:27	írható, a javasolt alakkal
+KI22.9 beírható	H6635	1Sám 7:27	2Sám 7:27	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 vegyes	H6679	Hós 9:13	Józs 9:13	vegyes	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 vegyes	H6778	2Sám 12:40	1Krón 12:40	vegyes	régi	új	nyitott→1Krón 12:40	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 beírható	H6779	Ézs 5:6	Jób 5:6	ket_tanu	régi+új	új	IG2→Jób 5:6	írható, a javasolt alakkal
-KI22.9 beírható	H6828	Jer 26:26	Jer 25:26	ket_tanu	régi+új	új	IG2→Jer 25:26	írható, a javasolt alakkal
-KI22.9 beírható	H6828	Ez 25:23	Péld 25:23	ket_tanu	régi	új	IG2→Péld 25:23	írható, a javasolt alakkal
-KI22.9 beírható	H6881	Dán 19:41	Józs 19:41	ket_tanu	régi	új	IG2→Józs 19:41	írható, a javasolt alakkal
+KI22.9 vegyes	H6778	2Sám 12:40	1Krón 12:40	vegyes	új	új	-	az angolban rendezve
+KI22.9 beírható	H6779	Ézs 5:6	Jób 5:6	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H6828	Jer 26:26	Jer 25:26	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H6828	Ez 25:23	Péld 25:23	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H6881	Dán 19:41	Józs 19:41	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 gyanus_magyar	H6895	3Móz 24:11	4Móz 24:11	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 mas_helyet_idez	H6913	2Móz 32:23	Ez 32:23	mas_helyet_idez	régi	új	IG2→Ez 32:22	írható, MÁS alakkal
-KI22.9 beírható	H6942	2Móz 36:23	Ez 36:23	ket_tanu	régi+új	új	IG2→Ez 36:23	írható, a javasolt alakkal
+KI22.9 mas_helyet_idez	H6913	2Móz 32:23	Ez 32:23	mas_helyet_idez	új	új	-	az angolban rendezve
+KI22.9 beírható	H6942	2Móz 36:23	Ez 36:23	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 vegyes	H6965	Jób 9:6	1Kir 9:6	vegyes	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 vegyes	H6965	Neh 4:6	Ruth 4:6	vegyes	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 vegyes	H6965	Ez 41:11	Zsolt 41:11	vegyes	régi+új	régi+új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 vegyes	H6965	5Móz 12:5	Zsolt 12:5	vegyes	régi	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
+KI22.9 vegyes	H6965	5Móz 12:5	Zsolt 12:5	vegyes	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 vegyes	H6965	1Kir 8:29	Józs 8:29	vegyes	régi+új	régi+új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 vegyes	H6965	Ez 43:7	1Móz 43:7	vegyes	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 ellentmondo	H7084	2Krón 4:19	1Krón 4:19	ellentmondo	régi	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 vegyes	H7092	5Móz 15:80	5Móz 15:8	vegyes	régi	új	nyitott→5Móz 15:8	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 beírható	H7105	Ézs 1:11	Jóel 1:11	ket_tanu	régi	új	IG2→Jóel 1:11	írható, a javasolt alakkal
-KI22.9 vegyes	H7131	1Sám 17:14	4Móz 17:14	vegyes	régi	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 beírható	H7138	2Móz 22:5	Ez 22:5	ket_tanu	régi+új	új	IG2→Ez 22:5	írható, a javasolt alakkal
-KI22.9 vegyes	H7200	1Sám 32:31	1Móz 32:31	vegyes	régi	új	IG2→1Móz 32:31	írható, a javasolt alakkal
+KI22.9 ellentmondo	H7084	2Krón 4:19	1Krón 4:19	ellentmondo	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
+KI22.9 vegyes	H7092	5Móz 15:80	5Móz 15:8	vegyes	régi	régi	nyitott→5Móz 15:8	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
+KI22.9 beírható	H7105	Ézs 1:11	Jóel 1:11	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H7131	1Sám 17:14	4Móz 17:14	vegyes	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
+KI22.9 beírható	H7138	2Móz 22:5	Ez 22:5	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H7200	1Sám 32:31	1Móz 32:31	vegyes	új	új	-	az angolban rendezve
 KI22.9 beírható	H7200	1Sám 46:30	1Móz 46:30	ket_tanu	régi	új	IG2→1Móz 46:30	írható, a javasolt alakkal
 KI22.9 beírható	H7200	1Sám 48:11	1Móz 48:11	ket_tanu	régi+új	új	IG2→1Móz 48:11	írható, a javasolt alakkal
 KI22.9 vegyes	H7223	Préd 17:10	1Krón 17:10	vegyes	-	régi	-	a régi hely a mai angolban nem áll
-KI22.9 ellentmondo	H7230	3Móz 27:16	Ez 27:16	ellentmondo	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 ellentmondo	H7243	Ezsd 10:14	Ez 10:14	ellentmondo	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 vegyes	H7291	Péld 13:31	Péld 13:21	vegyes	régi+új	új	IG2→Péld 13:21	írható, a javasolt alakkal
+KI22.9 ellentmondo	H7230	3Móz 27:16	Ez 27:16	ellentmondo	új	régi	-	az angolban rendezve, a magyarban a régi áll
+KI22.9 ellentmondo	H7243	Ezsd 10:14	Ez 10:14	ellentmondo	új	régi	-	az angolban rendezve, a magyarban a régi áll
+KI22.9 vegyes	H7291	Péld 13:31	Péld 13:21	vegyes	új	új	-	az angolban rendezve
 KI22.9 ellentmondo	H7307	Én 2:17	Préd 2:17	ellentmondo	régi+új	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 mas_helyet_idez	H7311	Ez 4:20	3Móz 4:20	mas_helyet_idez	régi	régi	IG2→Ez 48:20	írható, MÁS alakkal
-KI22.9 beírható	H7356	2Kir 3:26	1Kir 3:26	ket_tanu	régi	új	IG2→1Kir 3:26	írható, a javasolt alakkal
+KI22.9 mas_helyet_idez	H7311	Ez 4:20	3Móz 4:20	mas_helyet_idez	-	-	-	a régi hely a mai angolban nem áll
+KI22.9 beírható	H7356	2Kir 3:26	1Kir 3:26	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 ellentmondo	H7386	Zsolt 4:3	2Kir 4:3	ellentmondo	régi+új	régi+új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 beírható	H7462	Ézs 27:20	Ézs 27:10	ket_tanu	régi+új	új	IG2→Ézs 27:10	írható, a javasolt alakkal
+KI22.9 beírható	H7462	Ézs 27:20	Ézs 27:10	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 ellentmondo	H7489	Dán 11:27	2Sám 11:27	ellentmondo	régi+új	régi+új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 gyanus_magyar	H7503	Jób 5:18	2Móz 5:18	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 ellentmondo	H7597	Ez 3:2	Ezsd 3:2	ellentmondo	régi	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
+KI22.9 ellentmondo	H7597	Ez 3:2	Ezsd 3:2	ellentmondo	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 mas_helyet_idez	H7617	1Sám 30:8	2Krón 30:8	mas_helyet_idez	régi	régi	IG2→1Sám 30:3	írható, MÁS alakkal
-KI22.9 mas_helyet_idez	H7651	Jób 42:19	Jób 42:9	mas_helyet_idez	régi	régi	nyitott→Jób 42:13	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
-KI22.9 mas_helyet_idez	H7651	1Móz 23:25	1Móz 23:2	mas_helyet_idez	régi	-	IG2→1Móz 25:17	írható, MÁS alakkal
+KI22.9 mas_helyet_idez	H7651	Jób 42:19	Jób 42:9	mas_helyet_idez	-	-	-	a régi hely a mai angolban nem áll
+KI22.9 mas_helyet_idez	H7651	1Móz 23:25	1Móz 23:2	mas_helyet_idez	-	-	-	a régi hely a mai angolban nem áll
 KI22.9 gyanus_magyar	H7676	2Móz 23:12	3Móz 23:12	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 vegyes	H7676	3Móz 28:8	4Móz 28:8	vegyes	régi	régi	nyitott→?	nyitott: eldöntetlen
-KI22.9 vegyes	H7704	Mik 5:2	Neh 5:2	vegyes	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
+KI22.9 vegyes	H7676	3Móz 28:8	4Móz 28:8	vegyes	-	-	-	a régi hely a mai angolban nem áll
+KI22.9 vegyes	H7704	Mik 5:2	Neh 5:2	vegyes	-	-	-	a régi hely a mai angolban nem áll
 KI22.9 kivetel	H7723	Hós 5:11	5Móz 5:11	kivetel	régi+új	régi+új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 gyanus_magyar	H7723	5Móz 5:17	Ézs 5:17	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 mas_helyet_idez	H7725	Hós 3:15	2Sám 3:15	mas_helyet_idez	régi	régi	IG2→Hós 3:5	írható, MÁS alakkal
-KI22.9 vegyes	H7725	2Sám 26:23	1Sám 26:23	vegyes	régi	új	nyitott→?	nyitott: eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 beírható	H7725	Jer 46:39	Jer 49:39	ket_tanu	régi	új	IG2→Jer 49:39	írható, a javasolt alakkal
-KI22.9 mas_helyet_idez	H7760	5Móz 45:7	1Móz 45:7	mas_helyet_idez	régi+új	új	nyitott→1Móz 44:7	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
-KI22.9 vegyes	H7760	3Móz 40:15	1Móz 40:15	vegyes	régi+új	új	IG2→1Móz 40:15	írható, a javasolt alakkal
+KI22.9 vegyes	H7725	2Sám 26:23	1Sám 26:23	vegyes	új	új	-	az angolban rendezve
+KI22.9 beírható	H7725	Jer 46:39	Jer 49:39	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 mas_helyet_idez	H7760	5Móz 45:7	1Móz 45:7	mas_helyet_idez	új	új	-	az angolban rendezve
+KI22.9 vegyes	H7760	3Móz 40:15	1Móz 40:15	vegyes	új	új	-	az angolban rendezve
 KI22.9 mas_helyet_idez	H7794	Hós 12:2	1Sám 12:2	mas_helyet_idez	régi	régi	IG2→Hós 12:12	írható, MÁS alakkal
 KI22.9 vegyes	H7794	5Móz 5:18	Neh 5:18	vegyes	régi+új	régi+új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 vegyes	H7819	2Krón 9:15	3Móz 9:15	vegyes	régi	régi	-	a mai hely jó: a szó a versben áll
 KI22.9 vegyes	H7819	Ézs 37:30	1Móz 37:30	vegyes	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 ellentmondo	H7832	1Sám 6:21	2Sám 6:21	ellentmondo	régi+új	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
+KI22.9 ellentmondo	H7832	1Sám 6:21	2Sám 6:21	ellentmondo	új	új	-	az angolban rendezve
 KI22.9 vegyes	H7857	Ez 11:11	Dán 11:11	vegyes	régi	régi	IG2→Ez 13:11	írható, MÁS alakkal
 KI22.9 gyanus_magyar	H7911	Zak 11:17	Jób 11:17	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 gyanus_magyar	H7919	Hós 9:14	Dán 9:14	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 vegyes	H7927	1Móz 33:47	1Móz 33:17	vegyes	régi	-	nyitott→?	nyitott: eldöntetlen
+KI22.9 vegyes	H7927	1Móz 33:47	1Móz 33:17	vegyes	-	-	-	a régi hely a mai angolban nem áll
 KI22.9 vegyes	H7967	Neh 3:15	1Krón 3:15	vegyes	régi+új	régi+új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 gyanus_magyar	H7992	2Sám 23:18	1Krón 23:18	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 gyanus_magyar	H7998	Ézs 8:1	Józs 8:1	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 vegyes	H8034	Dán 22:14	5Móz 22:14	vegyes	régi	új	IG2→5Móz 22:14	nyitott: két tanú || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 beírható	H8034	Dán 22:19	5Móz 22:19	ket_tanu	régi	új	IG2→5Móz 22:19	nyitott: két tanú || A MAGYAR ELTÉR: ott a javaslat áll
+KI22.9 vegyes	H8034	Dán 22:14	5Móz 22:14	vegyes	új	új	-	az angolban rendezve
+KI22.9 beírható	H8034	Dán 22:19	5Móz 22:19	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 vegyes	H8040	Bír 19:27	Józs 19:27	vegyes	régi+új	régi+új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 ellentmondo	H8045	2Kir 14:16	2Sám 14:16	ellentmondo	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
+KI22.9 ellentmondo	H8045	2Kir 14:16	2Sám 14:16	ellentmondo	új	régi	-	az angolban rendezve, a magyarban a régi áll
 KI22.9 gyanus_magyar	H8083	Jer 14:15	1Móz 14:15	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 beírható	H8104	Péld 21:33	Péld 21:23	ket_tanu	régi	új	IG2→Péld 21:23	írható, a javasolt alakkal
-KI22.9 ellentmondo	H8121	2Móz 6:5	Préd 6:5	ellentmondo	régi	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 mas_helyet_idez	H8144	4Móz 4:3	Én 4:3	mas_helyet_idez	régi+új	új	IG2→4Móz 4:8	írható, MÁS alakkal
-KI22.9 mas_helyet_idez	H8147	Zak 3:18	1Kir 3:18	mas_helyet_idez	régi	-	nyitott→?	nyitott: eldöntetlen
-KI22.9 mas_helyet_idez	H8179	Zsolt 100:19	Zsolt 107:19	mas_helyet_idez	régi	-	IG2→Zsolt 118:19	írható, MÁS alakkal
-KI22.9 mas_helyet_idez	H8193	Zsolt 16:14	Péld 16:14	mas_helyet_idez	régi	régi	nyitott→?	nyitott: eldöntetlen
+KI22.9 beírható	H8104	Péld 21:33	Péld 21:23	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 ellentmondo	H8121	2Móz 6:5	Préd 6:5	ellentmondo	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
+KI22.9 mas_helyet_idez	H8144	4Móz 4:3	Én 4:3	mas_helyet_idez	új	új	-	az angolban rendezve
+KI22.9 mas_helyet_idez	H8147	Zak 3:18	1Kir 3:18	mas_helyet_idez	-	-	-	a régi hely a mai angolban nem áll
+KI22.9 mas_helyet_idez	H8179	Zsolt 100:19	Zsolt 107:19	mas_helyet_idez	-	-	-	a régi hely a mai angolban nem áll
+KI22.9 mas_helyet_idez	H8193	Zsolt 16:14	Péld 16:14	mas_helyet_idez	-	-	-	a régi hely a mai angolban nem áll
 KI22.9 gyanus_magyar	H8259	1Krón 21:21	4Móz 21:21	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 ellentmondo	H8275	1Krón 5:2	Eszt 5:2	ellentmondo	régi	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
+KI22.9 ellentmondo	H8275	1Krón 5:2	Eszt 5:2	ellentmondo	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 gyanus_magyar	H8334	2Sám 13:9	2Krón 13:9	gyanus_magyar	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 mas_helyet_idez	H8384	Neh 8:13	Jer 8:13	mas_helyet_idez	régi+új	új	IG2→Neh 13:15	írható, MÁS alakkal
-KI22.9 beírható	H8478	Dán 18:4	1Móz 18:4	ket_tanu	régi	új	IG2→1Móz 18:4	írható, a javasolt alakkal
-KI22.9 beírható	H8478	Dán 21:15	1Móz 21:15	ket_tanu	régi	új	IG2→1Móz 21:15	írható, a javasolt alakkal
-KI22.9 beírható	H8478	Dán 24:2	1Móz 24:2	ket_tanu	régi	új	IG2→1Móz 24:2	írható, a javasolt alakkal
-KI22.9 vegyes	H8539	2Móz 5:7	Préd 5:7	vegyes	régi+új	új	IG2→Préd 5:7	írható, a javasolt alakkal
-KI22.9 vegyes	H8559	2Krón 3:9	1Krón 3:9	vegyes	régi	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 vegyes	H8628	Jer 7:18	Bír 7:18	vegyes	régi+új	új	IG2→Bír 7:18	írható, a javasolt alakkal
+KI22.9 mas_helyet_idez	H8384	Neh 8:13	Jer 8:13	mas_helyet_idez	új	új	-	az angolban rendezve
+KI22.9 beírható	H8478	Dán 18:4	1Móz 18:4	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H8478	Dán 21:15	1Móz 21:15	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H8478	Dán 24:2	1Móz 24:2	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H8539	2Móz 5:7	Préd 5:7	vegyes	régi+új	régi+új	IG2→Préd 5:7	írható, a javasolt alakkal
+KI22.9 vegyes	H8559	2Krón 3:9	1Krón 3:9	vegyes	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
+KI22.9 vegyes	H8628	Jer 7:18	Bír 7:18	vegyes	új	új	-	az angolban rendezve
 KI22.9 vegyes	H9004	Dán 23:22	2Kir 23:22	vegyes	régi	régi	nyitott→?	nyitott: eldöntetlen
 KI22.9 vegyes	H9005	Hab 41:47	1Móz 41:47	vegyes	régi	régi	nyitott→?	nyitott: eldöntetlen
 KI22.9 vegyes	H9009	1Kir 45:14	Ez 45:14	vegyes	régi	régi	nyitott→?	nyitott: eldöntetlen
 KI22.9 vegyes	H9009	1Kir 45:16	Ez 45:16	vegyes	régi	régi	nyitott→?	nyitott: eldöntetlen
-KI22.9 beírható	H0779	1Sám 26:29	1Sám 26:19	ket_tanu	régi	új	IG2→1Sám 26:19	írható, a javasolt alakkal
+KI22.9 beírható	H0779	1Sám 26:29	1Sám 26:19	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 vegyes	H7843	Péld 57:1	Zsolt 57:1	vegyes	régi	új	IG2→Zsolt 57:1	írható, a javasolt alakkal
 KI22.9 vegyes	H7843	Péld 58:1	Zsolt 58:1	vegyes	régi	új	IG2→Zsolt 58:1	írható, a javasolt alakkal
 KI22.9 vegyes	H7843	Péld 59:1	Zsolt 59:1	vegyes	régi	új	IG2→Zsolt 59:1	írható, a javasolt alakkal
-KI22.9 beírható	H7843	Ézs 18:25	2Kir 18:25	ket_tanu	régi+új	új	IG2→2Kir 18:25	írható, a javasolt alakkal
-KI22.9 beírható	H0006	Péld 21:18	Péld 21:28	ket_tanu	régi	új	IG2→Péld 21:28	írható, a javasolt alakkal
-KI22.9 beírható	H0006	Ez 22:17	Ez 22:27	ket_tanu	régi+új	új	IG2→Ez 22:27	írható, a javasolt alakkal
-KI22.9 beírható	H0006	Jób 12:13	Jób 12:23	ket_tanu	régi	új	IG2→Jób 12:23	írható, a javasolt alakkal
-KI22.9 vegyes	H0011	Jób 28:32	Jób 28:22	vegyes	régi+új	új	IG2→Jób 28:22	írható, a javasolt alakkal
-KI22.9 beírható	H0157	Péld 17:1	Péld 17:17	ket_tanu	régi	új	IG2→Péld 17:17	írható, a javasolt alakkal
-KI22.9 beírható	H0157	1Sám 1:23	Ézs 1:23	ket_tanu	régi	új	IG2→Ézs 1:23	írható, a javasolt alakkal
-KI22.9 beírható	H0157	Hós 4:13	Hós 4:18	ket_tanu	régi	új	IG2→Hós 4:18	írható, a javasolt alakkal
-KI22.9 beírható	H0247	Ézs 50:12	Ézs 50:11	ket_tanu	régi+új	új	IG2SZ→Ézs 50:11	írható, a javasolt alakkal
+KI22.9 beírható	H7843	Ézs 18:25	2Kir 18:25	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H0006	Péld 21:18	Péld 21:28	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H0006	Ez 22:17	Ez 22:27	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H0006	Jób 12:13	Jób 12:23	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H0011	Jób 28:32	Jób 28:22	vegyes	új	új	-	az angolban rendezve
+KI22.9 beírható	H0157	Péld 17:1	Péld 17:17	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H0157	1Sám 1:23	Ézs 1:23	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H0157	Hós 4:13	Hós 4:18	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H0247	Ézs 50:12	Ézs 50:11	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 beírható	H0303	Bír 1:37	Bír 1:31	ket_tanu	új	új	-	az angolban rendezve
-KI22.9 beírható	H0430	Zsolt 149:9	Zsolt 108:14	ket_tanu	régi+új	új	IG2→Zsolt 108:14	írható, a javasolt alakkal
-KI22.9 beírható	H0446	1Sám 17:3	1Sám 17:13	ket_tanu	régi	új	IG2→1Sám 17:13	írható, a javasolt alakkal
-KI22.9 beírható	H0475	Neh 12:12	Neh 12:22	ket_tanu	régi	új	IG2→Neh 12:22	írható, a javasolt alakkal
-KI22.9 beírható	H0500	4Móz 3:37	4Móz 32:37	ket_tanu	régi	új	IG2→4Móz 32:37	írható, a javasolt alakkal
-KI22.9 beírható	H0518	Zsolt 121:2	Zsolt 131:2	ket_tanu	régi+új	új	IG2→Zsolt 131:2	írható, a javasolt alakkal
-KI22.9 beírható	H0595	1Móz 24:14	1Móz 24:13	ket_tanu	régi	új	IG2SZ→1Móz 24:13	írható, a javasolt alakkal
-KI22.9 beírható	H0622	Józs 2:16	Jóel 2:16	ket_tanu	régi	új	IG2→Jóel 2:16	írható, a javasolt alakkal
-KI22.9 beírható	H0653	Jer 23:18	Jer 23:12	ket_tanu	régi	új	IG2→Jer 23:12	írható, a javasolt alakkal
+KI22.9 beírható	H0430	Zsolt 149:9	Zsolt 108:14	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H0446	1Sám 17:3	1Sám 17:13	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H0475	Neh 12:12	Neh 12:22	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H0500	4Móz 3:37	4Móz 32:37	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H0518	Zsolt 121:2	Zsolt 131:2	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H0595	1Móz 24:14	1Móz 24:13	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H0622	Józs 2:16	Jóel 2:16	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H0653	Jer 23:18	Jer 23:12	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 beírható	H0705	2Krón 22:20	2Krón 22:2	ket_tanu	régi	új	IG2→2Krón 22:2	írható, a javasolt alakkal
-KI22.9 beírható	H0713	2Móz 35:8	2Móz 35:6	ket_tanu	régi	új	IG2→2Móz 35:6	írható, a javasolt alakkal
-KI22.9 beírható	H0727	4Móz 7:84	4Móz 7:89	ket_tanu	régi+új	új	IG2→4Móz 7:89	írható, a javasolt alakkal
-KI22.9 vegyes	H0739	1Krón 11:26	1Krón 11:22	vegyes	régi	új	IG44U→1Krón 11:22	nyitott: egy tanú: a kiírt héber szó || A MAGYAR ELTÉR: ott a javaslat áll
+KI22.9 beírható	H0713	2Móz 35:8	2Móz 35:6	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H0727	4Móz 7:84	4Móz 7:89	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H0739	1Krón 11:26	1Krón 11:22	vegyes	új	új	-	az angolban rendezve
 KI22.9 beírható	H0776	2Móz 14:34	3Móz 14:34	ket_tanu	régi	új	IG2→3Móz 14:34	írható, a javasolt alakkal
-KI22.9 beírható	H0784	4Móz 21:23	4Móz 21:28	ket_tanu	régi	új	IG2→4Móz 21:28	írható, a javasolt alakkal
-KI22.9 beírható	H0784	2Kir 23:1	2Kir 23:11	ket_tanu	régi	új	IG2→2Kir 23:11	írható, a javasolt alakkal
-KI22.9 beírható	H0802	1Móz 2:33	1Móz 2:23	ket_tanu	régi	új	nyitott→?	nyitott: eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 vegyes	H0819	2Krón 32:23	2Krón 33:23	vegyes	régi	új	IG2→2Krón 33:23	írható, a javasolt alakkal
-KI22.9 beírható	H0842	5Móz 16:1	5Móz 16:21	ket_tanu	régi	új	IG2→5Móz 16:21	írható, a javasolt alakkal
-KI22.9 beírható	H0842	Jer 17:20	Jer 17:2	ket_tanu	régi	új	IG2→Jer 17:2	írható, a javasolt alakkal
-KI22.9 beírható	H0935	2Móz 10:14	Zsolt 74:5	ket_tanu	régi	új	nyitott→Zsolt 74:5	nyitott: ellentmondó: a kiírt héber szó harmadik helyen áll || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 beírható	H0953	1Móz 40:13	1Móz 40:15	ket_tanu	régi	új	IG2→1Móz 40:15	írható, a javasolt alakkal
-KI22.9 beírható	H0977	1Sám 13:12	1Sám 13:2	ket_tanu	régi	új	IG2→1Sám 13:2	írható, a javasolt alakkal
-KI22.9 beírható	H0977	2Móz 18:28	2Móz 18:25	ket_tanu	régi	új	IG2→2Móz 18:25	írható, a javasolt alakkal
-KI22.9 beírható	H0982	5Móz 28:32	5Móz 28:52	ket_tanu	régi	új	IG2→5Móz 28:52	írható, a javasolt alakkal
-KI22.9 beírható	H0990	Jób 15:19	Jób 32:19	ket_tanu	régi	új	IG2→Jób 32:19	írható, a javasolt alakkal
-KI22.9 beírható	H0995	Ézs 10:12	Ézs 10:13	ket_tanu	régi+új	új	IG2SZ→Ézs 10:13	írható, a javasolt alakkal
-KI22.9 beírható	H1004	Én 1:7	Én 1:17	ket_tanu	régi	új	IG2→Én 1:17	írható, a javasolt alakkal
-KI22.9 vegyes	H1022	1Sám 17:51	1Sám 17:58	vegyes	régi	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 beírható	H1058	Jer 31:25	Jer 31:15	ket_tanu	régi	új	IG2→Jer 31:15	írható, a javasolt alakkal
-KI22.9 beírható	H1157	2Sám 6:26	2Sám 6:16	ket_tanu	régi	új	IG2→2Sám 6:16	írható, a javasolt alakkal
-KI22.9 beírható	H1157	Jer 11:4	Jer 11:14	ket_tanu	régi+új	új	IG2→Jer 11:14	írható, a javasolt alakkal
+KI22.9 beírható	H0784	4Móz 21:23	4Móz 21:28	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H0784	2Kir 23:1	2Kir 23:11	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H0802	1Móz 2:33	1Móz 2:23	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H0819	2Krón 32:23	2Krón 33:23	vegyes	régi	régi	IG2→2Krón 33:23	írható, a javasolt alakkal
+KI22.9 beírható	H0842	5Móz 16:1	5Móz 16:21	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H0842	Jer 17:20	Jer 17:2	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H0935	2Móz 10:14	Zsolt 74:5	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H0953	1Móz 40:13	1Móz 40:15	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H0977	1Sám 13:12	1Sám 13:2	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H0977	2Móz 18:28	2Móz 18:25	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H0982	5Móz 28:32	5Móz 28:52	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H0990	Jób 15:19	Jób 32:19	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H0995	Ézs 10:12	Ézs 10:13	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H1004	Én 1:7	Én 1:17	ket_tanu	régi	régi	IG2→Én 1:17	írható, a javasolt alakkal
+KI22.9 vegyes	H1022	1Sám 17:51	1Sám 17:58	vegyes	új	új	-	az angolban rendezve
+KI22.9 beírható	H1058	Jer 31:25	Jer 31:15	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H1157	2Sám 6:26	2Sám 6:16	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H1157	Jer 11:4	Jer 11:14	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 vegyes	H1197	Ézs 2:5	Ézs 2:3	vegyes	-	új	-	a régi hely a mai angolban nem áll
-KI22.9 beírható	H1214	Ézs 10:19	Ézs 38:12	ket_tanu	régi+új	új	IG2→Ézs 38:12	írható, a javasolt alakkal
-KI22.9 beírható	H1241	1Móz 12:6	1Móz 12:16	ket_tanu	régi+új	új	IG2→1Móz 12:16	írható, a javasolt alakkal
-KI22.9 beírható	H1245	Zsolt 37:22	Zsolt 37:32	ket_tanu	régi	új	IG2→Zsolt 37:32	írható, a javasolt alakkal
-KI22.9 beírható	H1272	1Móz 21:21	1Móz 31:21	ket_tanu	régi+új	új	IG2→1Móz 31:21	írható, a javasolt alakkal
-KI22.9 beírható	H1272	1Krón 8:18	1Krón 8:13	ket_tanu	régi+új	új	IG2→1Krón 8:13	írható, a javasolt alakkal
-KI22.9 beírható	H1272	Péld 19:16	Péld 19:26	ket_tanu	régi+új	új	IG2→Péld 19:26	írható, a javasolt alakkal
-KI22.9 beírható	H1314	Ézs 39:9	Ézs 39:2	ket_tanu	régi	új	IG2→Ézs 39:2	írható, a javasolt alakkal
-KI22.9 beírható	H1396	2Sám 1:24	2Sám 1:23	ket_tanu	régi+új	új	IG2SZ→2Sám 1:23	írható, a javasolt alakkal
-KI22.9 beírható	H1419	2Kir 5:12	2Kir 5:13	ket_tanu	régi	új	IG2SZ→2Kir 5:13	írható, a javasolt alakkal
-KI22.9 beírható	H1419	Ez 17:8	Ez 17:3	ket_tanu	régi+új	új	IG2→Ez 17:3	írható, a javasolt alakkal
-KI22.9 beírható	H1431	Ez 9:6	Ezsd 9:6	ket_tanu	régi	új	IG2→Ezsd 9:6	írható, a javasolt alakkal
-KI22.9 beírható	H1474	Józs 20:9	Józs 20:8	ket_tanu	régi	új	IG2SZ→Józs 20:8	írható, a javasolt alakkal
-KI22.9 beírható	H1478	Jób 10:13	Jób 10:18	ket_tanu	régi	új	IG2→Jób 10:18	írható, a javasolt alakkal
+KI22.9 beírható	H1214	Ézs 10:19	Ézs 38:12	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H1241	1Móz 12:6	1Móz 12:16	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H1245	Zsolt 37:22	Zsolt 37:32	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H1272	1Móz 21:21	1Móz 31:21	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H1272	1Krón 8:18	1Krón 8:13	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H1272	Péld 19:16	Péld 19:26	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H1314	Ézs 39:9	Ézs 39:2	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H1396	2Sám 1:24	2Sám 1:23	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H1419	2Kir 5:12	2Kir 5:13	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H1419	Ez 17:8	Ez 17:3	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H1431	Ez 9:6	Ezsd 9:6	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H1474	Józs 20:9	Józs 20:8	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H1478	Jób 10:13	Jób 10:18	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 vegyes	H1484	Náh 2:14	Náh 2:13	vegyes	régi+új	régi+új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 beírható	H1486	Józs 16:11	Józs 16:1	ket_tanu	régi+új	új	IG2→Józs 16:1	írható, a javasolt alakkal
-KI22.9 vegyes	H1486	Neh 1:11	Neh 11:1	vegyes	régi	új	IG2→Neh 11:1	írható, a javasolt alakkal
-KI22.9 beírható	H1486	Jón 1:17	Jón 1:7	ket_tanu	régi+új	új	IG2→Jón 1:7	írható, a javasolt alakkal
-KI22.9 beírható	H1568	2Kir 10:38	2Kir 10:33	ket_tanu	régi+új	új	IG2→2Kir 10:33	írható, a javasolt alakkal
-KI22.9 mas_helyet_idez	H1571	1Móz 3:27	1Móz 3:22	mas_helyet_idez	régi	új	nyitott→1Móz 31:27	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 beírható	H1696	Neh 9:18	Neh 9:13	ket_tanu	régi	új	IG2→Neh 9:13	írható, a javasolt alakkal
-KI22.9 beírható	H1732	1Kir 14:13	1Kir 14:31	ket_tanu	régi+új	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 beírható	H1818	Zsolt 31:10	Zsolt 30:10	ket_tanu	régi	új	IG2→Zsolt 30:10	írható, a javasolt alakkal
-KI22.9 vegyes	H1869	Zsolt 91:3	Zsolt 91:13	vegyes	régi	új	IG2→Zsolt 91:13	írható, a javasolt alakkal
-KI22.9 beírható	H1869	Jer 51:8	Jer 51:3	ket_tanu	régi+új	új	IG2→Jer 51:3	írható, a javasolt alakkal
-KI22.9 beírható	H1869	Zsolt 7:18	Zsolt 7:13	ket_tanu	régi	új	IG2→Zsolt 7:13	írható, a javasolt alakkal
-KI22.9 beírható	H1877	Péld 21:25	Péld 27:25	ket_tanu	régi	új	IG2→Péld 27:25	írható, a javasolt alakkal
-KI22.9 beírható	H1961	5Móz 26:10	5Móz 26:19	ket_tanu	régi	új	IG2→5Móz 26:19	írható, a javasolt alakkal
-KI22.9 beírható	H1961	Ézs 14:34	Ézs 14:24	ket_tanu	régi+új	új	IG2→Ézs 14:24	írható, a javasolt alakkal
+KI22.9 beírható	H1486	Józs 16:11	Józs 16:1	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H1486	Neh 1:11	Neh 11:1	vegyes	új	új	-	az angolban rendezve
+KI22.9 beírható	H1486	Jón 1:17	Jón 1:7	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H1568	2Kir 10:38	2Kir 10:33	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 mas_helyet_idez	H1571	1Móz 3:27	1Móz 3:22	mas_helyet_idez	új	új	-	az angolban rendezve
+KI22.9 beírható	H1696	Neh 9:18	Neh 9:13	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H1732	1Kir 14:13	1Kir 14:31	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H1818	Zsolt 31:10	Zsolt 30:10	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H1869	Zsolt 91:3	Zsolt 91:13	vegyes	új	új	-	az angolban rendezve
+KI22.9 beírható	H1869	Jer 51:8	Jer 51:3	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H1869	Zsolt 7:18	Zsolt 7:13	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H1877	Péld 21:25	Péld 27:25	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H1961	5Móz 26:10	5Móz 26:19	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H1961	Ézs 14:34	Ézs 14:24	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 beírható	H1961	2Móz 12:80	2Móz 12:30	ket_tanu	régi	új	IG2→2Móz 12:30	írható, a javasolt alakkal
-KI22.9 beírható	H1961	2Krón 17:19	2Krón 17:10	ket_tanu	régi	új	IG2→2Krón 17:10	írható, a javasolt alakkal
-KI22.9 beírható	H1961	1Móz 35:25	1Móz 35:5	ket_tanu	régi	új	IG2→1Móz 35:5	írható, a javasolt alakkal
-KI22.9 beírható	H1961	1Móz 27:32	1Móz 27:23	ket_tanu	régi	új	IG2→1Móz 27:23	írható, a javasolt alakkal
-KI22.9 beírható	H1961	1Móz 12:15	1Móz 12:16	ket_tanu	régi	új	IG2SZ→1Móz 12:16	írható, a javasolt alakkal
-KI22.9 beírható	H1961	2Sám 20:25	2Sám 20:26	ket_tanu	régi	új	IG2SZ→2Sám 20:26	írható, a javasolt alakkal
-KI22.9 beírható	H1964	Ézs 38:17	Ézs 39:7	ket_tanu	régi	új	IG2→Ézs 39:7	írható, a javasolt alakkal
-KI22.9 beírható	H1980	1Sám 23:17	1Sám 23:27	ket_tanu	régi	új	IG2→1Sám 23:27	írható, a javasolt alakkal
-KI22.9 beírható	H1980	Hós 14:3	Hós 14:7	ket_tanu	régi	új	IG2→Hós 14:7	írható, a javasolt alakkal
-KI22.9 beírható	H1980	Jób 29:8	Jób 29:3	ket_tanu	régi	új	IG2→Jób 29:3	írható, a javasolt alakkal
-KI22.9 mas_helyet_idez	H2086	Mal 4:19	Mal 3:19	mas_helyet_idez	régi	új	nyitott→Ézs 13:19	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 beírható	H2142	Zsolt 89:5	Zsolt 89:51	ket_tanu	régi	új	IG2→Zsolt 89:51	írható, a javasolt alakkal
-KI22.9 beírható	H2181	1Móz 38:34	1Móz 38:24	ket_tanu	régi+új	új	IG2→1Móz 38:24	írható, a javasolt alakkal
-KI22.9 beírható	H2206	Zsolt 133:4	Zsolt 133:2	ket_tanu	régi	új	IG2→Zsolt 133:2	írható, a javasolt alakkal
-KI22.9 beírható	H2224	Náh 3:7	Náh 3:17	ket_tanu	régi	új	IG2→Náh 3:17	írható, a javasolt alakkal
-KI22.9 beírható	H2236	4Móz 19:18	4Móz 19:13	ket_tanu	régi	új	IG2→4Móz 19:13	írható, a javasolt alakkal
-KI22.9 vegyes	H2318	Zsolt 51:21	Zsolt 51:12	vegyes	régi+új	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI22.9 beírható	H2388	2Sám 11:5	2Sám 15:5	ket_tanu	régi+új	új	IG2→2Sám 15:5	írható, a javasolt alakkal
-KI22.9 beírható	H2543	1Móz 30:48	1Móz 30:43	ket_tanu	régi	új	IG2→1Móz 30:43	írható, a javasolt alakkal
-KI22.9 beírható	H2583	2Móz 13:26	2Móz 13:20	ket_tanu	régi+új	új	IG2→2Móz 13:20	írható, a javasolt alakkal
-KI22.9 beírható	H2617	Zsolt 41:11	Zsolt 40:11	ket_tanu	régi	új	IG2→Zsolt 40:11	írható, a javasolt alakkal
-KI22.9 beírható	H2648	Zsolt 31:28	Zsolt 31:23	ket_tanu	régi+új	új	IG2→Zsolt 31:23	írható, a javasolt alakkal
-KI22.9 vegyes	H2717	Ez 19:17	Ez 19:7	vegyes	régi+új	új	IG2→Ez 19:7	írható, a javasolt alakkal
-KI22.9 beírható	H2803	1Móz 31:13	1Móz 31:15	ket_tanu	régi	új	IG2→1Móz 31:15	írható, a javasolt alakkal
-KI22.9 beírható	H2891	3Móz 12:28	3Móz 13:28	ket_tanu	régi	új	IG2→3Móz 13:28	írható, a javasolt alakkal
-KI22.9 beírható	H2896	Péld 2:28	Péld 2:20	ket_tanu	régi	új	IG2→Péld 2:20	írható, a javasolt alakkal
-KI22.9 beírható	H2981	Zak 8:2	Zak 8:12	ket_tanu	régi	új	IG2→Zak 8:12	írható, a javasolt alakkal
-KI22.9 beírható	H3027	3Móz 21:9	3Móz 21:19	ket_tanu	régi	új	IG2→3Móz 21:19	írható, a javasolt alakkal
+KI22.9 beírható	H1961	2Krón 17:19	2Krón 17:10	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H1961	1Móz 35:25	1Móz 35:5	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H1961	1Móz 27:32	1Móz 27:23	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H1961	1Móz 12:15	1Móz 12:16	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H1961	2Sám 20:25	2Sám 20:26	ket_tanu	régi	régi	IG2SZ→2Sám 20:26	írható, a javasolt alakkal
+KI22.9 beírható	H1964	Ézs 38:17	Ézs 39:7	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H1980	1Sám 23:17	1Sám 23:27	ket_tanu	régi	régi	IG2→1Sám 23:27	írható, a javasolt alakkal
+KI22.9 beírható	H1980	Hós 14:3	Hós 14:7	ket_tanu	régi	régi	IG2→Hós 14:7	írható, a javasolt alakkal
+KI22.9 beírható	H1980	Jób 29:8	Jób 29:3	ket_tanu	régi	régi	IG2→Jób 29:3	írható, a javasolt alakkal
+KI22.9 mas_helyet_idez	H2086	Mal 4:19	Mal 3:19	mas_helyet_idez	új	új	-	az angolban rendezve
+KI22.9 beírható	H2142	Zsolt 89:5	Zsolt 89:51	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H2181	1Móz 38:34	1Móz 38:24	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H2206	Zsolt 133:4	Zsolt 133:2	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H2224	Náh 3:7	Náh 3:17	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H2236	4Móz 19:18	4Móz 19:13	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H2318	Zsolt 51:21	Zsolt 51:12	vegyes	új	új	-	az angolban rendezve
+KI22.9 beírható	H2388	2Sám 11:5	2Sám 15:5	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H2543	1Móz 30:48	1Móz 30:43	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H2583	2Móz 13:26	2Móz 13:20	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H2617	Zsolt 41:11	Zsolt 40:11	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H2648	Zsolt 31:28	Zsolt 31:23	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H2717	Ez 19:17	Ez 19:7	vegyes	új	új	-	az angolban rendezve
+KI22.9 beírható	H2803	1Móz 31:13	1Móz 31:15	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H2891	3Móz 12:28	3Móz 13:28	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H2896	Péld 2:28	Péld 2:20	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H2981	Zak 8:2	Zak 8:12	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3027	3Móz 21:9	3Móz 21:19	ket_tanu	régi	régi	IG2→3Móz 21:19	írható, a javasolt alakkal
 KI22.9 beírható	H3027	Ézs 49:29	Ézs 49:22	ket_tanu	régi	új	IG2→Ézs 49:22	írható, a javasolt alakkal
-KI22.9 beírható	H3027	2Sám 11:4	2Sám 11:14	ket_tanu	régi	új	IG2→2Sám 11:14	írható, a javasolt alakkal
-KI22.9 beírható	H3045	5Móz 1:29	5Móz 1:39	ket_tanu	régi	új	IG2→5Móz 1:39	írható, a javasolt alakkal
-KI22.9 beírható	H3045	Ez 20:1	Ez 20:11	ket_tanu	régi	új	IG2→Ez 20:11	írható, a javasolt alakkal
-KI22.9 beírható	H3045	Jób 38:2	Jób 38:3	ket_tanu	régi	új	nyitott→Jób 38:3	nyitott: ellentmondó: a Sefaria mást, a vers a mait || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 beírható	H3045	Zsolt 16:14	Zsolt 25:14	ket_tanu	régi	új	IG2→Zsolt 25:14	írható, a javasolt alakkal
-KI22.9 beírható	H3068	2Kir 19:10	2Kir 19:19	ket_tanu	régi	új	IG2→2Kir 19:19	írható, a javasolt alakkal
-KI22.9 beírható	H3117	1Móz 29:10	1Móz 29:20	ket_tanu	régi	új	IG2→1Móz 29:20	írható, a javasolt alakkal
-KI22.9 beírható	H3117	Ez 20:2	Ez 30:2	ket_tanu	régi	új	IG2→Ez 30:2	írható, a javasolt alakkal
+KI22.9 beírható	H3027	2Sám 11:4	2Sám 11:14	ket_tanu	régi	régi	IG2→2Sám 11:14	írható, a javasolt alakkal
+KI22.9 beírható	H3045	5Móz 1:29	5Móz 1:39	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3045	Ez 20:1	Ez 20:11	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3045	Jób 38:2	Jób 38:3	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3045	Zsolt 16:14	Zsolt 25:14	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3068	2Kir 19:10	2Kir 19:19	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3117	1Móz 29:10	1Móz 29:20	ket_tanu	régi	régi	IG2→1Móz 29:20	írható, a javasolt alakkal
+KI22.9 beírható	H3117	Ez 20:2	Ez 30:2	ket_tanu	régi	régi	IG2→Ez 30:2	írható, a javasolt alakkal
 KI22.9 beírható	H3117	4Móz 28:34	4Móz 28:24	ket_tanu	régi	új	IG2→4Móz 28:24	írható, a javasolt alakkal
 KI22.9 beírható	H3117	Mal 1:17	Mal 3:17	ket_tanu	régi+új	új	IG2→Mal 3:17	írható, a javasolt alakkal
-KI22.9 beírható	H3205	Jer 31:18	Jer 31:8	ket_tanu	régi	új	IG2→Jer 31:8	írható, a javasolt alakkal
-KI22.9 beírható	H3220	Ézs 11:5	Ézs 11:15	ket_tanu	régi+új	új	IG2→Ézs 11:15	írható, a javasolt alakkal
-KI22.9 beírható	H3220	Ez 10:19	2Móz 10:19	ket_tanu	régi+új	új	IG2→2Móz 10:19	írható, a javasolt alakkal
-KI22.9 beírható	H3245	Zsolt 89:8	Zsolt 104:8	ket_tanu	régi+új	új	IG2→Zsolt 104:8	írható, a javasolt alakkal
-KI22.9 beírható	H3254	Józs 23:18	Józs 23:13	ket_tanu	régi+új	új	IG2→Józs 23:13	írható, a javasolt alakkal
-KI22.9 beírható	H3254	Péld 23:23	Péld 23:28	ket_tanu	régi	új	IG2→Péld 23:28	írható, a javasolt alakkal
-KI22.9 beírható	H3254	Bír 10:16	Bír 10:6	ket_tanu	régi	új	IG2→Bír 10:6	írható, a javasolt alakkal
-KI22.9 beírható	H3254	1Móz 18:20	1Móz 18:29	ket_tanu	régi	új	IG2→1Móz 18:29	írható, a javasolt alakkal
-KI22.9 beírható	H3254	2Krón 33:3	2Krón 33:8	ket_tanu	régi	új	IG2→2Krón 33:8	írható, a javasolt alakkal
-KI22.9 beírható	H3303	Én 4:17	Én 4:7	ket_tanu	régi	új	IG2→Én 4:7	írható, a javasolt alakkal
-KI22.9 beírható	H3318	3Móz 21:22	3Móz 21:12	ket_tanu	régi	új	IG2→3Móz 21:12	írható, a javasolt alakkal
-KI22.9 beírható	H3318	1Sám 25:27	1Sám 25:37	ket_tanu	régi	új	IG2→1Sám 25:37	írható, a javasolt alakkal
-KI22.9 beírható	H3318	Bír 11:26	Bír 11:36	ket_tanu	régi	új	IG2→Bír 11:36	írható, a javasolt alakkal
-KI22.9 beírható	H3318	Jób 38:9	Jób 38:8	ket_tanu	régi	új	IG2SZ→Jób 38:8	írható, a javasolt alakkal
-KI22.9 beírható	H3318	Jer 26:33	Jer 26:23	ket_tanu	régi	új	IG2→Jer 26:23	írható, a javasolt alakkal
-KI22.9 beírható	H3318	4Móz 17:28	4Móz 17:23	ket_tanu	régi	új	IG2→4Móz 17:23	írható, a javasolt alakkal
-KI22.9 beírható	H3318	Jób 15:3	Jób 15:13	ket_tanu	régi	új	IG2→Jób 15:13	írható, a javasolt alakkal
-KI22.9 beírható	H3318	Jer 5:44	Jer 51:44	ket_tanu	régi	új	IG2→Jer 51:44	írható, a javasolt alakkal
-KI22.9 beírható	H3368	Péld 24:1	Péld 24:4	ket_tanu	régi	új	IG2→Péld 24:4	írható, a javasolt alakkal
-KI22.9 beírható	H3368	1Kir 1:11	1Kir 10:11	ket_tanu	régi	új	IG2→1Kir 10:11	írható, a javasolt alakkal
-KI22.9 beírható	H3377	Hós 5:18	Hós 5:13	ket_tanu	régi	új	nyitott→?	nyitott: eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 beírható	H3379	1Kir 13:83	1Kir 13:33	ket_tanu	régi	új	IG2→1Kir 13:33	írható, a javasolt alakkal
-KI22.9 beírható	H3381	Ez 26:30	Ez 26:20	ket_tanu	régi+új	új	IG2→Ez 26:20	írható, a javasolt alakkal
-KI22.9 beírható	H3381	1Sám 30:34	1Sám 30:24	ket_tanu	régi+új	új	IG2→1Sám 30:24	írható, a javasolt alakkal
-KI22.9 beírható	H3423	Józs 18:13	Józs 18:3	ket_tanu	régi	új	IG2→Józs 18:3	írható, a javasolt alakkal
+KI22.9 beírható	H3205	Jer 31:18	Jer 31:8	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3220	Ézs 11:5	Ézs 11:15	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3220	Ez 10:19	2Móz 10:19	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3245	Zsolt 89:8	Zsolt 104:8	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3254	Józs 23:18	Józs 23:13	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3254	Péld 23:23	Péld 23:28	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3254	Bír 10:16	Bír 10:6	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3254	1Móz 18:20	1Móz 18:29	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3254	2Krón 33:3	2Krón 33:8	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3303	Én 4:17	Én 4:7	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3318	3Móz 21:22	3Móz 21:12	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3318	1Sám 25:27	1Sám 25:37	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3318	Bír 11:26	Bír 11:36	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3318	Jób 38:9	Jób 38:8	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3318	Jer 26:33	Jer 26:23	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3318	4Móz 17:28	4Móz 17:23	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3318	Jób 15:3	Jób 15:13	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3318	Jer 5:44	Jer 51:44	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3368	Péld 24:1	Péld 24:4	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3368	1Kir 1:11	1Kir 10:11	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3377	Hós 5:18	Hós 5:13	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3379	1Kir 13:83	1Kir 13:33	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3381	Ez 26:30	Ez 26:20	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3381	1Sám 30:34	1Sám 30:24	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3423	Józs 18:13	Józs 18:3	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 vegyes	H3426	Jób 1:2	Jób 1:12	vegyes	-	új	-	a régi hely a mai angolban nem áll
-KI22.9 mas_helyet_idez	H3426	Zsolt 14:22	Zsolt 14:2	mas_helyet_idez	régi+új	új	IG2→Jer 14:22	írható, MÁS alakkal
-KI22.9 vegyes	H3427	Jer 21:23	Jer 21:13	vegyes	régi	új	nyitott→?	nyitott: eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 beírható	H3474	Péld 3:5	Péld 3:6	ket_tanu	régi+új	új	IG2SZ→Péld 3:6	írható, a javasolt alakkal
-KI22.9 beírható	H3499	Józs 3:12	Józs 13:12	ket_tanu	régi	új	IG2→Józs 13:12	írható, a javasolt alakkal
-KI22.9 beírható	H3513	2Sám 13:23	2Sám 13:25	ket_tanu	régi	új	IG2→2Sám 13:25	írható, a javasolt alakkal
-KI22.9 vegyes	H3556	4Móz 24:12	4Móz 24:17	vegyes	régi+új	új	IG2→4Móz 24:17	írható, a javasolt alakkal
-KI22.9 beírható	H3576	Ez 13:9	Ez 13:19	ket_tanu	régi+új	új	nyitott→Ez 13:19	nyitott: ellentmondó: a Sefaria mást, a vers a mait
-KI22.9 beírható	H3588	1Móz 2:28	1Móz 2:23	ket_tanu	régi	új	IG2→1Móz 2:23	írható, a javasolt alakkal
-KI22.9 beírható	H3627	Neh 13:18	Neh 13:8	ket_tanu	régi	új	IG2→Neh 13:8	írható, a javasolt alakkal
-KI22.9 beírható	H3627	4Móz 35:32	4Móz 35:22	ket_tanu	régi	új	IG2→4Móz 35:22	írható, a javasolt alakkal
-KI22.9 beírható	H3627	Jer 50:20	Jer 51:20	ket_tanu	régi	új	IG2→Jer 51:20	írható, a javasolt alakkal
-KI22.9 beírható	H3627	1Sám 8:22	1Sám 8:12	ket_tanu	régi+új	új	IG2→1Sám 8:12	írható, a javasolt alakkal
-KI22.9 beírható	H3639	Ez 34:39	Ez 34:29	ket_tanu	régi	új	IG2→Ez 34:29	írható, a javasolt alakkal
-KI22.9 beírható	H3701	Péld 18:19	Péld 8:19	ket_tanu	régi	új	IG2→Péld 8:19	írható, a javasolt alakkal
-KI22.9 beírható	H3709	Jób 13:31	Jób 13:21	ket_tanu	régi+új	új	IG2→Jób 13:21	írható, a javasolt alakkal
-KI22.9 beírható	H3766	1Kir 8:34	1Kir 8:54	ket_tanu	régi+új	új	IG2→1Kir 8:54	írható, a javasolt alakkal
-KI22.9 beírható	H3782	Jer 46:13	Jer 46:12	ket_tanu	régi	új	IG2SZ→Jer 46:12	írható, a javasolt alakkal
-KI22.9 beírható	H3789	Zsolt 87:8	Zsolt 87:6	ket_tanu	régi+új	új	IG2→Zsolt 87:6	írható, a javasolt alakkal
-KI22.9 beírható	H3789	Eszt 9:13	Eszt 9:23	ket_tanu	régi+új	új	IG2→Eszt 9:23	írható, a javasolt alakkal
-KI22.9 beírható	H3808	Jób 3:1	Jób 3:11	ket_tanu	régi	új	IG2→Jób 3:11	írható, a javasolt alakkal
-KI22.9 beírható	H3808	1Móz 29:49	1Móz 24:49	ket_tanu	régi	új	IG2→1Móz 24:49	írható, a javasolt alakkal
-KI22.9 beírható	H3808	Ézs 44:9	Ézs 44:19	ket_tanu	régi	új	IG2→Ézs 44:19	írható, a javasolt alakkal
-KI22.9 beírható	H3844	Jer 22:26	Jer 22:20	ket_tanu	régi	új	IG2→Jer 22:20	írható, a javasolt alakkal
-KI22.9 beírható	H3847	Zsolt 35:18	Zsolt 109:18	ket_tanu	régi	új	IG2→Zsolt 109:18	írható, a javasolt alakkal
-KI22.9 beírható	H3852	Jer 48:4	Jer 48:45	ket_tanu	régi	új	IG2→Jer 48:45	írható, a javasolt alakkal
-KI22.9 beírható	H3915	Ézs 16:8	Ézs 16:3	ket_tanu	régi+új	új	IG2→Ézs 16:3	írható, a javasolt alakkal
-KI22.9 beírható	H3920	Bír 12:8	Bír 12:5	ket_tanu	régi	új	IG2→Bír 12:5	írható, a javasolt alakkal
-KI22.9 beírható	H3925	5Móz 20:8	5Móz 20:18	ket_tanu	régi	új	IG2→5Móz 20:18	írható, a javasolt alakkal
-KI22.9 beírható	H3947	2Sám 8:3	2Sám 8:8	ket_tanu	régi	új	IG2→2Sám 8:8	írható, a javasolt alakkal
-KI22.9 beírható	H3967	1Krón 25:9	2Krón 25:9	ket_tanu	régi	új	IG2→2Krón 25:9	írható, a javasolt alakkal
-KI22.9 beírható	H4069	2Móz 3:8	2Móz 3:3	ket_tanu	régi	új	IG2→2Móz 3:3	írható, a javasolt alakkal
-KI22.9 beírható	H4133	3Móz 26:18	3Móz 26:13	ket_tanu	régi	új	IG2→3Móz 26:13	írható, a javasolt alakkal
-KI22.9 beírható	H4186	1Móz 10:39	1Móz 10:30	ket_tanu	régi	új	IG2→1Móz 10:30	írható, a javasolt alakkal
-KI22.9 beírható	H4191	Jób 12:22	Jób 12:2	ket_tanu	régi	új	IG2→Jób 12:2	írható, a javasolt alakkal
-KI22.9 beírható	H4191	2Móz 12:36	2Móz 12:33	ket_tanu	régi+új	új	IG2→2Móz 12:33	írható, a javasolt alakkal
-KI22.9 beírható	H4191	1Móz 20:19	1Móz 20:7	ket_tanu	régi+új	új	IG2→1Móz 20:7	írható, a javasolt alakkal
-KI22.9 mas_helyet_idez	H4191	5Móz 9:10	5Móz 13:11	mas_helyet_idez	régi+új	új	IG2→5Móz 13:10	írható, MÁS alakkal
-KI22.9 beírható	H4332	Dán 1:5	Dán 1:6	ket_tanu	régi	új	IG2SZ→Dán 1:6	írható, a javasolt alakkal
-KI22.9 beírható	H4421	2Sám 10:3	2Sám 10:13	ket_tanu	régi	új	IG2→2Sám 10:13	írható, a javasolt alakkal
-KI22.9 beírható	H4428	1Móz 14:7	1Móz 36:31	ket_tanu	régi+új	új	IG2→1Móz 36:31	írható, a javasolt alakkal
-KI22.9 beírható	H4471	1Móz 50:3	1Móz 50:13	ket_tanu	régi	új	IG2→1Móz 50:13	írható, a javasolt alakkal
-KI22.9 beírható	H4557	Préd 6:18	Préd 6:12	ket_tanu	régi	új	IG2→Préd 6:12	írható, a javasolt alakkal
-KI22.9 beírható	H4687	4Móz 15:81	4Móz 15:31	ket_tanu	régi+új	új	IG2→4Móz 15:31	írható, a javasolt alakkal
-KI22.9 beírható	H4713	1Móz 43:22	1Móz 43:32	ket_tanu	régi	új	IG2→1Móz 43:32	írható, a javasolt alakkal
-KI22.9 beírható	H4872	Józs 8:13	Józs 8:31	ket_tanu	régi	új	IG2→Józs 8:31	írható, a javasolt alakkal
-KI22.9 beírható	H5002	4Móz 24:6	4Móz 24:16	ket_tanu	régi	új	IG2→4Móz 24:16	írható, a javasolt alakkal
-KI22.9 ellentmondo	H5015	Neh 7:34	Neh 7:33	ellentmondo	régi	új	nyitott→Neh 7:33	nyitott: ellentmondó: a Sefaria mást, a vers a mait || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 beírható	H5019	Jer 49:8	Jer 49:28	ket_tanu	régi+új	új	IG2→Jer 49:28	írható, a javasolt alakkal
-KI22.9 beírható	H5045	Józs 18:3	Józs 18:13	ket_tanu	régi+új	új	IG2→Józs 18:13	írható, a javasolt alakkal
-KI22.9 beírható	H5048	Jer 31:29	Jer 31:39	ket_tanu	régi	új	IG2→Jer 31:39	írható, a javasolt alakkal
-KI22.9 beírható	H5060	2Móz 30:20	2Móz 30:29	ket_tanu	régi	új	IG2→2Móz 30:29	írható, a javasolt alakkal
-KI22.9 beírható	H5068	Ezsd 1:4	Ezsd 1:6	ket_tanu	régi	új	nyitott→Ezsd 1:6	nyitott: ellentmondó: a Sefaria mást, a vers a mait || A MAGYAR ELTÉR: ott a javaslat áll
+KI22.9 mas_helyet_idez	H3426	Zsolt 14:22	Zsolt 14:2	mas_helyet_idez	új	új	-	az angolban rendezve
+KI22.9 vegyes	H3427	Jer 21:23	Jer 21:13	vegyes	új	új	-	az angolban rendezve
+KI22.9 beírható	H3474	Péld 3:5	Péld 3:6	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3499	Józs 3:12	Józs 13:12	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3513	2Sám 13:23	2Sám 13:25	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H3556	4Móz 24:12	4Móz 24:17	vegyes	új	új	-	az angolban rendezve
+KI22.9 beírható	H3576	Ez 13:9	Ez 13:19	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3588	1Móz 2:28	1Móz 2:23	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3627	Neh 13:18	Neh 13:8	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3627	4Móz 35:32	4Móz 35:22	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3627	Jer 50:20	Jer 51:20	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3627	1Sám 8:22	1Sám 8:12	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3639	Ez 34:39	Ez 34:29	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3701	Péld 18:19	Péld 8:19	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3709	Jób 13:31	Jób 13:21	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3766	1Kir 8:34	1Kir 8:54	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3782	Jer 46:13	Jer 46:12	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3789	Zsolt 87:8	Zsolt 87:6	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3789	Eszt 9:13	Eszt 9:23	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3808	Jób 3:1	Jób 3:11	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3808	1Móz 29:49	1Móz 24:49	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3808	Ézs 44:9	Ézs 44:19	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3844	Jer 22:26	Jer 22:20	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3847	Zsolt 35:18	Zsolt 109:18	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3852	Jer 48:4	Jer 48:45	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3915	Ézs 16:8	Ézs 16:3	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3920	Bír 12:8	Bír 12:5	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3925	5Móz 20:8	5Móz 20:18	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3947	2Sám 8:3	2Sám 8:8	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H3967	1Krón 25:9	2Krón 25:9	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H4069	2Móz 3:8	2Móz 3:3	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H4133	3Móz 26:18	3Móz 26:13	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H4186	1Móz 10:39	1Móz 10:30	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H4191	Jób 12:22	Jób 12:2	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H4191	2Móz 12:36	2Móz 12:33	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H4191	1Móz 20:19	1Móz 20:7	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 mas_helyet_idez	H4191	5Móz 9:10	5Móz 13:11	mas_helyet_idez	új	új	-	az angolban rendezve
+KI22.9 beírható	H4332	Dán 1:5	Dán 1:6	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H4421	2Sám 10:3	2Sám 10:13	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H4428	1Móz 14:7	1Móz 36:31	ket_tanu	régi+új	régi+új	IG2→1Móz 36:31	írható, a javasolt alakkal
+KI22.9 beírható	H4471	1Móz 50:3	1Móz 50:13	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H4557	Préd 6:18	Préd 6:12	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H4687	4Móz 15:81	4Móz 15:31	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H4713	1Móz 43:22	1Móz 43:32	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H4872	Józs 8:13	Józs 8:31	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5002	4Móz 24:6	4Móz 24:16	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 ellentmondo	H5015	Neh 7:34	Neh 7:33	ellentmondo	új	új	-	az angolban rendezve
+KI22.9 beírható	H5019	Jer 49:8	Jer 49:28	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5045	Józs 18:3	Józs 18:13	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5048	Jer 31:29	Jer 31:39	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5060	2Móz 30:20	2Móz 30:29	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5068	Ezsd 1:4	Ezsd 1:6	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 beírható	H5090	1Krón 20:12	1Krón 20:1	ket_tanu	régi	új	IG2→1Krón 20:1	írható, a javasolt alakkal
-KI22.9 beírható	H5090	2Móz 10:3	2Móz 10:13	ket_tanu	régi+új	új	IG2→2Móz 10:13	írható, a javasolt alakkal
-KI22.9 beírható	H5159	5Móz 21:28	5Móz 21:23	ket_tanu	régi	új	IG2→5Móz 21:23	írható, a javasolt alakkal
-KI22.9 beírható	H5186	2Krón 1:14	2Krón 1:4	ket_tanu	régi	új	IG2→2Krón 1:4	írható, a javasolt alakkal
-KI22.9 beírható	H5203	Bír 15:19	Bír 15:9	ket_tanu	régi+új	új	IG2→Bír 15:9	írható, a javasolt alakkal
-KI22.9 vegyes	H5262	4Móz 28:33	4Móz 28:31	vegyes	régi+új	új	nyitott→?	nyitott: eldöntetlen
-KI22.9 beírható	H5307	Józs 21:43	Józs 21:45	ket_tanu	régi	új	IG2→Józs 21:45	írható, a javasolt alakkal
-KI22.9 beírható	H5307	Bír 9:12	Bír 7:12	ket_tanu	régi	új	IG2→Bír 7:12	írható, a javasolt alakkal
-KI22.9 beírható	H5307	1Sám 14:32	1Sám 14:42	ket_tanu	régi+új	új	IG2→1Sám 14:42	írható, a javasolt alakkal
-KI22.9 beírható	H5315	2Sám 14:9	2Sám 14:19	ket_tanu	régi	új	IG2→2Sám 14:19	írható, a javasolt alakkal
-KI22.9 beírható	H5315	1Sám 20:21	1Sám 20:1	ket_tanu	régi	új	IG2→1Sám 20:1	írható, a javasolt alakkal
-KI22.9 vegyes	H5315	Jób 30:35	Jób 30:25	vegyes	régi	új	IG2→Jób 30:25	írható, a javasolt alakkal
-KI22.9 beírható	H5315	Zsolt 13:8	Zsolt 13:3	ket_tanu	régi	új	IG2→Zsolt 13:3	írható, a javasolt alakkal
-KI22.9 beírható	H5352	Jób 10:4	Jób 10:14	ket_tanu	régi+új	új	IG2→Jób 10:14	írható, a javasolt alakkal
-KI22.9 beírható	H5365	1Sám 11:3	1Sám 11:2	ket_tanu	régi	új	IG2SZ→1Sám 11:2	írható, a javasolt alakkal
-KI22.9 beírható	H5397	Dán 10:7	Dán 10:17	ket_tanu	régi	új	IG2→Dán 10:17	írható, a javasolt alakkal
-KI22.9 beírható	H5397	Józs 10:14	Józs 10:40	ket_tanu	régi	új	IG2→Józs 10:40	írható, a javasolt alakkal
-KI22.9 beírható	H5414	2Kir 2:10	2Kir 22:10	ket_tanu	régi	új	IG2→2Kir 22:10	írható, a javasolt alakkal
-KI22.9 beírható	H5414	1Móz 38:21	1Móz 38:26	ket_tanu	régi	új	IG2→1Móz 38:26	írható, a javasolt alakkal
-KI22.9 beírható	H5414	3Móz 18:2	3Móz 18:21	ket_tanu	régi	új	IG2→3Móz 18:21	írható, a javasolt alakkal
-KI22.9 beírható	H5414	2Krón 6:33	2Krón 6:30	ket_tanu	régi	új	IG2→2Krón 6:30	írható, a javasolt alakkal
-KI22.9 beírható	H5437	2Kir 23:24	2Kir 23:34	ket_tanu	régi	új	IG2→2Kir 23:34	írható, a javasolt alakkal
-KI22.9 beírható	H5437	2Kir 24:14	2Kir 24:17	ket_tanu	régi	új	IG2→2Kir 24:17	írható, a javasolt alakkal
-KI22.9 beírható	H5439	Ez 14:16	Ez 41:16	ket_tanu	régi	új	IG2→Ez 41:16	írható, a javasolt alakkal
-KI22.9 beírható	H5439	1Móz 33:5	1Móz 35:5	ket_tanu	régi	új	IG2→1Móz 35:5	írható, a javasolt alakkal
-KI22.9 beírható	H5475	Péld 3:22	Péld 3:32	ket_tanu	régi+új	új	IG2→Péld 3:32	írható, a javasolt alakkal
-KI22.9 beírható	H5493	Zsolt 34:16	Zsolt 34:15	ket_tanu	régi	új	IG2SZ→Zsolt 34:15	írható, a javasolt alakkal
-KI22.9 beírható	H5493	2Móz 25:16	2Móz 25:15	ket_tanu	régi+új	új	IG2SZ→2Móz 25:15	írható, a javasolt alakkal
-KI22.9 beírható	H5493	2Kir 16:32	2Kir 6:32	ket_tanu	régi+új	új	IG2→2Kir 6:32	írható, a javasolt alakkal
-KI22.9 beírható	H5545	2Krón 6:23	2Krón 6:25	ket_tanu	régi	új	IG2→2Krón 6:25	írható, a javasolt alakkal
-KI22.9 beírható	H5619	2Móz 19:3	2Móz 19:13	ket_tanu	régi+új	új	IG2→2Móz 19:13	írható, a javasolt alakkal
-KI22.9 beírható	H5640	1Móz 26:16	1Móz 26:15	ket_tanu	régi	új	IG2SZ→1Móz 26:15	írható, a javasolt alakkal
-KI22.9 beírható	H5647	1Móz 2:16	1Móz 2:15	ket_tanu	régi	új	IG2SZ→1Móz 2:15	írható, a javasolt alakkal
-KI22.9 beírható	H5647	Bír 2:10	Bír 2:19	ket_tanu	régi	új	IG2→Bír 2:19	írható, a javasolt alakkal
-KI22.9 vegyes	H5656	2Krón 31:31	2Krón 31:21	vegyes	régi+új	új	nyitott→?	nyitott: eldöntetlen
-KI22.9 beírható	H5674	4Móz 22:21	4Móz 21:23	ket_tanu	régi	új	IG2→4Móz 21:23	írható, a javasolt alakkal
-KI22.9 beírható	H5674	1Móz 15:7	1Móz 15:17	ket_tanu	régi+új	új	IG2→1Móz 15:17	írható, a javasolt alakkal
-KI22.9 beírható	H5674	2Kir 17:7	2Kir 17:17	ket_tanu	régi	új	IG2→2Kir 17:17	írható, a javasolt alakkal
+KI22.9 beírható	H5090	2Móz 10:3	2Móz 10:13	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5159	5Móz 21:28	5Móz 21:23	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5186	2Krón 1:14	2Krón 1:4	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5203	Bír 15:19	Bír 15:9	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H5262	4Móz 28:33	4Móz 28:31	vegyes	új	új	-	az angolban rendezve
+KI22.9 beírható	H5307	Józs 21:43	Józs 21:45	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5307	Bír 9:12	Bír 7:12	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5307	1Sám 14:32	1Sám 14:42	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5315	2Sám 14:9	2Sám 14:19	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5315	1Sám 20:21	1Sám 20:1	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H5315	Jób 30:35	Jób 30:25	vegyes	új	új	-	az angolban rendezve
+KI22.9 beírható	H5315	Zsolt 13:8	Zsolt 13:3	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5352	Jób 10:4	Jób 10:14	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5365	1Sám 11:3	1Sám 11:2	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5397	Dán 10:7	Dán 10:17	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5397	Józs 10:14	Józs 10:40	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5414	2Kir 2:10	2Kir 22:10	ket_tanu	régi	régi	IG2→2Kir 22:10	írható, a javasolt alakkal
+KI22.9 beírható	H5414	1Móz 38:21	1Móz 38:26	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5414	3Móz 18:2	3Móz 18:21	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5414	2Krón 6:33	2Krón 6:30	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5437	2Kir 23:24	2Kir 23:34	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5437	2Kir 24:14	2Kir 24:17	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5439	Ez 14:16	Ez 41:16	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5439	1Móz 33:5	1Móz 35:5	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5475	Péld 3:22	Péld 3:32	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5493	Zsolt 34:16	Zsolt 34:15	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5493	2Móz 25:16	2Móz 25:15	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5493	2Kir 16:32	2Kir 6:32	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5545	2Krón 6:23	2Krón 6:25	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5619	2Móz 19:3	2Móz 19:13	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5640	1Móz 26:16	1Móz 26:15	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5647	1Móz 2:16	1Móz 2:15	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5647	Bír 2:10	Bír 2:19	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H5656	2Krón 31:31	2Krón 31:21	vegyes	új	új	-	az angolban rendezve
+KI22.9 beírható	H5674	4Móz 22:21	4Móz 21:23	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5674	1Móz 15:7	1Móz 15:17	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5674	2Kir 17:7	2Kir 17:17	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 mas_helyet_idez	H5704	2Krón 31:30	2Krón 31:10	mas_helyet_idez	régi	új	nyitott→?	nyitott: eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 beírható	H5725	2Krón 11:17	2Krón 11:7	ket_tanu	régi	új	IG2→2Krón 11:7	írható, a javasolt alakkal
-KI22.9 beírható	H5739	1Móz 30:4	1Móz 30:40	ket_tanu	régi	új	IG2→1Móz 30:40	írható, a javasolt alakkal
-KI22.9 beírható	H5800	Józs 2:21	Bír 2:21	ket_tanu	régi	új	IG2→Bír 2:21	írható, a javasolt alakkal
-KI22.9 beírható	H5848	Zsolt 65:15	Zsolt 65:14	ket_tanu	régi+új	új	IG2SZ→Zsolt 65:14	írható, a javasolt alakkal
-KI22.9 vegyes	H5861	Jer 12:19	Jer 12:9	vegyes	régi+új	új	nyitott→?	nyitott: eldöntetlen
-KI22.9 beírható	H5916	Józs 7:18	Józs 6:18	ket_tanu	régi+új	új	IG2→Józs 6:18	írható, a javasolt alakkal
+KI22.9 beírható	H5725	2Krón 11:17	2Krón 11:7	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5739	1Móz 30:4	1Móz 30:40	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5800	Józs 2:21	Bír 2:21	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H5848	Zsolt 65:15	Zsolt 65:14	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H5861	Jer 12:19	Jer 12:9	vegyes	új	új	-	az angolban rendezve
+KI22.9 beírható	H5916	Józs 7:18	Józs 6:18	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 beírható	H5971	Ez 26:30	Ez 26:20	ket_tanu	régi	új	IG2→Ez 26:20	írható, a javasolt alakkal
-KI22.9 beírható	H6051	4Móz 11:35	4Móz 11:25	ket_tanu	régi	új	IG2→4Móz 11:25	írható, a javasolt alakkal
-KI22.9 beírható	H6083	Sof 1:7	Sof 1:17	ket_tanu	régi	új	IG2→Sof 1:17	írható, a javasolt alakkal
-KI22.9 beírható	H6106	Bír 9:29	Bír 19:29	ket_tanu	régi	új	IG2→Bír 19:29	írható, a javasolt alakkal
-KI22.9 beírható	H6113	Jób 12:5	Jób 12:15	ket_tanu	régi	új	IG2→Jób 12:15	írható, a javasolt alakkal
-KI22.9 beírható	H6213	Péld 31:39	Péld 31:29	ket_tanu	régi	új	IG2→Péld 31:29	írható, a javasolt alakkal
-KI22.9 beírható	H6213	1Móz 12:14	1Móz 24:14	ket_tanu	régi	új	IG2→1Móz 24:14	írható, a javasolt alakkal
+KI22.9 beírható	H6051	4Móz 11:35	4Móz 11:25	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H6083	Sof 1:7	Sof 1:17	ket_tanu	régi	régi	IG2→Sof 1:17	írható, a javasolt alakkal
+KI22.9 beírható	H6106	Bír 9:29	Bír 19:29	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H6113	Jób 12:5	Jób 12:15	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H6213	Péld 31:39	Péld 31:29	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H6213	1Móz 12:14	1Móz 24:14	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 beírható	H6213	Jób 32:23	Jób 32:22	ket_tanu	régi+új	régi+új	IG2SZ→Jób 32:22	írható, a javasolt alakkal
-KI22.9 beírható	H6213	Bír 13:5	Bír 13:15	ket_tanu	régi	új	IG2→Bír 13:15	írható, a javasolt alakkal
-KI22.9 beírható	H6213	1Móz 31:5	1Móz 31:1	ket_tanu	régi	új	IG2→1Móz 31:1	írható, a javasolt alakkal
-KI22.9 beírható	H6213	Ez 22:18	Ez 22:13	ket_tanu	régi	új	IG2→Ez 22:13	írható, a javasolt alakkal
-KI22.9 beírható	H6213	2Sám 17:28	2Sám 17:23	ket_tanu	régi+új	új	IG2→2Sám 17:23	írható, a javasolt alakkal
-KI22.9 beírható	H6213	4Móz 4:36	4Móz 4:26	ket_tanu	régi	új	IG2→4Móz 4:26	írható, a javasolt alakkal
-KI22.9 beírható	H6235	1Móz 18:23	1Móz 18:32	ket_tanu	régi+új	új	IG2→1Móz 18:32	írható, a javasolt alakkal
-KI22.9 beírható	H6242	Zak 5:12	Zak 5:2	ket_tanu	régi	új	IG2→Zak 5:2	írható, a javasolt alakkal
-KI22.9 beírható	H6256	Zsolt 103:14	Zsolt 102:14	ket_tanu	régi	új	IG2→Zsolt 102:14	írható, a javasolt alakkal
-KI22.9 beírható	H6499	Zsolt 51:20	Zsolt 51:21	ket_tanu	régi	új	IG2SZ→Zsolt 51:21	írható, a javasolt alakkal
-KI22.9 beírható	H6629	1Móz 31:28	1Móz 31:38	ket_tanu	régi	új	IG2→1Móz 31:38	írható, a javasolt alakkal
-KI22.9 beírható	H6654	Ez 34:12	Ez 34:21	ket_tanu	régi+új	új	IG2→Ez 34:21	írható, a javasolt alakkal
-KI22.9 beírható	H6680	4Móz 32:23	4Móz 32:25	ket_tanu	régi+új	új	IG2→4Móz 32:25	írható, a javasolt alakkal
-KI22.9 beírható	H6680	4Móz 32:38	4Móz 32:28	ket_tanu	régi	új	IG2→4Móz 32:28	írható, a javasolt alakkal
-KI22.9 beírható	H6680	2Sám 17:4	2Sám 17:14	ket_tanu	régi	új	IG2→2Sám 17:14	írható, a javasolt alakkal
-KI22.9 beírható	H6785	Péld 31:12	Péld 31:13	ket_tanu	régi	új	IG2SZ→Péld 31:13	írható, a javasolt alakkal
-KI22.9 vegyes	H6785	Zsolt 147:6	Zsolt 147:16	vegyes	régi	új	IG2→Zsolt 147:16	írható, a javasolt alakkal
-KI22.9 beírható	H6845	Jób 14:18	Jób 14:13	ket_tanu	régi	új	IG2→Jób 14:13	írható, a javasolt alakkal
-KI22.9 beírható	H6908	Sof 3:3	Sof 3:8	ket_tanu	régi+új	új	IG2→Sof 3:8	írható, a javasolt alakkal
-KI22.9 beírható	H6908	1Sám 8:2	1Sám 8:4	ket_tanu	régi	új	IG2→1Sám 8:4	írható, a javasolt alakkal
-KI22.9 beírható	H6913	1Móz 23:30	1Móz 23:20	ket_tanu	régi	új	IG2→1Móz 23:20	írható, a javasolt alakkal
-KI22.9 beírható	H6924	Zsolt 8:2	Zsolt 78:2	ket_tanu	régi	új	IG2→Zsolt 78:2	írható, a javasolt alakkal
-KI22.9 beírható	H6963	1Kir 19:3	1Kir 19:13	ket_tanu	régi	új	IG2→1Kir 19:13	írható, a javasolt alakkal
-KI22.9 beírható	H6975	Jer 12:18	Jer 12:13	ket_tanu	régi	új	IG2→Jer 12:13	írható, a javasolt alakkal
-KI22.9 beírható	H7068	2Kir 10:26	2Kir 10:16	ket_tanu	régi	új	IG2→2Kir 10:16	írható, a javasolt alakkal
-KI22.9 beírható	H7105	Józs 3:21	Józs 3:15	ket_tanu	régi	új	IG2→Józs 3:15	írható, a javasolt alakkal
-KI22.9 beírható	H7126	1Móz 47:27	1Móz 47:29	ket_tanu	régi	új	IG2→1Móz 47:29	írható, a javasolt alakkal
-KI22.9 beírható	H7156	Józs 13:9	Józs 13:19	ket_tanu	régi	új	IG2→Józs 13:19	írható, a javasolt alakkal
-KI22.9 beírható	H7227	1Móz 30:48	1Móz 30:43	ket_tanu	régi+új	új	IG2→1Móz 30:43	írható, a javasolt alakkal
-KI22.9 beírható	H7243	Zak 6:8	Zak 6:3	ket_tanu	régi	új	IG2→Zak 6:3	írható, a javasolt alakkal
-KI22.9 beírható	H7257	Ézs 13:10	Ézs 13:20	ket_tanu	régi	új	IG2→Ézs 13:20	írható, a javasolt alakkal
-KI22.9 beírható	H7272	5Móz 33:8	5Móz 33:3	ket_tanu	régi	új	IG2→5Móz 33:3	írható, a javasolt alakkal
-KI22.9 beírható	H7311	Jób 38:84	Jób 38:34	ket_tanu	régi	új	IG2→Jób 38:34	írható, a javasolt alakkal
+KI22.9 beírható	H6213	Bír 13:5	Bír 13:15	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H6213	1Móz 31:5	1Móz 31:1	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H6213	Ez 22:18	Ez 22:13	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H6213	2Sám 17:28	2Sám 17:23	ket_tanu	régi+új	régi+új	IG2→2Sám 17:23	írható, a javasolt alakkal
+KI22.9 beírható	H6213	4Móz 4:36	4Móz 4:26	ket_tanu	régi	régi	IG2→4Móz 4:26	írható, a javasolt alakkal
+KI22.9 beírható	H6235	1Móz 18:23	1Móz 18:32	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H6242	Zak 5:12	Zak 5:2	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H6256	Zsolt 103:14	Zsolt 102:14	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H6499	Zsolt 51:20	Zsolt 51:21	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H6629	1Móz 31:28	1Móz 31:38	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H6654	Ez 34:12	Ez 34:21	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H6680	4Móz 32:23	4Móz 32:25	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H6680	4Móz 32:38	4Móz 32:28	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H6680	2Sám 17:4	2Sám 17:14	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H6785	Péld 31:12	Péld 31:13	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H6785	Zsolt 147:6	Zsolt 147:16	vegyes	új	új	-	az angolban rendezve
+KI22.9 beírható	H6845	Jób 14:18	Jób 14:13	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H6908	Sof 3:3	Sof 3:8	ket_tanu	régi+új	régi+új	IG2→Sof 3:8	írható, a javasolt alakkal
+KI22.9 beírható	H6908	1Sám 8:2	1Sám 8:4	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H6913	1Móz 23:30	1Móz 23:20	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H6924	Zsolt 8:2	Zsolt 78:2	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H6963	1Kir 19:3	1Kir 19:13	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H6975	Jer 12:18	Jer 12:13	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H7068	2Kir 10:26	2Kir 10:16	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H7105	Józs 3:21	Józs 3:15	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H7126	1Móz 47:27	1Móz 47:29	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H7156	Józs 13:9	Józs 13:19	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H7227	1Móz 30:48	1Móz 30:43	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H7243	Zak 6:8	Zak 6:3	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H7257	Ézs 13:10	Ézs 13:20	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H7272	5Móz 33:8	5Móz 33:3	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H7311	Jób 38:84	Jób 38:34	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 vegyes	H7311	4Móz 18:82	4Móz 18:28	vegyes	régi	új	nyitott→4Móz 31:28	nyitott: ellentmondó: a kiírt héber szó harmadik helyen áll || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 beírható	H7339	Én 3:3	Én 3:2	ket_tanu	régi+új	új	IG2SZ→Én 3:2	írható, a javasolt alakkal
-KI22.9 beírható	H7350	1Móz 24:4	1Móz 22:4	ket_tanu	régi	új	IG2→1Móz 22:4	írható, a javasolt alakkal
-KI22.9 beírható	H7368	Jób 5:14	Jób 5:4	ket_tanu	régi	új	IG2→Jób 5:4	írható, a javasolt alakkal
-KI22.9 beírható	H7400	3Móz 9:16	3Móz 19:16	ket_tanu	régi	új	IG2→3Móz 19:16	írható, a javasolt alakkal
-KI22.9 beírható	H7429	Ézs 63:13	Ézs 63:3	ket_tanu	régi	új	IG2→Ézs 63:3	írható, a javasolt alakkal
+KI22.9 beírható	H7339	Én 3:3	Én 3:2	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H7350	1Móz 24:4	1Móz 22:4	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H7368	Jób 5:14	Jób 5:4	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H7400	3Móz 9:16	3Móz 19:16	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H7429	Ézs 63:13	Ézs 63:3	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 vegyes	H7453	Jer 3:30	Jer 3:20	vegyes	régi+új	új	IG44U→Jer 23:30	nyitott: egy tanú: a kiírt héber szó
 KI22.9 vegyes	H7462	Zak 13:17	Zak 13:7	vegyes	régi+új	régi+új	nyitott→?	nyitott: eldöntetlen
-KI22.9 beírható	H7533	Ézs 42:2	Ézs 42:4	ket_tanu	régi+új	új	IG2→Ézs 42:4	írható, a javasolt alakkal
-KI22.9 beírható	H7551	2Móz 26:69	2Móz 26:36	ket_tanu	régi	új	IG2→2Móz 26:36	írható, a javasolt alakkal
-KI22.9 vegyes	H7564	Péld 13:3	Péld 13:6	vegyes	régi	új	IG2→Péld 13:6	írható, a javasolt alakkal
-KI22.9 beírható	H7568	Zsolt 31:8	Zsolt 35:8	ket_tanu	régi+új	új	IG2→Zsolt 35:8	írható, a javasolt alakkal
-KI22.9 beírható	H7588	Ézs 25:3	Ézs 25:5	ket_tanu	régi	új	IG2→Ézs 25:5	írható, a javasolt alakkal
-KI22.9 beírható	H7626	1Krón 11:3	1Krón 11:23	ket_tanu	régi	új	IG2→1Krón 11:23	írható, a javasolt alakkal
-KI22.9 beírható	H7657	2Móz 38:38	2Móz 38:28	ket_tanu	régi	új	nyitott→?	nyitott: eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 vegyes	H7676	2Móz 31:41	2Móz 31:14	vegyes	régi	új	nyitott→?	nyitott: eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 vegyes	H7689	Jób 37:24	Jób 37:23	vegyes	régi	új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 beírható	H7725	2Sám 12:13	2Sám 12:23	ket_tanu	régi+új	új	IG2→2Sám 12:23	írható, a javasolt alakkal
-KI22.9 beírható	H7725	Jer 15:9	Jer 15:19	ket_tanu	régi+új	új	IG2→Jer 15:19	írható, a javasolt alakkal
-KI22.9 beírható	H7725	Jób 33:20	Jób 33:30	ket_tanu	régi	új	IG2→Jób 33:30	írható, a javasolt alakkal
-KI22.9 beírható	H7725	1Sám 25:31	1Sám 25:21	ket_tanu	régi	új	IG2→1Sám 25:21	írható, a javasolt alakkal
-KI22.9 beírható	H7725	Bír 9:5	Bír 9:57	ket_tanu	régi	új	IG2→Bír 9:57	írható, a javasolt alakkal
-KI22.9 beírható	H7725	Jób 15:43	Jób 15:13	ket_tanu	régi	új	IG2→Jób 15:13	írható, a javasolt alakkal
+KI22.9 beírható	H7533	Ézs 42:2	Ézs 42:4	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H7551	2Móz 26:69	2Móz 26:36	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H7564	Péld 13:3	Péld 13:6	vegyes	új	új	-	az angolban rendezve
+KI22.9 beírható	H7568	Zsolt 31:8	Zsolt 35:8	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H7588	Ézs 25:3	Ézs 25:5	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H7626	1Krón 11:3	1Krón 11:23	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H7657	2Móz 38:38	2Móz 38:28	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H7676	2Móz 31:41	2Móz 31:14	vegyes	új	új	-	az angolban rendezve
+KI22.9 vegyes	H7689	Jób 37:24	Jób 37:23	vegyes	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
+KI22.9 beírható	H7725	2Sám 12:13	2Sám 12:23	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H7725	Jer 15:9	Jer 15:19	ket_tanu	régi+új	régi+új	IG2→Jer 15:19	írható, a javasolt alakkal
+KI22.9 beírható	H7725	Jób 33:20	Jób 33:30	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H7725	1Sám 25:31	1Sám 25:21	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H7725	Bír 9:5	Bír 9:57	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H7725	Jób 15:43	Jób 15:13	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 vegyes	H7760	Jób 4:23	Jób 4:20	vegyes	régi+új	régi+új	nyitott→?	nyitott: eldöntetlen
 KI22.9 vegyes	H7807	Jób 22:39	Jób 22:29	vegyes	régi	új	nyitott→?	nyitott: eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 beírható	H7901	Jób 3:12	Jób 3:13	ket_tanu	régi	új	IG2SZ→Jób 3:13	írható, a javasolt alakkal
-KI22.9 beírható	H7931	Ez 3:24	Ez 32:4	ket_tanu	régi+új	új	IG2→Ez 32:4	írható, a javasolt alakkal
-KI22.9 beírható	H7971	2Kir 11:14	2Kir 11:4	ket_tanu	régi	új	IG2→2Kir 11:4	írható, a javasolt alakkal
-KI22.9 beírható	H7971	1Sám 10:23	1Sám 10:25	ket_tanu	régi	új	IG2→1Sám 10:25	írható, a javasolt alakkal
-KI22.9 beírható	H8040	Ez 39:8	Ez 39:3	ket_tanu	régi	új	IG2→Ez 39:3	írható, a javasolt alakkal
-KI22.9 vegyes	H8052	Ez 7:28	Ez 7:26	vegyes	régi	új	IG2→Ez 7:26	írható, a javasolt alakkal
-KI22.9 beírható	H8081	1Móz 28:28	1Móz 28:18	ket_tanu	régi+új	új	IG2→1Móz 28:18	írható, a javasolt alakkal
+KI22.9 beírható	H7901	Jób 3:12	Jób 3:13	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H7931	Ez 3:24	Ez 32:4	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H7971	2Kir 11:14	2Kir 11:4	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H7971	1Sám 10:23	1Sám 10:25	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H8040	Ez 39:8	Ez 39:3	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H8052	Ez 7:28	Ez 7:26	vegyes	új	új	-	az angolban rendezve
+KI22.9 beírható	H8081	1Móz 28:28	1Móz 28:18	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 beírható	H8085	1Móz 21:7	1Móz 21:17	ket_tanu	régi+új	régi+új	IG2→1Móz 21:17	írható, a javasolt alakkal
 KI22.9 beírható	H8085	5Móz 3:36	5Móz 3:26	ket_tanu	régi	régi	IG2→5Móz 3:26	írható, a javasolt alakkal
-KI22.9 beírható	H8104	2Móz 10:23	2Móz 10:28	ket_tanu	régi	új	IG2→2Móz 10:28	írható, a javasolt alakkal
-KI22.9 beírható	H8145	3Móz 13:93	3Móz 13:33	ket_tanu	régi	új	IG2→3Móz 13:33	írható, a javasolt alakkal
-KI22.9 beírható	H8152	1Móz 14:2	1Móz 14:1	ket_tanu	régi	új	IG2SZ→1Móz 14:1	írható, a javasolt alakkal
-KI22.9 beírható	H8181	1Móz 25:5	1Móz 25:25	ket_tanu	régi+új	új	IG2→1Móz 25:25	írható, a javasolt alakkal
-KI22.9 vegyes	H8213	Péld 16:9	Péld 16:19	vegyes	régi+új	új	IG2→Péld 16:19	írható, a javasolt alakkal
-KI22.9 beírható	H8251	Ez 7:30	Ez 7:20	ket_tanu	régi	új	IG2→Ez 7:20	írható, a javasolt alakkal
-KI22.9 beírható	H8278	2Móz 39:49	2Móz 39:41	ket_tanu	régi	új	IG2→2Móz 39:41	írható, a javasolt alakkal
-KI22.9 beírható	H8313	4Móz 19:3	4Móz 19:8	ket_tanu	régi+új	új	IG2→4Móz 19:8	írható, a javasolt alakkal
-KI22.9 beírható	H8337	2Krón 29:27	2Krón 29:17	ket_tanu	régi	új	IG2→2Krón 29:17	írható, a javasolt alakkal
-KI22.9 beírható	H8393	3Móz 23:29	3Móz 23:39	ket_tanu	régi+új	új	IG2→3Móz 23:39	írható, a javasolt alakkal
-KI22.9 beírható	H8401	Jób 21:28	Jób 21:18	ket_tanu	régi	új	IG2→Jób 21:18	írható, a javasolt alakkal
-KI22.9 beírható	H8432	1Kir 8:54	1Kir 8:64	ket_tanu	régi	új	IG2→1Kir 8:64	írható, a javasolt alakkal
-KI22.9 beírható	H8432	Zsolt 22:11	Zsolt 40:11	ket_tanu	régi	új	IG2→Zsolt 40:11	írható, a javasolt alakkal
-KI22.9 beírható	H8454	Jób 12:6	Jób 12:16	ket_tanu	régi	új	IG2→Jób 12:16	írható, a javasolt alakkal
-KI22.9 beírható	H8467	Józs 11:29	Józs 11:20	ket_tanu	régi+új	új	IG2→Józs 11:20	írható, a javasolt alakkal
-KI22.9 beírható	H8485	1Móz 25:5	1Móz 25:15	ket_tanu	régi	új	IG2→1Móz 25:15	írható, a javasolt alakkal
-KI22.9 vegyes	H8548	Zsolt 40:109	Zsolt 119:109	vegyes	régi	új	nyitott→?	nyitott: eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
-KI22.9 beírható	H8548	2Kir 4:19	2Kir 4:9	ket_tanu	régi	új	IG2→2Kir 4:9	írható, a javasolt alakkal
-KI22.9 beírható	H8551	2Móz 17:2	2Móz 17:12	ket_tanu	régi	új	IG2→2Móz 17:12	írható, a javasolt alakkal
-KI22.9 beírható	H8610	5Móz 20:9	5Móz 20:19	ket_tanu	régi+új	új	IG2→5Móz 20:19	írható, a javasolt alakkal
-KI22.9 beírható	H8610	Józs 8:28	Józs 8:23	ket_tanu	régi	új	IG2→Józs 8:23	írható, a javasolt alakkal
-KI22.9 beírható	H8610	Jer 34:8	Jer 34:3	ket_tanu	régi+új	új	IG2→Jer 34:3	írható, a javasolt alakkal
+KI22.9 beírható	H8104	2Móz 10:23	2Móz 10:28	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H8145	3Móz 13:93	3Móz 13:33	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H8152	1Móz 14:2	1Móz 14:1	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H8181	1Móz 25:5	1Móz 25:25	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H8213	Péld 16:9	Péld 16:19	vegyes	régi+új	régi+új	IG2→Péld 16:19	írható, a javasolt alakkal
+KI22.9 beírható	H8251	Ez 7:30	Ez 7:20	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H8278	2Móz 39:49	2Móz 39:41	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H8313	4Móz 19:3	4Móz 19:8	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H8337	2Krón 29:27	2Krón 29:17	ket_tanu	régi	régi	IG2→2Krón 29:17	írható, a javasolt alakkal
+KI22.9 beírható	H8393	3Móz 23:29	3Móz 23:39	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H8401	Jób 21:28	Jób 21:18	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H8432	1Kir 8:54	1Kir 8:64	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H8432	Zsolt 22:11	Zsolt 40:11	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H8454	Jób 12:6	Jób 12:16	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H8467	Józs 11:29	Józs 11:20	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H8485	1Móz 25:5	1Móz 25:15	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 vegyes	H8548	Zsolt 40:109	Zsolt 119:109	vegyes	új	új	-	az angolban rendezve
+KI22.9 beírható	H8548	2Kir 4:19	2Kir 4:9	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H8551	2Móz 17:2	2Móz 17:12	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H8610	5Móz 20:9	5Móz 20:19	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H8610	Józs 8:28	Józs 8:23	ket_tanu	új	új	-	az angolban rendezve
+KI22.9 beírható	H8610	Jer 34:8	Jer 34:3	ket_tanu	új	új	-	az angolban rendezve
 KI22.9 vegyes	H9003	3Móz 5:22	3Móz 5:2	vegyes	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI22.9 vegyes	H7725	3Móz 5:33	3Móz 5:23	vegyes	új	új	-	az angolban rendezve
 KI22.9 beírható	H5462	Préd 12:14	Préd 12:4	ket_tanu	régi	régi	IG2→Préd 12:4	írható, a javasolt alakkal
@@ -672,7 +672,7 @@ KI23.9 vakon eldöntetlen	H2549	3Móz 5:6	3Móz 5:16	egyik_sem	régi+új	régi+�
 KI23.9 vakon eldöntetlen	H3947	1Móz 16:21	1Móz 14:21	egyik_sem	régi	régi	IG2→1Móz 14:21	írható, a javasolt alakkal
 KI23.9 vakon eldöntetlen	H1984	Péld 12:18	Péld 12:8	egyik_sem	régi+új	régi+új	IG2→Péld 12:8	írható, a javasolt alakkal
 KI23.9 vakon eldöntetlen	H2094	Préd 12:2	Préd 12:12	egyik_sem	régi+új	régi+új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
-KI23.9 vakon eldöntetlen	H6213	Ez 12:35	Ez 12:25	egyik_sem	régi	új	IG2→Ez 12:25	írható, a javasolt alakkal
+KI23.9 vakon eldöntetlen	H6213	Ez 12:35	Ez 12:25	egyik_sem	régi	régi	IG2→Ez 12:25	írható, a javasolt alakkal
 KI23.9 vakon eldöntetlen	H1484	Náh 2:14		mindketto	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI23.9 vakon eldöntetlen	H7794	Hós 12:2	Hós 12:12	egyik_sem	régi+új	régi+új	IG2→Hós 12:12	írható, a javasolt alakkal
 KI23.9 vakon eldöntetlen	H0490	Jób 27:18	Jób 27:15	egyik_sem	régi+új	régi+új	IG2→Jób 27:15	írható, a javasolt alakkal
@@ -680,60 +680,63 @@ KI23.9 vakon eldöntetlen	H5046	1Móz 21:6	Sefaria 21:6	egyik_sem	régi	régi	-	
 KI23.9 vakon eldöntetlen	H2398	4Móz 32:33	4Móz 32:23	egyik_sem	régi	régi	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI23.9 vakon eldöntetlen	H5381	3Móz 25:6	3Móz 26:5	egyik_sem	régi+új	régi+új	-	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen
 KI23.9 vakon eldöntetlen	H4828	מֵרָעָה-t (יָסֻר)		mindketto	-	-	-	nem igehely alakú sor
+KI23.9 nyitott harmadik alak	H0411	Deut	Psa	újraítélve a valódi helyen; harmadik alak: CIS 93:3 (föníciai felirat, nem bibliai könyv; a könyvnév törlendő)	angol	2	-	a mai szövegben áll
 KI23.9 nyitott harmadik alak	H3566	רִין כִּכְּ	כִּכְּ דִין	harmadik alak: כִּכְּרִין (kettétört szó, ר-rel); a hely maga utaló sor vers nélkül, a szó egyetlen előfordulása Ezsd 7:22	angol	5	-	a mai szövegben áll
 KI23.9 nyitott harmadik alak	H3604	רִין כִּכְּ	כִּכְּ דִין	harmadik alak: כִּכְּרִין (kettétört szó, a ר jó)	angol	2	-	a mai szövegben áll
-KI23.9 nyitott harmadik alak	H5307	יַמִּים בְּלֵב Ezekiel	בְּלֵב יַמִּים Jer	harmadik alak: „בְּלֵב יַמִּים Ez 27:27 (of Tyrian people); abs. 2 S 4:4; Gn 14:10; Je 25:27”: a szövegből egy darab kiesett, a kifejezés Ez 27:27-é, nem Jer 25	angol	4	-	a mai szövegben áll
+KI23.9 nyitott harmadik alak	H5307	בְּלֵב יַמִּים Ezekiel 27:27 (of Tyrian people); abs. 2Sam 4:4; Gen 14:10; Jer 25:27; opposed to קוּם Jer 8:4	בְּלֵב יַמִּים Jer	harmadik alak: „בְּלֵב יַמִּים Ez 27:27 (of Tyrian people); abs. 2 S 4:4; Gn 14:10; Je 25:27”: a szövegből egy darab kiesett, a kifejezés Ez 27:27-é, nem Jer 25	angol	4	-	a mai szövegben áll
+KI23.9 nyitott harmadik alak	H9009	1Kir	Ez	újraítélve a valódi helyen; harmadik alak: Zsolt 45:14; a sor a névelő nélküli מֶלֶךְ-et idézi, az Ez 45:14-ben nincs מלך	magyar	teljes	-	a mai szövegben áll
+KI23.9 nyitott harmadik alak	H9009	1Kir	Ez	újraítélve a valódi helyen; harmadik alak: Zsolt 45:16; az Ez 45:16-ban nincs מלך	magyar	teljes	-	a mai szövegben áll
+KI23.9 nyitott harmadik alak	H9005	meg(ךׅ	meg(ך)	csak a zárójel igazolt: „(ך)”; az S-ben a לאהליו szóhoz tapad, nem a „meg”-hez (harmadik elhelyezés: לאהליו(ך)): bizonytalan	magyar	teljes	-	a mai szövegben áll
+KI23.9 nyitott harmadik alak	H1961	Hós	1Sám	újraítélve a valódi helyen; harmadik alak: Hós 2:23; a könyv jó, a szám hibás	magyar	teljes	-	a mai szövegben áll
+KI23.9 nyitott harmadik alak	H9004	Dán	2Kir	újraítélve a valódi helyen; harmadik alak: 4Móz 23:22 (a mellette álló héber ennek a versnek a szövege); a 2Kir 23:22-ben nincs	magyar	teljes	-	a mai szövegben áll
 KI23.9 nyitott harmadik alak	H1931	הֵ֫מָּה,;	הֵ֫מָּה;	harmadik alak: „הֵ֫מָּה, הֵם;”: nincs kiesett szó, a vessző a megfordult két alak elválasztója	magyar	teljes	-	a mai szövegben áll
+KI23.9 nyitott harmadik alak	H0001	Eszt	1Kir	újraítélve a valódi helyen; harmadik alak: 1Makk 11:32 (az „1Mac” már ott áll, a könyvnév fölösleges)	magyar	teljes	-	a mai szövegben áll
 KI23.9 nyitott harmadik alak	H5973	עִמּוֺ,;	עִמּוֺ;	harmadik alak: „עִמּוֹ, עִמָּהּ;”: nincs kiesett szó, a vessző a megfordult két alak elválasztója	magyar	teljes	-	a mai szövegben áll
-KI23.9 nyitott harmadik alak	H5927	מזבח(לׅ	מזבח(ל)	harmadik alak: מזבח(ה)	magyar	teljes	-	a mai szövegben áll
 KI23.9 nyitott harmadik alak	H4714	מצרימ(הׅ	מצרימ(ה)	harmadik alak: מצרים(ה), záró ם-mel; a zárójel zárása maga igazolt: bizonytalan	magyar	teljes	-	a mai szövegben áll
 KI23.9 nyitott harmadik alak	H7760	4:23b),	4:20b),	harmadik alak: nem Jób-hivatkozás, hanem belső utalás a cikk Qal 2b pontjára („v 2 b” = l. 2b, ahol a לֵב שׂום és Jb 4:20 áll)	magyar	teljes	-	a mai szövegben áll
 KI23.9 nyitott harmadik alak	H2022	הָרִים,;	הָרִים;	harmadik alak: „הָרִים, הֲרָרִים;”: nincs kiesett szó, a vessző a megfordult két alak elválasztója	magyar	teljes	-	a mai szövegben áll
 KI23.9 nyitott harmadik alak	H6629	גְּדֵרָה,;	גְּדֵרָה;	harmadik alak: „גְּדֵרָה, מִכְלָה, מַרְבֵּץ, נָוֶה, עֵדֶר; כֶּלֶב, רֹעֶה, שַׁעַר.”: nincs kiesett szó, a sor megfordult	magyar	teljes	-	a mai szövegben áll
-KI23.9 nyitott harmadik alak	H5771	ע ׳זכר (לׅ	זכר ע׳ (ל)	harmadik sorrend: „(ל) זכר ע׳”; a zárójel zárása és a „זכר ע׳” sorrend igazolt, a (ל) helye nem: bizonytalan	magyar	teljes	-	a mai szövegben áll
+KI23.9 nyitott harmadik alak	H5771	זכר ע׳ (לׅ	זכר ע׳ (ל)	harmadik sorrend: „(ל) זכר ע׳”; a zárójel zárása és a „זכר ע׳” sorrend igazolt, a (ל) helye nem: bizonytalan	magyar	teljes	-	a mai szövegben áll
 KI23.9 nyitott harmadik alak	H2233	דַּיִשׁ,;	דַּיִשׁ;	harmadik alak: „דַּיִשׁ, בָּצִיר;”: nincs kiesett szó, a vessző a megfordult két alak elválasztója	magyar	teljes	-	a mai szövegben áll
 KI23.9 nyitott harmadik alak	H6235	עֲשַׂר,;	עֲשַׂר;	harmadik alak: „עֲשַׂר, עַשְׂרָא;”: itt nincs kiesett szó, a vessző a megfordult két alak elválasztója	magyar	teljes	-	a mai szövegben áll
-KI23.9 nyitott harmadik alak	H7462	13:17	13:7	harmadik alak: Zak 11:17; a 13:7a már ott áll a hely előtt, a javítás megkettőzi; a zárójeles olvasat (רֹעִי הָאֱוִילִי) a 11:17 רֹעִי הָאֱלִיל szavára vonatkoz	magyar	teljes	-	a mai szövegben áll
-KI23.9 nyitott harmadik alak	H7230	3Móz	Ez	a Sefaria a nyers könyvet írja (Lv 27:16), de abban a versben nincs רֹב; valószínű harmadik alak: 3Móz 25:16 (לְפִי רֹב הַשָּׁנִים); az Ez 27:16-ban is áll רֹב,	magyar	teljes	-	a mai szövegben áll
+KI23.9 nyitott harmadik alak	H7462	13:17	13:7	újraítélve a valódi helyen; harmadik alak: Zak 11:17; a 13:7a már előtte áll, az „olv. רֹעִי הָאֱוִילִי” a 11:17 רֹעִי הָאֱלִיל olvasatának javítása (H0457 cikk	magyar	teljes	-	a mai szövegben áll
 KI23.9 nyitott harmadik alak	H2534	חֲמָתוֺ(ת־ִיׅ	חֲמָתוֺ(ת־ִי)	harmadik alak: כּוֹס חֲמָתוֹ(־תִי)	magyar	teljes	-	a mai szövegben áll
 KI23.9 nyitott harmadik alak	H6285	נ֫גְבָּה)	נ֫גְבָּ(ה)	harmadik alak: פ׳ נֶגֶב (נֶ֫גְבָּה), az egész szó zárójelben	magyar	teljes	-	a mai szövegben áll
-KI23.9 nyitott harmadik alak	H5826	5Móz	2Krón	a Sefaria a nyers könyvet írja (Dt 32:8), abban a versben nincs עזר; harmadik alak: 5Móz 32:38 (וְיַעְזְרֻכֶם, hamis istenek); a 2Krón 32:8 alanya יהוה	magyar	teljes	-	a mai szövegben áll
 KI23.9 nyitott harmadik alak	H7354	׳קְבֻרַת(ֿׅ	׳קְבֻרַת(ֿ)	harmadik alak: קְבֻרַת(־)ר׳	magyar	2	-	a mai szövegben áll
 KI23.9 nyitott harmadik alak	H7523	(צ־ַחׅ	(צ־ַח)	harmadik alak: (־צַח)	magyar	3	-	a mai szövegben áll
 KI23.9 nyitott harmadik alak	H0558	volt	volt)	harmadik alak: „(׳י hatalmas)”; a „volt)” jelentése sem igazolt	magyar	2	-	a mai szövegben áll
-KI23.9 nyitott harmadik alak	H4480	Eszt	2Krón	harmadik alak: 2Kir 10:23 (a helyen idézett פֶּן־יֶשׁ־פֹּה מֵעַבְדֵי י׳ ott áll; a 2Krón 6:23 csak a מִן szót tartalmazza, az idézett mondatot nem); a héber מִן	magyar	21	-	a mai szövegben áll
-KI23.9 nyitott harmadik alak	H7218	כשׂמ(יםׅ,	כשׂמ(ים),	harmadik alak: בשׂמ(ים),	magyar	17	-	a mai szövegben áll
-KI23.9 nyitott harmadik alak	H7651	42:19	42:9	harmadik alak: Jób 42:13 (V: שִׁבְעָ֥נָה בָנִ֖ים)	magyar	7	-	a mai szövegben áll
+KI23.9 nyitott harmadik alak	H0834	Ruth	5Móz	újraítélve a valódi helyen; harmadik alak: Préd 7:29 (S: Ec 7:18 … v 22, 29; 8:12, 14; 9:1); a környező 2:22 és Ruth 8:12, 8:14, 9:1 szintén Préd (7:22; 8:12, 1	magyar	24	-	a mai szövegben áll
+KI23.9 nyitott harmadik alak	H0834	Ruth	5Móz	újraítélve a valódi helyen; harmadik alak: Préd 9:1	magyar	24	-	a mai szövegben áll
+KI23.9 nyitott harmadik alak	H6213	Ez	2Móz	újraítélve a valódi helyen; harmadik alak: Ez 12:28; a könyv jó, a szám hibás (az előtte álló „2Móz 12:35” is Ez 12:25)	magyar	33	-	a mai szövegben áll
+KI23.9 nyitott harmadik alak	H3117	Hag	Sof	harmadik alak: Hag 2:18 (a könyvnév volt jó, a fejezetszám rossz: „1:18” → 2:18)	magyar	12	-	a mai szövegben áll
+KI23.9 nyitott harmadik alak	H4480	Eszt	2Krón	újraítélve a valódi helyen; harmadik alak: 2Kir 10:23 (פֶּן־יֶשׁ־פֹּה … מֵעַבְדֵי יְהוָה, a szöveg torz héberje ez); a 2Krón 6:23-ban nincs מֵעַבְדֵי; S-ben ez 	magyar	21	-	a mai szövegben áll
 KI23.9 nyitott harmadik alak	H2091	28:29	28:19	harmadik alak: 1Krón 28. és 29. fejezet	magyar	8	-	a mai szövegben áll
 KI23.9 nyitott harmadik alak	H0702	(וְׅ4+?	(וְ)4+?	harmadik alak: 20 + (וְ) 4 + egyes számú főnév; a zárójel jó, a „?” nem	magyar	11	-	a mai szövegben áll
-KI23.9 nyitott harmadik alak	H2398	4Móz	2Móz	harmadik alak: 4Móz 32:23 (a könyvnév volt jó, a versszám rossz; a javítás a szomszédos 2Móz 32:33-at kettőzi meg)	magyar	7	-	a mai szövegben áll
 KI23.9 nyitott harmadik alak	H2574	47:48	47:18	harmadik alak: Ez 47, 48 (két fejezet)	magyar	2	-	a mai szövegben áll
 KI23.9 nyitott harmadik alak	H3566	רִין כִּכְּ	כִּכְּ דִין	harmadik alak: כִּכְּרִין (kettétört szó, ר-rel); a hely maga utaló sor vers nélkül, a szó egyetlen előfordulása Ezsd 7:22	magyar	5	-	a mai szövegben áll
 KI23.9 nyitott harmadik alak	H4803	9:20	9:2	a versszám a nyers szerinti 20; a könyv a Sefariában Ez 21 (nem Ezsd 9): harmadik alak Ez 21:20 (MT; Károli 21:15)	magyar	7	-	a mai szövegben áll
-KI23.9 nyitott harmadik alak	H1504	JSir	1Kir	harmadik alak: JSir 3:54 (a könyv a nyersben jó, a versszám hibás)	magyar	10	-	a mai szövegben áll
 KI23.9 nyitott harmadik alak	H6622	40:41	40:21	harmadik alak: „csak 1Móz 40; 41” (két fejezet, nem vers)	magyar	2	-	a mai szövegben áll
 KI23.9 nyitott harmadik alak	H5456	44:46)	44:16)	harmadik alak: „csak Ézs 44; 46” (két fejezet, nem vers)	magyar	2	-	a mai szövegben áll
 KI23.9 nyitott harmadik alak	H5456	סְגֵב, ;	סְגֵב;	a Sefaria a vessző és a pontosvessző között idegen (szír/arab) szót ír; a nyers „, ;” a kiesés nyoma; harmadik alak: סְגֵד (nem סְגֵב)	magyar	2	-	a mai szövegben áll
-KI23.9 nyitott harmadik alak	H4920	מְשֶׁלֶיָ֫ה(וּׅ	מְשֶׁלֶיָ֫ה(וּ)	harmadik alak: מְשֶׁלֶמְיָ֫ה(וּ) — a nyersből és a javasoltból is hiányzik a מ	magyar	2	-	a mai szövegben áll
 KI23.9 nyitott harmadik alak	H2168	||(יֵעָדֵרׅ.	||(יֵעָדֵר).	harmadik alak: (|| יֵעָדֵר). — a || a zárójelen belül; a záró zárójel helye a javaslatban jó	magyar	4	-	a mai szövegben áll
 KI23.9 nyitott harmadik alak	H6244	נַפְשִׁי,;	נַפְשִׁי;	harmadik alak: a felsorolás végén „);” áll (… נַפְשִׁי); 3. többes szám), nem puszta „;”; idegen szó nem esett ki	magyar	3	-	a mai szövegben áll
 KI23.9 nyitott harmadik alak	H3203	יְכָנְיָח(וּׅ	יְכָנְיָח(וּ)	harmadik alak: יְכָנְיָה(וּ) (ה, nem ח); a záró zárójel helye jó	magyar	3	-	a mai szövegben áll
 KI23.9 nyitott harmadik alak	H3604	רִין כִּכְּ	כִּכְּ דִין	harmadik alak: כִּכְּרִין (kettétört szó, a ר jó)	magyar	2	-	a mai szövegben áll
 KI23.9 nyitott harmadik alak	H4260	((פניוׅ	((פניו)	harmadik alak: (פניו), egy nyitó zárójellel	magyar	2	-	a mai szövegben áll
+KI23.9 nyitott harmadik alak	H8548	Neh 10:35	Neh 10:34	Neh 10:34	angol	8	-	a mai szövegben áll
+KI23.9 nyitott harmadik alak	H8548	Neh 10:35	Neh 10:34	Neh 10:34	magyar	teljes	-	a mai szövegben áll
+KI23.9 nyitott harmadik alak	H8611	וְת ׳לְפָנִים	לְפָנִים וְת׳	-	angol	2	-	a mai szövegben áll
+KI23.9 nyitott harmadik alak	H8611	וְת ׳לְפָנִים	לְפָנִים וְת׳	-	magyar	2	-	a mai szövegben áll
 nem létező vers (mai szöveg)	H0001	1Kir 50:1			régi	-	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H0001	1Kir 50:5			régi	-	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H0001	Eszt 11:32			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H0006	5Móz 20:22	5Móz 28:22		régi+új	új	IG2→5Móz 28:22	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H0011	Jób 28:32	Jób 28:22		régi+új	új	IG2→Jób 28:22	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H0056	1Sám 3:26	Ézs 3:26		régi	új	IG2→Ézs 3:26	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H0113	Ez 20:49	Ez 20:39		régi	régi	IG2→Ez 20:39	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H0216	Zsolt 3:16	Jób 3:16		régi	régi	IG2→Jób 3:16	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H0216	Zsolt 3:20	Jób 3:20		régi	-	IG2→Jób 3:20	nyitott: két tanú
-nem létező vers (mai szöveg)	H0247	Ézs 50:12	Ézs 50:11		régi+új	új	IG2SZ→Ézs 50:11	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H0251	Jóel 7:10	Zak 7:10		régi	régi	IG2→Zak 7:10	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H0285	1Krón 22:20	1Sám 22:20		régi	-	IG2→1Sám 22:20	nyitott: két tanú
 nem létező vers (mai szöveg)	H0302	2Sám 21:23			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H0312	Hós 6:14	5Móz 6:14		régi	új	IG2→5Móz 6:14	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H0352	Ez 45:27			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H0352	Ez 45:28			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H0371	1Sám 1:640			régi	régi	nyitott→?	nyitott: eldöntetlen
@@ -743,57 +746,36 @@ nem létező vers (mai szöveg)	H0413	1Sám 3:22	Jób 3:22		régi+új	új	IG2→
 nem létező vers (mai szöveg)	H0413	1Sám 5:26	Jób 5:26		régi	új	IG2→Jób 5:26	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H0413	1Sám 29:19	Jób 29:19		régi	új	IG2→Jób 29:19	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H0413	5Móz 37:36	1Móz 37:36		régi	új	IG2→1Móz 37:36	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H0517	Ruth 2:24	Ruth 2:11		régi	új	IG2→Ruth 2:11	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H0520	1Kir 17:31	1Kir 7:31		régi	új	IG2→1Kir 7:31	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H0520	1Kir 17:32	1Kir 7:32		régi	új	IG2→1Kir 7:32	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H0539	Józs 25:16	Ézs 28:16		régi+új	régi+új	IG2→Ézs 28:16	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H0595	1Móz 81:48			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H0622	Hab 1:25	Hab 1:16		régi	-	nyitott→Hab 1:16	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
 nem létező vers (mai szöveg)	H0705	2Krón 22:20	2Krón 22:2		régi	új	IG2→2Krón 22:2	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H0776	2Móz 14:34	3Móz 14:34		régi	új	IG2→3Móz 14:34	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H0779	1Sám 26:29	1Sám 26:19		régi	új	IG2→1Sám 26:19	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H0802	1Móz 2:33			régi	-	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H0834	Ruth 2:29			régi	-	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H0834	Ruth 8:12	Préd 8:12		régi+új	régi+új	IG2→Préd 8:12	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H0834	Ruth 8:14	Préd 8:14		régi+új	régi+új	IG2→Préd 8:14	írható, a javasolt alakkal
+nem létező vers (mai szöveg)	H0834	Ruth 2:29	Préd 7:29		régi	régi	IG2→Préd 7:29	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H0834	Ruth 9:1	Préd 9:1		régi	régi	IG2→Préd 9:1	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H0834	3Móz 4:37			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H0854	Jón 11:27	Bír 11:27		régi	régi	IG2→Bír 11:27	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H0935	1Móz 30:88	1Móz 30:38		régi+új	új	IG2→1Móz 30:38	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H0954	Ez 8:22	Ezsd 8:22		régi	új	IG2→Ezsd 8:22	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H0977	2Móz 18:28	2Móz 18:25		régi	új	IG2→2Móz 18:25	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H1004	Ezsd 4:30	Dán 4:27		régi	régi	IG2→Dán 4:27	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H1010	Józs 13:47			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H1062	1Móz 23:34	1Móz 25:34		régi	régi	IG2→1Móz 25:34	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H1067	1Móz 9:33			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H1116	1Kir 13:38	1Kir 13:33		régi	régi	IG2→1Kir 13:33	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H1121	2Krón 8:40	1Krón 8:40		régi	régi	IG2→1Krón 8:40	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H1121	3Móz 7:83	3Móz 7:33		régi	új	IG2→3Móz 7:33	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H1129	5Móz 20:25			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H1129	Zsolt 3:13	Neh 3:13		régi	-	IG2→Neh 3:13	nyitott: két tanú
 nem létező vers (mai szöveg)	H1129	Zsolt 3:14	Neh 3:14		régi	-	IG2→Neh 3:14	nyitott: két tanú
 nem létező vers (mai szöveg)	H1129	Zsolt 3:15	Neh 3:15		régi	-	IG2→Neh 3:15	nyitott: két tanú
-nem létező vers (mai szöveg)	H1129	Jób 22:33	Jób 22:23		régi+új	új	IG2→Jób 22:23	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H1137	Ezsd 5:26	Neh 9:5		régi+új	régi+új	nyitott→Neh 9:5	nyitott: apokrif könyv lehet (szám áll a könyvnév előtt)
 nem létező vers (mai szöveg)	H1144	1Móz 45:34	1Móz 43:34		régi	régi	IG2→1Móz 43:34	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H1157	2Sám 6:26	2Sám 6:16		régi	új	IG2→2Sám 6:16	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H1167	Jer 28:27	Jer 23:27		régi	régi	nyitott→Jer 23:27	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
-nem létező vers (mai szöveg)	H1241	1Krón 21:33	1Krón 21:23		régi	új	IG2→1Krón 21:23	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H1242	Dán 12:17	1Móz 12:17		régi	régi	nyitott→1Móz 12:17	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
-nem létező vers (mai szöveg)	H1245	Péld 7:28	Préd 7:28		régi+új	új	IG2→Préd 7:28	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H1245	Ez 8:22	Ezsd 8:22		régi	régi	IG2→Ezsd 8:22	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H1314	Ézs 39:9	Ézs 39:2		régi	új	IG2→Ézs 39:2	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H1320	1Kir 4:34	2Kir 4:34		régi	új	IG2→2Kir 4:34	írható, a javasolt alakkal
+nem létező vers (mai szöveg)	H1320	1Kir 4:34	2Kir 4:34		régi	régi	IG2→2Kir 4:34	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H1359	1Krón 20:16			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H1366	Ez 8:33			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H1486	Józs 16:11	Józs 16:1		régi+új	új	IG2→Józs 16:1	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H1486	Jón 1:17	Jón 1:7		régi+új	új	IG2→Jón 1:7	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H1543	2Krón 4:41	1Kir 7:41		régi+új	régi+új	IG2→1Kir 7:41	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H1568	2Kir 10:38	2Kir 10:33		régi+új	új	IG2→2Kir 10:33	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H1571	1Móz 3:27	1Móz 31:27		régi	-	nyitott→1Móz 31:27	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
 nem létező vers (mai szöveg)	H1697	2Krón 19:13			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H1732	2Sám 132:113			régi	-	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H1755	Jer 45:18	Zsolt 45:18		régi	új	IG2→Zsolt 45:18	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H1818	Zsolt 94:38	Zsolt 106:38		régi+új	régi+új	IG2→Zsolt 106:38	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H1870	2Krón 18:43	1Kir 18:43		régi	régi	IG2→1Kir 18:43	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H1870	Én 34:2	2Krón 34:2		régi	régi	IG2→2Krón 34:2	írható, a javasolt alakkal
@@ -809,7 +791,6 @@ nem létező vers (mai szöveg)	H1931	Hós 19:21	Péld 19:21		régi	új	IG2→P�
 nem létező vers (mai szöveg)	H1931	Hós 22:9	Péld 22:9		régi	új	IG2→Péld 22:9	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H1931	Hós 24:12	Péld 24:12		régi	új	IG2→Péld 24:12	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H1932	Ezsd 4:27	Dán 4:27		régi	régi	nyitott→Dán 4:27	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
-nem létező vers (mai szöveg)	H1961	Ézs 14:34	Ézs 14:24		régi+új	új	IG2→Ézs 14:24	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H1961	Hós 2:33	Hós 2:23		régi	régi	IG2→Hós 2:23	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H1961	2Móz 12:80	2Móz 12:30		régi	új	IG2→2Móz 12:30	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H1961	Ez 11:26	Ez 12:26		régi	régi	IG2→Ez 12:26	írható, a javasolt alakkal
@@ -827,12 +808,9 @@ nem létező vers (mai szöveg)	H2063	Jer 113:15			régi	régi	nyitott→?	nyito
 nem létező vers (mai szöveg)	H2063	2Krón 5:17			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H2063	Ézs 27:22			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H2063	Eszt 25:12			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H2086	Mal 4:19	Ézs 13:19		régi	-	nyitott→Ézs 13:19	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
 nem létező vers (mai szöveg)	H2091	1Krón 28:29			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H2102	2Móz 18:29			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H2132	Ez 11:33	Ez 11:23		régi	régi	nyitott→Ez 11:23	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
-nem létező vers (mai szöveg)	H2181	1Móz 38:34	1Móz 38:24		régi+új	új	IG2→1Móz 38:24	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H2206	Zsolt 133:4	Zsolt 133:2		régi	új	IG2→Zsolt 133:2	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H2206	Zsolt 17:35	1Sám 17:35		régi	régi	IG2→1Sám 17:35	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H2233	3Móz 20:34			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H2319	5Móz 20:22			régi	régi	nyitott→?	nyitott: eldöntetlen
@@ -840,17 +818,12 @@ nem létező vers (mai szöveg)	H2319	Ézs 4:15	Ézs 41:15		régi	régi	IG2→É
 nem létező vers (mai szöveg)	H2346	Ézs 20:10	Ézs 22:10		régi+új	régi+új	IG2→Ézs 22:10	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H2346	Ézs 20:11	Ézs 22:11		régi+új	régi+új	IG2→Ézs 22:11	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H2403	Jób 14:23			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H2406	1Krón 20:21	1Krón 21:20		régi	új	IG2→1Krón 21:20	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H2428	1Sám 11:16	2Sám 11:16		régi	régi	IG2→2Sám 11:16	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H2461	Én 8:83			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H2506	1Kir 21:37	2Kir 9:37		régi	régi	IG2→2Kir 9:37	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H2543	1Móz 30:48	1Móz 30:43		régi	új	IG2→1Móz 30:43	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H2574	Ez 47:48			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H2583	2Móz 13:26	2Móz 13:20		régi+új	új	IG2→2Móz 13:20	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H2617	2Sám 10:20	2Sám 10:2		régi+új	régi+új	IG2→2Sám 10:2	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H2648	Zsolt 31:28	Zsolt 31:23		régi+új	új	IG2→Zsolt 31:23	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H2664	2Krón 1:26			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H2717	Ez 19:17	Ez 19:7		régi+új	új	IG2→Ez 19:7	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H2719	1Sám 7:51	1Sám 17:51		régi+új	régi+új	IG2→1Sám 17:51	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H2719	Ez 35:26	4Móz 35:26		régi	régi	nyitott→4Móz 35:26	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
 nem létező vers (mai szöveg)	H2729	3Móz 6:26	3Móz 26:6		régi+új	régi+új	IG2→3Móz 26:6	írható, a javasolt alakkal
@@ -858,98 +831,58 @@ nem létező vers (mai szöveg)	H2851	Ez 26:30			régi	régi	nyitott→?	nyitott
 nem létező vers (mai szöveg)	H2851	Ez 26:23			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H2851	Ez 26:24			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H2851	Ez 26:25			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H2851	Ez 26:26			régi	-	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H2851	Ez 26:32			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H2891	3Móz 12:28	3Móz 13:28		régi	új	IG2→3Móz 13:28	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H2896	Péld 2:28	Péld 2:20		régi	új	IG2→Péld 2:20	írható, a javasolt alakkal
+nem létező vers (mai szöveg)	H2851	Ez 26:32	Ez 32:32		régi+új	régi+új	IG2→Ez 32:32	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H2919	Dán 5:31			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H3027	2Krón 16:33	2Krón 29:31		régi+új	régi+új	IG2→2Krón 29:31	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H3027	Ézs 49:29	Ézs 49:22		régi	új	IG2→Ézs 49:22	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H3027	Zsolt 32:12	1Móz 32:12		régi	régi	IG2→1Móz 32:12	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H3027	Ezsd 4:32			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H3045	Préd 11:19	Préd 11:9		régi	régi	IG2→Préd 11:9	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H3045	Zsolt 16:14	Zsolt 25:14		régi	új	IG2→Zsolt 25:14	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H3051	Ezsd 5:28			régi	régi	nyitott→?	nyitott: eldöntetlen
+nem létező vers (mai szöveg)	H3063	Jóel 4:30	Jóel 4:20		régi	régi	IG2→Jóel 4:20	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H3068	1Móz 21:83	1Móz 21:33		régi+új	új	IG2→1Móz 21:33	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H3117	1Móz 1:33			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H3117	Hag 1:18	Hag 2:18		régi+új	új	IG2→Hag 2:18	írható, a javasolt alakkal
+nem létező vers (mai szöveg)	H3117	Hag 1:18	Hag 2:18		régi+új	régi+új	IG2→Hag 2:18	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H3117	Dán 40:4	1Móz 40:4		régi	régi	IG2→1Móz 40:4	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H3117	Mal 1:17	Mal 3:17		régi+új	új	IG2→Mal 3:17	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H3117	4Móz 28:34	4Móz 28:24		régi	új	IG2→4Móz 28:24	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H3220	Jóel 2:29	Jóel 2:20		régi+új	régi+új	IG2→Jóel 2:20	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H3254	Józs 23:18	Józs 23:13		régi+új	új	IG2→Józs 23:13	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H3254	4Móz 25:25	4Móz 22:25		régi	új	IG2→4Móz 22:25	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H3254	Bír 2:31	Bír 2:21		régi	új	IG2→Bír 2:21	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H3289	Náh 7:5	Ézs 7:5		régi+új	új	IG2→Ézs 7:5	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H3303	Én 4:17	Én 4:7		régi	új	IG2→Én 4:7	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H3318	Jer 58:8	Jer 50:8		régi	régi	IG2→Jer 50:8	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H3318	Jer 26:33	Jer 26:23		régi	új	IG2→Jer 26:23	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H3318	Jer 5:44	Jer 51:44		régi	új	IG2→Jer 51:44	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H3372	1Sám 21:23	1Sám 21:13		régi	régi	IG2→1Sám 21:13	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H3377	Hós 5:18			régi	-	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H3378	Bír 21:28	Bír 21:23		régi	régi	nyitott→Bír 21:23	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
-nem létező vers (mai szöveg)	H3379	1Kir 13:83	1Kir 13:33		régi	új	IG2→1Kir 13:33	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H3381	1Sám 1:38	1Kir 1:38		régi	új	IG2→1Kir 1:38	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H3381	Ez 26:30	Ez 26:20		régi+új	új	IG2→Ez 26:20	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H3381	1Sám 30:34	1Sám 30:24		régi+új	új	IG2→1Sám 30:24	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H3426	Zsolt 14:22	Jer 14:22		régi	új	IG2→Jer 14:22	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H3427	Jer 21:23			régi	-	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H3427	Jer 34:23	Jer 34:22		régi	régi	IG2SZ→Jer 34:22	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H3462	Zsolt 12:14	Zsolt 121:4		régi+új	régi+új	IG2→Zsolt 121:4	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H3478	1Kir 24:7	2Sám 24:7		régi	régi	nyitott→2Sám 24:7	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
 nem létező vers (mai szöveg)	H3478	1Kir 24:10	2Sám 24:10		régi	régi	nyitott→2Sám 24:10	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
-nem létező vers (mai szöveg)	H3498	1Krón 22:20	1Krón 24:20		régi	új	IG2→1Krón 24:20	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H3547	1Krón 28:41	2Móz 28:41		régi+új	régi	nyitott→2Móz 28:41	nyitott: két tanú (a csere más, nem igazolt hivatkozást is elmozdít (öröklött könyvnév))
 nem létező vers (mai szöveg)	H3559	Jób 39:41			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H3588	1Móz 2:28	1Móz 2:23		régi	új	IG2→1Móz 2:23	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H3588	1Kir 32:29			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H3588	1Kir 47:18			régi	-	nyitott→?	nyitott: eldöntetlen
+nem létező vers (mai szöveg)	H3588	1Kir 47:18			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H3605	2Krón 21:43	Józs 21:43		régi+új	régi+új	IG2→Józs 21:43	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H3605	1Krón 119:21	Zsolt 119:91		régi	régi	IG2→Zsolt 119:91	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H3605	1Krón 145:9	Zsolt 145:9		régi	régi	IG2→Zsolt 145:9	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H3639	Ez 34:39	Ez 34:29		régi	új	IG2→Ez 34:29	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H3651	Zsolt 1:8	Zsolt 45:8		régi	régi	IG2→Zsolt 45:8	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H3672	1Kir 11:67			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H3691	Neh 1:54			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H3709	Jób 13:31	Jób 13:21		régi+új	új	IG2→Jób 13:21	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H3789	Zsolt 87:8	Zsolt 87:6		régi+új	új	IG2→Zsolt 87:6	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H3789	Jer 38:29	Jer 36:29		régi	új	IG2→Jer 36:29	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H3808	1Móz 29:49	1Móz 24:49		régi	új	IG2→1Móz 24:49	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H3808	2Sám 26:1	1Sám 26:1		régi	régi	IG2→1Sám 26:1	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H3820	1Sám 24:25	1Sám 25:25		régi	régi	IG2→1Sám 25:25	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H3820	Zsolt 24:17	Péld 24:17		régi	új	IG2→Péld 24:17	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H3822	Józs 14:23			régi	-	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H3836	Jóel 1:35	1Móz 30:35		régi+új	régi+új	IG2→1Móz 30:35	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H3881	1Krón 34:9	Ez 34:9		régi	régi	nyitott→Ez 34:9	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
 nem létező vers (mai szöveg)	H3896	2Sám 31:2			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H3898	Bír 1:52	Bír 9:52		régi	régi	IG2→Bír 9:52	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H3915	Zsolt 16:17	Zsolt 16:7		régi+új	új	IG2→Zsolt 16:7	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H3947	1Móz 16:21	1Móz 14:21		régi	régi	IG2→1Móz 14:21	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H3967	Bír 7:300			régi	-	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H4100	Ámós 4:14	Jóel 4:14		régi	régi	nyitott→Jóel 4:14	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
 nem létező vers (mai szöveg)	H4100	Jób 13:29	2Sám 18:29		régi	régi	IG2→2Sám 18:29	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H4100	Bír 33:15	1Móz 33:15		régi	régi	IG2→1Móz 33:15	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H4136	Józs 39:37	2Móz 39:37		régi	régi	nyitott→2Móz 39:37	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
 nem létező vers (mai szöveg)	H4148	Ez 8:23	Péld 8:33		régi	régi	IG2→Péld 8:33	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H4186	1Móz 10:39	1Móz 10:30		régi	új	IG2→1Móz 10:30	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H4191	1Móz 20:19	1Móz 20:7		régi+új	új	IG2→1Móz 20:7	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H4191	4Móz 17:35			régi	-	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H4191	Józs 17:50	1Sám 17:50		régi	új	IG2→1Sám 17:50	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H4196	Bír 22:28	Józs 22:28		régi	új	IG2→Józs 22:28	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H4264	1Móz 33:816			régi	-	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H4310	Jób 35:25	Jób 38:25		régi	új	IG2→Jób 38:25	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H4325	3Móz 12:32	3Móz 11:32		régi	új	IG2→3Móz 11:32	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H4325	3Móz 12:34	3Móz 11:34		régi+új	új	IG2→3Móz 11:34	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H4325	4Móz 19:31	4Móz 20:13		régi+új	régi+új	IG2→4Móz 20:13	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H4421	Ez 32:37	Ez 32:17		régi	-	nyitott→Ez 32:17	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
 nem létező vers (mai szöveg)	H4421	Bír 22:35	2Sám 22:35		régi+új	régi+új	IG2→2Sám 22:35	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H4428	Préd 15:26	1Sám 15:26		régi	régi	IG2→1Sám 15:26	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H4480	2Sám 74:11			régi	-	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H4480	Jób 76:7			régi	-	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H4480	Eszt 6:23			régi	régi	nyitott→?	nyitott: eldöntetlen
+nem létező vers (mai szöveg)	H4480	1Kir 32:47			régi	-	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H4480	1Sám 21:31			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H4481	Dán 6:30	Dán 6:3		régi+új	régi+új	IG2→Dán 6:3	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H4557	Préd 6:18	Préd 6:12		régi	új	IG2→Préd 6:12	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H4570	Péld 5:26	Péld 4:26		régi+új	régi+új	IG2→Péld 4:26	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H4616	5Móz 6:28	5Móz 6:23		régi	régi	IG2→5Móz 6:23	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H4627	Jób 17:17			régi	régi	nyitott→?	nyitott: eldöntetlen
@@ -958,11 +891,9 @@ nem létező vers (mai szöveg)	H4627	Jób 17:25			régi	régi	nyitott→?	nyito
 nem létező vers (mai szöveg)	H4627	Jób 17:27			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H4627	Jób 17:34			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H4627	Jób 17:33			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H4672	Préd 25:8	1Sám 25:8		régi	új	IG2→1Sám 25:8	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H4672	5Móz 22:30	5Móz 22:20		régi+új	régi+új	IG2→5Móz 22:20	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H4679	1Sám 23:29	1Sám 23:19		régi+új	régi	IG2→1Sám 23:19|nyitott→1Sám 23:19	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H4686	1Krón 79:2			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H4687	4Móz 15:81	4Móz 15:31		régi+új	új	IG2→4Móz 15:31	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H4750	Jer 6:70			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H4803	Ezsd 9:16			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H4803	Ezsd 9:20			régi	régi	nyitott→?	nyitott: eldöntetlen
@@ -972,10 +903,7 @@ nem létező vers (mai szöveg)	H4807	2Sám 16:25	2Sám 19:25		régi	régi	nyito
 nem létező vers (mai szöveg)	H4829	Ézs 32:40	1Krón 4:40		régi	régi	IG2→1Krón 4:40	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H4846	Jób 16:30	Jób 16:13		régi	régi	nyitott→Jób 16:13	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
 nem létező vers (mai szöveg)	H4878	Ez 37:33			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H4908	2Móz 46:6	Zsolt 46:6		régi	régi	nyitott→Zsolt 46:6	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
-nem létező vers (mai szöveg)	H4941	Ez 16:68	Ez 16:38		régi	új	IG2→Ez 16:38	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H4984	4Móz 32:49	4Móz 31:49		régi	régi	nyitott→4Móz 31:49	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
-nem létező vers (mai szöveg)	H5019	Ez 29:30	Ez 30:10		régi	új	IG2→Ez 30:10	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H5038	Józs 82:9	Józs 8:29		régi+új	régi+új	IG2→Józs 8:29	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H5046	1Móz 13:24	1Móz 38:24		régi	régi	IG2→1Móz 38:24	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H5060	Neh 7:73	Neh 7:72		régi	régi	IG2K→Neh 7:72	írható, a javasolt alakkal
@@ -987,40 +915,20 @@ nem létező vers (mai szöveg)	H5104	2Krón 5:26	1Krón 5:26		régi	régi	IG2�
 nem létező vers (mai szöveg)	H5110	Ézs 17:21	Ézs 17:11		régi+új	régi+új	nyitott→Ézs 17:11	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
 nem létező vers (mai szöveg)	H5126	Józs 7:27	1Krón 7:27		régi+új	új	IG2→1Krón 7:27	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H5148	Zsolt 32:34	2Móz 32:34		régi+új	régi+új	IG2→2Móz 32:34	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H5158	1Kir 23:6	2Kir 23:6		régi	új	IG2→2Kir 23:6	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H5159	5Móz 21:28	5Móz 21:23		régi	új	IG2→5Móz 21:23	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H5221	1Sám 7:20	1Sám 17:20		régi	régi	nyitott→1Sám 17:20	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
 nem létező vers (mai szöveg)	H5221	5Móz 27:35	5Móz 27:25		régi	régi	IG2→5Móz 27:25	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H5262	4Móz 28:33			régi	-	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H5262	4Móz 28:37			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H5307	Ez 25:27	Jer 25:27		régi+új	új	nyitott→Jer 25:27	nyitott: ellentmondó: a kiírt héber szó harmadik helyen áll
+nem létező vers (mai szöveg)	H5262	4Móz 28:37	4Móz 29:37		régi	régi	IG2→4Móz 29:37	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H5311	Ézs 3:30	Ézs 30:30		régi	régi	IG44U→Ézs 30:30	nyitott: egy tanú: a kiírt héber szó
-nem létező vers (mai szöveg)	H5315	Jób 30:35	Jób 30:25		régi	új	IG2→Jób 30:25	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H5315	Zsolt 13:8	Zsolt 13:3		régi	új	IG2→Zsolt 13:3	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H5337	Mik 4:30	Mik 4:10		régi	új	IG2→Mik 4:10	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H5337	Dán 8:47			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H5341	Zsolt 60:20	Péld 6:20		régi	régi	IG2→Péld 6:20	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H5369	2Sám 2:37	2Sám 3:37		régi	régi	IG2→2Sám 3:37	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H5411	Neh 7:73			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H5456	Ézs 44:46			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H5466	Ézs 3:28			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H5493	1Kir 3:31	1Kir 2:31		régi+új	új	IG2→1Kir 2:31	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H5493	2Kir 16:32	2Kir 6:32		régi+új	új	IG2→2Kir 6:32	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H5532	Préd 22:22	Jób 22:2		régi+új	új	IG2→Jób 22:2	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H5542	Zsolt 17:31			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H5542	Hab 80:8			régi	-	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H5650	Ézs 69:13			régi	-	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H5650	Ézs 69:14			régi	-	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H5650	Jón 14:25	2Kir 14:25		régi	régi	IG2→2Kir 14:25	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H5650	Jer 47:28	Jer 46:28		régi	új	IG2→Jer 46:28	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H5656	2Krón 31:23			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H5656	2Krón 31:31			régi	-	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H5656	2Krón 31:33			régi	-	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H5656	2Krón 31:35			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H5656	2Krón 31:39			régi	-	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H5656	2Krón 31:43			régi	-	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H5674	4Móz 6:50	4Móz 6:5		régi	új	IG2→4Móz 6:5	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H5674	Zsolt 88:39	Zsolt 89:39		régi+új	új	IG2→Zsolt 89:39	írható, a javasolt alakkal
+nem létező vers (mai szöveg)	H5656	2Krón 31:23	4Móz 4:23		régi	régi	IG2→4Móz 4:23	írható, a javasolt alakkal
+nem létező vers (mai szöveg)	H5656	2Krón 31:35	4Móz 4:35		régi	régi	IG2→4Móz 4:35	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H5682	5Móz 33:48			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H5704	1Móz 32:35	1Móz 32:25		régi	régi	IG2→1Móz 32:25	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H5704	2Krón 31:30			régi	-	nyitott→?	nyitott: eldöntetlen
@@ -1028,13 +936,8 @@ nem létező vers (mai szöveg)	H5710	Péld 38:19	1Móz 38:19		régi	régi	nyito
 nem létező vers (mai szöveg)	H5712	2Krón 12:20	1Kir 12:20		régi	régi	IG2→1Kir 12:20	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H5750	Ézs 4:18	2Móz 4:18		régi+új	régi+új	IG2→2Móz 4:18	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H5766	Zsolt 125:16	Zsolt 92:16		régi+új	régi+új	IG2→Zsolt 92:16	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H5769	1Krón 26:34	1Krón 16:34		régi	új	IG2→1Krón 16:34	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H5769	1Krón 26:41	1Krón 16:41		régi	új	IG2→1Krón 16:41	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H5769	3Móz 10:31	3Móz 16:31		régi	régi	IG2→3Móz 16:31	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H5769	3Móz 10:34	3Móz 16:34		régi	régi	IG2→3Móz 16:34	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H5771	2Móz 21:43	2Móz 28:43		régi+új	új	IG2→2Móz 28:43	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H5848	Zsolt 65:15	Zsolt 65:14		régi+új	új	IG2SZ→Zsolt 65:14	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H5861	Jer 12:19			régi	-	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H5872	1Sám 23:29			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H5920	1Móz 16:17	1Móz 16:7		régi	régi	nyitott→1Móz 16:7	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
 nem létező vers (mai szöveg)	H5920	Zak 4:16	Zak 4:14		régi	régi	nyitott→Zak 4:14	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
@@ -1045,161 +948,98 @@ nem létező vers (mai szöveg)	H5920	Jer 32:51	5Móz 32:51		régi	régi	nyitott
 nem létező vers (mai szöveg)	H5930	4Móz 28:37	4Móz 28:27		régi+új	régi	IG2→4Móz 28:27	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H5971	Ez 26:30	Ez 26:20		régi	új	IG2→Ez 26:20	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H5973	2Krón 16:19	2Krón 16:9		régi+új	régi+új	IG2→2Krón 16:9	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H5973	2Sám 26:16	1Krón 26:16		régi	régi	IG2→1Krón 26:16	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H5973	Eszt 7:17			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H5975	2Kir 31:2	2Krón 31:2		régi	új	IG2→2Krón 31:2	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H6031	Ez 8:21	Ezsd 8:21		régi+új	új	IG2→Ezsd 8:21	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H6113	2Sám 24:27	2Sám 24:21		régi	régi	IG2→2Sám 24:21	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H6213	Péld 31:39	Péld 31:29		régi	új	IG2→Péld 31:29	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H6213	2Kir 8:66	1Kir 8:66		régi	régi	IG2→1Kir 8:66	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H6213	Jób 32:23	Jób 32:22		régi+új	régi+új	IG2SZ→Jób 32:22	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H6213	Ez 12:35	Ez 12:25		régi	új	IG2→Ez 12:25	írható, a javasolt alakkal
+nem létező vers (mai szöveg)	H6213	Ez 12:35	Ez 12:25		régi	régi	IG2→Ez 12:25	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H6213	Ez 12:38	Ez 12:28		régi	régi	IG2→Ez 12:28	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H6213	2Kir 24:22	2Kir 23:22		régi	régi	IG2→2Kir 23:22	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H6213	2Kir 24:23	2Kir 23:23		régi	régi	IG2→2Kir 23:23	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H6215	1Móz 32:35			régi	-	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H6240	Náh 5:14	Neh 5:14		régi	új	IG2→Neh 5:14	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H6242	Zak 5:12	Zak 5:2		régi	új	IG2→Zak 5:2	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H6258	1Móz 20:23	1Móz 21:23		régi	régi	IG2→1Móz 21:23	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H6437	Náh 47:3	Jer 47:3		régi	régi	IG2→Jer 47:3	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H6440	Jób 25:7	Ézs 25:7		régi	régi	IG2→Ézs 25:7	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H6440	2Krón 24:51	1Móz 24:51		régi	régi	IG2→1Móz 24:51	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H6440	2Kir 36:12	2Krón 36:12		régi	új	IG2→2Krón 36:12	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H6440	Zak 17:3	1Kir 17:3		régi	régi	IG2→1Kir 17:3	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H6440	Zak 17:5	1Kir 17:5		régi	régi	IG2→1Kir 17:5	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H6557	Ézs 12:8			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H6607	Ez 4:22	2Krón 4:22		régi	új	IG2→2Krón 4:22	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H6622	1Móz 40:41			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H6623	1Móz 40:41			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H6635	1Sám 7:27	2Sám 7:27		régi	új	IG2→2Sám 7:27	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H6666	Jób 37:28	Jób 37:23		régi	régi	IG2→Jób 37:23	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H6666	Ézs 45:28	Ézs 45:23		régi	régi	IG2→Ézs 45:23	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H6756	2Sám 11:29			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H6778	2Sám 12:40	1Krón 12:40		régi	új	nyitott→1Krón 12:40	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs || A MAGYAR ELTÉR: ott a javaslat áll
 nem létező vers (mai szöveg)	H6805	Hab 63:1	Ézs 63:1		régi	régi	nyitott→Ézs 63:1	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
-nem létező vers (mai szöveg)	H6828	Jer 26:26	Jer 25:26		régi+új	új	IG2→Jer 25:26	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H6828	Ez 25:23	Péld 25:23		régi	új	IG2→Péld 25:23	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H6881	Dán 19:41	Józs 19:41		régi	új	IG2→Józs 19:41	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H6908	Neh 106:4	Zsolt 106:47		régi+új	új	IG2→Zsolt 106:47	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H6913	1Móz 23:30	1Móz 23:20		régi	új	IG2→1Móz 23:20	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H6923	Mik 17:3	Zsolt 17:13		régi+új	régi+új	IG2→Zsolt 17:13	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H6925	Ezsd 5:23	Dán 5:23		régi+új	régi+új	IG2→Dán 5:23	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H6965	1Sám 24:42	1Sám 25:42		régi	régi	IG2→1Sám 25:42	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H6965	Préd 3:30			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H6975	Jer 12:18	Jer 12:13		régi	új	IG2→Jer 12:13	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H6998	5Móz 17:22	Ez 17:22		régi	régi	IG2→Ez 17:22	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H7024	Jer 1:29			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H7081	Ez 22:38	Ez 22:28		régi	régi	nyitott→Ez 22:28	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
-nem létező vers (mai szöveg)	H7092	5Móz 15:80	5Móz 15:8		régi	új	nyitott→5Móz 15:8	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs || A MAGYAR ELTÉR: ott a javaslat áll
+nem létező vers (mai szöveg)	H7092	5Móz 15:80	5Móz 15:8		régi	régi	nyitott→5Móz 15:8	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
 nem létező vers (mai szöveg)	H7101	Ézs 3:67			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H7105	Józs 3:21	Józs 3:15		régi	új	IG2→Józs 3:15	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H7121	1Kir 19:26			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H7138	2Sám 19:48	2Sám 19:43		régi+új	régi+új	IG2→2Sám 19:43	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H7200	1Sám 32:31	1Móz 32:31		régi	új	IG2→1Móz 32:31	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H7200	1Sám 46:30	1Móz 46:30		régi	új	IG2→1Móz 46:30	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H7200	1Sám 48:11	1Móz 48:11		régi+új	új	IG2→1Móz 48:11	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H7227	1Móz 30:48	1Móz 30:43		régi+új	új	IG2→1Móz 30:43	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H7235	1Krón 18:18			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H7281	Zsolt 4:20	Jer 4:20		régi	régi	IG2→Jer 4:20	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H7291	Péld 13:31	Péld 13:21		régi+új	új	IG2→Péld 13:21	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H7311	Jób 38:84	Jób 38:34		régi	új	IG2→Jób 38:34	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H7311	Ez 4:20	Ez 48:20		régi	régi	IG2→Ez 48:20	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H7311	4Móz 18:82	4Móz 31:28		régi+új	új	nyitott→4Móz 31:28	nyitott: ellentmondó: a kiírt héber szó harmadik helyen áll
 nem létező vers (mai szöveg)	H7323	2Krón 12:28			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H7342	Neh 4:19	Neh 4:13		régi	régi	IG2K→Neh 4:13	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H7453	Jer 3:30	Jer 23:30		régi	-	IG44U→Jer 23:30	nyitott: egy tanú: a kiírt héber szó
 nem létező vers (mai szöveg)	H7458	1Móz 47:56	1Móz 41:56		régi	régi	IG2→1Móz 41:56	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H7458	1Móz 47:57	1Móz 41:57		régi	régi	IG2→1Móz 41:57	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H7462	Ézs 27:20	Ézs 27:10		régi+új	új	IG2→Ézs 27:10	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H7462	Zak 13:17			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H7498	1Krón 20:20			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H7534	2Móz 11:34	Bír 11:34		régi	régi	IG2→Bír 11:34	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H7534	2Krón 22:16	1Kir 22:16		régi	régi	IG2→1Kir 22:16	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H7551	2Móz 26:69	2Móz 26:36		régi	új	IG2→2Móz 26:36	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H7580	Jóel 3:16	Jóel 4:16		régi	régi	IG2K→Jóel 4:16	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H7650	2Krón 5:15	2Krón 15:15		régi	régi	IG2→2Krón 15:15	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H7650	Ámós 8:17	Ámós 8:7		régi	régi	IG2→Ámós 8:7	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H7651	Jób 42:19	Jób 42:13		régi+új	régi+új	nyitott→Jób 42:13	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
-nem létező vers (mai szöveg)	H7651	1Móz 23:25	1Móz 25:17		régi	új	IG2→1Móz 25:17	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H7657	2Móz 38:38			régi	-	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H7666	1Móz 42:56	1Móz 41:56		régi+új	régi+új	IG2→1Móz 41:56	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H7676	2Móz 31:41			régi	-	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H7676	3Móz 28:8			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H7725	Jer 20:27	Jer 22:27		régi+új	régi+új	IG2→Jer 22:27	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H7725	Hós 3:15	Hós 3:5		régi	régi	IG2→Hós 3:5	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H7725	Jóel 2:32	1Kir 2:32		régi	régi	IG2→1Kir 2:32	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H7725	2Sám 26:23			régi	-	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H7725	Jób 15:43	Jób 15:13		régi	új	IG2→Jób 15:13	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H7725	Jer 46:39	Jer 49:39		régi	új	IG2→Jer 49:39	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H7760	5Móz 45:7	1Móz 44:7		régi	-	nyitott→1Móz 44:7	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
-nem létező vers (mai szöveg)	H7760	3Móz 40:15	1Móz 40:15		régi+új	új	IG2→1Móz 40:15	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H7760	2Kir 21:47	2Kir 21:7		régi+új	régi+új	IG2→2Kir 21:7	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H7760	1Kir 19:28	2Kir 19:28		régi	régi	IG2→2Kir 19:28	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H7760	Jób 40:40			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H7760	Ezsd 9:36			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H7760	Jób 4:23			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H7797	Ézs 68:14	Ézs 66:14		régi	-	IG2→Ézs 66:14	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H7807	Jób 22:39			régi	-	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H7834	Péld 9:20			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H7843	Ézs 18:25	2Kir 18:25		régi+új	új	IG2→2Kir 18:25	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H7843	Péld 57:1	Zsolt 57:1		régi	új	IG2→Zsolt 57:1	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H7843	Péld 58:1	Zsolt 58:1		régi	új	IG2→Zsolt 58:1	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H7843	Péld 59:1	Zsolt 59:1		régi	új	IG2→Zsolt 59:1	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H7843	Péld 75:1	Zsolt 75:1		régi	új	IG2→Zsolt 75:1	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H7925	1Sám 19:26	1Sám 9:26		régi+új	régi+új	IG2→1Sám 9:26	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H7927	1Móz 33:46			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H7927	1Móz 33:47			régi	-	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H8034	Dán 22:14	5Móz 22:14		régi	új	IG2→5Móz 22:14	nyitott: két tanú || A MAGYAR ELTÉR: ott a javaslat áll
-nem létező vers (mai szöveg)	H8034	Dán 22:19	5Móz 22:19		régi	új	IG2→5Móz 22:19	nyitott: két tanú || A MAGYAR ELTÉR: ott a javaslat áll
-nem létező vers (mai szöveg)	H8052	Ez 7:28	Ez 7:26		régi	új	IG2→Ez 7:26	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H8081	1Móz 28:28	1Móz 28:18		régi+új	új	IG2→1Móz 28:18	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H8085	5Móz 3:36	5Móz 3:26		régi	régi	IG2→5Móz 3:26	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H8092	1Sám 13:32	2Sám 13:32		régi	régi	nyitott→2Sám 13:32	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs
-nem létező vers (mai szöveg)	H8104	Péld 21:33	Péld 21:23		régi	új	IG2→Péld 21:23	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H8104	Préd 20:3	2Sám 15:16		régi	-	nyitott→2Sám 15:16	nyitott: két tanú (a csere más, nem igazolt hivatkozást is elmozdít (öröklött könyvnév))
 nem létező vers (mai szöveg)	H8104	Préd 16:21	2Sám 16:21		régi	-	nyitott→2Sám 16:21	nyitott: két tanú (a csere más, nem igazolt hivatkozást is elmozdít (öröklött könyvnév))
 nem létező vers (mai szöveg)	H8104	Préd 15:16	2Sám 20:3		régi	-	IG2→2Sám 20:3	nyitott: két tanú
 nem létező vers (mai szöveg)	H8110	4Móz 24:64	4Móz 26:24		régi	régi	IG2→4Móz 26:24	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H8111	2Kir 7:24	2Kir 17:24		régi+új	régi+új	IG2→2Kir 17:24	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H8111	2Kir 7:28	2Kir 17:28		régi	régi	IG2→2Kir 17:28	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H8145	3Móz 13:93	3Móz 13:33		régi	új	IG2→3Móz 13:33	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H8147	Zak 3:18			régi	-	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H8179	Jer 19:27	Jer 17:27		régi+új	régi	IG2→Jer 17:27	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H8179	Zsolt 100:19	Zsolt 118:19		régi	új	IG2→Zsolt 118:19	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H8193	Zsolt 16:14			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H8193	Zsolt 16:30	Péld 16:30		régi	régi	IG2→Péld 16:30	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H8193	Zsolt 17:28	Péld 17:28		régi	régi	IG2→Péld 17:28	nyitott: két tanú
-nem létező vers (mai szöveg)	H8193	Zsolt 10:19	Péld 10:19		régi	régi	IG2→Péld 10:19	nyitott: két tanú
-nem létező vers (mai szöveg)	H8251	Ez 7:30	Ez 7:20		régi	új	IG2→Ez 7:20	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H8278	2Móz 39:49	2Móz 39:41		régi	új	IG2→2Móz 39:41	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H8372	1Kir 4:28	1Kir 14:28		régi	régi	IG2→1Kir 14:28	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H8467	Józs 11:29	Józs 11:20		régi+új	új	IG2→Józs 11:20	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H8478	Dán 18:4	1Móz 18:4		régi	új	IG2→1Móz 18:4	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H8478	Dán 21:15	1Móz 21:15		régi	új	IG2→1Móz 21:15	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H8478	Dán 24:2	1Móz 24:2		régi	új	IG2→1Móz 24:2	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H8478	Mal 3:31	Mal 3:21		régi	régi	IG2→Mal 3:21	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H8478	2Móz 22:37	2Móz 21:37		régi	régi	IG2→2Móz 21:37	írható, a javasolt alakkal
-nem létező vers (mai szöveg)	H8548	Zsolt 40:109			régi	-	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H8628	Jer 3:37	Bír 3:27		régi+új	régi+új	IG2→Bír 3:27	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H8668	Zsolt 51:81	Zsolt 119:81		régi	régi	IG2→Zsolt 119:81	írható, a javasolt alakkal
 nem létező vers (mai szöveg)	H8669	Én 3:16			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H9003	Bír 8:57			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H9004	Dán 23:22			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H9004	Zsolt 17:37			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H9005	Ézs 143:6			régi	-	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H9005	Jer 22:33			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H9005	Jóel 9:9			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H9005	2Móz 32:36			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H9005	Ézs 18:23			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H9005	Hab 41:47			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H9005	1Sám 12:29			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H9000	Jób 104:25			régi	-	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H9009	1Kir 45:14			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H9009	1Kir 45:16			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H9009	1Kir 61:7			régi	régi	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H9009	1Kir 66:6			régi	régi	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H9009	1Kir 72:8			régi	-	nyitott→?	nyitott: eldöntetlen
-nem létező vers (mai szöveg)	H9009	1Kir 59:7			régi	-	nyitott→?	nyitott: eldöntetlen
 nem létező vers (mai szöveg)	H9009	1Kir 59:15			régi	régi	nyitott→?	nyitott: eldöntetlen
 elszámolás: ellentmondó	H2851	Ezekiel 26:27	Ezek 26:17	csere	-	-	-	a régi hely a mai angolban nem áll
 elszámolás: ellentmondó	H5000	Cant 26:1	Prov 26:1	csere	-	-	-	a régi hely a mai angolban nem áll
@@ -1240,7 +1080,7 @@ elszámolás: kihagyott, nem_all_a_magyarban	H5186	Psalm 21:42	Zsolt 21:12	nem_a
 elszámolás: kihagyott, nem_all_a_magyarban	H5413	Job 3:34	Jób 3:24	nem_all_a_magyarban	új	új	-	az angolban rendezve
 elszámolás: kihagyott, nem_all_a_magyarban	H5542	Hab 4:3	Hab 3:3	nem_all_a_magyarban	új	új	-	az angolban rendezve
 elszámolás: kihagyott, nem_all_a_magyarban	H5542	Hab 83:9	Hab 3:9	nem_all_a_magyarban	új	új	-	az angolban rendezve
-elszámolás: kihagyott, nem_all_a_magyarban	H5650	Isa 69:13	Ézs 65:13	nem_all_a_magyarban	új	-	-	az angolban rendezve
+elszámolás: kihagyott, nem_all_a_magyarban	H5650	Isa 69:13	Ézs 65:13	nem_all_a_magyarban	új	új	-	az angolban rendezve
 elszámolás: kihagyott, nem_all_a_magyarban	H5656	2Chron 8:19	2Krón 8:14	nem_all_a_magyarban	új	új	-	az angolban rendezve
 elszámolás: kihagyott, nem_all_a_magyarban	H5750	Psalm 146:22	Zsolt 146:2	nem_all_a_magyarban	új	új	-	az angolban rendezve
 elszámolás: kihagyott, nem_all_a_magyarban	H5879	Joshua 15:84	Józs 15:34	nem_all_a_magyarban	új	új	-	az angolban rendezve
@@ -1254,7 +1094,7 @@ elszámolás: kihagyott, nem_all_a_magyarban	H7161	Exodus 27:22	2Móz 27:2	nem_a
 elszámolás: kihagyott, nem_all_a_magyarban	H7195	Ezekiel 22:35	Ez 22:25	nem_all_a_magyarban	új	új	-	az angolban rendezve
 elszámolás: kihagyott, nem_all_a_magyarban	H7430	Leviticus 20:55	3Móz 20:25	nem_all_a_magyarban	új	új	-	az angolban rendezve
 elszámolás: kihagyott, nem_all_a_magyarban	H7794	Isaiah 32:30	Ézs 32:20	nem_all_a_magyarban	új	új	-	az angolban rendezve
-elszámolás: kihagyott, nem_all_a_magyarban	H7797	Isa 68:14	Ézs 66:14	nem_all_a_magyarban	-	-	-	a régi hely a mai angolban nem áll
+elszámolás: kihagyott, nem_all_a_magyarban	H7797	Isa 68:14	Ézs 66:14	nem_all_a_magyarban	új	új	-	az angolban rendezve
 elszámolás: kihagyott, nem_all_a_magyarban	H7903	Leviticus 18:33	3Móz 18:23	nem_all_a_magyarban	új	új	-	az angolban rendezve
 elszámolás: kihagyott, nem_all_a_magyarban	H7939	Genesis 30:83	1Móz 30:33	nem_all_a_magyarban	új	új	-	az angolban rendezve
 elszámolás: kihagyott, nem_all_a_magyarban	H7979	Leviticus 24:26	3Móz 24:6	nem_all_a_magyarban	új	új	-	az angolban rendezve
@@ -1295,14 +1135,14 @@ elszámolás: ellentmondó	H5355	Joel 4:19	Jóel 3:19	jo	-	-	-	a régi hely a ma
 elszámolás: ellentmondó	H7442	Zechariah 2:14	Zak 2:10	jo	-	-	-	a régi hely a mai angolban nem áll
 elszámolás: ellentmondó	H7615	Joel 4:8	Jóel 4:8	jo	új	új	-	az angolban rendezve
 elszámolás: ellentmondó	H8064	Hosea 2:23	Hós 2:23	jo	új	új	-	az angolban rendezve
-elszámolás: ellentmondó	H1571	Genesis 3:27	1Móz 3:22	jo	-	új	-	a régi hely a mai angolban nem áll
+elszámolás: ellentmondó	H1571	Genesis 3:27	1Móz 3:22	jo	új	új	-	az angolban rendezve
 elszámolás: ellentmondó	H2086	Malachi 4:19	Mal 4:1	jo	-	-	-	a régi hely a mai angolban nem áll
 elszámolás: ellentmondó	H3426	Psalm 14:22	Zsolt 14:2	jo	új	új	-	az angolban rendezve
 elszámolás: ellentmondó	H5704	2Chron 31:30	2Krón 31:10	jo	-	új	-	a régi hely a mai angolban nem áll
 elszámolás: ellentmondó	H7615	Joel 4:8	Jóel 3:8	jo	-	-	-	a régi hely a mai angolban nem áll
 elszámolás: ellentmondó	H8064	Hosea 2:23	Hós 2:20	jo	-	-	-	a régi hely a mai angolban nem áll
-elszámolás: ellentmondó	H4191	Deut 9:10	5Móz 13:10	jo	-	új	-	a régi hely a mai angolban nem áll
-elszámolás: ellentmondó	H5015	Neh 7:34	Neh 7:33	jo	régi	új	nyitott→Neh 7:33	nyitott: ellentmondó: a Sefaria mást, a vers a mait || A MAGYAR ELTÉR: ott a javaslat áll
+elszámolás: ellentmondó	H4191	Deut 9:10	5Móz 13:10	jo	új	új	-	az angolban rendezve
+elszámolás: ellentmondó	H5015	Neh 7:34	Neh 7:33	jo	új	új	-	az angolban rendezve
 elszámolás: valószínű	H0026	2Sam 25:18	1Sám 25:18	valoszinu	új	új	-	az angolban rendezve
 elszámolás: valószínű	H0056	1Sam 33:9	Ézs 33:9	valoszinu	új	új	-	az angolban rendezve
 elszámolás: valószínű	H0088	Numbers 34:43	4Móz 33:43	valoszinu	új	új	-	az angolban rendezve
@@ -1556,11 +1396,11 @@ elszámolás: valószínű	H5542	Hab 67:2	Zsolt 67:2	valoszinu	új	új	-	az ango
 elszámolás: valószínű	H5542	Hab 68:8	Zsolt 68:8	valoszinu	új	új	-	az angolban rendezve
 elszámolás: valószínű	H5542	Hab 68:33	Zsolt 68:33	valoszinu	új	új	-	az angolban rendezve
 elszámolás: valószínű	H5542	Hab 89:5	Zsolt 89:5	valoszinu	új	új	-	az angolban rendezve
-elszámolás: valószínű	H5542	Hab 80:8	Zsolt 80:8	valoszinu	régi	új	nyitott→?	nyitott: eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll
+elszámolás: valószínű	H5542	Hab 80:8	Zsolt 80:8	valoszinu	új	új	-	az angolban rendezve
 elszámolás: valószínű	H5591	Jer 107:25	Zsolt 107:25	valoszinu	új	új	-	az angolban rendezve
 elszámolás: valószínű	H5591	Jer 148:8	Zsolt 148:8	valoszinu	új	új	-	az angolban rendezve
 elszámolás: valószínű	H5591	Jer 107:29	Zsolt 107:29	valoszinu	új	új	-	az angolban rendezve
-elszámolás: valószínű	H5650	Isa 69:14	Ézs 65:14	valoszinu	-	-	-	a régi hely a mai angolban nem áll
+elszámolás: valószínű	H5650	Isa 69:14	Ézs 65:14	valoszinu	új	új	-	az angolban rendezve
 elszámolás: valószínű	H5682	Deuteronomy 33:47	4Móz 33:47	valoszinu	új	új	-	az angolban rendezve
 elszámolás: valószínű	H5682	Deuteronomy 33:48	4Móz 33:48	valoszinu	-	-	-	a régi hely a mai angolban nem áll
 elszámolás: valószínű	H5750	2Chron 43:27	1Móz 43:27	valoszinu	új	új	-	az angolban rendezve
@@ -1660,8 +1500,8 @@ elszámolás: valószínű	H9004	Psalm 17:37	Zsolt 89:37	valoszinu	-	-	-	a régi
 elszámolás: valószínű	H9005	Jeremiah 22:33	Jer 22:23	valoszinu	-	-	-	a régi hely a mai angolban nem áll
 elszámolás: valószínű	H9005	Exodus 32:36	2Móz 32:26	valoszinu	-	-	-	a régi hely a mai angolban nem áll
 elszámolás: valószínű	H9005	Isaiah 18:23	Ézs 23:18	valoszinu	új	új	-	az angolban rendezve
-elszámolás: valószínű	H9009	1Ki 72:8	Zsolt 72:8	valoszinu	-	új	-	a régi hely a mai angolban nem áll
-elszámolás: valószínű	H9009	1Ki 59:7	Zsolt 59:7	valoszinu	-	új	-	a régi hely a mai angolban nem áll
+elszámolás: valószínű	H9009	1Ki 72:8	Zsolt 72:8	valoszinu	új	új	-	az angolban rendezve
+elszámolás: valószínű	H9009	1Ki 59:7	Zsolt 59:7	valoszinu	új	új	-	az angolban rendezve
 elszámolás: valószínű	H0113	Hab 3:9	Hab 3:19	valoszinu	régi	régi	IG2→Hab 3:19	írható, a javasolt alakkal
 elszámolás: valószínű	H0120	Deut 5:21	5Móz 5:24	valoszinu	-	-	-	a régi hely a mai angolban nem áll
 elszámolás: valószínű	H0398	Deut 5:22	5Móz 5:25	valoszinu	-	-	-	a régi hely a mai angolban nem áll
@@ -2091,7 +1931,7 @@ KI22.9 új szórend	H4100	תִּצְעַק מַה אֵלַי	מַה תִּצְע
 KI22.9 új szórend	H4100	למה מצרים יאמרו	למה יאמרו מצרים	27	-	-	SZSH	csak Sefaria
 KI22.9 új szórend	H4136	וַיִּסֹב אַחֵר אֶל־מוּל מֵאֶצְלוֺ	וַיִּסֹב מֵאֶצְלוֺ אֶל־מוּל אַחֵר	9	-	-	SZSH	csak Sefaria
 KI22.9 új szórend	H4136	להם ובאת בכאים ממול	ובאת להם ממול בכאים	11	-	-	SZSH	csak Sefaria
-KI22.9 új szórend	H4191	עִמָּכֶם חָכְמָה תָּמוּת	עִמָּכֶם תָּמוּת חָכְמָה	5	-	-	SZSH	csak Sefaria
+KI22.9 új szórend	H4191	עִמָּכֶם חָכְמָה תָּמוּת	עִמָּכֶם תָּמוּת חָכְמָה	5	-	-	SZ2	két tanú
 KI22.9 új szórend	H4310	יקום מי יעקב	מי יקום יעקב	2	-	-	SZ2	két tanú
 KI22.9 új szórend	H4310	אנכי מי חיי ומי	מי אנכי ומי חיי	8	-	-	SZSH	csak Sefaria
 KI22.9 új szórend	H4310	וּכְלָבִיא יְקִימֶנּוּ מִי	וּכְלָבִיא מִי יְקִימֶנּוּ	8	-	-	SZSH	csak Sefaria

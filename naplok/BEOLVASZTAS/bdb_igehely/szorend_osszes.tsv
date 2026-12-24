@@ -1,4 +1,4 @@
-# proveniencia: scope=a BDB nyitott szórend-jelöltjei | forras=adat/bdb_szakaszok.tsv@dbda6a53cfde + adat/bdb_forras_jelolt.tsv@4509eb0e65fa + adat/forditasok.tsv@d33ee735832b | ts=2026-12-23
+# proveniencia: scope=a BDB nyitott szórend-jelöltjei | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/bdb_forras_jelolt.tsv@94fe9346c1dd + adat/forditasok.tsv@10107ce484ff | ts=2026-12-23
 strong	sorszam	hanyadik	allapot	mai	uj	dontes	csoport	akadaly	rend	sefaria	szint	sefaria_fajl	versek	vers_hely	idezett_vers	biblia_mai	biblia_uj	ki229	regi_dontes	regi_irhato
 H0001	2	1	jelolt_marad	אֲבוֺתָ֑י אֲבֹתַי,		eldöntetlen	nyitott			mindketto	pont	1936d2973a8470f29dccb47d27460a6e.json	nem_dont/nincs_vers/nincs_vers		1Móz 47:9	-	-		eldöntetlen	
 H0001	4	1	jelolt_marad	ילדתני׃ אַתְּ וְלָאֶבֶן אַתָּה אָבִי לָעֵץ אֹמְרִים		csak Sefaria	nyitott	írásjel a futamban	javasolt	javasolt	szocikk	1936d2973a8470f29dccb47d27460a6e.json	nincs_vers/nincs_vers/nincs_vers			-	nincs		csak Sefaria: csere	igen
@@ -744,7 +744,7 @@ H0413	15	1	jelolt_marad	עַל־בֵּיתוֺ וַיֵּלֶךְ	וַיֵּלֶ
 H0414	10	1	jelolt_marad	אֱלֹהִים אֱלוֺהַּ,		eldöntetlen	nyitott			nincs_benne	nincs_benne		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
 H0414	10	1	jelolt_marad	אֱלִי אֵל,		eldöntetlen	nyitott			nincs_benne	nincs_benne		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
 H0418	2	1	jelolt_marad	אַ ׳עֲצֵי	עֲצֵי אַ׳	csak Sefaria	SZS		javasolt	javasolt	szocikk	972e938e9197cb4f5489cfc206876150.json	nincs_vers/nincs_vers/nincs_vers			-	-		csak Sefaria: csere	igen
-H0423	2	1	jelolt_marad	אָלָתוֺ אָלָתִי,		csak Sefaria	nyitott	írásjel a futamban	javasolt	javasolt	szocikk	89ced26b67e355abbaf3b149652a0261.json	nem_dont/nincs_vers/nincs_vers		1Móz 24:11	nincs	-		csak Sefaria: csere	
+H0423	2	1	jelolt_marad	אָלָתוֺ אָלָתִי,		csak Sefaria	nyitott	írásjel a futamban	javasolt	javasolt	pont	89ced26b67e355abbaf3b149652a0261.json	nem_dont/nincs_vers/nincs_vers		1Móz 24:41	nincs	-		csak Sefaria: csere	
 H0423	3	1	jelolt_marad	באלה בא	בא באלה	csak Sefaria	SZS		javasolt	javasolt	pont	89ced26b67e355abbaf3b149652a0261.json	nem_dont/nincs_vers/nincs_vers		Neh 10:30	nincs	nincs		csak Sefaria: csere	igen
 H0423	3	1	jelolt_marad	באלה הביא	הביא באלה	csak Sefaria	SZS		javasolt	javasolt	pont	89ced26b67e355abbaf3b149652a0261.json	nem_dont/nincs_vers/nincs_vers		Ez 17:13	nincs	nincs		csak Sefaria: csere	igen
 H0423	3	1	jelolt_marad	אלה נשׂא	נשׂא אלה	két tanú	SZ87		javasolt	javasolt	pont	89ced26b67e355abbaf3b149652a0261.json	javasolt/javasolt/nincs_vers	1Kir 8:31	1Kir 8:31	nincs	nincs		-	
@@ -1080,7 +1080,7 @@ H0595	3	1	jelolt_marad	אֲנִי אִתְּךָ		ellentmondó	nyitott			mindket
 H0595	3	1	jelolt_marad	יהוה אנכי	אנכי יהוה	csak Sefaria	SZS		javasolt	javasolt	szocikk	411f7500f5e410e1fad1c4461ea12e75.json	nincs_vers/nincs_vers/nincs_vers			Bír 5:3	2Móz 4:11		csak Sefaria: csere	igen
 H0595	3	1	jelolt_marad	׳וי אנכי		csak_jelhely	nyitott			mai	pont	411f7500f5e410e1fad1c4461ea12e75.json	nem_dont/nem_dont/nem_dont		2Sám 2:20	-	-		-	
 H0595	3	1	jelolt_marad	אָנֹ֑בִי עֲמָלֵקִי		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nem_dont/nincs_vers		2Sám 11:5	-	-		eldöntetlen	
-H0595	3	1	jelolt_marad	אָנֹכִי הִנֵּה	הִנֵּה אָנֹכִי	két tanú	SZ2		javasolt	javasolt	szocikk	411f7500f5e410e1fad1c4461ea12e75.json	nem_dont/javasolt/nincs_vers	1Móz 24:43	1Móz 24:14	Jer 7:11	1Krón 17:1		két tanú: csere	igen
+H0595	3	1	jelolt_marad	אָנֹכִי הִנֵּה	הִנֵּה אָנֹכִי	két tanú	SZ2		javasolt	javasolt	pont	411f7500f5e410e1fad1c4461ea12e75.json	javasolt/javasolt/nincs_vers	1Móz 24:13	1Móz 24:13	Jer 7:11	1Krón 17:1		két tanú: csere	igen
 H0595	3	1	jelolt_marad	אֲנִי הִנֵּה		ellentmondó	nyitott			javasolt	szocikk	411f7500f5e410e1fad1c4461ea12e75.json	nem_dont/mai/nincs_vers	2Móz 31:6	1Móz 6:17	-	-		csak Sefaria: csere	igen
 H0596	3	1	jelolt_marad	י ׳בְּאָזְנֵי מִתְאֹנְנִים	מִתְאֹנְנִים בְּאָזְנֵי י׳	csak Sefaria	SZSH		harmadik	mas_rend	szocikk	72c090d5a9e649302b9e0a2217277d58.json	nincs_vers/nincs_vers/nincs_vers			nincs	nincs		csak Sefaria: csere	igen
 H0599	2	1	jelolt_marad	אָנַף אָנֵף,		csak_jelhely	nyitott			nincs_benne	nincs_benne		nem_dont/nem_dont/nem_dont			-	-		-	
@@ -1173,7 +1173,7 @@ H0652	3	1	jelolt_marad	א ׳יִקָּחֵהוּ	יִקָּחֵהוּ א׳	csak 
 H0652	4	1	jelolt_marad	ך חשׁ		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nincs_vers/nincs_vers		Jób 30:26	-	-		eldöntetlen	
 H0653	2	1	jelolt_marad	׳א		nem_szorend	nyitott								2Móz 10:22	-	-		-	
 H0653	3	1	jelolt_marad	׳י		nem_szorend	nyitott								Ámós 5:20	-	-		-	
-H0653	3	1	jelolt_marad	רְפל ענן, חשׁך		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nem_dont/nincs_vers		Jer 23:18	-	-		eldöntetlen	
+H0653	3	1	jelolt_marad	רְפל ענן, חשׁך		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nem_dont/nincs_vers		Jer 23:12	-	-		eldöntetlen	
 H0656	3	1	jelolt_marad	תַּם כָּלָה,		csak Sefaria	nyitott	írásjel a futamban	javasolt	javasolt	pont	ddfc0c06df6d4d65ca9bb606ba806125.json	nem_dont/nincs_vers/nincs_vers		Ézs 29:20	nincs	-		csak Sefaria: csere	
 H0656	3	1	jelolt_marad	נִכְרַת כָּלָה,		csak Sefaria	nyitott	írásjel a futamban	javasolt	javasolt	pont	ddfc0c06df6d4d65ca9bb606ba806125.json	nem_dont/nincs_vers/nincs_vers		Zsolt 77:9	nincs	-		csak Sefaria: csere	
 H0657	2	1	jelolt_marad	אֶ֫פֶס אָ֑פֶס		csak_jelhely	nyitott			nincs_benne	nincs_benne		nem_dont/nem_dont/nem_dont			-	-		-	
@@ -1424,7 +1424,7 @@ H0796	2	1	jelolt_marad	׳הָא		nem_szorend	nyitott								Józs 13:3	-	-		-
 H0796	2	1	jelolt_marad	אשׁדודיות נָשִׁים	נָשִׁים אשׁדודיות	két tanú	SZ2		javasolt	javasolt	pont	529bd5c40555656c667cd3e611d8bd14.json	javasolt/nincs_vers/nincs_vers	Neh 13:23	Neh 13:23	nincs	Neh 13:23		két tanú: csere	igen
 H0797	2	1	jelolt_marad	א ׳מְדַבֵּר	מְדַבֵּר א׳	csak Sefaria	SZS		javasolt	javasolt	szocikk	efe01e25040ce53299d0212745502780.json	nincs_vers/nincs_vers/nincs_vers			-	-		csak Sefaria: csere	igen
 H0802	2	1	jelolt_marad	אִתָּא אִנְתְּתָא, אִתְּתָא,		csak Sefaria	nyitott	írásjel a futamban	javasolt	javasolt	szocikk	0853691f80c2df6c7d48e0872ab9cf8c.json	nincs_vers/nincs_vers/nincs_vers			-	-		csak Sefaria: csere	
-H0802	2	1	jelolt_marad	׳א		nem_szorend	nyitott								1Móz 2:33	-	-		-	
+H0802	2	1	jelolt_marad	׳א		nem_szorend	nyitott								1Móz 2:23	-	-		-	
 H0802	3	1	jelolt_marad	׳א		nem_szorend	nyitott								Préd 7:28	-	-		-	
 H0802	3	1	jelolt_marad	נָשִׁים דֶּרֶח		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nincs_vers/nincs_vers		1Móz 31:35	-	-		eldöntetlen	
 H0802	3	1	jelolt_marad	מֵינֶקֶת׳א		nem_szorend	nyitott								2Móz 2:7	-	-		-	
@@ -1927,7 +1927,7 @@ H1010	2	1	jelolt_marad	מען בעל		eldöntetlen	nyitott			nincs_szocikk	nincs
 H1010	2	1	jelolt_marad	מען בעל בת		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
 H1011	3	1	jelolt_marad	׳בֵּיתעֿ		csak_jelhely	nyitott			nincs_szocikk	nincs_szocikk		nem_dont/nem_dont/nem_dont			-	-		-	
 H1012	2	1	jelolt_marad	בָּרָה בֵּית		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
-H1012	2	1	jelolt_marad	וְאֶת הַיַּרְדֵּן בּ ׳עַד ׳בּ		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nem_dont/nincs_vers/nincs_vers		Bír 7:24	-	-		-	
+H1012	2	0	jelolt_marad			a mai szövegben nem áll: nincs_meg	nyitott									-	-		-	
 H1012	2	1	jelolt_marad	עֲבָרָה בֵּית		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
 H1015	2	1	jelolt_marad	דבלתן בת		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
 H1015	2	1	jelolt_marad	׳ד		nem_szorend	nyitott									-	-		-	
@@ -2171,7 +2171,7 @@ H1203	2	1	jelolt_marad	עשׁתרה בֵּית	בֵּית עשׁתרה	csak Sefari
 H1204	5	1	jelolt_marad	על נפל פחד	פחד נפל על	csak Sefaria	SZS		javasolt	javasolt	pont	669a7c0000fa5a6a63527e4daaa5e100.json	nem_dont/nem_dont/nincs_vers		Jób 13:21	nincs	nincs		csak Sefaria: csere	igen
 H1204	5	1	jelolt_marad	על כבד	כבד על	csak Sefaria	SZS		javasolt	javasolt	pont	669a7c0000fa5a6a63527e4daaa5e100.json	nem_dont/nem_dont/nincs_vers		Ézs 21:4	1Kir 12:4	2Móz 19:16		csak Sefaria: csere	igen
 H1209	2	1	jelolt_marad	ב ׳בְּנֵי		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
-H1211	2	1	jelolt_marad	׳וְאֶת הַבּ וְאֵת הַשּׁוּמִים וְאֶת הֶחָצִיר הָאֲבַטִּתִים וְאֵת הַקִּשֻּׁאִים אֵת		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nincs_vers/nincs_vers/nem_dont			-	-		-	
+H1211	2	0	jelolt_marad			a mai szövegben nem áll: nincs_meg	nyitott									-	-		-	
 H1213	2	1	jelolt_marad	׳בניבֿ		csak_jelhely	nyitott			mai	pont	14ebab54773d041810ff0d05af81ae48.json	nem_dont/nem_dont/nem_dont		Ezsd 2:52	-	-		-	
 H1215	2	1	jelolt_marad	׳מהבֿ		csak_jelhely	nyitott			nincs_szocikk	nincs_szocikk		nem_dont/nem_dont/nem_dont		1Móz 37:26	-	-		-	
 H1219	3	1	jelolt_marad	נגידים רות		eldöntetlen	nyitott			nincs_benne	nincs_benne		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
@@ -2339,7 +2339,7 @@ H1300	4	1	jelolt_marad	׳ב חרב		csak_jelhely	nyitott			mai	pont	75bfc966bdfc
 H1300	4	1	jelolt_marad	׳ב חנית		csak_jelhely	nyitott			mai	pont	75bfc966bdfc2fe796117b5bb4e8df8c.json	nem_dont/nem_dont/nem_dont		Náh 3:3	-	-		-	
 H1302	2	1	jelolt_marad	׳בניבֿ		csak_jelhely	nyitott			mai	pont	75e292129618b95a25029f3d3b613668.json	nem_dont/nem_dont/nem_dont		Ezsd 2:53	-	-		-	
 H1303	2	1	jelolt_marad	וְאֶתהַֿבּ הַמִּדְבָּר אֶת־קוֺצֵי ׳אֶתבְּֿשַׂרְכֶם וְדַשְׁתִּ֫י		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nincs_vers/nincs_vers/nincs_vers			-	-		-	
-H1303	2	1	jelolt_marad	סֻכּוֺת אַנְשֵׁי אֵת בָּהֶם הַבּ וְאֶת הַמִּדְבָּר וְאֶת קוֺצֵי הָעִיר אֶת־זִקְנֵי ׳וַיִּקַּח וַיֹּדַע		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nincs_vers/nincs_vers/nincs_vers			-	-		-	
+H1303	2	0	jelolt_marad			a mai szövegben nem áll: nincs_meg	nyitott									-	-		-	
 H1303	2	1	jelolt_marad	ᵐ5 וַיֹּדַע		nem_szorend	nyitott									-	-		-	
 H1304	2	1	jelolt_marad	ᵑ9 ᵐ5		nem_szorend	nyitott									-	-		-	
 H1305	11	1	jelolt_marad	לַלְבֵּן לִצְרוֺף,		csak Sefaria	nyitott	írásjel a futamban	javasolt	javasolt	szocikk	d69fe00986b15dd2f0017537e6595b60.json	nincs_vers/nincs_vers/nincs_vers			nincs	-		csak Sefaria: csere	
@@ -2479,7 +2479,7 @@ H1419	9	1	jelolt_marad	יהוה יום	יום יהוה	két tanú	nyitott	a terv
 H1419	11	1	jelolt_marad	(הַ)גָּדוֺל (הָ)אֵל		eldöntetlen	nyitott			nincs_benne	nincs_benne		nincs_vers/nincs_vers/nincs_vers		5Móz 7:21	-	-		eldöntetlen	
 H1419	11	1	jelolt_marad	האלהים מכל גדול	גדול מכל האלהים	két tanú	SZ2		javasolt	javasolt	pont	21667ec1cf4a036c3be4a39997c561eb.json	javasolt/nincs_vers/nincs_vers	2Móz 18:11	2Móz 18:11	nincs	nincs		két tanú: csere	igen
 H1419	11	1	jelolt_marad	מאד ומהלל גדול	גדול ומהלל מאד	két tanú	SZ2		javasolt	javasolt	pont	21667ec1cf4a036c3be4a39997c561eb.json	javasolt/javasolt/nincs_vers	1Krón 16:25	1Krón 16:25	nincs	nincs		két tanú: csere	igen
-H1419	13	1	jelolt_marad	(הַ)כְּנָפַיִם גְּדֹל		eldöntetlen	nyitott			nincs_benne	nincs_benne		nincs_vers/nincs_vers/nincs_vers		Ez 17:8	-	-		eldöntetlen	
+H1419	13	1	jelolt_marad	(הַ)כְּנָפַיִם גְּדֹל		eldöntetlen	nyitott			nincs_benne	nincs_benne		nincs_vers/nincs_vers/nincs_vers		Ez 17:3	-	-		eldöntetlen	
 H1419	14	1	jelolt_marad	ג ׳תבקשׁ	תבקשׁ ג׳	csak Sefaria	SZS		javasolt	javasolt	pont	21667ec1cf4a036c3be4a39997c561eb.json	mindketto/nincs_vers/nincs_vers		Jer 45:5	-	-		csak Sefaria: csere	igen
 H1421	2	1	jelolt_marad	׳ג		nem_szorend	nyitott								Ézs 43:28	-	-		-	
 H1421	2	1	jelolt_marad	׳גִּדֻּפֵ		nem_szorend	nyitott								Sof 2:8	-	-		-	
@@ -3148,7 +3148,7 @@ H1869	5	1	jelolt_marad	׳י		nem_szorend	nyitott									-	-		-
 H1869	6	1	jelolt_marad	׳ד עֲנָבִים		csak_jelhely	nyitott			nincs_benne	nincs_benne		nem_dont/nem_dont/nem_dont		Ámós 9:13	-	-		-	
 H1869	6	1	jelolt_marad	׳י		nem_szorend	nyitott								Ézs 63:3	-	-		-	
 H1869	7	1	jelolt_marad	קַשְׁתּוֺ הַדֹּרֵךְ יד֯רך אֶל־יִדְרֹךְ		csak Sefaria	nyitott	azonos_vazu_szavak	javasolt	javasolt	szocikk	1f673160ad8d4a2ada6fee473e13b269.json	nincs_vers/nincs_vers/nem_dont			nincs	nincs		-	
-H1869	7	1	jelolt_marad	׳י		nem_szorend	nyitott								Zsolt 7:18	-	-		-	
+H1869	7	1	jelolt_marad	׳י		nem_szorend	nyitott								Zsolt 7:13	-	-		-	
 H1869	7	1	jelolt_marad	יְהוּדָה לִי דָרַכְתִּי כִּי ׳י,		csak Sefaria	nyitott	írásjel a futamban	javasolt	javasolt	pont	1f673160ad8d4a2ada6fee473e13b269.json	nem_dont/nincs_vers/nincs_vers		Zak 9:13	nincs	-		csak Sefaria: csere	
 H1869	11	1	jelolt_marad	׳י		nem_szorend	nyitott									-	-		-	
 H1869	11	1	jelolt_marad	בַּמִּשְׁפָּט דַּרְכּוֺ) יְלַמֵּד,		csak Sefaria	nyitott	zárójel a futamban	harmadik	mas_rend	pont	1f673160ad8d4a2ada6fee473e13b269.json	nem_dont/nincs_vers/nincs_vers		Ézs 48:17	-	-		csak Sefaria: csere	
@@ -3397,7 +3397,7 @@ H1959	3	1	jelolt_marad	׳י		nem_szorend	nyitott									-	-		-
 H1961	3	1	jelolt_marad	ם הֱיִיתֶ		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nincs_vers/nincs_vers		2Móz 22:20	-	-		eldöntetlen	
 H1961	5	1	jelolt_marad	מַגֵּפָה בָּעָם הָֽיְתָה גְדוֺלָה	מַגֵּפָה גְדוֺלָה הָֽיְתָה בָּעָם	két tanú	SZ2		harmadik	mas_rend	pont	51712e46eab411749513a2530036bffb.json	mas_rend/nem_dont/nincs_vers	1Sám 4:17	1Sám 4:17	nincs	1Sám 4:17	uj_251	két tanú: csere	igen
 H1961	5	1	jelolt_marad	הָיָה כֵּן	כֵּן הָיָה	csak Sefaria	nyitott	a terv 202-es listájából kiesett 160 egyike: nyitott jelölt marad	javasolt	javasolt	pont	51712e46eab411749513a2530036bffb.json	nem_dont/nem_dont/nincs_vers		1Móz 41:3	2Krón 1:12	1Móz 41:13	kiesett_160	csak Sefaria: csere	igen
-H1961	5	1	jelolt_marad	יִהְיֶה וְלֹא תָקוּם לֹא		ellentmondó	nyitott			javasolt	pont	51712e46eab411749513a2530036bffb.json	mas_rend/nincs_vers/nincs_vers	Ézs 7:7	Ézs 7:7	-	-		ellentmondó	
+H1961	5	1	jelolt_marad	יִהְיֶה וְלֹא תָקוּם לֹא		ellentmondó	nyitott			javasolt	pont	51712e46eab411749513a2530036bffb.json	mas_rend/nem_dont/nincs_vers	Ézs 7:7	Ézs 7:7	-	-		ellentmondó	
 H1961	7	1	jelolt_marad	בֹּקֶר יוֺם,		csak Sefaria	nyitott	írásjel a futamban	javasolt	javasolt	pont	51712e46eab411749513a2530036bffb.json	nem_dont/nem_dont/nincs_vers		1Móz 21:22	1Móz 1:5	-		csak Sefaria: csere	
 H1961	7	1	jelolt_marad	וגו ׳לָכְתּוֺ הֲנָקֵל	הֲנָקֵל לָכְתּוֺ וגו׳	csak Sefaria	SZSH		harmadik	mas_rend	szocikk	51712e46eab411749513a2530036bffb.json	nincs_vers/nincs_vers/nincs_vers			nincs	nincs		csak Sefaria: csere	igen
 H1961	10	1	jelolt_marad	ᵐ5 קוֺל		nem_szorend	nyitott									-	-		-	
@@ -3412,7 +3412,7 @@ H1961	11	1	jelolt_marad	׳י צְבָאוֺת מֵאֵת גָּדוֺל קֶצֶ
 H1961	17	1	jelolt_marad	לָהֶםחָקעֿוֺלָם וְהָיָה		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nincs_vers/nincs_vers		2Móz 30:21	-	-		eldöntetlen	
 H1961	19	1	jelolt_marad	י ׳וְהָיָה עַל־כָּל־הָאָרֶץ עלמֶלֶךְ		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nincs_vers/nincs_vers		Zak 14:9	-	-		-	
 H1961	19	1	jelolt_marad	לְנָשִׁים דֹדֵיהֶן לַבְנֵי ֗֗֗ וְחָגְלָה מַחְלָה וַתִּהְיֶינָה	וַתִּהְיֶינָה מַחְלָה וְחָגְלָה לַבְנֵי דֹדֵיהֶן לְנָשִׁים	két tanú	SZ2		javasolt	javasolt	pont	51712e46eab411749513a2530036bffb.json	javasolt/nincs_vers/nincs_vers	4Móz 36:11	4Móz 36:11	-	-		két tanú: csere	igen
-H1961	21	1	jelolt_marad	וְגו צאֹן־וּבָקָר ׳וַיְהִי־לוֺ	וַיְהִי־לוֺ צאֹן־וּבָקָר וְגו׳	csak Sefaria	SZS		javasolt	javasolt	szocikk	51712e46eab411749513a2530036bffb.json	nem_dont/nem_dont/nincs_vers		1Móz 12:15	nincs	nincs		-	
+H1961	21	1	jelolt_marad	וְגו צאֹן־וּבָקָר ׳וַיְהִי־לוֺ	וַיְהִי־לוֺ צאֹן־וּבָקָר וְגו׳	csak Sefaria	SZS		javasolt	javasolt	pont	51712e46eab411749513a2530036bffb.json	nem_dont/nem_dont/nincs_vers		1Móz 12:16	nincs	nincs		-	
 H1961	21	1	jelolt_marad	לְנָשִׁים לְאִשָּׁה,		csak Sefaria	nyitott	írásjel a futamban	javasolt	javasolt	szocikk	51712e46eab411749513a2530036bffb.json	nincs_vers/nincs_vers/nincs_vers			nincs	-		csak Sefaria: csere	
 H1961	23	1	jelolt_marad	וגו אִישׁ הָיָה לֹא ׳וּבְאֵלֶּה	וּבְאֵלֶּה לֹא הָיָה אִישׁ וגו׳	csak Sefaria	SZS		javasolt	javasolt	pont	51712e46eab411749513a2530036bffb.json	nem_dont/nincs_vers/nincs_vers		4Móz 26:64	nincs	nincs		csak Sefaria: csere	igen
 H1961	23	1	jelolt_marad	אִישׁ וַיְהִי	וַיְהִי אִישׁ	két tanú	SZ2		javasolt	javasolt	pont	51712e46eab411749513a2530036bffb.json	javasolt/javasolt/nincs_vers	Bír 13:2	Bír 13:2	Bír 17:11	1Krón 20:6		két tanú: csere	igen
@@ -5474,7 +5474,7 @@ H2850	7	1	jelolt_marad	קֵדֶשׁ חָדְשִׁי,		eldöntetlen	nyitott			ninc
 H2850	7	1	jelolt_marad	(םׅ הַחִתִּי		csak Sefaria	nyitott	zárójel a futamban	javasolt	javasolt	szocikk	3b985f98106099cc68fd1a805ea58785.json	nincs_vers/nincs_vers/nincs_vers			nincs	-		csak Sefaria: csere	
 H2851	2	1	jelolt_marad	׳ח		nem_szorend	nyitott								Ez 32:23	-	-		-	
 H2851	2	1	jelolt_marad	ᵑ6 ׳ח, גִּבּוֺרִים		csak_jelhely	nyitott			mai	szocikk	3b985f98106099cc68fd1a805ea58785.json	nem_dont/nem_dont/nem_dont			-	-		-	
-H2851	2	1	jelolt_marad	חַיִּים ח ׳נָתַן בארץ	נָתַן ח׳ בארץ חַיִּים	csak Sefaria	SZSH		harmadik	mas_rend	szocikk	3b985f98106099cc68fd1a805ea58785.json	nincs_vers/nincs_vers/nincs_vers		Ez 26:23	nincs	nincs		csak Sefaria: csere	igen
+H2851	2	1	jelolt_marad	חַיִּים ח ׳נָתַן בארץ	נָתַן ח׳ בארץ חַיִּים	csak Sefaria	SZSH		harmadik	mas_rend	szocikk	3b985f98106099cc68fd1a805ea58785.json	nincs_vers/nem_dont/nincs_vers		Ez 26:23	nincs	nincs		csak Sefaria: csere	igen
 H2855	2	1	jelolt_marad	׳דֶּרֶךְ(ֿ)ח		csak_jelhely	nyitott			nincs_szocikk	nincs_szocikk		nem_dont/nem_dont/nem_dont		Ez 47:15	-	-		-	
 H2856	4	1	jelolt_marad	׳י		nem_szorend	nyitott								Neh 10:1	-	-		-	
 H2856	4	2	jelolt_marad	׳י		nem_szorend	nyitott									-	-		-	
@@ -5613,7 +5613,7 @@ H2916	3	1	jelolt_marad	׳ט חוּצוֺת		csak_jelhely	nyitott			mai	pont	fb8b
 H2916	3	1	jelolt_marad	׳ט הַיָּוֵן		csak_jelhely	nyitott			mai	pont	fb8bac80e6e022be466ecfe8a0baaa61.json	nem_dont/nem_dont/nem_dont		Zsolt 40:3	-	-		-	
 H2916	5	1	jelolt_marad	טֹטָפֹת טוֺטָפֹת,		eldöntetlen	nyitott			nincs_benne	nincs_benne		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
 H2918	4	1	jelolt_marad	׳ט כָּ֑סֶף		csak_jelhely	nyitott			mai	pont	dca21c7e3e47098d9ca87d88fdf51be8.json	nem_dont/nem_dont/nem_dont		Én 8:9	-	-		-	
-H2919	2	1	jelolt_marad	׳ט		nem_szorend	nyitott								1Sám 1:21	-	-		-	
+H2919	2	1	jelolt_marad	׳ט		nem_szorend	nyitott								2Sám 1:21	-	-		-	
 H2919	2	1	jelolt_marad	רְבִיבִים שְׂעִירִים,		csak Sefaria	nyitott	írásjel a futamban	javasolt	javasolt	szocikk	5ba7155dc194ed276c6c88aeb19dbf8b.json	nincs_vers/nincs_vers/nincs_vers			nincs	-		csak Sefaria: csere	
 H2919	2	1	jelolt_marad	על ירד	ירד על	két tanú	SZ2		javasolt	javasolt	szocikk	5ba7155dc194ed276c6c88aeb19dbf8b.json	nincs_vers/nincs_vers/javasolt	Zsolt 133:3		nincs	1Kir 1:53	uj_251	két tanú: csere	igen
 H2919	2	1	jelolt_marad	׳י		nem_szorend	nyitott								Hós 14:6	-	-		-	
@@ -5846,7 +5846,7 @@ H3045	3	1	jelolt_marad	ᵑ7 ᵐ5		nem_szorend	nyitott								Ez 28:22	-	-		-
 H3045	5	1	jelolt_marad	אני כי וידע יהוה	וידע כי אני יהוה	csak Sefaria	SZSH		harmadik	mas_rend	pont	0ca5f9026f8c1fed99b79c9d2dc5d7d7.json	nem_dont/nem_dont/nincs_vers		2Móz 10:2	nincs	nincs		csak Sefaria: csere	igen
 H3045	6	1	jelolt_marad	נַפְשִׁי בְּצָרוֺת יָדַעְתָּ בְּ,		csak Sefaria	nyitott	írásjel a futamban	javasolt	javasolt	pont	0ca5f9026f8c1fed99b79c9d2dc5d7d7.json	nem_dont/nincs_vers/nincs_vers		Zsolt 31:8	nincs	-		csak Sefaria: csere	
 H3045	9	1	jelolt_marad	לִשְׂמאֹלוֺ בֵין־יְמִינוֺ יָדְעוּ לֹא	לֹא יָדְעוּ בֵין־יְמִינוֺ לִשְׂמאֹלוֺ	csak Sefaria	SZS		javasolt	javasolt	pont	0ca5f9026f8c1fed99b79c9d2dc5d7d7.json	nem_dont/nincs_vers/nincs_vers		Jón 4:11	nincs	nincs		-	
-H3045	10	1	jelolt_marad	׳י		nem_szorend	nyitott								Hós 13:14	-	-		-	
+H3045	10	1	jelolt_marad	׳י		nem_szorend	nyitott								Hós 13:4	-	-		-	
 H3045	10	2	jelolt_marad	׳י		nem_szorend	nyitott								Ez 25:14	-	-		-	
 H3045	12	1	jelolt_marad	וראו דעו וראה, דע		csak Sefaria	nyitott	írásjel a futamban	javasolt	javasolt	pont	0ca5f9026f8c1fed99b79c9d2dc5d7d7.json	nem_dont/nem_dont/nincs_vers		2Sám 24:13	-	-		csak Sefaria: csere	
 H3045	13	1	jelolt_marad	ידע לֹא	לֹא ידע	két tanú	nyitott	a terv 202-es listájából kiesett 160 egyike: nyitott jelölt marad	javasolt	javasolt	pont	0ca5f9026f8c1fed99b79c9d2dc5d7d7.json	nem_dont/javasolt/nincs_vers	Zsolt 35:8	Ézs 47:11	Jer 13:12	1Kir 1:4	kiesett_160	két tanú: csere	igen
@@ -6189,7 +6189,7 @@ H3220	5	1	jelolt_marad	מֶלַח יָם	יָם מֶלַח	két tanú	SZ87		java
 H3220	5	1	jelolt_marad	הָעֲרָבָה יָם	יָם הָעֲרָבָה	csak Sefaria	SZS		javasolt	javasolt	pont	1dd7a2c3658f5e4af924b4d911366504.json	mindketto/mindketto/nincs_vers		5Móz 3:17	5Móz 3:17	2Kir 14:25		csak Sefaria: csere	igen
 H3220	5	1	jelolt_marad	׳הַי הַקַּדְמֹנִי		csak_jelhely	nyitott			mai	pont	1dd7a2c3658f5e4af924b4d911366504.json	nem_dont/nem_dont/nem_dont		Ez 47:18	-	-		-	
 H3220	7	1	jelolt_marad	יָם בַּבָּקָר	בַּבָּקָר יָם	csak Sefaria	SZS		javasolt	javasolt	szocikk	1dd7a2c3658f5e4af924b4d911366504.json	nincs_vers/nincs_vers/nincs_vers			nincs	Bír 19:8		csak Sefaria: csere	igen
-H3220	15	1	jelolt_marad	יָם רוּהַ		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nincs_vers/nincs_vers		Ez 10:19	-	-		eldöntetlen	
+H3220	15	1	jelolt_marad	יָם רוּהַ		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nincs_vers/nincs_vers		2Móz 10:19	-	-		eldöntetlen	
 H3220	15	1	jelolt_marad	לְ מִיָּם	מִיָּם לְ	csak Sefaria	SZS		javasolt	javasolt	pont	1dd7a2c3658f5e4af924b4d911366504.json	nem_dont/nem_dont/nincs_vers		Józs 8:9	nincs	nincs		csak Sefaria: csere	igen
 H3220	15	1	jelolt_marad	הַיָּם דֶּרֶךְ	דֶּרֶךְ הַיָּם	két tanú	SZ2		javasolt	javasolt	pont	1dd7a2c3658f5e4af924b4d911366504.json	javasolt/nincs_vers/nincs_vers	Ez 41:12	Ez 41:12	Józs 23:14	Ez 41:12	uj_251	két tanú: csere	igen
 H3220	15	1	jelolt_marad	יָם גְּבוּל	גְּבוּל יָם	két tanú	nyitott	a terv 202-es listájából kiesett 160 egyike: nyitott jelölt marad	javasolt	javasolt	pont	1dd7a2c3658f5e4af924b4d911366504.json	mindketto/javasolt/nincs_vers	Józs 15:2	4Móz 34:6	Józs 17:10	2Móz 23:31	kiesett_160	két tanú: csere	igen
@@ -6473,7 +6473,7 @@ H3374	5	1	jelolt_marad	׳י אֲדֹנָי		csak_jelhely	nyitott			mai	pont	1889
 H3374	6	1	jelolt_marad	׳י		nem_szorend	nyitott									-	-		-	
 H3376	3	1	jelolt_marad	יְרֻבֶּ֫שֶׁת יָרָבְעָם, יְרֻבַּ֫עַל, יָרֵב,		eldöntetlen	nyitott			nincs_benne	nincs_benne		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
 H3376	4	1	jelolt_marad	׳י		nem_szorend	nyitott									-	-		-	
-H3377	2	1	jelolt_marad	י ׳מֶלֶךְ	מֶלֶךְ י׳	csak Sefaria	SZS		javasolt	javasolt	szocikk	963b0dc15d8a99c6d7296e17c71551df.json	nincs_vers/nem_dont/nincs_vers		Hós 5:18	-	-		csak Sefaria: csere	igen
+H3377	2	1	jelolt_marad	י ׳מֶלֶךְ	מֶלֶךְ י׳	csak Sefaria	SZS		javasolt	javasolt	pont	963b0dc15d8a99c6d7296e17c71551df.json	nem_dont/nem_dont/nincs_vers		Hós 5:13	-	-		csak Sefaria: csere	igen
 H3377	2	1	jelolt_marad	רב מלך	מלך רב	csak Sefaria	SZS		javasolt	javasolt	szocikk	963b0dc15d8a99c6d7296e17c71551df.json	nincs_vers/nincs_vers/nincs_vers			nincs	Dán 2:10		csak Sefaria: csere	igen
 H3377	2	1	jelolt_marad	ערבי מלך	מלך ערבי	csak Sefaria	SZS		javasolt	javasolt	szocikk	963b0dc15d8a99c6d7296e17c71551df.json	nincs_vers/nincs_vers/nincs_vers			nincs	nincs		csak Sefaria: csere	igen
 H3378	2	1	jelolt_marad	יְרִיאֵל יְרוּאֵל,		eldöntetlen	nyitott			nincs_benne	nincs_benne		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
@@ -6822,7 +6822,7 @@ H3556	2	1	jelolt_marad	כּוֺכַבְתָּא כּוֺכְבָא,		csak Sefari
 H3556	2	1	jelolt_marad	׳כ		nem_szorend	nyitott								4Móz 24:17	-	-		-	
 H3556	2	1	jelolt_marad	׳כ אֱלֹהֵיכֶם		csak_jelhely	nyitott			mai	pont	469a1377faf4f423d0d7ea515924608d.json	nem_dont/nem_dont/nem_dont		Ámós 5:26	-	-		-	
 H3556	2	3	jelolt_marad	׳כ		nem_szorend	nyitott									-	-		-	
-H3556	2	1	jelolt_marad	׳כ מִיַּעֲקֹב		csak_jelhely	nyitott			mai	szocikk	469a1377faf4f423d0d7ea515924608d.json	nem_dont/nem_dont/nem_dont		4Móz 24:12	-	-		-	
+H3556	2	1	jelolt_marad	׳כ מִיַּעֲקֹב		csak_jelhely	nyitott			mai	pont	469a1377faf4f423d0d7ea515924608d.json	nem_dont/nem_dont/nem_dont		4Móz 24:17	-	-		-	
 H3556	2	1	jelolt_marad	בישׂראל שֵׁבֶט	שֵׁבֶט בישׂראל	csak Sefaria	SZS		javasolt	javasolt	szocikk	469a1377faf4f423d0d7ea515924608d.json	nincs_vers/nincs_vers/nincs_vers			nincs	nincs		csak Sefaria: csere	igen
 H3556	2	1	jelolt_marad	נִשְׁכּוֺ כּוֺכְבֵי	כּוֺכְבֵי נִשְׁכּוֺ	csak Sefaria	SZS		javasolt	javasolt	pont	469a1377faf4f423d0d7ea515924608d.json	nem_dont/nem_dont/nincs_vers		Jób 3:9	nincs	nincs		csak Sefaria: csere	igen
 H3556	2	1	jelolt_marad	הַשָּׁמַיִם צְבָא צָבָא,		két tanú	nyitott	írásjel a futamban	javasolt	javasolt	pont	469a1377faf4f423d0d7ea515924608d.json	javasolt/nem_dont/nincs_vers	Dán 8:10	Dán 8:10	nincs	-		két tanú: csere	
@@ -7047,7 +7047,7 @@ H3627	5	1	jelolt_marad	(כֵּלָיוׅ כֵלִים נשֵֹׁא		csak Sefaria
 H3627	5	3	jelolt_marad	׳כ		nem_szorend	nyitott								Ez 40:42	-	-		-	
 H3627	6	1	jelolt_marad	׳כ נְבָלִים		csak_jelhely	nyitott			mai	pont	3f652db1ca027cbc0be2be4cd418bf78.json	nem_dont/nem_dont/nem_dont		1Krón 16:5	-	-		-	
 H3627	7	1	jelolt_marad	׳כ בַרְזֶל		csak_jelhely	nyitott			mai	pont	3f652db1ca027cbc0be2be4cd418bf78.json	nem_dont/nem_dont/nem_dont		1Kir 6:7	-	-		-	
-H3627	9	1	jelolt_marad	רִכְכּוֺ כְּלֵי		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nincs_vers/nincs_vers		1Sám 8:22	-	-		eldöntetlen	
+H3627	9	1	jelolt_marad	רִכְכּוֺ כְּלֵי		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nincs_vers/nincs_vers		1Sám 8:12	-	-		eldöntetlen	
 H3627	10	1	jelolt_marad	׳כ הַמִּזְבֵּחַ		csak_jelhely	nyitott			mai	pont	3f652db1ca027cbc0be2be4cd418bf78.json	nem_dont/nem_dont/nem_dont		2Móz 38:3	-	-		-	
 H3627	10	1	jelolt_marad	׳כ יהוה		csak_jelhely	nyitott			mai	pont	3f652db1ca027cbc0be2be4cd418bf78.json	nem_dont/nem_dont/nem_dont		Ézs 52:11	-	-		-	
 H3627	10	1	jelolt_marad	׳כ י ׳בֵית	כ׳ בֵית י׳	két tanú	SZ2		javasolt	javasolt	pont	3f652db1ca027cbc0be2be4cd418bf78.json	javasolt/javasolt/nincs_vers	Jer 27:16	Jer 27:16	-	-		két tanú: csere	igen
@@ -7095,7 +7095,7 @@ H3639	4	1	jelolt_marad	׳כ עוֺלָם		csak_jelhely	nyitott			mai	pont	7fc1de
 H3639	4	1	jelolt_marad	כ ׳נשׂא	נשׂא כ׳	csak Sefaria	SZS		javasolt	javasolt	pont	7fc1de380de7c2242ef8879aac828736.json	nem_dont/nincs_vers/nincs_vers		Ez 16:52	-	-		csak Sefaria: csere	igen
 H3639	4	1	jelolt_marad	׳י		nem_szorend	nyitott									-	-		-	
 H3639	4	2	jelolt_marad	׳כ		nem_szorend	nyitott									-	-		-	
-H3639	4	1	jelolt_marad	הַגּוֺיִם כְּלִמַּת נאשׂ		eldöntetlen	nyitott			nincs_benne	nincs_benne		nincs_vers/nem_dont/nincs_vers		Ez 34:39	-	-		eldöntetlen	
+H3639	4	1	jelolt_marad	הַגּוֺיִם כְּלִמַּת נאשׂ		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nem_dont/nincs_vers		Ez 34:29	-	-		eldöntetlen	
 H3639	4	1	jelolt_marad	׳וְנ עָשׂוּ אֲשֶׁר יְתוֺעֲבוֺתָם כְּלִמָּתָם		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nincs_vers/nincs_vers		Ez 44:13	-	-		eldöntetlen	
 H3640	2	1	jelolt_marad	עוֺלָם וּכְלִמּוּת		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		mindketto/nincs_vers/nincs_vers		Jer 23:40	-	-		eldöntetlen	
 H3640	2	1	jelolt_marad	עוֺלָם הֶרְפַּת).		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
@@ -7267,7 +7267,7 @@ H3701	3	1	jelolt_marad	כ ׳מִגִים		eldöntetlen	nyitott			nincs_benne	nin
 H3701	3	1	jelolt_marad	׳כ ׳ס ᵐ5		csak_jelhely	nyitott			mai	szocikk	d740b1ece383b679c24c3404b1b05c0b.json	nem_dont/nem_dont/nem_dont			-	-		-	
 H3701	3	1	jelolt_marad	׳כ נִמְאָס		csak_jelhely	nyitott			mai	pont	d740b1ece383b679c24c3404b1b05c0b.json	nem_dont/nem_dont/nem_dont		Jer 6:30	-	-		-	
 H3701	5	1	jelolt_marad	כ ׳בֵיתוֺ וזהב מְלֹא	מְלֹא בֵיתוֺ כ׳ וזהב	két tanú	SZ2		harmadik	mas_rend	pont	d740b1ece383b679c24c3404b1b05c0b.json	mas_rend/mas_rend/nincs_vers	4Móz 22:18	4Móz 22:18	nincs	4Móz 22:18		két tanú: csere	igen
-H3701	5	1	jelolt_marad	׳כ נִבְחָר		csak_jelhely	nyitott			mai	szocikk	d740b1ece383b679c24c3404b1b05c0b.json	nem_dont/nem_dont/nem_dont		Péld 18:19	-	-		-	
+H3701	5	1	jelolt_marad	׳כ נִבְחָר		csak_jelhely	nyitott			mai	pont	d740b1ece383b679c24c3404b1b05c0b.json	nem_dont/nem_dont/nem_dont		Péld 8:19	-	-		-	
 H3701	7	1	jelolt_marad	׳סְחַרכֿ		csak_jelhely	nyitott			mai	pont	d740b1ece383b679c24c3404b1b05c0b.json	nem_dont/nem_dont/nem_dont		Sof 1:12	-	-		-	
 H3701	9	1	jelolt_marad	׳כְּלֵיכֿ		csak_jelhely	nyitott			mai	pont	d740b1ece383b679c24c3404b1b05c0b.json	nem_dont/nem_dont/nem_dont		1Móz 24:53	-	-		-	
 H3701	11	1	jelolt_marad	י שֶׁקֶל מֵאֹת ׳אַרְבַּע		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nem_dont/nincs_vers		1Móz 23:15	-	-		eldöntetlen	
@@ -7465,7 +7465,7 @@ H3775	2	1	jelolt_marad	׳כ		nem_szorend	nyitott								3Móz 3:7	-	-		-
 H3779	2	1	jelolt_marad	׳כ		nem_szorend	nyitott								Dán 2:10	-	-		-	
 H3779	4	1	jelolt_marad	׳כ		nem_szorend	nyitott								Dán 2:5	-	-		-	
 H3780	4	1	jelolt_marad	כֻּשִׁית כֻּשִׁיִּים		eldöntetlen	nyitott			nincs_benne	nincs_benne		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
-H3781	2	1	jelolt_marad	׳בְּכ יַהֲלֹמוּן וְכַילַפּוֺת	בְּכ׳ וְכַילַפּוֺת יַהֲלֹמוּן	csak vers	SZV		javasolt	nincs_szocikk	nincs_szocikk		javasolt/nincs_vers/nincs_vers	Zsolt 74:6	Zsolt 74:6	nincs	Zsolt 74:6		eldöntetlen	
+H3781	2	1	jelolt_marad	׳בְּכ יַהֲלֹמוּן וְכַילַמּוֺת	בְּכ׳ וְכַילַמּוֺת יַהֲלֹמוּן	csak vers	SZV		javasolt	nincs_szocikk	nincs_szocikk		javasolt/nincs_vers/nincs_vers	Zsolt 74:6	Zsolt 74:6	nincs	Zsolt 74:6		eldöntetlen	
 H3782	3	1	jelolt_marad	׳כ		nem_szorend	nyitott								Neh 4:4	-	-		-	
 H3782	4	1	jelolt_marad	כ בָּעֵץ ׳וּנְעָרִיס		eldöntetlen	nyitott			nincs_benne	nincs_benne		nincs_vers/nem_dont/nincs_vers		JSir 5:13	-	-		eldöntetlen	
 H3782	4	1	jelolt_marad	וְנָפָ֑לוּ כָּֽשְׁלוּ (עָיֵף,		csak Sefaria	nyitott	zárójel a futamban	javasolt	javasolt	pont	9132cf3c7896157e0cb08466a280c78b.json	nem_dont/nincs_vers/nincs_vers		Jer 46:6	-	-		csak Sefaria: csere	
@@ -8271,7 +8271,7 @@ H4135	5	1	jelolt_marad	׳י		nem_szorend	nyitott									-	-		-
 H4136	3	1	jelolt_marad	מוֺל מוּל,		csak_jelhely	nyitott			nincs_benne	nincs_benne		nem_dont/nem_dont/nem_dont		5Móz 1:1	-	-		-	
 H4136	8	1	jelolt_marad	יָפוֺ מוּל	מוּל יָפוֺ	csak Sefaria	SZS		javasolt	javasolt	pont	6b5b8b5b010fe3372c9cf5e7a4d80649.json	nem_dont/nem_dont/nincs_vers		1Sám 14:5	nincs	Józs 19:46	kozos_42	csak Sefaria: csere	igen
 H4136	9	1	jelolt_marad	וַיִּסֹב אַחֵר אֶל־מוּל מֵאֶצְלוֺ	וַיִּסֹב מֵאֶצְלוֺ אֶל־מוּל אַחֵר	csak Sefaria	SZSH		harmadik	mas_rend	szocikk	6b5b8b5b010fe3372c9cf5e7a4d80649.json	nincs_vers/nincs_vers/nincs_vers			nincs	1Sám 17:30	uj_251	-	
-H4136	9	1	jelolt_marad	ההר אל־מול וְאַל־יִרְעוּ	וְאַל־יִרְעוּ אל־מול ההר	csak Sefaria	SZS		javasolt	javasolt	pont	6b5b8b5b010fe3372c9cf5e7a4d80649.json	nem_dont/nem_dont/nincs_vers		Józs 8:33	nincs	nincs		-	
+H4136	9	0	jelolt_marad			a mai szövegben nem áll: nincs_meg	nyitott									-	-		-	
 H4136	9	0	jelolt_marad			a mai szövegben nem áll: nincs_meg	nyitott									-	-		eldöntetlen	
 H4136	11	1	jelolt_marad	מִמֻּלִי יושׁב והוא	והוא יושׁב מִמֻּלִי	csak Sefaria	SZS		javasolt	javasolt	pont	6b5b8b5b010fe3372c9cf5e7a4d80649.json	nem_dont/nem_dont/nincs_vers		2Sám 5:23	nincs	4Móz 22:5		csak Sefaria: csere	igen
 H4136	11	1	jelolt_marad	להם ובאת בכאים ממול	ובאת להם ממול בכאים	csak Sefaria	SZSH		harmadik	mas_rend	pont	6b5b8b5b010fe3372c9cf5e7a4d80649.json	nem_dont/nem_dont/nincs_vers		1Kir 7:39	nincs	1Krón 14:14	uj_251	csak Sefaria: csere	igen
@@ -8377,7 +8377,7 @@ H4185	2	1	jelolt_marad	ו׳׳ע		nem_szorend	nyitott									-	-		-
 H4185	5	1	jelolt_marad	מֵשִׁיב אֵין	אֵין מֵשִׁיב	csak Sefaria	SZS		javasolt	javasolt	szocikk	9c25a71e49581e64fcf0c761ce9476ef.json	nincs_vers/nincs_vers/nincs_vers			nincs	1Móz 20:7		csak Sefaria: csere	igen
 H4186	2	1	jelolt_marad	׳מ		nem_szorend	nyitott								Zsolt 107:4	-	-		-	
 H4186	2	1	jelolt_marad	׳מְשׁוּב		nem_szorend	nyitott									-	-		-	
-H4186	5	1	jelolt_marad	׳מ הָאָרֶץ		csak_jelhely	nyitott			mai	szocikk	39dd0562993f3f4a074c73f9204813bc.json	nem_dont/nem_dont/nem_dont		2Móz 34:13	-	-		-	
+H4186	5	1	jelolt_marad	׳מ הָאָרֶץ		csak_jelhely	nyitott			mai	pont	39dd0562993f3f4a074c73f9204813bc.json	nem_dont/nem_dont/nem_dont		Ez 34:13	-	-		-	
 H4186	5	1	jelolt_marad	׳מ ׳י		csak_jelhely	nyitott			mai	pont	39dd0562993f3f4a074c73f9204813bc.json	nem_dont/nem_dont/nem_dont		Zsolt 132:13	-	-		-	
 H4186	6	1	jelolt_marad	מוֺשַׁב בֵּית עַיר	בֵּית מוֺשַׁב עַיר	két tanú	SZ2		harmadik	mas_rend	pont	39dd0562993f3f4a074c73f9204813bc.json	mas_rend/nincs_vers/nincs_vers	3Móz 25:29	3Móz 25:29	nincs	3Móz 25:29		két tanú: csere	igen
 H4186	10	1	jelolt_marad	וגו מוֺשַׁב ׳כֹּל	כֹּל מוֺשַׁב וגו׳	csak Sefaria	SZS		javasolt	javasolt	pont	39dd0562993f3f4a074c73f9204813bc.json	nem_dont/nem_dont/nincs_vers		2Sám 9:12	nincs	nincs		csak Sefaria: csere	igen
@@ -8386,7 +8386,7 @@ H4188	2	1	jelolt_marad	הַמ ׳מִשְׁפַּחַת	מִשְׁפַּחַת הַ
 H4191	2	1	jelolt_marad	מִית מוּת,		csak Sefaria	nyitott	írásjel a futamban	javasolt	javasolt	szocikk	00a70906b4d9f686d35afc86301adcf9.json	nincs_vers/nincs_vers/nincs_vers			2Móz 21:12	-		csak Sefaria: csere	
 H4191	5	1	jelolt_marad	וימת תַּחְתָּיו וימלך	וימת וימלך תַּחְתָּיו	két tanú	SZ2		harmadik	mas_rend	pont	00a70906b4d9f686d35afc86301adcf9.json	javasolt/javasolt/nincs_vers	1Móz 36:33	1Móz 36:33	nincs	2Kir 15:10		csak Sefaria: csere	igen
 H4191	5	0	jelolt_marad			a mai szövegben nem áll: nincs_meg	nyitott									-	-		eldöntetlen	
-H4191	5	1	jelolt_marad	עִמָּכֶם חָכְמָה תָּמוּת	עִמָּכֶם תָּמוּת חָכְמָה	csak Sefaria	SZSH		harmadik	mas_rend	szocikk	00a70906b4d9f686d35afc86301adcf9.json	nem_dont/nincs_vers/nincs_vers		Jób 12:22	nincs	Jób 12:2	uj_251	csak Sefaria: csere	igen
+H4191	5	1	jelolt_marad	עִמָּכֶם חָכְמָה תָּמוּת	עִמָּכֶם תָּמוּת חָכְמָה	két tanú	SZ2		harmadik	mas_rend	pont	00a70906b4d9f686d35afc86301adcf9.json	mas_rend/nincs_vers/nincs_vers	Jób 12:2	Jób 12:2	nincs	Jób 12:2	uj_251	csak Sefaria: csere	igen
 H4191	6	1	jelolt_marad	מֵת כֶּלֶב	כֶּלֶב מֵת	két tanú	SZ2		javasolt	javasolt	pont	00a70906b4d9f686d35afc86301adcf9.json	javasolt/javasolt/nincs_vers	1Sám 24:15	1Sám 24:15	nincs	1Sám 24:15	kozos_42	két tanú: csere	igen
 H4191	10	1	jelolt_marad	יָּמּוּת מוֺת	מוֺת יָּמּוּת	két tanú	SZ2		javasolt	javasolt	pont	00a70906b4d9f686d35afc86301adcf9.json	javasolt/javasolt/nincs_vers	1Sám 14:39	1Sám 14:39	4Móz 6:9	1Móz 26:11	uj_251	két tanú: csere	igen
 H4191	10	1	jelolt_marad	׳מ		nem_szorend	nyitott									-	-		-	
@@ -9891,7 +9891,7 @@ H4813	6	1	jelolt_marad	מֶרְכָּבָה מֶרְכָּב,		eldöntetlen	nyit
 H4814	2	1	jelolt_marad	׳וּבִמ תֵּאָנַח		csak_jelhely	nyitott			nincs_benne	nincs_benne		nem_dont/nem_dont/nem_dont		Ez 21:11	-	-		-	
 H4816	2	1	jelolt_marad	׳מ		nem_szorend	nyitott									-	-		-	
 H4817	4	1	jelolt_marad	׳מ		nem_szorend	nyitott								3Móz 15:9	-	-		-	
-H4818	2	1	jelolt_marad	׳מ		nem_szorend	nyitott								Bír 4:13	-	-		-	
+H4818	2	1	jelolt_marad	׳מ		nem_szorend	nyitott								Bír 4:15	-	-		-	
 H4818	2	1	jelolt_marad	׳י		nem_szorend	nyitott								Ézs 66:15	-	-		-	
 H4818	2	2	jelolt_marad	׳מ		nem_szorend	nyitott								1Móz 41:43	-	-		-	
 H4818	2	0	jelolt_marad			a mai szövegben nem áll: nincs_meg	nyitott									-	-		eldöntetlen	
@@ -10363,7 +10363,7 @@ H5019	2	1	jelolt_marad	׳נ		nem_szorend	nyitott								Jer 21:2	-	-		-
 H5019	2	1	jelolt_marad	׳נבוכדנ		nem_szorend	nyitott								Jer 35:11	-	-		-	
 H5019	2	1	jelolt_marad	מ ׳נבוכדראצור ׳ב	נבוכדראצור מ׳ ב׳	csak Sefaria	SZS		javasolt	javasolt	szocikk	eb0e7276dbdda5c2900830d43c86e767.json	nincs_vers/nincs_vers/nincs_vers			-	-		csak Sefaria: csere	igen
 H5019	2	1	jelolt_marad	מ ׳נְבוּכַדְנֶאצַּר ׳ב	נְבוּכַדְנֶאצַּר מ׳ ב׳	csak Sefaria	SZS		javasolt	javasolt	szocikk	eb0e7276dbdda5c2900830d43c86e767.json	nem_dont/nem_dont/nincs_vers		2Krón 36:6	-	-		csak Sefaria: csere	igen
-H5019	2	1	jelolt_marad	מ ׳נבוכדבצור ׳ב		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nincs_vers/nincs_vers		Jer 49:8	-	-		eldöntetlen	
+H5019	2	1	jelolt_marad	מ ׳נבוכדבצור ׳ב		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nincs_vers/nincs_vers		Jer 49:28	-	-		eldöntetlen	
 H5019	2	1	jelolt_marad	נ ׳הַמֶּלֶךְ	הַמֶּלֶךְ נ׳	csak Sefaria	SZS		javasolt	javasolt	pont	eb0e7276dbdda5c2900830d43c86e767.json	nem_dont/nincs_vers/nem_dont		Jer 29:1	-	-		csak Sefaria: csere	igen
 H5019	2	1	jelolt_marad	׳מ ׳ב נְבֻכַדְנֶאצַּר	נְבֻכַדְנֶאצַּר מ׳ ב׳	csak Sefaria	SZSH		harmadik	mas_rend	pont	eb0e7276dbdda5c2900830d43c86e767.json	nem_dont/nem_dont/nincs_vers		2Kir 24:1	-	-		-	
 H5019	2	2	jelolt_marad	׳מ ׳ב		csak_jelhely	nyitott			mai	szocikk	eb0e7276dbdda5c2900830d43c86e767.json	nem_dont/nem_dont/nem_dont			-	-		-	
@@ -12236,13 +12236,12 @@ H5769	11	1	jelolt_marad	לע ׳ישׁב	ישׁב לע׳	csak Sefaria	SZ87		javasol
 H5769	11	1	jelolt_marad	׳ע איבת	איבת ע׳	két tanú	SZ2		harmadik	mas_rend	pont	6a53a26bab4df52b1c99c7cfe6e224bf.json	javasolt/javasolt/nincs_vers	Ez 25:15	Ez 25:15	-	-		-	
 H5769	11	0	jelolt_marad			a mai szövegben nem áll: nincs_meg	nyitott									-	-		két tanú: csere	
 H5769	12	1	jelolt_marad	׳י		nem_szorend	nyitott								Zsolt 89:53	-	-		-	
-H5769	12	1	jelolt_marad	׳לע חַסְדּוֺ		csak_jelhely	nyitott			mai	szocikk	6a53a26bab4df52b1c99c7cfe6e224bf.json	nem_dont/nem_dont/nem_dont		1Krón 26:34	-	-		-	
+H5769	12	1	jelolt_marad	׳לע חַסְדּוֺ		csak_jelhely	nyitott			mai	pont	6a53a26bab4df52b1c99c7cfe6e224bf.json	nem_dont/nem_dont/nem_dont		1Krón 16:34	-	-		-	
 H5769	12	1	jelolt_marad	לע יהיה האלהים יעשׂה אשׁר ׳כל	כל אשׁר יעשׂה האלהים יהיה לע׳	két tanú	SZ2		javasolt	javasolt	pont	6a53a26bab4df52b1c99c7cfe6e224bf.json	javasolt/nincs_vers/nincs_vers	Préd 3:14	Préd 3:14	nincs	nincs		két tanú: csere	igen
 H5769	13	1	jelolt_marad	ע ׳בְּרִית	בְּרִית ע׳	két tanú	SZ2		javasolt	javasolt	pont	6a53a26bab4df52b1c99c7cfe6e224bf.json	javasolt/mindketto/nincs_vers	1Móz 9:16	1Móz 9:16	-	-		két tanú: csere	igen
 H5769	13	1	jelolt_marad	׳לע		nem_szorend	nyitott								Bír 2:1	-	-		-	
 H5769	13	1	jelolt_marad	ע ׳אוֺת	אוֺת ע׳	két tanú	SZ2		javasolt	javasolt	pont	6a53a26bab4df52b1c99c7cfe6e224bf.json	javasolt/nincs_vers/nincs_vers	2Móz 31:17	2Móz 31:17	-	-		két tanú: csere	igen
 H5769	13	0	jelolt_marad			a mai szövegben nem áll: nincs_meg	nyitott									-	-		csak Sefaria: csere	igen
-H5769	14	0	jelolt_marad			a mai szövegben nem áll: nincs_meg	nyitott									-	-		két tanú: csere	igen
 H5769	14	1	jelolt_marad	׳לע		nem_szorend	nyitott								2Kir 21:7	-	-		-	
 H5769	14	2	jelolt_marad	׳לע		nem_szorend	nyitott									-	-		-	
 H5769	14	3	jelolt_marad	׳לע		nem_szorend	nyitott									-	-		-	
@@ -12263,7 +12262,7 @@ H5769	18	1	jelolt_marad	הלע ׳הנביאים יִחְיוּ	הנביאים ה
 H5769	22	1	jelolt_marad	(ה)עולם (ו)עד מ(ה)עולם (מן)		eldöntetlen	nyitott			nincs_benne	nincs_benne		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
 H5769	22	1	jelolt_marad	׳י		nem_szorend	nyitott								Zsolt 90:2	-	-		-	
 H5769	24	1	jelolt_marad	לַבֵן עַל־מוּת עַל־מוּת,		eldöntetlen	nyitott			nincs_benne	nincs_benne		nincs_vers/nincs_vers/nincs_vers			-	-		-	
-H5771	2	1	jelolt_marad	׳ע		nem_szorend	nyitott								2Móz 21:43	-	-		-	
+H5771	2	1	jelolt_marad	׳ע		nem_szorend	nyitott								2Móz 28:43	-	-		-	
 H5771	4	1	jelolt_marad	׳ע נְעוּרַי		csak_jelhely	nyitott			mai	pont	5d10c8e417dc062cd034984a4e5a467a.json	nem_dont/nem_dont/nem_dont		Jób 13:26	-	-		-	
 H5771	4	1	jelolt_marad	׳ע חֶרֶב		csak_jelhely	nyitott			mai	pont	5d10c8e417dc062cd034984a4e5a467a.json	nem_dont/nem_dont/nem_dont		Jób 19:29	-	-		-	
 H5771	4	1	jelolt_marad	׳ע פְּלִילִי(םׅ		csak_jelhely	nyitott			nincs_benne	nincs_benne		nem_dont/nem_dont/nem_dont		Jób 31:11	-	-		-	
@@ -14290,7 +14289,7 @@ H6607	2	1	jelolt_marad	׳פ הַדְּבִיר		csak_jelhely	nyitott			mai	pont	
 H6607	2	1	jelolt_marad	׳פ הַצֵּלָע		csak_jelhely	nyitott			mai	pont	768ee4b75a57fd514bf0032cd6f4688e.json	nem_dont/nem_dont/nem_dont		1Kir 6:8	-	-		-	
 H6607	2	1	jelolt_marad	׳פ הַשַׁעַר		csak_jelhely	nyitott			mai	pont	768ee4b75a57fd514bf0032cd6f4688e.json	nem_dont/nem_dont/nem_dont		Ez 40:11	-	-		-	
 H6607	2	1	jelolt_marad	׳פ הַשַּׁעַר		csak_jelhely	nyitott			mai	pont	768ee4b75a57fd514bf0032cd6f4688e.json	nem_dont/nem_dont/nem_dont		Bír 9:40	-	-		-	
-H6607	2	1	jelolt_marad	׳פ הָעִיר		csak_jelhely	nyitott			mai	szocikk	768ee4b75a57fd514bf0032cd6f4688e.json	nem_dont/nem_dont/nem_dont		1Kir 17:20	-	-		-	
+H6607	2	1	jelolt_marad	׳פ הָעִיר		csak_jelhely	nyitott			mai	pont	768ee4b75a57fd514bf0032cd6f4688e.json	nem_dont/nem_dont/nem_dont		1Kir 17:10	-	-		-	
 H6607	2	1	jelolt_marad	׳פ נְדִיבִים		csak_jelhely	nyitott			mai	pont	768ee4b75a57fd514bf0032cd6f4688e.json	nem_dont/nem_dont/nem_dont		Ézs 13:2	-	-		-	
 H6607	2	1	jelolt_marad	׳פ ׳שׁ ׳י		csak_jelhely	nyitott			mai	pont	768ee4b75a57fd514bf0032cd6f4688e.json	nem_dont/nem_dont/nem_dont		Jer 26:10	-	-		-	
 H6607	2	1	jelolt_marad	׳פ תִּקְוָה		csak_jelhely	nyitott			mai	pont	768ee4b75a57fd514bf0032cd6f4688e.json	nem_dont/nem_dont/nem_dont		Hós 2:17	-	-		-	
@@ -14721,14 +14720,14 @@ H6822	3	1	jelolt_marad	וְטוֺבִים רָעִים צֹפוֺת י ׳עֵי�
 H6822	3	1	jelolt_marad	דֶֿרֶךְ׳צ		nem_vetheto	nyitott								Náh 2:2	-	-		-	
 H6822	3	1	jelolt_marad	׳בְּי אֲצַפֶּה		ellentmondó	nyitott			mas_rend	pont	1d46ac11c79508358370ef3e64eb7bb4.json	mai/nem_dont/nincs_vers	Mik 7:7	Mik 7:7	-	-		-	
 H6825	2	1	jelolt_marad	צְפִי צְפוֺ,		eldöntetlen	nyitott			nincs_benne	nincs_benne		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
-H6828	2	1	jelolt_marad	׳צ		nem_szorend	nyitott								Jer 26:26	-	-		-	
+H6828	2	1	jelolt_marad	׳צ		nem_szorend	nyitott								Jer 25:26	-	-		-	
 H6828	2	1	jelolt_marad	׳מִצָּ		nem_szorend	nyitott									-	-		-	
 H6828	2	2	jelolt_marad	׳צ		nem_szorend	nyitott									-	-		-	
 H6828	2	1	jelolt_marad	צ ׳פְּאַת	פְּאַת צ׳	két tanú	SZ2		javasolt	javasolt	pont	aa43477d25b0d02ccc41644f6c728e18.json	javasolt/javasolt/nincs_vers	2Móz 26:20	2Móz 26:20	-	-		két tanú: csere	igen
 H6828	2	1	jelolt_marad	צ ׳צֶלַיע	צֶלַיע צ׳	csak vers	SZV		javasolt	nincs_benne	nincs_benne		javasolt/nincs_vers/nincs_vers	2Móz 26:35	2Móz 26:35	-	-		csak vers: csere	igen
 H6828	2	1	jelolt_marad	צ ׳יַתְכְּתֵי		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nem_dont/nincs_vers		Ézs 14:13	-	-		eldöntetlen	
 H6828	2	1	jelolt_marad	צ ׳פֶּתַח	פֶּתַח צ׳	két tanú	SZ2		javasolt	javasolt	pont	aa43477d25b0d02ccc41644f6c728e18.json	javasolt/nincs_vers/nincs_vers	Ez 42:2	Ez 42:2	-	-		két tanú: csere	igen
-H6828	2	1	jelolt_marad	צ ׳רוּחַ	רוּחַ צ׳	csak Sefaria	SZS		javasolt	javasolt	szocikk	aa43477d25b0d02ccc41644f6c728e18.json	nincs_vers/nincs_vers/nincs_vers		Ez 25:23	-	-		csak Sefaria: csere	igen
+H6828	2	1	jelolt_marad	צ ׳רוּחַ	רוּחַ צ׳	két tanú	SZ2		javasolt	javasolt	pont	aa43477d25b0d02ccc41644f6c728e18.json	javasolt/nincs_vers/nincs_vers	Péld 25:23	Péld 25:23	-	-		csak Sefaria: csere	igen
 H6828	2	3	jelolt_marad	׳צ		nem_szorend	nyitott									-	-		-	
 H6828	2	1	jelolt_marad	׳אֶל־הַצּ		csak_jelhely	nyitott			mai	pont	aa43477d25b0d02ccc41644f6c728e18.json	nem_dont/nem_dont/nem_dont		Ez 42:1	-	-		-	
 H6828	2	1	jelolt_marad	׳ד צָפ֫וֺנָה		csak_jelhely	nyitott			mai	pont	aa43477d25b0d02ccc41644f6c728e18.json	nem_dont/nem_dont/nem_dont		Ez 8:5	-	-		-	
@@ -15319,7 +15318,7 @@ H7105	4	1	jelolt_marad	ᵐ5 קָֽצְרוּ		nem_szorend	nyitott									-	-		-
 H7105	4	2	jelolt_marad	׳קְ חִטִּים		csak_jelhely	nyitott			mai	pont	0438e42ec7d5bb5380c8b141eb6dedb4.json	nem_dont/nem_dont/nem_dont		1Sám 6:13	-	-		-	
 H7105	4	1	jelolt_marad	׳קְ שָׂדֶה		csak_jelhely	nyitott			mai	pont	0438e42ec7d5bb5380c8b141eb6dedb4.json	nem_dont/nem_dont/nem_dont		Jóel 4:13	-	-		-	
 H7105	4	1	jelolt_marad	ק ׳בָּשַׁל	בָּשַׁל ק׳	két tanú	SZ2		javasolt	javasolt	szocikk	0438e42ec7d5bb5380c8b141eb6dedb4.json	nincs_vers/nincs_vers/javasolt	Jóel 4:13		-	-		csak Sefaria: csere	igen
-H7105	5	1	jelolt_marad	ק ׳יְמֵי	יְמֵי ק׳	két tanú	SZ2		javasolt	javasolt	szocikk	0438e42ec7d5bb5380c8b141eb6dedb4.json	nincs_vers/javasolt/nincs_vers	2Sám 21:9	Józs 3:21	-	-		két tanú: csere	igen
+H7105	5	1	jelolt_marad	ק ׳יְמֵי	יְמֵי ק׳	két tanú	SZ2		javasolt	javasolt	pont	0438e42ec7d5bb5380c8b141eb6dedb4.json	javasolt/javasolt/nincs_vers	Józs 3:15	Józs 3:15	-	-		két tanú: csere	igen
 H7105	5	1	jelolt_marad	ק ׳עֵח(הַֿ)		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nem_dont/nincs_vers		Jer 50:16	-	-		eldöntetlen	
 H7105	5	1	jelolt_marad	׳קְ (הַ)שְׂצֹרִים		csak_jelhely	nyitott			nincs_benne	nincs_benne		nem_dont/nem_dont/nem_dont		2Sám 21:9	-	-		-	
 H7105	6	1	jelolt_marad	׳ק		nem_szorend	nyitott								Jób 14:9	-	-		-	
@@ -15394,7 +15393,7 @@ H7126	14	1	jelolt_marad	׳י		nem_szorend	nyitott								Ézs 41:5	-	-		-
 H7126	14	2	jelolt_marad	׳י		nem_szorend	nyitott									-	-		-	
 H7126	14	1	jelolt_marad	׳וַחִק הַמִּלְחָמָה		csak_jelhely	nyitott			nincs_benne	nincs_benne		nem_dont/nem_dont/nem_dont		1Kir 20:29	-	-		-	
 H7126	14	1	jelolt_marad	׳ק קִצֵּנוּ		csak_jelhely	nyitott			mai	pont	6579f7b19d7953adaf78c73b2944f654.json	nem_dont/nem_dont/nem_dont		JSir 4:18	-	-		-	
-H7126	15	1	jelolt_marad	׳ק פ ׳יְמֵי לָמות	ק׳ יְמֵי פ׳ לָמות	csak Sefaria	SZS		javasolt	javasolt	szocikk	6579f7b19d7953adaf78c73b2944f654.json	nem_dont/nem_dont/nincs_vers		1Móz 47:27	nincs	nincs		csak Sefaria: csere	igen
+H7126	15	1	jelolt_marad	׳ק פ ׳יְמֵי לָמות	ק׳ יְמֵי פ׳ לָמות	csak Sefaria	SZS		javasolt	javasolt	pont	6579f7b19d7953adaf78c73b2944f654.json	nem_dont/nem_dont/nincs_vers		1Móz 47:29	nincs	nincs		csak Sefaria: csere	igen
 H7126	16	1	jelolt_marad	אֶל־הָאֱםהִים וְנִקְרַב		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nincs_vers/nincs_vers		2Móz 22:7	-	-		-	
 H7126	18	1	jelolt_marad	׳ק רִיבְכֶם		csak_jelhely	nyitott			mai	pont	6579f7b19d7953adaf78c73b2944f654.json	nem_dont/nem_dont/nem_dont		Ézs 41:21	-	-		-	
 H7126	19	1	jelolt_marad	׳ק ׳צִדְקָתִ		csak_jelhely	nyitott			nincs_benne	nincs_benne		nem_dont/nem_dont/nem_dont		Ézs 46:13	-	-		-	
@@ -16025,7 +16024,7 @@ H7350	2	1	jelolt_marad	רָחוֺק רָחֹק,		eldöntetlen	nyitott			nincs_be
 H7350	4	1	jelolt_marad	׳ר		nem_szorend	nyitott									-	-		-	
 H7350	4	1	jelolt_marad	׳י		nem_szorend	nyitott								Jer 12:2	-	-		-	
 H7350	4	2	jelolt_marad	׳י		nem_szorend	nyitott									-	-		-	
-H7350	7	1	jelolt_marad	׳מֵר		nem_szorend	nyitott								1Móz 24:4	-	-		-	
+H7350	7	1	jelolt_marad	׳מֵר		nem_szorend	nyitott								1Móz 22:4	-	-		-	
 H7350	7	2	jelolt_marad	׳מֵר		nem_szorend	nyitott									-	-		-	
 H7350	7	1	jelolt_marad	ר ׳אלהים	אלהים ר׳	csak Sefaria	SZS		javasolt	javasolt	szocikk	31bad0eb3b55fe674f61dee3d244d149.json	nincs_vers/nincs_vers/nincs_vers			-	-		csak Sefaria: csere	igen
 H7350	7	3	jelolt_marad	׳מֵר		nem_szorend	nyitott									-	-		-	
@@ -16146,7 +16145,7 @@ H7399	2	1	jelolt_marad	רְכֻשׁ רְכוּשׁ,		eldöntetlen	nyitott			nincs_
 H7399	6	1	jelolt_marad	רֻם רָם,		csak_jelhely	nyitott			nincs_benne	nincs_benne		nem_dont/nem_dont/nem_dont			-	-		-	
 H7400	2	1	jelolt_marad	׳ר		nem_szorend	nyitott									-	-		-	
 H7400	2	1	jelolt_marad	׳ר יַהֲלֹךְ		csak_jelhely	nyitott			mai	pont	4cef1934ae8c1b55fb98d1ff3d4d2fdb.json	nem_dont/nem_dont/nem_dont		Jer 9:3	-	-		-	
-H7400	2	1	jelolt_marad	ר ׳תֵּלֵךְ	תֵּלֵךְ ר׳	csak Sefaria	SZS		javasolt	javasolt	szocikk	4cef1934ae8c1b55fb98d1ff3d4d2fdb.json	nem_dont/nincs_vers/nincs_vers		3Móz 9:16	-	-		csak Sefaria: csere	igen
+H7400	2	1	jelolt_marad	ר ׳תֵּלֵךְ	תֵּלֵךְ ר׳	két tanú	SZ2		javasolt	javasolt	pont	4cef1934ae8c1b55fb98d1ff3d4d2fdb.json	javasolt/nincs_vers/nincs_vers	3Móz 19:16	3Móz 19:16	-	-		csak Sefaria: csere	igen
 H7400	2	1	jelolt_marad	ר ׳הֹלְבֵי		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nincs_vers/nincs_vers		Jer 6:28	-	-		eldöntetlen	
 H7402	3	1	jelolt_marad	ר ׳עִיר	עִיר ר׳	két tanú	SZ2		javasolt	javasolt	pont	1eb81381e287cd47b536fcfedab51d46.json	nem_dont/nem_dont/javasolt	Ez 17:4	Ez 27:13	-	-		két tanú: csere	igen
 H7402	3	1	jelolt_marad	כָל־מִמְכָּר מֹרֵי		eldöntetlen	nyitott			nincs_benne	nincs_benne		nincs_vers/nincs_vers/nincs_vers			-	-		-	
@@ -16184,7 +16183,7 @@ H7425	2	1	jelolt_marad	׳בֶּןרֿ		csak_jelhely	nyitott			mai	pont	25dbadc50
 H7426	5	1	jelolt_marad	הָעֵדָה מִתּוֺח הֵרֹ֫מוּ		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nincs_vers/nincs_vers		4Móz 17:10	-	-		eldöntetlen	
 H7429	3	1	jelolt_marad	׳וְר		nem_szorend	nyitott								Mik 5:7	-	-		-	
 H7429	3	1	jelolt_marad	׳ר בַחֹמֶר		csak_jelhely	nyitott			mai	pont	4bd5fb54fc5789a06be16fdeefbef3c3.json	nem_dont/nem_dont/nem_dont		Náh 3:14	-	-		-	
-H7429	3	1	jelolt_marad	׳י		nem_szorend	nyitott								Ézs 63:13	-	-		-	
+H7429	3	1	jelolt_marad	׳י		nem_szorend	nyitott								Ézs 63:3	-	-		-	
 H7429	3	1	jelolt_marad	׳וְר וְטָרַף		csak_jelhely	nyitott			mai	pont	4bd5fb54fc5789a06be16fdeefbef3c3.json	nem_dont/nem_dont/nem_dont		Mik 5:7	-	-		-	
 H7430	7	1	jelolt_marad	הָרֹמֶצֶת הַחַיָּה		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nem_dont/nincs_vers		3Móz 11:46	-	-		eldöntetlen	
 H7431	3	1	jelolt_marad	׳ר		nem_szorend	nyitott								1Kir 5:13	-	-		-	
@@ -16418,7 +16417,7 @@ H7549	4	1	jelolt_marad	הַשָּׁמִיִם ׳ר		csak_jelhely	nyitott			mai	p
 H7549	4	1	jelolt_marad	׳י		nem_szorend	nyitott									-	-		-	
 H7550	2	1	jelolt_marad	אֶחָד מַצָּה רְקִיק ׳ר, אֶחָד		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nem_dont/nincs_vers/nincs_vers		4Móz 6:19	-	-		eldöntetlen	
 H7551	2	1	jelolt_marad	רִקְמָתָא רְקָם, ᵑ7		csak Sefaria	nyitott	szigla a futamban	javasolt	javasolt	szocikk	f48629f58f46a65644d8dc4ad1e21641.json	nincs_vers/nincs_vers/nincs_vers			nincs	-		csak Sefaria: csere	
-H7551	3	1	jelolt_marad	ר ׳מַעֲשֵׂה	מַעֲשֵׂה ר׳	két tanú	SZ2		javasolt	javasolt	szocikk	f48629f58f46a65644d8dc4ad1e21641.json	nincs_vers/javasolt/nincs_vers	2Móz 27:16	2Móz 26:69	-	-		két tanú: csere	igen
+H7551	3	1	jelolt_marad	ר ׳מַעֲשֵׂה	מַעֲשֵׂה ר׳	két tanú	SZ2		javasolt	javasolt	pont	f48629f58f46a65644d8dc4ad1e21641.json	javasolt/javasolt/nincs_vers	2Móz 26:36	2Móz 26:36	-	-		két tanú: csere	igen
 H7553	2	1	jelolt_marad	׳ר		nem_szorend	nyitott								Bír 5:30	-	-		-	
 H7553	2	2	jelolt_marad	׳ר		nem_szorend	nyitott								Ez 27:7	-	-		-	
 H7554	3	1	jelolt_marad	בְּדַגְלְךָ רְקַע		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nincs_vers/nincs_vers		Ez 6:11	-	-		eldöntetlen	
@@ -17075,7 +17074,7 @@ H7795	2	1	jelolt_marad	ᵑ6 ᵐ5		nem_szorend	nyitott									-	-		-
 H7795	2	1	jelolt_marad	׳שׁ		nem_szorend	nyitott									-	-		-	
 H7796	3	1	jelolt_marad	׳נַ֫חַלשׂ		nem_szorend	nyitott								Bír 16:4	-	-		-	
 H7797	2	1	jelolt_marad	שִׂישׂ שׂוּשׂ,		eldöntetlen	nyitott			nincs_benne	nincs_benne		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
-H7797	3	1	jelolt_marad	ᵐ5 וְ שָׂשׂ		csak Sefaria	nyitott	szigla a futamban	javasolt	javasolt	szocikk	4590aceb13557d533e9d2ba4ecaf7ac8.json	nincs_vers/nincs_vers/nincs_vers		Ézs 68:14	nincs	nincs	kiesett_160	csak Sefaria: csere	
+H7797	3	1	jelolt_marad	ᵐ5 וְ שָׂשׂ		csak Sefaria	nyitott	szigla a futamban	javasolt	javasolt	pont	4590aceb13557d533e9d2ba4ecaf7ac8.json	nem_dont/nincs_vers/nincs_vers		Ézs 66:14	nincs	nincs	kiesett_160	csak Sefaria: csere	
 H7797	3	1	jelolt_marad	אֱלֵי־גִיל שָׂמַח		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nincs_vers/nincs_vers		Ézs 66:10	-	-		-	
 H7799	2	1	jelolt_marad	שׁוֺשָׁ֑ן שׁוּשַׁן,		csak_jelhely	nyitott			nincs_benne	nincs_benne		nem_dont/nem_dont/nem_dont			-	-		-	
 H7799	3	1	jelolt_marad	׳מ שׁוֺשָׁ֑ן		csak_jelhely	nyitott			mai	pont	101c084bf3d5dbc00562f77a50f2ac71.json	nem_dont/nem_dont/nem_dont		1Kir 7:22	-	-		-	
@@ -17280,7 +17279,7 @@ H7901	8	1	jelolt_marad	׳שׁ בַּשָּׂק		csak_jelhely	nyitott			mai	pont	1
 H7901	13	1	jelolt_marad	׳שׁ (שָׁ֫מָּהׅ		ellentmondó	nyitott			mas_rend	pont	1932d5bf5add54da2add8128278d151c.json	nem_dont/mai/nincs_vers	2Kir 9:16	Józs 2:1	-	-		-	
 H7901	14	1	jelolt_marad	אֹתָהּ ᵑ0		nem_szorend	nyitott									-	-		-	
 H7901	15	1	jelolt_marad	הֵקִיץ קוּם,		csak Sefaria	nyitott	írásjel a futamban	javasolt	javasolt	szocikk	1932d5bf5add54da2add8128278d151c.json	nincs_vers/nincs_vers/nincs_vers			nincs	-		csak Sefaria: csere	
-H7901	15	1	jelolt_marad	׳שׁ וְאֶשְׁקוֺט		csak_jelhely	nyitott			mai	szocikk	1932d5bf5add54da2add8128278d151c.json	nem_dont/nem_dont/nem_dont		Jób 3:12	-	-		-	
+H7901	15	1	jelolt_marad	׳שׁ וְאֶשְׁקוֺט		csak_jelhely	nyitott			mai	pont	1932d5bf5add54da2add8128278d151c.json	nem_dont/nem_dont/nem_dont		Jób 3:13	-	-		-	
 H7901	16	1	jelolt_marad	׳שׁ אֲבוֺתָיו עִם	שׁ׳ עִם אֲבוֺתָיו	két tanú	SZ2		javasolt	javasolt	pont	1932d5bf5add54da2add8128278d151c.json	javasolt/nem_dont/nincs_vers	1Kir 1:21	1Kir 1:21	nincs	nincs		két tanú: csere	igen
 H7901	17	1	jelolt_marad	׳עַלעֿ		csak_jelhely	nyitott			mai	pont	1932d5bf5add54da2add8128278d151c.json	nem_dont/nem_dont/nem_dont		Jób 20:11	-	-		-	
 H7902	4	1	jelolt_marad	שִׁכְבַת־זָ֑רַע תֵּצֵא	תֵּצֵא שִׁכְבַת־זָ֑רַע	két tanú	SZ2		javasolt	javasolt	pont	1932d5bf5add54da2add8128278d151c.json	javasolt/javasolt/nincs_vers	3Móz 15:16	3Móz 15:16	nincs	nincs		-	
@@ -17616,7 +17615,7 @@ H8034	5	1	jelolt_marad	בָּאָרֶץ שׁ לִךָ ׳וְעָשִׂתִי אֲ�
 H8034	5	1	jelolt_marad	שׁ לָנוּ ׳וְנַעֲשֶׂח		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nincs_vers/nincs_vers		1Móz 11:4	-	-		eldöntetlen	
 H8034	5	1	jelolt_marad	׳י		nem_szorend	nyitott								Jer 32:20	-	-		-	
 H8034	5	1	jelolt_marad	ᵐ5 שָׁלֹם		nem_szorend	nyitott									-	-		-	
-H8034	5	1	jelolt_marad	רָ֑ע שֵׁם עָלָיהָ וְהוֺצִא	וְהוֺצִא עָלָיהָ שֵׁם רָ֑ע	csak Sefaria	SZS		javasolt	javasolt	szocikk	3288a946c71e7ab0e3c6e95c4e1ef2e5.json	nincs_vers/nem_dont/nincs_vers		Dán 22:14	nincs	5Móz 22:14		csak Sefaria: csere	igen
+H8034	5	1	jelolt_marad	רָ֑ע שֵׁם עָלָיהָ וְהוֺצִא	וְהוֺצִא עָלָיהָ שֵׁם רָ֑ע	két tanú	SZ2		javasolt	javasolt	pont	3288a946c71e7ab0e3c6e95c4e1ef2e5.json	javasolt/nem_dont/nincs_vers	5Móz 22:14	5Móz 22:14	nincs	5Móz 22:14		csak Sefaria: csere	igen
 H8034	5	1	jelolt_marad	׳הַשּׁ טְמֵאַת	טְמֵאַת הַשּׁ׳	két tanú	SZ2		harmadik	mas_rend	pont	3288a946c71e7ab0e3c6e95c4e1ef2e5.json	javasolt/nincs_vers/nincs_vers	Ez 22:5	Ez 22:5	-	-		-	
 H8034	6	0	jelolt_marad			a mai szövegben nem áll: nincs_meg	nyitott									-	-		eldöntetlen	
 H8034	7	1	jelolt_marad	׳י		nem_szorend	nyitott									-	-		-	
@@ -17680,7 +17679,7 @@ H8050	2	1	jelolt_marad	רְעוּאֵל פּנוּאֵל,;		eldöntetlen	nyitott
 H8052	2	1	jelolt_marad	׳שׁ		nem_szorend	nyitott								1Sám 4:19	-	-		-	
 H8052	3	1	jelolt_marad	׳שׁ רָעָה		csak_jelhely	nyitott			mai	pont	1253112a3da6f728120d4ac852a232ec.json	nem_dont/nem_dont/nem_dont		Jer 49:23	-	-		-	
 H8052	3	1	jelolt_marad	׳שׁ טוֺבָח		csak_jelhely	nyitott			nincs_benne	nincs_benne		nem_dont/nem_dont/nem_dont		Péld 15:30	-	-		-	
-H8052	3	1	jelolt_marad	שׁ ׳תָּבוֺא ׳אֶלשֿׁ		csak Sefaria	nyitott	szoszam	javasolt	javasolt	szocikk	1253112a3da6f728120d4ac852a232ec.json	nincs_vers/nincs_vers/nincs_vers		Ez 7:28	nincs	Ez 7:26		csak Sefaria: csere	igen
+H8052	3	1	jelolt_marad	שׁ ׳תָּבוֺא ׳אֶלשֿׁ		két tanú	nyitott	szoszam	javasolt	javasolt	pont	1253112a3da6f728120d4ac852a232ec.json	javasolt/nincs_vers/nincs_vers	Ez 7:26	Ez 7:26	nincs	Ez 7:26		csak Sefaria: csere	igen
 H8052	3	1	jelolt_marad	׳שׁ יְבַהֲלֻהוּ		csak_jelhely	nyitott			mai	pont	1253112a3da6f728120d4ac852a232ec.json	nem_dont/nem_dont/nem_dont		Dán 11:44	-	-		-	
 H8052	4	1	jelolt_marad	לִשׁ סְדֹם הָֽיְתָח ׳לאֹ בְּפִיךְ		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nincs_vers/nincs_vers		Ez 16:56	-	-		eldöntetlen	
 H8055	2	1	jelolt_marad	שָׂמֵ֑ח שָׂמַח,		csak_jelhely	nyitott			nincs_benne	nincs_benne		nem_dont/nem_dont/nem_dont			-	-		-	
@@ -17765,7 +17764,7 @@ H8078	2	1	jelolt_marad	׳בְּשׁ		nem_szorend	nyitott								Ez 12:19	-	-		-
 H8079	2	1	jelolt_marad	ᵑ7 ᵑ9 ᵐ5		nem_szorend	nyitott									-	-		-	
 H8079	2	1	jelolt_marad	׳שׂ		nem_szorend	nyitott								Péld 30:28	-	-		-	
 H8080	4	1	jelolt_marad	הַוֶּה הָיָם לֵב		eldöntetlen	nyitott			nincs_benne	nincs_benne		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
-H8081	2	1	jelolt_marad	׳שׁ		nem_szorend	nyitott								1Móz 28:28	-	-		-	
+H8081	2	1	jelolt_marad	׳שׁ		nem_szorend	nyitott								1Móz 28:18	-	-		-	
 H8081	2	1	jelolt_marad	׳שָׁ֑		nem_szorend	nyitott								2Kir 4:6	-	-		-	
 H8081	3	1	jelolt_marad	מִשָּׁ֑מֶן כָּחַשׁ כְּשָׂרִי		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nincs_vers/nincs_vers		Zsolt 109:24	-	-		eldöntetlen	
 H8081	3	1	jelolt_marad	שֹׁרֵד מִצָּפוֺן עָלָה		eldöntetlen	nyitott			nincs_benne	nincs_benne		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
@@ -17969,7 +17968,7 @@ H8144	2	0	jelolt_marad			a mai szövegben nem áll: nincs_meg	nyitott									-	
 H8144	2	1	jelolt_marad	׳ת ׳הַשּׁ		csak_jelhely	nyitott			mai	pont	58da50e02bf27e52e141f476bc75b633.json	nem_dont/nem_dont/nem_dont		Józs 2:21	-	-		-	
 H8144	2	1	jelolt_marad	׳(הַ)שּׁ		nem_szorend	nyitott								1Móz 38:28	-	-		-	
 H8144	2	2	jelolt_marad	׳ת		nem_szorend	nyitott									-	-		-	
-H8144	2	1	jelolt_marad	ת ׳בֶּגֶד ׳שׁ	בֶּגֶד ת׳ שׁ׳	csak Sefaria	SZS		javasolt	javasolt	szocikk	58da50e02bf27e52e141f476bc75b633.json	nem_dont/nincs_vers/nincs_vers		4Móz 4:3	-	-		csak Sefaria: csere	igen
+H8144	2	1	jelolt_marad	ת ׳בֶּגֶד ׳שׁ	בֶּגֶד ת׳ שׁ׳	csak Sefaria	SZS		javasolt	javasolt	pont	58da50e02bf27e52e141f476bc75b633.json	nem_dont/nincs_vers/nincs_vers		4Móz 4:8	-	-		csak Sefaria: csere	igen
 H8144	2	1	jelolt_marad	׳ב		nem_szorend	nyitott									-	-		-	
 H8145	4	1	jelolt_marad	שֵׁנִי שְׁנַיִם, שָׁנָה,		eldöntetlen	nyitott			nincs_benne	nincs_benne		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
 H8147	2	1	jelolt_marad	שְׁתַּיִם שְׁנַ֫יִם,		eldöntetlen	nyitott			nincs_benne	nincs_benne		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
@@ -17984,7 +17983,7 @@ H8147	10	0	jelolt_marad			a mai szövegben nem áll: nincs_meg	nyitott									-
 H8149	2	1	jelolt_marad	׳שׁ		nem_szorend	nyitott									-	-		-	
 H8150	3	1	jelolt_marad	׳י		nem_szorend	nyitott									-	-		-	
 H8152	2	1	jelolt_marad	׳שׁ		nem_szorend	nyitott									-	-		-	
-H8152	2	1	jelolt_marad	׳מֶלֶךְשֿׁ		csak_jelhely	nyitott			mai	szocikk	dd694c94600395dfa87ebeeb25be2c1b.json	nem_dont/nem_dont/nem_dont		1Móz 14:2	-	-		-	
+H8152	2	1	jelolt_marad	׳מֶלֶךְשֿׁ		csak_jelhely	nyitott			mai	pont	dd694c94600395dfa87ebeeb25be2c1b.json	nem_dont/nem_dont/nem_dont		1Móz 14:1	-	-		-	
 H8152	2	2	jelolt_marad	׳שׁ		nem_szorend	nyitott								Ézs 11:11	-	-		-	
 H8154	2	1	jelolt_marad	בזז שׁלל,		csak Sefaria	nyitott	írásjel a futamban	javasolt	javasolt	szocikk	8b79aa3e7652c815f1a109a84237723d.json	nincs_vers/nincs_vers/nincs_vers			nincs	-		csak Sefaria: csere	
 H8154	3	1	jelolt_marad	וגו אוֺצַר ׳יִשְׁסֶה	יִשְׁסֶה אוֺצַר וגו׳	csak Sefaria	SZS		javasolt	javasolt	pont	8b79aa3e7652c815f1a109a84237723d.json	nem_dont/nincs_vers/nincs_vers		Hós 13:15	nincs	nincs		csak Sefaria: csere	igen
@@ -18084,9 +18083,9 @@ H8193	4	1	jelolt_marad	׳שׂ דַּעַת		csak_jelhely	nyitott			mai	pont	13de0
 H8193	4	1	jelolt_marad	׳שׂ רְנָנוֺת		csak_jelhely	nyitott			mai	pont	13de0949fae6ef2cfd31f794ca071970.json	nem_dont/nem_dont/nem_dont		Zsolt 63:5	-	-		-	
 H8193	4	1	jelolt_marad	שׂ ׳פָּתַח	פָּתַח שׂ׳	csak Sefaria	SZS		javasolt	javasolt	pont	13de0949fae6ef2cfd31f794ca071970.json	nem_dont/nem_dont/nincs_vers		Jób 11:5	-	-		csak Sefaria: csere	igen
 H8193	4	8	jelolt_marad	׳שׂ		nem_szorend	nyitott									-	-		-	
-H8193	4	1	jelolt_marad	עַלשֿׂ ׳נָשָׂא		csak Sefaria	nyitott	szoszam	javasolt	javasolt	szocikk	13de0949fae6ef2cfd31f794ca071970.json	nincs_vers/nincs_vers/nincs_vers		Zsolt 16:14	nincs	nincs		csak Sefaria: csere	igen
-H8193	4	1	jelolt_marad	שׂ ׳קָרַץ	קָרַץ שׂ׳	csak Sefaria	SZS		javasolt	javasolt	szocikk	13de0949fae6ef2cfd31f794ca071970.json	nincs_vers/nincs_vers/nincs_vers		Zsolt 16:30	-	-		csak Sefaria: csere	igen
-H8193	4	1	jelolt_marad	שׂ ׳חָשַׂךְ	חָשַׂךְ שׂ׳	csak Sefaria	SZS		javasolt	javasolt	szocikk	13de0949fae6ef2cfd31f794ca071970.json	nincs_vers/nincs_vers/nincs_vers		Zsolt 10:19	-	-		csak Sefaria: csere	igen
+H8193	4	1	jelolt_marad	עַלשֿׂ ׳נָשָׂא		csak Sefaria	nyitott	szoszam	javasolt	javasolt	pont	13de0949fae6ef2cfd31f794ca071970.json	nem_dont/nincs_vers/nincs_vers		Zsolt 16:4	nincs	nincs		csak Sefaria: csere	igen
+H8193	4	1	jelolt_marad	שׂ ׳קָרַץ	קָרַץ שׂ׳	két tanú	SZ2		javasolt	javasolt	pont	13de0949fae6ef2cfd31f794ca071970.json	javasolt/nincs_vers/nincs_vers	Péld 16:30	Péld 16:30	-	-		csak Sefaria: csere	igen
+H8193	4	1	jelolt_marad	שׂ ׳חָשַׂךְ	חָשַׂךְ שׂ׳	két tanú	SZ2		javasolt	javasolt	pont	13de0949fae6ef2cfd31f794ca071970.json	javasolt/nincs_vers/nincs_vers	Péld 10:19	Péld 10:19	-	-		csak Sefaria: csere	igen
 H8193	4	1	jelolt_marad	׳שׂ כָּלָא		csak_jelhely	nyitott			mai	pont	13de0949fae6ef2cfd31f794ca071970.json	nem_dont/nem_dont/nem_dont		Zsolt 40:10	-	-		-	
 H8193	4	1	jelolt_marad	לָשׁוֺן עַל־שְׂפַת עָלָה	עָלָה עַל־שְׂפַת לָשׁוֺן	csak Sefaria	SZS		javasolt	javasolt	pont	13de0949fae6ef2cfd31f794ca071970.json	nem_dont/nem_dont/nincs_vers		Ez 36:3	nincs	nincs		-	
 H8193	6	1	jelolt_marad	בְּשׂ ׳הִפְטִיר	הִפְטִיר בְּשׂ׳	csak Sefaria	SZS		javasolt	javasolt	pont	13de0949fae6ef2cfd31f794ca071970.json	nem_dont/nincs_vers/nincs_vers		Zsolt 22:8	-	-		csak Sefaria: csere	igen
@@ -18519,7 +18518,7 @@ H8415	4	1	jelolt_marad	ת ׳מִשְׁפָּטֶיךָ רַבָּה	מִשְׁפָ
 H8415	4	1	jelolt_marad	כְּהַרְרֵי צִדְקָֽתְךָ אֵל	צִדְקָֽתְךָ כְּהַרְרֵי אֵל	csak Sefaria	SZSH		harmadik	mas_rend	pont	c0be01ebb89898077e820c39a37be89b.json	nem_dont/nincs_vers/nincs_vers		Ézs 51:10	nincs	Zsolt 36:7	uj_251	csak Sefaria: csere	igen
 H8415	4	1	jelolt_marad	הַיָּם מֵי	מֵי הַיָּם	csak Sefaria	SZS		javasolt	javasolt	pont	c0be01ebb89898077e820c39a37be89b.json	nem_dont/nincs_vers/nincs_vers		Zsolt 135:6	1Kir 1:20	2Móz 15:19	uj_251	csak Sefaria: csere	igen
 H8415	5	0	jelolt_marad			a mai szövegben nem áll: nincs_meg	nyitott									-	-		két tanú: csere	igen
-H8415	5	1	jelolt_marad	׳ת ׳אֶלתֿ קוֺרַא		csak_jelhely	nyitott			mai	szocikk	c0be01ebb89898077e820c39a37be89b.json	nem_dont/nem_dont/nem_dont		Jób 42:8	-	-		-	
+H8415	5	1	jelolt_marad	׳ת ׳אֶלתֿ קוֺרַא		csak_jelhely	nyitott			mai	pont	c0be01ebb89898077e820c39a37be89b.json	nem_dont/nem_dont/nem_dont		Zsolt 42:8	-	-		-	
 H8415	5	1	jelolt_marad	גַּלִּים מִשְׁבָּרִים,		csak Sefaria	nyitott	írásjel a futamban	javasolt	javasolt	szocikk	c0be01ebb89898077e820c39a37be89b.json	nincs_vers/nincs_vers/nincs_vers			nincs	-		csak Sefaria: csere	
 H8415	8	1	jelolt_marad	ובהר בבקעה יוצאים	יוצאים בבקעה ובהר	két tanú	SZ2		javasolt	javasolt	pont	c0be01ebb89898077e820c39a37be89b.json	javasolt/nincs_vers/nincs_vers	5Móz 8:7	5Móz 8:7	nincs	5Móz 8:7		két tanú: csere	igen
 H8415	8	1	jelolt_marad	מַיִם נַחֲלֵי עֲיָנֹת,		csak Sefaria	nyitott	írásjel a futamban	javasolt	javasolt	pont	c0be01ebb89898077e820c39a37be89b.json	nem_dont/nincs_vers/nincs_vers		Zsolt 42:8	nincs	-		csak Sefaria: csere	
@@ -18579,7 +18578,7 @@ H8432	2	1	jelolt_marad	׳בְּת הָעָם		csak_jelhely	nyitott			mai	pont	aa
 H8432	2	1	jelolt_marad	׳בְּת הַלַּיְלָה		csak_jelhely	nyitott			mai	szocikk	aaacc01f48d84a906b9353fa5d98d286.json	nem_dont/nem_dont/nem_dont			-	-		-	
 H8432	2	1	jelolt_marad	בְּתוֺכָהּ בְּתוֺכֵךְ,		csak Sefaria	nyitott	írásjel a futamban	javasolt	javasolt	szocikk	aaacc01f48d84a906b9353fa5d98d286.json	nincs_vers/nincs_vers/nincs_vers			nincs	-		csak Sefaria: csere	
 H8432	2	1	jelolt_marad	׳בְּת מֵעַי		csak_jelhely	nyitott			mai	pont	aaacc01f48d84a906b9353fa5d98d286.json	nem_dont/nem_dont/nem_dont		Zsolt 22:15	-	-		-	
-H8432	2	1	jelolt_marad	׳בְּת לִבִּי בְּת, ׳תּוֺרָֽתְךָ מֵעָ֫י		csak Sefaria	nyitott	írásjel a futamban	harmadik	mas_rend	szocikk	aaacc01f48d84a906b9353fa5d98d286.json	nem_dont/nem_dont/nincs_vers		Zsolt 22:11	-	-		csak Sefaria: csere	
+H8432	2	1	jelolt_marad	׳בְּת לִבִּי בְּת, ׳תּוֺרָֽתְךָ מֵעָ֫י		csak Sefaria	nyitott	írásjel a futamban	harmadik	mas_rend	pont	aaacc01f48d84a906b9353fa5d98d286.json	nem_dont/nem_dont/nincs_vers		Zsolt 40:11	-	-		csak Sefaria: csere	
 H8432	2	1	jelolt_marad	בְּתוֺכְנוּ ׳בְּת, עֲבָדָיו		csak Sefaria	nyitott	írásjel a futamban	harmadik	mas_rend	pont	aaacc01f48d84a906b9353fa5d98d286.json	nem_dont/nincs_vers/nincs_vers		1Móz 23:6	-	-		csak Sefaria: csere	
 H8432	2	1	jelolt_marad	הַסְּנֶה ׳מִתּ	מִתּ׳ הַסְּנֶה	csak Sefaria	SZSH		harmadik	mas_rend	pont	aaacc01f48d84a906b9353fa5d98d286.json	nem_dont/nincs_vers/nincs_vers		2Móz 33:11	-	-		-	
 H8432	2	1	jelolt_marad	׳מִתּ הָאֵשׁ		csak_jelhely	nyitott			mai	pont	aaacc01f48d84a906b9353fa5d98d286.json	nem_dont/nem_dont/nem_dont		1Sám 15:6	-	-		-	
@@ -18646,7 +18645,7 @@ H8454	3	1	jelolt_marad	׳י		nem_szorend	nyitott									-	-		-
 H8454	3	1	jelolt_marad	תושׁיה חגדיל עצח הפליא		eldöntetlen	nyitott			nincs_benne	nincs_benne		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
 H8454	3	1	jelolt_marad	תּ ׳נְצֹר זּמְזִמָּה		eldöntetlen	nyitott			nincs_benne	nincs_benne		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
 H8454	3	1	jelolt_marad	תּ ׳לכל יִתְגַּלָּ֑ע	לכל תּ׳ יִתְגַּלָּ֑ע	csak Sefaria	SZS		javasolt	javasolt	szocikk	198d26110593d6082af3327d0f9ba5d9.json	nincs_vers/nincs_vers/nincs_vers			nincs	nincs		csak Sefaria: csere	igen
-H8454	3	2	jelolt_marad	׳י		nem_szorend	nyitott								Jób 12:6	-	-		-	
+H8454	3	2	jelolt_marad	׳י		nem_szorend	nyitott								Jób 12:16	-	-		-	
 H8454	3	1	jelolt_marad	הוֺדָ֑עתָּ ׳ות לָרֹב	ות׳ לָרֹב הוֺדָ֑עתָּ	csak Sefaria	SZSH		harmadik	mas_rend	szocikk	198d26110593d6082af3327d0f9ba5d9.json	nincs_vers/nincs_vers/nincs_vers			nincs	Jób 26:3	uj_251	-	
 H8454	4	1	jelolt_marad	ת ׳ידיהם תעשׂינה ולא	ולא תעשׂינה ידיהם ת׳	csak Sefaria	SZSH		harmadik	mas_rend	szocikk	198d26110593d6082af3327d0f9ba5d9.json	nincs_vers/nincs_vers/nincs_vers			nincs	Jób 5:12		csak Sefaria: csere	igen
 H8455	3	1	jelolt_marad	יִתָּם ᵑ7		nem_szorend	nyitott									-	-		-	
@@ -18681,7 +18680,7 @@ H8478	4	1	jelolt_marad	לתחת מן	מן לתחת	csak Sefaria	SZS		javasolt	ja
 H8478	6	1	jelolt_marad	מִתָּחַת מִן,		csak Sefaria	nyitott	írásjel a futamban	javasolt	javasolt	szocikk	0a943745a3adee695971523d687c2129.json	nincs_vers/nincs_vers/nincs_vers			nincs	-		csak Sefaria: csere	
 H8478	9	1	jelolt_marad	עוֺדֶנִּי בַּעֲדֵנִי,		csak Sefaria	nyitott	írásjel a futamban	javasolt	javasolt	pont	0a943745a3adee695971523d687c2129.json	nem_dont/nem_dont/nincs_vers		2Sám 22:37	nincs	-		csak Sefaria: csere	
 H8478	9	1	jelolt_marad	עוֺדֶנָּה אֵינֶנָּה,		csak Sefaria	nyitott	írásjel a futamban	javasolt	javasolt	pont	0a943745a3adee695971523d687c2129.json	nem_dont/nincs_vers/nincs_vers		1Móz 2:21	nincs	-		csak Sefaria: csere	
-H8478	10	1	jelolt_marad	׳ת הָעֵץ		csak_jelhely	nyitott			mai	szocikk	0a943745a3adee695971523d687c2129.json	nem_dont/nem_dont/nem_dont		Dán 21:15	-	-		-	
+H8478	10	1	jelolt_marad	׳ת הָעֵץ		csak_jelhely	nyitott			mai	pont	0a943745a3adee695971523d687c2129.json	nem_dont/nem_dont/nem_dont		1Móz 21:15	-	-		-	
 H8478	10	1	jelolt_marad	׳תּ שׁוֺאָה		csak_jelhely	nyitott			mai	szocikk	0a943745a3adee695971523d687c2129.json	nem_dont/nem_dont/nem_dont			-	-		-	
 H8478	10	1	jelolt_marad	׳ת הַשֶּׁמֶשׁ		csak_jelhely	nyitott			mai	pont	0a943745a3adee695971523d687c2129.json	nem_dont/nem_dont/nem_dont		Préd 1:3	-	-		-	
 H8478	10	1	jelolt_marad	לוֺ תַּחַת	תַּחַת לוֺ	csak Sefaria	SZS		javasolt	javasolt	pont	0a943745a3adee695971523d687c2129.json	nem_dont/nem_dont/nincs_vers		Én 2:6	2Móz 30:4	2Krón 4:3		csak Sefaria: csere	igen
@@ -18751,7 +18750,7 @@ H8484	2	1	jelolt_marad	הַתִּיכֹנָה הָעִיר		eldöntetlen	nyitott
 H8484	3	1	jelolt_marad	תּוֺכַ֫חַת תּוֺכֵחָה,		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
 H8484	3	1	jelolt_marad	יִּים תּוּכִּ		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
 H8484	3	1	jelolt_marad	׳תּכּ		nem_szorend	nyitott									-	-		-	
-H8485	2	1	jelolt_marad	׳ת		nem_szorend	nyitott								1Móz 25:5	-	-		-	
+H8485	2	1	jelolt_marad	׳ת		nem_szorend	nyitott								1Móz 25:15	-	-		-	
 H8485	2	1	jelolt_marad	׳אֹרְ		nem_szorend	nyitott								Jób 6:19	-	-		-	
 H8485	3	1	jelolt_marad	תֵּימְנִי תֵּימָנִי, תֵּימָן,		eldöntetlen	nyitott			nincs_benne	nincs_benne		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
 H8486	2	1	jelolt_marad	׳ת		nem_szorend	nyitott								Zak 9:14	-	-		-	
@@ -18834,7 +18833,7 @@ H8546	2	1	jelolt_marad	ת ׳בְּנֵי	בְּנֵי ת׳	két tanú	SZ2		javas
 H8546	5	1	jelolt_marad	מְזַג ᵑ7		nem_szorend	nyitott									-	-		-	
 H8548	2	1	jelolt_marad	׳ת		nem_szorend	nyitott									-	-		-	
 H8548	4	1	jelolt_marad	וָלַיְלָח יַוֺמָם		eldöntetlen	nyitott			nincs_benne	nincs_benne		nem_dont/nincs_vers/nincs_vers		Ézs 62:6	-	-		eldöntetlen	
-H8548	4	1	jelolt_marad	לְעוֺלָם וֶָעך׃		a mai jó: Sefaria	nyitott			mai	szocikk	000c4f5625e8d9147bcf7487fa679bc2.json	nincs_vers/nem_dont/nem_dont		Zsolt 40:109	-	-		csak Sefaria: a mai jó	
+H8548	4	1	jelolt_marad	לְעוֺלָם וֶָעך׃		a mai jó: Sefaria	nyitott			mai	pont	000c4f5625e8d9147bcf7487fa679bc2.json	nem_dont/nem_dont/nem_dont		Zsolt 119:109	-	-		csak Sefaria: a mai jó	
 H8548	4	1	jelolt_marad	תומי ᵑ0		nem_szorend	nyitott									-	-		-	
 H8548	4	1	jelolt_marad	ᵐ5 תּ ׳חֻקַּת		csak Sefaria	nyitott	szigla a futamban	javasolt	javasolt	szocikk	000c4f5625e8d9147bcf7487fa679bc2.json	nincs_vers/nincs_vers/nincs_vers			nincs	nincs		csak Sefaria: csere	
 H8548	8	1	jelolt_marad	מ ׳אֲרֻחַת	אֲרֻחַת מ׳	csak Sefaria	SZ87		javasolt	javasolt	pont	000c4f5625e8d9147bcf7487fa679bc2.json	nem_dont/nem_dont/nincs_vers		2Kir 25:30	-	-		-	
@@ -19158,7 +19157,7 @@ H9004	12	1	jelolt_marad	בָּרָשָׁע כַצַּדִּיק וְהָיָה		e
 H9004	12	1	jelolt_marad	כפרעה כמיך		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nem_dont/nincs_vers/nincs_vers		3Móz 24:22	-	-		eldöntetlen	
 H9004	12	1	jelolt_marad	כְעַמְּךָ כְּעַמִּי כָמוֺךָ כָּמֹנִי		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nem_dont/nincs_vers/nincs_vers		Hag 2:3	-	-		eldöntetlen	
 H9004	13	1	jelolt_marad	כאזרחי֗֗֗ומת כגר		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
-H9004	17	1	jelolt_marad	את מרימיו שׁבט כהניף		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nincs_vers/nincs_vers/nincs_vers			-	-		-	
+H9004	17	0	jelolt_marad			a mai szövegben nem áll: nincs_meg	nyitott									-	-		-	
 H9004	18	1	jelolt_marad	אותם כהוציאם		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nem_dont/nem_dont/nincs_vers		1Móz 24:30	-	-		eldöntetlen	
 H9004	20	1	jelolt_marad	עָשָׂה כָּלאֲֿשֶׁר כְּעַל		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nem_dont/nincs_vers/nincs_vers		Ézs 59:18	-	-		eldöntetlen	
 H9004	21	1	jelolt_marad	בגת כדורך בגדיך		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nem_dont/nem_dont/nincs_vers		Jer 50:9	-	-		eldöntetlen	
@@ -19274,7 +19273,7 @@ H9005	33	1	jelolt_marad	לְ וּמִזֶּה מִזֶּה לְ, בֵּינוֺ�
 H9005	33	1	jelolt_marad	לְ תַּחַת לְ, מִסָּבִיב לְ, מִנֶּגֶד לְ, מִימִין לְ, מִזְרָח		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
 H9005	33	1	jelolt_marad	חוץ בית,		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
 H9005	34	1	jelolt_marad	לְ בָּרוּךְ		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nem_dont/nem_dont/nincs_vers		1Móz 14:17	-	-		eldöntetlen	
-H9005	34	1	jelolt_marad	לָכם יֵעָשֶׂה לְבַדּוֺ, חוּא לְכָל נֶפֶשׁ יֵאָכֵל אֲשֶׁר אַךְ		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nem_dont/nem_dont/nincs_vers		1Sám 2:3	-	-		-	
+H9005	34	0	jelolt_marad			a mai szövegben nem áll: nincs_meg	nyitott									-	-		-	
 H9005	34	1	jelolt_marad	לְ נִשְׁמַע		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nem_dont/nincs_vers/nincs_vers		Neh 13:26	-	-		eldöntetlen	
 H9005	34	1	jelolt_marad	לְ אָהוּב		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nem_dont/nem_dont/nincs_vers		Eszt 4:3	-	-		eldöntetlen	
 H9005	34	1	jelolt_marad	לְ שָׁמוּר		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
@@ -19392,7 +19391,7 @@ H9000	16	1	jelolt_marad	וָדֹר דֹּר	דֹּר וָדֹר	csak vers	SZV		j
 H9000	17	1	jelolt_marad	הִשְׁתַּוָּאָה וָו		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nem_dont/nem_dont/nincs_vers		Péld 17:3	-	-		eldöntetlen	
 H9000	17	1	jelolt_marad	וּבְמַלְכְּכֶם ᵐ5		nem_szorend	nyitott									-	-		-	
 H9000	18	1	jelolt_marad	עֲרִירִי הֹלֵךְ וְאָנֹכִי		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nem_dont/nem_dont/nincs_vers		1Móz 18:13	-	-		eldöntetlen	
-H9000	18	1	jelolt_marad	לוֺ וְאֵין־עֹזֵר		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nem_dont/nincs_vers/nincs_vers		Jób 29:12	-	-		-	
+H9000	18	1	jelolt_marad	לוֺ וְאֵין־עֹזֵר		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nem_dont/nem_dont/nincs_vers		Jób 29:12	-	-		-	
 H9000	21	1	jelolt_marad	וָ א,		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
 H9000	24	1	jelolt_marad	וַיַּחְפֹּר וַיָּשָׁב		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nincs_vers/nincs_vers/nincs_vers			-	-		eldöntetlen	
 H9000	25	1	jelolt_marad	וְנִחַמְתִּ֫י וְֹשָׁב		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nem_dont/nem_dont/nincs_vers		Jer 20:9	-	-		eldöntetlen	
@@ -19433,5 +19432,8 @@ H9009	19	1	jelolt_marad	הָראֹוֺת עֵינֶיךָ		eldöntetlen	nyitott	
 H9009	20	1	jelolt_marad	לוֺ הַנּוֺלָד הַבָּשָאה,		eldöntetlen	nyitott			nincs_szocikk	nincs_szocikk		nem_dont/nincs_vers/nincs_vers		1Móz 48:5	-	-		eldöntetlen	
 H0935	22	1	jelolt_marad	יָבִיא (יָבִא)		nincs javaslat	nyitott									-	-		-	
 H4828	2	1	jelolt_marad	מֵרָעָה (יָסֻר),		nincs javaslat	nyitott									-	-		-	
-H4985	6	1	jelolt_marad	above) רִמָּה מְתָקוֺ		nincs javaslat	nyitott									-	-		-	
-H5307	4	1	jelolt_marad	יַמִּים בְּלֵב Ezekiel		nincs javaslat	nyitott									-	-		-	
+H4985	6	0	jelolt_marad			a mai szövegben nem áll: nincs_meg	nyitott									-	-		-	
+H5307	4	0	jelolt_marad			a mai szövegben nem áll: nincs_meg	nyitott									-	-		-	
+H4480	14	1	jelolt_marad	יַפְרִחַ		nincs javaslat	nyitott									-	-		-	
+H4480	14	1	jelolt_marad	מֵרֵיחַ		nincs javaslat	nyitott									-	-		-	
+H6285	5	1	jelolt_marad	פ ׳קֵדְמָה		nincs javaslat	nyitott									-	-		-	

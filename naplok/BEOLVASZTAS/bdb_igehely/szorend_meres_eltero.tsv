@@ -1,4 +1,4 @@
-# proveniencia: scope=az ismert jó sorok, ahol a Sefaria más rendet ad (írandó fajta) | forras=adat/bdb_szakaszok.tsv@dbda6a53cfde | ts=2026-12-23
+# proveniencia: scope=az ismert jó sorok, ahol a Sefaria más rendet ad (írandó fajta) | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 | ts=2026-12-23
 strong	sorszam	mai	sefaria	szint	sefaria_fajl	versek	vers_hely
 H0068	10	אֲבָנִים גְּדֹלוֺת	javasolt	pont	398bc1f1eff974ec9ca87337874f90d2.json	mai/nincs_vers/nincs_vers	Józs 10:11
 H0251	7	אִישׁ ֗֗֗ אָחִיו	javasolt	pont	14e730d5f748eb5e61f3aba6edb0d423.json	mai/mindketto/nincs_vers	1Móz 13:11
@@ -10,31 +10,23 @@ H0950	2	בּוּקה וּמְבוּקָה וּמְבֻלָּקֱה	mas_rend	szoc
 H0996	4	בֵּין אוּלַי	javasolt	szocikk	13d0508d78639f2ba72ad93b977f1bbf.json	nincs_vers/nincs_vers/nincs_vers	
 H1004	5	בָּֽתֵּי מָשׂוֺשׂ	javasolt	pont	13d0508d78639f2ba72ad93b977f1bbf.json	mai/nincs_vers/nincs_vers	Ézs 32:13
 H1144	3	יְהוּדָה וּב׳ בֵּית	mas_rend	pont	f1d1fb95cf6f176f8be0a9bff9bda370.json	mas_rend/mas_rend/nincs_vers	1Kir 12:23
-H1696	8	את הדברים האלה ד׳	mas_rend	pont	1833061e36ee145557a4c189d30f9f7a.json	nem_dont/nem_dont/nincs_vers	
 H1961	5	וַתְּהִי הַמִּלְחָמָה בְּיַעַר אֶפְרַיִם	mas_rend	pont	51712e46eab411749513a2530036bffb.json	mai/nincs_vers/nincs_vers	2Sám 18:6
-H3563	2	שַׁמָּה וּשְׁמָמָה כ׳	mas_rend	pont	aaca21aac5bf09293155eb61b2944fc8.json	mai/mai/nincs_vers	Ez 23:33
-H3563	2	בְּיַד י׳ כ׳ זָהָב	mas_rend	pont	aaca21aac5bf09293155eb61b2944fc8.json	javasolt/nincs_vers/nincs_vers	Jer 51:7
 H3577	2	מִקְסַם כ׳ אָמַר	mas_rend	pont	5ea5ffefecf6d76dcb88d2054736b793.json	nem_dont/nincs_vers/nincs_vers	
 H3782	4	כ׳ זָדוֺן ונפל	mas_rend	pont	9132cf3c7896157e0cb08466a280c78b.json	mai/nincs_vers/nincs_vers	Jer 50:32
 H3808	8	בָרַעַשׁ י׳ לֹא	mas_rend	pont	7ee1e71e66721c2c37fb7d6b115d48a4.json	nem_dont/nem_dont/nincs_vers	
 H3908	3	נְבוֺן לָ֑חַשׁ	javasolt	pont	11003439f9d9ec82077b72cd26ee632f.json	mai/nincs_vers/nincs_vers	Ézs 3:3
 H4496	3	טוֺב הָאָרֶץ	javasolt	szocikk	685e477d62ddd3689c4bfc69c8bb6b24.json	nincs_vers/nincs_vers/nincs_vers	
 H4616	5	לְמַעֲנִי לְמַעֲנִי אֶעֲשֶׁה	mas_rend	szocikk	199961aedbc736d4509ab6fd86a7aeb9.json	nincs_vers/nincs_vers/nincs_vers	
-H4634	4	אֱלּהִים חַיִּים מ׳	mas_rend	pont	01db4c267ad832dcd601937c7d7feeca.json	mas_rend/mas_rend/nincs_vers	1Sám 17:26
 H4866	2	מִשְׁבַּר בָּנִים	javasolt	pont	6ce8efd8e18f7e98772236e4d5866159.json	mai/nincs_vers/nincs_vers	Hós 13:13
 H5007	2	צָרָה וְתוֺכֵחָה וּנ׳ יוֺם	mas_rend	pont	440f866a6d9c7a056d19f3eb88eea7fa.json	mai/mai/nincs_vers	2Kir 19:3
 H5230	4	נִכְלֵיהֶם אֲשֶׁר נִכְּלוּ לָכֶם	mas_rend	pont	c77213a019abb71cbd4f34ce432b7740.json	mai/nincs_vers/nincs_vers	4Móz 25:18
 H5749	11	את השׁמים ואת הארץ	mas_rend	szocikk	b639aad6af2c1a8c76643aeefaca93fa.json	nincs_vers/nincs_vers/nincs_vers	
 H5782	10	יָעִיר קִנְאָה	javasolt	szocikk	2a7ead62909da500d4b2868d5bc1b98f.json	mai/nincs_vers/nincs_vers	Ézs 42:13
 H5795	12	שְׂעִיר ע׳ חַטָּאת	mas_rend	pont	92c34582ad6793caa31bfd8054c99cda.json	mai/mai/nincs_vers	Ez 43:22
-H5923	2	ע׳ עָלָה עֲלֵיהֶם	mas_rend	pont	a177a6fb69f2668bee6f8e6cd9cb031f.json	mas_rend/nem_dont/nincs_vers	1Sám 6:7
 H6075	6	וַיַּעְפִּלוּ לַעֲלוֺת	javasolt	pont	3f4b10c1a64bcb6495bd6b00545bce2e.json	mai/nincs_vers/nincs_vers	4Móz 14:44
 H6202	3	הָעֶגְלָה הָעֲרוּפָה	javasolt	pont	0271b5243afae0b31c6e970718779571.json	mai/nincs_vers/nincs_vers	5Móz 21:6
 H6256	11	לְעִתִּים מְזֻמָּנִים	javasolt	pont	155151bad0e25cf3a930b8007f1fbae7.json	mai/mai/nincs_vers	Ezsd 10:14
-H6285	5	קֵדְמָה פ׳	javasolt	pont	6191224e303bb14daf9e3486ae068d60.json	javasolt/javasolt/nincs_vers	2Móz 27:13
-H6607	2	שַׁעַר בֵּית י׳ פ׳	mas_rend	pont	768ee4b75a57fd514bf0032cd6f4688e.json	mas_rend/mas_rend/nincs_vers	Jer 36:10
 H6666	7	משׁפט וצ׳ עשׂה	mas_rend	pont	3519bf204f35c43338e29cd357fac868.json	nem_dont/javasolt/nincs_vers	Jer 9:23
 H6823	3	צָפֹה הַצָּפִית	javasolt	pont	1d46ac11c79508358370ef3e64eb7bb4.json	mai/nincs_vers/nincs_vers	Ézs 21:5
 H7686	11	בְּדֶרֶךְ רָ֑ע	javasolt	szocikk	2867549be02a9f20e02bc6c2e8524771.json	nincs_vers/nincs_vers/mai	Péld 28:10
 H7723	3	יַרְחֵי שׁ׳	javasolt	pont	7f9ba6ee1ee0483084144b724937903d.json	mai/nincs_vers/nincs_vers	Jób 7:3
-H8269	18	שִׁבְטֵי יִשׂ׳ שׂ׳	mas_rend	pont	313b99826a4b63b9ff3b10eaff4398d7.json	nem_dont/nem_dont/nincs_vers	

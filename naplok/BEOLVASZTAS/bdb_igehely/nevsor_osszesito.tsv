@@ -1,68 +1,53 @@
-# proveniencia: scope=a névsorok állapota | forras=adat/bdb_szakaszok.tsv@dbda6a53cfde | ts=2026-12-23
+# proveniencia: scope=a névsorok állapota | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 | ts=2026-12-23
 lista	allapot	sor
 DT445 gyanús szórend	csak Sefaria	51
 DT445 gyanús szórend	két tanú	18
 DT445 gyanús szórend	ellentmondó: a Biblia a mai rendet mutatja	14
 DT445 gyanús szórend	a mai jelöltek közt nincs	2
 DT445 gyanús szórend	ellentmondó	2
-KI22.9 beírható	írható, a javasolt alakkal	375
-KI22.9 beírható	nyitott: eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll	3
+KI22.9 beírható	az angolban rendezve	328
+KI22.9 beírható	írható, a javasolt alakkal	57
 KI22.9 beírható	nyitott: két tanú	2
-KI22.9 beírható	nyitott: ellentmondó: a Sefaria mást, a vers a mait || A MAGYAR ELTÉR: ott a javaslat áll	2
-KI22.9 beírható	nyitott: két tanú || A MAGYAR ELTÉR: ott a javaslat áll	1
-KI22.9 beírható	az angolban rendezve	1
-KI22.9 beírható	nyitott: ellentmondó: a kiírt héber szó harmadik helyen áll || A MAGYAR ELTÉR: ott a javaslat áll	1
-KI22.9 beírható	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen	1
-KI22.9 beírható	nyitott: ellentmondó: a Sefaria mást, a vers a mait	1
-KI22.9 ellentmondo	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen	24
-KI22.9 ellentmondo	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll	9
+KI22.9 ellentmondo	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen	22
+KI22.9 ellentmondo	az angolban rendezve	10
+KI22.9 ellentmondo	az angolban rendezve, a magyarban a régi áll	3
 KI22.9 ellentmondo	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs	1
 KI22.9 ellentmondo	a mai hely jó: a szó a versben áll	1
-KI22.9 ellentmondo	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs || A MAGYAR ELTÉR: ott a javaslat áll	1
-KI22.9 ellentmondo	nyitott: ellentmondó: a Sefaria mást, a vers a mait || A MAGYAR ELTÉR: ott a javaslat áll	1
-KI22.9 gyanus_magyar	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen	39
-KI22.9 gyanus_magyar	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll	3
-KI22.9 gyanus_magyar	nyitott: a mű is ezt írja, a kiírt héber szó máshol áll	2
+KI22.9 gyanus_magyar	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen	42
 KI22.9 gyanus_magyar	a mai hely jó: a szó a versben áll	1
 KI22.9 gyanus_magyar	írható, MÁS alakkal	1
+KI22.9 gyanus_magyar	a régi hely a mai angolban nem áll	1
+KI22.9 gyanus_magyar	nyitott: a mű is ezt írja, a kiírt héber szó máshol áll	1
 KI22.9 kivetel	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen	1
 KI22.9 közös szórend	két tanú	21
 KI22.9 közös szórend	csak Sefaria	19
 KI22.9 közös szórend	ellentmondó	1
 KI22.9 közös szórend	a mai jelöltek közt nincs	1
-KI22.9 mas_helyet_idez	írható, MÁS alakkal	37
-KI22.9 mas_helyet_idez	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs	3
-KI22.9 mas_helyet_idez	nyitott: eldöntetlen	3
-KI22.9 mas_helyet_idez	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen	3
-KI22.9 mas_helyet_idez	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs || A MAGYAR ELTÉR: ott a javaslat áll	2
-KI22.9 mas_helyet_idez	írható, a javasolt alakkal	1
-KI22.9 mas_helyet_idez	nyitott: ellentmondó: a Sefaria mást, a vers a mait	1
-KI22.9 mas_helyet_idez	nyitott: egy tanú: a kiírt héber szó	1
+KI22.9 mas_helyet_idez	a régi hely a mai angolban nem áll	20
+KI22.9 mas_helyet_idez	az angolban rendezve	16
+KI22.9 mas_helyet_idez	írható, MÁS alakkal	14
+KI22.9 mas_helyet_idez	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen	1
 KI22.9 mas_helyet_idez	nyitott: eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll	1
-KI22.9 vegyes	írható, a javasolt alakkal	36
-KI22.9 vegyes	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen	32
-KI22.9 vegyes	nyitott: eldöntetlen	23
-KI22.9 vegyes	nyitott: eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll	8
-KI22.9 vegyes	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll	8
-KI22.9 vegyes	írható, MÁS alakkal	7
-KI22.9 vegyes	az angolban rendezve	4
-KI22.9 vegyes	a régi hely a mai angolban nem áll	4
+KI22.9 vegyes	az angolban rendezve	49
+KI22.9 vegyes	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen	34
+KI22.9 vegyes	nyitott: eldöntetlen	14
+KI22.9 vegyes	a régi hely a mai angolban nem áll	13
+KI22.9 vegyes	írható, a javasolt alakkal	10
+KI22.9 vegyes	írható, MÁS alakkal	4
+KI22.9 vegyes	nyitott: eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll	3
 KI22.9 vegyes	a mai hely jó: a szó a versben áll	2
-KI22.9 vegyes	nyitott: egy tanú: a kiírt héber szó || A MAGYAR ELTÉR: ott a javaslat áll	2
-KI22.9 vegyes	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs || A MAGYAR ELTÉR: ott a javaslat áll	2
 KI22.9 vegyes	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs	1
-KI22.9 vegyes	nyitott: két tanú || A MAGYAR ELTÉR: ott a javaslat áll	1
 KI22.9 vegyes	nyitott: ellentmondó: a kiírt héber szó harmadik helyen áll || A MAGYAR ELTÉR: ott a javaslat áll	1
 KI22.9 vegyes	nyitott: egy tanú: a kiírt héber szó	1
-KI22.9 új szórend	két tanú	125
-KI22.9 új szórend	csak Sefaria	112
+KI22.9 új szórend	két tanú	126
+KI22.9 új szórend	csak Sefaria	111
 KI22.9 új szórend	ellentmondó	4
 KI22.9 új szórend	eldöntetlen	3
 KI22.9 új szórend	két tanú: azonos_vazu_szavak	2
 KI22.9 új szórend	csak Sefaria: zárójel a futamban	2
 KI22.9 új szórend	a mai jelöltek közt nincs	2
 KI22.9 új szórend	csak vers	1
-KI23.9 nyitott harmadik alak	a mai szövegben áll	40
+KI23.9 nyitott harmadik alak	a mai szövegben áll	47
 KI23.9 vakon eldöntetlen	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen	11
 KI23.9 vakon eldöntetlen	írható, a javasolt alakkal	11
 KI23.9 vakon eldöntetlen	nem igehely alakú sor	2
@@ -75,28 +60,24 @@ a terv kiesett szórendjei	eldöntetlen	6
 a terv kiesett szórendjei	a mai jelöltek közt nincs	5
 a terv kiesett szórendjei	csak Sefaria: zárójel a futamban	3
 a terv kiesett szórendjei	ellentmondó	1
-elszámolás: ellentmondó	a régi hely a mai angolban nem áll	53
-elszámolás: ellentmondó	az angolban rendezve	5
+elszámolás: ellentmondó	a régi hely a mai angolban nem áll	51
+elszámolás: ellentmondó	az angolban rendezve	8
 elszámolás: ellentmondó	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs	3
-elszámolás: ellentmondó	nyitott: ellentmondó: a Sefaria mást, a vers a mait || A MAGYAR ELTÉR: ott a javaslat áll	1
-elszámolás: kihagyott, nem_all_a_magyarban	az angolban rendezve	58
-elszámolás: kihagyott, nem_all_a_magyarban	a régi hely a mai angolban nem áll	2
+elszámolás: kihagyott, nem_all_a_magyarban	az angolban rendezve	59
+elszámolás: kihagyott, nem_all_a_magyarban	a régi hely a mai angolban nem áll	1
 elszámolás: kihagyott, tobbszor_all_a_szakaszban	a régi hely a mai angolban nem áll	3
-elszámolás: valószínű	az angolban rendezve	290
-elszámolás: valószínű	a régi hely a mai angolban nem áll	106
+elszámolás: valószínű	az angolban rendezve	294
+elszámolás: valószínű	a régi hely a mai angolban nem áll	103
 elszámolás: valószínű	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs	3
 elszámolás: valószínű	nyitott: ellentmondó: a Sefaria mást, a vers a mait	2
 elszámolás: valószínű	írható, MÁS alakkal	2
-elszámolás: valószínű	nyitott: eldöntetlen || A MAGYAR ELTÉR: ott a javaslat áll	1
 elszámolás: valószínű	az angolban rendezve, a magyarban a régi áll	1
 elszámolás: valószínű	írható, a javasolt alakkal	1
 elszámolás: valószínű	nyitott: a mai helyet tanú igazolja, vagy tanú nélkül eldöntetlen	1
-nem létező vers (mai szöveg)	írható, a javasolt alakkal	284
-nem létező vers (mai szöveg)	nyitott: eldöntetlen	143
-nem létező vers (mai szöveg)	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs	34
-nem létező vers (mai szöveg)	nyitott: két tanú	11
-nem létező vers (mai szöveg)	nyitott: ellentmondó: a kiírt héber szó harmadik helyen áll	2
+nem létező vers (mai szöveg)	írható, a javasolt alakkal	163
+nem létező vers (mai szöveg)	nyitott: eldöntetlen	111
+nem létező vers (mai szöveg)	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs	27
+nem létező vers (mai szöveg)	nyitott: két tanú	9
 nem létező vers (mai szöveg)	nyitott: egy tanú: a kiírt héber szó	2
-nem létező vers (mai szöveg)	nyitott: egy tanú: a Sefaria mást ír, a szó ott sincs || A MAGYAR ELTÉR: ott a javaslat áll	2
-nem létező vers (mai szöveg)	nyitott: két tanú || A MAGYAR ELTÉR: ott a javaslat áll	2
 nem létező vers (mai szöveg)	nyitott: apokrif könyv lehet	1
+nem létező vers (mai szöveg)	nyitott: ellentmondó: a kiírt héber szó harmadik helyen áll	1

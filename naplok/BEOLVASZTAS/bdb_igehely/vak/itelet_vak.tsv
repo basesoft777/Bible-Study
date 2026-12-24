@@ -1,4 +1,4 @@
-# proveniencia: scope=a vak olvasók ítélete a kulccsal összevetve | forras=adat/bdb_szakaszok.tsv@dbda6a53cfde | ts=2026-12-23
+# proveniencia: scope=a vak olvasók ítélete a kulccsal összevetve | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 | ts=2026-12-23
 csoport	strong	sorszam	regi	uj	itelet	indok	azon
 SZSH	H7185	5	עָלֵינוּ ׳ק יָדוֺ	ק׳ יָדוֺ עָלֵינוּ	igazolt	vak olvasó: jó	S1001
 SZS	H0087	2	גּוֺיִם הַם אֲבִר	אֲבִר הַם גּוֺיִם	igazolt	vak olvasó: jó	S2001
@@ -189,7 +189,7 @@ SZ87	H4428	10	מ ׳הֵקִים על	הֵקִים מ׳ על	igazolt	vak olvasó:
 SZ2	H3947	5	בְיֶדְכֶם קְחוּ כֶּסֶף	כֶּסֶף קְחוּ בְיֶדְכֶם	igazolt	vak olvasó: jó	S3068
 SZSH	H0376	2	הַבֵּנַיִם ׳א	א׳ הַבֵּנַיִם	igazolt	vak olvasó: jó	S1069
 SZ87	H8127	5	שׁ ׳חָרַק	חָרַק שׁ׳	igazolt	vak olvasó: jó	S2069
-SZSH	H4191	5	עִמָּכֶם חָכְמָה תָּמוּת	עִמָּכֶם תָּמוּת חָכְמָה	igazolt	vak olvasó: jó	S3069
+SZ2	H4191	5	עִמָּכֶם חָכְמָה תָּמוּת	עִמָּכֶם תָּמוּת חָכְמָה	igazolt	vak olvasó: jó	S3069
 SZ87	H0310	11	ראֹשׁ הֵנִיעַ	הֵנִיעַ ראֹשׁ	nyitva	vak olvasó: a régi sorrend is elfogadható volna: Szótári ige + tárgy a többi példa mintájára; a versben viszont a tárgy áll elöl.	S1070
 SZS	H5414	15	׳נ לְ לֵב	נ׳ לֵב לְ	igazolt	vak olvasó: jó	S2070
 SZ87	H5315	13	נפשׁ הִכָּה	הִכָּה נפשׁ	igazolt	vak olvasó: jó	S3070
