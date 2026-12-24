@@ -293,7 +293,7 @@ class _Forrasok:
 
     def jelentes(self, strong):
         """A szó rövid jelentése az egy glossza-úton (GK-16); a hiányt és az elavulást az állapot gyűjti."""
-        rovid = self.rovid.jelentes(strong)
+        rovid = self.rovid.jelentes(strong, self.versek)
         if rovid.magyar is None and rovid.angol is not None:
             self.allapot.jelez(ForditasFajta.HIANYZIK, konfig.SZOTAR_ROVID, strong, konfig.MEZO_ROVID_JELENTES)
         if rovid.elavult:

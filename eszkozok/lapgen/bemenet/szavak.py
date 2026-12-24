@@ -32,7 +32,7 @@ _SZO_RX = re.compile(r'\w+')
 _VERS_KONYV_RX = re.compile(r'^(\S+) \d+:\d+$')
 _STRONG_TOKEN_RX = re.compile(r'^[HG]\d{4}[A-Za-z]?$')
 _ALAP_STRONG_RX = re.compile(r'^([HG]\d{4})[a-zA-Z]?$')
-_LEMMA_OSZLOP, _ATIRAS_OSZLOP = 3, 4
+_ALSOR_OSZLOP, _LEMMA_OSZLOP, _ATIRAS_OSZLOP = 1, 3, 4
 _LEMMA_VALASZTO = ','
 _SZOTO_OSZLOP = 'Szótő'
 _GLOSSZA_OSZLOP = 'Angol tükörfordítás'
@@ -225,6 +225,26 @@ def b10_lemmak(b):
     return b.egyszer('B10', betolt)
 
 
+def b10_heber_alsorok(b):
+    """B10 — a héber rövid szótár alsorainak címszava: {alsor (`H7451C`): a címszó összevetési kulcsai}. Egy Strong-szám
+    alatt több szó is állhat (H7451: רַע melléknév és רָעָה főnév); a kulcs a B15 `entry_id` mezőjével azonos."""
+    def betolt():
+        ki = {}
+        for utvonal in b._utvonalak('B10'):
+            for sor in b._szoveg('B10', utvonal=utvonal).split('\n'):
+                mezok = sor.split('\t')
+                if len(mezok) <= _ATIRAS_OSZLOP or not _STRONG_TOKEN_RX.match(mezok[0]) \
+                        or not mezok[0].startswith(_HEBER_ELOTAG) or not mezok[_ALSOR_OSZLOP].split():
+                    continue
+                ki.setdefault(mezok[_ALSOR_OSZLOP].split()[0], _cimszo_kulcsok(mezok[_LEMMA_OSZLOP]))
+        return ki
+    return b.egyszer('b10_heber_alsorok', betolt)
+
+
+def _cimszo_kulcsok(lemma):
+    return frozenset(_heber_kulcs(x.strip()) for x in lemma.split(_LEMMA_VALASZTO) if x.strip())
+
+
 def heber_pontozott(alak):
     """Pontozott-e a héber alak (van-e magánhangzó-, sevá- vagy dágespont): a pontozatlan alakra nincs gépi kiejtés.
     A kiejtés egy útja (GK-13): a kiejtés-modult csak ez a modul hívja."""
@@ -318,6 +338,25 @@ class Kiejtes:
         talalt = [k for k in valtozatok
                   if any(_heber_kulcs(x.strip()) in tovek for x in pontos[k][0].split(_LEMMA_VALASZTO))]
         return pontos[talalt[0]] if len(talalt) == 1 else None
+
+    def cimszo_alsor(self, strong, versek, alsorok, fo):
+        """Annak a szótári alsornak az azonosítója, amelynek a rövid jelentése a kiírt címszó (`szotari`) mellé való
+        (H7451, F241-KI25.1). Az `alsorok` a szó alsorai a szótár rendjében, a `fo` a tábla fő sora. Ha a fő sor másik
+        szóé, mint a kiírt címszó (H7451: a cím רַע, a fő sor a רָעָה), a kiírt címszó első alsora áll, feltéve hogy a
+        megadott versekben ez a szó legalább annyiszor szerepel, mint a fő soré; különben a fő sor marad (a H7497
+        verseiben a רְפָאִים a gyakoribb)."""
+        szo = self.szotari(strong, versek)
+        if szo is None or not versek:
+            return fo
+        cimszavak = b10_heber_alsorok(self._b)
+        kiirt, foe = _cimszo_kulcsok(szo.alak.ertek), cimszavak.get(fo, frozenset())
+        if kiirt & foe:
+            return fo
+        sajat = next((a for a in alsorok if kiirt & cimszavak.get(a, frozenset())), None)
+        tovek = [_heber_kulcs(s[3]) for kod in dict.fromkeys(v.kod for v in versek)
+                 for s in self._tahot.sorok(kod) if s[0] == strong.kod]
+        db = sum(1 for t in tovek if t in kiirt)
+        return sajat if sajat is not None and db and db >= sum(1 for t in tovek if t in foe) else fo
 
     def szotari(self, strong, versek=()):
         """A szó szótári alakja (lemma) és kiejtése; None, ha a szótárban nincs ilyen szó. A kiejtés None, ha
