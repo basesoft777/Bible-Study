@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+@@FEJLEC@@
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kísérleti olvasó: Jónás 1</title>
+<style>
+@@STILUS@@
+</style>
+</head>
+<body>
+<header class="felso">
+<div class="cimsor"><h1>Kísérleti olvasó: Jónás 1</h1>
+<button type="button" id="sugo-gomb" aria-expanded="false">Hogyan kísérletezz</button></div>
+<div id="sugo" hidden><p>Bal oldalt kapcsold be és ki az adatblokkokat, lekérdezéseket és formákat, és válaszd meg, hol jelenjen meg egy-egy blokk. Koppints egy szóra vagy egy vers számára, hogy lásd, mi tartozik hozzá a jobb oldali panelen. Ha kialakult, ami neked a legjobb, a „Választásaim exportja” gombbal mentsd el: a böngésző a választást addig is megőrzi.</p></div>
+<div class="eszkozsor" id="eszkozsor"></div>
+<div class="mobilsor"><button type="button" data-lap="vezerlo">Kapcsolók</button><button type="button" data-lap="panel">Részletek</button></div>
+</header>
+<div class="racs">
+<aside class="vezerlo" id="vezerlo" aria-label="Kapcsolók"><button type="button" class="lapzar" data-zar="vezerlo">Bezárás</button><div id="vez-test"><p class="megj">Az adatok betöltése…</p></div></aside>
+<main class="kozep" id="kozep">
+<nav id="morzsa" class="morzsa" aria-label="Morzsamenü"></nav>
+<div id="kalauz"></div>
+<div id="fejezet-felett"></div>
+<div id="versek" class="versek">
+@@VERSEK@@
+</div>
+<div id="parhuzam" hidden></div>
+<div id="fejezet-alatt"></div>
+</main>
+<aside class="panel" id="panel" aria-label="Részletek"><button type="button" class="lapzar" data-zar="panel">Bezárás</button><div id="panel-fej"></div><div id="panel-fulek" role="tablist"></div><div id="panel-test" role="tabpanel"></div></aside>
+</div>
+<div id="sav" hidden></div>
+<div id="elofordulas-sav" hidden></div>
+<div id="buborek" hidden></div>
+<div id="felugro" role="dialog" aria-label="Felugró kártya" hidden></div>
+<div id="reteg" role="dialog" aria-modal="true" hidden></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script type="application/json" id="adat">@@ADAT@@</script>
+<script type="application/octet-stream" id="adat-nagy">@@NAGY@@</script>
+<script>
+@@SCRIPT@@
+</script>
+</body>
+</html>

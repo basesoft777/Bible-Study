@@ -1261,19 +1261,21 @@ class Kivonat:
             for s in sorted({x.split('@')[0] for x, h in blokk[kid]['adat'].items() if h and 'en-maradek' in h}):
                 ki.append({'kartya': kid, 'strong': s, 'ig': None, 'leiras': 'a magyar szócikkben fordítatlan angol részlet maradt', 'forras': 'gépi keresés (angol.py)',
                            'megszunt': False})
-        return ki + mintaolvasas_hibak(ki)
+        return ki + mintaolvasas_hibak(ki, {ig: self.vers_strongok(ig) for ig in self.versek})
 
 
-def mintaolvasas_hibak(eddigi):
-    """A mintaolvasás (brief 5. lépés) leletei; ami az ismert hibák közt már áll, nem ismétlődik."""
+def mintaolvasas_hibak(eddigi, strongok):
+    """A mintaolvasás (brief 5. lépés) leletei (`*`: a szó minden helyén); ami az ismert hibák közt már áll, nem ismétlődik."""
     van = {(h.get('strong'), h['ig']) for h in eddigi}
     ki = []
     with open(MINTA, encoding='utf-8') as f:
         for sor in f:
             c = sor.rstrip('\r\n').split('\t')
-            if sor.startswith('#') or c[0] == 'strong' or (c[0], c[1]) in van:
+            if sor.startswith('#') or c[0] == 'strong':
                 continue
-            ki.append({'strong': c[0], 'ig': c[1], 'leiras': '%s: %s' % (c[2], c[3]), 'forras': MINTA_FORRAS, 'megszunt': False})
+            for ig in [x for x in strongok if c[0] in strongok[x]] if c[1] == '*' else [c[1]]:
+                if (c[0], ig) not in van:
+                    ki.append({'strong': c[0], 'ig': ig, 'leiras': '%s: %s' % (c[2], c[3]), 'forras': MINTA_FORRAS, 'megszunt': False})
     return ki
 
 
@@ -1282,7 +1284,7 @@ def csak_mintaolvasas(ut):
     with open(ut, encoding='utf-8') as f:
         d = json.load(f)
     alap = [h for h in d['ismert_hibak'] if h['forras'] != MINTA_FORRAS]
-    d['ismert_hibak'] = alap + mintaolvasas_hibak(alap)
+    d['ismert_hibak'] = alap + mintaolvasas_hibak(alap, {v['ig']: {t['s'] for t in v['el']} for v in d['versek']})
     kis_ir(ut, d)
     print('kész: %d ismert hiba' % len(d['ismert_hibak']))
 
