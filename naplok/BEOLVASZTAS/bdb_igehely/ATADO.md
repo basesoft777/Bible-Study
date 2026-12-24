@@ -2,13 +2,15 @@
 
 **Állapot:** a KI23.5 listája kész (9772 csere, a próbán 0 elutasított), a KI23.7 előkészítve; független Opus-kör egyikre sem volt. Adattábla nem változott, PR nincs. **Csere oka:** a gazda kontextusa 600 ezer token (a plafon 300 ezer), ezért új munkát nem kezdett.
 
+**bdb_jel/ szabad** (a KI23.7 kódolója végzett, 2026-12-24). Az utód briefje: `~/.pardes/briefek/SZAL_C_utod_brief.md`.
+
 - Ág: `claude/f241-ki23-5-szal`, munkafa `~/wt-f241-ki23-5-szal` (VPS), alap: gyűjtőág af58be493. A gyűjtőágat csak a kapitány kérésére hozd be.
 - Brief: `~/.pardes/briefek/SZAL_C_brief.md`; döntések: `KI23_5_dontesek.md`, `KI23_7_dontesek.md` (ugyanott) és `dontesek/uj/f241-ki23-5-szal.md`. Kapitány: local_fb3b42c6-b35f-432f-a1dc-9d645a0f7915 (a brief fejléce az irányadó).
 - Környezet: `PARDES_TANU_BDB=/home/biblialex/tanu_archivum/pardes_tanu/bdb/api`, `KI235_SCRATCH=~/.pardes/ki23_5`, `KI235_TS=<nap>`.
 - Specifikációk és egyszeri szkriptek: `spec/`. A kódolás Sonnet-alágensé, az olvasás friss Opus-olvasóé.
 
 ## Hátra, sorrendben (2026-12-24 este; alágens vagy mérés már nem fut, mindkét mappa az utódé)
-1. **A KI23.5 független Opus-köre** friss sessionből (`spec/opus_kor.md`; `csere/ki23_5.tsv`, 9772 csere, 8d0ada9f7). Nem vár semmire. A javítást teszt igazolja.
+1. **A KI23.5 független Opus-köre: a kapitány indítja** (a `proba9` klónt nem szabad törölni vagy írni; `spec/opus_kor.md`; `csere/ki23_5.tsv`, 9772 csere, 8d0ada9f7). Nem vár semmire. A javítást teszt igazolja.
 2. **A kapitány jelzése a javított #1513-fejről** (21f957b96 még nem végleges). Utána: a KI23.5 foltjai újraillesztve és tesztelve; a rövidítőjelek beadható listája (`ok` = csoportkód, `indok` = döntés, `k/n`), az `alaki_mintak.tsv` és az `alaki_iteletek.tsv` foltja. Nézd meg, hogy a fej elfogadja-e a JAHVE csoportot és az 50 alatti, teljesen olvasott G0-t (19 angol, 21 magyar).
 3. **„[…]” jel** (DT-F241kibdca): a minta kész, mindhárom nyelv átment (arab 49/50, szír 50/50, etióp 6/6, kontroll 16/16; `bdb_jel/vak/kulcs_kieses.tsv`, `valasz_k1.tsv`, `valasz_k2.tsv`). Írandó: a beadható lista (csak jel) és a kapu foltja zárt listával, bukó próbával. Nyitva: H6808 sz2 magyar. Ahol egy „[…]” két kiesett szó mellett áll, a pontokat és a jeleket össze kell számolni, dupla jel ne legyen.
 4. **A `nyitott.tsv` három új oszlopa** (tabla, nyelv, cella_hash; hiányzónál `-`).
