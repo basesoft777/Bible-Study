@@ -1,0 +1,139 @@
+azon	eredmeny	tanu	idezet	megjegyzes
+ig-002/1	cafolt	S:0b1bdebc62432c5c723ac628884726f5.json	e.g. CIS 3:22; 14:5; 93:3 (האל)	harmadik alak: CIS 93:3 (föníciai felirat, nem bibliai könyv; a könyvnév törlendő)
+ig-032/1	igazolt	V:Zsolt 74:11	מִקֶּרֶב חֵיקְךָ כַלֵּה	a 2Sám-nak nincs 74. fejezete; a מִן terhes szerkezete igével; a héber מִן cikk nincs a Sefaria-archívumban
+ig-033/1	igazolt	V:Zsolt 76:7	מִגַּעֲרָתְךָ אֱלֹהֵי יַעֲקֹב נִרְדָּם	a Jóbnak nincs 76. fejezete; a környezet מגערת-sora (18:16 után)
+ig-046/1	igazolt	S:02a4c3b7418f67a972ce779842d57d15.json; V:Zsolt 80:8	Korahite 9 (out of 12), and Asaph 7 + 80:8 [𝔊] | אֱלֹהִים צְבָאוֹת הֲשִׁיבֵנוּ	zsoltárkönyvi (Ászáf-)számlálás, 80. fejezet csak a Zsoltárokban; a szela itt a LXX-é
+ig-047/1	cafolt	S:844edc2500cb471c7038013084098ba4.json; V:Ézs 65:13	Is 65:8, 9, 13(×3), 14; עֲבָדֶיךָ 1 K 8:23 | הִנֵּה עֲבָדַי יֹאכֵלוּ	harmadik alak: Isa 65:13; a könyv jó, a fejezetszám hibás; a Zsolt 69:13-ban nincs עבד
+ig-047/2	cafolt	S:844edc2500cb471c7038013084098ba4.json; V:Ézs 65:14	Is 65:8, 9, 13(×3), 14; עֲבָדֶיךָ 1 K 8:23 | הִנֵּה עֲבָדַי יָרֹנּוּ	harmadik alak: Isa 65:14; a könyv jó, a fejezetszám hibás; a Zsolt 69:14-ben nincs עבד
+ig-060/1	cafolt	S:9224f2e5ea523f0353168e7c93ac7dbf.json; V:Zsolt 106:47	Ne 1:9 ψ 106:47 cf. ‖ 1 Ch 16:35 | וְקַבְּצֵנוּ מִן הַגּוֹיִם	harmadik alak: Psa 106:47; a könyvcsere (Neh→Psa) helyes, de a 106:4 szám is hibás, a 106:4-ben nincs קבץ
+ig-067/1	cafolt	S:4590aceb13557d533e9d2ba4ecaf7ac8.json; V:Ézs 66:14	abs. Is 35:1; 65:18 (both ‖ גִּיל), 64:4 | וְשָׂשׂ לִבְּכֶם	a Sefaria itt könyvnév nélkül 68:14-et ír az Is-sor folytatásaként; a Zsolt 68:14-ben nincs שׂושׂ; harmadik alak valószínűleg: Isa 66:14 (a szám hibás, a könyv jó)
+ig-068/1	igazolt	S:31b66a80e17448d6f05c21ce50e2887e.json; V:Zsolt 75:1	in ψ-titles: †57:1; 58:1; 59:1; 75:1 | אַל תַּשְׁחֵת מִזְמוֹר	
+ig-079/1	igazolt	S:9ef0dc6ab9f6bae3953014eff39ad2f0.json; V:Zsolt 143:6	(cf. Is 26:8), 143:6 Dn 11:27 | נַפְשִׁי כְּאֶרֶץ עֲיֵפָה לְךָ	az Ézsaiásnak nincs 143. fejezete; a sor zsoltárhelyeket folytat
+ig-081/1	igazolt	V:Zsolt 104:25	וְאֵין מִסְפָּר	a Jóbnak nincs 104. fejezete; a környezet héberje (מסמר) maga is romlott
+ig-082/1	igazolt	V:Zsolt 72:8	וְיֵרְדְּ מִיָּם עַד יָם	az 1Kir-nek nincs 72. fejezete; névelő nélküli ים, ahogy a környezet mondja
+ig-082/2	igazolt	V:Zsolt 59:7	וִיסוֹבְבוּ עִיר	az 1Kir-nek nincs 59. fejezete; névelő nélküli עיר
+ig-086/1	igazolt	S:140a9f4e1dc1bc19aa1e4750fe225b1b.json	be read aloud (cf. Qal 4): impers.	a nyitó zárójel a Sefariában megvan
+ig-095/1	cafolt	V:Zsolt 45:14	כָּל כְּבוּדָּה בַת מֶלֶךְ	harmadik alak: Zsolt 45:14; a sor a névelő nélküli מֶלֶךְ-et idézi, az Ez 45:14-ben nincs מלך
+ig-095/2	cafolt	V:Zsolt 45:16	בְּהֵיכַל מֶלֶךְ	harmadik alak: Zsolt 45:16; az Ez 45:16-ban nincs מלך
+ig-099/1	igazolt	S:9ef0dc6ab9f6bae3953014eff39ad2f0.json; V:1Móz 41:47	(cf. Hb 1:6); 41:47 לִקְמָצִים by handfuls | לִקְמָצִים	a Habakuknak nincs 41. fejezete
+ig-103/1	cafolt	S:a4b71f83d73e4da1a4fe5bb7e20776b5.json	Ho 2:18, 23 Is 7:18, 21, 23	harmadik alak: Hós 2:23; a könyv jó, a szám hibás
+ig-104/1	cafolt	S:a4b71f83d73e4da1a4fe5bb7e20776b5.json	Ez 3:16; 6:1; 7:1; 11:14, 17, 21, 26, 12:1, 8	a tanú az Ez-t írja; a 2Sám 11:26 nem illik (ott nincs „lett az Úr szava”). Az Ez 11 csak 25 versű, a 26-os szám a nyomtatott mű hibája lehet
+ig-108/1	cafolt	V:4Móz 23:22	כְּתוֹעֲפֹת רְאֵם לוֹ	harmadik alak: 4Móz 23:22 (a mellette álló héber ennek a versnek a szövege); a 2Kir 23:22-ben nincs
+ig-109/1	cafolt	S:b2516b745ee8d157f2be3cd8a8c5d971.json; V:1Sám 15:26	Ec 1:1, cf. 1 Sa 15:26; 2 S 5:2 | מִהְיוֹת מֶלֶךְ עַל יִשְׂרָאֵל	harmadik alak: 1Sám 15:26
+ig-111/1	cafolt	S:5eb22dc7e603989d610e284baa5fa1dd.json; V:1Kir 17:3	so 2 K 23:13; Zc 14:4), 17:3, 5. | עַל פְּנֵי הַיַּרְדֵּן	harmadik alak: 1Kir 17:3 (a zárójel előtti 1 K 11:7 folytatása)
+ig-111/2	cafolt	S:5eb22dc7e603989d610e284baa5fa1dd.json; V:1Kir 17:5	so 2 K 23:13; Zc 14:4), 17:3, 5. | עַל פְּנֵי הַיַּרְדֵּן	harmadik alak: 1Kir 17:5
+ig-114/1	cafolt	S:1936d2973a8470f29dccb47d27460a6e.json	τῷ πατρί 1 Mac 11:32); king 1 S 24:12	harmadik alak: 1Makk 11:32 (az „1Mac” már ott áll, a könyvnév fölösleges)
+ig-115/1	igazolt	S:dcbc781477021805b36908c85222608e.json	דבר(ים) Am 8:11 + 50 times	
+ig-115/2	igazolt	S:dcbc781477021805b36908c85222608e.json	דבר(ים) 1 S 3:11 + 4 times	
+ig-115/3	igazolt	S:dcbc781477021805b36908c85222608e.json	acc. דבר(ים) (54 times) Am 4:1	
+ig-115/4	igazolt	S:dcbc781477021805b36908c85222608e.json	acc. דבר(ים) Jos 1:18 + 2 times	
+ig-121/1	cafolt	S:543f4749257eca410131f0b2fb8d24a3.json	Je 4:7; 26:9; 33:10; 34:22; 44:22	harmadik alak: Jer 34:22; a könyv jó, a szám hibás
+ig-123/1	cafolt	S:08925a5f4d4e088e3a26e5ed2a38edfe.json; V:1Krón 26:16	21:15 (2 S 24:16), 26:16 (cf. אֵת 2) | עִם שַׁעַר שַׁלֶּכֶת	harmadik alak: 1Krón 26:16 (az 1 Ch 13:14 folytatása); a 2Krón 26:16-ban nincs עם
+ig-124/1	cafolt	S:0ca5f9026f8c1fed99b79c9d2dc5d7d7.json	learn to know י׳ Ho 13:4; learn (a bitter lesson) Ho 9:7	harmadik alak: Hós 13:4; a könyv jó, a szám hibás
+ig-128/1	cafolt	S:53d2204d439e2c2bf1031e69dda317c9.json	especially D, Dt 17:5, 6; 18:20; 19:12	harmadik alak: 5Móz 17:5; a könyv jó, a szám hibás
+ig-133/1	cafolt	S:2c52d7336733d2a613c031ac688d6fdc.json; V:Ézs 51:6	כְּמוֹ־כֵן Is 51:6, according to some | כְּמוֹ כֵן יְמוּתוּן	a nyers alak a jó
+ig-137/1	cafolt	S:d5139f9a082db52be471986fce3db4d0.json; V:Jób 9:6	earth Is 13:13 Jb 9:6, rock Jb 14:18 | הַמַּרְגִּיז אֶרֶץ מִמְּקוֹמָהּ	a nyers alak a jó
+ig-138/1	cafolt	S:d5139f9a082db52be471986fce3db4d0.json	Am 4:6 Ne 4:6, 7, 14 +	a nyers alak a jó
+ig-139/1	cafolt	S:d5139f9a082db52be471986fce3db4d0.json; V:Ez 43:7	כִּסְאִי Ez 43:7 | אֶת מְקוֹם כִּסְאִי	a nyers alak a jó
+ig-141/1	cafolt	S:419c16e47d34a3553c66e8427785133b.json; V:2Kir 4:43	Ex 30:31 2 K 4:43 | מָה אֶתֵּן זֶה לִפְנֵי מֵאָה אִישׁ	a nyers alak a jó
+ig-142/1	cafolt	S:419c16e47d34a3553c66e8427785133b.json; V:Jób 14:3	cf. Jb 14:3 אַף־עַל־זֶה | אַף עַל זֶה	a nyers alak a jó
+ig-144/1	cafolt	S:5b0edd0f2b9453a65541caea287b4ac7.json; V:Ézs 51:19	Ct 6:8; Is 51:19 שְׁתַּיִם הֵנָּה | שְׁתַּיִם הֵנָּה קֹרְאֹתַיִךְ	a nyers alak a jó
+ig-158/1	cafolt	S:f02e9ff0c3a7c011ad89a662daf8fe25.json	ψ 49:15 (sq. אַחֲרָיו)	a nyers alak a jó
+ig-159/1	cafolt	S:f02e9ff0c3a7c011ad89a662daf8fe25.json; V:1Kir 6:32	1 K 6:32 Klo, who reads | וַיָּרֶד עַל הַכְּרוּבִים	a nyers alak a jó
+ig-165/1	cafolt	S:411f7500f5e410e1fad1c4461ea12e75.json; V:Zsolt 30:7	Ru 4:4 ψ 30:7; 31:23; 41:5 | וַאֲנִי אָמַרְתִּי בְשַׁלְוִי	a nyers alak a jó
+ig-166/1	cafolt	S:0168f3913060946353471bd49aa43afb.json	as private property, Mi 2:2, 4; Is 5:8	harmadik alak: Mik 2:2; a könyv jó, a szám hibás
+ig-167/1	cafolt	S:7aaeed6a5dd8abd29b401185671b8a9b.json; V:Neh 1:11	(ref. to Ezra) Ne 1:11; 4:8; WisdLt | אָנָּא אֲדֹנָי	a nyers alak a jó
+ig-169/1	cafolt	S:e66c05f1db366f724bff8816bd51bab5.json; V:Péld 31:30	Pr 31:30;— [1.] fear | אִשָּׁה יִרְאַת יְהוָה	a nyers alak a jó
+ig-185/1	cafolt	S:bf8aa678988423c92b478ba4233498c2.json; V:Ézs 40:11	(cf. perhaps Is 40:11 קבץ) | יְקַבֵּץ טְלָאִים	a nyers alak a jó
+ig-186/1	cafolt	S:54bbc9f39a4cd9e3a0cb805ca4691ee0.json	Ez 45:13; 48:8, 20; Nu 15:20	harmadik alak: Ez 48:20; a könyv jó, a szám hibás
+ig-188/1	cafolt	S:8f589d7fcff48a3ef4e2f16a63e05324.json	ψ 16:4; קָרַץ שׂ׳ Pr 16:30	harmadik alak: Zsolt 16:4; a könyv jó, a szám hibás
+ig-189/1	cafolt	S:768ee4b75a57fd514bf0032cd6f4688e.json	הָעִיר 1 K 17:10; 1 Ch 19:6	harmadik alak: 1Kir 17:10; a könyv jó, a szám hibás
+ig-199/1	cafolt	S:16b7321cf218304509832fda2c04ec4e.json; V:1Kir 10:26	so read also ‖ 1 K 10:26 | וַיַּנְחֵם בְּעָרֵי הָרֶכֶב	a nyers alak a jó
+ig-204/1	igazolt	S:f07be6d9bf5dbdf7469a40817ca62c69.json; V:Zsolt 46:5	מִשְׁכְּנֵי ψ 46:6 (𝔊 Bae Du | קְדֹשׁ מִשְׁכְּנֵי עֶלְיוֹן	a könyv és a szám a Sefariában is ψ 46:6; a szó a héber szerint a 46:5-ben áll (a nyomtatott mű versszáma tér el)
+ig-211/1	cafolt	S:a2a5916984ddff81b93dad2f06c9a8ab.json	Ex 23:12 (E), 34:21 (J;	a nyers alak a jó
+ig-213/1	cafolt	S:a2a5916984ddff81b93dad2f06c9a8ab.json	25:8(×2) (H) seven sabbaths or weeks (of years)	harmadik alak: 3Móz 25:8 (kétszer a versben); a „28:8” ennek hibás ismétlése, a könyv jó
+ig-215/1	cafolt	S:c888535a522df289ea4d00a08b1904d4.json	so v 12 2 S 23:18 read	a nyers alak a jó
+ig-221/1	cafolt	S:0b2b980e1e3f96404dd79ebcd75fbf9d.json; V:1Kir 14:15	1 K 14:5 to the other side of | וְזֵרָם מֵעֵבֶר לַנָּהָר	a Sefaria a nyers 1 K 14:5-öt írja; a szó egyikben sincs (1Kir 14:5, 1Sám 14:5), a helyes vers az 1Kir 14:15
+ig-222/1	cafolt	S:e49eaab0da8e9853c4c8d7c2d1ebdb38.json; V:4Móz 21:21	(Sihon their king Nu 21:21 +; | סִיחֹן מֶלֶךְ הָאֱמֹרִי	harmadik alak: 4Móz 21:21; a könyv jó, a szám hibás
+ig-225/1	cafolt	S:9e8f5c0f34bf059c9140d58c8fe1f85c.json	only 2 K 6:13	a nyers alak a jó
+ig-226/1	cafolt	S:7e4694c88473203d6fb29e1552626352.json	Is 37:30 = סָחִישׁ (in ‖ 2 K 19:29)	a nyers alak a jó
+ig-232/1	cafolt	S:066fc4e70a81b91b50986725847c3a32.json	Is 8:1, 3, v. supr. p. 555a	a nyers alak a jó
+ig-234/1	igazolt	S:d3dd19e7a67f0a33e5f098a0082f6e71.json	Ho 4:13; 10:8 Jo 4:18 Am 9:13	Jo = Jóel (a Józsué rövidítése Jos)
+ig-235/1	cafolt	S:3c476f4a303eebc32ee0bcf71fc9d825.json; V:Bír 2:17	Jos 2:5 (J), Ju 2:17, 23 Pr 25:8 | סָרוּ מַהֵר מִן הַדֶּרֶךְ	a nyers alak a jó
+ig-239/1	igazolt	V:1Sám 21:10	וַיִּבְרַח בַּיּוֹם הַהוּא מִפְּנֵי שָׁאוּל	MT 1Sám 21:11 = Károli 21:10. FIGYELEM: a Sefaria (BDB01464) a nyers „2 S 21:11”-et írja, de a 2Sám 21:11-ben nincs ברח: a nyomtatott mű saját hibája, a csere szövegkritikai javítás
+ig-243/1	igazolt	S:10d2b26500245db2f3cb617215187aec.json	body of man ψ 90:10 Ec 9:16; 10:17	
+ig-249/1	cafolt	S:c3a026422997ea9edd49d5d02baa76d2.json	(Nu 24:21 supr. and) Is 42:11	a nyers alak a jó
+ig-261/1	cafolt	S:7f9ba6ee1ee0483084144b724937903d.json	Dt 5:17 = עֵד שָֽׁקֶר Ex 20:16	a nyers alak a jó
+ig-274/1	cafolt	S:99e599c97531f2dbe94c8a3b3e90cb37.json	Je 3:22; Jb 5:18 ψ 60:4 v. רָפָא	a nyers alak a jó
+ig-281/1	cafolt	S:bdc556c25938081c263728ffe55e4161.json	appoint, fix Ezr 7:9 emend.	a nyers alak a jó
+ig-297/1	cafolt	S:8730e39b2e11fd5f24b95d40417f5160.json; V:Préd 8:12	7:18 (with טוֹב: contrast Ru 2:22) v 22, 29; 8:12, 14; 9:1; Dn 1:8 | כִּי גַּם יוֹדֵעַ אָנִי אֲשֶׁר	harmadik alak: Préd 8:12 (az Ec 3:22 folytatása; a környezet „5Móz 2:29”-e is Préd 7:29)
+ig-297/2	cafolt	S:8730e39b2e11fd5f24b95d40417f5160.json; V:Préd 8:14	7:18 (with טוֹב: contrast Ru 2:22) v 22, 29; 8:12, 14; 9:1; Dn 1:8 | יֶשׁ הֶבֶל אֲשֶׁר נַעֲשָׂה	harmadik alak: Préd 8:14
+ig-297/3	cafolt	S:8730e39b2e11fd5f24b95d40417f5160.json	7:18 (with טוֹב: contrast Ru 2:22) v 22, 29; 8:12, 14; 9:1; Dn 1:8	harmadik alak: Préd 9:1
+ig-300/1	cafolt	S:38a846bea8d981eef9d3453eacdbdc3a.json	fulfilled Ez 12:25, 28; Dn 11:36	harmadik alak: Ez 12:28; a könyv jó, a szám hibás (az előtte álló „2Móz 12:35” is Ez 12:25)
+ig-308/1	igazolt	V:5Móz 32:47	לֹא דָבָר רֵק הוּא מִכֶּם	az 1Kir-nek nincs 32. fejezete; a mellette álló héber ennek a versnek a szövege
+ig-312/1	cafolt	S:cce7fbc44bb62c8bbe90c3c74e794838.json; V:1Móz 14:21	Gn 6:21; 12:19; 16:21; 45:19 + | וְהָרְכֻשׁ קַח לָךְ	a Sefaria a nyers 1Móz 16:21-et írja; ilyen vers nincs, a helyes vers valószínűleg 1Móz 14:21; az Ez 16:21-ben nincs לקח
+ig-343/1	cafolt	S:3585f5808cfae04dbe57ebdb822c991a.json	מוֹרֶיךָ Is 30:20(×2)	a nyers alak a jó
+ig-397/1	cafolt	S:2c1f6284830253747a0246b1708d36ef.json	1 S 22:1 2 S 23:13 1 Ch 11:15	a nyers alak a jó
+ig-417/1	cafolt	S:ea8b98e64abfb5ee085f609355fc2bf4.json	(seventh day in ‖ 2 K 25:8)	a nyers alak a jó
+ig-426/1	igazolt	S:b7cd5a60c254219c82d7235526249061.json; V:Mal 4:1	v Mal 3:19 (‖ עֹשֵׁה רִשְׁעָה) | וְהָיוּ כָל זֵדִים	MT 3:19 = Károli 4:1
+ig-431/1	cafolt	S:9054d4b6cd8d82ecbfdc1f40b6c864b6.json	Ju 14:15 read הֲלֹם for הֲלֹא	a nyers alak a jó
+me-002/1	igazolt	S:f9a2f6b5da2adcbc09428dc470faa995.json	אדני המלך the God of my lord the king 1 K 1:36	
+me-002/2	igazolt	S:f9a2f6b5da2adcbc09428dc470faa995.json	אדני המלך the God of my lord the king 1 K 1:36	
+me-028/1	igazolt	S:4c715b0fe1e50b492c528e83c3e78b39.json	אֶרֶץ מִדְיָן the land of Midian Ex 2:15	
+me-028/2	igazolt	S:4c715b0fe1e50b492c528e83c3e78b39.json	אֶרֶץ מִדְיָן the land of Midian Ex 2:15	
+me-037/1	igazolt	S:e73e4a82de88b8fd9400cb1e28168837.json	שׁוֹר וּמְרִיא 2 S 6:13	
+me-037/2	igazolt	S:e73e4a82de88b8fd9400cb1e28168837.json	שׁוֹר וּמְרִיא 2 S 6:13	
+me-038/1	igazolt	S:2e12a15384a608ee3b7e910aafe6c3db.json	מַרְכְּבוֹת כְּבוֹדֶ֑ךָ Is 22:18 (iron.)	a mellette álló בְּבוֺדֶךָ is hibás, helyesen כְּבוֹדֶךָ
+me-038/2	igazolt	S:2e12a15384a608ee3b7e910aafe6c3db.json	מַרְכְּבוֹת כְּבוֹדֶ֑ךָ Is 22:18 (iron.)	a mellette álló בְּבוֺדֶךָ is hibás, helyesen כְּבוֹדֶךָ
+me-044/1	igazolt	S:afa08ab115c13080e40a030426fcba30.json	Ju 16:2 עַד אוֹר הַבֹּקֶר וַהֲרַגְנוּהוּ	
+me-044/2	igazolt	S:afa08ab115c13080e40a030426fcba30.json	Ju 16:2 עַד אוֹר הַבֹּקֶר וַהֲרַגְנוּהוּ	
+me-083/1	igazolt	S:e169abf7ce516da395ffe9c911c405ee.json	Impf. 3 fs. תִּשָּׁמֵר Ju 13:13	
+me-083/2	cafolt	S:e169abf7ce516da395ffe9c911c405ee.json	Imv. ms. הִשָּׁמֵר Is 7:4	harmadik alak: הִשָּׁמֵר (imperativus, He kezdőbetűvel); a javaslat csak a záró betűt javítja
+me-083/3	igazolt	S:e169abf7ce516da395ffe9c911c405ee.json	Impf. 3 fs. תִּשָּׁמֵר Ju 13:13	
+me-083/4	cafolt	S:e169abf7ce516da395ffe9c911c405ee.json	Imv. ms. הִשָּׁמֵר Is 7:4	harmadik alak: הִשָּׁמֵר (imperativus, He kezdőbetűvel); a javaslat csak a záró betűt javítja
+me-084/1	igazolt	S:f00192bc591813d453f2b2309f375a3c.json	to deliver Isr., שׁפט ישׂראל Ju 3:10	
+me-088/1	cafolt	S:e41f86ec0cf4684467a762063d25be26.json; V:3Móz 7:33	Lv 3:5, 8, 13; 6:7, 11; 7:10, 33 Jos 21:10 | מִבְּנֵי אַהֲרֹן	harmadik alak: 3Móz 7:33; a könyv jó, a szám hibás
+me-093/1	igazolt	S:31b66a80e17448d6f05c21ce50e2887e.json	in ψ-titles: †57:1; 58:1; 59:1; 75:1	
+me-093/2	igazolt	S:31b66a80e17448d6f05c21ce50e2887e.json	in ψ-titles: †57:1; 58:1; 59:1; 75:1	
+me-093/3	igazolt	S:31b66a80e17448d6f05c21ce50e2887e.json	in ψ-titles: †57:1; 58:1; 59:1; 75:1	
+me-094/1	igazolt	S:6f3604108fe3e1c48f0e518d15a563d2.json	Dt 22:14, cf. v 19 Ne 6:13	
+me-094/2	igazolt	S:6f3604108fe3e1c48f0e518d15a563d2.json; V:5Móz 22:19	Dt 22:14, cf. v 19 Ne 6:13 | הוֹצִיא שֵׁם רָע	
+me-095/1	igazolt	S:f9a2f6b5da2adcbc09428dc470faa995.json; V:Zsolt 108:14	108:2, 6, 8, 12(×2), 14 Jb 5:8 | בֵּאלֹהִים נַעֲשֶׂה חָיִל	
+me-096/1	igazolt	S:0b1bdebc62432c5c723ac628884726f5.json	only in Job (†3:22; 5:26; 15:22; 29:19)	
+me-096/2	igazolt	S:0b1bdebc62432c5c723ac628884726f5.json	only in Job (†3:22; 5:26; 15:22; 29:19)	
+me-096/3	igazolt	S:0b1bdebc62432c5c723ac628884726f5.json	only in Job (†3:22; 5:26; 15:22; 29:19)	a környezet „1Sám 15:22”-je is Jób 15:22
+me-097/1	igazolt	S:0b1bdebc62432c5c723ac628884726f5.json	to sell Gn 37:36, etc.	
+me-100/1	igazolt	S:a4b71f83d73e4da1a4fe5bb7e20776b5.json	Ex 12:30 (J) and there arose a great cry	
+me-105/1	igazolt	S:a4b71f83d73e4da1a4fe5bb7e20776b5.json	2 S 8:10; 20:26; 1 K 10:6	
+me-106/1	igazolt	S:0b2b980e1e3f96404dd79ebcd75fbf9d.json	Gn 30:38 cf. Ez 42:12	
+me-108/1	igazolt	S:b2516b745ee8d157f2be3cd8a8c5d971.json	abs. Gn 36:31 +	
+me-109/1	igazolt	S:3c1cb9a47789225607de0c031d246956.json	31:3 Lv 14:34 Dt 17:14	
+me-110/1	igazolt	S:5eb22dc7e603989d610e284baa5fa1dd.json; V:2Krón 36:12	34:27 [‖ 2 K 22:19 מפני], 36:12; crying for help | לֹא נִכְנַע מִלִּפְנֵי יִרְמְיָהוּ	a 2Kir-nek nincs 36. fejezete
+me-111/1	igazolt	S:a594889d38a856dd9d7a61547716d74a.json	1 S 10:4; 22:10 2 K 22:10 Lv 5:16	
+me-113/1	igazolt	S:a594889d38a856dd9d7a61547716d74a.json	offering to (לְ) idols Ez 6:13	
+me-113/2	igazolt	S:a594889d38a856dd9d7a61547716d74a.json	consecrate, dedicate to (לְ) י׳ 1 S 1:11	
+me-116/1	igazolt	S:da18ec01475e2a7d5349fb72d36d041c.json	2 Ch 28:22; 32:12 (diff. from 2 K 18:22), v 30; 33:23 Ezr 7:6	a 2Kir-nek nincs 33. fejezete; a környezet „18:30”-a 2Krón 32:30
+me-117/1	igazolt	S:da18ec01475e2a7d5349fb72d36d041c.json	often in Pr, as 10:18, 22, 24; 11:28; 13:13; 19:21; 22:9; 24:12	
+me-117/2	igazolt	S:da18ec01475e2a7d5349fb72d36d041c.json	often in Pr, as 10:18, 22, 24; 11:28; 13:13; 19:21; 22:9; 24:12	
+me-117/3	igazolt	S:da18ec01475e2a7d5349fb72d36d041c.json	often in Pr, as 10:18, 22, 24; 11:28; 13:13; 19:21; 22:9; 24:12	
+me-117/4	igazolt	S:da18ec01475e2a7d5349fb72d36d041c.json	often in Pr, as 10:18, 22, 24; 11:28; 13:13; 19:21; 22:9; 24:12	
+me-117/5	igazolt	S:da18ec01475e2a7d5349fb72d36d041c.json	often in Pr, as 10:18, 22, 24; 11:28; 13:13; 19:21; 22:9; 24:12	
+me-117/6	igazolt	S:da18ec01475e2a7d5349fb72d36d041c.json	often in Pr, as 10:18, 22, 24; 11:28; 13:13; 19:21; 22:9; 24:12	
+me-117/7	igazolt	S:da18ec01475e2a7d5349fb72d36d041c.json	often in Pr, as 10:18, 22, 24; 11:28; 13:13; 19:21; 22:9; 24:12	
+me-121/1	igazolt	S:1936d2973a8470f29dccb47d27460a6e.json	Gn 28:7 (P), 50:1, 5 1 K 19:20	
+me-121/2	igazolt	S:1936d2973a8470f29dccb47d27460a6e.json	Gn 28:7 (P), 50:1, 5 1 K 19:20	
+me-124/1	igazolt	S:575a34c844411e2a7264cf532c872516.json	1 K 14:31; 15:8 = 2 Ch 12:16	
+me-132/1	igazolt	S:0ca5f9026f8c1fed99b79c9d2dc5d7d7.json	2 S 19:36, cf. Dt 1:39 (no בֵּין)	
+me-133/1	igazolt	S:0ca5f9026f8c1fed99b79c9d2dc5d7d7.json	25:4 (‖ לַמְּדֵנִי), v 14 (on inf. c. לְ	
+me-138/1	igazolt	S:53d2204d439e2c2bf1031e69dda317c9.json	Ex 11:5; 12:33 (J), 28:35	
+me-139/1	cafolt	S:53d2204d439e2c2bf1031e69dda317c9.json	14:35; 17:14, 25, 28; 18:3, 32; 26:11, 61 (P)	harmadik alak: 4Móz 17:25 (MT; Károli 17:10); a könyv jó, a szám hibás
+me-140/1	igazolt	V:1Sám 17:50	וַיַּךְ אֶת הַפְּלִשְׁתִּי וַיְמִיתֵהוּ	a Józs 17 csak 18 versű; a Sefaria (BDB05203) könyvnév nélkül írja: „Jos 10:26; 11:17; 17:50 +”; párviadal, הכּה + המית, ahogy a környezet mondja
+me-142/1	igazolt	S:0853691f80c2df6c7d48e0872ab9cf8c.json	abs. Gn 2:23 +; cstr.	
+me-146/1	cafolt	S:d5139f9a082db52be471986fce3db4d0.json	Ez 41:11b place of the uncovered space	a nyers alak a jó
+me-147/1	cafolt	S:d5139f9a082db52be471986fce3db4d0.json	1 K 8:29(×2), 30, 35 = 2 Ch 6:20	a nyers alak a jó
+me-148/1	cafolt	S:419c16e47d34a3553c66e8427785133b.json	Ne 2:2 Ec 1:17; 2:15	a nyers alak a jó
+me-149/1	cafolt	S:419c16e47d34a3553c66e8427785133b.json	Gn 7:1 בַּדּוֹר הַזֶּה	a nyers alak a jó
+me-150/1	cafolt	S:419c16e47d34a3553c66e8427785133b.json	Je 46:7 Jb 38:2; 42:3	a nyers alak a jó
+me-151/1	igazolt	S:f83bfa0c4b33b1cdb6b2e977be78c764.json	ψ 13:6 Pr 24:17 Zc 10:7	
+me-152/1	igazolt	V:1Móz 45:7	לָשׂוּם לָכֶם שְׁאֵרִית	az 5Móz-nek nincs 45. fejezete; a Sefaria (BDB09640) itt „cstr. שׂוּם 44:7 +”-t ír könyvnév nélkül, de az 1Móz 44:7-ben nincs שׂום
+me-153/1	igazolt	S:6f3604108fe3e1c48f0e518d15a563d2.json; V:1Móz 40:15	cf. Lv 24:6 (עַל); + ב 40:15 (E) | כִּי שָׂמוּ אֹתִי בַּבּוֹר	a 3Móz-nek nincs 40. fejezete

@@ -648,8 +648,9 @@ class CsoportOszlop(unittest.TestCase):
         cls.i = {k: n for n, k in enumerate(V.FEJ)}
 
     def test_fejlec(self):
-        # F185: a `bizonyossag` a `proveniencia` után (P2)
-        self.assertEqual(V.FEJ[V.FEJ.index('szurt') + 1:], ['csoport', 'csoport_jel', 'proveniencia', 'bizonyossag'])
+        # F185: a `bizonyossag` a `proveniencia` után (P2); F241-KI23.9: a `szakasz_sorszam` az utolsó
+        self.assertEqual(V.FEJ[V.FEJ.index('szurt') + 1:],
+                         ['csoport', 'csoport_jel', 'proveniencia', 'bizonyossag', 'szakasz_sorszam'])
 
     def test_csoport_a_jelentesponton_belul(self):
         i = self.i

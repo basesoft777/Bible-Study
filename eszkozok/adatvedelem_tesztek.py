@@ -6,7 +6,10 @@ bukna; a KI23.5 előtt és a KI26.3-ban fut (a szerkesztő, 2026-12-23: „Igen,
 
 Ami a fában megvan, lefut, és a hibája buktat. A mainen már meglévő védő tesztek és a beolvasztó kötelezők: hiányuk
 (törlés, átnevezés) bukás. Hiányozni csak a `FUGGO` listán név szerint álló, még be nem olvadt tétel és a beolvasztási
-napló hiányozhat; ezeket a futás kiírja, és amint megjelennek, külön lépés nélkül futnak és buktatnak."""
+napló hiányozhat; ezeket a futás kiírja, és amint megjelennek, külön lépés nélkül futnak és buktatnak.
+
+A repón kívüli Sefaria-archívum a GitHub futtatóján nincs meg: az utómérés ott (`GITHUB_ACTIONS=true`) `--archivum-nelkul` kapcsolóval
+fut, és kiírja a kimaradt részt. Más gépen a hiányzó archívum ma is bukás."""
 import argparse
 import glob
 import os
@@ -47,7 +50,8 @@ def lepesek(gyoker):
     elif not naplok:
         hianyzik.append('utómérés: nincs beolvasztási napló (%s)' % NAPLOK)
     else:
-        fut += [('utómérés: %s' % n, [BEOLVASZTO, 'utomeres', n]) for n in naplok]
+        ci = ['--archivum-nelkul'] if os.environ.get('GITHUB_ACTIONS') == 'true' else []
+        fut += [('utómérés: %s' % n, [BEOLVASZTO, 'utomeres', n] + ci) for n in naplok]
     return fut, hianyzik
 
 

@@ -76,7 +76,7 @@ class AdatvedelemTeszt(unittest.TestCase):
     def test_utomeres_naplonkent_fut_es_buktat(self):
         with tempfile.TemporaryDirectory() as g:
             kotelezok(g)
-            ir(g, A.BEOLVASZTO, "import sys\nraise SystemExit(1 if sys.argv[1:] == ['utomeres', "
+            ir(g, A.BEOLVASZTO, "import sys\nraise SystemExit(1 if sys.argv[1:3] == ['utomeres', "
                                 "'naplok/BEOLVASZTAS/rossz/naplo.tsv'] else 0)\n")
             kod, ki = self.fut(g)
             self.assertEqual(kod, 0, ki)
@@ -87,6 +87,15 @@ class AdatvedelemTeszt(unittest.TestCase):
             kod, ki = self.fut(g)
             self.assertEqual(kod, 1, ki)
             self.assertIn('BUKOTT: utómérés: naplok/BEOLVASZTAS/rossz/naplo.tsv', ki)
+
+    def test_archivum_nelkul_csak_a_githubon(self):
+        with tempfile.TemporaryDirectory() as g:
+            kotelezok(g)
+            ir(g, 'naplok/BEOLVASZTAS/jo/naplo.tsv', 'x\n')
+            for ertek, vart in (('true', True), ('', False)):
+                with mock.patch.dict(os.environ, GITHUB_ACTIONS=ertek):
+                    parancs = A.lepesek(g)[0][-1][1]
+                self.assertEqual(parancs[1:], ['utomeres', 'naplok/BEOLVASZTAS/jo/naplo.tsv'] + ['--archivum-nelkul'] * vart)
 
 
 if __name__ == '__main__':

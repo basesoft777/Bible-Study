@@ -16,6 +16,21 @@ tanúinál, és minden eltűnő elem helyén új álljon (`igazolas_hianya`).
 Tiltólista: az elvetett cserék névsora (`TILTO`); a lenyomata ugyanabban a jegyzéksorban áll. A kapu a cella nyers (a napló
 alapján álló) és végső szövegének nettó változását méri a nyers szöveg helyein (`tilto_el`): nem számít, hány sor, milyen
 sorrendben vagy melyik lánc végezte el.
+
+Engedélylista (`ENGEDELY`; a kapitány döntése, 2026-12-23): néhány törlés név szerint engedélyezett, általános kivétel nincs.
+A lista csak a rögzített átemelt lánchoz tartozik, a lenyomata a jegyzéksorban áll; hiányzó vagy eltérő lenyomatnál egy sora sem
+él. Egy törlő ATEMELT sorból a kapu a listasor törlését kiveszi (`torles_alkalmazasa`), és ami marad, azt a rendes szabályok
+szerint méri. A listasor a nyers cellára szól (`cella_hash`, `elofordulas`), `uj`-a a `regi`-ből puszta törlés, és magát is
+igazolja, fajtánként mérve (`engedely_baj`): `jel_folyamatos` (csak „[…]” jel és szóköz; a `SEFARIA_BDB` megtalált, jel és
+nem latin, nem héber írás nélküli idézete), `jel_hamis` (ugyanez, csak a `HAMIS_STRONGOK`), `kettozott_konyv` (ugyanaz a könyv
+kétszer a hivatkozás előtt), `ket_konyv` (két könyv közül egy; a megmaradó könyv+szám párt `SEFARIA_BDB` idézet együtt mutatja,
+vagy a `TAHOT` hely maga a vers), `konyvcsere` (az egyetlen fajta, ahol az `uj` nem puszta törlés: a hivatkozás előtti egy
+vagy két könyvnév, illetve `TORZ_SZAVAK` helyére egyetlen könyvnév; mindkét tanú kell: a `SEFARIA_BDB` idézet együtt mutatja a
+könyvet és a számot, a `TAHOT` hely a célvers, a `VERSTABLA` `igehely_mt` megfeleltetése szerint; a zárt `EGYTANUS` listán a
+`TAHOT` egyedül is elég; a Sefaria-idézetben a könyvnév öröklődhet egy csak számokból és elválasztójelekből álló láncon, ha a
+célversben áll a szócikk Strong-száma). A `hely_ellenorzes` oszlop a kapu által nem mért hely kézi ellenőrzése: a `HELYET_IGAZOLO`
+sorában „igazolt: …”, a többiben „-”; a kapu csak az alakját méri. `[BDB: …]` idézeten belülre nem adható. Ismeretlen fajta, hibás alak, duplikált sor: az egész
+lista hiba; a rögzített napló egyetlen sorához sem tartozó listasor hiba.
 """
 import collections
 import difflib
@@ -31,12 +46,38 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 JEL = 'ATEMELT::'
 JEGYZEK_UT = 'eszkozok/beolvaszto/atemelt_naplok.tsv'
-JEGYZEK_OSZLOPOK = ('lanc', 'naplo', 'bajt', 'sha1', 'dontes', 'tilto', 'tilto_bajt', 'tilto_sha1')
+JEGYZEK_OSZLOPOK = ('lanc', 'naplo', 'bajt', 'sha1', 'dontes', 'tilto', 'tilto_bajt', 'tilto_sha1', 'engedely',
+                    'engedely_bajt', 'engedely_sha1')
 DONTES = 'F241 D76, módosítja: D79 | 2026-12-23 | „igen”; „mehet”'       # tétel | dátum | a szerkesztő szavai, sorrendben
 LANC, NAPLO = 'bdb_pr', 'naplok/BEOLVASZTAS/bdb_pr/naplo.tsv'
 TILTO = 'naplok/BEOLVASZTAS/bdb_pr/elutasitott_cserek.tsv'
 TILTO_OSZLOPOK = ('tabla', 'kulcs', 'mezo', 'regi', 'uj', 'ok', 'forras')
 SZAKASZOK, FORDITASOK = 'adat/bdb_szakaszok.tsv', 'adat/forditasok.tsv'
+ENGEDELY = 'naplok/BEOLVASZTAS/bdb_pr/engedelyezett_torlesek.tsv'
+ENGEDELY_OSZLOPOK = ('tabla', 'kulcs', 'mezo', 'cella_hash', 'elofordulas', 'regi', 'uj', 'fajta', 'bizonyitek', 'naplo_azon',
+                    'hely_ellenorzes')
+# a kapu által nem mért hely kézi ellenőrzése: ezeknél a fajtáknál kötelező „igazolt: …”, a többinél „-”
+HELYET_IGAZOLO = ('jel_folyamatos', 'ket_konyv', 'konyvcsere')
+KEZI_ELEJE = 'igazolt: '
+FAJTAK = ('jel_folyamatos', 'jel_hamis', 'kettozott_konyv', 'ket_konyv', 'konyvcsere')
+# `konyvcsere`: a hivatkozás előtt álló torz szavak zárt listája; a tapadt alaknál az elöl álló szó megmarad
+TORZ_SZAVAK = {'Paslm': ('', 'zsolt'), 'Songs': ('', 'en'), 'Chron': ('', 'kron'),
+               'exceptHos': ('except ', 'hos'), 'pluralEzra': ('plural ', 'ezsd')}
+VERSTABLA = 'konkordancia/Karoli_versmegfeleltetes.tsv'
+HAMIS_STRONGOK = ('H2498', 'H5471', 'H5953', 'H7139')
+HAMIS_BIZONYITEK = 'D79: ismert hamis jel (dontes_elokeszites.md)'
+ISMETLES = 'ismétlés'
+# Egytanús `konyvcsere`-helyek, ZÁRT lista (tábla, kulcs, cella_hash, regi, uj). Alap: a D62 pótlása (a szerkesztő: „elég”;
+# a kapitány döntése, 2026-12-23): eldöntetlen BDB-helyen az idézett vers egyedül elég, ha egyetlen alakot igazol, és más tanú
+# nem mond ellent. Itt a `TAHOT` tétel magában is elég; a kapu méri, hogy a célversben áll a szócikk Strong-száma, a nyersben
+# álló másik könyv ugyanezen versében nem.
+EGYTANUS = frozenset((
+    (SZAKASZOK, 'strong=H3781|sorszam=2', 'd8bd1178622c8c0b049ff2b0e3f67621c1cb4445', 'Paslm Jer 74:6', 'Psa 74:6'),
+    (SZAKASZOK, 'strong=H4709|sorszam=2', '51d79569cc29a38290dc2f0bf1a71433430c3436', '(exceptHos Josh 5:1', '(except Hos 5:1'),
+    (SZAKASZOK, 'strong=H6981|sorszam=3', 'f48e8b2cde3fc6cea93f9bc6fdb79cf8eb8d59fd', 'Chron Judg 9:19', '1Chr 9:19'),
+    (FORDITASOK, 'szotar=BDB|strong=H3781|entry_id=H3781|jelentes_szam=sz2|mezo=forditas_hu',
+     'e469068407676475a6b27be298d8b40e23913e0d', 'Paslm Zsolt 74:6', 'Zsolt 74:6'),
+))
 CSERE_MEZOK = {(SZAKASZOK, 'szoveg'): None, (SZAKASZOK, 'jel'): None, (FORDITASOK, 'forditas_hu'): 'szotar=BDB'}
 
 # A napló fejlécében kért engedély csak az itt név szerint álló oszlopra és fejsorra szólhat.
@@ -528,3 +569,275 @@ def fej_kovetes(fejek, szoveg, p, regi, uj):
             q = min(helyek, key=lambda h: (abs(h - q), h))
         ki.append('%d|%s' % (q, tobbi))
     return ';'.join(ki)
+
+
+def puszta_torles(regi, uj):
+    """A `regi` azon karaktereinek sorszámai, amelyek törlése az `uj`-at adja (balról illesztve); None, ha az `uj` nem így áll
+    elő, vagy azonos a `regi`-vel."""
+    torolt, j = [], 0
+    for i, c in enumerate(regi):
+        if j < len(uj) and uj[j] == c:
+            j += 1
+        else:
+            torolt.append(i)
+    return torolt if torolt and j == len(uj) else None
+
+
+def bdb_idezetben(szoveg, a, regi, uj):
+    """Igaz, ha a `regi` (a `szoveg` `a` helyén) törlése, bármelyik egyenértékű illesztéssel, egy `[BDB: …]` idézetbe ér."""
+    elol = next((i for i, (x, y) in enumerate(zip(regi, uj)) if x != y), len(uj))
+    hatul = next((i for i, (x, y) in enumerate(zip(regi[::-1], uj[::-1])) if x != y), len(uj))
+    if puszta_torles(regi, uj) is None:                 # csere: a közös eleje és vége közti szakasz
+        tol, ig = a + elol, a + len(regi) - min(hatul, len(regi) - elol, len(uj) - elol)
+    else:
+        tol, ig = a + min(elol, len(uj) - hatul), a + max(len(regi) - hatul, elol + len(regi) - len(uj))
+    for m in re.finditer(r'\[BDB:', szoveg):
+        melyseg, veg = 0, len(szoveg)
+        for i in range(m.start(), len(szoveg)):         # a „[…]” jel is szögletes zárójel: a párt mélység szerint
+            melyseg += {'[': 1, ']': -1}.get(szoveg[i], 0)
+            if not melyseg:
+                veg = i + 1
+                break
+        if tol < veg and ig > m.start():
+            return True
+    return False
+
+
+_JEL_HELY = re.compile(r'(\s*\[…\]\s*)')
+
+
+def _csak_jel(regi, uj):
+    """Igaz, ha a két alak csak elhagyott „[…]” jelben és a mellette álló szóközben tér el, és szó, szám nem olvad össze."""
+    if uj.count('[…]') >= regi.count('[…]') or regi.count(_POTJEL) - uj.count(_POTJEL) != regi.count('[…]') - uj.count('[…]'):
+        return False
+    minta = ''.join('(?:%s|\\s*)' % re.escape(x) if i % 2 else re.escape(x) for i, x in enumerate(_JEL_HELY.split(regi)))
+    return bool(re.fullmatch(minta, uj)) and \
+        _egysegek(regi.replace('[…]', ' ')) == _egysegek(uj.replace('[…]', ' '))
+
+
+def _konyv_nevvel(sorszam, nev):
+    return 'zsolt' if not sorszam and nev[0].isupper() and ekezet_nelkul(nev) == 'zsoltar' else _konyv(sorszam, nev)
+
+
+def _konyvhelyek(s):
+    """[(tól, ig, azonosító)]: a könyvnevek helye, a záró rövidítéspont nélkül."""
+    ki = []
+    for m in _KONYV_RX.finditer(s):
+        k, tol = _konyv_nevvel(m[1] or '', m[2]), m.start()
+        if not k and m[1]:
+            k, tol = _konyv_nevvel('', m[2]), m.start(2)        # az előtte álló szám nem a könyv sorszáma
+        if k:
+            ki.append((tol, m.end(), k))
+    return ki
+
+
+def _konyvtorlesek(regi, uj):
+    """[(kieső azonosító, maradó azonosító, a hivatkozás száma)]: a hivatkozás előtt álló két szomszédos könyvnév egyikének
+    elhagyása, amely (a szóközöktől eltekintve) pontosan az `uj`-at adja."""
+    helyek, ki = _konyvhelyek(regi), []
+    for x, y in zip(helyek, helyek[1:]):
+        szam = re.match(r'\.?\s*(\d+(?::\d+)?)', regi[y[1]:])
+        if not szam or not re.fullmatch(r'\.?\s+', regi[x[1]:y[0]]):
+            continue
+        for ki_, marad in ((x, y), (y, x)):
+            veg = ki_[1] + (regi[ki_[1]:ki_[1] + 1] == '.')
+            for v in {ki_[1], veg}:
+                if ' '.join((regi[:ki_[0]] + ' ' + regi[v:]).split()) == ' '.join(uj.split()):
+                    ki.append((ki_[2], marad[2], szam[1]))
+    return ki
+
+
+def _idegen_iras(s):
+    return any(unicodedata.category(c)[0] == 'L' and unicodedata.category(c) != 'Lm'
+               and not unicodedata.name(c, '').startswith(('LATIN', 'HEBREW')) for c in s)
+
+
+def _par_az_idezetben(idezet, konyv, szam):
+    return any(k == konyv and re.match(r'\.?\s+%s(?!\d|:\d)' % re.escape(szam), idezet[ig:])
+               for _tol, ig, k in _konyvhelyek(idezet))
+
+
+def vers_bont(hely):
+    """(könyvazonosító, szám) a „Jóel 3:1” alakú helyből; None, ha nem ilyen."""
+    h = _konyvhelyek(hely)
+    return (h[0][2], hely[h[0][1]:].strip()) if len(h) == 1 and h[0][0] == 0 else None
+
+
+def _hely_a_vers(hely, konyv, szam):
+    return vers_bont(hely) == (konyv, szam)
+
+
+def _konyvtetelek(s):
+    """[(tól, ig, megmaradó előtag, azonosító)]: a könyvnevek és a zárt listás torz szavak helye."""
+    ki = [(tol, ig, '', k) for tol, ig, k in _konyvhelyek(s)]
+    for m in re.finditer(r'(?<![\w:])(?:[1-5] ?(?=Chron))?(%s)(?!\w)' % '|'.join(TORZ_SZAVAK), s):     # „1Chron”: a sorszámmal
+        if not any(tol < m.end() and m.start() < ig for tol, ig, _e, _k in ki):
+            ki.append((m.start(), m.end()) + TORZ_SZAVAK[m[1]])
+    return sorted(ki)
+
+
+def _konyvcserek(regi, uj):
+    """[(a jó könyv, a hivatkozás száma)]: az `uj` a `regi`-ből úgy áll elő, hogy a szám előtti egy vagy két könyvnév (torz szó)
+    helyére egyetlen könyvnév kerül, minden más karakter azonos, és előtte nem marad másik könyv."""
+    tetelek, ki = _konyvtetelek(regi), []
+    for i, elso in enumerate(tetelek):
+        for x in ([elso], tetelek[i:i + 2]):
+            if len(x) == 2 and (x[1][2] or not re.fullmatch(r'\.?\s+', regi[elso[1]:x[1][0]])):
+                continue
+            veg = x[-1][1]
+            for v in {veg, veg + (regi[veg:veg + 1] == '.')}:
+                p, s, eleje = regi[:elso[0]], regi[v:], elso[2]
+                szam = re.match(r'\.?\s*(\d+(?::\d+)?)', s)
+                if not szam or uj == regi or len(uj) < len(p) + len(s) or not uj.startswith(p) or not uj.endswith(s):
+                    continue
+                y = uj[len(p):len(uj) - len(s)]
+                if not y.startswith(eleje):
+                    continue
+                nev = y[len(eleje):]
+                y_t = _konyvtetelek(nev)
+                if len(y_t) != 1 or y_t[0][0] != 0 or nev[y_t[0][1]:] not in ('', '.') or y_t[0][2] or y_t[0][3] == 'kron':
+                    continue
+                if nev.rstrip('.') in TORZ_SZAVAK and not any(regi[t[0]:t[1]] == nev.rstrip('.') == 'Songs' for t in x):
+                    continue                                    # torz szó nem írható be; a `Songs` csak megmaradhat
+                if any(re.fullmatch(r'\.?\s*', p[t[1]:]) for t in _konyvtetelek(p)):
+                    continue                                    # két könyv maradna a szám előtt
+                ki.append((y_t[0][3], szam[1]))
+    return ki
+
+
+# öröklött könyvnév: a könyv és a szám között KIZÁRÓLAG számok (×n jelöléssel) és elválasztójelek
+_LANC = r'\.?\s+(?:\d+(?::\d+)?(?:\s*\u00d7\s*\d+)?[\s,;=\-\u2010-\u2015]+)+'
+
+
+def _orokolt(idezet, konyv, szam):
+    return any(k == konyv and re.match(_LANC + r'%s(?!\d|:\d)' % re.escape(szam), idezet[ig:])
+               for _tol, ig, k in _konyvhelyek(idezet))
+
+
+def engedely_baj(e, strong, tetelek, megvan, karoli, all_a_versben):
+    """A listasor saját igazolásának hibája vagy None. `tetelek`: a `bizonyitek` tanútételei (vagy None), `megvan(név, hely,
+    idézet)`: a tanú-visszakeresés; `karoli(könyv, szám)`: a BDB (MT-) szám Károli- (TAHOT-) számai; `all_a_versben(könyv,
+    Károli-szám, Strong)`: a TAHOT szerint a vers hordozza-e a Strong-számot."""
+    fajta, regi, uj = e['fajta'], e['regi'], e['uj']
+    if fajta in ('jel_folyamatos', 'jel_hamis'):
+        if not _csak_jel(regi, uj):
+            return 'a `regi` és az `uj` nem csak „[…]” jelben és szóközben tér el'
+        if fajta == 'jel_hamis':
+            if strong not in HAMIS_STRONGOK:
+                return '`jel_hamis` csak erre adható: %s' % ', '.join(HAMIS_STRONGOK)
+            return None if e['bizonyitek'] == HAMIS_BIZONYITEK else 'a `bizonyitek` nem „%s”' % HAMIS_BIZONYITEK
+        if not tetelek or len(tetelek) != 1 or tetelek[0][0] != 'SEFARIA_BDB' or tetelek[0][2] != 'igazol':
+            return 'a `bizonyitek` egy `SEFARIA_BDB::<hely>::igazol::<idézet>` tétel'
+        _nev, hely, _itelet, idezet = tetelek[0]
+        if _POTJEL in idezet:
+            return 'az idézet maga is „[…]” jelet hordoz'
+        if _idegen_iras(idezet):
+            return 'az idézetben nem latin és nem héber írás áll'
+        return None if megvan('SEFARIA_BDB', hely, idezet) else 'az idézet nincs meg: SEFARIA_BDB %s' % hely
+    if fajta == 'konyvcsere':
+        esetek = _konyvcserek(regi, uj)
+        if not esetek:
+            return 'nem egyetlen könyvnévre cseréli a hivatkozás előtti könyvnevet (torz szót), minden más változatlanul'
+        nevek = {t[0] for t in tetelek or ()}
+        egytanus = nevek == {'TAHOT'} and (e['tabla'], e['kulcs'], e['cella_hash'], regi, uj) in EGYTANUS
+        if nevek != {'SEFARIA_BDB', 'TAHOT'} and not egytanus:
+            return 'a `konyvcsere` tanúja mindkettő: `SEFARIA_BDB` és `TAHOT` tétel (egyedül a `TAHOT` csak a zárt listán)'
+        for nev, hely, itelet, idezet in tetelek:
+            if itelet != 'igazol':
+                return 'a `konyvcsere` tanúja `igazol` ítéletű'
+            if not megvan(nev, hely, idezet):
+                return 'az idézet nincs meg: %s %s' % (nev, hely)
+        # (könyv, szám, közvetlenül áll-e a Sefaria-idézetben)
+        jok = []
+        for k, szam in esetek:
+            kozvetlen = any(n == 'SEFARIA_BDB' and _par_az_idezetben(q, k, szam) for n, _h, _i, q in tetelek)
+            if egytanus or kozvetlen or any(n == 'SEFARIA_BDB' and _orokolt(q, k, szam) for n, _h, _i, q in tetelek):
+                jok.append((k, szam, kozvetlen))
+        if not jok:
+            return 'a `SEFARIA_BDB` idézete nem a beírt könyvet és számot mutatja együtt'
+        celok = [(k, szam, m, kozvetlen) for k, szam, kozvetlen in jok for m in karoli(k, szam)
+                 for n, h, _i, _q in tetelek if n == 'TAHOT' and _hely_a_vers(h, k, m)]
+        if not celok:
+            return 'a `TAHOT` hely nem a célvers (%s)' % ', '.join(
+                '%s %s -> %s' % (k, szam, '/'.join(sorted(karoli(k, szam))) or 'nincs megfeleltetés') for k, szam, _z in jok)
+        celok = [(k, szam) for k, szam, m, kozvetlen in celok if kozvetlen or all_a_versben(k, m, strong)]
+        if not celok:
+            return '%s a szócikk Strong-száma (%s) nem áll a célversben' % (
+                'az egytanús helyen' if egytanus else 'öröklött könyvnévnél', strong)
+        if egytanus:
+            for k, szam in celok:
+                for masik in sorted({t[3] for t in _konyvtetelek(regi)} - {k, 'kron'}):
+                    if any(all_a_versben(masik, m, strong) for m in karoli(masik, szam) | {szam}):
+                        return 'a nyersben álló másik könyv versében (%s %s) is áll a %s: a vers nem egyetlen alakot igazol' % (
+                            masik, szam, strong)
+        return None
+    esetek = _konyvtorlesek(regi, uj)
+    if not esetek:
+        return 'nem pontosan egy könyvnév esik ki a hivatkozás elől, változatlan szám mellett'
+    if fajta == 'kettozott_konyv':
+        if not any(ki_ == marad for ki_, marad, _szam in esetek):
+            return 'a két könyvnév nem ugyanaz a könyv'
+        return None if e['bizonyitek'] == ISMETLES else 'a `bizonyitek` nem „%s”' % ISMETLES
+    parok = [(marad, szam) for ki_, marad, szam in esetek if ki_ != marad]
+    if not parok:
+        return 'a két könyvnév ugyanaz a könyv (ez `kettozott_konyv`)'
+    if not tetelek:
+        return 'a `bizonyitek` nem tanútétel'
+    igazolt = False
+    for nev, hely, itelet, idezet in tetelek:
+        if nev not in ('SEFARIA_BDB', 'TAHOT') or itelet != 'igazol':
+            return 'a `ket_konyv` tanúja `igazol` ítéletű SEFARIA_BDB vagy TAHOT tétel'
+        if not megvan(nev, hely, idezet):
+            return 'az idézet nincs meg: %s %s' % (nev, hely)
+        igazolt = igazolt or any(_par_az_idezetben(idezet, *p) if nev == 'SEFARIA_BDB' else _hely_a_vers(hely, *p)
+                                 for p in parok)
+    return None if igazolt else 'a tanú nem a megmaradó könyvet és számot igazolja: %s' % ', '.join('%s %s' % p for p in parok)
+
+
+def torles_alkalmazasa(szoveg, honnan, p, hossz, uj, jeloltek):
+    """A sor (`szoveg[p:p+hossz]` -> `uj`) engedélyezett törlései. `honnan`: a `szoveg` karaktereinek nyers sorszáma (None: a
+    lánc írta); `jeloltek`: [(listasor, a `regi` nyers helye)], a cella érvényes listasorai. -> (a sor `regi`-je a törlések
+    elvégzése után, [a felhasznált listasorok]).
+
+    Listasor akkor tartozik a sorhoz, ha a `regi` a cellában érintetlenül áll a nyers helyén, a törlés a sor tartományába esik,
+    és a sor egyéb változása az ablakot (a szélét sem) nem érinti."""
+    nyers = {x: i for i, x in enumerate(honnan) if x is not None}
+    farok, valaszt = szoveg[p + hossz:], []
+    for e, a in jeloltek:
+        s, m = nyers.get(a), len(e['regi'])
+        if s is None or szoveg[s:s + m] != e['regi'] or honnan[s + m - 1] != a + m - 1:
+            continue
+        egyedul = szoveg[:s] + e['uj'] + szoveg[s + m:]
+        if len(egyedul) >= p + len(farok) and egyedul[:p] == szoveg[:p] and egyedul.endswith(farok):
+            t, be = puszta_torles(e['regi'], e['uj']), {}
+            if t is None:                                   # könyvcsere: a közös eleje és vége közti szakasz cserélődik
+                r, u = e['regi'], e['uj']
+                elol = next((i for i, (x, y) in enumerate(zip(r, u)) if x != y), min(len(r), len(u)))
+                hatul = next((i for i, (x, y) in enumerate(zip(r[::-1], u[::-1])) if x != y), min(len(r), len(u)))
+                hatul = min(hatul, len(r) - elol, len(u) - elol)
+                t, be = range(elol, len(r) - hatul), {s + elol: u[elol:len(u) - hatul]}
+            valaszt.append((e, s, {s + i for i in t}, be))
+    while valaszt:
+        torolt, beirt, marad = set(), {}, []
+        for x in valaszt:
+            if not (torolt | set(beirt)) & (x[2] | set(x[3])):
+                torolt |= x[2]
+                beirt.update(x[3])
+                marad.append(x)
+        ki = ''.join(beirt.get(i, '') + ('' if i in torolt else c) for i, c in enumerate(szoveg)) + beirt.get(len(szoveg), '')
+        if len(ki) < p + len(farok) or ki[:p] != szoveg[:p] or not ki.endswith(farok):
+            valaszt = marad[:-1]
+            continue
+        regi = ki[p:len(ki) - len(farok)]
+        ops = [(p + i, p + j) for op, i, j, _k, _l in difflib.SequenceMatcher(None, regi, uj, autojunk=False).get_opcodes()
+               if op != 'equal']
+
+        def erinti(x):
+            tol, ig = (h - sum(t < h for t in torolt) + sum(len(u) for t, u in beirt.items() if t < h)
+                       for h in (x[1], x[1] + len(x[0]['regi'])))
+            return any(tol <= i <= ig if i == j else i < ig and j > tol for i, j in ops)
+        jo = [x for x in marad if not erinti(x)]
+        if len(jo) == len(valaszt):
+            return regi, [x[0] for x in jo]
+        valaszt = jo
+    return szoveg[p:p + hossz], []

@@ -1,0 +1,11 @@
+# Kiegészítő sorok a minőségőrnek (M2), csak az egyértelmű esetek (F241-KI23.9).
+fajl	kulcs	iro	indok
+adat/bdb_vers_jelentes.tsv	#fejlec	claude-sonnet-5-6	új `szakasz_sorszam` oszlop; a nem fedett kulcsok csak ebben térnek el
+adat/bdb_forras_javitas.tsv	#torolt	claude-sonnet-5-6	a javítótábla beolvasztva az adatba, archívumba került (F241-BDB1)
+adat/bdb_igehely_javitas.tsv	H0479|Ezra 16:8	claude-sonnet-5-6	a javítás (Ezsd 6:8) a szakaszszövegben és a fordításban áll, a „[BDB: …]” megjegyzés a forrás alakját idézi; a sor fogyott (F241-BDB1)
+adat/bdb_igehely_javitas.tsv	H2597|Ezra 16:17	claude-sonnet-5-6	a javítás (Ezsd 6:17) a szakaszszövegben és a fordításban áll, a „[BDB: …]” megjegyzés a forrás alakját idézi; a sor fogyott (F241-BDB1)
+adat/bdb_igehely_javitas.tsv	H4427|2Ki 33:34	claude-sonnet-5-6	a javítás (2Kir 23:34) a szakaszszövegben és a fordításban áll, a „[BDB: …]” megjegyzés a forrás alakját idézi; a sor fogyott (F241-BDB1)
+adat/bdb_igehely_javitas.tsv	H5002|Jer 57:57	claude-sonnet-5-6	a javítás (Jer 51:57) a szakaszszövegben és a fordításban áll, a „[BDB: …]” megjegyzés a forrás alakját idézi; a sor fogyott (F241-BDB1)
+adat/bdb_igehely_javitas.tsv	H5046|1Ki 29:41	claude-sonnet-5-6	a javítás (1Kir 2:41) a szakaszszövegben és a fordításban áll, a „[BDB: …]” megjegyzés a forrás alakját idézi; a sor fogyott (F241-BDB1)
+adat/bdb_igehely_javitas.tsv	H5377|Obad 3:7	claude-sonnet-5-6	a javítás (Abd 1:7) a szakaszszövegben és a fordításban áll, a „[BDB: …]” megjegyzés a forrás alakját idézi; a sor fogyott (F241-BDB1)
+adat/bdb_igehely_javitas.tsv	H7223|Eccl 17:10	claude-sonnet-5-6	a javítás (Préd 7:10) a szakaszszövegben és a fordításban áll, a „[BDB: …]” megjegyzés a forrás alakját idézi; a sor fogyott (F241-BDB1)
