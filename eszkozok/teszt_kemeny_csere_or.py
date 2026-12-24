@@ -429,6 +429,13 @@ class Javitokor(Alap):
                  sor('Folytasd a munkát', ember))
         for i, u in enumerate(rossz):
             self.assertIsNotNone(self.utod(cim, 'lr%d' % i, u), i)
+        # nem string `text`: nincs hiba, a kapu zárva marad (listás csatolmány és listás `user` sor is)
+        for i, t in enumerate((5, ['ÁTVÉTEL'], None)):
+            blokkok = [{'type': 'text', 'text': t}]
+            csatolmany = sor('x', ember)
+            csatolmany['attachment']['prompt'] = blokkok
+            for j, u in enumerate((csatolmany, uzenet_sor(blokkok, ember))):
+                self.assertIsNotNone(self.utod(cim, 'ln%d%d' % (i, j), u), (t, j))
         self.assertIsNone(self.utod(cim, 'lj', sor('Átvétel', ember)))
 
     def test_e7_iras_keszenletben(self):

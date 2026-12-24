@@ -191,7 +191,8 @@ def szerep(atirat):
 def _szoveg(c):
     """A szöveg maga, vagy tartalomblokk-lista `text` blokkjai összefűzve; más alakra None."""
     if isinstance(c, list):
-        c = '\n'.join(b.get('text') or '' for b in c if isinstance(b, dict) and b.get('type') == 'text') or None
+        c = '\n'.join(b['text'] for b in c
+                      if isinstance(b, dict) and b.get('type') == 'text' and isinstance(b.get('text'), str)) or None
     return c if isinstance(c, str) else None
 
 
