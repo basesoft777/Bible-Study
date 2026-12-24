@@ -58,11 +58,11 @@ Közvetlen írás nincs (CLAUDE.md 2. szabály). A javítás egy `adat/jeloltek.
 
 ### 3.c Forrásadat (BDB/Thayer-konverzió)
 
-A javítás a meglévő javítótáblán át megy, nem a fordítás vagy a lap szövegébe:
+A javítás a forrásadat helyén történik, nem a fordítás vagy a lap szövegében:
 - BDB: a javítás helye az `adat/bdb_szakaszok.tsv` `szoveg` mezője (SEMA 2.30–2.31); nem igazolt hely: `adat/bdb_forras_jelolt.tsv`, a javított sora ugyanabban a commitban törlendő; a fejezetszám-hibáké a `bdb_igehely_javitas.tsv` (2.23);
 - Thayer: `adat/thayer_forras_javitas.tsv` (2.38), `eszkozok/thayer_jelolt/forras_javit.py`.
 
-**Érintett Strongok felmérése:** ugyanaz a hibaosztály más Strongnál is előfordul-e (a szkript `--meres` kimenete), és mely lapok mutatják az érintett Strongokat. Ha a hiba egyik meglévő hibaosztályba sem illik, nem foltozol: ez generátor-hiba (3.d).
+**Érintett Strongok felmérése:** ugyanaz a hibaosztály más Strongnál is előfordul-e (BDB: keresés az `adat/bdb_szakaszok.tsv`-ben és a `bdb_forras_jelolt.tsv`-ben; Thayer: az `adat/thayer_szakaszok.tsv`-ben), és mely lapok mutatják az érintett Strongokat. Ha a hiba egyik meglévő hibaosztályba sem illik, nem foltozol: ez generátor-hiba (3.d).
 
 ### 3.d Generátor
 

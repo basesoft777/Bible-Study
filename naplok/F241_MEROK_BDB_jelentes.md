@@ -60,10 +60,18 @@ scope=eszkozok/adatmero, .claude/commands/lap-javit.md | forras=saját futás a 
 
 **2. L11 = 9438, nem 9436.** A H4480 14. szakaszának két helye ma nyitott: a `bdb_szakaszok.tsv`-ben „14:9 יַפְרִחַ מַיִם מֵרֵיחַ” áll, a TAHOT szerint Jób 14:9 „מֵרֵיחַ מַיִם יַפְרִחַ”. A mérő most a `javitott_alak` mezőt is olvassa (ha az `indok`-ban nincs javaslat), ezért a két sor `geres_helyzet` helyett `heber_sorrend`; más sor jele nem változott (`sziglum_helyzet` 1207).
 
-**Lap-javit 62. sor:** a mai helyre mutat (249 → 239 karakter). A 61. és 65. sor még javítótáblát és `--meres` kimenetet említ: nem volt a kiosztott körben.
+**Lap-javit 62. sor:** a mai helyre mutat (249 → 239 karakter). A 61. és a 65. sor a rebase utáni commitban javult (lent, „Kiegészítés”).
 
 **Tesztek az alaphoz (`ea4868644`, klónban) mérve:** `teszt_adatmero.py` 460 eset, 14 bukás, a bukáslista az alapéval azonos; `teszt_bdb_egyreteg.py` 25 teszt, rendben (alapon is). Az `elszamolas` kódja nem változott, a tesztje nem futott újra.
 
 ## Nyitott kérdés
 
 Az összetett okú nyitott sorok (`heber_sorrend+hivatkozas` 4, `hivatkozas+pe_mem` 4) beszámítsanak-e az L11-be, ill. az L12-be? Ma nem számítanak; a mérő megjegyzése darabra kiírja őket.
+
+## Kiegészítés a rebase után (2026-12-24)
+
+scope=eszkozok/teszt_bdb_zaras.py, .claude/commands/lap-javit.md | forras=saját futás a `7f4347178` fejre épülő munkafán, claude-opus-5-6 | ts=2026-12-24
+
+- **`teszt_bdb_zaras.py`: 7 bukásból 6 maradt, és a 6 a main-en (`479c336ca`) is ugyanaz.** A hetedik (`test_ir_ketszer_futtatva_nem_duplikal`) teszthiba volt: a 2026-10-es, egyszeri `BDB_FORDITAS_zaras3.py` a nyers angol BDB-vel veti össze a magyart, amely a KI23.9 óta a gondozott táblát követi. A próba az ismételt írást méri, ezért ott a kapu ki van váltva; a szkript nem változott.
+- **A kapu a gondozott angollal sem lenne egészben zöld** (próbamérés, 683 „teljes” BDB-sor, `jel` + `szoveg`, a gyakoriságszám nélkül): a nyers ellen 89, a gondozott ellen 226 sor megy át. A bukások egy része csak a hiányzó gyakoriságszám; a többi nincs besorolva.
+- **Lap-javit 61. és 65. sor:** a javítás helye a forrásadat, a felmérés a mai táblákon keres.
