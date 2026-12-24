@@ -878,3 +878,8 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Kapitányi átadó:** a repóban, önállóan, legfeljebb egy oldalon; nem kiadási téma külön sessionben fut.
 - **Nem része:** a láncok lezárási szabálya (elvetve; a szerkesztő, 2026-12-24: „Nem fogadom el itt sem a lezárási szabályt, mivel ez időben nem oldja meg a problémát”), és a KI23.6 előrehozása (D99).
 - **Érinti:** KI16.7, KI22.7, KI23.3–KI23.7, KI23.16–KI23.20, KI26.1, KI26.3, KI26.4, KI18.1, D83, D99, D100.
+
+### D104 — a BDB kiesett arab, szír és etióp szavainak helye „[…]” jelet kap (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint: „Igen, minta után”, erre: „Bekerülhet a „[…]” jel a kiesett szavak helyére egyetlen forrás alapján, a minta után?”). 678 hely; a kiesést egyetlen tanú, a Sefaria BDB-szövege igazolja. Csak jel kerül be, a szót nem írjuk vissza.
+- **Feltétel:** nyelvenként legalább 50 soros vak minta, legalább 98%; amelyik nyelv nem éri el, név szerint nyitva marad. Név szerinti kivétel a D56 és a D62 két tanús szabálya alól.
+- **Érinti:** KI23.5, D56, D62, D92.
