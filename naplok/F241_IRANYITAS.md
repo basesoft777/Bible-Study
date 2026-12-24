@@ -909,8 +909,8 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Érinti:** KI23.5, KI23.7, KI23.21, #1516.
 
 ### D108 — az ideiglenes mappák tartósan a D: meghajtón (a szerkesztő, 2026-12-24)
-- **Döntés** (szó szerint: „állítsd át tartósan a D-re az ideiglenes mappákat”).
-- **Végrehajtva:** `D:/Claude/tmp`; az alágensek klónja és ideiglenes fájlja a `D:/Claude/scratch/<session>/` alá megy.
+- **Döntés** (szó szerint: „állítsd át tartósan a D-re az ideiglenes mappákat”; ugyanaznap 21:40 körül módosítva, szó szerint: „Használjuk a C-t is, de valahogy szabályozottabban.” és „Elfogadom az egyes pontnak a javaslatait.”).
+- **Eredmény:** klón, munkafa és scratchpad a D: meghajtón (`D:/Claude/tmp`, `D:/Claude/scratch/<session>/`); a tesztek kis ideiglenes fájlja a `C:/Users/bases/.pardes/tmp` alatt, kódbeli korláttal (ág: `claude/f241-ideiglenes-hely`).
 
 ### D109 — a hamis szakaszhatárok most jelölést kapnak, az összevonás a kiadás után (a szerkesztő, 2026-12-24)
 - **Döntés** (szó szerint: „Mehet most a jelölés, az összevonás a kiadás után”). Alap: `naplok/F241_KI23_21_FABLE_TERV_2026-12-24.md` (Fable-terv).
