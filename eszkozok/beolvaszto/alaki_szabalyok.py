@@ -14,6 +14,12 @@ mezo=forditas_hu):
   et_torles       az „[ET]” szerkesztői jel és az előtte álló egy szóköz törlése (D62 7.; a szerkesztő, 2026-12-22)
   geres_hely      a BDB angol szövegében (`adat/bdb_szakaszok.tsv`, szoveg) a héber futam ELSŐ szava elé került ׳ jel a szó
                   végére (D62 7.); a futam belsejében tilos, mert ott a jel az előző rövidítésé („ד ׳בנה”)
+  maqqef_rafe     a BDB angol és magyar szövegében a maqqéf helyére került rafe (U+05BF) → maqqéf, az F105 `maqqef_javit`
+                  szabálya szerint (D59; F241-KI23.9)
+  seol_atiras     ugyanott a „Sh®°ôl” torz átírás rögzített párja: angolul „Sheʾôl”, magyarul „Seól” (D59; F241-KI23.9)
+
+A két utolsó szabály cseréje változatlan környezetet is hordozhat (`KORNYEZETES`): a csere a szabály egy vagy több TELJES
+szerkesztését tartalmazza, és azokon kívül bájtra változatlan.
 
 NEM alaki, ezért két tanút kér, bár a lapgen normalizálója ma szabályból végzi:
   Sophocles és Homer névalakja, és a „… to <név>” (Lex. to Xenophon, Index to Aristotle): az adatban modern szerző (E. A.
@@ -225,28 +231,152 @@ def _geres_hely(t):
     return ki
 
 
+RAFE, MAQQEF = '\u05bf', '\u05be'
+_VEGBETU = dict(zip('\u05db\u05de\u05e0\u05e4\u05e6', '\u05da\u05dd\u05df\u05e3\u05e5'))      # kaf, mem, nun, pe, cáde
+_VEGBETUK = frozenset(_VEGBETU.values())
+_SVA = '\u05b0'
+_PONTOK = frozenset('\u05b0\u05b1\u05b2\u05b3\u05b4\u05b5\u05b6\u05b7\u05b8\u05b9\u05ba\u05bb\u05c7')   # magánhangzó-pontok (a sva is)
+_VAV_JOD, _ALEF = '\u05d5\u05d9', '\u05d0'
+
+
+def _hb(c):
+    return '\u05d0' <= c <= '\u05ea'
+
+
+def _hjel(c):
+    return '\u0591' <= c <= '\u05c7' and c != MAQQEF
+
+
+def _szotag_zaro(s, b, e):
+    """Az F105 kivétele: pont nélküli rafés betű nyitott szótag után. 'utana', 'marad' (szón belüli rafe) vagy None."""
+    p = b - 1
+    while p >= 0 and _hjel(s[p]):
+        p -= 1
+    if p < 0 or not _hb(s[p]) or s[p] in _VAV_JOD or not any(c in _PONTOK and c != _SVA for c in s[p + 1:b]) \
+            or any(c in _PONTOK for c in s[b + 1:e]):
+        return None
+    return 'marad' if (e < len(s) and s[e] in _VAV_JOD) or s[b] == _ALEF else 'utana'
+
+
+def _maqqef_rafe(t):
+    """Az F105 `maqqef_javit` (eszkozok/bdb_rovidites.py, a KI23.9 után archivum/bdb_egyreteg/) másolata, amely a
+    szerkesztéseket adja: rafénként a legszűkebb változó szakasz, az egymásba érők összevonva. `hol`: a karakterek eredeti helye."""
+    if RAFE not in t:
+        return []
+    s, hol, szakaszok, i = list(t), list(range(len(t))), [], 0
+    while i < len(s):
+        if s[i] != RAFE:
+            i += 1
+            continue
+        b = i - 1                                   # a rafét hordozó betű
+        while b >= 0 and _hjel(s[b]):
+            b -= 1
+        if b < 0 or not _hb(s[b]):
+            i += 1
+            continue
+        e = b + 1                                   # a betű jeleinek vége
+        while e < len(s) and _hjel(s[e]):
+            e += 1
+        kov = s[e] if e < len(s) else ''
+        zaro = _szotag_zaro(s, b, e)
+        if zaro == 'marad':
+            i += 1
+            continue
+        rafe = hol[i]
+        if s[b] not in _VEGBETUK and (_hb(kov) or kov == GERES) and zaro != 'utana':      # maqqéf a betű elé
+            p = b - 1
+            while p >= 0 and (_hjel(s[p]) or s[p] == GERES):
+                p -= 1
+            if p < 0 or not _hb(s[p]):
+                i += 1
+                continue
+            tol = hol[b]
+            if GERES not in s[p + 1:b] and s[p] in _VEGBETU:
+                s[p], tol = _VEGBETU[s[p]], hol[p]
+            del s[i], hol[i]
+            s.insert(b, MAQQEF)
+            hol.insert(b, hol[b])
+            szakaszok.append((tol, rafe + 1))
+            i += 1
+        elif kov and _hb(kov):                                                            # maqqéf a betű jelei után
+            veg = hol[e]
+            del s[i], hol[i]
+            s.insert(e - 1, MAQQEF)
+            hol.insert(e - 1, veg - 1)
+            szakaszok.append((rafe, veg))
+        elif kov == ' ' and e + 1 < len(s) and _hb(s[e + 1]):                             # a szóköz helyére
+            szakaszok.append((rafe, hol[e] + 1))
+            del s[i], hol[i]
+            s[e - 1] = MAQQEF
+        else:
+            i += 1
+    ossz = []
+    for tol, ig in sorted(szakaszok):
+        if ossz and tol < ossz[-1][1]:
+            ossz[-1][1] = max(ossz[-1][1], ig)
+        else:
+            ossz.append([tol, ig])
+    ki, k = [], 0
+    for tol, ig in ossz:
+        while k < len(s) and hol[k] < tol:
+            k += 1
+        kezd = k
+        while k < len(s) and hol[k] < ig:
+            k += 1
+        ki.append((tol, ig, ''.join(s[kezd:k])))
+    return ki
+
+
+_SEOL = 'h\u00ae\u00b0\u00f4l'                                     # h®°ôl
+_SEOL_RX = re.compile('(?<![^\\W\\d_])([Ss])' + _SEOL)
+_SEOL_ALAK = {'adat/bdb_szakaszok.tsv': 'he\u02be\u00f4l', 'adat/forditasok.tsv': 'e\u00f3l'}       # Sheʾôl, Seól
+
+
+def _seol_atiras(t, tabla):
+    return [(m.start(), m.end(), m.group(1) + _SEOL_ALAK[tabla]) for m in _SEOL_RX.finditer(t)] if tabla in _SEOL_ALAK else []
+
+
 SZABALYOK = {'nevalak': _nevalak, 'idezojel': _idezojel, 'zarojel_szokoz': _zarojel_szokoz, 'et_torles': _et_torles,
-             'geres_hely': _geres_hely}
-# szabály -> (tábla, mező, a kulcs kötelező tagja vagy None)
+             'geres_hely': _geres_hely, 'maqqef_rafe': _maqqef_rafe, 'seol_atiras': _seol_atiras}
+KORNYEZETES = frozenset(('maqqef_rafe', 'seol_atiras'))     # a csere változatlan környezetet is hordozhat
+TABLAFUGGO = frozenset(('seol_atiras',))                    # az új alak a táblától (a nyelvtől) függ
+# szabály -> (tábla, mező, a kulcs kötelező tagja vagy None), vagy ilyen hármasok listája
 _THAYER_HU = ('adat/forditasok.tsv', 'forditas_hu', 'szotar=Thayer')
 HATOKOR = {'nevalak': _THAYER_HU, 'idezojel': _THAYER_HU, 'zarojel_szokoz': _THAYER_HU, 'et_torles': _THAYER_HU,
            'geres_hely': ('adat/bdb_szakaszok.tsv', 'szoveg', None)}
+_BDB_KET_NYELV = [('adat/bdb_szakaszok.tsv', 'szoveg', None), ('adat/forditasok.tsv', 'forditas_hu', 'szotar=BDB')]
+HATOKOR.update(maqqef_rafe=_BDB_KET_NYELV, seol_atiras=_BDB_KET_NYELV)
 
 
-def szerkesztesek(szabaly, t):
-    """[(kezdet, vég, új)] a szabály szerkesztései a szövegen, átfedés nélkül; a változatlan hely kimarad."""
-    return [(s, e, uj) for s, e, uj in SZABALYOK[szabaly](t) if t[s:e] != uj]
+def szerkesztesek(szabaly, t, tabla=None):
+    """[(kezdet, vég, új)] a szabály szerkesztései a szövegen, átfedés nélkül; a változatlan hely kimarad. A `TABLAFUGGO`
+    szabálynak a javított tábla neve is kell."""
+    f = SZABALYOK[szabaly]
+    return [(s, e, uj) for s, e, uj in (f(t, tabla) if szabaly in TABLAFUGGO else f(t)) if t[s:e] != uj]
 
 
-def szabaly_szerint(szabaly, t, p, regi, uj):
-    """Igaz, ha a csere (hely, régi, új) bájtra a szabály egyik szerkesztése ezen a szövegen."""
-    return (p, p + len(regi), uj) in szerkesztesek(szabaly, t) and t[p:p + len(regi)] == regi
+def szabaly_szerint(szabaly, t, p, regi, uj, tabla=None):
+    """Igaz, ha a csere (hely, régi, új) bájtra a szabály egyik szerkesztése ezen a szövegen; `KORNYEZETES` szabálynál akkor
+    is, ha a csere egy vagy több teljes szerkesztés a változatlan környezetével (félbevágott szerkesztés nem jó)."""
+    veg = p + len(regi)
+    if t[p:veg] != regi:
+        return False
+    szerk = szerkesztesek(szabaly, t, tabla)
+    if szabaly not in KORNYEZETES:
+        return (p, veg, uj) in szerk
+    erinti = [x for x in szerk if x[0] < veg and p < x[1]]
+    if not erinti or erinti[0][0] < p or erinti[-1][1] > veg:
+        return False
+    for s, e, u in reversed(erinti):
+        regi = regi[:s - p] + u + regi[e - p:]
+    return regi == uj
 
 
 def hatokorben(szabaly, sor):
     """Igaz, ha a sor a szabály hatókörében áll (`HATOKOR`)."""
-    tabla, mezo, kulcstag = HATOKOR[szabaly]
-    return sor['tabla'] == tabla and sor['mezo'] == mezo and (kulcstag is None or kulcstag in sor['kulcs'].split('|'))
+    hely = HATOKOR[szabaly]
+    return any(sor['tabla'] == tabla and sor['mezo'] == mezo and (tag is None or tag in sor['kulcs'].split('|'))
+               for tabla, mezo, tag in (hely if isinstance(hely, list) else [hely]))
 
 
 def szabaly_neve(tanuk):

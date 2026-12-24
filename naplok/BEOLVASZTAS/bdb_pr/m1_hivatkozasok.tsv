@@ -1,0 +1,52 @@
+# A minőségőr M1 elveszett igazolt hivatkozásai, név szerint (F241-KI23.9). | forras=archivum/bdb_egyreteg/minosegor_kieg.py | ts=2026-12-23
+strong	szakasz	hivatkozas	mi_volt	mi_lett	sorsa	miert
+H0040	4	Zsolt 34:1	Psalm Gen 34:1 → Psalm 34:1	Psalm 34:1	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H0319	3	Zsolt 139:9	Psalm Eccl 139:9 → Psalm 139:9	Psalm 139:9	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H0430	6	Zsolt 97:7	Psalm Job 97:7 → Psalm 97:7	Psalm 97:7	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H0457	4	Zsolt 97:7	1Chron → Psa	Psa 97:7 → 1Krón 97:7 (nyers)	elveszett	könyvnév-csere (`konyvcsere`): nincs olyan Sefaria-idézet, amelyben a jó könyv és a szám együtt áll (mindkét tanú kötelező); nyers, nyitva
+H0974	7	Zsolt 26:2	Psalm Zech 26:2 → Psalm 26:2; Psalm Jer 95:9 → Psalm 95:9	Psalm 26:2; Psalm 95:9	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H0974	8	Zsolt 95:9	Psalm Zech 26:2 → Psalm 26:2; Psalm Jer 95:9 → Psalm 95:9	Psalm 26:2; Psalm 95:9	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H0982	11	Zsolt 33:21	Psalm Amos 33:21 → Psalm 33:21	Psalm 33:21	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H1310	3	Jóel 3:13	Joel 1Sam 4:13 → Joel 4:13	Joel 4:13	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H2505	17	Jóel 3:2	Joel 1Chr 4:2 → Joel 4:2	Joel 4:2	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H2595	7	Zsolt 57:5	Psalm 2Sam 57:5 → Psalm 57:5	Psalm 57:5	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H2617	23	Zsolt 89:50	Psalm Isa 89:50 → Psalm 89:50	Psalm 89:50	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H2742	5	Jóel 3:14	Joel Dan 4:14 → Joel 4:14	Joel 4:14	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H3063	11	Jóel 3:20	4:30 → 4:20	Joel 4:30 → Jóel 4:30 (nyers)	elveszett	a Sefaria-cikk ugyanott maga is „Jo 4:30”-at ír: a 4:20 számra nincs szöveges tanú
+H3092	12	Jóel 3:2	Joel 1Chr 4:2 → Joel 4:2	Joel 4:2	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H3092	12	Jóel 3:12	Joel 1Chr 4:2 → Joel 4:2	Joel 4:2	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H3336	5	Zsolt 103:14	Psalm Hab 103:14 → Psalm 103:14	Psalm 103:14	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H3678	7	2Krón 23:20	2Chron 23:30 → 2Chron 23:20	2Chron 23:20	visszakerült	csak a szám javul, saját tanúval (engedely.py SZAMOK)
+H3781	2	Zsolt 74:6	Paslm Jer 74:6 → Psa 74:6	Psa 74:6	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H3782	3	Zsolt 105:37	Paslm Isa 107:12 → Psa 107:12; Paslm Isa 109:24 → Psa 109:24; Paslm 2 Chron 105:37 → Psa 105:37; Paslm Neh 31:11 → Psa 31:11; Paslm Prov 64:9 → Psa 64:9; Paslm 2 Chron 105:37 → Psa 105:37	Psa 107:12; Psa 109:24; Psa 105:37; Psa 31:11; Psa 64:9; Psa 105:37	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H3782	4	Zsolt 107:12	Paslm Isa 107:12 → Psa 107:12; Paslm Isa 109:24 → Psa 109:24; Paslm 2 Chron 105:37 → Psa 105:37; Paslm Neh 31:11 → Psa 31:11; Paslm Prov 64:9 → Psa 64:9; Paslm 2 Chron 105:37 → Psa 105:37	Psa 107:12; Psa 109:24; Psa 105:37; Psa 31:11; Psa 64:9; Psa 105:37	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H3782	5	Zsolt 109:24	Paslm Isa 107:12 → Psa 107:12; Paslm Isa 109:24 → Psa 109:24; Paslm 2 Chron 105:37 → Psa 105:37; Paslm Neh 31:11 → Psa 31:11; Paslm Prov 64:9 → Psa 64:9; Paslm 2 Chron 105:37 → Psa 105:37	Psa 107:12; Psa 109:24; Psa 105:37; Psa 31:11; Psa 64:9; Psa 105:37	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H3782	5	Zsolt 105:37	Paslm Isa 107:12 → Psa 107:12; Paslm Isa 109:24 → Psa 109:24; Paslm 2 Chron 105:37 → Psa 105:37; Paslm Neh 31:11 → Psa 31:11; Paslm Prov 64:9 → Psa 64:9; Paslm 2 Chron 105:37 → Psa 105:37	Psa 107:12; Psa 109:24; Psa 105:37; Psa 31:11; Psa 64:9; Psa 105:37	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H3782	5	Zsolt 31:11	Paslm Isa 107:12 → Psa 107:12; Paslm Isa 109:24 → Psa 109:24; Paslm 2 Chron 105:37 → Psa 105:37; Paslm Neh 31:11 → Psa 31:11; Paslm Prov 64:9 → Psa 64:9; Paslm 2 Chron 105:37 → Psa 105:37	Psa 107:12; Psa 109:24; Psa 105:37; Psa 31:11; Psa 64:9; Psa 105:37	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H3782	15	Zsolt 64:9	Paslm Isa 107:12 → Psa 107:12; Paslm Isa 109:24 → Psa 109:24; Paslm 2 Chron 105:37 → Psa 105:37; Paslm Neh 31:11 → Psa 31:11; Paslm Prov 64:9 → Psa 64:9; Paslm 2 Chron 105:37 → Psa 105:37	Psa 107:12; Psa 109:24; Psa 105:37; Psa 31:11; Psa 64:9; Psa 105:37	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H3856	6	Péld 26:18	Prov Gen 26:18 → Prov 26:18	Prov 26:18	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H4043	2	2Krón 32:5	1Chron 32:5 → 2Chr 32:5	2Chr 32:5	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H4136	9	Józs 8:33	Joel Exodus 8:33 → Josh 8:33	Josh 8:33	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H4136	9	Józs 9:1	Joel Exodus 8:33 → Josh 8:33	Josh 8:33	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H4136	9	Józs 22:11	Joel Exodus 8:33 → Josh 8:33	Josh 8:33	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H4383	6	Zsolt 119:165	Paslm Lev 119:165 → Psa 119:165	Psa 119:165	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H4603	10	2Krón 30:7	1Chron 30:7 → 2Chr 30:7	2Chr 30:7	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H4709	2	Hós 5:1	(exceptHos Josh 5:1 → (except Hos 5:1	(except Hos 5:1	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H5186	4	Jer 51:25	Joel Ex 51:25 → Jer 51:25	Jer 51:25	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H5608	14	2Krón 34:13	1Chron 34:13 → 2Chr 34:13	2Chr 34:13	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H5656	7	4Móz 8:19	2Chron → Num	Num 8:19 → 2Krón 8:19 (nyers)	elveszett	könyvnév-csere (`konyvcsere`): nincs olyan Sefaria-idézet, amelyben a jó könyv és a szám együtt áll (mindkét tanú kötelező); nyers, nyitva
+H5656	7	4Móz 8:22	2Chron → Num	8:22 → 2Krón 8:22 (nyers)	elveszett	könyvnév-csere (`konyvcsere`): nincs olyan Sefaria-idézet, amelyben a jó könyv és a szám együtt áll (mindkét tanú kötelező); nyers, nyitva; a 8:19 könyvét örökli
+H5656	7	4Móz 18:31	2Chron → Num	18:31 → 2Krón 18:31 (nyers)	elveszett	könyvnév-csere (`konyvcsere`): nincs olyan Sefaria-idézet, amelyben a jó könyv és a szám együtt áll (mindkét tanú kötelező); nyers, nyitva; a 8:19 könyvét örökli
+H5750	6	1Móz 43:27	2Chron → Gen	Gen 43:27 → 2Krón 43:27 (nyers)	elveszett	könyvnév-csere (`konyvcsere`): nincs olyan Sefaria-idézet, amelyben a jó könyv és a szám együtt áll (mindkét tanú kötelező); nyers, nyitva
+H5750	6	1Móz 45:3	2Chron → Gen	Gen 45:3 → 2Krón 45:3 (nyers)	elveszett	könyvnév-csere (`konyvcsere`): nincs olyan Sefaria-idézet, amelyben a jó könyv és a szám együtt áll (mindkét tanú kötelező); nyers, nyitva
+H6133	2	3Móz 25:47	Leviticus 23:47 → Leviticus 25:47	Leviticus 25:47	visszakerült	csak a szám javul, saját tanúval (engedely.py SZAMOK)
+H6659	8	2Krón 27:1	2Chron 27:11 → 2Chron 27:1	2Chron 27:1	visszakerült	csak a szám javul, saját tanúval (engedely.py SZAMOK)
+H6981	3	1Krón 9:19	Chron Judg 9:19 → 1Chr 9:19	1Chr 9:19	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H6985	2	Ez 16:47	Ez 1 Chronicles 16:47 → Ez 16:47	Ez 16:47	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H7655	4	Ezsd 7:14	pluralEzra Dan 7:14 → plural Ezra 7:14	plural Ezra 7:14	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H7903	3	3Móz 18:23	Leviticus 18:33 → Leviticus 18:23	Leviticus 18:23	visszakerült	csak a szám javul, saját tanúval (engedely.py SZAMOK)
+H8393	4	2Krón 32:28	2Chron 32:38 → 2Chron 32:28	2Chron 32:28	visszakerült	csak a szám javul, saját tanúval (engedely.py SZAMOK)
+H8398	2	Zsolt 96:13	1Chron 96:13 → Psa 96:13	Psa 96:13	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)
+H8398	2	Zsolt 98:7	1Chron → Psa	Psa 98:7 → 1Krón 98:7 (nyers)	elveszett	könyvnév-csere (`konyvcsere`): nincs olyan Sefaria-idézet, amelyben a jó könyv és a szám együtt áll (mindkét tanú kötelező); nyers, nyitva
+H8622	2	2Krón 24:23	2Chron 24:33 → 2Chron 24:23	2Chron 24:23	visszakerült	csak a szám javul, saját tanúval (engedely.py SZAMOK)
+H8659	3	1Kir 10:22	2 Chron 10:22 → 1Kin 10:22	1Kin 10:22	visszakerült	engedélyezett törlés vagy könyvnév-csere (engedelyezett_torlesek.tsv)

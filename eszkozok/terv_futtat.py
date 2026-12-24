@@ -25,13 +25,16 @@ indítását a `--keszenlet --taskok` adja. A
 `brief` a teljes task-szerződést a táblákból adja (gh és fetch nélkül); a task-tábla az egyetlen forrás (KU12.3).
 
 A `kesz --pr N[,N]` a PR-ok diffjének uniójára és a merge-commit tiszta worktree-jére ítél (KU12.1); a `--merge SHA[,SHA]` ugyanez
-gh nélkül (tesztre).
+gh nélkül (tesztre). A csak a main-ről behozott fájl nem számít a task írásának (`behozott_utak`), a main
+behozott változtatásának visszacsinálása pedig mindig NEM (`visszacsinalt_utak`);
+ami géppel nem dönthető el, arra a kiírt sor FIGYELEM-mel mutat.
 
 Kilépési kód: 0 siker; 2 hibás argumentum, ismeretlen szál vagy hibás tábla.
 Alapból csak a `szerep` mezővel bíró (gráfként kezelt) sorok látszanak; a régi sorok (üres szerep) csak `--mind`-del, és
 `szabad`-ként soha. A függésszámításban minden sor látszik.
 """
 import argparse
+import collections
 import datetime
 import json
 import math
@@ -1731,6 +1734,132 @@ def ok_itelet(ellenorzo, gyoker):
     return ' · %d ok kész' % len(okok), True
 
 
+def _main_allapot(b, alap, gyoker):
+    """A `b`-hez tartozó main-állapot: az `alap` első-szülő láncának legfrissebb, `b`-ből elérhető commitja (nem a mai,
+    továbbment main). '' , ha `b` maga a láncon áll; None, ha a git-hívás hibázik."""
+    lanc = _git(['rev-list', '--first-parent', alap, '^%s' % b], gyoker)
+    if lanc is None or lanc[0] != 0:
+        return None
+    nem_elert = lanc[1].split()
+    m = _commit_hash('%s^1' % nem_elert[-1] if nem_elert else alap, gyoker)
+    if not m:
+        return None
+    return '' if m == _commit_hash(b, gyoker) else m
+
+
+def _diff_utak(x, y, gyoker):
+    """Az `x..y` diffben változott fájlok halmaza; None, ha a git-hívás hibázik."""
+    r = _git(['diff', '--name-only', '--no-renames', x, y], gyoker)
+    if r is None or r[0] != 0:
+        return None
+    return {u.strip() for u in r[1].split('\n') if u.strip()}
+
+
+def _valtozas_alap_ota(a, m, gyoker):
+    """(a gyűjtőág, a main) által a közös alapjuk óta változtatott fájlok; (None, None), ha a git-hívás hibázik."""
+    r = _git(['merge-base', '--all', a, m], gyoker)
+    if r is None or r[0] != 0 or not r[1].split():
+        return None, None
+    gyujto, fo = set(), set()
+    for kozos in r[1].split():
+        g, f = _diff_utak(kozos, a, gyoker), _diff_utak(kozos, m, gyoker)
+        if g is None or f is None:
+            return None, None
+        gyujto |= g
+        fo |= f
+    return gyujto, fo
+
+
+def behozott_utak(a, b, utak, alap, gyoker):
+    """Az `utak` azon elemei, amelyeket a célpont csak az `alap`-ról (main) hozott be, nem a task írt (F241: gyűjtőágba olvadt
+    PR-nál az `a..b` diff a közben beolvasztott main fájljait is tartalmazza). Behozott az a fájl, amelynek tartalma `b`-ben
+    azonos a behozott main-állapot (M, `_main_allapot`) szerintivel (törlésnél: egyikben sincs), amelyet a gyűjtőág (`a`)
+    az M-mel közös alapja óta nem változtatott, ÉS egyetlen saját (`a`-ból és M-ből sem elérhető, nem merge) commit sem
+    nyúlt hozzá. Ha `b` maga a láncon áll (mainbe olvadt PR), vagy bármelyik git-hívás hibázik, nincs kivétel: a mérés a
+    szigorúbb marad."""
+    m = _main_allapot(b, alap, gyoker)
+    if not m:
+        return set()
+    eltero = _diff_utak(m, b, gyoker)
+    gyujto, _fo = _valtozas_alap_ota(a, m, gyoker)
+    sajat = _git(['log', '--no-merges', '--no-renames', '--name-only', '--format=', b, '^%s' % a, '^%s' % m], gyoker)
+    if eltero is None or gyujto is None or sajat is None or sajat[0] != 0:
+        return set()
+    return set(utak) - eltero - gyujto - {x.strip() for x in sajat[1].split('\n') if x.strip()}
+
+
+def _blob(commit, ut, gyoker):
+    """A fájl bájtjai a commitban; None, ha ott nincs. A git egyéb hibája OSError."""
+    van = _git(['ls-tree', '--name-only', '--full-tree', commit, '--', ut], gyoker)
+    if van is None or van[0] != 0:
+        raise OSError('git ls-tree %s' % ut)
+    if not van[1].strip():
+        return None
+    return subprocess.run(['git', 'cat-file', 'blob', '%s:%s' % (commit, ut)], cwd=gyoker, stdout=subprocess.PIPE,
+                          stderr=subprocess.PIPE, timeout=60, check=True).stdout
+
+
+def main_megmaradt(regi, fo, uj):
+    """A main változtatása (`regi` → `fo`) benne van-e `uj`-ban: 'megvan' / 'elveszett' / 'kerdeses'. A paraméterek bájtok,
+    a nem létező fájl None. Megvan, ha a main változtatását `uj`-ra rámásolva semmi nem változik, vagy ütközésnél a main
+    minden új sora ott áll, minden törölt sora hiányzik, és új sora a régi fájlban nem szerepelt. Elveszett, ha tisztán
+    rámásolható volna, és a sorai sincsenek meg, vagy a fájl a main előtti állapotában áll. Minden más (áthelyezett vagy
+    ismétlődő sor, egyéb ütközés, törlés, bináris fájl) kérdéses: gép nem dönt."""
+    if uj == fo:
+        return 'megvan'
+    if uj == regi:
+        return 'elveszett'
+    if uj is None or fo is None:
+        return 'kerdeses'
+    if any(b'\0' in x for x in (regi or b'', fo, uj)):
+        return 'kerdeses'
+    regi_s, fo_s, uj_s = ((x or b'').replace(b'\r\n', b'\n') for x in (regi, fo, uj))
+    mappa = tempfile.mkdtemp()
+    try:
+        nevek = []
+        for nev, x in (('uj', uj_s), ('regi', regi_s), ('fo', fo_s)):
+            nevek.append(os.path.join(mappa, nev))
+            with open(nevek[-1], 'wb') as f:
+                f.write(x)
+        r = subprocess.run(['git', 'merge-file', '-p'] + nevek, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
+    finally:
+        shutil.rmtree(mappa, ignore_errors=True)
+    if r.returncode == 0 and r.stdout == uj_s:
+        return 'megvan'
+    if r.returncode > 127:      # a git hibája; 1..127 az ütközések száma
+        return 'kerdeses'
+    c_regi, c_fo, c_uj = (collections.Counter(x.split(b'\n')) for x in (regi_s, fo_s, uj_s))
+    uj_sorok, torolt = c_fo - c_regi, c_regi - c_fo
+    sorai_megvannak = all(c_uj[x] >= c_fo[x] for x in uj_sorok) and all(c_uj[x] <= c_fo[x] for x in torolt)
+    if r.returncode == 0:
+        return 'kerdeses' if sorai_megvannak else 'elveszett'
+    egyertelmu = (uj_sorok or torolt) and not any(c_regi[x] for x in uj_sorok)
+    return 'megvan' if sorai_megvannak and egyertelmu else 'kerdeses'
+
+
+def visszacsinalt_utak(a, b, alap, gyoker):
+    """(elveszett, kérdéses): a main változtatásai a gyűjtőággal (`a`) közös alap óta, amelyek `b`-ben nem a behozott
+    main-állapot szerint állnak, és `main_megmaradt` szerint elvesztek, ill. géppel nem dönthetők el. Az írhatóságtól
+    független, és a gyűjtőág által is írt fájlokra is áll. Mainbe olvadt célpontnál mindkettő üres; None, ha a git-hívás
+    hibázik."""
+    m = _main_allapot(b, alap, gyoker)
+    if not m:
+        return None if m is None else (set(), set())
+    eltero = _diff_utak(m, b, gyoker)
+    _gyujto, fo = _valtozas_alap_ota(a, m, gyoker)
+    r = _git(['merge-base', '--all', a, m], gyoker)
+    if eltero is None or fo is None or r is None or r[0] != 0:
+        return None
+    ki = {'megvan': set(), 'elveszett': set(), 'kerdeses': set()}
+    try:
+        for ut in fo & eltero:
+            itelet = {main_megmaradt(_blob(k, ut, gyoker), _blob(m, ut, gyoker), _blob(b, ut, gyoker)) for k in r[1].split()}
+            ki[itelet.pop() if len(itelet) == 1 else 'kerdeses'].add(ut)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return ki['elveszett'], ki['kerdeses']
+
+
 def kesz_pr_parancs(szal, task, alap, idokorlat, gyoker, pr, merge):
     """A `kesz --pr` / `--merge` ág: a célpontok diffjeinek uniója és az ellenőrző a mért fa tiszta worktree-jében.
     Kilépési kód: 0 KÉSZ, 1 NEM, 2 hiba."""
@@ -1752,13 +1881,20 @@ def kesz_pr_parancs(szal, task, alap, idokorlat, gyoker, pr, merge):
     if hiba:
         print(hiba, file=sys.stderr)
         return 2
-    utak = set()
+    utak, visszacsinalt, kerdeses = set(), set(), set()
     for _j, a, b, _c in celok:
         r = _git(['diff', '--name-only', '--no-renames', a, b], gyoker)
         if r is None or r[0] != 0:
             print('A diff nem olvasható: %s..%s' % (a[:7], b[:7]), file=sys.stderr)
             return 2
-        utak.update(x.strip() for x in r[1].split('\n') if x.strip())
+        cel_utak = {x.strip() for x in r[1].split('\n') if x.strip()}
+        utak.update(cel_utak - behozott_utak(a, b, cel_utak, alap, gyoker))
+        main_utak = visszacsinalt_utak(a, b, alap, gyoker)
+        if main_utak is None:
+            print('A main behozott változtatásai nem mérhetők: %s..%s' % (a[:7], b[:7]), file=sys.stderr)
+            return 2
+        visszacsinalt |= main_utak[0]
+        kerdeses |= main_utak[1]
     fa = _fa_commit(celok, gyoker)
     if fa is None:
         print('A PR-ok nem egy vonalon', file=sys.stderr)
@@ -1784,7 +1920,11 @@ def kesz_pr_parancs(szal, task, alap, idokorlat, gyoker, pr, merge):
             _git(['worktree', 'prune'], gyoker)
     if allapot != '0' and kimenet:   # bukáskor a kimenet utolsó 20 sora a stderr-re
         print('\n'.join(kimenet.replace('\r\n', '\n').rstrip('\n').split('\n')[-20:]), file=sys.stderr)
-    kesz_ = allapot == '0' and mind_irhato and okok_keszek
+    kesz_ = allapot == '0' and mind_irhato and okok_keszek and not visszacsinalt
+    if visszacsinalt:
+        harmadik += ' · a main változtatása visszacsinálva: %s' % ', '.join(sorted(visszacsinalt))
+    if kerdeses:
+        harmadik += ' · FIGYELEM, nézd meg, megmaradt-e a main változtatása: %s' % ', '.join(sorted(kerdeses))
     if merge:
         veg = 'merge %s' % ','.join(j[:7] for j, _a, _b, _c in celok)
     else:

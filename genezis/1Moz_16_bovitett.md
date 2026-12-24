@@ -1,4 +1,4 @@
-# 1Mózes 16:1-16 — Hágár és Ismáel születése
+# 1Móz 16:1-16 — Hágár és Ismáel születése
 
 *v2 — 2026.09.03 (Új, kötelező 7. szakasz — Lexikai audit — felvéve;
 tartalmi lelet nincs, a study lexikailag tiszta; a kockázat-riport

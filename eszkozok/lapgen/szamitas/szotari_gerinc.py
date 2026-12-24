@@ -169,7 +169,7 @@ def _cimke_token(g, f, szotar, strong, jelentes_szam, vers, kutatoi_token):
                 indokok.append(Indok(IndokFajta.FORRAS_JAVITAS, prov(
                     'a BDB forrásszövege itt a „{}” helyet idézi (sajtóhiba); javítva: {} — a javítás forrása: `{}`, '
                     'kézi sor (`hivatkozas_kezi`, `manual`; indok: a TAHOT és a szövegkörnyezet; DT381 (a))',
-                    r.idezett, r.karoli_vers, f.utvonal('B17', 1)),
+                    r.idezett, r.karoli_vers, f.utvonal('B17', 0)),
                     idezett=idezet(r.idezett)))
         p_jel = _proza_jelek(g, szotar, strong, [p_k])
         if kut_k is None:

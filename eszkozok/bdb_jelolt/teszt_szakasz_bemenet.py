@@ -44,27 +44,12 @@ class Korpusz(unittest.TestCase):
 
 
 class Javitasok(unittest.TestCase):
-    def setUp(self):
-        self.jav = nezet_general.olvas(nezet_general.JAV)
-
-    def test_hivatkozas_alkalmazva(self):
-        d = next(d for d in self.jav if d['hiba'] == 'hivatkozas' and d['allapot'] == 'javitva')
-        x = next(x for x in SB.szakaszok(d['strong']) if str(x['sorszam']) == d['sorszam'])
-        self.assertIn(d['javitott_alak'], x['szoveg'])
-
-    def test_pe_mem_nem_alkalmazva(self):
-        # DT269 (1): a pe/mem csere a bemenetben nincs — a `javitva` sor mem-es alakja marad
-        n = 0
-        for d in self.jav:
-            if d['hiba'] != 'pe_mem' or d['allapot'] != 'javitva':
-                continue
-            x = next(x for x in SB.szakaszok(d['strong']) if str(x['sorszam']) == d['sorszam'])
-            szavak = [nfd(w) for w in x['szoveg'].split()]
-            self.assertTrue(any(nfd(d['forras_alak']) in w for w in szavak), (d['strong'], d['sorszam']))
-            n += 1
-            if n >= 200:
-                break
-        self.assertEqual(n, 200)
+    def test_a_szakaszszoveg_a_tabla_szovege(self):
+        # F241-BDB1: a javítások a táblában vannak, ráillesztés nincs
+        for st in ('H0001', 'H0127', 'H8034'):
+            vart = [' '.join(y for y in (r['jel'], r['szoveg']) if y)
+                    for r in SB._betolt()[st] if r['jel'] or r['szoveg']]
+            self.assertEqual([x['szoveg'] for x in SB.szakaszok(st)], vart, st)
 
     def test_tablan_kivuli(self):
         # DT-F128d (2): a 9 táblán kívüli Strong a régi `teljes` úton

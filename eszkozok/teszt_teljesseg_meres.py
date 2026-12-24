@@ -127,5 +127,37 @@ class Szoparmod(unittest.TestCase):
             shutil.rmtree(d)
 
 
+
+class KaroliBesorolas(unittest.TestCase):
+    """F241 KU23.1: a Károli-háló besorolása a közös eszközből jön; ismeretlen találatnál a futás megáll."""
+
+    def setUp(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'karoli_halo'))
+        import teszt_karoli_halo as K
+        self.B, self.ad, self.d = K.B, K.harom(), tempfile.mkdtemp()
+
+    def tearDown(self):
+        shutil.rmtree(self.d)
+
+    def fut(self, karoli):
+        return T.karoli_besorolas('X-001', {'H0001'}, {'romlás'}, {'strong': {'Jób 1:2': ['H0001']}, 'karoli': karoli},
+                                  {'Jób 1:2', 'Jób 5:5'}, {}, os.path.join(self.d, 'x'), self.ad)
+
+    def test_negy_lista(self):
+        self.fut({'Jób 1:%d' % i: ['romlás'] for i in (1, 2, 3)})
+        self.assertEqual(sorted(os.listdir(self.d)), ['x_karoli_%s.tsv' % n for n in (
+            'besorolas', 'hianyzo_szavak', 'nem_fogott', 'rokon')])
+        r = T.olvas(os.path.join(self.d, 'x_karoli_besorolas.tsv'))
+        self.assertEqual([(x['igehely'], x['allapot'], x['csoport']) for x in r], [
+            ('Jób 1:1', 'ELTÉRÉS', 'mas_lexema'), ('Jób 1:2', 'E', 'motivumszo'), ('Jób 1:3', 'ELTÉRÉS', 'mas_lexema')])
+        n = T.olvas(os.path.join(self.d, 'x_karoli_nem_fogott.tsv'))
+        self.assertEqual([x['igehely'] for x in n], ['Jób 5:5'])
+
+    def test_ismeretlen_talalat_megall(self):
+        with self.assertRaises(self.B.BesorolasHiba):
+            self.fut({'Jób 9:9': ['romlás']})
+        self.assertEqual(os.listdir(self.d), [])
+
+
 if __name__ == '__main__':
     unittest.main()

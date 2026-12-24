@@ -1,0 +1,177 @@
+# scope=vak ítélet | modell=claude-opus-5-6 | ts=2026-12-23
+sorszam	jobb	masik_hibas	jobb_hibatlan	alap	indok
+1176	B	igen	igen	TAGNT Filem 1:6: πίστεώς	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1177	B	igen	igen	TAGNT Filem 1:6: εἰς	εἰς Χριστόν csak Filem 6-ban
+1178	B	igen	igen	TAGNT Filem 1:18: ἐλλόγα	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1179	A	igen	igen	TAHOT 5Móz 17:3	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1180	B	igen	igen	szövegkörnyezet	ige, utána elöljáró vagy tárgy; a másik fordított
+1181	A	igen	igen	szövegkörnyezet	ige, utána elöljáró vagy tárgy; a másik fordított
+1182	B	igen	igen	TAGNT Filem 1:15: πρὸς	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1183	A	igen	igen	TAHOT 2Kir 5:1	ige, utána elöljáró vagy tárgy; a másik fordított
+1184	A	igen	igen	TAHOT 1Krón 9:32	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1185	A	igen	igen	TAHOT Dán 9:27	főnév, utána igenév; pontosan a vers sorrendje
+1186	A	igen	igen	TAHOT 5Móz 11:17	ige, utána elöljáró vagy tárgy; a másik fordított
+1187	B	igen	igen	TAHOT 2Móz 20:8	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1188	B	igen	igen	TAHOT 1Kir 22:27	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1189	B	igen	igen	TAHOT 5Móz 15:9	állítmány, alany, elöljárós bővítmény; pontosan a vers sorrendje
+1190	B	igen	igen	TAHOT 2Móz 2:15	elöljáró áll a névpótló פ előtt
+1191	B	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1192	B	igen	igen	szövegkörnyezet	„bemenni és kimenni”: a ו-s tag a második
+1193	A	igen	igen	TAHOT Jón 2:1	jelzős szerkezet: főnév, utána jelző; a másik fordított
+1194	B	igen	igen	TAHOT 2Móz 6:7	Istennév, utána birtokragos cím; a versek sorrendje
+1195	B	igen	igen	szövegkörnyezet	ige, utána elöljáró vagy tárgy; a másik fordított
+1196	B	igen	igen	TAHOT 1Kir 3:1	„fáraó, Egyiptom királya”: értelmező a név után
+1197	A	igen	igen	szövegkörnyezet	ige, utána elöljáró vagy tárgy; a másik fordított
+1198	A	igen	igen	szövegkörnyezet	„nincs segítség”: a tagadószó áll elöl
+1199	A	igen	igen	TAHOT 1Móz 30:2	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1200	B	igen	igen	TAGNT Filem 1:14: κατὰ	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1201	B	igen	igen	szövegkörnyezet	ige, utána elöljáró vagy tárgy; a másik fordított
+1202	A	igen	igen	TAGNT Filem 1:14: ἀνάγκην	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1203	B	igen	igen	szövegkörnyezet	ige, utána elöljáró vagy tárgy; a másik fordított
+1204	A	igen	igen	TAHOT 4Móz 34:11	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1205	A	igen	igen	TAHOT 2Móz 34:6	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1206	B	igen	igen	TAGNT Filem 1:23: συναιχμάλωτός	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1207	B	igen	igen	TAHOT 5Móz 25:2	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1208	B	igen	igen	TAGNT Filem 1:15: ὥραν	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1209	B	igen	igen	TAGNT Filem 1:7: ἀναπέπαυται	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1210	A	igen	igen	TAGNT Filem 1:14: ἠθέλησα	οὐδὲν ἠθέλησα; Fil 1:14-ben nincs θέλω
+1211	A	igen	igen	TAGNT Filem 1:10: Ὀνήσιμον	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1212	B	igen	igen	szövegkörnyezet	ige, utána elöljáró vagy tárgy; a másik fordított
+1213	B	igen	igen	szövegkörnyezet	ige, utána elöljáró vagy tárgy; a másik fordított
+1214	A	igen	nem	TAHOT Dán 7:13	birtokos szerkezet: a birtok áll elöl, a birtokos utána; a pontozás אֱנָשׁ volna
+1215	A	igen	igen	TAHOT 1Móz 26:19	jelzős szerkezet: főnév, utána jelző; a másik fordított
+1216	B	igen	igen	TAHOT 1Móz 4:26	ige, utána elöljáró vagy tárgy; a másik fordított
+1217	B	igen	igen	TAHOT 4Móz 12:8 (ragozott ige)	„szájtól szájhoz” egyben, az ige utána, mint 4Móz 12:8
+1218	B	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1219	B	igen	igen	TAHOT Bír 11:12	„mi közöm hozzád”: a ו-s tag a második
+1220	A	igen	igen	szövegkörnyezet	rögzült kifejezés: רב elöl, לכם utána
+1221	A	igen	igen	TAHOT 2Krón 6:26	ige, utána elöljáró vagy tárgy; a másik fordított
+1222	B	igen	igen	TAHOT 1Móz 41:46	elöljáró áll a névpótló פ előtt
+1223	B	igen	igen	TAGNT Filem 1:25: κυρίου	κυρίου ἡμῶν záró áldás; Fil 1:25-ben nincs
+1224	A	igen	igen	TAHOT Józs 7:19 (ragozott ige)	ige, utána elöljáró vagy tárgy; a másik fordított
+1225	A	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1226	A	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1227	B	igen	igen	szövegkörnyezet	„jöjj és lásd”: a ו-s tag a második
+1228	A	igen	igen	szövegkörnyezet	jelzős szerkezet: főnév, utána jelző; a másik fordított
+1229	A	igen	igen	TAGNT Filem 1:4: προσευχῶν	imádság Filem 4-ben; Fil 1:4-ben δέησις áll
+1230	B	igen	igen	szövegkörnyezet	ige, utána elöljáró vagy tárgy; a másik fordított
+1231	B	igen	igen	TAHOT Ézs 49:8	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1232	B	igen	igen	TAHOT Zsolt 73:13	ige, utána tárgy; pontosan a vers sorrendje
+1233	A	igen	igen	szövegkörnyezet	jelzős szerkezet: főnév, utána jelző; a másik fordított
+1234	A	igen	igen	TAGNT Filem 1:7: πολλὴν	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1235	B	igen	nem	szövegkörnyezet	ige, utána elöljáró vagy tárgy; a másik fordított; a pontozás בְּשִׁנַּיִם volna
+1236	B	igen	igen	TAGNT Filem 1:7: χαρὰν	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1237	A	igen	igen	TAGNT Filem 1:11: νυνὶ	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1238	B	igen	igen	szövegkörnyezet	„holnapi kenyerünk”: főnév, viszonyszó, időhatározó
+1239	A	igen	igen	TAGNT Filem 1:17: ὡς	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1240	B	igen	igen	TAHOT 1Móz 49:1	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1241	A	igen	igen	TAGNT Filem 1:16: μάλιστα	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1242	B	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1243	B	igen	igen	TAGNT Filem 1:13: εὐαγγελίου·	δεσμοὶ τοῦ εὐαγγελίου csak Filem 13-ban
+1244	A	igen	igen	TAHOT 1Móz 14:18	jelzős szerkezet: főnév, utána jelző; a másik fordított
+1245	A	igen	igen	szövegkörnyezet	„menj és tanuld”: a ו-s tag a második
+1246	B	igen	igen	TAHOT Zsolt 118:22	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1247	A	igen	igen	szövegkörnyezet	név, utána cím: Néró császár, ahogy a görög is
+1248	B	igen	igen	TAGNT Filem 1:9: παρακαλῶ	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1249	B	igen	igen	szövegkörnyezet	ige, utána elöljáró vagy tárgy; a másik fordított
+1250	A	igen	igen	TAHOT Ézs 61:2	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1251	A	igen	igen	TAHOT Péld 11:4	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1252	B	igen	igen	szövegkörnyezet	ige, utána elöljáró vagy tárgy; a másik fordított
+1253	A	igen	igen	TAGNT Filem 1:10: τέκνου	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1254	B	igen	igen	TAGNT Filem 1:21: ὑπὲρ	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1255	A	igen	igen	TAHOT 1Sám 9:6	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1256	B	igen	igen	TAGNT Filem 1:21: ὑπακοῇ	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1257	A	igen	igen	TAGNT Filem 1:2: ἐκκλησίᾳ·	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1258	A	igen	igen	szövegkörnyezet	ige, utána elöljáró vagy tárgy; a másik fordított
+1259	B	igen	igen	TAGNT Filem 1:16: σαρκὶ	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1260	B	igen	nem	TAHOT 2Móz 34:22	birtokos szerkezet: a birtok áll elöl, a birtokos utána; a pontozás הָאָסִיף volna
+1261	A	igen	igen	TAHOT Neh 3:1	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1262	B	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1263	A	igen	igen	TAHOT Ez 40:46	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1264	A	igen	igen	TAGNT Filem 1:11: ποτέ	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1265	A	igen	igen	TAHOT 2Móz 32:26	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1266	B	igen	igen	szövegkörnyezet	ige, utána elöljáró vagy tárgy; a másik fordított
+1267	B	igen	igen	TAHOT 2Móz 21:12	főnévi igenév, utána véges ige; a versek sorrendje
+1268	B	igen	igen	szövegkörnyezet	ige, utána elöljáró vagy tárgy; a másik fordított
+1269	A	igen	igen	TAHOT 4Móz 14:21	esküformula: חי elöl, אני utána
+1270	B	igen	igen	TAGNT Filem 1:6: κοινωνία	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1271	B	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1272	B	igen	igen	szövegkörnyezet	elöljáró áll a névpótló פ előtt
+1273	B	igen	igen	TAHOT 2Kir 25:19	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1274	B	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1275	B	igen	igen	TAHOT Zak 13:4	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1276	B	igen	igen	TAGNT Filem 1:15: αἰώνιον	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1277	A	igen	igen	TAHOT 2Kir 6:19	felszólító ige, utána elöljárós bővítmény
+1278	B	igen	igen	TAGNT Filem 1:25: πνεύματος	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1279	A	igen	nem	TAHOT Bír 6:22	„színről színre”: puszta főnév, utána az elöljárós tag; a pontozás אֶל volna
+1280	B	igen	igen	TAGNT Filem 1:16: ἐν	ἐν κυρίῳ Filem 16-ban, Fil 1:16-ban nem
+1281	B	igen	igen	TAHOT 2Kir 17:4	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1282	A	igen	igen	TAHOT 1Móz 43:23	köszöntés: שלום elöl, לכם utána
+1283	A	igen	igen	TAHOT 5Móz 9:4	ige, utána elöljáró vagy tárgy; a másik fordított
+1284	B	igen	igen	TAGNT Filem 1:19: προσοφείλεις	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1285	B	igen	igen	TAGNT Filem 1:12: προσλαβοῦ	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1286	B	igen	igen	TAGNT Filem 1:20: ὀναίμην	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1287	A	igen	igen	TAGNT Filem 1:7: ἐπὶ	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1288	B	igen	igen	szövegkörnyezet	ige, utána elöljáró vagy tárgy; a másik fordított
+1289	B	igen	nem	TAHOT 5Móz 7:6	birtokos szerkezet: a birtok áll elöl, a birtokos utána; a pontozás סְגֻלָּה volna
+1290	A	igen	igen	TAGNT Filem 1:14: χωρὶς	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1291	A	igen	igen	TAHOT 5Móz 21:14	összetett kötőszó: תחת elöl, אשר utána
+1292	A	igen	igen	szövegkörnyezet	ige, utána elöljáró vagy tárgy; a másik fordított
+1293	B	igen	igen	TAHOT 1Sám 26:9	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1294	B	igen	igen	TAGNT Filem 1:23: Ἐπαφρᾶς	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1295	B	igen	igen	TAHOT 5Móz 10:16	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1296	B	igen	igen	TAHOT 2Kir 2:3	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1297	A	igen	igen	szövegkörnyezet	ige, utána elöljáró vagy tárgy; a másik fordított
+1298	A	igen	igen	TAHOT Józs 15:8	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1299	A	igen	igen	TAGNT Filem 1:22: ἑτοίμαζέ	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1300	B	igen	igen	szövegkörnyezet	a név tagjai: ige, utána istennév, mint ירמיה
+1301	A	igen	igen	szövegkörnyezet	„mennydörgés fiai”: birtok elöl; a hatef pontozás szokatlan
+1302	B	igen	igen	TAGNT Filem 1:8: πολλὴν	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1303	A	igen	igen	TAHOT 4Móz 16:3	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1304	A	igen	igen	TAGNT Filem 1:5: ἔχεις	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1305	B	igen	igen	TAHOT Zsolt 76:3	„és lőn Sálemben sátora”: a vers sorrendje
+1306	A	igen	igen	TAHOT Ézs 9:15	ige, utána elöljáró vagy tárgy; a másik fordított
+1307	A	igen	igen	TAHOT Bír 6:8	értelmező: איש elöl, נביא utána
+1308	A	igen	igen	szövegkörnyezet	ige, utána elöljáró vagy tárgy; a másik fordított
+1309	B	igen	igen	TAHOT 5Móz 34:5	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1310	A	igen	igen	szövegkörnyezet	jelzős szerkezet: főnév, utána jelző; a másik fordított
+1311	A	igen	igen	TAHOT Józs 3:6	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1312	A	igen	igen	TAHOT 1Móz 43:25	ige, utána elöljáró vagy tárgy; a másik fordított
+1313	B	igen	igen	TAHOT Bír 3:10	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1314	B	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1315	B	igen	igen	TAHOT 2Krón 35:5	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1316	A	igen	igen	TAHOT Péld 30:8	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1317	A	igen	igen	szövegkörnyezet	„Dávid városa”: birtok elöl, birtokos utána
+1318	B	igen	igen	TAGNT Filem 1:1: Φιλήμονι	a levél címzettje Filemon
+1319	A	igen	igen	szövegkörnyezet	ige, utána elöljáró vagy tárgy; a másik fordított
+1320	B	igen	igen	szövegkörnyezet	ige, utána elöljáró vagy tárgy; a másik fordított
+1321	A	igen	igen	TAGNT Filem 1:12: σπλάγχνα	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1322	B	igen	igen	szövegkörnyezet	ige, utána elöljáró vagy tárgy; a másik fordított
+1323	B	igen	igen	szövegkörnyezet	vonatkozó אשר elöl, שם utána
+1324	B	igen	igen	TAHOT 2Kir 9:7	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1325	A	igen	igen	szövegkörnyezet	elöljáró elöl, időhatározó utána: „mostanáig”
+1326	A	igen	igen	szövegkörnyezet	főnév, של, utána határozó: „lenti Jeruzsálem”
+1327	B	igen	igen	TAHOT Bír 20:2	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1328	B	igen	igen	szövegkörnyezet	ige, utána elöljáró vagy tárgy; a másik fordított
+1329	B	igen	igen	TAHOT Józs 24:2	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1330	A	igen	nem	TAHOT Zsolt 3:9	a vers sorrendje: ליהוה elöl; a pontozás הַיְשׁוּעָה volna
+1331	A	igen	igen	TAHOT 2Kir 9:7	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1332	B	igen	igen	TAGNT Filem 1:20: σπλάγχνα	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1333	B	igen	igen	szövegkörnyezet	ige, utána elöljáró vagy tárgy; a másik fordított
+1334	B	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1335	nem_eldontheto	nem_eldontheto	nem	szövegkörnyezet	két vagylagos „kivéve” szó; a zárójeles héber kifejezés egésze széttört
+1336	A	igen	igen	TAHOT 1Móz 4:26	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1337	A	igen	igen	szövegkörnyezet	ige, utána elöljáró vagy tárgy; a másik fordított
+1338	B	igen	igen	TAGNT Filem 1:5: ἀγάπην	σου τὴν ἀγάπην; Fil 1:5-ben nincs ἀγάπη
+1339	B	igen	igen	TAHOT 1Móz 11:5	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1340	B	igen	igen	TAHOT Bír 7:13	ige, utána elöljáró vagy tárgy; a másik fordított
+1341	A	igen	igen	TAHOT 2Móz 33:3	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1342	B	igen	igen	TAGNT Filem 1:15: ἵνα	διὰ τοῦτο … ἵνα csak Filem 15-ben
+1343	A	igen	igen	TAHOT Dán 10:13	jelzős szerkezet: főnév, utána jelző; a másik fordított
+1344	B	igen	nem	szövegkörnyezet	ige, utána elöljárós bővítmény; de חכה kellene, nem הכה
+1345	B	igen	igen	szövegkörnyezet	ige, utána elöljáró vagy tárgy; a másik fordított
+1346	A	igen	igen	TAGNT Filem 1:11: εὔχρηστον	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1347	A	igen	igen	TAGNT Filem 1:9: δέσμιος	a szócikk szava Filemonban áll, a Filippi-versben nincs
+1348	B	igen	igen	szövegkörnyezet	ige, utána elöljáró vagy tárgy; a másik fordított
+1349	A	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl, a birtokos utána
+1350	A	igen	igen	TAHOT 4Móz 11:29	birtokos szerkezet: a birtok áll elöl, a birtokos utána

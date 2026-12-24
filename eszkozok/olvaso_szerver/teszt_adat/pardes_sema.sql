@@ -254,6 +254,8 @@ CREATE INDEX "ix_bdb_0" ON "bdb" (strong)
 -- ;;
 CREATE INDEX "ix_bdb_alias_0" ON "bdb_alias" (masodlagos_strong)
 -- ;;
+CREATE INDEX "ix_bdb_szakaszok_0" ON "bdb_szakaszok" (strong)
+-- ;;
 CREATE INDEX "ix_bsb_0" ON "bsb" (igehely, sorszam)
 -- ;;
 CREATE INDEX "ix_bsb_1" ON "bsb" (strong)

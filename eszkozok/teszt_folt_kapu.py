@@ -33,6 +33,8 @@ OK_FEJ = '\t'.join(FK.HIBAOK_OSZLOPOK)
 KOT_FEJ = '\t'.join(FK.JAVITOSOR_OSZLOPOK)
 KOD = 'eszkozok/lapgen/bemenet/minta.py'
 HIBRID = 'eszkozok/szoto/hibrid.py'
+BDB = 'adat/bdb_forras_javitas.tsv'       # ismert megszűnés (F241 KI23.9)
+BDB_UTODOK = ('adat/bdb_szakaszok.tsv', 'adat/bdb_szakasz_hu.tsv')
 SECE = 'adat/sece_javitas.tsv'
 SECE_FEJ = 'strong\tforras_alak\tjavitott_alak\tindoklas\tproveniencia'
 # A leltár ma indokoltan üres táblái (név -> ok). Ide csak olyan tábla kerülhet, amelynek minden javítása beolvadt a
@@ -494,7 +496,12 @@ class FoltKapuTeszt(unittest.TestCase):
         kulcsok, hibak = FK.leltar_kulcsai(FK.ROOT, None)
         self.assertEqual(hibak, [])
         self.assertLessEqual(set(URES_TABLAK), set(FK.LELTAR_TABLAK))
+        self.assertEqual(FK.hianyzo_tablak(FK.ROOT, None), [])
+        self.assertEqual(FK.hianyzo_utodok(FK.ROOT, None), [])
+        self.assertLessEqual(set(FK.MEGSZUNT_TABLAK), set(FK.LELTAR_TABLAK))
         for ut, oszlopok in FK.LELTAR_TABLAK.items():
+            if ut in FK.MEGSZUNT_TABLAK and FK.fajl_refnel(FK.ROOT, None, ut) is None:
+                continue        # név szerint ismert megszűnés; ha a fájl megvan, a sorai is kellenek
             if ut not in URES_TABLAK:
                 self.assertTrue(kulcsok[ut], ut)
                 continue
@@ -504,6 +511,87 @@ class FoltKapuTeszt(unittest.TestCase):
             self.assertIsNotNone(szoveg, ut)
             fej, _sorok = FK.tsv_sorok(szoveg)
             self.assertLessEqual(set(oszlopok), set(fej), ut)
+
+    # --- F241 KI23.9: az ismert megszűnés
+    def _bdb_alap(self, sorok=3):
+        fej = '\t'.join(FK.LELTAR_TABLAK[BDB] + ('javitott_alak',))
+        self.ir(BDB, fej + '\n' + ''.join('H%04d\t1\tBDB%d\t1\t1\ta\tb\n' % (i, i) for i in range(sorok)))
+        for ut in BDB_UTODOK:
+            self.ir(ut, '# komment\nstrong\tszoveg\nH0001\ta\n')
+        self.alap = self.commit('alap-bdb')
+
+    def _megszuntet(self, ut, cel=None):
+        if cel is None:
+            os.remove(os.path.join(self.root, *ut.split('/')))
+            return
+        os.makedirs(os.path.join(self.root, *os.path.dirname(cel).split('/')), exist_ok=True)
+        self.git('mv', ut, cel)
+
+    def test_ismert_megszunes_atmegy(self):
+        for cel in (None, 'archivum/bdb_egyreteg/bdb_forras_javitas.tsv'):
+            with self.subTest(cel=cel):
+                self._bdb_alap()
+                self._megszuntet(BDB, cel)
+                self.assertEqual(self.fut(), [])
+
+    def test_ismert_megszunes_hianyzo_vagy_ures_utodja_bukik(self):
+        """Minden utód kell, adatsorral: a hiányzó, a 0 bájtos, a csak fejléces és a csak üres soros utód HIBA, a nevével;
+        törölt és archivált táblánál is."""
+        esetek = {'hiányzik': (None, 'hiányzik'), '0 bájt': ('', 'nincs adatsora'),
+                  'csak fejléc': ('# komment\nstrong\tszoveg\n', 'nincs adatsora'), 'csak üres sorok': ('\n\t\n\n', 'nincs adatsora')}
+        probak = [(utod, None, nev) for utod in BDB_UTODOK for nev in esetek]
+        probak += [(utod, 'archivum/%d/bdb_forras_javitas.tsv' % i, '0 bájt') for i, utod in enumerate(BDB_UTODOK)]
+        for utod, cel, nev in probak:
+            szoveg, ok = esetek[nev]
+            with self.subTest(utod=utod, cel=cel, eset=nev):
+                self._bdb_alap()
+                self._megszuntet(BDB, cel)
+                if szoveg is None:
+                    self._megszuntet(utod)
+                else:
+                    self.ir(utod, szoveg)
+                h = self.fut()
+                self.assertEqual([x[0] for x in h], [utod], h)
+                self.assertIn(ok, h[0][2])
+                self.assertIn(BDB, h[0][2])
+
+    def test_korabban_megszunt_tabla_utodja_kesobb_sem_urulhet_ki(self):
+        self._bdb_alap()
+        self._megszuntet(BDB)
+        self.alap = self.commit('megszűnt')
+        self.assertEqual(self.fut(), [])
+        self.ir(BDB_UTODOK[1], '')
+        self.assertEqual([x[0] for x in self.fut()], [BDB_UTODOK[1]])
+
+    def test_ismert_megszunes_mas_helyre_atnevezve_bukik(self):
+        self._bdb_alap()
+        self._megszuntet(BDB, 'adat/bdb_forrasok.tsv')
+        h = self.fut()
+        self.assertEqual(len(h), 1, h)
+        self.assertIn('átnevezve', h[0][2])
+
+    def test_nem_ismert_megszunes_bukik(self):
+        self._megszuntet(THAYER, 'archivum/thayer_forras_javitas.tsv')
+        h = self.fut()
+        self.assertEqual(len(h), 1, h)
+        self.assertIn('átnevezve', h[0][2])
+        self._megszuntet('archivum/thayer_forras_javitas.tsv')
+        h = self.fut()
+        self.assertEqual([x[0] for x in h], [THAYER], h)
+        self.assertIn('nem ismert megszűnés', h[0][2])
+
+    def test_megszunt_tabla_elo_vagy_visszatero_sora_kotesköteles(self):
+        self._bdb_alap()
+        self.hozzafuz(BDB, 'H9999\t1\tBDB9\t1\t1\ta\tb')
+        h = self.fut()
+        self.assertEqual(len(h), 1, h)
+        self.assertIn('ok nélkül', h[0][2])
+        self._megszuntet(BDB)
+        self.alap = self.commit('megszűnt')
+        self.ir(BDB, '\t'.join(FK.LELTAR_TABLAK[BDB]) + '\nH0001\t1\tBDB1\t1\t1\ta\n')
+        h = [u for _f, _n, u in self.fut()]
+        self.assertTrue(any('új javítótábla' in u for u in h), h)
+        self.assertTrue(any('ok nélkül' in u for u in h), h)
 
     def _ures_sece_alap(self):
         self.ir(SECE, '# komment\n%s\n' % SECE_FEJ)

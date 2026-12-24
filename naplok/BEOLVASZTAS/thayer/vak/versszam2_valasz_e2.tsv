@@ -1,0 +1,7 @@
+# modell=claude-opus-5-6
+sorszam	itelet	biztossag	indok
+1	nem_eldontheto	nem_eldontheto	E és F egyaránt λογισμοί = מַחְשְׁבוֹת; a mondat nem választ köztük
+2	H	valoszinu	ὠδῖνες ᾅδου és παγίδες θανάτου: Hádész a halál társa; F-ben nincs Hádész
+3	I	biztos	Sion hegye: ἡ πόλις τοῦ βασιλέως τοῦ μεγάλου, a nagy király városa
+4	C	biztos	ἡ ἁμαρτία μὴ ἐξαλειφθείη, חַטַּאת + מָחָה; B-ben ἀνόμημα, G-ben ἀνομίας áll
+5	E	biztos	πρόσθες ἀνομίαν ἐπὶ τὴν ἀνομίαν: ugyanaz a szerkezet, mint λύπη ἐπὶ λύπην

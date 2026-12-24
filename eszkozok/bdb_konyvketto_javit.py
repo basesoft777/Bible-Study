@@ -10,8 +10,10 @@ nyitva hagyta (`naplok/F34_M0_felmeres.md`, „M1-es opció”). A fordítás ez
 A javítás egy helyen, a forrásban történik (pozícióhoz kötött törlés), és onnan halad tovább:
   1. az angol forrás: a hivatkozás előtti kettőzött könyvszó törlése (a `MARAD` lista kivételével: személynév vagy
      tartalmi szó, pl. „friend of Job Job 2:11”, „in late Psalms Psa 149:1”);
-  2. a szakasz-nézet javítótáblája (`adat/bdb_forras_javitas.tsv`) a `bdb_jelolt/forras_javit.py` újrafuttatásával
-     magától követi (a `hivatkozas` sorok a TSV ↔ JSON eltérésből jönnek);
+  2. a szakaszszöveg a gondozott `adat/bdb_szakaszok.tsv` (`szakasz_bemenet.szakaszok`): ott a javítás közvetlenül,
+     `eredet` jelöléssel történik (ez az eszköz a táblát nem írja);
+F241-KI23.9: a nyers TSV archívum lett: az eszköz már csak a gondozott szöveget méri, az `--ir` megáll. Az alábbi lépések
+az egykori (F240) lánc leírása.
   3. a magyar fordítás (`adat/forditasok.tsv` BDB-sorai): ugyanazon a helyen a kettőzött könyvszó törlése, és a
      `forras_hash` frissítése a változott angol szövegre — fizetős újrafordítás nélkül (a minta: `bdb_psi_javit.py`,
      DT-F34c). Csak az a sor kap új hash-t, amelynek régi hash-e a régi angol szövegé volt (friss sor);
@@ -19,16 +21,13 @@ A javítás egy helyen, a forrásban történik (pozícióhoz kötött törlés)
 Csere-napló: `naplok/LXXBDB_konyvketto_csere.tsv`. Kapu: `ellenoriz.py` 47. szabály (`kettozes_maradek`).
 
 Futtatás a repó gyökeréből:
-    python eszkozok/bdb_konyvketto_javit.py            # száraz: mit cserélne
-    python eszkozok/bdb_konyvketto_javit.py --ir       # forrás + javítótábla + fordítás + napló
+    python eszkozok/bdb_konyvketto_javit.py            # mérés a gondozott szövegen
 I/O: split('\\t') / '\\t'.join (csv modul nélkül); írás előtt sor-összevetés.
 """
 import argparse
 import collections
-import hashlib
 import os
 import re
-import subprocess
 import sys
 
 if hasattr(sys.stdout, 'reconfigure'):
@@ -40,8 +39,6 @@ GYOKER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FORRAS = os.path.join(GYOKER, 'konkordancia', 'BDB_teljes_unabridged.tsv')
 FORD = os.path.join(GYOKER, 'adat', 'forditasok.tsv')
 NAPLO = os.path.join(GYOKER, 'naplok', 'LXXBDB_konyvketto_csere.tsv')
-FJ_ARGS = ['--ts', '2026-10-18', '--ts-heber-sorrend', '2026-11-01', '--ts-atiras', '2026-11-03',
-           '--ts-hivatkozott-vers', '2026-11-10', '--ts-tanu', '2026-11-10']
 
 REF = ('Gen|Exod|Lev|Num|Deut|Josh|Judg|Ruth|1Sam|2Sam|1Kin|2Kin|1Chr|2Chr|Ezra|Neh|Esth?|Job|Psa|Prov|Eccl|Song|Isa|'
        'Jer|Lam|Ezek|Dan|Hosea|Joel|Amos|Obad|Jonah|Mic|Nah|Hab|Zeph|Hag|Zech|Mal')
@@ -79,6 +76,13 @@ MARAD = {
     ('H2623', 'Psa', '149:1'): 'tartalmi szó: „in late Psalms” (késői zsoltárokban)',
     ('H1420', 'Psa', '71:21'): 'tartalmi szó: „of Psalmist” (a zsoltáríróé)',
 }
+# F241-KI23.9: helyhez kötött kivételek — (Strong, a `bdb_szakaszok` sorszáma, az alak) → a Sefaria-idézet. Itt a két szó nem
+# kettőzés, hanem személynév + könyvrövidítés. Csak ez a hely mentesül: más sorszám, Strong vagy alak bukik.
+MARAD_HELY = {
+    ('H1605', '3', 'Ruth Ruth 2:16'): 'személynév + könyvrövidítés; Sefaria: „reapers Ruth Ru 2:16”',
+    ('H3384', '22', 'Job Job 8:10'): 'személynév + könyvrövidítés; Sefaria: „the ancients Job Jb 8:10”',
+    ('H8581', '7', 'Job Job 19:19'): 'tartalmi szó: az első „Job” a mondat szereplője, nem kettőzött könyvnév; Sefaria: „Job Jb 19:19”',
+}
 EZRA_SZEMELY = 'személynév: Ezsdrás (a kortársa, társa, kódexe, ideje)'
 
 
@@ -92,8 +96,30 @@ def sha1(t):
     return hashlib.sha1(t.encode('utf-8')).hexdigest()
 
 
-def en_jeloltek(strong, t):
-    """[(pozíció, régi, új, könyv, c:v, döntés, ok)] egy angol szócikkben."""
+def gondozott_sorok(gyoker=GYOKER):
+    """A gondozott BDB-szöveg (`adat/bdb_szakaszok.tsv`) soronként: (Strong, sorszám, „jel szoveg”). A kapuk (47., 49., 50.)
+    ezt mérik; a nyers TSV archívum."""
+    with open(os.path.join(gyoker, 'adat', 'bdb_szakaszok.tsv'), encoding='utf-8', newline='') as f:
+        fej = None
+        for sor in f:
+            if sor.startswith('#'):
+                continue
+            p = sor.rstrip('\r\n').split('\t')
+            if fej is None:
+                fej = {n: i for i, n in enumerate(p)}
+                continue
+            yield p[fej['strong']], p[fej['sorszam']], ' '.join(y for y in (p[fej['jel']], p[fej['szoveg']]) if y)
+
+
+def ir_tiltas(eszkoz):
+    """Az `--ir` ág megállása: a nyers TSV archívum, a javítás a gondozott táblában történik."""
+    sys.exit('%s: az --ir kivezetve. A nyers konkordancia/BDB_teljes_unabridged.tsv archívum, nem írható. A javítás a '
+             'gondozott adat/bdb_szakaszok.tsv táblában történik, a közös beolvasztóval (eszkozok/beolvaszto/beolvaszt.py).'
+             % eszkoz)
+
+
+def en_jeloltek(strong, t, szakasz=None):
+    """[(pozíció, régi, új, könyv, c:v, döntés, ok)] egy angol szövegben; `szakasz`: a sor sorszáma (`MARAD_HELY`)."""
     ki = []
     for rx, forditott in ((EN_RX, False), (EN_RX_FORDITOTT, True)):
         for m in rx.finditer(t):
@@ -109,7 +135,9 @@ def en_jeloltek(strong, t):
                 regi = m.group(0)
                 uj = '%s %s' % (b, cv)
             k = (strong, konyv, cv)
-            if k in MARAD:
+            if (strong, szakasz, regi) in MARAD_HELY:
+                ki.append((m.start(), regi, uj, konyv, cv, 'marad', MARAD_HELY[(strong, szakasz, regi)]))
+            elif k in MARAD:
                 ki.append((m.start(), regi, uj, konyv, cv, 'marad', MARAD[k]))
             elif konyv == 'Ezra' and a == 'Ezra':
                 ki.append((m.start(), regi, uj, konyv, cv, 'marad', EZRA_SZEMELY))
@@ -154,113 +182,22 @@ def hu_javit(szoveg, javitando, marad_versek):
     return szoveg, db
 
 
-def szakasz_hashek(strongok):
-    """{(strong, 'sz<n>'): hash} a szakasz-nézet szerint (a bdb_jelolt/szakasz_bemenet.py aktuális állapotából)."""
-    sys.path.insert(0, os.path.join(GYOKER, 'eszkozok', 'bdb_jelolt'))
-    import importlib
-    import szakasz_bemenet as sb
-    importlib.reload(sb)
-    ki = {}
-    for s in strongs_rendezve(strongok):
-        szak = sb.szakaszok(s)
-        for x in szak or []:
-            ki[(s, 'sz%d' % x['sorszam'])] = x['hash']
-    return ki
-
-
-def strongs_rendezve(x):
-    return sorted(set(x))
-
-
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('--ir', action='store_true')
+    ap.add_argument('--ir', action='store_true', help='kivezetve: megáll, a javítás helyét megnevezve')
     a = ap.parse_args()
-
-    f_sorok = tsv(FORRAS)
-    en_uj, naplo, erintett = {}, [], set()
-    for i, sor in enumerate(f_sorok):
-        if not sor or sor.startswith('Strong_padded'):
-            continue
-        p = sor.split('\t')
-        jel = en_jeloltek(p[0], p[-1])
-        for poz, regi, uj, konyv, cv, d, ok in jel:
-            naplo.append([p[0], str(poz), regi, uj, d, ok])
-        if any(x[5] == 'javit' for x in jel):
-            en_uj[i] = (p, en_javit(p[-1], jel), jel)
-            erintett.add(p[0])
-    nj = sum(1 for x in naplo if x[4] == 'javit')
-    print('angol: %d kettőzés javítandó %d szócikkben; marad: %d' % (nj, len(erintett), len(naplo) - nj))
-
-    # a magyar oldal: minden BDB-sor, amelyben kettőzés áll (az angol javítás helyei + a „Zsoltár Zsolt”)
-    javitando, marad_versek = collections.defaultdict(set), collections.defaultdict(set)
-    for s, poz, regi, uj, d, ok in naplo:
-        m = re.search(r'(' + REF + r')\s+(\d+:\d+)$', uj)
-        (javitando if d == 'javit' else marad_versek)[s].add((HU[m.group(1)], m.group(2)))
-    fsor = tsv(FORD)
-    fej = fsor[[i for i, x in enumerate(fsor) if x.startswith('szotar\t')][0]].split('\t')
-    ix = {n: i for i, n in enumerate(fej)}
-    hu_db, hu_sor = 0, {}
-    for i, sor in enumerate(fsor):
-        if not sor.startswith('BDB\t'):
-            continue
-        p = sor.split('\t')
-        s = p[ix['strong']]
-        uj, db = hu_javit(p[ix['forditas_hu']], javitando.get(s, set()), marad_versek.get(s, set()))
-        if db:
-            hu_sor[i] = (p, uj)
-            hu_db += db
-            erintett.add(s)
-    print('magyar: %d kettőzés javítandó %d fordítássorban' % (hu_db, len(hu_sor)))
-    if not a.ir:
-        return
-
-    # hash-ek a csere előtt
-    regi_sz = szakasz_hashek(erintett)
-    regi_en = {f_sorok[i].split('\t')[0]: sha1(f_sorok[i].split('\t')[-1]) for i in en_uj}
-    # 1. angol forrás
-    for i, (p, t, _jel) in en_uj.items():
-        f_sorok[i] = '\t'.join(p[:-1] + [t])
-    with open(FORRAS, 'w', encoding='utf-8', newline='') as f:
-        f.write('\n'.join(f_sorok))
-    # 2. a szakasz-nézet javítótáblája
-    r = subprocess.run([sys.executable, os.path.join(GYOKER, 'eszkozok', 'bdb_jelolt', 'forras_javit.py')] + FJ_ARGS,
-                       cwd=GYOKER, capture_output=True, text=True, encoding='utf-8')
-    if r.returncode:
-        sys.exit('forras_javit.py hiba:\n' + r.stderr[-2000:])
-    uj_sz = szakasz_hashek(erintett)
-    uj_en = {p[0]: sha1(t) for p, t, _j in en_uj.values()}
-    # 3. fordítás + hash
-    hash_db = 0
-    for i, sor in enumerate(fsor):
-        if not sor.startswith('BDB\t'):
-            continue
-        p = sor.split('\t')
-        s, jsz, h = p[ix['strong']], p[ix['jelentes_szam']], p[ix['forras_hash']]
-        if i in hu_sor:
-            p[ix['forditas_hu']] = hu_sor[i][1]
-        if jsz == 'teljes' and s in regi_en and h == regi_en[s]:
-            p[ix['forras_hash']] = uj_en[s]
-            hash_db += 1
-        elif (s, jsz) in regi_sz and h == regi_sz[(s, jsz)] and uj_sz.get((s, jsz)) not in (None, h):
-            p[ix['forras_hash']] = uj_sz[(s, jsz)]
-            hash_db += 1
-        fsor[i] = '\t'.join(p)
-    eredeti = tsv(FORD)
-    if len(eredeti) != len(fsor):
-        sys.exit('sorszám-eltérés a fordítási táblában; nem írom')
-    for x, y in zip(eredeti, fsor):
-        if x != y and x.split('\t')[:5] != y.split('\t')[:5]:
-            sys.exit('kulcs-eltérés a fordítási táblában; nem írom: %s' % x[:80])
-    with open(FORD, 'w', encoding='utf-8', newline='') as f:
-        f.write('\n'.join(fsor))
-    with open(NAPLO, 'w', encoding='utf-8', newline='\n') as f:
-        f.write('# GENERÁLT: eszkozok/bdb_konyvketto_javit.py --ir (F240 L3) — a kettőzött könyvnév csere-naplója; '
-                'dontes: javit (törölve) / marad (személynév vagy tartalmi szó).\n')
-        f.write('\t'.join(['strong', 'pozicio', 'regi', 'uj', 'dontes', 'ok']) + '\n')
-        for x in naplo:
-            f.write('\t'.join(x) + '\n')
-    print('kiírva: forrás (%d szócikk), javítótábla, fordítás (%d szöveg, %d hash), napló' % (len(en_uj), len(hu_sor), hash_db))
+    if a.ir:
+        ir_tiltas('bdb_konyvketto_javit.py')
+    javitando, marad = [], 0
+    for strong, n, t in gondozott_sorok():
+        for _poz, regi, uj, _k, _cv, d, _ok in en_jeloltek(strong, t, n):
+            if d == 'javit':
+                javitando.append((strong, n, regi, uj))
+            else:
+                marad += 1
+    print('angol (gondozott): %d kettőzés javítandó; marad: %d' % (len(javitando), marad))
+    for x in javitando[:40]:
+        print('  %s sz%s: „%s” → „%s”' % x)
 
 
 if __name__ == '__main__':
