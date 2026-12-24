@@ -1,6 +1,6 @@
 # F241 — irányítás: a generátor gazdáinak szóló döntések és a gazdák nyitott kérdései
 
-**Integrátor:** local_276ec4b4-5641-4c95-ae98-12babdfc07db (kapitány, indult 2026-12-24 16:52; előd: local_0cad55b8). A VPS-ről küldött üzenet a helyi integrátorhoz nem ér át: a kérdés a lenti táblán át megy (`F241-K<n>`, `var`).
+**Integrátor:** local_fb3b42c6-b35f-432f-a1dc-9d645a0f7915 (kapitány, átvette 2026-12-24 20:01; előd: local_ca2628c4). A VPS-ről küldött üzenet a helyi integrátorhoz nem ér át: a kérdés a lenti táblán át megy (`F241-K<n>`, `var`).
 
 *A koordináció közös magja (DT1063; a szerkesztő, 2026-12-06: „Igen, a közös mag”). Szabály: `MUNKAMENET.md` „Az integrátor munkarendje”, „Koordináció”. Ez a fájl váltja a repón kívüli döntésfájlt (`INTEGRATOR_DONTESEK_218c.md`) és annak VPS-re másolt példányát (`~/jegyzetek/`); a lezárt Z16-szakaszok nem kerültek át, a Z16 bent van (PR #1029, tervtábla 241 Z16 `kesz`).*
 
@@ -883,3 +883,18 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Döntés** (szó szerint: „Igen, minta után”, erre: „Bekerülhet a „[…]” jel a kiesett szavak helyére egyetlen forrás alapján, a minta után?”). 678 hely; a kiesést egyetlen tanú, a Sefaria BDB-szövege igazolja. Csak jel kerül be, a szót nem írjuk vissza.
 - **Feltétel:** nyelvenként legalább 50 soros vak minta, legalább 98%; amelyik nyelv nem éri el, név szerint nyitva marad. Név szerinti kivétel a D56 és a D62 két tanús szabálya alól.
 - **Érinti:** KI23.5, D56, D62, D92.
+
+### D105 — a szótári adatbázis: négy kísérőtábla most, az L1 az eladás előkészítésekor (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint: „Igen, készüljön el a négy táblázat”; „Rendben, az első lépcső várjon az eladás előkészítéséig”; „De ezek szerint a teljes SQL-es feldolgozás nem éri meg, de ezeket az ötleteket érdemes átvenni.”). Alap: `naplok/SQL_SZOTARKEZELES_TERV_2026-12-24.md` (Fable-terv).
+- **Most:** a terv 0. szakaszának négy kísérőtáblája (`azon_terkep`, `koteg`, `dontes_terkep`, `nyitott_egyseges`) a mostani kör része.
+- **Később:** az L1 (verziózott szótármodul, változásjegyzék, nyitott helyek listája) az első szótár eladásának előkészítésekor indul.
+- **Nincs betervezve:** az L2–L4 (SQL-es javítás, a próba is).
+- **A közös beírásnál:** a beadott lista pontos változata ugyanabban a commitban.
+
+### D106 — a KI16.8 16 mondata és a két lapmondat jóváhagyva (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint: „Elfogadom a javitasokat”, erre a kérdésre: „Mehet a két cikk 16 mondata és a két lapmondat?”).
+- **KI16.8:** mind a 16 javasolt mondat (`naplok/KI16_8_ELOKESZITES/javasolt_mondatok.tsv`, a `claude/f241-ki16-8-elokeszites` ágon) jóváhagyva; beírás a KI16.8-ban, a legutolsó adatírás után.
+- **N137:** „1.a — ember ellen (a teljes szakaszban 5 hivatkozás)”
+- **N149:** „A többi szónál egyetlen szótári alak sem éri el ezt az arányt (a rokon alakok, például az »erőszak« és az »erőszakosság«, itt külön számítanak), vagy a szó kevesebb mint 3 helyen áll, ezért…” (a mondat folytatása változatlan).
+- **NEM volt a kérdésben:** az N218 hat „Forrás:” sora és a 4.H2 „a teljes szócikk magyar fordítása olvasható” mondata.
+- **Érinti:** KI16.8, KI25.1.
