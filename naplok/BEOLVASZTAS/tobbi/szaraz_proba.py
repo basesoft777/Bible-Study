@@ -66,6 +66,7 @@ sys.path.insert(0, os.path.join(GYOKER, 'eszkozok', 'beolvaszto'))
 
 import beolvaszt as B  # noqa: E402
 import karoli_kh_szuro as K  # noqa: E402
+import lsj_elotag as EL  # noqa: E402
 import lsj_forras_javit as J  # noqa: E402
 import lxx_strong_javitas as L  # noqa: E402
 import versmegf_javitas as V  # noqa: E402
@@ -326,7 +327,7 @@ def lsj(perseus_mappa):
         if r['tipus'] == 'nincs_szocikk':
             nincs.append([s, r['osztaly'], r['modszer'], regi, sha1(regi), 'nyitott'])
             continue
-        uj = javitott[s]
+        uj = EL.javit(s, javitott[s])      # DT-F241kac: a Perseus-forrás hibás előtagja javítva
         assert regi and uj != regi, s
         azonok = r['perseus_azonosito'].split(';')
         tanuk = []

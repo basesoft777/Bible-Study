@@ -1,13 +1,16 @@
 diff --git a/eszkozok/lsj_forras_javit.py b/eszkozok/lsj_forras_javit.py
-index e0f2f0389..94b561340 100644
+index e0f2f0389..24b4e0884 100644
 --- a/eszkozok/lsj_forras_javit.py
 +++ b/eszkozok/lsj_forras_javit.py
-@@ -2,13 +2,13 @@
+@@ -1,14 +1,15 @@
+ """F0.43: az LSJ forrás-javítása — `adat/lsj_forras_javitas.tsv` (SEMA 2.75).
  
  A `konkordancia/LSJ_teljes.tsv` az Eliran Wong-modulból származik (`naplok/LSJ_PERSEUS_OSSZEVETES_2026-11-24.md`); sorai közül
- 942 nem LSJ-szöveg, hanem a modul készítőjének pótszövege (név-helyőrző, Strong-mondat; `naplok/LSJ_HIBAOSZTALYOK_2026-11-24.md`).
+-942 nem LSJ-szöveg, hanem a modul készítőjének pótszövege (név-helyőrző, Strong-mondat; `naplok/LSJ_HIBAOSZTALYOK_2026-11-24.md`).
 -A nyers tábla érintetlen marad; a javítás sora a Strong-számhoz rendel egy döntést:
-+A javítás sora a Strong-számhoz rendel egy döntést (a KI23.3 beírása óta a döntés szövege a nyers táblában is benne áll):
++942 a KI23.3 beírása előtt nem LSJ-szöveg volt, hanem a modul készítőjének pótszövege (név-helyőrző, Strong-mondat; `naplok/LSJ_HIBAOSZTALYOK_2026-11-24.md`).
++A javítás sora a Strong-számhoz rendel egy döntést (a KI23.3 beírása óta a beírt soroknál a nyers tábla cellája is a döntés
++szerint áll, a csere szövegével vagy üresen; a nyitva maradt soroknál a nyers cella a régi modul-szöveg):
  
    `perseus_csere` — a Strong lemmájával azonos kulcsú Perseus-LSJ-szócikk szövege kerül a szócikk helyére;
    `nincs_szocikk` — a Perseus-LSJ-ben nincs önálló szócikk erre a lemmára: az `lsj` tábla sora üres szöveggel marad, az olvasó
@@ -18,16 +21,46 @@ index e0f2f0389..94b561340 100644
  lenyomata: ha a nyers sor megváltozik, az építés megáll (a döntést újra kell vizsgálni).
  
  Használat:
-diff --git a/konkordancia/Karoli_kereszthivatkozasok_README.md b/konkordancia/Karoli_kereszthivatkozasok_README.md
-index 0d60d7879..722628e96 100644
---- a/konkordancia/Karoli_kereszthivatkozasok_README.md
-+++ b/konkordancia/Karoli_kereszthivatkozasok_README.md
-@@ -88,6 +88,8 @@ fájlból — nincs üres sor.
+@@ -27,6 +28,9 @@ import unicodedata
+ sys.stdout.reconfigure(encoding='utf-8')
+ sys.stderr.reconfigure(encoding='utf-8')
  
- ## Forráshiba: másolt jegyzet-listák (N-F156a, 2026-11-02)
- 
-+**A KI23.3 beírása óta** a tábla csak a MEK szkennel megerősített sorokat tartalmazza (`naplok/BEOLVASZTAS/tobbi/SORNAPLO.md`; visszavonás a sornaplóból). Az alábbi leírás a beírás előtti, forráshoz hű táblára vonatkozik.
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import lsj_elotag as ELOTAG  # noqa: E402  (DT-F241kac: a Perseus `suff` alakok hibás előtagja)
 +
- A tábla a forrás XML-hez **hű**: az `eszkozok/karoli_kh_osis_konverzio.py` (a fenti módszer újraírása) a HunKar
- commit `0e244494dd190e4a6b132c1afddfa307e73792f8` `hunkaroli_rev.osis.xml`-jéből mind a 32 407 sort a jelenlegi táblával soronként
- azonosan állítja elő (0 eltérés). A hiba a **forrásban** van: sok vershez a jegyzet másik vers listáját hordozza (pl. `Act.2.18`–`2.47`
+ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ TABLA = os.path.join('adat', 'lsj_forras_javitas.tsv')
+ NYERS = os.path.join('konkordancia', 'LSJ_teljes.tsv')
+@@ -294,12 +298,12 @@ def keszit(perseus_mappa, ts, gyoker=ROOT):
+             talalat, modszer = [], 'gepi_csonka_szocikk'
+         if talalat:
+             talalat = sorted(talalat, key=lambda e: (e['file'], e['id']))
+-            sz = ' '.join(e['text'] for e in talalat)
++            sz = ELOTAG.javit(strong, ' '.join(e['text'] for e in talalat))
+             sorok.append((strong, 'perseus_csere', osz[strong], h, ';'.join(e['key'] for e in talalat),
+                           ';'.join(e['file'].replace('grc.lsj.perseus-', '').replace('.xml', '') + '#' + e['id']
+                                    for e in talalat), modszer, sz, '',
+-                          'a TBESG-lemma (%s) azonos kulcsú Perseus-LSJ-szócikk; a modul-sor nem LSJ-szöveg (%s)'
+-                          % (lem, osz[strong]),
++                          ELOTAG.indoklas(strong, 'a TBESG-lemma (%s) azonos kulcsú Perseus-LSJ-szócikk; a modul-sor nem LSJ-szöveg (%s)'
++                                          % (lem, osz[strong])),
+                           'scope=Strong→TBESG-lemma→Perseus-kulcs | forras=PerseusDL/lexica@%s %s | ts=%s'
+                           % (PERSEUS_COMMIT, ' '.join(e['file'] + '#' + e['id'] for e in talalat), ts)))
+         else:
+@@ -359,14 +363,14 @@ def b_sorok(perseus, nyers, lemma, ts, gyoker=ROOT):
+                 raise JavitasHiba('%s: nincs Perseus-szócikk a(z) %s kulccsal' % (strong, k))
+             talalat += es
+         talalat = sorted({(e['file'], e['id']): e for e in talalat}.values(), key=lambda e: (e['file'], e['id']))
+-        sz = ' '.join(e['text'] for e in talalat)
++        sz = ELOTAG.javit(strong, ' '.join(e['text'] for e in talalat))
+         szulo = r['dontes'] == 'csere_szulo'
+         sorok.append((strong, 'perseus_szulo' if szulo else 'perseus_csere', r['osztaly'], h,
+                       ';'.join(e['key'] for e in talalat),
+                       ';'.join(e['file'].replace('grc.lsj.perseus-', '').replace('.xml', '') + '#' + e['id'] for e in talalat),
+                       'dontes_szulo' if szulo else 'dontes_pontos', sz,
+                       JELZES % talalat[0]['key_uni'] if szulo else '',
+-                      'szerkesztői döntés: %s' % r['bizonyitek'],
++                      ELOTAG.indoklas(strong, 'szerkesztői döntés: %s' % r['bizonyitek']),
+                       'scope=Strong→Perseus-kulcs (%s) | forras=PerseusDL/lexica@%s %s; %s | ts=%s'
+                       % (r['perseus_kulcs'], PERSEUS_COMMIT, ' '.join(e['file'] + '#' + e['id'] for e in talalat), r['dontes_ref'], ts)))
+     return sorok

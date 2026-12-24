@@ -7,6 +7,7 @@ sys.stdout.reconfigure(encoding='utf-8'); sys.stderr.reconfigure(encoding='utf-8
 ITT = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ITT)
 from lsj_vak_minta import tabla, J, GY  # noqa: E402
 from sornaplo import alap_commit  # noqa: E402
+import lsj_elotag as EL  # noqa: E402  (DT-F241kac; a GY/eszkozok a lsj_vak_minta importjával kerül az útra)
 # a gazda ítélete (manual): a Macula vagy a Strong-szótár itt más szót vagy más tövet ad (MERES.md 5.)
 ELLENTMOND = {'G0471', 'G0925', 'G1452', 'G2082', 'G2277', 'G3391', 'G4275', 'G4668',
               'G2046', 'G2442', 'G4483', 'G4833', 'G5315'}
@@ -31,6 +32,8 @@ for r in tabla('lsj_kiserolap.tsv'):
         a = ('irhato', 'mért tanú; a régi cella pótszöveg')
     else:
         a = ('irhato', 'minden sora vakon megítélve, ez a sor jó (a szerkesztő, 2026-12-23: „Igen, elég”)')
+    if a[0] == 'irhato' and s in EL.nyitott():
+        a = ('nyitott', 'a Perseus-szöveg előtagja hibás, két tanúval nem javítható (KI23.3)')
     ki.append((s, r['tipus'], m) + a)
 for r in tabla('lsj_potszoveg.tsv'):
     ki.append((r['strong'], 'nincs_szocikk', '-', r['allapot'], r['ok'] + ('; a szerkesztő, 2026-12-23: „Igen, törölhető”' if r['allapot'] == 'uritheto' else '')))
@@ -59,11 +62,17 @@ for r in sorok:
                  'regi_vegyes_gepi': 'a jó szöveg mellett idegen szócikk vagy Strong-mondat is áll a régi cellában'}[e]
         assert '?' not in miert, s
         r['regi_proba'] = 'hibas::%s::nem_keresheto: szótári szócikk, nem bibliai hely; %s (claude-opus-5-6, 2026-12-23; lsj_regi_alak.tsv)' % (r['kulcs'], miert)
-    idezet = J_JAV[s]['szoveg'][:80].strip()      # két szócikkes sornál is a cellába kerülő szöveg eleje
+    # DT-F241kac: a hibás Perseus-előtag javítva a cellába kerülő szövegben; az eredménytábla a nyers Perseus-szöveg marad
+    r['uj'], r['indok'] = EL.javit(s, r['uj']), EL.indoklas(s, r['indok'])
+    perseus = EL.nyers(s, J_JAV[s]['szoveg'])      # a javítótábla a beírás után már javított: a tanúszöveg a nyers Perseus
+    idezet = EL.idezet(s, perseus)[:80].strip()      # két szócikkes sornál is a cellába kerülő szöveg eleje
     assert '::' not in idezet and ';;' not in idezet, s
     r['tanuk'] = 'PERSEUS_XML@%s::%s::igazol::%s' % (ARANY, r['kulcs'], idezet)
-    eredmeny.append((r['kulcs'], s, J_JAV[s]['modszer'], J_JAV[s]['perseus_azonosito'], J_JAV[s]['szoveg']))
+    if EL.tanu(s):
+        r['tanuk'] += ' ;; ' + EL.tanu(s)
+    eredmeny.append((r['kulcs'], s, J_JAV[s]['modszer'], J_JAV[s]['perseus_azonosito'], perseus))
     csere_reszek.append('\t'.join(r[o] for o in fej) + '\n')
+assert set(EL.javitasok()) <= set(jo), sorted(set(EL.javitasok()) - set(jo))      # egy javítás sem maradhat ki csendben
 # a mért tanú eredménytáblája (mert_tanuk.tsv `ut`): soronként a Perseus-szócikk szövege, a javított sor kulcsával
 eredmeny_szoveg = ('# GENERÁLT: naplok/BEOLVASZTAS/tobbi/lsj_zaras.py | scope=a beadandó LSJ-sorok | forras=PerseusDL/lexica@1c34cdf756c63cf37db61bd366d733431dbd7aa0 (a szaraz_proba.py bájtra újraszámolta: 292/292) | ts=2026-12-23\n'
     + '\n'.join('\t'.join(x) for x in [('kulcs', 'strong', 'modszer', 'perseus_azonosito', 'szoveg')] + eredmeny) + '\n')
