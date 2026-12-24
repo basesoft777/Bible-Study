@@ -36,3 +36,18 @@
 - H6213/15 (Jób 32:23) nyitva marad: a „Ginsb; 32:22 van d. H.” szembeállítás miatt.
 - A Sirák „Sir” rövidítése a táblákban a Siralmak neve is.
 - Lapgenerálás nincs; az olvasó-szerver tesztje csak a `python eszkozok/teszt_futtat.py --gyors` úton.
+
+## A négy szám a KI23.5 előző listáján (9694 csere, `proba/klon`; `negy_szam_elozetes.log`)
+| Szám | Jó / mérhető | Nem mérhető |
+|---|---|---|
+| angol | 5700/5712 | 3982 |
+| magyar | 5694/5707 | 3987 |
+| cikk | 878/880 | 8814 |
+| olvasó | 8322/8493 | 1201 |
+
+NEM tiszta, és a minőségőr is SÉRÜL (4 mérce, kilépési kód 1); a soronkénti elemzés NEM történt meg. Amit a kiírás mutat:
+- Az olvasó bukásainak többsége „a hely környezete látszik, a hely nem mérhető be”; ez mérési korlát lehet, nem igazoltam.
+- „A régi hivatkozás még áll” (H0410, H0730, H0842, H2940, H3985, H4910, H5057): a héber számozásra váltó sorok; valószínűleg a Károli-alak marad látható, de egyenként nézendő.
+- A cikk két bukása valódi jelölt: H2398 (Préd 5:5) és H6086 (1Kir 5:24), jelöletlen héber vagy rossz Károli-szám; a KI23.7 átváltása után újramérendő.
+- A minőségőr M5-féle „a Biblia nem igazolja az új szórendet” listája a szótári, nem idézett szósorokra is szól; a KI23.9-nél ismert piros volt, de itt nincs összevetve az alappal.
+A mérés a gépen kb. 45 perc; a végső listán, a KI23.7 után újra kell.
