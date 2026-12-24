@@ -102,3 +102,57 @@ Súlyossági sorrend:
 2. Rossz adat néma beírása: X11 megkerülése (3.), `fej_lep` félremutatása (4., már most él), kettőzött geres (6.), hamis címszó-tanú (7.).
 3. Kapuerősség: mintakapu (5.), a tanú visszavonhatósága (8.).
 4. CI-bukás (9.), egysoros javítás.
+
+## Független ellenőrzés — 2. ellenőrzés
+
+ELTÉRÉS: 6 tétel
+
+Tétel: 241 KI23.18, PR #1513, 2. ellenőrzés (a különbségre). Tartomány: `1fe0d343b..21f957b96`. Szint: teljes, a hívó szűkítésével (a 9 tétel, a javítás új hibái, a tesztek). Modell: kért `opus`, tényleges claude-opus-5-6.
+
+Módszer: két eldobható klón a scratch mappában (`uj` = 21f957b96, `regi` = 1fe0d343b az új tesztfájllal). A munkafában csak olvastam, a végén `git status` tiszta. Szkriptek: `C:/Users/bases/AppData/Local/Temp/claude/s/133155031753/scratchpad/` alatt `poc3.py`, `poc4.py` (valódi parancssor, ideiglenes tesztrepó; Q3, Q8, Q9, Q12–Q14, ill. R1, R2; a Q1, Q2, Q4, Q5, Q11 a `poc3.py` korábbi változatában futott, a `for` sorból azóta kikerült, a függvények benne vannak), `m1.py`, `m2.py`, `m3.py` (csak olvasó mérés a mai BDB-táblákon), `q6.py`; plusz az 1. ellenőrzés `poc.py` és `poc2.py` szkriptje az új kódon.
+
+A mintatábla és az ítélettábla ma üres, ezért egyik eltérés sem rontott még adatot. A minták felvételével válnak élessé.
+
+## A 9 tétel
+
+| # | eredmény | fájl:sor | saját próba |
+|---|---|---|---|
+| 1. G0 soronkénti ítélet | javítva, egy réssel: **ELTÉRÉS 5** | `alaki_szabalyok.py` `_rovidites_jel`, `beolvaszt.py` `_itelt` | `poc.py` P1: G0 csoportmintával kód 1 (volt 0). R1: jó ítélettel kód 0, `utomeres` 0; az ítélet törlése után `utomeres` 1 |
+| 2. JAHVE külön csoport | javítva | `alaki_szabalyok.py` `rovidites_helyek` | P2: Jahve-hely `G1 50/50` mintával kód 1 (volt 0). R2: saját mintával bemegy. A mai adaton 2101 angol, 2365 magyar JAHVE hely |
+| 3. X11 a lánc előtti szövegen | egy láncon belül javítva, két kerülővel: **ELTÉRÉS 2, 3** | `rovidites_helyek`, `Allapot.lanc_elotti` | P4b: kód 1 (volt 0). `m2.py`, a teljes mai adat szimulációja: alapszöveg nélkül 106 angol és 127 magyar X11 hely vált írhatóvá, alapszöveggel 0 |
+| 4. `fej_lep` | javítva | `atemelt.py` `_valtozatlan_hely`, `fej_kovetes` | P6/1: kód 2, semmi nem íródott (volt: néma ugrás 18-ra). P6/2: a fej a helyes 29-re kerül. Visszavonás után a tábla bájtra az eredeti, `utomeres` 0. Q8 (két fej, két csere, sorrenden kívüli visszavonás) és Q14 (közbenső mozdulás): az eredeti áll vissza |
+| 5. mintakapu | részben: **ELTÉRÉS 1** | `beolvaszt.py` `_minta_baj` | P3 mind a négy alakja kód 2 (volt 0). Egy naplósorban több csoport vagy nyelv: átmegy |
+| 6. kettőzött geres | javítva, új mellékhatással: **ELTÉRÉS 4** | `alaki_szabalyok.py` `_R_LAP` | P5: kód 1 (volt 0). `m1.py`: a mai adaton 14 hely (7 angol, 7 magyar) G1-ből X2 lett; kettőzött geres írható helyen 0 |
+| 7. címszó-tanú | javítva | `beolvaszt.py` `cimszo_halmaz` | H6435 címszava már csak `פנ`, H5920-é `על`, H7708-é `שדה`, `שדימ`: a három hamis példa tanúja eltűnt. A csak fő címsorból jövő tanú 108 angol, 123 magyar hely; 20 véletlen hely átnézve, mind értelmes (pl. H3083 `יונתן`, H0834 `כאשר`). Megjegyzés: a H6965 fő címsoraiból egy `לב` is bekerül |
+| 8. a tanú visszavonása | javítva, egy réssel: **ELTÉRÉS 6** | `beolvaszt.py` `_fuggo_rovidites` | P7 újra: a visszavonás nem írt, a szöveg változatlan. Q11: a másik lánc függő sorát is megnevezi (`l2-00001`), kód 2 |
+| 9. DT445 / CI | javítva | `alaki_szabalyok.py` `JAHVE_TANU` | `gh run view 51635677549`: headSha = 21f957b96, `ellenorzes` = success. `adat/szamkiosztas_naplo.tsv:419`: DT-F131z → DT445 |
+
+## Eltérések, súlyossági sorrendben
+
+| # | leírás | igazolás |
+|---|---|---|
+| **1. A mintakapu egy sorban több csoportot vagy nyelvet összekever** (az 5. tétel maradéka) | A kapu csak azt nézi, hogy a csoport, a nyelv és az arány ugyanabban a naplósorban valahol szerepel-e, nem azt, hogy összetartoznak. Egy szokásos táblázatsor (`csoport, angol arány, magyar arány`) elég hozzá. A „csoportonként és nyelvenként 98%” döntés így megkerülhető | Q2, mintasor `G1` angol 50/50, mind kód 0: `G1 angol: 45/50, magyar: 50/50`; `G1 angol: 49/50; G2 angol: 50/50`; `G1 angol nem mérve; 50/50 a G3 magyar mintája`; `G1-G3 angol: 50/50` (összevont minta). Javaslat: kötött alakú naplósor, pl. `minta: rovidites_jel <tab> angol <tab> G1 <tab> 50/50`, pontos egyezéssel |
+| **2. Az X11-tiltás új lánccal megkerülhető** (a 3. tétel maradéka) | Az alapszöveg a lánc alapcommitja. Ha a szomszéd jel javítása commitolva van, egy új lánc X11 helye már G-nek vagy JAHVE-nak látszik, és bemegy. Egy második kör, amely a mai szövegből számol listát, pontosan ilyen. A jelentés „Korlátok” pontja ezt leírja, a README nem | Q4: `׳אָב ׳י`, az első jel az `l1` láncon, commit, a második az `l2` láncon: kód 0, a cella `אָב׳ י׳`. Kapitányi döntés: elfogadott korlát (README-be, és a BDB-maradék egyetlen láncon megy), vagy a korábbi `rovidites_jel` naplósorok visszafejtése |
+| **3. A geres-sorszám eltolható** (új, a javítás hozta) | A tiltás a geres sorszáma szerint párosít, és csak a darabszám eltérésénél óvatos. Ha ugyanaz a lánc egy cellában egy gerest töröl és máshol egyet betesz, a darabszám egyezik, a sorszámok elcsúsznak, és az X11 hely írhatóvá válik. Fordítva egy jogos sort is tilthat | Q3: `sec ׳ג, x ׳אָב ׳י y; end`; két tartalmi csere (geres törölve elöl, betéve hátul), utána a szomszéd és az X11 hely is kód 0, `utomeres` 0. Egyetlen (−1) cserénél helyesen megáll. Ritka eset |
+| **4. X1 hely G2-ként írhatóvá vált** (új, a 6. tétel javítása hozta) | Az X1 felismerése ugyanazt az `_R_LAP` mintát használja, amely most kizárja az utána álló gerest. A lap szabálya (`eszkozok/bdb_rovidites.py:30`, `ROVIDITES_RE`) ezt nem zárja ki, tehát a két szabály ütközik, de a kód már nem látja | `q6.py`: `א ׳ב׳`: régi kód X1, tanú nélkül; új kód G2, tanúval. Parancssorból: kód 0, a cella `א׳ ב׳`. A mai adaton 0 ilyen hely (`m1.py`), tehát rejtett. Javítás: az X1 vizsgálata a régi mintával, a geres-kizárás csak a G1 ágon |
+| **5. A G0 ítélet naplója lehet maga az ítélettábla** (új) | A `_itelt` azt kéri, hogy a megnevezett napló tartalmazza a sort; ezt az `alaki_iteletek.tsv` saját sora is teljesíti, így külön vak ítélet nyoma nélkül is átmegy | Q1: `naplo` = `eszkozok/beolvaszto/alaki_iteletek.tsv`: kód 0. Javítás: a két kaputábla nem lehet napló |
+| **6. A visszavonás-őr nem a teljes tanút számolja újra** (a 8. tétel maradéka) | A `cimszo_elveszett` csak azt nézi, hogy a rövidítésnek maradt-e címszava. A `_rov_tanu` akkor is elutasít, ha a futam másik szava is lehet rövidítés; ha a visszavonás ilyen versengő címszót hoz vissza, a sor tanú nélkül marad | Q9: visszavonás kód 0, pedig a visszaállt címszavakkal a hely tanúja üres. Ugyanez tartalmi cserével (Q5): a címszót elvivő újabb csere kód 0, az alaki sor él, `utomeres` 0. A Q5 alak az 1. ellenőrzésben nem szerepelt, a visszavonásról szóló döntés szövege nem fedi |
+
+## Tesztek és egyéb pontok
+
+| pont | eredmény | parancs / indok |
+|---|---|---|
+| `teszt_beolvaszto.py`, teljes | OK | 6 párhuzamos részben: 4 × 22 + 2 × 21 = **130 teszt, 0 hiba** |
+| az új tesztek a régi kódon | OK | `regi` klón, az új tesztfájllal: `test_ze1`–`test_ze9` mind a 9 bukik, mind állításon (viselkedésen), nem hiányzó attribútumon. A módosított `test_zd3` is bukik |
+| jogos sor átmegy-e | OK | R2: G1, G2, G3, JAHVE egy cellában, angolul és magyarul, 8 sor egy fájlban, előre és fordított sorrendben: kód 0, `utomeres` 0. A tanús helyek száma a mai adaton egyezik a jelentéssel (G0 27/33, G1 5075/5628, G2 1213/1320, G3 1123/1237, JAHVE 2101/2365) |
+| `fej_lep` szigora | OK, megjegyzéssel | Q13: `abc qal x` → `abd qal z` megáll, ha a `qal` máshol is áll, bár a jel változatlan. A „kétértelműségnél megáll” döntés szerint jó; két külön cserével beadható |
+| a négy rögzített napló utómérése | OK | az új kódon versszam, sece_itelet, sece, bdb_pr: mind RENDBEN, kód 0. bdb_pr: 51 611 csere, 31 visszavonás, 21 015 származtatott, 34 014 változott cella, mint az 1. ellenőrzésben |
+| README „az egész futást megállítja” | megjegyzés | kódolvasás szerint a mintatábla csak akkor töltődik be, ha van `rovidites_jel` sor; más csere futását bukó mintasor nem állítja meg |
+| code-review skill | nem futott | a hívó a különbségre és a 9 tételre szűkített; a különbséget kézzel, végig olvastam |
+| 0. `modell` mezők | NEM ELLENŐRIZHETŐ | a két commit és a jelentés Sonnet 5.6-ot ír |
+| a jelentés állításai | OK | „mind a 9 bukik a régin, zöld az újon”, a tanús helyek száma és a DT445: igazolva. A 39 tanúvesztés Strong szerinti bontását nem mértem újra |
+| A3–A6 | nem érintett | nincs tanulmány, motívum vagy próza a diffben |
+| Lista 1–2. törölt sor, kulcstartomány | OK | adatsor nem törlődött; az új `alaki_iteletek.tsv` üres (fejléc) |
+| Lista 3. nulla-diff hatóköre | OK | a négy napló utómérésére szól; `rovidites_jel` sor egyik naplóban sincs, az új osztályra ez nem bizonyíték |
+| Lista 4. sorszám-változás | OK | `git diff --numstat -- adat konkordancia` a különbségre és az alaphoz képest is üres: minden tábla Δ = 0 |
+| lapgen, teljes kapu | nem futott | kérésre |
