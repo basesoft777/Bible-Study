@@ -1,6 +1,6 @@
 # F241 — a BDB-mérők átállítása a megszűnt javítótábláról (2026-12-24)
 
-**Mért lelet:** 4 deklarált bemenet és 2 mérő (L11-SORREND, L12-BETUCSERE) olvasta a megszűnt `adat/bdb_forras_javitas.tsv`-t — az L11 ma újra mér: 9436 (a régi táblán 9173); az L12 viszont továbbra sem ad számot, mert a szabálytáblája más okból elavult (`ELAVULT`, kilépés 3).
+**Mért lelet:** 4 deklarált bemenet és 2 mérő (L11-SORREND, L12-BETUCSERE) olvasta a megszűnt `adat/bdb_forras_javitas.tsv`-t — az L11 ma újra mér: 9438 (a régi táblán 9173); az L12 viszont továbbra sem ad számot, mert a szabálytáblája más okból elavult (`ELAVULT`, kilépés 3).
 
 scope=eszkozok/adatmero, eszkozok/ki16_szamlalo, eszkozok/elszamolas | forras=saját futás a `c731376a0` fejen, ág: claude/f241-merok-bdb, claude-opus-5-6 | ts=2026-12-24
 
@@ -19,7 +19,7 @@ A brief jelzése (elszámolás 4, adatmérő 26, ki16 1) közül a 26 nem állt 
 
 | ok, hely | eredetileg | ma |
 |---|---|---|
-| L11-SORREND | a javítótábla `heber_sorrend` / `jelolt_marad` sorai | `adat/bdb_forras_jelolt.tsv` (SEMA 2.31), ugyanaz a szűrő. Sorok 19269 → 19363; `heber_sorrend` jelű 9173 → 9436, `geres_helyzet` 8883 → 8720, `sziglum_helyzet` 1213 → 1207 |
+| L11-SORREND | a javítótábla `heber_sorrend` / `jelolt_marad` sorai | `adat/bdb_forras_jelolt.tsv` (SEMA 2.31), ugyanaz a szűrő. Sorok 19269 → 19363; `heber_sorrend` jelű 9173 → 9438, `geres_helyzet` 8883 → 8718, `sziglum_helyzet` 1213 → 1207 |
 | L12-BETUCSERE, jelöltek | `pe_mem` / `res_dalet` / `atiras`, `jelolt_marad` | ugyanaz a tábla; 333 / 134 / 3 → 336 / 153 / 3 |
 | HEBER-SORREND-MAGYAR-ATRENDEZ, BDB-GLOSSZA-ELSO-ALANY | csak a bemenetjegyzékben állt a tábla, a mérő nem olvasta | az elsőnél a ténylegesen olvasott `adat/bdb_szakaszok.tsv`, a másodiknál törölve |
 | `ki16_szamlalo` L11 lapszámláló | rögzített kulcslista (KI22.8), élő táblát nem olvas | változatlan |
@@ -48,9 +48,21 @@ A ki16-teszt hibája nem a megszűnt táblából jött: a repó a D:, az ideigle
 
 ## Teendő más fájlban
 
-- `adat/hibaokok.tsv` L11-SORREND: ma 9173 / 9173 áll, a mért érték 9436; a KI23.9 zárása után újra kell mérni.
+- `adat/hibaokok.tsv` L11-SORREND: ma 9173 / 9173 áll, a mért érték 9438; a KI23.9 zárása után újra kell mérni.
 - `naplok/ADATMERO_meres/` (a `referencia.tsv` is) és `naplok/TANU_meres/`: újraírás a végleges adaton.
 - `naplok/ELSZAMOLAS_meres/`: az újrafuttatás után a `teszt_elszamolas.py` `k2_nyitott` tételének a tárolt táblát néző része bukni fog, mert `bdb_forras_javitas` rétegű sor (ma 212) nem lesz. Azt akkor kell a mai szerkezethez igazítani.
+
+## A független ellenőrzés két eltérése (javítás, 2026-12-24)
+
+scope=eszkozok/adatmero, .claude/commands/lap-javit.md | forras=saját futás a `ea4868644` fejre épülő munkafán, claude-sonnet-5-6 | ts=2026-12-24
+
+**1. `--ir` hiányzó bemenetnél.** Az `ir()` előbb minden deklarált bemenetet ellenőriz, mind az öt kimenetet a memóriában állítja elő, és csak utána ír (ideiglenes fájl, majd csere). A `--ir` hiányzó bemenetnél a mérés előtt, magyar hibával, 2-es kilépéssel áll meg. Próbasértés ideiglenes klónon (`bdb_szabaly_nem_hiba.tsv` elmozdítva): kilépés 2, az öt tábla SHA-256-a változatlan, `.tmp` fájl nem maradt. A tesztben: `proba_ir_hianyzo`.
+
+**2. L11 = 9438, nem 9436.** A H4480 14. szakaszának két helye ma nyitott: a `bdb_szakaszok.tsv`-ben „14:9 יַפְרִחַ מַיִם מֵרֵיחַ” áll, a TAHOT szerint Jób 14:9 „מֵרֵיחַ מַיִם יַפְרִחַ”. A mérő most a `javitott_alak` mezőt is olvassa (ha az `indok`-ban nincs javaslat), ezért a két sor `geres_helyzet` helyett `heber_sorrend`; más sor jele nem változott (`sziglum_helyzet` 1207).
+
+**Lap-javit 62. sor:** a mai helyre mutat (249 → 239 karakter). A 61. és 65. sor még javítótáblát és `--meres` kimenetet említ: nem volt a kiosztott körben.
+
+**Tesztek az alaphoz (`ea4868644`, klónban) mérve:** `teszt_adatmero.py` 460 eset, 14 bukás, a bukáslista az alapéval azonos; `teszt_bdb_egyreteg.py` 25 teszt, rendben (alapon is). Az `elszamolas` kódja nem változott, a tesztje nem futott újra.
 
 ## Nyitott kérdés
 

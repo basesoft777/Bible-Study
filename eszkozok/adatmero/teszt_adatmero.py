@@ -19,6 +19,7 @@ mérés vagy táblaellenőrzés, az `adatmero.py` kilépési kódjával: ezt hí
 import concurrent.futures
 import contextlib
 import glob
+import hashlib
 import importlib
 import io
 import os
@@ -163,6 +164,11 @@ def proba_szabalyok():
                                                                           'szópár cseréje')
     allit(A.l11_jel('וֶלֶד וָלָד,', jav + 'וָלָד, וֶלֶד') == 'heber_sorrend', 'L11 pontozott szópár, vesszővel')
     allit(A.l11_jel('׳א מַיִם', jav + 'א׳ מַיִם') == 'geres_helyzet', 'L11 pontozott sor, csak a geres mozdul')
+    for alak, javitott, jel in (('יַפְרִחַ', 'מֵרֵיחַ', 'heber_sorrend'), ('מֵרֵיחַ,', 'יַפְרִחַ,', 'heber_sorrend'),
+                                ('׳בנה', 'בנה׳', 'geres_helyzet'), ('פ ׳קֵדְמָה', 'קֵדְמָה פ׳', 'heber_sorrend'),
+                                ('אָבִי בֵּית', 'אָבִי׳ בֵּית', 'geres_helyzet'), ('אָבִי', '', 'geres_helyzet'),
+                                ('אָבִי', 'Syriac', 'geres_helyzet')):
+        allit(A.l11_jel(alak, 'nyersen áll', javitott) == jel, 'L11 javitott_alak: %s → %s: %s' % (alak, javitott, jel))
 
 
 JELOLT_FEJ = ['strong', 'sorszam', 'bdb_id', 'hiba', 'szo_sorszam', 'elofordulas', 'forras_alak', 'javitott_alak', 'allapot',
@@ -173,7 +179,7 @@ def _jelolt_sorok(ut):
     """[(hiba, allapot, forras_alak, indok)] a jelölttáblából, az adatmérőtől független olvasással."""
     with open(ut, encoding='utf-8') as f:
         s = [x.rstrip('\r\n').split('\t') for x in f if x.strip() and not x.startswith('#')]
-    i = [s[0].index(n) for n in ('hiba', 'allapot', 'forras_alak', 'indok')]
+    i = [s[0].index(n) for n in ('hiba', 'allapot', 'forras_alak', 'indok', 'javitott_alak')]
     return [tuple(r[j] for j in i) for r in s[1:]]
 
 
@@ -533,6 +539,57 @@ def proba_tablak(m, ideig):
             allit(egyezik, 'a MERHETETLEN.md egyezik az újraszámolttal')
 
 
+def proba_ir_hianyzo(m, ideig):
+    """(i) Próbasértés: hiányzó bemenetnél vagy számítási hibánál az `ir` egyetlen táblát sem módosít."""
+    cel = os.path.join(ideig, 'ir_proba')
+    m.ir(ts='2000-01-01', cel=cel)
+
+    def lenyomat():
+        ki = {}
+        for mappa, _d, fajlok in os.walk(cel):
+            for nev in fajlok:
+                with open(os.path.join(mappa, nev), 'rb') as f:
+                    ki[os.path.join(mappa, nev)] = hashlib.sha256(f.read()).hexdigest()
+        return ki
+
+    elotte = lenyomat()
+    allit(len(elotte) == 5, 'ir: öt kimenet, ideiglenes fájl nélkül: %s' % sorted(elotte))
+    eredeti = A.BEMENETEK['K-INDOK']
+    mer, ir = A.Meres.mer, A.Meres.ir
+    A.BEMENETEK['K-INDOK'] = eredeti + ['adat/nincs_ilyen_tabla.tsv']
+    try:
+        try:
+            m.ir(ts='2001-01-01', cel=cel)
+        except FileNotFoundError as e:
+            allit('nincs_ilyen_tabla' in str(e), 'ir: a hiba megnevezi a hiányzó bemenetet: %s' % e)
+        else:
+            allit(False, 'ir: hiányzó bemenettel lefut')
+        # a `--ir` a mérés előtt megáll; a csonk véd attól, hogy hibás kódnál a próba a repó tábláit írja
+        A.Meres.mer = A.Meres.ir = lambda self, *a, **k: allit(False, '--ir: hiányzó bemenettel továbbfut')
+        hibaki = io.StringIO()
+        with contextlib.redirect_stdout(elnyelo()), contextlib.redirect_stderr(hibaki):
+            rc = A.main(['--ir', '--elonezet', ''])
+        allit(rc == 2 and 'egyetlen tábla sem módosult' in hibaki.getvalue() and 'nincs_ilyen' in hibaki.getvalue(),
+              '--ir hiányzó bemenettel: kilépés %s, %r' % (rc, hibaki.getvalue()[:200]))
+    finally:
+        A.BEMENETEK['K-INDOK'] = eredeti
+        A.Meres.mer, A.Meres.ir = mer, ir
+
+    def bukik():
+        raise ValueError('próba: az utolsó tábla számítása elbukik')
+
+    m.thayer_osszesito = bukik
+    try:
+        m.ir(ts='2001-01-01', cel=cel)
+    except ValueError:
+        pass
+    else:
+        allit(False, 'ir: a számítási hiba elveszett')
+    finally:
+        del m.thayer_osszesito
+    allit(lenyomat() == elotte, 'ir: a megállt írás után minden tábla SHA-256-a változatlan')
+
+
 # --- (e) olvasásszámláló -------------------------------------------------------------------------------------------
 def proba_szamlalo_onmagaban(ideig):
     ut = os.path.join(ideig, 'x.tsv')
@@ -698,8 +755,8 @@ def proba_ertek_sor():
           'ÉRTÉK: a szamlalo_kimenet_ertelmez a hibaszámot adja: %s' % (
               szamlalo_pontossag.szamlalo_kimenet_ertelmez(s),))
 
-    darab = sum(1 for hiba, allapot, alak, indok in _jelolt_sorok(os.path.join(REPO, *A.BDB_JELOLT.split('/')))
-                if allapot == 'jelolt_marad' and hiba == 'heber_sorrend' and A.l11_jel(alak, indok) == 'heber_sorrend')
+    darab = sum(1 for hiba, allapot, alak, indok, javitott in _jelolt_sorok(os.path.join(REPO, *A.BDB_JELOLT.split('/')))
+                if allapot == 'jelolt_marad' and hiba == 'heber_sorrend' and A.l11_jel(alak, indok, javitott) == 'heber_sorrend')
     s = _ok_kimenet('L11-SORREND')
     allit(darab and s.splitlines()[-1] == 'ÉRTÉK: %d' % darab, 'ÉRTÉK: L11-nél a heber_sorrend darab (%d): %r' % (
         darab, s.splitlines()[-1]))
@@ -755,6 +812,7 @@ def main():
                 proba_referencia(m, regi)
                 print('(d) commitolt táblák')
                 proba_tablak(m, os.path.join(ideig, 'ki'))
+                proba_ir_hianyzo(m, ideig)
                 allit(m.szamlalo.db and not m.szamlalo.tobbszor(), 'egy fájlt sem olvasott kétszer: %s' % list(
                     m.szamlalo.tobbszor())[:5])
                 allit(m.tar.ellenoriz_sertetlenseg() == [], 'a gyorsítótár sorait senki nem írta át')

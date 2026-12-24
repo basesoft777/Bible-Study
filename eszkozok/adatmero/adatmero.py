@@ -293,12 +293,17 @@ def _heber_jelsor(s):
                    if '\u05d0' <= c <= '\u05ea' or ('\u0591' <= c <= '\u05c7' and unicodedata.combining(c)))
 
 
-def l11_jel(forras_alak, indok):
+def l11_jel(forras_alak, indok, javitott_alak=''):
     """`geres_helyzet`: kevesebb mint két héber szó, vagy a javaslat héber betűsora a forrásévval azonos (csak a geres
-    vagy a szóköz mozdul); minden más `heber_sorrend`."""
+    vagy a szóköz mozdul); minden más `heber_sorrend`. Ha az `indok`-ban nincs javaslat, az a `javitott_alak` mező; ha az
+    más héber szót ad, a sor egy szóval is `heber_sorrend` (két külön álló szó cseréje soronként egy szó)."""
     szavak = _heber_szavak(forras_alak)
     _e, van, javaslat = indok.partition(L11_JAVASLAT)
-    if len(szavak) < 2 or (van and _heber_jelsor(javaslat) == _heber_jelsor(forras_alak)):
+    if not van:
+        javaslat = javitott_alak
+    azonos = bool(javaslat) and _heber_jelsor(javaslat) == _heber_jelsor(forras_alak)
+    szocsere = not van and bool(_heber_szavak(javaslat)) and not azonos
+    if azonos or (len(szavak) < 2 and not szocsere):
         return 'sziglum_helyzet' if any(c in L11_SZIGLUMOK for c in forras_alak) else 'geres_helyzet'
     return 'heber_sorrend'
 
@@ -623,7 +628,8 @@ class Meres:
             raise FileNotFoundError('hiányzó bemenet: %s (%s); a hiány nem nulla találat' % (BDB_JELOLT, self.gy))
         with open(ut, encoding='utf-8') as f:
             fej = next((x.rstrip('\r\n').split('\t') for x in f if x.strip() and not x.startswith('#')), [])
-        hianyzik = [x for x in ('strong', 'sorszam', 'hiba', 'forras_alak', 'allapot', 'indok') if x not in fej]
+        hianyzik = [x for x in ('strong', 'sorszam', 'hiba', 'forras_alak', 'javitott_alak', 'allapot', 'indok')
+                    if x not in fej]
         if hianyzik:
             raise ValueError('üres vagy más szerkezetű bemenet: %s, hiányzó oszlop: %s' % (BDB_JELOLT, ', '.join(hianyzik)))
         sorok = self._szamozott(*BDB_JELOLT.split('/'))
@@ -653,7 +659,7 @@ class Meres:
 
     def _l11(self):
         sorok = self._forras_javitas('L11-SORREND', ('heber_sorrend',),
-                                     lambda d: l11_jel(d['forras_alak'], d.get('indok', '')))
+                                     lambda d: l11_jel(d['forras_alak'], d['indok'], d['javitott_alak']))
         c = collections.Counter(s['jel'] for s in sorok)
         return sorok, _ossz('L11-SORREND', BDB_JELOLT, sorok,
                             megjegyzes='heber_sorrend · jelolt_marad, teljes hatókör; jel: heber_sorrend %d (ez az ÉRTÉK), '
@@ -880,6 +886,16 @@ class Meres:
                 h.update(('%s@%s\n' % (rel, self.hashek[ut])).encode('utf-8'))
         return h.hexdigest()[:12]
 
+    def hianyzo_bemenetek(self):
+        """A deklarált, de a mért fában nem található bemenetek `ok: minta` alakban."""
+        return ['%s: %s' % (k, m) for k, mintak in BEMENETEK.items() for m in mintak
+                if not glob.glob(os.path.join(self.gy, *m.split('/')))]
+
+    def ellenoriz_bemenetek(self):
+        hianyzik = self.hianyzo_bemenetek()
+        if hianyzik:
+            raise FileNotFoundError('hiányzó bemenet (%s): %s' % (self.gy, '; '.join(hianyzik)))
+
     def forras_fejlec(self, kulcsok):
         utak = []
         for k in kulcsok:
@@ -952,23 +968,24 @@ class Meres:
         return ki
 
     def ir(self, ts=None, cel=None):
-        """A táblák írása a `cel` (alap: a mért gyökér) alá."""
+        """A táblák írása a `cel` (alap: a mért gyökér) alá. Előbb minden bemenet ellenőrzött és minden kimenet a
+        memóriában kész; hiba esetén egyetlen tábla sem módosul."""
+        self.ellenoriz_bemenetek()
         ts = ts or datetime.date.today().isoformat()
         a, t = os.path.join(cel or self.gy, ADAT_MAPPA), os.path.join(cel or self.gy, THAYER_MAPPA)
-        os.makedirs(a, exist_ok=True)
-        os.makedirs(t, exist_ok=True)
+        kimenet = {}
         fej = '# GENERÁLT: eszkozok/adatmero/adatmero.py --ir — kézzel nem szerkesztendő (F241 KI22.1; l. eszkozok/adatmero/README.md).'
         adat_okok = [ok for ok in MINDEN_OK if ok != 'THAYER-OCR']
         thayer_bem = [k for k in BEMENETEK if k.startswith('THAYER-OCR:')]
         prov_fej = '# proveniencia: scope=%s | forras=' + PROV + ' | ts=' + ts
 
         def tabla(ut, scope, forras, fejlec, sorok, scope_mezo):
-            with open(ut, 'w', encoding='utf-8', newline='\n') as f:
-                f.write(fej + '\n' + forras + '\n' + prov_fej % scope + '\n' + '\t'.join(fejlec) + '\n')
-                for s in sorok:
-                    s = dict(s)
-                    s['proveniencia'] = 'scope=%s | forras=%s | ts=%s' % (scope_mezo(s), PROV, ts)
-                    f.write('\t'.join(_cellak(s[k]) for k in fejlec) + '\n')
+            reszek = [fej + '\n' + forras + '\n' + prov_fej % scope + '\n' + '\t'.join(fejlec) + '\n']
+            for s in sorok:
+                s = dict(s)
+                s['proveniencia'] = 'scope=%s | forras=%s | ts=%s' % (scope_mezo(s), PROV, ts)
+                reszek.append('\t'.join(_cellak(s[k]) for k in fejlec) + '\n')
+            kimenet[ut] = ''.join(reszek)
 
         forras_a = self.forras_fejlec(adat_okok)
         forras_t = self.forras_fejlec(thayer_bem)
@@ -981,8 +998,21 @@ class Meres:
               self.sorok_thayer(), lambda s: s['strong'] or s['ok_id'])
         tabla(os.path.join(t, 'osszesito.tsv'), 'a teljes Thayer-szakaszanyag', forras_t, THAYER_OSSZ_FEJLEC,
               self.thayer_osszesito(), lambda s: 'THAYER-OCR:' + s['jel'])
-        with open(os.path.join(t, 'MERHETETLEN.md'), 'w', encoding='utf-8', newline='\n') as f:
-            f.write(self.merhetetlen)
+        kimenet[os.path.join(t, 'MERHETETLEN.md')] = self.merhetetlen
+        # ideiglenes fájlok, majd csere: a félbeszakadt írás nem hagy csonka táblát
+        os.makedirs(a, exist_ok=True)
+        os.makedirs(t, exist_ok=True)
+        ideiglenes = {ut: ut + '.tmp' for ut in kimenet}
+        try:
+            for ut, szoveg in kimenet.items():
+                with open(ideiglenes[ut], 'w', encoding='utf-8', newline='\n') as f:
+                    f.write(szoveg)
+            for ut, tmp in ideiglenes.items():
+                os.replace(tmp, ut)
+        finally:
+            for tmp in ideiglenes.values():
+                if os.path.exists(tmp):
+                    os.remove(tmp)
 
     def ertek(self, ok, jel, egyseg='sor'):
         """A `referencia.tsv` mért értéke. THAYER-OCR: jel = a jel neve (sor | strong | szakasz | kulcs);
@@ -1065,11 +1095,19 @@ def main(argv=None):
         okok = [x for x in kert if x in MINDEN_OK]
     t0 = time.perf_counter()
     with Meres(a.gyoker, a.elonezet) as m:
-        if okok is None or okok:
-            m.mer(okok)
-        mertek = okok if okok is not None else list(MINDEN_OK)
-        if a.ir:
-            m.ir()
+        try:
+            if a.ir:
+                m.ellenoriz_bemenetek()
+            if okok is None or okok:
+                m.mer(okok)
+            mertek = okok if okok is not None else list(MINDEN_OK)
+            if a.ir:
+                m.ir()
+        except (OSError, ValueError) as e:
+            if not a.ir:
+                raise
+            print('HIBA: a táblák írása megállt, egyetlen tábla sem módosult: %s' % e, file=sys.stderr)
+            return 2
         sert = m.tar.ellenoriz_sertetlenseg()
         tobbszor = m.szamlalo.tobbszor()
         _nyomtat(m, mertek)
