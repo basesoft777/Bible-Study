@@ -649,7 +649,7 @@ class T8ZoldUt(Alap):
         self.r.ir('adat/be.tsv', 'id\tertek\n1\tjavitva\n')
         self.r.ir(LH.HIBAOKOK, hibaok_teljes())
         self.r.commit('javítás')
-        hibak = {'HAMART-001': ('KI-ATLAG',), 'ISTENTISZT-001': (), 'TEREMT-001': ('F-TART',), 'ANTROP-001': ('K-INDOK',)}
+        hibak = {'HAMART-001': ('KI-ATLAG',), 'ISTENTISZT-001': (), 'TEREMT-001': (), 'ANTROP-001': ()}   # D98
         self.r.mer(hibak)
         self.r.ir(LH.KIVETELEK, '\t'.join(LH.KIVETEL_OSZLOPOK) + '\n'
                   + kivetel_sor('KI-ATLAG', 'HAMART-001', 1, dontes='DT-F241kikapu', idezet='„ez a hely a lapon marad”') + '\n')

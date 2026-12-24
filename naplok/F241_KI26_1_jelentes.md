@@ -7,7 +7,9 @@ Modell: claude-sonnet-5-6 (a kért modell). Lapgenerálás és lapgen-tesztsor n
 ## Kapu 1 -- nulla-mérce négy lapra (D98), módja: bukik (a meglévő E56 bővítése)
 - `eszkozok/lap_hibaszam.py`: `LAPOK_MERCE` (HAMART-001, ISTENTISZT-001, TEREMT-001, ANTROP-001) az F4-ben, a kivételtábla F7-ében és ezzel az F9-ben; `LAPOK_KIADANDO` változatlan (kimaradt-tiltás, `--meres`/kilépési kód).
 - Hozzáadás a brief betűjén túl: `--ki18-kapu` F4, ha a mérce lapja nincs mérve (kimaradt vagy nincs a motívumok közt).
-- `teszt_lap_hibaszam.py`: új `T12NullaMerce` (6 teszt; a régi kóddal 4 bukik); két meglévő teszt az új mércéhez igazítva (`test_bukik_kesz_ok_a_teremt_lapon`, `test_kivetel_nem_engedi_a_novekedest`).
+- `teszt_lap_hibaszam.py`: új `T12NullaMerce` (6 teszt; a régi kóddal 4 bukik); három meglévő teszt az új mércéhez igazítva (`test_bukik_kesz_ok_a_teremt_lapon`, `test_kivetel_nem_engedi_a_novekedest`, `T8ZoldUt`).
+
+Tesztek: `teszt_folt_kapu.py` 67 OK; `teszt_lap_hibaszam.py` 139-ből 138 OK az első teljes futásban, a `T8ZoldUt` javítás után külön OK (a teljes sor nem futott újra). PR-cím `[ELLENŐRZŐ]` előtaggal kell (E16: a diff a CI-fájlt érinti).
 
 ## Kapu 2 -- javítóréteg-kapu, módja: figyelmeztet (`adat/kapu_modok.tsv` `javitoreteg`)
 - `python eszkozok/folt_kapu.py --javitoreteg`, a CI-ben külön lépés. `bukik` vagy hiányzó sor: kilépési kód 1.
