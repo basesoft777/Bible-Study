@@ -14,7 +14,9 @@ Módok:
 
 Az --m0 és --m1 csak olvas a BDB-táblából; az --m2 ÍR a BDB_teljes_unabridged.tsv-be
 (csak a jóváhagyott párok sorait cseréli/fűzi hozzá a végén, a meglévő sorok bájtra
-változatlanok, idempotens), az --alias két új TSV-t ír (alias és elvetett lista).
+változatlanok, idempotens), az --alias két TSV-t ír újra (alias és elvetett lista). Az alias-tábla
+más eszköztől származó sorait (ma a bdb_aram_beemeles.py 164 arámi sora) bájtra megtartja, a saját
+sorai után; ha egy megtartott sor kulcsa ütközik egy újonnan számolttal, írás nélkül megáll (N-F72a).
 A TSV-ket split('\t')-tel olvassa.
 Alias-feltétel (DT-F57f/g): a másodlagos címke testvér-Strongjának táblasora ugyanabból a
 BDB-szócikkből származik (a testvér H-kulcsának bdb_id-je egyezik a másodlagos címke
@@ -685,19 +687,58 @@ ELVETETT = os.path.join(GYOKER, 'konkordancia', 'BDB_strong_alias_elvetett.tsv')
 ELVETETT_FEJLEC = ['masodlagos_strong', 'bdb_id', 'nyelv', 'cimszo', 'testver_strong', 'indok_kod', 'indok', 'proveniencia']
 
 
+ALIAS_MARKER = 'forras=eszkozok/bdb_strong_potlas.py --alias '  # a saját sorok jele a proveniencia-mezőben
+
+
+def megtartott_alias_sorok():
+    """A mai alias-tábla nem az --alias által írt sorai, változatlanul, a mai sorrendben."""
+    if not os.path.exists(ALIAS):
+        return []
+    with open(ALIAS, encoding='utf-8', newline='') as f:
+        szoveg = f.read()
+    if '\r' in szoveg or not szoveg.endswith('\n'):
+        raise SystemExit('megállok: CRLF vagy hiányzó záró újsor az alias-táblában')
+    fej, *sorok = szoveg.split('\n')[:-1]
+    if fej.split('\t') != ALIAS_FEJLEC:
+        raise SystemExit('megállok: az alias-tábla fejléce eltér: %r' % fej)
+    for n, sor in enumerate(sorok, 2):
+        if len(sor.split('\t')) != len(ALIAS_FEJLEC):
+            raise SystemExit('megállok: az alias-tábla %d. sora nem %d mezős' % (n, len(ALIAS_FEJLEC)))
+    return [sor for sor in sorok if ALIAS_MARKER not in sor.split('\t')[-1]]
+
+
+def ir_egyutt(tablak):
+    """[(útvonal, sorok)]: előbb minden tábla ideiglenes fájlba készül el, csak utána cseréli le a régieket."""
+    try:
+        for ut, sorok in tablak:
+            with open(ut + '.tmp', 'w', encoding='utf-8', newline='\n') as f:
+                f.write('\n'.join(sorok) + '\n')
+        for ut, _ in tablak:
+            os.replace(ut + '.tmp', ut)
+    finally:
+        for ut, _ in tablak:
+            if os.path.exists(ut + '.tmp'):
+                os.remove(ut + '.tmp')
+
+
 def alias(ts):
-    prov = 'scope=konkordancia/lexikonok_nyers/BDB.lexicon + konkordancia/BDB_teljes_unabridged.tsv | forras=eszkozok/bdb_strong_potlas.py --alias (masodlagos H-cimke; feltetel: bdb_id-egyezes + a szocikk latin betui >= 0,9 aranyban a testversor elejen, egy megfelelo testver; DT-F57f/g/h) | ts=%s' % ts
+    prov = 'scope=konkordancia/lexikonok_nyers/BDB.lexicon + konkordancia/BDB_teljes_unabridged.tsv | ' + ALIAS_MARKER + '(masodlagos H-cimke; feltetel: bdb_id-egyezes + a szocikk latin betui >= 0,9 aranyban a testversor elejen, egy megfelelo testver; DT-F57f/g/h) | ts=%s' % ts
+    megtartott = megtartott_alias_sorok()
     alias_sorok, elvetett = alias_szetvalogat()
-    with open(ALIAS, 'w', encoding='utf-8', newline='\n') as f:
-        f.write('\t'.join(ALIAS_FEJLEC) + '\n')
-        for r in alias_sorok:
-            f.write('\t'.join([r['s'], r['tars'], r['bid'], r['nyelv'], r['hw'], r['hasonlosag'], prov]) + '\n')
-    with open(ELVETETT, 'w', encoding='utf-8', newline='\n') as f:
-        f.write('\t'.join(ELVETETT_FEJLEC) + '\n')
-        for r in elvetett:
-            f.write('\t'.join([r['s'], r['bid'], r['nyelv'], r['hw'], r['tars'], r['kod'], r['indok'], prov]) + '\n')
-    print('alias kész: %d sor, elvetett: %d sor (%s)' % (len(alias_sorok), len(elvetett),
-          dict(collections.Counter(r['nyelv'] for r in elvetett))))
+    utkozes = sorted({r['s'] for r in alias_sorok} & {sor.split('\t')[0] for sor in megtartott})
+    if utkozes:
+        raise SystemExit('megállok: a megtartott alias-sor kulcsa ütközik az újonnan számolttal: %s; semmi nem íródott'
+                         % ', '.join(utkozes))
+    ir_egyutt([
+        (ALIAS, ['\t'.join(ALIAS_FEJLEC)]
+         + ['\t'.join([r['s'], r['tars'], r['bid'], r['nyelv'], r['hw'], r['hasonlosag'], prov]) for r in alias_sorok]
+         + megtartott),
+        (ELVETETT, ['\t'.join(ELVETETT_FEJLEC)]
+         + ['\t'.join([r['s'], r['bid'], r['nyelv'], r['hw'], r['tars'], r['kod'], r['indok'], prov]) for r in elvetett]),
+    ])
+    print('alias kész: %d sor (%d számolt + %d megtartott), elvetett: %d sor (%s)' % (
+        len(alias_sorok) + len(megtartott), len(alias_sorok), len(megtartott), len(elvetett),
+        dict(collections.Counter(r['nyelv'] for r in elvetett))))
 
 
 def main():
