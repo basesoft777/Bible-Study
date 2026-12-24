@@ -50,11 +50,11 @@ Egy Opus-kör, 8 lelet, mind javítva (`8dbeccdc3`). Második kör nem volt; a j
 | 8. elavult jegyzékfejléc | javítva | – |
 
 ## 6. Az új alapon mérve (B0, 2026-12-24)
-`scope=241 KI23.4 beolvasztó, eldobható klónban (alap: d9f8a2ab5, benne a #1508 feje, 3c4e54d13) | forras=irhato_csereterv.tsv (origin/claude/f241-ki23-4-thayer-elokeszites, a 4b9bc5cd2 óta változatlan), eszkozok/beolvaszto/beolvaszt.py d9f8a2ab5 | ts=2026-12-24`
+`scope=241 KI23.4 beolvasztó, eldobható klónban (alap: d1f99cf14, benne a gyűjtőág af58be493 feje a beolvadt #1508-cal) | forras=irhato_csereterv.tsv (origin/claude/f241-ki23-4-thayer-elokeszites, a 4b9bc5cd2 óta változatlan), eszkozok/beolvaszto/beolvaszt.py d1f99cf14 | ts=2026-12-24`
 
 - Rebase helyett sima merge, mert az ág már fel volt töltve. Ütközés egy fájlban, két helyen; mindkét oldal megmaradt. A `KEZI_FAJTAK` név a kódban és a táblákban nincs meg, csak két naplófájl szövegében említik.
 - Csereterv: 3341 csere, ebből 1031 átemelt és 1895 alaki, 288 származtatott, 2460 változott cella, 0 elutasított; az utómérés `RENDBEN`.
-- A BDB- és a Thayer-napló együtt mérve: 54952 csere, 0 bukott, `RENDBEN`. Archívum nélkül (`--archivum-nelkul`, üres archívummappával) `RENDBEN (a kimaradt rész nélkül)`; ott 3061 egyedi Sefaria-idézet szövege nincs ellenőrizve.
+- A BDB- és a Thayer-napló együtt mérve (még a d9f8a2ab5 alapon, azonos kóddal és adattáblákkal): 54952 csere, 0 bukott, `RENDBEN`. Archívum nélkül (`--archivum-nelkul`, üres archívummappával) `RENDBEN (a kimaradt rész nélkül)`; ott 3061 egyedi Sefaria-idézet szövege nincs ellenőrizve.
 - Tesztek: a beolvasztó 113 tesztje és a `teszt_minoseg.py` zöld.
 - A klón lenyomata próbaérték: a valódi beíráskor újra kell számolni.
 
