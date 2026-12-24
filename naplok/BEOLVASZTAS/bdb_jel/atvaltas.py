@@ -1,7 +1,7 @@
 """atvaltas.py — a héber versszámok átváltásának (D80) teljes próbája egy paranccsal, másolaton; a munkafa tábláit nem írja.
 
   python atvaltas.py --masolat <üres mappa a repón kívül> [--allapot HEAD]
-Lépések: két másolat az `--allapot` commitról; a mérő javítása (folt/mero.patch) mindkettőre; a kódfolt (folt/atvaltas.patch) és a tábla
+Lépések: két másolat az `--allapot` commitról; a kódfolt (a mérő javítása a KI23.9 óta az alapban van) (folt/atvaltas.patch) és a tábla
 újragenerálása az egyikre (a mai tábla `--ts` értékével); cikk-kép mindkettőről; tételes összevetés és mérce; próbasértések. Kb. 8 perc."""
 import argparse
 import os
@@ -13,11 +13,12 @@ import kozos
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--masolat', required=True)
 p.add_argument('--allapot', default='HEAD')
+p.add_argument('--repo', default=kozos.REPO, help='a repó, amelynek az `--allapot` commitját másolja')
 a = p.parse_args()
+kozos.REPO = os.path.abspath(a.repo)
 E, U = (os.path.join(os.path.abspath(a.masolat), x) for x in ('elotte', 'utana'))
 for gy in (E, U):
     kozos.masolat(gy, a.allapot)
-    kozos.folt(gy, 'mero.patch')
 kozos.folt(U, 'atvaltas.patch')
 with open(os.path.join(E, 'adat', 'bdb_vers_jelentes.tsv'), encoding='utf-8') as f:
     ts = re.search(r'--ts (\S+)', f.readline()).group(1)

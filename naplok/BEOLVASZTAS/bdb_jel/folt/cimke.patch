@@ -1,0 +1,112 @@
+diff --git a/adat/SEMA.md b/adat/SEMA.md
+index 9c82799ec..890354079 100644
+--- a/adat/SEMA.md
++++ b/adat/SEMA.md
+@@ -1730,6 +1730,12 @@ entry_id szerint rendezve állnak; a szkript írás előtt összeveti a meglév
+ **Gyorsítótár (K7):** azonos (`glossza_en`, szófaj) párra egyszer fordul a modell; az eredmény a pár minden sorába kerül. **Elakadók:** a kapun kétszer elbukó sor nem kerül a táblába, hanem a `naplok/GLOSSZA_FORDITAS_elakad.tsv`-be. **Licenc:** a TBESH CC BY 4.0, a fordítás származtatott mű, a `fo` kiválasztása a TAHOT-ot is használja; az `sqlite_epit.py` `ADAT_LICENC`-bejegyzése (`glosszak_heber_hu: ['TBESH', 'TAHOT', 'projekt_adat']`) bekerült (DT346 K8, F140.138), így a tábla a TBESH (CC BY 4.0) forrásjelölésével töltődik a `pardes.db`-be.
+ 
+ 
++### 2.29.2 `bdb_jp_kezi.tsv` — kézzel igazolt jelentéspont (F241-KI23.7)
++
++Kulcs: `strong` + `poz` (a hivatkozás helye a BDB-szócikkben). Mezők: `szakasz`, `resz`, `utvonal` (a jelentéspont), `indok`
++(a forrás idézetével), `proveniencia`. A `bdb_vers_jelentes.py` olvassa: a sor `jp_kezi` okkódot kap, a bizonyossága `biztos`.
++Ha egy kulcs nem talál sort a táblában, a generátor megáll.
++
+ ### 2.40 `szotar_szakasz_cimke.tsv` — szótári szakaszcímkék és a kutatói jelentésszám leképezése (F131, FELADATOK #131, DT372–d)
+ 
+ **Kézi** (`manual` proveniencia; író: `naplok/F131_cimke_ir.py`, amely írás előtt összeveti a meglévő sorokat, és
+diff --git a/adat/bdb_jp_kezi.tsv b/adat/bdb_jp_kezi.tsv
+new file mode 100644
+index 000000000..dc3240389
+--- /dev/null
++++ b/adat/bdb_jp_kezi.tsv
+@@ -0,0 +1,2 @@
++strong	poz	szakasz	resz	utvonal	indok	proveniencia
++H7451	3531			-/10/c	DictBDB H7451 (BDB8032, 10. erkölcsileg rossz): „c. of thoughts, יֵצֶר Gen 6:5; 8:21 (J), הָרָע הַלֵּב Jer 3:17 …” — a hely a 10.c-ben; a szeletelő mint tanú más pontot adott, a forrás szövege a táblát igazolja	scope=manual | forras=F182 (2. fázis, 6. tétel; DT-F182f), a kódbeli kivételből áthelyezve (F241-KI23.7) | ts=2026-12-24
+diff --git a/adat/javitosor_ok.tsv b/adat/javitosor_ok.tsv
+index 1b0337325..571806ddd 100644
+--- a/adat/javitosor_ok.tsv
++++ b/adat/javitosor_ok.tsv
+@@ -192,7 +192,6 @@ adat/sece_homonim_alsor.tsv	G0953|H2491	sece_homonim
+ adat/sece_homonim_alsor.tsv	G0173|H5518	sece_homonim
+ adat/sece_homonim_alsor.tsv	G1122|H5608	sece_homonim
+ adat/sece_homonim_alsor.tsv	G5604|H2256	sece_homonim
+-eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB7254|Qal/-/-	pontcim
+ adat/sece_homonim_alsor.tsv	G2342|H2416	sece_homonim
+ adat/sece_homonim_alsor.tsv	G2934|H2416	sece_homonim
+ adat/szotar_hu_javitas.tsv	BDB|H8085|27|1Móz 21:7	BDB-HIVATKOZAS-STRONG-NINCS
+diff --git a/adat/szotar_szakasz_cimke.tsv b/adat/szotar_szakasz_cimke.tsv
+index bfe2b8530..aa831429d 100644
+--- a/adat/szotar_szakasz_cimke.tsv
++++ b/adat/szotar_szakasz_cimke.tsv
+@@ -55,3 +55,4 @@ Thayer	G3061		fej		pestis	scope=manual | forras=F241-KI16 B0-9 (kapitányi dönt
+ Thayer	G3077		fej		szomorúság, fájdalom, bánat	scope=manual | forras=F241-KI16 B0-9 (kapitányi döntés, D7, 2026-12-20; a forrás szó szerinti részlete; a Thayer-fejglossza görög címszó miatti átugrása, a lapon hamis glosszával) | ts=2026-12-20	a teljes B0-9 kódszabály után (KU6, MiniMax-gazda) kivehető, ha a szabály ugyanezt adja
+ Thayer	G1312		fej		romlás, pusztulás	scope=manual | forras=F241-KI16 B0-9 (kapitányi döntés, D7, 2026-12-20; a forrás szó szerinti részlete; a Thayer-fejglossza görög címszó miatti átugrása, a lapon hamis glosszával) | ts=2026-12-20	a teljes B0-9 kódszabály után (KU6, MiniMax-gazda) kivehető, ha a szabály ugyanezt adja
+ Thayer	G0862		fej		romlatlan, elmúlhatatlan	scope=manual | forras=F241-KI16 B0-9 (kapitányi döntés, D7, 2026-12-20; a forrás első meghatározásának két tagja összevonva („romlatlan, …, elmúlhatatlan”); a Thayer-fejglossza görög címszó miatti átugrása, a lapon hamis glosszával) | ts=2026-12-20	a teljes B0-9 kódszabály után (KU6, MiniMax-gazda) kivehető, ha a szabály ugyanezt adja
++BDB	H3334	BDB7254	Qal/-/-		szűkös, szorongatott, szorult helyzetben van	scope=manual | forras=integrátori döntés 2026-12-14, a kódbeli kivételből áthelyezve (F241-KI23.7) | ts=2026-12-24	
+diff --git a/eszkozok/lapgen/bemenet/kartya_lap.py b/eszkozok/lapgen/bemenet/kartya_lap.py
+index 66955fe2c..48dd6b6df 100644
+--- a/eszkozok/lapgen/bemenet/kartya_lap.py
++++ b/eszkozok/lapgen/bemenet/kartya_lap.py
+@@ -377,13 +377,8 @@ def _fv(sz, elem):
+ # `lapgen/tesztek/teszt_alaklista_glossza.py` `PontcimKivetelSzabalyok`) vagy a forrásfordítás javítása (`adat/szotar_hu_javitas.tsv`,
+ # F241-D20-PONTCIM: H6340, H6626, H7502, H7649) váltotta ki (28 kulcs / 20 Strong → 1).
+ # Kulcs: (bdb_id, utvonal); érték: a kimenet. Okhoz kötés: adat/javitosor_ok.tsv (folt-kapu, E49).
+-_PONTCIM_REGI_KIMENET_KIVETEL = {
+-    # H3334: a BDB a יָצַר alakjait a צָרַר I. szócikk B. részében tárgyalja (fej: „I. צָרַר ige köt, felköt, korlátozott, szűk,
+-    # szűkös, szorongatott”); az összevont Qal-egység az A. („köt vagy felköt”, sz4) és a B. („szűkös, szorongatott, szorult
+-    # helyzetben van”, sz7) rész Qal-szakaszát fogja össze, és szerkezeti szabály nem dönti el, melyik a Strongé; a Strong a B.
+-    # jelentésé (integrátori döntés, 2026-12-14)
+-    ('BDB7254', 'Qal/-/-'): 'szűkös, szorongatott, szorult helyzetben van',
+-}
++# Üres: az egyetlen eset (H3334, BDB7254 Qal/-/-) címe adat (`adat/szotar_szakasz_cimke.tsv`; F241-KI23.7).
++_PONTCIM_REGI_KIMENET_KIVETEL = {}
+ 
+ # Ugyanez a kibontott szakasz címére (`_kibontott_cim`); ma üres.
+ _PONTCIM_REGI_CIM_KIVETEL = {}
+diff --git a/eszkozok/olvaso_szerver/bdb_vers_jelentes.py b/eszkozok/olvaso_szerver/bdb_vers_jelentes.py
+index 2f5fd12ed..936953c16 100644
+--- a/eszkozok/olvaso_szerver/bdb_vers_jelentes.py
++++ b/eszkozok/olvaso_szerver/bdb_vers_jelentes.py
+@@ -137,11 +137,9 @@ JELENTESPONT_KEZI = {
+     ('H7585', 2807): ('', '', '-/2/b', 'DictBDB H7585: „… Ezek 31:15-16, 17; 32:21, 27 b. righteous shall not be aban-doned, ׳לשׁ '
+                                        'Psa 16:10 (|| שַׁחַת q. v. …)” — a „b.” a sor közepén, félkövér nélkül, „27” után áll (a '
+                                        'sorbelső fej szabálya írásjelet vár), a hely a 2.b-ben'),
+-    # F182 (2. fázis, 6. tétel; DT-F182f): a HAMART-001 lapján álló kétes pont (`ketes:jp_tanu_elter`), a forrással igazolva
+-    ('H7451', 3531): ('', '', '-/10/c', 'DictBDB H7451 (BDB8032, 10. erkölcsileg rossz): „c. of thoughts, יֵצֶר Gen 6:5; 8:21 (J), '
+-                                        'הָרָע הַלֵּב Jer 3:17 …” — a hely a 10.c-ben; a szeletelő mint tanú más pontot adott, '
+-                                        'a forrás szövege a táblát igazolja'),
+ }
++# A forrással kézzel igazolt jelentéspont (F241-KI23.7): adat, nem kód (adat/bdb_jp_kezi.tsv, SEMA 2.29.2).
++JP_KEZI_TABLA = os.path.join(REPO, 'adat', 'bdb_jp_kezi.tsv')
+ HB_SZO = re.compile(r'[\u0590-\u05ff\ufb1d-\ufb4f][\u0590-\u05ff\ufb1d-\ufb4f\u05be]*')
+ 
+ 
+@@ -688,6 +686,9 @@ def general(ts, strongok=None, sefaria_tanu=None):
+     tabla = tabla_betolt()
+     sorok = []
+     hasznalt_kulcs = set()
++    jp_kezi = dict(JELENTESPONT_KEZI)
++    for d in tsv_sorok(JP_KEZI_TABLA):
++        jp_kezi[(d['strong'], int(d['poz']))] = (d['szakasz'], d['resz'], d['utvonal'], d['indok'])
+     lovak, nyitott_szam = collections.Counter(), collections.Counter()
+     for strong in sorted(strongok if strongok is not None else en):
+         szoveg = en[strong]
+@@ -724,7 +725,7 @@ def general(ts, strongok=None, sefaria_tanu=None):
+                 ketes.append('jp_hatar')
+             elif getattr(tp, 'tavol', False):
+                 ketes.append('jp_tavol')
+-            kezi = JELENTESPONT_KEZI.get((strong, h['poz']))
++            kezi = jp_kezi.get((strong, h['poz']))
+             hasznalt_kulcs.add((strong, h['poz']))
+             if kezi:
+                 szak, resz, ut = kezi[:3]
+@@ -821,7 +822,7 @@ def general(ts, strongok=None, sefaria_tanu=None):
+             sorok.append([strong, ','.join(bdb_id.get(strong, [])), str(n), str(h['poz']), h['nyers'], kmod, mt, kar, vmod,
+                           szak, resz, ut, ok, '1' if szurt else '0', cs[3].rsplit('/', 1)[1] if cs else '', cs[5] if cs else '', prov,
+                           ('ketes:' + ketes[0]) if ketes else 'biztos', szakasz_sorszam])
+-    hianyzo = sorted((set(FORRAS_HIBA) | set(JELENTESPONT_KEZI)) - hasznalt_kulcs)
++    hianyzo = sorted((set(FORRAS_HIBA) | set(jp_kezi)) - hasznalt_kulcs)
+     if strongok is None and hianyzo:
+         raise SystemExit('HIBA: kézi (Strong, poz) kulcs sor nélkül (a TSV-szöveg pozíciója elcsúszott?): %s' % hianyzo)
+     if strongok is None and dict(lovak) != KAROLI_SZAMU_HELY:

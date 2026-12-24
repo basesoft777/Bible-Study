@@ -1,4 +1,4 @@
-# proveniencia: scope=a teljes BDB, 8090 szócikk | forras=osszevet.py + adat/bdb_vers_jelentes.tsv@0c97644a8648, adat/bdb_szakaszok.tsv@dbda6a53cfde, adat/bdb_szakasz_hu.tsv@565cfee5b9f2, adat/forditasok.tsv@d33ee735832b, konkordancia/Karoli_versmegfeleltetes.tsv@f6f93dbc8232 | ts=2026-12-23
+# proveniencia: scope=a teljes BDB, 8090 szócikk | forras=osszevet.py + adat/bdb_vers_jelentes.tsv@35b8432db014, adat/bdb_szakaszok.tsv@fbc0fc4fdab9, adat/bdb_szakasz_hu.tsv@0e6404d356e2, adat/forditasok.tsv@de2c90d4cc49, konkordancia/Karoli_versmegfeleltetes.tsv@f6f93dbc8232 | ts=2026-12-24
 strong	szam	karoli_par	tahot_a_szamon	tahot_a_paron	kornyezet
 H0446	1Krón 6:19	6:34	nem	nem	7:18). d. egy kéhátita 1Krón 6:27 (héber számozás: 6:12) = אֱלִיאֵל v.6:19 vö. אֱלִיהוּ‎ 1Sám 1:1. e. egy gádita 1Krón 1
 H0447	1Krón 6:12	6:27	nem	nem	a kóhátiták egy vezére 1Krón 6:34 (héber számozás: 6:19) = אֱלִיאָב v.6:12 vö. אֱלִיהוּ‎ 1Sám 1:1. nőnemű egy lévita 2Kr
@@ -10,7 +10,6 @@ H0617	1Krón 6:8	6:23	nem	igen	Móz 6:24; 1Krón 6:22 (héber számozás: 6:7); 
 H0617	1Krón 6:22	6:37	igen	igen	4; 1Krón 6:22 (héber számozás: 6:7); Ebjászáf fiának nevezik v.6:8; v.6:22.
 H0623	1Krón 6:18	6:33	nem	nem	ak 1Krón 6:39 (héber számozás: 6:24) (a versben kétszer) (|| הֵימָן v.6:18, אֵיתָן v.6:29 l. e neveket); 15:17 (|| Hémán
 H0623	1Krón 6:29	6:44	nem	nem	héber számozás: 6:24) (a versben kétszer) (|| הֵימָן v.6:18, אֵיתָן v.6:29 l. e neveket); 15:17 (|| Hémán & Étán, mind n
-H0646	2Móz 8:7	8:11	nem	nem	 6, 12, 15; 29:5; 35:9, 27 összesen 17-szer 2Móz 28, 39, továbbá 3Móz 8:7; vö. valószínűleg 1Sám 2:28 (נֹשֵׂא א׳‎) 14:3; 
 H0867	1Krón 6:6	6:21	nem	nem	ón 6:41 (héber számozás: 6:26), nyilván azonos a יְאָֽתְרַי alakkal v.6:6. אֶתְנַן l. II. תנן.
 H0919	2Kir 12:6	12:5	igen	igen	בֶּ֫דֶק hímnemű főnév^2Kir 12:5 (héber számozás: 12:6) repedés, hasadás, rés (arámi בִּידְקָא, (Nas
 H1183	1Krón 12:5	12:4	igen	nem	בַּעַלְיָה tulajdonnév, hímnemű (Jah az úr) Dávid egyik hőse 1Krón 12:5.
@@ -26,14 +25,14 @@ H2979	1Krón 6:26	6:41	nem	nem	Asáf egyik őse 1Krón 6:21 (héber számozás: 
 H3075	1Krón 12:5	12:4	nem	nem	5 Ζωζαβεδ, Ἰωζαβεδ, Ἰωζαβεθ). 2 יוֺזָבָד Dávid három vitéze, a. 1Krón 12:5; b. v.1Krón 12:20 (héber számozás: 12:21); c.
 H3076	1Krón 12:5	12:4	nem	igen	(héber számozás: 5:36). 12 Dávid két vitéze: a. egy benjáminita 1Krón 12:5; b. egy gádita 1Krón 12:12 (héber számozás: 1
 H3100	1Krón 6:13	6:28	nem	igen	zülötte 1Sám 8:2, 1Krón 6:33 (héber számozás: 6:18); beszúrandó még v.6:13 is ᵐ5^L Ἰωηλ nyomán (vö. Dr 1Sám 8:2). 2 sime
-H3162	1Krón 12:38	12:37	nem	nem	ok az egységért, azaz szívem kész lesz eggyé válni a tietekkel (vö. v.12:38 אחד לב). 2 másutt mindig tárgyesetben határo
+H3162	1Krón 12:38	12:37	nem	nem	ok az egységért, azaz szívem kész lesz eggyé válni a tietekkel (vö. v.12:38 לב אחד). 2 másutt mindig tárgyesetben határo
 H3318	2Kir 12:12	12:11	igen	igen	ir 12:12 (héber számozás: 12:13) (abszolút használatban, vö. Hiphil v.12:12); a nyílnak az íjból való gyors kirepülésérő
 H3643	2Sám 19:41	19:40	nem	igen	7 (héber számozás: 19:38); 19:38 (héber számozás: 19:39) = כִּמְהָן v.19:41; ᵐ5 mindenütt Ξιμααμ, ᵐ5^L Αχιμααμ. 2 itt: h
 H3701	2Kir 12:7	12:6	igen	nem	; Zak 13:9; Péld 2:4; 17:3; 27:21; Mal 3:3 (a versben kétszer); Zsolt 12:7; 66:10; Ézs 48:10; הָגוֺ סִיגים מִכּ׳ Péld 25
 H4378	2Kir 12:8	12:7	nem	igen	ir 12:5 (héber számozás: 12:6); többes szám suffixummal מַכָּרֵיכֶם v.12:8. II. נכר (a követk. √-je, lehetséges, hogy = 
 H4694	2Krón 14:10	14:11	nem	nem	héber számozás: 14:5) megerősített városok, így (הַ)מְצוּרוֺת עָרַי v.14:10; 2Krón 11:23; 12:4; 21:3.
 H4762	1Krón 12:35	12:34	nem	nem	donnév, hímnemű a nemzetségtáblázatban) 1Krón 2:42; 4:21. — vö. 2Makk 12:35 (Μαρισα), 1Makk 5:66 (olv. Μαρισα a Σαμαρια 
-H4908	1Krón 6:23	6:38	nem	nem	6, 29; 1Krón 6:32 (héber számozás: 6:17), מִשְׁכַּן בֵּית הָאֱלֹהִים v.6:23, vö. אֶת־הַמִּשְׁכָּן נָשָׂא‎ 23:26; vö. מִשְׁכָ
+H4908	1Krón 6:23	6:38	nem	nem	6, 29; 1Krón 6:32 (héber számozás: 6:17), מִשְׁכַּן בֵּית הָאֱלֹהִים v.6:23, vö. נָשָׂא אֶת־הַמִּשְׁכָּן‎ 23:26; vö. מִשְׁכָ
 H5184	1Krón 6:19	6:34	nem	nem	 6:11), ᵐ5 Καιναθ, ᵐ5^L Νααθ; — valószínűleg romlott תּוֺחַ helyett v.6:19, vagy תֹּחוּ‎ 1Sám 1:1 (l. ezeket a szavakat 
 H5737	1Krón 12:18	12:17	nem	nem	12:33; ez a jelentés ᵑ9 ᵐ5 szerint is); de < kéziratok לַעֲוֺר (vö. v.12:18; v.12:22; v.12:23, van d. H. v.12:17; v.12:2
 H5737	1Krón 12:22	12:21	nem	nem	 a jelentés ᵑ9 ᵐ5 szerint is); de < kéziratok לַעֲוֺר (vö. v.12:18; v.12:22; v.12:23, van d. H. v.12:17; v.12:21; v.12:2
@@ -47,4 +46,4 @@ H6955	1Krón 6:55	6:70	nem	igen	s 21:20, 26; 1Krón 6:66 (héber számozás: 6:5
 H7725	Jób 40:4	39:37	nem	igen	9:11; Péld 18:13; 24:26; 26:16; Hab 2:1; Jób 31:14; 32:14 (Gi 32:15), 40:4. 4. a. visszahoz (megtorlásként, vö. Qal 7 f)
 H7969	2Kir 12:7	12:6	nem	igen	zi 3Móz 12:4 17-szer, + (sorszámként) 3 20 Jer 52:30 3-szor; 20 32Kir 12:7 2-szer. 5 kerek, vagy megszokott számként: 2 
 H8203	1Krón 12:5	12:4	igen	nem	a 1Krón 9:8. 2 יָהוּ-: a. Jósáfát fia 2Krón 21:2. b. Dávid hőse 1Krón 12:5. c. simeonita 1Krón 27:16.
-H8478	1Sám 21:9	21:8	nem	igen	21:4); 21:4 (héber számozás: 21:5) (törlendő אֶל; dittográfia חֹל), v.21:9; Ézs 3:7 (héber számozás: 3:6). e. ׳ת פ ׳רַגְ
+H8478	1Sám 21:9	21:8	nem	igen	21:4); 21:4 (héber számozás: 21:5) (törlendő אֶל; dittográfia חֹל), v.21:9; Ézs 3:7 (héber számozás: 3:6). e. ת׳ רַגְלֵי

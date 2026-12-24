@@ -1,5 +1,5 @@
 diff --git a/adat/SEMA.md b/adat/SEMA.md
-index c2b3efe..ae94364 100644
+index 1b6a1395a..9c82799ec 100644
 --- a/adat/SEMA.md
 +++ b/adat/SEMA.md
 @@ -1364,7 +1364,7 @@ fejléc. Olvasás `split('\t')`. A pardes.db-be az `adat/` tábláival együtt k
@@ -12,7 +12,7 @@ index c2b3efe..ae94364 100644
  | `resz` | DT174 (felhasználó, 2026-10-15): a szócikk **római számos fő tagolása** (`I`, `II` …), külön a homonima-számtól: „H5704. ad III. עַד … I. preposition … 3 …” → `szakasz` `III`, `resz` `I`, `utvonal` `-/3`; igénél a tagolás a törzsön belüli, a rákövetkező törzs (Niph`al …) már a címszóé (`resz` üres). Üres, ha a helynek nincs fő része |
  | `utvonal` | a jelentéspont: `<törzs>/<jelentés>/<alpont>` (hiányzó szint `-`, mint az aranymintában); `fej` (a csomópontokon kívül: címsor, nyelvi háttér, alaktan); `tagolatlan` (a hivatkozás **szakaszában** nincs törzs, számozott jelentés vagy alpont: a hivatkozás az egész szakaszhoz tartozik; a `fej` és a `tagolatlan` a szakasz szerint dől el). A használati csoport nem része: külön oszlop (`csoport`, F103) |
 diff --git a/eszkozok/lapgen/bemenet/gerinc.py b/eszkozok/lapgen/bemenet/gerinc.py
-index e58d77d..86f0820 100644
+index e58d77ddc..86f08201e 100644
 --- a/eszkozok/lapgen/bemenet/gerinc.py
 +++ b/eszkozok/lapgen/bemenet/gerinc.py
 @@ -19,7 +19,7 @@ import bdb_tagolas
@@ -70,7 +70,7 @@ index e58d77d..86f0820 100644
      """A BDB példahelyei versenként ({(Strong, Károli-vers): [sorok]}, a kiszűrt és a Károli-vers nélküli sorok
      nélkül); a `torzsek` a versenkénti törzsek a kiszűrt sorokkal együtt (a régi `bdb_vers_torzs` mércéje); a
 diff --git a/eszkozok/lapgen/bemenet/kartya.py b/eszkozok/lapgen/bemenet/kartya.py
-index deec925..484d836 100644
+index deec925d8..484d8362a 100644
 --- a/eszkozok/lapgen/bemenet/kartya.py
 +++ b/eszkozok/lapgen/bemenet/kartya.py
 @@ -57,9 +57,34 @@ def hivatkozasok(szoveg):
@@ -146,7 +146,7 @@ index deec925..484d836 100644
      for kezd, veg, uj, eredeti, adat in sorted(muveletek, key=lambda x: x[0], reverse=True):
          if uj is None:
 diff --git a/eszkozok/lapgen/bemenet/ubs.py b/eszkozok/lapgen/bemenet/ubs.py
-index 4f147c7..36cba2d 100644
+index 4f147c7fc..36cba2d91 100644
 --- a/eszkozok/lapgen/bemenet/ubs.py
 +++ b/eszkozok/lapgen/bemenet/ubs.py
 @@ -133,6 +133,7 @@ class Versmegfeleltetes:
@@ -175,7 +175,7 @@ index 4f147c7..36cba2d 100644
  def b34_versmegfeleltetes(b):
      """B34 — a Károli-vers és a masszoréta vers megfeleltetése."""
 diff --git a/eszkozok/lexikon_general.py b/eszkozok/lexikon_general.py
-index 427b4bc..27c7f08 100644
+index 427b4bc92..27c7f08dd 100644
 --- a/eszkozok/lexikon_general.py
 +++ b/eszkozok/lexikon_general.py
 @@ -4414,7 +4414,7 @@ def gerinc_blokk(adat, szotar, strong, motivum_sorai, ctx=None):
@@ -294,7 +294,7 @@ index 427b4bc..27c7f08 100644
          poz = m.end()
      return ''.join(ki) + szoveg[poz:]
 diff --git a/eszkozok/olvaso_szerver/bdb_vers_jelentes.py b/eszkozok/olvaso_szerver/bdb_vers_jelentes.py
-index 62659ce..8cdcaed 100644
+index 62659ce61..2f5fd12ed 100644
 --- a/eszkozok/olvaso_szerver/bdb_vers_jelentes.py
 +++ b/eszkozok/olvaso_szerver/bdb_vers_jelentes.py
 @@ -6,7 +6,7 @@ csomópontjai szerint), okkóddal. A szabályok a DT-F99a döntése szerint (fel
@@ -306,7 +306,7 @@ index 62659ce..8cdcaed 100644
    (3) a Károliban vagy az MT-ben nem létező vers a táblában marad, üres Károli-verssel és okkóddal, kitöltés nélkül;
    (4) egyfejezetes könyv fejezetszám nélkül („Obad 8”) az 1. fejezetre oldódik.
  
-@@ -94,6 +94,14 @@ FORRAS_HIBA = {
+@@ -94,6 +94,18 @@ FORRAS_HIBA = {
  # `nyers` mezője a forrás alakja marad, a könyv/fejezet/vers a táblából, okkód `forras_javitas` (`tabla_hivatkozas_javit`).
  # A FORRAS_HIBA (fent) a hibát csak rögzíti, ez javít.
  JAVITOTT_OSZTALY = 'hivatkozas_kezi'
@@ -318,10 +318,14 @@ index 62659ce..8cdcaed 100644
 +                 # a BDB itt az angol számot írja: „compare Eccl 5:1 (followed by אֶל)” = az Isten házához menni, MT 4:17, Károli 5:1
 +                 # (TAHOT: H1980 a Károli 5:1-ben áll, az 5:2-ben nem; vak olvasó, naplok/BEOLVASZTAS/bdb_jel/vak/)
 +                 ('H1980', 'Préd 5:1'): 1}
++# Név szerint nyitott szám (a 70 sor olvasása, naplok/BEOLVASZTAS/bdb_jel/OLVASAS_70_JELENTES.md): a szótár száma hibás vagy
++# tartalmilag nem eldönthető, ezért a sor nem kap átváltást, amíg a forrás nincs javítva. H0269: a javítás a szakaszszövegben
++# megvan, de ez a sor a javítatlan szócikkszövegből jön. Kulcs és érték, mint fent.
++NYITOTT_SZAM = {('H0269', 'Én 5:12'): 1, ('H3823', 'Én 5:6'): 1, ('H4671', 'Hós 13:8'): 1, ('H8382', 'Én 5:2'): 1}
  
  
  # ---------------------------------------------------------------------------------------------------------------------
-@@ -559,13 +567,15 @@ def betolt():
+@@ -559,13 +571,15 @@ def betolt():
      for d in tsv_sorok(OSHL_INDEX):
          if d['strong'] != '—' and d['bdb_id'] != '—' and d['bdb_id'] not in bdb_id[d['strong']]:
              bdb_id[d['strong']].append(d['bdb_id'])
@@ -338,7 +342,7 @@ index 62659ce..8cdcaed 100644
      elvetett = set()
      for d in tsv_sorok(F85_ELVETVE):
          elvetett.add((d['konyv'], int(d['fejezet'])))
-@@ -588,6 +598,30 @@ def betolt():
+@@ -588,6 +602,30 @@ def betolt():
  KAROLI_KONYV = {'JSir': 'Sir'}
  
  
@@ -369,31 +373,35 @@ index 62659ce..8cdcaed 100644
  def mt_karoli(K, versek, mt2k, vm_karoli, vm_mt, elvetett, konyv, c, v):
      """-> (mt_vers, karoli_vers, vers_feloldas, okkod_kieg)"""
      mt = '%s %d:%d' % (konyv, c, v)
-@@ -650,6 +684,7 @@ def general(ts, strongok=None, sefaria_tanu=None):
+@@ -650,6 +688,7 @@ def general(ts, strongok=None, sefaria_tanu=None):
      tabla = tabla_betolt()
      sorok = []
      hasznalt_kulcs = set()
-+    lovak = collections.Counter()
++    lovak, nyitott_szam = collections.Counter(), collections.Counter()
      for strong in sorted(strongok if strongok is not None else en):
          szoveg = en[strong]
          r = B.szeletel(szoveg, lem.get(strong, ''))
-@@ -752,6 +787,10 @@ def general(ts, strongok=None, sefaria_tanu=None):
+@@ -752,6 +791,12 @@ def general(ts, strongok=None, sefaria_tanu=None):
                          if azon in vm_karoli and n_st in tahot.get(azon, ()):
                              kar, vmod = azon, 'azonos_tahot'
                              kieg = ','.join(['karoli_tahot'] + [x for x in kieg.split(',') if x and x not in ('nincs_karoli', 'karoli_vers_nem_letezik')])
 +                    if (strong, mt) in KAROLI_SZAMU_HELY:
 +                        lovak[(strong, mt)] += 1
++                    elif (strong, mt) in NYITOTT_SZAM:
++                        nyitott_szam[(strong, mt)] += 1
 +                    else:
 +                        kar, vmod, kieg = verstabla_szerint(vm_mt, vm_karoli, mt, kar, vmod, kieg)
                      if kieg:
                          ok = ok + ',' + kieg if ok else kieg
                  else:
-@@ -779,6 +818,8 @@ def general(ts, strongok=None, sefaria_tanu=None):
+@@ -779,6 +824,10 @@ def general(ts, strongok=None, sefaria_tanu=None):
      hianyzo = sorted((set(FORRAS_HIBA) | set(JELENTESPONT_KEZI)) - hasznalt_kulcs)
      if strongok is None and hianyzo:
          raise SystemExit('HIBA: kézi (Strong, poz) kulcs sor nélkül (a TSV-szöveg pozíciója elcsúszott?): %s' % hianyzo)
 +    if strongok is None and dict(lovak) != KAROLI_SZAMU_HELY:
 +        raise SystemExit('HIBA: a KAROLI_SZAMU_HELY példahelyei nem a várt számban állnak a táblában: %s' % dict(lovak))
++    if strongok is None and dict(nyitott_szam) != NYITOTT_SZAM:
++        raise SystemExit('HIBA: a NYITOTT_SZAM sorai nem a várt számban állnak a táblában: %s' % dict(nyitott_szam))
      return sorok, modhash
  
  

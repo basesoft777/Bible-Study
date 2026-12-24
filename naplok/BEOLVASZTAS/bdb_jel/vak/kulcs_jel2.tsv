@@ -1,0 +1,415 @@
+azon	csoport	nyelv	helyes	kontroll	alt_tipus	lap	strong	kulcs	elofordulas	regi	uj
+8252642c72	G2	magyar	2	nem	kovetkezo	lap1	H4693	szotar=BDB|strong=H4693|entry_id=H4693|jelentes_szam=sz2|mezo=forditas_hu	1	מ ׳	מ׳ 
+74e477247e	G0	magyar	2	nem	kovetkezo	lap2	H7725	szotar=BDB|strong=H7725|entry_id=H7725|jelentes_szam=teljes|mezo=forditas_hu	1	אַףיֿ ׳	אַף־י׳ 
+336ae5dce0	G2	magyar	1	nem	kovetkezo	lap3	H3878	szotar=BDB|strong=H3878|entry_id=H3878|jelentes_szam=teljes|mezo=forditas_hu	2	ל ׳	ל׳ 
+6fe6ec6e61	G2	angol	1	nem	kovetkezo	lap4	H7782	strong=H7782|sorszam=3	1	שׁ ׳	שׁ׳ 
+db01e2d32e	G2	angol	2	nem	kovetkezo	lap1	H4941	strong=H4941|sorszam=4	1	מ ׳	מ׳ 
+198ee0caf3	G3	magyar	2	nem	jel_helye	lap2	H4540	szotar=BDB|strong=H4540|entry_id=H4540|jelentes_szam=sz2|mezo=forditas_hu	1	׳מְסֻכּ	מְסֻכּ׳
+f58e056311	G3	magyar	2	nem	kovetkezo	lap3	H7782	szotar=BDB|strong=H7782|entry_id=H7782|jelentes_szam=teljes|mezo=forditas_hu	1	׳הַשּׁ	הַשּׁ׳
+243d04a825	G2	angol	1	nem	kovetkezo	lap4	H0113	strong=H0113|sorszam=4	1	י ׳	י׳ 
+e2d2054a14	KONTROLL	angol	1	igen	megelozo	lap1	H1697	strong=H1697|sorszam=15	4	ד׳	ד׳
+5a36cb7bf5	G2	angol	1	nem	kovetkezo	lap2	H5275	strong=H5275|sorszam=2	1	נ ׳	נ׳ 
+de169e355f	G1	angol	2	nem	jel_helye	lap3	H6213	strong=H6213|sorszam=28	1	׳י	י׳
+7ee590363d	G1	angol	1	nem	jel_helye	lap4	H4984	strong=H4984|sorszam=6	1	׳י	י׳
+a53c2a85a8	G0	magyar	2	nem	kovetkezo	lap1	H7218	szotar=BDB|strong=H7218|entry_id=H7218|jelentes_szam=teljes|mezo=forditas_hu	1	אֶתרֿ ׳	אֶת־ר׳ 
+6b678f123e	G2	magyar	2	nem	kovetkezo	lap2	H6555	szotar=BDB|strong=H6555|entry_id=H6555|jelentes_szam=sz6|mezo=forditas_hu	1	י ׳	י׳ 
+48f3d7614f	G1	angol	1	nem	jel_helye	lap3	H4820	strong=H4820|sorszam=2	1	׳מ	מ׳
+fdc9588af1	G1	magyar	1	nem	kovetkezo	lap4	H4114	szotar=BDB|strong=H4114|entry_id=H4114|jelentes_szam=sz2|mezo=forditas_hu	1	׳מ	מ׳
+ca14cbda9a	G3	angol	2	nem	jel_helye	lap1	H6924	strong=H6924|sorszam=9	1	׳מִקּ	מִקּ׳
+445f2d372f	G0	angol	1	nem	kovetkezo	lap2	H6817	strong=H6817|sorszam=12	1	אֶליֿ ׳	אֶל־י׳ 
+4c636ae773	G1	magyar	2	nem	kovetkezo	lap3	H6498	szotar=BDB|strong=H6498|entry_id=H6498|jelentes_szam=sz2|mezo=forditas_hu	1	׳פ	פ׳
+c1943fb0ee	G0	magyar	2	nem	kovetkezo	lap4	H2719	szotar=BDB|strong=H2719|entry_id=H2719|jelentes_szam=teljes|mezo=forditas_hu	3	לפיחֿ ׳	לפי־ח׳ 
+ca7a7bdb05	G2	angol	1	nem	kovetkezo	lap1	H8005	strong=H8005|sorszam=2	1	שׁ ׳	שׁ׳ 
+b04bd67f17	G1	magyar	2	nem	kovetkezo	lap2	H4984	szotar=BDB|strong=H4984|entry_id=H4984|jelentes_szam=sz7|mezo=forditas_hu	1	׳נ	נ׳
+76976cb69f	G1	angol	1	nem	kovetkezo	lap3	H6951	strong=H6951|sorszam=10	1	׳ק	ק׳
+35f4d7e54f	G3	magyar	1	nem	megelozo	lap4	H6588	szotar=BDB|strong=H6588|entry_id=H6588|jelentes_szam=teljes|mezo=forditas_hu	1	׳וּפ	וּפ׳
+778f214def	G3	magyar	1	nem	jel_helye	lap1	H7612	szotar=BDB|strong=H7612|entry_id=H7612|jelentes_szam=sz2|mezo=forditas_hu	1	׳הַשּׁ	הַשּׁ׳
+6932657118	G1	angol	1	nem	kovetkezo	lap2	H5414	strong=H5414|sorszam=32	1	׳נ	נ׳
+fb4a9f74ae	G3	angol	2	nem	kovetkezo	lap3	H6381	strong=H6381|sorszam=12	2	׳הפ	הפ׳
+4457d44917	KONTROLL	magyar	1	igen	kovetkezo	lap4	H2820	szotar=BDB|strong=H2820|entry_id=H2820|jelentes_szam=sz5|mezo=forditas_hu	1	ח׳	ח׳
+8514d554d5	G3	magyar	2	nem	kovetkezo	lap1	H3211	szotar=BDB|strong=H3211|entry_id=H3211|jelentes_szam=sz2|mezo=forditas_hu	3	׳יל	יל׳
+7d072f3360	G3	angol	1	nem	kovetkezo	lap2	H2691	strong=H2691|sorszam=4	1	׳הֶח	הֶח׳
+fca0e08dc2	KONTROLL	magyar	1	igen	megelozo	lap3	H2557	szotar=BDB|strong=H2557|entry_id=H2557|jelentes_szam=sz2|mezo=forditas_hu	2	ח׳	ח׳
+f7aeeb4219	G3	magyar	1	nem	jel_helye	lap4	H7814	szotar=BDB|strong=H7814|entry_id=H7814|jelentes_szam=sz4|mezo=forditas_hu	1	׳לִשׂ	לִשׂ׳
+f98b035439	G2	angol	1	nem	kovetkezo	lap1	H0871	strong=H0871|sorszam=2	1	הָא ׳	הָא׳ 
+0c1068d656	G0	magyar	1	nem	kovetkezo	lap2	H3027	szotar=BDB|strong=H3027|entry_id=H3027|jelentes_szam=teljes|mezo=forditas_hu	1	יַדיֿ ׳	יַד־י׳ 
+25165775ab	G1	magyar	1	nem	megelozo	lap3	H7080	szotar=BDB|strong=H7080|entry_id=H7080|jelentes_szam=sz5|mezo=forditas_hu	1	׳ק	ק׳
+2b8b18b768	G3	magyar	2	nem	jel_helye	lap4	H6994	szotar=BDB|strong=H6994|entry_id=H6994|jelentes_szam=sz11|mezo=forditas_hu	1	׳הַקּ	הַקּ׳
+3963e5efc6	G2	angol	2	nem	kovetkezo	lap1	H0606	strong=H0606|sorszam=4	1	א ׳	א׳ 
+f71bf62877	G2	magyar	2	nem	kovetkezo	lap2	H8052	szotar=BDB|strong=H8052|entry_id=H8052|jelentes_szam=sz3|mezo=forditas_hu	1	שׁ ׳	שׁ׳ 
+b5917200fe	G3	angol	1	nem	jel_helye	lap3	H3927	strong=H3927|sorszam=2	1	׳למוֺ	למוֺ׳
+44f10107a6	G2	magyar	1	nem	kovetkezo	lap4	H6680	szotar=BDB|strong=H6680|entry_id=H6680|jelentes_szam=teljes|mezo=forditas_hu	1	צ ׳	צ׳ 
+8d78e14d2a	G3	magyar	2	nem	kovetkezo	lap1	H0571	szotar=BDB|strong=H0571|entry_id=H571|jelentes_szam=teljes|mezo=forditas_hu	1	׳בא	בא׳
+f1e493dcec	G1	magyar	2	nem	jel_helye	lap2	H4150	szotar=BDB|strong=H4150|entry_id=H4150|jelentes_szam=teljes|mezo=forditas_hu	1	׳מ	מ׳
+4eeb529fe7	G3	angol	2	nem	jel_helye	lap3	H3083	strong=H3083|sorszam=15	1	׳יְהוֺ	יְהוֺ׳
+535eca1aea	G0	angol	1	nem	kovetkezo	lap4	H6106	strong=H6106|sorszam=12	1	עַדעֿ ׳	עַד־ע׳ 
+ec20594d73	G0	magyar	2	nem	kovetkezo	lap1	H8605	szotar=BDB|strong=H8605|entry_id=H8605|jelentes_szam=teljes|mezo=forditas_hu	1	אֶלתֿ ׳	אֶל־ת׳ 
+b49d0cbc40	G2	angol	2	nem	kovetkezo	lap2	H5397	strong=H5397|sorszam=6	1	י ׳	י׳ 
+948029ce27	G0	angol	2	nem	kovetkezo	lap3	H1242	strong=H1242|sorszam=8	1	עַדבּֿ ׳	עַד־בּ׳ 
+0c512bfb98	G1	magyar	1	nem	megelozo	lap4	H8034	szotar=BDB|strong=H8034|entry_id=H8034|jelentes_szam=teljes|mezo=forditas_hu	9	׳י	י׳
+0b446b10d8	KONTROLL	magyar	1	igen	kovetkezo	lap1	H1553	szotar=BDB|strong=H1553|entry_id=H1553|jelentes_szam=sz5|mezo=forditas_hu	1	ג׳	ג׳
+777118412c	KONTROLL	angol	2	igen	kovetkezo	lap2	H3988	strong=H3988|sorszam=7	3	מ׳	מ׳
+d962a21d35	G1	magyar	1	nem	jel_helye	lap3	H7200	szotar=BDB|strong=H7200|entry_id=H7200|jelentes_szam=sz25|mezo=forditas_hu	1	׳י	י׳
+fa29c154ac	G2	angol	2	nem	kovetkezo	lap4	H8643	strong=H8643|sorszam=4	1	ת ׳	ת׳ 
+d563434097	G3	magyar	1	nem	jel_helye	lap1	H5769	szotar=BDB|strong=H5769|entry_id=H5769|jelentes_szam=teljes|mezo=forditas_hu	13	׳לע	לע׳
+b6c97ef97b	G2	angol	2	nem	kovetkezo	lap2	H5656	strong=H5656|sorszam=7	1	י ׳	י׳ 
+005810c305	G2	magyar	2	nem	kovetkezo	lap3	H6785	szotar=BDB|strong=H6785|entry_id=H6785|jelentes_szam=sz2|mezo=forditas_hu	1	צ ׳	צ׳ 
+a090b3aadd	G1	magyar	1	nem	jel_helye	lap4	H8240	szotar=BDB|strong=H8240|entry_id=H8240|jelentes_szam=sz2|mezo=forditas_hu	1	׳שׁ	שׁ׳
+e61fd2773e	KONTROLL	angol	1	igen	megelozo	lap1	H3077	strong=H3077|sorszam=3	2	יְהוֺ׳	יְהוֺ׳
+14da6e2237	G1	angol	2	nem	kovetkezo	lap2	H7218	strong=H7218|sorszam=13	2	׳ר	ר׳
+cb84b3b114	G2	magyar	2	nem	kovetkezo	lap3	H7131	szotar=BDB|strong=H7131|entry_id=H7131|jelentes_szam=sz3|mezo=forditas_hu	2	וְק ׳	וְק׳ 
+6bd8d0eac3	G0	angol	1	nem	kovetkezo	lap4	H7272	strong=H7272|sorszam=11	1	אֶתרֿ ׳	אֶת־ר׳ 
+199f301355	G0	magyar	2	nem	kovetkezo	lap1	H6419	szotar=BDB|strong=H6419|entry_id=H6419|jelentes_szam=teljes|mezo=forditas_hu	1	אֶליֿ ׳	אֶל־י׳ 
+95a839863b	G3	angol	1	nem	jel_helye	lap2	H8329	strong=H8329|sorszam=4	1	׳שֵׁשׁ	שֵׁשׁ׳
+096790e130	G2	angol	2	nem	kovetkezo	lap3	H4941	strong=H4941|sorszam=7	1	מ ׳	מ׳ 
+8a328b4095	G2	angol	2	nem	kovetkezo	lap4	H4611	strong=H4611|sorszam=3	1	מ ׳	מ׳ 
+490a68212f	G3	angol	2	nem	kovetkezo	lap1	H6256	strong=H6256|sorszam=4	3	׳בָּע	בָּע׳
+51d2ae2adc	G1	angol	2	nem	kovetkezo	lap2	H7607	strong=H7607|sorszam=6	1	׳שׁ	שׁ׳
+97a103b14b	G3	magyar	2	nem	jel_helye	lap3	H4869	szotar=BDB|strong=H4869|entry_id=H4869|jelentes_szam=sz6|mezo=forditas_hu	1	׳הַמּ	הַמּ׳
+7761d6f454	G1	magyar	2	nem	jel_helye	lap4	H2543	szotar=BDB|strong=H2543|entry_id=H2543|jelentes_szam=teljes|mezo=forditas_hu	1	׳י	י׳
+8757c5587f	G2	magyar	2	nem	kovetkezo	lap1	H1015	szotar=BDB|strong=H1015|entry_id=H1015|jelentes_szam=sz3|mezo=forditas_hu	1	ד, ׳	ד׳, 
+25fcb71e0b	G0	magyar	2	nem	kovetkezo	lap2	H1242	szotar=BDB|strong=H1242|entry_id=H1242|jelentes_szam=sz8|mezo=forditas_hu	1	עַדבּֿ ׳	עַד־בּ׳ 
+35e35a242e	G3	angol	2	nem	jel_helye	lap3	H8056	strong=H8056|sorszam=5	1	׳הַשׂ	הַשׂ׳
+5995803bb4	G2	angol	1	nem	kovetkezo	lap4	H7138	strong=H7138|sorszam=13	1	ק ׳	ק׳ 
+fe55d749c3	G3	magyar	2	nem	kovetkezo	lap1	H3800	szotar=BDB|strong=H3800|entry_id=H3800|jelentes_szam=sz2|mezo=forditas_hu	1	׳הַכּ	הַכּ׳
+960d94ae48	G3	angol	1	nem	jel_helye	lap2	H8660	strong=H8660|sorszam=2	1	׳הַתּ	הַתּ׳
+196691434c	G1	angol	1	nem	jel_helye	lap3	H6696	strong=H6696|sorszam=6	1	׳י	י׳
+2799ba876d	G2	magyar	2	nem	kovetkezo	lap4	H3701	szotar=BDB|strong=H3701|entry_id=H3701|jelentes_szam=teljes|mezo=forditas_hu	3	כ ׳	כ׳ 
+fd53c11d99	G2	angol	2	nem	kovetkezo	lap1	H4116	strong=H4116|sorszam=9	1	וּמ ׳	וּמ׳ 
+96965cc418	KONTROLL	angol	1	igen	megelozo	lap2	H7272	strong=H7272|sorszam=4	7	ר׳	ר׳
+72d81e2ce5	G1	magyar	1	nem	kovetkezo	lap3	H0376	szotar=BDB|strong=H0376|entry_id=H376|jelentes_szam=teljes|mezo=forditas_hu	12	׳א	א׳
+a80896e3a1	G1	magyar	2	nem	kovetkezo	lap4	H7892	szotar=BDB|strong=H7892|entry_id=H7892|jelentes_szam=teljes|mezo=forditas_hu	3	׳שׁ	שׁ׳
+37b6dcf5ff	G3	magyar	2	nem	jel_helye	lap1	H8163	szotar=BDB|strong=H8163|entry_id=H8163|jelentes_szam=teljes|mezo=forditas_hu	1	׳הַשּׂ	הַשּׂ׳
+300b49a9d5	G1	angol	2	nem	kovetkezo	lap2	H5982	strong=H5982|sorszam=8	1	׳ע	ע׳
+ad971205e2	G1	magyar	2	nem	kovetkezo	lap3	H6872	szotar=BDB|strong=H6872|entry_id=H6872|jelentes_szam=sz2|mezo=forditas_hu	2	׳צ	צ׳
+634272096a	G2	angol	1	nem	kovetkezo	lap4	H2274	strong=H2274|sorszam=2	1	לְח ׳	לְח׳ 
+68f2618c7a	G3	angol	1	nem	jel_helye	lap1	H5769	strong=H5769|sorszam=18	1	׳לע	לע׳
+efe65eb766	KONTROLL	angol	2	igen	megelozo	lap2	H2495	strong=H2495|sorszam=2	2	ח׳	ח׳
+b82b5c9dc3	G3	angol	1	nem	jel_helye	lap3	H7130	strong=H7130|sorszam=6	1	׳בְּק	בְּק׳
+cf9399a8db	G1	angol	1	nem	jel_helye	lap4	H8342	strong=H8342|sorszam=2	1	׳י	י׳
+745b001b7e	KONTROLL	angol	1	igen	megelozo	lap1	H3068	strong=H3068|sorszam=18	1	י׳	י׳
+e7b2cc37e6	G1	angol	2	nem	kovetkezo	lap2	H2708	strong=H2708|sorszam=6	4	׳ח	ח׳
+3d87a5c5a8	G1	angol	2	nem	kovetkezo	lap3	H4201	strong=H4201|sorszam=7	2	׳מ	מ׳
+f6ee2b87a6	G0	magyar	1	nem	kovetkezo	lap4	H3027	szotar=BDB|strong=H3027|entry_id=H3027|jelentes_szam=sz8|mezo=forditas_hu	1	יַדיֿ ׳	יַד־י׳ 
+30569244e5	G0	magyar	1	nem	kovetkezo	lap1	H6083	szotar=BDB|strong=H6083|entry_id=H6083|jelentes_szam=teljes|mezo=forditas_hu	1	עַלעֿ ׳	עַל־ע׳ 
+8ef6dd40e7	G3	magyar	1	nem	jel_helye	lap2	H6672	szotar=BDB|strong=H6672|entry_id=H6672|jelentes_szam=sz3|mezo=forditas_hu	1	׳בַּצּ	בַּצּ׳
+cdda138188	G2	angol	1	nem	kovetkezo	lap3	H5700	strong=H5700|sorszam=5	1	ע ׳	ע׳ 
+90541ef1f5	G3	magyar	2	nem	jel_helye	lap4	H4820	szotar=BDB|strong=H4820|entry_id=H4820|jelentes_szam=sz2|mezo=forditas_hu	1	׳בְּמ	בְּמ׳
+56e87b9204	G1	angol	1	nem	megelozo	lap1	H7550	strong=H7550|sorszam=2	1	׳ר	ר׳
+454216a71c	G1	magyar	1	nem	kovetkezo	lap2	H0727	szotar=BDB|strong=H0727|entry_id=H727|jelentes_szam=teljes|mezo=forditas_hu	8	׳א	א׳
+cfc1d8a966	G1	magyar	1	nem	kovetkezo	lap3	H3749	szotar=BDB|strong=H3749|entry_id=H3749|jelentes_szam=sz2|mezo=forditas_hu	1	׳כ	כ׳
+43160a3c9d	G3	magyar	1	nem	kovetkezo	lap4	H6213	szotar=BDB|strong=H6213|entry_id=H6213|jelentes_szam=sz29|mezo=forditas_hu	1	׳וְע	וְע׳
+54ea469362	G2	angol	1	nem	kovetkezo	lap1	H6152	strong=H6152|sorszam=3	1	ע ׳	ע׳ 
+6be1a75cdd	G1	angol	2	nem	jel_helye	lap2	H2775	strong=H2775|sorszam=2	1	׳ח	ח׳
+209b87df56	G1	angol	1	nem	jel_helye	lap3	H7836	strong=H7836|sorszam=4	1	׳י	י׳
+41b98d9091	G1	angol	2	nem	kovetkezo	lap4	H6082	strong=H6082|sorszam=2	1	׳ע	ע׳
+290a30591c	KONTROLL	angol	2	igen	kovetkezo	lap1	H6869	strong=H6869|sorszam=2	2	צ׳	צ׳
+7bb407bdfa	G2	magyar	2	nem	kovetkezo	lap2	H6285	szotar=BDB|strong=H6285|entry_id=H6285|jelentes_szam=teljes|mezo=forditas_hu	1	פ ׳	פ׳ 
+83af95a1f6	G2	angol	1	nem	kovetkezo	lap3	H4428	strong=H4428|sorszam=10	1	לְמ ׳	לְמ׳ 
+452bbb514c	G3	magyar	1	nem	jel_helye	lap4	H4740	szotar=BDB|strong=H4740|entry_id=H4740|jelentes_szam=sz3|mezo=forditas_hu	1	׳הַמּ	הַמּ׳
+c5d4d419d2	G2	magyar	1	nem	kovetkezo	lap1	H1004	szotar=BDB|strong=H1004|entry_id=H1004|jelentes_szam=teljes|mezo=forditas_hu	5	בּ ׳	בּ׳ 
+321a2a32e2	G0	angol	2	nem	kovetkezo	lap2	H3053	strong=H3053|sorszam=2	1	עַליֿ ׳	עַל־י׳ 
+8720f1fcda	G0	magyar	2	nem	kovetkezo	lap3	H7218	szotar=BDB|strong=H7218|entry_id=H7218|jelentes_szam=sz19|mezo=forditas_hu	1	אֶתרֿ ׳	אֶת־ר׳ 
+50d1e51765	G1	magyar	1	nem	kovetkezo	lap4	H5518	szotar=BDB|strong=H5518|entry_id=H5518|jelentes_szam=sz3|mezo=forditas_hu	2	׳ס	ס׳
+983ece99f6	KONTROLL	angol	1	igen	megelozo	lap1	H3906	strong=H3906|sorszam=2	3	ל׳	ל׳
+d69e5ac61f	G2	magyar	2	nem	kovetkezo	lap2	H1719	szotar=BDB|strong=H1719|entry_id=H1719|jelentes_szam=sz6|mezo=forditas_hu	1	ר ׳	ר׳ 
+f13328a2f3	G0	angol	1	nem	kovetkezo	lap3	H3678	strong=H3678|sorszam=7	2	עלכֿ ׳	על־כ׳ 
+494d245424	G3	angol	1	nem	jel_helye	lap4	H7524	strong=H7524|sorszam=2	1	׳כְּר	כְּר׳
+f3d21dc76e	G0	magyar	2	nem	kovetkezo	lap1	H4725	szotar=BDB|strong=H4725|entry_id=H4725|jelentes_szam=teljes|mezo=forditas_hu	1	שֵׁםיֿ ׳	שֵׁם־י׳ 
+048a556bae	G0	angol	1	nem	kovetkezo	lap2	H6440	strong=H6440|sorszam=72	1	עלפֿ ׳	על־פ׳ 
+5dec7960c6	G1	magyar	2	nem	kovetkezo	lap3	H2640	szotar=BDB|strong=H2640|entry_id=H2640|jelentes_szam=sz2|mezo=forditas_hu	2	׳ח	ח׳
+68b39ea4db	G1	magyar	2	nem	kovetkezo	lap4	H6994	szotar=BDB|strong=H6994|entry_id=H6994|jelentes_szam=sz20|mezo=forditas_hu	1	׳ק	ק׳
+543045cbfd	KONTROLL	angol	2	igen	megelozo	lap1	H3844	strong=H3844|sorszam=3	9	ל׳	ל׳
+2467b72211	KONTROLL	angol	1	igen	megelozo	lap2	H5893	strong=H5893|sorszam=2	1	ע׳	ע׳
+b4369ba017	G3	angol	2	nem	jel_helye	lap3	H7097	strong=H7097|sorszam=6	1	׳מִקּ	מִקּ׳
+494e04b77d	KONTROLL	angol	2	igen	megelozo	lap4	H2611	strong=H2611|sorszam=2	3	ח׳	ח׳
+96f42f6746	G2	magyar	2	nem	kovetkezo	lap1	H1870	szotar=BDB|strong=H1870|entry_id=H1870|jelentes_szam=sz17|mezo=forditas_hu	1	ד ׳	ד׳ 
+2e1a51f279	G2	magyar	1	nem	kovetkezo	lap2	H7270	szotar=BDB|strong=H7270|entry_id=H7270|jelentes_szam=sz8|mezo=forditas_hu	1	ר ׳	ר׳ 
+e845bd3bd4	KONTROLL	magyar	2	igen	megelozo	lap3	H3967	szotar=BDB|strong=H3967|entry_id=H3967|jelentes_szam=sz5|mezo=forditas_hu	9	מ׳	מ׳
+584c323d5b	G2	angol	2	nem	kovetkezo	lap4	H7058	strong=H7058|sorszam=2	1	ק ׳	ק׳ 
+fc77eead75	G0	angol	1	nem	kovetkezo	lap1	H5704	strong=H5704|sorszam=6	1	אֶליֿ ׳	אֶל־י׳ 
+638fff31f9	G0	angol	1	nem	kovetkezo	lap2	H7097	strong=H7097|sorszam=4	1	עַאקֿ ׳	עַא־ק׳ 
+ec68c236e6	G0	magyar	1	nem	kovetkezo	lap3	H1105	szotar=BDB|strong=H1105|entry_id=H1105|jelentes_szam=sz4|mezo=forditas_hu	1	אתבֿ ׳	את־ב׳ 
+bbcc616e6b	G1	magyar	2	nem	kovetkezo	lap4	H4057	szotar=BDB|strong=H4057|entry_id=H4057|jelentes_szam=teljes|mezo=forditas_hu	1	׳מ	מ׳
+3f064c5bf3	G0	magyar	1	nem	kovetkezo	lap1	H8032	szotar=BDB|strong=H8032|entry_id=H8032|jelentes_szam=sz3|mezo=forditas_hu	1	גַּםתֿ ׳	גַּם־ת׳ 
+1f11ee7c67	G1	magyar	1	nem	jel_helye	lap2	H0437	szotar=BDB|strong=H0437|entry_id=H437|jelentes_szam=sz2|mezo=forditas_hu	1	׳א	א׳
+5ebace89ac	G3	angol	2	nem	kovetkezo	lap3	H4628	strong=H4628|sorszam=2	1	׳מִמּ	מִמּ׳
+a9975b9dad	G3	magyar	2	nem	jel_helye	lap4	H3915	szotar=BDB|strong=H3915|entry_id=H3915|jelentes_szam=teljes|mezo=forditas_hu	3	׳בַּלּ	בַּלּ׳
+a74f241a03	G3	magyar	1	nem	kovetkezo	lap1	H5927	szotar=BDB|strong=H5927|entry_id=H5927|jelentes_szam=teljes|mezo=forditas_hu	4	׳הע	הע׳
+5f13e65fc3	G3	magyar	1	nem	megelozo	lap2	H4725	szotar=BDB|strong=H4725|entry_id=H4725|jelentes_szam=teljes|mezo=forditas_hu	2	׳בִּמְ	בִּמְ׳
+a1754bb5f3	KONTROLL	angol	1	igen	megelozo	lap3	H5271	strong=H5271|sorszam=2	8	נ׳	נ׳
+8a43ecc78b	G2	magyar	1	nem	kovetkezo	lap4	H4013	szotar=BDB|strong=H4013|entry_id=H4013|jelentes_szam=sz2|mezo=forditas_hu	1	מ ׳	מ׳ 
+83f57cec3e	G3	angol	1	nem	kovetkezo	lap1	H8432	strong=H8432|sorszam=2	3	׳בְּת	בְּת׳
+f86777e002	G2	angol	1	nem	kovetkezo	lap2	H4886	strong=H4886|sorszam=5	1	מ ׳	מ׳ 
+174d4f6676	KONTROLL	magyar	1	igen	megelozo	lap3	H7423	szotar=BDB|strong=H7423|entry_id=H7423|jelentes_szam=sz2|mezo=forditas_hu	3	ר׳	ר׳
+19ef496347	G3	magyar	1	nem	kovetkezo	lap4	H2156	szotar=BDB|strong=H2156|entry_id=H2156|jelentes_szam=sz2|mezo=forditas_hu	2	׳הַזּ	הַזּ׳
+96eb2d063a	KONTROLL	magyar	2	igen	megelozo	lap1	H1732	szotar=BDB|strong=H1732|entry_id=H1732|jelentes_szam=teljes|mezo=forditas_hu	13	ד׳	ד׳
+e0cd0e0472	G1	magyar	1	nem	kovetkezo	lap2	H6963	szotar=BDB|strong=H6963|entry_id=H6963|jelentes_szam=teljes|mezo=forditas_hu	7	׳ק	ק׳
+139034faaa	G2	angol	1	nem	kovetkezo	lap3	H6953	strong=H6953|sorszam=2	1	ק ׳	ק׳ 
+e83f8f8310	G3	magyar	2	nem	kovetkezo	lap4	H2790	szotar=BDB|strong=H2790|entry_id=H2790|jelentes_szam=teljes|mezo=forditas_hu	1	׳הח	הח׳
+8e39fcc6d2	G1	magyar	1	nem	jel_helye	lap1	H4979	szotar=BDB|strong=H4979|entry_id=H4979|jelentes_szam=sz2|mezo=forditas_hu	2	׳י	י׳
+1f1a9d51b9	G0	magyar	1	nem	kovetkezo	lap2	H1242	szotar=BDB|strong=H1242|entry_id=H1242|jelentes_szam=teljes|mezo=forditas_hu	1	עַדבּֿ ׳	עַד־בּ׳ 
+2ad36a6d63	G0	magyar	1	nem	kovetkezo	lap3	H3678	szotar=BDB|strong=H3678|entry_id=H3678|jelentes_szam=teljes|mezo=forditas_hu	1	עלכֿ ׳	על־כ׳ 
+0faba42a74	G1	magyar	1	nem	jel_helye	lap4	H6510	szotar=BDB|strong=H6510|entry_id=H6510|jelentes_szam=sz2|mezo=forditas_hu	3	׳פ	פ׳
+1d72b815d8	G0	magyar	2	nem	kovetkezo	lap1	H7725	szotar=BDB|strong=H7725|entry_id=H7725|jelentes_szam=teljes|mezo=forditas_hu	1	אֶליֿ ׳	אֶל־י׳ 
+50cd848fa0	G2	magyar	2	nem	kovetkezo	lap2	H3577	szotar=BDB|strong=H3577|entry_id=H3577|jelentes_szam=sz2|mezo=forditas_hu	1	כ ׳	כ׳ 
+db8675c6fc	G3	angol	2	nem	megelozo	lap3	H3881	strong=H3881|sorszam=8	1	׳הַל	הַל׳
+2645a23918	G0	angol	2	nem	kovetkezo	lap4	H3588	strong=H3588|sorszam=22	1	עליֿ ׳	על־י׳ 
+3663d729b9	G2	magyar	2	nem	kovetkezo	lap1	H3956	szotar=BDB|strong=H3956|entry_id=H3956|jelentes_szam=teljes|mezo=forditas_hu	1	לָ ׳	לָ׳ 
+2d07c68325	G2	magyar	1	nem	kovetkezo	lap2	H3881	szotar=BDB|strong=H3881|entry_id=H3881|jelentes_szam=sz8|mezo=forditas_hu	1	הַל ׳	הַל׳ 
+d2dce4a62c	G3	magyar	1	nem	kovetkezo	lap3	H4150	szotar=BDB|strong=H4150|entry_id=H4150|jelentes_szam=teljes|mezo=forditas_hu	2	׳למ	למ׳
+5c7bffd54f	G3	angol	2	nem	jel_helye	lap4	H8470	strong=H8470|sorszam=2	1	׳הַתּ	הַתּ׳
+d68f9b7a3c	G0	angol	2	nem	kovetkezo	lap1	H3678	strong=H3678|sorszam=7	1	עלכֿ ׳	על־כ׳ 
+ba8adbc5d1	KONTROLL	magyar	1	igen	megelozo	lap2	H1004	szotar=BDB|strong=H1004|entry_id=H1004|jelentes_szam=sz13|mezo=forditas_hu	2	בּ׳	בּ׳
+4469714f28	G1	magyar	1	nem	jel_helye	lap3	H8245	szotar=BDB|strong=H8245|entry_id=H8245|jelentes_szam=sz3|mezo=forditas_hu	1	׳שׁ	שׁ׳
+e115fb389d	G0	angol	1	nem	kovetkezo	lap4	H6310	strong=H6310|sorszam=6	1	אֶליֿ ׳	אֶל־י׳ 
+974415cdb9	G2	magyar	2	nem	kovetkezo	lap1	H4421	szotar=BDB|strong=H4421|entry_id=H4421|jelentes_szam=teljes|mezo=forditas_hu	2	הַמּ ׳	הַמּ׳ 
+bb4f151476	G3	magyar	1	nem	jel_helye	lap2	H4309	szotar=BDB|strong=H4309|entry_id=H4309|jelentes_szam=sz2|mezo=forditas_hu	1	׳הַמּ	הַמּ׳
+b945ef52df	G3	angol	1	nem	jel_helye	lap3	H5782	strong=H5782|sorszam=5	1	׳וְע	וְע׳
+fe91104cf0	G3	magyar	2	nem	jel_helye	lap4	H7360	szotar=BDB|strong=H7360|entry_id=H7360|jelentes_szam=sz2|mezo=forditas_hu	1	׳הָר	הָר׳
+4b01d24a9c	G3	angol	2	nem	jel_helye	lap1	H8040	strong=H8040|sorszam=4	1	׳לִשׂ	לִשׂ׳
+62c69f6144	G2	angol	1	nem	kovetkezo	lap2	H4432	strong=H4432|sorszam=2	1	לַמּ ׳	לַמּ׳ 
+81bd5ebfc1	G0	magyar	2	nem	kovetkezo	lap3	H7725	szotar=BDB|strong=H7725|entry_id=H7725|jelentes_szam=sz55|mezo=forditas_hu	1	אֶליֿ ׳	אֶל־י׳ 
+9a481ba350	G3	magyar	2	nem	kovetkezo	lap4	H7979	szotar=BDB|strong=H7979|entry_id=H7979|jelentes_szam=teljes|mezo=forditas_hu	1	׳הַשּׁ	הַשּׁ׳
+780e7034f5	KONTROLL	magyar	1	igen	megelozo	lap1	H4405	szotar=BDB|strong=H4405|entry_id=H4405|jelentes_szam=sz2|mezo=forditas_hu	4	מ׳	מ׳
+7ff41f223d	G1	magyar	2	nem	kovetkezo	lap2	H6051	szotar=BDB|strong=H6051|entry_id=H6051|jelentes_szam=teljes|mezo=forditas_hu	6	׳ע	ע׳
+d3ad016e80	G2	magyar	1	nem	kovetkezo	lap3	H0541	szotar=BDB|strong=H0541|entry_id=H541|jelentes_szam=sz6|mezo=forditas_hu	1	י ׳	י׳ 
+a68c2a1475	G3	angol	1	nem	kovetkezo	lap4	H1284	strong=H1284|sorszam=2	1	׳הַבְּ	הַבְּ׳
+58791dac7a	G0	magyar	1	nem	kovetkezo	lap1	H6106	szotar=BDB|strong=H6106|entry_id=H6106|jelentes_szam=teljes|mezo=forditas_hu	1	עַדעֿ ׳	עַד־ע׳ 
+a281f6069b	G3	angol	2	nem	kovetkezo	lap2	H7198	strong=H7198|sorszam=5	1	׳כְּק	כְּק׳
+c929f227fb	G3	magyar	2	nem	kovetkezo	lap3	H7725	szotar=BDB|strong=H7725|entry_id=H7725|jelentes_szam=teljes|mezo=forditas_hu	3	׳הֵשׁ	הֵשׁ׳
+ed1c35846b	G2	magyar	1	nem	kovetkezo	lap4	H8064	szotar=BDB|strong=H8064|entry_id=H8064|jelentes_szam=teljes|mezo=forditas_hu	1	י ׳	י׳ 
+5afc249ce2	G2	magyar	2	nem	kovetkezo	lap1	H8064	szotar=BDB|strong=H8064|entry_id=H8064|jelentes_szam=teljes|mezo=forditas_hu	1	הַשּׁ ׳	הַשּׁ׳ 
+f8fa0d4f05	KONTROLL	angol	1	igen	megelozo	lap2	H1473	strong=H1473|sorszam=4	2	ג׳	ג׳
+4e372aaf5b	G3	angol	2	nem	jel_helye	lap3	H3076	strong=H3076|sorszam=5	1	׳יְהוֺ	יְהוֺ׳
+f714daf8c6	G3	angol	1	nem	jel_helye	lap4	H3650	strong=H3650|sorszam=2	1	׳כַּמ	כַּמ׳
+dba70760cd	G0	angol	1	nem	kovetkezo	lap1	H3966	strong=H3966|sorszam=6	1	עַדמֿ ׳	עַד־מ׳ 
+b39ea40cdd	G2	angol	1	nem	kovetkezo	lap2	H3627	strong=H3627|sorszam=10	1	י ׳	י׳ 
+f9e32b7d33	G2	magyar	1	nem	kovetkezo	lap3	H3254	szotar=BDB|strong=H3254|entry_id=H3254|jelentes_szam=sz10|mezo=forditas_hu	1	י ׳	י׳ 
+d37ba22f25	G1	angol	1	nem	kovetkezo	lap4	H2386	strong=H2386|sorszam=4	1	׳ח	ח׳
+3dc7b7305a	G3	magyar	1	nem	jel_helye	lap1	H7969	szotar=BDB|strong=H7969|entry_id=H7969|jelentes_szam=sz7|mezo=forditas_hu	1	׳מִשְּׁ	מִשְּׁ׳
+bd7da14e3f	G3	angol	2	nem	megelozo	lap2	H0674	strong=H0674|sorszam=2	1	׳וְא	וְא׳
+35fdd7ac2b	KONTROLL	magyar	1	igen	kovetkezo	lap3	H7194	szotar=BDB|strong=H7194|entry_id=H7194|jelentes_szam=sz6|mezo=forditas_hu	1	ק׳	ק׳
+e68dce9fe9	G1	angol	2	nem	jel_helye	lap4	H6864	strong=H6864|sorszam=2	1	׳צ	צ׳
+4d803cf590	G0	angol	1	nem	kovetkezo	lap1	H8032	strong=H8032|sorszam=3	1	גַּםתֿ ׳	גַּם־ת׳ 
+3dea7f57c7	G1	magyar	2	nem	jel_helye	lap2	H0389	szotar=BDB|strong=H0389|entry_id=H389|jelentes_szam=teljes|mezo=forditas_hu	1	׳י	י׳
+89e6c213b2	KONTROLL	magyar	1	igen	megelozo	lap3	H7349	szotar=BDB|strong=H7349|entry_id=H7349|jelentes_szam=sz2|mezo=forditas_hu	3	ר׳	ר׳
+2820a0c914	G1	magyar	2	nem	jel_helye	lap4	H6524	szotar=BDB|strong=H6524|entry_id=H6524|jelentes_szam=sz10|mezo=forditas_hu	1	׳פ	פ׳
+77da7efc36	G1	angol	1	nem	kovetkezo	lap1	H8104	strong=H8104|sorszam=6	5	׳שׁ	שׁ׳
+d9b641896b	G1	angol	2	nem	kovetkezo	lap2	H2320	strong=H2320|sorszam=6	7	׳ח	ח׳
+059fb0e821	G1	angol	1	nem	kovetkezo	lap3	H2568	strong=H2568|sorszam=9	5	׳ח	ח׳
+99da959a2b	G3	angol	2	nem	jel_helye	lap4	H0113	strong=H0113|sorszam=3	1	׳הָא	הָא׳
+d998699727	G2	magyar	2	nem	kovetkezo	lap1	H3899	szotar=BDB|strong=H3899|entry_id=H3899|jelentes_szam=teljes|mezo=forditas_hu	2	ל ׳	ל׳ 
+c57d8f5500	G2	magyar	1	nem	kovetkezo	lap2	H5315	szotar=BDB|strong=H5315|entry_id=H5315|jelentes_szam=teljes|mezo=forditas_hu	24	נ ׳	נ׳ 
+32bd116c80	G3	magyar	1	nem	jel_helye	lap3	H0326	szotar=BDB|strong=H0326|entry_id=H326|jelentes_szam=sz2|mezo=forditas_hu	1	׳הָאֲח	הָאֲח׳
+78656ef16e	G2	magyar	2	nem	kovetkezo	lap4	H4691	szotar=BDB|strong=H4691|entry_id=H4691|jelentes_szam=sz2|mezo=forditas_hu	1	וּמ ׳	וּמ׳ 
+77715f2183	G1	magyar	1	nem	kovetkezo	lap1	H8138	szotar=BDB|strong=H8138|entry_id=H8138|jelentes_szam=sz9|mezo=forditas_hu	2	׳שׁ	שׁ׳
+85d5045226	G2	angol	1	nem	kovetkezo	lap2	H7648	strong=H7648|sorszam=3	1	שׂ ׳	שׂ׳ 
+bd89c8ed5f	G0	magyar	2	nem	kovetkezo	lap3	H7097	szotar=BDB|strong=H7097|entry_id=H7097|jelentes_szam=teljes|mezo=forditas_hu	1	עַאקֿ ׳	עַא־ק׳ 
+031a21d7f9	G1	angol	2	nem	kovetkezo	lap4	H1995	strong=H1995|sorszam=4	1	׳ה	ה׳
+0d395e2524	G1	magyar	1	nem	kovetkezo	lap1	H2421	szotar=BDB|strong=H2421|entry_id=H2421|jelentes_szam=teljes|mezo=forditas_hu	2	׳ח	ח׳
+921f47131c	G3	magyar	2	nem	jel_helye	lap2	H6963	szotar=BDB|strong=H6963|entry_id=H6963|jelentes_szam=teljes|mezo=forditas_hu	1	׳בְּק	בְּק׳
+a8741829cb	G3	magyar	2	nem	kovetkezo	lap3	H8045	szotar=BDB|strong=H8045|entry_id=H8045|jelentes_szam=teljes|mezo=forditas_hu	1	׳הִשׁ	הִשׁ׳
+19780b36bf	G2	magyar	2	nem	kovetkezo	lap4	H4820	szotar=BDB|strong=H4820|entry_id=H4820|jelentes_szam=sz2|mezo=forditas_hu	2	מ ׳	מ׳ 
+1e1d11bc76	G2	magyar	1	nem	kovetkezo	lap1	H2719	szotar=BDB|strong=H2719|entry_id=H2719|jelentes_szam=teljes|mezo=forditas_hu	1	הח ׳	הח׳ 
+904a53e65e	G0	angol	1	nem	kovetkezo	lap2	H8478	strong=H8478|sorszam=25	1	אֶלתֿ ׳	אֶל־ת׳ 
+f6d141db42	G2	angol	2	nem	kovetkezo	lap3	H4693	strong=H4693|sorszam=2	1	מ ׳	מ׳ 
+5dc855108b	G1	magyar	1	nem	kovetkezo	lap4	H6629	szotar=BDB|strong=H6629|entry_id=H6629|jelentes_szam=teljes|mezo=forditas_hu	6	׳צ	צ׳
+d822c47d5b	G3	angol	2	nem	jel_helye	lap1	H4955	strong=H4955|sorszam=2	1	׳כְּמ	כְּמ׳
+dfbf5cb102	G0	magyar	2	nem	kovetkezo	lap2	H7725	szotar=BDB|strong=H7725|entry_id=H7725|jelentes_szam=sz24|mezo=forditas_hu	1	אַףיֿ ׳	אַף־י׳ 
+faa05683d5	G1	magyar	1	nem	jel_helye	lap3	H2534	szotar=BDB|strong=H2534|entry_id=H2534|jelentes_szam=teljes|mezo=forditas_hu	1	׳י	י׳
+2f49a60608	G2	magyar	2	nem	kovetkezo	lap4	H1391	szotar=BDB|strong=H1391|entry_id=H1391|jelentes_szam=sz2|mezo=forditas_hu	1	ג ׳	ג׳ 
+8086d27975	G1	angol	1	nem	kovetkezo	lap1	H7969	strong=H7969|sorszam=7	2	׳שׁ	שׁ׳
+dfff3a4a1f	G0	angol	1	nem	kovetkezo	lap2	H2719	strong=H2719|sorszam=8	1	לפיחֿ ׳	לפי־ח׳ 
+533994fb60	G1	magyar	2	nem	jel_helye	lap3	H2764	szotar=BDB|strong=H2764|entry_id=H2764|jelentes_szam=sz4|mezo=forditas_hu	1	׳י	י׳
+799552d228	G2	magyar	2	nem	kovetkezo	lap4	H1870	szotar=BDB|strong=H1870|entry_id=H1870|jelentes_szam=teljes|mezo=forditas_hu	2	לְד ׳	לְד׳ 
+26e367148b	G3	magyar	2	nem	jel_helye	lap1	H1568	szotar=BDB|strong=H1568|entry_id=H1568|jelentes_szam=sz7|mezo=forditas_hu	1	׳הַגּ	הַגּ׳
+f7f7983aa3	G1	magyar	2	nem	kovetkezo	lap2	H1149	szotar=BDB|strong=H1149|entry_id=H1149|jelentes_szam=sz3|mezo=forditas_hu	1	׳ב	ב׳
+79a83483db	KONTROLL	magyar	2	igen	megelozo	lap3	H6416	szotar=BDB|strong=H6416|entry_id=H6416|jelentes_szam=sz2|mezo=forditas_hu	1	פ׳	פ׳
+e4565463c2	G1	angol	2	nem	jel_helye	lap4	H7979	strong=H7979|sorszam=6	1	׳י	י׳
+186be2b1d3	G0	magyar	2	nem	kovetkezo	lap1	H5216	szotar=BDB|strong=H5216|entry_id=H5216|jelentes_szam=sz3|mezo=forditas_hu	1	הֱיוֺתנֿ ׳	הֱיוֺת־נ׳ 
+d59c9d6fd7	G3	angol	1	nem	jel_helye	lap2	H0805	strong=H0805|sorszam=3	1	׳הָא	הָא׳
+7808903644	G2	angol	2	nem	kovetkezo	lap3	H8064	strong=H8064|sorszam=5	1	שׁ ׳	שׁ׳ 
+8e90c0e5f1	G1	magyar	1	nem	jel_helye	lap4	H5437	szotar=BDB|strong=H5437|entry_id=H5437|jelentes_szam=teljes|mezo=forditas_hu	1	׳ס	ס׳
+451be486a0	G2	angol	2	nem	kovetkezo	lap1	H0241	strong=H0241|sorszam=5	5	א ׳	א׳ 
+c76ee979d9	G3	magyar	1	nem	jel_helye	lap2	H1006	szotar=BDB|strong=H1006|entry_id=H1006|jelentes_szam=sz2|mezo=forditas_hu	1	׳הַבּ	הַבּ׳
+0f5f1c485c	G3	angol	1	nem	jel_helye	lap3	H7310	strong=H7310|sorszam=2	1	׳לָר	לָר׳
+1bc6276922	G1	angol	1	nem	jel_helye	lap4	H7353	strong=H7353|sorszam=2	1	׳ר	ר׳
+107bd95cd5	G1	angol	2	nem	jel_helye	lap1	H4570	strong=H4570|sorszam=8	1	׳י	י׳
+3b304c96bc	G3	angol	1	nem	jel_helye	lap2	H4124	strong=H4124|sorszam=3	1	׳מו	מו׳
+94f76230a9	G1	angol	1	nem	kovetkezo	lap3	H3871	strong=H3871|sorszam=3	1	׳ל	ל׳
+89e8abcbb5	G2	angol	2	nem	kovetkezo	lap4	H5356	strong=H5356|sorszam=3	1	בנ ׳	בנ׳ 
+efad34ae46	G3	angol	2	nem	kovetkezo	lap1	H7130	strong=H7130|sorszam=9	3	׳מִקּ	מִקּ׳
+fd63b743c3	G1	magyar	2	nem	kovetkezo	lap2	H1697	szotar=BDB|strong=H1697|entry_id=H1697|jelentes_szam=teljes|mezo=forditas_hu	2	׳ד	ד׳
+a89153a39e	G3	magyar	1	nem	jel_helye	lap3	H5656	szotar=BDB|strong=H5656|entry_id=H5656|jelentes_szam=teljes|mezo=forditas_hu	1	׳הע	הע׳
+ac5101e45c	G0	angol	1	nem	kovetkezo	lap4	H3678	strong=H3678|sorszam=7	1	אֶתכֿ ׳	אֶת־כ׳ 
+b37ae20409	G1	magyar	2	nem	kovetkezo	lap1	H6680	szotar=BDB|strong=H6680|entry_id=H6680|jelentes_szam=teljes|mezo=forditas_hu	2	׳צ	צ׳
+079a6b8818	G0	magyar	1	nem	kovetkezo	lap2	H7272	szotar=BDB|strong=H7272|entry_id=H7272|jelentes_szam=teljes|mezo=forditas_hu	2	אֶתרֿ ׳	אֶת־ר׳ 
+851c28292f	G0	magyar	2	nem	kovetkezo	lap3	H3966	szotar=BDB|strong=H3966|entry_id=H3966|jelentes_szam=teljes|mezo=forditas_hu	1	עַדמֿ ׳	עַד־מ׳ 
+4b46e29faf	G1	magyar	2	nem	jel_helye	lap4	H5774	szotar=BDB|strong=H5774|entry_id=H5774|jelentes_szam=sz5|mezo=forditas_hu	1	׳י	י׳
+000331ecb4	G1	angol	1	nem	jel_helye	lap1	H3323	strong=H3323|sorszam=2	2	׳י	י׳
+7d140c890f	G1	angol	2	nem	kovetkezo	lap2	H3754	strong=H3754|sorszam=2	1	׳כָ	כָ׳
+329d9885a8	G2	angol	2	nem	kovetkezo	lap3	H7307	strong=H7307|sorszam=18	1	ר ׳	ר׳ 
+45fa773c0d	G3	angol	2	nem	kovetkezo	lap4	H8432	strong=H8432|sorszam=2	5	׳בְּת	בְּת׳
+e04a494ff2	G2	angol	1	nem	kovetkezo	lap1	H7965	strong=H7965|sorszam=5	1	לשׁ ׳	לשׁ׳ 
+589e58e296	G1	magyar	1	nem	jel_helye	lap2	H6352	szotar=BDB|strong=H6352|entry_id=H6352|jelentes_szam=sz2|mezo=forditas_hu	1	׳פ	פ׳
+fc92249ce0	G1	magyar	1	nem	kovetkezo	lap3	H7850	szotar=BDB|strong=H7850|entry_id=H7850|jelentes_szam=sz2|mezo=forditas_hu	1	׳שׁ	שׁ׳
+c979db7d9f	G1	magyar	1	nem	megelozo	lap4	H8002	szotar=BDB|strong=H8002|entry_id=H8002|jelentes_szam=teljes|mezo=forditas_hu	8	׳שׁ	שׁ׳
+4b3dc16fb9	G0	angol	1	nem	kovetkezo	lap1	H3027	strong=H3027|sorszam=8	1	יַדיֿ ׳	יַד־י׳ 
+ed410cff5c	G2	magyar	2	nem	kovetkezo	lap2	H3967	szotar=BDB|strong=H3967|entry_id=H3967|jelentes_szam=teljes|mezo=forditas_hu	4	מ ׳	מ׳ 
+d5e10235d0	G1	angol	1	nem	jel_helye	lap3	H5894	strong=H5894|sorszam=2	1	׳ע	ע׳
+42217d5eb7	G1	magyar	1	nem	kovetkezo	lap4	H2470	szotar=BDB|strong=H2470|entry_id=H2470|jelentes_szam=teljes|mezo=forditas_hu	3	׳ח	ח׳
+e04daa7065	G2	angol	2	nem	kovetkezo	lap1	H4948	strong=H4948|sorszam=2	1	מ ׳	מ׳ 
+19ac422bb9	G2	magyar	2	nem	kovetkezo	lap2	H1144	szotar=BDB|strong=H1144|entry_id=H1144|jelentes_szam=teljes|mezo=forditas_hu	1	ב ׳	ב׳ 
+4d18f930ae	KONTROLL	angol	2	igen	kovetkezo	lap3	H3678	strong=H3678|sorszam=8	4	כ׳	כ׳
+ca817519e3	G3	magyar	2	nem	jel_helye	lap4	H3383	szotar=BDB|strong=H3383|entry_id=H3383|jelentes_szam=teljes|mezo=forditas_hu	1	׳הַיַּר	הַיַּר׳
+ad15b2020f	G0	angol	1	nem	kovetkezo	lap1	H7272	strong=H7272|sorszam=11	2	אֶתרֿ ׳	אֶת־ר׳ 
+773e94aaaa	G3	magyar	1	nem	jel_helye	lap2	H4208	szotar=BDB|strong=H4208|entry_id=H4208|jelentes_szam=sz2|mezo=forditas_hu	1	׳לַמַּזּ	לַמַּזּ׳
+9cc9cc5a00	G2	magyar	1	nem	kovetkezo	lap3	H7887	szotar=BDB|strong=H7887|entry_id=H7887|jelentes_szam=sz3|mezo=forditas_hu	1	שׁ ׳	שׁ׳ 
+1689da7e92	KONTROLL	angol	2	igen	megelozo	lap4	H2600	strong=H2600|sorszam=6	1	ח׳	ח׳
+d7a51d2fad	G2	magyar	1	nem	kovetkezo	lap1	H1870	szotar=BDB|strong=H1870|entry_id=H1870|jelentes_szam=teljes|mezo=forditas_hu	5	ד ׳	ד׳ 
+e7d2aa52b1	G2	angol	2	nem	kovetkezo	lap2	H6635	strong=H6635|sorszam=8	1	מצ ׳	מצ׳ 
+a08383fd42	G3	magyar	2	nem	jel_helye	lap3	H4125	szotar=BDB|strong=H4125|entry_id=H4125|jelentes_szam=sz2|mezo=forditas_hu	1	׳הַמ	הַמ׳
+5b4dcc71a1	G3	magyar	2	nem	jel_helye	lap4	H4946	szotar=BDB|strong=H4946|entry_id=H4946|jelentes_szam=sz2|mezo=forditas_hu	1	׳בְּמ	בְּמ׳
+4d52871fe2	G2	angol	1	nem	kovetkezo	lap1	H6731	strong=H6731|sorszam=5	1	צ ׳	צ׳ 
+8f2344f329	G2	magyar	1	nem	kovetkezo	lap2	H1144	szotar=BDB|strong=H1144|entry_id=H1144|jelentes_szam=teljes|mezo=forditas_hu	2	ב ׳	ב׳ 
+9154651cac	G0	angol	2	nem	kovetkezo	lap3	H7725	strong=H7725|sorszam=55	1	אֶליֿ ׳	אֶל־י׳ 
+4ed235728a	KONTROLL	magyar	2	igen	megelozo	lap4	H1503	szotar=BDB|strong=H1503|entry_id=H1503|jelentes_szam=sz2|mezo=forditas_hu	2	ג׳	ג׳
+dff5138bd6	G3	angol	1	nem	kovetkezo	lap1	H6256	strong=H6256|sorszam=4	1	׳בָּע	בָּע׳
+d4593c9aa6	G0	angol	1	nem	kovetkezo	lap2	H7218	strong=H7218|sorszam=19	1	אֶתרֿ ׳	אֶת־ר׳ 
+16d56165a4	G0	magyar	1	nem	kovetkezo	lap3	H2574	szotar=BDB|strong=H2574|entry_id=H2574|jelentes_szam=sz2|mezo=forditas_hu	1	וְאֶתחֿ ׳	וְאֶת־ח׳ 
+e8d344574f	G1	angol	2	nem	jel_helye	lap4	H0122	strong=H0122|sorszam=2	1	׳א	א׳
+658f3be907	G3	magyar	1	nem	megelozo	lap1	H4605	szotar=BDB|strong=H4605|entry_id=H4605|jelentes_szam=teljes|mezo=forditas_hu	2	׳למ	למ׳
+5b587e9dfe	G3	magyar	2	nem	jel_helye	lap2	H5869	szotar=BDB|strong=H5869|entry_id=H5869|jelentes_szam=sz11|mezo=forditas_hu	1	׳בְּע	בְּע׳
+a3b95175ad	G2	magyar	1	nem	kovetkezo	lap3	H5612	szotar=BDB|strong=H5612|entry_id=H5612|jelentes_szam=teljes|mezo=forditas_hu	1	י ׳	י׳ 
+3beca956d3	G2	angol	1	nem	kovetkezo	lap4	H4820	strong=H4820|sorszam=2	2	מ ׳	מ׳ 
+27a8b86d18	G1	angol	1	nem	kovetkezo	lap1	H8193	strong=H8193|sorszam=4	2	׳שׂ	שׂ׳
+cb5f765a8e	G2	magyar	2	nem	kovetkezo	lap2	H8548	szotar=BDB|strong=H8548|entry_id=H8548|jelentes_szam=teljes|mezo=forditas_hu	2	ת ׳	ת׳ 
+c8ca867e1a	G0	angol	2	nem	kovetkezo	lap3	H8605	strong=H8605|sorszam=7	1	אֶלתֿ ׳	אֶל־ת׳ 
+66dd1bdc54	G3	angol	2	nem	kovetkezo	lap4	H3211	strong=H3211|sorszam=2	2	׳יל	יל׳
+5d9d3c102f	G2	angol	1	nem	kovetkezo	lap1	H7777	strong=H7777|sorszam=2	1	שׁ ׳	שׁ׳ 
+2e25f6ecf6	G0	angol	1	nem	kovetkezo	lap2	H6083	strong=H6083|sorszam=17	1	עַלעֿ ׳	עַל־ע׳ 
+2b11b2c339	G3	angol	1	nem	jel_helye	lap3	H8621	strong=H8621|sorszam=2	1	׳הַתּ	הַתּ׳
+f4b366415c	G2	angol	1	nem	kovetkezo	lap4	H0163	strong=H0163|sorszam=2	1	א ׳	א׳ 
+d41268717c	G2	angol	2	nem	kovetkezo	lap1	H7957	strong=H7957|sorszam=2	1	שׁ ׳	שׁ׳ 
+2579ee315b	G1	angol	1	nem	jel_helye	lap2	H6030	strong=H6030|sorszam=15	1	׳י	י׳
+13fa88680c	G2	magyar	1	nem	kovetkezo	lap3	H7200	szotar=BDB|strong=H7200|entry_id=H7200|jelentes_szam=teljes|mezo=forditas_hu	1	ר ׳	ר׳ 
+2d3479b0bc	G0	magyar	2	nem	kovetkezo	lap4	H2719	szotar=BDB|strong=H2719|entry_id=H2719|jelentes_szam=teljes|mezo=forditas_hu	2	לפיחֿ ׳	לפי־ח׳ 
+d9380ed955	G3	magyar	2	nem	kovetkezo	lap1	H7218	szotar=BDB|strong=H7218|entry_id=H7218|jelentes_szam=teljes|mezo=forditas_hu	1	׳לְר	לְר׳
+ef2a3d43ea	KONTROLL	magyar	1	igen	megelozo	lap2	H6203	szotar=BDB|strong=H6203|entry_id=H6203|jelentes_szam=sz4|mezo=forditas_hu	4	ע׳	ע׳
+7232ac389f	G0	magyar	2	nem	kovetkezo	lap3	H3588	szotar=BDB|strong=H3588|entry_id=H3588|jelentes_szam=sz22|mezo=forditas_hu	1	עליֿ ׳	על־י׳ 
+71d6eb12bc	G1	angol	2	nem	jel_helye	lap4	H6569	strong=H6569|sorszam=2	1	׳פ	פ׳
+97f4ef75a3	G3	magyar	2	nem	jel_helye	lap1	H5833	szotar=BDB|strong=H5833|entry_id=H5833|jelentes_szam=sz7|mezo=forditas_hu	1	׳בְּע	בְּע׳
+6c094bac62	G2	magyar	2	nem	kovetkezo	lap2	H3558	szotar=BDB|strong=H3558|entry_id=H3558|jelentes_szam=sz2|mezo=forditas_hu	1	וְכ ׳	וְכ׳ 
+3086742f45	G0	magyar	2	nem	kovetkezo	lap3	H3678	szotar=BDB|strong=H3678|entry_id=H3678|jelentes_szam=teljes|mezo=forditas_hu	2	עלכֿ ׳	על־כ׳ 
+8bfc2e300f	G1	angol	2	nem	jel_helye	lap4	H3027	strong=H3027|sorszam=8	6	׳י	י׳
+1c32610243	G0	magyar	1	nem	kovetkezo	lap1	H6817	szotar=BDB|strong=H6817|entry_id=H6817|jelentes_szam=sz12|mezo=forditas_hu	1	אֶליֿ ׳	אֶל־י׳ 
+af600b4d04	G1	angol	2	nem	jel_helye	lap2	H1234	strong=H1234|sorszam=4	1	׳י	י׳
+b2e7795f47	G1	angol	1	nem	kovetkezo	lap3	H1004	strong=H1004|sorszam=28	3	׳ב	ב׳
+12377dd0f6	G3	magyar	2	nem	jel_helye	lap4	H0259	szotar=BDB|strong=H0259|entry_id=H259|jelentes_szam=sz3|mezo=forditas_hu	1	׳הָא	הָא׳
+6e54e117e7	G1	angol	2	nem	jel_helye	lap1	H8300	strong=H8300|sorszam=2	1	׳שׂ	שׂ׳
+6f1824a836	G0	magyar	2	nem	kovetkezo	lap2	H3053	szotar=BDB|strong=H3053|entry_id=H3053|jelentes_szam=sz2|mezo=forditas_hu	1	עַליֿ ׳	עַל־י׳ 
+c69665e83a	G1	magyar	1	nem	jel_helye	lap3	H7126	szotar=BDB|strong=H7126|entry_id=H7126|jelentes_szam=teljes|mezo=forditas_hu	1	׳ק	ק׳
+dc82b1f933	G2	angol	1	nem	kovetkezo	lap4	H4634	strong=H4634|sorszam=3	1	מ ׳	מ׳ 
+97c4dc9559	G0	angol	2	nem	kovetkezo	lap1	H7725	strong=H7725|sorszam=24	1	אַףיֿ ׳	אַף־י׳ 
+a62bdec0d6	G3	angol	1	nem	jel_helye	lap2	H0326	strong=H0326|sorszam=2	1	׳הָאֲח	הָאֲח׳
+8e092b28a3	G1	angol	2	nem	jel_helye	lap3	H6440	strong=H6440|sorszam=9	1	׳י	י׳
+137c5035cd	G0	magyar	1	nem	kovetkezo	lap4	H6440	szotar=BDB|strong=H6440|entry_id=H6440|jelentes_szam=teljes|mezo=forditas_hu	1	עלפֿ ׳	על־פ׳ 
+00c957aa86	KONTROLL	angol	1	igen	megelozo	lap1	H5051	strong=H5051|sorszam=2	10	נ׳	נ׳
+d558a8ad19	KONTROLL	angol	1	igen	megelozo	lap2	H4148	strong=H4148|sorszam=4	8	מ׳	מ׳
+d793a44348	G2	magyar	2	nem	kovetkezo	lap3	H3117	szotar=BDB|strong=H3117|entry_id=H3117|jelentes_szam=teljes|mezo=forditas_hu	2	י ׳	י׳ 
+27efa6c66e	G0	angol	1	nem	kovetkezo	lap4	H6440	strong=H6440|sorszam=8	1	אֶתפֿ ׳	אֶת־פ׳ 
+945df5ebe6	G1	angol	2	nem	jel_helye	lap1	H6343	strong=H6343|sorszam=3	1	׳י	י׳
+b76e98c877	G3	angol	2	nem	jel_helye	lap2	H7350	strong=H7350|sorszam=7	3	׳מֵר	מֵר׳
+64f4c32c50	G2	magyar	2	nem	kovetkezo	lap3	H2617	szotar=BDB|strong=H2617|entry_id=H2617|jelentes_szam=teljes|mezo=forditas_hu	1	ח ׳	ח׳ 
+152f781855	G3	magyar	2	nem	jel_helye	lap4	H3441	szotar=BDB|strong=H3441|entry_id=H3441|jelentes_szam=sz3|mezo=forditas_hu	1	׳הַיִּ	הַיִּ׳
+e2ff0c207c	KONTROLL	angol	2	igen	megelozo	lap1	H4421	strong=H4421|sorszam=2	17	מ׳	מ׳
+f50b962049	G1	angol	2	nem	jel_helye	lap2	H6629	strong=H6629|sorszam=4	1	׳צ	צ׳
+afd619841c	G3	magyar	1	nem	kovetkezo	lap3	H8593	szotar=BDB|strong=H8593|entry_id=H8593|jelentes_szam=sz3|mezo=forditas_hu	1	׳כְּת	כְּת׳
+af612b4e03	KONTROLL	magyar	2	igen	megelozo	lap4	H5769	szotar=BDB|strong=H5769|entry_id=H5769|jelentes_szam=teljes|mezo=forditas_hu	9	ע׳	ע׳
+8a00ce2ed4	G1	magyar	1	nem	kovetkezo	lap1	H0120	szotar=BDB|strong=H0120|entry_id=H120|jelentes_szam=teljes|mezo=forditas_hu	1	׳אָ	אָ׳
+13e8e08d04	G0	magyar	1	nem	kovetkezo	lap2	H3588	szotar=BDB|strong=H3588|entry_id=H3588|jelentes_szam=teljes|mezo=forditas_hu	1	עליֿ ׳	על־י׳ 
+d5855a1dd4	KONTROLL	angol	1	igen	kovetkezo	lap3	H6963	strong=H6963|sorszam=6	3	ק׳	ק׳
+78d905b5fa	G2	magyar	1	nem	kovetkezo	lap4	H6122	szotar=BDB|strong=H6122|entry_id=H6122|jelentes_szam=sz2|mezo=forditas_hu	1	בְע ׳	בְע׳ 
+b17fdc0181	G0	magyar	2	nem	kovetkezo	lap1	H6310	szotar=BDB|strong=H6310|entry_id=H6310|jelentes_szam=teljes|mezo=forditas_hu	1	אֶליֿ ׳	אֶל־י׳ 
+b8cbf03499	G2	angol	1	nem	kovetkezo	lap2	H2222	strong=H2222|sorszam=5	1	ז ׳	ז׳ 
+ea36e1bbae	G0	magyar	1	nem	kovetkezo	lap3	H0854	szotar=BDB|strong=H0854|entry_id=H854|jelentes_szam=teljes|mezo=forditas_hu	1	אֶתיֿ ׳	אֶת־י׳ 
+230e728c67	G3	angol	2	nem	jel_helye	lap4	H7360	strong=H7360|sorszam=2	1	׳הָר	הָר׳
+8684328ffe	G1	magyar	1	nem	jel_helye	lap1	H5002	szotar=BDB|strong=H5002|entry_id=H5002|jelentes_szam=teljes|mezo=forditas_hu	1	׳י	י׳
+8f9b789f3a	G1	magyar	2	nem	jel_helye	lap2	H8573	szotar=BDB|strong=H8573|entry_id=H8573|jelentes_szam=sz3|mezo=forditas_hu	1	׳י	י׳
+ead6ed6610	G2	angol	1	nem	kovetkezo	lap3	H8081	strong=H8081|sorszam=7	1	הַשּׂ ׳	הַשּׂ׳ 
+383b0e22d7	G0	angol	1	nem	kovetkezo	lap4	H2719	strong=H2719|sorszam=8	3	לפיחֿ ׳	לפי־ח׳ 
+aaffc78cb7	G0	angol	2	nem	kovetkezo	lap1	H6419	strong=H6419|sorszam=7	1	אֶליֿ ׳	אֶל־י׳ 
+012a28983a	G3	angol	2	nem	jel_helye	lap2	H4137	strong=H4137|sorszam=2	1	׳מוֺל	מוֺל׳
+01af374f35	G2	angol	2	nem	kovetkezo	lap3	H3678	strong=H3678|sorszam=7	1	לַכּ ׳	לַכּ׳ 
+1667b70ddc	G3	angol	2	nem	jel_helye	lap4	H5769	strong=H5769|sorszam=16	1	׳לע	לע׳
+b54531552d	G2	angol	1	nem	kovetkezo	lap1	H6726	strong=H6726|sorszam=2	1	צ ׳	צ׳ 
+0b5eb6e97b	G3	angol	2	nem	jel_helye	lap2	H7676	strong=H7676|sorszam=4	1	׳הַשּׁ	הַשּׁ׳
+e925d26206	G3	magyar	1	nem	kovetkezo	lap3	H8094	szotar=BDB|strong=H8094|entry_id=H8094|jelentes_szam=sz2|mezo=forditas_hu	1	׳הַשּׁ	הַשּׁ׳
+a2430715a8	G0	magyar	2	nem	kovetkezo	lap4	H8478	szotar=BDB|strong=H8478|entry_id=H8478|jelentes_szam=teljes|mezo=forditas_hu	1	אֶלתֿ ׳	אֶל־ת׳ 
+eb1c2a074d	G0	angol	2	nem	kovetkezo	lap1	H1105	strong=H1105|sorszam=4	1	אתבֿ ׳	את־ב׳ 
+0486e32e85	G2	angol	2	nem	kovetkezo	lap2	H5414	strong=H5414|sorszam=34	1	נ ׳	נ׳ 
+41385366f8	G2	magyar	2	nem	kovetkezo	lap3	H8047	szotar=BDB|strong=H8047|entry_id=H8047|jelentes_szam=sz3|mezo=forditas_hu	1	שׁ ׳	שׁ׳ 
+e9a6826875	G3	angol	2	nem	jel_helye	lap4	H7272	strong=H7272|sorszam=9	1	׳לְר	לְר׳
+e8b9282be8	G1	magyar	1	nem	jel_helye	lap1	H1823	szotar=BDB|strong=H1823|entry_id=H1823|jelentes_szam=sz2|mezo=forditas_hu	2	׳ד	ד׳
+ee33cea125	G0	magyar	1	nem	kovetkezo	lap2	H3678	szotar=BDB|strong=H3678|entry_id=H3678|jelentes_szam=teljes|mezo=forditas_hu	1	אֶתכֿ ׳	אֶת־כ׳ 
+63473d0ff0	G3	angol	1	nem	jel_helye	lap3	H0288	strong=H0288|sorszam=3	1	׳אֲח	אֲח׳
+ffc3312877	G2	angol	1	nem	kovetkezo	lap4	H0529	strong=H0529|sorszam=3	1	א ׳	א׳ 
+1cbe71f92e	G3	angol	1	nem	jel_helye	lap1	H3077	strong=H3077|sorszam=3	2	׳יְהוֺ	יְהוֺ׳
+6f85979ac0	KONTROLL	magyar	2	igen	megelozo	lap2	H5769	szotar=BDB|strong=H5769|entry_id=H5769|jelentes_szam=teljes|mezo=forditas_hu	69	ע׳	ע׳
+34b0409e0a	G1	magyar	2	nem	kovetkezo	lap3	H0430	szotar=BDB|strong=H0430|entry_id=H430|jelentes_szam=teljes|mezo=forditas_hu	12	׳א	א׳
+c0dfdd2744	G1	magyar	2	nem	kovetkezo	lap4	H4984	szotar=BDB|strong=H4984|entry_id=H4984|jelentes_szam=sz16|mezo=forditas_hu	7	׳נ	נ׳
+c321e17edb	G1	angol	2	nem	jel_helye	lap1	H7621	strong=H7621|sorszam=6	1	׳י	י׳
+5154c207c9	G1	angol	2	nem	jel_helye	lap2	H3967	strong=H3967|sorszam=2	1	׳מ	מ׳
+6d5c6e0568	G0	magyar	2	nem	kovetkezo	lap3	H6440	szotar=BDB|strong=H6440|entry_id=H6440|jelentes_szam=teljes|mezo=forditas_hu	1	אֶתפֿ ׳	אֶת־פ׳ 
+caf745727e	KONTROLL	angol	1	igen	kovetkezo	lap4	H5057	strong=H5057|sorszam=3	10	נ׳	נ׳
+3081bd9449	G3	angol	1	nem	jel_helye	lap1	H7704	strong=H7704|sorszam=15	1	׳בַּשּׂ	בַּשּׂ׳
+69c1034330	G3	magyar	1	nem	kovetkezo	lap2	H7130	szotar=BDB|strong=H7130|entry_id=H7130|jelentes_szam=teljes|mezo=forditas_hu	18	׳בְּק	בְּק׳
+82a76cb163	G1	magyar	2	nem	kovetkezo	lap3	H1942	szotar=BDB|strong=H1942|entry_id=H1942|jelentes_szam=sz5|mezo=forditas_hu	1	׳ה	ה׳
+5fc250019d	G0	magyar	1	nem	kovetkezo	lap4	H2719	szotar=BDB|strong=H2719|entry_id=H2719|jelentes_szam=teljes|mezo=forditas_hu	1	לפיחֿ ׳	לפי־ח׳ 
+7a04550acc	G1	angol	1	nem	jel_helye	lap1	H6212	strong=H6212|sorszam=2	10	׳ע	ע׳
+034e5ce223	KONTROLL	magyar	1	igen	kovetkezo	lap2	H5307	szotar=BDB|strong=H5307|entry_id=H5307|jelentes_szam=sz10|mezo=forditas_hu	2	נ׳	נ׳
+0cb2f7eec2	G2	magyar	1	nem	kovetkezo	lap3	H5356	szotar=BDB|strong=H5356|entry_id=H5356|jelentes_szam=sz3|mezo=forditas_hu	1	בנ ׳	בנ׳ 
+89f4746ed9	G1	angol	2	nem	kovetkezo	lap4	H6963	strong=H6963|sorszam=8	2	׳ק	ק׳
+59e8ea262e	G0	angol	2	nem	kovetkezo	lap1	H5216	strong=H5216|sorszam=3	1	הֱיוֺתנֿ ׳	הֱיוֺת־נ׳ 
+26ee8d0c42	G2	angol	1	nem	kovetkezo	lap2	H6721	strong=H6721|sorszam=2	1	צ ׳	צ׳ 
+a7aa793d86	G3	angol	1	nem	megelozo	lap3	H5428	strong=H5428|sorszam=3	1	׳וְנ	וְנ׳
+d0620c2afb	G2	magyar	2	nem	kovetkezo	lap4	H0241	szotar=BDB|strong=H0241|entry_id=H241|jelentes_szam=teljes|mezo=forditas_hu	5	א ׳	א׳ 
+0cae5095af	G1	angol	2	nem	jel_helye	lap1	H3510	strong=H3510|sorszam=8	1	׳י	י׳
+2b3147b447	G3	magyar	2	nem	kovetkezo	lap2	H6937	szotar=BDB|strong=H6937|entry_id=H6937|jelentes_szam=sz3|mezo=forditas_hu	1	׳וְק	וְק׳
+62b48502cb	G2	angol	2	nem	kovetkezo	lap3	H1226	strong=H1226|sorszam=2	1	בּ ׳	בּ׳ 
+ba5c2c67dd	G2	magyar	1	nem	kovetkezo	lap4	H0241	szotar=BDB|strong=H0241|entry_id=H241|jelentes_szam=teljes|mezo=forditas_hu	1	א ׳	א׳ 
+72481a5690	G1	angol	2	nem	kovetkezo	lap1	H4144	strong=H4144|sorszam=2	4	׳מ	מ׳
+7c0cd34a5f	G1	magyar	1	nem	kovetkezo	lap2	H4634	szotar=BDB|strong=H4634|entry_id=H4634|jelentes_szam=sz3|mezo=forditas_hu	2	׳מ	מ׳
+12f7298d06	G2	magyar	1	nem	kovetkezo	lap3	H7122	szotar=BDB|strong=H7122|entry_id=H7122|jelentes_szam=teljes|mezo=forditas_hu	1	לִק ׳	לִק׳ 
+4b15722e90	G2	magyar	1	nem	kovetkezo	lap4	H4908	szotar=BDB|strong=H4908|entry_id=H4908|jelentes_szam=teljes|mezo=forditas_hu	1	י ׳	י׳ 
+bd88b054bc	G3	angol	1	nem	jel_helye	lap1	H3548	strong=H3548|sorszam=9	4	׳הַכּ	הַכּ׳
+1a2e00675e	G3	magyar	1	nem	jel_helye	lap2	H1280	szotar=BDB|strong=H1280|entry_id=H1280|jelentes_szam=sz4|mezo=forditas_hu	1	׳בָּר	בָּר׳
+06b4ea916d	G2	angol	2	nem	kovetkezo	lap3	H8478	strong=H8478|sorszam=12	1	ת ׳	ת׳ 
+11991680ff	G1	angol	1	nem	jel_helye	lap4	H3748	strong=H3748|sorszam=2	1	׳כ	כ׳
+1bbb067a68	KONTROLL	magyar	1	igen	megelozo	lap1	H2221	szotar=BDB|strong=H2221|entry_id=H2221|jelentes_szam=sz2|mezo=forditas_hu	1	ז׳	ז׳
+a58e50cc2a	G0	magyar	2	nem	kovetkezo	lap2	H6605	szotar=BDB|strong=H6605|entry_id=H6605|jelentes_szam=teljes|mezo=forditas_hu	1	לאֹפֿ ׳	לאֹ־פ׳ 
+b874a6245d	G3	magyar	2	nem	kovetkezo	lap3	H8492	szotar=BDB|strong=H8492|entry_id=H8492|jelentes_szam=sz2|mezo=forditas_hu	1	׳וְת	וְת׳
+1b02cdc4c4	G2	magyar	1	nem	kovetkezo	lap4	H0669	szotar=BDB|strong=H0669|entry_id=H669|jelentes_szam=teljes|mezo=forditas_hu	1	א ׳	א׳ 
+ae101e0d43	G0	angol	2	nem	kovetkezo	lap1	H6677	strong=H6677|sorszam=3	1	עַלצֿ ׳	עַל־צ׳ 
+bc628804cc	G3	angol	1	nem	jel_helye	lap2	H7130	strong=H7130|sorszam=6	1	׳מִקּ	מִקּ׳
+c66066680c	G0	magyar	1	nem	kovetkezo	lap3	H7272	szotar=BDB|strong=H7272|entry_id=H7272|jelentes_szam=teljes|mezo=forditas_hu	1	אֶתרֿ ׳	אֶת־ר׳ 
+2f6321ace7	G2	angol	1	nem	kovetkezo	lap4	H8605	strong=H8605|sorszam=7	1	ת ׳	ת׳ 
+5519c226eb	G0	angol	1	nem	kovetkezo	lap1	H6605	strong=H6605|sorszam=4	1	לאֹפֿ ׳	לאֹ־פ׳ 
+8f15110869	G3	magyar	1	nem	jel_helye	lap2	H5766	szotar=BDB|strong=H5766|entry_id=H5766|jelentes_szam=sz4|mezo=forditas_hu	1	׳בע	בע׳
+580494e1e9	G0	magyar	1	nem	kovetkezo	lap3	H5704	szotar=BDB|strong=H5704|entry_id=H5704|jelentes_szam=teljes|mezo=forditas_hu	1	אֶליֿ ׳	אֶל־י׳ 
+2cb559cba4	KONTROLL	magyar	1	igen	kovetkezo	lap4	H5159	szotar=BDB|strong=H5159|entry_id=H5159|jelentes_szam=teljes|mezo=forditas_hu	18	נ׳	נ׳
+b53ad82bf6	G2	angol	1	nem	kovetkezo	lap1	H0175	strong=H0175|sorszam=2	1	א ׳	א׳ 
+bcc7c12a3e	G2	magyar	1	nem	kovetkezo	lap2	H4038	szotar=BDB|strong=H4038|entry_id=H4038|jelentes_szam=sz3|mezo=forditas_hu	1	מ ׳	מ׳ 
+69633e51ae	G0	angol	1	nem	kovetkezo	lap3	H2719	strong=H2719|sorszam=8	2	לפיחֿ ׳	לפי־ח׳ 
+4b07a94d7a	G0	magyar	1	nem	kovetkezo	lap4	H6677	szotar=BDB|strong=H6677|entry_id=H6677|jelentes_szam=sz3|mezo=forditas_hu	1	עַלצֿ ׳	עַל־צ׳ 
+f1ad43e17e	G0	angol	1	nem	kovetkezo	lap1	H2574	strong=H2574|sorszam=2	1	וְאֶתחֿ ׳	וְאֶת־ח׳ 
+1678ba5559	G3	angol	2	nem	jel_helye	lap2	H3068	strong=H3068|sorszam=23	1	׳יְהוֺ	יְהוֺ׳
+9737b2c8b8	KONTROLL	magyar	1	igen	megelozo	lap3	H4159	szotar=BDB|strong=H4159|entry_id=H4159|jelentes_szam=sz4|mezo=forditas_hu	1	מ׳	מ׳
+53cfc23ff6	G2	angol	2	nem	kovetkezo	lap4	H6203	strong=H6203|sorszam=3	2	ע ׳	ע׳ 
+6359e23bee	G1	magyar	2	nem	jel_helye	lap1	H7105	szotar=BDB|strong=H7105|entry_id=H7105|jelentes_szam=sz2|mezo=forditas_hu	1	׳ק	ק׳
+ce61f71e6f	G1	angol	2	nem	jel_helye	lap2	H5144	strong=H5144|sorszam=3	1	׳י	י׳
+4e92838c8e	KONTROLL	magyar	2	igen	megelozo	lap3	H5315	szotar=BDB|strong=H5315|entry_id=H5315|jelentes_szam=sz25|mezo=forditas_hu	3	נ׳	נ׳
+23ae14051d	G3	angol	2	nem	jel_helye	lap4	H4217	strong=H4217|sorszam=6	1	׳מִמּ	מִמּ׳
+73f23e1978	G1	angol	2	nem	kovetkezo	lap1	H4284	strong=H4284|sorszam=4	1	׳מ	מ׳
+8f3ce1ac45	G3	angol	2	nem	kovetkezo	lap2	H0571	strong=H0571|sorszam=5	1	׳בא	בא׳

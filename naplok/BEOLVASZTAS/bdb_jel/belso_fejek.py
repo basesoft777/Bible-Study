@@ -3,9 +3,15 @@
 A mező a szöveg karakterhelyét hordozza (`<eltolás>|<jel>|<útvonal>`): ami a jel ELŐTT a hosszt változtatja, elrontja. Kimenet:
 `belso_fejek.tsv`; „eltolodik”: a jel_valtozasok.tsv érintett helyeinek hosszváltozása a fej előtt."""
 import collections
+import os
 import re
+import sys
 
+import kozos
 from kozos import REPO, ITT, cella_hash, fajl_hash, ir, szotarak
+
+if sys.argv[1:2] == ['--gyoker']:      # a mai alap: a próbamásolat
+    REPO = kozos.REPO = os.path.abspath(sys.argv[2])
 
 valt = collections.defaultdict(list)
 for r in szotarak(ITT, 'jel_valtozasok.tsv'):

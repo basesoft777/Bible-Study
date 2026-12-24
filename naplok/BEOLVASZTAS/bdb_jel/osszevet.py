@@ -14,7 +14,9 @@ from kozos import cella_hash, fajl_hash, ir, szotarak, tabla
 VJ = 'adat/bdb_vers_jelentes.tsv'
 MEZOK = ('karoli_vers', 'vers_feloldas', 'okkod')
 LOVAK = {('H0705', 'Neh 7:68'): 1, ('H5483', 'Neh 7:68'): 1, ('H6505', 'Neh 7:68'): 2, ('H7651', 'Neh 7:68'): 1}
-KIVETEL = {**LOVAK, ('H1980', 'Préd 5:1'): 1}      # a hely száma már a Károlié (az utolsó: a BDB az angol számot írja)
+# az első öt: a hely száma már a Károlié (H1980: a BDB az angol számot írja); a többi: név szerint nyitott szám (OLVASAS_70)
+KIVETEL = {**LOVAK, ('H1980', 'Préd 5:1'): 1,
+           ('H0269', 'Én 5:12'): 1, ('H3823', 'Én 5:6'): 1, ('H4671', 'Hós 13:8'): 1, ('H8382', 'Én 5:2'): 1}
 VALTOZATLAN = ['adat/bdb_szakaszok.tsv', 'adat/bdb_szakasz_hu.tsv', 'adat/forditasok.tsv',
                'konkordancia/Karoli_versmegfeleltetes.tsv']
 NINCS = '*(a Károli-fordításban nincs ilyen vers; a hivatkozás a szótárból származik)*'

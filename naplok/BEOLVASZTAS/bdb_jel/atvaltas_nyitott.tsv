@@ -1,4 +1,4 @@
-# proveniencia: scope=a teljes BDB, 8090 szócikk | forras=osszevet.py + adat/bdb_vers_jelentes.tsv@0c97644a8648, adat/bdb_szakaszok.tsv@dbda6a53cfde, adat/bdb_szakasz_hu.tsv@565cfee5b9f2, adat/forditasok.tsv@d33ee735832b, konkordancia/Karoli_versmegfeleltetes.tsv@f6f93dbc8232 (a két maszoréta verset fedő Károli-versek második fele: naplok/BEOLVASZTAS/versszam/osszevont_versek.tsv) | ts=2026-12-23
+# proveniencia: scope=a teljes BDB, 8090 szócikk | forras=osszevet.py + adat/bdb_vers_jelentes.tsv@35b8432db014, adat/bdb_szakaszok.tsv@fbc0fc4fdab9, adat/bdb_szakasz_hu.tsv@0e6404d356e2, adat/forditasok.tsv@de2c90d4cc49, konkordancia/Karoli_versmegfeleltetes.tsv@f6f93dbc8232 (a két maszoréta verset fedő Károli-versek második fele: naplok/BEOLVASZTAS/versszam/osszevont_versek.tsv) | ts=2026-12-24
 strong	sorszam	nyers	mt_vers	karoli_vers	vers_feloldas
 H0157	109	12:1	Péld 12:1	Péld 11:31	atkulcsolt_f85
 H0269	9	Hosea 2:3	Hós 2:3	Hós 1:11	atkulcsolt_f85

@@ -2,10 +2,16 @@
 
 Az ítélet kézi (claude-opus-5-6, 2026-12-23), a tanú idézve; a szkript csak azt ellenőrzi, hogy a régi alak ma hányszor áll a cellában, és a
 `cella_hash`-t adja hozzá. allapot: `javaslat` (két tanú, vagy a kód fölösleges), `nyitva` (egy tanú, ütköző szabály vagy tartalmi kérdés)."""
+import os
 import re
+import sys
 import unicodedata
 
+import kozos
 from kozos import REPO, cella_hash, fajl_hash, ir, szotarak
+
+if sys.argv[1:2] == ['--gyoker']:      # a mai alap: a próbamásolat
+    REPO = kozos.REPO = os.path.abspath(sys.argv[2])
 
 EN, FO = 'adat/bdb_szakaszok.tsv', 'adat/forditasok.tsv'
 TETEL = [  # csoport, strong, szakasz, angol (régi, új), magyar (régi, új), állapot, tanú és indok

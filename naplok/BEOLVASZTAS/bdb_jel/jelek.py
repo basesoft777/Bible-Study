@@ -13,7 +13,7 @@ import re
 import sys
 import unicodedata
 
-from kozos import REPO, cella_hash, fajl_hash, ir, tabla
+from kozos import ITT, REPO, cella_hash, fajl_hash, ir, szotarak, tabla
 
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--gyoker', default=REPO)
@@ -141,8 +141,28 @@ def egyeb(s):
     return ki
 
 
+def ket_jel(s, k, v):
+    """X11: a futam előtt árva ׳ áll (szóközzel, nyitó zárójellel vagy anélkül), és a hátsó (elcsúszott) jel után rövid héber szó következik:
+    két rövidített szó, két elcsúszott jel. Az elülső a kötött szóé, a hátsó a következőé (vak minta, 2026-12-24)."""
+    g = s.find(G, k, v)
+    i = k
+    while i > 0 and re.match(r'[%s%s%s%s \(\[]' % (B, J, Z.RAFE, Z.MAQQEF), s[i - 1]):
+        i -= 1
+    if g < 0 or i == 0 or s[i - 1] != G or i - 1 == g or (i > 1 and re.match('[%s%s%s]' % (B, J, Z.RAFE), s[i - 2])):
+        return False
+    m = _SZO.match(s, g + 1)
+    return bool(m) and len(betui(m.group(0))) <= 3
+
+
+def vak_igazolt():
+    """A vakon egyenként megítélt és igazolt helyek (`vak/eredmeny_jel2.tsv`)."""
+    ut = os.path.join('vak', 'eredmeny_jel2.tsv')
+    return {(r['kulcs'], r['elofordulas'], r['regi']) for r in szotarak(ITT, ut) if r['egyezik'] == 'igen'}
+
+
 def fo():
     valt, nyit, db = [], [], collections.Counter()
+    igazolt = vak_igazolt()
     for rel, mezo in ((EN, 'szoveg'), (FO, 'forditas_hu')):
         fej, sorok = tabla(a.gyoker, rel)
         i = {n: k for k, n in enumerate(fej)}
@@ -166,15 +186,23 @@ def fo():
                 regi = s[k:v]
                 if not nyitott and uj == regi:
                     continue
+                elof = s[:k].count(regi) + 1 if regi else 1
+                if not nyitott and nev.startswith('G'):
+                    if ket_jel(s, k, v):
+                        nev, nyitott = 'X11: két rövidített szó, két elcsúszott jel (%s)' % nev[:2], True
+                    elif nev.startswith('G0') and (kulcs, str(elof), regi) not in igazolt:
+                        nev, nyitott = 'X12: G0, vakon nem igazolt', True
                 db[(nev, rel)] += 1
                 db[(nev, rel, 'cella', kulcs)] = 1
-                elof = s[:k].count(regi) + 1 if regi else 1
                 sor = [nev, rel, kulcs, mezo, elof, regi, uj or '—', s[max(0, k - 40):v + 30], tan or '—', h]
                 (nyit if nyitott else valt).append(sor)
     fej = ['csoport', 'tabla', 'kulcs', 'mezo', 'elofordulas', 'regi', 'uj', 'kornyezet', 'tanu', 'cella_hash']
     forras = 'jelek.py + ' + ', '.join('%s@%s' % (r, fajl_hash(a.gyoker, r)[:12]) for r in (EN, FO))
     ir('jel_valtozasok.tsv', 'a teljes BDB, angol és magyar réteg', fej, valt, forras)
     ir('jel_nyitott.tsv', 'a teljes BDB, angol és magyar réteg', fej, nyit, forras)
+    ir('jel_felretett.tsv', 'a teljes BDB, angol és magyar réteg; a beadható listából félretett jelek', fej + ['miert'],
+       [r + ['alaki osztályra vár' if r[0].startswith('G') else 'a kapu ma nem fogadja: nincs hozzá alaki szabály (%s)' % r[0][:2]]
+        for r in valt], forras)
     print('| Csoport | angol hely (cella) | magyar hely (cella) |\n|---|---|---|')
     for nev in sorted({k[0] for k in db}):
         c = [sum(1 for k in db if len(k) == 4 and k[0] == nev and k[1] == rel) for rel in (EN, FO)]
