@@ -15,6 +15,8 @@ lep() { echo "=== $* ($(date +%T))"; }
 
 lep 1. munkamasolat
 cp -a "$BE" "$M/fa"; FA="$M/fa"; ment "$FA" "a bemenet allapota"
+# a bemenetben a kivetelek meg nem lehetnek beirva (a csere-listak kulonben uresen irodnanak felul)
+[ ! -f "$FA/naplok/BEOLVASZTAS/ki23_7/naplo.tsv" ] || { echo "HIBA: a bemenetben mar be vannak irva a KI23.7 kivetelei"; exit 2; }
 lep 2. elavult B78-sorok, kodfolt, H6307 visszavonas
 python "$W/elavult_b78.py" --gyoker "$FA" --ir; ment "$FA" "elavult B78-sorok"
 # a H6307 visszavonasa a KI23.18 kodag hash-koveteset keri

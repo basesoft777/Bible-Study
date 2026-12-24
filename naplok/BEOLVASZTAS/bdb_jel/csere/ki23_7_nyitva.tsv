@@ -2,4 +2,4 @@ strong	szakasz	mi	ok
 H3334	8	לִצָרָה pontozása	a döntés szerint nyitva
 H8415	10, 11	átcsúszott utaló	a szerkesztő: „Maradjon elrejtve”
 H6340	7	átcsúszott utaló	a szerkesztő: „Maradjon elrejtve”
-H3051	16	Ezra 7:4, 6 → Dan 7:4, 6 (és az együtt írandó helyek)	fej_lep-re vár (a KI23.5 kimaradt.tsv-ben is)
+H3051	16	Ezra 7:4, 6 → Dan 7:4, 6 (és az együtt írandó helyek)	a 639ac83c5-ös KI23.5-listán fej_lep-re várt; a 8d0ada9f7-es lista már tartalmazza (itt nem próbált)

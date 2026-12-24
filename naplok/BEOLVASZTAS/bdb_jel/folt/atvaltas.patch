@@ -463,7 +463,7 @@ index fec72b666..f8fad57cd 100644
 -    REGI_OSZLOPOK_SHA256 = '2f0ff6ffd7b8813ae63c91e7d376f8ccb4e1d891754a95ee11b7556930fba4a6'
 +    # F241-KI23.7: az átváltás új értéke. A régi érték a folt előtti alapon is elavult volt (a teszt ott is bukott); a
 +    # `test_karoli_f85_es_tahot` hibája ettől független és megmarad.
-+    REGI_OSZLOPOK_SHA256 = '225f7381e54a92e6f35dcc43f9af4cf52d92ec51becfb79adf6993e636b43e94'
++    REGI_OSZLOPOK_SHA256 = '88fd0d07f40a86fd1886e58481c12060990c9b47f1d4d114498c1df831c77c85'
  
      @classmethod
      def setUpClass(cls):

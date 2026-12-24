@@ -1,26 +1,36 @@
 # F241 KI23.5 + KI23.7 (C szál) — átadó a következő gazdának (2026-12-24, claude-opus-5-6)
 
-**Állapot:** a KI23.5 listája a próbamásolaton kész (9772 csere, 0 elutasított; l. „Az 1. futó rész eredménye”); a KI23.7 kódolója még fut. Adattábla nem változott, PR nincs, független Opus-kör nem volt. **Csere oka:** a gazda kontextusa 600 ezer token (a plafon 300 ezer), ezért új munkát nem kezdett.
+**Állapot:** a KI23.5 listája kész (9772 csere, a próbán 0 elutasított), a KI23.7 előkészítve; független Opus-kör egyikre sem volt. Adattábla nem változott, PR nincs. **Csere oka:** a gazda kontextusa 600 ezer token (a plafon 300 ezer), ezért új munkát nem kezdett.
 
 - Ág: `claude/f241-ki23-5-szal`, munkafa `~/wt-f241-ki23-5-szal` (VPS), alap: gyűjtőág af58be493. A gyűjtőágat csak a kapitány kérésére hozd be.
-- Brief: `~/.pardes/briefek/SZAL_C_brief.md`; döntések: `KI23_5_dontesek.md`, `KI23_7_dontesek.md` (ugyanott) és `dontesek/uj/f241-ki23-5-szal.md`. Kapitány: local_276ec4b4-5641-4c95-ae98-12babdfc07db.
+- Brief: `~/.pardes/briefek/SZAL_C_brief.md`; döntések: `KI23_5_dontesek.md`, `KI23_7_dontesek.md` (ugyanott) és `dontesek/uj/f241-ki23-5-szal.md`. Kapitány: local_fb3b42c6-b35f-432f-a1dc-9d645a0f7915 (a brief fejléce az irányadó).
 - Környezet: `PARDES_TANU_BDB=/home/biblialex/tanu_archivum/pardes_tanu/bdb/api`, `KI235_SCRATCH=~/.pardes/ki23_5`, `KI235_TS=<nap>`.
 - Specifikációk és egyszeri szkriptek: `spec/`. A kódolás Sonnet-alágensé, az olvasás friss Opus-olvasóé.
 
-## Mi fut az átadáskor (a jelentésük e fájl végére kerül)
-1. **Tiltólista és kapufolt** (`spec/spec_tilto.md`, próba: `~/.pardes/ki23_5/proba9`): a 38 tiltósor és a H3051/16 a fő listába, a magyar mért tanú csak elfogadott angol párral, a foltok a `claude/f241-ki23-18-bdb-kod` (#1513) tetejére.
-2. **KI23.7 új kör** (próba: `proba8`): Sirák–Siralmak a felismerőben, az átcsúszott utaló elrejtése az olvasóban (D97), a gerinc-teszt elavult esete, H0423 szórendje, H6307 sz3 hamis jelének visszavonása, a jellista a kivételek UTÁN, a rövidítőjelek beadható listája, új vak lap (`~/.pardes/ki23_5/vak7/lap6.md`).
-3. **A négy szám** a KI23.5 előző listáján: `~/.pardes/ki23_5/negy_szam1.log` (kb. 1 óra; csak tájékoztató, a végső listán újra kell).
+## Hátra, sorrendben (2026-12-24 este; alágens vagy mérés már nem fut, mindkét mappa az utódé)
+1. **A KI23.5 független Opus-köre** friss sessionből (`spec/opus_kor.md`; `csere/ki23_5.tsv`, 9772 csere, 8d0ada9f7). Nem vár semmire. A javítást teszt igazolja.
+2. **A kapitány jelzése a javított #1513-fejről** (21f957b96 még nem végleges). Utána: a KI23.5 foltjai újraillesztve és tesztelve; a rövidítőjelek beadható listája (`ok` = csoportkód, `indok` = döntés, `k/n`), az `alaki_mintak.tsv` és az `alaki_iteletek.tsv` foltja. Nézd meg, hogy a fej elfogadja-e a JAHVE csoportot és az 50 alatti, teljesen olvasott G0-t (19 angol, 21 magyar).
+3. **„[…]” jel** (DT-F241kibdca): a minta kész, mindhárom nyelv átment (arab 49/50, szír 50/50, etióp 6/6, kontroll 16/16; `bdb_jel/vak/kulcs_kieses.tsv`, `valasz_k1.tsv`, `valasz_k2.tsv`). Írandó: a beadható lista (csak jel) és a kapu foltja zárt listával, bukó próbával. Nyitva: H6808 sz2 magyar. Ahol egy „[…]” két kiesett szó mellett áll, a pontokat és a jeleket össze kell számolni, dupla jel ne legyen.
+4. **A `nyitott.tsv` három új oszlopa** (tabla, nyelv, cella_hash; hiányzónál `-`).
+5. **A KI23.7 a KI23.5 végső állapotán**, egy paranccsal (36 perc, kb. 7 GB):
+   `bash naplok/BEOLVASZTAS/bdb_jel/ujrafuttat.sh <próbamásolat> <üres munkamappa a repón kívül>`
+   Bemenet: klón, amelyben a KI23.5 be van írva és a kódág benne van, a KI23.7 kivételei még nincsenek (a proba8-ban ez a `96ff448cd` commit). A 9772 soros listán még nem futott; a megállási feltétele nem próbált.
+   - A `teszt_gerinc.patch` példája (H3051, Ezsd 7:6) a 9772-es listával valószínűleg elromlik: másik bizonytalan sor kell.
+   - A `REGI_OSZLOPOK_SHA256` az adattól függ, újra kell számolni (a foltban a proba8 értéke áll).
+   - A H0423 szórendjéhez a `bdb_jel/csere/h0423_mert_szorend_sorok.tsv` sorai a `bdb_igehely/mert_szorend.tsv`-be kellenek; a `csere_ir.py` ezt a táblát újraírja.
+6. A végső állapoton: `osszevet_ki235.py` (0 romlott), `lap_nyitott.py`, a négy szám és a minőségőr. Az előzetes mérés nem tiszta (lent).
+7. `JELENTES.md` mindkét mappában újraírandó (a mostani az 1. előkészítésé). A `bdb_pr/nyitott_*.tsv` érintett sorai a beíráskor törlendők, különben a `teszt_bdb_egyreteg` „elavult tétel” hibát ad.
+8. A KI23.7 és a „[…]” lista Opus-köre, majd KÉSZ a kapitánynak, a végleges listák fájljával és commitjával. A valódi beírás nem ennek a szálnak a dolga.
 
-## Hátra, sorrendben
-1. A két kódoló eredményének ellenőrzése, commit. `proba7`, `proba8`, `proba9`, `proba`, `proba_tilto`: eldobható klónok, a végén törlendők (a mieink).
-2. A `lap6.md` (és ha van, `lap7.md`) friss, vak Opus-olvasóval; utána az `alaki_mintak.tsv` foltja (G0–G3 és a Jahve-csoport, nyelvenként ≥50 sor, ≥98%).
-3. **„[…]” jel** (a szerkesztő: „Igen, minta után”): a minta KÉSZ, mindhárom nyelv átment: arab 49/50, szír 50/50, etióp 6/6 (mind olvasva), kontroll 16/16 (`bdb_jel/vak/kulcs_kieses.tsv`, `valasz_k1.tsv`, `valasz_k2.tsv`). Nyitva: H6808 sz2 magyar, a „vö. is )” hely (K1002). Írandó: a beadható csere-lista (csak jel, a szó nem), és a kapu foltja az egytanús jelre, zárt listával és bukó próbával, a KI23.18 kódja fölé. Az olvasók jelzése: ahol egyetlen „[…]” áll két kiesett szó mellett (H1992, H7114-féle helyek, gyökbetűk zárójelben), a pontot és a jelet össze kell számolni; ne legyen dupla jel.
-4. A KI23.7 egy paranccsal (`ujrafuttat`) a KI23.5 VÉGSŐ próbamásolatán. Sorrend: KI23.5 → kivételek és H0423 → átváltás → jelek → „[…]”. 0 elavult, 0 elutasított, utómérés archívummal és nélküle.
-5. `osszevet_ki235.py` a végső állapoton (mérce: 0 romlott), `lap_nyitott.py` újra, a négy szám a végső állapoton.
-6. `JELENTES.md` (mindkét mappában) újraírása: a mostani az 1. előkészítésé, a számai elavultak. A `bdb_pr/nyitott_*.tsv` érintett sorai a beíráskor törlendők, különben a `teszt_bdb_egyreteg` „elavult tétel” hibát ad.
-7. Független Opus-kör (`fuggetlen-ellenor`, model: opus) az egész listára, egyszer; a javítást teszt igazolja. Külön kérdései: a `_HU` pár kapuja; a zárt lista lenyomata; a magyar könyvöröklés; a 22 sor, ahol a vak lap fa-sorrendű verset mutatott; a kézi KEZI-sorok.
-8. KÉSZ a kapitánynak. A valódi beírás nem ennek a szálnak a dolga.
+## A KI23.7 állapota (`proba8`; a kódoló jelentése, független ellenőrzés nem volt)
+- Átváltás 232 sor, biztos hiba 29 → 5 (lovas helyek); 4 kivétel + 2 H0423-sor, 0 elutasított; utómérés mindkét módban RENDBEN; visszajátszás egyezik (4 napló), a 17 586 soros jellistában 0 elavult.
+- H6307 sz3 angol hamis jele visszavonva (`csere/h6307_visszavonas.md`). **A magyar cellában az „arab […]” ma is áll:** döntendő, hogy az is a hamis jel párja-e.
+- Rövidítőjelek, vak minta (`bdb_jel/MERES.md`): G0 19/19 és 21/21, G1 49/50 és 50/50, G2 53/53 és 51/51, G3 50/50 és 50/50, JAHVE 108/108 és 112/112; pótlás nem kell. H5265 sz10 nyitva. Az X11 „szomszéd javítása után már nem X11” száma 85 angol és 103 magyar, nem 106 és 127: az eltérés oka nincs megnézve. I1 (78/73) és J1 (2/2): nincs alaki szabály, félretéve.
+- Foltok (`bdb_jel/folt/`): `atvaltas` (a „Sir” mindig Sirák, sosem Siralmak), `olvaso_elrejt` (D97: az olvasó is elrejti a H8415 és a H6340 utalóját; 250 más szócikk bájtra azonos; az utolsó módosítás után a teljes olvasó-tesztcsomag nem futott), `teszt_gerinc`, `cimke`. **Elavult, ne alkalmazd:** `beolvaszt_belso_fejek`, `mero`.
+- Régi, a foltoktól független bukások: `teszt_bdb_vers_jelentes` `test_karoli_f85_es_tahot`; az olvasó tesztjeiből `angol_javitott` 1, `olvaso_szerver` 2, `tervor` 1, `tetelmerce` 1. Hogy ezek a gyűjtőágon is buknak-e, vagy a KI23.5 okozza, nincs megnézve.
+
+## Klónok (`~/.pardes/ki23_5/`, a végén törlendők)
+`proba9` és `proba8` kell az utódnak; `proba`, `proba7`, `proba_tilto` már törölhető.
 
 ## Eredmények, amelyekre építeni lehet
 - **Vak olvasás:** 320 szórend (309 igazolt, 11 nyitva; kontroll 30/30); 101 régi alak (89 sor + 12 kontroll: 83 igazolt, 6 nyitva; kontroll 12/12); rövidítőjel 414 tétel (G1–G3 299/300, G0 62/74, kontroll 40/40), a szűkítés után 40/40.
