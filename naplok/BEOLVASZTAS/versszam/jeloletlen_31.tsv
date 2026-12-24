@@ -1,0 +1,34 @@
+# A BDB-cikkekben jelölés nélkül álló héber versszámok, amelyek Károli-számként nem értelmesek (31 hely); a szerkesztő dönt a javításukról
+# proveniencia: scope=a cikk BDB-szövege, 8090 szócikk | forras=eszkozok/azonossag/minta.py --szamozas (763967fbc) + konkordancia/BDB_teljes_unabridged.tsv (az itelet oszlop: manual) | n=31 | ts=2026-12-22
+strong	all_a_cikkben	karoli_par	nyers_magyarban	itelet	indok
+H0430	Préd 4:17	5:1	igen	javitando	héber szám jelölés nélkül
+H0705	Neh 7:68	7:69	igen	nem_javitando	a BDB a lovak és öszvérek versét idézi (Ezsd 2:66 párja, a Maszóra elhagyja): ez a Károli 7:68, a szám helyes
+H0834	Préd 4:17	5:1	igen	javitando	héber szám jelölés nélkül
+H1300	Ez 21:33	21:28	nem	javitando	héber szám jelölés nélkül
+H1581	Neh 7:68	7:69	igen	javitando	a BDB a tevék és szamarak versét idézi (Ezsd 2:67 párja): Károli 7:69
+H1581	Neh 7:68	7:69	igen	javitando	a BDB a tevék és szamarak versét idézi (Ezsd 2:67 párja): Károli 7:69
+H1980	Préd 4:17	5:1	igen	javitando	héber szám jelölés nélkül
+H2077	Préd 4:17	5:1	igen	javitando	héber szám jelölés nélkül
+H2077	Préd 4:17	5:1	igen	javitando	héber szám jelölés nélkül
+H2086	Mal 3:19	4:1	nem	javitando	héber szám jelölés nélkül
+H2543	Neh 7:68	7:69	igen	javitando	a BDB a tevék és szamarak versét idézi (Ezsd 2:67 párja): Károli 7:69
+H3045	Préd 4:17	5:1	igen	javitando	héber szám jelölés nélkül
+H3254	4Móz 25:19	26:1	igen	javitando	héber szám jelölés nélkül
+H3318	4Móz 17:23	17:8	nem	javitando	héber szám jelölés nélkül
+H3772	Náh 2:14	2:13	nem	javitando	héber szám jelölés nélkül
+H3808	Hós 2:25	2:22	igen	javitando	héber szám jelölés nélkül
+H4046	4Móz 25:19	26:1	igen	javitando	héber szám jelölés nélkül
+H4480	Préd 4:17	5:1	igen	javitando	héber szám jelölés nélkül
+H4480	Préd 4:17	5:1	igen	javitando	héber szám jelölés nélkül
+H5483	Neh 7:68	7:69	igen	nem_javitando	a BDB a lovak és öszvérek versét idézi (Ezsd 2:66 párja, a Maszóra elhagyja): ez a Károli 7:68, a szám helyes
+H6505	Neh 7:68	7:69	igen	nem_javitando	a BDB a lovak és öszvérek versét idézi (Ezsd 2:66 párja, a Maszóra elhagyja): ez a Károli 7:68, a szám helyes
+H6505	Neh 7:68	7:69	igen	nem_javitando	a BDB a lovak és öszvérek versét idézi (Ezsd 2:66 párja, a Maszóra elhagyja): ez a Károli 7:68, a szám helyes
+H6543	Dán 6:29	6:28	igen	javitando	héber szám jelölés nélkül
+H7126	Préd 4:17	5:1	igen	javitando	héber szám jelölés nélkül
+H7126	Préd 4:17	5:1	igen	javitando	héber szám jelölés nélkül
+H7131	4Móz 17:14	16:49	nem	javitando	héber szám jelölés nélkül
+H7651	Neh 7:68	7:69	igen	nem_javitando	a BDB a lovak és öszvérek versét idézi (Ezsd 2:66 párja, a Maszóra elhagyja): ez a Károli 7:68, a szám helyes
+H7914	Jób 40:31	41:7	igen	javitando	héber szám jelölés nélkül
+H8100	2Kir 12:22	12:21	nem	javitando	héber szám jelölés nélkül
+H8104	Préd 4:17	5:1	igen	javitando	héber szám jelölés nélkül
+H9009	Préd 11:10	12:2	igen	javitando	héber szám jelölés nélkül

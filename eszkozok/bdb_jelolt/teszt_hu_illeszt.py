@@ -335,7 +335,7 @@ class Kapu(unittest.TestCase):
         import tempfile
         self.d = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.d)
-        for f in ('bdb_szakaszok.tsv', 'forditasok.tsv', 'bdb_forras_javitas.tsv', 'bdb_szakasz_hu.tsv'):
+        for f in ('bdb_szakaszok.tsv', 'forditasok.tsv', 'bdb_szakasz_hu.tsv'):
             shutil.copy(os.path.join(os.path.dirname(hi.TABLA), f), self.d)
 
     def _cserel(self, fajl, fv):

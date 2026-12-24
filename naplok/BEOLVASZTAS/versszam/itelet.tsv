@@ -1,0 +1,21 @@
+# KÉZI BEMENET (F241 KI23.13): a mérés (versszam_meres.py) eseteire hozott ítéletek; a Neh 7:68 üres itelet_mt-je NEM jelent azonos számot.
+# proveniencia: manual | forras=koordinátor ítélete + Karoli_1908.tsv (idézet) + KJV_teljes_szoveg.tsv (a 9 hiányzó vers összevetése) | ts=2026-12-22
+igehely_karoli	itelet_mt	dontes	indok	forras_szoveg	proveniencia
+1Krón 6:1	5:27	iras	azonos szövegű vers: 6:1 = 6:16; a TAHOT és a Macula H1647/H1648 jelölése fordított; a sorrend dönt: 6:3–15 = MT 5:29–41, 6:17– = MT 6:2–	Lévi fiai: Gerson, Kéhát és Mérári.	manual
+1Krón 6:2	5:28	iras	MT 5:28 és 6:3 azonos szavú; a sorrend dönt	Kéhát fiai pedig: Amrám, Ishár, Hebron és Uzziel.	manual
+1Krón 6:16	6:1	iras	azonos szövegű vers: 6:1 = 6:16; a TAHOT és a Macula H1647/H1648 jelölése fordított; a sorrend dönt: 6:3–15 = MT 5:29–41, 6:17– = MT 6:2–	Lévi fiai: Gerson, Kéhát és Mérári.	manual
+Ézs 64:1	64:1	marad	a Károli 64:1 = MT 63:19b + 64:1 (7 + 12 héber szó); a 64:1 marad, mert a 63:19 a Károli 63:19-é; ez kimondott kivétel az „első MT-vers” szabály alól; a DT206 (2) csak a KJV-párról szól	Oh, vajha megszakasztanád az egeket és leszállnál, előtted a hegyek elolvadnának; mint a …	manual
+1Krón 8:29	8:29	marad	az A tanú a 9:35 párhuzamos versre dőlt; szomszédok 8:28, 8:30	Gibeonban pedig laktak Gibeonnak atyja; az ő feleségének neve Maaka vala.	manual
+2Kir 3:5	3:5	marad	a B tanú az 1:1 ismétlődő mondatára dőlt	De mikor meghalt Akháb, a Moáb királya elszakadt az Izráel királyától.	manual
+1Kir 22:44	22:44	marad	a KJV 22:43 az MT 22:43+44	Csakhogy a magaslatokat nem rombolták le, és a nép még áldozott és tömjénezett a …	manual
+1Sám 20:43	21:1	marad	a KJV 20:42 a két vers együtt	Felkele ezután és elméne. Jonathán pedig bement a városba.	manual
+Neh 7:68		nyitott	a „Lovaik hétszázharminczhat” vers a Macula WLC-szövegében nincs; MT 7:68 = a Károli 7:69 tevéi; az üres itt NEM azonosat jelent	Lovaik hétszázharminczhat, öszvéreik kétszáznegyvenöt;	manual
+4Móz 13:1	12:16	iras	hiányzó táblasor pótlása: mért MT 12:16 (A = B), KJV 12:16; a Károli-szöveg a KJV_teljes_szoveg.tsv versével egyenként összevetve, egyezik	Azután pedig elindula a nép Haseróthból, és tábort ütének Párán pusztájában.	manual
+Jób 39:1	38:39	iras	hiányzó táblasor pótlása: mért MT 38:39 (A = B), KJV 38:39; a Károli-szöveg a KJV_teljes_szoveg.tsv versével egyenként összevetve, egyezik	Vadászol-é prédát a nőstény oroszlánnak, és az oroszlánkölykök éhségét kielégíted-é;	manual
+Jób 39:2	38:40	iras	hiányzó táblasor pótlása: mért MT 38:40 (A = B), KJV 38:40; a Károli-szöveg a KJV_teljes_szoveg.tsv versével egyenként összevetve, egyezik	Mikor meglapulnak tanyáikon, és a bokrok közt lesben vesztegelnek?	manual
+Jób 39:3	38:41	iras	hiányzó táblasor pótlása: mért MT 38:41 (A = B), KJV 38:41; a Károli-szöveg a KJV_teljes_szoveg.tsv versével egyenként összevetve, egyezik	Ki szerez a hollónak eledelt, mikor a fiai Istenhez kiáltoznak; kóvályognak, mert nincs …	manual
+Préd 2:1	1:18	iras	hiányzó táblasor pótlása: mért MT 1:18 (A = B), KJV 1:18; a Károli-szöveg a KJV_teljes_szoveg.tsv versével egyenként összevetve, egyezik	Mert a bölcsességnek sokaságában sok búsulás van, és valaki öregbíti a tudományt, …	manual
+Préd 9:1	8:16	iras	hiányzó táblasor pótlása: mért MT 8:16 (A = B), KJV 8:16; a Károli-szöveg a KJV_teljes_szoveg.tsv versével egyenként összevetve, egyezik	Mikor adám az én szívemet a bölcseségnek megtudására, és hogy megvizsgáljak minden …	manual
+Préd 9:2	8:17	iras	hiányzó táblasor pótlása: mért MT 8:17 (A = B), KJV 8:17; a Károli-szöveg a KJV_teljes_szoveg.tsv versével egyenként összevetve, egyezik	Akkor eszembe vevém az Istennek minden dolgát, hogy az ember nem mehet végére a dolognak, …	manual
+Préd 12:1	11:9	iras	hiányzó táblasor pótlása: mért MT 11:9 (A = B), KJV 11:9; a Károli-szöveg a KJV_teljes_szoveg.tsv versével egyenként összevetve, egyezik	Örvendezz a te ifjuságodban, és vídámítson meg téged a te szíved a te ifjúságodnak …	manual
+Préd 12:2	11:10	iras	hiányzó táblasor pótlása: mért MT 11:10 (A = B), KJV 11:10; a Károli-szöveg a KJV_teljes_szoveg.tsv versével egyenként összevetve, egyezik	Vesd el a haragot a te szívedből, és vesd el a gonoszt a te testedből; mert az ifjúság és …	manual

@@ -1,0 +1,955 @@
+# GENERÁLT: naplok/BEOLVASZTAS/thayer/osz_szamozas.py — kézzel nem szerkesztendő
+# scope=adat/thayer_vers_jelentes.tsv ÓSZ-sorai | forras=Karoli_versmegfeleltetes.tsv, ures_igazolt.tsv, LXX_OS, thayer_szakaszok.tsv, forditasok.tsv | ts=2026-12-23
+strong	szakasz	sorszam	thayer_szam	masodik_szam_a_szovegben	mt	lxx	kjv	karoli_helyes	mai_karoli_vers	rend	bizonyitek	jelolt_hu	jelolt_en	olvaso_ma	biztos_ketes	eltolas	vitas
+G0006	2	3	Zsolt 39:6		39:6;39:7;40:6	38:6;38:7;39:6	39:5;39:6;40:5		Zsolt 39:6	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G0008	2	2	1Sám 21:1		21:1;21:2	21:1;21:2	20:42;21:1		1Sám 21:1	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G0018	5	15	Zsolt 33:13		34:13	33:13	34:12	Zsolt 34:13	Zsolt 33:13	lxx	szo_az_lxx_versben:Zsolt 33:13	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G0018	7	46	Jer 33:11		26:11;33:11	33:11;40:11	26:11;33:11		Jer 33:11	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G0018	7	47	Zsolt 34:9		34:9;34:10;35:9	33:9;33:10;34:9	34:8;34:9;35:9		Zsolt 34:9	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G0020	2	5	Zsolt 44:8		45:8	44:8	45:7	Zsolt 45:8	Zsolt 44:8	lxx	szo_az_lxx_versben:Zsolt 44:8	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G0020	2	6	Zsolt 23:5		23:5;24:5	22:5;23:5	23:5;24:5		Zsolt 23:5	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet	vitas
+G0026	2	2	Préd 9:1		9:1	9:1	9:1	Préd 9:3	Préd 9:1	heber=lxx=angol	szo_az_lxx_versben:Préd 9:1	nem	nem	teves_cel	biztos		vitas
+G0026	2	3	Préd 9:6		9:6	9:6	9:6	Préd 9:8	Préd 9:6	heber=lxx=angol	szo_az_lxx_versben:Préd 9:6	nem	nem	teves_cel	biztos		vitas
+G0027	2	19	Zsolt 59:7		60:7	59:7	60:5	Zsolt 60:7	Zsolt 59:7	lxx	szo_az_lxx_versben:Zsolt 59:7	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G0027	2	20	Zsolt 107:7		108:7	107:7	108:6	Zsolt 108:7	Zsolt 107:7	lxx	szo_az_lxx_versben:Zsolt 107:7	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G0027	2	21	Zsolt 126:2		127:2	126:2	127:2	Zsolt 127:2	Zsolt 126:2	lxx	szo_az_lxx_versben:Zsolt 126:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G0042	3	1	Zsolt 95:6		96:6	95:6	96:6	Zsolt 96:6	Zsolt 95:6	lxx	szo_az_lxx_versben:Zsolt 95:6	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G0042	3	2	Zsolt 144:5		145:5	144:5	145:5	Zsolt 145:5	Zsolt 144:5	lxx	szo_az_lxx_versben:Zsolt 144:5	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G0093	7	27	Dán 4:20	4:24	4:17;4:20	4:20;4:23	4:20;4:23		Dán 4:20	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G0096	2	2	Péld 25:4		25:4	32:4	25:4	Péld 25:4	Péld 25:4	heber=angol=karoli	szo_az_lxx_versben:Péld 32:4	nem	nem	jo	biztos		vitas
+G0105	2	6	Jób 39:30		39:27	39:27	39:27	Jób 39:30	Jób 39:30	karoli	szo_az_lxx_versben:Jób 39:27	nem	nem	jo	biztos		vitas
+G0129	7	29	Jóel 2:31		3:4	3:4	2:31	Jóel 2:31	Jóel 2:31	angol=karoli	szo_az_lxx_versben:Jóel 3:4	nem	nem	jo	biztos		vitas
+G0136	4	2	Zsolt 8:3		8:3	8:3	8:2	Zsolt 8:3	Zsolt 8:3	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 8:3	nem	nem	jo	biztos	felirat_vers	vitas
+G0142	7	17	Zsolt 90:12		91:12	90:12	91:12	Zsolt 91:12	Zsolt 90:12	lxx	szo_az_lxx_versben:Zsolt 90:12	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G0153	4	1	Péld 29:15		29:15	36:15	29:15	Péld 29:15	Péld 29:15	heber=angol=karoli	szo_az_lxx_versben:Péld 36:15	nem	nem	jo	biztos		vitas
+G0165	6	9	Zsolt 44:7		45:7	44:7	45:6	Zsolt 45:7	Zsolt 44:7	lxx	szo_az_lxx_versben:Zsolt 44:7	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G0165	8	57	Zsolt 144:13		145:13	144:13	145:13	Zsolt 145:13	Zsolt 144:13	lxx	szo_az_lxx_versben:Zsolt 144:13	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G0166	5	21	Préd 12:5		12:3;12:5	12:3;12:5	12:3;12:5		Préd 12:5	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G0181	2	3	Péld 26:28		26:28	33:28	26:28	Péld 26:28	Péld 26:28	heber=angol=karoli	szo_az_lxx_versben:Péld 33:28	nem	nem	jo	biztos		vitas
+G0194	2	2	Jer 32:1		32:1	39:1	32:1		Jer 32:1	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G0214	4	1	Zsolt 46:2		47:2	46:2	47:1	Zsolt 47:2	Zsolt 46:2	lxx	szo_az_lxx_versben:Zsolt 46:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G0214	4	2	Zsolt 65:2		65:2;65:3;66:2	64:2;64:3;65:2	65:1;65:2;66:2		Zsolt 65:2	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G0214	5	5	Jer 32:20		25:20;32:20	32:20;39:20	25:20;32:20		Jer 32:20	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G0216	2	4	Zsolt 37:14		38:14	37:14	38:13	Zsolt 38:14	Zsolt 37:14	lxx	szo_az_lxx_versben:Zsolt 37:14	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G0217	6	12	5Móz 29:23		29:22;29:23	29:22;29:23	29:23;29:24		5Móz 29:23	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G0236	2	4	Zsolt 105:20		106:20	105:20	106:20	Zsolt 106:20	Zsolt 105:20	lxx	szo_az_lxx_versben:Zsolt 105:20	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G0250	2	3	Zsolt 45:9		45:9;45:10;46:9	44:9;44:10;45:9	45:8;45:9;46:8		Zsolt 45:9	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G0257	2	2	Jób 39:12		39:12	39:12	39:12	Jób 39:15	Jób 39:12	heber=lxx=angol	szo_az_lxx_versben:Jób 39:12	nem	nem	teves_cel	biztos		vitas
+G0257	2	6	Jób 39:12		39:12	39:12	39:12	Jób 39:15	Jób 39:12	heber=lxx=angol	szo_az_lxx_versben:Jób 39:12	nem	nem	teves_cel	biztos		vitas
+G0266	7	55	Zsolt 39:7		40:7	39:7	40:6	Zsolt 40:7	Zsolt 39:7	lxx	szo_az_lxx_versben:Zsolt 39:7	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G0281	6	18	Jer 35:6		28:6;35:6	35:6;42:6	28:6;35:6		Jer 35:6	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G0294	2	4	Zsolt 72:6		72:6;73:6	71:6;72:6	72:6;73:6		Zsolt 72:6	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet	vitas
+G0296	2	4	Jer 30:16		30:16;49:22	30:16;37:16	30:16;49:22		Jer 30:16	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G0330	2	1	Zsolt 27:7		28:7	27:7	28:7	Zsolt 28:7	Zsolt 27:7	lxx	szo_az_lxx_versben:Zsolt 27:7	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G0332	2	4	5Móz 13:15		13:16	13:16	13:15	5Móz 13:15	5Móz 13:15	angol=karoli	szo_az_lxx_versben:5Móz 13:16	nem	nem	jo	biztos		vitas
+G0340	2	2	Zsolt 102:5		103:5	102:5	103:5	Zsolt 103:5	Zsolt 102:5	lxx	szo_az_lxx_versben:Zsolt 102:5	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G0343	2	3	5Móz 22:30		23:1	23:1	22:30		5Móz 22:30	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G0355	4	5	Jer 27:7		27:7;50:7	27:7	27:7;50:7		Jer 27:7	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G0361	2	2	5Móz 29:19		29:18	29:18	29:19	5Móz 29:19	5Móz 29:19	angol=karoli	szo_az_lxx_versben:5Móz 29:18	nem	nem	jo	biztos		vitas
+G0361	2	3	5Móz 29:2		29:1;29:2	29:1;29:2	29:2;29:3		5Móz 29:2	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G0387	2	2	5Móz 29:27		29:26;29:27	29:26;29:27	29:27;29:28		5Móz 29:27	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G0387	2	3	Zsolt 10:1		10:1;11:1	9:22;10:1	10:1;11:1		Zsolt 10:1	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet	vitas
+G0387	2	4	Zsolt 58:11		58:11;58:12;59:11	57:11;57:12;58:11	58:10;58:11;59:10		Zsolt 58:11	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G0392	2	2	Préd 2:20		2:19;2:20	2:19;2:20	2:19;2:20		Préd 2:20	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G0403	2	2	2Móz 8:15		8:11	8:11	8:15	2Móz 8:15	2Móz 8:15	angol=karoli	szo_az_lxx_versben:2Móz 8:11	nem	nem	jo	biztos		vitas
+G0404	2	2	Zsolt 38:14	39:14	39:14	38:14	39:13	Zsolt 39:14	Zsolt 38:14	lxx	szo_az_lxx_versben:Zsolt 38:14	igen	igen	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G0417	2	7	Jer 25:15		25:15;49:35	25:15;32:15	25:15;49:35		Jer 25:15	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G0419	2	2	Péld 25:3		25:3	32:3	25:3		Péld 25:3	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G0437	5	3	Zsolt 78:13		79:13	78:13	79:13	Zsolt 79:13	Zsolt 78:13	lxx	szo_az_lxx_versben:Zsolt 78:13	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G0437	5	4	Dán 4:31	4:34	4:31	4:34	4:34	Dán 4:31	Dán 4:31	heber=karoli	zarojeles_par:4:34	nem	nem	jo	biztos		vitas
+G0440	2	2	Péld 25:22		25:22	32:22	25:22	Péld 25:22	Péld 25:22	heber=angol=karoli	szo_az_lxx_versben:Péld 32:22	nem	nem	jo	biztos		vitas
+G0441	2	3	Zsolt 52:6		53:6	52:6	53:5	Zsolt 53:6	Zsolt 52:6	lxx	szo_az_lxx_versben:Zsolt 52:6	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G0444	16	115	Jer 38:7		31:7;38:7	38:7;45:7	31:7;38:7		Jer 38:7	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G0453	4	8	Zsolt 48:13		49:13	48:13	49:12	Zsolt 49:13	Zsolt 48:13	lxx	szo_az_lxx_versben:Zsolt 48:13	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G0455	2	48	Zsolt 77:2		78:2	77:2	78:2	Zsolt 78:2	Zsolt 77:2	lxx	szo_az_lxx_versben:Zsolt 77:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G0458	4	13	Zsolt 31:1		32:1	31:1	32:1	Zsolt 32:1	Zsolt 31:1	lxx	szo_az_lxx_versben:Zsolt 31:1	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G0487	2	2	Zsolt 48:9		48:9;48:10;49:9	47:9;47:10;48:9	48:8;48:9;49:8		Zsolt 48:9	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G0496	3	3	2Móz 36:12		36:12;36:13;39:5	36:12	36:12;36:13;39:5		2Móz 36:12	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G0518	4	39	Zsolt 21:23		22:23	21:23	22:22			nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nincs_link	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G0526	2	4	Zsolt 57:4		58:4	57:4	58:3	Zsolt 58:4	Zsolt 57:4	lxx	szo_az_lxx_versben:Zsolt 57:4	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G0564	2	1	Jer 9:26		9:25	9:25	9:26	Jer 9:26	Jer 9:26	angol=karoli	szo_az_lxx_versben:Jer 9:25	nem	nem	jo	biztos		vitas
+G0591	4	26	4Móz 30:3		30:3;30:4	30:3;30:4	30:2;30:3		4Móz 30:3	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G0591	4	27	5Móz 23:21		23:22	23:22	23:21	5Móz 23:21	5Móz 23:21	angol=karoli	szo_az_lxx_versben:5Móz 23:22	nem	nem	jo	biztos		vitas
+G0601	7	12	Zsolt 97:2		98:2	97:2	98:2	Zsolt 98:2	Zsolt 97:2	lxx	szo_az_lxx_versben:Zsolt 97:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G0603	2	1	Zsolt 36:7		36:7;36:8;37:7	35:7;35:8;36:7	36:6;36:7;37:7		Zsolt 36:7	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G0609	2	6	5Móz 23:1		23:2	23:2	23:1	5Móz 23:1	5Móz 23:1	angol=karoli	szo_az_lxx_versben:5Móz 23:2	nem	nem	jo	biztos		vitas
+G0613	4	7	Zsolt 37:10		37:10;38:10	36:10;37:10	37:10;38:9		Zsolt 37:10	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G0613	4	8	Zsolt 118:19		119:19	118:19	119:19	Zsolt 119:19	Zsolt 118:19	lxx	szo_az_lxx_versben:Zsolt 118:19	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G0613	4	9	Jer 39:17		32:17	39:17	32:17	Jer 32:17	Jer 39:17	lxx	szo_az_lxx_versben:Jer 39:17	nem	nem	teves_cel	biztos		vitas
+G0622	8	64	Jer 27:6		50:6	27:6	50:6	Jer 50:6	Jer 27:6	lxx	szo_az_lxx_versben:Jer 27:6	nem	nem	teves_cel	biztos		vitas
+G0637	2	2	2Sám 19:24		19:24;19:25	19:24;19:25	19:23;19:24		2Sám 19:24	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G0646	2	7	Jer 36:29		29:29;36:29	36:29;43:29	29:29;36:29		Jer 36:29	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G0646	2	8	Jer 36:32		29:32;36:32	36:32;43:32	29:32;36:32		Jer 36:32	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G0649	4	24	Jóel 3:18		4:18	4:18	3:18		Jóel 3:18	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G0669	2	3	Mik 5:12		5:11	5:11	5:12	Mik 5:12	Mik 5:12	angol=karoli	szo_az_lxx_versben:Mik 5:11	nem	nem	jo	biztos		vitas
+G0721	2	7	Zsolt 113:4		114:4	113:4	114:4	Zsolt 114:4	Zsolt 113:4	lxx	szo_az_lxx_versben:Zsolt 113:4	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G0721	2	8	Zsolt 113:6	114:4	114:6	113:6	114:6	Zsolt 114:6	Zsolt 113:6	lxx	szo_az_lxx_versben:Zsolt 113:6	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G0721	2	9	Zsolt 114:4		114:4	113:4	114:4	Zsolt 114:4	Zsolt 114:4	heber=angol=karoli	szo_az_lxx_versben:Zsolt 113:4	nem	nem	jo	biztos	zsoltar_lxx_fejezet	vitas
+G0721	2	10	Zsolt 114:6		114:6	113:6	114:6	Zsolt 114:6	Zsolt 114:6	heber=angol=karoli	szo_az_lxx_versben:Zsolt 113:6	nem	nem	jo	biztos	zsoltar_lxx_fejezet	vitas
+G0724	4	4	Ézs 3:14		3:14	3:14	3:14	Ézs 3:15	Ézs 3:14	heber=lxx=angol	szo_az_lxx_versben:Ézs 3:14	nem	nem	teves_cel	biztos		vitas
+G0724	4	5	Náh 2:12		2:13	2:13	2:12	Náh 2:12	Náh 2:12	angol=karoli	szo_az_lxx_versben:Náh 2:13	nem	nem	jo	biztos		vitas
+G0740	4	32	Zsolt 40:10		41:10	40:10	41:9	Zsolt 41:10	Zsolt 40:10	lxx	szo_az_lxx_versben:Zsolt 40:10	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G0746	6	39	Jób 40:14	40:19	40:19	40:19	40:19	Jób 40:14	Jób 40:14	karoli	szo_az_lxx_versben:Jób 40:19	nem	nem	jo	biztos		vitas
+G0747	3	2	Ézs 3:5		3:4;3:5	3:4;3:5	3:4;3:5		Ézs 3:5	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G0753	2	2	Ézs 3:3		3:3	3:3	3:3	Ézs 3:4	Ézs 3:3	heber=lxx=angol	szo_az_lxx_versben:Ézs 3:3	nem	nem	teves_cel	biztos		vitas
+G0802	4	4	Zsolt 72:15		72:15;73:15	71:15;72:15	72:15;73:15		Zsolt 72:15	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet	vitas
+G0808	2	4	5Móz 23:14		23:14;23:15	23:14;23:15	23:13;23:14		5Móz 23:14	nem_eldontheto	a szó több eltérő versben is áll	nem	nem	nyitott	ketes		vitas
+G0810	2	4	Péld 28:7		28:7	35:7	28:7	Péld 28:7	Péld 28:7	heber=angol=karoli	szo_az_lxx_versben:Péld 35:7	nem	nem	jo	biztos		vitas
+G0810	2	5	Péld 28:2		28:2	35:2	28:2		Péld 28:2	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G0822	2	2	Jóel 2:30		3:3	3:3	2:30	Jóel 2:30	Jóel 2:30	angol=karoli	szo_az_lxx_versben:Jóel 3:3	nem	nem	jo	biztos		vitas
+G0863	6	46	Zsolt 31:1		32:1	31:1	32:1	Zsolt 32:1	Zsolt 31:1	lxx	szo_az_lxx_versben:Zsolt 31:1	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G0868	4	5	Zsolt 6:9		6:9	6:9	6:8	Zsolt 6:9	Zsolt 6:9	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 6:9	nem	nem	jo	biztos	felirat_vers	vitas
+G0880	2	2	Zsolt 115:5	113:13	115:5	113:13	115:5	Zsolt 115:5	Zsolt 115:5	heber=angol=karoli	zarojeles_par:113:13	nem	nem	jo	biztos	zsoltar_lxx_fejezet	vitas
+G0889	2	2	Zsolt 13:3		14:3	13:3	14:3	Zsolt 14:3	Zsolt 13:3	lxx	szo_az_lxx_versben:Zsolt 13:3	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G0896	2	8	Hós 2:8		2:10	2:10	2:8	Hós 2:7	Hós 2:8	angol	szo_az_lxx_versben:Hós 2:10	nem	nem	teves_cel	biztos		vitas
+G0903	2	1	5Móz 23:5		23:5;23:6	23:5;23:6	23:4;23:5		5Móz 23:5	nem_eldontheto	a szó több eltérő versben is áll	nem	nem	nyitott	ketes		vitas
+G0932	10	129	Zsolt 102:19		103:19	102:19	103:19	Zsolt 103:19	Zsolt 102:19	lxx	szo_az_lxx_versben:Zsolt 102:19	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G0932	10	130	Zsolt 104:11		104:11;105:11	103:11;104:11	104:11;105:11		Zsolt 104:11	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet	vitas
+G0932	10	131	Dán 4:33		4:33	4:36	4:36	Dán 4:33	Dán 4:33	heber=karoli	szo_az_lxx_versben:Dán 4:36	nem	nem	jo	biztos		vitas
+G0932	10	132	Dán 6:26		6:27	6:27	6:26	Dán 6:26	Dán 6:26	angol=karoli	szo_az_lxx_versben:Dán 6:27	nem	nem	jo	biztos		vitas
+G0935	2	33	Zsolt 135:3		135:3;136:3	134:3;135:3	135:3;136:3		Zsolt 135:3	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet	vitas
+G0946	4	2	1Kir 11:6		11:5	11:6	11:5	1Kir 11:5	1Kir 11:6	lxx	szo_az_lxx_versben:1Kir 11:6	nem	nem	teves_cel	biztos		vitas
+G0952	4	2	1Sám 21:4		21:5	21:5	21:4	1Sám 21:4	1Sám 21:4	angol=karoli	szo_az_lxx_versben:1Sám 21:5	nem	nem	jo	biztos		vitas
+G0969	2	3	2Móz 36:20		36:20;36:21;39:13	36:20	36:20;36:21;39:13		2Móz 36:20	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G0985	2	2	Préd 2:6		2:5;2:6	2:5;2:6	2:5;2:6		Préd 2:6	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G0985	3	6	4Móz 17:8		17:23	17:23	17:8	4Móz 17:8	4Móz 17:8	angol=karoli	szo_az_lxx_versben:4Móz 17:23	nem	nem	jo	biztos		vitas
+G0993	2	2	Zsolt 55:15		55:15;55:16	54:15;54:16	55:14;55:15		Zsolt 55:15	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1002	2	3	Neh 4:17		4:11	4:11	4:17	Neh 4:17	Neh 4:17	angol=karoli	szo_az_lxx_versben:Neh 4:11	nem	nem	jo	biztos		vitas
+G1007	2	3	5Móz 23:4		23:4;23:5	23:4;23:5	23:3;23:4		5Móz 23:4	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G1009	2	3	4Móz 13:24		13:23;13:24	13:23;13:24	13:23;13:24		4Móz 13:24	nem_eldontheto	a szó több eltérő versben is áll	nem	nem	nyitott	ketes		vitas
+G1024	4	5	Zsolt 8:6		8:6	8:6	8:5	Zsolt 8:6	Zsolt 8:6	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 8:6	nem	nem	jo	biztos	felirat_vers	vitas
+G1026	3	2	Zsolt 6:7		6:7	6:7	6:6	Zsolt 6:7	Zsolt 6:7	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 6:7	nem	nem	jo	biztos	felirat_vers	vitas
+G1028	2	3	Zsolt 104:32		105:32	104:32	105:32	Zsolt 105:32	Zsolt 104:32	lxx	szo_az_lxx_versben:Zsolt 104:32	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G1031	2	3	Zsolt 34:16		35:16	34:16	35:16	Zsolt 35:16	Zsolt 34:16	lxx	szo_az_lxx_versben:Zsolt 34:16	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1031	2	4	Zsolt 36:12		37:12	36:12	37:12	Zsolt 37:12	Zsolt 36:12	lxx	szo_az_lxx_versben:Zsolt 36:12	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1037	2	2	Zsolt 106:24		107:24	106:24	107:24	Zsolt 107:24	Zsolt 106:24	lxx	szo_az_lxx_versben:Zsolt 106:24	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G1049	2	4	Neh 10:37		10:38	10:38	10:37	Neh 10:37	Neh 10:37	angol=karoli	szo_az_lxx_versben:Neh 10:38	nem	nem	jo	biztos		vitas
+G1067	2	11	Zsolt 27:13		27:13	26:13	27:13		Zsolt 27:13	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet	vitas
+G1067	2	15	Zsolt 11:6		11:6;12:6	10:6;11:6	11:6;12:5		Zsolt 11:6	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1072	4	11	Jer 51:34		45:4;51:34	28:34;51:34	45:4;51:34		Jer 51:34	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G1074	8	33	Zsolt 89:2		89:2	88:2	89:1	Zsolt 89:2	Zsolt 89:2	heber=karoli	szo_az_lxx_versben:Zsolt 88:2	nem	nem	jo	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1089	4	13	Zsolt 33:9		34:9	33:9	34:8	Zsolt 34:9	Zsolt 33:9	lxx	szo_az_lxx_versben:Zsolt 33:9	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1094	2	2	Zsolt 91:15	92:15	92:15	91:15	92:14	Zsolt 92:15	Zsolt 91:15	lxx	szo_az_lxx_versben:Zsolt 91:15	igen	igen	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1096	8	142	1Kir 20:3		21:3	20:3	21:3	1Kir 21:3	1Kir 20:3	lxx	szo_az_lxx_versben:1Kir 20:3	nem	nem	teves_cel	biztos		vitas
+G1096	15	260	Zsolt 68:23	68:23	69:23	68:23	69:22	Zsolt 69:23	Zsolt 68:23	lxx	szo_az_lxx_versben:Zsolt 68:23	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1096	15	261	Zsolt 68:23		69:23	68:23	69:22	Zsolt 69:23	Zsolt 68:23	lxx	szo_az_lxx_versben:Zsolt 68:23	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1097	10	103	Zsolt 94:10		95:10	94:10	95:10	Zsolt 95:10	Zsolt 94:10	lxx	szo_az_lxx_versben:Zsolt 94:10	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G1100	4	22	Dán 6:25		6:26	6:26	6:25	Dán 6:25	Dán 6:25	angol=karoli	szo_az_lxx_versben:Dán 6:26	nem	nem	jo	biztos		vitas
+G1100	4	48	Zsolt 125:2		126:2	125:2	126:2	Zsolt 126:2	Zsolt 125:2	lxx	szo_az_lxx_versben:Zsolt 125:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G1100	4	51	Zsolt 38:4		39:4	38:4	39:3	Zsolt 39:4	Zsolt 38:4	lxx	szo_az_lxx_versben:Zsolt 38:4	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1110	2	13	Zsolt 30:12		31:12	30:12	31:11	Zsolt 31:12	Zsolt 30:12	lxx	szo_az_lxx_versben:Zsolt 30:12	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1110	2	14	Zsolt 88:9		88:9	87:9	88:8	Zsolt 88:9	Zsolt 88:9	heber=karoli	szo_az_lxx_versben:Zsolt 87:9	nem	nem	jo	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1110	2	15	Zsolt 88:19		88:19	87:19	88:18	Zsolt 88:19	Zsolt 88:19	heber=karoli	szo_az_lxx_versben:Zsolt 87:19	nem	nem	jo	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1113	2	1	Péld 26:21		26:21	33:21	26:21		Péld 26:21	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G1113	2	2	Péld 26:20		26:20	33:20	26:20		Péld 26:20	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G1113	2	3	Péld 26:22		26:22	33:22	26:22		Péld 26:22	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G1122	3	5	Zsolt 44:2		45:2	44:2	45:1	Zsolt 45:2	Zsolt 44:2	lxx	szo_az_lxx_versben:Zsolt 44:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1135	3	9	1Kir 7:2		7:14	7:2	7:14	1Kir 7:14	1Kir 7:2	lxx	szo_az_lxx_versben:1Kir 7:2	nem	nem	teves_cel	biztos		vitas
+G1140	4	9	Zsolt 90:6		91:6	90:6	91:6	Zsolt 91:6	Zsolt 90:6	lxx	szo_az_lxx_versben:Zsolt 90:6	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G1140	4	40	Zsolt 95:5		96:5	95:5	96:5	Zsolt 96:5	Zsolt 95:5	lxx	szo_az_lxx_versben:Zsolt 95:5	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G1140	4	42	Zsolt 105:37		106:37	105:37	106:37	Zsolt 106:37	Zsolt 105:37	lxx	szo_az_lxx_versben:Zsolt 105:37	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G1141	2	2	Zsolt 90:6		90:6;91:6	89:6;90:6	90:6;91:6		Zsolt 90:6	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet	vitas
+G1144	2	13	Zsolt 125:5		126:5	125:5	126:5	Zsolt 126:5	Zsolt 125:5	lxx	szo_az_lxx_versben:Zsolt 125:5	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G1147	2	10	2Móz 8:19		8:15	8:15	8:19	2Móz 8:19	2Móz 8:19	angol=karoli	szo_az_lxx_versben:2Móz 8:15	nem	nem	jo	biztos		vitas
+G1147	2	12	Zsolt 8:4		8:4	8:4	8:3	Zsolt 8:4	Zsolt 8:4	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 8:4	nem	nem	jo	biztos	felirat_vers	vitas
+G1157	2	3	Zsolt 108:11		109:11	108:11	109:11	Zsolt 109:11	Zsolt 108:11	lxx	szo_az_lxx_versben:Zsolt 108:11	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1157	2	4	Péld 29:13		29:13	36:13	29:13	Péld 29:13	Péld 29:13	heber=angol=karoli	szo_az_lxx_versben:Péld 36:13	nem	nem	jo	biztos		vitas
+G1183	2	3	Neh 10:37		10:37;10:38	10:37;10:38	10:36;10:37		Neh 10:37	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G1188	2	36	Zsolt 44:10		45:10	44:10	45:9	Zsolt 45:10	Zsolt 44:10	lxx	szo_az_lxx_versben:Zsolt 44:10	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1188	2	37	Zsolt 109:1		110:1	109:1	110:1	Zsolt 110:1	Zsolt 109:1	lxx	szo_az_lxx_versben:Zsolt 109:1	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G1223	9	47	Zsolt 68:24		69:24	68:24	69:23	Zsolt 69:24	Zsolt 68:24	lxx	szo_az_lxx_versben:Zsolt 68:24	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1225	4	2	Dán 6:24		6:25	6:25	6:24	Dán 6:24	Dán 6:24	angol=karoli	szo_az_lxx_versben:Dán 6:25	nem	nem	jo	biztos		vitas
+G1228	2	32	Zsolt 108:6		109:6	108:6	109:6	Zsolt 109:6	Zsolt 108:6	lxx	szo_az_lxx_versben:Zsolt 108:6	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1269	2	2	Zsolt 34:19		35:19	34:19	35:19	Zsolt 35:19	Zsolt 34:19	lxx	szo_az_lxx_versben:Zsolt 34:19	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1278	5	5	Préd 10:9		10:9	10:9	10:9	Préd 10:6	Préd 10:9	heber=lxx=angol	szo_az_lxx_versben:Préd 10:9	nem	nem	teves_cel	biztos		vitas
+G1287	2	4	4Móz 10:35		10:35	10:34	10:35	4Móz 10:35	4Móz 10:35	heber=angol=karoli	szo_az_lxx_versben:4Móz 10:34	nem	nem	jo	biztos		vitas
+G1290	2	3	Jer 41:17		34:17	41:17	34:17	Jer 34:17	Jer 41:17	lxx	szo_az_lxx_versben:Jer 41:17	nem	nem	teves_cel	biztos		vitas
+G1290	2	5	Zsolt 146:2		147:2	146:2	147:2	Zsolt 147:2	Zsolt 146:2	lxx	szo_az_lxx_versben:Zsolt 146:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G1314	2	2	Zsolt 90:11		91:11	90:11	91:11	Zsolt 91:11	Zsolt 90:11	lxx	szo_az_lxx_versben:Zsolt 90:11	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G1314	2	5	Zsolt 40:3		41:3	40:3	41:2	Zsolt 41:3	Zsolt 40:3	lxx	szo_az_lxx_versben:Zsolt 40:3	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1325	20	160	5Móz 13:1		13:2	13:2	13:1	5Móz 13:1	5Móz 13:1	angol=karoli	szo_az_lxx_versben:5Móz 13:2	nem	nem	jo	biztos		vitas
+G1325	39	256	Zsolt 27:4		28:4	27:4	28:4	Zsolt 28:4	Zsolt 27:4	lxx	szo_az_lxx_versben:Zsolt 27:4	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G1327	2	3	Ez 21:21		21:21;21:26	21:21;21:26	21:16;21:21		Ez 21:21	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G1342	5	50	Jóel 3:19	3:24	4:19	4:19	3:19	Jóel 3:19	Jóel 3:19	angol=karoli	szo_az_lxx_versben:Jóel 4:19	nem	nem	jo	biztos		vitas
+G1343	5	37	Dán 4:24		4:21;4:24	4:24;4:27	4:24;4:27		Dán 4:24	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G1344	3	1	Zsolt 72:13		73:13	72:13	73:13	Zsolt 73:13	Zsolt 72:13	lxx	szo_az_lxx_versben:Zsolt 72:13	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G1344	4	10	Zsolt 50:6		51:6	50:6	51:4	Zsolt 51:6	Zsolt 50:6	lxx	szo_az_lxx_versben:Zsolt 50:6	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1372	4	18	Zsolt 62:2		63:2	62:2	63:1	Zsolt 63:2	Zsolt 62:2	lxx	szo_az_lxx_versben:Zsolt 62:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1378	3	6	Dán 4:3		4:3	4:6	4:6	Dán 4:3	Dán 4:3	heber=karoli	szo_az_lxx_versben:Dán 4:6	nem	nem	jo	biztos		vitas
+G1378	3	7	Dán 6:13		6:13;6:14	6:13;6:14	6:12;6:13		Dán 6:13	nem_eldontheto	a szó több eltérő versben is áll	nem	nem	nyitott	ketes		vitas
+G1381	3	17	Zsolt 94:9		95:9	94:9	95:9	Zsolt 95:9	Zsolt 94:9	lxx	szo_az_lxx_versben:Zsolt 94:9	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G1383	4	2	Péld 27:21		27:21	34:21	27:21	Péld 27:21	Péld 27:21	heber=angol=karoli	szo_az_lxx_versben:Péld 34:21	nem	nem	jo	biztos		vitas
+G1383	4	3	Zsolt 11:7		12:7	11:7	12:6	Zsolt 12:7	Zsolt 11:7	lxx	szo_az_lxx_versben:Zsolt 11:7	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1387	2	2	Zsolt 5:10		5:10	5:10	5:9	Zsolt 5:10	Zsolt 5:10	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 5:10	nem	nem	jo	biztos	felirat_vers	vitas
+G1387	2	4	Zsolt 104:25		105:25	104:25	105:25	Zsolt 105:25	Zsolt 104:25	lxx	szo_az_lxx_versben:Zsolt 104:25	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G1388	2	13	Zsolt 33:14		34:14	33:14	34:13	Zsolt 34:14	Zsolt 33:14	lxx	szo_az_lxx_versben:Zsolt 33:14	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1399	2	3	Jóel 2:29		3:2	3:2	2:29	Jóel 2:29	Jóel 2:29	angol=karoli	szo_az_lxx_versben:Jóel 3:2	nem	nem	jo	biztos		vitas
+G1399	5	55	Zsolt 88:4		89:4	88:4	89:3	Zsolt 89:4	Zsolt 88:4	lxx	szo_az_lxx_versben:Zsolt 88:4	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1399	5	56	Zsolt 89:4		89:4	88:4	89:3	Zsolt 89:4	Zsolt 89:4	heber=karoli	szo_az_lxx_versben:Zsolt 88:4	nem	nem	jo	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1399	5	57	Zsolt 89:21		89:21	88:21	89:20	Zsolt 89:21	Zsolt 89:21	heber=karoli	szo_az_lxx_versben:Zsolt 88:21	nem	nem	jo	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1400	2	3	Jóel 2:29		3:2	3:2	2:29	Jóel 2:29	Jóel 2:29	angol=karoli	szo_az_lxx_versben:Jóel 3:2	nem	nem	jo	biztos		vitas
+G1400	5	55	Zsolt 88:4		89:4	88:4	89:3	Zsolt 89:4	Zsolt 88:4	lxx	szo_az_lxx_versben:Zsolt 88:4	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1400	5	56	Zsolt 89:4		89:4	88:4	89:3	Zsolt 89:4	Zsolt 89:4	heber=karoli	szo_az_lxx_versben:Zsolt 88:4	nem	nem	jo	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1400	5	57	Zsolt 89:21		89:21	88:21	89:20	Zsolt 89:21	Zsolt 89:21	heber=karoli	szo_az_lxx_versben:Zsolt 88:21	nem	nem	jo	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1401	2	3	Jóel 2:29		3:2	3:2	2:29	Jóel 2:29	Jóel 2:29	angol=karoli	szo_az_lxx_versben:Jóel 3:2	nem	nem	jo	biztos		vitas
+G1401	5	55	Zsolt 88:4		89:4	88:4	89:3	Zsolt 89:4	Zsolt 88:4	lxx	szo_az_lxx_versben:Zsolt 88:4	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1401	5	56	Zsolt 89:4		89:4	88:4	89:3	Zsolt 89:4	Zsolt 89:4	heber=karoli	szo_az_lxx_versben:Zsolt 88:4	nem	nem	jo	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1401	5	57	Zsolt 89:21		89:21	88:21	89:20	Zsolt 89:21	Zsolt 89:21	heber=karoli	szo_az_lxx_versben:Zsolt 88:21	nem	nem	jo	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1412	2	4	Préd 10:10		10:10	10:10	10:10	Préd 10:7	Préd 10:10	heber=lxx=angol	szo_az_lxx_versben:Préd 10:10	nem	nem	teves_cel	biztos		vitas
+G1412	2	6	Zsolt 64:4		64:4;64:5;65:4	63:4;63:5;64:4	64:3;64:4;65:3		Zsolt 64:4	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1419	2	3	Péld 27:3		27:3	34:3	27:3	Péld 27:3	Péld 27:3	heber=angol=karoli	szo_az_lxx_versben:Péld 34:3	nem	nem	jo	biztos		vitas
+G1431	4	21	Zsolt 68:5		68:5;68:6;69:5	67:5;67:6;68:5	68:4;68:5;69:4		Zsolt 68:5	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1431	4	22	Zsolt 34:19		35:19	34:19	35:19	Zsolt 35:19	Zsolt 34:19	lxx	szo_az_lxx_versben:Zsolt 34:19	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1431	4	25	Zsolt 34:7		35:7	34:7	35:7	Zsolt 35:7	Zsolt 34:7	lxx	szo_az_lxx_versben:Zsolt 34:7	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1437	6	62	Zsolt 94:8		94:8;95:8	93:8;94:8	94:8;95:8		Zsolt 94:8	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet	vitas
+G1454	2	1	Zsolt 138:2		139:2	138:2	139:2	Zsolt 139:2	Zsolt 138:2	lxx	szo_az_lxx_versben:Zsolt 138:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G1459	3	8	Zsolt 21:2		22:2	21:2	22:1	Zsolt 22:2	Zsolt 21:2	lxx	szo_az_lxx_versben:Zsolt 21:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1474	2	2	Zsolt 136:9		137:9	136:9	137:9	Zsolt 137:9	Zsolt 136:9	lxx	szo_az_lxx_versben:Zsolt 136:9	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G1474	2	3	Ézs 3:26		3:26	3:26	3:26	Ézs 3:27	Ézs 3:26	heber=lxx=angol	szo_az_lxx_versben:Ézs 3:26	nem	nem	teves_cel	biztos		vitas
+G1474	2	5	Hós 14:1	13:16	14:1	14:1	13:16	Hós 14:1	Hós 14:1	heber=lxx=karoli	szo_az_lxx_versben:Hós 14:1	nem	nem	jo	biztos		vitas
+G1474	2	6	Hós 13:16		14:1	14:1	13:16	Hós 14:1		angol	szo_az_lxx_versben:Hós 14:1	nem	nem	nincs_link	biztos		vitas
+G1487	14	132	Zsolt 94:11		95:11	94:11	95:11	Zsolt 95:11	Zsolt 94:11	lxx	szo_az_lxx_versben:Zsolt 94:11	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G1487	46	255	1Kir 21:23		20:23	21:23	20:23	1Kir 20:23	1Kir 21:23	lxx	szo_az_lxx_versben:1Kir 21:23	nem	nem	teves_cel	biztos		vitas
+G1492	18	145	Zsolt 33:13		33:13;34:13	32:13;33:13	33:13;34:12		Zsolt 33:13	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1510	9	105	Jóel 2:28		3:1	3:1	2:28	Jóel 2:28	Jóel 2:28	angol=karoli	szo_az_lxx_versben:Jóel 3:1	nem	nem	jo	biztos		vitas
+G1510	9	106	Jóel 2:32		3:5	3:5	2:32	Jóel 2:32	Jóel 2:32	angol=karoli	szo_az_lxx_versben:Jóel 3:5	nem	nem	jo	biztos		vitas
+G1510	9	109	Hós 1:10		2:1	2:1	1:10	Hós 1:10	Hós 1:10	angol=karoli	szo_az_lxx_versben:Hós 2:1	nem	nem	jo	biztos		vitas
+G1510	33	338	Zsolt 35:2		36:2	35:2	36:1	Zsolt 36:2	Zsolt 35:2	lxx	szo_az_lxx_versben:Zsolt 35:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1510	59	484	Jer 38:1		31:1	38:1	31:1	Jer 31:1	Jer 38:1	lxx	szo_az_lxx_versben:Jer 38:1	nem	nem	teves_cel	biztos		vitas
+G1515	5	34	1Sám 20:42		20:42;21:1	20:42;21:1	20:42	1Sám 20:42	1Sám 20:42	heber=lxx=angol=karoli	szo_az_lxx_versben:1Sám 20:42	nem	nem	jo	biztos		vitas
+G1520	7	75	Zsolt 13:3		13:3;13:4;14:3	12:3;12:4;13:3	13:2;13:3;14:3		Zsolt 13:3	nem_eldontheto	a szó több eltérő versben is áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1520	10	104	1Kir 21:13		20:13	21:13	20:13	1Kir 20:13	1Kir 21:13	lxx	szo_az_lxx_versben:1Kir 21:13	nem	nem	teves_cel	biztos		vitas
+G1522	6	8	Zsolt 4:2		4:2	4:2	4:1	Zsolt 4:2	Zsolt 4:2	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 4:2	nem	nem	jo	biztos	felirat_vers	vitas
+G1537	36	353	4Móz 30:15		30:15	30:15	30:14	4Móz 30:14	4Móz 30:15	heber=lxx	szo_az_lxx_versben:4Móz 30:15	nem	nem	teves_cel	biztos		vitas
+G1565	10	63	Jóel 2:29		3:2	3:2	2:29	Jóel 2:29	Jóel 2:29	angol=karoli	szo_az_lxx_versben:Jóel 3:2	nem	nem	jo	biztos		vitas
+G1567	3	4	Zsolt 13:2		14:2	13:2	14:2	Zsolt 14:2	Zsolt 13:2	lxx	szo_az_lxx_versben:Zsolt 13:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1567	3	5	Zsolt 33:5		34:5	33:5	34:4	Zsolt 34:5	Zsolt 33:5	lxx	szo_az_lxx_versben:Zsolt 33:5	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1567	3	6	Zsolt 34:5		34:5	33:5	34:4	Zsolt 34:5	Zsolt 34:5	heber=karoli	szo_az_lxx_versben:Zsolt 33:5	nem	nem	jo	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1567	3	7	Zsolt 68:33		69:33	68:33	69:32	Zsolt 69:33	Zsolt 68:33	lxx	szo_az_lxx_versben:Zsolt 68:33	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1577	4	6	Józs 8:35	9:8	8:35				Józs 8:35	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G1578	2	5	Zsolt 13:3		14:3	13:3	14:3	Zsolt 14:3	Zsolt 13:3	lxx	szo_az_lxx_versben:Zsolt 13:3	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1578	2	7	Zsolt 33:15		34:15	33:15	34:14	Zsolt 34:15	Zsolt 33:15	lxx	szo_az_lxx_versben:Zsolt 33:15	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1587	6	2	Zsolt 101:1		101:1;102:1	100:1;101:1	101:1		Zsolt 101:1	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet	vitas
+G1587	6	5	Jer 7:28		7:28	7:27	7:28	Jer 7:28	Jer 7:28	heber=angol=karoli	szo_az_lxx_versben:Jer 7:27	nem	nem	jo	biztos		vitas
+G1587	6	10	Jer 49:17		42:17	49:17	42:17	Jer 42:17	Jer 49:17	lxx	szo_az_lxx_versben:Jer 49:17	nem	nem	teves_cel	biztos		vitas
+G1587	6	11	Jer 49:22		42:22	49:22	42:22	Jer 42:22	Jer 49:22	lxx	szo_az_lxx_versben:Jer 49:22	nem	nem	teves_cel	biztos		vitas
+G1590	4	2	Jer 45:4		38:4	45:4	38:4	Jer 38:4	Jer 45:4	lxx	szo_az_lxx_versben:Jer 45:4	nem	nem	teves_cel	biztos		vitas
+G1592	2	4	Zsolt 34:16		35:16	34:16	35:16	Zsolt 35:16	Zsolt 34:16	lxx	szo_az_lxx_versben:Zsolt 34:16	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1598	2	8	Zsolt 77:18		78:18	77:18	78:18	Zsolt 78:18	Zsolt 77:18	lxx	szo_az_lxx_versben:Zsolt 77:18	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1611	5	13	2Krón 14:14		14:13	14:13	14:14	2Krón 14:14	2Krón 14:14	angol=karoli	szo_az_lxx_versben:2Krón 14:13	nem	nem	jo	biztos		vitas
+G1613	2	2	Zsolt 17:5		18:5	17:5	18:4	Zsolt 18:5	Zsolt 17:5	lxx	szo_az_lxx_versben:Zsolt 17:5	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1632	4	30	Jóel 2:28		3:1	3:1	2:28	Jóel 2:28	Jóel 2:28	angol=karoli	szo_az_lxx_versben:Jóel 3:1	nem	nem	jo	biztos		vitas
+G1632	4	31	Jóel 2:29		3:2	3:2	2:29	Jóel 2:29	Jóel 2:29	angol=karoli	szo_az_lxx_versben:Jóel 3:2	nem	nem	jo	biztos		vitas
+G1632	4	32	Jóel 3:1		3:1	3:1	2:28	Jóel 2:28	Jóel 3:1	heber=lxx	szo_az_lxx_versben:Jóel 3:1	nem	nem	teves_cel	biztos		vitas
+G1632	4	33	Jóel 3:2		3:2	3:2	2:29	Jóel 2:29	Jóel 3:2	heber=lxx	szo_az_lxx_versben:Jóel 3:2	nem	nem	teves_cel	biztos		vitas
+G1651	6	16	Zsolt 37:2		38:2	37:2	38:1	Zsolt 38:2	Zsolt 37:2	lxx	szo_az_lxx_versben:Zsolt 37:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1682	2	1	Zsolt 21:2		21:2;21:3;22:2	20:2;20:3;21:2	21:1;21:2;22:1		Zsolt 21:2	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1703	2	2	Ézs 3:4		3:4	3:4	3:4	Ézs 3:5	Ézs 3:4	heber=lxx=angol	szo_az_lxx_versben:Ézs 3:4	nem	nem	teves_cel	biztos		vitas
+G1705	2	4	Jer 38:14		31:14	38:14	31:14	Jer 31:14	Jer 38:14	lxx	szo_az_lxx_versben:Jer 38:14	nem	nem	teves_cel	biztos		vitas
+G1705	2	5	Zsolt 106:9		107:9	106:9	107:9	Zsolt 107:9	Zsolt 106:9	lxx	szo_az_lxx_versben:Zsolt 106:9	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G1710	2	2	Hós 12:1		12:2	12:2	12:1	Hós 12:1	Hós 12:1	angol=karoli	szo_az_lxx_versben:Hós 12:2	nem	nem	jo	biztos		vitas
+G1743	2	8	Zsolt 51:9		51:9;51:11;52:9	50:9;50:11;51:9	51:7;51:9;52:7		Zsolt 51:9	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1743	2	10	1Krón 12:18		12:18;12:19	12:18;12:19	12:17;12:18		1Krón 12:18	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G1744	5	27	Zsolt 92:1		92:1;92:2;93:1	91:1;91:2;92:1	92:1;93:1		Zsolt 92:1	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1745	2	2	Jób 41:4		40:28;41:4	40:28;41:4	41:4;41:12		Jób 41:4	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G1750	2	2	1Sám 21:9		21:9;21:10	21:9;21:10	21:8;21:9		1Sám 21:9	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G1757	2	6	Zsolt 71:17		71:17;72:17	70:17;71:17	71:17;72:17		Zsolt 71:17	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet	vitas
+G1769	4	4	Dán 4:16		4:13;4:16	4:16;4:19	4:16;4:19		Dán 4:16	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G1776	2	3	5Móz 29:18		29:17;29:18	29:17;29:18	29:18;29:19		5Móz 29:18	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G1781	2	18	Zsolt 90:11		91:11	90:11	91:11	Zsolt 91:11	Zsolt 90:11	lxx	szo_az_lxx_versben:Zsolt 90:11	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G1787	2	2	Zsolt 38:4		39:4	38:4	39:3	Zsolt 39:4	Zsolt 38:4	lxx	szo_az_lxx_versben:Zsolt 38:4	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1791	2	3	Zsolt 68:8		69:8	68:8	69:7	Zsolt 69:8	Zsolt 68:8	lxx	szo_az_lxx_versben:Zsolt 68:8	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1791	2	4	Zsolt 68:20	69:8	69:20	68:20	69:19	Zsolt 69:20	Zsolt 68:20	lxx	szo_az_lxx_versben:Zsolt 68:20	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1791	2	5	Zsolt 69:8		69:8	68:8	69:7	Zsolt 69:8	Zsolt 69:8	heber=karoli	szo_az_lxx_versben:Zsolt 68:8	nem	nem	jo	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1791	2	6	Zsolt 69:20		69:20	68:20	69:19	Zsolt 69:20	Zsolt 69:20	heber=karoli	szo_az_lxx_versben:Zsolt 68:20	nem	nem	jo	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1797	2	4	Jóel 2:28		3:1	3:1	2:28	Jóel 2:28	Jóel 2:28	angol=karoli	szo_az_lxx_versben:Jóel 3:1	nem	nem	jo	biztos		vitas
+G1804	2	2	Zsolt 78:13		79:13	78:13	79:13	Zsolt 79:13	Zsolt 78:13	lxx	szo_az_lxx_versben:Zsolt 78:13	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G1813	4	10	Zsolt 108:13		109:13	108:13	109:13	Zsolt 109:13	Zsolt 108:13	lxx	szo_az_lxx_versben:Zsolt 108:13	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1813	4	12	Zsolt 50:11		51:11	50:11	51:9	Zsolt 51:11	Zsolt 50:11	lxx	szo_az_lxx_versben:Zsolt 50:11	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1818	2	7	2Móz 8:29		8:25	8:25	8:29	2Móz 8:29	2Móz 8:29	angol=karoli	szo_az_lxx_versben:2Móz 8:25	nem	nem	jo	biztos		vitas
+G1829	2	2	Péld 26:11		26:11	33:11	26:11		Péld 26:11	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G1831	8	140	Mik 5:2		5:1	5:1	5:2	Mik 5:2	Mik 5:2	angol=karoli	szo_az_lxx_versben:Mik 5:1	nem	nem	jo	biztos		vitas
+G1837	2	2	Jóel 3:14	4:19	4:14	4:14	3:14	Jóel 3:14	Jóel 3:14	angol=karoli	szo_az_lxx_versben:Jóel 4:14	nem	nem	jo	biztos		vitas
+G1843	4	9	Zsolt 29:5		29:5;30:5	28:5;29:5	29:5;30:4		Zsolt 29:5	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1843	4	10	Zsolt 121:4		121:4;122:4	120:4;121:4	121:4;122:4		Zsolt 121:4	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet	vitas
+G1847	2	3	Ez 21:10		21:15	21:15	21:10	Ez 21:10	Ez 21:10	angol=karoli	szo_az_lxx_versben:Ez 21:15	nem	nem	jo	biztos		vitas
+G1849	9	82	Zsolt 113:2		114:2	113:2	114:2	Zsolt 114:2	Zsolt 113:2	lxx	szo_az_lxx_versben:Zsolt 113:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G1851	3	1	Jób 39:28		39:28	39:28	39:28	Jób 39:31	Jób 39:28	heber=lxx=angol	szo_az_lxx_versben:Jób 39:28	nem	nem	teves_cel	biztos		vitas
+G1869	2	5	Zsolt 133:2		134:2	133:2	134:2	Zsolt 134:2	Zsolt 133:2	lxx	szo_az_lxx_versben:Zsolt 133:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G1869	2	27	Zsolt 46:10	47:10	47:10	46:10	47:9	Zsolt 47:10	Zsolt 46:10	lxx	szo_az_lxx_versben:Zsolt 46:10	igen	igen	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1871	4	3	Zsolt 108:10		109:10	108:10	109:10	Zsolt 109:10	Zsolt 108:10	lxx	szo_az_lxx_versben:Zsolt 108:10	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1886	2	2	Zsolt 68:26		69:26	68:26	69:25	Zsolt 69:26	Zsolt 68:26	lxx	szo_az_lxx_versben:Zsolt 68:26	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1903	2	2	1Sám 18:4		18:4				1Sám 18:4	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G1905	4	33	Zsolt 136:3		137:3	136:3	137:3	Zsolt 137:3	Zsolt 136:3	lxx	szo_az_lxx_versben:Zsolt 136:3	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G1906	4	1	Dán 4:14		4:14	4:17	4:17	Dán 4:14	Dán 4:14	heber=karoli	szo_az_lxx_versben:Dán 4:17	nem	nem	jo	biztos		vitas
+G1909	2	1	Zsolt 145:3		146:3	145:3	146:3	Zsolt 146:3	Zsolt 145:3	lxx	szo_az_lxx_versben:Zsolt 145:3	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G1909	40	437	Zsolt 68:10		69:10	68:10	69:9	Zsolt 69:10	Zsolt 68:10	lxx	szo_az_lxx_versben:Zsolt 68:10	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1909	41	462	Zsolt 82:6		83:6	82:6	83:5	Zsolt 83:6	Zsolt 82:6	lxx	szo_az_lxx_versben:Zsolt 82:6	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1909	42	464	Zsolt 68:27		69:27	68:27	69:26	Zsolt 69:27	Zsolt 68:27	lxx	szo_az_lxx_versben:Zsolt 68:27	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1909	44	487	Zsolt 8:7		8:7	8:7	8:6	Zsolt 8:7	Zsolt 8:7	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 8:7	nem	nem	jo	biztos	felirat_vers	vitas
+G1914	2	6	Zsolt 68:17		69:17	68:17	69:16	Zsolt 69:17	Zsolt 68:17	lxx	szo_az_lxx_versben:Zsolt 68:17	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1939	2	12	Péld 12:12		12:12	12:12	12:12	Péld 12:11	Péld 12:12	heber=lxx=angol	szo_az_lxx_versben:Péld 12:12	nem	nem	teves_cel	biztos		vitas
+G1941	7	34	Zsolt 3:2		3:2;3:3	3:2;3:3	3:1;3:2		Zsolt 3:2	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	felirat_vers	vitas
+G1941	7	35	Zsolt 6:2		6:2;6:3	6:2;6:3	6:1;6:2		Zsolt 6:2	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	felirat_vers	vitas
+G1941	7	36	Zsolt 7:2		7:2;7:3	7:2;7:3	7:1;7:2		Zsolt 7:2	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	felirat_vers	vitas
+G1941	7	38	Jóel 2:32		3:5	3:5	2:32	Jóel 2:32	Jóel 2:32	angol=karoli	szo_az_lxx_versben:Jóel 3:5	nem	nem	jo	biztos		vitas
+G1942	2	2	2Móz 36:19		36:19;36:20;39:12	36:19	36:19;36:20;39:12		2Móz 36:19	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G1943	2	2	Zsolt 31:1		32:1	31:1	32:1	Zsolt 32:1	Zsolt 31:1	lxx	szo_az_lxx_versben:Zsolt 31:1	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1971	2	7	Zsolt 41:2		42:2	41:2	42:1	Zsolt 42:2	Zsolt 41:2	lxx	szo_az_lxx_versben:Zsolt 41:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1980	4	12	Zsolt 8:5		8:5	8:5	8:4	Zsolt 8:5	Zsolt 8:5	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 8:5	nem	nem	jo	biztos	felirat_vers	vitas
+G1980	4	16	Jer 9:25		9:24	9:24	9:25	Jer 9:25	Jer 9:25	angol=karoli	szo_az_lxx_versben:Jer 9:24	nem	nem	jo	biztos		vitas
+G1982	2	7	Zsolt 90:4		91:4	90:4	91:4	Zsolt 91:4	Zsolt 90:4	lxx	szo_az_lxx_versben:Zsolt 90:4	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G1982	2	8	Zsolt 139:8		140:8	139:8	140:7	Zsolt 140:8	Zsolt 139:8	lxx	szo_az_lxx_versben:Zsolt 139:8	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1984	5	14	Zsolt 108:8		109:8	108:8	109:8	Zsolt 109:8	Zsolt 108:8	lxx	szo_az_lxx_versben:Zsolt 108:8	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G1988	2	3	1Kir 5:16		5:30	5:30	5:16	1Kir 5:16	1Kir 5:16	angol=karoli	szo_az_lxx_versben:1Kir 5:30	nem	nem	jo	biztos		vitas
+G1988	2	5	Jer 36:26		29:26	36:26	29:26	Jer 29:26	Jer 36:26	lxx	szo_az_lxx_versben:Jer 36:26	nem	nem	teves_cel	biztos		vitas
+G1988	2	6	2Krón 2:2		2:1	2:1	2:2	2Krón 2:2	2Krón 2:2	angol=karoli	szo_az_lxx_versben:2Krón 2:1	nem	nem	jo	biztos		vitas
+G2008	6	20	Zsolt 105:9		106:9	105:9	106:9	Zsolt 106:9	Zsolt 105:9	lxx	szo_az_lxx_versben:Zsolt 105:9	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G2008	6	21	Zsolt 118:21		119:21	118:21	119:21	Zsolt 119:21	Zsolt 118:21	lxx	szo_az_lxx_versben:Zsolt 118:21	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G2014	2	1	Zsolt 66:2		67:2	66:2	67:1	Zsolt 67:2	Zsolt 66:2	lxx	szo_az_lxx_versben:Zsolt 66:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2016	2	2	Jóel 2:31		3:4	3:4	2:31	Jóel 2:31	Jóel 2:31	angol=karoli	szo_az_lxx_versben:Jóel 3:4	nem	nem	jo	biztos		vitas
+G2017	2	4	Jób 41:9		41:1;41:9	41:1;41:9	41:9;41:17		Jób 41:9	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G2038	7	41	Zsolt 14:2		15:2	14:2	15:2	Zsolt 15:2	Zsolt 14:2	lxx	szo_az_lxx_versben:Zsolt 14:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G2038	7	44	Zsolt 5:6		5:6	5:6	5:5	Zsolt 5:6	Zsolt 5:6	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 5:6	nem	nem	jo	biztos	felirat_vers	vitas
+G2038	7	48	Zsolt 107:23		107:23	106:23	107:23		Zsolt 107:23	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet	vitas
+G2041	5	102	Jer 31:10		48:10	31:10	48:10	Jer 48:10	Jer 31:10	lxx	szo_az_lxx_versben:Jer 31:10	nem	nem	teves_cel	biztos		vitas
+G2044	5	3	Zsolt 77:2		77:2;77:3;78:2	76:2;76:3;77:2	77:1;77:2;78:2		Zsolt 77:2	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2044	5	4	Zsolt 18:3		19:3	18:3	19:2	Zsolt 19:3	Zsolt 18:3	lxx	szo_az_lxx_versben:Zsolt 18:3	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2068	6	95	Ézs 9:20		9:19	9:19	9:20		Ézs 9:20	nem_eldontheto	a szó több eltérő versben is áll	nem	nem	nyitott	ketes		vitas
+G2084	2	1	Zsolt 113:1		113:1;114:1	112:1;113:1	113:1;114:1		Zsolt 113:1	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet	vitas
+G2090	2	6	1Krón 12:39		12:40	12:40	12:39	1Krón 12:39	1Krón 12:39	angol=karoli	szo_az_lxx_versben:1Krón 12:40	nem	nem	jo	biztos		vitas
+G2097	2	10	Zsolt 39:10		40:10	39:10	40:9	Zsolt 40:10	Zsolt 39:10	lxx	szo_az_lxx_versben:Zsolt 39:10	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2097	2	11	Zsolt 95:2		95:2;96:2	94:2;95:2	95:2;96:2		Zsolt 95:2	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet	vitas
+G2106	4	35	Zsolt 50:18		51:18	50:18	51:16	Zsolt 51:18	Zsolt 50:18	lxx	szo_az_lxx_versben:Zsolt 50:18	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2106	4	36	Zsolt 50:21	51:18	51:21	50:21	51:19	Zsolt 51:21	Zsolt 50:21	lxx	szo_az_lxx_versben:Zsolt 50:21	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2106	4	37	Zsolt 51:18		51:18	50:18	51:16	Zsolt 51:18	Zsolt 51:18	heber=karoli	szo_az_lxx_versben:Zsolt 50:18	nem	nem	jo	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2106	4	38	Zsolt 51:21		51:21	50:21	51:19	Zsolt 51:21	Zsolt 51:21	heber=karoli	szo_az_lxx_versben:Zsolt 50:21	nem	nem	jo	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2106	4	39	Zsolt 84:2		85:2	84:2	85:1	Zsolt 85:2	Zsolt 84:2	lxx	szo_az_lxx_versben:Zsolt 84:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2107	3	8	Zsolt 50:20	51:20	51:20	50:20	51:18	Zsolt 51:20	Zsolt 50:20	lxx	szo_az_lxx_versben:Zsolt 50:20	igen	igen	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2111	4	4	Zsolt 31:6		32:6	31:6	32:6	Zsolt 32:6	Zsolt 31:6	lxx	szo_az_lxx_versben:Zsolt 31:6	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2117	4	9	Zsolt 7:11		7:11	7:11	7:10	Zsolt 7:11	Zsolt 7:11	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 7:11	nem	nem	jo	biztos	felirat_vers	vitas
+G2117	4	10	Zsolt 31:11		32:11	31:11	32:11	Zsolt 32:11	Zsolt 31:11	lxx	szo_az_lxx_versben:Zsolt 31:11	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2118	2	2	Zsolt 44:7		45:7	44:7	45:6	Zsolt 45:7	Zsolt 44:7	lxx	szo_az_lxx_versben:Zsolt 44:7	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2124	3	1	Péld 28:14		28:14	35:14	28:14	Péld 28:14	Péld 28:14	heber=angol=karoli	szo_az_lxx_versben:Péld 35:14	nem	nem	jo	biztos		vitas
+G2125	4	6	Dán 4:2		3:32;4:2	4:2;4:5	4:2;4:5		Dán 4:2	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G2125	4	7	Dán 4:2		3:32;4:2	4:2;4:5	4:2;4:5		Dán 4:2	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G2128	2	8	Zsolt 112:2		112:2;113:2	111:2;112:2	112:2;113:2		Zsolt 112:2	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet	vitas
+G2137	2	7	Péld 28:13		28:13	35:13	28:13	Péld 28:13	Péld 28:13	heber=angol=karoli	szo_az_lxx_versben:Péld 35:13	nem	nem	jo	biztos		vitas
+G2147	4	48	Hós 2:7		2:9	2:9	2:7	Hós 2:6	Hós 2:7	angol	szo_az_lxx_versben:Hós 2:9	nem	nem	teves_cel	biztos		vitas
+G2147	7	136	Jer 36:13		29:13	36:13	29:13	Jer 29:13	Jer 36:13	lxx	szo_az_lxx_versben:Jer 36:13	nem	nem	teves_cel	biztos		vitas
+G2147	8	152	1Móz 32:6		32:6	32:6	32:5	1Móz 32:5	1Móz 32:6	heber=lxx	szo_az_lxx_versben:1Móz 32:6	nem	nem	teves_cel	biztos		vitas
+G2190	4	26	Zsolt 109:1		110:1	109:1	110:1	Zsolt 110:1	Zsolt 109:1	lxx	szo_az_lxx_versben:Zsolt 109:1	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G2193	14	98	Zsolt 12:2		13:2	12:2	13:1	Zsolt 13:2	Zsolt 12:2	lxx	szo_az_lxx_versben:Zsolt 12:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2193	19	132	Zsolt 13:1		13:1;13:2;14:1	12:1;12:2;13:1	13:1;14:1		Zsolt 13:1	nem_eldontheto	a szó több eltérő versben is áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2198	4	68	Hós 1:10		2:1	2:1	1:10	Hós 1:10	Hós 1:10	angol=karoli	szo_az_lxx_versben:Hós 2:1	nem	nem	jo	biztos		vitas
+G2198	4	69	Dán 6:20		6:21	6:21	6:20	Dán 6:20	Dán 6:20	angol=karoli	szo_az_lxx_versben:Dán 6:21	nem	nem	jo	biztos		vitas
+G2205	3	7	Zsolt 68:10		69:10	68:10	69:9	Zsolt 69:10	Zsolt 68:10	lxx	szo_az_lxx_versben:Zsolt 68:10	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2222	3	15	Zsolt 127:5		128:5	127:5	128:5	Zsolt 128:5	Zsolt 127:5	lxx	szo_az_lxx_versben:Zsolt 127:5	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G2222	6	32	Zsolt 33:13		34:13	33:13	34:12	Zsolt 34:13	Zsolt 33:13	lxx	szo_az_lxx_versben:Zsolt 33:13	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2222	6	34	Péld 12:28		12:28	12:28	12:28	Péld 12:27		heber=lxx=angol	szo_az_lxx_versben:Péld 12:28	nem	nem	nincs_link	biztos		vitas
+G2232	5	18	Mik 5:2	5:1	5:1	5:1	5:2	Mik 5:2	Mik 5:2	angol=karoli	zarojeles_par:5:1	nem	nem	jo	biztos		vitas
+G2243	2	4	Mal 4:4	3:22	3:22	3:24	4:4		Mal 4:4	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G2250	7	179	Jóel 2:31		3:4	3:4	2:31	Jóel 2:31	Jóel 2:31	angol=karoli	szo_az_lxx_versben:Jóel 3:4	nem	nem	jo	biztos		vitas
+G2250	7	191	Jer 26:10		46:10	26:10	46:10	Jer 46:10	Jer 26:10	lxx	szo_az_lxx_versben:Jer 26:10	nem	nem	teves_cel	biztos		vitas
+G2255	2	13	2Móz 38:1		37:1;38:1	38:1;38:22	37:1;38:1		2Móz 38:1	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G2281	3	18	Zsolt 145:6		146:6	145:6	146:6	Zsolt 146:6	Zsolt 145:6	lxx	szo_az_lxx_versben:Zsolt 145:6	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G2288	3	19	Ézs 9:2		9:1	9:1	9:2	Ézs 9:2	Ézs 9:2	angol=karoli	szo_az_lxx_versben:Ézs 9:1	nem	nem	jo	biztos		vitas
+G2288	3	67	2Móz 21:17		21:16;21:17	21:16;21:17	21:16;21:17		2Móz 21:17	nem_eldontheto	a szó több eltérő versben is áll	nem	nem	nincs_link	ketes		vitas
+G2288	3	80	Zsolt 17:5		18:5	17:5	18:4	Zsolt 18:5	Zsolt 17:5	lxx	szo_az_lxx_versben:Zsolt 17:5	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2288	3	81	Zsolt 114:3		116:3	114:3	116:3	Zsolt 116:3	Zsolt 114:3	lxx	szo_az_lxx_versben:Zsolt 114:3	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G2288	5	104	Zsolt 48:11		48:11;48:12;49:11	47:11;47:12;48:11	48:10;48:11;49:10		Zsolt 48:11	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2295	4	3	Jób 17:8		17:8	17:8	17:8	Jób 17:7	Jób 17:8	heber=lxx=angol	szo_az_lxx_versben:Jób 17:8	nem	nem	teves_cel	biztos		vitas
+G2296	2	30	Ézs 9:14		9:14	9:14	9:15	Ézs 9:15	Ézs 9:14	heber=lxx	szo_az_lxx_versben:Ézs 9:14	nem	nem	teves_cel	biztos		vitas
+G2298	3	2	Zsolt 8:2		8:2	8:2	8:1	Zsolt 8:2	Zsolt 8:2	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 8:2	nem	nem	jo	biztos	felirat_vers	vitas
+G2298	3	3	Zsolt 92:4	92:5	93:4	92:4	93:4	Zsolt 93:4	Zsolt 92:4	lxx	szo_az_lxx_versben:Zsolt 92:4	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2303	2	6	Zsolt 10:6		11:6	10:6	11:6	Zsolt 11:6	Zsolt 10:6	lxx	szo_az_lxx_versben:Zsolt 10:6	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G2307	3	18	Zsolt 102:7		103:7	102:7	103:7	Zsolt 103:7	Zsolt 102:7	lxx	szo_az_lxx_versben:Zsolt 102:7	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2309	8	123	Zsolt 111:1		112:1	111:1	112:1	Zsolt 112:1	Zsolt 111:1	lxx	szo_az_lxx_versben:Zsolt 111:1	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G2309	8	124	Zsolt 146:10		147:10	146:10	147:10	Zsolt 147:10	Zsolt 146:10	lxx	szo_az_lxx_versben:Zsolt 146:10	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G2309	8	131	Zsolt 21:9		22:9	21:9	22:8	Zsolt 22:9	Zsolt 21:9	lxx	szo_az_lxx_versben:Zsolt 21:9	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2309	8	132	Zsolt 40:12		41:12	40:12	41:11	Zsolt 41:12	Zsolt 40:12	lxx	szo_az_lxx_versben:Zsolt 40:12	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2309	8	140	Zsolt 39:7		40:7	39:7	40:6	Zsolt 40:7	Zsolt 39:7	lxx	szo_az_lxx_versben:Zsolt 39:7	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2309	8	189	Zsolt 39:7		40:7	39:7	40:6	Zsolt 40:7	Zsolt 39:7	lxx	szo_az_lxx_versben:Zsolt 39:7	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2309	8	190	Zsolt 39:9	40:7	39:9;39:10;40:9	38:9;38:10;39:9	39:8;39:9;40:8		Zsolt 39:9	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2309	8	191	Zsolt 40:7		40:7	39:7	40:6	Zsolt 40:7	Zsolt 40:7	heber=karoli	szo_az_lxx_versben:Zsolt 39:7	nem	nem	jo	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2309	8	192	Zsolt 40:9		40:9;40:10;41:9	39:9;39:10;40:9	40:8;40:9;41:8		Zsolt 40:9	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2316	7	149	Zsolt 81:6		82:6	81:6	82:6	Zsolt 82:6	Zsolt 81:6	lxx	szo_az_lxx_versben:Zsolt 81:6	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2324	2	4	Józs 8:31		8:31				Józs 8:31	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G2324	2	5	Józs 8:33		8:33				Józs 8:33	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G2329	2	4	Zsolt 18:7		19:7	18:7	19:6	Zsolt 19:7	Zsolt 18:7	lxx	szo_az_lxx_versben:Zsolt 18:7	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2364	4	12	Jer 26:19		46:19	26:19	46:19	Jer 46:19	Jer 26:19	lxx	szo_az_lxx_versben:Jer 26:19	nem	nem	teves_cel	biztos		vitas
+G2372	3	11	Mik 5:15		5:14	5:14	5:15	Mik 5:15	Mik 5:15	angol=karoli	szo_az_lxx_versben:Mik 5:14	nem	nem	jo	biztos		vitas
+G2372	3	14	5Móz 29:23		29:22;29:23	29:22;29:23	29:23;29:24		5Móz 29:23	nem_eldontheto	a szó több eltérő versben is áll	nem	nem	nyitott	ketes		vitas
+G2372	3	15	5Móz 29:28		29:27	29:27	29:28	5Móz 29:28	5Móz 29:28	angol=karoli	szo_az_lxx_versben:5Móz 29:27	nem	nem	jo	biztos		vitas
+G2372	4	20	Jer 32:1		32:1	39:1	32:1		Jer 32:1	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G2378	4	33	Zsolt 106:22		107:22	106:22	107:22	Zsolt 107:22	Zsolt 106:22	lxx	szo_az_lxx_versben:Zsolt 106:22	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G2386	4	4	Jer 40:6		33:6	40:6	33:6	Jer 33:6	Jer 40:6	lxx	szo_az_lxx_versben:Jer 40:6	nem	nem	teves_cel	biztos		vitas
+G2409	3	15	Zsolt 109:4		110:4	109:4	110:4	Zsolt 110:4	Zsolt 109:4	lxx	szo_az_lxx_versben:Zsolt 109:4	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G2421	2	3	1Sám 17:12		17:12				1Sám 17:12	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G2428	4	1	Jób 40:22		40:22	40:22	40:22			nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nincs_link	ketes		vitas
+G2433	3	3	Zsolt 78:9		79:9	78:9	79:9	Zsolt 79:9	Zsolt 78:9	lxx	szo_az_lxx_versben:Zsolt 78:9	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G2434	4	6	Zsolt 129:4		130:4	129:4	130:4	Zsolt 130:4	Zsolt 129:4	lxx	szo_az_lxx_versben:Zsolt 129:4	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G2435	3	5	2Móz 38:7	37:6	37:8;38:7	38:7	37:8;38:7		2Móz 38:7	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G2435	3	6	2Móz 37:6		36:38;37:6	37:6;38:5	36:38;37:6		2Móz 37:6	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G2436	2	2	Jer 43:3		36:3	43:3	36:3	Jer 36:3	Jer 43:3	lxx	szo_az_lxx_versben:Jer 43:3	nem	nem	teves_cel	biztos		vitas
+G2447	3	2	Zsolt 139:3		139:3;140:3	138:3;139:3	139:3;140:2		Zsolt 139:3	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2466	2	1	Jer 31:16		31:16;48:16	31:16;38:16	31:16;48:16		Jer 31:16	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G2474	2	1	1Móz 32:28		32:29	32:29	32:28	1Móz 32:28	1Móz 32:28	angol=karoli	szo_az_lxx_versben:1Móz 32:29	nem	nem	jo	biztos		vitas
+G2474	2	2	Hós 12:4		12:4;12:5	12:4;12:5	12:3;12:4		Hós 12:4	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G2474	2	4	1Móz 32:28		32:29	32:29	32:28	1Móz 32:28	1Móz 32:28	angol=karoli	szo_az_lxx_versben:1Móz 32:29	nem	nem	jo	biztos		vitas
+G2476	5	54	Jer 39:9		32:9	39:9	32:9	Jer 32:9	Jer 39:9	lxx	szo_az_lxx_versben:Jer 39:9	nem	nem	teves_cel	biztos		vitas
+G2476	14	148	Zsolt 35:13	36:13	36:13	35:13	36:12	Zsolt 36:13	Zsolt 35:13	lxx	szo_az_lxx_versben:Zsolt 35:13	igen	igen	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2480	5	4	1Móz 32:26	32:25	32:26	32:26	32:25	1Móz 32:25	1Móz 32:26	lxx	zarojeles_par:32:25	igen	igen	teves_cel	biztos		vitas
+G2518	6	18	Zsolt 87:6		88:6	87:6	88:5	Zsolt 88:6	Zsolt 87:6	lxx	szo_az_lxx_versben:Zsolt 87:6	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2520	4	1	Ez 21:27		21:32	21:32	21:27	Ez 21:27	Ez 21:27	angol=karoli	szo_az_lxx_versben:Ez 21:32	nem	nem	jo	biztos		vitas
+G2521	3	14	Zsolt 109:1		110:1	109:1	110:1	Zsolt 110:1	Zsolt 109:1	lxx	szo_az_lxx_versben:Zsolt 109:1	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G2523	6	49	Jer 30:11		30:11;49:17	30:11	30:11;49:17		Jer 30:11	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G2525	3	11	Zsolt 8:7		8:7	8:7	8:6	Zsolt 8:7	Zsolt 8:7	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 8:7	nem	nem	jo	biztos	felirat_vers	vitas
+G2527	2	2	2Móz 22:11		22:10;22:11	22:10;22:11	22:11;22:12		2Móz 22:11	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G2535	2	1	Zsolt 104:24		104:24;105:24	103:24;104:24	104:24;105:24		Zsolt 104:24	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet	vitas
+G2537	4	40	Zsolt 143:9		144:9	143:9	144:9	Zsolt 144:9	Zsolt 143:9	lxx	szo_az_lxx_versben:Zsolt 143:9	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G2537	4	42	Zsolt 32:3		33:3	32:3	33:3	Zsolt 33:3	Zsolt 32:3	lxx	szo_az_lxx_versben:Zsolt 32:3	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G2551	4	7	2Móz 22:28		22:27	22:27	22:28	2Móz 22:28	2Móz 22:28	angol=karoli	szo_az_lxx_versben:2Móz 22:27	nem	nem	jo	biztos		vitas
+G2555	2	5	Péld 12:4		12:4	12:4	12:4	Péld 12:3	Péld 12:4	heber=lxx=angol	szo_az_lxx_versben:Péld 12:4	nem	nem	teves_cel	biztos		vitas
+G2556	4	7	Péld 12:12		12:12	12:12	12:12	Péld 12:11	Péld 12:12	heber=lxx=angol	szo_az_lxx_versben:Péld 12:12	nem	nem	teves_cel	biztos		vitas
+G2559	4	8	Zsolt 105:32		106:32	105:32	106:32	Zsolt 106:32	Zsolt 105:32	lxx	szo_az_lxx_versben:Zsolt 105:32	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G2572	2	8	Zsolt 84:3	84:2	85:3	84:3	85:2	Zsolt 85:3	Zsolt 84:3	lxx	szo_az_lxx_versben:Zsolt 84:3	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2586	2	9	Jóel 2:30		3:3	3:3	2:30	Jóel 2:30	Jóel 2:30	angol=karoli	szo_az_lxx_versben:Jóel 3:3	nem	nem	jo	biztos		vitas
+G2588	5	3	Zsolt 101:5		101:5;102:5	100:5;101:5	101:5;102:4		Zsolt 101:5	nem_eldontheto	a szó több eltérő versben is áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2588	5	5	Zsolt 103:15		104:15	103:15	104:15	Zsolt 104:15	Zsolt 103:15	lxx	szo_az_lxx_versben:Zsolt 103:15	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G2588	6	67	Zsolt 7:10		7:10;7:11	7:10;7:11	7:9;7:10		Zsolt 7:10	nem_eldontheto	a szó több eltérő versben is áll	nem	nem	nyitott	ketes	felirat_vers	vitas
+G2588	6	70	1Sám 21:12		21:13	21:13	21:12	1Sám 21:12	1Sám 21:12	angol=karoli	szo_az_lxx_versben:1Sám 21:13	nem	nem	jo	biztos		vitas
+G2588	6	96	Jób 17:4		17:4	17:4	17:4	Jób 17:3	Jób 17:4	heber=lxx=angol	szo_az_lxx_versben:Jób 17:4	nem	nem	teves_cel	biztos		vitas
+G2588	6	152	1Sám 24:6		24:6	24:6	24:5	1Sám 24:6	1Sám 24:6	heber=lxx=karoli	szo_az_lxx_versben:1Sám 24:6	nem	nem	jo	biztos		vitas
+G2588	7	155	Jón 2:4		2:4	2:4	2:3	Jón 2:4	Jón 2:4	heber=lxx=karoli	szo_az_lxx_versben:Jón 2:4	nem	nem	jo	biztos		vitas
+G2590	3	37	Zsolt 126:3		127:3	126:3	127:3	Zsolt 127:3	Zsolt 126:3	lxx	szo_az_lxx_versben:Zsolt 126:3	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G2590	7	62	Hós 14:2		14:3	14:3	14:2	Hós 14:3	Hós 14:2	angol	szo_az_lxx_versben:Hós 14:3	nem	nem	teves_cel	biztos		vitas
+G2590	7	63	Péld 12:14		12:14	12:14	12:14	Péld 12:13	Péld 12:14	heber=lxx=angol	szo_az_lxx_versben:Péld 12:14	nem	nem	teves_cel	biztos		vitas
+G2596	18	114	Zsolt 94:8		95:8	94:8	95:8	Zsolt 95:8	Zsolt 94:8	lxx	szo_az_lxx_versben:Zsolt 94:8	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G2608	2	2	Jer 31:25		48:25	31:25	48:25	Jer 48:25	Jer 31:25	lxx	szo_az_lxx_versben:Jer 31:25	nem	nem	teves_cel	biztos		vitas
+G2614	2	2	Zsolt 22:6		23:6	22:6	23:6	Zsolt 23:6	Zsolt 22:6	lxx	szo_az_lxx_versben:Zsolt 22:6	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2617	4	9	Zsolt 21:6		22:6	21:6	22:5	Zsolt 22:6	Zsolt 21:6	lxx	szo_az_lxx_versben:Zsolt 21:6	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2617	4	10	Zsolt 24:2		25:2	24:2	25:2	Zsolt 25:2	Zsolt 24:2	lxx	szo_az_lxx_versben:Zsolt 24:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G2620	2	7	Jer 27:10		27:10;50:10	27:10;34:10	27:10;50:10		Jer 27:10	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G2620	2	8	Jer 50:10		43:10;50:10	27:10;50:10	43:10;50:10		Jer 50:10	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G2620	2	9	Jer 50:38		50:38	27:38	50:38	Jer 50:38	Jer 50:38	heber=angol=karoli	szo_az_lxx_versben:Jer 27:38	nem	nem	jo	biztos		vitas
+G2623	2	3	Jer 39:3		32:3	39:3	32:3	Jer 32:3	Jer 39:3	lxx	szo_az_lxx_versben:Jer 39:3	nem	nem	teves_cel	biztos		vitas
+G2649	2	4	1Kir 20:10		21:10	20:10	21:10	1Kir 21:10	1Kir 20:10	lxx	szo_az_lxx_versben:1Kir 20:10	nem	nem	teves_cel	biztos		vitas
+G2649	2	5	1Kir 20:13		21:13	20:13	21:13	1Kir 21:13	1Kir 20:13	lxx	szo_az_lxx_versben:1Kir 20:13	nem	nem	nincs_link	biztos		vitas
+G2649	2	6	1Kir 21:10		21:10	20:10	21:10	1Kir 21:10	1Kir 21:10	heber=angol=karoli	szo_az_lxx_versben:1Kir 20:10	nem	nem	jo	biztos		vitas
+G2649	2	7	1Kir 21:13		21:13	20:13	21:13	1Kir 21:13	1Kir 21:13	heber=angol=karoli	szo_az_lxx_versben:1Kir 20:13	nem	nem	jo	biztos		vitas
+G2655	2	1	1Móz 32:25		32:25;32:26	32:25;32:26	32:24;32:25		1Móz 32:25	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G2655	2	2	1Móz 32:32		32:32;32:33	32:32;32:33	32:31;32:32		1Móz 32:32	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nincs_link	ketes		vitas
+G2659	5	3	Zsolt 59:5		60:5	59:5	60:3	Zsolt 60:5	Zsolt 59:5	lxx	szo_az_lxx_versben:Zsolt 59:5	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2660	2	2	Zsolt 118:16		118:16;119:16	117:16;118:16	118:16;119:16		Zsolt 118:16	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet	vitas
+G2663	4	8	Zsolt 94:11		95:11	94:11	95:11	Zsolt 95:11	Zsolt 94:11	lxx	szo_az_lxx_versben:Zsolt 94:11	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G2664	4	8	2Krón 14:7		14:6	14:6	14:7	2Krón 14:7	2Krón 14:7	angol=karoli	szo_az_lxx_versben:2Krón 14:6	nem	nem	jo	biztos		vitas
+G2665	2	2	2Móz 38:18		38:18	37:16	38:18		2Móz 38:18	nem_eldontheto	a szó több eltérő versben is áll	nem	nem	nyitott	ketes		vitas
+G2675	4	6	Zsolt 73:16		74:16	73:16	74:16	Zsolt 74:16	Zsolt 73:16	lxx	szo_az_lxx_versben:Zsolt 73:16	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G2675	4	10	Zsolt 8:3		8:3	8:3	8:2	Zsolt 8:3	Zsolt 8:3	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 8:3	nem	nem	jo	biztos	felirat_vers	vitas
+G2700	2	4	Zsolt 10:2		11:2	10:2	11:2	Zsolt 11:2	Zsolt 10:2	lxx	szo_az_lxx_versben:Zsolt 10:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G2719	11	20	Zsolt 68:10		69:10	68:10	69:9	Zsolt 69:10	Zsolt 68:10	lxx	szo_az_lxx_versben:Zsolt 68:10	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2730	4	21	4Móz 13:33		13:32	13:32	13:32	4Móz 13:33	4Móz 13:33	karoli	szo_az_lxx_versben:4Móz 13:32	nem	nem	jo	biztos		vitas
+G2740	2	1	5Móz 29:23		29:22;29:23	29:22;29:23	29:23;29:24		5Móz 29:23	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G2742	4	7	Hós 12:1		12:2	12:2	12:1	Hós 12:1	Hós 12:1	angol=karoli	szo_az_lxx_versben:Hós 12:2	nem	nem	jo	biztos		vitas
+G2742	4	12	Hós 12:1		12:2	12:2	12:1	Hós 12:1	Hós 12:1	angol=karoli	szo_az_lxx_versben:Hós 12:2	nem	nem	jo	biztos		vitas
+G2744	2	17	Péld 27:1		27:1	34:1	27:1	Péld 27:1	Péld 27:1	heber=angol=karoli	szo_az_lxx_versben:Péld 34:1	nem	nem	jo	biztos		vitas
+G2744	2	28	Jer 9:23		9:22;9:23	9:22;9:23	9:23;9:24		Jer 9:23	nem_eldontheto	a szó több eltérő versben is áll	nem	nem	nyitott	ketes		vitas
+G2744	2	36	Péld 25:14		25:14	32:14	25:14	Péld 25:14	Péld 25:14	heber=angol=karoli	szo_az_lxx_versben:Péld 32:14	nem	nem	jo	biztos		vitas
+G2765	2	3	Jer 42:5		35:5	42:5	35:5	Jer 35:5	Jer 42:5	lxx	szo_az_lxx_versben:Jer 42:5	nem	nem	teves_cel	biztos		vitas
+G2768	4	9	Zsolt 88:18		89:18	88:18	89:17	Zsolt 89:18	Zsolt 88:18	lxx	szo_az_lxx_versben:Zsolt 88:18	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2768	4	11	Zsolt 17:3		18:3	17:3	18:2	Zsolt 18:3	Zsolt 17:3	lxx	szo_az_lxx_versben:Zsolt 17:3	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2774	4	3	3Móz 6:5		5:24	5:24	6:5	3Móz 6:5	3Móz 6:5	angol=karoli	szo_az_lxx_versben:3Móz 5:24	nem	nem	jo	biztos		vitas
+G2777	4	1	1Kir 7:9		7:9;7:20	7:9;7:46	7:9;7:20		1Kir 7:9	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G2777	4	2	1Kir 7:31		7:31;7:45	7:31	7:31;7:45		1Kir 7:31	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nincs_link	ketes		vitas
+G2777	5	4	Zsolt 39:8		40:8	39:8	40:7	Zsolt 40:8	Zsolt 39:8	lxx	szo_az_lxx_versben:Zsolt 39:8	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2785	2	2	Jón 2:1		2:1;2:2	2:1;2:2	1:17;2:1		Jón 2:1	nem_eldontheto	a szó több eltérő versben is áll	nem	nem	nyitott	ketes		vitas
+G2795	4	6	Zsolt 21:8		22:8	21:8	22:7	Zsolt 22:8	Zsolt 21:8	lxx	szo_az_lxx_versben:Zsolt 21:8	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2813	2	1	2Móz 20:14		20:15	20:14	20:15	2Móz 20:15	2Móz 20:14	lxx	szo_az_lxx_versben:2Móz 20:14	nem	nem	teves_cel	biztos		vitas
+G2816	4	7	Zsolt 36:9		37:9	36:9	37:9	Zsolt 37:9	Zsolt 36:9	lxx	szo_az_lxx_versben:Zsolt 36:9	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2816	4	8	Zsolt 36:11		37:11	36:11	37:11	Zsolt 37:11	Zsolt 36:11	lxx	szo_az_lxx_versben:Zsolt 36:11	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2816	4	9	Zsolt 37:9		37:9	36:9	37:9	Zsolt 37:9	Zsolt 37:9	heber=angol=karoli	szo_az_lxx_versben:Zsolt 36:9	nem	nem	jo	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2816	4	10	Zsolt 37:11		37:11	36:11	37:11	Zsolt 37:11	Zsolt 37:11	heber=angol=karoli	szo_az_lxx_versben:Zsolt 36:11	nem	nem	jo	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2816	4	11	Zsolt 37:22		37:22	36:22	37:22	Zsolt 37:22	Zsolt 37:22	heber=angol=karoli	szo_az_lxx_versben:Zsolt 36:22	nem	nem	jo	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2816	4	12	Zsolt 37:29		37:29	36:29	37:29	Zsolt 37:29	Zsolt 37:29	heber=angol=karoli	szo_az_lxx_versben:Zsolt 36:29	nem	nem	jo	biztos	zsoltar_lxx_fejezet	vitas
+G2816	4	13	Zsolt 37:34		37:34	36:34	37:34		Zsolt 37:34	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet	vitas
+G2816	4	17	Zsolt 36:11		37:11	36:11	37:11	Zsolt 37:11	Zsolt 36:11	lxx	szo_az_lxx_versben:Zsolt 36:11	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2823	3	1	2Móz 8:3		7:28	7:28	8:3	2Móz 8:3	2Móz 8:3	angol=karoli	szo_az_lxx_versben:2Móz 7:28	nem	nem	jo	biztos		vitas
+G2836	6	19	Zsolt 21:11		22:11	21:11	22:10	Zsolt 22:11	Zsolt 21:11	lxx	szo_az_lxx_versben:Zsolt 21:11	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2846	2	3	2Móz 8:3		7:28	7:28	8:3	2Móz 8:3	2Móz 8:3	angol=karoli	szo_az_lxx_versben:2Móz 7:28	nem	nem	jo	biztos		vitas
+G2846	2	4	2Móz 8:1		7:26;8:1	7:26;8:1	8:1;8:5		2Móz 8:1	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G2847	2	13	2Krón 2:7		2:6	2:6	2:7	2Krón 2:7	2Krón 2:7	angol=karoli	szo_az_lxx_versben:2Krón 2:6	nem	nem	jo	biztos		vitas
+G2847	2	14	2Krón 2:14		2:13	2:13	2:14	2Krón 2:14	2Krón 2:14	angol=karoli	szo_az_lxx_versben:2Krón 2:13	nem	nem	nincs_link	biztos		vitas
+G2853	2	4	Zsolt 62:9		63:9	62:9	63:8	Zsolt 63:9	Zsolt 62:9	lxx	szo_az_lxx_versben:Zsolt 62:9	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2859	4	9	Jer 39:18		32:18	39:18	32:18	Jer 32:18	Jer 39:18	lxx	szo_az_lxx_versben:Jer 39:18	nem	nem	teves_cel	biztos		vitas
+G2861	2	6	Náh 2:8		2:9	2:9	2:8	Náh 2:8	Náh 2:8	angol=karoli	szo_az_lxx_versben:Náh 2:9	nem	nem	jo	biztos		vitas
+G2873	4	1	Jer 51:33		45:3	51:33	45:3	Jer 45:3	Jer 51:33	lxx	szo_az_lxx_versben:Jer 51:33	nem	nem	teves_cel	biztos		vitas
+G2877	2	6	Jóel 3:3	4:3	4:3	4:3	3:3	Jóel 3:3	Jóel 3:3	angol=karoli	szo_az_lxx_versben:Jóel 4:3	nem	nem	jo	biztos		vitas
+G2884	2	5	1Kir 4:22		5:2	5:2	4:22	1Kir 4:22	1Kir 4:22	angol=karoli	szo_az_lxx_versben:1Kir 5:2	nem	nem	jo	biztos		vitas
+G2884	2	6	1Kir 5:11		5:25	5:25	5:11	1Kir 5:11	1Kir 5:11	angol=karoli	szo_az_lxx_versben:1Kir 5:25	nem	nem	jo	biztos		vitas
+G2884	2	7	2Krón 2:10		2:9	2:9	2:10	2Krón 2:10	2Krón 2:10	angol=karoli	szo_az_lxx_versben:2Krón 2:9	nem	nem	jo	biztos		vitas
+G2889	4	8	Ézs 3:19		3:18;3:19	3:18;3:19	3:18;3:19		Ézs 3:19	nem_eldontheto	a szó több eltérő versben is áll	nem	nem	nyitott	ketes		vitas
+G2894	2	8	Zsolt 80:7		81:7	80:7	81:6	Zsolt 81:7	Zsolt 80:7	lxx	szo_az_lxx_versben:Zsolt 80:7	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2896	2	5	Jóel 3:16		4:16	4:16	3:16		Jóel 3:16	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G2896	2	7	Zsolt 21:6		22:6	21:6	22:5	Zsolt 22:6	Zsolt 21:6	lxx	szo_az_lxx_versben:Zsolt 21:6	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2896	4	63	Zsolt 33:7		34:7	33:7	34:6	Zsolt 34:7	Zsolt 33:7	lxx	szo_az_lxx_versben:Zsolt 33:7	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2896	4	65	Zsolt 3:5		3:5	3:5	3:4	Zsolt 3:5	Zsolt 3:5	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 3:5	nem	nem	jo	biztos	felirat_vers	vitas
+G2896	4	66	Zsolt 106:13		107:13	106:13	107:13	Zsolt 107:13	Zsolt 106:13	lxx	szo_az_lxx_versben:Zsolt 106:13	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G2902	7	36	Zsolt 136:9		137:9	136:9	137:9	Zsolt 137:9	Zsolt 136:9	lxx	szo_az_lxx_versben:Zsolt 136:9	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G2919	8	29	Zsolt 50:6		51:6	50:6	51:4	Zsolt 51:6	Zsolt 50:6	lxx	szo_az_lxx_versben:Zsolt 50:6	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2936	2	9	Préd 12:1		12:1	12:1	12:1	Préd 12:3	Préd 12:1	heber=lxx=angol	szo_az_lxx_versben:Préd 12:1	nem	nem	teves_cel	biztos		vitas
+G2936	2	14	Zsolt 50:12		51:12	50:12	51:10	Zsolt 51:12	Zsolt 50:12	lxx	szo_az_lxx_versben:Zsolt 50:12	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2941	2	3	Jób 37:12		37:12;37:13	37:12;37:13	37:12;37:13		Jób 37:12	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G2965	2	6	5Móz 23:18	23:19	23:19	23:19	23:18	5Móz 23:18	5Móz 23:18	angol=karoli	szo_az_lxx_versben:5Móz 23:19	nem	nem	jo	biztos		vitas
+G2974	4	14	Zsolt 37:14		38:14	37:14	38:13	Zsolt 38:14	Zsolt 37:14	lxx	szo_az_lxx_versben:Zsolt 37:14	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2980	4	22	Zsolt 115:1		116:10	115:1	116:10	Zsolt 116:10	Zsolt 115:1	lxx	szo_az_lxx_versben:Zsolt 115:1	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G2980	7	72	Zsolt 33:14		34:14	33:14	34:13	Zsolt 34:14	Zsolt 33:14	lxx	szo_az_lxx_versben:Zsolt 33:14	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2982	2	3	Zsolt 21:1		21:1;21:2;22:1	20:1;20:2;21:1	21:1		Zsolt 21:1	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G2992	3	22	Ézs 3:13		3:12;3:13	3:12;3:13	3:12;3:13		Ézs 3:13	nem_eldontheto	a szó több eltérő versben is áll	nem	nem	nyitott	ketes		vitas
+G2995	2	1	Zsolt 5:10		5:10	5:10	5:9	Zsolt 5:10	Zsolt 5:10	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 5:10	nem	nem	jo	biztos	felirat_vers	vitas
+G3001	2	5	1Kir 20:2		21:2	20:2	21:2	1Kir 21:2	1Kir 20:2	lxx	szo_az_lxx_versben:1Kir 20:2	nem	nem	teves_cel	biztos		vitas
+G3001	2	7	Zsolt 36:2		37:2	36:2	37:2	Zsolt 37:2	Zsolt 36:2	lxx	szo_az_lxx_versben:Zsolt 36:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3004	2	2	Zsolt 81:6		82:6	81:6	82:6	Zsolt 82:6	Zsolt 81:6	lxx	szo_az_lxx_versben:Zsolt 81:6	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3004	2	5	Zsolt 94:10		95:10	94:10	95:10	Zsolt 95:10	Zsolt 94:10	lxx	szo_az_lxx_versben:Zsolt 94:10	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3004	5	94	2Móz 22:28		22:27	22:27	22:28	2Móz 22:28	2Móz 22:28	angol=karoli	szo_az_lxx_versben:2Móz 22:27	nem	nem	jo	biztos		vitas
+G3004	15	188	Zsolt 10:6	9:27	10:6	9:27	10:6	Zsolt 10:6	Zsolt 10:6	heber=angol=karoli	szo_az_lxx_versben:Zsolt 9:27	nem	nem	jo	biztos	zsoltar_lxx_fejezet	vitas
+G3004	15	189	Zsolt 13:1		14:1	13:1	14:1	Zsolt 14:1	Zsolt 13:1	lxx	szo_az_lxx_versben:Zsolt 13:1	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3011	4	5	Neh 10:39		10:40	10:40	10:39	Neh 10:39	Neh 10:39	angol=karoli	szo_az_lxx_versben:Neh 10:40	nem	nem	jo	biztos		vitas
+G3011	4	9	Zsolt 103:4		104:4	103:4	104:4	Zsolt 104:4	Zsolt 103:4	lxx	szo_az_lxx_versben:Zsolt 103:4	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3022	3	11	Préd 9:8		9:8	9:8	9:8	Préd 9:10	Préd 9:8	heber=lxx=angol	szo_az_lxx_versben:Préd 9:8	nem	nem	teves_cel	biztos		vitas
+G3023	4	11	Náh 2:13		2:13;2:14	2:13;2:14	2:12;2:13		Náh 2:13	nem_eldontheto	a szó több eltérő versben is áll	nem	nem	nyitott	ketes		vitas
+G3039	4	1	Jer 31:10		31:10	38:10	31:10	Jer 31:10	Jer 31:10	heber=angol=karoli	szo_az_lxx_versben:Jer 38:10	nem	nem	jo	biztos		vitas
+G3049	4	17	Zsolt 105:31		106:31	105:31	106:31	Zsolt 106:31	Zsolt 105:31	lxx	szo_az_lxx_versben:Zsolt 105:31	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3051	2	5	Zsolt 18:15	19:15	19:15	18:15	19:14	Zsolt 19:15	Zsolt 18:15	lxx	szo_az_lxx_versben:Zsolt 18:15	igen	igen	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3053	5	5	Zsolt 32:10		33:10	32:10	33:10	Zsolt 33:10	Zsolt 32:10	lxx	szo_az_lxx_versben:Zsolt 32:10	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3056	17	241	2Móz 22:8		22:7;22:8	22:7;22:8	22:8;22:9		2Móz 22:8	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G3060	2	3	Péld 25:24		25:24	32:24	25:24	Péld 25:24	Péld 25:24	heber=angol=karoli	szo_az_lxx_versben:Péld 32:24	nem	nem	jo	biztos		vitas
+G3084	4	6	5Móz 13:5		13:6	13:6	13:5	5Móz 13:5	5Móz 13:5	angol=karoli	szo_az_lxx_versben:5Móz 13:6	nem	nem	jo	biztos		vitas
+G3085	2	4	Zsolt 48:9		49:9	48:9	49:8	Zsolt 49:9	Zsolt 48:9	lxx	szo_az_lxx_versben:Zsolt 48:9	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3086	2	4	Zsolt 18:15	19:15	19:15	18:15	19:14	Zsolt 19:15	Zsolt 18:15	lxx	szo_az_lxx_versben:Zsolt 18:15	igen	igen	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3089	2	1	Dán 3:25		3:25	3:92	3:25	Dán 3:25	Dán 3:25	heber=angol=karoli	szo_az_lxx_versben:Dán 3:92	nem	nem	jo	biztos		vitas
+G3113	2	17	Zsolt 137:6		138:6	137:6	138:6	Zsolt 138:6	Zsolt 137:6	lxx	szo_az_lxx_versben:Zsolt 137:6	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3126	2	8	Zsolt 36:3		36:3;36:4;37:3	35:3;35:4;36:3	36:2;36:3;37:3		Zsolt 36:3	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3142	5	22	2Móz 38:26		38:8	38:26	38:8	2Móz 38:8	2Móz 38:26	lxx	szo_az_lxx_versben:2Móz 38:26	nem	nem	teves_cel	biztos		vitas
+G3148	2	3	Péld 26:3		26:3	33:3	26:3	Péld 26:3	Péld 26:3	heber=angol=karoli	szo_az_lxx_versben:Péld 33:3	nem	nem	jo	biztos		vitas
+G3168	2	1	Jer 40:9		33:9	40:9	33:9	Jer 33:9	Jer 40:9	lxx	szo_az_lxx_versben:Jer 40:9	nem	nem	teves_cel	biztos		vitas
+G3172	2	4	Zsolt 144:3		145:3	144:3	145:3	Zsolt 145:3	Zsolt 144:3	lxx	szo_az_lxx_versben:Zsolt 144:3	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3172	2	5	Zsolt 144:6	145:3	145:6	144:6	145:6	Zsolt 145:6	Zsolt 144:6	lxx	szo_az_lxx_versben:Zsolt 144:6	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3172	2	6	Zsolt 145:3		145:3	144:3	145:3	Zsolt 145:3	Zsolt 145:3	heber=angol=karoli	szo_az_lxx_versben:Zsolt 144:3	nem	nem	jo	biztos	zsoltar_lxx_fejezet	vitas
+G3172	2	7	Zsolt 145:6		145:6	144:6	145:6	Zsolt 145:6	Zsolt 145:6	heber=angol=karoli	szo_az_lxx_versben:Zsolt 144:6	nem	nem	jo	biztos	zsoltar_lxx_fejezet	vitas
+G3173	12	190	2Krón 2:5		2:4	2:4	2:5	2Krón 2:5	2Krón 2:5	angol=karoli	szo_az_lxx_versben:2Krón 2:4	nem	nem	jo	biztos		vitas
+G3173	12	191	2Krón 2:9		2:8	2:8	2:9	2Krón 2:9	2Krón 2:9	angol=karoli	szo_az_lxx_versben:2Krón 2:8	nem	nem	nincs_link	biztos		vitas
+G3175	2	4	Náh 2:6		2:6	2:6	2:5	Náh 2:5	Náh 2:6	heber=lxx	szo_az_lxx_versben:Náh 2:6	nem	nem	teves_cel	biztos		vitas
+G3180	4	1	2Sám 19:27		19:27;19:28	19:27;19:28	19:26;19:27		2Sám 19:27	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G3198	2	7	Zsolt 109:4		110:4	109:4	110:4	Zsolt 110:4	Zsolt 109:4	lxx	szo_az_lxx_versben:Zsolt 109:4	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3309	4	19	Zsolt 37:19		38:19	37:19	38:18	Zsolt 38:19	Zsolt 37:19	lxx	szo_az_lxx_versben:Zsolt 37:19	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3319	6	9	Jer 44:4	37:4	37:4	44:4	37:4	Jer 37:4	Jer 44:4	lxx	szo_az_lxx_versben:Jer 44:4	igen	igen	teves_cel	biztos		vitas
+G3319	6	10	Zsolt 37:4		37:4;38:4	36:4;37:4	37:4;38:3		Zsolt 37:4	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3319	6	53	4Móz 16:48		17:13	17:13	16:48	4Móz 16:48	4Móz 16:48	angol=karoli	szo_az_lxx_versben:4Móz 17:13	nem	nem	jo	biztos		vitas
+G3319	6	57	1Kir 5:12		5:26	5:26	5:12	1Kir 5:12	1Kir 5:12	angol=karoli	szo_az_lxx_versben:1Kir 5:26	nem	nem	jo	biztos		vitas
+G3338	2	7	Zsolt 109:4		109:4;110:4	108:4;109:4	109:4;110:4		Zsolt 109:4	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet	vitas
+G3344	2	2	Jóel 2:31		3:4	3:4	2:31	Jóel 2:31	Jóel 2:31	angol=karoli	szo_az_lxx_versben:Jóel 3:4	nem	nem	jo	biztos		vitas
+G3349	7	5	Zsolt 130:1		131:1	130:1	131:1	Zsolt 131:1	Zsolt 130:1	lxx	szo_az_lxx_versben:Zsolt 130:1	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3352	2	2	Zsolt 121:3		122:3	121:3	122:3	Zsolt 122:3	Zsolt 121:3	lxx	szo_az_lxx_versben:Zsolt 121:3	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3353	4	6	Zsolt 44:8		45:8	44:8	45:7	Zsolt 45:8	Zsolt 44:8	lxx	szo_az_lxx_versben:Zsolt 44:8	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3376	4	25	Zsolt 80:4		80:4;80:5;81:4	79:4;79:5;80:4	80:3;80:4;81:3		Zsolt 80:4	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3379	4	7	Zsolt 90:12		91:12	90:12	91:12	Zsolt 91:12	Zsolt 90:12	lxx	szo_az_lxx_versben:Zsolt 90:12	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3403	2	13	Zsolt 24:6		25:6	24:6	25:6	Zsolt 25:6	Zsolt 24:6	lxx	szo_az_lxx_versben:Zsolt 24:6	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3403	2	20	Zsolt 24:7		25:7	24:7	25:7	Zsolt 25:7	Zsolt 24:7	lxx	szo_az_lxx_versben:Zsolt 24:7	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3403	2	35	Zsolt 8:5		8:5	8:5	8:4	Zsolt 8:5	Zsolt 8:5	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 8:5	nem	nem	jo	biztos	felirat_vers	vitas
+G3409	2	3	5Móz 23:4		23:5	23:5	23:4	5Móz 23:4	5Móz 23:4	angol=karoli	szo_az_lxx_versben:5Móz 23:5	nem	nem	jo	biztos		vitas
+G3410	3	1	Hós 2:12		2:14	2:14	2:12	Hós 2:11	Hós 2:12	angol	szo_az_lxx_versben:Hós 2:14	nem	nem	teves_cel	biztos		vitas
+G3410	3	2	5Móz 23:18		23:19	23:19	23:18	5Móz 23:18	5Móz 23:18	angol=karoli	szo_az_lxx_versben:5Móz 23:19	nem	nem	jo	biztos		vitas
+G3417	2	6	Zsolt 110:4		111:4	110:4	111:4	Zsolt 111:4	Zsolt 110:4	lxx	szo_az_lxx_versben:Zsolt 110:4	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3429	2	7	Jer 9:2		9:1	9:1	9:2	Jer 9:2	Jer 9:2	angol=karoli	szo_az_lxx_versben:Jer 9:1	nem	nem	jo	biztos		vitas
+G3430	2	6	Hós 2:2		2:4	2:4	2:2	Hós 2:1	Hós 2:2	angol	szo_az_lxx_versben:Hós 2:4	nem	nem	teves_cel	biztos		vitas
+G3431	4	10	5Móz 5:18		5:18	5:17	5:18	5Móz 5:18	5Móz 5:18	heber=angol=karoli	szo_az_lxx_versben:5Móz 5:17	nem	nem	jo	biztos		vitas
+G3456	2	3	Zsolt 79:7		80:7	79:7	80:6	Zsolt 80:7	Zsolt 79:7	lxx	szo_az_lxx_versben:Zsolt 79:7	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3464	2	11	Péld 27:9		27:9	34:9	27:9	Péld 27:9	Péld 27:9	heber=angol=karoli	szo_az_lxx_versben:Péld 34:9	nem	nem	jo	biztos		vitas
+G3464	2	12	Zsolt 132:2		133:2	132:2	133:2	Zsolt 133:2	Zsolt 132:2	lxx	szo_az_lxx_versben:Zsolt 132:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3466	5	32	Dán 4:6		4:6	4:9	4:9	Dán 4:6	Dán 4:6	heber=karoli	szo_az_lxx_versben:Dán 4:9	nem	nem	jo	biztos		vitas
+G3474	2	13	Zsolt 13:1		13:1;13:2;14:1	12:1;12:2;13:1	13:1;14:1		Zsolt 13:1	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3474	2	17	Zsolt 68:8		68:8;68:9;69:8	67:8;67:9;68:8	68:7;68:8;69:7		Zsolt 68:8	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3498	4	17	Jer 9:22		9:21	9:21	9:22	Jer 9:22	Jer 9:22	angol=karoli	szo_az_lxx_versben:Jer 9:21	nem	nem	jo	biztos		vitas
+G3502	2	4	Jób 38:41		38:41	38:41	38:41	Jób 39:3		heber=lxx=angol	szo_az_lxx_versben:Jób 38:41	nem	nem	nincs_link	biztos		vitas
+G3510	2	2	Zsolt 7:10		7:10	7:10	7:9	Zsolt 7:10	Zsolt 7:10	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 7:10	nem	nem	jo	biztos	felirat_vers	vitas
+G3516	3	2	Zsolt 8:3		8:3	8:3	8:2	Zsolt 8:3	Zsolt 8:3	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 8:3	nem	nem	jo	biztos	felirat_vers	vitas
+G3516	5	5	Zsolt 18:8		19:8	18:8	19:7	Zsolt 19:8	Zsolt 18:8	lxx	szo_az_lxx_versben:Zsolt 18:8	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3528	3	17	Zsolt 50:6		51:6	50:6	51:4	Zsolt 51:6	Zsolt 50:6	lxx	szo_az_lxx_versben:Zsolt 50:6	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3551	6	149	Zsolt 81:6		81:6;81:7;82:6	80:6;80:7;81:6	81:5;81:6;82:6		Zsolt 81:6	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3551	6	151	Zsolt 109:4		109:4;110:4	108:4;109:4	109:4;110:4		Zsolt 109:4	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet	vitas
+G3551	6	155	Zsolt 34:19		34:19;34:20;35:19	33:19;33:20;34:19	34:18;34:19;35:19		Zsolt 34:19	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3556	2	3	Zsolt 83:4		84:4	83:4	84:3	Zsolt 84:4	Zsolt 83:4	lxx	szo_az_lxx_versben:Zsolt 83:4	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3570	3	11	Zsolt 16:11		17:11	16:11	17:11	Zsolt 17:11	Zsolt 16:11	lxx	szo_az_lxx_versben:Zsolt 16:11	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3573	3	2	Zsolt 75:7		76:7	75:7	76:6	Zsolt 76:7	Zsolt 75:7	lxx	szo_az_lxx_versben:Zsolt 75:7	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3577	2	2	Zsolt 68:24		68:24;68:25;69:24	67:24;67:25;68:24	68:23;68:24;69:23		Zsolt 68:24	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3584	2	3	Ez 20:47		21:3	21:3	20:47	Ez 20:47	Ez 20:47	angol=karoli	szo_az_lxx_versben:Ez 21:3	nem	nem	jo	biztos		vitas
+G3588	14	118	Péld 26:25		26:25	33:25	26:25	Péld 26:25	Péld 26:25	heber=angol=karoli	szo_az_lxx_versben:Péld 33:25	nem	nem	jo	biztos		vitas
+G3594	4	6	Zsolt 24:5		25:5	24:5	25:5	Zsolt 25:5	Zsolt 24:5	lxx	szo_az_lxx_versben:Zsolt 24:5	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3594	4	8	Zsolt 85:11		86:11	85:11	86:11	Zsolt 86:11	Zsolt 85:11	lxx	szo_az_lxx_versben:Zsolt 85:11	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3598	5	26	Ézs 9:1		8:23	8:23	9:1	Ézs 9:1	Ézs 9:1	angol=karoli	szo_az_lxx_versben:Ézs 8:23	nem	nem	jo	biztos		vitas
+G3598	7	76	Hós 14:9		14:10	14:10	14:9	Hós 14:10	Hós 14:9	angol	szo_az_lxx_versben:Hós 14:10	nem	nem	teves_cel	biztos		vitas
+G3598	7	77	Zsolt 94:10		95:10	94:10	95:10	Zsolt 95:10	Zsolt 94:10	lxx	szo_az_lxx_versben:Zsolt 94:10	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3602	2	2	Jer 38:15		31:15	38:15	31:15	Jer 31:15	Jer 38:15	lxx	szo_az_lxx_versben:Jer 38:15	nem	nem	teves_cel	biztos		vitas
+G3604	2	3	1Krón 6:3		5:29;6:3	5:29;6:3	6:3;6:18		1Krón 6:3	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G3605	2	2	2Móz 8:14		8:10	8:10	8:14	2Móz 8:14	2Móz 8:14	angol=karoli	szo_az_lxx_versben:2Móz 8:10	nem	nem	jo	biztos		vitas
+G3608	2	5	Hós 2:5	2:7	2:7	2:7	2:5	Hós 2:4	Hós 2:5	angol	szo_az_lxx_versben:Hós 2:7	nem	nem	teves_cel	biztos		vitas
+G3618	4	48	Zsolt 27:5		28:5	27:5	28:5	Zsolt 28:5	Zsolt 27:5	lxx	szo_az_lxx_versben:Zsolt 27:5	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3618	4	50	Jer 40:7		33:7	40:7	33:7	Jer 33:7	Jer 40:7	lxx	szo_az_lxx_versben:Jer 40:7	nem	nem	teves_cel	biztos		vitas
+G3625	6	12	Zsolt 9:9		9:9	9:9	9:8	Zsolt 9:9	Zsolt 9:9	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 9:9	nem	nem	jo	biztos	felirat_vers	vitas
+G3651	2	2	3Móz 6:23		6:16;6:23	6:16;6:23	6:23;6:30		3Móz 6:23	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G3651	2	3	Zsolt 50:21		50:21;51:21	49:21;50:21	50:21;51:19		Zsolt 50:21	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3661	2	12	Jób 17:16		17:16	17:16	17:16	Jób 17:15		heber=lxx=angol	szo_az_lxx_versben:Jób 17:16	nem	nem	nincs_link	biztos		vitas
+G3667	3	1	Zsolt 105:20		106:20	105:20	106:20	Zsolt 106:20	Zsolt 105:20	lxx	szo_az_lxx_versben:Zsolt 105:20	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3679	2	6	Zsolt 68:10		69:10	68:10	69:9	Zsolt 69:10	Zsolt 68:10	lxx	szo_az_lxx_versben:Zsolt 68:10	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3699	4	49	Préd 9:10		9:10	9:10	9:10	Préd 9:12	Préd 9:10	heber=lxx=angol	szo_az_lxx_versben:Préd 9:10	nem	nem	teves_cel	biztos		vitas
+G3706	5	8	Jóel 2:28		3:1	3:1	2:28	Jóel 2:28	Jóel 2:28	angol=karoli	szo_az_lxx_versben:Jóel 3:1	nem	nem	jo	biztos		vitas
+G3711	2	3	Péld 29:22		29:22	36:22	29:22	Péld 29:22	Péld 29:22	heber=angol=karoli	szo_az_lxx_versben:Péld 36:22	nem	nem	jo	biztos		vitas
+G3717	4	3	Péld 12:15		12:15	12:15	12:15	Péld 12:14	Péld 12:15	heber=lxx=angol	szo_az_lxx_versben:Péld 12:15	nem	nem	teves_cel	biztos		vitas
+G3722	2	4	Jer 33:5		26:5	33:5	26:5	Jer 26:5	Jer 33:5	lxx	szo_az_lxx_versben:Jer 33:5	nem	nem	teves_cel	biztos		vitas
+G3749	2	5	Jer 39:14		32:14	39:14	32:14	Jer 32:14	Jer 39:14	lxx	szo_az_lxx_versben:Jer 39:14	nem	nem	teves_cel	biztos		vitas
+G3754	4	132	Zsolt 8:5		8:5	8:5	8:4	Zsolt 8:5	Zsolt 8:5	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 8:5	nem	nem	jo	biztos	felirat_vers	vitas
+G3759	2	20	Ézs 3:9		3:9	3:9	3:9	Ézs 3:10	Ézs 3:9	heber=lxx=angol	szo_az_lxx_versben:Ézs 3:9	nem	nem	teves_cel	biztos		vitas
+G3772	4	23	Préd 2:3		2:2;2:3	2:2;2:3	2:2;2:3		Préd 2:3	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G3772	4	36	Zsolt 103:2		104:2	103:2	104:2	Zsolt 104:2	Zsolt 103:2	lxx	szo_az_lxx_versben:Zsolt 103:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3772	5	66	Zsolt 8:9		8:9	8:9	8:8	Zsolt 8:9	Zsolt 8:9	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 8:9	nem	nem	jo	biztos	felirat_vers	vitas
+G3772	6	100	Jer 33:22		26:22;33:22	33:22	26:22		Jer 33:22	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G3772	7	110	Zsolt 10:4		11:4	10:4	11:4	Zsolt 11:4	Zsolt 10:4	lxx	szo_az_lxx_versben:Zsolt 10:4	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3772	7	186	Zsolt 95:11		96:11	95:11	96:11	Zsolt 96:11	Zsolt 95:11	lxx	szo_az_lxx_versben:Zsolt 95:11	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3772	7	189	Dán 4:23		4:20	4:23	4:23	Dán 4:20	Dán 4:23	lxx=angol	szo_az_lxx_versben:Dán 4:23	nem	nem	teves_cel	biztos		vitas
+G3785	2	4	Zsolt 118:5		118:5;119:5	117:5;118:5	118:5;119:5		Zsolt 118:5	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet	vitas
+G3788	2	25	Péld 28:22		28:22	35:22	28:22		Péld 28:22	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G3788	2	41	Zsolt 10:4		11:4	10:4	11:4	Zsolt 11:4	Zsolt 10:4	lxx	szo_az_lxx_versben:Zsolt 10:4	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3802	2	1	Préd 9:12		9:12	9:12	9:12	Préd 9:14	Préd 9:12	heber=lxx=angol	szo_az_lxx_versben:Préd 9:12	nem	nem	teves_cel	biztos		vitas
+G3803	3	3	Zsolt 90:3		91:3	90:3	91:3	Zsolt 91:3	Zsolt 90:3	lxx	szo_az_lxx_versben:Zsolt 90:3	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3803	4	6	Zsolt 68:23		69:23	68:23	69:22	Zsolt 69:23	Zsolt 68:23	lxx	szo_az_lxx_versben:Zsolt 68:23	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3803	4	8	Péld 12:13		12:13	12:13	12:13	Péld 12:12	Péld 12:13	heber=lxx=angol	szo_az_lxx_versben:Péld 12:13	nem	nem	teves_cel	biztos		vitas
+G3803	4	9	Péld 29:6		29:6	36:6	29:6	Péld 29:6	Péld 29:6	heber=angol=karoli	szo_az_lxx_versben:Péld 36:6	nem	nem	jo	biztos		vitas
+G3811	6	11	Péld 29:17		29:17	36:17	29:17	Péld 29:17	Péld 29:17	heber=angol=karoli	szo_az_lxx_versben:Péld 36:17	nem	nem	jo	biztos		vitas
+G3816	4	26	Zsolt 68:18		69:18	68:18	69:17	Zsolt 69:18	Zsolt 68:18	lxx	szo_az_lxx_versben:Zsolt 68:18	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3816	4	27	Zsolt 112:1		113:1	112:1	113:1	Zsolt 113:1	Zsolt 112:1	lxx	szo_az_lxx_versben:Zsolt 112:1	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3816	4	34	Zsolt 17:1		18:1	17:1		Zsolt 18:1	Zsolt 17:1	lxx	szo_az_lxx_versben:Zsolt 17:1	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3822	3	3	5Móz 29:5		29:4	29:4	29:5	5Móz 29:5	5Móz 29:5	angol=karoli	szo_az_lxx_versben:5Móz 29:4	nem	nem	jo	biztos		vitas
+G3831	4	3	Hós 2:11		2:13	2:13	2:11	Hós 2:10	Hós 2:11	angol	szo_az_lxx_versben:Hós 2:13	nem	nem	teves_cel	biztos		vitas
+G3835	3	2	Péld 28:2		28:2	35:2	28:2	Péld 28:2	Péld 28:2	heber=angol=karoli	szo_az_lxx_versben:Péld 35:2	nem	nem	jo	biztos		vitas
+G3844	3	1	1Sám 17:30		17:30				1Sám 17:30	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G3844	9	79	1Kir 20:1		21:1	20:1	21:1	1Kir 21:1	1Kir 20:1	lxx	szo_az_lxx_versben:1Kir 20:1	nem	nem	teves_cel	biztos		vitas
+G3844	19	176	Zsolt 44:8		45:8	44:8	45:7	Zsolt 45:8	Zsolt 44:8	lxx	szo_az_lxx_versben:Zsolt 44:8	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3847	2	9	Zsolt 100:3		101:3	100:3	101:3	Zsolt 101:3	Zsolt 100:3	lxx	szo_az_lxx_versben:Zsolt 100:3	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3855	9	11	Zsolt 143:5		143:5;144:5	142:5;143:5	143:5;144:5		Zsolt 143:5	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet	vitas
+G3857	4	2	Préd 2:5		2:5	2:5	2:5	Préd 2:6	Préd 2:5	heber=lxx=angol	szo_az_lxx_versben:Préd 2:5	nem	nem	teves_cel	biztos		vitas
+G3860	4	62	Jer 33:24		26:24	33:24	26:24	Jer 26:24	Jer 33:24	lxx	szo_az_lxx_versben:Jer 33:24	nem	nem	teves_cel	biztos		vitas
+G3863	4	7	Zsolt 36:1		37:1	36:1	37:1	Zsolt 37:1	Zsolt 36:1	lxx	szo_az_lxx_versben:Zsolt 36:1	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3863	4	8	Zsolt 36:7		37:7	36:7	37:7	Zsolt 37:7	Zsolt 36:7	lxx	szo_az_lxx_versben:Zsolt 36:7	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3863	4	9	Zsolt 37:1		37:1	36:1	37:1	Zsolt 37:1	Zsolt 37:1	heber=angol=karoli	szo_az_lxx_versben:Zsolt 36:1	nem	nem	jo	biztos	zsoltar_lxx_fejezet	vitas
+G3863	4	10	Zsolt 37:7		37:7	36:7	37:7	Zsolt 37:7	Zsolt 37:7	heber=angol=karoli	szo_az_lxx_versben:Zsolt 36:7	nem	nem	jo	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3866	2	4	3Móz 6:2		5:21	5:21	6:2	3Móz 6:2	3Móz 6:2	angol=karoli	szo_az_lxx_versben:3Móz 5:21	nem	nem	jo	biztos		vitas
+G3866	2	5	3Móz 6:4		5:23	5:23	6:4	3Móz 6:4	3Móz 6:4	angol=karoli	szo_az_lxx_versben:3Móz 5:23	nem	nem	nincs_link	biztos		vitas
+G3866	2	6	3Móz 6:2		5:21	5:21	6:2	3Móz 6:2	3Móz 6:2	angol=karoli	szo_az_lxx_versben:3Móz 5:21	nem	nem	jo	biztos		vitas
+G3880	5	38	Dán 5:31		6:1	6:1	5:31	Dán 5:31	Dán 5:31	angol=karoli	szo_az_lxx_versben:Dán 6:1	nem	nem	jo	biztos		vitas
+G3886	2	9	Jer 27:15		50:15	27:15	50:15	Jer 50:15	Jer 27:15	lxx	szo_az_lxx_versben:Jer 27:15	nem	nem	teves_cel	biztos		vitas
+G3886	2	10	Jer 50:15		50:15	27:15	50:15	Jer 50:15	Jer 50:15	heber=angol=karoli	szo_az_lxx_versben:Jer 27:15	nem	nem	jo	biztos		vitas
+G3886	2	11	Jer 50:43		50:43	27:43	50:43	Jer 50:43	Jer 50:43	heber=angol=karoli	szo_az_lxx_versben:Jer 27:43	nem	nem	jo	biztos		vitas
+G3893	2	2	Zsolt 105:7		106:7	105:7	106:7	Zsolt 106:7	Zsolt 105:7	lxx	szo_az_lxx_versben:Zsolt 105:7	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3893	2	4	Jer 51:3		44:3	51:3	44:3	Jer 44:3	Jer 51:3	lxx	szo_az_lxx_versben:Jer 51:3	nem	nem	teves_cel	biztos		vitas
+G3893	2	5	Jer 51:8		44:8	51:8	44:8	Jer 44:8	Jer 51:8	lxx	szo_az_lxx_versben:Jer 51:8	nem	nem	teves_cel	biztos		vitas
+G3893	2	6	Jer 44:3		44:3	51:3	44:3	Jer 44:3	Jer 44:3	heber=angol=karoli	szo_az_lxx_versben:Jer 51:3	nem	nem	jo	biztos		vitas
+G3893	2	7	Jer 44:8		44:8	51:8	44:8	Jer 44:8	Jer 44:8	heber=angol=karoli	szo_az_lxx_versben:Jer 51:8	nem	nem	jo	biztos		vitas
+G3893	2	8	Zsolt 5:11		5:11	5:11	5:10	Zsolt 5:11	Zsolt 5:11	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 5:11	nem	nem	jo	biztos	felirat_vers	vitas
+G3894	2	3	Zsolt 94:8		95:8	94:8	95:8	Zsolt 95:8	Zsolt 94:8	lxx	szo_az_lxx_versben:Zsolt 94:8	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3906	3	2	Zsolt 36:12		37:12	36:12	37:12	Zsolt 37:12	Zsolt 36:12	lxx	szo_az_lxx_versben:Zsolt 36:12	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3908	6	22	Zsolt 30:6		31:6	30:6	31:5	Zsolt 31:6	Zsolt 30:6	lxx	szo_az_lxx_versben:Zsolt 30:6	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3927	2	5	Zsolt 38:13		39:13	38:13	39:12	Zsolt 39:13	Zsolt 38:13	lxx	szo_az_lxx_versben:Zsolt 38:13	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3928	5	29	Jer 41:18		34:18	41:18	34:18	Jer 34:18	Jer 41:18	lxx	szo_az_lxx_versben:Jer 41:18	nem	nem	teves_cel	biztos		vitas
+G3940	2	2	Zsolt 119:5		120:5	119:5	120:5	Zsolt 120:5	Zsolt 119:5	lxx	szo_az_lxx_versben:Zsolt 119:5	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3942	3	2	Péld 25:1		25:1	32:1	25:1		Péld 25:1	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G3947	4	5	Zsolt 105:29		106:29	105:29	106:29	Zsolt 106:29	Zsolt 105:29	lxx	szo_az_lxx_versben:Zsolt 105:29	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3948	4	3	5Móz 29:28		29:27	29:27	29:28	5Móz 29:28	5Móz 29:28	angol=karoli	szo_az_lxx_versben:5Móz 29:27	nem	nem	jo	biztos		vitas
+G3957	2	1	Jer 38:8		31:8;38:8	38:8;45:8	31:8;38:8		Jer 38:8	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G3961	3	5	Jer 31:33		48:33	31:33	48:33	Jer 48:33	Jer 31:33	lxx	szo_az_lxx_versben:Jer 31:33	nem	nem	teves_cel	biztos		vitas
+G3961	4	8	Zsolt 90:13		90:13;91:13	89:13;90:13	90:13;91:13		Zsolt 90:13	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet	vitas
+G3962	5	35	Zsolt 21:5		22:5	21:5	22:4	Zsolt 22:5	Zsolt 21:5	lxx	szo_az_lxx_versben:Zsolt 21:5	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3973	2	3	Zsolt 33:14		34:14	33:14	34:13	Zsolt 34:14	Zsolt 33:14	lxx	szo_az_lxx_versben:Zsolt 33:14	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G3985	8	44	Zsolt 77:56		78:56	77:56	78:56	Zsolt 78:56		lxx	szo_az_lxx_versben:Zsolt 77:56	nem	nem	nincs_link	biztos	zsoltar_lxx_fejezet	vitas
+G3986	4	22	5Móz 29:3		29:2	29:2	29:3	5Móz 29:3	5Móz 29:3	angol=karoli	szo_az_lxx_versben:5Móz 29:2	nem	nem	jo	biztos		vitas
+G3986	5	26	Zsolt 94:8		95:8	94:8	95:8	Zsolt 95:8	Zsolt 94:8	lxx	szo_az_lxx_versben:Zsolt 94:8	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G3998	2	2	2Móz 22:25		22:24	22:24	22:25	2Móz 22:25	2Móz 22:25	angol=karoli	szo_az_lxx_versben:2Móz 22:24	nem	nem	jo	biztos		vitas
+G3998	2	3	Péld 29:7		29:7	36:7	29:7	Péld 29:7	Péld 29:7	heber=angol=karoli	szo_az_lxx_versben:Péld 36:7	nem	nem	jo	biztos		vitas
+G4009	3	4	Zsolt 71:8		72:8	71:8	72:8	Zsolt 72:8	Zsolt 71:8	lxx	szo_az_lxx_versben:Zsolt 71:8	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G4012	6	62	Zsolt 39:7		40:7	39:7	40:6	Zsolt 40:7	Zsolt 39:7	lxx	szo_az_lxx_versben:Zsolt 39:7	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4012	6	64	3Móz 6:25		6:18	6:18	6:25	3Móz 6:25	3Móz 6:25	angol=karoli	szo_az_lxx_versben:3Móz 6:18	nem	nem	jo	biztos		vitas
+G4036	2	6	Zsolt 41:6		42:6	41:6	42:5	Zsolt 42:6	Zsolt 41:6	lxx	szo_az_lxx_versben:Zsolt 41:6	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4036	2	7	Zsolt 41:12	42:6	42:12	41:12	42:11	Zsolt 42:12	Zsolt 41:12	lxx	szo_az_lxx_versben:Zsolt 41:12	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4036	2	8	Zsolt 42:6		42:6	41:6	42:5	Zsolt 42:6	Zsolt 42:6	heber=karoli	szo_az_lxx_versben:Zsolt 41:6	nem	nem	jo	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4036	2	9	Zsolt 42:12		42:12	41:12	42:11	Zsolt 42:12	Zsolt 42:12	heber=karoli	szo_az_lxx_versben:Zsolt 41:12	nem	nem	jo	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4040	2	4	Jer 30:5		30:5;49:11	30:5;37:5	30:5;49:11		Jer 30:5	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G4050	4	5	Préd 2:13		2:13	2:13	2:13	Préd 2:14	Préd 2:13	heber=lxx=angol	szo_az_lxx_versben:Préd 2:13	nem	nem	teves_cel	biztos		vitas
+G4050	4	6	Préd 10:10		10:10	10:10	10:10	Préd 10:7	Préd 10:10	heber=lxx=angol	szo_az_lxx_versben:Préd 10:10	nem	nem	teves_cel	biztos		vitas
+G4050	5	8	Préd 2:11		2:11	2:11	2:11	Préd 2:12	Préd 2:11	heber=lxx=angol	szo_az_lxx_versben:Préd 2:11	nem	nem	teves_cel	biztos		vitas
+G4080	2	1	Zak 2:2		2:6	2:6	2:2	Zak 2:2	Zak 2:2	angol=karoli	szo_az_lxx_versben:Zak 2:6	nem	nem	jo	biztos		vitas
+G4083	2	3	1Kir 7:3	7:15	7:15	7:3	7:15	1Kir 7:15	1Kir 7:3	lxx	szo_az_lxx_versben:1Kir 7:3	igen	igen	teves_cel	biztos		vitas
+G4087	4	5	Jer 44:15		37:15	44:15	37:15	Jer 37:15	Jer 44:15	lxx	szo_az_lxx_versben:Jer 44:15	nem	nem	teves_cel	biztos		vitas
+G4088	2	3	5Móz 29:18		29:17	29:17	29:18	5Móz 29:18	5Móz 29:18	angol=karoli	szo_az_lxx_versben:5Móz 29:17	nem	nem	jo	biztos		vitas
+G4097	2	13	1Kir 20:25		21:25	20:25	21:25	1Kir 21:25	1Kir 20:25	lxx	szo_az_lxx_versben:1Kir 20:25	nem	nem	teves_cel	biztos		vitas
+G4098	7	92	Jer 28:8		51:8	28:8	51:8	Jer 51:8	Jer 28:8	lxx	szo_az_lxx_versben:Jer 28:8	nem	nem	teves_cel	biztos		vitas
+G4129	3	13	Dán 6:25		6:26	6:26	6:25	Dán 6:25	Dán 6:25	angol=karoli	szo_az_lxx_versben:Dán 6:26	nem	nem	jo	biztos		vitas
+G4130	2	28	Jób 39:2		38:40;39:2	38:40;39:2	38:40;39:2		Jób 39:2	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G4132	2	2	Jób 40:18		40:23	40:23	40:23	Jób 40:18	Jób 40:18	karoli	szo_az_lxx_versben:Jób 40:23	nem	nem	jo	biztos		vitas
+G4138	4	5	Zsolt 23:1		24:1	23:1	24:1	Zsolt 24:1	Zsolt 23:1	lxx	szo_az_lxx_versben:Zsolt 23:1	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G4138	4	8	Zsolt 95:11		96:11	95:11	96:11	Zsolt 96:11	Zsolt 95:11	lxx	szo_az_lxx_versben:Zsolt 95:11	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G4150	2	8	Zsolt 50:4		51:4	50:4	51:2	Zsolt 51:4	Zsolt 50:4	lxx	szo_az_lxx_versben:Zsolt 50:4	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4150	2	9	Zsolt 50:9	51:4	51:9	50:9	51:7	Zsolt 51:9	Zsolt 50:9	lxx	szo_az_lxx_versben:Zsolt 50:9	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4150	2	10	Zsolt 51:4		51:4	50:4	51:2	Zsolt 51:4	Zsolt 51:4	heber=karoli	szo_az_lxx_versben:Zsolt 50:4	nem	nem	jo	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4150	2	11	Zsolt 51:9		51:9	50:9	51:7	Zsolt 51:9	Zsolt 51:9	heber=karoli	szo_az_lxx_versben:Zsolt 50:9	nem	nem	jo	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4151	4	6	Zsolt 103:4		104:4	103:4	104:4	Zsolt 104:4	Zsolt 103:4	lxx	szo_az_lxx_versben:Zsolt 103:4	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G4151	5	8	Zsolt 32:6		33:6	32:6	33:6	Zsolt 33:6	Zsolt 32:6	lxx	szo_az_lxx_versben:Zsolt 32:6	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G4151	13	135	Zsolt 50:13		51:13	50:13	51:11	Zsolt 51:13	Zsolt 50:13	lxx	szo_az_lxx_versben:Zsolt 50:13	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4151	13	472	Zsolt 105:33		106:33	105:33	106:33	Zsolt 106:33	Zsolt 105:33	lxx	szo_az_lxx_versben:Zsolt 105:33	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G4157	4	5	Jób 37:9		37:10	37:10	37:10	Jób 37:9	Jób 37:9	karoli	szo_az_lxx_versben:Jób 37:10	nem	nem	jo	biztos		vitas
+G4160	7	53	Mik 5:15		5:14	5:14	5:15	Mik 5:15	Mik 5:15	angol=karoli	szo_az_lxx_versben:Mik 5:14	nem	nem	jo	biztos		vitas
+G4160	19	276	2Krón 14:3	14:4	14:3	14:3	14:4	2Krón 14:4	2Krón 14:3	heber=lxx	szo_az_lxx_versben:2Krón 14:3	igen	igen	teves_cel	biztos		vitas
+G4165	4	9	Mik 5:6		5:5	5:5	5:6	Mik 5:6	Mik 5:6	angol=karoli	szo_az_lxx_versben:Mik 5:5	nem	nem	jo	biztos		vitas
+G4172	3	21	Zsolt 47:2		48:2	47:2	48:1	Zsolt 48:2	Zsolt 47:2	lxx	szo_az_lxx_versben:Zsolt 47:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4202	3	19	Hós 2:2	2:4	2:4	2:4	2:2	Hós 2:1	Hós 2:2	angol	szo_az_lxx_versben:Hós 2:4	nem	nem	teves_cel	biztos		vitas
+G4221	4	18	Zsolt 15:5		16:5	15:5	16:5	Zsolt 16:5	Zsolt 15:5	lxx	szo_az_lxx_versben:Zsolt 15:5	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G4221	4	19	Zsolt 22:5		23:5	22:5	23:5	Zsolt 23:5	Zsolt 22:5	lxx	szo_az_lxx_versben:Zsolt 22:5	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4221	4	20	Zsolt 115:13		115:13	113:21	115:13		Zsolt 115:13	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet	vitas
+G4221	4	21	Zsolt 10:6		11:6	10:6	11:6	Zsolt 11:6	Zsolt 10:6	lxx	szo_az_lxx_versben:Zsolt 10:6	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G4221	4	22	Zsolt 74:9		75:9	74:9	75:8	Zsolt 75:9	Zsolt 74:9	lxx	szo_az_lxx_versben:Zsolt 74:9	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4236	2	23	Zsolt 44:4		44:4;44:5;45:4	43:4;43:5;44:4	44:3;44:4;45:3		Zsolt 44:4	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4237	2	2	2Móz 8:14		8:10;8:14	8:10;8:14	8:14;8:18		2Móz 8:14	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G4241	4	2	Zsolt 32:1		33:1	32:1	33:1	Zsolt 33:1	Zsolt 32:1	lxx	szo_az_lxx_versben:Zsolt 32:1	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G4286	3	2	2Móz 39:18	38:36	39:18;39:41	36:25;39:18	39:18;39:41		2Móz 39:18	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G4286	3	3	1Kir 7:48		7:11;7:48	7:34;7:48	7:11;7:48		1Kir 7:48	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G4286	3	9	Neh 10:33		10:33;10:34	10:33;10:34	10:32;10:33		Neh 10:33	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G4308	4	4	Zsolt 15:8		16:8	15:8	16:8	Zsolt 16:8		lxx	szo_az_lxx_versben:Zsolt 15:8	nem	nem	nincs_link	biztos	zsoltar_lxx_fejezet	vitas
+G4314	5	108	1Móz 32:30		32:31	32:31	32:30	1Móz 32:30	1Móz 32:30	angol=karoli	szo_az_lxx_versben:1Móz 32:31	nem	nem	jo	biztos		vitas
+G4315	2	2	Zsolt 92:1		93:1	92:1	93:1	Zsolt 93:1	Zsolt 92:1	lxx	szo_az_lxx_versben:Zsolt 92:1	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4317	4	8	Jer 26:3		46:3	26:3	46:3	Jer 46:3	Jer 26:3	lxx	szo_az_lxx_versben:Jer 26:3	nem	nem	teves_cel	biztos		vitas
+G4320	2	2	Péld 25:7		25:7	32:7	25:7		Péld 25:7	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G4327	3	4	1Krón 12:18		12:19	12:19	12:18	1Krón 12:18	1Krón 12:18	angol=karoli	szo_az_lxx_versben:1Krón 12:19	nem	nem	jo	biztos		vitas
+G4342	2	10	4Móz 13:21	13:20	13:20	13:20	13:20	4Móz 13:21	4Móz 13:21	karoli	szo_az_lxx_versben:4Móz 13:20	nem	nem	jo	biztos		vitas
+G4350	2	5	Zsolt 90:12		91:12	90:12	91:12	Zsolt 91:12	Zsolt 90:12	lxx	szo_az_lxx_versben:Zsolt 90:12	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G4355	5	12	Zsolt 26:10		27:10	26:10	27:10	Zsolt 27:10	Zsolt 26:10	lxx	szo_az_lxx_versben:Zsolt 26:10	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G4355	5	13	Zsolt 64:5		65:5	64:5	65:4	Zsolt 65:5	Zsolt 64:5	lxx	szo_az_lxx_versben:Zsolt 64:5	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4360	2	3	Zsolt 94:10		95:10	94:10	95:10	Zsolt 95:10	Zsolt 94:10	lxx	szo_az_lxx_versben:Zsolt 94:10	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G4376	2	7	Zsolt 39:7		40:7	39:7	40:6	Zsolt 40:7	Zsolt 39:7	lxx	szo_az_lxx_versben:Zsolt 39:7	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4383	4	43	1Móz 32:30		32:31	32:31	32:30	1Móz 32:30	1Móz 32:30	angol=karoli	szo_az_lxx_versben:1Móz 32:31	nem	nem	jo	biztos		vitas
+G4383	5	58	Zsolt 33:17		34:17	33:17	34:16	Zsolt 34:17	Zsolt 33:17	lxx	szo_az_lxx_versben:Zsolt 33:17	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4383	7	83	Zsolt 103:30		104:30	103:30	104:30	Zsolt 104:30		lxx	szo_az_lxx_versben:Zsolt 103:30	nem	nem	nincs_link	biztos	zsoltar_lxx_fejezet	vitas
+G4395	2	10	Jer 33:9		26:9	33:9	26:9	Jer 26:9	Jer 33:9	lxx	szo_az_lxx_versben:Jer 33:9	nem	nem	teves_cel	biztos		vitas
+G4395	2	11	Jer 33:11		26:11	33:11	26:11	Jer 26:11	Jer 33:11	lxx	szo_az_lxx_versben:Jer 33:11	nem	nem	teves_cel	biztos		vitas
+G4395	2	12	Jer 33:20		26:20	33:20	26:20	Jer 26:20	Jer 33:20	lxx	szo_az_lxx_versben:Jer 33:20	nem	nem	teves_cel	biztos		vitas
+G4395	2	13	Jer 26:9		26:9	33:9	26:9	Jer 26:9	Jer 26:9	heber=angol=karoli	szo_az_lxx_versben:Jer 33:9	nem	nem	jo	biztos		vitas
+G4395	2	14	Jer 26:11		26:11	33:11	26:11	Jer 26:11	Jer 26:11	heber=angol=karoli	szo_az_lxx_versben:Jer 33:11	nem	nem	jo	biztos		vitas
+G4395	2	15	Jer 26:20		26:20	33:20	26:20	Jer 26:20	Jer 26:20	heber=angol=karoli	szo_az_lxx_versben:Jer 33:20	nem	nem	jo	biztos		vitas
+G4395	2	16	Jer 35:8		28:8	35:8	28:8	Jer 28:8	Jer 35:8	lxx	szo_az_lxx_versben:Jer 35:8	nem	nem	teves_cel	biztos		vitas
+G4416	4	7	2Móz 22:29		22:28	22:28	22:29	2Móz 22:29	2Móz 22:29	angol=karoli	szo_az_lxx_versben:2Móz 22:28	nem	nem	jo	biztos		vitas
+G4416	4	9	2Sám 19:43		19:44	19:44	19:43	2Sám 19:43	2Sám 19:43	angol=karoli	szo_az_lxx_versben:2Sám 19:44	nem	nem	jo	biztos		vitas
+G4416	4	14	Jer 38:9		31:9	38:9	31:9	Jer 31:9	Jer 38:9	lxx	szo_az_lxx_versben:Jer 38:9	nem	nem	teves_cel	biztos		vitas
+G4418	2	2	Zsolt 40:10		40:10;40:11;41:10	39:10;39:11;40:10	40:9;40:10;41:9		Zsolt 40:10	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4419	4	5	1Sám 24:5		24:5;24:6	24:5;24:6	24:4;24:5		1Sám 24:5	nem_eldontheto	a szó több eltérő versben is áll	nem	nem	nyitott	ketes		vitas
+G4433	2	3	Zsolt 78:8		79:8	78:8	79:8	Zsolt 79:8	Zsolt 78:8	lxx	szo_az_lxx_versben:Zsolt 78:8	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G4433	2	5	Zsolt 33:11		34:11	33:11	34:10	Zsolt 34:11	Zsolt 33:11	lxx	szo_az_lxx_versben:Zsolt 33:11	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4448	4	9	Zsolt 11:7		12:7	11:7	12:6	Zsolt 12:7	Zsolt 11:7	lxx	szo_az_lxx_versben:Zsolt 11:7	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4451	2	3	Péld 27:21		27:21	34:21	27:21	Péld 27:21	Péld 27:21	heber=angol=karoli	szo_az_lxx_versben:Péld 34:21	nem	nem	jo	biztos		vitas
+G4464	2	2	4Móz 17:2		17:17	17:17	17:2	4Móz 17:2	4Móz 17:2	angol=karoli	szo_az_lxx_versben:4Móz 17:17	nem	nem	jo	biztos		vitas
+G4464	2	16	Zsolt 45:8		45:8;45:9;46:8	44:8;44:9;45:8	45:7;45:8;46:7		Zsolt 45:8	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4464	2	20	Zsolt 45:8		45:8;45:9;46:8	44:8;44:9;45:8	45:7;45:8;46:7		Zsolt 45:8	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4471	2	2	Jer 38:15		31:15	38:15	31:15	Jer 31:15	Jer 38:15	lxx	szo_az_lxx_versben:Jer 38:15	nem	nem	teves_cel	biztos		vitas
+G4472	4	8	Zsolt 50:9		51:9	50:9	51:7	Zsolt 51:9	Zsolt 50:9	lxx	szo_az_lxx_versben:Zsolt 50:9	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4472	4	9	3Móz 6:27		6:20	6:20	6:27	3Móz 6:27	3Móz 6:27	angol=karoli	szo_az_lxx_versben:3Móz 6:20	nem	nem	jo	biztos		vitas
+G4478	2	2	Jer 38:15		31:15	38:15	31:15	Jer 31:15	Jer 38:15	lxx	szo_az_lxx_versben:Jer 38:15	nem	nem	teves_cel	biztos		vitas
+G4518	2	3	Zsolt 21:2		21:2;21:3;22:2	20:2;20:3;21:2	21:1;21:2;22:1		Zsolt 21:2	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4532	2	3	Zsolt 76:3		76:3;76:4;77:3	75:3;75:4;76:3	76:2;76:3;77:2		Zsolt 76:3	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4532	2	6	Zsolt 76:3		76:3;76:4;77:3	75:3;75:4;76:3	76:2;76:3;77:2		Zsolt 76:3	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4556	2	2	2Móz 36:17	39:10	39:10	36:17	39:10	2Móz 39:10	2Móz 36:17	lxx	szo_az_lxx_versben:2Móz 36:17	igen	igen	teves_cel	biztos		vitas
+G4556	2	3	2Móz 39:10		39:10	36:17	39:10	2Móz 39:10	2Móz 39:10	heber=angol=karoli	szo_az_lxx_versben:2Móz 36:17	nem	nem	jo	biztos		vitas
+G4561	3	13	Zsolt 26:2		27:2	26:2	27:2	Zsolt 27:2	Zsolt 26:2	lxx	szo_az_lxx_versben:Zsolt 26:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G4561	8	92	Zsolt 55:5		56:5	55:5	56:4	Zsolt 56:5	Zsolt 55:5	lxx	szo_az_lxx_versben:Zsolt 55:5	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4593	2	2	Zsolt 4:7		4:7	4:7	4:6	Zsolt 4:7	Zsolt 4:7	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 4:7	nem	nem	jo	biztos	felirat_vers	vitas
+G4595	2	1	Jób 40:7	40:12	40:12	40:12	40:12	Jób 40:7	Jób 40:7	karoli	szo_az_lxx_versben:Jób 40:12	nem	nem	jo	biztos		vitas
+G4618	2	4	Jer 26:21		46:21	26:21	46:21	Jer 46:21	Jer 26:21	lxx	szo_az_lxx_versben:Jer 26:21	nem	nem	teves_cel	biztos		vitas
+G4618	2	5	1Kir 4:23		5:3	5:3	4:23	1Kir 4:23	1Kir 4:23	angol=karoli	szo_az_lxx_versben:1Kir 5:3	nem	nem	jo	biztos		vitas
+G4622	2	1	Zsolt 102:14		102:14	101:14	102:13	Zsolt 102:14	Zsolt 102:14	heber=karoli	szo_az_lxx_versben:Zsolt 101:14	nem	nem	jo	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4622	2	2	Zsolt 102:17		102:17	101:17	102:16	Zsolt 102:17	Zsolt 102:17	heber=karoli	szo_az_lxx_versben:Zsolt 101:17	nem	nem	jo	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4622	2	3	Zsolt 136:1		137:1	136:1	137:1	Zsolt 137:1	Zsolt 136:1	lxx	szo_az_lxx_versben:Zsolt 136:1	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G4624	5	24	Zsolt 63:9		63:9;63:10;64:9	62:9;62:10;63:9	63:8;63:9;64:8		Zsolt 63:9	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4625	4	18	Zsolt 68:23		69:23	68:23	69:22	Zsolt 69:23	Zsolt 68:23	lxx	szo_az_lxx_versben:Zsolt 68:23	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4638	2	2	Zsolt 14:1		15:1	14:1	15:1	Zsolt 15:1	Zsolt 14:1	lxx	szo_az_lxx_versben:Zsolt 14:1	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G4638	2	3	Zsolt 25:8		26:8	25:8	26:8	Zsolt 26:8	Zsolt 25:8	lxx	szo_az_lxx_versben:Zsolt 25:8	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G4638	2	4	Zsolt 42:3		43:3	42:3	43:3	Zsolt 43:3	Zsolt 42:3	lxx	szo_az_lxx_versben:Zsolt 42:3	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4638	2	5	Zsolt 45:5		46:5	45:5	46:4	Zsolt 46:5	Zsolt 45:5	lxx	szo_az_lxx_versben:Zsolt 45:5	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4639	3	6	Ézs 9:1		9:1	9:1	9:2	Ézs 9:2	Ézs 9:1	heber=lxx	szo_az_lxx_versben:Ézs 9:1	nem	nem	teves_cel	biztos		vitas
+G4640	2	5	Zsolt 113:4		114:4	113:4	114:4	Zsolt 114:4	Zsolt 113:4	lxx	szo_az_lxx_versben:Zsolt 113:4	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G4640	2	6	Zsolt 113:6	114:4	114:6	113:6	114:6	Zsolt 114:6	Zsolt 113:6	lxx	szo_az_lxx_versben:Zsolt 113:6	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G4640	2	7	Zsolt 114:4		114:4	113:4	114:4	Zsolt 114:4	Zsolt 114:4	heber=angol=karoli	szo_az_lxx_versben:Zsolt 113:4	nem	nem	jo	biztos	zsoltar_lxx_fejezet	vitas
+G4640	2	8	Zsolt 114:6		114:6	113:6	114:6	Zsolt 114:6	Zsolt 114:6	heber=angol=karoli	szo_az_lxx_versben:Zsolt 113:6	nem	nem	jo	biztos	zsoltar_lxx_fejezet	vitas
+G4641	2	1	Péld 28:14		28:14	35:14	28:14		Péld 28:14	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G4645	2	5	Zsolt 94:8		95:8	94:8	95:8	Zsolt 95:8	Zsolt 94:8	lxx	szo_az_lxx_versben:Zsolt 94:8	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G4645	2	8	2Móz 8:19		8:15	8:15	8:19	2Móz 8:19	2Móz 8:19	angol=karoli	szo_az_lxx_versben:2Móz 8:15	nem	nem	jo	biztos		vitas
+G4646	2	1	Péld 28:18		28:18	35:18	28:18	Péld 28:18	Péld 28:18	heber=angol=karoli	szo_az_lxx_versben:Péld 35:18	nem	nem	jo	biztos		vitas
+G4647	2	3	Hós 2:6	2:8	2:8	2:8	2:6	Hós 2:5	Hós 2:6	angol	szo_az_lxx_versben:Hós 2:8	nem	nem	teves_cel	biztos		vitas
+G4650	2	6	Zsolt 111:9		112:9	111:9	112:9	Zsolt 112:9	Zsolt 111:9	lxx	szo_az_lxx_versben:Zsolt 111:9	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G4650	2	8	Zsolt 17:15		18:15	17:15	18:14	Zsolt 18:15	Zsolt 17:15	lxx	szo_az_lxx_versben:Zsolt 17:15	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4654	2	2	Préd 12:2		12:2	12:2	12:2	Préd 12:4	Préd 12:2	heber=lxx=angol	szo_az_lxx_versben:Préd 12:2	nem	nem	teves_cel	biztos		vitas
+G4679	3	2	Zsolt 18:8		19:8	18:8	19:7	Zsolt 19:8	Zsolt 18:8	lxx	szo_az_lxx_versben:Zsolt 18:8	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4679	4	3	1Kir 4:27	4:31	5:7	5:1	4:27		1Kir 4:27	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G4679	4	4	Préd 2:15		2:14;2:15	2:14;2:15	2:14;2:15		Préd 2:15	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G4680	3	3	Ézs 3:3		3:3	3:3	3:3	Ézs 3:4	Ézs 3:3	heber=lxx=angol	szo_az_lxx_versben:Ézs 3:3	nem	nem	teves_cel	biztos		vitas
+G4684	2	3	Péld 29:21		29:21	36:21	29:21		Péld 29:21	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G4697	2	12	5Móz 13:8		13:8;13:9	13:8;13:9	13:7;13:8		5Móz 13:8	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G4698	4	13	Zsolt 24:6		24:6;25:6	23:6;24:6	24:6;25:6		Zsolt 24:6	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet	vitas
+G4698	4	14	Zsolt 39:12		39:12;39:13;40:12	38:12;38:13;39:12	39:11;39:12;40:11		Zsolt 39:12	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4698	4	16	Péld 12:10		12:10	12:10	12:10	Péld 12:9	Péld 12:10	heber=lxx=angol	szo_az_lxx_versben:Péld 12:10	nem	nem	teves_cel	biztos		vitas
+G4733	4	3	Zsolt 17:3		18:3	17:3	18:2	Zsolt 18:3	Zsolt 17:3	lxx	szo_az_lxx_versben:Zsolt 17:3	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4735	3	3	Zsolt 20:4		21:4	20:4	21:3	Zsolt 21:4	Zsolt 20:4	lxx	szo_az_lxx_versben:Zsolt 20:4	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4735	3	4	Ez 21:26		21:31	21:31	21:26	Ez 21:26	Ez 21:26	angol=karoli	szo_az_lxx_versben:Ez 21:31	nem	nem	jo	biztos		vitas
+G4735	4	27	Péld 12:4		12:4	12:4	12:4	Péld 12:3	Péld 12:4	heber=lxx=angol	szo_az_lxx_versben:Péld 12:4	nem	nem	teves_cel	biztos		vitas
+G4737	4	4	Zsolt 8:6		8:6	8:6	8:5	Zsolt 8:6	Zsolt 8:6	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 8:6	nem	nem	jo	biztos	felirat_vers	vitas
+G4750	3	19	Zsolt 8:3		8:3	8:3	8:2	Zsolt 8:3	Zsolt 8:3	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 8:3	nem	nem	jo	biztos	felirat_vers	vitas
+G4750	3	40	Zsolt 32:6		33:6	32:6	33:6	Zsolt 33:6	Zsolt 32:6	lxx	szo_az_lxx_versben:Zsolt 32:6	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G4750	3	53	Zsolt 106:42		107:42	106:42	107:42	Zsolt 107:42	Zsolt 106:42	lxx	szo_az_lxx_versben:Zsolt 106:42	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G4750	4	58	Józs 19:48		19:47	19:48	19:47	Józs 19:47	Józs 19:48	lxx	szo_az_lxx_versben:Józs 19:48	nem	nem	teves_cel	biztos		vitas
+G4781	2	2	Zsolt 68:24		69:24	68:24	69:23	Zsolt 69:24	Zsolt 68:24	lxx	szo_az_lxx_versben:Zsolt 68:24	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4788	4	5	Zsolt 30:9		31:9	30:9	31:8	Zsolt 31:9	Zsolt 30:9	lxx	szo_az_lxx_versben:Zsolt 30:9	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4807	2	2	Ézs 9:10		9:9	9:9	9:10	Ézs 9:10	Ézs 9:10	angol=karoli	szo_az_lxx_versben:Ézs 9:9	nem	nem	jo	biztos		vitas
+G4811	4	7	Péld 28:3		28:3	35:3	28:3	Péld 28:3	Péld 28:3	heber=angol=karoli	szo_az_lxx_versben:Péld 35:3	nem	nem	jo	biztos		vitas
+G4839	2	2	Zsolt 71:5		72:5	71:5	72:5	Zsolt 72:5	Zsolt 71:5	lxx	szo_az_lxx_versben:Zsolt 71:5	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G4876	2	6	Préd 2:14		2:14	2:14	2:14	Préd 2:15	Préd 2:14	heber=lxx=angol	szo_az_lxx_versben:Préd 2:14	nem	nem	teves_cel	biztos		vitas
+G4876	2	7	Préd 9:11		9:11	9:11	9:11	Préd 9:13	Préd 9:11	heber=lxx=angol	szo_az_lxx_versben:Préd 9:11	nem	nem	teves_cel	biztos		vitas
+G4881	2	1	Zsolt 25:9		26:9	25:9	26:9	Zsolt 26:9	Zsolt 25:9	lxx	szo_az_lxx_versben:Zsolt 25:9	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G4892	3	2	Zsolt 25:4		26:4	25:4	26:4	Zsolt 26:4	Zsolt 25:4	lxx	szo_az_lxx_versben:Zsolt 25:4	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G4893	4	39	Préd 10:20		10:20	10:20	10:20	Préd 10:17		heber=lxx=angol	szo_az_lxx_versben:Préd 10:20	nem	nem	nincs_link	biztos		vitas
+G4920	6	37	Zsolt 13:2		14:2	13:2	14:2	Zsolt 14:2	Zsolt 13:2	lxx	szo_az_lxx_versben:Zsolt 13:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4931	6	11	Jer 41:8		34:8	41:8	34:8	Jer 34:8	Jer 41:8	lxx	szo_az_lxx_versben:Jer 41:8	nem	nem	teves_cel	biztos		vitas
+G4931	6	12	Jer 41:15		34:15	41:15	34:15	Jer 34:15	Jer 41:15	lxx	szo_az_lxx_versben:Jer 41:15	nem	nem	teves_cel	biztos		vitas
+G4931	6	13	Jer 34:8		34:8	41:8	34:8	Jer 34:8	Jer 34:8	heber=angol=karoli	szo_az_lxx_versben:Jer 41:8	nem	nem	jo	biztos		vitas
+G4931	6	14	Jer 34:15		34:15	41:15	34:15	Jer 34:15	Jer 34:15	heber=angol=karoli	szo_az_lxx_versben:Jer 41:15	nem	nem	jo	biztos		vitas
+G4937	2	7	Zsolt 33:21		34:21	33:21	34:20	Zsolt 34:21	Zsolt 33:21	lxx	szo_az_lxx_versben:Zsolt 33:21	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4937	2	13	Zsolt 33:19		34:19	33:19	34:18	Zsolt 34:19	Zsolt 33:19	lxx	szo_az_lxx_versben:Zsolt 33:19	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4937	2	14	Zsolt 146:3		147:3	146:3	147:3	Zsolt 147:3	Zsolt 146:3	lxx	szo_az_lxx_versben:Zsolt 146:3	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G4963	4	2	Zsolt 63:3		64:3	63:3	64:2	Zsolt 64:3	Zsolt 63:3	lxx	szo_az_lxx_versben:Zsolt 63:3	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G4968	2	3	Ez 21:10		21:15	21:15	21:10	Ez 21:10	Ez 21:10	angol=karoli	szo_az_lxx_versben:Ez 21:15	nem	nem	jo	biztos		vitas
+G4982	4	40	Jóel 2:32		3:5	3:5	2:32	Jóel 2:32	Jóel 2:32	angol=karoli	szo_az_lxx_versben:Jóel 3:5	nem	nem	jo	biztos		vitas
+G4987	2	2	Péld 25:22		25:22	32:22	25:22	Péld 25:22	Péld 25:22	heber=angol=karoli	szo_az_lxx_versben:Péld 32:22	nem	nem	jo	biztos		vitas
+G4990	2	11	Zsolt 23:5		24:5	23:5	24:5	Zsolt 24:5	Zsolt 23:5	lxx	szo_az_lxx_versben:Zsolt 23:5	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G4990	2	12	Zsolt 26:1		27:1	26:1	27:1	Zsolt 27:1	Zsolt 26:1	lxx	szo_az_lxx_versben:Zsolt 26:1	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G5003	4	2	Zsolt 16:9		17:9	16:9	17:9	Zsolt 17:9	Zsolt 16:9	lxx	szo_az_lxx_versben:Zsolt 16:9	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G5010	6	5	Zsolt 109:5		109:5;110:5	108:5;109:5	109:5;110:5		Zsolt 109:5	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet	vitas
+G5011	4	10	Zsolt 33:19		34:19	33:19	34:18	Zsolt 34:19	Zsolt 33:19	lxx	szo_az_lxx_versben:Zsolt 33:19	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5015	4	15	Zsolt 6:4		6:4	6:4	6:3	Zsolt 6:4	Zsolt 6:4	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 6:4	nem	nem	jo	biztos	felirat_vers	vitas
+G5052	2	2	Zsolt 64:10		64:10;64:11;65:10	63:10;63:11;64:10	64:9;64:10;65:9		Zsolt 64:10	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5087	6	61	Zsolt 12:3		13:3	12:3	13:2	Zsolt 13:3	Zsolt 12:3	lxx	szo_az_lxx_versben:Zsolt 12:3	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5087	6	67	1Sám 21:12		21:13	21:13	21:12	1Sám 21:12	1Sám 21:12	angol=karoli	szo_az_lxx_versben:1Sám 21:13	nem	nem	jo	biztos		vitas
+G5087	10	93	Zsolt 109:1		110:1	109:1	110:1	Zsolt 110:1	Zsolt 109:1	lxx	szo_az_lxx_versben:Zsolt 109:1	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G5099	2	2	Péld 27:12		27:12	34:12	27:12	Péld 27:12	Péld 27:12	heber=angol=karoli	szo_az_lxx_versben:Péld 34:12	nem	nem	jo	biztos		vitas
+G5101	8	166	Zsolt 3:2		3:2	3:2	3:1	Zsolt 3:2	Zsolt 3:2	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 3:2	nem	nem	jo	biztos	felirat_vers	vitas
+G5106	2	2	Ézs 3:10		3:10	3:10	3:10	Ézs 3:11	Ézs 3:10	heber=lxx=angol	szo_az_lxx_versben:Ézs 3:10	nem	nem	teves_cel	biztos		vitas
+G5116	2	3	2Móz 36:17		39:10	36:17	39:10	2Móz 39:10	2Móz 36:17	lxx	szo_az_lxx_versben:2Móz 36:17	nem	nem	teves_cel	biztos		vitas
+G5132	6	11	Zsolt 68:23		69:23	68:23	69:22	Zsolt 69:23	Zsolt 68:23	lxx	szo_az_lxx_versben:Zsolt 68:23	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5158	3	9	Zsolt 41:2		42:2	41:2	42:1	Zsolt 42:2	Zsolt 41:2	lxx	szo_az_lxx_versben:Zsolt 41:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5180	2	14	2Móz 8:2		7:27	7:27	8:2	2Móz 8:2	2Móz 8:2	angol=karoli	szo_az_lxx_versben:2Móz 7:27	nem	nem	jo	biztos		vitas
+G5180	2	16	Ez 7:9		7:9	7:6	7:9	Ez 7:9	Ez 7:9	heber=angol=karoli	szo_az_lxx_versben:Ez 7:6	nem	nem	jo	biztos		vitas
+G5204	2	21	Náh 2:8		2:9	2:9	2:8	Náh 2:8	Náh 2:8	angol=karoli	szo_az_lxx_versben:Náh 2:9	nem	nem	jo	biztos		vitas
+G5207	4	2	Zsolt 28:1		29:1	28:1	29:1	Zsolt 29:1	Zsolt 28:1	lxx	szo_az_lxx_versben:Zsolt 28:1	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G5207	9	86	Zsolt 8:5		8:5	8:5	8:4	Zsolt 8:5	Zsolt 8:5	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 8:5	nem	nem	jo	biztos	felirat_vers	vitas
+G5207	9	94	Zsolt 10:4		11:4	10:4	11:4	Zsolt 11:4	Zsolt 10:4	lxx	szo_az_lxx_versben:Zsolt 10:4	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G5207	11	173	Zsolt 8:5		8:5	8:5	8:4	Zsolt 8:5	Zsolt 8:5	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 8:5	nem	nem	jo	biztos	felirat_vers	vitas
+G5215	2	4	Zsolt 39:4		40:4	39:4	40:3	Zsolt 40:4	Zsolt 39:4	lxx	szo_az_lxx_versben:Zsolt 39:4	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5215	2	5	Zsolt 64:2		65:2	64:2	65:1	Zsolt 65:2	Zsolt 64:2	lxx	szo_az_lxx_versben:Zsolt 64:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5223	2	5	Jer 9:10		9:9	9:9	9:10	Jer 9:10	Jer 9:10	angol=karoli	szo_az_lxx_versben:Jer 9:9	nem	nem	jo	biztos		vitas
+G5251	3	2	Zsolt 96:9		97:9	96:9	97:9	Zsolt 97:9	Zsolt 96:9	lxx	szo_az_lxx_versben:Zsolt 96:9	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G5251	4	3	Dán 4:34		4:34	4:37	4:37	Dán 4:34	Dán 4:34	heber=karoli	szo_az_lxx_versben:Dán 4:37	nem	nem	jo	biztos		vitas
+G5276	2	3	Jóel 3:13	4:18	4:13	4:13	3:13	Jóel 3:13	Jóel 3:13	angol=karoli	szo_az_lxx_versben:Jóel 4:13	nem	nem	jo	biztos		vitas
+G5281	4	27	Zsolt 38:8		39:8	38:8	39:7	Zsolt 39:8	Zsolt 38:8	lxx	szo_az_lxx_versben:Zsolt 38:8	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5286	2	11	Zsolt 109:2		109:2;110:2	108:2;109:2	109:2;110:2		Zsolt 109:2	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet	vitas
+G5287	3	1	Zsolt 68:3		69:3	68:3	69:2	Zsolt 69:3	Zsolt 68:3	lxx	szo_az_lxx_versben:Zsolt 68:3	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5287	7	10	Zsolt 38:8		39:8	38:8	39:7	Zsolt 39:8	Zsolt 38:8	lxx	szo_az_lxx_versben:Zsolt 38:8	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5297	2	5	Zsolt 68:8		69:8	68:8	69:7	Zsolt 69:8	Zsolt 68:8	lxx	szo_az_lxx_versben:Zsolt 68:8	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5302	5	6	Zsolt 38:5		39:5	38:5	39:4	Zsolt 39:5	Zsolt 38:5	lxx	szo_az_lxx_versben:Zsolt 38:5	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5303	4	8	Zsolt 33:10		34:10	33:10	34:9	Zsolt 34:10	Zsolt 33:10	lxx	szo_az_lxx_versben:Zsolt 33:10	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5307	2	2	2Móz 36:30	39:22	36:30;36:31;39:23	36:30	36:30;36:31;39:23		2Móz 36:30	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G5307	2	3	2Móz 39:22		39:22	36:29	39:22	2Móz 39:22	2Móz 39:22	heber=angol=karoli	szo_az_lxx_versben:2Móz 36:29	nem	nem	jo	biztos		vitas
+G5307	2	4	2Móz 36:35		36:35;36:36;39:28	36:35;37:3;37:4	36:35;36:36;39:28		2Móz 36:35	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G5307	2	5	2Móz 39:27		39:27	36:34	39:27	2Móz 39:27	2Móz 39:27	heber=angol=karoli	szo_az_lxx_versben:2Móz 36:34	nem	nem	jo	biztos		vitas
+G5308	3	7	Zsolt 92:4		93:4	92:4	93:4	Zsolt 93:4	Zsolt 92:4	lxx	szo_az_lxx_versben:Zsolt 92:4	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5308	3	8	Zsolt 112:5		113:5	112:5	113:5	Zsolt 113:5	Zsolt 112:5	lxx	szo_az_lxx_versben:Zsolt 112:5	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G5312	2	4	Zsolt 9:14		9:14	9:14	9:13	Zsolt 9:14	Zsolt 9:14	heber=lxx=karoli	szo_az_lxx_versben:Zsolt 9:14	nem	nem	jo	biztos	felirat_vers	vitas
+G5331	5	6	2Móz 8:18		8:14	8:14	8:18	2Móz 8:18	2Móz 8:18	angol=karoli	szo_az_lxx_versben:2Móz 8:14	nem	nem	jo	biztos		vitas
+G5336	2	5	Jób 39:9		39:9	39:9	39:9	Jób 39:12	Jób 39:9	heber=lxx=angol	szo_az_lxx_versben:Jób 39:9	nem	nem	teves_cel	biztos		vitas
+G5338	2	6	Jóel 3:15	4:20	4:15	4:15	3:15	Jóel 3:15	Jóel 3:15	angol=karoli	szo_az_lxx_versben:Jóel 4:15	nem	nem	jo	biztos		vitas
+G5348	4	9	Dán 4:19		4:19	4:22	4:22	Dán 4:19	Dán 4:19	heber=karoli	szo_az_lxx_versben:Dán 4:22	nem	nem	jo	biztos		vitas
+G5353	2	3	Zsolt 18:5		19:5	18:5	19:4	Zsolt 19:5	Zsolt 18:5	lxx	szo_az_lxx_versben:Zsolt 18:5	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5356	3	1	Zsolt 102:4		103:4	102:4	103:4	Zsolt 103:4	Zsolt 102:4	lxx	szo_az_lxx_versben:Zsolt 102:4	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5356	3	2	Jón 2:7		2:7	2:7	2:6	Jón 2:7	Jón 2:7	heber=lxx=karoli	szo_az_lxx_versben:Jón 2:7	nem	nem	jo	biztos		vitas
+G5368	3	16	Péld 29:3		29:3	36:3	29:3	Péld 29:3	Péld 29:3	heber=angol=karoli	szo_az_lxx_versben:Péld 36:3	nem	nem	jo	biztos		vitas
+G5370	2	3	Péld 27:6		27:6	34:6	27:6	Péld 27:6	Péld 27:6	heber=angol=karoli	szo_az_lxx_versben:Péld 34:6	nem	nem	jo	biztos		vitas
+G5394	2	2	Zsolt 96:3		97:3	96:3	97:3	Zsolt 97:3	Zsolt 96:3	lxx	szo_az_lxx_versben:Zsolt 96:3	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G5399	5	104	5Móz 13:4		13:4;13:5	13:4;13:5	13:3;13:4		5Móz 13:4	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G5399	5	107	Zsolt 33:10		33:10;34:10	32:10;33:10	33:10;34:9		Zsolt 33:10	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5407	2	6	2Móz 20:15		20:13	20:15	20:13	2Móz 20:13	2Móz 20:15	lxx	szo_az_lxx_versben:2Móz 20:15	nem	nem	teves_cel	biztos		vitas
+G5408	2	9	5Móz 13:15		13:16	13:16	13:15	5Móz 13:15	5Móz 13:15	angol=karoli	szo_az_lxx_versben:5Móz 13:16	nem	nem	jo	biztos		vitas
+G5420	2	3	Hós 2:6		2:8	2:8	2:6	Hós 2:5	Hós 2:6	angol	szo_az_lxx_versben:Hós 2:8	nem	nem	teves_cel	biztos		vitas
+G5420	2	4	Péld 25:26		25:26	32:26	25:26	Péld 25:26	Péld 25:26	heber=angol=karoli	szo_az_lxx_versben:Péld 32:26	nem	nem	jo	biztos		vitas
+G5421	2	3	Jer 48:7		41:7	48:7	41:7	Jer 41:7	Jer 48:7	lxx	szo_az_lxx_versben:Jer 48:7	nem	nem	teves_cel	biztos		vitas
+G5421	2	4	Jer 48:9		41:9	48:9	41:9	Jer 41:9	Jer 48:9	lxx	szo_az_lxx_versben:Jer 48:9	nem	nem	teves_cel	biztos		vitas
+G5421	2	5	Jer 41:7		41:7	48:7	41:7	Jer 41:7	Jer 41:7	heber=angol=karoli	szo_az_lxx_versben:Jer 48:7	nem	nem	jo	biztos		vitas
+G5421	2	6	Jer 41:9		41:9	48:9	41:9	Jer 41:9	Jer 41:9	heber=angol=karoli	szo_az_lxx_versben:Jer 48:9	nem	nem	jo	biztos		vitas
+G5428	2	1	1Kir 4:25	4:29	5:5		4:25		1Kir 4:25	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G5442	6	9	Zsolt 140:9		141:9	140:9	141:9	Zsolt 141:9	Zsolt 140:9	lxx	szo_az_lxx_versben:Zsolt 140:9	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5445	2	2	2Móz 8:3		7:28	7:28	8:3	2Móz 8:3	2Móz 8:3	angol=karoli	szo_az_lxx_versben:2Móz 7:28	nem	nem	jo	biztos		vitas
+G5456	3	31	Jer 38:15		31:15	38:15	31:15	Jer 31:15	Jer 38:15	lxx	szo_az_lxx_versben:Jer 38:15	nem	nem	teves_cel	biztos		vitas
+G5457	6	22	Zsolt 88:16		89:16	88:16	89:15	Zsolt 89:16	Zsolt 88:16	lxx	szo_az_lxx_versben:Zsolt 88:16	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5457	8	28	Zsolt 103:2		104:2	103:2	104:2	Zsolt 104:2	Zsolt 103:2	lxx	szo_az_lxx_versben:Zsolt 103:2	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G5461	7	17	2Kir 12:2		12:3	12:3	12:2	2Kir 12:2	2Kir 12:2	angol=karoli	szo_az_lxx_versben:2Kir 12:3	nem	nem	jo	biztos		vitas
+G5462	4	2	Zsolt 26:1		27:1	26:1	27:1	Zsolt 27:1	Zsolt 26:1	lxx	szo_az_lxx_versben:Zsolt 26:1	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G5462	4	3	Zsolt 43:4		44:4	43:4	44:3	Zsolt 44:4	Zsolt 43:4	lxx	szo_az_lxx_versben:Zsolt 43:4	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5462	4	4	Zsolt 77:14		78:14	77:14	78:14	Zsolt 78:14	Zsolt 77:14	lxx	szo_az_lxx_versben:Zsolt 77:14	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5462	4	6	Zsolt 89:8		90:8	89:8	90:8	Zsolt 90:8	Zsolt 89:8	lxx	szo_az_lxx_versben:Zsolt 89:8	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5485	3	3	Préd 10:12		10:12	10:12	10:12	Préd 10:9	Préd 10:12	heber=lxx=angol	szo_az_lxx_versben:Préd 10:12	nem	nem	teves_cel	biztos		vitas
+G5487	4	3	Zsolt 18:26		18:26;18:27	17:26;17:27	18:25;18:26		Zsolt 18:26	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5495	2	52	1Móz 32:11		32:12	32:12	32:11	1Móz 32:11	1Móz 32:11	angol=karoli	szo_az_lxx_versben:1Móz 32:12	nem	nem	jo	biztos		vitas
+G5521	3	2	Zsolt 68:22		69:22	68:22	69:21	Zsolt 69:22	Zsolt 68:22	lxx	szo_az_lxx_versben:Zsolt 68:22	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5526	4	15	Zsolt 103:13		104:13	103:13	104:13	Zsolt 104:13	Zsolt 103:13	lxx	szo_az_lxx_versben:Zsolt 103:13	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G5526	4	19	Zsolt 106:9		107:9	106:9	107:9	Zsolt 107:9	Zsolt 106:9	lxx	szo_az_lxx_versben:Zsolt 106:9	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G5533	2	3	Péld 29:13		29:13	36:13	29:13		Péld 29:13	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G5537	2	2	Jer 32:16		25:16;32:16	32:16;39:16	25:16;32:16		Jer 32:16	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G5537	2	3	Jer 33:2		26:2	33:2	26:2	Jer 26:2	Jer 33:2	lxx	szo_az_lxx_versben:Jer 33:2	nem	nem	teves_cel	biztos		vitas
+G5537	4	4	Jer 32:16		25:16;32:16	32:16;39:16	25:16;32:16		Jer 32:16	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G5537	4	5	Jób 40:3		40:8	40:8	40:8	Jób 40:3	Jób 40:3	karoli	szo_az_lxx_versben:Jób 40:8	nem	nem	jo	biztos		vitas
+G5537	4	7	Jer 37:2		30:2	37:2	30:2	Jer 30:2	Jer 37:2	lxx	szo_az_lxx_versben:Jer 37:2	nem	nem	teves_cel	biztos		vitas
+G5537	4	13	Jer 33:2		26:2	33:2	26:2	Jer 26:2	Jer 33:2	lxx	szo_az_lxx_versben:Jer 33:2	nem	nem	teves_cel	biztos		vitas
+G5537	4	14	Jer 36:23		29:23	36:23	29:23	Jer 29:23	Jer 36:23	lxx	szo_az_lxx_versben:Jer 36:23	nem	nem	teves_cel	biztos		vitas
+G5543	4	7	Zsolt 33:9		34:9	33:9	34:8	Zsolt 34:9	Zsolt 33:9	lxx	szo_az_lxx_versben:Zsolt 33:9	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5544	3	2	Zsolt 13:3		14:3	13:3	14:3	Zsolt 14:3	Zsolt 13:3	lxx	szo_az_lxx_versben:Zsolt 13:3	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5545	2	3	3Móz 6:22		6:15;6:22	6:15;6:22	6:22;6:29		3Móz 6:22	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G5547	2	2	3Móz 6:22		6:15	6:15	6:22	3Móz 6:22	3Móz 6:22	angol=karoli	szo_az_lxx_versben:3Móz 6:15	nem	nem	jo	biztos		vitas
+G5547	2	3	Zsolt 104:15		105:15	104:15	105:15	Zsolt 105:15	Zsolt 104:15	lxx	szo_az_lxx_versben:Zsolt 104:15	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G5547	2	6	1Sám 24:11		24:11	24:11	24:10	1Sám 24:11	1Sám 24:11	heber=lxx=karoli	szo_az_lxx_versben:1Sám 24:11	nem	nem	jo	biztos		vitas
+G5547	2	16	Zsolt 18:6		18:6;18:7;19:6	17:6;17:7;18:6	18:5;18:6;19:5		Zsolt 18:6	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5547	2	17	Zsolt 18:8		18:8;18:9;19:8	17:8;17:9;18:8	18:7;18:8;19:7		Zsolt 18:8	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5548	3	4	Zsolt 44:8		45:8	44:8	45:7	Zsolt 45:8	Zsolt 44:8	lxx	szo_az_lxx_versben:Zsolt 44:8	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5555	2	3	2Móz 36:20	39:13	39:13	36:20	39:13	2Móz 39:13	2Móz 36:20	lxx	szo_az_lxx_versben:2Móz 36:20	igen	igen	teves_cel	biztos		vitas
+G5555	2	4	2Móz 39:13		39:13	36:20	39:13	2Móz 39:13	2Móz 39:13	heber=angol=karoli	szo_az_lxx_versben:2Móz 36:20	nem	nem	jo	biztos		vitas
+G5562	5	8	1Kir 7:24	7:38	7:38	7:24	7:38	1Kir 7:38	1Kir 7:24	lxx	szo_az_lxx_versben:1Kir 7:24	igen	igen	teves_cel	biztos		vitas
+G5578	2	13	Jer 33:8		26:8	33:8	26:8	Jer 26:8	Jer 33:8	lxx	szo_az_lxx_versben:Jer 33:8	nem	nem	teves_cel	biztos		vitas
+G5578	2	14	Jer 33:11		26:11	33:11	26:11	Jer 26:11	Jer 33:11	lxx	szo_az_lxx_versben:Jer 33:11	nem	nem	teves_cel	biztos		vitas
+G5578	2	15	Jer 33:16		26:16	33:16	26:16	Jer 26:16	Jer 33:16	lxx	szo_az_lxx_versben:Jer 33:16	nem	nem	teves_cel	biztos		vitas
+G5578	2	16	Jer 26:8		26:8	33:8	26:8	Jer 26:8	Jer 26:8	heber=angol=karoli	szo_az_lxx_versben:Jer 33:8	nem	nem	jo	biztos		vitas
+G5578	2	17	Jer 26:11		26:11	33:11	26:11	Jer 26:11	Jer 26:11	heber=angol=karoli	szo_az_lxx_versben:Jer 33:11	nem	nem	jo	biztos		vitas
+G5578	2	18	Jer 26:16		26:16	33:16	26:16	Jer 26:16	Jer 26:16	heber=angol=karoli	szo_az_lxx_versben:Jer 33:16	nem	nem	jo	biztos		vitas
+G5578	2	19	Jer 34:7		34:7	41:7	34:7		Jer 34:7	nem_eldontheto	a szó egyik jelölt LXX-versben sem áll	nem	nem	nyitott	ketes		vitas
+G5578	2	20	Jer 36:1		29:1	36:1	29:1	Jer 29:1	Jer 36:1	lxx	szo_az_lxx_versben:Jer 36:1	nem	nem	teves_cel	biztos		vitas
+G5578	2	21	Jer 36:8		29:8	36:8	29:8	Jer 29:8	Jer 36:8	lxx	szo_az_lxx_versben:Jer 36:8	nem	nem	teves_cel	biztos		vitas
+G5578	2	22	Jer 29:1		29:1	36:1	29:1	Jer 29:1	Jer 29:1	heber=angol=karoli	szo_az_lxx_versben:Jer 36:1	nem	nem	jo	biztos		vitas
+G5578	2	23	Jer 29:8		29:8	36:8	29:8	Jer 29:8	Jer 29:8	heber=angol=karoli	szo_az_lxx_versben:Jer 36:8	nem	nem	jo	biztos		vitas
+G5587	2	3	Préd 10:11		10:11	10:11	10:11	Préd 10:8	Préd 10:11	heber=lxx=angol	szo_az_lxx_versben:Préd 10:11	nem	nem	teves_cel	biztos		vitas
+G5592	2	5	Zsolt 147:6	147:17	147:17	147:6	147:17	Zsolt 147:17	Zsolt 147:6	lxx	szo_az_lxx_versben:Zsolt 147:6	igen	igen	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G5592	2	6	Jób 37:8		37:9	37:9	37:9	Jób 37:8	Jób 37:8	karoli	szo_az_lxx_versben:Jób 37:9	nem	nem	jo	biztos		vitas
+G5595	4	5	Zsolt 79:6		80:6	79:6	80:5	Zsolt 80:6	Zsolt 79:6	lxx	szo_az_lxx_versben:Zsolt 79:6	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5604	2	7	Zsolt 17:5		18:5	17:5	18:4	Zsolt 18:5	Zsolt 17:5	lxx	szo_az_lxx_versben:Zsolt 17:5	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas
+G5604	2	8	Zsolt 114:3		116:3	114:3	116:3	Zsolt 116:3	Zsolt 114:3	lxx	szo_az_lxx_versben:Zsolt 114:3	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G5613	18	293	Zsolt 72:1		73:1	72:1	73:1	Zsolt 73:1	Zsolt 72:1	lxx	szo_az_lxx_versben:Zsolt 72:1	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G5613	24	368	Zsolt 94:11		95:11	94:11	95:11	Zsolt 95:11	Zsolt 94:11	lxx	szo_az_lxx_versben:Zsolt 94:11	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet	vitas
+G5622	2	3	Zsolt 29:10		30:10	29:10	30:9	Zsolt 30:10	Zsolt 29:10	lxx	szo_az_lxx_versben:Zsolt 29:10	nem	nem	teves_cel	biztos	zsoltar_lxx_fejezet,felirat_vers	vitas

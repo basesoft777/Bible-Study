@@ -1,328 +1,54 @@
 # A javítósorok oka (F294): a leltározott javítótábla vagy kódbeli javítószótár egy sora (tabla = útvonal, ill. <fájl>:<szótárnév>; kulcs = a kulcsoszlopok |-lel) -> ok_id az adat/hibaokok.tsv-ben. Séma: adat/SEMA.md 2.89; kapu: E49.
 tabla	kulcs	ok_id
-adat/szotar_hu_javitas.tsv	BDB|H3205|3|(יֹוםׅ	BDB-ZAROJEL
-adat/szotar_hu_javitas.tsv	BDB|H0001|3|1Kir 50:1	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0001|3|1Kir 50:5	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0001|12|Eszt 11:32	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0006|4|5Móz 20:22	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0056|3|1Sám 3:26	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0056|3|1Sám 24:4	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0113|6|Neh 1:11	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0138|5|Ezsd 2:13	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H0183|4|5Móz 5:18	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0212|2|2Móz 1:16	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0312|2|Hós 6:14	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0349|8|2Kir 6:13	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0398|7|2Sám 22:26	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0410|4|Ez 32:21	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0413|2|1Sám 3:22	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0413|2|1Sám 5:26	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0413|2|1Sám 29:19	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0413|4|5Móz 37:36	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0461|6|Ez 10:18	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H0461|9|Ez 8:16	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0490|2|Jób 27:18	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0517|3|Ruth 2:24	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0520|3|1Kir 17:31	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0520|3|1Kir 17:32	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0539|8|2Sám 20:19	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H0567|4|4Móz 21:1	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0567|4|1Sám 21:2	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0595|2|3Móz 20:5	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0595|2|Zsolt 30:7	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0622|5|Ézs 40:11	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0622|9|Hab 1:25	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0830|2|Jób 2:8	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0834|24|Ruth 2:29	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0834|24|Ruth 8:12	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0834|24|Ruth 8:14	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0834|24|Ruth 9:1	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H0926|6|2Móz 5:1	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0935|3|1Móz 30:88	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0954|6|Ez 8:22	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0957|2|2Móz 29:19	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1004|17|2Krón 10:26	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1046|3|1Krón 11:27	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H1061|2|Neh 3:12	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1097|10|4Móz 14:16	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1104|11|1Móz 11:7	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1121|14|3Móz 7:83	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1129|18|Jób 22:33	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1157|6|JSir 9:10	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1241|6|1Krón 21:33	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1245|6|Péld 7:28	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H1272|5|2Sám 21:11	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H1285|6|Bír 8:33	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1300|4|2Móz 21:15	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H1309|3|1Kir 7:9	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H1320|5|1Kir 4:34	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H1330|2|Jer 8:13	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1438|5|Zsolt 7:5	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1504|10|JSir 3:24	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1540|22|Jób 33:6	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H1612|2|Én 8:9	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1616|2|1Móz 15:16	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H1653|2|Ez 10:9	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H1663|2|1Sám 15:18	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1755|6|Jer 45:18	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1836|5|Eszt 4:14	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1931|11|2Kir 33:23	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1931|13|Hós 10:18	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1931|13|Hós 10:22	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1931|13|Hós 10:24	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1931|13|Hós 11:28	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1931|13|Hós 19:21	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1931|13|Hós 22:9	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1931|13|Hós 24:12	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1961|8|Hós 2:33	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1961|11|Ez 11:26	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1964|6|1Kir 6:1	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1984|20|Péld 12:18	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1988|2|Bír 14:15	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1992|17|Ézs 51:19	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H2063|10|Préd 1:17	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H2063|10|2Kir 4:43	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H2063|14|1Móz 7:1	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H2063|15|Jób 14:3	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H2063|18|Jób 38:2	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H2077|3|Ez 34:15	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H2091|8|1Krón 28:29	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H2094|8|Préd 12:2	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H2174|4|2Krón 2:6	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H2224|3|Jóel 4:8	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H2254|3|Ez 22:25	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H2365|2|1Sám 17:6	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H2389|5|2Móz 31:11	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H2398|7|4Móz 32:33	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H2406|4|1Krón 20:21	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H2450|4|Bír 16:19	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H2549|6|3Móz 5:6	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H2554|5|2Móz 22:26	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H2572|5|Ez 27:18	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H2574|2|Ez 47:48	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H2595|2|2Sám 13:19	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H2625|2|Józs 1:4	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H2645|5|Zsolt 3:8	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H2645|5|Zsolt 3:9	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H2851|2|Ez 26:26	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H2895|8|Eszt 1:19	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H2902|3|2Móz 22:28	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H2919|2|1Sám 1:21	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3045|10|Hós 13:14	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3068|6|1Móz 21:83	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3077|6|Neh 12:10	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3091|7|Ezsd 2:2	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3091|12|2Krón 31:15	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3092|10|1Krón 15:24	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3117|12|Hag 1:18	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3196|2|5Móz 32:18	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3225|6|Zsolt 62:8	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3245|3|Ezsd 7:9	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3254|11|4Móz 25:25	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3254|11|Bír 2:31	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3289|3|Náh 7:5	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H3356|2|5Móz 24:12	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3372|3|Péld 31:30	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3381|8|1Sám 1:38	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3381|12|Zsolt 49:15	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3381|27|1Kir 6:32	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3384|15|Ézs 30:20	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3427|10|Jer 34:23	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3467|12|Jer 36:29	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3489|3|Jób 4:21	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3498|4|1Krón 22:20	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3498|5|2Krón 18:4	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H3499|4|Jer 36:9	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3518|3|Péld 21:18	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H3588|32|1Kir 47:18	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3651|19|Ézs 51:6	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3669|7|Hós 12:8	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3742|14|Ézs 6:2	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3789|6|Jer 38:29	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H3789|8|Bír 18:4	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3820|23|Zsolt 24:17	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3836|2|Jóel 1:7	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3847|11|1Sám 1:24	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3915|5|Zsolt 16:17	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H3940|2|Jób 12:5	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3947|12|1Móz 16:21	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3988|5|2Móz 20:24	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4069|2|2Móz 18:19	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4116|10|Bír 2:17	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H4148|4|Ez 1:2	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4186|5|2Móz 34:13	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4191|10|5Móz 17:2	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4191|11|4Móz 17:35	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4191|18|Józs 17:50	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4196|16|Bír 22:28	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H4306|2|1Krón 6:26	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4306|2|Zsolt 28:3	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4310|8|Jób 35:25	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4325|4|3Móz 12:32	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4325|4|3Móz 12:34	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4421|2|Ez 32:37	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4428|9|Préd 15:26	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4480|21|Eszt 6:23	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4490|2|Dán 1:5	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4634|6|4Móz 23:4	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4672|22|Préd 25:8	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H4676|5|2Kir 14:23	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4686|5|1Sám 22:1	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H4726|5|Ez 13:1	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4758|5|1Krón 11:23	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4791|3|Jób 5:18	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4803|7|Ezsd 9:20	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4818|2|Bír 4:13	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4829|2|Ézs 34:14	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4908|2|2Móz 46:6	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H4908|5|Ézs 46:5	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4941|8|Ez 16:68	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5019|2|Ez 29:30	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5034|2|Neh 3:6	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5046|3|1Móz 21:6	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5090|4|1Krón 25:11	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5117|14|1Kir 10:26	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5158|4|1Kir 23:6	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5158|4|2Sám 23:12	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H5197|7|2Móz 21:2	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H5221|12|1Kir 8:28	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5234|15|Ézs 19:4	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5275|2|Bír 9:13	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5337|8|Mik 4:30	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5381|5|3Móz 25:6	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H5399|2|1Móz 3:8	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5456|2|Ézs 44:46	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H5462|8|1Krón 9:20	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5493|10|1Kir 3:31	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H5511|2|Bír 2:10	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H5518|5|Ez 27:3	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5532|3|Préd 22:22	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5532|6|4Móz 22:20	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5553|3|Ézs 42:11	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5560|2|2Móz 29:9	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5592|2|Hab 2:15	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H5619|5|Ez 19:13	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5650|7|Jer 47:28	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5656|7|2Krón 31:33	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5656|7|2Krón 31:39	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5656|7|2Krón 31:43	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5674|12|4Móz 6:50	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5674|68|Zsolt 88:39	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5676|3|1Kir 14:5	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5768|2|2Kir 8:2	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5769|12|1Krón 26:34	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5769|12|1Krón 26:41	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5771|2|2Móz 21:43	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5774|6|5Móz 32:11	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5774|18|1Sám 14:28	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5826|3|5Móz 32:8	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H5871|4|1Krón 19:7	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5973|12|2Sám 26:16	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5975|48|2Kir 31:2	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6031|21|Ez 8:21	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6213|33|Ez 12:35	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6213|33|Ez 12:38	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6218|5|2Kir 25:8	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6240|35|Náh 5:14	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6340|6|Eszt 3:3	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6440|61|2Kir 36:12	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6440|71|Zak 17:3	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6440|71|Zak 17:5	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6459|2|2Móz 4:16	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6544|4|Ez 32:25	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6586|3|Ez 10:13	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6607|2|Ez 4:22	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6607|2|1Kir 17:20	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6622|2|1Móz 40:41	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6635|14|1Sám 7:27	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6679|3|Hós 9:13	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6778|2|2Sám 12:40	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6779|4|Ézs 5:6	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6828|2|Jer 26:26	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6828|2|Ez 25:23	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6881|2|Dán 19:41	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6895|3|3Móz 24:11	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6913|2|2Móz 32:23	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6942|21|2Móz 36:23	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6965|66|Jób 9:6	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6965|76|Neh 4:6	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6965|76|Ez 41:11	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H6965|76|5Móz 12:5	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6965|76|1Kir 8:29	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6965|76|Ez 43:7	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H7084|2|2Krón 4:19	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H7092|4|5Móz 15:80	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7105|4|Ézs 1:11	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H7131|3|1Sám 17:14	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7138|7|2Móz 22:5	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7200|4|1Sám 32:31	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7200|4|1Sám 46:30	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7200|4|1Sám 48:11	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H7223|4|Préd 17:10	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H7230|3|3Móz 27:16	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H7243|4|Ezsd 10:14	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7291|13|Péld 13:31	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7307|10|Én 2:17	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7311|31|Ez 4:20	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7356|8|2Kir 3:26	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7386|4|Zsolt 4:3	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7462|3|Ézs 27:20	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7489|10|Dán 11:27	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7503|16|Jób 5:18	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H7597|2|Ez 3:2	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7617|8|1Sám 30:8	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7651|7|Jób 42:19	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7651|15|1Móz 23:25	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7676|4|2Móz 23:12	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7676|10|3Móz 28:8	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7704|19|Mik 5:2	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7723|3|Hós 5:11	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7723|6|5Móz 5:17	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7725|22|Hós 3:15	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7725|58|2Sám 26:23	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7725|65|Jer 46:39	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7760|4|5Móz 45:7	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7760|6|3Móz 40:15	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7794|2|Hós 12:2	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7794|2|5Móz 5:18	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7819|7|2Krón 9:15	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7819|9|Ézs 37:30	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7832|7|1Sám 6:21	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7857|4|Ez 11:11	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7911|6|Zak 11:17	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7919|10|Hós 9:14	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7927|3|1Móz 33:47	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7967|19|Neh 3:15	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7992|2|2Sám 23:18	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7998|4|Ézs 8:1	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H8034|5|Dán 22:14	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H8034|5|Dán 22:19	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H8040|3|Bír 19:27	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H8045|6|2Kir 14:16	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H8083|6|Jer 14:15	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H8104|5|Péld 21:33	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H8121|13|2Móz 6:5	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H8144|2|4Móz 4:3	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H8147|7|Zak 3:18	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H8179|11|Zsolt 100:19	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H8193|4|Zsolt 16:14	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H8259|5|1Krón 21:21	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H8275|2|1Krón 5:2	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H8334|3|2Sám 13:9	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H8384|4|Neh 8:13	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H8478|10|Dán 18:4	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H8478|10|Dán 21:15	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H8478|10|Dán 24:2	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H8539|3|2Móz 5:7	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H8559|5|2Krón 3:9	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H8628|3|Jer 7:18	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H9004|6|Dán 23:22	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H9005|43|Hab 41:47	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H9009|14|1Kir 45:14	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H9009|14|1Kir 45:16	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0779|3|1Sám 26:29	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7843|9|Péld 57:1; Péld 58:1; Péld 59:1	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7843|8|= 18:25 (a versben kétszer)	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	Thayer|G2671|sz2|Verfiuchung,Verwünschung	THAYER-FORRAS-OCR
 adat/szotar_hu_javitas.tsv	Thayer|G2671|sz2|a Septuaginta főként כְּלָלָה megfelelője	THAYER-FORRAS-OCR
 adat/szotar_hu_javitas.tsv	Thayer|G5356|sz2|Aeschylus és Hérodotosz óta	THAYER-NEVALAK-ANGOL
@@ -330,7 +56,6 @@ adat/szotar_hu_javitas.tsv	Thayer|G1944|sz2|(Bölcs 3:12 ( Bölcs 3:13 ); Bölcs
 adat/szotar_hu_javitas.tsv	Thayer|G1941|sz2|a Septuaginta nagyon gyakran a קָרָא szóra;	THAYER-SZORA
 adat/szotar_hu_javitas.tsv	Thayer|G0012|sz2|Innen: 'a mélység' tengere:	THAYER-IDEZOJEL-ANGOL
 adat/szotar_hu_javitas.tsv	BDB|H8034|7|Jastr^s.see	BDB-ROVIDITES-NYERS
-adat/sece_javitas.tsv	G2671|עָלָה	SECE-HEBER-BETUCSERE
 eszkozok/szoto/hibrid.py:KIVETEL	elveszessek	KAROLI-SZOTARI-ALAK
 eszkozok/szoto/hibrid.py:KIVETEL	ragadománynyal	KAROLI-SZOTARI-ALAK
 adat/sece_homonim_alsor.tsv	G1311|H2254	SECE-HOMONIM-G1311-H2254
@@ -375,111 +100,34 @@ adat/szotar_hu_javitas.tsv	Thayer|G1105|sz2|Septuaginta is a עָנָן szóra	T
 adat/szotar_hu_javitas.tsv	Thayer|G3351|sz2|Septuaginta többször a הִגְלָה szóra	THAYER-SZORA
 adat/szotar_hu_javitas.tsv	Thayer|G3388|sz2|Septuaginta a רֶחֶם szóra	THAYER-SZORA
 adat/szotar_hu_javitas.tsv	Thayer|G2995|sz2|Septuaginta többször a גָּרון szóra	THAYER-SZORA
-adat/szotar_hu_javitas.tsv	BDB|H0734|3|(mellék-) ösvényekkel;)	BDB-ZAROJEL
 adat/szotar_hu_javitas.tsv	BDB|H4197|2|(Frä^l.c., vö.	BDB-ZAROJEL
-adat/szotar_hu_javitas.tsv	BDB|H6285|5|נ֫גְבָּה) ׳ֶ	BDB-ZAROJEL
 adat/szotar_hu_javitas.tsv	BDB|H7723|3|vö. נשׂא 1b	BDB-ZAROJEL
 adat/szotar_hu_javitas.tsv	BDB|H4955|2|mint az (fűszerek) égetései; vö. √	BDB-ZAROJEL
 adat/szotar_hu_javitas.tsv	Thayer|G0647|sz4|a helyen, We egy ilyennek a másolata.	szotari_jel
 adat/szotar_hu_javitas.tsv	Thayer|G3857|sz2|Delitzsch, We lag das Paradies?	szotari_jel
 adat/szotar_hu_javitas.tsv	BDB|H3063|11|Jóel 4:30	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4480|20|1Sám 24:28	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5186|13|2Sám 9:15	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5930|2|2Móz 29:28	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7725|50|3Móz 5:33	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H7760|7|40:4; Jób 40:40,	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H8319|2|3Móz 2:15-16	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0215|7|Jób 42:24	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1369|3|2Móz 9:16	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H1389|5|Józs 4:18	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H2530|9|5Móz 10:3	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3032|3|Józs 4:3	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3603|10|2Kir 9:14	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H3808|18|1Móz 13:19	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4103|4|1Sám 22:5	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H4480|36|1Kir 32:47	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5193|5|2Sám 17:10	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5352|9|Józs 4:21	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H5591|2|Jóel 1:4	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H6605|12|2Móz 39:9	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H7043|13|2Móz 21:27	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H3063|11|BDB3477||1|4:30	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H4480|20|||1|24:28	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H5186|13|BDB5153||1|9:15	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H5930|3|BDB6072||1|29:28	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H7725|50|BDB8502||1|5:33	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H7655|4|BDB9929||1|3:19	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H8319|2|BDB9046||1|2:15	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H0215|7|BDB236||1|42:24	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H1369|3|BDB1466||1|9:16	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H1389|5|BDB1452||1|4:18	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H2530|9|BDB2842||1|10:3	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H3032|3|BDB3439||1|4:3	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H3603|10|BDB4211||1|9:14	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H3808|18|BDB4266||1|13:19	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H4103|4|BDB2135||3|22:5	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H4480|36|||1|32:47	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H5193|5|BDB5163||2|17:10	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H5352|9|BDB5364||1|4:21	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H5591|2|BDB5664||1|1:4	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H6605|12|BDB6876||1|39:9	BDB-KONYVFELOLDAS
-adat/bdb_forras_javitas.tsv	H7043|13|BDB7448||1|21:27	BDB-KONYVFELOLDAS
-adat/sece_javitas.tsv	G0093|רָאָה	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G0161|שִׁבְעָה	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G0163|שָׁבַע	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G0402|נוּם	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G0447|נָתַשׁ	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G0482|אָזַר	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G0622|עָבַד	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G0684|עָבַד	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G0685|עָלָה	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G0723|עֵת	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G0770|עָמָל	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G0873|גָּבָהּ	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G0878|שָׂכַל	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G0994|שָׁבַע	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G0998|אָזַר	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G0999|גֵּו	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G1192|אֹור	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G1193|אֹור	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G1284|קָרָא	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G1392|עֲדַר	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G1410|יָאַל	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G1588|בְּרִי	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G1658|שַׂר	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G1747|עָרַב	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G2048|בָּמָה	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G2062|רָמַס	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G2083|רָאָה	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G2190|עָרַב	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G2192|עָצֵל	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G2246|חֶרֶשׂ	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G2373|עָנֵף	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G2549|רָאָה	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G2664|בָּלָה	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G2896|שָׁבַע	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G2968|חָבָה	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G3077|רָאָה	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G3310|חֶלֶד	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G3310|קְנָת	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G3326|עֵת	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G3507|אָב	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G3509|אָב	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G3765|עַיִן	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G4087|מָרַד	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G4128|גֹּבַהּ	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G4133|עִם	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G4166|רָאָה	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G4189|רָאָה	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G4190|רָאָה	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G4383|פֵּאָה	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G4570|כָּוָה	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G4737|עָתַר	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G4907|מַשְׂכִּית	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G4982|אָזַר	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G5117|עָתַר	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G5550|זָמַם	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G5623|יָאַל	SECE-HEBER-BETUCSERE
+adat/szotar_hu_javitas.tsv	BDB|H7502|5|1. a heverő déli oldala	pontcim
+adat/szotar_hu_javitas.tsv	BDB|H7649|5|megelégelte a bajt	pontcim
+adat/szotar_hu_javitas.tsv	BDB|H0819|3|32:23	BDB-HIVATKOZAS-STRONG-NINCS
+adat/szotar_hu_javitas.tsv	BDB|H1004|4|Én 1:7	BDB-HIVATKOZAS-STRONG-NINCS
+adat/szotar_hu_javitas.tsv	BDB|H1484|2|Náh 2:14	BDB-HIVATKOZAS-STRONG-NINCS
+adat/szotar_hu_javitas.tsv	BDB|H1961|28|20:25	BDB-HIVATKOZAS-STRONG-NINCS
+adat/szotar_hu_javitas.tsv	BDB|H1980|8|1Sám 23:17	BDB-HIVATKOZAS-STRONG-NINCS
+adat/szotar_hu_javitas.tsv	BDB|H1980|17|Hós 14:3	BDB-HIVATKOZAS-STRONG-NINCS
+adat/szotar_hu_javitas.tsv	BDB|H1980|33|Jób 29:8	BDB-HIVATKOZAS-STRONG-NINCS
+adat/szotar_hu_javitas.tsv	BDB|H3027|7|3Móz 21:9	BDB-HIVATKOZAS-STRONG-NINCS
+adat/szotar_hu_javitas.tsv	BDB|H3027|28|11:4	BDB-HIVATKOZAS-STRONG-NINCS
+adat/szotar_hu_javitas.tsv	BDB|H3117|24|29:10	BDB-HIVATKOZAS-STRONG-NINCS
+adat/szotar_hu_javitas.tsv	BDB|H3117|45|20:2	BDB-HIVATKOZAS-STRONG-NINCS
+adat/szotar_hu_javitas.tsv	BDB|H4428|2|1Móz 14:7	BDB-HIVATKOZAS-STRONG-NINCS
+adat/szotar_hu_javitas.tsv	BDB|H5414|5|2Kir 2:10	BDB-HIVATKOZAS-STRONG-NINCS
+adat/szotar_hu_javitas.tsv	BDB|H6083|14|Sof 1:7	BDB-HIVATKOZAS-STRONG-NINCS
+adat/szotar_hu_javitas.tsv	BDB|H6213|33|2Sám 17:28	BDB-HIVATKOZAS-STRONG-NINCS
+adat/szotar_hu_javitas.tsv	BDB|H6213|38|4Móz 4:36	BDB-HIVATKOZAS-STRONG-NINCS
+adat/szotar_hu_javitas.tsv	BDB|H6908|5|Sof 3:3	BDB-HIVATKOZAS-STRONG-NINCS
+adat/szotar_hu_javitas.tsv	BDB|H7689|2|37:24	BDB-HIVATKOZAS-STRONG-NINCS
+adat/szotar_hu_javitas.tsv	BDB|H7725|13|Jer 15:9	BDB-HIVATKOZAS-STRONG-NINCS
 adat/sece_homonim_alsor.tsv	G0172|H0441	sece_homonim
 adat/sece_homonim_alsor.tsv	G0318|H6862	sece_homonim
 adat/sece_homonim_alsor.tsv	G0343|H5753	sece_homonim
@@ -544,396 +192,16 @@ adat/sece_homonim_alsor.tsv	G0953|H2491	sece_homonim
 adat/sece_homonim_alsor.tsv	G0173|H5518	sece_homonim
 adat/sece_homonim_alsor.tsv	G1122|H5608	sece_homonim
 adat/sece_homonim_alsor.tsv	G5604|H2256	sece_homonim
-adat/szotar_hu_javitas.tsv	BDB|H0423|2|24:11 +	VERSSZAM-ELIRAS-IDEZET
 eszkozok/lapgen/bemenet/kartya_lap.py:_PONTCIM_REGI_KIMENET_KIVETEL	BDB7254|Qal/-/-	pontcim
-adat/szotar_hu_javitas.tsv	BDB|H6340|7|I, II. מַּח l. פחח.	pontcim
-adat/szotar_hu_javitas.tsv	BDB|H6626|3|kenyér ׃מִנְתָה מִּתִּים אֹתָהּ מָּתוֺת esetén	pontcim
-adat/szotar_hu_javitas.tsv	BDB|H7502|5|1. a heverő déli oldala	pontcim
-adat/szotar_hu_javitas.tsv	BDB|H7649|5|megelégelte a bajt	pontcim
-adat/sece_javitas.tsv	G0064|צוּר	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G0092|חָמַם	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G0093|אַוָּה	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G0140|עָוָה	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G0246|עָרַם	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G0430|עָרַךְ	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G0455|קָרָא	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G0684|רָאָה	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G0877|שָׂכַל	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G0880|עָלַם	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G1265|נָתַר	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G1282|סוּר	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G1285|בָּעַר	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G1451|עָצֵל	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G1587|עָבַד	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G1587|עָמָל	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G1842|עָבַד	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G1937|תַּעָב	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G1971|אָרַג	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G2053|אָמַר	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G2222|חָבָה	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G2309|עָוָה	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G2380|שָׁחַת	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G2561|רָאָה	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G2563|עֵת	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G2819|פָּרַר	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G2827|מוּת	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G2928|לָעַט	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G2933|שָׂרָה	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G2983|שָׁוָה	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G3313|קְנָת	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G3474|שָׂכַל	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G3491|עָנִי	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G3710|עָנֵף	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G3727|עָלָה	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G3727|שֶׁוַע	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G3728|עָלָה	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G3786|יָאַל	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G3975|עָוָה	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G4009|קְנָת	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G4129|עָרַךְ	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G4143|עֳנִי	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G4255|בָּתַר	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G4420|עֵבֶר	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G4655|אֵיפָה	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G4745|עַתִּיק	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G4766|יָצָא	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G5166|עָרָה	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G5442|נָתַר	SECE-HEBER-BETUCSERE
-adat/sece_javitas.tsv	G5622|יָאַל	SECE-HEBER-BETUCSERE
 adat/sece_homonim_alsor.tsv	G2342|H2416	sece_homonim
 adat/sece_homonim_alsor.tsv	G2934|H2416	sece_homonim
-adat/szotar_hu_javitas.tsv	BDB|H0006|4|21:18	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0006|8|Ez 22:17	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0006|8|Jób 12:13	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0011|3|Jób 28:32	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0157|5|Péld 17:1	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0157|6|1Sám 1:23	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0157|6|Hós 4:13	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0247|5|Ézs 50:12	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0303|2|Bír 1:37	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0430|15|149:9	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0446|5|17:3	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0475|5|12:12	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0500|2|3:37	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0518|9|Zsolt 121:2	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0595|2|1Móz 24:14	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0622|4|Józs 2:16	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0653|3|Jer 23:18	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0705|8|2Krón 22:20	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0713|4|35:8	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0727|13|7:84	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0739|4|1Krón 11:26	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0776|11|2Móz 14:34	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0784|2|4Móz 21:23	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0784|3|2Kir 23:1	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0802|2|1Móz 2:33	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0819|3|32:23	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0842|4|5Móz 16:1	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0842|5|Jer 17:20	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0935|22|2Móz 10:14	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0953|6|40:13	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0977|12|13:12	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0977|16|2Móz 18:28	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0982|10|5Móz 28:32	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0990|3|15:19	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H0995|21|Ézs 10:12	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1004|4|Én 1:7	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1022|2|17:51	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1058|10|Jer 31:25	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1157|5|2Sám 6:26	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1157|8|11:4	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1197|6|JSir 2:5	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1214|4|Ézs 10:19	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1241|4|1Móz 12:6	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1245|13|Zsolt 37:22	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1272|5|21:21	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1272|8|1Krón 8:18	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1272|8|Péld 19:16	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1314|3|Ézs 39:9	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1396|4|2Sám 1:24	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1419|9|2Kir 5:12	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1419|13|Ez 17:8	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1431|10|Ez 9:6	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1474|2|Józs 20:9	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1478|3|Jób 10:13	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1484|2|Náh 2:14	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1486|3|Józs 16:11	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1486|7|Neh 1:11	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1486|10|1:17	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1568|16|2Kir 10:38	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1571|3|1Móz 3:27	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1696|15|Neh 9:18	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1732|4|1Kir 14:13	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1818|8|Zsolt 31:10	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1869|5|Zsolt 91:3	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1869|7|Jer 51:8	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1869|7|Zsolt 7:18	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1877|2|Péld 21:25	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1961|3|5Móz 26:10	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1961|5|Ézs 14:34	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1961|10|2Móz 12:80	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1961|11|17:19	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1961|11|35:25	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1961|15|1Móz 27:32	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1961|21|1Móz 12:15	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1961|28|20:25	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1964|3|Ézs 38:17	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1980|8|1Sám 23:17	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1980|17|Hós 14:3	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H1980|33|Jób 29:8	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H2086|2|Mal 4:19	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H2142|37|89:5	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H2181|3|1Móz 38:34	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H2206|3|Zsolt 133:4	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H2224|5|Náh 3:7	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H2236|9|4Móz 19:18	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H2318|5|Zsolt 51:21	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H2388|28|2Sám 11:5	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H2543|5|1Móz 30:48	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H2583|3|2Móz 13:26	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H2617|16|41:11	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H2648|3|Zsolt 31:28	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H2717|11|Ez 19:17	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H2803|15|1Móz 31:13	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H2891|12|3Móz 12:28	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H2896|34|Péld 2:28	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H2981|2|Zak 8:2	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3027|7|3Móz 21:9	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3027|7|Ézs 49:29	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3027|28|11:4	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3045|9|5Móz 1:29	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3045|30|Ez 20:1	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3045|30|Jób 38:2	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3045|30|Zsolt 16:14	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3068|10|19:10	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3117|24|29:10	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3117|45|20:2	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3117|45|4Móz 28:34	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3117|45|Mal 1:17	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3205|5|Jer 31:18	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3220|13|Ézs 11:5	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3220|15|Ez 10:19	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3245|3|89:8	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3254|7|Józs 23:18	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3254|10|23:23	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3254|11|10:16	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3254|11|18:20	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3254|11|33:3	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3303|2|Én 4:17	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3318|4|21:22	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3318|8|1Sám 25:27	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3318|10|Bír 11:26	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3318|12|38:9	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3318|19|Jer 26:33	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3318|42|4Móz 17:28	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3318|43|15:3	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3318|44|Jer 5:44	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3368|4|24:1	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3368|7|1:11	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3377|2|Hós 5:18	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3379|3|1Kir 13:83	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3381|31|Ez 26:30	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3381|34|1Sám 30:34	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3423|5|Józs 18:13	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3426|6|JSir 1:2	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3426|6|Zsolt 14:22	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3427|10|Jer 21:23	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3474|8|3:5	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3499|4|; 3:12	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3513|4|2Sám 13:23	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3556|2|4Móz 24:12	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3576|6|Ez 13:9	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3588|19|1Móz 2:28	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3627|3|Neh 13:18	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3627|5|4Móz 35:32	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3627|5|50:20	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3627|9|1Sám 8:22	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3639|4|Ez 34:39	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3701|5|Péld 18:19	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3709|2|Jób 13:31	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3766|4|1Kir 8:34	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3782|4|Jer 46:13	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3789|3|Zsolt 87:8	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3789|7|Eszt 9:13	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3808|4|Jób 3:1	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3808|5|1Móz 29:49	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3808|8|Ézs 44:9	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3844|2|Jer 22:26	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3847|5|35:18	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3852|3|Jer 48:4	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3915|6|Ézs 16:8	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3920|4|12:8	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3925|4|20:8	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3947|21|2Sám 8:3	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H3967|7|1Krón 25:9	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H4069|2|3:8	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H4133|4|3Móz 26:18	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H4186|5|1Móz 10:39	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H4191|5|Jób 12:22	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H4191|11|12:36	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H4191|11|1Móz 20:19	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H4191|19|5Móz 9:10	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H4332|4|Dán 1:5	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H4421|2|2Sám 10:3	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H4428|2|1Móz 14:7	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H4471|6|50:3	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H4557|3|Préd 6:18	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H4687|2|4Móz 15:81	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H4713|4|43:22	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H4872|2|Józs 8:13	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5002|3|24:6	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5015|5|Neh 7:34	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5019|2|Jer 49:8	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5045|7|18:3	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5048|6|Jer 31:29	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5060|4|30:20	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5068|6|Ezsd 1:4	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5090|4|1Krón 20:12	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5090|6|2Móz 10:3	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5159|4|5Móz 21:28	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5186|8|2Krón 1:14	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5203|10|Bír 15:19	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5262|3|4Móz 28:33	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5307|15|Józs 21:43	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5307|18|Bír 9:12	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5307|29|1Sám 14:32	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5315|9|14:9	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5315|13|1Sám 20:21	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5315|25|Jób 30:35	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5315|37|Zsolt 13:8	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5352|10|10:4	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5365|3|1Sám 11:3	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5397|4|Dán 10:7	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5397|5|Józs 10:14	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5414|5|2Kir 2:10	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5414|8|38:21	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5414|17|18:2	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5414|28|2Krón 6:33	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5437|25|2Kir 23:24	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5437|25|2Kir 24:14	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5439|9|14:16	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5439|16|1Móz 33:5	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5475|9|Péld 3:22	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5493|5|Zsolt 34:16	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5493|7|2Móz 25:16	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5493|11|2Kir 16:32	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5545|3|2Krón 6:23	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5619|4|2Móz 19:3	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5640|7|1Móz 26:16	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5647|5|1Móz 2:16	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5647|10|Bír 2:10	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5656|7|2Krón 31:31	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5674|18|4Móz 22:21	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5674|21|1Móz 15:7	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5674|56|17:7	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5704|30|2Krón 31:30	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5725|2|2Krón 11:17	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5739|4|30:4	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5800|14|Józs 2:21	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5848|5|Zsolt 65:15	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5861|2|Jer 12:19	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5916|3|Józs 7:18	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H5971|11|Ez 26:30	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6051|4|11:35	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6083|14|Sof 1:7	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6106|5|Bír 9:29	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6113|4|12:5	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6213|6|Péld 31:39	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6213|11|12:14	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6213|15|Jób 32:23	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6213|22|13:5;	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6213|26|31:5	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6213|26|Ez 22:18	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6213|33|2Sám 17:28	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6213|38|4Móz 4:36	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6235|7|1Móz 18:23	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6242|10|Zak 5:12	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6256|11|Zsolt 103:14	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6499|6|Zsolt 51:20	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6629|4|31:28	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6654|2|Ez 34:12	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6680|2|4Móz 32:23	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6680|8|32:38	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6680|21|2Sám 17:4	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6785|2|Péld 31:12	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6785|2|Zsolt 147:6	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6845|8|Jób 14:18	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6908|5|Sof 3:3	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6908|16|8:2	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6913|2|1Móz 23:30	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6924|9|8:2	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6963|6|1Kir 19:3	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H6975|3|Jer 12:18	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7068|5|2Kir 10:26	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7105|5|Józs 3:21	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7126|15|1Móz 47:27	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7156|3|Józs 13:9	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7227|5|1Móz 30:48	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7243|5|Zak 6:8	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7257|4|Ézs 13:10	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7272|9|5Móz 33:8	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7311|24|Jób 38:84	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7311|31|4Móz 18:82	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7339|2|Én 3:3	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7350|7|1Móz 24:4	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7368|3|Jób 5:14	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7400|2|3Móz 9:16	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7429|3|Ézs 63:13	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7453|2|Jer 3:30	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7462|9|Zak 13:17	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7533|8|Ézs 42:2	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7551|3|2Móz 26:69	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7564|3|Péld 13:3	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7568|5|31:8	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7588|3|25:3 (	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7626|5|1Krón 11:3	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7657|14|2Móz 38:38	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7676|2|2Móz 31:41	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7689|2|37:24	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7725|10|2Sám 12:13	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7725|13|Jer 15:9	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7725|54|Jób 33:20	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7725|58|25:31	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7725|58|9:5;	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7725|63|Jób 15:43	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7760|31|Jób 4:23	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7807|2|Jób 22:39	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7901|15|3:12	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7931|18|Ez 3:24	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7971|7|2Kir 11:14	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7971|24|1Sám 10:23	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H8040|5|Ez 39:8	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H8052|3|Ez 7:28	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H8081|2|1Móz 28:28	BDB-HIVATKOZAS-STRONG-NINCS
 adat/szotar_hu_javitas.tsv	BDB|H8085|27|1Móz 21:7	BDB-HIVATKOZAS-STRONG-NINCS
 adat/szotar_hu_javitas.tsv	BDB|H8085|27|5Móz 3:36	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H8104|21|2Móz 10:23	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H8145|2|3Móz 13:93	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H8152|2|1Móz 14:2	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H8181|3|1Móz 25:5	BDB-HIVATKOZAS-STRONG-NINCS
 adat/szotar_hu_javitas.tsv	BDB|H8213|5|Péld 16:9	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H8251|2|Ez 7:30	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H8278|2|2Móz 39:49	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H8313|5|19:3	BDB-HIVATKOZAS-STRONG-NINCS
 adat/szotar_hu_javitas.tsv	BDB|H8337|10|2Krón 29:27	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H8393|3|23:29	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H8401|2|Jób 21:28	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H8432|2|1Kir 8:54	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H8432|2|22:11	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H8454|3|12:6	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H8467|3|Józs 11:29	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H8485|2|1Móz 25:5	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H8548|4|Zsolt 40:109	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H8548|5|2Kir 4:19	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H8551|6|2Móz 17:2	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H8610|4|5Móz 20:9	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H8610|4|Józs 8:28	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H8610|5|Jer 34:8	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H9003|5|3Móz 5:22	BDB-HIVATKOZAS-STRONG-NINCS
-eszkozok/szoto/hibrid.py:KIVETEL	levének	KAROLI-SZOTARI-ALAK
-adat/szotar_hu_javitas.tsv	BDB|H1984|24|קָדְשׁוֺ בְּשֵׁם követi	HEBER-SORREND-MAGYAR-ATRENDEZ
 adat/szotar_hu_javitas.tsv	BDB|H4828|2|מֵרָעָה-t (יָסֻר)	HEBER-SORREND-MAGYAR-ATRENDEZ
 adat/szotar_hu_javitas.tsv	BDB|H1980|17|az י י׳אֲרוֺן ׳ ládájáról) 1Sám 6:8	HEBER-SORREND-MAGYAR-ATRENDEZ
-adat/szotar_hu_javitas.tsv	BDB|H5769|14|ע עד ׳חק 2Móz 12:24	HEBER-SORREND-MAGYAR-ATRENDEZ
-adat/bdb_forras_javitas.tsv	H7121|33|BDB7550||1|18:16	BDB-HIVATKOZAS-STRONG-NINCS
-adat/szotar_hu_javitas.tsv	BDB|H7121|33|2Sám 18:16	BDB-HIVATKOZAS-STRONG-NINCS
+eszkozok/szoto/hibrid.py:KIVETEL	levének	KAROLI-SZOTARI-ALAK
+adat/szotar_hu_javitas.tsv	BDB|H6340|7|I, II. פַּח l. פחח.	pontcim
+adat/szotar_hu_javitas.tsv	BDB|H8415|5|מִשְׁבָּרִים,; de itt	BDB-IRASJEL-MARADEK
+adat/szotar_hu_javitas.tsv	BDB|H8415|10|[תַּחְפֻּכָה] l. הפך. תָּו l. תוה. alább,	pontcim

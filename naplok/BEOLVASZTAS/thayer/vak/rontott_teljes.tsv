@@ -1,0 +1,9 @@
+# GENERÁLT: naplok/BEOLVASZTAS/thayer/vak_kiertekel.py — kézzel nem szerkesztendő
+# scope=a teljes sokaságban ahol nem az új alak a jobb | forras=vak/valasz_1..5.tsv, vak/kulcs.tsv, vak/kulcs_teljes.tsv, valtozaslista.tsv | ts=2026-12-23
+sorszam	azon	osztaly	resz	itelet	allapot	alap	indok
+409	thj-02506	hu:heber_sorrend	minta	regi	nyitott	TAHOT 5Móz 7:14	hímnem, majd nőnem, mint a versben; felsorolásként a fordított is érthető
+734	thj-03047	hu:heber_sorrend	minta	egyforma	nyitott	szövegkörnyezet	két önálló szinonima, sorrendjük közömbös; közülük hiányzik a vessző
+1100	thj-00993	hu:heber_sorrend	maradek	regi	nyitott	TAHOT Hab 1:5	a vers a főnevet előbb hozza; ige + tárgy szótári rendként elfogadható
+1119	thj-00759	hu:filemon	maradek	regi	nyitott	TAGNT Fil 1:18; Filem 1:18	a szakasz εἴτε-ről szól: Fil 1:18 εἴτε… εἴτε; Filemonban csak εἰ
+1166	thj-01256	hu:heber_sorrend	maradek	egyforma	nyitott	szövegkörnyezet	három önálló ige felsorolása, a sorrend közömbös
+1335	thj-01540	hu:heber_sorrend	maradek	nem_eldontheto	nyitott	szövegkörnyezet	két vagylagos „kivéve” szó; a zárójeles héber kifejezés egésze széttört

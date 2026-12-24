@@ -1128,11 +1128,11 @@ def _e19_szakaszlista(szotar, strong, cache):
                 szak = cache['Thayer'].szakaszok(strong, tabla, os.path.join(ADAT, 'thayer_forras_javitas.tsv'))
                 keszlet = szak
         elif szotar == 'BDB':
-            tabla, jav = os.path.join(ADAT, 'bdb_szakaszok.tsv'), os.path.join(ADAT, 'bdb_forras_javitas.tsv')
-            if os.path.exists(tabla) and os.path.exists(jav):
+            tabla = os.path.join(ADAT, 'bdb_szakaszok.tsv')
+            if os.path.exists(tabla):
                 if 'BDB' not in cache:
                     cache['BDB'] = _e19_modul('szakasz_bemenet_e19', 'bdb_jelolt/szakasz_bemenet.py')
-                keszlet = cache['BDB'].szakaszok(strong, tabla, jav)
+                keszlet = cache['BDB'].szakaszok(strong, tabla)
     except ValueError:
         keszlet = None
     cache[kulcs] = keszlet

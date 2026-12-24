@@ -314,7 +314,7 @@ def atemelt_szorend(tmp):
              'adat/forditasok.tsv': 'szotar\tstrong\tentry_id\tjelentes_szam\tmezo\tforras_hash\tforditas_hu\tmegjegyzes\n',
              'eszkozok/beolvaszto/tanuk.tsv': 'nev\tfajta\tcsalad\ttipus\tut\tkulcs_oszlop\tidezet_oszlopok\tkozos_csalad\tmegjegyzes\n'}
     jegyzek = '\t'.join(atemelt.JEGYZEK_OSZLOPOK) + '\n' + '\t'.join(
-        (atemelt.LANC, atemelt.NAPLO, '%s', '%s', atemelt.DONTES, atemelt.TILTO, '%s', '%s')) + '\n'
+        (atemelt.LANC, atemelt.NAPLO, '%s', '%s', atemelt.DONTES, atemelt.TILTO, '%s', '%s', '-', '%s', '%s')) + '\n'
     tilto = '\t'.join(atemelt.TILTO_OSZLOPOK) + '\n' + '\t'.join((BDB, 'strong=H0002|sorszam=1', 'szoveg', 'x', 'y', 'ok', 'f')) + '\n'
 
     def proba(nev, lanc='bdb_pr', rogzit=True, masik=False, tanuk='ATEMELT::szorend'):
@@ -327,7 +327,7 @@ def atemelt_szorend(tmp):
            + '\t'.join((lanc + '-00001', lanc, 'csere', BDB, 'strong=H0001|sorszam=1', 'szoveg', '2', '%s %s' % (a, b),
                         '%s %s' % (b, a), 'heber_sorrend', tanuk, 'i', 'manual', '')) + '\n')
         ir(gy, atemelt.TILTO, tilto)
-        db_sha = beolvaszt.lenyomat(gy, os.path.join(gy, *ut.split('/'))) if rogzit else ('-',) * 4
+        db_sha = beolvaszt.lenyomat(gy, os.path.join(gy, *ut.split('/'))) if rogzit else ('-',) * 6
         ir(gy, 'eszkozok/beolvaszto/atemelt_naplok.tsv', jegyzek % db_sha)
         return fut(gy, 'ellenoriz', '--lanc', lanc)[1]
 
@@ -368,6 +368,27 @@ def atemelt_szorend(tmp):
     var('AT3: más lánc HIBA', 'M5 szórend: HIBA (1)' in ki, ki)
     ki = proba('at4', masik=True)
     var('AT4: a naplón kívüli második cella miatt nincs kivétel', 'M5 szórend: HIBA (2)' in ki, ki)
+    # a `thayer` lánc rögzített naplója ugyanezt a kivételt adja, a saját táblájára
+    tp, hu = atemelt.THAYER_PROFIL, 'adat/forditasok.tsv'
+    extra2 = dict(extra, **{hu: extra[hu] + 'Thayer\tG0001\tG0001\tsz1\tforditas_hu\th\tx %s %s y\t\n' % (a, b)})
+    import atemelt_thayer  # a Thayer-lánc szórendsora zárt listás: a mesterséges sor a próba idejére kerül rá
+    vak = atemelt_thayer.VAK_ELFOGADOTT
+    atemelt_thayer.VAK_ELFOGADOTT = vak | {atemelt_thayer.vak_lenyomat('G0001', 'sz1', '%s %s' % (a, b), '%s %s' % (b, a))}
+    for nev, rogzit, vart in (('at7', True, 'M5 szórend: OK'), ('at8', False, 'M5 szórend: HIBA (1)')):
+        gy = uj_repo(tmp, nev, extra2)
+        alap = subprocess.run(['git', '-C', gy, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+        valt(gy, hu, extra2[hu].replace('%s %s' % (a, b), '%s %s' % (b, a)))
+        kulcs = 'szotar=Thayer|strong=G0001|entry_id=G0001|jelentes_szam=sz1|mezo=forditas_hu'
+        ir(gy, tp.naplo, '# BEOLVASZTÁSI NAPLÓ | lanc=thayer | alap=%s | x\n' % alap + '\t'.join(beolvaszt.NAPLO_OSZLOPOK) + '\n' + '\t'.join(
+            ('thayer-00001', 'thayer', 'csere', hu, kulcs, 'forditas_hu', '2', '%s %s' % (a, b), '%s %s' % (b, a), 'heber_sorrend',
+             'ATEMELT::szorend', 'i', 'manual', '')) + '\n')
+        ir(gy, tp.tilto, '\t'.join(atemelt.TILTO_OSZLOPOK) + '\n' + '\t'.join((hu, kulcs, 'forditas_hu', 'x', 'z', 'ok', 'f')) + '\n')
+        l = beolvaszt.lenyomat(gy, os.path.join(gy, *tp.naplo.split('/'))) if rogzit else ('-',) * 6
+        ir(gy, 'eszkozok/beolvaszto/atemelt_naplok.tsv', jegyzek % (('-',) * 6) + '\t'.join(
+            (tp.lanc, tp.naplo, str(l[0]), l[1], tp.dontes, tp.tilto, str(l[2]), l[3], '-', '-', '-')) + '\n')
+        ki = fut(gy, 'ellenoriz', '--lanc', 'thayer')[1]
+        var('%s: a Thayer-napló szórendcseréje (rögzítve: %s)' % (nev.upper(), rogzit), vart in ki, ki)
+    atemelt_thayer.VAK_ELFOGADOTT = vak
     ki = proba('at5', tanuk='ATEMELT::mem_pe')
     var('AT5: a tanúkapun bukó átemelt sor HIBA', 'M5 szórend: HIBA (1)' in ki, ki)
 

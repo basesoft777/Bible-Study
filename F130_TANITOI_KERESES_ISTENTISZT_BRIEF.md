@@ -13,7 +13,7 @@ lezarva_osszegzes: "a tanítói fájl a 7. sablon szerint újraírva, webes forr
 ag: claude/tanitoi-kereses-istentiszt
 ad: a motivumok/naplok/ISTENTISZT-001_tanitoi_kereses.md a 7. sablon szerinti, webes forrásokkal (mű, pontos hely, URL) igazolt eredményt hordozza a manual szétválasztás helyett; a régi változat archiválva; a #127 tanítói rése erre épülhet
 kovetkezo: "nincs; nyitott (felvétel a felhasználó döntése): az öt nem keresett tanító halasztott keresése (DT274)"
-olvas: [motivumok/ISTENTISZT-001.md, "tematikus_lezart/ISTENTISZT-001*", "tematikus_lezart/naplok/ISTENTISZT-001*", motivumok/naplok/ISTENTISZT-001_tanitoi_kereses.md, archivum/ISTENTISZT-001/, sablonok/7_PaRDeS_tanitoi_kereses_sablon.md, sablonok/4_PaRDeS_tematikus_sablon.md, archivum/sablonok/PaRDeS_tanitok_lista.md, .claude/agents/tanito-kereso.md, adat/motivumok.tsv, naplok/F11_szetvalasztas_ISTENTISZT-001.tsv]
+olvas: [motivumok/ISTENTISZT-001.md, "tematikus_lezart/ISTENTISZT-001*", "tematikus_lezart/naplok/ISTENTISZT-001*", motivumok/naplok/ISTENTISZT-001_tanitoi_kereses.md, archivum/ISTENTISZT-001/, sablonok/7_PaRDeS_tanitoi_kereses_sablon.md, sablonok/4_PaRDeS_tematikus_sablon.md, archivum/sablonok/PaRDeS_tanitok_lista.md, archivum/agents/tanito-kereso.md, adat/motivumok.tsv, naplok/F11_szetvalasztas_ISTENTISZT-001.tsv]
 ir: [motivumok/naplok/ISTENTISZT-001_tanitoi_kereses.md, motivumok/ISTENTISZT-001.md, archivum/ISTENTISZT-001/ISTENTISZT-001_tanitoi_kereses_manual.md]
 fugg: []
 nem_fugg: [123, 127]

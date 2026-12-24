@@ -45,8 +45,8 @@ ISMERT KORLÁTOK (F114.10, naplok/ELLENOR_TSK_VERSSZAM.md; F117):
     Jób 17:1, Péld 12:1, Jób 37:1, Ézs 64:2) kjv_to_karoli()-ja üres: a TSK-sorai elvesznek.
   * Versfél-korlát (N-F117c): a szöveg-összevetés a KJV-oldalt csak a Strong-címkézett szavakból olvasta; a
     versfélen, mondathatáron vagy fejezetváltón múló 28 pár a teljes KJV-szövegen újraellenőrizendő.
-  * Tábla-lyuk az F117 halmazán kívül: a Préd 9:1–2 és a Jób 39:1–3 Károli-versnek nincs sora (nincs pár);
-    l. naplok/F117_javitas_jelentes.md 5. pont.
+  * A korábbi tábla-lyuk (Préd 9:1–2, Jób 39:1–3; naplok/F117_javitas_jelentes.md 5. pont) megszűnt: a 9 hiányzó
+    Károli-vers sora pótolva (241 KI23.13, naplok/BEOLVASZTAS/versszam/).
 
 A TSK-tartomány-igehelyek kibontása nem része ennek a modulnak (N-F114b).
 

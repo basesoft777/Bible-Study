@@ -37,6 +37,7 @@ if ITT not in sys.path:
     sys.path.insert(0, ITT)
 import alaki_szabalyok as A  # noqa: E402
 import atemelt as M  # noqa: E402
+import atemelt_thayer as T  # noqa: E402
 import beolvaszt as B  # noqa: E402
 
 GYOKER = B.GYOKER
@@ -764,6 +765,130 @@ def _atir(ut, a, b, db=1):
     with open(ut, 'wb') as f:
         f.write(regi.replace(a.encode('utf-8'), b.encode('utf-8'), db))
     return regi
+
+
+LEKERULT_UT = 'naplok/BEOLVASZTAS/bdb_pr/listak/tilto_lekerult.tsv'
+ENGEDELY_UT = 'naplok/BEOLVASZTAS/bdb_pr/engedelyezett_torlesek.tsv'
+
+
+def _lekerult_sorok(rel):
+    with open(os.path.join(GYOKER, *rel.split('/')), encoding='utf-8-sig') as f:
+        sorok = [x.rstrip('\r\n') for x in f if x.strip() and not x.startswith('#')]
+    fej = sorok[0].split('\t')
+    return [dict(zip(fej, x.split('\t'))) for x in sorok[1:]]
+
+
+NYITOTT_UT = 'naplok/BEOLVASZTAS/bdb_pr/nyitott_cserek.tsv'
+
+# zárt listák (DT-F241kibdbe): (strong, nyelv, kulcsbeli szakasz, tiltott_regi, tiltott_uj)
+LEKERULT_EGYTANUS = frozenset({
+    ('H4480', 'angol', '8', '2Sam', 'Psa'),
+    ('H4480', 'angol', '14', 'Job', 'Psa'),
+    ('H4480', 'magyar', 'sz36', '1Kir', '5Móz'),
+    ('H5542', 'angol', '2', 'Hab 80:8', 'Psa 80:8'),
+    ('H9009', 'angol', '15', '1Ki', 'Psa'),
+})
+LEKERULT_NEM_IGAZOLT_JEL = frozenset({
+    ('H6307', 'angol', '3', 'Arabic', 'Arabic […]'),
+    ('H7479', 'angol', '2', 'Arabic', 'Arabic […]'),
+    ('H7507', 'angol', '2', 'Arabic', 'Arabic […]'),
+    ('H7559', 'angol', '4', 'Syriac', 'Syriac […]'),
+})
+
+
+def _lekerult_azon(r):
+    k = dict(x.partition('=')[::2] for x in r['kulcs'].split('|'))
+    szakasz = k.get('sorszam') or k.get('jelentes_szam')
+    return r['strong'], r['nyelv'], szakasz, r['tiltott_regi'], r['tiltott_uj']
+
+
+def _lekerult_zart_bajok(sorok):
+    """A zárt listák minden eleme pontosan egyszer áll a névsorban."""
+    db = collections.Counter(_lekerult_azon(r) for r in sorok)
+    return ['%s: a zárt listás sor %d-szor szerepel, nem egyszer' % (e, db[e])
+            for e in sorted(LEKERULT_EGYTANUS | LEKERULT_NEM_IGAZOLT_JEL) if db[e] != 1]
+
+
+def _lekerult_bajok(sorok, engedelyek, jegyzek, sefaria_van, nyitott):
+    """A tiltólistáról lekerült sor vagy pontosan egy, azonos kulcsú engedélysorral, vagy két megnevezett tanúval
+    (SEFARIA_BDB és TAHOT, `igazol`, az idézet a tanúfájlban megtalálható) mehet át. Két zárt, név szerinti út még:
+    egytanús sor (`LEKERULT_EGYTANUS`), illetve nem igazolt jel nyitott tétellel (`LEKERULT_NEM_IGAZOLT_JEL`).
+    Visszaadja a hibás sorok leírását."""
+    def megvan(t, nev):
+        return t[0] == nev and t[2] == 'igazol' and \
+            (nev == 'SEFARIA_BDB' and not sefaria_van or jegyzek.idezet_megvan(t[0], t[1], t[3]))
+
+    bajok = []
+    for r in sorok:
+        nev = '%s %s → %s' % (r['strong'], r['tiltott_regi'], r['tiltott_uj'])
+        if 'strong=%s|' % r['strong'] not in r['kulcs'] + '|':
+            bajok.append(nev + ': a `kulcs` nem a Strong-számé')
+        elif r['engedelysor'] != '-':
+            jel = r['engedelysor'].split(': ', 1)[-1]
+            db = sum((e['tabla'], e['kulcs'], e['mezo']) == (r['tabla'], r['kulcs'], r['mezo'])
+                     and '%s → %s (%s)' % (e['regi'], e['uj'], e['fajta']) == jel for e in engedelyek)
+            if db != 1:
+                bajok.append(nev + ': az azonos kulcsú engedélysorok száma %d, nem 1' % db)
+        elif _lekerult_azon(r) in LEKERULT_EGYTANUS:
+            # a H5542 versében nincs ott a szó (a szócikk a görög szövegre hivatkozik): a tanú a Sefaria
+            tanu = 'SEFARIA_BDB' if r['strong'] == 'H5542' else 'TAHOT'
+            tanuk = B.tanu_bont(r['ok'].partition('egytanus: ')[2]) or []
+            if len(tanuk) != 1 or not megvan(tanuk[0], tanu):
+                bajok.append(nev + ': nem pontosan egy megtalálható %s tanú áll az „egytanus: ” után' % tanu)
+        elif _lekerult_azon(r) in LEKERULT_NEM_IGAZOLT_JEL:
+            strong, nyelv, szakasz = _lekerult_azon(r)[:3]
+            db = sum((n['nyelv'], n['strong'], n['szakasz'], n['osztaly']) == (nyelv, strong, szakasz, 'jel_hamis_gyanu')
+                     for n in nyitott)
+            if 'nem igazolt jel' not in r['ok']:
+                bajok.append(nev + ': az `ok` nem mondja: „nem igazolt jel”')
+            if db != 1:
+                bajok.append(nev + ': a `jel_hamis_gyanu` nyitott tételek száma %d, nem 1' % db)
+        else:
+            tanuk = B.tanu_bont(r['ok'].partition('tanuk: ')[2]) or []
+            for tanu in ('SEFARIA_BDB', 'TAHOT'):
+                if not any(megvan(t, tanu) for t in tanuk):
+                    bajok.append(nev + ': nincs megtalálható %s tanú' % tanu)
+    return bajok
+
+
+def test_n_tilto_lekerult():
+    sorok, engedelyek = _lekerult_sorok(LEKERULT_UT), _lekerult_sorok(ENGEDELY_UT)
+    nyitott = _lekerult_sorok(NYITOTT_UT)
+    j = B.Jegyzek.betolt(GYOKER)
+    j.archivum_nelkul()                                           # üres mappa is hiányzó archívum
+    sefaria_van = j.archivum_lista is None
+    if not sefaria_van:
+        print('FIGYELEM test_n_tilto_lekerult: nincs tanúarchívum, a Sefaria-idézetek keresése kimarad')
+    bajok = _lekerult_bajok(sorok, engedelyek, j, sefaria_van, nyitott) + _lekerult_zart_bajok(sorok)
+    assert sorok and not bajok, bajok
+    # próbasértés az engedélysoros ágon: másik kulcs, illetve kétszeres engedélysor
+    e = next(r for r in sorok if r['engedelysor'] != '-')
+    assert _lekerult_bajok([dict(e, mezo='nincs_ilyen')], engedelyek, j, sefaria_van, nyitott)
+    assert _lekerult_bajok([e], engedelyek * 2, j, sefaria_van, nyitott)
+    # próbasértés a tanús ágon: hiányzó tanú, cáfoló tanú, meg nem található idézet
+    t = next(r for r in sorok if r['engedelysor'] == '-' and 'tanuk: ' in r['ok'])
+    fej, _, tetelek = t['ok'].partition('tanuk: ')
+    sef, tahot = tetelek.split(' ;; ', 1)
+    rosszak = [sef, tahot, tetelek.replace('::igazol::', '::cafol::'),
+               sef + ' ;; ' + tahot.rsplit('::', 1)[0] + '::nincs ilyen szó']
+    if sefaria_van:
+        rosszak.append(sef.rsplit('::', 1)[0] + '::nincs ilyen idézet ;; ' + tahot)
+    for rossz in rosszak:
+        assert _lekerult_bajok([dict(t, ok=fej + 'tanuk: ' + rossz)], engedelyek, j, sefaria_van, nyitott), rossz
+    # próbasértés az egytanús ágon: listán kívüli sor, hiányzó, kettőzött, meg nem található tanú
+    egy = [r for r in sorok if _lekerult_azon(r) in LEKERULT_EGYTANUS]
+    u = next(r for r in egy if r['strong'] != 'H5542')
+    fej, _, tetel = u['ok'].partition('egytanus: ')
+    assert _lekerult_bajok([dict(u, tiltott_regi='nincs_ilyen')], engedelyek, j, sefaria_van, nyitott)
+    for rossz in ('', tetel + ' ;; ' + tetel, tetel.replace('::igazol::', '::cafol::'),
+                  tetel.rsplit('::', 1)[0] + '::nincs ilyen szó'):
+        assert _lekerult_bajok([dict(u, ok=fej + 'egytanus: ' + rossz)], engedelyek, j, sefaria_van, nyitott), rossz
+    # próbasértés a jeles ágon: hiányzó és kettőzött nyitott tétel, hiányzó megjelölés
+    jel = next(r for r in sorok if _lekerult_azon(r) in LEKERULT_NEM_IGAZOLT_JEL)
+    assert _lekerult_bajok([jel], engedelyek, j, sefaria_van, [])
+    assert _lekerult_bajok([jel], engedelyek, j, sefaria_van, nyitott * 2)
+    assert _lekerult_bajok([dict(jel, ok='-')], engedelyek, j, sefaria_van, nyitott)
+    assert _lekerult_zart_bajok(sorok + [jel]) and _lekerult_zart_bajok([r for r in sorok if r is not u])
 
 
 def test_m_tanu_oszlopok():
@@ -3142,18 +3267,67 @@ def _at_naplo(g, sorok=JO_SOROK, potlok=(), fej=' | uj_oszlop=%s:eredet | fejsor
     return ut
 
 
+def test_eredet_koveti_a_cseret():
+    """A beolvasztó a gondozott szakasztábla `eredet` mezőjét is írja: új cserénél magától, a korábbi hiányt az `eredet`
+    parancs pótolja; idegen alakú értékhez és nem érintett sorhoz nem nyúl."""
+    with _at_repo() as (g, ut):
+        rel = M.SZAKASZOK
+        tut = os.path.join(g, *rel.split('/'))
+        with open(tut, encoding='utf-8', newline='') as f:
+            szoveg = f.read()
+        with open(tut, 'w', encoding='utf-8', newline='') as f:
+            f.write(szoveg.replace('\tjavitott\n', '\tnyers\n').rstrip('\n') + '\n')
+        n = B.Naplo.olvas(ut)
+        elok = collections.defaultdict(set)
+        for s in n.sorok:
+            if s['fajta'] == 'csere' and s['tabla'] == rel:
+                elok[s['kulcs']] |= set(s['ok'].split('+'))
+        assert elok
+        elotte = pillanat(g)
+        kod, ki = cli(g, 'eredet', ut)
+        var(kod, ki)
+        assert 'pótolt eredet: %d (próba' % len(elok) in ki and pillanat(g) == elotte, ki
+        kod, ki = cli(g, 'eredet', ut, '--ir')
+        var(kod, ki)
+        t = B.Tablak(g).tabla(rel)
+        for i in t.adat_sorok():
+            k = 'strong=%s|sorszam=%s' % (t.cella(i, 'strong'), t.cella(i, 'sorszam'))
+            vart = 'javitott:' + ','.join(sorted(elok[k])) if k in elok else 'nyers'
+            assert t.cella(i, 'eredet') == vart, (k, t.cella(i, 'eredet'), vart)
+        kod, ki = cli(g, 'eredet', ut)
+        assert kod == 0 and 'pótolt eredet: 0' in ki, ki
+        _at_mer(g, 0)
+        # új csere: a kiírandó tábla `eredet`-je a meglévő osztályok és az új `ok` uniója
+        kulcs = EN_K % 1
+        volt = cella(g, rel, kulcs, 'eredet').split(':', 1)[1].split(',')
+        allapot, munka = B._alapbol(g, n, ut, {rel})
+        x = dict(tabla=rel, kulcs=kulcs, mezo='szoveg', regi='end', uj='END', ok='maqqef+hivatkozas', tanuk='', indok='i', proveniencia='manual',
+                 azon=B.azonosito('bdb_pr', len(n.sorok) + 1), lanc='bdb_pr', fajta='csere', vonatkozik='')
+        x['pozicio'] = str(cella(g, rel, kulcs, 'szoveg').index('end'))
+        allapot.lep(x)
+        B._eredmeny_epit(g, ut, n, allapot, [x], [], None, munka)
+        kell = 'javitott:' + ','.join(sorted(set(volt) | {'maqqef', 'hivatkozas'}))
+        assert munka.tabla(rel).cella(munka.tabla(rel).keres(kulcs), 'eredet') == kell
+        t = munka.tabla(rel)
+        t.ir(t.keres(kulcs), 'eredet', 'javitott')
+        assert not B.eredet_kovet(t, t.keres(kulcs), ['maqqef'])
+
+
 def _at_tilto(g, sorok=NEM_ELO, tabla=M.SZAKASZOK, mezo='szoveg'):
     return _ir(g, M.TILTO, ['# Tiltólista', _sor(*M.TILTO_OSZLOPOK)]
                + [_sor(tabla, k, mezo, regi, uj, 'teszt-ok', 'forras') for regi, uj, k in sorok])
 
 
-def _at_jegyzek(g, bajt, sha, lanc=M.LANC, naplo=M.NAPLO, dontes=M.DONTES, tobb=(), tilto=None):
-    """A jegyzék; `tilto`: a tiltólista (bajt, sha1) mezője, alapból a mai fájlé."""
+def _at_jegyzek(g, bajt, sha, lanc=M.LANC, naplo=M.NAPLO, dontes=M.DONTES, tobb=(), tilto=None, engedely=None):
+    """A jegyzék; `tilto`, `engedely`: a tiltó- és az engedélylista (bajt, sha1) mezője, alapból a mai fájlé („-”, ha nincs)."""
+    if engedely is None:
+        e = B.fajl_bajtok(os.path.join(g, *M.ENGEDELY.split('/')))
+        engedely = ('-', '-') if e is None else (len(B._lf(e)), hashlib.sha1(B._lf(e)).hexdigest())
     if tilto is None:
         b = B._lf(B.fajl_bajtok(os.path.join(g, *M.TILTO.split('/'))) or b'')
         tilto = len(b), hashlib.sha1(b).hexdigest()
-    _ir(g, M.JEGYZEK_UT, [_sor(*M.JEGYZEK_OSZLOPOK), _sor(lanc, naplo, str(bajt), sha, dontes, M.TILTO, str(tilto[0]), tilto[1])]
-        + list(tobb))
+    _ir(g, M.JEGYZEK_UT, [_sor(*M.JEGYZEK_OSZLOPOK), _sor(lanc, naplo, str(bajt), sha, dontes, M.TILTO, str(tilto[0]), tilto[1], M.ENGEDELY,
+                                             str(engedely[0]), engedely[1])] + list(tobb))
 
 
 def _at_mer(g, vart, *reszek, ut=None):
@@ -3184,7 +3358,7 @@ def test_za1_rogzitett_naplo():
             _at_jegyzek(g, *hibas)
             _at_mer(g, 1, 'atemelt_nincs_rogzitve')
         for hibas in (dict(lanc='l1'), dict(naplo='naplok/BEOLVASZTAS/l1/naplo.tsv'), dict(dontes='-'),
-                      dict(dontes=M.DONTES.replace('D79', 'D62')), dict(tobb=[_sor('l1', 'x', '1', sha, M.DONTES, M.TILTO, '1', sha)])):
+                      dict(dontes=M.DONTES.replace('D79', 'D62')), dict(tobb=[_sor('l1', 'x', '1', sha, M.DONTES, M.TILTO, '1', sha, '-', '-', '-')])):
             _at_jegyzek(g, db, sha, **hibas)
             _at_mer(g, 2, 'pontosan egy sor')
         os.remove(os.path.join(g, *M.JEGYZEK_UT.split('/')))
@@ -3276,6 +3450,59 @@ def _at_itel(regi, uj, ok, tanuk, k=EN_K % 1, szoveg=None):
         m = re.search(r'tanúkapu: (\w+)', ki)
         assert (kod == 0) == (m is None), ki
         return m.group(1) if m else 'rendben'
+
+
+def test_za3_archivum_nelkul():
+    """`--archivum-nelkul`: csak hiányzó archívumnál hat, csak a visszakeresést hagyja ki, kiírja, és csak az utómérésé."""
+    def mer(g, archivum, *kapcsolo):
+        return cli(g, 'utomeres', os.path.join(g, *M.NAPLO.split('/')), *kapcsolo, env={'PARDES_TANU_BDB': os.path.join(g, archivum)})
+
+    def lista(g, *nevek):
+        _ir(g, B.ARCHIVUM_LISTA_UT, ['# lista', _sor('ut', 'meret', 'sha256')] + [_sor('bdb/api/' + n, '1', 'x') for n in nevek])
+
+    K, KIMARADT = '--archivum-nelkul', 'KIMARADT: SEFARIA_BDB'
+    for idezet, meglevo in ((PES, 0), (SZO1 + ' ' + PES, 1)):          # az archívumban álló, illetve ott nem álló idézet
+        with ideiglenes_repo() as g:
+            _at_alap(g)
+            t = olvas(g, M.SZAKASZOK).decode('utf-8').split('\n')[:-1]
+            _ir(g, M.SZAKASZOK, t + [_sor('H0001', '9', '', 'Arabic ' + MEMES + ' vege', '')])
+            _ir(g, 'sefaria/a.json', [json.dumps([{'parent_lexicon': 'BDB Dictionary', 'headword': 'x', 'content': {'senses': [
+                {'definition': PES}]}}], ensure_ascii=False)])
+            commit(g)
+            _at_naplo(g, [_at_sor(MEMES, PES, 'pe_mem', 'ATEMELT::massalhangzos ;; ' + SEF + idezet, EN_K % 9)])
+            os.makedirs(os.path.join(g, 'ures'))
+            lista(g, 'a.json')
+            for kapcsolo in ((), (K,)):                                 # meglévő archívumnál a kapcsoló hatástalan
+                kod, ki = mer(g, 'sefaria', *kapcsolo)
+                assert kod == meglevo and KIMARADT not in ki and ('idezet_nincs_meg' in ki) == bool(meglevo), ki
+            for hianyzo in ('nincs_ilyen', 'ures'):
+                kod, ki = mer(g, hianyzo)                               # kapcsoló nélkül a hiányzó archívum bukás
+                assert kod == 1 and 'idezet_nincs_meg' in ki and KIMARADT not in ki, ki
+                kod, ki = mer(g, hianyzo, K)
+                assert kod == 0 and KIMARADT in ki and '1 egyedi idézet (1 fájl)' in ki, ki
+            lista(g, 'b.json')                                          # a listán nem álló fájl továbbra is bukás
+            kod, ki = mer(g, 'nincs_ilyen', K)
+            assert kod == 1 and 'idezet_nincs_meg' in ki and KIMARADT not in ki, ki
+            os.remove(os.path.join(g, *B.ARCHIVUM_LISTA_UT.split('/')))
+            kod, ki = mer(g, 'nincs_ilyen', K)
+            assert kod == 2 and 'hash-listája sincs meg' in ki, ki
+    with ideiglenes_repo() as g:                                        # a többi feltétel archívum nélkül is mér
+        _at_alap(g)
+        t = olvas(g, M.SZAKASZOK).decode('utf-8').split('\n')[:-1]
+        _ir(g, M.SZAKASZOK, t + [_sor('H0001', '9', '', 'Arabic ' + MEMES + ' vege', '')])
+        commit(g)
+        _at_naplo(g, [_at_sor(MEMES, PES, 'pe_mem', 'ATEMELT::massalhangzos ;; ' + SEF + SZO1, EN_K % 9)])
+        lista(g, 'a.json')
+        kod, ki = mer(g, 'nincs_ilyen', K)
+        assert kod == 1 and 'atemelt_igazolas' in ki and KIMARADT in ki, ki
+    for parancs in ('beolvaszt', 'visszavon', 'visszajatszas'):
+        with contextlib.redirect_stderr(io.StringIO()):
+            try:
+                B._parser().parse_args([parancs, 'x', 'y', '--lanc', 'l', '--indok', 'i', K][:3 if parancs == 'visszajatszas' else None]
+                                       + ([K] if parancs == 'visszajatszas' else []))
+                raise AssertionError('%s: az archívum nélküli mód csak az utómérésé' % parancs)
+            except SystemExit:
+                pass
 
 
 def test_za3_osztalyok():
@@ -3690,6 +3917,815 @@ def test_za13_belso_fejek_visszavonas_utan():
         _at_mer(g, 0)
     assert M.fej_kovetes('3|b|x;8|c|y', 'a  b    cc', 1, '', ' ') is None                     # a kiindulás sem volt jó
     assert M.fej_kovetes('2|b|x;4|c|y', 'aXXX b c', 1, ' ', 'XXX ') == '5|b|x;7|c|y'
+
+
+# ---------------------------------------------------------------------------
+# Az engedélylista (F241-KI23.9): név szerint engedett törlések
+# ---------------------------------------------------------------------------
+SEF_EN = ('see also here', 'Psalm \u03c8 34:1 and Isa 5:6', 'see \u062f\u0645 also', 'see […] also',
+          '2 Ch 14:7; 17:17; 23:9; 26:14; 32:5', '\u03c8 19:5; 77:19 = 97:4, 90:2; 96:13', '2 Ch 14:7\u00d72, 17:17',
+          '2 Ch 14:7 and 17:17', '2 Ch 14:7 (17:17)', '2 Ch 14:7; \u05d0; 17:17', '2 Ch 14:7; Isa 1:1; 17:17',
+          'Psa 96:13 and Psa 107:12; Josh 8:33; Hos 5:1; Ezra 9:1; 2Chr 5:13; Cant 4:6; Joel 4:2; Joel 3:1; Psa 96:99')
+# (Károli- = TAHOT-hely, MT-szám; üres: azonos)
+VERSEK = (('Zsolt 96:13', ''), ('Zsolt 107:12', ''), ('Józs 8:33', ''), ('Hós 5:1', ''), ('Ezsd 9:1', ''), ('2Krón 5:13', ''),
+          ('Én 4:6', ''), ('Jóel 3:2', '4:2'), ('Jóel 3:1', '4:1'), ('Jóel 2:28', '3:1'), ('Ézs 96:13', ''))
+
+
+def _e(regi, uj, fajta, biz, k=EN_K % 9, elof=1, cella=None, tabla=M.SZAKASZOK, mezo='szoveg', hely=None):
+    return dict(tabla=tabla, kulcs=k, mezo=mezo, cella_hash=cella, elofordulas=str(elof), regi=regi, uj=uj, fajta=fajta,
+                bizonyitek=biz, naplo_azon='bdb_pr-00001', hely_ellenorzes=hely)
+
+
+def _engedely_ir(g, cellak, lista, fejlec='# Engedélylista'):
+    sorok = [dict(e, cella_hash=e['cella_hash'] or B.cella_hash(cellak[e['kulcs']]),           # None: a fajta rendes alakja
+                  hely_ellenorzes=e['hely_ellenorzes'] if e['hely_ellenorzes'] is not None else
+                  'igazolt: teszt' if e['fajta'] in M.HELYET_IGAZOLO else '-') for e in lista]
+    return _ir(g, M.ENGEDELY, [fejlec, _sor(*M.ENGEDELY_OSZLOPOK)]
+               + [_sor(*[e[o] for o in M.ENGEDELY_OSZLOPOK]) for e in sorok])
+
+
+@contextlib.contextmanager
+def _eng_repo(cella, sorok, lista, strong='H0001', fejlec='# Engedélylista', magyar=False, sorszam='9', entry='H1',
+              versben=(), versek=()):
+    "Tesztrepó a 9. szakaszban `cella` nyers szöveggel, a `sorok` naplójával és a `lista` engedélyeivel."
+    k = 'strong=%s|sorszam=%s' % (strong, sorszam)
+    hely = dict(kulcs=k)
+    if magyar:
+        hely = dict(kulcs='szotar=BDB|strong=%s|entry_id=%s|jelentes_szam=sz%s|mezo=forditas_hu' % (strong, entry, sorszam),
+                    tabla=B.FORDITASOK, mezo='forditas_hu')
+        k = hely['kulcs']
+    sorok = [dict(r, **hely) for r in sorok]
+    lista = None if lista is None else [dict(e, **hely) for e in lista]
+    with ideiglenes_repo() as g:
+        _at_alap(g)
+        t = olvas(g, M.SZAKASZOK).decode('utf-8').split('\n')[:-1]
+        _ir(g, M.SZAKASZOK, t + [_sor(strong, sorszam, '', 'angol' if magyar else cella, '')])
+        if magyar:
+            f = olvas(g, B.FORDITASOK).decode('utf-8').split('\n')[:-1]
+            _ir(g, B.FORDITASOK, f + [_ford('BDB', strong, entry, 'sz' + sorszam, _h('', 'angol'), cella)])
+        _ir(g, 'sefaria/a.json', [json.dumps([{'parent_lexicon': 'BDB Dictionary', 'headword': 'x', 'content': {'senses': [
+            {'definition': x} for x in SEF_EN]}}], ensure_ascii=False)])
+        t = olvas(g, 'konkordancia/TAHOT_kivonat.tsv').decode('utf-8').rstrip('\n').split('\n')
+        _ir(g, 'konkordancia/TAHOT_kivonat.tsv', t + [_sor(*[v, 'H7225', BRESIT] + ['x'] * (len(t[0].split('\t')) - 3))
+                                                      for v, _mt in VERSEK]
+            + [_sor(*[v, st, BRESIT] + ['x'] * (len(t[0].split('\t')) - 3)) for v, st in versben])
+        _ir(g, M.VERSTABLA, [_sor('igehely_karoli', 'igehely_kjv', 'igehely_mt')]
+            + [_sor(v, '', mt) for v, mt in VERSEK + tuple((v, '') for v in versek)])
+        commit(g)
+        ut = _at_naplo(g, sorok)
+        if lista is not None:
+            _engedely_ir(g, {k: cella}, lista, fejlec)
+            _at_jegyzek(g, *B.lenyomat(g, ut)[:2])
+        yield g, ut
+
+
+def _eng(cella, sorok, lista, vart, *reszek, **kw):
+    with _eng_repo(cella, sorok, lista, **kw) as (g, _ut):
+        return _at_mer(g, vart, *reszek)
+
+
+BUKIK = 'bdb_pr-00001: tanúkapu: atemelt_igazolas'
+HASZNALATLAN = 'engedélylista: használatlan sor'
+
+
+def _fajta_esetek():
+    "{fajta: (cella, naplósor, listasor, strong)}: fajtánként egy átmenő eset."
+    sef = SEF + 'see also here'
+    return {
+        'jel_folyamatos': ('delta see […] also here end', _at_sor('see […] also', 'see also', 'sef_rend', 'ATEMELT::egyeb'),
+                           _e('see […] also', 'see also', 'jel_folyamatos', sef), 'H0001'),
+        'jel_hamis': ('zeta see […] also end', _at_sor('see […] also', 'see also', 'sef_rend', 'ATEMELT::egyeb'),
+                      _e('see […] also', 'see also', 'jel_hamis', M.HAMIS_BIZONYITEK), 'H2498'),
+        'kettozott_konyv': ('eta Neh Neh 1:2 end', _at_sor('Neh Neh 1:2', 'Neh 1:2', 'hivatkozas', 'ATEMELT::hivatkozas'),
+                            _e('Neh Neh 1:2', 'Neh 1:2', 'kettozott_konyv', M.ISMETLES), 'H0001'),
+        'ket_konyv': ('theta Psalm Gen 34:1 end',
+                      _at_sor('Psalm Gen 34:1', 'Psalm 34:1', 'hivatkozas', 'ATEMELT::hivatkozas'),
+                      _e('Psalm Gen 34:1', 'Psalm 34:1', 'ket_konyv', SEF + 'Psalm \u03c8 34:1'), 'H0001'),
+        'konyvcsere': _kcs(*KCS_JOK[0]) + ('H0001',)}
+
+
+def test_zb1_fajtak():
+    "Fajtánként: listával átmegy; lista nélkül, más cella_hash-sel, lista-lenyomattal vagy előfordulással elbukik."
+    for fajta, (cella, sor, e, strong) in _fajta_esetek().items():
+        _eng(cella, [sor], [e], 0, 'tanúkapun bukott: 0', strong=strong)
+        ki = _eng(cella, [sor], None, 1, BUKIK, strong=strong)
+        assert 'engedélylista' not in ki, (fajta, ki)
+        _eng(cella, [sor], [dict(e, cella_hash='a' * 40)], 1, BUKIK, 'a `cella_hash` nem a nyers celláé', HASZNALATLAN,
+             strong=strong)
+        _eng(cella, [sor], [dict(e, elofordulas='2')], 1, BUKIK, 'a 2. előfordulás nincs meg', HASZNALATLAN, strong=strong)
+        with _eng_repo(cella, [sor], [e], strong=strong) as (g, ut):
+            db, sha = B.lenyomat(g, ut)[:2]
+            jo = B.lenyomat(g, ut)[4:]
+            for hibas, resz in (((jo[0], 'a' * 40), 'lenyomat-eltérés'), ((jo[0] + 1, jo[1]), 'lenyomat-eltérés'),
+                                (('-', '-'), 'nincs kitöltve a jegyzékben')):
+                _at_jegyzek(g, db, sha, engedely=hibas)
+                _at_mer(g, 1, BUKIK, 'engedélylista: ', resz)
+            _at_jegyzek(g, db, sha)
+            _at_mer(g, 0)
+            b = olvas(g, M.ENGEDELY)                            # a rögzítés utáni átírás
+            with open(os.path.join(g, *M.ENGEDELY.split('/')), 'wb') as f:
+                f.write(b + b'# megjegyzes\n')
+            _at_mer(g, 1, BUKIK, 'lenyomat-eltérés')
+            os.remove(os.path.join(g, *M.ENGEDELY.split('/')))
+            _at_mer(g, 1, BUKIK, 'engedélylista: nincs meg')
+
+
+def test_zb2_elofordulas_es_egyeb_valtozas():
+    "A törlés csak a megadott előforduláson; a sor egyéb változását a rendes szabály méri."
+    cella = 'iota Neh Neh 1:2 y Neh Neh 1:2 z'
+    sor = _at_sor('y Neh Neh 1:2', 'y Neh 1:2', 'hivatkozas', 'ATEMELT::hivatkozas')
+    e = _e('Neh Neh 1:2', 'Neh 1:2', 'kettozott_konyv', M.ISMETLES, elof=2)
+    _eng(cella, [sor], [e], 0)
+    _eng(cella, [sor], [dict(e, elofordulas='1')], 1, BUKIK, 'nem ezen az előforduláson', HASZNALATLAN)
+    cella = 'kappa Neh Neh 1:2 and 5:6 %s %s end' % (SZO2, SZO1)
+    e = _e('Neh Neh 1:2', 'Neh 1:2', 'kettozott_konyv', M.ISMETLES)
+    rossz = _at_sor('Neh Neh 1:2 and 5:6', 'Neh 1:2 and 5:7', 'hivatkozas', 'ATEMELT::hivatkozas')
+    ki = _eng(cella, [rossz], [e], 1, BUKIK, 'szám')
+    assert HASZNALATLAN not in ki, ki                       # a listasor a sorhoz tartozik, a többi változás bukik
+    jo = _at_sor('Neh Neh 1:2 and 5:6 %s %s' % (SZO2, SZO1), 'Neh 1:2 and 5:6 %s %s' % (SZO1, SZO2), 'heber_sorrend',
+                 'ATEMELT::szorend')
+    _eng(cella, [jo], [e], 0)
+    _eng(cella, [jo], None, 1, BUKIK)
+    # az ablakon belül (vagy a szélén) más is változik: nem a listasor változása
+    for regi, uj in (('Neh Neh 1:2', 'Neh 1:3'), ('Neh Neh 1:2 and', 'Neh 1:2, and')):
+        _eng(cella, [_at_sor(regi, uj, 'hivatkozas', 'ATEMELT::hivatkozas')], [e], 1, BUKIK, HASZNALATLAN)
+    # a törölt elem máshová írása: a törlés engedett, a beírás igazolatlan
+    mas = _at_sor('Neh Neh 1:2 and', 'Neh 1:2 and Neh', 'hivatkozas', 'ATEMELT::hivatkozas')
+    _eng(cella, [mas], [e], 1, BUKIK)
+    # két listás törlés egy sorban; a lánc korábbi sora eltolja a helyet; a visszavonás után a listasor a sorhoz tartozik
+    cella = 'lambda q Neh Neh 1:2 x Ex Exod 3:4 end'
+    sorok = [_at_sor('lambda q', 'lambda q […]', 'hivatkozas', 'ATEMELT::kiesesjel'),
+             _at_sor('Neh Neh 1:2 x Ex Exod 3:4', 'Neh 1:2 x Exod 3:4', 'hivatkozas', 'ATEMELT::hivatkozas')]
+    lista = [e, _e('Ex Exod 3:4', 'Exod 3:4', 'kettozott_konyv', M.ISMETLES)]
+    _eng(cella, sorok, lista[:1], 1, 'bdb_pr-00002: tanúkapu: atemelt_igazolas')   # a két törlés egyike nincs a listán
+    with _eng_repo(cella, sorok, lista) as (g, ut):
+        _at_mer(g, 0, 'tanúkapun bukott: 0')
+        azon = next(s['azon'] for s in B.Naplo.olvas(ut).sorok if s['fajta'] == 'csere' and s['regi'].startswith('Neh'))
+        var(*cli(g, 'visszavon', ut, azon, '--indok', 'teszt', '--ir'))
+        _at_mer(g, 0, 'visszavont: 1')
+
+
+def test_zb3_onigazolas():
+    "A listasor önmagát is igazolja, fajtánként; [BDB: …] idézeten belül nem adható; a használatlan sor hiba."
+    esetek = _fajta_esetek()
+
+    def bukik(eset, resz, strong=None, cella=None, sor=None, **e_uj):
+        c, s, e, st = esetek[eset]
+        _eng(cella or c, [sor or s], [dict(e, **e_uj)], 1, BUKIK, resz, HASZNALATLAN, strong=strong or st)
+    bukik('jel_folyamatos', 'az idézet nincs meg', bizonyitek=SEF + 'see also there')
+    bukik('jel_folyamatos', '„[…]” jelet hordoz', bizonyitek=SEF + 'see […] also')
+    bukik('jel_folyamatos', 'nem latin és nem héber', bizonyitek=SEF + 'see \u062f\u0645 also')
+    bukik('jel_folyamatos', 'egy `SEFARIA_BDB::', bizonyitek='manual')
+    bukik('jel_hamis', '`jel_hamis` csak erre adható', strong='H0001')
+    bukik('jel_hamis', 'a `bizonyitek` nem', bizonyitek='manual')
+    bukik('kettozott_konyv', 'a `bizonyitek` nem', bizonyitek='manual')
+    bukik('ket_konyv', 'a megmaradó könyvet', uj='Gen 34:1',
+          sor=_at_sor('Psalm Gen 34:1', 'Gen 34:1', 'hivatkozas', 'ATEMELT::hivatkozas'))
+    bukik('ket_konyv', 'a megmaradó könyvet', bizonyitek=SEF + 'Isa 5:6')
+    bukik('ket_konyv', 'a két könyvnév nem ugyanaz', fajta='kettozott_konyv', bizonyitek=M.ISMETLES)
+    bukik('kettozott_konyv', '(ez `kettozott_konyv`)', fajta='ket_konyv', bizonyitek=SEF + 'see also here')
+    bukik('jel_folyamatos', 'nem pontosan egy könyvnév', fajta='kettozott_konyv', bizonyitek=M.ISMETLES)
+    bukik('kettozott_konyv', 'nem csak „[…]” jelben', fajta='jel_folyamatos')
+    bukik('jel_folyamatos', '[BDB: …] idézeten belül', cella='delta [BDB: a […] see […] also] end')
+    # a [BDB: …] idézet után álló hely rendben
+    c, s, e, _st = esetek['jel_folyamatos']
+    _eng('delta [BDB: a […] b] see […] also here end', [s], [e], 0)
+    # a TAHOT-hely maga a vers: a megmaradó könyv és szám; más vers nem igazol
+    cella = 'mu Exod Gen 1:1 end'
+    sor = _at_sor('Exod Gen 1:1', 'Gen 1:1', 'hivatkozas', 'ATEMELT::hivatkozas')
+    tahot = 'TAHOT::1Móz 1:1::igazol::' + BRESIT
+    _eng(cella, [sor], [_e('Exod Gen 1:1', 'Gen 1:1', 'ket_konyv', tahot)], 0)
+    _eng(cella, [_at_sor('Exod Gen 1:1', 'Exod 1:1', 'hivatkozas', 'ATEMELT::hivatkozas')],
+         [_e('Exod Gen 1:1', 'Exod 1:1', 'ket_konyv', tahot)], 1, BUKIK, 'a megmaradó könyvet')
+    # magyar cella, Zsoltár/Zsolt
+    sor = _at_sor('Zsoltár Zsolt 1:1', 'Zsolt 1:1', 'hivatkozas', 'ATEMELT::hivatkozas')
+    _eng('nu Zsoltár Zsolt 1:1 vege', [sor], [_e('Zsoltár Zsolt 1:1', 'Zsolt 1:1', 'kettozott_konyv', M.ISMETLES)], 0)
+    # használatlan listasor átmenő napló mellett is hiba
+    c, s, e, _st = esetek['kettozott_konyv']
+    _eng(c, [s], [e, dict(e, regi='eta Neh Neh', uj='eta Neh')], 1, HASZNALATLAN, 'tanúkapun bukott: 0')
+
+
+def test_zb6_hely_ellenorzes():
+    "`jel_folyamatos`, `ket_konyv`: „igazolt: …” kötelező; a másik két fajtánál pontosan „-”. Eltérésnél az egész lista hiba."
+    for fajta, (cella, sor, e, strong) in _fajta_esetek().items():
+        kezi = fajta in M.HELYET_IGAZOLO
+        rosszak = ('', '-', 'igazolt: ', 'igazolt:   ', 'igazolt:x', 'nem igazolt') if kezi else ('', 'igazolt: x', '- ')
+        _eng(cella, [sor], [dict(e, hely_ellenorzes='igazolt: a fejszó' if kezi else '-')], 0, strong=strong)
+        for rossz in rosszak:
+            k = 'strong=%s|sorszam=9' % strong
+            with _eng_repo(cella, [sor], [e], strong=strong) as (g, ut):
+                naplo = B._lf(B.Naplo.olvas(ut).bajtok)
+                _engedely_ir(g, {k: cella}, [dict(e, kulcs=k, hely_ellenorzes=rossz)])
+                b = B._lf(B.fajl_bajtok(os.path.join(g, *M.ENGEDELY.split('/'))))
+                _at_jegyzek(g, len(naplo), hashlib.sha1(naplo).hexdigest(),
+                            engedely=(len(b), hashlib.sha1(b).hexdigest()))
+                _at_mer(g, 1, BUKIK, 'engedélylista: ', 'hibás alak: a `hely_ellenorzes` oszlop `%s`' % fajta,
+                        '„igazolt: <szöveg>”' if kezi else 'pontosan „-”')
+
+
+def _tah(hely):
+    return 'TAHOT::%s::igazol::%s' % (hely, BRESIT)
+
+
+def _kcs(regi, uj, sef, tah):
+    "(cella, naplósor, listasor) egy `konyvcsere` esethez; `sef`: a Sefaria-idézet, `tah`: a TAHOT-hely."
+    return ('pi see %s end' % regi, _at_sor(regi, uj, 'hivatkozas', 'ATEMELT::hivatkozas'),
+            _e(regi, uj, 'konyvcsere', '%s%s ;; %s' % (SEF, sef, _tah(tah))))
+
+
+KCS_JOK = (('1Chron 96:13', 'Psa 96:13', 'Psa 96:13', 'Zsolt 96:13'),
+           ('Paslm Isa 107:12', 'Psa 107:12', 'Psa 107:12', 'Zsolt 107:12'),
+           ('Joel Exodus 8:33', 'Josh 8:33', 'Josh 8:33', 'Józs 8:33'),
+           ('(exceptHos Josh 5:1', '(except Hos 5:1', 'Hos 5:1', 'Hós 5:1'),
+           ('pluralEzra Dan 9:1', 'plural Ezra 9:1', 'Ezra 9:1', 'Ezsd 9:1'),
+           ('1Chron 5:13', '2Chr 5:13', '2Chr 5:13', '2Krón 5:13'),
+           ('Songs 2Chr 4:6', 'Songs 4:6', 'Cant 4:6', 'Én 4:6'),
+           ('Isa 4:2', 'Joel 4:2', 'Joel 4:2', 'Jóel 3:2'),               # versszámozás: a meglévő tábla szerint
+           ('Isa 3:1', 'Joel 3:1', 'Joel 3:1', 'Jóel 2:28'))
+
+
+def test_zb7_konyvcsere():
+    "`konyvcsere`: a jó sor átmegy; lista, bármelyik tanú vagy a célvers híján, más változással elbukik."
+    for eset in KCS_JOK:
+        cella, sor, e = _kcs(*eset)
+        _eng(cella, [sor], [e], 0, 'tanúkapun bukott: 0')
+        ki = _eng(cella, [sor], None, 1, BUKIK)
+        assert 'engedélylista' not in ki, ki
+    cella, sor, e = _kcs(*KCS_JOK[0])
+    sef, tah = e['bizonyitek'].split(' ;; ')
+    nincs = 'a `konyvcsere` tanúja mindkettő'
+    for uj_e, resz in (
+            (dict(e, bizonyitek=sef), nincs), (dict(e, bizonyitek=tah), nincs), (dict(e, bizonyitek=sef + ' ;; ' + sef), nincs),
+            (dict(e, cella_hash='a' * 40), 'a `cella_hash` nem a nyers celláé'),
+            (dict(e, elofordulas='2'), 'a 2. előfordulás nincs meg'),
+            (dict(e, bizonyitek=SEF + 'Josh 8:33 ;; ' + tah), 'nem a beírt könyvet és számot'),
+            (dict(e, bizonyitek=sef + ' ;; ' + _tah('Ézs 96:13')), 'a `TAHOT` hely nem a célvers'),
+            (dict(e, bizonyitek=sef + ' ;; ' + _tah('Zsolt 107:12')), 'a `TAHOT` hely nem a célvers'),
+            (dict(e, bizonyitek=sef + ' ;; TAHOT::Zsolt 96:13::igazol::nincs ilyen'), 'az idézet nincs meg: TAHOT')):
+        _eng(cella, [sor], [uj_e], 1, BUKIK, resz, HASZNALATLAN)
+    # nem létező célvers
+    c, s2, e2 = _kcs('1Chron 96:99', 'Psa 96:99', 'Psa 96:99', 'Zsolt 96:99')
+    _eng(c, [s2], [e2], 1, BUKIK, 'az idézet nincs meg: TAHOT Zsolt 96:99', HASZNALATLAN)
+    # MT-szám, amely a táblában más Károli-vers: a betű szerinti hely nem célvers
+    c, s2, e2 = _kcs('Isa 3:1', 'Joel 3:1', 'Joel 3:1', 'Jóel 3:1')
+    _eng(c, [s2], [e2], 1, BUKIK, 'a `TAHOT` hely nem a célvers', HASZNALATLAN)
+    alak = 'nem egyetlen könyvnévre cseréli'
+    for regi, uj in (('1Chron 96:13', 'Psa 96:14'),                 # más szám
+                     ('Isa 1:1; 1Chron 96:13', 'Psa 96:13'),        # eltűnő hivatkozás
+                     ('Pslam Isa 107:12', 'Psa 107:12'),            # nem zárt listás torz szó
+                     ('see Isa 96:13', 'so Psa 96:13'),             # más szó változása
+                     ('Joel Exodus 8:33', 'Joel Josh 8:33'),        # két könyv marad
+                     ('exceptHos Josh 5:1', 'Hos 5:1'),             # a tapadt „except” elveszne
+                     ('1Chron 96:13', 'Paslm 96:13'),               # torz szó beírása
+                     ('1Chron 96:13', 'Psa  96:13')):               # más karakter (szóköz)
+        c, s2, e2 = _kcs(regi, uj, 'Psa 96:13', 'Zsolt 96:13')
+        _eng(c, [s2], [e2], 1, BUKIK, alak, HASZNALATLAN)
+    _eng('rho [BDB: a […] see 1Chron 96:13] end', [sor], [e], 1, BUKIK, '[BDB: …] idézeten belül', HASZNALATLAN)
+    # listán kívüli sor: a másik hely listasora nem engedi
+    _eng('pi see 1Chron 96:13 and Isa 107:12 end', [_at_sor('Isa 107:12', 'Psa 107:12', 'hivatkozas', 'ATEMELT::hivatkozas')],
+         [e], 1, BUKIK, 'nem ezen az előforduláson', HASZNALATLAN)
+    # a sor mást is változtat (szórend): a rendes szabály méri; igazolatlan szám bukik
+    cella = 'sigma %s %s 1Chron 96:13 and 5:6 end' % (SZO2, SZO1)
+    regi = '%s %s 1Chron 96:13 and 5:6' % (SZO2, SZO1)
+    _eng(cella, [_at_sor(regi, '%s %s Psa 96:13 and 5:6' % (SZO1, SZO2), 'heber_sorrend', 'ATEMELT::szorend')], [e], 0)
+    ki = _eng(cella, [_at_sor(regi, '%s %s Psa 96:13 and 5:7' % (SZO1, SZO2), 'heber_sorrend', 'ATEMELT::szorend')], [e], 1,
+              BUKIK, 'szám')
+    assert HASZNALATLAN not in ki, ki
+
+
+EGY_CELLAK = {
+    'strong=H3781|sorszam=2':
+        '\u05db\u05b7\u05e9\u05b4\u05bc\u05c1\u05d9\u05dc noun [masculine] axe (according to Vrss and context; Late Hebrew id.; \u1d517 Jer 46:22; probably from felling; Aramaic loan-word according to Fr\xe4^74; but word not commonin Aramaic) \u2014 \u05f3\u05d1\u05b0\u05bc\u05db \u05d9\u05b7\u05d4\u05b2\u05dc\u05b9\u05de\u05d5\u05bc\u05df \u05d5\u05b0\u05db\u05b7\u05d9\u05dc\u05b7\u05de\u05bc\u05d5\u05ba\u05ea Paslm Jer 74:6.',
+    'strong=H4709|sorszam=2':
+        '\u05de\u05b4\u05e6\u05b0\u05de\u05b8\u05bc\u05d4 proper name, of a location (properly outlook-point or +?; with article (exceptHos Josh 5:1)); \u2014',
+    'strong=H6981|sorszam=3':
+        'Chron Judg 9:19; Judg 26:1; (\u05e7\u05b9\u05e8\u05b5\u05d0);',
+    'szotar=BDB|strong=H3781|entry_id=H3781|jelentes_szam=sz2|mezo=forditas_hu':
+        '\u05db\u05b7\u05e9\u05b4\u05bc\u05c1\u05d9\u05dc [h\xedmnem\u0171] f\u0151n\xe9v fejsze (Vrss \xe9s a sz\xf6veg\xf6sszef\xfcgg\xe9s szerint; k\xe9s\u0151i h\xe9ber ua.; \u1d517 Jer 46:22; val\xf3sz\xedn\u0171leg a led\xf6nt\xe9sb\u0151l; ar\xe1mi j\xf6vev\xe9nysz\xf3 Fr\xe4^74 szerint, de a sz\xf3 nem gyakori az ar\xe1miban) \u2014 \u05f3\u05d1\u05b0\u05bc\u05db \u05d9\u05b7\u05d4\u05b2\u05dc\u05b9\u05de\u05d5\u05bc\u05df \u05d5\u05b0\u05db\u05b7\u05d9\u05dc\u05b7\u05de\u05bc\u05d5\u05ba\u05ea Paslm Zsolt 74:6.',
+}
+EGY_VERSEK = ('Zsolt 74:6', '1Krón 9:19', 'Józs 5:1', 'Bír 9:19', 'Jer 74:6')
+
+
+def _egy(kulcs, regi, uj, hely, versben=None, cella=None, strong=None, **e_uj):
+    "(args, kw) egy egytanús listahelyhez: a valódi nyers cella, a saját kulcsán, `TAHOT`-tanúval."
+    d = B.kulcs_bont(kulcs)
+    magyar = 'szotar' in d
+    strong = strong or d['strong']
+    e = dict(_e(regi, uj, 'konyvcsere', _tah(hely)), **e_uj)
+    return ((cella or EGY_CELLAK[kulcs], [_at_sor(regi, uj, 'hivatkozas', 'ATEMELT::hivatkozas')], [e]),
+            dict(strong=strong, magyar=magyar, sorszam=(d.get('sorszam') or d['jelentes_szam'][2:]),
+                 entry=d.get('entry_id', 'H1'), versben=((hely, strong),) if versben is None else versben, versek=EGY_VERSEK))
+
+
+CELVERS = {'Psa 74:6': 'Zsolt 74:6', 'Zsolt 74:6': 'Zsolt 74:6', '(except Hos 5:1': 'Hós 5:1', '1Chr 9:19': '1Krón 9:19'}
+
+
+def test_zb8_egytanus_helyek():
+    "A zárt listás helyen a TAHOT egyedül elég; más helyen, hash-sel, alakkal, Strong híján vagy két jelölt verssel nem."
+    assert len(M.EGYTANUS) == 4
+    nincs = 'egyedül a `TAHOT` csak a zárt listán'
+    for _tabla, kulcs, hash_, regi, uj in sorted(M.EGYTANUS):
+        assert B.cella_hash(EGY_CELLAK[kulcs]) == hash_, kulcs
+        args, kw = _egy(kulcs, regi, uj, CELVERS[uj])
+        _eng(*args, 0, 'tanúkapun bukott: 0', **kw)
+    _tabla, kulcs, _hash, regi, uj = next(x for x in sorted(M.EGYTANUS) if 'H6981' in x[1])
+    cella = EGY_CELLAK[kulcs]
+
+    def bukik(resz, k=kulcs, r=regi, u=uj, **kw_uj):
+        args, kw = _egy(k, r, u, CELVERS.get(u, '1Krón 9:19'), **kw_uj)
+        _eng(*args, 1, BUKIK, resz, HASZNALATLAN, **kw)
+    bukik(nincs, k='strong=H6981|sorszam=4', cella=cella)               # negyedik hely ugyanilyen indokkal
+    bukik(nincs, cella=cella + ' x')                                    # eltérő cella_hash
+    bukik(nincs, r=regi + ';', u=uj + ';')                              # más régi/új alak
+    bukik(nincs, u='2Chr 9:19')
+    bukik('az egytanús helyen a szócikk Strong-száma (H6981) nem áll a célversben', versben=(('1Krón 9:19', 'H7225'),))
+    bukik('a nyersben álló másik könyv versében', versben=(('1Krón 9:19', 'H6981'), ('Bír 9:19', 'H6981')))
+
+
+OROKOLT = 'öröklött könyvnévnél a szócikk Strong-száma (H0001) nem áll a célversben'
+
+
+def test_zb9_orokolt_konyvnev():
+    "Öröklött könyvnév a Sefaria-idézetben: csak számlánc, és a szócikk Strong-száma a célversben; a közvetlen alak változatlan."
+    def fut(idezet, regi, uj, tah, vart, *reszek, strong='H0001'):
+        c, sor, e = _kcs(regi, uj, idezet, tah)
+        _eng(c, [sor], [e], vart, *reszek, versben=((tah, strong),), versek=('2Krón 32:5', '2Krón 17:17', 'Zsolt 96:13'))
+    lanc = '2 Ch 14:7; 17:17; 23:9; 26:14; 32:5'
+    zsolt = '\u03c8 19:5; 77:19 = 97:4, 90:2; 96:13'
+    fut(lanc, 'Isa 32:5', '2Chr 32:5', '2Krón 32:5', 0)
+    fut('2 Ch 14:7\u00d72, 17:17', 'Isa 17:17', '2Chr 17:17', '2Krón 17:17', 0)
+    fut(zsolt, '1Chron 96:13', 'Psa 96:13', 'Zsolt 96:13', 0)
+    fut(lanc, 'Isa 32:5', '2Chr 32:5', '2Krón 32:5', 1, BUKIK, OROKOLT, HASZNALATLAN, strong='H0002')
+    for rossz in ('2 Ch 14:7 and 17:17', '2 Ch 14:7 (17:17)', '2 Ch 14:7; \u05d0; 17:17', '2 Ch 14:7; Isa 1:1; 17:17'):
+        fut(rossz, 'Isa 17:17', '2Chr 17:17', '2Krón 17:17', 1, BUKIK, 'nem a beírt könyvet és számot', HASZNALATLAN)
+    fut('2Chr 5:13', 'Isa 5:13', '2Chr 5:13', '2Krón 5:13', 0, strong='H0002')     # közvetlenül: Strong-mérés nélkül
+
+
+def test_zb5_magyar_cella():
+    "A magyar fordítás cellájában ugyanaz a kapu: jel az idézettel és a hamis jel a Strong szerint."
+    sor = _at_sor('lásd […] még', 'lásd még', 'sef_rend', 'ATEMELT::egyeb')
+    for e, strong in ((_e('lásd […] még', 'lásd még', 'jel_folyamatos', SEF + 'see also here'), 'H0001'),
+                      (_e('lásd […] még', 'lásd még', 'jel_hamis', M.HAMIS_BIZONYITEK), 'H7139')):
+        _eng('omikron lásd […] még vége', [sor], [e], 0, strong=strong, magyar=True)
+        _eng('omikron lásd […] még vége', [sor], None, 1, BUKIK, strong=strong, magyar=True)
+
+
+def test_zb4_lista_alakja():
+    "Ismeretlen fajta, hibás alak, duplikált sor: az egész lista hiba, és egy engedély sem él."
+    c, s, e, _st = _fajta_esetek()['kettozott_konyv']
+    jo = dict(e, naplo_azon='x')
+    for rossz, resz in ((dict(jo, fajta='egyeb', elofordulas='2'), 'ismeretlen fajta'), (dict(jo, elofordulas='0'), 'hibás alak'),
+                        (dict(jo, cella_hash='x', elofordulas='2'), 'hibás alak'), (dict(jo, bizonyitek='', elofordulas='2'), 'hibás alak'),
+                        (dict(jo, uj='Neh 1:3', elofordulas='2'), 'hibás alak'), (jo, 'duplikált sor')):
+        k = 'strong=H0001|sorszam=9'
+        with _eng_repo(c, [s], [e]) as (g, ut):
+            _engedely_ir(g, {k: c}, [dict(x, kulcs=k) for x in (e, rossz)])
+            try:
+                B.lenyomat(g, ut)
+                raise AssertionError('a hibás lista lenyomata nem adható ki: %s' % resz)
+            except B.Hiba as x:
+                assert resz in str(x), x
+            b = B._lf(B.fajl_bajtok(os.path.join(g, *M.ENGEDELY.split('/'))))
+            db = B._lf(B.Naplo.olvas(ut).bajtok)
+            _at_jegyzek(g, len(db), hashlib.sha1(db).hexdigest(), engedely=(len(b), hashlib.sha1(b).hexdigest()))
+            _at_mer(g, 1, BUKIK, 'engedélylista: ', resz)
+
+
+# ---------------------------------------------------------------------------
+# Az átemelt Thayer-napló (F241-KI23.4)
+# ---------------------------------------------------------------------------
+TP = M.THAYER_PROFIL
+TH_SZ = 'alfa > %s %s beta, ; Fil 1:18 (gamma)) %s %s vege' % (SZO2, SZO1, MEMES, SZO1)
+TH_EN = 'first Phi 1:18, ; end'
+TH_TILTO = ((B.FORDITASOK, 'forditas_hu', 'Fil 1:18', 'Filem 1:18'), (B.FORDITASOK, 'forditas_hu', MEMES + ' ' + SZO1, SZO1 + ' ' + MEMES))
+TH_SAJAT = ' ;; THAYER::G0001::nem_dont::angol szocikk'
+
+
+def _th_sor(regi, uj, ok, tanuk, tabla=B.FORDITASOK, mezo='forditas_hu', k=None, **tobbi):
+    return dict(cs(regi, uj, tanuk=tanuk, tabla=tabla, k=k or kulcs('G0001', 'sz1'), mezo=mezo, regi_proba='-', **tobbi), ok=ok)
+
+
+def _th_sorok():
+    return [_th_sor('>', '', 'arva_jel', 'ATEMELT::arva_jel'),
+            _th_sor('%s %s beta' % (SZO2, SZO1), '%s %s beta' % (SZO1, SZO2), 'heber_sorrend', 'ATEMELT::szorend'),
+            _th_sor(', ;', ', […];', 'jel', 'ATEMELT::kiesesjel' + TH_SAJAT),
+            _th_sor('))', ')', 'b78:zarojel', 'ATEMELT::zarojel'),
+            _th_sor(', ;', ', […];', 'jel', 'ATEMELT::kiesesjel' + TH_SAJAT, 'adat/thayer_szakaszok.tsv', 'szoveg', 'strong=G0001|sorszam=1')]
+
+
+def _th_fajl(g, sorok):
+    return csere_fajl(g, sorok, oszlopok=B.CSERE_OSZLOPOK + ('regi_proba',))
+
+
+def _th_jegyzek(g, *mezok):
+    """A jegyzék: a (rögzítetlen) `bdb_pr` sor és a Thayer-sor a megadott lenyomattal."""
+    _at_jegyzek(g, '-', '-', tilto=('-', '-'), engedely=('-', '-'),
+                tobb=[_sor(TP.lanc, TP.naplo, str(mezok[0]), mezok[1], TP.dontes, TP.tilto, str(mezok[2]), mezok[3], '-', '-', '-')])
+
+
+# a mesterséges repó héber szórend- és „… szóra” sorai: a zárt vak listára a `_vak_sorok` alatt kerülnek
+TH_VAK = tuple(('G0001', 'sz1', r, u) for r, u in (
+    ('%s %s beta' % (SZO2, SZO1), '%s %s beta' % (SZO1, SZO2)), (MEMES + ' ' + SZO1, SZO1 + ' ' + MEMES),
+    ('%s %s vege' % (MEMES, SZO1), '%s %s vege' % (SZO1, MEMES)),
+    ('%s %s' % (SZO1, SZO2), '%s %s' % (SZO2, SZO1)), ('x %s %s 5:6' % (SZO1, SZO2), 'x %s %s 5:6' % (SZO2, SZO1)),
+    (SZO1 + ' ' + SZO2 + H['maqqef'], SZO2 + H['maqqef'] + SZO1),
+    ('Septuaginta a %s szóra' % SZO1, 'Septuaginta a %s fordítására használja' % SZO1)))
+
+
+@contextlib.contextmanager
+def _vak_sorok():
+    regi = T.VAK_ELFOGADOTT
+    T.VAK_ELFOGADOTT = regi | {T.vak_lenyomat(*x) for x in TH_VAK}
+    try:
+        yield
+    finally:
+        T.VAK_ELFOGADOTT = regi
+
+
+@contextlib.contextmanager
+def _th_repo(tilto=TH_TILTO):
+    with _vak_sorok(), ideiglenes_repo() as g:
+        _ir(g, B.FORDITASOK, [x.replace(ALFA, TH_SZ).replace(_h('', 'first section'), _h('', TH_EN))
+                              for x in olvas(g, B.FORDITASOK).decode('utf-8').split('\n')[:-1]])
+        _ir(g, 'adat/thayer_szakaszok.tsv', [x.replace('first section', TH_EN)
+                                             for x in olvas(g, 'adat/thayer_szakaszok.tsv').decode('utf-8').split('\n')[:-1]])
+        _ir(g, TP.tilto, ['# Tiltólista', _sor(*M.TILTO_OSZLOPOK)] + [_sor(t, kulcs('G0001', 'sz1'), m, r, u, 'ok', 'f') for t, m, r, u in tilto])
+        commit(g)
+        yield g, naplo_ut(g, TP.lanc)
+
+
+def _th_terv(g, ut, sorok, vart=0):
+    """A tervezett napló lenyomata: (a hat mező, kimenet)."""
+    elotte = pillanat(g)
+    kod, ki = cli(g, 'lenyomat', ut, '--csere', _th_fajl(g, sorok), '--alap', 'HEAD')
+    var(kod, ki, vart)
+    assert pillanat(g) == elotte
+    m = re.search(r'bajt=(\d+) sha1=(\w+) tilto_bajt=(\d+) tilto_sha1=(\w+) engedely_bajt=- engedely_sha1=-', ki)
+    return m and m.groups(), ki
+
+
+def _th_beir(g, sorok, *args):
+    return cli(g, 'beolvaszt', _th_fajl(g, sorok), '--lanc', TP.lanc, '--alap', 'HEAD', '--ir', *args)
+
+
+def _th_bukik(g, vart, *reszek, f=None):
+    """A hívás a várt kóddal bukik, és semmit nem ír."""
+    elotte = pillanat(g)
+    kod, ki = f()
+    var(kod, ki, vart)
+    for x in reszek:
+        assert x in ki, (x, ki)
+    assert pillanat(g) == elotte
+
+
+def test_zc1_thayer_felvetel():
+    """Tervezett lenyomat, jegyzéksor, beírás, utómérés; a rögzítés előtt, más sorokkal és a napló után semmi nem megy be."""
+    sorok, most, orak = _th_sorok(), B._most, iter(range(10 ** 6))
+    B._most = lambda: 'ora-%d' % next(orak)                     # minden hívás más „perc”: a lenyomat nem függhet tőle
+    try:
+        _zc1(sorok)
+    finally:
+        B._most = most
+
+
+def _zc1(sorok):
+    with _th_repo() as (g, ut):
+        _th_bukik(g, 1, 'atemelt_nincs_rogzitve', f=lambda: _th_beir(g, sorok))                         # nincs jegyzék
+        mezok, ki = _th_terv(g, ut, sorok)
+        assert 'csere: 5' in ki, ki
+        _th_jegyzek(g, '-', '-', *mezok[2:])
+        _th_bukik(g, 1, 'atemelt_nincs_rogzitve', f=lambda: _th_beir(g, sorok))                         # kitöltetlen
+        _th_jegyzek(g, *mezok)
+        for mas in (sorok[:-1], sorok + [_th_sor('alfa', 'ALFA', 'teszt', JO_TANU)], sorok[1:] + sorok[:1],
+                    [dict(sorok[0], indok='más')] + sorok[1:]):
+            mas = [dict(r, regi_proba='hibas::1Móz 1:1::nem_keresheto: nem héber szó') if r['tanuk'] == JO_TANU else r for r in mas]
+            _th_bukik(g, 2, 'atemelt_nincs_rogzitve', f=lambda m=mas: _th_beir(g, m))
+        _th_bukik(g, 1, 'atemelt_osztaly: ismeretlen', f=lambda: cli(                                  # más lánc
+            g, 'beolvaszt', _th_fajl(g, sorok[:1]), '--lanc', 'l1', '--ir'))
+        _th_bukik(g, 2, 'naplójának helye', f=lambda: _th_beir(g, sorok, '--naplo', os.path.join(g, 'mas.tsv')))
+        var(*_th_beir(g, sorok))
+        ki = _at_mer(g, 0, 'átemelt (a rögzített thayer napló sora): 5', ut=ut)
+        assert B.lenyomat(g, ut) == (int(mezok[0]), mezok[1], int(mezok[2]), mezok[3], '-', '-')
+        assert '[…]' in cella(g, 'adat/thayer_szakaszok.tsv', 'strong=G0001|sorszam=1', 'szoveg')
+        commit(g)
+        for lanc, ok in ((TP.lanc, 'atemelt_uj_csere'), ('l1', 'atemelt_osztaly: ismeretlen')):         # új átemelt sor
+            _th_bukik(g, 1, ok, f=lambda x=lanc: cli(g, 'beolvaszt', _th_fajl(
+                g, [_th_sor('(gamma)', 'gamma)', 'b78:zarojel', 'ATEMELT::zarojel')]), '--lanc', x, '--ir'))
+        _th_bukik(g, 2, 'még meg nem lévő', f=lambda: cli(g, 'lenyomat', ut, '--csere', _th_fajl(g, sorok), '--alap', 'HEAD'))
+        _th_jegyzek(g, '-', '-', *mezok[2:])
+        _at_mer(g, 1, 'atemelt_nincs_rogzitve', ut=ut)
+        _th_jegyzek(g, *mezok)
+        var(*cli(g, 'visszavon', ut, 'thayer-00001', '--indok', 'teszt', '--ir'))
+        _at_mer(g, 0, 'visszavont: 1', ut=ut)
+
+
+def test_zc2_thayer_utolag_irt_sor():
+    """A rögzített napló utáni, kézzel írt átemelt sor, az átírt sor és az engedélyt kérő fejléc bukik."""
+    with _th_repo() as (g, ut):
+        mezok, _ki = _th_terv(g, ut, _th_sorok())
+        _th_jegyzek(g, *mezok)
+        var(*_th_beir(g, _th_sorok()))
+        n = B.Naplo.olvas(ut)
+        a = B._sajat_visszajatszas(g, n)
+        szoveg = a.tablak.tabla(B.FORDITASOK).cella(a.tablak.tabla(B.FORDITASOK).keres(kulcs('G0001', 'sz1')), 'forditas_hu')
+        k = len(n.sorok) + 1
+        s = dict(_th_sor('%s %s vege' % (MEMES, SZO1), '%s %s vege' % (SZO1, MEMES), 'heber_sorrend', 'ATEMELT::szorend'), lanc=TP.lanc,
+                 azon=B.azonosito(TP.lanc, k), fajta='csere', pozicio=str(szoveg.index(MEMES + ' ' + SZO1 + ' vege')), vonatkozik='')
+        a.lep(s)
+        eredeti, tabla = B.fajl_bajtok(ut), olvas(g, B.FORDITASOK)
+        with open(ut, 'wb') as f:
+            f.write(n.bovitve([s]).bajtok)
+        with open(os.path.join(g, *B.FORDITASOK.split('/')), 'wb') as f:
+            f.write(a.tablak.tabla(B.FORDITASOK).bajtok())
+        _at_mer(g, 1, '%s: tanúkapu: atemelt_uj_csere' % s['azon'], 'tiltólistás csere él: %s' % s['azon'], ut=ut)
+        with open(os.path.join(g, *B.FORDITASOK.split('/')), 'wb') as f:
+            f.write(tabla)
+        for regi, uj, resz in ((b'\tteszt\tmanual', b'\tmas\tmanual', 'hash-eltérés'), (b'\tteszt\t', b'\tmas\t', 'hash-eltérés')):
+            if regi in eredeti:
+                with open(ut, 'wb') as f:
+                    f.write(eredeti.replace(regi, uj, 1))
+                _at_mer(g, 1, resz, ut=ut)
+        fejes = eredeti.replace(b' | fogyaszt', b' | fejsor=adat/bdb_szakaszok.tsv | fogyaszt', 1)
+        assert fejes != eredeti
+        with open(ut, 'wb') as f:
+            f.write(fejes)
+        try:
+            B.lenyomat(g, ut)
+            raise AssertionError('engedélyt kérő fejléc rögzíthető')
+        except B.Hiba as e:
+            assert 'engedélyt nem kérhet' in str(e)
+
+
+def test_zc3_thayer_tiltolista():
+    """A tiltott csere átemelt sorként és két tanúval, a saját és más láncról sem mehet be; a lista épsége kötelező."""
+    jo = dict(tanuk=JO_TANU, regi_proba='hibas::1Móz 1:1::nem_keresheto: nem héber szó')
+    fil = dict(_th_sor('Fil 1:18', 'Filem 1:18', 'filemon', JO_TANU), **jo)
+    rend = _th_sor(MEMES + ' ' + SZO1, SZO1 + ' ' + MEMES, 'heber_sorrend', 'ATEMELT::szorend')
+    with _th_repo() as (g, ut):
+        for r in (fil, rend, _th_sor('%s %s vege' % (MEMES, SZO1), '%s %s vege' % (SZO1, MEMES), 'heber_sorrend', 'ATEMELT::szorend')):
+            _th_terv(g, ut, _th_sorok() + [r], 2)
+            assert 'tiltólistás csere él' in _th_terv(g, ut, [r], 2)[1]
+        mezok, _ki = _th_terv(g, ut, _th_sorok())
+        _th_jegyzek(g, *mezok)
+        var(*_th_beir(g, _th_sorok()))
+        commit(g)
+        for lanc in (TP.lanc, 'l1'):
+            _th_bukik(g, 2, 'tiltólistás csere él', f=lambda x=lanc: cli(g, 'beolvaszt', _th_fajl(g, [fil]), '--lanc', x, '--ir'))
+        _th_jegyzek(g, mezok[0], mezok[1], '-', '-')
+        _at_mer(g, 1, 'a tiltólista lenyomata nincs kitöltve', ut=ut)
+        _th_jegyzek(g, *mezok)
+        os.remove(os.path.join(g, *TP.tilto.split('/')))
+        _at_mer(g, 1, 'tiltólista: nincs meg', ut=ut)
+    with _th_repo() as (g, ut):                                 # az első beírás sem mehet a lista rögzítése nélkül
+        mezok, _ki = _th_terv(g, ut, _th_sorok())
+        _th_jegyzek(g, mezok[0], mezok[1], '-', '-')
+        _th_bukik(g, 2, 'a tiltólista lenyomata nincs kitöltve', f=lambda: _th_beir(g, _th_sorok()))
+
+
+def test_zc7_thayer_tiltott_hely():
+    """Az `uj` = „*” sor: a hely bármilyen átírása bukik, más rövidítéssel, harmadik sorrenddel, két tanúval is; a máshol álló nem."""
+    jo = dict(tanuk=JO_TANU, regi_proba='hibas::1Móz 1:1::nem_keresheto: nem héber szó')
+    harom = '%s %s vege' % (MEMES, SZO1)
+    csillag = ((B.FORDITASOK, 'forditas_hu', 'Fil 1:18', '*'), (B.FORDITASOK, 'forditas_hu', harom, '*'))
+    with _th_repo(tilto=csillag) as (g, ut):
+        mezok, _ki = _th_terv(g, ut, _th_sorok())               # a többi hely írható
+        for uj in ('Filem 1:18', 'Filemon 1:18', 'Philem 1:18', 'Phlm 1:18'):
+            assert 'tiltólistás csere él' in _th_terv(g, ut, [dict(_th_sor('Fil 1:18', uj, 'filemon', JO_TANU), **jo)], 2)[1]
+        assert 'tiltólistás csere él' in _th_terv(g, ut, [_th_sor(MEMES + ' ' + SZO1, SZO1 + ' ' + MEMES, 'heber_sorrend', 'ATEMELT::szorend')], 2)[1]
+        _th_jegyzek(g, *mezok)
+        var(*_th_beir(g, _th_sorok()))
+        _at_mer(g, 0, ut=ut)
+        commit(g)
+        for lanc in (TP.lanc, 'l1'):
+            _th_bukik(g, 2, 'tiltólistás csere él', f=lambda x=lanc: cli(g, 'beolvaszt', _th_fajl(
+                g, [dict(_th_sor('Fil 1:18', 'Filemon 1:18', 'filemon', JO_TANU), **jo)]), '--lanc', x, '--ir'))
+    t = {'regi': 'a b', 'uj': '*'}                              # a `bdb_pr` listáján a „*” közönséges szöveg
+    assert M.tilto_el(t, 'x a b y', 'x b a y') == [] and M.tilto_el(dict(t, _barmely=True), 'x a b y', 'x b a y') == [2]
+    valodi = [x.split('\t') for x in olvas(GYOKER, TP.tilto).decode('utf-8').replace('\r', '').split('\n')[2:-1]]
+    assert len(valodi) == 10 and all(m[4] == '*' for m in valodi)
+
+
+def test_zc4_thayer_osztalyok():
+    """Osztályonként a jó csere és a szabályt sértők: idegen osztály, idegen tábla, túlnyúló változtatás."""
+    hu, en = B.FORDITASOK, 'adat/thayer_szakaszok.tsv'
+    ab, ba = '%s %s' % (SZO1, SZO2), '%s %s' % (SZO2, SZO1)
+    th, lsj = ('THAYER', 'G0001', 'x, ; y'), ('LSJ', 'G1624', 'Pl. Sph. 222a')
+    sof = T.SOFISTA['G1624', 'sz4']
+    esetek = [
+        (True, 'arva_jel', '>', '', hu, ()), (False, 'arva_jel', '>', ' ', hu, ()), (False, 'arva_jel', '>;', ';', hu, ()),
+        (False, 'arva_jel', ')', '', hu, ()), (False, 'arva_jel', '>', '', en, ()),
+        (True, 'zarojel', '(ας, ἡ', 'ας, ἡ', hu, ()), (True, 'zarojel', '(x]', '[x]', hu, ()), (True, 'zarojel', '22:16>; x', '22:16; x', hu, ()),
+        (True, 'zarojel', '213.', '213.)', hu, ()), (True, 'zarojel', '21:31 ().)', '21:31).)', hu, ()),
+        (False, 'zarojel', '(ας', 'αν', hu, ()), (False, 'zarojel', '((x))', 'x', hu, ()), (False, 'zarojel', '(x)', 'x', hu, ()),
+        (False, 'zarojel', '213', '213>', hu, ()), (False, 'zarojel', '(12 3', '123', hu, ()), (False, 'zarojel', 'a b', 'ab', hu, ()),
+        (True, 'szorend', ab, ba, hu, ()), (True, 'szorend', 'x ' + ab + ' 5:6', 'x ' + ba + ' 5:6', hu, ()),
+        (True, 'szorend', SZO1 + ' ' + SZO2 + H['maqqef'], SZO2 + H['maqqef'] + SZO1, hu, ()),
+        (False, 'szorend', ab, ab, hu, ()), (False, 'szorend', ab, SZO2 + ' ' + MEMES, hu, ()), (False, 'szorend', ab, SZO2, hu, ()),
+        (False, 'szorend', 'x ' + ab, ba + ' x', hu, ()), (False, 'szorend', ab + ' 5:6', ba + ' 5:7', hu, ()), (False, 'szorend', 'x y', 'y x', hu, ()),
+        (False, 'szorend', SZO1 + '\u05b8 ' + SZO2, SZO2 + ' ' + SZO1, hu, ()), (False, 'szorend', ab, ba, en, ()),
+        (False, 'szorend', '%s szóra, 5:6, és a %s' % (SZO1, SZO2), '%s szóra, 5:6, és a %s' % (SZO2, SZO1), hu, ()),
+        (False, 'szorend', '%s, %s' % (SZO1, SZO2), '%s, %s' % (SZO2, SZO1), hu, ()),
+        (False, 'egyeb', '%s, felhő, és %s' % (SZO1, SZO2), '%s, felhő, és %s' % (SZO2, SZO1), hu, ()),
+        (False, 'heber_betu', DALETES, RESES, hu, (('MACULA_HEBER', '1Móz 1:1', RESES),)),
+        (False, 'zarojel', '68(69', '6869', hu, ()), (False, 'zarojel', 'nem(csak', 'nemcsak', hu, ()), (False, 'zarojel', '12)3', '123', hu, ()),
+        (False, 'zarojel', '3:(5', '3:5', hu, ()), (False, 'zarojel', 'ανα(κεφαλαιόω', 'ανακεφαλαιόω', hu, ()),
+        (False, 'kiesesjel', '3:10, ;', '3:1 0, […];', en, (th,)), (False, 'kiesesjel', 'nem igaz, ;', 'nemigaz, […];', hu, (th,)),
+        (False, 'egyeb', 'Septuaginta nem a %s szóra' % SZO1, 'Septuaginta nem a %s fordítására használja' % SZO1, hu, ()),
+        (True, 'egyeb', 'Septuaginta a %s szóra' % SZO1, 'Septuaginta a %s fordítására használja' % SZO1, hu, ()),
+        (False, 'egyeb', 'Septuaginta a %s szóra' % SZO1, 'Septuaginta a %s fordítására használja' % SZO2, hu, ()),
+        (False, 'egyeb', 'Septuaginta a x szóra', 'Septuaginta a x fordítására használja', hu, ()),
+        (False, 'egyeb', 'Sept.622γέροντα', 'Sept. 622 γέροντα', hu, ()), (False, 'egyeb', 'Sept.622γέροντα', 'Sept. 623 γέροντα', hu, ()),
+        (False, 'egyeb', 'Aeschylus', 'Aiszkhülosz', hu, ()), (False, 'egyeb', 'Verfiuchung,Verwünschung', 'Verfluchung, Verwünschung', hu, ()),
+        (False, 'ketseges_nev', 'Sophocles', 'Szophoklész', hu, ()),
+        (True, 'kiesesjel', ', ;', ', […];', en, (th,)), (True, 'kiesesjel', ', ; ;', ', […]; […];', hu, (th,)),
+        (False, 'kiesesjel', ', ;', ', […];', hu, ()), (False, 'kiesesjel', ', ;', ', […];', hu, (('THAYER', 'G0002', 'x, ; y'),)),
+        (False, 'kiesesjel', ', ;', ' […];', hu, (th,)), (False, 'kiesesjel', ', […];', ', ;', hu, (th,)),
+        (False, 'kiesesjel', 'x ;', 'x […];', hu, (th,)), (False, 'kiesesjel', ', ;', ', Mt 5:6 […];', hu, (th,)),
+        (False, 'beszuras', 'x', 'x y', en, ()), (False, 'sofista', *sof, hu, (lsj,)), (False, 'minden', '>', '', hu, ())]
+    okok = {o: ok for ok, o in T.OK_OSZTALY.items()}
+    with _vak_sorok():
+        for jo, osztaly, regi, uj, tabla, tanuk in esetek:
+            baj = T.tartalom_baj(osztaly, tabla, {'strong': 'G0001', 'jelentes_szam': 'sz1', 'sorszam': '1'}, okok.get(osztaly, 'x'), regi, uj, tanuk)
+            assert (baj is None) == jo, (osztaly, regi, uj, baj)
+    for jo, regi, uj, tabla in ((True, 'Sophocles', 'Szophoklész', hu), (True, 'Sophocles-tól', 'Szophoklésztől', hu),
+                                (True, 'Sophoclestől', 'Szophoklésztől', hu), (True, 'Homer', 'Homérosz', hu), (False, 'Homer', 'Szophoklész', hu),
+                                (False, 'Plato', 'Platón', hu), (False, 'Sophocles', 'Szophoklésztől', hu), (False, 'Sophocles', 'Szophoklész', en)):
+        baj = T.tartalom_baj('ketseges_nev', tabla, {'strong': 'G2718', 'jelentes_szam': 'sz2'}, 'ketseges_nev', regi, uj, ())
+        assert (baj is None) == jo, (regi, uj, baj)
+    # a zárt listák sora csak a saját helyén, a saját szövegével él
+    k = {'strong': 'G1624', 'jelentes_szam': 'sz4'}
+    assert T.tartalom_baj('sofista', hu, k, 'sofista', *sof, (lsj,)) is None
+    for kk, par, tanuk in ((dict(k, jelentes_szam='sz5'), sof, (lsj,)), (k, (sof[0], sof[1] + 'x'), (lsj,)), (k, sof, ()),
+                           (k, sof, (('LSJ', 'G1624', 'S. Ph. 222'),))):
+        assert T.tartalom_baj('sofista', hu, kk, 'sofista', *par, tanuk), (kk, par, tanuk)
+    assert len(T.SOFISTA) == 4 and len(T.BESZURASOK) == 15 and len(T.EGYEB_ZART) == 17 and len(T.BETU_ZART) == 15 and len(T.NEV_HELYEK) == 42
+    for (strong, sz, regi, uj), osztaly, ok in [(x, 'egyeb', 'b78:egyeb') for x in T.EGYEB_ZART] + [(x, 'heber_betu', 'b78:heber_betu')
+                                                                                                   for x in T.BETU_ZART]:
+        k = {'strong': strong, 'jelentes_szam': sz}
+        assert T.tartalom_baj(osztaly, hu, k, ok, regi, uj, ()) is None
+        assert T.tartalom_baj(osztaly, hu, dict(k, strong='G0001'), ok, regi, uj, ())
+        assert T.tartalom_baj(osztaly, hu, k, ok, regi, uj + '.', ())
+    # az `ok` más osztályé
+    for ok in ('heber_sorrend', 'jel', 'arva_jel+jel', ''):
+        assert 'ok' in T.tartalom_baj('zarojel', hu, {'strong': 'G0001'}, ok, '(x', 'x', ())
+
+
+def test_zc5_thayer_hely():
+    """A cella szövegében mért hiba: nem árva „>”, romló zárójel-egyensúly, Platón műve, összeolvadó szám."""
+    for osztaly, szoveg, regi, uj, jo in (
+            ('arva_jel', 'Mt 5:6> x', '>', '', True), ('arva_jel', '<b> x', '>', '', False), ('arva_jel', 'Ján 10:25>k.; x', '>', '', True),
+            ('arva_jel', '5:6>7', '>', '', False), ('arva_jel', 'ab>cd', '>', '', False), ('arva_jel', '5:6>kezd', '>', '', False),
+            ('arva_jel', '5:7>k)', '>', '', True), ('arva_jel', '14:8>f; x', '>', '', True), ('arva_jel', '14:8>fel', '>', '', False),
+            ('zarojel', 'a (b', '(', '', True), ('zarojel', 'a (b)', '(', '', False), ('zarojel', 'a) (b', ')', '', True),
+            ('zarojel', '(b]', '(', '[', True), ('zarojel', '(b)', '(', '[', False),
+            ('ketseges_nev', 'így Sophocles, El. 3', 'Sophocles', 'Szophoklész', True),
+            ('ketseges_nev', 'Platón, Sophocles 222', 'Sophocles', 'Szophoklész', False),
+            ('ketseges_nev', 'l. Sophocles Lexicon', 'Sophocles', 'Szophoklész', False),
+            ('ketseges_nev', 'E. A. Sophocles szerint', 'Sophocles', 'Szophoklész', False)):
+        p = szoveg.index(regi)
+        baj = B.atemelt_szel(TP.lanc, 'ATEMELT::' + osztaly, szoveg, p, regi, uj)
+        assert (baj is None) == jo, (osztaly, szoveg, baj)
+    assert B.atemelt_szel('bdb_pr', 'ATEMELT::arva_jel', '10:25>k.', 5, '>', '')        # a kivétel csak a Thayer-láncé
+    with _th_repo() as (g, ut):                                 # a kapu névvel utasítja el, a többi sor nélküle is mérhető
+        _m, ki = _th_terv(g, ut, _th_sorok() + [_th_sor('(gamma)', 'gamma)', 'b78:zarojel', 'ATEMELT::zarojel')], 1)
+        assert 'atemelt_szel=1' in ki and 'párosítatlan' in ki, ki
+
+
+def test_zc6_thayer_jegyzek_alakja():
+    """Láncanként egy sor, kötött sorrendben, saját döntéssel, engedélylista nélkül; a Thayer-sor a `bdb_pr` láncot nem érinti."""
+    with _at_repo() as (g, ut):
+        db, sha = B.lenyomat(g, ut)[:2]
+        jo = [TP.lanc, TP.naplo, '-', '-', TP.dontes, TP.tilto, '-', '-', '-', '-', '-']
+        _at_jegyzek(g, db, sha, tobb=[_sor(*jo)])
+        _at_mer(g, 0, 'átemelt (a rögzített bdb_pr napló sora): 3')
+        for i, ertek in ((0, 'l1'), (1, M.NAPLO), (4, M.DONTES), (5, M.TILTO), (8, M.ENGEDELY), (9, '12'), (10, sha)):
+            _at_jegyzek(g, db, sha, tobb=[_sor(*jo[:i] + [ertek] + jo[i + 1:])])
+            _at_mer(g, 2, 'pontosan egy sor')
+        _at_jegyzek(g, db, sha, tobb=[_sor(*jo)] * 2)
+        _at_mer(g, 2, 'pontosan egy sor')
+        s = dict(B.Naplo.olvas(ut).sorok[0], lanc=TP.lanc)       # a BDB sora Thayer-láncnéven sem él
+        _at_jegyzek(g, db, sha, tobb=[_sor(*jo)])
+        assert B.tanu_itelet(s, B.Jegyzek.betolt(g), g)[1].startswith('atemelt_nincs_rogzitve')
+
+
+def test_zc8_thayer_tiltott_hely_szelei():
+    """„*” sor: a régi alak megtartása mellé írt új alak, a tapadó szám vagy betű és a zárójeles régi alak is bukik; a
+    cella más helyén végzett csere átmegy."""
+    jo = dict(tanuk=JO_TANU, regi_proba='hibas::1Móz 1:1::nem_keresheto: nem héber szó')
+    harom = '%s %s vege' % (MEMES, SZO1)
+    csillag = ((B.FORDITASOK, 'forditas_hu', 'Fil 1:18', '*'), (B.FORDITASOK, 'forditas_hu', harom, '*'))
+    with _th_repo(tilto=csillag) as (g, ut):
+        for uj in ('Filem 1:18, Fil 1:18', 'Fil 1:189', '2Fil 1:18', 'Fil 1:18 (Filem 1:18)'):
+            ki = _th_terv(g, ut, [dict(_th_sor('Fil 1:18', uj, 'filemon', JO_TANU), **jo)], 2)[1]
+            assert 'tiltólistás csere él' in ki, (uj, ki)
+        forditva = '%s %s vege (%s)' % (SZO1, MEMES, harom)
+        ki = _th_terv(g, ut, [dict(_th_sor(harom, forditva, 'heber_sorrend', JO_TANU), **jo)], 2)[1]
+        assert 'tiltólistás csere él' in ki, ki
+    nyers = 'x Ef 1:1; Fil 1:18; Róm 10:13> y'
+    for regi, cella, alak in (('Fil 1:18', nyers, 'Fil'), ('Phi 1:18', nyers.replace('Fil', 'Phi'), 'Phi')):
+        t = {'regi': regi, 'uj': '*', '_barmely': True}
+        uj = '%sm 1:18' % alak[:2] if alak == 'Phi' else 'Filem 1:18'
+        for rossz in (uj, '%s, %s' % (uj, regi), regi + '9', '2' + regi, '%s (%s)' % (regi, uj), '(%s) %s' % (uj, regi)):
+            utana = cella.replace(regi, rossz)
+            assert M.tilto_el(t, cella, utana), (rossz, 'tilto_el')
+            assert M.azonos_csere(t, cella, utana) and M.azonos_csere(t, regi, rossz), (rossz, 'azonos_csere')
+        assert M.tilto_el(t, regi + ' y', uj + ', ' + regi + ' y') and M.tilto_el(t, 'x ' + regi, 'x ' + regi + ', ' + uj)
+        for jo_utana in (cella.replace('10:13>', '10:13'), cella.replace('x ', 'z ', 1), cella + ' [\u2026]', cella,
+                         cella.replace('; ' + regi, ', [\u2026]; ' + regi), cella.replace(regi + ';', regi + ',')):
+            assert M.tilto_el(t, cella, jo_utana) == [], jo_utana
+            assert not M.azonos_csere(t, cella, jo_utana), jo_utana
+    t = {'regi': SZO1 + ' ' + SZO2, 'uj': '*', '_barmely': True}      # a zárójelben álló szomszéd szópár megfordulhat
+    cella = 'x (vagy %s %s) %s, y' % (MEMES, PES, t['regi'])
+    assert M.tilto_el(t, cella, cella.replace(MEMES + ' ' + PES, PES + ' ' + MEMES)) == []
+    assert M.tilto_el(t, cella, cella.replace(MEMES + ' ' + PES, PES + ' ' + MEMES + ' ' + SZO2 + ' ' + SZO1))
+
+
+def test_zc9_thayer_egyeb_szokoz():
+    """A szóköz beszúrása nem nyitott minta: csak a négy jóváhagyott sor él."""
+    k = {'strong': 'G5590', 'jelentes_szam': 'sz1'}
+    for regi, uj in (('1Móz 9:4', '1 Móz 9:4'), ('2:12a', '2:12 a'), ('Sept.622γέροντα', 'Sept. 622 γέροντα')):
+        assert T.tartalom_baj('egyeb', B.FORDITASOK, k, 'b78:egyeb', regi, uj, ()), (regi, uj)
+    negy = [x for x in T.EGYEB_ZART if x[0] in ('G4561', 'G4893', 'G0804', 'G1896')]
+    assert len(negy) == 4 and len(T.EGYEB_ZART) == 17
+    for strong, sz, regi, uj in negy:
+        assert T.tartalom_baj('egyeb', B.FORDITASOK, {'strong': strong, 'jelentes_szam': sz}, 'b78:egyeb', regi, uj, ()) is None
+
+
+def test_zc10_thayer_zarojel_egy_helyen():
+    """A zárójel nem kerülhet át másik szóhoz: az `uj` a `regi`-ből egy helyen végzett cserével áll elő."""
+    for strong, regi, uj in (('G5100', '(223) jegyzet)', '223 (jegyzet)'),
+                             ('G2889', '(Ján 17:21; Ef 1:4; 1Pét 1:20) (ehhez l', 'Ján 17:21; Ef 1:4; 1Pét 1:20 (ehhez l)')):
+        assert T.tartalom_baj('zarojel', B.FORDITASOK, {'strong': strong, 'jelentes_szam': 'sz5'}, 'b78:zarojel', regi, uj, ()), uj
+
+
+def test_zc11_thayer_vak_lista():
+    """Szórend és „… szóra” csak a vak ítélettel elfogadott, a sorhoz kötött listából; a lista az ítélettáblákból áll elő."""
+    pe, al, el, dib = '\u05e4', '\u05e2\u05b7\u05dc', '\u05d0\u05b6\u05dc', '\u05d3\u05b4\u05bc\u05d1\u05b6\u05bc\u05e8'
+    pf, mq = '\u05e4\u05b6\u05bc\u05d4', H['maqqef']
+    for strong, osztaly, ok, regi, uj in (
+            ('G1941', 'szorend', 'heber_sorrend', pe + ' ' + al, al + ' ' + pe),
+            ('G1941', 'szorend', 'heber_sorrend', el + mq + pf + ' ' + dib, dib + mq + el + ' ' + pf),
+            ('G1105', 'egyeb', 'b78:egyeb', 'Septuaginta a %s szóra' % SZO1, 'Septuaginta a %s fordítására használja' % SZO1),
+            ('G0001', 'egyeb', 'b78:egyeb', SZO1 + ' ' + SZO2, SZO2 + ' ' + SZO1)):
+        baj = T.tartalom_baj(osztaly, B.FORDITASOK, {'strong': strong, 'jelentes_szam': 'teljes'}, ok, regi, uj, ())
+        assert baj, (strong, regi, uj)
+    lista, sorok = _vak_elfogadott()
+    assert lista == set(T.VAK_ELFOGADOTT), (len(lista - set(T.VAK_ELFOGADOTT)), len(set(T.VAK_ELFOGADOTT) - lista))
+    for r in sorok:
+        k = dict(x.split('=', 1) for x in r['kulcs'].split('|'))
+        osztaly, ok = ('szorend', 'heber_sorrend') if r['osztaly'] == 'heber_sorrend' else ('egyeb', 'b78:egyeb')
+        assert T.tartalom_baj(osztaly, B.FORDITASOK, k, ok, r['regi'], r['uj'], ()) is None, r['azon']
+
+
+def _vak_elfogadott():
+    """A vak ítélettáblákból: a `heber_sorrend` és a `b78:egyeb` héber szórend- és „… szóra” sorai, ahol az ítélet az új
+    alak, és a sor nem maradt nyitott. A `valtozaslista.tsv` csak az `azon` -> szöveg megfeleltetés."""
+    mappa = os.path.join(GYOKER, 'naplok', 'BEOLVASZTAS', 'thayer')
+
+    def olvas_tsv(*ut):
+        with open(os.path.join(mappa, *ut), encoding='utf-8', newline='') as f:
+            s = [x.rstrip('\r').split('\t') for x in f.read().split('\n') if x.strip() and not x.startswith('# ')]
+        return [dict(zip(s[0], r + [''] * (len(s[0]) - len(r)))) for r in s[1:]]
+    jo = set()
+    for kulcsfajl, reszek in (('kulcs.tsv', (1, 2, 3)), ('kulcs_teljes.tsv', (4, 5))):
+        kulcsok = {r['sorszam']: r for r in olvas_tsv('vak', kulcsfajl)}
+        for n in reszek:
+            for v in olvas_tsv('vak', 'valasz_%d.tsv' % n):
+                k = kulcsok[v['sorszam']]
+                if v['jobb'] == {'A': 'B', 'B': 'A'}[k['melyik_a_regi']]:
+                    jo.add(k['azon'])
+    sorok = [r for r in olvas_tsv('valtozaslista.tsv') if r['azon'] in jo and r['allapot'] != 'nyitott'
+             and (r['osztaly'] == 'heber_sorrend' or r['osztaly'] == 'b78:egyeb'
+                  and (T._SZORA.fullmatch(r['regi']) or T._atrendezes(r['regi'], r['uj'])))]
+    lista = set()
+    for r in sorok:
+        k = dict(x.split('=', 1) for x in r['kulcs'].split('|'))
+        lista.add(hashlib.sha1('\t'.join((k['strong'], k['jelentes_szam'], r['regi'], r['uj'])).encode('utf-8')).hexdigest()[:16])
+    return lista, sorok
+
+
+def test_zc12_thayer_kiesesjel_vers():
+    """A vers-tanú a cellához kötött: a vers áll a cellában, vagy tartalmazza a címszó Strong-számát."""
+    jegyzek = B.Jegyzek.betolt(GYOKER)
+
+    class Rogz:
+        felvetel, hiba, cella = True, '', ''
+
+        def mai_cella(self, _sor):
+            return self.cella
+    jegyzek.atemelt_thayer = r = Rogz()
+
+    def itelet(strong, cella, hely, idezet):
+        r.cella = cella
+        sor = _th_sor(', ;', ', [\u2026];', 'jel', 'ATEMELT::kiesesjel ;; MACULA_GOROG::%s::nem_dont::%s' % (hely, idezet),
+                      k='szotar=Thayer|strong=%s|entry_id=%s|jelentes_szam=sz1|mezo=forditas_hu' % (strong, strong))
+        return B.thayer_itelet(sor, jegyzek, GYOKER)
+    for strong in ('G0001', 'G4151'):
+        jo, ok = itelet(strong, 'valami, ; más', 'Mt 1:1', 'Βίβλος')
+        assert not jo and 'atemelt_osztaly' in ok, (strong, ok)
+        assert not itelet(strong, 'Mt 1:11, ; más', 'Mt 1:1', 'Βίβλος')[0]      # a „Mt 1:11” nem a „Mt 1:1”
+        assert itelet(strong, 'l. Mt 1:1, ; más', 'Mt 1:1', 'Βίβλος') == (True, 'rendben')
+    assert itelet('G3326', 'valami, ; más', 'Jel 7:9', 'Μετὰ') == (True, 'rendben')
 
 
 def main(argv=None):

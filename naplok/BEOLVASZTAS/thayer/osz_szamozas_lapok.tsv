@@ -1,0 +1,20 @@
+# GENERÁLT: naplok/BEOLVASZTAS/thayer/osz_szamozas.py — kézzel nem szerkesztendő
+# scope=adat/thayer_vers_jelentes.tsv ÓSZ-sorai | forras=Karoli_versmegfeleltetes.tsv, ures_igazolt.tsv, LXX_OS, thayer_szakaszok.tsv, forditasok.tsv | ts=2026-12-23
+id	strong	fajta	hely	karoli_helyes	mai_karoli_vers	biztos_ketes	mellette_karoli_szam	megjegyzes
+ALVIL-001	G0086	felso_korlat						elter_biztos=0 elter_ketes=0 karoli_vers_mas=0
+ANTROP-001	G4151	lathato_szam	Zsolt 50:13	Zsolt 51:13	Zsolt 50:13	biztos	nem	 először: Bölcs 1:5 Bölcs 9:17; a קֹדֶשׁ רוּחַ kifejezést a Zsolt 50:13-ban, Ézs 63:10-ben, Ézs 63:11
+ANTROP-001	G4151	lathato_szam	Zsolt 105:33	Zsolt 106:33	Zsolt 105:33	biztos	nem	, Ef 4:30 (παροξύνειν τό πνεῦμα, Ézs 63:10; παραπικραίνειν, Zsolt 105:33). Vö. Grimm, Institutio theol
+ANTROP-001	G4151	felso_korlat						elter_biztos=4 elter_ketes=0 karoli_vers_mas=4
+ANTROP-001	G4152	felso_korlat						elter_biztos=0 elter_ketes=0 karoli_vers_mas=0
+ANTROP-001	G5590	felso_korlat						elter_biztos=0 elter_ketes=0 karoli_vers_mas=0
+ANTROP-001	G5591	felso_korlat						elter_biztos=0 elter_ketes=0 karoli_vers_mas=0
+HAMART-001	G1311	felso_korlat						elter_biztos=0 elter_ketes=0 karoli_vers_mas=0
+HAMART-001	G1944	felso_korlat						elter_biztos=0 elter_ketes=0 karoli_vers_mas=0
+HAMART-001	G2671	felso_korlat						elter_biztos=0 elter_ketes=0 karoli_vers_mas=0
+HAMART-001	G5351	felso_korlat						elter_biztos=0 elter_ketes=0 karoli_vers_mas=0
+HAMART-001	G5356	lathato_szam	Zsolt 102:4	Zsolt 103:4	Zsolt 102:4	biztos	nem	 σωτηρία szóval, Platón, Phileb., o. 35 e.; a שַׁחַת szóra, Zsolt 102:4; Jón 2:7): <mark class="motiv
+HAMART-001	G5356	felso_korlat						elter_biztos=1 elter_ketes=0 karoli_vers_mas=1
+ISTENTISZT-001	G1941	lathato_szam	Zsolt 3:2		Zsolt 3:2	ketes	nem	k rendszerint az isteni név segítségül hívásával kezdődtek: Zsolt 3:2; Zsolt 6:2; Zsolt 7:2, stb.) 
+ISTENTISZT-001	G1941	lathato_szam	Zsolt 6:2		Zsolt 6:2	ketes	nem	nt az isteni név segítségül hívásával kezdődtek: Zsolt 3:2; Zsolt 6:2; Zsolt 7:2, stb.) ἐπικαλοῦμαι
+ISTENTISZT-001	G1941	lathato_szam	Zsolt 7:2		Zsolt 7:2	ketes	nem	i név segítségül hívásával kezdődtek: Zsolt 3:2; Zsolt 6:2; Zsolt 7:2, stb.) ἐπικαλοῦμαι τό ὄνομα τ
+ISTENTISZT-001	G1941	felso_korlat						elter_biztos=0 elter_ketes=3 karoli_vers_mas=0

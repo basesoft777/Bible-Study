@@ -26,25 +26,19 @@ angolban jelölt helyen a magyar is jelölőt kap; az árva írásjel után a ma
 kiesés bizonyítéka). Az `elavult` sorok nem változnak (nem jelennek meg). A `forras_hash` csak a friss sorokon frissül
 (a régi hash a régi angol szövegé volt), fizetős újrafordítás nincs.
 
-A lánc (`--ir`), mint az F240.L7-ben (`bdb_konyvfeloldas_javit.py`):
-  1. `konkordancia/BDB_teljes_unabridged.tsv` (az angol jelölő) + csere-napló `naplok/LXXBDB_rokon_kieses_csere.tsv`;
-  2. a vers → jelentés tábla és a javítótábla (`adat/bdb_forras_javitas.tsv`, `hivatkozas` sorok: a TSV ↔ JSON eltérés)
-     nyugalmi pontig felváltva;
-  3. `adat/forditasok.tsv` (a magyar jelölő, `forras_hash`); 4. `bdb_jelolt/hu_illeszt.py` → `adat/bdb_szakasz_hu.tsv`.
+F241-KI23.9: a nyers TSV archívum lett. A kapu (`maradek`) a gondozott `adat/bdb_szakaszok.tsv` szövegét méri; az F240.L8
+írási lánca (`--ir`) kivezetve: megáll, a javítás helyét megnevezve.
 
 Futtatás a repó gyökeréből:
-    python eszkozok/bdb_rokon_kieses.py              # a mérés (forrás, TSV, fordítás) és a száraz jelölés
+    python eszkozok/bdb_rokon_kieses.py              # mérés a gondozott szövegen és a fordításon
     python eszkozok/bdb_rokon_kieses.py --strong H8034
-    python eszkozok/bdb_rokon_kieses.py --ir         # a lánc írása
 I/O: split('\\t') / '\\t'.join (csv modul nélkül); írás előtt sor-összevetés.
 """
 import argparse
 import collections
 import difflib
-import json
 import os
 import re
-import subprocess
 import sys
 
 if hasattr(sys.stdout, 'reconfigure'):
@@ -52,12 +46,11 @@ if hasattr(sys.stdout, 'reconfigure'):
 if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bdb_konyvketto_javit as KK  # noqa: E402
+
 GYOKER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NYERS = os.path.join(GYOKER, 'konkordancia', 'lexikonok_nyers', 'DictBDB.json')
 FORRAS = os.path.join(GYOKER, 'konkordancia', 'BDB_teljes_unabridged.tsv')
-FORD = os.path.join(GYOKER, 'adat', 'forditasok.tsv')
-NAPLO = os.path.join(GYOKER, 'naplok', 'LXXBDB_rokon_kieses_csere.tsv')
-HU_ILLESZT_TS = '2026-11-11'   # a bdb_szakasz_hu.tsv rögzített ts-e (a fejléc szerint)
 
 JELOLO = '[…]'
 IRASOK = {
@@ -71,7 +64,6 @@ NYELV_EN = {'Arabic': 'arab', 'Ethiopic': 'etióp', 'Syriac': 'szír'}
 # („Aramaic id.”, „Persian, Persia” nem kiesés). A sémi rokon nyelveken túl a perzsa is ide tartozik (ugyanaz a hiba).
 CSAK_ARVA_EN = {'Aramaic': 'arámi', 'Samaritan': 'szamaritánus', 'Mandean': 'mandeus', 'Mandaean': 'mandeus',
                 'NSyriac': 'újszír', 'Persian': 'perzsa'}
-NYERS_RX = re.compile(r'\b(Arabic|Ethiopic|Syriac)\b(?!\s*<heb>)')
 # a sziglumba tapadt név („DHM^Epigr.Denkm.Arabic 232”, „Jacob^Arabic Dichter”) irodalmi cím, nem nyelvnév
 EN_NEV = re.compile(r'(?<![\w^.-])(Arabic|Ethiopic|Syriac|%s)(?![\w-])' % '|'.join(CSAK_ARVA_EN))
 EN_TAPADT_JELOLT = re.compile(r'(?<=[a-z^.-])(Arabic|Ethiopic|Syriac) \[…\]')   # kisbetű: az „NSyriac” önálló név
@@ -266,30 +258,67 @@ def en_tok(t):
     return ki
 
 
+def _hu_arva_helyek(hu):
+    """A magyar nyelvnév-találatok, amelyek után árva írásjel áll."""
+    return [m for m in hu_nevek(hu) + hu_nevek(hu, csak_arva=True) if ARVA_HU.match(hu[m.end():])]
+
+
 def hu_arva(hu):
     """A magyar árva írásjelek (a kapuhoz): [(nyelvnév, részlet)]."""
+    return [(m.group(0), hu[max(0, m.start() - 20):m.end() + 15]) for m in _hu_arva_helyek(hu)]
+
+
+KIVETEL_UT = os.path.join('naplok', 'BEOLVASZTAS', 'bdb_pr', 'jel_kivetelek.tsv')
+_NYELV_KOD = {'angol': 'angol', 'en': 'angol', 'magyar': 'magyar', 'hu': 'magyar'}
+
+
+def kivetelek(gyoker=GYOKER):
+    """[(strong, szakasz, nyelv, alak)] a név szerinti kivételek listájából (F241-KI23.9; az adatszál írja). Hiányzó fájl:
+    nincs mentesség. Az `alak` a cella szövegének az a részlete, amelyben a jelzett nyelvnév áll; egy sor egy helyet ment."""
+    ut = os.path.join(gyoker, KIVETEL_UT)
+    if not os.path.exists(ut):
+        return []
+    with open(ut, encoding='utf-8', newline='') as f:
+        s = [x.rstrip('\r') for x in f.read().split('\n') if x and not x.startswith('#')]
+    if not s:
+        return []
+    fej = s[0].split('\t')
     ki = []
-    for m in hu_nevek(hu) + hu_nevek(hu, csak_arva=True):
-        if ARVA_HU.match(hu[m.end():]):
-            ki.append((m.group(0), hu[max(0, m.start() - 20):m.end() + 15]))
+    for x in s[1:]:
+        d = dict(zip(fej, x.split('\t')))
+        ki.append((d['strong'], re.sub(r'^sz(?=\d)', '', d['szakasz']), _NYELV_KOD.get(d['nyelv'], d['nyelv']), d['alak']))
     return ki
+
+
+def _mentesit(helyek, kiv):
+    """A `kiv` sorai helyenként mentenek. `helyek`: [(strong, szakasz, nyelv, cellaszöveg, pozíció, tétel)]. -> (a mentesség
+    nélkül maradt helyek, az egyetlen helyre sem illeszkedő kivételsorok)."""
+    hasznalt, elavult = set(), []
+    for strong, szakasz, nyelv, alak in kiv:
+        for i, (st, sz, ny, szoveg, poz, _t) in enumerate(helyek):
+            if i in hasznalt or (st, sz, ny) != (strong, szakasz, nyelv) or not alak:
+                continue
+            if any(m.start() <= poz < m.start() + len(alak) for m in re.finditer('(?=%s)' % re.escape(alak), szoveg)):
+                hasznalt.add(i)
+                break
+        else:
+            elavult.append((strong, szakasz, nyelv, alak))
+    return [h for i, h in enumerate(helyek) if i not in hasznalt], elavult
 
 
 def maradek(gyoker=GYOKER):
     """A kapu (ellenoriz.py 50. szabály) a teljes táblán: (angol, magyar) sértés-listák.
-    Angol: a szócikk, amelynek jelölése nem fixpont (jelöletlen kiesés vagy árva írásjel a nyelvnév után).
-    Magyar: a nem elavult BDB-sor, amelyben a nyelvnév után árva írásjel áll."""
-    en, hu = [], []
-    with open(os.path.join(gyoker, 'konkordancia', 'BDB_teljes_unabridged.tsv'), encoding='utf-8', newline='') as f:
-        for s in f.read().split('\n')[1:]:
-            p = s.rstrip('\r').split('\t')
-            if len(p) < 3:
-                continue
-            for h in en_helyek(p[-1]):
-                if h[3] in ('arva', 'glossza', 'hamis_jelolt'):
-                    en.append((p[0], h[3], p[-1][max(0, h[0] - 25):h[1] + 20]))
-            for m in EN_TAPADT_JELOLT.finditer(p[-1]):
-                en.append((p[0], 'hamis_jelolt', p[-1][max(0, m.start() - 25):m.end() + 20]))
+    Angol (a gondozott szöveg): a szakasz, amelynek jelölése nem fixpont (jelöletlen kiesés vagy árva írásjel a nyelvnév után).
+    Magyar: a nem elavult BDB-sor, amelyben a nyelvnév után árva írásjel áll. A `kivetelek` helyei helyenként mentesek; a
+    helyre nem illeszkedő (elavult) kivételsor maga is sértés."""
+    helyek = []
+    for strong, n, t in KK.gondozott_sorok(gyoker):
+        for h in en_helyek(t):
+            if h[3] in ('arva', 'glossza', 'hamis_jelolt'):
+                helyek.append((strong, n, 'angol', t, h[0], (strong, h[3], 'sz%s: %s' % (n, t[max(0, h[0] - 25):h[1] + 20]))))
+        for m in EN_TAPADT_JELOLT.finditer(t):
+            helyek.append((strong, n, 'angol', t, m.start(),
+                           (strong, 'hamis_jelolt', 'sz%s: %s' % (n, t[max(0, m.start() - 25):m.end() + 20]))))
     with open(os.path.join(gyoker, 'adat', 'forditasok.tsv'), encoding='utf-8', newline='') as f:
         sorok = f.read().split('\n')
     fej = next(s for s in sorok if s.startswith('szotar\t')).rstrip('\r').split('\t')
@@ -298,23 +327,16 @@ def maradek(gyoker=GYOKER):
         if s.startswith('BDB\t'):
             p = s.rstrip('\r').split('\t')
             if p[ix['allapot']] != 'elavult':
-                hu += [(p[ix['strong']], p[ix['jelentes_szam']], x) for _n, x in hu_arva(p[ix['forditas_hu']])]
+                st, jsz, hu = p[ix['strong']], p[ix['jelentes_szam']], p[ix['forditas_hu']]
+                for m in _hu_arva_helyek(hu):
+                    helyek.append((st, re.sub(r'^sz(?=\d)', '', jsz), 'magyar', hu, m.start(),
+                                   (st, jsz, hu[max(0, m.start() - 20):m.end() + 15])))
+    marad, elavult = _mentesit(helyek, kivetelek(gyoker))
+    en = [h[5] for h in marad if h[2] == 'angol']
+    hu = [h[5] for h in marad if h[2] == 'magyar']
+    for strong, szakasz, nyelv, alak in elavult:
+        (hu if nyelv == 'magyar' else en).append((strong, 'elavult_kivetel', 'sz%s: a kivételsor nem illeszkedik: %s' % (szakasz, alak)))
     return en, hu
-
-
-# ----------------------------------------------------------------------------------------------------------------- mérés
-def meres_nyers():
-    adat = json.load(open(NYERS, encoding='utf-8'))
-    irasjegy, elof, szocikk = collections.Counter(), collections.Counter(), collections.defaultdict(set)
-    for e in adat:
-        for ch in e.get('def', ''):
-            n = iras(ch)
-            if n:
-                irasjegy[n] += 1
-        for m in NYERS_RX.finditer(e.get('def', '')):
-            elof[NYELV_EN[m.group(1)]] += 1
-            szocikk[NYELV_EN[m.group(1)]].add(strong_pad(e['top']))
-    return irasjegy, elof, szocikk
 
 
 def tsv_sorok():
@@ -322,204 +344,27 @@ def tsv_sorok():
         return f.read().split('\n')
 
 
-def ford_sorok():
-    with open(FORD, encoding='utf-8', newline='') as f:
-        return f.read().split('\n')
-
-
-def meres():
-    ij, ne, ns = meres_nyers()
-    mod, en_st, irasjegy = collections.Counter(), set(), collections.Counter()
-    for s in tsv_sorok()[1:]:
-        if not s:
-            continue
-        p = s.split('\t')
-        for ch in p[2]:
-            n = iras(ch)
-            if n:
-                irasjegy[n] += 1
-        for _s, _e, ny, m in en_helyek(p[2]):
-            mod[m] += 1
-            if m in ('arva', 'glossza', 'jelolt'):
-                en_st.add(p[0])
-    fs = ford_sorok()
-    fej = next(s for s in fs if s.startswith('szotar\t')).split('\t')
-    ix = {n: i for i, n in enumerate(fej)}
-    hs, hss, arva, arvas = 0, set(), 0, set()
-    for s in fs:
-        if not s.startswith('BDB\t'):
-            continue
-        p = s.split('\t')
-        if p[ix['allapot']] == 'elavult':
-            continue
-        if hu_nevek(p[ix['forditas_hu']]):
-            hs += 1
-            hss.add(p[ix['strong']])
-        if hu_arva(p[ix['forditas_hu']]):
-            arva += 1
-            arvas.add(p[ix['strong']])
-    osszes = lambda c: sum(c.values())
-    print('1. nyers forrás (DictBDB.json): arab/etióp/szír írásjegy %d %s; nyelvnév, utána nem héber szó: %s = %d, szócikk %d'
-          % (osszes(ij), dict(ij), dict(ne), osszes(ne), len(set().union(*ns.values()) if ns else set())))
-    print('2. TSV (BDB_teljes_unabridged.tsv): írásjegy %d; nyelvnév-helyek módonként %s; kiesés (árva + glossza + jelölt) '
-          '%d hely, %d Strong' % (osszes(irasjegy), dict(mod), mod['arva'] + mod['glossza'] + mod['jelolt'], len(en_st)))
-    print('3. magyar fordítás (forditasok.tsv, BDB, nem elavult): nyelvnevet tartalmazó sor %d (Strong %d); árva írásjeles '
-          'sor %d (Strong %d)' % (hs, len(hss), arva, len(arvas)))
-    return mod, en_st, arva, arvas
-
-
-# ----------------------------------------------------------------------------------------------------------------- írás
-def naplo_ir(f_sorok):
-    """A csere-napló a TSV mai jelölőiből (állapot, nem történet: újrafuttatva ugyanaz). `mod`: `arva`, ha a jelölőt írásjel
-    követi (a kiesett szavak közötti vesszők és az üres zárójel helyén áll), különben `glossza`."""
-    with open(NAPLO, 'w', encoding='utf-8', newline='\n') as f:
-        f.write('# GENERÁLT: eszkozok/bdb_rokon_kieses.py --ir (F240.L8) — a BDB-ből kiesett rokon nyelvi szavak helyének '
-                'jelölői („[…]”) a konkordancia/BDB_teljes_unabridged.tsv-ben; a forrásban (DictBDB.json) a szó nincs meg. '
-                'Döntés: naplok/F240_dontesek.md L8-D1.\n')
-        f.write('\t'.join(['strong', 'sorszam', 'nyelv', 'mod', 'kornyezet']) + '\n')
-        for s in f_sorok:
-            p = s.split('\t')
-            if len(p) < 3 or p[0] == 'Strong_padded':
-                continue
-            k = 0
-            for hs, he, ny, mod in en_helyek(p[2]):
-                if mod != 'jelolt':
-                    continue
-                k += 1
-                utana = p[2][he + len(JELOLO) + 1:he + len(JELOLO) + 2]
-                f.write('\t'.join([p[0], str(k), ny, 'glossza' if utana in ('', ' ') else 'arva',
-                                   p[2][max(0, hs - 30):he + 35].replace('\t', ' ')]) + '\n')
-
-
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--strong', help='egy Strong helyei és a jelölt szöveg')
-    ap.add_argument('--ir', action='store_true')
-    ap.add_argument('--sefaria', action='store_true',
-                    help='a szigorúan illeszkedő jelölők helyére a Sefaria-szó (eszkozok/bdb_sefaria_csere.py)')
+    ap.add_argument('--ir', action='store_true', help='kivezetve: megáll, a javítás helyét megnevezve')
+    ap.add_argument('--sefaria', action='store_true', help='kivezetve az --ir ággal együtt')
     a = ap.parse_args()
+    if a.ir:
+        KK.ir_tiltas('bdb_rokon_kieses.py')
     if a.strong:
         s = strong_pad(a.strong)
-        for sor in tsv_sorok():
-            p = sor.split('\t')
-            if p[0] == s:
-                for x in en_helyek(p[2]):
-                    print(x[2:], p[2][max(0, x[0] - 30):x[1] + 40])
-                print('ÚJ:', en_jelol(p[2])[0][:3000])
+        for st, n, t in KK.gondozott_sorok():
+            if st == s:
+                for x in en_helyek(t):
+                    print('sz%s' % n, x[2:], t[max(0, x[0] - 30):x[1] + 40])
         return
-    meres()
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import bdb_konyvketto_javit as KK
-    import bdb_sefaria_csere as SC
-    sefaria_sor = SC.sefaria_sorok() if a.sefaria else {}
-    f_sorok = tsv_sorok()
-    en_uj, napl, stat = {}, [], collections.Counter()
-    for i, s in enumerate(f_sorok):
-        if not s or s.startswith('Strong_padded'):
-            continue
-        p = s.split('\t')
-        uj, st = en_jelol(p[2])
-        if a.sefaria:
-            uj, _cs, st2 = SC.csere(p[0], uj, sefaria_sor.get(p[0], []))
-            stat['sefaria_csere'] += st2['cserelve']
-        stat.update(st)
-        if uj != p[2]:
-            en_uj[i] = (p, uj)
-            helyek = [h for h in en_helyek(p[2]) if h[3] in ('arva', 'glossza')]
-            for k, (hs, he, ny, mod) in enumerate(helyek, 1):
-                napl.append([p[0], str(k), ny, mod, p[2][max(0, hs - 30):he + 30]])
-    print('angol: %d hely jelölve (árva %d, glossza %d) %d szócikkben; nincs jelölő: héber %d, lista %d, nem_szo %d, '
-          'már jelölt %d' % (stat['arva'] + stat['glossza'], stat['arva'], stat['glossza'], len(en_uj), stat['heber'],
-                             stat['lista'], stat['nem_szo'], stat['jelolt']))
-    if not a.ir:
-        for i in list(en_uj)[:5]:
-            p, uj = en_uj[i]
-            print(' ', p[0], uj[:300])
-        return
-    erintett = {p[0] for p, _ in en_uj.values()}
-    regi_sz = KK.szakasz_hashek(erintett)
-    regi_en = {f_sorok[i].split('\t')[0]: KK.sha1(f_sorok[i].split('\t')[-1]) for i in en_uj}
-    for i, (p, t) in en_uj.items():
-        f_sorok[i] = '\t'.join(p[:-1] + [t])
-    with open(FORRAS, 'w', encoding='utf-8', newline='') as f:
-        f.write('\n'.join(f_sorok))
-    naplo_ir(f_sorok)
-    import bdb_konyvfeloldas_javit as L7
-    for _kor in range(4):
-        for parancs in (['olvaso_szerver/bdb_vers_jelentes.py', '--ts', L7.VJ_TS], ['bdb_jelolt/forras_javit.py'] + KK.FJ_ARGS):
-            r = subprocess.run([sys.executable, os.path.join(GYOKER, 'eszkozok', parancs[0])] + parancs[1:],
-                               cwd=GYOKER, capture_output=True, text=True, encoding='utf-8')
-            if r.returncode:
-                sys.exit('%s hiba:\n%s' % (parancs[0], r.stderr[-2000:]))
-        e = subprocess.run([sys.executable, os.path.join(GYOKER, 'eszkozok', 'olvaso_szerver/bdb_vers_jelentes.py'), '--ts',
-                            L7.VJ_TS, '--ellenoriz'], cwd=GYOKER, capture_output=True, text=True, encoding='utf-8')
-        if e.returncode == 0:
-            break
-    else:
-        sys.exit('a vers -> jelentés tábla és a javítótábla nem jutott nyugalmi pontra')
-    # a magyar oldal: az angol pár a javított szakasz-nézetből (sz<n>) vagy a TSV-ből (teljes)
-    sys.path.insert(0, os.path.join(GYOKER, 'eszkozok', 'bdb_jelolt'))
-    import importlib
-    import szakasz_bemenet as sb
-    importlib.reload(sb)
-    sb._CACHE.clear() if hasattr(sb, '_CACHE') else None
-    tsv_uj = {s.split('\t')[0]: s.split('\t')[2] for s in f_sorok[1:] if s}
-    szak = {}
-    fsor = ford_sorok()
-    fej = next(s for s in fsor if s.startswith('szotar\t')).split('\t')
-    ix = {n: i for i, n in enumerate(fej)}
-    hu_stat, hu_db = collections.Counter(), 0
-    for i, s in enumerate(fsor):
-        if not s.startswith('BDB\t'):
-            continue
-        p = s.split('\t')
-        st, jsz = p[ix['strong']], p[ix['jelentes_szam']]
-        if p[ix['allapot']] == 'elavult':
-            continue
-        if jsz.startswith('sz'):
-            if st not in szak:
-                szak[st] = {'sz%d' % x['sorszam']: x['szoveg'] for x in (sb.szakaszok(st) or [])}
-            en = szak[st].get(jsz, '')
-        else:
-            en = tsv_uj.get(st, '')
-        uj, hst = hu_jelol(p[ix['forditas_hu']], en_seq(en), en_tok(en), torol=not a.sefaria)
-        if a.sefaria:     # az árva írásjel előbb jelölőt kap, a második menet a Sefaria-szót is beírja
-            uj, hst2 = hu_jelol(uj, en_seq(en), en_tok(en), torol=False)
-            hst = hst + hst2
-        hu_stat.update(hst)
-        if uj != p[ix['forditas_hu']]:
-            p[ix['forditas_hu']] = uj
-            hu_db += 1
-            fsor[i] = '\t'.join(p)
-    uj_sz = KK.szakasz_hashek(erintett)
-    uj_en = {p[0]: KK.sha1(t) for p, t in en_uj.values()}
-    hash_db = 0
-    for i, s in enumerate(fsor):
-        if not s.startswith('BDB\t'):
-            continue
-        p = s.split('\t')
-        st, jsz, h = p[ix['strong']], p[ix['jelentes_szam']], p[ix['forras_hash']]
-        if p[ix['allapot']] == 'elavult':
-            continue          # az elavult sor nem változik (a hash-e sem)
-        if jsz == 'teljes' and st in regi_en and h == regi_en[st]:
-            p[ix['forras_hash']] = uj_en[st]
-            hash_db += 1
-        elif (st, jsz) in regi_sz and h == regi_sz[(st, jsz)] and uj_sz.get((st, jsz)) not in (None, h):
-            p[ix['forras_hash']] = uj_sz[(st, jsz)]
-            hash_db += 1
-        fsor[i] = '\t'.join(p)
-    eredeti = ford_sorok()
-    if len(eredeti) != len(fsor) or any(x != y and x.split('\t')[:5] != y.split('\t')[:5] for x, y in zip(eredeti, fsor)):
-        sys.exit('kulcs- vagy sorszám-eltérés a fordítási táblában; nem írom')
-    with open(FORD, 'w', encoding='utf-8', newline='') as f:
-        f.write('\n'.join(fsor))
-    r = subprocess.run([sys.executable, os.path.join(GYOKER, 'eszkozok', 'bdb_jelolt', 'hu_illeszt.py'), '--ts', HU_ILLESZT_TS],
-                       cwd=GYOKER, capture_output=True, text=True, encoding='utf-8')
-    if r.returncode:
-        sys.exit('hu_illeszt hiba:\n%s' % r.stderr[-2000:])
-    print('magyar: %d sor (illesztett jelölő %d, árva írásjel %d, angolban jelölt, de a magyarban nem illeszthető %d); '
-          '%d forras_hash' % (hu_db, hu_stat['illesztett'], hu_stat['arva'], hu_stat['en_jelolt_illesztetlen'], hash_db))
-    meres()
+    en, hu = maradek()
+    print('jelöletlen vagy árva hely a gondozott szövegen: angol %d, magyar %d' % (len(en), len(hu)))
+    for x in en[:40]:
+        print('  EN', x)
+    for x in hu[:40]:
+        print('  HU', x)
 
 
 if __name__ == '__main__':

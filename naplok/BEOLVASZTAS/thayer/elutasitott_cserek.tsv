@@ -1,0 +1,12 @@
+# Tiltólista: a KI23.4 vak ítéletén elbukott vagy el nem dönthető Thayer-cserék és a hamis Filemon (G1487), bármelyik lánc írná. `uj` = „*”: a `regi` (a nyers cella szövege) helyén semmi nem változhat. | scope=10 kizárt sor (8 hely) + G1487 magyar és angol | forras=naplok/BEOLVASZTAS/thayer/nyitott_nev_szerint.tsv (4b9bc5cd2) | ts=2026-12-23
+tabla	kulcs	mezo	regi	uj	ok	forras
+adat/forditasok.tsv	szotar=Thayer|strong=G1105|entry_id=G1105|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	Septuaginta is a עָנָן szóra	*	vak ítélet: regi, nem az új alak a jobb	valtozaslista.tsv thj-00588
+adat/forditasok.tsv	szotar=Thayer|strong=G1188|entry_id=G1188|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	יָשַׁב פְּ לִימִין	*	vak ítélet: regi, nem az új alak a jobb	valtozaslista.tsv thj-00610, thj-00612
+adat/forditasok.tsv	szotar=Thayer|strong=G2038|entry_id=G2038|jelentes_szam=sz7|mezo=forditas_hu	forditas_hu	פֹּעַל פָּעַל	*	vak ítélet: regi, nem az új alak a jobb	valtozaslista.tsv thj-00993
+adat/forditasok.tsv	szotar=Thayer|strong=G2476|entry_id=G2476|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	נִצַּב עָמַד קוּם	*	vak ítélet: egyforma, nem az új alak a jobb	valtozaslista.tsv thj-01256
+adat/forditasok.tsv	szotar=Thayer|strong=G3056|entry_id=G3056|jelentes_szam=sz17|mezo=forditas_hu	forditas_hu	בִּלְתִּי מִלְּבַד	*	vak ítélet: nem_eldontheto, nem az új alak a jobb	valtozaslista.tsv thj-01540
+adat/forditasok.tsv	szotar=Thayer|strong=G4723|entry_id=G4723|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	עָקָר עֲקָרָה	*	vak ítélet: regi, nem az új alak a jobb	valtozaslista.tsv thj-02506
+adat/forditasok.tsv	szotar=Thayer|strong=G4750|entry_id=G4750|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	אֶל־פֶּה פֶּה דִּבֶּר	*	vak ítélet: egyforma, nem az új alak a jobb	valtozaslista.tsv thj-02522, thj-02526
+adat/forditasok.tsv	szotar=Thayer|strong=G5579|entry_id=G5579|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	כָּזָב שֶׁקֶר	*	vak ítélet: egyforma, nem az új alak a jobb	valtozaslista.tsv thj-03047
+adat/forditasok.tsv	szotar=Thayer|strong=G1487|entry_id=G1487|jelentes_szam=sz55|mezo=forditas_hu	forditas_hu	Fil 1:18	*	hamis Filemon: a szakasz az εἴτε-ről szól (Fil 1:18), a címszó εἰ; a thayer_vers_jelentes filemon_atkulcs hibája	valtozaslista.tsv thj-00759
+adat/thayer_szakaszok.tsv	strong=G1487|sorszam=55	szoveg	Phi 1:18	*	hamis Filemon: a szakasz az εἴτε-ről szól (Fil 1:18), a címszó εἰ; a thayer_vers_jelentes filemon_atkulcs hibája	valtozaslista.tsv thj-03166

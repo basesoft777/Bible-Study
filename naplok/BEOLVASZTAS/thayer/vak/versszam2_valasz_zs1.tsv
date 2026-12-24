@@ -1,0 +1,117 @@
+# modell=claude-opus-5-6
+sorszam	itelet	biztossag	indok
+1	A	biztos	angyaloknak parancsol, τοῦ διαφυλάξαι σε; Luk 4:10 ezt idézi
+2	C	biztos	κύριος διαφυλάξαι αὐτόν, Isten gondviselő őrzése
+3	A	biztos	πάντες ἐξέκλιναν, Róm 3:12 forrása
+4	A	biztos	ἔκκλινον ἀπὸ κακοῦ, 1Pét 3:11 forrása
+5	G	biztos	οἱ πατέρες ἡμῶν, héberül אבתינו: atyáink bíztak
+6	D	biztos	κληρονομήσουσιν γῆν: az Urat várók öröklik a földet
+7	C	biztos	οἱ πραεῖς κληρονομήσουσιν γῆν, a szelídek öröklik a földet
+8	F	biztos	a szelídek öröklik a földet, Mt 5:5 forrása
+9	D	biztos	ὁλοκαύτωμα καὶ περὶ ἁμαρτίας, Zsid 10:6 idézi
+10	C	biztos	τίς παροικήσει ἐν τῷ σκηνώματί σου, Isten sátra
+11	C	biztos	τόπον σκηνώματος δόξης σου, Isten háza és hajléka
+12	A	biztos	εἰς τὰ σκηνώματά σου, Isten szent hegye és hajlékai
+13	F	biztos	ἡγίασεν τὸ σκήνωμα αὐτοῦ ὁ ὕψιστος
+14	A	biztos	ἀπὸ καρποῦ χορτασθήσεται ἡ γῆ: szenvedő, ἀπό birtokos esettel
+15	B	biztos	ἐχόρτασεν ψυχὴν κενήν: a vágyakozó lélek kielégítése
+16	A	biztos	Δαυιδ τῷ δούλῳ μου, Isten szolgája
+17	A	biztos	ἐκάλυψας πάσας τὰς ἁμαρτίας: a bűnök elfedezése
+18	D	biztos	μὴ σκληρύνητε τὰς καρδίας ὑμῶν, Zsid 3:8 idézi
+19	A	biztos	ἐπίβλεψον ἐπ᾿ ἐμέ, irgalmas rátekintés
+20	F	biztos	τῷ πνεύματι τοῦ στόματος αὐτοῦ, szájának lehelete
+21	D	biztos	πᾶσα ἀνομία ἐμφράξει τὸ στόμα, Róm 3:19 párhuzama
+22	E	biztos	ἐπτωχεύσαμεν σφόδρα, héberül דלונו
+23	B	biztos	πλούσιοι ἐπτώχευσαν, héberül רשו
+24	A	biztos	ἀνέθαλεν ἡ σάρξ μου, a keresett aorisztosz
+25	C	biztos	יהרסם ולא יבנם, οὐ μὴ οἰκοδομήσεις αὐτούς: személy tárgyesettel
+26	F	biztos	ἐλέγξῃς με, héberül תוכיחני: haragban fenyíteni
+27	A	biztos	ὁ θρόνος σου εἰς τὸν αἰῶνα τοῦ αἰῶνος, Zsid 1:8
+28	F	biztos	βασιλεία πάντων τῶν αἰώνων, többes szám
+29	C	biztos	ὃν τρόπον ἐπιποθεῖ ἡ ἔλαφος, „mint a szarvas”
+30	A	biztos	γενηθήτω ἡ τράπεζα εἰς παγίδα, Róm 11:9
+31	D	biztos	γενηθήτω ἡ τράπεζα εἰς παγίδα, Róm 11:9
+32	B	biztos	τῆς μεγαλωσύνης αὐτοῦ οὐκ ἔστιν πέρας, héberül גדלתו
+33	B	biztos	τὴν μεγαλωσύνην σου διηγήσονται, héberül גדולתך
+34	G	biztos	θαυμαστὸς ὁ κύριος, héberül אדיר
+35	D	biztos	ἁγιωσύνη καὶ μεγαλοπρέπεια egymás mellett
+36	B	biztos	μεγαλοπρέπειαν τῆς δόξης τῆς ἁγιωσύνης σου
+37	E	biztos	μὴ ἅπτεσθε τῶν χριστῶν μου, Isten felkentjei többesben
+38	E	biztos	τίς ὠφέλεια ἐν τῷ αἵματί μου: mit használ vérem
+39	B	biztos	ἐκ κοιλίας μητρός μου, héberül מבטן אמי
+40	A	biztos	ἀργύριον πεπυρωμένον δοκίμιον, olvasztott ezüst kohóban
+41	D	biztos	νυνὶ περιεκύκλωσάν με: νυνί múlt idővel
+42	G	biztos	παρέστη ἡ βασίλισσα ἐκ δεξιῶν σου, királyné a király jobbján
+43	D	biztos	κάθου ἐκ δεξιῶν μου, Mt 22:44 idézi
+44	E	valoszinu	kétszer ἕως πότε, a „k.” a következő, szintén ἕως πότε-s versre mutat
+45	E	biztos	τὸ ἔλεός σου καταδιώξεταί με szó szerint
+46	A	biztos	τὴν καθέδραν μου καὶ τὴν ἔγερσίν μου, felkelésem
+47	B	biztos	παρώξυναν αὐτόν, héberül ויכעיסו
+48	E	biztos	γεύσασθε ὅτι χρηστὸς ὁ κύριος, 1Pét 2:3
+49	A	valoszinu	ἐκακώθη Μωυσῆς δι᾿ αὐτούς; csak itt áll a κακόω
+50	D	valoszinu	οὐ μὴ δύνωνται στῆναι: nem tudnak megállni; csak itt ἵστημι
+51	F	biztos	πάροικος καὶ παρεπίδημος, mint az ősök; Zsid 11:13
+52	F	biztos	ἐκολλήθη ἡ ψυχή μου ὀπίσω σου szó szerint
+53	F	biztos	διανεύοντες ὀφθαλμοῖς, szemmel hunyorgatók
+54	D	biztos	δαιμονίου μεσημβρινοῦ, déli démon
+55	D	biztos	οἱ θεοὶ τῶν ἐθνῶν δαιμόνια, héberül אלילים
+56	C	biztos	ἔθυσαν τοῖς δαιμονίοις, héberül לשדים
+57	D	biztos	ἅμα ἠχρεώθησαν, Róm 3:12 forrása
+58	C	biztos	ἐν ταῖς ἐντολαῖς αὐτοῦ θελήσει: gyönyörködni valamiben
+59	E	biztos	οὐκ ἐν τῇ δυναστείᾳ τοῦ ἵππου θελήσει
+60	F	biztos	σωσάτω αὐτόν ὅτι θέλει αὐτόν, Mt 27:43
+61	F	biztos	τεθέληκάς με: kedvelsz engem, személy tárgyesetben
+62	D	biztos	θυσίαν καὶ προσφορὰν οὐκ ἠθέλησας, Zsid 10:5
+63	G	valoszinu	οὐκ ἠθέλησας; a versek közül csak itt áll a θέλω
+64	B	biztos	νῶτον αὐτῶν διὰ παντὸς σύγκαμψον, Róm 11:10
+65	E	biztos	τοῦ κατατοξεῦσαι: nyíllal lőni az igazszívűekre
+66	A	biztos	πλῦνόν με ἀπὸ τῆς ἀνομίας μου: bűnből mosás
+67	F	biztos	πλυνεῖς με καὶ ὑπὲρ χιόνα λευκανθήσομαι
+68	A	biztos	νικήσῃς ἐν τῷ κρίνεσθαί σε, Róm 3:4
+69	D	biztos	οὐκ ἔστιν ὑστέρημα τοῖς φοβουμένοις αὐτόν, nincs szűkölködés
+70	D	biztos	ἡ πόλις τοῦ βασιλέως τοῦ μεγάλου, Mt 5:35
+71	C	biztos	ὁ ζῆλος τοῦ οἴκου σου κατέφαγέν με, Ján 2:17
+72	E	biztos	γενηθήτω ἡ τράπεζα αὐτῶν εἰς παγίδα, Róm 11:9
+73	B	biztos	ἐν τῇ εὐδοκίᾳ σου: Isten jóakarata Sion iránt
+74	A	biztos	γενηθήτω ἡ ἔπαυλις αὐτῶν ἠρημωμένη, ApCsel 1:20
+75	C	biztos	τοῖς εὐθέσι πρέπει αἴνεσις: részes eset, alanyesetű alany
+76	B	biztos	θυσίαν αἰνέσεως, héberül זבחי תודה
+77	A	biztos	παρεπίκραναν tárgy nélkül, héberül וימרו
+78	B	biztos	ἀποκρυβήσεται τὴν θέρμην αὐτοῦ: a nap heve
+79	B	biztos	βοηθέ μου καὶ λυτρωτά μου, héberül גאלי, Istenről
+80	D	biztos	ἐκτείνων τὸν οὐρανὸν ὡσεὶ δέρριν: kárpitként kifeszített ég
+81	C	biztos	κύριος ἐν οὐρανῷ ὁ θρόνος αὐτοῦ: Isten trónja az égben
+82	C	biztos	εὐφραινέσθωσαν οἱ οὐρανοί: örüljenek az egek
+83	A	biztos	ἡμέρα τῇ ἡμέρᾳ ἐρεύγεται ῥῆμα: beszédet kiáraszt
+84	A	biztos	υἱοὺς κριῶν: kosok fiai, állatok kicsinyei
+85	E	biztos	τοὺς υἱοὺς τῶν ἀνθρώπων, héberül בני אדם
+86	B	biztos	Ισραηλ ἐξουσία αὐτοῦ: Izráel az uralma alá tartozó terület
+87	F	biztos	ἐν τῷ παραπικρασμῷ, héberül מריבה
+88	C	biztos	μνείαν ἐποιήσατο τῶν θαυμασίων αὐτοῦ
+89	F	biztos	ἔλαιον ἀγαλλιάσεως, öröm olaja; Zsid 1:9
+90	F	biztos	ἤλπισαν καὶ οὐ κατῃσχύνθησαν: a remény nem szégyenít meg
+91	A	valoszinu	πέποιθα μὴ καταισχυνθείην; a „k.” a következő, οὐ μὴ καταισχυνθῶσιν versre mutat
+92	D	biztos	ἐγὼ εἶπα θεοί ἐστε, Ján 10:34 idézi
+93	D	biztos	ἐν ὑψηλοῖς ὁ κύριος, héberül במרום
+94	A	valoszinu	ὁ ἐν ὑψηλοῖς κατοικῶν, magasságban lakozik; a héberben nincs מרום
+95	D	biztos	ἐν γήρει πίονι: a keresett részes esetű alak
+96	A	biztos	ῥαντιεῖς με ὑσσώπῳ, héberül תחטאני
+97	B	biztos	ἵνα ἀναψύξω: tárgyatlan, hadd enyhüljek meg
+98	D	biztos	ἡ βασιλεία αὐτοῦ πάντων δεσπόζει: Isten uralma mindenre kihat
+99	E	biztos	πάσας τὰς ἡμέρας τῆς ζωῆς σου
+100	F	biztos	ὁ θέλων ζωήν, héberül חפץ חיים: boldog élet
+101	C	biztos	δὸς αὐτοῖς κατὰ τὰ ἔργα αὐτῶν
+102	F	biztos	προσκόψῃς πρὸς λίθον τὸν πόδα σου, Mt 4:6
+103	F	biztos	ὁ ἐσθίων ἄρτους μου: bizalmas barát; Ján 13:18
+104	B	biztos	προωρώμην τὸν κύριον ἐνώπιόν μου, ApCsel 2:25
+105	A	biztos	οὐδὲ ἐμετεωρίσθησαν οἱ ὀφθαλμοί μου: nem kevély
+106	B	biztos	ἀλαλάξατε τῷ θεῷ ἐν φωνῇ ἀγαλλιάσεως: örömkiáltás
+107	nem_eldontheto	nem_eldontheto	C és E is megszemélyesített halál: παγίδες θανάτου, illetve ὠδῖνες θανάτου
+108	B	biztos	περιέσχον με ὠδῖνες θανάτου κίνδυνοι ᾅδου: halál és Hádész
+109	A	biztos	κύριος φωτισμός μου, héberül אורי
+110	F	biztos	ὁ φωτισμὸς τοῦ προσώπου σου, héberül אור פניך
+111	B	biztos	ἐν φωτισμῷ πυρός, héberül אור אש
+112	A	biztos	εἰς φωτισμὸν τοῦ προσώπου σου, héberül מאור
+113	E	biztos	τοῖς κτήνεσιν τοῖς ἀνοήτοις: oktalan barmok
+114	F	biztos	ἄρτος καρδίαν ἀνθρώπου στηρίζει: kenyér erősíti a szívet
+115	E	biztos	ὁλοκαυτώματα οὐκ εὐδοκήσεις: dolog tárgyesetével

@@ -4,9 +4,12 @@
 Futtatás: python eszkozok/bdb_jelolt/teszt_bont.py   (a táblás és a determinizmus-teszt a kiírt
 adat/bdb_szakaszok.tsv-t olvassa; a determinizmus-teszt kb. fél perc, a --ellenoriz módot hívja).
 """
+import collections
 import os
+import re
 import subprocess
 import sys
+import unicodedata
 import unittest
 
 if hasattr(sys.stdout, 'reconfigure'):
@@ -16,7 +19,9 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 ITT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ITT)
+sys.path.insert(1, os.path.dirname(ITT))
 import bont  # noqa: E402
+import teszt_bdb_nyitott_seged as NY  # noqa: E402
 
 GYOKER = os.path.dirname(os.path.dirname(ITT))
 TABLA = os.path.join(GYOKER, 'adat', 'bdb_szakaszok.tsv')
@@ -116,7 +121,7 @@ class Tabla(unittest.TestCase):
             cls.st.setdefault(s['strong'], []).append(s)
 
     def test_fejlec(self):
-        self.assertEqual(self.fej, bont.FEJLEC)
+        self.assertEqual(self.fej, bont.GONDOZOTT_FEJ)
 
     def test_minden_json_strong(self):
         self.assertEqual(len(self.st), 8090)
@@ -183,251 +188,126 @@ class Tabla(unittest.TestCase):
             self.assertIn('| ts=', s['proveniencia'])
 
 
-class Javitas(unittest.TestCase):
-    """adat/bdb_forras_javitas.tsv (forras_javit.py, DT-F107f (a))."""
-
-    @classmethod
-    def setUpClass(cls):
-        import forras_javit
-        cls.fj = forras_javit
-        with open(forras_javit.KI_UT, encoding='utf-8', newline='') as f:
-            sorok = f.read().split('\n')
-        fej = sorok[2].split('\t')
-        cls.sorok = [dict(zip(fej, s.split('\t'))) for s in sorok[3:] if s]
-
-    def test_mem_dagesh_hely_es_csere(self):
-        szo = 'מַּר'                      # mem + dagesh + patah + resh
-        self.assertEqual(self.fj.mem_dagesh_helyek(szo), [0])
-        self.assertEqual(self.fj.cserel(szo, [0])[0], 'פ')
-        self.assertEqual(self.fj.mem_dagesh_helyek('מַר'), [])
-
-    def test_norm_kantillacio_nelkul(self):
-        self.assertEqual(self.fj.norm('מָ֑ר'), 'מָר')
-
-    def test_kezi_sorok(self):
-        k = [s for s in self.sorok if s['allapot'] == 'kezi']
-        self.assertEqual(len(k), len(self.fj.KEZI) + len(self.fj.KEZI_HIVATKOZAS))
-        for s in k:
-            self.assertEqual(s['proveniencia'], 'manual')
-            self.assertIn(s['hiba'], ('jelolo_hianyzik', 'hamis_jelolo', 'hivatkozas_kezi'))
-            self.assertTrue(s['indok'] and s['forras_alak'] and s['javitott_alak'])
-
-    def test_hivatkozas_kezi(self):
-        # DT381 (a): H8034 „26:35” → 26:25, a 2.30 7. sorában, az első előfordulás; F123: H7585 „Prov 25:11” → 15:11 (10. sor);
-        # F12 (DT-F12b (1)): H8414 „49:19” → 49:4 (4. sor)
-        k = [s for s in self.sorok if s['hiba'] == 'hivatkozas_kezi']
-        self.assertEqual([(s['strong'], s['sorszam'], s['elofordulas'], s['forras_alak'], s['javitott_alak']) for s in k],
-                         [('H8034', '7', '1', '26:35', '26:25'), ('H7585', '10', '1', '25:11', '15:11'),
-                          ('H8414', '4', '1', '49:19', '49:4'),
-                          # F202.4 (N102): a H1004 könyvnév-hibás helyei, a javított alak a könyvvel
-                          ('H1004', '17', '1', '10:20', '1Kir 12:20'), ('H1004', '17', '1', '10:26', '1Kir 12:26'),
-                          ('H1004', '17', '1', '13:2', '1Kir 13:2'), ('H1004', '17', '1', '14:8', '1Kir 14:8'),
-                          # F241-D20 (D20-KONYVFELOLDAS): a BDB-KONYVFELOLDAS könyvnév- és számjegyhibái (a H5462 12:14 a független
-                          # visszakövetés után nyitott marad: az egyetlen igazolás a könyvön belüli egyetlen token)
-                          ('H0215', '7', '1', '42:24', '41:24'), ('H1369', '3', '1', '9:16', 'Préd 9:16'),
-                          ('H1389', '5', '1', '4:18', 'Jóel 4:18'), ('H2530', '9', '1', '10:3', 'Dán 10:3'),
-                          ('H3032', '3', '1', '4:3', 'Jóel 4:3'), ('H3603', '10', '1', '9:14', '1Kir 9:14'),
-                          ('H3808', '18', '1', '13:19', '13:9'), ('H4103', '4', '3', '22:5', 'Ézs 22:5'),
-                          ('H4480', '36', '1', '32:47', '5Móz 32:47'), ('H5193', '5', '2', '17:10', '7:10'),
-                          ('H5352', '9', '1', '4:21', 'Jóel 4:21'), ('H5591', '2', '1', '1:4', 'Jón 1:4'),
-                          ('H6605', '12', '1', '39:9', '39:6'), ('H7043', '13', '1', '21:27', '21:17'),
-                          # F241 (DT1165 (a) kiterjesztése): egykarakteres Macula-változat, a szakasz jegyével igazolva
-                          ('H3063', '11', '1', '4:30', '4:20'), ('H4480', '20', '1', '24:28', '14:28'),
-                          ('H5186', '13', '1', '9:15', '19:15'), ('H5930', '3', '1', '29:28', '29:18'),
-                          ('H7725', '50', '1', '5:33', '5:23'), ('H8319', '2', '1', '2:15', 'JSir 2:15')])
-
-    def test_allapotok(self):
-        self.assertEqual(set(s['allapot'] for s in self.sorok),
-                         {'javitva', 'valodi_mem', 'jelolt_marad', 'kezi', 'valodi_sorrend'})
-        for s in self.sorok:
-            if s['allapot'] == 'kezi':
-                continue
-            if s['hiba'] == 'hivatkozas':
-                if s['allapot'] == 'jelolt_marad':
-                    # az egyetlen nem horgonyozott sor: H7655, forras_alak = '', javitott_alak = 'Dan', elofordulas = 0
-                    # (a napló szándéka: „3:19” → „Dan 3:19”; F240.L7 javítókör, 4ab187d98; lásd test_hivatkozas_sorok)
-                    self.assertEqual((s['strong'], s['sorszam']), ('H7655', ''))
-                    self.assertTrue(s['javitott_alak'], 'a H7655 nem horgonyozott sorának javított alakja kell')
-                elif not s['javitott_alak']:
-                    # üres javított alak: csak a tiszta törlés (F240 L3 „Joel Joel 4:14” → „Joel 4:14”, F240.L7; 2e6ca4965, 5969358ed)
-                    self.assertEqual(s['allapot'], 'javitva')
-                    self.assertRegex(s['indok'], r'F240[ .]L[37]\b', 'üres javított alak csak F240 L3/L7 törlésnél')
-                    self.assertTrue(s['forras_alak'], 'a törölt forrás-alak nem lehet üres')
-                else:
-                    self.assertEqual(s['allapot'], 'javitva')
-                continue
-            self.assertEqual(bool(s['javitott_alak']), s['allapot'] == 'javitva')
-            if s['allapot'] == 'javitva' and s['hiba'] == 'pe_mem':
-                # a forrás (JSON) alakban nincs dagesses pe (DT-F107f)
-                self.assertNotRegex(self.fj.norm(s['forras_alak']), 'פ[ְ-ׇ]*ּ')
-                # a lexikon szerinti javításnak bdb_id kell; a tanús (F185 P4) javításnak a tanú `javit` ítélete
-                self.assertTrue(s['bdb_id'] or s.get('tanu', '').split(';')[0].endswith(':javit'))
-
-    def test_tanus_dontes(self):
-        # F185 P4 (DT-F185c, DT-F185d): a tanús sorok mezője `<tanú>:<szint>:<ítélet>`; `javit` → javitva, különben jelolt_marad;
-        # a rés/dálet belső döntése csak L1 (a vázszint körkörös); ellentmondásnál ketes
-        t = [s for s in self.sorok if s.get('tanu')]
-        self.assertTrue(t)
-        for s in t:
-            self.assertIn(s['hiba'], ('pe_mem', 'res_dalet'))
-            elso = s['tanu'].split(';')[0]
-            self.assertTrue(elso.startswith(('tahot/oshb:', 'sefaria-api 2026-11-10:')), s['tanu'])
-            if 'ellentmondás' in s['tanu']:
-                self.assertEqual(s['allapot'], 'jelolt_marad')
-            elif elso.endswith(':javit'):
-                self.assertEqual(s['allapot'], 'javitva')
-            else:
-                self.assertEqual(s['allapot'], 'jelolt_marad')
-            if s['hiba'] == 'res_dalet' and elso.startswith('tahot/oshb:'):
-                self.assertNotIn(':L2:', elso)
-
-    def test_heber_sorrend_sorok(self):
-        # DT-F131z: javitva csak tiszta, Biblia által igazolt tétel; az indokban a TAHOT-vers
-        h = [s for s in self.sorok if s['hiba'] == 'heber_sorrend']
-        self.assertEqual(set(s['allapot'] for s in h), {'javitva', 'valodi_sorrend', 'jelolt_marad'})
-        szoveg = {(s['strong'], s['sorszam']): s for s in self.sorok}
-        for s in h:
-            self.assertEqual(bool(s['javitott_alak']), s['allapot'] == 'javitva')
-            # a kézi szórend-sor proveniencia `manual` (CLAUDE.md 1. szabály; F202.5: az elvárás a kézi sorok óta elavult)
-            self.assertTrue(s['elofordulas'].isdigit()
-                            and (s['proveniencia'] == 'manual' or s['proveniencia'].startswith('scope=%s |' % s['strong'])))
-            if s['allapot'] == 'javitva':
-                self.assertNotRegex(s['forras_alak'], r'[,;.:0-9A-Za-z]')
-                if s['proveniencia'] != 'manual':
-                    self.assertIn('TAHOT', s['indok'])
-                self.assertEqual(sorted(s['forras_alak'].replace(' ', '')), sorted(s['javitott_alak'].replace(' ', '')))
-        self.assertTrue(szoveg)
-
-    def test_heber_sorrend_h7121(self):
-        import heber_sorrend as HS
-        # a kulcs a mássalhangzó-váz (a pontozás sorrendje forrásonként eltérhet)
-        h = {(s['sorszam'], HS.vaz(s['forras_alak'].replace(' ', '|'))): s for s in self.sorok
-             if s['strong'] == 'H7121' and s['hiba'] == 'heber_sorrend'}
-        s = h[('4', HS.vaz('גדול|בקול'))]
-        self.assertEqual((s['allapot'], HS.vaz(s['javitott_alak'].replace(' ', '|'))), ('javitva', HS.vaz('בקול|גדול')))
-        # a Qal 2.c kifejezése: a Biblia-próba nem dönt (mindkét alak illeszkedik), ezért a döntés szerint marad
-        s = h[('8', HS.vaz('קיבשם'))]
-        self.assertEqual(s['allapot'], 'jelolt_marad')
-        javaslat = s['indok'].split('javaslata: ')[1]
-        self.assertEqual((HS.vaz(javaslat), javaslat.count('׳'), javaslat.endswith('׳')), (HS.vaz('קבשםי'), 2, True))
-
-    def test_heber_sorrend_szabaly(self):
-        import heber_sorrend as HS
-        # H7121 Qal 2.c: a BDB.lexicon darabjai (vizuális darabsorrend) és a JSON-alak
-        self.assertEqual(HS.r0('׳ק י ׳בְּשֵׁם'), '׳בְּשֵׁם י ׳ק')
-        self.assertEqual(HS.r_lex('׳ק י ׳בְּשֵׁם', ['׳', 'בְּשֵׁם י', ' ', '׳', 'ק']), 'ק׳ בְּשֵׁם י׳')
-        self.assertEqual(HS.r_str('׳ק י ׳בְּשֵׁם'), 'ק׳ בְּשֵׁם י׳')
-        self.assertEqual(HS.r_hib('גְּדוֺל בְּקוֺל', None), 'בְּקוֺל גְּדוֺל')
-        self.assertIsNone(HS.r_lex('׳ק י', ['׳', 'ק']))     # a szerkezet nem vihető át
-        self.assertTrue(HS.tiszta('בְּקוֺל גְּדוֺל'))
-        self.assertFalse(HS.tiszta('ᵐ5 ׳ל'))
-        self.assertFalse(HS.tiszta('דָּבָר, תּוֺרָה'))
-
-    def test_atiras_szabaly(self):
-        # DT-F164a: „e?®” → „e”, „°” → „ʾ”
-        self.assertEqual(self.fj.atiras_szabaly('Sh®°ôl'), 'Sheʾôl')
-        self.assertEqual(self.fj.atiras_szabaly('She®°ôl'), 'Sheʾôl')
-        self.assertEqual(self.fj.atiras_szabaly('sh®°ôl'), 'sheʾôl')
-        self.assertEqual([m.group(0) for m in self.fj.ATIRAS_ALAK.finditer('in Sh®°ôl). 30° fra-s®nhana')],
-                         ['Sh®°ôl', 's®nhana'])
-
-    def test_atiras_sorok(self):
-        # B3: a „®”-t hordozó minden alak egy sor; javitva csak a BDB.lexicon által igazolt (Seól-család)
-        # F123.GENKOR (DT-F181a): a kézi `atiras` sorok (`manual`) külön, l. test_kezi_szoveg_sorok
-        kezi = [s for s in self.sorok if s['hiba'] == 'atiras' and s['proveniencia'] == 'manual']
-        a = [s for s in self.sorok if s['hiba'] == 'atiras' and s['proveniencia'] != 'manual']
-        self.assertEqual(len(set(s['strong'] for s in a)), 33)
-        self.assertEqual(sorted(set(s['strong'] for s in kezi)), ['H2416', 'H7121'])
-        for s in a:
-            self.assertIn('®', s['forras_alak'])
-            self.assertEqual(bool(s['javitott_alak']), s['allapot'] == 'javitva')
-            self.assertIn(s['allapot'], ('javitva', 'jelolt_marad'))
-            if s['allapot'] == 'javitva':
-                self.assertEqual(s['javitott_alak'], self.fj.atiras_szabaly(s['forras_alak']))
-                self.assertNotRegex(s['javitott_alak'], '[®°]')
-        self.assertEqual(sorted(s['strong'] for s in a if s['allapot'] == 'jelolt_marad'), ['H2609', 'H6573', 'H7848'])
-        self.assertIn(('H7585', 'She®°ôl', 'Sheʾôl'),
-                      [(s['strong'], s['forras_alak'], s['javitott_alak']) for s in a])
-
-    def test_kezi_szoveg_sorok(self):
-        # F123.GENKOR (DT-F181a): a kézi `atiras` és `zarojel` sorok: javitva, `manual`, javított alakkal
-        k = [s for s in self.sorok if s['hiba'] in ('atiras', 'zarojel') and s['proveniencia'] == 'manual']
-        self.assertEqual(len(k), 7)
-        for s in k:
-            self.assertEqual(s['allapot'], 'javitva')
-            self.assertTrue(s['javitott_alak'] and s['indok'])
-        self.assertIn(('H7121', 'be summoned (compare Qal 5:', 'be summoned (compare Qal 5):'),
-                      [(s['strong'], s['forras_alak'], s['javitott_alak']) for s in k])
-
-    def test_minta_mishpat(self):
-        self.assertTrue(any(s['strong'] == 'H2835' and s['allapot'] == 'javitva'
-                            and self.fj.norm(s['javitott_alak']) == self.fj.norm('מִשְׁפַּט')
-                            for s in self.sorok))
-
-
 class Nezet(unittest.TestCase):
-    """nezet_general.py és a hivatkozas-sorok (DT-F107c (d))."""
+    """nezet_general.py a gondozott táblán (DT-F107c (d))."""
 
     @classmethod
     def setUpClass(cls):
         import nezet_general
         cls.ng = nezet_general
 
-    def test_mem_csere_ket_alakban(self):
-        self.assertEqual(self.ng.mem_csere_szoban('מַּר', 1), 'פַּר')
-        self.assertEqual(self.ng.mem_csere_szoban('מַּר', 1), 'פַּר')
-        self.assertIsNone(self.ng.mem_csere_szoban('מַר', 1))
-
-    def test_tobb_mem_egy_szoban(self):
-        szo = 'מִּמָּ'
-        uj, hiba = self.ng.pe_mem_sorban('x ' + szo, [{'szo_sorszam': '1', 'elofordulas': '1'},
-                                                     {'szo_sorszam': '1', 'elofordulas': '2'}])
-        self.assertEqual(hiba, 0)
-        self.assertEqual(uj, 'x פִּפָּ')
-
-    def test_token_elofordulas_egesz_token(self):
-        import forras_javit
-        self.assertEqual(len(forras_javit.token_elofordulas('Gen 1:1; Genesis Gen 2:2', 'Gen')), 2)
-
-    def test_beszuras_horgony(self):
-        import forras_javit
-        h = forras_javit.beszuras_horgony
-        a, b = 'H 3:19 seven times'.split(), 'H Dan 3:19 seven times'.split()
-        # egyértelmű horgony: a beszúrás a következő tokenhez kötődik (x = „3:19”, y = „Dan 3:19”)
-        self.assertEqual(h(a, b, 1, 1, 2, 'H 3:19 seven times'), (2, 3))
-        # a horgony-token kétszer áll a nézetben: nincs találgatás (a beszúrás üres marad)
-        self.assertEqual(h(a, b, 1, 1, 2, 'H 3:19 seven 3:19 times'), (1, 2))
-        # a horgony-token a nézetben nincs: üres marad
-        self.assertEqual(h(a, b, 1, 1, 2, 'H seven times'), (1, 2))
-        # nem tiszta beszúrás (i1 != i2) vagy a beszúrás a végén: változatlan
-        self.assertEqual(h(a, b, 1, 2, 2, 'H 3:19 seven times'), (2, 2))
-        self.assertEqual(h(a, b, 4, 4, 5, 'H 3:19 seven times'), (4, 5))
-
-    def test_hivatkozas_sorok(self):
-        import forras_javit
-        with open(forras_javit.KI_UT, encoding='utf-8', newline='') as f:
-            s = f.read().split('\n')
-        fej = s[2].split('\t')
-        h = [dict(zip(fej, x.split('\t'))) for x in s[3:] if x and x.split('\t')[3] == 'hivatkozas']
-        self.assertTrue(h)
-        # a javítás forrása: F34 / F46 (F107.33), F240 L3 / L7 / L8 (naplok/LXXBDB_*_csere.tsv; 2e6ca4965, 5969358ed, dd1db877a),
-        # F0.81.B6 (Sefaria-token, konkordancia/BDB_rokon_irasok.tsv)
-        for d in h:
-            if d['allapot'] == 'jelolt_marad':
-                # az egyetlen nem horgonyozott sor: H7655, forras_alak = '', javitott_alak = 'Dan', elofordulas = 0 („3:19” → „Dan 3:19”;
-                # F240.L7 javítókör, 4ab187d98), a nézeten nincs rajta
-                self.assertEqual((d['strong'], d['sorszam']), ('H7655', ''))
-                self.assertEqual((d['forras_alak'], d['javitott_alak'], d['elofordulas']), ('', 'Dan', '0'))
-                continue
-            self.assertEqual(d['allapot'], 'javitva')
-            self.assertRegex(d['indok'], r'\b(?:F34|F46|F240[ .]L[378]|F0\.81\.B6)\b')
-            self.assertTrue(d['sorszam'], 'a javított sornak táblasor kell')
+    # Az EGYETLEN név szerint nyitott eltérés (F241-KI23.9, a kapitány döntése 2026-12-23): a forrásban két könyvszó áll
+    # („Hab Micah 6:2 Kt”), a javítás (Job 6:2) két tanúval nem igazolható, ezért a gondozott szöveg nyers. Gazda: KI23.5.
+    # (Strong, szakasz, a szakasz mai pontos szövege, (mai darab, a TSV darabja), gazda)
+    NYITOTT = ('H1962', '3', '[הַיָּה] noun feminine only הַיָּתִי Hab Micah 6:2 Kt see הַוָּה.',
+               ('Hab Micah 6:2', 'Job 6:2'), 'KI23.5')
+    ROKON = {'azonos', 'sub', 'szokoz', 'forras_html', 'nincs_a_nezetben'}
 
     def test_nezet_csak_jovahagyott_elteres(self):
-        nezet, tab, stat = self.ng.general(False)
-        self.assertEqual(stat['hivatkozas_sikertelen'], 0)
-        s, _ = self.ng.osszevet(nezet, tab, False)
-        self.assertEqual(set(s) - {'azonos', 'sub', 'szokoz', 'forras_html', 'nincs_a_nezetben'}, set())
+        # a gondozott táblában javított (`eredet` != nyers) szócikkek a nyers TSV-től jóváhagyottan eltérnek
+        nezet, tab, _stat = self.ng.general()
+        nyers = {st: v for st, v in nezet.items() if all(x.get('eredet', 'nyers') == 'nyers' for x in tab[st])}
+        self.assertGreater(len(nyers), 0)
+        strong, szakasz, szoveg, (mai, tsv), gazda = self.NYITOTT
+        self.assertIn(strong, nyers, 'elavult nyitott tétel (%s): %s már nem nyers szócikk' % (gazda, strong))
+        sorok = [x['szoveg'] for x in tab[strong] if str(x['sorszam']) == szakasz]
+        self.assertEqual(sorok, [szoveg], 'a nyitott tétel (%s) szövege megváltozott: %s sz%s' % (gazda, strong, szakasz))
+        # minden más nyers szócikk a tételen kívül: eltérés nélkül
+        s, minta = self.ng.osszevet({st: v for st, v in nyers.items() if st != strong}, tab)
+        s.pop('nincs_a_nezetben', None)
+        self.assertEqual(set(s) - self.ROKON, set(), minta.get('egyeb'))
+        # a tétel még eltérés (különben elavult, törlendő) ...
+        s, _ = self.ng.osszevet({strong: nyers[strong]}, tab)
+        self.assertIn('egyeb', s, 'elavult nyitott tétel (%s): %s már nem tér el, törlendő' % (gazda, strong))
+        # ... és a szócikk eltérése csak ez a hely
+        self.assertEqual(nyers[strong].count(mai), 1)
+        s, minta = self.ng.osszevet({strong: nyers[strong].replace(mai, tsv)}, tab)
+        self.assertNotIn('egyeb', s, minta.get('egyeb'))
+
+
+NAPLO = os.path.join(GYOKER, 'naplok', 'BDB_BEOLVASZTAS_2026-12-22.tsv')
+
+
+def naplo_sorok():
+    """Az egyszeri beolvasztás rögzített import-naplója (a megszűnt javítótábla soraival)."""
+    with open(NAPLO, encoding='utf-8', newline='') as f:
+        s = [x.rstrip('\r') for x in f.read().split('\n') if x and not x.startswith('#')]
+    fej = s[0].split('\t')
+    return [dict(zip(fej, x.split('\t'))) for x in s[1:]]
+
+
+def vaz(s):
+    """Pont, ékezet, maqqéf, geres és szóköz nélkül: a későbbi kötés- és geres-javítások a betűt nem változtatják."""
+    return re.sub('[\u0591-\u05c7\u05f3 ]', '', unicodedata.normalize('NFD', s))
+
+
+class NaplozottJavitasok(unittest.TestCase):
+    """F241-KI23.9: a naplózott, jóváhagyott betű-, átírás- és hivatkozás-javítások ma is a gondozott táblában állnak; a
+    szerkesztő döntése szerint visszaállított (nyitott) helyen a `mai_alak` áll."""
+
+    OSZTALYOK = {'atiras': 40, 'hivatkozas': 4048, 'hivatkozas_kezi': 28, 'pe_mem': 4046, 'res_dalet': 113, 'zarojel': 2}
+    # név szerint ismert, későbbi javítás által felülírt sorok: (Strong, sorszám, forrás-alak, javított alak)
+    FELULIRT = {('H0127', '2', ',', '[…],'), ('H0127', '2', 'Arabic', 'Arabic […]'),          # a Sefaria-szó a jelölő helyén
+                ('H7843', '2', 'Ethiopic', 'Ethiopic […]'), ('H7843', '2', 'Arabic', 'Arabic […]'),
+                ('H6310', '25', 'מֻּמֵּהּ', 'פֻּמֵּהּ'),
+                ('H6588', '11', 'יִמַּמְּאוּ', 'יִפַּמְּאוּ')}       # ma יִטַּמְּאוּ, két tanúval (listak/ellenori_kor_tiltott.tsv)
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tab = {(r['strong'], r['sorszam']): r for r in tabla()[1]}
+        cls.nyitott = NY.cserek('angol')
+        cls.sorok = [s for s in naplo_sorok()
+                     if s['hiba'] in cls.OSZTALYOK and s['allapot'] in ('javitva', 'kezi') and s['javitott_alak']]
+
+    def test_a_minta_teljes(self):
+        self.assertEqual(dict(collections.Counter(s['hiba'] for s in self.sorok)), self.OSZTALYOK)
+
+    def _szoveg(self, s):
+        sor = self.tab.get((s['strong'], s['sorszam']))
+        soraim = [sor] if sor else [r for k, r in self.tab.items() if k[0] == s['strong']]
+        return ' '.join(y for r in soraim for y in (r['jel'], r['szoveg']) if y)
+
+    @staticmethod
+    def _alak(s):
+        # a `hivatkozas_kezi` naplója a magyar könyvjelet írja: az angol táblában a fejezet:vers azonos
+        return s['javitott_alak'].split()[-1] if s['hiba'] == 'hivatkozas_kezi' else s['javitott_alak']
+
+    def test_a_javitott_alak_a_tablaban_all(self):
+        hianyzik = set()
+        for s in self.sorok:
+            szoveg, alak = self._szoveg(s), vaz(self._alak(s))
+            if alak in vaz(szoveg):
+                continue
+            lista = self.nyitott.get((s['strong'], s['sorszam']), [])
+            if not any(alak in vaz(t) for t in NY.javitott_valtozatok(szoveg, lista)):
+                hianyzik.add((s['strong'], s['sorszam'], s['forras_alak'], s['javitott_alak']))
+        self.assertEqual(hianyzik, self.FELULIRT)
+
+    def test_a_nyitott_cserek_a_mai_alakkal_allnak(self):
+        for (strong, szakasz), lista in self.nyitott.items():
+            sor = self.tab[(strong, szakasz)]
+            for d in lista:
+                self.assertIn(d['mai_alak'], ' '.join(y for y in (sor['jel'], sor['szoveg']) if y), '%s sz%s' % (strong, szakasz))
+
+    def test_a_nyitott_magyar_cserek_a_mai_alakkal_allnak(self):
+        with open(os.path.join(GYOKER, 'adat', 'forditasok.tsv'), encoding='utf-8', newline='') as f:
+            s = [x.rstrip('\r').split('\t') for x in f.read().split('\n') if x and not x.startswith('#')]
+        hu = {(d['strong'], d['jelentes_szam']): d['forditas_hu'] for d in (dict(zip(s[0], x)) for x in s[1:]) if d['szotar'] == 'BDB'}
+        for (strong, szakasz), lista in NY.cserek('magyar').items():
+            szoveg = hu.get((strong, szakasz), hu.get((strong, 'sz' + szakasz)))
+            self.assertIsNotNone(szoveg, '%s %s' % (strong, szakasz))
+            for d in lista:
+                self.assertIn(d['mai_alak'], szoveg, '%s %s' % (strong, szakasz))
+
+    def test_a_kezi_hivatkozasok_eredete(self):
+        cellak = {}
+        for s in self.sorok:
+            if s['hiba'] == 'hivatkozas_kezi':
+                # él-e a cella legalább egy kézi javítása (a visszaállított cellában az osztály sem maradhat)
+                k = (s['strong'], s['sorszam'])
+                cellak[k] = cellak.get(k, False) or vaz(self._alak(s)) in vaz(self._szoveg(s))
+        for k, el in cellak.items():
+            self.assertEqual('hivatkozas_kezi' in self.tab[k]['eredet'], el, k)
 
 
 class HuIlleszt(unittest.TestCase):
@@ -750,29 +630,32 @@ class F202Szocikkhatar(unittest.TestCase):
                 self.assertEqual(k['utvonal'], 'fej', (st, kov))
 
 
+class EgyesitKeziMezo(unittest.TestCase):
+    """F241-KI23.9: a gondozott sor kézi `jel` mezője nem veszhet el csendben a háromutas egyesítésben."""
+
+    @staticmethod
+    def sor(jel, szoveg):
+        return {'strong': 'H0001', 'sorszam': '1', 'jel': jel, 'szoveg': szoveg, 'utvonal': '1', 'belso_fejek': ''}
+
+    def test_kezi_jel_utkozik(self):
+        for uj in ([self.sor('1.', 'b')], []):
+            with self.assertRaises(bont.Utkozes) as h:
+                bont.egyesit([self.sor('2.', 'a')], [self.sor('1.', 'a')], uj)
+            self.assertIn('jel', h.exception.lista[0][2])
+
+    def test_kezi_jel_marad_vagy_egyezik(self):
+        self.assertEqual(bont.egyesit([self.sor('2.', 'a')], [self.sor('1.', 'a')], [self.sor('1.', 'a')])[0][0]['jel'], '2.')
+        self.assertEqual(bont.egyesit([self.sor('2.', 'a')], [self.sor('1.', 'a')], [self.sor('2.', 'b')])[0][0]['jel'], '2.')
+
+
 class Determinizmus(unittest.TestCase):
     def test_ellenoriz(self):
-        with open(TABLA, encoding='utf-8') as f:
-            ts = f.readline().split('--ts ')[1].split(' ')[0]
-        r = subprocess.run([sys.executable, os.path.join(ITT, 'bont.py'), '--ts', ts, '--ellenoriz', '--lista', '0'],
-                           capture_output=True, text=True, encoding='utf-8')
-        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-
-    def test_javitas_ellenoriz(self):
-        with open(os.path.join(GYOKER, 'adat', 'bdb_forras_javitas.tsv'), encoding='utf-8') as f:
-            elso = f.readline()
-        ts = elso.split('--ts ')[1].split(' ')[0]
-        tsh = elso.split('--ts-heber-sorrend ')[1].split(' ')[0] if '--ts-heber-sorrend ' in elso else ts
-        tsa = elso.split('--ts-atiras ')[1].split(' ')[0] if '--ts-atiras ' in elso else ts
-        tsv = elso.split('--ts-hivatkozott-vers ')[1].split(' ')[0] if '--ts-hivatkozott-vers ' in elso else ts
-        tst = elso.split('--ts-tanu ')[1].split(' ')[0] if '--ts-tanu ' in elso else ts
-        # F185: a Sefaria-gyorsítótár nélkül (üres útvonal) a rögzített Sefaria-ítéletek maradnak (SEMA 2.31 `tanu`): a tábla
-        # gyorsítótárral és anélkül is bájtra azonos
-        r = subprocess.run([sys.executable, os.path.join(ITT, 'forras_javit.py'), '--ts', ts, '--ts-heber-sorrend', tsh,
-                            '--ts-atiras', tsa, '--ts-hivatkozott-vers', tsv, '--ts-tanu', tst, '--sefaria-cache', '',
-                            '--ellenoriz'],
-                           capture_output=True, text=True, encoding='utf-8')
-        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        import tempfile
+        ki = os.path.join(tempfile.mkdtemp(), 'nyers.tsv')
+        parancs = [sys.executable, os.path.join(ITT, 'bont.py'), '--ts', '2026-11-11', '--ki', ki, '--lista', '0']
+        for extra in ([], ['--ellenoriz']):
+            r = subprocess.run(parancs + extra, capture_output=True, text=True, encoding='utf-8')
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
 
 if __name__ == '__main__':

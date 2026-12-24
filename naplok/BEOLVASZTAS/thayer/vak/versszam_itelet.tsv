@@ -1,0 +1,686 @@
+# GENERÁLT: naplok/BEOLVASZTAS/thayer/vak_versszam_ertekel.py — kézzel nem szerkesztendő
+sorkulcs	csoport	thayer_szam	elso_olvaso	elso_itelet	elso_vers	vak_itelet	vak_vers	vak_biztossag	vegso	vegso_vers	vak_tanu	vak_indok	vak2_itelet	vak2_vers	vak2_biztossag	vak2_indok
+G2243:4	egyeb_valtozatlan	Mal 4:4	gep	marad	Mal 4:4	atvaltas	Mal 4:5	biztos	atvaltas	Mal 4:5	Ἠλίας LXX 3:22; KJV 4:5	Illyés küldése az Úr napja előtt; a 4:4 Mózes törvényéről szól.	atvaltas	Mal 4:5	biztos	„elküldöm néktek Illyést” az Úr napja előtt
+G1903:2	egyeb_valtozatlan	1Sám 18:4	gep	marad	1Sám 18:4	marad	1Sám 18:4	biztos	marad	1Sám 18:4	מְעִיל, Károli 18:4	Jonathán leveti felső ruháját.				
+G1378:7	egyeb_ketes	Dán 6:13	gazda	atvaltas	Dán 6:12	atvaltas	Dán 6:12	valoszinu	atvaltas	Dán 6:12	δόγμα Theod. 6:13 = MT 6:13	A médek és persák törvénye; a Dán 4:3 is héber számozású; a szó a Károli 6:13-ban is áll.				
+G4876:6	egyeb_atvaltas	Préd 2:14	gep	atvaltas	Préd 2:15	atvaltas	Préd 2:15	biztos	atvaltas	Préd 2:15	συναντήσεται LXX 2:14; MT 2:14	Ugyanazon egy végük lesz mindezeknek.				
+G4876:7	egyeb_atvaltas	Préd 9:11	gep	atvaltas	Préd 9:13	atvaltas	Préd 9:13	biztos	atvaltas	Préd 9:13	συναντήσεται LXX 9:11; MT 9:11	Idő szerint és történetből lesznek mindezek.				
+G0993:2	zsoltar_ketes	Zsolt 55:15	gazda	marad	Zsolt 55:15	marad	Zsolt 55:15	biztos	marad	Zsolt 55:15	רֶגֶשׁ MT 55:15	Az Isten házába jártunk a tömegben.				
+G4641:1	egyeb_valtozatlan	Péld 28:14	gep	marad	Péld 28:14	marad	Péld 28:14	biztos	marad	Péld 28:14	σκληρὸς τὴν καρδίαν LXX (KJV 28:14)	A ki megkeményíti a szívét, bajba esik.				
+G5555:3	egyeb_atvaltas	2Móz 36:20	gep	atvaltas	2Móz 39:13	atvaltas	2Móz 39:13	biztos	atvaltas	2Móz 39:13	χρυσόλιθος LXX 36:20	A negyedik sor: krizolith; a Thayer is jelzi a 39:13-at.				
+G4416:14	egyeb_atvaltas	Jer 38:9	gep	atvaltas	Jer 31:9	atvaltas	Jer 31:9	biztos	atvaltas	Jer 31:9	πρωτότοκος LXX 38:9	Efraim nékem elsőszülöttem.				
+G0257:2	egyeb_atvaltas	Jób 39:12	gep	atvaltas	Jób 39:15	atvaltas	Jób 39:15	biztos	atvaltas	Jób 39:15	τὸν ἅλωνα LXX 39:12; MT 39:12	Vetésedet szérűdre betakarítja.				
+G0257:6	egyeb_atvaltas	Jób 39:12	gep	atvaltas	Jób 39:15	atvaltas	Jób 39:15	biztos	atvaltas	Jób 39:15	ἅλωνα LXX 39:12; גֹּרֶן MT 39:12	Vetésedet szérűdre betakarítja.				
+G2896:5	egyeb_valtozatlan	Jóel 3:16	gep	marad	Jóel 3:16	marad	Jóel 3:16	biztos	marad	Jóel 3:16	ἀνακεκράξεται LXX 4:16 = KJV 3:16	Az Úr megharsan a Sionról.				
+G1939:12	egyeb_atvaltas	Péld 12:12	gep	atvaltas	Péld 12:11	atvaltas	Péld 12:11	biztos	atvaltas	Péld 12:11	ἐπιθυμίαι LXX 12:12; MT 12:12	Kívánja az istentelen a gonoszok prédáját.				
+G2992:22	egyeb_ketes	Ézs 3:13	gazda	atvaltas	Ézs 3:14	atvaltas	Ézs 3:14	biztos	atvaltas	Ézs 3:14	עַמִּים MT 3:13; λαόν LXX 3:13	Az Úr itt áll ítélni népeket.				
+G1750:2	egyeb_ketes	1Sám 21:9	gazda	marad	1Sám 21:9	marad	1Sám 21:9	biztos	marad	1Sám 21:9	ἐνειλημένη LXX 21:10 = KJV 21:9	Góliáth kardja posztóba betakarva.				
+G1744:27	zsoltar_konyvszabaly	Zsolt 92:1	gep	atvaltas	Zsolt 93:1	atvaltas	Zsolt 93:1	biztos	atvaltas	Zsolt 93:1	εὐπρέπειαν ἐνεδύσατο, δύναμιν LXX 92:1	Az Úr méltóságot öltözött, hatalmat övezett magára.				
+G0217:12	egyeb_ketes	5Móz 29:23	gazda	marad	5Móz 29:23	marad	5Móz 29:23	biztos	marad	5Móz 29:23	ἅλα LXX 29:22 = KJV 29:23	Kénkő és só égette ki a földet, semmit nem terem.				
+G5307:2	egyeb_ketes	2Móz 36:30	gazda	atvaltas	2Móz 39:22	atvaltas	2Móz 39:22	biztos	atvaltas	2Móz 39:22	ὑφαντόν LXX (Rahlfs 36:29); אֹרֵג MT 39:22	Az efód palástja takácsmunkával; a Thayer zárójele is 39:22.				
+G5307:4	egyeb_ketes	2Móz 36:35	gazda	atvaltas	2Móz 39:27	atvaltas	2Móz 39:27	biztos	atvaltas	2Móz 39:27	ὑφαντόν LXX (Rahlfs 36:34); אֹרֵג MT 39:27	Len köntösök takácsmunkával; a Thayer zárójele is 39:27.				
+G4202:19	egyeb_atvaltas	Hós 2:2	gep	atvaltas	Hós 2:1	atvaltas	Hós 2:1	biztos	atvaltas	Hós 2:1	πορνεία LXX 2:4 = KJV 2:2	Pereljetek anyátokkal: tüntesse el paráznaságát.				
+G2941:3	egyeb_ketes	Jób 37:12	gazda	atvaltas	Jób 37:11	atvaltas	Jób 37:11	biztos	atvaltas	Jób 37:11	תַּחְבֻּלָה MT 37:12	Symm.; köröskörül forog az ő vezetése alatt.				
+G3168:1	egyeb_atvaltas	Jer 40:9	gep	atvaltas	Jer 33:9	atvaltas	Jer 33:9	biztos	atvaltas	Jer 33:9	μεγαλειότητα LXX 40:9	A város örömömre, tisztességemre és dicséretemre lesz.				
+G2421:3	egyeb_valtozatlan	1Sám 17:12	gep	marad	1Sám 17:12	marad	1Sám 17:12	biztos	marad	1Sám 17:12	יִשַׁי MT 17:12	Dávid Isai fia, a kinek nyolc fia volt.				
+G2041:102	egyeb_atvaltas	Jer 31:10	gep	atvaltas	Jer 48:10	atvaltas	Jer 48:10	biztos	atvaltas	Jer 48:10	τὰ ἔργα κυρίου LXX 31:10	Átkozott, a ki az Úrnak dolgát csalárdul cselekszi.				
+G0603:1	zsoltar_konyvszabaly	Zsolt 36:7	gep	atvaltas	Zsolt 37:7	atvaltas	Zsolt 37:7	biztos	atvaltas	Zsolt 37:7	הִתְחוֹלֵל MT 37:7; LXX 36:7	Aq.; csillapodjál le az Úrban és várjad őt.				
+G3126:8	zsoltar_konyvszabaly	Zsolt 36:3	gep	atvaltas	Zsolt 37:3	atvaltas	Zsolt 37:3	biztos	atvaltas	Zsolt 37:3	πλούτῳ LXX 36:3; אֱמוּנָה MT 37:3	E földön lakozzál és hűséggel élj.				
+G1290:3	egyeb_atvaltas	Jer 41:17	gep	atvaltas	Jer 34:17	atvaltas	Jer 34:17	biztos	atvaltas	Jer 34:17	διασποράν LXX 41:17	Odaadlak titeket a föld minden országai utálatára.				
+G2649:4	egyeb_atvaltas	1Kir 20:10	gep	atvaltas	1Kir 21:10	atvaltas	1Kir 21:10	biztos	atvaltas	1Kir 21:10	καταμαρτυρησάτωσαν LXX 20:10	Két istentelen ember tegyen tanúbizonyságot Nábót ellen.				
+G2649:5	egyeb_atvaltas	1Kir 20:13	gep	atvaltas	1Kir 21:13	atvaltas	1Kir 21:13	biztos	atvaltas	1Kir 21:13	κατεμαρτύρησαν LXX 20:13	Tanúbizonyságot tettek Nábót ellen.				
+G3957:1	egyeb_ketes	Jer 38:8	gazda	atvaltas	Jer 31:8	atvaltas	Jer 31:8	biztos	atvaltas	Jer 31:8	φασεκ LXX 38:8	Elhozom őket észak földéből; a φασεκ csak a görögben áll.				
+G1412:4	egyeb_atvaltas	Préd 10:10	gep	atvaltas	Préd 10:7	atvaltas	Préd 10:7	biztos	atvaltas	Préd 10:7	δυναμώσει LXX 10:10	Ha a vas megtompul, erejét kell megfeszíteni.				
+G1412:6	zsoltar_konyvszabaly	Zsolt 64:4	gep	atvaltas	Zsolt 65:4	atvaltas	Zsolt 65:4	valoszinu	atvaltas	Zsolt 65:4	גָּבְרוּ MT 65:4; LXX 64:4 ὑπερεδυνάμωσαν	Aq.; „Bűneim erőt vettek rajtam”; a 64:4-ben nincs erősít jelentésű szó.				
+G1510:484	egyeb_atvaltas	Jer 38:1	gep	atvaltas	Jer 31:1	atvaltas	Jer 31:1	biztos	atvaltas	Jer 31:1	ἔσομαι εἰς θεόν, ἔσονται εἰς λαόν LXX 38:1	Istenök leszek, és ők az én népemmé lesznek.				
+G3857:2	egyeb_atvaltas	Préd 2:5	gep	atvaltas	Préd 2:6	atvaltas	Préd 2:6	biztos	atvaltas	Préd 2:6	παραδείσους LXX 2:5; פַּרְדֵּס MT 2:5	Csinálék magamnak kerteket.				
+G4624:24	zsoltar_konyvszabaly	Zsolt 63:9	gep	atvaltas	Zsolt 64:9	atvaltas	Zsolt 64:9	biztos	atvaltas	Zsolt 64:9	כָּשַׁל MT 64:9; LXX 63:9	Aq.; megejtik őket; a 63:9-ben nincs כשל.				
+G3661:12	egyeb_atvaltas	Jób 17:16	gep	atvaltas	Jób 17:15	atvaltas	Jób 17:15	biztos	atvaltas	Jób 17:15	ὁμοθυμαδόν LXX 17:16; MT 17:16	Velem együtt nyugoszik a porban; Károliban nincs 17:16.				
+G0419:2	egyeb_valtozatlan	Péld 25:3	gep	marad	Péld 25:3	marad	Péld 25:3	biztos	marad	Péld 25:3	Symm.; LXX ἀνεξέλεγκτος (KJV 25:3)	A királyoknak szíve kikutathatatlan.				
+G1577:6	egyeb_valtozatlan	Józs 8:35	gep	marad	Józs 8:35	marad	Józs 8:35	biztos	marad	Józs 8:35	קָהָל MT 8:35	Izráel egész gyülekezete előtt felolvasás.				
+G5456:31	egyeb_atvaltas	Jer 38:15	gep	atvaltas	Jer 31:15	atvaltas	Jer 31:15	biztos	atvaltas	Jer 31:15	φωνή LXX 38:15	Szó hallatszott Rámában; Mt 2:18 forrása.				
+G0613:7	zsoltar_konyvszabaly	Zsolt 37:10	gep	atvaltas	Zsolt 38:10	atvaltas	Zsolt 38:10	biztos	atvaltas	Zsolt 38:10	ἀπὸ σοῦ οὐκ ἐκρύβη LXX 37:10	Nincs előled elrejtve nyögésem; az ige itt κρύπτω.				
+G0613:9	egyeb_atvaltas	Jer 39:17	gep	atvaltas	Jer 32:17	atvaltas	Jer 32:17	biztos	atvaltas	Jer 32:17	ἀποκρυβῇ ἀπὸ σοῦ LXX 39:17	Semmi sincs lehetetlen előtted (LXX: elrejtve előled).				
+G2785:2	egyeb_ketes	Jón 2:1	gazda	marad	Jón 2:1	marad	Jón 2:1	biztos	marad	Jón 2:1	κήτει μεγάλῳ LXX 2:1; MT 2:1	Az Úr nagy halat rendelt Jónásnak.				
+G3598:76	egyeb_atvaltas	Hós 14:9	gep	atvaltas	Hós 14:10	atvaltas	Hós 14:10	biztos	atvaltas	Hós 14:10	ὁδοὶ κυρίου LXX 14:10 = KJV 14:9	Igazak az Úrnak útai.				
+G2038:48	zsoltar_egyetlen_jelolt	Zsolt 107:23	gep	marad	Zsolt 107:23	marad	Zsolt 107:23	biztos	marad	Zsolt 107:23	ποιοῦντες ἐργασίαν LXX 106:23 = KJV 107:23	Hajókon tengerre szállnak, nagy vizeken kalmárkodnak.				
+G1278:5	egyeb_atvaltas	Préd 10:9	gep	atvaltas	Préd 10:6	atvaltas	Préd 10:6	biztos	atvaltas	Préd 10:6	διαπονηθήσεται LXX 10:9; MT 10:9	A ki köveket kihányja, fájdalmat szenved.				
+G3430:6	egyeb_atvaltas	Hós 2:2	gep	atvaltas	Hós 2:1	atvaltas	Hós 2:1	biztos	atvaltas	Hós 2:1	μοιχεία LXX 2:4 = KJV 2:2	Paráznaságát emlői közül tüntesse el.				
+G3772:23	egyeb_ketes	Préd 2:3	gazda	atvaltas	Préd 2:4	atvaltas	Préd 2:4	biztos	atvaltas	Préd 2:4	תַּחַת הַשָּׁמַיִם MT 2:3	Mit cselekedjenek az emberek az ég alatt.				
+G3772:100	egyeb_ketes	Jer 33:22	gazda	marad	Jer 33:22	marad	Jer 33:22	biztos	marad	Jer 33:22	צְבָא הַשָּׁמַיִם MT 33:22	Az ég serege meg nem számlálható; a rövidebb LXX-ból hiányzik.				
+G3772:189	egyeb_atvaltas	Dán 4:23	tervezo	marad	Dán 4:23	marad	Dán 4:23	biztos	marad	Dán 4:23	שְׁמַיָּא MT 4:23 = KJV 4:26	Az Ég uralkodik: az ég Isten helyett.				
+G1745:2	egyeb_ketes	Jób 41:4	gazda	atvaltas	Jób 41:13	atvaltas	Jób 41:13	biztos	atvaltas	Jób 41:13	ἔνδυσις LXX 41:5 = KJV 41:13	Ki takarhatja fel ruhája felszínét?				
+G1183:3	egyeb_ketes	Neh 10:37	gazda	marad	Neh 10:37	marad	Neh 10:37	biztos	marad	Neh 10:37	δεκατοῦντες LXX 20:38 = KJV 10:37	A Léviták szedik be a tizedet.				
+G4418:2	zsoltar_konyvszabaly	Zsolt 40:10	gep	atvaltas	Zsolt 41:10	atvaltas	Zsolt 41:10	biztos	atvaltas	Zsolt 41:10	πτερνισμόν LXX 40:10; עָקֵב MT 41:10	Fölemelte sarkát ellenem; Ján 13:18 forrása.				
+G2017:4	egyeb_ketes	Jób 41:9	gazda	atvaltas	Jób 41:18	atvaltas	Jób 41:18	biztos	atvaltas	Jób 41:18	ἐπιφαύσκεται LXX (Rahlfs 41:10) = KJV 41:18	Tüsszentése fényt sugároz ki.				
+G5407:6	egyeb_atvaltas	2Móz 20:15	gep	atvaltas	2Móz 20:13	atvaltas	2Móz 20:13	biztos	atvaltas	2Móz 20:13	οὐ φονεύσεις LXX 20:15	Ne ölj; a 20:15 „Ne lopj”.				
+G2147:48	egyeb_atvaltas	Hós 2:7	gep	atvaltas	Hós 2:6	atvaltas	Hós 2:6	biztos	atvaltas	Hós 2:6	ζητήσει, οὐ μὴ εὕρῃ LXX 2:9 = KJV 2:7	Keresi szeretőit és nem találja meg.				
+G2147:136	egyeb_atvaltas	Jer 36:13	gep	atvaltas	Jer 29:13	atvaltas	Jer 29:13	biztos	atvaltas	Jer 29:13	εὑρήσετέ με LXX 36:13	Kerestek engem és megtaláltok.				
+G2147:152	egyeb_atvaltas	1Móz 32:6	gep	atvaltas	1Móz 32:5	atvaltas	1Móz 32:5	biztos	atvaltas	1Móz 32:5	εὕρῃ χάριν LXX 32:6; MT 32:6	Hogy kedvet találjak szemeid előtt.				
+G1067:11	zsoltar_egyetlen_jelolt	Zsolt 27:13	gep	marad	Zsolt 27:13	marad	Zsolt 27:13	valoszinu	marad	Zsolt 27:13	Kimchi magyarázatának helye; Károli 27:13	Az élőknek földe; a Kimchi-kommentár héber száma egyezik, közvetlen szótanú nincs.				
+G1067:15	zsoltar_konyvszabaly	Zsolt 11:6	gep	atvaltas	Zsolt 12:6	marad	Zsolt 11:6	biztos	marad	Zsolt 11:6	πῦρ LXX 10:6; MT 11:6	Tűz, kénkő a gonoszok osztályrésze.	marad	Zsolt 11:6	biztos	tűz és kénkő a gonoszok osztályrésze: a tűz büntetés
+G1520:75	zsoltar_konyvszabaly	Zsolt 13:3	gep	atvaltas	Zsolt 14:3	atvaltas	Zsolt 14:3	biztos	atvaltas	Zsolt 14:3	οὐκ ἔστιν ἕως ἑνός LXX 13:3	Nincsen csak egy sem; Róm 3:12 forrása.				
+G1520:104	egyeb_atvaltas	1Kir 21:13	gep	atvaltas	1Kir 20:13	atvaltas	1Kir 20:13	biztos	atvaltas	1Kir 20:13	προφήτης εἷς LXX 21:13; MT 20:13	Egy próféta méne Akhábhoz; a Károli 21:13-ban két ember van.				
+G0802:4	zsoltar_konyvszabaly	Zsolt 72:15	gep	atvaltas	Zsolt 73:15	atvaltas	Zsolt 73:15	biztos	atvaltas	Zsolt 73:15	ἠσυνθέτηκα LXX 72:15	Fiaid nemzedékét árulom el.				
+G1703:2	egyeb_atvaltas	Ézs 3:4	gep	atvaltas	Ézs 3:5	atvaltas	Ézs 3:5	biztos	atvaltas	Ézs 3:5	ἐμπαῖκται LXX 3:4; MT 3:4	Gyermekek uralkodnak rajtok.				
+G3860:62	egyeb_atvaltas	Jer 33:24	gep	atvaltas	Jer 26:24	atvaltas	Jer 26:24	biztos	atvaltas	Jer 26:24	παραδοῦναι εἰς χεῖρας LXX 33:24	Ne adják Jeremiást a nép kezébe.				
+G5399:104	egyeb_ketes	5Móz 13:4	gazda	marad	5Móz 13:4	marad	5Móz 13:4	biztos	marad	5Móz 13:4	φοβηθήσεσθε LXX 13:5 = KJV 13:4	Az Urat kövessétek és őt féljétek.				
+G5399:107	zsoltar_konyvszabaly	Zsolt 33:10	gep	atvaltas	Zsolt 34:10	atvaltas	Zsolt 34:10	biztos	atvaltas	Zsolt 34:10	φοβήθητε τὸν κύριον LXX 33:10	Féljétek az Urat, ti szentjei.				
+G4050:5	egyeb_atvaltas	Préd 2:13	gep	atvaltas	Préd 2:14	atvaltas	Préd 2:14	biztos	atvaltas	Préd 2:14	περισσεία LXX 2:13; יִתְרוֹן MT 2:13	Hasznosb a bölcsesség a bolondságnál.				
+G4050:6	egyeb_atvaltas	Préd 10:10	gep	atvaltas	Préd 10:7	atvaltas	Préd 10:7	biztos	atvaltas	Préd 10:7	περισσεία LXX 10:10; יִתְרוֹן MT 10:10	A bölcsesség nagy előmenetel.				
+G4050:8	egyeb_atvaltas	Préd 2:11	gep	atvaltas	Préd 2:12	atvaltas	Préd 2:12	biztos	atvaltas	Préd 2:12	περισσεία LXX 2:11; יִתְרוֹן MT 2:11	Nincsen annak semmi haszna a nap alatt.				
+G2555:5	egyeb_atvaltas	Péld 12:4	gep	atvaltas	Péld 12:3	atvaltas	Péld 12:3	biztos	atvaltas	Péld 12:3	γυνὴ κακοποιός LXX 12:4; MT 12:4	A megszégyenítő asszony mint csontban rothadás.				
+G1487:255	egyeb_atvaltas	1Kir 21:23	gep	atvaltas	1Kir 20:23	atvaltas	1Kir 20:23	biztos	atvaltas	1Kir 20:23	εἰ μὴ/μὴν κραταιώσομεν LXX 21:23	Esküforma: meglátod, ha le nem győzzük-é őket.				
+G4130:28	egyeb_ketes	Jób 39:2	gazda	atvaltas	Jób 39:5	atvaltas	Jób 39:5	biztos	atvaltas	Jób 39:5	מִלֵּא MT 39:2; μῆνας πλήρεις LXX 39:2	Hónapokat, a meddig vemhesek: az idő betöltése.				
+G0747:2	egyeb_ketes	Ézs 3:5	gazda	atvaltas	Ézs 3:7	atvaltas	Ézs 3:7	valoszinu	atvaltas	Ézs 3:7	ἀρχηγός LXX 3:6; MT 3:6	„Légy fejedelmünk”; a 3:5-ben (LXX, MT) nincs ἀρχηγός, a szám eggyel elcsúszott.				
+G3551:149	zsoltar_ketes	Zsolt 81:6	gazda	atvaltas	Zsolt 82:6	atvaltas	Zsolt 82:6	biztos	atvaltas	Zsolt 82:6	θεοί ἐστε LXX 81:6	Istenek vagytok; Ján 10:34 forrása.				
+G3551:151	zsoltar_konyvszabaly	Zsolt 109:4	gep	atvaltas	Zsolt 110:4	atvaltas	Zsolt 110:4	biztos	atvaltas	Zsolt 110:4	ἱερεὺς εἰς τὸν αἰῶνα LXX 109:4	Pap vagy te örökké; Ján 12:34 háttere.				
+G3551:155	zsoltar_konyvszabaly	Zsolt 34:19	gep	atvaltas	Zsolt 35:19	atvaltas	Zsolt 35:19	biztos	atvaltas	Zsolt 35:19	οἱ μισοῦντές με δωρεάν LXX 34:19	Méltatlan gyűlölőim; Ján 15:25 forrása.				
+G2250:191	egyeb_atvaltas	Jer 26:10	gep	atvaltas	Jer 46:10	atvaltas	Jer 46:10	biztos	atvaltas	Jer 46:10	ἡμέρα κυρίῳ LXX 26:10	Az Úrnak büntető napja.				
+G2250:224	egyeb_atvaltas	Sof 1:18	tervezo	marad	Sof 1:18	marad	Sof 1:18	biztos	marad	Sof 1:18	יוֹם עֶבְרָה MT 1:18; ἡμέρᾳ ὀργῆς LXX 1:18	Az Úr haragjának napján.				
+G4097:13	egyeb_atvaltas	1Kir 20:25	gep	atvaltas	1Kir 21:25	atvaltas	1Kir 21:25	biztos	atvaltas	1Kir 21:25	ἐπράθη ποιῆσαι τὸ πονηρόν LXX 20:25	Akháb magát gonoszság cselekvésére adta.				
+G5116:3	egyeb_atvaltas	2Móz 36:17	gep	atvaltas	2Móz 39:10	atvaltas	2Móz 39:10	biztos	atvaltas	2Móz 39:10	τοπάζιον LXX 36:17	Szárdiusz, topáz, smaragd: az első sor.				
+G0166:21	egyeb_ketes	Préd 12:5	gazda	atvaltas	Préd 12:7	atvaltas	Préd 12:7	biztos	atvaltas	Préd 12:7	οἶκον αἰῶνος LXX 12:5; MT 12:5	Elmegy az ember az ő örökös házába.				
+G4654:2	egyeb_atvaltas	Préd 12:2	gep	atvaltas	Préd 12:4	atvaltas	Préd 12:4	biztos	atvaltas	Préd 12:4	σκοτισθῇ LXX 12:2; MT 12:2	A míg a nap meg nem sötétedik.				
+G2125:6	egyeb_ketes	Dán 4:2	gazda	marad	Dán 4:2	marad	Dán 4:2	biztos	marad	Dán 4:2	εὐλαβήθην LXX (OG) 4:5 = MT 4:2	Álmot láték és megrettente engem.				
+G2125:7	egyeb_ketes	Dán 4:2	gazda	nincs_link		nincs_link		valoszinu	nincs_link		a szövegben „Macc. 8:16” áll utána	Hibás feloldás: a cél 2Makk 8:16, a Dán 4:2 már előtte külön áll.				
+G1590:2	egyeb_atvaltas	Jer 45:4	gep	atvaltas	Jer 38:4	atvaltas	Jer 38:4	biztos	atvaltas	Jer 38:4	ἐκλύει τὰς χεῖρας LXX 45:4	Megerőtleníti a vitézek kezeit.				
+G1135:9	egyeb_atvaltas	1Kir 7:2	gep	atvaltas	1Kir 7:14	atvaltas	1Kir 7:14	biztos	atvaltas	1Kir 7:14	γυναικὸς χήρας LXX 7:2	Özvegyasszonynak volt a fia.				
+G4395:10	egyeb_atvaltas	Jer 33:9	gep	atvaltas	Jer 26:9	atvaltas	Jer 26:9	biztos	atvaltas	Jer 26:9	ἐπροφήτευσας LXX 33:9	Miért prófétáltál az Úr nevében?				
+G4395:11	egyeb_atvaltas	Jer 33:11	gep	atvaltas	Jer 26:11	atvaltas	Jer 26:11	biztos	atvaltas	Jer 26:11	ἐπροφήτευσεν LXX 33:11	E város ellen prófétált.				
+G4395:12	egyeb_atvaltas	Jer 33:20	gep	atvaltas	Jer 26:20	atvaltas	Jer 26:20	biztos	atvaltas	Jer 26:20	ἐπροφήτευσεν LXX 33:20	Uriás is prófétált e város ellen.				
+G4395:16	egyeb_atvaltas	Jer 35:8	gep	atvaltas	Jer 28:8	atvaltas	Jer 28:8	biztos	atvaltas	Jer 28:8	ἐπροφήτευσαν LXX 35:8	Az előző próféták hadról prófétáltak.				
+G5336:5	egyeb_atvaltas	Jób 39:9	gep	atvaltas	Jób 39:12	atvaltas	Jób 39:12	biztos	atvaltas	Jób 39:12	φάτνης LXX 39:9; אֵבוּס MT 39:9	Meghál-é a bölény a te jászolodnál?				
+G2474:2	egyeb_ketes	Hós 12:4	gazda	nem_eldontheto		atvaltas	Hós 12:3	valoszinu	nyitott		שָׂרָה MT 12:4 (Károli 12:3)	Küzdött az Istennel; a Károli 12:4 (angyallal) más igét használ, de tartalmilag közeli.				
+G3803:8	egyeb_atvaltas	Péld 12:13	gep	atvaltas	Péld 12:12	atvaltas	Péld 12:12	biztos	atvaltas	Péld 12:12	ἐμπίπτει εἰς παγίδας LXX 12:13; MT 12:13	Az ajkaknak vétkében gonosz tőr van.				
+G2816:13	zsoltar_egyetlen_jelolt	Zsolt 37:34	gep	marad	Zsolt 37:34	marad	Zsolt 37:34	biztos	marad	Zsolt 37:34	κατακληρονομῆσαι γῆν LXX 36:34 = KJV 37:34	Fölmagasztal, hogy örököld a földet.				
+G5545:3	egyeb_ketes	3Móz 6:22	gazda	marad	3Móz 6:22	marad	3Móz 6:22	biztos	marad	3Móz 6:22	ὁ χριστός LXX 6:15 = KJV 6:22	A pap, a kit az ő helyébe kennek fel.				
+G1988:5	egyeb_atvaltas	Jer 36:26	gep	atvaltas	Jer 29:26	atvaltas	Jer 29:26	biztos	atvaltas	Jer 29:26	ἐπιστάτην LXX 36:26	Felügyelők legyenek az Úr házában.				
+G4684:3	egyeb_valtozatlan	Péld 29:21	gep	marad	Péld 29:21	marad	Péld 29:21	biztos	marad	Péld 29:21	κατασπαταλᾷ LXX (KJV 29:21)	A ki lágyan neveli szolgáját; a szó összetétel.				
+G5485:3	egyeb_atvaltas	Préd 10:12	gep	atvaltas	Préd 10:9	atvaltas	Préd 10:9	biztos	atvaltas	Préd 10:9	χάρις LXX 10:12; MT 10:12	A bölcs szájának beszédei kedvesek.				
+G4532:3	zsoltar_konyvszabaly	Zsolt 76:3	gep	atvaltas	Zsolt 77:3	marad	Zsolt 76:3	biztos	marad	Zsolt 76:3	בְשָׁלֵם MT 76:3	Hajléka van Sálemben.	marad	Zsolt 76:3	biztos	a héber idézet, וַיְהִי בְשָׁלֵם סֻכּוֹ, itt áll
+G4532:6	zsoltar_konyvszabaly	Zsolt 76:3	gep	atvaltas	Zsolt 77:3	marad	Zsolt 76:3	biztos	marad	Zsolt 76:3	שָׁלֵם MT 76:3; ἐν εἰρήνῃ LXX 75:3	Hajléka van Sálemben.	marad	Zsolt 76:3	biztos	héber שָׁלֵם név, a Septuagintában ἐν εἰρήνῃ
+G3759:20	egyeb_atvaltas	Ézs 3:9	gep	atvaltas	Ézs 3:10	atvaltas	Ézs 3:10	biztos	atvaltas	Ézs 3:10	οὐαί LXX 3:9; MT 3:9	Jaj lelköknek!				
+G3474:13	zsoltar_konyvszabaly	Zsolt 13:1	gep	atvaltas	Zsolt 14:1	atvaltas	Zsolt 14:1	biztos	atvaltas	Zsolt 14:1	נָבָל MT 14:1; ἄφρων LXX 13:1	Azt mondja a balgatag: Nincs Isten.				
+G3474:17	zsoltar_konyvszabaly	Zsolt 68:8	gep	atvaltas	Zsolt 69:8	atvaltas	Zsolt 78:8	valoszinu	atvaltas	Zsolt 78:8	מוֹרֶה (H4784) MT 78:8	Szilaj és makacs nemzedék; 68:8-ban nincs מרה, a szám valószínűleg elírás 78:8 helyett.	atvaltas	Zsolt 78:8	biztos	„szilaj és makacs nemzedék”: a héberben מֹרֶה, lázadó
+G2068:95	egyeb_ketes	Ézs 9:20	gazda	marad	Ézs 9:20	marad	Ézs 9:20	biztos	marad	Ézs 9:20	ἔσθων LXX (Rahlfs 9:19) = KJV 9:20	Mindnyájan karjoknak húsát eszik.				
+G4221:20	zsoltar_egyetlen_jelolt	Zsolt 115:13	gep	marad	Zsolt 115:13	atvaltas	Zsolt 116:13	biztos	atvaltas	Zsolt 116:13	ποτήριον σωτηρίου LXX (Rahlfs 115:4) = MT 116:13	A szabadulásért való poharat felemelem.	atvaltas	Zsolt 116:13	biztos	kedvező értelmű pohár: ποτήριον σωτηρίου, a szabadulás pohara
+G2620:7	egyeb_ketes	Jer 27:10	gazda	atvaltas	Jer 50:11	atvaltas	Jer 50:11	valoszinu	atvaltas	Jer 50:11	κατεκαυχᾶσθε LXX (Rahlfs 27:11)	Csak örüljetek, tomboljatok; az 50:10-ben (Rahlfs 27:10) nincs a szó.				
+G2620:8	egyeb_ketes	Jer 50:10	gazda	atvaltas	Jer 50:11	atvaltas	Jer 50:11	valoszinu	atvaltas	Jer 50:11	κατεκαυχᾶσθε LXX (Rahlfs 27:11)	Csak örüljetek, tomboljatok; az 50:10 Káldea zsákmánnyá válásáról szól.				
+G3056:241	egyeb_ketes	2Móz 22:8	gazda	atvaltas	2Móz 22:9	atvaltas	2Móz 22:9	biztos	atvaltas	2Móz 22:9	דָּבָר MT 22:8	Mindkettőjük ügye a bírák elé menjen.				
+G0518:39	zsoltar_konyvszabaly	Zsolt 21:23	gep	atvaltas	Zsolt 22:23	atvaltas	Zsolt 22:23	biztos	atvaltas	Zsolt 22:23	διηγήσομαι LXX 21:23; MT 22:23	Hirdessem nevedet atyámfiainak; Zsid 2:12 forrása.				
+G0387:2	egyeb_ketes	5Móz 29:27	gazda	atvaltas	5Móz 29:28	atvaltas	5Móz 29:28	biztos	atvaltas	5Móz 29:28	וַיִּתְּשֵׁם MT 29:27; ἐξῆρεν LXX 29:27	Kigyomlálta őket az Úr az ő földjökről.				
+G0387:3	zsoltar_konyvszabaly	Zsolt 10:1	gep	atvaltas	Zsolt 11:1	atvaltas	Zsolt 11:1	biztos	atvaltas	Zsolt 11:1	נוּדִי MT 11:1; μεταναστεύου LXX 10:1	Aq.; fuss a ti hegyetekre, mint a madár.				
+G0387:4	zsoltar_konyvszabaly	Zsolt 58:11	gep	atvaltas	Zsolt 59:11	atvaltas	Zsolt 59:12	valoszinu	atvaltas	Zsolt 59:12	הֲנִיעֵמוֹ MT 59:12 (LXX 58:11–12 táján)	Symm.; bujdosókká tedd őket; az 58:11 és 59:11 nem illik.	atvaltas	Zsolt 59:12	valoszinu	„bujdosókká tedd őket”: elűzés jelentése illik; Szümmakhosz szövege nem látszik
+G0417:7	egyeb_ketes	Jer 25:15	gazda	atvaltas	Jer 49:36	atvaltas	Jer 49:36	biztos	atvaltas	Jer 49:36	τέσσαρας ἀνέμους LXX (Rahlfs 25:16)	Négy szelet hozok Elám ellen.				
+G3961:5	egyeb_atvaltas	Jer 31:33	gep	atvaltas	Jer 48:33	atvaltas	Jer 48:33	biztos	atvaltas	Jer 48:33	ἐπάτησαν LXX 31:33	Nem sajtolnak örömzajjal a kádakban.				
+G3961:8	zsoltar_konyvszabaly	Zsolt 90:13	gep	atvaltas	Zsolt 91:13	atvaltas	Zsolt 91:13	biztos	atvaltas	Zsolt 91:13	LXX Zsolt 90:13 ἐπιβήσῃ, καταπατήσεις	Áspiskígyón járás, sárkány megtaposása; a mai 90:13 („Térj vissza Uram”) nem illik.				
+G0622:64	egyeb_atvaltas	Jer 27:6	gep	atvaltas	Jer 50:6	atvaltas	Jer 50:6	biztos	atvaltas	Jer 50:6	LXX Jer 27:6 πρόβατα ἀπολωλότα	Elveszett juhnyáj volt az én népem: pontosan a nyájhasonlat.				
+G3180:1	egyeb_ketes	2Sám 19:27	gazda	marad	2Sám 19:27	marad	2Sám 19:27	biztos	marad	2Sám 19:27	LXX 2Sám 19:28 (KJV 19:27) μεθώδευσεν	„Rágalmazott engem”: a μεθοδεύω helye; a héber 19:27 (Károli 19:26) más igét hoz.				
+G0810:5	egyeb_valtozatlan	Péld 28:2	gep	marad	Péld 28:2	nincs_link		valoszinu	nincs_link		LXX Péld 28:2-ben nincs ἄσωτος/ἀσωτία; csak 28:7-ben	„28:2 Macc. 6:4”: a 2 a Makkabeusok könyvszáma, nem versszám; a 28:2 tartalma sem illik.	egyik_sem		valoszinu	a hely Makkabeusok könyvéé; az ἀσωτία-vers (B) a már megnevezett Péld 28:7
+G4647:3	egyeb_atvaltas	Hós 2:6	gep	atvaltas	Hós 2:5	atvaltas	Hós 2:5	biztos	atvaltas	Hós 2:5	LXX/MT Hós 2:8 (KJV 2:6) σκόλοψιν	„Tövissel rekesztem el útadat”; a Thayer (8) zárójele is ezt a verset adja.				
+G0281:18	egyeb_ketes	Jer 35:6	gazda	atvaltas	Jer 28:6	atvaltas	Jer 28:6	biztos	atvaltas	Jer 28:6	LXX Jer 35:6 ἀληθῶς; MT Jer 28:6 ámen	Jeremiás: „Úgy legyen, úgy cselekedjék az Úr”; a mai 35:6 a rékábitákról szól.				
+G1537:353	egyeb_atvaltas	4Móz 30:15	gep	atvaltas	4Móz 30:14	atvaltas	4Móz 30:14	biztos	atvaltas	4Móz 30:14	LXX/MT 4Móz 30:15 ἡμέραν ἐξ ἡμέρας	„Egy naptól fogva más napig” hallgat a férj: az idézett kifejezés helye.				
+G4893:39	egyeb_atvaltas	Préd 10:20	gep	atvaltas	Préd 10:17	atvaltas	Préd 10:17	biztos	atvaltas	Préd 10:17	LXX/MT Préd 10:20 ἐν συνειδήσει σου	„Még a te gondolatodban is a királyt ne átkozd”; Károli 10:20 nincs.				
+G1072:11	egyeb_ketes	Jer 51:34	gazda	marad	Jer 51:34	marad	Jer 51:34	biztos	marad	Jer 51:34	MT Jer 51:34; LXX 28:34 ἔπλησεν … ἀπὸ τῆς τρυφῆς	„Betöltötte a hasát az én csemegéimmel”: a megtölteni valamivel szerkezet; LXX 51:34 nem illik.				
+G1007:3	egyeb_ketes	5Móz 23:4	gazda	marad	5Móz 23:4	marad	5Móz 23:4	biztos	marad	5Móz 23:4	LXX 5Móz 23:5 (KJV 23:4) Βεωρ	„Bálámot, a Beór fiát”; a héber 23:4 (Károli 23:3) nem említi Beórt.				
+G3023:11	egyeb_ketes	Náh 2:13	gazda	nem_eldontheto		marad	Náh 2:13	valoszinu	nyitott		LXX Náh 2:14 (KJV 2:13) τοὺς λέοντάς σου	Oroszlánok mint harcosok, kard emészti meg; a héber 2:13 (Károli 2:12) ragadozó oroszlánja is lehetséges.				
+G1757:6	zsoltar_konyvszabaly	Zsolt 71:17	gep	atvaltas	Zsolt 72:17	atvaltas	Zsolt 72:17	biztos	atvaltas	Zsolt 72:17	LXX Zsolt 71:17 εὐλογηθήσονται ἐν αὐτῷ (Ald., Compl. összetett ige)	„Vele áldják magokat mind a nemzetek”; a mai 71:17 nem szól áldásról.				
+G1843:9	zsoltar_konyvszabaly	Zsolt 29:5	gep	atvaltas	Zsolt 30:5	atvaltas	Zsolt 30:5	biztos	atvaltas	Zsolt 30:5	LXX Zsolt 29:5 ἐξομολογεῖσθε	„Dicsőítsétek szent emlékezetét”; a mai 29:5 cédrustördelésről szól.				
+G1843:10	zsoltar_konyvszabaly	Zsolt 121:4	gep	atvaltas	Zsolt 122:4	atvaltas	Zsolt 122:4	biztos	atvaltas	Zsolt 122:4	LXX Zsolt 121:4 ἐξομολογήσασθαι τῷ ὀνόματι	A nemzetségek feljárnak az Úr nevének tiszteletére; a mai 121:4 nem illik.				
+G5562:8	egyeb_atvaltas	1Kir 7:24	gep	atvaltas	1Kir 7:38	atvaltas	1Kir 7:38	biztos	atvaltas	1Kir 7:38	LXX 1Kir 7:24 χωροῦντα	Mosdómedence, „negyven báth fér vala”; a Thayer (38) zárójele is ezt adja.				
+G2447:2	zsoltar_ketes	Zsolt 139:3	gazda	atvaltas	Zsolt 140:4	atvaltas	Zsolt 140:4	biztos	atvaltas	Zsolt 140:4	LXX Zsolt 139:4 ἰὸς ἀσπίδων ὑπὸ τὰ χείλη	„Áspiskígyó mérge van ajkaik alatt”: Róm 3:13 forrása; a LXX 139:3 egy verssel előbb áll.				
+G0026:2	egyeb_atvaltas	Préd 9:1	gep	atvaltas	Préd 9:3	atvaltas	Préd 9:3	biztos	atvaltas	Préd 9:3	LXX/MT Préd 9:1 ἀγάπην	„Szeretet is, gyűlölet is, nem tudják az emberek”; a mai 9:1 más.				
+G0026:3	egyeb_atvaltas	Préd 9:6	gep	atvaltas	Préd 9:8	atvaltas	Préd 9:8	biztos	atvaltas	Préd 9:8	LXX/MT Préd 9:6 ἀγάπη αὐτῶν	„Mind szeretetök, mind gyűlöletök … elveszett”; a mai 9:6 az élő ebről szól.				
+G2873:1	egyeb_atvaltas	Jer 51:33	gep	atvaltas	Jer 45:3	atvaltas	Jer 45:3	biztos	atvaltas	Jer 45:3	LXX Jer 51:33 κόπον	„Bánatomra fájdalmat adott”: Báruk jajszava; a mai 51:33 Babilon szérűje.				
+G1009:3	egyeb_ketes	4Móz 13:24	gazda	marad	4Móz 13:24	marad	4Móz 13:24	valoszinu	marad	4Móz 13:24	LXX 4Móz 13:23–24 βότρυς (Károli 13:24–25)	„Egy szőlőfürttel”; az „f.” két fürtös verset kíván, ez Károliban 13:24–25.				
+G2740:1	egyeb_ketes	5Móz 29:23	gazda	marad	5Móz 29:23	marad	5Móz 29:23	biztos	marad	5Móz 29:23	MT 5Móz 29:22 (KJV 29:23); LXX κατακεκαυμένον	„Kénkő és só égette ki egész földjét”: a tűzzel, kénkővel megégetett föld.				
+G2084:1	zsoltar_konyvszabaly	Zsolt 113:1	gep	atvaltas	Zsolt 114:1	atvaltas	Zsolt 114:1	biztos	atvaltas	Zsolt 114:1	LXX Zsolt 113:1 λαοῦ βαρβάρου (Aq. ἑτερόγλωσσος)	Izráel kijön az „idegen nép közül”; a mai 113:1 dicséretre hív.				
+G4236:23	zsoltar_konyvszabaly	Zsolt 44:4	gep	atvaltas	Zsolt 45:4	atvaltas	Zsolt 45:5	biztos	atvaltas	Zsolt 45:5	LXX Zsolt 44:5 (KJV 45:4) πραΰτητος	„Az igazságért, a szelídségért és jogért”: a szó Károlinál a 45:5-ben áll.	atvaltas	Zsolt 45:5	biztos	עַנְוָה fordítása πραΰτης: „a szelidségért”
+G4237:2	egyeb_ketes	2Móz 8:14	gazda	marad	2Móz 8:14	marad	2Móz 8:14	biztos	marad	2Móz 8:14	LXX 2Móz 8:10 (KJV 8:14) θιμωνιὰς θιμωνιάς	„Rakásokba gyűjték azokat össze”: az idézett kifejezés helye.				
+G4129:12	egyeb_ketes	Dán 3:98	gazda	atvaltas	Dán 3:31	atvaltas	Dán 3:31	biztos	atvaltas	Dán 3:31	Theod. Dán 4:1 εἰρήνη ὑμῖν πληθυνθείη	„Békességetek bőséges legyen!”; a 3:98 ugyanennek görög száma, Károliban nincs.				
+G2480:4	egyeb_atvaltas	1Móz 32:26	gep	atvaltas	1Móz 32:25	atvaltas	1Móz 32:25	biztos	atvaltas	1Móz 32:25	MT/LXX 1Móz 32:26 οὐ δύναται	„Nem vehet rajta erőt”; a Thayer (25) zárójele is ezt adja.				
+G3893:4	egyeb_atvaltas	Jer 51:3	gep	atvaltas	Jer 44:3	atvaltas	Jer 44:3	biztos	atvaltas	Jer 44:3	LXX Jer 51:3 παραπικρᾶναί με	„Hogy felingereljenek engem”; a zárójeles 44:3 is ezt adja.				
+G3893:5	egyeb_atvaltas	Jer 51:8	gep	atvaltas	Jer 44:8	atvaltas	Jer 44:8	biztos	atvaltas	Jer 44:8	LXX Jer 51:8 παραπικρᾶναί με	„Ingerelvén engem a ti kezeitek alkotásaival”; a zárójeles 44:8 is ezt adja.				
+G1776:3	egyeb_ketes	5Móz 29:18	gazda	marad	5Móz 29:18	marad	5Móz 29:18	biztos	marad	5Móz 29:18	LXX 5Móz 29:17 (KJV 29:18) ἐν χολῇ	„Méreg- és ürömtermő gyökér”: a Zsid 12:15 forrása.				
+G2372:14	egyeb_ketes	5Móz 29:23	gazda	marad	5Móz 29:23	marad	5Móz 29:23	biztos	marad	5Móz 29:23	LXX 5Móz 29:22 (KJV 29:23) ἐν θυμῷ καὶ ὀργῇ	A θυμὸς καὶ ὀργή sorrend helye; a LXX 29:23 birtokos szerkezetű (θυμὸς τῆς ὀργῆς).				
+G2372:20	egyeb_valtozatlan	Jer 32:1	tervezo	atvaltas	Jer 25:15	atvaltas	Jer 25:15	biztos	atvaltas	Jer 25:15	LXX Jer 32:15 ποτήριον τοῦ οἴνου (Rahlfs száma)	„E harag borának pohara”; a mai 32:1 évszámos bevezetés.				
+G0808:4	egyeb_ketes	5Móz 23:14	gazda	nem_eldontheto		marad	5Móz 23:14	valoszinu	nyitott		LXX 5Móz 23:15 (KJV 23:14) ἀσχημοσύνη πράγματος	„Ne lásson te közted valami rútságot”; a héber 23:14 (Károli 23:13) szintén hordozza a szót.				
+G2665:2	egyeb_ketes	2Móz 38:18	gazda	marad	2Móz 38:18	marad	2Móz 38:18	valoszinu	marad	2Móz 38:18	MT 2Móz 38:18; LXX 37:16 καταπέτασμα τῆς πύλης	A pitvarkapu leple, héber mászák, mint 4Móz 3:26; a LXX 38:18 oszlopsorának nincs Károli-párja.				
+G0724:4	egyeb_atvaltas	Ézs 3:14	gep	atvaltas	Ézs 3:15	atvaltas	Ézs 3:15	biztos	atvaltas	Ézs 3:15	LXX/MT Ézs 3:14 ἁρπαγή	„Szegénytől rablott marha van házaitokban”; a mai 3:14 csak perről szól.				
+G5421:3	egyeb_atvaltas	Jer 48:7	gep	atvaltas	Jer 41:7	atvaltas	Jer 41:7	biztos	atvaltas	Jer 41:7	LXX Jer 48:7 φρέαρ	Ismáel az árokba hányja a megölteket; a zárójeles 41:7 is ezt adja.				
+G5421:4	egyeb_atvaltas	Jer 48:9	gep	atvaltas	Jer 41:9	atvaltas	Jer 41:9	biztos	atvaltas	Jer 41:9	LXX Jer 48:9 φρέαρ	„Az árok pedig, a melybe behányá Ismáel”; a zárójeles 41:9 is ezt adja.				
+G2044:3	zsoltar_konyvszabaly	Zsolt 77:2	gep	atvaltas	Zsolt 78:2	atvaltas	Zsolt 78:2	biztos	atvaltas	Zsolt 78:2	LXX Zsolt 77:2 φθέγξομαι προβλήματα	„Rejtett dolgokat szólok”: a Mt 13:35 forrása; a szó LXX-ben nem áll, a tartalom egyértelmű.				
+G4679:3	egyeb_valtozatlan	1Kir 4:27	gep	marad	1Kir 4:27	atvaltas	1Kir 4:31	biztos	atvaltas	1Kir 4:31	LXX 1Kir 5:11 (KJV 4:31) ἐσοφίσατο ὑπὲρ πάντας	„Bölcsebb volt minden embereknél”; a Thayer (31) zárójele is ezt adja.	atvaltas	1Kir 4:31	biztos	ἐσοφίσατο ὑπὲρ πάντας τοὺς ἀνθρώπους szó szerint itt áll
+G4679:4	egyeb_ketes	Préd 2:15	gazda	atvaltas	Préd 2:16	atvaltas	Préd 2:16	biztos	atvaltas	Préd 2:16	LXX/MT Préd 2:15 ἐσοφισάμην	„Miért valék tehát én is bölcsebb?”; a mai 2:15 a bölcs szemeiről szól.				
+G2309:190	zsoltar_konyvszabaly	Zsolt 39:9	gep	atvaltas	Zsolt 40:9	atvaltas	Zsolt 40:9	biztos	atvaltas	Zsolt 40:9	LXX Zsolt 39:9 ἐβουλήθην (héber 40:9)	„Hogy teljesítsem a te akaratodat; ezt kedvelem”; a θέλω szó nem, csak a tartalom van ott.				
+G1941:34	zsoltar_konyvszabaly	Zsolt 3:2	gep	marad	Zsolt 3:2	marad	Zsolt 3:2	biztos	marad	Zsolt 3:2	LXX/MT Zsolt 3:2 κύριε	Az imádság az „Uram!” megszólítással kezdődik; ezt példázza a Thayer.				
+G1941:35	zsoltar_konyvszabaly	Zsolt 6:2	gep	marad	Zsolt 6:2	marad	Zsolt 6:2	biztos	marad	Zsolt 6:2	LXX/MT Zsolt 6:2 κύριε	Az imádság az „Uram” megszólítással kezdődik; ezt példázza a Thayer.				
+G1941:36	zsoltar_konyvszabaly	Zsolt 7:2	gep	marad	Zsolt 7:2	marad	Zsolt 7:2	biztos	marad	Zsolt 7:2	LXX/MT Zsolt 7:2 κύριε ὁ θεός μου	„Én Uram Istenem” megszólítással kezdődik az imádság.				
+G0361:3	egyeb_ketes	5Móz 29:2	gazda	nincs_link		nincs_link		valoszinu	nincs_link		LXX 5Móz 29:18 ἀναμάρτητον (Károli 29:19), a 29:2-ben nincs	„29:2 Macc. 8:4”: a 2 a Makkabeusok könyvszáma; a 29:2 nem szól bűntelenről.				
+G4317:8	egyeb_atvaltas	Jer 26:3	gep	atvaltas	Jer 46:3	atvaltas	Jer 46:3	biztos	atvaltas	Jer 46:3	LXX Jer 26:3 προσαγάγετε εἰς πόλεμον	„Induljatok a harczra”: a közeledni, felvonulni jelentés; a mai 26:3 nem illik.				
+G5052:2	zsoltar_konyvszabaly	Zsolt 64:10	gep	atvaltas	Zsolt 65:10	atvaltas	Zsolt 65:10	valoszinu	atvaltas	Zsolt 65:10	LXX Zsolt 64:10 (héber 65:10); Symm. szövege nem ellenőrizhető	A föld megöntözése, gabona adása illik a termésérleléshez; a mai 64:10 nem.				
+G2813:1	egyeb_atvaltas	2Móz 20:14	gep	atvaltas	2Móz 20:15	atvaltas	2Móz 20:15	biztos	atvaltas	2Móz 20:15	LXX 2Móz 20:14 κλέψεις	„Ne lopj.”; a mai 20:14 a paráználkodás tilalma.				
+G2435:5	egyeb_ketes	2Móz 38:7	gazda	atvaltas	2Móz 37:6	atvaltas	2Móz 37:6	valoszinu	atvaltas	2Móz 37:6	LXX 2Móz 38:5 ἱλαστήριον (Rahlfs 38:7 = Károli 37:8)	„Csinála fedelet is tiszta aranyból”; a zárójeles 37:6 dönt, a mai 38:7 az oltár rúdjairól szól.				
+G2435:6	egyeb_ketes	2Móz 37:6	gazda	marad	2Móz 37:6	marad	2Móz 37:6	biztos	marad	2Móz 37:6	MT 2Móz 37:6 kapporet; LXX 38:5 ἱλαστήριον	„Csinála fedelet is tiszta aranyból”; a LXX 37:6 oszlopokról szól.				
+G3502:4	egyeb_atvaltas	Jób 38:41	gep	atvaltas	Jób 39:3	atvaltas	Jób 39:3	biztos	atvaltas	Jób 39:3	LXX/MT Jób 38:41 νεοσσοί	A holló fiai Istenhez kiáltoznak; Károli 38:41 nincs.				
+G2660:2	zsoltar_konyvszabaly	Zsolt 118:16	gep	atvaltas	Zsolt 119:16	atvaltas	Zsolt 109:16	biztos	atvaltas	Zsolt 109:16	LXX Zsolt 108:16 κατανενυγμένον τῇ καρδίᾳ	„A megkeseredett szívűt”; a 118 elírás, sem LXX, sem héber 118:16 nem illik.	atvaltas	Zsolt 109:16	biztos	κατανενυγμένον τῇ καρδίᾳ szó szerint áll: „megkeseredett szívű”
+G5533:3	egyeb_valtozatlan	Péld 29:13	gep	marad	Péld 29:13	marad	Péld 29:13	biztos	marad	Péld 29:13	LXX Péld 29:13 (Rahlfs 36:13) χρεοφειλέτου	„A szegény és az uzsorás ember összetalálkoznak”: hitelező és adós verse.				
+G3651:2	egyeb_ketes	3Móz 6:23	gazda	marad	3Móz 6:23	marad	3Móz 6:23	biztos	marad	3Móz 6:23	MT 3Móz 6:16 (KJV 6:23) kálil; LXX ὁλόκαυτος	„Mindenestől meg kell égettetni”; a héber 6:23 (Károli 6:30) nem hordozza.				
+G3651:3	zsoltar_konyvszabaly	Zsolt 50:21	gep	atvaltas	Zsolt 51:21	atvaltas	Zsolt 51:21	biztos	atvaltas	Zsolt 51:21	LXX/héber Zsolt 50:21 = 51:21, kálil, LXX ὁλοκαυτώματα	„Az égő és egész áldozat”: ugyanaz a héber szó, mint 3Móz 6:23-ban.				
+G4419:5	egyeb_ketes	1Sám 24:5	gazda	marad	1Sám 24:5	marad	1Sám 24:5	biztos	marad	1Sám 24:5	LXX/MT 1Sám 24:5 πτερύγιον	„Elmetszé orozva Saul ruhájának szárnyát”; a 24:6 ugyanezt csak ismétli.				
+G4160:276	egyeb_atvaltas	2Krón 14:3	gep	atvaltas	2Krón 14:4	atvaltas	2Krón 14:4	biztos	atvaltas	2Krón 14:4	LXX/MT 2Krón 14:3 ποιῆσαι τὸν νόμον	„Cselekedjék az Isten törvényét”; a Thayer (4) zárójele is ezt adja.				
+G0969:3	egyeb_ketes	2Móz 36:20	gazda	atvaltas	2Móz 39:13	atvaltas	2Móz 39:13	biztos	atvaltas	2Móz 39:13	LXX 2Móz 36:20 βηρύλλιον	A mellvért negyedik kősora; a mai 36:20 deszkák méretéről szól.				
+G4040:4	egyeb_ketes	Jer 30:5	gazda	atvaltas	Jer 49:5	atvaltas	Jer 49:5	biztos	atvaltas	Jer 49:5	LXX Jer 30:21 περιοίκου (Rahlfs; régi kiadásban 30:5)	„Minden szomszédod felől”: Ammón elleni prófécia; a mai 30:5 nem illik.				
+G1492:145	zsoltar_konyvszabaly	Zsolt 33:13	gep	atvaltas	Zsolt 34:13	atvaltas	Zsolt 34:13	biztos	atvaltas	Zsolt 34:13	LXX Zsolt 33:13 ἡμέρας ἰδεῖν ἀγαθάς	„Szeret napokat, hogy jót láthasson”: az 1Pét 3:10 forrása.				
+G0646:7	egyeb_ketes	Jer 36:29	gazda	atvaltas	Jer 29:32	nincs_link		valoszinu	nyitott		LXX Jer 36:29 = Károli 29:29; ott sincs ἀποστασία vagy szárá	A 29 a 36. (29.) fejezet párhuzamos száma lehet, nem vers; a szándékolt hely Jer 29:32.				
+G0646:8	egyeb_ketes	Jer 36:32	gazda	atvaltas	Jer 29:32	atvaltas	Jer 29:32	biztos	atvaltas	Jer 29:32	LXX Jer 36:32; MT Jer 29:32 szárá	Semája „az Úr ellen való szót szólott”: elpártolás; a mai 36:32 a könyv újraírása.				
+G4098:92	egyeb_atvaltas	Jer 28:8	gep	atvaltas	Jer 51:8	atvaltas	Jer 51:8	biztos	atvaltas	Jer 51:8	LXX Jer 28:8 ἔπεσεν Βαβυλών	„Hamar elesett Babilon”; a mai 28:8 a korábbi prófétákról szól.				
+G2386:4	egyeb_atvaltas	Jer 40:6	gep	atvaltas	Jer 33:6	atvaltas	Jer 33:6	biztos	atvaltas	Jer 33:6	LXX Jer 40:6 ἴαμα	„Hozok néki kötést és orvosságot”; a mai 40:6 Gedáliásról szól.				
+G0020:6	zsoltar_konyvszabaly	Zsolt 23:5	gep	atvaltas	Zsolt 24:5	marad	Zsolt 23:5	biztos	marad	Zsolt 23:5	LXX Zsolt 22:5 ἐλίπανας ἐν ἐλαίῳ	„Elárasztod fejem olajjal”, terített asztal mellett: a lakomai megkenés; a LXX 23:5 nem illik.	marad	Zsolt 23:5	biztos	terített asztal, olajjal megkent fej: lakomai felkenés
+G1327:3	egyeb_ketes	Ez 21:21	gazda	marad	Ez 21:21	marad	Ez 21:21	biztos	marad	Ez 21:21	MT Ez 21:26 (KJV 21:21); LXX ἐπ᾿ ἀρχῆς τῶν δύο ὁδῶν	„Az útak kezdetén, a két út fejénél”: az útelágazás verse.				
+G4083:3	egyeb_atvaltas	1Kir 7:3	gep	atvaltas	1Kir 7:15	atvaltas	1Kir 7:15	biztos	atvaltas	1Kir 7:15	LXX 1Kir 7:3 πήχεις	Oszlopok „tizennyolcz sing” magassága; a Thayer (15) zárójele is ezt adja.				
+G5578:13	egyeb_atvaltas	Jer 33:8	gep	atvaltas	Jer 26:8	atvaltas	Jer 26:8	biztos	atvaltas	Jer 26:8	LXX Jer 33:8 ψευδοπροφῆται	A papok és próféták megragadják Jeremiást; a zárójeles 26:8 is ezt adja.				
+G5578:14	egyeb_atvaltas	Jer 33:11	gep	atvaltas	Jer 26:11	atvaltas	Jer 26:11	biztos	atvaltas	Jer 26:11	LXX Jer 33:11 ψευδοπροφῆται	A papok és próféták halált kérnek; a zárójeles 26:11 is ezt adja.				
+G5578:15	egyeb_atvaltas	Jer 33:16	gep	atvaltas	Jer 26:16	atvaltas	Jer 26:16	biztos	atvaltas	Jer 26:16	LXX Jer 33:16 ψευδοπροφήτας	A fejedelmek a papoknak és prófétáknak felelnek; a zárójeles 26:16 is ezt adja.				
+G5578:19	egyeb_valtozatlan	Jer 34:7	tervezo	atvaltas	Jer 27:9	atvaltas	Jer 27:9	biztos	atvaltas	Jer 27:9	LXX Jer 34:9 ψευδοπροφητῶν (Rahlfs; a 34. fejezet egyetlen helye)	„Ne hallgassatok a ti prófétáitokra”; a mai 34:7 ostromról szól, a versszám kiadásonként eltér.				
+G5578:20	egyeb_atvaltas	Jer 36:1	gep	atvaltas	Jer 29:1	atvaltas	Jer 29:1	biztos	atvaltas	Jer 29:1	LXX Jer 36:1 ψευδοπροφήτας	Jeremiás levele a papoknak és prófétáknak; a zárójeles 29:1 is ezt adja.				
+G5578:21	egyeb_atvaltas	Jer 36:8	gep	atvaltas	Jer 29:8	atvaltas	Jer 29:8	biztos	atvaltas	Jer 29:8	LXX Jer 36:8 ψευδοπροφῆται	„Ne hitessenek el titeket a ti prófétáitok”; a zárójeles 29:8 is ezt adja.				
+G2556:7	egyeb_atvaltas	Péld 12:12	gep	atvaltas	Péld 12:11	atvaltas	Péld 12:11	biztos	atvaltas	Péld 12:11	LXX/MT Péld 12:12 ἐπιθυμίαι … κακαί	„Kivánja az istentelen a gonoszok prédáját”: a gonosz kívánság; a mai 12:12 az ajkak vétke.				
+G2222:34	egyeb_atvaltas	Péld 12:28	gep	atvaltas	Péld 12:27	atvaltas	Péld 12:27	biztos	atvaltas	Péld 12:27	LXX/MT Péld 12:28 ζωή	„Az igazságnak útjában van élet”; Károli 12:28 nincs.				
+G0932:130	zsoltar_ketes	Zsolt 104:11	gazda	atvaltas	Zsolt 145:11	atvaltas	Zsolt 145:11	biztos	atvaltas	Zsolt 145:11	LXX Zsolt 144:11–13 βασιλεία	„Országodnak dicsőségéről szólnak”, folytatása 145:12–13; a 104 elírás, sem ott, sem 105-ben nem illik.				
+G2889:8	egyeb_ketes	Ézs 3:19	gazda	marad	Ézs 3:19	marad	Ézs 3:19	valoszinu	marad	Ézs 3:19	MT Ézs 3:18 tif'eret; LXX 3:18 κόσμους	A Thayer a tif'eret szót nevezi meg: „lábaik zengő ékességét”; a LXX 3:19 κόσμον (Károli 3:20) alatt az nincs.				
+G4286:2	egyeb_ketes	2Móz 39:18	gazda	atvaltas	2Móz 39:36	atvaltas	2Móz 39:36	biztos	atvaltas	2Móz 39:36	LXX 2Móz 39:17 (Rahlfs) τράπεζαν τῆς προθέσεως, ἄρτους	„Az asztalt … és a szent kenyeret”; a mai 39:18 az efód fonatékairól szól.				
+G4286:3	egyeb_ketes	1Kir 7:48	gazda	marad	1Kir 7:48	marad	1Kir 7:48	biztos	marad	1Kir 7:48	MT 1Kir 7:48; LXX 7:34 ἄρτοι τῆς προσφορᾶς	„Arany asztalt, melyen a szent kenyerek állottak”; a LXX 7:48 kövekről szól.				
+G4286:9	egyeb_ketes	Neh 10:33	gazda	marad	Neh 10:33	marad	Neh 10:33	biztos	marad	Neh 10:33	LXX 2Ezsd 20:34 (KJV Neh 10:33) ἄρτους τοῦ προσώπου	„A szent kenyerekre”; a héber 10:33 (Károli 10:32) a siklusadóról szól.				
+G0903:1	egyeb_ketes	5Móz 23:5	gazda	marad	5Móz 23:5	marad	5Móz 23:5	biztos	marad	5Móz 23:5	LXX 5Móz 23:6 (KJV 23:5) Βαλααμ	Isten az átkot áldásra fordította: épp ezt mondja a Thayer; a 23:4 csak a felbérlés.				
+G5587:3	egyeb_atvaltas	Préd 10:11	gep	atvaltas	Préd 10:8	atvaltas	Préd 10:8	biztos	atvaltas	Préd 10:8	LXX/MT Préd 10:11 ψιθυρισμῷ	Kígyó harap, „a míg meg nem varázsoltatott”; a mai 10:11 a bolond beszédéről szól.				
+G2535:1	zsoltar_konyvszabaly	Zsolt 104:24	gep	atvaltas	Zsolt 105:24	marad	Zsolt 104:24	biztos	marad	Zsolt 104:24	MT Zsolt 104:24 qinján; LXX 103:24 κτήσεως	„Betelt a föld a te gazdagságoddal”: a megnevezett héber szó helye.	marad	Zsolt 104:24	biztos	קִנְיָן szó áll benne: „a te gazdagságoddal”
+G2295:3	egyeb_atvaltas	Jób 17:8	gep	atvaltas	Jób 17:7	atvaltas	Jób 17:7	biztos	atvaltas	Jób 17:7	LXX/MT Jób 17:8 θαῦμα	„Elálmélkodnak ezen a becsületesek”; a mai 17:8 az igaz kitartásáról szól.				
+G5286:11	zsoltar_konyvszabaly	Zsolt 109:2	gep	atvaltas	Zsolt 110:2	atvaltas	Zsolt 110:1	biztos	atvaltas	Zsolt 110:1	LXX Zsolt 109:1 ὑποπόδιον	„Ellenségeidet zsámolyul vetem a te lábaid alá”; a LXX 109:2 egy verssel későbbi, téves szám.	atvaltas	Zsolt 110:1	biztos	ellenségeidet zsámolyul vetem lábaid alá: ὑποπόδιον, הֲדֹם
+G3410:1	egyeb_atvaltas	Hós 2:12	gep	atvaltas	Hós 2:11	atvaltas	Hós 2:11	biztos	atvaltas	Hós 2:11	LXX/MT Hós 2:14 (KJV 2:12) μισθώματα	„Ez az én bérem, a mit az én szeretőim adtak”; a mai 2:12 a Baálok napjairól szól.				
+G0008:2	egyeb_ketes	1Sám 21:1	gazda	marad	1Sám 21:1	marad	1Sám 21:1	biztos	marad	1Sám 21:1	MT/LXX 1Sám 21:2 (KJV 21:1) Akhimélek	Dávid Nóbba megy Akhimélek paphoz; a héber 21:1 (Károli 20:43) nem említi őt.				
+G4556:2	egyeb_atvaltas	2Móz 36:17	gep	atvaltas	2Móz 39:10	atvaltas	2Móz 39:10	biztos	atvaltas	2Móz 39:10	LXX 2Móz 36:17 σάρδιον	„Szárdiusz, topáz, smaragd”; a zárójeles 39:10 is ezt adja.				
+G3699:49	egyeb_atvaltas	Préd 9:10	gep	atvaltas	Préd 9:12	atvaltas	Préd 9:12	biztos	atvaltas	Préd 9:12	LXX/MT Préd 9:10 ὅπου σὺ πορεύῃ ἐκεῖ	„Nincs a Seolban, a hová menendő vagy”; a mai 9:10 a fehér ruháról szól.				
+G4750:58	egyeb_atvaltas	Józs 19:48	gep	atvaltas	Józs 19:47	atvaltas	Józs 19:47	biztos	atvaltas	Józs 19:47	LXX (B) Józs 19:48 ἐν στόματι μαχαίρας; MT 19:47	„Veték azt fegyver élére”; a mai 19:48 zárómondatában nincs kard.				
+G5428:1	egyeb_valtozatlan	1Kir 4:25	gep	marad	1Kir 4:25	atvaltas	1Kir 4:29	biztos	atvaltas	1Kir 4:29	LXX 1Kir 5:9 (KJV 4:29) φρόνησιν … καὶ σοφίαν	„Bölcseséget … és igen nagy értelmet”; a Thayer (29) zárójele is ezt adja.	atvaltas	1Kir 4:29	biztos	φρόνησιν és σοφίαν együtt, Salamonnak adva
+G3618:50	egyeb_atvaltas	Jer 40:7	gep	atvaltas	Jer 33:7	atvaltas	Jer 33:7	biztos	atvaltas	Jer 33:7	LXX Jer 40:7 οἰκοδομήσω αὐτούς	„Felépítem őket, mint azelőtt”; a mai 40:7 Gedáliásról szól.				
+G1431:21	zsoltar_konyvszabaly	Zsolt 68:5	gep	atvaltas	Zsolt 69:5	atvaltas	Zsolt 69:5	biztos	atvaltas	Zsolt 69:5	LXX Zsolt 68:5 δωρεάν	„A kik ok nélkül gyűlölnek engem”: a Jn 15:25 forrása.				
+G3749:5	egyeb_atvaltas	Jer 39:14	gep	atvaltas	Jer 32:14	atvaltas	Jer 32:14	biztos	atvaltas	Jer 32:14	LXX Jer 39:14 ὀστράκινον	A vételi levelet „tedd azokat cserépedénybe”; a mai 39:14 nem illik.				
+G4518:3	zsoltar_konyvszabaly	Zsolt 21:2	gep	atvaltas	Zsolt 22:2	atvaltas	Zsolt 22:2	biztos	atvaltas	Zsolt 22:2	LXX/héber Zsolt 21:2 = 22:2 ἐγκατέλιπές με	„Én Istenem, miért hagytál el engemet?”: Jézus kiáltásának forrása.				
+G3376:25	zsoltar_konyvszabaly	Zsolt 80:4	gep	atvaltas	Zsolt 81:4	atvaltas	Zsolt 81:4	biztos	atvaltas	Zsolt 81:4	LXX Zsolt 80:4 ἐν νεομηνίᾳ	„Fújjatok kürtöt új holdra”; összetett szó, de az újholdünnep tartalma egyértelmű.				
+G3942:2	egyeb_valtozatlan	Péld 25:1	gep	marad	Péld 25:1	marad	Péld 25:1	biztos	marad	Péld 25:1	MT Péld 25:1 mislé; LXX 25:1 (Rahlfs 32:1) παιδεῖαι, Alex. eltér	„Még ezek is Salamon példabeszédei”: a megnevezett héber szó helye.				
+G5010:5	zsoltar_konyvszabaly	Zsolt 109:5	gep	atvaltas	Zsolt 110:5	atvaltas	Zsolt 110:4	biztos	atvaltas	Zsolt 110:4	LXX Zsolt 109:4 κατὰ τὴν τάξιν	„Pap vagy te örökké Melkhisedek rendje szerint”; a 109:5 egy verssel későbbi, téves szám.	atvaltas	Zsolt 110:4	biztos	κατὰ τὴν τάξιν Μελχισεδεκ, héberül עַל דִּבְרָתִי
+G0355:5	egyeb_ketes	Jer 27:7	gazda	atvaltas	Jer 50:7	atvaltas	Jer 50:7	biztos	atvaltas	Jer 50:7	LXX Jer 27:7 κατανάλισκον	„A ki csak reájok talált, emésztette őket”; a szó itt összetétel, a tartalom illik.				
+G0896:8	egyeb_atvaltas	Hós 2:8	gep	atvaltas	Hós 2:7	atvaltas	Hós 2:7	biztos	atvaltas	Hós 2:7	LXX/MT Hós 2:10 (KJV 2:8) τῇ Βααλ	„A mit ők a Baálra költöttek”: a nőnemű Baál helye; a mai 2:8 nem említi.				
+G2364:12	egyeb_atvaltas	Jer 26:19	gep	atvaltas	Jer 46:19	atvaltas	Jer 46:19	biztos	atvaltas	Jer 46:19	LXX Jer 26:19 θύγατερ Αἰγύπτου	„Égyiptom leányának lakosa”: a leány mint nép; a mai 26:19 Ezékiásról szól.				
+G0294:4	zsoltar_konyvszabaly	Zsolt 72:6	gep	atvaltas	Zsolt 73:6	atvaltas	Zsolt 73:6	biztos	atvaltas	Zsolt 73:6	LXX Zsolt 72:6 περιεβάλοντο (Symm. más ige)	„Ruha gyanánt erőszak borítja őket”: öltözés; a mai 72:6 esőről szól.				
+G1342:51	egyeb_ketes	Jóel 3:24	gazda	atvaltas	Jóel 3:19	atvaltas	Jóel 3:19	biztos	atvaltas	Jóel 3:19	LXX Jóel 4:19 αἷμα δίκαιον (KJV 3:19)	„Ártatlan vért ontottak”; a mellette álló 3:19-cel azonos, Károli 3:24 nincs.				
+G3608:5	egyeb_atvaltas	Hós 2:5	gep	atvaltas	Hós 2:4	atvaltas	Hós 2:4	biztos	atvaltas	Hós 2:4	LXX/MT Hós 2:7 (KJV 2:5) τὰ ὀθόνιά μου	„Gyapjúmat és lenemet” adják a szeretők; a mai 2:5 a tövises útról szól.				
+G3717:3	egyeb_atvaltas	Péld 12:15	gep	atvaltas	Péld 12:14	atvaltas	Péld 12:14	biztos	atvaltas	Péld 12:14	LXX/MT Péld 12:15 ὀρθαί, héber jásár	„A bolondnak úta helyes az ő szeme előtt”; a mai 12:15 a haragról szól.				
+G3577:2	zsoltar_konyvszabaly	Zsolt 68:24	gep	atvaltas	Zsolt 69:24	atvaltas	Zsolt 69:24	biztos	atvaltas	Zsolt 69:24	LXX Zsolt 68:24 τὸν νῶτον	„Az ő derekukat tedd mindenkorra roskataggá”: a Róm 11:10 forrása.				
+G0018:46	egyeb_ketes	Jer 33:11	gazda	marad	Jer 33:11	marad	Jer 33:11	biztos	marad	Jer 33:11	MT Jer 33:11 tób; LXX 40:11 χρηστὸς κύριος	„Mert jó az Úr”: a jóságos jelentés; a LXX 33:11 (Károli 26:11) nem illik.				
+G0018:47	zsoltar_konyvszabaly	Zsolt 34:9	gep	atvaltas	Zsolt 35:9	marad	Zsolt 34:9	biztos	marad	Zsolt 34:9	MT Zsolt 34:9 tób; LXX 33:9	„Lássátok meg, hogy jó az Úr!”: a jóságos jelentés; a LXX 34:9 nem illik.	marad	Zsolt 34:9	valoszinu	„jó az Úr”, טוֹב: Isten jótékonysága; a görögben viszont χρηστός áll
+G2765:3	egyeb_atvaltas	Jer 42:5	gep	atvaltas	Jer 35:5	atvaltas	Jer 35:5	biztos	atvaltas	Jer 35:5	LXX Jer 42:5 κεράμιον οἴνου	„Borral telt kancsókat” tesz a rékábiták elé; a mai 42:5 eskü.				
+G1769:4	egyeb_ketes	Dán 4:16	gazda	marad	Dán 4:16	marad	Dán 4:16	biztos	marad	Dán 4:16	Theod. Dán 4:19 (arám 4:16) ἀπηνεώθη	„Dániel … közel egy óráig rémüldözék”: a megnémulás verse.				
+G2296:30	egyeb_atvaltas	Ézs 9:14	gep	atvaltas	Ézs 9:15	atvaltas	Ézs 9:15	biztos	atvaltas	Ézs 9:15	LXX/MT Ézs 9:14 τὰ πρόσωπα θαυμάζοντας	„A vén és a főember”: a tekintélyes arc héber kifejezése; a mai 9:14 fő és fark.				
+G0935:33	zsoltar_konyvszabaly	Zsolt 135:3	gep	atvaltas	Zsolt 136:3	atvaltas	Zsolt 136:3	biztos	atvaltas	Zsolt 136:3	LXX Zsolt 135:3 τῷ κυρίῳ τῶν κυρίων	„Magasztaljátok az uraknak Urát”; a mai 135:3-ban ez a cím nincs.				
+G3319:9	egyeb_atvaltas	Jer 44:4	gep	atvaltas	Jer 37:4	atvaltas	Jer 37:4	biztos	atvaltas	Jer 37:4	LXX Jer 44:4 διὰ μέσου τῆς πόλεως	Jeremiás „be- és kimegy vala a nép között”; a mai 44:4 nem illik.				
+G3319:10	zsoltar_ketes	Zsolt 37:4	gazda	atvaltas	Jer 37:4	atvaltas	Jer 37:4	valoszinu	atvaltas	Jer 37:4	LXX Jer 44:4 διὰ μέσου = Jer 37:4; Zsolt 37:4 és 38:4 nem hordozza	A zárójel a Jer 44:4 angol száma, a könyvnév téves; a zsoltárversek nem illenek.				
+G2476:54	egyeb_atvaltas	Jer 39:9	gep	atvaltas	Jer 32:9	atvaltas	Jer 32:9	biztos	atvaltas	Jer 32:9	LXX Jer 39:9 ἔστησα … σίκλους	„Kifizettem néki a pénzt, tizenhét ezüst siklust”: kimérni, fizetni; folytatása 32:10.				
+G3022:11	egyeb_atvaltas	Préd 9:8	gep	atvaltas	Préd 9:10	atvaltas	Préd 9:10	biztos	atvaltas	Préd 9:10	λευκά; LXX/MT Préd 9:8 = Károli 9:10	Fehér ruhák: „A te ruháid mindenkor legyenek fejérek”; a mai 9:8 másról szól.				
+G4680:3	egyeb_atvaltas	Ézs 3:3	gep	atvaltas	Ézs 3:4	atvaltas	Ézs 3:4	biztos	atvaltas	Ézs 3:4	σοφὸν ἀρχιτέκτονα; LXX/MT Ézs 3:3 = Károli 3:4	„az ügyes mestert”: a mesterember itt áll, a mai versben harcos és bíró.				
+G1587:2	zsoltar_konyvszabaly	Zsolt 101:1	gep	atvaltas	Zsolt 102:1	atvaltas	Zsolt 102:28	biztos	atvaltas	Zsolt 102:28	ἐκλείψουσιν / תמם; LXX 101:28 = Károli 102:28	Zsid 1:12 idézete: „a te esztendeid el nem fogynak”; a szám csonka (101[102]:28).	atvaltas	Zsolt 102:28	biztos	τὰ ἔτη σου οὐκ ἐκλείψουσιν, héberül יִתָּמּוּ
+G1587:10	egyeb_atvaltas	Jer 49:17	gep	atvaltas	Jer 42:17	atvaltas	Jer 42:17	biztos	atvaltas	Jer 42:17	ἐκλείψουσιν / מות; LXX Jer 49:17 = Károli 42:17	„meghalnak fegyver, éhség és döghalál miatt”; a mai vers Edom pusztulása.				
+G1587:11	egyeb_atvaltas	Jer 49:22	gep	atvaltas	Jer 42:22	atvaltas	Jer 42:22	biztos	atvaltas	Jer 42:22	ἐκλείψετε / מות; LXX Jer 49:22 = Károli 42:22	„fegyverrel, éhséggel és döghalállal haltok meg”; a mai vers a saskeselyűről szól.				
+G0946:2	egyeb_atvaltas	1Kir 11:6	gep	atvaltas	1Kir 11:5	atvaltas	1Kir 11:5	biztos	atvaltas	1Kir 11:5	βδελύγματι Σιδωνίων; LXX 1Kir 11:6 = Károli 11:5	Bálvány mint utálatosság: „Ammoniták útálatos bálványát”; a mai versben nincs bálvány.				
+G2193:132	zsoltar_konyvszabaly	Zsolt 13:1	gep	atvaltas	Zsolt 14:1	atvaltas	Zsolt 14:1	valoszinu	atvaltas	Zsolt 14:1	οὐκ ἔστιν ἕως ἑνός; LXX Zsolt 13:1 = Károli 14:1	A kifejezés az LXX 13:1-ben is áll; a Károliban a párhuzamos 14:3 mondja: „nincsen csak egy sem”.				
+G3785:4	zsoltar_konyvszabaly	Zsolt 118:5	gep	atvaltas	Zsolt 119:5	atvaltas	Zsolt 119:5	biztos	atvaltas	Zsolt 119:5	ὄφελον; LXX Zsolt 118:5 = Károli 119:5	Óhajtó mondat: „Vajha igazgattatnának az én útaim”.				
+G2097:11	zsoltar_konyvszabaly	Zsolt 95:2	gep	atvaltas	Zsolt 96:2	atvaltas	Zsolt 96:2	biztos	atvaltas	Zsolt 96:2	εὐαγγελίζεσθε τὸ σωτήριον; LXX Zsolt 95:2 = Károli 96:2	„hirdessétek napról-napra az ő szabadítását”.				
+G5547:16	zsoltar_konyvszabaly	Zsolt 18:6	gep	atvaltas	Zsolt 19:6	nincs_link		biztos	nincs_link		χριστοῦ; Salamon zsoltárai 18:5 (LXX_OS)	A Salamon zsoltárai 17:36 folytatása (18:6), nem kanonikus zsoltár; Károli-verse nincs.	egyik_sem		valoszinu	a hivatkozás Salamon zsoltárainak helye; a felkentes versek nem ide tartoznak
+G5547:17	zsoltar_konyvszabaly	Zsolt 18:8	gep	atvaltas	Zsolt 19:8	nincs_link		biztos	nincs_link		χριστοῦ; Salamon zsoltárai 18:7 (LXX_OS)	A Salamon zsoltárai 18:8-ról van szó, nem kanonikus zsoltárról; Károli-verse nincs.	egyik_sem		valoszinu	Salamon zsoltárainak folytatólagos helye; a bibliai versek egyike sem illik
+G2777:1	egyeb_ketes	1Kir 7:9	gazda	nem_eldontheto		atvaltas	1Kir 7:20	valoszinu	nyitott		כתרת, ἐπίθεμα; LXX 1Kir 7:9 = Károli 7:20	Oszlopfő: „Gömbök voltak a két oszlopon”; a κεφαλίς a szövegtanúban nincs, a tartalom dönt.				
+G2777:2	egyeb_ketes	1Kir 7:31	gazda	marad	1Kir 7:31	nem_eldontheto		valoszinu	nyitott		LXX 1Kir 7:31 = Károli 7:45; MT 7:31 כתרת a mosdóállványon	Egyik 7:31 sem oszlopfőről szól; a κεφαλίς a tanúban nincs, több oszlopfő-vers jöhet szóba.				
+G2466:1	egyeb_ketes	Jer 31:16	gazda	marad	Jer 31:16	marad	Jer 31:16	biztos	marad	Jer 31:16	שכר; MT Jer 31:16	A „jutalom” szó a tárgy: „meglesz a te cselekedetednek jutalma”.				
+G2128:8	zsoltar_konyvszabaly	Zsolt 112:2	gep	atvaltas	Zsolt 113:2	atvaltas	Zsolt 113:2	biztos	atvaltas	Zsolt 113:2	εὐλογημένον; LXX Zsolt 112:2 = Károli 113:2	Istenre mondott áldás: „Áldott legyen az Úr neve”.				
+G2324:4	egyeb_valtozatlan	Józs 8:31	gep	marad	Józs 8:31	marad	Józs 8:31	biztos	marad	Józs 8:31	עבד; MT Józs 8:31	„Mózes, az Úrnak szolgája” áll a versben.				
+G2324:5	egyeb_valtozatlan	Józs 8:33	gep	marad	Józs 8:33	marad	Józs 8:33	biztos	marad	Józs 8:33	עבד; MT Józs 8:33	„a mint megparancsolta Mózes az Úr szolgája” áll a versben.				
+G3604:3	egyeb_ketes	1Krón 6:3	gazda	marad	1Krón 6:3	marad	1Krón 6:3	valoszinu	marad	1Krón 6:3	angol 1Krón 6:3 = Károli 6:3	Az Árontól induló főpapi nemzetségsor kezdete, Ezsd 7:1 párhuzama; a héber 6:3 más leszármazás.				
+G0649:24	egyeb_valtozatlan	Jóel 3:18	gep	marad	Jóel 3:18	atvaltas	Jóel 3:13	biztos	atvaltas	Jóel 3:13	שלחו מגל / δρέπανα; MT Jóel 4:13 = Károli 3:13	„Ereszszétek néki a sarlót”; a 3:18 téves szám, a mellette álló 4:13 a jó.	atvaltas	Jóel 3:13	biztos	ἐξαποστείλατε δρέπανα: „Ereszszétek néki a sarlót”, aratás
+G3001:5	egyeb_atvaltas	1Kir 20:2	gep	atvaltas	1Kir 21:2	atvaltas	1Kir 21:2	biztos	atvaltas	1Kir 21:2	κῆπον λαχάνων; LXX 1Kir 20:2 = Károli 21:2	Nábót szőlője „veteményes kertem” legyen; a mai vers Benhadád követeiről szól.				
+G3928:29	egyeb_atvaltas	Jer 41:18	gep	atvaltas	Jer 34:18	atvaltas	Jer 34:18	biztos	atvaltas	Jer 34:18	παρεληλυθότας τὴν διαθήκην; LXX Jer 41:18 = Károli 34:18	„a kik megszegték az én szövetségemet”.				
+G0637:2	egyeb_ketes	2Sám 19:24	gazda	marad	2Sám 19:24	marad	2Sám 19:24	biztos	marad	2Sám 19:24	angol 2Sám 19:24 = Károli 19:24; MT/LXX 19:25	Mosás: Méfibóset „ruháját meg nem mosatta”; a héber 19:24 Sémei esküje.				
+G2846:4	egyeb_ketes	2Móz 8:1	gazda	nincs_link		nincs_link		biztos	nincs_link		κοιτών; 1 Esdr 3:3; a 2Móz 8:3 külön áll előtte	Az „Exo 8:1 Esdr. 3:3” valójában 1 Ezdrás 3:3 (apokrif); a 2Móz 8:1-ben nincs hálószoba.				
+G3886:9	egyeb_atvaltas	Jer 27:15	gep	atvaltas	Jer 50:15	atvaltas	Jer 50:15	biztos	atvaltas	Jer 50:15	παρελύθησαν αἱ χεῖρες; LXX Jer 27:15 = Károli 50:15	Babilon: „kezét adta”; a Thayer zárójele is Jer 50:15-öt ad.				
+G2623:3	egyeb_atvaltas	Jer 39:3	gep	atvaltas	Jer 32:3	atvaltas	Jer 32:3	biztos	atvaltas	Jer 32:3	κατέκλεισεν; LXX Jer 39:3 = Károli 32:3	„Sedékiás, a Júda királya záratta be őt”.				
+G0444:115	egyeb_ketes	Jer 38:7	gazda	marad	Jer 38:7	marad	Jer 38:7	biztos	marad	Jer 38:7	איש סריס; MT Jer 38:7	Ebed-Melek, „a ki udvari szolga vala”; a héber kifejezés itt áll.				
+G1705:4	egyeb_atvaltas	Jer 38:14	gep	atvaltas	Jer 31:14	atvaltas	Jer 31:14	biztos	atvaltas	Jer 31:14	ἐμπλησθήσεται; LXX Jer 38:14 = Károli 31:14	„az én népem eltelik javaimmal”.				
+G4697:12	egyeb_ketes	5Móz 13:8	gazda	marad	5Móz 13:8	marad	5Móz 13:8	biztos	marad	5Móz 13:8	חמל/חוס; MT 13:9 = angol és Károli 13:8	Szánalom: „ne nézz reá szánalommal, ne kíméld”; Symmachos szava, a tartalom dönt.				
+G2936:9	egyeb_atvaltas	Préd 12:1	gep	atvaltas	Préd 12:3	atvaltas	Préd 12:3	biztos	atvaltas	Préd 12:3	τοῦ κτίσαντός σε; LXX/MT Préd 12:1 = Károli 12:3	„emlékezzél meg a te Teremtődről”.				
+G4639:6	egyeb_atvaltas	Ézs 9:1	gep	atvaltas	Ézs 9:2	atvaltas	Ézs 9:2	biztos	atvaltas	Ézs 9:2	σκιᾷ θανάτου / צלמות; MT/LXX Ézs 9:1 = Károli 9:2	„a halál árnyékának földében”; Mt 4:16 idézete.				
+G0343:3	egyeb_valtozatlan	5Móz 22:30	gep	marad	5Móz 22:30	marad	5Móz 22:30	biztos	marad	5Móz 22:30	גלה כנף; MT 23:1 = angol és Károli 22:30	Takaró felfedése: „az ő atyjának takaróját fel ne takarja”.				
+G3802:1	egyeb_atvaltas	Préd 9:12	gep	atvaltas	Préd 9:14	atvaltas	Préd 9:14	biztos	atvaltas	Préd 9:14	παγιδεύονται; LXX/MT Préd 9:12 = Károli 9:14	„mint a madarak, melyek megfogatnak a tőrben”.				
+G0591:26	egyeb_ketes	4Móz 30:3	gazda	atvaltas	4Móz 30:2	atvaltas	4Móz 30:2	biztos	atvaltas	4Móz 30:2	ὀμόσῃ ὅρκον; LXX/MT 4Móz 30:3 = Károli 30:2	Eskü teljesítése: „esküt tesz … a mint az ő szájából kijött, egészen úgy cselekedjék”.				
+G1474:3	egyeb_atvaltas	Ézs 3:26	gep	atvaltas	Ézs 3:27	atvaltas	Ézs 3:27	biztos	atvaltas	Ézs 3:27	εἰς τὴν γῆν ἐδαφισθήσῃ; LXX/MT Ézs 3:26 = Károli 3:27	„elpusztíttatván, a földön ül”; a mai vers a férfiak elestéről szól.				
+G1474:6	egyeb_atvaltas	Hós 13:16	gep	atvaltas	Hós 14:1	atvaltas	Hós 14:1	biztos	atvaltas	Hós 14:1	ἐδαφισθήσονται; angol Hós 13:16 = MT/LXX/Károli 14:1	„csecsemőik földhöz veretnek”; Hós 13:16 a Károliban nincs.				
+G4471:2	egyeb_atvaltas	Jer 38:15	gep	atvaltas	Jer 31:15	atvaltas	Jer 31:15	biztos	atvaltas	Jer 31:15	φωνὴ ἐν Ραμα; LXX Jer 38:15 = Károli 31:15	„Szó hallatszott Rámában”; Mt 2:18 idézete.				
+G3844:1	egyeb_valtozatlan	1Sám 17:30	gep	marad	1Sám 17:30	marad	1Sám 17:30	biztos	marad	1Sám 17:30	מאצל; MT 1Sám 17:30	„elfordula tőle egy másikhoz”: a מֵאֵצֶל itt áll.				
+G3844:79	egyeb_atvaltas	1Kir 20:1	gep	atvaltas	1Kir 21:1	atvaltas	1Kir 21:1	biztos	atvaltas	1Kir 21:1	παρὰ τῷ ἅλῳ / אצל; LXX 1Kir 20:1 = Károli 21:1	Nábót szőlője „Akhábnak … a háza mellett”.				
+G1682:1	zsoltar_konyvszabaly	Zsolt 21:2	gep	atvaltas	Zsolt 22:2	atvaltas	Zsolt 22:2	biztos	atvaltas	Zsolt 22:2	אלי; LXX Zsolt 21:2 = MT/Károli 22:2	„Én Istenem, én Istenem, miért hagytál el engemet?”				
+G4087:5	egyeb_atvaltas	Jer 44:15	gep	atvaltas	Jer 37:15	atvaltas	Jer 37:15	biztos	atvaltas	Jer 37:15	ἐπικράνθησαν ἐπὶ Ιερεμιαν; LXX Jer 44:15 = Károli 37:15	„a fejedelmek megharaguvának Jeremiásra”.				
+G2255:13	egyeb_ketes	2Móz 38:1	gazda	atvaltas	2Móz 37:1	atvaltas	2Móz 37:1	biztos	atvaltas	2Móz 37:1	LXX 2Móz 38:1 (Alex.) = Károli 37:1	Másfél sing a láda mérete; a mai vers oltára öt és három sing.				
+G4618:4	egyeb_atvaltas	Jer 26:21	gep	atvaltas	Jer 46:21	atvaltas	Jer 46:21	biztos	atvaltas	Jer 46:21	μόσχοι σιτευτοί; LXX Jer 26:21 = Károli 46:21	„mint a hízlalt borjúk”.				
+G1942:2	egyeb_ketes	2Móz 36:19	gazda	atvaltas	2Móz 36:18	atvaltas	2Móz 36:18	biztos	atvaltas	2Móz 36:18	מכסה; MT/angol 2Móz 36:19 = Károli 36:18	Sátortakaró: „Csinálának takarót is a sátorra”, 2Móz 26:14 párhuzama; a mai vers a deszkákról szól.				
+G2859:9	egyeb_atvaltas	Jer 39:18	gep	atvaltas	Jer 32:18	atvaltas	Jer 32:18	biztos	atvaltas	Jer 32:18	εἰς κόλπους; LXX Jer 39:18 = Károli 32:18	„az atyák bűnéért az ő fiaik keblében fizetsz meg”.				
+G1141:2	zsoltar_konyvszabaly	Zsolt 90:6	gep	atvaltas	Zsolt 91:6	atvaltas	Zsolt 91:6	biztos	atvaltas	Zsolt 91:6	δαιμονίου μεσημβρινοῦ; LXX Zsolt 90:6 = Károli 91:6	Symmachos szava a déli döghalálról, az LXX-ben δαιμόνιον; a mai vers a fűről szól.				
+G2428:1	egyeb_atvaltas	Jób 40:22	tervezo	atvaltas	Jób 41:3	atvaltas	Jób 41:3	biztos	atvaltas	Jób 41:3	ἱκετηρίᾳ; LXX/MT Jób 40:27 = Károli 41:3	„járul-é elődbe sok könyörgéssel”; Jób 40:22 a Károliban nincs, a szám eltér.				
+G0194:2	egyeb_valtozatlan	Jer 32:1	tervezo	atvaltas	Jer 25:15	atvaltas	Jer 25:15	biztos	atvaltas	Jer 25:15	οἴνου τοῦ ἀκράτου; LXX Jer 32:15 (más kiadásban 32:1) = Károli 25:15	„Vedd el kezemből e harag borának poharát”.				
+G0006:3	zsoltar_konyvszabaly	Zsolt 39:6	gep	atvaltas	Zsolt 40:6	marad	Zsolt 39:6	valoszinu	marad	Zsolt 39:6	הבל; MT Zsolt 39:6 = Károli 39:6	Rövid élet: „tenyérnyivé tetted napjaimat … merő hiábavalóság”; a héber 39:7-ben is áll הבל.	marad	Zsolt 39:6	biztos	rövid élet, tenyérnyi napok, „merő hiábavalóság minden ember”: הֶבֶל
+G2436:2	egyeb_atvaltas	Jer 43:3	gep	atvaltas	Jer 36:3	atvaltas	Jer 36:3	biztos	atvaltas	Jer 36:3	ἵλεως ἔσομαι; LXX Jer 43:3 = Károli 36:3	„megbocsássam az ő bűnöket és vétköket”.				
+G3142:22	egyeb_atvaltas	2Móz 38:26	gep	atvaltas	2Móz 38:8	atvaltas	2Móz 38:8	valoszinu	atvaltas	2Móz 38:8	σκηνῆς τοῦ μαρτυρίου; LXX 2Móz 38:26 = Károli 38:8	„a gyülekezet sátorának nyílása”; a héber itt מועד, nem עדות, de a mai versben sátor sincs.				
+G4735:27	egyeb_atvaltas	Péld 12:4	gep	atvaltas	Péld 12:3	atvaltas	Péld 12:3	biztos	atvaltas	Péld 12:3	στέφανος; MT/LXX Péld 12:4 = Károli 12:3	„A derék asszony koronája az ő férjének”.				
+G2527:2	egyeb_ketes	2Móz 22:11	gazda	marad	2Móz 22:11	marad	2Móz 22:11	biztos	marad	2Móz 22:11	καθ᾿ ὅλης τῆς παρακαταθήκης; LXX/MT 22:10 = angol és Károli 22:11	Eskü a letétről: a καθ᾿ ὅλης itt áll; a következő vers a lopásról szól.				
+G4478:2	egyeb_atvaltas	Jer 38:15	gep	atvaltas	Jer 31:15	atvaltas	Jer 31:15	biztos	atvaltas	Jer 31:15	Ραχηλ; LXX Jer 38:15 = Károli 31:15	„Rákhel siratta az ő fiait”; Mt 2:18 idézete.				
+G3831:3	egyeb_atvaltas	Hós 2:11	gep	atvaltas	Hós 2:10	atvaltas	Hós 2:10	biztos	atvaltas	Hós 2:10	πανηγύρεις / מועד; MT/LXX Hós 2:13 = angol 2:11 = Károli 2:10	„megszüntetem minden örömét, ünnepét … minden ünnepe napját”.				
+G3338:7	zsoltar_konyvszabaly	Zsolt 109:4	gep	atvaltas	Zsolt 110:4	atvaltas	Zsolt 110:4	biztos	atvaltas	Zsolt 110:4	οὐ μεταμεληθήσεται; LXX Zsolt 109:4 = Károli 110:4	„Megesküdt az Úr és meg nem másítja”; Zsid 7:21 idézete.				
+G0496:3	egyeb_ketes	2Móz 36:12	gazda	atvaltas	2Móz 36:11	atvaltas	2Móz 36:11	biztos	atvaltas	2Móz 36:11	מקבילת; MT/angol 2Móz 36:12 = Károli 36:11	„a hurkokat egymás ellenébe”, 2Móz 26:5 párhuzama; a mai vers a horgocskákról szól.				
+G0093:27	egyeb_ketes	Dán 4:20	gazda	atvaltas	Dán 4:24	atvaltas	Dán 4:24	biztos	atvaltas	Dán 4:24	ἀδικίας; LXX/MT Dán 4:24 = Károli 4:24	„a te hamisságaidtól” szabadulj; a Thayer zárójeles 24-es száma ezt adja.				
+G5106:2	egyeb_atvaltas	Ézs 3:10	gep	atvaltas	Ézs 3:11	atvaltas	Ézs 3:11	biztos	atvaltas	Ézs 3:11	τοίνυν; LXX/MT Ézs 3:10 = Károli 3:11	„cselekedeteik gyümölcsével élnek”: a τοίνυν mondata.				
+G1743:8	zsoltar_konyvszabaly	Zsolt 51:9	gep	atvaltas	Zsolt 52:9	atvaltas	Zsolt 52:9	biztos	atvaltas	Zsolt 52:9	ἐδυναμώθη; LXX Zsolt 51:9 = Károli 52:9	Rossz értelmű erő: „ereje az ő gonoszságában volt”.				
+G1743:10	egyeb_ketes	1Krón 12:18	gazda	marad	1Krón 12:18	marad	1Krón 12:18	biztos	marad	1Krón 12:18	רוח לבשה; MT 12:19 = angol és Károli 12:18	„A lélek pedig felindítá Amásait”, Bír 6:34 párhuzama; az Alex. szava, a tartalom dönt.				
+G2288:67	egyeb_ketes	2Móz 21:17	gazda	marad	2Móz 21:17	marad	2Móz 21:17	biztos	marad	2Móz 21:17	מות יומת; MT/angol 2Móz 21:17 = LXX 21:16	„A ki szidalmazza az ő atyját vagy anyját, halállal lakoljon”; Mt 15:4 idézete.				
+G2288:104	zsoltar_konyvszabaly	Zsolt 48:11	gep	atvaltas	Zsolt 49:11	atvaltas	Zsolt 49:11	valoszinu	atvaltas	Zsolt 49:11	מות; LXX Zsolt 48:11 = Károli 49:11	A bölcsek is „meghalnak”: halálról szól, a mai vers Isten dicséretéről; a Targum itt nem ellenőrizhető.				
+G5487:3	zsoltar_ketes	Zsolt 18:26	gazda	marad	Zsolt 18:26	marad	Zsolt 18:26	valoszinu	marad	Zsolt 18:26	חסד; MT Zsolt 18:26 = Károli 18:26	Symmachos szava: „Az irgalmashoz irgalmas vagy”; a tartalom dönt.				
+G1437:62	zsoltar_konyvszabaly	Zsolt 94:8	gep	atvaltas	Zsolt 95:8	atvaltas	Zsolt 95:7	biztos	atvaltas	Zsolt 95:7	σήμερον ἐὰν ἀκούσητε; LXX Zsolt 94:7 = Károli 95:7	„vajha ma hallanátok az ő szavát”; az idézett ἐάν-mondat itt áll, nem a 95:8-ban.	atvaltas	Zsolt 95:7	biztos	σήμερον ἐὰν τῆς φωνῆς αὐτοῦ ἀκούσητε: a Zsid 3:7 idézete
+G0985:2	egyeb_ketes	Préd 2:6	gazda	atvaltas	Préd 2:7	atvaltas	Préd 2:7	biztos	atvaltas	Préd 2:7	βλαστῶντα; LXX/MT Préd 2:6 = Károli 2:7	„a fáknak sarjadó erdejét”.				
+G3788:25	egyeb_valtozatlan	Péld 28:22	gep	marad	Péld 28:22	marad	Péld 28:22	biztos	marad	Péld 28:22	רע עין; MT Péld 28:22	„a gonosz szemű ember” áll a versben.				
+G3722:4	egyeb_atvaltas	Jer 33:5	gep	atvaltas	Jer 26:5	atvaltas	Jer 26:5	biztos	atvaltas	Jer 26:5	ὄρθρου; LXX Jer 33:5 = Károli 26:5	„jó reggel küldém” a prófétákat.				
+G5420:3	egyeb_atvaltas	Hós 2:6	gep	atvaltas	Hós 2:5	atvaltas	Hós 2:5	biztos	atvaltas	Hós 2:5	φράσσω τὴν ὁδὸν ἐν σκόλοψιν; LXX/MT 2:8 = angol 2:6 = Károli 2:5	„tövissel rekesztem el útadat”.				
+G3855:11	zsoltar_ketes	Zsolt 143:5	gazda	atvaltas	Zsolt 144:4	atvaltas	Zsolt 144:4	biztos	atvaltas	Zsolt 144:4	παράγουσιν; LXX Zsolt 143:4 = Károli 144:4	Elmúlás: „napjai, mint az átfutó árnyék”; a 143:5 száma eggyel eltér.				
+G1851:1	egyeb_atvaltas	Jób 39:28	gep	atvaltas	Jób 39:31	atvaltas	Jób 39:31	biztos	atvaltas	Jób 39:31	ἐπ᾿ ἐξοχῇ πέτρας; LXX/MT Jób 39:28 = Károli 39:31	„a sziklák párkányain és bércztetőkön”.				
+G1632:32	egyeb_atvaltas	Jóel 3:1	gep	atvaltas	Jóel 2:28	atvaltas	Jóel 2:28	biztos	atvaltas	Jóel 2:28	ἐκχεῶ; MT/LXX Jóel 3:1 = Károli 2:28	„kiöntöm lelkemet minden testre”; a Thayer is Joe 2:28-cal azonosítja.				
+G1632:33	egyeb_atvaltas	Jóel 3:2	gep	atvaltas	Jóel 2:29	atvaltas	Jóel 2:29	biztos	atvaltas	Jóel 2:29	ἐκχεῶ; MT/LXX Jóel 3:2 = Károli 2:29	„kiöntöm azokban a napokban az én lelkemet”; a Thayer is Joe 2:29-cel azonosítja.				
+G3175:4	egyeb_atvaltas	Náh 2:6	gep	atvaltas	Náh 2:5	atvaltas	Náh 2:5	biztos	atvaltas	Náh 2:5	μεγιστᾶνες / אדיריו; MT/LXX Náh 2:6 = Károli 2:5	„Emlegeti vitézlő hőseit”; a mai vers a folyóvizek kapuiról szól.				
+G0214:2	zsoltar_konyvszabaly	Zsolt 65:2	gep	atvaltas	Zsolt 66:2	atvaltas	Zsolt 66:1	biztos	nyitott		ἀλαλάξατε; LXX Zsolt 65:1 = Károli 66:1	„Örvendezz Istennek, oh te egész föld”; a szám egy verssel eltér.	nem_eldontheto		nem_eldontheto	B, H, I, J egyaránt örömkiáltás Istennek ἀλαλάζω igével; a mondat nem különböztet
+G0214:5	egyeb_ketes	Jer 32:20	gazda	atvaltas	Jer 25:34	atvaltas	Jer 25:34	biztos	atvaltas	Jer 25:34	ἀλαλάξατε / הילילו; LXX Jer 32:34 (más kiadásban 32:20) = Károli 25:34	„Jajgassatok pásztorok”; a mai vers az égyiptomi jelekről szól.				
+G2655:1	egyeb_ketes	1Móz 32:25	gazda	marad	1Móz 32:25	marad	1Móz 32:25	biztos	marad	1Móz 32:25	ותקע; MT/LXX 32:26 = angol és Károli 32:25	„megilleté csípőjének forgócsontját”; a héber 32:25 még csak a tusakodás.				
+G2655:2	egyeb_ketes	1Móz 32:32	gazda	marad	1Móz 32:32	marad	1Móz 32:32	biztos	marad	1Móz 32:32	נגע; MT/LXX 32:33 = angol és Károli 32:32	„illetve vala Jákób csípője forgócsontjának inahúsa”; a héber 32:32 a napfelkelte.				
+G2590:62	egyeb_atvaltas	Hós 14:2	gep	atvaltas	Hós 14:3	atvaltas	Hós 14:3	biztos	atvaltas	Hós 14:3	שפתינו / καρπὸν χειλέων; MT/LXX 14:3 = angol 14:2 = Károli 14:3	Ajkak áldozata: „ajkaink tulkaival áldozunk néked”.				
+G2590:63	egyeb_atvaltas	Péld 12:14	gep	atvaltas	Péld 12:13	atvaltas	Péld 12:13	biztos	atvaltas	Péld 12:13	καρπῶν στόματος; MT/LXX Péld 12:14 = Károli 12:13	„Az ő szájának gyümölcséből elégedik meg a férfi”.				
+G4464:16	zsoltar_konyvszabaly	Zsolt 45:8	gep	atvaltas	Zsolt 46:8	atvaltas	Zsolt 45:7	biztos	atvaltas	Zsolt 45:7	ῥάβδος / שבט; LXX 44:7 = MT/Károli 45:7	Királyi pálca: „igazságnak pálczája”; a 45:8-ban nincs pálca.	atvaltas	Zsolt 45:7	biztos	שֵׁבֶט királyi jogar: ῥάβδος τῆς βασιλείας σου; a Zsid 1:8 ezt idézi
+G4464:20	zsoltar_ketes	Zsolt 45:8	gazda	atvaltas	Zsolt 45:7	atvaltas	Zsolt 45:7	biztos	atvaltas	Zsolt 45:7	ῥάβδος; LXX 44:7 = MT/Károli 45:7	Zsid 1:8 idézete: „Trónod oh Isten örökkévaló; igazságnak pálczája”; a 45:8 a Zsid 1:9-é.				
+G2608:2	egyeb_atvaltas	Jer 31:25	gep	atvaltas	Jer 48:25	atvaltas	Jer 48:25	biztos	atvaltas	Jer 48:25	κατεάχθη; LXX Jer 31:25 = Károli 48:25	„Letöretett a Moáb szarva”.				
+G4698:13	zsoltar_konyvszabaly	Zsolt 24:6	gep	atvaltas	Zsolt 25:6	atvaltas	Zsolt 25:6	biztos	atvaltas	Zsolt 25:6	οἰκτιρμῶν / רחמיך; LXX Zsolt 24:6 = Károli 25:6	„Emlékezzél meg, Uram, irgalmasságodról”.				
+G4698:14	zsoltar_konyvszabaly	Zsolt 39:12	gep	atvaltas	Zsolt 40:12	atvaltas	Zsolt 40:12	biztos	atvaltas	Zsolt 40:12	οἰκτιρμούς / רחמיך; LXX Zsolt 39:12 = Károli 40:12	„ne tartsd vissza tőlem irgalmadat”.				
+G4698:16	egyeb_atvaltas	Péld 12:10	gep	atvaltas	Péld 12:9	atvaltas	Péld 12:9	biztos	atvaltas	Péld 12:9	σπλάγχνα / רחמי; MT/LXX Péld 12:10 = Károli 12:9	„az istentelenek szíve pedig kegyetlen”.				
+G4931:11	egyeb_atvaltas	Jer 41:8	gep	atvaltas	Jer 34:8	atvaltas	Jer 34:8	biztos	atvaltas	Jer 34:8	συντελέσαι διαθήκην; LXX Jer 41:8 = Károli 34:8	„Sedékiás király szövetséget köte”; a Thayer zárójele is Jer 34:8-at ad.				
+G4931:12	egyeb_atvaltas	Jer 41:15	gep	atvaltas	Jer 34:15	atvaltas	Jer 34:15	biztos	atvaltas	Jer 34:15	συνετέλεσαν διαθήκην; LXX Jer 41:15 = Károli 34:15	„szövetséget kötöttetek”; a Thayer zárójele is 34:15-öt ad.				
+G2523:49	egyeb_ketes	Jer 30:11	gazda	atvaltas	Jer 49:18	atvaltas	Jer 49:33	valoszinu	nyitott		οὐ μὴ καθίσῃ ἐκεῖ; LXX Jer 30:28 (más kiadásban 30:11) = Károli 49:33	„senki nem lakik ott”; ugyanez a fordulat a 49:18-ban (LXX 30:12) is áll.				
+G4320:2	egyeb_valtozatlan	Péld 25:7	gep	marad	Péld 25:7	marad	Péld 25:7	biztos	marad	Péld 25:7	עלה הנה; MT Péld 25:7	„jer ide fel”: Lk 14:10 párhuzama.				
+G0392:2	egyeb_ketes	Préd 2:20	gazda	atvaltas	Préd 2:21	atvaltas	Préd 2:21	biztos	atvaltas	Préd 2:21	ἀποτάξασθαι; LXX/MT Préd 2:20 = Károli 2:21	Az Aldina változata az ἀποτάξασθαι helyén: „elfordulék én, megfogván reménységtől az én szívemet”.				
+G0250:3	zsoltar_konyvszabaly	Zsolt 45:9	gep	atvaltas	Zsolt 46:9	marad	Zsolt 45:9	biztos	marad	Zsolt 45:9	אהלות; MT Zsolt 45:9 = Károli 45:9	„Mirrha, áloe, kácziaillatú minden öltözeted”.	marad	Zsolt 45:9	biztos	אֲהָלוֹת, áloe az öltözet illatszerei között
+G2588:3	zsoltar_konyvszabaly	Zsolt 101:5	gep	atvaltas	Zsolt 102:5	atvaltas	Zsolt 102:5	biztos	atvaltas	Zsolt 102:5	ἐξηράνθη ἡ καρδία μου; LXX Zsolt 101:5 = Károli 102:5	Testi életerő: „megszáradt, mint a fű az én szívem”, kenyérevésről szólva.				
+G2588:67	zsoltar_konyvszabaly	Zsolt 7:10	gep	marad	Zsolt 7:10	marad	Zsolt 7:10	biztos	marad	Zsolt 7:10	ἐτάζων καρδίας; LXX/MT/Károli 7:10	„az igaz Isten vizsgálja meg a szíveket és veséket”.				
+G2588:96	egyeb_atvaltas	Jób 17:4	gep	atvaltas	Jób 17:3	atvaltas	Jób 17:3	biztos	atvaltas	Jób 17:3	καρδίαν / לב; LXX/MT Jób 17:4 = Károli 17:3	„az ő szívöket elzártad az értelem elől”.				
+G2982:3	zsoltar_ketes	Zsolt 21:1	gazda	atvaltas	Zsolt 22:2	atvaltas	Zsolt 22:2	biztos	atvaltas	Zsolt 22:2	למה; MT/Károli Zsolt 22:2 = LXX 21:2, angol 22:1	„miért hagytál el engemet?”; a 22:1 a Károliban csak felirat.				
+G0487:2	zsoltar_konyvszabaly	Zsolt 48:9	gep	atvaltas	Zsolt 49:9	atvaltas	Zsolt 49:9	biztos	atvaltas	Zsolt 49:9	τιμὴν τῆς λυτρώσεως; LXX Zsolt 48:9 = Károli 49:9	„lelköknek váltsága drága”; ismeretlen fordító szava, a tartalom dönt.				
+G3602:2	egyeb_atvaltas	Jer 38:15	gep	atvaltas	Jer 31:15	atvaltas	Jer 31:15	biztos	atvaltas	Jer 31:15	ὀδυρμοῦ / תמרורים; LXX Jer 38:15 = Károli 31:15	„sírás és keserves jajgatás”; Mt 2:18 idézete.				
+G0296:4	egyeb_ketes	Jer 30:16	gazda	atvaltas	Jer 49:27	atvaltas	Jer 49:27	biztos	atvaltas	Jer 49:27	ἄμφοδα; LXX Jer 30:33 (más kiadásban 30:16) = Károli 49:27	Damaskus: „megemészti a Ben-Hadád palotáit”; a mai vers másról szól.				
+G2744:28	egyeb_ketes	Jer 9:23	gazda	nem_eldontheto		marad	Jer 9:23	valoszinu	nyitott		καυχάσθω ἐν; LXX/MT 9:22 = angol és Károli 9:23	„Ne dicsekedjék a bölcs az ő bölcseségével”; a héber 9:23 (Károli 9:24) is lehetséges.				
+G1829:2	egyeb_valtozatlan	Péld 26:11	gep	marad	Péld 26:11	marad	Péld 26:11	biztos	marad	Péld 26:11	קא; MT Péld 26:11	„Mint az eb megtér a maga okádására”; 2Pt 2:22 párhuzama.				
+G1343:37	egyeb_ketes	Dán 4:24	gazda	marad	Dán 4:24	marad	Dán 4:24	biztos	marad	Dán 4:24	צדקה; MT Dán 4:24 = Károli 4:24	„vétkeidtől igazság által szabadulj”: jótékonyság értelemben.				
+G1096:142	egyeb_atvaltas	1Kir 20:3	gep	atvaltas	1Kir 21:3	atvaltas	1Kir 21:3	biztos	atvaltas	1Kir 21:3	μή μοι γένοιτο; LXX 1Kir 20:3 = Károli 21:3	Nábót: „Isten őrizzen, hogy néked adjam” örökségemet.				
+G1113:1	egyeb_valtozatlan	Péld 26:21	gep	marad	Péld 26:21	marad	Péld 26:21	valoszinu	marad	Péld 26:21	איש מדינים; MT Péld 26:21	„háborúságszerző ember”; Theodotion és Symmachos szava nem ellenőrizhető, számozási eltérés nincs.				
+G1113:2	egyeb_valtozatlan	Péld 26:20	gep	marad	Péld 26:20	marad	Péld 26:20	biztos	marad	Péld 26:20	נרגן; MT Péld 26:20	„ha nincs súsárló, megszűnik a háborgás”.				
+G1113:3	egyeb_valtozatlan	Péld 26:22	gep	marad	Péld 26:22	marad	Péld 26:22	biztos	marad	Péld 26:22	נרגן; MT Péld 26:22	„A fondorlónak beszédei hízelkedők”.				
+G0753:2	egyeb_atvaltas	Ézs 3:3	gep	atvaltas	Ézs 3:4	atvaltas	Ézs 3:4	biztos	atvaltas	Ézs 3:4	ἀρχιτέκτονα; LXX/MT Ézs 3:3 = Károli 3:4	„az ügyes mestert”.				
+G5537:2	egyeb_ketes	Jer 32:16	gazda	atvaltas	Jer 25:30	atvaltas	Jer 25:30	biztos	atvaltas	Jer 25:30	χρηματιεῖ; LXX Jer 32:30 (más kiadásban 32:16) = Károli 25:30	„Az Úr a magasságból harsog”: a jövő idejű alak itt áll.				
+G5537:3	egyeb_atvaltas	Jer 33:2	gep	atvaltas	Jer 26:2	atvaltas	Jer 26:2	biztos	atvaltas	Jer 26:2	χρηματιεῖς; LXX Jer 33:2 = Károli 26:2	„mondd el … mindazokat az igéket”: a jövő idejű alak itt áll.				
+G5537:4	egyeb_ketes	Jer 32:16	gazda	atvaltas	Jer 25:30	atvaltas	Jer 25:30	biztos	atvaltas	Jer 25:30	χρηματιεῖ; LXX Jer 32:30 (más kiadásban 32:16) = Károli 25:30	Isten szól az égből: „az ő szent lakhelyéből dörög”.				
+G5537:7	egyeb_atvaltas	Jer 37:2	gep	atvaltas	Jer 30:2	atvaltas	Jer 30:2	biztos	atvaltas	Jer 30:2	λόγους οὓς ἐχρημάτισα πρὸς σέ; LXX Jer 37:2 = Károli 30:2	„Mindama szókat, a melyeket mondottam néked”.				
+G5537:13	egyeb_atvaltas	Jer 33:2	gep	atvaltas	Jer 26:2	atvaltas	Jer 26:2	biztos	atvaltas	Jer 26:2	χρηματιεῖς / χρηματίσαι; LXX Jer 33:2 = Károli 26:2	A próféta Isten szavait hirdeti: „mondd el nékik”.				
+G5537:14	egyeb_atvaltas	Jer 36:23	gep	atvaltas	Jer 29:23	atvaltas	Jer 29:23	biztos	atvaltas	Jer 29:23	λόγον ἐχρημάτισαν; LXX Jer 36:23 = Károli 29:23	„az én nevemben hazugságot szóltak”.				
+G1314:2	zsoltar_szoegyezes	Zsolt 90:11	gep	atvaltas	Zsolt 91:11	atvaltas	Zsolt 91:11	biztos	atvaltas	Zsolt 91:11		angyaloknak parancsol, τοῦ διαφυλάξαι σε; Luk 4:10 ezt idézi				
+G1314:5	zsoltar_szoegyezes	Zsolt 40:3	gep	atvaltas	Zsolt 41:3	atvaltas	Zsolt 41:3	biztos	atvaltas	Zsolt 41:3		κύριος διαφυλάξαι αὐτόν, Isten gondviselő őrzése				
+G1578:5	zsoltar_szoegyezes	Zsolt 13:3	gep	atvaltas	Zsolt 14:3	atvaltas	Zsolt 14:3	biztos	atvaltas	Zsolt 14:3		πάντες ἐξέκλιναν, Róm 3:12 forrása				
+G1578:7	zsoltar_szoegyezes	Zsolt 33:15	gep	atvaltas	Zsolt 34:15	atvaltas	Zsolt 34:15	biztos	atvaltas	Zsolt 34:15		ἔκκλινον ἀπὸ κακοῦ, 1Pét 3:11 forrása				
+G3962:35	zsoltar_szoegyezes	Zsolt 21:5	gep	atvaltas	Zsolt 22:5	atvaltas	Zsolt 22:5	biztos	atvaltas	Zsolt 22:5		οἱ πατέρες ἡμῶν, héberül אבתינו: atyáink bíztak				
+G2816:7	zsoltar_szoegyezes	Zsolt 36:9	gep	atvaltas	Zsolt 37:9	atvaltas	Zsolt 37:9	biztos	atvaltas	Zsolt 37:9		κληρονομήσουσιν γῆν: az Urat várók öröklik a földet				
+G2816:8	zsoltar_szoegyezes	Zsolt 36:11	gep	atvaltas	Zsolt 37:11	atvaltas	Zsolt 37:11	biztos	atvaltas	Zsolt 37:11		οἱ πραεῖς κληρονομήσουσιν γῆν, a szelídek öröklik a földet				
+G2816:17	zsoltar_szoegyezes	Zsolt 36:11	gep	atvaltas	Zsolt 37:11	atvaltas	Zsolt 37:11	biztos	atvaltas	Zsolt 37:11		a szelídek öröklik a földet, Mt 5:5 forrása				
+G4012:62	zsoltar_szoegyezes	Zsolt 39:7	gep	atvaltas	Zsolt 40:7	atvaltas	Zsolt 40:7	biztos	atvaltas	Zsolt 40:7		ὁλοκαύτωμα καὶ περὶ ἁμαρτίας, Zsid 10:6 idézi				
+G4638:2	zsoltar_szoegyezes	Zsolt 14:1	gep	atvaltas	Zsolt 15:1	atvaltas	Zsolt 15:1	biztos	atvaltas	Zsolt 15:1		τίς παροικήσει ἐν τῷ σκηνώματί σου, Isten sátra				
+G4638:3	zsoltar_szoegyezes	Zsolt 25:8	gep	atvaltas	Zsolt 26:8	atvaltas	Zsolt 26:8	biztos	atvaltas	Zsolt 26:8		τόπον σκηνώματος δόξης σου, Isten háza és hajléka				
+G4638:4	zsoltar_szoegyezes	Zsolt 42:3	gep	atvaltas	Zsolt 43:3	atvaltas	Zsolt 43:3	biztos	atvaltas	Zsolt 43:3		εἰς τὰ σκηνώματά σου, Isten szent hegye és hajlékai				
+G4638:5	zsoltar_szoegyezes	Zsolt 45:5	gep	atvaltas	Zsolt 46:5	atvaltas	Zsolt 46:5	biztos	atvaltas	Zsolt 46:5		ἡγίασεν τὸ σκήνωμα αὐτοῦ ὁ ὕψιστος				
+G5526:15	zsoltar_szoegyezes	Zsolt 103:13	gep	atvaltas	Zsolt 104:13	atvaltas	Zsolt 104:13	biztos	atvaltas	Zsolt 104:13		ἀπὸ καρποῦ χορτασθήσεται ἡ γῆ: szenvedő, ἀπό birtokos esettel				
+G5526:19	zsoltar_szoegyezes	Zsolt 106:9	gep	atvaltas	Zsolt 107:9	atvaltas	Zsolt 107:9	biztos	atvaltas	Zsolt 107:9		ἐχόρτασεν ψυχὴν κενήν: a vágyakozó lélek kielégítése				
+G1401:55	zsoltar_szoegyezes	Zsolt 88:4	gep	atvaltas	Zsolt 89:4	atvaltas	Zsolt 89:4	biztos	atvaltas	Zsolt 89:4		Δαυιδ τῷ δούλῳ μου, Isten szolgája				
+G2572:8	zsoltar_szoegyezes	Zsolt 84:3	gep	atvaltas	Zsolt 85:3	atvaltas	Zsolt 85:3	biztos	atvaltas	Zsolt 85:3		ἐκάλυψας πάσας τὰς ἁμαρτίας: a bűnök elfedezése				
+G4645:5	zsoltar_szoegyezes	Zsolt 94:8	gep	atvaltas	Zsolt 95:8	atvaltas	Zsolt 95:8	biztos	atvaltas	Zsolt 95:8		μὴ σκληρύνητε τὰς καρδίας ὑμῶν, Zsid 3:8 idézi				
+G1914:6	zsoltar_szoegyezes	Zsolt 68:17	gep	atvaltas	Zsolt 69:17	atvaltas	Zsolt 69:17	biztos	atvaltas	Zsolt 69:17		ἐπίβλεψον ἐπ᾿ ἐμέ, irgalmas rátekintés				
+G4750:40	zsoltar_szoegyezes	Zsolt 32:6	gep	atvaltas	Zsolt 33:6	atvaltas	Zsolt 33:6	biztos	atvaltas	Zsolt 33:6		τῷ πνεύματι τοῦ στόματος αὐτοῦ, szájának lehelete				
+G4750:53	zsoltar_szoegyezes	Zsolt 106:42	gep	atvaltas	Zsolt 107:42	atvaltas	Zsolt 107:42	biztos	atvaltas	Zsolt 107:42		πᾶσα ἀνομία ἐμφράξει τὸ στόμα, Róm 3:19 párhuzama				
+G4433:3	zsoltar_szoegyezes	Zsolt 78:8	gep	atvaltas	Zsolt 79:8	atvaltas	Zsolt 79:8	biztos	atvaltas	Zsolt 79:8		ἐπτωχεύσαμεν σφόδρα, héberül דלונו				
+G4433:5	zsoltar_szoegyezes	Zsolt 33:11	gep	atvaltas	Zsolt 34:11	atvaltas	Zsolt 34:11	biztos	atvaltas	Zsolt 34:11		πλούσιοι ἐπτώχευσαν, héberül רשו				
+G0330:1	zsoltar_szoegyezes	Zsolt 27:7	gep	atvaltas	Zsolt 28:7	atvaltas	Zsolt 28:7	biztos	atvaltas	Zsolt 28:7		ἀνέθαλεν ἡ σάρξ μου, a keresett aorisztosz				
+G3618:48	zsoltar_szoegyezes	Zsolt 27:5	gep	atvaltas	Zsolt 28:5	atvaltas	Zsolt 28:5	biztos	atvaltas	Zsolt 28:5		יהרסם ולא יבנם, οὐ μὴ οἰκοδομήσεις αὐτούς: személy tárgyesettel				
+G1651:16	zsoltar_szoegyezes	Zsolt 37:2	gep	atvaltas	Zsolt 38:2	atvaltas	Zsolt 38:2	biztos	atvaltas	Zsolt 38:2		ἐλέγξῃς με, héberül תוכיחני: haragban fenyíteni				
+G0165:9	zsoltar_szoegyezes	Zsolt 44:7	gep	atvaltas	Zsolt 45:7	atvaltas	Zsolt 45:7	biztos	atvaltas	Zsolt 45:7		ὁ θρόνος σου εἰς τὸν αἰῶνα τοῦ αἰῶνος, Zsid 1:8				
+G0165:57	zsoltar_szoegyezes	Zsolt 144:13	gep	atvaltas	Zsolt 145:13	atvaltas	Zsolt 145:13	biztos	atvaltas	Zsolt 145:13		βασιλεία πάντων τῶν αἰώνων, többes szám				
+G5158:9	zsoltar_szoegyezes	Zsolt 41:2	gep	atvaltas	Zsolt 42:2	atvaltas	Zsolt 42:2	biztos	atvaltas	Zsolt 42:2		ὃν τρόπον ἐπιποθεῖ ἡ ἔλαφος, „mint a szarvas”				
+G1096:260	zsoltar_szoegyezes	Zsolt 68:23	gep	atvaltas	Zsolt 69:23	atvaltas	Zsolt 69:23	biztos	atvaltas	Zsolt 69:23		γενηθήτω ἡ τράπεζα εἰς παγίδα, Róm 11:9				
+G1096:261	zsoltar_szoegyezes	Zsolt 68:23	gep	atvaltas	Zsolt 69:23	atvaltas	Zsolt 69:23	biztos	atvaltas	Zsolt 69:23		γενηθήτω ἡ τράπεζα εἰς παγίδα, Róm 11:9				
+G3172:4	zsoltar_szoegyezes	Zsolt 144:3	gep	atvaltas	Zsolt 145:3	atvaltas	Zsolt 145:3	biztos	atvaltas	Zsolt 145:3		τῆς μεγαλωσύνης αὐτοῦ οὐκ ἔστιν πέρας, héberül גדלתו				
+G3172:5	zsoltar_szoegyezes	Zsolt 144:6	gep	atvaltas	Zsolt 145:6	atvaltas	Zsolt 145:6	biztos	atvaltas	Zsolt 145:6		τὴν μεγαλωσύνην σου διηγήσονται, héberül גדולתך				
+G2298:3	zsoltar_szoegyezes	Zsolt 92:4	gep	atvaltas	Zsolt 93:4	atvaltas	Zsolt 93:4	biztos	atvaltas	Zsolt 93:4		θαυμαστὸς ὁ κύριος, héberül אדיר				
+G0042:1	zsoltar_szoegyezes	Zsolt 95:6	gep	atvaltas	Zsolt 96:6	atvaltas	Zsolt 96:6	biztos	atvaltas	Zsolt 96:6		ἁγιωσύνη καὶ μεγαλοπρέπεια egymás mellett				
+G0042:2	zsoltar_szoegyezes	Zsolt 144:5	gep	atvaltas	Zsolt 145:5	atvaltas	Zsolt 145:5	biztos	atvaltas	Zsolt 145:5		μεγαλοπρέπειαν τῆς δόξης τῆς ἁγιωσύνης σου				
+G5547:3	zsoltar_szoegyezes	Zsolt 104:15	gep	atvaltas	Zsolt 105:15	atvaltas	Zsolt 105:15	biztos	atvaltas	Zsolt 105:15		μὴ ἅπτεσθε τῶν χριστῶν μου, Isten felkentjei többesben				
+G5622:3	zsoltar_szoegyezes	Zsolt 29:10	gep	atvaltas	Zsolt 30:10	atvaltas	Zsolt 30:10	biztos	atvaltas	Zsolt 30:10		τίς ὠφέλεια ἐν τῷ αἵματί μου: mit használ vérem				
+G2836:19	zsoltar_szoegyezes	Zsolt 21:11	gep	atvaltas	Zsolt 22:11	atvaltas	Zsolt 22:11	biztos	atvaltas	Zsolt 22:11		ἐκ κοιλίας μητρός μου, héberül מבטן אמי				
+G1383:3	zsoltar_szoegyezes	Zsolt 11:7	gep	atvaltas	Zsolt 12:7	atvaltas	Zsolt 12:7	biztos	atvaltas	Zsolt 12:7		ἀργύριον πεπυρωμένον δοκίμιον, olvasztott ezüst kohóban				
+G3570:11	zsoltar_szoegyezes	Zsolt 16:11	gep	atvaltas	Zsolt 17:11	atvaltas	Zsolt 17:11	biztos	atvaltas	Zsolt 17:11		νυνὶ περιεκύκλωσάν με: νυνί múlt idővel				
+G1188:36	zsoltar_szoegyezes	Zsolt 44:10	gep	atvaltas	Zsolt 45:10	atvaltas	Zsolt 45:10	biztos	atvaltas	Zsolt 45:10		παρέστη ἡ βασίλισσα ἐκ δεξιῶν σου, királyné a király jobbján				
+G1188:37	zsoltar_szoegyezes	Zsolt 109:1	gep	atvaltas	Zsolt 110:1	atvaltas	Zsolt 110:1	biztos	atvaltas	Zsolt 110:1		κάθου ἐκ δεξιῶν μου, Mt 22:44 idézi				
+G2193:98	zsoltar_szoegyezes	Zsolt 12:2	gep	atvaltas	Zsolt 13:2	atvaltas	Zsolt 13:2	valoszinu	atvaltas	Zsolt 13:2		kétszer ἕως πότε, a „k.” a következő, szintén ἕως πότε-s versre mutat				
+G2614:2	zsoltar_szoegyezes	Zsolt 22:6	gep	atvaltas	Zsolt 23:6	atvaltas	Zsolt 23:6	biztos	atvaltas	Zsolt 23:6		τὸ ἔλεός σου καταδιώξεταί με szó szerint				
+G1454:1	zsoltar_szoegyezes	Zsolt 138:2	gep	atvaltas	Zsolt 139:2	atvaltas	Zsolt 139:2	biztos	atvaltas	Zsolt 139:2		τὴν καθέδραν μου καὶ τὴν ἔγερσίν μου, felkelésem				
+G3947:5	zsoltar_szoegyezes	Zsolt 105:29	gep	atvaltas	Zsolt 106:29	atvaltas	Zsolt 106:29	biztos	atvaltas	Zsolt 106:29		παρώξυναν αὐτόν, héberül ויכעיסו				
+G5543:7	zsoltar_szoegyezes	Zsolt 33:9	gep	atvaltas	Zsolt 34:9	atvaltas	Zsolt 34:9	biztos	atvaltas	Zsolt 34:9		γεύσασθε ὅτι χρηστὸς ὁ κύριος, 1Pét 2:3				
+G2559:8	zsoltar_szoegyezes	Zsolt 105:32	gep	atvaltas	Zsolt 106:32	atvaltas	Zsolt 106:32	valoszinu	atvaltas	Zsolt 106:32		ἐκακώθη Μωυσῆς δι᾿ αὐτούς; csak itt áll a κακόω				
+G2476:148	zsoltar_szoegyezes	Zsolt 35:13	gep	atvaltas	Zsolt 36:13	atvaltas	Zsolt 36:13	valoszinu	atvaltas	Zsolt 36:13		οὐ μὴ δύνωνται στῆναι: nem tudnak megállni; csak itt ἵστημι				
+G3927:5	zsoltar_szoegyezes	Zsolt 38:13	gep	atvaltas	Zsolt 39:13	atvaltas	Zsolt 39:13	biztos	atvaltas	Zsolt 39:13		πάροικος καὶ παρεπίδημος, mint az ősök; Zsid 11:13				
+G2853:4	zsoltar_szoegyezes	Zsolt 62:9	gep	atvaltas	Zsolt 63:9	atvaltas	Zsolt 63:9	biztos	atvaltas	Zsolt 63:9		ἐκολλήθη ἡ ψυχή μου ὀπίσω σου szó szerint				
+G1269:2	zsoltar_szoegyezes	Zsolt 34:19	gep	atvaltas	Zsolt 35:19	atvaltas	Zsolt 35:19	biztos	atvaltas	Zsolt 35:19		διανεύοντες ὀφθαλμοῖς, szemmel hunyorgatók				
+G1140:9	zsoltar_szoegyezes	Zsolt 90:6	gep	atvaltas	Zsolt 91:6	atvaltas	Zsolt 91:6	biztos	atvaltas	Zsolt 91:6		δαιμονίου μεσημβρινοῦ, déli démon				
+G1140:40	zsoltar_szoegyezes	Zsolt 95:5	gep	atvaltas	Zsolt 96:5	atvaltas	Zsolt 96:5	biztos	atvaltas	Zsolt 96:5		οἱ θεοὶ τῶν ἐθνῶν δαιμόνια, héberül אלילים				
+G1140:42	zsoltar_szoegyezes	Zsolt 105:37	gep	atvaltas	Zsolt 106:37	atvaltas	Zsolt 106:37	biztos	atvaltas	Zsolt 106:37		ἔθυσαν τοῖς δαιμονίοις, héberül לשדים				
+G0889:2	zsoltar_szoegyezes	Zsolt 13:3	gep	atvaltas	Zsolt 14:3	atvaltas	Zsolt 14:3	biztos	atvaltas	Zsolt 14:3		ἅμα ἠχρεώθησαν, Róm 3:12 forrása				
+G2309:123	zsoltar_szoegyezes	Zsolt 111:1	gep	atvaltas	Zsolt 112:1	atvaltas	Zsolt 112:1	biztos	atvaltas	Zsolt 112:1		ἐν ταῖς ἐντολαῖς αὐτοῦ θελήσει: gyönyörködni valamiben				
+G2309:124	zsoltar_szoegyezes	Zsolt 146:10	gep	atvaltas	Zsolt 147:10	atvaltas	Zsolt 147:10	biztos	atvaltas	Zsolt 147:10		οὐκ ἐν τῇ δυναστείᾳ τοῦ ἵππου θελήσει				
+G2309:131	zsoltar_szoegyezes	Zsolt 21:9	gep	atvaltas	Zsolt 22:9	atvaltas	Zsolt 22:9	biztos	atvaltas	Zsolt 22:9		σωσάτω αὐτόν ὅτι θέλει αὐτόν, Mt 27:43				
+G2309:132	zsoltar_szoegyezes	Zsolt 40:12	gep	atvaltas	Zsolt 41:12	atvaltas	Zsolt 41:12	biztos	atvaltas	Zsolt 41:12		τεθέληκάς με: kedvelsz engem, személy tárgyesetben				
+G2309:140	zsoltar_szoegyezes	Zsolt 39:7	gep	atvaltas	Zsolt 40:7	atvaltas	Zsolt 40:7	biztos	atvaltas	Zsolt 40:7		θυσίαν καὶ προσφορὰν οὐκ ἠθέλησας, Zsid 10:5				
+G2309:189	zsoltar_szoegyezes	Zsolt 39:7	gep	atvaltas	Zsolt 40:7	atvaltas	Zsolt 40:7	valoszinu	atvaltas	Zsolt 40:7		οὐκ ἠθέλησας; a versek közül csak itt áll a θέλω				
+G1223:47	zsoltar_szoegyezes	Zsolt 68:24	gep	atvaltas	Zsolt 69:24	atvaltas	Zsolt 69:24	biztos	atvaltas	Zsolt 69:24		νῶτον αὐτῶν διὰ παντὸς σύγκαμψον, Róm 11:10				
+G2700:4	zsoltar_szoegyezes	Zsolt 10:2	gep	atvaltas	Zsolt 11:2	atvaltas	Zsolt 11:2	biztos	atvaltas	Zsolt 11:2		τοῦ κατατοξεῦσαι: nyíllal lőni az igazszívűekre				
+G4150:8	zsoltar_szoegyezes	Zsolt 50:4	gep	atvaltas	Zsolt 51:4	atvaltas	Zsolt 51:4	biztos	atvaltas	Zsolt 51:4		πλῦνόν με ἀπὸ τῆς ἀνομίας μου: bűnből mosás				
+G4150:9	zsoltar_szoegyezes	Zsolt 50:9	gep	atvaltas	Zsolt 51:9	atvaltas	Zsolt 51:9	biztos	atvaltas	Zsolt 51:9		πλυνεῖς με καὶ ὑπὲρ χιόνα λευκανθήσομαι				
+G2919:29	zsoltar_szoegyezes	Zsolt 50:6	gep	atvaltas	Zsolt 51:6	atvaltas	Zsolt 51:6	biztos	atvaltas	Zsolt 51:6		νικήσῃς ἐν τῷ κρίνεσθαί σε, Róm 3:4				
+G5303:8	zsoltar_szoegyezes	Zsolt 33:10	gep	atvaltas	Zsolt 34:10	atvaltas	Zsolt 34:10	biztos	atvaltas	Zsolt 34:10		οὐκ ἔστιν ὑστέρημα τοῖς φοβουμένοις αὐτόν, nincs szűkölködés				
+G4172:21	zsoltar_szoegyezes	Zsolt 47:2	gep	atvaltas	Zsolt 48:2	atvaltas	Zsolt 48:3	biztos	atvaltas	Zsolt 48:3		ἡ πόλις τοῦ βασιλέως τοῦ μεγάλου, Mt 5:35	atvaltas	Zsolt 48:3	biztos	Sion hegye: ἡ πόλις τοῦ βασιλέως τοῦ μεγάλου, a nagy király városa
+G2205:7	zsoltar_szoegyezes	Zsolt 68:10	gep	atvaltas	Zsolt 69:10	atvaltas	Zsolt 69:10	biztos	atvaltas	Zsolt 69:10		ὁ ζῆλος τοῦ οἴκου σου κατέφαγέν με, Ján 2:17				
+G5132:11	zsoltar_szoegyezes	Zsolt 68:23	gep	atvaltas	Zsolt 69:23	atvaltas	Zsolt 69:23	biztos	atvaltas	Zsolt 69:23		γενηθήτω ἡ τράπεζα αὐτῶν εἰς παγίδα, Róm 11:9				
+G2107:8	zsoltar_szoegyezes	Zsolt 50:20	gep	atvaltas	Zsolt 51:20	atvaltas	Zsolt 51:20	biztos	atvaltas	Zsolt 51:20		ἐν τῇ εὐδοκίᾳ σου: Isten jóakarata Sion iránt				
+G1886:2	zsoltar_szoegyezes	Zsolt 68:26	gep	atvaltas	Zsolt 69:26	atvaltas	Zsolt 69:26	biztos	atvaltas	Zsolt 69:26		γενηθήτω ἡ ἔπαυλις αὐτῶν ἠρημωμένη, ApCsel 1:20				
+G4241:2	zsoltar_szoegyezes	Zsolt 32:1	gep	atvaltas	Zsolt 33:1	atvaltas	Zsolt 33:1	biztos	atvaltas	Zsolt 33:1		τοῖς εὐθέσι πρέπει αἴνεσις: részes eset, alanyesetű alany				
+G2378:33	zsoltar_szoegyezes	Zsolt 106:22	gep	atvaltas	Zsolt 107:22	atvaltas	Zsolt 107:22	biztos	atvaltas	Zsolt 107:22		θυσίαν αἰνέσεως, héberül זבחי תודה				
+G3893:2	zsoltar_szoegyezes	Zsolt 105:7	gep	atvaltas	Zsolt 106:7	atvaltas	Zsolt 106:7	biztos	atvaltas	Zsolt 106:7		παρεπίκραναν tárgy nélkül, héberül וימרו				
+G2329:4	zsoltar_szoegyezes	Zsolt 18:7	gep	atvaltas	Zsolt 19:7	atvaltas	Zsolt 19:7	biztos	atvaltas	Zsolt 19:7		ἀποκρυβήσεται τὴν θέρμην αὐτοῦ: a nap heve				
+G3086:4	zsoltar_szoegyezes	Zsolt 18:15	gep	atvaltas	Zsolt 19:15	atvaltas	Zsolt 19:15	biztos	atvaltas	Zsolt 19:15		βοηθέ μου καὶ λυτρωτά μου, héberül גאלי, Istenről				
+G3772:36	zsoltar_szoegyezes	Zsolt 103:2	gep	atvaltas	Zsolt 104:2	atvaltas	Zsolt 104:2	biztos	atvaltas	Zsolt 104:2		ἐκτείνων τὸν οὐρανὸν ὡσεὶ δέρριν: kárpitként kifeszített ég				
+G3772:110	zsoltar_szoegyezes	Zsolt 10:4	gep	atvaltas	Zsolt 11:4	atvaltas	Zsolt 11:4	biztos	atvaltas	Zsolt 11:4		κύριος ἐν οὐρανῷ ὁ θρόνος αὐτοῦ: Isten trónja az égben				
+G3772:186	zsoltar_szoegyezes	Zsolt 95:11	gep	atvaltas	Zsolt 96:11	atvaltas	Zsolt 96:11	biztos	atvaltas	Zsolt 96:11		εὐφραινέσθωσαν οἱ οὐρανοί: örüljenek az egek				
+G2044:4	zsoltar_szoegyezes	Zsolt 18:3	gep	atvaltas	Zsolt 19:3	atvaltas	Zsolt 19:3	biztos	atvaltas	Zsolt 19:3		ἡμέρα τῇ ἡμέρᾳ ἐρεύγεται ῥῆμα: beszédet kiáraszt				
+G5207:2	zsoltar_szoegyezes	Zsolt 28:1	gep	atvaltas	Zsolt 29:1	atvaltas	Zsolt 29:1	biztos	atvaltas	Zsolt 29:1		υἱοὺς κριῶν: kosok fiai, állatok kicsinyei				
+G5207:94	zsoltar_szoegyezes	Zsolt 10:4	gep	atvaltas	Zsolt 11:4	atvaltas	Zsolt 11:4	biztos	atvaltas	Zsolt 11:4		τοὺς υἱοὺς τῶν ἀνθρώπων, héberül בני אדם				
+G1849:82	zsoltar_szoegyezes	Zsolt 113:2	gep	atvaltas	Zsolt 114:2	atvaltas	Zsolt 114:2	biztos	atvaltas	Zsolt 114:2		Ισραηλ ἐξουσία αὐτοῦ: Izráel az uralma alá tartozó terület				
+G3894:3	zsoltar_szoegyezes	Zsolt 94:8	gep	atvaltas	Zsolt 95:8	atvaltas	Zsolt 95:8	biztos	atvaltas	Zsolt 95:8		ἐν τῷ παραπικρασμῷ, héberül מריבה				
+G3417:6	zsoltar_szoegyezes	Zsolt 110:4	gep	atvaltas	Zsolt 111:4	atvaltas	Zsolt 111:4	biztos	atvaltas	Zsolt 111:4		μνείαν ἐποιήσατο τῶν θαυμασίων αὐτοῦ				
+G0020:5	zsoltar_szoegyezes	Zsolt 44:8	gep	atvaltas	Zsolt 45:8	atvaltas	Zsolt 45:8	biztos	atvaltas	Zsolt 45:8		ἔλαιον ἀγαλλιάσεως, öröm olaja; Zsid 1:9				
+G2617:9	zsoltar_szoegyezes	Zsolt 21:6	gep	atvaltas	Zsolt 22:6	atvaltas	Zsolt 22:6	biztos	atvaltas	Zsolt 22:6		ἤλπισαν καὶ οὐ κατῃσχύνθησαν: a remény nem szégyenít meg				
+G2617:10	zsoltar_szoegyezes	Zsolt 24:2	gep	atvaltas	Zsolt 25:2	atvaltas	Zsolt 25:2	valoszinu	atvaltas	Zsolt 25:2		πέποιθα μὴ καταισχυνθείην; a „k.” a következő, οὐ μὴ καταισχυνθῶσιν versre mutat				
+G2316:149	zsoltar_szoegyezes	Zsolt 81:6	gep	atvaltas	Zsolt 82:6	atvaltas	Zsolt 82:6	biztos	atvaltas	Zsolt 82:6		ἐγὼ εἶπα θεοί ἐστε, Ján 10:34 idézi				
+G5308:7	zsoltar_szoegyezes	Zsolt 92:4	gep	atvaltas	Zsolt 93:4	atvaltas	Zsolt 93:4	biztos	atvaltas	Zsolt 93:4		ἐν ὑψηλοῖς ὁ κύριος, héberül במרום				
+G5308:8	zsoltar_szoegyezes	Zsolt 112:5	gep	atvaltas	Zsolt 113:5	atvaltas	Zsolt 113:5	valoszinu	atvaltas	Zsolt 113:5		ὁ ἐν ὑψηλοῖς κατοικῶν, magasságban lakozik; a héberben nincs מרום				
+G1094:2	zsoltar_szoegyezes	Zsolt 91:15	gep	atvaltas	Zsolt 92:15	atvaltas	Zsolt 92:15	biztos	atvaltas	Zsolt 92:15		ἐν γήρει πίονι: a keresett részes esetű alak				
+G4472:8	zsoltar_szoegyezes	Zsolt 50:9	gep	atvaltas	Zsolt 51:9	atvaltas	Zsolt 51:9	biztos	atvaltas	Zsolt 51:9		ῥαντιεῖς με ὑσσώπῳ, héberül תחטאני				
+G0404:2	zsoltar_szoegyezes	Zsolt 38:14	gep	atvaltas	Zsolt 39:14	atvaltas	Zsolt 39:14	biztos	atvaltas	Zsolt 39:14		ἵνα ἀναψύξω: tárgyatlan, hadd enyhüljek meg				
+G0932:129	zsoltar_szoegyezes	Zsolt 102:19	gep	atvaltas	Zsolt 103:19	atvaltas	Zsolt 103:19	biztos	atvaltas	Zsolt 103:19		ἡ βασιλεία αὐτοῦ πάντων δεσπόζει: Isten uralma mindenre kihat				
+G2222:15	zsoltar_szoegyezes	Zsolt 127:5	gep	atvaltas	Zsolt 128:5	atvaltas	Zsolt 128:5	biztos	atvaltas	Zsolt 128:5		πάσας τὰς ἡμέρας τῆς ζωῆς σου				
+G2222:32	zsoltar_szoegyezes	Zsolt 33:13	gep	atvaltas	Zsolt 34:13	atvaltas	Zsolt 34:13	biztos	atvaltas	Zsolt 34:13		ὁ θέλων ζωήν, héberül חפץ חיים: boldog élet				
+G1325:256	zsoltar_szoegyezes	Zsolt 27:4	gep	atvaltas	Zsolt 28:4	atvaltas	Zsolt 28:4	biztos	atvaltas	Zsolt 28:4		δὸς αὐτοῖς κατὰ τὰ ἔργα αὐτῶν				
+G4350:5	zsoltar_szoegyezes	Zsolt 90:12	gep	atvaltas	Zsolt 91:12	atvaltas	Zsolt 91:12	biztos	atvaltas	Zsolt 91:12		προσκόψῃς πρὸς λίθον τὸν πόδα σου, Mt 4:6				
+G0740:32	zsoltar_szoegyezes	Zsolt 40:10	gep	atvaltas	Zsolt 41:10	atvaltas	Zsolt 41:10	biztos	atvaltas	Zsolt 41:10		ὁ ἐσθίων ἄρτους μου: bizalmas barát; Ján 13:18				
+G4308:4	zsoltar_szoegyezes	Zsolt 15:8	gep	atvaltas	Zsolt 16:8	atvaltas	Zsolt 16:8	biztos	atvaltas	Zsolt 16:8		προωρώμην τὸν κύριον ἐνώπιόν μου, ApCsel 2:25				
+G3349:5	zsoltar_szoegyezes	Zsolt 130:1	gep	atvaltas	Zsolt 131:1	atvaltas	Zsolt 131:1	biztos	atvaltas	Zsolt 131:1		οὐδὲ ἐμετεωρίσθησαν οἱ ὀφθαλμοί μου: nem kevély				
+G0214:1	zsoltar_szoegyezes	Zsolt 46:2	gep	atvaltas	Zsolt 47:2	atvaltas	Zsolt 47:2	biztos	atvaltas	Zsolt 47:2		ἀλαλάξατε τῷ θεῷ ἐν φωνῇ ἀγαλλιάσεως: örömkiáltás				
+G2288:80	zsoltar_szoegyezes	Zsolt 17:5	gep	atvaltas	Zsolt 18:5	nem_eldontheto		nem_eldontheto	nyitott			C és E is megszemélyesített halál: παγίδες θανάτου, illetve ὠδῖνες θανάτου	atvaltas	Zsolt 18:6	valoszinu	ὠδῖνες ᾅδου és παγίδες θανάτου: Hádész a halál társa; F-ben nincs Hádész
+G2288:81	zsoltar_szoegyezes	Zsolt 114:3	gep	atvaltas	Zsolt 116:3	atvaltas	Zsolt 116:3	biztos	atvaltas	Zsolt 116:3		περιέσχον με ὠδῖνες θανάτου κίνδυνοι ᾅδου: halál és Hádész				
+G5462:2	zsoltar_szoegyezes	Zsolt 26:1	gep	atvaltas	Zsolt 27:1	atvaltas	Zsolt 27:1	biztos	atvaltas	Zsolt 27:1		κύριος φωτισμός μου, héberül אורי				
+G5462:3	zsoltar_szoegyezes	Zsolt 43:4	gep	atvaltas	Zsolt 44:4	atvaltas	Zsolt 44:4	biztos	atvaltas	Zsolt 44:4		ὁ φωτισμὸς τοῦ προσώπου σου, héberül אור פניך				
+G5462:4	zsoltar_szoegyezes	Zsolt 77:14	gep	atvaltas	Zsolt 78:14	atvaltas	Zsolt 78:14	biztos	atvaltas	Zsolt 78:14		ἐν φωτισμῷ πυρός, héberül אור אש				
+G5462:6	zsoltar_szoegyezes	Zsolt 89:8	gep	atvaltas	Zsolt 90:8	atvaltas	Zsolt 90:8	biztos	atvaltas	Zsolt 90:8		εἰς φωτισμὸν τοῦ προσώπου σου, héberül מאור				
+G0453:8	zsoltar_szoegyezes	Zsolt 48:13	gep	atvaltas	Zsolt 49:13	atvaltas	Zsolt 49:13	biztos	atvaltas	Zsolt 49:13		τοῖς κτήνεσιν τοῖς ἀνοήτοις: oktalan barmok				
+G2588:5	zsoltar_szoegyezes	Zsolt 103:15	gep	atvaltas	Zsolt 104:15	atvaltas	Zsolt 104:15	biztos	atvaltas	Zsolt 104:15		ἄρτος καρδίαν ἀνθρώπου στηρίζει: kenyér erősíti a szívet				
+G2106:35	zsoltar_szoegyezes	Zsolt 50:18	gep	atvaltas	Zsolt 51:18	atvaltas	Zsolt 51:18	biztos	atvaltas	Zsolt 51:18		ὁλοκαυτώματα οὐκ εὐδοκήσεις: dolog tárgyesetével				
+G2106:36	zsoltar_szoegyezes	Zsolt 50:21	gep	atvaltas	Zsolt 51:21	atvaltas	Zsolt 51:21	biztos	atvaltas	Zsolt 51:21		εὐδοκήσεις θυσίαν: dolog tárgyesetben, mint a Zsid 10:6 mellett				
+G2106:39	zsoltar_szoegyezes	Zsolt 84:2	gep	atvaltas	Zsolt 85:2	atvaltas	Zsolt 85:2	biztos	atvaltas	Zsolt 85:2		εὐδόκησας τὴν γῆν σου: dolog tárgyesetben				
+G5613:293	zsoltar_szoegyezes	Zsolt 72:1	gep	atvaltas	Zsolt 73:1	atvaltas	Zsolt 73:1	biztos	atvaltas	Zsolt 73:1		ὡς ἀγαθὸς: ὡς melléknév előtt, „mily jó”				
+G5613:368	zsoltar_szoegyezes	Zsolt 94:11	gep	atvaltas	Zsolt 95:11	atvaltas	Zsolt 95:11	biztos	atvaltas	Zsolt 95:11		אֲשֶׁר – ὡς ὤμοσα, a Zsid 3:11 idézete				
+G3816:26	zsoltar_szoegyezes	Zsolt 68:18	gep	atvaltas	Zsolt 69:18	atvaltas	Zsolt 69:18	biztos	atvaltas	Zsolt 69:18		ἀπὸ τοῦ παιδός σου – עַבְדֶּךָ, a kegyes mint Isten szolgája				
+G3816:27	zsoltar_szoegyezes	Zsolt 112:1	gep	atvaltas	Zsolt 113:1	atvaltas	Zsolt 113:1	biztos	atvaltas	Zsolt 113:1		αἰνεῖτε παῖδες – עַבְדֵי יְהוָה, az Úr szolgái				
+G3816:34	zsoltar_szoegyezes	Zsolt 17:1	gep	atvaltas	Zsolt 18:1	atvaltas	Zsolt 18:1	biztos	atvaltas	Zsolt 18:1		τῷ παιδὶ κυρίου τῷ Δαυιδ: Dávid az Úr szolgája				
+G1037:2	zsoltar_szoegyezes	Zsolt 106:24	gep	atvaltas	Zsolt 107:24	atvaltas	Zsolt 107:24	biztos	atvaltas	Zsolt 107:24		ἐν τῷ βυθῷ: a mély tenger				
+G2980:22	zsoltar_szoegyezes	Zsolt 115:1	gep	atvaltas	Zsolt 116:10	atvaltas	Zsolt 116:10	biztos	atvaltas	Zsolt 116:10		ἐπίστευσα διὸ ἐλάλησα: a 2Kor 4:13 idézete				
+G2980:72	zsoltar_szoegyezes	Zsolt 33:14	gep	atvaltas	Zsolt 34:14	atvaltas	Zsolt 34:14	biztos	atvaltas	Zsolt 34:14		μὴ λαλῆσαι δόλον: az 1Pét 3:10 idézete				
+G5356:1	zsoltar_szoegyezes	Zsolt 102:4	gep	atvaltas	Zsolt 103:4	atvaltas	Zsolt 103:4	biztos	atvaltas	Zsolt 103:4		ἐκ φθορᾶς – מִשַּׁחַת				
+G0437:3	zsoltar_szoegyezes	Zsolt 78:13	gep	atvaltas	Zsolt 79:13	atvaltas	Zsolt 79:13	biztos	atvaltas	Zsolt 79:13		ἀνθομολογησόμεθά σοι – נוֹדֶה, hálaadás				
+G2190:26	zsoltar_szoegyezes	Zsolt 109:1	gep	atvaltas	Zsolt 110:1	atvaltas	Zsolt 110:1	biztos	atvaltas	Zsolt 110:1		ἐχθρούς σου ὑποπόδιον: a Mt 22:44 idézete				
+G1400:55	zsoltar_szoegyezes	Zsolt 88:4	gep	atvaltas	Zsolt 89:4	atvaltas	Zsolt 89:4	biztos	atvaltas	Zsolt 89:4		Δαυιδ τῷ δούλῳ μου: Dávid mint Isten szolgája				
+G2014:1	zsoltar_szoegyezes	Zsolt 66:2	gep	atvaltas	Zsolt 67:2	atvaltas	Zsolt 67:2	biztos	atvaltas	Zsolt 67:2		ἐπιφάναι τὸ πρόσωπον αὐτοῦ: az aorisztosz alak				
+G3113:17	zsoltar_szoegyezes	Zsolt 137:6	gep	atvaltas	Zsolt 138:6	atvaltas	Zsolt 138:6	biztos	atvaltas	Zsolt 138:6		ἀπὸ μακρόθεν γινώσκει: az ἀπό elöljárós szerkezet				
+G1028:3	zsoltar_szoegyezes	Zsolt 104:32	gep	atvaltas	Zsolt 105:32	atvaltas	Zsolt 105:32	biztos	atvaltas	Zsolt 105:32		βροχὰς – גִּשְׁמֵיהֶם, eső gyanánt jégeső				
+G4733:3	zsoltar_szoegyezes	Zsolt 17:3	gep	atvaltas	Zsolt 18:3	atvaltas	Zsolt 18:3	biztos	atvaltas	Zsolt 18:3		κύριος στερέωμά μου szó szerint				
+G4561:13	zsoltar_szoegyezes	Zsolt 26:2	gep	atvaltas	Zsolt 27:2	atvaltas	Zsolt 27:2	biztos	atvaltas	Zsolt 27:2		τοῦ φαγεῖν τὰς σάρκας μου: testét enni, gyötörni				
+G4561:92	zsoltar_szoegyezes	Zsolt 55:5	gep	atvaltas	Zsolt 56:5	atvaltas	Zsolt 56:5	biztos	atvaltas	Zsolt 56:5		οὐ φοβηθήσομαι τί ποιήσει μοι σάρξ szó szerint				
+G4355:12	zsoltar_szoegyezes	Zsolt 26:10	gep	atvaltas	Zsolt 27:10	atvaltas	Zsolt 27:10	biztos	atvaltas	Zsolt 27:10		ὁ δὲ κύριος προσελάβετό με: az Úr befogad				
+G4355:13	zsoltar_szoegyezes	Zsolt 64:5	gep	atvaltas	Zsolt 65:5	atvaltas	Zsolt 65:5	biztos	atvaltas	Zsolt 65:5		ἐξελέξω καὶ προσελάβου: Isten magához fogad				
+G5287:1	zsoltar_szoegyezes	Zsolt 68:3	gep	atvaltas	Zsolt 69:3	atvaltas	Zsolt 69:3	biztos	atvaltas	Zsolt 69:3		οὐκ ἔστιν ὑπόστασις: nincs szilárd alap a sárban				
+G5287:10	zsoltar_szoegyezes	Zsolt 38:8	gep	atvaltas	Zsolt 39:8	atvaltas	Zsolt 39:8	biztos	atvaltas	Zsolt 39:8		תּוֹחַלְתִּי – ἡ ὑπόστασίς μου, bizodalom				
+G4622:3	zsoltar_szoegyezes	Zsolt 136:1	gep	atvaltas	Zsolt 137:1	atvaltas	Zsolt 137:1	biztos	atvaltas	Zsolt 137:1		τῆς Σιων – צִיּוֹן, nőnemű névelővel				
+G3594:6	zsoltar_szoegyezes	Zsolt 24:5	gep	atvaltas	Zsolt 25:5	atvaltas	Zsolt 25:5	biztos	atvaltas	Zsolt 25:5		ὁδήγησόν με ἐπὶ τὴν ἀλήθειάν σου καὶ δίδαξόν με szó szerint				
+G3594:8	zsoltar_szoegyezes	Zsolt 85:11	gep	atvaltas	Zsolt 86:11	atvaltas	Zsolt 86:11	biztos	atvaltas	Zsolt 86:11		ὁδήγησόν με τῇ ὁδῷ σου καὶ πορεύσομαι ἐν τῇ ἀληθείᾳ σου				
+G1510:338	zsoltar_szoegyezes	Zsolt 35:2	gep	atvaltas	Zsolt 36:2	atvaltas	Zsolt 36:2	biztos	atvaltas	Zsolt 36:2		οὐκ ἔστιν φόβος θεοῦ ἀπέναντι: a Róm 3:18 idézete				
+G2111:4	zsoltar_szoegyezes	Zsolt 31:6	gep	atvaltas	Zsolt 32:6	atvaltas	Zsolt 32:6	biztos	atvaltas	Zsolt 32:6		ἐν καιρῷ εὐθέτῳ: alkalmas időben				
+G2777:4	zsoltar_szoegyezes	Zsolt 39:8	gep	atvaltas	Zsolt 40:8	atvaltas	Zsolt 40:8	biztos	atvaltas	Zsolt 40:8		ἐν κεφαλίδι βιβλίου – בִּמְגִלַּת סֵפֶר				
+G2537:40	zsoltar_szoegyezes	Zsolt 143:9	gep	atvaltas	Zsolt 144:9	atvaltas	Zsolt 144:9	biztos	atvaltas	Zsolt 144:9		ᾠδὴν καινὴν ᾄσομαί σοι: új ének				
+G2537:42	zsoltar_szoegyezes	Zsolt 32:3	gep	atvaltas	Zsolt 33:3	atvaltas	Zsolt 33:3	biztos	atvaltas	Zsolt 33:3		ᾆσμα καινόν: új ének				
+G3863:7	zsoltar_szoegyezes	Zsolt 36:1	gep	atvaltas	Zsolt 37:1	atvaltas	Zsolt 37:1	biztos	atvaltas	Zsolt 37:1		μὴ παραζήλου ἐν πονηρευομένοις: ne bosszankodjál				
+G3863:8	zsoltar_szoegyezes	Zsolt 36:7	gep	atvaltas	Zsolt 37:7	atvaltas	Zsolt 37:7	valoszinu	atvaltas	Zsolt 37:7		μὴ παραζήλου itt és a következő versben (A) is; a „k” innen indul				
+G2596:114	zsoltar_szoegyezes	Zsolt 94:8	gep	atvaltas	Zsolt 95:8	atvaltas	Zsolt 95:8	biztos	atvaltas	Zsolt 95:8		ὡς ἐν τῷ παραπικρασμῷ κατὰ τὴν ἡμέραν τοῦ πειρασμοῦ				
+G1804:2	zsoltar_szoegyezes	Zsolt 78:13	gep	atvaltas	Zsolt 79:13	atvaltas	Zsolt 79:13	biztos	atvaltas	Zsolt 79:13		ἐξαγγελοῦμεν τὴν αἴνεσίν σου – נְסַפֵּר				
+G3788:41	zsoltar_szoegyezes	Zsolt 10:4	gep	atvaltas	Zsolt 11:4	atvaltas	Zsolt 11:4	biztos	atvaltas	Zsolt 11:4		οἱ ὀφθαλμοὶ αὐτοῦ εἰς τὸν πένητα ἀποβλέπουσιν: a βλέπουσιν ige kiírva				
+G1598:8	zsoltar_szoegyezes	Zsolt 77:18	gep	atvaltas	Zsolt 78:18	atvaltas	Zsolt 78:18	biztos	atvaltas	Zsolt 78:18		ἐξεπείρασαν τὸν θεὸν – וַיְנַסּוּ, Isten megkísértése				
+G3464:12	zsoltar_szoegyezes	Zsolt 132:2	gep	atvaltas	Zsolt 133:2	atvaltas	Zsolt 133:2	biztos	atvaltas	Zsolt 133:2		ὡς μύρον – כַּשֶּׁמֶן הַטּוֹב				
+G3011:9	zsoltar_szoegyezes	Zsolt 103:4	gep	atvaltas	Zsolt 104:4	atvaltas	Zsolt 104:4	biztos	atvaltas	Zsolt 104:4		τοὺς λειτουργοὺς αὐτοῦ πῦρ φλέγον: a Zsid 1:7 idézete				
+G3598:77	zsoltar_szoegyezes	Zsolt 94:10	gep	atvaltas	Zsolt 95:10	atvaltas	Zsolt 95:10	biztos	atvaltas	Zsolt 95:10		οὐκ ἔγνωσαν τὰς ὁδούς μου: Isten útjai				
+G1567:4	zsoltar_szoegyezes	Zsolt 13:2	gep	atvaltas	Zsolt 14:2	atvaltas	Zsolt 14:2	biztos	atvaltas	Zsolt 14:2		ἐκζητῶν τὸν θεόν: a Róm 3:11 forrása				
+G1567:5	zsoltar_szoegyezes	Zsolt 33:5	gep	atvaltas	Zsolt 34:5	atvaltas	Zsolt 34:5	biztos	atvaltas	Zsolt 34:5		ἐξεζήτησα τὸν κύριον: megkerestem az Urat				
+G1567:7	zsoltar_szoegyezes	Zsolt 68:33	gep	atvaltas	Zsolt 69:33	atvaltas	Zsolt 69:33	biztos	atvaltas	Zsolt 69:33		ἐκζητήσατε τὸν θεόν: Istent keresők				
+G1144:13	zsoltar_szoegyezes	Zsolt 125:5	gep	atvaltas	Zsolt 126:5	atvaltas	Zsolt 126:5	biztos	atvaltas	Zsolt 126:5		ἐν δάκρυσιν: többes részes eset				
+G5281:27	zsoltar_szoegyezes	Zsolt 38:8	gep	atvaltas	Zsolt 39:8	atvaltas	Zsolt 39:8	biztos	atvaltas	Zsolt 39:8		τίς ἡ ὑπομονή μου οὐχὶ ὁ κύριος: az Úr a várakozás tárgya				
+G3985:44	zsoltar_szoegyezes	Zsolt 77:56	gep	atvaltas	Zsolt 78:56	atvaltas	Zsolt 78:56	biztos	atvaltas	Zsolt 78:56		ἐπείρασαν τὸν θεόν: Isten megkísértése				
+G0441:3	zsoltar_szoegyezes	Zsolt 52:6	gep	atvaltas	Zsolt 53:6	atvaltas	Zsolt 53:6	biztos	atvaltas	Zsolt 53:6		ὀστᾶ ἀνθρωπαρέσκων: a címszó egyedüli helye itt				
+G1031:3	zsoltar_szoegyezes	Zsolt 34:16	gep	atvaltas	Zsolt 35:16	atvaltas	Zsolt 35:16	biztos	atvaltas	Zsolt 35:16		ἔβρυξαν ἐπ᾿ ἐμὲ τοὺς ὀδόντας – חָרֹק שִׁנֵּימוֹ				
+G1031:4	zsoltar_szoegyezes	Zsolt 36:12	gep	atvaltas	Zsolt 37:12	atvaltas	Zsolt 37:12	biztos	atvaltas	Zsolt 37:12		βρύξει ἐπ᾿ αὐτὸν τοὺς ὀδόντας – חֹרֵק שִׁנָּיו				
+G4383:58	zsoltar_szoegyezes	Zsolt 33:17	gep	atvaltas	Zsolt 34:17	atvaltas	Zsolt 34:17	biztos	atvaltas	Zsolt 34:17		πρόσωπον κυρίου ἐπὶ ποιοῦντας κακά: az 1Pét 3:12 idézete				
+G4383:83	zsoltar_szoegyezes	Zsolt 103:30	gep	atvaltas	Zsolt 104:30	atvaltas	Zsolt 104:30	biztos	atvaltas	Zsolt 104:30		τὸ πρόσωπον τῆς γῆς: a föld színe				
+G1813:10	zsoltar_szoegyezes	Zsolt 108:13	gep	atvaltas	Zsolt 109:13	atvaltas	Zsolt 109:14	biztos	atvaltas	Zsolt 109:14		ἡ ἁμαρτία μὴ ἐξαλειφθείη – תִּמָּח: bűn eltörlése	atvaltas	Zsolt 109:14	biztos	ἡ ἁμαρτία μὴ ἐξαλειφθείη, חַטַּאת + מָחָה; B-ben ἀνόμημα, G-ben ἀνομίας áll
+G1813:12	zsoltar_szoegyezes	Zsolt 50:11	gep	atvaltas	Zsolt 51:11	atvaltas	Zsolt 51:11	biztos	atvaltas	Zsolt 51:11		τὰς ἀνομίας μου ἐξάλειψον – מְחֵה				
+G4360:3	zsoltar_szoegyezes	Zsolt 94:10	gep	atvaltas	Zsolt 95:10	atvaltas	Zsolt 95:10	biztos	atvaltas	Zsolt 95:10		προσώχθισα τῇ γενεᾷ: a Zsid 3:10 idézete				
+G2521:14	zsoltar_szoegyezes	Zsolt 109:1	gep	atvaltas	Zsolt 110:1	atvaltas	Zsolt 110:1	biztos	atvaltas	Zsolt 110:1		κάθου ἐκ δεξιῶν μου: a Zsid 1:13 idézete				
+G5003:2	zsoltar_szoegyezes	Zsolt 16:9	gep	atvaltas	Zsolt 17:9	atvaltas	Zsolt 17:9	biztos	atvaltas	Zsolt 17:9		τῶν ταλαιπωρησάντων με: tárgyas, sanyargatni				
+G3309:19	zsoltar_szoegyezes	Zsolt 37:19	gep	atvaltas	Zsolt 38:19	atvaltas	Zsolt 38:19	biztos	atvaltas	Zsolt 38:19		μεριμνήσω – אֶדְאַג				
+G5087:61	zsoltar_szoegyezes	Zsolt 12:3	gep	atvaltas	Zsolt 13:3	atvaltas	Zsolt 13:3	biztos	atvaltas	Zsolt 13:3		θήσομαι βουλὰς ἐν ψυχῇ μου szó szerint				
+G5087:93	zsoltar_szoegyezes	Zsolt 109:1	gep	atvaltas	Zsolt 110:1	atvaltas	Zsolt 110:1	biztos	atvaltas	Zsolt 110:1		θῶ τοὺς ἐχθρούς σου ὑποπόδιον: kettős tárgyeset				
+G4781:2	zsoltar_szoegyezes	Zsolt 68:24	gep	atvaltas	Zsolt 69:24	atvaltas	Zsolt 69:24	biztos	atvaltas	Zsolt 69:24		τὸν νῶτον αὐτῶν σύγκαμψον: a Róm 11:10 idézete				
+G2307:18	zsoltar_szoegyezes	Zsolt 102:7	gep	atvaltas	Zsolt 103:7	atvaltas	Zsolt 103:7	biztos	atvaltas	Zsolt 103:7		τὰ θελήματα αὐτοῦ: többes szám, Isten akarata				
+G4679:2	zsoltar_szoegyezes	Zsolt 18:8	gep	atvaltas	Zsolt 19:8	atvaltas	Zsolt 19:8	biztos	atvaltas	Zsolt 19:8		σοφίζουσα νήπια: bölccsé teszi az együgyűt				
+G2434:6	zsoltar_szoegyezes	Zsolt 129:4	gep	atvaltas	Zsolt 130:4	atvaltas	Zsolt 130:4	biztos	atvaltas	Zsolt 130:4		ὁ ἱλασμός – הַסְּלִיחָה, bocsánat				
+G5394:2	zsoltar_szoegyezes	Zsolt 96:3	gep	atvaltas	Zsolt 97:3	atvaltas	Zsolt 97:3	biztos	atvaltas	Zsolt 97:3		πῦρ φλογιεῖ: tűz elégeti az ellenséget				
+G3049:17	zsoltar_szoegyezes	Zsolt 105:31	gep	atvaltas	Zsolt 106:31	atvaltas	Zsolt 106:31	biztos	atvaltas	Zsolt 106:31		ἐλογίσθη αὐτῷ εἰς δικαιοσύνην szó szerint				
+G1613:2	zsoltar_szoegyezes	Zsolt 17:5	gep	atvaltas	Zsolt 18:5	atvaltas	Zsolt 18:5	biztos	atvaltas	Zsolt 18:5		χείμαρροι ἀνομίας ἐξετάραξάν με				
+G4640:5	zsoltar_szoegyezes	Zsolt 113:4	gep	atvaltas	Zsolt 114:4	atvaltas	Zsolt 114:4	biztos	atvaltas	Zsolt 114:4		τὰ ὄρη ἐσκίρτησαν: a hegyek szökelltek				
+G4640:6	zsoltar_szoegyezes	Zsolt 113:6	gep	atvaltas	Zsolt 114:6	atvaltas	Zsolt 114:6	biztos	atvaltas	Zsolt 114:6		τὰ ὄρη ὅτι ἐσκιρτήσατε: hegyek, hogy szöktök				
+G2097:10	zsoltar_szoegyezes	Zsolt 39:10	gep	atvaltas	Zsolt 40:10	atvaltas	Zsolt 40:10	biztos	atvaltas	Zsolt 40:10		εὐηγγελισάμην δικαιοσύνην – בִּשַּׂרְתִּי				
+G4735:3	zsoltar_szoegyezes	Zsolt 20:4	gep	atvaltas	Zsolt 21:4	atvaltas	Zsolt 21:4	biztos	atvaltas	Zsolt 21:4		στέφανον ἐκ λίθου τιμίου: királyi korona				
+G2303:6	zsoltar_szoegyezes	Zsolt 10:6	gep	atvaltas	Zsolt 11:6	atvaltas	Zsolt 11:6	biztos	atvaltas	Zsolt 11:6		πῦρ καὶ θεῖον: tűz és kénkő				
+G0458:13	zsoltar_szoegyezes	Zsolt 31:1	gep	atvaltas	Zsolt 32:1	atvaltas	Zsolt 32:1	biztos	atvaltas	Zsolt 32:1		ἀφέθησαν αἱ ἀνομίαι: a Róm 4:7 idézete				
+G3528:17	zsoltar_szoegyezes	Zsolt 50:6	gep	atvaltas	Zsolt 51:6	atvaltas	Zsolt 51:6	biztos	atvaltas	Zsolt 51:6		νικήσῃς ἐν τῷ κρίνεσθαί σε: a Róm 3:4 idézete				
+G2675:6	zsoltar_szoegyezes	Zsolt 73:16	gep	atvaltas	Zsolt 74:16	atvaltas	Zsolt 74:16	biztos	atvaltas	Zsolt 74:16		κατηρτίσω ἥλιον – הֲכִינוֹתָ				
+G3085:4	zsoltar_szoegyezes	Zsolt 48:9	gep	atvaltas	Zsolt 49:9	atvaltas	Zsolt 49:9	biztos	atvaltas	Zsolt 49:9		τὴν τιμὴν τῆς λυτρώσεως: a lélek váltsága				
+G4009:4	zsoltar_szoegyezes	Zsolt 71:8	gep	atvaltas	Zsolt 72:8	atvaltas	Zsolt 72:8	biztos	atvaltas	Zsolt 72:8		ἕως περάτων τῆς οἰκουμένης: a föld határáig				
+G0027:19	zsoltar_szoegyezes	Zsolt 59:7	gep	atvaltas	Zsolt 60:7	atvaltas	Zsolt 60:7	biztos	atvaltas	Zsolt 60:7		οἱ ἀγαπητοί σου: a te kedveltjeid				
+G0027:20	zsoltar_szoegyezes	Zsolt 107:7	gep	atvaltas	Zsolt 108:7	atvaltas	Zsolt 108:7	biztos	atvaltas	Zsolt 108:7		οἱ ἀγαπητοί σου: a te szeretteid				
+G0027:21	zsoltar_szoegyezes	Zsolt 126:2	gep	atvaltas	Zsolt 127:2	atvaltas	Zsolt 127:2	biztos	atvaltas	Zsolt 127:2		τοῖς ἀγαπητοῖς αὐτοῦ ὕπνον: szerelmesének				
+G2936:14	zsoltar_szoegyezes	Zsolt 50:12	gep	atvaltas	Zsolt 51:12	atvaltas	Zsolt 51:12	biztos	atvaltas	Zsolt 51:12		καρδίαν καθαρὰν κτίσον ἐν ἐμοί szó szerint				
+G5215:4	zsoltar_szoegyezes	Zsolt 39:4	gep	atvaltas	Zsolt 40:4	atvaltas	Zsolt 40:4	biztos	atvaltas	Zsolt 40:4		ὕμνον τῷ θεῷ – תְּהִלָּה				
+G5215:5	zsoltar_szoegyezes	Zsolt 64:2	gep	atvaltas	Zsolt 65:2	atvaltas	Zsolt 65:2	biztos	atvaltas	Zsolt 65:2		σοὶ πρέπει ὕμνος – תְהִלָּה				
+G4937:7	zsoltar_szoegyezes	Zsolt 33:21	gep	atvaltas	Zsolt 34:21	atvaltas	Zsolt 34:21	biztos	atvaltas	Zsolt 34:21		ὀστᾶ, ἓν οὐ συντριβήσεται – נִשְׁבָּרָה: a Ján 19:36 mellett				
+G4937:13	zsoltar_szoegyezes	Zsolt 33:19	gep	atvaltas	Zsolt 34:19	atvaltas	Zsolt 34:19	biztos	atvaltas	Zsolt 34:19		τοῖς συντετριμμένοις τὴν καρδίαν: megtört szívűek				
+G4937:14	zsoltar_szoegyezes	Zsolt 146:3	gep	atvaltas	Zsolt 147:3	atvaltas	Zsolt 147:3	biztos	atvaltas	Zsolt 147:3		τοὺς συντετριμμένους τὴν καρδίαν: megtört szívűek				
+G3986:26	zsoltar_szoegyezes	Zsolt 94:8	gep	atvaltas	Zsolt 95:8	atvaltas	Zsolt 95:8	biztos	atvaltas	Zsolt 95:8		τὴν ἡμέραν τοῦ πειρασμοῦ: a Zsid 3:8 idézete				
+G4963:2	zsoltar_szoegyezes	Zsolt 63:3	gep	atvaltas	Zsolt 64:3	atvaltas	Zsolt 64:3	biztos	atvaltas	Zsolt 64:3		ἀπὸ συστροφῆς πονηρευομένων: gonoszok szövetkezése				
+G4315:2	zsoltar_szoegyezes	Zsolt 92:1	gep	atvaltas	Zsolt 93:1	atvaltas	Zsolt 93:1	biztos	atvaltas	Zsolt 93:1		εἰς τὴν ἡμέραν τοῦ προσαββάτου: a zsoltár felirata				
+G3940:2	zsoltar_szoegyezes	Zsolt 119:5	gep	atvaltas	Zsolt 120:5	atvaltas	Zsolt 120:5	biztos	atvaltas	Zsolt 120:5		ἡ παροικία μου ἐμακρύνθη: idegenben lakás				
+G1871:3	zsoltar_szoegyezes	Zsolt 108:10	gep	atvaltas	Zsolt 109:10	atvaltas	Zsolt 109:10	biztos	atvaltas	Zsolt 109:10		ἐπαιτησάτωσαν: kolduljanak				
+G1381:17	zsoltar_szoegyezes	Zsolt 94:9	gep	atvaltas	Zsolt 95:9	atvaltas	Zsolt 95:9	biztos	atvaltas	Zsolt 95:9		ἐδοκίμασαν: Istent próbára tették, a Zsid 3:9 idézete				
+G1388:13	zsoltar_szoegyezes	Zsolt 33:14	gep	atvaltas	Zsolt 34:14	atvaltas	Zsolt 34:14	biztos	atvaltas	Zsolt 34:14		μὴ λαλῆσαι δόλον: az 1Pét 3:10 idézete				
+G2117:10	zsoltar_szoegyezes	Zsolt 31:11	gep	atvaltas	Zsolt 32:11	atvaltas	Zsolt 32:11	biztos	atvaltas	Zsolt 32:11		οἱ εὐθεῖς τῇ καρδίᾳ: egyeneslelkűek				
+G3001:7	zsoltar_szoegyezes	Zsolt 36:2	gep	atvaltas	Zsolt 37:2	atvaltas	Zsolt 37:2	biztos	atvaltas	Zsolt 37:2		λάχανα χλόης: zöld növény				
+G0526:4	zsoltar_szoegyezes	Zsolt 57:4	gep	atvaltas	Zsolt 58:4	atvaltas	Zsolt 58:4	biztos	atvaltas	Zsolt 58:4		ἀπηλλοτριώθησαν – זֹרוּ, eltértek a gonoszok				
+G4650:6	zsoltar_szoegyezes	Zsolt 111:9	gep	atvaltas	Zsolt 112:9	atvaltas	Zsolt 112:9	biztos	atvaltas	Zsolt 112:9		ἐσκόρπισεν ἔδωκεν τοῖς πένησιν: a 2Kor 9:9 idézete				
+G4650:8	zsoltar_szoegyezes	Zsolt 17:15	gep	atvaltas	Zsolt 18:15	atvaltas	Zsolt 18:15	biztos	atvaltas	Zsolt 18:15		ἐσκόρπισεν αὐτοὺς – וַיְפִיצֵם				
+G1869:5	zsoltar_szoegyezes	Zsolt 133:2	gep	atvaltas	Zsolt 134:2	atvaltas	Zsolt 134:2	biztos	atvaltas	Zsolt 134:2		ἐπάρατε τὰς χεῖρας – שְׂאוּ, imádságban				
+G1869:27	zsoltar_szoegyezes	Zsolt 46:10	gep	atvaltas	Zsolt 47:10	atvaltas	Zsolt 47:10	biztos	atvaltas	Zsolt 47:10		σφόδρα ἐπήρθησαν: felmagasztaltattak, átvitt értelem				
+G0142:17	zsoltar_szoegyezes	Zsolt 90:12	gep	atvaltas	Zsolt 91:12	atvaltas	Zsolt 91:12	biztos	atvaltas	Zsolt 91:12		ἐπὶ χειρῶν ἀροῦσίν σε: a Mt 4:6 idézete				
+G1122:5	zsoltar_szoegyezes	Zsolt 44:2	gep	atvaltas	Zsolt 45:2	atvaltas	Zsolt 45:2	biztos	atvaltas	Zsolt 45:2		κάλαμος γραμματέως: írnok tolla				
+G4625:18	zsoltar_szoegyezes	Zsolt 68:23	gep	atvaltas	Zsolt 69:23	atvaltas	Zsolt 69:23	biztos	atvaltas	Zsolt 69:23		εἰς σκάνδαλον: a Róm 11:9 idézete				
+G1787:2	zsoltar_szoegyezes	Zsolt 38:4	gep	atvaltas	Zsolt 39:4	atvaltas	Zsolt 39:4	biztos	atvaltas	Zsolt 39:4		ἡ καρδία μου ἐντός μου: bennem				
+G3667:1	zsoltar_szoegyezes	Zsolt 105:20	gep	atvaltas	Zsolt 106:20	atvaltas	Zsolt 106:20	biztos	atvaltas	Zsolt 106:20		ἐν ὁμοιώματι μόσχου: ökör képe				
+G5521:2	zsoltar_szoegyezes	Zsolt 68:22	gep	atvaltas	Zsolt 69:22	atvaltas	Zsolt 69:22	biztos	atvaltas	Zsolt 69:22		εἰς τὸ βρῶμά μου χολήν: a Mt 27:34 háttere				
+G2038:41	zsoltar_szoegyezes	Zsolt 14:2	gep	atvaltas	Zsolt 15:2	atvaltas	Zsolt 15:2	biztos	atvaltas	Zsolt 15:2		ἐργαζόμενος δικαιοσύνην: igazságot cselekszik				
+G5548:4	zsoltar_szoegyezes	Zsolt 44:8	gep	atvaltas	Zsolt 45:8	atvaltas	Zsolt 45:8	biztos	atvaltas	Zsolt 45:8		ἔχρισέν σε ἔλαιον ἀγαλλιάσεως: a Zsid 1:9 idézete				
+G2659:3	zsoltar_szoegyezes	Zsolt 59:5	gep	atvaltas	Zsolt 60:5	atvaltas	Zsolt 60:5	biztos	atvaltas	Zsolt 60:5		οἶνον κατανύξεως – יַיִן תַּרְעֵלָה				
+G1984:14	zsoltar_szoegyezes	Zsolt 108:8	gep	atvaltas	Zsolt 109:8	atvaltas	Zsolt 109:8	biztos	atvaltas	Zsolt 109:8		τὴν ἐπισκοπὴν αὐτοῦ λάβοι ἕτερος – פְּקֻדָּתוֹ				
+G0455:48	zsoltar_szoegyezes	Zsolt 77:2	gep	atvaltas	Zsolt 78:2	atvaltas	Zsolt 78:2	biztos	atvaltas	Zsolt 78:2		ἀνοίξω ἐν παραβολαῖς τὸ στόμα μου: a Mt 13:35 idézete				
+G1705:5	zsoltar_szoegyezes	Zsolt 106:9	gep	atvaltas	Zsolt 107:9	atvaltas	Zsolt 107:9	biztos	atvaltas	Zsolt 107:9		ψυχὴν πεινῶσαν ἐνέπλησεν ἀγαθῶν: a Luk 1:53 megfelelője				
+G4138:5	zsoltar_szoegyezes	Zsolt 23:1	gep	atvaltas	Zsolt 24:1	atvaltas	Zsolt 24:1	biztos	atvaltas	Zsolt 24:1		ἡ γῆ καὶ τὸ πλήρωμα αὐτῆς: az 1Kor 10:26 idézete				
+G4138:8	zsoltar_szoegyezes	Zsolt 95:11	gep	atvaltas	Zsolt 96:11	atvaltas	Zsolt 96:11	biztos	atvaltas	Zsolt 96:11		ἡ θάλασσα καὶ τὸ πλήρωμα αὐτῆς: a tenger teljessége				
+G3456:3	zsoltar_szoegyezes	Zsolt 79:7	gep	atvaltas	Zsolt 80:7	atvaltas	Zsolt 80:7	biztos	atvaltas	Zsolt 80:7		ἐμυκτήρισαν ἡμᾶς – יִלְעֲגוּ				
+G5457:22	zsoltar_szoegyezes	Zsolt 88:16	gep	atvaltas	Zsolt 89:16	atvaltas	Zsolt 89:16	biztos	atvaltas	Zsolt 89:16		Orcád világosságánál járnak: ἐν τῷ φωτὶ … πορεύσονται, mint Jel 21:24				
+G5457:28	zsoltar_szoegyezes	Zsolt 103:2	gep	atvaltas	Zsolt 104:2	atvaltas	Zsolt 104:2	biztos	atvaltas	Zsolt 104:2		Isten világossággal veszi körül magát, mint öltözettel				
+G5302:6	zsoltar_szoegyezes	Zsolt 38:5	gep	atvaltas	Zsolt 39:5	atvaltas	Zsolt 39:5	biztos	atvaltas	Zsolt 39:5		Szó szerint: ἵνα γνῶ τί ὑστερῶ ἐγώ				
+G1157:3	zsoltar_szoegyezes	Zsolt 108:11	gep	atvaltas	Zsolt 109:11	atvaltas	Zsolt 109:11	biztos	atvaltas	Zsolt 109:11		δανειστής: az uzsorás foglalja le jószágát				
+G2118:2	zsoltar_szoegyezes	Zsolt 44:7	gep	atvaltas	Zsolt 45:7	atvaltas	Zsolt 45:7	biztos	atvaltas	Zsolt 45:7		ῥάβδος εὐθύτητος, a trónod örökkévaló; Zsid 1:8 idézi				
+G2409:15	zsoltar_szoegyezes	Zsolt 109:4	gep	atvaltas	Zsolt 110:4	atvaltas	Zsolt 110:4	biztos	atvaltas	Zsolt 110:4		Pap vagy te örökké Melkhisedek rendje szerint; Zsid 5:6				
+G1431:22	zsoltar_szoegyezes	Zsolt 34:19	gep	atvaltas	Zsolt 35:19	atvaltas	Zsolt 35:19	biztos	atvaltas	Zsolt 35:19		οἱ μισοῦντές με δωρεάν: ok nélkül gyűlölők, mint Ján 15:25				
+G1431:25	zsoltar_szoegyezes	Zsolt 34:7	gep	atvaltas	Zsolt 35:7	atvaltas	Zsolt 35:7	biztos	atvaltas	Zsolt 35:7		δωρεὰν ἔκρυψαν: ok nélkül vetettek hálót				
+G2719:20	zsoltar_szoegyezes	Zsolt 68:10	gep	atvaltas	Zsolt 69:10	atvaltas	Zsolt 69:10	biztos	atvaltas	Zsolt 69:10		A házadhoz való féltő szeretet emészt; Ján 2:17 idézi				
+G1459:8	zsoltar_szoegyezes	Zsolt 21:2	gep	atvaltas	Zsolt 22:2	atvaltas	Zsolt 22:2	biztos	atvaltas	Zsolt 22:2		Én Istenem, miért hagytál el: ἐγκατέλιπές με				
+G1781:18	zsoltar_szoegyezes	Zsolt 90:11	gep	atvaltas	Zsolt 91:11	atvaltas	Zsolt 91:11	biztos	atvaltas	Zsolt 91:11		Angyalainak parancsolt felőled: ἐντελεῖται περὶ σοῦ				
+G1372:18	zsoltar_szoegyezes	Zsolt 62:2	gep	atvaltas	Zsolt 63:2	atvaltas	Zsolt 63:2	biztos	atvaltas	Zsolt 63:2		Egyedül itt áll ἐδίψησεν: téged szomjúhoz lelkem				
+G0613:8	zsoltar_szoegyezes	Zsolt 118:19	gep	atvaltas	Zsolt 119:19	atvaltas	Zsolt 119:19	biztos	atvaltas	Zsolt 119:19		μὴ ἀποκρύψῃς ἀπ᾿ ἐμοῦ, héberül מִן: ne rejtsd el tőlem				
+G3556:3	zsoltar_szoegyezes	Zsolt 83:4	gep	atvaltas	Zsolt 84:4	atvaltas	Zsolt 84:4	biztos	atvaltas	Zsolt 84:4		A fecske fiai: τὰ νοσσία, héberül אֶפְרֹחֶיהָ				
+G5595:5	zsoltar_szoegyezes	Zsolt 79:6	gep	atvaltas	Zsolt 80:6	atvaltas	Zsolt 80:6	biztos	atvaltas	Zsolt 80:6		ψωμιεῖς ἡμᾶς ἄρτον δακρύων: kettős tárgyeset				
+G3053:5	zsoltar_szoegyezes	Zsolt 32:10	gep	atvaltas	Zsolt 33:10	nem_eldontheto		nem_eldontheto	nyitott			B és D egyaránt λογισμοί a מַחְשְׁבוֹת helyén; a mondat nem választ	nem_eldontheto		nem_eldontheto	E és F egyaránt λογισμοί = מַחְשְׁבוֹת; a mondat nem választ köztük
+G2663:8	zsoltar_szoegyezes	Zsolt 94:11	gep	atvaltas	Zsolt 95:11	atvaltas	Zsolt 95:11	biztos	atvaltas	Zsolt 95:11		Nem mennek be nyugalmamba: εἰς τὴν κατάπαυσίν μου				
+G2008:20	zsoltar_szoegyezes	Zsolt 105:9	gep	atvaltas	Zsolt 106:9	atvaltas	Zsolt 106:9	biztos	atvaltas	Zsolt 106:9		ἐπετίμησεν a Vörös-tengernek, héberül גָּעַר				
+G2008:21	zsoltar_szoegyezes	Zsolt 118:21	gep	atvaltas	Zsolt 119:21	atvaltas	Zsolt 119:21	biztos	atvaltas	Zsolt 119:21		ἐπετίμησας ὑπερηφάνοις, héberül גָּעַרְתָּ				
+G4151:6	zsoltar_szoegyezes	Zsolt 103:4	gep	atvaltas	Zsolt 104:4	atvaltas	Zsolt 104:4	biztos	atvaltas	Zsolt 104:4		Angyalait szelekké teszi: πνεύματα; Zsid 1:7 idézi				
+G4151:8	zsoltar_szoegyezes	Zsolt 32:6	gep	atvaltas	Zsolt 33:6	atvaltas	Zsolt 33:6	biztos	atvaltas	Zsolt 33:6		Szájának lehelete: τῷ πνεύματι τοῦ στόματος αὐτοῦ				
+G4151:135	zsoltar_szoegyezes	Zsolt 50:13	gep	atvaltas	Zsolt 51:13	atvaltas	Zsolt 51:13	biztos	atvaltas	Zsolt 51:13		Szent lelkedet ne vedd el: רוּחַ קָדְשְׁךָ				
+G4151:472	zsoltar_szoegyezes	Zsolt 105:33	gep	atvaltas	Zsolt 106:33	atvaltas	Zsolt 106:33	biztos	atvaltas	Zsolt 106:33		παρεπίκραναν τὸ πνεῦμα αὐτοῦ: megkeserítették				
+G3198:7	zsoltar_szoegyezes	Zsolt 109:4	gep	atvaltas	Zsolt 110:4	atvaltas	Zsolt 110:4	biztos	atvaltas	Zsolt 110:4		Melkhisedeket egyedül ez a vers nevezi meg				
+G3803:3	zsoltar_szoegyezes	Zsolt 90:3	gep	atvaltas	Zsolt 91:3	atvaltas	Zsolt 91:3	biztos	atvaltas	Zsolt 91:3		A madarász tőre: ἐκ παγίδος θηρευτῶν				
+G3803:6	zsoltar_szoegyezes	Zsolt 68:23	gep	atvaltas	Zsolt 69:23	atvaltas	Zsolt 69:23	biztos	atvaltas	Zsolt 69:23		Asztaluk legyen tőrré: εἰς παγίδα; Róm 11:9				
+G4990:11	zsoltar_szoegyezes	Zsolt 23:5	gep	atvaltas	Zsolt 24:5	atvaltas	Zsolt 24:5	biztos	atvaltas	Zsolt 24:5		παρὰ θεοῦ σωτῆρος αὐτοῦ: Isten mint szabadító				
+G4990:12	zsoltar_szoegyezes	Zsolt 26:1	gep	atvaltas	Zsolt 27:1	atvaltas	Zsolt 27:1	biztos	atvaltas	Zsolt 27:1		Az Úr világosságom és σωτήρ μου				
+G2902:36	zsoltar_szoegyezes	Zsolt 136:9	gep	atvaltas	Zsolt 137:9	atvaltas	Zsolt 137:9	biztos	atvaltas	Zsolt 137:9		κρατήσει: megragadja a kisdedeket				
+G1344:1	zsoltar_szoegyezes	Zsolt 72:13	gep	atvaltas	Zsolt 73:13	atvaltas	Zsolt 73:13	biztos	atvaltas	Zsolt 73:13		ἐδικαίωσα τὴν καρδίαν μου, héberül זִכִּיתִי לְבָבִי				
+G1344:10	zsoltar_szoegyezes	Zsolt 50:6	gep	atvaltas	Zsolt 51:6	atvaltas	Zsolt 51:6	biztos	atvaltas	Zsolt 51:6		ὅπως ἂν δικαιωθῇς ἐν τοῖς λόγοις σου; Róm 3:4				
+G3908:22	zsoltar_szoegyezes	Zsolt 30:6	gep	atvaltas	Zsolt 31:6	atvaltas	Zsolt 31:6	biztos	atvaltas	Zsolt 31:6		Kezedre bízom lelkemet: παραθήσομαι τὸ πνεῦμά μου				
+G0236:4	zsoltar_szoegyezes	Zsolt 105:20	gep	atvaltas	Zsolt 106:20	atvaltas	Zsolt 106:20	biztos	atvaltas	Zsolt 106:20		Felcserélték dicsőségüket: ἠλλάξαντο … ἐν, héberül וַיָּמִירוּ … בְּ				
+G2433:3	zsoltar_szoegyezes	Zsolt 78:9	gep	atvaltas	Zsolt 79:9	atvaltas	Zsolt 79:9	biztos	atvaltas	Zsolt 79:9		ἱλάσθητι ταῖς ἁμαρτίαις ἡμῶν: részes eset				
+G0863:46	zsoltar_szoegyezes	Zsolt 31:1	gep	atvaltas	Zsolt 32:1	atvaltas	Zsolt 32:1	biztos	atvaltas	Zsolt 32:1		ἀφέθησαν αἱ ἀνομίαι: Róm 4:7 idézi				
+G1387:4	zsoltar_szoegyezes	Zsolt 104:25	gep	atvaltas	Zsolt 105:25	atvaltas	Zsolt 105:25	biztos	atvaltas	Zsolt 105:25		τοῦ δολιοῦσθαι: álnokul cselekedjenek szolgáival				
+G1089:13	zsoltar_szoegyezes	Zsolt 33:9	gep	atvaltas	Zsolt 34:9	atvaltas	Zsolt 34:9	biztos	atvaltas	Zsolt 34:9		γεύσασθε … ὅτι χρηστὸς ὁ κύριος; 1Pét 2:3				
+G5011:10	zsoltar_szoegyezes	Zsolt 33:19	gep	atvaltas	Zsolt 34:19	atvaltas	Zsolt 34:19	biztos	atvaltas	Zsolt 34:19		τοὺς ταπεινοὺς τῷ πνεύματι szó szerint				
+G0601:12	zsoltar_szoegyezes	Zsolt 97:2	gep	atvaltas	Zsolt 98:2	atvaltas	Zsolt 98:2	biztos	atvaltas	Zsolt 98:2		Az Úr a népek előtt kijelentette igazságát: ἀπεκάλυψεν				
+G2281:18	zsoltar_szoegyezes	Zsolt 145:6	gep	atvaltas	Zsolt 146:6	atvaltas	Zsolt 146:6	biztos	atvaltas	Zsolt 146:6		Eget, földet, tengert teremtette: az egész világ körülírása				
+G4788:5	zsoltar_szoegyezes	Zsolt 30:9	gep	atvaltas	Zsolt 31:9	atvaltas	Zsolt 31:9	biztos	atvaltas	Zsolt 31:9		οὐ συνέκλεισάς με εἰς χεῖρας ἐχθροῦ szó szerint				
+G3352:2	zsoltar_szoegyezes	Zsolt 121:3	gep	atvaltas	Zsolt 122:3	atvaltas	Zsolt 122:3	biztos	atvaltas	Zsolt 122:3		ἡ μετοχὴ αὐτῆς: egyedül itt áll a szó				
+G3844:176	zsoltar_szoegyezes	Zsolt 44:8	gep	atvaltas	Zsolt 45:8	atvaltas	Zsolt 45:8	biztos	atvaltas	Zsolt 45:8		ἔχρισέν σε … παρὰ τοὺς μετόχους σου; Zsid 1:9				
+G1228:32	zsoltar_szoegyezes	Zsolt 108:6	gep	atvaltas	Zsolt 109:6	atvaltas	Zsolt 109:6	biztos	atvaltas	Zsolt 109:6		διάβολος álljon jobb keze felől				
+G1592:4	zsoltar_szoegyezes	Zsolt 34:16	gep	atvaltas	Zsolt 35:16	atvaltas	Zsolt 35:16	biztos	atvaltas	Zsolt 35:16		ἐξεμυκτήρισάν με, héberül לַעֲגֵי: csúfkodtak				
+G0340:2	zsoltar_szoegyezes	Zsolt 102:5	gep	atvaltas	Zsolt 103:5	atvaltas	Zsolt 103:5	biztos	atvaltas	Zsolt 103:5		ἀνακαινισθήσεται: megújul ifjúságod, mint a sasé				
+G2974:14	zsoltar_szoegyezes	Zsolt 37:14	gep	atvaltas	Zsolt 38:14	atvaltas	Zsolt 38:14	biztos	atvaltas	Zsolt 38:14		ὡσεὶ κωφός, héberül כְחֵרֵשׁ: mint a siket				
+G1971:7	zsoltar_szoegyezes	Zsolt 41:2	gep	atvaltas	Zsolt 42:2	atvaltas	Zsolt 42:2	biztos	atvaltas	Zsolt 42:2		ἐπιποθεῖ … ἐπὶ τὰς πηγάς: a szarvas kívánkozik				
+G4881:1	zsoltar_szoegyezes	Zsolt 25:9	gep	atvaltas	Zsolt 26:9	atvaltas	Zsolt 26:9	biztos	atvaltas	Zsolt 26:9		μὴ συναπολέσῃς μετὰ ἀσεβῶν τὴν ψυχήν μου				
+G0266:55	zsoltar_szoegyezes	Zsolt 39:7	gep	atvaltas	Zsolt 40:7	atvaltas	Zsolt 40:7	biztos	atvaltas	Zsolt 40:7		περὶ ἁμαρτίας a חֲטָאָה helyén; Zsid 10:6 idézi				
+G3403:13	zsoltar_szoegyezes	Zsolt 24:6	gep	atvaltas	Zsolt 25:6	atvaltas	Zsolt 25:6	biztos	atvaltas	Zsolt 25:6		Emlékezzél meg irgalmadról és kegyelmedről: τὰ ἐλέη σου				
+G3403:20	zsoltar_szoegyezes	Zsolt 24:7	gep	atvaltas	Zsolt 25:7	atvaltas	Zsolt 25:7	biztos	atvaltas	Zsolt 25:7		Ifjúságom vétkeiről ne emlékezzél: μὴ μνησθῇς				
+G2896:7	zsoltar_szoegyezes	Zsolt 21:6	gep	atvaltas	Zsolt 22:6	atvaltas	Zsolt 22:6	biztos	atvaltas	Zsolt 22:6		πρὸς σὲ ἐκέκραξαν: reduplikált aorisztosz				
+G2896:63	zsoltar_szoegyezes	Zsolt 33:7	gep	atvaltas	Zsolt 34:7	atvaltas	Zsolt 34:7	biztos	atvaltas	Zsolt 34:7		A szegény kiáltott, az Úr meghallgatta: ἐκέκραξεν				
+G2896:66	zsoltar_szoegyezes	Zsolt 106:13	gep	atvaltas	Zsolt 107:13	atvaltas	Zsolt 107:13	biztos	atvaltas	Zsolt 107:13		ἐκέκραξαν πρὸς κύριον szorultságukban				
+G3516:5	zsoltar_szoegyezes	Zsolt 18:8	gep	atvaltas	Zsolt 19:8	atvaltas	Zsolt 19:8	biztos	atvaltas	Zsolt 19:8		σοφίζουσα νήπια, héberül פֶּתִי: bölccsé teszi az együgyűt				
+G2590:37	zsoltar_szoegyezes	Zsolt 126:3	gep	atvaltas	Zsolt 127:3	atvaltas	Zsolt 127:3	biztos	atvaltas	Zsolt 127:3		Az anyaméh gyümölcse: τοῦ καρποῦ τῆς γαστρός, פְּרִי הַבָּטֶן				
+G1100:48	zsoltar_szoegyezes	Zsolt 125:2	gep	atvaltas	Zsolt 126:2	atvaltas	Zsolt 126:2	biztos	atvaltas	Zsolt 126:2		Nyelvünk megtelt vigadozással: ἡ γλῶσσα ἡμῶν ἀγαλλιάσεως				
+G1100:51	zsoltar_szoegyezes	Zsolt 38:4	gep	atvaltas	Zsolt 39:4	atvaltas	Zsolt 39:4	biztos	atvaltas	Zsolt 39:4		ἐλάλησα ἐν γλώσσῃ μου: nyelvemmel szólék				
+G3679:6	zsoltar_szoegyezes	Zsolt 68:10	gep	atvaltas	Zsolt 69:10	atvaltas	Zsolt 69:10	biztos	atvaltas	Zsolt 69:10		Gyalázóid gyalázásai rám hullanak: τῶν ὀνειδιζόντων σε; Róm 15:3				
+G1097:103	zsoltar_szoegyezes	Zsolt 94:10	gep	atvaltas	Zsolt 95:10	atvaltas	Zsolt 95:10	biztos	atvaltas	Zsolt 95:10		οὐκ ἔγνωσαν τὰς ὁδούς μου; Zsid 3:10 idézi				
+G1982:7	zsoltar_szoegyezes	Zsolt 90:4	gep	atvaltas	Zsolt 91:4	atvaltas	Zsolt 91:4	biztos	atvaltas	Zsolt 91:4		ἐπισκιάσει σοι, héberül יָסֶךְ: tollaival fedez be				
+G1982:8	zsoltar_szoegyezes	Zsolt 139:8	gep	atvaltas	Zsolt 140:8	atvaltas	Zsolt 140:8	biztos	atvaltas	Zsolt 140:8		ἐπεσκίασας ἐπὶ τὴν κεφαλήν μου, héberül סַכֹּתָה				
+G2518:18	zsoltar_szoegyezes	Zsolt 87:6	gep	atvaltas	Zsolt 88:6	atvaltas	Zsolt 88:6	biztos	atvaltas	Zsolt 88:6		καθεύδοντες ἐν τάφῳ: koporsóban fekvő holtak				
+G1110:13	zsoltar_szoegyezes	Zsolt 30:12	gep	atvaltas	Zsolt 31:12	atvaltas	Zsolt 31:12	biztos	atvaltas	Zsolt 31:12		φόβος τοῖς γνωστοῖς μου: ismerőseim félelme				
+G5442:9	zsoltar_szoegyezes	Zsolt 140:9	gep	atvaltas	Zsolt 141:9	atvaltas	Zsolt 141:9	biztos	atvaltas	Zsolt 141:9		φύλαξόν με ἀπὸ παγίδος: ἀπό mellett védelmezni				
+G5251:2	zsoltar_szoegyezes	Zsolt 96:9	gep	atvaltas	Zsolt 97:9	atvaltas	Zsolt 97:9	biztos	atvaltas	Zsolt 97:9		ὑπερυψώθης: igen felmagasztaltattál, szenvedő alak				
+G3004:2	zsoltar_szoegyezes	Zsolt 81:6	gep	atvaltas	Zsolt 82:6	atvaltas	Zsolt 82:6	biztos	atvaltas	Zsolt 82:6		ἐγὼ εἶπα θεοί ἐστε; Ján 10:34 idézi				
+G3004:5	zsoltar_szoegyezes	Zsolt 94:10	gep	atvaltas	Zsolt 95:10	atvaltas	Zsolt 95:10	biztos	atvaltas	Zsolt 95:10		καὶ εἶπα ἀεὶ πλανῶνται; Zsid 3:10 idézi				
+G3004:189	zsoltar_szoegyezes	Zsolt 13:1	gep	atvaltas	Zsolt 14:1	atvaltas	Zsolt 14:1	biztos	atvaltas	Zsolt 14:1		Azt mondja a balgatag szívében: אָמַר נָבָל בְּלִבּוֹ				
+G3353:6	zsoltar_szoegyezes	Zsolt 44:8	gep	atvaltas	Zsolt 45:8	atvaltas	Zsolt 45:8	biztos	atvaltas	Zsolt 45:8		παρὰ τοὺς μετόχους σου: társaid fölé; Zsid 1:9				
+G3573:2	zsoltar_szoegyezes	Zsolt 75:7	gep	atvaltas	Zsolt 76:7	atvaltas	Zsolt 76:7	biztos	atvaltas	Zsolt 76:7		ἐνύσταξαν a נִרְדָּם helyén				
+G4448:9	zsoltar_szoegyezes	Zsolt 11:7	gep	atvaltas	Zsolt 12:7	atvaltas	Zsolt 12:7	biztos	atvaltas	Zsolt 12:7		ἀργύριον πεπυρωμένον, héberül צָרוּף: megolvasztott ezüst				
+G5297:5	zsoltar_szoegyezes	Zsolt 68:8	gep	atvaltas	Zsolt 69:8	atvaltas	Zsolt 69:8	biztos	atvaltas	Zsolt 69:8		ὑπήνεγκα ὀνειδισμόν: gyalázatot viselek				
+G2795:6	zsoltar_szoegyezes	Zsolt 21:8	gep	atvaltas	Zsolt 22:8	atvaltas	Zsolt 22:8	biztos	atvaltas	Zsolt 22:8		ἐκίνησαν κεφαλήν, héberül יָנִיעוּ רֹאשׁ: gúnyos fejcsóválás				
+G1905:33	zsoltar_szoegyezes	Zsolt 136:3	gep	atvaltas	Zsolt 137:3	atvaltas	Zsolt 137:3	biztos	atvaltas	Zsolt 137:3		ἐπηρώτησαν ἡμᾶς … λόγους ᾠδῶν, héberül שְׁאֵלוּנוּ				
+G1909:1	zsoltar_szoegyezes	Zsolt 145:3	gep	atvaltas	Zsolt 146:3	atvaltas	Zsolt 146:3	valoszinu	atvaltas	Zsolt 146:3		Csak itt áll ἐπί durva lehelet előtt: ἐφ᾿ υἱούς, kézirati változat lehet				
+G1909:437	zsoltar_szoegyezes	Zsolt 68:10	gep	atvaltas	Zsolt 69:10	atvaltas	Zsolt 69:10	biztos	atvaltas	Zsolt 69:10		ὀνειδισμοὶ … ἐπέπεσαν ἐπ᾿ ἐμέ; Róm 15:3 idézi				
+G1909:462	zsoltar_szoegyezes	Zsolt 82:6	gep	atvaltas	Zsolt 83:6	atvaltas	Zsolt 83:6	biztos	atvaltas	Zsolt 83:6		Szövetséget kötöttek ellened: עָלֶיךָ בְּרִית יִכְרֹתוּ				
+G1909:464	zsoltar_szoegyezes	Zsolt 68:27	gep	atvaltas	Zsolt 69:27	atvaltas	Zsolt 69:28	biztos	atvaltas	Zsolt 69:28		ἀνομίαν ἐπὶ τὴν ἀνομίαν: egymásra halmozás, mint λύπη ἐπὶ λύπην	atvaltas	Zsolt 69:28	biztos	πρόσθες ἀνομίαν ἐπὶ τὴν ἀνομίαν: ugyanaz a szerkezet, mint λύπη ἐπὶ λύπην
+G3906:2	zsoltar_szoegyezes	Zsolt 36:12	gep	atvaltas	Zsolt 37:12	atvaltas	Zsolt 37:12	biztos	atvaltas	Zsolt 37:12		παρατηρήσεται ὁ ἁμαρτωλὸς τὸν δίκαιον: a gonosz lesi az igazat				
+G3973:3	zsoltar_szoegyezes	Zsolt 33:14	gep	atvaltas	Zsolt 34:14	atvaltas	Zsolt 34:14	biztos	atvaltas	Zsolt 34:14		παῦσον τὴν γλῶσσάν σου ἀπὸ κακοῦ; 1Pét 3:10				
+G1487:132	zsoltar_szoegyezes	Zsolt 94:11	gep	atvaltas	Zsolt 95:11	atvaltas	Zsolt 95:11	biztos	atvaltas	Zsolt 95:11		ὤμοσα … εἰ εἰσελεύσονται, héberül אִם				
+G4920:37	zsoltar_szoegyezes	Zsolt 13:2	gep	atvaltas	Zsolt 14:2	atvaltas	Zsolt 14:2	biztos	atvaltas	Zsolt 14:2		εἰ ἔστιν συνίων: van-e értelmes; Róm 3:11				
+G0721:7	zsoltar_szoegyezes	Zsolt 113:4	gep	atvaltas	Zsolt 114:4	atvaltas	Zsolt 114:4	biztos	atvaltas	Zsolt 114:4		ὡς ἀρνία προβάτων: a halmok szöktek, mint bárányok				
+G0721:8	zsoltar_szoegyezes	Zsolt 113:6	gep	atvaltas	Zsolt 114:6	atvaltas	Zsolt 114:6	biztos	atvaltas	Zsolt 114:6		ὡς ἀρνία προβάτων: ti halmok, mint bárányok				
+G1399:55	zsoltar_szoegyezes	Zsolt 88:4	gep	atvaltas	Zsolt 89:4	atvaltas	Zsolt 89:4	biztos	atvaltas	Zsolt 89:4		Δαυιδ τῷ δούλῳ μου: Isten szolgája				
+G5353:3	zsoltar_szoegyezes	Zsolt 18:5	gep	atvaltas	Zsolt 19:5	atvaltas	Zsolt 19:5	biztos	atvaltas	Zsolt 19:5		ἐξῆλθεν ὁ φθόγγος αὐτῶν; Róm 10:18 idézi				
+G4892:2	zsoltar_szoegyezes	Zsolt 25:4	gep	atvaltas	Zsolt 26:4	atvaltas	Zsolt 26:4	biztos	atvaltas	Zsolt 26:4		μετὰ συνεδρίου ματαιότητος: hivalkodók gyülekezete				
+G3051:5	zsoltar_szoegyezes	Zsolt 18:15	gep	atvaltas	Zsolt 19:15	atvaltas	Zsolt 19:15	biztos	atvaltas	Zsolt 19:15		τὰ λόγια τοῦ στόματός μου, héberül אִמְרֵי: ember szavai				
+G0018:15	zsoltar_szoegyezes	Zsolt 33:13	gep	atvaltas	Zsolt 34:13	atvaltas	Zsolt 34:13	biztos	atvaltas	Zsolt 34:13		ἡμέρας ἰδεῖν ἀγαθάς: jó napok; 1Pét 3:10				
+G1290:5	zsoltar_szoegyezes	Zsolt 146:2	gep	atvaltas	Zsolt 147:2	atvaltas	Zsolt 147:2	biztos	atvaltas	Zsolt 147:2		τὰς διασποράς, héberül נִדְחֵי: Izráel elűzöttei				
+G5544:2	zsoltar_szoegyezes	Zsolt 13:3	gep	atvaltas	Zsolt 14:3	atvaltas	Zsolt 14:3	biztos	atvaltas	Zsolt 14:3		ἠχρεώθησαν, οὐκ ἔστιν ποιῶν χρηστότητα; Róm 3:12				
+G4036:6	zsoltar_szoegyezes	Zsolt 41:6	gep	atvaltas	Zsolt 42:6	atvaltas	Zsolt 42:6	biztos	atvaltas	Zsolt 42:6		ἵνα τί περίλυπος εἶ ψυχή: miért csüggedsz el				
+G4036:7	zsoltar_szoegyezes	Zsolt 41:12	gep	atvaltas	Zsolt 42:12	atvaltas	Zsolt 42:12	biztos	atvaltas	Zsolt 42:12		ἵνα τί περίλυπος εἶ ψυχή: miért csüggedsz el				
+G3847:9	zsoltar_szoegyezes	Zsolt 100:3	gep	atvaltas	Zsolt 101:3	atvaltas	Zsolt 101:3	biztos	atvaltas	Zsolt 101:3		ποιοῦντας παραβάσεις ἐμίσησα: egyedül itt áll a szó				
+G5604:7	zsoltar_szoegyezes	Zsolt 17:5	gep	atvaltas	Zsolt 18:5	atvaltas	Zsolt 18:5	biztos	atvaltas	Zsolt 18:5		ὠδῖνες θανάτου a חֶבְלֵי מָוֶת helyén; A-ban Seol áll				
+G5604:8	zsoltar_szoegyezes	Zsolt 114:3	gep	atvaltas	Zsolt 116:3	atvaltas	Zsolt 116:3	biztos	atvaltas	Zsolt 116:3		ὠδῖνες θανάτου a חֶבְלֵי מָוֶת helyén				
+G1943:2	zsoltar_szoegyezes	Zsolt 31:1	gep	atvaltas	Zsolt 32:1	atvaltas	Zsolt 32:1	biztos	atvaltas	Zsolt 32:1		ἐπεκαλύφθησαν αἱ ἁμαρτίαι: vétke elfedeztetett; Róm 4:7				
+G0216:4	zsoltar_szoegyezes	Zsolt 37:14	gep	atvaltas	Zsolt 38:14	atvaltas	Zsolt 38:14	biztos	atvaltas	Zsolt 38:14		ὡσεὶ ἄλαλος: mint a néma				
+G1791:3	zsoltar_szoegyezes	Zsolt 68:8	gep	atvaltas	Zsolt 69:8	atvaltas	Zsolt 69:8	biztos	atvaltas	Zsolt 69:8		ἐκάλυψεν ἐντροπὴ τὸ πρόσωπόν μου: pironság borítja				
+G1791:4	zsoltar_szoegyezes	Zsolt 68:20	gep	atvaltas	Zsolt 69:20	atvaltas	Zsolt 69:20	biztos	atvaltas	Zsolt 69:20		τὴν ἐντροπήν μου: pirulásomat tudod				
+G2894:8	zsoltar_szoegyezes	Zsolt 80:7	gep	atvaltas	Zsolt 81:7	atvaltas	Zsolt 81:7	biztos	atvaltas	Zsolt 81:7		ἐν τῷ κοφίνῳ: kezei a kosártól megmenekültek				
+G3379:7	zsoltar_szoegyezes	Zsolt 90:12	gep	atvaltas	Zsolt 91:12	atvaltas	Zsolt 91:12	biztos	atvaltas	Zsolt 91:12		μήποτε προσκόψῃς, héberül פֶּן; Mt 4:6 idézi				
+G2768:9	zsoltar_szoegyezes	Zsolt 88:18	gep	atvaltas	Zsolt 89:18	atvaltas	Zsolt 89:18	biztos	atvaltas	Zsolt 89:18		ὑψωθήσεται τὸ κέρας ἡμῶν: szarvunk az erő jelképe				
+G2768:11	zsoltar_szoegyezes	Zsolt 17:3	gep	atvaltas	Zsolt 18:3	atvaltas	Zsolt 18:3	biztos	atvaltas	Zsolt 18:3		κέρας σωτηρίας μου: idvességem szarva				
+G4221:18	zsoltar_szoegyezes	Zsolt 15:5	gep	atvaltas	Zsolt 16:5	atvaltas	Zsolt 16:5	biztos	atvaltas	Zsolt 16:5		Az Úr részem és poharam: ποτηρίου, kedvező sors				
+G4221:19	zsoltar_szoegyezes	Zsolt 22:5	gep	atvaltas	Zsolt 23:5	atvaltas	Zsolt 23:5	biztos	atvaltas	Zsolt 23:5		Csordultig van poharam: τὸ ποτήριόν σου, jólét				
+G4221:21	zsoltar_szoegyezes	Zsolt 10:6	gep	atvaltas	Zsolt 11:6	atvaltas	Zsolt 11:6	biztos	atvaltas	Zsolt 11:6		ἡ μερὶς τοῦ ποτηρίου αὐτῶν: tűz és kénkő a gonoszoknak				
+G4221:22	zsoltar_szoegyezes	Zsolt 74:9	gep	atvaltas	Zsolt 75:9	atvaltas	Zsolt 75:9	biztos	atvaltas	Zsolt 75:9		Pohár az Úr kezében, a gonoszok isszák seprejét				
+G5592:5	zsoltar_szoegyezes	Zsolt 147:6	gep	atvaltas	Zsolt 147:17	atvaltas	Zsolt 147:17	biztos	atvaltas	Zsolt 147:17		ψύχους αὐτοῦ a קָרָתוֹ helyén: fagya előtt				
+G4839:2	zsoltar_szoegyezes	Zsolt 71:5	gep	atvaltas	Zsolt 72:5	atvaltas	Zsolt 72:5	biztos	atvaltas	Zsolt 72:5		συμπαραμενεῖ τῷ ἡλίῳ: a nappal együtt marad				
+G4376:7	zsoltar_szoegyezes	Zsolt 39:7	gep	atvaltas	Zsolt 40:7	atvaltas	Zsolt 40:7	biztos	atvaltas	Zsolt 40:7		θυσίαν καὶ προσφοράν, héberül מִנְחָה				
+G1474:2	zsoltar_szoegyezes	Zsolt 136:9	gep	atvaltas	Zsolt 137:9	atvaltas	Zsolt 137:9	biztos	atvaltas	Zsolt 137:9		ἐδαφιεῖ τὰ νήπιά σου: sziklához paskolja kisdedeidet				
