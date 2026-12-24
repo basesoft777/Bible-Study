@@ -10,6 +10,8 @@ logikája), és az E49 bekötése a `szabalyok.py`-ba. KI16-K: a `kesz`/`egyedi`
 mezőjének és a kódbeli értéknek a módosítása, a befagyasztott leltár (új tábla, új kódbeli szótár, KEZI-sor, levett tábla),
 a két kivételtábla (osztály, besorolta, hatókör, régi sor) és a jelentés első sora („Hibajavítás (ok)”, szakasz-első sor, foltszám, „0 találat”). Futtatás: python eszkozok/teszt_folt_kapu.py
 """
+import contextlib
+import io
 import os
 import shutil
 import subprocess
@@ -609,6 +611,95 @@ class FoltKapuTeszt(unittest.TestCase):
         self.assertEqual(h[0][0], SECE)
         self.assertIn('ok nélkül', h[0][2])
         self.assertIn('G0001|a', h[0][2])
+
+
+class Javitoreteg(unittest.TestCase):
+    """F241-KI26.1: betöltés és megjelenítés között nincs javítás, nincs cikkazonosítós feltétel, üres javítótábla."""
+
+    def setUp(self):
+        self.d = tempfile.mkdtemp(prefix='javitoreteg_')
+        self.ir('adat/motivumok.tsv', 'id\tazonossag_tipusa\nHAMART-001\tlexikai\n')
+        self.ir(SECE, SECE_FEJ + '\n')
+        self.ir('eszkozok/lapgen/bemenet/minta.py', '"""sece_javitas, HAMART-001 a docstringben."""\n# HAMART-001 megjegyzés\n')
+
+    def tearDown(self):
+        shutil.rmtree(self.d, ignore_errors=True)
+
+    def ir(self, ut, szoveg):
+        p = os.path.join(self.d, *ut.split('/'))
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(szoveg)
+
+    def mod(self, mod):
+        self.ir('adat/kapu_modok.tsv', 'kapcsolo\tmod\tmeddig\tszerkeszto_szava\tdatum\njavitoreteg\t%s\tx\ty\t2026-12-24\n' % mod)
+
+    def fut(self):
+        ki = io.StringIO()
+        with contextlib.redirect_stdout(ki), contextlib.redirect_stderr(ki):
+            rc = FK.javitoreteg_futtat(self.d)
+        return rc, ki.getvalue()
+
+    def test_tiszta_zold(self):
+        rc, ki = self.fut()
+        self.assertEqual(rc, 0, ki)
+        self.assertIn('0 lelet', ki)
+
+    def test_nem_ures_javitotabla_bukik_soraival_es_olvasoival(self):
+        self.ir(SECE, SECE_FEJ + '\nG1\ta\tb\tok\tmanual\nG2\ta\tb\tok\tmanual\n')
+        self.ir('eszkozok/olvas.py', "UT = 'adat/sece_javitas.tsv'\n")
+        rc, ki = self.fut()
+        self.assertEqual(rc, 1, ki)
+        self.assertIn('HIBA  %s:0  a javítótábla nem üres: 2 sor' % SECE, ki)
+        self.assertIn('eszkozok/olvas.py:1', ki)
+
+    def test_figyelmeztet_modban_nem_bukik(self):
+        self.ir(SECE, SECE_FEJ + '\nG1\ta\tb\tok\tmanual\n')
+        self.mod('figyelmeztet')
+        rc, ki = self.fut()
+        self.assertEqual(rc, 0, ki)
+        self.assertIn('FIGYELMEZTETÉS  %s:0' % SECE, ki)
+        self.mod('bukik')
+        self.assertEqual(self.fut()[0], 1)
+        self.mod('talan')
+        self.assertEqual(self.fut()[0], 2)
+
+    def test_javitas_a_megjelenitesi_uton_bukik(self):
+        for ut, kod in (('eszkozok/lapgen/bemenet/minta.py', 'def f(b):\n    return b.b82_sece_javitas()\n'),
+                        ('eszkozok/olvaso_szerver/minta.py', "SQL = 'SELECT * FROM thayer_forras_javitas'\n"),
+                        ('eszkozok/sqlite_epit.py', 'import lsj_forras_javit as LJ\n')):
+            with self.subTest(ut=ut):
+                self.ir(ut, kod)
+                rc, ki = self.fut()
+                self.assertEqual(rc, 1, ki)
+                self.assertIn('HIBA  %s:' % ut, ki)
+                self.ir(ut, 'x = 1\n')
+                self.assertEqual(self.fut()[0], 0)
+
+    def test_importalt_modulban_is_bukik(self):
+        self.ir('eszkozok/segito.py', "T = 'adat/sece_javitas.tsv'\n")
+        self.assertEqual(self.fut()[0], 0)        # a megjelenítési úton kívül nem lelet
+        self.ir('eszkozok/lapgen/bemenet/minta.py', 'import segito\n')
+        rc, ki = self.fut()
+        self.assertEqual(rc, 1, ki)
+        self.assertIn('HIBA  eszkozok/segito.py:1', ki)
+
+    def test_cikkazonositos_feltetel_bukik(self):
+        for kod in ("if lap == 'HAMART-001':\n    pass\n", "UJ = frozenset({'HAMART-001'})\n", "D = {('HAMART-001', 'x'): 1}\n",
+                    "SQL = \"SELECT 1 FROM e WHERE e.id='HAMART-001'\"\n", "PELDA = 'HAMART-001'\n"):
+            for ut in ('eszkozok/lapgen/bemenet/minta.py', 'eszkozok/olvaso_szerver/minta.py'):
+                with self.subTest(kod=kod, ut=ut):
+                    self.ir(ut, kod)
+                    rc, ki = self.fut()
+                    self.assertEqual(rc, 1, ki)
+                    self.assertIn('cikkazonosítós feltétel', ki)
+                    self.ir(ut, 'x = 1\n')
+
+    def test_javito_nevu_fuggveny_csak_jelzes(self):
+        self.ir('eszkozok/lapgen/bemenet/minta.py', 'x = nevelo_javit(1)\n')
+        rc, ki = self.fut()
+        self.assertEqual(rc, 0, ki)
+        self.assertIn('JELZÉS', ki)
 
 
 if __name__ == '__main__':

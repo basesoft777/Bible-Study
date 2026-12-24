@@ -650,6 +650,8 @@ jobs:
         run: python eszkozok/teszt_lapgen_helyszam.py
       - name: F294 folt-kapu (E49) teszt
         run: python eszkozok/teszt_folt_kapu.py
+      - name: F241-KI26.1 javitoreteg-kapu
+        run: python eszkozok/folt_kapu.py --javitoreteg
       - name: F241 bemenet-teljesseg kapu teszt
         run: python eszkozok/teszt_bemenet_teljesseg.py
       - name: F241 ures szakasz kapu teszt

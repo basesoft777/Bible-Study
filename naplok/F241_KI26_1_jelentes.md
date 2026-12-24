@@ -1,0 +1,45 @@
+# F241 KI26.1 -- a záró kapuk kódja (beírás előtt)
+
+Mért lelet: a javítóréteg-kapu a mai fán 28 leletet és 20 jelzést ad (7 nem üres javítótábla, 11 javítótáblát említő megjelenítési modul, 10 cikkazonosítós lelet); a lapmérő `--ki18-kapu` a TEREMT-001 és az ANTROP-001 lapon 5 és 1 találatot mutat (mind L11-SORREND, ma még `nyitott` ok, ezért F4 csak `--ki18-kapu`-nál).
+
+Modell: claude-sonnet-5-6 (a kért modell). Lapgenerálás és lapgen-tesztsor nem futott.
+
+## Kapu 1 -- nulla-mérce négy lapra (D98), módja: bukik (a meglévő E56 bővítése)
+- `eszkozok/lap_hibaszam.py`: `LAPOK_MERCE` (HAMART-001, ISTENTISZT-001, TEREMT-001, ANTROP-001) az F4-ben, a kivételtábla F7-ében és ezzel az F9-ben; `LAPOK_KIADANDO` változatlan (kimaradt-tiltás, `--meres`/kilépési kód).
+- Hozzáadás a brief betűjén túl: `--ki18-kapu` F4, ha a mérce lapja nincs mérve (kimaradt vagy nincs a motívumok közt).
+- `teszt_lap_hibaszam.py`: új `T12NullaMerce` (6 teszt; a régi kóddal 4 bukik); két meglévő teszt az új mércéhez igazítva (`test_bukik_kesz_ok_a_teremt_lapon`, `test_kivetel_nem_engedi_a_novekedest`).
+
+## Kapu 2 -- javítóréteg-kapu, módja: figyelmeztet (`adat/kapu_modok.tsv` `javitoreteg`)
+- `python eszkozok/folt_kapu.py --javitoreteg`, a CI-ben külön lépés. `bukik` vagy hiányzó sor: kilépési kód 1.
+- T: nem üres javítótábla (sorszám és olvasók). O: megjelenítési modul javítótáblát említ (név, azonosító, import, literál). C: cikkazonosítós feltétel. J: javító nevű függvény hívása, csak jelzés.
+- Próbasértéses tesztek: `teszt_folt_kapu.Javitoreteg` (7 teszt).
+- E44 miatt az `IRANY.md`-ben `kapcsoló: javitoreteg (figyelmeztet)` jelölő.
+- A kapcsolótábla `szerkeszto_szava` mezője a D56 terv-jóváhagyó mondata; a `figyelmeztet` induló mód kapitányi döntés, ezt a mező kimondja.
+
+## Nem üres javítótáblák (sor)
+| tábla | sor |
+|---|---|
+| adat/lsj_forras_javitas.tsv | 1024 |
+| adat/szotar_hu_javitas.tsv | 974 |
+| konkordancia/Karoli_versmegfeleltetes_javitas.tsv | 436 |
+| adat/bdb_igehely_javitas.tsv | 93 |
+| adat/lxx_strong_javitas.tsv | 35 |
+| konkordancia/BDB_etimologia_kezi_hatarok.tsv | 26 |
+| adat/thayer_forras_javitas.tsv | 15 |
+
+Üres: `adat/sece_javitas.tsv` (0 sor), de a `lapgen/bemenet/szotari.py` még olvassa (O-lelet). Az olvasókat a kapu kimenete soronként kiírja.
+
+## Nem készült el, a brief körén kívül
+A KI26.1 sorából: az "elszámolatlan lezárt mérés" kapu, az üres táblák törlése, a sorrend-szabály helye.
+
+## Korlátok
+- A javítás statikus, név szerinti keresés: a nem táblanevű javító függvény (például `bdb_rovidites`) csak akkor látszik, ha a neve "javit"-ot tartalmaz, és akkor is csak jelzés.
+- A `bukik`-ra váltáshoz a kapcsolótábla és az `IRANY.md` jelölője együtt változik.
+
+## Tartalmi kérdések (nem döntöttem)
+1. `BDB_etimologia_kezi_hatarok.tsv` (kézi határok, a `_kezi` mintára esik): javítóréteg-e, vagy bemenő adat?
+2. `adat/bdb_igehely_javitas.tsv` (93 sor) a KI26.1 írható listáján nincs: ki üríti?
+3. A `sqlite_epit.py` 4 cikkazonosítós helye adatbázis-önpróba: kivétel-e a feltétel-tilalom alól? A terv 3. pontja hat ilyen feltételről ír, "szöveget egyik sem javít"; a `lexikon_general.py` 872., 3830., 7032. sora viszont megjelenítést vezérel.
+4. `general.py:846` (HAMART-001) is lelet: a generátor belépőpontja beletartozik-e?
+5. A J-jelzések közül melyik adatjavítás (például `nevelo_javit`, `geresh_javit` nem az)? Ami az, a `bukik` előtt leletté kell tenni.
+6. A `kiejtes_kivetelek`, `kiejtes_heber_kivetelek`, `sece_homonim_alsor` kivételtáblát a kapu nem tekinti javítótáblának: jó-e így?
