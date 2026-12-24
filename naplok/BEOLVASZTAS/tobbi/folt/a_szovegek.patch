@@ -1,0 +1,33 @@
+diff --git a/eszkozok/lsj_forras_javit.py b/eszkozok/lsj_forras_javit.py
+index e0f2f0389..94b561340 100644
+--- a/eszkozok/lsj_forras_javit.py
++++ b/eszkozok/lsj_forras_javit.py
+@@ -2,13 +2,13 @@
+ 
+ A `konkordancia/LSJ_teljes.tsv` az Eliran Wong-modulból származik (`naplok/LSJ_PERSEUS_OSSZEVETES_2026-11-24.md`); sorai közül
+ 942 nem LSJ-szöveg, hanem a modul készítőjének pótszövege (név-helyőrző, Strong-mondat; `naplok/LSJ_HIBAOSZTALYOK_2026-11-24.md`).
+-A nyers tábla érintetlen marad; a javítás sora a Strong-számhoz rendel egy döntést:
++A javítás sora a Strong-számhoz rendel egy döntést (a KI23.3 beírása óta a döntés szövege a nyers táblában is benne áll):
+ 
+   `perseus_csere` — a Strong lemmájával azonos kulcsú Perseus-LSJ-szócikk szövege kerül a szócikk helyére;
+   `nincs_szocikk` — a Perseus-LSJ-ben nincs önálló szócikk erre a lemmára: az `lsj` tábla sora üres szöveggel marad, az olvasó
+                     ezt mondja ki, szöveget nem ad.
+ 
+-A `sqlite_epit.py` az `lsj` tábla építésekor alkalmazza (`alkalmaz`: a csere szövege a helyére kerül, a `nincs_szocikk` sor szövege üres); a sor `modul_hash` mezője az eredeti modul-szöveg
++A `sqlite_epit.py` az `lsj` tábla építésekor alkalmazza (`alkalmaz`: a csere szövege a helyére kerül, a `nincs_szocikk` sor szövege üres); a sor `modul_hash` mezője a nyers tábla mai cellájának
+ lenyomata: ha a nyers sor megváltozik, az építés megáll (a döntést újra kell vizsgálni).
+ 
+ Használat:
+diff --git a/konkordancia/Karoli_kereszthivatkozasok_README.md b/konkordancia/Karoli_kereszthivatkozasok_README.md
+index 0d60d7879..722628e96 100644
+--- a/konkordancia/Karoli_kereszthivatkozasok_README.md
++++ b/konkordancia/Karoli_kereszthivatkozasok_README.md
+@@ -88,6 +88,8 @@ fájlból — nincs üres sor.
+ 
+ ## Forráshiba: másolt jegyzet-listák (N-F156a, 2026-11-02)
+ 
++**A KI23.3 beírása óta** a tábla csak a MEK szkennel megerősített sorokat tartalmazza (`naplok/BEOLVASZTAS/tobbi/SORNAPLO.md`; visszavonás a sornaplóból). Az alábbi leírás a beírás előtti, forráshoz hű táblára vonatkozik.
++
+ A tábla a forrás XML-hez **hű**: az `eszkozok/karoli_kh_osis_konverzio.py` (a fenti módszer újraírása) a HunKar
+ commit `0e244494dd190e4a6b132c1afddfa307e73792f8` `hunkaroli_rev.osis.xml`-jéből mind a 32 407 sort a jelenlegi táblával soronként
+ azonosan állítja elő (0 eltérés). A hiba a **forrásban** van: sok vershez a jegyzet másik vers listáját hordozza (pl. `Act.2.18`–`2.47`
