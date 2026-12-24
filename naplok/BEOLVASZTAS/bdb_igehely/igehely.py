@@ -94,32 +94,78 @@ def hivatkozasok(strong):
 
 
 LINK = re.compile(r'data-ref="([^"]+)"')
+LINKF = re.compile(r'<a\b[^>]*?data-ref="([^"]+)"[^>]*>(.*?)</a>', re.S)
+DREF = re.compile(r' (\d+):(\d+)(?:-[\d:]+)?$')
+EGYFEJEZETES = ('Obadiah',)
 _ILL = {}
+_LINKEK = {}
+
+
+def linkek(strong):
+    """A Sefaria-szócikkek linkjei: [(fájl, [(vers, felirat_jo, felirat, (szöveg, kezdet, vég))])]. A `felirat_jo` azt mondja,
+    hogy a link KIÍRT száma (fejezet:vers, vagy puszta vers a megelőző felirat fejezetével) a link céljának száma-e: a tanú a
+    mű kiírt szava, nem a linkelés (a `data-ref` javított lehet)."""
+    if strong not in _LINKEK:
+        ki = []
+        for rid, hw, t, fajl in sefaria().get(snum(strong), []):
+            # `fej`: az utoljára kiírt fejezet (a megelőző hivatkozásé, a specifikáció szerint). `kfej`: ugyanez úgy, hogy a
+            # zárójelben álló hivatkozás fejezete a zárójel után nem öröklődik; csak a jelentés különbség-listájához
+            L, fej, kfej, verem, eddig = [], None, None, [], 0
+            for m in LINKF.finditer(t):
+                for jel in re.findall(r'[()]', re.sub('<[^>]+>', '', t[eddig:m.start()])):
+                    if jel == '(':
+                        verem.append(kfej)
+                    elif verem:
+                        kfej = verem.pop()
+                eddig = m.end()
+                v = ST.ref_versek(m.group(1))
+                q = pv(v[0]) if v else None
+                felirat = re.sub(r'\s+', ' ', re.sub('<[^>]+>', '', m.group(2))).strip()
+                tiszta = felirat.split('(')[0]
+                cv = CVF.search(tiszta)
+                szamok = re.findall(r'\d+', tiszta)
+                kirt = None
+                if cv:
+                    irt = kirt = (int(cv.group(1)), int(cv.group(2)))
+                    fej = kfej = irt[0]
+                elif szamok:
+                    egy = 1 if m.group(1).startswith(EGYFEJEZETES) else None
+                    irt, kirt = (egy or fej, int(szamok[-1])), (egy or kfej, int(szamok[-1]))
+                else:
+                    irt = None
+                if not q:
+                    continue
+                d = DREF.search(m.group(1))
+                cel = (int(d.group(1)), int(d.group(2))) if d else ()
+                L.append((q, irt == cel, felirat, (t, m.start(), m.end()), kirt == cel))
+            if L:
+                ki.append((fajl, L))
+        _LINKEK[strong] = ki
+    return _LINKEK[strong]
 
 
 def illeszt(strong):
-    """i -> (a Sefaria hivatkozása ugyanazon a ponton, fájl, 'egyenlo' | 'csere')"""
+    """i -> (a Sefaria hivatkozása ugyanazon a ponton, fájl, 'egyenlo' | 'csere' | 'cv', a felirat jó-e, a felirat,
+    (a szöveg, a link kezdete, vége), jó volna-e a zárójelen kívüli fejezettel)"""
     if strong in _ILL:
         return _ILL[strong]
     mi = [x['vers'] for x in hivatkozasok(strong)]
     ki = {}
-    for rid, hw, t, fajl in sefaria().get(snum(strong), []):
-        L = [q for q in (pv(v[0]) for m in LINK.finditer(t) for v in [ST.ref_versek(m.group(1))] if v) if q]
-        if not L:
-            continue
+    for fajl, K in linkek(strong):
+        L = [x[0] for x in K]
         ops = difflib.SequenceMatcher(None, mi, L, autojunk=False).get_opcodes()
         for n, (t_, a, b, c, d) in enumerate(ops):
             if t_ == 'equal':
                 for i in range(b - a):
-                    ki[a + i] = (L[c + i], fajl, 'egyenlo')
+                    ki[a + i] = (L[c + i], fajl, 'egyenlo') + K[c + i][1:]
             elif t_ == 'replace' and b - a == d - c and 0 < n < len(ops) - 1 and b - a <= 3:
                 for i in range(b - a):
-                    ki.setdefault(a + i, (L[c + i], fajl, 'csere'))
+                    ki.setdefault(a + i, (L[c + i], fajl, 'csere') + K[c + i][1:])
         # csak a könyvnév más, a fejezet:vers sorozat legalább három egymást követő helyen azonos
         for m in difflib.SequenceMatcher(None, [x and x[1:] for x in mi], [x[1:] for x in L], autojunk=False).get_matching_blocks():
             if m.size >= 3:
                 for i in range(m.size):
-                    ki.setdefault(m.a + i, (L[m.b + i], fajl, 'cv'))
+                    ki.setdefault(m.a + i, (L[m.b + i], fajl, 'cv') + K[m.b + i][1:])
     _ILL[strong] = ki
     return ki
 
@@ -236,6 +282,11 @@ def itel(strong, i):
     # az 1. vak kör lelete (H1137): „3 Ezra 5:26” = az apokrif 3Ezsdrás; a számot a könyvnév elől nem választjuk el
     if d in CSOPORT and re.match(r'(Ezra|Macc|Esdr)', x['nyers']) and re.search(r'(?:^|[\s(])[1-4] $', s[:x['poz']][-4:]):
         d = 'apokrif könyv lehet (szám áll a könyvnév előtt)'
+    r['felirat'] = q[4] if q else ''
+    if d in CSOPORT and r['sef'] == 'más' and not q[3]:
+        if q[6]:
+            r['felirat'] += ' (a zárójelen kívüli fejezettel az új számot írná)'
+        d = 'a Sefaria kiírt szövege a mait írja, csak a linkje javított'
     r['d'] = d
     return r
 
@@ -246,7 +297,7 @@ KONYV_EN = {'1Móz': 'Gen', '2Móz': 'Exod', '3Móz': 'Lev', '4Móz': 'Num', '5M
             'Neh': 'Neh', 'Eszt': 'Esth', 'Jób': 'Job', 'Zsolt': 'Psa', 'Péld': 'Prov', 'Préd': 'Eccl', 'Én': 'Song', 'Ézs': 'Isa',
             'Jer': 'Jer', 'JSir': 'Lam', 'Ez': 'Ezek', 'Dán': 'Dan', 'Hós': 'Hosea', 'Jóel': 'Joel', 'Ámós': 'Amos', 'Abd': 'Obad',
             'Jón': 'Jonah', 'Mik': 'Micah', 'Náh': 'Nahum', 'Hab': 'Hab', 'Sof': 'Zeph', 'Hag': 'Hag', 'Zak': 'Zech', 'Mal': 'Mal'}
-CV = re.compile(r'(\d+):(\d+)')
+CV = CVF = re.compile(r'(\d+):(\d+)')
 
 
 def uj_nyers(x, uj):
@@ -420,14 +471,14 @@ def futtat():
             ki.append([strong, r['sorszam'], i, regi_, n if not ak else '', k, db, st(v), st(uj) if uj else '',
                        'igen' if r['letezik'] else 'nem', r['d'], cs if not ak else 'nyitott', ak, kis, r['mod'], r['sef'], r['fajl'],
                        '|'.join(st(z) for z in r['csere']), '%s:%s' % (a['osztaly'], a['uj']) if a else '',
-                       b['dontes'] if b else '', r['kornyezet']])
+                       b['dontes'] if b else '', r['kornyezet'], r['felirat']])
         for kk, (regi_, n, k, db, ak, kis) in V.items():
             if isinstance(kk, str):
                 j = int(kk[1:])
                 ki.append([strong, H[j]['sorszam'], j, regi_, n, k, db, st(H[j]['vers']), st(H[j]['vers']), 'igen',
-                           'kísérő: a mai könyvnév kiírása', 'KISERO', '', kis, H[j]['mod'], '', '', '', '', '', ''])
+                           'kísérő: a mai könyvnév kiírása', 'KISERO', '', kis, H[j]['mod'], '', '', '', '', '', '', ''])
     fej = ['strong', 'sorszam', 'hiv', 'regi', 'uj', 'hanyadik', 'darab', 'regi_vers', 'uj_vers', 'letezik', 'dontes', 'csoport', 'akadaly',
-           'kiseret', 'konyv', 'sefaria', 'sefaria_fajl', 'szamcsere', 'ki229', 'regi_dontes', 'kornyezet']
+           'kiseret', 'konyv', 'sefaria', 'sefaria_fajl', 'szamcsere', 'ki229', 'regi_dontes', 'kornyezet', 'sefaria_felirat']
     ir('igehely_osszes.tsv', 'a BDB azon igehelyei, ahol a szócikk szava nincs a versben (a „mai jó” ítéletek nélkül)', BEM, fej, ki)
     for k, n in c.most_common():
         print('   ', n, k)

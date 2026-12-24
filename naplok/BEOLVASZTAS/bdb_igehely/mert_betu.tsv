@@ -1,0 +1,30 @@
+# proveniencia: scope=a mért tanúk soronkénti eredménye | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv@f1bbff0f63c4 | ts=2026-12-24
+kulcs	strong	sorszam	regi	uj	sefaria_idezet	sefaria_fajl	vers	vers_idezet
+szotar=BDB|strong=H5012|entry_id=H5012|jelentes_szam=teljes|mezo=forditas_hu	H5012	6	וֶאַמַדְתָּ	וֶאַמַרְתָּ	וְאָמַרְתָּ	7401e11964f17f24bf379f9a87c233e5.json		
+strong=H5844|sorszam=4	H5844	4	׳חָרְמָּה	׳חָרְפָּה	חֶרְפָּה	5479c5da79cc3da103e2a082baa8ac43.json		
+szotar=BDB|strong=H5844|entry_id=H5844|jelentes_szam=sz4|mezo=forditas_hu	H5844	4	׳חָרְמָּה	׳חָרְפָּה	חֶרְפָּה	5479c5da79cc3da103e2a082baa8ac43.json		
+strong=H6430|sorszam=2	H6430	2	׳בַּמּ	׳בַּפּ	בַּפּ׳	99c22ac1b8ad21b78c039679cf62acd0.json		
+strong=H6430|sorszam=2	H6430	2	׳הַמּ	׳הַפּ	הַפּ׳	99c22ac1b8ad21b78c039679cf62acd0.json		
+szotar=BDB|strong=H6430|entry_id=H6430|jelentes_szam=teljes|mezo=forditas_hu	H6430	2	׳בַּמּ	׳בַּפּ	בַּפּ׳	99c22ac1b8ad21b78c039679cf62acd0.json		
+szotar=BDB|strong=H6430|entry_id=H6430|jelentes_szam=teljes|mezo=forditas_hu	H6430	2	׳הַמּ	׳הַפּ	הַפּ׳	99c22ac1b8ad21b78c039679cf62acd0.json		
+szotar=BDB|strong=H7489|entry_id=H7489|jelentes_szam=teljes|mezo=forditas_hu	H7489	4	גְרוֺלֶה	גְדוֺלֶה	גְדוֹלָה	18aeac21e4952511130b3a3554c5fcde.json		
+strong=H6306|sorszam=4	H6306	4	׳מּ	׳פּ	פּ׳	585a0563152eb40a76c0e71b6065db39.json		
+szotar=BDB|strong=H6306|entry_id=H6306|jelentes_szam=sz4|mezo=forditas_hu	H6306	4	׳מּ	׳פּ	פּ׳	585a0563152eb40a76c0e71b6065db39.json		
+strong=H6511|sorszam=2	H6511	2	׳הַמּ	׳הַפּ	הַפּ׳	0fef48d10b05c6ef7e0794b915ec13a9.json		
+szotar=BDB|strong=H6511|entry_id=H6511|jelentes_szam=sz2|mezo=forditas_hu	H6511	2	׳הַמּ	׳הַפּ	הַפּ׳	0fef48d10b05c6ef7e0794b915ec13a9.json		
+strong=H6572|sorszam=3	H6572	3	׳מּ	׳פּ	פ׳	82eab521a86775da7fe8a35a35e222c9.json		
+szotar=BDB|strong=H6572|entry_id=H6572|jelentes_szam=sz3|mezo=forditas_hu	H6572	3	׳מּ	׳פּ	פ׳	82eab521a86775da7fe8a35a35e222c9.json		
+strong=H6573|sorszam=2	H6573	2	׳מּת	׳פּת	פת׳	82eab521a86775da7fe8a35a35e222c9.json		
+strong=H6573|sorszam=2	H6573	2	׳מַּר	׳פַּר	פַּר׳	82eab521a86775da7fe8a35a35e222c9.json		
+szotar=BDB|strong=H6573|entry_id=H6573|jelentes_szam=sz2|mezo=forditas_hu	H6573	2	׳מּת	׳פּת	פת׳	82eab521a86775da7fe8a35a35e222c9.json		
+szotar=BDB|strong=H6573|entry_id=H6573|jelentes_szam=sz2|mezo=forditas_hu	H6573	2	׳מַּר	׳פַּר	פַּר׳	82eab521a86775da7fe8a35a35e222c9.json		
+strong=H6663|sorszam=6	H6663	6	׳מִשְׁמְּטֵייֿ	׳מִשְׁפְּטֵייֿ	מִשְׁפְּטֵי	3170eaca7b9249e5a811667b6fad8680.json		
+szotar=BDB|strong=H6663|entry_id=H6663|jelentes_szam=sz6|mezo=forditas_hu	H6663	6	׳מִשְׁמְּטֵייֿ	׳מִשְׁפְּטֵייֿ	מִשְׁפְּטֵי	3170eaca7b9249e5a811667b6fad8680.json		
+strong=H7588|sorszam=3	H7588	3	׳מּ	׳פּ	פ׳	8496e30400461359f0bd029eb0f7e8a3.json		
+szotar=BDB|strong=H7588|entry_id=H7588|jelentes_szam=sz3|mezo=forditas_hu	H7588	3	׳מּ	׳פּ	פ׳	8496e30400461359f0bd029eb0f7e8a3.json		
+strong=H8064|sorszam=7	H8064	7	נִמְּתְּחוּ	נִפְּתְּחוּ			Ez 1:1	נִפְתְּחוּ֙
+szotar=BDB|strong=H8064|entry_id=H8064|jelentes_szam=sz7|mezo=forditas_hu	H8064	7	נִמְּתְּחוּ	נִפְּתְּחוּ			Ez 1:1	נִפְתְּחוּ֙
+strong=H4782|sorszam=2	H4782	2	מְרֹרַךְ	מְרֹדַךְ	מְרֹדַךְ	4585dd088c8f2207b698f9310ec840ca.json		
+szotar=BDB|strong=H4782|entry_id=H4782|jelentes_szam=teljes|mezo=forditas_hu	H4782	2	מְרֹרַךְ	מְרֹדַךְ	מְרֹדַךְ	4585dd088c8f2207b698f9310ec840ca.json		
+strong=H5012|sorszam=6	H5012	6	וֶאַמַדְתָּ	וֶאַמַרְתָּ	וְאָמַרְתָּ	7401e11964f17f24bf379f9a87c233e5.json		
+strong=H7489|sorszam=4	H7489	4	גְרוֺלֶה	גְדוֺלֶה	גְדוֹלָה	18aeac21e4952511130b3a3554c5fcde.json		

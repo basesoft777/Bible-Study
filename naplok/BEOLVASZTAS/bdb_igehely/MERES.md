@@ -1,0 +1,14 @@
+# KI23.5 — a mért tanúk mérése (a `csere_ir.py` állítja elő; kézzel nem szerkeszthető)
+
+# proveniencia: scope=a mért módszerek számpárjai | forras=szorend_meres.tsv@60b13f39d848 + betu_meres.tsv@61d2b459d631 + vak/eredmeny.tsv@fc2e4b6f4ceb | ts=2026-12-24
+
+| módszer | teljes anyag | hibafajta | vak minta | arány | forrás |
+|---|---|---|---|---:|---|
+| SEFARIA_BDB_SZOREND (és `_HU` párja) | 12359/12442 | 12168/12198 | 50/50 | 99.7 | szorend_meres.tsv: „Sefaria, minden sor” (teljes), „Sefaria, az írandó fajta” (fajta); vak/eredmeny.tsv: „2. kör: SZS-javasolt” |
+| BDB_VERS_SZOREND (és `_HU` párja) | 9774/9818 | 9774/9818 | 50/50 | 99.5 | szorend_meres.tsv: „idézett vers, az írandó fajta”; vak/eredmeny.tsv: „2. kör: SZV” |
+| SEFARIA_BDB_BETU (és `_HU` párja) | 2381/2383 | 2381/2383 | 17/17 | 99.9 | betu_meres.tsv: „pe_mem, Sefaria” + „res_dalet, Sefaria”; vak/eredmeny.tsv: „BT-BTS” (50 alatt: D95) |
+| BDB_VERS_BETU (és `_HU` párja) | 1615/1617 | 1615/1617 | 1/1 | 99.8 | betu_meres.tsv: „pe_mem, idézett vers” + „res_dalet, idézett vers”; vak/eredmeny.tsv: „BT-BTV” (50 alatt: D95) |
+| BDB_VERS_IGEHELY (és `_HU` párja) | 57/59 | 57/59 | 42/42 | 96.6 | vak/eredmeny.tsv: „IG44” + „IG44U” (minden csak versre támaszkodó, egyenként ítélt hely: teljes és fajta), „IG44” (vak; 50 alatt: D86, D96) |
+
+A `_HU` sor ugyanaz a mérés: a magyar cella az angol hely párja, külön ítélet nem készült róla.
+Ahol a `kuszob` „-” (idézett vers), a gép a teljes és a hibafajta arányát nem küszöbli, csak a vak mintát.

@@ -1,0 +1,108 @@
+# proveniencia: scope=a mért tanúk soronkénti eredménye | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv@f1bbff0f63c4 | ts=2026-12-24
+kulcs	strong	sorszam	regi	uj	sefaria_idezet	sefaria_fajl	vers	vers_idezet
+strong=H0002|sorszam=5	H0002	5	Dan 2:33	Dan 2:23			Dán 2:23	אֲבָהָתִ֗י
+szotar=BDB|strong=H0002|entry_id=H2|jelentes_szam=sz5|mezo=forditas_hu	H0002	5	Dan 2:33	Dan 2:23			Dán 2:23	אֲבָהָתִ֗י
+strong=H0244|sorszam=3	H0244	3	Num 16:16	Num 26:16			4Móz 26:16	לְאָזְנִ֕י
+szotar=BDB|strong=H0244|entry_id=H244|jelentes_szam=sz3|mezo=forditas_hu	H0244	3	Num 16:16	Num 26:16			4Móz 26:16	לְאָזְנִ֕י
+strong=H0509|sorszam=2	H0509	2	Judg 16:6	Judg 16:16			Bír 16:16	וַתְּאַֽלֲצֵ֑הוּ
+szotar=BDB|strong=H0509|entry_id=H509|jelentes_szam=sz2|mezo=forditas_hu	H0509	2	Judg 16:6	Judg 16:16			Bír 16:16	וַתְּאַֽלֲצֵ֑הוּ
+strong=H0585|sorszam=2	H0585	2	Job 3:4	Job 3:24			Jób 3:24	אַנְחָתִ֣י
+szotar=BDB|strong=H0585|entry_id=H585|jelentes_szam=sz2|mezo=forditas_hu	H0585	2	Job 3:4	Job 3:24			Jób 3:24	אַנְחָתִ֣י
+strong=H0852|sorszam=2	H0852	2	4:33	3:33			Dán 3:33	אָת֨וֹהִי֙
+szotar=BDB|strong=H0852|entry_id=H852|jelentes_szam=sz2|mezo=forditas_hu	H0852	2	4:33	3:33			Dán 3:33	אָת֨וֹהִי֙
+strong=H0988|sorszam=7	H0988	7	6:3	6:8			Ezsd 6:8	לְבַטָּלָֽא
+szotar=BDB|strong=H0988|entry_id=H988|jelentes_szam=sz7|mezo=forditas_hu	H0988	7	6:3	6:8			Ezsd 6:8	לְבַטָּלָֽא
+strong=H1327|sorszam=2	H1327	2	Isa 7:9	Isa 7:19			Ézs 7:19	הַבַּתּ֔וֹת
+szotar=BDB|strong=H1327|entry_id=H1327|jelentes_szam=sz2|mezo=forditas_hu	H1327	2	Isa 7:9	Isa 7:19			Ézs 7:19	הַבַּתּ֔וֹת
+strong=H1469|sorszam=2	H1469	2	Gen 15:2	Gen 15:9			1Móz 15:9	וְגוֹזָֽל
+szotar=BDB|strong=H1469|entry_id=H1469|jelentes_szam=sz2|mezo=forditas_hu	H1469	2	Gen 15:2	Gen 15:9			1Móz 15:9	וְגוֹזָֽל
+strong=H1720|sorszam=2	H1720	2	Isa 21:3	Isa 21:13			Ézs 21:13	דְּדָנִֽים
+szotar=BDB|strong=H1720|entry_id=H1720|jelentes_szam=sz2|mezo=forditas_hu	H1720	2	Isa 21:3	Isa 21:13			Ézs 21:13	דְּדָנִֽים
+strong=H1870|sorszam=6	H1870	6	43:24	40:24			Ez 40:24	דֶּ֣רֶךְ
+strong=H1870|sorszam=6	H1870	6	43:20	40:20			Ez 40:20	דֶּ֣רֶךְ
+szotar=BDB|strong=H1870|entry_id=H1870|jelentes_szam=sz6|mezo=forditas_hu	H1870	6	43:24	40:24			Ez 40:24	דֶּ֣רֶךְ
+szotar=BDB|strong=H1870|entry_id=H1870|jelentes_szam=sz6|mezo=forditas_hu	H1870	6	43:20	40:20			Ez 40:20	דֶּ֣רֶךְ
+strong=H2105|sorszam=2	H2105	2	1Chr 4:29	1Chr 4:20			1Krón 4:20	זוֹחֵ֖ת
+szotar=BDB|strong=H2105|entry_id=H2105|jelentes_szam=sz2|mezo=forditas_hu	H2105	2	1Chr 4:29	1Chr 4:20			1Krón 4:20	זוֹחֵ֖ת
+strong=H2167|sorszam=4	H2167	4	131:1	138:1			Zsolt 138:1	אֲזַמְּרֶֽךָּ
+szotar=BDB|strong=H2167|entry_id=H2167|jelentes_szam=sz4|mezo=forditas_hu	H2167	4	131:1	138:1			Zsolt 138:1	אֲזַמְּרֶֽךָּ
+strong=H2286|sorszam=3	H2286	3	Ezra 2:47	Ezra 2:45			Ezsd 2:45	חֲגָבָ֖ה
+szotar=BDB|strong=H2286|entry_id=H2286|jelentes_szam=sz3|mezo=forditas_hu	H2286	3	Ezra 2:47	Ezra 2:45			Ezsd 2:45	חֲגָבָ֖ה
+strong=H2778|sorszam=8	H2778	8	Lev 19:26	Lev 19:20			3Móz 19:20	נֶחֱרֶ֣פֶת
+szotar=BDB|strong=H2778|entry_id=H2778|jelentes_szam=sz8|mezo=forditas_hu	H2778	8	Lev 19:26	Lev 19:20			3Móz 19:20	נֶחֱרֶ֣פֶת
+strong=H2973|sorszam=3	H2973	3	Isa 19:3	Isa 19:13			Ézs 19:13	נֽוֹאֲלוּ֙
+szotar=BDB|strong=H2973|entry_id=H2973|jelentes_szam=sz3|mezo=forditas_hu	H2973	3	Isa 19:3	Isa 19:13			Ézs 19:13	נֽוֹאֲלוּ֙
+strong=H3365|sorszam=3	H3365	3	1Sam 16:21	1Sam 26:21			1Sám 26:21	יָקְרָ֥ה
+szotar=BDB|strong=H3365|entry_id=H3365|jelentes_szam=sz3|mezo=forditas_hu	H3365	3	1Sam 16:21	1Sam 26:21			1Sám 26:21	יָקְרָ֥ה
+strong=H3403|sorszam=2	H3403	2	1Chr 11:40	1Chr 11:46			1Krón 11:46	וִירִיבַ֥י
+szotar=BDB|strong=H3403|entry_id=H3403|jelentes_szam=sz2|mezo=forditas_hu	H3403	2	1Chr 11:40	1Chr 11:46			1Krón 11:46	וִירִיבַ֥י
+strong=H3575|sorszam=2	H3575	2	2Kin 17:4	2Kin 17:24			2Kir 17:24	וּ֠מִכּוּ֠תָה
+szotar=BDB|strong=H3575|entry_id=H3575|jelentes_szam=sz2|mezo=forditas_hu	H3575	2	2Kin 17:4	2Kin 17:24			2Kir 17:24	וּ֠מִכּוּ֠תָה
+strong=H3666|sorszam=2	H3666	2	Jer 10:7	Jer 10:17			Jer 10:17	כִּנְעָתֵ֑ךְ
+szotar=BDB|strong=H3666|entry_id=H3666|jelentes_szam=sz2|mezo=forditas_hu	H3666	2	Jer 10:7	Jer 10:17			Jer 10:17	כִּנְעָתֵ֑ךְ
+strong=H4211|sorszam=2	H4211	2	Joel 4:1	Joel 4:10			Jóel 3:10	וּמַזְמְרֹֽתֵיכֶ֖ם
+szotar=BDB|strong=H4211|entry_id=H4211|jelentes_szam=sz2|mezo=forditas_hu	H4211	2	Joel 4:1	Joel 4:10			Jóel 3:10	וּמַזְמְרֹֽתֵיכֶ֖ם
+strong=H4480|sorszam=3	H4480	3	14:2	14:12			2Móz 14:12	מִמֶּ֖נּוּ
+szotar=BDB|strong=H4480|entry_id=H4480|jelentes_szam=sz3|mezo=forditas_hu	H4480	3	14:2	14:12			2Móz 14:12	מִמֶּ֖נּוּ
+strong=H4686|sorszam=5	H4686	5	31:8	31:3			Zsolt 31:3	מְצוּד֗וֹת
+szotar=BDB|strong=H4686|entry_id=H4686|jelentes_szam=sz5|mezo=forditas_hu	H4686	5	31:8	31:3			Zsolt 31:3	מְצוּד֗וֹת
+strong=H4777|sorszam=2	H4777	2	Josh 22:24	Josh 22:22			Józs 22:22	בְּמֶ֤רֶד
+szotar=BDB|strong=H4777|entry_id=H4777|jelentes_szam=sz2|mezo=forditas_hu	H4777	2	Josh 22:24	Josh 22:22			Józs 22:22	בְּמֶ֤רֶד
+strong=H4831|sorszam=2	H4831	2	Josh 19:1	Josh 19:11			Józs 19:11	וּמַרְעֲלָ֖ה
+szotar=BDB|strong=H4831|entry_id=H4831|jelentes_szam=sz2|mezo=forditas_hu	H4831	2	Josh 19:1	Josh 19:11			Józs 19:11	וּמַרְעֲלָ֖ה
+strong=H4871|sorszam=5	H4871	5	Psa 18:7	Psa 18:17			Zsolt 18:17	יַֽ֝מְשֵׁ֗נִי
+szotar=BDB|strong=H4871|entry_id=H4871|jelentes_szam=sz5|mezo=forditas_hu	H4871	5	Psa 18:7	Psa 18:17			Zsolt 18:17	יַֽ֝מְשֵׁ֗נִי
+strong=H4924|sorszam=2	H4924	2	Gen 27:23	Gen 27:28			1Móz 27:28	וּמִשְׁמַנֵּ֖י
+szotar=BDB|strong=H4924|entry_id=H4924|jelentes_szam=sz2|mezo=forditas_hu	H4924	2	Gen 27:23	Gen 27:28			1Móz 27:28	וּמִשְׁמַנֵּ֖י
+strong=H4971|sorszam=3	H4971	3	Exod 5:3	Exod 5:8			2Móz 5:8	מַתְכֹּ֨נֶת
+szotar=BDB|strong=H4971|entry_id=H4971|jelentes_szam=sz3|mezo=forditas_hu	H4971	3	Exod 5:3	Exod 5:8			2Móz 5:8	מַתְכֹּ֨נֶת
+strong=H5083|sorszam=3	H5083	3	Ezek 16:23	Ezek 16:33			Ez 16:33	נְדָנַ֨יִךְ֙
+szotar=BDB|strong=H5083|entry_id=H5083|jelentes_szam=sz3|mezo=forditas_hu	H5083	3	Ezek 16:23	Ezek 16:33			Ez 16:33	נְדָנַ֨יִךְ֙
+strong=H5116|sorszam=3	H5116	3	1Chr 17:1	1Chr 17:7			1Krón 17:7	הַנָּוֶ֔ה
+szotar=BDB|strong=H5116|entry_id=H5116|jelentes_szam=sz3|mezo=forditas_hu	H5116	3	1Chr 17:1	1Chr 17:7			1Krón 17:7	הַנָּוֶ֔ה
+strong=H5188|sorszam=2	H5188	2	Isa 3:16	Isa 3:19			Ézs 3:19	הַנְּטִיפ֥וֹת
+szotar=BDB|strong=H5188|entry_id=H5188|jelentes_szam=sz2|mezo=forditas_hu	H5188	2	Isa 3:16	Isa 3:19			Ézs 3:19	הַנְּטִיפ֥וֹת
+strong=H5216|sorszam=3	H5216	3	1Kin 11:26	1Kin 11:36			1Kir 11:36	נִ֣יר
+szotar=BDB|strong=H5216|entry_id=H5216|jelentes_szam=sz3|mezo=forditas_hu	H5216	3	1Kin 11:26	1Kin 11:36			1Kir 11:36	נִ֣יר
+strong=H5311|sorszam=2	H5311	2	Isaiah 3:30	Isaiah 30:30			Ézs 30:30	נֶ֥פֶץ
+szotar=BDB|strong=H5311|entry_id=H5311|jelentes_szam=sz2|mezo=forditas_hu	H5311	2	Isaiah 3:30	Isaiah 30:30			Ézs 30:30	נֶ֥פֶץ
+strong=H5568|sorszam=3	H5568	3	Psa 119:20	Psa 119:120			Zsolt 119:120	סָמַ֣ר
+szotar=BDB|strong=H5568|entry_id=H5568|jelentes_szam=sz3|mezo=forditas_hu	H5568	3	Psa 119:20	Psa 119:120			Zsolt 119:120	סָמַ֣ר
+strong=H5683|sorszam=2	H5683	2	Josh 19:38	Josh 19:28			Józs 19:28	וְעֶבְרֹ֥ן
+szotar=BDB|strong=H5683|entry_id=H5683|jelentes_szam=sz2|mezo=forditas_hu	H5683	2	Josh 19:38	Josh 19:28			Józs 19:28	וְעֶבְרֹ֥ן
+strong=H6408|sorszam=2	H6408	2	Neh 12:7	Neh 12:17			Neh 12:17	פִּלְטָֽי
+szotar=BDB|strong=H6408|entry_id=H6408|jelentes_szam=sz2|mezo=forditas_hu	H6408	2	Neh 12:7	Neh 12:17			Neh 12:17	פִּלְטָֽי
+strong=H6424|sorszam=2	H6424	2	Psa 78:20	Psa 78:50			Zsolt 78:50	יְפַלֵּ֥ס
+szotar=BDB|strong=H6424|entry_id=H6424|jelentes_szam=sz2|mezo=forditas_hu	H6424	2	Psa 78:20	Psa 78:50			Zsolt 78:50	יְפַלֵּ֥ס
+strong=H6589|sorszam=4	H6589	4	Ezek 16:23	Ezek 16:25			Ez 16:25	וַתְּפַשְּׂקִ֥י
+szotar=BDB|strong=H6589|entry_id=H6589|jelentes_szam=sz4|mezo=forditas_hu	H6589	4	Ezek 16:23	Ezek 16:25			Ez 16:25	וַתְּפַשְּׂקִ֥י
+strong=H6800|sorszam=5	H6800	5	Prov 11:9	Prov 11:2			Péld 11:2	צְנוּעִ֥ים
+szotar=BDB|strong=H6800|entry_id=H6800|jelentes_szam=sz5|mezo=forditas_hu	H6800	5	Prov 11:9	Prov 11:2			Péld 11:2	צְנוּעִ֥ים
+strong=H7131|sorszam=3	H7131	3	Deut 20:8	Deut 20:3			5Móz 20:3	קְרֵבִ֥ים
+szotar=BDB|strong=H7131|entry_id=H7131|jelentes_szam=sz3|mezo=forditas_hu	H7131	3	Deut 20:8	Deut 20:3			5Móz 20:3	קְרֵבִ֥ים
+strong=H7235|sorszam=4	H7235	4	Deut 11:31	Deut 11:21			5Móz 11:21	יִרְבּ֤וּ
+szotar=BDB|strong=H7235|entry_id=H7235|jelentes_szam=teljes|mezo=forditas_hu	H7235	22	2Kin 10:8	2Kin 10:18			2Kir 10:18	הַרְבֵּֽה
+szotar=BDB|strong=H7235|entry_id=H7235|jelentes_szam=teljes|mezo=forditas_hu	H7235	4	Deut 11:31	Deut 11:21			5Móz 11:21	יִרְבּ֤וּ
+strong=H7235|sorszam=22	H7235	22	2Kin 10:8	2Kin 10:18			2Kir 10:18	הַרְבֵּֽה
+strong=H7385|sorszam=2	H7385	2	Isa 46:4	Isa 49:4			Ézs 49:4	לְרִ֣יק
+szotar=BDB|strong=H7385|entry_id=H7385|jelentes_szam=sz2|mezo=forditas_hu	H7385	2	Isa 46:4	Isa 49:4			Ézs 49:4	לְרִ֣יק
+strong=H7569|sorszam=2	H7569	2	1Kin 3:21	1Kin 6:21			1Kir 6:21	בְּרַתּוּק֤וֹת
+szotar=BDB|strong=H7569|entry_id=H7569|jelentes_szam=sz2|mezo=forditas_hu	H7569	2	1Kin 3:21	1Kin 6:21			1Kir 6:21	בְּרַתּוּק֤וֹת
+strong=H7701|sorszam=4	H7701	4	Joel 1:13	Joel 1:15			Jóel 1:15	וּכְשֹׁ֖ד
+szotar=BDB|strong=H7701|entry_id=H7701|jelentes_szam=sz4|mezo=forditas_hu	H7701	4	Joel 1:13	Joel 1:15			Jóel 1:15	וּכְשֹׁ֖ד
+strong=H7969|sorszam=8	H7969	8	Exod 19:5	Exod 19:15			2Móz 19:15	לִשְׁלֹ֣שֶׁת
+szotar=BDB|strong=H7969|entry_id=H7969|jelentes_szam=sz8|mezo=forditas_hu	H7969	8	Exod 19:5	Exod 19:15			2Móz 19:15	לִשְׁלֹ֣שֶׁת
+strong=H8163|sorszam=2	H8163	2	27:33	27:23			1Móz 27:23	שְׂעִרֹ֑ת
+szotar=BDB|strong=H8163|entry_id=H8163|jelentes_szam=teljes|mezo=forditas_hu	H8163	2	27:33	27:23			1Móz 27:23	שְׂעִרֹ֑ת
+strong=H8289|sorszam=6	H8289	6	Josh 12:8	Josh 12:18			Józs 12:18	לַשָּׁר֖וֹן
+szotar=BDB|strong=H8289|entry_id=H8289|jelentes_szam=sz6|mezo=forditas_hu	H8289	6	Josh 12:8	Josh 12:18			Józs 12:18	לַשָּׁר֖וֹן
+strong=H8417|sorszam=2	H8417	2	Job 14:18	Job 4:18			Jób 4:18	תָּהֳלָֽה
+szotar=BDB|strong=H8417|entry_id=H8417|jelentes_szam=sz2|mezo=forditas_hu	H8417	2	Job 14:18	Job 4:18			Jób 4:18	תָּהֳלָֽה
+strong=H8509|sorszam=2	H8509	2	Est 9:15	Est 8:15			Eszt 8:15	וְתַכְרִ֥יךְ
+szotar=BDB|strong=H8509|entry_id=H8509|jelentes_szam=sz2|mezo=forditas_hu	H8509	2	Est 9:15	Est 8:15			Eszt 8:15	וְתַכְרִ֥יךְ
+strong=H8540|sorszam=2	H8540	2	4:33	3:33			Dán 3:33	וְתִמְה֖וֹהִי
+szotar=BDB|strong=H8540|entry_id=H8540|jelentes_szam=sz2|mezo=forditas_hu	H8540	2	4:33	3:33			Dán 3:33	וְתִמְה֖וֹהִי
+strong=H8652|sorszam=3	H8652	3	Ezra 7:14	Ezra 7:24			Ezsd 7:24	תָרָֽעַיָּא֙
+szotar=BDB|strong=H8652|entry_id=H8652|jelentes_szam=sz3|mezo=forditas_hu	H8652	3	Ezra 7:14	Ezra 7:24			Ezsd 7:24	תָרָֽעַיָּא֙
+strong=H8658|sorszam=2	H8658	2	Ezek 1:6	Ezek 1:16			Ez 1:16	תַּרְשִׁ֔ישׁ
+szotar=BDB|strong=H8658|entry_id=H8658|jelentes_szam=sz2|mezo=forditas_hu	H8658	2	Ezek 1:6	Ezek 1:16			Ez 1:16	תַּרְשִׁ֔ישׁ

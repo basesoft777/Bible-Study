@@ -1,0 +1,136 @@
+# proveniencia: scope=az 50 alatti vak mintát kiváltó, egyenként átnézett sorok (D86, D96, D95) | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv@f1bbff0f63c4 | ts=2026-12-24
+tabla	kulcs	mezo	regi	uj	itelet	dontes
+adat/bdb_szakaszok.tsv	strong=H0002|sorszam=5	szoveg	Dan 2:33	Dan 2:23	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H0002|entry_id=H2|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	2:33	2:23	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H0244|sorszam=3	szoveg	Num 16:16	Num 26:16	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H0244|entry_id=H244|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	16:16	26:16	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H0509|sorszam=2	szoveg	Judg 16:6	Judg 16:16	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H0509|entry_id=H509|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	16:6	16:16	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H0585|sorszam=2	szoveg	Job 3:4	Job 3:24	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H0585|entry_id=H585|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	3:4	3:24	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H0852|sorszam=2	szoveg	4:33	3:33	igazolt	D96
+adat/forditasok.tsv	szotar=BDB|strong=H0852|entry_id=H852|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	4:33	3:33	igazolt	D96
+adat/bdb_szakaszok.tsv	strong=H0988|sorszam=7	szoveg	6:3	6:8	igazolt	D96
+adat/forditasok.tsv	szotar=BDB|strong=H0988|entry_id=H988|jelentes_szam=sz7|mezo=forditas_hu	forditas_hu	6:3	6:8	igazolt	D96
+adat/bdb_szakaszok.tsv	strong=H1327|sorszam=2	szoveg	Isa 7:9	Isa 7:19	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H1327|entry_id=H1327|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	7:9	7:19	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H1469|sorszam=2	szoveg	Gen 15:2	Gen 15:9	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H1469|entry_id=H1469|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	15:2	15:9	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H1720|sorszam=2	szoveg	Isa 21:3	Isa 21:13	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H1720|entry_id=H1720|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	21:3	21:13	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H1870|sorszam=6	szoveg	43:24	40:24	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H1870|sorszam=6	szoveg	43:20	40:20	igazolt	D96
+adat/forditasok.tsv	szotar=BDB|strong=H1870|entry_id=H1870|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	43:24	40:24	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H1870|entry_id=H1870|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	43:20	40:20	igazolt	D96
+adat/bdb_szakaszok.tsv	strong=H2105|sorszam=2	szoveg	1Chr 4:29	1Chr 4:20	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H2105|entry_id=H2105|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	4:29	4:20	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H2167|sorszam=4	szoveg	131:1	138:1	igazolt	D96
+adat/forditasok.tsv	szotar=BDB|strong=H2167|entry_id=H2167|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	131:1	138:1	igazolt	D96
+adat/bdb_szakaszok.tsv	strong=H2286|sorszam=3	szoveg	Ezra 2:47	Ezra 2:45	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H2286|entry_id=H2286|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	2:47	2:45	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H2778|sorszam=8	szoveg	Lev 19:26	Lev 19:20	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H2778|entry_id=H2778|jelentes_szam=sz8|mezo=forditas_hu	forditas_hu	19:26	19:20	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H2973|sorszam=3	szoveg	Isa 19:3	Isa 19:13	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H2973|entry_id=H2973|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	19:3	19:13	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H3365|sorszam=3	szoveg	1Sam 16:21	1Sam 26:21	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H3365|entry_id=H3365|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	16:21	26:21	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H3403|sorszam=2	szoveg	1Chr 11:40	1Chr 11:46	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H3403|entry_id=H3403|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	11:40	11:46	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H3575|sorszam=2	szoveg	2Kin 17:4	2Kin 17:24	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H3575|entry_id=H3575|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	17:4	17:24	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H3666|sorszam=2	szoveg	Jer 10:7	Jer 10:17	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H3666|entry_id=H3666|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	10:7	10:17	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H4211|sorszam=2	szoveg	Joel 4:1	Joel 4:10	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H4211|entry_id=H4211|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	4:1	4:10	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H4480|sorszam=3	szoveg	14:2	14:12	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H4480|entry_id=H4480|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	14:2	14:12	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H4686|sorszam=5	szoveg	31:8	31:3	igazolt	D96
+adat/forditasok.tsv	szotar=BDB|strong=H4686|entry_id=H4686|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	31:8	31:3	igazolt	D96
+adat/bdb_szakaszok.tsv	strong=H4777|sorszam=2	szoveg	Josh 22:24	Josh 22:22	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H4777|entry_id=H4777|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	22:24	22:22	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H4831|sorszam=2	szoveg	Josh 19:1	Josh 19:11	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H4831|entry_id=H4831|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	19:1	19:11	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H4871|sorszam=5	szoveg	Psa 18:7	Psa 18:17	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H4871|entry_id=H4871|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	18:7	18:17	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H4924|sorszam=2	szoveg	Gen 27:23	Gen 27:28	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H4924|entry_id=H4924|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	27:23	27:28	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H4971|sorszam=3	szoveg	Exod 5:3	Exod 5:8	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H4971|entry_id=H4971|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	5:3	5:8	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H5012|entry_id=H5012|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	וֶאַמַדְתָּ	וֶאַמַרְתָּ	igazolt	D95
+adat/bdb_szakaszok.tsv	strong=H5083|sorszam=3	szoveg	Ezek 16:23	Ezek 16:33	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H5083|entry_id=H5083|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	16:23	16:33	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H5116|sorszam=3	szoveg	1Chr 17:1	1Chr 17:7	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H5116|entry_id=H5116|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	17:1	17:7	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H5188|sorszam=2	szoveg	Isa 3:16	Isa 3:19	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H5188|entry_id=H5188|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	3:16	3:19	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H5216|sorszam=3	szoveg	1Kin 11:26	1Kin 11:36	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H5216|entry_id=H5216|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	11:26	11:36	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H5311|sorszam=2	szoveg	Isaiah 3:30	Isaiah 30:30	igazolt	D96
+adat/forditasok.tsv	szotar=BDB|strong=H5311|entry_id=H5311|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	3:30	30:30	igazolt	D96
+adat/bdb_szakaszok.tsv	strong=H5568|sorszam=3	szoveg	Psa 119:20	Psa 119:120	igazolt	D96
+adat/forditasok.tsv	szotar=BDB|strong=H5568|entry_id=H5568|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	119:20	119:120	igazolt	D96
+adat/bdb_szakaszok.tsv	strong=H5683|sorszam=2	szoveg	Josh 19:38	Josh 19:28	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H5683|entry_id=H5683|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	19:38	19:28	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H6408|sorszam=2	szoveg	Neh 12:7	Neh 12:17	igazolt	D96
+adat/forditasok.tsv	szotar=BDB|strong=H6408|entry_id=H6408|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	12:7	12:17	igazolt	D96
+adat/bdb_szakaszok.tsv	strong=H6424|sorszam=2	szoveg	Psa 78:20	Psa 78:50	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H6424|entry_id=H6424|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	78:20	78:50	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H6589|sorszam=4	szoveg	Ezek 16:23	Ezek 16:25	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H6589|entry_id=H6589|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	16:23	16:25	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H6800|sorszam=5	szoveg	Prov 11:9	Prov 11:2	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H6800|entry_id=H6800|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	11:9	11:2	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H7131|sorszam=3	szoveg	Deut 20:8	Deut 20:3	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H7131|entry_id=H7131|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	20:8	20:3	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H7235|sorszam=4	szoveg	Deut 11:31	Deut 11:21	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H7235|entry_id=H7235|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	10:8	10:18	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H7235|entry_id=H7235|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	11:31	11:21	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H7235|sorszam=22	szoveg	2Kin 10:8	2Kin 10:18	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H7385|sorszam=2	szoveg	Isa 46:4	Isa 49:4	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H7385|entry_id=H7385|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	46:4	49:4	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H7569|sorszam=2	szoveg	1Kin 3:21	1Kin 6:21	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H7569|entry_id=H7569|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	3:21	6:21	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H7701|sorszam=4	szoveg	Joel 1:13	Joel 1:15	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H7701|entry_id=H7701|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1:13	1:15	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H7969|sorszam=8	szoveg	Exod 19:5	Exod 19:15	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H7969|entry_id=H7969|jelentes_szam=sz8|mezo=forditas_hu	forditas_hu	19:5	19:15	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H8163|sorszam=2	szoveg	27:33	27:23	igazolt	D96
+adat/forditasok.tsv	szotar=BDB|strong=H8163|entry_id=H8163|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	27:33	27:23	igazolt	D96
+adat/bdb_szakaszok.tsv	strong=H8289|sorszam=6	szoveg	Josh 12:8	Josh 12:18	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H8289|entry_id=H8289|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	12:8	12:18	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H8417|sorszam=2	szoveg	Job 14:18	Job 4:18	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H8417|entry_id=H8417|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	14:18	4:18	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H8509|sorszam=2	szoveg	Est 9:15	Est 8:15	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H8509|entry_id=H8509|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	9:15	8:15	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H8540|sorszam=2	szoveg	4:33	3:33	igazolt	D96
+adat/forditasok.tsv	szotar=BDB|strong=H8540|entry_id=H8540|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	4:33	3:33	igazolt	D96
+adat/bdb_szakaszok.tsv	strong=H8652|sorszam=3	szoveg	Ezra 7:14	Ezra 7:24	igazolt	D86
+adat/forditasok.tsv	szotar=BDB|strong=H8652|entry_id=H8652|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	7:14	7:24	igazolt	D86
+adat/bdb_szakaszok.tsv	strong=H8658|sorszam=2	szoveg	Ezek 1:6	Ezek 1:16	igazolt	D96
+adat/forditasok.tsv	szotar=BDB|strong=H8658|entry_id=H8658|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1:6	1:16	igazolt	D96
+adat/bdb_szakaszok.tsv	strong=H5844|sorszam=4	szoveg	׳חָרְמָּה	׳חָרְפָּה	igazolt	D95
+adat/forditasok.tsv	szotar=BDB|strong=H5844|entry_id=H5844|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	׳חָרְמָּה	׳חָרְפָּה	igazolt	D95
+adat/bdb_szakaszok.tsv	strong=H6430|sorszam=2	szoveg	׳בַּמּ	׳בַּפּ	igazolt	D95
+adat/bdb_szakaszok.tsv	strong=H6430|sorszam=2	szoveg	׳הַמּ	׳הַפּ	igazolt	D95
+adat/forditasok.tsv	szotar=BDB|strong=H6430|entry_id=H6430|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	׳בַּמּ	׳בַּפּ	igazolt	D95
+adat/forditasok.tsv	szotar=BDB|strong=H6430|entry_id=H6430|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	׳הַמּ	׳הַפּ	igazolt	D95
+adat/forditasok.tsv	szotar=BDB|strong=H7489|entry_id=H7489|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	גְרוֺלֶה	גְדוֺלֶה	igazolt	D95
+adat/bdb_szakaszok.tsv	strong=H6306|sorszam=4	szoveg	׳מּ	׳פּ	igazolt	D95
+adat/forditasok.tsv	szotar=BDB|strong=H6306|entry_id=H6306|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	׳מּ	׳פּ	igazolt	D95
+adat/bdb_szakaszok.tsv	strong=H6511|sorszam=2	szoveg	׳הַמּ	׳הַפּ	igazolt	D95
+adat/forditasok.tsv	szotar=BDB|strong=H6511|entry_id=H6511|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	׳הַמּ	׳הַפּ	igazolt	D95
+adat/bdb_szakaszok.tsv	strong=H6572|sorszam=3	szoveg	׳מּ	׳פּ	igazolt	D95
+adat/forditasok.tsv	szotar=BDB|strong=H6572|entry_id=H6572|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	׳מּ	׳פּ	igazolt	D95
+adat/bdb_szakaszok.tsv	strong=H6573|sorszam=2	szoveg	׳מּת	׳פּת	igazolt	D95
+adat/bdb_szakaszok.tsv	strong=H6573|sorszam=2	szoveg	׳מַּר	׳פַּר	igazolt	D95
+adat/forditasok.tsv	szotar=BDB|strong=H6573|entry_id=H6573|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	׳מּת	׳פּת	igazolt	D95
+adat/forditasok.tsv	szotar=BDB|strong=H6573|entry_id=H6573|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	׳מַּר	׳פַּר	igazolt	D95
+adat/bdb_szakaszok.tsv	strong=H6663|sorszam=6	szoveg	׳מִשְׁמְּטֵייֿ	׳מִשְׁפְּטֵייֿ	igazolt	D95
+adat/forditasok.tsv	szotar=BDB|strong=H6663|entry_id=H6663|jelentes_szam=sz6|mezo=forditas_hu	forditas_hu	׳מִשְׁמְּטֵייֿ	׳מִשְׁפְּטֵייֿ	igazolt	D95
+adat/bdb_szakaszok.tsv	strong=H7588|sorszam=3	szoveg	׳מּ	׳פּ	igazolt	D95
+adat/forditasok.tsv	szotar=BDB|strong=H7588|entry_id=H7588|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	׳מּ	׳פּ	igazolt	D95
+adat/bdb_szakaszok.tsv	strong=H8064|sorszam=7	szoveg	נִמְּתְּחוּ	נִפְּתְּחוּ	igazolt	D95
+adat/forditasok.tsv	szotar=BDB|strong=H8064|entry_id=H8064|jelentes_szam=sz7|mezo=forditas_hu	forditas_hu	נִמְּתְּחוּ	נִפְּתְּחוּ	igazolt	D95
+adat/bdb_szakaszok.tsv	strong=H4782|sorszam=2	szoveg	מְרֹרַךְ	מְרֹדַךְ	igazolt	D95
+adat/forditasok.tsv	szotar=BDB|strong=H4782|entry_id=H4782|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	מְרֹרַךְ	מְרֹדַךְ	igazolt	D95
+adat/bdb_szakaszok.tsv	strong=H5012|sorszam=6	szoveg	וֶאַמַדְתָּ	וֶאַמַרְתָּ	igazolt	D95
+adat/bdb_szakaszok.tsv	strong=H7489|sorszam=4	szoveg	גְרוֺלֶה	גְדוֺלֶה	igazolt	D95

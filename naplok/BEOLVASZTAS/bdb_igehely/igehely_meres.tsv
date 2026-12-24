@@ -1,4 +1,4 @@
-# proveniencia: scope=ismert jó BDB-hivatkozások | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/bdb_vers_jelentes.tsv@ccfcd3bdff38 | ts=2026-12-23
+# proveniencia: scope=ismert jó BDB-hivatkozások | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/bdb_vers_jelentes.tsv@ccfcd3bdff38 | ts=2026-12-24
 meres	helyes	osszes	szampar	szazalek	reszlet
 a Sefaria a ponton (ismert jó hely)	132966	133623	132966/133623	99.51	eltér 657; jó 132966; nincs 10509
 az eltérőnél a szó a Sefaria helyén is áll	532	657	532/657	80.97	igen 125; nem 532

@@ -460,7 +460,10 @@ def futtat():
         if uj and (kulcs in gy87 or h['allapot'] == 'valodi_sorrend'):
             csop = 'SZ87' if d in ('két tanú', 'csak Sefaria', 'csak vers') else 'nyitott'
         elif uj and jel == 'kiesett_160':
-            akad = 'a terv 202-es listájából kiesett 160 egyike: nyitott jelölt marad'
+            if d == 'két tanú':
+                csop = 'SZ160'          # a kapitány döntése: a kiesett 160-ból a két tanús írható, egyenkénti olvasás után
+            else:
+                akad = 'a terv 202-es listájából kiesett 160 egyike, csak egy tanúval: nyitott jelölt marad'
         elif uj and d in ('két tanú', 'csak Sefaria', 'csak vers'):
             csop = {'két tanú': 'SZ2', 'csak Sefaria': 'SZSH' if r['harmadik'] else 'SZS', 'csak vers': 'SZV'}[d]
         ki.append([h['strong'], h['sorszam'], k, h['allapot'], F, uj, d, csop, akad,

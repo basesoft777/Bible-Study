@@ -1,0 +1,21 @@
+# proveniencia: scope=nem nyitott, de külön sorként sem írt jelöltek (KEZI sor fedi, nem olvasott cella) | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + adat/bdb_vers_jelentes.tsv@ccfcd3bdff38 + adat/bdb_forras_jelolt.tsv@94fe9346c1dd | ts=2026-12-24
+csoport	strong	sorszam	regi	uj	ok
+IG2	H0413	2	1 Samuel 3:22	Job 3:22	a KEZI sor fedi
+IG2	H0413	2	1 Samuel 5:26	Job 5:26	a KEZI sor fedi
+IG2	H0413	2	1Sam 15:22	Job 15:22	a KEZI sor fedi
+IG2	H0413	2	1 Samuel 29:19	Job 29:19	a KEZI sor fedi
+IG2SZ	H0423	3	Prov 29:23	Prov 29:24	a KEZI sor fedi
+IG2	H0834	24	Ruth 9:1	Eccl 9:1	a KEZI sor fedi
+IG2	H1290	2	Judg 16:10	Judg 16:19	a KEZI sor fedi
+IG2H	H1431	17	Song 5:15	Song 5:13	a KEZI sor fedi
+IG2	H5262	3	Numbers 28:37	Numbers 29:37	a KEZI sor fedi
+IG2	H5704	11	Ezek 19:14	Ezra 9:14	a KEZI sor fedi
+IG2	H5750	4	Isaiah 4:18	Exod 4:18	a KEZI sor fedi
+IG2	H6440	5	Lev 13:14	Lev 13:41	a KEZI sor fedi
+IG2	H7704	19	5:4	2:4	a KEZI sor fedi
+IG2SZ	H8127	9	Song 5:15	Song 5:14	a KEZI sor fedi
+KOT	H0834	teljes/forditas_hu	אֶתאֲֿשֶׁרלֿוֺ	אֶת־אֲשֶׁר־לוֺ	kettős fordítású szócikk `teljes` cellája: nem olvassa megjelenítő
+KOT	H0834	teljes/forditas_hu	מִכָּלאֲֿשֶׁרלְֿךָ	מִכָּל־אֲשֶׁר־לְךָ	kettős fordítású szócikk `teljes` cellája: nem olvassa megjelenítő
+KOT	H1980	teljes/forditas_hu	לֶךְלְֿךָאֶל	לֶךְ־לְךָ אֶל	kettős fordítású szócikk `teljes` cellája: nem olvassa megjelenítő
+KOT	H3254	teljes/forditas_hu	כלאֿשׁרהֿיה	כל־אשׁר־היה	kettős fordítású szócikk `teljes` cellája: nem olvassa megjelenítő
+KOT	H3605	teljes/forditas_hu	אֶלכָּֿלאֲֿשֶׁר	אֶל־כָּל־אֲשֶׁר	kettős fordítású szócikk `teljes` cellája: nem olvassa megjelenítő

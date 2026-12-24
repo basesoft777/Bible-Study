@@ -1,4 +1,4 @@
-# proveniencia: scope=az ismert jó sorok, ahol a Sefaria más rendet ad (írandó fajta) | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 | ts=2026-12-23
+# proveniencia: scope=az ismert jó sorok, ahol a Sefaria más rendet ad (írandó fajta) | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 | ts=2026-12-24
 strong	sorszam	mai	sefaria	szint	sefaria_fajl	versek	vers_hely
 H0068	10	אֲבָנִים גְּדֹלוֺת	javasolt	pont	398bc1f1eff974ec9ca87337874f90d2.json	mai/nincs_vers/nincs_vers	Józs 10:11
 H0251	7	אִישׁ ֗֗֗ אָחִיו	javasolt	pont	14e730d5f748eb5e61f3aba6edb0d423.json	mai/mindketto/nincs_vers	1Móz 13:11
