@@ -1,7 +1,7 @@
 diff --git a/eszkozok/beolvaszto/beolvaszt.py b/eszkozok/beolvaszto/beolvaszt.py
 --- a/eszkozok/beolvaszto/beolvaszt.py
 +++ b/eszkozok/beolvaszto/beolvaszt.py
-@@ -101,6 +101,14 @@
+@@ -103,6 +103,14 @@
  LSJ_VAK_SHA1 = '6524d60ea4bdc74c364392b822f089a60096cf69'
  LSJ_LISTA_UT = 'adat/lsj_forras_javitas.tsv'
  LSJ_LISTA_DB, LSJ_LISTA_SHA1 = 292, '663d288694bf67f7f1f8f30c561ed2cfd7a82ebd'
@@ -11,12 +11,12 @@ diff --git a/eszkozok/beolvaszto/beolvaszt.py b/eszkozok/beolvaszto/beolvaszt.py
 +# ítéletű, betűre azonos (tábla, kulcs, mező, régi, új) sorra.
 +EGYENKENT_UT = 'naplok/BEOLVASZTAS/bdb_igehely/egyenkent_atnezett.tsv'
 +EGYENKENT_OSZLOPOK = ('tabla', 'kulcs', 'mezo', 'regi', 'uj', 'itelet', 'dontes')
-+EGYENKENT_DB, EGYENKENT_SHA1 = 134, 'dbced119957eda2eb365aa8e3ca40bd92647b156'
++EGYENKENT_DB, EGYENKENT_SHA1 = 140, '5e0d5177e59f48623720433025ae8d01ffbe2835'
 +EGYENKENT_TANUK = tuple(n + u for n in ('BDB_VERS_IGEHELY', 'BDB_VERS_BETU', 'SEFARIA_BDB_BETU') for u in ('', '_HU'))
  NAPLO_CIM = '# BEOLVASZTÁSI NAPLÓ'
  # Saját, visszavonható sornapló (nem a tanúkapun ment át): a fejlécben `fajta=sajat_sornaplo | orzo=<teszt útvonala>`. Az
  # utómérés nem a tanúkapuval méri, hanem az őrző tesztet követeli: létezik, be van kötve a `VEDELEM_UT` `TESZTEK` listájába,
-@@ -420,7 +428,8 @@
+@@ -429,7 +437,8 @@
          if r['nev'] == LSJ_TANU and r['csalad'] != LSJ_CSALAD:
              hiba('a %s családja `%s`' % (LSJ_TANU, LSJ_CSALAD))
          lsj = (r['nev'], r['tabla'], r['mezo'], r['kuszob']) == (LSJ_TANU, LSJ_TABLA, LSJ_MEZO, str(MERT_KUSZOB))
@@ -26,11 +26,13 @@ diff --git a/eszkozok/beolvaszto/beolvaszt.py b/eszkozok/beolvaszto/beolvaszt.py
              hiba('magában elég mért tanú csak a BDB tábláján lehet, és az LSJ-n a %s %d%%-os küszöbbel'
                   % (LSJ_TANU, MERT_KUSZOB))
          if r['kuszob'] != str(MERT_KUSZOB) and not (r['kuszob'] == '-' and r['magaban'] == 'igen'):
-@@ -435,6 +444,14 @@
+@@ -444,12 +453,81 @@
              hiba('az eredménytáblához kulcsoszlop és idézhető oszlop kell')
          r.update(fajta='gepi', tipus='-' if r['ut'] == '-' else 'tsv', kozos_csalad='-', mert=True)
          ki[r['nev']] = r
 +    for nev, r in ki.items():       # magában elég magyar sor csak a BDB-szakasztábla azonos mérésű sorának párja lehet
++        if r['tabla'] == FORDITASOK and not nev.endswith('_HU'):
++            raise Hiba('%s (%s): a magyar cella mért tanúja csak `_HU` nevű magyar pár lehet' % (os.path.basename(MERT_UT), nev))
 +        if (r['tabla'], r['magaban']) != (FORDITASOK, 'igen'):
 +            continue
 +        alap = ki.get(nev[:-len('_HU')])
@@ -41,7 +43,72 @@ diff --git a/eszkozok/beolvaszto/beolvaszt.py b/eszkozok/beolvaszto/beolvaszt.py
      return ki
  
  
-@@ -480,7 +497,7 @@
+ def mert_arany(t):
+     """A hibafajtán mért arány a tanútételben álló alakban: százalék, egy tizedesre LEFELÉ kerekítve."""
+     return '%d.%d' % divmod(int(t['fajta_helyes']) * 1000 // int(t['fajta_osszes']), 10)
++
++
++# Magyar mért tanú (`…_HU`) csak elfogadott, élő angol párral (a gazda 2. döntése, 2026-12-24): a pár összevetése
++# a héber szavakon, a számokon és a könyvneveken.
++_HU_TANU_RX = re.compile(r'(?:^| ;; )[A-Z0-9_]+_HU(?:@|::)')
++_PAR_KONYV_KULCS = (
++    '1Móz 2Móz 3Móz 4Móz 5Móz Józs Bír Ruth 1Sám 2Sám 1Kir 2Kir 1Krón 2Krón Ezsd Neh Eszt Jób Zsolt Péld Préd Én Ézs Jer Sir '
++    'Ez Dán Hós Jóel Ám Abd Jón Mik Náh Hab Sof Hag Zak Mal').split()
++PAR_KONYV = {k: k for k in _PAR_KONYV_KULCS}
++for _en in (       # a `_PAR_KONYV_KULCS` sorrendjében: hosszú angol alakok és a BDB rövidítései
++        'Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kin 2Kin 1Chr 2Chr Ezra Neh Esth Job Psa Prov Eccl Song Isa Jer Lam Ezek '
++        'Dan Hosea Joel Amos Obad Jonah Mic Nahum Hab Zeph Hag Zech Mal',
++        'Gn Ex Lv Nu Dt Jos Ju Ru 1S 2S 1K 2K 1Ch 2Ch Ezr Ne Est Jb ψ Pr Ec Ct Is Je La Ez Dn Ho Jo Am Ob Jon Mi Na Hb Zp Hg Zc '
++        'Mal'):
++    for _a, _k in zip(_en.split(), _PAR_KONYV_KULCS):
++        PAR_KONYV.setdefault(_a, _k)
++# számozott könyvnév szóközzel is („2 Ch”); előtte nem állhat latin betű (héber betű állhat: „׳מִדְבַּר2Chr”)
++_PAR_JEL_RX = re.compile(r'(?<![A-Za-z\u00c0-\u024f])(%s)(?![^\W\d_])|([\u0591-\u05f4\ufb1d-\ufb4f]+)|(\d+(?::\d+)?)' % '|'.join(
++    sorted((re.sub(r'^([1-5])', r'\1 ?', k) for k in PAR_KONYV), key=len, reverse=True)))
++PAR_RX = re.compile(r'par=(strong=[HG]\d+[a-z]?\|sorszam=\d+)#(\d+/\d+)#([0-9a-f]{12})')
++
++
++def par_jelek(s):
++    """A szöveg összevethető jelei: könyvnév (Károli-alakban), héber szó (NFD), szám vagy fejezet:vers."""
++    return [PAR_KONYV[m.group(1).replace(' ', '')] if m.group(1) else unicodedata.normalize('NFD', m.group(0))
++            for m in _PAR_JEL_RX.finditer(s)]
++
++
++def par_darab(jelek, horgony):
++    n = len(horgony)
++    return sum(jelek[i:i + n] == horgony for i in range(len(jelek) - n + 1)) if n else 0
++
++
++def par_valtozas(szoveg, p, regi, uj):
++    """(eltűnő jelek, megjelenő jelek, a hely horgonya, ennyi horgony áll előtte): a csere a `szoveg` `p` helyén."""
++    a, b = par_jelek(szoveg), par_jelek(szoveg[:p] + uj + szoveg[p + len(regi):])
++    i = 0
++    while i < min(len(a), len(b)) and a[i] == b[i]:
++        i += 1
++    j = 0
++    while j < min(len(a), len(b)) - i and a[-1 - j] == b[-1 - j]:
++        j += 1
++    el, meg = a[i:len(a) - j], b[i:len(b) - j]
++    horgony = el or a[i:i + 2]
++    return el, meg, horgony, par_darab(a[:i + len(horgony) - 1], horgony) if horgony else 0
++
++
++def par_szakasz_illik(jelentes, sorszam, utvonal):
++    """A magyar sor `jelentes_szam` értéke az angol szakaszra illik-e: `teljes` bármelyik, `szN` a sorszám, más címke
++    („2.c”) a szakasz útvonalának vége."""
++    if jelentes == 'teljes':
++        return True
++    if re.fullmatch('sz[0-9]+', jelentes):
++        return jelentes[2:] == sorszam
++    return utvonal.split('/')[1:] == jelentes.split('.')
++
++
++def par_hash(regi, uj):
++    return hashlib.sha1((regi + '\t' + uj).encode('utf-8')).hexdigest()[:12]
+ 
+ 
+ # A görög igekötők: közös tő csak az igekötőn TÚL számít (különben minden κατα-/προσ- szó rokonnak látszana).
+@@ -489,7 +567,7 @@
          self.tanuk, self.gyoker = tanuk, gyoker
          self._index = {}
          self._lxx_jav = None
@@ -50,7 +117,7 @@ diff --git a/eszkozok/beolvaszto/beolvaszt.py b/eszkozok/beolvaszto/beolvaszt.py
          self.archivum_lista = None      # csak az `utomeres --archivum-nelkul` tölti ki: az archívum hash-listájának fájlnevei
          self.kihagyott = set()          # az ilyenkor vissza nem keresett (hely, idézet) párok
  
-@@ -591,11 +608,28 @@
+@@ -600,11 +678,28 @@
              return 'nem_jo'
          return 'jo' if all(s in self._lsj_vak for s, x in self._lsj.items() if x == modszer) else None
  
@@ -79,7 +146,7 @@ diff --git a/eszkozok/beolvaszto/beolvaszt.py b/eszkozok/beolvaszto/beolvaszt.py
          if t['magaban'] == 'igen' and set(hely.split('|')) != set(sor['kulcs'].split('|')):
              return 'mert_hatokor: %s magában elég, ezért a `hely` csak a javított sor kulcsa lehet: %s' % (nev, hely)
          hianyzik = [o for o in ('ut', 'szkript', 'meres_naplo')
-@@ -617,7 +651,8 @@
+@@ -626,7 +721,8 @@
              itelet = self.lsj_vak(strong)
          if itelet == 'nem_jo':
              return 'mert_vak: %s: a %s saját vak ítélete nem „jó”' % (nev, strong)
@@ -89,13 +156,268 @@ diff --git a/eszkozok/beolvaszto/beolvaszt.py b/eszkozok/beolvaszto/beolvaszt.py
              return 'mert_vak: %s: a vak minta %s/%s (legalább %d hely és %d%% kell)' % (
                  nev, t['vak_helyes'], t['vak_osszes'], MERT_VAK_MIN, MERT_KUSZOB)
          if itelet != 'jo' and t['kuszob'] != '-':
+@@ -1320,6 +1416,8 @@
+         self.szarm_index = {}       # származtatott sor azonosítója -> a táblája sorindexe
+         self.szel_bajok = {}        # átemelt csere azonosítója -> a széle számot vagy szót olvaszt össze vagy vág ketté
+         self._mintak = None
++        self.en_parok, self.hu_parok, self.par_kotes = collections.OrderedDict(), collections.OrderedDict(), {}
++        self._par_szakaszok, self._par_jelek = None, {}
+ 
+     def _alaki_mintak(self):
+         """{(szabály, tábla): {csoport}} az elfogadható méretű és arányú, mérési naplóval igazolt vak mintákból."""
+@@ -1538,6 +1636,7 @@
+         if cella is None:
+             cella = self.cellak[ck] = Cella(len(szoveg))
+         if sor['fajta'] == 'csere':
++            self._par_feljegyez(sor, ck, szoveg, p)
+             if not regi:
+                 raise Hiba('%s: üres `regi`' % sor['azon'])
+             if sor['azon'] in self.sorok:
+@@ -1691,6 +1790,107 @@
+         self._ir((FORDITASOK, d['_index'], 'forras_hash'), d['uj'])
+         tabla, i, _mezo = self.cellakulcs(sor)
+         self.tortenet[(sor['lanc'], tabla, i)].setdefault('potolt', set()).add(d['_index'])
++
++    # --- magyar mért tanú csak angol párral (a gazda 2. döntése, 2026-12-24) ---------------------------------------
++    def _par_feljegyez(self, sor, ck, szoveg, p):
++        """A `lep` elején: a BDB angol szakasztábláját író csere (lehetséges pár) és a `_HU` tanús magyar csere feljegyzése."""
++        tabla, i, mezo = ck
++        if (tabla, mezo) == (ATEMELT.SZAKASZOK, 'szoveg'):
++            t = self.tablak.tabla(tabla)
++            strong, sorszam = t.cella(i, 'strong'), t.cella(i, 'sorszam')
++            k = elofordulasok(szoveg, sor['regi'])
++            self.en_parok[sor['azon']] = {
++                'lanc': sor['lanc'], 'kulcs': 'strong=%s|sorszam=%s' % (strong, sorszam), 'strong': strong,
++                'sorszam': sorszam, 'i': i, 'kn': '%d/%d' % (k.index(p) + 1, len(k)) if p in k else '',
++                'hash': par_hash(sor['regi'], sor['uj']), 'cserek': (szoveg, p, sor['regi'], sor['uj']), 'sor': sor}
++        elif (tabla, mezo) == (FORDITASOK, 'forditas_hu') and _HU_TANU_RX.search(sor['tanuk']):
++            self.hu_parok[sor['azon']] = (sor, ck, par_valtozas(szoveg, p, sor['regi'], sor['uj']))
++            self.par_kotes[sor['azon']] = self._par_keres(sor, ck, self.hu_parok[sor['azon']][2])[0]
++
++    def _par_keres(self, sor, ck, valtozas):
++        """(az angol pár azonosítója vagy None, az elutasítás oka vagy None). A pár az `indok` `par=` jele szerinti, ennek a
++        láncnak élő angol cseréje; a jelet a kapu nem hiszi el: a Strongot, a szakaszt, a változást és a helyet maga méri."""
++        k = kulcs_bont(sor['kulcs'])
++        jelek = PAR_RX.findall(sor['indok'])
++        if k.get('szotar') != 'BDB' or len(jelek) != 1:
++            return None, 'a magyar mért tanúhoz a BDB celláján pontosan egy `par=<angol kulcs>#<k/n>#<hash>` jel kell az `indok`-ban'
++        kulcs, kn, h = jelek[0]
++        el, meg, horgony, n = valtozas
++        if not (el or meg):
++            return None, 'a magyar csere nem változtat héber szót, számot vagy könyvnevet'
++        ok = 'nincs ilyen elfogadott, élő angol csere a láncban: %s %s' % (kulcs, kn)
++        foglalt = {self.par_kotes.get(a) for a, x in self.hu_parok.items()
++                   if a != sor.get('azon') and a not in self.visszavont and x[1] == ck}
++        for azon, e in self.en_parok.items():
++            if (e['lanc'], e['kulcs'], e['kn'], e['hash']) != (sor['lanc'], kulcs, kn, h) or azon in self.visszavont:
++                continue
++            t = self.tablak.tabla(ATEMELT.SZAKASZOK)
++            utvonal = t.cella(e['i'], 'utvonal') if 'utvonal' in t.oszlop else ''
++            if e['strong'] != k.get('strong'):
++                ok = 'eltérő Strong: %s' % e['strong']
++                continue
++            if not par_szakasz_illik(k.get('jelentes_szam', ''), e['sorszam'], utvonal):
++                ok = 'eltérő szakasz: a magyar %s, az angol sz%s' % (k.get('jelentes_szam'), e['sorszam'])
++                continue
++            if 'valtozas' not in e:
++                e['valtozas'] = par_valtozas(*e['cserek'])
++            v = e['valtozas']
++            if (v[0], v[1]) != (el, meg):
++                ok = 'eltérő héber/hivatkozás-változás: a magyar %s -> %s, az angol %s -> %s' % (el, meg, v[0], v[1])
++                continue
++            n2 = v[3]
++            if k.get('jelentes_szam') == 'teljes':
++                n2 += self._par_elotte(e['strong'], int(e['sorszam']), v[2])
++            if n2 != n:
++                ok = 'eltérő hely: a magyar cellában a %d., az angol szerint a %d. előfordulás' % (n + 1, n2 + 1)
++                continue
++            if azon in foglalt:
++                ok = 'az angol pár ebben a magyar cellában már egy másik soré: %s' % azon
++                continue
++            return azon, None
++        return None, ok
++
++    def _par_elotte(self, strong, sorszam, horgony):
++        """A Strong `sorszam` előtti angol szakaszaiban (kiinduló szöveg) álló horgonyok száma: a `teljes` magyar cellához."""
++        if self._par_szakaszok is None:
++            t = self.tablak.tabla(ATEMELT.SZAKASZOK)
++            self._par_szakaszok = collections.defaultdict(list)
++            for i in t.adat_sorok():
++                self._par_szakaszok[t.cella(i, 'strong')].append((int(t.cella(i, 'sorszam')), i))
++        ki = 0
++        for s, i in self._par_szakaszok[strong]:
++            if s < sorszam:
++                if i not in self._par_jelek:
++                    ck = (ATEMELT.SZAKASZOK, i, 'szoveg')
++                    self._par_jelek[i] = par_jelek(self.eredeti[ck] if ck in self.eredeti else self.cellaertek(ck))
++                ki += par_darab(self._par_jelek[i], horgony)
++        return ki
++
++    def par_vizsgal(self, sor, szoveg, p):
++        """A beadás előtt: a `_HU` tanús magyar csere elutasításának oka, vagy None."""
++        if (sor['tabla'], sor['mezo']) != (FORDITASOK, 'forditas_hu') or not _HU_TANU_RX.search(sor['tanuk']):
++            return None
++        baj = self._par_keres(sor, self.cellakulcs(sor), par_valtozas(szoveg, p, sor['regi'], sor['uj']))[1]
++        return baj and 'mert_par: %s' % baj
++
++    def par_bajok(self, angol_ok=None):
++        """{magyar sorazonosító: ok} a lánc ÉLŐ `_HU` tanús soraira, a mai (végső) állapot szerint: visszavont vagy elbukó angol
++        pár a magyar sort is jelzi. `angol_ok(naplósor)`: a tanúkapu az angol páron (utómérés)."""
++        ki = {}
++        for azon, (sor, ck, valtozas) in self.hu_parok.items():
++            if azon in self.visszavont:
++                continue
++            en, ok = self.par_kotes.get(azon), None
++            if en is None or en in self.visszavont:
++                uj, ok = self._par_keres(sor, ck, valtozas)
++                if uj is None and en is not None:
++                    ok = 'az angol pár (%s) vissza van vonva' % en
++                en = self.par_kotes[azon] = uj
++            if en is not None and angol_ok is not None and not angol_ok(self.en_parok[en]['sor']):
++                ok = 'az angol pár (%s) nem megy át a tanúkapun' % en
++            if ok:
++                ki[azon] = 'mert_par: %s' % ok
++        return ki
+ 
+     def fej_lep(self, sor):
+         """A `lep` után: bármely lánc `szoveg`-írását követő `belso_fejek` származtatott cellacseréje (még nem alkalmazva),
+@@ -2006,6 +2206,10 @@
+             if baj:
+                 elutasitott.append((r, baj))
+                 continue
++            baj = allapot.par_vizsgal(dict(r, lanc=lanc), szoveg, pozik[k - 1]) if kapu else None
++            if baj:
++                elutasitott.append((r, baj))
++                continue
+             sor = {o: r.get(o, '') for o in ('tabla', 'kulcs', 'mezo', 'regi', 'uj', 'ok', 'tanuk', 'indok',
+                                              'proveniencia')}
+             if (r.get('regi_proba') or '').strip() not in ('', '-'):    # a napló oszlopai nem változnak
+@@ -2770,6 +2974,9 @@
+             if any((x['_sor'], h) not in elotte for h in helyek):
+                 cellae = [s['azon'] for s in e.uj_sorok if s['azon'] in ujak and _cellanev(s) == _cellanev(x)]
+                 raise Hiba(_tilto_szoveg(x, azonok + (cellae or sorted(ujak))))
++    for azon, ok in a.par_bajok().items():
++        if azon in ujak:
++            raise Hiba('%s: a tanúkapun nem megy át (%s)' % (azon, ok))
+     a.idegen = idegen_hatasok(e.gyoker, e.naplo_ut, uj.alap, nevek)     # a naplók frissen olvasva
+     _lanc_kornyezet(a, e.gyoker, e.naplo_ut, elozo.sorok)
+     for s in e.uj_sorok:
+@@ -3216,6 +3423,7 @@
+         alap_ellenoriz(gyoker, n.alap)
+         allapot = _sajat_visszajatszas(gyoker, n)
+         ki += _szel_hibak(allapot) + allapot.fej_bajok(Tablak(gyoker))
++        ki += ['%s: tanúkapu: %s' % y for y in allapot.par_bajok(lambda s: _tanu(s, jegyzek, gyoker)[0]).items()]
+     except Hiba as e:
+         ki.append('%s: visszajátszás: %s' % (n.lanc, e))
+         for profil in ATEMELT.PROFILOK:
+@@ -3271,7 +3479,9 @@
+     for x in getattr(allapot, 'allapotok', [allapot] if allapot else []):
+         szel = _szel_hibak(x)
+         szamok['tanu_bukott'] += len(szel)
+-        hibak += szel + x.fej_bajok(Tablak(gyoker))
++        par = ['%s: tanúkapu: %s' % y for y in x.par_bajok(lambda s: _tanu(s, jegyzek, gyoker)[0]).items()]
++        szamok['tanu_bukott'] += len(par)
++        hibak += szel + par + x.fej_bajok(Tablak(gyoker))
+     for n in naplok:
+         visszavontak = {s['vonatkozik'] for s in n.sorok if s['fajta'] == 'visszavonas'}
+         for s in n.sorok:
+@@ -3510,6 +3720,12 @@
+             naplok, allapot, nevek = visszajatszas(gyoker, a.naplo)
+             print('összevetett táblák: %s' % ', '.join(nevek))
+             _kiir_tovabbi(allapot.tovabbi)
++            par = [y for x in getattr(allapot, 'allapotok', [allapot]) for y in x.par_bajok().items()]
++            for y in par:
++                print('HIBA %s: %s' % y)
++            if par:
++                print('HIBA: %d magyar sornak nincs élő angol párja' % len(par))
++                return 1
+             print('EGYEZIK: %d napló, %d sor, %d változott cella'
+                   % (len(naplok), sum(len(n.sorok) for n in naplok), len(allapot.valtozott_cellak())))
+             return 0
 diff --git a/eszkozok/beolvaszto/teszt_beolvaszto.py b/eszkozok/beolvaszto/teszt_beolvaszto.py
 --- a/eszkozok/beolvaszto/teszt_beolvaszto.py
 +++ b/eszkozok/beolvaszto/teszt_beolvaszto.py
-@@ -2689,13 +2689,71 @@
+@@ -2690,13 +2690,148 @@
              assert kod == 1 and 'az őrző teszttel' not in ki, (fejlec, ki)
  
  
++def test_y3f_magyar_par_kapu():
++    """A `_HU` tanú csak elfogadott, élő angol párral: azonos Strong, szakasz, változás és hely; bukó próbák."""
++    alap = dict(MAGABAN, nev='M1', csalad='m1')
++    par = dict(alap, nev='M1_HU', tabla=F_, mezo='forditas_hu')
++    en_t = 'see Gen 1:2; and Gen 1:2; end'
++    hu_t = 'lásd 1Móz 1:2; és 1Móz 1:2; vége'
++    bdb_k = lambda sz, js='sz1': 'szotar=BDB|strong=H0001|entry_id=H1|jelentes_szam=%s|mezo=forditas_hu' % js
++    en_k = 'strong=H0001|sorszam=%s'
++    with ideiglenes_repo() as g:
++        _ir(g, BSZ_, [_sor('strong', 'sorszam', 'jel', 'szoveg'), _sor('H0001', '1', '', en_t), _sor('H0001', '2', '', en_t)])
++        _ir(g, F_, [_sor('szotar', 'strong', 'entry_id', 'jelentes_szam', 'mezo', 'forras_hash', 'forditas_hu'),
++                    _sor('BDB', 'H0001', 'H1', 'sz1', 'forditas_hu', '-', hu_t),
++                    _sor('BDB', 'H0001', 'H1', 'sz2', 'forditas_hu', '-', hu_t),
++                    _sor('BDB', 'H0001', 'H1', 'teljes', 'forditas_hu', '-', hu_t + ' || ' + hu_t)])
++        _mert_repo(g, alap, par)
++        _ir(g, 'naplok/M/eredmeny.tsv', [_sor('kulcs', 'alak')] + [_sor(x, '1:3') for x in (
++            en_k % 1, en_k % 2, bdb_k(1), bdb_k(1, 'sz2'), bdb_k(1, 'teljes'))])
++        _git(g, 'add', '-A')
++        _git(g, 'commit', '-q', '-m', 'alap')
++
++        def en(sz=1, hely=1, uj='1:3', tanu='M1'):
++            return dict(cs('1:2', uj, '%d/2' % hely, '%s@99.1::%s::igazol::1:3' % (tanu, en_k % sz), BSZ_, en_k % sz, 'szoveg'),
++                        indok='teszt angol')
++
++        def hu(k=None, hely=1, jel=None, n=2, uj='1:3'):
++            k = k or bdb_k(1)
++            indok = 'teszt magyar' + (' | par=%s#%d/2#%s' % (jel[0], jel[1], B.par_hash('1:2', '1:3')) if jel else '')
++            return dict(cs('1:2', uj, '%d/%d' % (hely, n), 'M1_HU@99.1::%s::igazol::1:3' % k, F_, k, 'forditas_hu'),
++                        indok=indok)
++
++        def futtat(*sorok):
++            _regi_listara(g, sorok)
++            a = B.Allapot(B.Tablak(g))
++            el = B.cserek_alkalmazasa(a, [dict(x, _sor=i) for i, x in enumerate(sorok, 2)], 'proba', 1,
++                                      B.Jegyzek.betolt(g))[1]
++            return a, [ok for _r, ok in el]
++
++        def bukik(resz, *sorok):
++            el = futtat(*sorok)[1]
++            assert el and el[-1].startswith('mert_par') and resz in el[-1], el
++
++        jo = hu(jel=(en_k % 1, 1))
++        a, el = futtat(en(), jo)
++        assert not el and not a.par_bajok(), el
++        a, el = futtat(en(2), hu(bdb_k(1, 'teljes'), 3, (en_k % 2, 1), 4))      # `teljes`: a pár szakasza
++        assert not el and not a.par_bajok(), el
++        bukik('pontosan egy `par=', en(), hu())                                 # pár nélküli magyar sor
++        bukik('nincs ilyen elfogadott', jo)                                     # nincs angol csere
++        bukik('eltérő hely', en(), hu(hely=2, jel=(en_k % 1, 1)))               # eltérő hely
++        bukik('eltérő szakasz', en(), hu(bdb_k(1, 'sz2'), jel=(en_k % 1, 1)))   # eltérő szakasz
++        bukik('eltérő hely', en(2), hu(bdb_k(1, 'teljes'), 1, (en_k % 2, 1), 4))    # `teljes`: másik szakasz helye
++        bukik('eltérő héber/hivatkozás-változás', en(), hu(jel=(en_k % 1, 1), uj='1:4'))
++        el = futtat(en(tanu='NINCS'), jo)[1]                                    # elutasított angol pár
++        assert len(el) == 2 and el[0].startswith('tanu_ismeretlen') and 'nincs ilyen elfogadott' in el[1], el
++        a, el = futtat(en(), jo)                                                # egy angol sor egyszer pár
++        assert 'egy másik soré' in a.par_vizsgal(dict(jo, lanc='proba'), hu_t, hu_t.index('1:2'))
++        # Thayer-cella: a `_HU` tanú ott nem számít
++        ok = B.tanu_itelet(hu(kulcs('G0001', 'sz1'), jel=(en_k % 1, 1)), B.Jegyzek.betolt(g), g)
++        assert not ok[0] and ok[1].startswith('mert_hatokor'), ok
++        a, el = futtat(en(), jo)                                                # elbukó angol pár (utómérés)
++        assert list(a.par_bajok(lambda s: False).values())[0].startswith('mert_par: az angol pár')
++
++        # beadás, majd a visszavont angol pár: az utómérés és a visszajátszás is jelzi a magyart
++        var = cli(g, 'beolvaszt', csere_fajl(g, [en(), jo]), '--lanc', 'proba', '--ir')
++        assert var[0] == 0, var
++        n = os.path.join(g, 'naplok', 'BEOLVASZTAS', 'proba', 'naplo.tsv')
++        for parancs in ('utomeres', 'visszajatszas'):
++            var = cli(g, parancs, n)
++            assert var[0] == 0, var
++        var = cli(g, 'visszavon', n, B.Naplo.olvas(n).sorok[0]['azon'], '--indok', 'teszt', '--ir')
++        assert var[0] == 0, var
++        for parancs in ('utomeres', 'visszajatszas'):
++            var = cli(g, parancs, n)
++            assert var[0] == 1 and 'vissza van vonva' in var[1], var
++
++
++
 +def test_y3d_egyenkent_atnezett():
 +    """Az 50 alatti vak mintát csak a zárt, lenyomatolt lista `igazolt` sora váltja ki, csak a felsorolt tanúknál."""
 +    nev = 'BDB_VERS_IGEHELY'
@@ -166,3 +488,15 @@ diff --git a/eszkozok/beolvaszto/teszt_beolvaszto.py b/eszkozok/beolvaszto/teszt
          assert 'thayer' not in t['tabla'] and (t['kuszob'] == '-') == nev.startswith('BDB_VERS_'), nev
          if t['fajta_osszes'] == '-':
              s = cs('a', 'b', tabla=t['tabla'], k=BSZ_K, mezo=t['mezo'],
+diff --git a/eszkozok/beolvaszto/README.md b/eszkozok/beolvaszto/README.md
+--- a/eszkozok/beolvaszto/README.md
++++ b/eszkozok/beolvaszto/README.md
+@@ -114,6 +114,8 @@
+ - Az eredménytáblába csak az a hely kerülhet, amelyre a módszer szól (a `BDB_VERS_*`-nál az eldöntetlen helyek): azt, hogy egy hely eldöntetlen, a gép nem látja.
+ - Bevezetett sor mérése nem módosítható, mert a rá hivatkozó naplósorok utómérése bukna: új mérés új névvel jön.
+ 
++**Magyar mért tanú (`NÉV_HU`): csak angol párral** (a gazda, 2026-12-24). Elfogadás feltétele, hogy ugyanennek a láncnak (a futásnak vagy a naplójának) legyen elfogadott, élő angol cseréje a `adat/bdb_szakaszok.tsv`-ben: ugyanaz a Strong, szakasz (`teljes` magyar cellánál a pár szakasza) és hely, ugyanaz a héber szó-, szám- és könyvnév-változás; egy angol sor egy magyar cellában egyszer pár. A magyar sor `indok`-ában: `par=<angol kulcs>#<k/n>#<sha1(regi TAB uj) első 12 jele>`; a kapu a jelet nem hiszi el, a feltételeket maga méri. Az angol sor álljon előbb. Okkód: `mert_par`. A visszajátszás és az utómérés a végső állapotot méri: visszavont vagy elbukó angol pár a magyar sort is hibának jelzi (előbb a magyart kell visszavonni, vagy az angolt újra beadni).
++
+ ## Alaki osztály: csere tanú nélkül
+ 
+ A szerkesztő döntése (2026-12-22: „mehet igy”): a géppel újraszámolható, tisztán alaki javítás tanú nélkül bemehet; tartalmi cseréhez továbbra is két tanú kell. A `tanuk` mező ilyenkor `ALAKI::<szabály>`, más tétel nem állhat mellette. A szabályok zárt listája az `alaki_szabalyok.py`, szabályonkénti hatókörrel (`HATOKOR`):

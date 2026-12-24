@@ -17,6 +17,7 @@ próbáját (`regi_proba`) a beolvasztó `regi_proba_baj` függvénye itt is lef
 import collections
 import functools
 import glob
+import importlib.util
 import json
 import os
 import re
@@ -35,6 +36,7 @@ sys.path.insert(0, ITT)
 sys.path.insert(1, os.path.join(REPO, 'eszkozok', 'beolvaszto'))
 import beolvaszt as BO  # noqa: E402
 import igehely as IG  # noqa: E402
+import magyar_par as MP  # noqa: E402
 import valtozas as V  # noqa: E402
 from szorend import elemek, formak, illik, lap  # noqa: E402
 import szorend as SZ  # noqa: E402
@@ -42,6 +44,11 @@ import szorend as SZ  # noqa: E402
 LISTA = 'naplok/BEOLVASZTAS/bdb_igehely'
 CSERE_FEJ = ['tabla', 'kulcs', 'mezo', 'elofordulas', 'regi', 'uj', 'ok', 'tanuk', 'indok', 'proveniencia', 'regi_proba', 'cella_hash']
 JEGYZEK = BO.Jegyzek.betolt(REPO)
+# a kapu foltjainak alapja (a mi águnk + a KI23.18 kódága); a `belso_fejek` követését ennek a `fej_kovetes`-e adja
+ALAP_GYOKER = os.environ.get('KI235_ALAP') or os.path.join(os.path.expanduser('~/.pardes/ki23_5'), 'proba9', 'alap')
+_sp = importlib.util.spec_from_file_location('atemelt_alap', os.path.join(ALAP_GYOKER, 'eszkozok', 'beolvaszto', 'atemelt.py'))
+ATEMELT_ALAP = importlib.util.module_from_spec(_sp)
+_sp.loader.exec_module(ATEMELT_ALAP)
 
 
 # ---------------------------------------------------------------- mérés
@@ -642,27 +649,29 @@ def tiltott(cellak, keszek, kimarad, talalatok=None):
 
 
 def fej_var(cellak, keszek, kimarad):
-    """A `belso_fejek` pozícióját a beolvasztó ma csak a `bdb_pr` láncon követi (`fej_lep`; a bővítés külön szál). Ahol a
-    sorok a fej jelét elmozdítanák, a szakasz sorai név szerint várnak (az utómérés különben bukik)."""
+    """A `belso_fejek` pozícióját a beolvasztó (KI23.18 `fej_lep`) minden láncon követi. Ahol a követés után sem a jelére
+    mutat, a szakasz sorai név szerint várnak (a kiírás különben megáll)."""
     for ck, L in cellak.items():
         if not ck[0].endswith('bdb_szakaszok.tsv'):
             continue
         m = dict(x.split('=', 1) for x in ck[1].split('|'))
         d = szakaszok()[m['strong']][m['sorszam']]
-        if not d.get('belso_fejek'):
+        fejek = d.get('belso_fejek')
+        if not fejek:
             continue
         t = d['szoveg']
         for p, x in L:
             e = keszek.get((ck, p))
             if e and e[0] not in kimarad:
                 t = t[:e[3]] + e[1]['uj'] + t[e[3] + len(e[1]['regi']):]
-        if not BO.ATEMELT.fej_baj(d['belso_fejek'], t):
+                fejek = ATEMELT_ALAP.fej_kovetes(fejek, t, e[3], e[1]['regi'], e[1]['uj']) or fejek
+        if not ATEMELT_ALAP.fej_baj(fejek, t):
             continue
         for p, x in L:
             if (ck, p) in keszek:
                 jk = keszek[ck, p][0]
                 kimarad.setdefault(jk, (dict(csoport=jk[0], strong=jk[1], sorszam=jk[2], j_regi=jk[4], j_uj=jk[5]),
-                                        'belso_fejek: a jel elmozdulna; a beolvasztó `fej_lep` bővítésére vár (külön szál)'))
+                                        'belso_fejek: a jel követés után sem a helyén áll'))
 
 
 def vegso_cellak(cellak, keszek, ki_veve):
@@ -686,8 +695,11 @@ def orokles_ellenorzes(cellak, keszek, ki_veve):
 
 # ---------------------------------------------------------------- tiltólista
 TILTO_NYITVA = {('H6213', '15'): 'nyitva: a „Ginsb; 32:22 van d. H.” szembeállítás miatt (a gazda)'}
+# a Sefaria-idézet soronkénti átnézése (38 jelölt, 2026-12-24): mind kiírja az új számot vagy alakot ugyanazon a ponton
+SEFARIA_NEM_IGAZOL = {}
+SEFARIA_MEGJEGYZES = {('H4148', '4'): 'a Sefaria a ponton „1:2”-t ír, a könyvet a bekezdés eleje („in Proverbs”) és a link célja adja'}
 KERDES_FEJ = ['csoport', 'strong', 'sorszam', 'regi', 'uj', 'tanu_1', 'tanu_2', 'tahot_tanu', 'tiltas_oka', 'tilto_forras',
-              'tilto_sorok', 'tilto_regi', 'tilto_uj', 'beadhato']
+              'tilto_sorok', 'tilto_regi', 'tilto_uj', 'beadhato', 'dontes']
 
 
 def tahot_tanu(hely, q):
@@ -703,9 +715,10 @@ def tahot_tanu(hely, q):
     return None
 
 
-def tilto_ki(cellak, keszek, kimarad, talalatok, alap, beirt, fosorok):
-    """A tiltólistán álló jelöltek: `csere/tilto_kerdes.tsv` soronként, és a beadhatók cseréi a `csere/ki23_5_tilto.tsv`-ben
-    (a fő lista UTÁN alkalmazandó: a `k/n` és a `cella_hash` a fő lista utáni cellára szól)."""
+def tilto_dontes(cellak, keszek, kimarad, talalatok):
+    """A tiltólistán álló jelöltek (a gazda 1. döntése, 2026-12-24): lekerül, ha a két független tanú a Sefaria (a kiírt új
+    számmal vagy alakkal, ugyanazon a ponton) és a vers (Macula/TAHOT, együtt egy tanú). A lekerülők kikerülnek a
+    `kimarad`-ból, és a fő listába kerülnek; a döntés soronként a `csere/tilto_kerdes.tsv`-ben áll."""
     jk_sorai = collections.OrderedDict()
     for k_, (jk, r, _e, _p) in keszek.items():
         if jk in talalatok:
@@ -719,6 +732,9 @@ def tilto_ki(cellak, keszek, kimarad, talalatok, alap, beirt, fosorok):
             continue
         if any('@' in q.split('::')[0] for q in T) or not any(q.startswith('SEFARIA_BDB::') for q in T):
             allapot[jk] = 'nem: nincs két tanú (egytanús, mért)'
+            continue
+        if (jk[1], jk[2]) in SEFARIA_NEM_IGAZOL:
+            allapot[jk] = 'nem: ' + SEFARIA_NEM_IGAZOL[jk[1], jk[2]]
             continue
         t = None
         for q in T:
@@ -749,39 +765,57 @@ def tilto_ki(cellak, keszek, kimarad, talalatok, alap, beirt, fosorok):
         r = next((r for _k, r in L if r['tabla'].endswith('bdb_szakaszok.tsv')), L[0][1])
         T = r['tanuk'].split(' ;; ')
         S = [talalatok[jk][n] for n in sorted(talalatok[jk])]
+        jo = allapot[jk] == 'igen'
+        dontes = ('lekerül: Sefaria és vers (a gazda, %s)' % TS) if jo else 'tiltva marad'
+        if (jk[1], jk[2]) in SEFARIA_MEGJEGYZES:
+            dontes += '; ' + SEFARIA_MEGJEGYZES[jk[1], jk[2]]
         kerdes.append([jk[0], jk[1], jk[2], jk[4], jk[5], T[0], ' ;; '.join(T[1:]), tahotok.get(jk, ''),
                        ' | '.join(t['ok'] for t in S), ' | '.join(t['forras'] for t in S),
                        ' | '.join(str(t['_sor']) for t in S), ' | '.join(t['regi'] for t in S),
-                       ' | '.join(t['uj'] for t in S), allapot[jk]])
+                       ' | '.join(t['uj'] for t in S), allapot[jk], dontes])
     bem = ['adat/bdb_szakaszok.tsv', 'adat/forditasok.tsv', LISTA + '/valtozas.tsv',
            'naplok/BEOLVASZTAS/bdb_pr/elutasitott_cserek.tsv']
     ir('csere/tilto_kerdes.tsv', 'a tiltólistán álló jelöltek', bem, KERDES_FEJ, kerdes)
-    jo = {jk for jk, a in allapot.items() if a == 'igen'}
-    elvetve = set(kimarad) - jo
-    orokles_ellenorzes(cellak, keszek, elvetve)
-    sorok = []
-    for ck, L in cellak.items():
-        t = m = EREDETI[ck]
-        fo, uj = [], []
-        for p, x in L:
-            e = keszek.get((ck, p))
-            if e and e[0] not in elvetve:
-                (uj if e[0] in jo else fo).append((e[3], e[1]))
-        if not uj:
-            continue
-        for p2, r in sorted(fo, key=lambda x: -x[0]):
-            m = m[:p2] + r['uj'] + m[p2 + len(r['regi']):]
-        alapszoveg = m
-        for p2, r in sorted(uj, key=lambda x: -x[0]):
-            eltol = sum(len(s['uj']) - len(s['regi']) for q, s in fo if q < p2)
-            h = helyek(m, r['regi'])
-            r2 = dict(r, elofordulas='%d/%d' % (h.index(p2 + eltol) + 1, len(h)), cella_hash=sha1(alapszoveg))
-            assert BO._csere_azonossag(r2) not in beirt
-            sorok.append([r2[o] for o in CSERE_FEJ])
-            m = m[:p2 + eltol] + r['uj'] + m[p2 + eltol + len(r['regi']):]
-    ir('csere/ki23_5_tilto.tsv', 'a tiltólistáról levehető jelöltek cseréi (külön engedéllyel, a ki23_5.tsv után)', bem,
-       CSERE_FEJ, sorok, 'alap=%s | lánc=bdb_igehely' % alap)
+    for jk, a in allapot.items():
+        if a == 'igen':
+            kimarad.pop(jk, None)
     print('  tiltólistás jelölt: %d; %s' % (len(kerdes), dict(collections.Counter(a for a in allapot.values()))))
+
+
+def magyar_parok(sorok):
+    """A `_HU` mért tanús sorok `indok`-jába a pár jele (`par=<angol kulcs>#<k/n>#<hash>`), ugyanazzal a számítással, mint a
+    kapué. `sorok`: [(jelölt, csere-sor, a cella a csere előtt, pozíció)], cellánként a beadás sorrendjében. Egy angol sor egy
+    magyar cellában egyszer lehet pár. → azok a jelöltek, amelyeknek nincs párja."""
+    T = szakaszok()
+    en = collections.defaultdict(list)
+    for jk, r, t, p in sorok:
+        if r['tabla'].endswith('bdb_szakaszok.tsv'):
+            m = dict(x.split('=', 1) for x in r['kulcs'].split('|'))
+            en[m['strong']].append((jk, r, m['sorszam'], MP.par_valtozas(t, p, r['regi'], r['uj'])))
+    hasznalt, nincs = set(), []
+    for jk, r, t, p in sorok:
+        if not r['tabla'].endswith('forditasok.tsv') or '_HU@' not in r['tanuk']:
+            continue
+        m = dict(x.split('=', 1) for x in r['kulcs'].split('|'))
+        el, meg, horgony, n = MP.par_valtozas(t, p, r['regi'], r['uj'])
+        jo = []
+        for jk2, e, sorszam, v in en[m['strong']]:
+            if not (el or meg) or v[:2] != (el, meg) or (r['kulcs'], id(e)) in hasznalt \
+                    or not MP.par_szakasz_illik(m['jelentes_szam'], sorszam, T[m['strong']][sorszam]['utvonal']):
+                continue
+            n2 = v[3]
+            if m['jelentes_szam'] == 'teljes':
+                n2 += sum(MP.par_darab(MP.par_jelek(d['szoveg']), v[2]) for s, d in T[m['strong']].items()
+                          if int(s) < int(sorszam))
+            if n2 == n:
+                jo.append((jk2 != jk, e))
+        if not jo:
+            nincs.append(jk)
+            continue
+        e = min(jo, key=lambda x: x[0])[1]
+        hasznalt.add((r['kulcs'], id(e)))
+        r['indok'] += ' | par=%s#%s#%s' % (e['kulcs'], e['elofordulas'], MP.par_hash(e['regi'], e['uj']))
+    return nincs
 
 
 def jelolt_index():
@@ -864,9 +898,9 @@ def futtat():
                                         'a kísérő és a fő csere együtt: %s' % kimarad[baj][1]))
     talalatok = {}
     tiltott(cellak, keszek, kimarad, talalatok)
-    elotte = dict(kimarad)
     fej_var(cellak, keszek, kimarad)
-    sorok, lista = [], []
+    tilto_dontes(cellak, keszek, kimarad, talalatok)
+    sorok, lista, parhoz = [], [], []
     for ck, L in cellak.items():
         t = eredeti[ck]
         m = t
@@ -877,7 +911,8 @@ def futtat():
             h = helyek(m, r['regi'])
             r['elofordulas'] = '%d/%d' % (h.index(p2) + 1, len(h))
             r['cella_hash'] = sha1(t)
-            sorok.append([r[o] for o in CSERE_FEJ])
+            sorok.append(r)
+            parhoz.append((jk, r, m, p2))
             m = m[:p2] + r['uj'] + m[p2 + len(r['regi']):]
             c[x['csoport'], x['tabla'].split('/')[1]] += 1
             if eredmeny:
@@ -886,13 +921,16 @@ def futtat():
             if dl and any('@' in q.split('::')[0] for q in r['tanuk'].split(' ;; ')):
                 lista.append([r['tabla'], r['kulcs'], r['mezo'], r['regi'], r['uj'], 'igazolt', dl])
     orokles_ellenorzes(cellak, keszek, set(kimarad))
+    nincs_par = magyar_parok(parhoz)
+    assert not nincs_par, ('magyar sor angol pár nélkül', nincs_par)
+    # az angol cellák elöl: a kapu a magyar sorhoz már elfogadott angol párt kér (a `k/n` cellánként értendő)
+    sorok = [[r[o] for o in CSERE_FEJ] for r in sorted(sorok, key=lambda r: not r['tabla'].endswith('bdb_szakaszok.tsv'))]
     os.makedirs(os.path.join(ITT, 'csere'), exist_ok=True)
     bem = ['adat/bdb_szakaszok.tsv', 'adat/forditasok.tsv', LISTA + '/valtozas.tsv']
     ir('csere/ki23_5.tsv', 'a KI23.5 beadható cseréi', bem, CSERE_FEJ, sorok, 'alap=%s | lánc=bdb_igehely' % alap)
     ir('csere/kimaradt.tsv', 'a valtozas.tsv-ből a csere-listába nem került sorok', bem,
        ['csoport', 'strong', 'sorszam', 'regi', 'uj', 'ok'],
        [[x['csoport'], x['strong'], x['sorszam'], x['j_regi'], x['j_uj'], h] for x, h in kimarad.values()])
-    tilto_ki(cellak, keszek, kimarad, talalatok, alap, beirt, sorok)
     fej = ['kulcs', 'strong', 'sorszam', 'regi', 'uj', 'sefaria_idezet', 'sefaria_fajl', 'vers', 'vers_idezet']
     for nev, L in sorted(tablak.items()):
         ir(nev, 'a mért tanúk soronkénti eredménye', bem, fej, [[x[o] for o in fej] for x in L])

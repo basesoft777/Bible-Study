@@ -1,17 +1,15 @@
 """szotar_folt.py — a `folt/szotar_hu_javitas.patch`: a KI23.5 cseréivel tárgytalanná vált BDB-javítósorok (F241; írás nélkül).
 
   python naplok/BEOLVASZTAS/bdb_igehely/szotar_folt.py UTANA_GYOKER
-  python naplok/BEOLVASZTAS/bdb_igehely/szotar_folt.py --tilto FO_GYOKER TILTO_GYOKER
-A `--tilto` alak a `folt/szotar_hu_javitas_tilto.patch`-et írja (a `szotar_hu_javitas` folt UTÁN, csak a tiltólista
-engedélyével): azokat a sorokat törli, amelyek a fő lista utáni állapotban még illenek, a tiltólistás cserékkel már nem,
-és a `javitott_alak`-juk az adatban áll (a tiltott cserék helyett eddig ezek javították a magyar szöveget).
+
 `UTANA_GYOKER`: olyan másolat, amelyben a cserék beírása és a `hu_illeszt.py` lefutott. A javítósorok névsora zárt (a gazda,
 2026-12-24); a szkript soronként a másolat szakaszszövegén ellenőrzi, mi lett a javítás hatásával, és a
 `folt/szotar_hu_javitas_igazolas.tsv`-be írja:
   benne      a csere ugyanazt írta be, a sor törölhető
   felulirta  a csere a helyen mást ír (kéttanús igehely), a javítósor alakja téves hely volt: a sor törölhető
   igazitva   a csere a javítósor hibás alakján belül változtatott: a `hibas_alak` az új szöveghez igazodik, a `javitott_alak`
-             és így a megjelenített szöveg változatlan"""
+             és így a megjelenített szöveg változatlan
+  benne      (névsor nélkül is) a sor ma illik, a csere után nem, és a `javitott_alak`-ja az adatban áll: törölhető"""
 import os
 import sys
 import unicodedata
@@ -77,6 +75,10 @@ def futtat(utana):
             s = '\t'.join(d[x] for x in fej)
             igazolas.append([k[0], k[1], hibas, jav, uh, 'igazitva'])
             talalt.add(k)
+        elif o.count(hibas) == 1 and n.count(hibas) != 1:
+            assert jav in n, (k, hibas, jav)
+            igazolas.append([k[0], k[1], hibas, jav, jav, 'benne'])
+            continue
         ki.append(s)
     hiany = (set(SOROK) | set(IGAZIT)) - talalt
     assert not hiany, hiany
@@ -86,32 +88,7 @@ def futtat(utana):
        ['strong', 'sorszam', 'hibas_alak', 'javitott_alak', 'a_csere_utan', 'allapot'], igazolas)
 
 
-def tilto(fo, utana):
-    M, T = szakasz(fo), szakasz(utana)
-    with open(os.path.join(fo, *TABLA.split('/')), encoding='utf-8', newline='') as f:
-        T0 = f.read().replace('\r\n', '\n')
-    sorok = T0.split('\n')
-    fej = next(s for s in sorok if s.startswith('szotar\t')).split('\t')
-    ki, igazolas = [], []
-    for s in sorok:
-        d = dict(zip(fej, s.split('\t')))
-        if d.get('szotar') == 'BDB' and s != '\t'.join(fej):
-            k, hibas, jav = (d['strong'], d['kulcs']), d['hibas_alak'], d['javitott_alak']
-            if M.get(k, '').count(hibas) == 1 and T.get(k, '').count(hibas) != 1:
-                assert jav in T[k], (k, hibas, jav)
-                igazolas.append([k[0], k[1], hibas, jav, jav, 'benne'])
-                continue
-        ki.append(s)
-    with open(os.path.join(ITT, 'folt', 'szotar_hu_javitas_tilto.patch'), 'w', encoding='utf-8', newline='\n') as f:
-        f.write(diff(TABLA, T0, '\n'.join(ki)))
-    ir('folt/szotar_hu_javitas_tilto_igazolas.tsv', 'a tiltólistás cserékkel tárgytalanná váló BDB-javítósorok', [TABLA, HU],
-       ['strong', 'sorszam', 'hibas_alak', 'javitott_alak', 'a_csere_utan', 'allapot'], igazolas)
-
-
 if __name__ == '__main__':
-    if len(sys.argv) == 4 and sys.argv[1] == '--tilto':
-        tilto(sys.argv[2], sys.argv[3])
-    elif len(sys.argv) == 2:
-        futtat(sys.argv[1])
-    else:
-        raise SystemExit('használat: python szotar_folt.py UTANA_GYOKER | --tilto FO_GYOKER TILTO_GYOKER')
+    if len(sys.argv) != 2:
+        raise SystemExit('használat: python szotar_folt.py UTANA_GYOKER')
+    futtat(sys.argv[1])

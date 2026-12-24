@@ -2,10 +2,11 @@
 
   python naplok/BEOLVASZTAS/bdb_igehely/tilto_folt.py        (előtte: csere_ir.py)
 
-A `csere/tilto_kerdes.tsv` `beadhato` = `igen` sorai alapján (DT-F241kibdbd 1. pontja): a sorok lekerülnek a tiltólistáról
+A `csere/tilto_kerdes.tsv` `dontes` = `lekerül…` sorai alapján (DT-F241kibdbd 1. pontja): a sorok lekerülnek a tiltólistáról
 (`bdb_pr/elutasitott_cserek.tsv`), a `listak/tilto_lekerult.tsv`-be kerülnek a két tanúval (SEFARIA_BDB, TAHOT) és a ma álló
 alakkal, az `atemelt_naplok.tsv` pedig a tiltólista új lenyomatát kapja. A közös fájlokat nem írja: csak a foltot, amely
-KÜLÖN ENGEDÉLLYEL alkalmazandó (a `csere/ki23_5_tilto.tsv` elé)."""
+a csere-lista (`csere/ki23_5.tsv`) ELÉ alkalmazandó (a gazda 1. döntése, 2026-12-24). Az alap a `KI235_ALAP` gyökér (a mi águnk +
+a KI23.18 kódága)."""
 import difflib
 import hashlib
 import os
@@ -24,8 +25,11 @@ A = BO.ATEMELT
 LEKERULT = 'naplok/BEOLVASZTAS/bdb_pr/listak/tilto_lekerult.tsv'
 
 
+ALAP_GYOKER = os.environ.get('KI235_ALAP') or os.path.join(os.path.expanduser('~/.pardes/ki23_5'), 'proba9', 'alap')
+
+
 def olvas(rel):
-    with open(os.path.join(REPO, *rel.split('/')), 'rb') as f:
+    with open(os.path.join(ALAP_GYOKER, *rel.split('/')), 'rb') as f:
         return f.read().replace(b'\r\n', b'\n').decode('utf-8')
 
 
@@ -43,7 +47,7 @@ def futtat():
     lista = {str(t['_sor']): t for t in tilto}
     le = {}
     for x in itt('csere/tilto_kerdes.tsv'):
-        if x['beadhato'] == 'igen':
+        if x['dontes'].startswith('lekerül'):
             for n in x['tilto_sorok'].split(' | '):
                 le.setdefault(n, x)
     T0, L0, J0 = olvas(A.TILTO), olvas(LEKERULT), olvas(A.JEGYZEK_UT)
@@ -71,7 +75,7 @@ def futtat():
     with open(os.path.join(ITT, 'folt', 'tilto_lekerult.patch'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(diff(A.TILTO, T0, T1) + diff(LEKERULT, L0, L1) + diff(A.JEGYZEK_UT, J0, J1))
     print('  -> folt/tilto_lekerult.patch: %d tiltósor kerül le (%d jelölt)' % (
-        len(uj_le), sum(x['beadhato'] == 'igen' for x in itt('csere/tilto_kerdes.tsv'))))
+        len(uj_le), sum(x['dontes'].startswith('lekerül') for x in itt('csere/tilto_kerdes.tsv'))))
 
 
 if __name__ == '__main__':

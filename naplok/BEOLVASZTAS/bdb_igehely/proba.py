@@ -1,16 +1,17 @@
 """proba.py — a KI23.5 próbamásolata: eldobható klónon a foltok, a beolvasztás és az utána futó lépések (F241).
 
-  python naplok/BEOLVASZTAS/bdb_igehely/proba.py [--tilto]
+  python naplok/BEOLVASZTAS/bdb_igehely/proba.py [ALAP_GYOKER] [--megall-hu]
 
-Lépések: a `mert_tanuk` és a `beolvaszt_egyenkent` folt, `beolvaszt` (próba, majd `--ir`), `hu_illeszt.py`, a
-`szotar_hu_javitas` folt (előtte-utána a nem illő BDB-javítósorok száma), `bdb_vers_jelentes.py`; utána párhuzamosan az
-utómérés két módja, a `teszt_beolvaszto.py` minden tesztje (tesztenként külön folyamat) és az `osszevet_ki235.py`.
-`--tilto`: a külön engedélyhez kötött `tilto_lekerult` és `szotar_hu_javitas_tilto` folt és a `csere/ki23_5_tilto.tsv` is (alapból nincs benne); külön
-mappában (`proba_tilto`) fut.
+Az alap (`ALAP_GYOKER`, alapból `$KI235_SCRATCH/proba9/alap`) a mi águnk HEAD-je + a KI23.18 kódága sima merge-dzsel, egy
+külön klónban. Lépések ennek friss másolatán (`…/proba9/klon`): a `tilto_lekerult`, `mert_tanuk`, `beolvaszt_egyenkent` folt,
+`beolvaszt` (próba, majd `--ir`), `hu_illeszt.py`, a `szotar_hu_javitas` folt (előtte-utána a nem illő BDB-javítósorok száma),
+`bdb_vers_jelentes.py`; utána párhuzamosan az utómérés két módja, a `visszajatszas`, a `teszt_beolvaszto.py` minden tesztje
+(tesztenként külön folyamat) és az `osszevet_ki235.py`. `--megall-hu`: a `hu_illeszt.py` után megáll (a `szotar_folt.py`
+bemenete).
 
-A klón a `$KI235_SCRATCH/proba/klon` mappába kerül; törölni csak azt törli, amelyet ez a szkript hozott létre
-(`.ki235_proba` jelölőfájl). A munkafa e mappájának mai állapota átmásolódik a klónba. Az eredeti repóba nem ír. Napló:
-`$KI235_SCRATCH/proba.log`; a végén az elutasított sorok okkódonként, név szerint."""
+Törölni csak a `klon` mappát törli, és csak a `.ki235_proba` jelölőfájlos mappában. A munkafa e mappájának mai állapota
+átmásolódik a klónba. Az eredeti repóba nem ír. Napló: `$KI235_SCRATCH/proba9.log`; a végén az elutasított sorok okkódonként,
+név szerint."""
 import collections
 import concurrent.futures
 import os
@@ -27,9 +28,10 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 from kozos import ITT, REPO, SCRATCH, TS, tsv
 
-TILTO = '--tilto' in sys.argv[1:]
-MAPPA = os.path.join(SCRATCH, 'proba_tilto' if TILTO else 'proba')
+MEGALL_HU = '--megall-hu' in sys.argv[1:]
+MAPPA = os.path.join(SCRATCH, 'proba9')
 KLON = os.path.join(MAPPA, 'klon')
+ALAP = next((os.path.abspath(a) for a in sys.argv[1:] if not a.startswith('--')), os.path.join(MAPPA, 'alap'))
 JELOLO = os.path.join(MAPPA, '.ki235_proba')
 NAPLO = MAPPA + '.log'
 REL = 'naplok/BEOLVASZTAS/bdb_igehely'
@@ -43,15 +45,13 @@ def fut(nev, *args, cwd=KLON):
 
 
 def klonoz():
-    if os.path.exists(MAPPA):
-        if not os.path.isfile(JELOLO):
-            raise SystemExit('HIBA: %s létezik, de nem ez a szkript hozta létre (nincs jelölőfájl): nem törlöm' % MAPPA)
-        shutil.rmtree(MAPPA)
-    os.makedirs(MAPPA)
-    with open(JELOLO, 'w', encoding='utf-8') as f:
-        f.write('proba.py\n')
-    subprocess.run(['git', 'clone', '-q', '--shared', REPO, KLON], check=True)
-    fej = subprocess.run(['git', '-C', REPO, 'rev-parse', 'HEAD'], capture_output=True, text=True, check=True).stdout.strip()
+    os.makedirs(MAPPA, exist_ok=True)
+    if not os.path.isfile(JELOLO):
+        raise SystemExit('HIBA: %s nem jelölőfájlos próbamappa: nem nyúlok hozzá' % MAPPA)
+    if os.path.exists(KLON):
+        shutil.rmtree(KLON)
+    subprocess.run(['git', 'clone', '-q', '--shared', ALAP, KLON], check=True)
+    fej = subprocess.run(['git', '-C', ALAP, 'rev-parse', 'HEAD'], capture_output=True, text=True, check=True).stdout.strip()
     subprocess.run(['git', '-C', KLON, 'checkout', '-q', '--detach', fej], check=True)
     shutil.rmtree(os.path.join(KLON, REL))
     shutil.copytree(os.path.join(REPO, REL), os.path.join(KLON, REL), ignore=shutil.ignore_patterns('__pycache__'))
@@ -77,10 +77,10 @@ def futtat():
     fej = klonoz()
     elut = os.path.join(MAPPA, 'elutasitott.tsv')
     B = [sys.executable, '-B', 'eszkozok/beolvaszto/beolvaszt.py']
-    listak = [REL + '/csere/ki23_5.tsv'] + ([REL + '/csere/ki23_5_tilto.tsv'] if TILTO else [])
+    listak = [REL + '/csere/ki23_5.tsv']
     kodok, ki = {}, {}
     with open(NAPLO, 'w', encoding='utf-8', newline='\n') as f:
-        f.write('# KI23.5 próbamásolat | alap=%s | ts=%s | tilto=%s\n' % (fej, TS, TILTO))
+        f.write('# KI23.5 próbamásolat | alap=%s | ts=%s\n' % (fej, TS))
 
         def ir_(x):
             nev, kod, szoveg, t = x
@@ -95,7 +95,7 @@ def futtat():
             if ir_(fut('folt ' + p, 'git', 'apply', '--whitespace=nowarn', '%s/folt/%s.patch' % (REL, p))) and kotelezo:
                 raise SystemExit('MEGÁLLT: a folt nem illik: ' + p)
         alap_illo = nem_illo()
-        for p in (['tilto_lekerult'] if TILTO else []) + ['mert_tanuk', 'beolvaszt_egyenkent']:
+        for p in ['tilto_lekerult', 'mert_tanuk', 'beolvaszt_egyenkent']:
             folt(p)
         if ir_(fut('beolvaszt (próba)', *(B + ['beolvaszt', listak[0], '--lanc', 'bdb_igehely', '--elutasitott',
                                                elut + '.proba']))) == 2:
@@ -105,17 +105,19 @@ def futtat():
                                                           '%s.%d' % (elut, n + 1), '--ir'])))
         ir_(fut('hu_illeszt', sys.executable, '-B', 'eszkozok/bdb_jelolt/hu_illeszt.py', '--ts', TS))
         folt_elott = nem_illo()
+        if MEGALL_HU:
+            print('  megállt a hu_illeszt után; nem illő javítósor: %d' % len(folt_elott))
+            return
         folt('szotar_hu_javitas')
-        if TILTO:
-            folt('szotar_hu_javitas_tilto')
         folt_utan = nem_illo()
         ir_(fut('bdb_vers_jelentes', sys.executable, '-B', 'eszkozok/olvaso_szerver/bdb_vers_jelentes.py', '--ts', TS))
         N = REL + '/naplo.tsv'
         with open(os.path.join(KLON, 'eszkozok/beolvaszto/teszt_beolvaszto.py'), encoding='utf-8') as g:
             tesztek = re.findall(r'^def (test_\w+)\(', g.read(), re.M)
-        with concurrent.futures.ThreadPoolExecutor(3) as nagy, concurrent.futures.ThreadPoolExecutor(5) as kis:
+        with concurrent.futures.ThreadPoolExecutor(4) as nagy, concurrent.futures.ThreadPoolExecutor(5) as kis:
             F = [nagy.submit(fut, 'utomeres', *(B + ['utomeres', N])),
                  nagy.submit(fut, 'utomeres --archivum-nelkul', *(B + ['utomeres', N, '--archivum-nelkul'])),
+                 nagy.submit(fut, 'visszajatszas', *(B + ['visszajatszas', N])),
                  nagy.submit(fut, 'osszevet_ki235', sys.executable, '-B', REL + '/osszevet_ki235.py', '--alap',
                              ALAP_OSSZEVET, '--ki', os.path.join(MAPPA, 'osszevet'))]
             F += [kis.submit(fut, 'teszt ' + t, sys.executable, '-B', 'eszkozok/beolvaszto/teszt_beolvaszto.py', t)

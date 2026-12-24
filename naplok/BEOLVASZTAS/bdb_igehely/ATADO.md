@@ -1,6 +1,6 @@
 # F241 KI23.5 + KI23.7 (C szál) — átadó a következő gazdának (2026-12-24, claude-opus-5-6)
 
-**Állapot:** a KI23.5 listája a próbamásolaton kész (9694 csere, 0 elutasított); két kódoló a végső kört futtatja. Adattábla nem változott, PR nincs, független Opus-kör nem volt. **Csere oka:** a gazda kontextusa 600 ezer token (a plafon 300 ezer), ezért új munkát nem kezdett.
+**Állapot:** a KI23.5 listája a próbamásolaton kész (9772 csere, 0 elutasított; l. „Az 1. futó rész eredménye”); a KI23.7 kódolója még fut. Adattábla nem változott, PR nincs, független Opus-kör nem volt. **Csere oka:** a gazda kontextusa 600 ezer token (a plafon 300 ezer), ezért új munkát nem kezdett.
 
 - Ág: `claude/f241-ki23-5-szal`, munkafa `~/wt-f241-ki23-5-szal` (VPS), alap: gyűjtőág af58be493. A gyűjtőágat csak a kapitány kérésére hozd be.
 - Brief: `~/.pardes/briefek/SZAL_C_brief.md`; döntések: `KI23_5_dontesek.md`, `KI23_7_dontesek.md` (ugyanott) és `dontesek/uj/f241-ki23-5-szal.md`. Kapitány: local_276ec4b4-5641-4c95-ae98-12babdfc07db.
@@ -68,3 +68,12 @@ A kódág (#1513) 1fe0d343b fejét a független ellenőr 9 eltéréssel visszaad
 6. A mintanapló minden aránya mellett a csoport és a nyelv; egy bukó mintasor a csoportot megállítja.
 
 **A 6–7. vak lap kész** (193 új tétel + 20 kontroll, `bdb_jel/vak/kulcs_jel4.tsv`, `valasz_j6.tsv`, `valasz_j7.tsv`): Jahve-csoport G1J 34/34 angol, 41/41 magyar, G2J 45/45 és 43/43; G1 16/17 és 11/11; G3 1/1 és 1/1; kontroll 20/20. Az egy eltérés H5265 (׳נ, X11-minta), nyitva. A szűkítések (4., 5.) után újra kell számolni, csoportonként és nyelvenként megvan-e az 50.
+
+## Az 1. futó rész eredménye: tiltólista, magyar pár, H3051 (KÉSZ)
+A számok a kódoló alágenséi (Sonnet 5.6), a gazda csak a naplót és a sorszámot nézte meg; független ellenőrzés nem volt.
+- **`csere/ki23_5.tsv`: 9772 csere** (9694 + 72 tiltólistás + 6 a H3051/16-ból), 0 elutasított; utómérés RENDBEN archívummal és nélküle; 124 beolvasztó-teszt zöld; magyar könyvöröklés 0; nem illő javítósor 2 (az alapé). Az összevetésben nincs új romlás-jelölt.
+- **Tiltólista:** mind a 38 jelölt lekerült (37 tiltósor), két tanúval, soronként ellenőrizve (`csere/tilto_kerdes.tsv`, `dontes`). H4148 sz4 (Ez 1:2 → Péld 1:2): a Sefaria a ponton csak „1:2”-t ír, a könyvet a bekezdés eleje („in Proverbs”) adja; az Opus-kör nézze meg. H6213/15 nyitva.
+- **Kimaradt 5 jelölt:** H6213/15, és a H1931 sz13, H4758 sz5 a kísérőjével (nincs Sefaria-idézet).
+- **Kapufolt:** `folt/beolvaszt_egyenkent.patch` (a magyar pár a `par=<angol kulcs>#<k/n>#<hash>` jelből, a kapu maga méri; teszt: `test_y3f_magyar_par_kapu`). **Az 1fe0d343b fejre épült: a javított #1513-fejen újra illesztendő és tesztelendő.**
+- **Újragenerálás:** az alapklón kell (`~/.pardes/ki23_5/proba9/alap`, vagy `KI235_ALAP`). Sorrend: `csere_ir` → `folt_ir` → `tilto_folt` → `proba --megall-hu` → `szotar_folt` → `proba`. A `proba9`-et ezért ne töröld.
+- Visszavonásnál az angol és a magyar pár együtt vonandó vissza, különben az utómérés bukik.

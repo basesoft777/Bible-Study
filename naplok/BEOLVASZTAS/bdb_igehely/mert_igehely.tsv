@@ -1,5 +1,11 @@
 # proveniencia: scope=a mért tanúk soronkénti eredménye | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv@fe8016d05b33 | ts=2026-12-24
 kulcs	strong	sorszam	regi	uj	sefaria_idezet	sefaria_fajl	vers	vers_idezet
+strong=H3051|sorszam=16	H3051	16	 5:14; be given	 Ezra 5:14; be given			Ezsd 5:14	וִיהִ֨יבוּ֙
+strong=H3051|sorszam=16	H3051	16	Ezra 5:28	Dan 5:28			Dán 5:28	וִיהִיבַ֖ת
+strong=H3051|sorszam=16	H3051	16	Ezra 7:4, 6	Dan 7:4, 6			Dán 7:4	יְהִ֥יב
+szotar=BDB|strong=H3051|entry_id=H3051|jelentes_szam=sz16|mezo=forditas_hu	H3051	16	 5:14; be given	 Ezra 5:14; be given			Ezsd 5:14	וִיהִ֨יבוּ֙
+szotar=BDB|strong=H3051|entry_id=H3051|jelentes_szam=sz16|mezo=forditas_hu	H3051	16	Ezra 5:28	Dan 5:28			Dán 5:28	וִיהִיבַ֖ת
+szotar=BDB|strong=H3051|entry_id=H3051|jelentes_szam=sz16|mezo=forditas_hu	H3051	16	Ezra 7:4, 6	Dan 7:4, 6			Dán 7:4	יְהִ֥יב
 strong=H0002|sorszam=5	H0002	5	Dan 2:33	Dan 2:23			Dán 2:23	אֲבָהָתִ֗י
 szotar=BDB|strong=H0002|entry_id=H2|jelentes_szam=sz5|mezo=forditas_hu	H0002	5	Dan 2:33	Dan 2:23			Dán 2:23	אֲבָהָתִ֗י
 strong=H0244|sorszam=3	H0244	3	Num 16:16	Num 26:16			4Móz 26:16	לְאָזְנִ֕י

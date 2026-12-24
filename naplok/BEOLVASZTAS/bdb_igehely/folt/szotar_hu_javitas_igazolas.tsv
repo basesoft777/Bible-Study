@@ -1,8 +1,42 @@
 # proveniencia: scope=a törölt és igazított BDB-javítósorok | forras=adat/szotar_hu_javitas.tsv@6ee4340b394f + adat/bdb_szakasz_hu.tsv@672d195535bf | ts=2026-12-24
 strong	sorszam	hibas_alak	javitott_alak	a_csere_utan	allapot
 H8415	9	2. 5. örvény (si vera lectio): הָאָרֶץ תְּהוֺמוֺת = Seol, Zsolt 71:20, de Ol We תַּחְתִיּוֺת.	5. örvény (ha az olvasat helyes): תְּהוֺמוֺת הָאָרֶץ = Seol, Zsolt 71:20, de Olshausen és Wellhausen olvasata: תַּחְתִיּוֺת.	2. 5. örvény (si vera lectio): תְּהוֺמוֺת הָאָרֶץ = Seol, Zsolt 71:20, de Ol We תַּחְתִיּוֺת.	igazitva
+H0461	9	Ez 8:16	Ezsd 8:16	Ezsd 8:16	benne
+H1061	2	Neh 3:12	Náh 3:12	Náh 3:12	benne
+H1320	5	1Kir 4:34	2Kir 4:34	2Kir 4:34	benne
 H1330	2	Jer 8:13	Ámós 8:13	בתולת ישׂראל Jer 18:13	felulirta
 H1612	2	Én 8:9	5Móz 8:9	הַגֶּפֶן Én 7:9	felulirta
+H1653	2	Ez 10:9	Ezsd 10:9	Ezsd 10:9	benne
+H2254	3	Ez 22:25	2Móz 22:25	2Móz 22:25	benne
 H2389	5	2Móz 31:11	Jer 31:11	חֲזָקָה 2Móz 32:11	felulirta
+H3789	8	Bír 18:4	Józs 18:4	Józs 18:4	benne
+H4148	4	Ez 1:2	Péld 1:2	Péld 1:2	benne
+H4306	2	1Krón 6:26	2Krón 6:26	2Krón 6:26	benne
+H4676	5	2Kir 14:23	1Kir 14:23	1Kir 14:23	benne
+H4726	5	Ez 13:1	Zak 13:1	Zak 13:1	benne
+H4908	5	Ézs 46:5	Zsolt 46:5	Zsolt 46:5	benne
+H5197	7	2Móz 21:2	Ez 21:2	Ez 21:2	benne
+H5518	5	Ez 27:3	2Móz 27:3	2Móz 27:3	benne
+H5619	5	Ez 19:13	2Móz 19:13	2Móz 19:13	benne
+H8539	3	2Móz 5:7	Préd 5:7	Préd 5:7	benne
+H0819	3	32:23	33:23	33:23	benne
+H1004	4	Én 1:7	Én 1:17	Én 1:17	benne
+H1961	28	20:25	20:26	20:26	benne
+H1980	8	1Sám 23:17	1Sám 23:27	1Sám 23:27	benne
+H1980	17	Hós 14:3	Hós 14:7	Hós 14:7	benne
+H1980	33	Jób 29:8	Jób 29:3	Jób 29:3	benne
+H3027	7	3Móz 21:9	3Móz 21:19	3Móz 21:19	benne
+H3027	28	11:4	11:14	11:14	benne
+H3117	24	29:10	29:20	29:20	benne
+H3117	45	20:2	30:2	30:2	benne
+H4428	2	1Móz 14:7	1Móz 36:31	1Móz 36:31	benne
+H5414	5	2Kir 2:10	2Kir 22:10	2Kir 22:10	benne
+H6083	14	Sof 1:7	Sof 1:17	Sof 1:17	benne
+H6213	33	2Sám 17:28	2Sám 17:23	2Sám 17:23	benne
+H6213	38	4Móz 4:36	4Móz 4:26	4Móz 4:26	benne
+H6908	5	Sof 3:3	Sof 3:8	Sof 3:8	benne
+H7725	13	Jer 15:9	Jer 15:19	Jer 15:19	benne
 H8085	27	1Móz 21:7	1Móz 21:17	אֶל-jával, 1Móz 21:17	benne
 H8085	27	5Móz 3:36	5Móz 3:26	אֶל személlyel 5Móz 3:26	benne
+H8213	5	Péld 16:9	Péld 16:19	Péld 16:19	benne
+H8337	10	2Krón 29:27	2Krón 29:17	2Krón 29:17	benne

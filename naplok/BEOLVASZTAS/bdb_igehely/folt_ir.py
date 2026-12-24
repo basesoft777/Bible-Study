@@ -1,11 +1,14 @@
 """folt_ir.py — a KI23.5 két foltja a közös beolvasztóra (F241; a közös fájlokat nem írja).
 
+Az alap a `KI235_ALAP` gyökér: a mi águnk + a KI23.18 kódága (`claude/f241-ki23-18-bdb-kod`), sima merge-dzsel.
+
   python naplok/BEOLVASZTAS/bdb_igehely/folt_ir.py     (előtte: csere_ir.py)
 
   folt/mert_tanuk.patch           a `mert_tanuk.tsv` öt sora kitöltve (a számok: `csere_ir.meresek`) és öt `_HU` párja
   folt/beolvaszt_egyenkent.patch  a `beolvaszt.py` két szűk bővítése tesztekkel: (1) az 50 alatti vak mintát csak az
                                   `egyenkent_atnezett.tsv` zárt, kódban kötött SHA-1 lenyomatú listájának sora váltja ki;
-                                  (2) a mért tanú `_HU` párja a BDB magyar cellájára, azonos méréssel"""
+                                  (2) a mért tanú `_HU` párja a BDB magyar cellájára, azonos méréssel, de csak elfogadott,
+                                  élő angol párral (`magyar_par.py`; a gazda 2. döntése, 2026-12-24)"""
 import difflib
 import hashlib
 import os
@@ -19,14 +22,16 @@ if hasattr(sys.stderr, 'reconfigure'):
 from kozos import ITT, REPO, itt
 sys.path.insert(0, ITT)
 import csere_ir as C  # noqa: E402
+import folt_par as P  # noqa: E402
 
 B_UT, T_UT, M_UT = ('eszkozok/beolvaszto/beolvaszt.py', 'eszkozok/beolvaszto/teszt_beolvaszto.py',
                     'eszkozok/beolvaszto/mert_tanuk.tsv')
+R_UT = 'eszkozok/beolvaszto/README.md'
 LISTA_OSZLOPOK = ('tabla', 'kulcs', 'mezo', 'regi', 'uj', 'itelet')
 
 
 def olvas(rel):
-    with open(os.path.join(REPO, rel), encoding='utf-8', newline='') as f:
+    with open(os.path.join(C.ALAP_GYOKER, rel), encoding='utf-8', newline='') as f:
         return f.read().replace('\r\n', '\n')
 
 
@@ -99,6 +104,8 @@ NAPLO_CIM = '# BEOLVASZTÁSI NAPLÓ'
 """, """        r.update(fajta='gepi', tipus='-' if r['ut'] == '-' else 'tsv', kozos_csalad='-', mert=True)
         ki[r['nev']] = r
     for nev, r in ki.items():       # magában elég magyar sor csak a BDB-szakasztábla azonos mérésű sorának párja lehet
+        if r['tabla'] == FORDITASOK and not nev.endswith('_HU'):
+            raise Hiba('%s (%s): a magyar cella mért tanúja csak `_HU` nevű magyar pár lehet' % (os.path.basename(MERT_UT), nev))
         if (r['tabla'], r['magaban']) != (FORDITASOK, 'igen'):
             continue
         alap = ki.get(nev[:-len('_HU')])
@@ -138,7 +145,7 @@ NAPLO_CIM = '# BEOLVASZTÁSI NAPLÓ'
 """, """        kicsi = int(t['vak_osszes']) < MERT_VAK_MIN and not self.egyenkent(t, sor)
         if itelet != 'jo' and (kicsi or alacsony(vak)):
 """)
-    return s
+    return P.kapu(s)
 
 
 UJ_TESZTEK = '''def test_y3d_egyenkent_atnezett():
@@ -201,9 +208,13 @@ def test_y3e_magyar_mert_par():
 def test_y4_valodi_mert_jegyzek():'''
 
 
+def readme():
+    return P.readme(olvas(R_UT))
+
+
 def teszt():
     s = olvas(T_UT)
-    s = csere(s, 'def test_y4_valodi_mert_jegyzek():', UJ_TESZTEK)
+    s = csere(s, 'def test_y4_valodi_mert_jegyzek():', P.TESZTEK + '\n\n' + UJ_TESZTEK)
     s = csere(s, '''    """Az öt valódi sor: mérés nélkül elutasít, magában elég csak a BDB szakasztábláján; Thayer-sor nincs."""''',
               '''    """A valódi sorok: magában elég csak a BDB szakasztábláján és annak `_HU` párján; Thayer-sor nincs."""''')
     s = csere(s, '''        assert t['magaban'] == 'nem' or (t['tabla'], t['mezo']) == (BSZ_, 'szoveg'), nev''',
@@ -215,7 +226,7 @@ def teszt():
 def futtat():
     os.makedirs(os.path.join(ITT, 'folt'), exist_ok=True)
     for nev, L in (('mert_tanuk.patch', [(M_UT, mert_tanuk())]),
-                   ('beolvaszt_egyenkent.patch', [(B_UT, beolvaszt()), (T_UT, teszt())])):
+                   ('beolvaszt_egyenkent.patch', [(B_UT, beolvaszt()), (T_UT, teszt()), (R_UT, readme())])):
         with open(os.path.join(ITT, 'folt', nev), 'w', encoding='utf-8', newline='\n') as f:
             f.write(''.join(diff(rel, olvas(rel), uj) for rel, uj in L))
         print('  -> folt/%s' % nev)
