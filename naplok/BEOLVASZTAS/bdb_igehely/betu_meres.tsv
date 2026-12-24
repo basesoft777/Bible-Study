@@ -1,0 +1,6 @@
+# proveniencia: scope=ismert jó (javitva) betűcserék a mai szövegben | forras=adat/bdb_szakaszok.tsv@dbda6a53cfde + archivum/bdb_egyreteg/bdb_forras_javitas.tsv@7946cbacf784 | ts=2026-12-23
+meres	helyes	osszes	szampar	szazalek
+pe_mem, Sefaria	2308	2310	2308/2310	99.91
+pe_mem, idézett vers	1565	1567	1565/1567	99.87
+res_dalet, Sefaria	73	73	73/73	100.00
+res_dalet, idézett vers	45	45	45/45	100.00

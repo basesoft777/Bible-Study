@@ -1,0 +1,62 @@
+# proveniencia: scope=a D86 44 igehelye és az új egytanús helyek, egyenként átnézve (claude-opus-5-6, 2026-12-23): környezet, a mai és a javasolt vers teljes héber szövege | forras=adat/bdb_szakaszok.tsv@dbda6a53cfde | ts=2026-12-23
+# manual; kulcs: csoport, strong, sorszam, regi, uj
+csoport	strong	sorszam	regi	uj	itelet	indok
+IG44	H0002	5	Dan 2:33	Dan 2:23	igazolt	a kiírt héber alak a Dán 2:23 versben áll, a Dán 2:33 versben nem; a szócikk leírása ehhez illik
+IG44	H0244	3	Num 16:16	Num 26:16	igazolt	a kiírt héber alak a 4Móz 26:16 versben áll, a 4Móz 16:16 versben nem; a szócikk leírása ehhez illik
+IG44	H0509	2	Judg 16:6	Judg 16:16	igazolt	a kiírt héber alak a Bír 16:16 versben áll, a Bír 16:6 versben nem; a szócikk leírása ehhez illik
+IG44	H0585	2	Job 3:4	Job 3:24	igazolt	a kiírt héber alak a Jób 3:24 versben áll, a Jób 3:4 versben nem; a szócikk leírása ehhez illik
+IG44U	H0739	4	1Chr 11:26	1Chr 11:22	igazolt	a kiírt héber alak a 1Krón 11:22 versben áll, a 1Krón 11:26 versben nem; a szócikk leírása ehhez illik
+IG44U	H0852	2	4:33	3:33	igazolt	a kiírt héber alak a Dán 3:33 versben áll, a Dán 4:33 versben nem; a szócikk leírása ehhez illik
+IG44U	H0988	7	6:3	6:8	igazolt	a kiírt héber alak a Ezsd 6:8 versben áll, a Ezsd 6:3 versben nem; a szócikk leírása ehhez illik
+IG44	H1327	2	Isa 7:9	Isa 7:19	igazolt	a kiírt héber alak a Ézs 7:19 versben áll, a Ézs 7:9 versben nem; a szócikk leírása ehhez illik
+IG44	H1469	2	Gen 15:2	Gen 15:9	igazolt	a kiírt héber alak a 1Móz 15:9 versben áll, a 1Móz 15:2 versben nem; a szócikk leírása ehhez illik
+IG44	H1720	2	Isa 21:3	Isa 21:13	igazolt	a kiírt héber alak a Ézs 21:13 versben áll, a Ézs 21:3 versben nem; a szócikk leírása ehhez illik
+IG44U	H1870	6	43:20	40:20	igazolt	a kiírt héber alak a Ez 40:20 versben áll, a Ez 43:20 versben nem; a szócikk leírása ehhez illik
+IG44	H1870	6	43:24	40:24	igazolt	a kiírt héber alak a Ez 40:24 versben áll, a Ez 43:24 versben nem; a szócikk leírása ehhez illik
+IG44U	H1984	8	Proverbs 31:38	Proverbs 31:28	igazolt	két tanú: a Sefaria ugyanott a 31:28-at írja (51f3dda2….json); a kiírt héber alak a Péld 31:28 versben áll, a Péld 31:38 versben nem; a szócikk leírása ehhez illik
+IG44	H2105	2	1Chr 4:29	1Chr 4:20	igazolt	a kiírt héber alak a 1Krón 4:20 versben áll, a 1Krón 4:29 versben nem; a szócikk leírása ehhez illik
+IG44U	H2167	4	131:1	138:1	igazolt	a kiírt héber alak a Zsolt 138:1 versben áll, a Zsolt 131:1 versben nem; a szócikk leírása ehhez illik
+IG44	H2286	3	Ezra 2:47	Ezra 2:45	igazolt	a kiírt héber alak a Ezsd 2:45 versben áll, a Ezsd 2:47 versben nem; a szócikk leírása ehhez illik
+IG44	H2778	8	Lev 19:26	Lev 19:20	igazolt	a kiírt héber alak a 3Móz 19:20 versben áll, a 3Móz 19:26 versben nem; a szócikk leírása ehhez illik
+IG44	H2973	3	Isa 19:3	Isa 19:13	igazolt	a kiírt héber alak a Ézs 19:13 versben áll, a Ézs 19:3 versben nem; a szócikk leírása ehhez illik
+IG44	H3365	3	1Sam 16:21	1Sam 26:21	igazolt	a kiírt héber alak a 1Sám 26:21 versben áll, a 1Sám 16:21 versben nem; a szócikk leírása ehhez illik
+IG44	H3403	2	1Chr 11:40	1Chr 11:46	igazolt	a kiírt héber alak a 1Krón 11:46 versben áll, a 1Krón 11:40 versben nem; a szócikk leírása ehhez illik
+IG44	H3575	2	2Kin 17:4	2Kin 17:24	igazolt	a kiírt héber alak a 2Kir 17:24 versben áll, a 2Kir 17:4 versben nem; a szócikk leírása ehhez illik
+IG44	H3666	2	Jer 10:7	Jer 10:17	igazolt	a kiírt héber alak a Jer 10:17 versben áll, a Jer 10:7 versben nem; a szócikk leírása ehhez illik
+IG44U	H4069	2	Exod 18:19	Exod 18:14	nyitva	a hiányos írású מַדֻּעַ az Ez 18:19-ben áll, a 2Móz 18:14 teljes írású; a javaslat téves, a valószínű helyes hely Ez 18:19
+IG44	H4211	2	Joel 4:1	Joel 4:10	igazolt	a kiírt héber alak a Jóel 4:10 versben áll, a Jóel 4:1 versben nem; a szócikk leírása ehhez illik
+IG44	H4480	3	14:2	14:12	igazolt	a kiírt héber alak a 2Móz 14:12 versben áll, a 2Móz 14:2 versben nem; a szócikk leírása ehhez illik
+IG44U	H4480	21	28:18	28:11	nyitva	a mai szám jó: az utalás a 28:11 mondatához a 28:18-at veti össze (ugyanaz a kő)
+IG44U	H4686	5	31:8	31:3	igazolt	a kiírt héber alak a Zsolt 31:3 versben áll, a Zsolt 31:8 versben nem; a szócikk leírása ehhez illik
+IG44	H4777	2	Josh 22:24	Josh 22:22	igazolt	a kiírt héber alak a Józs 22:22 versben áll, a Józs 22:24 versben nem; a szócikk leírása ehhez illik
+IG44	H4831	2	Josh 19:1	Josh 19:11	igazolt	a kiírt héber alak a Józs 19:11 versben áll, a Józs 19:1 versben nem; a szócikk leírása ehhez illik
+IG44	H4871	5	Psa 18:7	Psa 18:17	igazolt	a kiírt héber alak a Zsolt 18:17 versben áll, a Zsolt 18:7 versben nem; a szócikk leírása ehhez illik
+IG44	H4924	2	Gen 27:23	Gen 27:28	igazolt	a kiírt héber alak a 1Móz 27:28 versben áll, a 1Móz 27:23 versben nem; a szócikk leírása ehhez illik
+IG44	H4971	3	Exod 5:3	Exod 5:8	igazolt	a kiírt héber alak a 2Móz 5:8 versben áll, a 2Móz 5:3 versben nem; a szócikk leírása ehhez illik
+IG44	H5083	3	Ezek 16:23	Ezek 16:33	igazolt	a kiírt héber alak a Ez 16:33 versben áll, a Ez 16:23 versben nem; a szócikk leírása ehhez illik
+IG44	H5116	3	1Chr 17:1	1Chr 17:7	igazolt	a kiírt héber alak a 1Krón 17:7 versben áll, a 1Krón 17:1 versben nem; a szócikk leírása ehhez illik
+IG44	H5188	2	Isa 3:16	Isa 3:19	igazolt	a kiírt héber alak a Ézs 3:19 versben áll, a Ézs 3:16 versben nem; a szócikk leírása ehhez illik
+IG44	H5216	3	1Kin 11:26	1Kin 11:36	igazolt	a kiírt héber alak a 1Kir 11:36 versben áll, a 1Kir 11:26 versben nem; a szócikk leírása ehhez illik
+IG44U	H5311	2	Isaiah 3:30	Isaiah 30:30	igazolt	a kiírt héber alak a Ézs 30:30 versben áll, a Ézs 3:30 versben nem; a szócikk leírása ehhez illik
+IG44U	H5568	3	Psa 119:20	Psa 119:120	igazolt	a kiírt héber alak a Zsolt 119:120 versben áll, a Zsolt 119:20 versben nem; a szócikk leírása ehhez illik
+IG44	H5683	2	Josh 19:38	Josh 19:28	igazolt	a kiírt héber alak a Józs 19:28 versben áll, a Józs 19:38 versben nem; a szócikk leírása ehhez illik
+IG44U	H6408	2	Neh 12:7	Neh 12:17	igazolt	a kiírt héber alak a Neh 12:17 versben áll, a Neh 12:7 versben nem; a szócikk leírása ehhez illik
+IG44	H6424	2	Psa 78:20	Psa 78:50	igazolt	a kiírt héber alak a Zsolt 78:50 versben áll, a Zsolt 78:20 versben nem; a szócikk leírása ehhez illik
+IG44	H6589	4	Ezek 16:23	Ezek 16:25	igazolt	a kiírt héber alak a Ez 16:25 versben áll, a Ez 16:23 versben nem; a szócikk leírása ehhez illik
+IG44U	H6607	2	1Kin 17:20	1Kin 17:10	igazolt	a kiírt héber alak a 1Kir 17:10 versben áll, a 1Kir 17:20 versben nem; a szócikk leírása ehhez illik
+IG44	H6800	5	Prov 11:9	Prov 11:2	igazolt	a kiírt héber alak a Péld 11:2 versben áll, a Péld 11:9 versben nem; a szócikk leírása ehhez illik
+IG44	H7131	3	Deut 20:8	Deut 20:3	igazolt	a kiírt héber alak a 5Móz 20:3 versben áll, a 5Móz 20:8 versben nem; a szócikk leírása ehhez illik
+IG44	H7235	4	Deut 11:31	Deut 11:21	igazolt	a kiírt héber alak a 5Móz 11:21 versben áll, a 5Móz 11:31 versben nem; a szócikk leírása ehhez illik
+IG44	H7235	22	2Kin 10:8	2Kin 10:18	igazolt	a kiírt héber alak a 2Kir 10:18 versben áll, a 2Kir 10:8 versben nem; a szócikk leírása ehhez illik
+IG44	H7385	2	Isa 46:4	Isa 49:4	igazolt	a kiírt héber alak a Ézs 49:4 versben áll, a Ézs 46:4 versben nem; a szócikk leírása ehhez illik
+IG44U	H7453	2	Jeremiah 3:30	Jeremiah 23:30	nyitva	a nőnemű birtokragos alak (מֵרֵעָהּ) a Jer 3:20-ban áll, nem a 23:30-ban; a valószínű helyes hely Jer 3:20
+IG44	H7569	2	1Kin 3:21	1Kin 6:21	igazolt	a kiírt héber alak a 1Kir 6:21 versben áll, a 1Kir 3:21 versben nem; a szócikk leírása ehhez illik
+IG44	H7701	4	Joel 1:13	Joel 1:15	igazolt	a kiírt héber alak a Jóel 1:15 versben áll, a Jóel 1:13 versben nem; a szócikk leírása ehhez illik
+IG44	H7969	8	Exod 19:5	Exod 19:15	igazolt	a kiírt héber alak a 2Móz 19:15 versben áll, a 2Móz 19:5 versben nem; a szócikk leírása ehhez illik
+IG44U	H8163	2	27:33	27:23	igazolt	a kiírt héber alak a 1Móz 27:23 versben áll, a 1Móz 27:33 versben nem; a szócikk leírása ehhez illik
+IG44	H8289	6	Josh 12:8	Josh 12:18	igazolt	a kiírt héber alak a Józs 12:18 versben áll, a Józs 12:8 versben nem; a szócikk leírása ehhez illik
+IG44	H8417	2	Job 14:18	Job 4:18	igazolt	a kiírt héber alak a Jób 4:18 versben áll, a Jób 14:18 versben nem; a szócikk leírása ehhez illik
+IG44	H8509	2	Est 9:15	Est 8:15	igazolt	a kiírt héber alak a Eszt 8:15 versben áll, a Eszt 9:15 versben nem; a szócikk leírása ehhez illik
+IG44U	H8540	2	4:33	3:33	igazolt	a kiírt héber alak a Dán 3:33 versben áll, a Dán 4:33 versben nem; a szócikk leírása ehhez illik
+IG44	H8652	3	Ezra 7:14	Ezra 7:24	igazolt	a kiírt héber alak a Ezsd 7:24 versben áll, a Ezsd 7:14 versben nem; a szócikk leírása ehhez illik
+IG44U	H8658	2	Ezek 1:6	Ezek 1:16	igazolt	a kiírt héber alak a Ez 1:16 versben áll, a Ez 1:6 versben nem; a szócikk leírása ehhez illik

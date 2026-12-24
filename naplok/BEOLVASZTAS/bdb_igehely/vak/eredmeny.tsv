@@ -1,0 +1,25 @@
+# proveniencia: scope=csoportonkénti vak eredmény (nyers, felülvizsgálat nélkül) | forras=adat/bdb_szakaszok.tsv@dbda6a53cfde | ts=2026-12-23
+csoport	minta	jó	ellene	egyik sem	nem dönt	a másik is elfogadható	hiányzik
+2. kör: KONTROLL-SZ	30	29	1	0	0	0	0
+2. kör: SZ-uj251	30	30	0	0	0	1	0
+2. kör: SZ2	50	50	0	0	0	3	0
+2. kör: SZS-harmadik	50	49	0	1	0	2	0
+2. kör: SZS-javasolt	50	50	0	0	0	6	0
+2. kör: SZV	50	50	0	0	0	1	0
+BT-BT2	5	5	0	0	0	0	0
+BT-BTS	17	17	0	0	0	0	0
+BT-BTV	1	1	0	0	0	0	0
+IG2	60	59	1	0	0	0	0
+IG2H	11	11	0	0	0	0	0
+IG2K	20	20	0	0	0	0	0
+IG2SZ	50	50	0	0	0	0	0
+IG44	42	42	0	0	0	0	0
+IG44U	17	15	1	1	0	0	0
+KONTROLL-IG	25	25	0	0	0	0	0
+KONTROLL-SZ	30	30	0	0	0	0	0
+SZ-uj251	30	30	0	0	0	0	0
+SZ2	50	50	0	0	0	0	0
+SZ87	69	69	0	0	0	9	0
+SZS-harmadik	50	48	2	0	0	0	0
+SZS-javasolt	50	49	0	0	1	0	0
+SZV	50	49	0	1	0	0	0

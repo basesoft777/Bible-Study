@@ -1,0 +1,5 @@
+# proveniencia: scope=ismert jó BDB-hivatkozások | forras=adat/bdb_szakaszok.tsv@dbda6a53cfde + adat/bdb_vers_jelentes.tsv@0c97644a8648 | ts=2026-12-23
+meres	helyes	osszes	szampar	szazalek	reszlet
+a Sefaria a ponton (ismert jó hely)	132551	133184	132551/133184	99.52	eltér 633; jó 132551; nincs 10500
+az eltérőnél a szó a Sefaria helyén is áll	511	633	511/633	80.73	igen 122; nem 511
+elrontott hivatkozás visszakövetése (Sefaria + vers)	22699	22729	22699/22729	99.87	eltér 30; jó 22699; nem dönt 3870
