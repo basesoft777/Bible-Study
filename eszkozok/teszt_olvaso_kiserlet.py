@@ -138,6 +138,17 @@ class KapuTeszt(unittest.TestCase):
         self.assertIn('HIBACIMKE', self.kodok(valt('lenni')))
         self.assertIn('HIBACIMKE', self.kodok(valt('<b>lenni</b>')))
 
+        def fejjel(fej):
+            f = valt('lenni')
+
+            def g(d):
+                f(d)
+                a = d['blokk']['vers.x']['adat']
+                a[IG] = a[IG].replace('<table>', '<table><tr><th>Strong</th><th>%s</th></tr>' % fej)
+            return g
+        self.assertIn('HIBACIMKE', self.kodok(fejjel('Rövid jelentés')))
+        self.assertEqual(self.kodok(fejjel('Károli-szó')), set())   # a Károli szava azonos lehet a jelentéssel
+
     def test_gorog_osszes_vers(self):
         def valt(h, reszek=((35, 35), (1, 1)), sorok=1):
             def f(d):

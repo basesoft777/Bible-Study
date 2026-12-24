@@ -2,7 +2,7 @@
 
 **A szerkesztő szava:** „világos hogy abból amink van a modellel szeretném megterveztetni a felületet” / „igen csakhogy én inkább kisérletezek magam sem tudom mivel adat blokkal gazdagodnak az oldal” / „és az adat terve lekeérdezései és a biblia appook mockupjai?” / „írd meg a kísérleti felület briefjét” — a mért eredmény: a kísérleti felület elkészült, 233 elem (136 adatblokk, 29 lekérdezés, 68 forma) kapcsolható rajta valós adattal, a választás exportálható és visszatölthető; hogy mely blokk gazdagítja az oldalt, azt a szerkesztő próbája dönti el, ez még hátravan.
 
-**Mért lelet:** a 30 szavas mintaolvasásban csak 18 szó magyar jelentése jó; 6 félrevezető, 5 pontatlan, 1 nem eldönthető. A független ellenőr 13 eltérést, a saját code-review 11 hibát talált; mind javítva, és az újrafuttatott kivonaton, illetve a böngészőben igazolva. A gépi kapu 0 bukással fut.
+**Mért lelet:** a 30 szavas mintaolvasásban csak 18 szó magyar jelentése jó; 6 félrevezető, 5 pontatlan, 1 nem eldönthető. A független ellenőr két körben 13, majd 8 eltérést, a saját code-review 11 hibát talált; a szerkesztő a magyar BDB-kártyán fordítatlan angolt. Mind javítva, az újrafuttatott kivonaton, illetve a böngészőben mérve; a 2. javítókört független ellenőr még nem nézte. A gépi kapu 0 bukással fut.
 
 *Gazda: `claude-opus-5-6` (három menet); a felületet `claude-sonnet-5-6` alágens építette. Az adat commitja: `d93d7d62f`; a BDB- és Thayer-táblák a kiadási szál javításai előtti állapotban vannak.*
 
@@ -11,9 +11,9 @@
 Proveniencia: scope=Jón 1 | forras=`naplok/f268_kiserlet/adat.json`, `adat_nagy.json.gz`, `kiserlet.html`; elvárt érték: `konkordancia/Macula_heber_Jonas.tsv`, `adat/glosszak_heber_hu.tsv`, `konkordancia/Karoli_1908.tsv`; `eszkozok/olvaso_kiserlet/kapu.py` | ts=2026-12-24
 
 - 16 vers, 409 héber elem, 254 írott szó; a 139 többelemű szóból 139 jelenik meg részeire bontva, az egész szóval fölötte.
-- 6302 kitöltött blokk, 2671 „nincs adat”.
-- 368 helyen angol töredék maradt a magyar szótári szövegben (BDB, Thayer és két, a forrást idéző kártya); ezek jelölve vannak. Az első változat 74-es száma alábecsült volt: a felismerő az egész bekezdést magyarnak vette, ha egy magyar szó állt benne. A többi magyar mezőben jelöletlen angolt a kapu nem talált; az ellenőr szigorúbb keresése a javított adaton csak egy magyar szövegre („erre is, arra is”) jelez.
-- A kapu tesztje (`eszkozok/teszt_olvaso_kiserlet.py`) 5 teszt, 26 ismerten rossz adat- és felületesettel (19 adat, 6 felület, 1 beágyazás) és a felület kódjának névütközés-vizsgálatával; a push előtti listában és a CI-ben is benne van.
+- 6312 kitöltött blokk, 2661 „nincs adat”.
+- 116 helyen áll jelölt angol részlet a magyar szótári szövegben (BDB, Thayer és két, a forrást idéző kártya): idézett angol bibliafordítás, könyvcím vagy magyarázott angol szó, név szerinti listán. A korábbi 368 nagyobb része a hamis szakaszhatár következménye volt (2. javítókör, 9. tétel).
+- A kapu tesztje (`eszkozok/teszt_olvaso_kiserlet.py`) 11 teszt, ismerten rossz adat- és felületesetekkel és a felület kódjának névütközés-vizsgálatával; a push előtti listában és a CI-ben is benne van.
 
 ## Mintaolvasás
 
@@ -52,10 +52,9 @@ Csak „nincs adat” vagy indoksor: FM6, FM43–FM47 (nincs motívum a fejezetb
 ## Talált hibák
 
 - **Rövid jelentések (`adat/glosszak_heber_hu.tsv`):** H0335, H0370, H1486, H6245 a szó minden helyén hibás; a kapitányra vár, ez a brief adatot nem javít.
-- **BDB magyar fordítása:** fordítatlan angol részletek, pl. H9003, H0559, H3201, H1961; a kapitányra vár.
+- **A BDB hamis szakaszhatárai:** a „fordítatlan angol részletek” (pl. H9003, H0559, H3201, H1961) nem hiányzó fordítások voltak: az üres magyar cella szövege az előző vagy egy másik szakaszban áll, a megjelenítő az angolt írta a helyére. A felületen javítva (2. javítókör); a tábla javítása az F241 szakaszoló szálé. A H9004 tíz pontjának nincs külön magyar szövege: ott felirat áll.
 - **A mai olvasó szópárosítása** (`_heber_csempek`): Jónásban 9 versben rossz pár; a mérését a kapitány indítja. A kivonatot nem érinti: az „Ebben a versben” kártya 314 esetből 314-ben a versbeli szó adatát adja, ezt a kapu is méri.
 - A kapu mércéje csak a formát nézi; a fenti félrevezető jelentéseket nem veszi észre.
-- A görög szavak gyakorisága csak az Újszövetségből számol, és ezt a felület nem írja ki (az ellenőr megjegyzése, nem eltérés); a kapitányra vár.
 
 ## Code-review
 
@@ -229,3 +228,23 @@ Részben áll. OK: a többelemű szónál az egész írott szó felül, alatta a
 | böngészős mérések | NEM ELLENŐRIZHETŐ | Kontraszt, 67/68 forma, JavaScript-hiba, valódi Enter: nem az én feladatom volt. |
 
 **Súly szerint:** 1., 2., 3. a szerkesztő próbája előtt javítandó; 4., 8., 5., 6., 7. nem akadály.
+
+### Válasz a 2. ellenőrzéshez és a szerkesztő leletéhez
+
+Proveniencia: scope=az ellenőr 8 tétele és a BDB-kártya angol szövege | forras=az újrafuttatott `adat.json`, `adat_nagy.json.gz`, `kiserlet.html`, saját lekérdezéssel, illetve a beépített böngészőben | ts=2026-12-24
+
+| Tétel | Állapot | A mért eredmény |
+|---|---|---|
+| 1. görög szó „összes verse” | javítva | az Újszövetség és a Septuaginta együtt, külön is kiírva: G0310 35 vers (34 + 1), G2281 406 (323 + 83); a 0 / 0 sor helyén érthető magyarázat (G4675) |
+| 2. hibás jelentés címkéje | javítva | egy közös függvény teszi ki; H0335, H0370, H1486, H6245, H0591: a Vers fülön 21 jelentésből 21, a Szó fülön 9-ből 9, a kérdések válaszaiban (H6245) 4-ből 4 címkés; a fejlécben, az előzményekben, a konkordanciában, a gyorsugróban és a szólapon is; a kapu méri |
+| 3. kiejtés | javítva | a 139 többelemű szónál az egész szó alatt áll, elemhez kötve 0; mind a 254 írott szónak van kiejtése; a kapu méri |
+| 4. görög szó a fejlécben | javítva | „ἀνεβόων G0310 kiáltani” |
+| 5. címke a görög szócikken | javítva a kódban | a kártya saját szava számít; most nincs ilyen hiba az adatban, amelyen látszana |
+| 6. bezáruló szólap | javítva | ismeretlen szónál nyitva marad, ismertnél vált |
+| 7. magyar szöveg „(angol)” jellel | javítva | az ékezet nélküli magyar szót a Károli szókészlete ismeri fel |
+| 8. „Más szóra is használja” | javítva | az ugyanahhoz a magyar szóhoz kötött másik eredeti szó nem számít; H3220-nál H4417 eltűnt, H5210-nél „nincs adat” |
+| 9. angol a magyar BDB-kártyán (a szerkesztő lelete) | javítva | 159 üres magyar cella: 133 az előző szakasz folytatása, 25 szövege másik szakaszban áll, 1 pontnak nincs; H0595-ön angol 0; a BDB-kártyák jelölt angol részleteiből csak idézett bibliafordítás és könyvcím maradt, a Thayerrel együtt név szerinti listán (`angol_kivetel.tsv`, 83 sor); a kapu 256 kártyán a szótár öt egymást követő angol szavára is bukik |
+
+Az élő próba a beépített böngészőben, helyi kiszolgálóról, asztali és 375 képpontos szélességen futott; konzolhiba 0. A képernyőképek (`kep_asztal.jpg`, `kep_telefon.jpg`) a javítás előtti állapotot mutatják. A kivonat a `pardes.db`-ből újraszámolva: folyamatban. A friss, független ellenőrzés hátravan.
+
+A szerkesztő próbája: a `naplok/f268_kiserlet/kiserlet.html` egyetlen önálló fájl (10,3 MB), kiszolgáló és hálózat nélkül nyílik telefonon is; nyilvános vagy privát címe nincs.

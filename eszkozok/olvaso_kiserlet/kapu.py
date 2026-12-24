@@ -109,14 +109,21 @@ def ablakok(szoveg):
 
 
 def cimketlen(fa, hibas):
-    """[(szó, jelentés)]: a táblázatsor vagy szócsempe egy hibás jelentésű szóra szól, és a jelentése a `data-jel` jel nélkül áll."""
-    ki = []
+    """[(szó, jelentés)]: a táblázatsor vagy szócsempe egy hibás jelentésű szóra szól, és a jelentése a `data-jel` jel nélkül áll. Táblázatban csak
+    a jelentés és a név oszlopa számít: a Károli-szó („ez”) vagy a nyelv („héber”) lehet ugyanaz a szó."""
+    ki, mas = [], set()
+    for tabla in fa.bejar():
+        if tabla.tag == 'table':
+            fejek = [x.szoveg() for x in tabla.bejar() if x.tag == 'th']
+            for tr in tabla.bejar():
+                cellak = [x for x in tr.gy if isinstance(x, angol.Csomo) and x.tag == 'td'] if tr.tag == 'tr' else []
+                mas |= {id(y) for f, td in zip(fejek, cellak) if 'elent' not in f and f != 'Név' for y in td.bejar()}
     for sor in fa.bejar():
         if sor.tag not in ('tr', 'li') and 'he-szo' not in sor.osztaly():
             continue
         jelolt = {id(y) for x in sor.bejar() if x.attr.get('data-jel') for y in x.bejar()}
         for s in {x.attr.get('data-strong') for x in sor.bejar()} & set(hibas):
-            ki += [(s, x.szoveg().strip()) for x in sor.bejar() if id(x) not in jelolt and x.szoveg().strip() == hibas[s]
+            ki += [(s, x.szoveg().strip()) for x in sor.bejar() if id(x) not in jelolt | mas and x.szoveg().strip() == hibas[s]
                    and not any(id(y) in jelolt for y in x.bejar())]
     return ki
 
