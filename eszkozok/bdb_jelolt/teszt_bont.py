@@ -249,7 +249,8 @@ class NaplozottJavitasok(unittest.TestCase):
     # név szerint ismert, későbbi javítás által felülírt sorok: (Strong, sorszám, forrás-alak, javított alak)
     FELULIRT = {('H0127', '2', ',', '[…],'), ('H0127', '2', 'Arabic', 'Arabic […]'),          # a Sefaria-szó a jelölő helyén
                 ('H7843', '2', 'Ethiopic', 'Ethiopic […]'), ('H7843', '2', 'Arabic', 'Arabic […]'),
-                ('H6310', '25', 'מֻּמֵּהּ', 'פֻּמֵּהּ')}
+                ('H6310', '25', 'מֻּמֵּהּ', 'פֻּמֵּהּ'),
+                ('H6588', '11', 'יִמַּמְּאוּ', 'יִפַּמְּאוּ')}       # ma יִטַּמְּאוּ, két tanúval (listak/ellenori_kor_tiltott.tsv)
 
     @classmethod
     def setUpClass(cls):

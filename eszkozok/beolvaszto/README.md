@@ -154,7 +154,7 @@ A gép a csere tartalmát is nézi. **Megtartott változás**, bármelyik megtar
 
 **Saját igazolás:** számító tanú (nem szkennelt, nem mért, nem a BDB családja), megtalált idézettel, amelyben vagy amelynek igehelyében minden új elem ott áll (a könyvnevek angol, Sefaria- és Károli-alakja egyenértékű); „[…]”-hez az idézetben a kiesett idegen írású szó és a cella egy szava; új elem nélkül a teljes új alak. Ha egy fajtából (szám, versrész, könyvnév, szó, héber szó) több elem tűnik el, mint ahány új, vagy a megmaradók sorrendje változik, a cserét idézet nem igazolja. Okkódok: `atemelt_nincs_rogzitve`, `atemelt_uj_csere`, `atemelt_hatokor`, `atemelt_osztaly`, `atemelt_igazolas`; `cafol` tétel: `ellentmondo`.
 
-**Séma.** A napló fejlécének `uj_oszlop=adat/bdb_szakaszok.tsv:eredet | fejsor=adat/bdb_szakaszok.tsv` kérésére az összevetés kihagyja az `eredet` oszlopot és a tábla eleji `#` sorokat (a számuk nem változhat). Más oszlop vagy tábla kérése hiba; az `utomeres` a kihagyottat kiírja.
+**Séma.** A napló fejlécének `uj_oszlop=adat/bdb_szakaszok.tsv:eredet | fejsor=adat/bdb_szakaszok.tsv` kérésére az összevetés kihagyja az `eredet` oszlopot és a tábla eleji `#` sorokat (a számuk nem változhat). Más oszlop vagy tábla kérése hiba; az `utomeres` a kihagyottat kiírja. Az `eredet` ezért nem naplózott, de a beolvasztó írja: minden új csere `ok` osztályait felveszi a szakasz `eredet` mezőjébe (`nyers` → `javitott:<osztály>`); a korábbi hiányt az `eredet NAPLO [--ir]` parancs pótolja. Visszavonáskor az `eredet` nem változik (korlát).
 
 **Pótló sorok** (`fajta` = `szarmaztatott`, `pozicio` = 0, `vonatkozik` üres, `regi` a teljes mai cella, üres is lehet, `indok` kötelező):
 

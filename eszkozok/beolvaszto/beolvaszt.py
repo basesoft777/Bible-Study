@@ -7,6 +7,7 @@ Parancsok (mindegyiknél `--gyoker` a repó gyökere):
   visszajatszas NAPLO [NAPLO ...]
   utomeres NAPLO [NAPLO ...]
   hash FAJL.tsv [--ref REF] [--ki UT]
+  eredet NAPLO [--ir]       a javított, de `nyers` jelű szakaszok `eredet` mezőjének pótlása a napló élő cseréiből
   lenyomat NAPLO            az átemelt napló, a tiltó- és az engedélylista jegyzéksora (`atemelt_naplok.tsv`); semmit nem ír
 
 A napló alapértelmezett helye: `<gyoker>/naplok/BEOLVASZTAS/<lánc>/naplo.tsv`.
@@ -56,6 +57,7 @@ NAPLO_MAPPA = 'naplok/BEOLVASZTAS'
 FORDITASOK = 'adat/forditasok.tsv'
 SZAKASZ_TABLAK = {'adat/thayer_szakaszok.tsv': 'Thayer', 'adat/bdb_szakaszok.tsv': 'BDB'}
 HASH_MEZOK = ('szoveg', 'jel')
+EREDET = 'eredet'
 
 CSERE_OSZLOPOK = ('tabla', 'kulcs', 'mezo', 'elofordulas', 'regi', 'uj', 'ok', 'tanuk', 'indok', 'proveniencia')
 CSERE_ZARO = ('regi_proba', 'cella_hash', 'okkod')     # elhagyható záró oszlopok, ebben a sorrendben
@@ -2604,6 +2606,56 @@ def _elutasitott_bajtok(elutasitott):
     return ('\n'.join(ki) + '\n').encode('utf-8')
 
 
+def eredet_kovet(t, i, okok):
+    """A gondozott szakasztábla `eredet` mezője (adat/SEMA.md): a beírt csere `ok` osztályai az `ok` `+` tagjai, ábécérendben.
+    A nem `nyers` / `javitott:…` alakú értékhez nem nyúl. Visszaadja, változott-e."""
+    regi = t.cella(i, EREDET)
+    if regi != 'nyers' and not regi.startswith('javitott:'):
+        return False
+    volt = set() if regi == 'nyers' else set(regi.split(':', 1)[1].split(','))
+    uj = 'javitott:' + ','.join(sorted(volt | {x for ok in okok for x in ok.split('+') if x}))
+    if uj != regi:
+        t.ir(i, EREDET, uj)
+    return uj != regi
+
+
+def eredet_kovetendo(tabla, rel):
+    """Az `eredet` a napló alapjában még nem létező, a sémaengedéllyel (`sema_nezet`) összevetetlen oszlop: csak ott írható a
+    naplón kívül, ahol az alap táblájában nincs."""
+    return EREDET in ATEMELT.UJ_OSZLOPOK.get(rel, ()) and EREDET not in tabla.oszlop
+
+
+def eredet_potlas(gyoker, naplo_ut):
+    """(a pótolt sorok [(kulcs, új érték)], {út: (régi bájtok, új bájtok)}): a szakaszok, amelyek szövegét a napló élő cseréje
+    az alaphoz képest megváltoztatta, az `eredet` mezőjük mégis `nyers`."""
+    naplo = Naplo.olvas(naplo_ut)
+    allapot, munka = _alapbol(gyoker, naplo, naplo_ut, set())
+    ki, fajlok = [], {}
+    for rel in sorted(set(ATEMELT.UJ_OSZLOPOK) & naplo.tablak()):
+        t = munka.tabla(rel)
+        if not eredet_kovetendo(allapot.tablak.tabla(rel), rel) or EREDET not in t.oszlop:
+            continue
+        okok = collections.defaultdict(list)
+        for s in _elo_sorok(naplo.sorok):
+            if s['tabla'] == rel:
+                okok[s['kulcs']].append(s['ok'])
+        for kulcs, lista in okok.items():
+            i = t.keres(kulcs)
+            if t.cella(i, EREDET) == 'nyers' and any(t.cella(i, m) != allapot.alap_tablak.tabla(rel).cella(i, m)
+                                                     for m in HASH_MEZOK) and eredet_kovet(t, i, lista):
+                ki.append((kulcs, t.cella(i, EREDET)))
+        ut = os.path.abspath(munka.ut(rel))
+        regi = fajl_bajtok(ut)
+        if t.bajtok() != regi:
+            fajlok[ut] = (regi, t.bajtok())
+    return ki, fajlok
+
+
+def _elo_sorok(sorok):
+    vissza = {s['vonatkozik'] for s in sorok if s['fajta'] == 'visszavonas'}
+    return [s for s in sorok if s['fajta'] == 'csere' and s['azon'] not in vissza]
+
+
 def _eredmeny_epit(gyoker, naplo_ut, regi_naplo, allapot, uj_sorok, elutasitott, elutasitott_ut, munka):
     """A memóriában előállított állapotból a kiírandó fájlok (a munkafa bájtjain csak a változott cellák)."""
     erintett = collections.defaultdict(list)
@@ -2614,6 +2666,10 @@ def _eredmeny_epit(gyoker, naplo_ut, regi_naplo, allapot, uj_sorok, elutasitott,
         t = munka.tabla(rel)
         for i, mezo in cellak:
             t.ir(i, mezo, allapot.tablak.tabla(rel).cella(i, mezo))
+        if eredet_kovetendo(allapot.tablak.tabla(rel), rel) and EREDET in t.oszlop:
+            for s in uj_sorok:
+                if s['fajta'] == 'csere' and s['tabla'] == rel:
+                    eredet_kovet(t, t.keres(s['kulcs']), [s['ok']])
         ut = os.path.abspath(munka.ut(rel))
         regi = fajl_bajtok(ut)
         if t.bajtok() != regi:
@@ -3092,7 +3148,7 @@ def _kiir_eredmeny(e, ir):
 def _parser():
     ap = argparse.ArgumentParser(description='Közös adat-beolvasztó.')
     al = ap.add_subparsers(dest='parancs', required=True)
-    for nev in ('beolvaszt', 'visszavon', 'visszajatszas', 'utomeres', 'hash', 'lenyomat'):
+    for nev in ('beolvaszt', 'visszavon', 'visszajatszas', 'utomeres', 'hash', 'lenyomat', 'eredet'):
         p = al.add_parser(nev, allow_abbrev=False)
         p.add_argument('--gyoker', default=GYOKER)
         if nev == 'beolvaszt':
@@ -3108,6 +3164,9 @@ def _parser():
             p.add_argument('--ki')
         elif nev == 'lenyomat':
             p.add_argument('naplo')
+        elif nev == 'eredet':
+            p.add_argument('naplo')
+            p.add_argument('--ir', action='store_true')
         elif nev == 'visszavon':
             p.add_argument('naplo')
             p.add_argument('azon')
@@ -3141,6 +3200,14 @@ def main(argv=None):
             if a.ir:
                 iras(e)
                 print('írva: %d fájl' % len(e.fajlok))
+            return 0
+        if a.parancs == 'eredet':
+            potolt, fajlok = eredet_potlas(gyoker, a.naplo)
+            for kulcs, uj in potolt:
+                print('%s: nyers -> %s' % (kulcs, uj))
+            if a.ir:
+                _atomikus_iras(fajlok)
+            print('pótolt eredet: %d%s' % (len(potolt), '' if a.ir else ' (próba: semmi nem íródott)'))
             return 0
         if a.parancs == 'hash':
             db, elteroek, hianyzo, van = hash_kitolt(gyoker, a.fajl, a.ref, a.ki)

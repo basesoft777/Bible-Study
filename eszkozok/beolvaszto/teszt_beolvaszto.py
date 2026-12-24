@@ -3266,6 +3266,52 @@ def _at_naplo(g, sorok=JO_SOROK, potlok=(), fej=' | uj_oszlop=%s:eredet | fejsor
     return ut
 
 
+def test_eredet_koveti_a_cseret():
+    """A beolvasztó a gondozott szakasztábla `eredet` mezőjét is írja: új cserénél magától, a korábbi hiányt az `eredet`
+    parancs pótolja; idegen alakú értékhez és nem érintett sorhoz nem nyúl."""
+    with _at_repo() as (g, ut):
+        rel = M.SZAKASZOK
+        tut = os.path.join(g, *rel.split('/'))
+        with open(tut, encoding='utf-8', newline='') as f:
+            szoveg = f.read()
+        with open(tut, 'w', encoding='utf-8', newline='') as f:
+            f.write(szoveg.replace('\tjavitott\n', '\tnyers\n').rstrip('\n') + '\n')
+        n = B.Naplo.olvas(ut)
+        elok = collections.defaultdict(set)
+        for s in n.sorok:
+            if s['fajta'] == 'csere' and s['tabla'] == rel:
+                elok[s['kulcs']] |= set(s['ok'].split('+'))
+        assert elok
+        elotte = pillanat(g)
+        kod, ki = cli(g, 'eredet', ut)
+        var(kod, ki)
+        assert 'pótolt eredet: %d (próba' % len(elok) in ki and pillanat(g) == elotte, ki
+        kod, ki = cli(g, 'eredet', ut, '--ir')
+        var(kod, ki)
+        t = B.Tablak(g).tabla(rel)
+        for i in t.adat_sorok():
+            k = 'strong=%s|sorszam=%s' % (t.cella(i, 'strong'), t.cella(i, 'sorszam'))
+            vart = 'javitott:' + ','.join(sorted(elok[k])) if k in elok else 'nyers'
+            assert t.cella(i, 'eredet') == vart, (k, t.cella(i, 'eredet'), vart)
+        kod, ki = cli(g, 'eredet', ut)
+        assert kod == 0 and 'pótolt eredet: 0' in ki, ki
+        _at_mer(g, 0)
+        # új csere: a kiírandó tábla `eredet`-je a meglévő osztályok és az új `ok` uniója
+        kulcs = EN_K % 1
+        volt = cella(g, rel, kulcs, 'eredet').split(':', 1)[1].split(',')
+        allapot, munka = B._alapbol(g, n, ut, {rel})
+        x = dict(tabla=rel, kulcs=kulcs, mezo='szoveg', regi='end', uj='END', ok='maqqef+hivatkozas', tanuk='', indok='i', proveniencia='manual',
+                 azon=B.azonosito('bdb_pr', len(n.sorok) + 1), lanc='bdb_pr', fajta='csere', vonatkozik='')
+        x['pozicio'] = str(cella(g, rel, kulcs, 'szoveg').index('end'))
+        allapot.lep(x)
+        B._eredmeny_epit(g, ut, n, allapot, [x], [], None, munka)
+        kell = 'javitott:' + ','.join(sorted(set(volt) | {'maqqef', 'hivatkozas'}))
+        assert munka.tabla(rel).cella(munka.tabla(rel).keres(kulcs), 'eredet') == kell
+        t = munka.tabla(rel)
+        t.ir(t.keres(kulcs), 'eredet', 'javitott')
+        assert not B.eredet_kovet(t, t.keres(kulcs), ['maqqef'])
+
+
 def _at_tilto(g, sorok=NEM_ELO, tabla=M.SZAKASZOK, mezo='szoveg'):
     return _ir(g, M.TILTO, ['# Tiltólista', _sor(*M.TILTO_OSZLOPOK)]
                + [_sor(tabla, k, mezo, regi, uj, 'teszt-ok', 'forras') for regi, uj, k in sorok])
