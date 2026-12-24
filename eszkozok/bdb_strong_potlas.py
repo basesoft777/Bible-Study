@@ -722,7 +722,8 @@ def ir_egyutt(tablak):
 
 
 def alias(ts):
-    prov = 'scope=konkordancia/lexikonok_nyers/BDB.lexicon + konkordancia/BDB_teljes_unabridged.tsv | ' + ALIAS_MARKER + '(masodlagos H-cimke; feltetel: bdb_id-egyezes + a szocikk latin betui >= 0,9 aranyban a testversor elejen, egy megfelelo testver; DT-F57f/g/h) | ts=%s' % ts
+    prov = 'scope=konkordancia/lexikonok_nyers/BDB.lexicon + konkordancia/BDB_teljes_unabridged.tsv | forras=eszkozok/bdb_strong_potlas.py --alias (masodlagos H-cimke; feltetel: bdb_id-egyezes + a szocikk latin betui >= 0,9 aranyban a testversor elejen, egy megfelelo testver; DT-F57f/g/h) | ts=%s' % ts
+    assert ALIAS_MARKER in prov  # különben a saját sorokat idegennek venné
     megtartott = megtartott_alias_sorok()
     alias_sorok, elvetett = alias_szetvalogat()
     utkozes = sorted({r['s'] for r in alias_sorok} & {sor.split('\t')[0] for sor in megtartott})
