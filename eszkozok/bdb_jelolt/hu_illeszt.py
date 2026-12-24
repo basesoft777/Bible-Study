@@ -652,11 +652,12 @@ def szakasz_sorok(sorok, sz11):
     return ki
 
 
-def general(ts, csak=None, egy_az_egyhez=True, tabla=None, ford_ut=None):
+def general(ts, csak=None, egy_az_egyhez=True, tabla=None, ford_ut=None, hatar_javitas=True):
     """A tábla sorai a mai bemenetből; `csak` (Strong-halmaz) megadásakor csak ezeké — ugyanaz a kód, ugyanaz a kimenet,
     mint a teljes generálás e Strongokra eső sorai (a Strongonkénti illesztés független). `egy_az_egyhez=False`: a
     DT-F123y előtti viselkedés (csak a mérésnek, F123.BDBILL). `tabla`, `ford_ut`: más bemeneti útvonal (az
-    `ellenoriz.py` 26. szabálya a saját `adat_dir`-jéből hívja)."""
+    `ellenoriz.py` 26. szabálya a saját `adat_dir`-jéből hívja). `hatar_javitas=False`: a két tanú szerinti határjavítás
+    (`tanus_hatarok`) nélkül, csak a határlista méréséhez (`folytatas_jelolt.py ujraszamol`)."""
     tab = collections.OrderedDict()
     with open(tabla or TABLA, encoding='utf-8', newline='') as f:
         s = f.read().split('\n')
@@ -691,7 +692,7 @@ def general(ts, csak=None, egy_az_egyhez=True, tabla=None, ford_ut=None):
             jeloles = '; szakaszos fordítás, 1:1 nem igazolt: %s' % ford[st]['nem_igazolt']
         eredmeny, szigoru, horgonyos = strong_illeszt(sorok, hu)
         # a `folytatas` jelű sor nem nyit szakaszt: a határ a logikai szakasz szerint kell (F241-KI23.21)
-        javitott, nyitva = tanus_hatarok(FOLY.utvonal_oroklo(sorok), eredmeny, hu)
+        javitott, nyitva = tanus_hatarok(FOLY.utvonal_oroklo(sorok), eredmeny, hu) if hatar_javitas else ({}, [])
         HATAR_NYITOTT.extend((st, sorok[i]['sorszam'], ok) for i, ok in nyitva)
         stat[('szigoru', szigoru)] += 1
         stat[('horgonyos', horgonyos)] += 1

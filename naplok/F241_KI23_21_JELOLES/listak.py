@@ -1,5 +1,5 @@
 """listak.py — (1) a tervező 1102 és a KI23.21 1161 sorának soronkénti összevetése okkal (`elteres_1102_1161.tsv`); (2) a K2 kapu név
-szerinti listája az üres magyar cellákról (`eszkozok/bdb_jelolt/ures_magyar_lista.tsv`). F241-KI23.21. Futtatás: python listak.py NAP
+szerinti listája (`folytatas_jelolt.ures_lista`). F241-KI23.21. Futtatás: python listak.py NAP
 """
 import collections
 import os
@@ -61,36 +61,7 @@ def main():
     J._ir(os.path.join(ITT, 'elteres_1102_1161.tsv'),
           ['# proveniencia: scope=a két lista szimmetrikus különbsége | forras=%s + %s + %s | ts=%s' % (J.TERVEZO, J.KI23_21, J.JELOLTEK, ts),
            'strong\tsorszam\thol\ttervezo\tki23_21\titelet\tok\telozo_vege\teleje'] + ki)
-    # K2
-    hatar = {k(x): x for x in olvas('naplok/F241_KI23_21/hatar_lista.tsv')}
-    hu = {k(r): r for r in olvas('adat/bdb_szakasz_hu.tsv')}
-    beirva = F.OSZLOP in next(iter(szak.values()))
-    okok = {'utalosor': 'önálló utalósor; a magyar az előző sorban áll', 'cimszo_folytatas': 'a címszó folytatása; a magyar az előző sorban áll',
-            'valodi_bekezdes': 'valódi bekezdés jelölő nélkül; a magyar az előző sorban áll', 'megjegyzes': 'megjegyzés jelölő nélkül; a magyar az előző sorban áll',
-            'jeloletlen_igeto': 'jelöletlen igetörzs; a magyar az előző sorban áll', 'valodi_alcimszo': 'alcímszó; a magyar az előző sorban áll',
-            'valodi_szakasz': 'valódi szakasz; a magyar az előző sorban áll', 'hamis': 'folytatás, de a jelhez nincs elég bizonyíték; a magyar az előző sorban áll',
-            'hamis_ellenorzendo': 'folytatásgyanús, ellenőrzendő; a magyar az előző sorban áll'}
-    ki, c = [], collections.Counter()
-    for kk, r in szak.items():
-        h = hu.get(kk)
-        if h is None or h['szoveg_hu'].strip() or r['utvonal'] == 'cim' or r.get(F.OSZLOP):
-            continue
-        j = jel.get(kk)
-        if j and j['osztaly'] in F.JELEK and not beirva:
-            allapot, fajta, ok = F.VARHATO, 'folytatas', 'a `folytatas` jel beírása megszünteti'
-        elif kk in hatar and hatar[kk]['uj_hossz'] not in ('', '0'):
-            allapot, fajta, ok = F.VARHATO, 'hatar', 'a határ helyretétele (tábla-újragenerálás) megszünteti'
-        else:
-            fajta = ki21.get(kk, {}).get('osztaly', '')
-            allapot, ok = F.NYITOTT, okok.get(fajta, '')
-            if not ok:
-                raise SystemExit('indok nélküli üres cella: %s %s (%s)' % (kk + (fajta,)))
-        c[allapot, fajta] += 1
-        ki.append('\t'.join((kk[0], kk[1], allapot, fajta, ok)))
-    print('üres magyar cella címsor nélkül: %d; %s' % (len(ki), dict(c)))
-    J._ir(os.path.join(GYOKER, *F.URES_LISTA_UT.split('/')),
-          ['# proveniencia: scope=az üres `szoveg_hu` cellák, címsor nélkül | forras=adat/bdb_szakasz_hu.tsv + %s + %s | ts=%s | GENERÁLT: '
-           'naplok/F241_KI23_21_JELOLES/listak.py' % (J.JELOLTEK, J.KI23_21, ts), '\t'.join(F.LISTA_OSZLOPOK)] + ki)
+    J.ures_lista(GYOKER, ts, True)
 
 
 if __name__ == '__main__':

@@ -1,4 +1,4 @@
-# proveniencia: scope=az üres `szoveg_hu` cellák, címsor nélkül | forras=adat/bdb_szakasz_hu.tsv + naplok/F241_KI23_21_JELOLES/jeloltek.tsv + naplok/F241_KI23_21/angol_szakasz_osztaly.tsv | ts=2026-12-24 | GENERÁLT: naplok/F241_KI23_21_JELOLES/listak.py
+# proveniencia: scope=az üres `szoveg_hu` cellák, címsor nélkül | forras=adat/bdb_szakasz_hu.tsv + naplok/F241_KI23_21_JELOLES/jeloltek.tsv + naplok/F241_KI23_21/angol_szakasz_osztaly.tsv | ts=2026-12-24 | GENERÁLT: eszkozok/bdb_jelolt/folytatas_jelolt.py
 strong	sorszam	allapot	fajta	ok
 H0001	7	varhato	folytatas	a `folytatas` jel beírása megszünteti
 H0001	8	varhato	folytatas	a `folytatas` jel beírása megszünteti

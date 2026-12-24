@@ -15,6 +15,10 @@ vagy csak a lexikon felel, és szerinte határ); `vegyes` (a KI23.21 listáján 
 Módok:
   python eszkozok/bdb_jelolt/folytatas_jelolt.py lista --ts NAP [--ir]        a jelöltlista és a K1 listája (`LISTA_UT`)
   python eszkozok/bdb_jelolt/folytatas_jelolt.py oszlop --cel TABLA [--ir]    a `folytatas` oszlop beírása a jelöltlistából
+  python eszkozok/bdb_jelolt/folytatas_jelolt.py ujraszamol --ts NAP --ir     A BEÍRÓ EGYETLEN PARANCSA (a KI23.5 és a KI23.7 után):
+      a végleges szövegen újraszámolt jelöltlista (az eltérés a korábbitól név szerint), a `folytatas` oszlop, a magyar illesztés és
+      a versenkénti jelentéspont újragenerálása, az újraszámolt határlista, a két név szerinti lista (a várt sorok kiürülnek), végül a
+      K1, a K2 és a határkapu. Bármelyik hibájánál nem nulla a kilépési kód. `--ir` nélkül csak a jelöltlista különbsége.
 `--ir` nélkül csak számok. TSV: split('\\t'), csv modul nélkül. Csak standard könyvtár.
 """
 import argparse
@@ -24,6 +28,7 @@ import json
 import os
 import re
 import sqlite3
+import subprocess
 import sys
 import unicodedata
 
@@ -41,6 +46,9 @@ NAPLO = 'naplok/F241_KI23_21_JELOLES/'
 JELOLTEK = NAPLO + 'jeloltek.tsv'
 KI23_21 = 'naplok/F241_KI23_21/angol_szakasz_osztaly.tsv'
 TERVEZO = NAPLO + 'tervezo_1102.tsv'
+HU = 'adat/bdb_szakasz_hu.tsv'
+HATAR_LISTA = 'naplok/F241_KI23_21/hatar_lista.tsv'
+HATAR_UJ = NAPLO + 'hatar_lista_beiras.tsv'      # a beíráskor újraszámolt határlista
 LEXIKON = 'konkordancia/lexikonok_nyers/BDB.lexicon'
 SEFARIA = os.environ.get('PARDES_TANU_BDB') or 'D:/pardes_tanu/bdb/api'
 NEGY_LAP = ('H2403', 'H7451', 'H7843', 'H8034')
@@ -234,6 +242,88 @@ def oszlop_ir(ut, jel, ir):
     return n
 
 
+URES_OK = {'utalosor': 'önálló utalósor', 'cimszo_folytatas': 'a címszó folytatása', 'valodi_bekezdes': 'valódi bekezdés jelölő nélkül',
+           'megjegyzes': 'megjegyzés jelölő nélkül', 'jeloletlen_igeto': 'jelöletlen igetörzs', 'valodi_alcimszo': 'alcímszó',
+           'valodi_szakasz': 'valódi szakasz', 'hamis': 'folytatás, de a jelhez nincs elég bizonyíték',
+           'hamis_ellenorzendo': 'folytatásgyanús, ellenőrzendő'}
+
+
+def ures_lista(gyoker, ts, ir):
+    """A K2 név szerinti listája: a mai üres magyar cellák címsor és `folytatas` jelű sor nélkül. `varhato`: a jel vagy a határ
+    helyretétele megszünteti; a többi indoka a KI23.21 osztálya. Indok nélküli cellánál megáll."""
+    szak = tabla_olvas(os.path.join(gyoker, *TABLA.split('/')))
+    jel = {(x['strong'], x['sorszam']): x for x in tabla_olvas(os.path.join(gyoker, *JELOLTEK.split('/')))}
+    ki21 = {(x['strong'], x['sorszam']): x['osztaly'] for x in tabla_olvas(os.path.join(gyoker, *KI23_21.split('/')))}
+    hatar = {(x['strong'], x['sorszam']): x for x in tabla_olvas(os.path.join(gyoker, *HATAR_LISTA.split('/')))}
+    hu = {(r['strong'], r['sorszam']): r for r in tabla_olvas(os.path.join(gyoker, *HU.split('/')))}
+    beirva = F.OSZLOP in szak[0]
+    ki, c, indok_nelkul = [], collections.Counter(), []
+    for r in szak:
+        k = (r['strong'], r['sorszam'])
+        h, j = hu.get(k), jel.get(k)
+        if h is None or h['szoveg_hu'].strip() or r['utvonal'] == 'cim' or F.folytatas_e(r):
+            continue
+        if not beirva and j and j['osztaly'] in F.JELEK:
+            sor = (F.VARHATO, 'folytatas', 'a `folytatas` jel beírása megszünteti')
+        elif not beirva and hatar.get(k, {}).get('uj_hossz', '0') not in ('', '0'):
+            sor = (F.VARHATO, 'hatar', 'a határ helyretétele (tábla-újragenerálás) megszünteti')
+        elif ki21.get(k) in URES_OK:
+            sor = (F.NYITOTT, ki21[k], URES_OK[ki21[k]] + '; a magyar az előző sorban áll')
+        else:
+            indok_nelkul.append('%s %s' % k)
+            continue
+        c[sor[:2]] += 1
+        ki.append('\t'.join(k + sor))
+    print('üres magyar cella címsor és jelölt sor nélkül: %d; %s' % (len(ki), dict(c)))
+    if indok_nelkul:
+        raise SystemExit('HIBA: indok nélküli üres magyar cella: %s' % ', '.join(indok_nelkul))
+    if ir:
+        _ir(os.path.join(gyoker, *F.URES_LISTA_UT.split('/')),
+            ['# proveniencia: scope=az üres `szoveg_hu` cellák, címsor nélkül | forras=%s + %s + %s | ts=%s | GENERÁLT: '
+             'eszkozok/bdb_jelolt/folytatas_jelolt.py' % (HU, JELOLTEK, KI23_21, ts), '\t'.join(F.LISTA_OSZLOPOK)] + ki)
+
+
+def lista_kulonbseg(regi, uj):
+    """A két jelöltlista eltérő ítéletű sorai név szerint."""
+    a, b = ({(x['strong'], x['sorszam']): '%s/%s' % (x['osztaly'], x['ok']) for x in s} for s in (regi, uj))
+    ki = [(k, a.get(k, 'nincs'), b.get(k, 'nincs')) for k in sorted(set(a) | set(b)) if a.get(k) != b.get(k)]
+    print('eltérés a korábbi jelöltlistától: %d' % len(ki))
+    for k, x, y in ki:
+        print('  %s %s: %s -> %s' % (k + (x, y)))
+    return ki
+
+
+def ujraszamol(gyoker, ts, sefaria, ir):
+    """A beíró egyetlen parancsa (l. a docstringet). -> kilépési kód."""
+    jel = jeloltek(gyoker, sefaria)
+    lista_kulonbseg(tabla_olvas(os.path.join(gyoker, *JELOLTEK.split('/'))), jel)
+    osszegzes(jel)
+    if not ir:
+        return 0
+    tabla = os.path.join(gyoker, *TABLA.split('/'))
+    lista_ir(gyoker, jel, ts, True, True)
+    print('jelölt sor beírva: %d' % oszlop_ir(tabla, jel, True))
+    sys.path.insert(0, os.path.join(gyoker, 'eszkozok', 'bdb_jelolt'))
+    import hu_illeszt as HI
+    if os.path.normcase(os.path.abspath(HI.TABLA)) != os.path.normcase(os.path.abspath(tabla)):
+        raise SystemExit('HIBA: a parancs csak a saját munkafáján írhat (--gyoker nélkül)')
+    uj = HI.general(ts)[0]
+    nelkul = [dict(zip(HI.FEJLEC, r)) for r in HI.general(ts, hatar_javitas=False)[0]]
+    print('újraszámolt határlista: %d cella -> %s' % (HI.hatar_lista(nelkul, uj, os.path.join(gyoker, *HATAR_UJ.split('/'))), HATAR_UJ))
+    _ir(HI.KI_UT, HI.fajl_szoveg(uj, ts).rstrip('\n').split('\n'))
+    ures_lista(gyoker, ts, True)
+    subprocess.run([sys.executable, os.path.join(gyoker, 'eszkozok', 'olvaso_szerver', 'bdb_vers_jelentes.py'), '--ts', ts],
+                   check=True, stdout=subprocess.DEVNULL)
+    sorok, hu = tabla_olvas(tabla), tabla_olvas(HI.KI_UT)
+    hibak = ['K1 ' + x for x in F.tabla_hibak(sorok, F.lista_olvas(gyoker))]
+    hibak += ['K2 ' + x for x in F.ures_hu_hibak(sorok, hu, F.lista_olvas(gyoker, F.URES_LISTA_UT))]
+    hibak += ['határkapu %s %s [%s] %s' % x for x in HI.hatar_hibak(sorok, hu)]
+    for x in hibak:
+        print('HIBA %s' % x)
+    print('K1, K2, határkapu: %s' % ('RENDBEN' if not hibak else '%d hiba' % len(hibak)))
+    return 1 if hibak else 0
+
+
 def osszegzes(jel):
     c = collections.Counter
     print('jelölt sorok osztályonként: %s' % dict(c(x['osztaly'] for x in jel)))
@@ -251,12 +341,20 @@ def main():
     p = al.add_parser('lista')
     p.add_argument('--ts', required=True)
     p.add_argument('--sefaria', default=SEFARIA)
+    u = al.add_parser('ujraszamol')
+    u.add_argument('--ts', required=True)
+    u.add_argument('--sefaria', default=SEFARIA)
     q = al.add_parser('oszlop')
     q.add_argument('--cel', required=True)
-    for x in (p, q):
+    for x in (p, q, u):
         x.add_argument('--gyoker', default=GYOKER)
         x.add_argument('--ir', action='store_true')
     a = ap.parse_args()
+    if a.mod == 'ujraszamol':
+        kod = ujraszamol(os.path.abspath(a.gyoker), a.ts, a.sefaria, a.ir)
+        if not a.ir:
+            print('--ir nélkül nincs írás')
+        return kod
     if a.mod == 'lista':
         jel = jeloltek(a.gyoker, a.sefaria)
         with open(os.path.join(a.gyoker, *TABLA.split('/')), encoding='utf-8') as f:

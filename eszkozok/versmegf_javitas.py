@@ -147,7 +147,7 @@ def betolt(path=JAVITAS):
             elif osz == 'KEZI' and forras == FORRAS_F146:
                 assert mt and mt != kar, '%s: KEZI-szabály (DT398)' % kk
             elif osz == 'KEZI':
-                assert kjv != kar and mt and mt != kar, '%s: KEZI-szabály' % kk
+                assert kjv != kar and mt and mt != kar, '%s: KEZI-szabály (DT-F117e)' % kk
             else:
                 raise AssertionError('%s: ismeretlen osztály %r' % (kk, osz))
             out[kk] = (kjv, mt, osz, forras, megj)
@@ -223,7 +223,7 @@ def javit(lines, javitas=None, ts=TS, naplo=print):
     jegyzet = (JEGYZET_ELO + ' (DT-F117a–e): az A–D′ osztályú táblahibák javítása a verziózott kézi bemenetből '
                '(konkordancia/Karoli_versmegfeleltetes_javitas.tsv, %d sor: KJV %d, MT %d, KEZI %d); a Károli↔KJV pár a '
                'versenkénti szöveg-összevetésből (naplok/F117_itelet.tsv), az igehely_mt a TAHOT↔Macula-MT levezetésből '
-               '(naplok/F117_mt_levezetes.tsv); ÚJ KOMBINÁCIÓ: osztaly=KEZI kitöltött igehely_mt-vel = a Károli-szám '
+               '(naplok/F117_mt_levezetes.tsv); ÚJ KOMBINÁCIÓ (DT-F117e): osztaly=KEZI kitöltött igehely_mt-vel = a Károli-szám '
                'eltér a KJV-től és az MT-től is; forras=%s | forras=eszkozok/versmegf_javitas.py | ts=%s (a szabály dátuma, nem a futásé)'
                % (len(f117), db['KJV'], db['MT'], db['KEZI'], FORRAS, ts))
     jegyzetek = [jegyzet]
