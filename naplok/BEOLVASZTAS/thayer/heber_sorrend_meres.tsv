@@ -1,5 +1,5 @@
 # GENERÁLT: naplok/BEOLVASZTAS/thayer/valtozaslista.py — kézzel nem szerkesztendő
-# scope=316 héber futam | alap=3c4e54d134b15e7734a81eef3ac82de4f546ec29 | forras=konkordancia/TAHOT_kivonat.tsv (mássalhangzó, maqqéf = szóköz) | ts=2026-12-24
+# scope=316 héber futam | alap=77fdde26002fed5a9c56935f0d3c0e1a215db940 | forras=konkordancia/TAHOT_kivonat.tsv (mássalhangzó, maqqéf = szóköz) | ts=2026-12-24
 sorszam	kulcs	regi	uj	idezett_vers	uj_vers	uj_melyik	regi_vers	regi_melyik	eredmeny
 6	szotar=Thayer|strong=G1941|entry_id=G1941|jelentes_szam=sz7|mezo=forditas_hu	יְהוָה בְּשֵׁם קָרָא	קָרָא בְּשֵׁם יְהוָה	1Móz 4:26; 1Móz 12:8	1Móz 4:26	idezett			uj
 26	szotar=Thayer|strong=G5590|entry_id=G5590|jelentes_szam=sz6|mezo=forditas_hu	אָדָם נֶפֶשׁ	נֶפֶשׁ אָדָם	4Móz 31:40; 4Móz 31:4	4Móz 31:40	idezett	1Móz 2:19	barhol	mindketto_de_idezett_uj

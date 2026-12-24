@@ -1,5 +1,5 @@
 # GENERÁLT: naplok/BEOLVASZTAS/thayer/valtozaslista.py — kézzel nem szerkesztendő
-# scope=257 változó angol szakasz fordítássorai | alap=3c4e54d134b15e7734a81eef3ac82de4f546ec29 | forras=adat/forditasok.tsv | ts=2026-12-24
+# scope=257 változó angol szakasz fordítássorai | alap=77fdde26002fed5a9c56935f0d3c0e1a215db940 | forras=adat/forditasok.tsv | ts=2026-12-24
 strong	jelentes_szam	mezo	allapot	mai_hash	regi_szakasz_sha1	uj_szakasz_sha1	mai_hash_a_szakasz_sha1e	hatas
 G0018	sz11	forditas_hu	sonnet	cb902bea5ff1a5dc84cd9cee5973e2e993384b8c	cb902bea5ff1a5dc84cd9cee5973e2e993384b8c	8f156e01960640aa16fef4784a227f220d1f6b88	igen	motor_koveti (mai hash = régi szakasz SHA-1)
 G0026	sz3	forditas_hu	sonnet	074baaf2a26878010f37fcaf892db06860c89755	074baaf2a26878010f37fcaf892db06860c89755	d4711dc47aff172f077235f322b428a6c31dc14f	igen	motor_koveti (mai hash = régi szakasz SHA-1)
