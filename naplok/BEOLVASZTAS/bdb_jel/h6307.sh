@@ -12,6 +12,8 @@ else
   echo "--- proba"; python eszkozok/beolvaszto/beolvaszt.py visszavon "$N" $AZON --indok "$INDOK" --gyoker .
   echo "--- beiras"; python eszkozok/beolvaszto/beolvaszt.py visszavon "$N" $AZON --indok "$INDOK" --gyoker . --ir
 fi
+# az ujrafuttat.sh a vegen minden naplot egyutt mer
+[ -z "${H6307_UTOMERES_NELKUL:-}" ] || exit 0
 L=("$N"); [ -f naplok/BEOLVASZTAS/bdb_igehely/naplo.tsv ] && L+=(naplok/BEOLVASZTAS/bdb_igehely/naplo.tsv)
 echo "--- utomeres"; python eszkozok/beolvaszto/beolvaszt.py utomeres "${L[@]}" --gyoker . | tail -5
 echo "--- utomeres --archivum-nelkul"; python eszkozok/beolvaszto/beolvaszt.py utomeres "${L[@]}" --gyoker . --archivum-nelkul | tail -5

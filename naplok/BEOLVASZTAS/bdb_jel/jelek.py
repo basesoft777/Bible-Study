@@ -268,7 +268,7 @@ def fo():
     ir('alaki_iteletek.tsv', 'G0-szerkezetű helyek (a JAHVE csoportba eső is), saját vak ítélettel',
        ['tabla', 'kulcs', 'mezo', 'elofordulas', 'regi', 'uj', 'itelet', 'naplo'],
        [[rel, kulcs, mezo, kn.get((rel, kulcs, regi, cella[:k].count(regi) + 1), '%d/%d' % (cella[:k].count(regi) + 1, cella.count(regi))),
-         regi, uj, 'helyes' if itelet else 'hibas', 'naplok/BEOLVASZTAS/bdb_jel/MERES.md']
+         regi, uj, 'igazolt' if itelet else 'hibas', 'naplok/BEOLVASZTAS/bdb_jel/MERES.md']
         for rel, kulcs, mezo, k, regi, uj, itelet, cella in g0_iteletek], 'jelek.py + vak/eredmeny_jel*.tsv')
     ir('jel_valtozasok.tsv', 'a teljes BDB, angol és magyar réteg', fej, valt, forras)
     ir('jel_nyitott.tsv', 'a teljes BDB, angol és magyar réteg', fej, nyit, forras)

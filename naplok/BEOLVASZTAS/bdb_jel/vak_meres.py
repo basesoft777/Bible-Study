@@ -75,6 +75,10 @@ def meres():
                                                                'eléri' if all_merce else 'nem éri el'))
         potlas.append([g[0], g[1], osszes[g], o, h, kell])
     kontroll = [r for f in ('eredmeny_jel4.tsv', 'eredmeny_jel2.tsv') for r in szotarak(VAK, f) if r['kontroll'] == 'igen']
+    # a kapu (`beolvaszt.py` `_minta_baj`, `_itelt`) ezeket a sorokat szó szerint keresi ebben a naplóban
+    mintak = ['\t'.join(('minta:', 'rovidites_jel', ny, cs, '%d/%d' % (h, o))) for cs, ny, _j, o, h, _k in potlas if cs != 'G0']
+    g0 = ['\t'.join(r[o] for o in ('tabla', 'kulcs', 'mezo', 'elofordulas', 'regi', 'uj', 'itelet'))
+          for r in szotarak(ITT, 'alaki_iteletek.tsv')]
     with open(os.path.join(ITT, 'MERES.md'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('# KI23.7 — a rövidítőjel-csoportok vak mintái (a `vak_meres.py` állítja elő; kézzel nem szerkeszthető)\n\n'
                 '# proveniencia: scope=G0–G3 és JAHVE, angol és magyar, a jelek.py mai listája | forras=vak/eredmeny_jel*.tsv + '
@@ -82,9 +86,10 @@ def meres():
                 '| csoport | nyelv | jelölt hely | helyes/ítélt | arány | pótlandó | mérce (≥98%%, ≥50 vagy mind) |\n'
                 '|---|---|---|---|---|---|---|\n%s\n\nKontroll (1–4. és 6–7. lap): %d/%d.\n'
                 'Korlát: az X11 kizárást az 1–4. lap 13 hibájából vezettük le; a korábbi lapok sorai a csoportok újraosztása (JAHVE, '
-                'címsor-tanú) után is számítanak, ha ugyanazon a helyen, azonos környezettel állnak. `alaki_mintak.tsv` sor még nem '
-                'készült (a beolvasztó kódág javítás alatt).\n'
-                % (datetime.date.today(), '\n'.join(md), sum(r['egyezik'] == 'igen' for r in kontroll), len(kontroll)))
+                'címsor-tanú) után is számítanak, ha ugyanazon a helyen, azonos környezettel állnak.\n'
+                '\n## Mintasorok (a kapu kötött alakja)\n\n```\n%s\n```\n'
+                '\n## G0 helyek soronkénti vak ítéletei (tabla, kulcs, mezo, elofordulas, regi, uj, itelet)\n\n```\n%s\n```\n'
+                % (datetime.date.today(), '\n'.join(md), sum(r['egyezik'] == 'igen' for r in kontroll), len(kontroll), '\n'.join(mintak), '\n'.join(g0)))
     ir('potlas_kell.tsv', 'G0–G3 és JAHVE', ['csoport', 'nyelv', 'jelolt', 'itelt', 'helyes', 'potlando'], potlas, 'vak_meres.py')
     ir('vakon_nem_igazolt.tsv', 'a mai jelöltek közül vakon nem igazolt (nyitva)',
        ['csoport', 'nyelv', 'kulcs', 'elofordulas', 'regi', 'uj', 'kornyezet'], rossz_sorok, 'vak_meres.py')

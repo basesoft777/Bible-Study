@@ -1,5 +1,5 @@
 diff --git a/eszkozok/beolvaszto/beolvaszt.py b/eszkozok/beolvaszto/beolvaszt.py
-index 7300e3d02..27d697fd0 100644
+index f20b03158..bc7faefc8 100644
 --- a/eszkozok/beolvaszto/beolvaszt.py
 +++ b/eszkozok/beolvaszto/beolvaszt.py
 @@ -132,7 +132,16 @@ OKKODOK = ('tanu_nelkul', 'egytanus', 'nincs_szerkesztett', 'ellentmondo', 'tanu
@@ -115,7 +115,7 @@ index 7300e3d02..27d697fd0 100644
      sajat = tabla_csalad(sor['tabla'], sor['kulcs'])
      szamit, magaban = [], False
      for nev, hely, itelet, idezet in tetelek:
-@@ -2042,7 +2125,9 @@ def cserek_alkalmazasa(allapot, cserek, lanc, kezdo, jegyzek=None, kapu=True, ne
+@@ -2060,7 +2143,9 @@ def cserek_alkalmazasa(allapot, cserek, lanc, kezdo, jegyzek=None, kapu=True, ne
                  continue
              # átemelt sor idáig csak a `thayer` lánc első felvételekor jut: a régi alakot a vak ítélet és a lenyomat fedi
              atemelt = r['tanuk'].startswith(ATEMELT.JEL)
@@ -126,7 +126,7 @@ index 7300e3d02..27d697fd0 100644
              if baj:
                  elutasitott.append((r, baj))
                  continue
-@@ -2069,11 +2154,16 @@ def cserek_alkalmazasa(allapot, cserek, lanc, kezdo, jegyzek=None, kapu=True, ne
+@@ -2089,11 +2174,16 @@ def cserek_alkalmazasa(allapot, cserek, lanc, kezdo, jegyzek=None, kapu=True, ne
                  elutasitott.append((r, 'alaki_nem_szabaly: a csere nem a(z) %s szabály eredménye; tartalmi cseréhez két tanú '
                                         'kell' % szabaly))
                  continue
@@ -145,10 +145,10 @@ index 7300e3d02..27d697fd0 100644
                  elutasitott.append((r, baj))
                  continue
 diff --git a/eszkozok/beolvaszto/teszt_beolvaszto.py b/eszkozok/beolvaszto/teszt_beolvaszto.py
-index 060dc4c08..05c80ef80 100644
+index 5178ed9b3..a042f8a33 100644
 --- a/eszkozok/beolvaszto/teszt_beolvaszto.py
 +++ b/eszkozok/beolvaszto/teszt_beolvaszto.py
-@@ -5059,6 +5059,71 @@ def test_ze9_jahve_tanu_kiosztott_donteszammal():
+@@ -5066,6 +5066,71 @@ def test_ze9_jahve_tanu_kiosztott_donteszammal():
      assert 'DT445' in tanu and 'DT-F' not in tanu, tanu
  
  
@@ -217,6 +217,6 @@ index 060dc4c08..05c80ef80 100644
 +    assert not B.kieses_hely_baj(r, arab, arab + ' x , y', len(arab + ' x'))
 +
 +
- def main(argv=None):
-     argv = sys.argv[1:] if argv is None else argv
-     if argv[:1] == ['--terv']:
+ def _tart(regi, uj, sorszam='2', elof='1/1'):
+     k = 'strong=H0001|sorszam=%s' % sorszam
+     return cs(regi, uj, elof=elof, tabla=BSZ_, k=k, mezo='szoveg', tanuk='M1@99.1::%s::igazol::section' % k)
