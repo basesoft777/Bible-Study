@@ -125,6 +125,7 @@ Az ítélő csak a szót és két kivonatot (szócikkenként 420 karakter) láto
 - **A hiba oka a többes szócikk:** ahol a kulcs egyetlen szócikket ad, 4271/4274 (99,9%) a jó; szófajonként legalább 99,8%. A több szócikkes
   124 sorból 45 hibás. A 181 gépi írandó sor mind egy szócikkes; két szócikkes 7 sor van, mind `dontes_pontos`.
 - **G0211, G2436:** a jelzés szerint nincs önálló szócikkük, a vak ítélő szerint a szöveg a saját szócikkük; a jelzés ellenőrizendő.
+  **Ellenőrizve (2026-12-24, ELLENOR_A 10.):** a cella saját szövege és a TBESG egyezik a jelzéssel. G0211 = ἀλάβαστρον (TBESG: „colloq. and κοινή for ἀλάβαστος”; a szócikkben „neut. ἀλάβαστρον”); G2436 = ἵλεως (TBESG: „Att. for ἵλαος”; a szócikkben „Att. and later ἵλεως”). Az alapszó szócikke tárgyalja az alakot; a két sor marad. `scope=konkordancia/TBESG.txt 310. és 2593. sor, lsj_csere_irhato.tsv G0211 és G2436 | forras=manual | ts=2026-12-24`
 
 **A régi alak (84 nem sablonos cella; `lsj_regi_alak.tsv`):** 51 hibás (más szó vagy idegen szócikk), 11 kevert (a jó szöveg mellett idegen szócikk vagy Strong-mondat),
 **13 azonos az új szöveggel**, 4 kérdéses (G2102, G3305, G3555, G4556), 5 nem volt a mintában (A5: G0858, G1174, G2655, G3660, G4517). *Helyesbítés: az első mérés
