@@ -44,7 +44,21 @@ SZO = {'átok': IK + r'(?:átok|átk)', 'erőszak': 'erőszak', 'erőszakos': 'e
 SZOLISTA = r'((?:»[^«»]+«(?:, illetve |, | vagy )?)+)'
 NEV = r'(\S+) \(([^)]+)\)'
 BIZTOS = re.compile(r'(Itt|Ezekben a versekben) (?:az?) %s (?:a (héber|görög)|az (arámi)) %s fordítása\.'
-                    r'( A Mt 7:16-ban a bogáncs szava is áll, de a vers nem utal vissza a láncra\.)?' % (SZOLISTA, NEV))
+                    r'( .+)?' % (SZOLISTA, NEV))
+# a biztos mondat után csak ez a három, jóváhagyott megjegyzés állhat (D102; DT-F241kelob); kulcs: a vers
+MEGJEGYZES = {
+    ('HAMART-001', 'Mt 7:16'): ' A Mt 7:16-ban a bogáncs szava is áll, de a vers nem utal vissza a láncra.',
+    ('TEREMT-001', 'Jób 41:31'): ' A Jób 41:31-ben a görög fordítás erre a szóra az ἄβυσσος szót használja, de a héberben '
+                                 'nem a tehóm áll; a többi négy versben (például a Mik 7:19 és a Neh 9:11) a görög '
+                                 'fordítás sem az ἄβυσσος szót használja.',
+    ('TEREMT-001', 'Ézs 44:27'): ' A Septuaginta többlete: a görög fordítás itt az ἄβυσσος szót használja, a héber '
+                                 'szövegben viszont nem a tehóm áll.',
+}
+LXX_IGEN, LXX_NEM = {'Jób 41:31', 'Ézs 44:27'}, {'Mik 7:19', 'Neh 9:11', 'Zsolt 68:23', 'Zsolt 107:24'}
+# a nyitva hagyott nyolc vers és a változatlan szövegű Ján 7:49 (DT-F241keloc)
+NYITVA = {('ALVIL-001', v) for v in ('Ez 26:20', 'Ez 31:14', 'Ez 32:23', 'Ez 32:24', 'Ján 11:31', 'Bír 21:2', '2Kir 20:3',
+                                     'Mk 7:26')}
+MARAD = {('HAMART-001', 'Ján 7:49')}
 BIZONYTALAN = re.compile(r'A Károliban (itt|ezekben a versekben) is %s áll, de (a versben nincs|egyikben sincs) ott (.+)\.'
                          % SZOLISTA)
 ELOTAG = re.compile(r'^Összesítő sor (\d+) versre \((?:a sor igehelye a blokk egy verse áll|az első itt áll)\): ')
@@ -105,7 +119,31 @@ class Forras:
         self.kulon = {(s[0], s[1]) for s in self.jel if len(s) > 2 and 'külön sor' in s[self.o['forras_kereses']]}
         with open(os.path.join(GY, 'naplok', 'INDOK_ITELET', 'karoli_sorlista.jsonl'), encoding='utf-8') as f:
             self.sorlista = {r['sor']: r['versek'] for r in map(json.loads, f)}
-        self.okok = {m: SZKZ.okok(m) for m in BLOKK}
+        self.regi_okok = {m: SZKZ.okok(m) for m in BLOKK}
+        self.okok = self.uj_okok(tabla('naplok/KI16_7_ELOKESZITES/okok_csere.tsv'))
+        self.lxx = collections.defaultdict(set)
+        mappa = os.path.join(GY, 'konkordancia', 'LXX_OS')
+        for n in sorted(os.listdir(mappa)):
+            if n.endswith('.tsv'):
+                with open(os.path.join(mappa, n), encoding='utf-8') as g:
+                    for x in g:
+                        c = x.split('\t')
+                        if len(c) > 7 and c[2] in LXX_IGEN | LXX_NEM:
+                            self.lxx[c[2]].add(betuk(c[7]))
+
+    @staticmethod
+    def uj_okok(cserek):
+        """A mintaszótár az okok_csere.tsv alkalmazása után (a fájl nem változik)."""
+        with open(os.path.join(GY, 'adat', 'elutasitasi_okok.tsv'), encoding='utf-8') as g:
+            L = [x.rstrip('\r') for x in g.read().split('\n')]
+        for r in cserek:
+            i = int(r['tabla_sora']) - 1
+            regi, uj = r['regi_sor'].replace('⇥', '\t'), r['uj_sor'].replace('⇥', '\t')
+            assert L[i] == regi and sha1(regi) == r['regi_sor_sha1'] and sha1(uj) == r['uj_sor_sha1'], r['tabla_sora']
+            L[i] = uj
+        s = [x.split('\t') for x in L if x and not x.startswith('#')][1:]
+        return {m: [(re.compile(c[2], re.I), c[3]) for c in sorted((c for c in s if c[1] in ('*', m)),
+                                                                   key=lambda c: int(c[0]))] for m in BLOKK}
 
 
 def szavai(szoveg):
@@ -146,10 +184,17 @@ def ellenoriz(f, sorok):
         if not r['proveniencia'].startswith('scope='):
             h.append('proveniencia: %s' % nevje)
         t = r['uj_indoklas']
-        if r['bizonyossag'] == 'nyitva':
-            if t or not r['nyitott']:
-                h.append('nyitott sor szöveggel vagy indok nélkül: %s' % nevje)
+        if r['bizonyossag'] in ('nyitva', 'marad'):
+            kell = NYITVA if r['bizonyossag'] == 'nyitva' else MARAD
+            if not {(m, v) for v in vs} <= kell or (r['bizonyossag'] == 'nyitva') != bool(r['nyitott']):
+                h.append('nem engedett nyitott vagy változatlan sor: %s' % nevje)
+            if t != re.sub(r'^Összesítő sor \d+ versre', 'Összesítő sor %d versre' % n, regi):
+                h.append('a változatlan szöveg eltér a maitól: %s' % nevje)
+            jelzes += ['a mai szöveg lapgen-kapuhibája a szűkített sorban: %s: %s' % (nevje, q)
+                       for q in olvasoi_indok.olvasoi_hibak(ELOTAG.sub('', t), n == 1)]
             continue
+        if r['nyitott'] or {(m, v) for v in vs} & (NYITVA | MARAD):
+            h.append('nyitott vers kész sorban: %s' % nevje)
         e = ELOTAG.match(t)
         if not e or int(e.group(1)) != n:
             h.append('előtag: %s' % nevje)
@@ -166,8 +211,11 @@ def ellenoriz(f, sorok):
             for v in vs:
                 if strongok[0] not in f.tok[v]:
                     h.append('biztos, de a %s nem áll a versben: %s, %s' % (strongok[0], nevje, v))
-            if (x.group(7) is not None) != ('Mt 7:16' in vs):
-                h.append('a Mt 7:16 megjegyzése: %s' % nevje)
+            kell = [MEGJEGYZES[(m, v)] for v in vs if (m, v) in MEGJEGYZES]
+            if (x.group(7) or '') != unicodedata.normalize('NFC', ''.join(kell)):
+                h.append('a jóváhagyott megjegyzés: %s' % nevje)
+            if 'a többi négy versben' in (x.group(7) or '') and set(vs) != {'Jób 41:31'} | LXX_NEM:
+                h.append('a megjegyzés „többi négy” verse: %s' % nevje)
         elif r['bizonyossag'] == 'bizonytalan':
             x = BIZONYTALAN.fullmatch(test)
             if not x or (x.group(1) == 'itt') != (x.group(3) == 'a versben nincs'):
@@ -201,9 +249,9 @@ def ellenoriz(f, sorok):
                 h.append('a »%s« a sor egyik versében sem áll: %s' % (w, nevje))
         h += ['lapgen-kapu: %s: %s' % (nevje, q) for q in olvasoi_indok.olvasoi_hibak(test, n == 1)
               + sorted(set(szokincs.talalatok(test)))]
-        a, b = SZKZ.elutasitas_oka(regi, f.okok[m]), SZKZ.elutasitas_oka(t, f.okok[m])
+        a, b = SZKZ.elutasitas_oka(regi, f.regi_okok[m]), SZKZ.elutasitas_oka(t, f.okok[m])
         if a != b:
-            jelzes.append('az elutasítási ok címkéje változna: %s: „%s” → „%s”' % (nevje, a, b))
+            h.append('az elutasítási ok címkéje változna: %s: „%s” → „%s”' % (nevje, a, b))
     # versmegmaradás: a régi sorok versei (a blokklistákból, nem a készítőtől) = az új sorok versei, mind egyszer
     regi_v = collections.defaultdict(set)
     for s, (m, n, regi) in regi_sor.items():
@@ -224,6 +272,15 @@ def ellenoriz(f, sorok):
         for v in sorted(set(volt[m]) - regi_v[m]):
             h.append('idegen vers: %s %s' % (m, v))
         h += ['több új sorban álló vers: %s %s' % (m, v) for v, c in volt[m].items() if c > 1]
+    # a két minta cseréje a többi jelöltsor címkéjét sem változtathatja meg
+    for s in f.jel:
+        if len(s) > f.o['jelolt_tipus'] and s[0] in BLOKK and s[f.o['dontes']] == 'elutasítva' \
+                and s[f.o['jelolt_tipus']] == 'elofordulas':
+            i = s[f.o['indoklas']]
+            if SZKZ.elutasitas_oka(i, f.regi_okok[s[0]]) != SZKZ.elutasitas_oka(i, f.okok[s[0]]):
+                h.append('a mintacsere más sor címkéjét is változtatja: %s %s' % (s[0], s[1]))
+    h += ['a görög fordítás (LXX) mást mutat: %s' % v for v in sorted(LXX_IGEN | LXX_NEM)
+          if not f.lxx[v] or (betuk('ἄβυσσος') in f.lxx[v]) != (v in LXX_IGEN)]
     masok = {(s[0], s[1]) for i, s in enumerate(f.jel, 1)
              if len(s) > f.o['jelolt_tipus'] and s[f.o['jelolt_tipus']] == 'elofordulas' and i not in regi_sor}
     h += ['ismétlődő új kulcs: %s %s' % k for k, c in kulcs.items() if c > 1 or k in masok]
@@ -237,6 +294,52 @@ def ellenoriz(f, sorok):
             else:
                 h.append('eltér a jóváhagyott szövegtől: %s %s' % (m, hely))
     return h, jelzes
+
+
+def blokk_hibak(f, sorok, cserek):
+    """A blokklisták a blokk_csere.tsv után: minden új sor kulcsa pontosan a `versek` tagjait adja."""
+    h, L = [], {}
+    for m, ut in BLOKK.items():
+        with open(os.path.join(GY, ut), encoding='utf-8') as g:
+            L[ut] = [x.rstrip('\r') for x in g.read().split('\n')]
+    for r in cserek:
+        x = L[r['fajl']][int(r['fajl_sora']) - 1]
+        if x is None or sha1(x) != r['sor_sha1']:
+            h.append('blokklista régi sora: %s %s' % (r['fajl'], r['fajl_sora']))
+            continue
+        c = x.split('\t')
+        i = c.index(r['regi_blokk'])
+        L[r['fajl']][int(r['fajl_sora']) - 1] = None if r['muvelet'] == 'torles' else '\t'.join(c[:i] + [r['uj_blokk']] + c[i + 1:])
+    for r in sorok:
+        if r['sorsa'] == 'megszunik':
+            continue
+        s = [x.split('\t') for x in L[BLOKK[r['id']]] if x and not x.startswith('#')]
+        fej, b = s[0], re.search(r'blokk=([^),\s]+)', r['uj_forras_kereses']).group(1)
+        t = [re.sub('^JSir ', 'Sir ', c[fej.index('igehely')]) for c in s[1:]
+             if c[fej.index('blokk')] == b and ('halo' not in fej or c[fej.index('halo')] == 'karoli')]
+        t = [v for v in t if v not in ('Jób 33:22', 'Zsolt 88:5', 'Ézs 14:19', 'Jób 16:22') or r['id'] != 'ALVIL-001']
+        if sorted(t) != sorted(r['versek'].split('; ')):
+            h.append('a blokklista tagjai: %s %s (%s): %d, a sorban %s' % (r['id'], r['uj_igehely'], b, len(t), r['uj_versszam']))
+    return h
+
+
+def arva_hibak(sorok, arvak):
+    """Az árva olvasói indoklások listája pontos: minden sora mai táblasor, és egy új szöveg hash-e sem egyezik vele."""
+    h = []
+    with open(os.path.join(GY, 'adat', 'olvasoi_indoklasok.tsv'), encoding='utf-8') as g:
+        L = g.read().split('\n')
+    uj, regi = collections.defaultdict(set), collections.defaultdict(set)
+    for r in sorok:
+        for hova, t in ((uj, r['uj_indoklas']), (regi, r['regi_indoklas'])):
+            if t:
+                hova[r['id']] |= {olvasoi_indok.indok_hash(q) for q in olvasoi_indok.lathato_reszek(t)}
+    lista = {(r['id'], r['indoklas_hash']) for r in arvak}
+    h += ['árva sor sha1: %s' % r['tabla_sora'] for r in arvak if sha1(L[int(r['tabla_sora']) - 1]) != r['sor_sha1']]
+    for x in L:
+        c = x.split('\t')
+        if len(c) > 2 and c[1] in regi[c[0]] and ((c[0], c[1]) in lista) == (c[1] in uj[c[0]]):
+            h.append('árva olvasói indoklás: %s %s' % (c[0], c[1]))
+    return h
 
 
 def pr1355_hibak(sorok):
@@ -266,6 +369,10 @@ def proba(f, sorok):
     nagy = sor(id='HAMART-001', regi_igehely='1Kir 11:27', bizonyossag='bizonytalan')
     egy = sor(id='HAMART-001', uj_igehely='2Kor 12:7')
     tov = sor(id='HAMART-001', uj_igehely='Ján 19:2')
+    job = sor(id='TEREMT-001', uj_igehely='Jób 41:31')
+    ezs = sor(id='TEREMT-001', uj_igehely='Ézs 44:27')
+    jan = sor(id='HAMART-001', uj_igehely='Ján 7:49')
+    alv = sor(id='ALVIL-001', uj_igehely='Ez 26:20')
 
     def cserel(i, mezo, a, b):
         def g(s):
@@ -289,12 +396,26 @@ def proba(f, sorok):
         ('két sorban álló vers (Jer 42:18 a kelálá sorában is)', 'több új sorban', vers_cserel(kel, 'Jer 42:18')),
         ('rossz versszám az előtagban', 'előtag', cserel(alka, 'uj_indoklas', 'sor 8 versre', 'sor 9 versre')),
         ('elavult régi szöveg', 'régi szöveg', cserel(alka, 'regi_indoklas_sha1', sorok[alka]['regi_indoklas_sha1'][:6], '000000')),
-        ('törölt Mt 7:16-megjegyzés', 'Mt 7:16', cserel(tov, 'uj_indoklas', ' A Mt 7:16-ban a bogáncs szava is áll, de a vers '
+        ('törölt Mt 7:16-megjegyzés', 'a jóváhagyott megjegyzés', cserel(tov, 'uj_indoklas', ' A Mt 7:16-ban a bogáncs szava is áll, de a vers '
                                                         'nem utal vissza a láncra.', '')),
         ('kitalált mondat', 'minta (biztos)', cserel(egy, 'uj_indoklas', 'fordítása.', 'fordítása, nem a motívumé.')),
+        ('törölt Septuaginta-megjegyzés (Jób 41:31)', 'a jóváhagyott megjegyzés',
+         cserel(job, 'uj_indoklas', 'sem az', 'az')),
+        ('más elutasítási címke (Ézs 44:27)', 'címkéje változna', cserel(ezs, 'uj_indoklas', 'Septuaginta többlete', 'görög szöveg')),
+        ('átírt Ján 7:49', 'a változatlan szöveg eltér', cserel(jan, 'uj_indoklas', 'farizeusok', 'papok')),
+        ('átírt nyitott ALVIL-sor', 'a változatlan szöveg eltér', cserel(alv, 'uj_indoklas', 'verem', 'sír')),
         ('kihagyott régi sor', 'hiányzó régi sor', lambda s: s.pop(egy)),
     ]
     rossz = 0
+    bl = tabla('naplok/KI16_7_ELOKESZITES/blokk_csere.tsv')
+    ar = tabla('naplok/KI16_7_ELOKESZITES/arva_olvasoi_indoklasok.tsv')
+    mentett, f.okok = f.okok, f.regi_okok
+    for nev, h in (('hiányzó blokk-csere', blokk_hibak(f, sorok, bl[1:])), ('hiányzó árva sor', arva_hibak(sorok, ar[1:])),
+                   ('szűkítetlen 119-es és 99-es minta',
+                    [x for x in ellenoriz(f, sorok)[0] if 'címkéje változna' in x])):
+        rossz += not h
+        print('%s  %s (%d hiba)' % ('BUKIK, helyes' if h else 'ÁTMENT, HIBÁS PRÓBA', nev, len(h)))
+    f.okok = mentett
     for nev, vart, ront in esetek:
         s = [dict(r) for r in sorok]
         ront(s)
@@ -310,6 +431,8 @@ def main():
     sorok = tabla('naplok/KI16_7_ELOKESZITES/csere.tsv')
     h, jelzes = ellenoriz(f, sorok)
     h += pr1355_hibak(tabla('naplok/KI16_7_ELOKESZITES/pr1355_atvitel.tsv'))
+    h += blokk_hibak(f, sorok, tabla('naplok/KI16_7_ELOKESZITES/blokk_csere.tsv'))
+    h += arva_hibak(sorok, tabla('naplok/KI16_7_ELOKESZITES/arva_olvasoi_indoklasok.tsv'))
     for x in h:
         print('HIBA:', x)
     for x in jelzes:

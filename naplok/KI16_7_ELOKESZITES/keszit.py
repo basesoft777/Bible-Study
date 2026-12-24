@@ -65,7 +65,10 @@ CIMKES = {'átok', 'erőszak', 'tövis'}
 OLVASOTT = {v: 'H0423' for v in ('4Móz 5:21', 'Dán 9:11', 'Jer 29:18', 'Jer 42:18', 'Jer 44:12', 'Neh 10:29',
                                  'Zak 5:3', 'Zsolt 10:7', '5Móz 29:20')}
 OLVASOTT['Ézs 24:4'] = 'H5034'
-KEZI_OLVASOTT = {'Zsolt 10:7', 'Ézs 24:4'}
+# DT-F241keloc: a „tövis” az ἀκάνθινος fordítása (TAGNT); DT-F241kelob: a Jób 41:31 „mély” szava a מְצוֹלָה
+OLVASOTT.update({'Ján 19:5': 'G0174', 'Mk 15:17': 'G0174'})
+OLVASOTT_TEREMT = {'Jób 41:31': 'H4688'}
+KEZI_OLVASOTT = {'Zsolt 10:7', 'Ézs 24:4', 'Jób 41:31'}
 # a több régi sorban álló vers egyetlen helye: (motívum, vers) → a megtartó régi sor blokkja
 MARAD = {
     ('HAMART-001', 'Jer 42:18'): ('átok|H0423', 'a kérdéscsomag döntése: a kelálá sorából kikerül'),
@@ -92,21 +95,33 @@ MARAD = {
 }
 # nyitva maradó versek: a jóváhagyott minták egyike sem fér rájuk
 NYITVA = {
-    ('HAMART-001', 'Ján 7:49'): 'a Textus Receptusban a motívum szava (ἐπικατάρατος) áll, a bizonytalan minta tagadása '
-                                'a Károli alapszövegére hamis volna; a mai egyedi mondat marad',
-    ('HAMART-001', 'Ján 19:5'): 'a „tövis” alatt a motívumnak nincs keresett görög szava, a tagadó minta nem tölthető ki',
-    ('HAMART-001', 'Mk 15:17'): 'a „tövis” alatt a motívumnak nincs keresett görög szava, a tagadó minta nem tölthető ki',
     ('ALVIL-001', 'Mk 7:26'): 'a „síro-fenicziai” nem a „sír” szó: egyik minta sem igaz rá; téves találat',
 }
 TOBBLEXEMA = 'a versben a Károli több szava más-más lexéma fordítása (%s); a jóváhagyott minta egy lexémát nevez meg'
-# sorok, amelyekre a minta illik, de a beírás előtt szó kell a kieső tartalomról
-KIESO = {
-    ('TEREMT-001', 'H4688', 'bizonytalan'): 'a Jób 41:31 mondata (a görög fordítás ἄβυσσος-t hoz) kiesik; '
-                                            'a kérdéscsomag nem tette fel',
-    ('TEREMT-001', 'H6683', 'biztos'): 'a „Septuaginta többlete” mondat kiesik, és az elutasítási ok címkéje megváltozik; '
-                                       'a kérdéscsomag nem tette fel',
+# versek, amelyeknek a mai egyedi mondata változatlanul marad (DT-F241keloc)
+MARADO = {('HAMART-001', 'Ján 7:49'):
+          'scope=manual | forras=a mai mondat igaz: Thayer G1944 „Joh 7:49 R G” (R: a Textus Receptus), '
+          'SBLGNT_apparatus.tsv Ján 7:49 (ἐπικατάρατοί RP), TAGNT: az ἐπάρατος a TR-ben nem áll; DT-F241keloc | ts=2026-12-24'}
+# a biztos mondat után álló, jóváhagyott megjegyzések: (motívum, régi blokk, Strong) → mondat
+MEGJEGYZES = {
+    ('HAMART-001', 'tövis|G0173', 'G0173'):
+        ' A Mt 7:16-ban a bogáncs szava is áll, de a vers nem utal vissza a láncra.',
+    ('TEREMT-001', 'H4688', 'H4688'):
+        ' A Jób 41:31-ben a görög fordítás erre a szóra az ἄβυσσος szót használja, de a héberben nem a tehóm áll; a többi '
+        'négy versben (például a Mik 7:19 és a Neh 9:11) a görög fordítás sem az ἄβυσσος szót használja.',
+    ('TEREMT-001', 'H6683', 'H6683'):
+        ' A Septuaginta többlete: a görög fordítás itt az ἄβυσσος szót használja, a héber szövegben viszont nem a '
+        'tehóm áll.',
 }
-MT716 = ' A Mt 7:16-ban a bogáncs szava is áll, de a vers nem utal vissza a láncra.'
+# az elutasitasi_okok.tsv két mintája, hogy az új mondatok címkéje a mai maradjon: (sorrend, id, régi minta) → új minta
+OKOK = {
+    ('119', 'HAMART-001', 'chámász'): '^(?!összesítő sor).*chámász',
+    ('99', 'TEREMT-001', r'^összesítő sor \d+ versre \([^)]*\): a septuaginta többlete'):
+        r'^összesítő sor \d+ versre \([^)]*\): (?:itt [^.]*\. )?a septuaginta többlete',
+}
+BLOKKFAJL = {'HAMART-001': 'naplok/F123_teljesseg_HAMART-001_blokkok.tsv',
+             'TEREMT-001': 'naplok/F239_U1_TEREMT-001_teljesseg_blokkok.tsv',
+             'ALVIL-001': 'naplok/F123_teljesseg_ALVIL-001_blokkok.tsv'}
 
 
 def sha1(s):
@@ -209,6 +224,10 @@ def csere(ad):
         for v in versek:
             if (m, v) in NYITVA:
                 k = ('nyitva', NYITVA[(m, v)])
+            elif (m, v) in MARADO:
+                k = ('marad', '')
+            elif m == 'TEREMT-001' and v in OLVASOTT_TEREMT:
+                k = ('biztos', OLVASOTT_TEREMT[v])
             elif m == 'HAMART-001' and v in OLVASOTT:
                 k = ('biztos', OLVASOTT[v])
             elif v in lex and len(lex[v]) == 1:
@@ -221,11 +240,9 @@ def csere(ad):
         kozos = [m, sor[1], sor[o['jelolt_tipus']], sor[o['cel_id']], str(r['sor']), sha1(regi), str(len(r['versek']))]
         if not csop:
             uj = '; '.join('%s → %s' % (v, MARAD[(m, v)][0]) for v in sorted(r['versek'], key=rend.__getitem__))
-            ny = ''
             if r['blokk'] == 'tövis|G5146':
-                ny = ('a sor egyedi mondata a szerkesztő 2026-12-07-i „igen”-jével állt be (DT1114, DT1118); a 2. pont '
-                      'megjegyzése a 775. sorban ugyanezt mondja, a megszűnéshez mégis külön szó kell')
-            ki.append(['megszunik'] + kozos + ['', '0', '', '', '', '', '', regi, '', sha1(fk), '', '', ny,
+                uj += '; DT-F241keloa'
+            ki.append(['megszunik'] + kozos + ['', '0', '', '', '', '', '', regi, '', sha1(fk), '', '', '',
                        'scope=manual | forras=a versek másik sorba kerülnek: %s (keszit.py MARAD) | ts=%s' % (uj, TS)])
             continue
         szeszt = len(csop) > 1
@@ -239,14 +256,16 @@ def csere(ad):
                 (v for v in vs if (m, v) not in foglalt | regi_kulcsok | hasznalt), None)
             assert hely, 'nincs szabad kulcs: %s %s' % (m, vs)
             hasznalt.add((m, hely))
-            ny = KIESO.get((m, r['blokk'], b), '')
+            ny = ''
             csoport = r['blokk'].split('|')[0] if m == 'HAMART-001' else None
             strongok, sz = '', []
             if b == 'nyitva':
                 if st.startswith('a versben a Károli több'):
                     st = TOBBLEXEMA % '; '.join('%s: %s' % (v, '+'.join(lex[v])) for v in vs)
-                ny, szoveg = st, ''
-                pr = 'scope=manual | forras=a jóváhagyott minta egyike sem illik a versre | ts=%s' % TS
+                ny, szoveg = st, regi[len(elo):]        # a mai szöveg marad, csak az előtag versszáma igazodik
+                pr = 'scope=manual | forras=nyitva, a mai szöveg marad (DT-F241keloc) | ts=%s' % TS
+            elif b == 'marad':
+                szoveg, pr = regi[len(elo):], MARADO[(m, vs[0])]
             else:
                 sz = szavak(ad, r, vs)
                 if csoport in CIMKES and not (b == 'biztos' and sz == ['erőszakos']):
@@ -254,9 +273,8 @@ def csere(ad):
                 if b == 'biztos':
                     strongok = st
                     szoveg = biztos_mondat(ad, st, sz, n)
-                    if r['blokk'] == 'tövis|G0173':
-                        szoveg += MT716
-                    kezi = [v for v in vs if v in KEZI_OLVASOTT and m == 'HAMART-001']
+                    szoveg += unicodedata.normalize('NFC', MEGJEGYZES.get((m, r['blokk'], st), ''))
+                    kezi = [v for v in vs if v in KEZI_OLVASOTT and m != 'ALVIL-001']
                     pr = ('scope=%s + Károli „%s”, %d vers | forras=konkordancia/%s_kivonat.tsv, '
                           'konkordancia/Karoli_1908.tsv, naplok/INDOK_ITELET/karoli_sorlista.jsonl (a párosítás '
                           'modell-kimenet) | ts=%s' % (st, '/'.join(sz), n, 'TAHOT' if st[0] == 'H' else 'TAGNT', TS))
@@ -297,6 +315,58 @@ def csere(ad):
     ir('csere.tsv', FEJ, ki, 'scope=a Károli-háló 94 összesítő sora (HAMART-001, TEREMT-001, ALVIL-001) | '
        'forras=naplok/INDOK_ITELET/karoli_sorlista.jsonl, adat/jeloltek.tsv | ts=%s' % TS)
     return ki, jel, o
+
+
+def okok_csere():
+    """A két elutasítási minta teljes régi és új sora."""
+    with open(os.path.join(GY, 'adat', 'elutasitasi_okok.tsv'), encoding='utf-8') as f:
+        L = f.read().split('\n')
+    ki = []
+    for i, x in enumerate(L, 1):
+        c = x.split('\t')
+        if tuple(c[:3]) in OKOK:
+            u = c[:2] + [OKOK[tuple(c[:3])]] + c[3:5] + [c[5].replace(
+                ' | ts=', '; F241-KI16.7: a minta szűkítése, ill. bővítése, a címkék nem változnak, DT-F241kelob | ts=', 1)]
+            assert u[5] != c[5]
+            ki.append([str(i), sha1(x), x.replace('\t', '⇥'), '\t'.join(u).replace('\t', '⇥'), sha1('\t'.join(u))])
+    assert len(ki) == len(OKOK)
+    ir('okok_csere.tsv', ['tabla_sora', 'regi_sor_sha1', 'regi_sor', 'uj_sor', 'uj_sor_sha1'], ki,
+       'a sorokban a ⇥ a tabulátor | scope=adat/elutasitasi_okok.tsv két mintája | forras=manual | ts=%s' % TS)
+
+
+def blokk_csere(ki):
+    """A három blokklista soronkénti cseréje: a vers új blokk-kulcsa, vagy törlés, ha a vers másik sorban marad."""
+    uj = {}
+    kulcs = re.compile(r'blokk=([^),\s]+)')
+    regi = {}
+    for r in ki:
+        with_ = r[18]
+        for v in r[10].split('; ') if r[10] else []:
+            uj[(r[1], r[5], v)] = kulcs.search(with_).group(1)
+        regi.setdefault((r[1], r[5]), None)
+    with open(os.path.join(GY, 'adat', 'jeloltek.tsv'), encoding='utf-8') as f:
+        J = f.read().split('\n')
+    sorok = []
+    for m, ut in BLOKKFAJL.items():
+        with open(os.path.join(GY, ut), encoding='utf-8') as f:
+            L = f.read().split('\n')
+        fej = next(x for x in L if x and not x.startswith('#')).split('\t')
+        q = {kulcs.search(J[int(s) - 1].split('\t')[2]).group(1): s for (a, s) in regi if a == m}
+        with open(os.path.join(GY, 'naplok', 'INDOK_ITELET', 'karoli_sorlista.jsonl'), encoding='utf-8') as f:
+            tag = {str(r['sor']): set(r['versek']) for r in map(json.loads, f)}
+        for i, x in enumerate(L, 1):
+            c = x.split('\t')
+            if len(c) != len(fej) or c == fej or x.startswith('#') or ('halo' in fej and c[fej.index('halo')] != 'karoli'):
+                continue
+            b, v = c[fej.index('blokk')], c[fej.index('igehely')]
+            if b not in q or K.norm_hely(v) not in tag[q[b]]:
+                continue        # nem a 94 sor blokkja, vagy külön jelöltsorban álló vers (ALVIL-001)
+            u = uj.get((m, q[b], K.norm_hely(v)))
+            if u != b:
+                sorok.append([ut, str(i), sha1(x), v, b, 'csere' if u else 'torles', u or ''])
+    ir('blokk_csere.tsv', ['fajl', 'fajl_sora', 'sor_sha1', 'igehely', 'regi_blokk', 'muvelet', 'uj_blokk'], sorok,
+       'scope=a három blokklista | forras=csere.tsv uj_forras_kereses | ts=%s' % TS)
+    return sorok
 
 
 def arvak(ki, jel, o):
@@ -375,6 +445,8 @@ def main():
     ad = K.Adat()
     ki, jel, o = csere(ad)
     a = arvak(ki, jel, o)
+    okok_csere()
+    print('blokk_csere:', dict(collections.Counter((r[0], r[5]) for r in blokk_csere(ki))))
     print('csere.tsv:', dict(collections.Counter(r[0] for r in ki)), '| árva olvasói indoklás:', len(a))
     if '--pr1355' in sys.argv:
         i = sys.argv.index('--pr1355')
