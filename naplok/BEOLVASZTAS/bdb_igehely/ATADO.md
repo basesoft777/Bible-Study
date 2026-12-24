@@ -77,3 +77,6 @@ A számok a kódoló alágenséi (Sonnet 5.6), a gazda csak a naplót és a sors
 - **Kapufolt:** `folt/beolvaszt_egyenkent.patch` (a magyar pár a `par=<angol kulcs>#<k/n>#<hash>` jelből, a kapu maga méri; teszt: `test_y3f_magyar_par_kapu`). **Az 1fe0d343b fejre épült: a javított #1513-fejen újra illesztendő és tesztelendő.**
 - **Újragenerálás:** az alapklón kell (`~/.pardes/ki23_5/proba9/alap`, vagy `KI235_ALAP`). Sorrend: `csere_ir` → `folt_ir` → `tilto_folt` → `proba --megall-hu` → `szotar_folt` → `proba`. A `proba9`-et ezért ne töröld.
 - Visszavonásnál az angol és a magyar pár együtt vonandó vissza, különben az utómérés bukik.
+
+## A független Opus-kör: NEM történt meg (2026-12-24)
+A kapitány kérésére elindítva, de az ellenőr a kontextus-kapu jelzésére (651 ezer token, az indító session átirata) a felderítés után megállt; egyetlen pontot sem vizsgált. A feladatszöveg kész: `spec/opus_kor.md`; friss sessionből, elölről indítandó. A `JELENTES.md` és a négy szám ezen a listán (9772) is elavult.
