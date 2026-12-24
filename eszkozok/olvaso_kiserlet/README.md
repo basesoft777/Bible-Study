@@ -8,7 +8,8 @@ Az olvasó-szervert (`eszkozok/olvaso_szerver/`) és az `adat/` tábláit a kís
 | Fájl | Szerep |
 |---|---|
 | `jegyzek.py` | az elemek jegyzéke (kártyák, lekérdezések, formák, vitatottak), a naplókból gépi olvasással, kézi másolás nélkül |
-| `kivonat.py` | a Jónás 1 adata; `python eszkozok/olvaso_kiserlet/kivonat.py --db <pardes.db>` → `naplok/f268_kiserlet/adat.json` |
+| `kivonat.py` | a Jónás 1 adata; `python eszkozok/olvaso_kiserlet/kivonat.py --db <pardes.db>` → `naplok/f268_kiserlet/adat.json` és `adat_nagy.json.gz` |
+| `angol.py` | az angol szöveg jelölése a blokkokban, és a jelöletlen angol felismerése |
 | `kapu.py` | a gépi kapu az `adat.json`-on és (ha van) a `kiserlet.html`-en; kilépés 0 / 1 |
 | `epit.py` + `sablon.html` | `naplok/f268_kiserlet/kiserlet.html` (egy fájl, szerver nélkül nyílik) |
 | `../teszt_olvaso_kiserlet.py` | a kapu tesztje, a `push_elott.py` listájában |
@@ -25,7 +26,9 @@ A `pardes.db` építése (nem verziózott, a repón kívülre): `python eszkozok
 
 A darabszámokat a `jegyzek.py` ellenőrzi; eltérésnél hibával megáll.
 
-## `adat.json`
+## `adat.json` és `adat_nagy.json.gz`
+
+A `blokk`, a `valasz`, a `kwic` és a `celvers` a tömörített fájlban áll (kb. 24 MB, tömörítve 6), a többi az `adat.json`-ban.
 
 ```
 meta        proveniencia, ts, adat_commit, db_epites_ts, kivonat_parancs
@@ -41,7 +44,7 @@ versek[]    ig, v, szoveg,
 strongok    {H…/G…: lemma, kiejtes, hu, gyak, ritka, nev}
 blokk       {kartya_id: {hatokor, adat: {<ig> | <strong> | <strong>@<ig> | fejezet: html | null}}}
 valasz      {lekerdezes_id: ugyanez a szerkezet}
-kwic        {strong: ossz, sorok[] (legfeljebb 60): ig, alak, mf, karoli, lxx, szoveg}
+kwic        {strong: ossz, sorok[] (legfeljebb 60): ig, alak, mf, karoli, lxx}; a vers szövege a `celvers`-ben
 celvers     {ig: Károli-szöveg}: a hivatkozás-előnézethez
 parhuzamos  {ig: karoli, modern, heber, lxx, kjv, bsb}
 kalauz      kulcsszavak, nevek, ritka_szavak, sajat_hivatkozas, versszam_elteres, kh_ossz, tsk_ossz
@@ -65,12 +68,25 @@ ismert_hibak[]  strong | kartya, ig, leiras, forras
 
 ## A felület
 
-- Fejléc, vezérlősáv (asztalon bal oldalt, telefonon alsó lap) négy csoporttal: Adatblokkok, Lekérdezések, Formák, Vitatott; csoportonként a „nem kell”, ill. „lexikonlap és kizárt” elemek külön kapcsoló alatt; kereső a listában; a 12 kiemelt jellel.
-- Blokkonként formaválasztó: a versben · oldalpanel · felugró kártya · interlineáris sor · fül · lenyíló.
-- Középen a fejezet; a kiválasztott vers alatt a héber folyószöveg, a héber kártyasor és a magyar kártyasor. Az öt összevonás mintája: `git show origin/claude/johd-validacio-70cc1f:eszkozok/karoli_strong_validacio_sablon.html`, CSS 57–115., JS 418–447. és 483–575. sor (`kapcs_jelol`, `kifejezes`, `rajzol`).
-- A szó-blokkok a kiválasztott szóhoz, a vers-blokkok a kiválasztott vershez tartoznak. A nagy blokkok a HTML-ben gzip + base64 alakban állnak, a böngésző `DecompressionStream`-mel nyitja.
-- Arculat: `arculat.css_blokk` tokenjei és a szükséges `olvaso.css`-szabályok; világos és sötét téma.
-- **Export:** `{sema: 1, ts, adat_commit, elemek: [{id, csoport, be, forma, alap, vitatott}]}`; másolás, letöltés, visszatöltés; a választás `localStorage`-ban, `try/catch`-csel.
+**Szerkezet.** `epit.py` beolvassa az `adat.json`-t és az `adat_nagy.json.gz`-t, és a `sablon.html`-ből egyetlen önálló fájlt ír; a versek kártyasorát Python rendereli a HTML-be (a kapu ezt olvassa), a többit a böngésző. A kapu szerződése:
+
+- a fájl eleje: `<!DOCTYPE html>`, utána `<!-- # GENERÁLT: … kézzel szerkeszteni tilos -->`; külső erőforrás nincs;
+- `<script type="application/json" id="adat">` az `adat.json` tartalma (a `</` helyén `<\/`), `<script type="application/octet-stream" id="adat-nagy">` az `adat_nagy.json.gz` base64-ben, amelyet a böngésző `DecompressionStream`-mel nyit;
+- versenként `section.vb[data-ig]`: héber folyószöveg (`span.fszo` írott szavanként, benne elemenként `span.fs[data-er]`, a szavak közt szóköz), magyar folyószöveg (`span.fs[data-hu]`), héber kártyasor (`div.eszo` › több elemnél `div.eszo-egesz`, majd `div.eszo-elemek` › `div.ek[data-er]` a `.alak`, `.kiej`, `.str`, `.gl`, `.mf`, `.hu` mezőkkel; a `.hu` a Károli-pár vesszővel, vagy „szokás szerint nincs bekötve”, vagy „—”), magyar kártyasor (`div.hk[data-hu]`).
+
+**Elrendezés.** Asztalon balra a vezérlősáv, középen a fejezet, jobbra az oldalpanel. Telefonon egy oszlop; a vezérlősáv és az oldalpanel alsó lap. Kattintásra a vers kinyílik (kártyasor), a szó kiválasztódik; a szó-blokk a kiválasztott szóé, a vers-blokk a kiválasztott versé.
+
+**Vezérlősáv.** Négy csoport: Adatblokkok, Lekérdezések, Formák, Vitatott; csoportonként a „nem kell”, ill. „lexikonlap és kizárt”, „más szoftverek” elemek külön kapcsoló alatt; kereső; a 12 kiemelt jellel. A vitatott elem ugyanaz a kapcsoló két helyen.
+
+**Blokkonkénti forma.** a versben (a vers alatt nyitva) · oldalpanel (nyitva) · felugró kártya (a szóra, versre kattintva) · interlineáris sor (a szó-blokk rövid kivonata a héber elemkártyán; vers- és fejezet-blokknál nem választható) · fül (saját fül az oldalpanelen) · lenyíló (csukva az oldalpanelen). Alap: a kiemelt kártya oldalpanel, a többi lenyíló. A lekérdezés kérdésgomb a panel „Kérdések” fülén, a válasz ugyanezekben a formákban nyílik.
+
+**Formák (FM, F).** Minden kapcsoló látható változást okoz: működő próba a valós adattal, vagy a panel „Formák” fülén „nincs adat ehhez a fejezethez” sor a hiány okával. Az F-sor, amelynek `megfelel` mezője van, ugyanazt a funkciót kapcsolja.
+
+**Hiba és nyelv.** Az `ismert_hibak` élő tétele „ismert hiba” címkét kap a szókártyán és az érintett blokkon; a megszűnt tétel „azóta javítva” felirattal a hibalistában áll. Az `en` nyelvű kártya fejlécében „angol eredeti”, a `vegyes`-ében „részben angol eredeti”.
+
+**Arculat.** `arculat.css_blokk` tokenjei; világos és sötét téma.
+
+**Export.** `{sema: 1, ts, adat_commit, elemek: [{id, csoport, be, forma, alap, vitatott}]}`; másolás, letöltés, visszatöltés; a választás `localStorage`-ban, `try/catch`-csel.
 
 ## Mért alap (2026-12-24, a 2026-12-13-i `pardes.db`-n; próba, nem a kivonat száma)
 
