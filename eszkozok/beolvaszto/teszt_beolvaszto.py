@@ -854,8 +854,8 @@ def test_n_tilto_lekerult():
     sorok, engedelyek = _lekerult_sorok(LEKERULT_UT), _lekerult_sorok(ENGEDELY_UT)
     nyitott = _lekerult_sorok(NYITOTT_UT)
     j = B.Jegyzek.betolt(GYOKER)
-    archivum = os.path.join(GYOKER, j.ut('SEFARIA_BDB'))          # abszolút útnál a GYOKER elmarad
-    sefaria_van = os.path.isdir(archivum)
+    j.archivum_nelkul()                                           # üres mappa is hiányzó archívum
+    sefaria_van = j.archivum_lista is None
     if not sefaria_van:
         print('FIGYELEM test_n_tilto_lekerult: nincs tanúarchívum, a Sefaria-idézetek keresése kimarad')
     bajok = _lekerult_bajok(sorok, engedelyek, j, sefaria_van, nyitott) + _lekerult_zart_bajok(sorok)
@@ -3449,6 +3449,59 @@ def _at_itel(regi, uj, ok, tanuk, k=EN_K % 1, szoveg=None):
         m = re.search(r'tanúkapu: (\w+)', ki)
         assert (kod == 0) == (m is None), ki
         return m.group(1) if m else 'rendben'
+
+
+def test_za3_archivum_nelkul():
+    """`--archivum-nelkul`: csak hiányzó archívumnál hat, csak a visszakeresést hagyja ki, kiírja, és csak az utómérésé."""
+    def mer(g, archivum, *kapcsolo):
+        return cli(g, 'utomeres', os.path.join(g, *M.NAPLO.split('/')), *kapcsolo, env={'PARDES_TANU_BDB': os.path.join(g, archivum)})
+
+    def lista(g, *nevek):
+        _ir(g, B.ARCHIVUM_LISTA_UT, ['# lista', _sor('ut', 'meret', 'sha256')] + [_sor('bdb/api/' + n, '1', 'x') for n in nevek])
+
+    K, KIMARADT = '--archivum-nelkul', 'KIMARADT: SEFARIA_BDB'
+    for idezet, meglevo in ((PES, 0), (SZO1 + ' ' + PES, 1)):          # az archívumban álló, illetve ott nem álló idézet
+        with ideiglenes_repo() as g:
+            _at_alap(g)
+            t = olvas(g, M.SZAKASZOK).decode('utf-8').split('\n')[:-1]
+            _ir(g, M.SZAKASZOK, t + [_sor('H0001', '9', '', 'Arabic ' + MEMES + ' vege', '')])
+            _ir(g, 'sefaria/a.json', [json.dumps([{'parent_lexicon': 'BDB Dictionary', 'headword': 'x', 'content': {'senses': [
+                {'definition': PES}]}}], ensure_ascii=False)])
+            commit(g)
+            _at_naplo(g, [_at_sor(MEMES, PES, 'pe_mem', 'ATEMELT::massalhangzos ;; ' + SEF + idezet, EN_K % 9)])
+            os.makedirs(os.path.join(g, 'ures'))
+            lista(g, 'a.json')
+            for kapcsolo in ((), (K,)):                                 # meglévő archívumnál a kapcsoló hatástalan
+                kod, ki = mer(g, 'sefaria', *kapcsolo)
+                assert kod == meglevo and KIMARADT not in ki and ('idezet_nincs_meg' in ki) == bool(meglevo), ki
+            for hianyzo in ('nincs_ilyen', 'ures'):
+                kod, ki = mer(g, hianyzo)                               # kapcsoló nélkül a hiányzó archívum bukás
+                assert kod == 1 and 'idezet_nincs_meg' in ki and KIMARADT not in ki, ki
+                kod, ki = mer(g, hianyzo, K)
+                assert kod == 0 and KIMARADT in ki and '1 egyedi idézet (1 fájl)' in ki, ki
+            lista(g, 'b.json')                                          # a listán nem álló fájl továbbra is bukás
+            kod, ki = mer(g, 'nincs_ilyen', K)
+            assert kod == 1 and 'idezet_nincs_meg' in ki and KIMARADT not in ki, ki
+            os.remove(os.path.join(g, *B.ARCHIVUM_LISTA_UT.split('/')))
+            kod, ki = mer(g, 'nincs_ilyen', K)
+            assert kod == 2 and 'hash-listája sincs meg' in ki, ki
+    with ideiglenes_repo() as g:                                        # a többi feltétel archívum nélkül is mér
+        _at_alap(g)
+        t = olvas(g, M.SZAKASZOK).decode('utf-8').split('\n')[:-1]
+        _ir(g, M.SZAKASZOK, t + [_sor('H0001', '9', '', 'Arabic ' + MEMES + ' vege', '')])
+        commit(g)
+        _at_naplo(g, [_at_sor(MEMES, PES, 'pe_mem', 'ATEMELT::massalhangzos ;; ' + SEF + SZO1, EN_K % 9)])
+        lista(g, 'a.json')
+        kod, ki = mer(g, 'nincs_ilyen', K)
+        assert kod == 1 and 'atemelt_igazolas' in ki and KIMARADT in ki, ki
+    for parancs in ('beolvaszt', 'visszavon', 'visszajatszas'):
+        with contextlib.redirect_stderr(io.StringIO()):
+            try:
+                B._parser().parse_args([parancs, 'x', 'y', '--lanc', 'l', '--indok', 'i', K][:3 if parancs == 'visszajatszas' else None]
+                                       + ([K] if parancs == 'visszajatszas' else []))
+                raise AssertionError('%s: az archívum nélküli mód csak az utómérésé' % parancs)
+            except SystemExit:
+                pass
 
 
 def test_za3_osztalyok():

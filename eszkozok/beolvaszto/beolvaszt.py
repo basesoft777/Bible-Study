@@ -5,7 +5,10 @@ Parancsok (mindegyiknél `--gyoker` a repó gyökere):
   beolvaszt CSERE.tsv --lanc NEV [--naplo UT] [--alap REF] [--elutasitott UT] [--ir]
   visszavon NAPLO AZON --indok "..." [--ir]
   visszajatszas NAPLO [NAPLO ...]
-  utomeres NAPLO [NAPLO ...]
+  utomeres NAPLO [NAPLO ...] [--archivum-nelkul]
+                            `--archivum-nelkul`: csak a CI-nek (`adatvedelem_tesztek.py`); ha a gépen nincs Sefaria-archívum, az
+                            idézet-visszakeresés helyett a fájlnévnek az archívum hash-listáján kell állnia, és a futás név
+                            szerint kiírja, mi maradt ki. Meglévő archívumnál hatástalan; adatot író parancsnak nincs ilyenje
   hash FAJL.tsv [--ref REF] [--ki UT]
   eredet NAPLO [--ir]       a javított, de `nyers` jelű szakaszok `eredet` mezőjének pótlása a napló élő cseréiből
   lenyomat NAPLO            az átemelt napló, a tiltó- és az engedélylista jegyzéksora (`atemelt_naplok.tsv`); semmit nem ír
@@ -466,12 +469,32 @@ def _rokon_gorog(szo, lemmak):
     return False
 
 
+# a repón kívüli tanúarchívum: a tanú neve, a követett hash-listája, és a lista útelőtagja
+ARCHIVUM_TANU = 'SEFARIA_BDB'
+ARCHIVUM_LISTA_UT = 'naplok/TANU_ARCHIVUM/hash_helyi.tsv'
+ARCHIVUM_ELOTAG = 'bdb/api/'
+
+
 class Jegyzek:
     def __init__(self, tanuk, gyoker):
         self.tanuk, self.gyoker = tanuk, gyoker
         self._index = {}
         self._lxx_jav = None
         self._regi = self._parok = self._lsj = self._lsj_vak = None
+        self.archivum_lista = None      # csak az `utomeres --archivum-nelkul` tölti ki: az archívum hash-listájának fájlnevei
+        self.kihagyott = set()          # az ilyenkor vissza nem keresett (hely, idézet) párok
+
+    def archivum_nelkul(self):
+        """Az utómérés CI-módja: hiányzó Sefaria-archívumnál az idézetet nem keresi vissza, csak a fájlnevet méri a követett
+        hash-listához. Ha az archívum megvan (akár egyetlen fájllal), semmi nem változik."""
+        t = self.tanuk.get(ARCHIVUM_TANU)
+        if t is None or t['tipus'] != 'mappa' or glob.glob(os.path.join(glob.escape(self.mappa_ut(ARCHIVUM_TANU)), '*.json')):
+            return
+        bajtok = fajl_bajtok(os.path.join(self.gyoker, *ARCHIVUM_LISTA_UT.split('/')))
+        if bajtok is None:
+            raise Hiba('nincs tanúarchívum, és a hash-listája sincs meg: %s' % ARCHIVUM_LISTA_UT)
+        self.archivum_lista = {r['ut'][len(ARCHIVUM_ELOTAG):] for r in tsv_sorok(bajtok, ('ut', 'meret', 'sha256'), ARCHIVUM_LISTA_UT)
+                               if r['ut'].startswith(ARCHIVUM_ELOTAG)}
 
     @classmethod
     def betolt(cls, gyoker):
@@ -613,6 +636,10 @@ class Jegyzek:
         if nev == 'SEFARIA_BDB':
             ut = os.environ.get('PARDES_TANU_BDB') or ut
         return ut
+
+    def mappa_ut(self, nev):
+        ut = self.ut(nev)
+        return ut if os.path.isabs(ut) else os.path.join(self.gyoker, *ut.split('/'))
 
     def fajlok(self, nev):
         """A `tsv` tanú meglévő fájljai (rendezve)."""
@@ -798,10 +825,12 @@ class Jegyzek:
             # a `hely` puszta fájlnév (nincs meghajtó, perjel, `..`), és a feloldott út a tanúmappán belül marad
             if not _MAPPA_HELY_RX.fullmatch(hely) or '..' in hely:
                 return False
-            ut = self.ut(nev)
-            if not os.path.isabs(ut):
-                ut = os.path.join(self.gyoker, *ut.split('/'))
-            mappa = os.path.realpath(ut)
+            if nev == ARCHIVUM_TANU and self.archivum_lista is not None:
+                if hely not in self.archivum_lista:
+                    return False
+                self.kihagyott.add((hely, keresett))
+                return True
+            mappa = os.path.realpath(self.mappa_ut(nev))
             fajl = os.path.realpath(os.path.join(mappa, hely))
             try:
                 belul = os.path.commonpath([os.path.normcase(mappa), os.path.normcase(fajl)]) == os.path.normcase(mappa)
@@ -2964,7 +2993,7 @@ def _idegen_hibak(gyoker, ut, jegyzek):
     return ki
 
 
-def utomeres(gyoker, naplo_utak):
+def utomeres(gyoker, naplo_utak, archivum_nelkul=False):
     """-> (számok, hibák, az összevetett táblák, {naplóút: lánc} a figyelembe vett további láncokra). A tanúkapu csak az
     élő (vissza nem vont) cseréken fut; a további láncok hibái `idegen lánc:` előtaggal állnak a hibák között."""
     hibak, szamok, nevek = [], collections.Counter(), []
@@ -2995,6 +3024,8 @@ def utomeres(gyoker, naplo_utak):
         except Hiba as e2:
             return szamok, hibak + [str(e2)], nevek, {}
     jegyzek = Jegyzek.betolt(gyoker)
+    if archivum_nelkul:
+        jegyzek.archivum_nelkul()
     tiltott = tilto_hibak(gyoker, set(nevek).union(*(n.tablak() for n in naplok)),
                           [s for n in naplok for s in n.sorok] if allapot is None else ())
     szamok['tiltott'] = len(tiltott)
@@ -3029,6 +3060,8 @@ def utomeres(gyoker, naplo_utak):
         tovabbi = allapot.tovabbi
         for ut in sorted(tovabbi):
             hibak += ['idegen lánc: %s' % x for x in _idegen_hibak(gyoker, ut, jegyzek)]
+    szamok['kihagyott_idezet'] = len(jegyzek.kihagyott)
+    szamok['kihagyott_fajl'] = len({h for h, _q in jegyzek.kihagyott})
     return szamok, hibak, nevek, tovabbi
 
 
@@ -3174,6 +3207,8 @@ def _parser():
             p.add_argument('--ir', action='store_true')
         else:
             p.add_argument('naplo', nargs='+')
+            if nev == 'utomeres':
+                p.add_argument('--archivum-nelkul', action='store_true')
     return ap
 
 
@@ -3232,7 +3267,7 @@ def main(argv=None):
             print('EGYEZIK: %d napló, %d sor, %d változott cella'
                   % (len(naplok), sum(len(n.sorok) for n in naplok), len(allapot.valtozott_cellak())))
             return 0
-        szamok, hibak, nevek, tovabbi = utomeres(gyoker, a.naplo)
+        szamok, hibak, nevek, tovabbi = utomeres(gyoker, a.naplo, a.archivum_nelkul)
         sornaplo = szamok['sajat_sornaplo']
         if sornaplo:
             print('saját sornapló (nem tanúkapus; az őrző teszttel mérve): %d' % sornaplo)
@@ -3257,7 +3292,12 @@ def main(argv=None):
             print('tiltólista-kapu: %d hiba' % szamok['tiltott'])
         for h in hibak[:szamok['tiltott'] + szamok['engedely'] + 50]:
             print('HIBA', h)
-        print('RENDBEN' if not hibak else 'HIBA: %d' % len(hibak))
+        kihagyva = szamok['kihagyott_idezet']
+        if kihagyva:
+            print('FIGYELEM, KIMARADT: %s idézet-visszakeresés: nincs tanúarchívum ezen a gépen; %d egyedi idézet (%d fájl) szövege '
+                  'NINCS ellenőrizve, csak a fájlnév a hash-listán (%s). A teljes utómérés archívummal fut.'
+                  % (ARCHIVUM_TANU, kihagyva, szamok['kihagyott_fajl'], ARCHIVUM_LISTA_UT))
+        print(('RENDBEN%s' % (' (a kimaradt rész nélkül)' if kihagyva else '')) if not hibak else 'HIBA: %d' % len(hibak))
         return 1 if hibak else 0
     except Hiba as e:
         print('HIBA: %s' % e, file=sys.stderr)
