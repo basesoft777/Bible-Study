@@ -67,7 +67,7 @@ A brief a hatókör bővítése előtt kérdést kér, ezért ezek változatlano
 4. **A `teszt_bdb_aram_potlas.py` bukik:** a BDB9285-öt az alias-táblában tiltja, pedig az F72 beemelte.
 5. **Ismeretlen könyvre a `tsk`, a `gerinc` és a `scan --szakasz`** (`Xyz 3:3`), a `tsk` a STEPBible-alakra is (`Gen.1.1`), n=0 proveniencia-sort ír hiba helyett. Ugyanaz a hibafajta, mint az N-F142a, de nem a `Sir`-é.
 
-**A 2. ellenőrzés után:** az E32 HIBA (a `9dcee78` átírta a proveniencia-sort, benne a régi `DT-F57f` helyőrzővel) javítva (`2ade202`): a sor bájtra az eredeti. Formai tétel, új ellenőri kör nem kell hozzá; a kapu igazolja. Az E56 változatlanul a szerkesztőre vár.
+**A 2. ellenőrzés után:** az E32 HIBA (a `9dcee78` átírta a proveniencia-sort, benne egy régi, már kiosztott döntés-helyőrzővel) javítva (`2ade202`): a sor bájtra az eredeti. Formai tétel, új ellenőri kör nem kell hozzá; a kapu igazolja. Az E56 változatlanul a szerkesztőre vár.
 
 ## Független ellenőrzés — 1. ellenőrzés
 
