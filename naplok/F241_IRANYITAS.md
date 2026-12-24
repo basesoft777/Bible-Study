@@ -834,3 +834,14 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 ### D97 — két BDB-szócikk végére átcsúszott utaló marad, elrejtve (a szerkesztő, 2026-12-24)
 - **Döntés** (szó szerint: „Maradjon elrejtve”, erre: „Maradjon a két idegen utaló elrejtve, törlés nélkül?”). H8415 (sz10–11) és H6340 (sz7).
 - **Érinti:** KI23.7.
+
+### D98 — a kiadás előtti nulla-mérce négy lapra szól (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint, diktált szöveg: „Mivel a teremtenés Anthropon valójában már kevés hibát mértünk, ezért szerintem nem szűkíteni kellene, hanem kiterjeszteni a 4 lapra a mércét.”). A mérce a HAMART-001, az ISTENTISZT-001, a TEREMT-001 és az ANTROP-001 lapon 0 (vagy igazolt kivétel).
+- **Alap:** a 2026-12-22-i mérés: 35, 25, 5 és 1 találat; a TEREMT-001 és az ANTROP-001 találatai mind az L11 okból.
+- **Hatása:** a lapmérő kapu (`eszkozok/lap_hibaszam.py`) ma csak a két kiadandó lapon követel nullát; a kiterjesztése a KI26.1 dolga. A két lap kiadása változatlan; a TEREMT-001 és az ANTROP-001 kiadásáról a döntés nem szól.
+- **Érinti:** KI22.7, KI24.1, KI24.2, KI25.1, KI26.1, KI26.3, KI16.9, D53.
+
+### D99 — a KI23.6 hatóköre és ideje változatlan (a szerkesztő, 2026-12-24)
+- **Döntés:** a szűkítésre (csak a lexikonlapok, a mai olvasó nélkül), szó szerint: „szerintem ezt nem akartuk, mivel eleve az megjelenitő az olvasó server.  Nem az md.”; az előkészítés előrehozására: „Majd ha sorra kerül”.
+- **Hatása:** a közös megjelenítő az olvasóra is szól, és a saját sorában jön; a kérdést nem tesszük fel újra.
+- **Érinti:** KI23.6.
