@@ -1,5 +1,5 @@
 # GENERÁLT: naplok/BEOLVASZTAS/thayer/valtozaslista.py — kézzel nem szerkesztendő
-# scope=cellánként a hivatkozás-multihalmaz különbsége, a csere azonosítójával | forras=valtozaslista.tsv + Konyv_normalizalo_tabla.tsv | ts=2026-12-23
+# scope=cellánként a hivatkozás-multihalmaz különbsége, a csere azonosítójával | alap=3c4e54d134b15e7734a81eef3ac82de4f546ec29 | forras=valtozaslista.tsv + Konyv_normalizalo_tabla.tsv | ts=2026-12-24
 azon	kulcs	nyelv	osztaly	fajta	regi_hivatkozas	uj_hivatkozas
 thj-00012	szotar=Thayer|strong=G0018|entry_id=G18|jelentes_szam=sz11|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:14	Filem 1:14
 thj-00024	szotar=Thayer|strong=G0026|entry_id=G26|jelentes_szam=sz3|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:5	Filem 1:5

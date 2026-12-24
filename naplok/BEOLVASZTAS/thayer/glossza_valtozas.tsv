@@ -1,5 +1,5 @@
 # GENERÁLT: naplok/BEOLVASZTAS/thayer/valtozaslista.py — kézzel nem szerkesztendő
-# scope=eltérő glosszák szakaszonként (I = írható + átemelt, II = minden sor) | forras=szotari_glossza.thayer_glossza / thayer_fej_glossza, szotar_szakasz_cimke | ts=2026-12-23
+# scope=eltérő glosszák szakaszonként (I = írható + átemelt, II = minden sor) | alap=3c4e54d134b15e7734a81eef3ac82de4f546ec29 | forras=szotari_glossza.thayer_glossza / thayer_fej_glossza, szotar_szakasz_cimke | ts=2026-12-24
 kulcs	utvonal	mai_olvaso	mai_lap	vegleges_I	ok_I	vegleges_II	ok_II
 szotar=Thayer|strong=G0012|entry_id=G12|jelentes_szam=sz2|mezo=forditas_hu	fej	a klasszikus görögben melléknév			b78:egyeb		b78:egyeb
 szotar=Thayer|strong=G4151|entry_id=G4151|jelentes_szam=sz5|mezo=forditas_hu	-/1/b	az orr vagy a száj lehelete, a görög írásokban gyakran Aeschylustól…	az orr vagy a száj lehelete, a görög írásokban gyakran Aiszkhülosztól…	az orr vagy a száj lehelete, a görög írásokban gyakran Aiszkhülosztól…	alaki:nevalak	az orr vagy a száj lehelete, a görög írásokban gyakran Aiszkhülosztól…	alaki:nevalak

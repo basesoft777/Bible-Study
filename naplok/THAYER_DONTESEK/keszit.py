@@ -11,6 +11,7 @@ import collections
 import hashlib
 import os
 import re
+import subprocess
 import sys
 import unicodedata
 
@@ -88,9 +89,22 @@ def ket_tanu(vers, strong, itelet, alak=None):
 # ---------------------------------------------------------------------------
 # A B78 sorai, a nyers cellák és a nyers cellára vetített változások
 # ---------------------------------------------------------------------------
+# A sorszám (`B78 <n>. sor`, `b78:<n>`) a javítótábla sora a `B78_REF` commitban; a listák és a naplók erre hivatkoznak. A
+# KI23.9 azóta BDB-sorokat vett ki a táblából, ezért a szám nem a mai fájlból jön; ha egy Thayer-sor is változott, megáll.
+B78_REF = '4f6b7d45d'
+
+
+def _b78_sorok(szoveg):
+    s = [x.rstrip('\r').split('\t') for x in szoveg.split('\n')]
+    return collections.OrderedDict((i + 1, r) for i, r in enumerate(s) if r[0] == 'Thayer')
+
+
 with open(os.path.join(GYOKER, 'adat', 'szotar_hu_javitas.tsv'), encoding='utf-8') as _f:
-    _nyers_sorok = [x.rstrip('\n').split('\t') for x in _f]
-B78 = collections.OrderedDict((i + 1, r) for i, r in enumerate(_nyers_sorok) if r[0] == 'Thayer')
+    _mai = _b78_sorok(_f.read())
+B78 = _b78_sorok(subprocess.run(['git', '-C', GYOKER, 'show', B78_REF + ':adat/szotar_hu_javitas.tsv'],
+                                capture_output=True, check=True).stdout.decode('utf-8'))
+if list(B78.values()) != list(_mai.values()):
+    sys.exit('HIBA: a szotar_hu_javitas.tsv Thayer-sorai a %s óta változtak' % B78_REF)
 TABLAK = B.Tablak(GYOKER)
 _f = TABLAK.tabla(B.FORDITASOK)
 CELLA, KULCS = {}, {}

@@ -22,6 +22,7 @@ import collections
 import hashlib
 import os
 import re
+import subprocess
 import sys
 import unicodedata
 
@@ -40,7 +41,8 @@ import alaki_szabalyok as A  # noqa: E402
 import beolvaszt as B  # noqa: E402
 import thayer_proba as TP  # noqa: E402
 
-TS = '2026-12-23'
+TS = '2026-12-23'            # a sorok ideje
+FEJ_TS = '2026-12-24'        # a fejlec ideje (uj alap)
 SZKRIPT = 'naplok/BEOLVASZTAS/thayer/valtozaslista.py'
 SZ_TABLA = 'adat/thayer_szakaszok.tsv'
 F_TABLA = B.FORDITASOK
@@ -101,6 +103,13 @@ SOFISTA_CSERE = (
 HAMIS_VERSSZAM_NYITOTT = ('G2007', 'G2409')     # kapitányi döntés 8.: név szerint nyitva marad
 
 
+def alap_commit():
+    """A lista alapja: az utolsó commit, amely a bemeneti táblák bármelyikét írta (a lista saját commitja nem számít)."""
+    r = subprocess.run(['git', '-C', GYOKER, 'log', '-1', '--format=%H', '--', 'adat', 'konkordancia'],
+                       capture_output=True, check=True)
+    return r.stdout.decode('ascii').strip()
+
+
 def sha1(s):
     return hashlib.sha1(s.encode('utf-8')).hexdigest()
 
@@ -114,7 +123,8 @@ def tsv_olvas(ut):
 
 
 def tsv_bajt(scope, forras, oszlopok, sorok, szkript=SZKRIPT):
-    fej = ['# GENERÁLT: %s — kézzel nem szerkesztendő' % szkript, '# scope=%s | forras=%s | ts=%s' % (scope, forras, TS),
+    fej = ['# GENERÁLT: %s — kézzel nem szerkesztendő' % szkript,
+           '# scope=%s | alap=%s | forras=%s | ts=%s' % (scope, alap_commit(), forras, FEJ_TS),
            '\t'.join(oszlopok)]
     for r in sorok:
         v = [str(r.get(o, '')) for o in oszlopok]
