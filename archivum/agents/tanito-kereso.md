@@ -1,3 +1,6 @@
+<!-- ARCHÍV: .claude/agents/tanito-kereso.md @ 91ffed4e3 · N327 · 2026-12-24 · nem ügynökdefiníció, nem szerkesztendő -->
+> **ARCHÍV (2026-12-24, N327).** A nevesített tanítói keresés megszűnt (DT1034, DT1244), ezért az ügynök már nem hívható (a szerkesztő, 2026-12-24: „Igen, archiváld”). A lenti szöveg változatlan.
+
 ---
 name: tanito-kereso
 description: Nevesített tanítói egyezés-keresés egy lezárt motívumhoz — a jóváhagyott tanítói listából, webes forrásokkal, saját szavas összefoglalással.

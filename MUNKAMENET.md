@@ -154,7 +154,7 @@ nem F8-tárgy (`F8_BRIEF.md` §3). A négy érintett szerep ma:
   a modell csak hibaforrás volna).
 - **`lexikai-scan` (B2, B4)** — `.claude/agents/lexikai-scan.md`, haiku;
   kizárólag `lekerdez.py`/`jelolt.py` futtatása, fájlt nem ír.
-- **`tanito-kereso` (B9, kivezetve: F178.4)** — `.claude/agents/tanito-kereso.md`, sonnet; a
+- **`tanito-kereso` (B9, kivezetve: F178.4; archív: N327)** — `archivum/agents/tanito-kereso.md`, sonnet; a
   `sablonok/7_PaRDeS_tanitoi_kereses_sablon.md` (archív) szerint dolgozott, kizárólag a
   `[study-mappa]/naplok/[motívum]_tanitoi_kereses.md` fájlt írta. Új futása nincs.
 - **végrehajtó (`/kovetkezo`, `/elteres`)** — alapesetben maga a session, subagent nélkül, ha a tényleges
