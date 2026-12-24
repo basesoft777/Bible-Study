@@ -38,6 +38,7 @@ A szabályok a `lapgen/bemenet/thayer_normalizalo.py` szűkített másolatai: az
 utómérése viszont ezután is újraszámolja a szabályt. Amíg mindkettő él, a teszt a teljes Thayer-adaton egyezteti őket (alaki szerkesztés csak az lehet, amit a lapgen is ad).
 Meglévő szabály nem módosítható, mert a rá hivatkozó naplósorok utómérése bukna: új viselkedés új szabálynévvel kerül be.
 """
+import difflib
 import re
 import sys
 import unicodedata
@@ -356,7 +357,9 @@ _R0 = re.compile('(%s)([%s][%s]*)%s(\\s+)%s(?=[%s])' % ('[%s][%s%s]*?' % (_RB, _
 _R1 = re.compile('(?<![%s%s%s])((?:[%s][%s]*){1,2})(\\s*,?\\s+)%s(?!\u05d9[%s]*(?![%s%s]))(?=[%s])'
                  % (_RB, _RJ, GERES, _RB, _RJ, GERES, _RJ, _RB, _RJ, _RB))
 _R2 = re.compile('(?<![%s%s%s])%s((?:[%s][%s]*){1,3})(?![%s%s%s])' % (_RB, _RJ, GERES, GERES, _RB, _RJ, _RB, _RJ, GERES))
-_R_LAP = re.compile('(?<![%s\u05b0-\u05c7])%s([%s][\u05b0-\u05c7]*)(?![%s\u05b0-\u05c7%s])' % (_RB, GERES, _RB, _RB, GERES))
+# a lap és az olvasó szabálya (`bdb_rovidites.ROVIDITES_RE`): az X1 ezt nézi; a G1 ezen felül nem kettőz gerest
+_R_LAP = re.compile('(?<![%s\u05b0-\u05c7])%s([%s][\u05b0-\u05c7]*)(?![%s\u05b0-\u05c7])' % (_RB, GERES, _RB, _RB))
+_R_G1 = re.compile(_R_LAP.pattern + '(?!%s)' % GERES)
 _R_SZO = re.compile('[%s][%s%s]*' % (_RB, _RB, _RJ))
 _R_HELY = re.compile('(?<![%s%s])%s(?=[%s])' % (_RB, _RJ, GERES, _RB))
 ROVIDITES_CSOPORTOK = ('G0', 'G1', 'G2', 'G3')                       # a beírható helyzetek; X1, X2 sosem
@@ -429,6 +432,7 @@ def _helyzetek(s):
     r1 = {m.end() - 1: m for m in _R1.finditer(s)}
     r2 = {m.start(): m for m in _R2.finditer(s)}
     lap = {m.start(): m for m in _R_LAP.finditer(s)}
+    g1 = {m.start(): m for m in _R_G1.finditer(s)}
     for m in _R_HELY.finditer(s):
         i = m.start()
         if i in r0:
@@ -438,8 +442,8 @@ def _helyzetek(s):
             x = r1[i]
             uj = x.group(1) + GERES + x.group(2)
             h = ('X1', x.start(), lap[i].end(), uj + lap[i].group(1)) if i in lap else ('G2', x.start(), x.end(), uj)
-        elif i in lap:
-            h = ('G1', i, lap[i].end(), lap[i].group(1) + GERES)
+        elif i in g1:
+            h = ('G1', i, g1[i].end(), g1[i].group(1) + GERES)
         elif i in r2:
             h = ('G3', i, r2[i].end(), r2[i].group(1) + GERES)
         else:
@@ -476,10 +480,50 @@ def rovidites_helyek(s, cimszo, alap=None):
     return ki
 
 
-def cimszo_elveszett(uj, elotte, utana):
-    """Igaz, ha a beírt `uj` rövidítésének az `elotte` címszavak tanúi, az `utana` címszavak már nem (a Jahve-tanú nem címszó)."""
-    m = re.search('([%s][%s%s]*)%s' % (_RB, _RB, _RJ, GERES), uj)
-    return bool(m) and betui(m.group(1)) != '\u05d9' and _rovid(m.group(1), elotte) and not _rovid(m.group(1), utana)
+_ROVIDITETT = re.compile('([%s][%s%s]*)%s' % (_RB, _RB, _RJ, GERES))
+
+
+def geres_mozdult(regi, uj):
+    """Igaz, ha a csere gerest töröl vagy tesz be (a helyben maradó geres nem az; az áthelyezett igen)."""
+    if GERES not in regi + uj:
+        return False
+    lepesek = difflib.SequenceMatcher(None, regi, uj, autojunk=False).get_opcodes()
+    return any(op != 'equal' and GERES in regi[a:b] + uj[c:d] for op, a, b, c, d in lepesek)
+
+
+def _helyek(s, resz):
+    return [m.start() for m in re.finditer('(?=%s)' % re.escape(resz), s)]
+
+
+def tanu_eltunt(s, p, uj, cimszo):
+    """Igaz, ha a beírt `uj` rövidítésének a mai szövegen (`s`) nincs tanúja (a teljes `_rov_tanu`, a versengő címszóval).
+    `p`: a sor mai helye; None (későbbi sor átfedi): a rövidített szó bármely tanú nélküli előfordulása elég."""
+    m = _ROVIDITETT.search(uj)
+    if not m:
+        return False
+    return any(not _rov_tanu(s, i, uj, cimszo) for i in ([p] if p is not None else _helyek(s, m.group(0))))
+
+
+def tanu_elveszett(elotte, cimszo_elotte, utana, cimszo_utana, uj):
+    """Másik lánc sorára, ahol a mai hely nem ismert: igaz, ha a rövidített szó egy tanús előfordulása a változás után tanú
+    nélkül marad. Az előfordulásokat a két szöveg változatlan szakaszai kötik össze."""
+    m = _ROVIDITETT.search(uj)
+    if not m:
+        return False
+    szo = m.group(0)
+    blokkok = difflib.SequenceMatcher(None, elotte, utana, autojunk=False).get_matching_blocks()
+    parositott, elveszett_hely = set(), False
+    for i in _helyek(elotte, szo):
+        j = next((b + i - a for a, b, n in blokkok if a <= i and i + len(szo) <= a + n), None)
+        parositott.add(j)
+        if not _rov_tanu(elotte, i, uj, cimszo_elotte):
+            continue
+        if j is None:
+            elveszett_hely = True
+        elif not _rov_tanu(utana, j, uj, cimszo_utana):
+            return True
+    return elveszett_hely and any(not _rov_tanu(utana, j, uj, cimszo_utana)
+                                  for j in _helyek(utana, szo) if j not in parositott)
 
 
 def _rovidites_jel(t, kornyezet):

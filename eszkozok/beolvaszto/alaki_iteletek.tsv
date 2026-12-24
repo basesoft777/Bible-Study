@@ -1,4 +1,4 @@
 # A G0 helyzetű rövidítőjel soronkénti vak ítéletei (F241-KI23.18; a kapitány döntése). Egy G0-sor csak akkor írható, ha
-# pontosan egy egyező sora van (tabla, kulcs, mezo, elofordulas, regi, uj), `itelet` = igazolt, és a `naplo` (repóbeli út)
-# létezik és tartalmazza a sort (a hét mező tabbal elválasztva, egy sorban). Az `elofordulas` a csere-soré (k/n). Csak bővül.
+# pontosan egy egyező sora van (tabla, kulcs, mezo, elofordulas, regi, uj), `itelet` = igazolt, és a `naplo` (a naplok/ alatti,
+# git által követett fájl) létezik és tartalmazza a sort (a hét mező tabbal elválasztva, egy sorban). Az `elofordulas` a csere-soré (k/n). Csak bővül.
 tabla	kulcs	mezo	elofordulas	regi	uj	itelet	naplo

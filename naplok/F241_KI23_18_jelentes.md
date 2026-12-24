@@ -156,3 +156,26 @@ A mintatábla és az ítélettábla ma üres, ezért egyik eltérés sem rontott
 | Lista 3. nulla-diff hatóköre | OK | a négy napló utómérésére szól; `rovidites_jel` sor egyik naplóban sincs, az új osztályra ez nem bizonyíték |
 | Lista 4. sorszám-változás | OK | `git diff --numstat -- adat konkordancia` a különbségre és az alaphoz képest is üres: minden tábla Δ = 0 |
 | lapgen, teljes kapu | nem futott | kérésre |
+
+## Javítókör 2: a 2. ellenőrzés 6 eltérése (kapitányi döntésekkel)
+
+**Mért lelet:** 6 eltérés, 6 új teszt (`test_zf1`–`test_zf6`): mind a 6 bukik a 21f957b96 kódján (viselkedésen) és zöld az újon; `teszt_beolvaszto.py` 136 teszt, a négy rögzített napló utómérése RENDBEN.
+
+*Gazda: claude-sonnet-5-6 (kódoló alügynök).*
+
+| # | Döntés | Megvalósítás | Próba |
+|---|---|---|---|
+| 1 | a mintasor kötött alakú | a napló egyik sora pontosan `minta:<tab>rovidites_jel<tab><nyelv><tab><csoport><tab><jo>/<osszes>`; más alakú sor nem minta, a futás megáll | `test_zf1` |
+| 2 | új lánc nem ír a korábbi `rovidites_jel` sor mellé | a többi szabványos napló élő sora ugyanabban a cellamezőben: megállás a sor azonosítójával (README) | `test_zf2` |
+| 3 | geres-sorszám | ha a lánc bármely élő tartalmi cseréje a cellamezőben gerest töröl vagy tesz be (cserénként, `difflib`; az áthelyezés is), a mezőbe nem megy `rovidites_jel` sor; párosítási kísérlet nincs | `test_zf3` |
+| 4 | X1 a lap mintájával | külön `_R_LAP` (X1) és `_R_G1` (geres-kizárás) | `test_zf4` |
+| 5 | a G0 ítéletnaplója | csak `naplok/` alatti, git által követett fájl | `test_zf5` |
+| 6 | a teljes tanú az őrben | visszavonás és tartalmi csere után minden élő `rovidites_jel` sor `_rov_tanu`-ja újraszámolva (versengő címszó is); üresnél megállás a sorok azonosítójával. A `cimszo_elveszett` törölve | `test_zf6` |
+
+**Teszt-változás (nem lazítás):** a `_rov_repo` mintanaplója és a `test_ze5` esetei az új mintasor-alakot írják; a `test_ze1` az ítéletnaplót `git add`-dal követetté teszi.
+
+**Mérés.** `teszt_beolvaszto.py` 136 teszt, 8 párhuzamos részben. Az ellenőr próbáinak saját másolata az új kódon: a jogos sorok (G1, G2, G3, JAHVE, angolul és magyarul, mindkét sorrendben; G0 jó ítélettel) átmennek és az utómérés 0; a Q1–Q5, Q9, Q11 és Q6 megkerülés megáll, ill. a hely X1. Utómérés (Sefaria-archívummal): versszam, sece_itelet, sece, bdb_pr RENDBEN (bdb_pr: 51 611 csere, 31 visszavonás, 21 015 származtatott, 34 014 változott cella, mint korábban). `adat/` és `konkordancia/` nem változott; az `alaki_mintak.tsv` és az `alaki_iteletek.tsv` adatsor nélkül.
+
+**Korlátok.**
+- A `_fuggo_rovidites` őr a beolvasztó `beolvaszt` és `visszavon` parancsán fut; az utómérés nem számolja újra a tanút a kiírás utáni állapotra.
+- A 3. tétel a saját lánc tartalmi cseréit nézi; más lánc alapban lévő gereszmozdítása (rövidítőjel-sor nélkül) a lánc előtti szövegen nem látszik.

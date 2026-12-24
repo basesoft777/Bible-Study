@@ -127,12 +127,14 @@ A szerkesztő döntése (2026-12-22: „mehet igy”): a géppel újraszámolhat
 
 - **Címszó-tanú** csak a Strong-szótár lemmája vagy a szócikk fő címsorának (`utvonal` = fej, `jelolo` = fej) első héber szava; a `bekezdes` és `alcimszo` jelölőjű sor nem tanú.
 - **Soha nem megy be:** X1 (a lap és az olvasó ütköző helye), X2 (egyik szabály sem mozdította), X11 (két egymás utáni elcsúszott jel), X13 (a jel a szó belsejébe kerülne), és a betű utáni geres mellé kettőzés; X1, X2, X11, X13 akkor sem, ha a hely csak a lánc előtti (alap-) szövegen esik ide. A `jelek.py` `I1`, `J1`, X-írásjel sorai nem ide tartoznak.
-- **G1–G3 és JAHVE** (a Jahve-tanús G1–G3 hely saját csoport): csoportonként és táblánként (angol, magyar) legalább 50 soros, 98%-os vak minta az `alaki_mintak.tsv`-ben; a `meres_naplo` egyik sorában együtt áll a csoport, a nyelv és a `helyes/osszes` (számhatárosan). Bármely hibás vagy bukó mintasor az egész futást megállítja.
-- **G0** (a Jahve-tanús is): csak a saját soronkénti vak ítélet, `alaki_iteletek.tsv`: pontosan egy egyező sor (`tabla`, `kulcs`, `mezo`, `elofordulas`, `regi`, `uj`) `igazolt` ítélettel, és a `naplo` létezik és tartalmazza a sort. A csoportminta a G0-hoz nem elég.
+- **G1–G3 és JAHVE** (a Jahve-tanús G1–G3 hely saját csoport): csoportonként és táblánként (angol, magyar) legalább 50 soros, 98%-os vak minta az `alaki_mintak.tsv`-ben; a `meres_naplo` egyik sora pontosan `minta:<tab>rovidites_jel<tab><nyelv><tab><csoport><tab><helyes>/<osszes>` (nyelv: `angol` / `magyar`); más alakú sor nem minta, és a futás megáll. Bármely hibás vagy bukó mintasor az egész futást megállítja.
+- **G0** (a Jahve-tanús is): csak a saját soronkénti vak ítélet, `alaki_iteletek.tsv`: pontosan egy egyező sor (`tabla`, `kulcs`, `mezo`, `elofordulas`, `regi`, `uj`) `igazolt` ítélettel, és a `naplo` a `naplok/` alatti, git által követett fájl (kaputábla nem lehet), amely tartalmazza a sort. A csoportminta a G0-hoz nem elég.
 
 Ma mindkét tábla üres, ezért a szabály semmit nem enged be.
 
-**Belső fejek (`belso_fejek`) és visszavonás.** A `szoveg`-írást követő pozíció a cserén kívüli (vagy annak változatlan részén álló) jelnél eltolva; ha a csere a jelet érinti, és a jel többször áll, a kiírás megáll. A visszavonás a csere előtti pozíciót állítja vissza, és a visszaállító sor nélküli naplót az utómérés elutasítja. A visszavonás megáll, és a függő sorokat megnevezi, ha olyan címszó-tanút venne el, amelyre bármely lánc élő `rovidites_jel` sora épül.
+**Belső fejek (`belso_fejek`) és visszavonás.** A `szoveg`-írást követő pozíció a cserén kívüli (vagy annak változatlan részén álló) jelnél eltolva; ha a csere a jelet érinti, és a jel többször áll, a kiírás megáll. A visszavonás a csere előtti pozíciót állítja vissza, és a visszaállító sor nélküli naplót az utómérés elutasítja. A visszavonás és a tartalmi csere megáll, és a függő sorokat megnevezi, ha utána bármely lánc élő `rovidites_jel` sorának teljes tanúja (a versengő címszóval együtt) üres lenne.
+
+**Második kör (`rovidites_jel`).** Ha a cella mezőjében másik lánc élő `rovidites_jel` sora áll, új lánc oda nem írhat rövidítőjelet (megállás, a korábbi sor azonosítójával). Ha a lánc egy tartalmi cseréje a mezőben gerest töröl vagy tesz be, a mezőbe a lánc nem ír rövidítőjelet.
 
 A beolvasztó a cella akkori szövegéből maga számolja újra a szabályt, és csak a helyre és bájtra azonos cserét engedi be; a visszajátszás és az utómérés ugyanezt minden alaki naplósoron megismétli. Okkódok: `alaki_ismeretlen`, `alaki_hatokor`, `alaki_nem_szabaly`.
 
