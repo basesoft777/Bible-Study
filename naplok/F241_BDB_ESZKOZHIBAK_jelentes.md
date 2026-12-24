@@ -61,3 +61,7 @@ A BDB-teszteket a szerkesztő neki adott közvetlen engedélyével („Igen, eng
 ## Gyűjtőág-előkészítés (2026-12-24)
 
 Az ágon áll a `claude/beautiful-sagan-uz1xr6` (`34b9323f2`; N-F72a, N-F142a) és a gyűjtőág. Az N328 két útvonala (ISTENTISZT-001 és TEREMT-002 tanítói keresés) átírva, a tétel lezárva. A `teszt_bdb_strong_potlas.py` az `--m2`-t csak ideiglenes másolaton futtatja (a kódból ellenőrizve).
+
+## Ellenőri eltérés javítása (#1518, 2026-12-24)
+
+A `tsk` a hibás alakú igehelyre (`1Móz 3,16`, `1Móz 3`, `1Móz 3:16-18`, `Sir 2,8`) hibát ad, proveniencia-sor nélkül; teszt: `teszt_lekerdez_konyv.py` `test_tsk_hibas_alak` (a javítás előtti kódon 4 bukás). Modell: Claude Sonnet 5.6. Feljegyzés (visszamenőleg nem javítva): a `3cac6316a` és a `b98a22f51` commit trailere Opus 5.6, miközben a jelentés fejléce Sonnet 5.6-ot ír.

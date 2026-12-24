@@ -208,6 +208,7 @@ def sir_ellenorzes(args):
 
 
 KONYV_ELLENORZOTT = ("tsk", "gerinc", "scan")  # ezek ismeretlen könyvre némán n=0 sort írnának
+TSK_FEJEZET_VERS_RE = re.compile(r"[0-9]+:[0-9]+")  # a `tsk` egyetlen verset fogad
 
 
 def _ismert_konyv(book):
@@ -227,8 +228,8 @@ def konyv_ellenorzes(args):
         for hely in [ertek] if isinstance(ertek, str) else ertek:
             try:
                 if args.parancs == "tsk":  # egy igehely, „Könyv fejezet:vers” alakban
-                    resz = hely.strip().rsplit(None, 1)
-                    if len(resz) != 2 or not resz[1][0].isdigit():
+                    resz = hely.strip().rsplit(" ", 1)
+                    if len(resz) != 2 or not TSK_FEJEZET_VERS_RE.fullmatch(resz[1]):
                         raise ValueError(hely)
                     book = resz[0]
                 else:

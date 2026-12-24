@@ -56,6 +56,11 @@ class IsmeretlenKonyv(unittest.TestCase):
                 with self.subTest(nev, hely=hely):
                     self._hiba(nev, hely)
 
+    def test_tsk_hibas_alak(self):
+        for hely in ('1Móz 3,16', '1Móz 3', '1Móz 3:16-18', 'Sir 2,8'):
+            with self.subTest(hely=hely):
+                self._hiba('tsk', hely)
+
     def test_jo_eset(self):
         for nev in PARANCSOK:
             for hely in ('1Móz 3:15', 'Zsolt 23:1', 'Mt 24:38', 'JSir 2:8'):
