@@ -163,6 +163,6 @@ A 2–6. leletnél közös: rossz sor csak úgy jut be, ha már a lenyomat rögz
 Reprodukáló szkriptek: `C:/Users/bases/AppData/Local/Temp/claude/s/796257004839/scratchpad/fe/` alatt az `a2.py` (egységpróbák), `a3.py` (tiltólista-változatok), `a4.py` (beírás és kerülőutak), `a5.py` (G1487 láncokon), `a6.py` (más sorrendek), `a7.py` (a valódi sorok mérése), `w.py` (rögzített óra). Futtatás a `fe/m2` klón gyökeréből.
 
 ## Zárás
-- Kész: az eszköz, a tiltólista, a tesztek és a leírás; helyi commit, feltöltés nincs.
+- Kész: az eszköz, a tiltólista, a tesztek és a leírás; az ág fel van töltve.
 - Az új alapon mérve: 6. pont (2026-12-24); a PR a `claude/f241-egyadat-gyujto` ágra megy.
 - Nem futott: teljes kapu, CI, `/code-review`.
