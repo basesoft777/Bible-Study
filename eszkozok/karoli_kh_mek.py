@@ -7,6 +7,9 @@ A `konkordancia/Karoli_kereszthivatkozasok.tsv` (HunKar OSIS <- szentiras.hu KG)
 másik vers KH-listáját hordozza (N-F156a). A MEK 00161 kiadás (*Szent Biblia*, Károli) versenként, a vers alatt adja
 a KH-t, a HunKar-tól függetlenül: ez a második, független tanú. A nyers RTF NEM kerül a repóba.
 
+A HunKar-oldal bemenete mindig a NYERS tábla (32 407 sor, `hunkar_nyers`): a mai fájl, amíg változatlan, a rövidítése (KI23.3) után a
+git-objektum (`HUNKAR_BLOB`), SHA-256-tal ellenőrizve. A rövidített táblából futtatva 11 076 ítélet elveszne.
+
 Alparancsok (a harmadiktól: F181):
 
   kivonat <rtf> [--ki konkordancia/Karoli_KH_MEK.tsv] [--naplo <fájl>] [--sha256 <hex>] [--ts <dátum>]
@@ -33,8 +36,10 @@ TSV-olvasás/írás: `split('\\t')` / `'\\t'.join()`, a `csv` modul nem használ
 """
 import argparse
 import collections
+import hashlib
 import os
 import re
+import subprocess
 import sys
 
 if hasattr(sys.stdout, 'reconfigure'):
@@ -50,6 +55,9 @@ KONK = 'konkordancia'
 MEK_TSV = KONK + '/Karoli_KH_MEK.tsv'
 JAVITOTT = KONK + '/Karoli_KH_javitott.tsv'
 HUNKAR = KONK + '/Karoli_kereszthivatkozasok.tsv'
+# a nyers HunKar-tábla (1a4d46a89, 2026-08-24; a main történetében) tartalma: git-objektum és SHA-256 (LF sorvéggel)
+HUNKAR_BLOB = 'c6eba1322000ce5f4e03b22369b6913a830674a0'
+HUNKAR_SHA256 = '4d9017b83bc12df9259589d1a2c8338770823c0b21a91fccc201c704290082f1'
 ALIAS = KONK + '/Karoli_KH_MEK_konyvaliasok.tsv'
 KAROLI = KONK + '/Karoli_1908.tsv'
 NORM = KONK + '/Konyv_normalizalo_tabla.tsv'
@@ -298,7 +306,6 @@ def proveniencia_mek(sha, ts):
 
 
 def kivonat_main(a):
-    import hashlib
     adat = open(a.rtf, 'rb').read()
     sha = a.sha256 or hashlib.sha256(adat).hexdigest()
     ts = a.ts or os.environ.get('PARDES_DATUM', '2026-11-09')
@@ -358,6 +365,27 @@ def mek_versek():
     return ki
 
 
+class NyersHiba(Exception):
+    """A nyers HunKar-tábla nem érhető el, vagy nem a rögzített tartalmú."""
+
+
+def hunkar_nyers():
+    """A nyers HunKar-tábla sorai (fejléc nélkül, a kettőzött kulcsokkal): a mai fájlból, ha az még a nyers; különben a
+    git-objektumból. Egyik sem a rögzített SHA-256-tal: NyersHiba (a rövidített tábla nem tartalék, ítélet veszne el)."""
+    ut = HUNKAR if os.path.isabs(HUNKAR) else os.path.join(GYOKER, HUNKAR)
+    adat = b''
+    if os.path.exists(ut):
+        with open(ut, 'rb') as f:
+            adat = f.read().replace(b'\r\n', b'\n')
+    if hashlib.sha256(adat).hexdigest() != HUNKAR_SHA256:
+        r = subprocess.run(['git', '-C', GYOKER, 'cat-file', 'blob', HUNKAR_BLOB], capture_output=True)
+        adat = r.stdout
+        if r.returncode or hashlib.sha256(adat).hexdigest() != HUNKAR_SHA256:
+            raise NyersHiba('a nyers HunKar-tábla nem érhető el: a(z) %s nem a nyers, és a git-objektum (%s) hiányzik vagy más '
+                            'tartalmú (sekély klónnál: git fetch --unshallow)' % (HUNKAR, HUNKAR_BLOB))
+    return [s.split('\t') for s in adat.decode('utf-8').split('\n')[1:] if s]
+
+
 def hunkar_sorok():
     """[(forras, cel_nyers, kezdet, veg)] a HunKar-táblából; a tartomány 'A-B' egy sor (kezdet != veg).
     A (forrásvers, cél) kulcs egyszer áll (DT-F181p): a HunKar-tábla négy kulcsot kétszer hordoz (Józs 2:15 → ApCsel 9:2,
@@ -365,7 +393,7 @@ def hunkar_sorok():
     javított táblába."""
     ki = []
     lattuk = set()
-    for m in tsv_sorok(HUNKAR):
+    for m in hunkar_nyers():
         if len(m) < 2 or not m[0]:
             continue
         if (m[0], m[1]) in lattuk:
@@ -469,7 +497,11 @@ def tamogato():
     """tamogat(forras, cel) a karoli_kh_epseg.tamogatott szabályával (TSK ±3 vers; a visszautalás a HunKar- ÉS a
     MEK-listán)."""
     import karoli_kh_epseg as E
-    kh, tsk = E.betolt()
+    _, tsk = E.betolt()
+    kh = collections.OrderedDict()  # a nyers HunKar-listák: az E.betolt a mai (rövidíthető) táblát olvasná
+    for m in hunkar_nyers():
+        if len(m) >= 2:
+            kh.setdefault(m[0], []).append(m[1])
     for forras, tagok in mek_sorok_betolt().items():
         for c, _ in tagok:
             if c not in kh.get(forras, []):
