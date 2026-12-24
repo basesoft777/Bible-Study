@@ -15,13 +15,22 @@ A várt n-ek: auditok.tsv 169 (lxx-hid n=24), 170 (tsk n=15), 171 (karoli
 n=1); a gerinc és a scan értékét az F28 előtti kód (e39f145) adta ugyanerre a
 parancsra (n=38, n=10) — l. naplok/EMELES_naplo.md, DT25 (d).
 
+N-F142a: a „Sir” 1–5. fejezeténél a stderr figyelmeztet, hogy ez a Siralmak;
+a 6. fejezettől (ez csak a Sirák könyve lehet, amely nincs az adatban) hiba,
+proveniencia-sor és naplóbejegyzés nélkül — minden igehelyet fogadó alparancsnál.
+
     python eszkozok/teszt_lekerdez_sir.py
 """
 
+import argparse
+import contextlib
+import io
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 
 if hasattr(sys.stdout, 'reconfigure'):
@@ -90,6 +99,93 @@ class ScopeSegedek(unittest.TestCase):
         self.assertEqual(L.scope_to_step('Sir 2:8'), 'Lam.2.8')
         self.assertEqual(L.scope_to_step('JSir 2:8'), 'Lam.2.8')
         self.assertEqual(L.scope_to_step('1Móz 3:16'), 'Gen.3.16')
+
+
+# alparancs -> az argumentumai egy igehellyel; minden igehelyet vagy szakaszt fogadó alparancs itt áll
+ALPARANCSOK = {
+    'gerinc': lambda hely: ('gerinc', 'Ézs 34', hely),
+    'scan': lambda hely: ('scan', 'H1323', '--szakasz', hely),
+    'lxx-hid': lambda hely: ('lxx-hid', hely),
+    'tsk': lambda hely: ('tsk', hely),
+    'karoli': lambda hely: ('karoli', hely),
+}
+TARTOMANYOS = ('gerinc', 'scan')
+
+
+def futtat(*args, **naplo):
+    """Folyamaton belüli futtatás: (kilépési kód, stdout, stderr)."""
+    ki, hiba, kod = io.StringIO(), io.StringIO(), 0
+    with contextlib.redirect_stdout(ki), contextlib.redirect_stderr(hiba):
+        try:
+            L.futtat_naplozva(L.build_parser().parse_args(list(args)), **naplo)
+        except SystemExit as e:
+            kod = e.code or 0
+    return kod, ki.getvalue(), hiba.getvalue()
+
+
+class SirakKonyve(unittest.TestCase):
+    """N-F142a: a „Sir” a parancssorban a Siralmak; a Sirák könyve nincs az adatban."""
+
+    def test_minden_igehelyes_alparancs_a_listaban(self):
+        alp = next(a for a in L.build_parser()._actions if isinstance(a, argparse._SubParsersAction))
+        igehelyes = {nev for nev, p in alp.choices.items()
+                     if any(a.dest in L.IGEHELY_ARGUMENTUMOK for a in p._actions)}
+        self.assertEqual(igehelyes, set(ALPARANCSOK))
+        ismert = {'help', 'naplo', 'lepes', 'strong', 'strong_a', 'strong_b', *L.IGEHELY_ARGUMENTUMOK}
+        for nev, p in alp.choices.items():
+            self.assertLessEqual({a.dest for a in p._actions}, ismert, f'{nev}: új argumentum; igehelyet fogad?')
+
+    def test_1_5_fejezet_figyelmeztet_az_eredmeny_marad(self):
+        for nev, args in ALPARANCSOK.items():
+            with self.subTest(nev):
+                kod, ki, hiba = futtat(*args('Sir 1:3'))
+                kod_j, ki_j, hiba_j = futtat(*args('JSir 1:3'))
+                self.assertEqual((kod, kod_j), (0, 0))
+                self.assertIn('proveniencia: ', ki)
+                kivonat = lambda s: re.sub(r'ts=\S+', 'ts=', s)  # noqa: E731
+                self.assertEqual(kivonat(ki), kivonat(ki_j).replace('JSir 1:3', 'Sir 1:3'))
+                self.assertEqual(len(hiba.splitlines()), 1, hiba)
+                self.assertIn('JSir', hiba)
+                self.assertIn('Sirák könyve nincs az adatban', hiba)
+                self.assertEqual(hiba_j, '')
+
+    def test_6_fejezettol_hiba_proveniencia_nelkul(self):
+        for nev, args in ALPARANCSOK.items():
+            for hely in ('Sir 6:1', 'Sir 24:5', 'Sir.24.5', 'Sir.2.8'):
+                with self.subTest(nev, hely=hely):
+                    kod, ki, hiba = futtat(*args(hely))
+                    self.assertNotEqual(kod, 0)
+                    self.assertEqual(ki, '')
+                    self.assertIn('Sirák könyve nincs az adatban', hiba)
+
+    def test_6_fejezetig_ero_tartomany_hiba(self):
+        for nev in TARTOMANYOS:
+            for hely in ('Sir 24', 'Sir 24:5-7', 'Sir 4:1-6:3', 'Sir 24:1-25:2'):
+                with self.subTest(nev, hely=hely):
+                    kod, ki, _ = futtat(*ALPARANCSOK[nev](hely))
+                    self.assertNotEqual(kod, 0)
+                    self.assertEqual(ki, '')
+
+    def test_vers_szama_nem_fejezet(self):
+        """A „Sir 2:8-10” 10-e vers, nem fejezet."""
+        for nev in TARTOMANYOS:
+            for hely in ('Sir 2:8-10', 'Sir 1:20-2:8', 'Sir 5'):
+                with self.subTest(nev, hely=hely):
+                    self.assertEqual(futtat(*ALPARANCSOK[nev](hely))[0], 0)
+
+    def test_mas_konyvet_nem_erint(self):
+        self.assertEqual(futtat('tsk', 'Jób 24:5')[2], '')
+        self.assertEqual(futtat('scan', 'H1323')[2], '')
+
+    def test_naplo(self):
+        for hely, vart in (('Sir 24:5', False), ('Sir 2:8', True)):
+            for nev, args in ALPARANCSOK.items():
+                with self.subTest(nev, hely=hely):
+                    tmp = tempfile.mkdtemp()
+                    self.addCleanup(shutil.rmtree, tmp)
+                    kod, _, _ = futtat('--naplo', 'F999', '--lepes', 'adhoc', *args(hely), naplok_mappa=tmp)
+                    self.assertEqual(kod == 0, vart)
+                    self.assertEqual(os.listdir(tmp), ['F999_lekerdezesek.tsv'] if vart else [])
 
 
 class AdatbeolvasasValtozatlan(unittest.TestCase):

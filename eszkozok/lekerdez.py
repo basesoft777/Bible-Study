@@ -145,6 +145,7 @@ IGEHELY_STEP_RE = re.compile(r"^([1-3]?[A-Za-z]+)\.(\d+)\.(\d+)$")
 # ugyanezeken az utakon működik. A kimenet és a proveniencia scope-ja a
 # parancssori alakot mutatja; a találatok igehelyei az adat alakjában
 # („Sir”) állnak. (Az ÓSZ-adatokban a „Sir” csak a Siralmak lehet.)
+# A Sirák fia könyvét jelentő „Sir”-t a `sir_ellenorzes` szűri ki (N-F142a).
 SCOPE_ADAT_KONYV = {"JSir": "Sir"}   # parancssori könyv -> a magyar kulcsú adattáblák alakja
 SCOPE_TABLA_KONYV = {"Sir": "JSir"}  # parancssori könyv -> a Konyv_normalizalo_tabla alakja
 
@@ -160,6 +161,46 @@ def scope_adat_igehely(igehely):
         book, rest = igehely.rsplit(" ", 1)
         return f"{_scope_adat_konyv(book.strip())} {rest}"
     return igehely
+
+
+IGEHELY_ARGUMENTUMOK = ("igehely", "szakasz")  # az alparancsok igehelyet fogadó argumentumai
+SIR_RE = re.compile(r"^\s*Sir(\s+|\.)(.+)$")
+SIRALMAK_FEJEZETEI = 5
+
+
+def _sir_sirak(rest):
+    """A „Sir” utáni rész („24:5”, „4:1-6:3”, „24”) túlnyúlik-e a Siralmak 5 fejezetén."""
+    fejezetek, volt_vers = [], False
+    for resz in rest.split("-"):
+        fejezet, kettospont, _ = resz.partition(":")
+        if kettospont or not volt_vers:  # a „2:8-10” 10-e vers, nem fejezet
+            fejezetek.append(fejezet.strip())
+        volt_vers = volt_vers or bool(kettospont)
+    return any(f.isdigit() and int(f) > SIRALMAK_FEJEZETEI for f in fejezetek)
+
+
+def sir_ellenorzes(args):
+    """N-F142a: a parancssori „Sir” a Siralmak (JSir); a Sirák könyve nincs az adatban.
+
+    1–5. fejezet: az eredmény marad, a stderr figyelmeztet. A 6. fejezettől, és a
+    STEPBible-alakban („Sir.2.8”; ott a Siralmak „Lam”) csak a Sirák lehet: hiba, még a
+    lekérdezés előtt, hogy n=0 proveniencia-sor vagy naplóbejegyzés ne keletkezzen."""
+    figyelmeztet = False
+    for nev in IGEHELY_ARGUMENTUMOK:
+        ertek = getattr(args, nev, None) or []
+        for hely in [ertek] if isinstance(ertek, str) else ertek:
+            m = SIR_RE.match(hely)
+            if not m:
+                continue
+            if m.group(1) == "." or _sir_sirak(m.group(2)):
+                print(f"hiba: {hely!r} — a Sirák könyve nincs az adatban; a „Sir” itt a Jeremiás "
+                      f"siralmai (JSir), {SIRALMAK_FEJEZETEI} fejezettel. Nem futott lekérdezés.",
+                      file=sys.stderr)
+                sys.exit(1)
+            figyelmeztet = True
+    if figyelmeztet:
+        print("figyelem: a „Sir” itt a Jeremiás siralmai (JSir); a Sirák könyve nincs az adatban.",
+              file=sys.stderr)
 
 
 def scope_range(spec):
@@ -951,6 +992,7 @@ class _ProvFogo:
 def futtat_naplozva(args, auditok=None, naplok_mappa=None, motivumok_tsv=None):
     """Az alparancs futtatása; --naplo esetén a kiírt proveniencia-sor(ok) naplózása.
     Hiba (érvénytelen ID/lépés, sikertelen alparancs) esetén semmit nem ír."""
+    sir_ellenorzes(args)
     naplo_id = getattr(args, "naplo", None)
     lepes = getattr(args, "lepes", None)
     if naplo_id is None:
