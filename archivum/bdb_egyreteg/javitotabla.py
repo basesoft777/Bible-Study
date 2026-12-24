@@ -56,6 +56,10 @@ KEZI = {k: ('A', _ZAROJEL) for k in (
     ('H4260', '2', '(פניוׅ'), ('H4714', '6', '(הׅ'), ('H5771', '6', '(לׅ'), ('H7354', '2', '(ֿׅ'),
     ('H7523', '3', '(צ־ַחׅ'))}
 KEZI[('H0558', '2', None)] = ('A', _ZAROJEL)
+# DT-F241kibdbf 1.: a szövegben visszavont könyvcsere; a Sefaria a régi könyvet írja, a vers az újat igazolja.
+KEZI.update({k: ('A', 'a Sefaria a régi könyvet írja, a célvers az újat igazolja: a szöveg nyers, a sor a javítótáblában marad '
+                 '(DT-F241kibdbf 1.)') for k in (
+    ('H7230', '3', '3Móz 27:16'), ('H7243', '4', 'Ezsd 10:14'), ('H8045', '6', '2Kir 14:16'))})
 KORNYEZET = 12
 
 

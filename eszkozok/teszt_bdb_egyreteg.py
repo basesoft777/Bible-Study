@@ -219,21 +219,37 @@ class RegiMegjelenites(unittest.TestCase):
 
 
 class EllenoriKor(unittest.TestCase):
-    """F241-KI23.9, az 1. független ellenőrzés E1–E3 javításai. A zárt lista a beolvasztott csere-TSV
-    (`naplok/BEOLVASZTAS/bdb_pr/listak/ellenori_kor_javitas.tsv`); a tiltólistán álló, ezért nyitva maradt helyek
-    az `ellenori_kor_tiltott.tsv`-ben állnak, azokat ez a teszt nem méri."""
+    """F241-KI23.9, az 1. független ellenőrzés E1–E3 javításai. A zárt listák a beolvasztott csere-TSV-k a
+    `naplok/BEOLVASZTAS/bdb_pr/listak/` alatt: `ellenori_kor_javitas.tsv`, `ellenori_kor_tiltott.tsv` (a tiltólistáról
+    levett helyek javításai), `olvasoi_osszevetes.tsv` (az olvasói összevetésben romló, két tanús helyek) és
+    `olvasoi_vers_szerint.tsv` (DT-F241kibdbf 2.: a vers az alakot, a Sefaria a szót és a helyet igazolja; a
+    szakaszok névsora zárt: `VERS_SZERINT`)."""
 
     LISTA = 'naplok/BEOLVASZTAS/bdb_pr/listak/ellenori_kor_javitas.tsv'
     DARAB = 36
+    TILTOTT_LISTA = 'naplok/BEOLVASZTAS/bdb_pr/listak/ellenori_kor_tiltott.tsv'
+    TILTOTT_DARAB = 17
+    OSSZEVETES_LISTA = 'naplok/BEOLVASZTAS/bdb_pr/listak/olvasoi_osszevetes.tsv'
+    OSSZEVETES_DARAB = 14
+    VERS_LISTA = 'naplok/BEOLVASZTAS/bdb_pr/listak/olvasoi_vers_szerint.tsv'
+    VERS_DARAB = 20
+    VERS_SZERINT = {('H3486', '2'), ('H3856', '6'), ('H4480', '9'), ('H4480', '14'), ('H4480', '39'), ('H4709', '6'),
+                    ('H4839', '2'), ('H5384', '2'), ('H6307', '2'), ('H6631', '4')}
+    BETU_IS = {'H4709', 'H6307'}                 # itt az igazolt betű is változik, a többinél csak a sorrend és a szóköz
+    JAVITOTABLAS = {('H7230', '3', '3Móz 27:16', 'Ez 27:16'), ('H7243', '4', 'Ezsd 10:14', 'Ez 10:14'),
+                    ('H8045', '6', '2Kir 14:16', '2Sám 14:16')}
 
     @classmethod
     def setUpClass(cls):
         cls.en = {(r['strong'], r['sorszam']): r['szoveg'] for r in _sorok('bdb_szakaszok.tsv')}
         cls.hu = {(r['strong'], r['jelentes_szam']): r['forditas_hu'] for r in _sorok('forditasok.tsv')
                   if r['szotar'] == 'BDB' and r['mezo'] == 'forditas_hu'}
-        with open(os.path.join(GYOKER, *cls.LISTA.split('/')), encoding='utf-8', newline='') as f:
-            s = [x.rstrip('\r') for x in f.read().split('\n') if x and not x.startswith('#')]
-        cls.lista = [dict(zip(s[0].split('\t'), x.split('\t'))) for x in s[1:]]
+        cls.listak = []
+        for rel, db in ((cls.LISTA, cls.DARAB), (cls.TILTOTT_LISTA, cls.TILTOTT_DARAB),
+                        (cls.OSSZEVETES_LISTA, cls.OSSZEVETES_DARAB), (cls.VERS_LISTA, cls.VERS_DARAB)):
+            with open(os.path.join(GYOKER, *rel.split('/')), encoding='utf-8', newline='') as f:
+                s = [x.rstrip('\r') for x in f.read().split('\n') if x and not x.startswith('#')]
+            cls.listak.append((rel, db, [dict(zip(s[0].split('\t'), x.split('\t'))) for x in s[1:]]))
 
     def _cella(self, r):
         k = dict(x.split('=', 1) for x in r['kulcs'].split('|'))
@@ -242,11 +258,33 @@ class EllenoriKor(unittest.TestCase):
         return self.hu[(k['strong'], k['jelentes_szam'])]
 
     def test_a_javitott_alak_all_a_rossz_nem(self):
-        self.assertEqual(len(self.lista), self.DARAB)
-        for r in self.lista:
-            t = nfd(self._cella(r))
-            self.assertIn(nfd(r['uj']), t, r['kulcs'])
-            self.assertNotIn(nfd(r['regi']), t, r['kulcs'])
+        for rel, db, lista in self.listak:
+            self.assertEqual(len(lista), db, rel)
+            for r in lista:
+                t = nfd(self._cella(r))
+                self.assertIn(nfd(r['uj']), t, r['kulcs'])
+                self.assertNotIn(nfd(r['regi']), t, r['kulcs'])
+
+    def test_vers_szerinti_lista_zart(self):
+        lista = next(x for rel, _db, x in self.listak if rel == self.VERS_LISTA)
+        self.assertEqual({(r['proveniencia'].split('=', 1)[1].split(' ')[0], re.search(r' sz(\d+) ', r['proveniencia']).group(1))
+                          for r in lista}, self.VERS_SZERINT)
+        betuk = lambda t: sorted(re.findall('[\u05d0-\u05ea]', t))
+        for r in lista:
+            st = re.search(r'strong=(H\d+)', r['kulcs']).group(1)
+            self.assertIn((st, re.search(r' sz(\d+) ', r['proveniencia']).group(1)), self.VERS_SZERINT)
+            if st not in self.BETU_IS:
+                self.assertEqual(betuk(r['regi']), betuk(r['uj']), r['kulcs'])
+
+    def test_a_harom_konyvcsere_a_javitotablaban(self):
+        # DT-F241kibdbf 1.: a szövegben a nyers könyv áll, az olvasói alakot név szerint a javítótábla adja (KI23.5)
+        tabla = {(r['strong'], r['kulcs'], r['hibas_alak'], r['javitott_alak']) for r in _sorok('szotar_hu_javitas.tsv')
+                 if r['szotar'] == 'BDB'}
+        self.assertEqual(self.JAVITOTABLAS - tabla, set())
+        for st, kulcs, hibas, jo in self.JAVITOTABLAS:
+            t = self.hu.get((st, 'sz' + kulcs)) or self.hu[(st, 'teljes')]
+            self.assertIn(hibas, t)
+            self.assertNotIn(' ' + jo, t)
 
     def test_h5532_vers_es_ketszer(self):
         for t, jo in ((self.en[('H5532', '3')], 'Job 22:2 2t.'), (self.hu[('H5532', 'sz3')], 'Jób 22:2 2-szer')):
