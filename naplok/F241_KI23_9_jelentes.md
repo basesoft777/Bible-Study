@@ -2,7 +2,7 @@
 
 **Hibajavítás (ok):** 0; folt (kézi sor/kivétel): 260
 
-**Mért lelet:** 51 499 élő BDB-csere áll a gondozott adatban (51 524-ből 25 visszavonva), 0 bukó sorral; egyetlen hibaok sem zárult le, két ok száma nőtt a gyűjtőághoz képest (BDB-KONYVFELOLDAS 201 → 274, BDB-HIVATKOZAS-STRONG-NINCS 7183 → 7271), mert a tanúval nem igazolt hivatkozásjavítások a D76 szerint nyersre kerültek vissza.
+**Mért lelet:** 51 580 élő BDB-csere áll a gondozott adatban (51 611-ból 31 visszavonva), 0 bukó sorral; az olvasó által látott szövegben a gyűjtőághoz képest 0 romlott hely (73 242 cella), 467 angol és 65 magyar hivatkozás javult; hibaok nem zárult le, két ok száma nőtt (BDB-KONYVFELOLDAS 201 → 274, BDB-HIVATKOZAS-STRONG-NINCS 7183 → 7271), mert a tanúval nem igazolt hivatkozásjavítások a D76 szerint nyersre kerültek vissza.
 
 *Gazda: claude-opus-5-6 (harmadik gazda); kódolás: Sonnet alágens. Célág: `claude/f241-egyadat-gyujto` (behozott fej: `80cb0dd9f`). Döntések: D76, D79, D92; `dontesek/uj/f241-ki23-9-bdb.md` (a, b, c). Folt: a javítótáblába a D76 miatt visszatett, név szerint álló sorok; 1118 sorból 575 az adatban áll, 258 visszakerült, 285 nyitott (`javitotabla_besorolas.tsv`).*
 
@@ -26,7 +26,7 @@ scope=bdb_pr | forras=python eszkozok/azonossag/teszt_azonossag.py --negy-szam b
 |---|---:|---:|---|
 | BDB-KONYVFELOLDAS | 201 | 274 | romlott: nyersre visszavett, tanú nélküli hivatkozás (KI23.5) |
 | BDB-HIVATKOZAS-STRONG-NINCS | 7183 | 7271 | ugyanaz |
-| HEBER-SORREND-MAGYAR-ATRENDEZ | 2 | 29 | egyenként ítélve: romlott hely 0; 28 helyen csak az egyik nyelv javult, a másik változatlanul rossz (magyar 15, angol 13); 1 álpár |
+| HEBER-SORREND-MAGYAR-ATRENDEZ | 2 | 2 | az első beírás után 29 volt; a szövegtáblában a másik nyelv változatlan maradt, az olvasói szövegben viszont 24 hely romlott (E2); 27 hely javítva, marad a H3789 (álpár) és a H5048 |
 | BDB-ZAROJEL | 519 | 513 | javult |
 | BDB-IRASJEL-MARADEK (új ok) | 263 | 130 | javult; 30-as mintán mind valódi, 20 a fordított szórend mellé csúszott vessző (a „,;” → „;” csere ott nem javítás; KI23.5, KI23.7) |
 
@@ -41,11 +41,11 @@ scope=bdb_pr csoportonként | forras=~/.pardes/ki23_9_atado2/m4, v98 (VPS) | ts=
 
 | Lista | Sor | Gazda |
 |---|---:|---|
-| `nyitott_cserek.tsv` | 796 | KI23.5 |
+| `nyitott_cserek.tsv` | 743 | KI23.5 |
 | `nyitott_kotesek.tsv` | 321 | KI23.5 |
 | `nyitott_rafe.tsv` (új) | 621 (627 hely) | KI23.5 |
-| `nyitott_szorend_atrendez.tsv` (új) | 29, ebből 24 két tanúval javítható | KI23.5 |
-| `nyitott_kieg.tsv` | 15 | KI23.5, a H7121 a KI23.7 |
+| `nyitott_szorend_atrendez.tsv` (új) | 2 (H3789 álpár, H5048) | KI23.5 |
+| `nyitott_kieg.tsv` | 14 | KI23.5, a H7121 a KI23.7 |
 | `m1_hivatkozasok.tsv`, `elveszett` | 8 | KI23.5 |
 | `javitotabla_besorolas.tsv`, `nyitott` | 285 | KI23.5, KI23.7 |
 
@@ -58,7 +58,7 @@ scope=a nyitott listák | forras=git show 80cb0dd9f és a mai táblák összevet
 
 - **Minőségőr:** M2 (a jelölttábla és a javítótábla naplón kívüli), M4 (nincs minta), M5 3714 (a generált `bdb_szakasz_hu` nem esik a kivétel alá). M1 és M3 rendben.
 - **Régi bukás, a gyűjtőágon is:** `teszt_szakasz_bemenet` `test_kezi_regi_sor_dt_f128f`.
-- **Csendes nulla, itt nem írható fájlban:** `eszkozok/elszamolas/elszamolas.py` `tabla()`.
+- **Visszavont állítás:** az `elszamolas.py` `tabla()` nem csendes, a megszűnt táblát a hibakimeneten jelzi (E12).
 - **Nem ellenőrzött:** a mérő gyorsítása a nagy celláknál; a vak ítélők „szomszédos hiba” megjegyzései.
 
 scope=6ebc18a21 | forras=eszkozok/minoseg/minoseg.py ellenoriz --lanc bdb_pr; a tesztek futása mindkét fejen | ts=2026-12-23
@@ -177,3 +177,27 @@ ELTÉRÉS: 12 tétel
 - A `bdb_vers_jelentes.tsv` és a `bdb_szakasz_hu.tsv` újragenerálása (csak a mai táblát olvastam); a „104 új / 15 kikerült jelöltsor”.
 - BDB-KONYVFELOLDAS, BDB-HIVATKOZAS-STRONG-NINCS, BDB-ZAROJEL számai; a minőségőr M1–M5.
 - Az E1-hez hasonló, nem rövidítéses rossz sorrendekből csak a Sefaria azonos helyéhez köthetőket láttam. További 30–40 angol helyen a kötőjel vagy a mém–pé jó, de a futam szórendje nyersen rossz maradt (pl. H0168 sz5, H1544 sz2, H3996 sz4); ezek nem a mi rontásaink, és nem mind állnak a nyitott listán.
+
+## Az ellenőri kör lezárása (4. gazda, claude-opus-5-6)
+
+| # | Állapot | Mi történt |
+|---|---|---|
+| E1, E3 | javítva | két tanúval, a rendes beolvasztón (`listak/ellenori_kor_javitas.tsv`); a H8611 cseréje visszavonva |
+| E2 | javítva | 17 csere a tiltólistáról levéve, mert a tiltás oka egyiknél sem cáfolta az új alakot (`ellenori_kor_tiltott.tsv`); 14 csere két tanúval (`olvasoi_osszevetes.tsv`); 20 csere a zárt, tíz szakaszos listán (`olvasoi_vers_szerint.tsv`, DT-F241kibdbf) |
+| E4 | rögzítve | `naplo_helyesbites.tsv`; közülük három (H7230, H7243 sz4, H8045) a szövegben visszavonva, az olvasói alakot a javítótábla adja |
+| E5 | javítva | a levett tiltósorok mind a névsorban állnak (`listak/tilto_lekerult.tsv`): engedélysor, két tanú, vagy a két zárt lista (5 egytanús hely, 3 nem igazolt jel); a teszt mind a négy utat méri. A H6307 sz3 és a H9004 sz5 hamis jele: az utóbbi visszavonva, az előbbi ismert hamis jelként nyitva, a KI23.5 vonja vissza (a visszavonás a magyar fordítás forráshash-ét elszakítaná) |
+| E6, E12 | javítva | a jelentés szövegében |
+| E7, E8, E10, E11 | javítva | `1860a267e` |
+| E9 | nyitva, név szerint | H1639 sz5: az angolban a D79 szerint nincs jel, a magyarban van; KI23.5 |
+
+**Olvasói összevetés** (`megjelenites/osszevet.py`, a gyűjtőág `80cb0dd9f` megjelenítése a mai mellett): eltűnt igazolt héber alak 3 cellában, mind a háromban a mai a jó (H0766 két nyelven: „ארנים”; H6449: „ראש הפ׳”). Eltűnt jó hivatkozás angolul 0, magyarul 58 cellában: 48-nál a régi alakot tanú cáfolta, vagy harmadik, igazolt alak áll a helyén (`javitotabla_besorolas.tsv`); a maradék tízet egyenként megnéztem (H0113, H0595, H1961 sz11, H2063 sz15, H3091, H3947 sz12, H4191 sz10, H5019, H7307, H7704 sz19): kilencnél a mai könyv a jó vagy a szöveg a szomszéd szakaszba került, a H7704 régi alakját („Neh 5:4”) a Sefaria cáfolja, nyitva.
+- **Korlát:** a jó hivatkozás próbája a szócikk Strong-számát keresi a versben, ezért az elöljárós szócikkeknél (pl. H4480) nem lát; ott a nem létező versekre külön szűrtem, új romlás nem volt.
+scope=73 242 megjelenített cella | forras=python naplok/BEOLVASZTAS/bdb_pr/megjelenites/osszevet.py --alap 80cb0dd9f | ts=2026-12-24
+
+## Zárás (5. gazda, claude-opus-5-6)
+
+**L11-SORREND:** a gyűjtőágon 9173, a `c731376a0` fejen 9436, a kész adaton 9427. A növekmény (+254) nem új szövegromlás, hanem átsorolás. Belépett 864, kilépett 610 sor. A belépőkből 727 új alakú sor (724 olyan szakaszban, ahonnan régi alakú jelöltsor került ki: ugyanaz a hely nyers, rafés alakból kötőjelesre váltott, ezért a mérő két szónak látja), 135 korábban `valodi_sorrend` volt, és a szigorúbb szóhatár-próba nem igazolta, 2 pedig `javitva`. A 9436 és a 9427 közti 9 a 28 kivett, megoldott jelöltsorból a szórendi jelű.
+scope=adat/bdb_forras_jelolt.tsv, `heber_sorrend` · `jelolt_marad`, `heber_sorrend` jel | forras=a claude/f241-merok-bdb (`ea4868644`) `adatmero.py` `l11_jel` szabálya mindhárom állapotra | ts=2026-12-24
+
+**Talált és javított hiba:** a `bdb_szakasz_hu.tsv` részleges (`--strong`) frissítése a `# forras:` fejlécben a régi `bdb_szakaszok.tsv`-hash-t hagyta, ezért a lapgenerátor B18-kapuja „elavult pillanatkép” hibával megállt (`test_h_thayer_proba`). A tábla teljes újragenerálása után a 36 621 adatsorból egyiknek sem változott a szövege, csak a fejléc és a proveniencia dátuma.
+scope=adat/bdb_szakasz_hu.tsv | forras=eszkozok/bdb_jelolt/hu_illeszt.py --ts 2026-12-24, cellánkénti összevetés az előző alakkal | ts=2026-12-24

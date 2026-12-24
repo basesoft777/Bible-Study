@@ -8,8 +8,6 @@ angol	H0319	3	Psalm 139:9	Psa	hivatkozas	saját igazolás nélkül (a helyet má
 angol	H0386	2	Arabic	Arabic […]	hivatkozas	jel kivétel	bdb_pr-01005		
 angol	H0411	2	Deut	Psa	hivatkozas	átolvasás ig-002/1	bdb_pr-01172	újraítélve a valódi helyen; harmadik alak: CIS 93:3 (föníciai felirat, nem bibliai könyv; a könyvnév törlendő)	e.g. CIS 3:22; 14:5; 93:3 (האל)
 angol	H0430	6	Psalm 97:7	Psa	hivatkozas	saját igazolás nélkül (a helyet más javítás is érinti)	bdb_pr-01266		
-angol	H0457	4	1Chron	Psa	hivatkozas	saját igazolás nélkül	bdb_pr-01316		
-angol	H0520	3	חָמֵשׁ לְאַמּוֺת2Chr	לְאַמּוֺת חָמֵשׁ2Chr	heber_sorrend	saját igazolás nélkül	bdb_pr-01482		
 angol	H0549	3	Arabic	Arabic […]	hivatkozas	jel kivétel	bdb_pr-01591		
 angol	H0637	9	אֵפוֺר).	אֵפוֺד).	res_dalet	átolvasás ig-006	bdb_pr-01823		
 angol	H0689	3	Amos 8:8	Amos 	azonositatlan:egyeb	saját igazolás nélkül (a helyet más javítás is érinti)	bdb_pr-02043		
@@ -32,18 +30,15 @@ angol	H1558	2	Syriac	Syriac […]	hivatkozas	jel kivétel	bdb_pr-05164
 angol	H1566	4	Arabic	Arabic […]	hivatkozas	jel kivétel	bdb_pr-05180		
 angol	H1566	4	Arabic	Arabic […]	hivatkozas	jel kivétel	bdb_pr-05181		
 angol	H1605	3	reapers Ruth	reapers 	azonositatlan:egyeb	átolvasás ig-013; ellentmondó hely, a vers nem az új alakot igazolja	bdb_pr-05371		
-angol	H1639	5	Arabic	Arabic […]	hivatkozas	jel kivétel	bdb_pr-05493		
+angol	H1639	5	Arabic	Arabic […]	hivatkozas	jel kivétel: a Sefaria folyamatos szöveget ír, ezért az angolban a D79 szerint nincs jel; a kiesés mindkét nyelven gyanús, a magyar jel marad (E9)	bdb_pr-05493		
 angol	H1740	4	40:38, 2Chr 4:6	40:38, 	azonositatlan:egyeb	saját igazolás nélkül (a helyet más javítás is érinti)	bdb_pr-05907		
 angol	H1798	2	דִּכְרִין	דִין	res_dalet	harmadik alak került be helyette	bdb_pr-06175	harmadik alak: דִּכְרִין (a nyers ennek kettétört, megfordult alakja; a ר jó)	S: pl. דִּכְרִין for sacrifice
 angol	H1909	2	הֲדַרְעֶזֶר	הֲדַדְעֶזֶר	res_dalet	a vak mintában rontott	bdb_pr-06813		
 angol	H1928	2	הֲדַרְעֶ֫זֶר	הֲדַדְעֶ֫זֶר	res_dalet	a vak mintában rontott	bdb_pr-06880		
 angol	H1928	2	הֲדַרְעָ֑זֶר	הֲדַדְעָ֑זֶר	res_dalet	a vak mintában rontott	bdb_pr-06882		
 angol	H1962	3	Hab Micah	Job	hivatkozas	saját igazolás nélkül	bdb_pr-07171		
-angol	H1980	21	תֵּלַכְנָה וְטָפֹף הָלוֺךְIsa	הָלוֺךְ וְטָפֹף תֵּלַכְנָהIsa	heber_sorrend	saját igazolás nélkül	bdb_pr-07431		
 angol	H2000	5	בְּכָלצָֿרָה	בְּכָל צָרָה	vers_szokoz	saját igazolás nélkül	bdb_pr-07916		
 angol	H2063	18	מִיזֹֿאת	מִי זֹאת	vers_szokoz	saját igazolás nélkül	bdb_pr-08329		
-angol	H2063	19	לְבֶןקִֿישׁ	מַה־זֶּה	maqqef	saját igazolás nélkül	bdb_pr-08332		
-angol	H2063	19	מַהזֶּֿה; עַלמַֿהאזֶּה	לְבֶן־קִישׁ; עַל־מַה־זֶּה	maqqef	saját igazolás nélkül	bdb_pr-08333		
 angol	H2063	20	Arabic	Arabic […]	hivatkozas	jel kivétel	bdb_pr-08336		
 angol	H2063	21	לָמָּהזֶּֿה	לָמָּה זֶּה	vers_szokoz	saját igazolás nélkül	bdb_pr-08338		
 angol	H2063	29	בְּכָלזֹֿאת	בְּכָל זֹאת	vers_szokoz	saját igazolás nélkül	bdb_pr-08351		
@@ -57,20 +52,17 @@ angol	H2617	23	Psalm 89:50	Psa	hivatkozas	saját igazolás nélkül (a helyet m�
 angol	H2631	2	(Syriac	(Syriac […]	hivatkozas	jel kivétel	bdb_pr-10980		
 angol	H2658	3	יַחְמְּרוּ Job	יַחְפְּרוּ 	pe_mem	saját igazolás nélkül	bdb_pr-11141		
 angol	H2664	2	Syriac	Syriac […]	hivatkozas	jel kivétel	bdb_pr-11179		
-angol	H2742	5	הֶחָרוּץ עֵמֶק Joel 4:14	עֵמֶק הֶחָרוּץ Joel 	heber_sorrend	saját igazolás nélkül (a helyet más javítás is érinti)	bdb_pr-11516		
 angol	H2767	2	Arabic	Arabic […]	hivatkozas	jel kivétel	bdb_pr-11579		
 angol	H2819	2	(Syriac	(Syriac […]	hivatkozas	jel kivétel	bdb_pr-11762		
 angol	H2898	14	saints Psa 31:20	saints 	azonositatlan:egyeb	saját igazolás nélkül (a helyet más javítás is érinti)	bdb_pr-12083		
 angol	H2973	5	חֶרֶב אֶל־הַבַּדִּים	אֶל־הַבַּדִּים חֶרֶב	maqqef+res_dalet	harmadik alak került be helyette	bdb_pr-12392	harmadik alak: חֶרֶב אֶל־הַבַּדִּים (a חֶדֶב dálete és a szórend megmaradt)	S: etc.); חֶרֶב אֶל־הַבַּדִּים וְנֹאָ֑לוּ Je 50:36 a sword is against
 angol	H3063	11	4:30;	4:20;	hivatkozas_kezi	saját igazolás nélkül	bdb_pr-12912		
-angol	H3092	12	יְהוֺשָׁפָט עֵמֶק Joel 4:2	עֵמֶק יְהוֺשָׁפָט Joel 	heber_sorrend	saját igazolás nélkül (a helyet más javítás is érinti)	bdb_pr-12952		
 angol	H3100	2	Arabic	Arabic […]	hivatkozas	jel kivétel	bdb_pr-12958		
 angol	H3336	5	Psalm 103:14	Psa	hivatkozas	saját igazolás nélkül (a helyet más javítás is érinti)	bdb_pr-14061		
 angol	H3346	2	[יְקֵדָה]	[יְקֵרָה]	res_dalet	a vak mintában rontott	bdb_pr-14094		
 angol	H3384	8	Arabic	Arabic […]	hivatkozas	jel kivétel	bdb_pr-14294		
 angol	H3384	22	Job Job	Job 	azonositatlan:egyeb	átolvasás ig-019; ellentmondó hely, a vers nem az új alakot igazolja	bdb_pr-14298		
 angol	H3467	11	not Psa 44:7	not 	azonositatlan:egyeb	saját igazolás nélkül (a helyet más javítás is érinti)	bdb_pr-14649		
-angol	H3486	2	וְיָשֵׁשׁ זָקֵן2Chr	זָקֵן וְיָשֵׁשׁ2Chr	heber_sorrend	saját igazolás nélkül	bdb_pr-14762		
 angol	H3491	5	Job 41:21	Job 	azonositatlan:egyeb	saját igazolás nélkül (a helyet más javítás is érinti)	bdb_pr-14773		
 angol	H3566	5	רִין כִּכְּ	כִּכְּ דִין	res_dalet	átolvasás ig-021	bdb_pr-15080	harmadik alak: כִּכְּרִין (kettétört szó, ר-rel); a hely maga utaló sor vers nélkül, a szó egyetlen előfordulása Ezsd 7:22	V: כַּכְּרִ֣ין
 angol	H3604	2	רִין כִּכְּ	כִּכְּ דִין	res_dalet	átolvasás ig-022	bdb_pr-15374	harmadik alak: כִּכְּרִין (kettétört szó, a ר jó)	V: כַּכְּרִ֣ין
@@ -79,52 +71,37 @@ angol	H3722	12	עלשֿׁגגתוֺ	על שׁגגתוֺ	vers_szokoz	saját igazo
 angol	H3733	2	בְּכַרהַֿגָּמָל	בְּכַר הַגָּמָל	vers_szokoz	saját igazolás nélkül	bdb_pr-16333		
 angol	H3742	3	וַיִּרְכַּב עַל־כְּרוּב	עַל־כְּרוּב וַיִּרְכַּב	maqqef+res_dalet	harmadik alak került be helyette	bdb_pr-16359	harmadik alak: וַיִּרְכַּב עַל־כְּרוּב (a וַיִּדְכַּב dálete és a szórend megmaradt)	S: 18:11 = 2 S 22:11 וַיִּרְכַּב עַל־כְּרוּב and he rode upon a cherub (‖
 angol	H3781	2	וְכַילַמּוֺת Psa 74:6	וְכַילַפּוֺת Psa	hivatkozas+pe_mem	saját igazolás nélkül (a helyet más javítás is érinti)	bdb_pr-16462		
-angol	H3856	6	זִקִים הַיֹּרֶה Prov 26:18	הַיֹּרֶה זִקִים Prov 	heber_sorrend	saját igazolás nélkül (a helyet más javítás is érinti)	bdb_pr-17054		
 angol	H3942	3	הַדְּבִיד	הַדְּבִיר	res_dalet	átolvasás ig-028	bdb_pr-17361		
 angol	H3963	2	וְל ׳חֹמֶרשְֿׂעֹרִים	חֹמֶר שְׂעֹרִים וְל׳	vers_szokoz	saját igazolás nélkül	bdb_pr-17520		
-angol	H4039	2	Ze	Zech	hivatkozas	saját igazolás nélkül	bdb_pr-17792		
 angol	H4080	4	Arabic	Arabic […]	hivatkozas	jel kivétel	bdb_pr-17886		
 angol	H4136	9	אלמֿול וְאַליִֿרְעוּ, Josh 8:33	אל־מול וְאַל־יִרְעוּ, Josh	hivatkozas+maqqef	saját igazolás nélkül (a helyet más javítás is érinti)	bdb_pr-18120		
 angol	H4196	17	30, 2Chr 4:1	30, 	azonositatlan:egyeb	saját igazolás nélkül (a helyet más javítás is érinti)	bdb_pr-18333		
 angol	H4438	3	כְּבוֺד	בְּבוֺר	res_dalet	harmadik alak került be helyette	bdb_pr-19096	harmadik alak: כְּבוֹד (a ד jó, az első betű כ)	S: עשֶׁר כְּבוֹד מ׳ Est 1:4 | V: עֹ֙שֶׁר֙ כְּב֣וֹד מַלְכוּת֔ וֹ
 angol	H4478	3	(Ethiopic	(Ethiopic […]	hivatkozas	jel kivétel	bdb_pr-19202		
 angol	H4480	2	מִּ	פִּ	pe_mem	a vak mintában rontott	bdb_pr-19215		
-angol	H4480	9	מכלהֿעמים סְגֻלָּה	סְגֻלָּה מכל העמים	vers_szokoz	saját igazolás nélkül	bdb_pr-19293		
-angol	H4480	14	יַפְרִחַ	מֵרֵיחַ	heber_sorrend	saját igazolás nélkül	bdb_pr-19376		
-angol	H4480	14	מֵרֵיחַ,	יַפְרִחַ,	heber_sorrend	saját igazolás nélkül	bdb_pr-19377		
 angol	H4480	33	מִכָּלבָּֿנָיו	מִכָּל בָּנָיו	vers_szokoz	saját igazolás nélkül	bdb_pr-19537		
 angol	H4480	36	1Ki	Deut	azonositatlan:hivatkozas_vagy_irasjel	saját igazolás nélkül	bdb_pr-19553		
-angol	H4480	39	מֵעֲשׂוֺת חָלִילָהלִֿי	חָלִילָה לִי מֵעֲשׂוֺת	vers_szokoz	saját igazolás nélkül	bdb_pr-19575		
 angol	H4480	39	מִזְּבֻללֿוֺ	מִזְּבֻל לוֺ	vers_szokoz	saját igazolás nélkül	bdb_pr-19585		
 angol	H4503	2	Arabic	Arabic […]	hivatkozas	jel kivétel	bdb_pr-19686		
 angol	H4649	14	Isa 16:4	Isa 	azonositatlan:hivatkozas_vagy_irasjel	saját igazolás nélkül (a helyet más javítás is érinti)	bdb_pr-20273		
-angol	H4709	6	בִּקְעַתמִֿצְמֶּה	בִּקְעַת מִצְפֶּה	vers_szokoz	saját igazolás nélkül	bdb_pr-20503		
 angol	H4828	2	מֵרָעָה (יָסֻר),	(יָסֻר) מֵרָעָה,	heber_sorrend	átolvasás ig-037; ellentmondó hely, a vers nem az új alakot igazolja	bdb_pr-20825		
-angol	H4839	2	שְׁפוֺךְ וְאֶתהַֿמָּרָק	וְאֶת הַמָּרָק שְׁפוֺךְ	vers_szokoz	saját igazolás nélkül	bdb_pr-20877		
 angol	H4854	4	Arabic	Arabic […]	hivatkozas	jel kivétel	bdb_pr-20931		
 angol	H4985	6	above) מְתָקוֺ רִמָּה	[…] above) מְתָקוֺ רִמָּה	heber_sorrend+hivatkozas	jel kivétel	bdb_pr-21466		
 angol	H4997	3	נוֺדָא);	נוֺרָא);	res_dalet	átolvasás ig-039; ellentmondó hely, a vers nem az új alakot igazolja	bdb_pr-21510		
-angol	H5057	6	2 Chron	1Chr	hivatkozas	saját igazolás nélkül	bdb_pr-21800		
 angol	H5084	2	חַרְבּוֺ אֶל־נְדָנָהּ׃	אֶל־נְדָנָהּ׃ חַרְבּוֺ	maqqef+res_dalet	harmadik alak került be helyette	bdb_pr-21928	harmadik alak: חַרְבּוֹ אֶל־נְדָנָהּ׃ (a חַדְבּוֺ dálete és a szórend megmaradt)	S: 1884, 1022);—וַיָּשֶׁב חַרְבּוֹ אֶל־נְדָנָהּ׃ 1 Ch 21:27.
 angol	H5122	2	נְוָלִי	נְוָלִד	res_dalet	harmadik alak került be helyette	bdb_pr-22053	harmadik alak: נְוָלִי (sem ר, sem ד)	S: נְוָלִי Dn 2:5; 3:29
-angol	H5158	5	Chron	2Chr	hivatkozas	saját igazolás nélkül	bdb_pr-22211		
 angol	H5307	4	בְּלֵב יַמִּים Ezekiel 27:27 (of Tyrian people); abs. 2Sam 4:4; Gen 14:10; Jer 25:27; opposed to קוּם Jer 8:4	בְּלֵב יַמִּים Jer	heber_sorrend+hivatkozas	átolvasás ig-044 (a helyet más javítás is érinti)	bdb_pr-22823	harmadik alak: „בְּלֵב יַמִּים Ez 27:27 (of Tyrian people); abs. 2 S 4:4; Gn 14:10; Je 25:27”: a szövegből egy darab kiesett, a kifejezés Ez 27:27-é, nem Jer 25:27-é (a szórend és a „Jer 25:27” külön-külön jó)	S: fall בְּלֵב יַמִּים Ez 27:27 (of Tyrian people); abs. 2 S 4:4 Gn 14:10; Je 25:27 | V: יִפְּלוּ֙ בְּ לֵ֣ב יַמִּ֔ים
-angol	H5315	13	נפשׁ מלּט1Sam	מלּט נפשׁ1Sam	heber_sorrend	saját igazolás nélkül	bdb_pr-23012		
 angol	H5327	8	Lev 1:16	Lev 	azonositatlan:egyeb	saját igazolás nélkül (a helyet más javítás is érinti)	bdb_pr-23177		
 angol	H5347	3	זָכָר),	זָבָד),	res_dalet	harmadik alak került be helyette	bdb_pr-23233	harmadik alak: זָכָר	S: (all opp. זָכָר)
-angol	H5384	2	הַנָּשֶׁה גִּיד Gen 32:33	גִּיד הַנָּשֶׁה Gen 	heber_sorrend	saját igazolás nélkül (a helyet más javítás is érinti)	bdb_pr-23421		
 angol	H5401	3	Arabic	Arabic […]	hivatkozas	jel kivétel	bdb_pr-23486		
 angol	H5471	2	Arabic	Arabic […]	hivatkozas	a vak mintában rontott	bdb_pr-23828		
 angol	H5592	3	סִמָּא, Arabic	סִפָּא, Arabic […]	hivatkozas+pe_mem	jel kivétel	bdb_pr-24252		
 angol	H5650	5	Isa 65:13	Psa	hivatkozas	harmadik alak került be helyette	bdb_pr-24585	újraítélve a valódi helyen; harmadik alak: Isa 65:13; a könyv jó, a fejezetszám hibás; a Zsolt 69:13-ban nincs עבד	Is 65:8, 9, 13(×3), 14; עֲבָדֶיךָ 1 K 8:23 | הִנֵּה עֲבָדַי יֹאכֵלוּ
 angol	H5650	5	Isa 65:14	Psa	hivatkozas	harmadik alak került be helyette	bdb_pr-24586	újraítélve a valódi helyen; harmadik alak: Isa 65:14; a könyv jó, a fejezetszám hibás; a Zsolt 69:14-ben nincs עבד	Is 65:8, 9, 13(×3), 14; עֲבָדֶיךָ 1 K 8:23 | הִנֵּה עֲבָדַי יָרֹנּוּ
 angol	H5651	4	Arabic	Arabic […]	hivatkozas	jel kivétel	bdb_pr-24593		
-angol	H5656	7	2Chron	Num	hivatkozas	saját igazolás nélkül	bdb_pr-24602		
 angol	H5724	3	עדל	ערל	res_dalet	a vak mintában rontott	bdb_pr-25001		
 angol	H5749	2	עִיד	עִיר	res_dalet	átolvasás ig-050; ellentmondó hely, a vers nem az új alakot igazolja	bdb_pr-25063		
 angol	H5749	2	עִידָא	עִירָא	res_dalet	átolvasás ig-051; ellentmondó hely, a vers nem az új alakot igazolja	bdb_pr-25065		
-angol	H5750	6	הַעוֺד אֲבִיכֶם חַי, 2Chron	הַעוֺד אֲבִיכֶם חַי, Gen	heber_sorrend+hivatkozas	saját igazolás nélkül	bdb_pr-25076		
-angol	H5750	6	2Chron	Gen	hivatkozas	saját igazolás nélkül	bdb_pr-25077		
 angol	H5920	4	עָלָיו, 1Sam 2:10	עָלָיו, 	azonositatlan:egyeb	saját igazolás nélkül (a helyet más javítás is érinti)	bdb_pr-25801		
 angol	H5920	65	פִּי הַבְּאֵר	הַבְּאֵר פִּי	pe_mem+res_dalet	harmadik alak került be helyette	bdb_pr-26152	harmadik alak: פִּי הַבְּאֵר (a הַבְּאֵד dálete és a szórend megmaradt)	S: 11, 13; to roll a stone מֵעַל פִּי הַבְּאֵר 29:3; of the cloud
 angol	H5930	3	3:5; Neh	3:5; 	azonositatlan:egyeb	saját igazolás nélkül	bdb_pr-26320		
@@ -137,19 +114,16 @@ angol	H6137	2	Arabic	Arabic […]	hivatkozas	jel kivétel	bdb_pr-27164
 angol	H6151	2	Syriac	Syriac […]	hivatkozas	jel kivétel	bdb_pr-27204		
 angol	H6192	2	(Syriac	(Syriac […]	hivatkozas	jel kivétel	bdb_pr-27333		
 angol	H6285	5	פ ׳קֵדְמָה	קֵדְמָה פ׳	heber_sorrend	a mi láncunk rontása: a helyes rend a „פ׳ קֵדְמָה” (Sefaria ugyanott: Ex 27:13; 2Móz 27:13 „לִפְאַת קֵדְמָה”); a lánc előtti alak marad	bdb_pr-27726		
-angol	H6307	2	מַּדַּןאֲֿרָם	פַּדַּן אֲרָם	vers_szokoz	saját igazolás nélkül	bdb_pr-27921		
 angol	H6434	4	שַׁעַר הַפּ׳	הַפּ ׳שַׁעַר	pe_mem+res_dalet	harmadik alak került be helyette	bdb_pr-28842	harmadik alak: שַׁעַר הַפּ׳ (a שַׁעַד dálete megmaradt)	S: SE.), v 31, 32 (NE.); שַׁעַר הַפּ׳ 2 K 14:13 + ‖ 2 Ch 25:23 𝔊 𝔖
 angol	H6435	4	הִשָׁמֶרלְֿךָ	הִשָׁמֶר לְךָ	vers_szokoz	saját igazolás nélkül	bdb_pr-28853		
 angol	H6466	2	Syriac	Syriac […]	hivatkozas	jel kivétel	bdb_pr-29201		
 angol	H6504	2	Syriac	Syriac […]	hivatkozas	jel kivétel	bdb_pr-29527		
 angol	H6529	3	פְּרִי הָאֲדָמָה	הָאֲדָמָה פְּרִי	pe_mem+res_dalet	harmadik alak került be helyette	bdb_pr-29737	harmadik alak: פְּרִי הָאֲדָמָה (a הָאֲרָמָה rése és a szórend megmaradt)	S: פְּרִי הָאֲדָמָה Gn 4:3 (J), fruit of the ground, of produce
 angol	H6573	2	Arabic	Arabic […]	hivatkozas	jel kivétel	bdb_pr-30078		
-angol	H6631	4	וְכָלצֶֿאֱצָאֶ֑יהָ תֵּבל	תֵּבל וְכָל צֶאֱצָאֶ֑יהָ	vers_szokoz	saját igazolás nélkül	bdb_pr-30590		
 angol	H6659	8	2Chron 27:1.	2Chr 27:1.	hivatkozas	saját igazolás nélkül (a helyet más javítás is érinti)	bdb_pr-30684		
 angol	H6751	2	Ethiopic	Ethiopic ለለ	hivatkozas	saját igazolás nélkül	bdb_pr-31022		
 angol	H6806	4	מִסְפַּר־צְעָדַי Job	מִסְפַּר־עָדַי Job	hivatkozas+maqqef	harmadik alak került be helyette	bdb_pr-31177	harmadik alak: מִסְפַּר־צְעָדַי Job (a פ és a Job jó, de a javaslatból hiányzik a צ)	S: מִסְפַּר־צְעָדַי אַגִּידֶנּוּ 31:37 | V: מִסְפַּ֣ר צְ֭עָדַ י
 angol	H6908	10	Psa 106:47	Psa	hivatkozas	harmadik alak került be helyette	bdb_pr-31526	újraítélve a valódi helyen; harmadik alak: Psa 106:47; a könyvcsere (Neh→Psa) helyes, de a 106:4 szám is hibás, a 106:4-ben nincs קבץ	Ne 1:9 ψ 106:47 cf. ‖ 1 Ch 16:35 | וְקַבְּצֵנוּ מִן הַגּוֹיִם
-angol	H6965	76	אֲשֶׁר בְּכָלהַֿמָּקוֺם	בְּכָל הַמָּקוֺם אֲשֶׁר	vers_szokoz	saját igazolás nélkül	bdb_pr-31764		
 angol	H6985	2	Ez 16:47	Ezek	hivatkozas	saját igazolás nélkül (a helyet más javítás is érinti)	bdb_pr-31801		
 angol	H7001	2	(Syriac	(Syriac […]	hivatkozas	jel kivétel	bdb_pr-31927		
 angol	H7001	2	Syriac	Syriac […]	hivatkozas	jel kivétel	bdb_pr-31928		
@@ -158,13 +132,11 @@ angol	H7130	14	כָּלקְֿרָבַי	כָּל קְרָבַי	vers_szokoz	saj�
 angol	H7139	2	(Arabic	(Arabic […]	hivatkozas	a vak mintában rontott	bdb_pr-32301		
 angol	H7283	2	Syriac	Syriac […]	hivatkozas	jel kivétel	bdb_pr-32937		
 angol	H7284	2	Syriac	Syriac […]	hivatkozas	jel kivétel	bdb_pr-32938		
-angol	H7307	23	עִוְעִים רוּחַIsa	רוּחַ עִוְעִיםIsa	heber_sorrend	saját igazolás nélkül	bdb_pr-33074		
 angol	H7418	6	בַּעֲלַתבְּֿאֵר	בַּעֲלַת בְּאֵר	vers_szokoz	saját igazolás nélkül	bdb_pr-33496		
 angol	H7531	3	Syriac	Syriac […]	hivatkozas	jel kivétel	bdb_pr-33946		
 angol	H7549	2	Syriac	Syriac […]	hivatkozas	jel kivétel	bdb_pr-34011		
 angol	H7589	2	בְּנ ׳בְּכָלשָֽֿׁאטְךָ	בְּכָל שָֽׁאטְךָ בְּנ׳	vers_szokoz	saját igazolás nélkül	bdb_pr-34202		
 angol	H7650	7	me Psalms;	me 	azonositatlan:hivatkozas_vagy_irasjel	saját igazolás nélkül	bdb_pr-34411		
-angol	H7655	4	plural Ezra 7:14; עַלדִּֿי שִׁבְעָה חַד Dan 3:19	plural Ezra 7:14; חַד שִׁבְעָה עַל־דִּי Dan	hivatkozas+maqqef	saját igazolás nélkül (a helyet más javítás is érinti)	bdb_pr-34449		
 angol	H7797	3	Isa 66:14	Psa	hivatkozas	harmadik alak került be helyette	bdb_pr-34977	újraítélve a valódi helyen; a Sefaria itt könyvnév nélkül 68:14-et ír az Is-sor folytatásaként; a Zsolt 68:14-ben nincs שׂושׂ; harmadik alak valószínűleg: Isa 66:14 (a szám hibás, a könyv jó)	abs. Is 35:1; 65:18 (both ‖ גִּיל), 64:4 | וְשָׂשׂ לִבְּכֶם
 angol	H7843	8	2Ki	Isa	hivatkozas	saját igazolás nélkül	bdb_pr-35087		
 angol	H7872	6	סִיד	סִיר	res_dalet	a vak mintában rontott	bdb_pr-35178		
@@ -177,11 +149,9 @@ angol	H8104	2	Arabic	Arabic ثَمَلَ	hivatkozas	saját igazolás nélkül	bd
 angol	H8104	20	הִשָּׁמֵר	תִּשָּׁמֵר	res_dalet	harmadik alak került be helyette	bdb_pr-35971	újraítélve a valódi helyen; harmadik alak: הִשָּׁמֵר (imperativus, He kezdőbetűvel); a javaslat csak a záró betűt javítja	Imv. ms. הִשָּׁמֵר Is 7:4
 angol	H8128	4	3) Dan	3) 	azonositatlan:egyeb	saját igazolás nélkül	bdb_pr-36031		
 angol	H8128	8	Dan 2:21	Dan 	azonositatlan:egyeb	saját igazolás nélkül (a helyet más javítás is érinti)	bdb_pr-36036		
-angol	H8267	5	שְׁבֻעַת שׁ׳ Ze	שְׁבֻעַת שׁ׳ Zech	heber_sorrend+hivatkozas	saját igazolás nélkül	bdb_pr-36634		
 angol	H8288	2	Arabic	Arabic […]	hivatkozas	jel kivétel	bdb_pr-36706		
 angol	H8314	2	Arabic	Arabic […]	hivatkozas	jel kivétel	bdb_pr-36765		
 angol	H8393	4	דָּגָן2Chron 32:28;	דָּגָן2Chr 32:28;	hivatkozas	saját igazolás nélkül (a helyet más javítás is érinti)	bdb_pr-36942		
-angol	H8398	2	1Chron	Psa	hivatkozas	saját igazolás nélkül	bdb_pr-36972		
 angol	H8400	2	Arabic	Arabic […]	hivatkozas	jel kivétel	bdb_pr-36975		
 angol	H8548	8	Neh 10:35	Neh 	azonositatlan:egyeb	saját igazolás nélkül (a helyet más javítás is érinti)	bdb_pr-37503		
 angol	H8581	7	Job Job	Job 	azonositatlan:egyeb	saját igazolás nélkül	bdb_pr-37595		
@@ -192,13 +162,10 @@ angol	H9004	17	אתמֿרימיו	את מרימיו	vers_szokoz	saját igazolás
 angol	H9005	34	לְכָלנֶֿפֶשׁ	לְכָל נֶפֶשׁ	vers_szokoz	saját igazolás nélkül	bdb_pr-38079		
 angol	H9005	34	יֵחָבֶללֿוֺ	יֵחָבֶל לוֺ	vers_szokoz	saját igazolás nélkül	bdb_pr-38081		
 angol	H9005	34	Syriac	Syriac […]	hivatkozas	jel kivétel	bdb_pr-38082		
-angol	H9005	36	לָנֶפֶשׁ כָּלטָֿמֵא	כָּל טָמֵא לָנֶפֶשׁ	vers_szokoz	saját igazolás nélkül	bdb_pr-38100		
 angol	H9005	37	Phoenician	Pharaoh	hivatkozas	saját igazolás nélkül	bdb_pr-38107		
 angol	H9005	42	וַתָּבֶןלָֿהּ,	וַתָּבֶן לָהּ,	vers_szokoz	saját igazolás nélkül	bdb_pr-38149		
 angol	H9005	42	הִשָּׁמֶרלְֿךָ	הִשָּׁמֶר לְךָ	vers_szokoz	saját igazolás nélkül	bdb_pr-38170		
-angol	H9005	44	נַפְשְׁךָ לְכָלאַֿוַּת	לְכָל אַוַּת נַפְשְׁךָ	vers_szokoz	saját igazolás nélkül	bdb_pr-38181		
 angol	H9005	44	לְכָלחֶֿפְצוֺ,	לְכָל חֶפְצוֺ,	vers_szokoz	saját igazolás nélkül	bdb_pr-38182		
-angol	H9000	18	מִסְמָּר וְאֵין, Job	וְאֵין מִסְפָּר, Psa	hivatkozas+pe_mem	saját igazolás nélkül	bdb_pr-38336		
 angol	H9009	18	יֵצֶד	יֵצֶר	res_dalet	átolvasás ig-083	bdb_pr-38428		
 magyar	H7121	teljes	vö.	(vö.	B78+zarojel	saját igazolás nélkül	bdb_pr-38458		
 magyar	H7121	teljes	vers); 		B78	saját igazolás nélkül	bdb_pr-38460		
@@ -220,11 +187,9 @@ magyar	H9003	teljes	בְּכָלזֿאת	בְּכָל זאת	vers_szokoz	saját 
 magyar	H9005	teljes	meg(ךׅ	meg(ך)	B78	saját igazolás nélkül	bdb_pr-39512	csak a zárójel igazolt: „(ך)”; az S-ben a לאהליו szóhoz tapad, nem a „meg”-hez (harmadik elhelyezés: לאהליו(ך)): bizonytalan	S: אישׁ; לאהליו(ך), also
 magyar	H9005	teljes	לְכָלנֶֿפֶשׁ	לְכָל נֶפֶשׁ	vers_szokoz	saját igazolás nélkül	bdb_pr-39605		
 magyar	H9005	teljes	יֵחָבֶללֿוֺ	יֵחָבֶל לוֺ	vers_szokoz	saját igazolás nélkül	bdb_pr-39607		
-magyar	H9005	teljes	לָנֶפֶשׁ כָּלטָֿמֵא	כָּל טָמֵא לָנֶפֶשׁ	vers_szokoz	saját igazolás nélkül	bdb_pr-39625		
 magyar	H9005	teljes	וַתָּבֶןלָֿהּ,	וַתָּבֶן לָהּ,	vers_szokoz	saját igazolás nélkül	bdb_pr-39672		
 magyar	H9005	teljes	הִשָּׁמֶרלְֿךָ	הִשָּׁמֶר לְךָ	vers_szokoz	saját igazolás nélkül	bdb_pr-39693		
 magyar	H9005	teljes	Hab	1Móz	B78	saját igazolás nélkül	bdb_pr-39698		
-magyar	H9005	teljes	נַפְשְׁךָ לְכָלאַֿוַּת	לְכָל אַוַּת נַפְשְׁךָ	vers_szokoz	saját igazolás nélkül	bdb_pr-39705		
 magyar	H9005	teljes	לְכָלחֶֿפְצוֺ,	לְכָל חֶפְצוֺ,	vers_szokoz	saját igazolás nélkül	bdb_pr-39706		
 magyar	H1961	teljes	Hós	1Sám	B78	átolvasás ig-103/1	bdb_pr-39950	újraítélve a valódi helyen; harmadik alak: Hós 2:23; a könyv jó, a szám hibás	Ho 2:18, 23 Is 7:18, 21, 23
 magyar	H1961	teljes	Ez	2Sám	B78	átolvasás ig-104/1	bdb_pr-39976		
@@ -246,11 +211,7 @@ magyar	H5704	teljes	כַּלּוֺתָ(םׅ עַד	עַד כַּלּוֺתָ(ם)
 magyar	H5704	teljes	בֹּאָ(םׅ עַד-ban,	עַד בֹּאָ(ם)-ban,	B78	saját igazolás nélkül	bdb_pr-41311		
 magyar	H0001	teljes	Eszt	1Kir	B78	átolvasás ig-114/1	bdb_pr-41380	újraítélve a valódi helyen; harmadik alak: 1Makk 11:32 (az „1Mac” már ott áll, a könyvnév fölösleges)	τῷ πατρί 1 Mac 11:32); king 1 S 24:12
 magyar	H4480	teljes	מִּ	פִּ	pe_mem	átolvasás ig-031	bdb_pr-41381		
-magyar	H4480	teljes	מכלהֿעמים סְגֻלָּה	סְגֻלָּה מכל העמים	vers_szokoz	saját igazolás nélkül	bdb_pr-41421		
-magyar	H4480	teljes	יַפְרִחַ	מֵרֵיחַ	heber_sorrend	saját igazolás nélkül	bdb_pr-41465		
-magyar	H4480	teljes	מֵרֵיחַ,	יַפְרִחַ,	heber_sorrend	saját igazolás nélkül	bdb_pr-41466		
 magyar	H4480	teljes	מִכָּלבָּֿנָיו,	מִכָּל בָּנָיו,	vers_szokoz	saját igazolás nélkül	bdb_pr-41556		
-magyar	H4480	teljes	מֵעֲשׂוֺת חָלִילָהלִֿי-ban:	חָלִילָה לִי מֵעֲשׂוֺת-ban:	vers_szokoz	saját igazolás nélkül	bdb_pr-41574		
 magyar	H4480	teljes	מִזְּבֻללֿוֺ	מִזְּבֻל לוֺ	vers_szokoz	saját igazolás nélkül	bdb_pr-41579		
 magyar	H8085	teljes	(לַמֶּלֶךְ)	(לַמֶּלֶח)	B78	harmadik alak került be helyette	bdb_pr-41615	harmadik alak: (לַמֶּלֶךְ)	S: (לַמֶּלֶךְ) כַּדְּבָרִים הָאֵלֶּה | V: יִשָּׁמַ֣ע לַ מֶּ֔לֶךְ
 magyar	H3427	teljes	לִימִינוֺ(יׅ	לִימִינוֺ(י)	B78	saját igazolás nélkül	bdb_pr-41682		
@@ -272,7 +233,6 @@ magyar	H4714	teljes	מצרימ(הׅ	מצרימ(ה)	B78	átolvasás ig-135	bdb_pr
 magyar	H6965	teljes	(לָ֑ךְׅ וְיָ֫קָם	וְיָ֫קָם (לָ֑ךְ)	B78	saját igazolás nélkül	bdb_pr-42816		
 magyar	H6965	teljes	Jób	1Kir	B78	átolvasás ig-137/1	bdb_pr-42845		
 magyar	H6965	teljes	Neh	Ruth	B78	átolvasás ig-138/1	bdb_pr-42849		
-magyar	H6965	teljes	אֲשֶׁר בְּכָלהַֿמָּקוֺם	בְּכָל הַמָּקוֺם אֲשֶׁר	vers_szokoz	saját igazolás nélkül	bdb_pr-42851		
 magyar	H6965	teljes	Ez	Zsolt	B78	átolvasás me-146/1: cafolt	bdb_pr-42854		
 magyar	H6965	teljes	הַמּ׳ אֲשֶׁר יִבְחַר (אֱלֹהֵיכֶם בּוֺ 5Móz	הַמּ׳ אֲשֶׁר יִבְחַר (אֱלֹהֵיכֶם בּוֺ Zsolt	heber_sorrend	saját igazolás nélkül	bdb_pr-42857		
 magyar	H6965	teljes	1Kir	Józs	B78	átolvasás me-147/1: cafolt	bdb_pr-42858		
@@ -284,8 +244,6 @@ magyar	H2063	teljes	1Móz	3Móz	B78	átolvasás me-149/1: cafolt	bdb_pr-42889
 magyar	H2063	teljes	Jób	3Móz	B78	átolvasás ig-142/1	bdb_pr-42904		
 magyar	H2063	teljes	Jób	Jer	B78	átolvasás me-150/1: cafolt	bdb_pr-42911		
 magyar	H2063	teljes	מִיזֹֿאת	מִי זֹאת	vers_szokoz	saját igazolás nélkül	bdb_pr-42912		
-magyar	H2063	teljes	לְבֶןקִֿישׁ	מַה־זֶּה	maqqef	saját igazolás nélkül	bdb_pr-42915		
-magyar	H2063	teljes	מַהזֶּֿה; עַלמַֿהאזֶּה	לְבֶן־קִישׁ; עַל־מַה־זֶּה	maqqef	saját igazolás nélkül	bdb_pr-42916		
 magyar	H2063	teljes	לָמָּהזֶּֿה	לָמָּה זֶּה	vers_szokoz	saját igazolás nélkül	bdb_pr-42919		
 magyar	H2063	teljes	בְּכָלזֹֿאת	בְּכָל זֹאת	vers_szokoz	saját igazolás nélkül	bdb_pr-42932		
 magyar	H7760	teljes	40:4; Jób 40:40,	40:4,	B78	saját igazolás nélkül	bdb_pr-43097		
@@ -297,7 +255,6 @@ magyar	H8104	teljes	הִשָּׁמֵר	תִּשָּׁמֵר	res_dalet	harmadik a
 magyar	H3381	teljes	Zsolt	Jer	B78	átolvasás ig-158/1; ellentmondó hely, a vers nem az új alakot igazolja	bdb_pr-44364		
 magyar	H3381	teljes	1Kir	2Kir	B78	átolvasás ig-159/1; ellentmondó hely, a vers nem az új alakot igazolja	bdb_pr-44389		
 magyar	H7307	teljes	Én	Préd	B78	átolvasás ig-161	bdb_pr-44457		
-magyar	H5002	teljes	51:57 [BDB: Jer 57:57]; ׳נ יהוה אדני	51:57; נ׳ אדני יהוה	heber_sorrend	saját igazolás nélkül	bdb_pr-44564		
 magyar	H8179	teljes	118:19;	107:19;	B78	harmadik alak került be helyette	bdb_pr-44592	harmadik alak: 118:19	S: 118:20, שַׁעֲרֵי צֶדֶק v 19 | V: שַׁעֲרֵי צֶ֑דֶק
 magyar	H5046	teljes	1Móz	Ézs	B78	átolvasás me-186/1: cafolt	bdb_pr-44617		
 magyar	H5046	teljes	2:41 [BDB: 1Kir 29:41].	2:41.	igehely	saját igazolás nélkül	bdb_pr-44619		
@@ -422,7 +379,6 @@ magyar	H3245	3	Ezsd	1Kir	B78	átolvasás ig-281/1; ellentmondó hely, a vers nem
 magyar	H8144	2	4Móz 4:8	Én	B78	harmadik alak került be helyette	bdb_pr-51162		
 magyar	H8098	2	שְׁמַעְיָ֫ה(וּׅ	שְׁמַעְיָ֫ה(וּ)	B78	saját igazolás nélkül	bdb_pr-51237		
 magyar	H0558	2	volt	volt)	B78	átolvasás ig-288	bdb_pr-51253	harmadik alak: „(׳י hatalmas)”; a „volt)” jelentése sem igazolt	(י׳ is mighty)
-magyar	H4709	6	בִּקְעַתמִֿצְמֶּה	בִּקְעַת מִצְפֶּה	vers_szokoz	saját igazolás nélkül	bdb_pr-51290		
 magyar	H0926	6	אַלתְּֿבַהֵל 2Móz	אַל־תְּבַהֵל Préd	maqqef	saját igazolás nélkül	bdb_pr-51330		
 magyar	H8384	4	Neh 13:15;	Jer	B78	harmadik alak került be helyette	bdb_pr-51435		
 magyar	H2315	2	חדר,;	חדר;	B78	saját igazolás nélkül	bdb_pr-51481		
@@ -455,12 +411,8 @@ magyar	H1980	17	14:3	14:7	B78	saját igazolás nélkül	bdb_pr-52644
 magyar	H1980	33	29:8; קֹדֵר אֵלֵךְ	29:3; קֹדֵר אֵלֵךְ	heber_sorrend	saját igazolás nélkül	bdb_pr-52703		
 magyar	H4480	2	מִּ	פִּ	pe_mem	átolvasás ig-031	bdb_pr-52844		
 magyar	H4480	2	מִמְּךָ,;	מִמְּךָ;	B78	átolvasás ig-307	bdb_pr-52845		
-magyar	H4480	9	מכלהֿעמים סְגֻלָּה	סְגֻלָּה מכל העמים	vers_szokoz	saját igazolás nélkül	bdb_pr-52885		
-magyar	H4480	14	יַפְרִחַ	מֵרֵיחַ	heber_sorrend	saját igazolás nélkül	bdb_pr-52929		
-magyar	H4480	14	מֵרֵיחַ,	יַפְרִחַ,	heber_sorrend	saját igazolás nélkül	bdb_pr-52930		
 magyar	H4480	21	Eszt	2Krón	B78	átolvasás me-415/1: cafolt	bdb_pr-52965	újraítélve a valódi helyen; harmadik alak: 2Kir 10:23 (פֶּן־יֶשׁ־פֹּה … מֵעַבְדֵי יְהוָה, a szöveg torz héberje ez); a 2Krón 6:23-ban nincs מֵעַבְדֵי; S-ben ez a szakasz nincs meg; Eszt 6:23 nem létező vers	2Kir 10:23: „חַפְּשׂוּ וּ רְאוּ פֶּן יֶשׁ פֹּה”
 magyar	H4480	33	מִכָּלבָּֿנָיו	מִכָּל בָּנָיו	vers_szokoz	saját igazolás nélkül	bdb_pr-53023		
-magyar	H4480	39	מֵעֲשׂוֺת חָלִילָהלִֿי-ban	חָלִילָה לִי מֵעֲשׂוֺת-ban	vers_szokoz	saját igazolás nélkül	bdb_pr-53042		
 magyar	H4480	39	מִזְּבֻללֿוֺ	מִזְּבֻל לוֺ	vers_szokoz	saját igazolás nélkül	bdb_pr-53047		
 magyar	H4480	47	מִנֶּגֶד,;	מִנֶּגֶד;	B78	átolvasás ig-309	bdb_pr-53056		
 magyar	H5869	38	עינא,;	עינא;	B78	saját igazolás nélkül	bdb_pr-53134		
@@ -487,7 +439,6 @@ magyar	H3789	8	אֶתהָֿאָרֶץ Bír	אֶת־הָאָרֶץ Józs	maqqef	s
 magyar	H8337	10	29:27.	29:17.	B78	saját igazolás nélkül	bdb_pr-54022		
 magyar	H0352	6	אֵילָיו,;	אֵילָיו;	B78	saját igazolás nélkül	bdb_pr-54104		
 magyar	H1984	20	Péld	Jób	B78	a vak mintában rontott	bdb_pr-54190		
-magyar	H1984	24	קָדְשׁוֺ בְּשֵׁם	בְּשֵׁם קָדְשׁוֺ	B78	saját igazolás nélkül	bdb_pr-54196		
 magyar	H7122	8	קדא.	קרא.	res_dalet	átolvasás ig-062	bdb_pr-54256		
 magyar	H0637	9	אֵפוֺר	אֵפוֺד	res_dalet	átolvasás ig-205	bdb_pr-54265		
 magyar	H8083	6	Jer	1Móz	B78	átolvasás ig-339; ellentmondó hely, a vers nem az új alakot igazolja	bdb_pr-54307		
@@ -594,8 +545,6 @@ magyar	H7131	3	אֶלדָּֿוִד 1Sám	אֶל־דָּוִד 4Móz	maqqef	saj�
 magyar	H2292	2	חגי,;	חגי;	B78	saját igazolás nélkül	bdb_pr-58278		
 magyar	H2336	5	מְעָרוֺת,;	מְעָרוֺת;	B78	saját igazolás nélkül	bdb_pr-58281		
 magyar	H3365	3	תִּיקַר(נָֿאׅ	תִּיקַר(נָֿא)	B78	saját igazolás nélkül	bdb_pr-58322		
-magyar	H6307	2	מַּדַּןאֲֿרָם	פַּדַּן אֲרָם	vers_szokoz	saját igazolás nélkül	bdb_pr-58443		
-magyar	H6631	4	וְכָלצֶֿאֱצָאֶ֑יהָ תֵּבל	תֵּבל וְכָל צֶאֱצָאֶ֑יהָ	vers_szokoz	saját igazolás nélkül	bdb_pr-58461		
 magyar	H1663	2	1Sám	2Sám	B78	saját igazolás nélkül	bdb_pr-58535		
 magyar	H2048	4	(בִּיׅ הֵ֫תֶל	הֵ֫תֶל (בִּי)	B78	saját igazolás nélkül	bdb_pr-58538		
 magyar	H2720	3	הַנְשַׁמּוֺת,;	הַנְשַׁמּוֺת;	B78	saját igazolás nélkül	bdb_pr-58561		
@@ -654,7 +603,6 @@ magyar	H1798	2	דִּכְרִין	דִין	res_dalet	harmadik alak került be he
 magyar	H2168	4	||(יֵעָדֵרׅ.	||(יֵעָדֵר).	B78	átolvasás ig-521	bdb_pr-61199	harmadik alak: (|| יֵעָדֵר). — a || a zárójelen belül; a záró zárójel helye a javaslatban jó	subj. כֶּרֶם (‖ יֵעָדֵר).
 magyar	H3698	2	ᵑ7, ;	ᵑ7;	B78	átolvasás ig-526	bdb_pr-61295		
 magyar	H3758	2	(ו־ָןׅ	(ו־ָן)	B78	átolvasás ig-527	bdb_pr-61302		
-magyar	H4839	2	שְׁפוֺךְ וְאֶתהַֿמָּרָק	וְאֶת הַמָּרָק שְׁפוֺךְ	vers_szokoz	saját igazolás nélkül	bdb_pr-61369		
 magyar	H5122	2	נְוָלִי	נְוָלִד	res_dalet	harmadik alak került be helyette	bdb_pr-61380	harmadik alak: נְוָלִי (sem ר, sem ד)	S: נְוָלִי Dn 2:5; 3:29
 magyar	H6244	3	נַפְשִׁי,;	נַפְשִׁי;	B78	átolvasás ig-530	bdb_pr-61456	harmadik alak: a felsorolás végén „);” áll (… נַפְשִׁי); 3. többes szám), nem puszta „;”; idegen szó nem esett ki	(בְּכַעַם; + נַפְשִׁי, בִּטְנִי); 3 pl
 magyar	H6658	7	צְדֵיק, ;	צְדֵיק;	B78	átolvasás ig-532	bdb_pr-61565		
@@ -752,11 +700,9 @@ angol	H7136	2	[…] II. 3,	II. 3, […]	jel_hely	a jel a nyelvnév után áll, a
 angol	H7363	4	[…] Pa`el	Pa`el […]	jel_hely	a jel a nyelvnév után áll, a kiesett szó helye a Sefaria szerint a megadott szavak után van (az 50. szabály csak a nyelvnév utáni jelet fogadja el); nyitva	-		
 angol	H8130	2	[…] hate is	hate is […]	jel_hely	a jel a nyelvnév után áll, a kiesett szó helye a Sefaria szerint a megadott szavak után van (az 50. szabály csak a nyelvnév utáni jelet fogadja el); nyitva	-		
 angol	H8257	2	[…] has	has […]	jel_hely	a jel a nyelvnév után áll, a kiesett szó helye a Sefaria szerint a megadott szavak után van (az 50. szabály csak a nyelvnév utáni jelet fogadja el); nyitva	-		
-angol	H6307	3	Arabic […]	Arabic	jel_hamis_gyanu	visszakerült jel, valószínűleg hamis: a helynek nincs Sefaria-szócikke; a jel visszakerült (bdb_pr-27924, kivétel volt: a vak mintában hamis jel)	bdb_pr-27924		
 angol	H7479	2	Arabic […]	Arabic	jel_hamis_gyanu	visszakerült jel, valószínűleg hamis: a helynek nincs Sefaria-szócikke; a jel visszakerült (bdb_pr-33758, kivétel volt: azonos szerkezetű hely („above” / „Schw”): nincs kiesett szó)	bdb_pr-33758		
 angol	H7507	2	Arabic […]	Arabic	jel_hamis_gyanu	visszakerült jel, valószínűleg hamis: a helynek nincs Sefaria-szócikke; a jel visszakerült (bdb_pr-33881, kivétel volt: azonos szerkezetű hely („above” / „Schw”): nincs kiesett szó)	bdb_pr-33881		
 angol	H7559	4	Syriac […]	Syriac	jel_hamis_gyanu	visszakerült jel, valószínűleg hamis: a jel_igen_eset.tsv idézete a H7560 (arámi) szócikké, nem a helyé; a jel visszakerült (bdb_pr-34063, kivétel volt: azonos szerkezetű hely („above” / „Schw”): nincs kiesett szó)	bdb_pr-34063		
-angol	H9004	5	Arabic […]	Arabic	jel_hamis_gyanu	visszakerült jel, valószínűleg hamis: a helynek nincs Sefaria-szócikke; a jel visszakerült (bdb_pr-37920, kivétel volt: a vak mintában hamis jel)	bdb_pr-37920		
 angol	H0411	2	Deut 93:3	93:3	felirat_szam	a „93:3” a CIS-felirat száma, nem bibliai hely; a „Deut” (a magyarban „Zsolt”) egyaránt téves; nyitva	-		
 angol	H5110	2	[…] ()	()	jel_pontatlan	a kiesés igazolt, a jel helye pontatlan: a szó a zárójel után („() […]”) esett ki; nyitva, KI23.5	-		
 magyar	H5110	2	arab […]	arab	jel_pontatlan	a kiesés igazolt, a jel helye pontatlan: a szó a zárójel után („() […]”) esett ki; nyitva, KI23.5	-		
@@ -790,11 +736,10 @@ angol	H8548	8	Neh 10:35	Neh 10:34	versszam	a kettőzött „Neh” törölve; a 
 magyar	H8548	teljes	Neh 10:35	Neh 10:34	versszam	a kettőzött „Neh” törölve; a 10:35 versszám nyitva, javasolt 10:34, KI23.5	-	Neh 10:34	
 angol	H5782	2	עיר,;	עיר,;	kieses_hely	a Sefaria idegen szava nem a jel helyén áll (a „;” után): nyitva, KI23.5	-		
 magyar	H5782	teljes	עיר,;	עיר,;	kieses_hely	a Sefaria idegen szava nem a jel helyén áll (a „;” után): nyitva, KI23.5	-		
-angol	H0457	4	1Chron 97:7	Psa 97:7	konyvcsere	a két tanú (Sefaria ugyanott + TAHOT célvers) nincs meg: nyers, nyitva	-		
 angol	H1962	3	Hab Micah 6:2	Job 6:2	konyvcsere	a két tanú (Sefaria ugyanott + TAHOT célvers) nincs meg: nyers, nyitva; gazda: KI23.5	-		
-angol	H5656	7	2Chron 8:19	Num 8:19	konyvcsere	a két tanú (Sefaria ugyanott + TAHOT célvers) nincs meg: nyers, nyitva	-		
-angol	H5750	6	2Chron 43:27	Gen 43:27	konyvcsere	a két tanú (Sefaria ugyanott + TAHOT célvers) nincs meg: nyers, nyitva	-		
-angol	H5750	6	2Chron 45:3	Gen 45:3	konyvcsere	a két tanú (Sefaria ugyanott + TAHOT célvers) nincs meg: nyers, nyitva	-		
-angol	H8398	2	1Chron 98:7	Psa 98:7	konyvcsere	a két tanú (Sefaria ugyanott + TAHOT célvers) nincs meg: nyers, nyitva	-		
 angol	H8611	2	וְת ׳לְפָנִים	לְפָנִים וְת׳	heber_sorrend	ellenőri kör E1: a nyers szórend jó, a csere rontotta el (visszavonva)	bdb_pr-38128	-	TAHOT Jób 17:6 (MT 17:5): וְתֹפֶת לְפָנִים
 magyar	H8611	2	וְת ׳לְפָנִים	לְפָנִים וְת׳	heber_sorrend	ellenőri kör E1: a nyers szórend jó, a csere rontotta el (visszavonva)	bdb_pr-64109	-	TAHOT Jób 17:6 (MT 17:5): וְתֹפֶת לְפָנִים
+magyar	H7230	teljes	3Móz 27:16	Ez 27:16	B78	visszavonva: a Sefaria a régi könyvet írja, a vers az újat igazolja; az olvasói alakot a javítótábla adja (DT-F241kibdbf 1.); KI23.5	-		
+magyar	H7243	4	Ezsd 10:14	Ez 10:14	B78	visszavonva: a Sefaria a régi könyvet írja, a vers az újat igazolja; az olvasói alakot a javítótábla adja (DT-F241kibdbf 1.); KI23.5	-		
+magyar	H8045	teljes	2Kir 14:16	2Sám 14:16	B78	visszavonva: a Sefaria a régi könyvet írja, a vers az újat igazolja; az olvasói alakot a javítótábla adja (DT-F241kibdbf 1.); KI23.5	-		
+angol	H6307	3	Arabic […]	Arabic	jel_hamis_gyanu	ismert hamis jel, a KI23.5 visszavonja: a mondat nélküle ép; a visszavonása a magyar fordítás forráshash-ét elszakítaná a szakasztól, ezért a jel marad, nyitva (KI23.5)	bdb_pr-28193		

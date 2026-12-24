@@ -277,7 +277,7 @@ H2415	2	(נֵצֶרׅ	(נֵצֶר)	F0.81	visszakerul	a hibás alak a mai celláb
 H2416	4	(יםׅ	(ים)	F0.81	benne	a javított alak a környezetével a cellában áll	KI23.7	–
 H2436	7	(ךׅ	(ך)	F0.81	benne	darabra: a javított alak megvan, a hibás nincs (a környezete átírva)	KI23.7	–
 H2460	2	(יׅ	(י)	F0.81	benne	a javított alak a környezetével a cellában áll	KI23.7	–
-H2474	2	(וׅ	(ו)	F0.81	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül; csak a két tanú hiánya (az átolvasás a javított alakot igazolta); ellentétes tanú nincs	KI23.7	A
+H2474	2	(וׅ	(ו)	F0.81	visszakerul	a hibás alak a mai cellában pontosan egyszer áll	KI23.7	–
 H2534	11	(ת־ִיׅ	(ת־ִי)	F0.81	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: átolvasás ig-207; a tanú a javítósor cseréjét (a csukó zárójel helyreállítását) igazolja; a kifogás a sor nem érintett részére szól	KI23.7	A
 H2645	3	(אָבֵלׅ	(אָבֵל)	F0.81	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül; csak a két tanú hiánya (az átolvasás a javított alakot igazolta); ellentétes tanú nincs	KI23.7	A
 H2708	6	(םׅ	(ם)	F0.81	benne	a javított alak a környezetével a cellában áll	KI23.7	–
@@ -319,7 +319,7 @@ H3513	14	(בׅ	(ב)	F0.81	benne	a javított alak a környezetével a cellában �
 H3584	5	(בָּהּׅ	(בָּהּ)	F0.81	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül; csak a két tanú hiánya (az átolvasás a javított alakot igazolta); ellentétes tanú nincs	KI23.7	A
 H3591	2	(ךׅ	(ך)	F0.81	benne	darabra: a javított alak megvan, a hibás nincs (a környezete átírva)	KI23.7	–
 H3627	5	(כֵּלָיוׅ	(כֵּלָיו)	F0.81	benne	a javított alak a környezetével a cellában áll	KI23.7	–
-H3627	6	(ליהוהׅ	(ליהוה)	F0.81	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül; csak a két tanú hiánya (az átolvasás a javított alakot igazolta); ellentétes tanú nincs	KI23.7	A
+H3627	6	(ליהוהׅ	(ליהוה)	F0.81	visszakerul	a hibás alak a mai cellában pontosan egyszer áll	KI23.7	–
 H3658	2	(אׅ	(א)	F0.81	benne	a javított alak a környezetével a cellában áll	KI23.7	–
 H3658	2	(בְּיָדוֺׅ	(בְּיָדוֺ)	F0.81	nyitott	javított hely: harmadik (vagy átrendezett) alak áll a szövegben; a hibás alak nem illik (0); a helyén: „, vö. 16:23 (וִנִגֵּן בְּיָדוֺ); ”	KI23.7	–
 H3669	6	(יׅ	(י)	F0.81	benne	darabra: a javított alak megvan, a hibás nincs (a környezete átírva)	KI23.7	–
@@ -374,7 +374,7 @@ H5723	4	(אׅ	(א)	F0.81	visszakerul	a hibás alak a mai cellában pontosan egys
 H5723	5	(וׅ	(ו)	F0.81	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül; csak a két tanú hiánya (az átolvasás a javított alakot igazolta); ellentétes tanú nincs	KI23.7	A
 H5769	14	(יםׅ	(ים)	F0.81	benne	a javított alak a környezetével a cellában áll	KI23.7	–
 H5771	4	(םׅ	(ם)	F0.81	benne	darabra: a javított alak megvan, a hibás nincs (a környezete átírva)	KI23.7	–
-H5771	6	(לׅ	(ל)	F0.81	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: átolvasás ig-177; a tanú a javítósor cseréjét (a csukó zárójel helyreállítását) igazolja; a kifogás a sor nem érintett részére szól	KI23.7	A
+H5771	6	(לׅ	(ל)	F0.81	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; a tanú a javítósor cseréjét (a csukó zárójel helyreállítását) igazolja; a kifogás a sor nem érintett részére szól	KI23.7	A
 H5920	65	(נָפַלׅ	(נָפַל)	F0.81	benne	a javított alak a környezetével a cellában áll	KI23.7	–
 H5927	46	(יםׅ	(ים)	F0.81	benne	a javított alak a környezetével a cellában áll	KI23.7	–
 H5927	46	(לׅ	(ל)	F0.81	nyitott	javított hely: harmadik (vagy átrendezett) alak áll a szövegben; a hibás alak nem illik (0); a helyén: „ 48:35; מזבח(ה) 3Móz 14:20 ”	KI23.7	–
@@ -440,7 +440,7 @@ H0056	3	1Sám 3:26	Ézs 3:26	F241-D19-BDBHIV	benne	a javított alak a környezet
 H0056	3	1Sám 24:4	Ézs 24:4	F241-D19-BDBHIV	benne	a javított alak a környezetével a cellában áll	KI23.5	–
 H0113	6	Neh 1:11	2Sám 1:11	F241-D19-BDBHIV	nyitott	könyvszám-vakítélet (nyers jó): nem kerül vissza: a nyers alak igazolt; Az Ezsdrás–Nehémiás emlékiratairól szól a mondat, a 4:8 is Nehémiás.	KI23.5	B
 H0138	5	Ezsd 2:13	1Kir 2:13	F241-D19-BDBHIV	nyitott	könyvszám-vakítélet (nyers jó): nem kerül vissza: a nyers alak igazolt; A hazatértek Adónikám-nemzetségéről van szó, nem a királyfiról.	KI23.5	B
-H0183	4	5Móz 5:18	Ámós 5:18	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül; csak a két tanú hiánya; ellentétes tanú nincs	KI23.5	A
+H0183	4	5Móz 5:18	Ámós 5:18	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll	KI23.5	–
 H0212	2	2Móz 1:16	Ez 1:16	F241-D19-BDBHIV	benne	a javított alak a környezetével a cellában áll	KI23.5	–
 H0312	2	Hós 6:14	5Móz 6:14	F241-D19-BDBHIV	benne	a javított alak a környezetével a cellában áll	KI23.5	–
 H0349	8	2Kir 6:13	2Móz 6:13	F241-D19-BDBHIV	nyitott	könyvszám-vakítélet (nyers jó): nem kerül vissza: a nyers alak igazolt; A függő kérdés („hol van”) a Királyok-versben áll.	KI23.5	B
@@ -483,15 +483,15 @@ H1157	6	JSir 9:10	Ámós 9:10	F241-D19-BDBHIV	benne	a javított alak a környeze
 H1241	6	1Krón 21:33	1Krón 21:23	F241-D19-BDBHIV	benne	a javított alak a környezetével a cellában áll	KI23.5	–
 H1245	6	Péld 7:28	Préd 7:28	F241-D19-BDBHIV	benne	a javított alak a környezetével a cellában áll	KI23.5	–
 H1272	5	2Sám 21:11	1Sám 21:11	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül; ellentmondó hely, a vers nem az új alakot igazolja (a hely a következő szavakkal együtt azonosítva); csak a két tanú hiánya; ellentétes tanú nincs	KI23.5	A
-H1285	6	Bír 8:33	Józs 8:33	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül; csak a két tanú hiánya; ellentétes tanú nincs	KI23.5	A
+H1285	6	Bír 8:33	Józs 8:33	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll	KI23.5	–
 H1300	4	2Móz 21:15	Ez 21:15	F241-D19-BDBHIV	benne	a javított alak a környezetével a cellában áll	KI23.5	–
 H1309	3	1Kir 7:9	2Kir 7:9	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül; csak a két tanú hiánya (az átolvasás a javított alakot igazolta); ellentétes tanú nincs	KI23.5	A
 H1320	5	1Kir 4:34	2Kir 4:34	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül; csak a két tanú hiánya (az átolvasás a javított alakot igazolta); ellentétes tanú nincs	KI23.5	A
-H1330	2	Jer 8:13	Ámós 8:13	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül; csak a két tanú hiánya; ellentétes tanú nincs	KI23.5	A
+H1330	2	Jer 8:13	Ámós 8:13	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll	KI23.5	–
 H1438	5	Zsolt 7:5	5Móz 7:5	F241-D19-BDBHIV	nyitott	javított hely: harmadik (vagy átrendezett) alak áll a szövegben; a hibás alak nem illik (0); a helyén: „ אֲגַדֵּ֑עַ Zsolt 75:11; Ézs 45:2, ”	KI23.5	–
 H1504	10	JSir 3:24	1Kir 3:24	F241-D19-BDBHIV	nyitott	javított hely: harmadik (vagy átrendezett) alak áll a szövegben; a hibás alak nem illik (0); a helyén: „גְזָ֑רְתִּי JSir 3:54 נִגְזָ֑רוּ”	KI23.5	–
 H1540	22	Jób 33:6	Jer 33:6	F241-D19-BDBHIV	benne	a javított alak a környezetével a cellában áll	KI23.5	–
-H1612	2	Én 8:9	5Móz 8:9	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül; csak a két tanú hiánya; ellentétes tanú nincs	KI23.5	A
+H1612	2	Én 8:9	5Móz 8:9	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll	KI23.5	–
 H1616	2	1Móz 15:16	4Móz 15:16	F241-D19-BDBHIV	nyitott	javított hely: harmadik (vagy átrendezett) alak áll a szövegben; a hibás alak nem illik (0); a helyén: „גרם) — גֵּר 1Móz 15:13 összesen 74”	KI23.5	–
 H1653	2	Ez 10:9	Ezsd 10:9	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva); csak a két tanú hiánya; ellentétes tanú nincs	KI23.5	A
 H1663	2	1Sám 15:18	2Sám 15:18	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül; csak a két tanú hiánya (az átolvasás a javított alakot igazolta); ellentétes tanú nincs	KI23.5	A
@@ -523,7 +523,7 @@ H2174	4	2Krón 2:6	1Krón 2:6	F241-D19-BDBHIV	visszakerul	a hibás alak a mai ce
 H2224	3	Jóel 4:8	Jón 4:8	F241-D19-BDBHIV	benne	a javított alak a környezetével a cellában áll	KI23.5	–
 H2254	3	Ez 22:25	2Móz 22:25	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva); csak a két tanú hiánya; ellentétes tanú nincs	KI23.5	A
 H2365	2	1Sám 17:6	2Sám 17:6	F241-D19-BDBHIV	benne	a javított alak a környezetével a cellában áll	KI23.5	–
-H2389	5	2Móz 31:11	Jer 31:11	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül; csak a két tanú hiánya; ellentétes tanú nincs	KI23.5	A
+H2389	5	2Móz 31:11	Jer 31:11	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll	KI23.5	–
 H2398	7	4Móz 32:33	2Móz 32:33	F241-D19-BDBHIV	nyitott	könyvszám-vakítélet (egyik_sem): nem kerül vissza: a javított alak cáfolt, a nyers sem jó; név szerint nyitva; Valószínű helyes alak: 4Móz 32:23. X a Sefariával egyezik (a könyv jó), de a vers nem tartalmazza az igét; Y megismételné az előző utalást, és a „mindkettő JE” így értelmetlen. A két alak közül X a forráshű.	KI23.5	B
 H2406	4	1Krón 20:21	1Krón 21:21	F241-D19-BDBHIV	nyitott	javított hely: harmadik (vagy átrendezett) alak áll a szövegben; a hibás alak nem illik (0); a helyén: „e Bír 6:11; 1Krón 21:20 vö. 1Krón 2”	KI23.5	–
 H2450	4	Bír 16:19	5Móz 16:19	F241-D19-BDBHIV	benne	a javított alak a környezetével a cellában áll	KI23.5	–
@@ -563,7 +563,7 @@ H3467	12	Jer 36:29	Ez 36:29	F241-D19-BDBHIV	benne	darabra: a javított alak megv
 H3489	3	Jób 4:21	Bír 4:21	F241-D19-BDBHIV	nyitott	könyvszám-vakítélet (nyers jó): nem kerül vissza: a nyers alak igazolt; Az olvasatjavítás a Jób-vers יִתְרָם szavára vonatkozik, erre mutat a II. יֶתֶר utalás.	KI23.5	B
 H3498	4	1Krón 22:20	1Krón 24:20	F241-D19-BDBHIV	benne	a javított alak a környezetével a cellában áll	KI23.5	–
 H3498	5	2Krón 18:4	1Krón 18:4	F241-D19-BDBHIV	benne	a javított alak a környezetével a cellában áll	KI23.5	–
-H3499	4	Jer 36:9	2Krón 36:9	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül; csak a két tanú hiánya; ellentétes tanú nincs	KI23.5	A
+H3499	4	Jer 36:9	2Krón 36:9	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll	KI23.5	–
 H3518	3	Péld 21:18	2Sám 21:18	F241-D19-BDBHIV	nyitott	könyvszám-vakítélet (egyik_sem): nem kerül vissza: a javított alak cáfolt, a nyers sem jó; név szerint nyitva; A helyes alak: Péld 31:18. A Sefaria itt 21:18-at ír (= X), de a vers cáfolja, és ugyanez a szócikk lejjebb „of נֵרָהּ Pr 31:18”-at ad; a vers dönt.	KI23.5	B
 H3588	32	1Kir 47:18	1Móz 47:18	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva); csak a két tanú hiánya; ellentétes tanú nincs	KI23.5	A
 H3651	19	Ézs 51:6	Jer 51:6	F241-D19-BDBHIV	nyitott	könyvszám-vakítélet (nyers jó): nem kerül vissza: a nyers alak igazolt; A kifejezés egyetlen helye, és a Sefaria külön rovatban is Is 51:6-ot ad.	KI23.5	B
@@ -580,7 +580,7 @@ H3947	12	1Móz 16:21	Ez 16:21	F241-D19-BDBHIV	nyitott	könyvszám-vakítélet (e
 H3988	5	2Móz 20:24	Ez 20:24	F241-D19-BDBHIV	benne	a javított alak a környezetével a cellában áll	KI23.5	–
 H4069	2	2Móz 18:19	Ez 18:19	F241-D19-BDBHIV	benne	a javított alak a környezetével a cellában áll	KI23.5	–
 H4116	10	Bír 2:17	2Móz 2:17	F241-D19-BDBHIV	nyitott	könyvszám-vakítélet (nyers jó): nem kerül vissza: a nyers alak igazolt; A מהר határozó a Bírák-versben áll, a 23. vers is ugyanaz a fejezet.	KI23.5	B
-H4148	4	Ez 1:2	Péld 1:2	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül; csak a két tanú hiánya; ellentétes tanú nincs	KI23.5	A
+H4148	4	Ez 1:2	Péld 1:2	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll	KI23.5	–
 H4186	5	2Móz 34:13	Ez 34:13	F241-D19-BDBHIV	benne	a javított alak a környezetével a cellában áll	KI23.5	–
 H4191	10	5Móz 17:2	2Móz 17:2	F241-D19-BDBHIV	nyitott	javított hely: harmadik (vagy átrendezett) alak áll a szövegben; a hibás alak nem illik (0); a helyén: „ülönösen D, 5Móz 17:5, 6; 18:20; ”	KI23.5	–
 H4191	11	4Móz 17:35	1Sám 17:35	F241-D19-BDBHIV	nyitott	javított hely: harmadik (vagy átrendezett) alak áll a szövegben; a hibás alak nem illik (0); a helyén: „4Móz 17:28; 4Móz 17:25; 18:3; 18:3”	KI23.5	–
@@ -621,13 +621,13 @@ H5234	15	Ézs 19:4	Jer 19:4	F241-D19-BDBHIV	nyitott	könyvszám-vakítélet (nye
 H5275	2	Bír 9:13	Józs 9:13	F241-D19-BDBHIV	benne	a javított alak a környezetével a cellában áll	KI23.5	–
 H5337	8	Mik 4:30	Mik 4:10	F241-D19-BDBHIV	benne	darabra: a javított alak megvan, a hibás nincs (a környezete átírva)	KI23.5	–
 H5381	5	3Móz 25:6	2Kir 25:6	F241-D19-BDBHIV	nyitott	könyvszám-vakítélet (egyik_sem): nem kerül vissza: a javított alak cáfolt, a nyers sem jó; név szerint nyitva; A helyes alak: 3Móz 26:5. X-ben a könyv jó, a fejezet és a vers felcserélődött.	KI23.5	B
-H5399	2	1Móz 3:8	Jób 3:8	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül; csak a két tanú hiánya; ellentétes tanú nincs	KI23.5	A
+H5399	2	1Móz 3:8	Jób 3:8	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll	KI23.5	–
 H5456	2	Ézs 44:46	Ézs 44:16	F241-D19-BDBHIV	nyitott	átolvasás ig-499 cáfolt: tanú S:eb5498d685ba547ac8ae6d53136d968f.json: „only Is 44, 46)” (harmadik alak: „csak Ézs 44; 46” (két fejezet, nem vers))	KI23.5	B
 H5462	8	1Krón 9:20	2Krón 9:20	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül; csak a két tanú hiánya (az átolvasás a javított alakot igazolta); ellentétes tanú nincs	KI23.5	A
 H5493	10	1Kir 3:31	1Kir 2:31	F241-D19-BDBHIV	benne	a javított alak a környezetével a cellában áll	KI23.5	–
 H5511	2	Bír 2:10	Józs 2:10	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva); csak a két tanú hiánya; ellentétes tanú nincs	KI23.5	A
 H5518	5	Ez 27:3	2Móz 27:3	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül; csak a két tanú hiánya (az átolvasás a javított alakot igazolta); ellentétes tanú nincs	KI23.5	A
-H5532	3	Préd 22:22	Jób 22:22	F241-D19-BDBHIV	benne	a javított alak a környezetével a cellában áll	KI23.5	–
+H5532	3	Préd 22:22	Jób 22:22	F241-D19-BDBHIV	nyitott	javított hely: harmadik (vagy átrendezett) alak áll a szövegben; a hibás alak nem illik (0); a helyén: „, יִסְכָּןֿ Jób 22:2 2-szer; particip”	KI23.5	–
 H5532	6	4Móz 22:20	Jób 22:20	F241-D19-BDBHIV	nyitott	javított hely: harmadik (vagy átrendezett) alak áll a szövegben; a hibás alak nem illik (0); a helyén: „ְכַּ֫נְתִּי 4Móz 22:30; 2. hímnemű”	KI23.5	–
 H5553	3	Ézs 42:11	Zsolt 42:11	F241-D19-BDBHIV	nyitott	könyvszám-vakítélet (nyers jó): nem kerül vissza: a nyers alak igazolt; A Szela lakói az edómi sziklavároshoz kapcsolódnak, ezt adja a Sefaria is.	KI23.5	B
 H5560	2	2Móz 29:9	4Móz 29:9	F241-D19-BDBHIV	nyitott	könyvszám-vakítélet (egyik_sem): nem kerül vissza: a javított alak cáfolt, a nyers sem jó; név szerint nyitva; A helyes alak: 2Móz 29:2. Y-ban a könyv jó, a vers rossz; X-ben a szó előfordul, de nem a megnevezett alakban.	KI23.5	B
@@ -678,7 +678,7 @@ H6942	21	2Móz 36:23	Ez 36:23	F241-D19-BDBHIV	benne	a javított alak a környeze
 H6965	66	Jób 9:6	1Kir 9:6	F241-D19-BDBHIV	nyitott	könyvszám-vakítélet (nyers jó): nem kerül vissza: a nyers alak igazolt; A helyéről kimozdított föld a Jób-versben áll, és Jób-helyek követik.	KI23.5	B
 H6965	76	Neh 4:6	Ruth 4:6	F241-D19-BDBHIV	nyitott	könyvszám-vakítélet (nyers jó): nem kerül vissza: a nyers alak igazolt; A 4:6, 7, 14 sor Nehémiásé. Héber (MT) számozás: Károliban 4:12, 4:13, 4:20; ezért nincs a szó a TAHOT 4:6-ban.	KI23.5	B
 H6965	76	Ez 41:11	Zsolt 41:11	F241-D19-BDBHIV	nyitott	könyvszám-vakítélet (nyers jó): nem kerül vissza: a nyers alak igazolt; Az idézett héber kifejezés csak az Ezékiel-versben van, és a Sefaria is ezt írja.	KI23.5	B
-H6965	76	5Móz 12:5	Zsolt 12:5	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül; csak a két tanú hiánya; ellentétes tanú nincs	KI23.5	A
+H6965	76	5Móz 12:5	Zsolt 12:5	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll	KI23.5	–
 H6965	76	1Kir 8:29	Józs 8:29	F241-D19-BDBHIV	nyitott	könyvszám-vakítélet (nyers jó): nem kerül vissza: a nyers alak igazolt; A párhuzam 2Krón 6:20, vagyis Salamon imája.	KI23.5	B
 H6965	76	Ez 43:7	1Móz 43:7	F241-D19-BDBHIV	nyitott	könyvszám-vakítélet (nyers jó): nem kerül vissza: a nyers alak igazolt; A „trónom helye” kifejezés szó szerint Ezékielben áll.	KI23.5	B
 H7084	2	2Krón 4:19	1Krón 4:19	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül; a Sefaria a nyomtatott mű alakját írja, az idézett vers viszont a nyers alakot cáfolja (átolvasás: igazolt): a javított alakot tanú nem mondja hibásnak	KI23.5	A
@@ -690,8 +690,8 @@ H7200	4	1Sám 32:31	1Móz 32:31	F241-D19-BDBHIV	benne	darabra: a javított alak 
 H7200	4	1Sám 46:30	1Móz 46:30	F241-D19-BDBHIV	benne	darabra: a javított alak megvan, a hibás nincs (a környezete átírva)	KI23.5	–
 H7200	4	1Sám 48:11	1Móz 48:11	F241-D19-BDBHIV	benne	a javított alak a környezetével a cellában áll	KI23.5	–
 H7223	4	Préd 17:10	1Krón 17:10	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül; csak a két tanú hiánya; ellentétes tanú nincs	KI23.5	A
-H7230	3	3Móz 27:16	Ez 27:16	F241-D19-BDBHIV	benne	a javított alak a környezetével a cellában áll	KI23.5	–
-H7243	4	Ezsd 10:14	Ez 10:14	F241-D19-BDBHIV	benne	a javított alak a környezetével a cellában áll	KI23.5	–
+H7230	3	3Móz 27:16	Ez 27:16	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: átolvasás me-256: cafolt; visszavonva: a Sefaria a régi könyvet írja (DT-F241kibdbf 1.); a Sefaria a régi könyvet írja, a célvers az újat igazolja: a szöveg nyers, a sor a javítótáblában marad (DT-F241kibdbf 1.)	KI23.5	A
+H7243	4	Ezsd 10:14	Ez 10:14	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: átolvasás me-344: igazolt; visszavonva: a Sefaria a régi könyvet írja (DT-F241kibdbf 1.); a Sefaria a régi könyvet írja, a célvers az újat igazolja: a szöveg nyers, a sor a javítótáblában marad (DT-F241kibdbf 1.)	KI23.5	A
 H7291	13	Péld 13:31	Péld 13:21	F241-D19-BDBHIV	benne	a javított alak a környezetével a cellában áll	KI23.5	–
 H7307	10	Én 2:17	Préd 2:17	F241-D19-BDBHIV	nyitott	könyvszám-vakítélet (nyers jó): nem kerül vissza: a nyers alak igazolt; A nap hűvösének képe, a 4:6 ugyanaz a refrén az Énekek énekében.	KI23.5	B
 H7311	31	Ez 4:20	3Móz 4:20	F241-D19-BDBHIV	nyitott	javított hely: harmadik (vagy átrendezett) alak áll a szövegben; a hibás alak nem illik (0); a helyén: „5:13; 48:8; Ez 48:20; 4Móz 15:20”	KI23.5	–
@@ -729,14 +729,14 @@ H7998	4	Ézs 8:1	Józs 8:1	F241-D19-BDBHIV	nyitott	könyvszám-vakítélet (nyer
 H8034	5	Dán 22:14	5Móz 22:14	F241-D19-BDBHIV	benne	a javított alak a környezetével a cellában áll	KI23.5	–
 H8034	5	Dán 22:19	5Móz 22:19	F241-D19-BDBHIV	benne	a javított alak a környezetével a cellában áll	KI23.5	–
 H8040	3	Bír 19:27	Józs 19:27	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: átolvasás me-350: igazolt; a Sefaria a nyomtatott mű alakját írja, az idézett vers viszont a nyers alakot cáfolja (átolvasás: igazolt): a javított alakot tanú nem mondja hibásnak	KI23.5	A
-H8045	6	2Kir 14:16	2Sám 14:16	F241-D19-BDBHIV	benne	a javított alak a környezetével a cellában áll	KI23.5	–
+H8045	6	2Kir 14:16	2Sám 14:16	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: átolvasás me-304: igazolt; visszavonva: a Sefaria a régi könyvet írja (DT-F241kibdbf 1.); a Sefaria a régi könyvet írja, a célvers az újat igazolja: a szöveg nyers, a sor a javítótáblában marad (DT-F241kibdbf 1.)	KI23.5	A
 H8083	6	Jer 14:15	1Móz 14:15	F241-D19-BDBHIV	nyitott	könyvszám-vakítélet (egyik_sem): nem kerül vissza: a javított alak cáfolt, a nyers sem jó; név szerint nyitva; Y a forrással egyezik, de a vers nem tartalmazza a nyolcat. Valószínű helyes alak: Jer 41:15 (felcserélt számjegyek); bizonytalan, mert ott a főnév nincs elhagyva. X mellett semmilyen tanú nem szól.	KI23.5	B
 H8104	5	Péld 21:33	Péld 21:23	F241-D19-BDBHIV	benne	a javított alak a környezetével a cellában áll	KI23.5	–
 H8121	13	2Móz 6:5	Préd 6:5	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül (a hely a következő szavakkal együtt azonosítva); csak a két tanú hiánya; ellentétes tanú nincs	KI23.5	A
 H8144	2	4Móz 4:3	Én 4:3	F241-D19-BDBHIV	nyitott	javított hely: harmadik (vagy átrendezett) alak áll a szövegben; a hibás alak nem illik (0); a helyén: „ ׳בֶּגֶד ׳שׁ 4Móz 4:8 (l. II. ׳ב ”	KI23.5	–
 H8147	7	Zak 3:18	1Kir 3:18	F241-D19-BDBHIV	nyitott	javított hely: harmadik (vagy átrendezett) alak áll a szövegben; a hibás alak nem illik (0); a helyén: „l, és בָּהּ Zak 13:8; -2שְׁתַּ֫יִ”	KI23.5	–
 H8179	11	Zsolt 100:19	Zsolt 107:19	F241-D19-BDBHIV	nyitott	javított hely: harmadik (vagy átrendezett) alak áll a szövegben; a hibás alak nem illik (0); a helyén: „שַׁעֲרֵי צֶדֶק Zsolt 118:19; kifejezett”	KI23.5	–
-H8193	4	Zsolt 16:14	Péld 16:14	F241-D19-BDBHIV	nyitott	javított hely: harmadik (vagy átrendezett) alak áll a szövegben; a hibás alak nem illik (0); a helyén: „לשֿׂ ׳נָשָׂא Zsolt 16:4; שׂ ׳קָרַץ 1”	KI23.5	–
+H8193	4	Zsolt 16:14	Péld 16:14	F241-D19-BDBHIV	nyitott	javított hely: harmadik (vagy átrendezett) alak áll a szövegben; a hibás alak nem illik (0); a helyén: „לשֿׂ ׳נָשָׂא Zsolt 16:4; שׂ ׳קָרַץ Péld 1”	KI23.5	–
 H8259	5	1Krón 21:21	4Móz 21:21	F241-D19-BDBHIV	nyitott	könyvszám-vakítélet (nyers jó): nem kerül vissza: a nyers alak igazolt; A 2Sám 24:20 párhuzama Ornán szérűje, és az idézett igealak ott áll.	KI23.5	B
 H8275	2	1Krón 5:2	Eszt 5:2	F241-D19-BDBHIV	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül; a Sefaria a nyomtatott mű alakját írja, az idézett vers viszont a nyers alakot cáfolja (átolvasás: igazolt): a javított alakot tanú nem mondja hibásnak	KI23.5	A
 H8334	3	2Sám 13:9	2Krón 13:9	F241-D19-BDBHIV	nyitott	könyvszám-vakítélet (nyers jó): nem kerül vissza: a nyers alak igazolt; A מַשְׂרֵת-re átutaló hely Támár története.	KI23.5	B
@@ -865,7 +865,7 @@ H1961	28	20:25	20:26	F241-BDB-HIV-KETKEZES	visszakerul	a hibás alak a mai cell�
 H1964	3	Ézs 38:17	Ézs 39:7	F241-BDB-HIV-KETKEZES	benne	a javított alak a környezetével a cellában áll	KI23.5	–
 H1980	8	1Sám 23:17	1Sám 23:27	F241-BDB-HIV-KETKEZES	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül; csak a két tanú hiánya (az átolvasás a javított alakot igazolta); ellentétes tanú nincs	KI23.5	A
 H1980	17	Hós 14:3	Hós 14:7	F241-BDB-HIV-KETKEZES	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül; csak a két tanú hiánya (az átolvasás a javított alakot igazolta); ellentétes tanú nincs	KI23.5	A
-H1980	33	Jób 29:8	Jób 29:3	F241-BDB-HIV-KETKEZES	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül; csak a két tanú hiánya; ellentétes tanú nincs	KI23.5	A
+H1980	33	Jób 29:8	Jób 29:3	F241-BDB-HIV-KETKEZES	visszakerul	a hibás alak a mai cellában pontosan egyszer áll	KI23.5	–
 H2086	2	Mal 4:19	Mal 3:19	F241-BDB-HIV-KETKEZES	benne	darabra: a javított alak megvan, a hibás nincs (a környezete átírva)	KI23.5	–
 H2142	37	89:5	89:51	F241-BDB-HIV-KETKEZES	benne	a javított alak a környezetével a cellában áll	KI23.5	–
 H2181	3	1Móz 38:34	1Móz 38:24	F241-BDB-HIV-KETKEZES	benne	a javított alak a környezetével a cellában áll	KI23.5	–
@@ -1113,7 +1113,7 @@ H8610	4	5Móz 20:9	5Móz 20:19	F241-BDB-HIV-KETKEZES	benne	a javított alak a k�
 H8610	4	Józs 8:28	Józs 8:23	F241-BDB-HIV-KETKEZES	benne	a javított alak a környezetével a cellában áll	KI23.5	–
 H8610	5	Jer 34:8	Jer 34:3	F241-BDB-HIV-KETKEZES	benne	a javított alak a környezetével a cellában áll	KI23.5	–
 H9003	5	3Móz 5:22	3Móz 5:2	F241-BDB-HIV-KETKEZES	nyitott	könyvszám-vakítélet (nyers jó): nem kerül vissza: a nyers alak igazolt; A két változat nem csak számozásban tér el. Az 5:22 héber (MT) szám, Károliban 6:3; az 5:2 egyik számozásban sem tartalmazza a בָּהֵנָּה alakot.	KI23.5	B
-H1984	24	קָדְשׁוֺ בְּשֵׁם követi	בְּשֵׁם קָדְשׁוֺ követi	HEBER-SORREND-MAGYAR-ATRENDEZ	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül; csak a két tanú hiánya (az átolvasás a javított alakot igazolta); ellentétes tanú nincs	KI23.7	A
+H1984	24	קָדְשׁוֺ בְּשֵׁם követi	בְּשֵׁם קָדְשׁוֺ követi	HEBER-SORREND-MAGYAR-ATRENDEZ	benne	a javított alak a környezetével a cellában áll	KI23.7	–
 H4828	2	מֵרָעָה-t (יָסֻר)	(יָסֻר) מֵרָעָה-t	HEBER-SORREND-MAGYAR-ATRENDEZ	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: a vak mintában rontott; könyvszám-vakítélet (mindketto): visszakerül a javítótáblába	KI23.7	A
 H1980	17	az י י׳אֲרוֺן ׳ ládájáról) 1Sám 6:8	az Úr ládájáról (אֲרוֺן י׳) 1Sám 6:8	HEBER-SORREND-MAGYAR-ATRENDEZ	visszakerul	a hibás alak a mai cellában pontosan egyszer áll; tiltólista: saját igazolás nélkül; csak a két tanú hiánya (az átolvasás a javított alakot igazolta); ellentétes tanú nincs	KI23.7	A
 H5769	14	ע עד ׳חק 2Móz 12:24	חק עד ע׳ 2Móz 12:24	HEBER-SORREND-MAGYAR-ATRENDEZ	benne	a javított alak a környezetével a cellában áll	KI23.7	–

@@ -1,11 +1,9 @@
 # F241-KI23.9: a beírás utáni mérésben talált, név szerint nyitott helyek a nyitott_cserek.tsv mellett; gazda KI23.5 (H7121: KI23.7). | forras=a négy szám és a bdb_vers_jelentes összevetése a gyűjtőággal | ts=2026-12-23
 strong	szakasz	nyelv	mai	javasolt	ok	tanu
-H5057	6	angol	2 Chron 12:27	1Krón 12:27	visszavett csere (D76): nyers alak; a gyűjtőágon jó volt	TAHOT 1Krón 12:27 (H5057); a magyar szöveg jó; Sefaria-hely nincs
 H4480	36	angol	1Ki 32:47	5Móz 32:47	visszavett csere (D76): nyers alak; a gyűjtőágon jó volt	TAHOT 5Móz 32:47 (H4480); a Sefaria csak más szócikkben (רֵיק) írja; a magyar sz36 jó, a `teljes` nem
 H4480	21	angol, magyar	Esther 6:23	2Krón 6:23	visszavett csere (D76): nyers alak; a gyűjtőágon jó volt	TAHOT 2Krón 6:23 (H4480); a harmadik alakok listáján is áll
 H4480	39	angol, magyar	1 Samuel 21:31	nincs igazolt alak	visszavett csere (D76): nyers alak; a gyűjtőágon jó volt	nem létező vers
 H5750	4	angol, magyar	Isaiah 4:18	2Móz 4:18	visszavett csere (D76): nyers alak; a gyűjtőágon jó volt	két tanú: Sefaria „עוֹדָם †Ex 4:18 Est 6:14”; TAHOT 2Móz 4:18 (H5750)
-H9000	18	angol	Job 105:34	Zsolt 105:34	visszavett csere (D76): nyers alak; a gyűjtőágon jó volt	két tanú: Sefaria „ψ 104:25; 105:34” (a מִסְפָּר szócikkben); TAHOT Zsolt 105:34 אֵין; a magyar szöveg jó
 H3063	11	cikk	Jóel 4:20 jelöletlen	Károli 3:20	a DT1202 javítósor héber számot ír a cikkbe	a nyers szám 4:30; nyitott hely
 H7121	40	magyar	felolvastatni vö. Qal 4)	felolvastatni (vö. Qal 4)	a „(” csak a javítósorral pótolt	az olvasó páratlan zárójelet mutat
 H5782	2	angol, magyar	a pontosvessző utáni két arab szó jelöletlen	[…]	a jel helye	név szerint nyitva a vak minta után
@@ -15,3 +13,4 @@ H5456	2	magyar	Ézs 44:46	l. javitotabla_besorolas.tsv	visszavett B78-javítás 
 H8334	3	magyar	2Sám 13:9	l. javitotabla_besorolas.tsv	visszavett B78-javítás (D76), a nyitott_cserek.tsv-ben szó szerint nem áll	a besorolási táblában az osztálya
 H7760	31	magyar	Jób 4:23	l. javitotabla_besorolas.tsv	visszavett B78-javítás (D76), a nyitott_cserek.tsv-ben szó szerint nem áll	a besorolási táblában az osztálya
 H9003	5	magyar	3Móz 5:22	l. javitotabla_besorolas.tsv	visszavett B78-javítás (D76), a nyitott_cserek.tsv-ben szó szerint nem áll	a besorolási táblában az osztálya
+H7704	19	magyar	5:4	Mik 2:4	a versszám hibás; a gyűjtőágon „Neh 5:4” állt, amelyet a Sefaria cáfol	Sefaria „as private property, Mi 2:2, 4; Is 5:8”
