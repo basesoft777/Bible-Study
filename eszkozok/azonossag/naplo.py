@@ -37,6 +37,11 @@ TABLAK = {
     ('konkordancia/SECE_H_teljes.tsv', 'Teljes_szocikk'): ('SECE', 'angol', 'Strong_padded'),
     ('konkordancia/LSJ_teljes.tsv', 'Teljes_szocikk'): ('LSJ', 'angol', 'Strong_padded'),
 }
+# KI23.3 (kapitányi döntés, 2026-12-23): a modul helykitöltő szövegének kiürítése. Csak ez az `ok` és csak a LSJ-tábla
+# üresre játszott cellája mérhető keret nélkül; minden más üres cella a megszokott ágon `H`.
+KIURITES_OK = 'lsj_potszoveg_torles'
+KIURITES_TABLA = 'konkordancia/LSJ_teljes.tsv'
+NINCS_BLOKK = 'az olvasó erre a szóra nem ad blokkot'     # a meres.py `olvaso` üzenete, szó szerint
 
 
 class NaploHiba(Exception):
@@ -449,9 +454,10 @@ def _rosszabb(x, y):
 
 
 class Hely:
-    def __init__(self, azon, szotar, strong, nyelv, tabla, mezo, kulcs, cella, csoport):
+    def __init__(self, azon, szotar, strong, nyelv, tabla, mezo, kulcs, cella, csoport, ok=''):
         self.azon, self.szotar, self.strong, self.nyelv = azon, szotar, strong, nyelv
         self.tabla, self.mezo, self.kulcs, self.cella, self.csoport = tabla, mezo, kulcs, cella, csoport
+        self.ok = ok
 
 
 def helyek(sorok, olvaso):
@@ -486,11 +492,11 @@ def helyek(sorok, olvaso):
             cellak[ck] = Cella(t.cella(i, r['mezo']))
         cellak[ck].lep(int(r['pozicio']), r['regi'], r['uj'], r['azon'] if r['fajta'] == 'csere' else None)
         if r['fajta'] == 'csere' and r['azon'] not in visszavont:
-            info[r['azon']] = (ck, szotar, strong, nyelv, kulcs)
+            info[r['azon']] = (ck, szotar, strong, nyelv, kulcs, r['ok'])
     ki = []
-    for azon, (ck, szotar, strong, nyelv, kulcs) in info.items():
+    for azon, (ck, szotar, strong, nyelv, kulcs, ok) in info.items():
         g = next(g for g in cellak[ck].csoportok if azon in g[3])
-        ki.append(Hely(azon, szotar, strong, nyelv, ck[0], ck[2], kulcs, ck, g))
+        ki.append(Hely(azon, szotar, strong, nyelv, ck[0], ck[2], kulcs, ck, g, ok))
     return cellak, ki, tablak
 
 
@@ -634,10 +640,13 @@ def negy_szam(gyoker, lanc, mero, olvaso_gyar=None, fajlok=None, alap_mero_gyar=
             keretek = c.alakok(h.csoport, sajat[:max(i, 0)], sajat[i + len(c.szoveg):] if i >= 0 else '')
             varhato = varhatok[(h.szotar, h.strong, L)]
             varhato_M = varhatok.get((h.szotar, h.strong, M), varhato)
+            kiurites = h.ok == KIURITES_OK and h.tabla == KIURITES_TABLA and c.szoveg == ''
             # a csere nyelvének nyers rétege: a mai cella
             try:
                 cella = mai_cella(gyoker, mai_tablak, h)
-                if keretek == (None, None):
+                if kiurites:
+                    jegyez(L, h, 'R' if cella else 'J', 'a mai cella nem üres' if cella else '')
+                elif keretek == (None, None):
                     jegyez(L, h, 'H', 'nem egyértelmű hely')
                 else:
                     e = keret_itelet(keretek, [cella])
@@ -694,7 +703,7 @@ def negy_szam(gyoker, lanc, mero, olvaso_gyar=None, fajlok=None, alap_mero_gyar=
             r = retegek['olvaso']
             a_olv = alapr and alapr['olvaso']
             if 'h' in r:
-                jegyez('olvaso', h, 'H', r['h'])
+                jegyez('olvaso', h, '-' if kiurites and r['h'] == NINCS_BLOKK else 'H', r['h'])
             else:
                 e = _sajat_nyelv(keretek, _reszek(r, L, h.szotar), _reszek(a_olv, L, h.szotar),
                                  c.horgony(h.csoport))

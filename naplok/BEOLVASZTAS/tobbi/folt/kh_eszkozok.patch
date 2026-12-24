@@ -1,0 +1,102 @@
+diff --git a/eszkozok/karoli_kh_epseg.py b/eszkozok/karoli_kh_epseg.py
+index 388b12e28..c09a86f87 100644
+--- a/eszkozok/karoli_kh_epseg.py
++++ b/eszkozok/karoli_kh_epseg.py
+@@ -7,6 +7,9 @@ Az átvilágítás (2026-11-02, A5/T5/G1) szerint a Károli-KH sorok egy része
+ azonosak az `Act.7.14`-ével, az `Isa.34.11`-é az `Isa.40.11`-ével. Ez az eszköz a teljes táblán méri, hány
+ forrásvers hordoz ilyen másolt listát. Csak olvas; adatot nem javít (a javítás: N-F156a).
+ 
++A KH-listák bemenete a NYERS HunKar-tábla (`karoli_kh_mek.hunkar_nyers`), nem a mai fájl: az a KI23.3 óta rövidített (a
++kieső sorok törölve, a MEK-sorok beszúrva), abból a másolt listák nem mérhetők.
++
+ Gyanús (másolt) egy forrásvers, ha
+   (1) a KH-listája szó szerint megegyezik legalább egy másik forrásvers listájával, ÉS
+   (2) a saját listájának egyetlen eleme sem támogatott, ÉS
+@@ -60,8 +63,9 @@ def step_ref(ref):
+ 
+ def betolt():
+     """(KH-listák: forrás -> [cél], TSK-szomszédság: (könyv, fej, vers) -> {(könyv, fej, vers)})."""
++    from karoli_kh_mek import hunkar_nyers
+     kh = collections.OrderedDict()
+-    for m in sorok(KH):
++    for m in hunkar_nyers():
+         if len(m) >= 2:
+             kh.setdefault(m[0], []).append(m[1])
+     norm = hu_step()
+diff --git a/eszkozok/karoli_kh_osis_konverzio.py b/eszkozok/karoli_kh_osis_konverzio.py
+index ff554bcf0..761350790 100644
+--- a/eszkozok/karoli_kh_osis_konverzio.py
++++ b/eszkozok/karoli_kh_osis_konverzio.py
+@@ -3,7 +3,9 @@
+ """
+ karoli_kh_osis_konverzio.py -- a HunKar OSIS XML Károli-kereszthivatkozásainak kinyerése a `konkordancia/Karoli_kereszthivatkozasok.tsv`
+ formátumába (N-F156a). A tábla eredeti generálása (v24, 2026-08-24, 1a4d46a8) chat-menet volt, a szkript nem került a repóba;
+-ez a szkript a README módszerleírása szerint újraírja, és `--osszevet` módban sor-sorról összeveti a meglévő táblával.
++ez a szkript a README módszerleírása szerint újraírja, és `--osszevet` módban sor-sorról összeveti a NYERS táblával
++(`karoli_kh_mek.hunkar_nyers`: a mai fájl, amíg változatlan, a KI23.3 rövidítése után a rögzített git-objektum). A mai
++(rövidített) tábla épségét a sornapló ellenőrzi (`naplok/BEOLVASZTAS/tobbi/sornaplo.py ellenoriz`).
+ 
+ A nyers forrás NINCS a repóban (adatként kezelendő, nem futtatható): github.com/krisek/HunKar, `hunkaroli_rev.osis.xml`,
+ commit 0e244494dd190e4a6b132c1afddfa307e73792f8, Public Domain (hunkar.conf). Az útvonal argumentum.
+@@ -71,17 +73,22 @@ def sorok(xml):
+ def main():
+     ap = argparse.ArgumentParser()
+     ap.add_argument('xml')
+-    ap.add_argument('--osszevet', action='store_true', help='sor-sorról összeveti a meglévő táblával')
++    ap.add_argument('--osszevet', action='store_true', help='sor-sorról összeveti a nyers HunKar-táblával')
+     ap.add_argument('--ki', help='kimeneti TSV (a repó gyökeréhez képest vagy abszolút)')
+     a = ap.parse_args()
+     uj = sorok(a.xml)
+     print('forrásból kinyert sor: %d' % len(uj))
+     if a.osszevet:
++        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # `-I` alatt a saját mappa nincs az úton
++        import karoli_kh_mek
+         with open(os.path.join(GYOKER, KH), encoding='utf-8') as f:
+-            reg = f.read().split('\n')
+-        fej, reg = reg[0], [s.rstrip('\r') for s in reg[1:] if s]
++            mai = f.read().split('\n')
++        fej, mai = mai[0].rstrip('\r'), [s.rstrip('\r') for s in mai[1:] if s]
++        reg = ['\t'.join(m) for m in karoli_kh_mek.hunkar_nyers()]
++        if mai != reg:
++            print('a mai tábla (%d sor) nem a nyers HunKar-tábla: az összevetés a git-objektummal történik' % len(mai))
+         kul = [(i + 2, x, y) for i, (x, y) in enumerate(zip(reg, uj)) if x != y]
+-        print('meglévő tábla: %d sor; fejléc egyezik: %s; eltérő sor: %d; hossz egyezik: %s'
++        print('nyers tábla: %d sor; fejléc egyezik: %s; eltérő sor: %d; hossz egyezik: %s'
+               % (len(reg), fej == FEJLEC, len(kul), len(reg) == len(uj)))
+         for i, x, y in kul[:10]:
+             print('  %d: %r != %r' % (i, x, y))
+diff --git a/eszkozok/teszt_karoli_kh_mek.py b/eszkozok/teszt_karoli_kh_mek.py
+index c76d90e15..8034a5cb6 100644
+--- a/eszkozok/teszt_karoli_kh_mek.py
++++ b/eszkozok/teszt_karoli_kh_mek.py
+@@ -483,6 +483,30 @@ class NyersHunkarBemenet(unittest.TestCase):
+         self.rovid = os.path.join(self.mappa, 'rovid.tsv')
+         K.tsv_ir(self.rovid, ['Igehely', 'Kapcsolódó igehely', 'Kapcsolódó igehely magyar megjelenítése'], sorok)
+ 
++    def test_epseg_a_roviditett_tablan_a_nyers_listakat_meri(self):
++        kh, tsk = self.E.betolt()
++        vart = self.E.gyanus_forrasok(kh, tsk)
++        K.HUNKAR = self.E.KH = self.rovid
++        kh2, tsk2 = self.E.betolt()
++        self.assertEqual(sum(len(v) for v in kh2.values()), self.nyers_db)
++        self.assertEqual(self.E.gyanus_forrasok(kh2, tsk2), vart)
++        self.assertIn('Act.2.27', vart)
++
++    def test_osis_osszevet_a_roviditett_tablan_is_a_nyerssel(self):
++        import contextlib
++        import io
++        from unittest import mock
++        import karoli_kh_osis_konverzio as O
++        nyers = ['\t'.join(m) for m in K.hunkar_nyers()]
++        K.HUNKAR = self.rovid
++        for uj, kod in ((nyers, 0), (nyers[:-1], 1)):
++            with mock.patch.object(O, 'sorok', lambda _x: uj), mock.patch.object(O, 'KH', self.rovid), \
++                    mock.patch.object(sys, 'argv', ['x', 'nincs.xml', '--osszevet']), \
++                    contextlib.redirect_stdout(io.StringIO()) as ki:
++                with self.assertRaises(SystemExit) as e:
++                    O.main()
++            self.assertEqual(e.exception.code, kod, ki.getvalue())
++
+     def test_osszevet_a_roviditett_tablan_bajtra_a_tarolt(self):
+         import argparse
+         import contextlib

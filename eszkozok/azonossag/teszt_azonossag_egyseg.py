@@ -262,6 +262,78 @@ class Lanc(unittest.TestCase):
         self.assertIn('magyar 1/1', ki)
 
 
+class Kiurites(unittest.TestCase):
+    """KI23.3: a kiürített LSJ-cella ága. Csak a `lsj_potszoveg_torles` sor üres cellája mérhető keret nélkül; a nem
+    kiürítésre szánt üres cella a lánc bukása."""
+
+    TABLA = 'konkordancia/LSJ_teljes.tsv'
+    REGI = 'Ἀαρών This entry is a name, title, city and is not Defined by LSJ'
+
+    def fut(self, ok=naplo.KIURITES_OK, uj='', mai=None, olvaso=None):
+        mai = uj if mai is None else mai
+        olvaso = {'h': naplo.NINCS_BLOKK} if olvaso is None else olvaso
+        alap = 'Strong_padded\tTeljes_szocikk\nG0002\t%s\n' % self.REGI
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'konkordancia'))
+            with open(os.path.join(d, self.TABLA), 'w', encoding='utf-8', newline='') as f:
+                f.write('Strong_padded\tTeljes_szocikk\nG0002\t%s\n' % mai)
+            r = dict(sor('l-00001', 0, self.REGI, uj, tabla=self.TABLA, kulcs='Strong_padded=G0002'),
+                     mezo='Teljes_szocikk', ok=ok)
+            ut = os.path.join(d, 'n.tsv')
+            with open(ut, 'w', encoding='utf-8', newline='') as f:
+                f.write('%s | lanc=l | alap=%s\n%s\n%s\n' % (
+                    naplo.NAPLO_CIM, SHA, '\t'.join(naplo.NAPLO_OSZLOPOK),
+                    '\t'.join(r[o] for o in naplo.NAPLO_OSZLOPOK)))
+            x = {'x': 'az LSJ nincs a cikkben'}
+
+            def mero(_f):
+                return {'retegek': {'LSJ|G0002': {'angol': {'t': mai}, 'magyar': x, 'cikk': x, 'olvaso': olvaso}},
+                        'karoli': {}}
+            ki = io.StringIO()
+            with contextlib.redirect_stdout(ki), contextlib.redirect_stderr(io.StringIO()):
+                kod = T.negy_szam('l', None, d, mero, lambda _l: (True, 'ok'), lambda _s: (lambda _r: alap), [ut], None)
+            return kod, ki.getvalue()
+
+    def test_kiurites_beirva(self):
+        kod, ki = self.fut()
+        self.assertEqual(kod, 0, ki)
+        self.assertIn('angol 1/1', ki)
+        self.assertIn('olvasó 0/0; `-` 1: az olvasó erre a szóra nem ad blokkot (1)', ki)
+
+    def test_kiurites_be_nem_irva(self):
+        kod, ki = self.fut(mai=self.REGI)
+        self.assertEqual(kod, 1, ki)
+        self.assertIn('angol 0/1', ki)
+        self.assertIn('R a mai cella nem üres', ki)
+
+    def test_nem_kiuritesre_szant_ures_cella_bukik(self):
+        for ok in ('ok', '', 'lsj_potszoveg', 'lsj_potszoveg_torles_2'):
+            kod, ki = self.fut(ok=ok)
+            self.assertEqual(kod, 1, ki)
+            self.assertIn('angol 0/1', ki)
+            self.assertIn('olvasó 0/1', ki)
+
+    def test_mas_olvaso_hiba_marad_H(self):
+        kod, ki = self.fut(olvaso={'h': 'olvasó: KeyError'})
+        self.assertEqual(kod, 1, ki)
+        self.assertIn('olvasó 0/1', ki)
+        self.assertIn('H olvasó: KeyError', ki)
+
+    def test_blokk_ures_cellahoz_nem_igazol(self):
+        kod, ki = self.fut(olvaso={'hu': self.REGI, 'en': ''})
+        self.assertEqual(kod, 1, ki)
+        self.assertIn('olvasó 0/1', ki)
+
+    def test_reszleges_torles_nem_kiurites(self):
+        kod, ki = self.fut(uj='Ἀαρών')
+        self.assertEqual(kod, 1, ki)
+        self.assertIn('olvasó 0/1', ki)
+
+    def test_a_mero_uzenete(self):
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'meres.py'), encoding='utf-8') as f:
+            self.assertIn("'%s'" % naplo.NINCS_BLOKK, f.read())
+
+
 class Javitokor(unittest.TestCase):
     """Az ellenőr ellenpéldái (KI22_2_ellenor.md) és a javítókör 1–21. pontja."""
 
