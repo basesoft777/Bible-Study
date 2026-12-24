@@ -120,10 +120,11 @@ def osszesit(kulcs_ut, itelet_utak, ki_ut):
         ossz[(cs, 'perseus', p)] += 1
         ossz[(cs, fajta, mas)] += 1
         sorok.append((az, cs, s, p, fajta, mas, m))
-    with open(ki_ut, 'w', encoding='utf-8', newline='\n') as f:
-        f.write('# GENERÁLT: lsj_vak_minta.py osszesit | scope=az LSJ-cserék vak mintája (mag 2303) | forras=független ítélők (Opus) ítéletei, manual | ts=2026-12-23\n')
-        f.write('\n'.join('\t'.join(x) for x in [('tetel', 'csoport', 'strong', 'perseus_itelet', 'masik_fajta', 'masik_itelet', 'megjegyzes')]
+    szoveg = ('# GENERÁLT: lsj_vak_minta.py osszesit | scope=az LSJ-cserék vak mintája (mag 2303) | forras=független ítélők (Opus) ítéletei, manual | ts=2026-12-23\n'
+              + '\n'.join('\t'.join(x) for x in [('tetel', 'csoport', 'strong', 'perseus_itelet', 'masik_fajta', 'masik_itelet', 'megjegyzes')]
                           + sorted(sorok, key=lambda r: (r[1], r[2]))) + '\n')
+    with open(ki_ut, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(szoveg)
     for x, n in sorted(ossz.items()):
         print(n, *x)
 

@@ -44,8 +44,9 @@ def main():
     fejsor = '# GENERÁLT: naplok/BEOLVASZTAS/tobbi/lsj_potszoveg.py | scope=732 nincs_szocikk sor | forras=lsj_nincs_szocikk.tsv + manual átnézés (claude-opus-5-6) | alap=%s | ts=2026-12-23' % alap_commit('konkordancia/LSJ_teljes.tsv')
     for nev, fej, sorok in (('lsj_potszoveg.tsv', 'strong osztaly allapot ok cella_hash regi', ki),
                             ('lsj_potszoveg_csere.tsv', 'tabla kulcs mezo elofordulas regi uj ok tanuk indok proveniencia regi_proba cella_hash', csere)):
+        szoveg = fejsor + '\n' + '\n'.join('\t'.join(x) for x in [tuple(fej.split())] + sorok) + '\n'
         with open(os.path.join(ITT, nev), 'w', encoding='utf-8', newline='\n') as f:
-            f.write(fejsor + '\n' + '\n'.join('\t'.join(x) for x in [tuple(fej.split())] + sorok) + '\n')
+            f.write(szoveg)
     for k, n in sorted(collections.Counter((x[1], x[2]) for x in ki).items()):
         print(n, *k)
     for x in ki:

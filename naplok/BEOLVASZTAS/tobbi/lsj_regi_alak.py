@@ -35,9 +35,11 @@ for r in tabla('lsj_kiserolap.tsv'):
     else:
         o = 'regi_kerdeses'
     ki.append((s, r['osztaly'], r['modszer'], v['perseus_itelet'] if v else '-', v['masik_itelet'] if v else '-', '%.2f' % m, '%.2f' % p, o))
+szoveg = (
+    '# GENERÁLT: naplok/BEOLVASZTAS/tobbi/lsj_regi_alak.py | scope=a 84 nem sablonos régi LSJ-cella | forras=LSJ_teljes.tsv + lsj_forras_javitas.tsv + lsj_vak_itelet.tsv | ts=2026-12-23\n'
+    + '\n'.join('\t'.join(x) for x in [('strong', 'osztaly', 'modszer', 'uj_vak', 'regi_vak', 'm_regi_az_ujban', 'p_uj_a_regiben', 'eredmeny')] + ki) + '\n')
 with open(os.path.join(ITT, 'lsj_regi_alak.tsv'), 'w', encoding='utf-8', newline='\n') as f:
-    f.write('# GENERÁLT: naplok/BEOLVASZTAS/tobbi/lsj_regi_alak.py | scope=a 84 nem sablonos régi LSJ-cella | forras=LSJ_teljes.tsv + lsj_forras_javitas.tsv + lsj_vak_itelet.tsv | ts=2026-12-23\n')
-    f.write('\n'.join('\t'.join(x) for x in [('strong', 'osztaly', 'modszer', 'uj_vak', 'regi_vak', 'm_regi_az_ujban', 'p_uj_a_regiben', 'eredmeny')] + ki) + '\n')
+    f.write(szoveg)
 for k, n in sorted(collections.Counter((x[2], x[7]) for x in ki).items()):
     print(n, *k)
 for x in ki:

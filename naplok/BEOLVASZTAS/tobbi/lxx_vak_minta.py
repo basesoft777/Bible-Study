@@ -13,6 +13,12 @@ from lsj_vak_minta import tabla  # noqa: E402
 from sornaplo import alap_commit  # noqa: E402
 
 
+def ir(ut, szoveg):
+    """A kész szöveget írja: a hibázható lépéseknek (alap_commit, mezőhiány) a megnyitás előtt le kell futniuk."""
+    with open(ut, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(szoveg)
+
+
 def lista():
     ix = L.lxx_os_index(os.path.join(GY, 'konkordancia'))[0]
     ki = []
@@ -27,10 +33,11 @@ def keszit(cel):
     rnd = random.Random(2304)
     sorok = lista()
     jo = [r for r in sorok if r['jo']]
-    with open(os.path.join(ITT, 'lxx_irhato.tsv'), 'w', encoding='utf-8', newline='\n') as f:
-        f.write('# GENERÁLT: naplok/BEOLVASZTAS/tobbi/lxx_vak_minta.py keszit | scope=az LXX-tokenek két családdal (LXX_OS + TAGNT) | forras=lxx_kiserolap.tsv + LXX_OS | ts=2026-12-23\n')
-        f.write('\n'.join('\t'.join(x) for x in [('xml_id', 'tabla', 'karoli', 'gorog_lxx', 'regi', 'uj')] +
-                          [tuple(r[k] for k in ('xml_id', 'tabla', 'karoli', 'gorog_lxx', 'regi', 'uj')) for r in jo]) + '\n')
+    irhato_szoveg = (
+        '# GENERÁLT: naplok/BEOLVASZTAS/tobbi/lxx_vak_minta.py keszit | scope=az LXX-tokenek két családdal (LXX_OS + TAGNT) | forras=lxx_kiserolap.tsv + LXX_OS | ts=2026-12-23\n'
+        + '\n'.join('\t'.join(x) for x in [('xml_id', 'tabla', 'karoli', 'gorog_lxx', 'regi', 'uj')] +
+                    [tuple(r[k] for k in ('xml_id', 'tabla', 'karoli', 'gorog_lxx', 'regi', 'uj')) for r in jo]) + '\n')
+    ir(os.path.join(ITT, 'lxx_irhato.tsv'), irhato_szoveg)
     mas = [r for r in sorok if not r['jo'] and r['uj']]
     minta = [(r, 'irhato') for r in rnd.sample(jo, 50)] + [(r, 'egyeb') for r in rnd.sample(mas, 30)]
     rnd.shuffle(minta)
@@ -59,8 +66,8 @@ def keszit(cel):
         ki.append('### L%02d · %s\n%s\nhéber szó: %s (%s, %s) → görög alak a Septuagintában: %s\nA: %s\nB: %s\n' % (
             i + 1, v, kar.get(v, '-'), m['szo'], m['lemma'], m['gloss'], r['gorog_lxx'], a[0], a[1]))
     os.makedirs(cel, exist_ok=True)
-    open(os.path.join(cel, 'lxx_kulcs.tsv'), 'w', encoding='utf-8', newline='\n').write('\n'.join('\t'.join(k) for k in kulcs) + '\n')
-    open(os.path.join(cel, 'lxx_tetelek.txt'), 'w', encoding='utf-8', newline='\n').write('\n'.join(ki))
+    ir(os.path.join(cel, 'lxx_kulcs.tsv'), '\n'.join('\t'.join(k) for k in kulcs) + '\n')
+    ir(os.path.join(cel, 'lxx_tetelek.txt'), '\n'.join(ki))
     print('írható', len(jo), 'minta', len(minta))
 
 
@@ -69,9 +76,8 @@ def osszesit(ku, iu, ki_ut):
     it = {p[0]: p for p in (s.split('\t') for s in open(iu, encoding='utf-8').read().split('\n')) if p[0][:1] == 'L'}
     assert set(it) == {r[0] for r in k}
     sorok = [(a, cs, x, it[a][1 if o == 'A' else 2], it[a][2 if o == 'A' else 1], it[a][3] if len(it[a]) > 3 else '') for a, cs, x, o in k]
-    with open(ki_ut, 'w', encoding='utf-8', newline='\n') as f:
-        f.write('# GENERÁLT: lxx_vak_minta.py osszesit | scope=80 LXX-token (mag 2304) | forras=független Opus-ítélő, manual | ts=2026-12-23\n')
-        f.write('\n'.join('\t'.join(x) for x in [('tetel', 'csoport', 'xml_id', 'uj_itelet', 'regi_itelet', 'megjegyzes')] + sorok) + '\n')
+    ir(ki_ut, '# GENERÁLT: lxx_vak_minta.py osszesit | scope=80 LXX-token (mag 2304) | forras=független Opus-ítélő, manual | ts=2026-12-23\n'
+       + '\n'.join('\t'.join(x) for x in [('tetel', 'csoport', 'xml_id', 'uj_itelet', 'regi_itelet', 'megjegyzes')] + sorok) + '\n')
     for x, n in sorted(collections.Counter((r[1], 'új=' + r[3], 'régi=' + r[4]) for r in sorok).items()):
         print(n, *x)
 
@@ -87,10 +93,11 @@ def csere():
         assert tagnt and r['regi_proba'].startswith('hibas'), r['kulcs']
         # az LXX_OS `strong` cellája G nélkül áll (`4404`)
         r['tanuk'] = ' ;; '.join(['LXX_OS::%s::igazol::%s' % (ver[r['kulcs'].split('=')[1]], r['uj'].lstrip('G'))] + tagnt)
-    with open(os.path.join(ITT, 'lxx_csere_irhato.tsv'), 'w', encoding='utf-8', newline='\n') as f:
-        f.write('# GENERÁLT: naplok/BEOLVASZTAS/tobbi/lxx_vak_minta.py csere | scope=lxx_irhato.tsv | forras=lxx_csere.tsv + LXX_OS (tanúsor: folt/a_tanuk.patch) | alap=%s | ts=2026-12-23\n'
-                % alap_commit(*sorted({r['tabla'] for r in sorok})))
-        f.write('\n'.join(['\t'.join(fej)] + ['\t'.join(r[o] for o in fej) for r in sorok]) + '\n')
+    alap = alap_commit(*sorted({r['tabla'] for r in sorok}))     # hiba esetén a lista nem változik
+    szoveg = (
+        '# GENERÁLT: naplok/BEOLVASZTAS/tobbi/lxx_vak_minta.py csere | scope=lxx_irhato.tsv | forras=lxx_csere.tsv + LXX_OS (tanúsor: folt/a_tanuk.patch) | alap=%s | ts=2026-12-23\n' % alap
+        + '\n'.join(['\t'.join(fej)] + ['\t'.join(r[o] for o in fej) for r in sorok]) + '\n')
+    ir(os.path.join(ITT, 'lxx_csere_irhato.tsv'), szoveg)
     print('beadandó LXX-csere:', len(sorok))
 
 
