@@ -48,7 +48,7 @@ from nevelo import nevelos, nevelo_javit  # noqa: E402  (közös névelő-szabá
 GYOKER = NM.GYOKER
 KIMENET = 'nyilt_karoli_modern'
 # a concept DOI-k (2026-11-15): a verzió-DOI nem áll a fájlokban; a verziót a szám jelöli (1.0)
-DOI = '10.5281/zenodo.24141949'
+DOI = NM.DOI_KAROLI_MODERN
 DOI_KAROLI_STRONG = KS.DOI
 DOI_MAG = KS.DOI_MAG
 KANONIKUS_HELY = 'https://doi.org/' + DOI
