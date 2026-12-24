@@ -36,9 +36,11 @@ for _p in (os.path.join(GYOKER, 'eszkozok', 'olvaso_szerver'), os.path.join(GYOK
 import adatbazis  # noqa: E402
 import angol  # noqa: E402
 import blokkok  # noqa: E402
+import folytatas  # noqa: E402
 import jegyzek  # noqa: E402
 import karoli_strong_morf as morf  # noqa: E402
 import kereses  # noqa: E402
+import kiejtes_szolg  # noqa: E402
 import lekerdezesek as q  # noqa: E402
 import oldalak  # noqa: E402
 import szocsoport  # noqa: E402
@@ -52,6 +54,8 @@ MINTA = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mintaolvasas.t
 MINTA_FORRAS = 'mintaolvasás, 2026-12-24 (mintaolvasas.tsv)'
 SZAB_STRONG = {'H9009', 'H0853', 'H9012', 'H9013'}
 NYELVTAN_SZAKSZO = re.compile(r'\bqal\b|perfectum|participium|consecutivum|\b(?:niph|pi|pu|hiph|hoph|hithp|hitp)[aeiēî]*[`ʿʽ\'’]?[aeiēî]+l\b', re.IGNORECASE)
+NINCS_KULON_SOR = ('Ennek a Strong-számnak a szövegtáblákban nincs külön előfordulása: ragozott alak száma, a szó a szótári alakjának számánál '
+                   'van számolva.')
 KATEGORIA_HU = {'kotoszo': 'kötőszó', 'eloljaro': 'elöljárószó', 'nevmas': 'névmás', 'partikula': 'partikula', 'tagadoszo': 'tagadószó',
                 'nevelo': 'névelő', 'vonatkozo_nevmas': 'vonatkozó névmás', 'targyrag': 'tárgyjelölő', 'affixum': 'toldalék'}
 
@@ -98,6 +102,7 @@ def _memoizal(*nevek):
         setattr(q, nev, f)
 
 
+folytatas.bekot(blokkok.bdb_tagolas)   # a BDB-kártyán a folytatás-szakasz magyar helyén ne az angol álljon
 _memoizal('ubs_dbh', 'ubs_dbh_hu', 'bdb_vers_jelentes', 'vers_szabaly', 'thayer_vers_pontok', 'bdb_szakasz_hu_sorok')
 
 
@@ -108,7 +113,7 @@ class _Csomo:
 
 
 class Tisztito(HTMLParser):
-    """A README 5. szabálya: csak class/lang/dir/open/data-strong/data-ig marad; a szerver-hivatkozásból data-* lesz."""
+    """A README 5. szabálya: csak class/lang/dir/open/data-strong/data-ig/data-jel marad; a szerver-hivatkozásból data-* lesz."""
     URES = {'br', 'hr', 'img', 'input', 'meta', 'link', 'wbr', 'source'}
     ELDOB = {'input', 'button', 'meter', 'svg', 'img', 'meta', 'link', 'form', 'select', 'option'}
 
@@ -134,7 +139,7 @@ class Tisztito(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         ki = {}
-        for k in ('class', 'lang', 'dir', 'open', 'data-strong', 'data-ig'):
+        for k in ('class', 'lang', 'dir', 'open', 'data-strong', 'data-ig', 'data-jel'):
             if k in a and (a[k] or k == 'open'):
                 ki[k] = a[k] or ''
         if tag == 'a':
@@ -243,7 +248,17 @@ class Kivonat:
         return q.glossza_gorog_hu(self.con, g) or None
 
     def gyak(self, s):
-        return self.q1('SELECT COUNT(*) FROM token_strong WHERE strong=?', s)[0][0]
+        """Előfordulás a Bibliában; görög szónál az Újszövetség és a Septuaginta együtt."""
+        return self.q1('SELECT COUNT(*) FROM token_strong WHERE strong=?', s)[0][0] + (self.gyak_lxx(s) if s.startswith('G') else 0)
+
+    def gyak_lxx(self, g):
+        """A Septuaginta tokenjei a Károliban is meglévő versekben (a két szövegváltozatú könyveknél mindkettőből)."""
+        return self.q1('SELECT COUNT(*) FROM lxx_token t JOIN vers v ON v.igehely=t.karoli_igehely WHERE t.strong=?', g)[0][0]
+
+    def jelentes(self, gl, s, ig=None):
+        """A magyar rövid jelentés minden táblázatban innen jön: a `data-jel` (szó, vers) alapján a felület teszi mellé az „ismert hiba”
+        címkét (`sablon.js` `jelolHiba`), az `ismert_hibak` egyetlen listájából."""
+        return '<span class="jelentes" data-jel="%s">%s</span>' % (self.e(s + ('@' + ig if ig else '')), self.e(gl)) if gl and s else self.e(gl or '—')
 
     def illesztett_macula(self, ig, th):
         """A Macula-sorok a TAHOT-elemekhez, írásjelek nélküli mássalhangzós sorozat-illesztéssel (a Macula `xml_id` sorrendjében).
@@ -294,7 +309,14 @@ class Kivonat:
         er_n = {r[0] for r in sorok}
         parok = sorted({(int(h), int(e)) for h, e in self.q1('SELECT hu_sorszam, er_sorszam FROM token_par WHERE igehely=?', ig) if int(e) in er_n})
         paros = {e for _, e in parok}
-        el = []
+        el, szavak = [], []
+        for g in sorted(set(csoport)):   # a kiejtés az egész írott szóé (a szolgáltatás a tő sorában adja)
+            cs = [w for w, x in zip(csempek, csoport) if x == g]
+            egesz = ''.join((w['heber'] or '').rstrip('/') for w in cs)
+            szavak.append({'g': g, 'a': egesz, 'db': len(cs), 'k': ''.join(w['atiras'] or '' for w in cs) or kiejtes_szolg.HK.kiejt(egesz) or ''})
+            if not szavak[-1]['k']:
+                self.hianyok.append('%s %s: nincs kiejtés' % (ig, egesz))
+        kiejt = {x['g']: x['k'] for x in szavak if x['db'] == 1}
         for r, w, m, g in zip(sorok, csempek, par, csoport):
             n, s = r[0], w['strong']
             gl, gf = self.glossza(s)
@@ -307,11 +329,11 @@ class Kivonat:
                 self.hianyok.append('%s %s %s: nincs nyelvtani sor (kód: %r)' % (ig, s, w['heber'], kod))
             gy = self.gyak(s)
             cs = w['macula'] or {}
-            el.append({'n': n, 'a': w['heber'], 'k': w['atiras'] or '', 's': s, 'gl': gl, 'gl_forras': gf, 'mf': mf, 'kod': kod or None,
+            el.append({'n': n, 'a': w['heber'], 'k': kiejt.get(g, ''), 's': s, 'gl': gl, 'gl_forras': gf, 'mf': mf, 'kod': kod or None,
                        'g': g, 'szab': s in SZAB_STRONG and n not in paros, 'nyt': nyt, 'nev': kod == 'Np',
                        'lxx': cs.get('lxx') or None, 'lxx_s': cs.get('lxx_strong') or None, 'gyak': gy, 'ritka': gy < 50,
                        'jp': None})
-        return {'el': el, 'hu': hu, 'parok': [list(p) for p in parok], 'szoveg': szoveg}
+        return {'el': el, 'szavak': szavak, 'hu': hu, 'parok': [list(p) for p in parok], 'szoveg': szoveg}
 
     # -------------------------------------------------------------------------------- jelentéspont
     def bdb_strong(self, s):
@@ -446,20 +468,26 @@ class Kivonat:
         for t in v['el']:
             csop.setdefault(t['g'], []).append(t)
         ki = []
+        szavak = {x['g']: x for x in v['szavak']}
         for g in sorted(csop):
             elemek = ''.join(
                 '<div class="he-szo%s" data-strong="%s"><span class="he" lang="he">%s</span><span class="at">%s</span><span class="gl">%s</span>'
                 '<span class="st">%s</span><span class="mf">%s</span></div>' % (
-                    ' nyelvtani' if t['nyt'] else '', t['s'], self.e(t['a']), self.e(t['k']), self.e(self.itt(t) or '—'), t['s'], self.e(t['mf']))
+                    ' nyelvtani' if t['nyt'] else '', t['s'], self.e(t['a']), self.e(t['k']), self.jelentes(self.itt(t), t['s'], ig), t['s'], self.e(t['mf']))
                 for t in csop[g])
-            fejlec = ('<p class="he-szocsoport-fej"><span class="he" lang="he">%s</span></p>' % self.e(''.join((t['a'] or '').rstrip('/') for t in csop[g]))
+            fejlec = ('<p class="he-szocsoport-fej"><span class="he" lang="he">%s</span> <span class="at">%s</span></p>' % (self.e(szavak[g]['a']), self.e(szavak[g]['k'] or '—'))
                       if len(csop[g]) > 1 else '')
             ki.append('<div class="he-szocsoport">%s<div class="he-szocsoport-csempek">%s</div></div>' % (fejlec, elemek))
         return self.doboz('Héber szöveg', '<div class="heber-sor" lang="he" dir="rtl">%s</div>' % ''.join(ki), self.forras_hu('vers.heber_csempe'))
 
     def eredeti(self, ig):
-        sorok = [[self.he(t['a']), self.e(t['k'] or '—'), self.e(self.itt(t) or '—'), self.st(t['s'])] for t in self.elemzett[ig]['el']]
-        return self.doboz('Eredeti szavak (héber)', self.tabla(['Alak', 'Kiejtés', 'Rövid jelentés', 'Strong'], sorok), self.forras_hu('vers.eredeti'))
+        sorok, elozo, szavak = [], None, {x['g']: x for x in self.elemzett[ig]['szavak']}
+        for t in self.elemzett[ig]['el']:   # az írott szó és a kiejtése egyszer, az első elemének sorában
+            x = szavak[t['g']]
+            sorok.append(['%s %s' % (self.he(x['a']), self.e(x['k'] or '—')) if t['g'] != elozo else '',
+                          self.he(t['a']), self.jelentes(self.itt(t), t['s'], ig), self.st(t['s'])])
+            elozo = t['g']
+        return self.doboz('Eredeti szavak (héber)', self.tabla(['Írott szó és kiejtése', 'Eleme', 'Rövid jelentés', 'Strong'], sorok), self.forras_hu('vers.eredeti'))
 
     def tipnr(self, ig):
         sorok, lat = [], set()
@@ -468,7 +496,7 @@ class Kivonat:
             if not s or s in lat:
                 continue
             lat.add(s)
-            sorok.append([self.e(self.glossza(s)[0] or '—'), self.st(s), self.e(ny or '')])
+            sorok.append([self.jelentes(self.glossza(s)[0], s, ig), self.st(s), self.e(ny or '')])
         if not sorok:
             return None
         return self.doboz('Tulajdonnevek a versben', self.tabla(['Név', 'Strong', 'Nyelv'], sorok), self.forras_hu('vers.tipnr'))
@@ -477,7 +505,7 @@ class Kivonat:
         sorok = []
         for c, g in q.lxx_bridge_h(self.con, s)[:LIMIT]:
             lem, gl = self.lemma(g)
-            sorok.append([self.st(g), lem, self.e(gl), str(c)])
+            sorok.append([self.st(g), lem, self.jelentes(gl, g), str(c)])
         if not sorok:
             return None
         return self.doboz('Görög megfelelő (Septuaginta)', self.tabla(['Görög Strong', 'Szótő', 'Jelentés', 'Darab'], sorok, len(q.lxx_bridge_h(self.con, s))),
@@ -487,7 +515,7 @@ class Kivonat:
         sorok = []
         for c, h in q.lxx_bridge_g(self.con, g)[:10]:
             lem, gl = self.lemma(h)
-            sorok.append([self.st(h), lem, self.e(gl), str(c)])
+            sorok.append([self.st(h), lem, self.jelentes(gl, h), str(c)])
         if not sorok:
             return None
         return self.doboz('Héber háttér (Septuaginta)', self.tabla(['Héber Strong', 'Szótő', 'Jelentés', 'Darab'], sorok, len(q.lxx_bridge_g(self.con, g))),
@@ -503,7 +531,7 @@ class Kivonat:
             sorok = []
             for t in [gy] + list(cs['tagok']):
                 ts = q.hnorm(t[1]) if t[1] else None
-                sorok.append([self.st(ts), self.he(t[2]), self.e(self.glossza(ts)[0] if ts and self.glossza(ts)[0] else '—')])
+                sorok.append([self.st(ts), self.he(t[2]), self.jelentes(self.glossza(ts)[0] if ts else None, ts)])
             ki += '<h4>Gyök: %s</h4>%s' % (self.he(gy[2]), self.tabla(['Strong', 'Lemma', 'Jelentés'], sorok))
         return self.doboz('Rokon szavak (gyökcsalád)', ki, self.forras_hu('szo.oshl_csalad'))
 
@@ -614,7 +642,7 @@ class Kivonat:
                       'SELECT szotar, jelentes_szam, szoveg_en FROM lexikon_hivatkozasok WHERE strong=? ORDER BY rowid',
                       f=lambda r: [self.e(r[0]), self.e(r[1]), '<span lang="en">%s</span>' % self.e(r[2])])
         if kid == 't.strong_parok':
-            return q_('Gyakran együtt álló szavak', 'strong_parok', ['Strong', 'Versek száma'],
+            return q_('Gyakran együtt álló szavak' + (' az Újszövetségben' if k.startswith('G') else ''), 'strong_parok', ['Strong', 'Versek száma'],
                       'SELECT s, n FROM (SELECT b AS s, n FROM strong_parok WHERE a=? UNION ALL SELECT a, n FROM strong_parok WHERE b=?) ORDER BY n DESC, s LIMIT 30',
                       (k, k), lambda r: [self.st(r[0]), str(r[1])])
         if kid == 't.frazis_pozicio':
@@ -647,7 +675,7 @@ class Kivonat:
     def jelentespont_kartya(self, ig):
         cimke = {'bdb_idezi': 'a szótár idézi a verset', 'egy_jelentes': 'egy jelentése van', 'rovid': 'rövid jelentés', 'nyelvtani': 'nyelvtani elem', 'szabaly': 'elöljárós összetétel',
                  'nincs_szocikk': 'nincs szótári szócikk'}
-        sorok = [[self.he(t['a']), self.st(t['s']), self.e(t['jp']['szoveg'] or '—'), self.e(cimke[t['jp']['o']])] for t in self.elemzett[ig]['el']]
+        sorok = [[self.he(t['a']), self.st(t['s']), self.jelentes(t['jp']['szoveg'], t['s'], ig), self.e(cimke[t['jp']['o']])] for t in self.elemzett[ig]['el']]
         return self.doboz('A szó jelentése ebben a versben', self.tabla(['Alak', 'Strong', 'Jelentés', 'A forrás'], sorok), 'BDB magyar fordítása; glosszak_heber_hu')
 
     def nyelvtani_kartya(self, ig):
@@ -658,7 +686,7 @@ class Kivonat:
             r = self.q1('SELECT kategoria FROM grammatikai_strongok WHERE strong=?', t['s'])
             v = q.vers_nyelvtani(self.con, t['s'])
             szerep = v[0] if v else KATEGORIA_HU.get(r[0][0], '—') if r else '—'
-            sorok.append([self.he(t['a']), self.st(t['s']), self.e(szerep), self.e(t['gl'] or '—')])
+            sorok.append([self.he(t['a']), self.st(t['s']), self.e(szerep), self.jelentes(t['gl'], t['s'], ig)])
         if not sorok:
             return None
         return self.doboz('Nyelvtani szavak a versben', self.tabla(['Alak', 'Strong', 'Szerep', 'Jelentés'], sorok), 'grammatikai_strongok; vers_nyelvtani_lista')
@@ -732,11 +760,19 @@ class Kivonat:
 
     # ---------------- szó-lekérdezések segédei
     def szo_helyek(self, s):
-        sorok = self.q1('SELECT DISTINCT v.igehely, v.karoli_szoveg, v.sorrend FROM token_strong t JOIN vers v ON v.igehely=t.igehely WHERE t.strong=? ORDER BY v.sorrend LIMIT ?', s, LIMIT)
-        if not sorok:
-            return None
-        n = self.q1('SELECT COUNT(DISTINCT igehely) FROM token_strong WHERE strong=?', s)[0][0]
-        return self.doboz('Az összes vers (%d)' % n, self.tabla(['Igehely', 'Károli-szöveg'], [[self.iglink(a), self.e(b)] for a, b, _ in sorok], n), 'token_strong, vers')
+        def reszlet(tabla, oszlop):
+            alap = 'FROM %s t JOIN vers v ON v.igehely=t.%s WHERE t.strong=?' % (tabla, oszlop)
+            n = self.q1('SELECT COUNT(DISTINCT v.igehely) ' + alap, s)[0][0]
+            sorok = self.q1('SELECT DISTINCT v.igehely, v.karoli_szoveg, v.sorrend %s ORDER BY v.sorrend LIMIT ?' % alap, s, LIMIT)
+            return n, self.tabla(['Igehely', 'Károli-szöveg'], [[self.iglink(a), self.e(b)] for a, b, _ in sorok], n) if sorok else ''
+        n, ki = reszlet('token_strong', 'igehely')
+        if not s.startswith('G'):
+            return self.doboz('Az összes vers (%d)' % n, ki, 'token_strong, vers') if n else None
+        m, lxx = reszlet('lxx_token', 'karoli_igehely')   # a görög szó a Septuagintában is áll (a Jónás 1-ből is onnan választható)
+        if not n + m:
+            return self.doboz('Az összes vers', '<p class="ures">%s</p>' % NINCS_KULON_SOR, 'token_strong, lxx_token')
+        return self.doboz('Az összes vers (%d)' % (n + m), '<h4>Septuaginta, a görög Ószövetség: %d vers</h4>%s<h4>Újszövetség: %d vers</h4>%s'
+                          % (m, lxx, n, ki), 'lxx_token (a Károliban is meglévő versek), token_strong, vers')
 
     # -------------------------------------------------------------------------------- KWIC
     def kwic(self, strongok):
@@ -765,8 +801,18 @@ class Kivonat:
                         lxx = m.get('lxx_rahlfs') or m.get('lxx') or None
                 karoli = ', '.join(r[0] for r in self.q1('SELECT hu_szo FROM token_par WHERE igehely=? AND er_sorszam=? ORDER BY CAST(hu_sorszam AS INTEGER)', ig, n))
                 sorok.append({'ig': ig, 'alak': alak, 'mf': mf, 'karoli': karoli or None, 'lxx': lxx})
-            ki[s] = {'ossz': ossz, 'sorok': sorok}
+            if s.startswith('G'):
+                usz, lxx = ossz - self.gyak_lxx(s), self.kwic_lxx(s)
+                ki[s] = {'ossz': ossz, 'reszek': [{'nev': 'Septuaginta', 'ossz': ossz - usz, 'db': len(lxx)}, {'nev': 'Újszövetség', 'ossz': usz, 'db': len(sorok)}],
+                         'sorok': lxx + sorok}
+            else:
+                ki[s] = {'ossz': ossz, 'sorok': sorok}
         return ki
+
+    def kwic_lxx(self, g):
+        return [{'ig': ig, 'alak': alak, 'mf': '', 'karoli': None, 'lxx': None} for ig, alak in self.q1(
+            'SELECT v.igehely, t.szoalak FROM lxx_token t JOIN vers v ON v.igehely=t.karoli_igehely WHERE t.strong=? '
+            'ORDER BY v.sorrend, t.szovegforma, CAST(t.pozicio AS INTEGER), t.rowid LIMIT ?', g, LIMIT)]
 
     # -------------------------------------------------------------------------------- kártyák
     def blokk_osszes(self, kartyak, t0=None):
@@ -964,7 +1010,7 @@ class Kivonat:
             sorok = []
             for s, n in q.kereses_szo_strongjai(self.con, szo):
                 lem, gl = self.lemma(s)
-                sorok.append([self.st(s), lem, self.e(gl), str(n)])
+                sorok.append([self.st(s), lem, self.jelentes(gl, s), str(n)])
             ki += '<h4>Magyar szó: %s</h4>%s' % (szo, self.tabla(['Strong', 'Szótő', 'Jelentés', 'Darab'], sorok) if sorok else '<p class="ures">nincs találat</p>')
         return self.doboz('Mely eredeti szavak állnak a magyar szó mögött?', ki, 'token_par (modell-kimenet), strong_szotar')
 
@@ -979,7 +1025,7 @@ class Kivonat:
         lista = self.karoli_alakok(s)
         if not lista:
             return None
-        return self.doboz('Károli-szóalakok (%d előfordulás)' % sum(n for _, n in lista),
+        return self.doboz('Károli-szóalakok (%d párosított előfordulás%s)' % (sum(n for _, n in lista), ' az Újszövetségben' if s.startswith('G') else ''),
                           self.tabla(['Károli-alak', 'Darab'], [[self.e(a), str(n)] for a, n in lista[:LIMIT]], len(lista)), 'token_par (modell-kimenet)')
 
     def l_P4(self):
@@ -1115,7 +1161,7 @@ class Kivonat:
         n_kh = len(q.kh(self.con, ig))
         n_mot = len(q.motivum_elofordulasok(self.con, ig))
         n_kap = len(q.kapcsolatok(self.con, ig))
-        sorok = [[self.he(t['a']), self.e(self.itt(t) or '—'), self.st(t['s'])] for t in v['el']]
+        sorok = [[self.he(t['a']), self.jelentes(self.itt(t), t['s'], ig), self.st(t['s'])] for t in v['el']]
         ki = '<p>%s</p><p class="megj">Héber elemek: %d · kereszthivatkozás (TSK): %d · Károli-hivatkozás: %d · motívum: %d · kapcsolat: %d</p>%s' % (
             self.e(v['szoveg']), len(v['el']), n_tsk, n_kh, n_mot, n_kap, self.tabla(['Alak', 'Rövid jelentés', 'Strong'], sorok))
         return self.doboz('A vers egy képernyőn', ki, 'vers, token_eredeti, glosszak_heber_hu, tsk, kh, elofordulasok, kapcsolatok')
@@ -1131,26 +1177,33 @@ class Kivonat:
                                 or any(f in szf for f in ('elöljárószó', 'kötőszó', 'partikula', 'névmás', 'indulatszó', 'névelő')))
         return self._funkcio[s]
 
+    def mas_szavak(self, kis, s):
+        """[(Strong, darab)]: hányszor áll ugyanaz a magyar szó más eredeti szó párjaként. Ahol a magyar szó e szónak is párja, a másik egy
+        kifejezés tagja („sóstenger”: H3220 + H4417), nem más szó."""
+        c = Counter(x for strongok in self.hu_strongjai(kis) if s not in strongok for x in strongok)
+        return sorted(c.items(), key=lambda x: (-x[1], x[0]))
+
     def hu_strongjai(self, kis):
+        """A magyar szó előfordulásai: helyenként a párosított Strong-számok halmaza."""
         if self._hu_strong is None:
             self._hu_strong = {}
-            for hu, s, n in self.con.execute('SELECT hu_szo_kis, strong, COUNT(*) FROM token_par GROUP BY hu_szo_kis, strong'):
-                self._hu_strong.setdefault(hu, []).append((s, n))
-        return sorted(self._hu_strong.get(kis, ()), key=lambda x: (-x[1], x[0]))
+            for hu, ig, n, s in self.con.execute('SELECT hu_szo_kis, igehely, hu_sorszam, strong FROM token_par'):
+                self._hu_strong.setdefault(hu, {}).setdefault((ig, n), set()).add(s)
+        return self._hu_strong.get(kis, {}).values()
 
     def l_P19(self, s):
         if self.funkcioszo(s):
             return None
         sorok = []
         for alak, n in self.karoli_alakok(s):
-            masok = [(x, m) for x, m in self.hu_strongjai(kereses.szo_kis(alak)) if x != s and x[0] == s[0] and not self.funkcioszo(x)]
+            masok = [(x, m) for x, m in self.mas_szavak(kereses.szo_kis(alak), s) if x[0] == s[0] and not self.funkcioszo(x)]
             if masok:
                 sorok.append([self.e(alak), str(n), ', '.join('%s %s (%d)' % (self.st(x), self.lemma(x)[0], m) for x, m in masok[:8])
                               + (' és még %d' % (len(masok) - 8) if len(masok) > 8 else '')])
         if not sorok:
             return None
-        return self.doboz('Ugyanazt a magyar szót más eredeti szóra is használja a Károli', '<p class="megj">Azonos nyelvű tartalmas szavak; az elöljárók és névelők '
-                          'nélkül.</p>' + self.tabla(['Károli-alak', 'E szóval', 'Más szavak is (darab)'], sorok[:LIMIT], len(sorok)), 'token_par (modell-kimenet)')
+        return self.doboz('Ugyanazt a magyar szót más eredeti szóra is használja a Károli', '<p class="megj">Azonos nyelvű tartalmas szavak; az elöljárók és névelők, '
+                          'és az ugyanazzal a magyar szóval fordított kifejezés többi tagja nélkül.</p>' + self.tabla(['Károli-alak', 'E szóval', 'Más szavak is (darab)'], sorok[:LIMIT], len(sorok)), 'token_par (modell-kimenet)')
 
     def l_P20(self, ig):
         r = self.q1('SELECT szoveg FROM szoveg_modern WHERE igehely=?', ig)
@@ -1213,7 +1266,7 @@ class Kivonat:
                 continue
             par = ', '.join(w['s'] for w in self.elemzett[ig]['hu'] if [w['n'], t['n']] in self.elemzett[ig]['parok'])
             lx = self.gr(t['lxx']) if t['lxx'] else '—'
-            sorok.append([self.he(t['a']), self.e(par or '—'), self.e(t['jp']['szoveg'] or '—'), self.e(t['mf']), lx])
+            sorok.append([self.he(t['a']), self.e(par or '—'), self.jelentes(t['jp']['szoveg'], t['s'], ig) if s == t['s'] else self.e(t['jp']['szoveg'] or '—'), self.e(t['mf']), lx])
         if not sorok:
             return None
         return self.doboz('Ebben a versben', '<p class="megj">%s</p>%s' % (self.e(ig), self.tabla(['Alak', 'Károli', 'Jelentés', 'Nyelvtan', 'LXX'], sorok)),
@@ -1228,7 +1281,7 @@ class Kivonat:
         ki = []
         for ig in self.versek:
             v = self.elemzett[ig]
-            ki.append({'ig': ig, 'v': int(ig.rsplit(':', 1)[1]), 'szoveg': v['szoveg'], 'hu': v['hu'], 'el': v['el'], 'parok': v['parok']})
+            ki.append({'ig': ig, 'v': int(ig.rsplit(':', 1)[1]), 'szoveg': v['szoveg'], 'hu': v['hu'], 'el': v['el'], 'szavak': v['szavak'], 'parok': v['parok']})
         return ki
 
     def strongok(self):
@@ -1308,8 +1361,9 @@ class Kivonat:
             m = re.search(r'RÉS-KEZDET: kivonat -->(.*?)<!-- RÉS-VÉGE', f.read(), re.S)
         ki.append({'kartya': 'lex.kivonat', 'ig': None, 'leiras': 'az ALVIL-001 lexikonlap kivonata üres volt', 'forras': forras,
                    'megszunt': bool(m and m.group(1).strip())})
+        jogos = angol.kivetelek()   # az idézett angol fordítás és a cím nem hiba
         for kid in sorted(angol.SZOCIKK):
-            for s in sorted({x.split('@')[0] for x, h in blokk[kid]['adat'].items() if h and 'en-maradek' in h}):
+            for s in sorted({x.split('@')[0] for x, h in blokk[kid]['adat'].items() if any((x.split('@')[0], r) not in jogos for r in angol.toredekek(h))}):
                 ki.append({'kartya': kid, 'strong': s, 'ig': None, 'leiras': 'a magyar szócikkben fordítatlan angol részlet maradt', 'forras': 'gépi keresés (angol.py)',
                            'megszunt': False})
         return ki + mintaolvasas_hibak(ki, {ig: self.vers_strongok(ig) for ig in self.versek})

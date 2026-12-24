@@ -10,6 +10,8 @@ Az olvasó-szervert (`eszkozok/olvaso_szerver/`) és az `adat/` tábláit a kís
 | `jegyzek.py` | az elemek jegyzéke (kártyák, lekérdezések, formák, vitatottak), a naplókból gépi olvasással, kézi másolás nélkül |
 | `kivonat.py` | a Jónás 1 adata; `python eszkozok/olvaso_kiserlet/kivonat.py --db <pardes.db>` → `naplok/f268_kiserlet/adat.json` és `adat_nagy.json.gz` |
 | `angol.py` | az angol szöveg jelölése a blokkokban, és a jelöletlen angol felismerése |
+| `folytatas.py` | a BDB folytatás-szakaszainak összefűzése: üres magyar cella helyén soha nem az angol áll. A közös `folytatas`-összefűzőre (F241) csak itt kell átállni |
+| `angol_kivetel.tsv` | a magyar szócikkekben jogosan álló angol részek név szerint (idézett angol fordítás, cím, magyarázott angol szó); ami nincs rajta, a kapun bukik |
 | `kapu.py` | a gépi kapu az `adat.json`-on és (ha van) a `kiserlet.html`-en; kilépés 0 / 1 |
 | `epit.py` + `sablon.html` | `naplok/f268_kiserlet/kiserlet.html` (egy fájl, szerver nélkül nyílik) |
 | `../teszt_olvaso_kiserlet.py` | a kapu tesztje, a `push_elott.py` listájában |
@@ -36,7 +38,8 @@ elemek      kartyak[], lekerdezesek[], formak[]: id, nev, leiras, csoport, indok
             hatokor (vers|szo|fejezet|keres|lexikon), alap (be/ki), kiemelt, vitatott {mi, modellek[]}
 versek[]    ig, v, szoveg,
             hu[]    n, s (szó), i, e (karakterhely a szövegben)
-            el[]    n, a (alak), k (kiejtés), s (Strong), gl (magyar rövid jelentés), gl_forras, mf (nyelvtani sor), kod (Macula-kód,
+            szavak[] g, a (az egész írott szó), db (elemszám), k (az egész szó kiejtése)
+            el[]    n, a (alak), k (kiejtés; csak ha az írott szó egyelemű), s (Strong), gl (magyar rövid jelentés), gl_forras, mf (nyelvtani sor), kod (Macula-kód,
                     a felületre nem kerül), g (az írott szó csoportja), szab (szokás szerint nincs bekötve), nyt (nyelvtani elem),
                     nev (tulajdonnév), lxx, lxx_s, gyak, ritka,
                     jp {o: bdb_idezi | egy_jelentes | rovid | nyelvtani | nincs_szocikk, szoveg, utvonal}
@@ -44,7 +47,7 @@ versek[]    ig, v, szoveg,
 strongok    {H…/G…: lemma, kiejtes, hu, gyak, ritka, nev}
 blokk       {kartya_id: {hatokor, adat: {<ig> | <strong> | <strong>@<ig> | fejezet: html | null}}}
 valasz      {lekerdezes_id: ugyanez a szerkezet}
-kwic        {strong: ossz, sorok[] (legfeljebb 60): ig, alak, mf, karoli, lxx}; a vers szövege a `celvers`-ben
+kwic        {strong: ossz, reszek[] (csak görögnél: Septuaginta, Újszövetség: ossz, db), sorok[] (legfeljebb 60, görögnél részenként 60): ig, alak, mf, karoli, lxx}; a vers szövege a `celvers`-ben
 celvers     {ig: Károli-szöveg}: a hivatkozás-előnézethez
 parhuzamos  {ig: karoli, modern, heber, lxx, kjv, bsb}
 kalauz      kulcsszavak, nevek, ritka_szavak, sajat_hivatkozas, versszam_elteres, kh_ossz, tsk_ossz
@@ -66,13 +69,19 @@ ismert_hibak[]  strong | kartya, ig, leiras, forras
 8. **Kártya táblából:** Targum, Vulgata, Glossa, atyák, rabbinikus: a `konkordancia/` TSV-iből; `split('\t')`. A `vers.verslancok`-hoz nincs tábla: `null`.
 9. **Ismert hiba:** H0591 „flotta”, H2088 szócikk nélkül, az ALVIL-001 üres kivonata (`naplok/F268_JAVITAS_2026-12-08.md` 5.); a kivonat ellenőrzi, hogy a hiba a mai adatban fennáll-e, és ha nem, `megszunt: true`.
 
+10. **Görög szó előfordulása:** az Újszövetség (`token_strong`) és a Septuaginta (`lxx_token`, a Károliban is meglévő versek) együtt; a felirat a kettőt külön
+    is kiírja. A `token_par`-ból számolt lekérdezések (P3, P19) csak az Újszövetségből számolnak, a P3 felirata ezt kimondja.
+11. **Kiejtés:** az egész írott szóé, a szó fölött egyszer áll; elemhez csak akkor kötődik, ha a szó egyetlen elem.
+12. **Rövid jelentés a táblázatokban:** mindig a `Kivonat.jelentes`-en át, `data-jel="<szó>@<vers>"` jellel; a felület (`sablon.js` `jelolHiba`, `jelentes`)
+    ebből teszi mellé az „ismert hiba” címkét. A kapu a jel nélkül álló hibás jelentést buktatja.
+
 ## A felület
 
 **Szerkezet.** `epit.py` beolvassa az `adat.json`-t és az `adat_nagy.json.gz`-t, és a `sablon.html`-ből egyetlen önálló fájlt ír; a versek kártyasorát Python rendereli a HTML-be (a kapu ezt olvassa), a többit a böngésző. A kapu szerződése:
 
 - a fájl eleje: `<!DOCTYPE html>`, utána `<!-- # GENERÁLT: … kézzel szerkeszteni tilos -->`; külső erőforrás nincs;
 - `<script type="application/json" id="adat">` az `adat.json` tartalma (a `</` helyén `<\/`), `<script type="application/octet-stream" id="adat-nagy">` az `adat_nagy.json.gz` base64-ben, amelyet a böngésző `DecompressionStream`-mel nyit;
-- versenként `section.vb[data-ig]`: héber folyószöveg (`span.fszo` írott szavanként, benne elemenként `span.fs[data-er]`, a szavak közt szóköz), magyar folyószöveg (`span.fs[data-hu]`), héber kártyasor (`div.eszo` › több elemnél `div.eszo-egesz`, majd `div.eszo-elemek` › `div.ek[data-er]` a `.alak`, `.kiej`, `.str`, `.gl`, `.mf`, `.hu` mezőkkel; a `.hu` a Károli-pár vesszővel, vagy „szokás szerint nincs bekötve”, vagy „—”), magyar kártyasor (`div.hk[data-hu]`).
+- versenként `section.vb[data-ig]`: héber folyószöveg (`span.fszo` írott szavanként, benne elemenként `span.fs[data-er]`, a szavak közt szóköz), magyar folyószöveg (`span.fs[data-hu]`), héber kártyasor (`div.eszo` › több elemnél `div.eszo-egesz` és `div.eszo-kiej`, majd `div.eszo-elemek` › `div.ek[data-er]` a `.alak`, `.kiej`, `.str`, `.gl`, `.mf`, `.hu` mezőkkel; a `.hu` a Károli-pár vesszővel, vagy „szokás szerint nincs bekötve”, vagy „—”), magyar kártyasor (`div.hk[data-hu]`).
 
 **Elrendezés.** Asztalon balra a vezérlősáv, középen a fejezet, jobbra az oldalpanel. Telefonon egy oszlop; a vezérlősáv és az oldalpanel alsó lap. Kattintásra a vers kinyílik (kártyasor), a szó kiválasztódik; a szó-blokk a kiválasztott szóé, a vers-blokk a kiválasztott versé.
 

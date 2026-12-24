@@ -5,6 +5,8 @@
 `jelol(kid, html)`: ahol a forrás csak angol (szótárdefiníció, domén, morfológia), a cella vagy bekezdés `lang="en"`-t és
 `en-er` osztályt kap, az oszlopfej „(angol eredeti)” feliratot. `gyanus(html)`: a jelöletlen szövegrészek, amelyek angolnak látszanak.
 """
+import functools
+import os
 import re
 import sys
 from html import escape
@@ -42,7 +44,18 @@ when who whom whose after before verb noun adjective adverb conjunction preposit
 person human followed especially used denoting between elsewhere only usually often also compare read without against has have had been one
 if then than through under over upon would should shall will may might must can could out up down such so all any some each both""".split())
 HU_SZO = frozenset("az és hogy nem egy volt meg el mint vagy ige csak itt ott aki ami amely ez ezek azok lesz lenni valaki valami valamit vö ill stb".split())
+HU_SZO_TO = re.compile('^(?:szavunk|angol|latinul|görög|kiadás|jegyzet|fejezet|kapcsolat)')
+GYOKER = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HU_BETU = re.compile('[őűáéíóöúü]', re.IGNORECASE)
+
+
+@functools.lru_cache(maxsize=None)
+def magyar_szavak():
+    """Az ékezet nélküli magyar szavak („mi”, „amelyet”, „legyenek”): a Károli-szöveg szókészlete a King James szókészlete nélkül."""
+    def szavak(nev):
+        with open(os.path.join(GYOKER, 'konkordancia', nev), encoding='utf-8-sig') as f:
+            return set(re.findall(r'[^\W\d_]{2,}', f.read().lower()))
+    return szavak('Karoli_1908.tsv') - szavak('KJV_teljes_szoveg.tsv') - EN_SZO
 
 
 class Csomo:
@@ -92,6 +105,26 @@ def html_ir(cs):
         return '<%s>' % cs.tag
     a = ''.join(' open' if k == 'open' else ' %s="%s"' % (k, escape(v, quote=True)) for k, v in sorted(cs.attr.items()))
     return '<%s%s>%s</%s>' % (cs.tag, a, belso, cs.tag)
+
+
+KIVETEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'angol_kivetel.tsv')
+
+
+def kivetelek(ut=KIVETEL):
+    """{(szó, részlet): ok}: a magyar szócikkben jogosan álló angol részek, név szerint (idézett angol fordítás, cím, magyarázott angol szó)."""
+    ki = {}
+    with open(ut, encoding='utf-8') as f:
+        for sor in f:
+            c = sor.rstrip('\r\n').split('\t')
+            if sor.startswith('#') or c[0] == 'strong':
+                continue
+            ki[c[0], c[1]] = c[2]
+    return ki
+
+
+def toredekek(html):
+    """A magyar szövegben jelölt angol részek (`en-maradek`) szövege."""
+    return [x.szoveg() for x in Fa(html).gyoker.bejar() if 'en-maradek' in x.osztaly()] if html and 'en-maradek' in html else []
 
 
 def _angolra(cs):
@@ -144,7 +177,7 @@ def angol_futamok(g):
             continue   # héber, görög: nem szakít meg és nem számít
         if m.start() and g[m.start() - 1] == '-':
             continue   # magyar rag („-on”, „-to”)
-        if HU_BETU.search(w) or w in HU_SZO:
+        if HU_BETU.search(w) or w in HU_SZO or HU_SZO_TO.match(w) or w in magyar_szavak():
             szegmensek.append(akt)
             akt = []
         else:
@@ -156,6 +189,8 @@ def angol_futamok(g):
         if len(en) < 2:
             continue
         s = s[max(0, en[0] - 3):en[-1] + 7]
+        while s and s[0][1] - s[0][0] == 1 and g[s[0][0]] != 'I':   # magyar névelő vagy pontjel („a Journal of”, „b. in”)
+            s = s[1:]
         if len(s) >= 3 and len(en) / len(s) >= 0.15:
             ki.append((s[0][0], s[-1][1]))
     return ki

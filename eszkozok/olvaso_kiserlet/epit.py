@@ -82,6 +82,7 @@ def versek_html(d):
             csop.setdefault(t['g'], []).append(t)
         hu = {w['n']: w for w in v['hu']}
         elemek = {t['n']: t for t in v['el']}
+        szavak = {x['g']: x for x in v['szavak']}
 
         folyo = ' '.join(
             '<span class="fszo">%s</span>' % ''.join('<span class="fs" data-er="%d">%s</span>' % (t['n'], e(massal(t['a']))) for t in csop[g])
@@ -121,7 +122,9 @@ def versek_html(d):
                                 % (szam, e(t['s']), szam, e(t['s'])))
                 resz.append('</div>')
                 kartyak.append(''.join(resz))
-            fej = '<div class="eszo-egesz" lang="he" dir="rtl">%s</div>' % e(''.join(massal(t['a']) for t in el)) if len(el) > 1 else ''
+            # az egész írott szó és a kiejtése a keret fején; az elemkártyán csak az egyelemű szóé áll
+            fej = '<div class="eszo-egesz" lang="he" dir="rtl">%s</div><div class="eszo-kiej">%s</div>' % (
+                e(''.join(massal(t['a']) for t in el)), e(szavak[g]['k'] or '—')) if len(el) > 1 else ''
             keretek.append('<div class="eszo">%s<div class="eszo-elemek">%s</div></div>' % (fej, ''.join(kartyak)))
 
         magyar_kartyak = []

@@ -70,6 +70,18 @@ function itt(t) { return t.jp.o === "szabaly" ? t.jp.szoveg : t.gl; }
 /* a szó élő, nem kártyához kötött hibái; `ig` nélkül bármely versben */
 function szoHiba(s, ig) { return D.ismert_hibak.filter(function (h) { return !h.megszunt && !h.kartya && h.strong === s && (!ig || h.ig === ig); }).map(function (h) { return h.leiras; }); }
 function hibaJel(s, ig) { var h = szoHiba(s, ig); return h.length ? el("span", { class: "hibajel", title: h.join("; "), text: "ismert hiba" }) : null; }
+/* magyar jelentés kiírása: minden hely ezt hívja, hogy a hibás jelentés sehol ne álljon címke nélkül */
+function jelentes(s, ig, szoveg) { var j = hibaJel(s, ig); return j ? [(szoveg || "") + " ", j] : [szoveg || ""]; }
+function szoHu(s) { return (D.strongok[s] || {}).hu || ""; }
+/* a kivonat táblázataiban a jelentés `data-jel="szó@vers"` jelet visel: ugyanaz a címke kerül mellé */
+function jelolHiba(gyoker) {
+  QA("[data-jel]", gyoker).forEach(function (x) {
+    var r = x.getAttribute("data-jel").split("@"), j = hibaJel(r[0], r[1]);
+    if (j) x.append(" ", j);
+  });
+}
+/* az egész írott szó (alak, kiejtés, elemszám), amelynek az elem a része */
+function irottSzo(ig, t) { return VERS[ig].szavak.filter(function (x) { return x.g === t.g; })[0]; }
 function elem(ig, n) { var v = VERS[ig]; return v ? v.el.filter(function (t) { return t.n === n; })[0] : null; }
 function parhu(ig, t) {
   var v = VERS[ig], hu = {};
@@ -112,11 +124,13 @@ function blokkCim(e) {
   return m ? m[1].replace(/<[^>]+>/g, "").trim() : n;
 }
 /* a rövid jelentést vagy a jelentéspontot mutató kártyák: a mintaolvasás hibája ezeket érinti */
-var JELENTES_KARTYA = ["szo.ebben", "szo.szotar", "szo.tbesh", "szo.bdb_apparatus", "PD3", "P13"];
+var JELENTES_KARTYA = ["szo.ebben", "szo.szotar", "szo.tbesh", "szo.bdb_apparatus", "P13"];
 function hibaBlokk(e, sel) {
+  /* héber szónál a görög szócikk az LXX-pár szócikke: a kártya saját szava számít, nem a kiválasztott */
+  var s = hatokor(e) === "szo" ? blokkAdat(e, sel).kulcs.split("@")[0] || sel.s : sel.s;
   return D.ismert_hibak.filter(function (h) {
     if (h.megszunt) return false;
-    if (h.kartya) return h.kartya === e.id && (!h.strong || h.strong === sel.s);
+    if (h.kartya) return h.kartya === e.id && (!h.strong || h.strong === s);
     return JELENTES_KARTYA.indexOf(e.id) >= 0 && h.strong === sel.s && (!h.ig || h.ig === sel.ig);
   });
 }
@@ -133,6 +147,7 @@ function tartalom(html, uresSzoveg) {
   var t = el("div", { class: "atest" + (van("FM22") ? "" : " halott") });
   if (html === null) { t.appendChild(el("p", { class: "halvany", text: uresSzoveg })); return t; }
   t.innerHTML = html;
+  jelolHiba(t);
   if (be("FM29")) QA("a[data-ig]", t).slice(0, 30).forEach(function (a) {
     var sz = szovegIg(a.getAttribute("data-ig"));
     if (sz) a.parentNode.insertBefore(el("small", { class: "versszov", text: sz }), a.nextSibling);
@@ -230,9 +245,10 @@ function elemValaszt(ig, n) {
   if (van("FM19")) lebego(ig, n);
 }
 function strongValaszt(s) {
-  Q("#reteg").hidden = true;
   var tal = null, igs = [SEL.ig].concat(VSORREND);
   igs.some(function (ig) { var t = VERS[ig].el.filter(function (x) { return x.s === s || x.lxx_s === s; })[0]; if (t) tal = { ig: ig, t: t }; return !!t; });
+  /* a teljes szólap csak akkor zárul be, ha van hová lépni */
+  if (tal || D.strongok[s]) Q("#reteg").hidden = true;
   if (tal) { valaszt(tal.ig, tal.t.n, s.charAt(0) === "G" ? s : tal.t.s, tal.ig !== SEL.ig); return; }
   if (D.strongok[s]) { valaszt(SEL.ig, null, s); return; }
   toast("nincs adat ehhez a szóhoz: " + s);
@@ -269,11 +285,12 @@ function lebego(ig, n) {
 }
 function szokartya(ig, t, gombbal) {
   var hibak = szoHiba(t.s, ig);
-  var st = D.strongok[t.s] || {};
+  var st = D.strongok[t.s] || {}, sz = irottSzo(ig, t);
   var d = el("div", { class: "szokartya" }, [
-    el("p", null, [el("span", { class: "he", lang: "he", dir: "rtl", text: t.a.replace(/\/+$/, "") }), " ", el("b", { text: t.s }), " ", el("span", { class: "halvany", text: t.k || "" })]),
-    el("p", null, [el("b", { text: itt(t) }), " ", el("span", { class: "halvany", text: t.jp.o === "szabaly" ? "ebben az összetételben; a szó magában: " + t.gl : t.jp.o === "egy_jelentes" ? "egyjelentésű szó" : "rövid jelentés" })]),
-    hibak.length ? el("p", null, [el("span", { class: "hibajel", text: "ismert hiba" }), " " + hibak.join("; ")]) : null,
+    el("p", null, [el("span", { class: "he", lang: "he", dir: "rtl", text: t.a.replace(/\/+$/, "") }), " ", el("b", { text: t.s }), " "]),
+    el("p", { class: "szokiejtes" }, sz.db > 1 ? ["Az egész szó: ", el("span", { class: "he", lang: "he", dir: "rtl", text: sz.a }), " · kiejtése: ", el("i", { text: sz.k || "nincs adat" })] : ["Kiejtése: ", el("i", { text: sz.k || "nincs adat" })]),
+    el("p", null, [el("b", null, jelentes(t.s, ig, itt(t))), " ", el("span", { class: "halvany", text: t.jp.o === "szabaly" ? "ebben az összetételben; a szó magában: " + t.gl : t.jp.o === "egy_jelentes" ? "egyjelentésű szó" : "rövid jelentés" })]),
+    hibak.length ? el("p", { class: "hibaleiras", text: "Ismert hiba: " + hibak.join("; ") }) : null,
     t.jp.o === "bdb_idezi" ? (t.jp.szoveg.length > 200
       ? el("details", null, [el("summary", { text: "A szótár ezt a verset idézi: " + t.jp.szoveg.slice(0, 120) + "…" }), el("p", { text: t.jp.szoveg })])
       : el("p", { text: "A szótár ezt a verset idézi: " + t.jp.szoveg })) : null,
@@ -286,7 +303,7 @@ function nevKartya(ig, n) {
   var t = elem(ig, n), st = D.strongok[t.s] || {}, f = Q("#felugro");
   f.textContent = "";
   f.appendChild(gomb("Bezárás", zarFelugro));
-  f.appendChild(el("h3", { text: "◆ " + (st.hu || t.gl) }));
+  f.appendChild(el("h3", null, ["◆ "].concat(jelentes(t.s, ig, st.hu || t.gl))));
   f.appendChild(el("p", null, [el("span", { class: "he", lang: "he", dir: "rtl", text: st.lemma || t.a }), " " + t.s + (st.kiejtes ? " · " + st.kiejtes : "") + (st.gyak ? " · " + st.gyak + "× a Bibliában" : "")]));
   f.hidden = false;
 }
@@ -322,7 +339,7 @@ function teljesLap(ig, n, s) {
   var r = Q("#reteg"), sel = { ig: ig, n: n, s: s }, st = D.strongok[s] || {};
   r.textContent = "";
   r.appendChild(gomb("Vissza a fejezethez", function () { r.hidden = true; }));
-  r.appendChild(el("h2", null, ["Szólap: ", el("span", { class: "he", text: st.lemma || s }), " " + s + (st.hu ? " · " + st.hu : "")]));
+  r.appendChild(el("h2", null, ["Szólap: ", el("span", { class: s.charAt(0) === "G" ? "gor" : "he", text: st.lemma || s }), " " + s + (st.hu ? " · " : "")].concat(jelentes(s, null, st.hu))));
   var ures = [];
   blokkLista().forEach(function (e) {
     if (hatokor(e) !== "szo" || !be(e.id)) return;
@@ -427,6 +444,7 @@ function kivonat(html, kulcs) {
   if (!KIV.has(kulcs)) {
     var d = new DOMParser().parseFromString(html, "text/html");
     QA("h3", d).forEach(function (x) { x.remove(); });
+    jelolHiba(d.body);
     var t = d.body.textContent.replace(/\s+/g, " ").trim();
     KIV.set(kulcs, t.length > 90 ? t.slice(0, 90) + "…" : t);
   }
@@ -469,10 +487,15 @@ function renderPanel() {
   var panel = Q("#panel"), gorg = panel.scrollTop;
   fej.textContent = ""; fs.textContent = ""; test.textContent = "";
   var st = D.strongok[SEL.s] || {};
-  fej.appendChild(el("div", null, [el("b", { text: SEL.ig }), SEL.s ? " · " : "", SEL.s ? el("span", { class: "he", text: t ? t.a.replace(/\/+$/, "") : st.lemma || "" }) : null, SEL.s ? " " + SEL.s + " " + (t && t.s === SEL.s ? itt(t) : st.hu || "") + " " : "", SEL.s ? hibaJel(SEL.s, t ? SEL.ig : null) : null]));
+  /* a fejlécben a kiválasztott szó alakja áll: héber elemnél az elem, görög szónál a vers görög alakja vagy a szótári alak */
+  if (SEL.s) {
+    var sajat = t && t.s === SEL.s, gor = SEL.s.charAt(0) === "G";
+    var alak = sajat ? t.a.replace(/\/+$/, "") : (gor && t && t.lxx_s === SEL.s && t.lxx) || st.lemma || "";
+    fej.appendChild(el("div", { class: "panel-szo" }, [el("b", { text: SEL.ig }), " · ", el("span", { class: gor ? "gor" : "he", lang: gor ? "grc" : "he", text: alak }), " " + SEL.s + " "].concat(jelentes(SEL.s, sajat ? SEL.ig : null, sajat ? itt(t) : st.hu))));
+  } else fej.appendChild(el("div", null, el("b", { text: SEL.ig })));
   if (van("FM23") && (ELOZMENY.szo.length || ELOZMENY.vers.length)) {
     var lg = el("div", { class: "gombsor" }, el("span", { class: "halvany", text: "Legutóbb:" }));
-    ELOZMENY.szo.slice(0, 5).forEach(function (y) { lg.appendChild(gomb([y.x.s + " " + ((D.strongok[y.x.s] || {}).hu || "") + " ", hibaJel(y.x.s)], function () { valaszt(y.x.ig, y.x.n, y.x.s, true); })); });
+    ELOZMENY.szo.slice(0, 5).forEach(function (y) { lg.appendChild(gomb([y.x.s + " "].concat(jelentes(y.x.s, null, szoHu(y.x.s))), function () { valaszt(y.x.ig, y.x.n, y.x.s, true); })); });
     ELOZMENY.vers.slice(0, 4).forEach(function (y) { lg.appendChild(gomb(y.x.ig, function () { odaugrik(y.x.ig); })); });
     fej.appendChild(lg);
   }
@@ -550,10 +573,13 @@ function kerdesFul(test) {
 }
 function elemzesFul(test) {
   var v = VERS[SEL.ig];
-  var t = el("table", { class: "elemzes" }, el("tr", null, ["Alak", "Kiejtés", "Strong", "Jelentés", "Nyelvtan", "LXX", "Károli"].map(function (x) { return el("th", { text: x }); })));
+  var t = el("table", { class: "elemzes" }, el("tr", null, ["Írott szó és kiejtése", "Eleme", "Strong", "Jelentés", "Nyelvtan", "LXX", "Károli"].map(function (x) { return el("th", { text: x }); })));
+  var elozo = null;
   v.el.forEach(function (x) {
-    t.appendChild(el("tr", null, [el("td", { class: "he", lang: "he", dir: "rtl", text: x.a.replace(/\/+$/, "") }), el("td", { text: x.k }), el("td", null, el("a", { class: "ref", "data-strong": x.s, text: x.s })),
-      el("td", null, [itt(x), " ", hibaJel(x.s, v.ig)]), el("td", { text: x.mf }), el("td", { lang: "grc", text: x.lxx || "" }), el("td", { text: parhu(v.ig, x) })]));
+    var sz = irottSzo(v.ig, x), uj = x.g !== elozo;
+    elozo = x.g;
+    t.appendChild(el("tr", null, [el("td", null, uj ? [el("span", { class: "he", lang: "he", dir: "rtl", text: sz.a }), " " + (sz.k || "—")] : ""), el("td", { class: "he", lang: "he", dir: "rtl", text: x.a.replace(/\/+$/, "") }), el("td", null, el("a", { class: "ref", "data-strong": x.s, text: x.s })),
+      el("td", null, jelentes(x.s, v.ig, itt(x))), el("td", { text: x.mf }), el("td", { lang: "grc", text: x.lxx || "" }), el("td", { text: parhu(v.ig, x) })]));
   });
   test.appendChild(el("p", { text: v.ig + ": szavankénti táblázat" }));
   test.appendChild(el("div", { class: "szeles" }, t));
@@ -584,8 +610,10 @@ function kwicFul(test) {
     if (van("FM40") && KW.parnelkul && r.karoli) return false;
     return Object.keys(szur).every(function (t) { return !szur[t] || ertek(r, t) === szur[t]; });
   });
-  test.appendChild(el("p", { text: SEL.s + " " + ((D.strongok[SEL.s] || {}).hu || "") + " · " + sorok.length + " / " + mind.length + " sor" }));
-  if (k.ossz > mind.length) test.appendChild(el("p", { class: "halvany", text: "csak az első " + mind.length + " az összesből (" + k.ossz + ")" }));
+  test.appendChild(el("p", null, [SEL.s + " "].concat(jelentes(SEL.s, null, szoHu(SEL.s)), mind.length ? " · " + sorok.length + " / " + mind.length + " sor" : "")));
+  if (!mind.length) { test.appendChild(el("p", { class: "halvany", text: "Ennek a Strong-számnak nincs külön előfordulás-listája: ragozott alak száma, a szó a szótári alakjának számánál van számolva." })); return; }
+  if (k.reszek) test.appendChild(el("p", { class: "halvany", text: "Előfordulás: " + k.reszek.map(function (r) { return r.nev + " " + r.ossz + (r.ossz > r.db ? " (itt az első " + r.db + ")" : ""); }).join(", ") }));
+  else if (k.ossz > mind.length) test.appendChild(el("p", { class: "halvany", text: "csak az első " + mind.length + " az összesből (" + k.ossz + ")" }));
   if (van("FM36")) {
     var sz = el("div", { class: "kw-szuro" });
     TENGELY.forEach(function (t) {
@@ -631,7 +659,7 @@ function kwicFul(test) {
   lathato.forEach(function (r) {
     var d = el("div", { class: "kw-sor" }, [el("a", { class: "ref", "data-ig": r.ig, text: r.ig }), " "]);
     ["karoli", "alak", "mf", "lxx"].forEach(function (x) {
-      if (KW.oszl[x] && r[x]) d.appendChild(el("span", { class: x === "alak" ? "he" : "halvany", lang: x === "alak" ? "he" : null, text: " " + r[x] + " " }));
+      if (KW.oszl[x] && r[x]) d.appendChild(el("span", { class: x !== "alak" ? "halvany" : SEL.s.charAt(0) === "G" ? "gor" : "he", lang: x !== "alak" ? null : SEL.s.charAt(0) === "G" ? "grc" : "he", text: " " + r[x] + " " }));
     });
     d.appendChild(el("div", null, kornyezet(r)));
     if (van("FM41")) {
@@ -783,11 +811,11 @@ function gyorsTalalat(q) {
   }
   if (van("FM4") && /^[hg]\d{1,4}$/i.test(q)) {
     var s = q.charAt(0).toUpperCase() + ("0000" + q.slice(1)).slice(-4);
-    ki.push(D.strongok[s] ? talalat("Szó: " + s + " " + (D.strongok[s].hu || ""), function () { strongValaszt(s); }) : el("span", { class: "halvany", text: s + ": nincs adat ehhez a fejezethez" }));
+    ki.push(D.strongok[s] ? talalat(["Szó: " + s + " "].concat(jelentes(s, null, szoHu(s))), function () { strongValaszt(s); }) : el("span", { class: "halvany", text: s + ": nincs adat ehhez a fejezethez" }));
   }
   if (van("FM5") && q.length > 1) {
-    Object.keys(D.strongok).filter(function (s) { return (D.strongok[s].hu || "").toLowerCase().indexOf(q.toLowerCase()) >= 0; }).slice(0, 6).forEach(function (s) {
-      ki.push(talalat("Jelentés: " + D.strongok[s].hu + " (" + s + ")", function () { strongValaszt(s); }));
+    Object.keys(D.strongok).filter(function (s) { return szoHu(s).toLowerCase().indexOf(q.toLowerCase()) >= 0; }).slice(0, 6).forEach(function (s) {
+      ki.push(talalat(["Jelentés: "].concat(jelentes(s, null, szoHu(s)), " (" + s + ")"), function () { strongValaszt(s); }));
     });
   }
   if (van("FM6")) ki.push(el("span", { class: "halvany", text: "Motívum: nincs adat ehhez a fejezethez" }));
@@ -869,10 +897,10 @@ function kalauz() {
   var max = Math.max.apply(null, d.kulcsszavak.map(function (x) { return x.db; }).concat([1]));
   kartya("Kulcsszavak", el("div", null, d.kulcsszavak.map(function (x) {
     var i = el("i"); i.style.width = Math.round(70 * x.db / max) + "px";
-    return gomb([x.hu + " ", i, " " + x.db + " ", hibaJel(x.s)], function () { strongValaszt(x.s); }, { class: "sav-gomb" });
+    return gomb(jelentes(x.s, null, x.hu).concat(" ", i, " " + x.db), function () { strongValaszt(x.s); }, { class: "sav-gomb" });
   })));
-  kartya("Nevek", el("div", { class: "gombsor" }, d.nevek.map(function (x) { return gomb("◆ " + x.hu, function () { strongValaszt(x.s); }); })));
-  kartya("Ritka szavak", el("div", { class: "gombsor" }, d.ritka_szavak.map(function (x) { return gomb([x.hu + " (" + x.gyak + "×) ", hibaJel(x.s)], function () { strongValaszt(x.s); }); })));
+  kartya("Nevek", el("div", { class: "gombsor" }, d.nevek.map(function (x) { return gomb(["◆ "].concat(jelentes(x.s, null, x.hu)), function () { strongValaszt(x.s); }); })));
+  kartya("Ritka szavak", el("div", { class: "gombsor" }, d.ritka_szavak.map(function (x) { return gomb(jelentes(x.s, null, x.hu).concat(" (" + x.gyak + "×)"), function () { strongValaszt(x.s); }); })));
   kartya("Hivatkozások", el("div", null, [el("p", { text: "Károli-kereszthivatkozás: " + d.kh_ossz + " · TSK: " + d.tsk_ossz }),
     d.sajat_hivatkozas && d.sajat_hivatkozas.length ? el("ul", null, d.sajat_hivatkozas.map(function (x) { return el("li", { text: typeof x === "string" ? x : JSON.stringify(x) }); })) : el("p", { class: "halvany", text: "Saját hivatkozás: nincs adat ehhez a fejezethez" })]));
   kartya("Versszám-eltérés", d.versszam_elteres && d.versszam_elteres.length ? el("ul", null, d.versszam_elteres.map(function (x) { return el("li", { text: x.ig + (x.kjv ? " · King James: " + x.kjv : "") + (x.mt ? " · héber Biblia: " + x.mt : "") }); })) : el("p", { class: "halvany", text: "nincs adat ehhez a fejezethez" }));
