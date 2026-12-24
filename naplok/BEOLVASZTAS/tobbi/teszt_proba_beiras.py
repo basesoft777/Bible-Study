@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""KI23.3: a `proba_beiras.py` félbeszakadt beírásnál hangosan szól (a független ellenőr 11. tétele).
+"""KI23.3: a `proba_beiras.py` félbeszakadt beírásnál hangosan szól (a független ellenőr 11. tétele), és az egymást átfedő
+foltok sem az előfeltételeknél, sem az alkalmazásnál nem mennek át (mind vagy semmi).
 
 Ideiglenes repóban fut, a foltok és a beírás lépései helyettesítve; a repóba nem ír.
 
@@ -91,6 +92,60 @@ class FelbeszakadtBeiras(unittest.TestCase):
         self.assertEqual((kod, hivas), (1, []), err)
         self.assertIn('csak tiszta', err)
         self.assertNotIn('git -C', err, 'nem ajánlhatja a kézi módosítás eldobását')
+
+
+class AtfedoFoltok(unittest.TestCase):
+    """Két folt ugyanazt a sort írja: külön-külön mindkettő illik, együtt nem. A repó a vezérszkript előfeltételeinek
+    a minimumát hordozza; a lista- és tartalomellenőrzések helyettesítve."""
+
+    def setUp(self):
+        self._d = tempfile.TemporaryDirectory()
+        self.addCleanup(self._d.cleanup)
+        self.g = os.path.join(self._d.name, 'repo')
+        os.makedirs(self.g)
+        self.ir('a.txt', 'elso\nmasodik\nharmadik\n')
+        self.ir(P.LSJ, 'Strong_padded\t%s\n' % P.LSJ_MEZO)
+        self.ir(P.VM_JAV, 'fej\n' + 'x\n' * P.VM_DB)
+        for argv in (['init', '-q'], ['config', 'core.autocrlf', 'false'], ['add', '-A'],
+                     ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '-m', 'alap']):
+            self.git(*argv)
+        self.foltok = []
+        for n, szoveg in enumerate(('egyik', 'masik'), 1):
+            self.ir('a.txt', 'elso\n%s\nharmadik\n' % szoveg)
+            rel = '%s/folt/%d.patch' % (P.T, n)
+            self.ir(rel, self.git('diff', '--', 'a.txt'))
+            self.git('checkout', '-q', 'a.txt')
+            self.foltok.append(P.ut(self.g, rel))
+        self.git('add', '-A')
+        self.git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '-m', 'foltok')
+
+    git = FelbeszakadtBeiras.git
+    ir = FelbeszakadtBeiras.ir
+
+    def tartalom(self):
+        with open(os.path.join(self.g, 'a.txt'), encoding='utf-8') as f:
+            return f.read()
+
+    def test_az_elofeltetel_kiszuri_az_atfedest(self):
+        for p in self.foltok:                       # egyenként mindkettő illik: az átfedés a hiba
+            self.git('apply', '--check', p)
+        hamis = mock.MagicMock()
+        hamis.modul_hash = lambda s: ''
+        with mock.patch.dict(sys.modules, {'lsj_forras_javit': hamis}), \
+                mock.patch.object(P, 'fej_alap', lambda g, nev: ('HEAD', [])), \
+                mock.patch.object(P, 'jav_sorok', lambda g: ([], {}, 0)), \
+                mock.patch.object(P, 'lsj_cellak', lambda g: {}), \
+                mock.patch.object(P, 'lsj_strongok', lambda g: ([], [])), \
+                mock.patch.object(P, 'futtat', lambda g, *a: ''):
+            with self.assertRaisesRegex(P.Allj, 'foltok nem alkalmazhatók'):
+                P.elofeltetelek(self.g)
+
+    def test_az_alkalmazas_mind_vagy_semmi(self):
+        with mock.patch.object(P, 'moduljai', side_effect=AssertionError('a foltok után nem lett volna szabad menni')):
+            with self.assertRaises(P.Allj):
+                P.beir(self.g, self.foltok)
+        self.assertEqual(self.tartalom(), 'elso\nmasodik\nharmadik\n', 'az első folt sem maradhat alkalmazva')
+        self.assertEqual(self.git('status', '--porcelain', '-uall'), '')
 
 
 if __name__ == '__main__':

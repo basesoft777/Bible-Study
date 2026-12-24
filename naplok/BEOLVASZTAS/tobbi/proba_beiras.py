@@ -7,10 +7,11 @@
 
 Minden bemenet a `--gyoker` fájából jön, a listák és a `folt/*.patch` is. Eltérő alapnál semmi nem íródik: minden
 listatábla bájtra a lista `alap=` commitjában álló legyen, a két javítótábla a mai állapotban, a naplóhelyek üresek, a
-foltok alkalmazhatók. A kimenet determinisztikus (a futás idejét semmi nem írja be).
+foltok EGYÜTT alkalmazhatók (egy bemenetben: az egymást átfedő foltok is kibuknak; alkalmazás mind vagy semmi). A
+kimenet determinisztikus (a futás idejét semmi nem írja be).
 
 Lépések: 1. foltok · 2. LSJ-csere (közös beolvasztó) · 3. LSJ-kiürítés (saját sornapló) · 4. `lsj_forras_javitas`
-`modul_hash` · 5. LXX-csere (közös beolvasztó) és a híd (saját sornapló) · 6. versmegfeleltetés javítótáblájának
+`modul_hash` és a hibás Perseus-előtag javítása a javítótáblában (DT-F241kac) · 5. LXX-csere (közös beolvasztó) és a híd (saját sornapló) · 6. versmegfeleltetés javítótáblájának
 kiürítése · 7. Károli-kereszthivatkozás (saját sornapló) · 8. utómérés és a két őr. A közös beolvasztón kívüli
 változásokat a lánc mappájának `kieg.tsv`-je (`fajl`, `kulcs`) sorolja fel a minőségőrnek.
 
@@ -99,6 +100,23 @@ def beolvaszt(g, nev, lanc):
         raise Allj('%s: elutasított sor' % nev)
 
 
+def foltok_bemenet(foltok):
+    """Az összes folt egy bemenetben. A `git apply` több fájlargumentummal folt-onként ír és ellenőriz (a `--check` nem
+    látja, hogy két folt ugyanazt a részt írja, az alkalmazás pedig félig marad); egy bemenetben mind vagy semmi."""
+    ki = []
+    for p in foltok:
+        with open(p, 'rb') as f:
+            b = f.read()
+        ki.append(b if b.endswith(b'\n') else b + b'\n')
+    return b''.join(ki)
+
+
+def foltok_git(g, foltok, *argv):
+    """`git apply` az összefűzött foltokra; -> a lefutott folyamat."""
+    return subprocess.run(['git', '-C', g, 'apply'] + list(argv) + ['-'], input=foltok_bemenet(foltok),
+                          capture_output=True)
+
+
 def moduljai(g):
     """A `g` fa eszközei (a foltok után importálandó)."""
     for rel in ('eszkozok', 'eszkozok/beolvaszto', 'eszkozok/minoseg'):
@@ -147,7 +165,7 @@ def lsj_cellak(g):
 
 
 def lsj_strongok(g):
-    """(a 255 csere Strongjai, a 652 kiürítés Strongjai) a listákból."""
+    """(az LSJ-csere Strongjai, a kiürítés Strongjai) a listákból."""
     ki = []
     for nev in ('lsj_csere_irhato.tsv', 'lsj_potszoveg_csere.tsv'):
         adat = [s for s in bajt(g, '%s/%s' % (T, nev)).decode('utf-8').split('\n') if s and not s.startswith('#')]
@@ -189,7 +207,7 @@ def elofeltetelek(g):
     if not foltok:
         baj.append('nincs folt: %s/folt/' % T)
     else:
-        r = subprocess.run(['git', '-C', g, 'apply', '--check'] + foltok, capture_output=True)
+        r = foltok_git(g, foltok, '--check')
         if r.returncode:
             baj.append('a foltok nem alkalmazhatók: %s' % r.stderr.decode('utf-8', 'replace').strip())
     if baj:
@@ -254,20 +272,55 @@ def kieg(M, g, lanc, rel, regi, uj, csak=None):
     print('%s/kieg.tsv: %s, %d kulcs' % (lanc, rel, len(kulcsok)))
 
 
+def elotag_javitas(g, strongok):
+    """DT-F241kac: a javítótábla `szoveg` és `indoklas` mezőjében ugyanaz az előtag-javítás, ami a csere-listában
+    áll (különben a javítótábla a beírt cella helyére a hibás szöveget tenné vissza)."""
+    import lsj_elotag as EL
+    sorok, index, _h = jav_sorok(g)
+    fej = next(s for s in sorok if s and not s.startswith('#')).split('\t')
+    i, j = fej.index('szoveg'), fej.index('indoklas')
+    erintett = sorted(set(EL.javitasok()) & set(strongok))
+    for strong in erintett:
+        m = sorok[index[strong]].split('\t')
+        m[i], m[j] = EL.javit(strong, m[i]), EL.indoklas(strong, m[j])
+        sorok[index[strong]] = '\t'.join(m)
+    ir_bajt(g, LSJ_JAV, '\n'.join(sorok).encode('utf-8'))
+    print('lsj_forras_javitas: előtag javítva %d sorban: %s' % (len(erintett), ' '.join(erintett)))
+
+
+def jav_cella_egyezes(g, strongok):
+    """A beírt cella a javítótábla szövege (jelzéssel): a `sqlite_epit` az `lsj` tábla építésekor ezt teszi a helyére."""
+    sorok, index, _h = jav_sorok(g)
+    fej = next(s for s in sorok if s and not s.startswith('#')).split('\t')
+    i, j = fej.index('szoveg'), fej.index('jelzes')
+    cellak = lsj_cellak(g)
+    elter = []
+    for strong in strongok:
+        m = sorok[index[strong]].split('\t')
+        if (m[j] + ' ' if m[j] else '') + m[i] != cellak[strong]:
+            elter.append(strong)
+    if elter:
+        raise Allj('a javítótábla szövege eltér a beírt cellától: %d Strong: %s' % (len(elter), ' '.join(elter[:20])))
+    print('javítótábla = beírt cella: %d/%d' % (len(strongok), len(strongok)))
+
+
 def beir(g, foltok):
-    git(g, 'apply', *foltok)
+    r = foltok_git(g, foltok)
+    if r.returncode:
+        raise Allj('a foltok nem alkalmazhatók: %s' % r.stderr.decode('utf-8', 'replace').strip())
     print('foltok: %s' % ', '.join(os.path.basename(p) for p in foltok))
     B, LJ, M = moduljai(g)
     beolvaszt(g, 'lsj_csere_irhato.tsv', 'lsj')
-    csere255, urit652 = lsj_strongok(g)
+    csere_s, urit_s = lsj_strongok(g)
     # `alap` = HEAD (mint a beolvasztónál): a négy szám a régi állapotot ezen a fán méri, ehhez kell az olvasó kódja is
     kiurit(B, g, git(g, 'rev-parse', 'HEAD').decode('ascii').strip())
 
     regi_jav = bajt(g, LSJ_JAV)
-    modul_hashek(LJ, g, csere255 + urit652)
+    modul_hashek(LJ, g, csere_s + urit_s)
+    elotag_javitas(g, csere_s)
     uj_jav = bajt(g, LSJ_JAV)
-    kieg(M, g, 'lsj', LSJ_JAV, regi_jav, uj_jav, csak=set(csere255))
-    kieg(M, g, 'lsj_uritett', LSJ_JAV, regi_jav, uj_jav, csak=set(urit652))
+    kieg(M, g, 'lsj', LSJ_JAV, regi_jav, uj_jav, csak=set(csere_s))
+    kieg(M, g, 'lsj_uritett', LSJ_JAV, regi_jav, uj_jav, csak=set(urit_s))
 
     beolvaszt(g, 'lxx_csere_irhato.tsv', 'lxx')
     regi = bajt(g, HID)
@@ -293,6 +346,7 @@ def ellenoriz(g):
     naplok = ['naplok/BEOLVASZTAS/%s/naplo.tsv' % n for n in NAPLOK]
     for n in naplok:
         futtat(g, 'eszkozok/beolvaszto/beolvaszt.py', 'utomeres', n, '--archivum-nelkul', '--gyoker', g)
+    jav_cella_egyezes(g, lsj_strongok(g)[0])
     futtat(g, '%s/versmegf_zar.py' % T, '--ellenoriz')
     futtat(g, 'eszkozok/lsj_forras_javit.py', '--ellenoriz')
     futtat(g, 'eszkozok/teszt_sornaplok.py')
