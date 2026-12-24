@@ -123,6 +123,8 @@ A szerkesztő döntése (2026-12-22: „mehet igy”): a géppel újraszámolhat
 
 - `adat/bdb_szakaszok.tsv` `szoveg` és `adat/forditasok.tsv` `forditas_hu` (`szotar=BDB`), F241-KI23.9: `maqqef_rafe` (a kötőjel helyére került rafe, az F105 `maqqef_javit` szerint) és `seol_atiras` („Sh®°ôl” → angolul „Sheʾôl”, magyarul „Seól”). Ezek cseréje változatlan környezetet is hordozhat, de csak teljes szerkesztést tartalmazhat. A BDB-ág naplójában 1909 angol és 2207 magyar, ill. 34 és 23 cserét adnak ki bájtra (`scope=bdb_pr/naplo.tsv | forras=alaki_szabalyok.szabaly_szerint a cella akkori szövegén | ts=2026-12-23`).
 
+**Rövidítőjel (`rovidites_jel`, F241-KI23.18; a kapitány döntése: KI23_7 4. pont).** Hatóköre a két BDB-nyelvi cella (mint a `maqqef_rafe`). A KI23.7 `jelek.py` szabályának másolata: a szó elején álló ׳ a rövidített szó végére, a G0–G3 csoportban, csak címszó- (Strong-szótár, a szócikk `fej` sorainak első szava) vagy Jahve-tanúval („י׳”, DT-F131z). A lap és az olvasó ütköző helye (X1), az egyik szabály sem mozdította hely (X2), a két egymás utáni elcsúszott jel (X11) és az olyan hely, ahol a jel a szó belsejébe kerülne (X13: a betű után kantillációs jel folytatja a szót), sosem megy be; a `jelek.py` `I1`, `J1`, X-írásjel sorai nem ide tartoznak. Csoportonként és táblánként csak akkor lép, ha az `alaki_mintak.tsv`-ben legalább 50 soros, 98%-os vak minta áll, a `meres_naplo` szövegében a `helyes/osszes` alakkal (D62 4.). Ma nincs ilyen sor, ezért a szabály semmit nem enged be. A címszó a lánc mai táblaállapotából és a `konkordancia/Strong_szotar.tsv` alapcommitbeli tartalmából számolódik.
+
 A beolvasztó a cella akkori szövegéből maga számolja újra a szabályt, és csak a helyre és bájtra azonos cserét engedi be; a visszajátszás és az utómérés ugyanezt minden alaki naplósoron megismétli. Okkódok: `alaki_ismeretlen`, `alaki_hatokor`, `alaki_nem_szabaly`.
 
 Nem alaki, bár a lapgen ma szabályból végzi, ezért két tanút kér:
@@ -159,7 +161,7 @@ A gép a csere tartalmát is nézi. **Megtartott változás**, bármelyik megtar
 **Pótló sorok** (`fajta` = `szarmaztatott`, `pozicio` = 0, `vonatkozik` üres, `regi` a teljes mai cella, üres is lehet, `indok` kötelező):
 
 - `ok` = `metaadat`: csak a `bdb_szakaszok.tsv` `belso_fejek` (csak a pozíciók változhatnak, és mindegyik a jelére mutasson a javított szövegben) és a `forditasok.tsv` BDB-sorainak `megjegyzes` mezője (csak bővülhet, „<régi>; <új>”).
-- A `belso_fejek` pozícióit az `utomeres` a végső szövegen is méri, a lánc minden írt szakaszán. A `visszavon` és a lánc új cseréje a pozíciót maga követi: a kiváltó sor után `ok` = `belso_fejek` származtatott sort ír, amelyet a visszajátszás újraszámol. Ez a javítás egyetlen útja; kézzel írt érték bukik.
+- A `belso_fejek` pozícióit az `utomeres` a végső szövegen is méri, a lánc minden írt szakaszán, és a kiírás is megáll, ha egy írt szakasz mezője a végső szövegben nem a jelére mutat (F241-KI23.18). A `visszavon` és **bármely** lánc új cseréje a pozíciót maga követi: a kiváltó sor után `ok` = `belso_fejek` származtatott sort ír, amelyet a visszajátszás újraszámol. Ez a javítás egyetlen útja; kézzel írt érték bukik.
 - `ok` = `forras_hash_potlas`: a BDB-szakasz fordításának `forras_hash`-e, ha a kiinduló érték nem a szakaszé volt; az `uj` a szakasz akkori SHA-1-e, és a szakaszt a láncnak előtte írnia kellett.
 
 A minőségőr M5 próbája (`eszkozok/minoseg/minoseg.py`) a rögzített napló érvényes átemelt cseréinek helyén álló szópárt a Macula igazolása nélkül is elfogadja, és a számukat kiírja.
@@ -228,7 +230,7 @@ Alapértelmezett helye: `<gyoker>/naplok/BEOLVASZTAS/<lánc>/naplo.tsv`. Első s
 
 `azon, lanc, fajta, tabla, kulcs, mezo, pozicio, regi, uj, ok, tanuk, indok, proveniencia, vonatkozik`
 
-`fajta`: `csere` / `visszavonas` / `szarmaztatott`. A napló csak bővül. A `szarmaztatott` sor a `forditasok.tsv` `forras_hash`-ét követi, ha egy szakasz `szoveg` vagy `jel` mezője változik; a motor állítja elő, bemenetként nem adható meg. Cserénél a hash akkor frissül, ha a régi érték a szakasz SHA-1-e volt. Visszavonás után a hash az, ami a lánc kiinduló állapotából csak az élő (vissza nem vont) cseréket sorban alkalmazva állna elő.
+`fajta`: `csere` / `visszavonas` / `szarmaztatott`. A napló csak bővül. A `szarmaztatott` sor a `forditasok.tsv` `forras_hash`-ét követi, ha egy szakasz `szoveg` vagy `jel` mezője változik; a motor állítja elő, bemenetként nem adható meg. Cserénél a hash akkor frissül, ha a régi érték a szakasz SHA-1-e volt. Visszavonás után a hash az, ami a lánc kiinduló állapotából csak az élő (vissza nem vont) cseréket sorban alkalmazva állna elő. Egy kivétel (F241-KI23.18): ha a fordítás a visszavonás előtt a szakaszéval egyezett, de a hash-ét a lánc egyetlen sora sem írta (a lánc alapjában már a javított szöveghez kötődött), a `visszavon` a hash-t a visszavont szakaszhoz igazítja, `ok` = `forras_hash_visszavonas` származtatott sorral. A sor csak a géppel számolt lehet; a korábbi visszavonások e sor nélkül is visszajátszhatók.
 
 ## Visszavonás
 
