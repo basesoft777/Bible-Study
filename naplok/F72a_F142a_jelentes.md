@@ -67,6 +67,8 @@ A brief a hatókör bővítése előtt kérdést kér, ezért ezek változatlano
 4. **A `teszt_bdb_aram_potlas.py` bukik:** a BDB9285-öt az alias-táblában tiltja, pedig az F72 beemelte.
 5. **Ismeretlen könyvre a `tsk`, a `gerinc` és a `scan --szakasz`** (`Xyz 3:3`), a `tsk` a STEPBible-alakra is (`Gen.1.1`), n=0 proveniencia-sort ír hiba helyett. Ugyanaz a hibafajta, mint az N-F142a, de nem a `Sir`-é.
 
+**A 2. ellenőrzés után:** az E32 HIBA (a `9dcee78` átírta a proveniencia-sort, benne a régi `DT-F57f` helyőrzővel) javítva (`2ade202`): a sor bájtra az eredeti. Formai tétel, új ellenőri kör nem kell hozzá; a kapu igazolja. Az E56 változatlanul a szerkesztőre vár.
+
 ## Független ellenőrzés — 1. ellenőrzés
 
 ELTÉRÉS: 2 tétel
@@ -118,3 +120,41 @@ ELTÉRÉS: 2 tétel
 2. **A `tsk "Sir 24,5"`, `"Sir 24.5"` és `"Sir 4:1–6:3"` továbbra is n=0 proveniencia-sort ír**, rc=0-val, a Siralmakra szóló téves figyelmeztetéssel. A tesztben egyik alak sem szerepel.
 
 **Megjegyzés, nem eltérés.** Az `--alias` a megtartott sort akkor is bent hagyja, ha a kulcsa közben saját sort kapott a fő táblában: az `alias_szetvalogat` (`bdb_strong_potlas.py:352`) az ilyen Strongot kihagyja, így nincs ütközés. A brief csak az újonnan számolt kulcsokkal való ütközést kérte. Ma nincs ilyen sor: a `teszt_bdb_aram_beemeles.py` (`:55`) zöld, és mind a 164 kulcsra ellenőrzi, hogy nincs a fő táblában.
+
+## Független ellenőrzés — 2. ellenőrzés
+
+ELTÉRÉS: 2 tétel
+
+**Brief:** nincs fájl (a szerkesztő szövege az 1. ellenőrzés hívásában: N-F72a és N-F142a) · **Tartomány:** a különbség `f1f72c5..3d59e31e5`, a teljes `bf0a997..3d59e31e5` · **Szint:** teljes · **CI:** nincs futás; helyette a `push_elott.py` kimenete a `3d59e31e` fejen (`kapu2.txt`, már nem sekély klón). A `kapu2.txt` végén záró összegző sort nem láttam; az utolsó olvasott sor az F282-kapu, addig egyetlen HIBA-lépés van benne (`futtat.py`).
+
+| pont | eredmény | fájl:sor | parancs / indok |
+|---|---|---|---|
+| 0. modell | OK | — | ellenőr: kért `opus`, tényleges Claude Opus 5.6 (`claude-opus-5-6`). A tartomány mind a hat commitjának trailere Opus 5.6 (`git log --format=%(trailers…) bf0a997..3d59e31e5`) |
+| code-review (`medium f1f72c5..3d59e31e5`) | OK | — | üres leletlista |
+| Az 1. ellenőrzés 2. eltérése (vesszős, pontos, nagykötőjeles `Sir`) | OK, megoldva | `eszkozok/lekerdez.py:171-183` | `python eszkozok/lekerdez.py <alparancs> …` a `Sir 24,5`, `Sir 24.5`, `Sir 4:1–6:3` alakra mind az öt alparancson: `hiba: …`, rc=1, proveniencia-sor nélkül. A `tsk`-n további alakok is hibát adnak: `Sir 4:1—6:3`, `Sir 4,1-6,3`, `Sir 24.5-7`, `Sir 1–24`, `Sir 024:5` |
+| Nem hibázik-e túl sokat az új szűrő | OK | `eszkozok/lekerdez.py:175-182` | `tsk` a `Sir 2,8`, `Sir 2:8-10`, `Sir 2:8–10`, `Sir 2,8-10`, `Sir 2:8,10`, `Sir 1:20-2:8`, `Sir 5` alakra rc=0 és figyelmeztetés. `gerinc` és `scan` a `Sir 2:8-10`-re n=14, ill. n=2 |
+| `Sir 2:8` és `JSir 2:8` változatlan | OK | `adat/auditok.tsv:169-171` | `lxx-hid` n=24, `tsk` n=15, `karoli` n=1, mint a rögzített sorokban; `tsk "JSir 2:8"` n=15, figyelmeztetés nélkül |
+| Az új tesztek | OK | `eszkozok/teszt_lekerdez_sir.py:152-181` | `teszt_lekerdez_sir.py` → `Ran 19 tests … OK`; a hibát adó lista mind a három hiányzó alakot tartalmazza, alparancsonként. `teszt_lekerdez_naplo.py` 8, `teszt_bdb_strong_alias.py` 8, `teszt_strong_util.py` 24, `teszt_szo_eredet.py` 20: OK |
+| A javítókör tesztje a `bd0a6b6` kódján bukik | OK, a diffből levezetve | `naplok/F72a_F142a_jelentes.md:41` | a régi `_sir_sirak` a `24,5`-re hamisat adott; ezt az 1. ellenőrzés futtatással mérte (rc=0, n=0). A „2 teszt” számot nem futtattam |
+| Az 1. ellenőrzés 1. eltérése (E56) | **ELTÉRÉS**, nyitva | `adat/lap_hibaszam.tsv:0` | `kapu2.txt`: `E56 (HIBA: 1)`, F1, ugyanaz a két fájl (`eszkozok/lekerdez.py`, `konkordancia/BDB_teljes_unabridged_README.md`). A jelentés már kimondja (`naplok/F72a_F142a_jelentes.md:47-49`), a feloldás a szerkesztő döntése |
+| E32 a teljes tartományon | **ELTÉRÉS**, új lelet | `eszkozok/bdb_strong_potlas.py:725` | `kapu2.txt`: `E32 (HIBA: 1, JELENTES: 11)`: a `DT-F57f` kiosztott helyőrző (DT42) string-literálban áll. A szöveg régi, de a sort a `9dcee78` átírta (`git diff bf0a997..3d59e31e5`: `-`/`+` pár), ezért a kapu most erre a PR-ra jelzi; a CI-ben is HIBA (`eszkozok/ellenorzes/szabalyok.py:3207`). Az 1. ellenőrzés ezt nem találta meg: az akkori kapu csak az E56-ot jelezte, valószínűleg a sekély klón miatt, mert a kiosztó commit (`53aa8b801`, 2026-10-05) korábbi a klón akkori kezdeténél (2026-12-21). A jelentés nem említi |
+| Az 1. ellenőrzés két környezeti HIBÁ-ja | OK, megszűnt | — | `kapu2.txt`: `RENDBEN teszt_lepes_jelzes.py`, `RENDBEN F282 …`; tehát valóban a sekély klón okozta |
+| E1 (`ellenoriz.py`) | OK | — | `kapu2.txt`: `RENDBEN E1 (ellenoriz.py)` |
+| `NYITOTT_FELADATOK.md` | OK | `NYITOTT_FELADATOK.md:37` | a különbség egyetlen sora a `9dbe88d` hash hozzáadása; a commit a tartományban van |
+| A jelentés: a bemásolt 1. ellenőrzés szó szerinti | OK | `naplok/F72a_F142a_jelentes.md:70-120` | `git diff --no-index --numstat <ellenor_…_1.md> <jelentés>` → `71 0`: törölt vagy módosított sor nincs |
+| A jelentés: az akadályok felsorolása | hiányos, az E32-tételhez tartozik | `naplok/F72a_F142a_jelentes.md:49` | csak az E56-ot nevezi meg HIBA-ként |
+| A1–A2 | OK | `naplok/F72a_F142a_jelentes.md:8`, `NYITOTT_FELADATOK.md:37,64` | a két lezárt tétel kódja a tartományban van |
+| A3–A5 | nem érintett | — | nincs párhuzam, Remez/Sod réteg, nevesített tanító |
+| A6 (E12–E15) | OK | — | a `kapu2.txt` HIBA-ként csak az E32-t és az E56-ot sorolja |
+| 1. kiszűrt vagy törölt sorok | OK | — | adatsor nem törlődött |
+| 2. kulcstartomány | nem érintett | — | adattábla nem változott |
+| 3. a „nulla-diff” hatóköre | OK | — | `git diff --numstat bf0a997..3d59e31e5 -- '*.tsv' lexikon nyilt_mag eszkozok/nave_bontas.py` üres |
+| 4. adattáblák Δ-ja (E17) | OK | — | egyetlen `.tsv` sincs a diffben, Δ = 0 |
+| 5. a brief tiltásai (tábla, lap, merge) | OK | — | nem sérült; a munkafa tiszta (`git diff --stat` üres) |
+
+**ELTÉRÉS-ek súlyossági sorrendben**
+
+1. **E56 (nyitva):** szerkesztői döntés nélkül a PR a CI-n megbukik.
+2. **E32 (új, kis javítás):** `eszkozok/bdb_strong_potlas.py:725`. A kapu két kijáratot ad. Az `# e32-kihagy` jelölés a sorban a proveniencia szövegét érintetlenül hagyja. A `DT42`-re írás viszont a 296 saját sor provenienciáját megváltoztatná a következő `--alias` futáskor, és a `test_azonos_idobelyeggel_a_tabla_bajtra_azonos` tesztet elbuktatná. A jelentés akadály-szakaszába is be kell kerülnie, ha nem javul.
+
+**Megjegyzés, nem eltérés.** A `tsk` a `sir 24:5`, a `Sir24:5` és a `Sir 2:8; 24:5` alakra ma is n=0 proveniencia-sort ír. Az első kettőt a szűrő nem ismeri fel `Sir`-nek; ez az ismeretlen könyvnév általános esete, amelyet a jelentés 5. nyitott pontja már leír. A harmadik több igehelyet ad egy olyan parancsnak, amely egyet vár.
