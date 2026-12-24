@@ -923,3 +923,9 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Döntés** (szó szerint: „mehet ez a javítás is a kiadás előtt.”).
 - **A kiadás előtti rész** (a Fable „rejtett hibák” jelentéséből, `FABLE_REJTETT_HIBAK_2026-12-24.md`, a `local_a296cdc6` session jegyzetmappájában, a repón kívül): a HAMART-001 és az ISTENTISZT-001 hat helye, a takarítás nyoma, 11 BDB-példahely, két sor átnézése; ág: `claude/f241-takaritas-nyom`.
 - **A kiadás után:** a jelentés többi lelete.
+
+### D111 — próbalap-olvasás a közös szótári beírás előtt (a szerkesztő, 2026-12-24)
+- **Döntés** (a szerkesztő kérdése, szó szerint: „Nem kellene egy probalap olvasás? Ne legyen kesőbb nagyobb meglepetés”; a kapitány javaslatára a válasza, szó szerint: „Igen”).
+- **A menet része:** a közös szótári beírás előtt a listák próbamásolatán készült lapokat olvasni kell; az olvasás a B lista (KI23.4) új fejére vár.
+- **Tervtábla:** a KI23.3 sorában (az első közös beírás).
+- **Érinti:** KI23.3, KI23.4, KI23.5, KI23.7.
