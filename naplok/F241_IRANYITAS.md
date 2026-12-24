@@ -1,6 +1,6 @@
 # F241 — irányítás: a generátor gazdáinak szóló döntések és a gazdák nyitott kérdései
 
-**Integrátor:** local_9abed60c-00b7-49d9-9955-e7be483fc183 (kapitány, átvette 2026-12-24; előd: local_fb3b42c6). A VPS-ről küldött üzenet a helyi integrátorhoz nem ér át: a kérdés a lenti táblán át megy (`F241-K<n>`, `var`).
+**Integrátor:** local_10db0af6-ad95-459b-b955-9c3c9e99e021 (kapitány, átvette 2026-12-24 21:42; előd: local_9abed60c). A VPS-ről küldött üzenet a helyi integrátorhoz nem ér át: a kérdés a lenti táblán át megy (`F241-K<n>`, `var`).
 
 *A koordináció közös magja (DT1063; a szerkesztő, 2026-12-06: „Igen, a közös mag”). Szabály: `MUNKAMENET.md` „Az integrátor munkarendje”, „Koordináció”. Ez a fájl váltja a repón kívüli döntésfájlt (`INTEGRATOR_DONTESEK_218c.md`) és annak VPS-re másolt példányát (`~/jegyzetek/`); a lezárt Z16-szakaszok nem kerültek át, a Z16 bent van (PR #1029, tervtábla 241 Z16 `kesz`).*
 
@@ -908,9 +908,9 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **A számok forrása:** a KI23.21 alágensének első jelentése (`KI23_21_ELSO_JELENTES.md`, a repón kívül, a `local_a296cdc6` session jegyzetmappájában); független ellenőrzés még nem volt.
 - **Érinti:** KI23.5, KI23.7, KI23.21, #1516.
 
-### D108 — az ideiglenes mappák helye: D:, a tesztek kis fájljai szabályozottan C: (a szerkesztő, 2026-12-24)
-- **Döntés** (szó szerint: „állítsd át tartósan a D-re az ideiglenes mappákat”; ugyanaznap 21:40 körül módosítva, szó szerint: „Használjuk a C-t is, de valahogy szabályozottabban.” és „Elfogadom az egyes pontnak a javaslatait.”).
-- **Eredmény:** klón, munkafa és scratchpad a D: meghajtón (`D:/Claude/tmp`, `D:/Claude/scratch/<session>/`); a tesztek kis ideiglenes fájlja a `C:/Users/bases/.pardes/tmp` alatt, kódbeli korláttal (ág: `claude/f241-ideiglenes-hely`).
+### D108 — az ideiglenes mappák helye (a szerkesztő, 2026-12-24)
+- **Döntés**, időrendben, szó szerint: „állítsd át tartósan a D-re az ideiglenes mappákat”; 21:40 körül: „Használjuk a C-t is, de valahogy szabályozottabban.” és „Elfogadom az egyes pontnak a javaslatait.”; 22:30 körül (a kapitány közvetítésével): „Rakjuk vissza a C-re a teljes tempet.”
+- **Eredmény** (a korábbiakat felülírja): a `CLAUDE_CODE_TMPDIR` `C:/Users/bases/.pardes/claude-tmp`; a tesztek kis ideiglenes fájlja `C:/Users/bases/.pardes/tmp` (kód: ág `claude/f241-ideiglenes-hely`); klón és munkafa a D: meghajtón marad; ha a C: szabad helye 8 GB alá megy, vissza a D: meghajtóra.
 
 ### D109 — a hamis szakaszhatárok most jelölést kapnak, az összevonás a kiadás után (a szerkesztő, 2026-12-24)
 - **Döntés** (szó szerint: „Mehet most a jelölés, az összevonás a kiadás után”). Alap: `naplok/F241_KI23_21_FABLE_TERV_2026-12-24.md` (Fable-terv).
@@ -918,3 +918,8 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **A kiadás után:** a sorok tényleges összevonása (tervsor: KU25).
 - **Nyitott marad a kiadásnál:** a nem egyértelmű sorok név szerint (a terv becslése szerint kb. 250–560).
 - **Érinti:** KI23.21, KU25, D107.
+
+### D110 — a rejtett hibák kiadás előtti része javítandó (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint: „mehet ez a javítás is a kiadás előtt.”).
+- **A kiadás előtti rész** (a Fable „rejtett hibák” jelentéséből, `FABLE_REJTETT_HIBAK_2026-12-24.md`, a `local_a296cdc6` session jegyzetmappájában, a repón kívül): a HAMART-001 és az ISTENTISZT-001 hat helye, a takarítás nyoma, 11 BDB-példahely, két sor átnézése; ág: `claude/f241-takaritas-nyom`.
+- **A kiadás után:** a jelentés többi lelete.
