@@ -18,6 +18,8 @@ A motívum lexikai azonosságú, három összefonódó kifejezésből álló kom
 
 *v4 — 2026.09.10 — valódi lexikai kutatás a helyi `TAHOT_kivonat.tsv` alapján: a בְּנֵי (הָ)אֱלֹהִים pontos szórendi minta (névelős és névelő nélküli forma együtt) teljes ellenőrzése — 5 előfordulás megerősítve (1Móz 6:2, 6:4, Jób 1:6, 2:1, 38:7), új nem került elő; egy igehely-hivatkozási hiba javítva (4Móz 13:33→13:34, mindhárom előfordulási helyen a fájlban); a korábbi, pontatlan Q2-állítás lecserélve a ténylegesen elvégzett kutatás leírására.*
 
+*v5 — 2026-12-24 (N326): az 5. pont, az „Alkalmazás és tanítványság” Derek Prince-szel együtt kikerült, a 2. és a 4. pont rá hivatkozó mondata is (a szerkesztő, 2026-12-24: „Igen, vegyük ki”). A 6. pont száma, a két olvasat érvei és a tartalmi következtetés nem változott.*
+
 ---
 
 ## Mikor és miért készült
@@ -75,7 +77,7 @@ A gyök (נפ״ל, "elesni/hullani") vitatott: hagyományosan "elesettek" (a men
 Ez a szó önmagában rendkívül gyakori a Szentírásban (harcosokra, Istenre — pl. אֵל גִּבּוֹר, "erős Isten", Ézs 9:5 — sőt később Nimródra is: 1Móz 10:8-9, גִּבֹּר צַיִד, "hatalmas vadász"). **Éppen ezért a gibbor önmagában gyenge lexikai horgony** — a laqach (H3947) tanulságához hasonlóan: egy gyakori szó nem alkalmas önálló konkordancia-alapú kapcsolat építésére. A motívum szempontjából nem a szó ritkasága, hanem a mondat szerkezete hordozza a jelentést.
 
 1Móz 6:4 szó szerinti mondatszerkezete két, elvileg elkülöníthető állítást tartalmaz: (1) a nefilim **már a földön volt** — az egyesülés *előtt is*, nem csak abból született ("azokban a napokban, sőt még azután is"); (2) az egyesülésből születtek a gibborim, "ősidők óta neves emberek". Ebből két olvasat lehetséges:
-- **Azonosító olvasat** — a nefilim = a gibborim, a mondat csak két névvel illeti ugyanazt a hibrid utódcsoportot; ezt támogatja a szoros szintaktikai közelség, és hogy a Septuaginta mindkettőt γίγαντες (*gigantes*, "óriások") szóval fordítja. Derek Prince is ezt az azonosító olvasatot követi (lásd 5. pont).
+- **Azonosító olvasat** — a nefilim = a gibborim, a mondat csak két névvel illeti ugyanazt a hibrid utódcsoportot; ezt támogatja a szoros szintaktikai közelség, és hogy a Septuaginta mindkettőt γίγαντες (*gigantes*, "óriások") szóval fordítja.
 - **Megkülönböztető olvasat** — a nefilim egy már létező, önálló lény-kategória volt (akár a bené ha'Elohim korábbi generációja), és a gibborim egy *ettől elkülönülő*, az egyesülésből született csoport; ezt támogatja, hogy a nefilim létezése időben megelőzi a mondatot.
 
 A szöveg maga nem dönti el a kérdést — ez a bizonytalanság a naplóban és a fenti táblázatban is ⚠️-ként rögzítve.
@@ -127,32 +129,18 @@ Mt 22:30 ("a feltámadáskor sem nem házasodnak, sem férjhez nem mennek, hanem
 
 ## 4. Kapcsolódás a kutatási sablonhoz
 
-A motívum érinti az angyalológia és a szellemi hadviselés témakörét, amely pünkösdi/karizmatikus körökben is releváns. **Derek Prince** (*They Shall Expel Demons* és más tanításai) az angyali/Watcher-nézet felé hajlik, és a szakaszt a szellemi lények lázadásának egyik korai bibliai bizonyítékaként kezeli — de mivel ez konkrét, ellenőrizhető forrásmegjelölést igényelne az Alkalmazás pontban, ez csak explicit kérésre, pontos hivatkozással kerüljön be, nem általánosított formában.
-
----
-
-## 5. Alkalmazás és tanítványság *(pünkösdi/karizmatikus szemszögből, explicit kérésre)*
-
-**A tanulmány saját megállapításaiból** (alap réteg): a motívum elsődleges gyakorlati tanítása nem az azonosítás vitájának eldöntése, hanem a **határok tisztelete és a hírnév/erő önmagáért való hajszolásának veszélye**. A teremtett rend önkényes átlépése és az emberi dicsőség középpontba állítása ("neves emberek") közvetlenül megelőzi az ítéletet — ez a mintázat Bábelnél (1Móz 11) szó szerint megismétlődik.
-
-**Derek Prince nevesített tanítása** (*Because of the Angels*; *Angelic Intervention in Human Lives* — Derek Prince Ministries): Prince a motívum-komplexumot egyértelműen az **angyali nézet** felől olvassa, és nem tekinti lezárt, csak az özönvíz előtti eseménynek — tanítása szerint az angyalok és emberi nők közötti nemi kapcsolat nem szűnt meg véglegesen az özönvíz idejével. Ehhez kapcsolódva a görög mitológia isten-alakjainak (Zeusz, Poszeidón és emberi nők kapcsolatai) elbeszéléseit torzított visszhangnak tekinti, amely a Genezis 6:4 eseményét halványan tükrözi vissza. Prince a *nefilim* szót a נפ״ל ("elesni") gyökből vezeti le, "elesettekként" értelmezve őket, és 1Kor 11:10 ("az angyalok miatt") hátterének is ezt a genezisbeli eseményt tekinti — ez utóbbi alkalmazás önmagában is vitatott (lásd alább).
-
-**Alkalmazási tanulság (Prince nyomán, pünkösdi/karizmatikus hangsúllyal):** ha a szellemi világ határai valóban átléphetők — ahogyan Prince tanítja —, ez alátámasztja a pünkösdi/karizmatikus hagyomány éberségre és lelkek megkülönböztetésére (1Kor 12:10, *diakriszisz pneumatón* — *diakrisis pneumatōn*) vonatkozó hangsúlyát: a hívő élet nem szellemi vákuumban zajlik, a határok tisztelete (Isten által rendelt rend) nem elvont teológiai kérdés, hanem gyakorlati védelem.
-
-**Forráshiány jelzése:** a memóriában rögzített pünkösdi/karizmatikus ószövetségi szakértők (Rickie D. Moore, Lee Roy Martin, John Christopher Thomas) publikált munkáiban nem található kifejezetten erre a pericopára (1Móz 6:1-4) vonatkozó, ellenőrizhető állásfoglalás — ezt itt explicit jelzem, nem pótoltam gyengébb vagy bizonytalan forrással.
-
-**⚠️ Vitatott alkalmazási lépés:** Prince 1Kor 11:10 ("az angyalok miatt") és 1Móz 6:1-4 összekapcsolása maga is vitatott lépés — sok kommentátor (pl. a fejfedő-vita szakirodalma) elutasítja ezt a konkrét alkalmazást, arra hivatkozva, hogy Pál szövegkörnyezete nem ad egyértelmű támpontot erre az azonosításra. Ezt a bizonytalanságot a tanulmány nem hallgatja el.
+A motívum érinti az angyalológia és a szellemi hadviselés témakörét, amely pünkösdi/karizmatikus körökben is releváns.
 
 ---
 
 ### Minőségi kapu (Quality Gate) — retroaktívan pótolva, 2026.09.10 (`4_PaRDeS_tematikus_sablon.md` v14 szerint)
 
 <!-- RÉS-KEZDET: modszertan -->
-- [x] **Q1. Szerkezeti teljesség** — mind a 6 kötelező szakasz jelen van.
+- [x] **Q1. Szerkezeti teljesség** — mind az 5 kötelező szakasz jelen van (az 5. pont megszűnt).
 - [x] **Q2. Négyforrásos audit nyoma dokumentált** — 🔬 Valódi lexikai kutatás elvégezve 2026.09.10-én, a helyi `TAHOT_kivonat.tsv` közvetlen lekérdezésével: a בְּנֵי (הָ)אֱלֹהִים pontos szórendi minta (H1121, opcionális névelő, H0430) keresése — **5 előfordulás megerősítve** (1Móz 6:2, 6:4, Jób 1:6, 2:1 névelővel; Jób 38:7 névelő nélkül), új nem került elő; H5303 (נְפִיל) teljes ÓSZ-listája is megerősítve (1Móz 6:4, 4Móz 13:34 — igehely-hivatkozás javítva 13:33-ról). 【NAPLO: a 2026.09.09-i verzióban itt egy pontatlan, ténylegesen soha le nem futtatott "STEPBible-ellenőrizve" állítás szerepelt — ez a sor annak korrekciója és a valódi kutatás eredménye.】
 - [x] **Q3. Lexikai vs. tematikus kapcsolat szétválasztva** — 2Pét 2:4-5 explicit "tematikus/szerkezeti, nem lexikai"-ként jelölve (3. pont); a Refáim-kapcsolat explicit tematikusként jelölve (l. az 1. pont utáni jegyzet).
 - [x] **Q4. Kereszt-motívum szennyeződés kizárva** — friss `grep` a teljes repón (2026.09.10): a study kizárólag a saját (MENNY-001) motívumára vonatkozó leleteket tartalmazza; a Refáim-anyag nem szerepel benne.
-- [x] **Q5. Nevesített tanítói szakasz jelen van** — 5. pont, Derek Prince ✅ erős forrás; a pünkösdi ószövetség-szakértőknél (Moore, Martin, Thomas) explicit hiányjelzés.
+- ~~**Q5. Nevesített tanítói szakasz**~~ — elavult (DT1244).
 - [x] **Q6. Napló-/formázási-/hangnem-fegyelem** — ellenőrizve: nincs inline dátum-tag tartalmi cellában, nincs "Forrás:" bekezdés, nincs első személyű ellenőrzési állítás, nincs magyar fordítás blockquote-ban, nincs olvasót megszólító mondat, nincs réteg-keveredés.
 <!-- RÉS-VÉGE: modszertan -->
 

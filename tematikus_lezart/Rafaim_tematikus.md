@@ -14,6 +14,8 @@ A motívum lexikai azonosságú: a רְפָאִים (*refáim*) szótő és roko
 
 *v3 — 2026.09.10 — valódi lexikai kutatás a helyi `TAHOT_kivonat.tsv` és `Karoli_kereszthivatkozasok.tsv` alapján: három, eddig dokumentálatlan H7497-előfordulás felvéve (Józs 15:8; 17:15; 18:16), a H7496/H7497 Strong-szám szerinti megoszlás tisztázva, egy igehely-hivatkozási hiba javítva (4Móz 13:33→13:34), és a korábbi, pontatlan Q2-állítás lecserélve a ténylegesen elvégzett kutatás leírására.*
 
+*v4 — 2026-12-24 (N326): az 5. pont, az „Alkalmazás és tanítványság” kikerült (a szerkesztő, 2026-12-24: „Igen, vegyük ki”). A 6. pont száma és a tartalmi következtetés nem változott.*
+
 *Fájlnév-megjegyzés (2026.08.21): ez a fájl korábban tévesen `Rafaim_Gibborim_Nefilim_tematikus.md` néven szerepelt, ami összekeverte egy másik, azóta önállóan lezárt motívummal (Isten fiai/Nefilim/Gibborim komplexum, ld. `Isten_fiai_Nefilim_Gibborim_tematikus.md`). A helyes, végleges fájlnév: `Rafaim_tematikus.md`.*
 
 **Kimenet nyelve:** magyar
@@ -128,26 +130,14 @@ Nem releváns — a motívum nem érinti kifejezetten a pünkösdi/karizmatikus 
 
 ---
 
-## 5. Alkalmazás és tanítványság
-
-*Az öt lépéses módszertan szerint: (1) motívum-kiemelés — "a világ óriásai Isten előtt eltűnnek", illetve a Refáim/Seól-kapcsolat testi erő mulandóságáról szóló tanítása; (2) jóváhagyott listából dolgozom; (3) célzott keresés: tanító neve + "giants"/"Rephaim"/Numbers 13; (4) forrás-ellenőrzés; (5) hiány explicit jelzése.*
-
-**Gap-jelzés (5. lépés, explicit):** A keresés során nem került elő megbízható, elsődleges forrás a jóváhagyott listáról (Hagin, Copeland, Prince, Capps, Wommack stb.), amely **kifejezetten** az 1Móz 14:5 Refáim/Zuzim/Émim szakaszra, vagy magára a Refáim-motívumra hivatkozna. A "giants in the land" / "grasshopper mentality" téma (4Móz 13:34 alapján) valóban gyakori téma a szélesebb Word of Faith/karizmatikus prédikáció-kultúrában — de a fellelt anyagok vagy nem a jóváhagyott listáról származnak, vagy csak áttételes, nem dedikált hivatkozások (pl. rajongói kommentek, nem maga a tanító elsődleges szövege). A projekt szabálya szerint ezt a hiányt nyíltan jelezni kell, nem szabad gyengébb/áttételes anyaggal pótolni. **Alkalmazás ezért kizárólag a tanulmány saját Drash-rétegéből:** 【NAPLO: a 4Móz-hivatkozás 2026.09.10-én javítva 13:33-ról 13:34-re — ez az előfordulás is kimaradt az eredeti javítási körből.】
-
-1. *Mit jelent ez a mai hívő mindennapi életében?* — Az, ami ma "legyőzhetetlen óriásnak" tűnik (félelem, ellenséges körülmény, emberi hatalom), Isten idő-perspektívájában átmeneti; a hívő ne a jelenlegi méretarányok szerint mérje a harcot.
-2. *Milyen konkrét lépést von maga után?* — Az aktuális "óriások" azonosítása és tudatos Isten elé vitele, ahelyett hogy a kémek mintáját követve ("olyanok voltunk a magunk szemében, mint a sáskák") a probléma nagysága szerint méricskélnénk az esélyeket.
-3. *Milyen érzelmi/lelki ellenállás merülhet fel?* — A félelem, hogy a "győzelem" csak illúzió — ezt a szöveg azzal szólítja meg, hogy a Refáim-történet íve (Óg egyetlen "maradékként" említve, majd a Refáim-leszármazottak Dávid korára már csak néven nevezett néhány egyén) ténylegesen dokumentálja a hanyatlást és a végső eltűnést.
-
----
-
 ### Minőségi kapu (Quality Gate) — retroaktívan pótolva, 2026.09.10 (`4_PaRDeS_tematikus_sablon.md` v14 szerint)
 
 <!-- RÉS-KEZDET: modszertan -->
-- [x] **Q1. Szerkezeti teljesség** — mind a 6 kötelező szakasz jelen van (1. Előfordulások, 2. Eredeti nyelvi összevetés, 3. PaRDeS keretrendszer, 4. Kapcsolódás a kutatási sablonhoz, 5. Alkalmazás, 6. Napló-frissítés).
+- [x] **Q1. Szerkezeti teljesség** — mind az 5 kötelező szakasz jelen van (1. Előfordulások, 2. Eredeti nyelvi összevetés, 3. PaRDeS keretrendszer, 4. Kapcsolódás a kutatási sablonhoz, 6. Napló-frissítés; az 5. pont megszűnt).
 - [x] **Q2. Négyforrásos audit nyoma dokumentált** — 🔬 Valódi lexikai kutatás elvégezve 2026.09.10-én, a helyi `TAHOT_kivonat.tsv` közvetlen lekérdezésével (H7497 teljes ÓSZ-scan, 25 előfordulás) és a `Karoli_kereszthivatkozasok.tsv` átnézésével. **Három, eddig dokumentálatlan igehely került elő** (Józs 15:8; 17:15; 18:16), felvéve az 1. pont táblázatába; a H7496/H7497 Strong-szám szerinti megoszlás tisztázva (l. 2. pont); egy igehely-hivatkozási hiba javítva (4Móz 13:33→13:34). 【NAPLO: a 2026.09.09-i verzióban itt egy pontatlan, ténylegesen soha le nem futtatott "STEPBible-ellenőrizve" állítás szerepelt — ez a sor annak korrekciója és a valódi kutatás eredménye.】
 - [x] **Q3. Lexikai vs. tematikus kapcsolat szétválasztva** — a nefilim/gibborim (1Móz 6:4) kapcsolat explicit "tematikus, NEM lexikai"-ként jelölve (2. pont és az 1. pont utáni jegyzet).
 - [x] **Q4. Kereszt-motívum szennyeződés kizárva** — friss `grep` a teljes repón (2026.09.10): a study kizárólag a saját (HODIT-001) motívumára vonatkozó leleteket tartalmazza; a nefilim/gibborim anyag most explicit kereszthivatkozásként, nem beolvasztva szerepel.
-- [x] **Q5. Nevesített tanítói szakasz jelen van, vagy explicit hiányjelzéssel zárva** — 5. pont, gap-jelzéssel (nincs dedikált forrás a jóváhagyott listáról).
+- ~~**Q5. Nevesített tanítói szakasz**~~ — elavult (DT1244).
 - [x] **Q6. Napló-/formázási-/hangnem-fegyelem** — ellenőrizve: nincs inline dátum-tag tartalmi cellában, nincs "Forrás:" bekezdés, nincs első személyű ellenőrzési állítás, nincs magyar fordítás blockquote-ban, nincs olvasót megszólító mondat, nincs réteg-keveredés.
 <!-- RÉS-VÉGE: modszertan -->
 
@@ -175,4 +165,4 @@ Nem releváns — a motívum nem érinti kifejezetten a pünkösdi/karizmatikus 
 
 ---
 
-*Önellenőrzés: kiejtés ✓ (a héber átírásoknál jelölve), ⚠️ nevesített képviselőkkel ✓, Sod fegyelmezett/tömör ✓, lexikai vs. tematikus megkülönböztetés explicit ✓ (2. pont), nevesített tanítói keresés lefolytatva, hiány explicit jelezve ✓, motívum napló frissítés felajánlva ✓.*
+*Önellenőrzés: kiejtés ✓ (a héber átírásoknál jelölve), ⚠️ nevesített képviselőkkel ✓, Sod fegyelmezett/tömör ✓, lexikai vs. tematikus megkülönböztetés explicit ✓ (2. pont), motívum napló frissítés felajánlva ✓.*

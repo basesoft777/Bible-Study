@@ -10,6 +10,8 @@ A motívum azt a lexikai azonosságot követi, amelyet a BDB H3548 (*kohén*) "p
 
 ## Tematikus PaRDeS-tanulmány (`4_PaRDeS_tematikus_sablon.md` v12 szerint)
 
+*v4 — 2026-12-24 (N326: az 5. pont, az „Alkalmazás és tanítványság” a nevesített tanítókkal együtt kikerült; a szerkesztő, 2026-12-24: „Igen, vegyük ki”. A 6. pont száma nem változott, a motívum határa, az 1. pont táblázata és az értelmezés sem.)*
+
 *v3 — 2026-12-23 (F75 TM6: a krisztofánia-olvasat képviselője Derek Prince helyett három korai újkori magyarázó, másodlagos forrással; a módszertani részből kikerült a Kenneth Copelandra mutató pont. A motívum határa, az 1. pont táblázata és a két nyelvtani érv nem változott.)*
 
 *v2 — 2026.09.08 — a v1 (2026.08.22) kiegészítése két új lelettel
@@ -176,47 +178,24 @@ A projekt módszertani állásfoglalása: ez a vita a történeti-kritikai vs. k
 
 ## 4. Kapcsolódás a kutatási sablonhoz
 
-A motívum közvetlenül érinti a pünkösdi/karizmatikus hívő-papság ("királyok és papok", Jel 1:6) és a communio/úrvacsora-tanítás témakörét — ez az 5. pontban, Derek Prince nevesített alkalmazásában kerül kifejtésre, nem itt duplikálva. Az 1Pét 2:9 és Jel 1:6 "királyi papság" nyelvezetének ószövetségi gyökere közvetlenül a 2Móz 19:6-ra vezethető vissza — ezt a TSK kereszthivatkozás-adatbázisa is önállóan megerősíti (2Móz 19:6 → 1Pét 2:9, 22 szavazat; → Jel 1:6, 12 szavazat; → Jel 5:10, 23 szavazat).
-
-【NAPLO: kiegészítés 2026.09.08-án, a 2Móz 19:6-lelet bevonásával — a meglévő 5. pontbeli alkalmazás lexikai alapozását erősíti, nem új alkalmazási pont.】
-
----
-
-## 5. Alkalmazás és tanítványság
-
-### A nevesített tanítói egyezés-keresés eredménye
-
-【NAPLO: a sablon öt lépéses módszertana szerint végezve (4_PaRDeS_tematikus_sablon.md, 5. pont).】
-
-**1. Motívum-kiemelés:** a legteológiailag súlyosabb csomópont — Melkizedek mint a kenyér-bor communio előképe, és mint a hívő "királyi papság" (1Pét 2:9) alapja, amely nem a lévita, hanem a Melkizedek-rendhez kötődik.
-
-**2-4. Célzott keresés és forrás-ellenőrzés (jóváhagyott listából):**
-
-- **Derek Prince — ✅ erős/közvetlen forrás.** Prince több, kifejezetten a témára szánt prédikáció-átiratban (*"The Ministry Of A Priest"*, *"The Power of Communion"*, *"By Tithing We Acknowledge The Lord As Our God"*, *"Melchizedek, Christ And The Priesthood"* — derekprince.com) tárgyalja Melkizedeket. A Melkizedek-jelenetet kommunió-előképként olvassa: a lévita papok soha nem adhattak semmit a népnek, amit előbb ne kaptak volna tőlük, Melkizedek viszont kérés nélkül, elsőként ad kenyeret és bort — ugyanazokat az elemeket, amelyeket Jézus az utolsó vacsorán az új szövetség jeleivé tesz. A tizeddel kapcsolatban Prince azt hangsúlyozza, hogy Ábrám önként, minden törvényi kényszer előtt ismerte el Melkizedek szellemi tekintélyét. Ez dedikált, konkrétan erre a motívumra szánt tanítás-sorozat — ✅ jelölés indokolt.
-- **Kenneth Hagin, Kenneth Copeland, Charles Capps, Oral Roberts, T. L. Osborn, Smith Wigglesworth — gap.** A célzott keresés nem hozott konkrétan a Melkizedek-motívumra (akár a kenyér-bor, akár a "rendje"/papi-tisztség vonalra) szánt, dedikált vagy akár beágyazott forrást ezektől a tanítóktól. Explicit hiányjelzés, nem pótolva gyengébb, csak áttételesen kapcsolódó anyaggal.
-
-**5. Alkalmazási kérdések** *(a tanulmány saját Peshat/Remez/Drash/Sod rétegeiből, kiegészítve Prince nevesített alkalmazásával)*:
-
-1. *Mit jelent ez a mai hívő mindennapi életében?* Prince tanítása szerint az úrvacsora nem puszta emlékünnep, hanem annak a mintának a folytatása, amelyet Melkizedek indított: Isten kegyelme mindig megelőzi az ember válaszát — a hívő "papsága" (1Pét 2:9, ószövetségi gyökerében 2Móz 19:6) nem saját teljesítmény eredménye, hanem egy már megelőlegezett ajándék elfogadása.
-2. *Milyen konkrét lépést, döntést vagy szokásváltozást von maga után?* Ábrám mintája szerint: tudatosan felismerni és elismerni, honnan jön az áldás (Isten, nem saját erőfeszítés) — Prince szerint ez a tized önkéntes, hódolat-jellegű megadásában fejeződik ki, minden törvényi kényszer előtt/nélkül.
-3. *Milyen érzelmi/lelki ellenállás merülhet fel?* A birtoklási ösztön ("ezt én harcoltam ki") ellenállása a hála/átadás gesztusával szemben — a szöveg ezt azzal szólítja meg, hogy Ábrám maga is *előbb* kapott (Melkizedektől), mielőtt adott volna; hasonlóképp a hívő is előbb kapja Krisztus áldozatát, mielőtt bármit "adhatna" cserébe.
+A motívum közvetlenül érinti a pünkösdi/karizmatikus hívő-papság ("királyok és papok", Jel 1:6) és a communio/úrvacsora-tanítás témakörét. Az 1Pét 2:9 és Jel 1:6 "királyi papság" nyelvezetének ószövetségi gyökere közvetlenül a 2Móz 19:6-ra vezethető vissza — ezt a TSK kereszthivatkozás-adatbázisa is önállóan megerősíti (2Móz 19:6 → 1Pét 2:9, 22 szavazat; → Jel 1:6, 12 szavazat; → Jel 5:10, 23 szavazat).
 
 ---
 
 ## 6. Napló-frissítés
 
 <!-- RÉS-KEZDET: modszertan -->
-Ez a tanulmány a Melkizedek-motívumot **kiegészíti**, nem duplikálja a naplóban már rögzített lezárást (v42, mélyelemzés) — a motívum már korábban "lezárt/önállóan feldolgozott mélyelemzési szálként" van megjelölve. E tanulmány (v2) hozzáadja a naplóhoz: (a) a motívum-szintű teljes Peshat/Remez/Drash/Sod bontást, immár öt igehelyre kiterjesztve; (b) két új, lexikailag (nem csak tematikusan) kapcsolódó igehelyet (2Móz 19:6, Zak 6:13), BDB-jelentés szinten is dokumentálva; (c) a nevesített tanítói keresés eredményét (Derek Prince ✅, a többi jóváhagyott tanítónál explicit gap-jelzés) — változatlanul a v1-ből. A `Lezart_tematikus_tanulmanyok_index.md`-ben a motívum mostantól **mindkét formában** szerepel: a "Lezárt mélyelemzések" szekcióban (a filológiai mélyelemzés) és a fő tematikus táblázatban is (a teljes PaRDeS-feldolgozás).
+Ez a tanulmány a Melkizedek-motívumot **kiegészíti**, nem duplikálja a naplóban már rögzített lezárást (v42, mélyelemzés) — a motívum már korábban "lezárt/önállóan feldolgozott mélyelemzési szálként" van megjelölve. E tanulmány (v2) hozzáadja a naplóhoz: (a) a motívum-szintű teljes Peshat/Remez/Drash/Sod bontást, immár öt igehelyre kiterjesztve; és (b) két új, lexikailag (nem csak tematikusan) kapcsolódó igehelyet (2Móz 19:6, Zak 6:13), BDB-jelentés szinten is dokumentálva. A `Lezart_tematikus_tanulmanyok_index.md`-ben a motívum mostantól **mindkét formában** szerepel: a "Lezárt mélyelemzések" szekcióban (a filológiai mélyelemzés) és a fő tematikus táblázatban is (a teljes PaRDeS-feldolgozás).
 
 【NAPLO: v1 → v2 bővítés forrása és dátuma: 2026.09.08, chat-munkamenet, önálló négyforrásos audit (TAHOT/TAGNT teljes-előfordulás scan, TSK, Károli-Strong-kivonat, BDB online-ellenőrzés webes kereséssel — a repóban nincs önálló BDB-TSV, l. alábbi Q2 megjegyzés). Nem egy korábbi, elveszett munkamenet tartalmának felidézéséből.】
 
 ### Minőségi kapu (Quality Gate) — a Lezárási checklist előtt, `4_PaRDeS_tematikus_sablon.md` szerint
 
-- [x] **Q1. Szerkezeti teljesség** — mind a 6 kötelező szakasz jelen van, egyik sem placeholder; a 3. pont (korábban hiányzott) most explicit Peshat/Remez/Drash/Sod bontással kiegészítve.
+- [x] **Q1. Szerkezeti teljesség** — mind az 5 kötelező szakasz jelen van (az 5. pont megszűnt), egyik sem placeholder; a 3. pont (korábban hiányzott) most explicit Peshat/Remez/Drash/Sod bontással kiegészítve.
 - [x] **Q2. Négyforrásos audit nyoma dokumentált** — TAHOT_kivonat.tsv, TAGNT_kivonat.tsv, TSK_kereszthivatkozasok.tsv, Karoli_Strong_kivonat.tsv teljes-előfordulás ellenőrzés lefutott, 2026.09.08. **Korlátozás explicit jelezve:** a repóban jelenleg nincs önálló `BDB_teljes_unabridged.tsv` fájl (l. `sablonok/Javasolt_sablon_kiegeszites_BDB_arnyalat.md` 11. pont, 4. tétel — a görög mélységi lexikon importja is még nyitott); a BDB H3548 "priest-king" ("pap-király") jelentés-adat ezért kivételesen **web_search-ből** származik, nem a determinisztikus repó-forrásból — ez a `Javasolt_sablon_kiegeszites_BDB_arnyalat.md` 3. pontja szerint "nem determinisztikus kiegészítés"-nek minősül, nem ⚡-jegyzetként rögzítve, hanem itt, a Q2 alatt explicit megnevezve.
 - [x] **Q3. Lexikai vs. tematikus kapcsolat szétválasztva** — a BDB "chieftain" alkategória (Jetró, Dávid fiai) explicit kizárva mint más jelentés; a τáξις más ÚSZ-előfordulásai (Luk 1:8, 1Kor 14:40, Kol 2:5) explicit kizárva mint más jelentés/tematikus, nem motívum-azonos.
 - [x] **Q4. Kereszt-motívum szennyeződés kizárva** — friss `grep` a teljes repón (2026.09.08): sem 2Móz 19:6, sem Zak 6:13 nem szerepel más motívum-fájlban.
-- [x] **Q5. Nevesített tanítói szakasz jelen van** — 5. pont, Derek Prince ✅, öt jóváhagyott tanítónál explicit gap.
+- ~~**Q5. Nevesített tanítói szakasz**~~ — elavult (DT1244).
 
 ### Lezárási checklist (a `4_PaRDeS_tematikus_sablon.md` v12 szerint)
 
@@ -235,5 +214,5 @@ Ez a tanulmány a Melkizedek-motívumot **kiegészíti**, nem duplikálja a napl
 
 ---
 
-*Belső önellenőrzés elvégezve: kiejtés minden héber/görög szónál feltüntetve; a mélyelemzés filológiai eredményei (τάξις, Zsid 7:3 argumentum e silentio, Gen 14↔Zsolt 110 irány-vita) teljes egészében megismételve, hogy a fájl önmagában is olvasható legyen; ⚠️ két elkülönített vita explicit megkülönböztetve (Melkizedek kiléte vs. Gen 14↔Zsolt 110 irány), (b) vita kiegészítve a 2Móz 19:6-lelet lehetséges hatásával; nevesített tanítói keresés az öt lépéses módszertant követte, forrás-erősség jelölve (✅ Prince), hiány esetén explicit jelezve; igehely-formátum egységes; napló-jelölés 【NAPLO: ...】 formában, elkülönítve minden folyamat-jellegű megjegyzésnél; Napló-frissítés és Lezárási checklist elvégezve — **mind a 12 pont lezárva 2026.09.10-én** (l. fent); a korábbi, 2-5/8-9/10/12. pontokat nyitva hagyó megjegyzés elavult volt, törölve.*
+*Belső önellenőrzés elvégezve: kiejtés minden héber/görög szónál feltüntetve; a mélyelemzés filológiai eredményei (τάξις, Zsid 7:3 argumentum e silentio, Gen 14↔Zsolt 110 irány-vita) teljes egészében megismételve, hogy a fájl önmagában is olvasható legyen; ⚠️ két elkülönített vita explicit megkülönböztetve (Melkizedek kiléte vs. Gen 14↔Zsolt 110 irány), (b) vita kiegészítve a 2Móz 19:6-lelet lehetséges hatásával; igehely-formátum egységes; napló-jelölés 【NAPLO: ...】 formában, elkülönítve minden folyamat-jellegű megjegyzésnél; Napló-frissítés és Lezárási checklist elvégezve — **mind a 12 pont lezárva 2026.09.10-én** (l. fent); a korábbi, 2-5/8-9/10/12. pontokat nyitva hagyó megjegyzés elavult volt, törölve.*
 <!-- RÉS-VÉGE: modszertan -->
