@@ -16,6 +16,11 @@ python eszkozok/adatmero/teszt_adatmero.py
 Ha `--ok` pontosan egy ismert, `MERT` okot kér, a kimenet utolsó sora `ÉRTÉK: <n>` (a `hiba` száma, `L11-SORREND`-nél a
 `heber_sorrend` jelű jelöltek + `hiba`; `L12-BETUCSERE` és `BDB-VERSHIV`-nél `hiba` + a `szabaly_` jelű jelöltek); ezt olvassa a `szamlalo_pontossag.py` és a `folt_kapu.py --futtat`.
 
+Az `L11-SORREND` és az `L12-BETUCSERE` nyitott jelöltjei az `adat/bdb_forras_jelolt.tsv` (SEMA 2.31) `jelolt_marad` sorai: a
+KI23.9 előtti javítótábla megszűnt, a javításai a szótárszövegben állnak. A hiányzó, üres, csak fejléces vagy más oszlopú
+tábla, és bármely deklarált bemenet (`BEMENETEK`) hiánya az ujjlenyomatnál hiba, nem nulla. Az összetett okú (`a+b`) nyitott
+sor nem számít, a megjegyzés darabra megnevezi.
+
 Az `L11-SORREND` sorainak három jele van: `heber_sorrend` (legalább két elem sorrendje kérdéses; ez az `ÉRTÉK`); ha a
 forrásalakban kettőnél kevesebb héber szó áll, vagy a javaslat héber betű- és pontozássora a forrásévval azonos (nem
 szórendhiba), akkor `geres_helyzet`, ill. ha a sorban sziglum (`ᵐ`, `ᵑ`, `⅏`) áll, `sziglum_helyzet` (a sziglum helye

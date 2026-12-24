@@ -9,6 +9,7 @@
 (d) a commitolt táblák sorai egyeznek az újraszámolttal (ha a bemenet nem változott);
 (e) olvasásszámláló (egy fájl sem kétszer; a gyorsítótár sorai sértetlenek);
 (f) a két ellenőrző mód (`--itelet`, `--tetelek`) a hibás táblákon bukik, a jón átmegy;
+(h) a BDB-jelölttábla mérői (L11, L12) saját kis mintán; hiányzó, üres, csak fejléces vagy más oszlopú bemenetnél hiba;
 (g) egy ok-nál a kimenet utolsó sora `ÉRTÉK: <n>`, egyébként nincs ilyen sor.
 
 Futtatás: python eszkozok/adatmero/teszt_adatmero.py   (kilépés 0 = zöld)
@@ -17,6 +18,7 @@ mérés vagy táblaellenőrzés, az `adatmero.py` kilépési kódjával: ezt hí
 """
 import concurrent.futures
 import contextlib
+import glob
 import importlib
 import io
 import os
@@ -163,12 +165,75 @@ def proba_szabalyok():
     allit(A.l11_jel('׳א מַיִם', jav + 'א׳ מַיִם') == 'geres_helyzet', 'L11 pontozott sor, csak a geres mozdul')
 
 
+JELOLT_FEJ = ['strong', 'sorszam', 'bdb_id', 'hiba', 'szo_sorszam', 'elofordulas', 'forras_alak', 'javitott_alak', 'allapot',
+              'indok', 'proveniencia', 'tanu']
+
+
+def _jelolt_sorok(ut):
+    """[(hiba, allapot, forras_alak, indok)] a jelölttáblából, az adatmérőtől független olvasással."""
+    with open(ut, encoding='utf-8') as f:
+        s = [x.rstrip('\r\n').split('\t') for x in f if x.strip() and not x.startswith('#')]
+    i = [s[0].index(n) for n in ('hiba', 'allapot', 'forras_alak', 'indok')]
+    return [tuple(r[j] for j in i) for r in s[1:]]
+
+
+def proba_bdb_jelolt(ideig):
+    """(h) Az L11 és az L12 jelöltjei kis mintán, és a hiányzó bemenet hibája (nincs csendes nulla)."""
+    gy = os.path.join(ideig, 'jelolt')
+    ut = os.path.join(gy, *A.BDB_JELOLT.split('/'))
+    os.makedirs(os.path.dirname(ut))
+
+    def ir(sorok, fej=JELOLT_FEJ):
+        with open(ut, 'w', encoding='utf-8', newline='\n') as f:
+            f.write('# fejléc\n' + ''.join('\t'.join(x) + '\n' for x in ([fej] if fej else []) + sorok))
+
+    def sor(strong, hiba, alak, allapot='jelolt_marad', javaslat=''):
+        return [strong, '2', 'BDB1', hiba, '', '1', alak, '', allapot,
+                'nem dönt' + ('; ' + A.L11_JAVASLAT + javaslat if javaslat else ''), 'p', '']
+
+    ir([sor('H0001', 'heber_sorrend', 'אָבִי בֵּית', javaslat='בֵּית אָבִי'), sor('H0001', 'heber_sorrend', 'אָבִי בֵּית'),
+        sor('H0002', 'heber_sorrend', '׳שׁ', javaslat='שׁ׳'), sor('H0003', 'heber_sorrend', 'אָבִי בֵּית', 'valodi_sorrend'),
+        sor('H0004', 'pe_mem', 'מפגי'), sor('H0004', 'pe_mem', 'מפגי', 'valodi_mem'), sor('H0005', 'res_dalet', 'ארני'),
+        sor('H0006', 'heber_sorrend+hivatkozas', 'אָבִי בֵּית Gen'), sor('H0007', 'hivatkozas', 'Gen')])
+    m = A.Meres(gyoker=gy)
+    sorok, o = m._l11()
+    allit([(s['jel'], s['kulcs'], s['hely']) for s in sorok] == [
+        ('heber_sorrend', 'H0001 2: אָבִי בֵּית', A.BDB_JELOLT + ':3'),
+        ('heber_sorrend', 'H0001 2: אָבִי בֵּית #2', A.BDB_JELOLT + ':4'),
+        ('geres_helyzet', 'H0002 2: ׳שׁ', A.BDB_JELOLT + ':5')], 'jelölttábla: az L11 sorai a kis mintán: %s' % sorok)
+    allit(A._ertek('L11-SORREND', sorok, o) == 2 and o['jelolt'] == 3 and o['forras'] == A.BDB_JELOLT,
+          'jelölttábla: L11 ÉRTÉK 2, jelölt 3: %s' % o)
+    allit('heber_sorrend+hivatkozas 1' in o['megjegyzes'], 'jelölttábla: az összetett okú sor megnevezve: %s' % o['megjegyzes'])
+    l12 = m._forras_javitas('L12-BETUCSERE', ('pe_mem', 'res_dalet', 'atiras'))
+    allit([(s['jel'], s['strong']) for s in l12] == [('pe_mem', 'H0004'), ('res_dalet', 'H0005')],
+          'jelölttábla: az L12 jelöltjei a kis mintán: %s' % l12)
+
+    def bukik(nev, hiv, mit=A.BDB_JELOLT):
+        try:
+            hiv()
+        except (FileNotFoundError, ValueError) as e:
+            allit(mit in str(e), 'hiányzó bemenet (%s): a hiba megnevezi: %s' % (nev, e))
+        else:
+            allit(False, 'hiányzó bemenet (%s): csendben lefut' % nev)
+
+    for nev, tesz in (('csak fejléc', lambda: ir([])), ('üres', lambda: ir([], None)),
+                      ('más oszlopok', lambda: ir([['x', 'y']], ['a', 'b'])), ('nincs fájl', lambda: os.remove(ut))):
+        tesz()
+        bukik('L11, ' + nev, m._l11)
+        bukik('L12, ' + nev, lambda: m._forras_javitas('L12-BETUCSERE', ('pe_mem',)))
+    bukik('ujjlenyomat', lambda: A.Meres(gyoker=gy).bemenet_hash('L11-SORREND'))
+    for kulcs, mintak in A.BEMENETEK.items():       # megszűnt tábla ne maradjon a deklarált bemenetek közt
+        for minta in mintak:
+            allit(glob.glob(os.path.join(REPO, *minta.split('/'))), 'a deklarált bemenet létezik: %s: %s' % (kulcs, minta))
+
+
 def proba_l11_elo(m):
     c = {}
     for s in m.eredmeny['L11-SORREND'][0]:
         c[s['jel']] = c.get(s['jel'], 0) + 1
-    allit(set(c) == {'heber_sorrend', 'geres_helyzet', 'sziglum_helyzet'} and sum(c.values()) == 19269,
-          'L11: a három jel összege 19269: %s' % c)
+    darab = sum(x[:2] == ('heber_sorrend', 'jelolt_marad') for x in _jelolt_sorok(os.path.join(REPO, *A.BDB_JELOLT.split('/'))))
+    allit(set(c) == {'heber_sorrend', 'geres_helyzet', 'sziglum_helyzet'} and sum(c.values()) == darab,
+          'L11: a három jel összege a tábla sorszáma (%d): %s' % (darab, c))
 
 
 def proba_szabaly_sorok():
@@ -633,11 +698,8 @@ def proba_ertek_sor():
           'ÉRTÉK: a szamlalo_kimenet_ertelmez a hibaszámot adja: %s' % (
               szamlalo_pontossag.szamlalo_kimenet_ertelmez(s),))
 
-    with open(os.path.join(REPO, 'adat', 'bdb_forras_javitas.tsv'), encoding='utf-8') as f:
-        sorok = [x.rstrip('\r\n').split('\t') for x in f if x.strip() and not x.startswith('#')]
-    darab = sum(1 for d in (dict(zip(sorok[0], r)) for r in sorok[1:])
-                if d['allapot'] == 'jelolt_marad' and d['hiba'] == 'heber_sorrend'
-                and A.l11_jel(d['forras_alak'], d['indok']) == 'heber_sorrend')
+    darab = sum(1 for hiba, allapot, alak, indok in _jelolt_sorok(os.path.join(REPO, *A.BDB_JELOLT.split('/')))
+                if allapot == 'jelolt_marad' and hiba == 'heber_sorrend' and A.l11_jel(alak, indok) == 'heber_sorrend')
     s = _ok_kimenet('L11-SORREND')
     allit(darab and s.splitlines()[-1] == 'ÉRTÉK: %d' % darab, 'ÉRTÉK: L11-nél a heber_sorrend darab (%d): %r' % (
         darab, s.splitlines()[-1]))
@@ -665,6 +727,7 @@ def main():
         os.makedirs(os.path.join(ideig, 'e'))
         proba_szamlalo_onmagaban(os.path.join(ideig, 'e'))
         proba_ellenorzok(os.path.join(ideig, 'f'))
+        proba_bdb_jelolt(ideig)
         print('(b) teljes mérés, (c) régi számlálók külön folyamatban')
         parancsok = regi_parancsok()
         with concurrent.futures.ThreadPoolExecutor(3) as ex:
