@@ -37,10 +37,13 @@ TABLAK = {
     ('konkordancia/SECE_H_teljes.tsv', 'Teljes_szocikk'): ('SECE', 'angol', 'Strong_padded'),
     ('konkordancia/LSJ_teljes.tsv', 'Teljes_szocikk'): ('LSJ', 'angol', 'Strong_padded'),
 }
-# KI23.3 (kapitányi döntés, 2026-12-23): a modul helykitöltő szövegének kiürítése. Csak ez az `ok` és csak a LSJ-tábla
-# üresre játszott cellája mérhető keret nélkül; minden más üres cella a megszokott ágon `H`.
+# KI23.3 (kapitányi döntés, 2026-12-23): a modul helykitöltő szövegének kiürítése. Csak ez az `ok`, csak a LSJ-tábla
+# üresre játszott cellája és csak a kiürítési listán (`KIURITES_LISTA`) álló kulcs mérhető keret nélkül; a listán kívüli
+# kiürítés `H` (nem számít találatnak), minden más üres cella a megszokott ágon.
 KIURITES_OK = 'lsj_potszoveg_torles'
 KIURITES_TABLA = 'konkordancia/LSJ_teljes.tsv'
+KIURITES_LISTA = 'naplok/BEOLVASZTAS/tobbi/lsj_potszoveg_csere.tsv'
+LISTAN_KIVUL = 'a kiürített cella nincs a kiürítési listán (lsj_potszoveg_csere.tsv)'
 NINCS_BLOKK = 'az olvasó erre a szóra nem ad blokkot'     # a meres.py `olvaso` üzenete, szó szerint
 
 
@@ -85,6 +88,19 @@ def naplo_olvas(ut, lanc):
         kulcs_bont(r['kulcs'])
         ki.append(r)
     return mezok['alap'], ki
+
+
+def kiuritesi_kulcsok(gyoker):
+    """A kiürítésre szánt LSJ-cellák kulcsai (`Strong_padded=G0002`) a `gyoker` listájából; hiányzó listánál üres halmaz."""
+    ut = os.path.join(gyoker, *KIURITES_LISTA.split('/'))
+    if not os.path.isfile(ut):
+        return frozenset()
+    with open(ut, encoding='utf-8-sig', newline='') as f:
+        adat = [x.rstrip('\r').split('\t') for x in f.read().split('\n') if x.rstrip('\r') and not x.startswith('#')]
+    if not adat or 'kulcs' not in adat[0]:
+        raise NaploHiba('%s: nincs `kulcs` oszlop' % ut)
+    i = adat[0].index('kulcs')
+    return frozenset(m[i] for m in adat[1:] if len(m) > i)
 
 
 class Tabla:
@@ -622,6 +638,7 @@ def negy_szam(gyoker, lanc, mero, olvaso_gyar=None, fajlok=None, alap_mero_gyar=
             else:
                 hibak.append('%s %s %s %s: %s %s' % (nev, h.azon, h.szotar, h.strong, jegy, ok))
 
+        urithetok = kiuritesi_kulcsok(gyoker)
         karoli_strong = {}
         for x, v in karoli.items():
             karoli_strong.setdefault(x[0], {})[x[1:]] = v
@@ -640,11 +657,14 @@ def negy_szam(gyoker, lanc, mero, olvaso_gyar=None, fajlok=None, alap_mero_gyar=
             keretek = c.alakok(h.csoport, sajat[:max(i, 0)], sajat[i + len(c.szoveg):] if i >= 0 else '')
             varhato = varhatok[(h.szotar, h.strong, L)]
             varhato_M = varhatok.get((h.szotar, h.strong, M), varhato)
-            kiurites = h.ok == KIURITES_OK and h.tabla == KIURITES_TABLA and c.szoveg == ''
+            urit = h.ok == KIURITES_OK and h.tabla == KIURITES_TABLA and c.szoveg == ''
+            kiurites = urit and '|'.join('%s=%s' % x for x in h.kulcs.items()) in urithetok
             # a csere nyelvének nyers rétege: a mai cella
             try:
                 cella = mai_cella(gyoker, mai_tablak, h)
-                if kiurites:
+                if urit and not kiurites:
+                    jegyez(L, h, 'H', LISTAN_KIVUL)
+                elif kiurites:
                     jegyez(L, h, 'R' if cella else 'J', 'a mai cella nem üres' if cella else '')
                 elif keretek == (None, None):
                     jegyez(L, h, 'H', 'nem egyértelmű hely')
@@ -702,7 +722,9 @@ def negy_szam(gyoker, lanc, mero, olvaso_gyar=None, fajlok=None, alap_mero_gyar=
             # olvasó
             r = retegek['olvaso']
             a_olv = alapr and alapr['olvaso']
-            if 'h' in r:
+            if urit and not kiurites:
+                jegyez('olvaso', h, 'H', LISTAN_KIVUL)
+            elif 'h' in r:
                 jegyez('olvaso', h, '-' if kiurites and r['h'] == NINCS_BLOKK else 'H', r['h'])
             else:
                 e = _sajat_nyelv(keretek, _reszek(r, L, h.szotar), _reszek(a_olv, L, h.szotar),

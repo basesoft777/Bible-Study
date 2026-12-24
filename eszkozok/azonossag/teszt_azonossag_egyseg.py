@@ -269,7 +269,7 @@ class Kiurites(unittest.TestCase):
     TABLA = 'konkordancia/LSJ_teljes.tsv'
     REGI = 'Ἀαρών This entry is a name, title, city and is not Defined by LSJ'
 
-    def fut(self, ok=naplo.KIURITES_OK, uj='', mai=None, olvaso=None):
+    def fut(self, ok=naplo.KIURITES_OK, uj='', mai=None, olvaso=None, lista=('Strong_padded=G0002',)):
         mai = uj if mai is None else mai
         olvaso = {'h': naplo.NINCS_BLOKK} if olvaso is None else olvaso
         alap = 'Strong_padded\tTeljes_szocikk\nG0002\t%s\n' % self.REGI
@@ -277,6 +277,11 @@ class Kiurites(unittest.TestCase):
             os.makedirs(os.path.join(d, 'konkordancia'))
             with open(os.path.join(d, self.TABLA), 'w', encoding='utf-8', newline='') as f:
                 f.write('Strong_padded\tTeljes_szocikk\nG0002\t%s\n' % mai)
+            if lista is not None:
+                ut_lista = os.path.join(d, *naplo.KIURITES_LISTA.split('/'))
+                os.makedirs(os.path.dirname(ut_lista))
+                with open(ut_lista, 'w', encoding='utf-8', newline='') as f:
+                    f.write('# teszt\ntabla\tkulcs\n' + ''.join('%s\t%s\n' % (self.TABLA, k) for k in lista))
             r = dict(sor('l-00001', 0, self.REGI, uj, tabla=self.TABLA, kulcs='Strong_padded=G0002'),
                      mezo='Teljes_szocikk', ok=ok)
             ut = os.path.join(d, 'n.tsv')
@@ -312,6 +317,16 @@ class Kiurites(unittest.TestCase):
             self.assertEqual(kod, 1, ki)
             self.assertIn('angol 0/1', ki)
             self.assertIn('olvasó 0/1', ki)
+
+    def test_listan_kivuli_kiurites_nem_talalat(self):
+        """A KI23.3 ellenőr 5. ellenpéldája: szabályos `lsj_potszoveg_torles` naplósor és üres cella, de a kulcs nincs a
+        kiürítési listán (vagy a lista hiányzik): a négy számban nem találat."""
+        for lista in (('Strong_padded=G0003',), (), None):
+            kod, ki = self.fut(lista=lista)
+            self.assertEqual(kod, 1, ki)
+            self.assertIn('angol 0/1', ki)
+            self.assertIn('olvasó 0/1', ki)
+            self.assertIn(naplo.LISTAN_KIVUL, ki)
 
     def test_mas_olvaso_hiba_marad_H(self):
         kod, ki = self.fut(olvaso={'h': 'olvasó: KeyError'})
