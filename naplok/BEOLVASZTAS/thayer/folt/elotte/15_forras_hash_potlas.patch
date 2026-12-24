@@ -1,0 +1,395 @@
+From c817bdb0fbccf61289b9abd8ead386a0b2157e2f Mon Sep 17 00:00:00 2001
+From: Basesoft777 <basesoft@gmail.com>
+Date: Thu, 24 Dec 2026 22:22:09 +0100
+Subject: [PATCH] =?UTF-8?q?F241-KI23.4:=20a=20beolvaszt=C3=B3=20a=20Thayer?=
+ =?UTF-8?q?-l=C3=A1nc=2014=20ford=C3=ADt=C3=A1s=C3=A1nak=20forras=5Fhash-?=
+ =?UTF-8?q?=C3=A9t=20is=20p=C3=B3tolja,=20z=C3=A1rt=20list=C3=A1b=C3=B3l?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Zárt lista (Strong, szakasz, régi és új hash); a pótló sort a lánc első felvétele írja a napló végére. A régi hash géppel
+áll elő a szóköz visszacseréléséből, visszavonásnál a régi hash áll vissza. Az egyéb zárt lista: G1944 „(3:13)” és hat szóköz.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ eszkozok/beolvaszto/README.md           |  3 +-
+ eszkozok/beolvaszto/atemelt.py          |  2 +-
+ eszkozok/beolvaszto/atemelt_thayer.py   | 70 +++++++++++++++++++++--
+ eszkozok/beolvaszto/beolvaszt.py        | 74 +++++++++++++++++++++++--
+ eszkozok/beolvaszto/teszt_beolvaszto.py | 70 ++++++++++++++++++++++-
+ 5 files changed, 205 insertions(+), 14 deletions(-)
+
+diff --git a/eszkozok/beolvaszto/README.md b/eszkozok/beolvaszto/README.md
+index 3f5df63e9..e2cace725 100644
+--- a/eszkozok/beolvaszto/README.md
++++ b/eszkozok/beolvaszto/README.md
+@@ -166,10 +166,11 @@ A minőségőr M5 próbája (`eszkozok/minoseg/minoseg.py`) a rögzített napló
+ 
+ ### A Thayer-lánc átemelt sorai (F241-KI23.4)
+ 
+-A szerkesztő döntései (2026-12-23) és a mérés: `naplok/BEOLVASZTAS/thayer/JELENTES.md` 6. A `thayer` láncnak saját profilja van (`atemelt.PROFILOK`): napló, tiltólista, írható mezők (`forditasok.tsv` `forditas_hu`, `szotar=Thayer`; `thayer_szakaszok.tsv` `szoveg`) és saját jegyzéksor a `bdb_pr` sora alatt. Engedélylistája (`engedely…` = „-”), pótló sora, új oszlopa nincs. Osztályai, a tartalmi szabályok és a zárt listák: `atemelt_thayer.py`; ami a szabályon túl változtat, bukik, saját igazolás sem menti. A sor minden felsorolt tanújának idézete meg kell, hogy legyen (`idezet_nincs_meg`). A cella szövegében is mért szabály: `atemelt_szel`.
++A szerkesztő döntései (2026-12-23) és a mérés: `naplok/BEOLVASZTAS/thayer/JELENTES.md` 6. A `thayer` láncnak saját profilja van (`atemelt.PROFILOK`): napló, tiltólista, írható mezők (`forditasok.tsv` `forditas_hu`, `szotar=Thayer`; `thayer_szakaszok.tsv` `szoveg`) és saját jegyzéksor a `bdb_pr` sora alatt. Engedélylistája (`engedely…` = „-”) és új oszlopa nincs, pótló sora csak a lenti 14 `forras_hash`-hez. Osztályai, a tartalmi szabályok és a zárt listák: `atemelt_thayer.py`; ami a szabályon túl változtat, bukik, saját igazolás sem menti. A sor minden felsorolt tanújának idézete meg kell, hogy legyen (`idezet_nincs_meg`). A cella szövegében is mért szabály: `atemelt_szel`.
+ 
+ - `zarojel`: az `uj` a `regi`-ből pontosan egy helyen, egyetlen zárójel törlésével, beírásával vagy cseréjével áll elő (szóköz nélkül mérve).
+ - `szorend`, és az `egyeb` héber szórend- és „… szóra” sorai: csak a vak ítélettel elfogadott, nyitottan nem maradt sorok (`VAK_ELFOGADOTT`, a sorhoz kötött lenyomat). Forrása a `naplok/BEOLVASZTAS/thayer/vak/` ítélettáblája, nem a csereterv; a `test_zc11` újraszámolja. Az `egyeb` minden más sora az `EGYEB_ZART` listán áll (a szám melletti szóköz is).
++- **Pótló sor** (`ok` = `forras_hash_potlas`): csak az `atemelt_thayer.FORRAS_HASH_POTLAS` zárt listájának 14 fordítása (Strong, szakasz, régi és új hash). A 15 beszúrásból 14 elé szóköz került, a fordítás a szóköz nélküli szövegre készült. Feltétel: az új hash a szakasz mai SHA-1-e; a régi hash géppel előáll a kiinduló szakaszból és a szóköz nélküli beszúrásból; a hat magyar szóköz-csere (`beszuras_szokoz`) már él. **Beadási út:** csere-fájlban nem adható meg, a lánc első felvétele (`lenyomat --csere`, `beolvaszt`) a napló végére maga írja, és a lenyomat rájuk is szól. **Visszavonás:** ha a pótláskor élő bármelyik szakaszcsere visszavonódik, a régi hash áll vissza, vagyis a fordítás elavultnak látszik. Más elavult hash így nem frissíthető.
+ - `kiesesjel`: a sor tanúja a címszó Thayer-szócikke, vagy olyan vers (`MACULA_GOROG`), amely a cellában áll, vagy tartalmazza a címszó Strong-számát. A szabály a címszót tartalmazó, de a hiány helyéhez nem tartozó verset nem zárja ki.
+ 
+ Az első beírás menete (a lánc naplója előtte nem létezhet):
+diff --git a/eszkozok/beolvaszto/atemelt.py b/eszkozok/beolvaszto/atemelt.py
+index 520af401c..05946ed76 100644
+--- a/eszkozok/beolvaszto/atemelt.py
++++ b/eszkozok/beolvaszto/atemelt.py
+@@ -85,7 +85,7 @@ CSERE_MEZOK = {(SZAKASZOK, 'szoveg'): None, (SZAKASZOK, 'jel'): None, (FORDITASO
+ 
+ BARMELY = '*'        # a `thayer` tiltólistájának `uj` mezője: a `regi` bármely átírása tiltott
+ # Láncprofil: minden engedély a saját láncának rögzített naplójára szól. A fenti állandók a `bdb_pr` láncéi; a `thayer` láncnak
+-# nincs engedélylistája, pótló sora és új oszlopa, a tartalmi szabályai: `atemelt_thayer.py`.
++# nincs engedélylistája és új oszlopa, pótló sora csak 14 `forras_hash`-hez van; a tartalmi szabályai: `atemelt_thayer.py`.
+ Profil = collections.namedtuple('Profil', 'lanc naplo dontes tilto engedely csere_mezok')
+ BDB_PROFIL = Profil(LANC, NAPLO, DONTES, TILTO, ENGEDELY, CSERE_MEZOK)
+ THAYER_PROFIL = Profil(
+diff --git a/eszkozok/beolvaszto/atemelt_thayer.py b/eszkozok/beolvaszto/atemelt_thayer.py
+index 99f5a4ef8..c001fcfb3 100644
+--- a/eszkozok/beolvaszto/atemelt_thayer.py
++++ b/eszkozok/beolvaszto/atemelt_thayer.py
+@@ -13,13 +13,15 @@ osztály magában szigorú: ami a szabályán túl változtat, bukik; „magába
+   szorend       egy összefüggő héber szósor ugyanazokkal a szavakkal, pontozással együtt, más sorrendben; minden más a helyén;
+                 csak a `VAK_ELFOGADOTT` sora
+   heber_betu    a `BETU_ZART` 15 sora
+-  egyeb         az `EGYEB_ZART` sora; vagy mondatcsonk („… szóra” -> „… fordítására használja”), ill. héber szórend, és akkor
++  egyeb         az `EGYEB_ZART` sora (benne a `beszuras_szokoz` hat sora); vagy mondatcsonk („… szóra” -> „… fordítására használja”), ill. héber szórend, és akkor
+                 a `VAK_ELFOGADOTT` sora
+   ketseges_nev  a `NEVEK` zárt táblája, csak a `NEV_HELYEK` 42 helyén; Platón művénél és a modern szótárcímnél ott sem
+   beszuras      a `BESZURASOK` 15 helye, a szöveg lenyomatával
+   kiesesjel     csak „[…]” (és szóköze) a „, ;” alakú üres helyre; a sor megnézett tanúja megvan: a címszó Thayer-szócikke,
+                 vagy olyan vers, amely a cellában áll vagy tartalmazza a címszó Strong-számát
+   sofista       a `SOFISTA` négy helye, az LSJ „Pl. Sph.” idézetével
++
++Pótló sora csak a `FORRAS_HASH_POTLAS` 14 fordításának van (`potlas_baj`).
+ """
+ import hashlib
+ import os
+@@ -40,8 +42,8 @@ SZAKASZOK, FORDITASOK = 'adat/thayer_szakaszok.tsv', 'adat/forditasok.tsv'
+ # a csereterv `ok` mezője -> az egyetlen osztály, amelybe tartozhat
+ OK_OSZTALY = {'heber_sorrend': 'szorend', 'arva_jel': 'arva_jel', 'b78:zarojel': 'zarojel', 'b78:heber_betu': 'heber_betu',
+               'b78:egyeb': 'egyeb', 'ketseges_nev': 'ketseges_nev', 'beszuras': 'beszuras', 'jel': 'kiesesjel',
+-              'sofista': 'sofista'}
+-OSZTALYOK = tuple(sorted(OK_OSZTALY.values()))
++              'sofista': 'sofista', 'beszuras_szokoz': 'egyeb'}
++OSZTALYOK = tuple(sorted(set(OK_OSZTALY.values())))
+ # osztály -> a táblák, amelyeket írhat; ami itt nem áll, csak a magyar fordítást
+ _TABLAK = {'beszuras': (SZAKASZOK,), 'kiesesjel': (SZAKASZOK, FORDITASOK)}
+ 
+@@ -93,14 +95,23 @@ EGYEB_ZART = {
+     ('G0012', 'sz2', '(Act. Thom.32ὁ τήν', '(Tamás cselekedetei 32: ὁ τήν'),
+     ('G0012', 'sz2', 'B. D. American edition under the word )', 'B. D. amerikai kiadás, a címszónál)'),
+     ('G0012', 'sz2', "Innen: 'a mélység' tengere:", 'Innen a tengerről mint „mélységről”:'),
+-    ('G1944', 'sz2', '(Bölcs 3:12 ( Bölcs 3:13 ); Bölcs 14:8>;', '(Bölcs 3:12–13; 14:8;'),
++    ('G1944', 'sz2', '(Bölcs 3:12 ( Bölcs 3:13 ); Bölcs 14:8>;', '(Bölcs 3:12 (3:13); 14:8;'),
+     ('G0647', 'sz4', 'a helyen, We egy ilyennek a másolata.', 'a helyen, közlik egy ilyennek a másolatát.'),
+     ('G3857', 'sz2', 'Delitzsch, We lag das Paradies?', 'Delitzsch, Wo lag das Paradies?'),
+     # szóköz a szám mellett
+     ('G4561', 'sz4', 'Sept.622γέροντα', 'Sept. 622 γέροντα'),
+     ('G4893', 'sz4', 'Thucydides8ἅπασιν', 'Thucydides 8 ἅπασιν'),
+     ('G0804', 'sz3', 'Tdf.7ἀσφαλην', 'Tdf.7 ἀσφαλην'),
+-    ('G1896', 'sz2', 'Tdf.7ἐφειδον', 'Tdf.7 ἐφειδον')}
++    ('G1896', 'sz2', 'Tdf.7ἐφειδον', 'Tdf.7 ἐφειδον'),
++    # `beszuras_szokoz`: a beszúrt szöveg elől a magyarban is hiányzó szóköz (kapitányi döntés, 2026-12-24)
++    ('G1100', 'sz4', 'τῷ νοιλαλεῖν', 'τῷ νοι λαλεῖν'),
++    ('G2675', 'sz5', 'αὐτῷ νοικτλ.', 'αὐτῷ νοι κτλ.'),
++    ('G3536', 'sz2', '(ΝινευιΝινιος', '(Νινευι Νινιος'),
++    ('G3563', 'sz4', 'eset νοινου,', 'eset νοι νου,'),
++    ('G4404', 'sz2', '(WH πρωιπρώ', '(WH πρωι πρώ'),
++    ('G4407', 'sz2', '(πρωιὁ', '(πρωι ὁ')}
++# a hat szakasz (strong, sorszam): a `forras_hash`-ük csak a magyar szóköz után pótolható
++MAGYAR_SZOKOZ = frozenset((x[0], x[1][2:]) for x in EGYEB_ZART if x[0] in ('G1100', 'G2675', 'G3536', 'G3563', 'G4404', 'G4407'))
+ 
+ # A `szorend` sorai, és az `egyeb` héber szórend- és „… szóra” sorai: csak amit a vak ítélet elfogadott (az új alak a jobb),
+ # és nem maradt nyitott. Forrás az ítélettábla, nem a csereterv: naplok/BEOLVASZTAS/thayer/vak/{kulcs,kulcs_teljes,valasz_1..5}.tsv;
+@@ -184,6 +195,55 @@ BESZURASOK = {
+     ('G4407', '2'): '0be96abfa8097529ed8041c7f3d06c99f7badcf0', ('G5132', '5'): 'c58d706915fb676554108c4b574a323d08952f40',
+     ('G5567', '4'): '6f8cd93f3691b4451e5392e0470e0fb10994ae13'}
+ 
++# A `forras_hash_potlas` zárt listája: (strong, sorszam) -> (régi, új hash). A 15 beszúrásból 14 szóközt kapott a szöveg elé, a
++# fordítás viszont a szóköz nélküli (tapadt) szövegre készült; tartalma igaz az új szövegre (független ellenőr, 2026-12-24, mind a
++# 14). Bővíteni csak elolvasott fordítással: a többi elavult hash valódi elavulás lehet.
++FORRAS_HASH_POTLAS = {
++    ('G0260', '4'): ('d3af419000432b1ecc4e279a3b9585d875fceca7', 'd7f5ccd4e1fc83b5c63ea3403a0d082c1d7f58dd'),
++    ('G0575', '13'): ('e5d6110c4a5b12d2162a532f01e31c5bc6a47e85', 'd81941372268679b15b1997fc5fb3a224c057b23'),
++    ('G0846', '23'): ('e98fa4fdd6ff7b38a800c2bdba6af2e3df0dd69a', '256cdaae06a3c1559df3648148c6e26ac56acfe0'),
++    ('G1100', '4'): ('16d1c08eb3cc9a1b899c829882a11d059412b274', '68b973310347ad7d80d7c1ce07ff2dfa305a0fe1'),
++    ('G1909', '49'): ('454c2247c5589305f7119eb1e7d369155b80e529', '2480fc5adc27a9922621aaa0e3e8cda153b94aca'),
++    ('G2675', '5'): ('e137d2b6d5f5574eb389c5eb0f6e889d5e048f09', '3760c1d07beb144481eb4fe3eeb441578ecffe82'),
++    ('G3536', '2'): ('839d82ec5494cef2cec3a015a6b65fb29c83a9b0', 'b87a2fad12d87d9b007218cd8d716277c7c77867'),
++    ('G3563', '4'): ('2d71df151146fe5682c14d9920dc67da592a88e2', 'b8091b945b3862a48d818978b1dd5145742e0854'),
++    ('G4151', '6'): ('d521d454593a1fabd3d923c99cf6381c99c5560b', '974873a55f74b49a2d0ff19ccd2d07c4ec11caa6'),
++    ('G4404', '2'): ('e448c82bfc04c8a0228d2c0176a87afdf5fb29fe', '4edecb813c829cccce222330e397f2cb2d2eaeb5'),
++    ('G4405', '4'): ('c22abff0ba4793d3d6fcfe0a2f963f3fb519db69', '6068642b82c79f258f7c78d76338e615d15e506b'),
++    ('G4406', '4'): ('8dfe102d8953079d85854606e3043fc3898c8753', 'cf786fa387eb11c8de6a2db2a88469a4de24e299'),
++    ('G4407', '2'): ('4626383522bf63c5b113a9167bb6e8de7c8e6e22', 'bbc22636e794accf2d8dea1277afc47e194db2ba'),
++    ('G5567', '4'): ('4e1c6bd2c6e67fc3b0c8dd141109c44c8bdae240', 'af90251400d83324d90d78225a15c3c224e760f9'),
++}
++
++
++def tapadt_szoveg(alap, beszurasok):
++    """A fordítás forrása: a szakasz kiinduló szövege és csak a beszúrás, szóköz nélkül. None, ha nem áll elő. `beszurasok`: a szakasz
++    élő `beszuras` cseréi [(regi, uj)]."""
++    if len(beszurasok) != 1:
++        return None
++    regi, uj = beszurasok[0]
++    if alap.count(regi) != 1 or not uj.startswith(regi + ' '):
++        return None
++    return alap.replace(regi, regi + uj[len(regi) + 1:])
++
++
++def potlas_baj(strong, sorszam, regi, uj, mai_hash, tapadt_hash, magyar_szokoz):
++    """A Thayer-fordítás `forras_hash_potlas` sorának hibája, vagy None. `mai_hash`: a szakasz mai SHA-1-e; `tapadt_hash`: a
++    `tapadt_szoveg` szerinti; `magyar_szokoz`: a magyar pár szóköz-cseréje él-e."""
++    par = FORRAS_HASH_POTLAS.get((strong, sorszam))
++    if par is None:
++        return 'nem a zárt lista 14 fordításának egyike'
++    if (regi, uj) != par:
++        return 'a régi vagy az új hash nem a zárt listáé'
++    if mai_hash != uj:
++        return 'az új hash nem a szakasz mai SHA-1-e'
++    if tapadt_hash != regi:
++        return 'a régi hash a szóköz visszacserélésével nem áll elő'
++    if (strong, sorszam) in MAGYAR_SZOKOZ and not magyar_szokoz:
++        return 'a magyar szövegben a beszúrás szóköze még hiányzik'
++    return None
++
++
+ JEL = '[…]'
+ _HEBER = re.compile('[\u05d0-\u05ea]')
+ _CSAK_HEBER = re.compile('[\u0591-\u05c7\u05d0-\u05ea]+')
+diff --git a/eszkozok/beolvaszto/beolvaszt.py b/eszkozok/beolvaszto/beolvaszt.py
+index 3fbe7fc41..9bfdfdba6 100644
+--- a/eszkozok/beolvaszto/beolvaszt.py
++++ b/eszkozok/beolvaszto/beolvaszt.py
+@@ -1598,6 +1598,13 @@ class Allapot:
+                         cel = utana
+                 if j in tortenet.get('potolt', ()):         # a kiinduló hash nem a szakaszé volt: nincs mire visszaállni
+                     cel = hash_utan
++                if j in tortenet.get('potolt_par', ()):     # Thayer: a pótolt hash addig igaz, amíg az akkori cserék mind élnek
++                    (regi_hash, cel), elok = tortenet['potolt_par'][j]
++                    if elok & self.visszavont:
++                        cel = regi_hash
++                    for elotte, utana in lancolat:
++                        if cel == elotte:
++                            cel = utana
+                 if cel != hash_utan:
+                     self.hash_kimaradt.append((tabla, i, j))
+                 celok.append((j, cel))
+@@ -1653,6 +1660,8 @@ class Allapot:
+         cella, baj = t.cella(i, s['mezo']), None
+         if s['vonatkozik'] or not s['indok'].strip() or not _PROV_RX.match(s['proveniencia']):
+             baj = 'a pótló sornak `indok` és `proveniencia` kell, `vonatkozik` nem lehet'
++        elif s['lanc'] == ATEMELT.THAYER_PROFIL.lanc:
++            baj = self._thayer_potlas(s, i, cella)
+         elif s['ok'] == ATEMELT.METAADAT:
+             szakasz = s['tabla'] in SZAKASZ_TABLAK
+             baj = ATEMELT.metaadat_baj(s, cella, t.cella(i, 'szoveg') if szakasz else '')
+@@ -1676,6 +1685,32 @@ class Allapot:
+         self._ir((s['tabla'], i, s['mezo']), s['uj'])
+         self.szarm_index[s['azon']] = i
+ 
++    def _thayer_potlas(self, s, i, cella):
++        """A `thayer` lánc pótló sorának hibája, vagy None: csak a `THAYER.FORRAS_HASH_POTLAS` 14 fordításának `forras_hash`-e."""
++        k = kulcs_bont(s['kulcs'])
++        sz = re.fullmatch('sz([0-9]+)', k.get('jelentes_szam', ''))
++        if (s['ok'], s['tabla'], s['mezo'], k.get('szotar')) != (ATEMELT.HASH_POTLAS, FORDITASOK, 'forras_hash', 'Thayer') or not sz:
++            return 'a thayer lánc pótló sora csak Thayer-fordítás `forras_hash`-ére szólhat'
++        tabla, strong = THAYER.SZAKASZOK, k.get('strong')
++        if (strong, sz[1]) not in THAYER.FORRAS_HASH_POTLAS:
++            return 'nem a zárt lista 14 fordításának egyike: %s sz%s' % (strong, sz[1])
++        j = self.tablak.tabla(tabla).keres('strong=%s|sorszam=%s' % (strong, sz[1]))
++        tortenet = self.tortenet.get((s['lanc'], tabla, j))
++        if tortenet is None or i not in tortenet['hash']:
++            return 'a szakaszt ez a lánc előtte nem írta'
++        if s['pozicio'] != '0' or s['regi'] != cella:
++            return 'a `regi` nem a cella mai értéke'
++        elok = [x for x in tortenet['sorok'] if x['fajta'] == 'csere' and x['azon'] not in self.visszavont]
++        tapadt = THAYER.tapadt_szoveg(tortenet['alap']['szoveg'], [(x['regi'], x['uj']) for x in elok if x['ok'] == 'beszuras'])
++        if tapadt is not None:
++            tapadt = hashlib.sha1(' '.join(x for x in (tortenet['alap']['jel'], tapadt) if x).encode('utf-8')).hexdigest()
++        szokoz = any(ck == (FORDITASOK, i, 'forditas_hu') and x['ok'] == 'beszuras_szokoz' and azon not in self.visszavont
++                     for azon, (x, ck, _kivett) in self.sorok.items())
++        baj = THAYER.potlas_baj(strong, sz[1], s['regi'], s['uj'], self._szakasz_hash(tabla, j), tapadt, szokoz)
++        if not baj:
++            tortenet.setdefault('potolt_par', {})[i] = ((s['regi'], s['uj']), frozenset(x['azon'] for x in elok))
++        return baj
++
+     def elavult_hashek(self):
+         """A nem követett fordítássorok, amelyek hash-e a VÉGÁLLAPOTBAN sem a szakaszé (a javítóréteg beolvasztása után a
+         régi, javított szövegre készült hash már egyezik: az nem hiba)."""
+@@ -1944,6 +1979,29 @@ def cserek_alkalmazasa(allapot, cserek, lanc, kezdo, jegyzek=None, kapu=True, ne
+     return uj_sorok, elutasitott
+ 
+ 
++def hash_potlasok(allapot, kezdo, ts):
++    """A `thayer` lánc első felvételének végén a zárt lista pótló sorai (`THAYER.FORRAS_HASH_POTLAS`), alkalmazva. Ez a beadási útjuk:
++    a csere-fájlban nem állhatnak, a gép állítja elő őket, és a napló lenyomata rájuk is szól. Amelyik szakaszt a lánc beszúrása nem
++    írta, ahhoz sor nem készül; ha írta, de a feltétel nem áll, az Hiba."""
++    lanc, tabla, ki = ATEMELT.THAYER_PROFIL.lanc, THAYER.SZAKASZOK, []
++    for (strong, sorszam), (regi, uj) in sorted(THAYER.FORRAS_HASH_POTLAS.items()):
++        irt = [t for (x, y, j), t in allapot.tortenet.items() if (x, y) == (lanc, tabla)
++               and (allapot.tablak.tabla(tabla).cella(j, 'strong'), allapot.tablak.tabla(tabla).cella(j, 'sorszam')) == (strong, sorszam)]
++        if not irt or not any(x['ok'] == 'beszuras' for x in irt[0]['sorok']):
++            continue
++        f = allapot.tablak.tabla(FORDITASOK)
++        for i in irt[0]['hash']:
++            kulcs = '|'.join('%s=%s' % (o, f.cella(i, o)) for o in ('szotar', 'strong', 'entry_id', 'jelentes_szam', 'mezo'))
++            s = dict(azon=azonosito(lanc, kezdo + len(ki)), lanc=lanc, fajta='szarmaztatott', tabla=FORDITASOK, kulcs=kulcs,
++                     mezo='forras_hash', pozicio='0', regi=regi, uj=uj, ok=ATEMELT.HASH_POTLAS, tanuk='', vonatkozik='',
++                     indok='a fordítás a beszúrás szóköz nélküli alakjából készült, tartalma az új szövegre igaz (zárt lista, 14 fordítás)',
++                     proveniencia='scope=%s | forras=eszkozok/beolvaszto/atemelt_thayer.py FORRAS_HASH_POTLAS (SHA-1) | ts=%s'
++                     % (kulcs.replace('|', ' '), ts or _most()))
++            allapot.potlo_lep(s)
++            ki.append(s)
++    return ki
++
++
+ def _lep_fejjel(allapot, sor):
+     """Az új sor és minden származtatottja alkalmazva: a hash-sorok és utánuk a `belso_fejek` pozíciókövetése."""
+     ki = allapot.lep(sor)
+@@ -2399,14 +2457,18 @@ def lenyomat(gyoker, naplo_ut, uj_naplo=None):
+         + (('-', '-') if e is None else (len(e), hashlib.sha1(e).hexdigest()))
+ 
+ 
+-def visszajatssz(allapot, sorok):
++def visszajatssz(allapot, sorok, felvett=None):
+     """A naplósorok lejátszása; a származtatott sorok újraszámolva, pontos egyezéssel. Eltérésnél Hiba. A pótló sorokat
+-    (`metaadat`, `forras_hash_potlas`) a motor csak ellenőrzi: a rögzített átemelt napló saját sorai lehetnek."""
+-    i, rogz = 0, None
++    (`metaadat`, `forras_hash_potlas`) a motor csak ellenőrzi: a rögzített átemelt napló saját sorai lehetnek. `felvett`: a
++    `thayer` lánc első, még ki nem írt naplójának rögzített lenyomata."""
++    i, rogz_lanc = 0, {}
+     while i < len(sorok):
+         s = sorok[i]
+         if s['fajta'] == 'szarmaztatott' and s['ok'] in ATEMELT.POTLO_OKOK:
+-            rogz = rogz or rogzitett(allapot.tablak.gyoker)
++            profil = ATEMELT.profil(s['lanc'])
++            if profil.lanc not in rogz_lanc:
++                rogz_lanc[profil.lanc] = felvett or rogzitett(allapot.tablak.gyoker, profil)
++            rogz = rogz_lanc[profil.lanc]
+             if rogz is None or rogz.hiba or rogz.sorok.get(s['azon']) != s:
+                 raise Hiba('%s: `%s` sor csak a rögzített átemelt naplóban állhat%s'
+                            % (s['azon'], s['ok'], ' (%s)' % rogz.hiba if rogz and rogz.hiba else ''))
+@@ -2647,7 +2709,7 @@ def ellenoriz_eredmeny(e, rogzitve=True):
+             or e.fajlok.get(naplo_abs, (None, None))[1] != uj.bajtok:
+         raise Hiba('a napló csak bővülhet')
+     alap_ellenoriz(e.gyoker, uj.alap)
+-    a = visszajatssz(Allapot(Tablak(e.gyoker, git_olvaso(e.gyoker, uj.alap))), uj.sorok)
++    a = visszajatssz(Allapot(Tablak(e.gyoker, git_olvaso(e.gyoker, uj.alap))), uj.sorok, getattr(jegyzek, 'atemelt_thayer', None))
+     ujak = {s['azon'] for s in e.uj_sorok if s['fajta'] == 'csere'}
+     tiltok = []
+     for profil in ATEMELT.PROFILOK if ujak else ():                     # visszavonásnál nem: az épp a hiba javítása
+@@ -2991,6 +3053,8 @@ def beolvaszt_keszit(gyoker, csere_ut, lanc, naplo_ut=None, alap=None, elutasito
+     uj_sorok, elutasitott = cserek_alkalmazasa(allapot, [r for r in cserek if r['_sor'] not in kiesett_sorok], lanc,
+                                               len(naplo.sorok) + 1, jegyzek, kapu=True, nev=os.path.basename(csere_ut),
+                                               beirt_alaki=beirt_alaki, ts=ts)
++    if lanc == ATEMELT.THAYER_PROFIL.lanc and not naplo.sorok:
++        uj_sorok += hash_potlasok(allapot, len(uj_sorok) + 1, ts)
+     elutasitott = sorted(kiesett + elutasitott, key=lambda x: x[0]['_sor'])
+     e = _eredmeny_epit(gyoker, naplo_ut, naplo, allapot, uj_sorok, elutasitott, elutasitott_ut, munka)
+     e.hash_nelkul = sum(not sor_hash(r) for r in cserek)
+diff --git a/eszkozok/beolvaszto/teszt_beolvaszto.py b/eszkozok/beolvaszto/teszt_beolvaszto.py
+index d3c63c8d8..5c295b6de 100644
+--- a/eszkozok/beolvaszto/teszt_beolvaszto.py
++++ b/eszkozok/beolvaszto/teszt_beolvaszto.py
+@@ -4558,7 +4558,7 @@ def test_zc4_thayer_osztalyok():
+     for kk, par, tanuk in ((dict(k, jelentes_szam='sz5'), sof, (lsj,)), (k, (sof[0], sof[1] + 'x'), (lsj,)), (k, sof, ()),
+                            (k, sof, (('LSJ', 'G1624', 'S. Ph. 222'),))):
+         assert T.tartalom_baj('sofista', hu, kk, 'sofista', *par, tanuk), (kk, par, tanuk)
+-    assert len(T.SOFISTA) == 4 and len(T.BESZURASOK) == 15 and len(T.EGYEB_ZART) == 17 and len(T.BETU_ZART) == 15 and len(T.NEV_HELYEK) == 42
++    assert len(T.SOFISTA) == 4 and len(T.BESZURASOK) == 15 and len(T.EGYEB_ZART) == 23 and len(T.BETU_ZART) == 15 and len(T.NEV_HELYEK) == 42
+     for (strong, sz, regi, uj), osztaly, ok in [(x, 'egyeb', 'b78:egyeb') for x in T.EGYEB_ZART] + [(x, 'heber_betu', 'b78:heber_betu')
+                                                                                                    for x in T.BETU_ZART]:
+         k = {'strong': strong, 'jelentes_szam': sz}
+@@ -4646,7 +4646,7 @@ def test_zc9_thayer_egyeb_szokoz():
+     for regi, uj in (('1Móz 9:4', '1 Móz 9:4'), ('2:12a', '2:12 a'), ('Sept.622γέροντα', 'Sept. 622 γέροντα')):
+         assert T.tartalom_baj('egyeb', B.FORDITASOK, k, 'b78:egyeb', regi, uj, ()), (regi, uj)
+     negy = [x for x in T.EGYEB_ZART if x[0] in ('G4561', 'G4893', 'G0804', 'G1896')]
+-    assert len(negy) == 4 and len(T.EGYEB_ZART) == 17
++    assert len(negy) == 4 and len(T.EGYEB_ZART) == 23
+     for strong, sz, regi, uj in negy:
+         assert T.tartalom_baj('egyeb', B.FORDITASOK, {'strong': strong, 'jelentes_szam': sz}, 'b78:egyeb', regi, uj, ()) is None
+ 
+@@ -4728,6 +4728,72 @@ def test_zc12_thayer_kiesesjel_vers():
+     assert itelet('G3326', 'valami, ; más', 'Jel 7:9', 'Μετὰ') == (True, 'rendben')
+ 
+ 
++@contextlib.contextmanager
++def _potlas_repo(regi_hash=None, lista=None):
++    """Mesterséges beszúrás: a fordítás a tapadt („firstdicta”) szövegre készült, a beírt alak szóközös. -> (g, ut, sorok, régi, új hash)."""
++    koz = TH_EN.replace('first', 'first dicta')
++    regi, uj = _h('', TH_EN.replace('first', 'firstdicta')), _h('', koz)
++    mentett = T.BESZURASOK, T.FORRAS_HASH_POTLAS, T.MAGYAR_SZOKOZ, T.EGYEB_ZART
++    T.BESZURASOK = {('G0001', '1'): hashlib.sha1(b'first\tfirst dicta').hexdigest()}
++    T.FORRAS_HASH_POTLAS = {('G0001', '1'): lista or (regi, uj)}
++    T.MAGYAR_SZOKOZ, T.EGYEB_ZART = frozenset({('G0001', '1')}), T.EGYEB_ZART | {('G0001', 'sz1', 'alfa', 'al fa')}
++    try:
++        with _th_repo() as (g, ut):
++            _ir(g, B.FORDITASOK, [x.replace(_h('', TH_EN), regi_hash or regi) for x in olvas(g, B.FORDITASOK).decode('utf-8').split('\n')[:-1]])
++            commit(g)
++            sorok = [_th_sor('alfa', 'al fa', 'beszuras_szokoz', 'ATEMELT::egyeb'),
++                     _th_sor('first', 'first dicta', 'beszuras', 'ATEMELT::beszuras', 'adat/thayer_szakaszok.tsv', 'szoveg', 'strong=G0001|sorszam=1')]
++            yield g, ut, sorok, regi, uj
++    finally:
++        T.BESZURASOK, T.FORRAS_HASH_POTLAS, T.MAGYAR_SZOKOZ, T.EGYEB_ZART = mentett
++
++
++def test_zc13_thayer_forras_hash_potlas():
++    """A pótló sort a lánc első felvétele írja, zárt listából; idegen régi hash, 15. sor és utólagos sor bukik; visszavonásnál a régi áll vissza."""
++    hash_ = lambda g: cella(g, B.FORDITASOK, kulcs('G0001', 'sz1'), 'forras_hash')
++    with _potlas_repo() as (g, ut, sorok, regi, uj):
++        assert 'szóköze még hiányzik' in _th_terv(g, ut, sorok[1:], 2)[1]
++        mezok, _ki = _th_terv(g, ut, sorok)
++        _th_jegyzek(g, *mezok)
++        var(*_th_beir(g, sorok))
++        assert hash_(g) == uj
++        n = B.Naplo.olvas(ut)
++        potlo = [s for s in n.sorok if s['ok'] == M.HASH_POTLAS]
++        assert len(potlo) == 1 and potlo[0] is n.sorok[-1] and (potlo[0]['regi'], potlo[0]['uj']) == (regi, uj), potlo
++        _at_mer(g, 0, ut=ut)
++        commit(g)
++        a = B._sajat_visszajatszas(g, n)
++        for p, resz in ((dict(potlo[0], kulcs=kulcs('G0001', 'sz2')), 'nem a zárt lista'), (potlo[0], 'nem a cella mai értéke'),
++                        (dict(potlo[0], ok=M.METAADAT), 'csak Thayer-fordítás'), (dict(potlo[0], mezo='megjegyzes'), 'csak Thayer-fordítás')):
++            try:
++                a.potlo_lep(p)
++                raise AssertionError('a pótló sor átment: %s' % resz)
++            except B.Hiba as e:
++                assert resz in str(e), (resz, e)
++        eredeti = B.fajl_bajtok(ut)                             # utólag írt pótló sor
++        with open(ut, 'wb') as f:
++            f.write(n.bovitve([dict(potlo[0], azon=B.azonosito(TP.lanc, len(n.sorok) + 1))]).bajtok)
++        _at_mer(g, 1, 'csak a rögzített átemelt naplóban', ut=ut)
++        with open(ut, 'wb') as f:
++            f.write(eredeti)
++        var(*cli(g, 'visszavon', ut, next(s['azon'] for s in n.sorok if s['ok'] == 'beszuras'), '--indok', 'teszt', '--ir'))
++        assert hash_(g) == regi                                 # a magyar a beszúrt szöveget hordozza: elavultnak kell látszania
++        _at_mer(g, 0, ut=ut)
++    idegen = 'f' * 40
++    with _potlas_repo(regi_hash=idegen) as (g, ut, sorok, _r, uj):          # más, valóban elavult hash a zárt lista helyén
++        assert 'nem a cella mai értéke' in _th_terv(g, ut, sorok, 2)[1]
++    with _potlas_repo(regi_hash=idegen, lista=(idegen, _h('', TH_EN.replace('first', 'first dicta')))) as (g, ut, sorok, _r, uj):
++        assert 'visszacserélésével nem áll elő' in _th_terv(g, ut, sorok, 2)[1]
++    lista = T.FORRAS_HASH_POTLAS
++    assert len(lista) == 14 and set(lista) == set(T.BESZURASOK) - {('G5132', '5')} and T.MAGYAR_SZOKOZ < set(lista) and len(T.MAGYAR_SZOKOZ) == 6
++    regi, uj = lista['G1100', '4']
++    assert T.potlas_baj('G1100', '4', regi, uj, uj, regi, True) is None
++    for args, resz in ((('G3778', '4', regi, uj, uj, regi, True), 'nem a zárt lista'), (('G5132', '5', regi, uj, uj, regi, True), 'nem a zárt lista'),
++                       (('G1100', '4', idegen, uj, uj, idegen, True), 'nem a zárt listáé'), (('G1100', '4', regi, uj, idegen, regi, True), 'mai SHA-1'),
++                       (('G1100', '4', regi, uj, uj, None, True), 'nem áll elő'), (('G1100', '4', regi, uj, uj, regi, False), 'szóköze')):
++        assert resz in (T.potlas_baj(*args) or ''), (args, resz)
++
++
+ def main(argv=None):
+     argv = sys.argv[1:] if argv is None else argv
+     if argv[:1] == ['--terv']:
+-- 
+2.55.0.windows.4
+
