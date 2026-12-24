@@ -49,7 +49,7 @@ class Alap(unittest.TestCase):
         return d
 
     def hely(self, szabad, meret, windows=True):
-        return IH.kis_hely(self.mappa, self.vissza, lambda m: szabad, lambda m: meret, windows, self.sorok.append)
+        return IH.kis_hely(self.mappa, self.vissza, lambda m: szabad, lambda: meret, windows, self.sorok.append)
 
 
 class HelyTeszt(Alap):
@@ -66,7 +66,7 @@ class HelyTeszt(Alap):
     def test_nagy_mappa(self):
         self.assertEqual(self.hely(20 * IH.GB, 4 * IH.GB + 1), self.vissza)
         self.assertEqual(len(self.sorok), 1)
-        self.assertIn('a mappa mérete', self.sorok[0])
+        self.assertIn('mappák mérete', self.sorok[0])
 
     def test_nem_windows_alapertelmezes(self):
         self.assertIsNone(self.hely(0, 99 * IH.GB, windows=False))
@@ -96,16 +96,16 @@ class NagyElemTeszt(Alap):
         sajat = self.elem('push_elott_1_abcdefgh')
         self.elem('tmpklon')
         with mock.patch.object(IH, 'NAGY_ELEM', 5), mock.patch.object(IH.nagy_elemek, '__defaults__', (5,)):
-            s, m = PE.nagy_ideiglenes(sajat, self.mappa)
+            s, m = PE.nagy_ideiglenes(sajat, [self.mappa])
         self.assertEqual((len(s), len(m)), (1, 1))
         self.assertIn('push_elott_1_abcdefgh', s[0])
         self.assertIn('tmpklon', m[0])
-        self.assertEqual(PE.nagy_ideiglenes(sajat, self.mappa), ([], []))
+        self.assertEqual(PE.nagy_ideiglenes(sajat, [self.mappa]), ([], []))
 
 
 class TakaritTeszt(Alap):
-    def takarit(self, el=False, futok='', **kw):
-        return IH.takarit(self.mappa, pid_el=lambda p: el, parancssor_fn=lambda: futok, windows=True, kiir=self.sorok.append, **kw)
+    def takarit(self, el=False, futok='', halott=(), **kw):
+        return IH.takarit(self.mappa, halott_fn=lambda a: a in halott, pid_el=lambda p: el, parancssor_fn=lambda: futok, windows=True, kiir=self.sorok.append, **kw)
 
     def test_csak_regi_es_felismert(self):
         self.elem('tmpregi', REGEN)
@@ -165,6 +165,42 @@ class TakaritTeszt(Alap):
         self.assertEqual(os.listdir(self.mappa), ['tmplink'])
         self.assertEqual(IH.elem_adat(os.path.join(self.mappa, 'tmplink'))[0], 0)
 
+    A, B = 'aaaaaaaa-1111-2222-3333-444444444444', 'bbbbbbbb-1111-2222-3333-444444444444'
+
+    def test_claude_tmp_csak_a_halott_session(self):
+        for rel in ('claude/proj/' + self.A, 'claude/proj/' + self.B, 'claude/s/123'):
+            self.elem(rel, REGEN)
+        halott = os.path.join('claude', 'proj', self.A)
+        self.assertEqual(self.takarit(halott=(self.A, '123')), [halott])
+        self.assertFalse(os.path.exists(os.path.join(self.mappa, halott)))
+        self.assertTrue(os.path.isdir(os.path.join(self.mappa, 'claude', 'proj', self.B)))
+        self.assertTrue(os.path.isdir(os.path.join(self.mappa, 'claude', 's', '123')))
+        self.assertIn('2 régi elem marad', self.sorok[0])
+        self.assertIn(self.B, self.sorok[0])
+
+    def test_claude_tmp_friss_vagy_futo_marad(self):
+        self.elem('claude/proj/' + self.A)
+        self.elem('claude/proj/' + self.B, REGEN)
+        self.assertEqual(self.takarit(halott=(self.A, self.B), futok='bash ' + self.B), [])
+
+    def test_session_halott(self):
+        adat = os.path.join(self.gy, 'claude-adat')
+        self.assertFalse(IH.session_halott(self.A, adat))   # nincs nyilvántartás: nem dönthető el
+        os.makedirs(os.path.join(adat, 'projects', 'p'))
+        os.makedirs(os.path.join(adat, 'sessions'))
+        self.assertTrue(IH.session_halott(self.A, adat, lambda p: True))
+        jegy = os.path.join(adat, 'sessions', '7.json')
+        with open(jegy, 'w', encoding='utf-8') as f:
+            f.write('{"sessionId": "%s", "pid": 7}' % self.A)
+        self.assertFalse(IH.session_halott(self.A, adat, lambda p: p == 7))
+        self.assertTrue(IH.session_halott(self.A, adat, lambda p: False))
+        with open(os.path.join(adat, 'projects', 'p', self.A + '.jsonl'), 'w', encoding='utf-8') as f:
+            f.write('')
+        self.assertFalse(IH.session_halott(self.A, adat, lambda p: False))   # van átirata: folytatható
+        with open(jegy, 'w', encoding='utf-8') as f:
+            f.write('{')
+        self.assertFalse(IH.session_halott(self.B, adat, lambda p: False))   # olvashatatlan jegy
+
     @unittest.skipUnless(os.name == 'nt', 'a nyitott fájl csak Windowson véd')
     def test_nyitott_fajl_marad(self):
         d = self.elem('tmpregi', REGEN)
@@ -174,27 +210,11 @@ class TakaritTeszt(Alap):
 
 
 class PushElottTeszt(Alap):
-    def test_lepes_konyvtara(self):
-        with mock.patch.object(PE, 'TMP_KONYVTAR', 'kis'), mock.patch.object(PE, 'TMP_REPO_KONYVTAR', 'repo'):
-            for nev in PE.REPO_MEGHAJTOS:
-                self.assertEqual(PE.lepes_konyvtara(nev), 'repo')
-                self.assertIn(nev[len('teszt: '):], PE.STATIKUS_TESZTEK)   # elírt vagy megszűnt lépésnév ne maradjon a listán
-            self.assertEqual(PE.lepes_konyvtara('teszt: eszkozok/teszt_gepsor.py'), 'kis')
-
     def test_ideiglenes_konyvtar_neve_a_takaritonak(self):
         with mock.patch.object(IH, 'kis_hely', lambda: self.mappa):
             d = PE.ideiglenes_konyvtar()
         self.assertEqual(os.path.dirname(d), self.mappa)
         self.assertEqual(int(IH.PID_NEV.match(os.path.basename(d)).group(1)), os.getpid())
-
-    @unittest.skipUnless(os.name == 'nt', 'meghajtó csak Windowson van')
-    def test_repo_meghajtoja(self):
-        self.assertEqual(IH.repo_meghajtoja(self.gy, self.mappa), self.mappa)
-        mas = 'Q:\\tmp'
-        with mock.patch.object(IH.os, 'makedirs') as md:
-            ut = IH.repo_meghajtoja(self.gy, mas)
-        self.assertEqual(ut, os.path.splitdrive(self.gy)[0] + '\\push_elott_tmp')
-        md.assert_called_once()
 
 
 if __name__ == '__main__':
