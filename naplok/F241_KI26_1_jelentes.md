@@ -55,3 +55,9 @@ A „Nem üres javítótáblák” alatti rész és a „Korlátok” érvényes
 - `TEMATIKUS_SAJAT_SZO`: lelet; javasolt hely `adat/elofordulasok.tsv`, új `tematikus_szo` mező.
 - Elszámolatlan mérés: az `elszamolas.jegyzek_hibak` a `--javitoreteg` része (`figyelmeztet`); a 64 hiányzó jegyzéksor pótlása nem készült el.
 - Nem készült el: az üres táblák törlése és a sorrend-szabály helye.
+
+## Harmadik kör (zárás)
+- `teszt_folt_kapu.py` 73 teszt és `teszt_lap_hibaszam.py` 139 teszt zöld; az első, párhuzamos futásban `git commit` 128-as hibák jöttek (29, ill. 3), az újrafutásban nem ismétlődtek.
+- A helyi gyors próba HIBÁT adott: a `folt_kapu.py --javitoreteg` CI-lépés hiányzott a `push_elott.py` lépéslistájáról; pótolva, `--ci-egyezes` rendben, `teszt_push_elott.py` zöld.
+- Az `IRANY.md`-ben csak a kapcsoló-jelölő maradt.
+- A helyi gyors próbát a kapitány leállította a gépsor foglalása miatt (nem bukás, nem zöld); a gyors kapu a VPS-en fut.
