@@ -35,6 +35,10 @@ sys.dont_write_bytecode = True
 ITT = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(ITT)))
 ISMERT = ('lsj_nyers', 'kh_elvetett')
+# Név szerint elfogadott változás (kapitányi döntés, 2026-12-24, DT-F241ka233a): csak pontosan ez az új mondat.
+VART = {('lexikon_lsj', 'ISTENTISZT-001'):
+        'a motívum saját tokenjeihez nincs LSJ-sor a `lexikon_hivatkozasok.tsv`-ben; LSJ-szócikk a rokon szavaknál '
+        '(alább): G2564.'}
 LAPTABLAK = ('elofordulasok', 'motivumok', 'lexikon_hivatkozasok')
 
 
@@ -141,9 +145,12 @@ def main(argv=None):
         x, y = regi[reteg], uj[reteg]
         elter = sorted(k for k in set(x) | set(y) if x.get(k) != y.get(k))
         ismert = reteg in ISMERT or reteg == 'kh_lapgen_elvetett'
-        romlott += 0 if ismert else len(elter)
+        vart = [] if ismert else [k for k in elter if (reteg, k) in VART and y.get(k) == VART[(reteg, k)]]
+        romlott += 0 if ismert else len(elter) - len(vart)
         print('%-20s vizsgált %6d, eltérő %6d%s' % (reteg, len(set(x) | set(y)), len(elter),
                                                     ' (ismert változás)' if ismert else ''))
+        for k in vart:
+            print('  várt, névvel megadott változás: %s' % k)
         if not x and not y:
             continue
         sorok += [(reteg, k, json.dumps(x.get(k), ensure_ascii=False), json.dumps(y.get(k), ensure_ascii=False))

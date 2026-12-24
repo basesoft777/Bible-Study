@@ -50,10 +50,10 @@ index 7b6fcbbfc..26bb0d672 100644
          nyers, jav = self._m['lsj']
          r, regi = jav.get(strong), nyers.get(strong)
 diff --git a/eszkozok/elszamolas/teszt_elszamolas.py b/eszkozok/elszamolas/teszt_elszamolas.py
-index 54a95a649..720ddcc22 100644
+index 40fdd2fcc..1ce06fb0d 100644
 --- a/eszkozok/elszamolas/teszt_elszamolas.py
 +++ b/eszkozok/elszamolas/teszt_elszamolas.py
-@@ -515,7 +515,42 @@ def k2_jelentes(jegy, prof, sorok, tarolt):
+@@ -535,7 +535,42 @@ def k2_jelentes(jegy, prof, sorok, tarolt):
      all_(k == list(range(1, len(k) + 1)), 'jelentés: a kérdések számozása: %s' % k)
  
  
@@ -95,5 +95,5 @@ index 54a95a649..720ddcc22 100644
 +
 +TETELEK = (lsj_beiras_utan, hianyzo_tabla, t1_d62, t2_szakasz, t3_bdb_mutato, t4_mar_kezelt, t6_azonos, t7_jelolt,    # az 5. a `rontasok`
             k2_nyitott, k2_nem_letezo, k2_felulir, k2_jelentes,
-            t8_regi_hely)
+            t8_regi_hely, t9_megszunt_jelentes)
  

@@ -168,3 +168,11 @@ Nem futott újra: `olvaso_osszevet.py` (a négy újragenerált listában csak az
 ## 7. Leltárlisták
 
 A `lxx_fogyasztok.tsv` (13 sor) és a `versmegf_helyek.tsv` (74 sor, 22 fájl) újragenerálva: sorszám-eltolódás és az azóta bekerült hivatkozások. A `szaraz_proba.py lxx|versmegf|kh --ellenoriz` 0 eltérést ad.
+
+## G1941 (ISTENTISZT-001): kapitányi döntés és a hiányzó sor oka
+
+A kapitány 2026-12-24-i üzenete: „az új mondat elfogadott, mert igaz, a régi hamissá válna; ez nem romlott hely, hanem névvel megadott, várt változás” (DT-F241ka233a). Az `olvaso_osszevet.py` ezt az egy mondatot név szerint várt változásnak veszi; más új szöveg ugyanott továbbra is romlott hely.
+
+**Miért nincs G1941 LSJ-sor:** a régi LSJ-cella pótszöveg volt („ἐπικαλεìομαι Middle voice from G1909 and G2564”), nem volt mire hivatkozni; LSJ-sora csak az alapigének, a G2564-nek van. **Egy sor nem pótolja:** az `adat/lexikon_hivatkozasok.tsv` LSJ-sora mellé az `adat/forditasok.tsv` `forditas_hu` sora (magyar fordítás) is kell, különben a lapon „fordításra vár” jelenik meg (`lexikon_general.py`, a `FORDITASRA_VAR` ág). A két sort ez a szál nem írja.
+
+`scope=adat/lexikon_hivatkozasok.tsv, adat/forditasok.tsv (LSJ-sorok), konkordancia/LSJ_teljes.tsv G1941, eszkozok/lexikon_general.py | forras=manual (grep, awk, kódolvasás) | ts=2026-12-24`
