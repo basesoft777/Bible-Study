@@ -262,7 +262,7 @@ class Kor:
     def __init__(self, repo, lanc, leiras, ref, alap, munka):
         self.repo, self.lanc, self.leiras, self.ref, self.alap, self.munka = repo, lanc, leiras, ref, alap, munka
         self.proba, self.hiba, self.naplok = None, 'a próbamásolat nem készült el', []
-        self._elotte, self._zar = None, threading.Lock()
+        self._elotte, self._zar, self.alap_tesztek = None, threading.Lock(), {}
 
     def rel(self, fajl):
         return self.leiras['mappa'] + '/' + fajl
@@ -615,8 +615,20 @@ def teszt_futas(gyoker, t):
     return ATMENT, 'szkript: %s' % utolso(ki)[:80], ()
 
 
+def alap_teszt(k, t):
+    """Ugyanez a teszt az alap fáján (egyszer fut); None, ha ott nincs ilyen fájl."""
+    if t not in k.alap_tesztek:
+        k.alap_tesztek[t] = teszt_futas(k.elotte(), t) if os.path.isfile(ut(k.elotte(), t)) else None
+    return k.alap_tesztek[t]
+
+
 def tetel_teszt(k, t):
+    """A bukás mellé kiírja, hogy az alapon is ugyanez bukik-e: ez csak tájékoztat, felmenteni a név szerinti kivétel tud."""
     allapot, megj, jelek = teszt_futas(k.proba, t)
+    if allapot == BUKOTT:
+        a = alap_teszt(k, t)
+        megj += '; az alapon ' + ('nincs ilyen teszt' if a is None else 'pontosan ugyanez bukik' if a[0] == BUKOTT and set(a[2]) == set(jelek)
+                                  else 'más bukik' if a[0] == BUKOTT else a[0])
     return Tetel('4. teszt: ' + t, allapot, megj, jelek)
 
 
@@ -1378,8 +1390,8 @@ def kivetelek_alkalmazasa(k, tetelek, kivetelek=None):
             baj.append('%s: a kivétel nem illik a mai eredményre (%s)' % (nev, t.allapot))
             continue
         if nev.startswith('4. teszt: '):
-            allapot, _, alap_jelek = teszt_futas(k.elotte(), nev[len('4. teszt: '):])
-            if allapot != BUKOTT or set(alap_jelek) != set(jelek):
+            a = alap_teszt(k, nev[len('4. teszt: '):])
+            if a is None or a[0] != BUKOTT or set(a[2]) != set(jelek):
                 baj.append('%s: az alapon nem ugyanez bukik, a bukás a szálé' % nev)
                 continue
         ki[nev] = t._replace(allapot=KIVETEL, megj='várt bukás: ' + indok)
@@ -1512,6 +1524,9 @@ def main(argv=None):
         if a.munka and os.path.isdir(munka) and os.listdir(munka):
             raise Allj('a --munka mappa nem üres: %s' % munka)
         os.makedirs(munka, exist_ok=True)
+        os.makedirs(os.path.join(munka, 'tmp'), exist_ok=True)      # a tesztek ideiglenes fájljai a klónok meghajtóján, és velük törlődnek
+        for x in ('TMP', 'TEMP', 'TMPDIR'):
+            os.environ[x] = os.path.join(munka, 'tmp')
         print('zárólista: lánc=%s | ref=%s | alap=%s' % (a.lanc, ref[:9], alap[:9]), flush=True)
         csak = tuple(x.strip() for x in a.csak.split(',') if x.strip())
         if archivum_ut(repo):           # a klónok gyerekfolyamatai is ezt lássák (a jegyzékbeli út a repóhoz képest is állhat)

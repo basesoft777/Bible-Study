@@ -287,9 +287,11 @@ class Proba(unittest.TestCase):
         kod, ki = self.futas(alap=uj_alap, kivetelek=nevek)
         self.assertEqual((kod, self.allapot(ki, 'teszt_sajat')), (0, Z.KIVETEL), ki)
         # ugyanaz a bukás a szálé, ha az alap zöld; és más hibajelre sem áll
-        self.assertEqual(self.allapot(self.bukik('0. kivétellista', Z.BUKOTT, '--csak', '4.', kivetelek=nevek), 'teszt_sajat'), Z.BUKOTT)
+        ki = self.bukik('0. kivétellista', Z.BUKOTT, '--csak', '4.', kivetelek=nevek)
+        self.assertEqual(self.allapot(ki, 'teszt_sajat'), Z.BUKOTT)
+        self.assertIn('az alapon ÁTMENT', ki)
         mas = [n[:2] + (('FAIL: masik',),) + n[3:] for n in nevek]
-        self.bukik('0. kivétellista', Z.BUKOTT, '--csak', '4.', alap=uj_alap, kivetelek=mas)
+        self.assertIn('az alapon pontosan ugyanez bukik', self.bukik('0. kivétellista', Z.BUKOTT, '--csak', '4.', alap=uj_alap, kivetelek=mas))
 
     def test_beirt_lista(self):
         """A beírás után a lista sorait a már commitolt naplóval veti össze."""
