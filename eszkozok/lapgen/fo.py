@@ -6,14 +6,17 @@ A menet: bemenet megnyitása → szakaszonként számítás (lapmodell) → megj
 generátor a `lexikon/` alá nem ír: a kimenet repón kívüli könyvtár. Befagyasztott motívum `--kimenet`
 nélkül kimondva kimarad; repón kívüli próbakimenetbe befagyasztott motívum is generálható (GK-30).
 """
+import collections
 import datetime
 import enum
 import hashlib
 import os
+import re
 import sys
 
 from lapgen import alakosztaly, bemenet, ismetles, konfig, motivum_id, munkaszo, nevelo, nyom, szerkezet
 from lapgen.bemenet import gerinc as gerinc_be
+from lapgen.bemenet import kartya as kartya_be
 from lapgen.bemenet import motivum as motivum_be
 from lapgen.bemenet.szotar_javitas import KAPU_UZENET
 from lapgen.bemenet.jegyzek import NEM_FAJL
@@ -54,14 +57,16 @@ class Eredmeny:
     """A generálás eredménye. A `figyelmeztetesek` az ismétlés-figyelő találatai a fő nézeten (nem BUKÁS); a
     `nyersjel` a szótári szöveg nyersjel-találatai munka módban (D43; kiadási módban ezek BUKÁS-t adnak). A `hivasok` a menet
     alatt létrehozott szövegdarabok forrásnyoma a regisztráció sorrendjében (F266; a lap mellé a nyomfájlba kerül)."""
-    __slots__ = ('nezetek', 'naplo', 'festo', 'figyelmeztetesek', 'nyersjel', 'motivum_id', 'hivasok')
+    __slots__ = ('nezetek', 'naplo', 'festo', 'figyelmeztetesek', 'nyersjel', 'motivum_id', 'hivasok', 'takaritas')
 
-    def __init__(self, nezetek, naplo, festo, figyelmeztetesek=(), nyersjel=(), motivum_id=(), hivasok=()):
+    def __init__(self, nezetek, naplo, festo, figyelmeztetesek=(), nyersjel=(), motivum_id=(), hivasok=(),
+                 takaritas=()):
         self.nezetek, self.naplo, self.festo = nezetek, naplo, festo
         self.figyelmeztetesek = figyelmeztetesek
         self.nyersjel = tuple(nyersjel)
         self.motivum_id = tuple(motivum_id)   # más motívum azonosítója link nélkül (munka módban; kiadásban BUKÁS)
         self.hivasok = tuple(hivasok)
+        self.takaritas = tuple(takaritas)     # (Strong, szótár, szakasz, törlés): a szótári idézetek írásjel-takarítása
 
 
 def szakaszrend():
@@ -165,7 +170,7 @@ def _lap_keszit(gyoker, motivum, mod, datum, festek):
         # más motívum azonosítója az olvasói neve helyett (a MOTIVUM_ID tétele)
         mid = motivum_id_dontes(motivum_id.talalatok(lap, motivum.kod), mod)
         figyelmeztetesek = tuple(ismetles.ismetlesek(lap))
-    return Eredmeny(nezetek, b.olvasasi_naplo(), b.festo, figyelmeztetesek, nyersjel, mid)
+    return Eredmeny(nezetek, b.olvasasi_naplo(), b.festo, figyelmeztetesek, nyersjel, mid, takaritas=b.takaritas)
 
 
 class Forrasok:
@@ -194,6 +199,21 @@ def _forrasok(b, licencek, azonositok):
         cimkek[cimke.ertek] = cimke
     return Forrasok(tuple(sorted(azonositok)), prov_fuz(', ', utvonalak),
                     prov_fuz(', ', [cimkek[k] for k in sorted(cimkek)]), utvonalak)
+
+
+def takaritas_szoveg(torlesek):
+    """A `<ID>_takaritas.tsv` szövege: a szótári idézetekből törölt írásjelek, a lap rendjében."""
+    ki = [konfig.TAKARITAS_OSZLOPOK]
+    ki.extend((strong, szotar, jel, t.ok, t.torolt, t.maradt, t.elotte, t.utana) for strong, szotar, jel, t in torlesek)
+    return ''.join('\t'.join(re.sub(r'[\t\r\n]', ' ', c) for c in sor) + '\n' for sor in ki)
+
+
+def takaritas_osszesites(azonosito, torlesek):
+    """A takarítás egysoros összesítése okonként; a kiesésre utaló törlés helyét név szerint a mellékfájl adja."""
+    db = collections.Counter(t.ok for _s, _sz, _j, t in torlesek)
+    return ('írásjel-takarítás a szótári idézetekben (%s): %d törlés, ebből kiesésre utal %d, írásirány %d, '
+            'eldöntetlen %d, csak szóköz %d, kódjel %d'
+            % ((azonosito, len(torlesek)) + tuple(db[ok] for ok in kartya_be.TAKARITAS_OKOK)))
 
 
 def _repon_kivul(gyoker, konyvtar):
@@ -248,6 +268,9 @@ def futtat(gyoker, azonosito, kimenet, mod='munka', datum=None, ki=sys.stdout):
                 f.write('%s\t%s\t%s\n' % (olvasas.b_id, olvasas.utvonal, olvasas.sha256))
         # a szövegdarabok forrásnyoma a lap mellé (F266): a lap bájtjait nem érinti
         nyom.iras(os.path.join(cel, konfig.NYOM_FAJLNEV % azonosito), eredmeny.nezetek, eredmeny.hivasok)
+        with open(os.path.join(cel, konfig.TAKARITAS_FAJLNEV % azonosito), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(takaritas_szoveg(eredmeny.takaritas))
+        print('  %s' % takaritas_osszesites(azonosito, eredmeny.takaritas), file=ki)
     if not eredmeny.nezetek:
         print('  %s: nincs kész szakasz, fájl nem készült' % azonosito, file=ki)
     if eredmeny.nyersjel:

@@ -380,6 +380,62 @@ class Arnyekmondat(unittest.TestCase):
         self.assertEqual(K.kiejtes_jel(kiejtes).belso, s('s4.p2.jel.kiejtes', kiejtes=l('adámá')))
 
 
+class TakaritasNyoma(unittest.TestCase):
+    """F241: az írásjel-takarítás kiírja, mit törölt; a kiesésre utaló törlés elválik az írásirány okozta írásjeltől,
+    és a lap szövege a nyomtól nem változik."""
+
+    def _futtat(self, szoveg):
+        bek = K.Bekezdes([K.Keret('- '), _jelolt(szoveg)])
+        elotte = bek.szoveg()
+        torlesek = K.takaritas(bek)
+        # a nyom hiánytalan: a törlésekből a takarított szöveg betűre előáll
+        epitett = elotte
+        for t in reversed(torlesek):
+            self.assertEqual(elotte[t.kezd:t.kezd + len(t.torolt)], t.torolt)
+            epitett = epitett[:t.kezd] + t.maradt + epitett[t.kezd + len(t.torolt):]
+        self.assertEqual(epitett, bek.szoveg())
+        return bek.jeloltek()[0].idezet_szoveg(), [(t.ok, t.torolt.strip(), t.maradt.strip()) for t in torlesek]
+
+    def test_a_kiesesre_utalo_torles(self):
+        szoveg, nyom = self._futtat('ApCsel 2:21 (Jóel 2:32-ből ()); ApCsel 9:14')
+        self.assertEqual(szoveg, 'ApCsel 2:21 (Jóel 2:32-ből); ApCsel 9:14')
+        self.assertEqual(nyom, [(K.TAKARITAS_KIESES, '());', ');')])
+        for minta in ('(Kö 512), , , óarámi', 'Ján 16:15; ; ApCsel 3:22', 'arámi לַחְמָא, , mint', 'arab (, ) puha',
+                      'arámi אֲסָא, ).', 'arámi שְׁרְב,, , , kiszáradt'):
+            self.assertEqual([x[0] for x in self._futtat(minta)[1]], [K.TAKARITAS_KIESES], minta)
+
+    def test_az_irasirany_okozta_irasjel(self):
+        szoveg, nyom = self._futtat('arámi שְׁמָא שֵׁם,, továbbá (ellentéte יטב טוב,) Péld 25:20')
+        self.assertEqual(szoveg, 'arámi שְׁמָא שֵׁם, továbbá (ellentéte יטב טוב) Péld 25:20')
+        self.assertEqual(nyom, [(K.TAKARITAS_IRASIRANY, ',,', ','), (K.TAKARITAS_IRASIRANY, ',)', ')')])
+
+    def test_az_iranyjel_utan_is_heber_szora_tapad(self):
+        bek = K.Bekezdes([_jelolt('arámi שֵׁם,, továbbá')])
+        K.izolal(bek)
+        self.assertEqual([t.ok for t in K.takaritas(bek)], [K.TAKARITAS_IRASIRANY])
+
+    def test_a_keret_szokozevel_kezdodo_futam_az_idezete(self):
+        bek = K.Bekezdes([K.Keret('- 1 — '), K.Keret('- 2 — '), _jelolt('(; a) b')])
+        self.assertEqual([(t.darab, t.ok) for t in K.takaritas(bek)], [(2, K.TAKARITAS_KIESES)])
+        self.assertEqual(bek.szoveg(), '- 1 — - 2 — (a) b')
+
+    def test_eldontetlen_szokoz_es_kodjel(self):
+        self.assertEqual(self._futtat('(8:16-17, 9:10-11,).')[1], [(K.TAKARITAS_ELDONTETLEN, ',).', ').')])
+        self.assertEqual(self._futtat('görbe ; és Hiph`il, 1231{b}. o.')[1],
+                         [(K.TAKARITAS_SZOKOZ, ';', ';'), (K.TAKARITAS_JEL, '`', ''), (K.TAKARITAS_JEL, '{b}', 'b')])
+        self.assertEqual(self._futtat('rendes (szöveg), és más; vége.')[1], [])
+
+    def test_a_kiirt_tabla_es_az_osszesites(self):
+        bek = K.Bekezdes([_jelolt('a (); b ; c')])
+        sorok = [('G1941', 'Thayer', '5.', t) for t in K.takaritas(bek)]
+        tabla = [s.split('\t') for s in fo.takaritas_szoveg(sorok).split('\n')[:-1]]
+        self.assertEqual(tuple(tabla[0]), konfig.TAKARITAS_OSZLOPOK)
+        self.assertEqual([len(s) for s in tabla], [8, 8, 8])
+        self.assertEqual(tabla[1][:4], ['G1941', 'Thayer', '5.', K.TAKARITAS_KIESES])
+        self.assertIn('2 törlés, ebből kiesésre utal 1, írásirány 0, eldöntetlen 0, csak szóköz 1, kódjel 0',
+                      fo.takaritas_osszesites('X-001', sorok))
+
+
 class KodbeliForrasjavitas(unittest.TestCase):
     """DT-F218q, N-F218i: a kártya kódba írt forrásjavításai a `bemenet.kartya.KODBELI_FORRASJAVITASOK` jegyzékben
     állnak (az S9 után javítótáblába kerülnek). A teszt bukik, ha a bemeneti réteg (kartya.py, kartya_lap.py)
