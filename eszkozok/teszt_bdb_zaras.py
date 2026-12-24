@@ -222,6 +222,8 @@ class Zaras3Idempotencia(unittest.TestCase):
             alkalmaz('regi regi', 'regi', 'uj')
 
     def test_ir_ketszer_futtatva_nem_duplikal(self):
+        # F241: a zaras3 (egyszeri, 2026-10-es szkript) a kapuit a NYERS angol BDB-vel futtatja; a magyar szöveg a KI23.9 óta a
+        # gondozott adat/bdb_szakaszok.tsv-t követi, ezért itt a kapu ki van váltva: ez a próba csak az ismételt írást méri.
         ix = {n: i for i, n in enumerate(E.FORDITASOK_FEJLEC)}
         with open(E.FORDITASOK_UT, encoding='utf-8', newline='') as fh:
             jelen = fh.read()
@@ -257,7 +259,9 @@ class Zaras3Idempotencia(unittest.TestCase):
             with open(lis, 'w', encoding='utf-8', newline='') as fh:
                 fh.write(elo_lista)
             ered = []
-            with mock.patch.object(E, 'FORDITASOK_UT', tab), mock.patch.object(Z3, 'KIMENET', lis),                     mock.patch.object(sys, 'argv', ['zaras3.py', '--ir']):
+            with mock.patch.object(E, 'FORDITASOK_UT', tab), mock.patch.object(Z3, 'KIMENET', lis), \
+                    mock.patch.object(K, 'kapuk_futtat', lambda *x, **k: []), \
+                    mock.patch.object(sys, 'argv', ['zaras3.py', '--ir']):
                 for _ in range(3):
                     with contextlib.redirect_stdout(io.StringIO()):
                         Z3.main()

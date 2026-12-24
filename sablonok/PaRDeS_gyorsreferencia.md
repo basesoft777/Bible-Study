@@ -1,5 +1,9 @@
 # PaRDeS gyorsreferencia
 
+*v13 — 2026-12-23 (F75 TM6: a tematikus tanulmány „(5) Alkalmazás” pontja kikerült, mert a 4. sablonban megszűnt, DT1244.)*
+*v12 — 2026.12.23 (F74 TG2.1, DT1258: az alap sablon archívumban; az Alkalmazás pont
+és a nevesített tanítói forrás helyei kikerültek; a vitatott pontnál a hivatkozható
+hangok köre, DT1244.)*
 *v11 — 2026.09.09 (TSK forrás-leírás kiegészítve: a Votes ≥ 15 szűrésen
 átjutó TELJES lista dokumentálandó/felhasználandó, nem csak a legfelső
 1-2 találat — konkrét eset motiválta, l. a bekezdés saját szövege.)*
@@ -36,9 +40,8 @@ Tömör, kulcsszavas áttekintés a memóriában rögzített szabályokról. A t
 
 ## Alapkérdések / Kiegészítő szempontok
 - 🌍 Történelmi háttér: Alapkérdéseknél rövid (2-3 mondat); Kiegészítőnél konkrét, célzott
-- ⚠️ Vitatott pont: csak ha érdemi vita van, nevesített képviselőkkel — nem erőltetve
-- Alap sablon (elavult, 2026.10.07) Alkalmazás pontja: tömör, kérdéslista nélkül
-- Tanulmány sablon Alkalmazás pontja: 3 konkrét záró kérdés (alapból szöveg-immanens; explicit kérésre nevesített külső tanító szemszögéből is megválaszolható, forrásmegjelöléssel — lásd lent)
+- ⚠️ Vitatott pont: csak ha érdemi vita van, nevesített képviselőkkel — nem erőltetve; csak szövegmagyarázó, tudós, rabbinikus vagy egyházatyai hang, forrással; ha nincs ilyen, az állítás kimarad (`2_PaRDeS_bovitett_sablon.md` 6. pont)
+- Alap sablon: archívumban, tartalma a Tanulmány sablonban (v26)
 
 ## PaRDeS-rétegek
 - Remez: csak felismerés/azonosítás, következtetés nélkül
@@ -154,14 +157,6 @@ a pontos szerkezetet és fájlnév-konvenciót lásd a `2_PaRDeS_bovitett_sablon
 `4_PaRDeS_tematikus_sablon.md` és `5_Melyelemzes_prompt_sablon.md` saját
 pontjaiban.
 
-## Alkalmazás pont — nevesített külső tanítói forrás (opcionális)
-- Alapértelmezés: a 3 kérdésre adott válasz a tanulmány saját Peshat/Remez/Drash/Sod rétegeiből épül
-- Explicit kérésre: nevesített tanító szemszögéből is megválaszolható, kizárólag ellenőrizhető forrásra támaszkodva, forrásmegjelöléssel; ha nincs elég forrás, jelezd explicit módon (ne pótold gyengébb anyaggal)
-- **Derek Prince mellett/helyett szóba jöhető nevesített tanítók:**
-  - Közvetlen munkatársak (Christian Growth Ministries / „Fort Lauderdale Five"): Bob Mumford, Don Basham, Ern Baxter, Charles Simpson
-  - Tágabb Word of Faith/karizmatikus kör: Kenneth Hagin, Kenneth Copeland, Oral Roberts, T. L. Osborn, Charles Capps
-- **Motívum-specifikus tanító-lista:** a "pneuma/pszükhé megkülönböztetés" tematikus tanulmányánál mindhárom releváns tanító (Kenneth Hagin — "Spirit, Soul and Body", Derek Prince, Charles Capps) szemszögéből is elkészítendő az Alkalmazás pont, forrásmegjelöléssel
-
 ## Research sablon
 - Modulok: A) Lukács-ApCsel, B) páli levelek, C) ószövetség
 - Minden tudósnál felekezeti/irányzati hovatartozás zárójelben
@@ -172,7 +167,7 @@ pontjaiban.
 
 ## Tematikus (motívum-alapú) sablon — v3
 - Használat: ha egy motívum eléri a PaRDeS_motivumok.md ⭐ Emlékeztető küszöbét (3+ előfordulás), és a felhasználó explicit kéri az önálló feldolgozást
-- Szerkezet (részletesen: `4_PaRDeS_tematikus_sablon.md`): (1) előfordulások táblázata, (2) eredeti nyelvi ÉS strukturális összevetés — feltételes: lexikai motívumnál (konkrét szópár/kulcsszó) nyelvi/kiejtéses összevetés; strukturális/narratív mintázatnál (pl. "bűn következményeinek gyűrűzése") a szerkezeti elemek (indító lépés, súlyosbodás lépcsői, lezárás) egymás mellé állítása, (3) PaRDeS keret a motívum egészére alkalmazva (nem egy versre), (4) opcionális kapcsolódás a research sablonhoz, (5) Alkalmazás — motívum-specifikus nevesített tanítókkal, ha van elmentett lista, (6) napló-frissítés: motívum megjelölése "lezárt/önállóan feldolgozott témaként" + fájlnév `[Motívum]_tematikus.md` formátumban + `Lezart_tematikus_tanulmanyok_index.md` frissítése
+- Szerkezet (részletesen: `4_PaRDeS_tematikus_sablon.md`): (1) előfordulások táblázata, (2) eredeti nyelvi ÉS strukturális összevetés — feltételes: lexikai motívumnál (konkrét szópár/kulcsszó) nyelvi/kiejtéses összevetés; strukturális/narratív mintázatnál (pl. "bűn következményeinek gyűrűzése") a szerkezeti elemek (indító lépés, súlyosbodás lépcsői, lezárás) egymás mellé állítása, (3) PaRDeS keret a motívum egészére alkalmazva (nem egy versre), (4) opcionális kapcsolódás a research sablonhoz, (6) napló-frissítés: motívum megjelölése "lezárt/önállóan feldolgozott témaként" + fájlnév `[Motívum]_tematikus.md` formátumban + `Lezart_tematikus_tanulmanyok_index.md` frissítése
 - Elkülönül a Mélyelemzéstől: az utóbbi két igehelyet vet össze, ez egy egész motívumot dolgoz fel
 
 ## Napló-jelölés — a folyamat-infó és a próza szétválasztása

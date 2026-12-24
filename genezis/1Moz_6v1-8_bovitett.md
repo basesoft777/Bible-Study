@@ -1,5 +1,16 @@
 # 1Móz 6:1-8 — bővített PaRDeS tanulmány
 
+*v4 — 2026-12-23 (F75, TM6. menet: a motívumnaplóra váró, elavult rész és egy szerkesztőhöz szóló tagmondat törölve; négyjegyű Strong-számok; az előfordulás-oszlop neve kimondja, hogy szót számol)*
+
+*v3 — 2026-12-23 (F75, 16. menet: a 3. szakaszban a 6:3 *yadon* igéjének
+mindkét olvasata és a 120 év élettartam-olvasata megnevezett képviselőt
+kapott, a képviselő nélküli gyökmagyarázat és a „többségi vélemény”
+állítása kikerült; a 7. szakaszban a H7307 előfordulásszáma friss
+lekérdezésből áll; az Alkalmazás rész és a nevesített tanító kikerült.
+Javítókör: a 2. szakasz megjegyzése a 6:3 igealakjának vitatott
+jelentésére utal, a 6:3 Károli-idézete a repó szövegét követi, a H1121
+és a H1320 előfordulásszáma friss lekérdezésből áll.)*
+
 *v2 — 2026.09.03 (Új, kötelező 7. szakasz — Lexikai audit — felvéve;
 nincs új tartalmi lelet, mert a study már maga tartalmazza a legfontosabb
 lexikai kapcsolatokat [jetzer/jacar, עצ״ב-lánc]; a study megfogalmazása
@@ -41,8 +52,8 @@ Elbeszélő próza, amely az 5. fejezet genealógiai listáját (*toledot*-szerk
 
 | Vers | Héber szó | Kiejtés | Strong | Szó szerinti jelentés |
 |---|---|---|---|---|
-| 2 | בְּנֵי־הָאֱלֹהִים | *bené ha'Elohim* | H1121+H430 | "Isten(ség) fiai" |
-| 2 | בְּנוֹת הָאָדָם | *benot ha'adam* | H1323+H120 | "az ember lányai" |
+| 2 | בְּנֵי־הָאֱלֹהִים | *bené ha'Elohim* | H1121+H0430 | "Isten(ség) fiai" |
+| 2 | בְּנוֹת הָאָדָם | *benot ha'adam* | H1323+H0120 | "az ember lányai" |
 | 3 | רוּחַ | *ruach* | H7307 | szellem/lehelet |
 | 3 | בָּשָׂר | *basar* | H1320 | hús, test |
 | 4 | נְפִלִים | *Nefilim* | H5303 | "elesettek/óriások" (bizonytalan etimológia) |
@@ -68,7 +79,7 @@ Elbeszélő próza, amely az 5. fejezet genealógiai listáját (*toledot*-szerk
 **3. v.**
 - Héber: וַיֹּאמֶר יְהוָה לֹא־יָדוֹן רוּחִי בָאָדָם לְעֹלָם בְּשַׁגַּם הוּא בָשָׂר וְהָיוּ יָמָיו מֵאָה וְעֶשְׂרִים שָׁנָה
 - Tükörfordítás: "És mondta az ÚR: Ne pereljen/maradjon a szellemem az emberben örökké, mivel ő is hús/test; és legyenek napjai száz húsz esztendő."
-- Károli: „És monda az Úr: Ne maradjon az én lelkem örökké az emberben, mivelhogy ő test; legyen tehát az ő ideje száz húsz esztendő."
+- Károli: „És monda az Úr: Ne maradjon az én lelkem örökké az emberben, mivelhogy ő test; legyen életének ideje száz húsz esztendő."
 
 **4. v.**
 - Héber: הַנְּפִלִים הָיוּ בָאָרֶץ בַּיָּמִים הָהֵם וְגַם אַחֲרֵי־כֵן אֲשֶׁר יָבֹאוּ בְּנֵי הָאֱלֹהִים אֶל־בְּנוֹת הָאָדָם וְיָלְדוּ לָהֶם הֵמָּה הַגִּבֹּרִים אֲשֶׁר מֵעוֹלָם אַנְשֵׁי הַשֵּׁם
@@ -97,7 +108,7 @@ Elbeszélő próza, amely az 5. fejezet genealógiai listáját (*toledot*-szerk
 
 ### Megjegyzés a πνεῦμα/ψυχή-párhuzamról
 
-Bár ez a szakasz újszövetségi görög szót nem tartalmaz, az itt szereplő héber רוּחַ (*ruach*, 3. v.) ugyanazt a fogalmi mezőt fedi, mint az újszövetségi πνεῦμα (*pneuma*) — itt kifejezetten Isten *ruach*-járól van szó, amely az emberben "marad" vagy "perel" (a gyök jelentése vitatott, lásd ⚠️ lent), nem az ember saját szelleméről. Ez fontos különbségtétel: nem antropológiai, hanem teológiai kijelentés Isten türelmének határáról.
+Bár ez a szakasz újszövetségi görög szót nem tartalmaz, az itt szereplő héber רוּחַ (*ruach*, 3. v.) ugyanazt a fogalmi mezőt fedi, mint az újszövetségi πνεῦμα (*pneuma*) — itt kifejezetten Isten *ruach*-járól van szó, amely az emberben "marad" vagy "perel" (az igealak jelentése vitatott, lásd ⚠️ lent), nem az ember saját szelleméről. Ez fontos különbségtétel: nem antropológiai, hanem teológiai kijelentés Isten türelmének határáról.
 
 ---
 
@@ -126,9 +137,13 @@ A Peshat/Remez rétegekből ténylegesen levezethető mélység: Isten "bánkód
 - *Séthita/dinasztikus nézet:* Augustinus (*Isten városa* 15.23) volt az első jelentős hangadója annak az olvasatnak, amely szerint "Isten fiai" = Séth istenfélő leszármazottai, "ember lányai" = Kain istentelen ága; ezt vette át Aranyszájú Szent János (Homíliák a Genezisről 22.) és a nyugati hagyomány jelentős része, részben azért, mert Máté 22:30 szerint az angyalok nem házasodnak.
 - *Modern tudományos állásfoglalás:* Gordon Wenham (WBC *Genesis 1-15*) és Victor Hamilton (NICOT *Genesis*) filológiai alapon az angyali olvasatot tartják a szöveg által jobban alátámasztottnak, míg elismerik ennek teológiai nehézségeit; Derek Kidner (Tyndale-kommentár) inkább a dinasztikus/királyi olvasat felé hajlik (ókori közel-keleti királyi "isten fia" címekre utalva).
 
-**A 3. vers "יָדוֹן" (*yadon*) igéje** — a masszoréta szöveg pontozása bizonytalan gyökre utal: vagy a דין ("perelni/ítélkezni") vagy a דור ("maradni/lakni") gyökből származhat. A Károli "ne maradjon" fordítás a második olvasatot követi; több modern fordítás ("ne küzdjön/pereljen örökké") az elsőt.
+**A 3. vers יָדוֹן (*yadon*) igéje** — vitatott, mit jelent az igealak.
+- *„Ítélkezik, uralkodik”:* C. F. Keil és F. Delitzsch (*Biblical Commentary on the Old Testament*, az 1Móz 6:3-hoz) az igét a דין (*din*, „ítélkezni, perelni”) rokonának veszi, „uralkodni”, és ebből következően „ítélni” jelentéssel: Isten szelleme nem uralkodik örökké az emberben.
+- *„Marad”:* a NET Bible így fordítja; a fordítói jegyzete (az 1Móz 6:3-hoz, 5. jegyzet) szerint a דין (*din*) igéből יָדִין (*yadin*) alak volna várható, a Septuaginta „marad vele” olvasatát pedig egy arab rokonszó támogathatja. A Károli „ne maradjon” fordítása is ezt az olvasatot követi.
 
-**A "120 esztendő" értelmezése** — Cassuto és Waltke az özönvízig hátralévő haladéknak értik (kegyelmi idő a megtérésre), míg mások (pl. néhány korábbi kommentár) az emberi élettartam ez utáni felső korlátjaként olvassák — ami a szövegkörnyezettel (a pátriárkák később 120 évnél lényegesen tovább élnek) nehezen egyeztethető össze, ezért a többségi tudományos vélemény ma a haladék-értelmezést támogatja.
+**A "120 esztendő" értelmezése** — haladék vagy élettartam.
+- *Haladék az özönvízig:* Cassuto és Waltke az özönvízig hátralévő haladéknak értik (kegyelmi idő a megtérésre).
+- *Az emberi élettartam felső korlátja:* Josephus Flavius (*A zsidók története* 1.3.2) szerint Isten megrövidítette az emberek életét, és a korábbi hosszú évek helyett csak százhúszat adott. Ez a szövegkörnyezettel (a pátriárkák később 120 évnél lényegesen tovább élnek) nehezen egyeztethető össze, ezért ez a tanulmány a haladék-értelmezést tartja valószínűbbnek.
 
 ---
 
@@ -156,7 +171,7 @@ A Peshat/Remez rétegekből ténylegesen levezethető mélység: Isten "bánkód
 
 > 🔗 **Júdás levele 1:6** — „És az angyalokat is, a kik nem tartották meg fejedelemségöket, hanem elhagyták az ő lakóhelyöket, a nagy nap ítéletére örök bilincseken, sötétségben tartotta."
 
-*Miért kapcsolódik:* Júdás (és párhuzamosan 2Pét 2:4) explicit módon "lakóhelyüket elhagyó" angyalokról beszél ítélet előzményeként — a legtöbb kommentátor (lásd fent) ezt a 6:1-4 eseményére vonatkoztatja, így ez a legerősebb újszövetségi támpont az angyali olvasat mellett, bár maga a vita ettől nem dől el egyértelműen (lásd ⚠️ fent). Ez a kapcsolat kivételesen gazdag és vitatott is egyben — *érdemes lenne egy önálló mélyelemzésre (1Móz 6:1-4 ↔ Júd 1:6, ill. 2Pét 2:4-5) — szólj, ha szeretnéd.*
+*Miért kapcsolódik:* Júdás (és párhuzamosan 2Pét 2:4) explicit módon "lakóhelyüket elhagyó" angyalokról beszél ítélet előzményeként — a legtöbb kommentátor (lásd fent) ezt a 6:1-4 eseményére vonatkoztatja, így ez a legerősebb újszövetségi támpont az angyali olvasat mellett, bár maga a vita ettől nem dől el egyértelműen (lásd ⚠️ fent). Ez a kapcsolat kivételesen gazdag és vitatott is egyben — *érdemes lenne egy önálló mélyelemzésre (1Móz 6:1-4 ↔ Júd 1:6, ill. 2Pét 2:4-5).*
 
 **Összegzés:** a szakasz kereszthivatkozásai egy koherens ívet rajzolnak ki: a teremtéskor gondosan "formált" ember szíve önmaga ellen fordítja ezt a "formálást"; Isten a bűn saját maga által kimondott fájdalmát hordozza tovább; és mégis, a mélypontban egyetlen ember kegyelmet talál — ez a minta a teljes Szentírás kegyelem-ívének (Ef 2:8) ószövetségi gyökere.
 
@@ -186,19 +201,13 @@ Figyelemre méltó, hogy a szakasz következetesen az יְהוָה (JHVH, "az Ú
 Az ókori közel-keleti irodalomban (pl. az Atrahaszisz-eposz, ahol az istenek zajongás miatt döntenek az emberiség elpusztításáról) ismertek hasonló "isteni bánat/megbánás → özönvíz" sémák — a Genezis elbeszélése ugyanazt a kulturális motívumkészletet használja, de radikálisan átértelmezi: nem az istenek kényelmetlensége, hanem az ember *erkölcsi* romlottsága az ok, és az ítéletet nem szeszélyes, hanem igazságos-erkölcsi indíttatás vezérli. A "bené ilim" (istenek fiai) kifejezés ugariti szövegekben az isteni tanács tagjaira utal — ez a háttér segít megérteni, miért értették a legkorábbi olvasók természetes módon angyali lényeknek a "bené ha'Elohim"-ot.
 
 **Vitatott pontok jelzése**
-Lásd a PaRDeS keretrendszer ⚠️ pontjában fent — három önálló vitatott kérdés (Isten fiai azonosítása, a יָדוֹן ige gyöke, a 120 év értelmezése).
-
-**Alkalmazás és tanítványság**
-1. *Mit jelent ez a mai hívő mindennapi életében?* A szöveg nem hagy teret az önigazolásnak — a szív "hajlama" (*jetzer*) alapból torz irányba mutat, ha magára hagyjuk; ez alázatra és állandó éberségre int, nem egyszeri erkölcsi döntésre.
-2. *Milyen konkrét lépést, döntést vagy szokásváltozást von maga után?* Noé példája szerint lehetséges "kegyelmet találni" akkor is, ha a kultúra egésze más irányba tart — ez a mai hívőt arra hívja, hogy tudatosan vizsgálja, mely "többségi" gondolkodásmódokat fogadja el kritikátlanul.
-3. *Milyen érzelmi/lelki ellenállás merülhet fel, és hogyan szólítja meg ezt a szöveg?* Sokakban feszültséget kelt egy "megbánó, bánkódó" Isten képe (teológiailag: antropopatizmus). A szöveg nem old fel minden feszültséget, de a Sod-rétegben látott mintázat (Isten hordozza a fájdalmat, amit kimondott) segíthet úgy közelíteni ehhez, mint Isten mélységes, személyes elköteleződésének jeléhez a teremtés iránt, nem szeszélyességének bizonyítékaként.
-4. *Nevesített tanítói szemszög — Derek Prince* Prince a "bené ha'Elohim" kifejezést következetesen bukott angyalokra vonatkoztatja (*Because of the Angels*; *Angels and Nephilim*, Derek Prince Ministries), és ezt egy tágabb, kozmikus szellemi harc keretébe helyezi: szerinte Sátán és a vele bukott angyalok "rivális királyságot" rendeztek be "a mennyei helyeken", és a Gen 6:1-2 leírt házasságok ennek egyik történelmi megnyilvánulása. Ez a nézet a fent (⚠️ pont) már jelzett angyali-értelmezési hagyományba illeszkedik (vö. 1Énokh, Józsefus) — Prince tehát nem új exegetikai érvet ad hozzá, hanem lelkigondozói-gyakorlati következtetést von le belőle: a hívő számára ez a szellemi harc valóságára és éberségre figyelmeztet. *Forrás:* Derek Prince, *Angels and Nephilim* (Derek Prince Ministries kiadvány); *Because of the Angels* (uo.). Megjegyzendő, hogy Prince egy helyen az UFO-észleléseket is ezzel a bukott angyali jelenséggel hozza összefüggésbe — ez a spekulatívabb elem itt tudatosan mellőzve van, mivel nem tartozik szorosan a szöveg exegéziséhez.
+Lásd a PaRDeS keretrendszer ⚠️ pontjában fent — három önálló vitatott kérdés (Isten fiai azonosítása, a יָדוֹן (*yadon*) ige jelentése, a 120 év értelmezése).
 
 ---
 
 ## Formai önellenőrzés (elvégezve)
 - ✅ Kiejtés minden görög/héber szónál feltüntetve
-- ✅ ⚠️ pontok nevesített képviselőkkel (Wenham, Hamilton, Kidner, Augustinus, Aranyszájú Szent János, Cassuto, Waltke)
+- ✅ ⚠️ pontok nevesített képviselőkkel (Wenham, Hamilton, Kidner, Augustinus, Aranyszájú Szent János, Cassuto, Waltke, Keil és Delitzsch, a NET Bible fordítói jegyzete, Josephus Flavius)
 - ✅ Arányok: Peshat + Drash legrészletesebb, Sod tömör, Alapkérdések rövid
 - ✅ 4 formátum: inline blokkok, irányjelölés, félkövér kulcsszó, Károli-idézet, kiejtés
 - ✅ Sod fegyelem: csak a rétegekből levezetett állítás, nincs önkényes allegorizálás
@@ -211,12 +220,12 @@ Lásd a PaRDeS keretrendszer ⚠️ pontjában fent — három önálló vitatot
 
 A 2/a-2/e technikasor lefutott a study mind a 11 kulcsszó-sorára. 2026.09.05-i retroaktív ellenőrzés (3/b terv) lezárta a נִחַם, עָצַב, מָחָה kulcsszavak korábban dokumentálatlan Origin-lánc-lépését — mindhárom primitív gyök, nincs továbbvezethető lánc.
 
-| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
+| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás (szó) | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
-| בְּנֵי־הָאֱלֹהִים (H1121+H430) | ✅ | H1121←H1129 "építeni" triviális; H430 korábbi studyban (1v1) lezárva | 4941 / 2603 | nincs önálló | nem releváns | megerősítve |
-| בְּנוֹת הָאָדָם (H1323+H120) | ✅ | H1323←H1129 triviális; H120←H119 (adam/adamah, korábban lezárva) | 588 / 551 | nincs önálló | nem releváns | megerősítve |
-| רוּחַ / ruach (H7307) | ✅ | ← H7306 "szagolni" triviális | 377 | nincs önálló | nem releváns | megerősítve |
-| בָּשָׂר / basar (H1320) | ✅ | ← H1319 "hírt hozni" triviális | 269 | nincs önálló | nem releváns | megerősítve |
+| בְּנֵי־הָאֱלֹהִים / bené ha'Elohim (H1121+H0430) | ✅ | H1121←H1129 "építeni" triviális; H0430 korábbi studyban (1v1) lezárva | 4943 / 2603 | nincs önálló | nem releváns | megerősítve |
+| בְּנוֹת הָאָדָם / benot ha'adam (H1323+H0120) | ✅ | H1323←H1129 triviális; H0120←H0119 (adam/adamah, korábban lezárva) | 588 / 551 | nincs önálló | nem releváns | megerősítve |
+| רוּחַ / ruach (H7307) | ✅ | ← H7306 "szagolni" triviális | 378 | nincs önálló | nem releváns | megerősítve |
+| בָּשָׂר / basar (H1320) | ✅ | ← H1319 "hírt hozni" triviális | 270 | nincs önálló | nem releváns | megerősítve |
 | נְפִלִים / Nefilim (H5303) | ✅ BDB: "etymology dubious... all very precarious" | nincs megbízható lánc — BDB explicit megerősíti a bizonytalanságot | 3 | nincs önálló | nem releváns | megerősítve, study saját jelzése pontos |
 | גִּבֹּרִים / gibborim (H1368) | ✅ | ← H1397 "nagy ember" triviális | 159 | nincs önálló | nem releváns | megerősítve |
 | יֵצֶר / jetzer (H3336) | ✅ | ← H3335 (*jacar*, "formálni") — valódi kapcsolat | 9 | ✅ beépítve: jetzer/jacar 6:5↔2:7 (Remez) | nincs önálló ezen felül | beépítve |
@@ -225,15 +234,9 @@ A 2/a-2/e technikasor lefutott a study mind a 11 kulcsszó-sorára. 2026.09.05-i
 | מָחָה / machah (H4229) | ✅ | nincs (primitív gyök) | 36 | nincs önálló | nem releváns | megerősítve |
 | חֵן / chen (H2580) | ✅ | ← H2603 (*chanan*, "kegyelmesnek lenni") triviális | 69 | nincs önálló | nem releváns | megerősítve |
 
+**A H1121, a H1320 és a H7307 számának lekérdezése (2026-12-23; a táblázat a szó-előfordulást adja):**
+- `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1121 | n=3659 | ts=2026-12-23T17:27Z` (3659 igehely, 4943 szó-előfordulás)
+- `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1320 | n=241 | ts=2026-12-23T17:27Z` (241 igehely, 270 szó-előfordulás)
+- `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H7307 | n=348 | ts=2026-12-23T17:06Z` (348 igehely, 378 szó-előfordulás)
+
 **Forrás-hivatkozási fegyelem:** `Strong_szotar.tsv`, `BDB_teljes_unabridged.tsv`, `TAHOT_kivonat.tsv`.
-
----
-
-**Motívum-napló frissítésre váró elemek** (a napló tényleges frissítése megerősítésed után):
-- „bűn következményeinek gyűrűzése" — 3. előfordulás (immár egyetemes, "kol basar" szintű) → **eléri a ⭐ küszöböt**
-- „jetzer — a szív romlott hajlama" — új motívum, rokon a por/formáltatás gyökkel (יצ״ר), de új szemantikai mezőben
-- „Isten fájdalma (עצ״ב) — a kimondott átok visszhangja Istenben" — új Sod-motívum, 3:16-17 ↔ 6:6
-- „chen — az első kegyelem-előfordulás" — új Szoteriológia-motívum, előremutat Ef 2:8-ra
-- „Isten fiai — angyali/Séthita vita" — új ⚠️ motívum, kapcsolódik Júd 1:6, 2Pét 2:4-5-höz
-
-Szólj, ha ezeket rögzítsem a `PaRDeS_motivumok.md`-ben, vagy ha előbb finomítanál valamit a tanulmányon.

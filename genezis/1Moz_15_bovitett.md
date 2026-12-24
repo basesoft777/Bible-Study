@@ -1,4 +1,14 @@
 # 1Móz 15:1-21 — bővített PaRDeS tanulmány
+
+*v4 — 2026-12-23 (F75, TM6. menet: a H4043, a H2803 és a H1285 száma a mai lekérdezés szerint; két szerkesztőhöz szóló tagmondat törölve; egy könyvnév-rövidítés; az előfordulás-oszlop neve kimondja, hogy szót számol)*
+
+*v3 — 2026-12-23 (F75, 6. menet: a 15:6 hagyományos olvasata a projekt munkahipotéziseként
+jelölve, DT1240; a Peshat „helyettesítő igazság” kifejezése kivéve; Kálvin és Wright a
+helyével; a Sod golgotai párhuzama feltételes, levezetéssel; az „Alkalmazás és
+tanítványság” rész a nevesített tanítókkal együtt kivéve. Az ellenőrzés után: a 15:6
+tükörfordításának nőnemű ragja „azt”; a chásav cedaká alak a *le-* elöljáró nélkül; két
+angol szó magyarul; H0539 négyjegyűen)*
+
 *v2 — 2026.09.03 (Formázási hiba javítva: két nyers, meg nem jelenített
 idézet-tag eltávolítva a Kenneth Copeland/Derek Prince szakaszból; új,
 kötelező 7. szakasz — Lexikai audit — felvéve, nincs új tartalmi lelet)*
@@ -20,7 +30,7 @@ A Genezis szerzősége hagyományosan Mózesnek tulajdonított (mózesi szerzős
 Elsődlegesen a pusztában vándorló, frissen kiszabadult Izráel népének — akik pontosan azt élik át (idegenség egy nem-saját földön, majd kivonulás nagy gazdagsággal), amit ez a fejezet Ábrámnak előre megjövendöl (15:13-14). A szakasz tehát nemcsak Ábrámhoz, hanem közvetlenül az olvasó/hallgató nemzedékéhez is szól: „ez veletek történt meg".
 
 🌍 **Történelmi és kulturális háttér** *(rövid, tájékozódó jelleggel)*
-A szövetségkötési forma — állatok kettévágása, a felek átvonulása a húsdarabok között — jól dokumentált ókori közel-keleti gyakorlat (pl. Mari-i szövegek, later Jer 34:18-19), önátkozó jellegű: „így járjak, ha megszegem". Az esemény időben Melkizedek és a négy király elleni háború (14. fejezet) után, still a pátriárka-korban (kb. Kr. e. 2. évezred) történik — tehát ószövetségi, a Sínai-törvényadás előtti korszak.
+A szövetségkötési forma — állatok kettévágása, a felek átvonulása a húsdarabok között — jól dokumentált ókori közel-keleti gyakorlat (pl. Mari-i szövegek, később Jer 34:18-19), önátkozó jellegű: „így járjak, ha megszegem". Az esemény időben Melkizedek és a négy király elleni háború (14. fejezet) után, még a pátriárka-korban (kb. Kr. e. 2. évezred) történik — tehát ószövetségi, a Sínai-törvényadás előtti korszak.
 
 📖 **Irodalmi kontextus**
 Elbeszélő (narratív) próza, amelyben egy próféciai/víziós keret (15:1, "látomásban") foglal magába egy szimbolikus, rituális cselekményt. A fejezet az Ábrahám-ciklus (12-25. fejezet) fordulópontja: itt válik a korábbi ígéret (12:1-3, 13:14-17) formális, rituálisan megpecsételt szövetséggé — ez a könyv első explicit **brit**-eseménye Ábrámmal (a Noéval kötött szövetség, 9. fejezet, után a második nagy brit a Genezisben).
@@ -35,7 +45,7 @@ A helyszín nem változik (Ábrám akkori szállásterülete, feltehetően Mamr�
 3. **Napnyugtakor** — mély álom (tardémá) és nagy sötétség száll Ábrámra; ekkor hangzik el a 400 éves szolgaság próféciája (15:12-16)
 4. **Napnyugta után, sötétben** — a füstölgő kemence és tüzes fáklya átvonul a húsdarabok között; **ekkor** köttetik meg formálisan a szövetség (15:17-21)
 
-Ez a nappal→alkony→sötétség hármas tagolás nem esetleges: a szövetség aktusa tudatosan a **sötétségben** történik, ami a Remez/Sod rétegben is jelentőséget kap.
+Ez a nappal→alkony→sötétség hármas tagolás nem esetleges: a szövetség aktusa tudatosan a **sötétségben** történik, ami a Sod rétegben is jelentőséget kap.
 
 ---
 
@@ -45,7 +55,7 @@ Ez a nappal→alkony→sötétség hármas tagolás nem esetleges: a szövetség
 |---|---|---|---|---|
 | 15:1 | מָגֵן | magén | H4043 | pajzs |
 | 15:1 | שָׂכָר | sákár | H7939 | bér, jutalom |
-| 15:6 | אָמַן (hiph.) | he'emín | H539 | hűségesnek/megbízhatónak tartott, hitt |
+| 15:6 | אָמַן (hiph.) | he'emín | H0539 | hűségesnek/megbízhatónak tartott, hitt |
 | 15:6 | חָשַׁב | chásav | H2803 | számított, betudott, tulajdonított |
 | 15:6 | צְדָקָה | cedaká | H6666 | igazság, igazságosság |
 | 15:10 | בָּתַר | bátar | H1334 | kettévágott, kettéhasított |
@@ -58,7 +68,7 @@ Ez a nappal→alkony→sötétség hármas tagolás nem esetleges: a szövetség
 **15:6 — eredeti nyelven, tükörfordítással és Károlival:**
 
 > וְהֶאֱמִן בַּיהוָה וַיַּחְשְׁבֶהָ לּוֹ צְדָקָה
-> *Szó szerint:* „És-hitt Úrban, és-számította-őt neki igazságul."
+> *Szó szerint:* „És-hitt Úrban, és-számította-azt neki igazságul."
 > **Károli:** „És hitt az Úrnak és tulajdoníttaték az őnéki igazságul."
 
 **Megjegyzés a πνεῦμα/pneuma és ψυχή/pszükhé megkülönböztetéséről:** a szakaszban egyik szó sem fordul elő héberül (nefes/rúach), így ez a megjegyzés itt nem releváns — a fejezet fókusza a hit és a szövetség fogalmán van.
@@ -69,7 +79,7 @@ Ez a nappal→alkony→sötétség hármas tagolás nem esetleges: a szövetség
 
 ### Peshat (Szó szerinti)
 
-A fejezet két, egymásra épülő jelenetből áll. Az elsőben (1-6. v.) Ábrám — a 14. fejezet győzelme és a vagyon visszautasítása után — kétségbeesését fejezi ki: nincs örököse, ezért háza szolgaszülöttje, a damaszkuszi Eliézer örökölne utána. Isten válasza kettős: megismétli az ígéretet (utód lesz, mint a csillagok), és Ábrám **hisz** — ez a Biblia első előfordulása mind a „hinni" (he'emín), mind az „igazságul tulajdoníttatik" (chásav le-cedaká) kifejezésnek. Ez nem érzelmi bizakodás, hanem konkrét, tárgyi bizalom egy ellenőrizhetetlen ígéretben; Isten ezt a bizalmat **jogi-számviteli nyelven** („betudta") fogadja el helyettesítő igazságként.
+A fejezet két, egymásra épülő jelenetből áll. Az elsőben (1-6. v.) Ábrám — a 14. fejezet győzelme és a vagyon visszautasítása után — kétségbeesését fejezi ki: nincs örököse, ezért háza szolgaszülöttje, a damaszkuszi Eliézer örökölne utána. Isten válasza kettős: megismétli az ígéretet (utód lesz, mint a csillagok), és Ábrám **hisz** — ez a Biblia első előfordulása mind a „hinni" (he'emín), mind az „igazságul tulajdoníttatik" (chásav cedaká) kifejezésnek. Ez nem érzelmi bizakodás, hanem konkrét, tárgyi bizalom egy ellenőrizhetetlen ígéretben; Isten ezt a bizalmat igazságul számítja be neki — a *chásav* ige a számvetés, betudás szava. Hogy ez mit jelent pontosan, arról lásd a ⚠️ pontot (15:6).
 
 A második jelenetben (7-21. v.) Ábrám bizonyosságot kér a föld öröklésére nézve, és Isten egy ókori közel-keleti szövetségkötési szertartást kezdeményez: három hároméves állat kettévágva, két madár érintetlenül. A ragadozó madarak (valószínűleg a szövetség beteljesülését fenyegető erők szimbólumaként) megjelennek, Ábrám elűzi őket — előrevetítve az elkövetkező szenvedést, amit mégis Isten hűsége visel el. Napnyugtakor mély álom és rettegés száll Ábrámra, és ekkor hangzik el a próféciai közbevetés: utódai 400 évig jövevények és szolgák lesznek egy idegen földön, de negyedik nemzedékben visszatérnek — mert **„az Emoreusok gonoszsága még nem tölt be"** (15:16), vagyis Isten ítélete tudatosan halasztott, erkölcsi okból. Végül sötétedés után egy füstölgő kemence és tüzes fáklya — Isten jelenlétének teofániás jelképei — egyedül vonul át a húsdarabok között. Ábrám nem vesz részt ebben az átvonulásban: a szövetség **egyoldalúan**, kizárólag Isten önmagára vállalt kötelezettségeként köttetik meg.
 
@@ -82,7 +92,7 @@ A fejezet több máshonnan ismert bibliai mintázatra mutat rá:
 
 ### Drash (Keresés) *(részletesen kifejtve)*
 
-A fejezet teológiai súlypontja a 15:6: itt jelenik meg először a Biblia egyik legfontosabb tanítása — az ember Isten előtti igaz státusza nem saját teljesítmény, hanem a **hit** által betudott ajándék. Ábrám semmilyen cselekedetet nem végez ezen a ponton (nem áldoz, nem engedelmeskedik egy parancsnak) — egyszerűen elhiszi, amit Isten mond egy lehetetlennek tűnő ígéretről, és Isten ezt a hitet könyveli el igazságként. Ez a minta lesz később Pál apostol fő érve a Róma 4 és Galata 3 leveleiben: az igazság nem a törvény betöltéséből, hanem a hitből fakad, és ez a minta megelőzi mind a körülmetélést (1Móz 17), mind a Sínai-törvényt.
+A tanulmány munkahipotézise szerint (DT1240, lásd ⚠️), amely Pál érvelését követi (Róm 4), a fejezet teológiai súlypontja a 15:6: itt jelenik meg először a Biblia egyik legfontosabb tanítása — az ember Isten előtti igaz státusza nem saját teljesítmény, hanem a **hit** által betudott ajándék. Ábrám semmilyen cselekedetet nem végez ezen a ponton (nem áldoz, nem engedelmeskedik egy parancsnak) — egyszerűen elhiszi, amit Isten mond egy lehetetlennek tűnő ígéretről, és Isten ezt a hitet könyveli el igazságként. Ez a minta lesz később Pál apostol fő érve a Róma 4 és Galata 3 leveleiben: az igazság nem a törvény betöltéséből, hanem a hitből fakad, és ez a minta megelőzi mind a körülmetélést (1Móz 17), mind a Sínai-törvényt.
 
 A szövetség egyoldalú jellege (Isten egyedül vonul át a húsdarabok között, Ábrám nem) tanítja, hogy Isten ígéretének teljesülése nem Ábrám hűségén vagy teljesítményén múlik, hanem kizárólag Isten saját jellemén és szaván. Ez vigasztaló minta minden hívő számára: az üdvösség szövetsége sem a mi tökéletes hűségünkön, hanem Krisztus egyedülálló, helyettes áldozatán nyugszik.
 
@@ -90,23 +100,23 @@ A 400 éves rabszolgaság próféciájának indoklása — „az Emoreusok gonos
 
 ### Sod (Titok) *(tömör)*
 
-Hogy a szövetség köttetése kizárólag **sötétségben** történik (napnyugta után, „nagy setétség" közepette), és hogy Ábrám ebben az állapotban alszik, míg Isten egyedül vonul át — halványan előrevetíti azt a mintázatot, amelyben az ember üdvössége egy olyan pillanatban pecsételődik meg, amikor az ember tehetetlen, öntudatlan és cselekvésképtelen (vö. a golgotai sötétség, Mt 27:45, amikor a végső, tökéletes szövetség köttetik meg — szintén sötétségben, szintén az ember cselekvő közreműködése nélkül). Ez a párhuzam a szöveg saját belső logikájából (Isten egyoldalú cselekvése + sötétség motívum) fakad, nem külső allegorizálásból.
+A szövetség megkötése **sötétségben** történik (napnyugta után, „nagy setétség” közepette), Ábrámra mély álom száll, és Isten egyedül vonul át: az ember passzív, Isten egyoldalúan cselekszik (lásd a Peshat második jelenetét, a Remez első pontját és a Drash második bekezdését). Ha a golgotai sötétséget (Mt 27:45) e jelenet mellé olvassuk, akkor ugyanez a mintázat halványan ott is látszik: az ember üdvössége olyan pillanatban pecsételődik meg, amikor ő maga tehetetlen, és a végső, tökéletes szövetség szintén az ember cselekvő közreműködése nélkül köttetik meg. A párhuzam a sötétség képén és Isten egyoldalú cselekvésén áll; az 1Móz 15 szövege maga nem utal a Golgotára.
 
 ### ⚠️ Vitatott pontok
 
 - **A „füstölgő kemence és tüzes fáklya" azonosítása:** a konzervatív kommentátorok (Wenham, Mathews, Hamilton) egyöntetűen Isten jelenlétének teofániás jelképeként értelmezik (párhuzamban a Sínai-hegyi tűzzel/füsttel) — nincs érdemi tudományos vita e ponton, így ez itt nem minősül ⚠️-jelölésre méltó vitának.
-- **Genesis 15:6 imputációjának természete a reformátori/protestáns exegézisben:** a hagyományos protestáns (és különösen a református) olvasat (pl. Calvin) az „igazságul tulajdoníttatott" kifejezést **forenzikus, jogi betudásként** (imputált igazság) érti — Ábrám ekkor kap "idegen igazságot". Ezzel szemben egyes újabb "New Perspective on Paul" irányzatú szerzők (pl. N. T. Wright) a kifejezést inkább **szövetségi tagság/hűség elismeréseként** értik, nem feltétlenül a késő reformátori "imputált igazság" technikai értelmében. A projekt pünkösdi/karizmatikus munkahipotézise a hagyományos, hit általi igazság-betudás olvasatot követi, de a vita létezését jelezni szükséges.
+- **Az 1Móz 15:6 imputációjának természete a reformátori/protestáns exegézisben:** a hagyományos protestáns (és különösen a református) olvasat (pl. Kálvin) az „igazságul tulajdoníttatott" kifejezést **forenzikus, jogi betudásként** (imputált igazság) érti — Ábrám nem érdemből, hanem betudás által igaz Isten előtt (Kálvin, [Genezis-kommentár, 1Móz 15:6](https://biblehub.com/commentaries/calvin/genesis/15.htm)). Ezzel szemben egyes újabb "New Perspective on Paul" irányzatú szerzők (pl. N. T. Wright) a kifejezést inkább **szövetségi tagság/hűség elismeréseként** értik, nem feltétlenül a késő reformátori "imputált igazság" technikai értelmében (vö. Wright fordítását a [Róm 4:11-hez](https://www.bible.com/bible/4732/ROM.4.NTFE)). A tanulmány a projekt munkahipotéziseként (DT1240) a hagyományos olvasatot követi: a hit által kapott igazság Isten ajándéka, nem Ábrám teljesítménye. Ez választás, nem bizonyítás: a héber mondat a betudás tényét mondja ki, a módját nem. Ugyanez a szókapcsolat a Zsolt 106:31-ben Fineás tettéről áll. 【NAPLO: scope=TAHOT-teljes+TAGNT-teljes | forras=TAGNT_kivonat.tsv+TAHOT_kivonat.tsv | strong=H2803+H6666 | n=2 | ts=2026-12-23T17:05Z】
 
 ---
 
 ## 4. Kapcsolódó igehelyek — hol találkozunk még ezekkel a gondolatokkal a Bibliában
 
-**Drash réteg — hit mint betudott igazság:**
+**Drash réteg — hit mint betudott igazság** *(a tanulmány munkahipotézise szerint, lásd a ⚠️ pontot)*:
 
 > 🔗 „Mert mit mond az Írás? Hitt pedig Ábrahám az Istennek, és tulajdoníttaték az ő néki igazságul." (Róm 4:3)
 > *(kulcsszó: betudás — héberül chásav / görögül λογίζομαι, logidzomai)*
 
-Ez nem csupán tematikus visszhang, hanem **szó szerinti idézet**: Pál a Septuaginta szövegét idézi, amely a héber *chásav*-ot a görög *logidzomai* igével adja vissza — ugyanaz a „könyvelési/betudási" fogalom, amelyre Pál egész igazolástani érvelését (Róm 4) építi. Ez a kapcsolat kivételesen gazdag — érdemes lenne egy önálló összevetésre (1Móz 15:6 ↔ Róm 4:1-25 ↔ Gal 3:6 ↔ Jak 2:23) — szólj, ha szeretnéd.
+Ez nem csupán tematikus visszhang, hanem **szó szerinti idézet**: Pál a Septuaginta szövegét idézi, amely a héber *chásav*-ot a görög *logidzomai* igével adja vissza — ugyanaz a „könyvelési/betudási" fogalom, amelyre Pál egész igazolástani érvelését (Róm 4) építi. Ez a kapcsolat kivételesen gazdag — érdemes lenne egy önálló összevetésre (1Móz 15:6 ↔ Róm 4:1-25 ↔ Gal 3:6 ↔ Jak 2:23).
 
 **Remez réteg — szövetségkötési forma:**
 
@@ -139,45 +149,25 @@ Ez a kapcsolat megmutatja, hogy Ábrám szövetségkötése egy jól ismert kora
 
 **Vitatott pontok jelzése:** lásd fent, 3. pont.
 
-**Alkalmazás és tanítványság**
-
-1. *Mit jelent ez a mai hívő mindennapi életében?* Isten előtti igaz státuszunk nem a saját teljesítményünkből, hanem abból fakad, hogy komolyan vesszük és elhisszük, amit Isten ígért — még akkor is, ha a körülmények (mint Ábrámnál a gyermektelenség) ennek ellent mondani látszanak.
-2. *Milyen konkrét lépést, döntést vagy szokásváltozást von maga után?* Azonosítsd azt a konkrét ígéretet, amelyben jelenleg kételkedsz a körülmények miatt — és tudatosan válaszd a hitet a kétely helyett, ahogyan Ábrám tette, amikor „hitt az Úrnak".
-3. *Milyen érzelmi/lelki ellenállás vagy nehézség merülhet fel ezzel kapcsolatban, és hogyan szólítja meg ezt a szöveg?* A várakozás közben jövő félelem és kétségbeesés (Ábrám panasza a 2-3. versben) teljesen legitim érzés — a szöveg nem ítéli el ezt, hanem megmutatja, hogy Isten válasza pontosan ezekre a kérdésekre érkezik, nem a kérdésfeltevés büntetéseként.
-
-**Nevesített tanítói alkalmazás** *(a jóváhagyott listáról, öt lépéses módszerrel)*
-
-*1. Motívum-kiemelés:* (a) Isten mint pajzs és bőséges jutalom (15:1); (b) hit mint az igazság alapja (15:6); (c) egyoldalú, feltétel nélküli szövetség (15:17-18).
-
-*2-3. Névsor és célzott keresés a jóváhagyott listáról:*
-
-- **Kenneth Copeland (KCM):** a Copeland-szolgálat tanítása kifejezetten a 15:1-re épít — Isten Ábrámnak tett ígérete, hogy „pajzsod és felette bőséges jutalmad" vagyok, a szolgálat szerint olyan bőséges gazdagságra utaló ígéret, amely minden újjászületett hívőre nézve is érvényes marad. Forrás: KCM Europe napi elmélkedés, „Overtaken – For Better or Worse" (kcm.org.uk).
-
-- **Derek Prince:** kifejezetten a 15. fejezet szövetségi vér-szertartásáról tanított egy „A szövetség" sorozat részeként. Tanítása szerint az első szövetség a Genezis 15-ben azzal köttetett, hogy Isten és Ábrám átvonultak/átmentek az áldozat részein, ami alapjaiban más viszonyt teremtett közöttük, mint ami korábban volt — Prince ezt az újszövetségi, keresztre néző szövetség előképeként tanította: mi már nem az állatrészek, hanem a kereszt „között" lépünk be a szövetségi kapcsolatba. Forrás: Derek Prince Ministries, „The Covenant Of Jesus" prédikáció (derekprince.com/sermons/143).
-
-*4. Forrás-ellenőrzés:* mindkét fenti hivatkozás elsődleges forrásból (a szolgálatok saját, publikált anyagából) származik, és kifejezetten az adott igehelyre (15:1, illetve 15:9-17) vonatkozik — nem csupán tematikus rokonság.
-
-*5. Hiány explicit jelzése:* a 15:6 („hit mint betudott igazság") konkrét, dedikált, a jóváhagyott listáról származó nevesíthető tanítást (pl. Kenneth Hagin vagy Charles Capps e konkrét versre vonatkozó, ellenőrizhető anyagát) a célzott keresés nem talált — ezen a ponton a hiányt nyíltan jelzem, nem pótoltam gyengébb vagy csak áttételes anyaggal.
-
 ---
 
 ## 7. Lexikai audit — módszertani napló
 
 A 2/a-2/e technikasor lefutott a study mind a 11 kulcsszó-sorára. 2026.09.05-i retroaktív ellenőrzés (3/b terv) lezárta a korábban dokumentálatlan אָמַן, חָשַׁב, צְדָקָה, עָנָה Origin-lánc-lépéseit.
 
-| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
+| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás (szó) | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
-| מָגֵן / magén (H4043) | ✅ | ← "védeni" triviális | 62 | nincs önálló | nem releváns | megerősítve |
+| מָגֵן / magén (H4043) | ✅ | ← "védeni" triviális | 63 | nincs önálló | nem releváns | megerősítve |
 | שָׂכָר / sákár (H7939) | ✅ | ← "bérelni" triviális | 28 | nincs önálló | nem releváns | megerősítve |
-| אָמַן (hiph.) / he'emín (H539) | ✅ | nincs (primitív gyök) | 106 | ✅ study saját Drash-pontja | nem releváns | megerősítve |
-| חָשַׁב / chásav (H2803) | ✅ | nincs (primitív gyök) | 121 | nincs önálló | nem releváns | megerősítve |
+| אָמַן (hiph.) / he'emín (H0539) | ✅ | nincs (primitív gyök) | 106 | ✅ study saját Drash-pontja | nem releváns | megerősítve |
+| חָשַׁב / chásav (H2803) | ✅ | nincs (primitív gyök) | 124 | nincs önálló | nem releváns | megerősítve |
 | צְדָקָה / cedaká (H6666) | ✅ | ← H6663 (*tsadaq*, "igaznak lenni") — standard, várt névszóképzés | 157 | ✅ Róm 4:3 | ✅ Róm 4:3 δικαιοσύνη | beépítve |
 | בָּתַר / bátar (H1334) | ✅ | nincs (primitív gyök) — a study már tudatosan elkülöníti a *karat*-tól (tematikus, nem lexikai) | 2 | ✅ már a study saját Remez pontjában | nem releváns | megerősítve |
 | תַּרְדֵּמָה / tardémá (H8639) | ✅ | ← "aludni" triviális | 7 | nincs önálló | nem releváns | megerősítve |
 | גֵּר / gér (H1616) | ✅ | ← "tartózkodni/jövevénykedni" triviális | 92 | nincs önálló | nem releváns | megerősítve |
 | עָנָה (pi.) / inná (H6031) | ✅ | nincs (primitív gyök, esetleg H6030-tal rokon) | 82 | nincs önálló | nem releváns | megerősítve |
 | עָוֺן / ávón (H5771) | ✅ | ← "elferdíteni" triviális | 233 | nincs önálló | nem releváns | megerősítve |
-| בְּרִית / brít (H1285) | ✅ | ← "vágás" — BDB nem ad etimológiát, elutasítva (ua. mint `1Moz_6v9-22`, `1Moz_9v1-17`, `1Moz_4v1-24`) | 283 | nincs önálló | nem releváns | elutasítva |
+| בְּרִית / brít (H1285) | ✅ | ← "vágás" — BDB nem ad etimológiát, elutasítva (ua. mint `1Moz_6v9-22`, `1Moz_9v1-17`, `1Moz_4v1-24`) | 284 | nincs önálló | nem releváns | elutasítva |
 
 **LXX-híd, ellenőrizve, nincs teendő:** Róm 4:3 ↔ δικαιοσύνη (G1343) és λογίζομαι (G3049) — a study 4. pontja már explicit idézi és tárgyalja ezt a verset.
 
@@ -187,8 +177,10 @@ A 2/a-2/e technikasor lefutott a study mind a 11 kulcsszó-sorára. 2026.09.05-i
 
 ## Motívum-napló frissítés
 
-Ez a tanulmány több új, illetve ismétlődő motívumot azonosított (hit mint betudott igazság — 15:6, első előfordulás; brit bén habetárim / a szövetség szertartása — 15:9-17, első és jellegzetes előfordulás; mély álom/tardémá — 2. előfordulás 2:21-hez kötve; 400 éves szolgaság próféciája — előremutató 2Móz 12:40-re; Emóri bűnének betelte — Isten ítéletének türelmes időzítése). ✅ A `PaRDeS_motivumok.md` naplóban ez a frissítés — mind a hét szerkezeti szakaszban — azóta megtörtént (v36).
+Ez a tanulmány több új, illetve ismétlődő motívumot azonosított (hit mint betudott igazság — 15:6, első előfordulás, a tanulmány munkahipotézise szerint, l. a ⚠️ pontot; brit bén habetárim / a szövetség szertartása — 15:9-17, első és jellegzetes előfordulás; mély álom/tardémá — 2. előfordulás 2:21-hez kötve; 400 éves szolgaság próféciája — előremutató 2Móz 12:40-re; Emóri bűnének betelte — Isten ítéletének türelmes időzítése). ✅ A `PaRDeS_motivumok.md` naplóban ez a frissítés — mind a hét szerkezeti szakaszban — azóta megtörtént (v36).
 
 ---
 
-**Következő igeszakasz:** a sorozat logikus folytatása 1Mózes 16 (Hágár és Ismáel születése) — szólj, ha ezzel folytassuk.
+**Következő igeszakasz:** a sorozat logikus folytatása 1Móz 16 (Hágár és Ismáel születése).
+
+【NAPLO, F75 TM6: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H4043 | n=60 | ts=2026-12-23T21:36Z (63 szó); scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H2803 | n=122 | ts=2026-12-23T21:36Z (124 szó); scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1285 | n=264 | ts=2026-12-23T21:36Z (284 szó)】

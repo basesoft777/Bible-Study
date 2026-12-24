@@ -66,18 +66,24 @@ Az indító prompt erre a szakaszra mutasson.
 
 ## Folyamatban
 
-- **A TL1.1 és a TG1.1 bent van** (#1470, #1471; ellenőri jelentés: `naplok/ELLENOR_F75_TL1-1.md`, `naplok/ELLENOR_F75_TG1-1.md`). A regiszter 1660 → 1663 hivatkozás: régi nem veszett el, a három új (1Móz 3:1, 3:10, 3:11) helyes; a 2. kapitány elfogadta.
-- **A TZ1 listájára:** az E8 mintáin kívül 17 régi versalak maradt a tanulmányokban („1Mózes N” 5, „Gen N:N” 12 helyen); a tételes lista az `ELLENOR_F75_TG1-1.md` 2. kérdésénél.
-- A helyi gazdabriefek a session-jegyzetmappában: `BRIEF_TL1-TG1.md`; a TD1.1, a TD2.1 és a TK1.1 lezárult.
+*Állás: 2026-12-23 17:50, a 2. kapitány átadója.*
+
+- **Bent van:** TL1.1, TG1.1, TM1.1, TM1.4, TM1.5, TM3.1, TM4.1 (#1470, #1471, #1475, #1476, #1473, #1479, #1477), mindegyik független ellenőrrel; a jelentések: `naplok/ELLENOR_F75_*.md`.
+- **TM1.2 (#1474, 1Móz 14):** az ellenőr egy tétele és a „kérés nélkül” fordulat a szerkesztő szavára („Mehet”) javítva, `51e0111f7`; a jelentés mentése (`naplok/ELLENOR_F75_02.md`), zöld CI, merge. Az élő állás: `gh pr view 1474`.
+- **A második hullám, 13 menet, nem indult el:** az indító szövegek a `naplok/F75_INDITAS_HULLAM2.md`-ben. A szerkesztő a 13-at egyszerre engedte („Mehet”); a terv négyes korlátja erre a hullámra nem áll.
+- **Kapitányi döntések:** a regiszter 1660 → 1663 elfogadva; az 1Móz 9:18-29 „Miért Kánaán kap átkot” (c) olvasata képviselő nélkül kimarad; az 1Móz 1:1-ben a Zsid 11:3 görög tagadószava pótolva.
+- **A TZ1 listájára:** az E8 mintáin kívül maradt 17 régi versalak (`ELLENOR_F75_TG1-1.md` 2. kérdése); a `tematikus_lezart/Melkizedek_tematikus.md` tanítói hivatkozása és krisztofánia-állítása; a menetnaplók „Észrevett, nem javított” sorai; a H7307 377-es száma az `1Moz_7v1-24`-ben.
 - Ötórás keret: 80% fölött nincs új indítás.
 
 ## A kapitánycsere
 
-1. Az utód készenlétben olvas, és semmit nem indít, ír, pushol vagy merge-el az előd „ÁTVESZED” üzenetéig. Az üzenet megadja az élő PR-okat, az ellenőr eredményét és a futó gazdát.
-2. A csere pillanatában az előd a TL1.1/TG1.1 gazdájának megírja az új címzettet; a felhős sessionök nem írnak vissza, azokat az utód olvassa.
-3. Az utód első dolga a szerkesztőtől kérni az indítási szót a saját sessionjében, mert az app csak így enged új menetet indítani.
-4. Az előd sessionjét, munkafáit és a gazdákét az utód nem archiválja és nem takarítja a szerkesztő szava nélkül.
+1. A 3. kapitány a szerkesztő maga nyitotta sessionjében indul: az app a másik sessionből indított kapitánynak Remote Control alatt nem enged új sessiont.
+2. Első lépése a modell-ellenőrzés, ez a fájl és a `naplok/F75_INDITAS_HULLAM2.md`; utána az élő PR-ok (`gh pr list`), majd a 13 indítás a szerkesztő ottani szavára.
+3. **Az ellenőrkör:** egy `fuggetlen-ellenor` (Opus) 3–4 kész PR-t néz, PR-onként külön blokkban. A jelentés PR-onként `naplok/ELLENOR_F75_<menet>.md`, külön commitban a PR ágán, a besorolás a PR kommentjében. Javítás az írónál (a felhős session kap üzenetet), utána a kapitány a különbséget nézi át; új ellenőrkör nincs (F241 D46 4.).
+4. **A push-kapu** más session ágára csak akkor enged, ha az ág helyben ki van választva; a helyi gazda ágára a jelentést maga a gazda teszi fel.
+5. **A `futtat.py` alapja** mindig a merge-base, nem a mozgó `origin/main` (különben hamis E5). A jelentés-commithoz a teljes kaput nem kell újra futtatni, a CI adja.
+6. Merge: `python eszkozok/merge_kesz.py <n>`, háttérben; a CI-t maga várja meg. Az elődök és a gazdák sessionjét, munkafáját a szerkesztő szava nélkül senki nem archiválja és nem takarítja (a VPS-en is áll két munkafa: `~/.pardes/f75-tm3-1`, `~/.pardes/f75-tm4-1`).
 
-**A következő lépések sorrendje:** a szerkesztő indítási szava után a felhőben, legfeljebb négy egyszerre: TM1.1, TM1.2, TM1.4, TM1.5, TM1.3, TG2.1, TM2.1–TM2.7, TM5.1, TM5.2; helyben, legfeljebb kettő: TM4.1, TM3.1–TM3.3. Végül az ellenőrkörök és a TZ1.
+**A következő lépések sorrendje:** a #1474 zárása; a 13 menet indítása; ellenőrkörök és beolvasztás; TZ1.
 
 **Tanulság:** a kapu és a push két külön hívás; a kapu kimenetét szűrő csővezeték elnyeli a kilépési kódot.

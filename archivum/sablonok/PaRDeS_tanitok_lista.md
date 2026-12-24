@@ -1,3 +1,6 @@
+<!-- ARCHÍV: sablonok/PaRDeS_tanitok_lista.md @ dc104792 · F75 TM6 · 2026-12-23 · nem sablon, nem szerkesztendő -->
+> **ARCHÍV (2026-12-23, #75 TM6; DT1244).** A nevesített tanítók a tanulmányokból és a sablonokból kikerültek, ezért a lista új munkához nem használható. A lenti szöveg változatlan; a benne említett Alkalmazás pont a 2. és a 4. sablonban megszűnt.
+
 # PaRDeS — Jóváhagyott nevesített bibliatanítók listája
 
 *v1 — 2026.08.01*
