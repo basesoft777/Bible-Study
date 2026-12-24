@@ -49,7 +49,7 @@ Lapgen-teszt, lapgenerálás, teljes push előtti kapu, CI; PR nem nyílt. A `bd
 ## Viselkedésváltozás, amelyet a kapitánynak tudnia kell
 - `test_zd3` két sora módosult a döntéseknek megfelelően: a bukó mintasor (49/49, 48/50) most kilépés 2 (korábban 1), az X11 próbasor JAHVE mintát is kap; a tesztrepó mérési naplója a csoportot és a nyelvet is megnevezi. Teszt nem lazult.
 - A 4. tételnél a cserén kívüli vagy a csere változatlan elején/végén álló jel a helyére tolódik, akkor is, ha többször áll (ott nincs kétértelműség).
-- A `szabaly` tanúmezőben a C szál listája a régi `DT-F131z` szöveget használja; a kód csak az újat adja (a csere `tanuk` mezője `ALAKI::rovidites_jel`, ezért beadott sort ez nem érint).
+- A `szabaly` tanúmezőben a C szál listája a döntésszám helyén még a régi helyőrzős szöveget használja; a kód csak a DT445-öst adja (a csere `tanuk` mezője `ALAKI::rovidites_jel`, ezért beadott sort ez nem érint).
 
 ## Korlátok
 - A C ág 17 745 soros listájának fenti számait (17 582 be / 163 nem) a javítás után nem mértem újra: a JAHVE, a G0-ítélet, a lánc előtti tiltás és a címszó-szűkítés csökkentheti.
