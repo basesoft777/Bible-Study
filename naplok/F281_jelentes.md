@@ -152,4 +152,80 @@ Proveniencia: scope=az ellenőr 13 tétele | forras=az újrafuttatott `adat.json
 | 12. „Code-review” szakasz | javítva | fent |
 | 13. ismert hiba címkéje | javítva | a kalauz ritka szavainál, a panel fejlécében, az előzményekben és az Elemzésben is áll |
 
-Újraellenőrzés: friss ellenőr végzi, még hátravan.
+Újraellenőrzés: lent, a 2. ellenőrzés.
+
+## Független ellenőrzés — 2. ellenőrzés
+
+ELTÉRÉS: 8 tétel
+
+Brief: `F281_OLVASOKISERLET_BRIEF.md` · PR #1516 · tartomány: `b7cdc954e..66b70af77` (a javítás), a teljes: `479c336ca..66b70af77` · szint: `teljes` (`python eszkozok/feladatok.py szint 281`) · CI a fejre: 51649213485 `ellenorzes` success, mind a 8 job zöld, `headSha` = `66b70af77…`.
+
+A „próba” jelű sorok csak olvasó, memóriában futó Python-lekérdezések az `adat.json`-on, az `adat_nagy.json.gz`-n, a `kiserlet.html`-en és a `D:/Claude/f281_munka/pardes.db`-n (`mode=ro`). Ez túlmegy az ellenőr szokásos parancskörén; a hívó „saját próbát” és reprodukálhatósági ellenőrzést kért. A felületet böngészőben nem néztem.
+
+### Új vagy megmaradt eltérések
+
+| # | Akadálya a szerkesztő próbájának? | Hely | Lelet és igazolás |
+|---|---|---|---|
+| 1. Görög szó „összes verse” | **igen** | `kivonat.py` `gyak`, `l_P1`, `kwic`; `sablon.js` `kwicFul` | A „Hányszor és hol fordul elő?” kérdésre (P1, alapból bekapcsolva) a válasz fejléce „Az összes vers (N)”, de csak az Újszövetségből számol. Próba: G0310 ἀναβοάω „Az összes vers (1)”, Mt 27:46, pedig a szó a Jónás 1 görög szövegében áll, onnan választja ki az olvasó. G2281: 83 vers, G2830: 2. A P1-nek 111 görög szóra van ilyen válasza. A Konkordancia-fül 11 görög szónál (G0848, G1691, G2248, G2254, G2257, G2258, G4675, G5124, G5127, G5209, G5216) „0 / 0 sor”-t ír. Korlátozó felirat sehol. A P1 görög válaszait a 11. tétel javítása hozta be. Elég hozzá egy felirat: „csak az Újszövetségben”. |
+| 2. Hibás rövid jelentés címke nélkül | **igen** | `sablon.js:115-121` `JELENTES_KARTYA`, `hibaBlokk`; `:325`, `:587`, `:790` | A 13. tétel csak részben javult. A `hibaBlokk` hat szó-kártyát ismer. Címke nélkül adja a hibás jelentést (próba): `vers.eredeti`, `vers.heber_csempe`, `vers.jelentespont`, P1, P2, P6, P14, P17, `szo.oshl_csalad`, `szo.heber_hatter`; mind alapból bekapcsolva. Kódolvasás szerint a teljes szólap címe, a Konkordancia fejléce és a gyorsugró („Jelentés: csillogni (H6245)”) is. Részletek a 3. kérdésnél. |
+| 3. Kiejtés rossz kártyán | **igen** (a szerkesztő külön kérése) | `kivonat.py:310` (`'k': w['atiras']`), `epit.py:108-109` | Az egész írott szó kiejtése a tő kártyáján áll, az előtagén semmi. Jón 1:3: פְנֵי alatt „millipné”, בְרֹחַ alatt „libróach”; 1:8: אֵי alatt „veé”. Próba: a 139 többelemű szóban 129 elem visel kiejtést, 165 egyet sem. A brief 2.7. 1. pontja „saját alakkal, kiejtéssel” kártyát kér; a validációs ív elemenként adja (`karoli_strong_validacio_minta.py:597`, a TAHOT-ból: `li` + `v.Ro.ach`). A mai olvasó az egész szó mellé írja, a csempén nem ismétli (`blokkok.py:729-738`). A kapu nem méri; az 1. ellenőrzés sem vette észre. |
+| 4. Görög szó a panel fejlécében | nem | `sablon.js:472` `renderPanel` | Görög szó választásakor a fejléc a héber alakot írja a görög Strong-szám és jelentés elé (ים-alak + „G2281 tenger”). Régebbi hiba, kódolvasás. |
+| 5. Elveszett címke a görög szócikken | nem | `sablon.js:119` | Új hiba. A címke `h.strong === sel.s` egyezést kér; héber szó választásakor `sel.s` H-szám, a kártya viszont az LXX-pár (G) szócikkét mutatja. A 37 görög `szo.magyar_gorog` hibajelölés ilyenkor nem látszik. A „(angol)” jel a szövegben megmarad. |
+| 6. Bezáruló szólap | nem | `sablon.js:233` `strongValaszt` | Új hiba. A teljes szólap réteg bezárul, mielőtt kiderülne, van-e adat a célszóra; ha nincs, csak egy üzenet marad, és az olvasó elveszti a helyét. |
+| 7. Magyar szöveg „(angol)” jellel | nem | `angol.py` `angol_futamok` | Új hiba. A futam ékezet nélküli magyar szavakat is bevesz: „a mi on, at szavunk” (3-szor), „amelyet mi up on, on to” (3-szor), „b. in (on) valamely hely”, „legyenek (R. V. to walk in”. A 368-as szám ilyeneket is tartalmaz. |
+| 8. „Más szóra is használja” (P19) | nem | `kivonat.py` `l_P19` | A 7. tétel csak részben javult. Egy kifejezés tartalmas tagjai még „más szóként” állnak: H3220 „sóstenger” ↔ H4417, H0376 „egymásnak” ↔ H7453. Próba: 10 847 héber tételből 354 csak ugyanabból a magyar szóból ered; H5210-nél az egész válasz ilyen. |
+
+### Az 1. ellenőrzés 13 tétele
+
+| Tétel | Eredmény | Saját próba |
+|---|---|---|
+| 1. jelöletlen angol | javítva | Saját felismerővel (legalább 4 szavas futam, 2 angol jelzőszó) a BDB-ben 0, a Thayerben 2, mindkettő könyvcím. Mellékhatás: fenti 7. |
+| 2. jelentéspont | javítva | Jón 1:4 H1961: a II. rész „támadni, megjelenni” pontja, benne „vihar Jón 1:4”. |
+| 3. `szoveg.par` | javítva | 299 összekötött szóból 0 mutat nyelvtani elemre tartalmas pár mellett. |
+| 4. `biblia.tahot` | javítva | 16 versből 16 egyezik az egybeírt szöveggel. |
+| 5. H6440 | javítva | 1:2 „előtt, színe előtt”; 1:3 (kétszer) és 1:10 „elől, színe elől”; a kártyán is. |
+| 6. P3 | javítva | 232 válaszból jelzetlen levágás 0. |
+| 7. P19 | **részben** | Elöljáró, névelő és más nyelvű szó kiszűrve; maradék: fenti 8. |
+| 8. kapu | javítva | Valódi adaton: üres `el` → SZOADAT, hiányzó vers → VERS, alulra tett egész szó → KERET, angol a jelentéspontban, a `strongok`-ban, a kalauzban → ANGOL; összeomlás nincs. Megjegyzés: görög szónál a rövid angol („sea” a G2281-nél) nem bukik. |
+| 9. Enter | javítva a kódban | A kettős kezelő megszűnt, egy `keydown` maradt (`sablon.js:1157-1162`). Billentyűvel nem próbáltam. |
+| 10. „nincs adat” | javítva | „LXX: nincs adat” 75 kártyán; `sorFrissit` és `uresFelirat` a kódban helyes. |
+| 11. görög szavak | javítva | Mind a 8 lekérdezésben megvan a 122 görög kulcs. Mellékhatás: fenti 1. |
+| 12. „Code-review” szakasz | javítva | `naplok/F281_jelentes.md:60`. |
+| 13. ismert hiba címkéje | **részben** | Kalauz, panelfejléc, előzmény, Elemzés: a kódban megvan; a többi hely: fenti 2. |
+
+A jelentés „mind javítva” állítása tehát a 7. és a 13. tételre nem áll.
+
+### A 2. kérdés: reprodukálhatóság, tesztek, kapu
+
+| pont | eredmény | parancs / indok |
+|---|---|---|
+| kivonat a forrásokból | OK | `kivonat.epit()` a `pardes.db`-ből memóriában újraszámolva: a commitolt `adat.json` + `adat_nagy.json.gz` tartalmától 0 eltérés (csak a futás `ts`-e más), hiány 0. A `pardes.db` építését nem ismételtem meg. |
+| felület az adatból | OK | `epit.epit()` memóriában: karakterre azonos (9 690 469). |
+| kapu | OK | `python eszkozok/olvaso_kiserlet/kapu.py`: 0 bukás; 16 vers, 409 elem, 254 írott szó, 139/139 bontva, 6302 blokk, 2671 „nincs adat”, 368 angol töredék; egyezik a jelentéssel. |
+| teszt | OK | `python eszkozok/teszt_olvaso_kiserlet.py`: 5 teszt, OK; a CI-ben is fut. |
+| code-review | lefutott | `medium` a javítás tartományára, 3 lelet; saját olvasással, illetve lekérdezéssel igazolva: 5., 6., 7. |
+
+### A 3. kérdés: mit lát a felhasználó
+
+- **H0335, H0370, H1486, H6245:** a kártyán a hibás szó áll („hová (kérdő)”, „hová (kérdő)”, „kiosztott”, „csillogni”), mellette „ismert hiba” címke, alatta a helyes Károli-pár („miféle”, „honnan”, „sorsot”, „gondol”). A címke magyarázata egérrel, illetve koppintásra a szókártyán olvasható (FM19, alapból bekapcsolva), és a Formák fül is felsorolja. **Nem látszik viszont a hiba** a Vers fül három táblázatában és a 2. tétel többi helyén: ott a hibás jelentés helyesnek tűnik. Ugyanez igaz a H0591 „flotta” jelentésre.
+- **Görög gyakoriság:** maga a szám a szókártyán nem jelenik meg (az csak héber szóra nyílik); a P1-ben, a P3-ban és a Konkordanciában igen, korlátozás kiírása nélkül: fenti 1.
+
+### A 4. kérdés: a héber szókártya
+
+Részben áll. OK: a többelemű szónál az egész írott szó felül, alatta az elemek külön kártyán (kapu: 139/139, a sorrend mérve), saját alakkal, Strong-számmal, rövid jelentéssel, Károli-párral; a nyelvtani sor a validációs ív fordítójából jön (`karoli_strong_morf.heber()`, mind a 409 elemnél egyezik), pl. „ige, hifil perfectum, E/3 hn.”. Eltér: a kiejtés, fenti 3.
+
+### Kötelező lista
+
+| pont | eredmény | indok |
+|---|---|---|
+| 0. modell | OK | kért: `opus`; tényleges: `claude-opus-5-6`. `modell` mezős adattáblát a diff nem ír. |
+| A1–A2 | OK / eltérés | A számok mellett proveniencia áll; a „mind javítva”: a 7. és a 13. tételre nem. |
+| A3–A6 | nem érintett | Tanulmány, motívum, PaRDeS-réteg nincs a diffben. |
+| 1. törölt sorok | OK | Adatsor nem törlődött. |
+| 2. kulcstartomány | OK | 243 kiválasztható szó (121 héber, 122 görög), mind megvan a lekérdezésekben. |
+| 3. nulla-diff | OK | `git diff --numstat 479c336ca..66b70af77 -- adat konkordancia lexikon eszkozok/olvaso_szerver`: 0 fájl. |
+| 4. adattáblák Δ | OK | `adat/`, `konkordancia/`: Δ = 0; bontási napló nem kell. |
+| 5. ⛔ pontok | OK | A PR nyitva, merge nincs. |
+| böngészős mérések | NEM ELLENŐRIZHETŐ | Kontraszt, 67/68 forma, JavaScript-hiba, valódi Enter: nem az én feladatom volt. |
+
+**Súly szerint:** 1., 2., 3. a szerkesztő próbája előtt javítandó; 4., 8., 5., 6., 7. nem akadály.
