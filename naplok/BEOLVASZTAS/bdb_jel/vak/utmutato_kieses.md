@@ -1,0 +1,5 @@
+Egy héber szótár (BDB) digitalizált szövegéből egyes idegen írású (arab, szír, etióp) szavak kiestek. Minden tételnél a cella környezete áll; a ⟦ ⟧ jelöli a vizsgált pontot, alatta egy másik kiadás szövege ugyanabból a szócikkből. A „[…]” jel azt jelenti, hogy ott már jelölték egy szó hiányát.
+Kérdés: a ⟦ ⟧ pontnál (közvetlenül a jelölt írásjel előtt vagy között) kiesett-e idegen írású szó, amelyet a másik kiadás ugyanezen a helyen mutat, és amelyet a cella ma még NEM jelöl?
+Válasz: `igen`; `nem` (ott semmi nem hiányzik, vagy a másik kiadás szövege más helyre való); `mar_jelolt` (kiesett, de a közvetlenül mellette álló „[…]” már ezt a szót jelöli); `nem_dont`.
+A magyar cella szórendje eltérhet az angoltól; az azonosítást a szomszédos szavak (nyelvnév, jelentés, héber alak) adják. Több egymás utáni hiányzó szónál számold össze, hány pont és hány jel van.
+Kimenet: TSV fejléccel `azon	valasz	indok` (rövid magyar indok, tabulátor nélkül), minden azonosító egyszer. Más fájlt ne nyiss meg, szkripttel ne ítélj. Vannak köztük ép helyek is.

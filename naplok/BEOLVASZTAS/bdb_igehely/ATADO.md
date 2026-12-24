@@ -1,10 +1,38 @@
-# F241 KI23.5 — átadó a beíró gazdának (2026-12-23)
-1. **Előfeltétel:** a KI23.9 beolvadt; a beolvasztó `fej_lep` bővítése kész (18 cella); a JELENTES 6–7. pontjának válaszai megvannak.
-2. **Újrafuttatás a beolvadt állapoton:** `python naplok/BEOLVASZTAS/bdb_igehely/futtat.py` (kb. 5 perc; a Sefaria-archívum kell: `PARDES_TANU_BDB`). Előtte a két generált BDB-tábla legyen friss. A számváltozást a listák git-diffje mutatja. A `vak_minta.py huz` és `huz2` ne fusson: felülírja a kulcsot.
-3. **Ítéletek:** `itelet_kezi.tsv`, `nevsor_kezi.tsv`, `vak/`; tartalmi kulccsal, tehát megmaradnak. Ami már nem illik: `nyitott.tsv`, „ELÁRVULT ÍTÉLET” (ma 5; a szabály szigorítása miatt). A kérdőívek: `vak/kerdoiv_*.md`, a válaszok: `vak/valasz_*.tsv`.
-4. **Csoport kikapcsolása:** `valtozas.py`, `BUKOTT`. Ha a kapitány az IG2SZ-t vagy az IG2K-t nem engedi, ide kerül.
-5. **A `valtozas.tsv` még nem beadható.** Hiányzik: `proveniencia`, `regi_proba`, a Sefaria betű szerinti idézete (a repóba nem kerülhet, licenc), a MACULA-tétel szó szerinti idézete a szórendnél. A `csoport`, `ki239_atfedes`, `magyar` oszlop elhagyandó. Egy cella cseréi hátulról előre állnak, a `k/n` a köztes szövegre szól: a sorrend nem cserélhető fel.
-6. **A mért tanúk** (`mert_tanuk.tsv`): a számpárok a `*_meres.tsv`-ben. A betűcserénél a vak minta 50 alatt van, a kapu `mert_vak`-kal elutasít, amíg nincs döntés.
-7. **Összetartozó sorok:** a KISERO és a fő cseréje együtt írandó; a H3051 három, a H4803 három sora is.
-8. **Pótlandó:** a KI23.9 új névsorai (JELENTES 8.), a H1962 visszaírása, a 7 vitatott, már javított szórend.
-9. Írás után: `hu_illeszt.py`, `bdb_vers_jelentes.py`, a `bdb_forras_jelolt.tsv` lezárt sorai, utána a KI23.7 listái (az érintett cellák hash-e változik).
+# F241 KI23.5 + KI23.7 (C szál) — átadó a következő gazdának (2026-12-24, claude-opus-5-6)
+
+**Állapot:** a KI23.5 listája a próbamásolaton kész (9694 csere, 0 elutasított); két kódoló a végső kört futtatja. Adattábla nem változott, PR nincs, független Opus-kör nem volt. **Csere oka:** a gazda kontextusa 600 ezer token (a plafon 300 ezer), ezért új munkát nem kezdett.
+
+- Ág: `claude/f241-ki23-5-szal`, munkafa `~/wt-f241-ki23-5-szal` (VPS), alap: gyűjtőág af58be493. A gyűjtőágat csak a kapitány kérésére hozd be.
+- Brief: `~/.pardes/briefek/SZAL_C_brief.md`; döntések: `KI23_5_dontesek.md`, `KI23_7_dontesek.md` (ugyanott) és `dontesek/uj/f241-ki23-5-szal.md`. Kapitány: local_276ec4b4-5641-4c95-ae98-12babdfc07db.
+- Környezet: `PARDES_TANU_BDB=/home/biblialex/tanu_archivum/pardes_tanu/bdb/api`, `KI235_SCRATCH=~/.pardes/ki23_5`, `KI235_TS=<nap>`.
+- Specifikációk és egyszeri szkriptek: `spec/`. A kódolás Sonnet-alágensé, az olvasás friss Opus-olvasóé.
+
+## Mi fut az átadáskor (a jelentésük e fájl végére kerül)
+1. **Tiltólista és kapufolt** (`spec/spec_tilto.md`, próba: `~/.pardes/ki23_5/proba9`): a 38 tiltósor és a H3051/16 a fő listába, a magyar mért tanú csak elfogadott angol párral, a foltok a `claude/f241-ki23-18-bdb-kod` (#1513) tetejére.
+2. **KI23.7 új kör** (próba: `proba8`): Sirák–Siralmak a felismerőben, az átcsúszott utaló elrejtése az olvasóban (D97), a gerinc-teszt elavult esete, H0423 szórendje, H6307 sz3 hamis jelének visszavonása, a jellista a kivételek UTÁN, a rövidítőjelek beadható listája, új vak lap (`~/.pardes/ki23_5/vak7/lap6.md`).
+3. **A négy szám** a KI23.5 előző listáján: `~/.pardes/ki23_5/negy_szam1.log` (kb. 1 óra; csak tájékoztató, a végső listán újra kell).
+
+## Hátra, sorrendben
+1. A két kódoló eredményének ellenőrzése, commit. `proba7`, `proba8`, `proba9`, `proba`, `proba_tilto`: eldobható klónok, a végén törlendők (a mieink).
+2. A `lap6.md` (és ha van, `lap7.md`) friss, vak Opus-olvasóval; utána az `alaki_mintak.tsv` foltja (G0–G3 és a Jahve-csoport, nyelvenként ≥50 sor, ≥98%).
+3. **„[…]” jel** (a szerkesztő: „Igen, minta után”): a minta KÉSZ, mindhárom nyelv átment: arab 49/50, szír 50/50, etióp 6/6 (mind olvasva), kontroll 16/16 (`bdb_jel/vak/kulcs_kieses.tsv`, `valasz_k1.tsv`, `valasz_k2.tsv`). Nyitva: H6808 sz2 magyar, a „vö. is )” hely (K1002). Írandó: a beadható csere-lista (csak jel, a szó nem), és a kapu foltja az egytanús jelre, zárt listával és bukó próbával, a KI23.18 kódja fölé. Az olvasók jelzése: ahol egyetlen „[…]” áll két kiesett szó mellett (H1992, H7114-féle helyek, gyökbetűk zárójelben), a pontot és a jelet össze kell számolni; ne legyen dupla jel.
+4. A KI23.7 egy paranccsal (`ujrafuttat`) a KI23.5 VÉGSŐ próbamásolatán. Sorrend: KI23.5 → kivételek és H0423 → átváltás → jelek → „[…]”. 0 elavult, 0 elutasított, utómérés archívummal és nélküle.
+5. `osszevet_ki235.py` a végső állapoton (mérce: 0 romlott), `lap_nyitott.py` újra, a négy szám a végső állapoton.
+6. `JELENTES.md` (mindkét mappában) újraírása: a mostani az 1. előkészítésé, a számai elavultak. A `bdb_pr/nyitott_*.tsv` érintett sorai a beíráskor törlendők, különben a `teszt_bdb_egyreteg` „elavult tétel” hibát ad.
+7. Független Opus-kör (`fuggetlen-ellenor`, model: opus) az egész listára, egyszer; a javítást teszt igazolja. Külön kérdései: a `_HU` pár kapuja; a zárt lista lenyomata; a magyar könyvöröklés; a 22 sor, ahol a vak lap fa-sorrendű verset mutatott; a kézi KEZI-sorok.
+8. KÉSZ a kapitánynak. A valódi beírás nem ennek a szálnak a dolga.
+
+## Eredmények, amelyekre építeni lehet
+- **Vak olvasás:** 320 szórend (309 igazolt, 11 nyitva; kontroll 30/30); 101 régi alak (89 sor + 12 kontroll: 83 igazolt, 6 nyitva; kontroll 12/12); rövidítőjel 414 tétel (G1–G3 299/300, G0 62/74, kontroll 40/40), a szűkítés után 40/40.
+- **Két tanús igehely:** a Sefaria KIÍRT száma a tanú, nem a link célja (H3947). A mait író sorok név szerint nyitva.
+- **Verssorrend:** a Macula-táblák 781 versben mondattani sorrendben állnak; a `kozos.macula()` már szósorszám szerint rendez. A `kotes.py` ezzel nem futott újra (egy új jelölt: H1961/17).
+- **Magyar könyvöröklés:** a könyvnévcsere után a puszta számok rossz könyvet örökölnének; a `valtozas.py` és a `csere_ir.py` állító ellenőrzése védi.
+- **A 98 régi `teljes` magyar sor** maradhat: a közös összefűző mind a 98-nál a szakaszos fordítást adja.
+- **Javítósorok:** H1330, H1612, H2389 helyén a cserénk a jó (Sefaria + vers), a régi javítósor téves volt.
+- **A hét ellentmondó szórend:** H1144 írható, H6666 nyitva; a másik öt mai alakja már más.
+
+## Csapdák
+- `KI235_SCRATCH/vak` alatt ne álljon `valasz_*.tsv`: a `vak_minta.py ertekel` különben csak azokat olvassa, és kiüríti az `itelet_vak.tsv`-t. A `huz` parancsok felülírják a kulcsot.
+- H6213/15 (Jób 32:23) nyitva marad: a „Ginsb; 32:22 van d. H.” szembeállítás miatt.
+- A Sirák „Sir” rövidítése a táblákban a Siralmak neve is.
+- Lapgenerálás nincs; az olvasó-szerver tesztje csak a `python eszkozok/teszt_futtat.py --gyors` úton.
