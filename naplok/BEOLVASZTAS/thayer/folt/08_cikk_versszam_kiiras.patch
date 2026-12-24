@@ -1,0 +1,411 @@
+From 14adb14b9cb0c2689ea61ff41bba8554bd191028 Mon Sep 17 00:00:00 2001
+From: proba <proba@localhost>
+Date: Thu, 24 Dec 2026 15:53:03 +0100
+Subject: [PATCH 08/13] =?UTF-8?q?F241-KI23.4:=20a=20cikk=20Thayer-hivatkoz?=
+ =?UTF-8?q?=C3=A1sai=20a=20K=C3=A1roli=20sz=C3=A1moz=C3=A1s=C3=A1val=20(la?=
+ =?UTF-8?q?pgen/bemenet/thayer=5Fversszam.py,=20B85,=20TERKEP),=20tiszta?=
+ =?UTF-8?q?=20f=C3=BCggv=C3=A9ny-tesztekkel,=20a=20nem=20illeszthet=C5=91?=
+ =?UTF-8?q?=20helyek=20n=C3=A9vsora?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+---
+ adat/lapgen_bemenetek.tsv                     |   1 +
+ eszkozok/lapgen/TERKEP.md                     |   8 +-
+ eszkozok/lapgen/bemenet/gerinc.py             |   2 +
+ eszkozok/lapgen/bemenet/thayer_versszam.py    | 173 ++++++++++++++++++
+ .../lapgen/tesztek/teszt_thayer_versszam.py   | 119 ++++++++++++
+ naplok/BEOLVASZTAS/thayer/cikk_nevsor.tsv     |   4 +
+ 6 files changed, 304 insertions(+), 3 deletions(-)
+ create mode 100644 eszkozok/lapgen/bemenet/thayer_versszam.py
+ create mode 100644 eszkozok/lapgen/tesztek/teszt_thayer_versszam.py
+ create mode 100644 naplok/BEOLVASZTAS/thayer/cikk_nevsor.tsv
+
+diff --git a/adat/lapgen_bemenetek.tsv b/adat/lapgen_bemenetek.tsv
+index 19acc9afb..d4c9f672f 100644
+--- a/adat/lapgen_bemenetek.tsv
++++ b/adat/lapgen_bemenetek.tsv
+@@ -78,3 +78,4 @@ B81	adat/sece_homonim_alsor.tsv	forrásolt SECE G–H Strong-pár és B15 alsor-
+ B82	adat/sece_javitas.tsv	a kétnyelvű szótár (SECE, B28) szólistájának forráshibái: a megfelelő-lista egy eleme → a javított alak	igen	-	-	aktiv	projekt_adat	-	-	scope=manual | forras=F241-D20, a szotari.py `_SECE_JAVITAS` szótárából átköltöztetve; indoklás soronként az adatfájlban | ts=2026-12-12
+ B83	adat/hibaokok.tsv	a generált és adathibák okai (SEMA 2.88): a regressziós mérce új sémájú engedélyeinek `ok_id`-kulcsa (a tábla gazdája az E49, `eszkozok/folt_kapu.py`)	igen	-	-	aktiv	projekt_adat	-	-	scope=manual | forras=F241 GK-01 rés (#1208; döntés 2026-12-13: a hibaok-tábla a lapgen hivatalos bemenetei közé) | ts=2026-12-14
+ B84	eszkozok/olvaso_szerver/konfig/bdb_jelek.tsv	a BDB-szöveg jelmagyarázata (tudós-, kiadás- és szövegtanú-jelek feloldása): egy jelmagyarázat, két fogyasztó, az olvasó-szerver és a lapgen ugyanazt a fájlt olvassa; a lap 4.2 BDB-szövegében a jelek abbr-jelölést kapnak	igen	-	-	aktiv	projekt_adat	-	-	scope=manual | forras=F241-KI16 (a kapitány D7-döntése a szerkesztő felhatalmazásával, 2026-12-21); a jelmagyarázat kézi összeállítás, nem a BDB része | ts=2026-12-21
++B85	adat/thayer_versszam_atvaltas.tsv	a Thayer magyar szövegének hivatkozásai a Károli számozásával (241 KI23.4): a 4.2 görög kártya szakaszszövegében a cikk_alak és a B minta mondatrészei	igen	-	-	aktiv	projekt_adat	-	-	scope=manual | forras=naplok/BEOLVASZTAS/thayer/JELENTES.md 6. pont (9., 13., 14.); adat/SEMA.md 2.NN | ts=2026-12-24
+diff --git a/eszkozok/lapgen/TERKEP.md b/eszkozok/lapgen/TERKEP.md
+index 3d000065e..f68c469e1 100644
+--- a/eszkozok/lapgen/TERKEP.md
++++ b/eszkozok/lapgen/TERKEP.md
+@@ -4,7 +4,7 @@
+ 
+ **Munkamegosztás** (DT1064 (3), DT1067; a szerkesztő, 2026-12-06: „Igen, írd be”): a generátor kódját a tervező gazda tervezi és ellenőrzi, a kódot az ő terve szerint olcsó alágens írja; más session vagy alágens a generátor kódjához csak a gazda tervlépése szerint nyúl (`adat/terv_lepesek.tsv`, `naplok/F241_IRANYITAS.md`), saját tervet nem kezd.
+ 
+-162 modul (ebből 63 teszt); 1190 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1158. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
++164 modul (ebből 64 teszt); 1190 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1158. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
+ 
+ ## Lapszakaszok (szakaszok.py rendje, bekotes.py)
+ 
+@@ -90,7 +90,7 @@
+ - **bemenet/frissesseg** — a pillanatkép-bemenetek frissességi kapui.
+   ny: fejlec_hashek(), fejlec_ellenoriz(), fejlec_kapu(), lefedettseg_b36(), lefedettseg_b38() · imp: bemenet/jegyzek
+ - **bemenet/gerinc** — a szótári gerinc: a szótárak tagolása, a szakaszcímkék és a szótárak saját példahelyei.
+-  ny: pelda_mellekmondat_nelkul(), GerincHiba, utvonal_vag(), szakasz_jel(), ala_esik(), kulcs_ala_esik(), kutatoi_kulcs(), pontos_jel(), szotaras_jel(), hanyszor(), nevelo(), forras_javitott(), lapit(), szakasz_token_glossza(), fej_glossza_szocikk(), fej_alap_gyok(), FejRovid, BdbFej, Tartomany, Peldahely, ThayerPelda, Szocikk, Gerinc, b16_szakasz_cimkek(), b17_bdb_szakaszok(), b18_bdb_szakasz_hu(), VersJelentes, b19_bdb_vers_jelentes(), b20_thayer_szakaszok(), b21_thayer_vers_jelentes(), b22_bdb_teljes(), gerinc() · imp: bemenet/frissesseg, bemenet/jegyzek, bemenet/kartya, bemenet/kartya_lap, bemenet/konyvek, bemenet/nyelv, bemenet/szavak, bemenet/szotar_javitas
++  ny: pelda_mellekmondat_nelkul(), GerincHiba, utvonal_vag(), szakasz_jel(), ala_esik(), kulcs_ala_esik(), kutatoi_kulcs(), pontos_jel(), szotaras_jel(), hanyszor(), nevelo(), forras_javitott(), lapit(), szakasz_token_glossza(), fej_glossza_szocikk(), fej_alap_gyok(), FejRovid, BdbFej, Tartomany, Peldahely, ThayerPelda, Szocikk, Gerinc, b16_szakasz_cimkek(), b17_bdb_szakaszok(), b18_bdb_szakasz_hu(), VersJelentes, b19_bdb_vers_jelentes(), b20_thayer_szakaszok(), b21_thayer_vers_jelentes(), b22_bdb_teljes(), gerinc() · imp: bemenet/frissesseg, bemenet/jegyzek, bemenet/kartya, bemenet/kartya_lap, bemenet/konyvek, bemenet/nyelv, bemenet/szavak, bemenet/szotar_javitas, bemenet/thayer_versszam
+ - **bemenet/hatastortenet** — a „9. Hatástörténet” szakasz bemenetei (S7).
+   ny: OkoriSor, okori_sorok(), GorogLemma, tagnt_lemma(), TanuSor, b39_tanuk(), Valtozat, alak_tovek(), Valtozatok, b41_valtozatok(), b74_apparatus(), TargumLefedes, b64_targum(), b73_peshitta(), lxx_alapvonal(), lxx_tocsalad_tagok() · imp: bemenet/frissesseg, bemenet/jegyzek, bemenet/konyvek, bemenet/szavak, bemenet/szotari, ertekek, konfig, szoveg
+ - **bemenet/hibaok** — a hibaok-tábla (B83): a generált és adathibák okai (SEMA 2.88).
+@@ -141,6 +141,8 @@
+   ny: SzotarHuJavitas, nyersjel_talalatok(), utalasjelek(), zarojel_hibak(), nyersjel_kapu(), nyersjel_hibak(), b78_szotar_hu_javitas() · imp: bemenet/jegyzek
+ - **bemenet/szotari** — a „Szótári háttér” szakasz kisebb bemenetei.
+   ny: nyelv_kulcs(), Szerepek, b52_szerepek(), TwCikk, b29_tw(), b30_twot(), Domenek, b31_domenek(), LxxParok, b36_lxx_parok(), b35_lxx_szo_versszam(), lxx_lemmak(), nfc(), Sece, sece_javitas_ertelmez(), sece_itelet_ertelmez(), sece_homonim_itelet_ertelmez(), pontcim_itelet_ertelmez(), b82_sece_javitas(), b28_sece(), b81_sece_homonim_alsor(), b42_szarmazas(), lemma_strong_index() · imp: bemenet/frissesseg, bemenet/jegyzek, bemenet/szavak, szoveg
++- **bemenet/thayer_versszam** — a Thayer magyar szövegének hivatkozásai a Károli számozásával (241 KI23.4).
++  ny: atir(), alkalmaz()
+ - **bemenet/ubs** — az UBS-szótárak igehelyszintű jelentései és a fordítások.
+   ny: Forditas, Forditasok, b14_forditasok(), UbsDntg, b32_ubs_dntg(), UbsDbh, b33_ubs_dbh(), Versmegfeleltetes, b34_versmegfeleltetes(), usz_versek() · imp: bemenet/konyvek, ertekek
+ - **bemenet/vizsgalt** — a vizsgált helyek döntésnaplójának soronkénti szerkezete a „3. Kizárt és vizsgált helyek” táblájához (S9a).
+@@ -237,7 +239,7 @@
+ 
+ ## Tesztek (`eszkozok/lapgen/tesztek/`)
+ 
+-futtat, kozos, teszt_alaklista_glossza, teszt_bemenet, teszt_d23_karoli_egyhely, teszt_dontes, teszt_dontesi_ut, teszt_eleje, teszt_elofordulas, teszt_f269, teszt_f270, teszt_f270_a, teszt_f270_b, teszt_f270_c, teszt_f270_d, teszt_f270_e, teszt_f270_f, teszt_f278_a, teszt_f278_c1, teszt_f278_c2, teszt_f278_c3, teszt_f278_d, teszt_f280_g1, teszt_f280_g2, teszt_f285, teszt_f291, teszt_festek, teszt_futas, teszt_hibafajta, teszt_hibafajta_d20, teszt_idezes, teszt_ismetles, teszt_kapcsolatok, teszt_kapuk, teszt_kartya, teszt_kartya_k47, teszt_kereszthiv, teszt_kizart, teszt_kolofon, teszt_kozos_gyorsitotar, teszt_kriterium, teszt_lxx, teszt_motivum_id, teszt_munkaszo, teszt_nevelo, teszt_nyersjel_meres, teszt_nyom, teszt_olvasoi_indok, teszt_regresszio, teszt_resek, teszt_s9_hatastortenet, teszt_sablontabla, teszt_sece_javitas, teszt_szerkezet, teszt_szo_eredet_lap, teszt_szocikkek, teszt_szofaj_fej_glossza, teszt_szotar_javitas, teszt_szotar_javitas_utalasjel, teszt_szotari_karoli, teszt_szotari_nave, teszt_szoveg, teszt_vaz
++futtat, kozos, teszt_alaklista_glossza, teszt_bemenet, teszt_d23_karoli_egyhely, teszt_dontes, teszt_dontesi_ut, teszt_eleje, teszt_elofordulas, teszt_f269, teszt_f270, teszt_f270_a, teszt_f270_b, teszt_f270_c, teszt_f270_d, teszt_f270_e, teszt_f270_f, teszt_f278_a, teszt_f278_c1, teszt_f278_c2, teszt_f278_c3, teszt_f278_d, teszt_f280_g1, teszt_f280_g2, teszt_f285, teszt_f291, teszt_festek, teszt_futas, teszt_hibafajta, teszt_hibafajta_d20, teszt_idezes, teszt_ismetles, teszt_kapcsolatok, teszt_kapuk, teszt_kartya, teszt_kartya_k47, teszt_kereszthiv, teszt_kizart, teszt_kolofon, teszt_kozos_gyorsitotar, teszt_kriterium, teszt_lxx, teszt_motivum_id, teszt_munkaszo, teszt_nevelo, teszt_nyersjel_meres, teszt_nyom, teszt_olvasoi_indok, teszt_regresszio, teszt_resek, teszt_s9_hatastortenet, teszt_sablontabla, teszt_sece_javitas, teszt_szerkezet, teszt_szo_eredet_lap, teszt_szocikkek, teszt_szofaj_fej_glossza, teszt_szotar_javitas, teszt_szotar_javitas_utalasjel, teszt_szotari_karoli, teszt_szotari_nave, teszt_szoveg, teszt_thayer_versszam, teszt_vaz
+ 
+ ## Fordított mutató: kulcscsoport → modul:függvény
+ 
+diff --git a/eszkozok/lapgen/bemenet/gerinc.py b/eszkozok/lapgen/bemenet/gerinc.py
+index f350b704f..660945397 100644
+--- a/eszkozok/lapgen/bemenet/gerinc.py
++++ b/eszkozok/lapgen/bemenet/gerinc.py
+@@ -26,6 +26,7 @@ from lapgen.bemenet.konyvek import b63_konyvek
+ from lapgen.bemenet.nyelv import cimke_cellaalakok
+ from lapgen.bemenet.szavak import b08_tahot
+ from lapgen.bemenet.szotar_javitas import b78_szotar_hu_javitas, nyersjel_hibak
++from lapgen.bemenet import thayer_versszam
+ 
+ SZOTAR_BDB = 'BDB'
+ SZOTAR_THAYER = 'Thayer'
+@@ -646,6 +647,7 @@ class Gerinc:
+             hu = f[0] if f and f[0] else None   # a javítások a forrásszövegben állnak (F241-KI23.4)
+             if hu and f[1] == 'elavult':
+                 elavult.add(kulcs)
++            hu = thayer_versszam.alkalmaz(self._b, strong_kod, r['sorszam'], hu)   # 241 KI23.4: Károli-számozás
+             angol = ('%s %s' % (r.get('jel') or '', r.get('szoveg') or '')).strip()
+             szakaszok.append((('', r['utvonal']), szakasz_jel(r['utvonal']), hu, angol, kulcs))
+         self._nyersjel[('Thayer', strong_kod)] = nyersjel_hibak(
+diff --git a/eszkozok/lapgen/bemenet/thayer_versszam.py b/eszkozok/lapgen/bemenet/thayer_versszam.py
+new file mode 100644
+index 000000000..b24e38268
+--- /dev/null
++++ b/eszkozok/lapgen/bemenet/thayer_versszam.py
+@@ -0,0 +1,173 @@
++"""lapgen.bemenet.thayer_versszam — a Thayer magyar szövegének hivatkozásai a Károli számozásával (241 KI23.4).
++
++Az `adat/thayer_versszam_atvaltas.tsv` (B85, SEMA 2.NN) `cikk_alak` mezője szerint a szakasz szövegében a Thayer száma
++(„Zsolt 33:13”) a „Zsolt 34:13 (Septuaginta-számozás: 33:13)” alakra cserélődik; a B minta helyein a teljes mondatrész
++(`mondatresz_ma` → `mondatresz_uj`). Tartománynál a vég is átváltódik; a Károli-számot megismétlő zárójel a csere után
++törlődik. Ami nem illeszthető egyértelműen, az érintetlen marad, és az `atir` névsorban adja vissza. A szótár szövege
++(az adattábla) nem változik, csak a lapra kerülő szöveg.
++"""
++import re
++
++B_ID = 'B85'
++_OSZLOPOK = ('strong', 'sorszam', 'szakasz', 'thayer_szam', 'karoli_vers', 'cikk_alak', 'mondatresz_ma', 'mondatresz_uj')
++_NAGY = 'A-ZÁÉÍÓÖŐÚÜŰ'
++_KONYV = r'(?:[1-5] ?)?[%s][^\W\d_]*' % _NAGY
++_FEJ = re.compile(r'(?<![\w.])(?P<k>%s)\.? (?P<f>\d{1,3}):(?P<v>\d{1,3})(?!\d)' % _KONYV)
++# folytatás: „, 15”, „, 27:43”, „; 88:4”; nem folytatás, ha a szám után könyvnév + szám jön („, 2 Kor 3:4”)
++_FOLYT = re.compile(r'\s*(?P<jel>[,;])\s*(?:(?P<f>\d{1,3}):)?(?P<v>\d{1,3})(?![\d:])(?!\s*[%s][^\W\d_]*\.?\s*\d)' % _NAGY)
++_TART = re.compile(r'\s*[-–]\s*(?:(?P<f>\d{1,3}):)?(?P<v>\d{1,3})(?![\d:])')
++_ALAK = re.compile(r'^(?P<k>\S+) (?P<f>\d+):(?P<v>\d+) \((?P<cimke>[^:()]+): (?P<rf>\d+):(?P<rv>\d+)\)$')
++_UTOTAG = re.compile(r'(?:kk|ff|k|f)(?![^\W\d_])')   # a „7k” betűje a számhoz tartozik
++_ZAROJEL = re.compile(r'\s*\((?P<b>[^()]*?)>?\)')
++
++
++def _tokenek(szoveg):
++    """A szöveg igehely-hivatkozásai sorrendben: könyv, fejezet, vers, a cserélendő szakasz (eleje, vége), a tartomány vége,
++    a lánc száma, és hogy folytatás-e fejezet nélkül."""
++    ki = []
++    for lanc, m in enumerate(_FEJ.finditer(szoveg)):
++        k, f = m.group('k').replace(' ', ''), int(m.group('f'))
++        akt, eleje, fnelkul = m, m.start(), False
++        v = int(m.group('v'))
++        while True:
++            t = _TART.match(szoveg, akt.end())
++            vege = t.end() if t else akt.end()
++            tart = (int(t.group('f') or f), int(t.group('v'))) if t else None
++            ki.append({'k': k, 'f': f, 'v': v, 'eleje': eleje, 'vege': vege, 'tart': tart, 'lanc': lanc,
++                       'fnelkul': fnelkul})
++            n = _FOLYT.match(szoveg, vege)
++            if not n or (n.group('jel') == ';' and not n.group('f')):
++                break
++            akt = n
++            fnelkul = not n.group('f')
++            f = int(n.group('f') or f)
++            v = int(n.group('v'))
++            eleje = n.start('f') if n.group('f') else n.start('v')
++    return ki
++
++
++def _hely(t):
++    return '%s %d:%d' % (t['k'], t['f'], t['v'])
++
++
++def _uj_alak(r, t):
++    """A csere szövege; tartománynál a vég a kezdet eltolásával váltódik. None: nem képezhető."""
++    alak = r['cikk_alak']
++    if t['tart'] is None:
++        return alak
++    m = _ALAK.match(alak)
++    if not m:
++        return None
++    f, v, rf, rv = (int(m.group(x)) for x in ('f', 'v', 'rf', 'rv'))
++    vf, vv = t['tart']
++    uf, uv = vf + (f - rf), vv + (v - rv)
++    if uv < 1 or uf < 1:
++        return None
++    uj = '%d' % uv if uf == f else '%d:%d' % (uf, uv)
++    regi = '%d' % vv if vf == rf else '%d:%d' % (vf, vv)
++    return '%s %d:%d-%s (%s: %d:%d-%s)' % (m.group('k'), f, v, uj, m.group('cimke'), rf, rv, regi)
++
++
++def atir(szoveg, sorok):
++    """(új szöveg, [(sorszám, thayer_szam, ok)]) egy szakaszra. `sorok`: a szakasz táblasorai (dict)."""
++    nevsor, cserek, foglalt, mondat_kesz = [], [], [], set()
++    # B minta: a teljes mondatrész; a `>` törlése előtti és utáni alakot is keressük
++    for r in sorted((r for r in sorok if r['mondatresz_ma']), key=lambda r: int(r['sorszam'])):
++        ma, uj = r['mondatresz_ma'], r['mondatresz_uj']
++        if (ma, uj) in mondat_kesz:
++            continue
++        for alak in (ma, ma.replace('>', '')):
++            if szoveg.count(alak) == 1:
++                i = szoveg.index(alak)
++                foglalt.append((i, i + len(alak)))
++                cserek.append((i, i + len(alak), uj))
++                mondat_kesz.add((ma, uj))
++                break
++        else:
++            nevsor.append((r['sorszam'], r['thayer_szam'], 'a mondatrész nem egyszer áll a szövegben'))
++    tok = [t for t in _tokenek(szoveg) if not any(a <= t['eleje'] < b for a, b in foglalt)]
++    csoport = {}
++    for r in sorted((r for r in sorok if not r['mondatresz_ma']), key=lambda r: int(r['sorszam'])):
++        csoport.setdefault(r['thayer_szam'], []).append(r)
++    terv = []  # (token, sor, új szöveg)
++    for szam, rk in csoport.items():
++        if all(r['cikk_alak'] == r['thayer_szam'] for r in rk):
++            continue  # nincs mit cserélni (nincs_link)
++        konyv = szam.replace(' ', '')
++        illo = [t for t in tok if _hely(t).replace(' ', '') == konyv]
++        ok = None
++        if any(r['cikk_alak'].startswith('(') for r in rk):
++            ok = 'a cikk_alak nem írható ki (a pár másik tagja tartalmazza)'
++        elif len(illo) != len(rk):
++            ok = 'a szövegben %d ilyen hivatkozás, a táblában %d sor' % (len(illo), len(rk))
++        if not ok:
++            par = []
++            for t, r in zip(illo, rk):
++                if r['cikk_alak'] == r['thayer_szam']:
++                    continue
++                uj = _uj_alak(r, t)
++                if uj is None:
++                    ok = 'a tartomány vége nem váltható át'
++                    break
++                par.append((t, r, uj))
++        if ok:
++            nevsor.extend((r['sorszam'], r['thayer_szam'], ok) for r in rk)
++        else:
++            terv.extend(par)
++    # lánc-kétértelműség: a fejezet nélküli, cserével nem érintett folytatás nem örökölhet más fejezetet
++    cserelt = {id(t): r for t, r, _u in terv}
++    rossz = set()
++    utolso = {}
++    for t in tok:
++        r = cserelt.get(id(t))
++        if r is not None:
++            utolso[t['lanc']] = int(r['karoli_vers'].rsplit(' ', 1)[1].split(':')[0])
++        elif t['fnelkul'] and utolso.get(t['lanc'], t['f']) != t['f']:
++            rossz.add(t['lanc'])
++    for t, r, uj in terv:
++        if t['lanc'] in rossz:
++            nevsor.append((r['sorszam'], r['thayer_szam'], 'a lánc nem cserélt folytatása más fejezetet örökölne'))
++        else:
++            vege = t['vege']
++            u = _UTOTAG.match(szoveg, vege)
++            if u:
++                uj, vege = uj.replace(' (', u.group(0) + ' (', 1), u.end()
++            cserek.append((t['eleje'], vege, uj))
++    cserek.sort()
++    karoli = {r['karoli_vers'].replace(' ', '') for t, r, _u in terv if t['lanc'] not in rossz}
++    torlendo = []
++    for t, _r, _u in terv:
++        z = _ZAROJEL.match(szoveg, t['vege'])
++        if t['lanc'] in rossz or not z:
++            continue
++        belso = z.group('b')
++        bt = _tokenek(belso)
++        if bt and bt[-1]['vege'] == len(belso) and bt[0]['eleje'] == 0 and len({x['lanc'] for x in bt}) == 1 \
++                and all(_hely(x).replace(' ', '') in karoli and not x['tart'] for x in bt):
++            torlendo.append((z.start(), z.end(), ''))
++    for a, b, uj in sorted(set(cserek + torlendo), reverse=True):
++        szoveg = szoveg[:a] + uj + szoveg[b:]
++    return szoveg, nevsor
++
++
++def _tabla(b):
++    def betolt():
++        ki = {}
++        for r in b._tabla(B_ID, oszlopok=_OSZLOPOK).szotarak():
++            if r['cikk_alak']:
++                ki.setdefault((r['strong'], r['szakasz']), []).append(r)
++        return ki
++    b._tabla(B_ID, oszlopok=('strong',))  # az olvasás naplózása minden hívásnál
++    return b.egyszer(B_ID, betolt)
++
++
++def alkalmaz(b, strong, szakasz, szoveg):
++    """A `thayer_fa` hívása: a magyar szakaszszöveg a Károli-számozással; üres szöveg és érintetlen szakasz változatlan.
++    A normalizáló `NormalizaltSzoveg`-e (ha van `nyers`) a nyers alakkal együtt marad (a glossza abból nyerődik)."""
++    sorok = _tabla(b).get((strong, str(szakasz))) if szoveg else None
++    if not sorok:
++        return szoveg
++    uj = atir(str(szoveg), sorok)[0]
++    if uj == szoveg:
++        return szoveg
++    return type(szoveg)(uj, szoveg.nyers) if hasattr(szoveg, 'nyers') else uj
+diff --git a/eszkozok/lapgen/tesztek/teszt_thayer_versszam.py b/eszkozok/lapgen/tesztek/teszt_thayer_versszam.py
+new file mode 100644
+index 000000000..cea30ce79
+--- /dev/null
++++ b/eszkozok/lapgen/tesztek/teszt_thayer_versszam.py
+@@ -0,0 +1,119 @@
++"""A Thayer hivatkozásainak Károli-átírása (`lapgen.bemenet.thayer_versszam`, 241 KI23.4): tiszta függvény-próbák.
++
++Lapot nem generál, adatot nem olvas. Futtatás: python eszkozok/lapgen/tesztek/teszt_thayer_versszam.py
++"""
++import os
++import sys
++import unittest
++
++sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
++from lapgen.bemenet import thayer_versszam as T  # noqa: E402
++
++if hasattr(sys.stdout, 'reconfigure'):
++    sys.stdout.reconfigure(encoding='utf-8')
++if hasattr(sys.stderr, 'reconfigure'):
++    sys.stderr.reconfigure(encoding='utf-8')
++
++
++def sor(n, szam, karoli, alak=None, cimke='Septuaginta-számozás', ma='', uj=''):
++    if alak is None:
++        alak = '%s (%s: %s)' % (karoli, cimke, szam.split(' ')[1])
++    return {'sorszam': str(n), 'thayer_szam': szam, 'karoli_vers': karoli, 'cikk_alak': alak,
++            'mondatresz_ma': ma, 'mondatresz_uj': uj}
++
++
++class Atir(unittest.TestCase):
++    def atir(self, szoveg, *sorok):
++        return T.atir(szoveg, list(sorok))
++
++    def test_egyszeru(self):
++        uj, nv = self.atir('lásd Zsolt 33:13; Sir 14:14', sor(1, 'Zsolt 33:13', 'Zsolt 34:13'))
++        self.assertEqual(uj, 'lásd Zsolt 34:13 (Septuaginta-számozás: 33:13); Sir 14:14')
++        self.assertEqual(nv, [])
++
++    def test_folytatas_mindegyik_sajat_sorral(self):
++        uj, nv = self.atir('(Zsolt 33:13, 15).', sor(1, 'Zsolt 33:13', 'Zsolt 34:13'),
++                           sor(2, 'Zsolt 33:15', 'Zsolt 34:15'))
++        self.assertEqual(uj, '(Zsolt 34:13 (Septuaginta-számozás: 33:13), Zsolt 34:15 (Septuaginta-számozás: 33:15)).')
++        self.assertEqual(nv, [])
++
++    def test_karoli_zarojel_nem_ismetlodik(self):
++        uj, nv = self.atir('Zsolt 113:4, Zsolt 113:6 (Zsolt 114:4,6>); Josephus',
++                           sor(1, 'Zsolt 113:4', 'Zsolt 114:4'), sor(2, 'Zsolt 113:6', 'Zsolt 114:6'))
++        self.assertEqual(uj, 'Zsolt 114:4 (Septuaginta-számozás: 113:4), Zsolt 114:6 (Septuaginta-számozás: 113:6); '
++                             'Josephus')
++        self.assertEqual(nv, [])
++
++    def test_mas_zarojel_marad(self):
++        uj, _ = self.atir('Zsolt 33:23 (Zsolt 89:4)', sor(1, 'Zsolt 33:23', 'Zsolt 34:23'))
++        self.assertTrue(uj.endswith('(Zsolt 89:4)'), uj)
++
++    def test_tartomany_vege(self):
++        uj, nv = self.atir('Zsolt 104:11-13 helyén', sor(1, 'Zsolt 104:11', 'Zsolt 145:11', cimke='a Thayernél'))
++        self.assertEqual(uj, 'Zsolt 145:11-13 (a Thayernél: 104:11-13) helyén')
++        self.assertEqual(nv, [])
++
++    def test_utotag_a_szamhoz_tartozik(self):
++        uj, _ = self.atir('(Zsolt 37:7k)', sor(1, 'Zsolt 37:7', 'Zsolt 36:7'))
++        self.assertEqual(uj, '(Zsolt 36:7k (Septuaginta-számozás: 37:7))')
++
++    def test_b_minta_mondatresz_a_jel_nelkul_is(self):
++        r = [sor(1, '1Kir 20:10', '1Kir 21:10', ma='1Kir 20:10, 1Kir 20:13 (1Kir 21:10,13>)', uj='ÚJ'),
++             sor(2, '1Kir 20:13', '1Kir 21:13', ma='1Kir 20:10, 1Kir 20:13 (1Kir 21:10,13>)', uj='ÚJ')]
++        for jel in ('>', ''):
++            uj, nv = self.atir('A: 1Kir 20:10, 1Kir 20:13 (1Kir 21:10,13%s); vége' % jel, *r)
++            self.assertEqual((uj, nv), ('A: ÚJ; vége', []))
++
++    def test_b_minta_hianyzo_mondatresz_nevsorba(self):
++        uj, nv = self.atir('1Kir 20:10', sor(1, '1Kir 20:10', '1Kir 21:10', ma='más', uj='ÚJ'))
++        self.assertEqual(uj, '1Kir 20:10')
++        self.assertEqual([x[0] for x in nv], ['1'])
++
++    def test_darabszam_eltere_nem_cserel(self):
++        uj, nv = self.atir('Zsolt 33:13 és Zsolt 33:13', sor(1, 'Zsolt 33:13', 'Zsolt 34:13'))
++        self.assertEqual(uj, 'Zsolt 33:13 és Zsolt 33:13')
++        self.assertEqual(len(nv), 1)
++
++    def test_par_masik_tagja_nevsorba(self):
++        uj, nv = self.atir('Zsolt 68:23 (Zsolt 68:23)', sor(1, 'Zsolt 68:23', 'Zsolt 69:23'),
++                           sor(2, 'Zsolt 68:23', 'Zsolt 69:23', alak='(nem ismétlődik; …)'))
++        self.assertEqual(uj, 'Zsolt 68:23 (Zsolt 68:23)')
++        self.assertEqual(len(nv), 2)
++
++    def test_nincs_link_valtozatlan(self):
++        self.assertEqual(self.atir('5Móz 29:2', sor(1, '5Móz 29:2', '', alak='5Móz 29:2')), ('5Móz 29:2', []))
++
++
++class Alkalmaz(unittest.TestCase):
++    class B:
++        def __init__(self, sorok):
++            self.sorok = sorok
++
++        def _tabla(self, b_id, oszlopok=()):
++            sorok = self.sorok
++
++            class Tabla:
++                def szotarak(self):
++                    return tuple(sorok)
++            return Tabla()
++
++        def egyszer(self, kulcs, epito):
++            return epito()
++
++    class Nyers(str):
++        def __new__(cls, szoveg, nyers):
++            ki = super().__new__(cls, szoveg)
++            ki.nyers = nyers
++            return ki
++
++    def test_szakasz_szerint_es_a_nyers_alak_marad(self):
++        r = dict(sor(1, 'Zsolt 33:13', 'Zsolt 34:13'), strong='G0001', szakasz='2')
++        b = self.B([r])
++        ki = T.alkalmaz(b, 'G0001', '2', self.Nyers('Zsolt 33:13', 'nyers'))
++        self.assertEqual((str(ki), ki.nyers), ('Zsolt 34:13 (Septuaginta-számozás: 33:13)', 'nyers'))
++        self.assertEqual(T.alkalmaz(b, 'G0001', '3', 'Zsolt 33:13'), 'Zsolt 33:13')
++        self.assertIsNone(T.alkalmaz(b, 'G0001', '2', None))
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/naplok/BEOLVASZTAS/thayer/cikk_nevsor.tsv b/naplok/BEOLVASZTAS/thayer/cikk_nevsor.tsv
+new file mode 100644
+index 000000000..33ca62cc7
+--- /dev/null
++++ b/naplok/BEOLVASZTAS/thayer/cikk_nevsor.tsv
+@@ -0,0 +1,4 @@
++# GENERÁLT: a thayer_versszam.atir a beírt Thayer-szövegen (241 KI23.4) — a nem egyértelműen illeszthető, nem cserélt helyek; kézzel nem szerkesztendő
++strong	sorszam	szakasz	thayer_szam	ok
++G1096	260	15	Zsolt 68:23	a cikk_alak nem írható ki (a pár másik tagja tartalmazza)
++G1096	261	15	Zsolt 68:23	a cikk_alak nem írható ki (a pár másik tagja tartalmazza)
+-- 
+2.55.0.windows.4
+

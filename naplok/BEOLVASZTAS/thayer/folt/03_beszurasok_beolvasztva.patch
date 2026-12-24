@@ -1,0 +1,528 @@
+From d56ab8a27dee01570f40c002bd313422ad20fd51 Mon Sep 17 00:00:00 2001
+From: proba <proba@localhost>
+Date: Thu, 24 Dec 2026 15:50:33 +0100
+Subject: [PATCH 03/13] =?UTF-8?q?F241-KI23.4:=20a=2015=20Thayer-besz=C3=BA?=
+ =?UTF-8?q?r=C3=A1s=20a=20jav=C3=ADt=C3=B3t=C3=A1bl=C3=A1ban=20`beolvasztv?=
+ =?UTF-8?q?a`?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+A beszúrások a csereterv szerint a `thayer_szakaszok.tsv` szövegébe kerülnek, ezért a szakasznézet és a
+lapgen B20 a `beolvasztva` sort nem szúrja be; a teljes szócikk nézete és a bontó határkeresése mindkét
+állapotot használja. A generátor (`forras_javit.py`) a 15 kulcsot `beolvasztva` állapottal, szóközös
+alakkal írja. A bontó nem írja felül a beolvasztott szakasztáblát. Teszt a kettős beszúrásra.
+Az adatmérőből kimaradt a megszűnt `NYERS` kapcsoló.
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+---
+ adat/thayer_forras_javitas.tsv                | 32 ++++-----
+ eszkozok/adatmero/adatmero.py                 |  3 +-
+ eszkozok/ellenoriz.py                         |  2 +-
+ eszkozok/elszamolas/elszamolas.py             |  7 +-
+ eszkozok/illesztes/leltar.py                  |  7 +-
+ eszkozok/lapgen/bemenet/gerinc.py             | 12 ++--
+ eszkozok/olvaso_szerver/lekerdezesek.py       |  7 +-
+ .../olvaso_szerver/teszt_angol_javitott.py    | 13 ++--
+ eszkozok/thayer_jelolt/bont.py                | 26 ++++---
+ eszkozok/thayer_jelolt/forras_javit.py        | 18 ++++-
+ eszkozok/thayer_jelolt/teszt_bont.py          | 71 ++++++++++++++-----
+ eszkozok/thayer_jelolt/thayer_bemenet.py      | 28 +++++++-
+ 12 files changed, 159 insertions(+), 67 deletions(-)
+
+diff --git a/adat/thayer_forras_javitas.tsv b/adat/thayer_forras_javitas.tsv
+index deb7bcc25..aa5c5b51b 100644
+--- a/adat/thayer_forras_javitas.tsv
++++ b/adat/thayer_forras_javitas.tsv
+@@ -1,18 +1,18 @@
+ # GENERÁLT: eszkozok/thayer_jelolt/forras_javit.py --ts 2026-11-11 — kézzel nem szerkesztendő (F132, DT333 (2); séma: adat/SEMA.md 2.38).
+-# forras: konkordancia/lexikonok_nyers/Thayer.lexicon@b184561ea399 (a hiányzó szöveg és az igazolás) + konkordancia/Thayer_teljes.tsv@e20c7f05776b + kód@b9ec6cc0e07c
++# forras: konkordancia/lexikonok_nyers/Thayer.lexicon@b184561ea399 (a hiányzó szöveg és az igazolás) + konkordancia/Thayer_teljes.tsv@e20c7f05776b + kód@7a0f0243983f
+ strong	sorszam	hiba	tsv_poz	sor_poz	elotte	javitott_alak	utana	hossz	allapot	indok	proveniencia
+-G0260	4	tsv_szovegvesztes	356	92	 Mat 13:29. ἅμα πρωι	early in the morning: Mat 20:1 (in Greek writings ἅμα τῷ ἡλίῳ, ἅμα τῇ ἡμέρα). In 1Th 4:17 and 1Th 5:10, where ἅμα is followed by σύν, ἅμα is an adverb (at the same time) and must be joined to the verb.		160	javitva	a TSV a lexikon G260#4 bekezdéséből 160 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege	scope=G0260 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
+-G0575	13	tsv_szovegvesztes	5068	1035	0; 2Co 9:2; ἀπό πρωι	Act 28:23; cf. Winers Grammar, 422 (393); (Buttmann, 320 (275)); Lob. ad Phryn., pp. 47, 461.		78	javitva	a TSV a lexikon G575#13 bekezdéséből 78 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege	scope=G0575 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
+-G0846	23	tsv_szovegvesztes	13706	144	1:10 (ἐν τῷ αὐτῷ νοι	1Co 12:4 (τό δέ αὐτό πνεῦμα), etc. τά αὐτά (with the force of a substantive: the same kind) τῶν παθημάτων, 1Pe 5:9. (Cf. ταῦτα.)		105	javitva	a TSV a lexikon G846#23 bekezdéséből 105 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege	scope=G0846 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
+-G1100	4	tsv_szovegvesztes	2801	2196	ical editions τῷ νοι	λαλεῖν, 1Co 14:19 cf. 1Co 14:9. The plural in the phrase γλώσσαις λαλεῖν, used even of a single person (1Co 14:5f), refers to the various motions of the tongue. By metonymy, of the cause for the effect, γλῶσσαι tongues are equivalent to λόγοι ἐν γλώσσῃ (1Co 14:19) words spoken in a tongue (Zungenvorträge): 1Co 13:8; 1Co 14:22; γένη γλωσσῶν, 1Co 12:10, 1Co 12:28, of which two kinds are mentioned viz. προσευχή and ψαλμός, 1Co 14:15; γλῶσσαν ἔχω, something to utter with a tongue, 1Co 14:26. (On 'Speaking with Tongues' see, in addition to the discussions above referred to, Wendt in the 5th edition of Meyer on Acts (Act 2:4); Heinrici, Korinthierbriefe, i., 372ff; Schaff, Hist. of the Chr. Church, i. 234-245 (1882); Farrar, St. Paul, i. 95ff.)		622	javitva	a TSV a lexikon G1100#4 bekezdéséből 622 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege	scope=G1100 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
+-G1909	49	tsv_szovegvesztes	32444	128	Act 3:1; ἐπί τό πρωι	Mar 15:1 (R G); rarely so in Greek writings, as Arrian exp. Al. 3, 18, 11 (7) ἐπί (others ὑπό) τήν ἕω.		81	javitva	a TSV a lexikon G1909#49 bekezdéséből 81 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege	scope=G1909 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
+-G2675	5	tsv_szovegvesztes	1612	278	μένοι ἐν τῷ αὐτῷ νοι	κτλ., of those who have been restored to harmony (so πάντα εἰς τωὐτό, Herodotus 5, 106; ἵνα καταρτισθῇ ἡ στασιαζουσα πόλις, Dionysius Halicarnassus, Antiquities 3,10), 1Co 1:10. (Compare: προκαταρτίζω.)		174	javitva	a TSV a lexikon G2675#5 bekezdéséből 174 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege	scope=G2675 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
+-G3536	2	tsv_szovegvesztes	207	189	ινευιτου, ὁ, (Νινευι	Νινιος in Herodotus and Strabo; a Ninevite, an inhabitant of Nineveh: Mat 12:41; Luk 11:30, and L T Tr WH in 32.		91	javitva	a TSV a lexikon G3536#2 bekezdéséből 91 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege	scope=G3536 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
+-G3563	4	tsv_szovegvesztes	84	49	itive νως,dative νοι	νου, νώ, contracted from νωυ, νόω; cf. Lob. ad Phryn., p. 453; Winers Grammar, § 8, 2 b.; (Buttmann, 12f (12))), accusative νοῦν (contracted from νῷν), the Sept. for לֵב and לֵבָב (from Homer down); mind (German Sinn), i. e.		185	javitva	a TSV a lexikon G3563#4 bekezdéséből 185 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege	scope=G3563 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
+-G4151	6	tsv_szovegvesztes	4685	3831	as opposed to τῷ νοι	1Co 14:15, 1Co 14:16.		18	javitva	a TSV a lexikon G4151#6 bekezdéséből 18 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege	scope=G4151 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
+-G4404	2	tsv_szovegvesztes	22	8	(WH πρωι	πρώ (cf. Winer's Grammar, § 5, 4 d.)), adverb (from πρό), from Homer down, the Sept. often for בֹּקֶר, in the morning, early (opposed to ὀψέ): Joh 18:28 G L T Tr WH; Mat 16:3 (opposed here to ὀψίας γενομένης (but T brackets; WH reject the passage)); (Mat 21:18 T Tr text WH); Mar 1:35; Mar 11:20; Mar 16:9; (πρωισκοτίας ἔτι οὔσης, Joh 20:1); λίαν πρωιβ'. ii., p. 292), Mar 16:2; ἅμα πρωιMat 20:1; ἐπί τό πρωιMar 15:1 (R G); ἀπό πρωιἕως ἑσπέρας, Act 28:23. Used specifically of the fourth watch of the night, i. e. the time from 3 o'clock in the morning until 6, according to our reckoning ((cf. B. D. under the word	 )), Mar 13:35.	500	javitva	a TSV a lexikon G4404#2 bekezdéséből 500 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege	scope=G4404 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
+-G4405	4	tsv_szovegvesztes	73	32	 πρωΐα, πρωιον (πρωι	early, pertaining to the morning (from Homer down); as a substantive ἡ πρωΐα (in full ἡ ὥρα ἡ πρωΐα, 3Macc. 5:24; (Diodorus, Josephus, others); see ὄψιος, 2), the Sept. several times for בֹּקֶר, morning: Mat 27:1; Joh 18:28 Rec.; (πρωίας ἤδη γινομένης (T WH Tr text), when day was now breaking (R. V.)); πρωίας, in the morning, Mat 21:18 (R G L Tr marginal reading).		302	javitva	a TSV a lexikon G4405#4 bekezdéséből 302 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege	scope=G4405 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
+-G4406	4	tsv_szovegvesztes	205	160	ρωιμη, πρώϊμον (πρωι	early: ὑετός, the early rain (Hebrew יורֶה, Deu 11:14; Jer 5:24), which fell from October on ((cf. B. D. under the word	 )), Jam 5:7 (L T Tr	98	javitva	a TSV a lexikon G4406#4 bekezdéséből 98 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege	scope=G4406 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
+-G4407	2	tsv_szovegvesztes	200	184	ρωινή, πρωινόν (πρωι	ὁ ἀστήρ ὁ πρωϊνός, Rev 2:28 (on which see ἀστήρ); (where Rec. ὀρθρινός). (The Sept.; Babrius, Plutarch, Ath., others.)		100	javitva	a TSV a lexikon G4407#2 bekezdéséből 100 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege	scope=G4407 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
+-G5132	5	tsv_szovegvesztes	418	75	sche on Additions to	 παρατιθέναι πραπεζαν (like the Latinmensam apponere (cf. our 'to set a good table')), to set a table, i. e., food, before one (Thucydides 1, 130; Aelian v. h. 2, 17), Act 16:34; διακονεῖν, ταῖς τραπέζαις (see διακονέω, 3), Act 6:2.		192	javitva	a TSV a lexikon G5132#5 bekezdéséből 192 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege	scope=G5132 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
+-G5567	4	tsv_szovegvesztes	1101	933	, ψαλῶ δέ καί τῷ νοι	1Co 14:15.		9	javitva	a TSV a lexikon G5567#4 bekezdéséből 9 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege	scope=G5567 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
++G0260	4	tsv_szovegvesztes	356	92	 Mat 13:29. ἅμα πρωι	 early in the morning: Mat 20:1 (in Greek writings ἅμα τῷ ἡλίῳ, ἅμα τῇ ἡμέρα). In 1Th 4:17 and 1Th 5:10, where ἅμα is followed by σύν, ἅμα is an adverb (at the same time) and must be joined to the verb.		160	beolvasztva	a TSV a lexikon G260#4 bekezdéséből 160 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege; a szöveg a thayer_szakaszok.tsv-be olvadt (F241-KI23.4)	scope=G0260 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
++G0575	13	tsv_szovegvesztes	5068	1035	0; 2Co 9:2; ἀπό πρωι	 Act 28:23; cf. Winers Grammar, 422 (393); (Buttmann, 320 (275)); Lob. ad Phryn., pp. 47, 461.		78	beolvasztva	a TSV a lexikon G575#13 bekezdéséből 78 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege; a szöveg a thayer_szakaszok.tsv-be olvadt (F241-KI23.4)	scope=G0575 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
++G0846	23	tsv_szovegvesztes	13706	144	1:10 (ἐν τῷ αὐτῷ νοι	 1Co 12:4 (τό δέ αὐτό πνεῦμα), etc. τά αὐτά (with the force of a substantive: the same kind) τῶν παθημάτων, 1Pe 5:9. (Cf. ταῦτα.)		105	beolvasztva	a TSV a lexikon G846#23 bekezdéséből 105 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege; a szöveg a thayer_szakaszok.tsv-be olvadt (F241-KI23.4)	scope=G0846 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
++G1100	4	tsv_szovegvesztes	2801	2196	ical editions τῷ νοι	 λαλεῖν, 1Co 14:19 cf. 1Co 14:9. The plural in the phrase γλώσσαις λαλεῖν, used even of a single person (1Co 14:5f), refers to the various motions of the tongue. By metonymy, of the cause for the effect, γλῶσσαι tongues are equivalent to λόγοι ἐν γλώσσῃ (1Co 14:19) words spoken in a tongue (Zungenvorträge): 1Co 13:8; 1Co 14:22; γένη γλωσσῶν, 1Co 12:10, 1Co 12:28, of which two kinds are mentioned viz. προσευχή and ψαλμός, 1Co 14:15; γλῶσσαν ἔχω, something to utter with a tongue, 1Co 14:26. (On 'Speaking with Tongues' see, in addition to the discussions above referred to, Wendt in the 5th edition of Meyer on Acts (Act 2:4); Heinrici, Korinthierbriefe, i., 372ff; Schaff, Hist. of the Chr. Church, i. 234-245 (1882); Farrar, St. Paul, i. 95ff.)		622	beolvasztva	a TSV a lexikon G1100#4 bekezdéséből 622 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege; a szöveg a thayer_szakaszok.tsv-be olvadt (F241-KI23.4)	scope=G1100 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
++G1909	49	tsv_szovegvesztes	32444	128	Act 3:1; ἐπί τό πρωι	 Mar 15:1 (R G); rarely so in Greek writings, as Arrian exp. Al. 3, 18, 11 (7) ἐπί (others ὑπό) τήν ἕω.		81	beolvasztva	a TSV a lexikon G1909#49 bekezdéséből 81 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege; a szöveg a thayer_szakaszok.tsv-be olvadt (F241-KI23.4)	scope=G1909 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
++G2675	5	tsv_szovegvesztes	1612	278	μένοι ἐν τῷ αὐτῷ νοι	 κτλ., of those who have been restored to harmony (so πάντα εἰς τωὐτό, Herodotus 5, 106; ἵνα καταρτισθῇ ἡ στασιαζουσα πόλις, Dionysius Halicarnassus, Antiquities 3,10), 1Co 1:10. (Compare: προκαταρτίζω.)		174	beolvasztva	a TSV a lexikon G2675#5 bekezdéséből 174 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege; a szöveg a thayer_szakaszok.tsv-be olvadt (F241-KI23.4)	scope=G2675 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
++G3536	2	tsv_szovegvesztes	207	189	ινευιτου, ὁ, (Νινευι	 Νινιος in Herodotus and Strabo; a Ninevite, an inhabitant of Nineveh: Mat 12:41; Luk 11:30, and L T Tr WH in 32.		91	beolvasztva	a TSV a lexikon G3536#2 bekezdéséből 91 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege; a szöveg a thayer_szakaszok.tsv-be olvadt (F241-KI23.4)	scope=G3536 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
++G3563	4	tsv_szovegvesztes	84	49	itive νως,dative νοι	 νου, νώ, contracted from νωυ, νόω; cf. Lob. ad Phryn., p. 453; Winers Grammar, § 8, 2 b.; (Buttmann, 12f (12))), accusative νοῦν (contracted from νῷν), the Sept. for לֵב and לֵבָב (from Homer down); mind (German Sinn), i. e.		185	beolvasztva	a TSV a lexikon G3563#4 bekezdéséből 185 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege; a szöveg a thayer_szakaszok.tsv-be olvadt (F241-KI23.4)	scope=G3563 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
++G4151	6	tsv_szovegvesztes	4685	3831	as opposed to τῷ νοι	 1Co 14:15, 1Co 14:16.		18	beolvasztva	a TSV a lexikon G4151#6 bekezdéséből 18 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege; a szöveg a thayer_szakaszok.tsv-be olvadt (F241-KI23.4)	scope=G4151 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
++G4404	2	tsv_szovegvesztes	22	8	(WH πρωι	 πρώ (cf. Winer's Grammar, § 5, 4 d.)), adverb (from πρό), from Homer down, the Sept. often for בֹּקֶר, in the morning, early (opposed to ὀψέ): Joh 18:28 G L T Tr WH; Mat 16:3 (opposed here to ὀψίας γενομένης (but T brackets; WH reject the passage)); (Mat 21:18 T Tr text WH); Mar 1:35; Mar 11:20; Mar 16:9; (πρωισκοτίας ἔτι οὔσης, Joh 20:1); λίαν πρωιβ'. ii., p. 292), Mar 16:2; ἅμα πρωιMat 20:1; ἐπί τό πρωιMar 15:1 (R G); ἀπό πρωιἕως ἑσπέρας, Act 28:23. Used specifically of the fourth watch of the night, i. e. the time from 3 o'clock in the morning until 6, according to our reckoning ((cf. B. D. under the word	 )), Mar 13:35.	500	beolvasztva	a TSV a lexikon G4404#2 bekezdéséből 500 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege; a szöveg a thayer_szakaszok.tsv-be olvadt (F241-KI23.4)	scope=G4404 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
++G4405	4	tsv_szovegvesztes	73	32	 πρωΐα, πρωιον (πρωι	 early, pertaining to the morning (from Homer down); as a substantive ἡ πρωΐα (in full ἡ ὥρα ἡ πρωΐα, 3Macc. 5:24; (Diodorus, Josephus, others); see ὄψιος, 2), the Sept. several times for בֹּקֶר, morning: Mat 27:1; Joh 18:28 Rec.; (πρωίας ἤδη γινομένης (T WH Tr text), when day was now breaking (R. V.)); πρωίας, in the morning, Mat 21:18 (R G L Tr marginal reading).		302	beolvasztva	a TSV a lexikon G4405#4 bekezdéséből 302 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege; a szöveg a thayer_szakaszok.tsv-be olvadt (F241-KI23.4)	scope=G4405 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
++G4406	4	tsv_szovegvesztes	205	160	ρωιμη, πρώϊμον (πρωι	 early: ὑετός, the early rain (Hebrew יורֶה, Deu 11:14; Jer 5:24), which fell from October on ((cf. B. D. under the word	 )), Jam 5:7 (L T Tr	98	beolvasztva	a TSV a lexikon G4406#4 bekezdéséből 98 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege; a szöveg a thayer_szakaszok.tsv-be olvadt (F241-KI23.4)	scope=G4406 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
++G4407	2	tsv_szovegvesztes	200	184	ρωινή, πρωινόν (πρωι	 ὁ ἀστήρ ὁ πρωϊνός, Rev 2:28 (on which see ἀστήρ); (where Rec. ὀρθρινός). (The Sept.; Babrius, Plutarch, Ath., others.)		100	beolvasztva	a TSV a lexikon G4407#2 bekezdéséből 100 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege; a szöveg a thayer_szakaszok.tsv-be olvadt (F241-KI23.4)	scope=G4407 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
++G5132	5	tsv_szovegvesztes	418	75	sche on Additions to	 παρατιθέναι πραπεζαν (like the Latinmensam apponere (cf. our 'to set a good table')), to set a table, i. e., food, before one (Thucydides 1, 130; Aelian v. h. 2, 17), Act 16:34; διακονεῖν, ταῖς τραπέζαις (see διακονέω, 3), Act 6:2.		192	beolvasztva	a TSV a lexikon G5132#5 bekezdéséből 192 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege; a szöveg a thayer_szakaszok.tsv-be olvadt (F241-KI23.4)	scope=G5132 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
++G5567	4	tsv_szovegvesztes	1101	933	, ψαλῶ δέ καί τῷ νοι	 1Co 14:15.		9	beolvasztva	a TSV a lexikon G5567#4 bekezdéséből 9 karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege; a szöveg a thayer_szakaszok.tsv-be olvadt (F241-KI23.4)	scope=G5567 | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=2026-11-11
+diff --git a/eszkozok/adatmero/adatmero.py b/eszkozok/adatmero/adatmero.py
+index e6e884e8f..47265f5b0 100644
+--- a/eszkozok/adatmero/adatmero.py
++++ b/eszkozok/adatmero/adatmero.py
+@@ -374,7 +374,6 @@ class Meres:
+         self.SK = importlib.import_module('szerep_kizart')
+         t, F, H = self.tar, self.F, self.H
+         ut = lambda u: tarmod.norm_ut(u)
+-        t.csere(F, 'NYERS', False)
+         # a tiszta, soronkénti segédek gyorsítótárazva (a szabály ugyanaz, csak egyszer fut alakonként)
+         for modul, nevek in ((F, ('nfc', 'massalhangzo')), (H, ('heber_lemma',))):
+             for nev in nevek:
+@@ -384,7 +383,7 @@ class Meres:
+                     'thayer_ocr_jeloltek', 'konyvfeloldas_jeloltek', 'sece_betucsere_jeloltek',
+                     'bdb_hivatkozas_strong_nincs'):
+             t.memoizal(F, nev, ut)
+-        t.memoizal(F, 'thayer_hu', lambda gy: (ut(gy), F.NYERS))
++        t.memoizal(F, 'thayer_hu', ut)
+         t.memoizal(H, 'tsv_sorok', ut)
+         for nev in ('pontcim_jeloltek', 'pontcim_jelolheto', 'sece_homonim_jeloltek'):
+             t.memoizal(H, nev, lambda: None)
+diff --git a/eszkozok/ellenoriz.py b/eszkozok/ellenoriz.py
+index 4a5178b94..aa6786346 100644
+--- a/eszkozok/ellenoriz.py
++++ b/eszkozok/ellenoriz.py
+@@ -929,7 +929,7 @@ def _szakasz_bemenet():
+ 
+ 
+ # F145 (DT-F142d): a Thayer `sz<sorszam>` soranak forrasszovege az adat/thayer_szakaszok.tsv szakasza az
+-# adat/thayer_forras_javitas.tsv `javitva` sorainak beszurasaval -- a fordito bemenete (eszkozok/thayer_jelolt/thayer_bemenet.py,
++# adat/thayer_forras_javitas.tsv `javitva` sorainak beszurasaval (a `beolvasztva` sor szovege mar a szakaszban all) -- a fordito bemenete (eszkozok/thayer_jelolt/thayer_bemenet.py,
+ # a `forditas.py rogzit` altal hasznalt szoveg, ugyanazzal a hash-szamitassal), az adat_dir tablaibol.
+ def _thayer_bemenet():
+     import importlib.util
+diff --git a/eszkozok/elszamolas/elszamolas.py b/eszkozok/elszamolas/elszamolas.py
+index ebcf60b4d..7bde824d5 100644
+--- a/eszkozok/elszamolas/elszamolas.py
++++ b/eszkozok/elszamolas/elszamolas.py
+@@ -668,12 +668,13 @@ JAVITOTABLAK = {
+     'BDB': (('adat/szotar_hu_javitas.tsv', 'hibas_alak', 'javitott_alak', ('szotar', 'BDB'), ('kulcs', 'adat/bdb_szakasz_hu.tsv')),
+             ('adat/bdb_forras_javitas.tsv', 'forras_alak', 'javitott_alak', ('allapot', 'javitva'), _NYERS),
+             ('adat/bdb_igehely_javitas.tsv', 'forras_hivatkozas', 'javitott_hivatkozas', ('allapot', 'javitva'), None)),
+-    # a Thayer B78-sorai a forrásszövegbe olvadtak (F241-KI23.4): l. `OLVADT_RETEG`
+-    'Thayer': (('adat/thayer_forras_javitas.tsv', 'elotte', 'javitott_alak', ('allapot', 'javitva'), None),),
++    # a Thayer javítórétegei a forrásszövegbe olvadtak (F241-KI23.4): l. `OLVADT_RETEG`
++    'Thayer': (),
+     'SECE': (('adat/sece_javitas.tsv', 'forras_alak', 'javitott_alak', None, None),),
+ }
+ # Javítóréteg, amely már nincs: a javításai a forrásszövegben állnak; a mérés ezt kiírja, nem néma nulla
+-OLVADT_RETEG = {'Thayer': ('adat/szotar_hu_javitas.tsv', 'naplok/BEOLVASZTAS/thayer/naplo.tsv')}
++OLVADT_RETEG = {'Thayer': ('adat/szotar_hu_javitas.tsv és adat/thayer_forras_javitas.tsv',
++                           'naplok/BEOLVASZTAS/thayer/naplo.tsv')}
+ _HEBER = re.compile('[\u05d0-\u05ea]')
+ 
+ 
+diff --git a/eszkozok/illesztes/leltar.py b/eszkozok/illesztes/leltar.py
+index 23baf16ad..c790197d4 100644
+--- a/eszkozok/illesztes/leltar.py
++++ b/eszkozok/illesztes/leltar.py
+@@ -285,7 +285,7 @@ def proba():
+     # 5. az olvasó Thayer-beszúrásai (angol), 6. a lapgen Thayer-szakasz-beszúrása
+     th_en = {r['Strong_padded']: r['Teljes_szocikk'] for r in tsv('konkordancia/Thayer_teljes.tsv')}
+     jav = tsv('adat/thayer_forras_javitas.tsv')
+-    jav = [r for r in jav if r['allapot'] == 'javitva']
++    jav = [r for r in jav if r['allapot'] in ('javitva', 'beolvasztva')]
+     jo = 0
+     for st, sorok in csoportosit(jav).items():
+         sz = th_en.get(st, '')
+@@ -307,6 +307,11 @@ def proba():
+             pass
+     add('thayer_bemenet.javitott_szoveg', TB.javitott_szoveg, 'hangos', 'szakasz', len(jav_t), jo,
+         'lapgen (B20); a várt a javítótábla `javitva` sorainak száma')
++    beo = TB.beolvasztva_olvas(os.path.join(GYOKER, 'adat', 'thayer_forras_javitas.tsv'))
++    add('thayer_bemenet.beolvasztva_olvas', TB.beolvasztva_olvas, 'hangos', 'szakasz', len(beo),
++        sum(r['szoveg'].count(beo[r['strong'], r['sorszam']].strip()) == 1 for r in th_sz
++            if (r['strong'], r['sorszam']) in beo),
++        'a beolvasztott beszúrás pontosan egyszer áll a szakaszban')
+ 
+     # 7. a magyar BDB-szöveg szakaszra bontása
+     keresett_h, talalt_h = set(), set()
+diff --git a/eszkozok/lapgen/bemenet/gerinc.py b/eszkozok/lapgen/bemenet/gerinc.py
+index c37df97bf..f350b704f 100644
+--- a/eszkozok/lapgen/bemenet/gerinc.py
++++ b/eszkozok/lapgen/bemenet/gerinc.py
+@@ -780,17 +780,21 @@ def b19_bdb_vers_jelentes(b):
+ def b20_thayer_szakaszok(b):
+     """B20 — a Thayer-szócikkek szakaszai Strong-számonként (a szakasztábla rendjében; a magyar szöveg a
+     fordítástáblából jön, B14). A szakasz angol szövege a javított forrásé (GK-N178, N178): a `javitassal` illesztésű
+-    sorba a javítótábla (a B20 második útvonala) beszúrja a hiányzó szöveget, a közös `thayer_bemenet` útján (ugyanaz a
+-    javítás, mint a fordításé). A `javitassal` szócikk javítás nélkül, illetve a nem illeszkedő javítás BemenetHiba."""
++    sorba a javítótábla (a B20 második útvonala) `javitva` sora beszúrja a hiányzó szöveget, a közös `thayer_bemenet`
++    útján (ugyanaz a javítás, mint a fordításé); a `beolvasztva` sor szövege már a szakaszban áll, nem szúrja be
++    (F241-KI23.4). A `javitassal` szócikk `javitva` / `beolvasztva` sor nélkül, illetve a nem illeszkedő javítás
++    BemenetHiba."""
+     szakasz_ut, javitas_ut = b._utvonalak('B20')
+ 
+     def betolt():
+         jav = thayer_bemenet.javitas_olvas(b._teljes_utvonal(javitas_ut))
++        beo = thayer_bemenet.beolvasztva_olvas(b._teljes_utvonal(javitas_ut))
+         ki = {}
+         sorok = _sorok(b, 'B20', ('strong', 'sorszam', 'utvonal', 'jel', 'szoveg', 'illesztes'), szakasz_ut)
+-        javitott = {st for st, _sorszam in jav}
++        javitott = {st for st, _sorszam in list(jav) + list(beo)}
+         for st in {r['strong'] for r in sorok if r['illesztes'] == 'javitassal'} - javitott:
+-            raise BemenetHiba('B20: %s: `javitassal` illesztés, de nincs `javitva` sora a javítótáblában' % st)
++            raise BemenetHiba('B20: %s: `javitassal` illesztés, de nincs `javitva` vagy `beolvasztva` sora a '
++                              'javítótáblában' % st)
+         for r in sorok:
+             try:
+                 szoveg = thayer_bemenet.javitott_szoveg(r, jav)
+diff --git a/eszkozok/olvaso_szerver/lekerdezesek.py b/eszkozok/olvaso_szerver/lekerdezesek.py
+index 2efb58ea6..509f1dbc0 100644
+--- a/eszkozok/olvaso_szerver/lekerdezesek.py
++++ b/eszkozok/olvaso_szerver/lekerdezesek.py
+@@ -1048,10 +1048,11 @@ def tbesg(con, g):
+ 
+ 
+ def thayer_javitas(szoveg, javitasok):
+-    """A `thayer_forras_javitas` `javitva` soraival (`elotte`, `javitott_alak`) kiegészített szöveg (F215). A `Thayer_teljes.tsv` 15
++    """A `thayer_forras_javitas` `javitva` és `beolvasztva` soraival (`elotte`, `javitott_alak`) kiegészített szöveg (F215). A `Thayer_teljes.tsv` 15
+     Strongban egy-egy összefüggő szövegrészt elveszít (F132, M1); a beszúrás helye az `elotte` (a sor szövegének a lyuk előtti 20
+     karaktere), amely a teljes szócikkben pontosan egyszer áll: ha nem így van, hiba (néma elcsúszás helyett). Az alkalmazás
+-    gépi azonossága a magyar ággal: `thayer_bemenet.javitott_szoveg` ugyanezt az `elotte` + `javitott_alak` párt használja."""
++    gépi azonossága a magyar ággal: a `javitva` sornál `thayer_bemenet.javitott_szoveg` ugyanezt az `elotte` + `javitott_alak` párt
++    használja, a `beolvasztva` sor szövege a szakasztáblában áll (F241-KI23.4)."""
+     for elotte, alak in javitasok:
+         if szoveg.count(elotte) != 1:
+             raise ValueError('Thayer-javítás: az `elotte` (%r) %d helyen áll a szövegben, nem egyen' % (elotte, szoveg.count(elotte)))
+@@ -1067,7 +1068,7 @@ def thayer(con, g):
+     if not r:
+         return None
+     try:
+-        jav = con.execute("SELECT elotte, javitott_alak FROM thayer_forras_javitas WHERE strong=? AND allapot='javitva' "
++        jav = con.execute("SELECT elotte, javitott_alak FROM thayer_forras_javitas WHERE strong=? AND allapot IN ('javitva','beolvasztva') "
+                           "ORDER BY CAST(sorszam AS INTEGER), CAST(sor_poz AS INTEGER) DESC", (g,)).fetchall()
+     except sqlite3.OperationalError:
+         return r[0]
+diff --git a/eszkozok/olvaso_szerver/teszt_angol_javitott.py b/eszkozok/olvaso_szerver/teszt_angol_javitott.py
+index cb9ba6fbc..009f8c6ac 100644
+--- a/eszkozok/olvaso_szerver/teszt_angol_javitott.py
++++ b/eszkozok/olvaso_szerver/teszt_angol_javitott.py
+@@ -69,7 +69,7 @@ class TestAngolAdatbazis(unittest.TestCase):
+         cls.con.close()
+ 
+     def test_thayer_mind_a_15_beszuras(self):
+-        sorok = self.con.execute("SELECT strong, javitott_alak FROM thayer_forras_javitas WHERE allapot='javitva'").fetchall()
++        sorok = self.con.execute("SELECT strong, javitott_alak FROM thayer_forras_javitas WHERE allapot IN ('javitva','beolvasztva')").fetchall()
+         self.assertEqual(len(sorok), 15)
+         for strong, alak in sorok:
+             nyers = self.con.execute('SELECT teljes_szocikk FROM thayer WHERE strong=?', (strong,)).fetchone()[0]
+@@ -77,18 +77,19 @@ class TestAngolAdatbazis(unittest.TestCase):
+             self.assertIn(alak, q.thayer(self.con, strong), '%s: a beszúrás nem látszik' % strong)
+ 
+     def test_thayer_egyezik_a_magyar_ag_bemenetevel(self):
+-        """A javított sorok szövege (a `thayer_bemenet.szakaszok`, amelyből a magyar fordítás készül) a javított angol szócikkben áll."""
++        """A beolvasztott beszúrás (amely a magyar ág bemenetében, a szakasztáblában áll) a javított angol szócikkben is áll. A
++        szakaszok többi javítása (F241-KI23.4) a teljes, nyers szócikkben nincs benne, ezért a teljes szöveg nem vethető össze."""
+         import thayer_bemenet
+         n = 0
+-        for (strong, sorszam) in thayer_bemenet.javitas_olvas():
++        for (strong, sorszam), alak in thayer_bemenet.beolvasztva_olvas().items():
+             sor = next(x for x in thayer_bemenet.szakaszok(strong) if x['sorszam'] == int(sorszam))
+-            szoveg = sor['szoveg'][len(sor['jel']):] if sor['jel'] and sor['szoveg'].startswith(sor['jel']) else sor['szoveg']
+-            self.assertIn(_nows(szoveg), _nows(q.thayer(self.con, strong)), '%s#%s' % (strong, sorszam))
++            self.assertIn(_nows(alak), _nows(sor['szoveg']), '%s#%s' % (strong, sorszam))
++            self.assertIn(_nows(alak), _nows(q.thayer(self.con, strong)), '%s#%s' % (strong, sorszam))
+             n += 1
+         self.assertEqual(n, 15)
+ 
+     def test_nem_javitott_thayer_valtozatlan(self):
+-        javitott = {r[0] for r in self.con.execute("SELECT strong FROM thayer_forras_javitas WHERE allapot='javitva'")}
++        javitott = {r[0] for r in self.con.execute("SELECT strong FROM thayer_forras_javitas WHERE allapot IN ('javitva','beolvasztva')")}
+         for (strong, nyers) in self.con.execute('SELECT strong, teljes_szocikk FROM thayer LIMIT 400').fetchall():
+             if strong not in javitott:
+                 self.assertEqual(q.thayer(self.con, strong), nyers)
+diff --git a/eszkozok/thayer_jelolt/bont.py b/eszkozok/thayer_jelolt/bont.py
+index 17ead7ac2..96282048f 100644
+--- a/eszkozok/thayer_jelolt/bont.py
++++ b/eszkozok/thayer_jelolt/bont.py
+@@ -504,17 +504,22 @@ def sor_szoveg(jel, s):
+     return tisztit(jel_levag(jel, s.strip()))
+ 
+ 
+-def javitas_beolvas(ut=JAV_UT):
+-    """-> {Strong: [(tsv_poz, alak, sorszam, sor_poz)]} a javítótábla `javitva` soraiból (SEMA 2.38); {} ha a fájl nincs."""
+-    ki = {}
++def javitas_sorok(ut=JAV_UT):
++    """A javítótábla (SEMA 2.38) sorai szótárként; [] ha a fájl nincs."""
+     if not ut or not os.path.exists(ut):
+-        return ki
++        return []
+     with open(ut, encoding='utf-8', newline='') as f:
+-        sorok = [x for x in f.read().split('\n') if x and not x.startswith('#')]
++        sorok = [x.rstrip('\r') for x in f.read().split('\n') if x.rstrip('\r') and not x.startswith('#')]
+     fej = sorok[0].split('\t')
+-    for x in sorok[1:]:
+-        r = dict(zip(fej, x.split('\t')))
+-        if r['allapot'] == 'javitva':
++    return [dict(zip(fej, x.split('\t'))) for x in sorok[1:]]
++
++
++def javitas_beolvas(ut=JAV_UT):
++    """-> {Strong: [(tsv_poz, alak, sorszam, sor_poz)]} a javítótábla `javitva` és `beolvasztva` soraiból (SEMA 2.38); {} ha
++    a fájl nincs. A határkeresés mindkettőt használja: a nyers TSV-ben a beszúrás mindkét állapotnál hiányzik."""
++    ki = {}
++    for r in javitas_sorok(ut):
++        if r['allapot'] in ('javitva', 'beolvasztva'):
+             ki.setdefault(r['strong'], []).append((int(r['tsv_poz']), r['javitott_alak'], int(r['sorszam']), int(r['sor_poz'])))
+     return ki
+ 
+@@ -663,6 +668,11 @@ def main():
+             return 1
+         print('azonos: %s' % KI_UT)
+         return 0
++    # F241-KI23.4: a szakasztáblába beolvasztott javításokat az újragenerálás felülírná
++    if any(r['allapot'] == 'beolvasztva' for r in javitas_sorok(JAV_UT)):
++        print('NEM írva: %s beolvasztott javításokat tartalmaz (adat/thayer_forras_javitas.tsv `beolvasztva`); az '
++              'újragenerálás felülírná őket' % KI_UT)
++        return 1
+     with open(KI_UT, 'w', encoding='utf-8', newline='\n') as f:
+         f.write(szoveg)
+     print('írva: %s' % KI_UT)
+diff --git a/eszkozok/thayer_jelolt/forras_javit.py b/eszkozok/thayer_jelolt/forras_javit.py
+index 96ea03621..17cd59e84 100644
+--- a/eszkozok/thayer_jelolt/forras_javit.py
++++ b/eszkozok/thayer_jelolt/forras_javit.py
+@@ -16,6 +16,8 @@ Egy sor = egy lyuk (`hiba = tsv_szovegvesztes`). Feltétel (`allapot = javitva`)
+   3. a beszúrással a Strong illesztése `egyezik` (`bont.illeszt_javitassal`), a beszúrás egy sor belsejébe esik, és a javított
+      sor szövege (szóközök nélkül, `jel`-lel) = a lexikonbekezdés sima szövege (szóközök nélkül).
+ Ha bármelyik nem teljesül: `jelolt_marad` (nincs javítás, a sor indoka a hibát mondja; a bontó `reszleges`-t ír).
++A `BEOLVASZTOTT` kulcsú lyuk szövege a `thayer_szakaszok.tsv`-be olvadt (F241-KI23.4): a sor `beolvasztva`, a
++`javitott_alak` a szakaszba írt szóközös alak (napló: naplok/BEOLVASZTAS/thayer/naplo.tsv); a szakasznézet nem szúrja be.
+ 
+   python eszkozok/thayer_jelolt/forras_javit.py [--ts NAP] [--ellenoriz]
+ TSV: split('\\t') / '\\t'.join, csv modul nélkül.
+@@ -57,6 +59,13 @@ def nows(s):
+     return WS.sub('', s)
+ 
+ 
++# a szakasztáblába beolvasztott lyukak (F241-KI23.4): (Strong, sorszám)
++BEOLVASZTOTT = frozenset((
++    ('G0260', '4'), ('G0575', '13'), ('G0846', '23'), ('G1100', '4'), ('G1909', '49'), ('G2675', '5'), ('G3536', '2'),
++    ('G3563', '4'), ('G4151', '6'), ('G4404', '2'), ('G4405', '4'), ('G4406', '4'), ('G4407', '2'), ('G5132', '5'),
++    ('G5567', '4')))
++
++
+ def lyuk(sp, topic, d, tsv_szoveg, ts):
+     """Egy `reszleges` Strong javítósora (dict), a modul docstringjének 1–3. feltétele szerint."""
+     prov = 'scope=%s | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=%s' % (sp, ts)
+@@ -114,6 +123,11 @@ def general(ts):
+         if kat != 'reszleges':
+             continue
+         r = lyuk(sp, topic, d, tsv[sp], ts)
++        if r['allapot'] == 'javitva' and (sp, r['sorszam']) in BEOLVASZTOTT:
++            alak = r['javitott_alak']
++            r['javitott_alak'] = alak if alak.startswith(' ') else ' ' + alak
++            r['allapot'] = 'beolvasztva'
++            r['indok'] += '; a szöveg a thayer_szakaszok.tsv-be olvadt (F241-KI23.4)'
+         for m in FEJLEC:
+             if '\t' in r[m] or '\n' in r[m]:
+                 raise ValueError('tab/sortörés: %s %s' % (sp, m))
+@@ -138,8 +152,8 @@ def main():
+     a = ap.parse_args()
+     ts = a.ts or (bont.fajl_ts(KI_UT) if a.ellenoriz and os.path.exists(KI_UT) else None) or datetime.date.today().isoformat()
+     sorok = general(ts)
+-    jav = [r for r in sorok if r['allapot'] == 'javitva']
+-    print('lyuk: %d; javitva: %d (%d karakter szóközök nélkül); jelolt_marad: %d'
++    jav = [r for r in sorok if r['allapot'] in ('javitva', 'beolvasztva')]
++    print('lyuk: %d; javitva/beolvasztva: %d (%d karakter szóközök nélkül); jelolt_marad: %d'
+           % (len(sorok), len(jav), sum(int(r['hossz']) for r in jav), len(sorok) - len(jav)))
+     for r in sorok:
+         print('  %s #%s %s %s' % (r['strong'], r['sorszam'], r['allapot'], r['hossz'] or r['indok']))
+diff --git a/eszkozok/thayer_jelolt/teszt_bont.py b/eszkozok/thayer_jelolt/teszt_bont.py
+index 9aad7ead1..1d57e00f1 100644
+--- a/eszkozok/thayer_jelolt/teszt_bont.py
++++ b/eszkozok/thayer_jelolt/teszt_bont.py
+@@ -52,6 +52,18 @@ def nows(s):
+     return re.sub(r'\s+', '', s)
+ 
+ 
++def generalt():
++    """A bontó mai kimenete Strong szerint. A tárolt szakasztáblába javítások olvadtak (F241-KI23.4), a nyers
++    forrással való egyezés ezért a generált kimeneten mérődik."""
++    if 'gen' not in _CACHE:
++        st = collections.OrderedDict()
++        for sor in bont.general('2026-10-25')[0]:
++            r = dict(zip(bont.FEJLEC, sor))
++            st.setdefault(r['strong'], []).append(r)
++        _CACHE['gen'] = st
++    return _CACHE['gen']
++
++
+ class Kulcs(unittest.TestCase):
+     def test_pad(self):
+         self.assertEqual(kulcs.strong_pad('G12'), 'G0012')
+@@ -335,7 +347,7 @@ class Tabla(unittest.TestCase):
+         # egyező illesztésnél a sorok (jel + szoveg) összefűzése = a TSV szövege, és soronként = a bekezdés sima szövege
+         a = adatok()
+         egyezik = 0
+-        for sp, sorok in a['st'].items():
++        for sp, sorok in generalt().items():
+             if sorok[0]['illesztes'] != 'egyezik':
+                 continue
+             egyezik += 1
+@@ -394,7 +406,7 @@ class Javitas(unittest.TestCase):
+     def test_tizenot_lyuk_javitva(self):
+         j = self.jav()
+         self.assertEqual(len(j), 15)
+-        self.assertEqual({r['allapot'] for r in j}, {'javitva'})
++        self.assertEqual({r['allapot'] for r in j}, {'beolvasztva'})
+         self.assertEqual(sum(int(r['hossz']) for r in j), 2715)  # M1: 2 715 karakter szóközök nélkül
+         self.assertIn('G4151', {r['strong'] for r in j})
+         for r in j:
+@@ -402,37 +414,52 @@ class Javitas(unittest.TestCase):
+                              % r['strong'])
+ 
+     def test_tabla_nyers_hatar_pontos(self):
+-        # a szakasztábla nyers marad: a javitassal Strong sorainak összefűzése = a TSV szövege (szóközök nélkül)
++        # a bontó szakaszai nyersek: a javitassal Strong sorainak összefűzése = a TSV szövege (szóközök nélkül)
+         a = adatok()
+         n = 0
+-        for sp, sorok in a['st'].items():
++        for sp, sorok in generalt().items():
+             if sorok[0]['illesztes'] != 'javitassal':
+                 continue
+             n += 1
+             self.assertEqual(nows(''.join(r['jel'] + r['szoveg'] for r in sorok)), nows(a['tsv'][sp]), sp)
+         self.assertEqual(n, 15)
+ 
+-    def test_nezet_a_lexikon_szovege(self):
+-        # a javított nézet soronként = a lexikonbekezdés címkék nélküli szövege (szóközök nélkül)
+-        import thayer_bemenet as TB
++    def test_beszuras_a_lexikon_szovege(self):
++        # a beolvasztott beszúrás a lexikonbekezdés címkék nélküli szövegéből való (szóközök nélkül)
+         a = adatok()
+         for r in self.jav():
+-            sp = r['strong']
+-            nezet = TB.szakaszok(sp)
+-            plain = [x['plain'] for x in bont.szerkezet(a['lex'][sp][1])]
+-            self.assertEqual([nows(x['szoveg']) for x in nezet], [nows(p) for p in plain], sp)
+-            self.assertIn(r['javitott_alak'], nezet[int(r['sorszam']) - 1]['szoveg'])
++            plain = bont.szerkezet(a['lex'][r['strong']][1])[int(r['sorszam']) - 1]['plain']
++            self.assertIn(nows(r['javitott_alak']), nows(plain), r['strong'])
++
++    def test_beolvasztott_beszuras_nem_kettozodik(self):
++        # F241-KI23.4: a beszúrás a szakasztábla szövegében áll, a nézet nem szúrhatja be még egyszer
++        import thayer_bemenet as TB
++        for r in self.jav():
++            sz = TB.szakaszok(r['strong'])[int(r['sorszam']) - 1]['szoveg']
++            self.assertEqual(sz.count(r['javitott_alak'].strip()), 1, r['strong'])
++
++    def test_beolvasztva_sor_nem_szur_be(self):
++        import tempfile
++        import thayer_bemenet as TB
++        with tempfile.TemporaryDirectory() as tmp:
++            j = os.path.join(tmp, 'j.tsv')
++            with open(j, 'w', encoding='utf-8', newline='') as f:
++                f.write('strong\tsorszam\tsor_poz\tjavitott_alak\telotte\tallapot\nG0086\t2\t1\t X\tb\tbeolvasztva\n')
++            t = os.path.join(tmp, 't.tsv')
++            with open(t, 'w', encoding='utf-8', newline='') as f:
++                f.write('strong\tsorszam\tutvonal\tjel\tszoveg\tillesztes\nG0086\t2\t-/1/-\t1.\tb X\tjavitassal\n')
++            self.assertEqual(TB.szakaszok('G0086', t, j)[0]['szoveg'], '1. b X')
+ 
+     def test_g4151(self):
+         import thayer_bemenet as TB
+         self.assertTrue(TB.szakaszok('G4151')[5]['szoveg'].endswith('1Co 14:15, 1Co 14:16.'))
+-        self.assertNotIn('1Co 14:16.', adatok()['st']['G4151'][5]['szoveg'])
++        self.assertNotIn('1Co 14:16.', generalt()['G4151'][5]['szoveg'])    # a nyers bontásban nincs
+ 
+     def test_rossz_elotte_hibat_dob(self):
+         import thayer_bemenet as TB
+         r = {'strong': 'G4151', 'sorszam': '6', 'illesztes': 'javitassal', 'szoveg': 'x' * 5000}
+         with self.assertRaises(ValueError):
+-            TB.javitott_szoveg(r, TB.javitas_olvas())
++            TB.javitott_szoveg(r, {('G4151', '6'): (10, 'y', 'nincs ilyen')})
+ 
+     def test_javitas_nelkul_reszleges(self):
+         # javítótábla nélkül a bontó a 15 Strongot `reszleges`-nek írja (a régi viselkedés)
+@@ -467,10 +494,18 @@ class Javitas(unittest.TestCase):
+ 
+ 
+ class Determinizmus(unittest.TestCase):
+-    def test_ellenoriz(self):
+-        r = subprocess.run([sys.executable, os.path.join(ITT, 'bont.py'), '--ellenoriz'],
+-                           capture_output=True, text=True, encoding='utf-8')
+-        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
++    def test_determinisztikus(self):
++        # a tárolt táblába javítások olvadtak (F241-KI23.4): nem az, hanem két futás egyezik
++        a, b = bont.general('2026-10-25')[0], bont.general('2026-10-25')[0]
++        self.assertEqual(a, b)
++
++    def test_nem_irja_felul_a_beolvasztott_tablat(self):
++        with open(TABLA, 'rb') as f:
++            elotte = f.read()
++        r = subprocess.run([sys.executable, os.path.join(ITT, 'bont.py')], capture_output=True, text=True, encoding='utf-8')
++        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
++        with open(TABLA, 'rb') as f:
++            self.assertEqual(f.read(), elotte)
+ 
+ 
+ if __name__ == '__main__':
+diff --git a/eszkozok/thayer_jelolt/thayer_bemenet.py b/eszkozok/thayer_jelolt/thayer_bemenet.py
+index 82ba8ef26..1917bd300 100644
+--- a/eszkozok/thayer_jelolt/thayer_bemenet.py
++++ b/eszkozok/thayer_jelolt/thayer_bemenet.py
+@@ -86,7 +86,8 @@ def tabla_olvas(ut=None):
+ 
+ 
+ def javitas_olvas(ut=None):
+-    """-> {(Strong, sorszam): (sor_poz, javitott_alak, elotte)} a javítótábla `javitva` soraiból; {} ha nincs fájl."""
++    """-> {(Strong, sorszam): (sor_poz, javitott_alak, elotte)} a javítótábla `javitva` soraiból; {} ha nincs fájl. A
++    `beolvasztva` sor (F241-KI23.4) nincs benne: annak szövege már a szakasztáblában áll (`beolvasztva_olvas`)."""
+     ut = os.path.abspath(ut or JAV_TABLA)
+     kulcs_ = ('jav', ut)
+     if kulcs_ not in _CACHE:
+@@ -103,6 +104,26 @@ def javitas_olvas(ut=None):
+     return _CACHE[kulcs_]
+ 
+ 
++def beolvasztva_olvas(ut=None):
++    """-> {(Strong, sorszam): javitott_alak} a javítótábla `beolvasztva` soraiból (F241-KI23.4): a beszúrás a
++    `thayer_szakaszok.tsv` szövegében áll, a szakasznézet nem alkalmazhatja; a teljes (nyers) szócikk nézete és a
++    bontó határkeresése igen."""
++    ut = os.path.abspath(ut or JAV_TABLA)
++    kulcs_ = ('beo', ut)
++    if kulcs_ not in _CACHE:
++        d = {}
++        if os.path.exists(ut):
++            with open(ut, encoding='utf-8', newline='') as f:
++                sorok = [s for s in (x.rstrip('\r') for x in f.read().split('\n')) if s and not s.startswith('#')]
++            fej = sorok[0].split('\t')
++            for s in sorok[1:]:
++                r = dict(zip(fej, s.split('\t')))
++                if r['allapot'] == 'beolvasztva':
++                    d[(r['strong'], r['sorszam'])] = r['javitott_alak']
++        _CACHE[kulcs_] = d
++    return _CACHE[kulcs_]
++
++
+ def javitott_szoveg(r, jav):
+     """A sor `szoveg`-e a javítótábla beszúrásával (DT-F132i (2)); a nem `javitassal` sor változatlan."""
+     sz = r['szoveg']
+@@ -123,8 +144,9 @@ def szakaszok(strong, tabla=None, javitas=None):
+     if sorok is None:
+         return None
+     jav = javitas_olvas(javitas)
+-    if sorok[0]['illesztes'] == 'javitassal' and not any((sp, r['sorszam']) in jav for r in sorok):
+-        raise ValueError('%s: `javitassal` illesztés, de nincs `javitva` sora a javítótáblában' % sp)
++    ervenyes = set(jav) | set(beolvasztva_olvas(javitas))
++    if sorok[0]['illesztes'] == 'javitassal' and not any((sp, r['sorszam']) in ervenyes for r in sorok):
++        raise ValueError('%s: `javitassal` illesztés, de nincs `javitva` vagy `beolvasztva` sora a javítótáblában' % sp)
+     ki = []
+     for r in sorok:
+         t = ' '.join(x for x in (r['jel'], javitott_szoveg(r, jav)) if x)
+-- 
+2.55.0.windows.4
+

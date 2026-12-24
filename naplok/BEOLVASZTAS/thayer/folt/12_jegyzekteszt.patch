@@ -1,0 +1,30 @@
+From 765235d98e819a739f69221667cd68880db2b43f Mon Sep 17 00:00:00 2001
+From: proba <proba@localhost>
+Date: Thu, 24 Dec 2026 17:24:28 +0100
+Subject: [PATCH 12/13] =?UTF-8?q?F241-KI23.4:=20a=20r=C3=B6gz=C3=ADtett=20?=
+ =?UTF-8?q?napl=C3=B3k=20jegyz=C3=A9k=C3=A9nek=20tesztje=20a=20thayer=20so?=
+ =?UTF-8?q?rral?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ eszkozok/beolvaszto/teszt_beolvaszto.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/eszkozok/beolvaszto/teszt_beolvaszto.py b/eszkozok/beolvaszto/teszt_beolvaszto.py
+index 3320d68d3..7d5afb621 100644
+--- a/eszkozok/beolvaszto/teszt_beolvaszto.py
++++ b/eszkozok/beolvaszto/teszt_beolvaszto.py
+@@ -3318,7 +3318,7 @@ def test_za1_rogzitett_naplo():
+             f.write(b)
+         _at_mer(g, 0)
+     t = B.Tablak(GYOKER).tabla(M.JEGYZEK_UT)                    # a valódi jegyzék olvasható
+-    assert [t.cella(i, 'lanc') for i in t.adat_sorok()] == [M.LANC]
++    assert [t.cella(i, 'lanc') for i in t.adat_sorok()] == [M.LANC, 'thayer']
+     B.rogzitett(GYOKER)
+ 
+ 
+-- 
+2.55.0.windows.4
+
