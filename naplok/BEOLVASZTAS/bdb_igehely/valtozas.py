@@ -307,6 +307,25 @@ def versszo(strong, v):
     return next((''.join(m[2] for m in w) for w in macula().get(v, []) if any(m[1] in S for m in w)), '-')
 
 
+def nyitott_cella(strong, sorszam, regi, hanyadik):
+    """→ [tabla, nyelv, cella_hash] annak a cellának, amelyben a nyitott hely áll; `…/forditas_hu` sorszám = önálló magyar
+    sor, puszta szám = angol szakasz. Ha a cella nincs meg, vagy a `regi` (a `hanyadik`; árva ítéletnél bármelyik) nem áll
+    benne, mindhárom `-`."""
+    if sorszam.endswith('/forditas_hu'):
+        sajat = [x for x in magyar().get(strong, []) if x[1] == sorszam.split('/')[0]]
+        tabla, nyelv, en = 'adat/forditasok.tsv', 'magyar', sajat[0][2] if len(sajat) == 1 else ''
+    else:
+        d = szakaszok().get(strong, {}).get(sorszam)
+        tabla, nyelv, en = 'adat/bdb_szakaszok.tsv', 'angol', d['szoveg'] if d else ''
+    if int(hanyadik):
+        van_benne = len(helyek(en, regi)) >= int(hanyadik)
+    else:       # árva ítélet: egy hosszabb szám belseje („13:12”-ben a „3:12”) nem számít
+        van_benne = re.search(r'(?<!\d)' + re.escape(regi) + r'(?!\d)', en)
+    if not van_benne:
+        return ['-', '-', '-']
+    return [tabla, nyelv, sha1(en)]
+
+
 BEM = ['adat/bdb_szakaszok.tsv', 'adat/forditasok.tsv', 'adat/bdb_vers_jelentes.tsv', 'adat/bdb_forras_jelolt.tsv']
 
 
@@ -487,7 +506,8 @@ def futtat():
             continue                        # generált tábla sora: nem jelölt
         nyitott.append(list(k[:3]) + [0, k[3], k[4], 'ELÁRVULT ÍTÉLET: a mai jelöltek közt nincs ilyen sor', IT[k][0][2], IT[k][0][1]])
     ir('nyitott.tsv', 'tanúval bíró, de nem írható cserék név szerint (a tanú nélküli jelöltek: *_osszes.tsv)', BEM,
-       ['csoport', 'strong', 'sorszam', 'hanyadik', 'regi', 'uj', 'ok', 'tanuk', 'indok'], nyitott)
+       ['csoport', 'strong', 'sorszam', 'hanyadik', 'regi', 'uj', 'ok', 'tanuk', 'indok', 'tabla', 'nyelv', 'cella_hash'],
+       [s + nyitott_cella(s[1], s[2], s[4], s[3]) for s in nyitott])
     hatas(cellak, ujak)
     osszesit(c, nyitott)
 
