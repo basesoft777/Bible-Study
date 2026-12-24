@@ -94,6 +94,8 @@ if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'eszkozok'))
+import ideiglenes_hely  # noqa: E402
 WORKFLOW = os.path.join(ROOT, '.github', 'workflows', 'ellenorzes.yml')
 # F276: a sablontábla osztálykapujának külön workflow-ja (F275); a `--ci-egyezes` ezt is egyezteti a lépéslistával
 OSZTALYKAPU_WORKFLOW = os.path.join(ROOT, '.github', 'workflows', 'sablon_osztalykapu.yml')
@@ -160,6 +162,7 @@ STATIKUS_TESZTEK = [
     'eszkozok/tesztek/test_keret_meres.py',
     'eszkozok/teszt_workflow_szetosztas.py',
     'eszkozok/teszt_lap_hibaszam.py',
+    'eszkozok/teszt_ideiglenes_hely.py',
     'eszkozok/teszt_adatvedelem_tesztek.py',
     'eszkozok/adatvedelem_tesztek.py',
 ]
@@ -1138,19 +1141,42 @@ def ci_egyezes(szoveg=None, osztaly_szoveg=None):
     return hibak
 
 
-TMP_KONYVTAR = None   # a lépések ideiglenes könyvtára (a main() állítja be)
+TMP_KONYVTAR = None        # a lépések ideiglenes könyvtára (a main() állítja be)
+TMP_REPO_KONYVTAR = None   # ugyanaz a repó meghajtóján, a REPO_MEGHAJTOS lépéseknek
+
+# Ezek a lépések az ideiglenes fájlból a repó gyökeréhez képest relatív útvonalat képeznek, ami más meghajtón ValueError-ral bukik
+# (F241, mérve: munkafa a D:-n, ideiglenes könyvtár a C:-n). Új lépés csak mért bukással kerül ide.
+REPO_MEGHAJTOS = frozenset({
+    'teszt: eszkozok/ellenorzes/tesztek/test_szabalyok.py',
+})
 
 
-def ideiglenes_konyvtar():
-    """Ideiglenes könyvtár a repóval azonos meghajtón. Windowson a szabály-tesztek (test_szabalyok.py) a repó gyökeréhez
-    képest relatív útvonalat képeznek az ideiglenes fájlokból, és ez más meghajtón ValueError-ral bukik (pl. a worktree
-    E:-n, a %TEMP% C:-n). Ilyenkor a meghajtó gyökerében készül a könyvtár."""
-    alap = None
-    if os.name == 'nt':
-        if os.path.splitdrive(tempfile.gettempdir())[0].lower() != os.path.splitdrive(ROOT)[0].lower():
-            alap = os.path.splitdrive(ROOT)[0] + os.sep + 'push_elott_tmp'
-            os.makedirs(alap, exist_ok=True)
-    return tempfile.mkdtemp(prefix='push_elott_', dir=alap)
+def ideiglenes_konyvtar(repo_meghajton=False):
+    """A futás saját ideiglenes könyvtára; a helyet az `eszkozok/ideiglenes_hely.py` dönti el (a szabály ott). A pid a névben áll:
+    a takarítás ebből látja, hogy él-e a gazdája."""
+    hely = ideiglenes_hely.kis_hely()
+    if repo_meghajton and os.name == 'nt':
+        hely = ideiglenes_hely.repo_meghajtoja(ROOT, hely or tempfile.gettempdir())
+    return tempfile.mkdtemp(prefix='push_elott_%d_' % os.getpid(), dir=hely)
+
+
+def lepes_konyvtara(nev):
+    """A lépés TEMP/TMP könyvtára, vagy None (a környezeté)."""
+    return TMP_REPO_KONYVTAR if nev in REPO_MEGHAJTOS and TMP_REPO_KONYVTAR else TMP_KONYVTAR
+
+
+def nagy_ideiglenes(tmp, mappa=None):
+    """A C:-s kis mappa nagy elemei (repóklón, munkafa): (a saját futásé: HIBA-sorok, a más folyamatéi: FIGYELEM-sorok)."""
+    mappa = mappa or ideiglenes_hely.KIS_MAPPA
+    if os.name != 'nt' or not os.path.isdir(mappa):
+        return [], []
+    sajat, mas = [], []
+    elemek = dict(ideiglenes_hely.felmer_tarazva(mappa))
+    if os.path.normcase(os.path.dirname(os.path.abspath(tmp))) == os.path.normcase(os.path.abspath(mappa)):
+        elemek[os.path.basename(tmp)] = ideiglenes_hely.elem_adat(tmp)[0]   # a sajátot frissen mérjük
+    for nev, meret in ideiglenes_hely.nagy_elemek(elemek):
+        (sajat if nev == os.path.basename(tmp) else mas).append(ideiglenes_hely.nagy_uzenet(mappa, nev, meret))
+    return sajat, mas
 
 
 class Futas:
@@ -1164,8 +1190,9 @@ class Futas:
         if self.szuro and self.szuro not in nev:
             return 0, ''
         env = dict(os.environ, PYTHONIOENCODING='utf-8')
-        if TMP_KONYVTAR:
-            env.update(TEMP=TMP_KONYVTAR, TMP=TMP_KONYVTAR, TMPDIR=TMP_KONYVTAR)
+        tmp = lepes_konyvtara(nev)
+        if tmp:
+            env.update(TEMP=tmp, TMP=tmp, TMPDIR=tmp)
         t0 = time.time()
         r = subprocess.run(argv, cwd=ROOT, capture_output=True, encoding='utf-8', errors='replace',
                            input=stdin_szoveg, env=env)
@@ -1390,8 +1417,10 @@ def kapu(args):
               % (alap[:8], 'az utolsó zöld gyors próba' if pont else 'az ág alapja', len(fajlok)))
 
     fut = Futas(args.lepes)
-    global TMP_KONYVTAR
+    global TMP_KONYVTAR, TMP_REPO_KONYVTAR
+    ideiglenes_hely.takarit()
     tmp = TMP_KONYVTAR = ideiglenes_konyvtar()
+    TMP_REPO_KONYVTAR = ideiglenes_konyvtar(repo_meghajton=True) if os.name == 'nt' else tmp
 
     # F223: mely kihagyható lépések futnak (teljes mód: mind)
     zold_ut = zold_utvonal()
@@ -1611,7 +1640,14 @@ def kapu(args):
             print('FIGYELEM: a zöld jegyzés nem menthető (%s): %s' % (zold_ut, exc))
 
     generalt_nezetek.visszaallit(generalt_kep, ROOT)   # F217: a munkapéldány generált fájljai az eredeti állapotra
+    sajat_nagy, mas_nagy = nagy_ideiglenes(tmp)
+    for u in sajat_nagy:
+        print('HIBA     ideiglenes hely: %s' % u)
+        fut.hibas.append(('ideiglenes hely', 1))
+    for u in mas_nagy:
+        print('FIGYELEM ideiglenes hely (más folyamaté): %s' % u)
     shutil.rmtree(tmp, ignore_errors=True)
+    shutil.rmtree(TMP_REPO_KONYVTAR, ignore_errors=True)
     print()
     if fut.hibas:
         print('HIBA: %d bukott lépés: %s' % (len(fut.hibas), '; '.join(n for n, _ in fut.hibas)))
