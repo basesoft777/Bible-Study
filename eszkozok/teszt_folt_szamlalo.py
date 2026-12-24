@@ -280,10 +280,11 @@ class KonyvfeloldasNyitottTeszt(unittest.TestCase):
 
     def test_nulla_hiba_egy_nyitott(self):
         # KI16-K: a 198 besorolatlan kivételsor nem nulláz, a 201 találat a fő értékben marad; más hiba nincs
+        # KI23.9: 200 régi (a H1004 kijavítva) + 74 hely, ahol a kivett javítósor volt téves (javitotabla_besorolas.tsv, soronkénti ítélet)
         nyers = FS.ok_bdb_konyvfeloldas(GYOKER)
         self.assertEqual(FS.kivetelek(GYOKER, 'BDB-KONYVFELOLDAS'), set())
         fo, kivett, _ = FS.kivetel_szetvalaszt(nyers, FS.kivetelek(GYOKER, 'BDB-KONYVFELOLDAS', igazolt=False))
-        self.assertEqual((fo, len(kivett)), ([], 201))
+        self.assertEqual((fo, len(kivett)), ([], 274))
         self.assertEqual(FS.nyitott_bdb_konyvfeloldas(GYOKER), ['H5462 Eccl 12:14'])
         self.assertIn('BDB-KONYVFELOLDAS', FS.NYITOTT)
 
