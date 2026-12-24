@@ -199,6 +199,30 @@ class Szintetikus(unittest.TestCase):
         self.assertEqual(len(n.sorok), 10)
 
 
+class AlapCommit(unittest.TestCase):
+    """A lista `alap=` commitja a `--gyoker` fa történetéből jön (a független ellenőr 11. tétele)."""
+
+    def git(self, g, *argv):
+        return subprocess.run(['git', '-C', g, '-c', 'user.name=t', '-c', 'user.email=t@t'] + list(argv), check=True,
+                              capture_output=True).stdout.decode().strip()
+
+    def test_a_gyoker_fa_commitja(self):
+        with tempfile.TemporaryDirectory() as g:
+            ut = os.path.join(g, *REL.split('/'))
+            os.makedirs(os.path.dirname(ut), exist_ok=True)
+            with open(ut, 'wb') as f:
+                f.write(b'a\tb\n1\t2\n')
+            self.git(g, 'init', '-q')
+            self.git(g, 'config', 'core.autocrlf', 'false')
+            self.git(g, 'add', '-A')
+            self.git(g, 'commit', '-qm', 'alap')
+            self.assertEqual(N.alap_commit(REL, gyoker=g), self.git(g, 'rev-parse', 'HEAD'))
+            with open(ut, 'ab') as f:
+                f.write(b'3\t4\n')
+            with self.assertRaisesRegex(N.Hiba, 'eltér az utolsó módosító commitban'):
+                N.alap_commit(REL, gyoker=g)
+
+
 def beirt_naplo(lanc):
     """A repóban álló (beírt) sornapló útja, vagy None."""
     ut = os.path.join(N.ROOT, 'naplok', 'BEOLVASZTAS', lanc, 'naplo.tsv')

@@ -14,6 +14,9 @@ Lépések: 1. foltok · 2. LSJ-csere (közös beolvasztó) · 3. LSJ-kiürítés
 kiürítése · 7. Károli-kereszthivatkozás (saját sornapló) · 8. utómérés és a két őr. A közös beolvasztón kívüli
 változásokat a lánc mappájának `kieg.tsv`-je (`fajl`, `kulcs`) sorolja fel a minőségőrnek.
 
+Beírni csak tiszta (commitolt) fán lehet. Ha a beírás az első írás után bármely okból megáll, a futás hangosan jelzi,
+hogy a fa félig írt, kiírja a visszaállítás parancsait, és nem nulla kóddal zárul.
+
 TSV-olvasás split('\\t'), írás '\\t'.join (a csv modul nélkül).
 """
 import argparse
@@ -21,6 +24,7 @@ import glob
 import os
 import subprocess
 import sys
+import traceback
 
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
@@ -294,22 +298,60 @@ def ellenoriz(g):
     futtat(g, 'eszkozok/teszt_sornaplok.py')
 
 
+def valtozasok(g):
+    """-> (a fa módosított követett fájljai, a nem követett (új) fájljai), a `.gitignore` szerintiek nélkül."""
+    modositott, uj = [], []
+    for x in git(g, 'status', '--porcelain', '-uall', '-z', '--no-renames').decode('utf-8').split('\0'):
+        if x:
+            (uj if x.startswith('??') else modositott).append(x[3:])
+    return modositott, uj
+
+
+def felig_irt(g):
+    """A megállt beírás után: mi változott, és mivel állítható vissza (a futás tiszta fáról indult)."""
+    try:
+        modositott, uj = valtozasok(g)
+    except (Allj, OSError) as e:
+        print('FIGYELEM: A FA FÉLIG ÍRT LEHET, és az állapota nem olvasható (%s): git -C "%s" status' % (e, g),
+              file=sys.stderr)
+        return
+    if not modositott and not uj:
+        print('a fa nem változott (a megállás az első írás előtt történt)', file=sys.stderr)
+        return
+    print('\n!!! FIGYELEM: A FA FÉLIG ÍRT — a beírás nem zárult le (%d módosított, %d új fájl). NE COMMITOLD.\n'
+          'Visszaállítás:' % (len(modositott), len(uj)), file=sys.stderr)
+    if modositott:
+        print('  git -C "%s" checkout -- %s' % (g, ' '.join(modositott)), file=sys.stderr)
+    if uj:
+        print('  git -C "%s" clean -f -- %s' % (g, ' '.join(uj)), file=sys.stderr, flush=True)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--gyoker', default=ROOT)
     ap.add_argument('--ir', action='store_true', help='beírás (nélküle csak az előfeltételek)')
     a = ap.parse_args(argv)
     g = os.path.abspath(a.gyoker)
+    irasban = False
     try:
         foltok = elofeltetelek(g)
         print('előfeltételek rendben (%d folt)' % len(foltok))
         if not a.ir:
             print('próba: semmi nem íródott (--ir)')
             return 0
+        modositott, uj = valtozasok(g)
+        if modositott or uj:
+            raise Allj('beírni csak tiszta (commitolt) fán lehet, semmi nem íródott: %s' % ', '.join((modositott + uj)[:10]))
+        irasban = True
         beir(g, foltok)
         ellenoriz(g)
-    except Allj as e:
-        print('ÁLLJ: %s' % e, file=sys.stderr)
+    except BaseException as e:          # a megszakítás és a váratlan kivétel is hagyhat félig írt fát
+        if isinstance(e, Allj):
+            print('ÁLLJ: %s' % e, file=sys.stderr)
+        else:
+            traceback.print_exc()
+        if irasban:
+            felig_irt(g)
         return 1
     print('KÉSZ: a beírás és a gépi ellenőrzés rendben')
     return 0

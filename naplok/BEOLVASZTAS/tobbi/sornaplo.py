@@ -451,11 +451,21 @@ def bejegyzes(muvelet, tabla, hely, regi, uj, ok, tanuk, indok, proveniencia):
                 indok=indok, proveniencia=proveniencia)
 
 
-def alap_commit(*relek):
-    """A megnevezett táblákat utoljára módosító commit a repóban (a lista alapja). Ha egy tábla a munkafában eltér a
-    commitban állótól (nem commitolt módosítás), Hiba."""
+def git_fa(gyoker):
+    """A `gyoker`, ha maga egy git-munkafa gyökere; különben a repó (git nélküli táblamásolat: a repó története a tanú,
+    a tartalom egyezését az `alap_commit` a `gyoker` fájljával méri)."""
+    r = subprocess.run(['git', '-C', gyoker, 'rev-parse', '--show-toplevel'], capture_output=True)
+    sajat = r.returncode == 0 and os.path.realpath(r.stdout.decode('utf-8').strip()) == os.path.realpath(gyoker)
+    return gyoker if sajat else ROOT
+
+
+def alap_commit(*relek, gyoker=ROOT):
+    """A megnevezett táblákat utoljára módosító commit a `gyoker` fa történetében (a lista alapja). Ha egy tábla a
+    `gyoker` fában eltér a commitban állótól (nem commitolt módosítás), Hiba."""
+    fa = git_fa(gyoker)
+
     def git(*argv):
-        r = subprocess.run(['git', '-C', ROOT] + list(argv), capture_output=True)
+        r = subprocess.run(['git', '-C', fa] + list(argv), capture_output=True)
         if r.returncode:
             raise Hiba('git %s: %s' % (' '.join(argv), r.stderr.decode('utf-8', 'replace').strip()))
         return r.stdout
@@ -463,7 +473,7 @@ def alap_commit(*relek):
     if not sha:
         raise Hiba('nincs commit a táblákra: %s' % ', '.join(relek))
     for rel in relek:
-        if git('show', '%s:%s' % (sha, rel)) != olvas_bajt(tabla_ut(ROOT, rel)):
+        if git('show', '%s:%s' % (sha, rel)) != olvas_bajt(tabla_ut(gyoker, rel)):
             raise Hiba('%s: a tábla eltér az utolsó módosító commitban állótól' % rel)
     return sha
 
@@ -498,7 +508,7 @@ def kh_lista(gyoker):
             db['KH_KETTOZOTT'] += 1
             sorok.append(bejegyzes(
                 'sor_torles', rel, str(n), s, None, 'KH_KETTOZOTT', 'HunKar',
-                'kettőzött kulcs (%s -> %s): az alap %d. sora az első példány, ez a második; DT-F181p' % (k + (latott[k],)),
+                'kettőzött kulcs (%s -> %s): az alap %d. sora az első példány, ez a második; DT707' % (k + (latott[k],)),
                 'scope=%s | forras=%s lista kh | ts=%s' % (rel, SAJAT, TS)))
             continue
         latott[k] = n
@@ -525,7 +535,7 @@ def kh_lista(gyoker):
                                'DT650, DT651: csak a MEK-ben álló, megerősített sor; %s' % j[4], j[5]))
     szoveg = lista_szoveg('kh', rel, alap, eol, sorok, '%s × %s' % (rel, javitott_rel),
                           'eszkozok/karoli_kh_szuro.py (egyedi, elfogad, mek_sorok)', 'kh',
-                          commit=alap_commit(rel))
+                          commit=alap_commit(rel, gyoker=gyoker))
     ossz = 'kh: alap %d adatsor; törlés %d (%s), beszúrás %d; marad %d; utána %d adatsor' % (
         len(alap) - 1, len(sorok) - sorszam, ', '.join('%s %d' % x for x in sorted(db.items()) if x[0] != 'KH_MEK_UJ'),
         sorszam, marad, marad + sorszam)
@@ -619,7 +629,7 @@ def hid_lista(gyoker, tokenek_ut):
     szoveg = lista_szoveg('hid', rel, alap, eol, sorok, '%s × %d token × konkordancia/Macula_heber_*.tsv'
                           % (rel, len(tokenek)), 'eszkozok/lxx_strong_javitas.py bridge_sorok', 'hid',
                           ' | tokenek=%d | tokenek_sha256=%s' % (len(tokenek), tsha),
-                          commit=alap_commit(rel))
+                          commit=alap_commit(rel, gyoker=gyoker))
     # önellenőrzés: a lista alkalmazása pontosan a bridge_sorok kimenete, sorrenddel
     vart = [alap[0]] + ['\t'.join((r['hebrew_strong'], r['greek_strong'], r['count'])) for r in ujsorok]
     if alkalmaz_sorok(alap, sorok) != vart:
