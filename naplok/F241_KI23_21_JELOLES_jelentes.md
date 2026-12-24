@@ -1,38 +1,77 @@
 # F241-KI23.21 — a hamis BDB-szakaszok jelölése
 
-**Mért lelet:** a 0. lépésen megállt. A mai beolvasztó a `folytatas` oszlopot elutasítja: visszajátszás és visszavonás 0 / 2 sikeres; az import mind a 3 próbán átengedi, de ha a jelölt sor forrásszövege változik, a jel csendben elvész.
+**Mért lelet:** 708 sor kap jelet (574 `zarojel`, 134 `utalas`), 582 sor név szerint nyitott. Éles tábla nem változott. **A valódi naplón a visszajátszás és a táblapróba még nem futott le** (a gép sorában vár).
 
-*Alap: `f9636c22d` (a gyűjtőág és a lezárt `claude/f241-ki23-21-szakaszolo`). Proveniencia: `scope=a beolvasztó tesztkeretének kis repója; adat/bdb_szakaszok.tsv másolata, 36 621 sor | forras=naplok/F241_KI23_21_JELOLES/kis_proba.py | ts=2026-12-24`. Modell: Claude Opus 5.6. Független ellenőrzés nem volt.*
+*Alap: `f9636c22d`. Proveniencia: `scope=adat/bdb_szakaszok.tsv, 36 621 sor | forras=eszkozok/bdb_jelolt/folytatas_jelolt.py; naplok/F241_KI23_21_JELOLES/ | ts=2026-12-24`. Modell: Claude Opus 5.6. Független ellenőrzés nem volt.*
 
-## 1. Miért bukik
+## 1. A beolvasztó és az import (0. lépés)
 
-- `beolvaszt.py` `sema_nezet`: az összevetésből csak az az új oszlop marad ki, amelyet a `bdb_pr` napló fejléce kér, és amely az `atemelt.py` `UJ_OSZLOPOK` listáján áll. Mindkét helyen csak az `eredet` van.
-- A fejléc a napló rögzített (SHA-1-gyel őrzött) elejében áll, ezért nem bővíthető a lenyomat újrarögzítése nélkül.
-- Következmény: az oszlop beírása után a `bdb_pr` lánc visszajátszása és visszavonása „a munkafa nem egyezik” hibával megáll. A `beolvaszt` ugyanezt az összevetést használja, külön nem próbáltam.
+A mai beolvasztó az új oszlopot elutasította. A kapitány döntése (A változat, 2026-12-24) szerint:
 
-## 2. Döntést kér
+- `sema_nezet` név szerint csak a `folytatas` oszlopot hagyja ki, csak a `bdb_szakaszok.tsv`-ben, csak utolsó oszlopként, csak üres / `zarojel` / `utalas` értékkel. Más oszlop, más hely és más érték bukik; cserével az oszlop nem írható.
+- Ha egy lánc alapjában az oszlop már benne van, a jel későbbi változása nem töri el a visszajátszást.
+- A K1 kapu az `utomeres` kötelező része.
+- Az importban a megváltozott forrásszövegű jelölt sor ütközés.
 
-| | Megoldás | Mit jelent |
+Tesztek: `test_jeloszlop_a_naplon_kivul`, `test_jeloszlop_az_alapban_is`, `test_k1_az_utomeres_resze` (kis próbarepón), `test_folytatas_jelu_sor_valtozott_forrasa_utkozes`.
+
+## 2. Jelöltlista (1. lépés)
+
+`naplok/F241_KI23_21_JELOLES/jeloltek.tsv`
+
+| Osztály | Sor |
+|---|---:|
+| `zarojel` | 574 |
+| `utalas` | 134 |
+| nyitott: vegyes (a KI23.21 szerint hamis, szövegbeli bizonyíték nincs) | 404 |
+| nyitott: csak a tervező listáján áll | 109 |
+| nyitott: a tanú ellene szól | 36 |
+| nyitott: nincs tanú | 33 |
+
+- **Második tanú:** a Sefaria-BDB vagy a `BDB.lexicon`. Ha ellentmondanak, a Sefaria dönt (28 sor, köztük H2403/13): a lexikon a félkövér szám előtt maga is gépi blokkot nyit. Ez a saját technikai döntésem. 320 jelnél csak a lexikon a tanú.
+- **A négy lap szavai:** H2403/13 és H2403/19, H7451/17 és H7451/22, H7843/10, H8034/8 és H8034/9. Mind jelet kap, az útvonaluk egyezik az előző soréval. A tervező hat sorához képest új: H2403/13.
+- **1102 és 1161:** 990 közös, 283 eltérő sor, soronként okkal: `elteres_1102_1161.tsv`. A csak a tervezőnél álló 112 sorból 91 önálló utalósor. A csak a KI23.21-nél álló 171 sorból 113 törzsnévvel, nagybetűvel vagy héberrel nyit.
+- **Útvonal:** 21 jelölt sor útvonala eltér az előzőétől; ezek a jel után az előző szakaszhoz kerülnek. Utánuk 8 jelöletlen sor (H0834/32, H5920/15–21) valószínűleg ugyanazt a hibás útvonalat viszi tovább; ezt a jel nem javítja.
+
+**Vak minta:** `naplok/F241_KI23_21_JELOLES/vak/feladat.md` (240 tétel). Négy osztályból 50 sor és 10 kontroll: `zarojel`, `utalas`, `vegyes`, és a KI23.21 szerint nem hamis sorok. Az első kettő kontrollja rontás, amelyről a szkript ellenőrzi, hogy a megmutatott részletben látszik. A kulcs: `vak/kulcs.tsv`, az olvasónak nem adandó. Ítélet nincs.
+
+## 3. Kód (2. lépés)
+
+A közös szabály helye: `eszkozok/bdb_folytatas.py`. Ráállítva: a lap tagolója (`bdb_tagolas.py`, `lapgen/bemenet/gerinc.py`, `lexikon_general.py`), a `bdb_vers_jelentes.py` (a saját zárójel-szabálya csak a beírásig él), a `hu_illeszt.py` (az üres folytatássor indoka a `proveniencia` mezőben).
+
+Magyar nézetben az olvasó tagolója az üres magyar cella helyére eddig angolt írt; most üresen hagyja.
+
+**Más ágak teendője:**
+- **#1516 kísérleti olvasó:** a sorokat `bdb_folytatas.logikai_szakaszok(sorok)` csoportjai szerint jelenítse meg, a szövegeket `osszefuz()`-zel; az üres magyar cella helyére ne írjon angolt.
+- **N137 számláló (`claude/f241-ki25-1-generator`):** az N-t a logikai szakasz összes sorára számolja (`logikai_szakaszok`), ne egyetlen táblasorra.
+
+## 4. Kapuk (3. lépés)
+
+| Kapu | Hol | Mai állapot |
 |---|---|---|
-| A (javaslat) | Kódban rögzített, naplón kívüli oszlop: `sema_nezet` a `folytatas`-t is kihagyja, csak a `bdb_szakaszok.tsv`-ben | Egysoros kódváltozás és teszt. A kis repón próbálva: a visszajátszás és a kiírt visszavonás átmegy, a jel megmarad, a rongált szöveg továbbra is bukik. Az őr gyengül: a `folytatas` tartalmát a beolvasztó nem méri, azt a K1 kapu mérné |
-| B | A `bdb_pr` napló fejlécének bővítése és a lenyomat újrarögzítése | A rögzített napló változik; nem próbáltam |
-| C | A terv tartaléka: a jel a `jelolo` oszlopba | Három kódhely egyidejű átírása; nem próbáltam |
+| K1 jelöletlen hamis határ, bizonyíték nélküli jel | `ellenoriz.py` 52., `utomeres` | zöld; 708 várt sor név szerint, a beíráskor ki kell ürülnie |
+| K2 üres magyar cella csak indokkal | `ellenoriz.py` 53. | zöld; 632 üres cella (címsor nélkül): 300 várt, 332 indokolt |
+| K3 angol a magyar kártyán, önálló folytatássor | `teszt_bdb_tagolas.py` `MagyarKartya` | zöld; várt kivétel a H9004, a magyar tábla újragenerálásáig |
+| K4 hibaok | `folt_szamlalo.py --ok BDB-HAMIS-SZAKASZ` | 708, nyitott 582 |
 
-Mindegyikhez: az import (`bont.egyesit`) vegye fel a `folytatas`-t a kézi mezők közé, hogy a jel elvesztése ütközés legyen.
+A K4 táblasora nincs beírva, mert az `adat/` tábláit nem írom: `naplok/F241_KI23_21_JELOLES/hibaokok_sor.tsv`.
 
-## 3. Az oszloptól független mérések
+**Várt piros az ágon:** `teszt_hu_illeszt.py` `Kapu` négy tesztje (`test_elavult_szakaszforditas`, `test_hianyzo_strong`, `test_naprakesz_es_ts_fuggetlen`, `test_nem_bdb_sor_nem_bukik`) és várhatóan az `ellenoriz.py` 26. szabálya: a KI23.21 illesztője új, a `bdb_szakasz_hu.tsv` régi.
+
+## 5. A beíró parancsa
+
+`python eszkozok/bdb_jelolt/folytatas_jelolt.py ujraszamol --ts <nap> --ir` a KI23.5 és a KI23.7 után. Újraszámolja a jelölteket (az eltérés név szerint), beírja az oszlopot, újragenerálja a magyar illesztést, a határlistát és a versjelentést, kiüríti a várt sorokat, és lefuttatja a K1-et, a K2-t és a határkaput. Külön marad: a `hibaokok.tsv` sora, az SQLite-séma mintája, és a `HATAR_KIVETEL` fölösleges tételei.
+
+## 6. Az oszloptól független mérések
 
 `forras=naplok/F241_KI23_21_JELOLES/meres2.py | ts=2026-12-24`
 
-- **KI23.5 és a 102 cella:** 23 közös cella; 32 angol csere 18 cellán, 38 magyar csere 23 cellán (a régi vagy az új tartományt érinti). A határlistát ezért a KI23.5 beírása után újra kell számolni.
-- **Páratlan zárójelű magyar cella:** 1572, a tervező halmazával ebből 751 hamis sor vagy a megelőzője (381 + 370); a KI23.21 halmazával 808 (399 + 409).
-- **BDB-ZAROJEL:** a tervező feltevése nem igazolódott. A számláló Strongonként összefűzi a szakaszokat, ezért a szakaszhatár a találatait nem befolyásolja. 513 találat, kivételen kívül 2; ezek szavában nincs hamis szakasz.
-- **Jelöltek:** a tervező 1102 és a KI23.21 1161 hamis sora közül 990 közös; az eltérés soronként nincs feloldva.
+- **KI23.5 és a 102 cella:** 23 közös cella (32 angol csere 18 cellán, 38 magyar csere 23 cellán).
+- **Páratlan zárójelű magyar cella:** 1572, ebből 751 a tervező hamis sora vagy annak megelőzője.
+- **BDB-ZAROJEL:** a szakaszhatár a találatait nem befolyásolja, mert a számláló szavanként összefűzi a szakaszokat.
 
 ## Zárás
 
-**Nem futott le:** a visszajátszás a valódi naplón és táblán (a gép sora foglalt volt, a saját jegyemet levettem); az `utomeres`; a kapuk.
+**Fut, eredmény nélkül:** `proba_naplo.py` (a valódi napló visszajátszása, utómérése, visszavonása klónon) és `proba_tablak.py` (a generált táblák és a megjelenítés összevetése), egymás után a gép sorában. Ha az első bukik, a második nem indul.
 
-**Nincs elkezdve:** a jelöltlista a második tanúval, a négy lap érintett sorai, a vak minta, a kód, a K1–K4 kapu, a próbamásolatos bizonyítás. Éles tábla nem változott.
-
-**Folytatási pont:** a 2. pont döntése után a kódváltozás tesztje, majd a visszajátszás a valódi naplón, és csak utána az 1. lépés.
+**Nem futott:** a `push_elott.py`, a beolvasztó teljes tesztsora, lapgenerálás.
