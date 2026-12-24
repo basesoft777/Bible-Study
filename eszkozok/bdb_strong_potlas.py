@@ -411,12 +411,12 @@ def masodlagos_szakasz():
     nyelv_ok = collections.Counter((r['kod'], r['nyelv']) for r in elvetett)
     L = []
     w = L.append
-    w('\n## 3. Másodlagos címke: a Strong a BDB.lexicon-ban van, a táblában nincs sora (DT-F57a, DT-F57c, DT-F57f, DT-F57g, DT-F57h)\n')
+    w('\n## 3. Másodlagos címke: a Strong a BDB.lexicon-ban van, a táblában nincs sora\n')
     w('- %d Strong (a H0136 és a H0341 is ide tartozik): a BDB.lexicon `H<n>` kulcsa létezik, a szócikk fejlécében a Strong másik Strong mellett áll, ezért a 3. kizárási szabály miatt nem párosítható.' % ossz)
     w('- **Alias-feltétel (DT-F57f/g/h, nyelvi szűrés nélkül):** (1) a testvér-Strong táblasora ugyanabból a BDB-szócikkből származik (a testvér `H<n>` kulcsának `bdb_id`-je egyezik a másodlagos címke `bdb_id`-jével); (2) **mérőszám** (`elejegyezes`): a szócikk ujjlenyomatának (CSAK latin betűk; a héber szöveg és a bibliai hivatkozások kimaradnak; legfeljebb %d karakter) az a hányada, amely a testvérsor elején megvan: a testvérsor (a `H<n>.` előtag nélküli) ujjlenyomatának első `hossz + %d` karaktere az ablak, az érték a `difflib.SequenceMatcher` egyező blokkjainak karakterszáma osztva a szócikk ujjlenyomatának hosszával; **küszöb ≥ %.1f**; (3) ha több azonos szócikkbeli testvér van, pontosan **egy** felel meg a (2)-nek, és az az alias célja (2+ megfelelő esetén `tobb_testveres`, elvetve; ilyen sor jelenleg nincs); (4) a kézi kivételek (`KIZART`) kint maradnak.' % (ELEJE_MAX, FEJ_ENGEDMENY, HASONLOSAG_KUSZOB))
     w('- A héber szöveg azért marad ki, mert a DictBDB a többszavas héber kifejezések szórendjét megfordítja (pl. H3347: ugyanaz a szöveg fordított sorrendben); a hivatkozások azért, mert a két forrás eltérően rövidíti őket (1Kgs/1Kin, 13:20 ; 13:21 / 13:20-21). Korlát: csonk szócikknél (rövid latin szöveg, pl. BDB515, BDB3121) az egyezés triviálisan magas lehet; az alias oldalán a mintában ebből hamis alias nem lett, de a mérőszám ott gyenge bizonyíték.')
     w('- **Az alias azt mondja meg, hol áll a BDB-szövege, nem azt, hogy a két szó azonos.** Pl. az Abel-összetett helynevek (H0059, H0063–H0067) a H0058 ʾābēl sorára oldódnak fel, mert a BDB alpontként tárgyalja őket.')
-    w('- A H3071, H3073, H3074 (JHVH-nisszí, JHVH-sálóm, JHVH-sammá; a BDB a második tag szócikkében tárgyalja őket: נֵס, שָׁלוֹם, שָׁם) és a H3070 (JHVH-jireh → H7200; szintén JHVH-összetétel, ugyanaz az elv) alias: ugyanaz a minta, mint az Abel-helyneveknél; az alias azt mondja meg, hol áll a BDB-szövege, nem azt, hogy a két szó azonos (DT-F57i).')
+    w('- A H3071, H3073, H3074 (JHVH-nisszí, JHVH-sálóm, JHVH-sammá; a BDB a második tag szócikkében tárgyalja őket: נֵס, שָׁלוֹם, שָׁם) és a H3070 (JHVH-jireh → H7200; szintén JHVH-összetétel, ugyanaz az elv) alias: ugyanaz a minta, mint az Abel-helyneveknél; az alias azt mondja meg, hol áll a BDB-szövege, nem azt, hogy a két szó azonos.')
     w('- **Alias** (`konkordancia/BDB_strong_alias.tsv`): %d sor (héber %d, arámi %d). **Elvetett, jelölt marad** (`konkordancia/BDB_strong_alias_elvetett.tsv`): %d sor (héber %d, arámi %d).' % (
         len(alias_sorok), nyelv_a['heber'], nyelv_a['aram'], len(elvetett), nyelv_e['heber'], nyelv_e['aram']))
     w('- Elvetés oka (az `indok_kod` oszlop kódjai; darab, ebből arámi): %s.' % '; '.join('`%s`: %d (arámi %d)' % (k, v, nyelv_ok[(k, 'aram')]) for k, v in sorted(ok_e.items())))
@@ -439,7 +439,7 @@ def masodlagos_szakasz():
             w('| %s | %s | %s | elvetett | %s |' % (sid, r['tars'], r['bid'], r['indok'].replace('|', '/')))
     w('')
     ku = [r for r in elvetett if r['kod'] == 'kuszob_alatt']
-    w('- **`kuszob_alatt` sorok (%d):** a testvérsor ugyanazzal a címszóval kezdődik, de a mérőszám a küszöb (%.1f) alatt van; jelöltként maradnak. A #57-ben nincs egyenkénti beemelés (DT-F57i); az `indok_kod` oszlop `kuszob_alatt` értéke szűrhető, egy későbbi feladat beemelheti őket.\n' % (len(ku), HASONLOSAG_KUSZOB))
+    w('- **`kuszob_alatt` sorok (%d):** a testvérsor ugyanazzal a címszóval kezdődik, de a mérőszám a küszöb (%.1f) alatt van; jelöltként maradnak. A #57-ben nincs egyenkénti beemelés; az `indok_kod` oszlop `kuszob_alatt` értéke szűrhető, egy későbbi feladat beemelheti őket.\n' % (len(ku), HASONLOSAG_KUSZOB))
     w('| Strong | testvér | bdb_id | címszó | mérőszám |')
     w('|---|---|---|---|---|')
     for r in ku:
@@ -448,7 +448,7 @@ def masodlagos_szakasz():
     w('- **Arámi szócikkek: két szám összevetése.** A BDB.lexicon nyelvjelölése szerint a 529 másodlagos címke között **%d** arámi szócikk van (BDB9264-től; ez a felhasználó 187-es száma). A független ellenőr 198-at talált; ez a szám a BDB.lexicon nyelvjelöléséből nem reprodukálható (a legközelebbi mérések: arámi szócikk 187; arámi másodlagos OSHL-Strong héber testvérsorral 174), a különbség (11) okát nem tudtuk azonosítani. Mérvadó a feltétel, nem a szám: az arámi szócikkek közül %d kerül elvetésre (ebből `nem_ebbol_a_szocikkbol`: %d, `a_testversor_mas_szocikk`: %d), %d marad aliasban.' % (
         nyelv_a['aram'] + nyelv_e['aram'], nyelv_e['aram'], nyelv_ok[('nem_ebbol_a_szocikkbol', 'aram')],
         nyelv_ok[('a_testversor_mas_szocikk', 'aram')], nyelv_a['aram']))
-    w('- **Nyitott tétel:** (DT-F57d) az elvetett arámi szócikkek tényleges pótlása (a BDB.lexicon szövegéből új táblasorok) külön feladat a `/befogad` útján, nem az F57 része.\n')
+    w('- **Nyitott tétel:** az elvetett arámi szócikkek tényleges pótlása (a BDB.lexicon szövegéből új táblasorok) külön feladat a `/befogad` útján, nem az F57 része.\n')
     return L
 
 

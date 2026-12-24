@@ -57,3 +57,7 @@ Az `--m2` közvetlen parancssori hívása az éles táblát írná, ne fusson.
 ## Záró futtatás (2026-12-24, a kapitány)
 
 A BDB-teszteket a szerkesztő neki adott közvetlen engedélyével („Igen, engedélyezem.”) a kapitány futtatta, a kód átnézése után: `teszt_bdb_strong_potlas.py` 29, `teszt_bdb_strong_alias.py` 8, `teszt_lekerdez_konyv.py` 4, `teszt_lekerdez_sir.py` 19 zöld; `teszt_bdb_aram_potlas.py` és `teszt_bdb_aram_beemeles.py` rendben. A fenti, futtatás előtti „nem futott” megjegyzéseket ez váltja. Lapgen-teszt és teljes kapu nem futott.
+
+## Gyűjtőág-előkészítés (2026-12-24)
+
+Az ágon áll a `claude/beautiful-sagan-uz1xr6` (`34b9323f2`; N-F72a, N-F142a) és a gyűjtőág. Az N328 két útvonala (ISTENTISZT-001 és TEREMT-002 tanítói keresés) átírva, a tétel lezárva. A `teszt_bdb_strong_potlas.py` az `--m2`-t csak ideiglenes másolaton futtatja (a kódból ellenőrizve).
