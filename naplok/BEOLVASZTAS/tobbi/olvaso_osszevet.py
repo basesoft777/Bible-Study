@@ -5,7 +5,7 @@
     python naplok/BEOLVASZTAS/tobbi/olvaso_osszevet.py --elotte MAPPA --utana MAPPA [--ki MAPPA]
 
 Mindkét fát külön folyamat olvassa (`--kinyer MAPPA`), a saját `eszkozok/` moduljaival. Mért réteg (romlás = a megjelenített
-szöveg vagy lista változik, kivéve a név szerint kimondott ismert változást):
+szöveg vagy lista változik, kivéve a név szerint kimondott várt változást):
   lsj_olvaso    az olvasó LSJ-blokkja a 907 érintett Strongra (`azonossag/meres.py`, `blokkok._r_lsj`)
   lsj_tabla     a `pardes.db` `lsj` táblája (`lsj_forras_javit.alkalmaz`), minden sor
   lsj_jelzes    a javítótábla típusa, jelzése és szövege (a lapgen szülő-jelzése)
@@ -17,7 +17,18 @@ szöveg vagy lista változik, kivéve a név szerint kimondott ismert változás
   lexikon_lsj   a lexikonlap LSJ-hivatkozásmondata motívumonként (`lexikon_general._hivatkozas_szoveg`, görög 8. szerep)
   kh            a Károli-kereszthivatkozás fogyasztói lánca (`egyedi` + `elfogad`, a `lekerdez.py` szabálya), versenként
   kh_lapgen     a lapgen Károli-listája (`lapgen/bemenet/kereszthiv.py`), versenként
-  kh_elvetett   a „nem megerősített, kihagyva” számláló (ismert változás: 0-ra esik)
+  kh_elvetett, kh_lapgen_elvetett
+                a „nem megerősített, kihagyva” számláló forrásversenként (lekerdez, ill. lapgen)
+  lexikon_kh_mondat
+                a lexikonlap „a MEK … nem erősíti meg” mondatának adata motívumonként (a kihagyott helyek és darabszámuk)
+
+Várt változás (minden más romlott hely):
+  * DT-F241kaa: a G1941 mondata (ISTENTISZT-001), pontosan az `VART` szövege;
+  * DT-F241kab: a számláló 0-ra esik (a forrásvers eltűnik a számlálóból), a MEK-mondat eltűnik a `VART_KH_LAPOK` 8
+    lapján; kisebb, de nem nulla számláló, új számláló, megváltozott mondat vagy más lap: romlott;
+  * DT-F241kac: a Perseus-előtag javítása (`eszkozok/lsj_elotag.py`), pontosan a hibás -> javított alak cseréje az
+    olvasó blokkjában, az `lsj` táblában és a javítótábla szövegében;
+  * `lsj_nyers`: ismert változás (a nyers cella maga a javított szöveg).
 
 TSV-olvasás split('\\t') (a csv modul nélkül).
 """
@@ -34,8 +45,15 @@ sys.dont_write_bytecode = True
 
 ITT = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(ITT)))
-ISMERT = ('lsj_nyers', 'kh_elvetett')
-# Név szerint elfogadott változás (kapitányi döntés, 2026-12-24, DT-F241ka233a): csak pontosan ez az új mondat.
+sys.path.insert(0, os.path.join(ROOT, 'eszkozok'))
+import lsj_elotag as EL  # noqa: E402  (a várt előtag-javítás)
+ISMERT = ('lsj_nyers',)
+SZAMLALOK = ('kh_elvetett', 'kh_lapgen_elvetett')   # csak a 0-ra esés várt
+# DT-F241kab: a „MEK … nem erősíti meg” mondat ezen a 8 lapon tűnik el (A_SZAL_PROBA.md: mérés a repó adatából)
+VART_KH_LAPOK = ('ALVIL-001', 'ANTROP-001', 'HAMART-001', 'HODIT-001', 'ISTENTISZT-001', 'KIRALY-001', 'TEREMT-001',
+                 'TEREMT-002')
+ELOTAG_RETEGEK = ('lsj_olvaso', 'lsj_tabla', 'lsj_jelzes')
+# Név szerint elfogadott változás (kapitányi döntés, 2026-12-24, DT-F241kaa): csak pontosan ez az új mondat.
 VART = {('lexikon_lsj', 'ISTENTISZT-001'):
         'a motívum saját tokenjeihez nincs LSJ-sor a `lexikon_hivatkozasok.tsv`-ben; LSJ-szócikk a rokon szavaknál '
         '(alább): G2564.'}
@@ -88,6 +106,19 @@ def kinyer(g):
     for r in LG.L.read_tsv_skip_comments(os.path.join(g, 'adat', 'elofordulasok.tsv')):
         motivumok.setdefault(r.get('motivum_id') or r.get('id'), []).append(r)
     ki['lexikon_lsj'] = {m: LG._hivatkozas_szoveg('gorog', 8, {'sorai': v}) for m, v in motivumok.items()}
+    LG.kh_index()                       # a lap mondata ebből a számlálóból áll össze (`blokk_kereszthivatkozasok`)
+    ki['lexikon_kh_mondat'] = {}
+    for m, v in motivumok.items():
+        helyek = []
+        for r in v:
+            try:
+                n = LG._kh_elvetett.get(LG.L.to_step(r['igehely']))
+            except ValueError:
+                continue
+            if n:
+                helyek.append([r['igehely'], n])
+        if helyek:
+            ki['lexikon_kh_mondat'][m] = sorted(helyek)
 
     jo, ossz = {}, {}
     for r in K.egyedi(K._nyers_sorok() + K.mek_sorok()):
@@ -127,6 +158,32 @@ def fut(g):
             return json.load(f)
 
 
+def elotag_csere(strong, ertek):
+    """Az `ertek` minden szövegében a Strong hibás Perseus-előtagja javítva (egymásba ágyazott listában, szótárban is)."""
+    hibas, jo = EL.javitasok()[strong][:2]
+    if isinstance(ertek, str):
+        return ertek.replace(hibas, jo)
+    if isinstance(ertek, list):
+        return [elotag_csere(strong, x) for x in ertek]
+    if isinstance(ertek, dict):
+        return {k: elotag_csere(strong, v) for k, v in ertek.items()}
+    return ertek
+
+
+def vart_valtozas(reteg, kulcs, regi, uj):
+    """Igaz, ha a `regi` -> `uj` eltérés a döntéssel megadott, várt változás (a modul docstringje)."""
+    if (reteg, kulcs) in VART:
+        return uj == VART[(reteg, kulcs)]
+    if reteg in SZAMLALOK:
+        return bool(regi) and not uj                        # csak 0-ra esés; a hiányzó kulcs a 0
+    if reteg == 'lexikon_kh_mondat':
+        return kulcs in VART_KH_LAPOK and bool(regi) and not uj
+    if reteg in ELOTAG_RETEGEK and kulcs in EL.javitasok():
+        javitott = elotag_csere(kulcs, regi)
+        return javitott != regi and javitott == uj
+    return False
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--elotte')
@@ -144,13 +201,19 @@ def main(argv=None):
     for reteg in regi:
         x, y = regi[reteg], uj[reteg]
         elter = sorted(k for k in set(x) | set(y) if x.get(k) != y.get(k))
-        ismert = reteg in ISMERT or reteg == 'kh_lapgen_elvetett'
-        vart = [] if ismert else [k for k in elter if (reteg, k) in VART and y.get(k) == VART[(reteg, k)]]
-        romlott += 0 if ismert else len(elter) - len(vart)
+        ismert = reteg in ISMERT
+        vart = [] if ismert else [k for k in elter if vart_valtozas(reteg, k, x.get(k), y.get(k))]
+        rossz = [] if ismert else [k for k in elter if k not in set(vart)]
+        romlott += len(rossz)
         print('%-20s vizsgált %6d, eltérő %6d%s' % (reteg, len(set(x) | set(y)), len(elter),
-                                                    ' (ismert változás)' if ismert else ''))
-        for k in vart:
-            print('  várt, névvel megadott változás: %s' % k)
+                                                    ' (ismert változás)' if ismert else
+                                                    ', ebből várt %d, romlott %d' % (len(vart), len(rossz))
+                                                    if elter else ''))
+        if reteg not in SZAMLALOK:                          # a számlálónál a várt kulcsok száma ezres nagyságrendű
+            for k in vart:
+                print('  várt, névvel megadott változás: %s' % k)
+        for k in rossz[:20]:
+            print('  ROMLOTT: %s' % k)
         if not x and not y:
             continue
         sorok += [(reteg, k, json.dumps(x.get(k), ensure_ascii=False), json.dumps(y.get(k), ensure_ascii=False))
@@ -162,7 +225,7 @@ def main(argv=None):
             print('  lsj_csonk: %d Strong: %s' % (len(csonk), ' '.join(csonk)))
             print('  ebből a lapra hivatkozott Strong (elofordulasok, motivumok, lexikon_hivatkozasok): %s'
                   % (' '.join(k for k in elter if k in lapon) or 'nincs'))
-        if reteg.startswith('kh') and reteg.endswith('elvetett') and elter:
+        if reteg in SZAMLALOK and elter:
             print('  forrásvers: %d -> %d; kihagyott sor: %d -> %d' % (len(x), len(y), sum(x.values()), sum(y.values())))
     if a.ki:
         os.makedirs(a.ki, exist_ok=True)
