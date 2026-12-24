@@ -417,6 +417,20 @@ class Javitokor(Alap):
         gazda = GAZDA + ' (4f5f579f után)'   # a gazda utódjának a kapitány küldi a jelet
         self.assertIsNone(self.utod(gazda, 'j3', peer('ÁTVÉTEL: a.md', 'local_b7ad8861', 'Kapitány (x)')))
 
+    def test_e6_listas_queued_command(self):
+        # az app a munka közben beírt üzenetet `prompt` listaként menti
+        def sor(szoveg, origin):
+            return {'type': 'attachment', 'attachment': {'type': 'queued_command', 'origin': origin,
+                                                         'prompt': [{'type': 'text', 'text': szoveg}]}}
+        cim = 'Kapitány (x) · indult 2026-12-23 14:00 (b7ad8861 után)'
+        ember, idegen = {'kind': 'human'}, {'kind': 'peer', 'from': 'local_99999999-0000', 'name': 'Gazda (z)'}
+        fej = '<cross-session-message from="local_99999999-0000" from-name="Gazda (z)">\nÁTVÉTEL: x\n</cross-session-message>'
+        rossz = (sor(fej, idegen), sor('ÁTVÉTEL: x', idegen), sor('ÁTVÉTEL', {'kind': 'task-notification'}),
+                 sor('Folytasd a munkát', ember))
+        for i, u in enumerate(rossz):
+            self.assertIsNotNone(self.utod(cim, 'lr%d' % i, u), i)
+        self.assertIsNone(self.utod(cim, 'lj', sor('Átvétel', ember)))
+
     def test_e7_iras_keszenletben(self):
         def k(p):
             return self.pre(50000, 'Bash', {'command': p}, sid='u', uzenetek=(kc.MINTA_PROMPT,))
