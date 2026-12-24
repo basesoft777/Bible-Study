@@ -1,5 +1,11 @@
 # 1Móz 6:9-22 — bővített PaRDeS tanulmány
 
+*v4 — 2026-12-23 (F75, TM6. menet: a 6:17 idézete a Károli szövege szerint; a H1980 és a H1285 száma; a motívumnaplóra váró, elavult rész törölve; az előfordulás-oszlop neve kimondja, hogy szót számol)*
+
+*v3 — 2026-12-23 (F75, 5. menet: a 17. v. kulcsszava nefesh chajjá [H5315+H2416]
+helyett rúach chajjim [H7307+H2416] a kulcsszó-táblában és a 7. szakaszban, a
+két ráépülő megjegyzés ehhez igazítva; az „Alkalmazás és tanítványság" rész
+és a nevesített tanítóra mutató „Nyitott kérdés" kivéve [DT1244])*
 *v2 — 2026.09.03 (Új, kötelező 7. szakasz — Lexikai audit — felvéve;
 nincs új tartalmi lelet; a מַבּוּל-etimológia [יבל] BDB által explicit
 elutasítva — dokumentálva)*
@@ -48,8 +54,13 @@ A szakasz öt mozzanatra tagolódik: (a) Noé jellemzése (9-10. v.), (b) a föl
 | 14 | תֵּבָה | *tevá* | H8392 | láda, bárka |
 | 14 | עֲצֵי־גֹפֶר | *atzé-gófer* | H1613 | "gófer-fa" (hapax legomenon) |
 | 17 | מַבּוּל | *mabbúl* | H3999 | özönvíz |
-| 17 | נֶפֶשׁ חַיָּה | *nefesh chajjá* | H5315+H2416 | élő lélek/lény |
+| 17 | רוּחַ חַיִּים | *rúach chajjim* | H7307+H2416 | élet szelleme/lehelete |
 | 18 | בְּרִית | *brít* | H1285 | szövetség — **első előfordulás a Szentírásban** |
+
+*A 17. v. kulcsszavának lekérdezése (`lekerdez.py scan`):*
+- `scope=range:1Móz 6:17 | forras=TAHOT_kivonat.tsv | strong=H7307 | n=1 | ts=2026-12-23T15:20Z`
+- `scope=range:1Móz 6 | forras=TAHOT_kivonat.tsv | strong=H2416 | n=2 | ts=2026-12-23T15:20Z` (6:17, 6:19)
+- `scope=range:1Móz 6 | forras=TAHOT_kivonat.tsv | strong=H5315 | n=0 | ts=2026-12-23T15:20Z`
 
 ### Vers szerinti szöveg (eredeti / szó szerinti tükörfordítás / Károli)
 
@@ -96,7 +107,7 @@ A szakasz öt mozzanatra tagolódik: (a) Noé jellemzése (9-10. v.), (b) a föl
 **17. v.**
 - Héber: וַאֲנִי הִנְנִי מֵבִיא אֶת־הַמַּבּוּל מַיִם עַל־הָאָרֶץ לְשַׁחֵת כָּל־בָּשָׂר אֲשֶׁר־בּוֹ רוּחַ חַיִּים מִתַּחַת הַשָּׁמָיִם כֹּל אֲשֶׁר־בָּאָרֶץ יִגְוָע
 - Tükörfordítás: "Én pedig íme hozom az özönvizet, vizet a földre, hogy elpusztítsak minden testet, amelyben élet szelleme van az ég alatt; minden, ami a földön van, kimúlik."
-- Károli: „Én pedig ímé özönvizet hozok a földre, hogy elvesszek minden testet, amelyben élő lélek van az ég alatt; valami a földön van, elvész."
+- Károli: „Én pedig ímé özönvizet hozok a földre, hogy elveszessek minden testet, amelyben élő lélek van az ég alatt; valami a földön van, elvész."
 
 **18. v.**
 - Héber: וַהֲקִמֹתִי אֶת־בְּרִיתִי אִתָּךְ וּבָאתָ אֶל־הַתֵּבָה אַתָּה וּבָנֶיךָ וְאִשְׁתְּךָ וּנְשֵׁי־בָנֶיךָ אִתָּךְ
@@ -125,7 +136,7 @@ A szakasz öt mozzanatra tagolódik: (a) Noé jellemzése (9-10. v.), (b) a föl
 
 ### Megjegyzés a πνεῦμα/ψυχή-párhuzamról
 
-A 17. v. נֶפֶשׁ חַיָּה (*nefesh chajjá*, „élő lélek") kifejezés — amelyet a Károli itt „élő lélek"-nek fordít — ugyanaz a kifejezés, amely 1:20,24-ben az állatvilág teremtésekor, illetve 2:7-ben az emberré lett Ádámra vonatkozik. Fontos: itt nem a görög πνεῦμα/ψυχή megkülönböztetésről van szó (ez a szakasz nem újszövetségi), hanem arról, hogy a *nefesh* a Genezisben az egész élővilágra — állatra és emberre egyaránt — vonatkozó, közös biológiai-létbeli kategória; ez a korábbi tanulmányokban már tárgyalt pneuma/pszükhé-kérdés ószövetségi háttere.
+A 17. v. רוּחַ חַיִּים (*rúach chajjim*, „élet szelleme/lehelete") kifejezését a Károli „élő lélek"-nek fordítja, ugyanazzal a két szóval, mint a 2:7-ben a נֶפֶשׁ חַיָּה (*nefesh chajjá*, „élő lélek") kifejezést. A héberben ez két különböző kifejezés; a *nefesh* szó az 1Móz 6-ban nem fordul elő. A *nefesh chajjá* 1:20,24-ben az állatvilág teremtésekor, illetve 2:7-ben az emberré lett Ádámra vonatkozik, a *rúach chajjim* pedig a 6:17-ben minden testre, amelyet az özönvíz elpusztít. Fontos: itt nem a görög πνεῦμα/ψυχή (*pneuma*/*pszükhé*) megkülönböztetésről van szó (ez a szakasz nem újszövetségi), hanem arról, hogy a Genezis mindkét kifejezést az élővilágra — állatra és emberre egyaránt — alkalmazza, közös biológiai-létbeli kategóriaként; ez a korábbi tanulmányokban már tárgyalt pneuma/pszükhé-kérdés ószövetségi háttere.
 
 ---
 
@@ -201,7 +212,7 @@ A *tevá* szó egyedülálló, kettős előfordulása (Noé bárkája / Mózes k
 A *toledot*-formula (itt: „Noé nemzetségei") strukturális jelölő, amely az egész Genezis könyvet tíz nagy egységre tagolja (2:4; 5:1; 6:9; 10:1; 11:10; 11:27; 25:12; 25:19; 36:1; 37:2) — ennek felismerése segít elhelyezni a szakaszt a könyv nagyobb architektúrájában, nem csupán önmagában álló elbeszélésként.
 
 **Bibliai nyelvek**
-Lásd a fenti 2. pontban és a Megjegyzés-dobozban a *nefesh chajjá* kifejezésről — ez a szó itt nem az emberi lélek teológiai árnyalt fogalmát hordozza, hanem az egész élővilág közös, biológiai életét jelöli.
+Lásd a fenti 2. pontban és a Megjegyzés-dobozban a *rúach chajjim* kifejezésről — ez itt nem az emberi szellem teológiailag árnyalt fogalmát hordozza, hanem az egész élővilág közös, biológiai életét jelöli.
 
 **Történelmi és kulturális kontextus** *(konkrét, célzott)*
 Az ókori közel-keleti árvíztörténetekhez (Atrahaszisz, Gilgames XI. tábla) képest két jellegzetes eltérés érdemel figyelmet: (1) Utnapistim hajója kocka alakú (120×120×120 sing), míg Noé bárkája arányos, hajózásra alkalmasabb téglatest — John Walton (NIV Application Commentary) szerint ez a Genezis-elbeszélés gyakorlatiasabb, kevésbé mitologikus jellegét tükrözi; (2) a mezopotámiai elbeszélésekben az istenek zajongás miatt, önkényesen döntenek a pusztításról, míg itt egyetlen Isten erkölcsi-igazságossági indíttatásból cselekszik, és előre gondoskodik egy fennmaradó közösségről szövetségi ígérettel — ez radikálisan más teológiai keret, még ha a felszíni motívumkészlet (hajó, állatok, özönvíz) rokon is.
@@ -209,29 +220,29 @@ Az ókori közel-keleti árvíztörténetekhez (Atrahaszisz, Gilgames XI. tábla
 **Vitatott pontok jelzése**
 Lásd a PaRDeS keretrendszer ⚠️ pontjában fent (gófer-fa azonosítása; Elohim/JHVH névhasználat vitája, Cassuto és a dokumentumhipotézis között).
 
-**Alkalmazás és tanítványság**
-1. *Mit jelent ez a mai hívő mindennapi életében?* Noé „Istennel járása" nem egyetlen látványos spirituális élmény volt, hanem évtizedeken át tartó, láthatatlan hűségben megélt kapcsolat — ez a hit mindennapi, nem eseményszerű jellegére emlékeztet.
-2. *Milyen konkrét lépést, döntést vagy szokásváltozást von maga után?* A *hithalech* ige folyamatos, tartós cselekvést jelöl (nem egyszeri "járást") — ez arra hív, hogy a hívő ne pillanatnyi lelki fellángolásokban, hanem kitartó, napi hűségben keresse Isten közelségét, akkor is, ha ez (mint Noé esetében) hosszú időn át látszólag eredménytelen vagy értetlenségbe ütközik.
-3. *Milyen érzelmi/lelki ellenállás merülhet fel, és hogyan szólítja meg ezt a szöveg?* A társadalmi elszigeteltség, amit Noé bizonyára átélt — évtizedekig építve valamit, amit egyetlen kortársa sem értett vagy támogatott — sokakban rezonálhat a mai, kulturálisan ellenszélben élő hívők tapasztalatával. A szöveg nem tagadja ennek nehézségét, de a szövetség-ígéret (18. v.) elhelyezése — még az ítélet kihirdetése *közben* — mutatja, hogy Isten jelenléte és elköteleződése nem a próbatétel után, hanem már annak kezdetén biztosított.
-
 ---
 
 ## 7. Lexikai audit — módszertani napló
 
 A 2/a-2/e technikasor lefutott a study mind a 10 kulcsszó-sorára. 2026.09.05-i retroaktív ellenőrzés (3/b terv) lezárta a korábban dokumentálatlan שָׁחַת, תֵּבָה, עֲצֵי־גֹפֶר Origin-lánc-lépéseit.
 
-| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
+| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás (szó) | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
 | צַדִּיק / tzaddik (H6662) | ✅ | ← "igazságosnak lenni" triviális | 206 | nincs önálló | nem releváns | megerősítve |
 | תָּמִים / tamim (H8549) | ✅ | ← "befejezni/teljesnek lenni" triviális | 91 | ✅ már beépítve: *hithalech*+*tamim* szópár ↔ 1Móz 17:1 (Ábrahám) | nem releváns | beépítve |
-| הִתְהַלֵּךְ / hithalech (H1980) | ✅ | ← "menni" triviális | 1548 | ✅ már beépítve: 5:24 Énokh-visszhang (küszöb-figyelés lezárva) | nem releváns | beépítve |
+| הִתְהַלֵּךְ / hithalech (H1980) | ✅ | ← "menni" triviális | 1549 | ✅ már beépítve: 5:24 Énokh-visszhang (küszöb-figyelés lezárva) | nem releváns | beépítve |
 | חָמָס / chamász (H2555) | ✅ | ← "megsérteni" triviális | 60 | nincs önálló | nem releváns | megerősítve |
 | שָׁחַת / sáchat (H7843) | ✅ | nincs (primitív gyök) | 146 | nincs önálló | nem releváns | megerősítve |
 | תֵּבָה / tevá (H8392) | ✅ | "perhaps of foreign derivation" — nincs héber gyök | 28 | ✅ már beépítve: 2Móz 2:3 (Mózes-kosár), egyetlen másik előfordulás (l. Remez, motívum-javaslat is) | nem releváns | beépítve |
 | עֲצֵי־גֹפֶר / atzé-gófer (H1613) | ✅ | "from an unused root" — hapax legomenon, már jelezve a study saját táblázatában | 1 | nincs önálló | nem releváns | megerősítve |
 | מַבּוּל / mabbúl (H3999) | ✅ | ← יבל BDB "derivation dubious... but improbable" | 13 | nincs önálló | nem releváns | elutasítva |
-| נֶפֶשׁ חַיָּה (H5315+H2416) | ✅ | már részletesen tárgyalva `1Moz_2v4-7` és `1Moz_6v1-8` 7. szakaszában | 753 / 498 | l. hivatkozott studyk | nem releváns | megerősítve, meglévő |
-| בְּרִית / brít (H1285) | ✅ | ← "vágás értelmében" — BDB nem ad etimológiát, elutasítva (ua. mint `1Moz_15`, `1Moz_9v1-17`, `1Moz_4v1-24`) | 283 | nincs önálló | nem releváns | elutasítva |
+| רוּחַ חַיִּים / rúach chajjim (H7307+H2416) | ✅ (H7307 1.e: „breath of life", 1Móz 6:17; 7:15) | ← H7306 "szagolni", H2416 ← H2421 "élni", mindkettő triviális | 378 / 498 | 7:15 azonos kifejezés, 7:22 bővített alak (l. `1Moz_7v1-24`) | nem releváns | megerősítve |
+| בְּרִית / brít (H1285) | ✅ | ← "vágás értelmében" — BDB nem ad etimológiát, elutasítva (ua. mint `1Moz_15`, `1Moz_9v1-17`, `1Moz_4v1-24`) | 284 | nincs önálló | nem releváns | elutasítva |
+
+**A 17. v. sorának lekérdezései (2026-12-23):**
+- `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H7307 | n=348 | ts=2026-12-23T15:20Z` (348 vers, 378 szó)
+- `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H2416 | n=449 | ts=2026-12-23T15:20Z` (449 vers, 498 szó)
+- `scope=TAHOT-teljes+TAGNT-teljes | forras=TAGNT_kivonat.tsv+TAHOT_kivonat.tsv | strong=H7307+H2416 | n=14 | ts=2026-12-23T15:20Z`
 
 **Forrás-hivatkozási fegyelem:** `Strong_szotar.tsv`, `BDB_teljes_unabridged.tsv`, `TAHOT_kivonat.tsv`.
 
@@ -245,17 +256,4 @@ A 2/a-2/e technikasor lefutott a study mind a 10 kulcsszó-sorára. 2026.09.05-i
 - ✅ Sod fegyelem: a *tevá*-párhuzam és az 1Pét 3:20-21 kapcsolat a szövegből és az Újszövetség saját értelmezéséből levezetett, nem önkényes
 - ✅ Fordítási szabály: Károli teljes idézetekhez
 
----
-
-**Motívum-napló frissítésre váró elemek** (a napló tényleges frissítése megerősítésed után):
-- „Istennel járás (hithalech) és elragadtatás — Énokh" → **2. előfordulásra nő** (Noé megerősíti), a naplóban jelzett küszöb-figyelés lezárva
-- „bűn következményeinek gyűrűzése" ⭐ → **4. előfordulás/megerősítés**: a *chamász* (erőszak) mint a 6:1-8-ban már jelzett folytatás konkrét beteljesülése
-- „tamim/hithalech szópár — Noé és Ábrahám" — új motívum (6:9 ↔ 17:1)
-- „*tevá* — bárka/menedék-edény mint ismétlődő szó" — új motívum (6:14 ↔ 2Móz 2:3)
-- „*brít* — a szövetség első előfordulása" — új, alapvető motívum (6:18 ↔ 17:2 és tovább)
-
-Szólj, ha ezeket rögzítsem a `PaRDeS_motivumok.md`-ben (v15).
-
----
-
-**Nyitott kérdés (előző körből):** a Derek Prince-integráció (A vagy B opció, 6:1-8-hoz) még válaszra vár — jelezd, ha visszatérjünk rá.
+【NAPLO, F75 TM6: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1980 | n=1349 | ts=2026-12-23T21:36Z (1549 szó); scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1285 | n=264 | ts=2026-12-23T21:36Z (284 szó); scope=range:1Móz 6:17 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv+Karoli_KH_MEK.tsv(MEK 00161)+Karoli_KH_javitott.tsv | n=0 | ts=2026-12-23T21:37Z】

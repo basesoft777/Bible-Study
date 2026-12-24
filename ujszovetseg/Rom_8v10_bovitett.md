@@ -1,5 +1,8 @@
 # Róma 8:10 — Bővített PaRDeS tanulmány
 
+*v4 — 2026-12-23 (F75, TM6. menet: egy szerkesztőhöz szóló tagmondat törölve; négyjegyű Strong-szám)*
+
+*v3 — 2026-12-23 (F75, TM5.2: az „Alkalmazás és tanítványság” rész a nevesített tanítóval és az önellenőrző sor rá mutató tagja kivéve)*
 *v2 — 2026.07.30 (Alkalmazás pont Derek Prince tanítása alapján)*
 
 ---
@@ -36,7 +39,7 @@
 | Χριστὸς | *khrisztosz* | G5547 | Krisztus, Felkent |
 | σῶμα | *szóma* | G4983 | test |
 | νεκρὸν | *nekron* | G3498 | halott |
-| ἁμαρτίαν | *hamartian* | G266 | bűn |
+| ἁμαρτίαν | *hamartian* | G0266 | bűn |
 | πνεῦμα | *pneuma* | G4151 | szellem |
 | ζωὴ | *zoé* | G2222 | élet |
 | δικαιοσύνην | *dikaioszünén* | G1343 | igazságosság, megigazulás |
@@ -92,7 +95,7 @@ A test jelenlegi halandósága nem végleges állapot, hanem átmeneti feszülts
 > *"Élek pedig többé nem én, hanem él bennem a Krisztus..."* **(kulcsszó: Krisztus bennünk — görögül *Khrisztosz en emoi*)**
 > Ugyanaz a bennlakozás-teológia (**Krisztus a hívőben**) jelenik meg itt is, mint Róma 8:10 nyitó feltételes mondatában ("Ha pedig Krisztus ti bennetek van").
 
-*Ez a kapcsolat (a "Krisztus bennünk" motívum Galatákban és Rómaiakban) érdemes lenne egy önálló összevetésre — szólj, ha szeretnéd.*
+*Ez a kapcsolat (a "Krisztus bennünk" motívum Galatákban és Rómaiakban) érdemes lenne egy önálló összevetésre.*
 
 **Sod** — [a test jelenlegi halandósága átmeneti, a feltámadásra mutat]
 
@@ -127,18 +130,8 @@ Ezékiel száraz csontokról szóló látomása (37. fejezet) körül a Talmudba
 
 **Vitatott pontok jelzése** — lásd fent (emberi szellem vs. Szent Szellem: Cranfield vs. Fee vs. Moo).
 
-**Alkalmazás és tanítványság** *(Derek Prince tanítása alapján — "The Roman Pilgrimage" sorozat, Romans 8:5–8:25, Ridgecrest, NC, 1988)*
-
-Prince a "test" (*szóma*) szót itt nem a fizikai testre, hanem a bűnös, ádámi természetre érti: a hívő nem hal meg fizikailag a megtéréskor, hanem a régi, romlott természet van "halálra ítélve" Isten szemében. A "szellem élet" kifejezést (a KJV "the spirit is life" fordítását követve, amit ő pontosabbnak tart, mint az "él" igés fordításokat) úgy érti, hogy a Szent Szellem egy teljesen új életet ad — nem megjavított, hanem új életet.
-
-1. *Mit jelent ez a mai hívő mindennapi életében?* Prince központi megkülönböztetése a *jogi* (legal) és a *tapasztalati* (experiential) valóság között: Róma 8:10 azt írja le, amit a hívő Krisztusban jogilag már megkapott, de ez nem jelenti automatikusan, hogy tapasztalatilag is teljesen birtokba vette. Prince Józsué könyvének példáját hozza: Izrael jogilag már Kánaáné volt a Jordán átkelése előtt is, mégis meg kellett harcolnia minden talpalatnyi földért.
-2. *Milyen konkrét lépést von maga után?* Ne elégedjen meg senki azzal, hogy elmondja: "mindent megkaptam" — a jogi állapotot tapasztalati valósággá kell tenni hit, kitartás és engedelmesség által. Prince figyelmeztet: a hallgatóság ne úgy távozzon, hogy büszkén hirdeti, mije van, hanem úgy éljen, hogy mások a látható változás miatt kérdezzék meg, mi történt vele.
-3. *Milyen érzelmi-lelki ellenállás merülhet fel?* Az önigazult büszkeség kísértése, amikor valaki a jogi igazságot (test halott, szellem él) tapasztalati ténynek tekinti, miközben az élete nem tükrözi azt — Prince szerint nincs Isten szemében utálatosabb dolog, mint az önigazultság. A vers válasza a folytatásban (8:11) rejlik: a test jelenlegi halandósága nem végleges állapot, hanem a testi feltámadás — és Prince szerint a jelenkori isteni gyógyulás — alapja is egyben.
-
-*Forrás: Derek Prince, "The Roman Pilgrimage" sorozat — Book of Romans 8:5–8:25 (Ridgecrest, NC, 1988. március), teljes átirat: singjupost.com; ugyanerről a versről ld. még Derek Prince, "The Roman Pilgrimage (Part 7)" (derekprince.com/sermons/339).*
-
 ---
 
-*Belső önellenőrzés: kiejtés ✓, ⚠️ + nevesített képviselők ✓, arányok ✓, kereszthivatkozás-formátum, cím, idézett szöveg és kulcsszó-zárójel ✓, motívum-napló-ellenőrzés és ismétlődő motívum jelzése ✓, Sod fegyelmezettsége ✓, fordítás-szabály ✓, igehely-formátum ✓, 0. és 1/b. pontok indoklással kihagyva ✓, Derek Prince-forrás ellenőrizve és megjelölve ✓.*
+*Belső önellenőrzés: kiejtés ✓, ⚠️ + nevesített képviselők ✓, arányok ✓, kereszthivatkozás-formátum, cím, idézett szöveg és kulcsszó-zárójel ✓, motívum-napló-ellenőrzés és ismétlődő motívum jelzése ✓, Sod fegyelmezettsége ✓, fordítás-szabály ✓, igehely-formátum ✓, 0. és 1/b. pontok indoklással kihagyva ✓.*
 
 *v2 — 2026.07.30: az Alkalmazás és tanítványság pont kibővítve és forrásolva Derek Prince tanítása alapján.*

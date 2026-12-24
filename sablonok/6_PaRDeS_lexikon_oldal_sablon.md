@@ -383,9 +383,7 @@ sosem — a TWOT-nak nincs jogtiszta forrása a repóban (D7).
    Mermaid-diagram (kevesebb csomópont, mint a TUDOMÁNYOS
    változatban — csak a fő ív + a legfontosabb kivétel), ugyanazzal
    a szín-konvencióval.
-5. **"Miért fontos ez ma?"** — rövid alkalmazási bekezdés; ha van
-   jóváhagyott nevesített tanító, aki erre a motívumra épít, itt
-   említhető, forrásmegjelöléssel.
+5. **"Miért fontos ez ma?"** — rövid alkalmazási bekezdés.
 6. **"Rövid nyelvi jegyzet"** — felsorolás, 2-4 kulcsszó, kiejtéssel
    és tömör jelentéssel; a görög megfelelő is itt, ha releváns.
 7. **Záró dőlt megjegyzés** — visszamutatás a teljes study-ra és a

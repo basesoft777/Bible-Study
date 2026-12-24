@@ -759,3 +759,89 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
   5. Kevesebb tábla-PR: a visszatérő fájlok egyszerre kerülnek a láncok `irhato` mezőjébe. **Bevált, ha** a következő két lánc nem kér `irhato`-bővítést, és a koordinációs PR-ok aránya egyharmad alá megy.
 - **Nyitott kérdés:** a Tervező javaslata (a 400 ezer tokenes kapitánycsere próbája) 2026-12-23-án a szerkesztő elé téve, válasz még nincs.
 - **Érinti:** KI22.11, KI23.3, KI23.4, KI23.5, KI23.7, KI23.9, KI24.2, KI26.3.
+
+### D84 — a Thayer javításának öt kérdése (a szerkesztő, 2026-12-23)
+- **Döntések** (szó szerint):
+  1. „Igen, maradjanak”, „maradjanak”: a Thayer kb. 850 élő javítása két független forrás nélkül is marad.
+  2. „Igen, jó így”: a „[…]” magyarázata a szócikk végén egyszer: „A […] helyen a forrásszövegből kiesett egy igehely.”
+  3. „Igen, javítsuk”: a zsoltárszámok a kiadás előtt javulnak; a cikk a Károli-számot írja, mellette a Septuagintáét, a szótár szövege nem változik.
+  4. „Igen, írjátok át”: négy helyen (G0823, G1243, G1365, G1624) Szophoklész helyett Platón, *A szofista*.
+  5. „Mehet”: a zsoltárokon kívüli ószövetségi versszámok is javulnak, a Tervező feltételeivel (a hibás sorok a beírás előtt javulnak, a kétes helyeket második olvasó nézi).
+- **Érinti:** KI23.4 (#1468). A beírás a KI23.3 után.
+
+### D85 — átmeneti kötelező kapitány- és gazdacsere 500 ezer tokennél (a szerkesztő, 2026-12-23)
+- **Döntés** (szó szerint): „500 K-ra tegyünk hard limitet , ekkor mindenképpen cserész”; „ez csak átmeneti mivel csökkent a felügyeletem a gépnél”. Kapcsoló: `kemeny_csere` (`adat/kapu_modok.tsv`); a visszavétel a szerkesztő szavára. A #1478 beolvasztása: „Igen”.
+- **Automatikus átvétel** (a „Nem mehet teljesen automatikusan?” kérdése után, szó szerint: „Igen”): ha az előd leállt, az utód „ÁTVÉTEL” üzenet nélkül is átveszi; külön PR, a #1478 után.
+- **A `CLAUDE.md` „Munkamód” 10. pontja** („Mehet”): a csere mondata bekerül, a 2026-12-13-i idézet kikerül; az idézet helye az `IRANY.md` „Így dolgozunk” szakasza.
+- **Érinti:** `MUNKAMENET.md` „Lépéshatári átadás”; a F241-D42 és D45 300 ezres átadóküszöbe változatlan.
+
+### D86 — a BDB 44 igehelye egyenkénti átnézéssel (a szerkesztő, 2026-12-23)
+- **Döntés** (szó szerint: „Egyenként”, erre: „Egyenként nézessem át a 44 igehelyet, vagy maradjanak javítatlanul, nyitott tételként?”).
+- **Hatása:** a D62 mintafeltételét csak ennél a 44 BDB-igehelynél a teljes, egyenkénti átnézés váltja; csak az igazolt sor írható be, a többi név szerint nyitva marad.
+- **Érinti:** KI23.5, D62.
+
+### D87 — sessionindítás, amíg a szerkesztő távolról dolgozik (a szerkesztő, 2026-12-23)
+- **Döntés** (szó szerint): „Most a remote sessiont vesszük igénybe erre. Ez lesz az áthidaló”; a felhős szálakra: „Ha lehet párhuzamosan a felhőben”, „Én magam nyitnom”.
+- **Hatása:** új helyi sessiont a szerkesztő indít a távoli sessionjéből, a kapitány az indítószöveget készíti elő; felhős sessiont a szerkesztő maga nyit. Az automatikus átvétel (D85) munkája félretéve, csak a szerkesztő szavára folytatódik.
+- **Érinti:** D85.
+
+### D88 — a KI23.4 beolvasztójának bővítése a helyi gépen (a szerkesztő, 2026-12-23)
+- **Döntés** (szó szerint: „Menjen mégis local”).
+- **Érinti:** KI23.4.
+
+### D89 — a KI23.5 és a KI23.7 írás nélküli előkészítése előrehozva (a szerkesztő, 2026-12-23)
+- **Döntés** (szó szerint: „Igen”, erre: „Átadjam a kiadás kapitányának, hogy indítsa el mindkét BDB-előkészítést (KI23.5 és KI23.7), vagy csak a KI23.5-öt?”).
+- **Hatása:** csak a D83 4. pontja szerinti első, írás nélküli lépés indul a KI23.9 beolvadása előtt; a beírások sorrendje nem változik, és a listák a beolvadás után újrafutnak.
+- **Érinti:** KI23.5, KI23.7, D83.
+
+### D90 — a szövegbe be nem került BDB-javítósorok átmenetileg maradnak (kapitányi döntés, 2026-12-23)
+- **Kérdés** (a KI23.9 gazdája): az ág mind az 1118 BDB-javítósort törölte, a D76 miatt viszont az igazolatlan javítások szövege nyersre állt vissza; a gazda mérése szerint így legalább 349, ma javítva megjelenő hely esne vissza, 147 sor tisztázatlan.
+- **Döntés:** csak az a javítósor törlődik az `adat/szotar_hu_javitas.tsv`-ből, amelynek a javítása a saját cellájában igazoltan benne áll; a többi visszakerül, a szótár szövege a D76 szerint nyers marad. A 147 sor a beírás előtt soronként besorolva. A D79 vagy a tiltólista ellen szóló sor nem kerül vissza.
+- **Indok:** a D76 a szótár szövegéről szól; a javítótábla kiürítése a KI23.7 és a KI26.1 mércéje, addig a lap nem eshet vissza.
+- **Mellette:** a H6285 5. szakasza most javul, mert a saját láncunk rontotta el; a másik 24 fordított héber hely név szerint a KI23.5-höz.
+- **Érinti:** KI23.9, KI23.5, KI23.7, KI26.1, D76, D79.
+
+### D91 — a Thayer eltérő versszámának felirata (a szerkesztő, 2026-12-23)
+- **Döntés** (szó szerint: „Mehet”, erre: „Jó így az 50 helyen a »Préd 9:3 (a Thayernél: 9:1)« forma, vagy más szöveget szeretnél?”).
+- **Hatása:** ahol a Thayer száma a héber, a görög és az angol szövegben ugyanaz, a felirat „a Thayernél”, nem „Septuaginta-számozás”; a többi helyen a D84 3. pontja változatlan.
+- **Mellette, kapitányi döntés:** ahol a Thayer a Károlival egyező számot maga is kiírja (26 hely), az egyszer áll, nem kétszer.
+- **Érinti:** KI23.4 (#1468), D84 3. pontja.
+
+### D92 — a rövid Sefaria-idézetek a BDB-javítás naplójában maradnak (a szerkesztő, 2026-12-23)
+- **Döntés** (szó szerint: „Maradhatnak”, erre: „Maradhatnak a rövid Sefaria-idézetek a BDB-javítás naplójában, vagy vegyék ki őket?”).
+- **Hatása:** kivétel a DT728 „a repóba Sefaria-szöveg nem kerül” szabálya alól, csak a BDB-re és csak a javítási naplók bizonyító idézeteire; más Sefaria-szövegre a DT728 változatlan. A KI23.9 ága feltölthető.
+- **Alap:** a szótár 1906-os, közkincs; a Sefaria BDB-verziójának licencmezője „Public Domain” (`adat/licencek.tsv`, `BDB_rokon_irasok`). A Sefaria felhasználási feltételeinek kereskedelmi mondata a lexikon eladása előtt jogi átnézést kér.
+- **Érinti:** KI23.9, KI23.5, KI23.7, KI24.2, DT728.
+
+### D93 — a görög „átok” szócikk (G2671) két magyarázatának javítása (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint: „a tervező vélerménye szerint”, erre: „Javítsuk így mindkét helyet?”). Zsid 6:8: „közel ahhoz, hogy Isten megátkozza, azaz hogy a terméketlenségnek adja át”; Jak 3:10: „szemben az εὐλογία szóval (l. ott)”.
+- **Ok:** az angol szövegben a „to being cursed” elcsúszott. A tanúk (LSJ, Károli, TAGNT) az értelmet igazolják, nem a Thayer szavait; a naplóba: „helyreállított szórend; a tanúk az értelmet igazolják”.
+- **Érinti:** KI24.2.
+
+### D94 — a héber „név” szócikk téves igehelye megjegyzést kap (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint: „Igen, megjegyzés”, erre: „Kerüljön a téves igehely mellé egy rövid helyesbítő megjegyzés?”). A H8034 magyar szövegében: „1Móz 32:9 [helyesen 32:28; a héber számozásban 32:29]”; a szótár adata marad.
+- **Ok:** a Sefaria is 32:9-et ír, a hiba valószínűleg a szótáré; a „neved” alak a Károli 32:28-ban áll.
+- **Érinti:** KI24.2, KI23.7.
+
+### D95 — a BDB 14 egytanús betűcseréje beírható (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint: „Igen, beírhatjátok”, erre: „Beírhatjuk ezt a 14 betűjavítást?”). Csak erre a 14 helyre szól: kivétel a D62 ötvensoros mintája alól, mert mindet egyenként megnézte egy független olvasó. Más tanú ellentmondásánál a hely nyitva marad.
+- **Érinti:** KI23.5, D62.
+
+### D96 — a BDB további 13 igehelye az idézett verssel javítható (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint: „Igen, beírhatjátok”, erre: „Beírhatjuk ezt a 13 igehely-javítást?”). H0739, H0852, H0988, H1870, H2167, H4686, H5311, H5568, H6408, H6607, H8163, H8540, H8658, egy-egy hely; a D86 44 helyén kívül. Más tanú ellentmondásánál a hely nyitva marad.
+- **Érinti:** KI23.5, D86.
+
+### D97 — két BDB-szócikk végére átcsúszott utaló marad, elrejtve (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint: „Maradjon elrejtve”, erre: „Maradjon a két idegen utaló elrejtve, törlés nélkül?”). H8415 (sz10–11) és H6340 (sz7).
+- **Érinti:** KI23.7.
+
+### D98 — a kiadás előtti nulla-mérce négy lapra szól (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint, diktált szöveg: „Mivel a teremtenés Anthropon valójában már kevés hibát mértünk, ezért szerintem nem szűkíteni kellene, hanem kiterjeszteni a 4 lapra a mércét.”). A mérce a HAMART-001, az ISTENTISZT-001, a TEREMT-001 és az ANTROP-001 lapon 0 (vagy igazolt kivétel).
+- **Alap:** a 2026-12-22-i mérés: 35, 25, 5 és 1 találat; a TEREMT-001 és az ANTROP-001 találatai mind az L11 okból.
+- **Hatása:** a lapmérő kapu (`eszkozok/lap_hibaszam.py`) ma csak a két kiadandó lapon követel nullát; a kiterjesztése a KI26.1 dolga. A két lap kiadása változatlan; a TEREMT-001 és az ANTROP-001 kiadásáról a döntés nem szól.
+- **Érinti:** KI22.7, KI24.1, KI24.2, KI25.1, KI26.1, KI26.3, KI16.9, D53.
+
+### D99 — a KI23.6 hatóköre és ideje változatlan (a szerkesztő, 2026-12-24)
+- **Döntés:** a szűkítésre (csak a lexikonlapok, a mai olvasó nélkül), szó szerint: „szerintem ezt nem akartuk, mivel eleve az megjelenitő az olvasó server.  Nem az md.”; az előkészítés előrehozására: „Majd ha sorra kerül”.
+- **Hatása:** a közös megjelenítő az olvasóra is szól, és a saját sorában jön; a kérdést nem tesszük fel újra.
+- **Érinti:** KI23.6.

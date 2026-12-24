@@ -1,5 +1,14 @@
 # 1Móz 13:1-18 — Ábrám és Lót elválása; az ígéret megújítása
-### Bővített PaRDeS-tanulmány — nevesített tanítói alkalmazással
+### Bővített PaRDeS-tanulmány
+
+*v5 — 2026-12-23 (F75, TM6. menet: a motívumnapló-frissítést váró, elavult javaslat törölve, mert a tételei a naplóban állnak; egy könyvnév-rövidítés; az előfordulás-oszlop neve kimondja, hogy szót számol)*
+
+*v4 — 2026-12-23 (F75, 9. menet: a „mint a föld pora” ígéret
+hatókörének vitájában mindkét oldal megnevezett, forrással igazolt
+magyarázót kapott; az üres visszautalás és a 2Krón 1:9 mint a
+beteljesedés bizonyítéka kikerült; az Alkalmazás rész és a nevesített
+tanítók kikerültek. Javítókör: a 7. szakasz három elavult száma
+[H5869, H7200, H6083] a mai lekérdezés szerint; a H0776 négyjegyű.)*
 
 *v3 — 2026.09.04 (Retroaktív 2/f-audit [protokoll v5] elvégezve: a
 study szövegében kétszer [13:10, 13:14] megjelenő שָׂא...עֵינָיו
@@ -57,7 +66,7 @@ A mozgás iránya kettős: Lót *lefelé* (a síkságra, majd Sodoma városáig 
 | 13:10 | מַשְׁקֶה | *mashqé* | H4945 | jól öntözött, bővizű |
 | 13:13 | רָעִ֛ים וְחַטָּאִ֖ים | *ra'ím ve-chattá'ím* | H7451+H2400 | gonoszak és bűnösök |
 | 13:14 | שָׂא נָ֣א עֵינֶ֗יךָ | *sá ná énéchá* | H5375+H5869 | emeld fel most szemeidet |
-| 13:16 | כַּעֲפַ֣ר הָאָ֑רֶץ | *ka-afar ha-árec* | H6083+H776 | mint a föld pora |
+| 13:16 | כַּעֲפַ֣ר הָאָ֑רֶץ | *ka-afar ha-árec* | H6083+H0776 | mint a föld pora |
 | 13:18 | וַיִּֽבֶן־שָׁ֥ם מִזְבֵּ֖חַ | *vajjíven shám mizbéach* | H1129+H4196 | oltárt épített ott |
 
 **13:14-15, tükörfordítás és Károli egymás mellett:**
@@ -106,7 +115,7 @@ A "szemek felemelése" kettős iránya — Lót önmagára néző vágyakozása 
 
 **Lót erkölcsi-lelki megítélése.** A szöveg önmagában nem mondja ki egyértelműen Lót kárhozatát vagy megmentettségét — ez a fejezet csak egy rossz döntést rögzít. Az újszövetségi 2Pét 2:7-8 explicit **"igaz Lótnak"** nevezi őt, akit "a fertelmes emberek dobzódó élete bántott" — tehát megmentett, de a világ felé sodródó hívőként mutatja be. Ezzel szemben egyes kommentátorok (pl. Derek Kidner) Lót választását tudatos, erkölcsi hanyatlás kezdő lépéseként olvassák, amely a 19. fejezetig fokozatosan mélyül (a "sátoroz Sodomáig" 13:12-ből a "Sodomában lakik" 14:12-be, majd "Sodoma kapujában ül" 19:1-be). A két olvasat nem zárja ki egymást — a hangsúlykülönbség abban áll, hogy a kommentátorok inkább figyelmeztető példaként, az apostoli levél inkább kegyelmi példaként olvassa Lót történetét.
 
-**A "mint a föld pora" ígéret hatóköre.** Egyes kommentátorok (pl. a fent idézett református igehirdetői hagyomány) a "por"-ígéretet közvetlenül összekötik később Salamon imájával (2Krón 1:9, "mint a földnek pora"), és azt állítják, hogy ez már a maga korában "beteljesedettnek" tekinthető politikai-numerikus értelemben, míg mások (pl. az újszövetségi olvasat, Róm 4:16-17 nyomán) az ígéretet tágabban, a hit által Ábrahám gyermekeivé lett minden nemzetre kiterjedően értik. Ez a kérdés érdemi, nevesíthető exegetikai vita — nem homályos "egyesek szerint" álláspont.
+**A "mint a föld pora" ígéret hatóköre.** Az egyik olvasat szerint a sokasodás ígérete Izrael történetében, Salamon korában már beteljesedett: Matthew Henry az 1Móz 13:16-ot az 1Kir 4:20 alapján erre a korra vonatkoztatja, és Joseph Benson, valamint a Jamieson–Fausset–Brown-kommentár is Salamon idejét nevezi meg a sokasodás mértékeként. A másik olvasat tágabb: Keil és Delitzsch az ígéretet a hitben elfogadó lelki magra érti, Albert Barnes szerint pedig az ígéret már itt túlnő a testi leszármazottakon. John Gill a kettőt együtt tartja: Salamon napjaira és a későbbi időre is érti, óvatosan pedig a lelki magra, zsidókra és pogányokra. A tágabb olvasat mellé állítható a Róm 4:16-17, amely az ígéretet "az egész magnak" mondja; Pál azonban ott nem ezt a verset idézi, hanem az 1Móz 17:5-öt. *(Források: Matthew Henry kommentárja az 1Móz 13:14-18-hoz, biblegateway.com; a többi az 1Móz 13:16-hoz, biblehub.com.)*
 
 ---
 
@@ -148,36 +157,23 @@ Ugyanaz a szókapcsolat, amellyel Lót a Jordán-síkságot választotta (13:10)
 
 **Vitatott pontok jelzése** — lásd fent, 3. pont.
 
-### Alkalmazás és tanítványság
-
-**A) A tanulmány saját Peshat/Remez/Drash/Sod megállapításaiból:**
-
-1. *Mit jelent ez a mai hívő mindennapi életében?* Amikor konfliktus vagy szűkösség van egy közösségben (család, gyülekezet, munkahely), a hit embere nem elsőként a saját jogát vagy előnyét keresi, hanem — Ábrám mintájára — kész elsőbbséget adni másnak, bízva abban, hogy Isten gondoskodása nem függ az önérvényesítéstől.
-2. *Milyen konkrét lépést, döntést vagy szokásváltozást von maga után?* Döntések előtt — különösen olyanoknál, amelyek vonzónak *látszanak* — érdemes megállni és "az oltárhoz visszatérni": imádságban, Isten szava fényében megvizsgálni a döntést, mielőtt a szem ítélete szerint cselekednénk.
-3. *Milyen érzelmi/lelki ellenállás merülhet fel?* A lemondás ösztönösen veszteségnek érződik — a szöveg pontosan ez ellen az ösztön ellen szól: nem azt ígéri, hogy minden lemondás anyagi nyereséggé válik, hanem azt mutatja, hogy Isten hűsége nagyobb, mint amit a szemünk pillanatnyilag lát.
-
-**B) Nevesített tanítói alkalmazás — a kért öt lépéses módszer szerint:**
-
-1. **Motívum-kiemelés:** a legsúlyosabb csomópontok — (a) hit-alapú vs. látás-alapú döntés; (b) lemondás → bővebb ígéret; (c) az ígéret kiterjesztése ("por mint a föld").
-2. **Névsor a jóváhagyott listából:** a keresés Derek Prince, Kenneth Hagin, Kenneth Copeland és Charles Capps anyagára irányult, mivel ők a szövetségi ígéretek és a hit-járás témakörében a legrendszeresebben tanítanak.
-3. **Célzott keresés motívumonként:** minden fenti tanítóra külön kerestem "Genesis 13", illetve a konkrét versek (13:10, 13:14) és a "hit vs. látás" téma kombinációjára.
-4-5. **Forrás-ellenőrzés és a hiány jelzése:** a keresés **nem hozott fel megbízható, elsődleges forrást** egyik jóváhagyott tanítótól sem, amely *kifejezetten* az 1Mózes 13. fejezetre vagy annak egy konkrét versére hivatkozna. Találtam Derek Prince-től egy tematikusan rokon, de **más igehelyhez kötött** tanítást (*"Hope Beyond This Life"*, Genezis 23 kapcsán): eszerint "a Isten által adott örökség átvételéhez gyakran szükséges a világi örökségről való lemondás", Lukács 14:33-ra hivatkozva. Ez tartalmilag rokon Ábrám 13. fejezetbeli lemondásával, de mivel a forrás nem magát a 13. fejezetet tárgyalja, **a sablon szabálya szerint nem építhető be úgy, mintha 13. fejezet-specifikus tanítás volna** — csak mint megjegyzett, rokon szál jelezhető. Ha szeretnéd, kereshetek tovább konkrétan ehhez a fejezethez kötött anyagot a jóváhagyott tanítói körből, vagy megnyithatjuk a kört más nevesített tanítóra.
-
 ---
 
 ## 7. Lexikai audit — módszertani napló
 
 A 2/a-2/e technikasor lefutott a study mind a 7 kulcsszó-sorára. A 2/f (rögzült szópár együttes-előfordulás) már korábban (2026.09.04) lefutott. 2026.09.05-i retroaktív ellenőrzés (3/b terv) táblázatba rendezte az eredményeket, lezárva a korábban dokumentálatlan קָרָא, נָשָׂא, עַיִן, רָאָה, אֶרֶץ Origin-lánc-lépéseit.
 
-| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
+| Kulcsszó (Strong) | 2/a BDB | 2/b Origin-lánc | 2/c Teljes-előfordulás (szó) | 2/d Kereszthiv./motívum-azonosság | 2/e LXX-híd | Eredmény |
 |---|---|---|---|---|---|---|
 | קָרָא בְשֵׁם יְהוָה (H7121+H3068) | ✅ | H7121 nincs (primitív gyök); H3068 ← "lenni" közismert, nem hoz új tartalmat | 733 / 6528 | nincs önálló ezen felül | nem releváns | megerősítve |
-| וַיִּשָּׂא...וַיַּרְא (H5375+H5869+H7200) | ✅ | mind primitív gyök/szó, nincs lánc | 656 / 886 / 1299 | ✅ 2/f: szópár teljes-előfordulás ellenőrizve, 60+ közös igehely — túl gyakori idióma, "FIGYELEM" besorolás megerősítve | nem releváns | megerősítve, meglévő |
+| וַיִּשָּׂא / vajissá … וַיַּרְא / vajjár (H5375+H5869+H7200) | ✅ | mind primitív gyök/szó, nincs lánc | 656 / 887 / 1300 | ✅ 2/f: szópár teljes-előfordulás ellenőrizve, 60+ közös igehely — túl gyakori idióma, "FIGYELEM" besorolás megerősítve | nem releváns | megerősítve, meglévő |
 | מַשְׁקֶה / mashqé (H4945) | ✅ | ← "öntözni" triviális | 19 | nincs önálló | nem releváns | megerősítve |
 | רָעִים וְחַטָּאִים (H7451+H2400) | ✅ | H7451←H7489 triviális (l. `1Moz_3v1-6`); H2400 ← "vétkezni" triviális | 662 / 19 | nincs önálló | nem releváns | megerősítve |
 | שָׂא נָא עֵינֶיךָ (H5375+H5869) | ✅ | l. fenti sor | l. fenti sor | l. fenti sor (2/f) | nem releváns | megerősítve |
-| כַּעֲפַר הָאָרֶץ (H6083+H776) | ✅ | H6083 ← "por" denominatív, fordított irány; H776 ← "szilárdnak lenni" (elveszett gyök) | 109 / 2504 | nincs önálló | nem releváns | megerősítve |
+| כַּעֲפַר הָאָרֶץ / ka-afar ha-árec (H6083+H0776) | ✅ | H6083 ← "por" denominatív, fordított irány; H0776 ← "szilárdnak lenni" (elveszett gyök) | 110 / 2504 | nincs önálló | nem releváns | megerősítve |
 | וַיִּבֶן...מִזְבֵּחַ (H1129+H4196) | ✅ | H1129 ← "építeni" triviális; H4196 ← "áldozni" triviális | 376 / 401 | nincs önálló | nem releváns | megerősítve |
+
+*A 2026-12-23-án javított három szám szó-előfordulás, az `n` az igehelyek száma: H5869 887, `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H5869 | n=827 | ts=2026-12-23T17:33Z`; H7200 1300, `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H7200 | n=1200 | ts=2026-12-23T17:33Z`; H6083 110, `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H6083 | n=103 | ts=2026-12-23T17:33Z`.*
 
 **J4-torzítás tisztázva:** a kockázat-riport által jelzett magas ("5523 sosem idézett") szám kizárólag a יהוה (H3068) rendkívüli gyakoriságából adódik — módszertani műtermék, nem tartalmi hiányosság.
 
@@ -190,21 +186,10 @@ A 2/a-2/e technikasor lefutott a study mind a 7 kulcsszó-sorára. A 2/f (rögz�
 - Kiejtés minden héber szónál ✔
 - ⚠️ csak érdemi, nevesített vitáknál ✔ (Lót megítélése, ígéret hatóköre)
 - 4 formátum és fejléc ✔, max 1-2 legerősebb kapcsolat szintenként ✔
-- Motívum-napló frissítése **még nem történt meg** — az alábbi javaslat vár jóváhagyásra
 - Sod-fegyelem: nincs önkényes allegorizálás, a mélyebb réteg a Peshat/Remez/Drash-ból vezethető le ✔
 - Fordítási szabály: Károli teljes versekhez, rövid idézetek máshonnan ✔
 - Lexikai/tematikus megkülönböztetés: a Fil 2:3 párhuzam explicit "tematikus, nem lexikai"-ként jelölve; a "szemek felemelése" 22:4-gyel valódi lexikai egyezésként jelölve ✔
 
 ---
 
-## Javasolt motívum-napló frissítés *(csak jóváhagyás után kerül be a `PaRDeS_motivumok.md` fájlba — mondd, hogy "Motívum fájlt", ha szeretnéd)*
-
-1. **"segítségül hívta az Úr nevét"** → ⭐ **küszöbön túl, 3. előfordulás** (4:26 → 12:8 → 13:4).
-2. **"szemek felemelése — döntő pillanat mintázata (nasá énájim)"** → új motívum, első rögzített előfordulás (13:10, Lót), előre jelzett folytatás: 1Móz 22:4 (Ábrahám) és 24:64 (Rebeka).
-3. **"oltárépítés — Ábrám vándorlásának jelölői"** → új motívum, ⭐ **küszöbön, 3. előfordulás** (12:7 Sikem → 12:8 Bétel-Ai → 13:18 Mamré/Hebron).
-4. **"mag-sokasítás ígérete — por/csillagok/homok"** → új motívum, 1. előfordulás (13:16, "mint a föld pora"), előre jelzett folytatás: 1Móz 22:17 (csillagok és tengerpart fövénye).
-5. **Sodoma bűnössége (13:13)** → új, tematikus előretartás, előre jelzett folytatás: 1Móz 18-19.
-
----
-
-**A sorozatban a következő logikus szakasz: 1Mózes 14 (a királyok háborúja és Melkisédek).**
+**A sorozatban a következő logikus szakasz: 1Móz 14 (a királyok háborúja és Melkisédek).**

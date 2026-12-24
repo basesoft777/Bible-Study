@@ -310,12 +310,13 @@ class LevalasztasTeszt(unittest.TestCase):
                'allapot', 'indok', 'proveniencia', 'tanu']
         sor = ['H0001', '1', 'BDB1', 'heber_sorrend', '', '1', 'אבג דהו', '', 'jelolt_marad',
                'a héber Biblia nem dönt (egyik alak sem áll, vagy kevés az anyag): x', 'p', '']
+        javitva = ['H0002', '1', 'BDB2', 'heber_sorrend', '', '1', 'חטי כלמ', 'כלמ חטי', 'javitva', '', 'p', '']
         regi = adat.L11_LISTA
         with tempfile.TemporaryDirectory() as d:
             forras, adat.L11_LISTA = os.path.join(d, 'uj_tabla.tsv'), os.path.join(d, 'l.tsv')
             try:
                 with open(forras, 'w', encoding='utf-8', newline='\n') as f:
-                    f.write('\t'.join(fej) + '\n' + '\t'.join(sor) + '\n')
+                    f.write(''.join('\t'.join(x) + '\n' for x in (fej, sor, javitva)))
                 rc, _out, err = OkKapcsolo._fut(['--epit-l11', '--forras', forras])
                 self.assertEqual(rc, 0, err)
                 with open(adat.L11_LISTA, encoding='utf-8') as f:
@@ -323,6 +324,39 @@ class LevalasztasTeszt(unittest.TestCase):
                     self.assertIn('Forras: uj_tabla.tsv@%s ' % adat.forras_sha(forras), f.readline())
             finally:
                 adat.L11_LISTA = regi
+
+    def test_epito_alkalmatlan_forrasnal_hibaval_all_meg(self):
+        # hiányzó, üres, csak fejléces, más szerkezetű vagy `javitva` sor nélküli forrás: 2-es kilépés, a lista érintetlen
+        fej = ['strong', 'sorszam', 'bdb_id', 'hiba', 'szo_sorszam', 'elofordulas', 'forras_alak', 'javitott_alak',
+               'allapot', 'indok', 'proveniencia', 'tanu']
+        sor = ['H0001', '1', 'BDB1', 'heber_sorrend', '', '1', 'אבג דהו', '', 'jelolt_marad',
+               'a héber Biblia nem dönt (egyik alak sem áll): x', 'p', '']
+        javitva = ['H0002', '1', 'BDB2', 'heber_sorrend', '', '1', 'חטי כלמ', 'כלמ חטי', 'javitva', '', 'p', '']
+        regi = adat.L11_LISTA, adat.FORRAS_JAVITAS
+        with tempfile.TemporaryDirectory() as d:
+            forras, adat.L11_LISTA = os.path.join(d, 'f.tsv'), os.path.join(d, 'l.tsv')
+            adat.FORRAS_JAVITAS = os.path.join(d, 'megszunt.tsv')
+            try:
+                with open(adat.L11_LISTA, 'w', encoding='utf-8') as f:
+                    f.write('eredeti\n')
+                for nev, sorok, mit in (('hiányzó', None, 'hianyzo'), ('üres', [], 'ures'), ('csak fejléc', [fej], 'ures'),
+                                        ('más oszlopok', [['a', 'b'], ['1', '2']], 'mas szerkezetu'),
+                                        ('nincs javitva sor', [fej, sor], '`javitva` sor'),
+                                        ('nincs kulcs', [fej, javitva], 'egyetlen kulcs sem')):
+                    with self.subTest(nev):
+                        if sorok is not None:
+                            with open(forras, 'w', encoding='utf-8', newline='\n') as f:
+                                f.write(''.join('\t'.join(x) + '\n' for x in sorok))
+                        rc, _out, err = OkKapcsolo._fut(['--epit-l11', '--forras', forras])
+                        self.assertEqual(rc, 2)
+                        self.assertIn(mit, err)
+                rc, _out, err = OkKapcsolo._fut(['--epit-l11'])
+                self.assertEqual(rc, 2)
+                self.assertIn('--forras kell', err)
+                with open(adat.L11_LISTA, encoding='utf-8') as f:
+                    self.assertEqual(f.read(), 'eredeti\n')
+            finally:
+                adat.L11_LISTA, adat.FORRAS_JAVITAS = regi
 
 
 class EloreKizarasTeszt(unittest.TestCase):

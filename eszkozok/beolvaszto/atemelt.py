@@ -4,6 +4,9 @@
 A szerkesztő, 2026-12-23: „igen”, erre a javaslatra: „a már élő BDB-javítások maradjanak, ha a csoportjuk mintája legalább
 98%-ban jó”. A mérés: naplok/BEOLVASZTAS/bdb_pr/dontes_elokeszites.md.
 
+Láncprofilok (`PROFILOK`; F241-KI23.4): a `thayer` láncnak saját naplója, jegyzéksora, tiltólistája és szabálytára van
+(`atemelt_thayer.py`); az alábbi szabályok a `bdb_pr` láncéi.
+
 Minden itteni engedély EGY rögzített naplóra szól: a `bdb_pr` lánc szabványos helyű naplójára, annak az elejére, amelynek
 hosszát és SHA-1-ét az `atemelt_naplok.tsv` hordozza (LF sorvéggel számolva). Hiányzó vagy eltérő hash-nél, más láncnál, más
 táblánál és a rögzített részben nem álló sornál minden engedély elvész. A tanúkapun `ATEMELT::<osztály>` áll, utána
@@ -79,6 +82,24 @@ EGYTANUS = frozenset((
      'e469068407676475a6b27be298d8b40e23913e0d', 'Paslm Zsolt 74:6', 'Zsolt 74:6'),
 ))
 CSERE_MEZOK = {(SZAKASZOK, 'szoveg'): None, (SZAKASZOK, 'jel'): None, (FORDITASOK, 'forditas_hu'): 'szotar=BDB'}
+
+BARMELY = '*'        # a `thayer` tiltólistájának `uj` mezője: a `regi` bármely átírása tiltott
+# Láncprofil: minden engedély a saját láncának rögzített naplójára szól. A fenti állandók a `bdb_pr` láncéi; a `thayer` láncnak
+# nincs engedélylistája, pótló sora és új oszlopa, a tartalmi szabályai: `atemelt_thayer.py`.
+Profil = collections.namedtuple('Profil', 'lanc naplo dontes tilto engedely csere_mezok')
+BDB_PROFIL = Profil(LANC, NAPLO, DONTES, TILTO, ENGEDELY, CSERE_MEZOK)
+THAYER_PROFIL = Profil(
+    'thayer', 'naplok/BEOLVASZTAS/thayer/naplo.tsv',
+    'F241 KI23.4 (naplok/BEOLVASZTAS/thayer/JELENTES.md 6.) | 2026-12-23 | „Igen, maradjanak”; „maradjanak”; „Igen, jó így”; „Igen, írjátok át”',
+    'naplok/BEOLVASZTAS/thayer/elutasitott_cserek.tsv', None,
+    {('adat/thayer_szakaszok.tsv', 'szoveg'): None, (FORDITASOK, 'forditas_hu'): 'szotar=Thayer'})
+PROFILOK = (BDB_PROFIL, THAYER_PROFIL)                  # a jegyzék sorainak kötött sorrendje; az első kötelező
+
+
+def profil(lanc):
+    """A lánc profilja; más láncé a `bdb_pr`-é, amelynek a naplójában a sora nem állhat, tehát bukik."""
+    return next((p for p in PROFILOK if p.lanc == lanc), BDB_PROFIL)
+
 
 # A napló fejlécében kért engedély csak az itt név szerint álló oszlopra és fejsorra szólhat.
 UJ_OSZLOPOK = {SZAKASZOK: ('eredet',)}
@@ -396,11 +417,54 @@ def _tomor(s):
     return re.sub(r'\s+', ' ', unicodedata.normalize('NFC', s))
 
 
+def _helyben_modosult(a, b, r):
+    """Az `uj` = „*” tiltás mérése: `r` azon `a`-beli előfordulásai, amelyek nem maradtak meg a helyükön, változatlan
+    szélekkel. `b`-ben `r` betűre azonosan kell, hogy álljon, ugyanannyiszor, mindkét oldalán vagy a szomszéd szóval és a
+    köztük levő számokkal változatlanul, vagy úgy, hogy a két szomszéd szó (számaival) csak egymás közt cserélt helyet; szó
+    híján a szöveg széléig. Az írásjel, a zárójel és a „[…]” változhat, új betű vagy szám (így könyvrövidítés, zárójeles
+    átírás sem) nem kerülhet oda."""
+    egyseg = re.compile(r'(?:[^\W\d_][%s]*)+|\d+' % _JELEK)
+
+    def szel(egysegek, hatra, szavak):
+        """Az `r` felőli `szavak` szónyi szél (`hatra`: az `r` előtti oldal) és az, hogy a szöveg széléig ér-e."""
+        szo = 0
+        for n in range(1, len(egysegek) + 1):
+            szo += not egysegek[-n if hatra else n - 1].isdigit()
+            if szo == szavak:
+                return (egysegek[-n:] if hatra else egysegek[:n]), False
+        return egysegek, True
+
+    def oldal_illik(x, minta, hatra):
+        for szavak, alak in ((1, list), (2, sorted)):
+            sz, teljes = szel(minta, hatra, szavak)
+            resz = x[len(x) - len(sz):] if hatra else x[:len(sz)]
+            if (not teljes or len(x) == len(sz)) and alak(resz) == alak(sz):
+                return True
+        return False
+
+    def helyek(s):
+        p = s.find(r)
+        while p >= 0:
+            yield p, egyseg.findall(s[:p]), egyseg.findall(s[p + len(r):])
+            p = s.find(r, p + 1)
+
+    a_helyek, b_helyek = list(helyek(a)), list(helyek(b))
+    ki = []
+    for p, elotte, utana in a_helyek:
+        def darab(x):
+            return sum(oldal_illik(e, elotte, True) and oldal_illik(u, utana, False) for _q, e, u in x)
+        if darab(b_helyek) < darab(a_helyek):
+            ki.append(p)
+    return ki
+
+
 def azonos_csere(tilto, elotte, utana):
     """Igaz, ha az `elotte` -> `utana` szövegváltozás a tiltott csere: a `regi` egy előfordulásának `uj`-ra írása pontosan
     ezt adja (akármekkora környezettel írták a sort), vagy a változás ezt is elvégzi, mással együtt. Csak a vissza nem
     játszható napló soraihoz; különben `tilto_el` mér."""
     a, b, r, u = (_tomor(x) for x in (elotte, utana, tilto['regi'], tilto['uj']))
+    if tilto.get('_barmely'):
+        return bool(_helyben_modosult(a, b, r))
     p = a.find(r)
     while p >= 0:
         if _tomor(a[:p] + u + a[p + len(r):]) == b:
@@ -459,6 +523,9 @@ def tilto_el(tilto, nyers, vegso):
     """A tiltott csere élő helyei: [a nyers szöveg egységének sorszáma]. A lista `regi` alakjának minden nyersbeli
     előfordulásán azt nézi, hogy a nyers és a végső szöveg nettó eltérése ott elvégzi-e a tiltott változást; „[…]” beírásánál
     akkor is, ha a jel a szomszéd szó vagy írásjel másik oldalára került. None, ha a `regi` nem áll a nyers szövegben."""
+    if tilto.get('_barmely'):                           # `uj` = „*”: a `regi` helyén és szélein semmi nem változhat
+        a, b, r = map(_tomor, (nyers, vegso, tilto['regi']))
+        return None if r not in a else _helyben_modosult(a, b, r)
     a, r, u = (_tomor(x) for x in (nyers, tilto['regi'], tilto['uj']))
     szokoz = _egysegek(r) == _egysegek(u)
     ea, eb, eltero = _netto(nyers, vegso, szokoz)
@@ -550,23 +617,55 @@ def fej_baj(fejek, szoveg):
     return None
 
 
+class FejKetertelmu(ValueError):
+    """A csere egy belső fej jelét érinti, és a jel többször áll: az új hely géppel nem dönthető el."""
+
+
+def _valtozatlan_hely(q, hossz, p, regi, uj):
+    """A `q` helyen álló `hossz` hosszú jel helye a csere után, ha a csere a jelet biztosan nem érinti; különben None. A
+    közös elejét és végét mindkét irányból illesztve (ismétlődő szövegnél a kettő eltérhet, akkor a jel érintett)."""
+    r = q - p
+    if r + hossz <= 0:
+        return q
+    if r >= len(regi):
+        return q + len(uj) - len(regi)
+    korlat = min(len(regi), len(uj))
+
+    def hossz_kozos(a, b):
+        return next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+    elso, hatso = hossz_kozos(regi, uj), hossz_kozos(regi[::-1], uj[::-1])
+    helyek = set()
+    for pre, suf in ((elso, min(hatso, korlat - elso)), (min(elso, korlat - hatso), hatso)):
+        if r + hossz <= pre:
+            helyek.add(q)
+        elif r >= len(regi) - suf:
+            helyek.add(q + len(uj) - len(regi))
+        else:
+            helyek.add(None)
+    return helyek.pop() if len(helyek) == 1 else None
+
+
 def fej_kovetes(fejek, szoveg, p, regi, uj):
     """A `belso_fejek` új értéke a `szoveg` (a csere utáni állapot) szerint, ha a `p` helyen `regi` helyére `uj` került: a
-    csere utáni pozíció eltolva; ami a cserélt részben állt, az a jel legközelebbi előfordulására. None, ha a csere előtti
-    érték sem volt jó, vagy a jel eltűnt."""
-    if not fejek or fej_baj(fejek, szoveg[:p] + regi + szoveg[p + len(uj):]):
+    cserén kívül (vagy a csere változatlan részén) álló fej pozíciója eltolva; a cserével érintett jel az egyetlen
+    előfordulására. Ha az érintett jel a csere előtt vagy után többször áll: `FejKetertelmu`. None, ha a csere előtti érték
+    sem volt jó, vagy a jel eltűnt."""
+    elotte = szoveg[:p] + regi + szoveg[p + len(uj):]
+    if not fejek or fej_baj(fejek, elotte):
         return None
     ki = []
     for x in fejek.split(';'):
         poz, _, tobbi = x.partition('|')
-        jel, q = tobbi.split('|')[0], int(poz)
-        if q >= p + len(regi):
-            q += len(uj) - len(regi)
-        if not szoveg.startswith(jel, q):
-            helyek = [m.start() for m in re.finditer('(?=%s)' % re.escape(jel), szoveg)]
+        jel = tobbi.split('|')[0]
+        q = _valtozatlan_hely(int(poz), len(jel), p, regi, uj)
+        if q is None or not szoveg.startswith(jel, q):
+            minta = '(?=%s)' % re.escape(jel)
+            helyek = [m.start() for m in re.finditer(minta, szoveg)]
             if not helyek:
                 return None
-            q = min(helyek, key=lambda h: (abs(h - q), h))
+            if len(helyek) > 1 or len(re.findall(minta, elotte)) > 1:
+                raise FejKetertelmu('%s: a csere a `%s` fej jelét érinti, és a jel többször áll (hely: %s)' % (x, jel, poz))
+            q = helyek[0]
         ki.append('%d|%s' % (q, tobbi))
     return ';'.join(ki)
 

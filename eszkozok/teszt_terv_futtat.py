@@ -401,7 +401,7 @@ class KimenetTeszt(Alap):
         self.assertEqual([s['lepes'] for s in f.keszenleti()], ['K2'])   # K3 két láncszem, K4 szerkesztői
         szoveg, mezok = T.szabad_kimenet(f, 'local_x', MOST, None, keszenlet=True)
         p = mezok[0]['mezok']['prompt'].split('\n')
-        self.assertEqual(p[-1], 'Várj a kapitány jelére; addig csak olvasol.')
+        self.assertEqual(p[-1], 'Várj a kapitány jelére; addig csak olvasol. Jel: „ÁTVÉTEL”.')
         self.assertIn('main-en kell: K1 fut (PR #1)', mezok[0]['mezok']['prompt'])
         # a hook készenléti indításnál a függés teljesülését nem vizsgálja, a normál indítás ugyanezzel elutasított
         self.assertIsNone(H.vizsgal(mezok[0]['mezok']['prompt'], f.gyoker))

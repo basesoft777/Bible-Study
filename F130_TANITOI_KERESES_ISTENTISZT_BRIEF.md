@@ -13,7 +13,7 @@ lezarva_osszegzes: "a tanítói fájl a 7. sablon szerint újraírva, webes forr
 ag: claude/tanitoi-kereses-istentiszt
 ad: a motivumok/naplok/ISTENTISZT-001_tanitoi_kereses.md a 7. sablon szerinti, webes forrásokkal (mű, pontos hely, URL) igazolt eredményt hordozza a manual szétválasztás helyett; a régi változat archiválva; a #127 tanítói rése erre épülhet
 kovetkezo: "nincs; nyitott (felvétel a felhasználó döntése): az öt nem keresett tanító halasztott keresése (DT274)"
-olvas: [motivumok/ISTENTISZT-001.md, "tematikus_lezart/ISTENTISZT-001*", "tematikus_lezart/naplok/ISTENTISZT-001*", motivumok/naplok/ISTENTISZT-001_tanitoi_kereses.md, archivum/ISTENTISZT-001/, sablonok/7_PaRDeS_tanitoi_kereses_sablon.md, sablonok/4_PaRDeS_tematikus_sablon.md, sablonok/PaRDeS_tanitok_lista.md, .claude/agents/tanito-kereso.md, adat/motivumok.tsv, naplok/F11_szetvalasztas_ISTENTISZT-001.tsv]
+olvas: [motivumok/ISTENTISZT-001.md, "tematikus_lezart/ISTENTISZT-001*", "tematikus_lezart/naplok/ISTENTISZT-001*", motivumok/naplok/ISTENTISZT-001_tanitoi_kereses.md, archivum/ISTENTISZT-001/, sablonok/7_PaRDeS_tanitoi_kereses_sablon.md, sablonok/4_PaRDeS_tematikus_sablon.md, archivum/sablonok/PaRDeS_tanitok_lista.md, archivum/agents/tanito-kereso.md, adat/motivumok.tsv, naplok/F11_szetvalasztas_ISTENTISZT-001.tsv]
 ir: [motivumok/naplok/ISTENTISZT-001_tanitoi_kereses.md, motivumok/ISTENTISZT-001.md, archivum/ISTENTISZT-001/ISTENTISZT-001_tanitoi_kereses_manual.md]
 fugg: []
 nem_fugg: [123, 127]
@@ -32,7 +32,7 @@ forrásokhoz (Kenneth Hagin ✅, Derek Prince ⚠️) nincs forrás-URL. A DT249
 „az (a) új webes menete később is lefuthat, és a fájlt felülírja”. Ez a feladat ez a menet: a 7. lépés
 (B9) a `sablonok/7_PaRDeS_tanitoi_kereses_sablon.md` szerint, a `sablonok/4_PaRDeS_tematikus_sablon.md`
 „Nevesített tanítói egyezés-keresés módszere” öt lépésével és „Forrás-megbízhatóság jelölése”
-szabályával, a jóváhagyott listából (`sablonok/PaRDeS_tanitok_lista.md`).
+szabályával, a jóváhagyott listából (`archivum/sablonok/PaRDeS_tanitok_lista.md`).
 
 A sorrend a felhasználó döntése (DT-F130a): **előbb ez a feladat, utána a #127**, hogy a #127
 `tanitoi` rése (DT276) az igazolt eredményre épüljön, és a rés-jelölőket az új fájlba tegye.

@@ -22,7 +22,9 @@ adja-e vissza a lánc szavát minden láncversben (DT639). Szóillesztés nincs,
              a LXX-oszlop gépileg: a tábla nem LXX láncsoraiban álló (strong, igehely) párokra a `LXX_OS` versének
              azon lemmái, amelyek a héber szó versszintű LXX-párjai között (`LXX_versszintu_parok.tsv`) a leggyakoribb
              öt közt állnak; egyetlen lemma (vagy egy szócsalád): `kinyeres`=gepi, ellenőrzött; több vagy egy sem:
-             a sor alak nélkül, a `megjegyzes` kimondja, ellenőrizetlen (modell-kinyerésre vár).
+             a sor alak nélkül, a `megjegyzes` kimondja, ellenőrizetlen (modell-kinyerésre vár). Újrafuttatáskor a motívum
+             gépi LXX-sorait írja újra, és új gépi sort vesz fel minden olyan párra, amelynek még nincs LXX-sora (az
+             ÚSZ-i helyekre is); a `kezi` és a `modell` sor (második kézzel ellenőrzött) változatlan (N183).
     ellenoriz
              a tábla szerkezete: oszlopszám, zárt értékek, kulcs-egyediség, proveniencia; kilépési kód 1 hibánál.
 
@@ -46,6 +48,7 @@ OSZLOPOK = ['motivum', 'strong', 'igehely', 'forras', 'alak', 'lemma', 'kiejtes'
             'kinyeres', 'modell', 'ellenorzes', 'proveniencia']
 FORRASOK = ('targum', 'vulgata', 'lxx', 'bdb')
 KINYERES = ('gepi', 'modell', 'kezi')
+ORZOTT_KINYERES = ('kezi', 'modell')   # az `lxx` parancs az ilyen LXX-sort nem írja újra (N183)
 FEJ_MEGJ = ('# A visszhang-blokk kinyerő táblája (F178.5). Kulcs: motivum + strong + igehely + forras (+ alak a bdb '
             'soroknál a nyelv és a jelentés is). Séma: adat/SEMA.md 2.53. Ellenőrizetlen sor (üres `ellenorzes`) a lapon nem renderel.')
 LXX_TOP = 5
@@ -92,8 +95,8 @@ def tabla_ir(sorok):
 
 def versszoveg(forras):
     if forras == 'targum':
-        return {r['igehely']: r['szoveg'] for r in tsv_olvas(os.path.join(GYOKER, 'konkordancia', 'Targum_PD.tsv'))
-                if r['targum'] == 'Onkelos'}
+        return targum_karoli_kulcson({r['igehely']: r['szoveg']
+                                      for r in tsv_olvas(os.path.join(GYOKER, 'konkordancia', 'Targum_PD.tsv'))})
     if forras == 'vulgata':
         szov = {r['igehely']: r['szoveg']
                 for r in tsv_olvas(os.path.join(GYOKER, 'konkordancia', 'Vulgata_Clementina.tsv'))}
@@ -117,6 +120,47 @@ def vulgata_karoli_kulcson(szov):
         if p:
             kk = '%s %d:%d' % p
             ki[kk] = ki[kk] + ' ' + v if kk in ki else v   # két latin vers egy Károli-versben (Zsolt 10:1–2 = 11:1)
+    return ki
+
+
+# A Tízparancsolat a Targum_PD-ben: négy parancs („ne ölj” … „ne tégy hamis tanúságot”) egyetlen versben áll, a fejezet
+# többi verse ezért hárommal kisebb számú. {(könyv, fejezet): az összevont vers száma}
+TARGUM_TIZPARANCSOLAT = {('2Móz', 20): 13, ('5Móz', 5): 17}
+# Kihagyott Károli-fejezet: a Karoli_versmegfeleltetes.tsv `igehely_mt` oszlopa az Ézs 9-ben egy verssel eltolt (a Károli
+# 9:1 az MT 8:23), ezért itt a szomszéd vers szövege állna; az adat javításáig (N-F146a) a fejezet szöveg nélkül marad.
+TARGUM_KIHAGYOTT = {('Ézs', 9)}
+# Pótolt párok, {Károli-vers: MT-versek}. Az első három Károli-vers két MT-verset von össze (f22/versosszevonas.tsv), a
+# térkép csak az elsőt adja; a Zak 3:2-t a térkép óvatosságból üresen hagyja, a szövege az azonos számú Targum-vers.
+TARGUM_POTLAS = {('4Móz', 29, 39): [(29, 39), (30, 1)], ('Hós', 1, 11): [(2, 2), (2, 3)],
+                 ('Hós', 11, 11): [(11, 11), (12, 1)], ('Zak', 3, 2): [(3, 2)]}
+
+
+def targum_karoli_kulcson(szov):
+    """A Targum-tábla (`Targum_PD.tsv`: magyar könyvnév, de a forrás, azaz a héber szöveg számozása) a Károli-kulcson
+    (N181): a leképezés a `f17/macula_kk.karoli_mt_terkep`, a kivételek fent; a pár nélküli vers kimarad. Ha a térkép több
+    MT-verset ad, az első mindig marad, a további csak akkor fűződik hozzá (szóközzel), ha egyetlen Károli-versnek sem az
+    első párja: a térkép minden használható sorát összefűzi, ezért hat versnél (1Móz 5:31, 50:22; 2Móz 35:15, 37:13;
+    5Móz 23:24, 23:25) egy másik Károli-vers szövegét is adná."""
+    from f17 import macula_kk as KK
+    mt_versek = {}
+    for k in szov:
+        konyv, _, hely = k.rpartition(' ')
+        f, _, v = hely.partition(':')
+        mt_versek.setdefault(konyv, set()).add((int(f), int(v)))
+    ki, terkep = {}, KK.karoli_mt_terkep(mt_versek)[0]
+    elsok = {(konyv,) + ertek['mt'][0] for (konyv, _, _), ertek in terkep.items() if ertek['mt']}
+    for (konyv, f, v), ertek in terkep.items():
+        if konyv not in mt_versek or (konyv, f) in TARGUM_KIHAGYOTT:
+            continue
+        kezdet = TARGUM_TIZPARANCSOLAT.get((konyv, f))
+        if kezdet and v >= kezdet:
+            parok = [(f, max(kezdet, v - 3))]
+        else:
+            parok = TARGUM_POTLAS.get((konyv, f, v)) or \
+                ertek['mt'][:1] + [p for p in ertek['mt'][1:] if (konyv,) + p not in elsok]
+        reszek = [szov[k] for k in ('%s %d:%d' % (konyv, mf, mv) for mf, mv in parok) if k in szov]
+        if reszek:
+            ki['%s %d:%d' % (konyv, f, v)] = ' '.join(reszek)
     return ki
 
 
@@ -357,18 +401,20 @@ def lxx(a):
             for r in tsv_olvas(os.path.join(GYOKER, 'konkordancia', 'LXX_OS', f)):
                 lxx_os.setdefault(r.get('igehely_karoli', ''), []).append(r)
     betoldott = {(r['strong'], r['igehely']) for r in tabla if r['motivum'] == a.motivum and r['betoldas'] == 'igen'}
-    kezi = {(r['strong'], r['igehely']) for r in tabla
-            if r['motivum'] == a.motivum and r['forras'] == 'lxx' and r['kinyeres'] == 'kezi'}
-    # a betoldás-sor és a kézi LXX-sor nem gépi (a betoldott szónak nincs héber párja a versben)
+    orzott = {(r['strong'], r['igehely']) for r in tabla
+              if r['motivum'] == a.motivum and r['forras'] == 'lxx' and r['kinyeres'] in ORZOTT_KINYERES}
+    # a betoldás-sor és az őrzött (kézi vagy modell-) LXX-sor nem gépi (a betoldott szónak nincs héber párja a versben);
+    # az őrzött pár itt kimarad, lent az `uj` szűrőjében megmarad: a kettő csak együtt ad egyedi kulcsot
     parok_szuksegesek = sorted({(r['strong'], r['igehely']) for r in tabla
                                 if r['motivum'] == a.motivum and r['forras'] in ('targum', 'vulgata') and r['igehely']}
-                               - betoldott - kezi)
+                               - betoldott - orzott)
     # a görög lemmák versgyakorisága a teljes LXX_OS-ben (a Dice-arány nevezőjéhez)
     g_versek = {}
     for hely_, toks in lxx_os.items():
         for g in {t.get('strong') for t in toks if (t.get('strong') or '').isdigit()}:
             g_versek['G%04d' % int(g)] = g_versek.get('G%04d' % int(g), 0) + 1
-    uj = [r for r in tabla if not (r['motivum'] == a.motivum and r['forras'] == 'lxx' and r['kinyeres'] != 'kezi')]
+    uj = [r for r in tabla if not (r['motivum'] == a.motivum and r['forras'] == 'lxx'
+                                   and r['kinyeres'] not in ORZOTT_KINYERES)]
     heber_versek = tahot_versek({h for _, h in parok_szuksegesek})
 
     def dice_heber(strong):

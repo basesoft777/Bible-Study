@@ -85,7 +85,7 @@ adatok külön, az ID-hez kapcsolva:
 ANTROP-003 (Isten képmása)
   ↳ 1Móz 1:26 ↔ Kol 1:15    | Bizonyosság: Magas | Locus a kapcsolatnál: Krisztológia
   ↳ 1Móz 1:26 ↔ Kol 3:10    | Bizonyosság: Magas
-  ↳ 1Móz 1:26 ↔ Ef 4:24     | Bizonyosság: Magas
+  ↳ 1Móz 1:26 ↔ Ef 4:24     | tematikus: az εἰκών (*eikón*) szó nem áll benne
   ↳ 1Móz 1:26 ↔ 2Kor 3:18   | Bizonyosság: Magas
   ↳ 1Móz 1:26 ↔ 1Kor 11:7   | Bizonyosság: Magas
 ```
