@@ -1,6 +1,6 @@
 # KI23.3 A szál — a teljes beírás próbamásolaton
 
-**Lelet: a próbamásolaton 0 elutasított sor (LSJ 255/0, LXX 89/0), mind az 5 utómérés RENDBEN Sefaria-archívum nélkül, a négy szám rendben (lsj 255/255, lsj_uritett 652/652); az olvasói szövegben a Károli-számláló ismert kiesésén kívül 1 mondat változik (ISTENTISZT-001, G1941), ezért a „0 romlott hely” mérce nem teljesül maradéktalanul.** A minőségőr a beírás előtt és után is SÉRÜL.
+**Lelet: a próbamásolaton 0 elutasított sor (LSJ 255/0, LXX 89/0), mind az 5 utómérés RENDBEN Sefaria-archívum nélkül, a négy szám rendben (lsj 255/255, lsj_uritett 652/652); az olvasói szövegben a Károli-számláló ismert kiesésén kívül 1 mondat változik (ISTENTISZT-001, G1941), ezért a „0 romlott hely” mérce nem teljesül maradéktalanul.** A minőségőr a beírás előtt és után is SÉRÜL. *(Az 1–7. szakasz a korábbi körök állapota; a mai számok a 8. szakaszban.)*
 
 `scope=teljes beírás eldobható klónokon (/tmp/…/alC/klon_p1, klon_p4) a claude/f241-ki23-3-szal ágon, a commitolt e147f37c6 és a még nem commitolt szál-fájlok | forras=proba_beiras.py, olvaso_osszevet.py, a lent megnevezett eszközök | ts=2026-12-24` · mérte: claude-sonnet-5-6
 
@@ -171,8 +171,73 @@ A `lxx_fogyasztok.tsv` (13 sor) és a `versmegf_helyek.tsv` (74 sor, 22 fájl) �
 
 ## G1941 (ISTENTISZT-001): kapitányi döntés és a hiányzó sor oka
 
-A kapitány 2026-12-24-i üzenete: „az új mondat elfogadott, mert igaz, a régi hamissá válna; ez nem romlott hely, hanem névvel megadott, várt változás” (DT-F241ka233a). Az `olvaso_osszevet.py` ezt az egy mondatot név szerint várt változásnak veszi; más új szöveg ugyanott továbbra is romlott hely.
+A kapitány 2026-12-24-i üzenete: „az új mondat elfogadott, mert igaz, a régi hamissá válna; ez nem romlott hely, hanem névvel megadott, várt változás” (DT-F241kaa). Az `olvaso_osszevet.py` ezt az egy mondatot név szerint várt változásnak veszi; más új szöveg ugyanott továbbra is romlott hely.
 
 **Miért nincs G1941 LSJ-sor:** a régi LSJ-cella pótszöveg volt („ἐπικαλεìομαι Middle voice from G1909 and G2564”), nem volt mire hivatkozni; LSJ-sora csak az alapigének, a G2564-nek van. **Egy sor nem pótolja:** az `adat/lexikon_hivatkozasok.tsv` LSJ-sora mellé az `adat/forditasok.tsv` `forditas_hu` sora (magyar fordítás) is kell, különben a lapon „fordításra vár” jelenik meg (`lexikon_general.py`, a `FORDITASRA_VAR` ág). A két sort ez a szál nem írja.
 
 `scope=adat/lexikon_hivatkozasok.tsv, adat/forditasok.tsv (LSJ-sorok), konkordancia/LSJ_teljes.tsv G1941, eszkozok/lexikon_general.py | forras=manual (grep, awk, kódolvasás) | ts=2026-12-24`
+
+## 8. Mérés a kapitányi döntések (a, b, c) után
+
+**Lelet: LSJ-csere 254 cella (G2734 kiesett), 0 elutasított sor, 5/5 utómérés RENDBEN, olvasói romlott hely 0; a minőségőr SÉRÜL (M2 4, M4 9, M5 3768).**
+
+`scope=eldobható klónpár a 72c5fb35e + a még nem commitolt szál-fájlokon | forras=proba_beiras.py, olvaso_osszevet.py, teszt_azonossag.py --negy-szam, minoseg.py | ts=2026-12-24` · mérte: claude-sonnet-5-6
+
+| lépés | eredmény |
+|---|---|
+| LSJ-csere / kiürítés / `modul_hash` | 254 / 652 / 906 sor |
+| előtagjavítás a javítótáblán | 9 sor (G0631 G0948 G1920 G1921 G2060 G2607 G2695 G4266 G4267) |
+| LXX / híd / versmegfeleltetés / KH | 89 cella / 2 művelet / 436 sor / 13 732 művelet |
+| olvasói összevetés | romlott 0; a 9 Strong LSJ-szövege, G1941 mondata és 8 lap MEK-mondata névvel megadott várt változás |
+| négy szám | `lsj` angol és olvasó 254/254; `lsj_uritett` angol 652/652 |
+
+### A „MEK … nem erősíti meg” mondatot elvesztő 8 lap (beírás előtt 49 hely, 73 utalás; utána 0)
+
+| motívum | hely | utalás |
+|---|---|---|
+| ALVIL-001 | 19 | 26 |
+| ANTROP-001 | 3 | 5 |
+| HAMART-001 | 5 | 8 |
+| HODIT-001 | 2 | 2 |
+| ISTENTISZT-001 | 5 | 7 |
+| KIRALY-001 | 2 | 2 |
+| TEREMT-001 | 11 | 16 |
+| TEREMT-002 | 2 | 7 |
+
+`scope=adat/elofordulasok.tsv minden motívuma, lexikon_general kh_index/_kh_elvetett | forras=eszkozok/lexikon_general.py (saját mérőszkript a klónon) | ts=2026-12-24`
+`scope=adat/elofordulasok.tsv minden motívuma, lexikon_general kh_index/_kh_elvetett | forras=eszkozok/lexikon_general.py (saját mérőszkript a klónon) | ts=2026-12-24`
+
+### Minőségőr mércénként (lsj és lsj_uritett)
+
+A mérés a rögzített alaphoz (`23692f109712`) képest az egész fát nézi, ezért a `lsj` és `lsj_uritett` láncra ugyanazt adja; a `--lanc` csak azt dönti el, melyik lánc mintájának kell pontosan a mai változásokra sorsoltnak lennie.
+
+| mérce | beírás előtt | beírás után | a mi listánk hibája | alapon is fennáll |
+|---|---|---|---|---|
+| M1 igazolt hely | 0 | 0 | — | (BDB 1 elveszett hivatkozás naplózott okkal) |
+| M2 bájtazonosság | 3 | 4 | +1: a 4 kettőzött KH-sor ((c), elfogadva) | `adat/bdb_forras_jelolt.tsv` 22455 naplón kívüli kulcs és „új tábla napló nélkül”; `adat/szotar_hu_javitas.tsv` 861 kulcs |
+| M3 arány | 0 | 0 | — | — |
+| M4 vak minta | 2 | 9 | 7 láncnak nincs mintája (nem hiba: független ítélő kell) | `bdb_pr`, `listak` mintája hiányzik |
+| M5 szórend | 3768 | 3768 | 0 (a két halmaz tételre azonos) | `bdb_szakasz_hu.tsv` 3685, `forditasok.tsv` 44, `bdb_szakaszok.tsv` 39 |
+
+`scope=elo és uta klón, a minoseg.py mércéi csonkítatlanul | forras=minoseg.py mind_meres (saját mérőszkript, a kód nem módosult) | ts=2026-12-24`. A beírás előtti fán a `--lanc` ezen felül jelzi, hogy a láncnak még nincs naplózott változása; ez a fenti 2-be nincs beleszámolva. A futás kiírja a nem naplóalakú TSV-ket is („figyelem”), ezek nem hibák.
+
+**A lista egy szerkezeti hibája, nem javítva:** a `tobbi/` bemeneti listáinak (`lsj_csere*.tsv`, `lsj_potszoveg_csere.tsv`, `lxx_csere*.tsv`) `tabla` és `kulcs` oszlopa van, ezért a minőségőr naplónak olvassa őket, és `tobbi` nevű láncot képez (995 elem; mind benne van a `lsj`, `lsj_uritett`, `lxx` láncban). Az M2-ben semmit nem takar el (nélkülük is 4), de +1 vak mintát (150 sor) kér. Az oszlopnév a beolvasztó bemeneti alakja, az áthelyezés útvonalakat változtat: a gazda döntése.
+
+### M4: mit kell a független Opus-körnek előállítania
+
+A beírt és commitolt fán (a minta a pontos változáshalmazhoz kötött; bármely későbbi adatváltozás után újra kell sorsolni), láncanként:
+`python eszkozok/minoseg/minoseg.py minta --lanc <lánc> --iro claude-sonnet-5-6` (a naplóinkban nincs `iro` oszlop, ezért az `--iro` kötelező).
+
+| lánc | sor | fájl (`naplok/MINOSEG_meres/`) |
+|---|---|---|
+| `karoli_kh` | 150 | `vak_karoli_kh.tsv` |
+| `lsj` | 150 (kb. 650 KB, hosszú cellák) | `vak_lsj.tsv` |
+| `lsj_uritett` | 150 | `vak_lsj_uritett.tsv` |
+| `lxx` | 89 | `vak_lxx.tsv` |
+| `lxx_hid` | 2 | `vak_lxx_hid.tsv` |
+| `tobbi` | 150 | `vak_tobbi.tsv` |
+| `versmegf_javitas` | 150 | `vak_versmegf_javitas.tsv` |
+
+Formátum (a `minta` adja): `fajl, kulcs, regi, uj, itelet, itelo, megjegyzes, lenyomat, iro`. Az ítélő csak az `itelet` (`jo` vagy `hiba`), `itelo` (nem író: nem a fenti `--iro` érték) és `megjegyzes` mezőt tölti; egyetlen `hiba` is bukás. Ellenőrzés: `minoseg.py ellenoriz --lanc <lánc>`.
+
+**Ettől az M4 még nem lesz zöld:** az eldobható klónon próbaítéletekkel kitöltve a 7 fájlt, az M4-ben pontosan 2 tétel maradt, a `bdb_pr` (2105 soros minta) és a `listak` (317 soros) lánc hiánya; ezek a beírás előtt is hiányoznak, nem a mi láncaink. A próbafájlokat töröltem. A minőségőr egésze az M2 alapon fennálló 3 tétele és az M5 3768 miatt ettől függetlenül SÉRÜL marad.

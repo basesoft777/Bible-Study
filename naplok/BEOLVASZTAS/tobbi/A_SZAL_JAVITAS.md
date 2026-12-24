@@ -33,3 +33,133 @@
 ## Következő lépés
 
 A gazda: diff-átnézés és commit a szál ágán; döntés a 2. és a 7. pontról; az E56 újramérés ütemezése a beírási PR-hez.
+
+---
+
+# Második kör: a kapitányi döntések (a, b, c) és a minőségőr mércénként
+
+**Lelet: a 255 új cellában 10 hibás előtagú kötőjeles alak volt 10 cellában (a kapitány 5-je és 5 további); 9 javítva két tanúval, 1 (G2734) kiesett a listából és nyitott, ezért az LSJ-csere 254 cella. A friss klónos beírás 0 elutasított sorral és 5 RENDBEN utóméréssel fut, az olvasói összevetés 0 romlott hely. A minőségőr SÉRÜL (M2 4, M4 9, M5 3768), és a mi láncaink vak mintájával sem lesz zöld.**
+
+`scope=a munkafa (ág claude/f241-ki23-3-szal, HEAD 72c5fb35e, nem commitolt) és eldobható klónpárja (beírás előtt: elo, beírás után: uta) | forras=proba_beiras.py, olvaso_osszevet.py, a lent megnevezett tesztek, teszt_azonossag.py --negy-szam, minoseg.py függvényei, push_elott.py --lepes E2-E39 | ts=2026-12-24` · modell: claude-sonnet-5-6. Commit, push, PR a munkafában nem történt; `adat/*.tsv` és `konkordancia/*.tsv` a munkafában nem változott; minőségőr-kód és küszöb nem változott. A session a munka közben egyszer tömörült, és egyszer a session-korlát miatt megállt; a klónpár és minden alábbi szám a folytatás utáni, friss futásból való.
+
+## (a) A „MEK … nem erősíti meg” mondatok
+
+- A mondat a beírás előtt 8 motívumnál áll, 49 helyen, 73 utalással; a beírás után 0 motívumnál. Mindegyik motívum befagyasztott lapú.
+
+| motívum | hely | utalás |
+|---|---|---|
+| ALVIL-001 | 19 | 26 |
+| ANTROP-001 | 3 | 5 |
+| HAMART-001 | 5 | 8 |
+| HODIT-001 | 2 | 2 |
+| ISTENTISZT-001 | 5 | 7 |
+| KIRALY-001 | 2 | 2 |
+| TEREMT-001 | 11 | 16 |
+| TEREMT-002 | 2 | 7 |
+
+`scope=adat/elofordulasok.tsv minden motívuma, lexikon_general kh_index/_kh_elvetett | forras=eszkozok/lexikon_general.py (saját mérőszkript a klónon) | ts=2026-12-24`
+- A commitolt lapok közül ma kettőben áll a mondat: `lexikon/HAMART-001_TUDOMANYOS.md:2423`, `lexikon/ISTENTISZT-001_TUDOMANYOS.md:1185` (`scope=lexikon/*.md | forras=grep "nem erősíti meg" | ts=2026-12-24`).
+- `olvaso_osszevet.py` szűkítve: a `kh_elvetett` és `kh_lapgen_elvetett` réteg nem „ismert” egészben, csak a 0-ra eső forrásvers-számláló várt; új `lexikon_kh_mondat` réteg, ahol csak a 8 név szerinti lapon eltűnő mondat várt. Új `teszt_olvaso_osszevet.py` (5 teszt); a régi szkripttel 3 bukik.
+
+## (b) A Perseus-forrás hibás előtagjai
+
+**Módszer.** A 255 új cella minden görög–görög kötőjeles alakja (161 alak 143 cellában): előtag = a kötőjel előtti rész; összevetés ékezet- és hosszúságjel nélkül, ς→σ; címszó = a cella első görög szava kötőjel nélkül. 23 alak előtagja nem a címszó eleje (17 cellában): 13 helyes (G0138, G0573, G1097, G2908, G2909, G3778, G4072; igekötős összetétel, morfémahatár, etimológiai tő), **10 hibás, 10 cellában**.
+
+| Strong | hibás → javított | TAGNT-tanú (hely, lemma) |
+|---|---|---|
+| G0631 | ἀπομαρτύ̆ρ-ττω → ἀπομά-ττω | Luk 10:11, ἀπομάσσω |
+| G0948 | βδελύ̆ρ-ττομαι → βδελύ-ττομαι | Róm 2:22, βδελύσσομαι |
+| G1920 | ἐπιγενν-γίνομαι → ἐπι-γίνομαι | ApCsel 28:13, ἐπιγίνομαι |
+| G1921 | ἐπιγενν-γῑνώσκω → ἐπι-γῑνώσκω | Mt 7:16, ἐπιγινώσκω |
+| G2060 | ἑρμην-ᾶν → Ἑρμ-ᾶν | ApCsel 14:12, Ἑρμῆς |
+| G2607 | καταγηρ-γῑνώσκω → κατα-γῑνώσκω | Gal 2:11, καταγινώσκω |
+| G2695 | κατασυν-σφάττω → κατα-σφάττω | Luk 19:27, κατασφάζω |
+| G4266 | προγεωργ-γίνομαι → προ-γίνομαι | Róm 3:25, προγίνομαι |
+| G4267 | προγεωργ-γῑνώσκω → προ-γῑνώσκω | ApCsel 26:5, προγινώσκω |
+
+A TAGNT lemmáit a `konkordancia/TAGNT_kivonat.tsv`-ben ellenőriztem, nem a felsorolásból vettem át; a tanú a lista `tanuk` mezőjében áll (`TAGNT::hely::igazol::lemma`), a közös beolvasztó elfogadta (elutasított 0). A javítás után: 254 cella, 159 alak, a címszótól eltérő előtagú 13 alak (mind a helyesek).
+
+**Nyitva: G2734.** A `τοῦ-ίζοντος` alak előtagja a névelő; a `κατοπτρ-` beírása a névelőt is érintené, és a két tanú a névelőt nem dönti el. A sort kivettem a listából; ez az én értelmezésem a „ha valamelyik nem áll meg” szabályról, a kapitány megfordíthatja.
+
+**Hova került a javítás** (hogy az újragenerálás ne hozza vissza): a 9+1 sor adata a `lsj_elotag.tsv` bemeneti listában; `eszkozok/lsj_elotag.py` csak olvassa. Használja: `lsj_zaras.py`, `szaraz_proba.py`, `proba_beiras.py` (javítótábla `szoveg`/`indoklas`, és ellenőrzi: javítótábla = beírt cella, 254/254), `lsj_forras_javit.py --keszit` (`a_szovegek.patch`). Az első változat kódbeli szótár volt; azt a folt-kapu (E49) HIBÁ-val jelezte. Az adat listába vitele a kaput zöldre teszi; ha a gazda ezt is javítórétegnek tekinti, döntés kell. A `lsj_csere.tsv` 9 `uj` celláját ugyanazzal a függvénnyel írtam át (a `szaraz_proba.py` a Perseus-XML hiánya miatt nem futott).
+
+**Nem javítottam, kérdés (a szűk meghatározáson kívül: az előtag a címszó eleje, de csonka vagy hosszú):** G0657 `ἀπό-ττω` (ἀποτά-ττω?), G3829 `παν-χεύς` (πανδο-χεύς?), G5071 `τετρᾰκοσι-κάτιοι` (τετρᾰ-κάτιοι?), G5493 `χείμ-ρρους` (hiányzó α?). Ezek `manual` olvasatok.
+
+**Nem vizsgáltam végig:** a javítótábla 255-ön kívüli `perseus_*` sorai (37; ma is látszanak az olvasónak): 6 Strongon 14 jelölt alak (G0633, G2655, G2792, G2910, G3396, G4668), közülük legalább a G0633 `ἀπονευρ-νίπτω` hibásnak látszik.
+
+## (c) A 4 kettőzött Károli-sor (M2 +1)
+
+Név szerinti kivétel, `ok=KH_KETTOZOTT`, művelet `sor_torles`: `kh-00006` Józs 2:15 → Csel 9,2 · `kh-00018` 1Kir 11:11 → 1Kir 6:12 · `kh-09641` 1Kor 7:4 → 1Kor 7:7 · `kh-09685` 1Kor 12:11 → 1Kor 7:7. Ok: a törölt sor kettőzött kulcsú, a minőségőr a kulcsot soronként nem tudja naplózni. A minőségőrnek nincs név szerinti M2-kivétellistája (csak a teljes alap újrarögzítése `--elfogad`-dal, az lazítás volna); semmit nem vettem fel, a mérce HIBA marad.
+
+## Minőségőr mércénként (lsj és lsj_uritett)
+
+A mérés a rögzített alaphoz (`23692f109712`) képest az egész fát nézi, ezért a `lsj` és `lsj_uritett` láncra ugyanazt adja; a `--lanc` csak azt dönti el, melyik lánc mintájának kell pontosan a mai változásokra sorsoltnak lennie.
+
+| mérce | beírás előtt | beírás után | a mi listánk hibája | alapon is fennáll |
+|---|---|---|---|---|
+| M1 igazolt hely | 0 | 0 | — | (BDB 1 elveszett hivatkozás naplózott okkal) |
+| M2 bájtazonosság | 3 | 4 | +1: a 4 kettőzött KH-sor ((c), elfogadva) | `adat/bdb_forras_jelolt.tsv` 22455 naplón kívüli kulcs és „új tábla napló nélkül”; `adat/szotar_hu_javitas.tsv` 861 kulcs |
+| M3 arány | 0 | 0 | — | — |
+| M4 vak minta | 2 | 9 | 7 láncnak nincs mintája (nem hiba: független ítélő kell) | `bdb_pr`, `listak` mintája hiányzik |
+| M5 szórend | 3768 | 3768 | 0 (a két halmaz tételre azonos) | `bdb_szakasz_hu.tsv` 3685, `forditasok.tsv` 44, `bdb_szakaszok.tsv` 39 |
+
+`scope=elo és uta klón, a minoseg.py mércéi csonkítatlanul | forras=minoseg.py mind_meres (saját mérőszkript, a kód nem módosult) | ts=2026-12-24`. A beírás előtti fán a `--lanc` ezen felül jelzi, hogy a láncnak még nincs naplózott változása; ez a fenti 2-be nincs beleszámolva. A futás kiírja a nem naplóalakú TSV-ket is („figyelem”), ezek nem hibák.
+
+**A lista egy szerkezeti hibája, nem javítva:** a `tobbi/` bemeneti listáinak (`lsj_csere*.tsv`, `lsj_potszoveg_csere.tsv`, `lxx_csere*.tsv`) `tabla` és `kulcs` oszlopa van, ezért a minőségőr naplónak olvassa őket, és `tobbi` nevű láncot képez (995 elem; mind benne van a `lsj`, `lsj_uritett`, `lxx` láncban). Az M2-ben semmit nem takar el (nélkülük is 4), de +1 vak mintát (150 sor) kér. Az oszlopnév a beolvasztó bemeneti alakja, az áthelyezés útvonalakat változtat: a gazda döntése.
+
+## M4: mit kell a független Opus-körnek előállítania
+
+A beírt és commitolt fán (a minta a pontos változáshalmazhoz kötött; bármely későbbi adatváltozás után újra kell sorsolni), láncanként:
+`python eszkozok/minoseg/minoseg.py minta --lanc <lánc> --iro claude-sonnet-5-6` (a naplóinkban nincs `iro` oszlop, ezért az `--iro` kötelező).
+
+| lánc | sor | fájl (`naplok/MINOSEG_meres/`) |
+|---|---|---|
+| `karoli_kh` | 150 | `vak_karoli_kh.tsv` |
+| `lsj` | 150 (kb. 650 KB, hosszú cellák) | `vak_lsj.tsv` |
+| `lsj_uritett` | 150 | `vak_lsj_uritett.tsv` |
+| `lxx` | 89 | `vak_lxx.tsv` |
+| `lxx_hid` | 2 | `vak_lxx_hid.tsv` |
+| `tobbi` | 150 | `vak_tobbi.tsv` |
+| `versmegf_javitas` | 150 | `vak_versmegf_javitas.tsv` |
+
+Formátum (a `minta` adja): `fajl, kulcs, regi, uj, itelet, itelo, megjegyzes, lenyomat, iro`. Az ítélő csak az `itelet` (`jo` vagy `hiba`), `itelo` (nem író: nem a fenti `--iro` érték) és `megjegyzes` mezőt tölti; egyetlen `hiba` is bukás. Ellenőrzés: `minoseg.py ellenoriz --lanc <lánc>`.
+
+**Ettől az M4 még nem lesz zöld:** az eldobható klónon próbaítéletekkel kitöltve a 7 fájlt, az M4-ben pontosan 2 tétel maradt, a `bdb_pr` (2105 soros minta) és a `listak` (317 soros) lánc hiánya; ezek a beírás előtt is hiányoznak, nem a mi láncaink. A próbafájlokat töröltem. A minőségőr egésze az M2 alapon fennálló 3 tétele és az M5 3768 miatt ettől függetlenül SÉRÜL marad.
+
+## Egyéb javítások ebben a körben
+
+- A két értelmét vesztett mondat (`ELLENOR_A.md` 3. tétel, átadó) visszaállítva, `szamkiosztas-kihagy` jelöléssel; az E26-ban a két fájl nem szerepel.
+- Folt-átfedés: a README-rész kikerült az `a_szovegek.patch`-ből; a `proba_beiras.py` a foltokat egy bemenetben ellenőrzi és alkalmazza (mind vagy semmi). Új `AtfedoFoltok` teszt (2), a régi szkripttel bukik.
+- `lsj_forras_javit.py` docstringje a beírás utáni állapothoz igazítva (`a_szovegek.patch`).
+- `teszt_listakeszitok.py` a beírt fán bukott (a `lsj_zaras.py` a már javított javítótáblából vette a nyers Perseus-szöveget); javítva (`lsj_elotag.nyers`), utána 2/2.
+- **Döntéssorok átnevezve:** a kért „ka233a–d” végű jelölésekben betű után szám áll, ezt az E26 érvénytelennek veszi (a számkiosztás nem ismerné fel). Az új helyőrzők sorban: a → `DT-F241kaa` (G1941), b → `DT-F241kab` ((a) döntés), c → `DT-F241kac` ((b) döntés), d → `DT-F241kad` ((c) döntés). A beírt `indok`/`indoklas` szövegbe döntésszám nem kerül (E32).
+
+## Ellenőrzések a végleges állapoton (friss beírás a klónon)
+
+| mérés | beírás után |
+|---|---|
+| `proba_beiras.py --ir` | kód 0; LSJ 254/0, kiürítés 652/0, LXX 89/0, 5 utómérés RENDBEN (a `SEFARIA_BDB` idézet-visszakeresés archívum híján kimarad) |
+| `olvaso_osszevet.py` | romlott hely 0. Várt, névvel: a 9 előtagos Strong három LSJ-rétegben, ISTENTISZT-001 (G1941), a 8 lap MEK-mondata, a számlálók 0-ra esése |
+| `teszt_sornaplok`, `teszt_sornaplo`, `teszt_kereszthiv` | 10, 11, 49 OK |
+| `adatvedelem_tesztek.py` (`GITHUB_ACTIONS=true`), `ellenoriz.py` | kód 0 |
+| `teszt_beolvaszto`, `teszt_folt_kapu`, `teszt_versmegf_javitas`, `teszt_karoli_kh_mek`, `teszt_lsj_forras_javit` | 118 (0 hiba), 60, 55, 67, 27 OK |
+| `teszt_listakeszitok`, `teszt_azonossag_egyseg`, `teszt_proba_beiras`, `teszt_lsj_elotag`, `teszt_olvaso_osszevet` | 2, 79 (4 kihagyva), 5, 7, 5 OK |
+| `lsj_forras_javit.py --ellenoriz`, `versmegf_zar.py --ellenoriz` | kód 0 |
+| négy szám, `lsj` / `lsj_uritett` | angol 254/254 és olvasó 254/254 / angol 652/652, olvasó `-` 652; mindkettő 1-es kóddal a minőségőr miatt |
+| `teszt_elszamolas.py` | 4 HIBA; teljesség 69; visszaellenőrzés 1791 eltérés (beírás előtt 1789). A +2 a `naplok/LSJ_B_DONTESEK_2026-11-24.tsv` G0631 és G0948 sora: a tárolt `ELSZAMOLAS_meres/sorok.tsv` a hibás előtagot hordozza |
+| `helyorzo_atiras.py --proba` | nincs átírandó |
+| `push_elott.py --lepes E2-E39` | E26, E32, E49: 0 HIBA; **E16 (1) és E56 (3) HIBA**, mindkettő a változtatásaim előtti `e2e2f142b` commiton is bukik |
+
+## Ami nem sikerült, vagy figyelmet kér
+
+1. A minőségőr nem zöld, és a mi láncaink vak mintájával sem lesz az (M2 alapon 3 + 1, M4 `bdb_pr` és `listak`, M5 3768).
+2. G2734 nyitva, a listán kívül; 4 gyanús csonka alak (G0657, G3829, G5071, G5493) és a 255-ön kívüli javítótábla-sorok nincsenek eldöntve.
+3. A `tobbi/` bemeneti listáit a minőségőr naplónak olvassa (+150 soros vak minta).
+4. `teszt_elszamolas.py` piros (a head-en is), és 2 eltéréssel több; a tárolt elszámolást nem generáltam újra.
+5. E16 (a PR címébe `[ELLENŐRZŐ]` kell) és E56 (lapszintű hibaszám-újramérés, lapgenerálás) a beírási PR előtt rendezendő.
+6. Nem futott: Perseus-XML-ellenőrzés (`szaraz_proba.py`, nincs XML), Sefaria-archívumos utómérés, az első kör „46 további CI-teszt” köre.
+7. Az előtagjavítás adata listába került (E49 miatt), és a döntés-helyőrzők neve megváltozott: mindkettő a gazda jóváhagyását érdemli.
+
+## Következő lépés
+
+A gazda: diff-átnézés és commit; a G2734 és a 4 gyanús alak eldöntése; a független Opus vak minta a commitolt, beírt fára; E16 és E56 a beírási PR-ben.
