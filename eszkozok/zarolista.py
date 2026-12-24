@@ -42,6 +42,7 @@ if hasattr(sys.stderr, 'reconfigure'):
 ITT = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(ITT)
 sys.path.insert(0, ITT)
+import lxx_strong_javitas  # noqa: E402  (a nyers LXX-híd útvonala; a zárólista a tábla tartalmát nem olvassa)
 import push_elott  # noqa: E402  (a modul-említés felismerése: `gyors_tesztek`)
 
 ATMENT, BUKOTT, NEM_MERHETO, KIHAGYVA = 'ÁTMENT', 'BUKOTT', 'NEM MÉRHETŐ', 'KIHAGYVA'
@@ -55,7 +56,7 @@ LANCOK = {
         'mappa': 'naplok/BEOLVASZTAS/tobbi',
         'tablak': ['konkordancia/LSJ_teljes.tsv', 'konkordancia/Karoli_kereszthivatkozasok.tsv',
                    'konkordancia/Karoli_KH_javitott.tsv', 'konkordancia/Karoli_versmegfeleltetes.tsv',
-                   'adat/kulso/lxx_bridge.tsv', 'adat/lsj_forras_javitas.tsv', 'adat/lxx_strong_javitas.tsv',
+                   lxx_strong_javitas.BRIDGE.replace(os.sep, '/'), 'adat/lsj_forras_javitas.tsv', 'adat/lxx_strong_javitas.tsv',
                    'adat/javitosor_ok.tsv'],
         'tesztek': ['naplok/BEOLVASZTAS/tobbi/teszt_*.py', 'eszkozok/teszt_karoli_kh_mek.py',
                     'eszkozok/teszt_versmegf_javitas.py', 'eszkozok/teszt_lsj_forras_javit.py'],
