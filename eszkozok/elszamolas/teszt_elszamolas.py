@@ -333,6 +333,26 @@ def hianyzo_tabla(jegy, prof, sorok, tarolt):
         shutil.rmtree(d, ignore_errors=True)
 
 
+def t9_megszunt_jelentes(jegy, prof, sorok, tarolt):
+    """A megszűnt javítótábla mellett a jelentés „nem mért”-et ír, nem 0 sort; a régi fán (a tábla megvan) a darabot."""
+    import jelentes
+    d = tempfile.mkdtemp(prefix='elszamolas_megszunt_')
+    try:
+        ures_bdb_tablak(d)
+        ir(os.path.join(d, 'adat', 'bdb_szakaszok.tsv'), [['strong', 'sorszam', 'szoveg'], ['H9999', '1', 'x']])
+        cim, megszunt = '### Nem eldöntött javítósor-megfeleltetés', 'adat/bdb_forras_javitas.tsv'
+        regi = '\n'.join(jelentes.masodik_kor_szakasz(d, [], 'scope=%s')).split(cim)[1]
+        all_('0 sor:' in regi and 'Tárgytalan' not in regi, 'megszűnt: a meglévő táblánál nincs darab: %s' % regi)
+        os.remove(os.path.join(d, *megszunt.split('/')))
+        with contextlib.redirect_stderr(io.StringIO()) as ki:
+            uj = '\n'.join(jelentes.masodik_kor_szakasz(d, [], 'scope=%s')).split(cim)[1]
+        all_('Tárgytalan, nem mért' in uj and '0 sor' not in uj and 'scope=adat/bdb_szakaszok.tsv' in uj,
+             'megszűnt: a jelentés nem nevezi meg, hogy nem mért: %s' % uj)
+        all_('JELZÉS' in ki.getvalue(), 'megszűnt: nincs jelzés a stderr-en')
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
 def t8_regi_hely(jegy, prof, sorok, tarolt):
     """A kihagyott-listában nem hiba a sor, ha a régi igehely a héber számozásban létezik, és a Strong-szó ott áll."""
     ctx = E.Kornyezet(E.REPO)
@@ -517,7 +537,7 @@ def k2_jelentes(jegy, prof, sorok, tarolt):
 
 TETELEK = (hianyzo_tabla, t1_d62, t2_szakasz, t3_bdb_mutato, t4_mar_kezelt, t6_azonos, t7_jelolt,    # az 5. a `rontasok`
            k2_nyitott, k2_nem_letezo, k2_felulir, k2_jelentes,
-           t8_regi_hely)
+           t8_regi_hely, t9_megszunt_jelentes)
 
 
 # (e) független próba: javítások, amelyekről a git-történetből tudható, hogy az adatban vannak (proba.py)

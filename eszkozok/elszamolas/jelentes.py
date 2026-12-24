@@ -223,19 +223,29 @@ def ellenor_szakasz(gyoker, sorok, egy, elsz, ki_mappa, prov):
 def masodik_kor_szakasz(gyoker, sorok, prov):
     """A 2. ellenőri kör tételei, és név szerint a kétséges javítósor-megfeleltetések."""
     ks = E.ketseges_sorok(sorok, E.Kornyezet(gyoker))
-    L = ['', '## 2. ellenőri kör (`ellenor.md`, „2. kör”) — mi lett vele', '',
-         '1. **Nyitott hely** — javítva: a `jelolt_marad` sor csak akkor zár ki, ha ugyanarra a szakaszra és előfordulásra '
-         'nincs a záró írásjeltől eltekintve azonos alakú `javitva` sor.',
-         '2. **Nem létező versek** — javítva: minden lánc BDB-szótárú sora számít. A korábbi 164 / 144 eltérés levezetése: '
-         '`nem_letezo_elteres.md`.',
-         '3. **Felülírás más helyről** — javítva: a szakasz és az előfordulás egyezzen, ahol mindkét sor megadja.', '',
-         '### Nem eldöntött javítósor-megfeleltetés', '',
-         prov % 'adat/bdb_forras_javitas.tsv: a szakaszban több előfordulásban nyitott futam', '',
-         'A futam a szakaszban többször áll, és nem minden előfordulásához van `javitva` sor, ezért nem döntöttük el, '
-         'hogy a sor javítása bent van-e: a nyitott sor érvényes marad, a `javitoreteg` üres. %d sor:' % len(ks), '']
-    return L + tabla(['tábla', 'sorkulcs', 'szakasz', 'előfordulás', 'osztály', 'ok'],
-                     [[s.tabla, E.cella(s.sorkulcs()).replace('|', ' · '), s.szakasz, E.elofordulas(s), s.osztaly, s.alfaj]
-                      for s in ks])
+    tabla_ = 'adat/bdb_forras_javitas.tsv'
+    if os.path.isfile(os.path.join(gyoker, tabla_)):
+        fej = [prov % (tabla_ + ': a szakaszban több előfordulásban nyitott futam'), '',
+               'A futam a szakaszban többször áll, és nem minden előfordulásához van `javitva` sor, ezért nem döntöttük el, '
+               'hogy a sor javítása bent van-e: a nyitott sor érvényes marad, a `javitoreteg` üres. %d sor:' % len(ks), '']
+    else:
+        fej = [prov % ', '.join(E.MEGSZUNT_TABLAK[tabla_]), '',
+               'Tárgytalan, nem mért: a `%s` megszűnt, a javításai a szótárszövegben állnak. A bevitelt az angol és a '
+               'magyar réteg közvetlenül méri; javítósor, amelyet meg kellene feleltetni, nincs.' % tabla_]
+        return masodik_kor_fej() + fej
+    return masodik_kor_fej() + fej + tabla(
+        ['tábla', 'sorkulcs', 'szakasz', 'előfordulás', 'osztály', 'ok'],
+        [[s.tabla, E.cella(s.sorkulcs()).replace('|', ' · '), s.szakasz, E.elofordulas(s), s.osztaly, s.alfaj] for s in ks])
+
+
+def masodik_kor_fej():
+    return ['', '## 2. ellenőri kör (`ellenor.md`, „2. kör”) — mi lett vele', '',
+            '1. **Nyitott hely** — javítva: a `jelolt_marad` sor csak akkor zár ki, ha ugyanarra a szakaszra és előfordulásra '
+            'nincs a záró írásjeltől eltekintve azonos alakú `javitva` sor.',
+            '2. **Nem létező versek** — javítva: minden lánc BDB-szótárú sora számít. A korábbi 164 / 144 eltérés levezetése: '
+            '`nem_letezo_elteres.md`.',
+            '3. **Felülírás más helyről** — javítva: a szakasz és az előfordulás egyezzen, ahol mindkét sor megadja.', '',
+            '### Nem eldöntött javítósor-megfeleltetés', '']
 
 
 def fajl_sorszam(gyoker, jegy, mintak):
