@@ -1,0 +1,27 @@
+diff --git a/eszkozok/azonossag/meres.py b/eszkozok/azonossag/meres.py
+index 7c143b3..0dae1c6 100644
+--- a/eszkozok/azonossag/meres.py
++++ b/eszkozok/azonossag/meres.py
+@@ -237,7 +237,8 @@ class Fa:
+         L = self.lap()
+         s, K = L['Strong'](strong), L['K']
+         bek = K.Bekezdes([L['KL']._jelolt(L['k'], s, szoveg)])
+-        K.forrasjavitas(bek, strong, L['g'].javitasok)
++        if hasattr(K, 'forrasjavitas'):      # a KI23.9 után a javítás az adatban van, a lap-láncnak nincs ilyen lépése
++            K.forrasjavitas(bek, strong, L['g'].javitasok)
+         K.izolal(bek)
+         K.karoli_szamozas(bek, self.terkep(strong) if terkep is None else terkep, L['karoli'], L['b'], s)
+         K.takaritas(bek)
+diff --git a/eszkozok/azonossag/minta.py b/eszkozok/azonossag/minta.py
+index 70f0213..422431f 100644
+--- a/eszkozok/azonossag/minta.py
++++ b/eszkozok/azonossag/minta.py
+@@ -52,6 +52,8 @@ def kartya_szavak(lap):
+ def szamozas(lista):
+     e = T.mero(T.REPO, {'szamozas': True})['szamozas']
+     print('BDB-szócikk: %d, a cikk nem renderelhető: %d' % (e['strongok'], len(e['hibak'])))
++    if len(e['hibak']) * 100 > e['strongok']:       # a mérő hibája soha nem adhat néma nullát
++        raise SystemExit('HIBA: a szócikkek több mint 1%%-a nem renderelhető, a számok nem érvényesek; pl. %s' % e['hibak'][:3])
+     halmazok = [('minden BDB-szócikk', None)] + [('%s 4.2 kártyák' % lap, kartya_szavak(lap)) for lap in LAPOK]
+     for nev, szavak in halmazok:
+         s = [x for x in e['sorok'] if szavak is None or x[0] in szavak]
