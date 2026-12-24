@@ -314,6 +314,7 @@ def futtat():
     IT = iteletek()
     hasznalt = set()
     nyitott, sorok, c = [], [], C()
+    sorrend_uj = {(d['strong'], d['sorszam'], d['mai'], d['uj']) for d in itt('sorrend_valtozas.tsv') if d['uj_irhato']}
     fedett, kimaradt_cella = [], []
     ki239 = collections.defaultdict(list)
     lista = 'naplok/BEOLVASZTAS/bdb_pr/listak/vegso_valtozasok_2.tsv'
@@ -348,6 +349,10 @@ def futtat():
             continue
         if d['csoport'] in BUKOTT:
             nyit(BUKOTT[d['csoport']])
+            continue
+        if d['csoport'].startswith('SZ') and (d['strong'], d['sorszam'], d['regi'], d.get('egyesitett', (d['uj'],))[0]) in sorrend_uj \
+                and not any(x[0] == 'igazolt' for x in it):
+            nyit('a sorrendjavítás után új')
             continue
         if d['csoport'] == 'SZ87' and not any(x[0] == 'igazolt' for x in it):
             nyit('a DT445 gyanús sora: tételes ítélet kell')
@@ -450,6 +455,10 @@ def futtat():
         raise SystemExit('HIBA: a feloldás negyven kör után sem egyezik')
     for kk in [kk for kk, x in cellak.items() if not x[1]]:
         del cellak[kk]
+    hiba = orokles_javit(cellak, nyitott, c)
+    assert not hiba, hiba
+    for kk in [kk for kk, x in cellak.items() if not x[1]]:
+        del cellak[kk]
     # beolvasztó-alak: cellánként hátulról előre, a k/n a köztes szövegen számolva, visszajátszással ellenőrizve
     ujak = {}
     for (t, k), (szoveg, L) in cellak.items():
@@ -545,6 +554,131 @@ def feloldas(cellak, IT):
                     ki.append((('adat/bdb_szakaszok.tsv', k), 'az egész szócikk feloldása: ' + baj, i))
                     break
     return ki
+
+
+# ---------------------------------------------------------------- magyar könyvöröklés
+# a „28:29” → „28, 29” (két fejezet) kézi sorok: itt a hivatkozások száma szándékosan változik
+KETFEJEZET = ('H2091', 'H2574', 'H5456', 'H6622')
+
+
+KONYVNEV = re.compile(r'(?<![\w])(?:%s|[1-4]?[ ]?[A-Z][a-z]+)(?![\w])' % '|'.join(map(re.escape, KONYVEK)))
+
+
+def angol_feloldas(strong, ujszovegek):
+    """[(szakasz, (c, v), könyv)] az egész szócikkben, a `ujszovegek` {sorszám: szöveg} cseréivel."""
+    s, hat = '', []
+    for n, d in szakaszok()[strong].items():
+        # a héber szóhoz tapadt számot („הָרִאשֹׁנִים17:3”) a felismerő nem látja: az öröklés méréséhez szóköz kerül elé
+        t = re.sub('(?<=[\u0591-\u05f4])(?=\\d)', ' ', B.lapit(ujszovegek.get(n, d['szoveg'])))
+        s += ' ' if s else ''
+        hat.append((len(s), n))
+        s += t
+    return [(next(n for a, n in reversed(hat) if a <= r['poz']), (r['c'], r['v']), r['konyv']) for r in B.hivatkozasok(s)]
+
+
+def par_szerint(a, b):
+    """{index a-ban: index b-ben} az azonos (fejezet, vers) egymáshoz igazított hivatkozásokra."""
+    return {m.a + i: m.b + i for m in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks()
+            for i in range(m.size)}
+
+
+def orokles_hibak(regi, uj, jel, en):
+    """Azok a nem célzott magyar hivatkozások, amelyek a cserék után más könyvet örökölnek, mint előttük, és a párosított
+    angol hivatkozás sem az új könyvet adja. Ha a régi (örökölt) hely nem létező vers, az új pedig létezik, az nem hiba: a régi
+    könyv kiírása nem létező helyet írna a lapra. → [(a régi szövegbeli hivatkozás, az új könyv)]"""
+    A, Bu = hu_lista(regi), hu_lista(uj)
+    P = par_szerint([x[1:3] for x in A], [x[1:3] for x in Bu])
+    E = [x for x in en if not jel.startswith('sz') or x[0] == jel[2:]]
+    Q = par_szerint([x[1:3] for x in Bu], [x[1] for x in E])
+    return [(A[i], Bu[j][0]) for i, j in sorted(P.items())
+            if A[i][0] != Bu[j][0] and not Bu[j][6] and not (j in Q and E[Q[j]][2] == Bu[j][0])
+            and not (A[i][:3] not in macula() and Bu[j][:3] in macula())]
+
+
+def hu_kulcs(k):
+    d = dict(x.split('=', 1) for x in k.split('|'))
+    return d['strong'], d['jelentes_szam']
+
+
+def angol_ujak(cellak, strong):
+    ki = {}
+    for (t, k), (szoveg, L) in cellak.items():
+        if t.endswith('bdb_szakaszok.tsv'):
+            d = dict(x.split('=', 1) for x in k.split('|'))
+            if d['strong'] == strong:
+                ki[d['sorszam']] = alkalmaz(szoveg, [x[:3] for x in L if x])
+    return angol_feloldas(strong, ki)
+
+
+def orokles_maradek(cellak):
+    """[(kulcs, hivatkozás, új könyv)] a magyar cellákban a cserék után; a két fejezetes sorokon kívül a hivatkozások száma
+    sem változhat."""
+    ki, EN = [], {}
+    for (t, k), (szoveg, L) in cellak.items():
+        if not t.endswith('forditasok.tsv') or not L:
+            continue
+        strong, jel = hu_kulcs(k)
+        uj = alkalmaz(szoveg, [x[:3] for x in L])
+        if len(hu_lista(szoveg)) != len(hu_lista(uj)):
+            assert strong in KETFEJEZET, ('a magyar hivatkozások száma változik', k, len(hu_lista(szoveg)), len(hu_lista(uj)))
+        if strong not in EN:
+            EN[strong] = angol_ujak(cellak, strong)
+        ki += [(k, h, konyv) for h, konyv in orokles_hibak(szoveg, uj, jel, EN[strong])]
+    return ki
+
+
+def orokles_javit(cellak, nyitott, c):
+    """A könyvnevet cserélő magyar csere a következő puszta számot is magába vonja, kiírt régi könyvnévvel; ha a szám nem a
+    csere utáni első hivatkozás, külön csere írja ki (ugyanazzal a tanúval). Ami így sem oldható meg, annak a fő cseréje
+    (angol és magyar) együtt nyitva marad. → a megmaradt hibák listája (üres kell legyen)."""
+    megjegyzes = 'a következő hivatkozás könyve kiírva'
+    db = C()
+    for _kor in range(30):
+        baj = orokles_maradek(cellak)
+        if not baj:
+            break
+        latott = set()
+        for k, h, ujkonyv in baj:
+            if k in latott:
+                continue                        # cellánként a legelső; a többi ezzel rendeződhet
+            latott.add(k)
+            L = cellak['adat/forditasok.tsv', k][1]
+            szoveg = cellak['adat/forditasok.tsv', k][0]
+            elotte = [i for i, x in enumerate(L) if x[0] + len(x[1]) <= h[4]]
+            # a könyvet a legutóbbi könyvnevet változtató csere adja át; a közbeeső (pl. szórend-) csere nem a gazdája
+            konyves = [i for i in elotte if KONYVNEV.findall(L[i][1]) != KONYVNEV.findall(L[i][2])]
+            if not konyves:
+                raise SystemExit('HIBA: az öröklés nem a cella cseréjéből jön: %s %s' % (k, h))
+            i = max(konyves, key=lambda i: L[i][0])
+            p, r, u, d = L[i]
+            kozbe = any(p < L[x][0] < h[4] for x in elotte)
+            szam = szoveg[h[4]:h[5]]
+            atfed = any(x[0] < h[5] and h[4] < x[0] + len(x[1]) for x in L)
+            koztes = [x for x in hu_lista(szoveg) if x[4] >= p + len(r) and x[4] < h[4]]
+            d2 = d if d.get('konyv_kiirva') else dict(d, indok='%s; %s' % (d['indok'], megjegyzes), konyv_kiirva=True)
+            if h[0] is None or atfed:
+                nyit_egyutt(cellak, d, nyitott, c)
+                db['együtt nyitva'] += 1
+                break
+            if not koztes and not kozbe and h[4] - (p + len(r)) <= 120:
+                L[i] = (p, szoveg[p:h[5]], u + szoveg[p + len(r):h[4]] + h[0] + ' ' + szam, d2)
+                db['összevonva'] += 1
+            else:
+                L.append((h[4], szam, h[0] + ' ' + szam, d2))
+                db['külön csere'] += 1
+    print('  magyar könyvöröklés:', dict(db))
+    return orokles_maradek(cellak)
+
+
+def nyit_egyutt(cellak, d, nyitott, c):
+    azon = ('csoport', 'strong', 'sorszam', 'k', 'regi', 'uj')
+    for kk, (sz, L) in cellak.items():
+        cellak[kk][1] = [x for x in L if not all(x[3][a] == d[a] for a in azon)]
+    nyitott.append([d['csoport'], d['strong'], d['sorszam'], d['k'], d['regi'], d['uj'],
+                    'a magyar könyvöröklés nem rendezhető', d['tanuk'], d['indok']])
+    c[d['csoport'], 'nyitott', 'a magyar könyvöröklés'] += 1
+    c[d['csoport'], 'írható', d['hu']] -= 1
+    c[d['csoport'], 'írható', 'a KI23.9 végső listája is írja' if d['atf'] else 'a KI23.9 végső listáján kívül'] -= 1
 
 
 def hatas(cellak, ujak):

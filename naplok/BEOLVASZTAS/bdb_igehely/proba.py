@@ -1,10 +1,16 @@
-"""proba.py — a KI23.5 próbamásolata: eldobható klónon a két folt, a beolvasztás és az utána futó lépések (F241).
+"""proba.py — a KI23.5 próbamásolata: eldobható klónon a foltok, a beolvasztás és az utána futó lépések (F241).
 
-  python naplok/BEOLVASZTAS/bdb_igehely/proba.py
+  python naplok/BEOLVASZTAS/bdb_igehely/proba.py [--tilto]
+
+Lépések: a `mert_tanuk` és a `beolvaszt_egyenkent` folt, `beolvaszt` (próba, majd `--ir`), `hu_illeszt.py`, a
+`szotar_hu_javitas` folt (előtte-utána a nem illő BDB-javítósorok száma), `bdb_vers_jelentes.py`; utána párhuzamosan az
+utómérés két módja, a `teszt_beolvaszto.py` minden tesztje (tesztenként külön folyamat) és az `osszevet_ki235.py`.
+`--tilto`: a külön engedélyhez kötött `tilto_lekerult` és `szotar_hu_javitas_tilto` folt és a `csere/ki23_5_tilto.tsv` is (alapból nincs benne); külön
+mappában (`proba_tilto`) fut.
 
 A klón a `$KI235_SCRATCH/proba/klon` mappába kerül; törölni csak azt törli, amelyet ez a szkript hozott létre
-(`$KI235_SCRATCH/proba/.ki235_proba` jelölőfájl). A munkafa e mappájának mai állapota átmásolódik a klónba. Az eredeti
-repóba nem ír. Napló: `$KI235_SCRATCH/proba.log`; a végén az elutasított sorok okkódonként, név szerint."""
+(`.ki235_proba` jelölőfájl). A munkafa e mappájának mai állapota átmásolódik a klónba. Az eredeti repóba nem ír. Napló:
+`$KI235_SCRATCH/proba.log`; a végén az elutasított sorok okkódonként, név szerint."""
 import collections
 import concurrent.futures
 import os
@@ -21,27 +27,19 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 from kozos import ITT, REPO, SCRATCH, TS, tsv
 
-MAPPA = os.path.join(SCRATCH, 'proba')
+TILTO = '--tilto' in sys.argv[1:]
+MAPPA = os.path.join(SCRATCH, 'proba_tilto' if TILTO else 'proba')
 KLON = os.path.join(MAPPA, 'klon')
 JELOLO = os.path.join(MAPPA, '.ki235_proba')
-NAPLO = os.path.join(SCRATCH, 'proba.log')
+NAPLO = MAPPA + '.log'
 REL = 'naplok/BEOLVASZTAS/bdb_igehely'
-UJ_TESZTEK = ['test_y1_mert_tanu', 'test_y3b_lsj_perseus_magaban', 'test_y3c_lsj_vak_itelet', 'test_y3d_egyenkent_atnezett',
-              'test_y3e_magyar_mert_par', 'test_y4_valodi_mert_jegyzek']
+ALAP_OSSZEVET = 'af58be493'
 
 
 def fut(nev, *args, cwd=KLON):
     t = time.time()
     r = subprocess.run(list(args), cwd=cwd, capture_output=True, text=True, encoding='utf-8')
     return nev, r.returncode, r.stdout + r.stderr, time.time() - t
-
-
-def naploz(f, x):
-    nev, kod, ki, t = x
-    f.write('\n===== %s | kód %d | %.0f s\n%s' % (nev, kod, t, ki))
-    f.flush()
-    print('  %s: kód %d (%.0f s)' % (nev, kod, t))
-    return kod
 
 
 def klonoz():
@@ -52,13 +50,21 @@ def klonoz():
     os.makedirs(MAPPA)
     with open(JELOLO, 'w', encoding='utf-8') as f:
         f.write('proba.py\n')
-    for a in (['git', 'clone', '-q', '--shared', REPO, KLON],):
-        subprocess.run(a, check=True)
+    subprocess.run(['git', 'clone', '-q', '--shared', REPO, KLON], check=True)
     fej = subprocess.run(['git', '-C', REPO, 'rev-parse', 'HEAD'], capture_output=True, text=True, check=True).stdout.strip()
     subprocess.run(['git', '-C', KLON, 'checkout', '-q', '--detach', fej], check=True)
     shutil.rmtree(os.path.join(KLON, REL))
     shutil.copytree(os.path.join(REPO, REL), os.path.join(KLON, REL), ignore=shutil.ignore_patterns('__pycache__'))
     return fej
+
+
+def nem_illo():
+    """A BDB-javítósorok, amelyek hibás alakja nem pontosan egyszer áll a magyar szakaszban (a lapgen ennél megáll)."""
+    hu = {(d['strong'], d['sorszam']): d['szoveg_hu'] for d in tsv(os.path.join(KLON, 'adat', 'bdb_szakasz_hu.tsv'))}
+    return ['%s/%s „%s” (%d)' % (d['strong'], d['kulcs'], d['hibas_alak'][:40],
+                                 hu.get((d['strong'], d['kulcs']), '').count(d['hibas_alak']))
+            for d in tsv(os.path.join(KLON, 'adat', 'szotar_hu_javitas.tsv'))
+            if d['szotar'] == 'BDB' and hu.get((d['strong'], d['kulcs']), '').count(d['hibas_alak']) != 1]
 
 
 def okkodok(ut):
@@ -70,47 +76,67 @@ def okkodok(ut):
 def futtat():
     fej = klonoz()
     elut = os.path.join(MAPPA, 'elutasitott.tsv')
-    csere = REL + '/csere/ki23_5.tsv'
     B = [sys.executable, '-B', 'eszkozok/beolvaszto/beolvaszt.py']
-    kodok = {}
+    listak = [REL + '/csere/ki23_5.tsv'] + ([REL + '/csere/ki23_5_tilto.tsv'] if TILTO else [])
+    kodok, ki = {}, {}
     with open(NAPLO, 'w', encoding='utf-8', newline='\n') as f:
-        f.write('# KI23.5 próbamásolat | alap=%s | ts=%s\n' % (fej, TS))
+        f.write('# KI23.5 próbamásolat | alap=%s | ts=%s | tilto=%s\n' % (fej, TS, TILTO))
 
-        def lep(*a, **kw):
-            x = fut(*a, **kw)
-            kodok[x[0]] = naploz(f, x)
-            return x
-        for p in ('mert_tanuk', 'beolvaszt_egyenkent'):
-            lep('folt ' + p, 'git', 'apply', '--whitespace=nowarn', '%s/folt/%s.patch' % (REL, p))
-            if kodok['folt ' + p]:
-                raise SystemExit('MEGÁLLT: a folt nem illik')
-        with concurrent.futures.ThreadPoolExecutor(4) as ex:
-            tesztek = [ex.submit(fut, 'teszt ' + t, sys.executable, '-B', 'eszkozok/beolvaszto/teszt_beolvaszto.py', t)
-                       for t in UJ_TESZTEK]
-            proba = ex.submit(fut, 'beolvaszt (próba)', *(B + ['beolvaszt', csere, '--lanc', 'bdb_igehely', '--elutasitott',
-                                                                elut + '.proba']))
-            for x in [proba] + tesztek:
-                r = x.result()
-                kodok[r[0]] = naploz(f, r)
-        if kodok['beolvaszt (próba)'] == 2:
+        def ir_(x):
+            nev, kod, szoveg, t = x
+            f.write('\n===== %s | kód %d | %.0f s\n%s' % (nev, kod, t, szoveg))
+            f.flush()
+            if not nev.startswith('teszt ') or kod:
+                print('  %s: kód %d (%.0f s)' % (nev, kod, t), flush=True)
+            kodok[nev], ki[nev] = kod, szoveg
+            return kod
+
+        def folt(p, kotelezo=True):
+            if ir_(fut('folt ' + p, 'git', 'apply', '--whitespace=nowarn', '%s/folt/%s.patch' % (REL, p))) and kotelezo:
+                raise SystemExit('MEGÁLLT: a folt nem illik: ' + p)
+        alap_illo = nem_illo()
+        for p in (['tilto_lekerult'] if TILTO else []) + ['mert_tanuk', 'beolvaszt_egyenkent']:
+            folt(p)
+        if ir_(fut('beolvaszt (próba)', *(B + ['beolvaszt', listak[0], '--lanc', 'bdb_igehely', '--elutasitott',
+                                               elut + '.proba']))) == 2:
             raise SystemExit('MEGÁLLT: a beolvasztó szerkezeti hibát adott; %s' % NAPLO)
-        lep('beolvaszt --ir', *(B + ['beolvaszt', csere, '--lanc', 'bdb_igehely', '--elutasitott', elut, '--ir']))
-        lep('hu_illeszt', sys.executable, '-B', 'eszkozok/bdb_jelolt/hu_illeszt.py', '--ts', TS)
-        lep('bdb_vers_jelentes', sys.executable, '-B', 'eszkozok/olvaso_szerver/bdb_vers_jelentes.py', '--ts', TS)
-        N = 'naplok/BEOLVASZTAS/bdb_igehely/naplo.tsv'
-        with concurrent.futures.ThreadPoolExecutor(2) as ex:
-            for x in [ex.submit(fut, 'utomeres', *(B + ['utomeres', N])),
-                      ex.submit(fut, 'utomeres --archivum-nelkul', *(B + ['utomeres', N, '--archivum-nelkul']))]:
-                r = x.result()
-                kodok[r[0]] = naploz(f, r)
-        E = okkodok(elut)
+        for n, lista in enumerate(listak):
+            ir_(fut('beolvaszt --ir %d' % (n + 1), *(B + ['beolvaszt', lista, '--lanc', 'bdb_igehely', '--elutasitott',
+                                                          '%s.%d' % (elut, n + 1), '--ir'])))
+        ir_(fut('hu_illeszt', sys.executable, '-B', 'eszkozok/bdb_jelolt/hu_illeszt.py', '--ts', TS))
+        folt_elott = nem_illo()
+        folt('szotar_hu_javitas')
+        if TILTO:
+            folt('szotar_hu_javitas_tilto')
+        folt_utan = nem_illo()
+        ir_(fut('bdb_vers_jelentes', sys.executable, '-B', 'eszkozok/olvaso_szerver/bdb_vers_jelentes.py', '--ts', TS))
+        N = REL + '/naplo.tsv'
+        with open(os.path.join(KLON, 'eszkozok/beolvaszto/teszt_beolvaszto.py'), encoding='utf-8') as g:
+            tesztek = re.findall(r'^def (test_\w+)\(', g.read(), re.M)
+        with concurrent.futures.ThreadPoolExecutor(3) as nagy, concurrent.futures.ThreadPoolExecutor(5) as kis:
+            F = [nagy.submit(fut, 'utomeres', *(B + ['utomeres', N])),
+                 nagy.submit(fut, 'utomeres --archivum-nelkul', *(B + ['utomeres', N, '--archivum-nelkul'])),
+                 nagy.submit(fut, 'osszevet_ki235', sys.executable, '-B', REL + '/osszevet_ki235.py', '--alap',
+                             ALAP_OSSZEVET, '--ki', os.path.join(MAPPA, 'osszevet'))]
+            F += [kis.submit(fut, 'teszt ' + t, sys.executable, '-B', 'eszkozok/beolvaszto/teszt_beolvaszto.py', t)
+                  for t in tesztek]
+            for x in concurrent.futures.as_completed(F):
+                ir_(x.result())
+        E = [e for n in range(len(listak)) for e in okkodok('%s.%d' % (elut, n + 1))]
         c = collections.Counter(re.split(':', e[0])[0] for e in E)
-        ossz = ['', '===== ÖSSZEFOGLALÓ', 'lépések kilépési kódja: ' + ', '.join('%s=%d' % x for x in kodok.items()),
-                'beadott sorok: %d; elutasított: %d' % (len(tsv(csere if os.path.isabs(csere) else os.path.join(KLON, csere))), len(E))]
+        bukott = sorted(n for n, k in kodok.items() if n.startswith('teszt ') and k)
+        ossz = ['', '===== ÖSSZEFOGLALÓ',
+                'lépések kilépési kódja: ' + ', '.join('%s=%d' % x for x in kodok.items() if not x[0].startswith('teszt ')),
+                'tesztek: %d, bukott: %d %s' % (len(tesztek), len(bukott), ', '.join(bukott)),
+                'beadott sorok: %d; elutasított: %d' % (sum(len(tsv(os.path.join(KLON, x))) for x in listak), len(E))]
         ossz += ['  %s: %d' % x for x in c.most_common()]
         ossz += ['    %s | %s | %s → %s' % e for e in E]
+        ossz += ['nem illő BDB-javítósor: alapon %d, a beírás után folt nélkül %d, a folttal %d'
+                 % (len(alap_illo), len(folt_elott), len(folt_utan))]
+        ossz += ['    folt nélkül: ' + x for x in folt_elott] + ['    folttal: ' + x for x in folt_utan]
+        ossz += ['összevetés (alap %s):' % ALAP_OSSZEVET] + ['    ' + x for x in ki['osszevet_ki235'].strip().split('\n')]
         f.write('\n'.join(ossz) + '\n')
-        print('\n'.join(ossz[:40]))
+        print('\n'.join(ossz))
 
 
 if __name__ == '__main__':

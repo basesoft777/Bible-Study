@@ -1,4 +1,4 @@
-# proveniencia: scope=a mért tanúk soronkénti eredménye | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv@f1bbff0f63c4 | ts=2026-12-24
+# proveniencia: scope=a mért tanúk soronkénti eredménye | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv@fe8016d05b33 | ts=2026-12-24
 kulcs	strong	sorszam	regi	uj	sefaria_idezet	sefaria_fajl	vers	vers_idezet
 strong=H0002|sorszam=5	H0002	5	Dan 2:33	Dan 2:23			Dán 2:23	אֲבָהָתִ֗י
 szotar=BDB|strong=H0002|entry_id=H2|jelentes_szam=sz5|mezo=forditas_hu	H0002	5	Dan 2:33	Dan 2:23			Dán 2:23	אֲבָהָתִ֗י

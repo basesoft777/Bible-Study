@@ -121,22 +121,28 @@ def mater(v):
 
 @functools.lru_cache(None)
 def macula():
-    """{(könyv, c, v): [szó]}; szó = [(váz, strong, szó, lemma, gloss)] morfémánként; MT-számozás, Károli-könyvnév."""
+    """{(könyv, c, v): [szó]}; szó = [(váz, strong, szó, lemma, gloss)] morfémánként; MT-számozás, Károli-könyvnév.
+
+    A vers szavai FELSZÍNI sorrendben: a `ref` `!<n>` szósorszáma, azon belül az `xml_id` szerint (a tábla sorai 781 versnél a
+    mondattani fa sorrendjében állnak)."""
     ki = collections.OrderedDict()
     for p in sorted(glob.glob(ut('konkordancia/Macula_heber_*.tsv'))):
         sorok = tsv(p)
         ks = collections.Counter(d['karoli'].rsplit(' ', 1)[0] for d in sorok if d['karoli'])
         konyv = ks.most_common(1)[0][0]
-        elozo = None
+        versek = collections.OrderedDict()
         for d in sorok:
             m = re.match(r'\S+ (\d+):(\d+)!(\d+)', d['ref'])
-            if not m:
-                continue
-            sz = ki.setdefault((konyv, int(m.group(1)), int(m.group(2))), [])
-            if d['ref'] != elozo:
-                sz.append([])
-                elozo = d['ref']
-            sz[-1].append((vaz(d['szo']), snum(d['strong']) or snum(d['strong_x']), d['szo'], d['lemma'], d['gloss']))
+            if m:
+                versek.setdefault((konyv, int(m.group(1)), int(m.group(2))), []).append((int(m.group(3)), d['xml_id'], d))
+        for v, morfemak in versek.items():
+            sz = ki.setdefault(v, [])
+            elozo = None
+            for n, _id, d in sorted(morfemak, key=lambda x: x[:2]):
+                if n != elozo:
+                    sz.append([])
+                    elozo = n
+                sz[-1].append((vaz(d['szo']), snum(d['strong']) or snum(d['strong_x']), d['szo'], d['lemma'], d['gloss']))
     return ki
 
 

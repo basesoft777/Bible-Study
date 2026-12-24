@@ -1,0 +1,5 @@
+# proveniencia: scope=csoportonkénti eredmény a 4. körből, a kontrollsorokkal | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + naplok/BEOLVASZTAS/bdb_igehely/vak/kulcs4.tsv@851baa04b0f1 | ts=2026-12-24
+csoport	minta	jó	ellene	egyik sem	nem dönt	hiányzik
+KONTROLL-SZ	12	12	0	0	0	0
+SZ2	49	49	0	0	0	0
+SZS	40	38	2	0	0	0

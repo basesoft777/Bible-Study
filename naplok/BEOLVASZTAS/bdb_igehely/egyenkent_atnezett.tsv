@@ -1,4 +1,4 @@
-# proveniencia: scope=az 50 alatti vak mintát kiváltó, egyenként átnézett sorok (D86, D96, D95) | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv@f1bbff0f63c4 | ts=2026-12-24
+# proveniencia: scope=az 50 alatti vak mintát kiváltó, egyenként átnézett sorok (D86, D96, D95) | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv@fe8016d05b33 | ts=2026-12-24
 tabla	kulcs	mezo	regi	uj	itelet	dontes
 adat/bdb_szakaszok.tsv	strong=H0002|sorszam=5	szoveg	Dan 2:33	Dan 2:23	igazolt	D86
 adat/forditasok.tsv	szotar=BDB|strong=H0002|entry_id=H2|jelentes_szam=sz5|mezo=forditas_hu	forditas_hu	2:33	2:23	igazolt	D86

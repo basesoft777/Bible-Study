@@ -1,0 +1,91 @@
+# proveniencia: scope=a 4. vak kör ítélete a kulccsal összevetve | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + naplok/BEOLVASZTAS/bdb_igehely/vak/kulcs4.tsv@851baa04b0f1 | ts=2026-12-24
+csoport	strong	sorszam	regi	uj	itelet	indok	azon
+SZS	H0149	2	א ׳יִתְעֲבֵד	יִתְעֲבֵד א׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ezsd 7:23 szórendje: יִתְעֲבֵד אַדְרַזְדָּא, az ige áll elöl.	R1002
+SZ2	H4932	6	הַמּ ׳רֶכֶב	רֶכֶב הַמּ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Krón 35:24: רֶכֶב הַמִּשְׁנֶה, birtokos szerkezet.	R1003
+SZS	H2534	11	עַל חֵמָה	חֵמָה עַל	nyitva	olvasó: ellene; biztos: igen; a másik is jó: nem; Náh 1:2: בַּעַל חֵמָה; a sor előtti בַּ a בַּעַל eleje.	R1005
+SZ2	H1265	5	ב ׳צלעות	צלעות ב׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Kir 6:15: צַלְעוֹת בְּרוֹשִׁים, birtokos szerkezet.	R1006
+SZ2	H4284	6	מ ׳חשׁב	חשׁב מ׳	nyitva	olvasó: jó; biztos: nem; a másik is jó: igen; 2Sám 14:14 וְחָשַׁב מַחֲשָׁבוֹת és a szótári ige + tárgy rend; a címszó előrevetése is elképzelhető.	R1007
+SZ2	H2030	2	ה ׳אִשָּׁה	אִשָּׁה ה׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Móz 21:22: אִשָּׁה הָרָה, a jelző a főnév után áll.	R1009
+SZS	H8486	4	׳פ ת ׳נֶגֶב	פ׳ נֶגֶב ת׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Móz 27:9: פְאַת נֶגֶב תֵּימָנָה.	R1010
+SZS	H7778	2	הַשֹּׁעֲרִים בְּנֵי	בְּנֵי הַשֹּׁעֲרִים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ezsd 2:42: בְּנֵי הַשֹּׁעֲרִים, birtokos szerkezet.	R1012
+SZ2	H4302	3	מ ׳עֲרֻגוֺת	עֲרֻגוֺת מ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ez 17:7: עֲרֻגוֹת מַטָּעָהּ, birtokos szerkezet.	R1013
+SZS	H4422	10	עצמתיו וימלטו	וימלטו עצמתיו	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Kir 23:18: וַיְמַלְּטוּ עַצְמֹתָיו, az ige áll elöl.	R1014
+SZ2	H1144	3	ב ׳שַׁעַר הָעֶלְיוֺן	שַׁעַר ב׳ הָעֶלְיוֺן	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jer 20:2: שַׁעַר בִּנְיָמִן הָעֶלְיוֹן.	R1015
+SZS	H3264	7	בּעֲרַב בַּיַּעַר	בַּיַּעַר בּעֲרַב	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ézs 21:13: בַּיַּעַר בַּעְרַב תָּלִינוּ.	R1017
+SZS	H7442	11	יְרֻנָּן לֹא	לֹא יְרֻנָּן	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ézs 16:10: לֹא יְרֻנָּן, a tagadószó az ige előtt áll.	R1018
+SZ2	H7602	4	שׁ ׳וְאֶל־מְקוֺמוֺ	וְאֶל־מְקוֺמוֺ שׁ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Préd 1:5: וְאֶל מְקוֹמוֹ שׁוֹאֵף.	R1019
+SZ2	H3899	5	ל ׳ארץ	ארץ ל׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Kir 18:32 és Ézs 36:17: אֶרֶץ לֶחֶם, birtokos szerkezet.	R1020
+SZS	H0854	16	י ׳מֵאֵת הָֽיְתָה	מֵאֵת י׳ הָֽיְתָה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Józs 11:20: מֵאֵת יְהוָה הָיְתָה; az elöljáró az isten-név előtt áll.	R1021
+SZS	H5275	2	נ ׳שִׂים בְּרֶגֶל	שִׂים נ׳ בְּרֶגֶל	nyitva	olvasó: jó; biztos: nem; a másik is jó: igen; Szótári ige + tárgy + határozó rend; Ez 24:17 szórendje (וּנְעָלֶיךָ תָּשִׂים בְּרַגְלֶיךָ) viszont a másikat is megengedi.	R1022
+SZS	H1259	2	וב ׳ירקון	ירקון וב׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Hag 2:17: וּבַיֵּרָקוֹן וּבַבָּרָד, a kötőszavas tag a második.	R1023
+SZS	H6727	2	צִיחָא בְּנֵי	בְּנֵי צִיחָא	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ezsd 2:43: בְּנֵי צִיחָא, birtokos szerkezet.	R1024
+SZS	H4842	4	מ ׳רֹקַח	רֹקַח מ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Móz 30:25: רֹקַח מִרְקַחַת.	R1025
+SZ2	H1270	9	ב ׳שֵׁבֶט	שֵׁבֶט ב׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 2:9: שֵׁבֶט בַּרְזֶל, birtokos szerkezet.	R1026
+SZS	H4720	7	אֵל מִקְדְּשֵׁי	מִקְדְּשֵׁי אֵל	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 73:17: מִקְדְּשֵׁי אֵל, birtokos szerkezet.	R1027
+SZ2	H1270	7	ב ׳כַּבְלֵי	כַּבְלֵי ב׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 149:8: כַּבְלֵי בַרְזֶל, birtokos szerkezet.	R1028
+SZ2	H5869	15	ע ׳פָּקַח	פָּקַח ע׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Kir 19:16: פְּקַח יְהוָה עֵינֶיךָ, ige + tárgy.	R1029
+SZ2	H0571	6	א ׳דִּבְרֵי	דִּבְרֵי א׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Préd 12:10: דִּבְרֵי אֱמֶת, birtokos szerkezet.	R1030
+SZ2	H7551	3	ר ׳מַעֲשֵׂה	מַעֲשֵׂה ר׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Móz 26:36: מַעֲשֵׂה רֹקֵם, birtokos szerkezet.	R1031
+SZ2	H4908	7	י ׳מִשְׁכַּן	מִשְׁכַּן י׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 3Móz 17:4 és 4Móz 16:9: מִשְׁכַּן יְהוָה.	R1033
+SZ2	H3899	4	ל ׳אָכַל	אָכַל ל׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 31:54: לֶאֱכָל לָחֶם és וַיֹּאכְלוּ לֶחֶם, ige + tárgy.	R1034
+SZ2	H2304	2	י ׳חֶדְוַת	חֶדְוַת י׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Neh 8:10: חֶדְוַת יְהוָה, birtokos szerkezet.	R1035
+SZ2	H7957	2	שׁ ׳לַהֶבֶת	לַהֶבֶת שׁ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ez 21:3: לַהֶבֶת שַׁלְהֶבֶת.	R1036
+SZS	H3220	5	הָעֲרָבָה יָם	יָם הָעֲרָבָה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 5Móz 3:17: יָם הָעֲרָבָה, birtokos szerkezet.	R1037
+SZS	H2653	3	עָלָיו חֹפֵף	חֹפֵף עָלָיו	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 5Móz 33:12: חֹפֵף עָלָיו כָּל הַיּוֹם; a megelőző עָלָיו az előző tagmondaté.	R1039
+SZ2	H3627	10	׳כ י ׳בֵית	כ׳ בֵית י׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jer 27:16: כְלֵי בֵית יְהוָה, birtokos lánc.	R1041
+SZ2	H0529	3	א ׳אִישׁ	אִישׁ א׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Péld 20:6: אִישׁ אֱמוּנִים, birtokos szerkezet.	R1042
+SZ2	H2114	9	זָרָה אֵשׁ	אֵשׁ זָרָה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 3Móz 10:1: אֵשׁ זָרָה, a jelző a főnév után áll.	R1043
+SZ2	H1768	18	דִּי עַד	עַד דִּי	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Dán 2:9: עַד דִּי, összetett arám kötőszó.	R1044
+SZ2	H4194	5	מ ׳שׁערי	שׁערי מ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 9:14: שַׁעֲרֵי מָוֶת, birtokos szerkezet.	R1045
+SZ2	H8267	4	שׁ ׳לֶ֫חֶם	לֶ֫חֶם שׁ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Péld 20:17: לֶחֶם שָׁקֶר, birtokos szerkezet.	R1046
+SZ2	H1934	7	ה ׳חָזֵה	חָזֵה ה׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Dán 2:31: חָזֵה הֲוַיְתָ, a participium áll elöl.	R1047
+SZ2	H3318	20	י ׳יַד	יַד י׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ez 37:1: יַד יְהוָה, birtokos szerkezet.	R1048
+SZ2	H4310	8	יְשִׁיבֶנּוּ מִי	מִי יְשִׁיבֶנּוּ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jób 9:12 és 11:10: מִי יְשִׁיבֶנּוּ, a kérdőszó áll elöl.	R1049
+SZS	H6440	48	ל ׳טוֺב	טוֺב ל׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Préd 2:26: טוֹב לְפָנָיו és לְטוֹב לִפְנֵי הָאֱלֹהִים.	R1050
+SZS	H4217	9	מ ׳אֶרֶץ	אֶרֶץ מ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zak 8:7: מֵאֶרֶץ מִזְרָח, birtokos szerkezet.	R1051
+SZS	H8478	34	לְ ׳מִתַּחַת	מִתַּחַת לְ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Kir 7:32 לְמִתַּחַת לַמִּסְגְּרוֹת; az „id quod” után a megfelelő alak מתחת ל, a ל a kifejezés végén áll.	R2002
+SZ2	H3383	2	הַיַּרְדֵּן מֵי	מֵי הַיַּרְדֵּן	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Józs 3:13 és 4:18: מֵי הַיַּרְדֵּן, birtokos szerkezet.	R2003
+SZ2	H8643	4	ת ׳שׁוֺפַר	שׁוֺפַר ת׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 3Móz 25:9: שׁוֹפַר תְּרוּעָה, birtokos szerkezet.	R2004
+SZ2	H8548	8	ת ׳מִנְחָה	מִנְחָה ת׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 3Móz 6:13: מִנְחָה תָּמִיד, a תמיד értelmezőként követi a főnevet.	R2005
+SZ2	H3063	11	יהודה מדבר	מדבר יהודה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Bír 1:16 és Zsolt 63:1: מִדְבַּר יְהוּדָה, birtokos szerkezet.	R2006
+SZ2	H8104	13	י ׳דַּרְכֵי	דַּרְכֵי י׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Sám 22:22: שָׁמַרְתִּי דַּרְכֵי יְהוָה, birtokos szerkezet.	R2007
+SZS	H5414	32	׳נ לְ מָקוֺם	נ׳ מָקוֺם לְ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Bír 20:36: וַיִּתְּנוּ … מָקוֹם לְבִנְיָמִן, az elöljáró a tárgy után áll.	R2008
+SZ2	H7887	3	שׁ ׳מִשְׁכַּן	מִשְׁכַּן שׁ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 78:60: מִשְׁכַּן שִׁלוֹ, birtokos szerkezet.	R2009
+SZ2	H1265	5	ב ׳עצי	עצי ב׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Kir 5:22: וּבַעֲצֵי בְרוֹשִׁים, birtokos szerkezet.	R2010
+SZ2	H1144	3	ב ׳כָּל־שִׁבְטֵי	כָּל־שִׁבְטֵי ב׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Bír 20:12: בְּכָל שִׁבְטֵי בִנְיָמִן, a birtokos a végén áll.	R2012
+SZ2	H8639	2	י ׳תַּרְדֵּמַת	תַּרְדֵּמַת י׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Sám 26:12: תַּרְדֵּמַת יְהוָה, birtokos szerkezet.	R2013
+SZS	H4941	7	מ ׳שׁפט	שׁפט מ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; JSir 3:59: שָׁפְטָה מִשְׁפָּטִי, ige + tárgy, mint a felsorolás שׁמע מ׳ tagja.	R2014
+SZS	H3385	2	י ׳מִדְבַּר	מִדְבַּר י׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Krón 20:16: מִדְבַּר יְרוּאֵל, birtokos szerkezet.	R2015
+SZ2	H1732	9	ד ׳קִבְרֵי	קִבְרֵי ד׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Neh 3:16: קִבְרֵי דָוִיד, birtokos szerkezet.	R2016
+SZS	H0518	11	וְאִם ֗֗֗ הֲ	הֲ וְאִם	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Sám 24:13: elöl a kérdő הֲ, utána וְאִם; a kettős kérdés rendje.	R2017
+SZ2	H7122	4	י ׳יִקָּרֶה ׳לִק	יִקָּרֶה י׳ לִק׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 4Móz 23:3: יִקָּרֵה יְהוָה לִקְרָאתִי.	R2018
+SZ2	H4820	2	מ ׳אִישׁ וְעַוְלָה	אִישׁ מ׳ וְעַוְלָה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 43:1: מֵאִישׁ מִרְמָה וְעַוְלָה.	R2019
+SZ2	H7121	13	׳ק י ׳בְשֵׁם	ק׳ בְשֵׁם י׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Móz 33:19: וְקָרָאתִי בְשֵׁם יְהוָה; a párhuzamos ק׳ בשם יעקב is ezt mutatja.	R2020
+SZS	H0996	6	לְ ֗֗֗ בֵּין	בֵּין לְ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 1:6: בֵּין מַיִם לָמָיִם, elöl בין, utána ל.	R2021
+SZ2	H5048	6	י ׳נגד	נגד י׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Sám 12:3 és 16:6: נֶגֶד יְהוָה, elöljáró + név.	R2022
+SZS	H5307	10	ר ׳לִפְנֵי	לִפְנֵי ר׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Eszt 8:3: וַתִּפֹּל לִפְנֵי רַגְלָיו, elöljáró + főnév.	R2023
+SZS	H1121	20	הַשֹּׁעֲרִים בְּנֵי	בְּנֵי הַשֹּׁעֲרִים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ezsd 2:42: בְּנֵי הַשֹּׁעֲרִים, birtokos szerkezet.	R2024
+SZS	H1332	2	יָהּ בַּת	בַּת יָהּ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; A בִּתְיָה név feloldása בַּת יָהּ (Jah leánya), birtokos szerkezet, a név elemeinek rendjében.	R2025
+SZS	H4672	22	לָהֶם וּמָצָא	וּמָצָא לָהֶם	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 4Móz 11:22: וּמָצָא לָהֶם, kétszer is.	R2026
+SZS	H2222	5	ז ׳כִּרְבִיבִים אָ֑רֶץ	כִּרְבִיבִים ז׳ אָ֑רֶץ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 72:6: כִּרְבִיבִים זַרְזִיף אָרֶץ; a fordítás (as showers, a dripping of the earth) is ezt követi.	R2027
+SZS	H3878	8	ל ׳שֵׁבֶט	שֵׁבֶט ל׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 5Móz 18:1: שֵׁבֶט לֵוִי, birtokos szerkezet.	R2028
+SZS	H2114	8	זָר מַעֲשֵׂהוּ	מַעֲשֵׂהוּ זָר	nyitva	olvasó: ellene; biztos: nem; a másik is jó: igen; Ézs 28:21 állítmányi mondata זָר מַעֲשֵׂהוּ, de a versben a מַעֲשֵׂהוּ זָר szósor is egymás mellett áll, és a szótár a נכרי szócikkben így idézi.	R2030
+SZS	H0834	18	ל ׳אֲשֶׁר	אֲשֶׁר ל׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 14:23: אֲשֶׁר לָךְ; a vonatkozó szó megelőzi a ל elöljárót.	R2031
+SZ2	H0410	10	מסתתר אל	אל מסתתר	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ézs 45:15: אֵל מִסְתַּתֵּר, a jelzői melléknévi igenév a főnév után.	R2032
+SZ2	H1288	12	י ׳ברך	ברך י׳	nyitva	olvasó: jó; biztos: nem; a másik is jó: igen; 1Móz 24:48 ige + tárgy rendje (ואברך את יהוה), de az „accusative” szó után a י׳ előre is kerülhetett.	R2033
+SZ2	H7356	3	ר ׳פטר	פטר ר׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 4Móz 3:12: פֶּטֶר רֶחֶם, birtokos szerkezet.	R2034
+SZ2	H0430	11	אלהים הר	הר אלהים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 68:16: הַר אֱלֹהִים, birtokos szerkezet.	R2035
+SZS	H5104	3	מ ׳נַחַל	נַחַל מ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Kir 24:7: מִנַּחַל מִצְרַיִם, birtokos szerkezet.	R2036
+SZS	H6635	8	מצ ׳בא	בא מצ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 4Móz 31:14: הַבָּאִים מִצְּבָא; a felsorolás is ige + elöljárós צ׳ rendű (יצא לצ׳, עלה לצ׳).	R2038
+SZS	H4325	14	הַמַּיִם וַיִּמְתְּקוּ	וַיִּמְתְּקוּ הַמַּיִם	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Móz 15:25: וַיִּמְתְּקוּ הַמָּיִם.	R2039
+SZ2	H1144	3	ב ׳גְּבוּל	גְּבוּל ב׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Sám 10:2: בִּגְבוּל בִּנְיָמִן, birtokos szerkezet.	R2040
+SZ2	H8596	2	ת ׳מְשׂוֺשׂ	מְשׂוֺשׂ ת׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ézs 24:8: מְשׂוֹשׂ תֻּפִּים, birtokos szerkezet.	R2041
+SZS	H5920	5	בָּֽתִּים על	על בָּֽתִּים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Hós 11:11: עַל בָּתֵּיהֶם, elöljáró + főnév.	R2042
+SZS	H5237	6	עֲבֹדָתוֺ נָכְרִיָּה	נָכְרִיָּה עֲבֹדָתוֺ	nyitva	olvasó: jó; biztos: nem; a másik is jó: igen; Ézs 28:21 állítmányi mondata נָכְרִיָּה עֲבֹדָתוֹ (strange is his task), de a versben az עֲבֹדָתוֹ נָכְרִיָּה szósor is egymás mellett áll, és a párhuzamot a szótár מעשׂהו זר renddel hozza.	R2043
+SZS	H5479	2	סוֺטַי בְּנֵי	בְּנֵי סוֺטַי	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Neh 7:57: בְּנֵי סוֹטַי, birtokos szerkezet.	R2044
+SZ2	H0060	2	א ׳בִּגְדֵי	בִּגְדֵי א׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Sám 14:2: בִגְדֵי אֵבֶל, birtokos szerkezet.	R2045
+SZS	H6985	2	עָטַפְתְּ כִּי־אִם	כִּי־אִם עָטַפְתְּ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ez 16:47 כמעט קט helyére javasolt szöveg: a כי אם kötőszó az ige előtt áll, és a betűk rendje (כ…מ עט) is ezt kívánja.	R2046
+SZ2	H3824	15	ל ׳בָּרֵי	בָּרֵי ל׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 73:1: לְבָרֵי לֵבָב, birtokos szerkezet.	R2047
+SZS	H6258	20	בָּא עַתָּ	עַתָּ בָּא	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Hag 1:2: az עֶת בֹּא átpontozása עַתָּ בָּא, a szórend a versé.	R2048
+SZ2	H1226	2	בּ ׳שְׁנַת	שְׁנַת בּ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jer 17:8: וּבִשְׁנַת בַּצֹּרֶת, birtokos szerkezet.	R2049
+SZS	H2414	3	עָנִי יַחֲטֹף	יַחֲטֹף עָנִי	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 10:9: יַחְטֹף עָנִי, ige + tárgy.	R2050

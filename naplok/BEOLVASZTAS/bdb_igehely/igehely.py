@@ -221,6 +221,12 @@ def karoli_szama(v):
     return _KS.get(v)
 
 
+# A zárójeles igehelyek zárt listája (a gazda, 2026-12-24): a puszta versszám fejezete itt a zárójelen KÍVÜLI megelőző
+# hivatkozásé. Az `itelet_kezi.tsv` „zárójeles igehely” indokú, igazolt IG2 sorai; más „a mait írja” sor nyitva marad.
+ZARTJELES = {(d['strong'], d['sorszam'], d['regi'], d['uj']) for d in itt('itelet_kezi.tsv')
+             if d['csoport'] == 'IG2' and d['itelet'] == 'igazolt' and d['indok'].startswith('zárójeles igehely')}
+
+
 def itel(strong, i):
     """Egy hivatkozás ítélete a mai szövegben."""
     refs = hivatkozasok(strong)
@@ -283,7 +289,8 @@ def itel(strong, i):
     if d in CSOPORT and re.match(r'(Ezra|Macc|Esdr)', x['nyers']) and re.search(r'(?:^|[\s(])[1-4] $', s[:x['poz']][-4:]):
         d = 'apokrif könyv lehet (szám áll a könyvnév előtt)'
     r['felirat'] = q[4] if q else ''
-    if d in CSOPORT and r['sef'] == 'más' and not q[3]:
+    if d in CSOPORT and r['sef'] == 'más' and not q[3] \
+            and not (q[6] and (strong, x['sorszam'], x['nyers'], uj_nyers(x, r['sefv'])) in ZARTJELES):
         if q[6]:
             r['felirat'] += ' (a zárójelen kívüli fejezettel az új számot írná)'
         d = 'a Sefaria kiírt szövege a mait írja, csak a linkje javított'
@@ -393,6 +400,10 @@ def vegrehajt(strong, celok):
                     continue
                 j = vissza.get(m)
                 if j is not None and j in celok and tuple(celok[j]) == w:
+                    continue
+                # egy lánc: a sorban következő cél már a jó könyvet örökli, a számát a saját cseréje írja át
+                if j is not None and j > i and j in celok and tuple(celok[j])[0] == w[0] and u[1:] == w[1:] \
+                        and {(strong, H[x]['sorszam'], H[x]['nyers']) for x in (i, j)} <= {z[:3] for z in ZARTJELES}:
                     continue
                 rossz.append((m, j, u))
             if b[idx[i]] != uj:

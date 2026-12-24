@@ -1,0 +1,12 @@
+# proveniencia: scope=a verssorrend-javítás miatt csoportot váltott szórend-sorok (alap: 410204197) | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + naplok/BEOLVASZTAS/bdb_igehely/szorend_osszes.tsv@7dfa2fd803e7 | ts=2026-12-24
+strong	sorszam	mai	uj	regi_csoport	regi_dontes	uj_csoport	uj_dontes	uj_irhato
+H1288	12	י ׳ברך	ברך י׳	SZS	csak Sefaria	SZ2	két tanú	
+H1288	12	י את ׳נפשׁי ברכי	ברכי נפשׁי את י׳	nyitott	ellentmondó	SZ2	két tanú	igen
+H2942	4	ט ׳שִׂים על	שִׂים ט׳ על	SZ2	két tanú	SZS	csak Sefaria	
+H4428	10	לְמֶלֶךְ הִמְלִיךְ	הִמְלִיךְ לְמֶלֶךְ	nyitott	ellentmondó: a Biblia a mai rendet mutatja	SZS	csak Sefaria	igen
+H5920	39	הֶעָוֺן עָלַי	עָלַי הֶעָוֺן	nyitott	ellentmondó: a Biblia a mai rendet mutatja	SZS	csak Sefaria	igen
+H5956	9	׳תַּע לָמָה	לָמָה תַּע׳	SZ2	két tanú	SZSH	csak Sefaria	
+H7725	21	לִמְנוּחָ֑יְכְי ׳שׁ נַפְשִׁי	שׁ׳ נַפְשִׁי לִמְנוּחָ֑יְכְי	nyitott	ellentmondó	SZ2	két tanú	igen
+H8108	2	לְפִי י ׳שִׁיתָה ׳שׁ	שִׁיתָה י׳ שׁ׳ לְפִי	nyitott	ellentmondó	SZ2	két tanú	igen
+H8642	2	הָאָרֶץ מִתְּרוּמַת ׳ת	ת׳ מִתְּרוּמַת הָאָרֶץ	nyitott	ellentmondó	SZ2	két tanú	igen
+H9008	11	אוֺ ֗֗֗ הֲ	הֲ אוֺ	SZV	csak vers	nyitott	eldöntetlen	

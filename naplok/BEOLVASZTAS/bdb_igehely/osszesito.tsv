@@ -1,13 +1,13 @@
 # proveniencia: scope=csoportonkénti számok | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + adat/bdb_vers_jelentes.tsv@ccfcd3bdff38 + adat/bdb_forras_jelolt.tsv@94fe9346c1dd | ts=2026-12-24
 csoport	leiras	irhato	ebbol_ki239_listan	magyar_par	magyar_mar_jo	nincs_magyar	nyitott	kezi_fedi	kihagyva
-SZSH	szórend, csak a Sefaria, harmadik rend	251	0	251	0	0	13	0	0
+SZSH	szórend, csak a Sefaria, harmadik rend	251	0	251	0	0	14	0	0
 SZ160	szórend, a kiesett 160 két tanús sora	54	0	54	0	0	0	0	0
 SZ7	szórend, már javított, de ellentmondó (egyenként olvasva)	1	0	1	0	0	1	0	0
 KOT	összetapadt kötés, két tanú	47	2	0	0	47	8	0	5
-SZ2	szórend, két tanú	1347	9	1347	0	0	11	0	0
-SZS	szórend, csak a Sefaria	2099	8	2099	0	0	21	0	0
-SZV	szórend, csak az idézett vers	135	0	135	0	0	3	0	0
-IG2	igehely, két tanú	715	4	688	27	0	1	11	0
+SZ2	szórend, két tanú	1344	9	1344	0	0	17	0	0
+SZS	szórend, csak a Sefaria	2095	8	2095	0	0	27	0	0
+SZV	szórend, csak az idézett vers	134	0	134	0	0	3	0	0
+IG2	igehely, két tanú	725	4	698	27	0	1	11	0
 IG2H	igehely, két tanú, a kiírt héber szóval	10	0	10	0	0	0	1	0
 IG2SZ	igehely, két tanú, szomszédos vers	79	0	79	0	0	0	2	0
 IG2K	igehely, két tanú, a két szám héber–Károli számpár	17	2	17	0	0	0	0	0

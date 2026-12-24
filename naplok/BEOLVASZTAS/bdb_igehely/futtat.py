@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 ITT = os.path.dirname(os.path.abspath(__file__))
-for x in (['szorend.py'], ['igehely.py'], ['betu.py'], ['vak_minta.py', 'ertekel'], ['valtozas.py'], ['nevsor.py']):
+for x in (['szorend.py'], ['igehely.py'], ['betu.py'], ['vak_minta.py', 'ertekel'], ['sorrend_diff.py'], ['valtozas.py'], ['nevsor.py']):
     print('==', *x, flush=True)
     if subprocess.run([sys.executable, '-B', os.path.join(ITT, x[0])] + x[1:], cwd=ITT).returncode:
         raise SystemExit('MEGÁLLT: ' + x[0])

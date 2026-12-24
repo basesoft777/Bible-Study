@@ -1,4 +1,4 @@
-# proveniencia: scope=a BDB nyitott פ/מ és ר/ד jelöltjei | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/bdb_forras_jelolt.tsv@94fe9346c1dd + adat/forditasok.tsv@10107ce484ff | ts=2026-12-23
+# proveniencia: scope=a BDB nyitott פ/מ és ר/ד jelöltjei | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/bdb_forras_jelolt.tsv@94fe9346c1dd + adat/forditasok.tsv@10107ce484ff | ts=2026-12-24
 strong	sorszam	hanyadik	darab	hiba	mai	uj	dontes	csoport	akadaly	vers	vers_hely	sefaria	sefaria_fajl	kornyezet
 H0003	2	1	1	pe_mem	הָֽרִמֹּנִים׃		eldöntetlen	nyitott		nincs vers		nincs szócikk		oncrete, plural green shoots בְּאִבֵּי הַנַּחַל Song 6:11 (|| הֲפָֽרְחָה הַגֶּפֶן הֵנֵצוּ הָֽרִמֹּנִים׃. [אֵב K^§ 55, 5 a) 2] noun masculine fruit (Biblical Hebrew; √ אבב); — suffix 3 masculine
 H0120	3	0	0	pe_mem	׳נֶמֶּשׁ		a mai szövegben nem áll: tobb_hely	nyitott						
