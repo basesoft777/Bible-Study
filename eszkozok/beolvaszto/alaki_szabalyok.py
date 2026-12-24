@@ -18,9 +18,11 @@ mezo=forditas_hu):
                   szabálya szerint (D59; F241-KI23.9)
   seol_atiras     ugyanott a „Sh®°ôl” torz átírás rögzített párja: angolul „Sheʾôl”, magyarul „Seól” (D59; F241-KI23.9)
   rovidites_jel   ugyanott a szó elejére került rövidítőjel (׳) a rövidített szó végére, a G0–G3 csoportban, csak címszó- vagy
-                  Jahve-tanúval, és csak ha a csoport és a tábla (nyelv) legalább 50 soros, 98%-os vak mintája az
-                  `alaki_mintak.tsv`-ben áll (KI23_7 4. pont; F241-KI23.18). A lap és az olvasó ütköző helye (X1), a két elcsúszott jel (X11) és a szó belsejébe kerülő
-                  jel nem megy be.
+                  Jahve-tanúval (KI23_7 4. pont; F241-KI23.18). A G1–G3 és a Jahve-tanús (JAHVE) csoport csak akkor lép, ha a
+                  csoport és a tábla (nyelv) legalább 50 soros, 98%-os vak mintája az `alaki_mintak.tsv`-ben áll; a G0 helye
+                  csak a saját soronkénti vak ítéletével (`alaki_iteletek.tsv`). A lap és az olvasó ütköző helye (X1), a két
+                  elcsúszott jel (X11) és a szó belsejébe kerülő jel (X13) nem megy be, akkor sem, ha a hely csak a lánc
+                  előtti szövegen esik ide.
 
 A két utolsó szabály cseréje változatlan környezetet is hordozhat (`KORNYEZETES`): a csere a szabály egy vagy több TELJES
 szerkesztését tartalmazza, és azokon kívül bájtra változatlan.
@@ -354,11 +356,13 @@ _R0 = re.compile('(%s)([%s][%s]*)%s(\\s+)%s(?=[%s])' % ('[%s][%s%s]*?' % (_RB, _
 _R1 = re.compile('(?<![%s%s%s])((?:[%s][%s]*){1,2})(\\s*,?\\s+)%s(?!\u05d9[%s]*(?![%s%s]))(?=[%s])'
                  % (_RB, _RJ, GERES, _RB, _RJ, GERES, _RJ, _RB, _RJ, _RB))
 _R2 = re.compile('(?<![%s%s%s])%s((?:[%s][%s]*){1,3})(?![%s%s%s])' % (_RB, _RJ, GERES, GERES, _RB, _RJ, _RB, _RJ, GERES))
-_R_LAP = re.compile('(?<![%s\u05b0-\u05c7])%s([%s][\u05b0-\u05c7]*)(?![%s\u05b0-\u05c7])' % (_RB, GERES, _RB, _RB))
+_R_LAP = re.compile('(?<![%s\u05b0-\u05c7])%s([%s][\u05b0-\u05c7]*)(?![%s\u05b0-\u05c7%s])' % (_RB, GERES, _RB, _RB, GERES))
 _R_SZO = re.compile('[%s][%s%s]*' % (_RB, _RB, _RJ))
 _R_HELY = re.compile('(?<![%s%s])%s(?=[%s])' % (_RB, _RJ, GERES, _RB))
-ROVIDITES_CSOPORTOK = ('G0', 'G1', 'G2', 'G3')                       # a beírható csoportok; X1, X2 sosem
-JAHVE_TANU = 'döntés: DT-F131z (י׳ = Jahve)'
+ROVIDITES_CSOPORTOK = ('G0', 'G1', 'G2', 'G3')                       # a beírható helyzetek; X1, X2 sosem
+MINTA_CSOPORTOK = ROVIDITES_CSOPORTOK + ('JAHVE',)                  # a Jahve-tanús G1–G3 hely külön csoport
+TILTOTT_CSOPORTOK = ('X1', 'X2', 'X11', 'X13')                       # a lánc előtti szövegen is tiltanak
+JAHVE_TANU = 'döntés: DT445 (י׳ = Jahve)'
 
 
 def betui(szo):
@@ -418,8 +422,8 @@ def _ket_jel(s, k, v):
     return bool(m) and len(betui(m.group(0))) <= 3
 
 
-def rovidites_helyek(s, cimszo):
-    """[(csoport, kezdet, vég, új, tanú)] minden szó elején álló geresre; X1, X2 csoportnál és tanú nélkül nem írható."""
+def _helyzetek(s):
+    """[(a geres helye, (csoport, kezdet, vég, új))] minden szó elején álló geresre, a tanú nélkül."""
     ki = []
     r0 = {m.end() - 1: m for m in _R0.finditer(s)}
     r1 = {m.end() - 1: m for m in _R1.finditer(s)}
@@ -445,13 +449,51 @@ def rovidites_helyek(s, cimszo):
             h = ('X13',) + h[1:]                # a szó a csere vége után folytatódik: a jel a szó belsejébe kerülne
         if h[0] in ROVIDITES_CSOPORTOK and _ket_jel(s, h[1], h[2]):
             h = ('X11',) + h[1:]
-        ki.append(h + (_rov_tanu(s, h[1], h[3], cimszo) if h[0] in ROVIDITES_CSOPORTOK else '',))
+        ki.append((i, h))
     return ki
 
 
+def rovidites_helyek(s, cimszo, alap=None):
+    """[(csoport, kezdet, vég, új, tanú)] minden szó elején álló geresre; tiltott csoportnál és tanú nélkül nem írható. A
+    Jahve-tanús G1–G3 hely csoportja `JAHVE`. `alap`: a cella lánc előtti szövege; ha a hely (a geres sorszáma szerint) ott
+    tiltott csoportba esik, itt is az, akkor is, ha a mai szövegen már nem. Ha a geresek száma eltér, és az alapszövegben van
+    tiltott hely, a sorszám nem követhető, ezért a cella egyetlen helye sem írható."""
+    tilt, nem_kovetheto = {}, ''
+    if alap is not None and alap != s:
+        regiek = {alap[:i].count(GERES): h[0] for i, h in _helyzetek(alap) if h[0] in TILTOTT_CSOPORTOK}
+        if alap.count(GERES) == s.count(GERES):
+            tilt = regiek
+        elif regiek:
+            nem_kovetheto = sorted(regiek.values())[0]
+    ki = []
+    for i, h in _helyzetek(s):
+        if h[0] in ROVIDITES_CSOPORTOK and (nem_kovetheto or s[:i].count(GERES) in tilt):
+            h = (tilt.get(s[:i].count(GERES)) or nem_kovetheto,) + h[1:]
+        tanu = _rov_tanu(s, h[1], h[3], cimszo) if h[0] in ROVIDITES_CSOPORTOK else ''
+        if tanu == JAHVE_TANU and h[0] != 'G0':                          # a G0 helyzetre a G0 szigorúbb szabálya áll
+            h = ('JAHVE',) + h[1:]
+        ki.append(h + (tanu,))
+    return ki
+
+
+def cimszo_elveszett(uj, elotte, utana):
+    """Igaz, ha a beírt `uj` rövidítésének az `elotte` címszavak tanúi, az `utana` címszavak már nem (a Jahve-tanú nem címszó)."""
+    m = re.search('([%s][%s%s]*)%s' % (_RB, _RB, _RJ, GERES), uj)
+    return bool(m) and betui(m.group(1)) != '\u05d9' and _rovid(m.group(1), elotte) and not _rovid(m.group(1), utana)
+
+
 def _rovidites_jel(t, kornyezet):
-    return [(s, v, uj) for cs_, s, v, uj, tanu in rovidites_helyek(t, kornyezet['cimszo'])
-            if tanu and cs_ in kornyezet['engedett']]
+    ki = []
+    for cs_, s, v, uj, tanu in rovidites_helyek(t, kornyezet['cimszo'], kornyezet.get('alap')):
+        if not tanu:
+            continue
+        if cs_ == 'G0':                      # csak a saját soronkénti vak ítélettel; a csoportminta nem elég
+            jo = kornyezet.get('itelt') is not None and kornyezet['itelt'](t, s, v, uj)
+        else:
+            jo = cs_ in kornyezet['engedett']
+        if jo:
+            ki.append((s, v, uj))
+    return ki
 
 
 SZABALYOK = {'nevalak': _nevalak, 'idezojel': _idezojel, 'zarojel_szokoz': _zarojel_szokoz, 'et_torles': _et_torles,

@@ -1,4 +1,6 @@
-# A `rovidites_jel` alaki szabály vak mintái (F241-KI23.18; KI23_7 4. pont, D62 4.): csoportonként (G0–G3) és táblánként
-# (angol, magyar) legalább 50 sor, legalább 98% helyes. A `meres_naplo` szövegében a `helyes/osszes` alaknak állnia kell.
-# Sor nélkül a csoport nem írható be. A fájl csak bővül: a rá hivatkozó naplósorok utómérése újraszámol.
+# A `rovidites_jel` alaki szabály vak mintái (F241-KI23.18; KI23_7 4. pont, D62 4.): csoportonként (G1–G3 és JAHVE, a
+# Jahve-tanús hely) és táblánként (angol: bdb_szakaszok, magyar: forditasok) legalább 50 sor, legalább 98% helyes. A
+# `meres_naplo` egy sorában együtt kell állnia a csoport nevének, a nyelvnek (angol / magyar) és a `helyes/osszes` alaknak.
+# Sor nélkül a csoport nem írható be; bármely hibás vagy bukó sor az egész futást megállítja. A G0 helye nem csoportmintával,
+# hanem soronkénti ítélettel megy be (`alaki_iteletek.tsv`). A fájl csak bővül: a rá hivatkozó naplósorok utómérése újraszámol.
 szabaly	tabla	csoport	helyes	osszes	meres_naplo
