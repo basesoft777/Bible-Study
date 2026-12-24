@@ -92,3 +92,11 @@ A számok a kódoló alágenséi (Sonnet 5.6), a gazda csak a naplót és a sors
 
 ## A független Opus-kör: NEM történt meg (2026-12-24)
 A kapitány kérésére elindítva, de az ellenőr a kontextus-kapu jelzésére (651 ezer token, az indító session átirata) a felderítés után megállt; egyetlen pontot sem vizsgált. A feladatszöveg kész: `spec/opus_kor.md`; friss sessionből, elölről indítandó. A `JELENTES.md` és a négy szám ezen a listán (9772) is elavult.
+
+## Bemenet a KI23.21-hez (szakaszolás): nyitott soraink üres vagy elcsúszott magyar szakasszal (2026-12-24)
+A `nyitott.tsv` 132 sorát néztem át a `proba9` állapotán (9772 csere beírva; ott 1208 üres magyar cella). A KI23.7 listáit nem.
+- **H1696 sz25** (szórend: מִשְׁפָּטִים וַתְּדַבֵּר): a `bdb_szakasz_hu` sz25 cellája üres, a magyar szövege a sz24 végén áll („Megjegyzés. — …”).
+- **H8104 sz6** (15:16 → 2Sam 20:3): a sz6 cellája üres, a magyar szövege a sz5-ben áll („3 vége), עַל személy …”). A csere párja ezért nem volt azonosítható.
+- H5676 sz6: a cella szintén üres, de a sor nem emiatt nyitott (vak ítélet: nem biztos).
+
+**Nem szakaszhiba, hanem a mi keresőnk hibája:** 19 „a magyar pár nem található” sorban a magyar szöveg a helyén áll. Az angol cella az összevont שׁ/שׂ jelet (U+FB2A, U+FB2B) használja, a magyar a felbontottat, a `valtozas.py` pedig bájtra hasonlít. A javítókörben javítandó: H0001, H1870, H2490, H2835, H2856, H4188, H4194, H4467, H4605, H5607, H5920, H5973, H6428, H6955, H6957, H7626, H8197, H8415, H8435.
