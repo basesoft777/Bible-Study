@@ -340,6 +340,7 @@ class Arnyekmondat(unittest.TestCase):
         s, l = self._s, self._l
         self.assertEqual(KL._hely(3), s('s4.p2.app.hiv', n=3))
         self.assertEqual(KL._hely(0), s('s4.p2.app.hiv.nincs'))
+        self.assertEqual(KL._hely(5, True), s('s4.p2.app.hiv.szakasz', n=5))
         self.assertEqual(KL._summary_cim(['2'], ['föld'], 3),
                          s('s4.p2.app.summary.egy', jel=l('2.'), glossza=l('föld'), hiv=self.ny.s('s4.p2.app.hiv', n=3)))
         self.assertEqual(KL._summary_cim(['2'], [], 0),

@@ -106,6 +106,7 @@ class Parhuzam:
     teves_szazalek: int
     rejtett_szam: int
     eredeti: Optional[Proveniencia]
+    rokon_pelda: bool = False   # N149: a módszer-mondat rokonalak-példája (»erőszak«, »erőszakosság«) e lapon áll
 
 
 @dataclasses.dataclass(frozen=True)
@@ -399,6 +400,9 @@ def _megfelelok(sz, sorok, motivum):
                      hely_szam))
 
 
+ROKON_PELDA = ('erőszak', 'erőszakosság')     # a jóváhagyott példa két alakja (s4.p14.modszer.pelda)
+
+
 def _parhuzam(sz, sorok):
     f = sz.f
     kulcs = collections.OrderedDict((k, v) for k, v in sz.kulcsszavak(sorok).items() if v)
@@ -429,6 +433,9 @@ def _parhuzam(sz, sorok):
     kulcs_belso = prov_fuz('; ', [prov('{}: {}', prov_fuz('+', [Strong(kod) for kod in sorted(k)]),
                                        prov_fuz(', ', [prov('„{}”', sz.alakok.idezheto(szo)) for szo in v]))
                                   for k, v in kulcs.items()])
+    # N149: a példa csak akkor áll a mondatban, ha mindkét alak egy kulcsszó nélküli szó helyein szerepel
+    rokon_pelda = any(set(ROKON_PELDA) <= {lemma for lemma, _a, _h in sz.megfelelok(
+        [s for s in sorok if _komb(s) == k and sz.szavak(s)])} for k in _kombinaciok(sorok) if k not in kulcs)
     return Parhuzam(
         szavak_szama=szavak_szama,
         kulcsok=tuple(Kulcsszavas(_kombo_szavak(f, k), tuple(idezet(sz.alakok.idezheto(szo)) for szo in v))
@@ -445,7 +452,8 @@ def _parhuzam(sz, sorok):
         eredeti=prov('*(proveniencia: scope=Károli teljes ({}) | forras=Karoli_1908.tsv+TAHOT_kivonat.tsv'
                      '+TAGNT_kivonat.tsv+{}+{}+{} (eszkozok/szerep_karoli.py) | n={}', kulcs_belso,
                      f.b.jegyzek_utvonal('B03'), f.b.jegyzek_utvonal('B55'), szavak_be.parositas_konyvtara(f.b),
-                     len(hamis) + len(rejtett)))
+                     len(hamis) + len(rejtett)),
+        rokon_pelda=rokon_pelda)
 
 
 def szamit(f, motivum):
