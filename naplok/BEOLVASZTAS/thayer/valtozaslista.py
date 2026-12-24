@@ -105,7 +105,8 @@ HAMIS_VERSSZAM_NYITOTT = ('G2007', 'G2409')     # kapitányi döntés 8.: név s
 
 def alap_commit():
     """A lista alapja: az utolsó commit, amely a bemeneti táblák bármelyikét írta (a lista saját commitja nem számít)."""
-    r = subprocess.run(['git', '-C', GYOKER, 'log', '-1', '--format=%H', '--', 'adat', 'konkordancia'],
+    r = subprocess.run(['git', '-C', GYOKER, 'log', '-1', '--format=%H', '--', 'adat/forditasok.tsv', 'adat/szotar_hu_javitas.tsv',
+                        'adat/thayer_*.tsv', 'konkordancia/*.tsv'],
                        capture_output=True, check=True)
     return r.stdout.decode('ascii').strip()
 
