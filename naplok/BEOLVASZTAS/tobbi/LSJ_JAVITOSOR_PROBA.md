@@ -29,7 +29,7 @@ Nem, egyik úton sem.
 ## Miért a H
 
 1. A 18 jelzést a lapgen a javítótábla `jelzes` mezőjéből veszi (`bemenet/nyelvi_hatter.py`, `szulo`), nem a cellából.
-2. A `--keszit` mind az 1024 sort újraírja: a T után a 255 törölt sor visszakerülne, a H-val a kimenete sorra és hash-re a tábla (1024/1024). *Szimulált Perseus-bemenettel, l. lent.*
+2. A `--keszit` mind az 1024 sort újraírja: a T után a 255 törölt sor visszakerülne, a H-val a kimenete sorra és hash-re a tábla (1024/1024). A valódi Perseus-XML-lel is (l. lent).
 3. A folt-kapu a H-ban 0 új, 0 módosult és 0 eltűnt sort lát (a `modul_hash` kísérő oszlop).
 4. A 652 sor ugyanígy marad; így egy szabály van mind a 907-re.
 
@@ -46,8 +46,13 @@ A nyers cellát olvasó `szo_eredet.py` (LSJ-fej zárójele) a 255-ből 32 szón
 az `elofordulasok`, a `motivumok` vagy a `lexikon_hivatkozasok` táblában. Név szerint: G0153 G0455 G0499 G0611 G0664 G0680 G0905 G0998 G1097 G1595 G1766 G1888 G2041 G2159 G2255 G2292 G2461 G2560 G2571
 G2774 G2947 G3016 G3062 G3359 G3539 G3627 G4511 G4754 G5072 G5150 G5320 G5493.
 
+## A valódi Perseus-XML-lel (utólag, 2026-12-24)
+
+Az XML az első méréskor még nem volt a gépen; azóta ott van (27/27 fájl, SHA-256 egyezik): `D:/Claude/scratch/perseus_lexica_1c34cdf/CTS_XML_TEI/perseus/pdllex/grc/lsj`.
+
+- `szaraz_proba.py lsj --ellenoriz`: mind a 7 lista 0 eltérés.
+- A `keszit` a 255 beírt cellával, és a 652 kiürítettel együtt is, **bájtra a H út tábláját adja** (1024 sor, `ellenoriz` 0 hiba). A T út 255 törölt sorát mind visszaírná.
+
 ## Méretlen
 
-- **A valódi `--keszit`:** a Perseus-XML-t a `D:` meghajtón és a felhasználói mappában nem találtam, letölteni nem töltöttem le. A fenti `--keszit`-próba a javítótábla saját 292 sorából épített bemenettel futott, ezért csak a sorok
-  halmazát, a típust és a hash-t igazolja, a Perseus-szöveget nem. Ugyanezért a `szaraz_proba.py lsj --ellenoriz` (a menet 1. pontja) sem futott újra.
 - Lapgenerálás, teljes db-építés, a beolvasztó és a négy szám nem futott.
