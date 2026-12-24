@@ -1,6 +1,6 @@
 # F241 KI26.1 -- a záró kapuk kódja (beírás előtt)
 
-Mért lelet: a javítóréteg-kapu a mai fán 28 leletet és 20 jelzést ad (7 nem üres javítótábla, 11 javítótáblát említő megjelenítési modul, 10 cikkazonosítós lelet); a lapmérő `--ki18-kapu` a TEREMT-001 és az ANTROP-001 lapon 5 és 1 találatot mutat (mind L11-SORREND, ma még `nyitott` ok, ezért F4 csak `--ki18-kapu`-nál).
+Mért lelet: a javítóréteg-kapu a zárt kivétellistával 93 leletet ad (7 nem üres javítótábla, 11 javítótáblát olvasó megjelenítési modul, 10 modul listán kívüli javító hívással, 1 cikkazonosítós feltétel, 64 elszámolatlan mérés), korábban 28 lelet és 20 jelzés; a lapmérő `--ki18-kapu` a TEREMT-001 és az ANTROP-001 lapon 5 és 1 találatot mutat (mind L11-SORREND, ma még `nyitott` ok, ezért F4 csak `--ki18-kapu`-nál).
 
 Modell: claude-sonnet-5-6 (a kért modell). Lapgenerálás és lapgen-tesztsor nem futott.
 
@@ -45,3 +45,13 @@ A KI26.1 sorából: az "elszámolatlan lezárt mérés" kapu, az üres táblák 
 4. `general.py:846` (HAMART-001) is lelet: a generátor belépőpontja beletartozik-e?
 5. A J-jelzések közül melyik adatjavítás (például `nevelo_javit`, `geresh_javit` nem az)? Ami az, a `bukik` előtt leletté kell tenni.
 6. A `kiejtes_kivetelek`, `kiejtes_heber_kivetelek`, `sece_homonim_alsor` kivételtáblát a kapu nem tekinti javítótáblának: jó-e így?
+
+## Második kör (kapitányi döntések: `dontesek/uj/f241-ki26-1-kapuk.md`)
+A „Nem üres javítótáblák” alatti rész és a „Korlátok” érvényes; a J pont, a kivételek és a „Tartalmi kérdések” helyett ez áll.
+- Kivétel csak a `folt_kapu.JAVITORETEG_KIVETEL` zárt listán (tábla 4, feltétel 4, hívás 15); `teszt_folt_kapu`: fajtánként bukó próba és halott bejegyzés elleni próba.
+- Listán kívüli javító hívás lelet (nincs többé JELZÉS): `gerinc`, `jelolt`, `kartya`, `szotar_javitas`, `szotari`, `lxx_strong_javitas`, `bdb_vers_jelentes`, `lekerdezesek`, `sqlite_epit`, `thayer_bemenet`.
+- `BDB_etimologia_kezi_hatarok.tsv`: lelet marad, mert a `nyelvi_hatter` szöveget a lexikonlap a saját másolatából írja ki, és több sora eltér a mai BDB-szövegtől (például H0127, H7121: a mai szövegben álló arab szó vagy „[…]” hiányzik).
+- `bdb_igehely_javitas.tsv` (93 sor): a KI23.5 beírása üríti; a KI26.1 nem, a tervtáblát ez az ág nem írta.
+- `TEMATIKUS_SAJAT_SZO`: lelet; javasolt hely `adat/elofordulasok.tsv`, új `tematikus_szo` mező.
+- Elszámolatlan mérés: az `elszamolas.jegyzek_hibak` a `--javitoreteg` része (`figyelmeztet`); a 64 hiányzó jegyzéksor pótlása nem készült el.
+- Nem készült el: az üres táblák törlése és a sorrend-szabály helye.
