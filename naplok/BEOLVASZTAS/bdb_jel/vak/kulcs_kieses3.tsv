@@ -1,0 +1,12 @@
+# proveniencia: scope=az öt elfogadott kontroll ismétlése széles részlettel, mag 202612242 (3. lap), 202612243 (4. lap); olvasónak nem adható | forras=csere/kieses_jel.tsv + vak/kulcs_kieses2.tsv | ts=2026-12-24
+azon	fajta	tabla	kulcs	elofordulas	regi	uj
+N01	kontroll	adat/forditasok.tsv	szotar=BDB|strong=H7069|entry_id=H7069|jelentes_szam=teljes|mezo=forditas_hu	1/1	 […] (,) 	 […] ([…], […]) 
+N02	valodi	adat/bdb_szakaszok.tsv	strong=H0734|sorszam=2	1/1	, ) — ׳	, […]) — ׳
+N03	valodi	adat/forditasok.tsv	szotar=BDB|strong=H1314|entry_id=H1314|jelentes_szam=sz2|mezo=forditas_hu	1/1	, , 	, […], 
+N04	kontroll	adat/bdb_szakaszok.tsv	strong=H7088|sorszam=2	2/2	, , 	, […], 
+N05	kontroll	adat/bdb_szakaszok.tsv	strong=H7788|sorszam=2	1/1	 […] () 	 […] ([…]) 
+N06	valodi	adat/bdb_szakaszok.tsv	strong=H2616|sorszam=2	1/1	, , 	, […], 
+N07	kontroll	adat/bdb_szakaszok.tsv	strong=H8130|sorszam=2	1/1	, , 	, […], 
+N08	valodi	adat/forditasok.tsv	szotar=BDB|strong=H1830|entry_id=H1830|jelentes_szam=sz2|mezo=forditas_hu	1/1	, : 	, […]: 
+N09	valodi	adat/forditasok.tsv	szotar=BDB|strong=H0226|entry_id=H226|jelentes_szam=teljes|mezo=forditas_hu	1/1	, ) — ׳	, […]) — ׳
+N10	kontroll	adat/bdb_szakaszok.tsv	strong=H1755|sorszam=3	1/1	, , 	, […], 
