@@ -93,7 +93,7 @@ Feltételek:
 - A naplók `alap=` mezője a futtatás HEAD-je, illetve a listák alap-commitja. Ezeknek az összeolvadás után is elérhetőnek kell maradniuk, mert az utómérés és a négy szám a git-történetből olvas.
 - A `kk4.patch` a `ff31c1e48` generátor-őrére épül.
 
-Foltok (`folt/`, a vezérszkript alkalmazza): `a_tanuk.patch` (tanúsorok és a `test_y4` kivételsora), `a_sornaplok.patch` (`SAJAT_SORNAPLOK`, `teszt_sornaplok.py`), `a_folt_kapu_teszt.patch` (üres javítótábla), `a_readme.patch` (két README), `kk4.patch`, `kh_eszkozok.patch`.
+Foltok (`folt/`, a vezérszkript alkalmazza): `a_tanuk.patch` (tanúsorok és a `test_y4` kivételsora), `a_sornaplok.patch` (`SAJAT_SORNAPLOK`, `teszt_sornaplok.py`), `a_folt_kapu_teszt.patch` (üres javítótábla), `a_readme.patch` (két README), `kk4.patch`, `kh_eszkozok.patch`, `a_kereszthiv.patch` (`teszt_kereszthiv.py`), `a_elszamolas.patch` (`elszamolas.py`, tesztje), `a_sema.patch` (SEMA 2.75, `karoli_kh_szuro.py` docstring).
 
 A beírás után nem futtatható újra: `eszkozok/f17/macula_futtat.py` (felülírná az LXX-cserét) és a `karoli_kh_mek.py osszevet` a rövidített táblán.
 
@@ -123,6 +123,47 @@ A generált lapjaikon rokon szóként vagy szólistában előforduló nyitott he
 - A teljes Perseus-ellenőrzés és a teljes, Sefaria-archívumos utómérés nem futott.
 - Lapgen és lapgen-teszt nem futott.
 - Az `URES_CELLA.md` szerint a kiürített szavak közül a G0076, G2591, G2653, G4191 (HAMART-001) és a G4590 (ISTENTISZT-001) kiadott lapon csak szólistában vagy táblasorban áll.
+
+## Javítások az ellenőr után
+
+**Lelet: a javított munkafa friss klónján a beírás 0 elutasított sorral és 5 RENDBEN utóméréssel lefutott (9 folt), de a beírás tartományán a CI E56 szabálya HIBA (a lapszintű hibaszám-mérés elavul, újramérés kell); beírás nélkül ugyanez a tartomány 0-s kóddal zárul.**
+
+`scope=eldobható klón a claude/f241-ki23-3-szal ágon (15605b54c + a még nem commitolt javítások, klónbeli commit 16aa165dc, beírás után 0d787aa92) | forras=proba_beiras.py, a lent megnevezett tesztek, teszt_azonossag.py --negy-szam, futtat.py | ts=2026-12-24` · mérte: claude-sonnet-5-6
+
+| mérés | eredmény |
+|---|---|
+| `proba_beiras.py --ir` | kód 0, 3 p 25 mp; LSJ 255/0, kiürítés 652, `modul_hash` 907, LXX 89/0, híd 2 művelet, versmegf 436, KH 13 732 művelet |
+| utómérés (5) | RENDBEN; a `SEFARIA_BDB` idézet-visszakeresés kimaradt (nincs tanúarchívum) |
+| `adatvedelem_tesztek.py` (`GITHUB_ACTIONS=true`) | 13 lépés, 0 bukott, 0 hiányzik |
+| `teszt_sornaplok.py`, `teszt_sornaplo.py` | 10/10, 11/11 |
+| `teszt_azonossag_egyseg.py` | 79 OK (4 kihagyva) |
+| `teszt_beolvaszto.py` | 106 teszt, 0 hiba |
+| `teszt_lsj_forras_javit`, `teszt_karoli_kh_mek`, `teszt_versmegf_javitas`, `teszt_folt_kapu` | 27, 67, 55, 60 OK |
+| `teszt_karoli_kh_gyanus`, `teszt_szo_eredet`, `teszt_proba_beiras` | 3, 20, 3 OK |
+| lapgen: `teszt_kereszthiv`, `teszt_szocikkek`, `teszt_vaz`, `teszt_lxx`, `teszt_regresszio` | 49, 45, 4 (2 kihagyva), 23, 35 OK |
+| `teszt_elszamolas.py` | 4 HIBA, visszaellenőrzés 1789 eltérés: beírás előtt és után azonos (a head-en is bukik) |
+| `ellenoriz.py` | RENDBEN 35, SÉRTÉS 0 |
+| négy szám, `lsj` | angol 255/255, olvasó 255/255 |
+| négy szám, `lsj_uritett` | angol 652/652, olvasó 0/0 (`-` 652) |
+| minőségőr | SÉRÜL: M2 4, M4 9, M5 3768 (a 2. szakasz „beírás után” oszlopával azonos) |
+| `futtat.py`, `8f7d92b36`..beírt fej | E26 0 találat; **E56 HIBA 1** (F1: elavult a mérés) |
+
+Valódi adatos ellenpéldák a beírt klónon (régi őr → új őr, kilépési kód):
+
+| eset | régi | új |
+|---|---|---|
+| `karoli_kh/naplo.tsv` törölve, 100 sor kivéve a KH-táblából | 0 | 1 |
+| `lxx_hid/naplo.tsv` törölve | 0 | 1 |
+| G0026 cella kiürítve + 653. naplósor | 0 | 1; a négy szám angol 652/653 (a régi `naplo.py`-vel 653/653) |
+
+Nem futott újra: `olvaso_osszevet.py` (a négy újragenerált listában csak az `indok`, ill. a `szoveg` oszlop változott, adatoszlop nem), a 2. szakasz „46 további CI-teszt” köre, a Perseus-ellenőrzés, a Sefaria-archívumos utómérés.
+
+**A kapitány döntésére vár:**
+
+- **G1941 mondata (ISTENTISZT-001).** A 3. szakasz szerinti 1 romlott hely változatlan.
+- **5 hibás előtagú cella:** G1920 (ἐπιγενν-γίνομαι), G1921 (ἐπιγενν-γῑνώσκω), G2607 (καταγηρ-γῑνώσκω), G4266 (προγεωργ-γίνομαι), G4267 (προγεωργ-γῑνώσκω). Az előtag más szóé (helyesen ἐπι-, κατα-, προ-); a javítótáblán át ma is így látszik, a beírás a forrásadatba viszi. Hogy a Perseus-XML-ben is így áll-e, nincs ellenőrizve.
+- **G0211 és G2436 jelzése** (`MERES.md`: „a jelzés ellenőrizendő”): a két sor a 255 között, a jelzéssel együtt kerül be.
+- **A „MEK nem erősíti meg” mondatok eltűnése** (8 lap; az ellenőr nem talált rá döntést).
 
 ## 7. Leltárlisták
 
