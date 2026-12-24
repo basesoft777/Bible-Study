@@ -51,3 +51,9 @@ NEM tiszta, és a minőségőr is SÉRÜL (4 mérce, kilépési kód 1); a soron
 - A cikk két bukása valódi jelölt: H2398 (Préd 5:5) és H6086 (1Kir 5:24), jelöletlen héber vagy rossz Károli-szám; a KI23.7 átváltása után újramérendő.
 - A minőségőr M5-féle „a Biblia nem igazolja az új szórendet” listája a szótári, nem idézett szósorokra is szól; a KI23.9-nél ismert piros volt, de itt nincs összevetve az alappal.
 A mérés a gépen kb. 45 perc; a végső listán, a KI23.7 után újra kell.
+
+## Új kérés a kapitánytól (local_ca2628c4, 2026-12-24; a szerkesztő: „Igen, készüljön el a négy táblázat”)
+A négy kísérőtábla szkriptje nála készül (`claude/f241-szotar-kiserotablak`); a cserék tartalma nem változik. Az utód teendője, mert az átadáskor a két mappában még kódoló dolgozott:
+1. `nyitott.tsv`: három új oszlop a `valtozas.py`-ból: `tabla`, `nyelv`, `cella_hash`. Amelyik cellát a gép nem találja, ott `-`; kézzel ne keresd.
+2. A KI23.7 jellistája beolvasztó-alakban: `ok` = a csoportkód (G0–G3, I1, J1), az `indok` megnevezi a döntést (DT-F241kibdcc, KI23_7 4. pont), az `elofordulas` `k/n` alakú. (Nézd meg, hogy az alaki kapu ezt az `ok`-ot elfogadja-e.)
+3. A KÉSZ-ben a végleges listák fájlja és commitja: a közös beírásba pontosan ez a változat kerül.
