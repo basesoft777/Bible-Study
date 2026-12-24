@@ -77,3 +77,42 @@ A fájl:sor a PR fejére szól; a sor nélküli hivatkozás függvénynév.
 3. **A leírásból kimaradó láncok és sorok:** 4. (`kh`, `hid`), 11. (`bdb_pr`), 7. (generátoros változás), 2. (elutasított sorú lista).
 4. **Félrevezető kimenet:** 9. (4026 nem egyértelmű hely), 3. (1186 pár nélkül maradt sor), 10., 12.
 5. **Téves megállás:** 8.
+
+## A javítás (2026-12-24, Sonnet)
+
+**Mért lelet:** a 18 tételből 18 javítva; a bukó próbák a 2b5116272 fejű kódon mind a 18 tételre buktak (41 tesztből 17 bukás, 5 hiba), a javított kódon 41/41 zöld, 5 másodperc; `teszt_adatvedelem_tesztek.py` 5/5 zöld.
+
+`proveniencia: scope=origin/claude/f241-ki23-3-szal@e2e2f142b, f241-ki23-4-szal@72caf7162, f241-ki23-5-szal@96d36d5eb | forras=eszkozok/szotar_kisero.py (parok, nyitott, ellenoriz) és ideiglenes mérőszkript | ts=2026-12-24`
+
+### Tételek
+
+| tétel | javítás |
+|---|---|
+| 1 | a kötés az `ok`, a tanúk, a proveniencia és az indok egyezését is kéri; az azonos cellát azonosan cserélő soroknál az `elofordulas` (k/n) a napló `pozicio`-jával egyezzen, különben megállás |
+| 2 | `--elutasitott LISTA=FÁJL`; nem egyértelmű vagy nem illő elutasított sornál megállás |
+| 3 | `par`: azonos scope egy angol és egy magyar sora is pár; a többi `nincs_par` vagy `nem_egyertelmu`, a futás kiírja a számokat |
+| 4 | a kh és a híd sorlistája a sornaplóval térképezhető és kapuzható (`karoli_kh` → `kh`, `lxx_hid` → `hid`) |
+| 5 | a térkép fejléce a napló `csere` sorainak és a listáknak az ujjlenyomatát hordozza; elavult térkép, hiányzó lista, üres napló: megállás; a `bdb_pr` saját alakja elfogadott, a kimenet kimondja, hogy ott nincs hash |
+| 6 | döntésérték csak létező `D`, `DT` vagy helyőrző; ellentmondó döntéssorok: hiba |
+| 7 | `koteg --generator --lanc --commit` |
+| 8 | a beíró commit a legfrissebb, amely az első naplósort mai alakjában, a lista pontos változatával írta be |
+| 9 | több előfordulás, több sor vagy több jelölt: `helyezheto=nem_egyertelmu`; új `elofordulas` oszlop a forrás sorszámával |
+| 10 | a `…/forditas_hu` sorszám az `adat/forditasok.tsv`-re mutat |
+| 11 | a `bdb_pr` hat nyitott fájlja a beépített beállításban |
+| 12 | hiányzó céltábla vagy oszlop: hiba (kilépési kód 2) |
+| 13–18 | a döntéstérkép 11 sora javítva, a KEZI44 sora új; a DT650, DT651, DT707, D56, D62, D86, D96 szövege beírás előtt elolvasva |
+
+### Mérés a mai fejeken
+
+- Párok: 49 (27 847 listasorból), a döntéstérképben 49 sor; sor nélküli pár 0, pár nélküli sor 0, érvénytelen döntésazonosító 0.
+- `par` a KI23.5 listán (9772 sor): 9400 párban, 79 `nincs_par`, 293 `nem_egyertelmu` (az ellenőrnél 1558 pár nélküli volt).
+- Nyitott-tábla: 16 794 sor = 11 998 helyezhető + 4637 nem egyértelmű + 159 nem; elveszett sor 0.
+- A pozíció-ellenőrzés a KI23.5 listán szimulált beírással (9772 sor, ebből 103 ismétlődő öt mezős): hamis megállás 0.
+
+### Nyitott
+
+- `ellenoriz` a valódi `bdb_pr` naplón 1-es kóddal áll meg: 112 `csere` sornak nincs sora a `bdb_pr/azon_terkep.tsv`-ben, és 52 `bdb_pr` párnak nincs döntéssora. Egyik sem tartozik a 18 tételhez; a kapitány dönt.
+- Valódi KI23.3–KI23.5 beírási napló még nincs, ezért a `terkep` és a `koteg` valódi naplón nem futott; a sornaplós út csak mintán.
+- A KI24.2 listájának nincs döntéssora (a lista a repón kívül).
+- A `KI23_5_dontesek.md` a repón kívül áll; a döntéstérkép három sora erre hivatkozik.
+- A `bdb_pr` térképalakban nincs hash, ott az elavulás nem ellenőrizhető.

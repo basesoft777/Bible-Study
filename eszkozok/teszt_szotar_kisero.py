@@ -24,7 +24,7 @@ NAPLO_FEJ = ('azon', 'lanc', 'fajta', 'tabla', 'kulcs', 'mezo', 'pozicio', 'regi
              'proveniencia', 'vonatkozik')
 
 
-def lsor(sorszam, regi='a', uj='b', elof='1/1', ok='szorend', hash_='0' * 40, kod='SZS', tabla='adat/t.tsv'):
+def lsor(sorszam, regi='a', uj='ab', elof='1/1', ok='szorend', hash_='0' * 40, kod='SZS', tabla='adat/t.tsv'):
     return {'tabla': tabla, 'kulcs': 'strong=H0001|sorszam=%d' % sorszam, 'mezo': 'szoveg', 'elofordulas': elof,
             'regi': regi, 'uj': uj, 'ok': ok, 'tanuk': 'TAHOT::x', 'indok': 'i',
             'proveniencia': 'scope=KI23.5 %s H0001 sz%d | forras=x | ts=2026-12-24' % (kod, sorszam),
@@ -38,6 +38,14 @@ class Alap(unittest.TestCase):
         self.sorok = [lsor(1), lsor(2), lsor(3, elof='1/2', hash_='1' * 40), lsor(3, elof='2/2', hash_='2' * 40)]
         self.lista('l.tsv', self.sorok)
         self.naplo(self.sorok)
+        self.szoveg('naplok/F241_IRANYITAS.md', '### D1 — proba (2026)\n')
+        self.szoveg('DONTESEK.md', '| DT650 | x |\n')
+        self.szoveg('dontesek/uj/ag.md', '| DT-F241proba | x |\n')
+
+    def szoveg(self, nev, tartalom):
+        os.makedirs(os.path.dirname(self.ut(nev)) or self.gy, exist_ok=True)
+        with open(self.ut(nev), 'w', encoding='utf-8') as f:
+            f.write(tartalom)
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -51,7 +59,8 @@ class Alap(unittest.TestCase):
     def naplo(self, sorok, nev='naplo.tsv', tobblet=()):
         ki = []
         for i, r in enumerate(sorok, 1):
-            s = dict(r, azon='p-%05d' % i, lanc='p', fajta='csere', pozicio='0', vonatkozik='')
+            poz = str(10 * int(r['elofordulas'].split('/')[0]))
+            s = dict(r, azon='p-%05d' % i, lanc='p', fajta='csere', pozicio=poz, vonatkozik='')
             ki.append(s)
         ki += list(tobblet)
         K.tsv_ir(self.ut(nev), NAPLO_FEJ, ki, ['# BEOLVASZTÁSI NAPLÓ | lanc=p | alap=' + 'a' * 40])
@@ -108,7 +117,7 @@ class Terkep(Alap):
 
     def test_itelet_csak_egyertelmu_kulcson(self):
         fej = ('csoport', 'strong', 'sorszam', 'regi', 'uj', 'itelet', 'azon')
-        K.tsv_ir(self.ut('vak.tsv'), fej, [dict(csoport='S', strong='H0001', sorszam=str(n), regi='a', uj='b',
+        K.tsv_ir(self.ut('vak.tsv'), fej, [dict(csoport='S', strong='H0001', sorszam=str(n), regi='a', uj='ab',
                                                 itelet='igazolt', azon='S%d' % n) for n in (1, 3)])
         sorok = [dict(r, tabla='adat/x_szakaszok.tsv') for r in self.sorok]
         self.lista('l.tsv', sorok)
@@ -154,8 +163,9 @@ class Kapu(Alap):
         self.terkep()
         self.dontes([dict(lanc='p', ok='szorend', csoport='SZS', dontesszam='D1', mondat_helye='-')])
         t = self.terkep_sorok()
+        fejlec = K.tsv_olvas(self.ut('terkep.tsv'))[2]
         for sorok in (t[:-1], t + t[:1]):
-            K.tsv_ir(self.ut('terkep.tsv'), K.TERKEP_FEJ, sorok)
+            K.tsv_ir(self.ut('terkep.tsv'), K.TERKEP_FEJ, sorok, fejlec)
             self.assertEqual(self.kapu()[0], 1)
 
     def test_parok_vaz_dontesszam_nelkul(self):
@@ -259,6 +269,245 @@ class Nyitott(Alap):
         self.assertEqual(kod, 2)
         self.assertIn('elveszett sor', ki)
         self.assertFalse(os.path.exists(self.ut('ki.tsv')))
+
+
+class Ellenor1514(Alap):
+    """A PR #1514 független ellenőrének 1–12. tétele."""
+
+    dontes, kapu, git = Kapu.dontes, Kapu.kapu, Koteg.git
+
+    def koteg(self, *extra):
+        return self.futtat('koteg', '--lista', 'l.tsv', '--ki', self.ut('koteg.tsv'), *(list(extra) + Koteg.KEZI))
+
+    def dontes_jo(self):
+        self.dontes([dict(lanc='p', ok='szorend', csoport='SZS', dontesszam='D1', mondat_helye='-')])
+
+    def test_01_felcserelt_azonos_sorok_bukik(self):
+        self.lista('l.tsv', self.sorok[:2] + [self.sorok[3], self.sorok[2]])
+        kod, ki = self.terkep()
+        self.assertEqual(kod, 2, ki)
+        self.assertIn('nem egyértelmű', ki)
+        self.assertFalse(os.path.exists(self.ut('terkep.tsv')))
+
+    def test_01_elutasitott_majd_ujra_beadott_csak_az_elso_listaval_bukik(self):
+        a, b = self.sorok[2], self.sorok[3]
+        self.lista('l.tsv', [a, b])                     # az A listában: 1/2 (elutasítva), 2/2 (beírva)
+        self.naplo([b, a])                              # a napló: előbb a 2/2, aztán a B listából az 1/2
+        kod, ki = self.terkep()
+        self.assertEqual(kod, 2, ki)
+
+    def test_02_reszben_elutasitott_lista_terkepezheto(self):
+        rossz = lsor(9)
+        self.lista('l.tsv', self.sorok + [rossz])
+        fej = ('tabla', 'kulcs', 'mezo', 'elofordulas', 'regi', 'uj', 'ok', 'tanuk', 'indok', 'proveniencia', 'okkod')
+        self.lista('el.tsv', [dict(rossz, okkod='egytanus')], fej)
+        kod, ki = self.terkep('--elutasitott', 'l.tsv=el.tsv')
+        self.assertEqual(kod, 0, ki)
+        self.assertEqual(len(self.terkep_sorok()), 4)
+        self.assertIn('elutasított, kihagyva: 1', ki)
+        self.lista('el.tsv', [dict(lsor(8), okkod='egytanus')], fej)         # nem illő elutasított sor
+        self.assertEqual(self.terkep('--elutasitott', 'l.tsv=el.tsv')[0], 2)
+
+    def test_03_par_eltero_versjeloles_es_jelek(self):
+        en = lsor(1, regi='Lev 6:22', uj='Lev 6:23', elof='1/1')
+        hu = lsor(1, regi='3Móz 6:22', uj='3Móz 6:23', elof='1/1', tabla='adat/forditasok.tsv')
+        e2, e3, h3, egyedul = lsor(2, regi='x', uj='xy'), lsor(3, regi='y', uj='yz'), \
+            lsor(3, regi='q', uj='qz', tabla='adat/forditasok.tsv'), lsor(5)
+        e3b = lsor(3, regi='w', uj='wz')
+        sorok = [en, hu, e2, e3, e3b, h3, egyedul]
+        self.lista('l.tsv', sorok)
+        self.naplo(sorok)
+        kod, ki = self.terkep()
+        self.assertEqual(kod, 0, ki)
+        par = [r['par'] for r in self.terkep_sorok()]
+        self.assertEqual(par, ['p-00002', 'p-00001', 'nincs_par', 'nem_egyertelmu', 'nem_egyertelmu', 'nem_egyertelmu',
+                               'nincs_par'])
+
+    def test_04_sorlista_es_sornaplo(self):
+        fej = ('azon', 'muvelet', 'tabla', 'hely', 'regi', 'uj', 'sor_hash', 'ok', 'tanuk', 'indok', 'proveniencia')
+        sorok = [dict(azon='kh-0000%d' % i, muvelet='sor_torles', tabla='k.tsv', hely=str(i), regi='r%d' % i, uj='',
+                      sor_hash=str(i) * 40, ok='KH_KIESIK', tanuk='HunKar+MEK', indok='i', proveniencia='scope=x | ts=y')
+                 for i in (1, 2)]
+        self.lista('s.tsv', sorok, fej)
+        naplo = [dict(azon='karoli_kh-%05d' % i, lanc='karoli_kh', fajta='csere', tabla='k.tsv',
+                      kulcs='hely=%s|sor_hash=%s|lista_azon=%s' % (s['hely'], s['sor_hash'], s['azon']),
+                      mezo=s['muvelet'], pozicio='0', regi=s['regi'], uj=s['uj'], ok=s['ok'], tanuk=s['tanuk'],
+                      indok='i', proveniencia=s['proveniencia'], vonatkozik='') for i, s in enumerate(sorok, 1)]
+        K.tsv_ir(self.ut('sn.tsv'), NAPLO_FEJ, naplo,
+                 ['# BEOLVASZTÁSI NAPLÓ | lanc=karoli_kh | alap=' + 'a' * 40 + ' | fajta=sajat_sornaplo'])
+        kod, ki = self.futtat('terkep', '--lista', 's.tsv', '--naplo', 'sn.tsv', '--ki', self.ut('t.tsv'))
+        self.assertEqual(kod, 0, ki)
+        self.dontes([dict(lanc='kh', ok='KH_KIESIK', csoport='HunKar+MEK', dontesszam='DT650', mondat_helye='-')])
+        kod, ki = self.futtat('ellenoriz', '--naplo', 'sn.tsv', '--terkep', 't.tsv', '--dontes', 'dontes.tsv')
+        self.assertEqual(kod, 0, ki)
+
+    def test_05_elavult_terkep_bukik(self):
+        self.terkep()
+        self.dontes_jo()
+        self.assertEqual(self.kapu()[0], 0)
+        self.naplo([dict(r, uj='ac') for r in self.sorok])              # másik tartalom, ugyanazok az azonosítók
+        kod, ki = self.kapu()
+        self.assertEqual(kod, 2, ki)
+        self.assertIn('elavult', ki)
+
+    def test_05_valtozott_vagy_hianyzo_lista_es_ures_naplo_bukik(self):
+        self.terkep()
+        self.dontes_jo()
+        self.lista('l.tsv', self.sorok + [lsor(9)])
+        self.assertEqual(self.kapu()[0], 2)
+        os.remove(self.ut('l.tsv'))
+        self.assertEqual(self.kapu()[0], 2)
+        self.naplo([])
+        K.tsv_ir(self.ut('terkep.tsv'), K.TERKEP_FEJ, [])
+        self.assertEqual(self.kapu()[0], 2)
+
+    def test_05_bdb_pr_alaku_terkep(self):
+        sorok = [dict(r, azon='bdb_pr-%05d' % i, lanc='bdb_pr', fajta='csere', pozicio=str(i), vonatkozik='')
+                 for i, r in enumerate(self.sorok, 1)]
+        K.tsv_ir(self.ut('bp.tsv'), NAPLO_FEJ, sorok, ['# BEOLVASZTÁSI NAPLÓ | lanc=bdb_pr | alap=' + 'a' * 40])
+        K.tsv_ir(self.ut('at.tsv'), ('vegleges_azon', 'korabbi_azon'),
+                 [dict(vegleges_azon=s['azon'], korabbi_azon=s['azon']) for s in sorok])
+        self.dontes([dict(lanc='bdb_pr', ok='szorend', csoport='SZS', dontesszam='D1', mondat_helye='-')])
+        kod, ki = self.futtat('ellenoriz', '--naplo', 'bp.tsv', '--terkep', 'at.tsv', '--dontes', 'dontes.tsv')
+        self.assertEqual(kod, 0, ki)
+        self.assertIn('nem ellenőrzött', ki)
+
+    def test_06_csak_letezo_dontesazonosito(self):
+        self.terkep()
+        for szam, hely in (('?', '-'), ('', 'később'), ('D999', 'x'), ('nincs', '-'), ('D1, D999', 'x')):
+            self.dontes([dict(lanc='p', ok='szorend', csoport='SZS', dontesszam=szam, mondat_helye=hely)])
+            self.assertEqual(self.kapu()[0], 1, (szam, hely))
+        for szam in ('DT650', 'DT-F241proba', 'D1, DT650'):
+            self.dontes([dict(lanc='p', ok='szorend', csoport='SZS', dontesszam=szam, mondat_helye='x')])
+            self.assertEqual(self.kapu()[0], 0, szam)
+        self.dontes([dict(lanc='p', ok='szorend', csoport='SZS', dontesszam=n, mondat_helye='x') for n in
+                     ('D1', 'DT650')])
+        self.assertEqual(self.kapu()[0], 1)
+
+    def test_07_generatorbol_jovo_valtozas(self):
+        self.git('init', '-q')
+        self.git('add', 'l.tsv')
+        self.git('commit', '-q', '-m', '1')
+        self.szoveg('x.txt', 'x')
+        self.git('add', 'x.txt')
+        self.git('commit', '-q', '-m', '2')
+        self.szoveg('l.tsv', 'a\tb\n1\t2\n')
+        self.git('add', 'l.tsv')
+        self.git('commit', '-q', '-m', '3')
+        kod, ki = self.koteg('--generator', '--lanc', 'bdb_jel', '--commit', 'HEAD')
+        self.assertEqual(kod, 0, ki)
+        r = K.tsv_olvas(self.ut('koteg.tsv'))[1][0][1]
+        self.assertEqual((r['sorok'], r['naplo_azon_elso'], len(r['beiro_commit'])), ('1', '-', 40))
+
+    def test_08_visszavont_majd_ujrairt_naplo(self):
+        self.git('init', '-q')
+        self.git('add', 'l.tsv', 'naplo.tsv')
+        self.git('commit', '-q', '-m', '1')
+        self.git('rm', '-q', 'naplo.tsv')
+        self.git('commit', '-q', '-m', 'vissza')
+        sorok = self.sorok + [lsor(9)]
+        self.lista('l.tsv', sorok)
+        self.naplo(sorok)
+        self.git('add', 'l.tsv', 'naplo.tsv')
+        self.git('commit', '-q', '-m', '3')
+        self.terkep()
+        kod, ki = self.koteg('--naplo', 'naplo.tsv', '--terkep', 'terkep.tsv')
+        self.assertEqual(kod, 0, ki)
+
+
+class Ellenor1514Nyitott(Alap):
+    beallit, nyitott = Nyitott.beallit, Nyitott.nyitott
+
+    def test_09_tobbszor_allo_regi_alak_nem_egyertelmu(self):
+        self.beallit()
+        K.tsv_ir(self.ut('t.tsv'), ('strong', 'sorszam', 'szoveg'), [dict(strong='H1', sorszam='1', szoveg='régi régi')])
+        self.assertEqual(self.nyitott()[0], 0)
+        s = [r for _n, r in K.tsv_olvas(self.ut('ki.tsv'))[1]]
+        self.assertEqual(s[0]['helyezheto'], 'nem_egyertelmu')
+
+    def test_12_elgepelt_celtabla_vagy_oszlop_bukik(self):
+        self.beallit()
+        for mezo, ertek in (('tabla', 'elgepelt.tsv'), ('mezo', 'nincs_ilyen_oszlop')):
+            self.beallit()
+            with open(self.ut('b.json'), encoding='utf-8') as f:
+                b = json.load(f)
+            b['fajlok'][0]['mezok'][mezo] = ertek
+            with open(self.ut('b.json'), 'w', encoding='utf-8') as f:
+                json.dump(b, f)
+            self.assertEqual(self.nyitott()[0], 2, mezo)
+
+    def _alap(self, nev, fej, sorok):
+        b = next(x for x in K.ALAP_BEALLITAS if x['fajl'].endswith(nev))
+        os.makedirs(os.path.dirname(self.ut(b['fajl'])), exist_ok=True)
+        K.tsv_ir(self.ut(b['fajl']), fej, sorok)
+        os.makedirs(self.ut('adat'), exist_ok=True)
+        K.tsv_ir(self.ut('adat/bdb_szakaszok.tsv'), ('strong', 'sorszam', 'szoveg'),
+                 [dict(strong='H1', sorszam='4', szoveg='angol')])
+        K.tsv_ir(self.ut('adat/forditasok.tsv'), ('szotar', 'strong', 'jelentes_szam', 'mezo', 'forditas_hu'),
+                 [dict(szotar='BDB', strong='H1', jelentes_szam='sz4', mezo='forditas_hu', forditas_hu='magyar')])
+        K.tsv_ir(self.ut('adat/bdb_szakasz_hu.tsv'), ('strong', 'sorszam', 'szoveg_hu'),
+                 [dict(strong='H1', sorszam='4', szoveg_hu='masik')])
+        return K.nyitott_fajl(b, self.gy, K.Tablak(self.gy))[0]
+
+    def test_10_magyar_bdb_sor_a_forditastablara(self):
+        sor = self._alap('bdb_igehely/nyitott.tsv', ('csoport', 'strong', 'sorszam', 'hanyadik', 'regi', 'uj', 'ok',
+                                                     'tanuk'),
+                         [dict(csoport='KOT', strong='H1', sorszam='sz4/forditas_hu', hanyadik='1', regi='magyar',
+                               uj='m', ok='o', tanuk='t')])[0]
+        self.assertEqual((sor['tabla'], sor['helyezheto'], sor['elofordulas']), ('adat/forditasok.tsv', 'igen', '1'))
+
+    def test_11_bdb_pr_lanc(self):
+        nevek = {x['fajl'].rsplit('/', 1)[-1] for x in K.ALAP_BEALLITAS if x['lanc'] == 'bdb_pr'}
+        self.assertEqual(nevek, {'nyitott_%s.tsv' % n for n in ('cserek', 'kieg', 'konyvfeloldas', 'kotesek', 'rafe',
+                                                                'szorend_atrendez')})
+        sor = self._alap('bdb_pr/nyitott_rafe.tsv', ('nyelv', 'strong', 'cella', 'mai_alak', 'regi_megjelenites', 'db'),
+                         [dict(nyelv='magyar', strong='H1', cella='sz4/forditas_hu', mai_alak='magyar',
+                               regi_megjelenites='x', db='1')])[0]
+        self.assertEqual((sor['lanc'], sor['tabla'], sor['helyezheto']), ('bdb_pr', 'adat/forditasok.tsv', 'igen'))
+
+
+class DontesTerkep(unittest.TestCase):
+    """13–18. tétel: a repó döntéstérképe."""
+
+    @classmethod
+    def setUpClass(cls):
+        gy = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        cls.gy = gy
+        cls.sorok = [r for _n, r in K.tsv_olvas('naplok/BEOLVASZTAS/dontes_terkep.tsv', None, gy)[1]]
+        cls.d = {(r['lanc'], r['ok'], r['csoport']): r for r in cls.sorok}
+
+    def szam(self, *kulcs):
+        return self.d[kulcs]['dontesszam']
+
+    def test_13_kezi44(self):
+        self.assertEqual(self.szam('bdb_igehely', 'igehely', 'KEZI44'), 'D86')
+
+    def test_14_kh(self):
+        self.assertEqual(self.szam('kh', 'KH_KIESIK', 'HunKar+MEK'), 'DT650')
+        self.assertEqual(self.szam('kh', 'KH_JELOLT', 'HunKar+MEK'), 'DT650')
+        self.assertEqual(self.szam('kh', 'KH_MEK_UJ', 'MEK'), 'DT650, DT651')
+        self.assertEqual(self.szam('kh', 'KH_KETTOZOTT', 'HunKar'), 'DT707')
+
+    def test_15_lxx(self):
+        self.assertEqual(self.szam('lxx', 'lxx_strong_masik_lemma', 'LXX_OS'), 'D56')
+
+    def test_16_kisero(self):
+        self.assertEqual(self.szam('bdb_igehely', 'igehely', 'KISERO'), 'D62')
+
+    def test_17_ig44u(self):
+        r = self.d[('bdb_igehely', 'igehely', 'IG44U')]
+        self.assertEqual(r['dontesszam'], 'D96, D62')
+        self.assertIn('H1984', r['mondat_helye'])
+
+    def test_18_mondat_helye(self):
+        for cs, resz in (('IG2K', 'KI23_5_dontesek.md'), ('IG2SZ', 'KI23_5_dontesek.md')):
+            self.assertIn(resz, self.d[('bdb_igehely', 'igehely', cs)]['mondat_helye'])
+        self.assertIn('KI23_5_dontesek.md', self.d[('bdb_igehely', 'szorend', 'SZSH')]['mondat_helye'])
+        self.assertIn('egyedül is elég', self.d[('bdb_igehely', 'szorend', 'SZ87')]['mondat_helye'])
+
+    def test_minden_dontesazonosito_letezik(self):
+        _van, hibak = K.dontes_hibak(self.sorok, K.dontes_azonositok(self.gy))
+        self.assertEqual(hibak, [])
 
 
 if __name__ == '__main__':
