@@ -66,3 +66,55 @@ A brief a hatókör bővítése előtt kérdést kér, ezért ezek változatlano
 3. **A `bdb_aram_beemeles.py --m2 --jovahagyva` ma mindig megáll:** a saját sorai nélküli alias-táblát az origin/main teljes táblájához méri. A README korábbi tanácsa (az `--alias` után ezt kell futtatni) ezért nem is működött.
 4. **A `teszt_bdb_aram_potlas.py` bukik:** a BDB9285-öt az alias-táblában tiltja, pedig az F72 beemelte.
 5. **Ismeretlen könyvre a `tsk`, a `gerinc` és a `scan --szakasz`** (`Xyz 3:3`), a `tsk` a STEPBible-alakra is (`Gen.1.1`), n=0 proveniencia-sort ír hiba helyett. Ugyanaz a hibafajta, mint az N-F142a, de nem a `Sir`-é.
+
+## Független ellenőrzés — 1. ellenőrzés
+
+ELTÉRÉS: 2 tétel
+
+**Brief:** nincs fájl (a szerkesztő szövege a hívásban: N-F72a és N-F142a) · **Tartomány:** `bf0a997..f1f72c5` · **Szint:** teljes · **CI:** nincs futás (az ág nincs pusholva); helyette a párhuzamos `push_elott.py` kimenete (`kapu.txt`, alap `bf0a9976`, fej `f1f72c53`). A `kapu.txt` az olvasáskor még nem zárult le: az E1–E56 (`futtat.py`, `ellenoriz.py`) eredménye megvan, a legutolsó olvasott sor az F282-kapu.
+
+| pont | eredmény | fájl:sor | parancs / indok |
+|---|---|---|---|
+| 0. modell (ellenőr) | OK | `.claude/agents/fuggetlen-ellenor.md` | kért: `opus`; tényleges: Claude Opus 5.6 (`claude-opus-5-6`) |
+| 0. modell (menet) | OK, jelölve | `naplok/F72a_F142a_jelentes.md:5` | A kért modell Sonnet 5.6 volt, a tényleges Opus 5.6. A jelentés és mindhárom commit trailere (`git log --format=%(trailers…)`) a ténylegest írja. A jelentés kimondja, hogy a „Mehet”-et a session értelmezte engedélynek. A diffben nincs `modell` mezős adatsor |
+| code-review (`medium bf0a997..f1f72c5`) | 2 lelet | — | 1. lelet (vesszős `Sir`): saját futtatással igazolva, l. N-F142a (b). 2. lelet (elavult megtartott alias-sor): a kódból igazolva, a brief szerint nem eltérés, l. a megjegyzést |
+| N-F72a: 460 sor, a 164 arámi bájtra azonos | OK | `eszkozok/bdb_strong_potlas.py:693-738` | `python eszkozok/teszt_bdb_strong_alias.py` → `Ran 8 tests … OK`. Saját számlálás az éles táblán (Grep, count): `bdb_aram_beemeles.py --m2` 164 sor, `bdb_strong_potlas.py --alias (…ts=2026-10-05` 296 sor, együtt 460 |
+| N-F72a: sorrend, kétszer futtatva ugyanaz | OK | `eszkozok/teszt_bdb_strong_alias.py:83,87` | `test_azonos_idobelyeggel_a_tabla_bajtra_azonos`, `test_ketszer_futtatva_ugyanaz` zöld |
+| N-F72a: ütközésnél megáll, a fájl érintetlen | OK | `eszkozok/bdb_strong_potlas.py:728-731` | az ellenőrzés az írás előtt áll; `test_utkozesnel_megall_iras_nelkul` zöld, mindkét fájlt bájtra veti össze |
+| N-F72a: a két tábla csak együtt íródik | OK | `eszkozok/bdb_strong_potlas.py:710-721` | előbb két `.tmp`, utána két `os.replace`; `test_ha_a_masodik_tabla_nem_keszul_el_egyik_sem_irodik` zöld |
+| N-F72a: a 6 kieső elvetett sor | OK | `konkordancia/BDB_strong_alias_elvetett.tsv:34,82,100,168,202,216` | Grep: mind a 6 Strong `aram` sor az elvetett táblában, és saját sora van a fő táblában (`BDB_teljes_unabridged.tsv:8095-8100`); `test_elvetett_kiesok`: 233 → 227 |
+| N-F72a: hatás az olvasókra, a jelentésben | OK | `naplok/F72a_F142a_jelentes.md:22-34` | A kódból levezethető: a `bdb_aram_potlas.py:59-65,199` az elvetett `aram` soraiból épít (173−6=167); a `bdb_aram_beemeles.py:70-88` a pótlás-táblából számol, ezért csak az `--m1` után tér el; a `:209` 164/6-ot követel, különben megáll. A számokat futtatással nem mértem (táblát írna). A két szkript nem változott |
+| N-F72a: README „FIGYELEM” | OK | `konkordancia/BDB_teljes_unabridged_README.md:190` | a szöveg a mai kódnak megfelel (296 saját, 164 megtartott, 233 → 227, `--m1` tilalma) |
+| N-F72a: a teszt a javítás előtt bukik | OK, a diffből levezetve | — | A régi `alias()` a 296 számolt sort írta ki, beolvasás és ütközésvizsgálat nélkül (a `git diff` `-` sorai), tehát a 460-as, a megtartó és a megállási teszt nem teljesülhetett. A „8-ból 7 bukott” számot nem futtattam: a régi kód előállítása a megengedett parancsokon kívül esik |
+| N-F142a: (a) 1–5. fejezet | OK | `eszkozok/lekerdez.py:182-203` | mind az 5 alparancs lefutott `Sir 2:8`-ra: egy figyelmeztető sor és a proveniencia (`lxx-hid` n=24, `tsk` n=15, `karoli` n=1) |
+| N-F142a: `Sir 2:8` változatlan | OK | `adat/auditok.tsv:169-171` | a rögzített n=24 / 15 / 1 egyezik a mai futással; a `forras` mező mai alakja a diff előtti kódból jön, a diff nem érinti |
+| N-F142a: (b) 6. fejezettől hiba, szabályos alak | OK | `eszkozok/lekerdez.py:195-199` | `Sir 24:5`, `Sir 24`, `Sir 1-24`, `Sir 5:1-24:5`, `Sir 24:5–7`, `Sir 24:5a`: `hiba: …`, rc=1, proveniencia-sor nélkül. A `gerinc`, `scan`, `lxx-hid`, `karoli` alparancson a `Sir 24`, `Sir 1-24`, `Sir 5:1-24:5`, `Sir 24:5–7` alakot futtattam, a `tsk`-n a `Sir 24:5`, `Sir 6`, `Sir 24:5–7`, `Sir 24:5a` alakot |
+| N-F142a: (b) 6. fejezettől hiba, vesszős és pontos alak | **ELTÉRÉS** | `eszkozok/lekerdez.py:171-179` | `python eszkozok/lekerdez.py tsk "Sir 24,5"` → rc=0, `proveniencia: scope=range:Sir 24,5 … n=0`; ugyanez `Sir 24.5`-re és `Sir 4:1–6:3`-ra (nagykötőjel). Ok: a `_sir_sirak` csak `:` és `-` mentén vág, és a `24,5` nem `isdigit()`. A `--naplo` a `:1026-1032` szerint be is jegyezné (kódból, nem futtattam). A stderr ráadásul tévesen a Siralmakra figyelmeztet. A vesszős alak a `tsk` saját kimenete (`Sir 2,17`). A másik négy alparancs ezekre rc=1-gyel, proveniencia nélkül áll meg |
+| N-F142a: `JSir`, a táblák `Sir` kulcsa | OK | `eszkozok/lekerdez.py:149-150` | `tsk "JSir 2:8"` n=15, figyelmeztetés nélkül; `.tsv` nincs a diffben. A `JSir 24:5` továbbra is n=0 sort ad, ezt a brief érintetlenül kéri |
+| N-F142a: a régi tesztek zöldek, új teszt alparancsonként | OK | `eszkozok/teszt_lekerdez_sir.py:101-187` | `python eszkozok/teszt_lekerdez_sir.py` → `Ran 18 tests … OK`; `teszt_lekerdez_naplo.py` 8 OK; `teszt_strong_util.py` 24 OK; `teszt_szo_eredet.py` 20 OK |
+| N-F142a: minden igehelyes alparancs lefedve | OK | `eszkozok/lekerdez.py:166` | a `--help` 9 alparancsa közül 5 fogad igehelyet; `test_minden_igehelyes_alparancs_a_listaban` őrzi |
+| N-F142a: a `nave_bontas.py` marad | OK | — | `git diff --numstat bf0a997..f1f72c5 -- eszkozok/nave_bontas.py` üres |
+| Zárás: a kapuk (`ellenoriz.py`, `push_elott.py`) | **ELTÉRÉS** | `adat/lap_hibaszam.tsv:0` | `kapu.txt`: `HIBA E2-E39 (futtat.py)`, `E56 (HIBA: 1)`, F1: a mért fej (`a5e02be`) óta lapbemenet változott (`eszkozok/lekerdez.py`, `konkordancia/BDB_teljes_unabridged_README.md`). A CI ugyanezt HIBA-ként adja (`eszkozok/ellenorzes/szabalyok.py:5387`). A kijárat lapot generál és az `adat/lap_hibaszam.tsv`-t írja; mindkettőt tiltja a brief, ezért kérdés kell a szerkesztőhöz. A jelentés a piros kaput nem említi. Az `ellenoriz.py` (E1) zöld |
+| Zárás: a két további HIBA a kapuban | OK (a klón sekély) | — | `teszt_lepes_jelzes.py` („az F231 lépései a main-ben vannak”) és F282 („git show 908ba9b7:… nem olvasható”): a klón sekély (`.git/shallow` létezik, 421 commit), a diff ezeket a fájlokat nem érinti |
+| Zárás: a két tétel LEZÁRVA, hash-sel | OK | `NYITOTT_FELADATOK.md:37,64` | `bd0a6b6` és `9dcee78`, mindkettő a tartományban (`git log`) |
+| Zárás: jelentés, első tartalmi sora a mért lelet | OK | `naplok/F72a_F142a_jelentes.md:3` | számmal kezd; a „mind az 5 alparancs hibával áll meg” állítás a vesszős alakra nem igaz (l. fent) |
+| Zárás: két külön commit, draft PR, a PR első sora | OK / NEM ELLENŐRIZHETŐ | — | két kódcommit és egy lezáró commit (a hash miatt szükséges); PR még nincs |
+| A jelentés „Talált, nem javított hibák” 1–2. pontja | NEM ELLENŐRIZHETŐ | `naplok/F72a_F142a_jelentes.md:51-52` | a `teszt_bdb_strong_potlas.py` és az `--m2` futtatása tiltott (az éles táblába ír); a `git diff --stat` üres, a munkafa tiszta |
+| Ugyanott a 3–5. pont | OK | `naplok/F72a_F142a_jelentes.md:53-55` | 3.: `bdb_aram_beemeles.py:232-236` a saját sorok nélküli táblát az origin/main teljes táblájához méri. 4.: `teszt_bdb_aram_potlas.py` → `AssertionError: BDB_strong_alias.tsv` (`:67`), a diff nélkül is, mert a tábla nem változott. 5.: `tsk "Sirák 24:5"` és `tsk "Lam.2.8"` n=0 sort ad |
+| A1 | OK | `naplok/F72a_F142a_jelentes.md:8` | a mért számok mellett proveniencia-sor áll |
+| A2 | OK | `NYITOTT_FELADATOK.md:37,64` | mindkét tétel kódja a tartományban van; az N-F142a lezárása a vesszős alak miatt a javításig hiányos |
+| A3–A5 | nem érintett | — | a diffben nincs párhuzam, Remez/Sod réteg, nevesített tanító |
+| A6 (E12–E15) | OK | — | a `kapu.txt` a `futtat.py` HIBA-szintű találatai közül csak az E56-ot sorolja |
+| 1. kiszűrt vagy törölt sorok | OK | — | adatsor nem törlődött: `git diff --numstat … -- '*.tsv'` üres. A jövőbeli `--alias` hatása: alias 0 törölt, elvetett 6 törölt (mind `aram`) |
+| 2. kulcstartomány | nem érintett | — | adattábla nem változott |
+| 3. a „nulla-diff” hatóköre | OK | — | nulla: minden `.tsv`, `lexikon/`, `nyilt_mag/`, `nave_bontas.py`, `bdb_aram_potlas.py`, `bdb_aram_beemeles.py`. Nem nulla: 2 eszköz, 2 teszt, README, `NYITOTT_FELADATOK.md`, jelentés |
+| 4. adattáblák Δ-ja (E17) | OK | — | `adat/*.tsv` és `konkordancia/*.tsv`: egyik sincs a diffben, Δ = 0; bontási napló nem kell |
+| 5. a brief tiltásai (tábla, lap, merge) | OK | — | `.tsv` és generált lap nincs a diffben; merge nem történt |
+| diéta: olvasó-szerver tesztek | nem futtatva | `eszkozok/teszt_futtat.py:57,62` | a diff az olvasó kódját és a lassú tesztek lefedett fájljait nem érinti |
+
+**ELTÉRÉS-ek súlyossági sorrendben**
+
+1. **E56 piros.** A PR ebben az állapotban a CI-n megbukik. A két kért fájl (`lekerdez.py`, a BDB README) lapbemenetnek számít, a feloldás viszont lapgenerálás és az `adat/lap_hibaszam.tsv` írása, amit a brief kizár. A szerkesztő döntése kell; a jelentésben is szerepelnie kell.
+2. **A `tsk "Sir 24,5"`, `"Sir 24.5"` és `"Sir 4:1–6:3"` továbbra is n=0 proveniencia-sort ír**, rc=0-val, a Siralmakra szóló téves figyelmeztetéssel. A tesztben egyik alak sem szerepel.
+
+**Megjegyzés, nem eltérés.** Az `--alias` a megtartott sort akkor is bent hagyja, ha a kulcsa közben saját sort kapott a fő táblában: az `alias_szetvalogat` (`bdb_strong_potlas.py:352`) az ilyen Strongot kihagyja, így nincs ütközés. A brief csak az újonnan számolt kulcsokkal való ütközést kérte. Ma nincs ilyen sor: a `teszt_bdb_aram_beemeles.py` (`:55`) zöld, és mind a 164 kulcsra ellenőrzi, hogy nincs a fő táblában.
