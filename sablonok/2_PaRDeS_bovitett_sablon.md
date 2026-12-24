@@ -1,5 +1,9 @@
 # 2. Tanulmány sablon (PaRDeS) — teljes, részletes verzió
 
+*v27 — 2026-12-23 (F75 TM6: a 7. szakasz mintatáblájában az előfordulás-oszlop neve kimondja, hogy szót számol, nem igehelyet.)*
+
+*v26 — 2026.12.23 (F74 TG2.1, DT1258: az elavult alap sablon archívumban, a hivatkozott négy hely szövege ide került (1. pont; a 6. pontban a Hermeneutika, a Bibliai nyelvek, a Történelmi és kulturális kontextus), és öt szabályrésze a 3. pontba (Peshat, Remez, Drash, Sod). A 6. pontból kikerült az „Alkalmazás és tanítványság” és a nevesített tanítói keresés módszere; a „Vitatott pontok jelzése” kimondja, kire lehet hivatkozni (DT1244). A címsor-példák a rövid könyvnévvel állnak (E8).)*
+
 *v25 — 2026.11.16 (F224, a független ellenőrzés javítóköre): a pótolt blokk jelölése a fejléc helyett külön sorban, a kezdőjelölő előtt (a kinyerő a fejlécben pontosan három mezőt fogad el); a funkció-pont az érvnaplóra hivatkozik (`naplok/ERVNAPLO_<ID>.md`).*
 
 *v24 — 2026.11.15 (F224.7: a 4/b. pontban a szakaszhatár a blokkok előtt, független indokkal; a vita-blokkban név csak forrással; a pótolt blokk jelölése; a funkció-blokk a szakaszbeli szerepet adja, a láncbeli szerep a cikké, DT878.)*
@@ -74,7 +78,7 @@ Ha aktiválódik: rövid, 3-4 mondatos „eddig történt" összegzés, ami öss
 
 ## 1. Alapkérdések
 
-*(megegyezik az alap sablon Alapkérdések pontjával — teljes egészében, nem rövidítve)*
+*(minden kérdés, kihagyás nélkül)*
 
 👤 **Ki írja ezt?**
 Szerző háttere, szerepe (próféta, apostol, pap, király stb.), történelmi és lelki helyzete az írás pillanatában.
@@ -83,10 +87,10 @@ Szerző háttere, szerepe (próféta, apostol, pap, király stb.), történelmi 
 Izraelnek, a korai egyháznak, egy konkrét személynek vagy gyülekezetnek íródott? Milyen helyzetben voltak a címzettek (üldözés, száműzetés, lelki eltévelyedés, öröm, konfliktus stb.)?
 
 🌍 **Történelmi és kulturális háttér** *(rövid, tájékozódó jelleggel — 2-3 mondat)*
-Mikor íródott? Melyik birodalom/kormányzat volt hatalmon? Feltámadás előtti vagy utáni esemény/irat? Ó- vagy újszövetségi könyv?
+Mikor íródott? Melyik birodalom/kormányzat volt hatalmon? Feltámadás előtti vagy utáni esemény/irat? Ó- vagy újszövetségi könyv? *Csak annyi, amennyi a szöveg időbeli-politikai elhelyezéséhez szükséges — a mélyebb, konkrét kulturális-jogi-vallási elemzés a Kiegészítő szempontoknál következik.*
 
 📖 **Irodalmi kontextus**
-Milyen műfaj? Hol helyezkedik el ez a szakasz a könyv egészének ívében?
+Milyen műfaj (elbeszélés, törvény, prófécia, bölcsesség, evangélium, levél, apokaliptika, zsoltár, példabeszéd)? Hol helyezkedik el ez a szakasz a könyv egészének ívében — mi történt közvetlenül előtte, mi következik utána?
 
 ---
 
@@ -120,15 +124,15 @@ A kulcsszó-táblázat a gerinc-kártya **előtt** készül (vak olvasás; a 3. 
 
 ## 3. PaRDeS keretrendszer
 
-**Peshat (Szó szerinti)** *(részletesen kifejtve)* — A szöveg egyszerű jelentése, szerző, címzettek, kontextus, nyelvtani-kontextuális elemzés.
+**Peshat (Szó szerinti)** *(részletesen kifejtve)* — A szöveg egyszerű jelentése, szerző, címzettek, kontextus, nyelvtani-kontextuális elemzés, a mondat/szakasz logikai szerkezete, kulcsszavak elsődleges jelentése.
 
-**Remez (Utalás)** — *„Milyen máshonnan ismert bibliai mintázatra/motívumra utal ez a szöveg?"* Asszociatív, intertextuális felismerés, következtetés nélkül.
+**Remez (Utalás)** — *„Milyen máshonnan ismert bibliai mintázatra/motívumra utal ez a szöveg?"* Asszociatív, intertextuális felismerés — csak azonosítás, következtetés vagy alkalmazás nélkül. (Teszt: ha a mondat "tehát", "ez azt jelenti" típusú következtető szó nélkül is megáll pusztán párhuzam-megnevezésként, jó helyen van.)
 
-**Drash (Keresés)** *(részletesen kifejtve)* — *„Milyen erkölcsi/teológiai tanítás vagy alkalmazás vezethető le belőle?"* Normatív, tanító réteg.
+**Drash (Keresés)** *(részletesen kifejtve)* — *„Milyen erkölcsi/teológiai tanítás vagy alkalmazás vezethető le belőle?"* Normatív, tanító réteg: a Peshat és Remez felismeréseiből milyen teológiai igazság vagy erkölcsi tanítás következik.
 
-**Sod (Titok)** *(tömör, fegyelmezett)* — csak a Peshat/Remez/Drash rétegekből ténylegesen levezethető mélyebb igazság, önkényes allegorizálás vagy gematria nélkül. Releváns dokumentált misztikus forrás esetén → az 5. ponton keresztül, hivatkozva vonandó be, nem saját spekulációként.
+**Sod (Titok)** *(tudatosan tömör, néhány mondatos; fegyelmezett)* — Elrejtett spirituális titok, mélyebb kinyilatkoztatás Isten természetéről vagy országáról — csak a Peshat/Remez/Drash rétegekből ténylegesen levezethető mélyebb igazság, önkényes allegorizálás vagy gematria nélkül. Releváns dokumentált misztikus forrás esetén → az 5. ponton keresztül, hivatkozva vonandó be, nem saját spekulációként.
 
-⚠️ **Vitatott pontok** — csak ha ténylegesen van érdemi tudományos/teológiai vita, nevesített képviselőkkel bemutatva, nem homályos "egyesek szerint" megfogalmazással.
+⚠️ **Vitatott pontok** — csak ha ténylegesen van érdemi tudományos/teológiai vita, nevesített képviselőkkel bemutatva, nem homályos "egyesek szerint" megfogalmazással. Kire lehet hivatkozni: 6. pont, „Vitatott pontok jelzése”.
 
 **Logikai kötőszó szerinti bontás (kötelező, ha a feldolgozott szakasz egynél több versre terjed ki):** listázd ki a szakasz minden explicit logikai kötőszóval vagy deklaratív igével jelölt érvelési lépését (γάρ, οὖν, διό/ὅθεν, μαρτυρεῖται-típusú deklaratív igék), és ellenőrizd, hogy a fenti Peshat/Remez/Drash/Sod bontás ténylegesen kifejti-e mindegyiket, vagy csak a szakasz végkövetkeztetését használja fel. Tudatos kihagyás megengedett, de explicit jelzendő.
 
@@ -269,28 +273,16 @@ A Remez/Sod rétegekhez: korai zsidó (Midrás, Talmud) és korai egyházatyai �
 
 ## 6. Kiegészítő szempontok
 
-**Hermeneutika** — mint az alap sablonban: szerzői szándék, műfaj, irodalmi mintázatok, értelmezési elvek.
+**Hermeneutika**
+Szerzői szándék, műfaji szabályok (pl. egy példázat képei nem szó szerint veendők, egy törvény viszont igen), irodalmi mintázatok (ismétlés, párhuzamosság, kiazmus), tágabb értelmezési elvek (pl. homályosabb szöveget világosabbal magyarázni).
 
-**Bibliai nyelvek** — mint az alap sablonban, kiejtéssel kiegészítve.
+**Bibliai nyelvek**
+A kulcsfogalmak **görög/héber szó + kiejtés + rövid jelentés** formában (pl. πνεῦμα – *pneuma* – szellem), előfordulásuk máshol a Szentírásban. *(Rövid összegzés — nem a teljes vers eredeti nyelvi elemzése, az a 2. pontban áll.)*
 
-**Történelmi és kulturális kontextus** *(konkrét, célzott)* — mint az alap sablonban: csak a vers/kifejezés jelentését ténylegesen alakító részletek.
+**Történelmi és kulturális kontextus** *(konkrét, célzott)*
+Csak azok a kulturális-jogi-vallási részletek, amelyek ténylegesen alakítják egy adott vers/kifejezés jelentését — pl. első századi zsidó szokásjog, római közigazgatás, második templomi kori gondolkodás. Nem általános háttérfestés, hanem célzott magyarázat: "ez a kifejezés azért furcsa/erős a mai olvasónak, mert..."
 
-**Vitatott pontok jelzése** — ⚠️, nevesített képviselőkkel, csak érdemi vita esetén.
-
-**Alkalmazás és tanítványság** *(itt konkretizálva — ez csak a Tanulmány sablon sajátja)*
-Zárja a tanulmányt 2-3 konkrét kérdés megválaszolásával:
-1. *Mit jelent ez a mai hívő mindennapi életében?*
-2. *Milyen konkrét lépést, döntést vagy szokásváltozást von maga után?*
-3. *Milyen érzelmi/lelki ellenállás vagy nehézség merülhet fel ezzel kapcsolatban, és hogyan szólítja meg ezt a szöveg?*
-
-**Forrás:** alapértelmezésben a válaszok a tanulmány saját Peshat/Remez/Drash/Sod megállapításaiból vezetendők le. Ha a felhasználó explicit kér egy adott nevesített tanító/szerző szemszögéből megfogalmazott alkalmazást (pl. Derek Prince, Charles Capps), a 3 kérdés struktúráját megtartva, de kizárólag az adott szerző fellelhető, ellenőrizhető tanításaira támaszkodva készül — forrásmegjelöléssel (mű/prédikáció címe, elérhetőség). Ha nincs elég megbízható forrás az adott szerzőtől erre a versre nézve, ezt explicit jelezni kell, nem szabad gyengébb anyaggal pótolni.
-
-**Nevesített tanítói egyezés-keresés módszere** *(mindig ez az öt lépés, ebben a sorrendben, ha a felhasználó nevesített tanítói forrást kér)*:
-1. **Motívum-kiemelés** — a tanulmány Peshat/Remez/Drash/Sod megállapításaiból a konkrét, teológiailag súlyos csomópontok kiszűrése.
-2. **Névsor a jóváhagyott listából** — csak az elmentett, jóváhagyott tanítói körből dolgozz, ne tetszőleges nevekből.
-3. **Célzott keresés motívumonként** — minden motívumhoz külön keresés: tanító neve + a konkrét vers/téma; nem elég az általános tematikus egyezés.
-4. **Forrás-ellenőrzés** — csak akkor vehető fel, ha elsődleges vagy megbízható másodlagos forrás (könyv/kiadói leírás, prédikáció-átirat, elemző cikk idézettel) ténylegesen az adott igehelyre hivatkozik; puszta asszociatív/tematikus rokonság nem elég.
-5. **Hiány explicit jelzése** — ha egy motívumhoz nem található így megbízható, nevesíthető anyag, ezt nyíltan jelezni kell, nem szabad gyengébb vagy csak áttételes kapcsolattal pótolni.
+**Vitatott pontok jelzése** — ⚠️, nevesített képviselőkkel, csak érdemi vita esetén. Hivatkozni csak szövegmagyarázóra, tudósra (pl. Wenham, Westermann), rabbinikus vagy egyházatyai hangra lehet, forrással igazolva; szervezeti vagy népszerű oldal (pl. Answers in Genesis) nem ilyen hang. Ha egy vitás állításnak nincs ilyen képviselője, **az állítás kimarad**, és hiányjelölés sem kerül a helyére (DT1244).
 
 ---
 
@@ -370,7 +362,7 @@ kiegeszites_BDB_arnyalat.md` 2. pont).
 - Igehely-rövidítések egységesen, szóköz nélkül (pl. „1Thessz 5:23")
 - A Szent Pál Akadémia-fordításból csak rövid idézetek; teljes versekhez a Károli-fordítás
 - **Fájlnév-konvenció:** `[Könyv]_[fejezet]v[vers]_[típus].md` (pl. `1Moz_1v1_bovitett.md`); tartománynál `[Könyv]_[fejezet]v[vers]-[fejezet]v[vers]_[típus].md` (pl. `1Moz_1v2-2v3_bovitett.md`); teljes fejezetnél vers-komponens nélkül (pl. `1Moz_14_bovitett.md`). A `v` betű egyértelműen elválasztja a fejezetet a verstől, a kötőjel kizárólag a tartomány határait jelöli.
-- **Első címsor és a tanulmány-regiszter (F149, DT512).** Az olvasó a tanulmányt a Károli-versekre horgonyozza, ehhez a tartományt a fájl **első címsorából** olvassa ki, és a fájlnévvel veti össze. Az első sor ezért `# [Könyv] [fejezet]:[vers]–[vers] — [cím]` alakú (pl. `# 1Mózes 4:25–5:32 — Séth nemzetségtáblája`; teljes fejezetnél `# 1Mózes 14 — …`; fejezethatáron átnyúlónál `4:25–5:32`), és a címsor tartománya a fájlnévével (`1Moz_4v25-5v32_bovitett.md`) azonos. Mélyelemzésnél (`melyelemzesek/…_melyelemzes.md`) a címsor a szegmenseket ` / `-lel sorolja (`# 1Mózes 14:18-20 / Zsoltárok 110:4 / Zsidók 5-7 — Mélyelemzés`), a fájlnév ugyanazokat a számokat és könyveket tartalmazza. Ha a fájlnév vagy a címsor nem értelmezhető, vagy a kettő eltér, a tanulmány **nem kerül a regiszterbe** (a margójel és a vers panelja nem mutatja); a PR-ban az E33 szabály jelzi (JELENTÉS, nem buktat). A tematikus tanulmány neve `*_tematikus.md`; az nem tartományos, a motívumon át érhető el. A regiszter a `pardes.db` minden építésekor a fájlokból magától újragenerálódik, kézi lépés nincs.
+- **Első címsor és a tanulmány-regiszter (F149, DT512).** Az olvasó a tanulmányt a Károli-versekre horgonyozza, ehhez a tartományt a fájl **első címsorából** olvassa ki, és a fájlnévvel veti össze. Az első sor ezért `# [Könyv] [fejezet]:[vers]–[vers] — [cím]` alakú, a könyvnév rövidítésével, nem a hosszú alakkal (E8; pl. `# 1Móz 4:25–5:32 — Séth nemzetségtáblája`; teljes fejezetnél `# 1Móz 14 — …`; fejezethatáron átnyúlónál `4:25–5:32`), és a címsor tartománya a fájlnévével (`1Moz_4v25-5v32_bovitett.md`) azonos. Mélyelemzésnél (`melyelemzesek/…_melyelemzes.md`) a címsor a szegmenseket ` / `-lel sorolja (`# 1Móz 14:18-20 / Zsolt 110:4 / Zsid 5-7 — Mélyelemzés`), a fájlnév ugyanazokat a számokat és könyveket tartalmazza. Ha a fájlnév vagy a címsor nem értelmezhető, vagy a kettő eltér, a tanulmány **nem kerül a regiszterbe** (a margójel és a vers panelja nem mutatja); a PR-ban az E33 szabály jelzi (JELENTÉS, nem buktat). A tematikus tanulmány neve `*_tematikus.md`; az nem tartományos, a motívumon át érhető el. A regiszter a `pardes.db` minden építésekor a fájlokból magától újragenerálódik, kézi lépés nincs.
 
 ## Konfliktuskezelés
 Ha két elmentett szabály ütközni látszik, explicit rákérdezés következik, nem önkényes döntés.

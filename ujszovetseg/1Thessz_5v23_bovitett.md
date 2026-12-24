@@ -1,5 +1,8 @@
 # 1 Thessz 5:23 — Bővített PaRDeS tanulmány
 
+*v3 — 2026-12-23 (F75, TM6. menet: egy szerkesztőhöz szóló tagmondat törölve; négyjegyű Strong-szám)*
+
+*v2 — 2026-12-23 (F75, TM5.2: az „Alkalmazás és tanítványság” rész kivéve; a Drash vitatott pontjában a trichotomista oldal megnevezett képviselői cserélve)*
 *v1 — 2026.07.28*
 
 ---
@@ -34,7 +37,7 @@
 | Görög szó | Kiejtés | Strong-szám | Jelentés |
 |---|---|---|---|
 | Θεὸς | *theosz* | G2316 | Isten |
-| ἁγιάσαι | *hagiaszai* | G37 | megszentelni |
+| ἁγιάσαι | *hagiaszai* | G0037 | megszentelni |
 | ὁλοτελεῖς | *holoteleisz* | G3651 | teljesen, egészen |
 | πνεῦμα | *pneuma* | G4151 | szellem |
 | ψυχὴ | *pszükhé* | G5590 | lélek |
@@ -62,7 +65,7 @@ Pál imádkozik, hogy Isten (*theosz*) szentelje meg (*hagiaszai*) a híveket te
 *Milyen tanítás vezethető le belőle?* A megszentelődés (*hagiaszmosz*) **Isten munkája**, nem emberi teljesítmény — egyensúly a hívő felelőssége (5:16-22) és Isten hűséges munkája (5:24) között.
 
 ⚠️ **Vitatott pont:** trichotomista vs. dichotomista antropológia.
-- **Trichotomista** (pl. **Watchman Nee** hatása nyomán elterjedt karizmatikus körökben) — az ember szellem-lélek-test valóban hármas felépítésű.
+- **Trichotomista** (pl. **Órigenész**, **Nüsszai Gergely**; l. az 5. szakaszt) — az ember szellem-lélek-test valóban hármas felépítésű.
 - **Dichotomista** (pl. **Gordon Fee**, a legtöbb evangéliumi kommentátor) — Pál itt nem antropológiai rendszert ad, hanem retorikai teljesség-kifejezést használ.
 
 ### Sod (Titok)
@@ -90,7 +93,7 @@ Isten megszentelő munkája átfogja az ember teljes valóját — a **test** (*
 > *"...élesebb minden kétélű fegyvernél, és elhat a szívnek és léleknek, az ízeknek és a velőknek megoszlásáig..."* **(kulcsszó: lélek — görögül *pszükhé*)**
 > A **lélek és szellem** megkülönböztetése itt is megjelenik.
 
-*Ez a kapcsolat (πνεῦμα/ψυχή Zsid 4:12-nél és 1Thessz 5:23-nál) érdemes lenne egy önálló összevetésre — szólj, ha szeretnéd.*
+*Ez a kapcsolat (πνεῦμα/ψυχή Zsid 4:12-nél és 1Thessz 5:23-nál) érdemes lenne egy önálló összevetésre.*
 
 **Drash** — [a megszentelődés Isten kezdeményezésű]
 
@@ -129,11 +132,6 @@ A középkori kabbalisztikus *nefes–ruach–nesamá* hármas lélek-felfogás 
 **Történelmi/kulturális kontextus** — A görög filozófiai test-lélek-értelem felosztás jelen volt a korabeli légkörben, de Pál pásztori imát ad, nem filozófiai antropológiát.
 
 **Vitatott pontok** — lásd fent (trichotómia/dichotómia).
-
-**Alkalmazás és tanítványság**
-1. *Mit jelent ez a mai hívő mindennapi életében?* Ne szeletekre bontva élje meg hitét, hanem egész valójában bízza Isten megszentelő munkájára magát.
-2. *Milyen konkrét lépést von maga után?* Testi egészség, érzelmi jóllét és szellemi élet együttes, tudatos gondozása.
-3. *Milyen érzelmi-lelki ellenállás merülhet fel?* A kísértés, hogy a megszentelődést saját erőfeszítésként élje meg valaki — a vers válasza: "Hű az, aki elhív titeket, aki meg is cselekszi azt" (5:24).
 
 ---
 

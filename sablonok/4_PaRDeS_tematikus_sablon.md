@@ -1,5 +1,7 @@
 # 4. PaRDeS tematikus (motívum-alapú) sablon — teljes, részletes verzió
 
+*v19 — 2026-12-23 (F75 TM6, DT1244: az 5. pont („Alkalmazás és tanítványság”) és a nevesített tanítói keresés módszere megszűnt; a P7 lépés és a Q5 kritérium elavult, a számozás nem tolódik; a Q1 öt kötelező szakaszt kér. A tanítói lista az `archivum/sablonok/` alatt áll.)*
+
 *v18 — 2026.10.19 (F11 T2, DT84 (7), DT182: a v10-ben bevezetett, 2026.10.17 óta felfüggesztett „Tartalmi visszaírás bővített tanulmányokba” alszakasz megszűnt — a helyén a megszűnés ténye és a B-beli út áll: a lelet adatrésze az `adat/jeloltek.tsv`-n át, döntéssel; az értelmezés a motívum kézi forrásában; a túloldalon csak generált link. A Lezárási checklist 12. pontja [kézi visszahivatkozás a bővített study-kba] megszűnt, a visszamutató link generált nézet [N-F23a]; a checklist záró mondatának 12. pontra vonatkozó kivétele ennek megfelelően átírva. Visszamenőleg a már visszaírt leletek besorolása nem e verzió része. A 6. pont „Index-frissítés” mondata pontosítva [ELLENOR_F11_NMT 3.]: a `Lezart_tematikus_tanulmanyok_index.md`-nek csak a generált blokkja nem szerkesztendő kézzel, a „Megjegyzések” szakasza kézi, ID-hez kötve [D12].)*
 
 *v17 — 2026.09.16 (SDBH.6: a P2 domén-mondata állapotfüggetlenné vált — az SDBH/SDGNT import után a `domen` a `datasetek.tsv` állapota szerint ad eredményt; a domén támasz, nem a mező-hipotézis helyettesítője. Tartalmi követelmény nem változott; a „v16 szerint” címkék érvényesek maradnak.)*
@@ -142,7 +144,7 @@ halmazt.
 - [ ] **P4. Kollokáció** — `python eszkozok/lekerdez.py kollokacio <Strong_A> <Strong_B>`.
 - [ ] **P5. Igealak-szintű ellenőrzés** — `python eszkozok/lekerdez.py igealak <Strong>`.
 - [ ] **P6. LXX-híd** — `python eszkozok/lekerdez.py lxx-hid "<igehely>"`; kötelező, ha a study bármely ÚSZ-sort állít (l. Q7).
-- [ ] **P7. Nevesített tanító** — önálló menet, saját fájl, az 5. pont „Nevesített tanítói egyezés-keresés módszere” szerint.
+- ~~**P7. Nevesített tanító**~~ — *elavult (DT1244): nevesített tanítói menet nem indul; a lépés nem része a protokollnak.*
 
 A Q2-es négyforrásos audit támogató parancsai: `lekerdez.py tsk "<igehely>"` és `lekerdez.py karoli "<igehely>"`.
 
@@ -212,26 +214,9 @@ Ha a motívum érinti a pünkösdi/karizmatikus teológiai hangsúlyokat (pl. a 
 
 ---
 
-## 5. Alkalmazás és tanítványság
+## 5. *(megszűnt)*
 
-A Tanulmány sablon logikája szerint: alapértelmezésben a válaszok a tanulmány saját Peshat/Remez/Drash/Sod megállapításaiból vezetendők le. Ha egy adott motívumhoz kifejezetten elmentett szabály köti egy nevesített tanító/szerző szemszögének bevonását (lásd a memóriában rögzített, motívum-specifikus tanító-listákat), azt itt, forrásmegjelöléssel kell megjeleníteni — kizárólag az adott szerző(k) ellenőrizhető tanításaira támaszkodva. Ha nincs elég megbízható forrás, ezt explicit jelezni kell, nem szabad gyengébb anyaggal pótolni.
-
-### Nevesített tanítói egyezés-keresés módszere (mindig ez az öt lépés, ebben a sorrendben)
-
-1. **Motívum-kiemelés** — a tanulmány Peshat/Remez/Drash/Sod megállapításaiból a konkrét, teológiailag súlyos csomópontok kiszűrése.
-2. **Névsor a jóváhagyott listából** — csak az elmentett, jóváhagyott tanítói körből dolgozz, ne tetszőleges nevekből (lásd a memóriában rögzített, motívum-specifikus és általános tanítói listákat).
-3. **Célzott keresés motívumonként** — minden motívumhoz külön keresés: tanító neve + a konkrét vers/téma; nem elég az általános tematikus egyezés.
-4. **Forrás-ellenőrzés** — csak akkor vehető fel, ha elsődleges vagy megbízható másodlagos forrás (könyv/kiadói leírás, prédikáció-átirat, elemző cikk idézettel) ténylegesen az adott igehelyre/témára hivatkozik; puszta asszociatív/tematikus rokonság nem elég.
-5. **Hiány explicit jelzése** — ha egy motívumhoz nem található így megbízható, nevesíthető anyag, ezt nyíltan jelezni kell, nem szabad gyengébb vagy csak áttételes kapcsolattal pótolni.
-
-### Forrás-megbízhatóság jelölése
-
-Minden nevesített tanítói találatnál kötelezően jelölendő a forrás erőssége:
-
-- ✅ **erős/közvetlen** — a tanító önálló, kifejezetten a motívumra szánt művet/tanítás-sorozatot szentelt a témának (pl. dedikált könyv vagy prédikáció-sorozat, amely konkrétan az adott igehelyet/motívumot exegetálja)
-- ⚠️ **részleges/beágyazott** — van konkrét, idézhető forrás a tanítótól a témában, de az egy tágabb, más fókuszú tanítás/mű részeként jelenik meg, nem önálló, dedikált feldolgozásként
-
-A jelölést a tanító neve mellett, közvetlenül a forrásmegjelölésnél kell feltüntetni.
+Az „Alkalmazás és tanítványság” pont a nevesített tanítói kereséssel együtt megszűnt (DT1244). A tanulmányba nem írandó; a 6. pont száma a rá mutató hivatkozások miatt változatlan.
 
 ---
 
@@ -301,12 +286,12 @@ ellenőrzés. Bármelyik kritérium bukása esetén a study NEM
 tekinthető lezártnak — vissza kell térni és javítani, mielőtt a
 Lezárási checklist elindulna.
 
-- [ ] **Q1. Szerkezeti teljesség** — mind a 6 kötelező szakasz jelen
+- [ ] **Q1. Szerkezeti teljesség** — mind az 5 kötelező szakasz jelen
       van, és egyik sem üres/placeholder: 1. Előfordulások, 2.
       Eredeti nyelvi összevetés, 3. A PaRDeS keretrendszer (Peshat/
       Remez/Drash/Sod explicit kifejtve, nem csak táblázat-oszlopban
-      jelölve), 4. Kapcsolódás a kutatási sablonhoz, 5. Alkalmazás és
-      tanítványság, 6. Napló-frissítés. **Utólagos átdolgozásnál
+      jelölve), 4. Kapcsolódás a kutatási sablonhoz,
+      6. Napló-frissítés (az 5. pont megszűnt, DT1244). **Utólagos átdolgozásnál
       külön figyelendő**, hogy az átszerkesztés nem hagyott-e ki
       egy korábban meglévő kötelező szakaszt.
 - [ ] **Q2. Négyforrásos audit nyoma dokumentált** — a study vagy a
@@ -344,10 +329,8 @@ Lezárási checklist elindulna.
       a `6_PaRDeS_lexikon_oldal_sablon.md` L4 pontjában dokumentált,
       és a lexikon-oldal-rétegben történt, nem egy tematikus
       study-ban; itt analóg elővigyázatosságként vonatkozik.)*
-- [ ] **Q5. Nevesített tanítói szakasz jelen van, vagy explicit
-      hiányjelzéssel zárva** — az 5. pont vagy tartalmaz nevesített
-      tanítói egyezés-keresést (✅/⚠️/gap jelöléssel), vagy explicit
-      rögzíti, hogy ez a lépés miért maradt el.
+- ~~**Q5. Nevesített tanítói szakasz**~~ — *elavult (DT1244): a pont
+      nem része a kapunak.*
 - [ ] **Q6. Napló-/formázási-/hangnem-fegyelem** — nincs a fájlban:
       (a) inline dátum/eredet-tag tartalmi cellában/mondatban; (b)
       bold/dőlt "Forrás:" sor futószövegben; (c) első személyű

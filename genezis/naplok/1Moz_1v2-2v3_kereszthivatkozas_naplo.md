@@ -85,7 +85,7 @@ minden Károli-KH tétel, csoportosítva) a 3. pont táblázatában szerepel.
 |---|---|---|---|---|
 | 📚 | Jer 4:23 (1:2-höz) | 84 | 🔶 | Szó szerinti *tohú vabohú* idézet, de ítélet-kontextusban (teremtés visszavonása) — erős lexikai, de fordított irányú kapcsolat |
 | 📚 | Mt 19:4 / Mk 10:6 (1:27-hez) | 73/38 | ✅ | Jézus explicit idézi Gen 1:27-et a házasság alapjaként — a legerősebb, direkt újszövetségi idézet a study-hoz, jelenleg NEM szerepel |
-| 📚 | Kol 3:10, Ef 4:24 (1:26-hoz) | 70/65 | ✅ | "Új ember... Isten képére teremtetett" — közvetlen tematikus és részben lexikai (eikón~celem) kapcsolat |
+| 📚 | Kol 3:10, Ef 4:24 (1:26-hoz) | 70/65 | ✅ | "Új ember... Isten képére teremtetett" — közvetlen tematikus kapcsolat; lexikai (eikón~celem) csak a Kol 3:10, az Ef 4:24-ben az *eikón* szó nem áll (javítva: F75 TM6, 2026-12-23) |
 | 📚 | 2Kor 4:6 (1:3-hoz) | 65 | ✅ | Közvetlen Gen 1:3 idézet, krisztológiai fénnyel, jelenleg NEM szerepel |
 | 📚 | Zsolt 104:30 (1:2-höz) | 61 | ✅ | Jelenleg is idézve (Remez) — a legmagasabb Votes az 1:2-höz kötött jelöltek közül |
 | 📚 | Ézs 45:18 (1:2-höz) | 55 | 🔶 | Lexikai kapcsolat (H8414 *tohú*), de más hangsúlyú (célra teremtés) |
@@ -188,7 +188,7 @@ tartalmazza: **Zsolt 8:5-6** (Peshat), **Zsolt 104:30** (Remez), **Zsid 4:9-11**
 | Zsid 4:9-11 | ✅ BEKERÜLT (Drash) | Tematikailag helyes, de a TSK/Károli elsődlegesen a Zsid 4:4-et (20 Votes, direkt idézet) társítja 2:2-höz — a 4:9-11 ennek eszkatologikus kiterjesztése |
 | Kol 1:15 | ✅ BEKERÜLT (Sod) | A *celem*/*eikón* motívum egyik jelölt igehelye |
 | Mt 19:4 / Mk 10:6 | ✅, de NEM került be | Legmagasabb Votes-ú (73/38) az 1:27-hez kötődő tételek között, direkt újszövetségi idézet — erősebb bizonyítottságú, mint bármelyik jelenlegi Study B idézet, mégis hiányzik a 4. pontból |
-| Kol 3:10, Ef 4:24 | ✅, de NEM kerültek be | Magasabb Votes-úak (70/65), mint a jelenleg idézett Kol 1:15, ugyanahhoz a *celem*/*eikón* motívumhoz kapcsolódnak "új ember" irányból — kiegészítésként javasolt, de a limit miatt nem szerepel |
+| Kol 3:10, Ef 4:24 | ✅, de NEM kerültek be | Magasabb Votes-úak (70/65), mint a jelenleg idézett Kol 1:15, ugyanahhoz a *celem*/*eikón* motívumhoz kapcsolódnak "új ember" irányból (az Ef 4:24 csak tematikusan, az *eikón* szó nélkül) — kiegészítésként javasolt, de a limit miatt nem szerepel |
 | 2Kor 3:18 | ✅, de NEM került be | Harmadik jó Sod-kiegészítő jelölt, a limit miatt kimaradt |
 | 2Kor 4:6 | ✅, de NEM került be | Erős Remez/Sod-jelölt az 1:3 (fény/sötétség) témához, ha a study bővítené a Remez réteget |
 | Zsid 4:4 | ✅, de NEM önálló idézetként | A study szövegesen megemlíti, de nem a ténylegesen idézett vers (a 4:9-11 az) — pontosítási lehetőség, nem hiba |
@@ -218,10 +218,10 @@ tartalmazza: **Zsolt 8:5-6** (Peshat), **Zsolt 104:30** (Remez), **Zsid 4:9-11**
   ✅ marad, de a módszer **3 db nettó ÚJ ✅ jelöltet** talált a kombinált
   keresésből (Ézs 45:12, Jób 26:10, Jób 38:30), plusz egy teljesen hiányzó,
   magas Votes-ú Peshat-jelöltet (Mt 19:4/Mk 10:6) és több erősebb/kiegészítő
-  Sod-alternatívát (Kol 3:10, Ef 4:24, 2Kor 3:18) a vers-szintű keresésből —
+  Sod-alternatívát (Kol 3:10, 2Kor 3:18; tematikusan Ef 4:24) a vers-szintű keresésből —
   ezek egyike sem épült be eddig a study 4. pontjába.
 - **Javasolt, de még nem végrehajtott frissítés:** Mt 19:4/Mk 10:6 hozzáadása
-  (Peshat, hiányzó legerősebb NT-idézet), Kol 3:10/Ef 4:24/2Kor 3:18
+  (Peshat, hiányzó legerősebb NT-idézet), Kol 3:10/2Kor 3:18 (tematikusan Ef 4:24)
   megfontolása a Sod-rétegnél Kol 1:15 mellett/helyett, a Zsid 4:4 vs. 4:9-11
   elsődlegességének pontosítása a Drash-rétegnél, 2Kor 4:6 mint Remez-
   kiegészítő, valamint Ézs 45:12/Jób 26:10/Jób 38:30 mint nettó új
@@ -240,7 +240,7 @@ tartalmazza: **Zsolt 8:5-6** (Peshat), **Zsolt 104:30** (Remez), **Zsid 4:9-11**
 - **Kol 1:15, Kol 3:10, 2Kor 3:18, 1Kor 11:7** ↔ 1Móz 1:26 (LXX): közös szó
   **εἰκών** (G1504, "képmás") — ez maga a *celem/eikón* motívum kulcsszava.
   Mind a négy NT-hely lexikailag igazoltan ugyanazt a szót használja, amit a
-  LXX a Gen 1:26 צֶלֶם-jére alkalmaz. Ez különösen fontos a Kol 3:10/Ef 4:24/
+  LXX a Gen 1:26 צֶלֶם-jére alkalmaz. Ez különösen fontos a Kol 3:10/
   2Kor 3:18 jelölteknél (jelenleg NEM szerepelnek a 4. pontban, csak Kol
   1:15) — lexikailag legalább annyira megalapozottak, mint a jelenlegi
   Sod-idézet.

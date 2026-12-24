@@ -1,5 +1,14 @@
 # 1Móz 2:4-7 — Bővített PaRDeS tanulmány
 
+*v6 — 2026-12-23 (F75, TM6. menet: egy hiányzó kiejtés és egy négyjegyű Strong-szám)*
+
+*v5 — 2026-12-23 (F75, 11. menet: a Sod görög kontrasztja levezetést
+kapott a Peshatból és a 2. pont megjegyzéséből, az utolsó Ádámra mutató
+olvasat pedig feltételes alakot; a párja a 4. szakaszban ehhez igazítva;
+az Alkalmazás és tanítványság rész a nevesített tanítókkal együtt kivéve;
+javítókör: a Jób 10:8-9 közös szava a „por”, nem a *jacar*, az idézete a
+Károli szövege szerint; a "toldot" előfordulásai lekérdezés szerint; egy
+angol szó magyarra cserélve az 5. pontban)*
 *v4 — 2026.09.03 (Pontosítás a 7. szakaszban: a נֶפֶשׁ←נָפַשׁ [H5314]
 származtatás Strong-only állítás, a BDB nem erősíti meg expliciten —
 a "←" jelölés félrevezető volt, javítva)*
@@ -47,7 +56,7 @@ definíciójával, ami Walton érvét támasztja alá; új, kötelező 7. szakas
 | 2:4 | תוֹלְדוֹת | *toldot* | H8435 | nemzetségek, eredettörténet |
 | 2:7 | יָצַר (וַיִּיצֶר) | *jacar* (*vajjícer*) | H3335 | formálni (mint fazekas az agyagot) |
 | 2:7 | עָפָר | *afar* | H6083 | por |
-| 2:7 | אֲדָמָה | *adamá* | H127 | termőföld |
+| 2:7 | אֲדָמָה | *adamá* | H0127 | termőföld |
 | 2:7 | נָפַח (וַיִּפַּח) | *nafach* (*vajjipach*) | H5301 | lehelni, befújni |
 | 2:7 | נִשְׁמַת חַיִּים | *nismat chajjim* | H5397/H2416 | élet lehelete |
 | 2:7 | נֶפֶשׁ חַיָּה | *nefes chajjá* | H5315/H2416 | élő lélek, élőlény |
@@ -56,7 +65,7 @@ definíciójával, ami Walton érvét támasztja alá; új, kötelező 7. szakas
 
 **Károli-fordítás:** *2:4:* "Ez az égnek és a földnek eredete, a mikor teremtettek. Mikor az Úr Isten a földet és az eget teremté," *2:5-6:* "és a mezőnek semmi fűszála sem vala még a földön, mert az Úr Isten még nem bocsátott vala esőt a földre; és ember sem vala, ki a földet mívelje; azonban pára szállott vala fel a földről, és megnedvesíté a föld egész színét." *2:7:* "És formálta vala az Úr Isten az embert a földnek porából, és lehellett vala az ő orrába életnek lehelletét. Így lőn az ember élő lélekké."
 
-**⚠️ Megjegyzés a héber נֶפֶשׁ (*nefes*) és a görög fordítás kapcsolatáról:** A Septuaginta a נֶפֶשׁ חַיָּה kifejezést ψυχὴν ζῶσαν (*pszükhén zószan*, "élő lélek") szavakkal adja vissza — ez az a pont, amelyre Pál később, 1Kor 15:45-ben szó szerint hivatkozik, amikor az első Ádámot (*pszükhé*) az utolsó Ádámmal, Krisztussal (*pneuma zóopoiun*, "megelevenítő szellem") állítja szembe. Lásd a Sod réteg kereszthivatkozását lent.
+**⚠️ Megjegyzés a héber נֶפֶשׁ (*nefes*) és a görög fordítás kapcsolatáról:** A Septuaginta a נֶפֶשׁ חַיָּה (*nefes chajjá*) kifejezést ψυχὴν ζῶσαν (*pszükhén zószan*, "élő lélek") szavakkal adja vissza — ez az a pont, amelyre Pál később, 1Kor 15:45-ben szó szerint hivatkozik, amikor az első Ádámot (*pszükhé*) az utolsó Ádámmal, Krisztussal (*pneuma zóopoiun*, "megelevenítő szellem") állítja szembe. Lásd a Sod réteg kereszthivatkozását lent.
 
 **Megjegyzés a יְהוָה אֱלֹהִים (*JHVH Elohím*, "Úr Isten") összetett névről:** Ez az első hely a Tórában, ahol a transzcendens teremtő-név (Elohím) és a személyes szövetségi név (JHVH) együtt szerepel — összhangban a szakasz közeli, személyes hangvételével, szemben az 1:1-2:3 kozmikus léptékű "Elohím"-elbeszélésével.
 
@@ -79,7 +88,9 @@ A 2:4 "toldot"-formulája lezárja az első teremtéstörténetet, és megnyitja
 - **Lexikai megerősítés (BDB):** a *nefes* (H5315) BDB szócikke önmagában is "lélegző lény/létező"-ként (*"that which breathes, the breathing substance or being"*) definiálja a szót — ez tartalmilag Walton érvét támasztja alá: a *nefesh* alapjelentése a lélegzés/életanimáció, nem egy kizárólag emberi minőség.
 
 ### Sod (Titok)
-A *nefes chajjá* — "élő lélek" — kifejezés, amelyet a Septuaginta ψυχὴν ζῶσαν-nak (*pszükhén zószan*) fordít, előrevetíti azt a páli kontrasztot, amely az első Ádámot (*pszükhé*, földi élet) az utolsó Ádámmal, a feltámadt Krisztussal (*pneuma zóopoiun*, megelevenítő szellem) állítja szembe. Ez a következtetés közvetlenül a szöveg saját szóhasználatából és annak újszövetségi idézéséből fakad, nem önkényes ráépítés.
+A Peshat szerint az ember a por és az isteni lehelet találkozásában maga vált élő lélekké (*nefes chajjá*). Ezt a kifejezést a Septuaginta ψυχὴν ζῶσαν-nak (*pszükhén zószan*) fordítja (lásd a 2. pont megjegyzését), és Pál az 1Kor 15:45-ben ezekkel a szavakkal beszél az első Ádámról. Ha az 1Móz 2:7-et Pál idézete felől olvassuk, akkor az első Ádám (*pszükhé*, földi élet) az utolsó Ádámra, a feltámadt Krisztusra mutat előre, aki megelevenítő szellem (*pneuma zóopoiun*). Az 1Móz 2:7 az utolsó Ádámról maga nem beszél, a szembeállítás Pálé, ezért az olvasat a feltétellel együtt érvényes.
+
+【NAPLO: a görög kifejezés az 1Móz 2:7 LXX-szövegében és az 1Kor 15:45-ben lekérdezve: scope=range:1Móz 2:7 | forras=LXX_OS/genesis.tsv+TAGNT_kivonat.tsv | n=25 | ts=2026-12-23T17:10Z; scope=TAHOT-teljes+TAGNT-teljes | forras=TAGNT_kivonat.tsv+TAHOT_kivonat.tsv | strong=G5590+G2198 | n=4 | ts=2026-12-23T17:10Z】
 
 ---
 
@@ -87,13 +98,15 @@ A *nefes chajjá* — "élő lélek" — kifejezés, amelyet a Septuaginta ψυ�
 
 *Az alábbi kereszthivatkozások megmutatják, mely más igehelyek erősítik meg vagy világítják meg az egyes PaRDeS-rétegek meglátásait — irányjelöléssel: ← előkép, ↔ párhuzam, ⇒ beteljesedés.*
 
-*(Konkordancia-jellegű ellenőrzés: a ritkább *jacar*/*afar* szópár és a *nismat chajjim* kifejezés előfordulásait végignézve a legerősebb, lexikailag is közvetlen kapcsolódások Jób és a Zsoltárok könyvéből, illetve — a *nefes chajjá* LXX-fordítása nyomán — 1Korinthusból adódtak.)*
+*(Konkordancia-jellegű ellenőrzés: a ritkább *jacar*/*afar* szópár és a *nismat chajjim* kifejezés előfordulásait végignézve a legerősebb, lexikailag is közvetlen kapcsolódások a Zsolt 103:14-ből és a Jób 33:4-ből, illetve — a *nefes chajjá* LXX-fordítása nyomán — 1Korinthusból adódtak. A Jób 10:8-9 közös szava csak az *afar*, a formálás képe ott tematikus párhuzam.)*
 
 **Peshat** — [az ember mint Isten közvetlen, kézzel-formáló alkotása]
 
 > 🔗 ↔ **Jób 10:8-9** *(párhuzam)*
-> *"Kezeid formáltak engem és készítének engem egészen köröskörül... Emlékezzél, kérlek, hogy mint valami agyagot, úgy készítettél engem, és ismét porrá tész engem!"* **(kulcsszó: formálás — héberül *jacar*)**
-> Jób szó szerint ugyanazt a gyökeret (*jacar*) használja, amit 1Móz 2:7 — és ugyanúgy összeköti a **formálást** a **porrá-válással**, mint a teremtéstörténet.
+> *"Kezeid formáltak engem és készítének engem egészen köröskörül... Emlékezzél, kérlek, hogy mint valami agyagedényt, úgy készítettél engem, és ismét porrá tennél engem?"* **(kulcsszó: por — héberül *afar*)**
+> A közös szó a **por** (*afar*, H6083; Jób 10:9). A **formálás** képe tematikus párhuzam: Jób más igéket használ (*acav*, H6087; *ászá*, H6213), nem az 1Móz 2:7 *jacar* igéjét, de ő is Isten kezének művéhez és a porhoz köti az embert.
+>
+> 【NAPLO: scope=range:Jób 10:8-9 | forras=TAHOT_kivonat.tsv | strong=H6083 | n=1 | ts=2026-12-23T17:27Z; strong=H6087 | n=1; strong=H6213 | n=2; scope=range:Jób 1:1-42:17 | forras=TAHOT_kivonat.tsv | strong=H3335 | n=0 | ts=2026-12-23T17:27Z】
 
 **Remez** — [por, formáltatás — emberi esendőség és mulandóság]
 
@@ -109,9 +122,9 @@ A *nefes chajjá* — "élő lélek" — kifejezés, amelyet a Septuaginta ψυ�
 
 **Sod** — [az első Ádám (*nefes*) és az utolsó Ádám (*pneuma*) kontrasztja]
 
-> 🔗 ⇒ **1Kor 15:45** *(beteljesedés)*
+> 🔗 ⇒ **1Kor 15:45** *(beteljesedés, feltételes: lásd a Sod feltételét)*
 > *"Így is van megírva: Lőn az első ember, Ádám, élő lélekké; az utolsó Ádám megelevenítő szellemmé."* **(kulcsszó: élő lélek — görögül *pszükhén zószan*, LXX-fordítása az 1Móz 2:7 *nefes chajjá* kifejezésnek)**
-> Pál szó szerint idézi 1Móz 2:7 görög fordítását, majd szembeállítja Krisztussal, aki nem csupán élő lélekké, hanem **megelevenítő szellemmé** lett — ez a kontraszt magából a teremtéstörténet szóhasználatából bomlik ki.
+> Pál szó szerint átveszi 1Móz 2:7 görög fordításának „élő lélek” kifejezését, majd az első Ádámot szembeállítja Krisztussal, aki nem csupán élő lélekké, hanem **megelevenítő szellemmé** lett — a kontraszt első fele a teremtéstörténet szóhasználata, a második Pálé.
 
 *Összegzés:* Ezek az igehelyek együtt mutatják, hogy 1Móz 2:7 nem elszigetelt antropológiai adat, hanem olyan alapszöveg, amelyre a bölcsességi irodalom (Jób, Zsoltárok) az emberi esendőségre emlékeztetve, Pál pedig a feltámadás reménységére mutatva épít tovább.
 
@@ -125,32 +138,21 @@ A *nefes chajjá* — "élő lélek" — kifejezés, amelyet a Septuaginta ψυ�
 A *Bereshit Rabbá* (14:8) és a Talmud (Szanhedrin 38a) hagyománya szerint Isten a por anyagát a föld négy sarkából gyűjtötte össze az ember megformálásához — azért, hogy bárhol haljon is meg valaki, "ott van az ő földje", és hogy senki ne mondhassa: "az én földem nemesebb, mint a tiéd." Ez a hagyomány az emberi egyenlőséget és alázatot köti a 2:7 por-motívumához.
 
 **Patrisztikus hang:**
-**Iréneusz** (*Adversus Haereses*, V. könyv) a gnosztikus tanításokkal szemben hangsúlyozza, hogy az embert nem alárendelt angyalok vagy egy alsóbbrendű teremtő-erő (démiurgosz) formálta, hanem közvetlenül Isten "saját kezei" (a Fiú és a Szellem) — ez alapozza meg számára a test méltóságát és a megtestesülés later teológiai lehetőségét: az, akit Isten saját kezével formált, méltó arra, hogy Isten maga öltsön testet benne.
+**Iréneusz** (*Adversus Haereses*, V. könyv) a gnosztikus tanításokkal szemben hangsúlyozza, hogy az embert nem alárendelt angyalok vagy egy alsóbbrendű teremtő-erő (démiurgosz) formálta, hanem közvetlenül Isten "saját kezei" (a Fiú és a Szellem) — ez alapozza meg számára a test méltóságát és a megtestesülés későbbi teológiai lehetőségét: az, akit Isten saját kezével formált, méltó arra, hogy Isten maga öltsön testet benne.
 
 ---
 
 ## 6. Kiegészítő szempontok
 
-**Hermeneutika** — A "toldot" (תוֹלְדוֹת) egy visszatérő szerkesztői formula a Genezisben (összesen tízszer fordul elő), amely nem egy versengő, ellentmondó teremtéstörténetet vezet be, hanem a már elmondottak közelebbi, antropocentrikus kibontását — a kamera, hogy úgy mondjuk, ráközelít az 1:26-27-ben még csak tömören említett eseményre.
+**Hermeneutika** — A "toldot" (תוֹלְדוֹת, *toldot*) egy visszatérő szerkesztői formula a Genezisben (maga a szó 13 igehelyen áll, ebből tízben az "ezek a nemzetségei" [*elle toldot*] képletben), amely nem egy versengő, ellentmondó teremtéstörténetet vezet be, hanem a már elmondottak közelebbi, antropocentrikus kibontását — a kamera, hogy úgy mondjuk, ráközelít az 1:26-27-ben még csak tömören említett eseményre.
+
+【NAPLO: scope=range:1Móz 1:1-50:26 | forras=TAHOT_kivonat.tsv | strong=H8435 | n=13 | ts=2026-12-23T17:27Z; a képlet (a H0428 közvetlenül a H8435 előtt): 2:4, 6:9, 10:1, 11:10, 11:27, 25:12, 25:19, 36:1, 36:9, 37:2, a TAHOT szórendjéből, `manual`】
 
 **Bibliai nyelvek** — A יְהוָה אֱלֹהִים (*JHVH Elohím*, "Úr Isten") összetett név itt jelenik meg először a Tórában, és a fejezet végéig következetesen használatos — a transzcendens teremtő-név (Elohím) és a személyes szövetségi név (JHVH) összekapcsolása illik a szakasz közeli, személyes hangvételéhez.
 
 **Történelmi és kulturális kontextus** *(konkrét, célzott)* — Az ókori közel-keleti teremtésmítoszok (pl. az Atrahaszisz-eposz, ahol az embert agyagból és egy leölt isten véréből/húsából gyúrják össze, hogy a többi isten helyett robotoljon) éles kontrasztban állnak 1Móz 2:7-tel: itt nincs leölt istenség, nincs rabszolgamunka-motívum — az ember por és *Isten saját lehelete* által nyeri létét, közvetlen, személyes isteni cselekedet eredményeként.
 
 **Vitatott pontok jelzése** — lásd fent (Wenham vs. Walton a *nismat chajjim* egyediségéről).
-
-**Alkalmazás és tanítványság**
-1. *Mit jelent ez a mai hívő mindennapi életében?* Az ember méltósága nem a teljesítményéből, hanem Isten közvetlen, személyes alkotó cselekedetéből fakad — ez alapozza meg az önértékelést a teljesítmény-kényszer helyett.
-2. *Milyen konkrét lépést von maga után?* Tudatos emlékezés a saját eredetre: sem lekicsinylés (csak por), sem önistenítés (csak Isten leheletéből él) — hanem a kettő együtt tartása alázatban és méltóságban.
-3. *Milyen érzelmi-lelki ellenállás merülhet fel?* A kísértés, hogy az ember vagy kizárólag a saját "porszerűségét" (értéktelenségét), vagy kizárólag az isteni lehelet miatti "istenszerűségét" hangsúlyozza túl — a szöveg válasza a kettő egyidejű, feszültségben tartott igenlése.
-
-**Nevesített tanítói szemszög** *(explicit kérésre, a jóváhagyott tanítói körből)*
-
-*Kiemelt motívumok:* (1) por + formálás (*jacar*/*afar*) — ember mint Isten kézzel-alkotása; (2) *nismat chajjim* — élet lehelete mint életforrás; (3) *nefes chajjá* → 1Kor 15:45 kontraszt (első Ádám/utolsó Ádám, *pszükhé*/*pneuma*).
-
-- **Derek Prince** — több prédikációjában is kifejezetten 1Móz 2:7-ből indul ki: a por/agyag ("lentről") és az isteni lehelet ("fentről") egyesülése hozza létre az "élő lelket", amit ő "totál embernek" nevez (szellem-lélek-test). Kifejezetten összeköti 1Móz 2:7-et 1Thessz 5:23-mal és **1Kor 15:45-tel** is, és a *jacar* ("formálni") szót a fazekas-képpel szemlélteti: "olyan, mint egy fazekas, aki agyagot formál." *(Forrás: "The Triune Nature of Man" tanítás-összefoglaló; "Functions of Spirit, Soul and Body" és "Come, Creator Spirit" prédikációk, derekprince.com)*
-- **Kenneth Hagin** — a *Man on Three Dimensions* (a *Spirit, Soul and Body* sorozat 1. kötete) tanítja a szellem-lélek-test hármas természetét, és kijelenti, hogy Ádám a bűneset előtt "szellemi lény volt" — de ez a tanítás a fellelhető forrásokban elsősorban 1Thessz 5:23-ra és újszövetségi szövegekre épül. **Nem található megbízható forrás arra, hogy Hagin kifejezetten 1Móz 2:7 por/lehelet-nyelvezetét fejtegetné — ez a hiány jelzésre kerül, nincs pótolva.**
-- **Charles Capps** — **nem található** megbízható, elsődleges forrás arra, hogy kifejezetten 1Móz 2:7 por/formálás/lehelet szövegét fejtegetné. A hiány itt is nyíltan jelezve, pótlás nélkül.
 
 ---
 

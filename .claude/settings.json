@@ -2,6 +2,16 @@
   "hooks": {
     "PreToolUse": [
       {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/kemeny_csere_or.py\" || true",
+            "timeout": 20
+          }
+        ]
+      },
+      {
         "matcher": "Bash",
         "hooks": [
           {
@@ -97,7 +107,28 @@
         ]
       }
     ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/kemeny_csere_or.py\" || true",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
     "PostToolUse": [
+      {
+        "matcher": "mcp__ccd_session__start_session|SendMessage|mcp__ccd_session_mgmt__send_message|mcp__ccd_session_mgmt__archive_session|mcp__ccd_session_mgmt__delete_session",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/kemeny_csere_or.py\" || true",
+            "timeout": 20
+          }
+        ]
+      },
       {
         "matcher": "*",
         "hooks": [

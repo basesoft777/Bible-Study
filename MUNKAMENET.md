@@ -154,7 +154,7 @@ nem F8-tárgy (`F8_BRIEF.md` §3). A négy érintett szerep ma:
   a modell csak hibaforrás volna).
 - **`lexikai-scan` (B2, B4)** — `.claude/agents/lexikai-scan.md`, haiku;
   kizárólag `lekerdez.py`/`jelolt.py` futtatása, fájlt nem ír.
-- **`tanito-kereso` (B9, kivezetve: F178.4)** — `.claude/agents/tanito-kereso.md`, sonnet; a
+- **`tanito-kereso` (B9, kivezetve: F178.4; archív: N327)** — `archivum/agents/tanito-kereso.md`, sonnet; a
   `sablonok/7_PaRDeS_tanitoi_kereses_sablon.md` (archív) szerint dolgozott, kizárólag a
   `[study-mappa]/naplok/[motívum]_tanitoi_kereses.md` fájlt írta. Új futása nincs.
 - **végrehajtó (`/kovetkezo`, `/elteres`)** — alapesetben maga a session, subagent nélkül, ha a tényleges
@@ -313,6 +313,8 @@ A csomagba sorolást a `python eszkozok/feladatok.py csomag <id> …` ellenőrzi
 | gazda (Opus, 1M) | 300 ezer után az első lépéshatáron (PR kész, KÉSZ elküldve) handoff (`/csere` alapmód), szól a kapitánynak, aki utódot indít; lépés közepén nem cserél | 850 ezer (állj meg a lépés végén; a tömörítés kb. 970 ezernél); odáig csak akkor megy, ha nincs készenléti utód, és a kapitány sem tud indítani, a handoffot ekkor is a küszöbnél írja |
 | mérő/kódoló gazda (Sonnet, 400k) | 300 ezernél azonnal handoff, új lépést nem kezd | a tömörítés kb. 368 ezernél (kb. 68 ezer tartalék) |
 | alágens | nincs; a jelentés rövid, a részlet fájlba (lent, „Alágens-brief, visszajelzés és üzenet az orkesztrátornak”) | — |
+
+Átmenetileg, amíg a `kemeny_csere` kapcsoló (`adat/kapu_modok.tsv`) `bukik`, a kapitánynak és a gazdának 500 ezer a kötelező határ (`eszkozok/kemeny_csere_or.py`).
 
 Gép: `kontextus_figyelo.py` (jelzés `KONTEXTUS-<küszöb>`; a szerep a session címéből: „Kapitány”, „Orkesztrátor” vagy „Integrátor” kezdetű cím orkesztrátor, más cím gazda, cím nélkül mindkettőnek szól (a régi címszabály: `CSAPDAK.md`); PreCompact-utasítás és SessionStart-emlékeztető; ablaktábla: `eszkozok/kontextus_ablak.json`; DT1168). Az „egy kéz” (K1) egy modell, amely az egész prózát olvassa, nem egy session. Cserénél az előd a végén leválik. **A csere alapmódja** (2026-12-13): repóbeli átadó + `handoff:handoff`-mutató (`CSAPDAK.md` „Az átadó önálló”; `F241-K56`).
 
