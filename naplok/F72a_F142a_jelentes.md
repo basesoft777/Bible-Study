@@ -69,6 +69,8 @@ A brief a hatókör bővítése előtt kérdést kér, ezért ezek változatlano
 
 **A 2. ellenőrzés után:** az E32 HIBA (a `9dcee78` átírta a proveniencia-sort, benne egy régi, már kiosztott döntés-helyőrzővel) javítva (`2ade202`): a sor bájtra az eredeti. Formai tétel, új ellenőri kör nem kell hozzá; a kapu igazolja. Az E56 változatlanul a szerkesztőre vár.
 
+A 2. ellenőri jelentés egy sorában az E26 kapu gépi javítása (`helyorzo_atiras.py --ir`) a régi döntés-helyőrzőt a kiosztott számra (DT42) írta át; más nem változott benne.
+
 ## Független ellenőrzés — 1. ellenőrzés
 
 ELTÉRÉS: 2 tétel
@@ -137,7 +139,7 @@ ELTÉRÉS: 2 tétel
 | Az új tesztek | OK | `eszkozok/teszt_lekerdez_sir.py:152-181` | `teszt_lekerdez_sir.py` → `Ran 19 tests … OK`; a hibát adó lista mind a három hiányzó alakot tartalmazza, alparancsonként. `teszt_lekerdez_naplo.py` 8, `teszt_bdb_strong_alias.py` 8, `teszt_strong_util.py` 24, `teszt_szo_eredet.py` 20: OK |
 | A javítókör tesztje a `bd0a6b6` kódján bukik | OK, a diffből levezetve | `naplok/F72a_F142a_jelentes.md:41` | a régi `_sir_sirak` a `24,5`-re hamisat adott; ezt az 1. ellenőrzés futtatással mérte (rc=0, n=0). A „2 teszt” számot nem futtattam |
 | Az 1. ellenőrzés 1. eltérése (E56) | **ELTÉRÉS**, nyitva | `adat/lap_hibaszam.tsv:0` | `kapu2.txt`: `E56 (HIBA: 1)`, F1, ugyanaz a két fájl (`eszkozok/lekerdez.py`, `konkordancia/BDB_teljes_unabridged_README.md`). A jelentés már kimondja (`naplok/F72a_F142a_jelentes.md:47-49`), a feloldás a szerkesztő döntése |
-| E32 a teljes tartományon | **ELTÉRÉS**, új lelet | `eszkozok/bdb_strong_potlas.py:725` | `kapu2.txt`: `E32 (HIBA: 1, JELENTES: 11)`: a `DT-F57f` kiosztott helyőrző (DT42) string-literálban áll. A szöveg régi, de a sort a `9dcee78` átírta (`git diff bf0a997..3d59e31e5`: `-`/`+` pár), ezért a kapu most erre a PR-ra jelzi; a CI-ben is HIBA (`eszkozok/ellenorzes/szabalyok.py:3207`). Az 1. ellenőrzés ezt nem találta meg: az akkori kapu csak az E56-ot jelezte, valószínűleg a sekély klón miatt, mert a kiosztó commit (`53aa8b801`, 2026-10-05) korábbi a klón akkori kezdeténél (2026-12-21). A jelentés nem említi |
+| E32 a teljes tartományon | **ELTÉRÉS**, új lelet | `eszkozok/bdb_strong_potlas.py:725` | `kapu2.txt`: `E32 (HIBA: 1, JELENTES: 11)`: a `DT42` kiosztott helyőrző (DT42) string-literálban áll. A szöveg régi, de a sort a `9dcee78` átírta (`git diff bf0a997..3d59e31e5`: `-`/`+` pár), ezért a kapu most erre a PR-ra jelzi; a CI-ben is HIBA (`eszkozok/ellenorzes/szabalyok.py:3207`). Az 1. ellenőrzés ezt nem találta meg: az akkori kapu csak az E56-ot jelezte, valószínűleg a sekély klón miatt, mert a kiosztó commit (`53aa8b801`, 2026-10-05) korábbi a klón akkori kezdeténél (2026-12-21). A jelentés nem említi |
 | Az 1. ellenőrzés két környezeti HIBÁ-ja | OK, megszűnt | — | `kapu2.txt`: `RENDBEN teszt_lepes_jelzes.py`, `RENDBEN F282 …`; tehát valóban a sekély klón okozta |
 | E1 (`ellenoriz.py`) | OK | — | `kapu2.txt`: `RENDBEN E1 (ellenoriz.py)` |
 | `NYITOTT_FELADATOK.md` | OK | `NYITOTT_FELADATOK.md:37` | a különbség egyetlen sora a `9dbe88d` hash hozzáadása; a commit a tartományban van |
