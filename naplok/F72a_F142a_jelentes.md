@@ -57,6 +57,13 @@ A `push_elott.py` és az `ellenoriz.py` közül az utóbbi 0 sértést ad, az el
 
 Az ellenőr megjegyzése a megtartott, de közben a fő táblába került kulcsról nem eltérés: a brief csak az újonnan számolt kulccsal való ütközésre kér megállást, és ma nincs ilyen sor.
 
+## Teljes helyi kapu
+
+- `push_elott.py` a `3d59e31` fejen: két bukott lépés, az E2–E39 (E32, E56) és az F251 lapgen-tesztsor; a többi lépés zöld.
+- Az E2–E39 az `abe5fd1` fejen újrafuttatva (`futtat.py`): egyetlen HIBA maradt, az E56.
+- Az F251 nem teszthiba miatt bukott: a rendszer a futó folyamatot memóriahiány miatt leállította (13,9 GB a 16 GB-os konténerben). Fájlonként, egymás után futtatva az `abe5fd1` fejen mind a 62 tesztfájl zöld (1278 teszt, 5 kihagyva), új bukás nincs. A teljes sor egy folyamatban itt nem futott végig; **helyben pótlandó**.
+- Az ág feltöltése a piros E56 mellett történt, a session push-emlékeztető hookja nyomán; PR nem nyílt.
+
 ## Talált, nem javított hibák (a szerkesztőre várnak)
 
 A brief a hatókör bővítése előtt kérdést kér, ezért ezek változatlanok. Mind az origin/main-en is fennáll.
