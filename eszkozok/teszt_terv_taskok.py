@@ -126,6 +126,78 @@ class Gyokeres(unittest.TestCase):
         return json.loads(ki.getvalue()), ki.getvalue()
 
 
+INDITAS_FEJ = '\t'.join(SZ.E45I_OSZLOPOK)
+
+
+def inditas_sor(task, bemenet='adat/x.tsv @ 0a1b2c3', lepesek='1. Olvas. 2. Ír.', hely_gb='1', keret='5',
+                megallas='Eltérésnél a gazdának szól.', szal='241'):
+    return '\t'.join([szal, task, bemenet, lepesek, hely_gb, keret, megallas])
+
+
+class E45ITeszt(Gyokeres):
+    """Az indítási tábla (adat/terv_inditas.tsv) kapuja."""
+
+    def hibak(self, sorok, fejlec=INDITAS_FEJ):
+        g = self.gyoker(None, [task_sor('KI10.1', 'eszkozok/a.py')])
+        self.ir(g, SZ.E45I_TABLA, '# teszt\n' + fejlec + '\n' + ''.join(s + '\n' for s in sorok))
+        return [x.reszlet for x in SZ.e45_terv_lepesek(root=g) if x.fajl == SZ.E45I_TABLA]
+
+    def egy(self, minta, **mezok):
+        t = self.hibak([inditas_sor('KI10.1', **mezok)])
+        self.assertEqual(len(t), 1, t)
+        self.assertIn(minta, t[0])
+
+    def test_jo_sor_es_tabla_hianya(self):
+        self.assertEqual(self.hibak([inditas_sor('KI10.1')]), [])
+        for b in ('fej:claude/f241-egyadat-gyujto', 'a PR #1234 lapja', 'main 0123456789abcdef0123456789abcdef01234567'):
+            self.assertEqual(self.hibak([inditas_sor('KI10.1', bemenet=b)]), [], b)
+        g = self.gyoker(None, [task_sor('KI10.1', 'eszkozok/a.py')])
+        self.assertEqual([x for x in SZ.e45_terv_lepesek(root=g) if x.fajl == SZ.E45I_TABLA], [])
+
+    def test_hibas_fejlec(self):
+        t = self.hibak([inditas_sor('KI10.1')], fejlec='szal\ttask')
+        self.assertTrue(any('fejléc eltér' in x for x in t), t)
+
+    def test_kettos_es_nem_letezo_kulcs(self):
+        t = self.hibak([inditas_sor('KI10.1'), inditas_sor('KI10.1')])
+        self.assertTrue(len(t) == 1 and 'kétszer' in t[0], t)
+        for sor_ in (inditas_sor('KI10.9'), inditas_sor('KI10.1', szal='7')):
+            t = self.hibak([sor_])
+            self.assertTrue(len(t) == 1 and 'nincs az adat/terv_taskok.tsv-ben' in t[0], t)
+
+    def test_ures_es_kotojeles_mezo(self):
+        for mezo, nev in (('bemenet', 'bemenet'), ('lepesek', 'lepesek'), ('hely_gb', 'hely_gb'), ('keret', 'keret_szazalek'),
+                          ('megallas', 'megallas')):
+            for ertek in ('', '-'):
+                self.egy('a `%s` üres' % nev, **{mezo: ertek})
+
+    def test_lepesek(self):
+        for rossz in ('Olvas és ír.', '1. Egy lépés.', '1. Olvas. 3. Ír.', '2. Olvas. 3. Ír.', 'Előbb: 1. Olvas. 2. Ír.',
+                      '1. Olvas. 2. ', '1. Olvas. 2. Ír. 2. Megint.'):
+            self.egy('`lepesek`', lepesek=rossz)
+        self.assertEqual(SZ.e45i_lepesek('1. A KI14.2 lapot olvassa; 2. ír.'), ['1. A KI14.2 lapot olvassa;', '2. ír.'])
+        self.assertEqual(len(SZ.e45i_lepesek('1. Mér. 2. A 10. és a 16. folt.')), 2)   # mondaton belüli sorszám nem lépésjel
+
+    def test_hely_es_keret(self):
+        for rossz in ('-1', '1,5', 'sok'):
+            self.egy('`hely_gb`', hely_gb=rossz)
+        for rossz in ('0', '51', '2.5', 'sok'):
+            self.egy('`keret_szazalek`', keret=rossz)
+        self.assertEqual(self.hibak([inditas_sor('KI10.1', hely_gb='0', keret='50')]), [])
+
+    def test_bemenet_valtozat_nelkul(self):
+        for rossz in ('adat/x.tsv', 'a mai main', 'abc123', '#', 'fej:'):
+            self.egy('nincs változat', bemenet=rossz)
+
+    def test_a_valodi_tabla_minden_sora_hibatlan(self):
+        repo = os.path.dirname(ITT)
+        v = SZ.e45i_olvas(repo)
+        if v is None:
+            self.skipTest('nincs %s' % SZ.E45I_TABLA)
+        self.assertIsNot(v, False, 'hibás fejléc')
+        self.assertEqual([(k, x['hibak']) for k, x in v.items() if x['hibak']], [])
+
+
 # ---------------------------------------------------------------------------
 class E45TTeszt(Gyokeres):
     def test_t0_ervenyes_tabla_nulla_talalat(self):

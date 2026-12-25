@@ -4216,6 +4216,12 @@ E45_ALLAPOTOK = ('nyitott', 'kesz', 'elvetve')
 E45_SORRENDEK = ('', 'utana', 'kiadas_utan')   # `utana`: régi (a próbalap után; a D38 óta üres jelentésű); `kiadas_utan`: a kiadás utáni lista
 E45B_TABLA = 'adat/terv_bemenetek.tsv'   # F249: a lépés előkészített bemenete (terv, helylista, mérési lista)
 E45B_OSZLOPOK = ('szal', 'lepes', 'bemenet', 'leiras')
+E45I_TABLA = 'adat/terv_inditas.tsv'   # a task indítási adatai (SEMA 2.108); a kész-feltétel a terv_taskok `termek` / `ellenorzo`
+E45I_OSZLOPOK = ('szal', 'task', 'bemenet', 'lepesek', 'hely_gb', 'keret_szazalek', 'megallas')
+E45I_KERET_MAX = 50
+# változat a bemenetben: commit-hash, `fej:<ág>` (az indításkori fej, az indító írja ki) vagy PR-szám
+E45I_VALTOZAT = re.compile(r'(?<![0-9A-Za-z])[0-9a-f]{7,40}(?![0-9A-Za-z])|(?<![\w-])fej:\S|(?<![\w&])#\d+')
+E45I_LEPESJEL = re.compile(r'(?:\A|(?<=[.;!?)]\s))([0-9]{1,2})\.(?=\s)')
 E45_DONTES = re.compile(r'\bDT\d+\b|\bDT-F\d+[a-z]?\b|[„"][^”"]{8,}[”"]')
 
 
@@ -4611,6 +4617,85 @@ def e45_taskok(root, terv_sorok, lepes_allapot, ki):
             hiba(min(n1, n2), 'átfedés: %s és %s írható útjai közösek (%s), és a függésgráfban egyik sem éri el a másikat'
                             % ('%s/%s' % k1, '%s/%s' % k2, ', '.join(kozos)))
 
+def e45i_lepesek(szoveg):
+    """A `lepesek` mező lépései soronként (`1. …`, `2. …`); None, ha nem legalább két, 1-től hézag nélkül számozott, nem üres
+    lépés. Lépésjel az `N. ` (1-2 jegyű) a mező elején vagy `.`, `;`, `!`, `?`, `)` utáni szóköz mögött; a mondaton belüli
+    sorszám (pl. „a 10. folt”) nem lépésjel."""
+    s = (szoveg or '').strip()
+    jelek = list(E45I_LEPESJEL.finditer(s))
+    if len(jelek) < 2 or jelek[0].start() != 0 or [int(m.group(1)) for m in jelek] != list(range(1, len(jelek) + 1)):
+        return None
+    ki = []
+    for i, m in enumerate(jelek):
+        vege = jelek[i + 1].start() if i + 1 < len(jelek) else len(s)
+        if not s[m.end():vege].strip(' ;,'):
+            return None
+        ki.append(s[m.start():vege].strip())
+    return ki
+
+
+def e45i_sor_hibak(d):
+    """[(mező, üzenet)] egy indítási sor mezőire; üres lista: hibátlan."""
+    ki = []
+    for mezo in E45I_OSZLOPOK:
+        v = d[mezo].strip()
+        if v in ('', '-'):
+            ki.append((mezo, 'a `%s` üres vagy `-`' % mezo))
+        elif mezo == 'lepesek' and e45i_lepesek(v) is None:
+            ki.append((mezo, 'a `lepesek` nem „1. … 2. …” számozású (legalább két, hézag nélkül egymást követő lépés)'))
+        elif mezo == 'hely_gb' and not re.match(r'^[0-9]+$', v):
+            ki.append((mezo, 'a `hely_gb` (%r) nem nemnegatív egész' % v))
+        elif mezo == 'keret_szazalek' and not (re.match(r'^[0-9]+$', v) and 1 <= int(v) <= E45I_KERET_MAX):
+            ki.append((mezo, 'a `keret_szazalek` (%r) nem 1 és %d közti egész' % (v, E45I_KERET_MAX)))
+        elif mezo == 'bemenet' and not E45I_VALTOZAT.search(v):
+            ki.append((mezo, 'a `bemenet`-ben nincs változat (commit-hash, `fej:<ág>` vagy `#PR`)'))
+    return ki
+
+
+def e45i_olvas(root):
+    """Az indítási tábla vizsgálata; a kapu és a `terv_futtat.py` közös helye. None, ha nincs tábla; False, ha hibás a
+    fejléce; különben {(szal, task): {'sor': n, 'adat': {...}, 'hibak': [(sorszám, mező, üzenet)]}}. Hibás a kettős
+    kulcs és a terv_taskok-ban nem álló (szal, task) is (a hibás fejlécű task-táblánál ezt az E45T jelzi)."""
+    ut = os.path.join(root, *E45I_TABLA.split('/'))
+    if not os.path.isfile(ut):
+        return None
+    with open(ut, encoding='utf-8-sig', newline='') as f:
+        sorok = _e45_sorok(f.read(), E45I_OSZLOPOK)
+    if sorok is None:
+        return False
+    taskok = set()
+    task_ut = os.path.join(root, *E45T_TABLA.split('/'))
+    if os.path.isfile(task_ut):
+        with open(task_ut, encoding='utf-8', newline='') as f:
+            task_sorok = _e45_sorok(f.read(), E45T_OSZLOPOK)
+        taskok = None if task_sorok is None else {(d['szal'].strip(), d['task'].strip()) for _, d in task_sorok}
+    ki = {}
+    for n, d in sorok:
+        d = {k: v.strip() for k, v in d.items()}
+        kulcs = (d['szal'], d['task'])
+        if kulcs in ki:
+            ki[kulcs]['hibak'].append((n, 'kulcs', 'a (szal, task) kétszer áll'))
+            continue
+        hibak = [(n, mezo, u) for mezo, u in e45i_sor_hibak(d)]
+        if taskok is not None and kulcs not in taskok:
+            hibak.append((n, 'kulcs', 'a (szal, task) nincs az %s-ben' % E45T_TABLA))
+        ki[kulcs] = {'sor': n, 'adat': d, 'hibak': hibak}
+    return ki
+
+
+def e45_inditas(root, ki):
+    """Az `adat/terv_inditas.tsv` kapuja (E45 része). A tábla hiánya nem hiba."""
+    vizsgalat = e45i_olvas(root)
+    if vizsgalat is None:
+        return
+    if vizsgalat is False:
+        ki.append(Talalat('E45', SZINT['E45'], E45I_TABLA, 0, 'a fejléc eltér a várttól: %s' % ', '.join(E45I_OSZLOPOK)))
+        return
+    for kulcs, v in vizsgalat.items():
+        for n, _, uzenet in v['hibak']:
+            ki.append(Talalat('E45', SZINT['E45'], E45I_TABLA, n, '%s/%s: %s' % (kulcs + (uzenet,))))
+
+
 def e45_terv_lepesek(fajlok=None, root=None, base_ref=None, esemeny=''):
     root = root or ROOT
     tabla_ut = os.path.join(root, *E45_TABLA.split('/'))
@@ -4713,6 +4798,7 @@ def e45_terv_lepesek(fajlok=None, root=None, base_ref=None, esemeny=''):
                         hiba(n, '%s/%s: az új lépés `%s` mezője üres (kötelező az alaphoz képest új sorban)' % (kulcs + (mezo,)))
     e45_bemenetek(root, lepes_allapot, base_ref, esemeny, ki)
     e45_taskok(root, sorok, lepes_allapot, ki)
+    e45_inditas(root, ki)
     return ki
 
 
@@ -4727,7 +4813,8 @@ SZABALY_LEIRAS['E45'] = ('a futó szálak terv- és záró-lista-lépései (`ada
                          'az `adat/terv_taskok.tsv` (KU11): hibás fejléc, task-alak vagy lépés, kettős kulcs, hibás `modell_effort`, üres `indok`, üres vagy nem `python` ellenőrző, '
                          'hibás alakú, 300k fölötti, a mért növekménynél kisebb vagy nem mért alapra hivatkozó `kontextus_becsles`, `-` nyitott, nem `kulso:` soron, ismeretlen `gep_eroforras`, '
                          'hibás írható út, önmagára, nem létezőre mutató vagy körös `fugg`, és két `nyitott` task átfedő írható útja '
-                         'függésgráfbeli sorrend nélkül: HIBA')
+                         'függésgráfbeli sorrend nélkül: HIBA; az `adat/terv_inditas.tsv` indítási tábla: hibás fejléc, kettős vagy nem létező (szal, task), '
+                         'üres vagy `-` mező, nem „1. … 2. …” számozású `lepesek`, hibás `hely_gb` vagy `keret_szazalek`, változat nélküli `bemenet`: HIBA')
 
 
 

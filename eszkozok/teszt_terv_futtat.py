@@ -1479,5 +1479,99 @@ class AlapSorTeszt(Alap):
         self.assertTrue(mezok[0]['mezok']['prompt'].startswith('alap: a szerkesztő, 2026-12-01: „Rövid mondat.”'))
 
 
+class InditasiAdatTeszt(TaskAlap):
+    """adat/terv_inditas.tsv: a hibátlan sor nélküli task nem indítható; az `indulhat` parancs."""
+
+    FEJ = 'szal\ttask\tbemenet\tlepesek\thely_gb\tkeret_szazalek\tmegallas'
+
+    def sorom(self, task, bemenet='x @ 0a1b2c3', hely='2', keret='10', szal='241'):
+        return '\t'.join([szal, task, bemenet, '1. Olvas. 2. Ír.', hely, keret, 'Eltérésnél szól.'])
+
+    def gy(self, inditas=None, tasks=('K1.1', 'K1.2')):
+        g = self.tgyoker([task_sor(t) for t in tasks])
+        if inditas is not None:
+            with open(os.path.join(g, 'adat', 'terv_inditas.tsv'), 'w', encoding='utf-8', newline='\n') as fi:
+                fi.write('# teszt\n' + self.FEJ + '\n' + ''.join(s + '\n' for s in inditas))
+        return g
+
+    def test_nincs_sor_es_hibas_sor_nem_indul(self):
+        g = self.gy([self.sorom('K1.1'), self.sorom('K1.2', bemenet='x')], tasks=('K1.1', 'K1.2', 'K1.3'))
+        _, szoveg, mezok = self.inditas(g)
+        self.assertIn('nem indítható: K1.2 (hiányos indítási adat: bemenet)', szoveg)
+        self.assertIn('nem indítható: K1.3 (hiányos indítási adat: nincs sor)', szoveg)
+        r = self.lepes(mezok)
+        self.assertEqual(r['taskok']['szabad'], ['K1.1'])
+        self.assertEqual([x['taskok'] + x['lanc'] for x in r['taskindito']], [['K1.1']])
+        self.assertEqual(sorted(r['taskok']['tiltott']), ['K1.2', 'K1.3'])
+
+    def test_lanc_es_utod_sem_viszi(self):
+        g = self.tgyoker([task_sor('K1.1'), task_sor('K1.2', fugg='K1.1')])
+        with open(os.path.join(g, 'adat', 'terv_inditas.tsv'), 'w', encoding='utf-8', newline='\n') as fi:
+            fi.write(self.FEJ + '\n' + self.sorom('K1.1') + '\n')
+        _, szoveg, mezok = self.inditas(g)
+        self.assertEqual([x['taskok'] + x['lanc'] for x in self.lepes(mezok)['taskindito']], [['K1.1']])
+        self.assertIn('nem indítható: K1.2', szoveg)
+
+    def test_minden_task_tiltott_nincs_indito_mezo(self):
+        g = self.gy([self.sorom('K1.9')])
+        for extra in ([], ['--taskok']):
+            kod, ki, hiba = self.hiv('szabad', '241', '--offline', '--json', '--cimzett', CIMZETT, '--gyoker', g, *extra)
+            self.assertEqual(kod, 0, hiba)
+            r = self.lepes(json.loads(ki)['szabad'])
+            self.assertIsNone(r['mezok'])
+            self.assertFalse(r.get('taskindito'))
+        kod, ki, _ = self.hiv('szabad', '241', '--offline', '--cimzett', CIMZETT, '--gyoker', g)
+        self.assertNotIn('`prompt`', ki)
+        self.assertIn('nem indítható: K1.1 (hiányos indítási adat: nincs sor)', ki)
+
+    def test_brief_es_szerzodes(self):
+        g = self.gy([self.sorom('K1.1')])
+        kod, ki, _ = self.hiv('brief', '241', 'K1.2', '--gyoker', g)
+        self.assertEqual((kod, ki.strip()), (1, 'nem indítható: K1.2 (hiányos indítási adat: nincs sor)'))
+        kod, ki, hiba = self.hiv('brief', '241', 'K1.1', '--gyoker', g)
+        self.assertEqual(kod, 0, hiba)
+        for blokk in (ki, self.hiv('szabad', '241', '--offline', '--cimzett', CIMZETT, '--gyoker', g)[1]):
+            self.assertIn('\nBemenet: x @ 0a1b2c3\nLépések:\n1. Olvas.\n2. Ír.\nKész: Van termék.\nHely: 2 GB\n'
+                          'Keret: 10% (heti)\nMegállás: Eltérésnél szól.\n', blokk)
+
+    def test_hibas_fejlec_megall(self):
+        g = self.gy([])
+        with open(os.path.join(g, 'adat', 'terv_inditas.tsv'), 'w', encoding='utf-8') as fi:
+            fi.write('szal\ttask\n')
+        self.assertEqual(self.hiv('szabad', '241', '--offline', '--gyoker', g)[0], 2)
+        self.assertEqual(self.hiv('brief', '241', 'K1.1', '--gyoker', g)[0], 2)
+
+    def test_mas_szal_valtozatlan(self):
+        def kimenetek(g):
+            ki = []
+            for args in (['szabad', '241', '--offline', '--cimzett', CIMZETT], ['szabad', '241', '--offline', '--taskok', '--cimzett', CIMZETT],
+                         ['brief', '241', 'K1.1,K1.2']):
+                kod, szoveg, hiba = self.hiv(*args, '--gyoker', g)
+                self.assertEqual(kod, 0, hiba)
+                ki.append(re.sub(r'\d{4}-\d{2}-\d{2} \d{2}:\d{2}', 'IDO', szoveg))
+            return ki
+        self.assertEqual(kimenetek(self.gy()), kimenetek(self.gy([self.sorom('K1.1', szal='7')])))
+
+    def test_indulhat(self):
+        g = self.gy([self.sorom('K1.1')])
+
+        def hiv(task, keret, gb):
+            kod, ki, _ = self.hiv('indulhat', '241', task, '--keret', keret, '--szabad-gb', gb, '--gyoker', g)
+            return kod, ki.strip().split('\n')
+
+        self.assertEqual(hiv('K1.1', '88', '6')[0], 0)   # a határ: 2 + 4 GB, 88 + 10 = 98
+        kod, ki = hiv('K1.2', '1', '100')
+        self.assertEqual((kod, ki), (1, ['nem indítható: K1.2 (hiányos indítási adat: nincs sor)']))
+        kod, ki = hiv('K1.1', '1', '5.9')
+        self.assertTrue(kod == 1 and len(ki) == 1 and 'kevés a hely' in ki[0], ki)
+        kod, ki = hiv('K1.1', '89', '100')
+        self.assertTrue(kod == 1 and len(ki) == 1 and 'kevés a keret' in ki[0], ki)
+        kod, ki = hiv('K1.1', '99', '0')
+        self.assertEqual((kod, len(ki)), (1, 2))
+        self.assertEqual(self.hiv('indulhat', '241', 'K1.1', '--gyoker', g)[0], 2)   # --keret nélkül
+        kod, ki, hiba = self.hiv('indulhat', '241', 'K1.1', '--keret', '0', '--ut', g, '--gyoker', g)   # valódi mérés
+        self.assertIn(kod, (0, 1), hiba)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=1)
