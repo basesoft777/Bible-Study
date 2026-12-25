@@ -1,4 +1,4 @@
-# GENERÁLT: naplok/BEOLVASZTAS/tobbi/nyitott_negy_lap.py | scope=a négy lap szavai × 114 nyitott LSJ-sor és 145 nyitott LXX-token | forras=lsj_zaras.tsv + lxx_kiserolap.tsv + lxx_irhato.tsv + lexikon/*.md | ts=2026-12-25
+# GENERÁLT: naplok/BEOLVASZTAS/tobbi/nyitott_negy_lap.py | scope=a négy lap szavai × 122 nyitott LSJ-sor és 145 nyitott LXX-token | forras=lsj_zaras.tsv + lxx_kiserolap.tsv + lxx_irhato.tsv + lexikon/*.md | ts=2026-12-25
 szint	lap	strong	szakasz	osztaly	hely	ok
 emlites	HAMART-001	G0095		lsj	-	LSJ-szerű utaló („see …”)
 emlites	HAMART-001	G0622		lxx	Jób 12:23 ἀπολλύων (o180120230032)	G0623 → G0622: nem_eldontheto

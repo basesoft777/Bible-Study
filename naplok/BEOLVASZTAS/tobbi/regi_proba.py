@@ -180,8 +180,8 @@ def meres_szoveg():
         s = r['kulcs'].partition('=')[2]
         kat, mit = lsj_meres(s, r['regi'], r['uj'])
         if kat != 'kezi':
-            ki.append(('lsj-' + s, r, mit, 'scope=%s | forras=%s × lsj_perseus_eredmeny.tsv (regi_proba.py) | ts=2026-12-25'
-                       % (r['kulcs'], r['tabla'])))
+            ki.append(('lsj-' + s, r, mit, 'scope=%s | forras=naplok/BEOLVASZTAS/tobbi/lsj_csere_irhato.tsv (regi, uj) (regi_proba.py) | ts=2026-12-25'
+                       % r['kulcs']))
     kis = {r['xml_id']: r for r in tabla('lxx_kiserolap.tsv')}
     for r in tabla('lxx_csere_irhato.tsv'):
         x = r['kulcs'].partition('=')[2]

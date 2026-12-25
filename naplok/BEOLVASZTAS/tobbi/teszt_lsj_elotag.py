@@ -28,9 +28,8 @@ SZO = re.compile(r'%s+(?:-%s+)*' % (GOROG, GOROG))
 KOTOJELES = re.compile(r'(?<!%s)(%s+(?:-%s+)*)-(%s+)' % (GOROG, GOROG, GOROG, GOROG))
 
 # A címszóétól eltérő előtagú, de HELYES kötőjeles alakok a csere-listában (kézi átnézés, claude-sonnet-5-6, 2026-12-24):
-# igekötős összetétel, a ταῦτα morfémahatára, ill. etimológiai tő.
-HELYES = {('G0138', 'ἀν-αιλῆθαι'), ('G0573', 'δι-πλόος'), ('G1097', 'ἀνα-γνώοντι'), ('G2908', 'κρέτ-ψων'),
-          ('G2908', 'κάρτ-ψων'), ('G2909', 'κρέτ-ψων'), ('G2909', 'κάρτ-ψων'), ('G3778', 'τα-υ-τα'),
+# igekötős összetétel, a ταῦτα morfémahatára, ill. a G0138 alakja (a ψ-t író G2908, G2909, G3627 nincs a listán).
+HELYES = {('G0138', 'ἀν-αιλῆθαι'), ('G0573', 'δι-πλόος'), ('G1097', 'ἀνα-γνώοντι'), ('G3778', 'τα-υ-τα'),
           ('G4072', 'δι-έπτατο'), ('G4072', 'ἐκ-πτόμενος'), ('G4072', 'κατ-έπτατο'), ('G4072', 'ἀν-επτάμαν'),
           ('G4072', 'προσ-έπτατο')}
 
