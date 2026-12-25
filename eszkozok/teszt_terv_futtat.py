@@ -10,6 +10,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -1485,7 +1486,7 @@ class InditasiAdatTeszt(TaskAlap):
     FEJ = 'szal\ttask\tbemenet\tlepesek\thely_gb\tkeret_szazalek\tmegallas'
 
     def sorom(self, task, bemenet='x @ 0a1b2c3', hely='2', keret='10', szal='241'):
-        return '\t'.join([szal, task, bemenet, '1. Olvas. 2. Ír.', hely, keret, 'Eltérésnél szól.'])
+        return '\t'.join([szal, task, bemenet, '1. Táblát olvas. 2. Jelentést ír.', hely, keret, 'Eltérésnél szól.'])
 
     def gy(self, inditas=None, tasks=('K1.1', 'K1.2')):
         g = self.tgyoker([task_sor(t) for t in tasks])
@@ -1531,7 +1532,7 @@ class InditasiAdatTeszt(TaskAlap):
         kod, ki, hiba = self.hiv('brief', '241', 'K1.1', '--gyoker', g)
         self.assertEqual(kod, 0, hiba)
         for blokk in (ki, self.hiv('szabad', '241', '--offline', '--cimzett', CIMZETT, '--gyoker', g)[1]):
-            self.assertIn('\nBemenet: x @ 0a1b2c3\nLépések:\n1. Olvas.\n2. Ír.\nKész: Van termék.\nHely: 2 GB\n'
+            self.assertIn('\nBemenet: x @ 0a1b2c3\nLépések:\n1. Táblát olvas.\n2. Jelentést ír.\nKész: Van termék.\nHely: 2 GB\n'
                           'Keret: 10% (heti)\nMegállás: Eltérésnél szól.\n', blokk)
 
     def test_hibas_fejlec_megall(self):
@@ -1571,6 +1572,82 @@ class InditasiAdatTeszt(TaskAlap):
         self.assertEqual(self.hiv('indulhat', '241', 'K1.1', '--gyoker', g)[0], 2)   # --keret nélkül
         kod, ki, hiba = self.hiv('indulhat', '241', 'K1.1', '--keret', '0', '--ut', g, '--gyoker', g)   # valódi mérés
         self.assertIn(kod, (0, 1), hiba)
+
+    def test_indulhat_nem_nyitott_vagy_nem_letezo(self):
+        g = self.tgyoker([task_sor('K1.1').replace('\tnyitott\t', '\tkesz\t')])
+        with open(os.path.join(g, 'adat', 'terv_inditas.tsv'), 'w', encoding='utf-8', newline='\n') as fi:
+            fi.write(self.FEJ + '\n' + self.sorom('K1.1') + '\n')
+        for task, ok in (('K1.1', 'nem `nyitott` (kesz)'), ('K9.9', 'nincs ilyen task')):
+            kod, ki, _ = self.hiv('indulhat', '241', task, '--keret', '1', '--szabad-gb', '99', '--gyoker', g)
+            self.assertEqual(kod, 1, ki)
+            self.assertIn(ok, ki)
+
+    def test_elo_tiltott_task_a_becslesben(self):
+        class F:
+            tilalmak = {'K1.1': 'nincs sor', 'K1.2': 'nincs sor'}
+        sorok = [{'task': t, 'gazda': 'g', 'allapot': 'nyitott'} for t in ('K1.1', 'K1.2', 'K1.3')]
+        with mock.patch.object(T, 'gazda_becsles', side_effect=lambda f, g, taskok, *a: taskok):
+            self.assertEqual(T.terv_csere_pont(F(), {}, 'g', sorok, []), ['K1.3'])
+            self.assertEqual(T.terv_csere_pont(F(), {}, 'g', sorok, [], elo={'K1.2': {'kod': 'fut'}}), ['K1.2', 'K1.3'])
+
+
+class EredmenyTeszt(unittest.TestCase):
+    """`eredmeny <mappa>`: a task termékének mérése."""
+
+    FEJ = 'tetel\tallapot\tok\tcommit'
+
+    @classmethod
+    def setUpClass(cls):
+        cls.repo = tempfile.mkdtemp()
+        cls.addClassCleanup(shutil.rmtree, cls.repo, True)
+
+        def git(*a):
+            return subprocess.check_output(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false']
+                                           + list(a), cwd=cls.repo, stderr=subprocess.DEVNULL).decode().strip()
+
+        git('init', '-q')
+        git('commit', '-q', '--allow-empty', '-m', 'c1')
+        cls.c1 = git('rev-parse', 'HEAD')
+        git('commit', '-q', '--allow-empty', '-m', 'c2')
+        cls.c2 = git('rev-parse', 'HEAD')
+
+    def fut(self, sorok, fejlec=FEJ):
+        m = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, m, True)
+        if sorok is not None:
+            with open(os.path.join(m, 'eredmeny.tsv'), 'w', encoding='utf-8', newline='\n') as f:
+                f.write(fejlec + '\n' + ''.join('\t'.join(s) + '\n' for s in sorok))
+        ki = io.StringIO()
+        with redirect_stdout(ki), redirect_stderr(io.StringIO()):
+            kod = T.main(['eredmeny', m, '--gyoker', self.repo])
+        return kod, ki.getvalue().strip().split('\n')
+
+    def test_jo(self):
+        kod, ki = self.fut([('a', 'atment', '', self.c1), ('#2', 'alap_bukas', 'a mainen is bukik', self.c1)])
+        self.assertEqual(kod, 0, ki)
+        self.assertIn('2 tétel', ki[0])
+
+    def test_bukik_okonkent_egy_sorral(self):
+        c = self.c1
+        for sorok, minta in (([], 'nincs adatsor'), ([('a', 'bukott', 'x', c)], 'bukott tétel'),
+                             ([('#1', 'bukott', 'x', c)], 'bukott tétel'), ([('a', 'jo', '', c)], 'érvénytelen állapot'),
+                             ([('a', 'alap_bukas', '', c)], 'ok nélkül'), ([('a', 'alap_bukas', '-', c)], 'ok nélkül'),
+                             ([('a', 'atment', '', c), ('a', 'atment', '', c)], 'kétszer'),
+                             ([('a', 'atment', '', c), ('b', 'atment', '', self.c2)], 'nem azonos'),
+                             ([('a', 'atment', '', c[:12])], 'nem 40 hexes'), ([('a', 'atment', '', '0' * 40)], 'nem létezik'),
+                             ([('a', 'atment', c)], 'oszlopos')):
+            kod, ki = self.fut(sorok)
+            self.assertEqual((kod, len(ki)), (1, 1), (sorok, ki))
+            self.assertIn(minta, ki[0])
+        kod, ki = self.fut([('a', 'bukott', '', c), ('b', 'alap_bukas', '', c)])
+        self.assertEqual((kod, len(ki)), (1, 2), ki)
+
+    def test_hianyzo_fajl_mappa_es_hibas_fejlec(self):
+        self.assertEqual(self.fut(None)[0], 1)
+        self.assertEqual(self.fut([], fejlec='tetel\tallapot')[0], 1)
+        with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            self.assertEqual(T.main(['eredmeny', os.path.join(self.repo, 'nincs'), '--gyoker', self.repo]), 1)
+            self.assertEqual(T.main(['eredmeny']), 2)
 
 
 if __name__ == '__main__':

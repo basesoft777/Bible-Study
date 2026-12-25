@@ -129,7 +129,7 @@ class Gyokeres(unittest.TestCase):
 INDITAS_FEJ = '\t'.join(SZ.E45I_OSZLOPOK)
 
 
-def inditas_sor(task, bemenet='adat/x.tsv @ 0a1b2c3', lepesek='1. Olvas. 2. Ír.', hely_gb='1', keret='5',
+def inditas_sor(task, bemenet='adat/x.tsv @ 0a1b2c3', lepesek='1. Táblát olvas. 2. Jelentést ír.', hely_gb='1', keret='5',
                 megallas='Eltérésnél a gazdának szól.', szal='241'):
     return '\t'.join([szal, task, bemenet, lepesek, hely_gb, keret, megallas])
 
@@ -188,6 +188,59 @@ class E45ITeszt(Gyokeres):
     def test_bemenet_valtozat_nelkul(self):
         for rossz in ('adat/x.tsv', 'a mai main', 'abc123', '#', 'fej:'):
             self.egy('nincs változat', bemenet=rossz)
+
+    def test_valtozat_alakja(self):
+        for rossz in ('20251225', '1234567', 'abcdefab', '#0', '#012', 'fej:;', 'fej:-', 'fej:_x'):
+            self.egy('nincs változat', bemenet=rossz)
+        for jo in ('65ecccafb', '#1', 'fej:main', 'fej:9x'):
+            self.assertEqual(self.hibak([inditas_sor('KI10.1', bemenet=jo)]), [], jo)
+
+    def test_ket_szo(self):
+        for rossz in ('–', '?', 'nincs', 'a b c', '12 34'):
+            self.egy('`megallas`', megallas=rossz)
+        for rossz in ('1. ? 2. ?', '1. Táblát olvas. 2. Ír.', '1. a b. 2. Jelentést ír.'):
+            self.egy('`lepesek`', lepesek=rossz)
+        self.assertEqual(self.hibak([inditas_sor('KI10.1', megallas='Szól gazdának', lepesek='1. Mér ma. 2. Ír le.')]), [])
+
+    def test_datum_nem_lepesjel(self):
+        for jo in ('1. A 2025. 12. 25. utáni adatot olvassa. 2. Jelentést ír.', '1. Mér a naplóban: 2025. 12. 25. 2. Jelentést ír.'):
+            self.assertEqual(self.hibak([inditas_sor('KI10.1', lepesek=jo)]), [], jo)
+            self.assertEqual(len(SZ.e45i_lepesek(jo)), 2, jo)
+
+    def test_oszlopszam(self):
+        t = self.hibak([inditas_sor('KI10.1') + '\tfölös'])
+        self.assertTrue(len(t) == 1 and '8 oszlopos' in t[0], t)
+        t = self.hibak([inditas_sor('KI10.1').rsplit('\t', 1)[0]])
+        self.assertTrue(any('6 oszlopos' in x for x in t), t)
+
+    def test_eltunt_sor_az_alaphoz_kepest(self):
+        def git(g, *a):
+            subprocess.check_call(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false',
+                                   '-c', 'core.autocrlf=false'] + list(a), cwd=g, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+        def talalat(g, **kw):
+            return [x.reszlet for x in SZ.e45_terv_lepesek(root=g, base_ref='alap', **kw) if x.fajl == SZ.E45I_TABLA]
+
+        def tabla(g, *sorok):
+            self.ir(g, SZ.E45I_TABLA, INDITAS_FEJ + '\n' + ''.join(s + '\n' for s in sorok))
+
+        g = self.gyoker(None, [task_sor('KI10.1', 'eszkozok/a.py'), task_sor('KI10.2', 'eszkozok/b.py')])
+        tabla(g, inditas_sor('KI10.1'), inditas_sor('KI10.2'))
+        git(g, 'init', '-q')
+        git(g, 'add', '-A')
+        git(g, 'commit', '-q', '-m', 'alap')
+        git(g, 'branch', 'alap')
+        self.assertEqual(talalat(g), [])
+        tabla(g, inditas_sor('KI10.1'))
+        t = talalat(g)
+        self.assertTrue(len(t) == 1 and t[0].startswith('241/KI10.2') and 'eltűnt' in t[0], t)
+        self.assertEqual(talalat(g, esemeny='push'), [])
+        os.remove(os.path.join(g, *SZ.E45I_TABLA.split('/')))
+        self.assertEqual(len(talalat(g)), 2)
+        kesz = task_sor('KI10.2', 'eszkozok/b.py').replace('\tnyitott\t', '\tkesz\t')
+        self.ir(g, TASKTABLA, tabla_szoveg([task_sor('KI10.1', 'eszkozok/a.py'), kesz]))
+        tabla(g, inditas_sor('KI10.1'))
+        self.assertEqual(talalat(g), [])
 
     def test_a_valodi_tabla_minden_sora_hibatlan(self):
         repo = os.path.dirname(ITT)
