@@ -724,6 +724,7 @@ thj-01421	szotar=Thayer|strong=G2866|entry_id=G2866|jelentes_szam=sz2|mezo=fordi
 thj-01422	szotar=Thayer|strong=G2866|entry_id=G2866|jelentes_szam=sz2|mezo=forditas_hu	hu	alaki:idezojel	irhato	aposztrof	2
 thj-01423	szotar=Thayer|strong=G2867|entry_id=G2867|jelentes_szam=sz2|mezo=forditas_hu	hu	alaki:idezojel	irhato	aposztrof	2
 thj-01424	szotar=Thayer|strong=G2867|entry_id=G2867|jelentes_szam=sz2|mezo=forditas_hu	hu	alaki:idezojel	irhato	aposztrof	2
+thj-01425	szotar=Thayer|strong=G2882|entry_id=G2882|jelentes_szam=sz2|mezo=forditas_hu	hu	b78:egyeb	atemelt	vesszo	1
 thj-01427	szotar=Thayer|strong=G2889|entry_id=G2889|jelentes_szam=sz10|mezo=forditas_hu	hu	alaki:idezojel	irhato	aposztrof	2
 thj-01429	szotar=Thayer|strong=G2889|entry_id=G2889|jelentes_szam=sz4|mezo=forditas_hu	hu	alaki:idezojel	irhato	aposztrof	2
 thj-01430	szotar=Thayer|strong=G2889|entry_id=G2889|jelentes_szam=sz7|mezo=forditas_hu	hu	alaki:et_torles	irhato	ET	1
@@ -733,6 +734,7 @@ thj-01433	szotar=Thayer|strong=G2889|entry_id=G2889|jelentes_szam=sz7|mezo=fordi
 thj-01434	szotar=Thayer|strong=G2889|entry_id=G2889|jelentes_szam=sz8|mezo=forditas_hu	hu	arva_jel	atemelt	kacsacsor	1
 thj-01435	szotar=Thayer|strong=G2889|entry_id=G2889|jelentes_szam=sz9|mezo=forditas_hu	hu	alaki:et_torles	irhato	ET	1
 thj-01436	szotar=Thayer|strong=G2896|entry_id=G2896|jelentes_szam=sz4|mezo=forditas_hu	hu	arva_jel	atemelt	kacsacsor	1
+thj-01437	szotar=Thayer|strong=G2899|entry_id=G2899|jelentes_szam=sz2|mezo=forditas_hu	hu	b78:egyeb	atemelt	vesszo	1
 thj-01438	szotar=Thayer|strong=G2901|entry_id=G2901|jelentes_szam=sz2|mezo=forditas_hu	hu	arva_jel	atemelt	kacsacsor	1
 thj-01440	szotar=Thayer|strong=G2902|entry_id=G2902|jelentes_szam=sz6|mezo=forditas_hu	hu	alaki:idezojel	irhato	aposztrof	2
 thj-01443	szotar=Thayer|strong=G2904|entry_id=G2904|jelentes_szam=sz2|mezo=forditas_hu	hu	alaki:idezojel	irhato	aposztrof	2
@@ -1753,7 +1755,7 @@ thj-03093	szotar=Thayer|strong=G5623|entry_id=G5623|jelentes_szam=sz2|mezo=fordi
 ÖSSZ		hu	b78:egyeb		aposztrof	2
 ÖSSZ		hu	b78:egyeb		egyeb	1
 ÖSSZ		hu	b78:egyeb		kacsacsor	1
-ÖSSZ		hu	b78:egyeb		vesszo	3
+ÖSSZ		hu	b78:egyeb		vesszo	5
 ÖSSZ		hu	b78:egyeb		zarojel	1
 ÖSSZ		hu	b78:zarojel		kacsacsor	1
 ÖSSZ		hu	b78:zarojel		zarojel	95

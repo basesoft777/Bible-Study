@@ -4,10 +4,10 @@ meroszam	vart	mert	ok
 beszúrás (angol)	15	15	
 B78 sor összesen	708	708	a [ET]-törlő sor több csere is lehet
 B78 sor, osztály alaki:et_torles		401	
-B78 sor, osztály b78:egyeb		37	
+B78 sor, osztály b78:egyeb		39	
 B78 sor, osztály b78:heber_betu		18	
 B78 sor, osztály b78:zarojel		101	
-B78 sor, osztály jel		91	
+B78 sor, osztály jel		89	
 B78 sor, osztály potlas		60	
 csere en, osztály beszuras		15	
 csere en, osztály filemon		134	
@@ -20,13 +20,13 @@ csere hu, osztály alaki:idezojel		897
 csere hu, osztály alaki:nevalak		636	
 csere hu, osztály alaki:zarojel_szokoz		4	
 csere hu, osztály arva_jel		342	
-csere hu, osztály b78:egyeb		37	
+csere hu, osztály b78:egyeb		39	
 csere hu, osztály b78:heber_betu		18	
 csere hu, osztály b78:zarojel		101	
 csere hu, osztály beszuras_szokoz		9	
 csere hu, osztály filemon		134	
 csere hu, osztály heber_sorrend		316	
-csere hu, osztály jel		91	
+csere hu, osztály jel		89	
 csere hu, osztály ketseges_nev		43	
 csere hu, osztály potlas		60	
 csere hu, osztály sofista		4	
@@ -47,7 +47,7 @@ csere hu, osztály versszam		13
 állapot hu alaki:nevalak nyitott		4	
 állapot hu alaki:zarojel_szokoz irhato		4	
 állapot hu arva_jel atemelt		342	
-állapot hu b78:egyeb atemelt		34	
+állapot hu b78:egyeb atemelt		36	
 állapot hu b78:egyeb nyitott		3	
 állapot hu b78:heber_betu atemelt		15	
 állapot hu b78:heber_betu irhato		3	
@@ -58,7 +58,6 @@ csere hu, osztály versszam		13
 állapot hu heber_sorrend atemelt		309	
 állapot hu heber_sorrend nyitott		7	
 állapot hu jel atemelt		89	
-állapot hu jel nyitott		2	
 állapot hu ketseges_nev atemelt		42	
 állapot hu ketseges_nev helyettesitett		1	
 állapot hu potlas irhato		60	
@@ -66,14 +65,14 @@ csere hu, osztály versszam		13
 állapot hu ures_zarojel atemelt		12	
 állapot hu versszam irhato		13	
 nyitott okkód a szócikk szava nem áll mindkét tanúnál		10	
-nyitott okkód az angol rés nem rendelhető egyértelműen		3	
+nyitott okkód az angol rés nem rendelhető egyértelműen		2	
 nyitott okkód fugg		2	
 nyitott okkód hamis Filemon		2	
 nyitott okkód kapitányi döntés 2026-12-24		4	
 nyitott okkód kapitányi döntés 6.		43	
-nyitott okkód szótári címszó esett ki, nem igehely		2	
+nyitott okkód szótári címszó esett ki		1	
 nyitott okkód vak ítélet		8	
-nyitott okkód évszám esett ki, nem igehely		1	
+nyitott okkód évszám esett ki		1	
 szakasz, ahol a lap eltér az olvasótól (ma)	1932	1932	
 a lap mai cseréi (thayer_proba._cserek)	3866	3866	
 a lap cseréi, bontás: B78	708	708	
@@ -95,7 +94,7 @@ Filemon en: mar_jo		0
 Filemon en: nyitott		0	
 elveszett elem (B78)	151	151	
 pótlás (igazolt), magyar	60	60	66 javasoltból 6 nem dönthető el
-jelölés […], magyar	91	91	85 + 6 nem dönthető el
+jelölés […], magyar	91	89	85 + 6 nem dönthető el
 angol pár, potlas		60	
 angol pár nélkül, potlas		0	
 angol pár, jel		88	
@@ -118,7 +117,7 @@ héber futam: összes	316	316
 módszer aránya, eldönthető futamokon (új/(új+régi))	>= 98%	97.5% (157/161)	
 módszer aránya a teljes anyagon (új/összes)	>= 98%	49.7% (157/316)	a „mindkettő” és az „egyik sem” nem igazol sorrendet
 héber futam: az új sorrend az idézett versben áll		84	
-szakasz, amely eltér a lap mai szövegétől (I (írható + átemelt))		316	
+szakasz, amely eltér a lap mai szövegétől (I (írható + átemelt))		314	
   ok (I (írható + átemelt)): egyeb		18	egy szakaszon több ok is lehet
   ok (I (írható + átemelt)): hamis_hely		19	egy szakaszon több ok is lehet
   ok (I (írható + átemelt)): lapon_tul:filemon		109	egy szakaszon több ok is lehet
@@ -130,20 +129,19 @@ szakasz, amely eltér a lap mai szövegétől (I (írható + átemelt))		316
   ok (I (írható + átemelt)): nem_irt:b78:egyeb		3	egy szakaszon több ok is lehet
   ok (I (írható + átemelt)): nem_irt:filemon		1	egy szakaszon több ok is lehet
   ok (I (írható + átemelt)): nem_irt:heber_sorrend		7	egy szakaszon több ok is lehet
-  ok (I (írható + átemelt)): nem_irt:jel		2	egy szakaszon több ok is lehet
   ok (I (írható + átemelt)): nem_irt:ketseges_nev		1	egy szakaszon több ok is lehet
-szakasz, amely eltér a lap mai szövegétől (II (minden sor))		277	
+szakasz, amely eltér a lap mai szövegétől (II (minden sor))		275	
   ok (II (minden sor)): egyeb		18	egy szakaszon több ok is lehet
   ok (II (minden sor)): hamis_hely		16	egy szakaszon több ok is lehet
   ok (II (minden sor)): lapon_tul:filemon		114	egy szakaszon több ok is lehet
-  ok (II (minden sor)): lapon_tul:jel		82	egy szakaszon több ok is lehet
+  ok (II (minden sor)): lapon_tul:jel		80	egy szakaszon több ok is lehet
   ok (II (minden sor)): lapon_tul:potlas		53	egy szakaszon több ok is lehet
   ok (II (minden sor)): lapon_tul:versszam		13	egy szakaszon több ok is lehet
 kieső jel hu: ET		403	
 kieső jel hu: aposztrof		1800	
 kieső jel hu: egyeb		2	
 kieső jel hu: kacsacsor		344	
-kieső jel hu: vesszo		3	
+kieső jel hu: vesszo		5	
 kieső jel hu: zarojel		96	
 hivatkozás en: megvaltozott		153	
 hivatkozás en: uj		104	
@@ -181,10 +179,10 @@ cella vegyes idézőjellel: bármelyik (I (írható + átemelt))		8
 cella vegyes idézőjellel: „…” és páratlan jel (II (minden sor))		7	
 cella vegyes idézőjellel: „…” és párosítható '…' (II (minden sor))		1	
 cella vegyes idézőjellel: bármelyik (II (minden sor))		8	
-(I) sorok a beolvasztó motorján (másolat; írható kapuval, átemelt kapu nélkül)		3367	naplósor (származtatottal): 3666
+(I) sorok a beolvasztó motorján (másolat; írható kapuval, átemelt kapu nélkül)		3369	naplósor (származtatottal): 3668
 átemelt: arva_jel hu		342	
 átemelt: beszuras en		15	
-átemelt: egyeb hu		43	
+átemelt: egyeb hu		45	
 átemelt: heber_betu hu		15	
 átemelt: ketseges_nev hu		42	
 átemelt: kiesesjel en		99	
@@ -200,17 +198,17 @@ cella vegyes idézőjellel: bármelyik (II (minden sor))		8
 átemelt vak minta: szorend	>= 98%	311/316	316 jelölt sor
 átemelt vak minta: zarojel	>= 98%	50/50	101 jelölt sor
 (I) sorok hu: irhato		2095	
-(I) sorok hu: atemelt		957	
-(I) sorok hu: összesen		3052	
+(I) sorok hu: atemelt		959	
+(I) sorok hu: összesen		3054	
 (I) sorok en: irhato		201	
 (I) sorok en: atemelt		114	
 (I) sorok en: összesen		315	
-tanúkapu az átemelt sorokra: atemelt_nincs_rogzitve		1071	a mai kapu, a `thayer` lánc sora: a lenyomat rögzítéséig elutasítja
+tanúkapu az átemelt sorokra: atemelt_nincs_rogzitve		1073	a mai kapu, a `thayer` lánc sora: a lenyomat rögzítéséig elutasítja
 (I) kieső jel hu: ET		403	
 (I) kieső jel hu: aposztrof		1714	
 (I) kieső jel hu: egyeb		2	
 (I) kieső jel hu: kacsacsor		344	
-(I) kieső jel hu: vesszo		3	
+(I) kieső jel hu: vesszo		5	
 (I) kieső jel hu: zarojel		96	
 (I) hivatkozás-multihalmaz en: kieso		147	a megváltozott hivatkozás mindkét oldalon számít
 (I) hivatkozás-multihalmaz en: uj		251	a megváltozott hivatkozás mindkét oldalon számít
@@ -223,8 +221,9 @@ jel_magyarazat: jel		112
 „[…]” már ma is a szövegben: angol szakasz		0	nincs
 nyitva ok szerint: en filemon: a szócikk szava nem áll mindkét tanúnál		5	
 nyitva ok szerint: en filemon: hamis Filemon		1	
-nyitva ok szerint: en jel: az angol rés nem rendelhető egyértelműen		3	
-nyitva ok szerint: en jel: szótári címszó esett ki, nem igehely (nyers lexikon		1	
+nyitva ok szerint: en jel: az angol rés nem rendelhető egyértelműen		2	
+nyitva ok szerint: en jel: szótári címszó esett ki (nyers lexikon		1	
+nyitva ok szerint: en jel: évszám esett ki (nyers lexikon		1	
 nyitva ok szerint: hu alaki:idezojel: kapitányi döntés 6.		43	
 nyitva ok szerint: hu alaki:nevalak: kapitányi döntés 2026-12-24		4	
 nyitva ok szerint: hu b78:egyeb: vak ítélet		3	
@@ -232,8 +231,6 @@ nyitva ok szerint: hu filemon: a szócikk szava nem áll mindkét tanúnál		5
 nyitva ok szerint: hu filemon: hamis Filemon		1	
 nyitva ok szerint: hu heber_sorrend: fugg		2	
 nyitva ok szerint: hu heber_sorrend: vak ítélet		5	
-nyitva ok szerint: hu jel: szótári címszó esett ki, nem igehely (nyers lexikon		1	
-nyitva ok szerint: hu jel: évszám esett ki, nem igehely (nyers lexikon		1	
 (I) listán kívül változó cella a motor másolatán	0	0	
 a teljes csereterv egyben, cella_hash-sel (motor, kapu nélkül): elutasított	0	0	
 (I) cella, ahol a motor eredménye eltér a részhalmaz-alkalmazástól	0	0	

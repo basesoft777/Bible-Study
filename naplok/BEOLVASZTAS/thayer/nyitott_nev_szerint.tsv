@@ -45,10 +45,8 @@ G2476	sz6	heber_sorrend	נִצַּב עָמַד קוּם	קוּם עָמַד נ�
 G2532	sz17	alaki:nevalak	Lucian	Lukianosz	kapitányi döntés 2026-12-24: latin műcím része, a név a cím nyelvén marad	hu	nyitott	thj-01269
 G2671	sz2	angol_eliras	Verfiuchung	Verfluchung	az angol szakaszban a német „Verfiuchung” elírás bent marad (a magyar javítva); angol csere a kiadás utánra	en	nyitott	ang-01
 G2675	sz5	lexikon_hiany			a nyers lexikonban a „<” jel mögött még ez áll: „(csak szóköz)”; hiányzik az angolból és a magyarból is; új fordítás a kiadás utánra	hu+en	nyitott	lex-06
-G2882	sz2	jel			az angol rés nem rendelhető egyértelműen	en	nyitott	thj-03239
-G2882	sz2	jel	, ;	, […];	évszám esett ki, nem igehely (nyers lexikon: <DATE RANGE:146 B.C.>): az „igehely” mondat itt nem igaz; nyitva a kiadás utánra (kapitányi döntés, 2026-12-25)	hu	nyitott	thj-01425
-G2899	sz2	jel	, ;	, […];	szótári címszó esett ki, nem igehely (nyers lexikon: <TOPIC:Hem of Garment>; vak ítélet 421., 431. sor): az „igehely” mondat itt nem igaz; nyitva a kiadás utánra (kapitányi döntés, 2026-12-25)	en	nyitott	thj-03240
-G2899	sz2	jel	, ;	, […];	szótári címszó esett ki, nem igehely (nyers lexikon: <TOPIC:Hem of Garment>; vak ítélet 421., 431. sor): az „igehely” mondat itt nem igaz; nyitva a kiadás utánra (kapitányi döntés, 2026-12-25)	hu	nyitott	thj-01437
+G2882	sz2	jel			évszám esett ki (nyers lexikon: <DATE RANGE:146 B.C.>): mindkét nyelvben hiányzik, az angolban a „, ;” is marad; a magyar „,;”-t a lista átveszi a mai javítósorból; nyitva a kiadás utánra	en	nyitott	thj-03239
+G2899	sz2	jel	, ;	, […];	szótári címszó esett ki (nyers lexikon: <TOPIC:Hem of Garment>; vak ítélet 421., 431. sor): mindkét nyelvben hiányzik, az angolban a „, ;” is marad; a magyar „,;”-t a lista átveszi a mai javítósorból; nyitva a kiadás utánra	en	nyitott	thj-03240
 G3056	sz17	heber_sorrend	בִּלְתִּי מִלְּבַד	מִלְּבַד בִּלְתִּי	vak ítélet: nem_eldontheto, nem az új alak a jobb	hu	nyitott	thj-01540
 G3536	sz2	lexikon_hiany			FÉLREVEZETŐ: mintha Hérodotosz a „Νινευι Νινιος” szókapcsolatot írná; a nyers lexikonban a „<” jel mögött még ez áll: „, which see), equivalent to”; hiányzik az angolból és a magyarból is; új fordítás a kiadás utánra	hu+en	nyitott	lex-07
 G3563	sz4	lexikon_hiany			FÉLREVEZETŐ: a νου, νώ korábbi alak, de a νοι mellett egyenrangúnak látszik; a nyers lexikonban a „<” jel mögött még ez áll: „(so in later Greek for the earlier forms”; hiányzik az angolból és a magyarból is; új fordítás a kiadás utánra	hu+en	nyitott	lex-08

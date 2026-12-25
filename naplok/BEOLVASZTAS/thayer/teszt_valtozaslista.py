@@ -123,7 +123,8 @@ def test_valodi_lista():
     sorok = V.tsv_olvas(os.path.join(ITT, 'valtozaslista.tsv'))
     potlas = [r for r in sorok if r['osztaly'] == 'potlas' and r['nyelv'] == 'hu']
     assert len(potlas) == 60
-    assert sum(1 for r in sorok if r['osztaly'] == 'jel' and r['nyelv'] == 'hu') == 91
+    assert sum(1 for r in sorok if r['osztaly'] == 'jel' and r['nyelv'] == 'hu') == 89
+    assert sum(1 for r in sorok if r['ok'] == V.VESSZO_OK) == 2
     for r in potlas:
         assert ', ' in r['uj'] and '[' not in r['uj'] and r['uj'].count(';') == 1, r
     hamis = {('G4521', 'sz6'), ('G3756', 'sz2'), ('G1007', 'sz2'), ('G1048', 'sz2')}
@@ -205,12 +206,12 @@ def test_atemelt_darabszamok():
     sorok = _lista()
     c = collections.Counter((r['tanuk'].split(' ;; ')[0], r['nyelv']) for r in sorok if r['allapot'] == 'atemelt')
     vart = {('szorend', 'hu'): 309, ('arva_jel', 'hu'): 342, ('zarojel', 'hu'): 101, ('heber_betu', 'hu'): 15,
-            ('egyeb', 'hu'): 43, ('ketseges_nev', 'hu'): 42, ('beszuras', 'en'): 15, ('kiesesjel', 'hu'): 101,
+            ('egyeb', 'hu'): 45, ('ketseges_nev', 'hu'): 42, ('beszuras', 'en'): 15, ('kiesesjel', 'hu'): 101,
             ('kiesesjel', 'en'): 99, ('sofista', 'hu'): 4}
     assert c == {('ATEMELT::' + k, n): v for (k, n), v in vart.items()}, c
     for r in sorok:
         if r['allapot'] == 'atemelt':
-            assert r['ok'] == V.MARADJANAK_OK or r['ok'].endswith(V.JEL_OK) or r['ok'] in (V.SOFISTA_OK, V.SZOKOZ_OK, V.URES_OK), r
+            assert r['ok'] == V.MARADJANAK_OK or r['ok'].endswith(V.JEL_OK) or r['ok'] in (V.SOFISTA_OK, V.SZOKOZ_OK, V.URES_OK, V.VESSZO_OK), r
     # a 3 + 5 + 1 kizárt sor
     ny = _lista('nyitott_nev_szerint.tsv')
     vak = [r for r in ny if r['ok'].startswith('vak ítélet')]
@@ -274,9 +275,14 @@ def test_javitokor():
                                                                             r['kulcs'].endswith('sorszam=' + sz[2:]))]
     g = [r for r in cellaban('G1944', 'sz2') if 'Bölcs' in r['regi']]
     assert [(r['uj'], r['allapot']) for r in g] == [('(Bölcs 3:12 (3:13); 14:8;', 'atemelt')], g
-    for strong, db in (('G2899', 2), ('G2882', 1)):
-        g = [r for r in cellaban(strong, 'sz2') if r['osztaly'] == 'jel' and r['regi']]
-        assert len(g) == db and all(r['allapot'] == 'nyitott' and 'nem igehely' in r['ok'] for r in g), g
+    # G2899, G2882: a magyar „, ;” a ma élő javítósorból átvéve; a kiesett elem mindkét nyelven az angol soron nyitott
+    for strong, regi in (('G2899', ', ;'), ('G2882', '')):
+        g = cellaban(strong, 'sz2')
+        en = [r for r in g if r['osztaly'] == 'jel' and r['nyelv'] == 'en']
+        assert [(r['regi'], r['allapot']) for r in en] == [(regi, 'nyitott')] and 'mindkét nyelvben hiányzik' in en[0]['ok'], g
+        hu = [r for r in g if r['ok'] == V.VESSZO_OK]
+        assert [(r['regi'], r['uj'], r['allapot'], r['nyelv']) for r in hu] == [(', ;', ';', 'atemelt', 'hu')], g
+        assert not any(r['osztaly'] == 'jel' and r['nyelv'] == 'hu' for r in g), g
         assert strong not in {r['strong'] for r in _lista('jel_magyarazat.tsv')}
     latin = [r for r in sorok if r['ok'] == V.LATIN_OK]
     assert sorted((r['kulcs'].split('strong=')[1].split('|')[0], r['regi'], r['allapot']) for r in latin) == [

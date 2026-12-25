@@ -64,6 +64,9 @@ def rogzitett_lista():
         for (strong, sz, hibas), uj in V.B78_FELULIRAS.items():
             if r['regi'] == hibas and r['uj'] == uj and 'strong=%s|' % strong in r['kulcs'] and 'jelentes_szam=%s|' % sz in r['kulcs']:
                 r['uj'] = V.B78_VAK_ALAK[strong, sz, hibas]
+    for r in lista:                 # a minta rögzítésekor ez a két sor még „[…]” jelet kapó nyitott `jel` sor volt
+        if r['ok'] == V.VESSZO_OK:
+            r['osztaly'], r['uj'] = 'jel', ', […];'
     jelolt = {'b78:%s jelzo' % r['b78_sor']: r['jelolt']
               for r in V.tsv_olvas(os.path.join(ITT, 'be_jelzo.tsv')) if r['dontes'] == 'javasolt'}
     alak = {'thayer_forras_javitas %s#%s' % (r['strong'], r['sorszam']): r['javitott_alak']

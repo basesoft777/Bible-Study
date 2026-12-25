@@ -104,6 +104,9 @@ SOFISTA_CSERE = (
 # ókori szerzőhöz) nem műcím. Mérés: a 678 névalakcsere mind, a megelőző szavakkal (F241-KI23.4 javítókör, 2026-12-24).
 _LATIN_MUCIM = re.compile(r'(?:\b(?:Quaest|jud|comp|[Ii]ndex(?: \w+)?|Lex|Digr|Observ\w*|Animadv\w*|Opusc)\.?|\bin N\. T\. ex) $')
 LATIN_OK = 'kapitányi döntés 2026-12-24: latin műcím része, a név a cím nyelvén marad'
+# A mai lapot javító F0.70 sor, amelynek helyére a lista „[…]” jelet nem írhat (nem igehely esett ki): a javítás átvétele
+VESSZO_ATVETT = (('G2882', 'sz2', ', ;', ';'), ('G2899', 'sz2', ', ;', ';'))
+VESSZO_OK = 'kapitányi döntés 2026-12-25: a ma élő F0.70 javítósor átvétele, csak a fölös vessző megy el'
 # (strong, szakasz, a B78 hibás alakja) -> a helyes új alak, ahol a B78 javított alakja rossz
 B78_FELULIRAS = {
     # a 3:13 másik számozás, nem tartomány (vak ítélet: thj-00960; LXX_OS/wisdom.tsv: az ἐπικατάρατος csak a 3:12-ben áll)
@@ -450,6 +453,12 @@ class Epito:
                 t = c['most']
                 assert t.count(hibas) == 1, ('a hibas_alak nem egyszer áll (a pótlás megtörte?)', n, hibas, t.count(hibas))
                 p = t.find(hibas)
+                if (strong, sz, hibas, javitott) in VESSZO_ATVETT:
+                    # a mai lapot javító F0.70 sor átvétele; a kiesett elem ettől még hiányzik (angol oldal: nyitott)
+                    self.csere(c, F_TABLA, kulcs, 'forditas_hu', p, hibas, javitott, 'b78:egyeb', 'b78:%d' % n,
+                               tanuk=ATEMELT_JEL + 'egyeb', allapot='atemelt', ok=VESSZO_OK)
+                    c['ops'][-1]['b78'] = n
+                    continue
                 if n in elvesz:
                     m = re.search(r',(?: ?;)+', hibas)
                     darab = m.group().count(';')

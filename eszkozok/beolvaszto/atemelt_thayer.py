@@ -82,6 +82,9 @@ NEV_HELYEK = frozenset(tuple(x.split(':')) for x in '''
     '''.split())
 # egyedi mondatjavítások, egyenként vak ítélettel (naplok/BEOLVASZTAS/thayer/vak/); bővíteni csak új ítélettel
 EGYEB_ZART = {
+    # a ma élő F0.70 javítósor átvétele (kapitányi döntés, 2026-12-25)
+    ('G2882', 'sz2', ', ;', ';'),
+    ('G2899', 'sz2', ', ;', ';'),
     ('G2671', 'sz2', 'Verfiuchung,Verwünschung', 'Verfluchung, Verwünschung'),
     ('G2671', 'sz2', 'a Septuaginta főként כְּלָלָה megfelelője', 'a Septuaginta főként a קְלָלָה megfelelője'),
     ('G5356', 'sz2', 'Aeschylus és Hérodotosz óta', 'Aiszkhülosz és Hérodotosz óta'),
