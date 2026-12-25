@@ -57,6 +57,11 @@ sys.stdout.reconfigure(encoding='utf-8')
 if os.path.exists('allapot/kapu_ures'):
     print('nincs mit futtatni')
 open('adat/kapu_irta.txt', 'w').close()
+if os.path.exists('allapot/kapu_beirt'):
+    olvas = lambda u: open(u, encoding='utf-8').read()
+    if 'régi 1:1' in olvas('adat/proba_tabla.tsv') or 'A = 1' in olvas('eszkozok/modul_x.py'):
+        print('HIBA: a kapu a beírás előtti állapotot látja')
+        sys.exit(1)
 sys.exit(1 if os.path.exists('allapot/kapu') else 2 if os.path.exists('allapot/kapu2') else 0)
 """
 OLVASO = """import os, sys
@@ -216,6 +221,47 @@ class Proba(unittest.TestCase):
             with self.subTest(rontas):
                 self.assertEqual(self.allapot(ki, tetel), vart, ki)
 
+    def test_kapu_a_beirt_allapotot_meri(self):
+        ir(self.g, 'allapot/kapu_beirt')
+        self.commit()
+        kod, ki = self.futas('--csak', '12.')
+        self.assertEqual(self.allapot(ki, '12. gyors kapu'), Z.ATMENT, ki)
+
+    def test_kapu_allo_probamasolat_nelkul_nem_merheto(self):
+        ir(self.g, 'allapot/elutasit')
+        self.commit()
+        self.assertEqual(self.allapot(self.bukik('12. gyors kapu', Z.NEM_MERHETO, '--csak', '12.'), '2. próbamásolat'), Z.BUKOTT)
+
+    def test_nem_unittest_uj_hiba_nem_rejtozik(self):
+        """Az alapon és a szálon is ugyanaz az utolsó sor, de a szálon egy hibasorral több van."""
+        szkript = """import os, sys
+sys.stdout.reconfigure(encoding='utf-8')
+print('  BUKÁS: regi')
+if os.path.exists('allapot/uj_hiba'):
+    print('  BUKÁS: uj')
+print('összesítő: BDB 8000/8090 Strong')
+assert sys
+sys.exit(1)
+"""
+        ir(self.g, 'eszkozok/teszt_szkript.py', '# proba_tabla\n' + szkript)
+        alap = self.commit()
+        ir(self.g, 'allapot/uj_hiba')
+        self.commit()
+        kivetel = [('proba', '4. teszt: eszkozok/teszt_szkript.py', ('  BUKÁS: regi'.strip(),), 'x')]
+        ki = self.bukik('teszt_szkript.py', Z.BUKOTT, '--csak', '4.', alap=alap, kivetelek=kivetel)
+        self.assertIn('az alapon más bukik', ki)
+        self.assertIn('- BUKÁS: uj', ki)
+
+    def test_hibasor_nelkul_nem_bizonyitott(self):
+        ir(self.g, 'eszkozok/teszt_szkript.py', '# proba_tabla\nimport sys\nassert sys\nprint("BDB 1/2")\nsys.exit(1)\n')
+        alap = self.commit()
+        ir(self.g, 'x.txt', 'x')
+        self.commit()
+        kivetel = [('proba', '4. teszt: eszkozok/teszt_szkript.py', (Z.NINCS_HIBASOR,), 'x')]
+        ki = self.bukik('teszt_szkript.py', Z.BUKOTT, '--csak', '4.', alap=alap, kivetelek=kivetel)
+        self.assertIn('azonosság nem bizonyított', ki)
+        self.assertNotIn('pontosan ugyanez', ki)
+
     def test_eszkozbukasok(self):
         R, N = Z.BUKOTT, Z.NEM_MERHETO
         self.egyutt([('utomeres', 'utómérés, archívummal', R), ('utomeres_nelkul', '--archivum-nelkul', R), ('teszt', 'teszt_sajat.py', R),
@@ -372,6 +418,14 @@ class Proba(unittest.TestCase):
 
 
 class Egyseg(unittest.TestCase):
+    def test_hibasorok(self):
+        tb = 'Traceback (most recent call last):\n  File "%s", line %d, in <module>\n    assert %s\n           ^^^^\nAssertionError\n'
+        self.assertEqual(Z.bukasjelek(tb % ('/a/t.py', 3, 'x')), Z.bukasjelek(tb % ('/b/t.py', 4, 'x')))
+        self.assertNotEqual(Z.bukasjelek(tb % ('/a/t.py', 3, 'x')), Z.bukasjelek(tb % ('/a/t.py', 3, 'y')))
+        self.assertEqual(Z.bukasjelek('HIBA: t1\n[x] HIBA: t2\n  BUKÁS: t3\nM1 helyek: HIBA\nelszámolás-teszt: BUKÁS (2 hiba)\n'),
+                         ('BUKÁS: t3', 'HIBA: t1', 'M1 helyek: HIBA', '[x] HIBA: t2'))
+        self.assertEqual(Z.bukasjelek('BDB 8000/8090 Strong\n'), (Z.NINCS_HIBASOR,))
+
     def test_helyi_megallas(self):
         self.assertTrue(Z.helyben_megall(False, 'nt'))
         self.assertFalse(Z.helyben_megall(True, 'nt'))
@@ -510,6 +564,112 @@ class Egyseg(unittest.TestCase):
                 self.assertTrue(all(l[m] for m in ('mappa', 'listak', 'lepesek', 'tablak', 'tesztek', 'olvaso', 'negy_szam', 'nyitott',
                                                    'negy_lap', 'jelentes')))
                 self.assertEqual(sorted(l['negy_szam']), sorted(x[1] for x in l['listak']))     # U9: egy lista sem maradhat mérés nélkül
+
+
+class Lancjavitas(unittest.TestCase):
+    """A valódi `LANCOK` folt- és parancslépései egy mesterséges repón."""
+
+    def setUp(self):
+        d = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.addCleanup(d.cleanup)
+        self.g = d.name
+        self.git('init', '-q')
+        for k, v in (('user.name', 't'), ('user.email', 't@t'), ('core.autocrlf', 'false'), ('core.fsync', 'none')):
+            self.git('config', k, v)
+
+    def git(self, *a):
+        return subprocess.run(['git', '-C', self.g] + list(a), check=True, capture_output=True, encoding='utf-8').stdout
+
+    def folt(self, lanc, nev, cel, sor='x', regi=None):
+        """Folt, amely a `cel` fájlt létrehozza, vagy a `regi` sorát `sor`-ra cseréli."""
+        fej = '--- /dev/null\n+++ b/%s\n@@ -0,0 +1 @@\n' % cel if regi is None else \
+            '--- a/%s\n+++ b/%s\n@@ -1 +1 @@\n-%s\n' % (cel, cel, regi)
+        ir(self.g, Z.B + lanc + '/' + nev, fej + '+%s\n' % sor)
+
+    def lepesek(self, lanc, fajtak=('folt', 'folt_ha_van', 'sajat_folt', 'lanc')):
+        """A lánc megadott fajtájú lépéseit futtatja; -> az alkalmazott foltok."""
+        self.git('add', '-A')
+        self.git('commit', '-q', '--allow-empty', '-m', 'x')
+        rovid = {n: dict(l, lepesek=[x for x in l['lepesek'] if x[0] in fajtak]) for n, l in Z.LANCOK.items()}
+        k = Z.Kor(self.g, lanc, rovid[lanc], 'HEAD', 'HEAD', self.g)
+        k.proba, k.foltok = self.g, []
+        with mock.patch.dict(Z.LANCOK, rovid):
+            for x in rovid[lanc]['lepesek']:
+                Z._lep(k, rovid[lanc], x, [])
+        return k.foltok
+
+    def thayer(self):
+        self.folt('thayer', 'folt/01_a.patch', 'uj.txt', 'b', regi='a')     # az előfolt fájljára épül
+
+    def test_thayer_elofolt_elol(self):
+        self.thayer()
+        self.folt('thayer', 'folt/elotte/15_b.patch', 'uj.txt', 'a')
+        self.assertEqual(self.lepesek('thayer'), ['15_b.patch', '01_a.patch'])
+        self.assertIn('folt/elotte/*.patch', Z.LANCOK['thayer']['folt'])         # a beírt fán is ellenőrzött
+
+    def test_thayer_elofolt_nelkul_es_hibas_elofolttal(self):
+        ir(self.g, 'uj.txt', 'a\n')
+        self.thayer()
+        self.assertEqual(self.lepesek('thayer'), ['01_a.patch'])
+        self.folt('thayer', 'folt/elotte/15_b.patch', 'uj.txt', 'c', regi='nincs ilyen')
+        with self.assertRaisesRegex(Z.Allj, 'nem alkalmazható: 15_b'):
+            self.lepesek('thayer')
+
+    def test_thayer_kotelezo_folt_marad(self):
+        self.folt('thayer', 'folt/elotte/15_b.patch', 'uj.txt', 'a')
+        with self.assertRaisesRegex(Z.Allj, 'nincs ilyen folt'):
+            self.lepesek('thayer')
+
+    def test_thayer_hu_illeszt_a_tabla_napjaval(self):
+        ir(self.g, 'eszkozok/bdb_jelolt/hu_illeszt.py', "import sys\nopen('adat/hivas.txt', 'w').write(' '.join(sys.argv[1:]))\n")
+        ir(self.g, 'adat/bdb_szakasz_hu.tsv', '# GENERÁLT: eszkozok/bdb_jelolt/hu_illeszt.py --ts 2026-01-02 — x\nstrong\n')
+        self.lepesek('thayer', ('parancs',))
+        with open(os.path.join(self.g, 'adat', 'hivas.txt'), encoding='utf-8') as f:
+            self.assertEqual(f.read(), '--ts 2026-01-02')
+
+    def bdb(self):
+        for n in ('tilto_lekerult', 'mert_tanuk', 'beolvaszt_egyenkent', 'szotar_hu_javitas'):
+            self.folt('bdb_igehely', 'folt/%s.patch' % n, n + '.txt')
+
+    def test_bdb_vart_ertekek_foltja(self):
+        self.bdb()
+        self.folt('bdb_igehely', 'folt/tesztek_varthato.patch', 'vart.txt')
+        self.assertIn('tesztek_varthato.patch', self.lepesek('bdb_igehely'))
+
+    def test_bdb_vart_ertekek_foltjat_a_jel_lanc_nem_orokli(self):
+        self.bdb()
+        for n in ('kieses_kapu', 'atvaltas', 'cimke', 'teszt_gerinc', 'olvaso_elrejt'):
+            self.folt('bdb_jel', 'folt/%s.patch' % n, n + '.txt')
+        self.assertEqual(len(self.lepesek('bdb_jel')), 9)           # a folt nélkül sem áll meg
+        self.git('reset', '-q', '--hard', 'HEAD~9')
+        self.folt('bdb_igehely', 'folt/tesztek_varthato.patch', 'vart.txt')
+        self.assertNotIn('tesztek_varthato.patch', self.lepesek('bdb_jel'))
+
+    def test_bdb_vart_ertekek_foltja_a_sajat_lancban_kotelezo(self):
+        self.bdb()
+        with self.assertRaisesRegex(Z.Allj, 'nincs ilyen folt: .*tesztek_varthato'):
+            self.lepesek('bdb_igehely')
+
+    def test_bdb_hibas_vart_folt_buktat(self):
+        self.bdb()
+        self.folt('bdb_igehely', 'folt/tesztek_varthato.patch', 'mert_tanuk.txt', 'y', regi='nincs ilyen')
+        with self.assertRaisesRegex(Z.Allj, 'nem alkalmazható: tesztek_varthato'):
+            self.lepesek('bdb_igehely')
+
+    def test_bdb_tobbi_folt_kotelezo(self):
+        self.bdb()
+        os.remove(os.path.join(self.g, *(Z.B + 'bdb_igehely/folt/mert_tanuk.patch').split('/')))
+        with self.assertRaisesRegex(Z.Allj, 'nincs ilyen folt: .*mert_tanuk'):
+            self.lepesek('bdb_igehely')
+
+    def test_nyitott_kell_szakaszszam(self):
+        nyitva = ('H4671/2', 'H8382/4', 'H3190/', 'H6213/15', 'H1931/13', 'H4758/5')     # a `nyitott.tsv` `sorszam`-a: szakaszszám
+        v = mock.Mock(cellak={})
+        sorok = [dict(strong=x.split('/')[0], szakasz=x.split('/')[1], regi='', uj='', ok='két tanú ellentmond') for x in nyitva]
+        self.assertEqual(Z.szuro_nyitott(v, sorok, 'bdb_igehely')[0], [])
+        for i, x in enumerate(nyitva):
+            biztos = Z.szuro_nyitott(v, sorok[:i] + sorok[i + 1:], 'bdb_igehely')[0]
+            self.assertEqual(biztos, ['%s: döntés szerint nyitott, de nincs a listán' % x])
 
 
 class Szuro(unittest.TestCase):
