@@ -66,7 +66,7 @@ Magyar nézetben az olvasó tagolója az üres magyar cella helyére eddig angol
 | K1 jelöletlen hamis határ, bizonyíték nélküli jel | `ellenoriz.py` 52., `utomeres` | zöld; 677 várt sor név szerint, a beíráskor ki kell ürülnie |
 | K2 üres magyar cella csak indokkal | `ellenoriz.py` 53. | zöld; 632 üres cella (címsor nélkül): 289 várt, 343 indokolt |
 | K3 angol a magyar kártyán, önálló folytatássor | `teszt_bdb_tagolas.py` `MagyarKartya` | zöld; várt kivétel a H9004, a magyar tábla újragenerálásáig |
-| K4 hibaok | `folt_szamlalo.py --ok BDB-HAMIS-SZAKASZ` | NEM ÚJRAMÉRT (az ellenőrzés előtt 708, nyitott 582) |
+| K4 hibaok | `folt_szamlalo.py --ok BDB-HAMIS-SZAKASZ` | 677, nyitott 840 |
 
 A K4 táblasora nincs beírva, mert az `adat/` tábláit nem írom: `naplok/F241_KI23_21_JELOLES/hibaokok_sor.tsv`.
 
@@ -85,6 +85,8 @@ A K4 táblasora nincs beírva, mert az `adat/` tábláit nem írom: `naplok/F241
 `python eszkozok/bdb_jelolt/folytatas_jelolt.py ujraszamol --ts <nap> --ir`
 
 Újraszámolja a jelölteket (az eltérés név szerint), beírja az oszlopot, újragenerálja a magyar illesztést, a határlistát, a versjelentést és az `adat/vers_szabaly_pont.tsv`-t, kiüríti a várt sorokat, lefuttatja a K1-et, a K2-t és a határkaput, és ellenőrzi, hogy az öt, átmenetileg üres szakasz (H3988/11, H5117/13, H5676/5, H5676/6, H6485/12) egyike sem üres. Idegen `--gyoker` mellett `--ir` minden írás előtt megáll. Külön marad: a `hibaokok.tsv` sora, az SQLite-séma mintája, és a `HATAR_KIVETEL` fölösleges tételei.
+
+**Próba a javítókör után** (eldobható munkafa, `48dabad2b`, `ujraszamol --ts 2026-12-25 --ir`, 2026-12-25): kilépési kód 0, a jelöltlista nem tér el a commitolttól, 677 jel beírva, 102 cellás határlista, K1, K2, határkapu és az öt szakasz rendben; négy `adat/` tábla íródik (`bdb_szakaszok`, `bdb_szakasz_hu`, `bdb_vers_jelentes`, `vers_szabaly_pont`). A repó tábláit nem írtam.
 
 ## 6. Az oszloptól független mérések
 

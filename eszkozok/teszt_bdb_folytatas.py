@@ -229,7 +229,8 @@ class JavitoKor(unittest.TestCase):
         ki21 = self._kulcsos(J.KI23_21)
         lista = {'%s/%s' % (x['strong'], x['sorszam']): x for x in F.lista_olvas(GYOKER)}
         cim = [k for k, r in ki21.items() if r['osztaly'] == 'cimszo_folytatas']
-        self.assertEqual([k for k in cim if k not in lista], [])
+        jel = self._kulcsos(J.JELOLTEK)        # a jelölt sor a beírás után lekerül a listáról
+        self.assertEqual([k for k in cim if k not in lista and jel.get(k, {}).get('osztaly') not in F.JELEK], [])
 
     def test_ot_szakasz_nem_maradhat_ures(self):
         hu = [{'strong': s, 'sorszam': n, 'szoveg_hu': 'x'} for s, n in J.OT_SZAKASZ]
