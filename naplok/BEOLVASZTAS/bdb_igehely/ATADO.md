@@ -11,8 +11,8 @@
 2. **Vakfolt** (kapitányi döntés: két tanúval felvehető, külön commitban): 6433 hely esett ki szó nélkül; 118 új és 27 korábbi jelöltet két független Opus-olvasó mind elolvasott: 120 igazolt, a 14 rossz kontroll mind elutasítva; 28 összetapadt vagy kétes hely harmadik olvasóval: 24 igazolt, 3 pontosítva, 1 nyitott (H5162 sz4). Bizonyíték: `vak/*vakfolt*` (`0eb08802b`). A listába való felvétel a klónban készült, lásd „Fut”.
 3. **A #1515 zárólistájának leletei, a KÉSZ feltétele** (`~/.pardes/zarolista_1515/C3.txt`, a 9772-es listán futott):
    - besorolatlan és romlott hely nem maradhat (28 + 36 a saját, 53 szócikk a beépített összevetésben; a H7451 az első, a HAMART-001 kulcsszava);
-   - a `regi_proba` `hibas::…::nem_keresheto` alakja nem elfogadható (ma 1812 sor): a valódi mérés kerüljön bele, a nem mérhető sor névvel nyitott. A `csere_ir.py` 618–627. sora ma méri, hogy a szó a régi helyen áll-e, de `nem_keresheto` néven írja;
-   - összetapadt szavak (9 biztos hiba, a lista írta: H1241/4, H3027/8, H4478/2, H6810/3, H7604/8, H7626/5 és magyar párjaik; 89 gyanú), kettőzött könyvnév 22 (a 9818-as listán javítva), nyitott lista 109, tanúidézet-gyanú 108: fajtánként egy szám a KÉSZ-be;
+   - a `regi_proba` nem héber cserénél (ma 1812 sor): a mérés egy commitolt TSV-be kerül, és a mező arra mutat; a pontos alak: `~/.pardes/zarolista_1515/REGI_PROBA_ALAK.md`. A beolvasztóhoz ne nyúlj; a héber cseréknél marad a `gepi`. A nem mérhető sor névvel nyitott;
+   - a szűrő leletei (`ELLENOR_1515_2.md` 4. pont, ugyanott). Álriasztás, nem kell vele foglalkozni: a 9 összetapadás (régi hiba) és a 86 egybetűs tanúidézet-gyanú. Valódi: a 22 kettőzött könyvnév (a `83aec7205` javította, a szűrővel újramérendő), a 109 nyitott sor (a `83aec7205` rendezte az árvákat, újramérendő), a 16 „nincs benne a szám” tanúidézet;
    - `JELENTES.md` 53. és 63. sora régi kérdéseket hordoz: újraírandó, „Nyitott kérdés: nincs” sorral, ha igaz.
 4. A KÉSZ-ben áll: a végleges lista fájlja és commitja, a vakfolt számai a négy lapra név szerint, a fajtánkénti számok.
 
