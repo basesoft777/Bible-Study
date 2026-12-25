@@ -1,8 +1,8 @@
 # F241 KI26.1 -- a záró kapuk kódja (beírás előtt)
 
-Mért lelet: a javítóréteg-kapu a zárt kivétellistával 93 leletet ad (7 nem üres javítótábla, 11 javítótáblát olvasó megjelenítési modul, 10 modul listán kívüli javító hívással, 1 cikkazonosítós feltétel, 64 elszámolatlan mérés), korábban 28 lelet és 20 jelzés; a lapmérő `--ki18-kapu` a TEREMT-001 és az ANTROP-001 lapon 5 és 1 találatot mutat (mind L11-SORREND, ma még `nyitott` ok, ezért F4 csak `--ki18-kapu`-nál).
+Mért lelet: a javítóréteg-kapu a javítókör után 103 leletet ad (ebből 66 elszámolatlan mérés; bontás és indoklás: „Negyedik kör”); a KI26.1 ezzel nem kész. Az első három kör végén 93 lelet volt (7 nem üres javítótábla, 11 javítótáblát olvasó megjelenítési modul, 10 modul listán kívüli javító hívással, 1 cikkazonosítós feltétel, 64 elszámolatlan mérés), korábban 28 lelet és 20 jelzés; a lapmérő `--ki18-kapu` a TEREMT-001 és az ANTROP-001 lapon 5 és 1 találatot mutat (mind L11-SORREND, ma még `nyitott` ok, ezért F4 csak `--ki18-kapu`-nál).
 
-Modell: claude-sonnet-5-6 (a kért modell). Lapgenerálás és lapgen-tesztsor nem futott.
+Modell: claude-sonnet-5-6 (az első három kör; a tervsor kért modellje opus), claude-opus-5-6 (a negyedik kör). Lapgenerálás és lapgen-tesztsor nem futott.
 
 ## Kapu 1 -- nulla-mérce négy lapra (D98), módja: bukik (a meglévő E56 bővítése)
 - `eszkozok/lap_hibaszam.py`: `LAPOK_MERCE` (HAMART-001, ISTENTISZT-001, TEREMT-001, ANTROP-001) az F4-ben, a kivételtábla F7-ében és ezzel az F9-ben; `LAPOK_KIADANDO` változatlan (kimaradt-tiltás, `--meres`/kilépési kód).
@@ -61,3 +61,21 @@ A „Nem üres javítótáblák” alatti rész és a „Korlátok” érvényes
 - A helyi gyors próba HIBÁT adott: a `folt_kapu.py --javitoreteg` CI-lépés hiányzott a `push_elott.py` lépéslistájáról; pótolva, `--ci-egyezes` rendben, `teszt_push_elott.py` zöld.
 - Az `IRANY.md`-ben csak a kapcsoló-jelölő maradt.
 - A helyi gyors próbát a kapitány leállította a gépsor foglalása miatt (nem bukás, nem zöld); a gyors kapu a VPS-en fut.
+
+## Negyedik kör (2026-12-25): a független ellenőr öt eltérése (PR #1520)
+1. **Cikkazonosítós feltétel.** Az írásmód helyett maga a szövegállandó a lelet: a cikkazonosító és a nagybetűs töve (`HAMART`) is. Az új próbák a régi kódon buktak (24 tesztből 47 hibajelzés, a részpróbákkal együtt), az újon zöldek.
+2. **A vizsgált kör.** Benne van a `*_kapu.py`, az útról vagy névről betöltött modul, a `sys.path`-on át importált almappai modul, a sablon, a .js, a .css és a konfiguráció. Az álnéven importált, továbbadott, `getattr`-ral elért javító függvény is lelet. Feloldhatatlan betöltési út: lelet.
+3. **A kivétel tartalma.** Minden kivételhez ujjlenyomat tartozik; új cikk, új adatjavítás vagy más függvénytörzs ugyanazon név alatt lelet. A megjegyzés és a sortörés nem számít.
+4. **Leírások.** Az F4, az F7 üzenete, a 2.105, a 2.106 és az E56 sora a nulla-mérce négy lapját írja; a TEREMT-001 és az ANTROP-001 mércelap, nem kiadandó.
+5. **Állapot.** A KI26.1 nem kész: hét javítótábla nem üres, az üres táblák törlése és a sorrend-szabály helye hátravan.
+
+**A leletszám változása (93 → 103).** A gyűjtőág behozása +2 elszámolatlan mérés (64 → 66). A többi +8 új lelet, korábbi lelet nem tűnt el:
+| új lelet | mi az |
+|---|---|
+| `forditas_kapuk.py` (3) | eddig a neve miatt kimaradt: javítótáblát olvas, javítót hív, és a `naplok/` alól tölt be modult |
+| `bdb_konyvfeloldas_javit.py`, `bdb_rokon_kieses.py` | javító nevű modul importja; ellenőrző eszközök, valószínű álriasztás |
+| `lapgen/regresszio.py` | eddig név szerint kizárva; javítótáblát említ, valószínű álriasztás |
+| `general.py` `NAPLO_ID_TERKEP` | cikkenkénti naplófájlnév a kódban |
+| `nyilt_mag_export.py` `PELDA_MOTIVUM` | egy cikk a leírás példája |
+
+Korlát: a több darabból összerakott azonosító, a „javit” nélküli nevű csere és a kivételbe vett kapcsoló új felhasználási helye nem látszik. Az `adat/lap_hibaszam_kivetelek.tsv` fejmegjegyzése ma is „a kiadandó lapon”-t ír; adattáblát ez a kör nem írt.
