@@ -28,8 +28,8 @@ Tanúk: `DictBDB.json` (a tábla forrása), `BDB.lexicon` és a Sefaria BDB-szö
 
 | Hely | Valódi kiesés? | Mi történt | Teendő |
 |---|---|---|---|
-| G1941 sz7 | igen | „(Jóel 2:32-ből ())”: a nyers Thayerben is üres a zárójel. Valószínűleg a héber versszám (3:5) állt benne: a Thayer mind a 12 ilyen helye a Jóel 2:28–32-re mutat, ahol a héber számozás eltér. Szövegtanú nincs, ezért nem pótolható | „[…]” sor kész, de a kapu elutasítja (3. pont) |
-| H8034/2 | igen | két szír szó (Sefaria: ܫܶܡ, ܫܡܳܐ) a „(Kö 512), , ,” helyén; ugyanitt a „שֵׁם,,” csak írásirány | a C szál listáján már áll (`kieses_jel.tsv`, angol és magyar); nem vettem fel |
+| G1941 sz7 | igen | „(Jóel 2:32-ből ())”: a nyers Thayerben is üres a zárójel. Valószínűleg a héber versszám (3:5) állt benne: a Thayer mind a 12 ilyen helye a Jóel 2:28–32-re mutat, ahol a héber számozás eltér. Szövegtanú nincs, ezért nem pótolható | **átadva a B listának** (a kapitány döntése, 2026-12-25): a Jóel 2:28–32 mind a 12 üres zárójele „([…])” jelet kap ott |
+| H8034/2 | igen | két szír szó (Sefaria: ܫܶܡ, ܫܡܳܐ) a „(Kö 512), , ,” helyén; ugyanitt a „שֵׁם,,” csak írásirány | a C láncé (KI23.7, `kieses_jel.tsv`, angol és magyar) |
 | H7121/15 | nem | a vessző a két héber szó közül csúszott a végére: helyesen „אָמַר, לֵאמֹר” (`BDB.lexicon`, Sefaria) | a C nyitott listáján; jel nem kell |
 | H8034/7 | nem | négytagú héber felsorolás fordított sorrendben, az első vessző a végén: „הִלֵּל, הִזְכִּיר, הוֹדָה, בֵּרַךְ, stb.” (Sefaria) | a C nyitott listáján; jel nem kell |
 | H2403/15 | nem | „8:16-17, 9:10-11,)”: a két tanúban „8:16, 17; 9:10, 11)”; igehely nem hiányzik, a vessző fölösleges | a C nyitott listáján; jel nem kell |
@@ -38,6 +38,10 @@ Tanúk: `DictBDB.json` (a tábla forrása), `BDB.lexicon` és a Sefaria BDB-szö
 **A H2403/15 és a H7451/9 a HAMART-lapon nem látszik:** mindkét szakasz összecsukva áll, a lap csak az első tagmondatát idézi. A kiadott lapon tehát csak az ISTENTISZT-lap négy helye érintett.
 
 A magyar cellákban a kettőzés az angolból öröklődött: a „,)” alak a kapitány mintájában nem szerepelt, a H8034/7 angol megfelelője pedig a 9. sorban van: a „(see קרא 2c)” utalásnál hamis szakaszhatár vágja el az angolt, a magyar egyben maradt (a szakaszoló szál tárgya).
+
+**Mi a többi üres zárójel?** A magyar Thayerben 357 van (a „(; )” alakkal 358): 129 újszövetségi igehely után, 116 név, felirat vagy görög szó után, 67 más ó- vagy deuterokanonikus igehely után, 28 írásjel után (ott maga a hivatkozás is hiányzik), 6 könyvnév nélküli szám után, 11 a Jóel 2:28–32 után. Az angolban a Jóel-hely 12; a G2586 sz2 magyarjában nincs üres zárójel. Csak a Jóel-csoportnál igazolható, mi esett ki; a többi 346 egyik listán sincs. A 12 hely: `joel_ures_zarojel.tsv`.
+
+`scope=minden magyar Thayer-szakasz a javítótábla után | forras=saját számlálás az üres zárójel előtti szövegen, adat/forditasok.tsv | ts=2026-12-25`
 
 ## 3. A csere-sorok próbája
 `scope=eldobható klón, a gyűjtőág 43711bf17; a tanúkapu a 33dca8599 beolvasztójával is, azonos eredménnyel | forras=beolvaszt.py beolvaszt/hash, hibaok_szamlalo.py, folt_szamlalo.py, bdb_vers_jelentes.py, lapgen_gyors_proba.py | ts=2026-12-24`
@@ -48,7 +52,7 @@ A magyar cellákban a kettőzés az angolból öröklődött: a „,)” alak a 
 | H8034/2 (a C szál 2 sora) | a mai kapun **elutasítva**: az angol `egytanus` (a C saját kapufoltja engedi), a magyar `elavult` (a KI23.5 utáni cellára készült) | – | – | nem írtam be |
 | H7121/20 és H2403/5 (4. pont, 4 sor) | elfogadva, 4 csere | 130 → 130 | 0 → 0 | BDB-ZAROJEL 513 → 513 |
 
-**Hamis riasztás, a kaput nem tompítottam:** a `kiesesjel` osztály a „[…]” jelet csak két írásjel közt („, ;”) engedi; az üres zárójelbe írt jelre „a jel nem két írásjel közti üres helyen áll”. Ezenkívül a lánc `atemelt_naplok.tsv` sora is hiányzik, ezért a G1941 sora csak a B szál listájával együtt, közös lenyomattal írható be. A szabály bővítése (üres zárójel → „([…])”) a beolvasztó gazdájáé; ez mind a 300 üres zárójeles Thayer-szakasznak kell.
+**Hamis riasztás, a kaput nem tompítottam:** a `kiesesjel` osztály a „[…]” jelet csak két írásjel közt („, ;”) engedi; az üres zárójelbe írt jelre „a jel nem két írásjel közti üres helyen áll”. Ezenkívül a lánc `atemelt_naplok.tsv` sora is hiányzik, ezért a G1941 sora csak a B szál listájával együtt, közös lenyomattal írható be. A szabály szűk bővítését (üres zárójel → „([…])”) a B szál foltsora végzi; a beolvasztóhoz nem nyúltam. A két sor „átadva a B listának” jellel áll: `atadva_b_lista_thayer_kiesesjel.tsv`.
 
 **A „kiesett egy igehely” mondat:** a B szál 10. foltja minden „[…]” jeles Thayer-szócikk végére automatikusan kiírja. A G1941-nél a kiesett elem valószínűleg versszám, de tanú nem igazolja. A mondat ott csak a szerkesztő szavára maradjon.
 
