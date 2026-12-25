@@ -1,4 +1,4 @@
-# proveniencia: scope=a törölt és igazított BDB-javítósorok | forras=adat/szotar_hu_javitas.tsv@6ee4340b394f + adat/bdb_szakasz_hu.tsv@672d195535bf | ts=2026-12-24
+# proveniencia: scope=a törölt és igazított BDB-javítósorok | forras=adat/szotar_hu_javitas.tsv@6ee4340b394f + adat/bdb_szakasz_hu.tsv@672d195535bf | ts=2026-12-25
 strong	sorszam	hibas_alak	javitott_alak	a_csere_utan	allapot
 H8415	9	2. 5. örvény (si vera lectio): הָאָרֶץ תְּהוֺמוֺת = Seol, Zsolt 71:20, de Ol We תַּחְתִיּוֺת.	5. örvény (ha az olvasat helyes): תְּהוֺמוֺת הָאָרֶץ = Seol, Zsolt 71:20, de Olshausen és Wellhausen olvasata: תַּחְתִיּוֺת.	2. 5. örvény (si vera lectio): תְּהוֺמוֺת הָאָרֶץ = Seol, Zsolt 71:20, de Ol We תַּחְתִיּוֺת.	igazitva
 H0461	9	Ez 8:16	Ezsd 8:16	Ezsd 8:16	benne
