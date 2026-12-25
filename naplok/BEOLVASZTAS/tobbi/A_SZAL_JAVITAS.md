@@ -1,3 +1,19 @@
+# KI23.3 A szál — D71 kiterjesztése négy szóra: előkészítés (2026-12-25)
+
+**Lelet: 4 csere-sor előkészítve (G1672, G1673, G1674, G2203), vak ítélet még 0/4; a 249 soros beadandó lista nem változott, és a négy sor a beolvasztó kódjának módosítása nélkül nem vehető fel az engedélylistára.**
+
+`scope=a négy szó | forras=lsj_negy.py (PerseusDL/lexica@1c34cdf, 27/27 XML SHA-256 egyezik; D:/Claude/scratch/perseus_lexica_1c34cdf) | ts=2026-12-25` · modell: claude-sonnet-5-6.
+
+A szerkesztő a D71-et kiterjesztette a négy szóra (2026-12-25, a javaslatra: „Négy görög szó … LSJ-szócikkének javítása egyetlen forrás, a Perseus alapján … Javaslatom: igen.”; a válasza: „a javaslat szerint”). A D71 feltételei változatlanok.
+
+- Sorok: `lsj_negy_csere.tsv` (a 249 sor 12 oszlopa). Vak lap: `lsj_negy_vak_lap.txt`; megoldókulcs: `lsj_negy_vak_kulcs.tsv` (az ítélő nem kapja meg). A régi cella sablonmondat, ezért a másik szöveg csali (közeli másik szó modul-szócikke). Az ítélő a szócikk első 420 karakterét látja.
+- A `regi_proba` mező a `regi_proba_meres.tsv` `lsj-G…` soraira mutat; ezek a sorok `lsj_csere_irhato.tsv`-be vétele után a `regi_proba.py --ir` futásával állnak elő.
+- A Perseus-azonosító kézi (`manual`). Más tanú ellentmondására külön mérés nem futott.
+
+**Engedélylista.** A lista `folt/` mappája önmagában nem elég, ha a beolvasztó kódja nem változhat: a `LSJ_LISTA_DB, LSJ_LISTA_SHA1 = 292, …` a `eszkozok/beolvaszto/beolvaszt.py` állandója, és eltérő `adat/lsj_forras_javitas.tsv`-nél a futás megáll. Kellene: (1) a javítótábla négy sora `nincs_szocikk` → `perseus_csere` (a lista mappájában, a `lsj_javitosor_valtozas.tsv` útján); (2) a `beolvaszt.py` két állandója 296 kulcsra és az új lenyomatra, a teszteivel. A (2) kerülhetne a `folt/`-ba foltként, de az is a beolvasztó kódjának módosítása (U2). Ha a négy sor meglévő `modszer`-nevet kap, a `lsj_vak` az egész módszer ítéletét hiányosnak látja; új `modszer`-névvel a négy sorra a mért tanú rendes feltételei élnek (a négy új ítéletet a beolvasztó nem olvassa, a `lsj_vak_itelet.tsv` lenyomata zárt), a `sajat` ítéletet tehát a lista összeállítása érvényesíti. Az új `modszer`-nevet a `lsj_forras_javit.py` elfogadja-e: nem ellenőriztem.
+
+---
+
 # KI23.3 A szál — negyedik kör: a harmadik független kör négy eltérése és a sorművelet-mérő (2026-12-25)
 
 **Lelet: a beadandó lista 249 LSJ-csere, 641 LSJ-kiürítés és 89 LXX-csere, névvel nyitott 122 LSJ-sor; a próbabeírás 0 elutasított sorral fut. Az új mérőn a `lxx` és a `karoli_kh` minden mért rétege teljes, a `lxx_hid` fogyasztói rétegei BUKNAK: egy nyitott token miatt az olvasó a híd nyers táblájától eggyel eltérő számot kap (135, a tábla 134).**
