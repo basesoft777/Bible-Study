@@ -5,7 +5,9 @@ táblában áll, ezért a megjelenített szöveg mindkét oldalon a szakasztábl
 A tanúk és a romlás szabálya változatlan. Futtatás a próbamásolat gyökerében:
     python3 naplok/BEOLVASZTAS/bdb_igehely/osszevet_ki235.py --alap af58be493 --ki MAPPA"""
 import collections
+import contextlib
 import importlib.util
+import io
 import os
 import sys
 
@@ -101,11 +103,19 @@ def besorol(ki_mappa):
     with open(os.path.join(ki_mappa, 'hivatkozas.tsv'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join('\t'.join(x) for x in [fej + ['gepi_besorolas']] + sorok[1:]) + '\n')
     print('gépi besorolás: héber számozásra váltás %d sor; kieg_m1.tsv szerint indokolt %d sor; igazolatlan %d sor '
-          '(romló hely: en %d, hu %d)' % (igazolt, indokolt, len(maradt), romlo['en'], romlo['hu']))
+          '(romló hely: en %d, hu %d); besorolás nélkül: %d' % (igazolt, indokolt, len(maradt), romlo['en'], romlo['hu'], len(maradt)))
     for s_ in maradt:
         print('  igazolatlan: ' + s_)
+    return len(maradt)
 
 
 if __name__ == '__main__':
-    O.main()
-    besorol(os.path.abspath(sys.argv[sys.argv.index('--ki') + 1]))
+    # az alapszkript a saját kézi jegyzéke szerint számol („besorolás nélkül”); a végső szám a gépi besorolás utáni, lent
+    nyers = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(nyers):
+            kod = O.main()
+    finally:
+        print(nyers.getvalue().replace('besorolás nélkül: ', 'a gépi besorolásra vár: '), end='')
+    maradt = besorol(os.path.abspath(sys.argv[sys.argv.index('--ki') + 1]))
+    sys.exit(kod or (1 if maradt else 0))

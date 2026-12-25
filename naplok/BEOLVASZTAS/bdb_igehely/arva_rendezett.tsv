@@ -1,4 +1,4 @@
-# proveniencia: scope=a nyitott listából törölt, rendezett árva ítéletek | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + adat/bdb_vers_jelentes.tsv@ccfcd3bdff38 + adat/bdb_forras_jelolt.tsv@94fe9346c1dd | ts=2026-12-24
+# proveniencia: scope=a nyitott listából törölt, rendezett árva ítéletek | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + adat/bdb_vers_jelentes.tsv@ccfcd3bdff38 + adat/bdb_forras_jelolt.tsv@94fe9346c1dd | ts=2026-12-25
 csoport	strong	sorszam	regi	uj	miert
 IG	H0011	3	Job 28:32	Job 28:22	a javasolt alak már áll, a régi nincs
 IG	H0212	2	Exod 1:16	Ezek 1:16	a javasolt alak már áll, a régi nincs

@@ -11,6 +11,7 @@ import html
 import json
 import os
 import re
+import subprocess
 import sys
 import unicodedata
 
@@ -53,6 +54,26 @@ def tsv(rel):
                 continue
             ki.append(dict(zip(fej, m + [''] * (len(fej) - len(m)))))
     return ki
+
+
+def beiras_elotti():
+    """Ha a lista már be van írva a fába (áll a lánc naplója), a modul az `adat/` tábláit a lista `alap` commitjából adja: a lista
+    ellenőrzése a beírás előtti cellákra szól, így a beírt fán is ugyanazt méri. A többi `kozos`-függő modul előtt hívandó."""
+    global tsv
+    if not os.path.exists(ut('naplok/BEOLVASZTAS/bdb_igehely/naplo.tsv')):
+        return None
+    with open(os.path.join(ITT, 'csere', 'ki23_5.tsv'), encoding='utf-8') as f:
+        alap = next(m[1] for m in (re.match(r'# alap=([0-9a-f]{40})', s) for s in f) if m)
+    mai = tsv
+
+    def tsv(rel):
+        if not rel.startswith('adat/'):
+            return mai(rel)
+        t = subprocess.run(['git', '-C', REPO, 'show', '%s:%s' % (alap, rel)], capture_output=True, check=True).stdout.decode('utf-8-sig')
+        sorok = [s.rstrip('\r').split('\t') for s in t.split('\n') if s.strip('\r') and not s.startswith('#')]
+        return [dict(zip(sorok[0], m + [''] * (len(sorok[0]) - len(m)))) for m in sorok[1:]]
+    print('a lista már a fában áll: az adat/ táblái a beírás előtti commitból (%s)' % alap[:9])
+    return alap
 
 
 def fajl_hash(rel):

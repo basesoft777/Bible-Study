@@ -1,4 +1,4 @@
-# proveniencia: scope=a négy nulla-mércés lap (F241-D98) szavaira eső nyitott helyek | forras=adat/elofordulasok.tsv@cb8a060e9faa + adat/bdb_szakaszok.tsv@4fd2557ed901 | ts=2026-12-24
+# proveniencia: scope=a négy nulla-mércés lap (F241-D98) szavaira eső nyitott helyek | forras=adat/elofordulasok.tsv@cb8a060e9faa + adat/bdb_szakaszok.tsv@4fd2557ed901 | ts=2026-12-25
 lap	szo_szerepe	strong	szakasz	lista	mai	javasolt	ok
 HAMART-001	gerinc	H0056	4	jel_felretett	׳י	י׳	JAHVE
 HAMART-001	gerinc	H0056	hu sz4	jel_felretett	׳י	י׳	JAHVE
@@ -93,7 +93,6 @@ HAMART-001	gerinc	H6975	hu teljes	jel_felretett	׳ק	ק׳	G1
 HAMART-001	gerinc	H6975	hu teljes	jel_felretett	׳ק	ק׳	G1
 HAMART-001	gerinc	H6975	hu teljes	jel_felretett	׳ק	ק׳	G1
 HAMART-001	gerinc	H6975	3	szórend nyitott	קוֺצִים בְּאֵשׁ		gyenge: a vers a mait
-HAMART-001	gerinc	H7451	24	KI23.5 nyitott	רעה ראה	ראה רעה	ütközik egy másik cserével ugyanazon a helyen: külön körben
 HAMART-001	gerinc	H7451	22	igehely tanú nélkül	Exod 11:2	Ez 11:2	ellentmondó: a Sefaria mást, a vers a mait
 HAMART-001	gerinc	H7451	14	jel_felretett	׳י	י׳	JAHVE
 HAMART-001	gerinc	H7451	23	jel_felretett	׳ר	ר׳	G1
@@ -192,7 +191,7 @@ HAMART-001	lapon	H0776	hu teljes	jel_nyitott	׳עַם	עַם׳	N3: két-három b
 HAMART-001	lapon	H0928	2	jel_felretett	׳בּ	בּ׳	G1
 HAMART-001	lapon	H0928	hu sz2	jel_felretett	׳בּ	בּ׳	G1
 HAMART-001	lapon	H1288	12	KI23.5 nyitott	י ׳ברך	ברך י׳	ítélet szerint nem igazolt: olvasó: jó; biztos: nem; a másik is jó: igen; 1Móz 24:48 ige + tárgy rendje (ואברך את יהוה), de az „accusative” szó után a י׳ előre is kerülhetett. (vak/itelet_regi.tsv)
-HAMART-001	lapon	H1288	12	KI23.5 nyitott	י את ׳נפשׁי ברכי	ברכי נפשׁי את י׳	a sorrendjavítás után új
+HAMART-001	lapon	H1288	12	KI23.5 nyitott	י את ׳נפשׁי ברכי	ברכי נפשׁי את י׳	a javasolt rend a versek felszíni szórendjének javítása után más lett, és az új rendet olvasó még nem ítélte meg
 HAMART-001	lapon	H1288	7	jel_felretett	׳ב	ב׳	G1
 HAMART-001	lapon	H1288	7	jel_felretett	׳ב	ב׳	G1
 HAMART-001	lapon	H1288	7	jel_felretett	׳ב	ב׳	G1

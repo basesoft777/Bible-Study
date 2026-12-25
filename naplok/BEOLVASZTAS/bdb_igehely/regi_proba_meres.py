@@ -1,6 +1,6 @@
 """regi_proba_meres.py — a nem héber (igehely-) cserék régi alakjának mérése (F241-KI23.5; ~/.pardes/zarolista_1515/REGI_PROBA_ALAK.md).
 
-A csere-lista minden `nem_keresheto` próbájú sorára megméri: a régi hivatkozás versében áll-e a szócikk szava (Strong-szám és
+A `csere_ir.py` futtatja. A csere-lista minden `nem_keresheto` próbájú sorára megméri: a régi hivatkozás versében áll-e a szócikk szava (Strong-szám és
 betűváz szerint), az újéban áll-e. Az adattáblákat a lista fejlécének `alap` commitjából olvassa, ezért a beírás után
 újrafuttatva is ugyanazt adja. Adattáblát nem ír.
     python3 naplok/BEOLVASZTAS/bdb_igehely/regi_proba_meres.py        (kimenet: regi_proba_meres.tsv ugyanitt)
@@ -128,23 +128,38 @@ def szo(strong, v):
     return '+'.join(m)
 
 
-CV = re.compile(r'(\d+):(\d+)')
 en_beirt = collections.defaultdict(dict)    # strong -> {sorszam: szöveg}
-
-
-def refek(strong, sorszam, t):
-    cs = dict(en_beirt[strong]); cs[sorszam] = t
-    return [x[:3] for x in IG.verslista(strong, cs)]
-
-
-
-en_beirt = collections.defaultdict(dict)
 L = lista()
 VEG = lejatszas(L)
 VEG_EN = collections.defaultdict(dict)
 for (t, k, m), v in VEG.items():
     if t.endswith('bdb_szakaszok.tsv'):
         VEG_EN[kulcs(k)['strong']][kulcs(k)['sorszam']] = v
+
+
+def sor_nelkul(r):
+    """A cella végállapota e sor nélkül. A lista cellánként hátulról előre halad: a sor helyét csak a mögötte álló (a szövegben
+    előrébb eső) sorok tolják el."""
+    p = r['_p'] + sum(len(q['uj']) - len(q['regi']) for q in CELLA[r['_cella']][r['_n'] + 1:] if q['_p'] < r['_p'])
+    v = VEG[r['_cella']]
+    if not v.startswith(r['uj'], p):
+        raise SystemExit('HIBA: a sor nem áll a végállapotban: %s %s' % (r['kulcs'], r['uj']))
+    return v[:p] + r['regi'] + v[p + len(r['uj']):]
+
+
+CELLA = collections.defaultdict(list)
+for _r in L:
+    _r['_n'] = len(CELLA[_r['_cella']])
+    CELLA[_r['_cella']].append(_r)
+
+
+def jeloltje(tabla, kulcs_, regi, uj):
+    return JELOLT.get((tabla, kulcs_, regi, uj))
+
+
+# a csere-sor jelöltje: az angol sor és a magyar párja ugyanaz a jelölt
+JELOLT = {(x['tabla'], x['kulcs'], x['regi'], x['uj']): tuple(x[o] for o in ('csoport', 'strong', 'sorszam', 'hanyadik', 'j_regi', 'j_uj'))
+          for x in K.itt('valtozas.tsv')}
 
 
 def refek(strong, csere):
@@ -182,12 +197,11 @@ for r in L:
         a = refek(s, cs)
         cs[sn] = r['_utan']
         regi, ujak = valtozas(a, refek(s, cs), r['regi'])
-        if not regi and not ujak:                  # kísérő: a végállapot e sor nélkül ↔ a végállapot
-            v = VEG[r['_cella']]
-            if v.count(r['uj']) == 1:
-                cs = dict(VEG_EN[s])
-                a = refek(s, dict(cs, **{sn: v.replace(r['uj'], r['regi'])}))
-                regi, ujak = valtozas(a, refek(s, cs), r['regi'])
+        # a végállapot e sor nélkül ↔ a végállapot (a kísérő könyvnév és a könyvet öröklő szám csak így mérhető)
+        cs = dict(VEG_EN[s])
+        r['_vegref'] = valtozas(refek(s, dict(cs, **{sn: sor_nelkul(r)})), refek(s, cs), r['regi'])
+        if not regi and not ujak:
+            regi, ujak = r['_vegref']
         r['_ref'] = (regi, ujak)
         EN[kulcsa(r)].append(r['_ref'])
     en_beirt[s][sn] = r['_utan']
@@ -196,10 +210,8 @@ for r in L:
 def hu_ref(r):
     regi, ujak = valtozas([cv3(q) for q in HU.refs(r['_elott']).elements()], [cv3(q) for q in HU.refs(r['_utan']).elements()], r['regi'])
     if not regi and not ujak:
-        v = VEG[r['_cella']]
-        if v.count(r['uj']) == 1:
-            regi, ujak = valtozas([cv3(q) for q in HU.refs(v.replace(r['uj'], r['regi'])).elements()],
-                                  [cv3(q) for q in HU.refs(v).elements()], r['regi'])
+        regi, ujak = valtozas([cv3(q) for q in HU.refs(sor_nelkul(r)).elements()],
+                              [cv3(q) for q in HU.refs(VEG[r['_cella']]).elements()], r['regi'])
     return regi, ujak
 
 
@@ -242,8 +254,19 @@ def meres(r, strong, regi, ujak):
         if any(u in MT.get(o, ()) for o in regi for u in ujak):
             e += '; Károli/héber számozásváltás'
         return 'hibas', '%s: %s' % (e, leiras)
-    if regi and not ujak and all(x == 'nincs ilyen vers' for x in rv) and ':' not in re.sub(r'[^\d:]', '', r['uj']):
+    if regi and not ujak and all(x == 'nincs ilyen vers' for x in rv) and not CV.search(r['uj']):
         return 'hibas', 'a régi igehely nem létezik, az új alak fejezetfelsorolás: %s' % leiras
+    if regi and not ujak and all(x == 'nincs benne' for x in rv):
+        fej = [int(x) for x in re.findall(r'(?<![\d:])\d+(?![\d:])', r['uj'])]
+        if not CV.search(r['uj']) and len(fej) > 1:          # „13:14” → „13, 14”: két fejezet
+            van = [next((v for v in MAC if v[:2] == (regi[0][0], f) and szo(strong, v)), None) for f in fej]
+            if all(van):
+                return 'hibas', 'a szócikk szava a régi igehelyen nincs, az új alak minden fejezetében áll (%s): %s' % (
+                    ', '.join(map(leir, van)), leiras)
+        marad = [(regi[0][0], int(c), int(x)) for c, x in CV.findall(r['uj'])]
+        if marad and all(szo(strong, v) for v in marad):     # „16:18, 14” → „16:14”: az elhagyott vers a hibás
+            return 'hibas', 'a szócikk szava az elhagyott igehelyen nincs, a megmaradón áll (%s): %s' % (
+                ', '.join(map(leir, marad)), leiras)
     q = tanu_szavak(r)
     if q and regi and ujak:
         def benne(v):
@@ -269,6 +292,7 @@ for p in ('konkordancia/TAHOT_kivonat.tsv', 'konkordancia/Karoli_versmegfeleltet
 prov = 'scope=ki23_5 nem_keresheto sorok | forras=adat@%s + konkordancia/Macula_heber_*.tsv + %s | ts=%s' % (
     ALAP[:9], ' + '.join(bemenet), next(m[1] for m in (re.search(r'ts=(\S+)', s) for s in _SOROK[:3]) if m))
 hanyadik = collections.Counter()
+ANGOL = {}          # jelölt -> az angol sor `hibas` mérése
 sorok, latott = [], set()
 for r in L:
     if 'nem_keresheto' not in r['regi_proba']:
@@ -286,6 +310,20 @@ for r in L:
     else:
         regi, ujak = r['_ref']
     e, mit = meres(r, s, regi, ujak)
+    if e != 'hibas' and not hu:
+        e2, mit2 = meres(r, s, *r['_vegref'])
+        if e2 == 'hibas':
+            e, mit = e2, 'a többi csere után: ' + mit2
+    j = jeloltje(r['tabla'], r['kulcs'], r['regi'], r['uj'])
+    if j and not hu and e == 'hibas':
+        ANGOL[j] = mit
+    elott = r['_elott'][:r['_p']]
+    if e != 'hibas' and r['uj'] == ' ' + r['regi'] and r['regi'][0].isalnum() and elott[-1:].isdigit():       # „15:15Jer 8:2”
+        e, mit = 'hibas', 'a régi alakban a könyvnév az előző versszámhoz tapad („%s%s”), az új alak szóközzel választja el; az igehely nem változik' % (
+            elott.split()[-1], r['regi'])
+    if e != 'hibas' and hu and j in ANGOL and r['regi'].strip() != r['uj'].strip():
+        # folytatás alakú magyar szám („10-11, 13”): a pár az angol sor
+        e, mit = 'hibas', 'az angol párjának mérése (ugyanaz a hivatkozás): ' + ANGOL[j]
     sk = hashlib.sha1('\x1f'.join(r[o] for o in ('tabla', 'kulcs', 'mezo', 'elofordulas', 'regi', 'uj')).encode('utf-8')).hexdigest()[:16]
     if sk in latott:
         raise SystemExit('HIBA: ismétlődő sorkulcs %s' % sk)

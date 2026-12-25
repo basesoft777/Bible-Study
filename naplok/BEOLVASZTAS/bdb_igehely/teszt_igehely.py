@@ -25,6 +25,8 @@ def futas():
     """A `futtat()` a minta-szócikkeken, a kimenetek memóriába fogva: {fájlnév: [sor-dict]}."""
     if not _FUTAS:
         import kozos
+        if 'igehely' not in sys.modules and hasattr(kozos, 'beiras_elotti'):
+            kozos.beiras_elotti()
         I = importlib.import_module('igehely')
         mind = kozos.szakaszok()
         resz = collections.OrderedDict((s, mind[s]) for s in MINTA)

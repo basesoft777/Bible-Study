@@ -1,0 +1,1042 @@
+# proveniencia: scope=a KI23.5 cseréi a négy nulla-mércés lap (F241-D98) szavain | forras=adat/elofordulasok.tsv@cb8a060e9faa + adat/bdb_szakaszok.tsv@4fd2557ed901 | ts=2026-12-25
+lap	szo_szerepe	strong	szakasz	nyelv	ok	regi	uj
+HAMART-001	gerinc	H0056	3	angol	igehely	1 Samuel 3:26	Isa 3:26
+HAMART-001	gerinc	H0127	5	angol	szorend	הָאֲדֻמָּה בַּמְּעָרָה	בַּמְּעָרָה הָאֲדֻמָּה
+HAMART-001	gerinc	H0127	6	angol	szorend	הָא ׳רֶמֶס	רֶמֶס הָא׳
+HAMART-001	gerinc	H0127	teljes	magyar	szorend	הָא ׳רֶמֶס	רֶמֶס הָא׳
+HAMART-001	gerinc	H0127	teljes	magyar	szorend	הָאֲדֻמָּה בַּמְּעָרָה	בַּמְּעָרָה הָאֲדֻמָּה
+HAMART-001	gerinc	H0423	3	angol	szorend	אלה נשׂא	נשׂא אלה
+HAMART-001	gerinc	H0423	3	angol	szorend	באלה הביא	הביא באלה
+HAMART-001	gerinc	H0423	3	angol	szorend	באלה בא	בא באלה
+HAMART-001	gerinc	H0423	3	angol	igehely	Prov 29:23	Prov 29:24
+HAMART-001	gerinc	H0423	sz3	magyar	szorend	אלה נשׂא	נשׂא אלה
+HAMART-001	gerinc	H0423	sz3	magyar	szorend	באלה הביא	הביא באלה
+HAMART-001	gerinc	H0423	sz3	magyar	szorend	באלה בא	בא באלה
+HAMART-001	gerinc	H0423	sz3	magyar	igehely	Péld 29:23	Péld 29:24
+HAMART-001	gerinc	H2403	5	angol	szorend	ח ׳אחר הלך	הלך אחר ח׳
+HAMART-001	gerinc	H2403	5	angol	szorend	ח על ׳יסף	יסף על ח׳
+HAMART-001	gerinc	H2403	5	angol	szorend	בח ׳דבק	דבק בח׳
+HAMART-001	gerinc	H2403	5	angol	szorend	בח ׳הלך	הלך בח׳
+HAMART-001	gerinc	H2403	6	angol	szorend	ח ׳הִתְוַדָּה	הִתְוַדָּה ח׳
+HAMART-001	gerinc	H2403	6	angol	szorend	מן דאג	דאג מן
+HAMART-001	gerinc	H2403	7	angol	szorend	ח זכר ׳לא	לא זכר ח׳
+HAMART-001	gerinc	H2403	7	angol	szorend	לח ׳מקוֺר	מקוֺר לח׳
+HAMART-001	gerinc	H2403	7	angol	szorend	מח ׳טַהֲרֵנִי	טַהֲרֵנִי מח׳
+HAMART-001	gerinc	H2403	7	angol	szorend	ח ׳מחה	מחה ח׳
+HAMART-001	gerinc	H2403	7	angol	szorend	לח ׳נשׂא	נשׂא לח׳
+HAMART-001	gerinc	H2403	7	angol	szorend	ח עון ׳נשׂא	נשׂא עון ח׳
+HAMART-001	gerinc	H2403	7	angol	szorend	על שׁמר	שׁמר על
+HAMART-001	gerinc	H2403	7	angol	szorend	ל דרשׁ	דרשׁ ל
+HAMART-001	gerinc	H2403	8	angol	szorend	ח בעד ׳כפּר	כפּר בעד ח׳
+HAMART-001	gerinc	H2403	9	angol	szorend	מח ׳טהר	טהר מח׳
+HAMART-001	gerinc	H2403	12	angol	szorend	׳ח צְפִירֵי	צְפִירֵי ח׳
+HAMART-001	gerinc	H2403	16	angol	szorend	ח ׳שׁחט	שׁחט ח׳
+HAMART-001	gerinc	H2403	16	angol	szorend	ח ׳הקריב	הקריב ח׳
+HAMART-001	gerinc	H2403	16	angol	szorend	ח ׳עשׂה	עשׂה ח׳
+HAMART-001	gerinc	H2403	teljes	magyar	szorend	ח ׳שׁחט	שׁחט ח׳
+HAMART-001	gerinc	H2403	teljes	magyar	szorend	ח ׳הקריב	הקריב ח׳
+HAMART-001	gerinc	H2403	teljes	magyar	szorend	ח ׳עשׂה	עשׂה ח׳
+HAMART-001	gerinc	H2403	teljes	magyar	szorend	׳ח צְפִירֵי	צְפִירֵי ח׳
+HAMART-001	gerinc	H2403	teljes	magyar	szorend	מח ׳טהר	טהר מח׳
+HAMART-001	gerinc	H2403	teljes	magyar	szorend	ח בעד ׳כפּר	כפּר בעד ח׳
+HAMART-001	gerinc	H2403	teljes	magyar	szorend	ח זכר ׳לא	לא זכר ח׳
+HAMART-001	gerinc	H2403	teljes	magyar	szorend	לח ׳מקוֺר	מקוֺר לח׳
+HAMART-001	gerinc	H2403	teljes	magyar	szorend	מח ׳טַהֲרֵנִי	טַהֲרֵנִי מח׳
+HAMART-001	gerinc	H2403	teljes	magyar	szorend	ח ׳מחה	מחה ח׳
+HAMART-001	gerinc	H2403	teljes	magyar	szorend	לח ׳נשׂא	נשׂא לח׳
+HAMART-001	gerinc	H2403	teljes	magyar	szorend	ח עון ׳נשׂא	נשׂא עון ח׳
+HAMART-001	gerinc	H2403	teljes	magyar	szorend	על שׁמר	שׁמר על
+HAMART-001	gerinc	H2403	teljes	magyar	szorend	ל דרשׁ	דרשׁ ל
+HAMART-001	gerinc	H2403	teljes	magyar	szorend	ח ׳הִתְוַדָּה	הִתְוַדָּה ח׳
+HAMART-001	gerinc	H2403	teljes	magyar	szorend	מן דאג	דאג מן
+HAMART-001	gerinc	H2403	teljes	magyar	szorend	ח ׳אחר הלך	הלך אחר ח׳
+HAMART-001	gerinc	H2403	teljes	magyar	szorend	ח על ׳יסף	יסף על ח׳
+HAMART-001	gerinc	H2403	teljes	magyar	szorend	בח ׳דבק	דבק בח׳
+HAMART-001	gerinc	H2403	teljes	magyar	szorend	בח ׳הלך	הלך בח׳
+HAMART-001	gerinc	H2555	2	angol	szorend	ח ׳עֵד	עֵד ח׳
+HAMART-001	gerinc	H2555	2	angol	szorend	ח נְאוֺת ׳מַחֲשַׁכֵּי־אֶרֶץ מָֽלְאוּ	מָֽלְאוּ מַחֲשַׁכֵּי־אֶרֶץ נְאוֺת ח׳
+HAMART-001	gerinc	H2555	teljes	magyar	szorend	ח ׳עֵד	עֵד ח׳
+HAMART-001	gerinc	H2555	teljes	magyar	szorend	ח נְאוֺת ׳מַחֲשַׁכֵּי־אֶרֶץ מָֽלְאוּ	מָֽלְאוּ מַחֲשַׁכֵּי־אֶרֶץ נְאוֺת ח׳
+HAMART-001	gerinc	H7451	14	angol	igehely	1Chr 2:8	1Chr 2:3
+HAMART-001	gerinc	H7451	14	angol	szorend	רעים שׁכנים	שׁכנים רעים
+HAMART-001	gerinc	H7451	14	angol	igehely	15:8	15:3
+HAMART-001	gerinc	H7451	14	angol	betucsere	רע אושׁ	אִישׁ רע
+HAMART-001	gerinc	H7451	24	angol	szorend	רָעָה עַל נִחַם	נִחַם עַל רָעָה
+HAMART-001	gerinc	H7451	24	angol	szorend	; רעה ראה	; ראה רעה
+HAMART-001	gerinc	H7451	24	angol	szorend	ברעה ראה	ראה ברעה
+HAMART-001	gerinc	H7451	24	angol	szorend	רעה הביא	הביא רעה
+HAMART-001	gerinc	H7451	4	angol	szorend	רָעָה דִּבָּה	דִּבָּה רָעָה
+HAMART-001	gerinc	H7451	4	angol	szorend	רעים ימים	ימים רעים
+HAMART-001	gerinc	H7451	15	angol	szorend	הָרָע הַלֵּב	הַלֵּב הָרָע
+HAMART-001	gerinc	H7451	16	angol	szorend	הרעות עשׂה	עשׂה הרעות
+HAMART-001	gerinc	H7451	19	angol	szorend	רע הביא	הביא רע
+HAMART-001	gerinc	H7451	20	angol	szorend	רָ֑ע אִם כִּי טוֺב יִתְנַבֵּא לֹא	לֹא יִתְנַבֵּא טוֺב כִּי אִם רָ֑ע
+HAMART-001	gerinc	H7451	21	angol	szorend	מִן הרע בִּעֵר	בִּעֵר הרע מִן
+HAMART-001	gerinc	H7451	21	angol	szorend	רע מאס	מאס רע
+HAMART-001	gerinc	H7451	21	angol	szorend	רע שׂנא	שׂנא רע
+HAMART-001	gerinc	H7451	26	angol	szorend	רָעָה מִפְּנֵי	מִפְּנֵי רָעָה
+HAMART-001	gerinc	H7451	26	angol	szorend	מ רעה ׳בִּעֵר	בִּעֵר רעה מ׳
+HAMART-001	gerinc	H7451	26	angol	szorend	מרעה שׁוּב	שׁוּב מרעה
+HAMART-001	gerinc	H7451	26	angol	szorend	רעה אהב	אהב רעה
+HAMART-001	gerinc	H7451	26	angol	szorend	רעה מַעֲשֵׂה	מַעֲשֵׂה רעה
+HAMART-001	gerinc	H7451	teljes	magyar	szorend	רָעָה מִפְּנֵי	מִפְּנֵי רָעָה
+HAMART-001	gerinc	H7451	teljes	magyar	szorend	מ רעה ׳בִּעֵר	בִּעֵר רעה מ׳
+HAMART-001	gerinc	H7451	teljes	magyar	szorend	מרעה שׁוּב	שׁוּב מרעה
+HAMART-001	gerinc	H7451	teljes	magyar	szorend	רעה אהב	אהב רעה
+HAMART-001	gerinc	H7451	teljes	magyar	szorend	רעה מַעֲשֵׂה	מַעֲשֵׂה רעה
+HAMART-001	gerinc	H7451	teljes	magyar	szorend	רָעָה עַל נִחַם	נִחַם עַל רָעָה
+HAMART-001	gerinc	H7451	teljes	magyar	szorend	; רעה ראה	; ראה רעה
+HAMART-001	gerinc	H7451	teljes	magyar	szorend	ברעה ראה	ראה ברעה
+HAMART-001	gerinc	H7451	teljes	magyar	szorend	רעה הביא	הביא רעה
+HAMART-001	gerinc	H7451	teljes	magyar	szorend	מִן הרע בִּעֵר	בִּעֵר הרע מִן
+HAMART-001	gerinc	H7451	teljes	magyar	szorend	רע מאס	מאס רע
+HAMART-001	gerinc	H7451	teljes	magyar	szorend	רע שׂנא	שׂנא רע
+HAMART-001	gerinc	H7451	teljes	magyar	szorend	רָ֑ע אִם כִּי טוֺב יִתְנַבֵּא לֹא	לֹא יִתְנַבֵּא טוֺב כִּי אִם רָ֑ע
+HAMART-001	gerinc	H7451	teljes	magyar	szorend	רע הביא	הביא רע
+HAMART-001	gerinc	H7451	teljes	magyar	szorend	הרעות עשׂה	עשׂה הרעות
+HAMART-001	gerinc	H7451	teljes	magyar	szorend	הָרָע הַלֵּב	הַלֵּב הָרָע
+HAMART-001	gerinc	H7451	teljes	magyar	igehely	2:8	2:3
+HAMART-001	gerinc	H7451	teljes	magyar	szorend	רעים שׁכנים	שׁכנים רעים
+HAMART-001	gerinc	H7451	teljes	magyar	igehely	15:8	15:3
+HAMART-001	gerinc	H7451	teljes	magyar	betucsere	רע אושׁ	אִישׁ רע
+HAMART-001	gerinc	H7451	teljes	magyar	szorend	רָעָה דִּבָּה	דִּבָּה רָעָה
+HAMART-001	gerinc	H7451	teljes	magyar	szorend	רעים ימים	ימים רעים
+HAMART-001	gerinc	H7843	10	angol	igehely	Prov 59:1	Psa 59:1
+HAMART-001	gerinc	H7843	10	angol	igehely	Prov 58:1	Psa 58:1
+HAMART-001	gerinc	H7843	10	angol	igehely	Prov 57:1	Psa 57:1
+HAMART-001	gerinc	H7843	10	angol	igehely	Deut 4:28	Deut 4:25
+HAMART-001	gerinc	H7843	10	angol	szorend	עֲלִילָה הִתְעִיבוּ ׳הִשׁ	הִשׁ׳ הִתְעִיבוּ עֲלִילָה
+HAMART-001	gerinc	H7843	8	angol	szorend	דָּוִד בֵּית	בֵּית דָּוִד
+HAMART-001	gerinc	H7843	teljes	magyar	igehely	4:28	4:25
+HAMART-001	gerinc	H7843	teljes	magyar	szorend	עֲלִילָה הִתְעִיבוּ ׳הִשׁ	הִשׁ׳ הִתְעִיבוּ עֲלִילָה
+HAMART-001	gerinc	H7843	teljes	magyar	szorend	דָּוִד בֵּית	בֵּית דָּוִד
+HAMART-001	lapon	H0006	4	angol	szorend	הָאָ֑רֶץ מֵעַל	מֵעַל הָאָ֑רֶץ
+HAMART-001	lapon	H0006	4	angol	szorend	א ׳לָנֶצַח	לָנֶצַח א׳
+HAMART-001	lapon	H0006	teljes	magyar	szorend	הָאָ֑רֶץ מֵעַל	מֵעַל הָאָ֑רֶץ
+HAMART-001	lapon	H0006	teljes	magyar	szorend	א ׳לָנֶצַח	לָנֶצַח א׳
+HAMART-001	lapon	H0776	4	angol	igehely	46:6	46:7
+HAMART-001	lapon	H0776	4	angol	igehely	Psa 46:2	Psa 46:3
+HAMART-001	lapon	H0776	11	angol	igehely	Exodus 14:34	Lev 14:34
+HAMART-001	lapon	H0776	14	angol	igehely	16:4	16:14
+HAMART-001	lapon	H0776	19	angol	szorend	הַמִּישׁוֺר אֶרֶץ	אֶרֶץ הַמִּישׁוֺר
+HAMART-001	lapon	H0776	15	angol	igehely	36:7	36:17
+HAMART-001	lapon	H0776	teljes	magyar	szorend	הַמִּישׁוֺר אֶרֶץ	אֶרֶץ הַמִּישׁוֺר
+HAMART-001	lapon	H0776	teljes	magyar	igehely	36:7	36:17
+HAMART-001	lapon	H0776	teljes	magyar	igehely	16:4	16:14
+HAMART-001	lapon	H0776	teljes	magyar	igehely	46:6	46:7
+HAMART-001	lapon	H0776	teljes	magyar	igehely	46:2	46:3
+HAMART-001	lapon	H1288	8	angol	betucsere	ברוך מברכך	מברכיך ברוך
+HAMART-001	lapon	H1288	7	angol	szorend	כבודו ׳ב שׁם	ב׳ שׁם כבודו
+HAMART-001	lapon	H1288	7	angol	igehely	8:51	8:15
+HAMART-001	lapon	H1288	7	angol	szorend	י ׳בָּרוּךְ	בָּרוּךְ י׳
+HAMART-001	lapon	H1288	2	angol	szorend	לעלמא שמו בריך	בריך שמו לעלמא
+HAMART-001	lapon	H1288	12	angol	szorend	שׁם ברך	ברך שׁם
+HAMART-001	lapon	H1288	28	angol	szorend	י ׳שׁם	שׁם י׳
+HAMART-001	lapon	H1288	sz8	magyar	betucsere	ברוך מברכך	מברכיך ברוך
+HAMART-001	lapon	H1288	sz7	magyar	szorend	כבודו ׳ב שׁם	ב׳ שׁם כבודו
+HAMART-001	lapon	H1288	sz7	magyar	igehely	8:51	8:15
+HAMART-001	lapon	H1288	sz7	magyar	szorend	י ׳בָּרוּךְ	בָּרוּךְ י׳
+HAMART-001	lapon	H1288	sz2	magyar	szorend	לעלמא שמו בריך	בריך שמו לעלמא
+HAMART-001	lapon	H1288	sz12	magyar	szorend	שׁם ברך	ברך שׁם
+HAMART-001	lapon	H1288	sz28	magyar	szorend	י ׳שׁם	שׁם י׳
+HAMART-001	lapon	H1818	8	angol	szorend	נְקִיִּים דַּם	דַּם נְקִיִּים
+HAMART-001	lapon	H1818	8	angol	szorend	׳ד ׳נ נֶפֶשׁ לְהַכּוֺת	לְהַכּוֺת נֶפֶשׁ ד׳ נ׳
+HAMART-001	lapon	H1818	8	angol	igehely	Psalm 94:38	Psalm 106:38
+HAMART-001	lapon	H1818	19	angol	igehely	2:4	3:4
+HAMART-001	lapon	H1818	6	angol	szorend	דָּם שֹׁפֵךְ	שֹׁפֵךְ דָּם
+HAMART-001	lapon	H1818	10	angol	szorend	לְדָם אָרַב	אָרַב לְדָם
+HAMART-001	lapon	H1818	13	angol	szorend	אָשַׁמְתְּ בְּדָמֵךְ	בְּדָמֵךְ אָשַׁמְתְּ
+HAMART-001	lapon	H1818	13	angol	szorend	ראֹשֶׁ֑ךָ עַל דָּֽמְ֯יךָ	דָּֽמְ֯יךָ עַל ראֹשֶׁ֑ךָ
+HAMART-001	lapon	H1818	15	angol	szorend	נִדְרָשׁ דָּמוֺ	דָּמוֺ נִדְרָשׁ
+HAMART-001	lapon	H1818	15	angol	szorend	מִיַּד דָּמוֺ דָּרַשׁ	דָּרַשׁ דָּמוֺ מִיַּד
+HAMART-001	lapon	H1818	teljes	magyar	igehely	2:4	3:4
+HAMART-001	lapon	H1818	teljes	magyar	szorend	נִדְרָשׁ דָּמוֺ	דָּמוֺ נִדְרָשׁ
+HAMART-001	lapon	H1818	teljes	magyar	szorend	מִיַּד דָּמוֺ דָּרַשׁ	דָּרַשׁ דָּמוֺ מִיַּד
+HAMART-001	lapon	H1818	teljes	magyar	szorend	אָשַׁמְתְּ בְּדָמֵךְ	בְּדָמֵךְ אָשַׁמְתְּ
+HAMART-001	lapon	H1818	teljes	magyar	szorend	ראֹשֶׁ֑ךָ עַל דָּֽמְ֯יךָ	דָּֽמְ֯יךָ עַל ראֹשֶׁ֑ךָ
+HAMART-001	lapon	H1818	teljes	magyar	szorend	לְדָם אָרַב	אָרַב לְדָם
+HAMART-001	lapon	H1818	teljes	magyar	szorend	נְקִיִּים דַּם	דַּם נְקִיִּים
+HAMART-001	lapon	H1818	teljes	magyar	szorend	׳ד ׳נ נֶפֶשׁ לְהַכּוֺת	לְהַכּוֺת נֶפֶשׁ ד׳ נ׳
+HAMART-001	lapon	H1818	teljes	magyar	igehely	94:38	106:38
+HAMART-001	lapon	H1818	teljes	magyar	szorend	דָּם שֹׁפֵךְ	שֹׁפֵךְ דָּם
+HAMART-001	lapon	H2254	3	angol	igehely	Ezek 22:25	Exod 22:25
+HAMART-001	lapon	H2254	sz3	magyar	igehely	Ez 22:25	2Móz 22:25
+HAMART-001	lapon	H2256	4	angol	igehely	16:5	16:6
+HAMART-001	lapon	H2256	3	angol	szorend	הָשָּׁ֑וְא ׳ח	ח׳ הָשָּׁ֑וְא
+HAMART-001	lapon	H2256	teljes	magyar	igehely	16:5	16:6
+HAMART-001	lapon	H2256	teljes	magyar	szorend	הָשָּׁ֑וְא ׳ח	ח׳ הָשָּׁ֑וְא
+HAMART-001	lapon	H2554	4	angol	szorend	בִּסְרוֺ ׳יַח כַּגֶּפֶן	יַח׳ כַּגֶּפֶן בִּסְרוֺ
+HAMART-001	lapon	H2554	4	angol	szorend	מֹעֲדוֺ שִׁחֵת	שִׁחֵת מֹעֲדוֺ
+HAMART-001	lapon	H2554	5	angol	szorend	קֹדֶשׁ חִלֵּל	חִלֵּל קֹדֶשׁ
+HAMART-001	lapon	H2554	sz4	magyar	szorend	בִּסְרוֺ ׳יַח כַּגֶּפֶן	יַח׳ כַּגֶּפֶן בִּסְרוֺ
+HAMART-001	lapon	H2554	sz4	magyar	szorend	מֹעֲדוֺ שִׁחֵת	שִׁחֵת מֹעֲדוֺ
+HAMART-001	lapon	H2554	sz5	magyar	szorend	קֹדֶשׁ חִלֵּל	חִלֵּל קֹדֶשׁ
+HAMART-001	lapon	H2717	11	angol	szorend	אֶת־חֲלָלֵנ֑וּ הִרְבָּה	הִרְבָּה אֶת־חֲלָלֵנ֑וּ
+HAMART-001	lapon	H2717	sz11	magyar	szorend	אֶת־חֲלָלֵנ֑וּ הִרְבָּה	הִרְבָּה אֶת־חֲלָלֵנ֑וּ
+HAMART-001	lapon	H2738	2	angol	igehely	Job 30:6	Job 30:7
+HAMART-001	lapon	H2738	sz2	magyar	igehely	30:6	30:7
+HAMART-001	lapon	H3905	5	angol	igehely	23:29	23:9
+HAMART-001	lapon	H3905	sz5	magyar	igehely	23:29	23:9
+HAMART-001	lapon	H4072	2	angol	szorend	דַכָּו יִשְׂנָא לְשׁוֺן־שֶׁקֶר	לְשׁוֺן־שֶׁקֶר יִשְׂנָא דַכָּו
+HAMART-001	lapon	H4072	sz2	magyar	szorend	דַכָּו יִשְׂנָא לְשׁוֺן־שֶׁקֶר	לְשׁוֺן־שֶׁקֶר יִשְׂנָא דַכָּו
+HAMART-001	lapon	H4288	5	angol	szorend	נַפְשׁוֺ שֹׁמֵר	שֹׁמֵר נַפְשׁוֺ
+HAMART-001	lapon	H4288	5	angol	szorend	רֵישָׁם ׳מ דַּלִּים	מ׳ דַּלִּים רֵישָׁם
+HAMART-001	lapon	H4288	sz5	magyar	szorend	נַפְשׁוֺ שֹׁמֵר	שֹׁמֵר נַפְשׁוֺ
+HAMART-001	lapon	H4288	sz5	magyar	szorend	רֵישָׁם ׳מ דַּלִּים	מ׳ דַּלִּים רֵישָׁם
+HAMART-001	lapon	H4390	6	angol	szorend	רָ֑ע לַעֲשׂוֺת לֵב מָלֵא	מָלֵא לֵב לַעֲשׂוֺת רָ֑ע
+HAMART-001	lapon	H4390	7	angol	szorend	ליהוה יֶדְכֶם מִלְאוּ	מִלְאוּ יֶדְכֶם ליהוה
+HAMART-001	lapon	H4390	14	angol	szorend	עַל־כָּל־גְּד֯יֹתָיו מְמַלֵּא	מְמַלֵּא עַל־כָּל־גְּד֯יֹתָיו
+HAMART-001	lapon	H4390	14	angol	szorend	׳מ מִן כַּפּוֺ	מ׳ כַּפּוֺ מִן
+HAMART-001	lapon	H4390	teljes	magyar	szorend	עַל־כָּל־גְּד֯יֹתָיו מְמַלֵּא	מְמַלֵּא עַל־כָּל־גְּד֯יֹתָיו
+HAMART-001	lapon	H4390	teljes	magyar	szorend	׳מ מִן כַּפּוֺ	מ׳ כַּפּוֺ מִן
+HAMART-001	lapon	H4390	teljes	magyar	szorend	ליהוה יֶדְכֶם מִלְאוּ	מִלְאוּ יֶדְכֶם ליהוה
+HAMART-001	lapon	H4390	teljes	magyar	szorend	רָ֑ע לַעֲשׂוֺת לֵב מָלֵא	מָלֵא לֵב לַעֲשׂוֺת רָ֑ע
+HAMART-001	lapon	H5034	4	angol	szorend	צוּר ׳וַיְנ	וַיְנ׳ צוּר
+HAMART-001	lapon	H5034	7	angol	szorend	יִבּוֺל הַר־נֹפֵל	הַר־נֹפֵל יִבּוֺל
+HAMART-001	lapon	H5034	8	angol	szorend	יִמָּ֑לוּ כֶּחָצִיר	כֶּחָצִיר יִמָּ֑לוּ
+HAMART-001	lapon	H5034	sz4	magyar	szorend	צוּר ׳וַיְנ	וַיְנ׳ צוּר
+HAMART-001	lapon	H5034	sz7	magyar	szorend	יִבּוֺל הַר־נֹפֵל	הַר־נֹפֵל יִבּוֺל
+HAMART-001	lapon	H5034	sz8	magyar	szorend	יִמָּ֑לוּ כֶּחָצִיר	כֶּחָצִיר יִמָּ֑לוּ
+HAMART-001	lapon	H5518	5	angol	igehely	Ezek 27:3	Exod 27:3
+HAMART-001	lapon	H5518	sz5	magyar	igehely	Ez 27:3	2Móz 27:3
+HAMART-001	lapon	H5544	2	angol	szorend	וְסֹלִים סֹרְבִים	סֹרְבִים וְסֹלִים
+HAMART-001	lapon	H5544	sz2	magyar	szorend	וְסֹלִים סֹרְבִים	סֹרְבִים וְסֹלִים
+HAMART-001	lapon	H5927	16	angol	igehely	35:18	35:13
+HAMART-001	lapon	H5927	22	angol	igehely	2Kin 19:18	2Kin 19:28
+HAMART-001	lapon	H5927	7	angol	szorend	הר אל	אל הר
+HAMART-001	lapon	H5927	8	angol	szorend	יהוה בית	בית יהוה
+HAMART-001	lapon	H5927	18	angol	szorend	קמשׂנים ׳ע כֻלּוֺ	ע׳ כֻלּוֺ קמשׂנים
+HAMART-001	lapon	H5927	19	angol	szorend	מִן־הָאָרֶץ ע ׳אֵד	אֵד ע׳ מִן־הָאָרֶץ
+HAMART-001	lapon	H5927	41	angol	szorend	הארץ על	על הארץ
+HAMART-001	lapon	H5927	43	angol	szorend	׳הע לב על גִּלּוּלִים	הע׳ גִּלּוּלִים על לב
+HAMART-001	lapon	H5927	46	angol	szorend	עלות העלה	העלה עלות
+HAMART-001	lapon	H5927	49	angol	szorend	ספר על	על ספר
+HAMART-001	lapon	H5927	50	angol	szorend	המזבח על	על המזבח
+HAMART-001	lapon	H5927	10	angol	igehely	29	49
+HAMART-001	lapon	H5927	teljes	magyar	szorend	המזבח על	על המזבח
+HAMART-001	lapon	H5927	teljes	magyar	szorend	ספר על	על ספר
+HAMART-001	lapon	H5927	teljes	magyar	szorend	עלות העלה	העלה עלות
+HAMART-001	lapon	H5927	teljes	magyar	szorend	׳הע לב על גִּלּוּלִים	הע׳ גִּלּוּלִים על לב
+HAMART-001	lapon	H5927	teljes	magyar	szorend	הארץ על	על הארץ
+HAMART-001	lapon	H5927	teljes	magyar	igehely	19:18	19:28
+HAMART-001	lapon	H5927	teljes	magyar	szorend	מִן־הָאָרֶץ ע ׳אֵד	אֵד ע׳ מִן־הָאָרֶץ
+HAMART-001	lapon	H5927	teljes	magyar	szorend	קמשׂנים ׳ע כֻלּוֺ	ע׳ כֻלּוֺ קמשׂנים
+HAMART-001	lapon	H5927	teljes	magyar	igehely	35:18	35:13
+HAMART-001	lapon	H5927	teljes	magyar	igehely	22, 29	22, 49
+HAMART-001	lapon	H5927	teljes	magyar	szorend	יהוה בית	בית יהוה
+HAMART-001	lapon	H5927	teljes	magyar	szorend	הר אל	אל הר
+HAMART-001	lapon	H6231	5	angol	igehely	28:23	28:33
+HAMART-001	lapon	H6231	sz5	magyar	igehely	28:23	28:33
+HAMART-001	lapon	H6419	6	angol	szorend	להתפ אל־מקדשׁ ׳בוֺא	בוֺא אל־מקדשׁ להתפ׳
+HAMART-001	lapon	H6419	teljes	magyar	szorend	להתפ אל־מקדשׁ ׳בוֺא	בוֺא אל־מקדשׁ להתפ׳
+HAMART-001	lapon	H6440	5	angol	igehely	7:8	7:3
+HAMART-001	lapon	H6440	5	angol	szorend	פ ׳רֹעַ	רֹעַ פ׳
+HAMART-001	lapon	H6440	5	angol	igehely	Exod 35:29-30, 35	Exod 34:29-30, 35
+HAMART-001	lapon	H6440	5	angol	szorend	פ ׳עוֺר	עוֺר פ׳
+HAMART-001	lapon	H6440	5	angol	igehely	Lev 13:14; Dan	Lev 13:41; Dan
+HAMART-001	lapon	H6440	15	angol	igehely	41:5	Job 41:5
+HAMART-001	lapon	H6440	15	angol	igehely	Job 25:7	Isa 25:7
+HAMART-001	lapon	H6440	43	angol	igehely	Isa 1:22	Isa 1:12
+HAMART-001	lapon	H6440	48	angol	szorend	ל ׳הָלַךְ ׳י	הָלַךְ ל׳ י׳
+HAMART-001	lapon	H6440	48	angol	szorend	לִפְנֵי לְרַחֲמִים נָתַן	נָתַן לְרַחֲמִים לִפְנֵי
+HAMART-001	lapon	H6440	48	angol	szorend	ל ׳טוֺב	טוֺב ל׳
+HAMART-001	lapon	H6440	48	angol	szorend	ל ׳וַיִּיטַב	וַיִּיטַב ל׳
+HAMART-001	lapon	H6440	48	angol	szorend	׳ל ׳י אָרוּר	אָרוּר ל׳ י׳
+HAMART-001	lapon	H6440	48	angol	szorend	ל ׳צְדָקָה ׳י	צְדָקָה ל׳ י׳
+HAMART-001	lapon	H6440	48	angol	igehely	2 Chron 24:51	Gen 24:51
+HAMART-001	lapon	H6440	48	angol	szorend	י ׳לפני	לפני י׳
+HAMART-001	lapon	H6440	48	angol	szorend	לְפָנַי עָֽלְתָה	עָֽלְתָה לְפָנַי
+HAMART-001	lapon	H6440	68	angol	igehely	27:4	27:46
+HAMART-001	lapon	H6440	8	angol	szorend	פ ׳נָתַן י ׳לִדְרוֺשׁ	נָתַן פ׳ לִדְרוֺשׁ י׳
+HAMART-001	lapon	H6440	9	angol	szorend	רָ֑ע י ׳פְּנֵי בְּעֹשֵׂי	פְּנֵי י׳ בְּעֹשֵׂי רָ֑ע
+HAMART-001	lapon	H6440	46	angol	szorend	בְּפָנֶיךָ אִישׁ יַעֲמֹד לֹא	לֹא יַעֲמֹד אִישׁ בְּפָנֶיךָ
+HAMART-001	lapon	H6440	46	angol	szorend	פְּנֵי מֵאֵת	מֵאֵת פְּנֵי
+HAMART-001	lapon	H6440	47	angol	szorend	לפני י הִקְרָה ׳כִּי	כִּי הִקְרָה י׳ לפני
+HAMART-001	lapon	H6440	47	angol	szorend	פ ׳לפני וַיַּצִּיגֵם	וַיַּצִּיגֵם לפני פ׳
+HAMART-001	lapon	H6440	47	angol	szorend	אַבְרָהָם לִפְנֵי עֹמֵד	עֹמֵד לִפְנֵי אַבְרָהָם
+HAMART-001	lapon	H6440	50	angol	szorend	לִפְנֵי הִשְׁתַּחֲוָה	הִשְׁתַּחֲוָה לִפְנֵי
+HAMART-001	lapon	H6440	50	angol	szorend	ל ׳עָבַד	עָבַד ל׳
+HAMART-001	lapon	H6440	52	angol	szorend	לפני ויצא בא	בא ויצא לפני
+HAMART-001	lapon	H6440	52	angol	szorend	לְפָנָיו וַיִּנְהֲגוּ	וַיִּנְהֲגוּ לְפָנָיו
+HAMART-001	lapon	H6440	59	angol	szorend	הכהנים מל הזאת התורה מִשְׁנֵה לו ׳וכתב	וכתב לו מִשְׁנֵה התורה הזאת מל׳ הכהנים
+HAMART-001	lapon	H6440	62	angol	szorend	קֳדָם מִן	מִן קֳדָם
+HAMART-001	lapon	H6440	66	angol	szorend	אשׁ מפני	מפני אשׁ
+HAMART-001	lapon	H6440	66	angol	szorend	י ׳מפני	מפני י׳
+HAMART-001	lapon	H6440	74	angol	szorend	פני מֵעַל	מֵעַל פני
+HAMART-001	lapon	H6440	71	angol	kotojel	פֶּרֶץעַלפְּֿנֵיפֶֿרֶץ	פֶּרֶץ עַל־פְּנֵי־פֶרֶץ
+HAMART-001	lapon	H6440	19	angol	igehely	13	23
+HAMART-001	lapon	H6440	45	angol	igehely	16:10	16:11
+HAMART-001	lapon	H6440	teljes	magyar	szorend	פני מֵעַל	מֵעַל פני
+HAMART-001	lapon	H6440	teljes	magyar	kotojel	פֶּרֶץעַלפְּֿנֵיפֶֿרֶץ	פֶּרֶץ עַל־פְּנֵי־פֶרֶץ
+HAMART-001	lapon	H6440	teljes	magyar	igehely	27:4	27:46
+HAMART-001	lapon	H6440	teljes	magyar	szorend	אשׁ מפני	מפני אשׁ
+HAMART-001	lapon	H6440	teljes	magyar	szorend	י ׳מפני	מפני י׳
+HAMART-001	lapon	H6440	teljes	magyar	szorend	קֳדָם מִן	מִן קֳדָם
+HAMART-001	lapon	H6440	teljes	magyar	szorend	הכהנים מל הזאת התורה מִשְׁנֵה לו ׳וכתב	וכתב לו מִשְׁנֵה התורה הזאת מל׳ הכהנים
+HAMART-001	lapon	H6440	teljes	magyar	szorend	לפני ויצא בא	בא ויצא לפני
+HAMART-001	lapon	H6440	teljes	magyar	szorend	לְפָנָיו וַיִּנְהֲגוּ	וַיִּנְהֲגוּ לְפָנָיו
+HAMART-001	lapon	H6440	teljes	magyar	szorend	לִפְנֵי הִשְׁתַּחֲוָה	הִשְׁתַּחֲוָה לִפְנֵי
+HAMART-001	lapon	H6440	teljes	magyar	szorend	ל ׳עָבַד	עָבַד ל׳
+HAMART-001	lapon	H6440	teljes	magyar	szorend	ל ׳הָלַךְ ׳י	הָלַךְ ל׳ י׳
+HAMART-001	lapon	H6440	teljes	magyar	szorend	לִפְנֵי לְרַחֲמִים נָתַן	נָתַן לְרַחֲמִים לִפְנֵי
+HAMART-001	lapon	H6440	teljes	magyar	szorend	ל ׳טוֺב	טוֺב ל׳
+HAMART-001	lapon	H6440	teljes	magyar	szorend	ל ׳וַיִּיטַב	וַיִּיטַב ל׳
+HAMART-001	lapon	H6440	teljes	magyar	szorend	׳ל ׳י אָרוּר	אָרוּר ל׳ י׳
+HAMART-001	lapon	H6440	teljes	magyar	szorend	ל ׳צְדָקָה ׳י	צְדָקָה ל׳ י׳
+HAMART-001	lapon	H6440	teljes	magyar	igehely	2Krón 24:51	1Móz 24:51
+HAMART-001	lapon	H6440	teljes	magyar	szorend	י ׳לפני	לפני י׳
+HAMART-001	lapon	H6440	teljes	magyar	szorend	לְפָנַי עָֽלְתָה	עָֽלְתָה לְפָנַי
+HAMART-001	lapon	H6440	teljes	magyar	szorend	לפני י הִקְרָה ׳כִּי	כִּי הִקְרָה י׳ לפני
+HAMART-001	lapon	H6440	teljes	magyar	szorend	פ ׳לפני וַיַּצִּיגֵם	וַיַּצִּיגֵם לפני פ׳
+HAMART-001	lapon	H6440	teljes	magyar	szorend	אַבְרָהָם לִפְנֵי עֹמֵד	עֹמֵד לִפְנֵי אַבְרָהָם
+HAMART-001	lapon	H6440	teljes	magyar	szorend	בְּפָנֶיךָ אִישׁ יַעֲמֹד לֹא	לֹא יַעֲמֹד אִישׁ בְּפָנֶיךָ
+HAMART-001	lapon	H6440	teljes	magyar	szorend	פְּנֵי מֵאֵת	מֵאֵת פְּנֵי
+HAMART-001	lapon	H6440	teljes	magyar	igehely	16:10	16:11
+HAMART-001	lapon	H6440	teljes	magyar	igehely	1:22	1:12
+HAMART-001	lapon	H6440	teljes	magyar	igehely	1:10-11, 13	1:10-11, 23
+HAMART-001	lapon	H6440	teljes	magyar	igehely	Jób 25:7, l. [ לוּט; ׳פ לְבוּשׁוֺ 41:5	Ézs 25:7, l. [ לוּט; ׳פ לְבוּשׁוֺ Jób 41:5
+HAMART-001	lapon	H6440	teljes	magyar	szorend	רָ֑ע י ׳פְּנֵי בְּעֹשֵׂי	פְּנֵי י׳ בְּעֹשֵׂי רָ֑ע
+HAMART-001	lapon	H6440	teljes	magyar	szorend	פ ׳נָתַן י ׳לִדְרוֺשׁ	נָתַן פ׳ לִדְרוֺשׁ י׳
+HAMART-001	lapon	H6440	teljes	magyar	igehely	Préd 7:8	Préd 7:3
+HAMART-001	lapon	H6440	teljes	magyar	szorend	פ ׳רֹעַ	רֹעַ פ׳
+HAMART-001	lapon	H6440	teljes	magyar	igehely	2Móz 35:29-30, 35	2Móz 34:29-30, 35
+HAMART-001	lapon	H6440	teljes	magyar	szorend	פ ׳עוֺר	עוֺר פ׳
+HAMART-001	lapon	H6440	teljes	magyar	igehely	3Móz 13:14; Dán	3Móz 13:41; Dán
+HAMART-001	lapon	H7045	2	angol	szorend	וּקְלָלָה שַׁמָּה	שַׁמָּה וּקְלָלָה
+HAMART-001	lapon	H7045	2	angol	igehely	2Sam 16:22	2Sam 16:12
+HAMART-001	lapon	H7045	sz2	magyar	szorend	וּקְלָלָה שַׁמָּה	שַׁמָּה וּקְלָלָה
+HAMART-001	lapon	H7045	sz2	magyar	igehely	16:22	16:12
+HAMART-001	lapon	H7093	3	angol	szorend	ק ׳אֵין	אֵין ק׳
+HAMART-001	lapon	H7093	3	angol	szorend	קֵץ עֵת	עֵת קֵץ
+HAMART-001	lapon	H7093	3	angol	szorend	׳הַקּ שְׁנַיִם לְיָמִים צֵאת כְעֵת	כְעֵת צֵאת הַקּ׳ לְיָמִים שְׁנַיִם
+HAMART-001	lapon	H7093	4	angol	szorend	ק ׳אֵין	אֵין ק׳
+HAMART-001	lapon	H7093	4	angol	szorend	קִצּה מְלוֺן	מְלוֺן קִצּה
+HAMART-001	lapon	H7093	teljes	magyar	szorend	ק ׳אֵין	אֵין ק׳
+HAMART-001	lapon	H7093	teljes	magyar	szorend	קִצּה מְלוֺן	מְלוֺן קִצּה
+HAMART-001	lapon	H7093	teljes	magyar	szorend	ק ׳אֵין	אֵין ק׳
+HAMART-001	lapon	H7093	teljes	magyar	szorend	קֵץ עֵת	עֵת קֵץ
+HAMART-001	lapon	H7093	teljes	magyar	szorend	׳הַקּ שְׁנַיִם לְיָמִים צֵאת כְעֵת	כְעֵת צֵאת הַקּ׳ לְיָמִים שְׁנַיִם
+HAMART-001	lapon	H7324	2	angol	igehely	Psa 35:8	Psa 35:3
+HAMART-001	lapon	H7324	5	angol	szorend	חניכיו וירק	וירק חניכיו
+HAMART-001	lapon	H7324	sz2	magyar	igehely	35:8	35:3
+HAMART-001	lapon	H7324	sz5	magyar	szorend	חניכיו וירק	וירק חניכיו
+HAMART-001	lapon	H7621	4	angol	szorend	מִשׁ ׳נָקָה	נָקָה מִשׁ׳
+HAMART-001	lapon	H7621	4	angol	szorend	הַשּׁ ׳הֵקִים	הֵקִים הַשּׁ׳
+HAMART-001	lapon	H7621	sz4	magyar	szorend	מִשׁ ׳נָקָה	נָקָה מִשׁ׳
+HAMART-001	lapon	H7621	sz4	magyar	szorend	הַשּׁ ׳הֵקִים	הֵקִים הַשּׁ׳
+HAMART-001	lapon	H7667	3	angol	szorend	גִּבֹּרִים מִשִּׁנָּיו	מִשִּׁנָּיו גִּבֹּרִים
+HAMART-001	lapon	H7667	3	angol	szorend	יָם מִשְׁבְּרֵי	מִשְׁבְּרֵי יָם
+HAMART-001	lapon	H7667	sz3	magyar	szorend	גִּבֹּרִים מִשִּׁנָּיו	מִשִּׁנָּיו גִּבֹּרִים
+HAMART-001	lapon	H7667	sz3	magyar	szorend	יָם מִשְׁבְּרֵי	מִשְׁבְּרֵי יָם
+HAMART-001	lapon	H7701	4	angol	igehely	Joel 1:13	Joel 1:15
+HAMART-001	lapon	H7701	3	angol	igehely	45:2	45:9
+HAMART-001	lapon	H7701	3	angol	igehely	20:5	20:8
+HAMART-001	lapon	H7701	sz4	magyar	igehely	1:13	1:15
+HAMART-001	lapon	H7701	sz3	magyar	igehely	45:2	45:9
+HAMART-001	lapon	H7701	sz3	magyar	igehely	20:5	20:8
+HAMART-001	lapon	H7703	3	angol	szorend	שָׁדוּד אַתְּי	אַתְּי שָׁדוּד
+HAMART-001	lapon	H7703	6	angol	szorend	מִוְבְּחֹתָם יַעֲרֹף	יַעֲרֹף מִוְבְּחֹתָם
+HAMART-001	lapon	H7703	sz3	magyar	szorend	שָׁדוּד אַתְּי	אַתְּי שָׁדוּד
+HAMART-001	lapon	H7703	sz6	magyar	szorend	מִוְבְּחֹתָם יַעֲרֹף	יַעֲרֹף מִוְבְּחֹתָם
+HAMART-001	lapon	H7845	3	angol	szorend	שׁ ׳פעל	פעל שׁ׳
+HAMART-001	lapon	H7845	sz3	magyar	szorend	שׁ ׳פעל	פעל שׁ׳
+HAMART-001	lapon	H8045	3	angol	igehely	Ezek 33:12	Ezek 32:12
+HAMART-001	lapon	H8045	5	angol	szorend	הִשְׁמִידְךָ עַד	עַד הִשְׁמִידְךָ
+HAMART-001	lapon	H8045	5	angol	igehely	Isa 14:28	Isa 14:23
+HAMART-001	lapon	H8045	6	angol	szorend	וְשָׁרָשָׁיו פִּרְיוֺ	פִּרְיוֺ וְשָׁרָשָׁיו
+HAMART-001	lapon	H8045	teljes	magyar	szorend	וְשָׁרָשָׁיו פִּרְיוֺ	פִּרְיוֺ וְשָׁרָשָׁיו
+HAMART-001	lapon	H8045	teljes	magyar	szorend	הִשְׁמִידְךָ עַד	עַד הִשְׁמִידְךָ
+HAMART-001	lapon	H8045	teljes	magyar	igehely	14:28	14:23
+HAMART-001	lapon	H8045	teljes	magyar	igehely	33:12	32:12
+HAMART-001	lapon	H8068	4	angol	szorend	׳שׁ בְּצִפֹּרֶן ֗֗֗ כְּתוּבָה	כְּתוּבָה ֗֗֗ בְּצִפֹּרֶן שׁ׳
+HAMART-001	lapon	H8068	sz4	magyar	szorend	׳שׁ בְּצִפֹּרֶן ֗֗֗ כְּתוּבָה	כְּתוּבָה ֗֗֗ בְּצִפֹּרֶן שׁ׳
+HAMART-001	lapon	H8074	3	angol	igehely	Jer 2:19	Jer 2:12
+HAMART-001	lapon	H8074	7	angol	igehely	2Chr 7:12	2Chr 7:21
+HAMART-001	lapon	H8074	6	angol	szorend	שַׁמּוֺת הַנֱּעֶזָבוֺת הֶעָרִים	הֶעָרִים הַנֱּעֶזָבוֺת שַׁמּוֺת
+HAMART-001	lapon	H8074	6	angol	szorend	הַשֹּׁמִמוֺת הֶחְָרָבוֺת	הֶחְָרָבוֺת הַשֹּׁמִמוֺת
+HAMART-001	lapon	H8074	17	angol	szorend	׳מִשׁ וָאֵשֵׁב	וָאֵשֵׁב מִשׁ׳
+HAMART-001	lapon	H8074	sz3	magyar	igehely	2:19	2:12
+HAMART-001	lapon	H8074	sz7	magyar	igehely	7:12	7:21
+HAMART-001	lapon	H8074	sz6	magyar	szorend	שַׁמּוֺת הַנֱּעֶזָבוֺת הֶעָרִים	הֶעָרִים הַנֱּעֶזָבוֺת שַׁמּוֺת
+HAMART-001	lapon	H8074	sz6	magyar	szorend	הַשֹּׁמִמוֺת הֶחְָרָבוֺת	הֶחְָרָבוֺת הַשֹּׁמִמוֺת
+HAMART-001	lapon	H8074	sz17	magyar	szorend	׳מִשׁ וָאֵשֵׁב	וָאֵשֵׁב מִשׁ׳
+ISTENTISZT-001	gerinc	H7121	4	angol	igehely	Jer 4:6	Jer 4:5
+ISTENTISZT-001	gerinc	H7121	6	angol	igehely	Job 14:14	Job 12:4
+ISTENTISZT-001	gerinc	H7121	6	angol	igehely	3:5	Psa 3:5
+ISTENTISZT-001	gerinc	H7121	15	angol	igehely	Jonah 1:3	Jonah 1:2
+ISTENTISZT-001	gerinc	H7121	20	angol	igehely	14:16	14:15
+ISTENTISZT-001	gerinc	H7121	23	angol	igehely	Num 1:17	Num 1:16
+ISTENTISZT-001	gerinc	H7121	23	angol	igehely	Isa 52:2	Isa 50:2
+ISTENTISZT-001	gerinc	H7121	42	angol	szorend	שֵׁם עַל	עַל שֵׁם
+ISTENTISZT-001	gerinc	H7121	42	angol	szorend	שָׁם שְׁמוֺ	שְׁמוֺ שָׁם
+ISTENTISZT-001	gerinc	H7121	42	angol	igehely	Deut 3:18	Deut 3:13
+ISTENTISZT-001	gerinc	H7121	42	angol	szorend	יְרוּשׁ ׳וְנִקְרְאָה ׳וגו	וְנִקְרְאָה יְרוּשׁ׳ וגו׳
+ISTENTISZT-001	gerinc	H7121	8	angol	szorend	׳ק י ׳בְּשֵׁם	ק׳ בְּשֵׁם י׳
+ISTENTISZT-001	gerinc	H7121	13	angol	szorend	׳ק י ׳בְשֵׁם	ק׳ בְשֵׁם י׳
+ISTENTISZT-001	gerinc	H7121	32	angol	szorend	אַחֵר שֵׁם	שֵׁם אַחֵר
+ISTENTISZT-001	gerinc	H7121	43	angol	szorend	חָדָשׁ שֵׁם	שֵׁם חָדָשׁ
+ISTENTISZT-001	gerinc	H7121	teljes	magyar	szorend	חָדָשׁ שֵׁם	שֵׁם חָדָשׁ
+ISTENTISZT-001	gerinc	H7121	teljes	magyar	szorend	שֵׁם עַל	עַל שֵׁם
+ISTENTISZT-001	gerinc	H7121	teljes	magyar	szorend	שָׁם שְׁמוֺ	שְׁמוֺ שָׁם
+ISTENTISZT-001	gerinc	H7121	teljes	magyar	igehely	3:18	3:13
+ISTENTISZT-001	gerinc	H7121	teljes	magyar	szorend	יְרוּשׁ ׳וְנִקְרְאָה ׳וגו	וְנִקְרְאָה יְרוּשׁ׳ וגו׳
+ISTENTISZT-001	gerinc	H7121	teljes	magyar	szorend	אַחֵר שֵׁם	שֵׁם אַחֵר
+ISTENTISZT-001	gerinc	H7121	teljes	magyar	igehely	1:17	1:16
+ISTENTISZT-001	gerinc	H7121	teljes	magyar	igehely	52:2	50:2
+ISTENTISZT-001	gerinc	H7121	teljes	magyar	igehely	14:16	14:15
+ISTENTISZT-001	gerinc	H7121	teljes	magyar	igehely	1:3	1:2
+ISTENTISZT-001	gerinc	H7121	teljes	magyar	szorend	׳ק י ׳בְשֵׁם	ק׳ בְשֵׁם י׳
+ISTENTISZT-001	gerinc	H7121	teljes	magyar	szorend	׳ק י ׳בְּשֵׁם	ק׳ בְּשֵׁם י׳
+ISTENTISZT-001	gerinc	H7121	teljes	magyar	igehely	14:14	12:4
+ISTENTISZT-001	gerinc	H7121	teljes	magyar	igehely	3:5	Zsolt 3:5
+ISTENTISZT-001	gerinc	H7121	teljes	magyar	igehely	4:6	4:5
+ISTENTISZT-001	gerinc	H7121	2.c	magyar	szorend	׳ק י ׳בְּשֵׁם	ק׳ בְּשֵׁם י׳
+ISTENTISZT-001	gerinc	H8034	4	angol	igehely	31:10	31:19
+ISTENTISZT-001	gerinc	H8034	4	angol	szorend	אֲבִימֶלֶךְ אֶת־שְׁמוֺ שִׂים	שִׂים אֶת־שְׁמוֺ אֲבִימֶלֶךְ
+ISTENTISZT-001	gerinc	H8034	4	angol	szorend	שׁ ׳נִקְרָא עַל	נִקְרָא שׁ׳ עַל
+ISTENTISZT-001	gerinc	H8034	5	angol	szorend	׳הַשּׁ טְמֵאַת	טְמֵאַת הַשּׁ׳
+ISTENTISZT-001	gerinc	H8034	5	angol	szorend	רָ֑ע שֵׁם עָלָיהָ וְהוֺצִא	וְהוֺצִא עָלָיהָ שֵׁם רָ֑ע
+ISTENTISZT-001	gerinc	H8034	5	angol	igehely	30:3	30:8
+ISTENTISZT-001	gerinc	H8034	5	angol	szorend	בָּאָרֶץ שׁ לִךָ ׳וְעָשִׂתִי אֲשֶׁר הַגְּדֹלִים כְּשֵׁם גָּדוֺל	וְעָשִׂתִי לִךָ שׁ׳ גָּדוֺל כְּשֵׁם הַגְּדֹלִים אֲשֶׁר בָּאָרֶץ
+ISTENTISZT-001	gerinc	H8034	8	angol	szorend	לוֺ עָשָׁה	עָשָׁה לוֺ
+ISTENTISZT-001	gerinc	H8034	8	angol	szorend	שָׁם אֶת־שְׁמוֺ	אֶת־שְׁמוֺ שָׁם
+ISTENTISZT-001	gerinc	H8034	9	angol	szorend	בִשׁ ׳קָרָנוּ	קָרָנוּ בִשׁ׳
+ISTENTISZT-001	gerinc	H8034	9	angol	szorend	שׁ ׳קֹרְאֵי	קֹרְאֵי שׁ׳
+ISTENTISZT-001	gerinc	H8034	9	angol	szorend	שׁ ׳נִאֵץ	נִאֵץ שׁ׳
+ISTENTISZT-001	gerinc	H8034	9	angol	szorend	שְׁמֶ֑ךָ יֹדְעֵי	יֹדְעֵי שְׁמֶ֑ךָ
+ISTENTISZT-001	gerinc	H8034	11	angol	szorend	וגו מִבָּנִים ׳טוֺב וָשֵׁם יָד	יָד וָשֵׁם טוֺב מִבָּנִים וגו׳
+ISTENTISZT-001	gerinc	H8034	12	angol	igehely	4:15	4:5
+ISTENTISZT-001	gerinc	H8034	teljes	magyar	igehely	4:15	4:5
+ISTENTISZT-001	gerinc	H8034	teljes	magyar	szorend	וגו מִבָּנִים ׳טוֺב וָשֵׁם יָד	יָד וָשֵׁם טוֺב מִבָּנִים וגו׳
+ISTENTISZT-001	gerinc	H8034	teljes	magyar	szorend	בִשׁ ׳קָרָנוּ	קָרָנוּ בִשׁ׳
+ISTENTISZT-001	gerinc	H8034	teljes	magyar	szorend	שׁ ׳קֹרְאֵי	קֹרְאֵי שׁ׳
+ISTENTISZT-001	gerinc	H8034	teljes	magyar	szorend	שׁ ׳נִאֵץ	נִאֵץ שׁ׳
+ISTENTISZT-001	gerinc	H8034	teljes	magyar	szorend	שְׁמֶ֑ךָ יֹדְעֵי	יֹדְעֵי שְׁמֶ֑ךָ
+ISTENTISZT-001	gerinc	H8034	teljes	magyar	szorend	לוֺ עָשָׁה	עָשָׁה לוֺ
+ISTENTISZT-001	gerinc	H8034	teljes	magyar	szorend	שָׁם אֶת־שְׁמוֺ	אֶת־שְׁמוֺ שָׁם
+ISTENTISZT-001	gerinc	H8034	teljes	magyar	szorend	׳הַשּׁ טְמֵאַת	טְמֵאַת הַשּׁ׳
+ISTENTISZT-001	gerinc	H8034	teljes	magyar	szorend	רָ֑ע שֵׁם עָלָיהָ וְהוֺצִא	וְהוֺצִא עָלָיהָ שֵׁם רָ֑ע
+ISTENTISZT-001	gerinc	H8034	teljes	magyar	igehely	30:3	30:8
+ISTENTISZT-001	gerinc	H8034	teljes	magyar	szorend	בָּאָרֶץ שׁ לִךָ ׳וְעָשִׂתִי אֲשֶׁר הַגְּדֹלִים כְּשֵׁם גָּדוֺל	וְעָשִׂתִי לִךָ שׁ׳ גָּדוֺל כְּשֵׁם הַגְּדֹלִים אֲשֶׁר בָּאָרֶץ
+ISTENTISZT-001	gerinc	H8034	teljes	magyar	igehely	31:10	31:19
+ISTENTISZT-001	gerinc	H8034	teljes	magyar	szorend	אֲבִימֶלֶךְ אֶת־שְׁמוֺ שִׂים	שִׂים אֶת־שְׁמוֺ אֲבִימֶלֶךְ
+ISTENTISZT-001	gerinc	H8034	teljes	magyar	szorend	שׁ ׳נִקְרָא עַל	נִקְרָא שׁ׳ עַל
+ISTENTISZT-001	lapon	H0369	10	angol	szorend	עוֺד אֵין	אֵין עוֺד
+ISTENTISZT-001	lapon	H0369	12	angol	szorend	האדמה לעבד אַיִן ואדם	ואדם אַיִן לעבד האדמה
+ISTENTISZT-001	lapon	H0369	12	angol	szorend	אִם ֗֗֗ דַּע מֵשִׁיב אֵינְךָ	אִם אֵינְךָ מֵשִׁיב דַּע ֗֗֗
+ISTENTISZT-001	lapon	H0369	15	angol	szorend	לו ואין	ואין לו
+ISTENTISZT-001	lapon	H0369	15	angol	szorend	לוֺ אִם־אֵין	אִם־אֵין לוֺ
+ISTENTISZT-001	lapon	H0369	15	angol	szorend	לְ ׳אֵין	אֵין לְ׳
+ISTENTISZT-001	lapon	H0369	20	angol	szorend	עֵינַיִם לוֺ אֵין כַּאֲשֶׁר	כַּאֲשֶׁר אֵין לוֺ עֵינַיִם
+ISTENTISZT-001	lapon	H0369	teljes	magyar	szorend	עֵינַיִם לוֺ אֵין כַּאֲשֶׁר	כַּאֲשֶׁר אֵין לוֺ עֵינַיִם
+ISTENTISZT-001	lapon	H0369	teljes	magyar	szorend	לו ואין	ואין לו
+ISTENTISZT-001	lapon	H0369	teljes	magyar	szorend	לוֺ אִם־אֵין	אִם־אֵין לוֺ
+ISTENTISZT-001	lapon	H0369	teljes	magyar	szorend	לְ ׳אֵין	אֵין לְ׳
+ISTENTISZT-001	lapon	H0369	teljes	magyar	szorend	האדמה לעבד אַיִן ואדם	ואדם אַיִן לעבד האדמה
+ISTENTISZT-001	lapon	H0369	teljes	magyar	szorend	אִם ֗֗֗ דַּע מֵשִׁיב אֵינְךָ	אִם אֵינְךָ מֵשִׁיב דַּע ֗֗֗
+ISTENTISZT-001	lapon	H0369	teljes	magyar	szorend	עוֺד אֵין	אֵין עוֺד
+ISTENTISZT-001	lapon	H0413	2	angol	igehely	1 Samuel 3:22; 1 Samuel 5:26; 1Sam 15:22; 1 Samuel 29:19	Job 3:22; Job 5:26; Job 15:22; Job 29:19
+ISTENTISZT-001	lapon	H0413	14	angol	szorend	וְ֗֗֗עַל וְ֗֗֗עַל וְ֗֗֗עַל וְ֗֗֗אֶל וְ֗֗֗אֶל אֶל וַיַּמְלִכֵהוּ	וַיַּמְלִכֵהוּ אֶל ֗֗֗ וְאֶל ֗֗֗ וְאֶל ֗֗֗ וְעַל ֗֗֗ וְעַל ֗֗֗ וְעַל
+ISTENTISZT-001	lapon	H0413	14	angol	szorend	אֶל צָלַח	צָלַח אֶל
+ISTENTISZT-001	lapon	H0413	14	angol	igehely	19:16	1Sam 19:16
+ISTENTISZT-001	lapon	H0413	4	angol	szorend	אֶל תַּם	תַּם אֶל
+ISTENTISZT-001	lapon	H0413	4	angol	szorend	אֶל הִשְׁכִּים	הִשְׁכִּים אֶל
+ISTENTISZT-001	lapon	H0413	4	angol	szorend	אֶל חָבַר	חָבַר אֶל
+ISTENTISZT-001	lapon	H0413	4	angol	szorend	אֶל דָּרֵשׁ	דָּרֵשׁ אֶל
+ISTENTISZT-001	lapon	H0413	4	angol	szorend	אֶל זָנָה	זָנָה אֶל
+ISTENTISZT-001	lapon	H0413	4	angol	igehely	Hosea 9:11	Hosea 9:1
+ISTENTISZT-001	lapon	H0413	4	angol	szorend	אַמָּה אֶל	אֶל אַמָּה
+ISTENTISZT-001	lapon	H0413	4	angol	igehely	Deut 37:36	Gen 37:36
+ISTENTISZT-001	lapon	H0413	6	angol	szorend	אֶל חָרֵד	חָרֵד אֶל
+ISTENTISZT-001	lapon	H0413	6	angol	szorend	אֶל נֶפֶשׁ נָשָׂא	נָשָׂא נֶפֶשׁ אֶל
+ISTENTISZT-001	lapon	H0413	6	angol	szorend	אֶל חִלֵּל	חִלֵּל אֶל
+ISTENTISZT-001	lapon	H0413	6	angol	szorend	אֶל חָרֵד	חָרֵד אֶל
+ISTENTISZT-001	lapon	H0413	6	angol	igehely	24:1	Exod 24:1
+ISTENTISZT-001	lapon	H0413	6	angol	szorend	אֶל פָנָיו נָשָׂא	נָשָׂא פָנָיו אֶל
+ISTENTISZT-001	lapon	H0413	6	angol	szorend	אֶל עֵינָיו נָשָׂא	נָשָׂא עֵינָיו אֶל
+ISTENTISZT-001	lapon	H0413	7	angol	szorend	֗֗֗ אֶל הִנְנִי	הִנְנִי אֶל ֗֗֗
+ISTENTISZT-001	lapon	H0413	7	angol	igehely	22:12	Gen 22:12
+ISTENTISZT-001	lapon	H0413	8	angol	szorend	אֶל הוֺסִיף	הוֺסִיף אֶל
+ISTENTISZT-001	lapon	H0413	9	angol	szorend	אֶל הַשְּׁמוּעָה	הַשְּׁמוּעָה אֶל
+ISTENTISZT-001	lapon	H0413	12	angol	szorend	לְ ׳אֶל־מִחוּץ	אֶל־מִחוּץ לְ׳
+ISTENTISZT-001	lapon	H0413	12	angol	szorend	אל יצא	יצא אל
+ISTENTISZT-001	lapon	H0413	13	angol	szorend	וג אִמְרִי־לִי ׳שָׁמָּה נָבוֺא אֲשֶׁר אֶל־כָּל־הַמָּקוֺם	אֶל־כָּל־הַמָּקוֺם אֲשֶׁר נָבוֺא שָׁמָּה אִמְרִי־לִי וג׳
+ISTENTISZT-001	lapon	H0413	15	angol	szorend	עַל־בֵּיתוֺ וַיֵּלֶךְ	וַיֵּלֶךְ עַל־בֵּיתוֺ
+ISTENTISZT-001	lapon	H0413	15	angol	szorend	עַל הִתְפַּלֵּל	הִתְפַּלֵּל עַל
+ISTENTISZT-001	lapon	H0413	teljes	magyar	szorend	עַל־בֵּיתוֺ וַיֵּלֶךְ	וַיֵּלֶךְ עַל־בֵּיתוֺ
+ISTENTISZT-001	lapon	H0413	teljes	magyar	szorend	עַל הִתְפַּלֵּל	הִתְפַּלֵּל עַל
+ISTENTISZT-001	lapon	H0413	teljes	magyar	szorend	וְ֗֗֗עַל וְ֗֗֗עַל וְ֗֗֗עַל וְ֗֗֗אֶל וְ֗֗֗אֶל אֶל וַיַּמְלִכֵהוּ	וַיַּמְלִכֵהוּ אֶל ֗֗֗ וְאֶל ֗֗֗ וְאֶל ֗֗֗ וְעַל ֗֗֗ וְעַל ֗֗֗ וְעַל
+ISTENTISZT-001	lapon	H0413	teljes	magyar	szorend	אֶל צָלַח	צָלַח אֶל
+ISTENTISZT-001	lapon	H0413	teljes	magyar	igehely	19:16	1Sám 19:16
+ISTENTISZT-001	lapon	H0413	teljes	magyar	szorend	וג אִמְרִי־לִי ׳שָׁמָּה נָבוֺא אֲשֶׁר אֶל־כָּל־הַמָּקוֺם	אֶל־כָּל־הַמָּקוֺם אֲשֶׁר נָבוֺא שָׁמָּה אִמְרִי־לִי וג׳
+ISTENTISZT-001	lapon	H0413	teljes	magyar	szorend	לְ ׳אֶל־מִחוּץ	אֶל־מִחוּץ לְ׳
+ISTENTISZT-001	lapon	H0413	teljes	magyar	szorend	אל יצא	יצא אל
+ISTENTISZT-001	lapon	H0413	teljes	magyar	szorend	אֶל הַשְּׁמוּעָה	הַשְּׁמוּעָה אֶל
+ISTENTISZT-001	lapon	H0413	teljes	magyar	szorend	אֶל הוֺסִיף	הוֺסִיף אֶל
+ISTENTISZT-001	lapon	H0413	teljes	magyar	szorend	֗֗֗ אֶל הִנְנִי	הִנְנִי אֶל ֗֗֗
+ISTENTISZT-001	lapon	H0413	teljes	magyar	igehely	22:12	1Móz 22:12
+ISTENTISZT-001	lapon	H0413	teljes	magyar	szorend	אֶל חָרֵד	חָרֵד אֶל
+ISTENTISZT-001	lapon	H0413	teljes	magyar	szorend	אֶל נֶפֶשׁ נָשָׂא	נָשָׂא נֶפֶשׁ אֶל
+ISTENTISZT-001	lapon	H0413	teljes	magyar	szorend	אֶל חִלֵּל	חִלֵּל אֶל
+ISTENTISZT-001	lapon	H0413	teljes	magyar	szorend	אֶל חָרֵד	חָרֵד אֶל
+ISTENTISZT-001	lapon	H0413	teljes	magyar	igehely	24:1	2Móz 24:1
+ISTENTISZT-001	lapon	H0413	teljes	magyar	szorend	אֶל פָנָיו נָשָׂא	נָשָׂא פָנָיו אֶל
+ISTENTISZT-001	lapon	H0413	teljes	magyar	szorend	אֶל עֵינָיו נָשָׂא	נָשָׂא עֵינָיו אֶל
+ISTENTISZT-001	lapon	H0413	teljes	magyar	szorend	אֶל תַּם	תַּם אֶל
+ISTENTISZT-001	lapon	H0413	teljes	magyar	szorend	אֶל הִשְׁכִּים	הִשְׁכִּים אֶל
+ISTENTISZT-001	lapon	H0413	teljes	magyar	szorend	אֶל חָבַר	חָבַר אֶל
+ISTENTISZT-001	lapon	H0413	teljes	magyar	szorend	אֶל דָּרֵשׁ	דָּרֵשׁ אֶל
+ISTENTISZT-001	lapon	H0413	teljes	magyar	szorend	אֶל זָנָה	זָנָה אֶל
+ISTENTISZT-001	lapon	H0413	teljes	magyar	igehely	9:11	9:1
+ISTENTISZT-001	lapon	H0413	teljes	magyar	szorend	אַמָּה אֶל	אֶל אַמָּה
+ISTENTISZT-001	lapon	H0413	teljes	magyar	igehely	1Sám 15:22; Jób 29:19	Jób 15:22; Jób 29:19
+ISTENTISZT-001	lapon	H0430	7	angol	igehely	11:4	1Kin 11:4
+ISTENTISZT-001	lapon	H0430	7	angol	szorend	האלהים אלהי	אלהי האלהים
+ISTENTISZT-001	lapon	H0430	13	angol	szorend	האלהים מלאך	מלאך האלהים
+ISTENTISZT-001	lapon	H0430	13	angol	szorend	האלהים הר	הר האלהים
+ISTENTISZT-001	lapon	H0430	13	angol	szorend	׳הא י ׳בית	בית י׳ הא׳
+ISTENTISZT-001	lapon	H0430	13	angol	szorend	האלהים בית	בית האלהים
+ISTENTISZT-001	lapon	H0430	13	angol	szorend	הא ׳בירושלם אשר	הא׳ אשר בירושלם
+ISTENTISZT-001	lapon	H0430	13	angol	igehely	19:15	2Kin 19:15
+ISTENTISZT-001	lapon	H0430	9	angol	szorend	׳א א לכמוש ׳צדנים מואב לעשתרת	לעשתרת א׳ צדנים לכמוש א׳ מואב
+ISTENTISZT-001	lapon	H0430	11	angol	szorend	אלהים הר	הר אלהים
+ISTENTISZT-001	lapon	H0430	15	angol	szorend	ל ׳היה לאלהים	היה ל׳ לאלהים
+ISTENTISZT-001	lapon	H0430	16	angol	szorend	הארץ ׳י ׳א וא ׳השמים	י׳ א׳ השמים וא׳ הארץ
+ISTENTISZT-001	lapon	H0430	16	angol	szorend	׳א בָשָׂר כָל	א׳ כָל בָשָׂר
+ISTENTISZT-001	lapon	H0430	16	angol	szorend	יַעֲקֹב ׳א	א׳ יַעֲקֹב
+ISTENTISZT-001	lapon	H0430	16	angol	szorend	יִשְׂרָאֵל אֱלֹהֵי	אֱלֹהֵי יִשְׂרָאֵל
+ISTENTISZT-001	lapon	H0430	16	angol	szorend	אב אלהי	אלהי אב
+ISTENTISZT-001	lapon	H0430	16	angol	szorend	אַבְרָהָם אֱלֹהֵי	אֱלֹהֵי אַבְרָהָם
+ISTENTISZT-001	lapon	H0430	teljes	magyar	szorend	הארץ ׳י ׳א וא ׳השמים	י׳ א׳ השמים וא׳ הארץ
+ISTENTISZT-001	lapon	H0430	teljes	magyar	szorend	׳א בָשָׂר כָל	א׳ כָל בָשָׂר
+ISTENTISZT-001	lapon	H0430	teljes	magyar	szorend	יַעֲקֹב ׳א	א׳ יַעֲקֹב
+ISTENTISZT-001	lapon	H0430	teljes	magyar	szorend	יִשְׂרָאֵל אֱלֹהֵי	אֱלֹהֵי יִשְׂרָאֵל
+ISTENTISZT-001	lapon	H0430	teljes	magyar	szorend	אב אלהי	אלהי אב
+ISTENTISZT-001	lapon	H0430	teljes	magyar	szorend	אַבְרָהָם אֱלֹהֵי	אֱלֹהֵי אַבְרָהָם
+ISTENTISZT-001	lapon	H0430	teljes	magyar	szorend	ל ׳היה לאלהים	היה ל׳ לאלהים
+ISTENTISZT-001	lapon	H0430	teljes	magyar	szorend	האלהים מלאך	מלאך האלהים
+ISTENTISZT-001	lapon	H0430	teljes	magyar	szorend	האלהים הר	הר האלהים
+ISTENTISZT-001	lapon	H0430	teljes	magyar	szorend	׳הא י ׳בית	בית י׳ הא׳
+ISTENTISZT-001	lapon	H0430	teljes	magyar	szorend	האלהים בית	בית האלהים
+ISTENTISZT-001	lapon	H0430	teljes	magyar	szorend	הא ׳בירושלם אשר	הא׳ אשר בירושלם
+ISTENTISZT-001	lapon	H0430	teljes	magyar	igehely	19:15	2Kir 19:15
+ISTENTISZT-001	lapon	H0430	teljes	magyar	szorend	אלהים הר	הר אלהים
+ISTENTISZT-001	lapon	H0430	teljes	magyar	szorend	׳א א לכמוש ׳צדנים מואב לעשתרת	לעשתרת א׳ צדנים לכמוש א׳ מואב
+ISTENTISZT-001	lapon	H0430	teljes	magyar	igehely	11:4	1Kir 11:4
+ISTENTISZT-001	lapon	H0430	teljes	magyar	szorend	האלהים אלהי	אלהי האלהים
+ISTENTISZT-001	lapon	H0559	2	angol	szorend	לִֹי אִמְרִי	אִמְרִי לִֹי
+ISTENTISZT-001	lapon	H0559	2	angol	szorend	לִמְזִמָּה יֹמְרוּךָ	יֹמְרוּךָ לִמְזִמָּה
+ISTENTISZT-001	lapon	H0559	2	angol	igehely	8:20	8:16
+ISTENTISZT-001	lapon	H0559	8	angol	szorend	לְעַם לוֺ להיות היום הֶאֱמִירְךָ ׳וי	וי׳ הֶאֱמִירְךָ היום להיות לוֺ לְעַם
+ISTENTISZT-001	lapon	H0559	teljes	magyar	szorend	לְעַם לוֺ להיות היום הֶאֱמִירְךָ ׳וי	וי׳ הֶאֱמִירְךָ היום להיות לוֺ לְעַם
+ISTENTISZT-001	lapon	H0559	teljes	magyar	szorend	לִֹי אִמְרִי	אִמְרִי לִֹי
+ISTENTISZT-001	lapon	H0559	teljes	magyar	szorend	לִמְזִמָּה יֹמְרוּךָ	יֹמְרוּךָ לִמְזִמָּה
+ISTENTISZT-001	lapon	H0559	teljes	magyar	igehely	8:20	8:16
+ISTENTISZT-001	lapon	H0935	3	angol	szorend	להנה לבוא	לבוא להנה
+ISTENTISZT-001	lapon	H0935	3	angol	igehely	Genesis 30:88	Genesis 30:38
+ISTENTISZT-001	lapon	H0935	5	angol	szorend	הָעָם לִפְנֵי	לִפְנֵי הָעָם
+ISTENTISZT-001	lapon	H0935	6	angol	szorend	יהוה לִפְנֵי	לִפְנֵי יהוה
+ISTENTISZT-001	lapon	H0935	8	angol	szorend	אֶל־אֲבוֺתֶיךָ תָּבוֺא	תָּבוֺא אֶל־אֲבוֺתֶיךָ
+ISTENTISZT-001	lapon	H0935	9	angol	szorend	יוֺמָם בְּעוֺד שִׁמְשָׁהּ בּאה	בּאה שִׁמְשָׁהּ בְּעוֺד יוֺמָם
+ISTENTISZT-001	lapon	H0935	14	angol	szorend	על בוא	בוא על
+ISTENTISZT-001	lapon	H0935	15	angol	szorend	יָבאֹ בּאֹ	בּאֹ יָבאֹ
+ISTENTISZT-001	lapon	H0935	20	angol	szorend	את הלך	הלך את
+ISTENTISZT-001	lapon	H0935	teljes	magyar	szorend	את הלך	הלך את
+ISTENTISZT-001	lapon	H0935	teljes	magyar	szorend	יָבאֹ בּאֹ	בּאֹ יָבאֹ
+ISTENTISZT-001	lapon	H0935	teljes	magyar	szorend	על בוא	בוא על
+ISTENTISZT-001	lapon	H0935	teljes	magyar	szorend	יוֺמָם בְּעוֺד שִׁמְשָׁהּ בּאה	בּאה שִׁמְשָׁהּ בְּעוֺד יוֺמָם
+ISTENTISZT-001	lapon	H0935	teljes	magyar	szorend	אֶל־אֲבוֺתֶיךָ תָּבוֺא	תָּבוֺא אֶל־אֲבוֺתֶיךָ
+ISTENTISZT-001	lapon	H0935	teljes	magyar	szorend	יהוה לִפְנֵי	לִפְנֵי יהוה
+ISTENTISZT-001	lapon	H0935	teljes	magyar	szorend	הָעָם לִפְנֵי	לִפְנֵי הָעָם
+ISTENTISZT-001	lapon	H0935	teljes	magyar	szorend	להנה לבוא	לבוא להנה
+ISTENTISZT-001	lapon	H1696	8	angol	szorend	שׁיר דבר	דבר שׁיר
+ISTENTISZT-001	lapon	H1696	8	angol	szorend	קשׁות דבר	דבר קשׁות
+ISTENTISZT-001	lapon	H1696	11	angol	szorend	׳ד לב אל	ד׳ אל לב
+ISTENTISZT-001	lapon	H1696	11	angol	szorend	בני אל דבר ישׂראל	דבר אל בני ישׂראל
+ISTENTISZT-001	lapon	H1696	13	angol	szorend	לָךְ לַעֲשׂוֺת	לַעֲשׂוֺת לָךְ
+ISTENTISZT-001	lapon	H1696	14	angol	szorend	את טבות דבר	דבר טבות את
+ISTENTISZT-001	lapon	H1696	14	angol	szorend	את משׁפטים דבר	דבר משׁפטים את
+ISTENTISZT-001	lapon	H1696	15	angol	szorend	לְ וַיִּרְבְּדוּ	וַיִּרְבְּדוּ לְ
+ISTENTISZT-001	lapon	H1696	17	angol	szorend	בְּ דבר	דבר בְּ
+ISTENTISZT-001	lapon	H1696	24	angol	szorend	להזהיר דבר	דבר להזהיר
+ISTENTISZT-001	lapon	H1696	24	angol	szorend	למחות דבר	דבר למחות
+ISTENTISZT-001	lapon	H1696	24	angol	szorend	לעשׂות דבר	דבר לעשׂות
+ISTENTISZT-001	lapon	H1696	25	angol	szorend	מִשְׁפָּטִים וַתְּדַבֵּר	וַתְּדַבֵּר מִשְׁפָּטִים
+ISTENTISZT-001	lapon	H1696	27	angol	szorend	הַזֶּה הַדָּבָר מִדַּבֵּר	מִדַּבֵּר הַדָּבָר הַזֶּה
+ISTENTISZT-001	lapon	H1696	teljes	magyar	szorend	הַזֶּה הַדָּבָר מִדַּבֵּר	מִדַּבֵּר הַדָּבָר הַזֶּה
+ISTENTISZT-001	lapon	H1696	teljes	magyar	szorend	מִשְׁפָּטִים וַתְּדַבֵּר	וַתְּדַבֵּר מִשְׁפָּטִים
+ISTENTISZT-001	lapon	H1696	teljes	magyar	szorend	להזהיר דבר	דבר להזהיר
+ISTENTISZT-001	lapon	H1696	teljes	magyar	szorend	למחות דבר	דבר למחות
+ISTENTISZT-001	lapon	H1696	teljes	magyar	szorend	לעשׂות דבר	דבר לעשׂות
+ISTENTISZT-001	lapon	H1696	teljes	magyar	szorend	בְּ דבר	דבר בְּ
+ISTENTISZT-001	lapon	H1696	teljes	magyar	szorend	לְ וַיִּרְבְּדוּ	וַיִּרְבְּדוּ לְ
+ISTENTISZT-001	lapon	H1696	teljes	magyar	szorend	את טבות דבר	דבר טבות את
+ISTENTISZT-001	lapon	H1696	teljes	magyar	szorend	את משׁפטים דבר	דבר משׁפטים את
+ISTENTISZT-001	lapon	H1696	teljes	magyar	szorend	לָךְ לַעֲשׂוֺת	לַעֲשׂוֺת לָךְ
+ISTENTISZT-001	lapon	H1696	teljes	magyar	szorend	׳ד לב אל	ד׳ אל לב
+ISTENTISZT-001	lapon	H1696	teljes	magyar	szorend	בני אל דבר ישׂראל	דבר אל בני ישׂראל
+ISTENTISZT-001	lapon	H1696	teljes	magyar	szorend	שׁיר דבר	דבר שׁיר
+ISTENTISZT-001	lapon	H1696	teljes	magyar	szorend	קשׁות דבר	דבר קשׁות
+ISTENTISZT-001	lapon	H1961	7	angol	szorend	וגו ׳לָכְתּוֺ הֲנָקֵל	הֲנָקֵל לָכְתּוֺ וגו׳
+ISTENTISZT-001	lapon	H1961	7	angol	igehely	Judg 16:14	Judg 16:4
+ISTENTISZT-001	lapon	H1961	8	angol	igehely	Hosea 2:33	Hosea 2:23
+ISTENTISZT-001	lapon	H1961	10	angol	igehely	Ex 12:80	Ex 12:30
+ISTENTISZT-001	lapon	H1961	23	angol	szorend	אִישׁ וַיְהִי	וַיְהִי אִישׁ
+ISTENTISZT-001	lapon	H1961	23	angol	igehely	1Ki 23:25	2Kin 23:25
+ISTENTISZT-001	lapon	H1961	23	angol	szorend	וגו אִישׁ הָיָה לֹא ׳וּבְאֵלֶּה	וּבְאֵלֶּה לֹא הָיָה אִישׁ וגו׳
+ISTENTISZT-001	lapon	H1961	28	angol	igehely	20:25	20:26
+ISTENTISZT-001	lapon	H1961	5	angol	szorend	מַגֵּפָה בָּעָם הָֽיְתָה גְדוֺלָה	מַגֵּפָה גְדוֺלָה הָֽיְתָה בָּעָם
+ISTENTISZT-001	lapon	H1961	11	angol	szorend	׳י צְבָאוֺת מֵאֵת גָּדוֺל קֶצֶף וַיְהִי	וַיְהִי קֶצֶף גָּדוֺל מֵאֵת י׳ צְבָאוֺת
+ISTENTISZT-001	lapon	H1961	19	angol	szorend	לְנָשִׁים דֹדֵיהֶן לַבְנֵי ֗֗֗ וְחָגְלָה מַחְלָה וַתִּהְיֶינָה	וַתִּהְיֶינָה מַחְלָה וְחָגְלָה ֗֗֗ לַבְנֵי דֹדֵיהֶן לְנָשִׁים
+ISTENTISZT-001	lapon	H1961	21	angol	szorend	וְגו צאֹן־וּבָקָר ׳וַיְהִי־לוֺ	וַיְהִי־לוֺ צאֹן־וּבָקָר וְגו׳
+ISTENTISZT-001	lapon	H1961	25	angol	szorend	עָלָיךָ וְהָיָה דָּמִים	וְהָיָה עָלָיךָ דָּמִים
+ISTENTISZT-001	lapon	H1961	25	angol	szorend	בַּתְּחִלָּה אָהֳלֹה שָׁם אֲשֶׁר־הָיָה הַמָּקוֺם	הַמָּקוֺם אֲשֶׁר־הָיָה שָׁם אָהֳלֹה בַּתְּחִלָּה
+ISTENTISZT-001	lapon	H1961	30	angol	szorend	לִידִדִי הָיָה כֶּרֶם	כֶּרֶם הָיָה לִידִדִי
+ISTENTISZT-001	lapon	H1961	30	angol	szorend	י ׳וּמַלְאַךְ האורנה עִם־גֹּרֶן הָיָה	וּמַלְאַךְ י׳ הָיָה עִם־גֹּרֶן האורנה
+ISTENTISZT-001	lapon	H1961	30	angol	kotojel	וְהָיָההַכֹּהֵןבֶּןאַֿהֲרֹן	וְהָיָה הַכֹּהֵן בֶּן־אַהֲרֹן
+ISTENTISZT-001	lapon	H1961	34	angol	szorend	הַשֶּׁמֶשׁ וַיְהִי לָבוֺא	וַיְהִי הַשֶּׁמֶשׁ לָבוֺא
+ISTENTISZT-001	lapon	H1961	teljes	magyar	szorend	הַשֶּׁמֶשׁ וַיְהִי לָבוֺא	וַיְהִי הַשֶּׁמֶשׁ לָבוֺא
+ISTENTISZT-001	lapon	H1961	teljes	magyar	szorend	לִידִדִי הָיָה כֶּרֶם	כֶּרֶם הָיָה לִידִדִי
+ISTENTISZT-001	lapon	H1961	teljes	magyar	szorend	י ׳וּמַלְאַךְ האורנה עִם־גֹּרֶן הָיָה	וּמַלְאַךְ י׳ הָיָה עִם־גֹּרֶן האורנה
+ISTENTISZT-001	lapon	H1961	teljes	magyar	kotojel	וְהָיָההַכֹּהֵןבֶּןאַֿהֲרֹן	וְהָיָה הַכֹּהֵן בֶּן־אַהֲרֹן
+ISTENTISZT-001	lapon	H1961	teljes	magyar	igehely	20:25	20:26
+ISTENTISZT-001	lapon	H1961	teljes	magyar	szorend	עָלָיךָ וְהָיָה דָּמִים	וְהָיָה עָלָיךָ דָּמִים
+ISTENTISZT-001	lapon	H1961	teljes	magyar	szorend	בַּתְּחִלָּה אָהֳלֹה שָׁם אֲשֶׁר־הָיָה הַמָּקוֺם	הַמָּקוֺם אֲשֶׁר־הָיָה שָׁם אָהֳלֹה בַּתְּחִלָּה
+ISTENTISZT-001	lapon	H1961	teljes	magyar	szorend	אִישׁ וַיְהִי	וַיְהִי אִישׁ
+ISTENTISZT-001	lapon	H1961	teljes	magyar	igehely	1Kir 23:25	2Kir 23:25
+ISTENTISZT-001	lapon	H1961	teljes	magyar	szorend	וגו אִישׁ הָיָה לֹא ׳וּבְאֵלֶּה	וּבְאֵלֶּה לֹא הָיָה אִישׁ וגו׳
+ISTENTISZT-001	lapon	H1961	teljes	magyar	szorend	וְגו צאֹן־וּבָקָר ׳וַיְהִי־לוֺ	וַיְהִי־לוֺ צאֹן־וּבָקָר וְגו׳
+ISTENTISZT-001	lapon	H1961	teljes	magyar	szorend	לְנָשִׁים דֹדֵיהֶן לַבְנֵי ֗֗֗ וְחָגְלָה מַחְלָה וַתִּהְיֶינָה	וַתִּהְיֶינָה מַחְלָה וְחָגְלָה ֗֗֗ לַבְנֵי דֹדֵיהֶן לְנָשִׁים
+ISTENTISZT-001	lapon	H1961	teljes	magyar	szorend	׳י צְבָאוֺת מֵאֵת גָּדוֺל קֶצֶף וַיְהִי	וַיְהִי קֶצֶף גָּדוֺל מֵאֵת י׳ צְבָאוֺת
+ISTENTISZT-001	lapon	H1961	teljes	magyar	igehely	2:33	2:23
+ISTENTISZT-001	lapon	H1961	teljes	magyar	szorend	וגו ׳לָכְתּוֺ הֲנָקֵל	הֲנָקֵל לָכְתּוֺ וגו׳
+ISTENTISZT-001	lapon	H1961	teljes	magyar	igehely	16:14	16:4
+ISTENTISZT-001	lapon	H1961	teljes	magyar	szorend	מַגֵּפָה בָּעָם הָֽיְתָה גְדוֺלָה	מַגֵּפָה גְדוֺלָה הָֽיְתָה בָּעָם
+ISTENTISZT-001	lapon	H2142	7	angol	szorend	זכר זכור	זכור זכר
+ISTENTISZT-001	lapon	H2142	17	angol	szorend	י אל ׳וישׁובו	וישׁובו אל י׳
+ISTENTISZT-001	lapon	H2142	19	angol	szorend	לב על השׁיבו	השׁיבו על לב
+ISTENTISZT-001	lapon	H2142	23	angol	szorend	בִּשְׁמוֺ דִּבֶּר	דִּבֶּר בִּשְׁמוֺ
+ISTENTISZT-001	lapon	H2142	28	angol	szorend	זכר זכור	זכור זכר
+ISTENTISZT-001	lapon	H2142	31	angol	szorend	וּרְאֵה הַבִּיטָ֯	הַבִּיטָ֯ וּרְאֵה
+ISTENTISZT-001	lapon	H2142	41	angol	szorend	י ׳לפני	לפני י׳
+ISTENTISZT-001	lapon	H2142	teljes	magyar	szorend	י ׳לפני	לפני י׳
+ISTENTISZT-001	lapon	H2142	teljes	magyar	szorend	וּרְאֵה הַבִּיטָ֯	הַבִּיטָ֯ וּרְאֵה
+ISTENTISZT-001	lapon	H2142	teljes	magyar	szorend	זכר זכור	זכור זכר
+ISTENTISZT-001	lapon	H2142	teljes	magyar	szorend	בִּשְׁמוֺ דִּבֶּר	דִּבֶּר בִּשְׁמוֺ
+ISTENTISZT-001	lapon	H2142	teljes	magyar	szorend	לב על השׁיבו	השׁיבו על לב
+ISTENTISZT-001	lapon	H2142	teljes	magyar	szorend	י אל ׳וישׁובו	וישׁובו אל י׳
+ISTENTISZT-001	lapon	H2142	teljes	magyar	szorend	זכר זכור	זכור זכר
+ISTENTISZT-001	lapon	H2199	12	angol	igehely	18:28	18:23
+ISTENTISZT-001	lapon	H2199	teljes	magyar	igehely	18:28	18:23
+ISTENTISZT-001	lapon	H3068	21	angol	betucsere	שׁלים יהוה	יהוה שׁלום
+ISTENTISZT-001	lapon	H3068	6	angol	szorend	עולם אל	אל עולם
+ISTENTISZT-001	lapon	H3068	6	angol	igehely	Genesis 21:83	Genesis 21:33
+ISTENTISZT-001	lapon	H3068	18	angol	igehely	Exod 20:20	Ezek 20:20
+ISTENTISZT-001	lapon	H3068	18	angol	szorend	כי ידע	ידע כי
+ISTENTISZT-001	lapon	H3068	15	angol	szorend	יהוה אדני	אדני יהוה
+ISTENTISZT-001	lapon	H3068	16	angol	szorend	יהוה אֲנִי	אֲנִי יהוה
+ISTENTISZT-001	lapon	H3068	20	angol	szorend	יהוה אָנֹכִי	אָנֹכִי יהוה
+ISTENTISZT-001	lapon	H3068	sz21	magyar	betucsere	שׁלים יהוה	יהוה שׁלום
+ISTENTISZT-001	lapon	H3068	sz18	magyar	igehely	2Móz 20:20	Ez 20:20
+ISTENTISZT-001	lapon	H3068	sz18	magyar	szorend	כי ידע	ידע כי
+ISTENTISZT-001	lapon	H3068	sz6	magyar	szorend	עולם אל	אל עולם
+ISTENTISZT-001	lapon	H3068	sz15	magyar	szorend	יהוה אדני	אדני יהוה
+ISTENTISZT-001	lapon	H3068	sz16	magyar	szorend	יהוה אֲנִי	אֲנִי יהוה
+ISTENTISZT-001	lapon	H3068	sz20	magyar	szorend	יהוה אָנֹכִי	אָנֹכִי יהוה
+ISTENTISZT-001	lapon	H3563	2	angol	szorend	הַחֵמָה ׳כ הַיַּיִן	כ׳ הַיַּיִן הַחֵמָה
+ISTENTISZT-001	lapon	H3563	sz2	magyar	szorend	הַחֵמָה ׳כ הַיַּיִן	כ׳ הַיַּיִן הַחֵמָה
+ISTENTISZT-001	lapon	H3605	12	angol	szorend	הֹבִאישׁ כֹּל	כֹּל הֹבִאישׁ
+ISTENTISZT-001	lapon	H3605	12	angol	szorend	כֹּל מֵרֹב	מֵרֹב כֹּל
+ISTENTISZT-001	lapon	H3605	12	angol	igehely	2Sam 23:28	2Sam 23:39
+ISTENTISZT-001	lapon	H3605	12	angol	igehely	13:2	Num 13:2
+ISTENTISZT-001	lapon	H3605	12	angol	szorend	כֹּל אֵין	אֵין כֹּל
+ISTENTISZT-001	lapon	H3605	12	angol	szorend	ונוכחת כֹּל ואת	ואת כֹּל ונוכחת
+ISTENTISZT-001	lapon	H3605	14	angol	szorend	הֶבֶל הַכֹּל	הַכֹּל הֶבֶל
+ISTENTISZT-001	lapon	H3605	14	angol	igehely	29:12	1Chr 29:12
+ISTENTISZT-001	lapon	H3605	14	angol	igehely	1Chron 145:9	Psa 145:9
+ISTENTISZT-001	lapon	H3605	14	angol	igehely	1Chron 119:21	Psa 119:91
+ISTENTISZT-001	lapon	H3605	14	angol	szorend	הָכֵן וְהָכִינוּ	וְהָכִינוּ הָכֵן
+ISTENTISZT-001	lapon	H3605	14	angol	szorend	בַכֹּל עֲרֻכָה	עֲרֻכָה בַכֹּל
+ISTENTISZT-001	lapon	H3605	14	angol	szorend	בַכֹּל יָדוֺ	יָדוֺ בַכֹּל
+ISTENTISZT-001	lapon	H3605	14	angol	igehely	2 Chron 21:43	Josh 21:43
+ISTENTISZT-001	lapon	H3605	14	angol	szorend	י נתן הַכֹּל ׳את לפנינו	את הַכֹּל נתן י׳ לפנינו
+ISTENTISZT-001	lapon	H3605	14	angol	szorend	אהרן ביד הַכֹּל ושׂמת	ושׂמת הַכֹּל ביד אהרן
+ISTENTISZT-001	lapon	H3605	5	angol	szorend	פה כל	כל פה
+ISTENTISZT-001	lapon	H3605	6	angol	kotojel	אֶלכָּֿלאֲֿשֶׁר	אֶל־כָּל־אֲשֶׁר
+ISTENTISZT-001	lapon	H3605	6	angol	szorend	אשׁר כל	כל אשׁר
+ISTENTISZT-001	lapon	H3605	7	angol	szorend	רֵעַ וְכֻלּהֹ	וְכֻלּהֹ רֵעַ
+ISTENTISZT-001	lapon	H3605	13	angol	szorend	מִכֹּל הלב עקוב	עקוב הלב מִכֹּל
+ISTENTISZT-001	lapon	H3605	17	angol	szorend	לא ֗֗֗ מלך כל שׁאל	כל מלך ֗֗֗ לא שׁאל
+ISTENTISZT-001	lapon	H3605	sz12	magyar	szorend	הֹבִאישׁ כֹּל	כֹּל הֹבִאישׁ
+ISTENTISZT-001	lapon	H3605	sz12	magyar	szorend	כֹּל מֵרֹב	מֵרֹב כֹּל
+ISTENTISZT-001	lapon	H3605	sz12	magyar	igehely	23:28	23:39
+ISTENTISZT-001	lapon	H3605	sz12	magyar	igehely	13:2	4Móz 13:2
+ISTENTISZT-001	lapon	H3605	sz12	magyar	szorend	כֹּל אֵין	אֵין כֹּל
+ISTENTISZT-001	lapon	H3605	sz12	magyar	szorend	ונוכחת כֹּל ואת	ואת כֹּל ונוכחת
+ISTENTISZT-001	lapon	H3605	sz14	magyar	szorend	הֶבֶל הַכֹּל	הַכֹּל הֶבֶל
+ISTENTISZT-001	lapon	H3605	sz14	magyar	igehely	1Krón 145:9 טוֺב י׳ לַכֹּל, 29:12	Zsolt 145:9 טוֺב י׳ לַכֹּל, 1Krón 29:12
+ISTENTISZT-001	lapon	H3605	sz14	magyar	igehely	1Krón 119:21	Zsolt 119:91
+ISTENTISZT-001	lapon	H3605	sz14	magyar	szorend	הָכֵן וְהָכִינוּ	וְהָכִינוּ הָכֵן
+ISTENTISZT-001	lapon	H3605	sz14	magyar	szorend	בַכֹּל עֲרֻכָה	עֲרֻכָה בַכֹּל
+ISTENTISZT-001	lapon	H3605	sz14	magyar	szorend	בַכֹּל יָדוֺ	יָדוֺ בַכֹּל
+ISTENTISZT-001	lapon	H3605	sz14	magyar	igehely	2Krón 21:43	Józs 21:43
+ISTENTISZT-001	lapon	H3605	sz14	magyar	szorend	י נתן הַכֹּל ׳את לפנינו	את הַכֹּל נתן י׳ לפנינו
+ISTENTISZT-001	lapon	H3605	sz14	magyar	szorend	אהרן ביד הַכֹּל ושׂמת	ושׂמת הַכֹּל ביד אהרן
+ISTENTISZT-001	lapon	H3605	sz5	magyar	szorend	פה כל	כל פה
+ISTENTISZT-001	lapon	H3605	sz6	magyar	kotojel	אֶלכָּֿלאֲֿשֶׁר	אֶל־כָּל־אֲשֶׁר
+ISTENTISZT-001	lapon	H3605	sz6	magyar	szorend	אשׁר כל	כל אשׁר
+ISTENTISZT-001	lapon	H3605	sz7	magyar	szorend	רֵעַ וְכֻלּהֹ	וְכֻלּהֹ רֵעַ
+ISTENTISZT-001	lapon	H3605	sz13	magyar	szorend	מִכֹּל הלב עקוב	עקוב הלב מִכֹּל
+ISTENTISZT-001	lapon	H3605	sz17	magyar	szorend	לא ֗֗֗ מלך כל שׁאל	כל מלך ֗֗֗ לא שׁאל
+ISTENTISZT-001	lapon	H3947	3	angol	igehely	2Sam 22:27	2Sam 22:17
+ISTENTISZT-001	lapon	H3947	5	angol	szorend	בְיֶדְכֶם קְחוּ כֶּסֶף	כֶּסֶף קְחוּ בְיֶדְכֶם
+ISTENTISZT-001	lapon	H3947	6	angol	szorend	׳ל הַמִּזְבֵּחַ מֵעַל בְּמֶלְקָחַיִם	בְּמֶלְקָחַיִם ל׳ מֵעַל הַמִּזְבֵּחַ
+ISTENTISZT-001	lapon	H3947	12	angol	szorend	לְךָ קַח	קַח לְךָ
+ISTENTISZT-001	lapon	H3947	20	angol	szorend	לְקֻחִים הַצֵּל לַמָּוֶת	הַצֵּל לְקֻחִים לַמָּוֶת
+ISTENTISZT-001	lapon	H3947	sz3	magyar	igehely	22:27	22:17
+ISTENTISZT-001	lapon	H3947	sz5	magyar	szorend	בְיֶדְכֶם קְחוּ כֶּסֶף	כֶּסֶף קְחוּ בְיֶדְכֶם
+ISTENTISZT-001	lapon	H3947	sz6	magyar	szorend	׳ל הַמִּזְבֵּחַ מֵעַל בְּמֶלְקָחַיִם	בְּמֶלְקָחַיִם ל׳ מֵעַל הַמִּזְבֵּחַ
+ISTENTISZT-001	lapon	H3947	sz12	magyar	szorend	לְךָ קַח	קַח לְךָ
+ISTENTISZT-001	lapon	H3947	sz20	magyar	szorend	לְקֻחִים הַצֵּל לַמָּוֶת	הַצֵּל לְקֻחִים לַמָּוֶת
+ISTENTISZT-001	lapon	H4196	3	angol	igehely	Exod 21:24	Exod 21:14
+ISTENTISZT-001	lapon	H4196	9	angol	szorend	הַנּ ׳הַמִּזְבַּח	הַמִּזְבַּח הַנּ׳
+ISTENTISZT-001	lapon	H4196	20	angol	szorend	עַל עָלָה	עָלָה עַל
+ISTENTISZT-001	lapon	H4196	20	angol	szorend	עַל עָמַד	עָמַד עַל
+ISTENTISZT-001	lapon	H4196	20	angol	szorend	מ ׳מְשָֽׁרְתֵי	מְשָֽׁרְתֵי מ׳
+ISTENTISZT-001	lapon	H4196	21	angol	szorend	המ ׳לפני	לפני המ׳
+ISTENTISZT-001	lapon	H4196	teljes	magyar	szorend	המ ׳לפני	לפני המ׳
+ISTENTISZT-001	lapon	H4196	teljes	magyar	szorend	עַל עָלָה	עָלָה עַל
+ISTENTISZT-001	lapon	H4196	teljes	magyar	szorend	עַל עָמַד	עָמַד עַל
+ISTENTISZT-001	lapon	H4196	teljes	magyar	szorend	מ ׳מְשָֽׁרְתֵי	מְשָֽׁרְתֵי מ׳
+ISTENTISZT-001	lapon	H4196	teljes	magyar	szorend	הַנּ ׳הַמִּזְבַּח	הַמִּזְבַּח הַנּ׳
+ISTENTISZT-001	lapon	H4196	teljes	magyar	igehely	21:24	21:14
+ISTENTISZT-001	lapon	H4672	5	angol	szorend	כְּשַׁחֲרֵנוּ נִמְצָאֵהוּ כֵן	כְּשַׁחֲרֵנוּ כֵן נִמְצָאֵהוּ
+ISTENTISZT-001	lapon	H4672	5	angol	betucsere	שָׁלָוֺם כְּמוֺצֵאת בְעֵינָיו הָיִתִי אָז	אָז הָיִיתִי בְעֵינָיו כְּמוֺצֵאת שָׁלָוֺם
+ISTENTISZT-001	lapon	H4672	5	angol	szorend	אֵין מֹצֵאת בְּשׂוֺרָה	אֵין בְּשׂוֺרָה מֹצֵאת
+ISTENTISZT-001	lapon	H4672	8	angol	igehely	7:26	Eccl 7:26
+ISTENTISZT-001	lapon	H4672	23	angol	igehely	Deut 22:30	Deut 22:20
+ISTENTISZT-001	lapon	H4672	19	angol	szorend	וּמָֽצְאָה אֵשׁ תֵצֵא כִּי קֹצִים	כִּי תֵצֵא אֵשׁ וּמָֽצְאָה קֹצִים
+ISTENTISZT-001	lapon	H4672	22	angol	szorend	לָהֶם וּמָצָא	וּמָצָא לָהֶם
+ISTENTISZT-001	lapon	H4672	22	angol	szorend	יָדוֺ מָֽצְאָה הָשִׁיב דֵּי	מָֽצְאָה יָדוֺ דֵּי הָשִׁיב
+ISTENTISZT-001	lapon	H4672	22	angol	szorend	יְדֵיהֶם מָֽצְאוּ לֹא	לֹא מָֽצְאוּ יְדֵיהֶם
+ISTENTISZT-001	lapon	H4672	22	angol	szorend	יִמְצָאֻהוּ וְלֹא	וְלֹא יִמְצָאֻהוּ
+ISTENTISZT-001	lapon	H4672	28	angol	szorend	דָּבָר נִמְצָא־בוֺ טוֺב	נִמְצָא־בוֺ דָּבָר טוֺב
+ISTENTISZT-001	lapon	H4672	31	angol	igehely	21	31
+ISTENTISZT-001	lapon	H4672	sz5	magyar	szorend	כְּשַׁחֲרֵנוּ נִמְצָאֵהוּ כֵן	כְּשַׁחֲרֵנוּ כֵן נִמְצָאֵהוּ
+ISTENTISZT-001	lapon	H4672	sz5	magyar	betucsere	שָׁלָוֺם כְּמוֺצֵאת בְעֵינָיו הָיִתִי אָז	אָז הָיִיתִי בְעֵינָיו כְּמוֺצֵאת שָׁלָוֺם
+ISTENTISZT-001	lapon	H4672	sz5	magyar	szorend	אֵין מֹצֵאת בְּשׂוֺרָה	אֵין בְּשׂוֺרָה מֹצֵאת
+ISTENTISZT-001	lapon	H4672	sz8	magyar	igehely	7:26	Préd 7:26
+ISTENTISZT-001	lapon	H4672	sz23	magyar	igehely	22:30	22:20
+ISTENTISZT-001	lapon	H4672	sz19	magyar	szorend	וּמָֽצְאָה אֵשׁ תֵצֵא כִּי קֹצִים	כִּי תֵצֵא אֵשׁ וּמָֽצְאָה קֹצִים
+ISTENTISZT-001	lapon	H4672	sz22	magyar	szorend	לָהֶם וּמָצָא	וּמָצָא לָהֶם
+ISTENTISZT-001	lapon	H4672	sz22	magyar	szorend	יָדוֺ מָֽצְאָה הָשִׁיב דֵּי	מָֽצְאָה יָדוֺ דֵּי הָשִׁיב
+ISTENTISZT-001	lapon	H4672	sz22	magyar	szorend	יְדֵיהֶם מָֽצְאוּ לֹא	לֹא מָֽצְאוּ יְדֵיהֶם
+ISTENTISZT-001	lapon	H4672	sz22	magyar	szorend	יִמְצָאֻהוּ וְלֹא	וְלֹא יִמְצָאֻהוּ
+ISTENTISZT-001	lapon	H4672	sz28	magyar	szorend	דָּבָר נִמְצָא־בוֺ טוֺב	נִמְצָא־בוֺ דָּבָר טוֺב
+ISTENTISZT-001	lapon	H4672	sz31	magyar	igehely	18:29-30, 21	18:29-30, 31
+ISTENTISZT-001	lapon	H5344	4	angol	igehely	Hag 1:8	Hag 1:6
+ISTENTISZT-001	lapon	H5344	7	angol	igehely	2Chr 28:3	2Chr 28:15
+ISTENTISZT-001	lapon	H5344	sz4	magyar	igehely	1:8	1:6
+ISTENTISZT-001	lapon	H5344	sz7	magyar	igehely	28:3	28:15
+ISTENTISZT-001	lapon	H6030	19	angol	igehely	Prov 21:3	Prov 21:13
+ISTENTISZT-001	lapon	H6030	9	angol	szorend	תַּעֲנֵנוּ נוֺרָאוֺת	נוֺרָאוֺת תַּעֲנֵנוּ
+ISTENTISZT-001	lapon	H6030	teljes	magyar	igehely	21:3	21:13
+ISTENTISZT-001	lapon	H6030	teljes	magyar	szorend	תַּעֲנֵנוּ נוֺרָאוֺת	נוֺרָאוֺת תַּעֲנֵנוּ
+ISTENTISZT-001	lapon	H6213	6	angol	igehely	2 Kings 8:66	1Kin 8:66
+ISTENTISZT-001	lapon	H6213	8	angol	igehely	Neh 3:28	Neh 3:38
+ISTENTISZT-001	lapon	H6213	33	angol	igehely	2Sam 17:28	2Sam 17:23
+ISTENTISZT-001	lapon	H6213	33	angol	igehely	Ezekiel 12:38	Ezekiel 12:28
+ISTENTISZT-001	lapon	H6213	33	angol	igehely	Ezekiel 12:35	Ezekiel 12:25
+ISTENTISZT-001	lapon	H6213	38	angol	igehely	Num 4:36	Num 4:26
+ISTENTISZT-001	lapon	H6213	42	angol	igehely	2 Kings 24:23	2 Kings 23:23
+ISTENTISZT-001	lapon	H6213	42	angol	igehely	2 Kings 24:22	2 Kings 23:22
+ISTENTISZT-001	lapon	H6213	7	angol	szorend	׳ע בּ ׳חֲסָדִים	ע׳ חֲסָדִים בּ׳
+ISTENTISZT-001	lapon	H6213	7	angol	szorend	לְ אוֺת נָתַן	נָתַן אוֺת לְ
+ISTENTISZT-001	lapon	H6213	45	angol	szorend	בְּתוּלִים דַּדֵּי עִשּׂוּ	עִשּׂוּ דַּדֵּי בְּתוּלִים
+ISTENTISZT-001	lapon	H6213	sz6	magyar	igehely	2Kir 8:66	1Kir 8:66
+ISTENTISZT-001	lapon	H6213	sz8	magyar	igehely	3:28	3:38
+ISTENTISZT-001	lapon	H6213	sz33	magyar	igehely	17:28	17:23
+ISTENTISZT-001	lapon	H6213	sz33	magyar	igehely	12:38	12:28
+ISTENTISZT-001	lapon	H6213	sz33	magyar	igehely	12:35	12:25
+ISTENTISZT-001	lapon	H6213	sz38	magyar	igehely	4:36	4:26
+ISTENTISZT-001	lapon	H6213	sz42	magyar	igehely	24:23	23:23
+ISTENTISZT-001	lapon	H6213	sz42	magyar	igehely	24:22	23:22
+ISTENTISZT-001	lapon	H6213	sz7	magyar	szorend	׳ע בּ ׳חֲסָדִים	ע׳ חֲסָדִים בּ׳
+ISTENTISZT-001	lapon	H6213	sz7	magyar	szorend	לְ אוֺת נָתַן	נָתַן אוֺת לְ
+ISTENTISZT-001	lapon	H6213	sz45	magyar	szorend	בְּתוּלִים דַּדֵּי עִשּׂוּ	עִשּׂוּ דַּדֵּי בְּתוּלִים
+ISTENTISZT-001	lapon	H7122	4	angol	igehely	Psa 59:6	Psa 59:5
+ISTENTISZT-001	lapon	H7122	4	angol	szorend	י ׳יִקָּרֶה ׳לִק	יִקָּרֶה י׳ לִק׳
+ISTENTISZT-001	lapon	H7122	4	angol	szorend	לִק ׳חרד	חרד לִק׳
+ISTENTISZT-001	lapon	H7122	4	angol	szorend	הַמִּלְחָמָה לִק לִבָּם ׳לְחַזֵּק	לְחַזֵּק לִבָּם לִק׳ הַמִּלְחָמָה
+ISTENTISZT-001	lapon	H7122	4	angol	igehely	7	17
+ISTENTISZT-001	lapon	H7122	sz4	magyar	igehely	59:6	59:5
+ISTENTISZT-001	lapon	H7122	sz4	magyar	szorend	י ׳יִקָּרֶה ׳לִק	יִקָּרֶה י׳ לִק׳
+ISTENTISZT-001	lapon	H7122	sz4	magyar	szorend	לִק ׳חרד	חרד לִק׳
+ISTENTISZT-001	lapon	H7122	sz4	magyar	szorend	הַמִּלְחָמָה לִק לִבָּם ׳לְחַזֵּק	לְחַזֵּק לִבָּם לִק׳ הַמִּלְחָמָה
+ISTENTISZT-001	lapon	H7122	sz4	magyar	igehely	10:9-10, 7	10:9-10, 17
+ISTENTISZT-001	lapon	H7311	3	angol	igehely	10:17	Ezek 10:17
+ISTENTISZT-001	lapon	H7311	3	angol	igehely	Psa 21:4	Psa 21:14
+ISTENTISZT-001	lapon	H7311	19	angol	szorend	אָ֑רֶץ לָרֶשֶׁת	לָרֶשֶׁת אָ֑רֶץ
+ISTENTISZT-001	lapon	H7311	23	angol	szorend	בַּמַּטֶה הֵרִים	הֵרִים בַּמַּטֶה
+ISTENTISZT-001	lapon	H7311	teljes	magyar	szorend	בַּמַּטֶה הֵרִים	הֵרִים בַּמַּטֶה
+ISTENTISZT-001	lapon	H7311	teljes	magyar	szorend	אָ֑רֶץ לָרֶשֶׁת	לָרֶשֶׁת אָ֑רֶץ
+ISTENTISZT-001	lapon	H7311	teljes	magyar	igehely	10:17	Ez 10:17
+ISTENTISZT-001	lapon	H7311	teljes	magyar	igehely	21:4	21:14
+ISTENTISZT-001	lapon	H7312	3	angol	szorend	׳לָר לָעֹמֶק וָאָרֶץ שָׁמַיִם	שָׁמַיִם לָר׳ וָאָרֶץ לָעֹמֶק
+ISTENTISZT-001	lapon	H7312	sz3	magyar	szorend	׳לָר לָעֹמֶק וָאָרֶץ שָׁמַיִם	שָׁמַיִם לָר׳ וָאָרֶץ לָעֹמֶק
+ISTENTISZT-001	lapon	H7760	4	angol	igehely	2Sam 13:22	2Sam 13:32
+ISTENTISZT-001	lapon	H7760	6	angol	igehely	1 Kings 19:28	2Kin 19:28
+ISTENTISZT-001	lapon	H7760	6	angol	igehely	2 Kings 21:47	2 Kings 21:7
+ISTENTISZT-001	lapon	H7760	7	angol	szorend	׳שׂ לֵב עַל	שׂ׳ עַל לֵב
+ISTENTISZT-001	lapon	H7760	7	angol	szorend	׳שׂ עַל־הָאָרֶץ אָדָם	שׂ׳ אָדָם עַל־הָאָרֶץ
+ISTENTISZT-001	lapon	H7760	9	angol	szorend	קִבֵּץ אָסַף	אָסַף קִבֵּץ
+ISTENTISZT-001	lapon	H7760	9	angol	szorend	׳שׂ יָרִךְ תַּחַת יָד	שׂ׳ יָד תַּחַת יָרִךְ
+ISTENTISZT-001	lapon	H7760	22	angol	szorend	׳שׂ בְּתֵבֵל לִבּוֺ	שׂ׳ לִבּוֺ בְּתֵבֵל
+ISTENTISZT-001	lapon	H7760	26	angol	szorend	ד ׳וְיִשְׁמֹר	וְיִשְׁמֹר ד׳
+ISTENTISZT-001	lapon	H7760	teljes	magyar	szorend	ד ׳וְיִשְׁמֹר	וְיִשְׁמֹר ד׳
+ISTENTISZT-001	lapon	H7760	teljes	magyar	szorend	׳שׂ בְּתֵבֵל לִבּוֺ	שׂ׳ לִבּוֺ בְּתֵבֵל
+ISTENTISZT-001	lapon	H7760	teljes	magyar	szorend	קִבֵּץ אָסַף	אָסַף קִבֵּץ
+ISTENTISZT-001	lapon	H7760	teljes	magyar	szorend	׳שׂ יָרִךְ תַּחַת יָד	שׂ׳ יָד תַּחַת יָרִךְ
+ISTENTISZT-001	lapon	H7760	teljes	magyar	szorend	׳שׂ לֵב עַל	שׂ׳ עַל לֵב
+ISTENTISZT-001	lapon	H7760	teljes	magyar	szorend	׳שׂ עַל־הָאָרֶץ אָדָם	שׂ׳ אָדָם עַל־הָאָרֶץ
+ISTENTISZT-001	lapon	H7760	teljes	magyar	igehely	1Kir 19:28	2Kir 19:28
+ISTENTISZT-001	lapon	H7760	teljes	magyar	igehely	21:47	21:7
+ISTENTISZT-001	lapon	H7760	teljes	magyar	igehely	13:22	13:32
+ISTENTISZT-001	lapon	H7931	10	angol	szorend	עַד ֗֗֗ מִן	מִן ֗֗֗ עַד
+ISTENTISZT-001	lapon	H7931	10	angol	igehely	Jer 17:5	Jer 17:6
+ISTENTISZT-001	lapon	H7931	10	angol	szorend	פני על	על פני
+ISTENTISZT-001	lapon	H7931	5	angol	szorend	כתפים בין	בין כתפים
+ISTENTISZT-001	lapon	H7931	teljes	magyar	szorend	עַד ֗֗֗ מִן	מִן ֗֗֗ עַד
+ISTENTISZT-001	lapon	H7931	teljes	magyar	igehely	17:5	17:6
+ISTENTISZT-001	lapon	H7931	teljes	magyar	szorend	פני על	על פני
+ISTENTISZT-001	lapon	H7931	teljes	magyar	szorend	כתפים בין	בין כתפים
+ISTENTISZT-001	lapon	H9003	40	angol	szorend	בְּנֶשֶׁךְ נָתַן	נָתַן בְּנֶשֶׁךְ
+ISTENTISZT-001	lapon	H9003	teljes	magyar	szorend	בְּנֶשֶׁךְ נָתַן	נָתַן בְּנֶשֶׁךְ
+TEREMT-001	gerinc	H8415	4	angol	szorend	הַיָּם מֵי	מֵי הַיָּם
+TEREMT-001	gerinc	H8415	4	angol	szorend	כְּהַרְרֵי צִדְקָֽתְךָ אֵל	צִדְקָֽתְךָ כְּהַרְרֵי אֵל
+TEREMT-001	gerinc	H8415	4	angol	szorend	ת ׳מִשְׁפָּטֶיךָ רַבָּה	מִשְׁפָּטֶיךָ ת׳ רַבָּה
+TEREMT-001	gerinc	H8415	4	angol	szorend	ת מַעְיְנוֺת ׳רַבָּה	מַעְיְנוֺת ת׳ רַבָּה
+TEREMT-001	gerinc	H8415	8	angol	szorend	ובהר בבקעה יוצאים	יוצאים בבקעה ובהר
+TEREMT-001	gerinc	H8415	9	angol	szorend	הָאָרֶץ תְּהוֺמוֺת	תְּהוֺמוֺת הָאָרֶץ
+TEREMT-001	gerinc	H8415	sz4	magyar	szorend	הַיָּם מֵי	מֵי הַיָּם
+TEREMT-001	gerinc	H8415	sz4	magyar	szorend	כְּהַרְרֵי צִדְקָֽתְךָ אֵל	צִדְקָֽתְךָ כְּהַרְרֵי אֵל
+TEREMT-001	gerinc	H8415	sz4	magyar	szorend	ת ׳מִשְׁפָּטֶיךָ רַבָּה	מִשְׁפָּטֶיךָ ת׳ רַבָּה
+TEREMT-001	gerinc	H8415	sz4	magyar	szorend	ת מַעְיְנוֺת ׳רַבָּה	מַעְיְנוֺת ת׳ רַבָּה
+TEREMT-001	gerinc	H8415	sz8	magyar	szorend	ובהר בבקעה יוצאים	יוצאים בבקעה ובהר
+TEREMT-001	gerinc	H8415	sz9	magyar	szorend	הָאָרֶץ תְּהוֺמוֺת	תְּהוֺמוֺת הָאָרֶץ
+ANTROP-001	gerinc	H2416	3	angol	szorend	יהוה חי	חי יהוה
+ANTROP-001	gerinc	H2416	4	angol	szorend	נ ׳וְחֵי חַיֶּךָ	חַיֶּךָ וְחֵי נ׳
+ANTROP-001	gerinc	H2416	4	angol	szorend	חי בהיות	בהיות חי
+ANTROP-001	gerinc	H2416	4	angol	szorend	חַי אָדָם	אָדָם חַי
+ANTROP-001	gerinc	H2416	9	angol	szorend	חַי אישׁ	אישׁ חַי
+ANTROP-001	gerinc	H2416	15	angol	szorend	קנה ׳ח	ח׳ קנה
+ANTROP-001	gerinc	H2416	18	angol	szorend	כפרים חית	חית כפרים
+ANTROP-001	gerinc	H2416	24	angol	szorend	ח ׳יְמֵי	יְמֵי ח׳
+ANTROP-001	gerinc	H2416	24	angol	szorend	ח ׳שְׁנֵי	שְׁנֵי ח׳
+ANTROP-001	gerinc	H2416	25	angol	szorend	ח ׳חקּות	חקּות ח׳
+ANTROP-001	gerinc	H2416	sz3	magyar	szorend	יהוה חי	חי יהוה
+ANTROP-001	gerinc	H2416	sz4	magyar	szorend	נ ׳וְחֵי חַיֶּךָ	חַיֶּךָ וְחֵי נ׳
+ANTROP-001	gerinc	H2416	sz4	magyar	szorend	חי בהיות	בהיות חי
+ANTROP-001	gerinc	H2416	sz4	magyar	szorend	חַי אָדָם	אָדָם חַי
+ANTROP-001	gerinc	H2416	sz9	magyar	szorend	חַי אישׁ	אישׁ חַי
+ANTROP-001	gerinc	H2416	sz15	magyar	szorend	קנה ׳ח	ח׳ קנה
+ANTROP-001	gerinc	H2416	sz18	magyar	szorend	כפרים חית	חית כפרים
+ANTROP-001	gerinc	H2416	sz24	magyar	szorend	ח ׳יְמֵי	יְמֵי ח׳
+ANTROP-001	gerinc	H2416	sz24	magyar	szorend	ח ׳שְׁנֵי	שְׁנֵי ח׳
+ANTROP-001	gerinc	H2416	sz25	magyar	szorend	ח ׳חקּות	חקּות ח׳
+ANTROP-001	gerinc	H5315	25	angol	szorend	נ ׳צרת	צרת נ׳
+ANTROP-001	gerinc	H5315	25	angol	igehely	Ezek 27:1	Ezek 27:31
+ANTROP-001	gerinc	H5315	25	angol	szorend	נ ׳מרי	מרי נ׳
+ANTROP-001	gerinc	H5315	29	angol	szorend	נ ׳אאריך כי	כי אאריך נ׳
+ANTROP-001	gerinc	H5315	29	angol	szorend	נ ׳קצרה	קצרה נ׳
+ANTROP-001	gerinc	H5315	29	angol	igehely	Prov 25:14	Prov 25:13
+ANTROP-001	gerinc	H5315	29	angol	szorend	נ ׳השׁיב	השׁיב נ׳
+ANTROP-001	gerinc	H5315	13	angol	szorend	׳נ פדה	פדה נ׳
+ANTROP-001	gerinc	H5315	13	angol	szorend	נ ׳לקח	לקח נ׳
+ANTROP-001	gerinc	H5315	13	angol	szorend	נפשׁ הִכָּה	הִכָּה נפשׁ
+ANTROP-001	gerinc	H5315	13	angol	szorend	נ ׳שׁאל	שׁאל נ׳
+ANTROP-001	gerinc	H5315	13	angol	szorend	בכף נפשׁ שׂם	שׂם נפשׁ בכף
+ANTROP-001	gerinc	H5315	16	angol	szorend	לנ ׳נשׁמרתם	נשׁמרתם לנ׳
+ANTROP-001	gerinc	H5315	16	angol	szorend	נ ׳הציל	הציל נ׳
+ANTROP-001	gerinc	H5315	16	angol	szorend	כנ ׳אהב	אהב כנ׳
+ANTROP-001	gerinc	H5315	17	angol	szorend	מן הַהִוא הנ ׳נכרתה	נכרתה הנ׳ הַהִוא מן
+ANTROP-001	gerinc	H5315	17	angol	szorend	׳נ נ ׳תחת	נ׳ תחת נ׳
+ANTROP-001	gerinc	H5315	21	angol	szorend	בנ ׳אֹיְבַי עָלָיו יַקִּיפוּ	אֹיְבַי בנ׳ יַקִּיפוּ עָלָיו
+ANTROP-001	gerinc	H5315	23	angol	szorend	נ ׳נשׂא	נשׂא נ׳
+ANTROP-001	gerinc	H5315	23	angol	szorend	בְדַבְּרוֺ ׳נ יָָֽצְאָה	נ׳ יָָֽצְאָה בְדַבְּרוֺ
+ANTROP-001	gerinc	H5315	23	angol	szorend	נ ׳אִוְּתָה	אִוְּתָה נ׳
+ANTROP-001	gerinc	H5315	24	angol	szorend	נ ׳געלה	געלה נ׳
+ANTROP-001	gerinc	H5315	26	angol	szorend	נ ׳שׂמּח	שׂמּח נ׳
+ANTROP-001	gerinc	H5315	27	angol	szorend	׳נ ׳ב חשׁקה	חשׁקה נ׳ ב׳
+ANTROP-001	gerinc	H5315	28	angol	szorend	נ ׳נקעה מן	נקעה נ׳ מן
+ANTROP-001	gerinc	H5315	28	angol	szorend	נ ׳תֵּקַע מן	תֵּקַע נ׳ מן
+ANTROP-001	gerinc	H5315	31	angol	szorend	׳בג שׁער כמו	כמו שׁער בג׳
+ANTROP-001	gerinc	H5315	31	angol	szorend	נ ׳דעת טוב לא בלא	בלא דעת נ׳ לא טוב
+ANTROP-001	gerinc	H5315	32	angol	szorend	נ ׳בחרה	בחרה נ׳
+ANTROP-001	gerinc	H5315	37	angol	szorend	נפשׁ ובכל לבב בכל	בכל לבב ובכל נפשׁ
+ANTROP-001	gerinc	H5315	38	angol	szorend	נ ׳וּמֶתֶק רֵעֵהוּ מֵעֲצַת	וּמֶתֶק נ׳ מֵעֲצַת רֵעֵהוּ
+ANTROP-001	gerinc	H5315	sz25	magyar	szorend	נ ׳צרת	צרת נ׳
+ANTROP-001	gerinc	H5315	sz25	magyar	igehely	27:1	27:31
+ANTROP-001	gerinc	H5315	sz25	magyar	szorend	נ ׳מרי	מרי נ׳
+ANTROP-001	gerinc	H5315	sz29	magyar	szorend	נ ׳אאריך כי	כי אאריך נ׳
+ANTROP-001	gerinc	H5315	sz29	magyar	szorend	נ ׳קצרה	קצרה נ׳
+ANTROP-001	gerinc	H5315	sz29	magyar	igehely	25:14	25:13
+ANTROP-001	gerinc	H5315	sz29	magyar	szorend	נ ׳השׁיב	השׁיב נ׳
+ANTROP-001	gerinc	H5315	sz13	magyar	szorend	׳נ פדה	פדה נ׳
+ANTROP-001	gerinc	H5315	sz13	magyar	szorend	נ ׳לקח	לקח נ׳
+ANTROP-001	gerinc	H5315	sz13	magyar	szorend	נפשׁ הִכָּה	הִכָּה נפשׁ
+ANTROP-001	gerinc	H5315	sz13	magyar	szorend	נ ׳שׁאל	שׁאל נ׳
+ANTROP-001	gerinc	H5315	sz13	magyar	szorend	בכף נפשׁ שׂם	שׂם נפשׁ בכף
+ANTROP-001	gerinc	H5315	sz16	magyar	szorend	לנ ׳נשׁמרתם	נשׁמרתם לנ׳
+ANTROP-001	gerinc	H5315	sz16	magyar	szorend	נ ׳הציל	הציל נ׳
+ANTROP-001	gerinc	H5315	sz16	magyar	szorend	כנ ׳אהב	אהב כנ׳
+ANTROP-001	gerinc	H5315	sz17	magyar	szorend	מן הַהִוא הנ ׳נכרתה	נכרתה הנ׳ הַהִוא מן
+ANTROP-001	gerinc	H5315	sz17	magyar	szorend	׳נ נ ׳תחת	נ׳ תחת נ׳
+ANTROP-001	gerinc	H5315	sz21	magyar	szorend	בנ ׳אֹיְבַי עָלָיו יַקִּיפוּ	אֹיְבַי בנ׳ יַקִּיפוּ עָלָיו
+ANTROP-001	gerinc	H5315	sz23	magyar	szorend	נ ׳נשׂא	נשׂא נ׳
+ANTROP-001	gerinc	H5315	sz23	magyar	szorend	בְדַבְּרוֺ ׳נ יָָֽצְאָה	נ׳ יָָֽצְאָה בְדַבְּרוֺ
+ANTROP-001	gerinc	H5315	sz23	magyar	szorend	נ ׳אִוְּתָה	אִוְּתָה נ׳
+ANTROP-001	gerinc	H5315	sz24	magyar	szorend	נ ׳געלה	געלה נ׳
+ANTROP-001	gerinc	H5315	sz26	magyar	szorend	נ ׳שׂמּח	שׂמּח נ׳
+ANTROP-001	gerinc	H5315	sz27	magyar	szorend	׳נ ׳ב חשׁקה	חשׁקה נ׳ ב׳
+ANTROP-001	gerinc	H5315	sz28	magyar	szorend	נ ׳נקעה מן	נקעה נ׳ מן
+ANTROP-001	gerinc	H5315	sz28	magyar	szorend	נ ׳תֵּקַע מן	תֵּקַע נ׳ מן
+ANTROP-001	gerinc	H5315	sz31	magyar	szorend	׳בג שׁער כמו	כמו שׁער בג׳
+ANTROP-001	gerinc	H5315	sz31	magyar	szorend	נ ׳דעת טוב לא בלא	בלא דעת נ׳ לא טוב
+ANTROP-001	gerinc	H5315	sz32	magyar	szorend	נ ׳בחרה	בחרה נ׳
+ANTROP-001	gerinc	H5315	sz37	magyar	szorend	נפשׁ ובכל לבב בכל	בכל לבב ובכל נפשׁ
+ANTROP-001	gerinc	H5315	sz38	magyar	szorend	נ ׳וּמֶתֶק רֵעֵהוּ מֵעֲצַת	וּמֶתֶק נ׳ מֵעֲצַת רֵעֵהוּ
+ANTROP-001	lapon	H0376	2	angol	szorend	הַבֵּנַיִם ׳א	א׳ הַבֵּנַיִם
+ANTROP-001	lapon	H0376	2	angol	igehely	12:13	12:22; 13:1
+ANTROP-001	lapon	H0376	teljes	magyar	szorend	הַבֵּנַיִם ׳א	א׳ הַבֵּנַיִם
+ANTROP-001	lapon	H0376	teljes	magyar	igehely	12:13	12:22; 13:1
+ANTROP-001	lapon	H3820	2	angol	igehely	Gen 8:5	Gen 18:5
+ANTROP-001	lapon	H3820	7	angol	igehely	Prov 25:4	Prov 25:3
+ANTROP-001	lapon	H3820	11	angol	igehely	1 Samuel 24:25	1 Samuel 25:25
+ANTROP-001	lapon	H3820	11	angol	szorend	לב שׂם	שׂם לב
+ANTROP-001	lapon	H3820	16	angol	igehely	Ezek 18:21	Ezek 18:31
+ANTROP-001	lapon	H3820	23	angol	igehely	21:7	1Kin 21:7
+ANTROP-001	lapon	H3820	24	angol	igehely	1Sam 28:3	1Sam 28:5
+ANTROP-001	lapon	H3820	24	angol	igehely	Prov 14:3	Prov 14:13
+ANTROP-001	lapon	H3820	3	angol	szorend	אֹיְבֵי בְּלֵב	בְּלֵב אֹיְבֵי
+ANTROP-001	lapon	H3820	5	angol	szorend	עֵר וְלִבִּי יְשֵׁינָה אֲנִי	אֲנִי יְשֵׁינָה וְלִבִּי עֵר
+ANTROP-001	lapon	H3820	9	angol	szorend	לב גנב	גנב לב
+ANTROP-001	lapon	H3820	9	angol	szorend	לב רֹחַב	רֹחַב לב
+ANTROP-001	lapon	H3820	9	angol	szorend	לב כֹּחַ	כֹּחַ לב
+ANTROP-001	lapon	H3820	10	angol	szorend	חָכָם לֵב	לֵב חָכָם
+ANTROP-001	lapon	H3820	10	angol	szorend	לב חָכַם	חָכַם לב
+ANTROP-001	lapon	H3820	13	angol	szorend	לב הטה	הטה לב
+ANTROP-001	lapon	H3820	13	angol	szorend	לְ לב נתן	נתן לב לְ
+ANTROP-001	lapon	H3820	17	angol	szorend	ולב בלב	בלב ולב
+ANTROP-001	lapon	H3820	17	angol	szorend	רָע לֵב	לֵב רָע
+ANTROP-001	lapon	H3820	19	angol	szorend	לב הכביד	הכביד לב
+ANTROP-001	lapon	H3820	19	angol	szorend	לב הקשׁה	הקשׁה לב
+ANTROP-001	lapon	H3820	19	angol	szorend	לב חזּק	חזּק לב
+ANTROP-001	lapon	H3820	20	angol	szorend	בלב דבּר	דבּר בלב
+ANTROP-001	lapon	H3820	teljes	magyar	igehely	28:3	28:5
+ANTROP-001	lapon	H3820	teljes	magyar	igehely	14:3	14:13
+ANTROP-001	lapon	H3820	teljes	magyar	igehely	21:7	1Kir 21:7
+ANTROP-001	lapon	H3820	teljes	magyar	szorend	בלב דבּר	דבּר בלב
+ANTROP-001	lapon	H3820	teljes	magyar	szorend	לב הכביד	הכביד לב
+ANTROP-001	lapon	H3820	teljes	magyar	szorend	לב הקשׁה	הקשׁה לב
+ANTROP-001	lapon	H3820	teljes	magyar	szorend	לב חזּק	חזּק לב
+ANTROP-001	lapon	H3820	teljes	magyar	szorend	ולב בלב	בלב ולב
+ANTROP-001	lapon	H3820	teljes	magyar	szorend	רָע לֵב	לֵב רָע
+ANTROP-001	lapon	H3820	teljes	magyar	igehely	18:21	18:31
+ANTROP-001	lapon	H3820	teljes	magyar	szorend	לב הטה	הטה לב
+ANTROP-001	lapon	H3820	teljes	magyar	szorend	לְ לב נתן	נתן לב לְ
+ANTROP-001	lapon	H3820	teljes	magyar	igehely	24:25	25:25
+ANTROP-001	lapon	H3820	teljes	magyar	szorend	לב שׂם	שׂם לב
+ANTROP-001	lapon	H3820	teljes	magyar	szorend	חָכָם לֵב	לֵב חָכָם
+ANTROP-001	lapon	H3820	teljes	magyar	szorend	לב חָכַם	חָכַם לב
+ANTROP-001	lapon	H3820	teljes	magyar	szorend	לב גנב	גנב לב
+ANTROP-001	lapon	H3820	teljes	magyar	szorend	לב רֹחַב	רֹחַב לב
+ANTROP-001	lapon	H3820	teljes	magyar	szorend	לב כֹּחַ	כֹּחַ לב
+ANTROP-001	lapon	H3820	teljes	magyar	igehely	25:4	25:3
+ANTROP-001	lapon	H3820	teljes	magyar	szorend	עֵר וְלִבִּי יְשֵׁינָה אֲנִי	אֲנִי יְשֵׁינָה וְלִבִּי עֵר
+ANTROP-001	lapon	H3820	teljes	magyar	szorend	אֹיְבֵי בְּלֵב	בְּלֵב אֹיְבֵי
+ANTROP-001	lapon	H3820	teljes	magyar	igehely	8:5	18:5
+ANTROP-001	lapon	H3824	6	angol	igehely	11:2	1Kin 11:2
+ANTROP-001	lapon	H3824	6	angol	igehely	Psa 20:7	Psa 20:5
+ANTROP-001	lapon	H3824	6	angol	igehely	2Chr 15:5	2Chr 15:15
+ANTROP-001	lapon	H3824	6	angol	szorend	ובכל־נפשׁ בכל־לבב	בכל־לבב ובכל־נפשׁ
+ANTROP-001	lapon	H3824	9	angol	szorend	לֵבָב חֲכַם	חֲכַם לֵבָב
+ANTROP-001	lapon	H3824	9	angol	igehely	23:14	Josh 23:14
+ANTROP-001	lapon	H3824	23	angol	szorend	ל ׳המס	המס ל׳
+ANTROP-001	lapon	H3824	23	angol	szorend	ל ׳ימּס	ימּס ל׳
+ANTROP-001	lapon	H3824	23	angol	igehely	Lev 19:16	Lev 19:17
+ANTROP-001	lapon	H3824	3	angol	szorend	השׁמים לבב עד	עד לבב השׁמים
+ANTROP-001	lapon	H3824	8	angol	szorend	לְבָבִי וַתִּגְנֹב	וַתִּגְנֹב לְבָבִי
+ANTROP-001	lapon	H3824	10	angol	szorend	לבב שׂם	שׂם לבב
+ANTROP-001	lapon	H3824	11	angol	szorend	ל ׳על	על ל׳
+ANTROP-001	lapon	H3824	11	angol	szorend	ל בתוך ׳שׁמר	שׁמר בתוך ל׳
+ANTROP-001	lapon	H3824	11	angol	szorend	מל ׳סוּר	סוּר מל׳
+ANTROP-001	lapon	H3824	11	angol	szorend	ל אל ׳השׁיב	השׁיב אל ל׳
+ANTROP-001	lapon	H3824	11	angol	szorend	בלבב שׂם	שׂם בלבב
+ANTROP-001	lapon	H3824	12	angol	szorend	ל ׳יֵהָפֵךְ ׳פ	יֵהָפֵךְ ל׳ פ׳
+ANTROP-001	lapon	H3824	12	angol	szorend	׳ל מעם פנה	ל׳ פנה מעם
+ANTROP-001	lapon	H3824	12	angol	szorend	ל ׳נתן לדרשׁ	נתן ל׳ לדרשׁ
+ANTROP-001	lapon	H3824	15	angol	szorend	ל ׳בָּרֵי	בָּרֵי ל׳
+ANTROP-001	lapon	H3824	15	angol	szorend	ל ׳ישֶׁר	ישֶׁר ל׳
+ANTROP-001	lapon	H3824	17	angol	szorend	ל ׳רָם	רָם ל׳
+ANTROP-001	lapon	H3824	18	angol	szorend	ל ׳הקשׁה	הקשׁה ל׳
+ANTROP-001	lapon	H3824	18	angol	szorend	ל ׳כבּד	כבּד ל׳
+ANTROP-001	lapon	H3824	18	angol	szorend	ל ׳אמּץ	אמּץ ל׳
+ANTROP-001	lapon	H3824	19	angol	szorend	בל ׳ברכו	ברכו בל׳
+ANTROP-001	lapon	H3824	19	angol	szorend	בל ׳דבר	דבר בל׳
+ANTROP-001	lapon	H3824	19	angol	szorend	בל ׳אמר	אמר בל׳
+ANTROP-001	lapon	H3824	20	angol	szorend	ל ׳יְשַׂמַּח יַיִן	יַיִן יְשַׂמַּח ל׳
+ANTROP-001	lapon	H3824	20	angol	szorend	ל ׳סעד	סעד ל׳
+ANTROP-001	lapon	H3824	22	angol	szorend	ל ׳על דבּר	דבּר על ל׳
+ANTROP-001	lapon	H3824	teljes	magyar	szorend	ל ׳המס	המס ל׳
+ANTROP-001	lapon	H3824	teljes	magyar	szorend	ל ׳ימּס	ימּס ל׳
+ANTROP-001	lapon	H3824	teljes	magyar	igehely	19:16	19:17
+ANTROP-001	lapon	H3824	teljes	magyar	szorend	ל ׳על דבּר	דבּר על ל׳
+ANTROP-001	lapon	H3824	teljes	magyar	szorend	ל ׳יְשַׂמַּח יַיִן	יַיִן יְשַׂמַּח ל׳
+ANTROP-001	lapon	H3824	teljes	magyar	szorend	ל ׳סעד	סעד ל׳
+ANTROP-001	lapon	H3824	teljes	magyar	szorend	בל ׳ברכו	ברכו בל׳
+ANTROP-001	lapon	H3824	teljes	magyar	szorend	בל ׳דבר	דבר בל׳
+ANTROP-001	lapon	H3824	teljes	magyar	szorend	בל ׳אמר	אמר בל׳
+ANTROP-001	lapon	H3824	teljes	magyar	szorend	ל ׳הקשׁה	הקשׁה ל׳
+ANTROP-001	lapon	H3824	teljes	magyar	szorend	ל ׳כבּד	כבּד ל׳
+ANTROP-001	lapon	H3824	teljes	magyar	szorend	ל ׳אמּץ	אמּץ ל׳
+ANTROP-001	lapon	H3824	teljes	magyar	szorend	ל ׳רָם	רָם ל׳
+ANTROP-001	lapon	H3824	teljes	magyar	szorend	ל ׳בָּרֵי	בָּרֵי ל׳
+ANTROP-001	lapon	H3824	teljes	magyar	szorend	ל ׳ישֶׁר	ישֶׁר ל׳
+ANTROP-001	lapon	H3824	teljes	magyar	szorend	ל ׳יֵהָפֵךְ ׳פ	יֵהָפֵךְ ל׳ פ׳
+ANTROP-001	lapon	H3824	teljes	magyar	szorend	׳ל מעם פנה	ל׳ פנה מעם
+ANTROP-001	lapon	H3824	teljes	magyar	szorend	ל ׳נתן לדרשׁ	נתן ל׳ לדרשׁ
+ANTROP-001	lapon	H3824	teljes	magyar	szorend	ל ׳על	על ל׳
+ANTROP-001	lapon	H3824	teljes	magyar	szorend	ל בתוך ׳שׁמר	שׁמר בתוך ל׳
+ANTROP-001	lapon	H3824	teljes	magyar	szorend	מל ׳סוּר	סוּר מל׳
+ANTROP-001	lapon	H3824	teljes	magyar	szorend	ל אל ׳השׁיב	השׁיב אל ל׳
+ANTROP-001	lapon	H3824	teljes	magyar	szorend	בלבב שׂם	שׂם בלבב
+ANTROP-001	lapon	H3824	teljes	magyar	szorend	לבב שׂם	שׂם לבב
+ANTROP-001	lapon	H3824	teljes	magyar	szorend	לֵבָב חֲכַם	חֲכַם לֵבָב
+ANTROP-001	lapon	H3824	teljes	magyar	igehely	23:14	Józs 23:14
+ANTROP-001	lapon	H3824	teljes	magyar	szorend	לְבָבִי וַתִּגְנֹב	וַתִּגְנֹב לְבָבִי
+ANTROP-001	lapon	H3824	teljes	magyar	igehely	11:2	1Kir 11:2
+ANTROP-001	lapon	H3824	teljes	magyar	igehely	20:7	20:5
+ANTROP-001	lapon	H3824	teljes	magyar	igehely	15:5	15:15
+ANTROP-001	lapon	H3824	teljes	magyar	szorend	ובכל־נפשׁ בכל־לבב	בכל־לבב ובכל־נפשׁ
+ANTROP-001	lapon	H3824	teljes	magyar	szorend	השׁמים לבב עד	עד לבב השׁמים
+ANTROP-001	lapon	H5397	5	angol	szorend	נְשָׁמָה כָּל נפשׁ	נפשׁ כָּל נְשָׁמָה
+ANTROP-001	lapon	H5397	4	angol	igehely	36:4	33:4
+ANTROP-001	lapon	H5397	sz5	magyar	szorend	נְשָׁמָה כָּל נפשׁ	נפשׁ כָּל נְשָׁמָה
+ANTROP-001	lapon	H5397	sz4	magyar	igehely	36:4	33:4
+ANTROP-001	lapon	H6921	5	angol	szorend	הַיָּם ׳פ ׳ק	פ׳ ק׳ הַיָּם
+ANTROP-001	lapon	H6921	teljes	magyar	szorend	הַיָּם ׳פ ׳ק	פ׳ ק׳ הַיָּם
+ANTROP-001	lapon	H7307	5	angol	szorend	אִמְרֵי לְרוּחַ נוֺאָשׁ	לְרוּחַ אִמְרֵי נוֺאָשׁ
+ANTROP-001	lapon	H7307	11	angol	szorend	ר ׳בְּעֹצֶם	בְּעֹצֶם ר׳
+ANTROP-001	lapon	H7307	13	angol	szorend	בֵּינֵיהֶם יָבֹא לֹא רוּחַ	רוּחַ לֹא יָבֹא בֵּינֵיהֶם
+ANTROP-001	lapon	H7307	19	angol	szorend	וגו בֵּין רָעָה ׳רוּחַ	רוּחַ רָעָה בֵּין וגו׳
+ANTROP-001	lapon	H7307	23	angol	szorend	אֶת־רוּחַ הֵעִיר	הֵעִיר אֶת־רוּחַ
+ANTROP-001	lapon	H7307	37	angol	szorend	לֵב נָכוֺן רוּחַ	לֵב רוּחַ נָכוֺן
+ANTROP-001	lapon	H7307	teljes	magyar	szorend	לֵב נָכוֺן רוּחַ	לֵב רוּחַ נָכוֺן
+ANTROP-001	lapon	H7307	teljes	magyar	szorend	אֶת־רוּחַ הֵעִיר	הֵעִיר אֶת־רוּחַ
+ANTROP-001	lapon	H7307	teljes	magyar	szorend	וגו בֵּין רָעָה ׳רוּחַ	רוּחַ רָעָה בֵּין וגו׳
+ANTROP-001	lapon	H7307	teljes	magyar	szorend	בֵּינֵיהֶם יָבֹא לֹא רוּחַ	רוּחַ לֹא יָבֹא בֵּינֵיהֶם
+ANTROP-001	lapon	H7307	teljes	magyar	szorend	ר ׳בְּעֹצֶם	בְּעֹצֶם ר׳
+ANTROP-001	lapon	H7307	teljes	magyar	szorend	אִמְרֵי לְרוּחַ נוֺאָשׁ	לְרוּחַ אִמְרֵי נוֺאָשׁ
+ANTROP-001	lapon	H7602	4	angol	szorend	שׁ ׳וְאֶל־מְקוֺמוֺ	וְאֶל־מְקוֺמוֺ שׁ׳
+ANTROP-001	lapon	H7602	sz4	magyar	szorend	שׁ ׳וְאֶל־מְקוֺמוֺ	וְאֶל־מְקוֺמוֺ שׁ׳

@@ -192,7 +192,7 @@ def kapu(s):
 
 
 README = '''
-**Magyar mért tanú (`NÉV_HU`): csak angol párral** (a gazda, 2026-12-24). Elfogadás feltétele, hogy ugyanennek a láncnak (a futásnak vagy a naplójának) legyen elfogadott, élő angol cseréje a `adat/bdb_szakaszok.tsv`-ben: ugyanaz a Strong, szakasz (`teljes` magyar cellánál a pár szakasza) és hely, ugyanaz a héber szó-, szám- és könyvnév-változás; egy angol sor egy magyar cellában egyszer pár. A magyar sor `indok`-ában: `par=<angol kulcs>#<k/n>#<sha1(regi TAB uj) első 12 jele>`; a kapu a jelet nem hiszi el, a feltételeket maga méri. Az angol sor álljon előbb. Okkód: `mert_par`. A visszajátszás és az utómérés a végső állapotot méri: visszavont vagy elbukó angol pár a magyar sort is hibának jelzi (előbb a magyart kell visszavonni, vagy az angolt újra beadni).
+**Magyar mért tanú (`NÉV_HU`): csak angol párral** (a gazda, 2026-12-24). Elfogadás feltétele, hogy ugyanennek a láncnak (a futásnak vagy a naplójának) legyen elfogadott, élő angol cseréje a `adat/bdb_szakaszok.tsv`-ben: ugyanaz a Strong, szakasz (`teljes` magyar cellánál a pár szakasza) és hely, ugyanaz a héber szó-, szám- és könyvnév-változás; egy angol sor egy magyar cellában egyszer pár. A magyar sor `indok`-ában: `par=<angol kulcs>#<k/n>#<sha1(regi TAB uj) első 12 jele>`; a kapu a jelet nem hiszi el, a feltételeket maga méri. Az angol sor álljon előbb. Okkód: `mert_par`. A visszajátszás és az utómérés a végső állapotot méri: visszavont vagy elbukó angol pár a magyar sort is hibának jelzi (előbb a magyart kell visszavonni, vagy az angolt újra beadni). A `BDB_VERS_IGEHELY_HU` ezen felül csak a zárt, egyenként átnézett lista (`egyenkent_atnezett.tsv`, F241-D86, F241-D96) „igazolt” során tanú, a mérésétől függetlenül; okkód: `mert_zart`.
 '''
 
 

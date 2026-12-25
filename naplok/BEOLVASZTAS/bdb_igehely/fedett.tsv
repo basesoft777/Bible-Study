@@ -1,4 +1,4 @@
-# proveniencia: scope=nem nyitott, de külön sorként sem írt jelöltek (KEZI sor fedi, nem olvasott cella) | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + adat/bdb_vers_jelentes.tsv@ccfcd3bdff38 + adat/bdb_forras_jelolt.tsv@94fe9346c1dd | ts=2026-12-24
+# proveniencia: scope=nem nyitott, de külön sorként sem írt jelöltek (KEZI sor fedi, nem olvasott cella) | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + adat/bdb_vers_jelentes.tsv@ccfcd3bdff38 + adat/bdb_forras_jelolt.tsv@94fe9346c1dd | ts=2026-12-25
 csoport	strong	sorszam	regi	uj	ok
 IG2	H0413	2	1 Samuel 3:22	Job 3:22	a KEZI sor fedi
 IG2	H0413	2	1 Samuel 5:26	Job 5:26	a KEZI sor fedi
@@ -16,6 +16,19 @@ IG2	H5750	4	Isaiah 4:18	Exod 4:18	a KEZI sor fedi
 IG2	H6440	5	Lev 13:14	Lev 13:41	a KEZI sor fedi
 IG2	H7704	19	5:4	2:4	a KEZI sor fedi
 IG2SZ	H8127	9	Song 5:15	Song 5:14	a KEZI sor fedi
+SZV	H0113	3	כָּל־הָאָרֶץ אֲרוֺן	אֲרוֺן כָּל־הָאָרֶץ	a KEZI sor fedi
+SZS	H0413	14	וְ֗֗֗עַל וְ֗֗֗עַל וְ֗֗֗עַל וְ֗֗֗אֶל וְ֗֗֗אֶל אֶל וַיַּמְלִכֵהוּ	וַיַּמְלִכֵהוּ אֶל וְ֗֗֗אֶל וְ֗֗֗אֶל וְ֗֗֗עַל וְ֗֗֗עַל וְ֗֗֗עַל	a KEZI sor fedi
+SZV	H1288	8	ברוך מברכך	מברכך ברוך	a KEZI sor fedi
+SZS	H1980	21	וִיְקַלֵּל הָ֗֗֗לוֺךְ הֹלֵךְ	הֹלֵךְ הָ֗֗֗לוֺךְ וִיְקַלֵּל	a KEZI sor fedi
+SZV	H1984	23	בָּאֱלִלִים הַמִּתְהַלֲלִים	הַמִּתְהַלֲלִים בָּאֱלִלִים	a KEZI sor fedi
+SZV	H3068	21	שׁלים יהוה	יהוה שׁלים	a KEZI sor fedi
+SZS	H4557	3	וגו דִּבְרֵי בְּמִסְפַּר הַמִּסְפָּר עָלָה ׳לֹא	לֹא עָלָה הַמִּסְפָּר בְּמִסְפַּר דִּבְרֵי וגו׳	a KEZI sor fedi
+SZV	H4672	5	שָׁלָוֺם כְּמוֺצֵאת בְעֵינָיו הָיִתִי אָז	אָז הָיִתִי בְעֵינָיו כְּמוֺצֵאת שָׁלָוֺם	a KEZI sor fedi
+SZV	H7451	14	רע אושׁ	אושׁ רע	a KEZI sor fedi
+SZS	H7451	24	רעה ראה	ראה רעה	a KEZI sor fedi
+SZV	H7965	6	לְמקֵשׁ ולשׁלומים	ולשׁלומים לְמקֵשׁ	a KEZI sor fedi
+SZV	H8138	7	וְהִשְׁתַּנִּית קוּמִי	קוּמִי וְהִשְׁתַּנִּית	a KEZI sor fedi
+BT2	H6299	8	מְּדוּיֵּי	פְּדוּיֵּי	a KEZI sor fedi
 KOT	H0834	teljes/forditas_hu	אֶתאֲֿשֶׁרלֿוֺ	אֶת־אֲשֶׁר־לוֺ	kettős fordítású szócikk `teljes` cellája: nem olvassa megjelenítő
 KOT	H0834	teljes/forditas_hu	מִכָּלאֲֿשֶׁרלְֿךָ	מִכָּל־אֲשֶׁר־לְךָ	kettős fordítású szócikk `teljes` cellája: nem olvassa megjelenítő
 KOT	H1980	teljes/forditas_hu	לֶךְלְֿךָאֶל	לֶךְ־לְךָ אֶל	kettős fordítású szócikk `teljes` cellája: nem olvassa megjelenítő

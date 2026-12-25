@@ -1,4 +1,4 @@
-# proveniencia: scope=zárás: vizsgált = talált + nyitott + jogos + kiesett | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/bdb_vers_jelentes.tsv@ccfcd3bdff38 + adat/forditasok.tsv@10107ce484ff | ts=2026-12-24
+# proveniencia: scope=zárás: vizsgált = talált + nyitott + jogos + kiesett | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/bdb_vers_jelentes.tsv@ccfcd3bdff38 + adat/forditasok.tsv@10107ce484ff | ts=2026-12-25
 # a könyv nélkül felismert és az újszövetségi hivatkozás nincs a vizsgáltak közt
 tetel	darab
 vizsgalt	15213

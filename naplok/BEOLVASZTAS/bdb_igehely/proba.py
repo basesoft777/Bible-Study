@@ -9,7 +9,8 @@ külön klónban. Lépések ennek friss másolatán (`…/proba9/klon`): a `tilt
 (tesztenként külön folyamat) és az `osszevet_ki235.py`. `--megall-hu`: a `hu_illeszt.py` után megáll (a `szotar_folt.py`
 bemenete).
 
-Törölni csak a `klon` mappát törli, és csak a `.ki235_proba` jelölőfájlos mappában. A munkafa e mappájának mai állapota
+A meglévő `klon` helyben áll vissza az alapra (új klón csak akkor készül, ha még nincs; a gép lemeze kevés), és csak a
+`.ki235_proba` jelölőfájlos mappában. A munkafa e mappájának mai állapota
 átmásolódik a klónba. Az eredeti repóba nem ír. Napló: `$KI235_SCRATCH/proba9.log`; a végén az elutasított sorok okkódonként,
 név szerint."""
 import collections
@@ -48,11 +49,18 @@ def klonoz():
     os.makedirs(MAPPA, exist_ok=True)
     if not os.path.isfile(JELOLO):
         raise SystemExit('HIBA: %s nem jelölőfájlos próbamappa: nem nyúlok hozzá' % MAPPA)
-    if os.path.exists(KLON):
-        shutil.rmtree(KLON)
-    subprocess.run(['git', 'clone', '-q', '--shared', ALAP, KLON], check=True)
+    if shutil.disk_usage(MAPPA).free < 4 << 30:
+        raise SystemExit('MEGÁLLT: 4 GB-nál kevesebb a szabad hely')
     fej = subprocess.run(['git', '-C', ALAP, 'rev-parse', 'HEAD'], capture_output=True, text=True, check=True).stdout.strip()
-    subprocess.run(['git', '-C', KLON, 'checkout', '-q', '--detach', fej], check=True)
+    if os.path.isdir(os.path.join(KLON, '.git')):
+        subprocess.run(['git', '-C', KLON, 'fetch', '-q', '--no-tags', ALAP, fej], check=True)
+        subprocess.run(['git', '-C', KLON, 'checkout', '-q', '-f', '--detach', fej], check=True)
+        subprocess.run(['git', '-C', KLON, 'clean', '-q', '-ffdx'], check=True)
+        allapot = subprocess.run(['git', '-C', KLON, 'status', '--porcelain'], capture_output=True, text=True, check=True).stdout
+        assert not allapot, allapot[:300]
+    else:
+        subprocess.run(['git', 'clone', '-q', '--shared', ALAP, KLON], check=True)
+        subprocess.run(['git', '-C', KLON, 'checkout', '-q', '--detach', fej], check=True)
     shutil.rmtree(os.path.join(KLON, REL))
     shutil.copytree(os.path.join(REPO, REL), os.path.join(KLON, REL), ignore=shutil.ignore_patterns('__pycache__'))
     return fej
