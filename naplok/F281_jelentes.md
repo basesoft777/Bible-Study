@@ -243,8 +243,8 @@ Proveniencia: scope=az ellenőr 8 tétele és a BDB-kártya angol szövege | for
 | 6. bezáruló szólap | javítva | ismeretlen szónál nyitva marad, ismertnél vált |
 | 7. magyar szöveg „(angol)” jellel | javítva | az ékezet nélküli magyar szót a Károli szókészlete ismeri fel |
 | 8. „Más szóra is használja” | javítva | az ugyanahhoz a magyar szóhoz kötött másik eredeti szó nem számít; H3220-nál H4417 eltűnt, H5210-nél „nincs adat” |
-| 9. angol a magyar BDB-kártyán (a szerkesztő lelete) | javítva | 159 üres magyar cella: 133 az előző szakasz folytatása, 25 szövege másik szakaszban áll, 1 pontnak nincs; H0595-ön angol 0; a BDB-kártyák jelölt angol részleteiből csak idézett bibliafordítás és könyvcím maradt, a Thayerrel együtt név szerinti listán (`angol_kivetel.tsv`, 83 sor); a kapu 256 kártyán a szótár öt egymást követő angol szavára is bukik |
+| 9. angol a magyar BDB-kártyán (a szerkesztő lelete) | javítva | 159 üres magyar cella: 133 az előző szakasz folytatása, 25 szövege másik szakaszban áll, 1 pontnak nincs; H0595-ön angol 0; a BDB-kártyák jelölt angol részleteiből csak idézett bibliafordítás és könyvcím maradt, a Thayerrel együtt név szerinti listán (`angol_kivetel.tsv`); a kapu 256 kártyán a szótár öt egymást követő angol szavára is bukik |
 
-Az élő próba a beépített böngészőben, helyi kiszolgálóról, asztali és 375 képpontos szélességen futott; konzolhiba 0. A képernyőképek (`kep_asztal.jpg`, `kep_telefon.jpg`) a javítás előtti állapotot mutatják. A kivonat a `pardes.db`-ből újraszámolva: folyamatban. A friss, független ellenőrzés hátravan.
+Az élő próba a beépített böngészőben, helyi kiszolgálóról, asztali és 375 képpontos szélességen futott; konzolhiba 0. A képernyőképek (`kep_asztal.jpg`, `kep_telefon.jpg`) a javítás előtti állapotot mutatják. A kivonat a `pardes.db`-ből újraszámolva: 0 eltérés (a futás időbélyegén kívül). A friss, független ellenőrzés hátravan.
 
 A szerkesztő próbája: a `naplok/f268_kiserlet/kiserlet.html` egyetlen önálló fájl (10,3 MB), kiszolgáló és hálózat nélkül nyílik telefonon is; nyilvános vagy privát címe nincs.
