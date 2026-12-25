@@ -1,11 +1,12 @@
 """proba.py — a KI23.5 próbamásolata: eldobható klónon a foltok, a beolvasztás és az utána futó lépések (F241).
 
-  python naplok/BEOLVASZTAS/bdb_igehely/proba.py [ALAP_GYOKER] [--megall-hu]
+  python naplok/BEOLVASZTAS/bdb_igehely/proba.py [ALAP_GYOKER] [--megall-hu] [--eredet]
 
 Az alap (`ALAP_GYOKER`, alapból `$KI235_SCRATCH/proba9/alap`) a mi águnk HEAD-je + a KI23.18 kódága sima merge-dzsel, egy
 külön klónban. Lépések ennek friss másolatán (`…/proba9/klon`): a `tilto_lekerult`, `mert_tanuk`, `beolvaszt_egyenkent`,
 `tesztek_varthato` (a beírás utáni várt értékek; igazolás: `folt/tesztek_varthato_igazolas.tsv`) folt,
-`beolvaszt` (próba, majd `--ir`), `eredet_lepes.py` (a `hu_illeszt` előtt: az a szakasztábla hash-ét rögzíti), `hu_illeszt.py`, a `szotar_hu_javitas` folt (előtte-utána a nem illő BDB-javítósorok száma),
+`beolvaszt` (próba, majd `--ir`), `--eredet` esetén `eredet_lepes.py` (a `hu_illeszt` előtt: az a szakasztábla hash-ét
+rögzíti; utána a `visszajatszas` és az `utomeres` piros, mert az `eredet` változása nincs a naplóban), `hu_illeszt.py`, a `szotar_hu_javitas` folt (előtte-utána a nem illő BDB-javítósorok száma),
 `bdb_vers_jelentes.py`; utána párhuzamosan az utómérés két módja, a `visszajatszas`, a `teszt_beolvaszto.py` minden tesztje
 (tesztenként külön folyamat) és az `osszevet_ki235.py`. `--megall-hu`: a `hu_illeszt.py` után megáll (a `szotar_folt.py`
 bemenete).
@@ -31,6 +32,7 @@ if hasattr(sys.stderr, 'reconfigure'):
 from kozos import ITT, REPO, SCRATCH, TS, tsv
 
 MEGALL_HU = '--megall-hu' in sys.argv[1:]
+EREDET = '--eredet' in sys.argv[1:]
 MAPPA = os.path.join(SCRATCH, 'proba9')
 KLON = os.path.join(MAPPA, 'klon')
 ALAP = next((os.path.abspath(a) for a in sys.argv[1:] if not a.startswith('--')), os.path.join(MAPPA, 'alap'))
@@ -112,7 +114,7 @@ def futtat():
         for n, lista in enumerate(listak):
             ir_(fut('beolvaszt --ir %d' % (n + 1), *(B + ['beolvaszt', lista, '--lanc', 'bdb_igehely', '--elutasitott',
                                                           '%s.%d' % (elut, n + 1), '--ir'])))
-        if ir_(fut('eredet_lepes', sys.executable, '-B', REL + '/eredet_lepes.py', KLON, '--alap', fej, '--ir')):
+        if EREDET and ir_(fut('eredet_lepes', sys.executable, '-B', REL + '/eredet_lepes.py', KLON, '--alap', fej, '--ir')):
             raise SystemExit('MEGÁLLT: az eredet-lépés')
         ir_(fut('hu_illeszt', sys.executable, '-B', 'eszkozok/bdb_jelolt/hu_illeszt.py', '--ts', TS))
         folt_elott = nem_illo()

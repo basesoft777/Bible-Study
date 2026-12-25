@@ -31,6 +31,7 @@ HAMART-001	gerinc	H0779	3	jel_nyitott	אָ֫רָהֿ	—	X4: rafe (elveszett kö
 HAMART-001	gerinc	H0779	hu teljes	jel_nyitott	אָ֫רָהֿ	—	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli
 HAMART-001	gerinc	H0779	3	szórend nyitott	אָרוֺתִיהָ וְאָרוֺתִ֫י,		csak Sefaria: írásjel a futamban
 HAMART-001	gerinc	H0779	3	szórend nyitott	אֹרוּ אוֺרוּ,		csak Sefaria: írásjel a futamban
+HAMART-001	gerinc	H2403	5	KI23.5 nyitott	בח ׳דבק	דבק בח׳	ellentmondó tanúvers: a megnevezett versben (2Kir 3:3) ugyanazok a szavak más sorrendben állnak
 HAMART-001	gerinc	H2403	5	KI23.5 nyitott	Isa 1:18	Amos 1:18	csak örökölt könyv vagy fejezet tér el: nem kiírt tanú
 HAMART-001	gerinc	H2403	5	igehely tanú nélkül	Job 14:23		eldöntetlen
 HAMART-001	gerinc	H2403	16	igehely tanú nélkül	16:8	3Móz 19:8	ellentmondó: a Sefaria mást, a vers a mait
@@ -520,6 +521,7 @@ HAMART-001	lapon	H6419	hu teljes	jel_nyitott	אֶליֿ	—	X4: rafe (elveszett 
 HAMART-001	lapon	H6419	hu teljes	jel_nyitott	׳הִתְפ	הִתְפ׳	N3: két-három betűs rövidítés, csak az olvasó szabálya — nincs tanú
 HAMART-001	lapon	H6419	hu teljes	jel_nyitott	אֶליֿ	—	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli
 HAMART-001	lapon	H6419	7	szórend nyitott	׳הִתְפ אֶליֿ ׳תפלה		ellentmondó
+HAMART-001	lapon	H6440	47	KI23.5 nyitott	אַבְרָהָם לִפְנֵי עֹמֵד	עֹמֵד לִפְנֵי אַבְרָהָם	ellentmondó tanúvers: a megnevezett versben (1Móz 18:22) ugyanazok a szavak más sorrendben állnak
 HAMART-001	lapon	H6440	5	KI23.5 nyitott	, 35	2Móz 34:35	csak örökölt könyv vagy fejezet tér el: nem kiírt tanú
 HAMART-001	lapon	H6440	3	igehely tanú nélkül	21:21	Ez 21:21	ellentmondó: a kiírt héber szó harmadik helyen áll
 HAMART-001	lapon	H6440	14	igehely tanú nélkül	1Chr 12:8	1Krón 12:9	a mű is ezt írja, a kiírt héber szó máshol áll

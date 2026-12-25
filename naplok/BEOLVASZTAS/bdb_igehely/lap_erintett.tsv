@@ -15,7 +15,6 @@ HAMART-001	gerinc	H0423	sz3	magyar	szorend	באלה בא	בא באלה
 HAMART-001	gerinc	H0423	sz3	magyar	igehely	Péld 29:23	Péld 29:24
 HAMART-001	gerinc	H2403	5	angol	szorend	ח ׳אחר הלך	הלך אחר ח׳
 HAMART-001	gerinc	H2403	5	angol	szorend	ח על ׳יסף	יסף על ח׳
-HAMART-001	gerinc	H2403	5	angol	szorend	בח ׳דבק	דבק בח׳
 HAMART-001	gerinc	H2403	5	angol	szorend	בח ׳הלך	הלך בח׳
 HAMART-001	gerinc	H2403	6	angol	szorend	ח ׳הִתְוַדָּה	הִתְוַדָּה ח׳
 HAMART-001	gerinc	H2403	6	angol	szorend	מן דאג	דאג מן
@@ -51,7 +50,6 @@ HAMART-001	gerinc	H2403	teljes	magyar	szorend	ח ׳הִתְוַדָּה	הִתְ
 HAMART-001	gerinc	H2403	teljes	magyar	szorend	מן דאג	דאג מן
 HAMART-001	gerinc	H2403	teljes	magyar	szorend	ח ׳אחר הלך	הלך אחר ח׳
 HAMART-001	gerinc	H2403	teljes	magyar	szorend	ח על ׳יסף	יסף על ח׳
-HAMART-001	gerinc	H2403	teljes	magyar	szorend	בח ׳דבק	דבק בח׳
 HAMART-001	gerinc	H2403	teljes	magyar	szorend	בח ׳הלך	הלך בח׳
 HAMART-001	gerinc	H2555	2	angol	szorend	ח ׳עֵד	עֵד ח׳
 HAMART-001	gerinc	H2555	2	angol	szorend	ח נְאוֺת ׳מַחֲשַׁכֵּי־אֶרֶץ מָֽלְאוּ	מָֽלְאוּ מַחֲשַׁכֵּי־אֶרֶץ נְאוֺת ח׳
@@ -253,7 +251,6 @@ HAMART-001	lapon	H6440	46	angol	szorend	בְּפָנֶיךָ אִישׁ יַעֲ�
 HAMART-001	lapon	H6440	46	angol	szorend	פְּנֵי מֵאֵת	מֵאֵת פְּנֵי
 HAMART-001	lapon	H6440	47	angol	szorend	לפני י הִקְרָה ׳כִּי	כִּי הִקְרָה י׳ לפני
 HAMART-001	lapon	H6440	47	angol	szorend	פ ׳לפני וַיַּצִּיגֵם	וַיַּצִּיגֵם לפני פ׳
-HAMART-001	lapon	H6440	47	angol	szorend	אַבְרָהָם לִפְנֵי עֹמֵד	עֹמֵד לִפְנֵי אַבְרָהָם
 HAMART-001	lapon	H6440	50	angol	szorend	לִפְנֵי הִשְׁתַּחֲוָה	הִשְׁתַּחֲוָה לִפְנֵי
 HAMART-001	lapon	H6440	50	angol	szorend	ל ׳עָבַד	עָבַד ל׳
 HAMART-001	lapon	H6440	52	angol	szorend	לפני ויצא בא	בא ויצא לפני
@@ -288,7 +285,6 @@ HAMART-001	lapon	H6440	teljes	magyar	szorend	י ׳לפני	לפני י׳
 HAMART-001	lapon	H6440	teljes	magyar	szorend	לְפָנַי עָֽלְתָה	עָֽלְתָה לְפָנַי
 HAMART-001	lapon	H6440	teljes	magyar	szorend	לפני י הִקְרָה ׳כִּי	כִּי הִקְרָה י׳ לפני
 HAMART-001	lapon	H6440	teljes	magyar	szorend	פ ׳לפני וַיַּצִּיגֵם	וַיַּצִּיגֵם לפני פ׳
-HAMART-001	lapon	H6440	teljes	magyar	szorend	אַבְרָהָם לִפְנֵי עֹמֵד	עֹמֵד לִפְנֵי אַבְרָהָם
 HAMART-001	lapon	H6440	teljes	magyar	szorend	בְּפָנֶיךָ אִישׁ יַעֲמֹד לֹא	לֹא יַעֲמֹד אִישׁ בְּפָנֶיךָ
 HAMART-001	lapon	H6440	teljes	magyar	szorend	פְּנֵי מֵאֵת	מֵאֵת פְּנֵי
 HAMART-001	lapon	H6440	teljes	magyar	igehely	16:10	16:11
