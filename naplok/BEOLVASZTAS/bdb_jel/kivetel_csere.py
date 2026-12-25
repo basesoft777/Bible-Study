@@ -39,7 +39,8 @@ NYITVA = [('H3334', '8', 'לִצָרָה pontozása', 'a döntés szerint nyitva
           ('H3051', '16', 'Ezra 7:4, 6 → Dan 7:4, 6 (és az együtt írandó helyek)', 'a 639ac83c5-ös KI23.5-listán fej_lep-re várt; a 8d0ada9f7-es lista már tartalmazza (itt nem próbált)'),
           ('H8130', '2', 'etióp jel helye', 'a Sefaria egyedül csak a D62-ben felsorolt sorokra elég, a jel áthelyezése nem ilyen; kapitányi döntés, 2026-12-25'),
           ('H5265', '10', 'szórend', 'a TAHOT sorrendje eltér, a D62 3. pontja szerint az ellentmondó tanú kizár; kapitányi döntés, 2026-12-25'),
-          ('H6808', '2', 'a „compare also );” / „vö. is );” mögül kiesett arab szó (Sefaria: „cf. also صَغِىَ”)', 'névvel nyitva; kapitányi döntés, 2026-12-25')]
+          ('H6808', '2', 'a „compare also );” / „vö. is );” mögül kiesett arab szó (Sefaria: „cf. also صَغِىَ”)', 'névvel nyitva; kapitányi döntés, 2026-12-25'),
+          ('H6307', '3', 'magyar: hamis „[…]” jel („az arab […] földrajz”)', 'a jel téves (dd1db877a), a törlés a mai kapun tanú nélkül nem írható; kiadás utánra')]
 def alakja(szoveg, regi):
     """A `regi` tényleges alakja a cellában (a pontozás jelsorrendjétől függetlenül)."""
     if regi in szoveg:

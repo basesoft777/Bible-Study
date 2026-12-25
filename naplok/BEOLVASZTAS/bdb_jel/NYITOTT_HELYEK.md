@@ -1,4 +1,4 @@
-**A kapitány döntött (2026-12-25): H6808 sz2 és H6307 sz3 beírható, H8130 sz2 és H5265 sz10 névvel nyitva marad. A H6808 átmegy a kapun; a H6307-nek a mai kapun nincs útja.**
+**A kapitány döntött (2026-12-25): a H6808 sz2 magyar sora beírható, és a kapun átmegy; a H6307 sz3, a H8130 sz2 és a H5265 sz10 névvel nyitva marad.**
 
 # F241 KI23.7 — a négy nyitott hely (claude-opus-5-6, 2026-12-25)
 
@@ -17,5 +17,5 @@
 
 ## A döntés után (szövege: `~/.pardes/briefek/KI23_7_dontesek.md`)
 - **H6808 sz2, magyar: beírható, a kapun átmegy.** Próba a KI23.5 előtti táblán: a lista 293 sor, 0 elutasított. A mérés gépi úton nem talált angol párt, ezért a pár név szerint van megadva (`kieses_proba_meres.py` `NEV_SZERINTI_PAR`, egyetlen elem). A mappában álló lista még a 292 soros; a lánc írja újra. A „vö. is );” mögötti szó névvel nyitva.
-- **H6307 sz3, magyar: a törlés eldöntve, de nem beírható.** Visszavonható naplósora nincs (a jel a napló alapja előtt került be), cserének nincs elfogadott tanúja: `tanu_nelkul: nincs számító igazolás`. A BDB saját szövege nem számít tanúnak, a Sefaria-archívumban a szócikk nem áll. A szabályos út a kapu bővítése (egyelemű, lenyomattal rögzített lista a visszavont angol jel magyar párjára); ehhez külön döntés kell.
+- **H6307 sz3, magyar: névvel nyitva.** Indok: „a jel téves (dd1db877a), a törlés a mai kapun tanú nélkül nem írható; kiadás utánra”. Visszavonható naplósora nincs, cserének nincs számító tanúja (`tanu_nelkul: nincs számító igazolás`); a kapu nem kap egyelemű kivételt (KI16-K). A korábbi „beírható” döntést a kapitány erre a helyre visszavonta.
 - **H8130 sz2, H5265 sz10: névvel nyitva** (`csere/ki23_7_nyitva.tsv`).

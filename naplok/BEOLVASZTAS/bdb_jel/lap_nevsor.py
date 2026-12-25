@@ -30,9 +30,9 @@ if hasattr(sys.stderr, 'reconfigure'):
 EN, FO = 'adat/bdb_szakaszok.tsv', 'adat/forditasok.tsv'
 REL = 'naplok/BEOLVASZTAS'
 LAPOK = ('HAMART-001', 'ISTENTISZT-001', 'TEREMT-001', 'ANTROP-001')
-NEVES = [('H6307', 'sz3', 'hamis „[…]” jel: törlése kapitányi döntéssel beírható, a kapun ma nem megy be')]
+NEVES = []
 # ezek a csere/ki23_7_nyitva.tsv-ből jönnek a táblába (a döntés utáni okkal); a „Megnevezett helyek” is onnan veszi őket
-NEVES_NYITVA = ('H8130', 'H6808', 'H5265')
+NEVES_NYITVA = ('H6307', 'H8130', 'H6808', 'H5265')
 # (strong, a vers-hivatkozás sorszáma a bdb_vers_jelentes.tsv-ben — nem szakaszszám —, a szótárban álló, helyes) — az OLVASAS_70 nyolc téves sora
 TEVES = [('H0269', '35', '5:12', '5:1'), ('H1431', '58', '5:15', '5:13'), ('H3045', '107', '13:14', '13:4'), ('H4671', '7', '13:8', '13:3'),
          ('H6440', '26', '35:29', '34:29'), ('H6440', '27', '35:35', '34:35'), ('H8127', '53', '5:15', '5:14'), ('H8382', '5', '5:2', '4:2')]
