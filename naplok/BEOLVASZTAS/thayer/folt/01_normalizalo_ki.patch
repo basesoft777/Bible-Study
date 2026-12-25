@@ -291,15 +291,7 @@ index 660fb137a..40f72ad9f 100644
      python eszkozok/folt_szamlalo.py --lista
  
  Mit nem mér: a minta az ok jellegzetes alakját keresi; a számláló nem bizonyítja, hogy a forma minden előfordulása
-@@ -63,5 +63,7 @@ def b78(gy):
-     fej = sorok[0]
-     for s in sorok[1:]:
-         r = dict(zip(fej, s))
-+        if r['szotar'] == 'Thayer':     # a Thayer-sort a lap már nem alkalmazza: ami a táblában maradt, az sem javít
-+            continue
-         jav[(r['szotar'], r['strong'], r['kulcs'])].append((r['hibas_alak'], r['javitott_alak']))
-     return jav
-@@ -83,36 +83,10 @@ def bdb_hu(gy):
+@@ -83,36 +83,9 @@ def bdb_hu(gy):
      return {(s[i_st], s[i_sz]): javit(jav, ('BDB', s[i_st], s[i_sz]), s[i_hu]) for s in sorok[1:] if len(s) > i_hu}
  
  
@@ -331,9 +323,9 @@ index 660fb137a..40f72ad9f 100644
  def thayer_hu(gy):
 -    """{(strong, 'sz<n>'): magyar szöveg a B78 cseréivel, majd a Thayer-normalizálóval} (a `forditasok.tsv` Thayer
 -    `sz<n>` sorai; a normalizáló a B78 UTÁN, mint a lapgen `thayer_fa`; `--nyers`-sel, ill. hiányzó modulnál nyers)."""
-+    """{(strong, 'sz<n>'): magyar szöveg a B78 cseréivel} (a `forditasok.tsv` Thayer `sz<n>` sorai; a Thayer javításai
-+    a forrásszövegbe olvadtak, F241-KI23.4)."""
-     jav = b78(gy)
++    """{(strong, 'sz<n>'): a `forditasok.tsv` Thayer `sz<n>` sorainak magyar szövege}. A Thayer javításai a forrásszövegbe
++    olvadtak (F241-KI23.4); a javítótáblában maradt Thayer-sort a lap sem alkalmazza."""
+-    jav = b78(gy)
 -    norm = _normalizalo(gy)
      sorok = tsv(os.path.join(gy, 'adat', 'forditasok.tsv'))
      fej = sorok[0]
@@ -341,7 +333,8 @@ index 660fb137a..40f72ad9f 100644
 @@ -122,7 +96,7 @@ def thayer_hu(gy):
              continue
          st = r['strong'] if re.match(r'^G\d{4}$', r['strong']) else 'G%04d' % int(r['strong'][1:])
-         hu = javit(jav, ('Thayer', st, r['jelentes_szam']), r.get('forditas_hu') or '')
+-        hu = javit(jav, ('Thayer', st, r['jelentes_szam']), r.get('forditas_hu') or '')
++        hu = r.get('forditas_hu') or ''
 -        ki[(st, r['jelentes_szam'])] = str(norm(hu)) if norm and hu else hu
 +        ki[(st, r['jelentes_szam'])] = hu
      return ki

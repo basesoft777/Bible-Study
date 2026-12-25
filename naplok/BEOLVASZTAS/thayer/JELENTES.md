@@ -162,7 +162,9 @@ Minden maradék név szerinti nyitott tétel:
 
 - **ANTROP-001, három hely** (kiadás utánra): G4151 sz6 (a nyers lexikonból egy vessző hiányzik), G4151 sz13 és G4152 sz7 (üres zárójel, a nyers forrásban is üres).
 - **HAMART-001, G2671 sz2:** az angol szakasz „Verfiuchung” elírása (`nyitott_nev_szerint.tsv`, `ang-01`).
-- **G2882 sz2 és G2899 sz2, „,;”:** a beírás után a magyarban újra látszik (a mai lapot javító F0.70 sort a 02. folt kiveszi); `teszt_nyersjel_meres.py` ezért bukik.
+- **G2882 sz2 és G2899 sz2:** a kiesett elem (146 B.C.; „Hem of Garment”) mindkét nyelvben hiányzik, az angolban a „, ;” marad; a magyar a mai javítást átvette (3369 csere).
+- **G1105 sz2, G1188 sz2, G4750 sz3:** a vak ítélettel elutasított javítósor a táblában marad, de a lap a beírás után a javítás előtti alakot mutatja.
+- **E51:** a teljes `push_elott.py` és az E2–E39 a beírt állapoton emiatt bukik (számláló-mérések); az E5 és a `teszt_nyersjel_meres.py` javítva.
 - **Öt számláló (E51):** újramérés egyszer, az utolsó lista után (szál jelentése, 3/b 8/b).
 - **A minőségőr új alapja:** a `rogzit` szűkítése külön PR (3/b 8. lépés).
 - **A 10. és a 16. folt** a gyűjtőág mai fején nem megy fel; újrakészítés a #1524 után.
