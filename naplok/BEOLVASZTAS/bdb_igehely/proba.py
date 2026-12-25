@@ -3,7 +3,8 @@
   python naplok/BEOLVASZTAS/bdb_igehely/proba.py [ALAP_GYOKER] [--megall-hu]
 
 Az alap (`ALAP_GYOKER`, alapból `$KI235_SCRATCH/proba9/alap`) a mi águnk HEAD-je + a KI23.18 kódága sima merge-dzsel, egy
-külön klónban. Lépések ennek friss másolatán (`…/proba9/klon`): a `tilto_lekerult`, `mert_tanuk`, `beolvaszt_egyenkent` folt,
+külön klónban. Lépések ennek friss másolatán (`…/proba9/klon`): a `tilto_lekerult`, `mert_tanuk`, `beolvaszt_egyenkent`,
+`tesztek_varthato` (a beírás utáni várt értékek; igazolás: `folt/tesztek_varthato_igazolas.tsv`) folt,
 `beolvaszt` (próba, majd `--ir`), `hu_illeszt.py`, a `szotar_hu_javitas` folt (előtte-utána a nem illő BDB-javítósorok száma),
 `bdb_vers_jelentes.py`; utána párhuzamosan az utómérés két módja, a `visszajatszas`, a `teszt_beolvaszto.py` minden tesztje
 (tesztenként külön folyamat) és az `osszevet_ki235.py`. `--megall-hu`: a `hu_illeszt.py` után megáll (a `szotar_folt.py`
@@ -103,7 +104,7 @@ def futtat():
             if ir_(fut('folt ' + p, 'git', 'apply', '--whitespace=nowarn', '%s/folt/%s.patch' % (REL, p))) and kotelezo:
                 raise SystemExit('MEGÁLLT: a folt nem illik: ' + p)
         alap_illo = nem_illo()
-        for p in ['tilto_lekerult', 'mert_tanuk', 'beolvaszt_egyenkent']:
+        for p in ['tilto_lekerult', 'mert_tanuk', 'beolvaszt_egyenkent', 'tesztek_varthato']:
             folt(p)
         if ir_(fut('beolvaszt (próba)', *(B + ['beolvaszt', listak[0], '--lanc', 'bdb_igehely', '--elutasitott',
                                                elut + '.proba']))) == 2:

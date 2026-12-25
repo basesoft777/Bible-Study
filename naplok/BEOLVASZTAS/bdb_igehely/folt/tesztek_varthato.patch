@@ -1,0 +1,601 @@
+diff --git a/eszkozok/bdb_jelolt/teszt_bont.py b/eszkozok/bdb_jelolt/teszt_bont.py
+index 3c9556d..35e6bd3 100644
+--- a/eszkozok/bdb_jelolt/teszt_bont.py
++++ b/eszkozok/bdb_jelolt/teszt_bont.py
+@@ -251,6 +251,8 @@ class NaplozottJavitasok(unittest.TestCase):
+                 ('H7843', '2', 'Ethiopic', 'Ethiopic […]'), ('H7843', '2', 'Arabic', 'Arabic […]'),
+                 ('H6310', '25', 'מֻּמֵּהּ', 'פֻּמֵּהּ'),
+                 ('H6588', '11', 'יִמַּמְּאוּ', 'יִפַּמְּאוּ')}       # ma יִטַּמְּאוּ, két tanúval (listak/ellenori_kor_tiltott.tsv)
++    # F241-KI23.5: a naplózott alakot a csere-lista tovább javította: {sor: a mai alak, amelynek állnia kell}
++    KI235_FELULIRT = {('H4803', '7', '9:33,', '9:3,'): 'Ezek 21:33, + Ezek 21:20'}     # ki23_5.tsv: Ezra 9:3 → Ezek 21:33
+ 
+     @classmethod
+     def setUpClass(cls):
+@@ -281,7 +283,22 @@ class NaplozottJavitasok(unittest.TestCase):
+             lista = self.nyitott.get((s['strong'], s['sorszam']), [])
+             if not any(alak in vaz(t) for t in NY.javitott_valtozatok(szoveg, lista)):
+                 hianyzik.add((s['strong'], s['sorszam'], s['forras_alak'], s['javitott_alak']))
+-        self.assertEqual(hianyzik, self.FELULIRT)
++        self.assertEqual(hianyzik, self.FELULIRT | set(self.KI235_FELULIRT))
++        for (strong, szakasz, _f, _j), mai in self.KI235_FELULIRT.items():
++            self.assertIn(mai, self.tab[(strong, szakasz)]['szoveg'], '%s sz%s' % (strong, szakasz))
++
++    def test_a_ki235_altal_atirt_nyitott_helyek(self):
++        hu = self._magyar()
++        for nyelv, strong, szakasz, _mai, uj, eltunt, _nyitott, sor in NY.KI235:
++            if nyelv == 'angol':
++                r = self.tab[(strong, szakasz)]
++                szoveg = ' '.join(y for y in (r['jel'], r['szoveg']) if y)
++            else:
++                szoveg = hu.get((strong, szakasz), hu.get((strong, 'sz' + szakasz)))
++            hol = '%s %s %s (ki23_5.tsv %s)' % (nyelv, strong, szakasz, sor)
++            self.assertIn(uj, szoveg, hol)
++            # számra végződő eltűnt alak hosszabb számban nem számít
++            self.assertNotRegex(szoveg, re.escape(eltunt) + (r'(?!\d)' if eltunt[-1].isdigit() else ''), hol)
+ 
+     def test_a_nyitott_cserek_a_mai_alakkal_allnak(self):
+         for (strong, szakasz), lista in self.nyitott.items():
+@@ -289,10 +306,15 @@ class NaplozottJavitasok(unittest.TestCase):
+             for d in lista:
+                 self.assertIn(d['mai_alak'], ' '.join(y for y in (sor['jel'], sor['szoveg']) if y), '%s sz%s' % (strong, szakasz))
+ 
+-    def test_a_nyitott_magyar_cserek_a_mai_alakkal_allnak(self):
++    @staticmethod
++    def _magyar():
+         with open(os.path.join(GYOKER, 'adat', 'forditasok.tsv'), encoding='utf-8', newline='') as f:
+             s = [x.rstrip('\r').split('\t') for x in f.read().split('\n') if x and not x.startswith('#')]
+-        hu = {(d['strong'], d['jelentes_szam']): d['forditas_hu'] for d in (dict(zip(s[0], x)) for x in s[1:]) if d['szotar'] == 'BDB'}
++        return {(d['strong'], d['jelentes_szam']): d['forditas_hu']
++                for d in (dict(zip(s[0], x)) for x in s[1:]) if d['szotar'] == 'BDB'}
++
++    def test_a_nyitott_magyar_cserek_a_mai_alakkal_allnak(self):
++        hu = self._magyar()
+         for (strong, szakasz), lista in NY.cserek('magyar').items():
+             szoveg = hu.get((strong, szakasz), hu.get((strong, 'sz' + szakasz)))
+             self.assertIsNotNone(szoveg, '%s %s' % (strong, szakasz))
+diff --git a/eszkozok/teszt_bdb_egyreteg.py b/eszkozok/teszt_bdb_egyreteg.py
+index 197a613..587f2df 100644
+--- a/eszkozok/teszt_bdb_egyreteg.py
++++ b/eszkozok/teszt_bdb_egyreteg.py
+@@ -179,8 +179,17 @@ class RegiMegjelenites(unittest.TestCase):
+                  if (ny, st, n) not in cellak and self._atirna(ny, st, t)]
+         self.assertEqual(rossz, [])
+ 
++    # F241-KI23.5 (ki23_5.tsv SZ2 H3967 sz4, SZS H5920 sz45): a tanúval megerősített rendben a régi szórendpár még
++    # illeszkedne, ezért a hely név szerint, a teljes szókapcsolathoz kötve áll: {cella: (mai szókapcsolat, a pár találata)}
++    KI235_REND = {
++        **{k: ('כְּלֵי כֶסֶף מֵאָה לְכִּכָּרִים', 'כֶסֶף מֵאָה') for k in (
++            ('angol', 'H3967', '4'), ('magyar', 'H3967', 'sz4/forditas_hu'), ('magyar', 'H3967', '4/szakasz_hu'))},
++        **{k: ('אל ֗֗֗ אל ֗֗֗ על', 'אל ֗֗֗ על') for k in (
++            ('angol', 'H5920', '45'), ('magyar', 'H5920', 'sz45/forditas_hu'), ('magyar', 'H5920', '45/szakasz_hu'))}}
++
+     def test_a_sorrend_parok_a_szovegben_allnak(self):
+         rossz = []
++        igazolt = []
+         for ny, st, n, t in self.cellak:
+             parok = self.parok['heber_sorrend'].get(st, [])
+             for i, e, _cel in self.A._sorrend_menet(t, parok):
+@@ -188,8 +197,14 @@ class RegiMegjelenites(unittest.TestCase):
+                 kesz = any(k < e and i < k + len(c) for _r, c in parok
+                            for k in [m.start() for m in re.finditer('(?=%s)' % re.escape(c), t)])
+                 if not kesz and not self._nyitott_helyen(ny, st, t, i, e):
+-                    rossz.append((ny, st, n, t[i:e]))
++                    mondat, talalat = self.KI235_REND.get((ny, st, n), (None, None))
++                    k = t.find(mondat) if mondat else -1
++                    if t[i:e] == talalat and t.count(mondat) == 1 and k <= i and e <= k + len(mondat):
++                        igazolt.append((ny, st, n))
++                    else:
++                        rossz.append((ny, st, n, t[i:e]))
+         self.assertEqual(rossz, [])
++        self.assertEqual(sorted(igazolt), sorted(self.KI235_REND), 'elavult KI235_REND tétel')
+ 
+     def test_a_betujavitas_a_szovegben_all(self):
+         rossz = []
+@@ -236,6 +251,13 @@ class EllenoriKor(unittest.TestCase):
+     VERS_SZERINT = {('H3486', '2'), ('H3856', '6'), ('H4480', '9'), ('H4480', '14'), ('H4480', '39'), ('H4709', '6'),
+                     ('H4839', '2'), ('H5384', '2'), ('H6307', '2'), ('H6631', '4')}
+     BETU_IS = {'H4709', 'H6307'}                 # itt az igazolt betű is változik, a többinél csak a sorrend és a szóköz
++    # F241-KI23.5: a lista sorai, amelyek helyét a ki23_5.tsv tovább javította: {(lista, kulcs): (új alak, eltűnt alak)}
++    KI235 = {
++        (OSSZEVETES_LISTA, 'strong=H5057|sorszam=6'): ('1Chr 12:28', '1Chr 12:27'),          # IG2K H5057: héber számozás
++        (OSSZEVETES_LISTA, 'strong=H8193|sorszam=4'):                                        # SZ2 H8193: szórend
++            ('קָרַץ שׂ׳ Prov 16:30', 'שׂ ׳קָרַץ'),
++        (OSSZEVETES_LISTA, 'szotar=BDB|strong=H8193|entry_id=H8193|jelentes_szam=teljes|mezo=forditas_hu'):
++            ('קָרַץ שׂ׳ Péld 16:30', 'שׂ ׳קָרַץ')}
+     JAVITOTABLAS = {('H7230', '3', '3Móz 27:16', 'Ez 27:16'), ('H7243', '4', 'Ezsd 10:14', 'Ez 10:14'),
+                     ('H8045', '6', '2Kir 14:16', '2Sám 14:16')}
+ 
+@@ -258,12 +280,21 @@ class EllenoriKor(unittest.TestCase):
+         return self.hu[(k['strong'], k['jelentes_szam'])]
+ 
+     def test_a_javitott_alak_all_a_rossz_nem(self):
++        felhasznalt = set()
+         for rel, db, lista in self.listak:
+             self.assertEqual(len(lista), db, rel)
+             for r in lista:
+                 t = nfd(self._cella(r))
+-                self.assertIn(nfd(r['uj']), t, r['kulcs'])
++                if (rel, r['kulcs']) in self.KI235:
++                    uj, eltunt = self.KI235[(rel, r['kulcs'])]
++                    felhasznalt.add((rel, r['kulcs']))
++                    self.assertNotIn(nfd(r['uj']), t, 'elavult KI235 tétel: ' + r['kulcs'])
++                    self.assertIn(nfd(uj), t, r['kulcs'])
++                    self.assertNotIn(nfd(eltunt), t, r['kulcs'])
++                else:
++                    self.assertIn(nfd(r['uj']), t, r['kulcs'])
+                 self.assertNotIn(nfd(r['regi']), t, r['kulcs'])
++        self.assertEqual(felhasznalt, set(self.KI235))
+ 
+     def test_vers_szerinti_lista_zart(self):
+         lista = next(x for rel, _db, x in self.listak if rel == self.VERS_LISTA)
+diff --git a/eszkozok/teszt_bdb_nyitott_seged.py b/eszkozok/teszt_bdb_nyitott_seged.py
+index 9aed03c..ef4d632 100644
+--- a/eszkozok/teszt_bdb_nyitott_seged.py
++++ b/eszkozok/teszt_bdb_nyitott_seged.py
+@@ -15,6 +15,90 @@ if hasattr(sys.stderr, 'reconfigure'):
+ NYITOTT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        'naplok', 'BEOLVASZTAS', 'bdb_pr', 'nyitott_cserek.tsv')
+ 
++# F241-KI23.5: a nyitott lista (befagyott napló) azon sorai, amelyek helyét a `bdb_igehely/csere/ki23_5.tsv` átírta.
++# (nyelv, strong, szakasz, a lista mai_alak-ja, az új alak a cellában, az eltűnt alak, még nyitott-e, a csere fájlsora)
++# A nem nyitott sor kikerül a nyitott listából (nincs rá mentesség); a nyitott a `mai_alak` helyén az új alakot viseli.
++KI235 = (
++    ('angol', 'H0220', '2', '(כלבֿהמה)',
++     '(כל־בהמה)', '(כלבֿהמה)', False, '4952'),
++    ('angol', 'H4136', '9', 'אלמֿול וְאַליִֿרְעוּ, Josh 8:33',
++     'אל־מול וְאַליִֿרְעוּ, Josh 8:33', 'אלמֿול', True, '3169'),
++    ('angol', 'H8548', '8', 'Neh 10:35',
++     'Neh 10:34', 'Neh 10:35', False, '1448'),
++    ('magyar', 'H1961', 'teljes', '20:25;',
++     '20:26;', '20:25;', False, '5673'),
++    ('magyar', 'H4428', 'teljes', '14:7',
++     '1Móz 36:31', '1Móz 14:7', False, '6390'),
++    ('magyar', 'H6083', 'teljes', '1:7;',
++     'Sof 1:17;', 'Sof 1:7;', False, '6764'),
++    ('magyar', 'H4148', '4', 'חכמה ומ׳ Ez',
++     'חכמה ומ׳ Péld 1:2', 'חכמה ומ׳ Ez', False, '6289'),
++    ('magyar', 'H4306', '2', '1Krón',
++     '2Krón 6:26', '1Krón 6:26', False, '6312'),
++    ('magyar', 'H6213', '33', '17:28;',
++     '2Sám 17:23;', '2Sám 17:28;', False, '6778'),
++    ('magyar', 'H6213', '38', '4:36',
++     '4Móz 4:26', '4Móz 4:36', False, '6781'),
++    ('magyar', 'H3117', '24', '29:10',
++     '29:20 (E)', '29:10', False, '5951'),
++    ('magyar', 'H3117', '45', '20:2',
++     'לַיּ׳ 30:2', 'לַיּ׳ 20:2', False, '5953'),
++    ('magyar', 'H1004', '4', '1:7;',
++     'Én 1:17;', 'Én 1:7;', False, '5522'),
++    ('magyar', 'H3027', '7', '21:9',
++     '3Móz 21:19', '3Móz 21:9', False, '5911'),
++    ('magyar', 'H3027', '28', '11:4;',
++     '11:14;', '11:4;', False, '5916'),
++    ('magyar', 'H1980', '8', '23:17;',
++     '1Sám 23:27;', '1Sám 23:17;', False, '5693'),
++    ('magyar', 'H1980', '17', '14:3',
++     'Hós 14:7', 'Hós 14:3', False, '5695'),
++    ('magyar', 'H1980', '33', '29:8; קֹדֵר אֵלֵךְ',
++     '29:3; קֹדֵר אֵלֵךְ', '29:8; קֹדֵר אֵלֵךְ', False, '5698'),
++    ('magyar', 'H7725', '13', '15:9',
++     'Jer 15:19', 'Jer 15:9', False, '7074'),
++    ('magyar', 'H2091', '8', '28:29',
++     '1Krón 28; 29 (Dávid', '1Krón 28:29', False, '5230'),
++    ('magyar', 'H1320', '5', '1Kir',
++     '2Kir 4:34', '1Kir 4:34', False, '5569'),
++    ('magyar', 'H3789', '8', 'אֶתהָֿאָרֶץ Bír',
++     'אֶת־הָאָרֶץ Józs', 'אֶתהָֿאָרֶץ', False, '6151, 6152'),
++    ('magyar', 'H8337', '10', '29:27.',
++     '2Krón 29:17.', '2Krón 29:27.', False, '7199'),
++    ('magyar', 'H8415', '9', '2. 5. örvény (si vera lectio): הָאָרֶץ תְּהוֺמוֺת',
++     '2. 5. örvény (si vera lectio): תְּהוֺמוֺת הָאָרֶץ', 'הָאָרֶץ תְּהוֺמוֺת', False, '9922'),
++    ('magyar', 'H2574', '2', '47:48',
++     'Ez 47; 48 is:', 'Ez 47:48', False, '5233'),
++    ('magyar', 'H5518', '5', 'Ez',
++     '2Móz 27:3', 'Ez 27:3', False, '6641'),
++    ('magyar', 'H8213', '5', '16:9',
++     'Péld 16:19', 'Péld 16:9', False, '7179'),
++    ('magyar', 'H5619', '5', 'Ez',
++     '2Móz 19:13', 'Ez 19:13', False, '6653'),
++    ('magyar', 'H0819', '3', '32:23;',
++     '33:23;', '32:23;', False, '5486'),
++    ('magyar', 'H4726', '5', 'Ez',
++     'Zak 13:1', 'Ez 13:1', False, '6432'),
++    ('magyar', 'H5197', '7', '2Móz',
++     'Ez 21:2', '2Móz 21:2', False, '6560'),
++    ('magyar', 'H5377', '5', '1:7 [BDB: Abd 3:7]; אַליַֿשִּׁאֲךָ',
++     '1:7 [BDB: Abd 3:7]; אַל־יַשִּׁאֲךָ', 'אַליַֿשִּׁאֲךָ', False, '9033'),
++    ('magyar', 'H4803', '7', '9:20',
++     'Ez 21:33, + Ez 21:20', 'Ezsd 9:20', False, '5109'),
++    ('magyar', 'H6622', '2', '40:41',
++     '1Móz 40; 41 (', '1Móz 40:41', False, '5235'),
++    ('magyar', 'H8539', '3', '2Móz',
++     'Préd 5:7', '2Móz 5:7', False, '7244'),
++    ('magyar', 'H5456', '2', '44:46)',
++     'Ézs 44; 46)', 'Ézs 44:46)', False, '5234'),
++    ('magyar', 'H7689', '2', 'שַׂגִּיאכֹֿח 37:24.',
++     'שַׂגִּיאכֹֿח 37:23.', '37:24', True, '10037'),
++    ('magyar', 'H0220', '2', '(כלבֿהמה)',
++     '(כל־בהמה)', '(כלבֿהמה)', False, '10019'),
++    ('magyar', 'H8548', 'teljes', 'Neh 10:35',
++     'Neh 10:34', 'Neh 10:35', False, '7248'),
++)
++
+ 
+ def cserek(nyelv):
+     """{(strong, szakasz): [sor-dict]} a nyitott listából; `nyelv`: „angol” | „magyar”."""
+@@ -22,10 +106,24 @@ def cserek(nyelv):
+         s = [x.rstrip('\r') for x in f.read().split('\n') if x and not x.startswith('#')]
+     fej = s[0].split('\t')
+     ki = collections.defaultdict(list)
++    atirt = {(x[0], x[1], x[2], x[3]): x for x in KI235}
++    if len(atirt) != len(KI235):
++        raise AssertionError('KI235: ismételt sor')
++    talalt = set()
+     for x in s[1:]:
+         d = dict(zip(fej, x.split('\t')))
+-        if d['nyelv'] == nyelv:
+-            ki[(d['strong'], d['szakasz'])].append(d)
++        if d['nyelv'] != nyelv:
++            continue
++        k = (nyelv, d['strong'], d['szakasz'], d['mai_alak'])
++        if k in atirt:
++            talalt.add(k)
++            if not atirt[k][6]:
++                continue
++            d['mai_alak'] = atirt[k][4]
++        ki[(d['strong'], d['szakasz'])].append(d)
++    elavult = sorted(k for k in atirt if k[0] == nyelv and k not in talalt)
++    if elavult:
++        raise AssertionError('KI235: nincs ilyen sor a nyitott listában: %r' % elavult)
+     return ki
+ 
+ 
+diff --git a/eszkozok/teszt_folt_szamlalo.py b/eszkozok/teszt_folt_szamlalo.py
+index 9a0e448..e2e5220 100644
+--- a/eszkozok/teszt_folt_szamlalo.py
++++ b/eszkozok/teszt_folt_szamlalo.py
+@@ -278,6 +278,122 @@ class KonyvfeloldasSzukitAdatTeszt(unittest.TestCase):
+ class KonyvfeloldasNyitottTeszt(unittest.TestCase):
+     """F241 (DT1165 (a) kiterjesztése, DT1166): a 7 javított tétel kiesik a számlálóból, a H5462 név szerint nyitott."""
+ 
++    # F241-KI23.5: a hibás hivatkozást a csere-lista (bdb_igehely/csere/ki23_5.tsv, a megjegyzésben a fájlsora) átírta,
++    # ezért a hely kiesik: 20 a név szerint nyitott helyekből, 89 a besorolatlan kivételsorokból
++    KI235_NYITOTT = {
++        'H0490 Job 27:18',                       # ki23_5.tsv 5436
++        'H0834 Ruth 2:29',                       # ki23_5.tsv 5108
++        'H0834 Ruth 9:1',                        # ki23_5.tsv 5107
++        'H1961 Hosea 2:33',                      # ki23_5.tsv 5682
++        'H1984 Prov 12:18',                      # ki23_5.tsv 5702
++        'H2091 1 Chronicles 28:29',              # ki23_5.tsv 5230
++        'H2094 Eccl 12:2',                       # ki23_5.tsv 5229
++        'H2549 Lev 5:6',                         # ki23_5.tsv 5806
++        'H2574 Ezekiel 47:48',                   # ki23_5.tsv 5233
++        'H3117 Haggai 1:18',                     # ki23_5.tsv 5949
++        'H4803 Ezra 9:20',                       # ki23_5.tsv 5109
++        'H5381 Lev 25:6',                        # ki23_5.tsv 6601
++        'H5456 Isaiah 44:46',                    # ki23_5.tsv 5234
++        'H5560 Exod 29:9',                       # ki23_5.tsv 6646
++        'H6213 Ezekiel 12:35',                   # ki23_5.tsv 6780
++        'H6213 Ezekiel 12:38',                   # ki23_5.tsv 6779
++        'H6622 Genesis 40:41',                   # ki23_5.tsv 5235
++        'H7617 1Sam 30:8',                       # ki23_5.tsv 7046
++        'H7725 Hosea 3:15',                      # ki23_5.tsv 7075
++        'H7794 Hosea 12:2',                      # ki23_5.tsv 7086
++    }
++    KI235_KIVETT = {
++        'H0251 Joel 7:10',                       # ki23_5.tsv 5368
++        'H0352 Ezekiel 45:27',                   # ki23_5.tsv 7340
++        'H0352 Ezekiel 45:28',                   # ki23_5.tsv 7340
++        'H0398 Lev 28:17',                       # ki23_5.tsv 5391
++        'H0539 Josh 25:16',                      # ki23_5.tsv 5441
++        'H1004 Ezra 4:30',                       # ki23_5.tsv 5523
++        'H1062 Genesis 23:34',                   # ki23_5.tsv 5530
++        'H1116 1 Kings 13:38',                   # ki23_5.tsv 5535
++        'H1245 Ezekiel 8:22',                    # ki23_5.tsv 5559
++        'H1543 2 Chronicles 4:41',               # ki23_5.tsv 5591
++        'H1818 Psalm 94:38',                     # ki23_5.tsv 5623
++        'H1961 1Ki 23:25',                       # ki23_5.tsv 5677
++        'H1984 Proverbs 31:38',                  # ki23_5.tsv 5699
++        'H1988 Joshua 8:36',                     # ki23_5.tsv 5707
++        'H1988 Joshua 8:38',                     # ki23_5.tsv 5706
++        'H2319 Isaiah 4:15',                     # ki23_5.tsv 5765
++        'H2346 Isaiah 20:10',                    # ki23_5.tsv 5774
++        'H2346 Isaiah 20:11',                    # ki23_5.tsv 5773
++        'H2428 1 Samuel 11:16',                  # ki23_5.tsv 5791
++        'H2506 1 Kings 21:37',                   # ki23_5.tsv 5797
++        'H2719 1 Samuel 7:51',                   # ki23_5.tsv 5830
++        'H3027 Psalm 32:12',                     # ki23_5.tsv 5917
++        'H3045 Ecclesiastes 11:19',              # ki23_5.tsv 5937
++        'H3051 Ezra 5:28',                       # ki23_5.tsv 5073
++        'H3117 Dan 40:4',                        # ki23_5.tsv 5950
++        'H3318 Jer 58:8',                        # ki23_5.tsv 5999
++        'H3372 1 Samuel 21:23',                  # ki23_5.tsv 6008
++        'H3651 Psalm 1:8',                       # ki23_5.tsv 6118
++        'H3808 2Sam 26:1',                       # ki23_5.tsv 6159
++        'H3820 1 Samuel 24:25',                  # ki23_5.tsv 6175
++        'H3836 Joel 1:35',                       # ki23_5.tsv 6218
++        'H3898 Judges 1:52',                     # ki23_5.tsv 6227
++        'H4100 Job 13:29',                       # ki23_5.tsv 6259
++        'H4100 Judg 33:15',                      # ki23_5.tsv 6257
++        'H4148 Ezekiel 8:23',                    # ki23_5.tsv 6283
++        'H4325 Numbers 19:31',                   # ki23_5.tsv 6349
++        'H4421 Judg 22:35',                      # ki23_5.tsv 6360
++        'H4481 Daniel 6:30',                     # ki23_5.tsv 6394
++        'H4570 Proverbs 5:26',                   # ki23_5.tsv 6399
++        'H4616 Deuteronomy 6:28',                # ki23_5.tsv 6411
++        'H4803 Ezra 9:16',                       # ki23_5.tsv 5110
++        'H5038 Josh 82:9',                       # ki23_5.tsv 6501
++        'H5046 Genesis 13:24',                   # ki23_5.tsv 6505
++        'H5066 Isaiah 46:20',                    # ki23_5.tsv 6520
++        'H5088 Leviticus 2:18',                  # ki23_5.tsv 6527
++        'H5104 Isaiah 18:27',                    # ki23_5.tsv 6533
++        'H5221 Deuteronomy 27:35',               # ki23_5.tsv 6566
++        'H5262 Numbers 28:37',                   # ki23_5.tsv 5106
++        'H5311 Isaiah 3:30',                     # ki23_5.tsv 6574
++        'H5341 Psalm 60:20',                     # ki23_5.tsv 6589
++        'H5369 2 Samuel 2:37',                   # ki23_5.tsv 6598
++        'H5650 Jonah 14:25',                     # ki23_5.tsv 6664
++        'H5656 2 Chronicles 31:23',              # ki23_5.tsv 5102
++        'H5656 2 Chronicles 31:35',              # ki23_5.tsv 5102
++        'H5704 Genesis 32:35',                   # ki23_5.tsv 5203
++        'H5750 Isaiah 4:18',                     # ki23_5.tsv 5223
++        'H5766 Psalm 125:16',                    # ki23_5.tsv 6676
++        'H5769 Leviticus 10:31',                 # ki23_5.tsv 6684
++        'H5769 Leviticus 10:34',                 # ki23_5.tsv 6683
++        'H6113 2 Samuel 24:27',                  # ki23_5.tsv 6769
++        'H6213 2 Kings 24:22',                   # ki23_5.tsv 6783
++        'H6213 2 Kings 24:23',                   # ki23_5.tsv 6782
++        'H6213 2 Kings 8:66',                    # ki23_5.tsv 6776
++        'H6258 Genesis 20:23',                   # ki23_5.tsv 6799
++        'H6437 Nah 47:3',                        # ki23_5.tsv 6820
++        'H6440 Job 25:7',                        # ki23_5.tsv 5143
++        'H6666 Isaiah 45:28',                    # ki23_5.tsv 6879
++        'H6666 Job 37:28',                       # ki23_5.tsv 6883
++        'H6923 Mic 17:3',                        # ki23_5.tsv 6909
++        'H6925 Ezra 5:23',                       # ki23_5.tsv 6911
++        'H6965 1 Samuel 24:42',                  # ki23_5.tsv 6927
++        'H7138 2 Samuel 19:48',                  # ki23_5.tsv 6963
++        'H7458 Genesis 47:56',                   # ki23_5.tsv 7020
++        'H7458 Genesis 47:57',                   # ki23_5.tsv 7019
++        'H7534 Exodus 11:34',                    # ki23_5.tsv 7032
++        'H7650 2 Chronicles 5:15',               # ki23_5.tsv 7056
++        'H7650 Amos 8:17',                       # ki23_5.tsv 7053
++        'H7666 Genesis 42:56',                   # ki23_5.tsv 7065
++        'H7725 Jeremiah 20:27',                  # ki23_5.tsv 7072
++        'H7760 1 Kings 19:28',                   # ki23_5.tsv 7083
++        'H7760 2 Kings 21:47',                   # ki23_5.tsv 7084
++        'H7925 1 Samuel 19:26',                  # ki23_5.tsv 7108
++        'H8110 Numbers 24:64',                   # ki23_5.tsv 7163
++        'H8111 2 Kings 7:24',                    # ki23_5.tsv 7165
++        'H8111 2 Kings 7:28',                    # ki23_5.tsv 7164
++        'H8478 Exodus 22:37',                    # ki23_5.tsv 7221
++        'H8478 Malachi 3:31',                    # ki23_5.tsv 7226
++        'H8628 Jeremiah 3:37',                   # ki23_5.tsv 7259
++        'H8668 Psalm 51:81',                     # ki23_5.tsv 7264
++    }
++
+     def test_nulla_hiba_egy_nyitott(self):
+         # KI16-K: a 198 besorolatlan kivételsor nem nulláz, a 201 találat a fő értékben marad; más hiba nincs
+         # KI23.9: 200 régi (a H1004 kijavítva) és 74 név szerint nyitott hely a fő értékben: ott a kivett javítósor volt téves
+@@ -289,12 +405,23 @@ class KonyvfeloldasNyitottTeszt(unittest.TestCase):
+             sorok = [s for s in FS.tsv(os.path.join(GYOKER, 'naplok', 'BEOLVASZTAS', 'bdb_pr', nev)) if not s[0].startswith('#')]
+             return [dict(zip(sorok[0], s)) for s in sorok[1:]]
+         nyitott = lista('nyitott_konyvfeloldas.tsv')
+-        self.assertEqual((sorted(fo), len(kivett), len(nyitott)), (sorted(r['kulcs'] for r in nyitott), 200, 74))
++        kulcsok = {r['kulcs'] for r in nyitott}
++        self.assertLessEqual(self.KI235_NYITOTT, kulcsok)
++        self.assertEqual((len(self.KI235_NYITOTT), len(self.KI235_KIVETT)), (20, 89))
++        self.assertEqual((self.KI235_NYITOTT | self.KI235_KIVETT) & set(nyers), set())
++        self.assertLessEqual(self.KI235_KIVETT, FS.kivetelek(GYOKER, 'BDB-KONYVFELOLDAS', igazolt=False))
++        self.assertEqual((sorted(fo), len(kivett), len(nyitott)),
++                         (sorted(r['kulcs'] for r in nyitott if r['kulcs'] not in self.KI235_NYITOTT), 200 - 89, 74))
+         itelet = {(r['strong'], r['kulcs'], r['hibas_alak'], r['javitott_alak'], r['ok']) for r in lista('javitotabla_besorolas.tsv')
+                   if r['osztaly'] == 'nyitott'}
+         for r in nyitott:       # mindegyik mögött soronkénti ítélet áll
+             self.assertIn((r['strong'], r['szakasz'], r['hibas_alak'], r['javitott_alak'], r['ok']), itelet)
+-        self.assertEqual(FS.nyitott_bdb_konyvfeloldas(GYOKER), ['H5462 Eccl 12:14'])
++        # F241-KI23.5 (ki23_5.tsv 6637, IG2 H5462: SEFARIA_BDB és MACULA_HEBER): a DT1166 óta nyitott „Préd 12:14” a
++        # magyar szövegben „Préd 12:4”, ezért a kulcs elavult, a nyitott sorban nem szerepel (`KONYVFELOLDAS_NYITOTT`)
++        self.assertEqual(FS.nyitott_bdb_konyvfeloldas(GYOKER), [])
++        self.assertNotIn('H5462 Eccl 12:14', nyers)
++        h5462 = [t for (st, _sz), t in FS.bdb_hu(GYOKER).items() if st == 'H5462']
++        self.assertEqual((sum('Préd 12:14' in t for t in h5462), any('Préd 12:4' in t for t in h5462)), (0, True))
+         self.assertIn('BDB-KONYVFELOLDAS', FS.NYITOTT)
+ 
+ 
+diff --git a/eszkozok/teszt_szotari_gerinc.py b/eszkozok/teszt_szotari_gerinc.py
+index 09a9f40..9a9a02c 100644
+--- a/eszkozok/teszt_szotari_gerinc.py
++++ b/eszkozok/teszt_szotari_gerinc.py
+@@ -1014,12 +1014,20 @@ class KetreteguBdbKartya(unittest.TestCase):
+                          ['a BDB nyomtatott igehelye hibás'])
+ 
+     def test_bizonytalan_okkod_valodi_adat(self):
+-        # a táblában a H1802 2Móz 2:6 sora `forras_hiba` okkódú (Qal): a 4.2-ben gyenge szinten áll
++        # a táblában a H5591 Jón 1:4 sora `forras_hiba` okkódú: a 4.2-ben gyenge szinten áll
+         a = LG.gerinc_adat()
+-        szov = '\n\n'.join(LG.gerinc_blokk(a, 'BDB', 'H1802', [elo('2Móz 2:6', '', strong='H1802', entry='')],
+-                                             {'bdb_kartya': True, 'fl': {}})[0])
+-        sor = next(s for s in szov.split('\n\n') if s.startswith('**A motívum helyein:**'))
+-        self.assertRegex(sor, r'2Móz 2:6 → Qal[^·]*\*\(vonatkozhat; a hivatkozás bizonytalan: a BDB nyomtatott igehelye hibás\)\*')
++
++        def sor(strong, hely):
++            szov = '\n\n'.join(LG.gerinc_blokk(a, 'BDB', strong, [elo(hely, '', strong=strong, entry='')],
++                                                 {'bdb_kartya': True, 'fl': {}})[0])
++            return next(s for s in szov.split('\n\n') if s.startswith('**A motívum helyein:**'))
++
++        self.assertRegex(sor('H5591', 'Jón 1:4'),
++                         r'Jón 1:4 → [^·]*\*\(vonatkozhat; a hivatkozás bizonytalan: a BDB nyomtatott igehelye hibás\)\*')
++        # F241-KI23.5 (ki23_5.tsv IG2 H1802 sz3): a BDB „2:6”-ja 2Móz 2:16; a 2:6 nincs idézve, a 2:16 erős
++        self.assertEqual(sor('H1802', '2Móz 2:6'),
++                         '**A motívum helyein:** a szótár egyiket sem idézi. A szótár ezt a helyet nem idézi: 2Móz 2:6.')
++        self.assertEqual(sor('H1802', '2Móz 2:16'), '**A motívum helyein:** 2Móz 2:16 → Qal — merít.')
+ 
+     def test_h7843_valodi_adat(self):
+         # ELLENOR_F104 1.: a H7843 Hiph'il magyar bontása az „1 singular”-t pontnak vette (a szövegben 1 hely maradt); a
+diff --git a/naplok/BEOLVASZTAS/bdb_pr/nyitott_rafe.tsv b/naplok/BEOLVASZTAS/bdb_pr/nyitott_rafe.tsv
+index e4e2db9..9501af3 100644
+--- a/naplok/BEOLVASZTAS/bdb_pr/nyitott_rafe.tsv
++++ b/naplok/BEOLVASZTAS/bdb_pr/nyitott_rafe.tsv
+@@ -14,8 +14,6 @@ angol	H0643	2	אַפַּדְֿנוֺDan 11:45	אַףַּ־דְנוֺDan 11:45	1
+ angol	H0754	2	אַרְכָֿה (Baer^Dan	אַרְ־כָה (Baer^Dan	1
+ angol	H0802	2	אנתֿת etc.	אן־תת etc.	1
+ angol	H0815	2	אתֿל SabDenkm^65	א־תל SabDenkm^65	1
+-angol	H0834	19	אֶתאֲֿשֶׁרלֿוֺ that	אֶתאֲֿשֶׁר־לוֺ that	1
+-angol	H0834	19	מִכָּלאֲֿשֶׁרלְֿךָ of	מִכָּלאֲֿשֶׁר־לְךָ of	1
+ angol	H0935	5	וצֿאם Hal^152)	ו־צאם Hal^152)	1
+ angol	H1004	5	הַמְֿבַשְּׁלִים Ezek	הַ־מְבַשְּׁלִים Ezek	1
+ angol	H1008	3	אֶלֿ עָלָה;	אֶל־עָלָה;	1
+@@ -44,7 +42,6 @@ angol	H2148	2	ידֿכראל DHM^Epigr.	י־דכראל DHM^Epigr.	1
+ angol	H2154	2	זִמַּתְכֶ֫נָֿה 23:48-49,	זִמַּתְךֶ֫־נָה 23:48-49,	1
+ angol	H2172	5	׳שְׂאוּזֿ נעים	׳שְׂאוּז־נעים	1
+ angol	H2232	12	ואתבֿ ישׂראל	ואתב־ישׂראל	1
+-angol	H2266	15	שֶׁח׳לָֿהּ Psa	שֶׁח׳־לָהּ Psa	1
+ angol	H2366	3	compareחֻשִֿׁם בְּנֵי	compareחֻ־שִׁם בְּנֵי	1
+ angol	H2367	2	חֻשָֿׁם Gen	חֻ־שָׁם Gen	1
+ angol	H2367	2	חֻשָֿׁם, proper	חֻ־שָׁם, proper	1
+@@ -63,14 +60,11 @@ angol	H2904	5	יֻטָֿ֑ל Job	יֻ־טָ֑ל Job	1
+ angol	H2904	6	יֻטָֿ֑ל Job	יֻ־טָ֑ל Job	1
+ angol	H3014	3	מִן־הַמְֿסִלָּה 2Sam	מִן־הַ־מְסִלָּה 2Sam	1
+ angol	H3014	3	מִן־הַמְֿסִלָּה הַשָּׂדֶה	מִן־הַ־מְסִלָּה הַשָּׂדֶה	1
+-angol	H3018	4	כלאֿשׁרלֿוֺ), Isa	כלאֿשׁר־לוֺ), Isa	1
+ angol	H3026	2	גַּלעֵֿד).	גַּל־עֵד).	1
+ angol	H3108	2	ידֿכראל Hal^187)	י־דכראל Hal^187)	1
+ angol	H3157	2	אלדֿרא Mordt^ZMG	אל־דרא Mordt^ZMG	1
+-angol	H3254	9	כלאֿשׁרהֿיה לְפָנַי	כלאֿשׁר־היה לְפָנַי	1
+ angol	H3381	30	לִטְבֿוֺחַ Jer	לִטְ־בוֺחַ Jer	1
+ angol	H3411	2	יַרְכָֿתוֺ Gen	יַרְ־כָתוֺ Gen	1
+-angol	H3426	7	אםיֿשׁךנֿא מצליח	אםיֿשׁך־נא מצליח	1
+ angol	H3467	3	אליתֿע,, e.g.	אלי־תע,, e.g.	1
+ angol	H3467	3	יתֿע (royal	י־תע (royal	1
+ angol	H3467	3	עמיתֿע יתֿעאל,	עמי־תע י־תעאל,	1
+@@ -119,7 +113,6 @@ angol	H4272	2	מחֿץֿ DHM^ZXG	ם־חץֿ DHM^ZXG	1
+ angol	H4277	4	מחֿר receive,	ם־חר receive,	1
+ angol	H4329	2	מוּסַחהַֿשַּׁכָּת 2Kin	מוּסַח־הַשַּׁכָּת 2Kin	1
+ angol	H4379	2	מִכְרֵדהמֶֿלַךְ Zeph	מִכְרֵדה־מֶלַךְ Zeph	1
+-angol	H4427	3	בְּכֹלאֲשֶׁרתְּֿאַוֶּה נַפְשֶׁ֑ךָ	בְּכֹלאֲשֶׁר־תְּאַוֶּה נַפְשֶׁ֑ךָ	1
+ angol	H4471	9	מַמְתַֿקִּים see	מַםְ־תַקִּים see	1
+ angol	H4477	2	מַמְתַֿקִּים noun	מַםְ־תַקִּים noun	1
+ angol	H4519	5	הַמְֿ׳ Josh	הַ־מְ׳ Josh	2
+@@ -143,7 +136,6 @@ angol	H5144	2	נדֿר vow	ן־דר vow	1
+ angol	H5203	4	פָלהָֿאָרֶץ עַל־פְּנֵי	פָל־הָאָרֶץ עַל־פְּנֵי	1
+ angol	H5226	8	אלנֿ וְהִזָּה	אלנ־וְהִזָּה	1
+ angol	H5296	2	׳מְּתִילהַֿנּ Judg	׳מְּתִיל־הַנּ Judg	1
+-angol	H5378	6	לֹאנָֿשִׁיתִי וְלֹאנָֿשׁוּבִֿי	לֹאנָֿשִׁיתִי וְלֹאנָֿשׁוּ־בִי	1
+ angol	H5422	3	וַתִּתְֿצוּ Isa	וַתִּ־תְצוּ Isa	1
+ angol	H5422	3	לִנְתֹֿץ 31:28	לִןְ־תֹץ 31:28	1
+ angol	H5422	3	לִנְתֿוֺץ Jer	לִןְ־תוֺץ Jer	1
+@@ -165,7 +157,6 @@ angol	H6086	5	סֲבָחעֵֿץ Psa	סֲבָח־עֵץ Psa	1
+ angol	H6095	4	עצֿם wood	ע־צם wood	1
+ angol	H6258	4	עַתָּהכְּֿיָדֶ֑ךָ חֲכַף,	עַתָּה־כְּיָדֶ֑ךָ חֲכַף,	1
+ angol	H6440	43	׳אֶתפֿ עֵלִי	׳אֶתפ־עֵלִי	1
+-angol	H6440	71	פֶּרֶץעַלפְּֿנֵיפֶֿרֶץ. (d)	פֶּרֶץעַל־פְּנֵי־פֶרֶץ. (d)	1
+ angol	H6465	3	פעֿר); —	ף־ער); —	1
+ angol	H6499	2	ב׳בֿ׳ Exod	ב׳־ב׳ Exod	1
+ angol	H6499	2	ב׳בֿ׳ אֶחָד	ב׳־ב׳ אֶחָד	1
+@@ -180,7 +171,6 @@ angol	H7069	6	הַרוֶֿה 78:54.	הַר־וֶה 78:54.	1
+ angol	H7097	4	וְעַרקָֿצֵהוּ גְּבוּל־מִצְרַיִם	וְעַר־קָצֵהוּ גְּבוּל־מִצְרַיִם	1
+ angol	H7105	5	קְ׳חֿ׳ הַיּוֺם	קְ׳־ח׳ הַיּוֺם	1
+ angol	H7138	13	אֵירמֿוֺאָב Jer	אֵיר־מוֺאָב Jer	1
+-angol	H7186	6	עַםקְֿשֵׁהעֹֿרֶף a	עַםקְֿשֵׁה־עֹרֶף a	1
+ angol	H7219	3	עִנְּכֵירֿוֺשׁ Deut	עִנְּכֵי־רוֺשׁ Deut	1
+ angol	H7354	4	רחֿם id.;	ר־חם id.;	1
+ angol	H7407	2	רֻכְסֵיאִֿישׁ Psa	רֻכְסֵי־אִישׁ Psa	1
+@@ -193,8 +183,6 @@ angol	H7698	2	׳כָּלטֿ רֶחֶם	׳כָּלט־רֶחֶם	1
+ angol	H7704	15	לְַפְּֿנֵי ׳(אֶל)	לְַ־פְּנֵי ׳(אֶל)	1
+ angol	H7714	3	סתֿ סדתֿ,,	סת־סדתֿ,,	1
+ angol	H7725	2	התֿב תֿיב,,	ה־תב תֿיב,,	1
+-angol	H7737	4	פֶּןתִּֿשְׁוֶהלֿוֺ 26:4	פֶּןתִּֿשְׁוֶה־לוֺ 26:4	1
+-angol	H7980	5	אַלתַּֿשְׁלֶטבִּֿי כָּל־אָ֑וֶן	אַלתַּֿשְׁלֶט־בִּי כָּל־אָ֑וֶן	1
+ angol	H8147	4	מִשְּׁתֵֿי Judg	מִשְּׁ־תֵי Judg	1
+ angol	H8245	4	לְַעָֿרֵיהֶם Jer	לְַ־עָרֵיהֶם Jer	1
+ angol	H8269	12	׳יֿ׳צֿ׳שׂ Josh	׳יֿ׳־צ׳שׂ Josh	1
+@@ -233,10 +221,6 @@ magyar	H0802	2/szakasz_hu	אנתֿת stb.	אן־תת stb.	1
+ magyar	H0802	teljes/forditas_hu	אנתֿת stb.	אן־תת stb.	1
+ magyar	H0815	2/szakasz_hu	אתֿל SabDenkm^65	א־תל SabDenkm^65	1
+ magyar	H0815	sz2/forditas_hu	אתֿל SabDenkm^65	א־תל SabDenkm^65	1
+-magyar	H0834	19/szakasz_hu	אֶתאֲֿשֶׁרלֿוֺ azt,	אֶתאֲֿשֶׁר־לוֺ azt,	1
+-magyar	H0834	19/szakasz_hu	מִכָּלאֲֿשֶׁרלְֿךָ mindabból,	מִכָּלאֲֿשֶׁר־לְךָ mindabból,	1
+-magyar	H0834	sz19/forditas_hu	אֶתאֲֿשֶׁרלֿוֺ azt,	אֶתאֲֿשֶׁר־לוֺ azt,	1
+-magyar	H0834	sz19/forditas_hu	מִכָּלאֲֿשֶׁרלְֿךָ mindabból,	מִכָּלאֲֿשֶׁר־לְךָ mindabból,	1
+ magyar	H0834	teljes/forditas_hu	אֶתאֲֿשֶׁרלֿוֺ ami	אֶתאֲֿשֶׁר־לוֺ ami	1
+ magyar	H0834	teljes/forditas_hu	מִכָּלאֲֿשֶׁרלְֿךָ semmit	מִכָּלאֲֿשֶׁר־לְךָ semmit	1
+ magyar	H0935	5/szakasz_hu	וצֿאם Hal^152)	ו־צאם Hal^152)	1
+@@ -298,8 +282,6 @@ magyar	H2172	5/szakasz_hu	׳שְׂאוּזֿ נעים	׳שְׂאוּז־נעים	1
+ magyar	H2172	sz5/forditas_hu	׳שְׂאוּזֿ נעים	׳שְׂאוּז־נעים	1
+ magyar	H2232	12/szakasz_hu	ואתבֿ ישׂראל	ואתב־ישׂראל	1
+ magyar	H2232	sz12/forditas_hu	ואתבֿ ישׂראל	ואתב־ישׂראל	1
+-magyar	H2266	15/szakasz_hu	שֶׁח׳לָֿהּ Zsolt	שֶׁח׳־לָהּ Zsolt	1
+-magyar	H2266	sz15/forditas_hu	שֶׁח׳לָֿהּ Zsolt	שֶׁח׳־לָהּ Zsolt	1
+ magyar	H2366	3/szakasz_hu	vö.חֻשִֿׁם בְּנֵי	vö.חֻ־שִׁם בְּנֵי	1
+ magyar	H2366	sz3/forditas_hu	vö.חֻשִֿׁם בְּנֵי	vö.חֻ־שִׁם בְּנֵי	1
+ magyar	H2367	2/szakasz_hu	חֻשָֿׁם 1Móz	חֻ־שָׁם 1Móz	1
+@@ -337,23 +319,17 @@ magyar	H3014	3/szakasz_hu	מִן־הַמְֿסִלָּה 2Sám	מִן־הַ־מ
+ magyar	H3014	3/szakasz_hu	מִן־הַמְֿסִלָּה הַשָּׂדֶה	מִן־הַ־מְסִלָּה הַשָּׂדֶה	1
+ magyar	H3014	sz3/forditas_hu	מִן־הַמְֿסִלָּה 2Sám	מִן־הַ־מְסִלָּה 2Sám	1
+ magyar	H3014	sz3/forditas_hu	מִן־הַמְֿסִלָּה הַשָּׂדֶה	מִן־הַ־מְסִלָּה הַשָּׂדֶה	1
+-magyar	H3018	4/szakasz_hu	כלאֿשׁרלֿוֺ), Ézs	כלאֿשׁר־לוֺ), Ézs	1
+-magyar	H3018	sz4/forditas_hu	כלאֿשׁרלֿוֺ), Ézs	כלאֿשׁר־לוֺ), Ézs	1
+ magyar	H3026	2/szakasz_hu	גַּלעֵֿד).	גַּל־עֵד).	1
+ magyar	H3026	sz2/forditas_hu	גַּלעֵֿד).	גַּל־עֵד).	1
+ magyar	H3108	2/szakasz_hu	ידֿכראל Hal^187)	י־דכראל Hal^187)	1
+ magyar	H3108	sz2/forditas_hu	ידֿכראל Hal^187)	י־דכראל Hal^187)	1
+ magyar	H3157	2/szakasz_hu	אלדֿרא Mordt^ZMG	אל־דרא Mordt^ZMG	1
+ magyar	H3157	sz2/forditas_hu	אלדֿרא Mordt^ZMG	אל־דרא Mordt^ZMG	1
+-magyar	H3254	9/szakasz_hu	כלאֿשׁרהֿיה לְפָנַי	כלאֿשׁר־היה לְפָנַי	1
+-magyar	H3254	sz9/forditas_hu	כלאֿשׁרהֿיה לְפָנַי	כלאֿשׁר־היה לְפָנַי	1
+ magyar	H3254	teljes/forditas_hu	כלאֿשׁרהֿיה לְפָנַי	כלאֿשׁר־היה לְפָנַי	1
+ magyar	H3381	30/szakasz_hu	לִטְבֿוֺחַ Jer	לִטְ־בוֺחַ Jer	1
+ magyar	H3381	teljes/forditas_hu	לִטְבֿוֺחַ Jer	לִטְ־בוֺחַ Jer	1
+ magyar	H3411	2/szakasz_hu	יַרְכָֿתוֺ 1Móz	יַרְ־כָתוֺ 1Móz	1
+ magyar	H3411	sz2/forditas_hu	יַרְכָֿתוֺ 1Móz	יַרְ־כָתוֺ 1Móz	1
+-magyar	H3426	7/szakasz_hu	אםיֿשׁךנֿא מצליח	אםיֿשׁך־נא מצליח	1
+-magyar	H3426	teljes/forditas_hu	אםיֿשׁךנֿא מצליח	אםיֿשׁך־נא מצליח	1
+ magyar	H3467	3/szakasz_hu	אליתֿע,, pl.	אלי־תע,, pl.	1
+ magyar	H3467	3/szakasz_hu	יתֿע (királyi	י־תע (királyi	1
+ magyar	H3467	3/szakasz_hu	עמיתֿע יתֿעאל,	עמי־תע י־תעאל,	1
+@@ -451,8 +427,6 @@ magyar	H4329	2/szakasz_hu	מוּסַחהַֿשַּׁכָּת 2Kir	מוּסַח־
+ magyar	H4329	sz2/forditas_hu	מוּסַחהַֿשַּׁכָּת 2Kir	מוּסַח־הַשַּׁכָּת 2Kir	1
+ magyar	H4379	2/szakasz_hu	מִכְרֵדהמֶֿלַךְ Sof	מִכְרֵדה־מֶלַךְ Sof	1
+ magyar	H4379	sz2/forditas_hu	מִכְרֵדהמֶֿלַךְ Sof	מִכְרֵדה־מֶלַךְ Sof	1
+-magyar	H4427	3/szakasz_hu	בְּכֹלאֲשֶׁרתְּֿאַוֶּה נַפְשֶׁ֑ךָ	בְּכֹלאֲשֶׁר־תְּאַוֶּה נַפְשֶׁ֑ךָ	1
+-magyar	H4427	teljes/forditas_hu	בְּכֹלאֲשֶׁרתְּֿאַוֶּה נַפְשֶׁ֑ךָ	בְּכֹלאֲשֶׁר־תְּאַוֶּה נַפְשֶׁ֑ךָ	1
+ magyar	H4471	9/szakasz_hu	מַמְתַֿקִּים l.	מַםְ־תַקִּים l.	1
+ magyar	H4471	sz9/forditas_hu	מַמְתַֿקִּים l.	מַםְ־תַקִּים l.	1
+ magyar	H4477	2/szakasz_hu	מַמְתַֿקִּים főnév	מַםְ־תַקִּים főnév	1
+@@ -499,8 +473,6 @@ magyar	H5226	8/szakasz_hu	אלנֿ וְהִזָּה	אלנ־וְהִזָּה	1
+ magyar	H5226	sz8/forditas_hu	אלנֿ וְהִזָּה	אלנ־וְהִזָּה	1
+ magyar	H5296	2/szakasz_hu	׳מְּתִילהַֿנּ Bír	׳מְּתִיל־הַנּ Bír	1
+ magyar	H5296	sz2/forditas_hu	׳מְּתִילהַֿנּ Bír	׳מְּתִיל־הַנּ Bír	1
+-magyar	H5378	6/szakasz_hu	לֹאנָֿשִׁיתִי וְלֹאנָֿשׁוּבִֿי	לֹאנָֿשִׁיתִי וְלֹאנָֿשׁוּ־בִי	1
+-magyar	H5378	sz6/forditas_hu	לֹאנָֿשִׁיתִי וְלֹאנָֿשׁוּבִֿי	לֹאנָֿשִׁיתִי וְלֹאנָֿשׁוּ־בִי	1
+ magyar	H5422	3/szakasz_hu	וַתִּתְֿצוּ Ézs	וַתִּ־תְצוּ Ézs	1
+ magyar	H5422	3/szakasz_hu	לִנְתֹֿץ 31:28	לִןְ־תֹץ 31:28	1
+ magyar	H5422	3/szakasz_hu	לִנְתֿוֺץ Jer	לִןְ־תוֺץ Jer	1
+@@ -543,8 +515,6 @@ magyar	H6095	sz4/forditas_hu	עצֿם faanyag	ע־צם faanyag	1
+ magyar	H6258	4/szakasz_hu	עַתָּהכְּֿיָדֶ֑ךָ חֲכַף,	עַתָּה־כְּיָדֶ֑ךָ חֲכַף,	1
+ magyar	H6258	teljes/forditas_hu	עַתָּהכְּֿיָדֶ֑ךָ חֲכַף,	עַתָּה־כְּיָדֶ֑ךָ חֲכַף,	1
+ magyar	H6440	43/szakasz_hu	׳אֶתפֿ עֵלִי	׳אֶתפ־עֵלִי	1
+-magyar	H6440	71/szakasz_hu	פֶּרֶץעַלפְּֿנֵיפֶֿרֶץ. (d)	פֶּרֶץעַל־פְּנֵי־פֶרֶץ. (d)	1
+-magyar	H6440	teljes/forditas_hu	פֶּרֶץעַלפְּֿנֵיפֶֿרֶץ. (d)	פֶּרֶץעַל־פְּנֵי־פֶרֶץ. (d)	1
+ magyar	H6440	teljes/forditas_hu	׳אֶתפֿ עֵלִי	׳אֶתפ־עֵלִי	1
+ magyar	H6465	3/szakasz_hu	פעֿר szóból);	ף־ער szóból);	1
+ magyar	H6465	sz3/forditas_hu	פעֿר szóból);	ף־ער szóból);	1
+@@ -574,8 +544,6 @@ magyar	H7105	5/szakasz_hu	קְ׳חֿ׳ הַיּוֺם	קְ׳־ח׳ הַיּוֺ
+ magyar	H7105	sz5/forditas_hu	קְ׳חֿ׳ הַיּוֺם	קְ׳־ח׳ הַיּוֺם	1
+ magyar	H7138	13/szakasz_hu	אֵירמֿוֺאָב Jer	אֵיר־מוֺאָב Jer	1
+ magyar	H7138	teljes/forditas_hu	אֵירמֿוֺאָב Jer	אֵיר־מוֺאָב Jer	1
+-magyar	H7186	6/szakasz_hu	עַםקְֿשֵׁהעֹֿרֶף makacs	עַםקְֿשֵׁה־עֹרֶף makacs	1
+-magyar	H7186	sz6/forditas_hu	עַםקְֿשֵׁהעֹֿרֶף makacs	עַםקְֿשֵׁה־עֹרֶף makacs	1
+ magyar	H7219	3/szakasz_hu	עִנְּכֵירֿוֺשׁ 5Móz	עִנְּכֵי־רוֺשׁ 5Móz	1
+ magyar	H7219	sz3/forditas_hu	עִנְּכֵירֿוֺשׁ 5Móz	עִנְּכֵי־רוֺשׁ 5Móz	1
+ magyar	H7354	4/szakasz_hu	רחֿם jelzővel	ר־חם jelzővel	1
+@@ -601,8 +569,6 @@ magyar	H7714	sz3/forditas_hu	סתֿ סדתֿ,,	סת־סדתֿ,,	1
+ magyar	H7725	2/szakasz_hu	התֿב תֿיב,,	ה־תב תֿיב,,	1
+ magyar	H7725	sz2/forditas_hu	התֿב תֿיב,,	ה־תב תֿיב,,	1
+ magyar	H7725	teljes/forditas_hu	התֿב תֿיב,,	ה־תב תֿיב,,	1
+-magyar	H7980	5/szakasz_hu	אַלתַּֿשְׁלֶטבִּֿי כָּל־אָ֑וֶן	אַלתַּֿשְׁלֶט־בִּי כָּל־אָ֑וֶן	1
+-magyar	H7980	sz5/forditas_hu	אַלתַּֿשְׁלֶטבִּֿי כָּל־אָ֑וֶן	אַלתַּֿשְׁלֶט־בִּי כָּל־אָ֑וֶן	1
+ magyar	H8147	2/szakasz_hu	מִשְּׁתֵֿי Bír	מִשְּׁ־תֵי Bír	1
+ magyar	H8147	teljes/forditas_hu	מִשְּׁתֵֿי Bír	מִשְּׁ־תֵי Bír	1
+ magyar	H8245	4/szakasz_hu	לְַעָֿרֵיהֶם Jer	לְַ־עָרֵיהֶם Jer	1
