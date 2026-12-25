@@ -1,7 +1,8 @@
-# proveniencia: scope=adat/bdb_szakaszok.tsv | forras=adat/bdb_szakaszok.tsv + konkordancia/lexikonok_nyers/BDB.lexicon + Sefaria-BDB helyi archívum | ts=2026-12-24 | GENERÁLT: eszkozok/bdb_jelolt/folytatas_jelolt.py lista
+# proveniencia: scope=adat/bdb_szakaszok.tsv | forras=adat/bdb_szakaszok.tsv + konkordancia/lexikonok_nyers/BDB.lexicon + Sefaria-BDB helyi archívum | ts=2026-12-25 | GENERÁLT: eszkozok/bdb_jelolt/folytatas_jelolt.py lista
 strong	sorszam	allapot	fajta	ok
 H0001	7	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H0001	8	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H0002	3	nyitott	-	cimszo_folytatas
 H0003	3	nyitott	zarojel	nincs_tanu
 H0006	14	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H0011	3	nyitott	-	vegyes
@@ -11,36 +12,73 @@ H0058	5	nyitott	-	vegyes
 H0058	11	nyitott	-	vegyes
 H0060	3	nyitott	-	vegyes
 H0068	5	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H0081	3	nyitott	-	cimszo_folytatas
 H0142	3	nyitott	-	vegyes
+H0150	3	nyitott	-	cimszo_folytatas
+H0176	3	nyitott	-	cimszo_folytatas
 H0178	7	nyitott	zarojel	tanu_ellene
 H0187	3	nyitott	-	vegyes
 H0191	3	nyitott	-	vegyes
+H0194	3	nyitott	-	cimszo_folytatas
 H0197	7	nyitott	-	csak_tervezo
+H0199	3	nyitott	-	cimszo_folytatas
 H0246	3	nyitott	-	vegyes
 H0260	3	nyitott	-	vegyes
+H0273	3	nyitott	-	cimszo_folytatas
+H0281	3	nyitott	-	cimszo_folytatas
 H0290	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H0307	3	nyitott	-	cimszo_folytatas
 H0310	8	nyitott	-	vegyes
 H0313	3	nyitott	-	vegyes
+H0329	5	nyitott	-	cimszo_folytatas
+H0346	3	nyitott	-	cimszo_folytatas
+H0349	3	nyitott	-	cimszo_folytatas
+H0349	6	nyitott	-	cimszo_folytatas
+H0349	10	nyitott	-	cimszo_folytatas
+H0369	6	nyitott	-	cimszo_folytatas
 H0369	9	nyitott	-	vegyes
+H0374	3	nyitott	-	cimszo_folytatas
+H0375	3	nyitott	-	cimszo_folytatas
+H0383	3	nyitott	-	cimszo_folytatas
+H0403	3	nyitott	-	cimszo_folytatas
+H0413	3	nyitott	-	cimszo_folytatas
+H0428	3	nyitott	-	cimszo_folytatas
+H0433	3	nyitott	-	cimszo_folytatas
 H0503	9	nyitott	-	vegyes
 H0518	5	nyitott	-	vegyes
 H0518	6	nyitott	-	vegyes
 H0518	7	nyitott	-	vegyes
 H0518	8	nyitott	-	vegyes
 H0559	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H0574	3	nyitott	-	cimszo_folytatas
 H0590	3	nyitott	-	vegyes
+H0595	3	nyitott	-	cimszo_folytatas
+H0600	3	nyitott	-	cimszo_folytatas
+H0607	3	nyitott	-	cimszo_folytatas
+H0614	4	nyitott	-	cimszo_folytatas
 H0622	11	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H0622	13	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
+H0631	13	nyitott	-	cimszo_folytatas
+H0645	3	nyitott	-	cimszo_folytatas
 H0646	5	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H0646	12	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H0657	9	nyitott	-	vegyes
 H0668	3	nyitott	-	vegyes
 H0681	3	nyitott	-	vegyes
+H0682	4	nyitott	-	cimszo_folytatas
 H0682	5	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H0682	7	nyitott	-	cimszo_folytatas
 H0688	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H0692	3	nyitott	-	vegyes
+H0702	3	nyitott	-	cimszo_folytatas
+H0727	3	nyitott	-	cimszo_folytatas
+H0735	5	nyitott	-	cimszo_folytatas
 H0739	5	nyitott	-	vegyes
+H0746	4	nyitott	-	cimszo_folytatas
+H0754	3	nyitott	-	cimszo_folytatas
 H0784	10	nyitott	-	vegyes
+H0803	4	nyitott	-	cimszo_folytatas
+H0820	3	nyitott	-	cimszo_folytatas
 H0834	6	nyitott	-	vegyes
 H0834	7	nyitott	-	vegyes
 H0834	23	nyitott	-	vegyes
@@ -52,35 +90,50 @@ H0834	54	nyitott	-	vegyes
 H0834	55	nyitott	-	vegyes
 H0834	57	nyitott	zarojel	nincs_tanu
 H0834	59	nyitott	-	vegyes
+H0835	3	nyitott	-	cimszo_folytatas
+H0851	3	nyitott	-	cimszo_folytatas
 H0851	4	nyitott	-	vegyes
+H0853	3	nyitott	-	cimszo_folytatas
 H0854	3	nyitott	-	vegyes
 H0854	18	nyitott	-	vegyes
+H0859	3	nyitott	-	cimszo_folytatas
+H0859	8	nyitott	-	cimszo_folytatas
+H0865	3	nyitott	-	cimszo_folytatas
 H0865	4	nyitott	-	vegyes
 H0875	6	nyitott	-	vegyes
-H0905	11	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H0905	11	nyitott	zarojel	tanu_ellentmond
+H0918	5	nyitott	-	cimszo_folytatas
 H0935	10	nyitott	-	csak_tervezo
+H0953	10	nyitott	-	cimszo_folytatas
 H0995	8	nyitott	-	csak_tervezo
 H0996	4	nyitott	-	vegyes
 H0996	15	nyitott	-	vegyes
-H1004	5	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
+H0996	17	nyitott	-	cimszo_folytatas
+H1004	5	nyitott	utalas	tanu_ellentmond
 H1026	3	nyitott	-	vegyes
 H1030	3	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H1032	6	nyitott	-	vegyes
+H1032	8	nyitott	-	cimszo_folytatas
 H1046	3	nyitott	-	vegyes
 H1051	3	nyitott	-	vegyes
 H1075	5	nyitott	-	vegyes
+H1090	4	nyitott	-	cimszo_folytatas
 H1097	5	nyitott	-	vegyes
 H1104	7	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H1108	3	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H1115	3	nyitott	-	vegyes
+H1119	4	nyitott	-	cimszo_folytatas
 H1121	10	nyitott	-	vegyes
 H1129	6	nyitott	-	vegyes
 H1157	3	nyitott	-	vegyes
+H1169	3	nyitott	-	cimszo_folytatas
 H1242	10	nyitott	utalas	tanu_ellene
 H1247	5	nyitott	-	csak_tervezo
 H1288	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H1323	15	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H1328	3	nyitott	-	vegyes
+H1350	22	nyitott	-	cimszo_folytatas
+H1420	6	nyitott	-	cimszo_folytatas
 H1432	3	nyitott	-	vegyes
 H1462	4	nyitott	-	vegyes
 H1477	3	nyitott	utalas	tanu_ellene
@@ -97,6 +150,7 @@ H1568	3	nyitott	-	vegyes
 H1568	4	nyitott	-	vegyes
 H1568	23	nyitott	-	vegyes
 H1569	6	nyitott	-	vegyes
+H1581	4	nyitott	-	cimszo_folytatas
 H1586	3	nyitott	-	vegyes
 H1588	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H1602	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -109,7 +163,9 @@ H1696	12	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H1696	18	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H1697	22	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H1699	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H1732	3	nyitott	-	cimszo_folytatas
 H1748	7	nyitott	-	vegyes
+H1754	7	nyitott	-	cimszo_folytatas
 H1755	3	nyitott	-	vegyes
 H1756	5	nyitott	-	vegyes
 H1768	3	nyitott	-	vegyes
@@ -123,6 +179,7 @@ H1788	3	nyitott	-	vegyes
 H1792	3	nyitott	-	vegyes
 H1792	8	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H1794	4	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
+H1799	4	nyitott	-	cimszo_folytatas
 H1870	5	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H1888	6	nyitott	-	vegyes
 H1908	3	nyitott	-	vegyes
@@ -135,10 +192,13 @@ H1931	4	nyitott	-	vegyes
 H1931	16	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H1931	22	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H1932	3	nyitott	-	vegyes
+H1934	3	nyitott	-	cimszo_folytatas
 H1946	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H1950	5	nyitott	-	cimszo_folytatas
 H1961	16	nyitott	-	vegyes
 H1961	19	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H1961	31	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H1973	6	nyitott	-	cimszo_folytatas
 H1980	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H1980	15	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H1980	31	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -150,15 +210,20 @@ H1980	54	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H1980	57	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H1980	69	nyitott	-	vegyes
 H1991	3	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
+H1992	3	nyitott	-	cimszo_folytatas
 H1992	4	nyitott	-	vegyes
+H1994	3	nyitott	-	cimszo_folytatas
 H1995	4	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
+H2005	3	nyitott	-	cimszo_folytatas
 H2005	4	nyitott	-	vegyes
+H2009	3	nyitott	-	cimszo_folytatas
 H2010	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2011	3	nyitott	-	vegyes
 H2029	4	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2029	8	nyitott	zarojel	nincs_tanu
 H2029	11	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2039	5	nyitott	-	csak_tervezo
+H2049	4	nyitott	-	cimszo_folytatas
 H2050	3	nyitott	-	vegyes
 H2062	3	nyitott	-	vegyes
 H2063	5	nyitott	-	vegyes
@@ -173,9 +238,11 @@ H2098	6	nyitott	-	vegyes
 H2102	7	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2108	3	nyitott	-	vegyes
 H2108	4	nyitott	-	vegyes
+H2113	3	nyitott	-	cimszo_folytatas
 H2123	3	nyitott	-	vegyes
 H2128	6	nyitott	-	csak_tervezo
 H2145	3	nyitott	-	vegyes
+H2153	4	nyitott	-	cimszo_folytatas
 H2164	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2174	8	nyitott	-	vegyes
 H2183	3	nyitott	-	vegyes
@@ -183,12 +250,13 @@ H2186	5	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2199	12	nyitott	utalas	tanu_ellene
 H2215	3	nyitott	-	vegyes
 H2244	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H2250	3	nyitott	-	cimszo_folytatas
 H2256	14	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2266	12	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2270	3	nyitott	-	vegyes
 H2310	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2318	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
-H2320	7	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H2320	7	nyitott	zarojel	tanu_ellentmond
 H2338	4	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2341	3	nyitott	-	csak_tervezo
 H2342	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -197,8 +265,9 @@ H2374	9	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2374	10	nyitott	-	vegyes
 H2388	39	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2388	46	nyitott	-	vegyes
+H2396	3	nyitott	-	cimszo_folytatas
 H2400	3	nyitott	-	vegyes
-H2403	13	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
+H2403	13	nyitott	utalas	tanu_ellentmond
 H2403	19	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2415	3	nyitott	-	vegyes
 H2416	8	nyitott	zarojel	tanu_ellene
@@ -214,6 +283,7 @@ H2471	9	nyitott	-	vegyes
 H2471	11	nyitott	-	vegyes
 H2480	3	nyitott	utalas	nincs_tanu
 H2480	4	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
+H2489	3	nyitott	-	cimszo_folytatas
 H2490	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2505	10	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2505	18	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -221,6 +291,7 @@ H2509	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2522	7	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2526	3	nyitott	-	vegyes
 H2549	3	nyitott	-	vegyes
+H2568	3	nyitott	-	cimszo_folytatas
 H2568	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2568	14	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2575	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -238,8 +309,11 @@ H2691	13	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2697	4	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2697	6	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2700	3	nyitott	-	vegyes
+H2701	3	nyitott	-	cimszo_folytatas
+H2703	3	nyitott	-	cimszo_folytatas
 H2717	16	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2717	18	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
+H2742	7	nyitott	-	cimszo_folytatas
 H2752	5	nyitott	-	vegyes
 H2752	6	nyitott	-	csak_tervezo
 H2774	3	nyitott	-	csak_tervezo
@@ -249,7 +323,8 @@ H2791	3	nyitott	-	vegyes
 H2830	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2850	3	nyitott	-	vegyes
 H2865	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
-H2878	5	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H2878	5	nyitott	zarojel	tanu_ellentmond
+H2892	6	nyitott	-	cimszo_folytatas
 H2896	12	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2896	15	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2896	26	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -260,12 +335,13 @@ H2898	8	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2925	3	nyitott	-	vegyes
 H2928	3	nyitott	-	vegyes
 H2934	9	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H2958	3	nyitott	-	cimszo_folytatas
 H2963	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2976	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H2991	3	nyitott	-	vegyes
 H3001	9	nyitott	-	vegyes
 H3003	3	nyitott	-	vegyes
-H3027	32	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H3027	32	nyitott	zarojel	tanu_ellentmond
 H3027	35	nyitott	-	vegyes
 H3032	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3045	5	nyitott	zarojel	tanu_ellene
@@ -280,14 +356,20 @@ H3059	6	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3060	5	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3063	3	nyitott	-	vegyes
 H3066	3	nyitott	-	vegyes
-H3082	5	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H3068	3	nyitott	-	cimszo_folytatas
+H3068	26	nyitott	-	cimszo_folytatas
+H3078	3	nyitott	-	cimszo_folytatas
+H3079	3	nyitott	-	cimszo_folytatas
+H3082	5	nyitott	zarojel	tanu_ellentmond
+H3084	3	nyitott	-	cimszo_folytatas
+H3088	3	nyitott	-	cimszo_folytatas
 H3091	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3092	5	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3092	12	nyitott	-	vegyes
 H3117	10	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3117	18	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3117	29	nyitott	zarojel	tanu_ellene
-H3117	32	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H3117	32	nyitott	zarojel	tanu_ellentmond
 H3117	35	nyitott	-	csak_tervezo
 H3117	39	nyitott	-	vegyes
 H3117	41	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -296,9 +378,11 @@ H3117	44	nyitott	zarojel	nincs_tanu
 H3117	49	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3119	3	nyitott	-	vegyes
 H3124	3	nyitott	-	csak_tervezo
+H3140	3	nyitott	-	cimszo_folytatas
 H3148	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3158	3	nyitott	-	vegyes
 H3162	5	nyitott	-	vegyes
+H3162	10	nyitott	-	cimszo_folytatas
 H3162	13	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3175	3	nyitott	-	vegyes
 H3176	10	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -306,26 +390,32 @@ H3190	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3190	17	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3195	3	nyitott	-	vegyes
 H3200	3	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
+H3201	3	nyitott	-	cimszo_folytatas
 H3201	5	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H3202	3	nyitott	-	cimszo_folytatas
 H3202	6	nyitott	zarojel	tanu_ellene
 H3205	17	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3228	4	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3254	9	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3256	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H3262	3	nyitott	-	cimszo_folytatas
 H3270	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3282	4	nyitott	-	vegyes
 H3282	5	nyitott	-	vegyes
 H3282	7	nyitott	-	vegyes
 H3282	9	nyitott	-	vegyes
+H3290	3	nyitott	-	cimszo_folytatas
 H3290	4	nyitott	-	vegyes
 H3290	6	nyitott	-	vegyes
 H3290	8	nyitott	-	vegyes
 H3302	3	nyitott	zarojel	tanu_ellene
 H3302	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H3304	3	nyitott	-	cimszo_folytatas
 H3318	11	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3318	30	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3318	33	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3320	8	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H3327	3	nyitott	-	cimszo_folytatas
 H3331	5	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3332	5	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3336	7	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -336,9 +426,12 @@ H3381	35	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3381	37	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3384	7	nyitott	utalas	nincs_tanu
 H3384	19	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H3389	3	nyitott	-	cimszo_folytatas
 H3396	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3397	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3402	4	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
+H3405	3	nyitott	-	cimszo_folytatas
+H3406	3	nyitott	-	cimszo_folytatas
 H3423	7	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3426	8	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3426	9	nyitott	zarojel	nincs_tanu
@@ -346,7 +439,7 @@ H3426	10	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3432	3	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3441	3	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3457	4	nyitott	-	vegyes
-H3459	3	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
+H3459	3	nyitott	utalas	tanu_ellentmond
 H3465	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3478	6	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3491	3	nyitott	-	csak_tervezo
@@ -362,7 +455,7 @@ H3559	10	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3561	3	nyitott	zarojel	tanu_ellene
 H3568	3	nyitott	-	csak_tervezo
 H3572	3	nyitott	-	vegyes
-H3581	15	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H3581	15	nyitott	zarojel	tanu_ellentmond
 H3582	3	nyitott	-	vegyes
 H3588	6	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3588	9	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -383,11 +476,13 @@ H3637	3	nyitott	-	vegyes
 H3643	4	nyitott	-	vegyes
 H3644	3	nyitott	-	vegyes
 H3651	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H3654	3	nyitott	-	cimszo_folytatas
 H3655	4	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3667	3	nyitott	-	vegyes
 H3667	5	nyitott	-	vegyes
 H3669	3	nyitott	-	vegyes
 H3669	5	nyitott	-	vegyes
+H3678	3	nyitott	-	cimszo_folytatas
 H3680	3	nyitott	-	vegyes
 H3730	5	nyitott	zarojel	tanu_ellene
 H3736	3	nyitott	-	vegyes
@@ -395,26 +490,32 @@ H3736	4	nyitott	-	vegyes
 H3754	3	nyitott	-	csak_tervezo
 H3757	3	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3765	3	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
+H3768	4	nyitott	-	cimszo_folytatas
 H3768	5	nyitott	-	vegyes
 H3782	10	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3782	13	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3782	15	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3785	3	nyitott	-	vegyes
 H3794	3	nyitott	-	vegyes
+H3796	4	nyitott	-	cimszo_folytatas
 H3803	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3808	5	nyitott	-	vegyes
 H3808	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
-H3808	8	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H3808	8	nyitott	zarojel	tanu_ellentmond
 H3808	26	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3818	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3820	7	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3823	4	nyitott	-	csak_tervezo
+H3856	5	nyitott	-	cimszo_folytatas
+H3863	5	nyitott	-	cimszo_folytatas
+H3864	3	nyitott	-	cimszo_folytatas
 H3867	8	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3883	3	nyitott	-	vegyes
 H3885	4	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3885	15	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3886	4	nyitott	-	vegyes
 H3899	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H3915	3	nyitott	-	cimszo_folytatas
 H3924	3	nyitott	-	vegyes
 H3939	3	nyitott	-	vegyes
 H3952	5	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -424,32 +525,40 @@ H3964	3	nyitott	-	vegyes
 H3964	9	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3967	8	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H3967	9	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
+H3971	6	nyitott	-	cimszo_folytatas
 H3988	9	nyitott	zarojel	nincs_tanu
+H3988	14	nyitott	-	cimszo_folytatas
 H4013	3	nyitott	-	vegyes
 H4025	6	nyitott	-	csak_tervezo
 H4063	4	nyitott	-	csak_tervezo
 H4063	5	nyitott	-	csak_tervezo
+H4069	3	nyitott	-	cimszo_folytatas
 H4074	3	nyitott	-	vegyes
+H4077	3	nyitott	-	cimszo_folytatas
 H4100	4	nyitott	-	vegyes
 H4100	7	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4100	8	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
-H4100	12	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H4100	12	nyitott	zarojel	tanu_ellentmond
 H4100	13	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4100	15	nyitott	zarojel	tanu_ellene
-H4100	16	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H4100	16	nyitott	zarojel	tanu_ellentmond
 H4100	21	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4100	26	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4116	9	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4116	11	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4117	3	nyitott	-	vegyes
 H4119	3	nyitott	-	vegyes
+H4124	3	nyitott	-	cimszo_folytatas
 H4131	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H4136	4	nyitott	-	cimszo_folytatas
 H4136	5	nyitott	-	vegyes
 H4136	8	nyitott	-	vegyes
 H4136	11	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4150	13	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H4169	4	nyitott	-	cimszo_folytatas
 H4177	3	nyitott	-	csak_tervezo
-H4196	17	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H4185	3	nyitott	-	cimszo_folytatas
+H4196	17	nyitott	zarojel	tanu_ellentmond
 H4196	21	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4196	22	nyitott	-	vegyes
 H4199	5	nyitott	-	csak_tervezo
@@ -461,7 +570,9 @@ H4264	3	nyitott	-	vegyes
 H4279	3	nyitott	-	vegyes
 H4294	7	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4310	11	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H4326	3	nyitott	-	cimszo_folytatas
 H4332	7	nyitott	zarojel	nincs_tanu
+H4350	3	nyitott	-	cimszo_folytatas
 H4355	6	nyitott	-	csak_tervezo
 H4359	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4383	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -483,6 +594,7 @@ H4475	8	nyitott	-	vegyes
 H4475	12	nyitott	-	csak_tervezo
 H4477	3	nyitott	-	vegyes
 H4478	3	nyitott	-	csak_tervezo
+H4479	3	nyitott	-	cimszo_folytatas
 H4479	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4480	5	nyitott	zarojel	nincs_tanu
 H4480	9	nyitott	zarojel	nincs_tanu
@@ -502,18 +614,23 @@ H4481	14	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4481	16	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4481	19	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4482	3	nyitott	-	csak_tervezo
+H4501	3	nyitott	-	cimszo_folytatas
 H4502	5	nyitott	-	csak_tervezo
 H4503	7	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4522	3	nyitott	-	vegyes
 H4522	9	nyitott	-	csak_tervezo
 H4528	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4529	4	nyitott	-	csak_tervezo
-H4541	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H4541	6	nyitott	zarojel	tanu_ellentmond
 H4549	8	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H4562	4	nyitott	-	cimszo_folytatas
+H4569	7	nyitott	-	cimszo_folytatas
 H4578	3	nyitott	-	vegyes
 H4579	4	nyitott	-	csak_tervezo
 H4586	3	nyitott	-	vegyes
+H4588	4	nyitott	-	cimszo_folytatas
 H4592	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H4596	3	nyitott	-	cimszo_folytatas
 H4598	7	nyitott	-	csak_tervezo
 H4604	5	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4605	3	nyitott	-	vegyes
@@ -532,6 +649,7 @@ H4619	8	nyitott	-	csak_tervezo
 H4627	3	nyitott	-	vegyes
 H4639	4	nyitott	-	vegyes
 H4639	7	nyitott	-	vegyes
+H4640	3	nyitott	-	cimszo_folytatas
 H4671	3	nyitott	-	csak_tervezo
 H4671	4	nyitott	-	csak_tervezo
 H4671	5	nyitott	-	csak_tervezo
@@ -557,6 +675,7 @@ H4735	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4740	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4758	8	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4772	3	nyitott	-	vegyes
+H4779	3	nyitott	-	cimszo_folytatas
 H4783	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4792	4	nyitott	-	csak_tervezo
 H4803	10	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -571,7 +690,7 @@ H4871	5	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4899	7	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4899	8	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4900	5	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
-H4900	8	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H4900	8	nyitott	zarojel	tanu_ellentmond
 H4900	11	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4900	12	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4905	3	nyitott	zarojel	nincs_tanu
@@ -600,6 +719,7 @@ H4984	44	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4991	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4994	3	nyitott	-	vegyes
 H4994	17	nyitott	-	csak_tervezo
+H4997	3	nyitott	-	cimszo_folytatas
 H4998	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H4998	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5002	5	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -615,16 +735,22 @@ H5062	7	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5074	12	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5081	3	nyitott	-	vegyes
 H5081	5	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H5083	3	nyitott	-	cimszo_folytatas
 H5090	10	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5117	12	nyitott	-	vegyes
+H5121	3	nyitott	-	cimszo_folytatas
+H5122	3	nyitott	-	cimszo_folytatas
 H5127	11	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5128	8	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5135	3	nyitott	-	vegyes
 H5139	5	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5181	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5197	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H5204	4	nyitott	-	cimszo_folytatas
+H5207	3	nyitott	-	cimszo_folytatas
 H5221	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5221	7	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H5222	4	nyitott	-	cimszo_folytatas
 H5226	3	nyitott	-	vegyes
 H5226	4	nyitott	-	vegyes
 H5226	6	nyitott	-	vegyes
@@ -642,7 +768,7 @@ H5307	17	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5310	5	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5315	6	nyitott	-	vegyes
 H5315	31	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
-H5315	34	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H5315	34	nyitott	zarojel	tanu_ellentmond
 H5315	35	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5315	37	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5315	40	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -676,17 +802,22 @@ H5439	10	nyitott	-	vegyes
 H5439	12	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5439	15	nyitott	-	vegyes
 H5439	17	nyitott	-	vegyes
+H5443	3	nyitott	-	cimszo_folytatas
 H5473	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5480	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H5482	3	nyitott	-	cimszo_folytatas
+H5493	3	nyitott	-	cimszo_folytatas
 H5498	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5526	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5526	12	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5526	15	nyitott	-	csak_tervezo
+H5563	3	nyitott	-	cimszo_folytatas
 H5575	3	nyitott	-	vegyes
 H5575	4	nyitott	-	vegyes
 H5576	3	nyitott	-	vegyes
 H5582	5	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5591	4	nyitott	-	csak_tervezo
+H5603	3	nyitott	-	cimszo_folytatas
 H5607	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5608	12	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5619	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -700,7 +831,10 @@ H5647	16	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5647	18	nyitott	-	vegyes
 H5647	20	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5647	22	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H5649	3	nyitott	-	cimszo_folytatas
+H5654	3	nyitott	-	cimszo_folytatas
 H5654	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H5656	3	nyitott	-	cimszo_folytatas
 H5658	9	nyitott	-	csak_tervezo
 H5666	5	nyitott	-	vegyes
 H5666	6	nyitott	-	vegyes
@@ -714,6 +848,7 @@ H5676	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5693	3	nyitott	-	csak_tervezo
 H5700	4	nyitott	-	vegyes
 H5703	8	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H5704	3	nyitott	-	cimszo_folytatas
 H5704	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5704	8	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5704	9	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -722,13 +857,18 @@ H5704	13	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5704	19	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5704	20	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5710	10	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H5714	3	nyitott	-	cimszo_folytatas
+H5715	3	nyitott	-	cimszo_folytatas
 H5716	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5723	5	nyitott	-	vegyes
 H5723	6	nyitott	-	vegyes
+H5728	3	nyitott	-	cimszo_folytatas
 H5728	4	nyitott	-	vegyes
 H5729	4	nyitott	-	vegyes
+H5729	6	nyitott	-	cimszo_folytatas
 H5747	3	nyitott	-	vegyes
 H5749	4	nyitott	-	vegyes
+H5750	3	nyitott	-	cimszo_folytatas
 H5750	4	nyitott	-	vegyes
 H5750	7	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5750	14	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -757,10 +897,12 @@ H5800	31	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5826	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5826	5	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5826	8	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
+H5833	3	nyitott	-	cimszo_folytatas
 H5835	5	nyitott	zarojel	tanu_ellene
 H5848	9	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5848	12	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5849	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H5857	3	nyitott	-	cimszo_folytatas
 H5869	14	nyitott	utalas	nincs_tanu
 H5869	17	nyitott	-	vegyes
 H5889	3	nyitott	-	csak_tervezo
@@ -768,6 +910,7 @@ H5892	5	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5896	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5903	3	nyitott	-	vegyes
 H5920	14	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H5920	19	nyitott	-	cimszo_folytatas
 H5920	27	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5920	29	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5920	33	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -789,6 +932,7 @@ H5922	15	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5922	16	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5924	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5927	36	nyitott	-	vegyes
+H5928	3	nyitott	-	cimszo_folytatas
 H5930	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5930	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5936	4	nyitott	-	csak_tervezo
@@ -798,10 +942,11 @@ H5953	4	nyitott	-	vegyes
 H5953	11	nyitott	-	vegyes
 H5953	13	nyitott	-	vegyes
 H5956	9	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H5971	3	nyitott	-	cimszo_folytatas
 H5971	15	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5973	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5973	7	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
-H5973	13	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H5973	13	nyitott	zarojel	tanu_ellentmond
 H5973	23	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5973	29	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5973	30	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -809,32 +954,43 @@ H5975	44	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5975	57	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H5980	3	nyitott	-	vegyes
 H5980	9	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H5982	3	nyitott	-	cimszo_folytatas
 H6002	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H6003	4	nyitott	-	cimszo_folytatas
 H6020	3	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6030	16	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6031	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H6033	3	nyitott	-	cimszo_folytatas
 H6035	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6061	3	nyitott	-	vegyes
 H6084	5	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
+H6105	3	nyitott	-	cimszo_folytatas
 H6106	12	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6118	3	nyitott	-	csak_tervezo
 H6118	5	nyitott	-	vegyes
+H6136	3	nyitott	-	cimszo_folytatas
 H6147	5	nyitott	-	vegyes
 H6153	6	nyitott	utalas	tanu_ellene
+H6167	3	nyitott	-	cimszo_folytatas
+H6177	3	nyitott	-	cimszo_folytatas
 H6186	11	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6186	15	nyitott	zarojel	tanu_ellene
 H6191	6	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6213	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
-H6213	7	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H6213	7	nyitott	zarojel	tanu_ellentmond
 H6213	10	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6223	3	nyitott	-	vegyes
 H6223	5	nyitott	-	vegyes
 H6224	3	nyitott	-	vegyes
+H6235	3	nyitott	-	cimszo_folytatas
 H6236	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6237	6	nyitott	-	vegyes
+H6240	3	nyitott	-	cimszo_folytatas
 H6240	4	nyitott	-	vegyes
 H6240	5	nyitott	-	vegyes
+H6246	3	nyitott	-	cimszo_folytatas
 H6256	5	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H6258	3	nyitott	-	cimszo_folytatas
 H6258	12	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6258	13	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6258	17	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -852,11 +1008,14 @@ H6310	19	nyitott	-	vegyes
 H6310	21	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6310	23	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6310	24	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H6311	3	nyitott	-	cimszo_folytatas
 H6331	14	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6333	3	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6340	7	nyitott	-	csak_tervezo
+H6370	3	nyitott	-	cimszo_folytatas
 H6403	7	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
-H6403	11	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H6403	11	nyitott	zarojel	tanu_ellentmond
+H6440	3	nyitott	-	cimszo_folytatas
 H6440	12	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6440	17	nyitott	-	vegyes
 H6440	18	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -886,6 +1045,7 @@ H6440	60	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6440	65	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6440	67	nyitott	-	vegyes
 H6440	69	nyitott	-	csak_tervezo
+H6483	3	nyitott	-	cimszo_folytatas
 H6485	8	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6496	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6497	3	nyitott	-	vegyes
@@ -897,6 +1057,8 @@ H6517	3	nyitott	-	csak_tervezo
 H6524	9	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6529	4	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6529	7	nyitott	-	csak_tervezo
+H6536	3	nyitott	-	cimszo_folytatas
+H6537	3	nyitott	-	cimszo_folytatas
 H6541	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6558	3	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6567	3	nyitott	-	vegyes
@@ -905,18 +1067,27 @@ H6593	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6597	3	nyitott	-	vegyes
 H6601	13	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6605	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H6612	3	nyitott	-	cimszo_folytatas
 H6638	5	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
+H6659	3	nyitott	-	cimszo_folytatas
+H6667	3	nyitott	-	cimszo_folytatas
+H6668	3	nyitott	-	cimszo_folytatas
+H6670	8	nyitott	-	cimszo_folytatas
 H6680	6	nyitott	zarojel	nincs_tanu
 H6692	4	nyitott	zarojel	tanu_ellene
 H6697	8	nyitott	-	vegyes
+H6716	4	nyitott	-	cimszo_folytatas
+H6717	3	nyitott	-	cimszo_folytatas
 H6726	3	nyitott	-	vegyes
 H6748	3	nyitott	-	vegyes
 H6766	3	nyitott	-	csak_tervezo
 H6789	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6808	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6830	3	nyitott	-	vegyes
+H6833	3	nyitott	-	cimszo_folytatas
 H6845	8	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6845	9	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H6860	3	nyitott	-	cimszo_folytatas
 H6861	3	nyitott	-	csak_tervezo
 H6868	4	nyitott	-	csak_tervezo
 H6876	3	nyitott	-	csak_tervezo
@@ -924,6 +1095,7 @@ H6883	6	nyitott	-	vegyes
 H6883	7	nyitott	-	vegyes
 H6884	8	nyitott	-	vegyes
 H6884	11	nyitott	-	vegyes
+H6896	3	nyitott	-	cimszo_folytatas
 H6899	3	nyitott	zarojel	tanu_ellene
 H6903	3	nyitott	-	vegyes
 H6903	4	nyitott	-	vegyes
@@ -935,6 +1107,7 @@ H6908	11	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6908	13	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6912	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6918	8	nyitott	-	vegyes
+H6924	13	nyitott	-	cimszo_folytatas
 H6924	14	nyitott	-	vegyes
 H6927	6	nyitott	-	vegyes
 H6938	5	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -946,8 +1119,11 @@ H6957	4	nyitott	-	csak_tervezo
 H6958	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6962	3	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6962	4	nyitott	-	vegyes
+H6963	3	nyitott	-	cimszo_folytatas
 H6965	7	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H6967	3	nyitott	-	cimszo_folytatas
 H6973	5	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H6979	3	nyitott	-	cimszo_folytatas
 H6994	24	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H6999	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7014	5	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -958,13 +1134,17 @@ H7057	3	nyitott	-	vegyes
 H7087	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7092	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7097	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H7114	3	nyitott	-	cimszo_folytatas
 H7114	9	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7121	9	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H7126	3	nyitott	-	cimszo_folytatas
 H7126	11	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
-H7126	13	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H7126	13	nyitott	zarojel	tanu_ellentmond
 H7126	20	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7126	32	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
+H7132	3	nyitott	-	cimszo_folytatas
 H7135	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H7138	3	nyitott	-	cimszo_folytatas
 H7139	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7142	3	nyitott	-	vegyes
 H7145	3	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -975,7 +1155,7 @@ H7161	8	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7185	10	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7196	3	nyitott	-	vegyes
 H7196	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
-H7198	9	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H7198	9	nyitott	zarojel	tanu_ellentmond
 H7200	12	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7200	21	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7200	31	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -1017,6 +1197,8 @@ H7323	5	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7323	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7323	13	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7325	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H7326	4	nyitott	-	cimszo_folytatas
+H7336	3	nyitott	-	cimszo_folytatas
 H7337	5	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7337	10	nyitott	zarojel	nincs_tanu
 H7337	11	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -1026,9 +1208,13 @@ H7350	3	nyitott	-	vegyes
 H7350	8	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7354	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7356	6	nyitott	-	vegyes
-H7378	8	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H7372	3	nyitott	-	cimszo_folytatas
+H7378	3	nyitott	-	cimszo_folytatas
+H7378	8	nyitott	zarojel	tanu_ellentmond
 H7379	5	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7387	7	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H7389	3	nyitott	-	cimszo_folytatas
+H7394	8	nyitott	-	cimszo_folytatas
 H7394	9	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7414	5	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7414	6	nyitott	zarojel	tanu_ellene
@@ -1044,10 +1230,11 @@ H7447	6	nyitott	-	csak_tervezo
 H7451	17	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7451	22	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7452	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
-H7452	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H7452	4	nyitott	zarojel	tanu_ellentmond
 H7462	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7462	10	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7468	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H7486	4	nyitott	-	cimszo_folytatas
 H7489	11	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7489	15	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7489	18	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -1056,8 +1243,9 @@ H7502	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7503	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7503	11	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7503	14	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H7510	3	nyitott	-	cimszo_folytatas
 H7521	12	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
-H7533	9	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
+H7533	9	nyitott	utalas	uj_fej
 H7533	14	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7534	3	nyitott	-	vegyes
 H7534	5	nyitott	-	vegyes
@@ -1071,17 +1259,20 @@ H7624	3	nyitott	-	vegyes
 H7626	10	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7628	7	nyitott	-	vegyes
 H7628	8	nyitott	-	vegyes
+H7634	3	nyitott	-	cimszo_folytatas
 H7637	3	nyitott	-	vegyes
+H7646	3	nyitott	-	cimszo_folytatas
 H7650	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7650	10	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7650	12	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7650	14	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7650	15	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
+H7651	3	nyitott	-	cimszo_folytatas
 H7651	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7655	3	nyitott	-	vegyes
 H7655	4	nyitott	-	csak_tervezo
 H7665	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
-H7673	15	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H7673	15	nyitott	zarojel	tanu_ellentmond
 H7673	18	nyitott	-	vegyes
 H7703	8	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7704	7	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -1093,22 +1284,25 @@ H7723	5	nyitott	zarojel	nincs_tanu
 H7723	8	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7725	30	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7725	46	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
-H7725	48	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
+H7725	48	nyitott	utalas	uj_fej
 H7725	66	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7737	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7737	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7737	8	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7737	13	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
-H7751	4	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7755	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7760	5	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7760	17	nyitott	-	vegyes
 H7764	4	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7775	3	nyitott	-	csak_tervezo
+H7777	4	nyitott	-	cimszo_folytatas
+H7782	3	nyitott	-	cimszo_folytatas
+H7796	3	nyitott	-	cimszo_folytatas
 H7799	3	nyitott	-	vegyes
 H7817	3	nyitott	-	vegyes
 H7819	10	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7819	12	nyitott	-	vegyes
+H7831	3	nyitott	-	cimszo_folytatas
 H7833	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7840	3	nyitott	-	vegyes
 H7843	10	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -1116,44 +1310,58 @@ H7845	5	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7857	5	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7878	7	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7880	3	nyitott	-	csak_tervezo
-H7881	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H7881	4	nyitott	zarojel	tanu_ellentmond
+H7885	4	nyitott	-	cimszo_folytatas
+H7887	3	nyitott	-	cimszo_folytatas
 H7896	11	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7901	3	nyitott	zarojel	tanu_ellene
 H7901	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
-H7901	12	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H7901	12	nyitott	zarojel	tanu_ellentmond
 H7902	4	nyitott	-	vegyes
+H7903	3	nyitott	-	cimszo_folytatas
+H7921	3	nyitott	-	cimszo_folytatas
 H7921	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7927	5	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7931	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7933	3	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7958	4	nyitott	-	csak_tervezo
+H7961	3	nyitott	-	cimszo_folytatas
 H7962	3	nyitott	-	csak_tervezo
 H7967	16	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
+H7969	3	nyitott	-	cimszo_folytatas
 H7969	4	nyitott	-	vegyes
 H7969	5	nyitott	-	vegyes
 H7969	10	nyitott	-	vegyes
 H7969	11	nyitott	-	vegyes
+H7970	3	nyitott	-	cimszo_folytatas
 H7971	8	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7971	20	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7971	35	nyitott	zarojel	tanu_ellene
 H7975	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H7979	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H7985	3	nyitott	-	cimszo_folytatas
 H7992	3	nyitott	-	vegyes
 H7993	15	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H8013	3	nyitott	-	cimszo_folytatas
 H8018	11	nyitott	zarojel	nincs_tanu
 H8020	3	nyitott	-	vegyes
 H8025	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H8032	3	nyitott	-	cimszo_folytatas
 H8033	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H8034	8	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H8034	9	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H8040	3	nyitott	-	cimszo_folytatas
 H8040	7	nyitott	-	vegyes
+H8055	3	nyitott	-	cimszo_folytatas
 H8058	6	nyitott	-	vegyes
 H8064	4	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H8064	5	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H8064	11	nyitott	-	csak_tervezo
+H8066	3	nyitott	-	cimszo_folytatas
 H8074	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H8074	6	nyitott	-	vegyes
 H8074	9	nyitott	utalas	tanu_ellene
+H8083	3	nyitott	-	cimszo_folytatas
 H8083	10	nyitott	-	vegyes
 H8083	12	nyitott	-	vegyes
 H8085	5	nyitott	-	vegyes
@@ -1176,7 +1384,9 @@ H8130	9	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H8138	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H8141	3	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H8141	4	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
+H8142	3	nyitott	-	cimszo_folytatas
 H8145	3	nyitott	-	vegyes
+H8147	3	nyitott	-	cimszo_folytatas
 H8147	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H8147	9	nyitott	-	vegyes
 H8147	10	nyitott	-	vegyes
@@ -1187,6 +1397,7 @@ H8179	12	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H8179	19	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H8185	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H8204	3	nyitott	-	csak_tervezo
+H8227	4	nyitott	-	cimszo_folytatas
 H8245	7	nyitott	zarojel	tanu_ellene
 H8254	5	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H8257	5	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -1197,23 +1408,31 @@ H8289	9	nyitott	-	csak_tervezo
 H8313	9	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H8318	3	nyitott	-	vegyes
 H8324	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H8332	3	nyitott	-	cimszo_folytatas
+H8335	4	nyitott	-	cimszo_folytatas
 H8335	5	nyitott	-	csak_tervezo
+H8337	3	nyitott	-	cimszo_folytatas
 H8337	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H8337	9	nyitott	-	vegyes
 H8337	10	nyitott	-	vegyes
 H8339	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H8345	3	nyitott	-	vegyes
+H8349	3	nyitott	-	cimszo_folytatas
 H8350	4	nyitott	-	csak_tervezo
 H8350	5	nyitott	-	csak_tervezo
 H8353	3	nyitott	-	vegyes
 H8378	3	nyitott	-	vegyes
+H8380	3	nyitott	-	cimszo_folytatas
+H8385	4	nyitott	-	cimszo_folytatas
 H8388	4	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
-H8393	4	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H8393	4	nyitott	zarojel	tanu_ellentmond
 H8396	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H8409	3	nyitott	-	csak_tervezo
 H8410	3	nyitott	-	vegyes
 H8415	6	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H8416	11	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H8425	3	nyitott	-	cimszo_folytatas
+H8438	6	nyitott	-	cimszo_folytatas
 H8447	3	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H8469	3	nyitott	-	vegyes
 H8478	3	nyitott	-	vegyes
@@ -1231,6 +1450,7 @@ H8478	34	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H8485	3	nyitott	-	csak_tervezo
 H8487	3	nyitott	-	vegyes
 H8505	7	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H8509	4	nyitott	-	cimszo_folytatas
 H8515	3	nyitott	-	vegyes
 H8524	3	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H8529	3	nyitott	utalas	tanu_ellene
@@ -1255,19 +1475,24 @@ H8648	8	nyitott	zarojel	nincs_tanu
 H8648	9	nyitott	-	vegyes
 H8648	10	nyitott	-	vegyes
 H8650	3	nyitott	-	vegyes
+H8652	3	nyitott	-	cimszo_folytatas
 H8655	3	nyitott	-	vegyes
 H8656	3	nyitott	-	vegyes
 H8667	3	nyitott	-	vegyes
 H8671	3	nyitott	-	vegyes
+H8672	3	nyitott	-	cimszo_folytatas
 H8672	4	nyitott	-	vegyes
 H8672	5	nyitott	-	vegyes
 H8672	10	nyitott	-	vegyes
 H8672	11	nyitott	-	vegyes
+H9003	4	nyitott	-	cimszo_folytatas
 H9003	19	nyitott	zarojel	nincs_tanu
 H9003	50	nyitott	utalas	tanu_ellene
 H9003	56	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H9004	4	nyitott	-	cimszo_folytatas
 H9004	5	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H9004	8	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
+H9005	4	nyitott	-	cimszo_folytatas
 H9005	11	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H9005	23	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H9005	25	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
@@ -1282,6 +1507,7 @@ H9005	44	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H9005	54	varhato	utalas	a jel a KI23.7 után íródik be (F241-KI23.21)
 H9005	55	nyitott	-	vegyes
 H9005	57	nyitott	-	vegyes
+H9000	4	nyitott	-	cimszo_folytatas
 H9000	5	nyitott	-	vegyes
 H9000	7	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H9000	21	nyitott	-	vegyes
@@ -1289,4 +1515,5 @@ H9000	23	nyitott	-	vegyes
 H9000	24	nyitott	-	vegyes
 H9000	25	varhato	zarojel	a jel a KI23.7 után íródik be (F241-KI23.21)
 H9000	27	nyitott	-	vegyes
+H9009	3	nyitott	-	cimszo_folytatas
 H9009	9	nyitott	-	vegyes

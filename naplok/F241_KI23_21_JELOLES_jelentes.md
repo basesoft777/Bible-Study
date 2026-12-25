@@ -1,8 +1,8 @@
 # F241-KI23.21 — a hamis BDB-szakaszok jelölése
 
-**Mért lelet:** 708 sor kap jelet (574 `zarojel`, 134 `utalas`), 582 sor név szerint nyitott. Éles tábla nem változott. A valódi `bdb_pr` naplón a visszajátszás, az utómérés és a kiírt visszavonás a beírt oszloppal is a várt eredményt adta.
+**Mért lelet:** 677 sor kap jelet (549 `zarojel`, 128 `utalas`), 840 sor név szerint nyitott. Éles tábla nem változott. A valódi `bdb_pr` naplón a visszajátszás, az utómérés és a kiírt visszavonás a beírt oszloppal is a várt eredményt adta.
 
-*Alap: `f9636c22d`. Proveniencia: `scope=adat/bdb_szakaszok.tsv, 36 621 sor | forras=eszkozok/bdb_jelolt/folytatas_jelolt.py; naplok/F241_KI23_21_JELOLES/ | ts=2026-12-24`. Modell: Claude Opus 5.6. Független ellenőrzés nem volt.*
+*A számok a független ellenőrzés (PR #1525) utáni javítókör mérései; az ellenőrzés előtti állás 708 jel és 582 nyitott sor volt. Alap: `f9636c22d`. Proveniencia: `scope=adat/bdb_szakaszok.tsv, 36 621 sor | forras=eszkozok/bdb_jelolt/folytatas_jelolt.py; naplok/F241_KI23_21_JELOLES/ | ts=2026-12-24`. Modell: Claude Opus 5.6; a javítókör (2026-12-25) Claude Sonnet 5.6.*
 
 ## 1. A beolvasztó és az import (0. lépés)
 
@@ -25,19 +25,29 @@ A beolvasztó teljes tesztsora ugyanitt: 139 tesztből 138 zöld. A `test_q2_reg
 
 | Osztály | Sor |
 |---|---:|
-| `zarojel` | 574 |
-| `utalas` | 134 |
+| `zarojel` | 549 |
+| `utalas` | 128 |
 | nyitott: vegyes (a KI23.21 szerint hamis, szövegbeli bizonyíték nincs) | 404 |
+| nyitott: a címszó folytatása, bizonyíték nincs | 228 |
 | nyitott: csak a tervező listáján áll | 109 |
 | nyitott: a tanú ellene szól | 36 |
 | nyitott: nincs tanú | 33 |
+| nyitott: a két tanú ellentmond | 28 |
+| nyitott: a folytatás mellett valódi új fej is áll (H7533/9, H7725/48) | 2 |
 
-- **Második tanú:** a Sefaria-BDB vagy a `BDB.lexicon`. Ha ellentmondanak, a Sefaria dönt (28 sor, köztük H2403/13): a lexikon a félkövér szám előtt maga is gépi blokkot nyit. Ez a saját technikai döntésem. 320 jelnél csak a lexikon a tanú.
-- **A négy lap szavai:** H2403/13 és H2403/19, H7451/17 és H7451/22, H7843/10, H8034/8 és H8034/9. Mind jelet kap, az útvonaluk egyezik az előző soréval. A tervező hat sorához képest új: H2403/13.
-- **1102 és 1161:** 990 közös, 283 eltérő sor, soronként okkal: `elteres_1102_1161.tsv`. A csak a tervezőnél álló 112 sorból 91 önálló utalósor. A csak a KI23.21-nél álló 171 sorból 113 törzsnévvel, nagybetűvel vagy héberrel nyit.
-- **Útvonal:** 21 jelölt sor útvonala eltér az előzőétől. Ezek a jel után az előző szakaszhoz kerülnek, három kivétellel (H2351/6, H7426/5, H7650/6): ott a sor az előző sor utolsó belső fejének pontját folytatja, az útvonala jó, és megmarad. Utánuk 8 jelöletlen sor (H0834/32, H5920/15–21) valószínűleg ugyanazt a hibás útvonalat viszi tovább; ezt a jel nem javítja.
+- **Második tanú:** a Sefaria-BDB vagy a `BDB.lexicon`. Jelet az a sor kap, amelyet egyik felelő tanú sem tart határnak; 320 jelnél csak a lexikon, 7-nél csak a Sefaria felel.
+- **Ellentmondás (28 sor, köztük H2403/13):** a sor név szerint nyitott, a Sefaria nem dönt egymaga. Az ellenőr mind a 28 sort folytatásnak ítélte: `olvasott_folytatas.tsv`, soronként indokkal. A `--olvasott` kapcsolóval jelölhetők (705 jel); a kapcsoló alapból ki, a bekapcsolásáról a szerkesztő dönt.
+- **H7751/4 kikerült:** ha a sor eleje jelentéssel nyitó új törzsnév („Po`l. go …”), és az előző sor „below” vagy „above” szóval zár, a sor nem jelölt. Az ellenőr másik 14 ilyen sora közül 13 jelölt; a H1004/5 a 28 ellentmondó egyike is, ezért nyitott.
+- **228 címszó-folytatás:** név szerint a nyitott listán, saját okkal (`cimszo_folytatas.tsv`, motívum-oszloppal). A HAMART-001, ISTENTISZT-001, TEREMT-001, ANTROP-001 `elofordulasok.tsv` szerinti Strong-számait **egyik sem érinti**.
+- **A négy motívum szavai:** jelet kap H2403/19, H7451/17 és /22, H7843/10, H8034/8 és /9, H7121/9, H8415/6, H5315/31, /35, /37, /40, /42, /43. Nyitott: H2403/13 és H5315/34 (ellentmondás), H2416/8 (tanú ellene), H2416/23 és H5315/6 (vegyes).
+- **Az 1102 és az 1161 sor:** `elteres_1102_1161.tsv` (az ellenőrzés előtti összevetés).
+- **Útvonal:** a jelölt folytatássor az előző szakaszhoz kerül. Megmarad a saját útvonala, ha az előző sor utolsó belső fejének pontját folytatja (H2351/6, H7426/5, H7650/6), vagy ha saját igetörzset hordoz, és az előző sor törzs nélküli `fej` (H2095/3, H2685/3, H4449/3). 8 jelöletlen sor (H0834/32, H5920/15–21) valószínűleg hibás útvonalat visz tovább; ezt a jel nem javítja.
 
-**Vak minta:** `naplok/F241_KI23_21_JELOLES/vak/feladat.md` (240 tétel). Négy osztályból 50 sor és 10 kontroll: `zarojel`, `utalas`, `vegyes`, és a KI23.21 szerint nem hamis sorok. Az első kettő kontrollja rontás, amelyről a szkript ellenőrzi, hogy a megmutatott részletben látszik. A kulcs: `vak/kulcs.tsv`, az olvasónak nem adandó. Ítélet nincs.
+**Vak minta, olvasva:** `vak/feladat.md` (240 tétel), ítélet `vak/itelet.md` (Claude Opus 5.6), kulcs `vak/kulcs.tsv`.
+
+> `scope=vak/itelet.md × vak/kulcs.tsv, 240 tétel | forras=a két fájl összevetése azonosító szerint | ts=2026-12-25`
+> 100 jelölt sorból (50 `zarojel`, 50 `utalas`) 99 folytatás; a téves a H7751/4 (T049). A 20 rontott kontrollból egyet sem ítélt folytatásnak (mind `N`). A 20 ismert folytatás mind `F`.
+> Nem jelölt minták: a `vegyes` 50 sorából 46 `F`, 3 `O`, 1 `N`; a KI23.21 szerint nem hamis 50 sorból 46 `O`, 4 `F` (H6105/3, H7884/5, H7126/3, H8083/3).
 
 ## 3. Kód (2. lépés)
 
@@ -53,20 +63,28 @@ Magyar nézetben az olvasó tagolója az üres magyar cella helyére eddig angol
 
 | Kapu | Hol | Mai állapot |
 |---|---|---|
-| K1 jelöletlen hamis határ, bizonyíték nélküli jel | `ellenoriz.py` 52., `utomeres` | zöld; 708 várt sor név szerint, a beíráskor ki kell ürülnie |
-| K2 üres magyar cella csak indokkal | `ellenoriz.py` 53. | zöld; 632 üres cella (címsor nélkül): 300 várt, 332 indokolt |
+| K1 jelöletlen hamis határ, bizonyíték nélküli jel | `ellenoriz.py` 52., `utomeres` | zöld; 677 várt sor név szerint, a beíráskor ki kell ürülnie |
+| K2 üres magyar cella csak indokkal | `ellenoriz.py` 53. | zöld; 632 üres cella (címsor nélkül): 289 várt, 343 indokolt |
 | K3 angol a magyar kártyán, önálló folytatássor | `teszt_bdb_tagolas.py` `MagyarKartya` | zöld; várt kivétel a H9004, a magyar tábla újragenerálásáig |
-| K4 hibaok | `folt_szamlalo.py --ok BDB-HAMIS-SZAKASZ` | 708, nyitott 582 |
+| K4 hibaok | `folt_szamlalo.py --ok BDB-HAMIS-SZAKASZ` | NEM ÚJRAMÉRT (az ellenőrzés előtt 708, nyitott 582) |
 
 A K4 táblasora nincs beírva, mert az `adat/` tábláit nem írom: `naplok/F241_KI23_21_JELOLES/hibaokok_sor.tsv`.
 
-**Várt piros az ágon, a beírásig:** `teszt_bdb_vers_jelentes.py` `test_bajtra_azonos` (a tábla fejlécében a kód-hash változott, a törzs azonos); `teszt_hu_illeszt.py` `Kapu` négy tesztje (`test_elavult_szakaszforditas`, `test_hianyzo_strong`, `test_naprakesz_es_ts_fuggetlen`, `test_nem_bdb_sor_nem_bukik`) és várhatóan az `ellenoriz.py` 26. szabálya: a KI23.21 illesztője új, a `bdb_szakasz_hu.tsv` régi.
+**Várt piros az ágon, a beírásig** (ok mindegyiknél: a KI23.21 illesztője és kódja új, a generált tábla régi):
+- `teszt_hu_illeszt.py` `Kapu`: `test_elavult_szakaszforditas`, `test_hianyzo_strong`, `test_naprakesz_es_ts_fuggetlen`, `test_nem_bdb_sor_nem_bukik`;
+- `teszt_bont.py` `HuIlleszt`: `test_ellenoriz`, `test_osszefuzo_a_mai_adaton_valtozatlan` (a `bdb_szakasz_hu.tsv` nem a mai illesztő kimenete);
+- `teszt_bdb_vers_jelentes.py` `test_bajtra_azonos` (a tábla fejlécében a kód-hash változott, a törzs azonos);
+- az `ellenoriz.py` 26. szabálya.
 
 **Régi piros, nem ettől az ágtól:** `teszt_bdb_vers_jelentes.py` `test_karoli_f85_es_tahot` és `test_regi_oszlopok_bajtra_azonosak`; az `f9636c22d` kódján is bukik.
 
-## 5. A beíró parancsa
+## 5. A beírás sorrendje és a parancs
 
-`python eszkozok/bdb_jelolt/folytatas_jelolt.py ujraszamol --ts <nap> --ir` a KI23.5 és a KI23.7 után. Újraszámolja a jelölteket (az eltérés név szerint), beírja az oszlopot, újragenerálja a magyar illesztést, a határlistát és a versjelentést, kiüríti a várt sorokat, és lefuttatja a K1-et, a K2-t és a határkaput. Külön marad: a `hibaokok.tsv` sora, az SQLite-séma mintája, és a `HATAR_KIVETEL` fölösleges tételei.
+**Sorrend:** A lista → B lista → C lista → KI23.7 → a `hu_illeszt.py` egyszer, az utolsó `forditasok.tsv`-írás után → utána ez a PR és a jelölés. **A #1525 tehát a közös beírás után olvad be.**
+
+`python eszkozok/bdb_jelolt/folytatas_jelolt.py ujraszamol --ts <nap> --ir`
+
+Újraszámolja a jelölteket (az eltérés név szerint), beírja az oszlopot, újragenerálja a magyar illesztést, a határlistát, a versjelentést és az `adat/vers_szabaly_pont.tsv`-t, kiüríti a várt sorokat, lefuttatja a K1-et, a K2-t és a határkaput, és ellenőrzi, hogy az öt, átmenetileg üres szakasz (H3988/11, H5117/13, H5676/5, H5676/6, H6485/12) egyike sem üres. Idegen `--gyoker` mellett `--ir` minden írás előtt megáll. Külön marad: a `hibaokok.tsv` sora, az SQLite-séma mintája, és a `HATAR_KIVETEL` fölösleges tételei.
 
 ## 6. Az oszloptól független mérések
 
@@ -94,4 +112,4 @@ A korábbi futások két hibát találtak a saját kódomban (a belső fej után
 
 **Nem futott:** lapgenerálás és a lapgen-tesztsor (a `gerinc.py` és a `lexikon_general.py` egy-egy sora változott), a teljes `push_elott.py`.
 
-**Marad:** a vak minta ítélete; a beírás a KI23.7 után; a K4 sora a `hibaokok.tsv`-be.
+**Marad:** a `--olvasott` kapcsoló döntése (szerkesztő); a beírás a fenti sorrendben; a K4 sora a `hibaokok.tsv`-be.

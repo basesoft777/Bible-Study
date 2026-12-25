@@ -5,20 +5,25 @@ A szövegbeli bizonyíték a közös szabályé (`eszkozok/bdb_folytatas.py`). J
     egymás után áll, blokkhatár nélkül (`<p>`, `<div>`, `<br>`, `<li>`);
   - SEFARIA: a helyi Sefaria-BDB archívumban (`--sefaria`, alap: PARDES_TANU_BDB, ill. D:/pardes_tanu/bdb/api) ugyanazon Strong
     szócikkében a két szövegrész egyetlen `definition` mezőben áll. A Sefaria rövidít, ezért itt csak a héber szavak és a számok számítanak.
-A lexikon csak szerkezeti tanú, szöveget nem ad (DT225). Ellentmondásnál a Sefaria dönt: a lexikon a félkövér szám előtt maga is
-gépi blokkot nyit („(see יסף </div><div class="point"><b>Hiph`il 1.</b>)”), a Sefaria tagolása attól független.
+A lexikon csak szerkezeti tanú, szöveget nem ad (DT225). Jelet az a sor kap, amelynek minden felelő tanúja folyamatosnak látja:
+ellentmondásnál (a lexikon határt lát, a Sefaria nem) a sor név szerint nyitott, a Sefaria nem dönt egymaga (F241-D62 3.).
 
-Osztályok: `zarojel`, `utalas` (jelölendő) és `nyitott`; a nyitott oka (`ok`): `nincs_tanu`; `tanu_ellene` (a Sefaria szerint határ,
-vagy csak a lexikon felel, és szerinte határ); `vegyes` (a KI23.21 listáján hamis, de szövegbeli bizonyítéka nincs);
+Az olvasott lista (`OLVASOTT`): soronként egy ember/ellenőr ítélete indokkal. `folytatas`: ellentmondó sor, amelyet az olvasás
+folytatásnak talált; csak a `--olvasott` kapcsolóval jelölődik (alapból KI, a bekapcsolása a szerkesztőé). `uj_fej`: a sor elején a
+folytatás mellett valódi új fej is áll ugyanabban a félkövér jelben; mindig nyitott.
+
+Osztályok: `zarojel`, `utalas` (jelölendő) és `nyitott`; a nyitott oka (`ok`): `tanu_ellentmond`; `uj_fej`; `nincs_tanu`;
+`tanu_ellene` (a Sefaria szerint határ, vagy csak a lexikon felel, és szerinte határ); `vegyes` (a KI23.21 listáján hamis, de
+szövegbeli bizonyítéka nincs); `cimszo_folytatas` (a KI23.21 szerint a címszó folytatása, szövegbeli bizonyíték nincs);
 `csak_tervezo` (csak a tervező listáján áll).
 
 Módok:
   python eszkozok/bdb_jelolt/folytatas_jelolt.py lista --ts NAP [--ir]        a jelöltlista és a K1 listája (`LISTA_UT`)
   python eszkozok/bdb_jelolt/folytatas_jelolt.py oszlop --cel TABLA [--ir]    a `folytatas` oszlop beírása a jelöltlistából
-  python eszkozok/bdb_jelolt/folytatas_jelolt.py ujraszamol --ts NAP --ir     A BEÍRÓ EGYETLEN PARANCSA (a KI23.5 és a KI23.7 után):
+  python eszkozok/bdb_jelolt/folytatas_jelolt.py ujraszamol --ts NAP --ir     A BEÍRÓ EGYETLEN PARANCSA (az A, B, C lista és a KI23.7 után):
       a végleges szövegen újraszámolt jelöltlista (az eltérés a korábbitól név szerint), a `folytatas` oszlop, a magyar illesztés és
-      a versenkénti jelentéspont újragenerálása, az újraszámolt határlista, a két név szerinti lista (a várt sorok kiürülnek), végül a
-      K1, a K2 és a határkapu. Bármelyik hibájánál nem nulla a kilépési kód. `--ir` nélkül csak a jelöltlista különbsége.
+      a versenkénti jelentéspont és az `adat/vers_szabaly_pont.tsv` újragenerálása, az újraszámolt határlista, a két név szerinti lista (a várt sorok kiürülnek), végül a
+      K1, a K2, a határkapu és az öt átmenetileg üres szakasz ellenőrzése. Bármelyik hibájánál nem nulla a kilépési kód. `--ir` nélkül csak a jelöltlista különbsége.
 `--ir` nélkül csak számok. TSV: split('\\t'), csv modul nélkül. Csak standard könyvtár.
 """
 import argparse
@@ -49,6 +54,10 @@ TERVEZO = NAPLO + 'tervezo_1102.tsv'
 HU = 'adat/bdb_szakasz_hu.tsv'
 HATAR_LISTA = 'naplok/F241_KI23_21/hatar_lista.tsv'
 HATAR_UJ = NAPLO + 'hatar_lista_beiras.tsv'      # a beíráskor újraszámolt határlista
+OLVASOTT = NAPLO + 'olvasott_folytatas.tsv'
+# a jelölés utáni megjelenítő az üres magyar cella helyén nem ad angolt: ennek az öt, új útvonalat nyitó sornak a tábla
+# újragenerálása után magyar szöveget kell hordoznia
+OT_SZAKASZ = (('H3988', '11'), ('H5117', '13'), ('H5676', '5'), ('H5676', '6'), ('H6485', '12'))
 LEXIKON = 'konkordancia/lexikonok_nyers/BDB.lexicon'
 SEFARIA = os.environ.get('PARDES_TANU_BDB') or 'D:/pardes_tanu/bdb/api'
 NEGY_LAP = ('H2403', 'H7451', 'H7843', 'H8034')
@@ -150,18 +159,41 @@ def sefaria_folyamok(mappa, strongok):
     return ki
 
 
-def jeloltek(gyoker, sefaria):
+def osztalyoz(b, l1, l2, o, itelet, olvasott_be=False):
+    """(osztály, ok). `b`: a szövegbeli bizonyíték, `l1`, `l2`: a lexikon és a Sefaria ítélete, `o`: a KI23.21 osztálya,
+    `itelet`: az olvasott lista ítélete, `olvasott_be`: a kapcsoló."""
+    if not b:
+        ok = 'vegyes' if o.startswith('hamis') else 'cimszo_folytatas' if o == 'cimszo_folytatas' else 'csak_tervezo'
+        return F.NYITOTT, ok
+    if itelet == 'uj_fej':
+        return F.NYITOTT, 'uj_fej'
+    tanuk = {l1, l2} - {NINCS}
+    if tanuk == {FOLYAMATOS}:
+        return b, '-'
+    if (l1, l2) == (BLOKK, FOLYAMATOS):
+        return (b, 'olvasott') if olvasott_be and itelet == 'folytatas' else (F.NYITOTT, 'tanu_ellentmond')
+    return F.NYITOTT, 'tanu_ellene' if tanuk else 'nincs_tanu'
+
+
+def ot_szakasz_hibak(sorok_hu):
+    """[hibaszöveg]: az `OT_SZAKASZ` sorai, amelyeknek nincs magyar szövegük."""
+    hu = {(r['strong'], r['sorszam']): r['szoveg_hu'].strip() for r in sorok_hu}
+    return ['%s %s: a tábla újragenerálása után is üres a magyar szakasz' % k for k in OT_SZAKASZ if not hu.get(k)]
+
+
+def jeloltek(gyoker, sefaria, olvasott_be=False):
     """A jelöltlista sorai (`OSZLOPOK`): minden szövegbeli bizonyítékkal bíró sor, és ami csak a két korábbi listán áll."""
     sorok = tabla_olvas(os.path.join(gyoker, *TABLA.split('/')))
     ki21 = {(r['strong'], r['sorszam']): r for r in tabla_olvas(os.path.join(gyoker, *KI23_21.split('/')))}
     terv = {(r['strong'], r['sorszam']): r['tipus'] for r in tabla_olvas(os.path.join(gyoker, *TERVEZO.split('/')))}
+    olv = {(r['strong'], r['sorszam']): r['itelet'] for r in tabla_olvas(os.path.join(gyoker, *OLVASOTT.split('/')))}
     nezendo = []
     for csoport in F.strongonkent(sorok).values():
         elozo_sor = None
         for r, b, elozo in F.bizonyitekok([dict(x, **{F.OSZLOP: ''}) for x in csoport]):
             k = (r['strong'], r['sorszam'])
             o = ki21.get(k, {}).get('osztaly', '')
-            if b or o in ('hamis', 'hamis_ellenorzendo') or k in terv:
+            if b or o in ('hamis', 'hamis_ellenorzendo', 'cimszo_folytatas') or k in terv:
                 nezendo.append((r, b, elozo, elozo_sor, o, terv.get(k, '')))
             elozo_sor = r
     lex = lexikon_folyamok(os.path.join(gyoker, *LEXIKON.split('/')), {x[0]['bdb_id'] for x in nezendo if x[0]['bdb_id']})
@@ -170,14 +202,7 @@ def jeloltek(gyoker, sefaria):
     for r, b, elozo, p, o, t in nezendo:
         l1 = illeszkedes(lex.get(r['bdb_id'], ()), tokenek(elozo[-400:]), tokenek(r['szoveg'][:400]))
         l2 = illeszkedes(sef.get(r['strong'], ()), tokenek(elozo[-400:], True), tokenek(r['szoveg'][:400], True))
-        if not b:
-            osztaly, ok = F.NYITOTT, 'vegyes' if o.startswith('hamis') else 'csak_tervezo'
-        elif l2 == FOLYAMATOS or (l1 == FOLYAMATOS and l2 == NINCS):
-            osztaly, ok = b, '-'
-        elif (l1, l2) != (NINCS, NINCS):
-            osztaly, ok = F.NYITOTT, 'tanu_ellene'
-        else:
-            osztaly, ok = F.NYITOTT, 'nincs_tanu'
+        osztaly, ok = osztalyoz(b, l1, l2, o, olv.get((r['strong'], r['sorszam']), ''), olvasott_be)
         ki.append(dict(zip(OSZLOPOK, (r['strong'], r['sorszam'], osztaly, ok, b or '-', l1, l2, r['jelolo'], p['utvonal'] if p else '-',
                                       r['utvonal'], o or '-', t or '-', elozo[-60:].strip(), r['szoveg'][:80].strip()))))
     return ki
@@ -293,9 +318,11 @@ def lista_kulonbseg(regi, uj):
     return ki
 
 
-def ujraszamol(gyoker, ts, sefaria, ir):
+def ujraszamol(gyoker, ts, sefaria, ir, olvasott_be=False):
     """A beíró egyetlen parancsa (l. a docstringet). -> kilépési kód."""
-    jel = jeloltek(gyoker, sefaria)
+    if ir and os.path.normcase(os.path.abspath(gyoker)) != os.path.normcase(GYOKER):
+        raise SystemExit('HIBA: a parancs csak a saját munkafáján írhat (--gyoker nélkül)')     # minden írás előtt
+    jel = jeloltek(gyoker, sefaria, olvasott_be)
     lista_kulonbseg(tabla_olvas(os.path.join(gyoker, *JELOLTEK.split('/'))), jel)
     osszegzes(jel)
     if not ir:
@@ -305,8 +332,6 @@ def ujraszamol(gyoker, ts, sefaria, ir):
     print('jelölt sor beírva: %d' % oszlop_ir(tabla, jel, True))
     sys.path.insert(0, os.path.join(gyoker, 'eszkozok', 'bdb_jelolt'))
     import hu_illeszt as HI
-    if os.path.normcase(os.path.abspath(HI.TABLA)) != os.path.normcase(os.path.abspath(tabla)):
-        raise SystemExit('HIBA: a parancs csak a saját munkafáján írhat (--gyoker nélkül)')
     uj = HI.general(ts)[0]
     nelkul = [dict(zip(HI.FEJLEC, r)) for r in HI.general(ts, hatar_javitas=False)[0]]
     print('újraszámolt határlista: %d cella -> %s' % (HI.hatar_lista(nelkul, uj, os.path.join(gyoker, *HATAR_UJ.split('/'))), HATAR_UJ))
@@ -314,13 +339,17 @@ def ujraszamol(gyoker, ts, sefaria, ir):
     ures_lista(gyoker, ts, True)
     subprocess.run([sys.executable, os.path.join(gyoker, 'eszkozok', 'olvaso_szerver', 'bdb_vers_jelentes.py'), '--ts', ts],
                    check=True, stdout=subprocess.DEVNULL)
+    # a fejléce a szakasztábla és a versjelentés lenyomatát hordozza, mindkettő most változott
+    subprocess.run([sys.executable, os.path.join(gyoker, 'eszkozok', 'vers_szabaly_pont.py'), '--ts', ts],
+                   check=True, stdout=subprocess.DEVNULL)
     sorok, hu = tabla_olvas(tabla), tabla_olvas(HI.KI_UT)
     hibak = ['K1 ' + x for x in F.tabla_hibak(sorok, F.lista_olvas(gyoker))]
     hibak += ['K2 ' + x for x in F.ures_hu_hibak(sorok, hu, F.lista_olvas(gyoker, F.URES_LISTA_UT))]
     hibak += ['határkapu %s %s [%s] %s' % x for x in HI.hatar_hibak(sorok, hu)]
+    hibak += ['üres ' + x for x in ot_szakasz_hibak(hu)]
     for x in hibak:
         print('HIBA %s' % x)
-    print('K1, K2, határkapu: %s' % ('RENDBEN' if not hibak else '%d hiba' % len(hibak)))
+    print('K1, K2, határkapu, öt szakasz: %s' % ('RENDBEN' if not hibak else '%d hiba' % len(hibak)))
     return 1 if hibak else 0
 
 
@@ -349,14 +378,16 @@ def main():
     for x in (p, q, u):
         x.add_argument('--gyoker', default=GYOKER)
         x.add_argument('--ir', action='store_true')
+    for x in (p, u):
+        x.add_argument('--olvasott', action='store_true', help='az olvasott lista `folytatas` ítéletű ellentmondó sorai is jelet kapnak')
     a = ap.parse_args()
     if a.mod == 'ujraszamol':
-        kod = ujraszamol(os.path.abspath(a.gyoker), a.ts, a.sefaria, a.ir)
+        kod = ujraszamol(os.path.abspath(a.gyoker), a.ts, a.sefaria, a.ir, a.olvasott)
         if not a.ir:
             print('--ir nélkül nincs írás')
         return kod
     if a.mod == 'lista':
-        jel = jeloltek(a.gyoker, a.sefaria)
+        jel = jeloltek(a.gyoker, a.sefaria, a.olvasott)
         with open(os.path.join(a.gyoker, *TABLA.split('/')), encoding='utf-8') as f:
             beirva = any(F.OSZLOP in x.rstrip('\r\n').split('\t') for x in list(f)[:3])
         lista = lista_ir(a.gyoker, jel, a.ts, beirva, a.ir)

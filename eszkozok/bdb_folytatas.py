@@ -52,6 +52,11 @@ _UTALAS = re.compile(r"(?:%s(?:\s*[),;]|%s)|[a-h](?:\s*\)|%s)|%s%s)" % (_SZAM, _
 # (4) az előző szöveg utaló szóval szakad meg, és a sor számmal vagy törzsnévvel nyit („see | Qal near the end”)
 _UTALO_VEG = re.compile(r"(?:\b(?:see|compare|cf|read|reads|below|above|under|as|of)\.?(?:\s+(?:also|especially|perhaps|probably|possibly))?|=)\s*$")
 _UTALT = re.compile(r"(?:%s|%s)" % (_SZAM, _TORZS))
+# (5) kizárás: „below”/„above” után a jelentéssel nyitó törzsnév új igetörzs-fej („… denominative below | Po`l. go …”, H7751/4).
+# Ha a törzsnév után írásjel, „near”, „above” vagy nagybetűs szó áll, a sor hivatkozás („… see above | Qal near the end)”).
+_VISSZA_VEG = re.compile(r"\b(?:above|below)\.?\s*$")
+_UJ_TORZSFEJ = re.compile(r"(?:Qal|Niph|Pi|Pu|Hiph|Hoph|Hithpa|Hithpe|Hithpo|Po|Pe|Pa|Aph|Haph|Ithpe|Ithpa)(?:[`'\u00b4][A-Za-z`'\u00b4]*)?"
+                          r"(?![A-Za-z])\.?\s+(?!(?:above|below|near|end)\b)[a-z]{2,}")
 # mondatvég vagy tagoló gondolatjel után a szám, betű, törzsnév valódi fej
 _LEZART = re.compile(r"[.:;\u2014]\s*$")
 _ROVIDITES_VEG = re.compile(r"\b(?:cf|see)\.\s*$")
@@ -79,7 +84,8 @@ def logikai_szakaszok(sorok):
 def utvonal_oroklo(sorok):
     """A sorok másolata sorszám szerint; a folytatássor `OROKOLT` mezői az előző soréi, a `jelolo`-je `bekezdes`: önálló szakaszt,
     alcímszót nem nyit. Kivétel: ha a sor útvonala az előző sor utolsó belső fejéé (`belso_fejek`), megmarad, mert azt a pontot
-    folytatja (H7650/5–6: „1 subj man : a. … (compare | Hiph`il); …”). Jel nélküli táblán minden sor változatlan."""
+    folytatja (H7650/5–6: „1 subj man : a. … (compare | Hiph`il); …”). Az is megmarad, ha a sor saját igetörzset hordoz, az előző
+    sor pedig törzs nélküli `fej` (H2095/3, H2685/3, H4449/3: a törzs neve a fejben áll). Jel nélküli táblán minden sor változatlan."""
     ki = []
     for r in rendez(sorok):
         if ki and folytatas_e(r):
@@ -87,7 +93,8 @@ def utvonal_oroklo(sorok):
             belso = [x.split('|', 2)[2] for x in (p.get('belso_fejek') or '').split(';') if x][-1:]
             sajat = r.get('utvonal')
             r = dict(r, jelolo='bekezdes', **{m: p[m] for m in OROKOLT if m in p})
-            if sajat in belso:
+            torzs = (sajat or '').split('/')[0] not in ('', '-', 'fej', 'cim', 'tagolatlan')
+            if sajat in belso or (p.get('utvonal') == 'fej' and torzs):
                 r['utvonal'] = sajat
         ki.append(r)
     return ki
@@ -127,6 +134,8 @@ def bizonyitek(elozo, sor):
     """'zarojel' | 'utalas' | '': a sor szövegbeli bizonyítéka. `elozo`: az előző logikai szakasz teljes szövege."""
     t = (sor.get('szoveg') or '').strip()
     if not elozo or not t or sor.get('jel') or sor.get('jelolo') not in FOLYTATHATO:
+        return ''
+    if _VISSZA_VEG.search(elozo) and _UJ_TORZSFEJ.match(t):
         return ''
     if nyitott_zarojel(elozo) and elol_zar(t):
         return ZAROJEL

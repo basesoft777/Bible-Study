@@ -7,6 +7,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -170,6 +171,97 @@ class OszlopIras(unittest.TestCase):
                 J.oszlop_ir(ut, jel, True)
             with self.assertRaises(SystemExit):
                 J.oszlop_ir(ut, [{'strong': 'H9999', 'sorszam': '1', 'osztaly': 'zarojel'}], True)
+
+
+class JavitoKor(unittest.TestCase):
+    """A #1525 független ellenőrzésének leletei (kapitányi döntés, 2026-12-25)."""
+    MASIK_14 = ('H0646/12 H1004/5 H1980/31 H2029/4 H2470/4 H2505/10 H3588/6 H4294/7 H5315/40 H5608/12 H6258/17 H7235/11 H8254/5 H9005/54').split()
+
+    @staticmethod
+    def _kulcsos(rel):
+        return {'%s/%s' % (r['strong'], r['sorszam']): r for r in J.tabla_olvas(os.path.join(GYOKER, *rel.split('/')))}
+
+    def test_ellentmondas_nyitott_a_kapcsolo_alapbol_ki(self):
+        b, f, h, n = 'utalas', J.FOLYAMATOS, J.BLOKK, J.NINCS
+        self.assertEqual(J.osztalyoz(b, h, f, 'hamis', 'folytatas'), (F.NYITOTT, 'tanu_ellentmond'))
+        self.assertEqual(J.osztalyoz(b, h, f, 'hamis', 'folytatas', True), (b, 'olvasott'))
+        self.assertEqual(J.osztalyoz(b, h, f, 'hamis', '', True), (F.NYITOTT, 'tanu_ellentmond'))
+        for l1, l2 in ((f, f), (f, n), (n, f)):
+            self.assertEqual(J.osztalyoz(b, l1, l2, 'hamis', ''), (b, '-'))
+        for l1, l2, ok in ((f, h, 'tanu_ellene'), (h, n, 'tanu_ellene'), (n, n, 'nincs_tanu')):
+            self.assertEqual(J.osztalyoz(b, l1, l2, 'hamis', ''), (F.NYITOTT, ok))
+        self.assertEqual(J.osztalyoz(b, f, f, 'hamis', 'uj_fej', True), (F.NYITOTT, 'uj_fej'))
+        for o, ok in (('hamis_ellenorzendo', 'vegyes'), ('cimszo_folytatas', 'cimszo_folytatas'), ('-', 'csak_tervezo')):
+            self.assertEqual(J.osztalyoz('', f, f, o, ''), (F.NYITOTT, ok))
+
+    def test_olvasott_lista(self):
+        o = self._kulcsos(J.OLVASOTT)
+        jel = self._kulcsos(J.JELOLTEK)
+        egy = {k for k, r in o.items() if r['itelet'] == 'folytatas'}
+        self.assertEqual(len(egy), 28)
+        self.assertIn('H2403/13', egy)
+        self.assertEqual(egy, {k for k, r in jel.items() if r['ok'] == 'tanu_ellentmond'})
+        self.assertEqual({k for k, r in o.items() if r['itelet'] == 'uj_fej'}, {'H7533/9', 'H7725/48'})
+        for k in o:
+            self.assertEqual(jel[k]['osztaly'], F.NYITOTT, k)
+            self.assertTrue(o[k]['indok'].strip(), k)
+
+    def test_uj_igetorzs_below_utan_nem_jelolt(self):
+        for elozo, szoveg, vart in (('Participle שָׁטִים see שׁוּט denominative below', 'Po`l. go eagerly, quickly', ''),
+                                    ('x above', 'Qal. rest', ''),
+                                    ('see above', 'Qal near the end) Num 12:2', 'utalas'), ('compare below', 'Pi`el; x', 'utalas'), ('x see below', 'Pi`el above)', 'utalas'),
+                                    ('Amos 7:13 compare below', '2 below; x', 'utalas'), ('2Chr 28:23, see', 'Qal.', 'utalas')):
+            self.assertEqual(F.bizonyitek(elozo, _sor(9, szoveg)), vart, (elozo, szoveg))
+        jel = self._kulcsos(J.JELOLTEK)
+        self.assertNotIn(jel.get('H7751/4', {}).get('osztaly'), F.JELEK)
+        for k in self.MASIK_14:                # a H1004/5 a 28 ellentmondó sor egyike is: az nyitott
+            self.assertEqual(jel[k]['bizonyitek'], 'utalas', k)
+            self.assertEqual(jel[k]['osztaly'], F.NYITOTT if k == 'H1004/5' else 'utalas', k)
+
+    def test_sajat_igetorzs_fej_utan_megmarad(self):
+        s = [_sor(1, 'x verb Pe`al warned (compare', jelolo='fej', ut='fej'), _sor(2, 'Hiph`il warn).', ut="Pe'al/-/-", folytatas='zarojel')]
+        self.assertEqual(F.utvonal_oroklo(s)[1]['utvonal'], "Pe'al/-/-")
+        self.assertEqual(F.utvonal_oroklo(F.utvonal_oroklo(s)), F.utvonal_oroklo(s))
+        s[1]['utvonal'] = '-/1/-'                    # törzs nélküli pont nem saját fej
+        self.assertEqual(F.utvonal_oroklo(s)[1]['utvonal'], 'fej')
+
+    def test_cimszo_folytatas_mind_nev_szerint(self):
+        ki21 = self._kulcsos(J.KI23_21)
+        lista = {'%s/%s' % (x['strong'], x['sorszam']): x for x in F.lista_olvas(GYOKER)}
+        cim = [k for k, r in ki21.items() if r['osztaly'] == 'cimszo_folytatas']
+        self.assertEqual([k for k in cim if k not in lista], [])
+
+    def test_ot_szakasz_nem_maradhat_ures(self):
+        hu = [{'strong': s, 'sorszam': n, 'szoveg_hu': 'x'} for s, n in J.OT_SZAKASZ]
+        self.assertEqual(len(J.OT_SZAKASZ), 5)
+        self.assertEqual(J.ot_szakasz_hibak(hu), [])
+        hu[0]['szoveg_hu'] = ' '
+        self.assertEqual(len(J.ot_szakasz_hibak(hu)), 1)
+        self.assertEqual(len(J.ot_szakasz_hibak([])), 5)
+
+
+class Ujraszamol(unittest.TestCase):
+    def test_idegen_gyoker_iras_elott_megall(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(J, 'jeloltek') as jel, \
+                mock.patch.object(J, 'lista_ir') as lista, mock.patch.object(J, 'oszlop_ir') as oszlop:
+            with self.assertRaises(SystemExit):
+                J.ujraszamol(d, '2026-01-01', 'x', True)
+            for m in (jel, lista, oszlop):
+                m.assert_not_called()
+
+    def test_vers_szabaly_pont_is_frissul_a_versjelentes_utan(self):
+        sys.path.insert(0, os.path.join(GYOKER, 'eszkozok', 'bdb_jelolt'))
+        import hu_illeszt as HI
+        futott = []
+        with mock.patch.object(J, 'jeloltek', return_value=[]), mock.patch.object(J, 'lista_kulonbseg'), \
+                mock.patch.object(J, 'osszegzes'), mock.patch.object(J, 'lista_ir'), mock.patch.object(J, 'oszlop_ir', return_value=0), \
+                mock.patch.object(J, '_ir'), mock.patch.object(J, 'ures_lista'), mock.patch.object(J, 'tabla_olvas', return_value=[]), \
+                mock.patch.object(J, 'ot_szakasz_hibak', return_value=[]), mock.patch.object(HI, 'general', return_value=([], None)), \
+                mock.patch.object(HI, 'hatar_lista', return_value=0), mock.patch.object(HI, 'fajl_szoveg', return_value=''), \
+                mock.patch.object(HI, 'hatar_hibak', return_value=[]), \
+                mock.patch.object(J.subprocess, 'run', side_effect=lambda a, **k: futott.append(os.path.basename(a[1]))):
+            J.ujraszamol(J.GYOKER, '2026-01-01', 'x', True)
+        self.assertEqual(futott, ['bdb_vers_jelentes.py', 'vers_szabaly_pont.py'])
 
 
 if __name__ == '__main__':
