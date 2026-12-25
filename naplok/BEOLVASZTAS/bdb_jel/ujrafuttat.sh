@@ -4,7 +4,8 @@
 #   kieses_csere.py, a KIESES_LISTA_SHA1 frissítésével) ÉS beírása (lánc: ki23_7k) → utómérés mindkét módban,
 #   visszajátszás és tesztek párhuzamosan (legfeljebb 4 folyamat).
 # Használat: bash ujrafuttat.sh <próbamásolat (git): KI23.5 beírva + KI23.18 kódág> <üres munkamappa a repón kívül>
-# Becsült idő: 60–90 perc (egyben még nem futott végig). Szabad hely induláskor: legalább 10 GB (a 4. lépés 8 GB-ot kér).
+# Becsült idő: 60–90 perc (egyben még nem futott végig). Szabad hely induláskor: legalább 10 GB (a 4. lépés 8 GB-ot kér);
+#   ATV_HELY=<mappa másik köteten> mellett 6 GB elég.
 # Nehéz futás: a gépsoron át (python3 eszkozok/gepsor.py futtat --leiras "…" -- bash …/ujrafuttat.sh …).
 # A bemenetet nem írja. A listák ebbe a mappába (bdb_jel/) íródnak; az eredmény-állapot a <munkamappa>/fa (a bemenet
 # objektumait megosztó klón: a bemenet addig ne törlődjön). A segédmásolatok menet közben törlődnek.
@@ -79,10 +80,18 @@ illeszt kivetelek
 ment "$FA" "kivetelek"
 
 lep 4. atvaltas
-hely 4
-python "$W/atvaltas.py" --repo "$FA" --masolat "$M/atv" > "$M/atvaltas.log"
+# az atvaltas ket teljes masolata (kb. 3,3 GB) az ATV_HELY mappaba is mehet (pl. /dev/shm alatti sajat mappa), ha a lemezen nincs hozza hely
+ATV=${ATV_HELY:-$M}/atv
+if [ -n "${ATV_HELY:-}" ]; then
+  mkdir -p "$ATV_HELY"; [ ! -e "$ATV" ] || { echo "HIBA: mar letezik: $ATV"; exit 2; }
+  [ "$(df -BM --output=avail "$ATV_HELY" | tail -1 | tr -dc '0-9')" -ge 3600 ] || { echo "HIBA: keves a hely itt: $ATV_HELY"; exit 3; }
+  hely 0
+else
+  hely 4
+fi
+python "$W/atvaltas.py" --repo "$FA" --masolat "$ATV" > "$M/atvaltas.log"
 grep -E 'táblasor:|MÉRCE|biztos hiba: [0-9]+ →|próbasértés' "$M/atvaltas.log" || true
-rm -rf "${M:?}/atv"
+rm -rf "${ATV:?}"
 for p in atvaltas cimke teszt_gerinc olvaso_elrejt; do folt "$FA" "$p"; done
 (cd "$FA" && python eszkozok/olvaso_szerver/bdb_vers_jelentes.py --ts "$TS" > "$M/vj_atvaltas.log")
 ment "$FA" "atvaltas es foltok"
