@@ -105,6 +105,44 @@ def teszt_buko_probak():
     print('bukó próbák: rendben')
 
 
+def teszt_nev_szerinti_par():
+    """A NEV_SZERINTI_PAR egyetlen sora: a mérés valódi, és csak a megnevezett kulcsra hat."""
+    szir = '\u072b\u0712\u0710'
+    assert len(PM.NEV_SZERINTI_PAR) == 1
+    ((tabla, hk), (ek, _d)), = PM.NEV_SZERINTI_PAR.items()
+    with tempfile.TemporaryDirectory() as g:
+        with open(os.path.join(g, 'a.json'), 'w', encoding='utf-8') as f:
+            json.dump([{'parent_lexicon': 'BDB Augmented Strong', 'strong_number': '6808'},
+                       {'parent_lexicon': 'BDB Dictionary', 'headword': 'x', 'content': {'senses': [
+                           {'definition': 'alpha beta %s , gamma delta' % szir}]}}], f, ensure_ascii=False)
+        os.environ['PARDES_TANU_BDB'] = g
+        PM._index.cache_clear()
+        PM.sefaria.cache_clear()
+
+        def mer(magyar='egy ketto , harom negy', angol='alpha beta , gamma delta', regi=' , ', elof='1/1', kulcs=hk):
+            r = {'tabla': tabla, 'kulcs': kulcs, 'mezo': 'forditas_hu', 'elofordulas': elof, 'regi': regi,
+                 'uj': regi.replace(regi.strip(), ' […]' + regi.strip()),
+                 'cella_hash': hashlib.sha1(magyar.encode('utf-8')).hexdigest()}
+            m = PM.mer_sor(r, magyar, {(tabla, kulcs): magyar, (PM.EN, ek): angol}, {tabla: 'x'}, '2026-12-25')
+            return m['eredmeny'], m['mit_mert']
+
+        e, mit = mer()
+        assert e == 'hibas' and 'név szerinti döntés' in mit and 'a gépi mérés:' in mit, mit
+        for nev, kw, ok in (
+                ('megváltozott regi', {'magyar': 'egy ketto ; harom negy', 'regi': ' ; '}, 'az angolban 0-szer'),
+                ('megváltozott angol cella', {'angol': 'alpha beta ; gamma delta'}, 'az angolban 0-szer'),
+                ('két magyar előfordulás', {'magyar': 'egy ketto , harom negy , ot', 'elof': '1/2'},
+                 'a magyar cellában 2-szer'),
+                ('két angol előfordulás', {'angol': 'alpha beta , gamma delta , x'}, 'az angolban 2-szer'),
+                ('idegen szó a magyar helyen', {'magyar': 'egy ketto %s , harom negy' % szir}, 'idegen írású szó'),
+                ('az angol hely nem hibas', {'angol': 'alpha beta %s , gamma delta' % szir}, 'nem `hibas`')):
+            e, mit = mer(**kw)
+            assert e == 'nem_merheto' and ok in mit, (nev, e, mit)
+        e, mit = mer(kulcs=hk.replace('sz2', 'sz3'))
+        assert e == 'nem_merheto' and 'név szerinti' not in mit, mit
+    print('név szerinti pár: rendben')
+
+
 def fo():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--gyoker')
@@ -116,6 +154,7 @@ def fo():
     else:
         print('KIHAGYVA: újrafuttatás (--gyoker és PARDES_TANU_BDB kell)')
     teszt_buko_probak()
+    teszt_nev_szerinti_par()
 
 
 if __name__ == '__main__':

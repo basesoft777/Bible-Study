@@ -1,8 +1,8 @@
-**Mért: a négy nyitott helyből mind a négynek megvan a forrása és a javasolt alakja; egyik sincs beírva, mert mindegyikhez kapitányi szó kell.**
+**A kapitány döntött (2026-12-25): H6808 sz2 és H6307 sz3 beírható, H8130 sz2 és H5265 sz10 névvel nyitva marad. A H6808 átmegy a kapun; a H6307-nek a mai kapun nincs útja.**
 
 # F241 KI23.7 — a négy nyitott hely (claude-opus-5-6, 2026-12-25)
 
-| Hely | Mai alak | Javasolt alak | Bizonyíték | Mi hiányzik a beíráshoz |
+| Hely | Mai alak | Javasolt alak | Bizonyíték | Mi hiányzott a döntésig |
 |---|---|---|---|---|
 | H6307 sz3, magyar | „az arab […] földrajz” | „az arab földrajz” | A jelet ugyanaz a commit (`dd1db877a`, F240.L8) írta a magyar és az angol cellába, egyetlen listasorból (`H6307 3 arab glossza`). Az angol párja kapitányi döntéssel hamis. A mondat a jel nélkül teljes: „Arabic geography”. | szó arra, hogy az angol jel visszavonása a magyar párjára is áll |
 | H8130 sz2, angol és magyar | „Ethiopic […] hate is );”, „etióp […] gyűlöl )” | „Ethiopic hate is […] );”, „etióp gyűlöl […] )” | Sefaria-BDB (`7dcc27f61c8706c68f3786963b27542b.json`): „Ethiopic hate is ጸልአ: );”: a kiesett szó a „hate is” után áll. | egy tanú van; a jel áthelyezése nem új jel, a zárt egytanús lista alakja nem fedi |
@@ -14,3 +14,8 @@
 - A négy szó egyike sem áll a négy lapon, és az előfordulás-tábláikban sincs (mérve: `lexikon/*_TUDOMANYOS.md`, `adat/elofordulasok.tsv`, 0 találat).
 
 *Proveniencia: scope=H5265, H6307, H6808, H8130 | forras=próbaklón j5/proba9 adat/bdb_szakaszok.tsv, adat/forditasok.tsv; Sefaria-BDB archívum; TAHOT_kivonat.tsv; git dd1db877a | ts=2026-12-25. A javasolt alakok: manual.*
+
+## A döntés után (szövege: `~/.pardes/briefek/KI23_7_dontesek.md`)
+- **H6808 sz2, magyar: beírható, a kapun átmegy.** Próba a KI23.5 előtti táblán: a lista 293 sor, 0 elutasított. A mérés gépi úton nem talált angol párt, ezért a pár név szerint van megadva (`kieses_proba_meres.py` `NEV_SZERINTI_PAR`, egyetlen elem). A mappában álló lista még a 292 soros; a lánc írja újra. A „vö. is );” mögötti szó névvel nyitva.
+- **H6307 sz3, magyar: a törlés eldöntve, de nem beírható.** Visszavonható naplósora nincs (a jel a napló alapja előtt került be), cserének nincs elfogadott tanúja: `tanu_nelkul: nincs számító igazolás`. A BDB saját szövege nem számít tanúnak, a Sefaria-archívumban a szócikk nem áll. A szabályos út a kapu bővítése (egyelemű, lenyomattal rögzített lista a visszavont angol jel magyar párjára); ehhez külön döntés kell.
+- **H8130 sz2, H5265 sz10: névvel nyitva** (`csere/ki23_7_nyitva.tsv`).

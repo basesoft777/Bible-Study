@@ -9,6 +9,7 @@ körüli, két nem arab/szír/etióp szó közti helyen hány idegen írású sz
 szomszéd szavak közti helyén hány arab/szír/etióp szakasz (N). `hibas`: N - M legalább annyi, ahány jelet a csere beír;
 `jo`: N <= M (a helyen semmi nem hiányzik); `nem_merheto`: minden más. Magyar sornál, ha a magyar szomszéd szó az angollal
 nem vethető össze, az angol cella azonos írásjelsorú és azonos héber/görög/szám környezetű helye méri az N-et.
+Ahol ez sem ad párt, csak a NEV_SZERINTI_PAR név szerinti párlistája segít (kapitányi döntés), saját feltételekkel.
 Adattáblát nem ír; a kapu (beolvaszt.py) és a listát előállító kieses_csere.py függvényeit nem használja.
 A kieses_csere.py ezt a modult hívja: listára csak a `hibas` sor kerül."""
 import argparse
@@ -38,6 +39,12 @@ IDEGEN = re.compile('[\u0600-\u06ff\u0700-\u074f\u0750-\u077f\u1200-\u137f\ufb50
 SZO = re.compile(r'(?:[^\W_]|[\u0300-\u036f\u0591-\u05c7\u064b-\u065f\u0670\u0711\u0730-\u074a])+')
 EGYSEG = re.compile(r'\[…\]|' + SZO.pattern)
 FUGGETLEN = re.compile('[\u0590-\u05ff\u0370-\u03ff\u1f00-\u1fff0-9]')   # héber, görög, szám
+# név szerinti magyar–angol pár, ahol a gép nem tud párosítani: (tábla, kulcs) -> (angol kulcs, a döntés). Zárt lista, nem
+# általános út; bővíteni csak újabb döntéssel.
+NEV_SZERINTI_PAR = {
+    (FO, 'szotar=BDB|strong=H6808|entry_id=H6808|jelentes_szam=sz2|mezo=forditas_hu'):
+        ('strong=H6808|sorszam=2', 'kapitányi döntés, 2026-12-25'),
+}
 
 
 def sorkulcs(r):
@@ -230,6 +237,25 @@ def angol_uton(cellak, strong, sz, elotte, a, b, bal, jobb):
     return '', [], ok
 
 
+def nev_szerinti(r, elotte, cellak, strong, sz, resz, gepi):
+    """A NEV_SZERINTI_PAR sorának mérése: (eredmeny, mit_mert, sefaria-megjegyzés). `hibas`, ha a `regi` a magyar és a
+    megnevezett angol cellában is pontosan egyszer áll, az angol hely saját Sefaria-mérése `hibas`, és a magyar helyen nincs
+    idegen írású szó; különben `nem_merheto`. `resz`: a magyar hely szövege, `gepi`: a gépi mérés eredménye."""
+    ek, dontes = NEV_SZERINTI_PAR[r['tabla'], r['kulcs']]
+    eleje = 'név szerinti döntés a párról (%s): angol pár %s; a gépi mérés: %s' % (dontes, ek, gepi)
+    baj = lambda ok: ('nem_merheto', '%s; %s' % (eleje, ok), '-')   # noqa: E731
+    angol = cellak.get((EN, ek), '')
+    db = [sum(s.startswith(r['regi'], i) for i in range(len(s))) for s in (elotte, angol)]
+    if db != [1, 1]:
+        return baj('a `regi` a magyar cellában %d-szer, az angolban %d-szer áll (mindkettőben egyszer kell)' % tuple(db))
+    if any(idegen(m[0]) and alak(m[0]) for m in SZO.finditer(resz)):
+        return baj('a magyar helyen idegen írású szó áll')
+    e, mit, sef = meres(dict(r, tabla=EN, kulcs=ek, mezo='szoveg'), angol, cellak, strong, sz)
+    if e != 'hibas':
+        return baj('az angol hely mérése nem `hibas`, hanem `%s`: %s' % (e, mit))
+    return 'hibas', '%s; a magyar helyen nincs idegen írású szó; az angol hely: %s' % (eleje, mit), sef
+
+
 # ---------------------------------------------------------------- mérés
 def _itel(talalatok, m, kell):
     """Egy (N szakasz, ...) találatlista ítélete, ha egybehangzó: (eredmény, N, hiányzó szavak, fájl, sha1) vagy None."""
@@ -260,6 +286,8 @@ def meres(r, elotte, cellak, strong, sz):
     if not talalat and r['tabla'] == FO:
         modok, talalat, ok = angol_uton(cellak, strong, sz, elotte, a, b, bal, jobb)
         if not talalat:
+            if (r['tabla'], r['kulcs']) in NEV_SZERINTI_PAR:
+                return nev_szerinti(r, elotte, cellak, strong, sz, resz, '%s; %s' % (itt, ok))
             return 'nem_merheto', '%s; %s' % (itt, ok), '-'
     if not talalat:
         return 'nem_merheto', '%s; a Sefaria-BDB-ben a hely a szomszéd szavak alapján nem azonosítható' % itt, '-'

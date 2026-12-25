@@ -30,9 +30,9 @@ if hasattr(sys.stderr, 'reconfigure'):
 EN, FO = 'adat/bdb_szakaszok.tsv', 'adat/forditasok.tsv'
 REL = 'naplok/BEOLVASZTAS'
 LAPOK = ('HAMART-001', 'ISTENTISZT-001', 'TEREMT-001', 'ANTROP-001')
-NEVES = [('H6307', 'sz3', 'hamis „[…]” jel párja (ATADO)'), ('H8130', 'sz2', 'korábbi etióp jele rossz helyen (ATADO)'),
-         ('H6808', 'sz2', 'magyar cella nyitva (ATADO)'), ('H5265', 'sz10', 'nyitva (ATADO)'),
-         ]
+NEVES = [('H6307', 'sz3', 'hamis „[…]” jel: törlése kapitányi döntéssel beírható, a kapun ma nem megy be')]
+# ezek a csere/ki23_7_nyitva.tsv-ből jönnek a táblába (a döntés utáni okkal); a „Megnevezett helyek” is onnan veszi őket
+NEVES_NYITVA = ('H8130', 'H6808', 'H5265')
 # (strong, a vers-hivatkozás sorszáma a bdb_vers_jelentes.tsv-ben — nem szakaszszám —, a szótárban álló, helyes) — az OLVASAS_70 nyolc téves sora
 TEVES = [('H0269', '35', '5:12', '5:1'), ('H1431', '58', '5:15', '5:13'), ('H3045', '107', '13:14', '13:4'), ('H4671', '7', '13:8', '13:3'),
          ('H6440', '26', '35:29', '34:29'), ('H6440', '27', '35:35', '34:35'), ('H8127', '53', '5:15', '5:14'), ('H8382', '5', '5:2', '4:2')]
@@ -290,7 +290,9 @@ def fo():
                                                sum(h['nyelv'] == '—' for h in h_), sum(h['id'] in gerinc_id for h in h_)))
     md += ['', 'X11 kérdéses (külön vak mintára vár; a lazább jelek.py-futásban írható): %d hely.'
            % sum(h['x11'] == 'igen' for h in helyek), '', '## Megnevezett helyek', '']
-    for s, sz, mi in NEVES + [('H3823', 'hiv. 3', 'Én 5:6 nem eldönthető')] + [(s, 'hiv. ' + n, 'OLVASAS_70 téves') for s, n, _r, _j in TEVES]:
+    nyitvan = [(r['strong'], 'sz' + r['szakasz'], '%s: %s' % (r['mi'], r['ok']))
+               for r in szotarak(w, 'csere/ki23_7_nyitva.tsv') if r['strong'] in NEVES_NYITVA]
+    for s, sz, mi in NEVES + nyitvan + [('H3823', 'hiv. 3', 'Én 5:6 nem eldönthető')] + [(s, 'hiv. ' + n, 'OLVASAS_70 téves') for s, n, _r, _j in TEVES]:
         lapok = ', '.join('%s (%s)' % x for x in sorted(SZ.get(s, {}).items())) or 'egyik lap szava sem'
         extra = [h['ok'] for h in helyek if h['strong'] == s and h['csoport'] == 'név szerint: OLVASAS_70 téves' and 'sorszám %s;' % sz[5:] in h['ok']]
         md.append('- %s %s — %s: %s%s' % (nev(s), sz, mi, lapok, '; ' + extra[0] if extra else ''))

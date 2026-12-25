@@ -346,8 +346,6 @@ def fo():
         strong = re.search(r'strong=(H\d+)', k).group(1)
         if strong == 'H6307' and (k.endswith('sorszam=3') or 'jelentes_szam=sz3|' in k):
             return 'H6307 sz3: visszavont hamis jel'
-        if strong == 'H6808' and t == FO and 'jelentes_szam=sz2|' in k:
-            return 'nyitva az átadó szerint'
         if any(r['iras'] not in IRHATO_IRAS for r in sorok):
             return 'nincs saját vak minta'
         if (t, k, i) in mintas:

@@ -12,7 +12,10 @@
 4. **`regi_proba`:** a „[…]” lista 292 sora mért (`csere/kieses_proba_meres.tsv`), a kapun 0 elutasított; 16 magyar hely nem mérhető, névvel nyitva (`csere/kieses_nyitva.tsv`). A rövidítőjel-sorok (`ALAKI::`) mezője `-` marad: a beolvasztó (`proba_bont`) és a közös szűrő (`zarolista.py`) is kiveszi őket, mert a gép a cella szövegéből újraszámolja.
 - **H8034 sz2** (ISTENTISZT-001): a kapufolttal és az új lenyomattal mindkét sora átmegy; folt nélkül mindkettő `egytanus`. A H7121 sz15, H8034 sz7, H7451 sz9, H2403 sz15 egyik kieséslistán sincs.
 
+- **A négy nyitott hely döntése** (2026-12-25; `NYITOTT_HELYEK.md` vége): a H6808 magyar sora a lánc következő futásában kerül a listára (293. sor, a kapun kipróbálva); a H6307 magyar törlése a kapu bővítéséig nem írható; a H8130 és a H5265 névvel nyitva.
+
 ## Mi nem futott
+- A `lap_nevsor.py` a megnevezett helyek átírása óta teljes (`--futtat`) menetben; a `LAP_NEVSOR.md` az előző állapoté.
 - Az `ujrafuttat.sh` 5–7. lépése és a lánc egyben; a `jel_csere.py --alap` csak fordítva; a `kis_proba.py` utolsó javítása csak szintaktikailag; a közös szűrő teljes futása a listákon.
 - A `csere/ki23_7_kivetelek.tsv` és a `csere/h0423_szorend.tsv` a mappában még a régi (fejléc és `par=` nélkül); a lánc következő futása írja újra. Kézzel beadni nem szabad.
 - A lánc induláskor legalább 10 GB szabad helyet kér.
