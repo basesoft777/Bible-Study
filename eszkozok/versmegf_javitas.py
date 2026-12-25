@@ -26,9 +26,17 @@ napló): (a) a javítótábla minden sora áll, kivéve amit élő naplósor ír
 (javitas=None) a halmaz-őr után a kimeneten hívja: a KK4-lánc (naplok/KAROLI_KK4_tabla_veglegesit.py) újrafuttatása a
 napló sorai nélkül írás ELŐTT megáll, nem ír vissza némán régi számot.
 
+KI23.3 (kapitányi döntés, 2026-12-23): a javítótábla sorai mind bent vannak a fő táblában, a javítótábla kiürülhet. A
+védelmet ezért a ZÁR tartja (naplok/BEOLVASZTAS/tobbi/versmegf_zar.tsv; előállító: versmegf_zar.py mellette), a
+`naplo_or` (d) pontja: a zár minden kulcsa áll a táblában, és a teljes sorának SHA-1-e egyezik, kivéve amit élő naplósor ír
+(ott a (b) pont véd). Hiányzó, üres vagy hibás alakú zárfájl: HalmazOrHiba. Az (a) pont addig véd, amíg a javítótábla nem
+üres. Üres javítótáblával a `javit()` a fejlécsorokat (a `# F117` és `# F146` jegyzetet is) változatlanul hagyja. A KK4-lánc
+a kanonikus táblát többé nem írhatja (a generátor az elején megáll).
+
 Önállóan: python eszkozok/versmegf_javitas.py   (csak mér: a repó tábláján a javítás hatása; nem ír)
 Írás '\\t'.join, olvasás split('\\t') (a csv modul tilos).
 """
+import hashlib
 import os
 import re
 import sys
@@ -43,6 +51,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TABLA = os.path.join(ROOT, 'konkordancia', 'Karoli_versmegfeleltetes.tsv')
 JAVITAS = os.path.join(ROOT, 'konkordancia', 'Karoli_versmegfeleltetes_javitas.tsv')
 NAPLO = os.path.join(ROOT, 'naplok', 'BEOLVASZTAS', 'versszam', 'naplo.tsv')
+ZAR = os.path.join(ROOT, 'naplok', 'BEOLVASZTAS', 'tobbi', 'versmegf_zar.tsv')
+ZAR_FEJ = ['igehely_karoli', 'forras', 'sor_hash']
+ZAR_DB = 436   # a zárolt javítósorok száma; a csonka zárfájl így hibás alakúnak számít
 FORRAS_F241 = 'ket_tanu_f241'
 FORRAS = 'szoveg_osszevetes_f117'
 FORRAS_F146 = 'macula_mt_f146'
@@ -171,22 +182,62 @@ def _naplo_elo(path):
     return ki
 
 
-def naplo_or(sorok, path=None, javitas=None):
-    """A napló-őr a kész táblán (sorvég nélküli sorok): tábla = javítótábla + napló. Eltérésnél HalmazOrHiba."""
+def sor_hash(sor):
+    """A tábla egy teljes sorának (sorvég nélkül) SHA-1-e, UTF-8."""
+    return hashlib.sha1(sor.encode('utf-8')).hexdigest()
+
+
+def zar_betolt(path=None):
+    """-> {igehely_karoli: (forras, sor_hash)}; hiányzó, üres vagy hibás alakú zárfájlnál HalmazOrHiba."""
+    path = ZAR if path is None else path
+
+    def hiba(mi):
+        return HalmazOrHiba('napló-őr: a versmegfeleltetés zárfájlja %s: %s' % (mi, path))
+
+    try:
+        with open(path, encoding='utf-8', newline='') as f:
+            sorok = f.read().split('\n')
+    except FileNotFoundError:
+        raise hiba('hiányzik')
+    except UnicodeDecodeError:
+        raise hiba('hibás alakú (nem UTF-8)')
+    if sorok == ['']:
+        raise hiba('üres')
+    if sorok.pop() != '' or not sorok or not sorok[0].startswith('# GENERÁLT'):
+        raise hiba('hibás alakú (hiányzó záró sorvég vagy # GENERÁLT fejléc)')
+    adat = [s for s in sorok if not s.startswith('#')]
+    if not adat or adat[0].split('\t') != ZAR_FEJ:
+        raise hiba('hibás alakú (oszlopfej)')
+    ki = {}
+    for s in adat[1:]:
+        p = s.split('\t')
+        if (len(p) != 3 or not _VERS.match(p[0]) or p[0] in ki or p[1] not in (FORRAS, FORRAS_F146)
+                or not re.fullmatch('[0-9a-f]{40}', p[2])):
+            raise hiba('hibás alakú (sor: %r)' % s[:80])
+        ki[p[0]] = (p[1], p[2])
+    if len(ki) != ZAR_DB:
+        raise hiba('hibás alakú (%d sor a várt %d helyett)' % (len(ki), ZAR_DB))
+    return ki
+
+
+def naplo_or(sorok, path=None, javitas=None, zar=None):
+    """A napló-őr a kész táblán (sorvég nélküli sorok): tábla = javítótábla + zár + napló. Eltérésnél HalmazOrHiba."""
     path = NAPLO if path is None else path
     if not os.path.exists(path):
         raise HalmazOrHiba('hiányzik a versszám-napló: %s' % path)
     elo = _naplo_elo(path)
     jav = betolt() if javitas is None else javitas
-    _fej, _oszlop, adat = _bont(sorok)
-    adat = {k: ln.split('\t') for k, ln in adat.items()}
+    zarolt = zar_betolt(zar)
+    _fej, _oszlop, nyers = _bont(sorok)
+    adat = {k: ln.split('\t') for k, ln in nyers.items()}
     hibas = {k for k, v in jav.items() if k not in elo and adat.get(k, [])[1:6] != list(v)}                      # (a)
     hibas |= {k for k, cellak in elo.items()
               if k not in adat or any(adat[k][FEJ.index(m)] != u for m, u in cellak.items())}                    # (b)
     hibas |= {k for k, p in adat.items() if p[4] == FORRAS_F241} ^ set(elo)                                      # (c)
+    hibas |= {k for k, (_f, h) in zarolt.items() if k not in elo and (k not in nyers or sor_hash(nyers[k]) != h)}  # (d)
     if hibas:
         raise HalmazOrHiba(
-            'napló-őr: a tábla eltér a javítótábla + versszám-napló állapottól %d versnél (%s …). A régi versszámok '
+            'napló-őr: a tábla eltér a javítótábla + zár + versszám-napló állapottól %d versnél (%s …). A régi versszámok '
             'visszaírása tilos; a sor (a generáló lánc átállása) a KI23.3-é. Napló: naplok/BEOLVASZTAS/versszam/naplo.tsv'
             % (len(hibas), ', '.join(sorted(hibas)[:5])))
     return len(elo)
@@ -235,7 +286,10 @@ def javit(lines, javitas=None, ts=TS, naplo=print):
             'akkor is, ha a Károli-szám = a KJV-szám ≠ az MT-szám; az igehely_mt a TAHOT↔Macula-MT mérésből (naplok/F146_mt_felmeres.tsv); '
             'forras=%s | forras=eszkozok/versmegf_javitas.py | ts=%s (a szabály dátuma, nem a futásé)'
             % (_fejezetek(f146), len(f146), FORRAS_F146, TS_F146))
-    ki = fejsorok + jegyzetek + ['\t'.join(FEJ)] + uj_adat
+    if jav:
+        ki = fejsorok + jegyzetek + ['\t'.join(FEJ)] + uj_adat
+    else:                                  # kiürült javítótábla: a meglévő jegyzetsorok a helyükön maradnak
+        ki = [ln for ln in lines if ln.startswith('#')] + ['\t'.join(FEJ)] + uj_adat
     halmaz_or(lines, ki, jav.keys())       # a valódi halmaz-őr a kész kimeneten (F117.8 (8))
     if javitas is None:
         naplo_or(ki, javitas=jav)          # F241: a javítótáblán kívül élő versszám-javítás nem veszhet el
