@@ -43,8 +43,14 @@ def b78_allapot():
         m = re.match(r'b78:(\d+)', r['eredet'])
         if m and r['nyelv'] == 'hu':
             all_[int(m[1])].add('beírva' if r['allapot'] in V.IRT else 'nyitva')
-    import keszit as K
-    return {(r[1], r[2], r[3]): 'nyitva' if 'nyitva' in all_[n] else 'beírva' for n, r in K.B78.items() if all_.get(n)}
+    # a `b78:<n>` a javítótábla sora a `keszit.py` B78_REF commitjában (a mai táblában már nincs Thayer-sor)
+    regi = Q.git(GY, 'show', '4f6b7d45d:adat/szotar_hu_javitas.tsv').decode('utf-8').split('\n')
+    ki = {}
+    for n, s in enumerate(regi, 1):
+        r = s.rstrip('\r').split('\t')
+        if r[0] == 'Thayer' and all_.get(n):
+            ki[r[1], r[2], r[3]] = 'nyitva' if 'nyitva' in all_[n] else 'beírva'
+    return ki
 
 
 def main():
@@ -77,8 +83,9 @@ def main():
                         'a csere az adatba beírva' if al == 'beírva' else 'a csere név szerint nyitva (nyitott_nev_szerint.tsv)')
             elif ut == BESZ and len(regi) == len(uj) == 1:
                 x, y = oszlopok(rb, regi[0]), oszlopok(ub, uj[0])
-                if {k for k in y if x.get(k) != y[k]} <= {'allapot', 'megjegyzes', 'proveniencia'} and y['allapot'] == 'beolvasztva':
-                    ok = 'a beszúrás beírva a szakaszba, a sor `beolvasztva` állapotot kap (03. folt)'
+                if {k for k in y if x.get(k) != y[k]} <= {'allapot', 'indok', 'javitott_alak'} and y['allapot'] == 'beolvasztva' \
+                        and y['javitott_alak'].lstrip(' ') == x['javitott_alak'].lstrip(' ') and y['indok'].startswith(x['indok']):
+                    ok = 'a beszúrás (elöl szóközzel) beírva a szakaszba, a sor `beolvasztva` állapotot kap (03. folt)'
             elif ut == VJ and len(regi) == len(uj) == 1:
                 x, y = oszlopok(rb, regi[0]), oszlopok(ub, uj[0])
                 r, valtozo = atv.get((y['strong'], y['sorszam'])), {k for k in y if x.get(k) != y[k]}

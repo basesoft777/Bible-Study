@@ -205,7 +205,7 @@ def test_atemelt_darabszamok():
     sorok = _lista()
     c = collections.Counter((r['tanuk'].split(' ;; ')[0], r['nyelv']) for r in sorok if r['allapot'] == 'atemelt')
     vart = {('szorend', 'hu'): 309, ('arva_jel', 'hu'): 342, ('zarojel', 'hu'): 101, ('heber_betu', 'hu'): 15,
-            ('egyeb', 'hu'): 40, ('ketseges_nev', 'hu'): 42, ('beszuras', 'en'): 15, ('kiesesjel', 'hu'): 89,
+            ('egyeb', 'hu'): 43, ('ketseges_nev', 'hu'): 42, ('beszuras', 'en'): 15, ('kiesesjel', 'hu'): 89,
             ('kiesesjel', 'en'): 87, ('sofista', 'hu'): 4}
     assert c == {('ATEMELT::' + k, n): v for (k, n), v in vart.items()}, c
     for r in sorok:
@@ -234,8 +234,8 @@ def test_sofista():
     assert all(r['allapot'] == 'atemelt' and r['tanuk'].startswith('ATEMELT::sofista ;; LSJ::') for r in s), s
     # ötödik nincs: „A szofista” csak ez a négy csere hoz be; a számozás a sor végén, a korábbiak után
     assert sum(r['uj'].count('A szofista') - r['regi'].count('A szofista') > 0 for r in sorok) == 4
-    assert [r['azon'] for r in sorok[-10:-6]] == [r['azon'] for r in s]
-    assert [int(r['azon'][4:]) for r in s] == list(range(len(sorok) - 9, len(sorok) - 5))
+    assert [r['azon'] for r in sorok[-13:-9]] == [r['azon'] for r in s]
+    assert [int(r['azon'][4:]) for r in s] == list(range(len(sorok) - 12, len(sorok) - 8))
 
 
 def test_beszuras_szokoz():
@@ -246,6 +246,7 @@ def test_beszuras_szokoz():
     for r in sorok:
         a, b = r['uj'][len(r['regi']) - 1], r['uj'][len(r['regi']):][:1]
         assert not (a.isalnum() and b.isalnum()), r
+        assert not V.re.search('[\u0370-\u03ff\u1f00-\u1fff][A-Za-z]', r['uj'].replace(r['regi'], '', 1)), r     # görög + latin tapadás
     h = [r for r in _lista('elavulo_hash.tsv') if 'szóköz nélküli' in r['hatas']]
     assert len(h) == 13 and all(r['uj_szakasz_sha1'] != r['mai_hash'] for r in h), len(h)
 
@@ -276,18 +277,19 @@ def test_javitokor():
         ('G0445', 'Demosthenes', 'nyitott'), ('G2309', 'Diodorus', 'nyitott'), ('G2532', 'Lucian', 'nyitott'),
         ('G4893', 'Thucydides', 'nyitott')], latin
     assert not V._LATIN_MUCIM.search('Schol. ad ') and not V._LATIN_MUCIM.search('schol. ') and V._LATIN_MUCIM.search('Fritzsche, Quaest. ')
-    szokoz = sorok[-6:]
+    szokoz = sorok[-9:]
     assert {(r['regi'], r['uj']) for r in szokoz} == {x[2:] for x in V.SZOKOZ_CSERE}, szokoz
     assert all(r['regi'].count(' ') + 1 == r['uj'].count(' ') and r['regi'].replace(' ', '') == r['uj'].replace(' ', '') for r in szokoz)
     probas = [r for r in terv if r['ok'] in ('filemon', 'versszam', 'potlas')]
-    assert len(probas) == 402 and all(r['regi_proba'].startswith('hibas::') and '; mérés: ' in r['regi_proba'] and
+    assert len(probas) == 402 and all(r['regi_proba'].startswith('hibas::') and r['regi_proba'].split('::')[2].startswith('gepi_') and
                                       '| forras=' in r['regi_proba'] and '| ts=' in r['regi_proba'] for r in probas), len(probas)
-    assert all('egyik tanúnál sem áll' in r['regi_proba'] and 'mindkét tanúnál áll' in r['regi_proba'] for r in probas if r['ok'] != 'potlas')
+    assert all('régi helyen 0-szor áll' in r['regi_proba'] and 'mindkét tanúnál áll' in r['regi_proba'] for r in probas if r['ok'] != 'potlas')
     sz = [r['tanuk'].split('::igazol::')[1] for r in terv if r['ok'] == 'heber_sorrend' and 'TAHOT::' in r['tanuk']]
     assert len(sz) >= 188 and all(x.count(' ') >= 2 for x in sz), (len(sz), [x for x in sz if x.count(' ') < 2])
     zarojel = [r for r in terv if r['ok'] == 'b78:zarojel']
     assert len(zarojel) == 101 and all(r['tanuk'] == 'ATEMELT::zarojel' for r in zarojel)
     betu = {r['kulcs'].split('strong=')[1].split('|')[0]: r['tanuk'] for r in terv if r['ok'] == 'b78:heber_betu'}
+    assert all('nem_dont' not in x and '::igazol::' in x for x in betu.values()) and len(betu) == 18, betu
     assert '3Móz 7:13::igazol' in betu['G0133'] and '1Móz 24:11::igazol' in betu['G3796'], betu
 
 
@@ -304,7 +306,10 @@ def main(argv):
         except AssertionError as x:
             hiba += 1
             print('BUKÁS %s: %r' % (n, x))
-    if '--gyors' not in argv:
+    if os.path.exists(os.path.join(ITT, 'naplo.tsv')):
+        print('a lista már be van írva (naplo.tsv): az újraépítés bemenete, a beírás előtti tábla nincs meg; a beírt állapotot a '
+              '`beolvaszt.py utomeres` méri. Az újraépítés próbája kimarad.')
+    elif '--gyors' not in argv:
         for nev in ('valtozaslista.py', 'vak_minta.py', 'vak_teljes.py', 'vak_kiertekel.py'):
             r = subprocess.run([sys.executable, os.path.join(ITT, nev), '--ellenoriz'], capture_output=True,
                                text=True, encoding='utf-8')

@@ -112,13 +112,17 @@ B78_VAK_ALAK = {('G1944', 'sz2', '(Bölcs 3:12 ( Bölcs 3:13 ); Bölcs 14:8>;'):
 # (strong, az új héber szó) -> a szócikkben idézett vers két tanúja; a gépi keresés itt más szót (alakrokont) talált
 HEBER_TANU = {
     ('G0133', '\u05d4\u05ea\u05d5\u05d3\u05d4'): 'TAHOT::3Móz 7:13::igazol::\u05ea\u05bc\u05d5\u05b9\u05d3\u05b8\u05d4 ;; MACULA_HEBER::3Móz 7:13::igazol::G0133',
+    ('G5043', '\u05d4\u05e0\u05d1\u05d9\u05d0\u05d9\u05dd'): 'TAHOT::2Kir 2:3::igazol::\u05d4\u05b7 \u05e0\u05bc\u05b0\u05d1\u05b4\u05d9\u05d0\u05b4\u05a5\u05d9\u05dd',
     ('G3796', '\u05e2\u05e8\u05d1'): 'TAHOT::1Móz 24:11::igazol::H6153 ;; MACULA_HEBER::1Móz 24:11::igazol::H6153'}
 SZOKOZ_OK = 'kapitányi döntés 2026-12-24: a beszúrt szöveg elől a magyarban is hiányzik a szóköz'
 # (strong, szakasz, a cella mai szövege, az új): a 15 beszúrás magyar párjai, ahol a fordítás a tapadt angolból készült
 SZOKOZ_CSERE = (
     ('G1100', 'sz4', 'τῷ νοιλαλεῖν', 'τῷ νοι λαλεῖν'), ('G2675', 'sz5', 'αὐτῷ νοικτλ.', 'αὐτῷ νοι κτλ.'),
     ('G3536', 'sz2', '(ΝινευιΝινιος', '(Νινευι Νινιος'), ('G3563', 'sz4', 'eset νοινου,', 'eset νοι νου,'),
-    ('G4404', 'sz2', '(WH πρωιπρώ', '(WH πρωι πρώ'), ('G4407', 'sz2', '(πρωιὁ', '(πρωι ὁ'))
+    ('G4404', 'sz2', '(WH πρωιπρώ', '(WH πρωι πρώ'), ('G4404', 'sz2', '(πρωισκοτίας', '(πρωι σκοτίας'),
+    ('G4404', 'sz2', "λίαν πρωιβ'.", "λίαν πρωι β'."), ('G4404', 'sz2', 'ἀπό πρωιἕως', 'ἀπό πρωι ἕως'), ('G4407', 'sz2', '(πρωιὁ', '(πρωι ὁ'))
+# a beszúrt szöveg belsejében tapadó írások (a forrástábla alakja -> szóközzel); a TAPADT_ALAK (atemelt_thayer.py) párja
+BESZURAS_KOZ = {'G4404': (('πρωισκοτίας', 'πρωι σκοτίας'), ("πρωιβ'", "πρωι β'"), ('πρωιMat', 'πρωι Mat'), ('πρωιMar', 'πρωι Mar'), ('πρωιἕως', 'πρωι ἕως'))}
 SORREND_VEGE = {'sofista': 1, 'beszuras_szokoz': 2}     # a lista végén állnak: a korábbi `azon`-ok nem csúsznak
 HAMIS_VERSSZAM_NYITOTT = ('G2007', 'G2409')     # kapitányi döntés 8.: név szerint nyitva marad
 
@@ -398,7 +402,7 @@ class Epito:
                     return ' ;; '.join(tanuk), 'hibas::%s::gepi' % hely
         # csak a közös héber szöveg: egy tanú
         for hely, _gs, szo in sorted(x for x in self._mh.get(cel, ()) if x[0]):
-            return 'MACULA_HEBER::%s::nem_dont::%s' % (hely, szo), ''
+            return 'MACULA_HEBER::%s::igazol::%s' % (hely, szo), ''     # a szó ott áll; jelentését a javítókör soronként nézte
         return '', ''
 
     # --- magyar cellák ----------------------------------------------------
@@ -646,15 +650,15 @@ class Epito:
         return kulcs, self.cella(SZ_TABLA, kulcs, 'szoveg', strong=strong, sz=sz)
 
     def proba_mert(self, regi_helyek, uj_helyek, strong):
-        """A régi alak mért próbája: áll-e a címszó a régi és az új versben (TAGNT, Macula)."""
+        """A régi alak lefuttatott próbája (`gepi_vers`): áll-e a címszó a régi versben (TAGNT, Macula). A beolvasztó kapuja újra
+        lefuttatja (folt/elotte/15)."""
         regi_van = [h for h in regi_helyek if self.strong_van(h, strong)]
         uj_nincs = [h for h in uj_helyek if self.vers_tanu(h, strong) is None]
-        return ('%s::%s::nem_keresheto: nem héber szó változik; mérés: a régi helyen (%s) a %s %s, az új helyen (%s) %s | scope=%s | '
+        return ('%s::%s::gepi_vers: a %s a régi helyen %s, az új helyen (%s) %s | scope=%s | '
                 'forras=konkordancia/TAGNT_kivonat.tsv, konkordancia/Macula_gorog.tsv | ts=%s'
-                % ('nem_eldontheto' if regi_van or uj_nincs else 'hibas', '; '.join(regi_helyek + uj_helyek),
-                   ', '.join(regi_helyek), strong, 'áll: ' + ', '.join(regi_van) if regi_van else 'egyik tanúnál sem áll',
-                   ', '.join(uj_helyek), 'nem mindkét tanúnál áll' if uj_nincs else 'mindkét tanúnál áll',
-                   ', '.join(regi_helyek + uj_helyek), TS))
+                % ('nem_eldontheto' if regi_van or uj_nincs else 'hibas', '; '.join(regi_helyek), strong,
+                   'áll: ' + ', '.join(regi_van) if regi_van else '0-szor áll', ', '.join(uj_helyek),
+                   'nem mindkét tanúnál áll' if uj_nincs else 'mindkét tanúnál áll', ', '.join(regi_helyek + uj_helyek), TS))
 
     def versszam(self):
         sorok = [r for r in self.be_versszam if r['nalunk_szo'] == 'nem' and r['csv_szo'] == 'igen']
@@ -828,7 +832,11 @@ class Epito:
             a = p - len(elotte)
             alak = r['javitott_alak']
             koz = ' ' if elotte[-1:].isalnum() and alak[:1].isalnum() else ''     # betűhöz tapadna
-            op = self.csere(c, SZ_TABLA, kulcs, 'szoveg', a, elotte, elotte + koz + alak, 'beszuras',
+            szokozos = alak
+            for tapadt, jo in BESZURAS_KOZ.get(r['strong'], ()):
+                assert szokozos.count(tapadt) == 1, (r['strong'], tapadt)
+                szokozos = szokozos.replace(tapadt, jo)
+            op = self.csere(c, SZ_TABLA, kulcs, 'szoveg', a, elotte, elotte + koz + szokozos, 'beszuras',
                             'thayer_forras_javitas %s#%s' % (r['strong'], r['sorszam']))
             op['szokoz_nelkul'] = elotte + alak
 
@@ -883,8 +891,8 @@ class Epito:
                     op['tanuk'] = ' ;; '.join(tanuk or [])
                     ures = re.search(r',([^,;]*);', op['regi'])
                     assert ures and not ures[1].strip(), op['regi']
-                    op['proba'] = ('hibas::%s::nem_keresheto: nem héber szó változik; mérés: a régi alakban a „,” és a „;” közt 0 '
-                                   'betű áll, a hivatkozás hiányzik | scope=%s %s | forras=%s | ts=%s'
+                    op['proba'] = ('hibas::%s::gepi_ures: a régi alakban a „,” és a „;” közt 0 betű áll, a hivatkozás hiányzik '
+                                   '| scope=%s %s | forras=%s | ts=%s'
                                    % (jelolt, op['strong'], op['szakasz'], op['tabla'], TS))
                     if tanuk is None:
                         op['allapot'], op['ok'] = 'nyitott', 'a szócikk szava nem áll mindkét tanúnál: %s' % jelolt
@@ -905,7 +913,7 @@ class Epito:
                     op['tanuk'] = self.tahot_tanu(op)
                 if op['allapot']:
                     continue
-                r = self.sor(op, op['elotte'], op['p'], op['regi'], op['uj'])
+                r = self.kapunak(self.sor(op, op['elotte'], op['p'], op['regi'], op['uj']))
                 jo, ok = B.tanu_itelet(r, self.jegyzek, GYOKER)
                 if jo:
                     baj = B.regi_proba_baj(r, self.jegyzek, op['elotte'], op['p']) \
@@ -924,6 +932,15 @@ class Epito:
                 if op['nyelv'] == 'en' and op['par'] in allas and op['allapot'] == 'irhato' \
                         and allas[op['par']]['allapot'] != 'irhato':
                     op['allapot'], op['ok'] = 'nyitott', 'a magyar pár nem írható (%s)' % allas[op['par']]['ok'][:120]
+
+    @staticmethod
+    def kapunak(r):
+        """A `gepi_vers` / `gepi_ures` próbát csak a 15. előfoltos beolvasztó ismeri; enélkül a kapu a régi alakot kapja (a próbát itt
+        a `proba_mert` már lefuttatta)."""
+        p = r.get('regi_proba', '').split('::')
+        if hasattr(B, 'GOROG_PROBAK') or len(p) != 3 or not p[2].startswith(('gepi_vers', 'gepi_ures')):
+            return r
+        return dict(r, regi_proba='%s::%s::nem_keresheto: %s' % tuple(p))
 
     def sor(self, op, szoveg, p, regi, uj):
         pozik = B.elofordulasok(szoveg, regi)
@@ -1011,7 +1028,7 @@ class Epito:
             while b < len(sorok) and (not sorok[b]['tanuk'].startswith(ATEMELT_JEL)) == kapu:
                 b += 1
             # az elavulás-őr (cella_hash) a teljes fájlra szól: a szakaszos hívásban ki, a teljesre `hash_proba` méri
-            u, e = B.cserek_alkalmazasa(allapot, sorok[a:b], 'proba', 1 + len(uj_sorok), self.jegyzek, kapu=kapu,
+            u, e = B.cserek_alkalmazasa(allapot, [self.kapunak(r) for r in sorok[a:b]], 'proba', 1 + len(uj_sorok), self.jegyzek, kapu=kapu,
                                         elavulas=False)
             uj_sorok += u
             elut += e
