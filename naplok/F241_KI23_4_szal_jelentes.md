@@ -95,7 +95,7 @@ Sorrend: (1) `git am --keep-cr folt/elotte/15_*.patch`; (2) `python naplok/BEOLV
 
 ## 6. A push előtti kapu
 A diff alapja kétféle, `push_elott.py --lepes E2-E39`:
-- **A célág alapjával** (`--alap e303e18a7`): ez a push feltétele volt; az eredmény a zárólista naplójában áll (`naplok/BEOLVASZTAS/thayer/ZAROLISTA.md`).
+- **A célág alapjával** (`--alap e303e18a7`): 0 HIBA, kilépési kód 0 (az 5ed90c368 fejen, a VPS-en). A zárókör fejére ugyanez a lépés a push feltétele; az eredménye a KÉSZ-üzenetben áll.
 - **Az origin/main alapjával:** két szabály bukik, mindkettő a gyűjtőág már meglévő diffjéből. Az én diffem a `naplok/BEOLVASZTAS/thayer/` és ez a jelentés.
 
 > E16: „a PR erinti az ellenorzot (eszkozok/ellenoriz.py, eszkozok/ellenorzes/szabalyok.py, eszkozok/ellenorzes/tesztek/test_szabalyok.py), de a cim nem "[ELLENŐRZŐ]" elotagu” — hozta: 0f45c235b, d1f8d62dd, c9c581022, f1a790cda. PR nincs, ezért cím sincs.
@@ -106,7 +106,9 @@ A diff alapja kétféle, `push_elott.py --lepes E2-E39`:
 
 > E56 F3: „nő a szám: a mérő az alap (479c336caf143ef139254fc098fc8f8fc068355f) óta változott, és nincs alap-újramérés (naplok/KI16_meres/lapmeres/alap_a5e02be_1ceae76.tsv): az alap száma az új mérővel nem ismert” — hozta: b08b0ca22.
 
-Nem futott még: a teljes `push_elott.py`, a CI, a lapgenerálás (a próbalap-menet része), az olvasó tesztjei a beírt adatból épített adatbázison, `/code-review`, az új fejre szóló független kör.
+A teljes zárólista kimenete és az értékelése: `naplok/BEOLVASZTAS/thayer/ZAROLISTA.md`.
+
+Nem futott még: a teljes `push_elott.py`, a CI, a lapgenerálás (a próbalap-menet része), az olvasó tesztjei a beírt adatból épített adatbázison, `/code-review`.
 
 ## 7. Nyitott, a kiadás utánra (kapitányi döntés, 2026-12-25)
 Eldöntendő kérdés a beíráshoz nincs; ezek név szerint állnak a nyitott listákon.
