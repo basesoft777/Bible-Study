@@ -1,16 +1,16 @@
 
-### 1. visszajátszás oszlop nélkül | OK | rc=0 (várt 0) | 18 mp
+### 1. visszajátszás oszlop nélkül | OK | rc=0 (várt 0) | 30 mp
 összevetett táblák: adat/bdb_szakaszok.tsv, adat/forditasok.tsv
 EGYEZIK: 1 napló, 72657 sor, 34014 változott cella
 
 ### 2. oszlop beírása | OK | rc=0 (várt 0) | 1 mp
 jelölt sor beírva: 708
 
-### 3. visszajátszás az oszloppal | OK | rc=0 (várt 0) | 18 mp
+### 3. visszajátszás az oszloppal | OK | rc=0 (várt 0) | 30 mp
 összevetett táblák: adat/bdb_szakaszok.tsv, adat/forditasok.tsv
 EGYEZIK: 1 napló, 72657 sor, 34014 változott cella
 
-### 4. utómérés, a K1 várt sorai a listán (a listának ki kell ürülnie) | OK | rc=1 (várt 1) | 88 mp
+### 4. utómérés, a K1 várt sorai a listán (a listának ki kell ürülnie) | OK | rc=1 (várt 1) | 138 mp
 szlop mellett (a listának ki kell ürülnie)
 HIBA K1 adat/bdb_szakaszok.tsv: H9004 8: `varhato` listasor a beírt `folytatas` oszlop mellett (a listának ki kell ürülnie)
 HIBA K1 adat/bdb_szakaszok.tsv: H9005 11: `varhato` listasor a beírt `folytatas` oszlop mellett (a listának ki kell ürülnie)
@@ -28,26 +28,26 @@ HIBA K1 adat/bdb_szakaszok.tsv: H9000 7: `varhato` listasor a beírt `folytatas`
 HIBA K1 adat/bdb_szakaszok.tsv: H9000 25: `varhato` listasor a beírt `folytatas` oszlop mellett (a listának ki kell ürülnie)
 HIBA: 708
 
-### 5. utómérés, kiürített várt lista | OK | rc=0 (várt 0) | 84 mp
+### 5. utómérés, kiürített várt lista | OK | rc=0 (várt 0) | 139 mp
 -02071, bdb_pr-02290, bdb_pr-02605, bdb_pr-03156, bdb_pr-04370, bdb_pr-04535, bdb_pr-04890, bdb_pr-05664, bdb_pr-05853, bdb_pr-05932, bdb_pr-06429, bdb_pr-06967, bdb_pr-07306, bdb_pr-07968, bdb_pr-08701, bdb_pr-09496, bdb_pr-09920, bdb_pr-10242, bdb_pr-10436, bdb_pr-12095, bdb_pr-12255, bdb_pr-13914, bdb_pr-14447, bdb_pr-15210, bdb_pr-16021, bdb_pr-16107, bdb_pr-16461, bdb_pr-17017, bdb_pr-17034, bdb_pr-17180, bdb_pr-18430, bdb_pr-19256, bdb_pr-19836, bdb_pr-20263, bdb_pr-20354, bdb_pr-20605, bdb_pr-21365, bdb_pr-21487, bdb_pr-23660, bdb_pr-24074, bdb_pr-24116, bdb_pr-25059, bdb_pr-25229, bdb_pr-26385, bdb_pr-27052, bdb_pr-27128, bdb_pr-27297, bdb_pr-27588, bdb_pr-27768, bdb_pr-27769, bdb_pr-27770, bdb_pr-28206, bdb_pr-28208, bdb_pr-28324, bdb_pr-28452, bdb_pr-29459, bdb_pr-29702, bdb_pr-29835, bdb_pr-30087, bdb_pr-31067, bdb_pr-31098, bdb_pr-31102, bdb_pr-31314, bdb_pr-31362, bdb_pr-31644, bdb_pr-31690, bdb_pr-32531, bdb_pr-32546, bdb_pr-32547, bdb_pr-33050, bdb_pr-33140, bdb_pr-33525, bdb_pr-33594, bdb_pr-33896, bdb_pr-34639, bdb_pr-34763, bdb_pr-35230, bdb_pr-35455, bdb_pr-35583, bdb_pr-35878, bdb_pr-36062, bdb_pr-36370, bdb_pr-36411, bdb_pr-36706, bdb_pr-36831, bdb_pr-37264, bdb_pr-37637, bdb_pr-37863, bdb_pr-38334, bdb_pr-39082, bdb_pr-39099, bdb_pr-39316, bdb_pr-42280, bdb_pr-44183, bdb_pr-45109, bdb_pr-45637, bdb_pr-46254, bdb_pr-46533, bdb_pr-46613, bdb_pr-47758, bdb_pr-48006, bdb_pr-49407, bdb_pr-50088, bdb_pr-50106, bdb_pr-50130, bdb_pr-51329, bdb_pr-52968, bdb_pr-52973, bdb_pr-52994, bdb_pr-53073, bdb_pr-53082, bdb_pr-53086, bdb_pr-54458, bdb_pr-55692, bdb_pr-57127, bdb_pr-59656, bdb_pr-60706, bdb_pr-62510, bdb_pr-62565, bdb_pr-63501
 nem összevetett (a rögzített napló engedélye): új oszlop: adat/bdb_szakaszok.tsv:eredet; fejsor: adat/bdb_szakaszok.tsv
 RENDBEN
 
-### 6. elutasítás: ismeretlen érték | OK | rc=1 (várt 1) | 16 mp
+### 6. elutasítás: ismeretlen érték | OK | rc=1 (várt 1) | 28 mp
 HIBA: adat/bdb_szakaszok.tsv: a(z) 10. sor `folytatas` értéke nem megengedett: 'valami' (lehet: üres, zarojel, utalas)
 semmi nem íródott
 
-### 6. elutasítás: ismeretlen oszlopnév | OK | rc=1 (várt 1) | 16 mp
+### 6. elutasítás: ismeretlen oszlopnév | OK | rc=1 (várt 1) | 30 mp
 HIBA: adat/bdb_szakaszok.tsv: a munkafa nem egyezik az alap commit + napló szerinti alakkal (3. sor, kulcs: strong | bdb_id | sorszam | alszocikk)
 semmi nem íródott
 
-### 7. visszavonás kiírva | OK | rc=0 (várt 0) | 48 mp
+### 7. visszavonás kiírva | OK | rc=0 (várt 0) | 90 mp
 csere: 0, visszavonás: 1, származtatott: 0, változott cella: 1, elutasított: 0
 írva: 2 fájl
 
 ### a visszavonás eltérő sorai: 1; a `folytatas` oszlop változatlan: True
 
-### 8. visszajátszás a visszavonás után | OK | rc=0 (várt 0) | 16 mp
+### 8. visszajátszás a visszavonás után | OK | rc=0 (várt 0) | 31 mp
 összevetett táblák: adat/bdb_szakaszok.tsv, adat/forditasok.tsv
 EGYEZIK: 1 napló, 72658 sor, 34014 változott cella
 

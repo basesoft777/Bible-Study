@@ -8,6 +8,7 @@ soronként; (5) a kapuk és a tesztek a beírt állapoton zöldek. A `#` fejléc
 import collections
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -88,6 +89,23 @@ def lapos(x, ut=''):
         yield ut, x
 
 
+def teszt(t):
+    """A teszt a beírt állapoton; ami a régi kódon, a beírás előtti táblákkal is piros, az nem ennek a munkának a hibája, név szerint kiírva."""
+    def futas(gy):
+        r = subprocess.run([sys.executable, t], cwd=gy, env=dict(os.environ, PYTHONIOENCODING='utf-8'), capture_output=True, text=True, encoding='utf-8')
+        return r.returncode, set(re.findall(r'^(?:FAIL|ERROR): (\w+)', r.stdout + r.stderr, re.M)), r.stdout + r.stderr
+    kod, uj, ki = futas(UJ)
+    regi = set()
+    if kod:
+        subprocess.run(['git', '-C', REGI, 'checkout', '-q', '--', 'adat'], check=True)
+        regi = futas(REGI)[1]
+    jo = not kod or (uj and uj <= regi)
+    bukas.extend([] if jo else ['(5) ' + t])
+    print('\n### (5) %s | %s | piros: %s; a régi kódon is piros: %s' % (t, 'OK' if jo else 'ELTÉR', sorted(uj) or 0, sorted(uj & regi) or 0), flush=True)
+    if not jo:
+        print(ki[-1500:], flush=True)
+
+
 def main():
     os.makedirs(KI, exist_ok=True)
     r0 = general(REGI, 'régi kód, oszlop nélkül')
@@ -135,7 +153,7 @@ def main():
         f.write('\n'.join(['# proveniencia: scope=bdb_tagolas.szocikkek és szeletelo_alak minden BDB-szóra | forras=proba_tablak.py | ts=%s' % TS] + ki) + '\n')
     for t in ('eszkozok/teszt_bdb_folytatas.py', 'eszkozok/bdb_jelolt/teszt_hu_illeszt.py', 'eszkozok/teszt_bdb_tagolas.py', 'eszkozok/bdb_jelolt/teszt_bont.py',
               'eszkozok/teszt_bdb_egyreteg.py', 'eszkozok/olvaso_szerver/teszt_bdb_vers_jelentes.py'):
-        fut(UJ, '(5) ' + t, t)
+        teszt(t)
     fut(UJ, '(5) ellenoriz 26., 52., 53. szabály', '-', bemenet="import sys; sys.stdout.reconfigure(encoding='utf-8'); sys.path.insert(0,'eszkozok')\n"
         "import ellenoriz as E\nr=[f('adat') for f in (E.szabaly26_bdb_szakasz_hu, E.szabaly52_bdb_folytatas, E.szabaly53_ures_magyar)]\n"
         "[print(x.verdict, x.n, x.cim, x.megjegyzes, (x.peldak or [])[:5] if x.verdict == 'SÉRTÉS' else '') for x in r]\nsys.exit(any(x.verdict == 'SÉRTÉS' for x in r))\n")

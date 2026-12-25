@@ -85,8 +85,10 @@ class Osszefuzes(unittest.TestCase):
     def test_belso_fej_utan_a_belso_pont_folytatodik(self):
         s = jelolve(JO)
         s[4]['belso_fejek'] = '3|a.|-/2/a;9|b.|-/2/b'
-        self.assertEqual(F.utvonal_oroklo(s)[5]['utvonal'], '-/2/b')
-        self.assertEqual(F.utvonal_oroklo(F.utvonal_oroklo(s)), F.utvonal_oroklo(s))
+        for sajat, vart in (('-/2/b', '-/2/b'), ('-/2/a', '-/2/-'), ('fej', '-/2/-')):     # csak az utolsó belső fej él tovább
+            s[5]['utvonal'] = sajat
+            self.assertEqual(F.utvonal_oroklo(s)[5]['utvonal'], vart)
+            self.assertEqual(F.utvonal_oroklo(F.utvonal_oroklo(s)), F.utvonal_oroklo(s))
 
 
 class K1(unittest.TestCase):
