@@ -740,6 +740,12 @@ class T12NullaMerce(Alap):
         self.r.commit('jelöletlen kivétel')
         self.assertEqual(feltetelek(self.r.kapu(zart=['F-TART'], elonezet=self.r.lapok)[0]), ['F9'])
 
+    def test_f7_uzenete_mercelapot_mond_nem_kiadandot(self):
+        _kiv, hibak = LH.kivetel_ertelmez('\t'.join(LH.KIVETEL_OSZLOPOK) + '\n' + kivetel_sor('F-TART', 'MENNY-001', 1) + '\n')
+        uzenet = ' '.join(h[2] for h in hibak if h[0] == 'F7')
+        self.assertIn('a nulla-mérce lapjaira (%s)' % ', '.join(NEGY), uzenet)
+        self.assertNotIn('kiadandó', uzenet)
+
 
 class T9NemNoEsKivetel(Alap):
     def test_teremt_antrop_nem_no(self):

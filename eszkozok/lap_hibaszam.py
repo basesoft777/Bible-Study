@@ -725,7 +725,7 @@ def kivetel_ertelmez(szoveg, dt_ismert=None):
             hibak.append(('F7', n, 'ismeretlen ok: %r' % d['ok_id']))
             jo = False
         if d['lap'] not in LAPOK_MERCE:
-            hibak.append(('F7', n, 'kivétel csak a kiadandó lapra (%s) állhat, nem %r: a többi lapon a szám nem nőhet, '
+            hibak.append(('F7', n, 'kivétel csak a nulla-mérce lapjaira (%s) állhat, nem %r: a többi lapon a szám nem nőhet, '
                                    'kivétellel sem' % (', '.join(LAPOK_MERCE), d['lap'])))
             jo = False
         if not re.fullmatch(r'[1-9][0-9]*', d['db']):
