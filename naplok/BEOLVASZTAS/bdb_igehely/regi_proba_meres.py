@@ -317,7 +317,12 @@ for r in L:
     j = jeloltje(r['tabla'], r['kulcs'], r['regi'], r['uj'])
     if j and not hu and e == 'hibas':
         ANGOL[j] = mit
-    if e != 'hibas' and hu and j in ANGOL:      # folytatás alakú magyar szám („10-11, 13”): a pár az angol sor
+    elott = r['_elott'][:r['_p']]
+    if e != 'hibas' and r['uj'] == ' ' + r['regi'] and r['regi'][0].isalnum() and elott[-1:].isdigit():       # „15:15Jer 8:2”
+        e, mit = 'hibas', 'a régi alakban a könyvnév az előző versszámhoz tapad („%s%s”), az új alak szóközzel választja el; az igehely nem változik' % (
+            elott.split()[-1], r['regi'])
+    if e != 'hibas' and hu and j in ANGOL and r['regi'].strip() != r['uj'].strip():
+        # folytatás alakú magyar szám („10-11, 13”): a pár az angol sor
         e, mit = 'hibas', 'az angol párjának mérése (ugyanaz a hivatkozás): ' + ANGOL[j]
     sk = hashlib.sha1('\x1f'.join(r[o] for o in ('tabla', 'kulcs', 'mezo', 'elofordulas', 'regi', 'uj')).encode('utf-8')).hexdigest()[:16]
     if sk in latott:
