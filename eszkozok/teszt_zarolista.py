@@ -663,6 +663,15 @@ class Szuro(unittest.TestCase):
         self.assertEqual(f('הַתּודָה זֶבַח', 'זֶבַח הַתּודָה', 'TAHOT::3Móz 7:12::igazol::זֶ֣בַח'), (0, 1))          # egy szó nem sorrend
         self.assertEqual(f('הַתּודָה זֶבַח', 'זֶבַח הַתּודָה', 'TAHOT::3Móz 7:12::igazol::זֶ֣בַח הַתּוֹדָ֔ה'), (0, 0))
         self.assertEqual(f('אָב', 'אֵם', 'TAHOT::3Móz 7:12::igazol::שָׁלוֹם'), (0, 1))                              # más szó
+        # U12: a ψ a Zsoltárok jele, a „פ׳” rövidítés, a hivatkozásos idézet teljes; a puszta betű és a más szó rövidítése gyanú marad
+        ig = lambda i: f('Hós 7:7; 3:6', 'Hós 7:7; 3:5', 'SEFARIA_BDB::a.json::igazol::' + i, 'igehely')  # noqa: E731
+        self.assertEqual(ig('Ho 7:7 ψ 3:5'), (0, 0))
+        self.assertEqual(ig('ψ 3:7'), (0, 1))
+        self.assertEqual(ig('ב loc. Gn 3:5'), (0, 0))
+        self.assertEqual(f('פָּנִים אֶל', 'אֶל פָּנִים', 'SEFARIA_BDB::a.json::igazol::אֶל פ׳'), (0, 0))
+        self.assertEqual(f('פָּנָם', 'פָּנִיךָ', 'SEFARIA_BDB::a.json::igazol::פ׳'), (0, 0))
+        self.assertEqual(f('פָּנָם', 'פָּנִיךָ', 'SEFARIA_BDB::a.json::igazol::שׁ׳'), (0, 1))
+        self.assertEqual(f('פָּנָם', 'פָּנִיךָ', 'TAHOT::3Móz 7:12::igazol::פ'), (0, 1))
         self.assertEqual(f('Mik 2:2; 5:4', 'Mik 2:2; 2:4', 'SEFARIA_BDB::a.json::igazol::sim.) Ru 2:2', 'igehely'), (0, 1))
         self.assertEqual(f('Mik 2:2; 5:4', 'Mik 2:2; 2:4', 'SEFARIA_BDB::a.json::igazol::Mi 2:2, 4', 'igehely'), (0, 0))
 

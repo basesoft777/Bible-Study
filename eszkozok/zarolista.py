@@ -1240,7 +1240,7 @@ def szuro_osszetapadt(v, _nyitott, _lanc):
     biztos, gyanu, latott = [], [], set()
     idegen = re.compile('[%s%s]' % (HB, GR))
     # a tapadás helye a latin betűs szó és az iránya: ha a lista csak a másik írású szót cseréli, a hely régi
-    tapad = re.compile('(?<=[{i}])(?P<utan>[{l}]+)|(?P<elott>[{l}]+)(?=[{i}])'.format(i=HB + GR, l=LA))
+    tapad = re.compile('(?<=[{i}])(?P<utan>[{l}]{{2,}})|(?P<elott>[{l}]+)(?=[{i}])'.format(i=HB + GR, l=LA))
 
     def helyek(szoveg):
         return [(m, (m.lastgroup, m[0])) for m in tapad.finditer(szoveg)]
@@ -1396,10 +1396,12 @@ def szuro_tanuidezet(v, _nyitott, _lanc):
         if (regi or uj) and regi != uj and not igazol:
             baj.append('egy tanú sem igazol')
         for t in tetelek:
-            q = szavai(t[3])
-            if q and sum(map(len, q)) == 1 and '׳' not in t[3]:          # a „פ׳” a szócikk szavának rövidítése
+            jeltelen = re.sub(r'(?<!\w)ψ(?!\w)', ' ', t[3])                # „ψ 3:5”: a Zsoltárok BDB-jele, nem görög szó
+            q, rovid = szavai(jeltelen), {vaz(x) for x in re.findall(r'[%s]+(?=׳)' % HB, jeltelen)}     # „פ׳”: a szócikk szavának rövidítése
+            if q and sum(map(len, q)) == 1 and not rovid and not re.search(r'[%s\d]' % LA, jeltelen):    # „ב loc. Gn 30:38” teljes idézet
                 baj.append('egybetűs idézet: %s %s „%s”' % (t[0], t[1], t[3]))
-            elif q and (regi or uj) and regi != uj and not any(rokon(a, b) for a in q for b in set(regi + uj) if min(len(a), len(b)) > 1):
+            elif q and (regi or uj) and regi != uj and not any(
+                    a in rovid and (b.startswith(a) or a.startswith(b)) or min(len(a), len(b)) > 1 and rokon(a, b) for a in q for b in set(regi + uj)):
                 baj.append('más szó: %s %s „%s”' % (t[0], t[1], t[3][:40]))
         if len(uj) > 1 and sorted(regi) == sorted(uj) and regi != uj and igazol and not any(len(szavai(t[3])) > 1 for t in igazol):
             baj.append('a sorrendet egyetlen szó idézete nem igazolja')
