@@ -10,7 +10,7 @@ listatábla bájtra a lista `alap=` commitjában álló legyen, a két javítót
 foltok EGYÜTT alkalmazhatók (egy bemenetben: az egymást átfedő foltok is kibuknak; alkalmazás mind vagy semmi). A
 kimenet determinisztikus (a futás idejét semmi nem írja be).
 
-A foltok az 1. lépés: a `folt/a_tanuk.patch` nélkül a beolvasztó a 252 LSJ- és a 89 LXX-cserét (341) mind
+A foltok az 1. lépés: a `folt/a_tanuk.patch` nélkül a beolvasztó a 249 LSJ- és a 89 LXX-cserét (338) mind
 `tanu_ismeretlen` okkal utasítja el; az előfeltétel-ellenőrzés név szerint megköveteli.
 
 Lépések: 1. foltok · 2. LSJ-csere (közös beolvasztó) · 3. LSJ-kiürítés (saját sornapló) · 4. a módosuló javítósorok
@@ -58,10 +58,17 @@ NAPLOK = ('lsj', 'lsj_uritett', 'lxx', 'lxx_hid', 'karoli_kh')
 VM_DB = 436
 VALTOZAS = T + '/lsj_javitosor_valtozas.tsv'
 KELL_FOLT = 'a_tanuk.patch'      # enélkül minden csere `tanu_ismeretlen`
+KELL_TANUK = ('PERSEUS_XML', 'LXX_OS')      # a foltnak ezt a két tanúsort kell hozzáadnia
 
 
 class Allj(Exception):
     pass
+
+
+def folt_tanusorok_hianya(adat):
+    """A foltból hiányzó, kötelező tanúsorok nevei (hozzáadott sor: `+NÉV<TAB>…`); üres foltnál mind."""
+    hozzaadott = [s[1:].split(b'\t')[0] for s in adat.split(b'\n') if s.startswith(b'+') and b'\t' in s]
+    return [n for n in KELL_TANUK if n.encode('ascii') not in hozzaadott]
 
 
 def ut(g, rel):
@@ -244,6 +251,10 @@ def elofeltetelek(g):
     foltok = sorted(glob.glob(os.path.join(glob.escape(ut(g, T + '/folt')), '*.patch')))
     if not os.path.exists(ut(g, '%s/folt/%s' % (T, KELL_FOLT))):
         baj.append('hiányzó folt: %s/folt/%s (nélküle minden csere `tanu_ismeretlen`)' % (T, KELL_FOLT))
+    else:
+        hiany = folt_tanusorok_hianya(bajt(g, '%s/folt/%s' % (T, KELL_FOLT)))
+        if hiany:
+            baj.append('a %s/folt/%s nem adja hozzá a tanúsort: %s' % (T, KELL_FOLT, ', '.join(hiany)))
     if not foltok:
         baj.append('nincs folt: %s/folt/' % T)
     else:

@@ -189,6 +189,32 @@ class AtfedoFoltok(unittest.TestCase):
         self.ir('%s/folt/%s' % (P.T, P.KELL_FOLT), '')
         self.assertNotIn('hiányzó folt', hiba())
 
+    def test_a_tanuk_folt_tartalma_szamit(self):
+        def hiba(tartalom):
+            self.ir('%s/folt/%s' % (P.T, P.KELL_FOLT), tartalom)
+            hamis = mock.MagicMock()
+            hamis.modul_hash = lambda s: ''
+            with mock.patch.dict(sys.modules, {'lsj_forras_javit': hamis}), \
+                    mock.patch.object(P, 'fej_alap', lambda g, nev: ('HEAD', [])), \
+                    mock.patch.object(P, 'jav_sorok', lambda g: ([], {}, 0)), \
+                    mock.patch.object(P, 'lsj_cellak', lambda g: {}), \
+                    mock.patch.object(P, 'lsj_strongok', lambda g: ([], [])), \
+                    mock.patch.object(P, 'futtat', lambda g, *a: ''):
+                try:
+                    P.elofeltetelek(self.g)
+                except P.Allj as e:
+                    return str(e)
+            return ''
+        ures = hiba('')
+        self.assertIn('nem adja hozzá a tanúsort: PERSEUS_XML, LXX_OS', ures)
+        self.assertIn('nem adja hozzá a tanúsort: LXX_OS', hiba('+PERSEUS_XML\tperseus\n'))
+        self.assertNotIn('nem adja hozzá', hiba('+PERSEUS_XML\tperseus\n+LXX_OS\tgepi\n'))
+        self.assertNotIn('nem adja hozzá', hiba(self.valodi_folt()))
+
+    def valodi_folt(self):
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'folt', P.KELL_FOLT), encoding='utf-8') as f:
+            return f.read()
+
     def test_az_alkalmazas_mind_vagy_semmi(self):
         with mock.patch.object(P, 'moduljai', side_effect=AssertionError('a foltok után nem lett volna szabad menni')):
             with self.assertRaises(P.Allj):
