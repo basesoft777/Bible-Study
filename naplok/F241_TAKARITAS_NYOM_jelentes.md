@@ -39,18 +39,20 @@ Tanúk: `DictBDB.json` (a tábla forrása), `BDB.lexicon` és a Sefaria BDB-szö
 
 A magyar cellákban a kettőzés az angolból öröklődött: a „,)” alak a kapitány mintájában nem szerepelt, a H8034/7 angol megfelelője pedig a 9. sorban van: a „(see קרא 2c)” utalásnál hamis szakaszhatár vágja el az angolt, a magyar egyben maradt (a szakaszoló szál tárgya).
 
-**Mi a többi üres zárójel?** A magyar Thayerben 357 van (a „(; )” alakkal 358): 129 újszövetségi igehely után, 116 név, felirat vagy görög szó után, 67 más ó- vagy deuterokanonikus igehely után, 28 írásjel után (ott maga a hivatkozás is hiányzik), 6 könyvnév nélküli szám után, 11 a Jóel 2:28–32 után. Az angolban a Jóel-hely 12; a G2586 sz2 magyarjában nincs üres zárójel. Csak a Jóel-csoportnál igazolható, mi esett ki; a többi 346 egyik listán sincs. A 12 hely: `joel_ures_zarojel.tsv`.
+**Mi a többi üres zárójel?** A magyar Thayerben 357 van (a „(; )” alakkal 358): 129 újszövetségi igehely után, 115 név, felirat vagy görög szó után, 67 más ó- vagy deuterokanonikus igehely után, 28 írásjel után (ott maga a hivatkozás is hiányzik), 6 könyvnév nélküli szám után, 12 a Jóel 2:28–32 után (a G2586 sz2-ben „Jóel 2:30 nyomán ()”). Csak a Jóel-csoportnál lehet következtetni arra, mi esett ki; a többi 345-ből egy (G2225 sz5) áll a B listáján, a többi listán sincs. A Jóel-helyek névsora: `joel_ures_zarojel.tsv`.
 
 `scope=minden magyar Thayer-szakasz a javítótábla után | forras=saját számlálás az üres zárójel előtti szövegen, adat/forditasok.tsv | ts=2026-12-25`
 
 ## 3. A csere-sorok próbája
 `scope=eldobható klón, a gyűjtőág 43711bf17; a tanúkapu a 33dca8599 beolvasztójával is, azonos eredménnyel | forras=beolvaszt.py beolvaszt/hash, hibaok_szamlalo.py, folt_szamlalo.py, bdb_vers_jelentes.py, lapgen_gyors_proba.py | ts=2026-12-24`
 
-| Sor | Tanúkapu | BDB-IRASJEL-MARADEK | THAYER-ZAROJEL-SZETES | Egyéb |
-|---|---|---|---|---|
-| G1941 sz7 „[…]”, angol és magyar | **elutasítja**, két okból (lent) | 130 → 130 | 0 → 0 | KAPU_G1941 |
-| H8034/2 (a C szál 2 sora) | a mai kapun **elutasítva**: az angol `egytanus` (a C saját kapufoltja engedi), a magyar `elavult` (a KI23.5 utáni cellára készült) | – | – | nem írtam be |
-| H7121/20 és H2403/5 (4. pont, 4 sor) | elfogadva, 4 csere | 130 → 130 | 0 → 0 | BDB-ZAROJEL 513 → 513 |
+| Sor | Tanúkapu | BDB-IRASJEL-MARADEK | THAYER-ZAROJEL-SZETES | Nyersjel-kapu | Olvasói kapu | A lapon |
+|---|---|---|---|---|---|---|
+| G1941 sz7 „[…]”, angol és magyar | **elutasítja**, két okból (lent) | 130 → 130 | 0 → 0 | nem jelez | nem jelez | „(Jóel 2:32-ből ([…]))”; a takarítás nem törli |
+| H8034/2 (a C szál 2 sora) | a mai kapun **elutasítva**: az angol `egytanus` (a C saját kapufoltja engedi), a magyar `elavult` (a KI23.5 utáni cellára készült) | – | – | nem jelez a mai cellán | – | nem írtam be |
+| H7121/20 és H2403/5 (4. pont, 4 sor) | elfogadva, 4 csere | 130 → 130 | 0 → 0 (a BDB-ZAROJEL is: 513 → 513) | nem jelez | nem jelez | H2403/5: a „Jób 14:23 (a Károli-fordításban nincs ilyen vers…)” helyén „Jób 13:23 (a versben kétszer)”; a H7121/20 a lapon nem látszik |
+
+Az olvasói kapu eredménye a próbabeírt és a változatlan lapon azonos (HAMART 0, ISTENTISZT 10 bukás, mind régi). A két lapon a csere-sorokon, a C egy sorának hatásán (H0056) és a `ts`-jelölésen kívül más nem változott.
 
 **Hamis riasztás, a kaput nem tompítottam:** a `kiesesjel` osztály a „[…]” jelet csak két írásjel közt („, ;”) engedi; az üres zárójelbe írt jelre „a jel nem két írásjel közti üres helyen áll”. Ezenkívül a lánc `atemelt_naplok.tsv` sora is hiányzik, ezért a G1941 sora csak a B szál listájával együtt, közös lenyomattal írható be. A szabály szűk bővítését (üres zárójel → „([…])”) a B szál foltsora végzi; a beolvasztóhoz nem nyúltam. A két sor „átadva a B listának” jellel áll: `atadva_b_lista_thayer_kiesesjel.tsv`.
 
@@ -84,6 +86,7 @@ A magyar cellákban a kettőzés az angolból öröklődött: a „,)” alak a 
 
 ## 7. Futások
 - **Zöld:** az új `TakaritasNyoma` 6 tesztje; a lapgen öt érintett tesztfájljának 139 tesztjéből 136 (2 kihagyva).
-- **Bukik:** `teszt_bemenet` `test_a_mai_pillanatkepek_atmennek` (a várt 8 forrás helyett 7); az alapon mért eredmény alább
+- **Bukik:** `teszt_bemenet` `test_a_mai_pillanatkepek_atmennek` (a várt 8 forrás helyett 7); a gyűjtőágon (33dca8599) ugyanígy bukik, nem ez az ág okozza
+- **A próbalapok** a VPS-en készültek; a változatlan adatú lap ott és helyben bájtra azonos. A `lapgen_gyors_proba.py` HAMART 4 és ISTENTISZT 3 találata az alapon is megvan.
 - **E2–E39:** egyetlen hiba az E56 F1 (elavult lapszintű mérés), várt.
 - **Nem futott:** a teljes lapgen-tesztsor, a teljes helyi kapu, a kiadási módú generálás, független ellenőrzés; a `teszt_bdb_strong_potlas.py` tiltott.
