@@ -1,3 +1,47 @@
+# KI23.3 A szál — negyedik kör: a harmadik független kör négy eltérése és a sorművelet-mérő (2026-12-25)
+
+**Lelet: a beadandó lista 249 LSJ-csere, 641 LSJ-kiürítés és 89 LXX-csere, névvel nyitott 122 LSJ-sor; a próbabeírás 0 elutasított sorral fut. Az új mérőn a `lxx` és a `karoli_kh` minden mért rétege teljes, a `lxx_hid` fogyasztói rétegei BUKNAK: egy nyitott token miatt az olvasó a híd nyers táblájától eggyel eltérő számot kap (135, a tábla 134).**
+
+`scope=az ág 9b181ded0 fejének eldobható klónja (D:/Claude/tmp/ki233_klon), a `lxx_hid` a javított `sormero.py`-vel | forras=proba_beiras.py --ir, teszt_azonossag.py --negy-szam (gépsor, hátsó hely) | ts=2026-12-25` · modell: claude-sonnet-5-6. Az `adat/` és a `konkordancia/` az ágon nem változott; a beolvasztó kapuja nem változott.
+
+| | harmadik kör | most |
+|---|---|---|
+| LSJ-csere | 252 | **249** |
+| LSJ-kiürítés | 646 | **641** |
+| LSJ névvel nyitott | 114 | **122** |
+| LSJ `nem_hiba` | 12 | 12 |
+| LXX-csere / nyitott | 89 / 145 | 89 / 145 |
+
+## Kapitányi döntések átvezetve (a generáló szkripteken át)
+
+1. **G2908, G2909, G3627:** névvel nyitott (`lsj_zaras.py`, `KEZI_NYITOTT`). A régi cellákban nincs ψ, a csere új hibát vinne a nyers adatba; a jod-olvasatra nincs tanú. Nyitott kérdés ezekről: nincs. A harmadik kör „a modul régi szövege is ψ-t ír” mondata téves volt.
+2. **G4894, G0508, G1101, G1383, G2823:** névvel nyitott (`lsj_potszoveg.py`, `KEZI`), a Perseus tárgyalja őket. **Határesetek, kiürítve maradnak (13):** G0959, G1359, G2522, G2653, G2713, G3556, G3574, G3964, G4211, G4567, G4620, G4949, G5082 (mellékalak vagy képzett alak más szócikkben; `manual`, a független kör felsorolása).
+3. **Nyitott lelet, a cellák a listán maradnak:** a forrásban hiányzó betű (`⟨*⟩`) négy szónál áll: **G0138, G0414, G1586, G3539**. A Perseus-XML-ből jön, nem átírási hiba, találgatás nélkül nem javítható.
+
+A kézi bemeneti listákból kikerült a kivett sorok kivétele (`lsj_kotojel_kivetel.tsv` 5 sor, `regi_proba_itelet.tsv` 1 sor). `regi_proba`: 338 sor, 323 gépi mérés, 15 kézi ítélet. A mérési tábla provenienciája a ténylegesen olvasott fájlt nevezi meg (`lsj_csere_irhato.tsv`). A `lsj_kotojel.tsv` (151 alak: 123 címszó, 28 átnézett) a Perseus-XML nélkül készült: a gépen nem találtam, a szkript `sorok` függvénye a tárolt címszó-azonosítókból állította elő.
+
+`proba_beiras.py`: az előfeltétel az `a_tanuk.patch` tartalmát is nézi (`PERSEUS_XML` és `LXX_OS` hozzáadott sor); üres folt megállít, teszttel.
+
+## Sorművelet-mérő (`eszkozok/azonossag/sormero.py`)
+
+| lánc | nyers | adatbázis | cikk | olvasó |
+|---|---|---|---|---|
+| `lxx` | 89/89 | 89/89 | `-` 89 (a cikk nem olvassa a Macula-tokent) | 89/89 |
+| `lxx_hid` | 2/2 | **0/2** | **0/1** (`-` 1: nem fér a listába) | **0/2** |
+| `karoli_kh` | 13732/13732 | 2652/2652 (`-` 11080) | 2652/2652 (`-` 11080) | 2652/2652 (`-` 11080) |
+
+`karoli_kh` `-`: 11078 törölt sor nem MEK-megerősített (a fogyasztó eddig sem kapta), 2 törölt sor kulcsát más sor is adja. `lsj`: angol 249/249, olvasó 249/249. `lsj_uritett`: angol 641/641, olvasó `-` 641. Mind az öt lánc 1-es kóddal zárul, mert a minőségőr SÉRÜL (3 mérce), ahogy eddig.
+
+A próba a `lxx_hid` mérőjében egy hibát hozott ki (az olvasó renderelője a `strong_szotar` táblát is kéri); javítva, a `lxx_hid` újrafutott. Teszt: `teszt_sormero.py` 16/16 (be nem írt sor, visszaállt régi érték, hiányzó napló, 0 vizsgált elem).
+
+**Nyitott kérdés: 1 (`lxx_hid`).** Az `o020360030212` token (2Móz 36:3, `EXO 36:3!21`, „πρωὶ”, nincs Károli-verse, egy tanú) a 89-es listán kívül marad, a nyers Macula-cellája G5459. A híd nyers táblája ezért a beírás után `G5459 = 1`, `G4404 = 134`; a fogyasztó a `lxx_strong_javitas` rétegen át ezt a tokent is javítja: `G4404 = 135`, G5459-sor nincs, **a beírás előtt és után egyaránt**. A mérő a nyers táblát várja, ezért bukik; nem lazítottam. Következmény: a fogyasztói réteg ennél a láncnál a beírást nem tudja igazolni, azt a nyers réteg méri. Lehetőségek: (a) a mérő a fogyasztói rétegekben a várt tábla és a még javítatlan tokenek javítását veti össze (a `bridge_sorok` szabálya); (b) marad bukásnak, névvel elfogadva. Javaslat: (a).
+
+## Ami nem futott
+
+Lapgen, teljes kapu (a push kapuján kívül), `olvaso_osszevet.py`, a minőségőr M4 vak mintája, `lsj_kotojel.py` a Perseus-XML-lel, független ellenőr.
+
+---
+
 # KI23.3 A szál — harmadik kör: a független Opus-kör hét tételének javítása (2026-12-25)
 
 **Lelet: a beadandó lista 252 LSJ-csere, 646 LSJ-kiürítés és 89 LXX-csere; a próbabeírás 0 elutasított sorral és 5/5 RENDBEN utóméréssel fut, az olvasói összevetés 0 romlott hely. A hat „nincs szócikk” szó egyike sem került cserére: a beolvasztó kapuja a Perseust egymagában csak a jóváhagyott 292 szón fogadja el. A zárólista összesítője BUKOTT: a minőségőr az alapon is sérül, és három láncnak nincs négyszám-mérője.**
@@ -27,7 +71,7 @@
 5. **G3501.** Névvel nyitott, a régi cella marad. A régi szöveg 100%-a megvan a νέος és a νεώτερος szócikkében; a csere az egyiket elvenné.
 6. **G1735.** Az átíró javítva, teszttel: `5.92.a/` → `5.92.ά`. Az ép anyagban egy sor mérése változik tőle (G0518, `2.121.e/`; a 0,99-es küszöbön 4262 → 4261 „ugyanaz”); a tanú 0,95-ön mért aránya nem változik. Más hely:
    - G1586 `λ⟨*⟩/ξεις`: a forrásban egy betű hiányzik, az ékezetjel ezért maradt; nem javítható találgatás nélkül.
-   - **G2908, G2909 (`κρέτ-ψων`, `κάρτ-ψων`) és G3627 (`οἰκτιρ-ψω`):** a forrás Beta-jele `y`, az átíró ψ-nek olvassa; szerintem (`manual`) a nyomtatott LSJ-ben jod (y) áll. A repóban nincs rá tanú, a modul régi szövege is ψ-t ír. Nem javítottam, a három sor a listán maradt.
+   - **G2908, G2909 (`κρέτ-ψων`, `κάρτ-ψων`) és G3627 (`οἰκτιρ-ψω`):** a forrás Beta-jele `y`, az átíró ψ-nek olvassa; szerintem (`manual`) a nyomtatott LSJ-ben jod (y) áll. A repóban nincs rá tanú; a modul régi cellái nem írnak ψ-t (a negyedik kör a három sort névvel nyitottá tette).
 7. **M4, M5, bemeneti listák.** A minőségőr hat fájlt név szerint, pontos útvonallal hagy ki, és kiírja (`BEMENETI_LISTAK`); más lánc és más nevű fájl továbbra is napló, teszttel. M4 a beírás után 9 → 8. **M5:** ugyanazon a fán két szám jön ki. A helyi gépen, ahol a Sefaria-tanúarchívum megvan, 3736 (ezt mérte az ellenőr); a VPS-en, archívum nélkül, 3768 (ezt írta a korábbi jelentés). Archívummal 12 787, nélküle 12 751 szópárt enged át az átemelt napló kivétele: a különbség az archívumra hivatkozó tanúkból jöhet (a helyi, archívum nélküli ellenpróba nem futott le). A lista része mindkettőben 0. Az alapon helyben: M2 3, M4 3, M5 3736; a beírás után M2 4, M4 8, M5 3736. A korábbi „M4 az alapon 2” helyesen 3.
 8. **G0633** névvel nyitott.
 
@@ -54,7 +98,7 @@ A `folt/a_tanuk.patch` nélkül a beolvasztó mind a 341 cserét elutasítja (`t
 - Az új listára független ellenőr és új vak minta nem volt.
 - A 16 kézi ítélet és a 33 kötőjeles kivétel egy modell (claude-opus-5-6) ítélete.
 
-**Nyitott kérdés: 1.** A három jod-gyanús cella (6. tétel) maradjon-e a listán. (a) Marad, ahogy a forrás és az olvasó mai szövege is hozza; most ez áll. (b) Kiesik, névvel nyitva, a G5071 mintájára: 249 csere. A javaslatom az (a), mert a hiba csak emlékezetből állított, és a G2908, G2909 régi cellája, illetve a G3627-é más szó szócikke.
+**Nyitott kérdés:** nincs (a negyedik kör eldöntötte: a három sor névvel nyitott).
 
 A szerkesztőre tartozhat, de a listát nem tartja vissza: a D71 kiterjesztése a négy szóra (292 → 296); addig névvel nyitottak.
 
