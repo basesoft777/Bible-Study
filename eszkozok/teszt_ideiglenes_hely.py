@@ -232,13 +232,14 @@ class SajatKonyvtarTeszt(Alap):
             self.jelolo_ir(**v)
             self.marad()
             self.jelolo_ir(**eredeti)
-        for v in ({'pid': 0}, {'pid': '7'}, {'pid': True}, {'kezdet': None}):
+        for v in ({'pid': 0}, {'pid': '7'}, {'pid': True}, {'pid': 2 ** 40 + 7}, {'kezdet': None}, {'kezdet': 0}, {'kezdet': -1},
+                  {'kezdet': float('nan')}, {'kezdet': float('inf')}, {'kezdet': float('-inf')}, {'kezdet': time.time() + 60}):
             eredeti = IH.jelolo(self.d)
             self.jelolo_ir(**v)
             self.assertIsNone(IH.jelolo(self.d), v)
             self.marad()
             self.jelolo_ir(**eredeti)
-        for tartalom in ('{', '[]', ''):
+        for tartalom in ('{', '[]', '', '[' * 200000):
             with open(os.path.join(self.d, IH.JELOLO), 'w', encoding='utf-8') as f:
                 f.write(tartalom)
             self.marad()
@@ -277,9 +278,43 @@ class SajatKonyvtarTeszt(Alap):
     @unittest.skipUnless(os.name == 'nt', 'a nyitott fájl csak Windowson véd')
     def test_felbemaradt_torles_felismerheto_marad(self):
         with open(os.path.join(self.d, 'a.txt'), encoding='utf-8'):
+            for nev in ('b.txt', '0.txt'):
+                with open(os.path.join(self.d, nev), 'w', encoding='utf-8') as g:
+                    g.write('x')
+            self.elem('al', gyoker=self.d)
             self.assertEqual(self.takarit(), [])
             self.assertIn('nem törölhető teljesen', self.sorok[-1])
+            self.assertEqual(sorted(os.listdir(self.d)), [IH.JELOLO, 'a.txt'])   # a zárolt fájl a többit nem tartja vissza
         self.assertEqual(self.takarit(), [os.path.basename(self.d)])
+
+    def test_sikertelen_rmdir_utan_a_jelolo_megmarad(self):
+        eredeti = IH.jelolo(self.d)
+        with mock.patch.object(IH.os, 'rmdir', side_effect=PermissionError(13, 'használatban')):
+            with self.assertRaises(OSError):
+                IH.torol_sajat(self.d)
+        self.assertEqual(os.listdir(self.d), [IH.JELOLO])
+        self.assertEqual(IH.jelolo(self.d), eredeti)
+        IH.torol_sajat(self.d)
+        self.assertFalse(os.path.exists(self.d))
+
+    @unittest.skipIf(os.name == 'nt' or getattr(os, 'geteuid', lambda: 0)() == 0, 'nem olvasható könyvtár: csak nem-root Linuxon')
+    def test_linuxon_nem_olvashato_konyvtar_nem_typeerror(self):
+        al = self.elem('al', gyoker=self.d)
+        os.chmod(al, 0)   # a shutil.rmtree itt az os.open-t adja a hibakezelőnek
+        try:
+            with self.assertRaises(OSError):
+                IH.torol_sajat(self.d)
+        finally:
+            os.chmod(al, 0o700)
+        self.assertIsNotNone(IH.jelolo(self.d))
+
+    def test_egyik_hely_sem_irhato_ertheto_megallas(self):
+        fajl = os.path.join(self.gy, 'fajl')
+        with open(fajl, 'w', encoding='utf-8') as f:
+            f.write('x')
+        with self.assertRaises(SystemExit) as h:
+            IH.sajat_konyvtar(fajl, os.path.join(fajl, 'al'), self.sorok.append)
+        self.assertIn('HIBA ideiglenes hely: egyik hely sem írható', str(h.exception))
 
     @unittest.skipUnless(os.name == 'nt', 'Windows-folyamat')
     def test_biztosan_halott_es_gep_indulasa(self):
@@ -311,7 +346,7 @@ class PushElottTeszt(Alap):
         self.assertEqual(IH.jelolo(d)['pid'], os.getpid())
 
     def test_nagy_elem_a_zold_jegyzes_elott(self):
-        forras = inspect.getsource(PE.kapu)
+        forras = inspect.getsource(PE._kapu_futas)
         self.assertLess(forras.index('nagy_ellenorzes('), forras.index('zold_jegyez('))
 
     @unittest.skipUnless(os.name == 'nt', 'csak Windowson')
@@ -323,6 +358,32 @@ class PushElottTeszt(Alap):
         PE.zold_jegyez(zold, eredmeny, 'uj', (0, 'uj', ''))
         self.assertEqual(zold, {'C': 'regi'})   # a --reszleges az A-t és a B-t újra futtatja
         self.assertEqual(fut.hibas, [('ideiglenes hely', 1)])
+
+    def test_nagy_elem_adossaga_a_reszlegest_is_teljesse_teszi(self):
+        ut = os.path.join(self.gy, 'zold.json')
+        PE.zold_ment(ut, {PE.NAGY_KULCS: 'a' * 40})
+        zold = PE.zold_beolvas(ut)
+        nem_erinto = lambda honnan, fej: [('M', 'naplok/x.md')]
+        futo, indokok = PE.lepesek_futtatasa(zold, 'fej', nem_erinto, alap='alap')
+        self.assertNotIn(PE.L_GYOKEROK, futo)   # a diff nem érinti: adósság nélkül kimaradna
+        futo, indokok = PE.nagy_adossag(zold, futo, indokok)
+        self.assertEqual((futo, set(indokok)), (set(PE.LEPES_AZON), set(PE.LEPES_AZON)))
+        self.assertEqual(PE.nagy_adossag({}, {'x'}, {'x': 'ok'}), ({'x'}, {'x': 'ok'}))
+
+    @unittest.skipUnless(os.name == 'nt', 'csak Windowson')
+    def test_torolt_temp_nem_kivetel(self):
+        self.assertEqual(PE.nagy_ideiglenes(os.path.join(self.mappa, 'nincs'), [self.mappa]), ([], []))
+
+    def test_generalt_fajlok_megszakadt_futasnal_is_visszaallnak(self):
+        import generalt_nezetek
+
+        def megszakad(args):
+            PE.GENERALT_KEP = 'kep'
+            raise FileNotFoundError('a TEMP törölve')
+        with mock.patch.object(PE, '_kapu_futas', megszakad), mock.patch.object(generalt_nezetek, 'visszaallit') as v:
+            with self.assertRaises(FileNotFoundError):
+                PE.kapu(None)
+        v.assert_called_once_with('kep', PE.ROOT)
 
     @unittest.skipUnless(os.name == 'nt', 'csak Windowson')
     def test_nem_listazhato_mappa_nem_allitja_le_a_kaput(self):

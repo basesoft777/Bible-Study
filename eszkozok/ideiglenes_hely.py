@@ -11,18 +11,19 @@ A szabály (csak Windowson; Linuxon, a CI-ben és a VPS-en a rendszer alapértel
      könyvtára a `~/.pardes/tmp`-ben készül, ha a C: szabad helye legalább 8 GB ÉS a két mappa mérete együtt legfeljebb 4 GB; különben
      (vagy ha a mappa nem listázható, nem írható) a D:-s `D:/Claude/tmp`-ben, kiírt okkal. Csak a kapu könyvtára megy át a D:-re: a
      `claude-tmp`-t (CLAUDE_CODE_TMPDIR) és a kapun kívül indított teszteket ez nem állítja át, azokat kézzel kell. Ha a D: sem
-     írható, a rendszer alapértelmezése marad (ez a C:-n lehet), hangos FIGYELEM-mel. A méret 5 percig gyorsítótárazott
-     (`<mappa>_meret.json`). Ha a felhasználói könyvtár (USERPROFILE) nem abszolút út, a modul hibával megáll.
+     írható, a rendszer alapértelmezése marad (ez a C:-n lehet), hangos FIGYELEM-mel; ha ott sem írható, a kapu
+     hibával megáll. A méret 5 percig gyorsítótárazott (`<mappa>_meret.json`). Ha a felhasználói könyvtár (USERPROFILE) nem abszolút út, a modul hibával megáll.
   2. Nagy másolat (repóklón, munkafa, adatbázis) csak a D:-re való. A két mappa 300 MB-nál nagyobb eleme hiba: a `--kapu` megnevezi, és
-     1-gyel lép ki; a `push_elott.py` a saját nagy könyvtárára HIBA-t (ilyenkor a futás lépései nem kapnak zöld jegyzést), a más
+     1-gyel lép ki; a `push_elott.py` a saját nagy könyvtárára HIBA-t (ilyenkor a futás lépései nem kapnak zöld jegyzést, és a
+     `--reszleges` is minden lépést újra futtat, amíg egy teljes lépéssor nagy elem nélkül le nem fut), a más
      folyamatéra FIGYELEM-sort ad (más ottfelejtett klónja ne állítsa meg a pusht).
   3. Takarítás: név és kor alapján semmi nem törlődik, csak kiíródik. Törölni csak a kapu saját könyvtárát lehet: a neve
      `pardes_kapu_<azonosító>`, és a benne lévő jelölő (`.pardes_kapu.json`) ugyanazt az azonosítót viseli. A futás a végén a sajátját
      törli. Megszakadt futás maradékát a következő futás törli, de csak a `~/.pardes/tmp` közvetlen elemét, és csak ha a gép a futás
      kezdete után (legalább egy órával) újraindult, és a jelölő pidje sem él. Újraindítás nélkül a kapu halála nem elég: az elindított
      gyereke (pl. egy bash) még dolgozhat a könyvtárban, és ezt a Windows nem mutatja meg. Minden kétes eset marad: hiányzó, hibás
-     vagy másolt jelölő, más gép, élő vagy újrahasznosult pid. Hivatkozást (junction, symlink) nem követ, a törölt könyvtárban csak
-     magát a hivatkozást szünteti meg. A `claude-tmp`-ből és más mappából (AppData/Local/Temp, D:) soha nem töröl.
+     (pl. értelmetlen vagy jövőbeli kezdetű) vagy másolt jelölő, más gép, élő vagy újrahasznosult pid.
+     Hivatkozást (junction, symlink) nem követ, a törölt könyvtárban csak magát a hivatkozást szünteti meg. A `claude-tmp`-ből és más mappából (AppData/Local/Temp, D:) soha nem töröl.
   4. A hely más meghajtón lehet, mint a munkafa (C:, ill. D:), ezért ideiglenes fájlból a repóhoz képest `os.path.relpath`-ot képezni
      nem szabad (ValueError; minta: `general.py` `kiirt_ut`). Mérve (2026-12-24, munkafa a D:-n, hely a C:-n): a `push_elott.py`
      minden tesztfájlja zöld, ezért egy lépés sem kap a repó meghajtóján külön könyvtárat.
@@ -78,6 +79,7 @@ ELOTAGOK = ('tmp', 'push_elott_')   # a kiírt (soha nem törölt) régi elemek 
 SAJAT_ELOTAG = 'pardes_kapu_'
 JELOLO = '.pardes_kapu.json'
 UJRAINDULAS_TARTALEK_MP = 3600   # óraállítás ellen
+LEGKORABBI_KEZDET = 1767225600   # 2026-01-01: ennél korábbi kezdetű jelölőt a kapu nem írhatott
 
 
 def hivatkozas(ut):
@@ -204,7 +206,7 @@ def kis_hely(mappa=None, visszaeses=None, szabad_fn=None, meret_fn=None, windows
         kiir('FIGYELEM ideiglenes hely: %s helyett %s: %s. Csak a kapu könyvtára megy át, a CLAUDE_CODE_TMPDIR nem.' % (mappa, cel, ok))
     else:
         kiir('FIGYELEM!!! ideiglenes hely: %s nem használható: %s; a D:-s visszaesés (%s) SEM írható. A rendszer alapértelmezése marad (%s), '
-             'ez a C:-t tovább töltheti: szabadíts fel helyet.' % (mappa, ok, visszaeses, tempfile.gettempdir()))
+             'ez a C:-t tovább töltheti: szabadíts fel helyet.' % (mappa, ok, visszaeses, _rendszer_alap() or 'ott sem írható'))
     return cel
 
 
@@ -222,20 +224,33 @@ def nagy_uzenet(mappa, nev, meret):
 # a kapu saját könyvtára és a takarítás
 # ---------------------------------------------------------------------------
 
-def sajat_konyvtar(hely=None, visszaeses=None, kiir=print):
-    """Új, jelölt könyvtár a `hely` alatt (None: a rendszer alapértelmezése). Ha ott nem hozható létre, a visszaesésben."""
-    azon = uuid.uuid4().hex
-    hely = hely or tempfile.gettempdir()
+def _rendszer_alap():
     try:
-        return _letrehoz(os.path.join(os.path.abspath(hely), SAJAT_ELOTAG + azon), azon)
-    except OSError as exc:
-        if not _windows():
-            raise
-        visszaeses = visszaeses or VISSZAESES
-        kiir('FIGYELEM ideiglenes hely: %s helyett %s: nem írható (%s).' % (hely, visszaeses, exc))
-        os.makedirs(visszaeses, exist_ok=True)
+        return tempfile.gettempdir()
+    except OSError:
+        return None   # a tempfile egyik jelöltje sem írható
+
+
+def sajat_konyvtar(hely=None, visszaeses=None, kiir=print):
+    """Új, jelölt könyvtár a `hely` alatt (None: a rendszer alapértelmezése). Ha ott nem hozható létre, a visszaesésben; ha ott
+    sem, a kapu érthető hibával megáll."""
+    hibak = []
+    for ut in (hely or _rendszer_alap(), (visszaeses or VISSZAESES) if _windows() else None):
+        if not ut:
+            continue
         azon = uuid.uuid4().hex
-        return _letrehoz(os.path.join(visszaeses, SAJAT_ELOTAG + azon), azon)
+        try:
+            if hibak:
+                os.makedirs(ut, exist_ok=True)
+            d = _letrehoz(os.path.join(os.path.abspath(ut), SAJAT_ELOTAG + azon), azon)
+        except OSError as exc:
+            hibak.append('%s (%s)' % (ut, exc))
+            continue
+        if hibak:
+            kiir('FIGYELEM ideiglenes hely: nem írható: %s; helyette: %s.' % (hibak[0], ut))
+        return d
+    raise SystemExit('HIBA ideiglenes hely: egyik hely sem írható: %s. Szabadíts fel helyet, vagy add meg az írási jogot.'
+                     % ('; '.join(hibak) or 'nincs használható ideiglenes könyvtár'))
 
 
 def _letrehoz(ut, azon):
@@ -253,11 +268,13 @@ def jelolo(ut):
             return None
         with open(j, encoding='utf-8') as f:
             d = json.load(f)
-    except (OSError, ValueError):
+    except (OSError, ValueError, RecursionError):
         return None
     if not isinstance(d, dict) or not isinstance(d.get('azonosito'), str) or nev != SAJAT_ELOTAG + d['azonosito']:
         return None
-    if type(d.get('pid')) is not int or d['pid'] <= 0 or type(d.get('kezdet')) not in (int, float):
+    if type(d.get('pid')) is not int or not 0 < d['pid'] < 2 ** 32 or type(d.get('kezdet')) not in (int, float):
+        return None
+    if not LEGKORABBI_KEZDET <= d['kezdet'] <= time.time():   # a NaN is itt esik ki
         return None
     return d
 
@@ -290,30 +307,46 @@ def gep_indulasa():
 
 
 def torol_sajat(ut):
-    """A jelölt saját könyvtár törlése; a jelölő marad utoljára, hogy a félbemaradt törlés maradéka is felismerhető legyen. Jelölő
-    nélkül nem nyúl hozzá (ValueError). A csak olvasható fájlt (git-objektum) is törli; a hivatkozás célja érintetlen."""
-    if jelolo(ut) is None:
+    """A jelölt saját könyvtár törlése; jelölő nélkül nem nyúl hozzá (ValueError). A csak olvasható fájlt (git-objektum) is törli; a
+    hivatkozás célja érintetlen. A nem törölhető (pl. nyitott) elem nem állítja meg a többit; a végén OSError sorolja fel, és a
+    jelölő ilyenkor megmarad, hogy a maradék később is felismerhető legyen."""
+    d = jelolo(ut)
+    if d is None:
         raise ValueError('nincs érvényes saját jelölője: %s' % ut)
+    hibak = []
 
-    def ujra(fv, hibas, _):
-        if not hivatkozas(hibas):
-            os.chmod(hibas, stat.S_IWRITE | stat.S_IREAD | (stat.S_IEXEC if os.path.isdir(hibas) else 0))
-        fv(hibas)
+    def ujra(fv, hibas, _=None):
+        # csak az egy útvonalat váró törlések ismételhetők (Linuxon az `os.open` is ide jut, az TypeError-ral bukna)
+        try:
+            if fv in (os.unlink, os.remove, os.rmdir):
+                if not hivatkozas(hibas):
+                    os.chmod(hibas, stat.S_IWRITE | stat.S_IREAD | (stat.S_IEXEC if os.path.isdir(hibas) else 0))
+                fv(hibas)
+                return
+        except OSError:
+            pass
+        hibak.append(hibas)
     for nev in os.listdir(ut):
         e = os.path.join(ut, nev)
         if nev == JELOLO:
             continue
-        if hivatkozas(e):
-            os.unlink(e)
-        elif os.path.isdir(e):
+        if os.path.isdir(e) and not hivatkozas(e):
             shutil.rmtree(e, onexc=ujra) if sys.version_info >= (3, 12) else shutil.rmtree(e, onerror=ujra)
         else:
             try:
                 os.remove(e)
-            except PermissionError:
-                ujra(os.remove, e, None)
+            except OSError:
+                ujra(os.remove, e)
+    hibak = [h for h in hibak if os.path.lexists(h)]
+    if hibak:
+        raise OSError('%d elem maradt, pl. %s' % (len(hibak), hibak[0]))
     os.remove(os.path.join(ut, JELOLO))
-    os.rmdir(ut)
+    try:
+        os.rmdir(ut)
+    except OSError:   # pl. egy folyamat munkakönyvtára: a jelölő visszakerül
+        with open(os.path.join(ut, JELOLO), 'w', encoding='utf-8') as f:
+            json.dump(d, f)
+        raise
 
 
 def takarit(mappa=None, most=None, halott_fn=None, indulas=None, szaraz=False, windows=None, kiir=print):
