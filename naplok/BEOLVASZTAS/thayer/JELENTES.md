@@ -158,5 +158,6 @@ Angol: 201 kapun át (128 Filemon, 13 versszám, 60 pótlás), 103 átemelt (15 
 
 - **ANTROP-001, három nyitott hely, név szerint** (nyitva a kiadás utánra): G4151 sz6 (a nyers lexikonból egy vessző hiányzik), G4151 sz13 és G4152 sz7 (üres zárójel, a nyers forrásban is üres).
 - **HAMART-001, G2671 sz2:** az angol szakasz „Verfiuchung” elírása (`nyitott_nev_szerint.tsv`, `ang-01`).
-- **A beírt állapot új tesztbukásai, nincsenek javítva:** `teszt_adatmero.py` 1, `teszt_elszamolas.py` 2 + 79 tétel (`naplok/F241_KI23_4_szal_jelentes.md` 5. pont). Amíg ezekről nincs szó, a jelentés nem zárja le a listát.
-
+- **A beírt állapot tesztjei:** a 17. folttal a `teszt_adatmero.py` és a `teszt_elszamolas.py` az alappal azonos.
+- **A minőségőr új alapja nincs rögzítve:** az eszköz szűkítése kell (`naplok/F241_KI23_4_szal_jelentes.md`, 3/b 8. lépés).
+- **A teljes `push_elott.py` a beírt állapoton bukik:** új az E51 (számláló-mérések), az E5 (README címsor) és a `teszt_nyersjel_meres.py` (G2882 sz2, G2899 sz2 „,;”); a teljes táblázat a szál jelentésének 5. pontjában.
