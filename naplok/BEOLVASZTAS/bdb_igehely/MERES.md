@@ -11,6 +11,7 @@
 | BDB_VERS_IGEHELY (és `_HU` párja) | 57/59 | 57/59 | 42/42 | 96.6 | vak/eredmeny.tsv: „IG44” + „IG44U” (minden csak versre támaszkodó, egyenként ítélt hely: teljes és fajta), „IG44” (vak; 50 alatt: D86, D96) |
 
 A `_HU` sor ugyanaz a mérés: a magyar cella az angol hely párja, külön ítélet nem készült róla.
+Kivétel a `BDB_VERS_IGEHELY_HU`: nem a mért arány az alapja, hanem az F241-D86 és az F241-D96; csak a zárt, egyenként átnézett lista (`egyenkent_atnezett.tsv`) „igazolt” során tanú, ha az angol párja ugyanazt cseréli.
 Ahol a `kuszob` „-” (idézett vers), a gép a teljes és a hibafajta arányát nem küszöbli, csak a vak mintát.
 
 - `BDB_VERS_IGEHELY`: A vak 42/42 csak az IG44 csoporté; az IG44U saját mintája 15/17 volt, a két rossz helyet kihagytuk, a többit az F241-D96 engedi.

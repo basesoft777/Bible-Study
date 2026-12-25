@@ -383,9 +383,25 @@ def q_betuhiba():
             assert kan_helyek(t, kell) and not kan_helyek(t, nem), '%s/%s %s: nem „%s”' % (s, n, ny, kell)
 
 
+def r_zart_igehely_par():
+    """A `BDB_VERS_IGEHELY_HU` minden sora a zárt listán „igazolt”, és az angol párja ugyanazt a hivatkozást cseréli."""
+    import csere_ir as CI
+    E = {tuple(r[o] for o in ('tabla', 'kulcs', 'mezo', 'regi', 'uj', 'itelet')) for r in lista('egyenkent_atnezett.tsv')}
+    EN_ = {(r['kulcs'], r['elofordulas'], CI.MP.par_hash(r['regi'], r['uj'])): r for r in L if r['tabla'] == EN}
+    S, baj = [r for r in L if 'BDB_VERS_IGEHELY_HU@' in r['tanuk']], []
+    for r in S:
+        m = re.search(r' \| par=(.+)#(\d+/\d+)#([0-9a-f]{12})', r['indok'])
+        e = EN_.get(m.groups()) if m else None
+        szam = lambda x: re.findall(r'\d+', x)
+        if not e or 'BDB_VERS_IGEHELY@' not in e['tanuk'] or (szam(e['regi'])[-2:], szam(e['uj'])[-2:]) != (szam(r['regi'])[-2:], szam(r['uj'])[-2:]) \
+                or any(tuple(x[o] for o in ('tabla', 'kulcs', 'mezo', 'regi', 'uj')) + ('igazolt',) not in E for x in (r, e)):
+            baj.append((r['kulcs'], r['regi'], r['uj'], e and (e['regi'], e['uj'])))
+    assert len(S) == 54 and not baj, (len(S), baj[:5])
+
+
 TETELEK = (a_konyvnev_csonk, b_nyitott, c_uj_cserek, d_magyar_par, e_tanuidezet, f_regi_proba, g_h3051, h_meres, j_minosegor_ok,
            k_vakfolt_igazolt_benne, l_vakfolt_elvetett_nincs_benne, m_konyvnev_es_tartomany, n_kihagyasjel, o_regi_proba_merve,
-           p_nyitott_oka, q_betuhiba)
+           p_nyitott_oka, q_betuhiba, r_zart_igehely_par)
 
 if __name__ == '__main__':
     bukott = 0

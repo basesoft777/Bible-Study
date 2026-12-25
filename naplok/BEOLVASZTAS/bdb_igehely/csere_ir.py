@@ -117,6 +117,8 @@ def meres_md(M, szsh=None):
         sorok.append('| %s (és `_HU` párja) | %d/%d | %d/%d | %d/%d | %s | %s |' % (
             (nev,) + m['teljes'] + m['fajta'] + m['vak'] + (arany(m['fajta']), m['forras'])))
     sorok += ['', 'A `_HU` sor ugyanaz a mérés: a magyar cella az angol hely párja, külön ítélet nem készült róla.',
+              'Kivétel a `BDB_VERS_IGEHELY_HU`: nem a mért arány az alapja, hanem az F241-D86 és az F241-D96; csak a zárt, egyenként '
+              'átnézett lista (`egyenkent_atnezett.tsv`) „igazolt” során tanú, ha az angol párja ugyanazt cseréli.',
               'Ahol a `kuszob` „-” (idézett vers), a gép a teljes és a hibafajta arányát nem küszöbli, csak a vak mintát.', '']
     for nev, mondat in meres_megjegyzes(szsh).items():
         sorok += ['- `%s`: %s' % (nev, mondat)]
