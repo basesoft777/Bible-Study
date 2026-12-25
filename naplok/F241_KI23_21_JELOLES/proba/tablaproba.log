@@ -1,0 +1,238 @@
+
+### régi kód, oszlop nélkül: magyar illesztés | OK | rc=0 | 9 mp
+Strong (fordítással): 8099; a táblában nincs: 9 ['H0747', 'H1753', 'H3367', 'H3848', 'H4123', 'H4725', 'H6433', 'H7560', 'H8065']
+Strong-szint, szigorú (_illeszt, mint a kiinduló 355/89/230): {'illeszkedik': 378, 'szakasz': 7514, 'tagolatlan': 94, 'elakad': 104}
+Strong-szint, horgonnyal: {'illeszkedik': 405, 'szakasz': 7514, 'tagolatlan': 82, 'horgonnyal': 88, 'elakad': 1}
+sor: 36621; {'jelolo_nelkul': 2031, 'illeszkedik': 5179, 'szakasz': 29311, 'horgonnyal': 100}
+írva: D:\Claude\scratch\kapitany-9abed60c\jeloles\regi\adat\bdb_szakasz_hu.tsv
+
+### régi kód, oszlop nélkül: versjelentés | OK | rc=0 | 40 mp
+jelentespont:csomopont	124761
+jelentespont:fej	10061
+jelentespont:tagolatlan	27232
+karoli_vers_nincs	1323
+karoli_vers_van	160731
+konyv:feloldhatatlan	13
+konyv:folytatas	12181
+konyv:kiirt	107473
+konyv:orokolt	42387
+okkod:forras_hiba	5
+okkod:forras_javitas	34
+okkod:jp_kezi	2
+okkod:karoli_tahot	557
+okkod:nem_bibliai	320
+okkod:nem_letezo_vers	317
+okkod:nincs_elozmeny	3
+okkod:nincs_karoli	200
+okkod:orokles_egyfejezetes	15
+okkod:orokles_hibas	10
+okkod:orokles_nem_bibliai_utan	10
+okkod:orokles_tahot	74
+okkod:sigla_igazolt	100
+okkod:sigla_kozel	59
+okkod:sigla_lista	10
+okkod:sigla_tapadt	297
+okkod:tobb_karoli_vers	43
+okkod:tobbertelmu	19
+okkod:usz	88
+resz:van	6574
+sor	162054
+szurt=0	161368
+szurt=1	686
+vers:atkulcsolt	6089
+vers:atkulcsolt_bizonytalan	8
+vers:atkulcsolt_f85	2784
+vers:atkulcsolt_karoli_szoveg	218
+vers:azonos	151075
+vers:azonos_tahot	557
+vers:nem_letezo_vers	317
+vers:nincs_karoli	200
+vers:usz	88
+vers:—	718
+
+### régi kód, oszlop nélkül: versszabály | OK | rc=0 | 5 mp
+kiírva: adat\vers_szabaly_pont.tsv (3033 sor) {'yhwh_cebaot': 257, 'yhwh_elohim': 621, 'nyelvtani_panim': 1610, 'wayhi': 342, 'yhwh_ani': 203}
+
+### megjelenítés, régi kód | OK | rc=0 | 2 mp
+igr. Denkm. 4. 13. 58 kk.); nem asszír, arámi vagy etióp: arab […], amelynek l-jét a fogakon képzett hangok, a sziszegők és a folyékony hangok előtt leírják, de nem ejtik, így 'ash-shamsu ejtendő = héber הַשֶּׁמֶשׁ) — a névelő használata a héberben általában a görög vagy a német névelőéhez hasonló, de természetesen vannak sajátosan héber alkalmazásai is (az alábbiakhoz vö. Ges^§ 126 Ew^§ 277): — definite article, the (so Moabite, Phoenician (Schröd^§ 62-4), Liµyan (Northwest Arabia) ha (DHM^Epigr. Denkm. 4. 13. 58 ff.); not Assyrian Aramaic or Ethiopic: Arabic […], of which, before dentals, sibilants, and liquids, the l is written but not pronounced, thus pronounced 'ash-shamsu = Hebrew הַשֶּׁמֶשׁ) — in General the use of the article in Hebrew is analogous to its use in Greek or German: but naturally there are applications peculiar to Hebrew (compare with what follows Ges^§ 126 Ew^§ 277): —", "הֶ הָ, הַ, , הַּ (on the use of these different forms, see the Grammars: e.g. Ges^§ 35), definite article, the (so Moabite, Phoenician (Schröd^§ 62-4), Liµyan (Northwest Arabia) ha (DHM^Epigr. Denkm. 4. 13. 58 ff.); not Assyrian Aramaic or Ethiopic: Arabic […], of which, before dentals, sibilants, and liquids, the l is written but not pronounced, thus pronounced 'ash-shamsu = Hebrew הַשֶּׁמֶשׁ) — in General the use of the article in Hebrew is analogous to its use in Greek or German: but naturally there are applications peculiar to Hebrew (compare with what follows Ges^§ 126 Ew^§ 277): —"]]
+
+### oszlop a régi klónba | OK | rc=0 | 1 mp
+jelölt sor beírva: 708
+
+### régi kód, oszloppal: magyar illesztés | OK | rc=0 | 9 mp
+Strong (fordítással): 8099; a táblában nincs: 9 ['H0747', 'H1753', 'H3367', 'H3848', 'H4123', 'H4725', 'H6433', 'H7560', 'H8065']
+Strong-szint, szigorú (_illeszt, mint a kiinduló 355/89/230): {'illeszkedik': 378, 'szakasz': 7514, 'tagolatlan': 94, 'elakad': 104}
+Strong-szint, horgonnyal: {'illeszkedik': 405, 'szakasz': 7514, 'tagolatlan': 82, 'horgonnyal': 88, 'elakad': 1}
+sor: 36621; {'jelolo_nelkul': 2031, 'illeszkedik': 5179, 'szakasz': 29311, 'horgonnyal': 100}
+írva: D:\Claude\scratch\kapitany-9abed60c\jeloles\regi\adat\bdb_szakasz_hu.tsv
+
+### régi kód, oszloppal: versjelentés | OK | rc=0 | 40 mp
+jelentespont:csomopont	124761
+jelentespont:fej	10061
+jelentespont:tagolatlan	27232
+karoli_vers_nincs	1323
+karoli_vers_van	160731
+konyv:feloldhatatlan	13
+konyv:folytatas	12181
+konyv:kiirt	107473
+konyv:orokolt	42387
+okkod:forras_hiba	5
+okkod:forras_javitas	34
+okkod:jp_kezi	2
+okkod:karoli_tahot	557
+okkod:nem_bibliai	320
+okkod:nem_letezo_vers	317
+okkod:nincs_elozmeny	3
+okkod:nincs_karoli	200
+okkod:orokles_egyfejezetes	15
+okkod:orokles_hibas	10
+okkod:orokles_nem_bibliai_utan	10
+okkod:orokles_tahot	74
+okkod:sigla_igazolt	100
+okkod:sigla_kozel	59
+okkod:sigla_lista	10
+okkod:sigla_tapadt	297
+okkod:tobb_karoli_vers	43
+okkod:tobbertelmu	19
+okkod:usz	88
+resz:van	6574
+sor	162054
+szurt=0	161368
+szurt=1	686
+vers:atkulcsolt	6089
+vers:atkulcsolt_bizonytalan	8
+vers:atkulcsolt_f85	2784
+vers:atkulcsolt_karoli_szoveg	218
+vers:azonos	151075
+vers:azonos_tahot	557
+vers:nem_letezo_vers	317
+vers:nincs_karoli	200
+vers:usz	88
+vers:—	718
+
+### régi kód, oszloppal: versszabály | OK | rc=0 | 6 mp
+kiírva: adat\vers_szabaly_pont.tsv (3033 sor) {'yhwh_cebaot': 257, 'yhwh_elohim': 621, 'nyelvtani_panim': 1610, 'wayhi': 342, 'yhwh_ani': 203}
+(1) régi kód, oszloppal | adat/bdb_szakasz_hu.tsv | azonos (36622 sor)
+(1) régi kód, oszloppal | adat/bdb_vers_jelentes.tsv | azonos (162055 sor)
+(1) régi kód, oszloppal | adat/vers_szabaly_pont.tsv | azonos (3034 sor)
+
+### (1) a teljes szócikk nézete | OK | rc=0 | 5 mp
+TSV-sor: 8099; {'egyeb': 4703, 'azonos': 3290, 'sub': 52, 'tsv_utolagos': 12, 'forras_html': 5, 'szokoz': 27, 'tsv_utolagos+szokoz': 1, 'nincs_a_tablaban': 9}
+proveniencia: scope=F107 3. lépés, nézet ↔ BDB_teljes_unabridged.tsv | forras=eszkozok/bdb_jelolt/nezet_ellenoriz.py | ts=2026-12-25
+
+### új kód, oszlop nélkül: magyar illesztés | OK | rc=0 | 9 mp
+Strong (fordítással): 8099; a táblában nincs: 9 ['H0747', 'H1753', 'H3367', 'H3848', 'H4123', 'H4725', 'H6433', 'H7560', 'H8065']
+Strong-szint, szigorú (_illeszt, mint a kiinduló 355/89/230): {'illeszkedik': 378, 'szakasz': 7514, 'tagolatlan': 94, 'elakad': 104}
+Strong-szint, horgonnyal: {'illeszkedik': 405, 'szakasz': 7514, 'tagolatlan': 82, 'horgonnyal': 88, 'elakad': 1}
+sor: 36621; {'jelolo_nelkul': 2031, 'illeszkedik': 5179, 'szakasz': 29311, 'horgonnyal': 100}
+írva: D:\Claude\scratch\kapitany-9abed60c\jeloles\uj\adat\bdb_szakasz_hu.tsv
+
+### új kód, oszlop nélkül: versjelentés | OK | rc=0 | 38 mp
+jelentespont:csomopont	124761
+jelentespont:fej	10061
+jelentespont:tagolatlan	27232
+karoli_vers_nincs	1323
+karoli_vers_van	160731
+konyv:feloldhatatlan	13
+konyv:folytatas	12181
+konyv:kiirt	107473
+konyv:orokolt	42387
+okkod:forras_hiba	5
+okkod:forras_javitas	34
+okkod:jp_kezi	2
+okkod:karoli_tahot	557
+okkod:nem_bibliai	320
+okkod:nem_letezo_vers	317
+okkod:nincs_elozmeny	3
+okkod:nincs_karoli	200
+okkod:orokles_egyfejezetes	15
+okkod:orokles_hibas	10
+okkod:orokles_nem_bibliai_utan	10
+okkod:orokles_tahot	74
+okkod:sigla_igazolt	100
+okkod:sigla_kozel	59
+okkod:sigla_lista	10
+okkod:sigla_tapadt	297
+okkod:tobb_karoli_vers	43
+okkod:tobbertelmu	19
+okkod:usz	88
+resz:van	6574
+sor	162054
+szurt=0	161368
+szurt=1	686
+vers:atkulcsolt	6089
+vers:atkulcsolt_bizonytalan	8
+vers:atkulcsolt_f85	2784
+vers:atkulcsolt_karoli_szoveg	218
+vers:azonos	151075
+vers:azonos_tahot	557
+vers:nem_letezo_vers	317
+vers:nincs_karoli	200
+vers:usz	88
+vers:—	718
+
+### új kód, oszlop nélkül: versszabály | OK | rc=0 | 5 mp
+kiírva: adat\vers_szabaly_pont.tsv (3033 sor) {'yhwh_cebaot': 257, 'yhwh_elohim': 621, 'nyelvtani_panim': 1610, 'wayhi': 342, 'yhwh_ani': 203}
+(2) új kód, oszlop nélkül | adat/bdb_szakasz_hu.tsv | azonos (36622 sor)
+(2) új kód, oszlop nélkül | adat/bdb_vers_jelentes.tsv | azonos (162055 sor)
+(2) új kód, oszlop nélkül | adat/vers_szabaly_pont.tsv | azonos (3034 sor)
+
+### (3) a beíró parancsa | OK | rc=0 | 105 mp
+olyamatos | folyamatos | bekezdes | -/3/- | -/3/- | hamis | zarojel | ם Psa 7:10, רע מעללים 1Sam 25:3, compare Micah 3:4 (see רֹעַ | 3); דִּבְרֵי רָע deeds of evil Jer 5:28; תַּהְפֻּכוֺתרָ֑ע Prov 2:14; אֹרַחרע Psa
+  négy lap: H7843 | 10 | zarojel | - | zarojel | folyamatos | folyamatos | bekezdes | Hiph'il/2/- | Hiph'il/2/- | hamis | zarojel | orrupt, morally, accusative דֶּרֶךְ Gen 6:12 (P; see דֶּרֶךְ | 6), נַפְשׁוֺ Prov 6:32, compare Zeph 3:7; Ezek 23:11 (מִן compare); עֲלִילָה הִתְ
+  négy lap: H8034 | 8 | zarojel | - | zarojel | folyamatos | - | bekezdes | -/3/- | -/3/- | hamis | zarojel | e name ׳י in worship, so 12:8; 13:4; 21:33; 26:25 + (see קרא | 2c); hence, of place of worship, שָׁם מאת־שְׁמִי אַוְּכִּיר אֲשֶׁר בְּכָל־הַמָּקוֺ
+  négy lap: H8034 | 9 | zarojel | - | zarojel | folyamatos | folyamatos | bekezdes | -/3/- | -/3/- | hamis | zarojel | 5:23 (J), 1Sam 17:45; Deut 10:8; 2Sam 6:18; 2Kin 2:24 + (see | 2a near the end); especially as embodying the (revealed) character of ׳י: ׳י שְׁמ
+jelölt sor beírva: 708
+újraszámolt határlista: 102 cella -> naplok/F241_KI23_21_JELOLES/hatar_lista_beiras.tsv
+üres magyar cella címsor és jelölt sor nélkül: 332; {('nyitott', 'utalosor'): 83, ('nyitott', 'cimszo_folytatas'): 58, ('nyitott', 'hamis'): 127, ('nyitott', 'valodi_bekezdes'): 26, ('nyitott', 'megjegyzes'): 20, ('nyitott', 'jeloletlen_igeto'): 9, ('nyitott', 'valodi_szakasz'): 2, ('nyitott', 'hamis_ellenorzendo'): 3, ('nyitott', 'valodi_alcimszo'): 4}
+K1, K2, határkapu: RENDBEN
+
+### (3) versszabály | OK | rc=0 | 5 mp
+kiírva: adat\vers_szabaly_pont.tsv (3033 sor) {'yhwh_cebaot': 257, 'yhwh_elohim': 621, 'nyelvtani_panim': 1610, 'wayhi': 342, 'yhwh_ani': 203}
+
+### (3) a teljes szócikk nézete | OK | rc=0 | 5 mp
+TSV-sor: 8099; {'egyeb': 4703, 'azonos': 3290, 'sub': 52, 'tsv_utolagos': 12, 'forras_html': 5, 'szokoz': 27, 'tsv_utolagos+szokoz': 1, 'nincs_a_tablaban': 9}
+proveniencia: scope=F107 3. lépés, nézet ↔ BDB_teljes_unabridged.tsv | forras=eszkozok/bdb_jelolt/nezet_ellenoriz.py | ts=2026-12-25
+(3) adat/bdb_szakasz_hu.tsv eltérő cellái: {'proveniencia': 282}; a négy lap szavaira: 0
+(3) adat/bdb_vers_jelentes.tsv eltérő cellái: {'utvonal': 158, 'bizonyossag': 137, 'szakasz': 97, 'csoport': 26, 'csoport_jel': 26, 'resz': 10}; a négy lap szavaira: 0
+(3) adat/vers_szabaly_pont.tsv eltérő cellái: {}; a négy lap szavaira: 0
+
+### (4) megjelenítés, beírt állapot | OK | rc=0 | 2 mp
+word in the stative construct, see Grammars, as Ew^§ 290 d, Ges^§ 127 R. 4, also Dr^§ 190-1.", "ref": 25, "al": []}]}], "irodalom": [], "krit": [], "elotag": "", "szakaszok": [], "ref_ossz": 361}, ["a, az; He, az ötödik betű; = az 5-ös szám a Biblia utáni héberben; az ószövetségi időkben e használatnak nincs nyoma. הֶ הָ, הַ, , הַּ (e különböző alakok használatáról l. a nyelvtanokat: pl. Ges^§ 35), határozott névelő: a, az (így moábi, föníciai (Schröd^§ 62-4), lihjáni (Északnyugat-Arábia) ha (DHM^Epigr. Denkm. 4. 13. 58 kk.); nem asszír, arámi vagy etióp: arab […], amelynek l-jét a fogakon képzett hangok, a sziszegők és a folyékony hangok előtt leírják, de nem ejtik, így 'ash-shamsu ejtendő = héber הַשֶּׁמֶשׁ) — a névelő használata a héberben általában a görög vagy a német névelőéhez hasonló, de természetesen vannak sajátosan héber alkalmazásai is (az alábbiakhoz vö. Ges^§ 126 Ew^§ 277): —", "הֶ הָ, הַ, , הַּ (on the use of these different forms, see the Grammars: e.g. Ges^§ 35), definite article, the (so Moabite, Phoenician (Schröd^§ 62-4), Liµyan (Northwest Arabia) ha (DHM^Epigr. Denkm. 4. 13. 58 ff.); not Assyrian Aramaic or Ethiopic: Arabic […], of which, before dentals, sibilants, and liquids, the l is written but not pronounced, thus pronounced 'ash-shamsu = Hebrew הַשֶּׁמֶשׁ) — in General the use of the article in Hebrew is analogous to its use in Greek or German: but naturally there are applications peculiar to Hebrew (compare with what follows Ges^§ 126 Ew^§ 277): —"]]
+(4) eltérő szavak nézetenként: {'olvaso_hu': 255, 'fej': 141, 'kartya': 16, 'olvaso_en': 17}; a négy lap eltérő helyei:
+  H2403	olvaso_hu	.ref_ossz	282	269
+  H2403	olvaso_hu	.szakaszok[0].ref	2	1
+  H2403	olvaso_hu	.torzsek[0].jelentesek[3].ref	106	94
+  H2403	olvaso_hu	.torzsek[0].jelentesek[3].szoveg	bűnért való áldozat: a P áldozatfajtáinak egyike, 3Móz 7:37; a történetben először 2Kir 12:17 (Jóás uralkodása), ahol a 	bűnért való áldozat: a P áldozatfajtáinak egyike, 3Móz 7:37; a történetben először 2Kir 12:17 (Jóás uralkodása), ahol a 
+  H2403	fej	[1]	חַטָּיָא nőnemű főnév: bűnért való áldozat (bibliai héber חַטָּאת 4; nabateus חטיאת büntetés, SAC^51 szerint); — status 	חַטָּיָא nőnemű főnév: bűnért való áldozat (bibliai héber חַטָּאת 4; nabateus חטיאת büntetés, SAC^51 szerint); — status 
+  H7451	olvaso_hu	.ref_ossz	174	169
+  H7451	olvaso_hu	.szakaszok[0].torzsek[0].jelentesek[2].ref	46	38
+  H7451	olvaso_hu	.szakaszok[0].torzsek[0].jelentesek[2].szoveg	erkölcsi rossz, 5Móz 30:15; 2Sám 14:17; Ézs 5:20; Ámós 5:14; Mik 7:3, összesen 10-szer; עשׁה רע 2Kir 21:9; 2Krón 12:14; 3	erkölcsi rossz, 5Móz 30:15; 2Sám 14:17; Ézs 5:20; Ámós 5:14; Mik 7:3, összesen 10-szer; עשׁה רע 2Kir 21:9; 2Krón 12:14; 3
+  H7451	olvaso_hu	.torzsek[0].jelentesek[9].al[3].ref	32	27
+  H7451	olvaso_hu	.torzsek[0].jelentesek[9].al[3].szoveg	tettekről, cselekedetekről, הרע (כ)דבר עשׂה 5Móz 13:12; 17:5; 19:20; Neh 13:17; הרעות עשׂה Jer 3:5; דבר רע Zsolt 64:6; 141	tettekről, cselekedetekről, הרע (כ)דבר עשׂה 5Móz 13:12; 17:5; 19:20; Neh 13:17; הרעות עשׂה Jer 3:5; דבר רע Zsolt 64:6; 141
+  H7451	olvaso_hu	.torzsek[0].jelentesek[9].ref	80	75
+  H7843	olvaso_hu	.ref_ossz	156	137
+  H7843	olvaso_hu	.torzsek[2].jelentesek[2].ref	39	20
+  H7843	olvaso_hu	.torzsek[2].jelentesek[2].szoveg	elferdíteni, megrontani, erkölcsileg, דֶּרֶךְ tárgyesettel 1Móz 6:12 (P; l. דֶּרֶךְ 6), נַפְשׁוֺ Péld 6:32, vö. Sof 3:7; 	elferdíteni, megrontani, erkölcsileg, דֶּרֶךְ tárgyesettel 1Móz 6:12 (P; l. דֶּרֶךְ 6), נַפְשׁוֺ Péld 6:32, vö. Sof 3:7; 
+  H8034	olvaso_hu	.ref_ossz	292	215
+  H8034	olvaso_hu	.torzsek[0].jelentesek[2].ref	159	82
+  H8034	olvaso_hu	.torzsek[0].jelentesek[2].szoveg	név, mint Isten megjelölése, kifejezetten a ׳י-é (különösen Jeremiásnál, Ezékielnél, Ézs^2, 3-nál, a Zsoltárokban): — el	név, mint Isten megjelölése, kifejezetten a ׳י-é (különösen Jeremiásnál, Ezékielnél, Ézs^2, 3-nál, a Zsoltárokban): — el
+
+### (5) eszkozok/teszt_bdb_folytatas.py | OK | piros: 0; a régi kódon is piros: 0
+
+### (5) eszkozok/bdb_jelolt/teszt_hu_illeszt.py | OK | piros: 0; a régi kódon is piros: 0
+
+### (5) eszkozok/teszt_bdb_tagolas.py | OK | piros: 0; a régi kódon is piros: 0
+
+### (5) eszkozok/bdb_jelolt/teszt_bont.py | OK | piros: 0; a régi kódon is piros: 0
+
+### (5) eszkozok/teszt_bdb_egyreteg.py | OK | piros: 0; a régi kódon is piros: 0
+
+### (5) eszkozok/olvaso_szerver/teszt_bdb_vers_jelentes.py | OK | piros: ['test_karoli_f85_es_tahot', 'test_regi_oszlopok_bajtra_azonosak']; a régi kódon is piros: ['test_karoli_f85_es_tahot', 'test_regi_oszlopok_bajtra_azonosak']
+
+### (5) ellenoriz 26., 52., 53. szabály | OK | rc=0 | 10 mp
+RENDBEN None 26. A BDB-szakaszfordítás táblája naprakész (bdb_szakasz_hu.tsv) None 
+JELENTÉS 582 52. Jelöletlen hamis BDB-szakaszhatár (K1, F241-KI23.21) név szerint: 0 várt (a jel beírásáig), 582 nyitott; eszkozok/bdb_jelolt/folytatas_lista.tsv 
+JELENTÉS 332 53. Üres magyar BDB-cella csak névvel és okkal (K2, F241-KI23.21) név szerint: 0 várt (a jel és az újragenerálás megszünteti), 332 indokolt; eszkozok/bdb_jelolt/ures_magyar_lista.tsv
+
+EREDMÉNY: MINDEN VÁRT

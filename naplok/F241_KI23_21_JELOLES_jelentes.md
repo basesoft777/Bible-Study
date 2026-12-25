@@ -78,16 +78,19 @@ A K4 táblasora nincs beírva, mert az `adat/` tábláit nem írom: `naplok/F241
 
 ## 7. Táblapróba klónon
 
-`proba_tablak.py`; a számok a `d4aa33383` futásából, 2026-12-25.
+`proba_tablak.py`; a végleges kód (`649744287`) futása, 2026-12-25: minden pont a várt eredményt adta. Napló és eltéréslisták: `proba/`.
 
 1. **Az oszlop beírása után, a régi kóddal** a `bdb_szakasz_hu`, a `bdb_vers_jelentes` és a `vers_szabaly_pont` törzse bájtra azonos, a teljes szócikk nézete is. A `#` fejlécsorok hash-e változik.
 2. **Az új kóddal, oszlop nélkül** ugyanez a három tábla szintén azonos.
-3. **A beírt állapotban** a négy lap szavaira egyik táblában sincs eltérő cella. Összesen: `bdb_szakasz_hu` 282 `proveniencia`-cella; `bdb_vers_jelentes` 210 `utvonal`, 97 `szakasz`, 189 `bizonyossag`; `vers_szabaly_pont` 0.
-4. **Megjelenítés:** a szótári kártya 17 szónál tér el, a négy lap szavainál nem. Az olvasó magyar fája 255 szónál tér el, a négy lap szavainál csak a fenti kettős szövegben és számban.
+3. **A beírt állapotban** a négy lap szavaira egyik táblában sincs eltérő cella. Összesen: `bdb_szakasz_hu` 282 `proveniencia`-cella; `bdb_vers_jelentes` 158 `utvonal`, 97 `szakasz`, 137 `bizonyossag`; `vers_szabaly_pont` 0.
+4. **Megjelenítés:** a szótári kártya 16 szónál tér el, a négy lap szavainál nem. Az olvasó magyar fája 255 szónál tér el, a négy lap szavainál csak a fenti kettős szövegben és számban.
+5. **Kapuk és tesztek a beírt állapoton:** K1, K2, határkapu, az `ellenoriz.py` 26., 52. és 53. szabálya és hat tesztfájl zöld, a két régi piros kivételével.
 
-Ez a futás egy hibát talált: a H0559/3 a határkapun bukott, mert a sor az előző sor belső fejének útvonalát kapta. Javítva.
+A korábbi futások két hibát találtak a saját kódomban (a belső fej utáni útvonal: H7650, H7426, H0559); mindkettő javítva.
 
 ## Zárás
+
+**`push_elott.py --lepes E2-E39`:** az E9 és az E37 jelzése javítva, utána helyben nem futott újra. **Az E56 piros marad:** a lapszintű hibaszám mérése régi (`a5e02be`), a kapu pedig a lapkód változása miatt újramérést kér. Az újramérés lapgenerálás, és az `adat/lap_hibaszam.tsv`-t írja, ezért nem végeztem el; döntést kér, hogy a beírás utánra maradjon-e.
 
 **Nem futott:** lapgenerálás és a lapgen-tesztsor (a `gerinc.py` és a `lexikon_general.py` egy-egy sora változott), a teljes `push_elott.py`.
 

@@ -82,7 +82,7 @@ def main():
              'azon\tosztaly\tstrong\tsorszam\tkontroll\tvart']
     for i, (nev, kk, kontroll, a, r, vart) in enumerate(tetelek, 1):
         b = F.teljes_szoveg(r)
-        f += ['## T%03d' % i, '', '**A:** %s' % a, '', '**B:** %s' % (b[:ELEJE] + ('…' if len(b) > ELEJE else '')), '']
+        f += ['## T%03d' % i, '', '> **A:** %s' % a, '', '> **B:** %s' % (b[:ELEJE] + ('…' if len(b) > ELEJE else '')), '']
         kulcs.append('\t'.join(('T%03d' % i, nev, kk[0], kk[1], kontroll or '-', vart)))
     for nev, t in (('feladat.md', f), ('kulcs.tsv', kulcs)):
         with open(os.path.join(ITT, 'vak', nev), 'w', encoding='utf-8', newline='\n') as g:

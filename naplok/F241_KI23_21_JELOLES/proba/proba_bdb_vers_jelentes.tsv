@@ -1,0 +1,456 @@
+# proveniencia: scope=adat/bdb_vers_jelentes.tsv, a régi kód és a beírt próbaállapot eltérése | forras=proba_tablak.py | ts=2026-12-24
+strong	sorszam	oszlop	regi	uj
+H0834	324	utvonal	fej	-/8/f
+H1323	213	utvonal	fej	-/3
+H1323	213	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H1323	214	utvonal	fej	-/3
+H1323	214	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H1323	215	szakasz	I	
+H1323	215	bizonyossag	biztos	ketes:jp_tanu_elter
+H1323	216	szakasz	I	
+H1323	216	bizonyossag	biztos	ketes:jp_tanu_elter
+H1323	217	szakasz	I	
+H1323	217	bizonyossag	biztos	ketes:jp_tanu_elter
+H1323	218	szakasz	I	
+H1323	218	bizonyossag	biztos	ketes:jp_tanu_elter
+H1323	219	szakasz	I	
+H1323	219	bizonyossag	biztos	ketes:jp_tanu_elter
+H1323	220	szakasz	I	
+H1323	220	bizonyossag	biztos	ketes:jp_tanu_elter
+H1323	221	szakasz	I	
+H1323	221	bizonyossag	biztos	ketes:jp_tanu_elter
+H1323	222	szakasz	I	
+H1323	222	bizonyossag	biztos	ketes:jp_tanu_elter
+H1323	223	szakasz	I	
+H1323	223	bizonyossag	biztos	ketes:jp_tanu_elter
+H1323	224	szakasz	I	
+H1323	224	bizonyossag	biztos	ketes:jp_tanu_elter
+H1323	225	szakasz	I	
+H1323	225	bizonyossag	biztos	ketes:jp_tanu_elter
+H1323	226	szakasz	I	
+H1323	226	bizonyossag	biztos	ketes:jp_tanu_elter
+H1323	227	szakasz	I	
+H1323	227	bizonyossag	biztos	ketes:jp_tanu_elter
+H1323	228	szakasz	I	
+H1323	228	bizonyossag	biztos	ketes:jp_tanu_elter
+H1323	229	szakasz	I	
+H1323	229	bizonyossag	biztos	ketes:jp_tanu_elter
+H1323	230	szakasz	I	
+H1323	230	bizonyossag	biztos	ketes:jp_tanu_elter
+H1323	231	szakasz	I	
+H1323	231	bizonyossag	biztos	ketes:jp_tanu_elter
+H1323	232	szakasz	I	
+H1323	232	bizonyossag	biztos	ketes:jp_tanu_elter
+H1323	233	szakasz	I	
+H1323	233	bizonyossag	biztos	ketes:jp_tanu_elter
+H1323	234	szakasz	I	
+H1323	234	bizonyossag	biztos	ketes:jp_tanu_elter
+H1323	235	szakasz	I	
+H1323	235	bizonyossag	biztos	ketes:jp_tanu_elter
+H1323	236	szakasz	I	
+H1323	236	bizonyossag	biztos	ketes:jp_tanu_elter
+H1323	237	szakasz	I	
+H1323	237	bizonyossag	biztos	ketes:jp_tanu_elter
+H1323	238	szakasz	I	
+H1323	238	bizonyossag	biztos	ketes:jp_tanu_elter
+H1323	239	szakasz	I	
+H1323	239	bizonyossag	biztos	ketes:jp_tanu_elter
+H1323	240	szakasz	I	
+H1323	240	bizonyossag	biztos	ketes:jp_tanu_elter
+H1323	241	szakasz	I	
+H1323	241	bizonyossag	biztos	ketes:jp_tanu_elter
+H1323	242	szakasz	I	
+H1323	243	szakasz	I	
+H1323	244	szakasz	I	
+H1323	245	szakasz	I	
+H1323	246	szakasz	I	
+H1323	247	szakasz	I	
+H2095	1	utvonal	fej	tagolatlan
+H2685	1	utvonal	Haph'el/-	tagolatlan
+H2685	2	utvonal	Haph'el/-	tagolatlan
+H3899	30	szakasz	I	
+H3899	30	utvonal	fej	-/1/a
+H3899	30	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	31	szakasz	I	
+H3899	31	utvonal	fej	-/1/a
+H3899	31	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	32	szakasz	I	
+H3899	32	utvonal	fej	-/1/a
+H3899	32	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	33	szakasz	I	
+H3899	33	utvonal	fej	-/1/a
+H3899	33	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	34	szakasz	I	
+H3899	34	utvonal	fej	-/1/a
+H3899	34	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	35	szakasz	I	
+H3899	35	utvonal	fej	-/1/a
+H3899	35	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	36	szakasz	I	
+H3899	36	utvonal	fej	-/1/a
+H3899	36	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	37	szakasz	I	
+H3899	37	utvonal	fej	-/1/a
+H3899	37	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	38	szakasz	I	
+H3899	38	utvonal	fej	-/1/a
+H3899	38	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	39	szakasz	I	
+H3899	39	utvonal	fej	-/1/a
+H3899	39	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	40	szakasz	I	
+H3899	40	utvonal	fej	-/1/a
+H3899	40	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	41	szakasz	I	
+H3899	41	utvonal	fej	-/1/a
+H3899	41	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	42	szakasz	I	
+H3899	42	utvonal	fej	-/1/a
+H3899	42	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	43	szakasz	I	
+H3899	43	utvonal	fej	-/1/a
+H3899	43	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	44	szakasz	I	
+H3899	44	utvonal	fej	-/1/a
+H3899	44	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	45	szakasz	I	
+H3899	45	utvonal	fej	-/1/a
+H3899	45	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	46	szakasz	I	
+H3899	46	utvonal	fej	-/1/a
+H3899	46	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	47	szakasz	I	
+H3899	47	utvonal	fej	-/1/a
+H3899	47	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	48	szakasz	I	
+H3899	48	utvonal	fej	-/1/a
+H3899	48	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	49	szakasz	I	
+H3899	49	utvonal	fej	-/1/a
+H3899	49	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	50	szakasz	I	
+H3899	50	utvonal	fej	-/1/a
+H3899	50	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	51	szakasz	I	
+H3899	51	utvonal	fej	-/1/a
+H3899	51	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	52	szakasz	I	
+H3899	52	utvonal	fej	-/1/a
+H3899	52	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	53	szakasz	I	
+H3899	53	utvonal	fej	-/1/a
+H3899	53	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	54	szakasz	I	
+H3899	54	utvonal	fej	-/1/a
+H3899	54	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	55	szakasz	I	
+H3899	55	utvonal	fej	-/1/a
+H3899	55	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	56	szakasz	I	
+H3899	56	utvonal	fej	-/1/a
+H3899	56	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	57	szakasz	I	
+H3899	57	utvonal	fej	-/1/a
+H3899	57	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	58	szakasz	I	
+H3899	58	utvonal	fej	-/1/a
+H3899	58	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	59	szakasz	I	
+H3899	59	utvonal	fej	-/1/a
+H3899	59	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	60	szakasz	I	
+H3899	60	utvonal	fej	-/1/a
+H3899	60	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	61	szakasz	I	
+H3899	61	utvonal	fej	-/1/a
+H3899	61	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	62	szakasz	I	
+H3899	62	utvonal	fej	-/1/a
+H3899	62	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	63	szakasz	I	
+H3899	63	utvonal	fej	-/1/a
+H3899	63	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	64	szakasz	I	
+H3899	64	utvonal	fej	-/1/a
+H3899	64	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	65	szakasz	I	
+H3899	65	utvonal	fej	-/1/a
+H3899	65	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	66	szakasz	I	
+H3899	66	utvonal	fej	-/1/a
+H3899	66	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	67	szakasz	I	
+H3899	67	utvonal	fej	-/1/a
+H3899	67	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	68	szakasz	I	
+H3899	68	utvonal	fej	-/1/a
+H3899	68	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	69	szakasz	I	
+H3899	69	utvonal	fej	-/1/a
+H3899	69	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	70	szakasz	I	
+H3899	70	utvonal	fej	-/1/a
+H3899	70	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	71	szakasz	I	
+H3899	71	utvonal	fej	-/1/a
+H3899	71	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	72	szakasz	I	
+H3899	72	utvonal	fej	-/1/a
+H3899	72	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	73	szakasz	I	
+H3899	73	utvonal	fej	-/1/a
+H3899	73	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	74	szakasz	I	
+H3899	74	utvonal	fej	-/1/a
+H3899	74	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	75	szakasz	I	
+H3899	75	utvonal	fej	-/1/a
+H3899	75	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	76	szakasz	I	
+H3899	76	utvonal	fej	-/1/a
+H3899	76	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	77	szakasz	I	
+H3899	77	utvonal	fej	-/1/a
+H3899	77	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	78	szakasz	I	
+H3899	78	utvonal	fej	-/1/a
+H3899	78	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	79	szakasz	I	
+H3899	79	utvonal	fej	-/1/a
+H3899	79	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	80	szakasz	I	
+H3899	80	utvonal	fej	-/1/a
+H3899	80	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	81	szakasz	I	
+H3899	81	utvonal	fej	-/1/a
+H3899	81	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	82	szakasz	I	
+H3899	82	utvonal	fej	-/1/a
+H3899	82	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	83	szakasz	I	
+H3899	83	utvonal	fej	-/1/a
+H3899	83	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	84	szakasz	I	
+H3899	84	utvonal	fej	-/1/a
+H3899	84	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	85	szakasz	I	
+H3899	85	utvonal	fej	-/1/a
+H3899	85	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	86	szakasz	I	
+H3899	86	utvonal	fej	-/1/a
+H3899	86	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	87	szakasz	I	
+H3899	87	utvonal	fej	-/1/a
+H3899	87	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	88	szakasz	I	
+H3899	88	utvonal	fej	-/1/a
+H3899	88	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	89	szakasz	I	
+H3899	89	utvonal	fej	-/1/a
+H3899	89	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	90	szakasz	I	
+H3899	90	utvonal	fej	-/1/a
+H3899	90	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	91	szakasz	I	
+H3899	91	utvonal	fej	-/1/a
+H3899	91	bizonyossag	ketes:jp_tanu_elter	biztos
+H3899	92	szakasz	I	
+H3899	92	utvonal	fej	-/1/a
+H3899	92	bizonyossag	ketes:jp_tanu_elter	biztos
+H4449	1	utvonal	Pa'el/-	tagolatlan
+H4449	2	utvonal	Pa'el/-	tagolatlan
+H4449	3	utvonal	Pa'el/-	tagolatlan
+H4449	4	utvonal	Pa'el/-	tagolatlan
+H4449	5	utvonal	Pa'el/-	tagolatlan
+H5315	474	utvonal	fej	-/10
+H5315	474	csoport		+1
+H5315	474	csoport_jel		with
+H5315	474	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H5315	475	utvonal	fej	-/10
+H5315	475	csoport		+1
+H5315	475	csoport_jel		with
+H5315	475	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H5315	476	utvonal	fej	-/10
+H5315	476	csoport		+1
+H5315	476	csoport_jel		with
+H5315	476	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H5315	477	utvonal	fej	-/10
+H5315	477	csoport		+1
+H5315	477	csoport_jel		with
+H5315	477	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H5315	478	utvonal	fej	-/10
+H5315	478	csoport		+1
+H5315	478	csoport_jel		with
+H5315	478	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H5315	479	utvonal	fej	-/10
+H5315	479	csoport		+1
+H5315	479	csoport_jel		with
+H5315	479	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H5315	480	utvonal	fej	-/10
+H5315	480	csoport		+1
+H5315	480	csoport_jel		with
+H5315	480	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H5315	481	utvonal	fej	-/10
+H5315	481	csoport		+1
+H5315	481	csoport_jel		with
+H5315	481	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H5315	482	utvonal	fej	-/10
+H5315	482	csoport		+1
+H5315	482	csoport_jel		with
+H5315	482	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H5315	483	utvonal	fej	-/10
+H5315	483	csoport		+1
+H5315	483	csoport_jel		with
+H5315	483	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H5315	484	utvonal	fej	-/10
+H5315	484	csoport		+1
+H5315	484	csoport_jel		with
+H5315	484	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H5315	485	utvonal	fej	-/10
+H5315	485	csoport		+1
+H5315	485	csoport_jel		with
+H5315	485	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H5315	486	utvonal	fej	-/10
+H5315	486	csoport		+1
+H5315	486	csoport_jel		with
+H5315	486	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H5315	487	utvonal	fej	-/10
+H5315	487	csoport		+1
+H5315	487	csoport_jel		with
+H5315	487	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H5315	488	utvonal	fej	-/10
+H5315	488	csoport		+1
+H5315	488	csoport_jel		with
+H5315	488	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H5315	489	utvonal	fej	-/10
+H5315	489	csoport		+1
+H5315	489	csoport_jel		with
+H5315	489	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H5315	490	utvonal	fej	-/10
+H5315	490	csoport		+1
+H5315	490	csoport_jel		with
+H5315	490	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H5315	491	utvonal	fej	-/10
+H5315	491	csoport		+1
+H5315	491	csoport_jel		with
+H5315	491	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H5315	492	utvonal	fej	-/10
+H5315	492	csoport		+1
+H5315	492	csoport_jel		with
+H5315	492	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H5315	493	utvonal	fej	-/10
+H5315	493	csoport		+1
+H5315	493	csoport_jel		with
+H5315	493	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H5315	494	utvonal	fej	-/10
+H5315	494	csoport		+1
+H5315	494	csoport_jel		with
+H5315	494	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H5315	495	utvonal	fej	-/10
+H5315	495	csoport		+1
+H5315	495	csoport_jel		with
+H5315	495	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H5315	496	utvonal	fej	-/10
+H5315	496	csoport		+1
+H5315	496	csoport_jel		with
+H5315	496	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H5315	497	utvonal	fej	-/10
+H5315	497	csoport		+1
+H5315	497	csoport_jel		with
+H5315	498	utvonal	fej	-/10
+H5315	498	csoport		+1
+H5315	498	csoport_jel		with
+H5315	498	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H5315	499	utvonal	fej	-/10
+H5315	499	csoport		+1
+H5315	499	csoport_jel		with
+H5315	499	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H5473	3	szakasz	II	
+H5473	3	bizonyossag	biztos	ketes:jp_tanu_elter
+H5920	306	resz		I
+H5920	306	utvonal	fej	-/1/f
+H5920	307	resz		I
+H5920	307	utvonal	fej	-/1/f
+H5920	308	resz		I
+H5920	308	utvonal	fej	-/1/f
+H5920	309	resz		I
+H5920	309	utvonal	fej	-/1/f
+H5920	310	resz		I
+H5920	310	utvonal	fej	-/1/f
+H5920	311	resz		I
+H5920	311	utvonal	fej	-/1/f
+H5920	312	resz		I
+H5920	312	utvonal	fej	-/1/f
+H5920	313	resz		I
+H5920	313	utvonal	fej	-/1/f
+H5920	314	resz		I
+H5920	314	utvonal	fej	-/1/f
+H5920	315	resz		I
+H5920	315	utvonal	fej	-/1/f
+H5920	717	utvonal	fej	-/7/a
+H5920	718	utvonal	fej	-/7/a
+H5920	719	utvonal	fej	-/7/a
+H5920	720	utvonal	fej	-/7/a
+H5920	721	utvonal	fej	-/7/a
+H5920	722	utvonal	fej	-/7/a
+H5920	723	utvonal	fej	-/7/a
+H5920	724	utvonal	fej	-/7/a
+H5920	725	utvonal	fej	-/7/a
+H5920	726	utvonal	fej	-/7/a
+H5920	727	utvonal	fej	-/7/a
+H5920	728	utvonal	fej	-/7/a
+H5920	729	utvonal	fej	-/7/a
+H5920	730	utvonal	fej	-/7/a
+H5920	731	utvonal	fej	-/7/a
+H5920	732	utvonal	fej	-/7/a
+H5920	733	utvonal	fej	-/7/a
+H5920	734	utvonal	fej	-/7/a
+H5920	735	utvonal	fej	-/7/a
+H5920	736	utvonal	fej	-/7/a
+H5920	737	utvonal	fej	-/7/a
+H5920	738	utvonal	fej	-/7/a
+H5920	739	utvonal	fej	-/7/a
+H5920	740	utvonal	fej	-/7/a
+H5920	741	utvonal	fej	-/7/a
+H6302	1	utvonal	fej	tagolatlan
+H6302	2	utvonal	fej	tagolatlan
+H6638	3	utvonal	Qal/-	Hiph'il/-
+H6962	1	utvonal	fej	tagolatlan
+H7307	237	utvonal	fej	-/8
+H7307	237	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H7307	238	utvonal	fej	-/8
+H7307	238	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H7307	239	utvonal	fej	-/8
+H7307	239	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H7307	240	utvonal	fej	-/8
+H7307	240	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H7307	241	utvonal	fej	-/8
+H7307	241	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H7307	242	utvonal	fej	-/8
+H7307	242	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H7307	243	utvonal	fej	-/8
+H7307	243	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H7307	244	utvonal	fej	-/8
+H7307	244	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H7307	245	utvonal	fej	-/8
+H7307	245	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H7307	246	utvonal	fej	-/8
+H7307	246	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H7307	247	utvonal	fej	-/8
+H7307	247	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H7307	248	utvonal	fej	-/8
+H7307	248	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H7307	249	utvonal	fej	-/8
+H7307	249	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H7307	250	utvonal	fej	-/8
+H7307	250	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H7307	251	utvonal	fej	-/8
+H7307	251	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H7307	252	utvonal	fej	-/8
+H7307	252	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H7307	253	utvonal	fej	-/8
+H7307	253	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H7307	254	utvonal	fej	-/8
+H7307	254	bizonyossag	ketes:jp_tanu_sefaria	biztos
+H7307	255	utvonal	fej	-/8
+H7307	255	bizonyossag	ketes:jp_tanu_sefaria	biztos

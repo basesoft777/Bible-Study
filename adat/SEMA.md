@@ -3972,6 +3972,8 @@ kanonikus helyén áll (`CLAUDE.md`, „Ezt olvasd”); ez a lista az azonosít�
 | 49 | A BDB-hivatkozás előtt nem áll más könyv szava, angolul és magyarul (F240.L7) |
 | 50 | A BDB kiesett rokon nyelvi szavának helye jelölt, árva írásjel nincs, angolul és magyarul (F240.L8) |
 | 51 | Az új besoroló minden vizsgált jelöltsoron, a régivel egyezően (DT1028, F241r) |
+| 52 | Jelöletlen hamis BDB-szakaszhatár (K1, F241-KI23.21) |
+| 53 | Üres magyar BDB-cella csak névvel és okkal (K2, F241-KI23.21) |
 
 **CI-szabályok** (`.github/workflows/ellenorzes.yml`)
 
