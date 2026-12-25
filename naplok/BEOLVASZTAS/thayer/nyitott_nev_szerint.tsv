@@ -43,6 +43,7 @@ G2309	sz8	alaki:nevalak	Diodorus	Diodórosz	kapitányi döntés 2026-12-24: lati
 G2414	sz4	alaki:idezojel	'a Jelenések írója'	„a Jelenések írója”	kapitányi döntés 6.: név szerint kimarad, a glosszát változtatná	hu	nyitott	thj-01208
 G2476	sz6	heber_sorrend	נִצַּב עָמַד קוּם	קוּם עָמַד נִצַּב	vak ítélet: egyforma, nem az új alak a jobb	hu	nyitott	thj-01256
 G2532	sz17	alaki:nevalak	Lucian	Lukianosz	kapitányi döntés 2026-12-24: latin műcím része, a név a cím nyelvén marad	hu	nyitott	thj-01269
+G2671	sz2	angol_eliras	Verfiuchung	Verfluchung	az angol szakaszban a német „Verfiuchung” elírás bent marad (a magyar javítva); angol csere a kiadás utánra	en	nyitott	ang-01
 G2675	sz5	lexikon_hiany			a nyers lexikonban a „<” jel mögött még ez áll: „(csak szóköz)”; hiányzik az angolból és a magyarból is; új fordítás a kiadás utánra	hu+en	nyitott	lex-06
 G2882	sz2	jel			az angol rés nem rendelhető egyértelműen	en	nyitott	thj-03239
 G2882	sz2	jel	, ;	, […];	évszám esett ki, nem igehely (nyers lexikon: <DATE RANGE:146 B.C.>): az „igehely” mondat itt nem igaz; nyitva a kiadás utánra (kapitányi döntés, 2026-12-25)	hu	nyitott	thj-01425

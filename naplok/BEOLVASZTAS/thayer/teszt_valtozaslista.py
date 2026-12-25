@@ -224,7 +224,9 @@ def test_atemelt_darabszamok():
     assert len(lexikon) == 19 and len({(r['strong'], r['szakasz']) for r in lexikon}) == 14
     assert sorted((r['strong'], r['szakasz'], r['ok'].split(':')[0]) for r in lexikon if r['ok'].startswith(('FÉLREVEZETŐ', 'CSONKA'))) == [
         ('G0846', 'sz23', 'FÉLREVEZETŐ'), ('G3536', 'sz2', 'FÉLREVEZETŐ'), ('G3563', 'sz4', 'FÉLREVEZETŐ'), ('G4404', 'sz2', 'CSONKA')]
-    assert len(ny) - 19 == sum(r['allapot'] not in V.IRT + ('helyettesitett',) for r in sorok)
+    assert [(r['strong'], r['szakasz'], r['regi'], r['nyelv']) for r in ny if r['osztaly'] == 'angol_eliras'] == [
+        ('G2671', 'sz2', 'Verfiuchung', 'en')]
+    assert len(ny) - 20 == sum(r['allapot'] not in V.IRT + ('helyettesitett',) for r in sorok)
     terv = _lista('irhato_csereterv.tsv')
     assert len(terv) == sum(r['allapot'] in V.IRT and bool(r['regi']) for r in sorok)
     assert all(len(r['cella_hash']) == 40 for r in terv)

@@ -127,6 +127,10 @@ BESZURAS_KOZ = {'G4404': (('πρωισκοτίας', 'πρωι σκοτίας'),
 MERES_UT = 'naplok/BEOLVASZTAS/thayer/regi_proba_meres.tsv'
 # a 14 beszúrásnál a nyers lexikon „<” jele mögötti sima szöveget a konverzió és a beszúrás is eldobta: 19 hely, név szerint nyitva
 LEXIKON_HIANY_OK = 'a nyers lexikonban a „<” jel mögött még ez áll: „%s”; hiányzik az angolból és a magyarból is; új fordítás a kiadás utánra'
+# Angol oldali elírás, amelyet a lista csak a magyarban javít (az angol szöveget a csereterv nem írja); név szerint nyitva
+ANGOL_ELIRAS = dict(strong='G2671', szakasz='sz2', osztaly='angol_eliras', regi='Verfiuchung', uj='Verfluchung', nyelv='en',
+                    allapot='nyitott', azon='ang-01',
+                    ok='az angol szakaszban a német „Verfiuchung” elírás bent marad (a magyar javítva); angol csere a kiadás utánra')
 # (strong, a megelőző szöveg vége, hányadik) -> miért félrevezető vagy csonka a hely enélkül
 LEXIKON_HIANY_JELZES = {
     'G3536': 'FÉLREVEZETŐ: mintha Hérodotosz a „Νινευι Νινιος” szókapcsolatot írná',
@@ -1608,6 +1612,7 @@ def kimenetek(e):
                                 allapot='nyitott', azon='lex-%02d' % (len(lexikon) + 1),
                                 ok=(jelzes + '; ' if jelzes else '') + LEXIKON_HIANY_OK % (elveszett or '(csak szóköz)')))
     assert len(lexikon) == 19, len(lexikon)
+    lexikon.append(dict(ANGOL_ELIRAS))
     ki['nyitott_nev_szerint.tsv'] = tsv_bajt(
         'minden nem írható és nem átemelt sor', 'valtozaslista.tsv',
         ('strong', 'szakasz', 'osztaly', 'regi', 'uj', 'ok', 'nyelv', 'allapot', 'azon'),

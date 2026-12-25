@@ -6,6 +6,8 @@
 
 Nyers napló a VPS-en: `~/wt-ki23-4-javito.tmp/` (`zl_tiszta.log`, `zl_foltos.log`, `zl3_foltos.log`, `zl3_elotte.log`).
 
+**A 12. tétel (gyors kapu) a beírás ELŐTTI ágat mérte, nem a beírt állapotot:** a zárólista a `ref`-et klónozza. A beírt és foltozott fán az E2–E39 és az F244 még nem futott.
+
 ## 1. A bukott tételek
 | Tétel | Ok | Állapot |
 |---|---|---|
@@ -35,6 +37,9 @@ A kódot nem javítottam. A `LANCOK['thayer']` két mezője változna, más nem:
 - **Reprodukálás, a mai kóddal:** `python eszkozok/zarolista.py thayer --ref 5ed90c368 --alap e303e18a7 --csak 1.,2.` → „a jegyzéksor lenyomata nem készült el”. **Félrevezető üzenet:** a hibasor az utolsó kiírt sort, a hibátlannak látszó lenyomatot idézi, a valódi okot (az elutasított sorokat) nem.
 
 ## 3. Az alapon is ugyanúgy bukó tesztfájlok
+
+**Javítás (2026-12-25):** a `teszt_adatmero.py` és a `teszt_elszamolas.py` NEM ugyanúgy bukik. A zárólista itt csak egy kiírt sort vetett össze (folyamatjelzőt, ill. az utolsó hibát); a teljes hibasorok szerint a beírt állapoton új tételük is van (`naplok/F241_KI23_4_szal_jelentes.md` 5. pont). A többi 16 fájl összevetése változatlan.
+
 - `eszkozok/adatmero/teszt_adatmero.py`
 - `eszkozok/elszamolas/teszt_elszamolas.py`
 - `eszkozok/illesztes/teszt_illesztes.py`

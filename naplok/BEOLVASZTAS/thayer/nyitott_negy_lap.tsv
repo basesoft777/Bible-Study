@@ -1,5 +1,6 @@
 # GENERÁLT: naplok/BEOLVASZTAS/thayer/nyitott_negy_lap.py — kézzel nem szerkesztendő (D98)
 szint	lap	strong	szakasz	osztaly	regi	ok	nyelv
+szolista	HAMART-001	G2671	sz2	angol_eliras	Verfiuchung	az angol szakaszban a német „Verfiuchung” elírás bent marad (a magyar javítva); angol csere a kiadás utánra	en
 szolista	ANTROP-001	G4151	sz6	lexikon_hiany	-	a nyers lexikonban a „<” jel mögött még ez áll: „,”; hiányzik az angolból és a magyarból is; új fordítás a kiadás utánra	hu+en
 szolista	ANTROP-001	G4151	sz13	ures_zarojel	and sin, Gal 5:17, Gal 5:19, Gal 5:22; (); Rom 8:6; so in the	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
 szolista	ANTROP-001	G4152	sz7	ures_zarojel	of God: 1Co 2:15 (cf. 1Co 2:10-13,16>); (); ; Gal 6:1; οἶκος π	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en

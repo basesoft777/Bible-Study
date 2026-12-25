@@ -153,3 +153,10 @@ Angol: 201 kapun át (128 Filemon, 13 versszám, 60 pótlás), 103 átemelt (15 
 14. **B minta, a kapitány (D84 3. alapján):** ahol a Károli-szám már ott áll, a hely egyszer íródik ki, a Károli-szám elöl, pl. „2Móz 39:13 (Septuaginta-számozás: 36:20)”; a Thayer második zárójeles száma a cikkben nem ismétlődik, a szótár szövege nem változik. Az új ítéletek után is 26 hely: 25 tisztán összevonható (a teljes mondatrész a `mondatresz_uj` oszlopban), 1 név szerint nyitva: G3886:9 (a „27:43” nem önálló sor a táblában).
 
 **A gazda technikai döntése:** ahol a zárójeles második szám nem a célversre visz (G1577, G2298, G4679, G5428), az első szám a mérvadó, a második nem kap linket.
+
+## 7. Nyitott tételek a beírás előtt (2026-12-25)
+
+- **ANTROP-001, három nyitott hely, név szerint** (nyitva a kiadás utánra): G4151 sz6 (a nyers lexikonból egy vessző hiányzik), G4151 sz13 és G4152 sz7 (üres zárójel, a nyers forrásban is üres).
+- **HAMART-001, G2671 sz2:** az angol szakasz „Verfiuchung” elírása (`nyitott_nev_szerint.tsv`, `ang-01`).
+- **A beírt állapot új tesztbukásai, nincsenek javítva:** `teszt_adatmero.py` 1, `teszt_elszamolas.py` 2 + 79 tétel (`naplok/F241_KI23_4_szal_jelentes.md` 5. pont). Amíg ezekről nincs szó, a jelentés nem zárja le a listát.
+
