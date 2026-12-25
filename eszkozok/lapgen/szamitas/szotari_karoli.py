@@ -400,7 +400,7 @@ def _megfelelok(sz, sorok, motivum):
                      hely_szam))
 
 
-ROKON_PELDA = ('erőszak', 'erőszakosság')     # a jóváhagyott példa két alakja (s4.p14.modszer.pelda)
+ROKON_PELDA = ('erőszak', 'erőszakosság')     # a jóváhagyott példa két alakja (s4.p14.rokon_pelda)
 
 
 def _parhuzam(sz, sorok):

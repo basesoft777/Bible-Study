@@ -63,6 +63,18 @@ class N137_CsukottFelirat(unittest.TestCase):
 
 class N149_ModszerMondat(unittest.TestCase):
 
+    # a jóváhagyott mondat betűre; a két változat csak a zárójel példájában tér el
+    ELEJE = (
+        'A rejtett és a hamis párhuzam a Károli állandó magyar kulcsszavával mérhető: azzal a magyar szóval, '
+        'amely a szó motívumhelyeinek legalább felében ugyanabban a szótári alakban áll (legalább 3 helyen '
+        'álló szónál). Ilyen kulcsszava a motívum 4 szava közül 1 szónak van: sz: k0. A többi szónál egyetlen '
+        'szótári alak sem éri el ezt az arányt '
+    )
+    VEGE = (
+        ' itt külön számítanak), vagy a szó kevesebb mint 3 helyen áll, ezért azoknál a rejtett és a hamis '
+        'párhuzam ezzel a módszerrel nem mérhető; a magyar szavaik a 4.10. pontban állnak.'
+    )
+
     def _bevezeto(self, rokon_pelda):
         k = [types.SimpleNamespace(szavak=(0,), kulcsszavak=('k0',))]
         m = types.SimpleNamespace(szavak_szama=4, kulcsok=k, rejtett=(1,), hamis_szam=0, mogott=(), talalat=1,
@@ -72,13 +84,12 @@ class N149_ModszerMondat(unittest.TestCase):
             return kiiras(SK_md._bevezeto(_NY, 4, m, None, None, 10)).szoveg
 
     def test_a_peldaval(self):
-        self.assertIn('A többi szónál egyetlen szótári alak sem éri el ezt az arányt (a rokon alakok, például az '
-                      '»erőszak« és az »erőszakosság«, itt külön számítanak), vagy a szó kevesebb mint 3 helyen áll, '
-                      'ezért azoknál a rejtett és a hamis párhuzam ezzel a módszerrel nem mérhető', self._bevezeto(True))
+        self.assertTrue(self._bevezeto(True).startswith(
+            self.ELEJE + '(a rokon alakok, például az »erőszak« és az »erőszakosság«,' + self.VEGE + ' **Hamis'))
 
     def test_pelda_nelkul(self):
         t = self._bevezeto(False)
-        self.assertIn('(a rokon alakok itt külön számítanak), vagy a szó kevesebb mint 3 helyen áll, ezért', t)
+        self.assertTrue(t.startswith(self.ELEJE + '(a rokon alakok' + self.VEGE + ' **Hamis'))
         self.assertNotIn('erőszak', t)
 
     def test_a_pelda_csak_hamart_001_en(self):
