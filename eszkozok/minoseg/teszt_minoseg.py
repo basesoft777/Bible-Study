@@ -62,7 +62,10 @@ def repo(tmp, nev):
 def fut(gy, *argv):
     ki = io.StringIO()
     with redirect_stdout(ki), redirect_stderr(ki):
-        kod = minoseg.main(list(argv) + ['--gyoker', gy])
+        try:
+            kod = minoseg.main(list(argv) + ['--gyoker', gy])
+        except SystemExit as e:  # argparse
+            kod = e.code
     return kod, ki.getvalue()
 
 
@@ -130,6 +133,70 @@ def maculai(*szavak):
     """Próba-Macula: (vers, szó) párokból, soronként egy szó."""
     return 'xml_id\tref\tszo\tlemma\n' + ''.join('o%d1\tGEN %s!%d\t%s\t%s\n' % (i, v, i, w, w)
                                                 for i, (v, w) in enumerate(szavak, 1))
+
+
+def alapfajl(gy):
+    with io.open(os.path.join(gy, minoseg.ALAP_UT), encoding='utf-8') as f:
+        return f.read()
+
+
+def elfogadas(tmp):
+    """A `rogzit` elfogadása lánchoz és mérőhöz kötött: a meg nem nevezett bukás megállít, az alap nem változik."""
+    th = 'adat/thayer_szakaszok.tsv'
+    fej = 'strong\tsorszam\tszoveg\n'
+    regi_th = fej + 'G0001\t1\tλόγος\nG0002\t1\tλόγος\n'
+    uj_th = fej + 'G0001\t1\tλόγος ξξξ\nG0002\t1\tλόγος\n'
+
+    def proba(nev, mintas=('thayer',), masodik=None):
+        """A `thayer` lánc rontja a görög arányt; a `listak` lánc a BDB-t írja (vagy `masodik` a Thayer-táblát)."""
+        gy = uj_repo(tmp, nev, {th: regi_th})
+        valt(gy, th, uj_th if masodik is None else uj_th.replace('G0002\t1\tλόγος', 'G0002\t1\tλόγος.'))
+        naplo(gy, th + '\tG0001', lanc='thayer')
+        if masodik is None:
+            csere(gy, BDB, 'szöveg', 'uj')
+            naplo(gy, BDB + '\tH0001', lanc='listak')
+        else:
+            naplo(gy, th + '\tG0002', lanc=masodik)
+        for lanc in mintas:
+            fut(gy, 'minta', '--lanc', lanc)
+            itel(gy, lanc=lanc)
+        git(gy, 'add', '.')
+        git(gy, 'commit', '-qm', 'lancok')
+        return gy
+
+    def megall(nev, gy, argv, *kell):
+        elotte = alapfajl(gy)
+        kod, ki = fut(gy, 'rogzit', *argv)
+        var(nev, kod != 0 and alapfajl(gy) == elotte and all(k in ki for k in kell), '%d %s' % (kod, ki))
+
+    jo = ('--elfogad', 'thayer:M3', '--indok', '15 beszúrás')
+
+    gy = proba('e1')
+    megall('E1 (a): az idegen lánc M4-bukása megmarad', gy, jo, 'listak:M4', 'nem rögzíthető')
+    gy = proba('e2', mintas=('listak',))
+    megall('E2 (b): a meg nem nevezett mérő (thayer:M4) megmarad', gy, jo, 'thayer:M4', 'nem rögzíthető')
+
+    gy = proba('e3', mintas=('thayer', 'listak'))
+    megall('E3 (c): indok nélkül megáll', gy, ('--elfogad', 'thayer:M3'), '--indok')
+    megall('E3 (c): üres indokkal megáll', gy, ('--elfogad', 'thayer:M3', '--indok', '  '), '--indok')
+    megall('E3: a régi alak megáll, és kiírja a helyeset', gy, ('--elfogad', '15 beszúrás'), '--elfogad LÁNC:Mx', '--indok')
+    megall('E3: a régi alak `--indok` mellett sem megy', gy, ('--elfogad', 'minden', '--indok', 'x'), '--elfogad LÁNC:Mx')
+    megall('E3: `--indok` elfogadás nélkül megáll', gy, ('--indok', 'x'), '--elfogad')
+    megall('E3: nem bukó mérő megnevezése megáll', gy, jo + ('--elfogad', 'listak:M3'), 'listak:M3', 'nem bukik')
+
+    kod, ki = fut(gy, 'rogzit', *jo)
+    sorai = [s for s in alapfajl(gy).split('\n') if s.startswith('elfogadott_elteres')]
+    var('E4 (d): a jó hívás rögzít, csak a megnevezettet írja be; indok, nap, lánc, mérő visszakereshető',
+        kod == 0 and len(sorai) == 1 and sorai[0].startswith('elfogadott_elteres thayer:M3\t') and '15 beszúrás' in sorai[0]
+        and 'görög (Thayer)' in sorai[0] and 'ts=20' in sorai[0], ki + repr(sorai))
+    kod, ki = fut(gy, 'rogzit')
+    var('E4: a korábbi elfogadás az újrarögzítés után is az alapfájlban van',
+        kod == 0 and sorai and sorai[0] in alapfajl(gy), ki + alapfajl(gy))
+
+    gy = proba('e5', mintas=('thayer', 'listak'), masodik='listak')
+    megall('E5: közös táblánál az egyik lánc megnevezése nem elég', gy, jo, 'listak:M3', 'nem rögzíthető')
+    kod, ki = fut(gy, 'rogzit', '--elfogad', 'thayer:M3', '--elfogad', 'listak:M3', '--indok', 'mindkettő')
+    var('E5: mindkettő megnevezve rögzít', kod == 0, ki)
 
 
 def egesz_szo(tmp):
@@ -256,8 +323,8 @@ def ellenori_leletek(tmp):
     git(gy, 'commit', '-qm', 'romlas')
     kod, ki = fut(gy, 'rogzit')
     var('L8: a rogzit megtagadja a romlott adatot (1)', kod == 1 and 'naplón kívüli' in ki, ki)
-    kod, ki = fut(gy, 'rogzit', '--elfogad', 'független javítás a mainen')
-    var('L8: indokkal rögzíthető', kod == 0 and 'elfogadott_elteres: független javítás' in ki, ki)
+    kod, ki = fut(gy, 'rogzit', '--elfogad', 'lancon_kivul:M2', '--indok', 'független javítás a mainen')
+    var('L8: megnevezve, indokkal rögzíthető', kod == 0 and 'független javítás a mainen' in ki, ki)
 
     # 9: fejlécváltozás és táblatörlés naplózható
     gy = uj_repo(tmp, 'l9', {'adat/bdb_forras_javitas.tsv': 'strong\tsorszam\nH0001\t1\n'})
@@ -275,7 +342,7 @@ def ellenori_leletek(tmp):
     naplo(gy, BDB + '\tH0001')
     git(gy, 'add', '.')
     git(gy, 'commit', '-qm', 'lanc')
-    fut(gy, 'rogzit', '--elfogad', 'a lánc beolvadt')
+    fut(gy, 'rogzit', '--elfogad', 'proba:M4', '--indok', 'a lánc beolvadt')
     csere(gy, BDB, 'szöveg', 'megint')
     kod, ki = fut(gy, 'ellenoriz', '--lanc', 'proba')
     var('L10: az alap előtti napló nem érvényes', 'M2 bájtazonosság: HIBA' in ki, ki)
@@ -469,6 +536,7 @@ def main():
         kod, ki = fut(gy, 'rogzit')
         var('rogzit nem rögzít eltérő adaton (2)', kod == 2, ki)
 
+        elfogadas(tmp)
         ellenori_leletek(tmp)
         egesz_szo(tmp)
         atemelt_szorend(tmp)

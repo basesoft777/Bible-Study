@@ -12,7 +12,7 @@ Kilépési kód: 0 = minden mérce teljesül · 1 = sérül (vagy a vak minta hi
 
 ## Menet egy láncnál
 
-1. A lánc előtt, ha a main mért adata a rögzítés óta lánctól függetlenül változott: `rogzit`. Ha a régi alaphoz képest valamelyik mérce sérül, csak `--elfogad "indok"`-kal rögzít.
+1. A lánc előtt, ha a main mért adata a rögzítés óta lánctól függetlenül változott: `rogzit`. Ha a régi alaphoz képest valamelyik mérce sérül, csak akkor rögzít, ha minden bukás minden lánca és mérője meg van nevezve: `rogzit --elfogad thayer:M3 --indok "…"` (ismételhető; a naplóval nem fedett bukás és minden M2 lánca `lancon_kivul`). A meg nem nevezett bukás megállít, az alapfájl nem változik.
 2. A lánc naplót ír: `naplok/BEOLVASZTAS/<lánc>/*.tsv`.
 3. `minta --lanc <lánc> --iro <író>`: a `vak_<lánc>.tsv` `itelet` (`jo` / `hiba`) és `itelo` mezőjét nem az író tölti ki.
 4. `ellenoriz --lanc <lánc>`. Ha a lánc a minta után még ír, a mintát törölni és újrasorsolni kell.
