@@ -82,10 +82,8 @@ import argparse
 import contextlib
 import os
 import re
-import shutil
 import subprocess
 import sys
-import tempfile
 import time
 
 if hasattr(sys.stdout, 'reconfigure'):
@@ -1145,9 +1143,8 @@ TMP_KONYVTAR = None   # a lépések ideiglenes könyvtára (a main() állítja b
 
 
 def ideiglenes_konyvtar():
-    """A futás saját ideiglenes könyvtára; a helyet az `eszkozok/ideiglenes_hely.py` dönti el (a szabály és a mérés ott). A pid a
-    névben áll: a takarítás ebből látja, hogy él-e a gazdája."""
-    return tempfile.mkdtemp(prefix='push_elott_%d_' % os.getpid(), dir=ideiglenes_hely.kis_hely())
+    """A futás saját, jelölt ideiglenes könyvtára; a helyet az `eszkozok/ideiglenes_hely.py` dönti el (a szabály és a mérés ott)."""
+    return ideiglenes_hely.sajat_konyvtar(ideiglenes_hely.kis_hely())
 
 
 def nagy_ideiglenes(tmp, mappak=None):
@@ -1158,13 +1155,32 @@ def nagy_ideiglenes(tmp, mappak=None):
     for mappa in mappak or ideiglenes_hely.MAPPAK:
         if not os.path.isdir(mappa):
             continue
-        elemek, sajat_nev = dict(ideiglenes_hely.felmer_tarazva(mappa)), None
+        sajat_nev = None
+        try:
+            elemek = dict(ideiglenes_hely.felmer_tarazva(mappa))
+        except OSError as exc:
+            print('FIGYELEM ideiglenes hely: %s nem listázható, a nagy elemek nem ellenőrizhetők (%s).' % (mappa, exc))
+            elemek = {}
         if os.path.normcase(os.path.dirname(os.path.abspath(tmp))) == os.path.normcase(os.path.abspath(mappa)):
             sajat_nev = os.path.basename(tmp)
             elemek[sajat_nev] = ideiglenes_hely.elem_adat(tmp)[0]   # a sajátot frissen mérjük
         for nev, meret in ideiglenes_hely.nagy_elemek(elemek):
             (sajat if nev == sajat_nev else mas).append(ideiglenes_hely.nagy_uzenet(mappa, nev, meret))
     return sajat, mas
+
+
+def nagy_ellenorzes(fut, lepes_eredmeny, tmp, mappak=None):
+    """A nagy elemek kiírása a zöld jegyzés ELŐTT: a saját nagy elem HIBA, és a futás egyik lépése sem lehet zöld (nem tudni, melyik
+    hagyta ott), különben a `--reszleges` javítás nélkül átengedné."""
+    sajat, mas = nagy_ideiglenes(tmp, mappak)
+    for u in sajat:
+        print('HIBA     ideiglenes hely: %s' % u)
+        fut.hibas.append(('ideiglenes hely', 1))
+    if sajat:
+        for l in lepes_eredmeny:
+            lepes_eredmeny[l] = False
+    for u in mas:
+        print('FIGYELEM ideiglenes hely (más folyamaté): %s' % u)
 
 
 class Futas:
@@ -1616,6 +1632,8 @@ def kapu(args):
     elif args.reszleges and lapgen_teszt_kell(fajlok, alap=alap, fej=fej):
         print('KIHAGYVA F251 lapgen-tesztsor (részleges mód: az utolsó zöld tesztsor óta a lapot érintő fájl nem változott)')
 
+    nagy_ellenorzes(fut, lepes_eredmeny, tmp)
+
     # F223: a zöld jegyzés frissítése (csak tiszta fán, nem `--lepes` futás után): a rendben lefutott lépés a mostani fejen
     # zöld, a bukott lépés jegyzése törlődik, a kihagyotté marad
     if zold_ut and not args.lepes and not args.gyors and not nem_commitolt:
@@ -1626,13 +1644,10 @@ def kapu(args):
             print('FIGYELEM: a zöld jegyzés nem menthető (%s): %s' % (zold_ut, exc))
 
     generalt_nezetek.visszaallit(generalt_kep, ROOT)   # F217: a munkapéldány generált fájljai az eredeti állapotra
-    sajat_nagy, mas_nagy = nagy_ideiglenes(tmp)
-    for u in sajat_nagy:
-        print('HIBA     ideiglenes hely: %s' % u)
-        fut.hibas.append(('ideiglenes hely', 1))
-    for u in mas_nagy:
-        print('FIGYELEM ideiglenes hely (más folyamaté): %s' % u)
-    shutil.rmtree(tmp, ignore_errors=True)
+    try:
+        ideiglenes_hely.torol_sajat(tmp)
+    except (OSError, ValueError) as exc:
+        print('FIGYELEM ideiglenes hely: a futás könyvtára nem törölhető teljesen: %s (%s)' % (tmp, exc))
     print()
     if fut.hibas:
         print('HIBA: %d bukott lépés: %s' % (len(fut.hibas), '; '.join(n for n, _ in fut.hibas)))

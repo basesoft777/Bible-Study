@@ -7,21 +7,22 @@ ideiglenes_hely.py -- hová kerüljenek a tesztek és a kapuk apró ideiglenes f
 
 A szabály (csak Windowson; Linuxon, a CI-ben és a VPS-en a rendszer alapértelmezése marad, a modul ott semmit nem dönt és nem töröl):
   1. Két C:-s (SSD) mappa van: a `~/.pardes/tmp` az apró ideiglenes fájloké, a `~/.pardes/claude-tmp` a Claude Code-é (a Bash-eszköz a
-     CLAUDE_CODE_TMPDIR-ből a TEMP-et és a TMP-t is felülírja, ezért a modul az örökölt TMP-t nem veszi figyelembe). A kapu a
-     `~/.pardes/tmp`-t kapja, ha a C: szabad helye legalább 8 GB ÉS a két mappa mérete együtt legfeljebb 4 GB; különben a D:-s
-     `D:/Claude/tmp`-t, egy sor kiírt okkal. A méret 5 percig gyorsítótárazott (`<mappa>_meret.json`).
+     CLAUDE_CODE_TMPDIR-ből a TEMP-et és a TMP-t is felülírja, ezért a modul az örökölt TMP-t nem veszi figyelembe). A push előtti kapu
+     könyvtára a `~/.pardes/tmp`-ben készül, ha a C: szabad helye legalább 8 GB ÉS a két mappa mérete együtt legfeljebb 4 GB; különben
+     (vagy ha a mappa nem listázható, nem írható) a D:-s `D:/Claude/tmp`-ben, kiírt okkal. Csak a kapu könyvtára megy át a D:-re: a
+     `claude-tmp`-t (CLAUDE_CODE_TMPDIR) és a kapun kívül indított teszteket ez nem állítja át, azokat kézzel kell. Ha a D: sem
+     írható, a rendszer alapértelmezése marad (ez a C:-n lehet), hangos FIGYELEM-mel. A méret 5 percig gyorsítótárazott
+     (`<mappa>_meret.json`). Ha a felhasználói könyvtár (USERPROFILE) nem abszolút út, a modul hibával megáll.
   2. Nagy másolat (repóklón, munkafa, adatbázis) csak a D:-re való. A két mappa 300 MB-nál nagyobb eleme hiba: a `--kapu` megnevezi, és
-     1-gyel lép ki; a `push_elott.py` a saját nagy könyvtárára HIBA-t, a más folyamatéra FIGYELEM-sort ad (más ottfelejtett klónja ne
-     állítsa meg a pusht).
-  3. Takarítás: csak ebben a két mappában, csak 12 óránál régebbi elem (a benne lévő legfrissebb módosítás számít), és csak:
-     a) a közvetlen, `tmp*` és `push_elott_*` nevű elem, ha nem tartozik hozzá élő folyamat: a névbe írt pid nem él, a futó
-        folyamatok parancssora nem említi, és az elem átnevezhető (nyitott fájl vagy munkakönyvtár mellett a Windows nem engedi);
-     b) a `claude-tmp/claude/<projekt>/<session-azonosító>` mappa (a `tasks` kimenetei), ha a session biztosan halott: nincs élő
-        folyamata (`~/.claude/sessions/*.json`), és az átirata sincs meg (`~/.claude/projects/*/<azonosító>.jsonl`), tehát nem is
-        folytatható. Ezen felül az a) feltételei is állnak.
-     Minden más régi elem (folytatható session, a `claude/s/<szám>` scratchpad, amelyből a session nem olvasható ki) marad, és a
-     takarítás csak kiírja. Ha a folyamatlista nem olvasható, nincs törlés. Hivatkozást (junction, symlink) nem követ; a törölt
-     mappában lévőnek csak a hivatkozása szűnik meg. Más mappához (AppData/Local/Temp, D:) nem nyúl.
+     1-gyel lép ki; a `push_elott.py` a saját nagy könyvtárára HIBA-t (ilyenkor a futás lépései nem kapnak zöld jegyzést), a más
+     folyamatéra FIGYELEM-sort ad (más ottfelejtett klónja ne állítsa meg a pusht).
+  3. Takarítás: név és kor alapján semmi nem törlődik, csak kiíródik. Törölni csak a kapu saját könyvtárát lehet: a neve
+     `pardes_kapu_<azonosító>`, és a benne lévő jelölő (`.pardes_kapu.json`) ugyanazt az azonosítót viseli. A futás a végén a sajátját
+     törli. Megszakadt futás maradékát a következő futás törli, de csak a `~/.pardes/tmp` közvetlen elemét, és csak ha a gép a futás
+     kezdete után (legalább egy órával) újraindult, és a jelölő pidje sem él. Újraindítás nélkül a kapu halála nem elég: az elindított
+     gyereke (pl. egy bash) még dolgozhat a könyvtárban, és ezt a Windows nem mutatja meg. Minden kétes eset marad: hiányzó, hibás
+     vagy másolt jelölő, más gép, élő vagy újrahasznosult pid. Hivatkozást (junction, symlink) nem követ, a törölt könyvtárban csak
+     magát a hivatkozást szünteti meg. A `claude-tmp`-ből és más mappából (AppData/Local/Temp, D:) soha nem töröl.
   4. A hely más meghajtón lehet, mint a munkafa (C:, ill. D:), ezért ideiglenes fájlból a repóhoz képest `os.path.relpath`-ot képezni
      nem szabad (ValueError; minta: `general.py` `kiirt_ut`). Mérve (2026-12-24, munkafa a D:-n, hely a C:-n): a `push_elott.py`
      minden tesztfájlja zöld, ezért egy lépés sem kap a repó meghajtóján külön könyvtárat.
@@ -33,15 +34,15 @@ Használat:
 """
 
 import argparse
-import glob
 import json
 import os
-import re
 import shutil
+import socket
 import stat
-import subprocess
 import sys
+import tempfile
 import time
+import uuid
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -50,23 +51,33 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 GB = 1024 ** 3
 MB = 1024 ** 2
-KIS_MAPPA = os.path.join(os.path.expanduser('~'), '.pardes', 'tmp')
-CLAUDE_MAPPA = os.path.join(os.path.expanduser('~'), '.pardes', 'claude-tmp')
+
+
+def _windows():
+    return os.name == 'nt'
+
+
+def otthon():
+    """A felhasználói könyvtár. Windowson nem abszolút útnál megáll: a relatív hely a munkakönyvtárban jönne létre."""
+    ut = os.path.expanduser('~')
+    if _windows() and not (os.path.isabs(ut) and os.path.splitdrive(ut)[0]):
+        raise SystemExit('HIBA ideiglenes hely: a felhasználói könyvtár nem abszolút út (%r): állítsd be a USERPROFILE változót.' % ut)
+    return ut
+
+
+KIS_MAPPA = os.path.join(otthon(), '.pardes', 'tmp')
+CLAUDE_MAPPA = os.path.join(otthon(), '.pardes', 'claude-tmp')
 MAPPAK = (KIS_MAPPA, CLAUDE_MAPPA)
-CLAUDE_ADAT = os.path.join(os.path.expanduser('~'), '.claude')
 VISSZAESES = 'D:' + os.sep + os.path.join('Claude', 'tmp')
 MIN_SZABAD = 8 * GB
 MAX_MERET = 4 * GB
 NAGY_ELEM = 300 * MB
 KOR_MP = 12 * 3600
 GYORSITOTAR_MP = 300
-ELOTAG = re.compile(r'^(?:tmp|push_elott_)')
-SESSION_NEV = re.compile(r'^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$')
-PID_NEV = re.compile(r'^push_elott_(\d+)_[a-z0-9_]{8}$')   # a push_elott.py a pidjét a névbe írja
-
-
-def _windows():
-    return os.name == 'nt'
+ELOTAGOK = ('tmp', 'push_elott_')   # a kiírt (soha nem törölt) régi elemek neve
+SAJAT_ELOTAG = 'pardes_kapu_'
+JELOLO = '.pardes_kapu.json'
+UJRAINDULAS_TARTALEK_MP = 3600   # óraállítás ellen
 
 
 def hivatkozas(ut):
@@ -189,7 +200,11 @@ def kis_hely(mappa=None, visszaeses=None, szabad_fn=None, meret_fn=None, windows
         cel = visszaeses
     except OSError:
         cel = None
-    kiir('FIGYELEM ideiglenes hely: %s helyett %s: %s.' % (mappa, cel or 'a rendszer alapértelmezése', ok))
+    if cel:
+        kiir('FIGYELEM ideiglenes hely: %s helyett %s: %s. Csak a kapu könyvtára megy át, a CLAUDE_CODE_TMPDIR nem.' % (mappa, cel, ok))
+    else:
+        kiir('FIGYELEM!!! ideiglenes hely: %s nem használható: %s; a D:-s visszaesés (%s) SEM írható. A rendszer alapértelmezése marad (%s), '
+             'ez a C:-t tovább töltheti: szabadíts fel helyet.' % (mappa, ok, visszaeses, tempfile.gettempdir()))
     return cel
 
 
@@ -204,118 +219,159 @@ def nagy_uzenet(mappa, nev, meret):
 
 
 # ---------------------------------------------------------------------------
-# takarítás
+# a kapu saját könyvtára és a takarítás
 # ---------------------------------------------------------------------------
 
-def parancssorok():
-    """A futó folyamatok parancssorai egy szövegben, kisbetűvel; None, ha nem olvasható."""
+def sajat_konyvtar(hely=None, visszaeses=None, kiir=print):
+    """Új, jelölt könyvtár a `hely` alatt (None: a rendszer alapértelmezése). Ha ott nem hozható létre, a visszaesésben."""
+    azon = uuid.uuid4().hex
+    hely = hely or tempfile.gettempdir()
     try:
-        r = subprocess.run(['powershell.exe', '-NoProfile', '-NonInteractive', '-Command',
-                            '[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-CimInstance Win32_Process | ForEach-Object { $_.CommandLine }'],
-                           capture_output=True, encoding='utf-8', errors='replace', timeout=90)
-    except (OSError, subprocess.SubprocessError):
+        return _letrehoz(os.path.join(os.path.abspath(hely), SAJAT_ELOTAG + azon), azon)
+    except OSError as exc:
+        if not _windows():
+            raise
+        visszaeses = visszaeses or VISSZAESES
+        kiir('FIGYELEM ideiglenes hely: %s helyett %s: nem írható (%s).' % (hely, visszaeses, exc))
+        os.makedirs(visszaeses, exist_ok=True)
+        azon = uuid.uuid4().hex
+        return _letrehoz(os.path.join(visszaeses, SAJAT_ELOTAG + azon), azon)
+
+
+def _letrehoz(ut, azon):
+    os.mkdir(ut, 0o700)
+    with open(os.path.join(ut, JELOLO), 'x', encoding='utf-8') as f:
+        json.dump({'azonosito': azon, 'pid': os.getpid(), 'gep': socket.gethostname(), 'kezdet': time.time()}, f)
+    return ut
+
+
+def jelolo(ut):
+    """A könyvtár jelölője, ha az a könyvtár saját, érvényes jelölője; különben None."""
+    nev, j = os.path.basename(ut), os.path.join(ut, JELOLO)
+    try:
+        if hivatkozas(ut) or hivatkozas(j) or not stat.S_ISREG(os.lstat(j).st_mode):
+            return None
+        with open(j, encoding='utf-8') as f:
+            d = json.load(f)
+    except (OSError, ValueError):
         return None
-    return r.stdout.lower() if r.returncode == 0 and r.stdout.strip() else None
+    if not isinstance(d, dict) or not isinstance(d.get('azonosito'), str) or nev != SAJAT_ELOTAG + d['azonosito']:
+        return None
+    if type(d.get('pid')) is not int or d['pid'] <= 0 or type(d.get('kezdet')) not in (int, float):
+        return None
+    return d
 
 
-def session_halott(azon, claude_adat=None, pid_el=None):
-    """Igaz, ha a session biztosan halott: nincs élő folyamata, és az átirata sincs meg. Kétes esetben hamis."""
-    claude_adat = claude_adat or CLAUDE_ADAT
-    jegyek, projektek = os.path.join(claude_adat, 'sessions'), os.path.join(claude_adat, 'projects')
-    if not (os.path.isdir(jegyek) and os.path.isdir(projektek)) or glob.glob(os.path.join(projektek, '*', azon + '*')):
-        return False
-    for ut in glob.glob(os.path.join(jegyek, '*.json')):
-        try:
-            with open(ut, encoding='utf-8') as f:
-                d = json.load(f)
-            if d.get('sessionId') == azon and (pid_el or _pid_el)(d.get('pid')):
-                return False
-        except (OSError, ValueError, AttributeError):
-            return False   # olvashatatlan jegy: nem dönthető el
-    return True
+def biztosan_halott(pid):
+    """Igaz, ha ezen a Windowson most nincs ilyen pidű futó folyamat. Minden más (jogosultsági vagy ismeretlen hiba) hamis."""
+    import ctypes
+    from ctypes import wintypes
+    k = ctypes.WinDLL('kernel32', use_last_error=True)
+    k.OpenProcess.restype = wintypes.HANDLE
+    k.OpenProcess.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
+    k.GetExitCodeProcess.argtypes = (wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD))
+    k.CloseHandle.argtypes = (wintypes.HANDLE,)
+    h = k.OpenProcess(0x1000, False, pid)   # PROCESS_QUERY_LIMITED_INFORMATION
+    if not h:
+        return ctypes.get_last_error() == 87   # ERROR_INVALID_PARAMETER: nincs ilyen pid
+    try:
+        kod = wintypes.DWORD()
+        return bool(k.GetExitCodeProcess(h, ctypes.byref(kod))) and kod.value != 259   # STILL_ACTIVE
+    finally:
+        k.CloseHandle(h)
 
 
-def _pid_el(pid):
-    import gepsor
-    return gepsor.folyamat(pid)[0]
+def gep_indulasa():
+    """A gép utolsó indulásának ideje (epoch mp). A gyorsindítás nem számít újraindulásnak: ekkor a maradék marad."""
+    import ctypes
+    fv = ctypes.WinDLL('kernel32').GetTickCount64
+    fv.restype = ctypes.c_ulonglong
+    return time.time() - fv() / 1000.0
 
 
-def _torol(ut):
-    """Törlés a csak olvasható fájlokkal (git-objektumok) együtt; a hivatkozás célja érintetlen."""
+def torol_sajat(ut):
+    """A jelölt saját könyvtár törlése; a jelölő marad utoljára, hogy a félbemaradt törlés maradéka is felismerhető legyen. Jelölő
+    nélkül nem nyúl hozzá (ValueError). A csak olvasható fájlt (git-objektum) is törli; a hivatkozás célja érintetlen."""
+    if jelolo(ut) is None:
+        raise ValueError('nincs érvényes saját jelölője: %s' % ut)
+
     def ujra(fv, hibas, _):
         if not hivatkozas(hibas):
-            os.chmod(hibas, stat.S_IWRITE | stat.S_IREAD)
+            os.chmod(hibas, stat.S_IWRITE | stat.S_IREAD | (stat.S_IEXEC if os.path.isdir(hibas) else 0))
         fv(hibas)
-    if os.path.isdir(ut):
-        shutil.rmtree(ut, onexc=ujra) if sys.version_info >= (3, 12) else shutil.rmtree(ut, onerror=ujra)
-    else:
-        os.chmod(ut, stat.S_IWRITE | stat.S_IREAD)
-        os.remove(ut)
+    for nev in os.listdir(ut):
+        e = os.path.join(ut, nev)
+        if nev == JELOLO:
+            continue
+        if hivatkozas(e):
+            os.unlink(e)
+        elif os.path.isdir(e):
+            shutil.rmtree(e, onexc=ujra) if sys.version_info >= (3, 12) else shutil.rmtree(e, onerror=ujra)
+        else:
+            try:
+                os.remove(e)
+            except PermissionError:
+                ujra(os.remove, e, None)
+    os.remove(os.path.join(ut, JELOLO))
+    os.rmdir(ut)
 
 
-def takarit(mappa=None, most=None, pid_el=None, parancssor_fn=None, halott_fn=None, szaraz=False, windows=None, kiir=print):
-    """A 3. szabály szerinti törlés egy mappában (alap: mindkettőben); a törölt elemek relatív útjait adja vissza."""
+def takarit(mappa=None, most=None, halott_fn=None, indulas=None, szaraz=False, windows=None, kiir=print):
+    """A 3. szabály szerinti törlés egy mappában; alapesetben a KIS_MAPPA-ban, a CLAUDE_MAPPA-ban csak kiírás. A törölt nevek."""
     if not (_windows() if windows is None else windows):
         return []
     if mappa is None:
-        return [n for m in MAPPAK for n in takarit(m, most, pid_el, parancssor_fn, halott_fn, szaraz, windows, kiir)]
-    most = time.time() if most is None else most
-    pid_el, halott_fn = pid_el or _pid_el, halott_fn or session_halott
-    if not os.path.isdir(mappa) or hivatkozas(mappa):
+        _regiek_kiirasa(CLAUDE_MAPPA, most, kiir)
+        mappa = KIS_MAPPA
+    _regiek_kiirasa(mappa, most, kiir)
+    torolt = []
+    try:
+        if not os.path.isdir(mappa) or hivatkozas(mappa):
+            return []
+        nevek = sorted(n for n in os.listdir(mappa) if n.startswith(SAJAT_ELOTAG))
+    except OSError:
+        return []   # a _regiek_kiirasa már jelezte
+    if not nevek:
         return []
-    jeloltek, ketes = [], []
-    for rel in elemek_nevei(mappa):
-        ut, nev = os.path.join(mappa, rel), os.path.basename(rel)
-        claude = rel != nev
-        try:
-            if hivatkozas(ut) or not (claude or ELOTAG.match(nev)):
-                continue
-            if most - os.lstat(ut).st_mtime <= KOR_MP:
-                continue   # olcsó előszűrés, a részfa bejárása előtt
-            meret, friss = elem_adat(ut)
-        except OSError:
-            continue
-        if most - friss <= KOR_MP:
-            continue
-        if claude and not (SESSION_NEV.match(nev) and halott_fn(nev)):
-            ketes.append(rel)
-            continue
-        m = PID_NEV.match(nev)
-        if not (m and pid_el(int(m.group(1)))):
-            jeloltek.append((rel, meret))
-    if ketes:
-        kiir('Ideiglenes hely (%s): %d régi elem marad, mert a session folytatható vagy nem dönthető el: %s%s'
-             % (mappa, len(ketes), ', '.join(ketes[:5]), ' …' if len(ketes) > 5 else ''))
-    if not jeloltek:
-        return []
-    futok = (parancssor_fn or parancssorok)()
-    if futok is None:
-        kiir('FIGYELEM ideiglenes hely: a folyamatlista nem olvasható, nincs takarítás (%d jelölt).' % len(jeloltek))
-        return []
-    torolt, bajt, maradt = [], 0, 0
-    for nev, meret in jeloltek:
-        if os.path.basename(nev).lower() in futok:
-            maradt += 1
-            continue
+    indulas = gep_indulasa() if indulas is None else indulas
+    marad = 0
+    for nev in nevek:
         ut = os.path.join(mappa, nev)
-        if not szaraz:
-            uj = os.path.join(mappa, 'tmp_torles_%d_%s' % (os.getpid(), os.path.basename(nev)))
-            try:
-                os.rename(ut, uj)   # nyitott fájl vagy munkakönyvtár: a Windows elutasítja
-            except OSError:
-                maradt += 1
-                continue
-            try:
-                _torol(uj)
-            except OSError as exc:
-                kiir('FIGYELEM ideiglenes hely: nem törölhető teljesen: %s (%s)' % (uj, exc))
-                maradt += 1
-                continue
-        torolt.append(nev)
-        bajt += meret
-    kiir('Ideiglenes hely takarítása (%s): %d elem %s, %d MB; %d használatban maradt.'
-         % (mappa, len(torolt), 'törölhető' if szaraz else 'törölve', bajt // MB, maradt))
+        d = jelolo(ut)
+        if (d is None or d.get('gep') != socket.gethostname() or indulas <= d['kezdet'] + UJRAINDULAS_TARTALEK_MP
+                or not (halott_fn or biztosan_halott)(d['pid'])):
+            marad += 1
+            continue
+        try:
+            if not szaraz:
+                torol_sajat(ut)
+            torolt.append(nev)
+        except (OSError, ValueError) as exc:
+            marad += 1
+            kiir('FIGYELEM ideiglenes hely: nem törölhető teljesen: %s (%s)' % (ut, exc))
+    if torolt:
+        kiir('Ideiglenes hely takarítása (%s): %d megszakadt kapufutás könyvtára %s: %s; %d marad (futó vagy nem dönthető el).'
+             % (mappa, len(torolt), 'törölhető' if szaraz else 'törölve', ', '.join(torolt), marad))
     return torolt
+
+
+def _regiek_kiirasa(mappa, most, kiir):
+    """Egy sor a 12 óránál régebbi, felismert nevű vagy sessionhöz tartozó elemekről; semmit nem töröl."""
+    most, regiek = time.time() if most is None else most, []
+    try:
+        if not os.path.isdir(mappa) or hivatkozas(mappa):
+            return
+        for rel in elemek_nevei(mappa):
+            try:
+                if (rel != os.path.basename(rel) or rel.startswith(ELOTAGOK)) and most - os.lstat(os.path.join(mappa, rel)).st_mtime > KOR_MP:
+                    regiek.append(rel)
+            except OSError:
+                continue
+    except OSError as exc:
+        kiir('FIGYELEM ideiglenes hely: %s nem listázható (%s).' % (mappa, exc))
+        return
+    if regiek:
+        kiir('Ideiglenes hely (%s): %d régi elem, a kapu nem törli: %s%s' % (mappa, len(regiek), ', '.join(regiek[:5]), ' …' if len(regiek) > 5 else ''))
 
 
 def main(argv=None):
@@ -330,7 +386,11 @@ def main(argv=None):
     if args.takarit:
         takarit(szaraz=args.szaraz)
         return 0
-    elemek = {m: felmer(m) for m in MAPPAK if os.path.isdir(m)}
+    try:
+        elemek = {m: felmer(m) for m in MAPPAK if os.path.isdir(m)}
+    except OSError as exc:
+        print('HIBA     ideiglenes hely: nem listázható, ezért nem ellenőrizhető (%s)' % exc)
+        return 1
     nagyok = [(m, n, b) for m, e in elemek.items() for n, b in nagy_elemek(e)]
     for m, n, b in nagyok:
         print('HIBA     ideiglenes hely: %s' % nagy_uzenet(m, n, b))
@@ -338,7 +398,7 @@ def main(argv=None):
         if not nagyok:
             print('RENDBEN  ideiglenes hely: nincs nagy elem (%s)' % ', '.join(MAPPAK))
         return 1 if nagyok else 0
-    print('C: szabad: %.1f GB' % (shutil.disk_usage(os.path.expanduser('~')).free / GB))
+    print('C: szabad: %.1f GB' % (shutil.disk_usage(otthon()).free / GB))
     for m, e in elemek.items():
         print('%s: %d elem, %d MB' % (m, len(e), sum(e.values()) // MB))
     print('Hely: %s' % kis_hely())

@@ -7,8 +7,11 @@ mappaméret, az óra és a folyamatlista injektált; a valódi lemezt nem tölti
 Futtatás: python eszkozok/teszt_ideiglenes_hely.py
 """
 
+import inspect
+import json
 import os
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
@@ -77,6 +80,24 @@ class HelyTeszt(Alap):
             f.write('nem könyvtár')
         self.assertIsNone(self.hely(0, 0))
         self.assertEqual(len(self.sorok), 1)
+        self.assertIn('FIGYELEM!!!', self.sorok[0])
+        self.assertIn(tempfile.gettempdir(), self.sorok[0])
+
+    def test_visszaesesnel_a_claude_tmp_nem_valt(self):
+        self.hely(0, 0)
+        self.assertIn('CLAUDE_CODE_TMPDIR nem', self.sorok[0])
+        self.assertIn('Csak a kapu könyvtára megy át a D:-re', IH.__doc__)
+
+    @unittest.skipUnless(os.name == 'nt', 'a USERPROFILE csak Windowson számít')
+    def test_relativ_felhasznaloi_konyvtarnal_megall(self):
+        kod = 'import ideiglenes_hely as I; print(I.KIS_MAPPA)'
+        for valtozas in ({'USERPROFILE': ''}, {'USERPROFILE': None}, {'USERPROFILE': 'relativ'}, {'USERPROFILE': 'C:relativ'}):
+            env = {k: v for k, v in os.environ.items() if k.upper() not in ('USERPROFILE', 'HOMEPATH', 'HOMEDRIVE')}
+            env.update({k: v for k, v in valtozas.items() if v is not None}, PYTHONIOENCODING='utf-8', PYTHONPATH=os.path.dirname(IH.__file__))
+            r = subprocess.run([sys.executable, '-c', kod], cwd=self.gy, env=env, capture_output=True, encoding='utf-8')
+            self.assertNotEqual(r.returncode, 0, valtozas)
+            self.assertIn('USERPROFILE', r.stderr)
+            self.assertEqual(r.stdout, '')
 
     def test_meret_gyorsitotar(self):
         self.elem('tmp1')
@@ -103,118 +124,210 @@ class NagyElemTeszt(Alap):
         self.assertEqual(PE.nagy_ideiglenes(sajat, [self.mappa]), ([], []))
 
 
-class TakaritTeszt(Alap):
-    def takarit(self, el=False, futok='', halott=(), **kw):
-        return IH.takarit(self.mappa, halott_fn=lambda a: a in halott, pid_el=lambda p: el, parancssor_fn=lambda: futok, windows=True, kiir=self.sorok.append, **kw)
+def _hivatkozas(cel, ut):
+    if os.name == 'nt':
+        subprocess.run(['cmd', '/c', 'mklink', '/J', ut, cel], check=True, capture_output=True)
+    else:
+        os.symlink(cel, ut)
 
-    def test_csak_regi_es_felismert(self):
-        self.elem('tmpregi', REGEN)
-        self.elem('push_elott_77_abcdefgh', REGEN)
-        self.elem('tmpuj')
-        self.elem('masvalami', REGEN)
-        self.assertEqual(self.takarit(), ['push_elott_77_abcdefgh', 'tmpregi'])
-        self.assertEqual(sorted(os.listdir(self.mappa)), ['masvalami', 'tmpuj'])
-        self.assertIn('2 elem törölve', self.sorok[-1])
 
-    def test_friss_fajl_a_regi_konyvtarban(self):
-        d = self.elem('tmpregi', REGEN)
-        os.makedirs(os.path.join(d, 'al'))
-        with open(os.path.join(d, 'al', 'friss'), 'w', encoding='utf-8') as f:
+class NemSajatElemTeszt(Alap):
+    """Név és kor alapján semmi nem törlődik (a régi takarító ezeket törölte). Csak a közös paraméterekkel hív."""
+
+    def takarit(self):
+        return IH.takarit(self.mappa, windows=True, kiir=self.sorok.append)
+
+    def test_elo_git_bash_munkakonyvtara(self):
+        bash = next((b for b in (r'C:\Program Files\Git\bin\bash.exe', '/bin/bash') if os.path.exists(b)), None)
+        if not bash:
+            self.skipTest('nincs bash')
+        d = self.elem('tmp74a69cdd15', REGEN)
+        # a könyvtár csak a stdin-en megy át: a parancssorban nem áll, ezért folyamatlistából sem látszik, hogy használatban van
+        p = subprocess.Popen([bash], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+        p.stdin.write(("cd '%s'; echo kesz\n" % d.replace('\\', '/')).encode('utf-8'))
+        p.stdin.flush()
+        try:
+            self.assertEqual(p.stdout.readline().strip(), b'kesz')
+            self.assertEqual(self.takarit(), [])
+        finally:
+            ki = p.communicate(b'ls\n', timeout=30)[0]
+        self.assertEqual(ki.strip(), b'a.txt')
+
+    def test_mas_eleme(self):
+        for nev in ('tmp.AbC123', 'tmp_jegyzeteim', 'push_elott_77_abcdefgh', 'claude/proj/aaaaaaaa-1111-2222-3333-444444444444'):
+            self.elem(nev, REGEN)
+        fajl = os.path.join(self.mappa, 'tmp_fontos.md')
+        with open(fajl, 'w', encoding='utf-8') as f:
             f.write('x')
-        t = time.time() - REGEN
-        os.utime(d, (t, t))
+        os.utime(fajl, (time.time() - REGEN,) * 2)
         self.assertEqual(self.takarit(), [])
+        self.assertEqual(sorted(os.listdir(self.mappa)), ['claude', 'push_elott_77_abcdefgh', 'tmp.AbC123', 'tmp_fontos.md', 'tmp_jegyzeteim'])
+        self.assertEqual(len(self.sorok), 1)
+        self.assertIn('5 régi elem, a kapu nem törli', self.sorok[0])
 
-    def test_elo_folyamat_marad(self):
-        self.elem('push_elott_77_abcdefgh', REGEN)
-        self.elem('tmpregi', REGEN)
-        self.assertEqual(self.takarit(el=True, futok='python c:\\x\\tmpregi\\a.py'), [])
-        self.assertEqual(len(os.listdir(self.mappa)), 2)
+    def test_friss_masolat_regi_idobelyeggel(self):
+        eredeti = self.elem('eredeti', REGEN, gyoker=self.gy)
+        shutil.copytree(eredeti, os.path.join(self.mappa, 'tmpmasolat'))
+        self.assertEqual(self.takarit(), [])
+        self.assertTrue(os.path.isfile(os.path.join(self.mappa, 'tmpmasolat', 'a.txt')))
 
-    def test_olvashatatlan_folyamatlista_nem_torol(self):
-        self.elem('tmpregi', REGEN)
-        self.assertEqual(self.takarit(futok=None), [])
-        self.assertEqual(os.listdir(self.mappa), ['tmpregi'])
+    def test_nem_listazhato_mappa(self):
+        def tilt(ut):
+            raise PermissionError(13, 'tiltva', ut)
+        with mock.patch.object(IH.os, 'listdir', tilt):
+            self.assertEqual(self.takarit(), [])
+            hely = IH.kis_hely(self.mappa, self.vissza, lambda m: 20 * IH.GB, lambda: IH.felmer(self.mappa), True, self.sorok.append)
+        self.assertEqual(hely, self.vissza)
+        self.assertEqual(len(self.sorok), 2)
+        self.assertTrue(all(s.startswith('FIGYELEM') for s in self.sorok))
 
-    def test_szaraz_es_nem_windows(self):
-        self.elem('tmpregi', REGEN)
-        self.assertEqual(self.takarit(szaraz=True), ['tmpregi'])
-        self.assertEqual(IH.takarit(self.mappa, windows=False), [])
-        self.assertEqual(os.listdir(self.mappa), ['tmpregi'])
 
-    def test_csak_olvashato_fajl(self):
-        d = self.elem('tmpregi', REGEN)
-        os.chmod(os.path.join(d, 'a.txt'), 0o444)
-        self.assertEqual(self.takarit(), ['tmpregi'])
+class SajatKonyvtarTeszt(Alap):
+    """A jelölt saját könyvtár: megszakadt futás maradéka csak újraindítás után, halott piddel törlődik."""
+
+    def setUp(self):
+        super().setUp()
+        self.d = IH.sajat_konyvtar(self.mappa)
+        with open(os.path.join(self.d, 'a.txt'), 'w', encoding='utf-8') as f:
+            f.write('x')
+        self.kesobb = time.time() + 2 * 3600
+
+    def takarit(self, halott=True, indulas=None, **kw):
+        return IH.takarit(self.mappa, halott_fn=lambda p: halott, indulas=self.kesobb if indulas is None else indulas, windows=True,
+                          kiir=self.sorok.append, **kw)
+
+    def jelolo_ir(self, **valtozas):
+        ut = os.path.join(self.d, IH.JELOLO)
+        with open(ut, encoding='utf-8') as f:
+            d = json.load(f)
+        d.update(valtozas)
+        with open(ut, 'w', encoding='utf-8') as f:
+            json.dump(d, f)
+
+    def marad(self, **kw):
+        self.assertEqual(self.takarit(**kw), [])
+        self.assertTrue(os.path.isfile(os.path.join(self.d, 'a.txt')))
+
+    def test_ujrainditas_utan_torlodik(self):
+        self.assertEqual(self.takarit(szaraz=True), [os.path.basename(self.d)])
+        self.assertTrue(os.path.isdir(self.d))
+        self.assertEqual(self.takarit(), [os.path.basename(self.d)])
         self.assertEqual(os.listdir(self.mappa), [])
+        self.assertIn('1 megszakadt kapufutás könyvtára törölve', self.sorok[-1])
 
-    def _hivatkozas(self, cel, ut):
-        if os.name == 'nt':
-            subprocess.run(['cmd', '/c', 'mklink', '/J', ut, cel], check=True, capture_output=True)
-        else:
-            os.symlink(cel, ut)
+    def test_ujrainditas_nelkul_vagy_elo_piddel_marad(self):
+        self.marad(indulas=time.time() - 60)
+        self.marad(indulas=time.time() + 1800)   # a tartalékon belül
+        self.marad(halott=False)
+
+    def test_kulonbozo_kezdetu_azonos_pid_marad(self):   # újrahasznosult pid: él, tehát nem dönthető el
+        if os.name != 'nt':
+            self.skipTest('Windows')
+        self.jelolo_ir(pid=os.getpid())
+        self.assertEqual(IH.takarit(self.mappa, indulas=self.kesobb, windows=True, kiir=self.sorok.append), [])
+
+    def test_hibas_jelolo_marad(self):
+        for v in ({'azonosito': 'mas'}, {'azonosito': None}, {'gep': 'mas-gep-' + socket.gethostname()}, {'gep': None}):
+            eredeti = IH.jelolo(self.d)
+            self.jelolo_ir(**v)
+            self.marad()
+            self.jelolo_ir(**eredeti)
+        for v in ({'pid': 0}, {'pid': '7'}, {'pid': True}, {'kezdet': None}):
+            eredeti = IH.jelolo(self.d)
+            self.jelolo_ir(**v)
+            self.assertIsNone(IH.jelolo(self.d), v)
+            self.marad()
+            self.jelolo_ir(**eredeti)
+        for tartalom in ('{', '[]', ''):
+            with open(os.path.join(self.d, IH.JELOLO), 'w', encoding='utf-8') as f:
+                f.write(tartalom)
+            self.marad()
+        os.remove(os.path.join(self.d, IH.JELOLO))
+        self.marad()
+        with self.assertRaises(ValueError):
+            IH.torol_sajat(self.d)
+
+    def test_masolat_es_atnevezett_marad(self):
+        shutil.copytree(self.d, os.path.join(self.mappa, 'pardes_kapu_masolat'))
+        self.assertEqual(self.takarit(), [os.path.basename(self.d)])
+        self.assertEqual(os.listdir(self.mappa), ['pardes_kapu_masolat'])
 
     def test_hivatkozast_nem_kovet(self):
-        cel = self.elem('cel', REGEN, gyoker=self.gy)
-        d = self.elem('tmpregi', REGEN)
-        self._hivatkozas(cel, os.path.join(d, 'link'))
-        self._hivatkozas(cel, os.path.join(self.mappa, 'tmplink'))
-        t = time.time() + REGEN   # a hivatkozások most készültek: az órát toljuk előre
-        self.assertEqual(self.takarit(most=t), ['tmpregi'])
+        cel = self.elem('cel', gyoker=self.gy)
+        os.makedirs(os.path.join(self.d, 'al'))
+        _hivatkozas(cel, os.path.join(self.d, 'link'))
+        _hivatkozas(cel, os.path.join(self.d, 'al', 'link'))
+        kint = IH.sajat_konyvtar(self.gy)
+        _hivatkozas(kint, os.path.join(self.mappa, os.path.basename(kint)))   # érvényes jelölő, de hivatkozáson át
+        self.assertEqual(self.takarit(), [os.path.basename(self.d)])
         self.assertEqual(os.listdir(cel), ['a.txt'])
-        self.assertEqual(os.listdir(self.mappa), ['tmplink'])
-        self.assertEqual(IH.elem_adat(os.path.join(self.mappa, 'tmplink'))[0], 0)
+        self.assertEqual(os.listdir(kint), [IH.JELOLO])
+        self.assertEqual(os.listdir(self.mappa), [os.path.basename(kint)])
+        self.assertEqual(IH.elem_adat(os.path.join(self.mappa, os.path.basename(kint)))[0], 0)
 
-    A, B = 'aaaaaaaa-1111-2222-3333-444444444444', 'bbbbbbbb-1111-2222-3333-444444444444'
-
-    def test_claude_tmp_csak_a_halott_session(self):
-        for rel in ('claude/proj/' + self.A, 'claude/proj/' + self.B, 'claude/s/123'):
-            self.elem(rel, REGEN)
-        halott = os.path.join('claude', 'proj', self.A)
-        self.assertEqual(self.takarit(halott=(self.A, '123')), [halott])
-        self.assertFalse(os.path.exists(os.path.join(self.mappa, halott)))
-        self.assertTrue(os.path.isdir(os.path.join(self.mappa, 'claude', 'proj', self.B)))
-        self.assertTrue(os.path.isdir(os.path.join(self.mappa, 'claude', 's', '123')))
-        self.assertIn('2 régi elem marad', self.sorok[0])
-        self.assertIn(self.B, self.sorok[0])
-
-    def test_claude_tmp_friss_vagy_futo_marad(self):
-        self.elem('claude/proj/' + self.A)
-        self.elem('claude/proj/' + self.B, REGEN)
-        self.assertEqual(self.takarit(halott=(self.A, self.B), futok='bash ' + self.B), [])
-
-    def test_session_halott(self):
-        adat = os.path.join(self.gy, 'claude-adat')
-        self.assertFalse(IH.session_halott(self.A, adat))   # nincs nyilvántartás: nem dönthető el
-        os.makedirs(os.path.join(adat, 'projects', 'p'))
-        os.makedirs(os.path.join(adat, 'sessions'))
-        self.assertTrue(IH.session_halott(self.A, adat, lambda p: True))
-        jegy = os.path.join(adat, 'sessions', '7.json')
-        with open(jegy, 'w', encoding='utf-8') as f:
-            f.write('{"sessionId": "%s", "pid": 7}' % self.A)
-        self.assertFalse(IH.session_halott(self.A, adat, lambda p: p == 7))
-        self.assertTrue(IH.session_halott(self.A, adat, lambda p: False))
-        with open(os.path.join(adat, 'projects', 'p', self.A + '.jsonl'), 'w', encoding='utf-8') as f:
-            f.write('')
-        self.assertFalse(IH.session_halott(self.A, adat, lambda p: False))   # van átirata: folytatható
-        with open(jegy, 'w', encoding='utf-8') as f:
-            f.write('{')
-        self.assertFalse(IH.session_halott(self.B, adat, lambda p: False))   # olvashatatlan jegy
+    def test_csak_olvashato_fajl(self):
+        os.makedirs(os.path.join(self.d, 'al'))
+        for ut in ('b.txt', os.path.join('al', 'c.txt')):
+            with open(os.path.join(self.d, ut), 'w', encoding='utf-8') as f:
+                f.write('x')
+            os.chmod(os.path.join(self.d, ut), 0o444)
+        IH.torol_sajat(self.d)
+        self.assertEqual(os.listdir(self.mappa), [])
 
     @unittest.skipUnless(os.name == 'nt', 'a nyitott fájl csak Windowson véd')
-    def test_nyitott_fajl_marad(self):
-        d = self.elem('tmpregi', REGEN)
-        with open(os.path.join(d, 'a.txt'), encoding='utf-8'):
+    def test_felbemaradt_torles_felismerheto_marad(self):
+        with open(os.path.join(self.d, 'a.txt'), encoding='utf-8'):
             self.assertEqual(self.takarit(), [])
-        self.assertEqual(os.listdir(self.mappa), ['tmpregi'])
+            self.assertIn('nem törölhető teljesen', self.sorok[-1])
+        self.assertEqual(self.takarit(), [os.path.basename(self.d)])
+
+    @unittest.skipUnless(os.name == 'nt', 'Windows-folyamat')
+    def test_biztosan_halott_es_gep_indulasa(self):
+        p = subprocess.Popen([sys.executable, '-c', 'input()'], stdin=subprocess.PIPE)
+        try:
+            self.assertFalse(IH.biztosan_halott(p.pid))
+        finally:
+            p.communicate(b'\n')
+        self.assertTrue(IH.biztosan_halott(p.pid))
+        self.assertFalse(IH.biztosan_halott(4))   # a System folyamat
+        self.assertLess(IH.gep_indulasa(), time.time())
+
+    @unittest.skipUnless(os.name == 'nt', 'a visszaesés csak Windowson van')
+    def test_nem_irhato_hely_visszaesik(self):
+        fajl = os.path.join(self.gy, 'fajl')
+        with open(fajl, 'w', encoding='utf-8') as f:
+            f.write('x')
+        d = IH.sajat_konyvtar(fajl, self.vissza, self.sorok.append)
+        self.assertEqual(os.path.dirname(d), self.vissza)
+        self.assertIsNotNone(IH.jelolo(d))
+        self.assertIn('nem írható', self.sorok[0])
 
 
 class PushElottTeszt(Alap):
-    def test_ideiglenes_konyvtar_neve_a_takaritonak(self):
+    def test_ideiglenes_konyvtar_jelolt(self):
         with mock.patch.object(IH, 'kis_hely', lambda: self.mappa):
             d = PE.ideiglenes_konyvtar()
         self.assertEqual(os.path.dirname(d), self.mappa)
-        self.assertEqual(int(IH.PID_NEV.match(os.path.basename(d)).group(1)), os.getpid())
+        self.assertEqual(IH.jelolo(d)['pid'], os.getpid())
+
+    def test_nagy_elem_a_zold_jegyzes_elott(self):
+        forras = inspect.getsource(PE.kapu)
+        self.assertLess(forras.index('nagy_ellenorzes('), forras.index('zold_jegyez('))
+
+    @unittest.skipUnless(os.name == 'nt', 'csak Windowson')
+    def test_sajat_nagy_elem_nem_kap_zold_jegyzest(self):
+        fut, sajat = PE.Futas(), self.elem('sajat')
+        eredmeny, zold = {'A': True, 'B': True}, {'A': 'regi', 'C': 'regi'}
+        with mock.patch.object(PE, 'nagy_ideiglenes', lambda t, m=None: (['nagy'], ['mas'])):
+            PE.nagy_ellenorzes(fut, eredmeny, sajat)
+        PE.zold_jegyez(zold, eredmeny, 'uj', (0, 'uj', ''))
+        self.assertEqual(zold, {'C': 'regi'})   # a --reszleges az A-t és a B-t újra futtatja
+        self.assertEqual(fut.hibas, [('ideiglenes hely', 1)])
+
+    @unittest.skipUnless(os.name == 'nt', 'csak Windowson')
+    def test_nem_listazhato_mappa_nem_allitja_le_a_kaput(self):
+        with mock.patch.object(IH, 'felmer_tarazva', side_effect=PermissionError(13, 'tiltva')):
+            self.assertEqual(PE.nagy_ideiglenes(os.path.join(self.gy, 'x'), [self.mappa]), ([], []))
 
 
 if __name__ == '__main__':
