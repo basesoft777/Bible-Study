@@ -1,0 +1,120 @@
+From bc07d88a60df74c03df340cb2414fdf6f2f593f5 Mon Sep 17 00:00:00 2001
+From: Basesoft777 <29461115+basesoft777@users.noreply.github.com>
+Date: Fri, 25 Dec 2026 15:10:19 +0100
+Subject: [PATCH] =?UTF-8?q?F241-KI23.4:=20a=20lapgen=20h=C3=A1rom=20tesztj?=
+ =?UTF-8?q?e=20a=20beolvadt=20Thayer-adaton:=20a=20B85=20bet=C3=B6lt=C5=91?=
+ =?UTF-8?q?je=20saj=C3=A1t=20nev=C5=B1=20f=C3=BCggv=C3=A9ny,=20a=2015=20be?=
+ =?UTF-8?q?sz=C3=BAr=C3=A1s=20a=20t=C3=A1bl=C3=A1ban=20=C3=A1ll?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ eszkozok/lapgen/TERKEP.md                  |  2 +-
+ eszkozok/lapgen/bemenet/thayer_versszam.py | 12 ++++++------
+ eszkozok/lapgen/tesztek/teszt_idezes.py    |  2 +-
+ eszkozok/lapgen/tesztek/teszt_kartya.py    | 13 +++++++------
+ 4 files changed, 15 insertions(+), 14 deletions(-)
+
+diff --git a/eszkozok/lapgen/TERKEP.md b/eszkozok/lapgen/TERKEP.md
+index 0904ce0f0..20dca99af 100644
+--- a/eszkozok/lapgen/TERKEP.md
++++ b/eszkozok/lapgen/TERKEP.md
+@@ -142,7 +142,7 @@
+ - **bemenet/szotari** — a „Szótári háttér” szakasz kisebb bemenetei.
+   ny: nyelv_kulcs(), Szerepek, b52_szerepek(), TwCikk, b29_tw(), b30_twot(), Domenek, b31_domenek(), LxxParok, b36_lxx_parok(), b35_lxx_szo_versszam(), lxx_lemmak(), nfc(), Sece, sece_javitas_ertelmez(), sece_itelet_ertelmez(), sece_homonim_itelet_ertelmez(), pontcim_itelet_ertelmez(), b82_sece_javitas(), b28_sece(), b81_sece_homonim_alsor(), b42_szarmazas(), lemma_strong_index() · imp: bemenet/frissesseg, bemenet/jegyzek, bemenet/szavak, szoveg
+ - **bemenet/thayer_versszam** — a Thayer magyar szövegének hivatkozásai a Károli számozásával (241 KI23.4).
+-  ny: atir(), van_hianyjel(), alkalmaz()
++  ny: atir(), van_hianyjel(), b85_thayer_versszam(), alkalmaz()
+ - **bemenet/ubs** — az UBS-szótárak igehelyszintű jelentései és a fordítások.
+   ny: Forditas, Forditasok, b14_forditasok(), UbsDntg, b32_ubs_dntg(), UbsDbh, b33_ubs_dbh(), Versmegfeleltetes, b34_versmegfeleltetes(), usz_versek() · imp: bemenet/konyvek, ertekek
+ - **bemenet/vizsgalt** — a vizsgált helyek döntésnaplójának soronkénti szerkezete a „3. Kizárt és vizsgált helyek” táblájához (S9a).
+diff --git a/eszkozok/lapgen/bemenet/thayer_versszam.py b/eszkozok/lapgen/bemenet/thayer_versszam.py
+index edd45d054..96d81f1a5 100644
+--- a/eszkozok/lapgen/bemenet/thayer_versszam.py
++++ b/eszkozok/lapgen/bemenet/thayer_versszam.py
+@@ -8,7 +8,6 @@ törlődik. Ami nem illeszthető egyértelműen, az érintetlen marad, és az `a
+ """
+ import re
+ 
+-B_ID = 'B85'
+ HIANYJEL = '[…]'   # a beolvasztott Thayer-szövegben egy kiesett igehely jele (241 KI23.4)
+ _OSZLOPOK = ('strong', 'sorszam', 'szakasz', 'thayer_szam', 'karoli_vers', 'cikk_alak', 'mondatresz_ma', 'mondatresz_uj')
+ _NAGY = 'A-ZÁÉÍÓÖŐÚÜŰ'
+@@ -156,21 +155,22 @@ def van_hianyjel(szakaszok):
+     return any(HIANYJEL in (s[2] or '').replace('(%s)' % HIANYJEL, '') for s in szakaszok if s)     # a „([…])” nem igehely
+ 
+ 
+-def _tabla(b):
++def b85_thayer_versszam(b):
++    """B85 — a versszám-átváltás táblája: {(strong, szakasz): [sor]}, a `cikk_alak` nélküli sorok kihagyva."""
+     def betolt():
+         ki = {}
+-        for r in b._tabla(B_ID, oszlopok=_OSZLOPOK).szotarak():
++        for r in b._tabla('B85', oszlopok=_OSZLOPOK).szotarak():
+             if r['cikk_alak']:
+                 ki.setdefault((r['strong'], r['szakasz']), []).append(r)
+         return ki
+-    b._tabla(B_ID, oszlopok=('strong',))  # az olvasás naplózása minden hívásnál
+-    return b.egyszer(B_ID, betolt)
++    b._tabla('B85', oszlopok=('strong',))  # az olvasás naplózása minden hívásnál
++    return b.egyszer('B85', betolt)
+ 
+ 
+ def alkalmaz(b, strong, szakasz, szoveg):
+     """A `thayer_fa` hívása: a magyar szakaszszöveg a Károli-számozással; üres szöveg és érintetlen szakasz változatlan.
+     A normalizáló `NormalizaltSzoveg`-e (ha van `nyers`) a nyers alakkal együtt marad (a glossza abból nyerődik)."""
+-    sorok = _tabla(b).get((strong, str(szakasz))) if szoveg else None
++    sorok = b85_thayer_versszam(b).get((strong, str(szakasz))) if szoveg else None
+     if not sorok:
+         return szoveg
+     uj = atir(str(szoveg), sorok)[0]
+diff --git a/eszkozok/lapgen/tesztek/teszt_idezes.py b/eszkozok/lapgen/tesztek/teszt_idezes.py
+index 01c9f9919..a00fa05aa 100644
+--- a/eszkozok/lapgen/tesztek/teszt_idezes.py
++++ b/eszkozok/lapgen/tesztek/teszt_idezes.py
+@@ -33,7 +33,7 @@ if hasattr(sys.stderr, 'reconfigure'):
+     sys.stderr.reconfigure(encoding='utf-8')
+ 
+ HAMART, ISTENTISZT = 'HAMART-001', 'ISTENTISZT-001'
+-INFRASTRUKTURA = ('B01', 'B12', 'B13', 'B47', 'B51', 'B59', 'B63', 'B65', 'B66', 'B68', 'B76', 'B80', 'B81', 'B83', 'B84')
++INFRASTRUKTURA = ('B01', 'B12', 'B13', 'B47', 'B51', 'B59', 'B63', 'B65', 'B66', 'B68', 'B76', 'B80', 'B81', 'B83', 'B84', 'B85')
+ NEM_VIZSGALT = ('B73', 'B75')   # fájl nélküli, nem vizsgált forrás: a listán nem áll (SEMA 2.66)
+ KOLOFON_SAJAT = ('B48', 'B49', 'B50')   # a Kolofon saját metaadata (kiadás, lektor, közel-keleti határ; S8d)
+ # Javítótábla (D36): nem önálló forrás, hanem egy listázott forrás javítása; a neve nem kerül az Irodalomba (az O113
+diff --git a/eszkozok/lapgen/tesztek/teszt_kartya.py b/eszkozok/lapgen/tesztek/teszt_kartya.py
+index 062d72c15..781b99c6f 100644
+--- a/eszkozok/lapgen/tesztek/teszt_kartya.py
++++ b/eszkozok/lapgen/tesztek/teszt_kartya.py
+@@ -657,20 +657,21 @@ class Thayer(unittest.TestCase):
+ 
+     def test_gk_n178_a_15_strong_a_javitott_forrasbol(self):
+         """GK-N178: a `javitassal` illesztésű 15 Strong (a Thayer-javítótábla) minden szakaszának szövege a lapgen
+-        bemenetében a közös `thayer_bemenet.szakaszok` javított szövege; legalább egy sorban a javítás látszik."""
++        bemenetében a közös `thayer_bemenet.szakaszok` javított szövege, és a beszúrás benne áll (a szakasztáblába
++        olvadt, F241-KI23.4; a futásidő nem szúr be)."""
+         from thayer_jelolt import thayer_bemenet
+         from lapgen.bemenet import gerinc
+         szakaszok = gerinc.b20_thayer_szakaszok(self.b)
+-        javitott = sorted({st for st, _sz in thayer_bemenet.javitas_olvas()})
++        self.assertEqual(thayer_bemenet.javitas_olvas(), {})
++        beolvadt = thayer_bemenet.beolvasztva_olvas()
++        javitott = sorted({st for st, _sz in beolvadt})
+         self.assertEqual(len(javitott), 15)
+-        elter = 0
+         for st in javitott:
+             vart = [x['szoveg'] for x in thayer_bemenet.szakaszok(st)]
+             kapott = [' '.join(x for x in (r['jel'], r['szoveg']) if x) for r in szakaszok[st]]
+             self.assertEqual(kapott, vart, st)
+-            nyers = thayer_bemenet.tabla_olvas()[st]
+-            elter += sum(1 for r, k in zip(nyers, szakaszok[st]) if r['szoveg'] != k['szoveg'])
+-        self.assertGreater(elter, 0)
++            for sz in (sz for s, sz in beolvadt if s == st):
++                self.assertIn(beolvadt[st, sz], kapott[int(sz) - 1], '%s#%s' % (st, sz))
+ 
+     def test_hn12_nyers_angol_thayer_nincs_a_lapon(self):
+         """HN-12 (N178): a motívum görög szavainak angol Thayer-szakaszai (a forrás szövege) a látható lapon nem
+-- 
+2.43.0
+

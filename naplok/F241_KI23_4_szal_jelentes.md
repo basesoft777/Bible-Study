@@ -54,6 +54,7 @@ Sorrend: (1) `git am --keep-cr folt/elotte/15_*.patch`; (2) `python naplok/BEOLV
 | 12 | a jegyzékteszt a `thayer` sorral |
 | 13 | a hibaokok új számai (a névalak maradéka 13) |
 | 14 | a hat nyitott szórendhely a számláló tesztjében |
+| 16 | a lapgen három tesztje a beolvadt adaton (a teljes zárólista találta): a versszámtábla betöltője saját nevű függvény, a 15 beszúrás már a táblában áll |
 
 - **Az új alapon** a 01. folt egy helyen nem ment fel tisztán (`eszkozok/beolvaszto/alaki_szabalyok.py`, fejlécszöveg); újra elkészült, a többi változatlanul felment.
 - **A jegyzéksor nem lehet foltban:** a lenyomat a napló fejlécében álló alap-commitot is tartalmazza, ezért csak a valódi alapon számolható ki. Ezt a `jegyzeksor.py` végzi.
@@ -62,7 +63,8 @@ Sorrend: (1) `git am --keep-cr folt/elotte/15_*.patch`; (2) `python naplok/BEOLV
 `scope=17 220 magyar és 17 220 angol szakasz | forras=naplok/BEOLVASZTAS/thayer/osszevet_thayer.py | ts=2026-12-25`
 
 - Romlott hely: 0. Minden jelzett hely rögzített döntéshez kötött, soronként az okkal.
-@@NEGYLAP@@
+- **A négy lap saját görög szavain nyitott hely: 3,** mind az ANTROP-001-en: G4151 sz13 és G4152 sz7 (üres zárójel, a nyers forrásban is üres), G4151 sz6 (a nyers lexikonból egy vessző hiányzik; a jelentés nem sérül). A HAMART-001, az ISTENTISZT-001 és a TEREMT-001 saját szavain 0.
+- A lapokon említett más szavakon 51 (`nyitott_negy_lap.tsv`): 43 üres zárójel, 1 elveszett lexikonhely és a korábbi 7.
 
 ## 5. Négy szám, minőségőr, tesztek
 `scope=thayer lánc, a beírt és foltozott munkafa (VPS) | forras=teszt_azonossag.py --negy-szam thayer; minoseg.py ellenoriz --alap e303e18a7 --lanc thayer; az egyes tesztfájlok | ts=2026-12-25`
@@ -86,7 +88,9 @@ Sorrend: (1) `git am --keep-cr folt/elotte/15_*.patch`; (2) `python naplok/BEOLV
 
 **Tesztek a beírt fán**
 - **Zöld:** a beolvasztó mind a 136 tesztje; `teszt_valtozaslista`, `teszt_folt_szamlalo`, `teszt_bont`, `teszt_vers_jelentes`, `teszt_forditas_atkulcsol`, `teszt_hu_illeszt`, `teszt_thayer_versszam`, `teszt_ellenoriz_13`, `teszt_hibaok_szamlalo`, `teszt_thayer_hianyjel`, `teszt_thayer_hivatkozas`, `teszt_minoseg`, `teszt_folt_kapu`; `kapu_versszam.py --alap` (609 sor); `ellenoriz.py`: 0 sértés.
-- **Bukik, az alapon is:** `teszt_lanc`, 1 állítás (17220 a várt 17219 helyett).
+- **Zöld a 16. folttal:** `teszt_idezes`, `teszt_kartya`, `teszt_szerkezet`; nélküle a beírt fán buktak.
+- **Zöld a `hu_illeszt.py` lépés után:** a `bdb_jelolt/teszt_bont`.
+- **Bukik, az alapon is ugyanúgy:** `teszt_lanc` (17220 a várt 17219 helyett) és a zárólista 18 tesztfájlja, név szerint a `ZAROLISTA.md`-ben.
 - **A beírás előtti listán zöld:** `teszt_valtozaslista` az újraépítéssel, `teszt_osz_szamozas`, `lista_feltetelek`.
 
 ## 6. A push előtti kapu

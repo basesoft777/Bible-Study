@@ -1,9 +1,56 @@
 # GENERÁLT: naplok/BEOLVASZTAS/thayer/nyitott_negy_lap.py — kézzel nem szerkesztendő (D98)
 szint	lap	strong	szakasz	osztaly	regi	ok	nyelv
+szolista	ANTROP-001	G4151	sz6	lexikon_hiany	-	a nyers lexikonban a „<” jel mögött még ez áll: „,”; hiányzik az angolból és a magyarból is; új fordítás a kiadás utánra	hu+en
+szolista	ANTROP-001	G4151	sz13	ures_zarojel	and sin, Gal 5:17, Gal 5:19, Gal 5:22; (); Rom 8:6; so in the	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+szolista	ANTROP-001	G4152	sz7	ures_zarojel	of God: 1Co 2:15 (cf. 1Co 2:10-13,16>); (); ; Gal 6:1; οἶκος π	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
 emlites	HAMART-001	G0091	sz9	alaki:idezojel	'the wrong which he hath done'	kapitányi döntés 6.: név szerint kimarad, a glosszát változtatná	hu
+emlites	ISTENTISZT-001	G1909	sz49	lexikon_hiany	-	a nyers lexikonban a „<” jel mögött még ez áll: „(csak szóköz)”; hiányzik az angolból és a magyarból is; új fordítás a kiadás utánra	hu+en
 emlites	HAMART-001	G2038	sz7	heber_sorrend	פֹּעַל פָּעַל	vak ítélet: regi, nem az új alak a jobb	hu
 emlites	ISTENTISZT-001	G2250	sz5	alaki:idezojel	'nap'	kapitányi döntés 6.: név szerint kimarad, a glosszát változtatná	hu
 emlites	HAMART-001;ANTROP-001	G4160	sz20	alaki:idezojel	'in the green tree,'	kapitányi döntés 6.: név szerint kimarad, a glosszát változtatná	hu
 emlites	ISTENTISZT-001;ANTROP-001	G5207	sz9	alaki:idezojel	'ember'	kapitányi döntés 6.: név szerint kimarad, a glosszát változtatná	hu
 emlites	ISTENTISZT-001;ANTROP-001	G5207	sz10	alaki:idezojel	'ember fia'	kapitányi döntés 6.: név szerint kimarad, a glosszát változtatná	hu
 emlites	HAMART-001	G2007		hamis_versszam	-	kapitányi döntés 8.: nyitva marad	hu+en
+emlites	ISTENTISZT-001	G0071	sz7	ures_zarojel	oh 19:4, Joh 19:13); Act 5:21, Act 5:26,(); Act 19:37; Act 20:	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	HAMART-001	G0093	sz7	ures_zarojel	Heb 8:12 (from the Sept. Jeremiah 38:34 (); cf. Dan 4:20 (24))	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	HAMART-001	G0142	sz14	ures_zarojel	19:24, Luk 19:26; (Mat 25:29); Mar 4:1:(),; Joh 10:18; Joh 16	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	ISTENTISZT-001	G0455	sz2	ures_zarojel	; Rev 11:19 (ὁ ναός... ὁ ἐν τῷ οὐρανῷ); (); . ἀνοίξας τό στόμα	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	ISTENTISZT-001	G0518	sz3	ures_zarojel	R G L Tr brackets); Act 4:23; Act 5:22; (); with the dative of	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	HAMART-001	G0654	sz4	ures_zarojel	ֵשִׁיב, Gen 14:16; Gen 28:15; Gen 43:11 (), (), etc.; Baruch 1	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	HAMART-001	G0654	sz4	ures_zarojel	יב, Gen 14:16; Gen 28:15; Gen 43:11 (), (), etc.; Baruch 1:8 B	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	ISTENTISZT-001;ANTROP-001	G1510	sz9	ures_zarojel	k 23:44; Joh 4:6; Joh 19:14 (L T Tr WH) (), etc.; also of feas	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	ISTENTISZT-001;ANTROP-001	G1510	sz9	ures_zarojel	()); Act 3:23: Rom 9:26 (from Hos 1:10 ()). τί οὖν ἐστιν; wha	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	ISTENTISZT-001;ANTROP-001	G1510	sz62	ures_zarojel	ttmann, 327 (281f)): Luk 23:7; Joh 1:46 (); (ὁ ὤν ἐκ τῆς γῆς);	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	ANTROP-001	G1680	sz4	ures_zarojel	(or ἐφ' — so Act 2:26 L T; Rom 4:18 L; () T WH; cf. Scrivener	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	ISTENTISZT-001	G1715	sz6	ures_zarojel	Mat 5:16; Mat 6:1; Mat 17:2; Mat 23:13 (); Mar 2:12 T Tr marg	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	HAMART-001	G2038	sz2	ures_zarojel	aorist εἰργασάμην (ἠργάσατο, Mat 25:16; (); Mar 14:6, in T WH,	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	HAMART-001	G2038	sz8	ures_zarojel	jor edition, p. 282 d.; βίον, Andocides ( ) myst. (18, 42) 144	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	ANTROP-001	G2222	sz6	ures_zarojel	ἐν ἑαυτῷ (or ἑαυτοῖς) added, Joh 5:26; (); διδόναι, Joh 6:33;	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	ANTROP-001	G2225	sz5	ures_zarojel	19; (1Sa 27:9, 1Sa 27:11; 1 Kings 21:31 ().)	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	HAMART-001	G2378	sz3	ures_zarojel	σφέρειν, Act 7:42; Heb 5:1; Heb 8:3; 10:(),; (); passive Heb 9	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	HAMART-001	G2378	sz3	ures_zarojel	ιν, Act 7:42; Heb 5:1; Heb 8:3; 10:(),; (); passive Heb 9:9; δ	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	HAMART-001	G2549	sz5	ures_zarojel	t 6:34 (as Amo 3:6; (1Sa 6:9); Ecc 7:15 (); ; Sir. 19:6; 1 Mac	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	ISTENTISZT-001	G2784	sz4	ures_zarojel	ccusative of the thing, Mat 10:27; Luke (); ; τίνι τί, Luk 4:1	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	ISTENTISZT-001	G2784	sz4	ures_zarojel	Mat 10:27; Luke (); ; τίνι τί, Luk 4:18(); τό εὐαγγέλιον τῆς	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	ISTENTISZT-001	G2799	sz3	ures_zarojel	3, Joh 20:15; Act 9:39; Act 21:13; Rev. (); Rev 18:15, ; πολλά	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	HAMART-001	G2836	sz6	ures_zarojel	r אֵם מִבֶּטֶן, Psa 21:11; Psalms 70:6> (); Job 1:21; Isa 49:1	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	ISTENTISZT-001	G2983	sz16	ures_zarojel	am 1:7; 1Jo 3:22 R G; 2Jo 1:4; Rev 2:28 (); ἀπό τίνος (the gen	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	ISTENTISZT-001;ANTROP-001	G3004	sz2	ures_zarojel	ginal reading; WH; Luk 20:2 T Tr WH; 22:() T Tr WH; Joh 10:24	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	ISTENTISZT-001;ANTROP-001	G3004	sz2	ures_zarojel	. (Mat 10:27; ); Mat 22:4; , etc.; Mark (); Mar 14:14; ; (Luk	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	ISTENTISZT-001;ANTROP-001	G3004	sz12	ures_zarojel	lly writes ἀπεκρίθη καί εἶπεν: Joh 1:48 (); Joh 2:19; Joh 3:10	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	ISTENTISZT-001;ANTROP-001	G3004	sz35	ures_zarojel	7, Mar 2:27; Mar 7:9; Mar 8:1; Joh 1:43 (); , and scores of ot	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	ISTENTISZT-001;ANTROP-001	G3004	sz36	ures_zarojel	Grammar, § 47, 4), Mat 21:45; Joh 1:47 (); Joh 2:21; Joh 11:1	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	ISTENTISZT-001	G3306	sz7	ures_zarojel	Mar 14:34; παρά τίνι, with one, Joh 1:39(); ; Act 18:20 (R G);	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	ISTENTISZT-001	G3306	sz7	ures_zarojel	tarry as a guest, lodge: ποῦ, Joh 1:38 (); ἐν with the dative	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	ISTENTISZT-001	G3522	sz2	ures_zarojel	uk 5:34,35>); ; Act 10:30 R G; Act 13:2,(); or from customary	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	HAMART-001	G3598	sz7	ures_zarojel	v 15:3 (Hos 14:9; Psa 94:10; Ps 144:17> (); Sir. 39:24; Tobit	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	ISTENTISZT-001	G3870	sz5	ures_zarojel	ct 15:32; Act 16:40; 2Co 10:1; 1Th 2:12 (); ; 1Ti 5:1; Heb 3:1	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	ISTENTISZT-001;ANTROP-001	G3956	sz10	ures_zarojel	Act 17:25; Rom 10:12; 1Co 9:19; 2Co 5:14(); Eph 3:9 (here T WH	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	HAMART-001	G3996	sz3	ures_zarojel	intransitive: Mat 5:4 (); ; 1Co 5:2; πενθεῖν	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	HAMART-001	G4098	sz4	ures_zarojel	ccusative of place, Mat 10:29; Mat 13:5,(),; (T omits; L WH Tr	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	HAMART-001;ANTROP-001	G4160	sz5	ures_zarojel	ame word (παραπορεύεσθαι) which Matthew () and Luke () employ	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	HAMART-001;ANTROP-001	G4160	sz5	ures_zarojel	ραπορεύεσθαι) which Matthew () and Luke () employ and regard a	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	HAMART-001;ANTROP-001	G4160	sz22	ures_zarojel	); in the same sense עָשָׂה in Ecc 6:12 (); and the Latinfacer	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	HAMART-001	G4485	sz3	ures_zarojel	a fracture, breach, cleft: Hippocrates ( ), Demosthenes, (Aris	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	ISTENTISZT-001;ANTROP-001	G5207	sz4	ures_zarojel	ος, Mat 7:9; Mar 9:17; Luk 3:2; Joh 1:42(), and very often, as	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
+emlites	ISTENTISZT-001	G5455	sz5	ures_zarojel	ttmann, § 141, 5 at the end); ; Joh 1:48(); Joh 2:9; Joh 4:16;	a nyers forrásban is üres zárójel; nyitva a kiadás utánra	hu+en
