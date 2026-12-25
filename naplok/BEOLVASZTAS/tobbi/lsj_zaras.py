@@ -57,7 +57,6 @@ for k, n in sorted(collections.Counter((x[3], x[4], x[2] if x[1] != 'nincs_szoci
 jo = {x[0]: x for x in ki if x[3] == 'irhato'}
 sorok = tabla('lsj_csere.tsv')
 J_JAV, eredmeny = P.javitotabla(GY), []      # a mai tábla + a módosuló sorok
-POTLAS = EL.potlasok()
 ARANY = '%.1f' % (4271 * 1000 // 4274 / 10)     # a hibafajtán (egy szócikkes kulcs) mért arány, lefelé kerekítve (MERES.md 5.)
 fej = list(sorok[0])
 csere_reszek = ['# GENERÁLT: naplok/BEOLVASZTAS/tobbi/lsj_zaras.py | scope=a lsj_zaras.tsv `irhato` perseus_* sorai | forras=lsj_csere.tsv + lsj_vak_itelet.tsv + lsj_regi_alak.tsv | alap=%s | ts=2026-12-23\n' % alap_commit('konkordancia/LSJ_teljes.tsv') + '\t'.join(fej) + '\n']
@@ -74,8 +73,6 @@ for r in sorok:
     r['tanuk'] = 'PERSEUS_XML@%s::%s::igazol::%s' % (ARANY, r['kulcs'], idezet)
     if EL.tanu(s):
         r['tanuk'] += ' ;; ' + EL.tanu(s)
-    if s in POTLAS:
-        r['tanuk'] += ' ;; TAGNT::%s::igazol::%s' % (POTLAS[s]['tagnt_hely'], POTLAS[s]['tagnt_idezet'])
     eredmeny.append((r['kulcs'], s, J_JAV[s]['modszer'], J_JAV[s]['perseus_azonosito'], perseus))
     csere_reszek.append('\t'.join(r[o] for o in fej) + '\n')
 assert set(EL.javitasok()) <= set(jo), sorted(set(EL.javitasok()) - set(jo))      # egy javítás sem maradhat ki csendben

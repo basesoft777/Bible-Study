@@ -303,9 +303,9 @@ G1664	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: �
 G1665	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G1666	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G1671	perseus_csere	gepi_lemma_egyezes	irhato	mért tanú; a régi cella pótszöveg
-G1672	perseus_csere	gepi_lemma_egyezes	irhato	mért tanú; a régi cella pótszöveg
-G1673	perseus_csere	gepi_lemma_egyezes	irhato	mért tanú; a régi cella pótszöveg
-G1674	perseus_csere	gepi_lemma_egyezes	irhato	mért tanú; a régi cella pótszöveg
+G1672	nincs_szocikk	-	nyitott	van Perseus-szócikke (Ἕλλην, eng5#n33819), de az összetett TBESG-lemma (Ἕλλην=Ἕλλην) miatt a gép nem találta, és így nincs a jóváhagyott 292 szó között; ezen kívül a Perseus egymagában nem tanú, a TAGNT-vel csak egy számító tanú van
+G1673	nincs_szocikk	-	nyitott	van Perseus-szócikke (Ἑλληνικός, eng5#n33822), de az összetett TBESG-lemma (Ἑλληνικός=Ἑλληνικός) miatt a gép nem találta, és így nincs a jóváhagyott 292 szó között; ezen kívül a Perseus egymagában nem tanú, a TAGNT-vel csak egy számító tanú van
+G1674	nincs_szocikk	-	nyitott	van Perseus-szócikke (Ἑλληνίς, eng5#n33824), de az összetett TBESG-lemma (Ἑλληνίς=Ἑλληνίς) miatt a gép nem találta, és így nincs a jóváhagyott 292 szó között; ezen kívül a Perseus egymagában nem tanú, a TAGNT-vel csak egy számító tanú van
 G1675	perseus_csere	gepi_lemma_egyezes	irhato	mért tanú; a régi cella pótszöveg
 G1676	nincs_szocikk	-	nyitott	a döntés nem erre az osztályra szól
 G1678	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
@@ -406,7 +406,7 @@ G2196	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: �
 G2197	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G2199	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G2202	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
-G2203	perseus_csere	gepi_lemma_egyezes	irhato	mért tanú; a régi cella pótszöveg
+G2203	nincs_szocikk	-	nyitott	van Perseus-szócikke (Ζεύς, eng7#n46195), de az összetett TBESG-lemma (Ζεύς, Δίς) miatt a gép nem találta, és így nincs a jóváhagyott 292 szó között; ezen kívül a Perseus egymagában nem tanú, a TAGNT-vel csak egy számító tanú van
 G2208	perseus_csere	gepi_lemma_egyezes	irhato	mért tanú; a régi cella pótszöveg
 G2211	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G2216	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”

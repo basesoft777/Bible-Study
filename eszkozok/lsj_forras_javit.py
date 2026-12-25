@@ -28,7 +28,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import lsj_elotag as ELOTAG  # noqa: E402  (KI23.3: a hibás Perseus-alakok és a megadott lemma-alakok listái)
+import lsj_elotag as ELOTAG  # noqa: E402  (KI23.3: a hibás Perseus-alakok listája; a `keszit` a beírás foltjával használja)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TABLA = os.path.join('adat', 'lsj_forras_javitas.tsv')
@@ -241,18 +241,6 @@ def tbesg_lemmak(tbesg_fajl):
     return ki
 
 
-def lemma_alakja(strong, lemma):
-    """A Perseus-kulcshoz használt lemma: a `lsj_szocikk_potlas.tsv` szavánál a megadott alak (a TBESG-lemma első
-    tagja, `=` vagy `,` mentén), másnál a TBESG-lemma változatlanul (KI23.3)."""
-    p = ELOTAG.potlasok().get(strong)
-    if p is None:
-        return lemma
-    elso = unicodedata.normalize('NFC', re.split('[=,]', lemma)[0].strip())
-    if elso != unicodedata.normalize('NFC', p['lemma']):
-        raise JavitasHiba('%s: a megadott alak (%s) nem a TBESG-lemma (%s) első tagja' % (strong, p['lemma'], lemma))
-    return p['lemma']
-
-
 def nyers_tabla(fajl=None):
     """{'G0002': teljes szócikk} a `LSJ_teljes.tsv`-ből."""
     ki = {}
@@ -291,7 +279,7 @@ def keszit(perseus_mappa, ts, gyoker=ROOT):
         per_kulcs.setdefault(e['key'], []).append(e)
     sorok = []
     for strong in sorted(osz):
-        lem = lemma_alakja(strong, lemma.get(strong, ''))
+        lem = lemma.get(strong, '')
         modszer, talalat = 'gepi_nincs_lemma_egyezes', []
         if strong in KEZI_KIZART:
             modszer = 'kezi_kizaras'

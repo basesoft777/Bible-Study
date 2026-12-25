@@ -15,6 +15,10 @@ from sornaplo import alap_commit  # noqa: E402
 ATNEZVE = {'G3801'}
 KEZI = {'G4555': 'jelentés is áll benne („sardine”)', 'G0095': 'LSJ-szerű utaló („see …”)', 'G0147': 'LSJ-szerű utaló, határozói alakkal („see … Adv.”)',
         'G0274': 'LSJ-szerű utaló, határozói alakkal („see … Adv.”)',
+        'G1672': 'van Perseus-szócikke (Ἕλλην, eng5#n33819), de az összetett TBESG-lemma (Ἕλλην=Ἕλλην) miatt a gép nem találta, és így nincs a jóváhagyott 292 szó között; ezen kívül a Perseus egymagában nem tanú, a TAGNT-vel csak egy számító tanú van',
+        'G1673': 'van Perseus-szócikke (Ἑλληνικός, eng5#n33822), de az összetett TBESG-lemma (Ἑλληνικός=Ἑλληνικός) miatt a gép nem találta, és így nincs a jóváhagyott 292 szó között; ezen kívül a Perseus egymagában nem tanú, a TAGNT-vel csak egy számító tanú van',
+        'G1674': 'van Perseus-szócikke (Ἑλληνίς, eng5#n33824), de az összetett TBESG-lemma (Ἑλληνίς=Ἑλληνίς) miatt a gép nem találta, és így nincs a jóváhagyott 292 szó között; ezen kívül a Perseus egymagában nem tanú, a TAGNT-vel csak egy számító tanú van',
+        'G2203': 'van Perseus-szócikke (Ζεύς, eng7#n46195), de az összetett TBESG-lemma (Ζεύς, Δίς) miatt a gép nem találta, és így nincs a jóváhagyott 292 szó között; ezen kívül a Perseus egymagában nem tanú, a TAGNT-vel csak egy számító tanú van',
         'G2972': 'van Perseus-szócikke (Κῶς, a sziget; eng11#n61401), de a TBESG-lemma ékezete (Κώς) eltér: a pontos kulcs nem találja, ékezet nélkül három szócikk adódik (Κῶς, κῶς A, κῶς B); a kézi kiválasztáshoz vak ítélet kell, az nincs',
         'G4218': 'a Perseus-LSJ a simuló ποτέ-t a πότε (G4219) szócikkében tárgyalja (eng17#n85971: „indef. ποτε … enclit. Particle”); önálló szócikke nincs, a szülőszócikk jelzéssel való beírása szerkesztői döntés és vak ítélet nélkül nem mehet'}
 SZAVAK = set('''this entry is a name title city people river land or tribe and not defined by lsj note there are some exceptions they will have

@@ -9,7 +9,7 @@ index 1b6a1395a..e4690c213 100644
 -942 sora nem LSJ-szöveg, hanem a modul készítőjének pótszövege (név-helyőrző, Strong-mondat, nyelvtani megjegyzés). A nyers
 -tábla érintetlen marad (kimeneti csere nincs); ez a tábla Strong-számonként döntést rögzít, az `lsj` tábla építésekor
 +942 sora a beírás előtt nem LSJ-szöveg volt, hanem a modul készítőjének pótszövege (név-helyőrző, Strong-mondat, nyelvtani
-+megjegyzés). A 241 KI23.3 beírása óta a nyers tábla cellái részben javítottak: 256 szócikk a Perseus-LSJ szövegét kapta (13 cellában a forrás hibás előtagja, egyben hiányzó szóköze javítva, DT-F241kac), 646
++megjegyzés). A 241 KI23.3 beírása óta a nyers tábla cellái részben javítottak: 252 szócikk a Perseus-LSJ szövegét kapta (13 cellában a forrás hibás előtagja, egyben hiányzó szóköze javítva, DT-F241kac), 646
 +helykitöltő cella üres (visszavonható naplók: `naplok/BEOLVASZTAS/lsj/`, `lsj_uritett/`); a többi cella a modul szövege. Ez a
 +tábla Strong-számonként döntést rögzít (a beírt cellák sora is megmarad: a `jelzes` és a döntés innen jön), az `lsj` tábla
 +építésekor

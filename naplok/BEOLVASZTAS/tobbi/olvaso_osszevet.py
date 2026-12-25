@@ -6,7 +6,7 @@
 
 Mindkét fát külön folyamat olvassa (`--kinyer MAPPA`), a saját `eszkozok/` moduljaival. Mért réteg (romlás = a megjelenített
 szöveg vagy lista változik, kivéve a név szerint kimondott várt változást):
-  lsj_olvaso    az olvasó LSJ-blokkja a 902 érintett Strongra (`azonossag/meres.py`, `blokkok._r_lsj`)
+  lsj_olvaso    az olvasó LSJ-blokkja a 898 érintett Strongra (`azonossag/meres.py`, `blokkok._r_lsj`)
   lsj_tabla     a `pardes.db` `lsj` táblája (`lsj_forras_javit.alkalmaz`), minden sor
   lsj_jelzes    a javítótábla típusa, jelzése és szövege (a lapgen szülő-jelzése)
   lsj_nyers     a nyers cellát olvasók: `szo_eredet.lsj_fej_zarojel`, `lexikon_general.lsj_csonk` (ismert változás)
@@ -28,8 +28,8 @@ Várt változás (minden más romlott hely):
     lapján; kisebb, de nem nulla számláló, új számláló, megváltozott mondat vagy más lap: romlott;
   * DT-F241kac: a Perseus-előtag javítása (`eszkozok/lsj_elotag.py`), pontosan a hibás -> javított alak cseréje az
     olvasó blokkjában, az `lsj` táblában és a javítótábla szövegében;
-  * KI23.3: a `lsj_javitosor_valtozas.tsv` Strongjai, pontosan a beadandó lista `uj` szövegével (a „nincs szócikk”
-    helyére a szócikk, G1735-nél egy betű) az olvasó blokkjában, az `lsj` táblában és a javítótáblában;
+  * KI23.3: a `lsj_javitosor_valtozas.tsv` Strongjai, pontosan a beadandó lista `uj` szövegével (ma
+    csak a G1735, egy betű) az olvasó blokkjában, az `lsj` táblában és a javítótáblában;
   * `lsj_nyers`: ismert változás (a nyers cella maga a javított szöveg).
 
 TSV-olvasás split('\\t') (a csv modul nélkül).
@@ -77,7 +77,7 @@ def valtozo_sorok():
 
 
 def strongok():
-    """A 902 érintett LSJ-Strong (256 csere, 646 kiürítés) a listákból (a kinyerő saját fájából független)."""
+    """A 898 érintett LSJ-Strong (252 csere, 646 kiürítés) a listákból (a kinyerő saját fájából független)."""
     ki = []
     for nev in ('lsj_csere_irhato.tsv', 'lsj_potszoveg_csere.tsv'):
         with open(os.path.join(ITT, nev), encoding='utf-8') as f:

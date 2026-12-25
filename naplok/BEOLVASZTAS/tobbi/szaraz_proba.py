@@ -344,7 +344,6 @@ def lsj(perseus_mappa):
         sor = dict(friss[s], proveniencia=re.sub(r'ts=\S+', 'ts=' + TS_UJSOR, friss[s]['proveniencia']))
         hatalyos[s] = sor
         valtozo.append([sor[o] for o in J.FEJLEC] + [sha1('\t'.join(tabla[s][o] for o in J.FEJLEC))])
-    potlas = EL.potlasok()
     print('lsj: módosuló javítósor %d: %s' % (len(valtozo), ' '.join(x[0] for x in valtozo)))
 
     # -- a) csere-lista --------------------------------------------------------------------------------------------
@@ -367,8 +366,6 @@ def lsj(perseus_mappa):
             fej = fej.split(';;')[0].strip()
             assert len(fej) > 1, (s, a)
             tanuk.append('PERSEUS_XML::%s::igazol::%s' % (a, fej))
-        if s in potlas:
-            tanuk.append('TAGNT::%s::igazol::%s' % (potlas[s]['tagnt_hely'], potlas[s]['tagnt_idezet']))
         a_oszt = r['osztaly'].startswith('A')
         sab = sablon(regi)
         eltunik, szosor = B.valtozo_heber(regi, 0, regi, uj)
@@ -496,7 +493,7 @@ def lsj(perseus_mappa):
     for x in kisero:
         s = x[0]
         perseus_l = [per_azon[a]['key_uni'] for a in x[7].split(';')]
-        for forras, lemmak in (('Strong_szotar', szotar.get(s, [])), ('TBESG', [J.lemma_alakja(s, lemma[s])] if lemma.get(s) else []),
+        for forras, lemmak in (('Strong_szotar', szotar.get(s, [])), ('TBESG', [lemma[s]] if lemma.get(s) else []),
                                ('Macula_gorog', sorted(macula.get(s, ())))):
             if not lemmak:
                 db[(forras, 'nincs_adat')] += 1

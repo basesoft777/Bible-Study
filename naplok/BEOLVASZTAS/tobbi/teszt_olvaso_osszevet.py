@@ -92,7 +92,7 @@ class ModosuloSor(unittest.TestCase):
 
     def test_a_valodi_listabol(self):
         valtozo = O.valtozo_sorok()
-        self.assertEqual(set(valtozo), {'G1672', 'G1673', 'G1674', 'G1735', 'G2203'})
+        self.assertEqual(set(valtozo), {'G1735'})
         for s, (_t, jelzes, szoveg, lista) in valtozo.items():
             self.assertEqual((jelzes + ' ' if jelzes else '') + szoveg, lista, s)
             self.assertTrue(O.vart_valtozas('lsj_tabla', s, 'x', lista, valtozo), s)

@@ -4,8 +4,7 @@
 DT-F241kac).
 
 A lista `fajta` oszlopa: `elotag` (hibás előtag) vagy `szokoz` (összetapadt névelő és rövidített alak, KI23.3); a
-`tagnt_strong` oszlop a TAGNT-tanú Strongja, ha eltér a sorétól. Ugyanitt a `lsj_szocikk_potlas.tsv` olvasója: a
-TBESG-ben összetett lemmájú szavak megadott alakja.
+`tagnt_strong` oszlop a TAGNT-tanú Strongja, ha eltér a sorétól.
 
 A rögzített Perseus-LSJ (PerseusDL/lexica@1c34cdf756c63cf37db61bd366d733431dbd7aa0) néhány kötőjeles alakja a szomszéd
 szócikk vagy szó előtagját kapta (pl. `ἐπιγενν-γίνομαι`), miközben a `key` és a teljes `orth` jó: forráshiba, nem az
@@ -27,21 +26,15 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 JEL = 'KI23.3, kapitányi döntés, 2026-12-24'      # a beírt szövegbe döntésszám nem kerül (E32)
 LISTA = 'naplok/BEOLVASZTAS/tobbi/lsj_elotag.tsv'
-POTLAS = 'naplok/BEOLVASZTAS/tobbi/lsj_szocikk_potlas.tsv'
 SZOKOZ_JEL = 'KI23.3, kapitányi döntés, 2026-12-25'
 
-def _lista(lista=LISTA):
+def _lista():
     """A bemeneti lista sorai; az adat a listában áll, a kódban nem (folt-kapu, E49)."""
-    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), *lista.split('/')),
+    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), *LISTA.split('/')),
               encoding='utf-8-sig') as f:
         sorok = [s.rstrip('\r') for s in f.read().split('\n') if s.strip()]
     fej = sorok[0].split('\t')
     return [dict(zip(fej, s.split('\t'))) for s in sorok[1:]]
-
-
-def potlasok():
-    """{strong: sor} a `POTLAS` listából (`lemma`, `tagnt_hely`, `tagnt_idezet`, `indok`)."""
-    return {r['strong']: r for r in _lista(POTLAS)}
 
 
 def fajta(strong):

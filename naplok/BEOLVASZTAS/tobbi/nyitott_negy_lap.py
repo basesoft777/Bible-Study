@@ -20,7 +20,7 @@ ITT = os.path.dirname(os.path.abspath(__file__))
 GY = os.path.dirname(os.path.dirname(os.path.dirname(ITT)))
 sys.path.insert(0, os.path.join(GY, 'eszkozok'))
 LAPOK = ('HAMART-001', 'ISTENTISZT-001', 'TEREMT-001', 'ANTROP-001')
-FEJ = ('szint', 'lap', 'strong', 'osztaly', 'hely', 'ok')
+FEJ = ('szint', 'lap', 'strong', 'szakasz', 'osztaly', 'hely', 'ok')
 
 
 def tabla(nev):
@@ -57,8 +57,8 @@ def main():
             for szint, hol in (('szolista', lapja), ('emlites', emlit)):
                 lap = [m for m in LAPOK if m in hol.get(s, ()) and not (szint == 'emlites' and m in lapja.get(s, ()))]
                 if lap:
-                    ki.append((szint, ';'.join(lap), s, osztaly, hely, ok))
-    ki.sort(key=lambda x: (x[0] != 'szolista', x[1:5]))
+                    ki.append((szint, ';'.join(lap), s, '', osztaly, hely, ok))      # az LSJ és az LXX nem szakaszos
+    ki.sort(key=lambda x: (x[0] != 'szolista', x[1:6]))
     with open(os.path.join(ITT, 'nyitott_negy_lap.tsv'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('# GENERÁLT: naplok/BEOLVASZTAS/tobbi/nyitott_negy_lap.py | scope=a négy lap szavai × %d nyitott LSJ-sor és %d nyitott '
                 'LXX-token | forras=lsj_zaras.tsv + lxx_kiserolap.tsv + lxx_irhato.tsv + lexikon/*.md | ts=2026-12-25\n'
@@ -66,7 +66,7 @@ def main():
         f.write(''.join('\t'.join(x) + '\n' for x in [FEJ] + ki))
     print('nyitott LSJ %d, LXX %d; saját szón %d, említett szón %d' % (
         len(helyek) - len(lxx), len(lxx), sum(x[0] == 'szolista' for x in ki), sum(x[0] == 'emlites' for x in ki)))
-    for (szint, lap, s, osztaly), n in sorted(collections.Counter(x[:4] for x in ki).items()):
+    for (szint, lap, s, _sz, osztaly), n in sorted(collections.Counter(x[:5] for x in ki).items()):
         print('  %s | %s | %s | %s | %d' % (szint, lap, s, osztaly, n))
 
 
