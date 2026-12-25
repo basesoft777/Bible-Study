@@ -85,7 +85,7 @@ A K4 táblasora nincs beírva, mert az `adat/` tábláit nem írom: `naplok/F241
 
 Újraszámolja a jelölteket (az eltérés név szerint), beírja az oszlopot, újragenerálja a magyar illesztést, a határlistát, a versjelentést és az `adat/vers_szabaly_pont.tsv`-t, kiüríti a várt sorokat, lefuttatja a K1-et, a K2-t és a határkaput, és ellenőrzi, hogy az öt, átmenetileg üres szakasz (H3988/11, H5117/13, H5676/5, H5676/6, H6485/12) egyike sem üres. Idegen `--gyoker` mellett `--ir` minden írás előtt megáll. Külön marad: a `hibaokok.tsv` sora, az SQLite-séma mintája, és a `HATAR_KIVETEL` fölösleges tételei.
 
-**Próba a javítókör után:** PROBA_HELY
+**Próba a javítókör után** (eldobható munkafa, `8e0c4097a`, `ujraszamol --ts 2026-12-25 --ir`, 2026-12-25): kilépési kód 0, a jelöltlista nem tér el a commitolttól, 705 jel beírva, 102 cellás határlista, K1, K2, határkapu és az öt szakasz rendben, a `teszt_bdb_folytatas.py` a beírt állapoton is zöld. Négy `adat/` tábla íródik (`bdb_szakaszok`, `bdb_szakasz_hu`, `bdb_vers_jelentes`, `vers_szabaly_pont`); a repó tábláit nem írtam.
 
 ## 6. Az oszloptól független mérések
 
