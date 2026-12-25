@@ -11,7 +11,7 @@ import unittest
 
 import kozos  # noqa: F401  (a sys.path beállítása)
 from kozos import MINTALAPOK
-from lapgen import fo, konfig
+from lapgen import fo, konfig, nyom
 from lapgen.bemenet import kartya as K
 from lapgen.bemenet.jelolt import JelFajta, Jeloles, Jelolt, JeloltHiba, KaroliSzam
 from lapgen.megjelenites.md.iro import JELOLES
@@ -428,7 +428,7 @@ class TakaritasNyoma(unittest.TestCase):
     def test_a_kiirt_tabla_es_az_osszesites(self):
         bek = K.Bekezdes([_jelolt('a (); b ; c')])
         sorok = [('G1941', 'Thayer', '5.', t) for t in K.takaritas(bek)]
-        tabla = [s.split('\t') for s in fo.takaritas_szoveg(sorok).split('\n')[:-1]]
+        tabla = [s.split('\t') for s in nyom.takaritas_szoveg(sorok).split('\n')[:-1]]
         self.assertEqual(tuple(tabla[0]), konfig.TAKARITAS_OSZLOPOK)
         self.assertEqual([len(s) for s in tabla], [8, 8, 8])
         self.assertEqual(tabla[1][:4], ['G1941', 'Thayer', '5.', K.TAKARITAS_KIESES])

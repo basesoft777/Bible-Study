@@ -44,7 +44,7 @@
 - **festek** — a festékpróba (GK-08b): bizonyíték arra, hogy belső szöveg nem szivárog a lapra.
   ny: szivargasok(), proba(), main() · imp: fo, md/iro, szoveg
 - **fo** — az új lapgenerátor belépési pontja.
-  ny: Mod, Kornyezet, Keret, Eredmeny, szakaszrend(), nyersjel_dontes(), motivum_id_dontes(), lap_keszit(), Forrasok, takaritas_szoveg(), takaritas_osszesites(), futtat() · imp: alakosztaly, bekotes, bemenet, bemenet/gerinc, bemenet/jegyzek, bemenet/kartya, bemenet/motivum, bemenet/szotar_javitas, ismetles, konfig, md/iro, motivum_id, munkaszo, nevelo, nyom, szakaszok, szamitas/szocikkek, szerkezet, szoveg
+  ny: Mod, Kornyezet, Keret, Eredmeny, szakaszrend(), nyersjel_dontes(), motivum_id_dontes(), lap_keszit(), Forrasok, takaritas_osszesites(), futtat() · imp: alakosztaly, bekotes, bemenet, bemenet/gerinc, bemenet/jegyzek, bemenet/kartya, bemenet/motivum, bemenet/szotar_javitas, ismetles, konfig, md/iro, motivum_id, munkaszo, nevelo, nyom, szakaszok, szamitas/szocikkek, szerkezet, szoveg
 - **hash_or_kapu** — a regressziós mérce hash-őre a push előtti kapuban és a CI-ben (F218a, 6. ellenőrzés E1).
   ny: uj_kiadas_kulcsok(), alap_kiadasok_szoveg(), kiadas_jel_e(), referencia_utvonalak(), erintett(), main() · imp: regresszio
 - **hibafajta** — hibafajta-kapuk a kész lap mondatain.
@@ -61,7 +61,7 @@
 - **nevelo** — a lista- és táblaelem névelő-kapuja, a cella típusa szerint (F241.5b, D16 (c)).
   ny: elemek(), nevelos(), nevelo_helye(), mentes(), mentes_fv(), talalatok(), NeveloHiba, kapu() · imp: bemenet/jegyzek, szoveg
 - **nyom** — a lap szövegdarabjainak forrásnyoma mellékfájlban (F266, a #241 Z17 lépése).
-  ny: iras(), olvas() · imp: md/iro, szoveg
+  ny: iras(), takaritas_szoveg(), olvas() · imp: konfig, md/iro, szoveg
 - **regresszio** — az új lap összevetése a referenciával (F218a brief 8.1).
   ny: MerceHiba, olvas(), van_fajl(), szoveget_ir(), tsv_sorok(), sor_hash(), kapu_mod(), megszunt_utod(), hash_or(), hash_or_reszletes(), naplo_or(), alblokkok(), szakaszol(), sor_diff(), osszevet(), hibaok_tabla(), hibaok_azonositok(), engedelyek_betolt(), meres(), jelentes_szoveg(), reszletes_szoveg(), szamlalok(), szamlalo_jelentes(), main() · imp: bemenet, bemenet/hibaok · kulcs: d13(5), s5(8) · →sz 1, 5
 - **szakaszok** — a lap szakaszmodellje: a szakaszok rendje, száma, nézete és a hozzájuk tartozó számító és megjelenítő függvény.
