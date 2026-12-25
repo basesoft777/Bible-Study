@@ -141,6 +141,17 @@ LEXIKON_HIANY_JELZES = {
     'G3563': 'FÉLREVEZETŐ: a νου, νώ korábbi alak, de a νοι mellett egyenrangúnak látszik'}
 SORREND_VEGE = {'sofista': 1, 'beszuras_szokoz': 2, 'ures_zarojel': 3}     # a lista végén állnak: a korábbi `azon`-ok nem csúsznak
 HAMIS_VERSSZAM_NYITOTT = ('G2007', 'G2409')     # kapitányi döntés 8.: név szerint nyitva marad
+KOZVETLEN_OK = ('kapitányi döntés 2026-12-25 (DT1204 végleges alakja): a vak ítélő a normalizálónak előtorzított köztes alakot '
+                'kapta, nem a véglegeset; közvetlen csere a mai cellából')
+# (strong, szakasz, a cella mai szövege, a végleges alak, a TAHOT-vers, amelynek szórendje igazolja)
+KOZVETLEN_CSERE = (
+    ('G1188', 'sz2', 'יָשַׁב פְּ לִימִין', 'יָשַׁב לִימִין פְּ', '1Kir 2:19'),
+    ('G4750', 'sz3', 'אֶל־פֶּה פֶּה דִּבֶּר', 'פֶּה אֶל־פֶּה דִּבֶּר', '4Móz 12:8'))
+# az angol szakasz hasonló szórendje: csak név szerinti nyitott sor, csere nem készül
+ANGOL_SZOREND = tuple(
+    dict(strong=st, szakasz=sz, osztaly='angol_szorend', regi=regi, uj=uj, nyelv='en', allapot='nyitott', azon='ang-%02d' % n,
+         ok='az angol szakasz héber szórendje ugyanaz a torz alak, mint a magyaré volt; csere nem készül (kapitányi döntés, 2026-12-25)')
+    for n, (st, sz, regi, uj, _h) in enumerate(KOZVETLEN_CSERE, 2))
 
 
 def alap_commit():
@@ -1105,6 +1116,27 @@ class Epito:
                            'be_ures_zarojel', par='u%s%s' % (strong, regi.split(':')[1][:2]),
                            tanuk=ATEMELT_JEL + 'kiesesjel ;; ' + tanu, allapot='atemelt', ok=URES_OK)
 
+    def kozvetlen_csere(self):
+        """A `KOZVETLEN_CSERE` helyei: a köztes (B78) és a ráépülő héber szórendsor `helyettesitett`, helyettük egy csere a mai
+        cella alakjából a véglegesbe; a sor a lista végén áll. A tanú a TAHOT teljes verse, amelyből a sorrend látszik."""
+        self.tahot()
+        for strong, sz, regi, uj, vers in KOZVETLEN_CSERE:
+            kulcs, c = self.hu[strong, sz]
+            assert c['eredeti'].count(regi) == 1, (strong, sz, regi)
+            b78 = [o for o in c['ops'] if o['osztaly'] == 'b78:egyeb' and o['regi'] == regi]
+            assert len(b78) == 1, (strong, sz, len(b78))
+            kozbenso = [o for o in c['ops'] if o['osztaly'] == 'heber_sorrend' and o['regi'] == b78[0]['uj']]
+            assert len(kozbenso) == 1 and kozbenso[0]['uj'] == uj, (strong, sz, [o['uj'] for o in kozbenso])
+            for o in b78 + kozbenso:
+                o['allapot'], o['ok'] = 'helyettesitett', KOZVETLEN_OK
+            c['most'] = alkalmaz_reszhalmaz(c['eredeti'], c['ops'], lambda _o: True)[0]
+            assert c['most'].count(regi) == 1, (strong, sz, regi)
+            tanu = 'TAHOT::%s::igazol::%s' % (vers, self._tahot_vers[vers])
+            op = self.csere(c, F_TABLA, kulcs, 'forditas_hu', c['most'].find(regi), regi, uj, 'b78:egyeb',
+                            '%s kozvetlen' % b78[0]['eredet'], tanuk=ATEMELT_JEL + 'egyeb ;; ' + tanu, allapot='atemelt',
+                            ok=KOZVETLEN_OK)
+            op['_veg'] = 4
+
     def lsj_tanu(self, strong, lapszam):
         """Az LSJ saját tétele: a `strong` szócikke idézi a „Pl. Sph. <lapszám>” helyet (különben üres)."""
         idezet = 'Pl. Sph. %s' % lapszam.rstrip('ab')
@@ -1272,6 +1304,7 @@ class Epito:
         self.idezojel_glossza()
         self.kezi_felulbiralat()
         self.atemelt_dontes()
+        self.kozvetlen_csere()
         self.sofista_atiras()
         self.szokoz_csere()
         self.ures_zarojel()
@@ -1303,7 +1336,7 @@ class Epito:
 
     def operaciok(self):
         ki = [op for c in self.cellak.values() for op in c['ops']]
-        ki.sort(key=lambda o: (SORREND_VEGE.get(o['osztaly'], 0), o['nyelv'] != 'hu', o['tabla'], o['kulcs'], o['sorszam']))
+        ki.sort(key=lambda o: (o.get('_veg', SORREND_VEGE.get(o['osztaly'], 0)), o['nyelv'] != 'hu', o['tabla'], o['kulcs'], o['sorszam']))
         for i, op in enumerate(ki, 1):
             op['azon'] = 'thj-%05d' % i
         return ki
@@ -1622,6 +1655,7 @@ def kimenetek(e):
                                 ok=(jelzes + '; ' if jelzes else '') + LEXIKON_HIANY_OK % (elveszett or '(csak szóköz)')))
     assert len(lexikon) == 19, len(lexikon)
     lexikon.append(dict(ANGOL_ELIRAS))
+    lexikon.extend(dict(x) for x in ANGOL_SZOREND)
     ki['nyitott_nev_szerint.tsv'] = tsv_bajt(
         'minden nem írható és nem átemelt sor', 'valtozaslista.tsv',
         ('strong', 'szakasz', 'osztaly', 'regi', 'uj', 'ok', 'nyelv', 'allapot', 'azon'),

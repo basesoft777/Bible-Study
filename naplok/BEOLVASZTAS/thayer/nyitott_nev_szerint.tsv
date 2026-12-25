@@ -24,8 +24,7 @@ G1097	sz12	alaki:idezojel	'az elme szemével látni'	„az elme szemével látni
 G1097	sz12	alaki:idezojel	'Critical Notes'	„Critical Notes”	kapitányi döntés 6.: név szerint kimarad, a glosszát változtatná	hu	nyitott	thj-00584
 G1100	sz4	lexikon_hiany			a nyers lexikonban a „<” jel mögött még ez áll: „)”; hiányzik az angolból és a magyarból is; új fordítás a kiadás utánra	hu+en	nyitott	lex-04
 G1105	sz2	b78:egyeb	Septuaginta is a עָנָן szóra	Septuaginta is a עָנָן fordítására használja	vak ítélet: regi, nem az új alak a jobb	hu	nyitott	thj-00588
-G1188	sz2	b78:egyeb	יָשַׁב פְּ לִימִין	פְּ לִימִין יָשַׁב	vak ítélet: regi, nem az új alak a jobb	hu	nyitott	thj-00610
-G1188	sz2	heber_sorrend	פְּ לִימִין יָשַׁב	יָשַׁב לִימִין פְּ	fugg: egy nem írható, korábbi cserére épül	hu	nyitott	thj-00612
+G1188	sz2	angol_szorend	יָשַׁב פְּ לִימִין	יָשַׁב לִימִין פְּ	az angol szakasz héber szórendje ugyanaz a torz alak, mint a magyaré volt; csere nem készül (kapitányi döntés, 2026-12-25)	en	nyitott	ang-02
 G1439	sz4	alaki:idezojel	'ne álljatok ellen nekik, hagyjátok őket,'	„ne álljatok ellen nekik, hagyjátok őket,”	kapitányi döntés 6.: név szerint kimarad, a glosszát változtatná	hu	nyitott	thj-00728
 G1439	sz4	alaki:idezojel	'engedjétek meg nekik, hogy még eddig a végletig is elmenjenek'	„engedjétek meg nekik, hogy még eddig a végletig is elmenjenek”	kapitányi döntés 6.: név szerint kimarad, a glosszát változtatná	hu	nyitott	thj-00729
 G1453	sz9	alaki:idezojel	'down'	„down”	kapitányi döntés 6.: név szerint kimarad, a glosszát változtatná	hu	nyitott	thj-00734
@@ -72,8 +71,7 @@ G4561	sz7	alaki:idezojel	'az állati természet'	„az állati természet”	kap
 G4674	sz2	filemon	Phi 1:14	Phm 1:14	a szócikk szava nem áll mindkét tanúnál: Filem 1:14	en	nyitott	thj-03347
 G4674	sz2	filemon	Fil 1:14	Filem 1:14	a szócikk szava nem áll mindkét tanúnál: Filem 1:14	hu	nyitott	thj-02481
 G4723	sz2	heber_sorrend	עָקָר עֲקָרָה	עֲקָרָה עָקָר	vak ítélet: regi, nem az új alak a jobb	hu	nyitott	thj-02506
-G4750	sz3	b78:egyeb	אֶל־פֶּה פֶּה דִּבֶּר	דִּבֶּר אֶל־פֶּה פֶּה	vak ítélet: egyforma, nem az új alak a jobb	hu	nyitott	thj-02522
-G4750	sz3	heber_sorrend	דִּבֶּר אֶל־פֶּה פֶּה	פֶּה אֶל־פֶּה דִּבֶּר	fugg: egy nem írható, korábbi cserére épül	hu	nyitott	thj-02526
+G4750	sz3	angol_szorend	אֶל־פֶּה פֶּה דִּבֶּר	פֶּה אֶל־פֶּה דִּבֶּר	az angol szakasz héber szórendje ugyanaz a torz alak, mint a magyaré volt; csere nem készül (kapitányi döntés, 2026-12-25)	en	nyitott	ang-03
 G4755	sz5	alaki:idezojel	'captain of the temple'	„captain of the temple”	kapitányi döntés 6.: név szerint kimarad, a glosszát változtatná	hu	nyitott	thj-02527
 G4893	sz4	alaki:nevalak	Thucydides	Thuküdidész	kapitányi döntés 2026-12-24: latin műcím része, a név a cím nyelvén marad	hu	nyitott	thj-02602
 G5009	sz4	alaki:idezojel	'belső kamra'	„belső kamra”	kapitányi döntés 6.: név szerint kimarad, a glosszát változtatná	hu	nyitott	thj-02683

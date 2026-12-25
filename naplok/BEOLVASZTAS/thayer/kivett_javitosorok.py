@@ -7,7 +7,9 @@ Kivett javítósor: az `adat/szotar_hu_javitas.tsv` olyan Thayer-sora, amely az 
 `adat/thayer_forras_javitas.tsv` olyan sora, amely az alapban `javitva`, ma nem. Ítélet soronként:
   megvan    a mai lapon álló alak (javítósorok, majd a normalizáló cseréi) a javítás helyén a beírt cellában is áll;
   atirva    a javítás helyén a lista mást ír, és az a javítósor saját `b78:<n>` cseréje (rögzített döntés);
-  hianyzik  a javítás nincs a beírt cellában, és a listában sincs róla csere (visszaesés).
+  hianyzik  a javítás nincs a beírt cellában, és a listában sincs róla csere (visszaesés);
+  dontes    a javítás nincs a beírt cellában, mert a `NEVEZETT` hely név szerinti döntése a régi alakot tartja.
+A `NEVEZETT` helyek sorai név szerint is kiíródnak.
 Kilépési kód: 0, ha nincs hiányzó; 1, ha van; 2, ha nincs kivett sor. Ellenpélda: teszt_kivett_javitosorok.py.
 """
 import argparse
@@ -25,6 +27,9 @@ if hasattr(sys.stderr, 'reconfigure'):
 GY = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 CSERE = 'naplok/BEOLVASZTAS/thayer/irhato_csereterv.tsv'
 B78_REF = '4f6b7d45d'          # a `b78:<n>` sorszám a javítótábla sora ebben a commitban (naplok/THAYER_DONTESEK/keszit.py)
+# név szerint követett helyek (kapitányi döntés, 2026-12-25); ahol az érték nem üres, a régi alak marad, ez az indoka
+NEVEZETT = {('G1105', 'sz2'): 'vak ítélet: a mai táblaszöveg marad (a régit tartotta jobbnak)',
+            ('G1188', 'sz2'): '', ('G4750', 'sz3'): ''}
 
 
 def sorok(szoveg):
@@ -134,6 +139,8 @@ def merj(alap):
                 it = ('megvan', '')
             elif listas and all(u in irt for u in listas):
                 it = ('atirva', 'a lista a javítósor helyére maga ír: ' + ' | '.join(u for u in listas if u)[:120])
+            elif NEVEZETT.get(ck) and not listas and r['hibas_alak'] in irt:
+                it = ('dontes', NEVEZETT[ck])
             else:
                 it = ('hianyzik', 'a javított alak nem áll a beírt cellában, a listában nincs róla csere')
             ki.append(('szotar_hu_javitas', r['strong'], r['kulcs'], r['tetel'], r['hibas_alak'], r['javitott_alak']) + it)
@@ -160,9 +167,14 @@ def main(argv=None):
     for t in ('szotar_hu_javitas', 'thayer_forras_javitas'):
         s = [x for x in ki if x[0] == t]
         c = collections.Counter(x[6] for x in s)
-        print('%s: kivett %d / megvan %d / átírva %d / hiányzik %d' % (t, len(s), c['megvan'], c['atirva'], c['hianyzik']))
+        print('%s: kivett %d / megvan %d / átírva %d / döntés %d / hiányzik %d'
+              % (t, len(s), c['megvan'], c['atirva'], c['dontes'], c['hianyzik']))
     c = collections.Counter(x[6] for x in ki)
-    print('összesen: kivett %d / megvan %d / átírva %d / hiányzik %d' % (len(ki), c['megvan'], c['atirva'], c['hianyzik']))
+    print('összesen: kivett %d / megvan %d / átírva %d / döntés %d / hiányzik %d'
+          % (len(ki), c['megvan'], c['atirva'], c['dontes'], c['hianyzik']))
+    for x in ki:
+        if x[0] == 'szotar_hu_javitas' and (x[1], x[2]) in NEVEZETT:
+            print('NEVEZETT\t' + '\t'.join(x[1:3] + x[4:]))
     for x in hiany:
         print('HIÁNYZIK\t' + '\t'.join(x[:6] + x[7:]))
     bent = [r for r in mai('adat/szotar_hu_javitas.tsv') if r['szotar'] == 'Thayer']

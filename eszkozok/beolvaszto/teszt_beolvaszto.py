@@ -4502,7 +4502,13 @@ def test_zc7_thayer_tiltott_hely():
     t = {'regi': 'a b', 'uj': '*'}                              # a `bdb_pr` listáján a „*” közönséges szöveg
     assert M.tilto_el(t, 'x a b y', 'x b a y') == [] and M.tilto_el(dict(t, _barmely=True), 'x a b y', 'x b a y') == [2]
     valodi = [x.split('\t') for x in olvas(GYOKER, TP.tilto).decode('utf-8').replace('\r', '').split('\n')[2:-1]]
-    assert len(valodi) == 10 and all(m[4] == '*' for m in valodi)
+    # 10 sor; a G1188 sz2 és a G4750 sz3 csak a köztes alakot tiltja, a végleges alakot közvetlen csere írja (2026-12-25)
+    assert len(valodi) == 10
+    nevezett = {x[1].split('|')[1] for x in valodi if x[4] != '*'}
+    assert nevezett == {'strong=G1188', 'strong=G4750'}, nevezett
+    for strong, sz, regi, uj in (x for x in T.EGYEB_ZART if x[0] in ('G1188', 'G4750')):
+        sorai = [x for x in valodi if 'strong=%s|' % strong in x[1] and x[2] == 'forditas_hu' and x[4] != '*']
+        assert len(sorai) == 1 and sorai[0][3] == regi and sorai[0][4] != uj, (strong, sorai)
 
 
 def test_zc4_thayer_osztalyok():
@@ -4558,7 +4564,7 @@ def test_zc4_thayer_osztalyok():
     for kk, par, tanuk in ((dict(k, jelentes_szam='sz5'), sof, (lsj,)), (k, (sof[0], sof[1] + 'x'), (lsj,)), (k, sof, ()),
                            (k, sof, (('LSJ', 'G1624', 'S. Ph. 222'),))):
         assert T.tartalom_baj('sofista', hu, kk, 'sofista', *par, tanuk), (kk, par, tanuk)
-    assert len(T.SOFISTA) == 4 and len(T.BESZURASOK) == 15 and len(T.EGYEB_ZART) == 19 and len(T.BETU_ZART) == 15 and len(T.NEV_HELYEK) == 42
+    assert len(T.SOFISTA) == 4 and len(T.BESZURASOK) == 15 and len(T.EGYEB_ZART) == 21 and len(T.BETU_ZART) == 15 and len(T.NEV_HELYEK) == 42
     for (strong, sz, regi, uj), osztaly, ok in [(x, 'egyeb', 'b78:egyeb') for x in T.EGYEB_ZART] + [(x, 'heber_betu', 'b78:heber_betu')
                                                                                                    for x in T.BETU_ZART]:
         k = {'strong': strong, 'jelentes_szam': sz}
@@ -4646,7 +4652,7 @@ def test_zc9_thayer_egyeb_szokoz():
     for regi, uj in (('1Móz 9:4', '1 Móz 9:4'), ('2:12a', '2:12 a'), ('Sept.622γέροντα', 'Sept. 622 γέροντα')):
         assert T.tartalom_baj('egyeb', B.FORDITASOK, k, 'b78:egyeb', regi, uj, ()), (regi, uj)
     negy = [x for x in T.EGYEB_ZART if x[0] in ('G4561', 'G4893', 'G0804', 'G1896')]
-    assert len(negy) == 4 and len(T.EGYEB_ZART) == 19
+    assert len(negy) == 4 and len(T.EGYEB_ZART) == 21
     for strong, sz, regi, uj in negy:
         assert T.tartalom_baj('egyeb', B.FORDITASOK, {'strong': strong, 'jelentes_szam': sz}, 'b78:egyeb', regi, uj, ()) is None
 
@@ -4694,7 +4700,7 @@ def _vak_elfogadott():
                 k = kulcsok[v['sorszam']]
                 if v['jobb'] == {'A': 'B', 'B': 'A'}[k['melyik_a_regi']]:
                     jo.add(k['azon'])
-    sorok = [r for r in olvas_tsv('valtozaslista.tsv') if r['azon'] in jo and r['allapot'] != 'nyitott'
+    sorok = [r for r in olvas_tsv('valtozaslista.tsv') if r['azon'] in jo and r['allapot'] not in ('nyitott', 'helyettesitett')
              and (r['osztaly'] == 'heber_sorrend' or r['osztaly'] == 'b78:egyeb'
                   and (T._SZORA.fullmatch(r['regi']) or T._atrendezes(r['regi'], r['uj'])))]
     lista = set()

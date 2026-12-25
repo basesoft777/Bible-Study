@@ -56,6 +56,18 @@ class SzoraTeszt(unittest.TestCase):
             self.assertIsNone(FS.SZORA_RX.search(s), s)
 
 
+class SzoraKivetelTeszt(unittest.TestCase):
+    def test_csak_a_nevezett_hely_marad_ki(self):
+        alak = 'a Septuaginta is a עָנָן szóra;'
+        mentett = FS.thayer_hu
+        FS.thayer_hu = lambda gy: {('G1105', 'sz2'): alak, ('G1105', 'sz3'): alak, ('G0001', 'sz2'): alak}
+        try:
+            helyek = [x.split(':')[0] for x in FS.ok_thayer_szora('.')]
+        finally:
+            FS.thayer_hu = mentett
+        self.assertEqual(helyek, ['G1105 sz3', 'G0001 sz2'])
+
+
 class OcrTeszt(unittest.TestCase):
     ALAKOK = {'הפחיד', 'מלך', 'ביתו', 'אלהים'}
 

@@ -103,7 +103,11 @@ EGYEB_ZART = {
     ('G4561', 'sz4', 'Sept.622γέροντα', 'Sept. 622 γέροντα'),
     ('G4893', 'sz4', 'Thucydides8ἅπασιν', 'Thucydides 8 ἅπασιν'),
     ('G0804', 'sz3', 'Tdf.7ἀσφαλην', 'Tdf.7 ἀσφαλην'),
-    ('G1896', 'sz2', 'Tdf.7ἐφειδον', 'Tdf.7 ἐφειδον')}
+    ('G1896', 'sz2', 'Tdf.7ἐφειδον', 'Tdf.7 ἐφειδον'),
+    # közvetlen héber szórendcsere a mai cellából (kapitányi döntés, 2026-12-25; DT1204 végleges alakja): a vak ítélő a köztes,
+    # előtorzított alakot látta
+    ('G1188', 'sz2', 'יָשַׁב פְּ לִימִין', 'יָשַׁב לִימִין פְּ'),
+    ('G4750', 'sz3', 'אֶל־פֶּה פֶּה דִּבֶּר', 'פֶּה אֶל־פֶּה דִּבֶּר')}
 
 # A `szorend` sorai, és az `egyeb` héber szórend- és „… szóra” sorai: csak amit a vak ítélet elfogadott (az új alak a jobb),
 # és nem maradt nyitott. Forrás az ítélettábla, nem a csereterv: naplok/BEOLVASZTAS/thayer/vak/{kulcs,kulcs_teljes,valasz_1..5}.tsv;

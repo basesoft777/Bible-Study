@@ -20,7 +20,7 @@ csere hu, osztály alaki:idezojel		897
 csere hu, osztály alaki:nevalak		636	
 csere hu, osztály alaki:zarojel_szokoz		4	
 csere hu, osztály arva_jel		342	
-csere hu, osztály b78:egyeb		39	
+csere hu, osztály b78:egyeb		41	
 csere hu, osztály b78:heber_betu		18	
 csere hu, osztály b78:zarojel		101	
 csere hu, osztály beszuras_szokoz		9	
@@ -47,8 +47,9 @@ csere hu, osztály versszam		13
 állapot hu alaki:nevalak nyitott		4	
 állapot hu alaki:zarojel_szokoz irhato		4	
 állapot hu arva_jel atemelt		342	
-állapot hu b78:egyeb atemelt		36	
-állapot hu b78:egyeb nyitott		3	
+állapot hu b78:egyeb atemelt		38	
+állapot hu b78:egyeb helyettesitett		2	
+állapot hu b78:egyeb nyitott		1	
 állapot hu b78:heber_betu atemelt		15	
 állapot hu b78:heber_betu irhato		3	
 állapot hu b78:zarojel atemelt		101	
@@ -56,7 +57,8 @@ csere hu, osztály versszam		13
 állapot hu filemon irhato		128	
 állapot hu filemon nyitott		6	
 állapot hu heber_sorrend atemelt		309	
-állapot hu heber_sorrend nyitott		7	
+állapot hu heber_sorrend helyettesitett		2	
+állapot hu heber_sorrend nyitott		5	
 állapot hu jel atemelt		89	
 állapot hu ketseges_nev atemelt		42	
 állapot hu ketseges_nev helyettesitett		1	
@@ -66,12 +68,11 @@ csere hu, osztály versszam		13
 állapot hu versszam irhato		13	
 nyitott okkód a szócikk szava nem áll mindkét tanúnál		10	
 nyitott okkód az angol rés nem rendelhető egyértelműen		2	
-nyitott okkód fugg		2	
 nyitott okkód hamis Filemon		2	
 nyitott okkód kapitányi döntés 2026-12-24		4	
 nyitott okkód kapitányi döntés 6.		43	
 nyitott okkód szótári címszó esett ki		1	
-nyitott okkód vak ítélet		8	
+nyitott okkód vak ítélet		6	
 nyitott okkód évszám esett ki		1	
 szakasz, ahol a lap eltér az olvasótól (ma)	1932	1932	
 a lap mai cseréi (thayer_proba._cserek)	3866	3866	
@@ -117,7 +118,7 @@ héber futam: összes	316	316
 módszer aránya, eldönthető futamokon (új/(új+régi))	>= 98%	97.5% (157/161)	
 módszer aránya a teljes anyagon (új/összes)	>= 98%	49.7% (157/316)	a „mindkettő” és az „egyik sem” nem igazol sorrendet
 héber futam: az új sorrend az idézett versben áll		84	
-szakasz, amely eltér a lap mai szövegétől (I (írható + átemelt))		314	
+szakasz, amely eltér a lap mai szövegétől (I (írható + átemelt))		312	
   ok (I (írható + átemelt)): egyeb		18	egy szakaszon több ok is lehet
   ok (I (írható + átemelt)): hamis_hely		19	egy szakaszon több ok is lehet
   ok (I (írható + átemelt)): lapon_tul:filemon		109	egy szakaszon több ok is lehet
@@ -126,9 +127,9 @@ szakasz, amely eltér a lap mai szövegétől (I (írható + átemelt))		314
   ok (I (írható + átemelt)): lapon_tul:versszam		13	egy szakaszon több ok is lehet
   ok (I (írható + átemelt)): nem_irt:alaki:idezojel		34	egy szakaszon több ok is lehet
   ok (I (írható + átemelt)): nem_irt:alaki:nevalak		4	egy szakaszon több ok is lehet
-  ok (I (írható + átemelt)): nem_irt:b78:egyeb		3	egy szakaszon több ok is lehet
+  ok (I (írható + átemelt)): nem_irt:b78:egyeb		1	egy szakaszon több ok is lehet
   ok (I (írható + átemelt)): nem_irt:filemon		1	egy szakaszon több ok is lehet
-  ok (I (írható + átemelt)): nem_irt:heber_sorrend		7	egy szakaszon több ok is lehet
+  ok (I (írható + átemelt)): nem_irt:heber_sorrend		5	egy szakaszon több ok is lehet
   ok (I (írható + átemelt)): nem_irt:ketseges_nev		1	egy szakaszon több ok is lehet
 szakasz, amely eltér a lap mai szövegétől (II (minden sor))		275	
   ok (II (minden sor)): egyeb		18	egy szakaszon több ok is lehet
@@ -179,10 +180,10 @@ cella vegyes idézőjellel: bármelyik (I (írható + átemelt))		8
 cella vegyes idézőjellel: „…” és páratlan jel (II (minden sor))		7	
 cella vegyes idézőjellel: „…” és párosítható '…' (II (minden sor))		1	
 cella vegyes idézőjellel: bármelyik (II (minden sor))		8	
-(I) sorok a beolvasztó motorján (másolat; írható kapuval, átemelt kapu nélkül)		3369	naplósor (származtatottal): 3668
+(I) sorok a beolvasztó motorján (másolat; írható kapuval, átemelt kapu nélkül)		3371	naplósor (származtatottal): 3670
 átemelt: arva_jel hu		342	
 átemelt: beszuras en		15	
-átemelt: egyeb hu		45	
+átemelt: egyeb hu		47	
 átemelt: heber_betu hu		15	
 átemelt: ketseges_nev hu		42	
 átemelt: kiesesjel en		99	
@@ -198,12 +199,12 @@ cella vegyes idézőjellel: bármelyik (II (minden sor))		8
 átemelt vak minta: szorend	>= 98%	311/316	316 jelölt sor
 átemelt vak minta: zarojel	>= 98%	50/50	101 jelölt sor
 (I) sorok hu: irhato		2095	
-(I) sorok hu: atemelt		959	
-(I) sorok hu: összesen		3054	
+(I) sorok hu: atemelt		961	
+(I) sorok hu: összesen		3056	
 (I) sorok en: irhato		201	
 (I) sorok en: atemelt		114	
 (I) sorok en: összesen		315	
-tanúkapu az átemelt sorokra: atemelt_nincs_rogzitve		1073	a mai kapu, a `thayer` lánc sora: a lenyomat rögzítéséig elutasítja
+tanúkapu az átemelt sorokra: atemelt_nincs_rogzitve		1075	a mai kapu, a `thayer` lánc sora: a lenyomat rögzítéséig elutasítja
 (I) kieső jel hu: ET		403	
 (I) kieső jel hu: aposztrof		1714	
 (I) kieső jel hu: egyeb		2	
@@ -226,10 +227,9 @@ nyitva ok szerint: en jel: szótári címszó esett ki (nyers lexikon		1
 nyitva ok szerint: en jel: évszám esett ki (nyers lexikon		1	
 nyitva ok szerint: hu alaki:idezojel: kapitányi döntés 6.		43	
 nyitva ok szerint: hu alaki:nevalak: kapitányi döntés 2026-12-24		4	
-nyitva ok szerint: hu b78:egyeb: vak ítélet		3	
+nyitva ok szerint: hu b78:egyeb: vak ítélet		1	
 nyitva ok szerint: hu filemon: a szócikk szava nem áll mindkét tanúnál		5	
 nyitva ok szerint: hu filemon: hamis Filemon		1	
-nyitva ok szerint: hu heber_sorrend: fugg		2	
 nyitva ok szerint: hu heber_sorrend: vak ítélet		5	
 (I) listán kívül változó cella a motor másolatán	0	0	
 a teljes csereterv egyben, cella_hash-sel (motor, kapu nélkül): elutasított	0	0	
