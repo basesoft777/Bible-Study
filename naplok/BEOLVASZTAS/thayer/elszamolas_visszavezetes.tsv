@@ -1,0 +1,81 @@
+# F241-KI23.4: az elszámolás 79 javitoreteg-eltérésének visszavezetése | scope=sorok.tsv tárolt szotar_hu_javitas, újraszámolva üres | forras=adat/szotar_hu_javitas.tsv@4f6b7d45d (b78 sorszám), irhato_csereterv.tsv, a beírás előtti és a beírt cellák (VPS ~/wt-ki23-4-kor4/vissza.py) | ts=2026-12-25
+tabla	sorkulcs	strong	elszamolas_ma	elszamolas_elvart	b78_sor	csereterv_sorai
+naplok/F241_EGYADAT_probahelyek.tsv	L10 	G2671	Verfiuchung	Verfluchung	b78:1421	11
+naplok/THAYER_DONTESEK/glossza.tsv	L4 G0012|sz2|Aeschylus, a Septuaginta (931) 950	G0012	Aeschylus, a Septuaginta (931) 950	Aiszkhülosz, Heten Théba ellen (931) 950	b78:4	15
+naplok/THAYER_DONTESEK/glossza.tsv	L5 G0012|sz2|Római Kelemen, 1 Cor. 20, 5 [ET] ἀβύσσων	G0012	Római Kelemen, 1 Cor. 20, 5 [ET] ἀβύσσων	Római Kelemen első levele 20,5: ἀβύσσων	b78:5	16
+naplok/THAYER_DONTESEK/glossza.tsv	L6 G0012|sz2|uo. 59, 3 [ET] ὁ ἐπιβλέπων	G0012	uo. 59, 3 [ET] ὁ ἐπιβλέπων	uo. 59,3: ὁ ἐπιβλέπων	b78:6	17
+naplok/THAYER_DONTESEK/glossza.tsv	L7 G0012|sz2|(Act. Thom.32ὁ τήν	G0012	(Act. Thom.32ὁ τήν	(Tamás cselekedetei 32: ὁ τήν	b78:7	18
+naplok/THAYER_DONTESEK/glossza.tsv	L8 G0012|sz2|B. D. American edition under the word )	G0012	B. D. American edition under the word )	B. D. amerikai kiadás, a címszónál)	b78:8	19
+naplok/THAYER_DONTESEK/glossza.tsv	L9 G0016|sz2|(ας, ἡ, a	G0016	(ας, ἡ, a	ας, ἡ, a	b78:817	81
+naplok/THAYER_DONTESEK/glossza.tsv	L10 G0018|sz2|(ή, (roko	G0018	(ή, (roko	ή, (roko	b78:818	615
+naplok/THAYER_DONTESEK/glossza.tsv	L11 G0020|sz2|(εως, ἡ (	G0020	(εως, ἡ (	εως, ἡ (	b78:820	1788
+naplok/THAYER_DONTESEK/glossza.tsv	L12 G0026|sz2|(ης, ἡ, t	G0026	(ης, ἡ, t	ης, ἡ, t	b78:821	575
+naplok/THAYER_DONTESEK/glossza.tsv	L13 G0027|sz2|(ῆ, (ἀγαπ	G0027	(ῆ, (ἀγαπ	ῆ, (ἀγαπ	b78:822	837
+naplok/THAYER_DONTESEK/glossza.tsv	L14 G0041|sz2|(ητος, ἡ,	G0041	(ητος, ἡ,	ητος, ἡ,	b78:825	2499
+naplok/THAYER_DONTESEK/glossza.tsv	L15 G0081|sz2|(ητος, ἡ,	G0081	(ητος, ἡ,	ητος, ἡ,	b78:839	2138
+naplok/THAYER_DONTESEK/glossza.tsv	L16 G0105|sz2|(οῦ, ὁ (m	G0105	(οῦ, ὁ (m	οῦ, ὁ (m	b78:846	1789
+naplok/THAYER_DONTESEK/glossza.tsv	L17 G0144|sz2|(εως, ἡ (	G0144	(εως, ἡ (	εως, ἡ (	b78:853	2518
+naplok/THAYER_DONTESEK/glossza.tsv	L18 G0208|sz2|(ῶ, 1. ao	G0208	(ῶ, 1. ao	ῶ, 1. ao	b78:873	1792
+naplok/THAYER_DONTESEK/glossza.tsv	L19 G0219|sz2|(ας, ἡ (ἀ	G0219	(ας, ἡ (ἀ	ας, ἡ (ἀ	b78:875	2531
+naplok/THAYER_DONTESEK/glossza.tsv	L20 G0250|sz2|(ης, ἡ, (	G0250	(ης, ἡ, (	ης, ἡ, (	b78:884	2533
+naplok/THAYER_DONTESEK/glossza.tsv	L21 G0290|sz2|(ῶνος, ὁ,	G0290	(ῶνος, ὁ,	ῶνος, ὁ,	b78:890	1159
+naplok/THAYER_DONTESEK/glossza.tsv	L22 G0335|sz2|(ας, ἡ, (	G0335	(ας, ἡ, (	ας, ἡ, (	b78:899	2538
+naplok/THAYER_DONTESEK/glossza.tsv	L23 G0351|sz2|(εως, ἡ, vizsgá	G0351	(εως, ἡ, vizsgá	εως, ἡ, vizsgá	b78:901	2540
+naplok/THAYER_DONTESEK/glossza.tsv	L24 G0021|sz4|(ῶ, és (de	G0021	(ῶ, és (de	ῶ, és (de	b78:906	1491
+naplok/THAYER_DONTESEK/glossza.tsv	L25 G4750|sz2|ς(, a τέμνω	G4750	ς(, a τέμνω	ς, a τέμνω	b78:912	704
+naplok/THAYER_DONTESEK/glossza.tsv	L26 G0012|sz2|Innen: 'a mélység' tengere:	G0012	Innen: 'a mélység' tengere:	Innen a tengerről mint „mélységről”:	b78:1426	20
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L4 G0165|sz8|3 [ET]	G0165	3 [ET]	3	b78:269	536
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L5 G0225|sz6|5 [ET]	G0225	5 [ET]	5	b78:273	585
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L6 G0225|sz6|3 [ET]	G0225	3 [ET]	3	b78:274	586
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L7 G0411|sz2|5 [ET]	G0411	5 [ET]	5	b78:286	2549
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L8 G0411|sz2|4 [ET]	G0411	4 [ET]	4	b78:287	2550
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L9 G0489|sz4|5 [ET]	G0489	5 [ET]	5	b78:288	2169
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L10 G0489|sz4|7 [ET]	G0489	7 [ET]	7	b78:289	2170
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L11 G0489|sz4|6 [ET]	G0489	6 [ET]	6	b78:290	2171
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L12 G1217|sz4|11 [ET]	G1217	11 [ET]	11	b78:345	2604
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L13 G1217|sz4|1 [ET]	G1217	1 [ET]	1	b78:345	2604
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L14 G1217|sz4|2 [ET]	G1217	2 [ET]	2	b78:347	2606
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L16 G1989|sz2|3 [ET]	G1989	3 [ET]	3	b78:402	1913
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L18 G2443|sz10|5 [ET]	G2443	5 [ET]	5	b78:459	201
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L19 G2443|sz10|1 [ET]	G2443	1 [ET]	1	b78:460	202
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L20 G2636|sz2|1 [ET]	G2636	1 [ET]	1	b78:477	2294
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L21 G2636|sz2|5 [ET]	G2636	5 [ET]	5	b78:478	2295
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L22 G2637|sz2|5 [ET]	G2637	5 [ET]	5	b78:479	2677
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L23 G2637|sz2|2 [ET]	G2637	2 [ET]	2	b78:480	2678
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L24 G2637|sz2|7 [ET]	G2637	7 [ET]	7	b78:481	2679
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L25 G2853|sz2|8 [ET]	G2853	8 [ET]	8	b78:499	1469
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L26 G2853|sz2|11 [ET]	G2853	11 [ET]	11	b78:500	1470
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L29 G2853|sz2|3 [ET]	G2853	3 [ET]	3	b78:503	1473
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L30 G2853|sz2|[ET]	G2853	[ET]		b78:499	1469
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L31 G3140|sz4|. [ET]	G3140	. [ET]	.	b78:543	440
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L32 G3140|sz4|8, 1 [ET]	G3140	8, 1 [ET]	8, 1	b78:544	441
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L33 G3140|sz4|9, 1 [ET]	G3140	9, 1 [ET]	9, 1	b78:545	442
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L34 G3140|sz4|4 [ET]	G3140	4 [ET]	4	b78:546	443
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L35 G3140|sz4|8, 2 [ET]	G3140	8, 2 [ET]	8, 2	b78:547	444
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L36 G3140|sz4|3 [ET]	G3140	3 [ET]	3	b78:548	445
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L37 G3140|sz4|2 [ET]	G3140	2 [ET]	2	b78:547	444
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L38 G3140|sz4|1 [ET]	G3140	1 [ET]	1	b78:544	441
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L39 G4067|sz2|9 [ET]	G4067	9 [ET]	9	b78:639	2766
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L42 G4168|sz2|1 [ET]	G4168	1 [ET]	1	b78:659	1851
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L43 G4168|sz2|3 [ET]	G4168	3 [ET]	3	b78:660	1852
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L46 G4337|sz6|3 [ET]	G4337	3 [ET]	3	b78:677	1105
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L47 G4337|sz6|5 [ET]	G4337	5 [ET]	5	b78:678	1106,1113
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L48 G4383|sz5|1 [ET]	G4383	1 [ET]	1	b78:688	725
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L49 G4383|sz5|6 [ET]	G4383	6 [ET]	6	b78:689	726
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L50 G4624|sz4|5 [ET]	G4624	5 [ET]	5	b78:710	974
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L51 G4624|sz4|3 [ET]	G4624	3 [ET]	3	b78:711	975
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L52 G4624|sz4|0 [ET]	G4624	0 [ET]	0	b78:712	976
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L53 G4901|sz2|5 [ET]	G4901	5 [ET]	5	b78:727	2115
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L54 G4901|sz2|1 [ET]	G4901	1 [ET]	1	b78:728	2116
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L55 G5001|sz4|3 [ET]	G5001	3 [ET]	3	b78:738	2878
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L56 G5001|sz4|1 [ET]	G5001	1 [ET]	1	b78:739	2879
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L57 G5261|sz4|17 [ET]	G5261	17 [ET]	17	b78:777	2888
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L58 G5261|sz4|8 [ET]	G5261	8 [ET]	8	b78:778	2889
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L59 G5457|sz9|[ET]	G5457	[ET]		b78:790	774
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L61 G5541|sz2|2 [ET]	G5541	2 [ET]	2	b78:799	2936
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L62 G5541|sz2|3 [ET]	G5541	3 [ET]	3	b78:800	2937
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L63 G5587|sz2|3 [ET]	G5587	3 [ET]	3	b78:808	2939
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L64 G5587|sz2|5 [ET]	G5587	5 [ET]	5	b78:809	2940
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L66 G0240|sz2|(ας	G0240	(ας	ας	b78:882	621
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L67 G0240|sz2|(ου	G0240	(ου	ου	b78:883	622
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L68 G0193|sz2|(ο	G0193	(ο	ο	b78:905	2526

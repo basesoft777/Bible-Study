@@ -207,6 +207,8 @@ naplok/BDB_SZAKASZ_HU_JAVITAS_naplo.md	nem_gepi				15	illesztőhiba-ítélet sza
 naplok/BDB_SZELETELO_M2_seed100_iteletek.md	kizart					a szeletelő-kód mintaellenőrzése, nem adatítélet
 naplok/BDB_SZELETELO_M2_seed101_iteletek.md	kizart					a szeletelő-kód mintaellenőrzése, nem adatítélet
 naplok/BDB_SZELETELO_M2_seed102_iteletek.md	kizart					a szeletelő-kód mintaellenőrzése, nem adatítélet
+naplok/BEOLVASZTAS/thayer/olvasoi_osszevetes.tsv	kizart					generált olvasói összevetés (osszevet_thayer.py): a beírás ellenőrző kimenete, a dontes oszlop a már rögzített döntésre mutat, nem javításítélet
+naplok/BEOLVASZTAS/thayer/zarolista_atnezett.tsv	kizart					a zárólista (zarolista.py 10–11. tétel) bemenete: a listaszűrő gyanúinak átnézése, nem javításítélet
 naplok/BIBLE_MCP_KUTATAS/kulso_eszkozok_felmeres.md	kizart					külső eszközök felmérése, nem adatítélet
 naplok/CREMER_O06_ellenorzes/ATNEZES_01.md	kizart					Cremer-OCR munkaállomány (a szótár még nincs az adatban és a lapon); az ítéletcellák üresek
 naplok/CREMER_O06_ellenorzes/ATNEZES_02.md	kizart					Cremer-OCR munkaállomány (a szótár még nincs az adatban és a lapon); az ítéletcellák üresek
