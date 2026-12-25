@@ -8,9 +8,11 @@ A szövegbeli bizonyíték a közös szabályé (`eszkozok/bdb_folytatas.py`). J
 A lexikon csak szerkezeti tanú, szöveget nem ad (DT225). Jelet az a sor kap, amelynek minden felelő tanúja folyamatosnak látja:
 ellentmondásnál (a lexikon határt lát, a Sefaria nem) a sor név szerint nyitott, a Sefaria nem dönt egymaga (F241-D62 3.).
 
-Az olvasott lista (`OLVASOTT`): soronként egy ember/ellenőr ítélete indokkal. `folytatas`: ellentmondó sor, amelyet az olvasás
-folytatásnak talált; csak a `--olvasott` kapcsolóval jelölődik (alapból KI, a bekapcsolása a szerkesztőé). `uj_fej`: a sor elején a
-folytatás mellett valódi új fej is áll ugyanabban a félkövér jelben; mindig nyitott.
+Az olvasott lista (`OLVASOTT`): soronként egy ellenőr ítélete indokkal. `folytatas`: ellentmondó sor, amelyet az olvasás
+folytatásnak talált; jelet kap (a szerkesztő jóváhagyta 2026-12-25-én: „Mind a 4”; a F241-D62 3. pontja alóli kivétel; a
+`--no-olvasott` kikapcsolja). A lista zárt: a `folytatas` sorok száma (`OLVASOTT_DB`), lenyomata (`OLVASOTT_LENYOMAT`) és soronként
+a szöveg hash-e rögzített; eltérésnél a jelölő megáll (`olvasott_hibak`). Más ellentmondó sor név szerint nyitott.
+`uj_fej`: a sor elején a folytatás mellett valódi új fej is áll ugyanabban a félkövér jelben; mindig nyitott.
 
 Osztályok: `zarojel`, `utalas` (jelölendő) és `nyitott`; a nyitott oka (`ok`): `tanu_ellentmond`; `uj_fej`; `nincs_tanu`;
 `tanu_ellene` (a Sefaria szerint határ, vagy csak a lexikon felel, és szerinte határ); `vegyes` (a KI23.21 listáján hamis, de
@@ -28,6 +30,7 @@ Módok:
 """
 import argparse
 import collections
+import hashlib
 import html
 import json
 import os
@@ -55,6 +58,8 @@ HU = 'adat/bdb_szakasz_hu.tsv'
 HATAR_LISTA = 'naplok/F241_KI23_21/hatar_lista.tsv'
 HATAR_UJ = NAPLO + 'hatar_lista_beiras.tsv'      # a beíráskor újraszámolt határlista
 OLVASOTT = NAPLO + 'olvasott_folytatas.tsv'
+OLVASOTT_DB = 28
+OLVASOTT_LENYOMAT = 'f4fdcc7315d5f341'
 # a jelölés utáni megjelenítő az üres magyar cella helyén nem ad angolt: ennek az öt, új útvonalat nyitó sornak a tábla
 # újragenerálása után magyar szöveget kell hordoznia
 OT_SZAKASZ = (('H3988', '11'), ('H5117', '13'), ('H5676', '5'), ('H5676', '6'), ('H6485', '12'))
@@ -159,7 +164,30 @@ def sefaria_folyamok(mappa, strongok):
     return ki
 
 
-def osztalyoz(b, l1, l2, o, itelet, olvasott_be=False):
+def _hash(szoveg):
+    return hashlib.sha256(szoveg.encode('utf-8')).hexdigest()[:16]
+
+
+def olvasott_hibak(olv, tabla):
+    """[hibaszöveg]: a zárt olvasott lista (`olv`: a sorai) eltérése a rögzített darabszámtól, lenyomattól és a mai tábla szövegétől."""
+    sorok = {(r['strong'], r['sorszam']): r for r in tabla}
+    egy = [x for x in olv if x['itelet'] == 'folytatas']
+    hibak = ['%s %s: ismeretlen ítélet: %r' % (x['strong'], x['sorszam'], x['itelet']) for x in olv
+             if x['itelet'] not in ('folytatas', 'uj_fej')]
+    if len(egy) != OLVASOTT_DB:
+        hibak.append('az olvasott lista zárt: %d `folytatas` sor helyett %d' % (OLVASOTT_DB, len(egy)))
+    if _hash(''.join(sorted('%s\t%s\t%s\n' % (x['strong'], x['sorszam'], x['szoveg_hash']) for x in egy))) != OLVASOTT_LENYOMAT:
+        hibak.append('az olvasott lista lenyomata eltér a rögzítettől')
+    for x in egy:
+        r = sorok.get((x['strong'], x['sorszam']))
+        if r is None:
+            hibak.append('%s %s: az olvasott sor nincs a táblában' % (x['strong'], x['sorszam']))
+        elif _hash(F.teljes_szoveg(r)) != x['szoveg_hash']:
+            hibak.append('%s %s: a szöveg az olvasás óta változott' % (x['strong'], x['sorszam']))
+    return hibak
+
+
+def osztalyoz(b, l1, l2, o, itelet, olvasott_be=True):
     """(osztály, ok). `b`: a szövegbeli bizonyíték, `l1`, `l2`: a lexikon és a Sefaria ítélete, `o`: a KI23.21 osztálya,
     `itelet`: az olvasott lista ítélete, `olvasott_be`: a kapcsoló."""
     if not b:
@@ -181,12 +209,16 @@ def ot_szakasz_hibak(sorok_hu):
     return ['%s %s: a tábla újragenerálása után is üres a magyar szakasz' % k for k in OT_SZAKASZ if not hu.get(k)]
 
 
-def jeloltek(gyoker, sefaria, olvasott_be=False):
+def jeloltek(gyoker, sefaria, olvasott_be=True):
     """A jelöltlista sorai (`OSZLOPOK`): minden szövegbeli bizonyítékkal bíró sor, és ami csak a két korábbi listán áll."""
     sorok = tabla_olvas(os.path.join(gyoker, *TABLA.split('/')))
     ki21 = {(r['strong'], r['sorszam']): r for r in tabla_olvas(os.path.join(gyoker, *KI23_21.split('/')))}
     terv = {(r['strong'], r['sorszam']): r['tipus'] for r in tabla_olvas(os.path.join(gyoker, *TERVEZO.split('/')))}
-    olv = {(r['strong'], r['sorszam']): r['itelet'] for r in tabla_olvas(os.path.join(gyoker, *OLVASOTT.split('/')))}
+    olvasott = tabla_olvas(os.path.join(gyoker, *OLVASOTT.split('/')))
+    hibak = olvasott_hibak(olvasott, sorok)
+    if hibak:
+        raise SystemExit('HIBA: olvasott lista: %s' % '; '.join(hibak))
+    olv = {(r['strong'], r['sorszam']): r['itelet'] for r in olvasott}
     nezendo = []
     for csoport in F.strongonkent(sorok).values():
         elozo_sor = None
@@ -318,7 +350,7 @@ def lista_kulonbseg(regi, uj):
     return ki
 
 
-def ujraszamol(gyoker, ts, sefaria, ir, olvasott_be=False):
+def ujraszamol(gyoker, ts, sefaria, ir, olvasott_be=True):
     """A beíró egyetlen parancsa (l. a docstringet). -> kilépési kód."""
     if ir and os.path.normcase(os.path.abspath(gyoker)) != os.path.normcase(GYOKER):
         raise SystemExit('HIBA: a parancs csak a saját munkafáján írhat (--gyoker nélkül)')     # minden írás előtt
@@ -379,7 +411,8 @@ def main():
         x.add_argument('--gyoker', default=GYOKER)
         x.add_argument('--ir', action='store_true')
     for x in (p, u):
-        x.add_argument('--olvasott', action='store_true', help='az olvasott lista `folytatas` ítéletű ellentmondó sorai is jelet kapnak')
+        x.add_argument('--olvasott', action=argparse.BooleanOptionalAction, default=True,
+                       help='a zárt olvasott lista `folytatas` ítéletű ellentmondó sorai jelet kapnak (alapból igen)')
     a = ap.parse_args()
     if a.mod == 'ujraszamol':
         kod = ujraszamol(os.path.abspath(a.gyoker), a.ts, a.sefaria, a.ir, a.olvasott)

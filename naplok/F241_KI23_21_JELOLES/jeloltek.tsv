@@ -101,7 +101,7 @@ H0859	8	nyitott	cimszo_folytatas	-	folyamatos	folyamatos	alcimszo	fej	fej	cimszo
 H0865	3	nyitott	cimszo_folytatas	-	folyamatos	-	alcimszo	fej	fej	cimszo_folytatas	-	1Sam 10:11, אֶתְּמוֺל Isa 30:33; Micah 2:8 (see infinitive),	substantive, used sometimes as
 H0865	4	nyitott	vegyes	-	folyamatos	-	bekezdes	fej	fej	hamis	kisbetus_folyt	substantive, used sometimes as	adverb accusative, yesterday, figurative recently, formerly (Aramaic תְּמָלֵי אִ
 H0875	6	nyitott	vegyes	-	folyamatos	-	bekezdes	-/3/-	-/3/-	hamis	kisbetus_folyt	3 as	proper name, of a location a. with ָ ה locative בְּאֵ֫רָה a station of Israel in
-H0905	11	nyitott	tanu_ellentmond	zarojel	blokkhatar	folyamatos	bekezdes	-/2/-	-/2/-	hamis	zarojel	:34 (P) בַּד בְּבַד יִהְיֶה part for (i.e. like; compare בְּ	III. 3. end) part shall it be.
+H0905	11	zarojel	olvasott	zarojel	blokkhatar	folyamatos	bekezdes	-/2/-	-/2/-	hamis	zarojel	:34 (P) בַּד בְּבַד יִהְיֶה part for (i.e. like; compare בְּ	III. 3. end) part shall it be.
 H0918	5	nyitott	cimszo_folytatas	-	folyamatos	-	alcimszo	fej	fej	cimszo_folytatas	-	[בָּדַק]	verb denominative mend fissures (of); —
 H0935	10	nyitott	csak_tervezo	-	folyamatos	blokkhatar	bekezdes	Qal/1/i	Qal/1/i	valodi_bekezdes	utalasszam	וּב׳ הַשֶּׁמֶשׁ עַל־הַנְּבִיאִים of ignorance and confusion.	j. of harvest, come in = be gathered Lev 25:22 (compare תְּבוּאָה); so of revenu
 H0953	10	nyitott	cimszo_folytatas	-	-	-	alcimszo	fej	fej	cimszo_folytatas	-	עָשָׁן (so read for ordinary ע ׳כור, see BD^Gn, p. vi. ᵑ6 ᵐ5)	proper name, of a location 1Sam 30:30 (smoking pit), in southwest of Judah; else
@@ -109,7 +109,7 @@ H0995	8	nyitott	csak_tervezo	-	folyamatos	blokkhatar	bekezdes	Qal/1/c	Qal/1/c	va
 H0996	4	nyitott	vegyes	-	folyamatos	-	bekezdes	-/1/-	-/1/-	hamis	kisbetus_folyt	1 always (except dual) as	preposition in the interval of, between (so Aramaic בֵּין, & plural בֵּינֵי, , [
 H0996	15	nyitott	vegyes	-	folyamatos	-	bekezdes	-/2/-	-/2/-	hamis	-	2	Dual בֵּנַ֫יִם space between two armies (= Greek μεταίχμιον), 1Sam 17:4, 23 אִישׁ
 H0996	17	nyitott	cimszo_folytatas	-	-	-	alcimszo	fej	fej	cimszo_folytatas	-	ine of בֵּין בַּיִן, (Nö^M 194 f.; Syriac […] often, PS^470)	preposition between Ezek 41:9b (to be joined with 41:10; see RVm), unless indeed
-H1004	5	nyitott	tanu_ellentmond	utalas	blokkhatar	folyamatos	bekezdes	-/1/a	-/1/a	hamis	-	, 10; 10:12 +, etc.; בֵּית מַמְלָכָה Amos 7:13 compare below	2 below; ׳בּ הַמַּלְכוּת Est 5:1; compare 2:16; ׳בּ לְמַלְכוּתוֺ2Chron 1:18; (2)
+H1004	5	utalas	olvasott	utalas	blokkhatar	folyamatos	bekezdes	-/1/a	-/1/a	hamis	-	, 10; 10:12 +, etc.; בֵּית מַמְלָכָה Amos 7:13 compare below	2 below; ׳בּ הַמַּלְכוּת Est 5:1; compare 2:16; ׳בּ לְמַלְכוּתוֺ2Chron 1:18; (2)
 H1026	3	nyitott	vegyes	-	folyamatos	-	bekezdes	fej	fej	hamis	kisbetus_folyt	18:22 = הָֽעֲרָבָה 18:18, הָֽעֲרָבָ֑תָה 18:18; compare also	adjective, of a people הָֽעַרְבָתִי 2Sam 23:31 (perhaps read ׳בֵּיתהָֽֿע Klo com
 H1030	3	utalas	-	utalas	folyamatos	-	bekezdes	fej	fej	hamis	utalasszam	himshi בֵּית־הַשִּׁמְשִׁי adjective, of a people of foregoing	1, with article 1Sam 6:14, 18.
 H1032	6	nyitott	vegyes	-	folyamatos	-	bekezdes	-/-/a	-/-/a	hamis	kisbetus_folyt	^BR ii. 250 f. Bd^Pal 21 Survey^iii. 86; — compare הַחֹרֹנִי	adjective, of a people Neh 2:10, 19; 13:28, only of Sanballat; also dual חֹרֹנַי
@@ -256,7 +256,7 @@ H2266	12	utalas	-	utalas	folyamatos	-	bekezdes	Pu'al/-/-	Pu'al/-/-	hamis	-	חָ�
 H2270	3	nyitott	vegyes	-	folyamatos	-	bekezdes	fej	fej	hamis	kisbetus_folyt	חָבֵר adjective and	noun masculine^Song of Solomon 8:13 united, associate, companion — ׳ח absolute P
 H2310	3	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	fej	fej	hamis	zarojel	Ezek 3:27 he that forbeareth (opposed to שׁמע, compare חָדֵל	Qal near the end); construct חֲדַל אִישִׁים Isa 53:3 lacking men (i.e. forsaken b
 H2318	4	zarojel	-	zarojel	folyamatos	-	bekezdes	Pi'el/-/-	Pi'el/-/-	hamis	zarojel	Pi`el (and	Hithpa`el) renew, repair (in poetry and late) (Late Hebrew id., Phoenician חדש;
-H2320	7	nyitott	tanu_ellentmond	zarojel	blokkhatar	folyamatos	bekezdes	-/2/b	-/2/b	hamis	zarojel	ֺ חֹדֶשׁ עֹלַת Num 28:14 (P; compare יום, and Isa 66:23 above	1); מִיּוֺם לְיוֺם וּמֵחֹדֶשׁ לְחֹדֶשׁ Est 3:7 from day to day and from month to m
+H2320	7	zarojel	olvasott	zarojel	blokkhatar	folyamatos	bekezdes	-/2/b	-/2/b	hamis	zarojel	ֺ חֹדֶשׁ עֹלַת Num 28:14 (P; compare יום, and Isa 66:23 above	1); מִיּוֺם לְיוֺם וּמֵחֹדֶשׁ לְחֹדֶשׁ Est 3:7 from day to day and from month to m
 H2338	4	utalas	-	utalas	folyamatos	-	bekezdes	fej	fej	hamis	-	. 26. 1 M^§ 63 g. Anm., but perhaps read this, and regard as	Qal (original meaning dubious; Arabic […] is sew, = חוּט ᵑ7, Syriac […], compare
 H2341	3	nyitott	csak_tervezo	-	-	folyamatos	bekezdes	fej	fej	valodi_bekezdes	utalasszam	ons named ׳ח to be indicated in these passages: — e.g. Thes.	1. Arabian shore of Persian Gulf Gen 10:29 etc. 2. Ethiopian coast 10:7 etc. 3.
 H2342	3	zarojel	-	zarojel	folyamatos	-	bekezdes	fej	fej	hamis	zarojel	fear Dl^Pr 191 (on — = see DHM^ZK i. 357); on form of Hebrew	verb see Nö^ZMG. 1883, 536) —
@@ -267,7 +267,7 @@ H2388	39	zarojel	-	zarojel	folyamatos	-	bekezdes	Hiph'il/3/-	Hiph'il/3/-	hamis	z
 H2388	46	nyitott	vegyes	-	blokkhatar	blokkhatar	bekezdes	Hiph'il/6/c	Hiph'il/6/c	hamis	utalasszam	:15; cleave or cling to (על) one's brethren Neh 10:30. hence	c. keep, retain, followed by בְּ Exod 9:2 (J), Judg 7:8; 19:4; so Ezek 7:13 Sm C
 H2396	3	nyitott	cimszo_folytatas	-	-	-	alcimszo	fej	fej	cimszo_folytatas	-	yahu יְחִזְקִיָּה יְחִזְקִיָּהוּ, חִזְקִיָּה, חִזְקִיָּ֫הוּ,	proper name, masculine (׳י hath strengthened, ׳י stengtheneth; = Assyrian –aza‡i
 H2400	3	nyitott	vegyes	-	folyamatos	-	bekezdes	fej	fej	hamis	kisbetus_folyt	[חַטָּא] adjective and	noun masculine
-H2403	13	nyitott	tanu_ellentmond	utalas	blokkhatar	folyamatos	bekezdes	-/4/-	-/4/-	hamis	-	sewhere only in codes of H Ezekiel and P. — On Hosea 4:8 see	1 above In H, Lev 23:19 a שׂעיר עזים, for feast of weeks. In Ezekiel ׳ח in Genera
+H2403	13	utalas	olvasott	utalas	blokkhatar	folyamatos	bekezdes	-/4/-	-/4/-	hamis	-	sewhere only in codes of H Ezekiel and P. — On Hosea 4:8 see	1 above In H, Lev 23:19 a שׂעיר עזים, for feast of weeks. In Ezekiel ׳ח in Genera
 H2403	19	zarojel	-	zarojel	folyamatos	-	bekezdes	fej	fej	hamis	zarojel	חַטָּיָא noun feminine sin-offering (Biblical Hebrew חַטָּאת	4; Nabataean חטיאת penalty, according to SAC^51); — absolute ׳ת Ezra 6:17 Kt, Qr
 H2415	3	nyitott	vegyes	-	blokkhatar	-	bekezdes	fej	fej	hamis	-	ֶרׅ; construct rod, בְּפִי־אֱוִיל חֹטֶר גַּאֲוָ֑ה Prov 14:3.	חַטָּת see חַטָּאת below חטא.
 H2416	8	nyitott	tanu_ellene	zarojel	blokkhatar	blokkhatar	bekezdes	-/1/e	-/1/e	hamis	zarojel	n, Psa 58:10 (Ges Ew Ol Pe, but De Ri Che Bae raw flesh, see	c. above near the end) feminine of water, flowing, fresh מים חיים Gen 26:19 (J),
@@ -323,7 +323,7 @@ H2791	3	nyitott	vegyes	-	-	-	bekezdes	fej	fej	hamis	kisbetus_folyt	I. חֶ֫רֶ
 H2830	3	zarojel	-	zarojel	folyamatos	-	bekezdes	fej	fej	hamis	zarojel	and silver, ᵐ5 ἤλεκτρον (see Liddell & Scott under the word	2), ᵑ9 electrum; see also Dl in Baer^Ezech. xii; only in the combination כְּעֵין
 H2850	3	nyitott	vegyes	-	folyamatos	-	bekezdes	fej	fej	hamis	kisbetus_folyt	חִתִּי adjective and	name, of a people Hittite(s) (Egyptian –-tá, –etá W Max Müll^Asien u. Europa, 31
 H2865	6	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	Qal/1/a	Qal/1/a	hamis	zarojel	n verse) (others assign. 48:20, 39; 50:2 (twice in verse) to	1); figurative of the ground הָאֲדָמָה, dismayed for lack of rain Jer 14:4 read
-H2878	5	nyitott	tanu_ellentmond	zarojel	blokkhatar	folyamatos	bekezdes	-/2/-	-/2/-	hamis	zarojel	2 slaughter for food (= I. טֶבַח	1): כְּצאֹן ט׳ Psa 44:23 like a flock for slaughter, simile of the harassed godl
+H2878	5	zarojel	olvasott	zarojel	blokkhatar	folyamatos	bekezdes	-/2/-	-/2/-	hamis	zarojel	2 slaughter for food (= I. טֶבַח	1): כְּצאֹן ט׳ Psa 44:23 like a flock for slaughter, simile of the harassed godl
 H2892	6	nyitott	cimszo_folytatas	-	-	-	alcimszo	fej	fej	cimszo_folytatas	-	הָר] (see Ges^§ 10. 2. B), or [טְהָר] (Ol^§ 173 b Bö^§ 386),	noun [masculine] clearness, lustre (dubious word; below טֹהַר Hup Pe SS; so Thes
 H2896	12	zarojel	-	zarojel	folyamatos	-	bekezdes	-/2/c	-/2/c	hamis	zarojel	m 29:6 (twice in verse); 29:9 טוב בעיני י׳ Mal 2:17 (compare	verb 4, and f below); later לִפְנֵי Eccl 2:26 (twice in verse); 7:26; inserted i
 H2896	15	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	-/2/e	-/2/e	hamis	zarojel	יהיה) it shall be well for Eccl 2:3; 6:12; 8:12-13, (compare	verb 3); הֲטוֺב כִּי Job 13:9 will it be advantageous that (see 5). feminine עשׂה
@@ -341,7 +341,7 @@ H2976	3	zarojel	-	zarojel	folyamatos	-	bekezdes	fej	fej	hamis	zarojel	[יָאַ�
 H2991	3	nyitott	vegyes	-	-	-	bekezdes	fej	fej	hamis	-	re Schultz^ZMG iii. 49; (Old Egyptian Y-b-ra-±a-mu WMM^195).	יַבֶּלֶת see יַבָּל
 H3001	9	nyitott	vegyes	-	blokkhatar	-	bekezdes	Qal/1/d	Qal/1/d	hamis	utalasszam	d. of grass, herbage, trees and crops (already implied in	b. = wither Isa 15:6; 19:7; 27:11; Jer 12:4; Job 8:12; Joel 1:12; Jonah 4:7; in
 H3003	3	nyitott	vegyes	-	folyamatos	-	bekezdes	fej	fej	hamis	kisbetus_folyt	III. יָבֵישׁ יָבֵשׁ, proper name, of a location or	person
-H3027	32	nyitott	tanu_ellentmond	zarojel	blokkhatar	folyamatos	bekezdes	-/5/g	-/5/g	hamis	zarojel	:10 (J E; so with פשׁע2Chr 21:8, 10 (twice in verse); compare	i. below); of animals מִיַּד 1Sam 17:37 (twice in verse), מִיַּד־כֶּלֶב Psa 22:2
+H3027	32	zarojel	olvasott	zarojel	blokkhatar	folyamatos	bekezdes	-/5/g	-/5/g	hamis	zarojel	:10 (J E; so with פשׁע2Chr 21:8, 10 (twice in verse); compare	i. below); of animals מִיַּד 1Sam 17:37 (twice in verse), מִיַּד־כֶּלֶב Psa 22:2
 H3027	35	nyitott	vegyes	-	blokkhatar	folyamatos	bekezdes	-/5/i	-/5/i	hamis	utalasszam	under her hands, her authority, Isa 3:6. — מִתַּחַת יַד see	g. (1) above, and below תַּחַת. **For יַך מִתַּחַת, 2Kin 8:20; 8:22 ( = 2Chr 21:
 H3032	4	zarojel	-	zarojel	folyamatos	-	bekezdes	Qal/-/-	Qal/-/-	hamis	zarojel	רָל אֶל־ Joel 4:3. (Possibly wrongly pointed perfects of ידה	Pi`el q. v.)
 H3045	5	nyitott	tanu_ellene	zarojel	blokkhatar	-	bekezdes	Qal/1/a	Qal/1/a	hamis	zarojel	1Sam 20:39; לֹא יָדַע אִתּוֺ מְאוּמָה Gen 36:6 (see II. אֵךְ	1. b), so Gen 36:8; כָּל־דָּבָר 2Sam 15:11, subject God, knowing fowls Psa 50:11
@@ -360,7 +360,7 @@ H3068	3	nyitott	cimszo_folytatas	-	folyamatos	-	alcimszo	fej	fej	cimszo_folytata
 H3068	26	nyitott	cimszo_folytatas	-	folyamatos	-	alcimszo	fej	fej	cimszo_folytatas	-	׳יו = ׳יְהוֺ	proper name compounded with, see below יהוה above: — namely יוֺתָם יוֺרָם, יוֺקִ
 H3078	3	nyitott	cimszo_folytatas	-	-	-	alcimszo	fej	fej	cimszo_folytatas	-	יוֺיָכִין יְהוֺיָכִן, יְהוֺיָכִין,	proper name, masculine (׳י apointeth) last king but one of Judah, son of Jehoiak
 H3079	3	nyitott	cimszo_folytatas	-	-	-	alcimszo	fej	fej	cimszo_folytatas	-	יוֺקִים יוֺיָקִים, יְהוֺיָקִים,	proper name, masculine ᵐ5 Ἰωακειμ (׳י raiseth up; compare אֶלְיָקִים & reference
-H3082	5	nyitott	tanu_ellentmond	zarojel	blokkhatar	folyamatos	alcimszo	-/2/-	fej	hamis	-	arently called Jonathan 21:21; 1Chr 20:7, compare יְהוֺנָתָן	3)
+H3082	5	zarojel	olvasott	zarojel	blokkhatar	folyamatos	alcimszo	-/2/-	fej	hamis	-	arently called Jonathan 21:21; 1Chr 20:7, compare יְהוֺנָתָן	3)
 H3084	3	nyitott	cimszo_folytatas	-	folyamatos	-	alcimszo	fej	fej	cimszo_folytatas	-	יוֺסֵף and יְהוֺסֵף ( Psa 81:6 see Ges^§ 53. 3, R. 7),	proper name, masculine (he adds, increases, see יוספיה below; — on proper name,
 H3088	3	nyitott	cimszo_folytatas	-	-	-	alcimszo	fej	fej	cimszo_folytatas	-	יֹרָם יוֺרָם, יְהוֺרָם,	proper name, masculine (׳י is exalted; compare מַלְכִּירָם; further, Phoenician
 H3091	4	zarojel	-	zarojel	folyamatos	-	bekezdes	fej	fej	hamis	zarojel	proper name, masculine (& location, see	9 below) (׳י is salvation, or ׳י is opulence, compare אֲבִישׁוּעַ אֱלִישׁוּעַ, אֱל
@@ -369,7 +369,7 @@ H3092	12	nyitott	vegyes	-	folyamatos	-	bekezdes	-/7/-	-/7/-	hamis	kisbetus_folyt
 H3117	10	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	-/2/-	-/2/-	hamis	zarojel	o not drink for thee days, night or day (see Zech 14:7 below	3 below)
 H3117	18	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	-/3/-	-/3/-	hamis	zarojel	ֺם אַפּוֺ 2:1; compare also Zech 14:7 (where senses of 1 and	2 are combined, compare Est 4:16 2c above); וְהָיָה יוֺם־אֶחָד הוּא יִּוָּדַע לי
 H3117	29	nyitott	tanu_ellene	zarojel	blokkhatar	-	bekezdes	-/6/a	-/6/a	hamis	zarojel	a. vividly in General sense (see also	5 above): time of harvest Prov 25:13; usually יְמֵי Gen 30:14 (J), Josh 3:15; Nu
-H3117	32	nyitott	tanu_ellentmond	zarojel	blokkhatar	folyamatos	bekezdes	-/6/c	-/6/c	hamis	zarojel	חדשׁים 27:7 = a year and four months (compare Judg 19:2 above	b.); מִיָּמִים יָמִ֫ימָה = from year to year, yearly Exod 13:10 (JE), Judg 11:40
+H3117	32	zarojel	olvasott	zarojel	blokkhatar	folyamatos	bekezdes	-/6/c	-/6/c	hamis	zarojel	חדשׁים 27:7 = a year and four months (compare Judg 19:2 above	b.); מִיָּמִים יָמִ֫ימָה = from year to year, yearly Exod 13:10 (JE), Judg 11:40
 H3117	35	nyitott	csak_tervezo	-	-	-	bekezdes	-/7/a	-/7/a	utalosor	utalasszam	1הַיּוֺם = to-day Gen 4:14; 31:43, 48; <a href="http://bible	b. וַיְהִי הַיּוֺם וַֹֿ and the day came, that (or when) 1Sam 1:4 (see Dr), 2Kin
 H3117	39	nyitott	vegyes	-	-	-	bekezdes	-/7/e	-/7/e	hamis	-	יוֺם יוֺם day by day Gen 39:10 (J), <a href="http://bible.cc	1i (b), p. 253 above and Dr^Intr. 505); בְּכָל־יוֺם וָיוֺם Est 2:11; כְּיוֺם בְּ
 H3117	41	zarojel	-	zarojel	folyamatos	-	bekezdes	-/7/g	-/7/g	hamis	zarojel	ּיּוֺם of definite time in past Gen 15:18; 33:16 + (see also	3 above); compare הַזֶּה הַיּוֺם (no preposition) Exod 13:3 (JE); הַהוּא בַּיּוֺ
@@ -439,7 +439,7 @@ H3426	10	utalas	-	utalas	folyamatos	folyamatos	bekezdes	-/2/c	-/2/c	hamis	utalas
 H3432	3	utalas	-	utalas	folyamatos	-	bekezdes	fej	fej	hamis	utalasszam	יָשֻׁבִי adjective, of a people of foregoing	1; with article as substantive collective ׳הַי Num 26:24.
 H3441	3	utalas	-	utalas	folyamatos	-	bekezdes	fej	fej	hamis	utalasszam	II. יִשְׁוִי adjective, of a people of foregoing	1; with article as collective noun ׳הַיִּ, Num 26:44.
 H3457	4	nyitott	vegyes	-	blokkhatar	-	bekezdes	fej	fej	hamis	-	יִשְׁמַעְיָה(וּׅ יִשְׁמָעֵאל, see שׁמע	יִשְׁמְרַי see שׁמר
-H3459	3	nyitott	tanu_ellentmond	utalas	blokkhatar	folyamatos	bekezdes	fej	fej	hamis	utalasszam	יִשְׁמְעֵאלִי adjective, of a people of ׳יִשׁ	1; — singular with article ׳הַיִשׁ 1Chr 2:17 + || 2Sam 17:25 (so read for. ׳הַיִּ
+H3459	3	utalas	olvasott	utalas	blokkhatar	folyamatos	bekezdes	fej	fej	hamis	utalasszam	יִשְׁמְעֵאלִי adjective, of a people of ׳יִשׁ	1; — singular with article ׳הַיִשׁ 1Chr 2:17 + || 2Sam 17:25 (so read for. ׳הַיִּ
 H3465	3	zarojel	-	zarojel	folyamatos	-	bekezdes	fej	fej	hamis	zarojel	ifeless plant with top hanging down, as if in sleep; compare	Niph`al above, and Late Hebrew יָשַׁן Pi`ellet a thing grow old ) — יָשָׁן Lev 25:
 H3478	6	utalas	-	utalas	folyamatos	-	bekezdes	-/2/-	-/2/-	hamis	utalasszam	(1896), 57 f.): name of Hebrew nation; usually derived from	1, but ׳יִשׂ more common in early usage than בְּנֵי יִשׂ׳ (see בֵּן p. 120:b):
 H3491	3	nyitott	csak_tervezo	-	blokkhatar	-	bekezdes	fej	fej	utalosor	utalasszam	ר Job 39:8 apparently noun masculine a searching, but see √.	II. תּוֺר see II. תֹּר.
@@ -455,7 +455,7 @@ H3559	10	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	Niph'al/2/-	Niph'al/2/
 H3561	3	nyitott	tanu_ellene	zarojel	blokkhatar	-	bekezdes	fej	fej	hamis	zarojel	[masculine] cake, sacrificial cake (? √ כון; compare Hiph`il	2. a. prepare food, etc.) **probably Babylonian loan-word, from kamânu, cake use
 H3568	3	nyitott	csak_tervezo	-	folyamatos	-	bekezdes	fej	fej	utalosor	kisbetus_folyt	I. כּוּשׁ proper name, masculine person, of a people and	territory (Egyptian Kœš, Steind^BAS i, 593, Assyrian Kûsu, Id^ib. Dl^Pa 251; Kaš
 H3572	3	nyitott	vegyes	-	folyamatos	-	bekezdes	fej	fej	hamis	kisbetus_folyt	כּוּשָׁן proper name, of a people or	territory, only אָהֳלֵי כ׳ Hab 3:7 (|| מִדְיָן), ᵐ5 Αιθιοπων.
-H3581	15	nyitott	tanu_ellentmond	zarojel	blokkhatar	folyamatos	bekezdes	-/5/-	-/5/-	hamis	zarojel	f soil i.e. produce, Gen 4:12 (J), Job 31:30; (Hosea 7:9 see	1. c above); = wealth (compare חַילִ) Prov 5:10; Job 6:22.
+H3581	15	zarojel	olvasott	zarojel	blokkhatar	folyamatos	bekezdes	-/5/-	-/5/-	hamis	zarojel	f soil i.e. produce, Gen 4:12 (J), Job 31:30; (Hosea 7:9 see	1. c above); = wealth (compare חַילִ) Prov 5:10; Job 6:22.
 H3582	3	nyitott	vegyes	-	folyamatos	-	bekezdes	fej	fej	hamis	-	[כָּחַד] verb not in	Qal; Pi`el Hiph`il hide, efface;
 H3588	6	utalas	-	utalas	folyamatos	folyamatos	bekezdes	-/1/b	-/1/b	hamis	utalasszam	21 (but in reply to a question כִּי may = because, see below	3; and so also in sentences giving the explanation of a proper name, Gen 26:22;
 H3588	9	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	-/1/d	-/1/d	hamis	zarojel	y be merely resumptive of the כִּי recitation preceding (see	a, c). Rare otherwise: Exod 22:22 if thou afflict him כִּי אִם־צָעֹק יִצְעַק 'ti
@@ -501,7 +501,7 @@ H3796	4	nyitott	cimszo_folytatas	-	-	-	alcimszo	fej	fej	cimszo_folytatas	-	כְ�
 H3803	3	zarojel	-	zarojel	folyamatos	-	bekezdes	fej	fej	hamis	zarojel	[כָּתַר] verb surround (in	Pi`el), (Aramaic כַּתַּר Pa`el, wait, hope for; Pa`el wait, await, remain: i.e.
 H3808	5	nyitott	vegyes	-	blokkhatar	folyamatos	bekezdes	-/1/a	-/1/a	hamis	kisbetus_folyt	c לָא Dan 6:9; Ezra 6:8. On its use with the participle, see	b c. (c) לא always negates properly the word immediately following: hence, in a
 H3808	6	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	-/1/a	-/1/a	hamis	zarojel	with a preceding clause, or in the tone of voice (compare וְ	1 f; Ew^§ 324 a Ges^§ 150. 1 Dr^1Sam 11:12): Jonah 4:11 וג אָחוּס לֹא חַסְתָּוַ֗
-H3808	8	nyitott	tanu_ellentmond	zarojel	blokkhatar	folyamatos	bekezdes	-/1/b	-/1/b	hamis	zarojel	א אנכי, Num 23:9 לֹא אִישׁ אֵל וִיכַזֵּב, Deut 17:15 (see אשׁר	2 b) Deut 20:20; 32:47; 1Sam 15:29; 2Sam 18:20 לֹא אִישׁ בְּשׂרָה אַתָּה הַיּוֺם,
+H3808	8	zarojel	olvasott	zarojel	blokkhatar	folyamatos	bekezdes	-/1/b	-/1/b	hamis	zarojel	א אנכי, Num 23:9 לֹא אִישׁ אֵל וִיכַזֵּב, Deut 17:15 (see אשׁר	2 b) Deut 20:20; 32:47; 1Sam 15:29; 2Sam 18:20 לֹא אִישׁ בְּשׂרָה אַתָּה הַיּוֺם,
 H3808	26	zarojel	-	zarojel	folyamatos	-	bekezdes	fej	fej	hamis	zarojel	10, etc.; before a participle (so rarely in Biblical Hebrew,	1b c), Dan 2:27, 43; 3:16; 4:4; 4:6; 4:15 +, so 4:32 חֲשׁיבִין כְּלָה אַרְעָא וְכ
 H3818	3	zarojel	-	zarojel	folyamatos	-	bekezdes	fej	fej	hamis	zarojel	mi עַמִּי לֹא proper name, masculine (not my people: see לֹא	2d) symbolic name of Hosea's son, Hosea 1:9, compare Hosea 2:25 (see also 2:1; 2
 H3820	7	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	-/2/-	-/2/-	hamis	zarojel	45; 138:1; Prov 3:5; Jer 3:10; 24:7; עם לב2Chr 24:4 (see לבב	2); כלב 2Sam 7:21 (= 1Chr 17:19) Jer 3:15; תַּעֲלֻמוֺת לֵב secrets of the heart
@@ -538,10 +538,10 @@ H4077	3	nyitott	cimszo_folytatas	-	-	-	alcimszo	fej	fej	cimszo_folytatas	-	מד�
 H4100	4	nyitott	vegyes	-	folyamatos	-	bekezdes	fej	fej	hamis	kisbetus_folyt	pronoun interrogative and	indefinite what? how? aught; used of things, as מִי of persons (Aramaic […], מָא
 H4100	7	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	-/1/a	-/1/a	hamis	zarojel	מַה־בידי רעה and what is there in my hand, evil ? 20:10 (see	3), 2Sam 19:29; 24:13; 1Kin 12:16; Jer 2:5 מה־מצאו אבותיכם בי עָוֶל, Eccl 11:2;
 H4100	8	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	-/1/a	-/1/a	hamis	zarojel	t thou done ? or what is this that thou hast done ? (see זֶה	4d). (c) מַה־לְּךָ what to thee ? i.e. what aileth thee ? or what dost thou want
-H4100	12	nyitott	tanu_ellentmond	zarojel	blokkhatar	folyamatos	bekezdes	-/1/d	-/1/d	hamis	zarojel	comes equivalent to a rhetorical negative (compare הֲ b, מִי	f c): (a) Gen 23:15 land worth 400 shekels..., מה היא what is it ? (i.e. it is s
+H4100	12	zarojel	olvasott	zarojel	blokkhatar	folyamatos	bekezdes	-/1/d	-/1/d	hamis	zarojel	comes equivalent to a rhetorical negative (compare הֲ b, מִי	f c): (a) Gen 23:15 land worth 400 shekels..., מה היא what is it ? (i.e. it is s
 H4100	13	zarojel	-	zarojel	folyamatos	-	bekezdes	-/1/d	-/1/d	hamis	zarojel	חֵל, 6:11; b 7:17; 15:12f; 15:14; 16:3; 21:15 + (compare ׳מִ	f b). Hence, (c) in the formula of repudiation, or emphatic denial, (וְלָכֶם) מַ
 H4100	15	nyitott	tanu_ellene	zarojel	blokkhatar	-	bekezdes	-/1/e	-/1/e	hamis	zarojel	e. = whatsoever (compare מִי	g): (a) Judg 9:48 מה אתם כמוני עשׂו מהרו עשׂיתי ראיתם, literally what do you see (
-H4100	16	nyitott	tanu_ellentmond	zarojel	blokkhatar	folyamatos	bekezdes	-/1/e	-/1/e	hamis	zarojel	tly in Mishna, etc.), whatever, what (compare מִי אֲשֶׁר, מִי	g. end): Eccl 1:9 מַה־שֶּׁהָיָה הוּא שֶׁיִּהְיֶה, literally what is that which ha
+H4100	16	zarojel	olvasott	zarojel	blokkhatar	folyamatos	bekezdes	-/1/e	-/1/e	hamis	zarojel	tly in Mishna, etc.), whatever, what (compare מִי אֲשֶׁר, מִי	g. end): Eccl 1:9 מַה־שֶּׁהָיָה הוּא שֶׁיִּהְיֶה, literally what is that which ha
 H4100	21	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	-/3/-	-/3/-	hamis	zarojel	nce thy father shall answer thee aught that is harsh (order,	1a a), 2Sam 18:22 אָרוּצָה־נָּא וִיהִי־מָה but let there happen what may (litera
 H4100	26	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	-/4/c	-/4/c	hamis	zarojel	n exclamation, 7:3 as I have done זֶה כַמֶּה שָׁנִים now (זֶה	4i), how many years ! Psa 78:40 כַּמָּה how often ! (b) for how long ? 35:17 כמה
 H4116	9	zarojel	-	zarojel	folyamatos	-	bekezdes	fej	fej	hamis	zarojel	I. מַהֵר adjective hastening, speedy, swift (strictly	Pi`el Participle for מְמַהֵר see below מהר); — of וּמ ׳קָרוֺב מְאד י, ׳יוֺם Zeph
@@ -558,7 +558,7 @@ H4150	13	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	-/5/-	-/5/-	hamis	zaro
 H4169	4	nyitott	cimszo_folytatas	-	folyamatos	-	alcimszo	fej	fej	cimszo_folytatas	-	יָקְדְעָם	proper name, of a location a city of Judah Josh 15:56; site unknown. ᵐ5 Ιαρεικαμ
 H4177	3	nyitott	csak_tervezo	-	blokkhatar	-	bekezdes	fej	fej	utalosor	utalasszam	עַל־ראֹשׁ מ׳ ל׳א (עָלָה) יַעֲלֶה Judg 13:5; 16:17; 1Sam 1:11.	I, II. מוֺרֶה see ירה. מוֺרִיָּה see מֹרִיָּה.
 H4185	3	nyitott	cimszo_folytatas	-	folyamatos	-	alcimszo	fej	fej	cimszo_folytatas	-	שׁ מוּשׁ, Bö^ii. 512 f.; but Thes Kö^i. 511 think purely ו׳׳ע]	verb depart, remove (Arabic […] (י) is walk with elegant, proud, self-conceited
-H4196	17	nyitott	tanu_ellentmond	zarojel	blokkhatar	folyamatos	bekezdes	-/8/-	-/8/-	hamis	zarojel	וֺנֹתָו֯); שִׂים Jer 11:13; וַיַּצֶּבֿ Gen 33:20 (but compare	1); Num 23:4 (E) has עָרַךְ arrange, prepare; עָשָׂה Gen 35:1, 3; Exod 20:24 (E)
+H4196	17	zarojel	olvasott	zarojel	blokkhatar	folyamatos	bekezdes	-/8/-	-/8/-	hamis	zarojel	וֺנֹתָו֯); שִׂים Jer 11:13; וַיַּצֶּבֿ Gen 33:20 (but compare	1); Num 23:4 (E) has עָרַךְ arrange, prepare; עָשָׂה Gen 35:1, 3; Exod 20:24 (E)
 H4196	21	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	-/11/-	-/11/-	hamis	zarojel	הִקְטִיר Lev 4:10 (see קטר Hiph`il); הֶעֱלָה 6:3 + (see עלה	Hiph`il) לְבַעֵר Neh 10:35; but בַּמִּזְבֵּחַ Gen 8:20 (J) Num 23:2, 4, 14, 30 (
 H4196	22	nyitott	vegyes	-	folyamatos	folyamatos	bekezdes	-/11/-	-/11/-	hamis	kisbetus_folyt	f placing, or standing before altar Deut 26:4; 1Kin 8:22; as	accusative of location הַמִּזְבֵּ֫חָה in phrases especially with הִקְטִיר Exod 2
 H4199	5	nyitott	csak_tervezo	-	blokkhatar	-	bekezdes	fej	fej	utalosor	utalasszam	מָזוֺן see זון. I. מָזוֺר see III. זוּר	II. מָזוֺר see II.מזר infra. below
@@ -621,7 +621,7 @@ H4522	3	nyitott	vegyes	-	folyamatos	-	bekezdes	fej	fej	hamis	kisbetus_folyt	or m
 H4522	9	nyitott	csak_tervezo	-	blokkhatar	-	bekezdes	-/4/-	fej	utalosor	utalasszam	Ahasuerus: וגו עַל־הָאָרֶץ מַס הַמֶּלֶךְ ׳וַיָּשֶׂם Est 10:1.	II. מַס see מסס. מֵסֵב מֵסַב, see סבב.
 H4528	4	zarojel	-	zarojel	folyamatos	-	alcimszo	fej	fej	cimszo_folytatas	-	d place; Assyrian sîru, enclosing wall; also Phoenician סהרו	proper name, of a location).
 H4529	4	nyitott	csak_tervezo	-	blokkhatar	-	bekezdes	Hiph'il/-/-	fej	utalosor	utalasszam	o vanish; figurative followed by לֵב = intimidate Josh 14:8.	I. [מַסָּה] see מסס. II, III. מַסָּה see נסה.
-H4541	6	nyitott	tanu_ellentmond	zarojel	blokkhatar	folyamatos	bekezdes	-/1/-	-/1/-	hamis	zarojel	tion, with covenant sacrifice in making covenant Isa 30:1 (=	1 נֶסֶךְ; see, however, below II. [נָסַךְ]).
+H4541	6	zarojel	olvasott	zarojel	blokkhatar	folyamatos	bekezdes	-/1/-	-/1/-	hamis	zarojel	tion, with covenant sacrifice in making covenant Isa 30:1 (=	1 נֶסֶךְ; see, however, below II. [נָסַךְ]).
 H4549	8	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	Niph'al/3/-	Niph'al/3/-	hamis	zarojel	nsumptive (?), 1Sam 15:9 (|| נְמִבְזָה, read נִבְזָה see בזה	Niph`al) < read נִמְאֶסֶת worthless, literally rejected (see מאס Niph`al)
 H4562	4	nyitott	cimszo_folytatas	-	-	-	alcimszo	fej	fej	cimszo_folytatas	-	[מוֺסֵר]	noun masculine^Isa 28:22 band, bond, in poetry & late (= מֹאסֵר; Ethiopic […] Sy
 H4569	7	nyitott	cimszo_folytatas	-	folyamatos	-	alcimszo	fej	fej	cimszo_folytatas	-	מַעְבָּרָה	noun feminine ford, pass, passage; — absolute ׳מ Isa 10:29; plural מַעְבָּרוֺת 1
@@ -690,7 +690,7 @@ H4871	5	utalas	-	utalas	folyamatos	-	bekezdes	Hiph'il/-/-	Hiph'il/-/-	hamis	-	Hi
 H4899	7	utalas	-	utalas	folyamatos	-	bekezdes	-/4/-	-/4/-	hamis	utalasszam	distinguished ׳מ 9:25 from 9:26 and refer 9:25 to Cyrus [as	3; so Ew see Leng Schü Co Behrm], or high priest Joshua [as
 H4899	8	zarojel	-	zarojel	folyamatos	-	bekezdes	-/4/-	-/4/-	hamis	utalasszam	3; so Ew see Leng Schü Co Behrm], or high priest Joshua [as	2; so Gr Bev], Dan 9:26 to Seleucus IV [Ew see Leng], or high priest Onias III.
 H4900	5	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	Qal/1/-	Qal/1/-	hamis	zarojel	חַבְלֵי אָדָם אֶמְשְׁכֵם Hosea 11:4, compare Jer 31:3 (al. as	5 below)
-H4900	8	nyitott	tanu_ellentmond	zarojel	blokkhatar	folyamatos	bekezdes	Qal/3/-	Qal/3/-	hamis	zarojel	ֶט Judg 5:14 those marching with the staff, etc. (most under	2 drawing with, i.e. wielding).
+H4900	8	zarojel	olvasott	zarojel	blokkhatar	folyamatos	bekezdes	Qal/3/-	Qal/3/-	hamis	zarojel	ֶט Judg 5:14 those marching with the staff, etc. (most under	2 drawing with, i.e. wielding).
 H4900	11	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	Qal/5/-	Qal/5/-	hamis	zarojel	ed kindness to thee, compare Ryle Neh 9:30; and elsewhere as	1 above); compare רַבּוֺת ׳וַתִּמ שָׁנִים עֲלֶיהֶם Neh 9:30 (חֶסֶד omitted); תִּמ
 H4900	12	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	Qal/5/-	Qal/5/-	hamis	zarojel	th the life of the mighty (Du draggeth them off, as Psa 28:3	1 above, — reading also אֹבְּדִים for ׳אַבּ with ᵐ5 Bi); compare
 H4905	3	nyitott	nincs_tanu	zarojel	-	-	bekezdes	fej	fej	hamis	zarojel	also Psa 47:8 מ ׳זַמְּרוּ: > Ges and others didactic poem (√	4); Ew Ri Pe and others skilful, artistic song (√ 3); √
@@ -768,7 +768,7 @@ H5307	17	zarojel	-	zarojel	folyamatos	-	bekezdes	Qal/6/-	Qal/6/-	hamis	zarojel	2
 H5310	5	utalas	-	utalas	folyamatos	folyamatos	bekezdes	Pi'el/-/-	Pi'el/-/-	hamis	-	for power) of the holy people, but read possibly נֹפֵץ, see	Qal; ** = break up rafts 1 Kings 5:23.
 H5315	6	nyitott	vegyes	-	folyamatos	folyamatos	bekezdes	-/1/b	-/1/b	hamis	-	compare Psa 42:5; 42:7; 131:2; Job 30:16; Lam 3:20 [see עַל	1d], all poetical (compare 6c).
 H5315	31	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	-/7/-	-/7/-	hamis	zarojel	7 נפשׁ is used occasionally for mental acts + לבב (see	10); possibly also alone, owing to unconscious assimilation by late writers; but
-H5315	34	nyitott	tanu_ellentmond	zarojel	blokkhatar	folyamatos	bekezdes	-/9/-	-/9/-	hamis	zarojel	(but ᵐ5 οὐκ εὐδοκεῖ ἡ ψυχή μου ἐν αὐτῷ [εὐδοκεῖ = רצתה], see	6); נַפְשִׁי לאֹ מְטֻמָּאָה Ezek 4:14 my soul hath not (or I have not,
+H5315	34	zarojel	olvasott	zarojel	blokkhatar	folyamatos	bekezdes	-/9/-	-/9/-	hamis	zarojel	(but ᵐ5 οὐκ εὐδοκεῖ ἡ ψυχή μου ἐν αὐτῷ [εὐδοκεῖ = רצתה], see	6); נַפְשִׁי לאֹ מְטֻמָּאָה Ezek 4:14 my soul hath not (or I have not,
 H5315	35	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	-/9/-	-/9/-	hamis	zarojel	ִי לאֹ מְטֻמָּאָה Ezek 4:14 my soul hath not (or I have not,	4a) been polluted.
 H5315	37	utalas	-	utalas	folyamatos	folyamatos	alcimszo	-/10/-	fej	hamis	-	בב, is assimilated to it, and shares with it the meanings of	7, 8, 9; and so in later writers influenced by D (unless we may think that ׳ל is
 H5315	40	utalas	-	utalas	folyamatos	folyamatos	bekezdes	-/10/b	-/10/b	hamis	utalasszam	context favours reference to passion or fury; perhaps below	6f, his passion or fury kindleth coals.
@@ -946,7 +946,7 @@ H5971	3	nyitott	cimszo_folytatas	-	folyamatos	-	alcimszo	fej	fej	cimszo_folytata
 H5971	15	zarojel	-	zarojel	folyamatos	-	bekezdes	-/5/b	-/5/b	hamis	zarojel	b. הָעָם בְּנֵי = common people (see	3) 2Kin 23:6; Jer 26:23 +; people in General שַׁעַר בְּנֵי הָעָם 17:19 i.e. publi
 H5973	4	zarojel	-	zarojel	-	folyamatos	bekezdes	-/1/-	-/1/-	hamis	zarojel	m 22:17; 2Sam 3:12; 1Chr 4:10 (compare Exod 23:1, and II.אֵת	a.). With the help of (= Greek σύν), 1Sam 14:45 כי עם אלהים עשׂה היום הזה, Dan 11
 H5973	7	zarojel	-	zarojel	folyamatos	-	bekezdes	-/1/c	-/1/c	hamis	zarojel	ith him, 10:17b; 16:21; perhaps עִם צָדַק 9:2; 25:4 (compare	4b end).
-H5973	13	nyitott	tanu_ellentmond	zarojel	blokkhatar	folyamatos	bekezdes	-/2/-	-/2/-	hamis	zarojel	house (see Be), 21:15 (2Sam 24:16), 1Chr 26:16 (compare אֵת	2). By a person, Deut 5:28 עמדי פֹּה עֲמֹד וְאַתָּה by me, 1Sam 1:26 הַנִּצֶּבֶת
+H5973	13	zarojel	olvasott	zarojel	blokkhatar	folyamatos	bekezdes	-/2/-	-/2/-	hamis	zarojel	house (see Be), 21:15 (2Sam 24:16), 1Chr 26:16 (compare אֵת	2). By a person, Deut 5:28 עמדי פֹּה עֲמֹד וְאַתָּה by me, 1Sam 1:26 הַנִּצֶּבֶת
 H5973	23	zarojel	-	zarojel	folyamatos	-	bekezdes	-/4/b	-/4/b	hamis	zarojel	נִכְבַּד, perhaps עִם צָדַק Job 9:2; 25:4 (Ges Bu; but Ew as	1c, Hi De beside, in comparison of).
 H5973	29	zarojel	-	zarojel	folyamatos	-	bekezdes	-/5/d	-/5/d	hamis	zarojel	(compare מֵאֵת Esther 7:17); especially of ׳י (compare מֵאֵת	c), Gen 41:32 נָכוֺן הַדָּבָר מֵעִם הא׳ is established from, on the part of, God
 H5973	30	zarojel	-	zarojel	folyamatos	-	bekezdes	-/5/d	-/5/d	hamis	zarojel	הֲמֵעִמְּךָ at thy judgment shall he requite ? (compare מִן	2d end).
@@ -977,7 +977,7 @@ H6186	11	zarojel	-	zarojel	folyamatos	-	bekezdes	Qal/1/g	Qal/1/g	hamis	zarojel	h
 H6186	15	nyitott	tanu_ellene	zarojel	blokkhatar	-	bekezdes	fej	fej	hamis	zarojel	b denominative Hiph`il value (for taxation), tax (from עֵרֶח	2); — Perfect3masculine singular אֶת־הָאָרֶץ הֶעֶרִיח 2Kin 23:35; in P, ׳וְהֶע c
 H6191	6	utalas	-	utalas	folyamatos	-	bekezdes	Qal/-/-	Qal/-/-	hamis	-	889), 180 so Ges^§ 63n Buhl^Lex, but perhaps read יֶעְרַם as	Qal; True.
 H6213	6	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	Qal/1/a	Qal/1/a	hamis	zarojel	of ׳י 2Kin 12:3; 14:13 +, evil 8:18, 27 + (compare I. עַיִן	3c); do God's commands, statutes, etc., Deut 16:12; 30:8; Num 15:39 (P); ׳ע חַיִ
-H6213	7	nyitott	tanu_ellentmond	zarojel	blokkhatar	folyamatos	bekezdes	Qal/1/a	Qal/1/a	hamis	zarojel	se so may God do to me, etc. 1Sam 3:17; 2Kin 6:31 + (see יסף	Hiph`il 1.). (3) do something for one (ל person) Gen 30:31; 1Kin 11:8 +, direct
+H6213	7	zarojel	olvasott	zarojel	blokkhatar	folyamatos	bekezdes	Qal/1/a	Qal/1/a	hamis	zarojel	se so may God do to me, etc. 1Sam 3:17; 2Kin 6:31 + (see יסף	Hiph`il 1.). (3) do something for one (ל person) Gen 30:31; 1Kin 11:8 +, direct
 H6213	10	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	Qal/2/-	Qal/2/-	hamis	zarojel	1; Ezek 22:14; Zeph 3:19 (perhaps; Gr Now insert כָּלָה, see	II 1 g), + כְּ Jer 21:2, + בְּ of manner Ezek 23:25, 29; with לְ person + בְּ 25
 H6223	3	nyitott	vegyes	-	folyamatos	-	bekezdes	fej	fej	hamis	kisbetus_folyt	עָשִׁיר adjective and	noun rich; — absolute ׳ע Exod 30:15 19t.; plural absolute עֲשִׁירִים Eccl 10:6; c
 H6223	5	nyitott	vegyes	-	folyamatos	-	bekezdes	fej	fej	hamis	kisbetus_folyt	1, 4 (opposed to רָאשׁ), Ruth 3:10 (opposed to רַּל); usually	noun masculine the rich, opposed to רַּל, Prov 10:15 3t.; opposed to רָשׁ 2Sam 12
@@ -1014,7 +1014,7 @@ H6333	3	utalas	-	utalas	folyamatos	folyamatos	bekezdes	fej	fej	hamis	utalasszam	
 H6340	7	nyitott	csak_tervezo	-	blokkhatar	-	bekezdes	Pu'al/-/-	Pu'al/-/-	utalosor	utalasszam	Pu`al Participle מְפֻוָּר Est 3:8 scattered, of Israel	I, II. פַּח see פחח.
 H6370	3	nyitott	cimszo_folytatas	-	-	-	alcimszo	fej	fej	cimszo_folytatas	-	פִּילֶ֫גֶשׁ פִּלֶ֫גֶשׁ,	noun feminine concubine (Late Hebrew id.; ᵑ7^J פִּילַּקְתָּא (פַּלְקְתָא), perha
 H6403	7	zarojel	-	zarojel	folyamatos	-	bekezdes	Pi'el/2/-	Pi'el/2/-	hamis	zarojel	scape, cast forth, of cow calving Job 21:10 (compare [מָלַט]	Hiph`il, also ᵑ7 vomit out, and so ).
-H6403	11	nyitott	tanu_ellentmond	zarojel	blokkhatar	folyamatos	bekezdes	Hiph'il/-/-	Hiph'il/-/-	hamis	zarojel	הִצִּיל); 2 masculine singular תַּפְלִיט Micah 6:14 (compare	Pi`el1. ).
+H6403	11	zarojel	olvasott	zarojel	blokkhatar	folyamatos	bekezdes	Hiph'il/-/-	Hiph'il/-/-	hamis	zarojel	הִצִּיל); 2 masculine singular תַּפְלִיט Micah 6:14 (compare	Pi`el1. ).
 H6440	3	nyitott	cimszo_folytatas	-	folyamatos	folyamatos	alcimszo	fej	fej	cimszo_folytatas	-	or paneh [פָּנֶה], plural פָּנִים	noun masculine^Prov 25:23 and (Ezekiel = 21:21 = edge; on 2Sam 10:9 see below) f
 H6440	12	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	-/2/b	-/2/b	hamis	zarojel	Gen 32:21 (+ 3 other uses of ׳פ), (God, with יראה pointed as	Niph`al, see II 2); especially as privilege, = have access to, man of rank Gen 4
 H6440	17	nyitott	vegyes	-	folyamatos	-	bekezdes	-/6/-	-/6/-	hamis	kisbetus_folyt	6 as	adverb of location מִפָּנִים וּמֵאָחוֺר 2Sam 10:9 before and behind = ׳פ ׳וְֿ 1C
@@ -1139,7 +1139,7 @@ H7114	9	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	Qal/-/-	Qal/-/-	hamis	z
 H7121	9	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	Qal/2/c	Qal/2/c	hamis	zarojel	specific appeal to ׳י to display his power), + Isa 65:1 (see	Pu`al); with name of Baal 1Kin 18:24-25, 26.
 H7126	3	nyitott	cimszo_folytatas	-	folyamatos	-	alcimszo	fej	fej	cimszo_folytatas	-	I. [קָרֵב], קָרַב	verb come near, approach (Late Hebrew approach, be offered; Assyrian ‡arâbu, app
 H7126	11	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	Qal/1/f	Qal/1/f	hamis	zarojel	adverb of location הֲלֹם Exod 3:5, הֵ֫נָּה Isa 57:3 (compare	g, 2Sam 20:16).
-H7126	13	nyitott	tanu_ellentmond	zarojel	blokkhatar	folyamatos	bekezdes	Qal/1/g	Qal/1/g	hamis	zarojel	am 20:16 (+ עַד־הֵ֫נָּה); with לַמִּשְׁפָּט Isa 41:1 (compare	a. Mal 3:5); + Imperative Deut 5:24; Josh 10:24; Lev 10:4, + Imperfect Josh 10:2
+H7126	13	zarojel	olvasott	zarojel	blokkhatar	folyamatos	bekezdes	Qal/1/g	Qal/1/g	hamis	zarojel	am 20:16 (+ עַד־הֵ֫נָּה); with לַמִּשְׁפָּט Isa 41:1 (compare	a. Mal 3:5); + Imperative Deut 5:24; Josh 10:24; Lev 10:4, + Imperfect Josh 10:2
 H7126	20	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	Pi'el/2/-	Pi'el/2/-	hamis	zarojel	r to come, brought their coming near, it is at hand (compare	Hiph`il Gen 12:11). — Hosea 7:6 read בָּעַר for קֵרְבוּ (קִרְבּוֺ RS^Proph. iv,
 H7126	32	utalas	-	utalas	folyamatos	-	bekezdes	Haph'el/1/-	Haph'el/1/-	jeloletlen_igeto	-	Haph`el 1. =	Pa.: with accusative Perfect3masculine plural הַקְרִ֫בוּ Ezra 6:17, Participle a
 H7132	3	nyitott	cimszo_folytatas	-	-	-	alcimszo	fej	fej	cimszo_folytatas	-	[קִרְבָה] Lag^Bn 82 Kö^1.174]	noun feminine approach — construct In phr קִרְבַת אֱלֹהִים approach to God (Che^
@@ -1155,7 +1155,7 @@ H7161	8	utalas	-	utalas	folyamatos	folyamatos	bekezdes	-/2/-	-/2/-	hamis	utalass
 H7185	10	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	Hiph'il/1/-	Hiph'il/1/-	hamis	zarojel	ifficulty about sending us away; of travail Gen 35:17 (E; as	Pi`el); הִקְשִׁיתָ לִשְׁאוֺל 2Kin 2:10 thou hast made hard to ask, asked a hard th
 H7196	3	nyitott	vegyes	-	folyamatos	-	bekezdes	fej	fej	hamis	kisbetus_folyt	קִשֻּׁרִים noun [masculine]	plural bands, sashes, or other woman's ornament that is bound on: — absolute ׳ק
 H7196	4	zarojel	-	zarojel	folyamatos	-	bekezdes	fej	fej	hamis	zarojel	sa 3:20; suffix קִשֻּׁרֶיהָ Jer 2:32 (|| עֶדְיָהּ; compare √	Pi`el Isa 49:18).
-H7198	9	nyitott	tanu_ellentmond	zarojel	blokkhatar	folyamatos	bekezdes	-/1/e	-/1/e	hamis	zarojel	Sam 2:4; Hosea 1:5; Jer 49:35; Job 29:20 (compare Psa 37:15,	b. above) feminine ׳ק נְחוּשָׁה fig of divine judgment Job 20:24 (|| נֵשֶׁק בַּרְז
+H7198	9	zarojel	olvasott	zarojel	blokkhatar	folyamatos	bekezdes	-/1/e	-/1/e	hamis	zarojel	Sam 2:4; Hosea 1:5; Jer 49:35; Job 29:20 (compare Psa 37:15,	b. above) feminine ׳ק נְחוּשָׁה fig of divine judgment Job 20:24 (|| נֵשֶׁק בַּרְז
 H7200	12	utalas	-	utalas	folyamatos	folyamatos	bekezdes	Qal/5/b	Qal/5/b	hamis	-	saw it by out-ward signs), compare Hosea 5:13. [Note, under	5 (rarely in other cases, and only Samuel Kings Jeremiah), Imperative + ידע Impe
 H7200	21	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	Qal/6/g	Qal/6/g	hamis	zarojel	location = ׳י seeth 22:14 a (E; ? read יֵרָאֶה, compare v^b,	Niph`al and Di); רְאֻיוֺת Est 2:9 looked out = suitable (as often Late Hebrew).
 H7200	31	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	Qal/8/a	Qal/8/a	hamis	zarojel	:16; Micah 7:9; Jer 29:32; Isa 52:8 (עַיִן בְּעַיִן, compare	Niph`al Num 14:14), Job 20:17; 33:28; Psalm 54:9; Psa 106:5; 128:5; Song 3:11; 6
@@ -1210,7 +1210,7 @@ H7354	3	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	fej	fej	hamis	zarojel	t
 H7356	6	nyitott	vegyes	-	-	-	bekezdes	fej	fej	hamis	kisbetus_folyt	רַחֲמִים noun masculine^2Sam 24:14	absolute plural intensive compassion (according to many denominative from רֶחֶם,
 H7372	3	nyitott	cimszo_folytatas	-	-	-	alcimszo	fej	fej	cimszo_folytatas	-	or rateb [רָטֹב רָטֵב, Lag^BN 31]	verb be moist (Late Hebrew id.; Assyrian ra‰âbu, II. moisten; Arabic […], Ethiop
 H7378	3	nyitott	cimszo_folytatas	-	-	-	alcimszo	fej	fej	cimszo_folytatas	-	or rub רִיב [Nö^ZMG xxxvii (1883). 530, 534 Ges^§ 73b]	verb strive, contend (compare Arabic […] () agitate (the mind), disquiet; compar
-H7378	8	nyitott	tanu_ellentmond	zarojel	blokkhatar	folyamatos	bekezdes	Qal/3/-	Qal/3/-	hamis	zarojel	, whence We Now אֶלֿ in the presence of, but on רִיב אֶל see	4); ׳ר = plead, with ל person for whom Judg 6:31 (3 t. in verse); Job 13:8, with
+H7378	8	zarojel	olvasott	zarojel	blokkhatar	folyamatos	bekezdes	Qal/3/-	Qal/3/-	hamis	zarojel	, whence We Now אֶלֿ in the presence of, but on רִיב אֶל see	4); ׳ר = plead, with ל person for whom Judg 6:31 (3 t. in verse); Job 13:8, with
 H7379	5	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	-/3/-	-/3/-	hamis	zarojel	aning with verb, case, cause Micah 7:9; Jer 50:34 8t. (see √	3), + רִיב חֶרְפָּתִי 1Sam 25:39, רִיבֵי נַפְשִׁי Lam 3:58; דִּבְרֵי רִיבֹת Deut
 H7387	7	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	Niph'al/2/-	Niph'al/2/-	hamis	zarojel	ith שׁוּב 2Sam 1:22 (poem), Isa 55:11; Jer 14:3 (but see רֵיק	1), Jer 50:9; probably also צוֺרֲרִי ר׳ Psa 7:5 those who were my adversaries in
 H7389	3	nyitott	cimszo_folytatas	-	-	-	alcimszo	fej	fej	cimszo_folytatas	-	or rish רֵאשׁ רֵישׁ, רִישׁ,	noun masculine poverty, only Proverbs; — רִישׁ Prov 28:19, suffix רִישׁוֺ Prov 31:
@@ -1230,7 +1230,7 @@ H7447	6	nyitott	csak_tervezo	-	blokkhatar	-	bekezdes	fej	fej	utalosor	utalasszam
 H7451	17	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	-/10/d	-/10/d	hamis	zarojel	; מעשׂינוּ Ezra 9:13; מעללים Zech 1:4; Neh 9:35 (compare רֹעַ	4); בֶּצַע רע Hab 2:9; מרוצתם Jer 23:10; (ה)תועבות (ה)רעות Ezek 6:11; 8:9 (strik
 H7451	22	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	-/3/-	-/3/-	hamis	zarojel	ם Psa 7:10, רע מעללים 1Sam 25:3, compare Micah 3:4 (see רֹעַ	3); דִּבְרֵי רָע deeds of evil Jer 5:28; תַּהְפֻּכוֺתרָ֑ע Prov 2:14; אֹרַחרע Psa
 H7452	3	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	fej	fej	hamis	zarojel	ead Infinitive construct בָּרִעֹה for בְּהָרִיעוֺ, compare √	5); יַגִּיד עָלָיו רֵע֑וֺ Job 36:33 the roar thereof telleth of him (< רַעְמוֺ h
-H7452	4	nyitott	tanu_ellentmond	zarojel	blokkhatar	folyamatos	bekezdes	fej	fej	hamis	zarojel	why criest thou out with a crying? i.e. so loudly (but see √	6 ). — II. III. רֵעַ see רעה. p. 945f
+H7452	4	zarojel	olvasott	zarojel	blokkhatar	folyamatos	bekezdes	fej	fej	hamis	zarojel	why criest thou out with a crying? i.e. so loudly (but see √	6 ). — II. III. רֵעַ see רעה. p. 945f
 H7462	4	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	Qal/-/-	Qal/-/-	hamis	zarojel	20:26, suffix יִרְעֶנָּה Psa 80:14, וַיִרְעֵם 78:72 (׳וַיַּר	Hiph`il van d. H.), etc.; Imperative masculine singular רְעֵה Micah 7:14 +, suff
 H7462	10	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	Qal/1/d	Qal/1/d	hamis	zarojel	(twice in verse) (J); כְּלִי הָרֹעִים 1Sam 17:40 (see כְּלִי	3); — הָרִעִיס בֵּיד־עֵקֶד. (2) figurative of ruler (as often Assyrian; compare
 H7468	3	zarojel	-	zarojel	folyamatos	-	bekezdes	fej	fej	hamis	zarojel	ach from her fellow (|| אִישׁ מֵאֵת רֵעֵהוּ, compare II. רֵעַ	3); compare Jer 9:19; of birds of prey (דַיּוֺת) Isa 34:15 compare 34:16; people
@@ -1272,7 +1272,7 @@ H7651	4	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	fej	fej	hamis	zarojel	t
 H7655	3	nyitott	vegyes	-	folyamatos	folyamatos	bekezdes	fej	fej	hamis	kisbetus_folyt	inine seven (Biblical Hebrew I. שֶׁבַע); — absolute ׳שׁ before	noun masculine plural Dan 4:13; 4:20; 4:22; 4:29; construct שֶׁבְעַת before
 H7655	4	nyitott	csak_tervezo	-	folyamatos	folyamatos	bekezdes	fej	fej	utalosor	kisbetus_folyt	plural Dan 4:13; 4:20; 4:22; 4:29; construct שֶׁבְעַת before	noun masculine plural Ezra 7:14; חַד שִׁבְעָה עַל־דִּי Dan 3:19 seven times abov
 H7665	4	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	Qal/-/-	Qal/-/-	hamis	zarojel	break, rupture, heart (figurative) Psa 69:21+ Ezek 6:9 (see	Niph`al near the end), שְׁבוּרֵי לֵב Psa 147:3; וָאֶשְׁבֹּר עָלָיו חֻקִּי Job 38:1
-H7673	15	nyitott	tanu_ellentmond	zarojel	blokkhatar	folyamatos	bekezdes	Hiph'il/4/-	Hiph'il/4/-	hamis	zarojel	Ezek 23:27, 48; Psa 89:45 (text dubious: read הִשְׁבַּתּוֺ [	3] ᵐ5 Du; הֹדוֺ מַטֵּה Herz Che, see also below טֳהָר); leaven מבתים Exod 12:15
+H7673	15	zarojel	olvasott	zarojel	blokkhatar	folyamatos	bekezdes	Hiph'il/4/-	Hiph'il/4/-	hamis	zarojel	Ezek 23:27, 48; Psa 89:45 (text dubious: read הִשְׁבַּתּוֺ [	3] ᵐ5 Du; הֹדוֺ מַטֵּה Herz Che, see also below טֳהָר); leaven מבתים Exod 12:15
 H7673	18	nyitott	vegyes	-	blokkhatar	-	bekezdes	fej	fej	hamis_ellenorzendo	-	[שָׁבַת] verb denominative keep, observe (sabbath); —	Qal, with accusative of congnate meaning with verb; Perfect3feminine singular לי
 H7703	8	zarojel	-	zarojel	folyamatos	-	bekezdes	Hoph'al/-/-	Hoph'al/-/-	hamis	zarojel	Hoph`al Imperfect (or	Qal passive Imperfect? compare Ges^§ 53u) be devastated:3masculine singular כָּל
 H7704	7	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	-/4/-	-/4/-	hamis	zarojel	4 land, opposed to sea, Psa 96:12 (compare שָׂדֶה	3; || תֵּבֵל Psa 98:7).
@@ -1310,13 +1310,13 @@ H7845	5	utalas	-	utalas	folyamatos	folyamatos	bekezdes	-/2/-	-/2/-	hamis	utalass
 H7857	5	utalas	-	utalas	folyamatos	folyamatos	bekezdes	Qal/1/-	Qal/1/-	hamis	-	וֺטֵף Isa 66:12, simile, in good sense. — Abs. Dan 11:26 see	Niph`al — Figurative of dashing, rushing horse, כְּסוּס שׁוֺ׳ בַּמִּלְחָמָה Jer 8
 H7878	7	zarojel	-	zarojel	folyamatos	-	bekezdes	Qal/3/a	Qal/3/a	hamis	zarojel	2 = 1Chr 16:9 (|| זִמֵּר שִׁיר,; so SS Gerber, but possibly =	2, so Dr), Psa 69:13 (ב person against; || נְגִינוֺת, of mocking words).
 H7880	3	nyitott	csak_tervezo	-	blokkhatar	-	bekezdes	fej	fej	utalosor	utalasszam	J); plural שִׂיחִים Job 30:7, אַחַד הַשִּׂיחִם Gen 21:15 (E).	I, II. שִׂימָה שִׂים, etc., see I, II. שׂום.
-H7881	4	nyitott	tanu_ellentmond	zarojel	blokkhatar	folyamatos	bekezdes	-/1/-	-/1/-	hamis	zarojel	nt: ׳שׂ לִפְנֵי־אֵל Job 15:4 (so Bu and others, compare שִׁיחַ	1 De and others meditation, compare [גָּרֵע]).
+H7881	4	zarojel	olvasott	zarojel	blokkhatar	folyamatos	bekezdes	-/1/-	-/1/-	hamis	zarojel	nt: ׳שׂ לִפְנֵי־אֵל Job 15:4 (so Bu and others, compare שִׁיחַ	1 De and others meditation, compare [גָּרֵע]).
 H7885	4	nyitott	cimszo_folytatas	-	folyamatos	-	alcimszo	fej	fej	cimszo_folytatas	-	[שׁוּט]	verb denominative row; — Participle plural שָׁטִים rowers Ezek 27:8; 27:26 (of Ty
 H7887	3	nyitott	cimszo_folytatas	-	-	-	alcimszo	fej	fej	cimszo_folytatas	-	שִׁלֹה שִׁולוֺ, שִׁלוֺ,	proper name, of a location (originally שִׁלוֺן, see adjective, of a people (other
 H7896	11	zarojel	-	zarojel	folyamatos	-	bekezdes	Hoph'al/-/-	Hoph'al/-/-	hamis	zarojel	Hoph`al (or	Qal passive Ges^§ 53u), Imperfect3masculine singular יוּשַׁת Exod 21:30 (E) if a
 H7901	3	nyitott	tanu_ellene	zarojel	blokkhatar	-	bekezdes	fej	fej	hamis	zarojel	death bed Ecclesiasticus 46:19; Phoenician משכב שכב, (see ׳מ	1 below), Lzb^375; Ethiopic […] lie, Aramaic שְׁכַב, […]; Nabataean משכבא couch;
 H7901	4	zarojel	-	zarojel	folyamatos	-	bekezdes	fej	fej	hamis	zarojel	سَكَبَ only pour out (water, tears), be poured out (compare	Hiph`il below, and Lag^BN 63)); —
-H7901	12	nyitott	tanu_ellentmond	zarojel	blokkhatar	folyamatos	bekezdes	Qal/1/e	Qal/1/e	hamis	zarojel	armth); lie down for copulation Gen 19:33, 35 (of woman, see	3 below; both opposed to קוּם).
+H7901	12	zarojel	olvasott	zarojel	blokkhatar	folyamatos	bekezdes	Qal/1/e	Qal/1/e	hamis	zarojel	armth); lie down for copulation Gen 19:33, 35 (of woman, see	3 below; both opposed to קוּם).
 H7902	4	nyitott	vegyes	-	folyamatos	folyamatos	bekezdes	-/1/-	-/1/-	hamis	-	lying, as accusative of congnate meaning with verb with שׁכב	3: שִׁכְבַת־זָ֑רַע Lev 15:18 a man lies with her a lying of seed (in copulation),
 H7903	3	nyitott	cimszo_folytatas	-	-	-	alcimszo	fej	fej	cimszo_folytatas	-	[שְׁכֹ֫בֶת Lag^BN 179 Ba^NB 144]	noun feminine copulation; — suffix, all with ׃נָהַן אֶת־שְׁכָבְתּוֺ וַיִּתֵּן Nu
 H7921	3	nyitott	cimszo_folytatas	-	-	-	alcimszo	fej	fej	cimszo_folytatas	-	or shakal [שָׁכַל שָׁכֹל, Lag^BN 26]	verb be bereaved (= Arabic תְּכֵל תְּכוֺל, ᵑ7; compare Syriac ܬܟܳܠܴܐ loss of chi
@@ -1425,7 +1425,7 @@ H8378	3	nyitott	vegyes	-	folyamatos	folyamatos	bekezdes	fej	fej	hamis	kisbetus_f
 H8380	3	nyitott	cimszo_folytatas	-	folyamatos	-	alcimszo	fej	fej	cimszo_folytatas	-	[תּוֺאָם (Kö^ii. 1. 69 תְּאֹם)]	noun masculine twin (Late Hebrew id.; compare Phoenician proper name, masculine
 H8385	4	nyitott	cimszo_folytatas	-	folyamatos	-	alcimszo	fej	fej	cimszo_folytatas	-	תֹּאֲנָה	noun feminine opportunity, i.e. ground of quarrel; of Samson, followed by מִן Ju
 H8388	4	utalas	-	utalas	folyamatos	-	bekezdes	Qal/-/-	Qal/-/-	hamis	-	ined to Ne`;a Di Steuern Benn and others). See also [תָּאַר]	Pi`el below
-H8393	4	nyitott	tanu_ellentmond	zarojel	blokkhatar	folyamatos	bekezdes	-/1/-	-/1/-	hamis	zarojel	47:24 ׳בַּתּ must = of the crops (בּ partitive, compare בְּ	I. 2. b; ᵐ5 strike out בְּ); שָׂדֶה׳ת 2Kin 8:6; 2Chr 31:5; ׳תּ כֶּרֶם Deut 22:9 c
+H8393	4	zarojel	olvasott	zarojel	blokkhatar	folyamatos	bekezdes	-/1/-	-/1/-	hamis	zarojel	47:24 ׳בַּתּ must = of the crops (בּ partitive, compare בְּ	I. 2. b; ᵐ5 strike out בְּ); שָׂדֶה׳ת 2Kin 8:6; 2Chr 31:5; ׳תּ כֶּרֶם Deut 22:9 c
 H8396	6	zarojel	-	zarojel	folyamatos	folyamatos	bekezdes	-/2/-	-/2/-	hamis	zarojel	2. location Judg 8:18 (too far away to be =	1 Be and others), GFM conjecture טַבּוּר (Judg 9:37), Bu תֵּבֵץ (9:50); ᵐ5 Θαβωρ
 H8409	3	nyitott	csak_tervezo	-	blokkhatar	-	bekezdes	fej	fej	utalosor	utalasszam	from (i.e. through) the hostility of thy hand I am consumed.	I. גֵּרָה II. גֵּרָה see below גרר.
 H8410	3	nyitott	vegyes	-	folyamatos	-	bekezdes	fej	fej	hamis	kisbetus_folyt	תִּדְהָר noun [masculine] name of a tree, probably	elm (Syriac ܕܰܕܳܪ (or PS) Lag^BN 130 Löw^71; Arabic دَرْدَارٌ Lane^864 Dozy^i. 4

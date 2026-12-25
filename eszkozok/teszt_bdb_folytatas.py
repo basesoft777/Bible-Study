@@ -181,10 +181,11 @@ class JavitoKor(unittest.TestCase):
     def _kulcsos(rel):
         return {'%s/%s' % (r['strong'], r['sorszam']): r for r in J.tabla_olvas(os.path.join(GYOKER, *rel.split('/')))}
 
-    def test_ellentmondas_nyitott_a_kapcsolo_alapbol_ki(self):
+    def test_ellentmondas_csak_a_zart_listan_allo_sort_jeloli(self):
         b, f, h, n = 'utalas', J.FOLYAMATOS, J.BLOKK, J.NINCS
-        self.assertEqual(J.osztalyoz(b, h, f, 'hamis', 'folytatas'), (F.NYITOTT, 'tanu_ellentmond'))
-        self.assertEqual(J.osztalyoz(b, h, f, 'hamis', 'folytatas', True), (b, 'olvasott'))
+        self.assertEqual(J.osztalyoz(b, h, f, 'hamis', 'folytatas'), (b, 'olvasott'))           # a kapcsoló alapból be
+        self.assertEqual(J.osztalyoz(b, h, f, 'hamis', 'folytatas', False), (F.NYITOTT, 'tanu_ellentmond'))
+        self.assertEqual(J.osztalyoz(b, h, f, 'hamis', ''), (F.NYITOTT, 'tanu_ellentmond'))
         self.assertEqual(J.osztalyoz(b, h, f, 'hamis', '', True), (F.NYITOTT, 'tanu_ellentmond'))
         for l1, l2 in ((f, f), (f, n), (n, f)):
             self.assertEqual(J.osztalyoz(b, l1, l2, 'hamis', ''), (b, '-'))
@@ -200,11 +201,31 @@ class JavitoKor(unittest.TestCase):
         egy = {k for k, r in o.items() if r['itelet'] == 'folytatas'}
         self.assertEqual(len(egy), 28)
         self.assertIn('H2403/13', egy)
-        self.assertEqual(egy, {k for k, r in jel.items() if r['ok'] == 'tanu_ellentmond'})
+        self.assertEqual(egy, {k for k, r in jel.items() if r['ok'] == 'olvasott'})
+        self.assertEqual({r['ok'] for k, r in jel.items() if k in egy and r['osztaly'] in F.JELEK}, {'olvasott'})
         self.assertEqual({k for k, r in o.items() if r['itelet'] == 'uj_fej'}, {'H7533/9', 'H7725/48'})
-        for k in o:
-            self.assertEqual(jel[k]['osztaly'], F.NYITOTT, k)
+        for k, r in o.items():
+            self.assertIn(jel[k]['osztaly'], (F.NYITOTT,) if r['itelet'] == 'uj_fej' else F.JELEK, k)
             self.assertTrue(o[k]['indok'].strip(), k)
+
+    def test_zart_lista(self):
+        olv = J.tabla_olvas(os.path.join(GYOKER, *J.OLVASOTT.split('/')))
+        tabla = J.tabla_olvas(os.path.join(GYOKER, *J.TABLA.split('/')))
+        self.assertEqual(J.olvasott_hibak(olv, tabla), [])
+        egy = next(x for x in olv if x['itelet'] == 'folytatas')
+        kulcs = (egy['strong'], egy['sorszam'])
+        uj_sor = dict(egy, strong='H0001', sorszam='7')
+        atirt = [dict(r, szoveg=r['szoveg'] + ' x') if (r['strong'], r['sorszam']) == kulcs else r for r in tabla]
+        for o, t, resz in (
+                (olv + [uj_sor], tabla, '29'),                                                   # 29. sor
+                ([x for x in olv if x is not egy], tabla, '27'),
+                ([uj_sor if x is egy else x for x in olv], tabla, 'lenyomat'),                   # csere azonos darabszámmal
+                (olv, atirt, 'a szöveg az olvasás óta változott'),
+                (olv, [r for r in tabla if (r['strong'], r['sorszam']) != kulcs], 'nincs a táblában'),
+                ([dict(x, szoveg_hash='0' * 16) if x is egy else x for x in olv], atirt, 'lenyomat'),   # a lista hash-e átírva
+                (olv + [dict(uj_sor, itelet='mas')], tabla, 'ismeretlen ítélet')):
+            hibak = J.olvasott_hibak(o, t)
+            self.assertTrue(any(resz in h for h in hibak), (resz, hibak))
 
     def test_uj_igetorzs_below_utan_nem_jelolt(self):
         for elozo, szoveg, vart in (('Participle שָׁטִים see שׁוּט denominative below', 'Po`l. go eagerly, quickly', ''),
@@ -214,9 +235,8 @@ class JavitoKor(unittest.TestCase):
             self.assertEqual(F.bizonyitek(elozo, _sor(9, szoveg)), vart, (elozo, szoveg))
         jel = self._kulcsos(J.JELOLTEK)
         self.assertNotIn(jel.get('H7751/4', {}).get('osztaly'), F.JELEK)
-        for k in self.MASIK_14:                # a H1004/5 a 28 ellentmondó sor egyike is: az nyitott
-            self.assertEqual(jel[k]['bizonyitek'], 'utalas', k)
-            self.assertEqual(jel[k]['osztaly'], F.NYITOTT if k == 'H1004/5' else 'utalas', k)
+        for k in self.MASIK_14:
+            self.assertEqual(jel[k]['osztaly'], 'utalas', k)
 
     def test_sajat_igetorzs_fej_utan_megmarad(self):
         s = [_sor(1, 'x verb Pe`al warned (compare', jelolo='fej', ut='fej'), _sor(2, 'Hiph`il warn).', ut="Pe'al/-/-", folytatas='zarojel')]
@@ -242,6 +262,12 @@ class JavitoKor(unittest.TestCase):
 
 
 class Ujraszamol(unittest.TestCase):
+    def test_serult_lista_megallitja_a_jelolot(self):
+        with mock.patch.object(J, 'olvasott_hibak', return_value=['x']), mock.patch.object(J, 'sefaria_folyamok') as sef:
+            with self.assertRaises(SystemExit):
+                J.jeloltek(J.GYOKER, 'x')
+            sef.assert_not_called()
+
     def test_idegen_gyoker_iras_elott_megall(self):
         with tempfile.TemporaryDirectory() as d, mock.patch.object(J, 'jeloltek') as jel, \
                 mock.patch.object(J, 'lista_ir') as lista, mock.patch.object(J, 'oszlop_ir') as oszlop:
