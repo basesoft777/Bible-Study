@@ -18,6 +18,7 @@ import collections
 import difflib
 import functools
 import glob
+import hashlib
 import importlib.util
 import json
 import os
@@ -905,7 +906,8 @@ EREDETI = {}
 D_LISTA = {'IG44': 'D86', 'KEZI44': 'D86', 'IG44U': 'D96', 'BTS': 'D95', 'BTV': 'D95'}
 
 
-def futtat():
+def futtat(nem_mert):
+    """A lista megírása; a `nem_mert` ({jelölt: ok}) jelöltjei kimaradnak. → (a listasorok jelöltjükkel, az alap)"""
     M = meresek()
     JI = jelolt_index()
     alap = subprocess.run(['git', '-C', REPO, 'rev-parse', 'HEAD'], capture_output=True, text=True, check=True).stdout.strip()
@@ -939,6 +941,9 @@ def futtat():
         for p, x in L:
             jk = (x['csoport'], x['strong'], x['sorszam'], x['hanyadik'], x['j_regi'], x['j_uj'])
             d = JI[jk]
+            if jk in nem_mert:
+                kimarad.setdefault(jk, (x, nem_mert[jk]))
+                continue
             magyar_sor = x['tabla'].endswith('forditasok.tsv')
             kulcs, ok = x['kulcs'], x['ok']
             r = dict(tabla=x['tabla'], kulcs=kulcs, mezo=x['mezo'], regi=x['regi'], uj=x['uj'], ok=ok, indok=x['indok'])
@@ -997,10 +1002,9 @@ def futtat():
     nincs_par = magyar_parok(parhoz)
     assert not nincs_par, ('magyar sor angol pár nélkül', nincs_par)
     # az angol cellák elöl: a kapu a magyar sorhoz már elfogadott angol párt kér (a `k/n` cellánként értendő)
-    sorok = [[r[o] for o in CSERE_FEJ] for r in sorted(sorok, key=lambda r: not r['tabla'].endswith('bdb_szakaszok.tsv'))]
-    os.makedirs(os.path.join(ITT, 'csere'), exist_ok=True)
+    parhoz.sort(key=lambda x: not x[1]['tabla'].endswith('bdb_szakaszok.tsv'))
     bem = ['adat/bdb_szakaszok.tsv', 'adat/forditasok.tsv', LISTA + '/valtozas.tsv']
-    ir('csere/ki23_5.tsv', 'a KI23.5 beadható cseréi', bem, CSERE_FEJ, sorok, 'alap=%s | lánc=bdb_igehely' % alap)
+    lista_ir(parhoz, alap)
     ir('csere/kimaradt.tsv', 'a valtozas.tsv-ből a csere-listába nem került sorok', bem,
        ['csoport', 'strong', 'sorszam', 'regi', 'uj', 'ok'],
        [[x['csoport'], x['strong'], x['sorszam'], x['j_regi'], x['j_uj'], h] for x, h in kimarad.values()])
@@ -1017,10 +1021,58 @@ def futtat():
     print('  sorok: %d, kimaradt jelölt: %d, hosszabb környezettel: %d' % (len(sorok), len(kimarad), bovitett))
     for x, h in kimarad.values():
         print('    KIMARADT %s %s sz%s %s → %s: %s' % (x['csoport'], x['strong'], x['sorszam'], x['j_regi'], x['j_uj'], h[:200]))
+    return parhoz, alap
+
+
+def lista_ir(parhoz, alap):
+    os.makedirs(os.path.join(ITT, 'csere'), exist_ok=True)
+    ir('csere/ki23_5.tsv', 'a KI23.5 beadható cseréi', ['adat/bdb_szakaszok.tsv', 'adat/forditasok.tsv', LISTA + '/valtozas.tsv'],
+       CSERE_FEJ, [[r[o] for o in CSERE_FEJ] for _jk, r, _m, _p in parhoz], 'alap=%s | lánc=bdb_igehely' % alap)
+
+
+# ---------------------------------------------------------------- a nem héber cserék mért régi alakja (REGI_PROBA_ALAK.md)
+MERES_TSV = 'regi_proba_meres.tsv'
+
+
+def sorkulcs(r):
+    return hashlib.sha1('\x1f'.join(r[o] for o in ('tabla', 'kulcs', 'mezo', 'elofordulas', 'regi', 'uj')).encode('utf-8')).hexdigest()[:16]
+
+
+def merve():
+    """A lista a mért próbákkal: a nem héber cserék régi alakját a `regi_proba_meres.py` a kész listán méri meg. A `hibas` sor
+    mezője a mérési tábla sorára mutat; amelyik nem mérhető és kézi ítélete sincs, kimarad (névvel nyitott), és a lista újraépül."""
+    nem_mert = {}
+    while True:
+        parhoz, alap = futtat(nem_mert)
+        subprocess.run([sys.executable, '-B', os.path.join(ITT, 'regi_proba_meres.py')], check=True)
+        E = {x['sorkulcs']: x for x in itt(MERES_TSV)}
+        sorok = [x for x in parhoz if 'nem_keresheto' in x[1]['regi_proba']]
+        assert len(E) == len(sorok) and all(sorkulcs(x[1]) in E for x in sorok), 'a mérési tábla nem a listáé'
+        uj = {}
+        for jk, r, _m, _p in sorok:
+            e = E[sorkulcs(r)]
+            if e['eredmeny'] != 'hibas' and '::kezi:' not in r['regi_proba']:
+                uj.setdefault(jk, 'a régi alak próbája %s: %s' % (
+                    'szerint a mai jó' if e['eredmeny'] == 'jo' else 'nem mérhető', e['mit_mert']))
+        if not uj:
+            break
+        nem_mert.update(uj)
+    c = collections.Counter()
+    for _jk, r, m, p in sorok:
+        k = sorkulcs(r)
+        if E[k]['eredmeny'] == 'hibas':
+            r['regi_proba'] = 'hibas::%s::nem_keresheto: merve: %s/%s#%s' % (r['regi_proba'].split('::')[1], LISTA, MERES_TSV, k)
+            baj = BO.regi_proba_baj(r, JEGYZEK, m, p)
+            assert baj is None, (r['kulcs'], baj)
+            c['mérve'] += 1
+        else:
+            c['kézi ítélet'] += 1
+    lista_ir(parhoz, alap)
+    print('  a nem héber cserék régi próbája: %s; nem mérhető, kimaradt jelölt: %d' % (dict(c), len(nem_mert)))
 
 
 HASH = fajl_hash('adat/bdb_szakaszok.tsv')
 
 if __name__ == '__main__':
     print('csere-lista')
-    futtat()
+    merve()

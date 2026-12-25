@@ -1,7 +1,8 @@
 """lap_nyitott.py — a négy nulla-mércés lap (F241-D98) szavaira eső nyitott BDB-helyek név szerint (KI23.5 és KI23.7).
 
 A lap szava: `gerinc` = a motívum előfordulás-tábláiban álló héber Strong; `lapon` = a generált tudományos lapon említett Strong.
-Kimenet: lap_nyitott.tsv. Írás a táblákba nincs."""
+Kimenet: lap_nyitott.tsv (nyitott helyek), lap_erintett.tsv (a csere/ki23_5.tsv sorai a négy lap szavain); a végén laponként a
+szavak névsora a JELENTES.md-hez. Írás a táblákba nincs."""
 import collections
 import os
 import re
@@ -64,3 +65,15 @@ ir('lap_nyitott.tsv', 'a négy nulla-mércés lap (F241-D98) szavaira eső nyito
    ['lap', 'szo_szerepe', 'strong', 'szakasz', 'lista', 'mai', 'javasolt', 'ok'], ki)
 for k, n in sorted(collections.Counter((x[0], x[1], x[4]) for x in ki).items()):
     print('  ', n, *k)
+
+ER = [[m, SZ[s][m], s, h, 'magyar' if 'forditasok' in d['tabla'] else 'angol', d['ok'], d['regi'], d['uj']] for d in itt('csere/ki23_5.tsv')
+      for s, h in [(st(d['kulcs']), re.search(r'(?:sorszam|jelentes_szam)=([^|]+)', d['kulcs']).group(1))] for m in SZ.get(s, {})]
+ER.sort(key=lambda x: (LAPOK.index(x[0]), x[1], x[2]))
+ir('lap_erintett.tsv', 'a KI23.5 cseréi a négy nulla-mércés lap (F241-D98) szavain', ['adat/elofordulasok.tsv', 'adat/bdb_szakaszok.tsv'],
+   ['lap', 'szo_szerepe', 'strong', 'szakasz', 'nyelv', 'ok', 'regi', 'uj'], ER)
+SAJAT = [x for x in ki if x[4] == 'KI23.5 nyitott']
+for m in LAPOK:
+    for szerep in ('gerinc', 'lapon'):
+        for nev, L in (('érintett', ER), ('nyitott', SAJAT)):
+            c = collections.Counter(x[2] for x in L if x[:2] == [m, szerep])
+            print('MD | %s | %s | %s | %d szó, %d hely | %s' % (m, szerep, nev, len(c), sum(c.values()), ', '.join('%s (%d)' % x for x in sorted(c.items()))))

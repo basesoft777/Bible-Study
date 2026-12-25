@@ -18,6 +18,7 @@ if hasattr(sys.stderr, 'reconfigure'):
 from kozos import ITT, SEF_MAPPA, atir, helyek, itt, kan_helyek, magyar, nfd, pv, st, szakaszok, tsv
 sys.path.insert(0, ITT)
 import csonk  # noqa: E402
+import kihagyas  # noqa: E402
 
 MAPPA = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else ITT
 EN, HU = 'adat/bdb_szakaszok.tsv', 'adat/forditasok.tsv'
@@ -306,15 +307,94 @@ def m_konyvnev_es_tartomany():
     assert not baj, '%d: %s' % (len(baj), baj[:5])
 
 
+def n_kihagyasjel():
+    """Egyetlen csere sem veszít kihagyásjelet, a cellák jelszáma sem változik; a jel a Sefaria vagy a kézi sor helyén áll."""
+    minta = dict(kulcs='-', regi='\u0597\u0597\u0597 אֶל הִנְנִי', uj='הִנְנִי אֶל')
+    assert kihagyas.elveszett([minta]) and not kihagyas.elveszett([dict(minta, uj='הִנְנִי אֶל \u0597\u0597\u0597')]), 'a mérce nem jelez'
+    baj = kihagyas.elveszett(L)
+    assert not baj, '%d csere kihagyásjelet veszít: %s' % (len(baj), baj[:4])
+    cella = [ck[1] for ck, (t, _S) in C.items() if sorted(kihagyas.jelek(t)) != sorted(kihagyas.jelek(VEGSO[ck]))]
+    assert not cella, 'a cella jelszáma változik: %s' % cella[:4]
+    H = {(x['tabla'], x['kulcs'], x['regi'], x['uj']) for x in lista('kihagyas_hely.tsv')}
+    assert len(H) >= 112, 'a kihagyásjeles cserék száma: %d' % len(H)
+    van = {(r['tabla'], r['kulcs'], r['regi'], r['uj']) for r in L}
+    assert H <= van, 'kihagyásjeles hely nincs a listában: %s' % sorted(H - van)[:3]
+    for s, n, kell in (('H0413', '7', 'הִנְנִי אֶל ֗֗֗'), ('H3956', '5', 'ל׳ ֗֗֗ תְּמַהֵר לְדַבֵּר'), ('H7453', '4', 'אִישׁ ֗֗֗ רֵעֵהוּ'),
+                       ('H0518', '7', 'אִם ֗֗֗ עֲשִׂיתֶם')):
+        for ny in ('en', 'hu'):
+            if ny == 'en' or len(magyar()[s]) == 1:
+                assert nfd(kell) in nfd(vegso(s, n, ny)), '%s/%s %s: nem „%s”' % (s, n, ny, kell)
+
+
+def o_regi_proba_merve():
+    """A nem héber cserék régi alakja mért (a mérési tábla `hibas` sorára mutat) vagy egyenként ítélt; puszta állítás nincs."""
+    import csere_ir as CI
+    M = collections.defaultdict(list)
+    for x in lista('regi_proba_meres.tsv'):
+        M[x['sorkulcs']].append(x)
+    baj, db = [], collections.Counter()
+    for r in L:
+        if 'nem_keresheto' not in r['regi_proba']:
+            continue
+        m = re.fullmatch(r'hibas::[^:].*::nem_keresheto: merve: naplok/BEOLVASZTAS/bdb_igehely/regi_proba_meres\.tsv#([0-9a-f]{16})',
+                         r['regi_proba'])
+        if m:
+            x = M.get(m.group(1), [])
+            db['mért'] += 1
+            if len(x) != 1 or m.group(1) != CI.sorkulcs(r) or x[0]['eredmeny'] != 'hibas' or not x[0]['mit_mert'] \
+                    or any(x[0][o] != r[o] for o in ('tabla', 'kulcs', 'mezo', 'regi', 'uj')):
+                baj.append((r['kulcs'], r['regi']))
+        elif re.match(r'nem_eldontheto::.+::nem_keresheto: .+::kezi: [^|]+\| \d{4}-\d\d-\d\d \| .{20,}', r['regi_proba']):
+            db['kézi'] += 1
+        else:
+            baj.append((r['kulcs'], r['regi_proba'][:80]))
+    assert not baj, '%d nem mért próba: %s' % (len(baj), baj[:4])
+    assert db['mért'] > 2000, db
+    ki = {(x['strong'], x['sorszam']) for x in lista('csere/kimaradt.tsv') if 'nem mérhető' in x['ok']}
+    assert ki and ki <= {(x['strong'], x['sorszam']) for x in NY}, 'nem mérhető sor nincs a nyitott listán: %s' % ki
+
+
+def p_nyitott_oka():
+    """A nyitott sor oka mondat, nem a szkript belső üzenete, és a régi alak a mai vagy a csere utáni cellában áll."""
+    gepi = [(r['strong'], r['ok']) for r in NY if re.search(
+        r'ELÁRVULT|nem található|KeyError|jelöltek közt nincs|külön körben|után új$|^nincs egyenkénti|^nem egyesíthető', r['ok'])]
+    assert not gepi, '%d gépi szöveg az ok helyén: %s' % (len(gepi), gepi[:4])
+    baj = []
+    for r in NY:
+        if r['sorszam'].endswith('/forditas_hu'):
+            t = [t for _, j, t in magyar()[r['strong']] if j == r['sorszam'].split('/')[0]]
+        else:
+            t = [vegso(r['strong'], r['sorszam'])]
+        if not any(kan_helyek(x, r['regi']) for x in t):
+            baj.append((r['strong'], r['sorszam'], r['regi']))
+    assert not baj, '%d nyitott sor régi alakja nem áll a csere utáni cellában: %s' % (len(baj), baj[:6])
+
+
+def q_betuhiba():
+    """A tíz korábbi, két tanúval igazolt betűhiba a csere után egyik nyelvben sem áll."""
+    for s, n, kell, nem in (('H7451', '14', 'אִישׁ רע', 'אושׁ'), ('H0113', '3', 'אֲדוֺן כָּל־הָאָרֶץ', 'אֲרוֺן'),
+                            ('H3068', '21', 'יהוה שׁלום', 'שׁלים'), ('H1288', '8', 'מברכיך ברוך', 'מברכך'),
+                            ('H1984', '23', 'הַמִּתְהַלֲלִים בָּאֱלִילִים', 'בָּאֱלִלִים'), ('H4672', '5', 'אָז הָיִיתִי', 'הָיִתִי'),
+                            ('H7965', '6', 'ולשׁלומים לְמוֺקֵשׁ', 'לְמקֵשׁ'), ('H8138', '7', 'קוּמִי נָא וְהִשְׁתַּנִּית', 'קוּמִי וְהִשְׁתַּנִּית'),
+                            ('H0413', '14', 'וַיַּמְלִכֵהוּ אֶל ֗֗֗ וְאֶל ֗֗֗ וְאֶל ֗֗֗ וְעַל ֗֗֗ וְעַל ֗֗֗ וְעַל', 'וְ֗֗֗אֶל'),
+                            ('H1980', '21', 'הֹלֵךְ ֗֗֗ הָלוֺךְ וִיְקַלֵּל', 'הָ֗֗֗לוֺךְ')):
+        M = [x for x in magyar()[s] if x[1] == 'sz' + n] or [x for x in magyar()[s] if x[1] == 'teljes']
+        for ny, t in (('en', vegso(s, n)), ('hu', VEGSO.get((HU, M[0][0]), M[0][2]))):
+            assert kan_helyek(t, kell) and not kan_helyek(t, nem), '%s/%s %s: nem „%s”' % (s, n, ny, kell)
+
+
+TETELEK = (a_konyvnev_csonk, b_nyitott, c_uj_cserek, d_magyar_par, e_tanuidezet, f_regi_proba, g_h3051, h_meres, j_minosegor_ok,
+           k_vakfolt_igazolt_benne, l_vakfolt_elvetett_nincs_benne, m_konyvnev_es_tartomany, n_kihagyasjel, o_regi_proba_merve,
+           p_nyitott_oka, q_betuhiba)
+
 if __name__ == '__main__':
     bukott = 0
-    for f in (a_konyvnev_csonk, b_nyitott, c_uj_cserek, d_magyar_par, e_tanuidezet, f_regi_proba, g_h3051, h_meres,
-              j_minosegor_ok, k_vakfolt_igazolt_benne, l_vakfolt_elvetett_nincs_benne, m_konyvnev_es_tartomany):
+    for f in TETELEK:
         try:
             f()
             print('OK    %s' % f.__name__)
         except (AssertionError, KeyError, StopIteration, IndexError, OSError) as e:
             bukott += 1
             print('BUKIK %s: %s: %s' % (f.__name__, type(e).__name__, str(e)[:400]))
-    print('%d tétel, %d bukott | %s' % (12, bukott, MAPPA))
+    print('%d tétel, %d bukott | %s' % (len(TETELEK), bukott, MAPPA))
     sys.exit(1 if bukott else 0)

@@ -1,6 +1,6 @@
 # KI23.5 — a mért tanúk mérése (a `csere_ir.py` állítja elő; kézzel nem szerkeszthető)
 
-# proveniencia: scope=a mért módszerek számpárjai | forras=szorend_meres.tsv@14bae3aa9387 + betu_meres.tsv@64da6f006cb5 + vak/eredmeny.tsv@4dddf6cb6120 | ts=2026-12-24
+# proveniencia: scope=a mért módszerek számpárjai | forras=szorend_meres.tsv@14bae3aa9387 + betu_meres.tsv@64da6f006cb5 + vak/eredmeny.tsv@4dddf6cb6120 | ts=2026-12-25
 
 | módszer | teljes anyag | hibafajta | vak minta | arány | forrás |
 |---|---|---|---|---:|---|

@@ -1,4 +1,4 @@
-# proveniencia: scope=a változáslista mellékhatásai | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + adat/bdb_vers_jelentes.tsv@ccfcd3bdff38 + adat/bdb_forras_jelolt.tsv@94fe9346c1dd + adat/szotar_hu_javitas.tsv@6ee4340b394f | ts=2026-12-24
+# proveniencia: scope=a változáslista mellékhatásai | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + adat/bdb_vers_jelentes.tsv@ccfcd3bdff38 + adat/bdb_forras_jelolt.tsv@94fe9346c1dd + adat/szotar_hu_javitas.tsv@6ee4340b394f | ts=2026-12-25
 fajta	tabla	kulcs	regi	uj
 cella_hash	adat/bdb_szakaszok.tsv	strong=H3051|sorszam=16	e596fbfac00dd4fafdbd9162c6d60bef3ea38ef1	b19f951a8b239d0172f8e020a121323bc61db9e4
 belso_fejek	adat/bdb_szakaszok.tsv	strong=H3051|sorszam=16	232|Hithpe`el|Hithpe'el/-/-	hossz +3
@@ -22,7 +22,7 @@ kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H1697|sorszam=30	Jób 33:13	Jer 5:28
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H1697|sorszam=30	Zsolt 105:27	Jób 33:13
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H1697|sorszam=30	Zsolt 145:5	Zsolt 105:27
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1697|entry_id=H1697|jelentes_szam=teljes|mezo=forditas_hu	91399019eb91622603295380b1dc3ba9872c139c	43a322295e9083ab52d69be68c49e06b5707df65
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1697|entry_id=H1697|jelentes_szam=teljes|mezo=forditas_hu	91399019eb91622603295380b1dc3ba9872c139c	1e34d4e2f6bedda3258a9658861f3b2205d5299a
 cella_hash	adat/bdb_szakaszok.tsv	strong=H2015|sorszam=6	ff04d534008cb4001cc8d48bc2d9822b8d5ba3c0	cc4fd8220572a5d0c7dfbd80131be6f00ef77252
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H2015|sorszam=6	Bír 7:3	Bír 7:13
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H2015|entry_id=H2015|jelentes_szam=teljes|mezo=forditas_hu	65560a637b4ddab756441b07fd2815a2b6ec710f	79641d15ae3bdb6f38572aff7bee71bb0da686af
@@ -82,14 +82,14 @@ kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H0413|sorszam=2	1Sám 5:26	Jób 5:26
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H0413|sorszam=2	1Sám 15:22	Jób 15:22
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H0413|sorszam=2	1Sám 29:19	Jób 29:19
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H0413|entry_id=H413|jelentes_szam=teljes|mezo=forditas_hu	0d7c9eefd1b3a124b94693b8fd39d33a51ec2432	38fe3dbb091be0d27a51770303585794834b3799
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H0413|entry_id=H413|jelentes_szam=teljes|mezo=forditas_hu	0d7c9eefd1b3a124b94693b8fd39d33a51ec2432	ab33f7d952bc1a83f2d2bcabda725bf33f0bf113
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5704|sorszam=11	c5fd2a15dfa1b2df93cd9fefa20dd9a53aaca50c	5ddc443a873d3af271509f340cd6f62a3b0c1808
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H5704|sorszam=11	1Móz 32:35	1Móz 32:25
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H5704|sorszam=11	Ez 19:14	Ezsd 9:14
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5704|entry_id=H5704|jelentes_szam=teljes|mezo=forditas_hu	5bdb3624139c7803e1534e8bd07baa121f362281	f8352dcb67a3250d32e65daacca0a5d115ccf3b7
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5704|entry_id=H5704|jelentes_szam=teljes|mezo=forditas_hu	5bdb3624139c7803e1534e8bd07baa121f362281	3912f2c4bd14a4b58a32f88d8822b34db26ef8b0
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5750|sorszam=4	dfc624582df58545c9b0ab53f0b289a0cdb1f155	358816448b93283d7c491d9c607541b3bf9073a5
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H5750|sorszam=4	Ézs 4:18	2Móz 4:18
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5750|entry_id=H5750|jelentes_szam=teljes|mezo=forditas_hu	b4c19c2d266d1de986909cfd33a5c3770439355f	7f5fa2cd19039432cc4adca9c376d5b879444814
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5750|entry_id=H5750|jelentes_szam=teljes|mezo=forditas_hu	b4c19c2d266d1de986909cfd33a5c3770439355f	3c09c7f38bfa0f772bc4d041bc7386c8d5d918cd
 cella_hash	adat/bdb_szakaszok.tsv	strong=H7704|sorszam=19	baedd0b062f4453ae9dc55e3e74628a2a8636715	8357d657aa9160747e537249b5bea2ca1a384cfc
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H7704|sorszam=19	Mik 5:4	Mik 2:4
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H7704|entry_id=H7704|jelentes_szam=teljes|mezo=forditas_hu	1242692bcab051b10ec482ce98f0d847dc7dbaed	7ac196be757e79352b27cce28c624edc3326f3b0
@@ -163,6 +163,39 @@ cella_hash	adat/bdb_szakaszok.tsv	strong=H5526|sorszam=9	202e922d0821390b1d3dfc6
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H5526|sorszam=9	0fcea5fd105e5434b867a74f914dabf3ad767c69	a szakasz új szövegéből
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H5526|sorszam=9	2Móz 40:1	2Móz 40:21
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5526|entry_id=H5526|jelentes_szam=sz9|mezo=forditas_hu	55be8c60f4bb57536d1f0fd6d782986efcf45ac0	e9f6218ffb5b4226be509dce46140bd787e2a164
+cella_hash	adat/bdb_szakaszok.tsv	strong=H7451|sorszam=14	26f26886c350a08bb1917bdc048ddd0d2f8ab059	b1b2f097261e2323890f4906a8153470b23d25ac
+kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H7451|sorszam=14	Péld 15:8	Péld 15:3
+kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H7451|sorszam=14	1Krón 2:8	1Krón 2:3
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H7451|entry_id=H7451|jelentes_szam=teljes|mezo=forditas_hu	d798c8b015ee1eb5de691fd436455e38aa4bfa5d	4389fdb9e9f880ae0da4f8cc50e9a5e9a3f0c10f
+cella_hash	adat/bdb_szakaszok.tsv	strong=H0113|sorszam=3	d19b99a5cf97f385ef14dd3fdc4e12ad9fac414f	f7969a9137d441fe9ebe6ad2ebdc1c3910cf9b98
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H0113|entry_id=H113|jelentes_szam=teljes|mezo=forditas_hu	29638426e177b70e2a2048f48e05738090988a8e	5865ca8a7ccb09a3a7164c93b642cab7270d372c
+cella_hash	adat/bdb_szakaszok.tsv	strong=H3068|sorszam=21	1cff4150699e07fb6d39c99c710d161700df8e49	df6cdcff522a417cbf5c7c6757b2c81eba48c9e1
+forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H3068|sorszam=21	0157678399c26f60cd155f93875c2dea7c10e3e7	a szakasz új szövegéből
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3068|entry_id=H3068|jelentes_szam=sz21|mezo=forditas_hu	8d95a366fc9589e13ebb1cca05b1e731c3a6613c	0e698a4e3db1807b10ae889a9a5de04cf92ac45c
+cella_hash	adat/bdb_szakaszok.tsv	strong=H1288|sorszam=8	5d25845426349f05a4f9e828eae8b25863d2533d	c4183b2467f6082be1067ed13873660a4fb04a64
+forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H1288|sorszam=8	87c3a97ce0563bb005c981e977ed6e2aa27822f4	a szakasz új szövegéből
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1288|entry_id=H1288|jelentes_szam=sz8|mezo=forditas_hu	45e4eb674b1c3fb9e67f30aad7e9d14c67b365f7	f25f63cc41f0e8a2c9c926eefe4a4c290de5ad99
+cella_hash	adat/bdb_szakaszok.tsv	strong=H1984|sorszam=23	cc2f3352222292f8f40e7a049195c8533bf497a3	1d372fd69c7a3b52091346d9499e592cb6b229df
+forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H1984|sorszam=23	1843834dd087e067b7992018b02135121b376225	a szakasz új szövegéből
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1984|entry_id=H1984|jelentes_szam=sz23|mezo=forditas_hu	fc48a32b56011265d240ae33767b56d97b2a11b4	5c2d1b2985ec01af6bcd8bc508b6ed19a633d9ec
+cella_hash	adat/bdb_szakaszok.tsv	strong=H4672|sorszam=5	9852cb06ee3dd4ea6141309cb861b74d145ab5f6	51823fb0425a20fb6c3c3082e51ce0e9e4992c4c
+forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H4672|sorszam=5	e6e4915ed392509ef354aedcc85b585956f92ed8	a szakasz új szövegéből
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H4672|entry_id=H4672|jelentes_szam=sz5|mezo=forditas_hu	5ac2d31ed77ff8ef59ab7bd41392017d26a774cc	251be059b7fe8763e244364720c16839f2ad6047
+cella_hash	adat/bdb_szakaszok.tsv	strong=H7965|sorszam=6	51fa3ae3c088dc8f21aba2c793ae1d6d567664e8	016b8b7f816a45cef8eae05deca9df7c77d8b78a
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H7965|entry_id=H7965|jelentes_szam=teljes|mezo=forditas_hu	b9ccb76cd28535a6c1a4cd40dac3bfc9220d55b3	7c2df5e9b5a0d36cb9c02ec0e7f5406449f9c052
+cella_hash	adat/bdb_szakaszok.tsv	strong=H8138|sorszam=7	789956cfbbf11f26bd2de074054ab20f07a18c65	34ac7291b29248230c2b91da7b17ff7b3e797278
+forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H8138|sorszam=7	b29d875389aaf656e321d7126ca88783be96b83f	a szakasz új szövegéből
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H8138|entry_id=H8138|jelentes_szam=sz7|mezo=forditas_hu	13311718015125885c84a492c0f8625df3f496f8	4aa47767645e4083eaddef5484b6569e40d22641
+cella_hash	adat/bdb_szakaszok.tsv	strong=H0413|sorszam=14	47361d7ca831ae2127afcb2510bed6394771c366	7735dff7f55b204f911b8ddc0a63aad7c26ee798
+kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H0413|sorszam=14	5Móz 19:16	1Sám 19:16
+cella_hash	adat/bdb_szakaszok.tsv	strong=H1980|sorszam=21	00bf6cd1fb2db4e89a3c4459b7314603ae8b2fd9	581057c04920134e08457e9b07e99918d5cc37e5
+forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H1980|sorszam=21	d2159762bbe10ea6d888b860f2538b6c0f9becdb	a szakasz új szövegéből
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1980|entry_id=H1980|jelentes_szam=sz21|mezo=forditas_hu	7ca7131143f64fd5519db0f0be864441ad3b47cc	6804c5d7e197a0816ba095bb1db3b9b0cb05c965
+cella_hash	adat/bdb_szakaszok.tsv	strong=H4557|sorszam=3	829e1225a402b2294dbe997aa57280f71e996b69	79728859d1554affdf58f1135f6aa4f2ef08d1b8
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H4557|entry_id=H4557|jelentes_szam=teljes|mezo=forditas_hu	26bd9d13c55271cd61343a619b45bf3816e577fc	36e480ea67a5514bcaf02d7d38cd15a2cb986095
+cella_hash	adat/bdb_szakaszok.tsv	strong=H6299|sorszam=8	6a49250025617eb0be6f2940cb581b2f3ef5fc83	e600e7bf23eb991a95f21ff442eb6300a56514b5
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H6299|entry_id=H6299|jelentes_szam=teljes|mezo=forditas_hu	6cce15a474bd9e4fc2a510dc044415f1a3ee1b35	61a47b71e4432370fda27a1a6599ea5b88c373dd
+cella_hash	adat/bdb_szakaszok.tsv	strong=H7451|sorszam=24	d4e068d191727f5b1112ea861eaebcc202032f01	3d381799fc681492866f0b119d5f15139feaa967
 cella_hash	adat/bdb_szakaszok.tsv	strong=H0001|sorszam=7	f4c816d233b37db375d45cfecba224d8974759ea	a11eeebe4e2a2fffb33159589a6b13c88955d263
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H0001|sorszam=7	1Kir 15:13	1Kir 15:3
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H0001|entry_id=H1|jelentes_szam=teljes|mezo=forditas_hu	72f9839eb25592c1af3332a7346e0e3021104eeb	bcfbca3a81c0781b9392b61494b38ad1df159cd8
@@ -191,7 +224,6 @@ cella_hash	adat/bdb_szakaszok.tsv	strong=H0113|sorszam=8	d01e7e13bdce04c05535a9c
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H0113|sorszam=8	Ez 9:6	Ez 9:8
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H0113|sorszam=8	Ez 20:49	Ez 20:39
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H0113|sorszam=8	Ézs 51:4	Ézs 52:4
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H0113|entry_id=H113|jelentes_szam=teljes|mezo=forditas_hu	29638426e177b70e2a2048f48e05738090988a8e	e244d287e21b7af4d8710d128388014a030cc150
 cella_hash	adat/bdb_szakaszok.tsv	strong=H0113|sorszam=9	96a19d4bfef854dc9f46fb42403c955eb8926232	460a9d75ddc94c1de1e7441f147d02b0e1ea3930
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H0113|sorszam=9	Hab 3:9	Hab 3:19
 cella_hash	adat/bdb_szakaszok.tsv	strong=H0120|sorszam=5	1e6d85cfc249ae40d5e582987c71a65d02f0ccf7	2645c44674d7e9ef742ddde7892c28067272c250
@@ -287,10 +319,8 @@ kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H0413|sorszam=4	Hós 9:11	Hós 9:1
 cella_hash	adat/bdb_szakaszok.tsv	strong=H0413|sorszam=6	aec6b5b77435fac580f06a6d0e3345dfcfe1ffa7	de41a91aa91f4b2746169c637648606207a22d87
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H0413|sorszam=6	2Kir 24:1	2Móz 24:1
-cella_hash	adat/bdb_szakaszok.tsv	strong=H0413|sorszam=7	442eea9aff80d16d96f39e8b94ac92e083217da1	cecdb867acf72af89ad7b66b1c26661df7c0cc35
+cella_hash	adat/bdb_szakaszok.tsv	strong=H0413|sorszam=7	442eea9aff80d16d96f39e8b94ac92e083217da1	b733787ba572aea7e90d9d0c32652c90bb021377
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H0413|sorszam=7	1Sám 22:12	1Móz 22:12
-cella_hash	adat/bdb_szakaszok.tsv	strong=H0413|sorszam=14	47361d7ca831ae2127afcb2510bed6394771c366	c7f63e01754a334d83d3cecd56e6b01713fae6d1
-kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H0413|sorszam=14	5Móz 19:16	1Sám 19:16
 cella_hash	adat/bdb_szakaszok.tsv	strong=H0430|sorszam=7	64c6f3ed895ef619c63db0cd8683a09d22cf6f2c	b19842623c8ddec72919214c7321ce048099573b
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H0430|sorszam=7	2Krón 11:4	1Kir 11:4
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H0430|sorszam=7	2Krón 11:10	1Kir 11:10
@@ -466,7 +496,7 @@ kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H0988|entry_id=H988|jelentes_szam=sz7|mezo=forditas_hu	c9a70c2ef2862c9f0b1aeef38a48a913ad2d9731	cccd8f1af064a01538341387dab17215f5a11466
 cella_hash	adat/bdb_szakaszok.tsv	strong=H0996|sorszam=8	1f1f510f32f6f4a1d50f117a86ae5f275e0be8bd	087a517447b0d22ba686d35dadf755b40234ed41
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H0996|sorszam=8	1Kir 14:9	Péld 14:9
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H0996|entry_id=H996|jelentes_szam=teljes|mezo=forditas_hu	a72073ecb23b604eb3834a39a51752e10088b8bc	02e77e8de6ac3855a266b0cdc9b7b485e23fb73f
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H0996|entry_id=H996|jelentes_szam=teljes|mezo=forditas_hu	a72073ecb23b604eb3834a39a51752e10088b8bc	a3965bdf2a72faa758b4ca8b73e9ad53bf7e9897
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1004|sorszam=4	232434735e54a06bc5c21c475fec9b6e7df4bcb1	322773aabd60b04210733bd09cffec9c2d351220
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H1004|sorszam=4	cb5d1e05fe559a30d27471d166918ef58f080a97	a szakasz új szövegéből
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H1004|sorszam=4	Én 1:7	Én 1:17
@@ -759,20 +789,20 @@ kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H1931|sorszam=13	Hós 19:21	Péld 19:21
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H1931|sorszam=13	Hós 22:9	Péld 22:9
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H1931|sorszam=13	Hós 24:12	Péld 24:12
-cella_hash	adat/bdb_szakaszok.tsv	strong=H1931|sorszam=25	440df7c3cea820aaade4d0647893d1ceb2d9310f	a50233974b309c6d02b960dc19ccbc7c4f908a4a
+cella_hash	adat/bdb_szakaszok.tsv	strong=H1931|sorszam=25	440df7c3cea820aaade4d0647893d1ceb2d9310f	6c7247658b2367abd4e54424f4952a6c75b8a9d8
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H1931|sorszam=25	1Krón 1:17	Préd 1:17
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1931|entry_id=H1931|jelentes_szam=teljes|mezo=forditas_hu	36bc9db0ee29c434aed5994d9a066458466fd66f	1122be3946b3312ed7e7906a8fce9ebc6d299201
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1931|entry_id=H1931|jelentes_szam=teljes|mezo=forditas_hu	36bc9db0ee29c434aed5994d9a066458466fd66f	2e7685a1b4969603a3a3e657c62a77a09e0c097f
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1942|sorszam=5	181a6133364f804ff52d42f9a8519641925f5e4d	ff91fc0c3a9fef5c07a27f440356cafd61af46be
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H1942|sorszam=5	7a047055cd0a0c043416eb7884727239d74c723c	a szakasz új szövegéből
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H1942|sorszam=5	Zsolt 19:13	Péld 19:13
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1942|entry_id=H1942|jelentes_szam=sz5|mezo=forditas_hu	2e9ea528e313a1fdd8e78a3815cadf7e577121b1	8a9069a4e5f4a13136679aebd71ec195e8186227
-cella_hash	adat/bdb_szakaszok.tsv	strong=H1945|sorszam=2	32eaa0e530b0106a43c973e6cc037a354cec71a7	cad11a77c4dd6b0a95ed116fc0c1d3a04c1c7d14
+cella_hash	adat/bdb_szakaszok.tsv	strong=H1945|sorszam=2	32eaa0e530b0106a43c973e6cc037a354cec71a7	7155f23c04086d9933c3f4b9b2d0c7796960966f
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H1945|sorszam=2	32eaa0e530b0106a43c973e6cc037a354cec71a7	a szakasz új szövegéből
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H1945|sorszam=2	1Kir 22:18	Jer 22:18
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1945|entry_id=H1945|jelentes_szam=sz2|mezo=forditas_hu	daaeb14012e2433321023d63616909dbfa9e2150	3ef8066701c6096353d3f6dac3d1aba6b7d93f16
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1945|entry_id=H1945|jelentes_szam=sz2|mezo=forditas_hu	daaeb14012e2433321023d63616909dbfa9e2150	5b91b3b85b493ca2ec22475b6ee86350c2444d2e
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1961|sorszam=7	fb74f5f8451961d713341e461210e3dfe6b0fa67	a8672c989d880f5975b6491a796922ff0f23b738
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H1961|sorszam=7	Bír 16:14	Bír 16:4
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1961|entry_id=H1961|jelentes_szam=teljes|mezo=forditas_hu	afde3f3021fdcc130beb12270ed1464c314de898	46c9e2f91d317c4cc56b59109ae4112966b85e2a
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1961|entry_id=H1961|jelentes_szam=teljes|mezo=forditas_hu	afde3f3021fdcc130beb12270ed1464c314de898	8bb6bd414291e8146da9d23761090a85687f0ef7
 elavuló javítósor (szotar_hu_javitas)	adat/forditasok.tsv	szotar=BDB|strong=H1961|entry_id=H1961|jelentes_szam=teljes|mezo=forditas_hu	20:25	20:26
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1961|sorszam=8	3d9a6a91c31dc1514852b6cef98fb03bf473e400	0b46c7088ec7f19211cb50b6f45f506849315e49
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H1961|sorszam=8	Hós 2:33	Hós 2:23
@@ -1082,7 +1112,7 @@ kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H2885|entry_id=H2885|jelentes_szam=sz2|mezo=forditas_hu	7aa3b4f3149a1f0a47ce7e75c179f6f699cde049	6d75a7ff749809e747b47da7d008f5df671e8af8
 cella_hash	adat/bdb_szakaszok.tsv	strong=H2896|sorszam=28	7d17685f5ba2564ee4f211bdd1a3e2a49eccee2a	1b4327554744cdeb465ed0ecbded86b206f9d33a
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H2896|sorszam=28	1Kir 8:65	1Kir 8:66
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H2896|entry_id=H2896|jelentes_szam=teljes|mezo=forditas_hu	0053a210b4a66498c05910176203f88c03f7f6ac	f67c761bfc88eb566d6e8f88478200ca048d5fae
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H2896|entry_id=H2896|jelentes_szam=teljes|mezo=forditas_hu	0053a210b4a66498c05910176203f88c03f7f6ac	4791b10754d6e020cd488d2c5ad5b76b1e4e0c93
 cella_hash	adat/bdb_szakaszok.tsv	strong=H2896|sorszam=34	aaaacea381302e91691706f2aaeaad33bbdb778f	f6201aa9585ebcc2ebcf4bcc3da54c69ffaf2c56
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H2896|sorszam=34	2Krón 2:12	2Krón 12:12
 cella_hash	adat/bdb_szakaszok.tsv	strong=H2898|sorszam=2	41859e587a1879bded9180864252b55fd4553ef7	0692406f77504e0c8258e80b43f3f45cd46bcbb3
@@ -1360,10 +1390,10 @@ cella_hash	adat/bdb_szakaszok.tsv	strong=H3584|sorszam=6	886f0c8f0b74cf0a305db6f
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H3584|sorszam=6	504b618064609101f176007a3ebe8e54c5795a5c	a szakasz új szövegéből
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H3584|sorszam=6	3Móz 6:22	3Móz 5:22
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3584|entry_id=H3584|jelentes_szam=sz6|mezo=forditas_hu	12f9b517266233286c2a21d50013380ff8f0b6c6	43f954e6d0054c7d0ad904e20af0240ccea613d7
-cella_hash	adat/bdb_szakaszok.tsv	strong=H3588|sorszam=4	8d11b93be63899b4d08e66ba9078225305f07966	cf2cdbe143304f18ca80b20829811dd939de0cf9
+cella_hash	adat/bdb_szakaszok.tsv	strong=H3588|sorszam=4	8d11b93be63899b4d08e66ba9078225305f07966	56f4cc44b56805562e30898178d23a02fe6edb95
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H3588|sorszam=4	9406a3bc097aaa8cd9aff4c0b6fde49a3bf39201	a szakasz új szövegéből
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H3588|sorszam=4	2Sám 18:2	2Sám 18:3
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3588|entry_id=H3588|jelentes_szam=sz4|mezo=forditas_hu	027e5b142d60e5c4d0d97e5c70f365be7a098f7b	3acc44bf2a7b539555525dc005064e77a6afaa2f
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3588|entry_id=H3588|jelentes_szam=sz4|mezo=forditas_hu	027e5b142d60e5c4d0d97e5c70f365be7a098f7b	629a9a240afabc72ef5e12d4992ebe7ada324312
 cella_hash	adat/bdb_szakaszok.tsv	strong=H3588|sorszam=15	849e3132cdff0c11f40a7af5f8ba6a2715de7194	3dab515fac6ad2b1655135f7fde2f313097aae48
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H3588|sorszam=15	ce5cffba96a9e4b0def5c467e5ef4ec7e50491b1	a szakasz új szövegéből
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H3588|sorszam=15	Zsolt 119:88	Zsolt 119:83
@@ -1399,7 +1429,7 @@ kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3644|entry_id=H3644|jelentes_szam=sz6|mezo=forditas_hu	72f1a97690431d57cb9206e61b7cd6e338913790	ab59336223cf62375b87ee779d0a00caf3e654a4
 cella_hash	adat/bdb_szakaszok.tsv	strong=H3651|sorszam=22	9b55d186a5b11e55765c64f39246bda0293f0a09	934822f91fdfb73b6b850e9e725b5637fa1d8934
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H3651|sorszam=22	Zsolt 1:8	Zsolt 45:8
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3651|entry_id=H3651|jelentes_szam=teljes|mezo=forditas_hu	354fb7569b59e06e74b519d0094bf8d1ad11b520	b616622896ebed91a3697a9c756bb27a2779ee0d
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3651|entry_id=H3651|jelentes_szam=teljes|mezo=forditas_hu	354fb7569b59e06e74b519d0094bf8d1ad11b520	65626e1182c4f07905bfc5cde15fc525f2845301
 cella_hash	adat/bdb_szakaszok.tsv	strong=H3666|sorszam=2	3008896dc69077fa436ecba9e2cb695bff8b6f50	791559bad96e5b431b910d44f917418c86682151
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H3666|sorszam=2	3008896dc69077fa436ecba9e2cb695bff8b6f50	a szakasz új szövegéből
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H3666|sorszam=2	Jer 10:7	Jer 10:17
@@ -1632,7 +1662,7 @@ kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H4480|entry_id=H4480|jelentes_szam=sz3|mezo=forditas_hu	920d509ed38fcca80eb3e5daaa3d1a3bd00be589	875a8d775a872d9ec1501fed84c9bf6ae567d423
 cella_hash	adat/bdb_szakaszok.tsv	strong=H4481|sorszam=18	2092661622c76c0f4507647aae1055dc6cb8daec	bff9ebbe3d532445c23c6c2c08be540188e50f7b
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H4481|sorszam=18	Dán 6:30	Dán 6:3
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H4481|entry_id=H4481|jelentes_szam=teljes|mezo=forditas_hu	f3c3632391d88ebee175c5bac19e03b8f38b802d	3ff4d6ecb4549aa6c39c3c327717ad39162722a0
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H4481|entry_id=H4481|jelentes_szam=teljes|mezo=forditas_hu	f3c3632391d88ebee175c5bac19e03b8f38b802d	caad97ff147d6043b87268acd4f6b19a5a0c66d0
 cella_hash	adat/bdb_szakaszok.tsv	strong=H4519|sorszam=5	cbe9c69b5db792e1dfbe0a3f2bc4d43faf30639c	66822acb7b95cb82a9c41256131772ef73c830dc
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H4519|sorszam=5	1Krón 15:18	1Krón 5:18
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H4519|sorszam=5	1Krón 15:23	1Krón 5:23
@@ -1647,7 +1677,7 @@ cella_hash	adat/bdb_szakaszok.tsv	strong=H4603|sorszam=7	93d25e9e9de853513459ea5
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H4603|sorszam=7	a10bc5b8361458dd798ace0590b7000a9ee646b9	a szakasz új szövegéből
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H4603|sorszam=7	1Krón 28:19	2Krón 28:19
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H4603|entry_id=H4603|jelentes_szam=sz7|mezo=forditas_hu	9cb4709f65d45611ae99ac0ad8e012e4fdcb777c	62bfb03e8aa7709443110557eb6c99d9c314e944
-cella_hash	adat/bdb_szakaszok.tsv	strong=H4605|sorszam=11	28c89622615cf587e696fc92c68e8db11382e2cb	f0edc5ace5c3e95b830c1dd055f585be2b2e321a
+cella_hash	adat/bdb_szakaszok.tsv	strong=H4605|sorszam=11	28c89622615cf587e696fc92c68e8db11382e2cb	86626ad335eda80cb85f7c9197e50952ab79fcb0
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H4605|sorszam=11	84f6c0b1063bde961f05a5d24974848bf41ebf0f	a szakasz új szövegéből
 HIVATKOZÁSSZÁM VÁLTOZIK	adat/bdb_szakaszok.tsv	strong=H4605|sorszam=11	23	24
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H4605|sorszam=11	Ez 43:5	Ez 43:15
@@ -1656,7 +1686,7 @@ kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H4605|sorszam=11	1Sám 30:25	1Sám 16:13
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H4605|sorszam=11	Hag 2:15	1Sám 30:25
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H4605|sorszam=11	Hag 2:18	Hag 2:15
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H4605|entry_id=H4605|jelentes_szam=sz11|mezo=forditas_hu	4dbb2bef8a6e2bde3f0bebb2c22384b1a9853018	79792ea95fbf30e9ef7ab37cb54fdcb6ea5ceac0
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H4605|entry_id=H4605|jelentes_szam=sz11|mezo=forditas_hu	4dbb2bef8a6e2bde3f0bebb2c22384b1a9853018	bdbf6184751ba5598df6a73e5fe54e514f142d45
 cella_hash	adat/bdb_szakaszok.tsv	strong=H4605|sorszam=17	6491849785b95d786157d10a66996d7a41ce80f7	8f85073c8a74ae1fd87100149d093ee96b1dc96b
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H4605|sorszam=17	6491849785b95d786157d10a66996d7a41ce80f7	a szakasz új szövegéből
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H4605|sorszam=17	2Móz 4:6	4Móz 4:6
@@ -1779,10 +1809,10 @@ kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H4908|sorszam=5	Ézs 26:8	Zsolt 26:8
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H4908|entry_id=H4908|jelentes_szam=teljes|mezo=forditas_hu	dbd7a40f6c48e7742907a30100ce95fb2fad922a	28879ed8254bdcc8a73330fc40b16cf4604e72a2
 elavuló javítósor (szotar_hu_javitas)	adat/forditasok.tsv	szotar=BDB|strong=H4908|entry_id=H4908|jelentes_szam=teljes|mezo=forditas_hu	Ézs 46:5	Zsolt 46:5
-cella_hash	adat/bdb_szakaszok.tsv	strong=H4910|sorszam=4	ec8060207fffb4b91fa3d5baf792a1a81fd052be	19a98eb1fa631583968776cca982269c9b009839
+cella_hash	adat/bdb_szakaszok.tsv	strong=H4910|sorszam=4	ec8060207fffb4b91fa3d5baf792a1a81fd052be	0e9c5e611e3a2a5e0e8a7bc54f25a1c05956e3ef
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H4910|sorszam=4	Mik 5:2	Mik 5:1
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H4910|sorszam=4	Péld 17:21	Péld 17:2
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H4910|entry_id=H4910|jelentes_szam=teljes|mezo=forditas_hu	20b4d24a029678d10dacdd1495772ba95ebff477	0d859214e1f1d82162d4ff9cb47029b451be7b59
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H4910|entry_id=H4910|jelentes_szam=teljes|mezo=forditas_hu	20b4d24a029678d10dacdd1495772ba95ebff477	72f98bb45cd205cb2caacf8a50212fc3f27074c6
 cella_hash	adat/bdb_szakaszok.tsv	strong=H4924|sorszam=2	ffad8d98eb5bd7c880c932c7e5ea7430bc018e8d	488429d784a5f38864a7ec02553fac3e92d5d6da
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H4924|sorszam=2	ffad8d98eb5bd7c880c932c7e5ea7430bc018e8d	a szakasz új szövegéből
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H4924|sorszam=2	1Móz 27:23	1Móz 27:28
@@ -2020,7 +2050,7 @@ kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5411|entry_id=H5411|jelentes_szam=sz2|mezo=forditas_hu	552b511b0065f64d59d672d99b3f2dd90f15528b	a59eacfcb70e1557f2dec537312e66da58d583ea
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5414|sorszam=5	7a150e949bea23bf14789af8b1a726be40173848	cb3211db541a4389eb5c24e46b7253d1c388c4e2
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H5414|sorszam=5	2Kir 2:10	2Kir 22:10
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5414|entry_id=H5414|jelentes_szam=teljes|mezo=forditas_hu	60fec700f16842b59ceedb0c81fd0e29e98e2958	8cb6b3f7af10399dc4c0b21d9e28ed96b10f05ae
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5414|entry_id=H5414|jelentes_szam=teljes|mezo=forditas_hu	60fec700f16842b59ceedb0c81fd0e29e98e2958	52fdc4f3d362b0e7a0178808cd631f5784f7579c
 elavuló javítósor (szotar_hu_javitas)	adat/forditasok.tsv	szotar=BDB|strong=H5414|entry_id=H5414|jelentes_szam=teljes|mezo=forditas_hu	2Kir 2:10	2Kir 22:10
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5414|sorszam=28	cc3940b8295eac071209aa81054c64ff6eddaf03	30d214a67415782d13468dc725dc679f5fc27e75
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H5414|sorszam=28	Péld 13:16	Péld 13:15
@@ -2120,7 +2150,7 @@ cella_hash	adat/bdb_szakaszok.tsv	strong=H5737|sorszam=8	0913e02bc2e118cac07506e
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H5737|sorszam=8	4bfc3edcc0b48d3828c4a21af277e0c194164f4c	a szakasz új szövegéből
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H5737|sorszam=8	Ézs 40:25	Ézs 40:26
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5737|entry_id=H5737|jelentes_szam=sz8|mezo=forditas_hu	3feedba0ebca17d0c14ab3d3c485b362136f0f89	d7a86b24382795ac625837c44a760f1dde7d2ae7
-cella_hash	adat/bdb_szakaszok.tsv	strong=H5750|sorszam=7	bff94678a7a5fa5e57d2a103a013b4f63aee3b88	4633851e79419767c787838c9747355656c17cbc
+cella_hash	adat/bdb_szakaszok.tsv	strong=H5750|sorszam=7	bff94678a7a5fa5e57d2a103a013b4f63aee3b88	bbfe02a78eadbaebb694fe78a1b24479c1b32174
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H5750|sorszam=7	2Krón 20:23	2Krón 20:33
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5766|sorszam=3	16f0187e545c29af620ad47ad1c83fef30211dc8	6ae9176040d4fefecbff17e045819cc698fad40c
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H5766|sorszam=3	16f0187e545c29af620ad47ad1c83fef30211dc8	a szakasz új szövegéből
@@ -2640,10 +2670,6 @@ cella_hash	adat/bdb_szakaszok.tsv	strong=H7440|sorszam=5	41fcd85bfd02f47f6f11260
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H7440|sorszam=5	5648a18123e28a4647210821d4e3544ad8ed4d34	a szakasz új szövegéből
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H7440|sorszam=5	Zsolt 30:5	Zsolt 126:5
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H7440|entry_id=H7440|jelentes_szam=sz5|mezo=forditas_hu	e34c38ddee2a7ad6f42b384cd2eec4223f7ea456	50092356d2c427ad649b4ce70e29e157652bc414
-cella_hash	adat/bdb_szakaszok.tsv	strong=H7451|sorszam=14	26f26886c350a08bb1917bdc048ddd0d2f8ab059	c564d448ff4e532539946904ecb2b9f076c55379
-kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H7451|sorszam=14	Péld 15:8	Péld 15:3
-kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H7451|sorszam=14	1Krón 2:8	1Krón 2:3
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H7451|entry_id=H7451|jelentes_szam=teljes|mezo=forditas_hu	d798c8b015ee1eb5de691fd436455e38aa4bfa5d	1aa1e4653567d9ab9c5a2cc7bc2e47b8824443fc
 cella_hash	adat/bdb_szakaszok.tsv	strong=H7458|sorszam=3	edd497c6064c25c06a6a794e026eb5e236d6dd78	cde8c11ceebe9e72059afa6a92b9ba8c4cdedff0
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H7458|sorszam=3	1Móz 47:56	1Móz 41:56
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H7458|sorszam=3	1Móz 47:57	1Móz 41:57
@@ -2848,9 +2874,9 @@ cella_hash	adat/bdb_szakaszok.tsv	strong=H7926|sorszam=2	1fd55265feb73c94caa9a69
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H7926|sorszam=2	1fd55265feb73c94caa9a6936c25699e39b0a33f	a szakasz új szövegéből
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H7926|sorszam=2	1Móz 48:2	1Móz 48:22
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H7926|entry_id=H7926|jelentes_szam=sz2|mezo=forditas_hu	44037db2c3fd192bbfd58680bba63aacf9e8891a	e814864c621fc67541092c43bc7010bbfd49ffc7
-cella_hash	adat/bdb_szakaszok.tsv	strong=H7931|sorszam=10	7b41689c1eaf36aba8e874dadc3743ef555481ed	2085096375ed924d1bab8174adf9469341761fc1
+cella_hash	adat/bdb_szakaszok.tsv	strong=H7931|sorszam=10	7b41689c1eaf36aba8e874dadc3743ef555481ed	9010b32a4f7ec67ca1a3dff2fa8dca61df49d8fc
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H7931|sorszam=10	Jer 17:5	Jer 17:6
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H7931|entry_id=H7931|jelentes_szam=teljes|mezo=forditas_hu	9530fa57782a19e1fe7980a1c72ea72d4d33034e	db6b3bc856a2d3975154ea933a6a90fb73ff749f
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H7931|entry_id=H7931|jelentes_szam=teljes|mezo=forditas_hu	9530fa57782a19e1fe7980a1c72ea72d4d33034e	57431e44aed0ff4e2832c90be655d18d879cb92d
 cella_hash	adat/bdb_szakaszok.tsv	strong=H7934|sorszam=4	eef8787a01fd171918445732f6d388c703630c08	70c76915d5dab115fc13885ebbe18e98b552bda3
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H7934|sorszam=4	58c917fa695d4d11da67b66c01df820c1a3b4c49	a szakasz új szövegéből
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H7934|sorszam=4	Ruth 4:7	Ruth 4:17
@@ -3122,7 +3148,6 @@ cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H0087|entry_id=H87|jelentes_sza
 cella_hash	adat/bdb_szakaszok.tsv	strong=H0101|sorszam=5	a69d5635fbd63b7da19561e6f556c642b44f19e4	4e70fa5dbfebd41999e8072b8910a2bd0e016691
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H0101|sorszam=5	2f5a4c513c196bd9b908c5d2371ef3c7831939ec	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H0101|entry_id=H101|jelentes_szam=sz5|mezo=forditas_hu	ce9fe67c42abaaaca35366cc2deeda9d5d5925e1	b6c180fa6246cc78b5f638e24172a7b43e106384
-cella_hash	adat/bdb_szakaszok.tsv	strong=H0113|sorszam=3	d19b99a5cf97f385ef14dd3fdc4e12ad9fac414f	8f83f6c14aec96a2fd709bc93240b35467e2c847
 cella_hash	adat/bdb_szakaszok.tsv	strong=H0113|sorszam=7	50587dbef9ffbedae8b3545eaf5506869d0c8d8d	52527441d90395c35a831b0973217ba54434c1da
 cella_hash	adat/bdb_szakaszok.tsv	strong=H0113|sorszam=10	65a0976b461e756ef0d871e956d8975adad84a00	d344ad27a0fe8743ab88a0c3270f7126daf5dccf
 cella_hash	adat/bdb_szakaszok.tsv	strong=H0120|sorszam=4	8ed698dafc5b9c1d4d7a9dc783e3fe3b1c75f85d	9f713c88975c061201a8eee418745d878de03abd
@@ -3261,8 +3286,8 @@ cella_hash	adat/bdb_szakaszok.tsv	strong=H0356|sorszam=6	af1b15fd5985cb9a5e335d8
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H0356|sorszam=6	f66695ec96c6ffbd841881d0db18d7eaa5b076a4	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H0356|entry_id=H356|jelentes_szam=sz6|mezo=forditas_hu	cf8598c88c144e8f99d9cc063249b362179672b3	1adb626015fc3af33ea3ed2bafa596ef943b5f7c
 cella_hash	adat/bdb_szakaszok.tsv	strong=H0369|sorszam=10	21e5adce583e0efc67b79eb6072f5b1ff1bb020f	e43f4a6026e4117396d53f6a5fa0c06f95ad8dfe
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H0369|entry_id=H369|jelentes_szam=teljes|mezo=forditas_hu	3e59fbea632b83526dfd4a5cb6ea3f76f3d6abd5	4b688fc51e14d09156774e0f0f480f9776ba1f55
-cella_hash	adat/bdb_szakaszok.tsv	strong=H0369|sorszam=12	83895f34bcee2d9aec7e7fc7a9f1b971a87aedcc	80af1fdf4136ddbca35df897b59cab0503560fe0
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H0369|entry_id=H369|jelentes_szam=teljes|mezo=forditas_hu	3e59fbea632b83526dfd4a5cb6ea3f76f3d6abd5	801b075154276945fc4f8d4be12b56a2f5252c5f
+cella_hash	adat/bdb_szakaszok.tsv	strong=H0369|sorszam=12	83895f34bcee2d9aec7e7fc7a9f1b971a87aedcc	ede9be11c0d70c7344600148b6f18301a6684aeb
 cella_hash	adat/bdb_szakaszok.tsv	strong=H0369|sorszam=15	a9df8f5f9d4dd5e2d64e5cb8f0348a14ea36c246	a10d6c1f2268a2955f779034b44ff18fda372413
 cella_hash	adat/bdb_szakaszok.tsv	strong=H0369|sorszam=20	a9c2cd30d09d4583008105282de8b36aee70bfba	95aa50a77ef55837b9c074eaf4fd22dd21545e87
 cella_hash	adat/bdb_szakaszok.tsv	strong=H0370|sorszam=2	8befe37ec59491b613f2f9435a4e2a0d27e715b7	be368d8fdc9d4ffa4db509ce664016b4cf2e9259
@@ -3374,13 +3399,13 @@ cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H0505|entry_id=H505|jelentes_sz
 cella_hash	adat/bdb_szakaszok.tsv	strong=H0517|sorszam=3	5674ad15eed8a2f3fbfb6aeb1b762aba128b9a0c	01b4f0cc2125655fae0b06ababea56ed60d16606
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H0517|entry_id=H517|jelentes_szam=teljes|mezo=forditas_hu	c64d05b3aec675b10423f6b8950e4e0456f64010	d959ec10da15512b181a25f35013a36f452acbc1
 cella_hash	adat/bdb_szakaszok.tsv	strong=H0518|sorszam=5	f751b7e25a4c74bb6948d09fc352b60e35d521f6	11bdb4829be3dd08f1c777a6d5d8d3a11871f0e6
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H0518|entry_id=H518|jelentes_szam=teljes|mezo=forditas_hu	f5686270f9adc57036f3caf8c37a672721e272c8	ad1a7c933832ddc1a4eeeed7d0cae9df88bb2a8a
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H0518|entry_id=H518|jelentes_szam=teljes|mezo=forditas_hu	f5686270f9adc57036f3caf8c37a672721e272c8	f0a491a11603592a250f305f3021b98799c9fbb3
 cella_hash	adat/bdb_szakaszok.tsv	strong=H0518|sorszam=6	964898b8ba101421edc9672aa582ec2c7a3a7c70	da2219b3ae6056cda0ae5ae7ea64ef98e94e5303
-cella_hash	adat/bdb_szakaszok.tsv	strong=H0518|sorszam=7	832f4c4f80fab9265a5bc97e1bbf14513c3ada80	71bd58401f10718f92e3510a751bca2a9ad9f075
+cella_hash	adat/bdb_szakaszok.tsv	strong=H0518|sorszam=7	832f4c4f80fab9265a5bc97e1bbf14513c3ada80	108438d9c7040bcfb9bf6c9abec3b4bd95dad0f5
 cella_hash	adat/bdb_szakaszok.tsv	strong=H0518|sorszam=8	ac6752d3adc71cf02e2ec1a161bab5ed5dedb734	57f9b513b8ff5440d550efeb4a20c995eca99c5f
 cella_hash	adat/bdb_szakaszok.tsv	strong=H0518|sorszam=10	be6d87af01b27aa444c987dfeaa946661a0e07eb	809492803edc8d75d5f259019256ae0e9c086276
-cella_hash	adat/bdb_szakaszok.tsv	strong=H0518|sorszam=11	5e24ffa44ff4d7ed2c034dbf78b848a26ae23e39	1ce91a98646e7603313cde6539463361486ef831
-cella_hash	adat/bdb_szakaszok.tsv	strong=H0518|sorszam=12	53090e5558847b7021dd4d8fa729021a56e42a1c	e37bfd2d6b5af2baaf8c6c33fdf0fd69a9191679
+cella_hash	adat/bdb_szakaszok.tsv	strong=H0518|sorszam=11	5e24ffa44ff4d7ed2c034dbf78b848a26ae23e39	ddef42e2e05e3b8bc06f813686c4da602f2f3216
+cella_hash	adat/bdb_szakaszok.tsv	strong=H0518|sorszam=12	53090e5558847b7021dd4d8fa729021a56e42a1c	82519b9e2cdd25849e1ef303b34680ed761cc21d
 cella_hash	adat/bdb_szakaszok.tsv	strong=H0520|sorszam=3	23babc2cc94eea795794ba8ca2aa36c6313f0394	25e0b6115e11b7d2d8acfaf292dc40977c7ddc2b
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H0520|entry_id=H520|jelentes_szam=teljes|mezo=forditas_hu	f2d8b8a2ca6904cef65f78486fc16a5b6e678a4b	2f888fa63962565f1be5499659585df5173a139d
 cella_hash	adat/bdb_szakaszok.tsv	strong=H0529|sorszam=3	a0f85f5391a0955bfa8f495a6ec58a45d109ef87	6cb22c1008e95f236c467a9e88693f47750a8f49
@@ -3627,7 +3652,7 @@ cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H0995|entry_id=H995|jelentes_sz
 cella_hash	adat/bdb_szakaszok.tsv	strong=H0995|sorszam=27	29a18bf3c01c5decfb7767ba1dedbb419b2818ee	06e83d2f9efb126c07e4d8c071967e2be936f225
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H0995|sorszam=27	9bff191b4fd3ece94839e4b21ea7dca66e1f45d7	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H0995|entry_id=H995|jelentes_szam=sz27|mezo=forditas_hu	a1f318ebf35fccf21c4d3bef80da30a2d7d259d3	bdb08ced7ebb058449a56470d0521da410666729
-cella_hash	adat/bdb_szakaszok.tsv	strong=H0996|sorszam=6	13f5ff6e30daf5bb589ae27ae6bf5199e44a8e36	9aacbda85c3869a4618ac43b29287d6a67f8fb1a
+cella_hash	adat/bdb_szakaszok.tsv	strong=H0996|sorszam=6	13f5ff6e30daf5bb589ae27ae6bf5199e44a8e36	90c727be054bf09136fe0f9776012112728a0ef0
 cella_hash	adat/bdb_szakaszok.tsv	strong=H0996|sorszam=10	e4a1dfe9735fb33579de55f78495fb680c47984d	e6fcd1b9bd3c1593e3d1830f83d7b50dd2692503
 cella_hash	adat/bdb_szakaszok.tsv	strong=H0996|sorszam=12	09662f5de40050d965368cd7d2d0508609e4d4d2	e6583e5ee542d41b695c7687d144459f94d65ee3
 cella_hash	adat/bdb_szakaszok.tsv	strong=H0996|sorszam=13	296672ae676b898178f2c42ce595ace48ce4eca6	6cd7dba2a8917437000597d8f89ecd1ca0d8641f
@@ -3781,9 +3806,6 @@ cella_hash	adat/bdb_szakaszok.tsv	strong=H1285|sorszam=26	30c941f767cfcb2edee24a
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1288|sorszam=2	fa522b8d748e2faadf0472fb97b5440e4a44170b	80e5b7ee512b6e3f3834239d446893e1b490a0b7
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H1288|sorszam=2	fa522b8d748e2faadf0472fb97b5440e4a44170b	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1288|entry_id=H1288|jelentes_szam=sz2|mezo=forditas_hu	5aaeb1016643c05340de1875241ab3410ac7a2cc	3263c31c206acc30bf12f87e8334f0d978293b03
-cella_hash	adat/bdb_szakaszok.tsv	strong=H1288|sorszam=8	5d25845426349f05a4f9e828eae8b25863d2533d	426ea3306678d6d4b8bcb19f1fd514348819d3ef
-forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H1288|sorszam=8	87c3a97ce0563bb005c981e977ed6e2aa27822f4	a szakasz új szövegéből
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1288|entry_id=H1288|jelentes_szam=sz8|mezo=forditas_hu	45e4eb674b1c3fb9e67f30aad7e9d14c67b365f7	3d695df91c00cb676f032c437ada9fe95f7b0a2c
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1288|sorszam=12	96fb5980096dde3b296360eac66d4e8a71138920	998d8a5eb148abb1a606b0ca53e04dd2e7629187
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H1288|sorszam=12	cf56c984ed78fccb17d547dd13138a2ce5cfa46e	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1288|entry_id=H1288|jelentes_szam=sz12|mezo=forditas_hu	0ee873d7aad697dc8cdf4563235aa74719cc3b73	10e4f95e88574288aec829ed3fea64e27abc4151
@@ -3910,8 +3932,8 @@ cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1568|entry_id=H1568|jelentes_s
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1568|sorszam=17	8df59f4db470ebed6478ca6d048c74d3740aa24d	124d58ae7488884e04bd11c1f3e6ba7578c030f1
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H1568|sorszam=17	ca014c15e463c67a5ea93a8884767438fe435cd1	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1568|entry_id=H1568|jelentes_szam=sz17|mezo=forditas_hu	834cb2b9345b7fb3f3c162c2d3ddb1a9016efaf2	e7a9dd1f0dec258674ae2828457746ad430ca7a8
-cella_hash	adat/bdb_szakaszok.tsv	strong=H1571|sorszam=3	a3ed69ad6f80321cea40c9c6d3ea2b0856b4d78a	8db3d5cfafab2f2638c05178fffa5f8bececbf22
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1571|entry_id=H1571|jelentes_szam=teljes|mezo=forditas_hu	ef3dfd5b54a54648a50d300282b452cdfdd3d674	fcdaf7771fdc6e09d6afe5cedf7b35aa76323872
+cella_hash	adat/bdb_szakaszok.tsv	strong=H1571|sorszam=3	a3ed69ad6f80321cea40c9c6d3ea2b0856b4d78a	081f45271a9426119c9c3c44b7bc495c1ef22450
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1571|entry_id=H1571|jelentes_szam=teljes|mezo=forditas_hu	ef3dfd5b54a54648a50d300282b452cdfdd3d674	ada034617dfbe461f87dd35d772d56a4fc77c7a9
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1571|sorszam=5	01bc14cbb24e88977b59a384b76cfb0389156ef6	8b24c013f49a50cd94984279836e58cce4965c4c
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1571|sorszam=6	dab8f471b3f02aee51bc3f5340bad620ad9b6762	861bc7365c565824cbcbdd50ffe719a20eab88f9
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1571|sorszam=8	b5b0a2b28ca80dc8e71a3a699b8eb98c83ee2b19	261a0f681157c7e96cc703f4f7a036fcfe3fc865
@@ -3991,7 +4013,7 @@ cella_hash	adat/bdb_szakaszok.tsv	strong=H1697|sorszam=25	a2bb0aaac7ce8451a7ee10
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1697|sorszam=29	b97f02a467aa9b73c3fac9c8c78d5195dd7cf8db	9a144e86b82e61dcffaccec414c24a9e2d1e94d2
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1697|sorszam=32	63627021078dbe1b756cd6d279a5298e60324c76	4fe619d5cf056d578c18b1f6052c78f7ff6962ae
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1697|sorszam=33	370b6a319ab2cc87c682519550668868ddbee730	19f85f2e7abd2fa1c3740029fd6c0de95717e5b0
-cella_hash	adat/bdb_szakaszok.tsv	strong=H1697|sorszam=34	1e5703c2355b1b71fdda704f9889eb78bd39314d	a8a16cb5e01b62db60cd4a9eee0582faa2eeef01
+cella_hash	adat/bdb_szakaszok.tsv	strong=H1697|sorszam=34	1e5703c2355b1b71fdda704f9889eb78bd39314d	7fa76f370a8276e55163f20f72007671de9aa51a
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1700|sorszam=2	89e5b415514897938230439712d394becdbcd6e4	a1ea64b7ab62a1d88e21ec7d02aa2a9ae5d542a3
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H1700|sorszam=2	89e5b415514897938230439712d394becdbcd6e4	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1700|entry_id=H1700|jelentes_szam=sz2|mezo=forditas_hu	e1806167f9eaddbe919aef78295b0d25000119fa	04b08b7f445a7ae3c48daf31f6b0434264e1119e
@@ -4175,12 +4197,12 @@ cella_hash	adat/bdb_szakaszok.tsv	strong=H1931|sorszam=4	6a7cfabae4afd943787e100
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1931|sorszam=7	6f2c6adbd856d556869907e44d8d9bb30068a093	5e0bf305ac5536f83726f550570ae08e9294dc03
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1931|sorszam=9	d9d73f9185df666aa4b99128d388d8e1926f824b	42e66bc7fe61c03a673bca04dc604690046d25ad
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1931|sorszam=14	0457a705f8700ae44a4092d36384d863733e620d	62b6bedbbd72e7f0f4f4e378d3f43fb0f274582f
-cella_hash	adat/bdb_szakaszok.tsv	strong=H1931|sorszam=19	04b59caf2c891778d95b803ac6eb04c1f9e1af47	2f0140cef99740ffbaedd5bed18edf02635afa37
+cella_hash	adat/bdb_szakaszok.tsv	strong=H1931|sorszam=19	04b59caf2c891778d95b803ac6eb04c1f9e1af47	64fff88caac047cb1d5de7683f8e0791dc9487e9
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1931|sorszam=21	224972594bd21e3f65eec823f35c565fd977b511	b95ee8a8cd20af049579f4eef3c91bc53817ecb2
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1931|sorszam=24	c50af2a425b04d16bfd78c26e3b830cf2e56e1e3	820309a696850cea66d6944e15a6769a41cf8937
-cella_hash	adat/bdb_szakaszok.tsv	strong=H1932|sorszam=3	64353f90448ea0c63bff832fa63dff46294e89a5	006b47dccca13e9880e544fea634f69b9bf0fb54
+cella_hash	adat/bdb_szakaszok.tsv	strong=H1932|sorszam=3	64353f90448ea0c63bff832fa63dff46294e89a5	5001e29dfd21c77570d98c26248ff8e3698e54e3
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H1932|sorszam=3	64353f90448ea0c63bff832fa63dff46294e89a5	a szakasz új szövegéből
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1932|entry_id=H1932|jelentes_szam=sz3|mezo=forditas_hu	0dfff3c2a891f19fb071978f549f1dc3632096cd	54cc6b9aa6f8ae14403ebb9b04f0db5e6b296b36
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1932|entry_id=H1932|jelentes_szam=sz3|mezo=forditas_hu	0dfff3c2a891f19fb071978f549f1dc3632096cd	34c6ca8af5b7bb989c46b2b27a317b577c4cbfef
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1934|sorszam=6	37392b5ec926dc0d6c1e31b9f6ab7d1572ede300	f34e07290c249b493a6b6796bcb42eddce280926
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1934|entry_id=H1934|jelentes_szam=teljes|mezo=forditas_hu	d0399f9cd32c4de212930a91a15f36df7725e4c9	7c05f26f03d30eee0baae4e7e7452b045dfca833
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1934|sorszam=7	477961898651d8b2c2aadb01ef96c6ef2c5a2f41	379012c30def39d3dcbda5c4b189fcd878cd0a7f
@@ -4204,7 +4226,7 @@ forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H1954|sorszam=2	56987442a00
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1954|entry_id=H1954|jelentes_szam=sz2|mezo=forditas_hu	12fc37c4057e1892d65bec7bb21cab93088b9a86	510609ccfa192c07933b35cee5131d873ada246c
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1961|sorszam=5	f58210586bfbd0b2394f92fc8651d9fe7e903708	ace30449c9306bd5dd9ce3438f09f22c7b6501bb
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1961|sorszam=11	9c36347b79dfbdf42758ee6044a414d10f745878	685dcde60f2772fcb63b3b33112b336b02eee8e6
-cella_hash	adat/bdb_szakaszok.tsv	strong=H1961|sorszam=19	982e70a0ad72b1f9b2a7c4f9b858ee811158db81	f219088ea7aa119d648dfd9c2557cdd3b85e0bba
+cella_hash	adat/bdb_szakaszok.tsv	strong=H1961|sorszam=19	982e70a0ad72b1f9b2a7c4f9b858ee811158db81	326163395693a9cefc77734d9fe1e370d8a60091
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1961|sorszam=21	d7f9d2bacb5f0060f20954237bb35ed001143e0d	ade78fefb76a0e3bbe610ab8b43b0d10509df2f0
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1961|sorszam=25	e76dc5d6a01974da165b613264c527e81d3e04bd	8bdde0e17ef79471e3c46fad0613c8156e616631
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1961|sorszam=30	13d1badda7b17d0454855c4bd1dab5c19a50a3cb	e5b624015626dadaa9c282825f912e97f90593ce
@@ -4241,9 +4263,6 @@ cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1980|entry_id=H1980|jelentes_s
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1980|sorszam=20	68b956885173211b568f29a7d77381f2507fd33a	2d48d589e3e13bfcfbad676c424dd8e5d5996ce1
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H1980|sorszam=20	cd9aaaaecf50f40dcc6183962ebfc8d275546733	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1980|entry_id=H1980|jelentes_szam=sz20|mezo=forditas_hu	2bc9e910afa12c5fbb8e69bf75cc058c0ad82e1f	15928642c707dd214074b598864b49dc9bd581de
-cella_hash	adat/bdb_szakaszok.tsv	strong=H1980|sorszam=21	00bf6cd1fb2db4e89a3c4459b7314603ae8b2fd9	ada6e9f59cd8aba6b63d3200fcae27b54568b506
-forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H1980|sorszam=21	d2159762bbe10ea6d888b860f2538b6c0f9becdb	a szakasz új szövegéből
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1980|entry_id=H1980|jelentes_szam=sz21|mezo=forditas_hu	7ca7131143f64fd5519db0f0be864441ad3b47cc	1220b39936aed1dc00d58d47d97a0fcfc40e35d7
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1980|sorszam=25	b67341bcc7a7f18e85bd0205791ffaa4a22b776d	bd555e04b569d52be16ed2570a56a01ffacf0671
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H1980|sorszam=25	be399f6d8dd24a87a1df424d9f7b4ad82a5b23bf	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1980|entry_id=H1980|jelentes_szam=sz25|mezo=forditas_hu	acc454933b8c665926d5f69dec8a568c83549125	31a9669cdc5081e65f3c65f10e60ceeb58f020c2
@@ -4292,13 +4311,10 @@ cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1984|entry_id=H1984|jelentes_s
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1984|sorszam=17	c4dae95a4c4f10c6fb85e99bb983da2457a15dff	b70d4e77d2fb6d5632445d1dea718c52b1b336cd
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H1984|sorszam=17	824116ba41b274441216ad2584d0b57f45054d88	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1984|entry_id=H1984|jelentes_szam=sz17|mezo=forditas_hu	024db6cdf5180640b68d0c03e388a9d9d2c42a3f	1c7d901e663010149bed22b8a6ad7b9079294daf
-cella_hash	adat/bdb_szakaszok.tsv	strong=H1984|sorszam=23	cc2f3352222292f8f40e7a049195c8533bf497a3	63471ad1f7aea423e109ac4eeebf9dbd6e85fbf9
-forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H1984|sorszam=23	1843834dd087e067b7992018b02135121b376225	a szakasz új szövegéből
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1984|entry_id=H1984|jelentes_szam=sz23|mezo=forditas_hu	fc48a32b56011265d240ae33767b56d97b2a11b4	60cfd944a7613c7be73f6d2cb1a290fcfb6496c0
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1992|sorszam=6	bc60b21ca3bab3e94b2fef369061cc46aa603205	dbf9ed5e415b4473faf8eab6d60d6211a99ec915
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1992|entry_id=H1992|jelentes_szam=teljes|mezo=forditas_hu	69beb727eaecb4ac4b18cbca95459c755166582b	7cb865f095a134870a4d5ab2d97f39fb24692061
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H1992|entry_id=H1992|jelentes_szam=teljes|mezo=forditas_hu	69beb727eaecb4ac4b18cbca95459c755166582b	f5ff29d33a7d84130aaca0f0bbf86e314e21042f
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1992|sorszam=12	241b4970bd49ac2c98f10c1d388c828fe5dfd040	0fba012d6b2151963f53d07cf6f46fe9ceeb36c0
-cella_hash	adat/bdb_szakaszok.tsv	strong=H1992|sorszam=18	1268a36101f2adde0ab8a914bc074f77bc0bd738	5d12bfc3fc1004b9ed812e64d8e1d3805b986432
+cella_hash	adat/bdb_szakaszok.tsv	strong=H1992|sorszam=18	1268a36101f2adde0ab8a914bc074f77bc0bd738	c10734218cb4e8734eb3354a8a461475085e6594
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1992|sorszam=19	6a29363f7065a4a32fe45fcdbb45b9eb9a248463	deb90434f5eed01b3f94aff81f321735fdef3bba
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1992|sorszam=21	b7d130d3c3535186d0e22733416e6bb25c2b2dfb	72aaba32c18a0a70943fca8957ea874552791778
 cella_hash	adat/bdb_szakaszok.tsv	strong=H1995|sorszam=3	e99b3a35164a84b4822008048140f5e120770eba	e643fa856bee1745ae569d5d7c72cc954fa4334e
@@ -4328,8 +4344,8 @@ cella_hash	adat/bdb_szakaszok.tsv	strong=H2059|sorszam=2	1c5c910d946c0fb797bf566
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H2059|sorszam=2	1c5c910d946c0fb797bf566f72cbb340ad742b11	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H2059|entry_id=H2059|jelentes_szam=sz2|mezo=forditas_hu	9b40f04bcba2c4ee069d2382cca11cb161b7e1ee	d6361b189e61cf3abbabc42e6bfce93db5f4776a
 cella_hash	adat/bdb_szakaszok.tsv	strong=H2063|sorszam=14	a625f2b8108e0484d5c9453b43f717281a53931c	91dd7dcb14cf328c2ee3274f42512a85e7df8c0b
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H2063|entry_id=H2063|jelentes_szam=teljes|mezo=forditas_hu	cf607b95bc8467b8abab0dd5e3a5aef424f4a5a9	8c3326350d99414255869e61c53028ed320fddfd
-cella_hash	adat/bdb_szakaszok.tsv	strong=H2063|sorszam=15	9f8fe9e1bb32b198fad8cfa648a2ec6268b1f1ee	281e545d3e99aa0ae10084970889add2110096d1
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H2063|entry_id=H2063|jelentes_szam=teljes|mezo=forditas_hu	cf607b95bc8467b8abab0dd5e3a5aef424f4a5a9	d7fb92b6592d949c2e7a47cbdfecdda4efa46c1d
+cella_hash	adat/bdb_szakaszok.tsv	strong=H2063|sorszam=15	9f8fe9e1bb32b198fad8cfa648a2ec6268b1f1ee	46d09eb039e18e8e434abadcdaa3d6734f16fa79
 cella_hash	adat/bdb_szakaszok.tsv	strong=H2063|sorszam=23	4e08b74bc07dac869a21d209e7fdd0b4ec4ed375	e9d7b296de1222f03feb132fd653180e023939fc
 cella_hash	adat/bdb_szakaszok.tsv	strong=H2063|sorszam=33	1f0d13cc4f1399bb7beb90892c47de8b5c914c9c	7789a9086e69f402072f11becfb23468ac3e3ff2
 cella_hash	adat/bdb_szakaszok.tsv	strong=H2063|sorszam=34	5fbd44a9eeef06d877435363ebf41bc09d949746	74c9f74a6a73e671120d929ed616e2c0f53d58c6
@@ -4936,7 +4952,7 @@ cella_hash	adat/bdb_szakaszok.tsv	strong=H2896|sorszam=15	13fb218ea608b550a6af00
 cella_hash	adat/bdb_szakaszok.tsv	strong=H2896|sorszam=19	c304ea3bbe5351a46fdb5dfd0157ae5407c82022	cf169952f3c1ec63599abdd1f8f33f437bc2a4b3
 cella_hash	adat/bdb_szakaszok.tsv	strong=H2896|sorszam=25	1ae0edd664a09bf87c8ec70e8613321f463975fa	3cda8b039a75837a60d855f42ef3692557302230
 cella_hash	adat/bdb_szakaszok.tsv	strong=H2896|sorszam=26	1627c30cf34277acdeb5ea06f618ab863ffdafb1	98270d10dfb0076606a00f18eb6c683ffc112953
-cella_hash	adat/bdb_szakaszok.tsv	strong=H2896|sorszam=27	32167214b34e06b8df595467d793771c2b67ac33	1956e44c6d80ebfd8dbc0fcfe548b48173ed97c5
+cella_hash	adat/bdb_szakaszok.tsv	strong=H2896|sorszam=27	32167214b34e06b8df595467d793771c2b67ac33	dc3f3885df2a7bb7b7fd4f820d4c298b716232ca
 cella_hash	adat/bdb_szakaszok.tsv	strong=H2896|sorszam=31	ff047f6b1cd6164f089b099b3b6ad204dfe1ef4e	cb4c04e9118c8add2c4b7c97024095ffedc47ee4
 cella_hash	adat/bdb_szakaszok.tsv	strong=H2896|sorszam=32	faf2e2570649575f7647a90a81b91b4eaf2fb288	2f0b7b484989b67432588d36fcccae276b4012b4
 cella_hash	adat/bdb_szakaszok.tsv	strong=H2896|sorszam=35	5059f248c078aff97ae28fe1a5ef579b8a01863c	91fd7ab3ec0bc6519e66138da25a633949cea6ed
@@ -5050,9 +5066,6 @@ cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3068|entry_id=H3068|jelentes_s
 cella_hash	adat/bdb_szakaszok.tsv	strong=H3068|sorszam=20	fb847aecaf2a498bd0d044c43c91dfd2fa90123a	03cd45b81cd57e86a1f67d6ae76c4d0ccc7db84d
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H3068|sorszam=20	d15ac256c07cd914d43ea058a2961cc4aa902f5c	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3068|entry_id=H3068|jelentes_szam=sz20|mezo=forditas_hu	9a5bc1f0060ae1e7df13095d99108353dff5426a	f948316a1a211a0d8d7fe78684eec2903ffcf250
-cella_hash	adat/bdb_szakaszok.tsv	strong=H3068|sorszam=21	1cff4150699e07fb6d39c99c710d161700df8e49	ee28e2ef8e39e22df074cf671f30b882729b4178
-forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H3068|sorszam=21	0157678399c26f60cd155f93875c2dea7c10e3e7	a szakasz új szövegéből
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3068|entry_id=H3068|jelentes_szam=sz21|mezo=forditas_hu	8d95a366fc9589e13ebb1cca05b1e731c3a6613c	cd77aaf7b995e37e7257c37ff882c4a2b27541e2
 cella_hash	adat/bdb_szakaszok.tsv	strong=H3076|sorszam=2	89c7c002c1f00a87ae17ef541fbe1442d9b7d8d5	d72e3d8b6b2cf167b1cbad64bc84162d24631196
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H3076|sorszam=2	89c7c002c1f00a87ae17ef541fbe1442d9b7d8d5	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3076|entry_id=H3076|jelentes_szam=sz2|mezo=forditas_hu	2b3ec16287cbac919f0ad140092e1d8291815438	0139e110355c7b7c8f46c012c8c784c1db7cbc62
@@ -5424,9 +5437,9 @@ cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3588|entry_id=H3588|jelentes_s
 cella_hash	adat/bdb_szakaszok.tsv	strong=H3588|sorszam=19	cf3a29b5683b26157bad92ea4d5616a53a0be12e	481aa5fc89c976fd608f7e64e89f55943394e103
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H3588|sorszam=19	358bceed3438cccd29ec83da9486689669a6ee9b	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3588|entry_id=H3588|jelentes_szam=sz19|mezo=forditas_hu	fcd2e81f851c7d7b1e0f9f4ceeded6f0c751da43	0562800a53e346cfddb8bf4fc20662431a5ecf19
-cella_hash	adat/bdb_szakaszok.tsv	strong=H3588|sorszam=21	1562485e6d8d0b6d8818a6df0a58bf16b96b291f	24bbd76422abb97a2f6c31afce091eb2ad6813a7
+cella_hash	adat/bdb_szakaszok.tsv	strong=H3588|sorszam=21	1562485e6d8d0b6d8818a6df0a58bf16b96b291f	24a3eedc7eb06ba83df3ea8eaf7721676498fd34
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H3588|sorszam=21	4b5f17c81707e31a3a689e01512117be39b4b272	a szakasz új szövegéből
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3588|entry_id=H3588|jelentes_szam=sz21|mezo=forditas_hu	a2b80551663adf6c7b3af5d08215a22f5a289d6a	4402cd60b09d6659573b8c231eb2b4c38e761fb7
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3588|entry_id=H3588|jelentes_szam=sz21|mezo=forditas_hu	a2b80551663adf6c7b3af5d08215a22f5a289d6a	694ae51b0c79b3759738b4b74f5796dd4433303c
 cella_hash	adat/bdb_szakaszok.tsv	strong=H3590|sorszam=2	d58b54a0416c14bc3295e69342c3d09556534f77	4d13bb8fbf60399d41ce555e34d672f3925e37e7
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H3590|sorszam=2	d58b54a0416c14bc3295e69342c3d09556534f77	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3590|entry_id=H3590|jelentes_szam=sz2|mezo=forditas_hu	4a953b774e369e35cc42f61a729dc31084a8bd2f	4cf099746a7f4a1b3f63d0efe39b8f42c877bce1
@@ -5448,9 +5461,9 @@ cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3605|entry_id=H3605|jelentes_s
 cella_hash	adat/bdb_szakaszok.tsv	strong=H3605|sorszam=13	17fd8896c7b4e05d2a62fd50e865b21ecdcfc075	34ec5a34e039b0b3d407032a73eacaad5d31e6bb
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H3605|sorszam=13	17fd8896c7b4e05d2a62fd50e865b21ecdcfc075	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3605|entry_id=H3605|jelentes_szam=sz13|mezo=forditas_hu	d3a11b7798998fe137a9d915ad02b76fc8523d08	f746b4e72bd958e8163ac81220ff880209eb9b86
-cella_hash	adat/bdb_szakaszok.tsv	strong=H3605|sorszam=17	e451e8578338f57623a34c313e084c14a2f625ae	704e0c2ee387316245a5c67dbc63c70fac955e31
+cella_hash	adat/bdb_szakaszok.tsv	strong=H3605|sorszam=17	e451e8578338f57623a34c313e084c14a2f625ae	567eca72cd9006f5020607040915cbd53287484d
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H3605|sorszam=17	256fb4be21b0ce0a9a8065d901cd47b6459e4e0f	a szakasz új szövegéből
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3605|entry_id=H3605|jelentes_szam=sz17|mezo=forditas_hu	1005e3274ccfe0fe0856b3e45c1a878a818e7dee	ecd8de02d4c690460edd7c495da5e4e520a7964e
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3605|entry_id=H3605|jelentes_szam=sz17|mezo=forditas_hu	1005e3274ccfe0fe0856b3e45c1a878a818e7dee	92137274b4124cc9efd0274d3203e113bbbe599c
 cella_hash	adat/bdb_szakaszok.tsv	strong=H3607|sorszam=5	b0983fc7c13fef4b8e5ff8ac7041bfdd9a1a2e7d	95dbeda6291c7d8c883032916141257a06f4ba1f
 belso_fejek	adat/bdb_szakaszok.tsv	strong=H3607|sorszam=5	200|3.|Qal/3/-	hossz +0
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H3607|sorszam=5	fadebbe2732b1fc0d53d8b381b24e723892c1c3f	a szakasz új szövegéből
@@ -5507,10 +5520,10 @@ cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3647|entry_id=H3647|jelentes_s
 cella_hash	adat/bdb_szakaszok.tsv	strong=H3651|sorszam=8	f6c91e257b4aa31e54f9c15c73bd1c597bfd26cc	cf3cecf517a2401d4035f2a84e53ccf3b136d719
 cella_hash	adat/bdb_szakaszok.tsv	strong=H3651|sorszam=9	bdd92d433d8d02f8c81f21666be3f4986c80eb89	cf9405a3849ce51b2200ae93076900253e6073e5
 cella_hash	adat/bdb_szakaszok.tsv	strong=H3651|sorszam=10	ec32abed82da8a398fde105b5e667c69b6a2c424	d7ee94074092ed547faa96f14b4dd6900bc893f3
-cella_hash	adat/bdb_szakaszok.tsv	strong=H3651|sorszam=12	7cc085042e14ea668d05d4c667aea469d78182ef	178ce74c44a0bfb516a94b1156413d6335de0780
+cella_hash	adat/bdb_szakaszok.tsv	strong=H3651|sorszam=12	7cc085042e14ea668d05d4c667aea469d78182ef	acec035a31f4a240a20050fd5cab6ef7f04f2d7e
 cella_hash	adat/bdb_szakaszok.tsv	strong=H3651|sorszam=13	56d8ea30beed4d0447bc6aabc4f9b3a1b6aff033	47fa747de2be394d9271d67e47eb78f2a03d9c50
 cella_hash	adat/bdb_szakaszok.tsv	strong=H3651|sorszam=14	97b1c7336cc17c84e7d2386794a6a307066778d7	ed045ad2f00a3af0e6b4c06fe95733996407731d
-cella_hash	adat/bdb_szakaszok.tsv	strong=H3651|sorszam=15	cca7c81a8ebcc0eb56902fa14f887118796fd74b	1562fa601f1e5cc1082613913f22328fabd77a24
+cella_hash	adat/bdb_szakaszok.tsv	strong=H3651|sorszam=15	cca7c81a8ebcc0eb56902fa14f887118796fd74b	09efc7504b2c6f30d7594d4c3f099f4f78ff1181
 cella_hash	adat/bdb_szakaszok.tsv	strong=H3651|sorszam=20	d6d8cc7431fb054ad81097b61d453c6d6f9ca7d1	7ef03e0e33530dff4af172bcf2d972c2116c7311
 cella_hash	adat/bdb_szakaszok.tsv	strong=H3658|sorszam=2	37ae426c43660236f8d65c53e794287dc845374b	06f8da0746bc82393157f8ef98ae981d4b1ae4a7
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H3658|sorszam=2	37ae426c43660236f8d65c53e794287dc845374b	a szakasz új szövegéből
@@ -5639,9 +5652,9 @@ cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3807|entry_id=H3807|jelentes_s
 cella_hash	adat/bdb_szakaszok.tsv	strong=H3808|sorszam=4	fd670b57b814cbaa705ecd87a4d9d841b61843ad	918d2e942f1100c0fe6a53ae622b11940f0adf6c
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H3808|sorszam=4	8154f4092967041635b9c2484e5918f1f011c32a	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3808|entry_id=H3808|jelentes_szam=sz4|mezo=forditas_hu	75270e9787979f5d49acfcd263ee2165346e8931	55d18cc68261d7833a8bd0c4eb67889b19d95b4e
-cella_hash	adat/bdb_szakaszok.tsv	strong=H3808|sorszam=5	2969b628e907e7283e9e80b390b10d1ab73327bc	4994fa56162ff8b4b39bda74642f8b34f93a638b
+cella_hash	adat/bdb_szakaszok.tsv	strong=H3808|sorszam=5	2969b628e907e7283e9e80b390b10d1ab73327bc	a51dd207fce11828bde337f0302eca6b7538adf6
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H3808|sorszam=5	2969b628e907e7283e9e80b390b10d1ab73327bc	a szakasz új szövegéből
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3808|entry_id=H3808|jelentes_szam=sz5|mezo=forditas_hu	8ba744dad6c51a5adcc6431e067410fb07cae114	bd9a3e896d2861bf3721704b04df45a09d67c205
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3808|entry_id=H3808|jelentes_szam=sz5|mezo=forditas_hu	8ba744dad6c51a5adcc6431e067410fb07cae114	221a55d5d12433baa00782235d21fe1f91845a1d
 cella_hash	adat/bdb_szakaszok.tsv	strong=H3808|sorszam=8	2dced4494f356bdeca511607f9c0a9a5347aa7e0	dc83f4e743deb5bad3d2e4160609804f6d69fb0e
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H3808|sorszam=8	2dced4494f356bdeca511607f9c0a9a5347aa7e0	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3808|entry_id=H3808|jelentes_szam=sz8|mezo=forditas_hu	bd6d72aff5c99551bfb7a02a2778c75814c2549a	28545b7c20fb9cbd1c936f484cd547e19842e426
@@ -5721,12 +5734,12 @@ cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3874|entry_id=H3874|jelentes_s
 cella_hash	adat/bdb_szakaszok.tsv	strong=H3878|sorszam=7	38dbfa70e935cb3edfbcdd95fba8216ab382a67a	55cd7f51ab2303688c04b2f9bc2ff4ca978fa537
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3878|entry_id=H3878|jelentes_szam=teljes|mezo=forditas_hu	292aef50da2ec99ad344ddc4e1873ecb54a3476c	cf9a81142c094c6406df26f7c165d65f32b222c0
 cella_hash	adat/bdb_szakaszok.tsv	strong=H3878|sorszam=8	69047bbadff64c3254428ea9966dc3e272d1ff95	6e62ca4302551568b00f567b65dec98bb2734d09
-cella_hash	adat/bdb_szakaszok.tsv	strong=H3884|sorszam=4	262d2962150d3912176ae9fdef7012eaf87c8fba	e9f65c147eea3ecfc5656610304a9122ea54f699
+cella_hash	adat/bdb_szakaszok.tsv	strong=H3884|sorszam=4	262d2962150d3912176ae9fdef7012eaf87c8fba	2bbf0238646807c7795e264cf19deedf3c34415c
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H3884|sorszam=4	051f6fd11d7baaf3af2da29217688f7e9926cba2	a szakasz új szövegéből
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3884|entry_id=H3884|jelentes_szam=sz4|mezo=forditas_hu	1791284a745847fd6760be4b501f19ad11918877	6e70e8aad2983f3a9c6bccd20f3ca1de4411eb7e
-cella_hash	adat/bdb_szakaszok.tsv	strong=H3884|sorszam=6	360058c449360441c00df037b6035cb1d9e7f5b8	d51c8a274eceabb8d57e26ca3fdd9b12f6f38d69
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3884|entry_id=H3884|jelentes_szam=sz4|mezo=forditas_hu	1791284a745847fd6760be4b501f19ad11918877	a575e9b02be33f3d4131b27371cb93bdcd50a4cd
+cella_hash	adat/bdb_szakaszok.tsv	strong=H3884|sorszam=6	360058c449360441c00df037b6035cb1d9e7f5b8	4554076ca22d51e27b09a3ec3a28a6d33885d97f
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H3884|sorszam=6	a54c1708d2fd8bcfdd8a8f4de7e3291adbc055de	a szakasz új szövegéből
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3884|entry_id=H3884|jelentes_szam=sz6|mezo=forditas_hu	fc3a1958abf28ed5fadc49b62d8438325c0eb4cc	e0bced8a7d3563f3aef7e594e99a43c51369cb61
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3884|entry_id=H3884|jelentes_szam=sz6|mezo=forditas_hu	fc3a1958abf28ed5fadc49b62d8438325c0eb4cc	3708cd0b1e25ef83c3300875e2dcaec5a733d4e4
 cella_hash	adat/bdb_szakaszok.tsv	strong=H3885|sorszam=6	8b3dfc9d8f278bceb60c089e63f99dcfd0e30354	683d0fd25b4fb43599c1dc7705d24824a7678e3a
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3885|entry_id=H3885|jelentes_szam=teljes|mezo=forditas_hu	de1f8c525dca5c489f12e762f8e6d9fa14038fda	a7fd091750e40d9004b30e19975a01eafa3b5096
 cella_hash	adat/bdb_szakaszok.tsv	strong=H3885|sorszam=9	758c0b7bb8ccd21fcc1fb056992cda49137dd43e	296a202275605d3272cf5a2620d2509e2415d392
@@ -5767,8 +5780,8 @@ cella_hash	adat/bdb_szakaszok.tsv	strong=H3955|sorszam=2	16e6e0ebbcb32b1b96a1eac
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H3955|sorszam=2	16e6e0ebbcb32b1b96a1eacf000d8b8777532b4e	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3955|entry_id=H3955|jelentes_szam=sz2|mezo=forditas_hu	fa2a60e61652527a9e4b7b1766857b0bb823d361	3ecca24c9760655be2af7ad85b05915a586d5ab6
 cella_hash	adat/bdb_szakaszok.tsv	strong=H3956|sorszam=4	e93be2d3333e56077aa967479977a56578c4854c	a54a8dcf386621ab98e519372f7ef001d5a637d4
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3956|entry_id=H3956|jelentes_szam=teljes|mezo=forditas_hu	3d494153b960b4179e0910a5025c698bb1c2916b	2e174e9c0625a1feb4138750d30a7ac0f6019151
-cella_hash	adat/bdb_szakaszok.tsv	strong=H3956|sorszam=5	885970f91a0ff9e629f63cbd3689b42e0ca30fef	e7e2b0f69f414524ae22c8496e99dfacd019c390
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H3956|entry_id=H3956|jelentes_szam=teljes|mezo=forditas_hu	3d494153b960b4179e0910a5025c698bb1c2916b	f05ca428bfb7aea1c3d06dc99c3bd6b1abe94585
+cella_hash	adat/bdb_szakaszok.tsv	strong=H3956|sorszam=5	885970f91a0ff9e629f63cbd3689b42e0ca30fef	20cabfe798a2efa831e1aa5c3728a47a0f760b11
 cella_hash	adat/bdb_szakaszok.tsv	strong=H3956|sorszam=6	79fc67bfe5b4bcb882f6d3314e70e251d3a07aeb	e60c473cc45e436232ec0e2b813122a3393f3721
 cella_hash	adat/bdb_szakaszok.tsv	strong=H3956|sorszam=8	8989ef143b3a46a56226c599b1a10c9f8d7e54a3	2bd7a4fa0ebddc0a08a13cada55cfdfe749f0a63
 cella_hash	adat/bdb_szakaszok.tsv	strong=H3960|sorszam=4	2bb0a1e937840ff95bfb296e83ea9b0fa67b21e9	2dbc2685660cfbffd15cf8f333b22d83a80543b3
@@ -6104,10 +6117,10 @@ cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H4479|entry_id=H4479|jelentes_s
 cella_hash	adat/bdb_szakaszok.tsv	strong=H4480|sorszam=49	f04fc62b74a4ba12dde2a552d5e40f0602eb9123	419bf23e90f7982ddb8d1ba5b9d889bbfa4ea497
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H4480|sorszam=49	f04fc62b74a4ba12dde2a552d5e40f0602eb9123	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H4480|entry_id=H4480|jelentes_szam=sz49|mezo=forditas_hu	4da257cd69c7644ea48b78257eb2966a381949b3	c9ebb180afe05c2cb3261deea76292d4bbcb0448
-cella_hash	adat/bdb_szakaszok.tsv	strong=H4481|sorszam=17	f889929ff57a31d496201cf9e516e56db58c7bc8	6818dbd85b7656cac3b2f14ccc579c468d0a0d45
-cella_hash	adat/bdb_szakaszok.tsv	strong=H4489|sorszam=2	168ddb16489ee9d87a9dae90a0e950524bda3df9	b0290fa0a3b3e6911a5a61167b0d59f64c44426d
+cella_hash	adat/bdb_szakaszok.tsv	strong=H4481|sorszam=17	f889929ff57a31d496201cf9e516e56db58c7bc8	b4a5b6a1b04970820cc25d3ee4928ef237e40481
+cella_hash	adat/bdb_szakaszok.tsv	strong=H4489|sorszam=2	168ddb16489ee9d87a9dae90a0e950524bda3df9	92a27801438662ab632c93f71db600e9b260875f
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H4489|sorszam=2	168ddb16489ee9d87a9dae90a0e950524bda3df9	a szakasz új szövegéből
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H4489|entry_id=H4489|jelentes_szam=sz2|mezo=forditas_hu	501aaae5b423fa46b61845cecb7ab665907b7621	ffd50aa7ce222e778ad4fc87db212a0ea65a216e
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H4489|entry_id=H4489|jelentes_szam=sz2|mezo=forditas_hu	501aaae5b423fa46b61845cecb7ab665907b7621	8d583aaaab8fc0f2dfdcb3d99f816d40904a76aa
 cella_hash	adat/bdb_szakaszok.tsv	strong=H4496|sorszam=3	bd5a2504b526778ce356190d17133f9e7399672c	2903fe12da410061a0b443a492da49c55df684af
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H4496|sorszam=3	e80d46aef14aadd5483bd2008134e9ab45168e51	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H4496|entry_id=H4496|jelentes_szam=sz3|mezo=forditas_hu	4319611930346fda78a860c5775288ccc9e1d81e	deff4bc9cd98fbda5d7508bb30e081f2209a8345
@@ -6153,8 +6166,6 @@ cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H4537|entry_id=H4537|jelentes_s
 cella_hash	adat/bdb_szakaszok.tsv	strong=H4546|sorszam=2	5551f2b6d2e39e0744d9a59646455d3c9cb520fe	0705354f1c50ceb9fec5b49f5a902686585767a5
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H4546|sorszam=2	5551f2b6d2e39e0744d9a59646455d3c9cb520fe	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H4546|entry_id=H4546|jelentes_szam=sz2|mezo=forditas_hu	90de12386a84467e58703f919e2323a22df05a73	7d226842b1be9fe283c328bae73c66c2577b4d6c
-cella_hash	adat/bdb_szakaszok.tsv	strong=H4557|sorszam=3	829e1225a402b2294dbe997aa57280f71e996b69	6e352878d6360a9e28031a5a1729e461da99c41f
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H4557|entry_id=H4557|jelentes_szam=teljes|mezo=forditas_hu	26bd9d13c55271cd61343a619b45bf3816e577fc	6f3226669fc95753ded4d59f80aadb87f561b75d
 cella_hash	adat/bdb_szakaszok.tsv	strong=H4578|sorszam=7	5b2f5c320deb2b66b7d268e7b4173065b5ea52e2	2bec046937276c3fa6afdc3ec7e8d1477e291091
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H4578|sorszam=7	5983c845ee50b1fa2378822cb9d18a9af0d9454d	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H4578|entry_id=H4578|jelentes_szam=sz7|mezo=forditas_hu	daea75f8e9e46d89826633233704092cec043ae3	68e0802d6a5130110f29cb52233f8b0965a39e84
@@ -6171,8 +6182,8 @@ cella_hash	adat/bdb_szakaszok.tsv	strong=H4591|sorszam=7	c137ca41dae4101b5b1fbb8
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H4591|sorszam=7	5a52ec15c2caafb16ba758d6fcc421129bf78a9b	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H4591|entry_id=H4591|jelentes_szam=sz7|mezo=forditas_hu	8f6186189baab81f424130b21b8f2c6f9e86f6dc	2d085409e5f6706c91c2a733f4bd53a025546395
 cella_hash	adat/bdb_szakaszok.tsv	strong=H4592|sorszam=3	821ea082de989c1633c420086bc22891f20e54dd	828c7ff9f5635730c5f4a158d5e5395368a6789e
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H4592|entry_id=H4592|jelentes_szam=teljes|mezo=forditas_hu	b605103d45e311abfec398134c576f5edb3f80dd	06f967eeb9e6892f57ad73c146ce310ad40d3287
-cella_hash	adat/bdb_szakaszok.tsv	strong=H4592|sorszam=8	3571bb2cb9c3708fd105f693af130d1efbac4879	4954e75438d009e0674172233154f70bfad11241
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H4592|entry_id=H4592|jelentes_szam=teljes|mezo=forditas_hu	b605103d45e311abfec398134c576f5edb3f80dd	785967ad3b56f3d168d1eef68b8f3cc766c708f9
+cella_hash	adat/bdb_szakaszok.tsv	strong=H4592|sorszam=8	3571bb2cb9c3708fd105f693af130d1efbac4879	5934058b122558058bee3716203b089c4fca6f0d
 cella_hash	adat/bdb_szakaszok.tsv	strong=H4605|sorszam=7	6f51e7f55e301fb0b2ff7704e978d9791d1b0b52	157c159793cc0b495947f26ff3bc70d794321af1
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H4605|sorszam=7	a5c850b4e381d01ae9cd0e5bec3fd9f79703d08c	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H4605|entry_id=H4605|jelentes_szam=sz7|mezo=forditas_hu	2cab7d3dcdd9bc82d42debddbbbfec3ca6dfeadc	77277abc9cb8b1e00717ace3e22e0b9e92b0c25e
@@ -6199,9 +6210,6 @@ cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H4634|entry_id=H4634|jelentes_s
 cella_hash	adat/bdb_szakaszok.tsv	strong=H4644|sorszam=2	026b907402827a8fc0ef7201991eabb88fb901c3	ecef30eb2f5fd7adcc30bd2b2fdabfa9c7c8c41a
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H4644|sorszam=2	026b907402827a8fc0ef7201991eabb88fb901c3	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H4644|entry_id=H4644|jelentes_szam=sz2|mezo=forditas_hu	ecd41211fab0b1eaffb5fe86c79fc3900440f9a7	910cd38c476574029462873451ed9f02ce25885c
-cella_hash	adat/bdb_szakaszok.tsv	strong=H4672|sorszam=5	9852cb06ee3dd4ea6141309cb861b74d145ab5f6	4df1b09a5275718447ee02aea920b49f0ea27d7b
-forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H4672|sorszam=5	e6e4915ed392509ef354aedcc85b585956f92ed8	a szakasz új szövegéből
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H4672|entry_id=H4672|jelentes_szam=sz5|mezo=forditas_hu	5ac2d31ed77ff8ef59ab7bd41392017d26a774cc	2b42d6343f798bb053162f104754c72fb204d944
 cella_hash	adat/bdb_szakaszok.tsv	strong=H4672|sorszam=19	762f446221127cbef6f132a118bc54bc85ebcdd6	9b8005031da36c3cd88e60d0a43e995ec7beb93d
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H4672|sorszam=19	b2a7d4799b3331364e1566ad154edc4c717d6553	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H4672|entry_id=H4672|jelentes_szam=sz19|mezo=forditas_hu	892962a4b1cb9327b089027e73eb0295b5a80d4f	f85369eb020fcbaf72701d95a0807a626aebc77d
@@ -6582,9 +6590,9 @@ cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5228|entry_id=H5228|jelentes_s
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5234|sorszam=7	60eb19ac8300299c4b27f4a96fc8e342a4245427	df547dd03278a2db9be6b0ca6c0fc93f8a8d08a9
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H5234|sorszam=7	674b77d0f73d80af11c40eafb603191c97f0edbf	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5234|entry_id=H5234|jelentes_szam=sz7|mezo=forditas_hu	dce1f7acf3e88b19b4b77c22729fed6f16ba93bc	d2a5522678b37b76ecadd91050652591222bd800
-cella_hash	adat/bdb_szakaszok.tsv	strong=H5234|sorszam=11	fd347776ddb28e4af819fc43d7ee6c18c94e58e5	397d80d5da2832f8fdd12ba0560707a9b9d2b9a7
+cella_hash	adat/bdb_szakaszok.tsv	strong=H5234|sorszam=11	fd347776ddb28e4af819fc43d7ee6c18c94e58e5	8267023ade89efb72353f363cf946c140a82a298
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H5234|sorszam=11	ff3ad82f22fb321b0356103bea5140b8f8cb9ad5	a szakasz új szövegéből
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5234|entry_id=H5234|jelentes_szam=sz11|mezo=forditas_hu	d7c2c005e65be3b6863c91cbae7913b269cc8929	53a7eff76ee91702d3306b836dc87c7f00a03031
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5234|entry_id=H5234|jelentes_szam=sz11|mezo=forditas_hu	d7c2c005e65be3b6863c91cbae7913b269cc8929	1bac677ecf607caf858e124abe618f7d85dc36e8
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5236|sorszam=4	92931bb4d94145ac311aa33a5bcbc292d8fdf5fe	a6a67b21d2cedfbb68905f829671df4a3a583c2a
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H5236|sorszam=4	585d458dfb49372ef5fc55ea0ded7c38287e2fad	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5236|entry_id=H5236|jelentes_szam=sz4|mezo=forditas_hu	082d1e0db845c0466f5ea7e4340e3cdd87d66258	617b58bf558bcf48e8381b28c27c53d40d56301f
@@ -6764,8 +6772,8 @@ cella_hash	adat/bdb_szakaszok.tsv	strong=H5414|sorszam=15	28e72cdeec12d69e2c2e1a
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5414|sorszam=17	e852bd157d9a6259b303577e9573d4e4abbb3706	beb1b45a4b718ad09010890b1eab05acd2d9c87a
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5414|sorszam=20	00e1b5a101bd37c39024cadee3a677073679c9e3	4c3c00e6a12382c659c38d43e0c85a3de24921ad
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5414|sorszam=25	8fb34f11f193f76adec90b86915dcfbc71780bbf	5408163af25c70daece1a4abde6babffc02ec2b6
-cella_hash	adat/bdb_szakaszok.tsv	strong=H5414|sorszam=29	6c318e32983238de40aeb07c59bb40b99bf9672e	f544850e1fb3bee135b3a61c8e88949bb6ad4b22
-cella_hash	adat/bdb_szakaszok.tsv	strong=H5414|sorszam=30	1e1cf0db4c22a64d044f857364d62fd57b917c95	b4b475f1d056e70c09c3b06833a9db5622f5d552
+cella_hash	adat/bdb_szakaszok.tsv	strong=H5414|sorszam=29	6c318e32983238de40aeb07c59bb40b99bf9672e	028fb53be63f41211cbd70d6cc0384f3f7285f16
+cella_hash	adat/bdb_szakaszok.tsv	strong=H5414|sorszam=30	1e1cf0db4c22a64d044f857364d62fd57b917c95	838158edf02357adade106179e60c03c021e003c
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5414|sorszam=32	b92ed6e556bf7a452a66e4e95958b053d6265f12	50ca9e9688e780b04741930b1308cc99c0df7610
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5414|sorszam=34	59281b0d04ac8f0b4017b794ac6d411c891ca021	d64f5e3cf4ce4ee2f52854a3b019b0decc17817a
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5414|sorszam=35	2f489b47f1dc65b117e656d7c2ecc1e67db34d9e	bd9d485830dc65ad0e0bf5500f615497c23e67f2
@@ -6944,7 +6952,7 @@ forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H5703|sorszam=3	b18fbd0cfb3
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5703|entry_id=H5703|jelentes_szam=sz3|mezo=forditas_hu	57c1ed54d5cb8976b561d0a0f9d2167e8dbf03c6	2662f2a2a442a3fa69d124c1b87af98ea92d5633
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5704|sorszam=5	36536fd80c33f4efa682159bed7d704fd20827ef	b61b475ba6721f290bb9e8f60164433bcd8adf32
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5704|sorszam=6	c1eee8942acd5be1145856fb8ff34840858fcdf9	e0508df9649dd91099bbdb73af5d4acb5b55034a
-cella_hash	adat/bdb_szakaszok.tsv	strong=H5704|sorszam=7	4a9662a1f85f94d99b54c02cf8d7e61e26898c36	15f684d027ae9252ead4413956e0efe37d2e1643
+cella_hash	adat/bdb_szakaszok.tsv	strong=H5704|sorszam=7	4a9662a1f85f94d99b54c02cf8d7e61e26898c36	b6b13bb877eb858af72b35aedb74f7dd40846823
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5704|sorszam=13	8bc5a7f1bacc47fd6d00438ac87bcdf766a98b5e	8616cb01409286b99d8103832fa94d315e8c34a0
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5704|sorszam=14	c04e51a24e83e507cdde7db2496bd20db0303e2a	0655dc05e19044ba94a6845a60da87c63bcd4aaa
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5704|sorszam=15	a28b1044d21549c2b1897424764502d9b85becdf	4c62eb5f1f8b5e47c29f4eff63d647fdbc23b8b4
@@ -6955,9 +6963,9 @@ cella_hash	adat/bdb_szakaszok.tsv	strong=H5704|sorszam=25	46f00b76a68cc01d6cf73f
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5704|sorszam=26	6c5cb8ce987c4e8013b9fd84e06fa67148ddec6c	d4a2cd1eb5e62b1a417b923dae062c4a8971ce8f
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5704|sorszam=29	4614313e540c96f55756430f6a549f0c10353867	e765216c02c1479d86a359cb520064cf1b77b2ca
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5704|sorszam=30	82b0e22899ae07a18326c25c3b576bf12d832266	5ef42b75e3f06bcf4e283255d7b2aa4fae461232
-cella_hash	adat/bdb_szakaszok.tsv	strong=H5705|sorszam=8	d620fb2e11e3e9a5c55e7557bfdf365eba5af75f	c457d0bb4fab6b60067aa5157f9974a8568e216b
+cella_hash	adat/bdb_szakaszok.tsv	strong=H5705|sorszam=8	d620fb2e11e3e9a5c55e7557bfdf365eba5af75f	f8118990dba157ee5d3ad6c73a9fb1f03cb0fca5
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H5705|sorszam=8	458ab8571788725319644dde2c2a2ebd4ff38a1d	a szakasz új szövegéből
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5705|entry_id=H5705|jelentes_szam=sz8|mezo=forditas_hu	4e0deff974d1154da914b5b1d753c91366a469b9	48e72650ccec115d7da7db2a787c9d16644f2236
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5705|entry_id=H5705|jelentes_szam=sz8|mezo=forditas_hu	4e0deff974d1154da914b5b1d753c91366a469b9	60d79deab92e67dba7aaa22253b059c09cc6dfef
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5707|sorszam=7	27ae2af0b32d48081f087f4762fdc1ec72f3626b	d5d6163bfb2959a59e2bc2817e5f63761985edd5
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5707|entry_id=H5707|jelentes_szam=teljes|mezo=forditas_hu	c6a02c49b8327e237c5f65237d5d67d73a80f165	ed6b6bc1b727574ba5899b977622853d30279a77
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5712|sorszam=4	d55ab9c84066062e533b285028af3076e42c8f96	50c2c1c431bbc1a69ab61d6ba3162f7a252d6473
@@ -6985,7 +6993,7 @@ cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5732|entry_id=H5732|jelentes_s
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5739|sorszam=4	56e88067c7f7832a5be6316f0df9c3c83064863f	51d9334b47407c6c4621485e494070944608669e
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H5739|sorszam=4	e31209a1b7deaf4922f61e8bb74068a9dce676d8	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5739|entry_id=H5739|jelentes_szam=sz4|mezo=forditas_hu	c0a7688b0a8d6f8f1bd80b0dbb33a162001276b3	e8418aa2cea33d572bc4428932719bb64683543f
-cella_hash	adat/bdb_szakaszok.tsv	strong=H5750|sorszam=8	205a409c1d208b3f88bf212d9497a90115888ed2	51e3a406a23cabad4f38d9f1c117dfe4f433fd60
+cella_hash	adat/bdb_szakaszok.tsv	strong=H5750|sorszam=8	205a409c1d208b3f88bf212d9497a90115888ed2	ff92ae9acf5a880329afb1ab0b098f0ef9420514
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5750|sorszam=9	e302390181b527c2fccd70309864819c800b9d37	130441adaec7b0baad5ea60695aa0010b48c5ee5
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5750|sorszam=11	f09022478f412bf62e446d70bed10a64dec0b349	bb180be17213e56db92e5350c84842cbc6ea385e
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5756|sorszam=3	9145458b2b6924f8f749b0add96ec529b4b266a2	a5109944a0e309b0ec9d1d4307641694ed0cf570
@@ -7040,8 +7048,8 @@ cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5807|entry_id=H5807|jelentes_s
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5810|sorszam=4	0b5cb4ba5f975a68a61a9330f38134f2ff171a78	a0ce3c8b37aa468443d0071cec9c29a65f3a02fe
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H5810|sorszam=4	fbb4eb4686169319b599a9a0f623ce8612c6c66c	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5810|entry_id=H5810|jelentes_szam=sz4|mezo=forditas_hu	7d991108d2bef1100200919c4886577d1cc36e2f	8c2a4dae753d0594f031712353e821bcde49f222
-cella_hash	adat/bdb_szakaszok.tsv	strong=H5826|sorszam=5	8f4df6badc2e01c0a3ea67b6ec7e03cb237be543	794c0c341d5606adb2214913a11b6a5e89292065
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5826|entry_id=H5826|jelentes_szam=teljes|mezo=forditas_hu	fafb525318df6fc789d63911a10a6e65171b8ac3	2baca67d419cb5bcb9cbab135aa7865d305d76a1
+cella_hash	adat/bdb_szakaszok.tsv	strong=H5826|sorszam=5	8f4df6badc2e01c0a3ea67b6ec7e03cb237be543	52734e2ad0bd59fa853fbfb31ae61733741ed05f
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5826|entry_id=H5826|jelentes_szam=teljes|mezo=forditas_hu	fafb525318df6fc789d63911a10a6e65171b8ac3	ff4f33d5bc2f28bec22d8237df0fa921e66618b5
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5828|sorszam=4	e51aed12fb8bf9ed63c29e5ad7be48ea641a08b0	eb4dbe050810332fd2de7e45d7bc234af2e4f7ef
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H5828|sorszam=4	35ddff38885dd5bdc00f31b86a0293004a44bcd6	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5828|entry_id=H5828|jelentes_szam=sz4|mezo=forditas_hu	e003325c1db4354f3974ea94b3e50e83be3553cb	63ffbd32b9948e1363c3c593601eb402a9a9b7b1
@@ -7114,9 +7122,9 @@ cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5920|entry_id=H5920|jelentes_s
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5920|sorszam=9	142bfb535a15978bdfd12dfa6c35d0130c3903d5	2ac16fa789bf9c95105ae105b72b99a936947761
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H5920|sorszam=9	afb9c519553c20b08ae29f57e1c5fd8a39d10428	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5920|entry_id=H5920|jelentes_szam=sz9|mezo=forditas_hu	f8f1b1df4586f0e54d284b89b06fd0d4cf902787	60e07dc26d6f89630a8951a89d014713e5f79adf
-cella_hash	adat/bdb_szakaszok.tsv	strong=H5920|sorszam=12	f66780a1ac338428214e7a443c874c547a83fba0	bfee365bccf8cb7e187beac39ee960d7258a8b33
+cella_hash	adat/bdb_szakaszok.tsv	strong=H5920|sorszam=12	f66780a1ac338428214e7a443c874c547a83fba0	d457fb44fdd31e2976f331cc15a67b1b99a79f0e
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H5920|sorszam=12	dd0e5696132f1bc537cf127f62148fceadfdd9be	a szakasz új szövegéből
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5920|entry_id=H5920|jelentes_szam=sz12|mezo=forditas_hu	24a1188075218e8a68f2c823f985fc791df238e1	8adfb2f2d1ff7332a70fcd0502549f1fe8705aec
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5920|entry_id=H5920|jelentes_szam=sz12|mezo=forditas_hu	24a1188075218e8a68f2c823f985fc791df238e1	1f2065f8197eb20eb35033303ff7a2d7654567dc
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5920|sorszam=13	a755e0588245e3dea88f65c78cf5bb20146550fe	2f2a5094669b5345878f911061670e6586b6f03a
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H5920|sorszam=13	a755e0588245e3dea88f65c78cf5bb20146550fe	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5920|entry_id=H5920|jelentes_szam=sz13|mezo=forditas_hu	806156190c4bbdc8d18eb9701d5c163dae9a2837	25197139e9c3ba1ff16463cd2157657dd0fdb058
@@ -7138,9 +7146,9 @@ cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5920|entry_id=H5920|jelentes_s
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5920|sorszam=30	0324e7da6b19df589b60b9a07f5cbcee2fd7cc71	ada0998fd3ba05a6a1b7efbd8bd27b9242b9f793
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H5920|sorszam=30	3924a9b2e56ce290327454fe9ab6ea11514fde46	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5920|entry_id=H5920|jelentes_szam=sz30|mezo=forditas_hu	b9b1fd2ebeb685b587ffb93244f3bed2ae049171	00d5f821f9f4f5a53c52cc6d048e97b5bbaecf23
-cella_hash	adat/bdb_szakaszok.tsv	strong=H5920|sorszam=32	8722e73d92e253cdb01c6e15197b2384d4e8ba04	7efa32e2b7a56fe51bba6575af5e6b43d28e7d46
+cella_hash	adat/bdb_szakaszok.tsv	strong=H5920|sorszam=32	8722e73d92e253cdb01c6e15197b2384d4e8ba04	51a9ee7b37b67dfc10a34a3535a0eb4fe90b345b
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H5920|sorszam=32	68cf576ca5d72f7ccccdcfca0335314bc4f4a5fc	a szakasz új szövegéből
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5920|entry_id=H5920|jelentes_szam=sz32|mezo=forditas_hu	c4886e54ba5ef41524df042f15883496a1eb61b8	f3ea042628ea96089701ed8b5703a30fe596cada
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5920|entry_id=H5920|jelentes_szam=sz32|mezo=forditas_hu	c4886e54ba5ef41524df042f15883496a1eb61b8	ddeaf843753839cafbc7c6d7501e90d2ecdedf52
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5920|sorszam=33	121a1e4a103d045e84447e39be38e52fc17f484b	3a3b4d453989f1dd89dee8945bd60ad527dbfc71
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H5920|sorszam=33	121a1e4a103d045e84447e39be38e52fc17f484b	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5920|entry_id=H5920|jelentes_szam=sz33|mezo=forditas_hu	323c32148ca4fe3a151e192089324b444d50575f	053724777c48d671f1d7776ef2ca513292845cea
@@ -7162,9 +7170,9 @@ cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5920|entry_id=H5920|jelentes_s
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5920|sorszam=42	8bb6d5eb9446467c1201d58aae5608fb1a3636d6	949a741fb1a340957afcddaa9fedfacb3a23e95b
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H5920|sorszam=42	bcad5b4ecb2152435952f4d21bc87e7201392130	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5920|entry_id=H5920|jelentes_szam=sz42|mezo=forditas_hu	35c275cc5c0a117e5bcf81e108e0d4fdfbc4a111	a9821437848617c1e241fc5c1f05ee6df6212885
-cella_hash	adat/bdb_szakaszok.tsv	strong=H5920|sorszam=45	806940305434191b1ac0d282bc6e9c0d6a30fc2c	09197077e6a579997304fae7e23336dafced07c8
+cella_hash	adat/bdb_szakaszok.tsv	strong=H5920|sorszam=45	806940305434191b1ac0d282bc6e9c0d6a30fc2c	80e41ad00bacd481f910420b4eb95684c6b0b2ec
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H5920|sorszam=45	0469ed92a77a86fe7117eb1334458f2c43c3f028	a szakasz új szövegéből
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5920|entry_id=H5920|jelentes_szam=sz45|mezo=forditas_hu	c2c714ec16669bdc852241969376f64b2fe2e040	f9c8dae43898cdea88fbdbe4880d48067e2ee418
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5920|entry_id=H5920|jelentes_szam=sz45|mezo=forditas_hu	c2c714ec16669bdc852241969376f64b2fe2e040	37f1bcb815ec38f6f21d3a204e51290580565f28
 cella_hash	adat/bdb_szakaszok.tsv	strong=H5920|sorszam=47	4d9b2ceab847856817bf10e198d495914f23fea7	b0c6fd493bd65aeaec605270909fab07503f0bf6
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H5920|sorszam=47	4d9b2ceab847856817bf10e198d495914f23fea7	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H5920|entry_id=H5920|jelentes_szam=sz47|mezo=forditas_hu	0bdd99a8195d72014fb2c1c7ae6352e21c65375d	e413b834170e5578092dc92c857ca20822951f4c
@@ -7425,9 +7433,9 @@ cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H6149|entry_id=H6149|jelentes_s
 cella_hash	adat/bdb_szakaszok.tsv	strong=H6150|sorszam=3	3c7aa4bf68b11629de2099913d77b1a09cab093b	a4626ae83d36203777249938d404f582fc1d457c
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H6150|sorszam=3	6e5eb47e3005efc2e221467f50eaca6b835860e1	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H6150|entry_id=H6150|jelentes_szam=sz3|mezo=forditas_hu	c131bb4d61f04a57cd0e654863c50b685cce1a19	4c0678504d2ed962c7e799009e839188e2d27e62
-cella_hash	adat/bdb_szakaszok.tsv	strong=H6154|sorszam=2	3eb37e4521584110d92064cc6aaf58dd32b9cd20	39538dd9f76729060ecddd983542307d789e10ec
+cella_hash	adat/bdb_szakaszok.tsv	strong=H6154|sorszam=2	3eb37e4521584110d92064cc6aaf58dd32b9cd20	d0ac10035008fbdb79140d121a3db5c8b2b78183
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H6154|sorszam=2	3eb37e4521584110d92064cc6aaf58dd32b9cd20	a szakasz új szövegéből
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H6154|entry_id=H6154|jelentes_szam=sz2|mezo=forditas_hu	f2e68db80647f4b5ce8c3d20e7299be755ce8c2f	d9229c2d6ce802eba14e0adb1c3850b0537de9cd
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H6154|entry_id=H6154|jelentes_szam=sz2|mezo=forditas_hu	f2e68db80647f4b5ce8c3d20e7299be755ce8c2f	387f77af3907004856c21541f4d4556534f16260
 cella_hash	adat/bdb_szakaszok.tsv	strong=H6156|sorszam=2	bdeeb9faf1a30a9ca056646f4fbfc8cb61c5ea4c	0efe05c583e004625f12dcaf85aee9aed20a2a43
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H6156|sorszam=2	bdeeb9faf1a30a9ca056646f4fbfc8cb61c5ea4c	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H6156|entry_id=H6156|jelentes_szam=sz2|mezo=forditas_hu	5b73c47e707ce109c611f3ef7588fc402ceb51c6	3ea1ff5a27dcf79de6870b4e1364425c01514271
@@ -7522,7 +7530,6 @@ cella_hash	adat/bdb_szakaszok.tsv	strong=H6296|sorszam=2	bce2ee4e9bff33248247df2
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H6296|sorszam=2	bce2ee4e9bff33248247df2a8378246734dbdf9b	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H6296|entry_id=H6296|jelentes_szam=sz2|mezo=forditas_hu	20b2bb143b8edb617548b2c62c0d2f9e45ecb315	31869369bc28e9210394fefea4359a085012caa1
 cella_hash	adat/bdb_szakaszok.tsv	strong=H6299|sorszam=9	b670422ee637585086d9681d8eb7e9e30d97014d	cce1b5ada421e0e9db3f4b9b4c7d0b0c09a3cfbd
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H6299|entry_id=H6299|jelentes_szam=teljes|mezo=forditas_hu	6cce15a474bd9e4fc2a510dc044415f1a3ee1b35	e78b1fe0ec46dc011448dd2e0fd58fe466da1dfd
 cella_hash	adat/bdb_szakaszok.tsv	strong=H6299|sorszam=10	a3ec0f544dda48da9bc854e8948ac099e60945ae	c91e6a5e144b5b33cca9a68fa1cae7520d951611
 cella_hash	adat/bdb_szakaszok.tsv	strong=H6310|sorszam=4	77ef010ed5f90f06eeebbf997b9047638e3f3d1a	40ff0ffe0e8650d4c804560194f4cd672626a7c4
 cella_hash	adat/bdb_szakaszok.tsv	strong=H6310|sorszam=11	36fbd46c36e4120f9e3c8d990f61616b222614f1	122107b73b72c7db839951e39b9432e9e6f115ee
@@ -7888,9 +7895,9 @@ cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H7044|entry_id=H7044|jelentes_s
 cella_hash	adat/bdb_szakaszok.tsv	strong=H7050|sorszam=2	d219fc7161efcc3b56dd210b66481d4f7f73fb27	feea1b84ffb37f2ee34907f957e09a95e057a3c3
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H7050|sorszam=2	d219fc7161efcc3b56dd210b66481d4f7f73fb27	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H7050|entry_id=H7050|jelentes_szam=sz2|mezo=forditas_hu	29636e2d29e64dca8d53b65c84650cc219f6c709	a688e770903a4c9934fdda8af12a53cd2bcb9a40
-cella_hash	adat/bdb_szakaszok.tsv	strong=H7054|sorszam=2	19c08811a13ebd5fcc19f964961865b1ccd0e16a	6287db1f1ebe52ceeeabce22c11a4f8cacf025f2
+cella_hash	adat/bdb_szakaszok.tsv	strong=H7054|sorszam=2	19c08811a13ebd5fcc19f964961865b1ccd0e16a	3be0654b7e70283d8e5e434caee62a19e655e24e
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H7054|sorszam=2	19c08811a13ebd5fcc19f964961865b1ccd0e16a	a szakasz új szövegéből
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H7054|entry_id=H7054|jelentes_szam=sz2|mezo=forditas_hu	62c862eb2f7f921c376b7677d006653b94872a79	34ce005370450fa4e0e2b8ce9dc4867f8ddc5f76
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H7054|entry_id=H7054|jelentes_szam=sz2|mezo=forditas_hu	62c862eb2f7f921c376b7677d006653b94872a79	16ac1f4313a2579b084eba6450bb2428d1fd8f2d
 cella_hash	adat/bdb_szakaszok.tsv	strong=H7068|sorszam=3	f813b6eed31946d44023bb0258864b4daba00e7e	53f742560030ef3a6b4a956af436374d1064176f
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H7068|sorszam=3	70089dcbd41f6fa216c8a6875e4b4d205c366bab	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H7068|entry_id=H7068|jelentes_szam=sz3|mezo=forditas_hu	a0509c113e9ab16318af64c25e76ca58f578942b	a6d376cd8293b17e77d58cb86b393e09ca3e9b0b
@@ -8175,13 +8182,12 @@ cella_hash	adat/bdb_szakaszok.tsv	strong=H7451|sorszam=16	9cad8c7b8fd5930c86826a
 cella_hash	adat/bdb_szakaszok.tsv	strong=H7451|sorszam=19	be50f07eac47c40e7d62a98b268273259b42b93d	eaf01e8bd26a650193c5a3e05a3a411c9f40068e
 cella_hash	adat/bdb_szakaszok.tsv	strong=H7451|sorszam=20	a35dbd21e0eea5d5a8b02fed6738b65f25d24a7e	8249456facf98799c30973980a90acd94f56a740
 cella_hash	adat/bdb_szakaszok.tsv	strong=H7451|sorszam=21	5f7fa25e5d6a3827e0915da2614a972b86517d50	e2a33fd3ec8e8a4d69c90be55a07d86ccb2a71a2
-cella_hash	adat/bdb_szakaszok.tsv	strong=H7451|sorszam=24	d4e068d191727f5b1112ea861eaebcc202032f01	b924b3b520ba7baaba8c29e70465eee901f8ea2e
 cella_hash	adat/bdb_szakaszok.tsv	strong=H7451|sorszam=26	df38c2b90146529d59b6cfbe4591b9ee8c1a07c3	1dcac4346ef581883ed72e7fcedc091d554d99f8
 cella_hash	adat/bdb_szakaszok.tsv	strong=H7452|sorszam=2	b526e3782d7d52134a028a9b56ea2be899a973b2	fb7cdb22307e17793b641695fe1fbd44c36d30b5
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H7452|sorszam=2	b526e3782d7d52134a028a9b56ea2be899a973b2	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H7452|entry_id=H7452|jelentes_szam=sz2|mezo=forditas_hu	630ffbcd1f7913a292a93b50b3aa4ba48990d537	1f28f6f14f774f9e22b353fc13162b772dbe1519
-cella_hash	adat/bdb_szakaszok.tsv	strong=H7453|sorszam=4	4e877bdca98c229f9ba1e95e08546ef5288b0016	a7a32179d064566f1fdfe6a18da788b3b9dbe321
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H7453|entry_id=H7453|jelentes_szam=teljes|mezo=forditas_hu	81551db66e24092640e40add8f4bd0b7a81afb8b	0c546bcbeca24d3e6b7c39d2c664e0ff0ba1f892
+cella_hash	adat/bdb_szakaszok.tsv	strong=H7453|sorszam=4	4e877bdca98c229f9ba1e95e08546ef5288b0016	805bd53ab982c97e47e5f100ad6c7f01c32a097e
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H7453|entry_id=H7453|jelentes_szam=teljes|mezo=forditas_hu	81551db66e24092640e40add8f4bd0b7a81afb8b	3a017b54a7dacf1a3e42473a36b2362056fb9111
 cella_hash	adat/bdb_szakaszok.tsv	strong=H7456|sorszam=4	72541b0f86234f663675b36e0fd5968a9b1daeb8	c3ae2d7a63d8222aadfa430688e53a1deb0f129a
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H7456|sorszam=4	d2419e05f6dba87cb043d8ded4a8ea3ee550d17d	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H7456|entry_id=H7456|jelentes_szam=sz4|mezo=forditas_hu	61151d2a1cb880f960d34fda57465662bb35389d	1fd2ff0a871a9fb10f0f210e0ff53ce4479763a6
@@ -8470,9 +8476,9 @@ cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H7892|entry_id=H7892|jelentes_s
 cella_hash	adat/bdb_szakaszok.tsv	strong=H7896|sorszam=6	8c390a57a44dd39b3b50e451a9bc196cb2f93ca3	5436ca38268b5007d5f22cf6759d10e75a751a78
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H7896|sorszam=6	ce68589f6dcce78c8b3f0816bd58f60fdf346b7d	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H7896|entry_id=H7896|jelentes_szam=sz6|mezo=forditas_hu	e312cd074866463cdbd25ed0c7dfbacefddc904e	57135936b2700335315af46d5e1735468a50e211
-cella_hash	adat/bdb_szakaszok.tsv	strong=H7896|sorszam=7	676f9dae300583f9561cb838d48bda8ae7dab647	2f3e6558137850160c7bdf73fe75bfe0146ddce9
+cella_hash	adat/bdb_szakaszok.tsv	strong=H7896|sorszam=7	676f9dae300583f9561cb838d48bda8ae7dab647	0f12c12ef4f291d176db54dd8bc3b0c36a509446
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H7896|sorszam=7	6765a1720d2f3000b7824958daa1093408025f8f	a szakasz új szövegéből
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H7896|entry_id=H7896|jelentes_szam=sz7|mezo=forditas_hu	3d1292ec8ef854cc873f60d4111147e0f0f94cb8	1fd7d3bedf01dc1139e4d9cd98b2d97c4f136bc8
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H7896|entry_id=H7896|jelentes_szam=sz7|mezo=forditas_hu	3d1292ec8ef854cc873f60d4111147e0f0f94cb8	8d646e4ddffc942ca94d9db477c86e18e7df3166
 cella_hash	adat/bdb_szakaszok.tsv	strong=H7896|sorszam=9	d0b9f6824773248f6edb0664434ab840a585c459	b7217393581a6e7804e1d2b0bed30d91e98473f6
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H7896|sorszam=9	8d935d892987bf61d2c0cdad893002beda8680e6	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H7896|entry_id=H7896|jelentes_szam=sz9|mezo=forditas_hu	ddb72dce94b5a6c3b736424a03ff5b5c0a2cc553	07d7876cb150699e413d376b4751951ef5863a67
@@ -8527,8 +8533,6 @@ cella_hash	adat/bdb_szakaszok.tsv	strong=H7961|sorszam=6	307c1fe3adaccd66ea6641c
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H7961|sorszam=6	fd31a22242c26b1bf07f437b7ac36678025d0548	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H7961|entry_id=H7961|jelentes_szam=sz6|mezo=forditas_hu	250a3e75ff3014962593cd352562a721e6568cff	786e4bfaba52eafc5b4896a9c69d7bfd9bf50fcf
 cella_hash	adat/bdb_szakaszok.tsv	strong=H7965|sorszam=5	9b60c5b8c21971a407c9d24444f86f0f39871c22	3aa1628379628d2f476aba23eabbe503f1733ff5
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H7965|entry_id=H7965|jelentes_szam=teljes|mezo=forditas_hu	b9ccb76cd28535a6c1a4cd40dac3bfc9220d55b3	9630fbc50b1f6e75bf1e0dacbbe37750c04e696b
-cella_hash	adat/bdb_szakaszok.tsv	strong=H7965|sorszam=6	51fa3ae3c088dc8f21aba2c793ae1d6d567664e8	72ca0c7f46698c352aef4aa7d6b3393c16003cd8
 cella_hash	adat/bdb_szakaszok.tsv	strong=H7965|sorszam=8	5f6b5bdec58f50833dfcef4ea86fb5b72d3db49c	8e2ce0a7519d3a47f8334b614150dbb2070963f3
 cella_hash	adat/bdb_szakaszok.tsv	strong=H7965|sorszam=9	fa9adb5d24124d9139dadf2d5f5155abd15e427f	6e6705b039dc50f8ec596545a34f25256cdf5ed3
 cella_hash	adat/bdb_szakaszok.tsv	strong=H7965|sorszam=10	fdea2a77abd2ba4aebf82146726196fe0fba01d1	6a109b65d80a6fc86c31b872196205cd7e8f4176
@@ -8565,11 +8569,11 @@ cella_hash	adat/bdb_szakaszok.tsv	strong=H8029|sorszam=2	12f7fd0bdb8326bc073de2b
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H8029|sorszam=2	12f7fd0bdb8326bc073de2b124e396a7bcbd9fc4	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H8029|entry_id=H8029|jelentes_szam=sz2|mezo=forditas_hu	247851402d93b4552eb680ea53393925acd12a19	2118a86200dbdd73ef21a609242552e04c8d293c
 cella_hash	adat/bdb_szakaszok.tsv	strong=H8033|sorszam=3	c4a17ff4b7306e30f3483c639d7e6b3ba4f68bf0	a1bb46b6c87ef8e7476da73afa954e8aa4988f6c
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H8033|entry_id=H8033|jelentes_szam=teljes|mezo=forditas_hu	17f5476b7f068f43287eefb4df904adf2bf23c83	29def8f7cbdeec12dc9652062cd19544267d6c71
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H8033|entry_id=H8033|jelentes_szam=teljes|mezo=forditas_hu	17f5476b7f068f43287eefb4df904adf2bf23c83	2cf93c1c977f720f4a009d92496b943293d55e91
 cella_hash	adat/bdb_szakaszok.tsv	strong=H8033|sorszam=4	dcaa438c3fa12c21ccec80e13dd356858411e660	5bdd70044ade2ccde488435da0687796f9a5198b
-cella_hash	adat/bdb_szakaszok.tsv	strong=H8033|sorszam=6	556f2692073cfa5f06da985c14ce8304e097860c	6f0f927433ac7de0439b7cd07d876181036e6772
-cella_hash	adat/bdb_szakaszok.tsv	strong=H8033|sorszam=9	d1dbde9f4adb09a5099dd7ac47508d4510ecfded	11726014194d6298a1caa530981072d994bce3e8
-cella_hash	adat/bdb_szakaszok.tsv	strong=H8033|sorszam=13	331891a8068bbdadee1e8271899d7e8f32c62eb2	b03a8d3102f3d753e745e19b23e60df8183cf575
+cella_hash	adat/bdb_szakaszok.tsv	strong=H8033|sorszam=6	556f2692073cfa5f06da985c14ce8304e097860c	2fd07cd328214a10a8f6cf20d153249159afeed4
+cella_hash	adat/bdb_szakaszok.tsv	strong=H8033|sorszam=9	d1dbde9f4adb09a5099dd7ac47508d4510ecfded	1af410e32cc86ebb2729f86b45e4367d9cc78189
+cella_hash	adat/bdb_szakaszok.tsv	strong=H8033|sorszam=13	331891a8068bbdadee1e8271899d7e8f32c62eb2	5fa6e78e0a1b73abca28d1f75f70a56d5bf889ca
 cella_hash	adat/bdb_szakaszok.tsv	strong=H8033|sorszam=14	18bc73088b98f7bcee7cbb8c32a9c295353bca11	efef14a96786810d169e360b4c8a7ee4c6c1e005
 cella_hash	adat/bdb_szakaszok.tsv	strong=H8034|sorszam=5	72d85303ac54ac157657044a6d3febf43068c7f8	e6557d3208c9672fb4b2a9481224b193e51281c8
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H8034|sorszam=5	Jób 30:3	Jób 30:8
@@ -8588,9 +8592,9 @@ cella_hash	adat/bdb_szakaszok.tsv	strong=H8057|sorszam=4	205c22af7696dcc94fcc0a0
 cella_hash	adat/bdb_szakaszok.tsv	strong=H8064|sorszam=5	203101b7dc039d2025bebea7178130d6d8f41fe8	18ffc89faab11c6977eee967f42c9dffa2985610
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H8064|sorszam=5	203101b7dc039d2025bebea7178130d6d8f41fe8	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H8064|entry_id=H8064|jelentes_szam=sz5|mezo=forditas_hu	87c43d2ccd1dff1e848b907931b0a89b5a67044c	9816b969273055ec2d069ae434334d134243cf68
-cella_hash	adat/bdb_szakaszok.tsv	strong=H8068|sorszam=4	f98a79261c9724aea8a5ef8f7afc7276e2845936	09e7c1cd0ceea91c226c5617799703c2fdd1cb0b
+cella_hash	adat/bdb_szakaszok.tsv	strong=H8068|sorszam=4	f98a79261c9724aea8a5ef8f7afc7276e2845936	fcdfee74caf2f73fe473a70d36d021e02435800e
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H8068|sorszam=4	a5ee4aed04e2312a55125431d517e4e26d1ec19f	a szakasz új szövegéből
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H8068|entry_id=H8068|jelentes_szam=sz4|mezo=forditas_hu	0e6ecdf1dd9ceea8df365510db0f6195c61e0d11	baaed584467e51d6b607da1d0e17f2ef75b95448
+cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H8068|entry_id=H8068|jelentes_szam=sz4|mezo=forditas_hu	0e6ecdf1dd9ceea8df365510db0f6195c61e0d11	95f20906b2bb019b48e8d083361ab1ef48fec600
 cella_hash	adat/bdb_szakaszok.tsv	strong=H8074|sorszam=6	36bac250c12db22fae8ded59a0b5e8234c963571	84d1d70c5cf0104cf02b1006c77b01e3758fc49d
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H8074|sorszam=6	36bac250c12db22fae8ded59a0b5e8234c963571	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H8074|entry_id=H8074|jelentes_szam=sz6|mezo=forditas_hu	5ac4c1603143aa43918ccd4ed9e283c40171b2df	9ed57aad8603ba190ed26777d46f8c75cdb01a54
@@ -8627,9 +8631,6 @@ cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H8136|entry_id=H8136|jelentes_s
 cella_hash	adat/bdb_szakaszok.tsv	strong=H8138|sorszam=5	1e92fc11bddbc2a31b5a741d280dda97cb0d97f4	e625ba14dc519ab97ca0cf09858f9e8088e55348
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H8138|sorszam=5	1d2f98c4b6077b282414e2050ed2cf41860aa048	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H8138|entry_id=H8138|jelentes_szam=sz5|mezo=forditas_hu	aae11b312f5a409d1ba0970c62349b7bfd350f43	f4e2aaaaf184fffcb3d926aa2f59ce162310bbc9
-cella_hash	adat/bdb_szakaszok.tsv	strong=H8138|sorszam=7	789956cfbbf11f26bd2de074054ab20f07a18c65	f2d6f844ec6154281848129955e80b1e0720a993
-forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H8138|sorszam=7	b29d875389aaf656e321d7126ca88783be96b83f	a szakasz új szövegéből
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H8138|entry_id=H8138|jelentes_szam=sz7|mezo=forditas_hu	13311718015125885c84a492c0f8625df3f496f8	5316a3b97c05dc7e74950dab6d6ebb6e0df18cf1
 cella_hash	adat/bdb_szakaszok.tsv	strong=H8138|sorszam=9	999ba64fa049264a3c7a0962de29933caefe762a	f1719daaeb888a2734c5d615fda8c326644fe88e
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H8138|sorszam=9	a3b162d6b2e06dea2df456a928be9e9b2d5aaf51	a szakasz új szövegéből
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H8138|entry_id=H8138|jelentes_szam=sz9|mezo=forditas_hu	425454896c59ad3aed1071885f982a77a03c181d	4d40f5aa2c80cdbe4dfd0a950f5c53cc1e7a7318
