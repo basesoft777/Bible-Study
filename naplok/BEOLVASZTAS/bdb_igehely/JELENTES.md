@@ -34,6 +34,12 @@ A lista 10 098 → 10 062: 36 sor kiesett, 8 új alakja változott, új sor ninc
 - **L2, H7126/3 („וקרב רחק דֿ” → „דֿ רחק וקרב”): a sor marad.** A rafe-s alakot a Sefaria szó szerint hozza (`6579f7b19d7953adaf78c73b2944f654.json`); a három hely név szerint a `nyitott_rafe.tsv`-ben áll, a teszt szabálya nem változott.
 - **`teszt_bdb_zaras.py`, a teljes hibahalmaz az alaphoz mérve** (`pirosak/zaras_uj_bukasok.tsv`; a 10 060-as és a 10 062-es listán azonos eredmény): az alapon 806, a beírt fán 1022 sor–kapu bukás, 216 új, 0 megszűnt; egyik se új címkehiba. Okuk: igehely 205, igehely és szórend 1, szórend 9, betűcsere 1. A kapu a javított magyart a javítatlan nyers forráshoz méri. A mai angol szakasszal mérve 212 eltűnik, 3 az alapon is bukik (H5046, H7230, H8104), 1 marad: H4853, ahol a magyar kiírja a könyvnevet („Jer 23:36”), mert előtte 2Kir áll, az angol csak a számot. Két hely, ahol a csere csak a magyarban áll: ez, és a H1768 kötőjele („כָּל־קֳבֵל”, két tanúval; az angol cella a régi alak, név szerint a `bdb_pr/nyitott_kotesek.tsv`-ben).
 
+**A folt által kivett javítósorok** (a beírt állapoton mérve): 41 kivett vagy igazított sor, 37 javítása benne áll a táblában, 4 javított alakja nem áll ott, de egyik hatás sem vész el:
+- H1330/2 (Jer 8:13 → Ámós 8:13), H1612/2 (Én 8:9 → 5Móz 8:9), H2389/5 (2Móz 31:11 → Jer 31:11): a javítósor célja volt téves; a lista két tanúval mást ír: Jer 18:13, Én 7:9, 2Móz 32:11.
+- H8415/9: a sor nem veszett el, a hibás alakja igazodott az új szórendhez; a megjelenített szöveg betűre azonos.
+
+A többi folt nem vesz ki javítósort; a `tilto_lekerult.patch` a tiltólistáról vesz le 38 sort, két tanúval.
+
 ## 2. Kihagyásjel (kapitányi döntés, 2026-12-25)
 A szórendcserék 122 sorban elhagyták vagy a szóba ragasztva vitték volna tovább a szótár kihagyásjelét („֗֗֗”, a Sefariában „…”). Mindben megmarad, a mai jellel, a Sefaria szerinti helyen: 88 sor géppel, 34 egyenként, indokkal (`kihagyas_kezi.tsv`, 17 angol hely a magyar párjával). Hely nélkül egy sem maradt. Négy helyen (H1598 5., H3772 27., H6951 7., H7786 3. szakasz, 8 sor) a jel a régi alakban is a szóba tapadt: levéve, a Sefaria szerinti helyre téve. További két helyen (H0413 14., H1980 21. szakasz) a jel a szavakba ragadt: ott a jelet is a szavak közé tettük. A `teszt_ki235.py` a teljes listán és cellánként is ellenőrzi, hogy jel nem vész el.
 
@@ -112,7 +118,7 @@ Teljes névsor soronként: `lap_erintett.tsv` és `lap_nyitott.tsv`. Zárójelbe
 
 **A foltok a gyűjtőág `df536849d` fején** is illenek, sorban, mind az öt.
 
-**Zárólista:** a javított eszközzel (gyűjtőág `df536849d`) a záró commiton fut; az eredménye külön commitban kerül ide.
+**Zárólista:** az első teljes futás (`46d5fdce7`) egy saját hibát talált (E49: a H8415/9 igazított javítósora ok nélkül), ez javítva; a megismételt futás erre a commitra megy, a besorolás külön commitban kerül ide.
 
 **Kiadás utáni tételek:** (1) az `eredet` pótlása a beolvasztó javításával (`eredet_kovetendo` csak akkor ír, ha az oszlop az alapban még nincs meg); a már `javitott:` jelű 2459 átírt szakasz sem kap új osztályt, és a `szorend`, `igehely`, `betucsere` név hiányzik a `SEMA.md` `eredet`-listájából. (2) H6471 8. szakasz (4. pont).
 
