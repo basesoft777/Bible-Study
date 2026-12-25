@@ -11,7 +11,8 @@ Gazda: claude-opus-5-6. Éles adattáblát nem írtam; a csere-sorok külön lis
 ## 1. A takarítás nyoma
 - A generálás a lap mellé `<ID>_takaritas.tsv` fájlt ír: szó, szótár, szakasz, ok, a törölt jel, ami maradt, és a környezet két oldalról. A futás kiírja a darabszámot okonként.
 - **Öt ok:** `kieses` (üres zárójel, magában álló vagy szóközzel elválasztott kettőzés), `irasirany` (héber szóra tapadó „,,”, „,)”, „;;”), `eldontetlen` (nem héber szóra tapadó jel), `szokoz`, `jel` (kódjel, kapcsos hasábjel).
-- **A lap szövege nem változik:** a régi és az új takarítás 105 266 bekezdésen (minden cella, irányjellel és anélkül) betűre azonos; 1244 helyen mindkettő ugyanazzal a hibával áll meg.
+- **A lap szövege nem változik:** a HAMART-001 és az ISTENTISZT-001 lapja és melléklete az alappal bájtra azonos. A régi és az új takarítás 105 266 bekezdésen (minden cella, irányjellel és anélkül) betűre azonos; 1244 helyen mindkettő ugyanazzal a hibával áll meg.
+- **A két lapon** a nyom 2 kiesésre utaló törlést mutat (G1941 5. pont, H8034 fej), mindkettőt az ISTENTISZT-lapon; a HAMART-lapon egyet sem.
 - **A nyom hiánytalan:** a törlésekből mind az 1685 cella takarított szövege előáll.
 - **Az `irasirany` osztály igazolása** a `BDB.lexicon` helyes sorrendű szövegén: 667 törlésből 592 hely vethető össze, ebből 564 igazolt, 2 ellenpélda (H6798, H8638: ott a tanúban is üres hely áll), a többi géppel nem dőlt el.
 
@@ -34,10 +35,12 @@ Tanúk: `DictBDB.json` (a tábla forrása), `BDB.lexicon` és a Sefaria BDB-szö
 | H2403/15 | nem | „8:16-17, 9:10-11,)”: a két tanúban „8:16, 17; 9:10, 11)”; igehely nem hiányzik, a vessző fölösleges | a C nyitott listáján; jel nem kell |
 | H7451/9 | nem | „יטב טוב,)”: a tanúkban „טוב, יטב)” | a C nyitott listáján; jel nem kell |
 
+**A H2403/15 és a H7451/9 a HAMART-lapon nem látszik:** mindkét szakasz összecsukva áll, a lap csak az első tagmondatát idézi. A kiadott lapon tehát csak az ISTENTISZT-lap négy helye érintett.
+
 A magyar cellákban a kettőzés az angolból öröklődött: a „,)” alak a kapitány mintájában nem szerepelt, a H8034/7 angol megfelelője pedig a 9. sorban van: a „(see קרא 2c)” utalásnál hamis szakaszhatár vágja el az angolt, a magyar egyben maradt (a szakaszoló szál tárgya).
 
 ## 3. A csere-sorok próbája
-`scope=eldobható klón, a gyűjtőág 43711bf17 | forras=beolvaszt.py beolvaszt/hash, hibaok_szamlalo.py, folt_szamlalo.py, bdb_vers_jelentes.py, lapgen_gyors_proba.py | ts=2026-12-24`
+`scope=eldobható klón, a gyűjtőág 43711bf17; a tanúkapu a 33dca8599 beolvasztójával is, azonos eredménnyel | forras=beolvaszt.py beolvaszt/hash, hibaok_szamlalo.py, folt_szamlalo.py, bdb_vers_jelentes.py, lapgen_gyors_proba.py | ts=2026-12-24`
 
 | Sor | Tanúkapu | BDB-IRASJEL-MARADEK | THAYER-ZAROJEL-SZETES | Egyéb |
 |---|---|---|---|---|
@@ -76,4 +79,7 @@ A magyar cellákban a kettőzés az angolból öröklődött: a „,)” alak a 
 - **Talált hiba, nem javítva (lapszöveg-döntés):** a „;)” → „)” szabály a görög kérdőjelet is törli, 10 helyen (pl. G3767 sz4 „τί οὖν σύ;)”); a két lapon nincs ilyen.
 
 ## 7. Futások
-FUTASOK
+- **Zöld:** az új `TakaritasNyoma` 6 tesztje; a lapgen öt érintett tesztfájljának 139 tesztjéből 136 (2 kihagyva).
+- **Bukik:** `teszt_bemenet` `test_a_mai_pillanatkepek_atmennek` (a várt 8 forrás helyett 7); az alapon mért eredmény alább
+- **E2–E39:** egyetlen hiba az E56 F1 (elavult lapszintű mérés), várt.
+- **Nem futott:** a teljes lapgen-tesztsor, a teljes helyi kapu, a kiadási módú generálás, független ellenőrzés; a `teszt_bdb_strong_potlas.py` tiltott.
