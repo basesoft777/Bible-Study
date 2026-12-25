@@ -1,4 +1,4 @@
-"""vak_iteletek.py — a kiértékelt vak lapok (`vak/eredmeny_jel*.tsv`) ítéletei egy helyen. A kulcs (kulcs, elofordulas, régi, új),
+"""vak_iteletek.py — a kiértékelt vak lapok (`vak/eredmeny_jel*.tsv`, `vak/eredmeny_x11.tsv`) ítéletei egy helyen. A kulcs (kulcs, elofordulas, régi, új),
 és az ítélet csak azonos környezetű helyre érvényes (a cella azóta változhatott). A kontroll nem számít."""
 import glob
 import os
@@ -19,7 +19,7 @@ def iteletek():
         d = dict(zip(sorok[0], x))
         regi[(d['kulcs'], d['elofordulas'], d['regi'], d['uj'])] = d['kornyezet']
     ki = {}
-    for f in sorted(glob.glob(os.path.join(ITT, 'vak', 'eredmeny_jel*.tsv'))):
+    for f in sorted(glob.glob(os.path.join(ITT, 'vak', 'eredmeny_jel*.tsv')) + glob.glob(os.path.join(ITT, 'vak', 'eredmeny_x11.tsv'))):
         for x in szotarak(ITT, f):
             if x['kontroll'] == 'igen':
                 continue
