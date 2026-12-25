@@ -6,29 +6,33 @@
 - Környezet: `PARDES_TANU_BDB=/home/biblialex/tanu_archivum/pardes_tanu/bdb/api`, `KI235_SCRATCH=<saját mappa a repón kívül>`, `KI235_TS=<nap>`, `KI235_ALAP=<a munkafa>` (enélkül a `teszt_ki235.py` f tétele `FileNotFoundError`-ral bukik).
 - Éles táblába írás nincs, lapgenerálás nincs, merge nincs. Nehéz futás: `python3 eszkozok/gepsor.py futtat --leiras "…" -- …`. Lemez: 4 GB szabad hely alá ne menj.
 
-## Hol tart a KI23.5 (2026-12-25, a lista lezárása)
-**A hat hátralévő pontból öt kész, a próbabeírás zöld; a zárólista összesítője még BUKOTT.** Számok, névsorok, a leletek besorolása: `JELENTES.md`.
-- Lista: `csere/ki23_5.tsv`, 10 098 csere; nyitott 338 (`nyitott.tsv`). Sorrend új cserénél: `valtozas.py` → `csere_ir.py` (maga futtatja a `regi_proba_meres.py`-t, és kétszer épít, ha nem mérhető sor van) → `igehely.py` → `folt_ir.py`, `tilto_folt.py` → commit → próba.
-- Kihagyásjel: `kihagyas.py`, egyenkénti helyek a `kihagyas_kezi.tsv`-ben. Két tanús kézi csere: `kezi_potlas.tsv`; a felülírt gépi nyitott sor régi alakja a `nyitott_kezi.tsv` `valtja` oszlopában.
-- Zárt tanú: `BDB_VERS_IGEHELY_HU`, 54 sor (a kapitány döntése; `folt_ir.py` `ZART_TANUK`).
+## Hol tart a KI23.5 (2026-12-25, 14:30; a zárás folyamatban)
+**A kapitány címe: `local_28fae41c-5fad-4b58-8b45-c69e8c334072`.** Az ág, a munkafa és a `j5/proba9/klon` a miénk. Döntések: `~/.pardes/briefek/KI23_5_dontesek.md`, az utolsó szakasz a legfrissebb.
 
-**Hátra van:**
-1. Öt közös tesztfájl várt értéke a beírással elavul (`JELENTES.md` 6.): foltként írandó át, soronként megnézve, hogy a régi érték tényleg a hibás szöveget várja.
-2. A négy szám 18, a korábbi magyarázatban nem szereplő piros sora és a minőségőr számai az alaphoz mérve.
-3. A gyors kapu két bukott lépésének oka (F244, E2–E39).
-4. A H6471 8. szakasz betűhibája két tanúval javítható (Sefaria, Neh 6:5).
-5. Független Opus-kör az új sorokra.
+**1. A lista két ponton nyílt meg (kapitányi döntés); más sora nem változhat:**
+- H6951 7. szakasz: a kihagyásjel a Sefaria szerinti helyére; ugyanez a minta a teljes listán géppel keresve. Mérés: `kihagyas_tapadt.tsv`.
+- Ellentmondó tanúvers: a sor kiesik és névvel nyitott, ha a megnevezett versben ugyanazok a szavak más sorrendben állnak. Mérés: `ellentmondas.py`, `ellentmondas.tsv`. **80-nál több hely, vagy a négy lap szava: megállás, kérdés a kapitánynak.**
+- Sorrend utána: generátor javítása → `valtozas.py` → `csere_ir.py` → `igehely.py` → `folt_ir.py`, `tilto_folt.py` → `teszt_ki235.py`, `teszt_igehely.py` → commit → próbabeírás. Az új darabszám az új kötött szám.
 
-**Próba:** `python3 proba.py <munkafa>` `KI235_SCRATCH=~/.pardes/ki23_5/utod/j5` mellett a meglévő klónt állítja vissza, újat nem készít; 4 GB alatt megáll. A klón most a 10 098-as lista beírt állapota: ez a KI23.7 bemenete. Mielőtt írsz bele, nézd meg, nem olvassa-e a KI23.7 `kis_proba.py`-ja.
+**2. Az öt közös teszt foltja:** `folt/tesztek_varthato.patch`, soronkénti igazolás `folt/tesztek_varthato_igazolas.tsv` (193 tétel). A lista változása után újra kell mérni. Nyitott leletek:
+- **L1, `teszt_bont.py` piros:** a beírás nem frissíti a `bdb_szakaszok.tsv` `eredet` mezőjét (856 átírt szakasz `nyers` jelű marad). Ok: a `beolvaszt.py` `eredet_kovetendo` csak akkor ír, ha az alapban még nincs ilyen oszlop. Kódjavítás kell, a beolvasztó közös fájl.
+- **L2, `teszt_bdb_egyreteg.py` piros:** H7126 3. szakasz, a „דֿ רחק וקרב” rafe-ját a régi szabály kötőjelnek olvasná; tanú nem igazolja.
+- **D1:** H5462 „Préd 12:14” → „12:4” két tanúval javul, a DT1166/DT1202 viszont névvel nyitottnak mondta. **D2:** H5057 „1Krón 12:28” visszafordítja a KI23.9 „12:27”-ét.
+- A `teszt_bdb_zaras.py` 6 tétele az alapon is bukik; az első bukás mögött a lista 217 új sor–kapu bukást hoz (a javított magyar hivatkozás és a javítatlan angol forrás eltérése lehet az ok, soronként nincs ellenőrizve).
+- A `zarolista.py` `LANCOK['bdb_igehely']['lepesek']` listájába kell a `('folt', 'folt/tesztek_varthato.patch')` lépés; az eszközt a kapitány javíttatja.
 
-## KI23.7: mi kész, mi van hátra
-- **„[…]” jel:** vak minta lezárva (`bdb_jel/vak/MERES_kieses2.md`: valódi 112/112, a kontrollok ismétlése mind elutasítva). Lista: `kieses_csere.py`; a mostani `csere/kieses_*.tsv` a proba8-állapoté, a végső állapoton újrafut. Kapufolt: `folt/kieses_kapu.patch` (a `KIESES_LISTA_SHA1` a végső futás után a foltban átírandó). A hét jel nélküli cella név szerint nyitva, a négy lapra egy sem esik.
-- **Rövidítőjelek:** `jel_csere.py` a kapu saját szabályával számol; a próbán 17 427 sor, 0 elutasított, 4013 nyitott (a négy lapra 296). Kapitányi szabályok: egy lánc; kötött mintasor; G0 csak soronkénti ítélettel; geresre ható saját tartalmi csere mezőjébe jel nem mehet. A négy lapra eső nyitott sorokat a kapitánynak név szerint meg kell írni.
-- **Kérdéses 539 hely (X11):** a KI23.5 szórendcseréje a szomszéd jelet már rendbe tette, ezért ma írhatónak számít. Külön vak minta kell (angol 50, magyar 50, 98%); bukás esetén nyitva.
-- **A lánc egy paranccsal** (a KI23.5-tel beírt klónon; 60–90 perc, induláskor 10 GB szabad hely; egyben még nem futott végig, a kivételek és az átváltás lépése az új alapon nem próbált):
-  `python3 eszkozok/gepsor.py futtat --leiras "KI23.7 végső" -- bash naplok/BEOLVASZTAS/bdb_jel/ujrafuttat.sh <beírt klón> <üres mappa a repón kívül>`
-- Utána: Opus-kör a KI23.7 és a „[…]” listára, a négy szám, a minőségőr, a #1515 zárólistája a javított eszközzel, `JELENTES.md` mindkét mappában, `lap_nyitott.py` újrafuttatása.
-- Nyitva: H6307 sz3 magyar „arab […]” (a hamis jel párja-e), H8130 sz2 korábbi etióp jele rossz helyen, H6808 sz2 magyar, H5265 sz10.
+**3. Piros tételek okai:** `pirosak/pirosak_10098.tsv` (25 új sor, egyik sem a lista hibája), `pirosak/minoseg_kulonbseg.tsv`, `zaro/gyors_kapu.md`, `zaro/zarolista_szamhiba.md` (helyesen H4671/2 és H8382/4). Hátra a mi oldalunkon:
+- `kieg_m2.tsv` a saját `szotar_hu_javitas.patch` 42 új kulcsához, a `bdb_pr/kieg_m2.tsv` mintájára.
+- E9: a tíz `vak/kerdoiv_*.md` 20 sora elé `> ` (sorszámok: `zaro/gyors_kapu.md`).
+
+**4. Zárás:** próbabeírás; a gyűjtőág mai fejéről vett zárólista teljes futása a záró commiton (futtató minta új klón nélkül: `~/.pardes/ki23_5/utod2/eszk/zaro_fut.py`, `proba_lanc.sh`); a 19, az alapon is ugyanígy bukó teszt név szerint a jelentésbe (`~/.pardes/ki23_5/utod2/naplo/z.log`, „az alapon pontosan ugyanez bukik”); `JELENTES.md`; „KÉSZ (241 KI23.5)” az új fejjel. A H6471 8. szakasza névvel nyitott, kiadás utánra.
+
+**Az alap hibái, amelyek a listától függetlenül maradnak:** H3701/15 („v.12:17” átváltatlan), H5782/10 („<Bible:Psa 78:38>” látszik), H4136/9 (fordított rend), H1598/5 (kihagyásjel a szó belsejében).
+
+**Próba:** `python3 proba.py <munkafa>` `KI235_SCRATCH=~/.pardes/ki23_5/utod/j5` mellett a meglévő klónt állítja vissza, újat nem készít; 4 GB alatt megáll. A klón most a régi, 10 098-as lista beírt állapota.
+
+## KI23.7
+Érvényes átadó: `claude/f241-ki23-7-szal` ág, `naplok/BEOLVASZTAS/bdb_jel/ATADO.md`.
 
 ## A négy szám és a minőségőr (a 9694-es listán mérve)
 198 piros kiírás soronként: 193 mérési korlát, 2 a lista hiánya (H1624 javítva, H8313 sz5 nyitva), 3 nem eldönthető (`pirosak/pirosak.tsv`). H2398: a cikk jelöletlen héber számot ír, az átváltás után újramérendő. H6903: a rövidítőjel helye az olvasóban szemmel nézendő. Minőségőr: M1 két helye a `kieg_m1.tsv`-ben megokolva; M2, M4, M5 a lista előtt is hibás volt, a miénk hozzátesz (7 kulcs, 1 vak minta, 4728 kulcs); a Macula ellen szóló 179 szópár mind jó (`pirosak/m5_itelet.tsv`).
