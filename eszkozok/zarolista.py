@@ -32,6 +32,7 @@ A B lánc jegyzéksorát (`beolvaszt.py lenyomat --csere`) csak a próbamásolat
 tétel ezt kiírja. A `bdb_jel` lépései a C szál `ujrafuttat.sh`-ja szerint állnak, végigfuttatva még nem voltak.
 """
 import argparse
+import ast
 import collections
 import concurrent.futures
 import difflib
@@ -576,7 +577,7 @@ def minden_teszt(gyoker):
     ki = []
     for g in ('eszkozok', 'naplok/BEOLVASZTAS'):
         ki += glob.glob(os.path.join(gyoker, *g.split('/'), '**', 'teszt_*.py'), recursive=True)
-    return sorted(os.path.relpath(u, gyoker).replace('\\', '/') for u in ki)
+    return sorted(os.path.relpath(u, gyoker).replace('\\', '/') for u in ki if not u.endswith('_seged.py'))     # a segédmodul nem teszt
 
 
 def tabla_toke(rel):
@@ -616,6 +617,21 @@ def teszt_parancs(t, forras):
     return ['-m', 'unittest', t]
 
 
+def nem_futo_teszt(forras):
+    """Miért nem bizonyít semmit egy 0 kóddal, `Ran N tests` nélkül lefutott tesztfájl; None, ha állít, és a tesztjeit hívja is."""
+    fa = ast.parse(forras)
+    if any(isinstance(x, ast.ClassDef) and any('TestCase' in ast.dump(b) for b in x.bases) for x in ast.walk(fa)):
+        return 'TestCase-osztály van, de egy teszt sem futott'
+    nevek = {x.id for x in ast.walk(fa) if isinstance(x, ast.Name)}
+    if not nevek & {'globals', 'vars', 'dir', 'locals', 'getmembers'}:          # a neveket maga felsoroló futtató mindet eléri
+        nem = [x.name for x in fa.body if isinstance(x, ast.FunctionDef) and x.name.startswith('test') and x.name not in nevek]
+        if nem:
+            return 'a tesztfüggvényt semmi nem hívja: ' + ', '.join(nem[:5])
+    if not any(isinstance(x, (ast.Assert, ast.Raise)) or isinstance(x, ast.Attribute) and x.attr == 'exit' for x in ast.walk(fa)):
+        return 'a szkript nem állít semmit'
+    return None
+
+
 def bukasjelek(ki):
     """A bukó tesztek neve és az utolsó hibasoruk: ez a kivétel pontos azonosítója."""
     jelek = []
@@ -649,10 +665,9 @@ def teszt_futas(gyoker, t):
         if n - kihagyott < 1:
             return NEM_MERHETO, '%d teszt, ebből kihagyva %d: egy sem futott' % (n, kihagyott), ()
         return ATMENT, '%d teszt%s' % (n, ', KIHAGYVA %d' % kihagyott if kihagyott else ''), ()
-    if argv == [t] and 'assert' not in forras and not ki.strip():
-        return NEM_MERHETO, 'a szkript nem állít és nem ír ki semmit', ()
-    if '__main__' not in forras and re.search(r'(?m)^def test_', forras):
-        return NEM_MERHETO, 'a tesztfüggvényeket semmi nem hívja', ()
+    baj = nem_futo_teszt(forras)
+    if baj:
+        return NEM_MERHETO, baj, ()
     return ATMENT, 'szkript: %s' % utolso(ki)[:80], ()
 
 

@@ -419,6 +419,19 @@ class Egyseg(unittest.TestCase):
                     if ki == ismert:
                         self.assertEqual(jelek, ('ismert helyi: T.test_a', 'ismert helyi: T.test_b'))
 
+    def test_nem_futo_teszt(self):
+        """U7: a 0 kód és a kiírt szöveg magában nem bizonyíték."""
+        fo = "if __name__ == '__main__':\n    "
+        for forras, jo in (('def test_a():\n    assert False\n' + fo + "print('kész')\n", False),
+                           ('def test_a():\n    assert True\n' + fo + "test_a()\n    print('kész')\n", True),
+                           ('def test_a():\n    assert True\ndef test_b():\n    assert False\n' + fo + "test_a()\n    print('kész')\n", False),
+                           ("def test_a():\n    assert True\nfor n, f in list(globals().items()):\n    if n[:5] == 'test_':\n        f()\nprint('kész')\n", True),
+                           ('import unittest\nclass T(unittest.TestCase):\n    def test_a(self):\n        self.fail()\n' + fo + "print('kész')\n", False),
+                           ("print('kész')\n", False), ("assert 1\nprint('OK')\n", True), ("import sys\nprint('OK')\nsys.exit(0)\n", True)):
+            with self.subTest(forras), tempfile.TemporaryDirectory() as d:
+                ir(d, 'eszkozok/teszt_x.py', forras)
+                self.assertEqual(Z.teszt_futas(d, 'eszkozok/teszt_x.py')[0], Z.ATMENT if jo else Z.NEM_MERHETO)
+
     def test_bdb_romlas(self):
         o = Z.osszevet_modul(Z.ROOT)
 
