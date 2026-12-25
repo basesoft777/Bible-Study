@@ -287,6 +287,12 @@ class Kulcsok(unittest.TestCase):
         self.assertEqual(L.beta_unicode('w)/|kt(e)iron'), 'ᾤκτ(ε)ιρον')
         self.assertEqual(L.beta_unicode('ka\\(t) ta\\'), 'κὰ(τ) τὰ')
 
+    def test_jeloletlen_beta_szamjel(self):
+        """KI23.3: a fejezetszám utáni jelöletlen beta-számjel (G1735); a római szám, a törtvonalas alak nem."""
+        self.assertEqual(L.tisztit(L.szocikk_szoveg('<biblScope>5.92</biblScope> </bibl></cit>.a/, 96')), '5.92.ά, 96')
+        for marad in ('1.ii/iii', '2.(iv/v', '3.a/nti', '4.i/ii', 'a/'):
+            self.assertEqual(L.szocikk_szoveg(marad), marad)
+
     def test_beta_unicode(self):
         self.assertEqual(L.beta_unicode('e)pikale/w'), 'ἐπικαλέω')
         self.assertEqual(L.beta_unicode('*)/efesos'), 'Ἔφεσος')

@@ -1,0 +1,44 @@
+diff --git a/adat/SEMA.md b/adat/SEMA.md
+index 1b6a1395a..e4690c213 100644
+--- a/adat/SEMA.md
++++ b/adat/SEMA.md
+@@ -2737,8 +2737,11 @@ csomagjának változáslistájába kerülnek.
+ ### 2.75 `lsj_forras_javitas.tsv` — az LSJ pótszöveg-soraihoz rendelt döntés (F0.43, 2026-11-24)
+ 
+ A `konkordancia/LSJ_teljes.tsv` az Eliran Wong-modulból származik; a mérés (`naplok/LSJ_HIBAOSZTALYOK_2026-11-24.md`) szerint
+-942 sora nem LSJ-szöveg, hanem a modul készítőjének pótszövege (név-helyőrző, Strong-mondat, nyelvtani megjegyzés). A nyers
+-tábla érintetlen marad (kimeneti csere nincs); ez a tábla Strong-számonként döntést rögzít, az `lsj` tábla építésekor
++942 sora a beírás előtt nem LSJ-szöveg volt, hanem a modul készítőjének pótszövege (név-helyőrző, Strong-mondat, nyelvtani
++megjegyzés). A 241 KI23.3 beírása óta a nyers tábla cellái részben javítottak: 252 szócikk a Perseus-LSJ szövegét kapta (13 cellában a forrás hibás előtagja, egyben hiányzó szóköze javítva, DT-F241kac), 646
++helykitöltő cella üres (visszavonható naplók: `naplok/BEOLVASZTAS/lsj/`, `lsj_uritett/`); a többi cella a modul szövege. Ez a
++tábla Strong-számonként döntést rögzít (a beírt cellák sora is megmarad: a `jelzes` és a döntés innen jön), az `lsj` tábla
++építésekor
+ (`eszkozok/sqlite_epit.py`) alkalmazódik (a `nincs_szocikk` sor üres szöveggel marad az `lsj` táblában: az olvasó így tudja, hogy döntött sor), külön db-tábla nem lesz belőle. A tábla a `eszkozok/lsj_forras_javit.py --keszit`
+ kimenete, a kézi kizárásokat a szkript `KEZI_KIZART` és `KEZI_ELFOGADOTT` listája rögzíti.
+ 
+@@ -2747,7 +2750,7 @@ kimenete, a kézi kizárásokat a szkript `KEZI_KIZART` és `KEZI_ELFOGADOTT` li
+ | `strong` | `G####` (a nyers tábla `Strong_padded` oszlopa); kulcs |
+ | `tipus` | `perseus_csere`: a Strong lemmájával azonos kulcsú Perseus-LSJ-szócikk szövege kerül a szócikk helyére; `perseus_szulo`: a szónak (határozó, ragozott vagy összetett alak) nincs önálló szócikke, a szülőszócikk szövege kerül a helyére, a `jelzes` mondattal elöl; `nincs_szocikk`: az olvasó nem mutat szöveget, hanem azt mondja, hogy az LSJ-ben nincs megfelelő szócikk |
+ | `osztaly` | a #864 mérés osztálya (`naplok/LSJ_HIBAOSZTALYOK_2026-11-24_strongok.tsv`): `A1_…`–`A5_…` (pótszöveg, F0.43), `B1_…`–`B3_…`, `V_vizsgalando` (téves kötés, F0.44) |
+-| `modul_hash` | a nyers modul-szöveg SHA-256-jának első 16 jegye: ha a nyers sor megváltozik, az építés megáll |
++| `modul_hash` | a nyers tábla cellájának SHA-256-ából az első 16 jegy (a modul szövege; a KI23.3 által beírt sornál a beírt szöveg, a kiürítettnél az üres szöveg lenyomata): ha a nyers sor megváltozik, az építés megáll |
+ | `perseus_kulcs`, `perseus_azonosito` | a Perseus-szócikk kulcsa és `fájl#azonosító`-ja (a `perseus_*` sorokban); homográfoknál `;`-vel |
+ | `modszer` | `gepi_lemma_egyezes` (pontos, ékezettel egyező lemma), `kezi_lemma_valtozat` (kézzel elfogadott írásmód-változat), `gepi_nincs_lemma_egyezes`, `gepi_csonka_szocikk` (a Perseus-forrás csonka), `kezi_kizaras` (a lemma egyezik, de más szó vagy más személy szócikke); a 2. osztály soraiban a szerkesztői döntés (`naplok/LSJ_B_DONTESEK_2026-11-24.tsv`): `dontes_pontos`, `dontes_szulo`, `dontes_nincs` |
+ | `szoveg` | a Perseus-szöveg (`perseus_csere`, `perseus_szulo`): CC BY-SA 4.0, Perseus Digital Library; módosítás: a jelölés eltávolítása és a szóközök az írásjelek körül |
+diff --git a/eszkozok/karoli_kh_szuro.py b/eszkozok/karoli_kh_szuro.py
+index f5cc30d46..6154eaa99 100644
+--- a/eszkozok/karoli_kh_szuro.py
++++ b/eszkozok/karoli_kh_szuro.py
+@@ -3,8 +3,10 @@
+ """
+ karoli_kh_szuro.py -- a Károli-KH fogyasztók közös szűrője (N-F156a, DT-F156q; F177-től a javított táblából).
+ 
+-A `konkordancia/Karoli_kereszthivatkozasok.tsv` a forráshoz hű (nyers) tábla, de a forrásverseinek egy része másik vers
+-listáját hordozta (N-F156a). Az F177 óta a MEK 00161 kiadással mint második tanúval összevetett, háromszintű
++A `konkordancia/Karoli_kereszthivatkozasok.tsv` a 241 KI23.3 óta nem a forráshoz hű (nyers) tábla: a nem megerősített és a
++kettőzött sorok törölve, a csak a MEK-ben álló megerősített sorok beszúrva (visszavonható napló:
++`naplok/BEOLVASZTAS/karoli_kh/`). A nyers HunKar-tábla git-objektum (`karoli_kh_mek.HUNKAR_BLOB`); forrásverseinek egy része
++másik vers listáját hordozta (N-F156a). Az F177 óta a MEK 00161 kiadással mint második tanúval összevetett, háromszintű
+ `konkordancia/Karoli_KH_javitott.tsv` az irányadó: a fogyasztók ezen a modulon át csak a `megerositett` szintű sort
+ veszik át; a `kiesik` és a `jelolt` nem jut a lapra / az indexbe (a `jelolt` a jelöltlistán marad).
+ 

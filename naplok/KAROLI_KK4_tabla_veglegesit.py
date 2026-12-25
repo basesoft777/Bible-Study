@@ -1,3 +1,9 @@
+"""KK4: a Károli-versmegfeleltetés táblájának összeállítása a KK1b tervezetből, az F91- és az F117/F146-javítással.
+
+A konkordancia/Karoli_versmegfeleltetes.tsv kanonikus adat (KI23.3, 2026-12-23): ez a generátor többé nem írhatja, a
+javítás csak csere-naplóval történik. Más célfájl a KK4_KIMENET környezeti változóval adható meg; ott a
+versmegf_javitas őre dönt.
+"""
 import sys
 import hashlib
 import os
@@ -6,6 +12,24 @@ if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
 if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
+
+KANONIKUS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "konkordancia", "Karoli_versmegfeleltetes.tsv")
+out_path = os.environ.get("KK4_KIMENET", "konkordancia/Karoli_versmegfeleltetes.tsv")
+
+
+def kanonikus_cel(ut):
+    """Igaz, ha a feloldott, abszolút út a kanonikus tábla (ebben vagy másik munkapéldányban)."""
+    cel = os.path.realpath(ut)
+    if os.path.exists(cel) and os.path.exists(KANONIKUS) and os.path.samefile(cel, KANONIKUS):
+        return True
+    vege = os.path.join(os.path.basename(os.path.dirname(cel)), os.path.basename(cel))
+    return os.path.normcase(vege) == os.path.normcase(os.path.join("konkordancia", "Karoli_versmegfeleltetes.tsv"))
+
+
+if kanonikus_cel(out_path):
+    sys.exit("KK4: MEGÁLLT, semmi nem íródott. A cél (%s) a kanonikus versmegfeleltetési tábla; ez kanonikus adat, "
+             "javítani csak csere-naplóval szabad (minta: naplok/BEOLVASZTAS/versszam/versszam_naplo.py). Próbafuttatás "
+             "más célfájlra: KK4_KIMENET=<út>." % os.path.realpath(out_path))
 
 LXX_MORPH_COMMIT = "c91f6b1e8fb3ba37df701e6ae31f675ace71a2b2"
 VERSE_PAIRS_SHA256 = "3a91c571f1f32545f78397a256fdfa5124bcbcbc42902411a8a93209dcb2e985"
@@ -45,7 +69,6 @@ for igehely_karoli, sorok in sorted(rows_by_karoli.items()):
         final_rows.append((igehely_karoli,) + sorok[0])
         osszevont.append((igehely_karoli, "VARATLAN_TOBBSOR_NEM_KEZI", len(sorok)))
 
-out_path = os.environ.get("KK4_KIMENET", "konkordancia/Karoli_versmegfeleltetes.tsv")
 fejlec = [
     "# GENERÁLT: naplok/KAROLI_KK4_tabla_veglegesit.py — kézzel nem szerkesztendő.",
     f"# forras: lxx-morph@{LXX_MORPH_COMMIT} (verse_pairs.jsonl, TVTMS-alapu MT-KJV kulcs, CC BY 4.0) "

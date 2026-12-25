@@ -1,0 +1,80 @@
+diff --git a/eszkozok/lapgen/tesztek/teszt_kereszthiv.py b/eszkozok/lapgen/tesztek/teszt_kereszthiv.py
+index b74c5b8df..b965c5eee 100644
+--- a/eszkozok/lapgen/tesztek/teszt_kereszthiv.py
++++ b/eszkozok/lapgen/tesztek/teszt_kereszthiv.py
+@@ -2,7 +2,9 @@
+ szerkezete, az indoklás kapuja és a címke-ismétlés szabálya.
+ 
+ A HAMART-001 mai lapjának 6. szakasza: a motívum 49 helyéből 25 ad utalást (összesen 120); 6 hely több versre terjed;
+-5 hely 8 Károli-utalása nem megerősített. A Minősítés: 5 pár, 6 érintett hely, 99 vizsgált hely (mind elutasítva).
++a Károli-KH beírása (241 KI23.3) óta a nyers tábla csak megerősített sort tart, ezért a valós adaton nincs kihagyott
++utalás; a kihagyás útvonalát a `KhKihagyas` méri szintetikus adaton. A Minősítés: 5 pár, 6 érintett hely, 99 vizsgált hely
++(mind elutasítva).
+ """
+ import datetime
+ import os
+@@ -71,8 +73,8 @@ class Szamok(unittest.TestCase):
+         self.assertEqual((m.n, len(m.helyek), m.osszes), (49, 25, 120))
+         self.assertEqual([h.kod for h in m.nem_vizsgalhato],
+                          ['1Móz 4:10-11', 'Ézs 24:5-6', 'Hós 4:1-3', 'Sof 1:2-3', 'Gal 3:13-14', 'Zsid 6:7-8'])
+-        self.assertEqual([h.kod for h, _db in m.kihagyott], ['Jer 6:7', 'Jer 51:46', 'Ez 12:19', 'Mik 6:12', 'Sof 1:9'])
+-        self.assertEqual((len(m.kihagyott), sum(db for _h, db in m.kihagyott)), (5, 8))
++        # KI23.3: a nyers Károli-KH táblában csak megerősített sor áll (a beírás előtt: 5 hely 8 utalása maradt ki)
++        self.assertEqual(m.kihagyott, ())
+         mi = m.minosites
+         # O91 (integrátori döntés, 2026-12-01): a pár tartomány-átfedéssel illeszt; a régi lap 5 pár / 6 érintett
+         # helye alulszámolt, a mai 6 / 8 az elfogadott érték (nem visszaesés).
+@@ -120,6 +122,53 @@ class KarolKhSzuro(unittest.TestCase):
+                 self.assertEqual(elvetett, rossz, (azonosito, step))
+ 
+ 
++class KhKihagyas(unittest.TestCase):
++    """KI23.3: a nem megerősített Károli-utalások kihagyásának útvonala szintetikus adaton (a beírt táblában ilyen sor
++    nincs): a B43-építő számolása, a modell `kihagyott` mezője és a hatókör-mondat."""
++
++    def test_a_b43_epito_a_nem_megerositett_sorokat_szamolja(self):
++        from types import SimpleNamespace
++        from unittest import mock
++        fej = ('Igehely', 'Kapcsolódó igehely', 'Kapcsolódó igehely magyar megjelenítése')
++        nyers = [('Gen.1.1', 'Gen.2.1', 'a'), ('Gen.1.1', 'Gen.2.1', 'a'), ('Gen.1.1', 'Gen.2.2', 'b'),
++                 ('Gen.1.1', 'Gen.2.3', 'c'), ('Gen.1.2', 'Gen.3.1', 'd')]
++        mek = [('Gen.1.1', 'Gen.4.1', 'e')]
++        szint = {('Gen.1.1', 'Gen.2.1'): 'megerositett', ('Gen.1.1', 'Gen.2.2'): 'kiesik',
++                 ('Gen.1.1', 'Gen.2.3'): 'jelolt', ('Gen.1.1', 'Gen.4.1'): 'megerositett',
++                 ('Gen.1.2', 'Gen.3.1'): 'megerositett'}
++        tabla = SimpleNamespace(oszlop=fej.index, sorok=nyers)
++        b = SimpleNamespace(_tabla=lambda *a, **k: tabla)
++        with mock.patch.object(KB, 'b72_karoli_kh_javitott', return_value=(szint, mek)):
++            kh = KB._karoli_kh_epit(b)
++        self.assertEqual(kh.sorok['Gen.1.1'], (('Gen.2.1', 'a'), ('Gen.4.1', 'e')))
++        self.assertEqual(kh.elvetett, {'Gen.1.1': 2})       # a kettőzött kulcs egyszer; kiesik + jelolt
++        self.assertEqual(kh.sorok['Gen.1.2'], (('Gen.3.1', 'd'),))
++
++    def test_a_modell_es_a_hatokor_mondat_kimondja_a_kihagyast(self):
++        from unittest import mock
++        from lapgen.megjelenites.md import kereszthiv as MD
++        from lapgen.szoveg import kiiras
++        eredeti = KH.kh_be.b43_karoli_kh
++        kihagyva = {'Jer 6:7': 2, 'Sof 1:9': 1}
++
++        def b43(b, vers):
++            utalasok, _db = eredeti(b, vers)
++            return utalasok, kihagyva.get(vers.kod if hasattr(vers, 'kod') else str(vers), 0)
++        korny = _Korny('HAMART-001')
++        with mock.patch.object(KH.kh_be, 'b43_karoli_kh', side_effect=b43):
++            m = KH.szamit(korny)
++        self.assertEqual([(h.kod, db) for h, db in m.kihagyott], [('Jer 6:7', 2), ('Sof 1:9', 1)])
++        KH.kapu(m)
++        ny = bemenet.nyelv(korny.b)
++        mondat = kiiras(ny.s('s6.hatokor.kihagyott', n=2, db=3, helyek=tuple(h for h, _db in m.kihagyott))).szoveg
++        for kod in kihagyva:
++            self.assertIn(kod, mondat)
++        self.assertIn(mondat, kiiras(MD._hatokor(ny, m)).szoveg)
++        with mock.patch.object(KH.kh_be, 'b43_karoli_kh', side_effect=lambda b, v: (eredeti(b, v)[0], 0)):
++            ures = KH.szamit(_Korny('HAMART-001'))
++        self.assertNotIn('nem szerepel az összevetésben', kiiras(MD._hatokor(ny, ures)).szoveg)
++
++
+ class GkA1(unittest.TestCase):
+     def test_gk_a1_a_versenkent_nem_vizsgalhato_hely_egyszer_all(self):
+         """GK-A1: minden igehely legfeljebb egyszer szerepel a 6. szakaszban és a hatókör-jegyzetben együtt; a lista az

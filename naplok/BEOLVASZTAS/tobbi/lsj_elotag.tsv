@@ -1,0 +1,17 @@
+strong	allapot	fajta	hibas	javitott	tagnt_hely	tagnt_strong	lemma	cimszo	indok
+G0211	javitando	elotag	ἄλᾰβ-στρος	ἀλάβα-στρος	Mt 26:7		ἀλάβαστρον	ἀλάβαστος	
+G0631	javitando	elotag	ἀπομαρτύ̆ρ-ττω	ἀπομά-ττω	Luk 10:11		ἀπομάσσω	ἀπομάσσω	
+G0633	nyitott	elotag							az `ἀπονευρ-νίπτω` alak előtagja hibás (helyesen `ἀπο-νίπτω`); a sor nincs a cserelistán (a régi cella szövege azonos), ezért a javítótáblában ma is így látszik
+G0657	javitando	elotag	ἀπό-ττω	ἀποτά-ττω	Luk 9:61		ἀποτάσσω	ἀποτάσσω	
+G0948	javitando	elotag	βδελύ̆ρ-ττομαι	βδελύ-ττομαι	Róm 2:22		βδελύσσομαι	βδελύσσομαι	
+G1920	javitando	elotag	ἐπιγενν-γίνομαι	ἐπι-γίνομαι	ApCsel 28:13		ἐπιγίνομαι	ἐπιγίγνομαι	
+G1921	javitando	elotag	ἐπιγενν-γῑνώσκω	ἐπι-γῑνώσκω	Mt 7:16		ἐπιγινώσκω	ἐπιγιγνώσκω	
+G2060	javitando	elotag	ἑρμην-ᾶν	Ἑρμ-ᾶν	ApCsel 14:12		Ἑρμῆς	Ἑρμῆς	
+G2607	javitando	elotag	καταγηρ-γῑνώσκω	κατα-γῑνώσκω	Gal 2:11		καταγινώσκω	καταγιγνώσκω	
+G2695	javitando	elotag	κατασυν-σφάττω	κατα-σφάττω	Luk 19:27		κατασφάζω	κατασφάζω	
+G2734	javitando	szokoz	τοῦ-ίζοντος	τοῦ -ίζοντος	2Kor 3:18		κατοπτρίζω	κατοπτρίζω	
+G3829	javitando	elotag	παν-χεύς	πανδο-χεύς	Luk 10:35	G3830	πανδοχεύς	πανδοχεῖον	
+G4266	javitando	elotag	προγεωργ-γίνομαι	προ-γίνομαι	Róm 3:25		προγίνομαι	προγίγνομαι	
+G4267	javitando	elotag	προγεωργ-γῑνώσκω	προ-γῑνώσκω	ApCsel 26:5		προγινώσκω	προγιγνώσκω	
+G5071	nyitott	elotag							a `τετρᾰκοσι-κάτιοι` alak előtagja hibás (helyesen `τετρᾰ-κάτιοι`), de csak egy tanú van rá, maga a szócikk: a dór alak a TAGNT-ban nincs
+G5493	javitando	elotag	χείμ-ρρους	χειμά-ρρους	Ján 18:1		χείμαρρος	χειμάρροος	

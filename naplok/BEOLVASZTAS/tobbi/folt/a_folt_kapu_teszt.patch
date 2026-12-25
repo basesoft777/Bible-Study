@@ -1,0 +1,13 @@
+diff --git a/eszkozok/teszt_folt_kapu.py b/eszkozok/teszt_folt_kapu.py
+index 7a26beecc..88fb20b92 100644
+--- a/eszkozok/teszt_folt_kapu.py
++++ b/eszkozok/teszt_folt_kapu.py
+@@ -41,6 +41,8 @@ SECE_FEJ = 'strong\tforras_alak\tjavitott_alak\tindoklas\tproveniencia'
+ # forrásadatba; ha újra sor kerül bele, a valódi leltár tesztje bukik, és a nevet innen ki kell venni.
+ URES_TABLAK = {
+     SECE: 'mind a 107 javítása (KI23.2) beolvadt a konkordancia/SECE_G_teljes.tsv-be',
++    'konkordancia/Karoli_versmegfeleltetes_javitas.tsv':
++        'mind a 436 javítása a fő táblában áll (KI23.3); a sorokat a versmegf_zar.tsv zárfájl őrzi',
+ }
+ 
+ 
