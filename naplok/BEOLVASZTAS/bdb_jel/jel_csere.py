@@ -113,6 +113,7 @@ def fo():
     p.add_argument('--gyoker', required=True)
     p.add_argument('--tablak', action='store_true')
     p.add_argument('--ki', default=os.path.join(ITT, 'csere'))
+    p.add_argument('--alap', help='a fejléc alap-commitja (alapesetben a --gyoker HEAD-je)')
     a = p.parse_args()
     gyoker = os.path.abspath(a.gyoker)
     BO, AL = modulok(gyoker)
@@ -128,7 +129,7 @@ def fo():
     ts = datetime.date.today().isoformat()
     with open(AL.__file__, 'rb') as f:
         szabaly_sha = hashlib.sha1(f.read()).hexdigest()[:12]
-    commit = BO.commit_sha(gyoker, 'HEAD')
+    commit = BO.commit_sha(gyoker, a.alap or 'HEAD')
     tablak = BO.Tablak(gyoker)
     jegyzek = BO.Jegyzek.betolt(gyoker)
     elso = BO.Allapot(tablak)

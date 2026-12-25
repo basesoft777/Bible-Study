@@ -4,9 +4,11 @@
 Tanúk: a Sefaria-BDB archívum szó szerinti idézete és a héber vers (TAHOT). Ahol a vers nem tanúsíthatja az új alakot, a sor
 nyitva marad. A többi kivétel a KI23.5 cseréiben már benne van (`kivetelek.tsv`: „már kész”)."""
 import argparse
+import datetime
 import hashlib
 import os
 import re
+import subprocess
 import sys
 import unicodedata
 
@@ -14,7 +16,10 @@ from kozos import ITT, fajl_hash, szotarak
 
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--gyoker', required=True)
+p.add_argument('--alap', help='a fejléc alap-commitja (alapesetben a --gyoker HEAD-je)')
 a = p.parse_args()
+COMMIT = subprocess.run(['git', '-C', a.gyoker, 'rev-parse', '--verify', (a.alap or 'HEAD') + '^{commit}'],
+                        capture_output=True, check=True).stdout.decode().strip()
 EN, FO = 'adat/bdb_szakaszok.tsv', 'adat/forditasok.tsv'
 S4 = '1f667c827313d2f7ae58dd22fe3d0d99.json'
 FEJ = ['tabla', 'kulcs', 'mezo', 'elofordulas', 'regi', 'uj', 'ok', 'tanuk', 'indok', 'proveniencia', 'regi_proba', 'cella_hash']
@@ -72,9 +77,12 @@ for st, sz, e, h, sef, hely, tah, indok in TETEL:
         sorok.append([tabla, kulcs, mezo, '1/1', par[0], par[1], 'szorend',
                       'SEFARIA_BDB::%s::igazol::%s ;; TAHOT::%s::igazol::%s' % (S4, sef, hely, tah),
                       'KI23.7 %s: %s' % (st, indok),
-                      'scope=KI23.7 kivétel %s sz%s | forras=%s@%s | ts=2026-12-24' % (st, sz, tabla, fajl_hash(a.gyoker, tabla)[:12]),
+                      'scope=KI23.7 kivétel %s sz%s | forras=%s@%s | ts=%s' % (st, sz, tabla, fajl_hash(a.gyoker, tabla)[:12], datetime.date.today()),
                       'hibas::%s::gepi' % hely, sha(s)])
 for nev, fej, l in (('ki23_7_kivetelek.tsv', FEJ, sorok), ('ki23_7_nyitva.tsv', ['strong', 'szakasz', 'mi', 'ok'], NYITVA)):
     with open(os.path.join(ITT, 'csere', nev), 'w', encoding='utf-8', newline='\n') as f:
+        if fej is FEJ:
+            f.write('# F241-KI23.7 kivétel-cserék; alap-commit: %s; lánc: ki23_7\n' % COMMIT)
+            f.write('# proveniencia: scope=H3334 sz4, sz8 | forras=kivetel_csere.py + %s, %s | ts=%s\n' % (EN, FO, datetime.date.today()))
         f.write('\t'.join(fej) + '\n' + ''.join('\t'.join(x) + '\n' for x in l))
 print('csere: %d sor, nyitva: %d tétel' % (len(sorok), len(NYITVA)))

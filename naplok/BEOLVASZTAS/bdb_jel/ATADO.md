@@ -1,3 +1,21 @@
-# F241 KI23.7 — átadó
+# F241 KI23.7 — átadó (2026-12-25, claude-opus-5-6)
 
-**Az érvényes átadó egy helyen van:** `naplok/BEOLVASZTAS/bdb_igehely/ATADO.md` (KI23.5 és KI23.7 együtt, 2026-12-24). A korábbi, 2026-12-23-i szöveg a git-előzményben.
+**A brief 1–4. pontja kész; az 5–6. a kapitány jelére vár (a KI23.5 KÉSZ-e után).** Minden lenti szám a régi, 10 094-es KI23.5-lista próbaállapotára szól; a végleges lista (10 098, `87c393060`) után újramérendő.
+- Ág: `claude/f241-ki23-7-szal`, munkafa `~/wt-f241-ki23-7`. Brief: `~/.pardes/briefek/KI23_7_gazda_brief.md`; döntések: `KI23_7_dontesek.md`. Előzmény: `../bdb_igehely/ATADO.md`.
+- **A munkafában nem minden fájl áll a lemezen:** a nagy mappák (`konkordancia/`, `forditas/`, `adat/karoli_*` és mások) `skip-worktree` jelöléssel hiányoznak, a helyhiány miatt. A merge előtt: `git ls-files -v | grep '^S'` a lista; feloldás `git update-index --no-skip-worktree`, majd `git checkout -- <mappa>` (kb. 1,1 GB).
+- A közös próbaklónból (`~/.pardes/ki23_5/utod/j5/proba9/klon`) a kapitány szaváig olvasni sem szabad.
+
+## Mi kész
+1. **X11, 543 kérdéses hely** (`MERES_x11.md`, `vak_x11.py`): angol 50/50, magyar 49/50 (98%), a valódi kétválasztós tételeken ugyanennyi; kontroll 18/18. Írható, a H8034 magyar cellájának 17. „׳י” helye névvel nyitva. Az 543-ból 1 volt maga is két elcsúszott jeles hely. Ha a végleges KI23.5 ezeket a cellákat változtatja: `vak_x11.py populacio`, és a megváltozott környezetű tételek újra.
+2. **A lánc lépései** (`kis_proba.py`): a 2. (H6307 visszavonás), a 3. (kivételek, H0423) és a 4. (átváltás, 55 szócikken) lefutott. Javítva: a H0423 magyar sorából hiányzott a `par=` jel, a beolvasztó elutasította, a teljes lánc megállt volna; alap-commit a listák fejlécében (`--alap`); az üreslista-próba.
+3. **Nyitott helyek:** a négy hely bizonyítéka `NYITOTT_HELYEK.md`; a négy lap névsora `LAP_NEVSOR.md`, `lap_nevsor.tsv` (1025 hely, a gerincszavakon 131, ebből 76 rövidítőjel).
+4. **`regi_proba`:** a „[…]” lista 292 sora mért (`csere/kieses_proba_meres.tsv`), a kapun 0 elutasított; 16 magyar hely nem mérhető, névvel nyitva (`csere/kieses_nyitva.tsv`). A rövidítőjel-sorok (`ALAKI::`) mezője `-` marad: a beolvasztó (`proba_bont`) és a közös szűrő (`zarolista.py`) is kiveszi őket, mert a gép a cella szövegéből újraszámolja.
+- **H8034 sz2** (ISTENTISZT-001): a kapufolttal és az új lenyomattal mindkét sora átmegy; folt nélkül mindkettő `egytanus`. A H7121 sz15, H8034 sz7, H7451 sz9, H2403 sz15 egyik kieséslistán sincs.
+
+## Mi nem futott
+- Az `ujrafuttat.sh` 5–7. lépése és a lánc egyben; a `jel_csere.py --alap` csak fordítva; a `kis_proba.py` utolsó javítása csak szintaktikailag; a közös szűrő teljes futása a listákon.
+- A `csere/ki23_7_kivetelek.tsv` és a `csere/h0423_szorend.tsv` a mappában még a régi (fejléc és `par=` nélkül); a lánc következő futása írja újra. Kézzel beadni nem szabad.
+- A lánc induláskor legalább 10 GB szabad helyet kér.
+
+## Utána
+A versszám-átváltásnál a H4671 „Hós 13:8” és a H8382 „Én 5:2” téves száma ma is látszik a cikkben (a KI23.5-ben a szótár száma nincs javítva).

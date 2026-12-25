@@ -39,6 +39,9 @@ beir() { # <csere-fájl> <lánc>: beírás; egyetlen elutasított sor is megáll
   NAPLOK+=("naplok/BEOLVASZTAS/$l/naplo.tsv")
 }
 
+# a csere-listak fejlecenek alap-commitja a repoban allo commit legyen (a masolat HEAD-je helyi commit, a szuro nem latna)
+ALAP_COMMIT=$(git -C "$BE" rev-parse HEAD)
+
 lep 1. munkamasolat
 hely 2
 git clone -q -s "$BE" "$M/fa"; FA="$M/fa"
@@ -64,11 +67,11 @@ mkdir -p "$M/eredeti/adat"
 for t in bdb_szakaszok forditasok; do git -C "$FA" show "HEAD:adat/$t.tsv" > "$M/eredeti/adat/$t.tsv"; done
 
 lep 3. kivetelek es H0423
-python "$W/h0423_csere.py" --gyoker "$FA" --mert-ir
-python "$W/kivetel_csere.py" --gyoker "$FA"
+python "$W/h0423_csere.py" --gyoker "$FA" --mert-ir --alap "$ALAP_COMMIT"
+python "$W/kivetel_csere.py" --gyoker "$FA" --alap "$ALAP_COMMIT"
 for par in "ki23_7 ki23_7_kivetelek.tsv" "ki23_7h h0423_szorend.tsv"; do
   set -- $par
-  [ "$(wc -l < "$W/csere/$2")" -gt 1 ] || { echo "$2: ures, kimarad"; continue; }
+  [ "$(grep -vc '^#' "$W/csere/$2")" -gt 1 ] || { echo "$2: ures, kimarad"; continue; }
   beir "$W/csere/$2" "$1"
   ment "$FA" "$1"          # a kovetkezo lanc alapja csak commitolt naplo lehet
 done
@@ -91,12 +94,12 @@ python "$W/jelek.py" --gyoker "$FA" --eredeti "$M/eredeti"
 python "$W/belso_fejek.py" --gyoker "$FA" > "$M/belso_fejek.log"
 python "$W/kivetelek.py" --gyoker "$FA" > "$M/kivetelek.log"
 python "$W/vak_meres.py"
-python "$W/jel_csere.py" --gyoker "$FA" --tablak
+python "$W/jel_csere.py" --gyoker "$FA" --tablak --alap "$ALAP_COMMIT"
 # a kapu a meresi naplot es (G0-nal) a kovetett fajlt a masolatban keresi
 if [ "$W" != "$FA/$REL" ]; then mkdir -p "$FA/$REL"; cp -a "$W/." "$FA/$REL/"; fi
 folt "$FA" alaki_tablak
 ment "$FA" "rovidites_jel mintak es iteletek"
-python "$W/jel_csere.py" --gyoker "$FA" | tee "$M/jel_csere.log"
+python "$W/jel_csere.py" --gyoker "$FA" --alap "$ALAP_COMMIT" | tee "$M/jel_csere.log"
 lep 5b. roviditojelek: beiras
 beir "$W/csere/rovidites_jel.tsv" ki23_7j
 illeszt jelek
@@ -107,13 +110,13 @@ folt "$FA" kieses_kapu
 # a masodik futas a masolat mappajaba ir, hogy a fenti (beiras elotti) listak megmaradjanak
 python "$FA/$REL/jelek.py" --gyoker "$FA" --eredeti "$M/eredeti" > "$M/jelek2.log"
 python "$FA/$REL/kieses.py" --gyoker "$FA" > "$M/kieses.log"; head -1 "$M/kieses.log"
-python "$FA/$REL/kieses_csere.py" --gyoker "$FA" | tee "$M/kieses_csere.log"
+python "$FA/$REL/kieses_csere.py" --gyoker "$FA" --alap "$ALAP_COMMIT" | tee "$M/kieses_csere.log"
 SHA=$(sha1sum "$FA/$REL/csere/kieses_egytanu.tsv" | cut -c1-40)
 sed -i -E "s/^(KIESES_LISTA_SHA1 = ')[0-9a-f]{40}'/\1$SHA'/" "$FA/$BEOLV"
 grep -q "^KIESES_LISTA_SHA1 = '$SHA'" "$FA/$BEOLV" || { echo "HIBA: a KIESES_LISTA_SHA1 nem frissult"; exit 2; }
 echo "KIESES_LISTA_SHA1 = $SHA"
 if [ "$W" != "$FA/$REL" ]; then
-  cp "$FA/$REL/kieses_igazolt.tsv" "$W/"; cp "$FA/$REL"/csere/kieses_{jel,egytanu,nyitva,tobbszavas}.tsv "$W/csere/"
+  cp "$FA/$REL/kieses_igazolt.tsv" "$W/"; cp "$FA/$REL"/csere/kieses_{jel,egytanu,nyitva,tobbszavas,proba_meres}.tsv "$W/csere/"
 fi
 ment "$FA" "kieses lista"
 lep 6b. kiesesjelek: beiras
