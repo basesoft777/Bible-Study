@@ -620,23 +620,55 @@ def fej_baj(fejek, szoveg):
     return None
 
 
+class FejKetertelmu(ValueError):
+    """A csere egy belső fej jelét érinti, és a jel többször áll: az új hely géppel nem dönthető el."""
+
+
+def _valtozatlan_hely(q, hossz, p, regi, uj):
+    """A `q` helyen álló `hossz` hosszú jel helye a csere után, ha a csere a jelet biztosan nem érinti; különben None. A
+    közös elejét és végét mindkét irányból illesztve (ismétlődő szövegnél a kettő eltérhet, akkor a jel érintett)."""
+    r = q - p
+    if r + hossz <= 0:
+        return q
+    if r >= len(regi):
+        return q + len(uj) - len(regi)
+    korlat = min(len(regi), len(uj))
+
+    def hossz_kozos(a, b):
+        return next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+    elso, hatso = hossz_kozos(regi, uj), hossz_kozos(regi[::-1], uj[::-1])
+    helyek = set()
+    for pre, suf in ((elso, min(hatso, korlat - elso)), (min(elso, korlat - hatso), hatso)):
+        if r + hossz <= pre:
+            helyek.add(q)
+        elif r >= len(regi) - suf:
+            helyek.add(q + len(uj) - len(regi))
+        else:
+            helyek.add(None)
+    return helyek.pop() if len(helyek) == 1 else None
+
+
 def fej_kovetes(fejek, szoveg, p, regi, uj):
     """A `belso_fejek` új értéke a `szoveg` (a csere utáni állapot) szerint, ha a `p` helyen `regi` helyére `uj` került: a
-    csere utáni pozíció eltolva; ami a cserélt részben állt, az a jel legközelebbi előfordulására. None, ha a csere előtti
-    érték sem volt jó, vagy a jel eltűnt."""
-    if not fejek or fej_baj(fejek, szoveg[:p] + regi + szoveg[p + len(uj):]):
+    cserén kívül (vagy a csere változatlan részén) álló fej pozíciója eltolva; a cserével érintett jel az egyetlen
+    előfordulására. Ha az érintett jel a csere előtt vagy után többször áll: `FejKetertelmu`. None, ha a csere előtti érték
+    sem volt jó, vagy a jel eltűnt."""
+    elotte = szoveg[:p] + regi + szoveg[p + len(uj):]
+    if not fejek or fej_baj(fejek, elotte):
         return None
     ki = []
     for x in fejek.split(';'):
         poz, _, tobbi = x.partition('|')
-        jel, q = tobbi.split('|')[0], int(poz)
-        if q >= p + len(regi):
-            q += len(uj) - len(regi)
-        if not szoveg.startswith(jel, q):
-            helyek = [m.start() for m in re.finditer('(?=%s)' % re.escape(jel), szoveg)]
+        jel = tobbi.split('|')[0]
+        q = _valtozatlan_hely(int(poz), len(jel), p, regi, uj)
+        if q is None or not szoveg.startswith(jel, q):
+            minta = '(?=%s)' % re.escape(jel)
+            helyek = [m.start() for m in re.finditer(minta, szoveg)]
             if not helyek:
                 return None
-            q = min(helyek, key=lambda h: (abs(h - q), h))
+            if len(helyek) > 1 or len(re.findall(minta, elotte)) > 1:
+                raise FejKetertelmu('%s: a csere a `%s` fej jelét érinti, és a jel többször áll (hely: %s)' % (x, jel, poz))
+            q = helyek[0]
         ki.append('%d|%s' % (q, tobbi))
     return ';'.join(ki)
 

@@ -4813,6 +4813,490 @@ def test_zc12_thayer_kiesesjel_vers():
     assert itelet('G3326', 'valami, ; más', 'Jel 7:9', 'Μετὰ') == (True, 'rendben')
 
 
+# ---------------------------------------------------------------------------
+# F241-KI23.18: fejpozíció-követés minden láncon, hash-követés visszavonáskor, rövidítőjel-szabály
+# ---------------------------------------------------------------------------
+_FEJ_SZOVEG = 'abc father qal x'
+
+
+def _fej_repo(g):
+    """BDB-szakasz belső fejjel, magában elég mért tanúval, commitolva."""
+    _ir(g, BSZ_, [_sor('strong', 'sorszam', 'jel', 'szoveg', 'belso_fejek'),
+                  _sor('H0001', '1', '', _FEJ_SZOVEG, '11|qal|x')])
+    _atir(os.path.join(g, *F_.split('/')), _h('', 'bdb section'), _h('', _FEJ_SZOVEG))
+    _mert_repo(g, dict(MAGABAN, nev='M1'))
+    _git(g, 'add', '-A')
+    _git(g, 'commit', '-qm', 'fej')
+
+
+def _fej_csere(regi, uj):
+    return cs(regi, uj, tabla=BSZ_, k=BSZ_K, mezo='szoveg', tanuk='M1@99.1::%s::igazol::section' % BSZ_K)
+
+
+def test_zd1_belso_fejek_barmely_lanc():
+    """Nem átemelt lánc `szoveg`-írása is követi a belső fej pozícióját; ha nem követhető, semmi nem íródik."""
+    with ideiglenes_repo() as g:
+        _fej_repo(g)
+        eredeti = olvas(g, BSZ_)
+        var(*beolvaszt(g, [_fej_csere('father', 'FATHERS')], '--ir'))
+        assert cella(g, BSZ_, BSZ_K, 'belso_fejek') == '12|qal|x', cella(g, BSZ_, BSZ_K, 'belso_fejek')
+        n = naplo_ut(g)
+        assert [s['ok'] for s in B.Naplo.olvas(n).sorok] == ['teszt', 'szarmaztatott', M.FEJ_KOVETES]
+        var(*cli(g, 'utomeres', n))
+        var(*cli(g, 'visszavon', n, 'l1-00001', '--indok', 'x', '--ir'))
+        assert olvas(g, BSZ_) == eredeti
+        var(*cli(g, 'utomeres', n))
+    with ideiglenes_repo() as g:
+        _fej_repo(g)
+        eredeti = pillanat(g)
+        kod, ki = beolvaszt(g, [_fej_csere('qal', 'QQQ')], '--ir')
+        assert kod == 2 and 'belso_fejek' in ki, (kod, ki)
+        assert pillanat(g) == eredeti
+
+
+def _kotott_repo(g, javitott):
+    """A fordítássor hash-e a lánc alapjában már a javított szövegé."""
+    _atir(os.path.join(g, 'adat', 'forditasok.tsv'), _h('', 'first section'), _h('', javitott))
+    _git(g, 'commit', '-qam', 'javitott szovegre forditva')
+
+
+def test_zd2_visszavonas_hash_koveti():
+    """A lánc által soha nem írt, a visszavonás előtt összhangban álló fordítás-hash követi a visszavont szakaszt."""
+    T_, k = 'adat/thayer_szakaszok.tsv', 'strong=G0001|sorszam=1'
+    hsh = lambda g: cella(g, 'adat/forditasok.tsv', kulcs('G0001', 'sz1'), 'forras_hash')
+    with ideiglenes_repo() as g:
+        _kotott_repo(g, 'FIRST section')
+        var(*beolvaszt(g, [cs('first', 'FIRST', tabla=T_, k=k, mezo='szoveg')], '--ir'))
+        n = naplo_ut(g)
+        var(*cli(g, 'visszavon', n, 'l1-00001', '--indok', 'x', '--ir'))
+        assert hsh(g) == _h('', 'first section'), hsh(g)
+        sorok = B.Naplo.olvas(n).sorok
+        assert [(s['fajta'], s['ok']) for s in sorok] == [('csere', 'teszt'), ('visszavonas', 'teszt'),
+                                                          ('szarmaztatott', B.HASH_VISSZA)], sorok
+        var(*cli(g, 'utomeres', n))
+        var(*cli(g, 'visszajatszas', n))
+        # kézzel átírt követő sor nem megy át
+        jo = B.fajl_bajtok(n).decode('utf-8')
+        _ir(g, 'naplok/BEOLVASZTAS/l1/naplo.tsv', jo.replace(_h('', 'first section'), 'a' * 40).rstrip('\n').split('\n'))
+        kod, ki = cli(g, 'utomeres', n)
+        assert kod == 1 and B.HASH_VISSZA in ki, (kod, ki)
+    with ideiglenes_repo() as g:          # két csere, a második visszavonása után az elsőé is követ
+        _kotott_repo(g, 'FIRST SECTION')
+        var(*beolvaszt(g, [cs('first', 'FIRST', tabla=T_, k=k, mezo='szoveg'),
+                           cs('section', 'SECTION', tabla=T_, k=k, mezo='szoveg')], '--ir'))
+        n = naplo_ut(g)
+        var(*cli(g, 'visszavon', n, 'l1-00002', '--indok', 'x', '--ir'))
+        assert hsh(g) == _h('', 'FIRST section'), hsh(g)
+        var(*cli(g, 'visszavon', n, 'l1-00001', '--indok', 'x', '--ir'))
+        assert hsh(g) == _h('', 'first section'), hsh(g)
+        var(*cli(g, 'utomeres', n))
+    with ideiglenes_repo() as g:          # összhangban nem álló (elavult) fordítás-hash marad
+        _atir(os.path.join(g, 'adat', 'forditasok.tsv'), _h('', 'first section'), 'b' * 40)
+        _git(g, 'commit', '-qam', 'elavult')
+        var(*beolvaszt(g, [cs('first', 'FIRST', tabla=T_, k=k, mezo='szoveg')], '--ir'))
+        var(*cli(g, 'visszavon', naplo_ut(g), 'l1-00001', '--indok', 'x', '--ir'))
+        assert hsh(g) == 'b' * 40
+        assert [s['fajta'] for s in B.Naplo.olvas(naplo_ut(g)).sorok] == ['csere', 'visszavonas']
+
+
+_GER = '\u05f3'
+_AV, _ALEF = '\u05d0\u05b8\u05d1', '\u05d0'          # אָב, א
+_ROV_FEJ = _AV + ' fej'
+_ROV_EN = 'x ' + _GER + _ALEF + ' y; z ' + _GER + '\u05d2 w; q ' + _ALEF + ' ' + _GER + '\u05d1\u05d9\u05ea v'
+
+
+def _minta(csoport, nyelv, arany):
+    return _sor('minta:', 'rovidites_jel', nyelv, csoport, arany)
+
+
+def _rov_repo(g, mintak=(), en=_ROV_EN, hu=_ROV_EN):
+    """Rövidítőjeles BDB-cella (angol és magyar) címszóval; `mintak`: (csoport, tábla, helyes, összes)."""
+    _ir(g, BSZ_, [_sor('strong', 'sorszam', 'utvonal', 'jel', 'szoveg'),
+                  _sor('H0001', '1', 'fej', '', _ROV_FEJ), _sor('H0001', '2', 'x', '', en)])
+    _atir(os.path.join(g, *F_.split('/')), _h('', 'bdb section'), _h('', _ROV_FEJ))
+    _ir(g, 'adat/forditasok.tsv', (olvas(g, F_).decode('utf-8').rstrip('\n').split('\n')
+                                   + [_ford('BDB', 'H0001', 'H1', 'sz2', _h('', en), hu)]))
+    _ir(g, 'konkordancia/Strong_szotar.tsv', [_sor('Strong-szám', 'Szótő'), _sor('H0001', _AV)])
+    _ir(g, 'naplok/M/minta.md', [_minta(cs_, 'angol' if tabla == BSZ_ else 'magyar', '%d/%d' % (h, o))
+                                 for cs_, tabla, h, o in mintak] + ['vak: 50/50; 49/49; 48/50'])
+    _ir(g, B.ALAKI_MINTAK_UT, [_sor(*B.ALAKI_MINTA_OSZLOPOK)] + [
+        _sor('rovidites_jel', tabla, cs_, str(h), str(o), 'naplok/M/minta.md') for cs_, tabla, h, o in mintak])
+    _git(g, 'add', '-A')
+    _git(g, 'commit', '-qm', 'rovidites')
+
+
+def _rov(regi, uj, sz='2', tabla=None):
+    tabla = tabla or BSZ_
+    if tabla == BSZ_:
+        k, mezo = 'strong=H0001|sorszam=%s' % sz, 'szoveg'
+    else:
+        k, mezo = 'szotar=BDB|strong=H0001|entry_id=H1|jelentes_szam=sz%s|mezo=forditas_hu' % sz, 'forditas_hu'
+    return cs(regi, uj, tabla=tabla, k=k, mezo=mezo, tanuk='ALAKI::rovidites_jel')
+
+
+def test_zd3_rovidites_jel_szabaly():
+    """A rövidítőjel csak címszó- (vagy Jahve-) tanúval, G0–G3 helyen, csoportonként és nyelvenként mért vak mintával megy be."""
+    jo = _rov(_GER + _ALEF, _ALEF + _GER)                       # G1, címszó: אָב
+    nincs_tanu = _rov(_GER + '\u05d2', '\u05d2' + _GER)          # ג nem a címszó kezdete
+    G1 = ('G1', BSZ_, 50, 50)
+    for mintak, vart in (((), 1), ((('G1', BSZ_, 49, 49),), 2), ((('G1', BSZ_, 48, 50),), 2),
+                         ((('G1', F_, 50, 50),), 1), ((('G2', BSZ_, 50, 50),), 1), ((G1,), 0)):
+        with ideiglenes_repo() as g:
+            _rov_repo(g, mintak)
+            kod, ki = beolvaszt(g, [jo], '--ir')
+            okkod = 'bukó minta' if vart == 2 else 'alaki_nem_szabaly'
+            assert kod == vart and (kod == 0 or okkod in ki), (mintak, kod, ki)
+    with ideiglenes_repo() as g:
+        _rov_repo(g, (G1, ('G1', F_, 50, 50)))
+        kod, ki = beolvaszt(g, [nincs_tanu], '--ir')
+        assert kod == 1 and 'alaki_nem_szabaly' in ki, ki
+        magyar = _rov(_GER + _ALEF, _ALEF + _GER, tabla=F_)
+        var(*beolvaszt(g, [jo, magyar], '--ir'))
+        assert cella(g, BSZ_, 'strong=H0001|sorszam=2', 'szoveg').startswith('x ' + _ALEF + _GER)
+        kod, ki = cli(g, 'utomeres', naplo_ut(g))
+        var(kod, ki)
+        assert 'alaki (tanú nélkül, szabályból): 2' in ki, ki
+    # a lap és az olvasó ütköző helye (X1), a szabály nélküli X2 és a jó cseréből eltérő új alak sosem megy be
+    with ideiglenes_repo() as g:
+        utk = 'x ' + _ALEF + ' ' + _GER + _ALEF + ' y'
+        _rov_repo(g, tuple((c, BSZ_, 50, 50) for c in ('G0', 'G1', 'G2', 'G3')), en=utk)
+        for sor in (_rov(_GER + _ALEF, _ALEF + _GER), _rov(_ALEF + ' ' + _GER + _ALEF, _ALEF + _GER + ' ' + _ALEF)):
+            kod, ki = beolvaszt(g, [sor], '--ir')
+            assert kod == 1 and 'alaki_nem_szabaly' in ki, ki
+    # X11: a futam előtt árva geres áll, a hátsó jel két rövidített szó egyike: nem írható
+    with ideiglenes_repo() as g:
+        _rov_repo(g, (G1, ('JAHVE', BSZ_, 50, 50)), en='x ' + _GER + _AV + ' ' + _GER + '\u05d9 y; z ' + _GER + '\u05d9 w')
+        kod, ki = beolvaszt(g, [_rov(_GER + '\u05d9', '\u05d9' + _GER, tabla=BSZ_) | {'elofordulas': '1/2'}], '--ir')
+        assert kod == 1 and 'alaki_nem_szabaly' in ki, ki
+        var(*beolvaszt(g, [_rov(_GER + '\u05d9', '\u05d9' + _GER) | {'elofordulas': '2/2'}], '--ir'))
+    # a szó a betű (és magánhangzója) után kantillációs jellel folytatódik: a jel a szó belsejébe kerülne
+    with ideiglenes_repo() as g:
+        _rov_repo(g, (G1,), en='x ' + _GER + '\u05d0\u05b8\u05ab\u05d7\u05dc y')
+        kod, ki = beolvaszt(g, [_rov(_GER + '\u05d0\u05b8', '\u05d0\u05b8' + _GER)], '--ir')
+        assert kod == 1 and 'alaki_nem_szabaly' in ki, ki
+    # G2: a jel a megelőző rövid szóé; a csere vége után a következő szó jön, ez nem a szó belseje
+    with ideiglenes_repo() as g:
+        _rov_repo(g, (('G2', BSZ_, 50, 50),), en='q ' + _ALEF + ' ' + _GER + '\u05d1\u05d9\u05ea v')
+        var(*beolvaszt(g, [_rov(_ALEF + ' ' + _GER, _ALEF + _GER + ' ')], '--ir'))
+    assert A.cimszavak([], ['x ' + _AV[0] + _GER + _AV[1:]]) == A.cimszavak([], ['x ' + _AV]) == {'\u05d0\u05d1'}
+
+
+_Y = '\u05d9'
+_ITELET_UT = 'eszkozok/beolvaszto/alaki_iteletek.tsv'
+_MINDEN = tuple((c, BSZ_, 50, 50) for c in ('G0', 'G1', 'G2', 'G3', 'JAHVE'))
+
+
+def _lemma(g, lemma):
+    _ir(g, 'konkordancia/Strong_szotar.tsv', [_sor('Strong-szám', 'Szótő'), _sor('H0001', lemma)])
+    _git(g, 'commit', '-qam', 'lemma')
+
+
+def test_ze1_g0_csak_sajat_itelettel():
+    """A G0 helyet a csoportminta nem engedi be: pontosan egy `igazolt` ítéletsor kell, amelyet a megnevezett napló
+    tartalmaz."""
+    en = 'x ' + _ALEF + _Y + '\u05d1\u05bf ' + _GER + _Y + '\u05ea v'
+    with ideiglenes_repo() as g:
+        _rov_repo(g, _MINDEN, en=en)
+        _lemma(g, '\u05d1\u05d9\u05ea')
+        _cs, s, v, uj, _tanu = A.rovidites_helyek(en, {'\u05d0\u05d1', '\u05d1\u05d9\u05ea'})[0]
+        assert _cs == 'G0' and _tanu, (_cs, _tanu)
+        csere = _rov(en[s:v], uj)
+        sor = [BSZ_, 'strong=H0001|sorszam=2', 'szoveg', '1/1', en[s:v], uj, 'igazolt', 'naplok/M/g0.md']
+        fej = _sor('tabla', 'kulcs', 'mezo', 'elofordulas', 'regi', 'uj', 'itelet', 'naplo')
+
+        def itelet(sorok, naplo=_sor(*sor[:7])):
+            _ir(g, _ITELET_UT, [fej] + [_sor(*x) for x in sorok])
+            _ir(g, 'naplok/M/g0.md', [naplo])
+            _git(g, 'add', 'naplok/M/g0.md')
+        for sorok, naplo in (([], 'x'), ([sor[:6] + ['nem', sor[7]]], None), ([sor, sor], None), ([sor], 'más')):
+            itelet(sorok, _sor(*sor[:7]) if naplo is None else naplo)
+            kod, ki = beolvaszt(g, [csere], '--ir')
+            assert kod == 1 and 'alaki_nem_szabaly' in ki, (sorok, naplo, kod, ki)
+        itelet([sor])
+        var(*beolvaszt(g, [csere], '--ir'))
+        assert uj in cella(g, BSZ_, 'strong=H0001|sorszam=2', 'szoveg')
+
+
+def test_ze2_jahve_kulon_csoport():
+    """A Jahve-tanús helyet a G1–G3 mintája nem engedi be, a JAHVE mintája pedig a címszavas helyet nem."""
+    en = 'x ' + _GER + _Y + ' y; z ' + _GER + _ALEF + ' w'
+    for minta, jahve, cimszo in (((('G1', BSZ_, 50, 50),), 1, 0), ((('JAHVE', BSZ_, 50, 50),), 0, 1)):
+        with ideiglenes_repo() as g:
+            _rov_repo(g, minta, en=en)
+            kod, ki = beolvaszt(g, [_rov(_GER + _Y, _Y + _GER)], '--ir')
+            assert kod == jahve, (minta, kod, ki)
+        with ideiglenes_repo() as g:
+            _rov_repo(g, minta, en=en)
+            kod, ki = beolvaszt(g, [_rov(_GER + _ALEF, _ALEF + _GER)], '--ir')
+            assert kod == cimszo, (minta, kod, ki)
+
+
+def test_ze3_x11_a_lanc_elotti_szovegen():
+    """A szomszédos jel javítása nem teszi írhatóvá a lánc előtti szövegen X11 helyet, sem egy fájlban, sem egymás után."""
+    en = 'x ' + _GER + _AV + ' ' + _GER + _Y + ' y'
+    elso, masodik = _rov(_GER + _AV, _AV + _GER), _rov(_GER + _Y, _Y + _GER)
+    for egyben in (True, False):
+        with ideiglenes_repo() as g:
+            _rov_repo(g, _MINDEN, en=en)
+            _lemma(g, '\u05d0\u05d1\u05d2')
+            if egyben:
+                kod, ki = beolvaszt(g, [elso, masodik], '--ir')
+            else:
+                var(*beolvaszt(g, [elso], '--ir'))
+                kod, ki = beolvaszt(g, [masodik], '--ir')
+            assert kod == 1 and 'alaki_nem_szabaly' in ki, (egyben, kod, ki)
+            assert _GER + _Y in cella(g, BSZ_, 'strong=H0001|sorszam=2', 'szoveg'), ki
+
+
+def _fej2_repo(g, szoveg, fej):
+    _ir(g, BSZ_, [_sor('strong', 'sorszam', 'jel', 'szoveg', 'belso_fejek'), _sor('H0001', '1', '', szoveg, fej)])
+    _atir(os.path.join(g, *F_.split('/')), _h('', 'bdb section'), _h('', szoveg))
+    _mert_repo(g, dict(MAGABAN, nev='M1'))
+    _git(g, 'add', '-A')
+    _git(g, 'commit', '-qm', 'fej2')
+
+
+def test_ze4_erintett_fej_nem_ugrik_a_legkozelebbire():
+    """Ha a csere a fej jelét érinti és a jel többször áll, a kiírás megáll; a cserén kívüli (csak eltolt) fej a helyére
+    kerül; visszavonásnál a pozíció visszaáll, és az utómérés észreveszi, ha nem."""
+    with ideiglenes_repo() as g:
+        _fej2_repo(g, 'abc qal x section qal y', '4|qal|x')
+        eredeti = pillanat(g)
+        kod, ki = beolvaszt(g, [_fej_csere('abc qal', 'abc QQQ')], '--ir')
+        assert kod == 2 and 'belso_fejek' in ki, (kod, ki)
+        assert pillanat(g) == eredeti
+    with ideiglenes_repo() as g:          # a teljes régi szöveg a csere változatlan vége: a második jel tolódik, nem az első
+        _fej2_repo(g, 'qal a section b qal c', '16|qal|x')
+        var(*beolvaszt(g, [_fej_csere('qal a section b qal', 'EEEEEEEEEEEE qal a section b qal')], '--ir'))
+        assert cella(g, BSZ_, BSZ_K, 'belso_fejek') == '29|qal|x', cella(g, BSZ_, BSZ_K, 'belso_fejek')
+    with ideiglenes_repo() as g:
+        _fej2_repo(g, 'ab qal qal', '3|qal|x')
+        var(*beolvaszt(g, [_fej_csere('ab', 'abcdef')], '--ir'))
+        assert cella(g, BSZ_, BSZ_K, 'belso_fejek') == '7|qal|x'
+        n = naplo_ut(g)
+        var(*cli(g, 'visszavon', n, 'l1-00001', '--indok', 'x', '--ir'))
+        assert cella(g, BSZ_, BSZ_K, 'belso_fejek') == '3|qal|x'
+        var(*cli(g, 'utomeres', n))
+        # a visszaállító sor nélkül (a tábla a csere utáni pozíción maradt) az utómérés bukik
+        sorok = B.fajl_bajtok(n).decode('utf-8').rstrip('\n').split('\n')
+        _ir(g, 'naplok/BEOLVASZTAS/l1/naplo.tsv', sorok[:-1])
+        _atir(os.path.join(g, *BSZ_.split('/')), '3|qal|x', '7|qal|x')
+        kod, ki = cli(g, 'utomeres', n)
+        assert kod == 1 and 'belso_fejek' in ki, (kod, ki)
+
+
+def test_ze5_mintakapu_szamhatar_csoport_nyelv_hibas_sor():
+    """A mintasor csoportja, nyelve és aránya pontosan egyezik; egy bukó sor megállít."""
+    jo = ('G1', BSZ_, 50, 50)
+    for naplo, mintak in ((_minta('G1', 'angol', '150/500'), (jo,)), (_minta('G3', 'magyar', '50/50'), (jo,)),
+                          (_minta('G1', 'magyar', '50/50'), (jo,)),
+                          (_minta('G1', 'angol', '50/50') + '\n' + _minta('G1', 'angol', '80/100'),
+                           (jo, ('G1', BSZ_, 80, 100)))):
+        with ideiglenes_repo() as g:
+            _rov_repo(g, mintak)
+            _ir(g, 'naplok/M/minta.md', [naplo])
+            _git(g, 'commit', '-qam', 'naplo')
+            kod, ki = beolvaszt(g, [_rov(_GER + _ALEF, _ALEF + _GER)], '--ir')
+            assert kod != 0 and 'alaki_mintak.tsv' in ki, (naplo, kod, ki)
+
+
+def test_ze6_kettozott_geres():
+    """Ha a betű után már geres áll, a jel nem kerül mellé."""
+    with ideiglenes_repo() as g:
+        _rov_repo(g, _MINDEN, en='dread, ' + _GER + _Y + _GER + '\u05e4, i.e.')
+        kod, ki = beolvaszt(g, [_rov(_GER + _Y, _Y + _GER)], '--ir')
+        assert kod == 1 and 'alaki_nem_szabaly' in ki, (kod, ki)
+
+
+def test_ze7_csak_valodi_cimszo_tanu():
+    """A `bekezdes` és az `alcimszo` jelölőjű fej-sor első szava nem tanú; a fő címsoré igen."""
+    penna = '\u05e4\u05b8\u05bc\u05e0\u05b8\u05d4'          # פָּנָה
+    en = 'x ' + _GER + '\u05e4 y'
+    for jelolo, vart in (('bekezdes', 1), ('alcimszo', 1), ('fej', 0)):
+        with ideiglenes_repo() as g:
+            _rov_repo(g, (('G1', BSZ_, 50, 50),), en=en)
+            _ir(g, BSZ_, [_sor('strong', 'sorszam', 'utvonal', 'jelolo', 'jel', 'szoveg'),
+                          _sor('H0001', '1', 'fej', 'fej', '', _ROV_FEJ), _sor('H0001', '2', 'x', '', '', en),
+                          _sor('H0001', '3', 'fej', jelolo, '', penna + ' x')])
+            _git(g, 'commit', '-qam', 'jelolo')
+            kod, ki = beolvaszt(g, [_rov(_GER + '\u05e4', '\u05e4' + _GER)], '--ir')
+            assert kod == vart, (jelolo, kod, ki)
+
+
+def test_ze8_tanut_elvivo_visszavonas_megall():
+    """A címszót adó csere nem vonható vissza, amíg a rá épülő rövidítőjel-sor él."""
+    en = 'x ' + _GER + '\u05d2 y'
+    with ideiglenes_repo() as g:
+        _rov_repo(g, (('G1', BSZ_, 50, 50),), en=en)
+        _mert_repo(g, dict(MAGABAN, nev='M1'))
+        _git(g, 'add', '-A')
+        _git(g, 'commit', '-qm', 'm')
+        k1 = 'strong=H0001|sorszam=1'
+        c1 = cs(_AV, '\u05d2\u05d1', tabla=BSZ_, k=k1, mezo='szoveg', tanuk='M1@99.1::%s::igazol::section' % k1)
+        var(*beolvaszt(g, [c1, _rov(_GER + '\u05d2', '\u05d2' + _GER)], '--ir'))
+        n = naplo_ut(g)
+        elotte = pillanat(g)
+        alaki = next(s['azon'] for s in B.Naplo.olvas(n).sorok if s['tanuk'] == 'ALAKI::rovidites_jel')
+        kod, ki = cli(g, 'visszavon', n, 'l1-00001', '--indok', 'x', '--ir')
+        assert kod == 2 and alaki in ki, (kod, ki)
+        assert pillanat(g) == elotte
+        var(*cli(g, 'visszavon', n, alaki, '--indok', 'x', '--ir'))
+        var(*cli(g, 'visszavon', n, 'l1-00001', '--indok', 'x', '--ir'))
+        var(*cli(g, 'utomeres', n))
+
+
+def test_ze9_jahve_tanu_kiosztott_donteszammal():
+    """A Jahve-tanú szövege a kiosztott döntésszámot nevezi meg, nem a helyőrzőt (E32)."""
+    tanu = A.rovidites_helyek('x ' + _GER + _Y + ' y', set())[0][-1]
+    assert 'DT445' in tanu and 'DT-F' not in tanu, tanu
+
+
+def _tart(regi, uj, sorszam='2', elof='1/1'):
+    k = 'strong=H0001|sorszam=%s' % sorszam
+    return cs(regi, uj, elof=elof, tabla=BSZ_, k=k, mezo='szoveg', tanuk='M1@99.1::%s::igazol::section' % k)
+
+
+def _tart_repo(g, mintak, en, lemma=_AV):
+    """`_rov_repo` a tartalmi cseréhez szükséges mért tanúval."""
+    _rov_repo(g, mintak, en=en)
+    _mert_repo(g, dict(MAGABAN, nev='M1'))
+    _ir(g, 'naplok/M/eredmeny.tsv', [_sor('kulcs', 'alak')]
+        + [_sor('strong=H0001|sorszam=%s' % i, 'section') for i in '12'])
+    _ir(g, 'konkordancia/Strong_szotar.tsv', [_sor('Strong-szám', 'Szótő'), _sor('H0001', lemma)])
+    _git(g, 'add', '-A')
+    _git(g, 'commit', '-qm', 'tart')
+
+
+def _szakasz2(g):
+    return cella(g, BSZ_, 'strong=H0001|sorszam=2', 'szoveg')
+
+
+def test_zf1_mintasor_kotott_alaku():
+    """Csak a `minta:<tab>szabály<tab>nyelv<tab>csoport<tab>jo/osszes` sor minta; vegyes vagy más alakú sor nem."""
+    jo = _minta('G1', 'angol', '50/50')
+    rosszak = ('G1 angol: 45/50, magyar: 50/50', 'G1 angol: 49/50; G2 angol: 50/50',
+               'G1 angol nem mérve; 50/50 a G3 magyar mintája', 'G1-G3 angol: 50/50', 'G1 angol: 50/50',
+               jo.replace('\t', ' '), jo + '\tx', 'x ' + jo, _minta('G1', 'angolul', '50/50'),
+               _minta('G2', 'angol', '50/50'))
+    for naplo, vart in [(x, 2) for x in rosszak] + [(jo, 0)]:
+        with ideiglenes_repo() as g:
+            _rov_repo(g, (('G1', BSZ_, 50, 50),))
+            _ir(g, 'naplok/M/minta.md', [naplo])
+            _git(g, 'commit', '-qam', 'naplo')
+            kod, ki = beolvaszt(g, [_rov(_GER + _ALEF, _ALEF + _GER)], '--ir')
+            assert kod == vart and (kod == 0 or 'mintasor' in ki), (naplo, kod, ki)
+
+
+def test_zf2_uj_lanc_nem_ir_a_korabbi_rovidites_melle():
+    """Ha a cella mezőjében másik lánc élő `rovidites_jel` sora áll, új lánc oda nem ír; a másik mezőbe és a sor
+    visszavonása után igen."""
+    en = 'x ' + _GER + _AV + ' ' + _GER + _Y + ' y'
+    elso, masodik = _rov(_GER + _AV, _AV + _GER), _rov(_GER + _Y, _Y + _GER)
+    mintak = _MINDEN + tuple((c, F_, 50, 50) for c in ('G1', 'G3', 'JAHVE'))
+    with ideiglenes_repo() as g:
+        _rov_repo(g, mintak, en=en, hu=en)
+        _lemma(g, '\u05d0\u05d1\u05d2')
+        var(*beolvaszt(g, [elso], '--ir'))
+        _git(g, 'add', '-A')
+        _git(g, 'commit', '-qm', 'l1')
+        elotte = pillanat(g)
+        kod, ki = beolvaszt(g, [masodik], '--ir', lanc='l2')
+        assert kod == 2 and 'l1-00001' in ki, (kod, ki)
+        assert pillanat(g) == elotte
+        var(*beolvaszt(g, [_rov(_GER + _AV, _AV + _GER, tabla=F_)], '--ir', lanc='l3'))
+        _git(g, 'add', '-A')
+        _git(g, 'commit', '-qm', 'l3')
+        var(*cli(g, 'visszavon', naplo_ut(g), 'l1-00001', '--indok', 'x', '--ir'))
+        _git(g, 'commit', '-qam', 'vissza')
+        var(*beolvaszt(g, [elso], '--ir', lanc='l2'))
+
+
+def test_zf3_geres_sorszam_eltolasa():
+    """Ha a lánc egy tartalmi cseréje gerest töröl, egy másik betesz (a darabszám egyezik), a mezőbe nem ír rövidítőjelet."""
+    en = 'sec ' + _GER + '\u05d2, x ' + _GER + _AV + ' ' + _GER + _Y + ' y; end'
+    with ideiglenes_repo() as g:
+        _tart_repo(g, _MINDEN, en, lemma='\u05d0\u05d1\u05d2')
+        var(*beolvaszt(g, [_tart('sec ' + _GER + '\u05d2', 'sec \u05d2'), _tart('end', 'end ' + _GER + '\u05d2')], '--ir'))
+        for sor in (_rov(_GER + _AV, _AV + _GER), _rov(_GER + _Y, _Y + _GER)):
+            kod, ki = beolvaszt(g, [sor], '--ir')
+            assert kod == 1 and 'alaki_nem_szabaly' in ki, (kod, ki)
+    # a helyben maradó geres melletti tartalmi csere nem tilt
+    with ideiglenes_repo() as g:
+        _tart_repo(g, _MINDEN, 'sec x ' + _GER + _ALEF + ' y')
+        var(*beolvaszt(g, [_tart('sec', 'Sec'), _rov(_GER + _ALEF, _ALEF + _GER)], '--ir'))
+    assert not A.geres_mozdult(_GER + 'ab', _GER + 'ac') and A.geres_mozdult(_GER + 'ab', 'ab' + _GER)
+
+
+def test_zf4_x1_a_lap_szabalyaval():
+    """Az X1 a lap mintáját nézi: a geres előtti és utáni jel mellett sem lesz a hely G2."""
+    en = 'x ' + _ALEF + ' ' + _GER + '\u05d1' + _GER + ' y'
+    with ideiglenes_repo() as g:
+        _rov_repo(g, _MINDEN, en=en)
+        kod, ki = beolvaszt(g, [_rov(_ALEF + ' ' + _GER, _ALEF + _GER + ' ')], '--ir')
+        assert kod == 1 and 'alaki_nem_szabaly' in ki, (kod, ki)
+    assert A.rovidites_helyek(en, {'\u05d0\u05d1'})[0][0] == 'X1'
+
+
+def test_zf5_g0_naploja_nem_kaputabla():
+    """A G0 ítélet naplója csak a naplok/ alatti, követett fájl lehet."""
+    en = 'x ' + _ALEF + _Y + '\u05d1\u05bf ' + _GER + _Y + '\u05ea v'
+    _cs, s, v, uj, _tanu = A.rovidites_helyek(en, {'\u05d1\u05d9\u05ea'})[0]
+    sor = [BSZ_, 'strong=H0001|sorszam=2', 'szoveg', '1/1', en[s:v], uj, 'igazolt']
+    fej = _sor('tabla', 'kulcs', 'mezo', 'elofordulas', 'regi', 'uj', 'itelet', 'naplo')
+    for naplo, koveti, vart in ((_ITELET_UT, True, 1), (B.ALAKI_MINTAK_UT, True, 1), ('dontesek/g0.md', True, 1),
+                                ('naplok/M/g0.md', False, 1), ('naplok/M/g0.md', True, 0)):
+        with ideiglenes_repo() as g:
+            _rov_repo(g, (), en=en)
+            _lemma(g, '\u05d1\u05d9\u05ea')
+            _ir(g, _ITELET_UT, [fej, _sor(*sor, naplo)])
+            if naplo == B.ALAKI_MINTAK_UT:          # a mintatábla megjegyzésében ott áll a sor
+                _ir(g, naplo, ['# x\t' + _sor(*sor), _sor(*B.ALAKI_MINTA_OSZLOPOK)])
+            elif naplo != _ITELET_UT:
+                _ir(g, naplo, [_sor(*sor)])
+            if koveti:
+                _git(g, 'add', '-A')
+            kod, ki = beolvaszt(g, [_rov(en[s:v], uj)], '--ir')
+            assert kod == vart, (naplo, koveti, kod, ki)
+
+
+def test_zf6_teljes_tanu_a_visszavonas_es_a_csere_utan():
+    """A versengő címszó visszaállása (visszavonás) és a címszót elvivő vagy versengőt hozó tartalmi csere megáll, a függő
+    sor azonosítójával."""
+    gb = '\u05d2\u05d1'
+    jo, mintak = _rov(_GER + _ALEF, _ALEF + _GER), (('G1', BSZ_, 50, 50),)
+    # visszavonás: a visszaálló címszóval a futam másik szava is lehet rövidítés
+    with ideiglenes_repo() as g:
+        _tart_repo(g, mintak, 'x ' + _GER + _ALEF + ' \u05d2 y')
+        _atir(os.path.join(g, *BSZ_.split('/')), _ROV_FEJ, gb + ' fej')
+        _git(g, 'commit', '-qam', 'fej')
+        var(*beolvaszt(g, [_tart(gb, _AV, sorszam='1'), jo], '--ir'))
+        elotte = pillanat(g)
+        kod, ki = cli(g, 'visszavon', naplo_ut(g), 'l1-00001', '--indok', 'x', '--ir')
+        assert kod == 2 and 'tanúja' in ki and 'l1-00002' in ki, (kod, ki)
+        assert pillanat(g) == elotte
+    # tartalmi csere, ugyanazon a láncon és másikon: a címszó elvész
+    for lanc, azon in (('l1', 'l1-00003'), ('l2', 'l1-00003')):
+        with ideiglenes_repo() as g:
+            _tart_repo(g, mintak, 'x ' + _GER + '\u05d2 y')
+            var(*beolvaszt(g, [_tart(_AV, gb, sorszam='1'), _rov(_GER + '\u05d2', '\u05d2' + _GER)], '--ir'))
+            _git(g, 'add', '-A')
+            _git(g, 'commit', '-qm', 'l1')
+            elotte = pillanat(g)
+            kod, ki = beolvaszt(g, [_tart(gb, _AV, sorszam='1')], '--ir', lanc=lanc)
+            assert kod == 2 and 'tanúja' in ki and azon in ki, (lanc, kod, ki)
+            assert pillanat(g) == elotte
+    # tartalmi csere, amely a futamba versengő szót hoz
+    for lanc in ('l1', 'l2'):
+        with ideiglenes_repo() as g:
+            _tart_repo(g, mintak, 'x ' + _GER + _ALEF + ' y')
+            var(*beolvaszt(g, [jo], '--ir'))
+            _git(g, 'add', '-A')
+            _git(g, 'commit', '-qm', 'l1')
+            kod, ki = beolvaszt(g, [_tart(' y', ' \u05d5' + _ALEF + ' y')], '--ir', lanc=lanc)
+            assert kod == 2 and 'tanúja' in ki and 'l1-00001' in ki, (lanc, kod, ki)
+            var(*beolvaszt(g, [_tart(' y', ' z')], '--ir', lanc=lanc))
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv[:1] == ['--terv']:

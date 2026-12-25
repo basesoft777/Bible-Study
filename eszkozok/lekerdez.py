@@ -145,6 +145,7 @@ IGEHELY_STEP_RE = re.compile(r"^([1-3]?[A-Za-z]+)\.(\d+)\.(\d+)$")
 # ugyanezeken az utakon működik. A kimenet és a proveniencia scope-ja a
 # parancssori alakot mutatja; a találatok igehelyei az adat alakjában
 # („Sir”) állnak. (Az ÓSZ-adatokban a „Sir” csak a Siralmak lehet.)
+# A Sirák fia könyvét jelentő „Sir”-t a `sir_ellenorzes` szűri ki (N-F142a).
 SCOPE_ADAT_KONYV = {"JSir": "Sir"}   # parancssori könyv -> a magyar kulcsú adattáblák alakja
 SCOPE_TABLA_KONYV = {"Sir": "JSir"}  # parancssori könyv -> a Konyv_normalizalo_tabla alakja
 
@@ -160,6 +161,89 @@ def scope_adat_igehely(igehely):
         book, rest = igehely.rsplit(" ", 1)
         return f"{_scope_adat_konyv(book.strip())} {rest}"
     return igehely
+
+
+IGEHELY_ARGUMENTUMOK = ("igehely", "szakasz")  # az alparancsok igehelyet fogadó argumentumai
+SIR_RE = re.compile(r"^\s*Sir(\s+|\.)(.+)$")
+SIRALMAK_FEJEZETEI = 5
+
+
+def _sir_sirak(rest):
+    """A „Sir” utáni rész („24:5”, „24,5”, „4:1-6:3”, „24”) túlnyúlik-e a Siralmak 5 fejezetén.
+
+    Megengedőbb, mint a `parse_igehely`: a `tsk` a nem elemezhető alakra is n=0 sort írna."""
+    volt_vers = False
+    for resz in re.split(r"[-–—]", rest):
+        m = re.match(r"\s*(\d+)\s*([:.,]?)", resz)
+        if not m:
+            continue
+        if (m.group(2) or not volt_vers) and int(m.group(1)) > SIRALMAK_FEJEZETEI:
+            return True  # a „2:8-10” 10-e vers, nem fejezet
+        volt_vers = volt_vers or bool(m.group(2))
+    return False
+
+
+def sir_ellenorzes(args):
+    """N-F142a: a parancssori „Sir” a Siralmak (JSir); a Sirák könyve nincs az adatban.
+
+    1–5. fejezet: az eredmény marad, a stderr figyelmeztet. A 6. fejezettől, és a
+    STEPBible-alakban („Sir.2.8”; ott a Siralmak „Lam”) csak a Sirák lehet: hiba, még a
+    lekérdezés előtt, hogy n=0 proveniencia-sor vagy naplóbejegyzés ne keletkezzen."""
+    figyelmeztet = False
+    for nev in IGEHELY_ARGUMENTUMOK:
+        ertek = getattr(args, nev, None) or []
+        for hely in [ertek] if isinstance(ertek, str) else ertek:
+            m = SIR_RE.match(hely)
+            if not m:
+                continue
+            if m.group(1) == "." or _sir_sirak(m.group(2)):
+                print(f"hiba: {hely!r} — a Sirák könyve nincs az adatban; a „Sir” itt a Jeremiás "
+                      f"siralmai (JSir), {SIRALMAK_FEJEZETEI} fejezettel. Nem futott lekérdezés.",
+                      file=sys.stderr)
+                sys.exit(1)
+            figyelmeztet = True
+    if figyelmeztet:
+        print("figyelem: a „Sir” itt a Jeremiás siralmai (JSir); a Sirák könyve nincs az adatban.",
+              file=sys.stderr)
+
+
+KONYV_ELLENORZOTT = ("tsk", "gerinc", "scan")  # ezek ismeretlen könyvre némán n=0 sort írnának
+TSK_FEJEZET_VERS_RE = re.compile(r"[0-9]+:[0-9]+")  # a `tsk` egyetlen verset fogad
+
+
+def _ismert_konyv(book):
+    _, hu2step = book_tables()
+    return SCOPE_TABLA_KONYV.get(book, book) in hu2step
+
+
+def konyv_ellenorzes(args):
+    """Ismeretlen könyv vagy nem elemezhető igehely a `tsk`, a `gerinc` és a `scan --szakasz`
+    alatt: hiba még a lekérdezés előtt, hogy n=0 proveniencia-sor ne keletkezzen. A könyv a
+    Konyv_normalizalo_tabla.tsv magyar rövidítése (és a „Sir”); ismert könyv üres találata
+    továbbra is n=0. A könyvtári függvényeket (parse_*) nem érinti."""
+    if args.parancs not in KONYV_ELLENORZOTT:
+        return
+    for nev in IGEHELY_ARGUMENTUMOK:
+        ertek = getattr(args, nev, None) or []
+        for hely in [ertek] if isinstance(ertek, str) else ertek:
+            try:
+                if args.parancs == "tsk":  # egy igehely, „Könyv fejezet:vers” alakban
+                    resz = hely.strip().rsplit(" ", 1)
+                    if len(resz) != 2 or not TSK_FEJEZET_VERS_RE.fullmatch(resz[1]):
+                        raise ValueError(hely)
+                    book = resz[0]
+                else:
+                    book = parse_range(hely)[1]
+            except ValueError:
+                _konyv_hiba(hely, "nem elemezhető igehely")
+            if not _ismert_konyv(book):
+                _konyv_hiba(hely, f"ismeretlen könyv-rövidítés: {book!r}")
+
+
+def _konyv_hiba(hely, ok):
+    print(f"hiba: {hely!r} — {ok}. A Károli-rövidítés kell, szóközzel (pl. '1Móz 3:16'); a STEPBible-alak "
+          "('Gen.1.1') itt nem használható. Nem futott lekérdezés.", file=sys.stderr)
+    sys.exit(1)
 
 
 def scope_range(spec):
@@ -951,6 +1035,8 @@ class _ProvFogo:
 def futtat_naplozva(args, auditok=None, naplok_mappa=None, motivumok_tsv=None):
     """Az alparancs futtatása; --naplo esetén a kiírt proveniencia-sor(ok) naplózása.
     Hiba (érvénytelen ID/lépés, sikertelen alparancs) esetén semmit nem ír."""
+    sir_ellenorzes(args)
+    konyv_ellenorzes(args)
     naplo_id = getattr(args, "naplo", None)
     lepes = getattr(args, "lepes", None)
     if naplo_id is None:

@@ -37,7 +37,7 @@ A teológiailag súlyos csomópontok, amelyekhez tanítói egyezés kereshető:
 
 ## 2. Névsor
 
-*(A `sablonok/PaRDeS_tanitok_lista.md` jóváhagyott köréből; a „NEM jóváhagyott” és a „Mérlegelés alatt” nevek nem szerepelnek. Lekérés dátuma minden forrásnál: 2026.10.20.)*
+*(A `archivum/sablonok/PaRDeS_tanitok_lista.md` jóváhagyott köréből; a „NEM jóváhagyott” és a „Mérlegelés alatt” nevek nem szerepelnek. Lekérés dátuma minden forrásnál: 2026.10.20.)*
 
 **Célzottan, tanítónként megkeresett (13 tanító; ebből 7 önálló kereséssel, 6 csoportos, „VAGY” összekapcsolású lekérdezéssel).**
 
