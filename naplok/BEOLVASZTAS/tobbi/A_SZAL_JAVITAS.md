@@ -1,3 +1,65 @@
+# KI23.3 A szál — harmadik kör: a független Opus-kör hét tételének javítása (2026-12-25)
+
+**Lelet: a beadandó lista 252 LSJ-csere, 646 LSJ-kiürítés és 89 LXX-csere; a próbabeírás 0 elutasított sorral és 5/5 RENDBEN utóméréssel fut, az olvasói összevetés 0 romlott hely. A hat „nincs szócikk” szó egyike sem került cserére: a beolvasztó kapuja a Perseust egymagában csak a jóváhagyott 292 szón fogadja el. A zárólista összesítője BUKOTT: a minőségőr az alapon is sérül, és három láncnak nincs négyszám-mérője.**
+
+`scope=641aca8ad3 (az alap: e303e18a7) eldobható klónjai, helyben és a VPS-en | forras=proba_beiras.py, olvaso_osszevet.py, szaraz_proba.py --ellenoriz, zarolista.py (eszközfej: 14ef7309d) | ts=2026-12-25` · modell: claude-opus-5-6. A brief a kódolást Sonnet-alágensre írja: az éjjel megszakadt futás kódját átnéztem és újrateszteltem (a szerző modellje nem rögzült), a reggeli módosításokat Opus írta; ez eltérés a brieftől. Az `adat/` és a `konkordancia/` az ágon nem változott.
+
+| | előző kör | most |
+|---|---|---|
+| LSJ-csere | 254 | **252** |
+| LSJ-kiürítés | 652 | **646** |
+| LSJ névvel nyitott | 105 | **114** |
+| LSJ `nem_hiba` | 13 | 12 |
+| LXX-csere / nyitott | 89 / 145 | 89 / 145 |
+
+254 − 3 (G5071, G3501, G1857) + 1 (G2734) = 252. Az ellenőr állításait javítás előtt a Perseus-XML-ből, a TAGNT-ból és a táblákból újramértem.
+
+## Tételenként
+
+1. **Hibás előtag.** G0211, G0657, G3829 és G5493 javítva két tanúval (`lsj_elotag.tsv`); a G3829 tanúja a TAGNT Luk 10:35 πανδοχεύς, amely a G3830 alatt áll. G5071 névvel nyitott. Új teszt: `lsj_kotojel.py`, `lsj_kotojel_kivetel.tsv`, `teszt_lsj_kotojel.py`: a lista mind a 157 kötőjeles alakjából 124 Perseus-címszó, 33 névvel, indokkal átnézett kivétel, ismeretlen 0. Az ellenőr 38 fennakadt alakjával szemben az én mérésem a 254-es listán 35-öt adott (más kulcsképzés); az öt hibás ugyanaz.
+2. **A hat szó.** Mind kikerült a kiürítésből, és mind névvel nyitott (`lsj_potszoveg.py`, `KEZI`).
+   - G1672, G1673, G1674, G2203: a Perseus-szócikk egyértelmű, de a szó nincs a D71 szerint jóváhagyott 292 között. A beolvasztó (`LSJ_LISTA_SHA1`) ott a Perseust egymagában nem veszi tanúnak, így csak a TAGNT marad (`egytanus`). Kipróbálva: 4 elutasítás. A kaput nem módosítottam.
+   - G2972: a TBESG-lemma ékezete (Κώς) más, ékezet nélkül három szócikk jön.
+   - G4218: a πότε szócikke valóban tárgyalja a simuló ποτέ-t („indef. ποτε … enclit. Particle”, eng17#n85971), de az a G4219 szócikke; a szülőszócikk jelzéséhez szerkesztői döntés és vak ítélet kell.
+   - Az olvasó hamis mondata („… nincs önálló szócikk”) e hat szónál a beírás után is megmarad, mert a javítótábla sora nem változik.
+3. **`regi_proba`.** Mind a 341 sor géppel újraszámolt (`regi_proba.py --ellenoriz`: eltérés 0). 325 sor a `regi_proba_meres.tsv` mérési sorára mutat: 199 egész cella modul-sablon, 14 részleges Strong-mondat, 23 más szócikk (a két fedettség 0,5 alatt), 89 LXX (az LXX_OS a versben az újat adja, a régit egyszer sem). 16 sornál a gép nem dönt, ott névvel adott kézi ítélet áll (`regi_proba_itelet.tsv`). **Következmény:** a G1857 régi cellája ugyanaz a szócikk, torz címszóval; a próba nem „hibás”, ezért névvel nyitott.
+4. **G2734.** Szóköz pótolva (`τοῦ -ίζοντος`), a sor visszakerült.
+5. **G3501.** Névvel nyitott, a régi cella marad. A régi szöveg 100%-a megvan a νέος és a νεώτερος szócikkében; a csere az egyiket elvenné.
+6. **G1735.** Az átíró javítva, teszttel: `5.92.a/` → `5.92.ά`. Az ép anyagban egy sor mérése változik tőle (G0518, `2.121.e/`; a 0,99-es küszöbön 4262 → 4261 „ugyanaz”); a tanú 0,95-ön mért aránya nem változik. Más hely:
+   - G1586 `λ⟨*⟩/ξεις`: a forrásban egy betű hiányzik, az ékezetjel ezért maradt; nem javítható találgatás nélkül.
+   - **G2908, G2909 (`κρέτ-ψων`, `κάρτ-ψων`) és G3627 (`οἰκτιρ-ψω`):** a forrás Beta-jele `y`, az átíró ψ-nek olvassa; szerintem (`manual`) a nyomtatott LSJ-ben jod (y) áll. A repóban nincs rá tanú, a modul régi szövege is ψ-t ír. Nem javítottam, a három sor a listán maradt.
+7. **M4, M5, bemeneti listák.** A minőségőr hat fájlt név szerint, pontos útvonallal hagy ki, és kiírja (`BEMENETI_LISTAK`); más lánc és más nevű fájl továbbra is napló, teszttel. M4 a beírás után 9 → 8. **M5:** ugyanazon a fán két szám jön ki. A helyi gépen, ahol a Sefaria-tanúarchívum megvan, 3736 (ezt mérte az ellenőr); a VPS-en, archívum nélkül, 3768 (ezt írta a korábbi jelentés). Archívummal 12 787, nélküle 12 751 szópárt enged át az átemelt napló kivétele: a különbség az archívumra hivatkozó tanúkból jöhet (a helyi, archívum nélküli ellenpróba nem futott le). A lista része mindkettőben 0. Az alapon helyben: M2 3, M4 3, M5 3736; a beírás után M2 4, M4 8, M5 3736. A korábbi „M4 az alapon 2” helyesen 3.
+8. **G0633** névvel nyitott.
+
+## Zárólista (`zarolista.py tobbi`, VPS, `--kapu-nelkul`)
+
+ÁTMENT 55, BUKOTT 18, NEM MÉRHETŐ 1, KIHAGYVA 1. Átment: tiszta fa, csere-lista, próbamásolat (14 721 sor, 0 elutasított), utómérés archívum nélkül, olvasói összevetés, négy szám az `lsj` (252/252) és az `lsj_uritett` (646/646) láncra, a négy lap névsora (saját szón 0, említett szón 90 nyitott hely), mind a kilenc szűrő és gyanúlista.
+
+| bukás | ok | a listáé |
+|---|---|---|
+| négy szám: `lxx`, `lxx_hid`, `karoli_kh` | „nincs mérő ehhez”: a `teszt_azonossag.py` ezt a három táblát nem méri | nem; új mérő kell hozzá |
+| minőségőr, mind az öt láncra | M2 4 (3 az alapon, +1 a négy kettőzött KH-sor, elfogadva), M4 8 (hat láncunk mintája + `bdb_pr`, `listak`), M5 | az M4 hat mintája független ítélőt kér |
+| 7 teszt | az alapon pontosan ugyanaz bukik (`elszamolas`, `olvaso_pilot`, `olvaso_szerver`, `sebesseg`, `tervor`, `f212_cs3`, `kesz_lap_hamart`) | nem |
+| `teszt_futtat.py` | ismert helyi sebességbukás; az alapon más bukik | nincs szétválasztva |
+| `teszt_azonossag.py` | az alapon és a beírt fán a kimenet a futásidőt kivéve soronként azonos (a zárólista csak az idő miatt lát eltérést) | nem |
+| utómérés archívummal (nem mérhető) | a VPS-en nincs Sefaria-archívum | nem futott le: a helyi gépsorban a lezáráskor még várt |
+
+## A beíró menete
+
+A `folt/a_tanuk.patch` nélkül a beolvasztó mind a 341 cserét elutasítja (`tanu_ismeretlen`). A `proba_beiras.py` ezért az 1. lépésben felteszi, és név szerint megköveteli (hiányánál megáll, teszttel). A foltok az e303e18a7 alapra igazítva.
+
+## Ami nincs ellenőrizve
+
+- Teljes kapu, gyors kapu és lapgenerálás nem futott.
+- Az új listára független ellenőr és új vak minta nem volt.
+- A 16 kézi ítélet és a 33 kötőjeles kivétel egy modell (claude-opus-5-6) ítélete.
+
+**Nyitott kérdés: 1.** A három jod-gyanús cella (6. tétel) maradjon-e a listán. (a) Marad, ahogy a forrás és az olvasó mai szövege is hozza; most ez áll. (b) Kiesik, névvel nyitva, a G5071 mintájára: 249 csere. A javaslatom az (a), mert a hiba csak emlékezetből állított, és a G2908, G2909 régi cellája, illetve a G3627-é más szó szócikke.
+
+A szerkesztőre tartozhat, de a listát nem tartja vissza: a D71 kiterjesztése a négy szóra (292 → 296); addig névvel nyitottak.
+
+---
+
 # KI23.3 A szál — javítások a független ellenőr után (kódoló alügynök)
 
 **Lelet: az A–H nyolc pontja javítva; a friss klónos beírás 0 elutasított sor, 5/5 utómérés RENDBEN, de a beírás tartományán a CI E56 szabálya HIBA, és az ellenőr 1., 9., 10. tétele nyitott (döntés).**

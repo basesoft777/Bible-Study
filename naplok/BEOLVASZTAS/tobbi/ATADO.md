@@ -1,5 +1,7 @@
 # KI23.3 — átadó a beírási lépéshez (2026-12-23, claude-opus-5-6)
 
+**A mai számok (2026-12-25, harmadik kör):** LSJ-csere 252, kiürítés 646; a lenti 255 és 652 korábbi állapot. A beíró 1. lépése a foltok feltétele: a `folt/a_tanuk.patch` nélkül mind a 341 csere `tanu_ismeretlen`.
+
 **Állás:** az előkészítés kész, adattábla nem változott. Ág: `claude/f241-ki23-3-tobbi-lanc` (alap: `bf3ead404`), draft PR a gyűjtőágra: #1452. Beírás csak a kapitány
 jelzésére, a KI23.9 és a #1450 beolvasztása után. Számok: `MERES.md`, `SORNAPLO.md`, `URES_CELLA.md`; döntések: D56, D59, D62, D71, és a szerkesztő 2026-12-23-i „Igen, elég” és
 „Igen, törölhető” szava.

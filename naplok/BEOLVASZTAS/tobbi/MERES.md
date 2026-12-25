@@ -1,5 +1,7 @@
 # KI23.3 száraz próba — mérés (2026-12-23)
 
+**A mai számok (2026-12-25, harmadik kör):** LSJ-csere 252, kiürítés 646, névvel nyitott 114; az alábbi 255, 652 és 80 + 24 korábbi állapot. Részletek: `A_SZAL_JAVITAS.md`, első szakasz.
+
 `proveniencia: scope=a négy javítóréteg a mai fán (bf3ead404) | forras=naplok/BEOLVASZTAS/tobbi/szaraz_proba.py | ts=2026-12-23`
 
 Parancs: `python naplok/BEOLVASZTAS/tobbi/szaraz_proba.py mind --perseus <mappa>`; a teljes körű `--ellenoriz`

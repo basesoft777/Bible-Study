@@ -15,7 +15,11 @@ Az `lsj` részhez a `--perseus` mappa a 27 Perseus-XML (`PerseusDL/lexica@1c34cd
 | `lsj_csere.tsv` | 292 cellacsere | igen |
 | `lsj_kiserolap.tsv` | a 292 sor osztálya, módszere, szófaja, homográfjai, sablon, próba-eredmény | nem |
 | `lsj_nincs_szocikk.tsv` | 732 nyitott sor | nem |
-| `lsj_reprodukalas.tsv` | a `keszit` és a tábla eltérő cellái (üres) | nem |
+| `lsj_reprodukalas.tsv` | a `keszit` és a tábla eltérő cellái (ma a G1735 szövege) | nem |
+| `lsj_javitosor_valtozas.tsv` | a javítótábla módosuló sorai (G1735); a `proba_beiras.py` írja be | nem |
+| `regi_proba_meres.tsv`, `regi_proba_itelet.tsv` | a `regi_proba` mérési sorai és a 16 kézi ítélet (`regi_proba.py`) | nem |
+| `lsj_kotojel.tsv`, `lsj_kotojel_kivetel.tsv` | a kötőjeles alakok és az átnézett kivételek (`lsj_kotojel.py`) | nem |
+| `nyitott_negy_lap.tsv` | a négy lap szavaira eső nyitott helyek (`nyitott_negy_lap.py`) | nem |
 | `lsj_meres.tsv`, `lsj_meres_osszegzes.tsv` | a Perseus mint tanú mérése az ép sorokon | nem |
 | `lsj_ellentmondas.tsv` | a Perseus-lemma eltérései (Strong_szotar, TBESG, Macula_gorog) | nem |
 | `lxx_csere.tsv` | 234 token (a nem írhatók is) | igen |

@@ -1,5 +1,7 @@
 # KI23.3 A szál — a teljes beírás próbamásolaton
 
+*(2026-12-25: a mai számok, 252 csere és 646 kiürítés, az `A_SZAL_JAVITAS.md` első szakaszában.)*
+
 **Lelet: a próbamásolaton 0 elutasított sor (LSJ 255/0, LXX 89/0), mind az 5 utómérés RENDBEN Sefaria-archívum nélkül, a négy szám rendben (lsj 255/255, lsj_uritett 652/652); az olvasói szövegben a Károli-számláló ismert kiesésén kívül 1 mondat változik (ISTENTISZT-001, G1941), ezért a „0 romlott hely” mérce nem teljesül maradéktalanul.** A minőségőr a beírás előtt és után is SÉRÜL. *(Az 1–7. szakasz a korábbi körök állapota; a mai számok a 8. szakaszban.)*
 
 `scope=teljes beírás eldobható klónokon (/tmp/…/alC/klon_p1, klon_p4) a claude/f241-ki23-3-szal ágon, a commitolt e147f37c6 és a még nem commitolt szál-fájlok | forras=proba_beiras.py, olvaso_osszevet.py, a lent megnevezett eszközök | ts=2026-12-24` · mérte: claude-sonnet-5-6

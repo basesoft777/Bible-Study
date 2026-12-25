@@ -1,5 +1,7 @@
 # A 652 helykitöltő LSJ-cella kiürítése: mit kezel, és mi méri kimaradásnak
 
+*(2026-12-25: a kiürítési lista ma 646 sor; hat szó névvel nyitott. A mérés a 652 soros állapoté.)*
+
 **Lelet: az olvasó, a lapgenerátor és a nyílt mag jól kezeli az üres cellát, de csak ha az `adat/lsj_forras_javitas.tsv` 652 sorának `modul_hash`-e együtt változik; a négy szám mérője a mai kódjával elbukik (angol 0/652, olvasó 0/652).**
 
 `scope=a lsj_potszoveg_csere.tsv 652 sora, négy fa-változat ideiglenes másolatban | forras=LSJ_teljes.tsv, adat/lsj_forras_javitas.tsv, az eszközök közvetlen hívása | ts=2026-12-23` · mérte: claude-sonnet-5-6
