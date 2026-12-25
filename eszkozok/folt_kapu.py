@@ -30,16 +30,17 @@ Hatály: a kapu merge-e utáni új sorok. A régi sorokat nem kell visszamenőle
 Javítóréteg-kapu (F241-KI26.1, `--javitoreteg`, a munkakönyvtáron; `adat/SEMA.md` 2.78, `kapu_modok.tsv` `javitoreteg`):
 betöltés és megjelenítés között nem fut adatjavítás, a lapgenben és az olvasóban nincs cikkazonosítós feltétel.
   T a javítótábla (`adat/`, `konkordancia/` `*_javitas*` / `*_kezi*` .tsv; a prózanapló nélkül) nem üres: sorszám és olvasók;
-  O a megjelenítési út (a lapkód, az olvasó-szerver és az általuk importált `eszkozok/` modulok) javítótáblát említ
-    (név, azonosító, import, szöveg-literál; a megjegyzés és a docstring nem);
-  C ugyanott motívum-azonosítóra épülő feltétel (összehasonlítás, halmaz-, lista-, szótárelem, SQL `id='…'`, névhez kötés);
-  J javító nevű függvény hívása (vagy `javit…=` argumentum): adatjavításnak számít, ha a neve nincs a zárt listán.
+  O a megjelenítési út javítótáblát említ (név, azonosító, import, szöveg-literál; a megjegyzés és a docstring nem). A
+    megjelenítési út: a lapkód, az olvasó-szerver, az általuk importált vagy fájlútról betöltött `eszkozok/` modulok (a
+    `*_kapu.py` is), és a nem Python megjelenítési fájlok (sablon, .js, .css, konfiguráció);
+  C ugyanott cikkazonosító vagy annak nagybetűs töve bármely szövegállandóban, az írásmódtól függetlenül;
+  J javító nevű függvény hívása, importja (álnéven is), továbbadása vagy `javit…=` argumentum: adatjavításnak számít, ha a neve nincs a zárt listán.
     Adatjavítás az, ami betöltés és megjelenítés között szótári szöveget, igehelyet vagy Strong-számot cserél; a névelő-,
     írásjel- és kiejtés-formázó nem az;
   E (csak `--javitoreteg` a parancssorból) elszámolatlan mérés: az `eszkozok/elszamolas/` jegyzék-ellenőrzése
     (`jegyzek_hibak`): ítéletet hordozó fájl besorolás nélkül.
-Kivétel csak a `JAVITORETEG_KIVETEL` zárt listán, fajtánként (tábla, feltétel, hívás), indokkal: új név a listába
-írva megy át.
+Kivétel csak a `JAVITORETEG_KIVETEL` zárt listán, fajtánként (modul, tábla, feltétel, hívás), indokkal és a tartalom
+ujjlenyomatával: új név vagy megváltozott tartalom (új cikk, új adatjavítás ugyanazon név alatt) lelet.
 T, O, C, J, E módja a kapcsolótáblából: `figyelmeztet` = FIGYELMEZTETÉS, kilépési kód 0; `bukik` vagy hiányzó sor = HIBA.
 
 A számlálót a kapu nem futtatja (lassú lehet); a `--futtat` kapcsoló lefuttatja, és az utolsó kiírt egész számot az
@@ -55,6 +56,7 @@ Kilépési kód: 0 rendben, 1 hiba, 2 használati vagy git-hiba.
 """
 import argparse
 import ast
+import hashlib
 import os
 import re
 import subprocess
@@ -865,47 +867,65 @@ KAPU_MODOK = 'adat/kapu_modok.tsv'
 JAVITORETEG_KAPCSOLO = 'javitoreteg'
 MOTIVUMOK = 'adat/motivumok.tsv'
 JAVITOTABLA_MAPPAK = ('adat/', 'konkordancia/')
-# A javítóréteg-kapu zárt kivétellistája, EGY helyen (F241-KI26.1). Új név csak ide írva megy át; a halott bejegyzést a
-# `teszt_folt_kapu.JavitoretegKivetel` fogja. `tabla`: út -> indok. `feltetel`: (modul, a feltételt hordozó legkülső
-# függvény vagy modulszintű név) -> indok. `hivas`: (modul, hívott név) -> indok.
+# A javítóréteg-kapu zárt kivétellistája, EGY helyen (F241-KI26.1): kulcs -> (indok, ujjlenyomat). Új név vagy megváltozott
+# tartalom csak ide írva megy át; az új ujjlenyomatot a lelet kiírja, átírni a változás átnézése után szabad. A halott
+# bejegyzést a `teszt_folt_kapu.JavitoretegKivetel` fogja. `modul`: út (a modul leleteit nem nézi; ujjlenyomat: a kör többi
+# moduljában használt nevei és függvényeik törzse). `tabla`: út (a tartalom; a `CSAK_FEJLEC` tábláinál a fejléc). `feltetel`:
+# (fájl, a cikkazonosítót hordozó legkülső függvény vagy modulszintű név) (az azonosítót hordozó utasítások). `hivas`:
+# (fájl, hívott név) (a hívó utasítások és a függvény törzse; sablonnál a sor).
 JAVITORETEG_KIVETEL = {
+    'modul': {'eszkozok/ellenoriz.py': ('a repó adat- és lapellenőrzője, a lapra nem ír; a kör csak a rögzített neveit használja (a hivatkozott moduljai benne vannak)', 'c26dd4521563')},
     'tabla': {
-        'adat/lap_javitasok.tsv': 'a prózajavítás naplója (/lap-javit), nem adatot javító tábla',
-        'adat/kiejtes_kivetelek.tsv': 'a kiejtés-formázó kivételszótára, szótári szöveget, igehelyet, Strong-számot nem cserél',
-        'adat/kiejtes_heber_kivetelek.tsv': 'a héber kiejtés-formázó kivételszótára, szótári szöveget nem cserél',
-        'adat/sece_homonim_alsor.tsv': 'a SECE homonim-alsorok jegyzéke (bemenő adat), nem cserél szöveget',
+        'adat/lap_javitasok.tsv': ('a prózajavítás naplója (/lap-javit), nem adatot javító tábla', '6b6443564f11'),
+        'adat/kiejtes_kivetelek.tsv': ('a kiejtés-formázó kivételszótára, szótári szöveget, igehelyet, Strong-számot nem cserél', '799bcece31bc'),
+        'adat/kiejtes_heber_kivetelek.tsv': ('a héber kiejtés-formázó kivételszótára, szótári szöveget nem cserél', 'e896e47343b6'),
+        'adat/sece_homonim_alsor.tsv': ('a SECE homonim-alsorok jegyzéke (bemenő adat), nem cserél szöveget', '06e6145f6b05'),
     },
     'feltetel': {
-        ('eszkozok/sqlite_epit.py', 'probak'): 'az adatbázis-építő önpróbája: elvárt értéket vet össze, megjelenítést nem vezérel',
-        ('eszkozok/general.py', 'K9_KULON_BLOKK_ID'): 'a generátor belépőpontjának hiánylista-bontása, szótári szöveget nem javít',
-        ('eszkozok/lexikon_general.py', 'KETRETEGU_BDB_KARTYA'): 'szerkezeti kapcsoló, szöveget nem javít; a halmaz megszűnéséig',
-        ('eszkozok/lexikon_general.py', 'UJ_LAPSZERKEZET'): 'szerkezeti kapcsoló, szöveget nem javít; a halmaz megszűnéséig',
+        ('eszkozok/sqlite_epit.py', 'probak'): ('az adatbázis-építő önpróbája: elvárt értéket vet össze, megjelenítést nem vezérel', '5d4f22dbe19d'),
+        ('eszkozok/general.py', 'K9_KULON_BLOKK_ID'): ('a generátor belépőpontjának hiánylista-bontása, szótári szöveget nem javít', '620bca85ae43'),
+        ('eszkozok/olvasoi_kapu.py', 'KAPUK'): ('az olvasói kapu szabályleírásai (tételszám a mondatban), feltételt nem vezérel', '0c98d6011128'),
+        ('eszkozok/olvasoi_kapu.py', 'ARANY'): ('az olvasói kapu mércelapja: ellenőriz, megjelenítést nem vezérel', 'dfc929d394ae'),
+        ('eszkozok/lexikon_general.py', 'KETRETEGU_BDB_KARTYA'): ('szerkezeti kapcsoló, szöveget nem javít; a halmaz megszűnéséig', 'c5e78345afac'),
+        ('eszkozok/lexikon_general.py', 'UJ_LAPSZERKEZET'): ('szerkezeti kapcsoló, szöveget nem javít; a halmaz megszűnéséig', '50afd1dff651'),
     },
     'hivas': {
-        ('eszkozok/karoli_modern_export.py', 'nevelo_javit'): 'névelő-formázó (a/az), nem adatjavítás',
-        ('eszkozok/karoli_strong_export.py', 'nevelo_javit'): 'névelő-formázó (a/az), nem adatjavítás',
-        ('eszkozok/olvaso_szerver/szokartya_szoveg.py', 'geresh_javit'): 'a rövidítőjel helye (írásjel-formázó), betűt, szót nem cserél',
-        ('eszkozok/lapgen/munkaszo.py', '_tabla_javit'): 'a tábla ismétlődő mondatait jegyzetbe rendező tördelés',
-        ('eszkozok/lsj_forras_javit.py', 'JavitasHiba'): 'kivételosztály, nem javítás',
-        ('eszkozok/lxx_os_import.py', 'lefedettseg_javit_konyv'): 'importkor futó, fájlt író lépés, a betöltés előtt',
-        ('eszkozok/bdb_tagolas.py', 'javit'): 'paraméter-horog: javítást egy hívó sem ad át (a `javit=` argumentumot a kapu fogja)',
-        ('eszkozok/lapgen/bemenet/gerinc.py', 'forras_javitott'): 'a példahely okkódjának olvasása (jelölés), cserét nem végez',
-        ('eszkozok/lapgen/bemenet/gerinc.py', 'forras_javitott='): 'a példahely jelölő mezőjének átadása, cserét nem végez',
-        ('eszkozok/lapgen/szamitas/kolofon.py', 'javitasok='): 'a kolofon javítási dátumai (a prózanapló), cserét nem végez',
-        ('eszkozok/lapgen/bemenet/nyelvi_hatter.py', 'b77_lsj_forras_javitas'): 'jelző mondatot ad a lapra, szótári szöveget nem cserél',
-        ('eszkozok/lapgen/bemenet/kereszthiv.py', '_javitott_epit'): 'az ellenőrzött Károli-KH tábla betöltése (sorválogatás), helyet nem cserél',
-        ('eszkozok/lapgen/bemenet/kereszthiv.py', 'b72_karoli_kh_javitott'): 'az ellenőrzött Károli-KH tábla betöltése (sorválogatás), helyet nem cserél',
-        ('eszkozok/karoli_kh_szuro.py', '_javitott'): 'az ellenőrzött Károli-KH tábla betöltése (sorválogatás), helyet nem cserél',
+        ('eszkozok/karoli_modern_export.py', 'nevelo_javit'): ('névelő-formázó (a/az), nem adatjavítás', 'a0418dfde994'),
+        ('eszkozok/karoli_strong_export.py', 'nevelo_javit'): ('névelő-formázó (a/az), nem adatjavítás', 'bc13eb287087'),
+        ('eszkozok/olvaso_szerver/szokartya_szoveg.py', 'geresh_javit'): ('a rövidítőjel helye (írásjel-formázó), betűt, szót nem cserél', '28c5e303bd57'),
+        ('eszkozok/lapgen/munkaszo.py', '_tabla_javit'): ('a tábla ismétlődő mondatait jegyzetbe rendező tördelés', '5808cd445cd7'),
+        ('eszkozok/lsj_forras_javit.py', 'JavitasHiba'): ('kivételosztály, nem javítás', 'ca36fc74f624'),
+        ('eszkozok/lxx_os_import.py', 'lefedettseg_javit_konyv'): ('importkor futó, fájlt író lépés, a betöltés előtt', '3087e25eaa4e'),
+        ('eszkozok/bdb_tagolas.py', 'javit'): ('paraméter-horog: javítást egy hívó sem ad át (a `javit=` argumentumot a kapu fogja)', '4f51f0b8a7d3'),
+        ('eszkozok/lapgen/bemenet/gerinc.py', 'forras_javitott'): ('a példahely okkódjának olvasása (jelölés), cserét nem végez', 'ba9d72a5c61d'),
+        ('eszkozok/lapgen/bemenet/gerinc.py', 'forras_javitott='): ('a példahely jelölő mezőjének átadása, cserét nem végez', 'd386a5eebef7'),
+        ('eszkozok/lapgen/szamitas/kolofon.py', 'javitasok='): ('a kolofon javítási dátumai (a prózanapló), cserét nem végez', '00f9dd160dcf'),
+        ('eszkozok/lapgen/szamitas/kolofon.py', 'javitasok'): ('ugyanaz a dátummező, az olvasása', 'ba812e2ee62a'),
+        ('eszkozok/lapgen/megjelenites/md/kolofon.py', 'javitasok'): ('ugyanaz a dátummező, a kiírása', '75adb8cbfe3d'),
+        ('eszkozok/lapgen/szamitas/szotari_gerinc.py', 'forras_javitott'): ('a példahely jelölő mezőjének olvasása, cserét nem végez', '6a03383f5e4e'),
+        ('eszkozok/nyilt_mag_szovegek.py', 'nevelo_javit'): ('névelő-formázó (a/az), nem adatjavítás', 'f323622aa96e'),
+        ('eszkozok/nyilt_mag_export.py', 'nevelo_javit'): ('névelő-formázó (a/az), nem adatjavítás', 'a48cb437ea65'),
+        ('eszkozok/nyilt_mag_export.py', 'kh_javitott'): ('az ellenőrzött Károli-KH tábla szintjeinek számlálása, helyet nem cserél', 'feaec0d8abaf'),
+        ('eszkozok/olvaso_szerver/konfig/feliratok.tsv', 'kezi_identitas_javitas'): ('a versmegfeleltetés forrásának olvasói felirata', 'e989a8d77455'),
+        ('eszkozok/lapgen/bemenet/nyelvi_hatter.py', 'b77_lsj_forras_javitas'): ('jelző mondatot ad a lapra, szótári szöveget nem cserél', '0c9e31a803dc'),
+        ('eszkozok/lapgen/bemenet/kereszthiv.py', '_javitott_epit'): ('az ellenőrzött Károli-KH tábla betöltése (sorválogatás), helyet nem cserél', 'faf1143e77a3'),
+        ('eszkozok/lapgen/bemenet/kereszthiv.py', 'b72_karoli_kh_javitott'): ('az ellenőrzött Károli-KH tábla betöltése (sorválogatás), helyet nem cserél', '62a7ef2296de'),
+        ('eszkozok/karoli_kh_szuro.py', '_javitott'): ('az ellenőrzött Károli-KH tábla betöltése (sorválogatás), helyet nem cserél', 'a7978b337daf'),
     },
 }
+# Növekvő napló: a sorai a rendes menetben szaporodnak, ezért csak a fejléce rögzített.
+CSAK_FEJLEC = frozenset({'adat/lap_javitasok.tsv'})
 # A `kivétel` / `alsor` nevű tábla a megjelenítési úton csak a zárt listáról olvasható.
 KIVETELNEV_RX = re.compile(r'kivetel|alsor', re.IGNORECASE)
 ELSZAMOLAS_MAPPA = 'eszkozok/elszamolas'
-# Az import-gráfban álló, de nem megjelenítő modulok (ellenőrzők, nyílt export): az O, C és J pont nem nézi őket.
-MEGJELENITES_KIZART_RX = re.compile(r'^eszkozok/(?:ellenoriz\.py|nyilt_mag_[^/]*\.py|[^/]*_kapuk?\.py|lapgen/regresszio\.py)$')
 MOTIVUM_ID_RX = re.compile(r'^([A-Z]+-\d{3})\t', re.M)
-SQL_ID_RX = re.compile(r"(?:=|\bIN\s*\()\s*'([A-Z]+-\d{3})'", re.IGNORECASE)
 JAVITO_HIVAS_RX = re.compile(r'javit', re.IGNORECASE)
+# A nem Python megjelenítési fájlok: az olvasó-szerver és a lapgen mappájában mind, máshol az, amelyikre a kód hivatkozik.
+SABLON_KIT = ('.js', '.mjs', '.html', '.htm', '.css', '.json', '.toml', '.svg', '.j2', '.jinja', '.jinja2', '.tmpl', '.tpl')
+SABLON_MAPPAK = ('eszkozok/olvaso_szerver/', 'eszkozok/lapgen/')
+SABLON_KONFIG_RX = re.compile(r'^eszkozok/olvaso_szerver/konfig/[^/]+\.tsv$')
+UTROL_TOLTOK = frozenset({'spec_from_file_location', 'SourceFileLoader', 'load_source', 'run_path'})
+NEVROL_TOLTOK = frozenset({'import_module', '__import__', 'run_module'})
 
 
 def _szoveg(root, ut):
@@ -937,8 +957,20 @@ def _tabla_to(ut):
     return re.sub(r'as(?:ok)?$', '', os.path.splitext(os.path.basename(ut))[0])
 
 
+def _fa(x):
+    """Forrásszövegből szintaxisfa; a kész fát változatlanul adja."""
+    return ast.parse(x) if isinstance(x, str) else x
+
+
+def _bejar(fa):
+    """A fa minden csomópontja, egyszer bejárva (a lista a fán marad: a kör 200 modulját több keresés is olvassa)."""
+    if not hasattr(fa, 'bejart'):
+        fa.bejart = list(ast.walk(fa))
+    return fa.bejart
+
+
 def _docstringek(fa):
-    return {id(n.value) for n in ast.walk(fa) if isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant)}
+    return {id(n.value) for n in _bejar(fa) if isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant)}
 
 
 def _nevek(n, docstringek):
@@ -960,9 +992,9 @@ def _nevek(n, docstringek):
 
 def _emlitesek(forras, tovek):
     """{tő: első sorszám}: mely javítótábla-tövet említi a modul."""
-    fa = ast.parse(forras)
+    fa = _fa(forras)
     docstringek, ki = _docstringek(fa), {}
-    for n in ast.walk(fa):
+    for n in _bejar(fa):
         for s in _nevek(n, docstringek):
             for to in tovek:
                 if to.lower() in s.lower():
@@ -971,65 +1003,312 @@ def _emlitesek(forras, tovek):
     return ki
 
 
-def cikkazonosito_feltetelek(forras, idk):
-    """[(sor, azonosító, név)]: motívum-azonosítóra épülő feltétel a modulban; a név a legkülső függvény (osztály) vagy a
-    modulszintű értékadás neve (a kivétellista kulcsa), ezek híján `<modul>`."""
-    fa = ast.parse(forras)
-    docstringek, ki = _docstringek(fa), set()
+def _hivott(n):
+    """A hívás célnevének utolsó tagja (`a.b.f(...)` -> `f`)."""
+    return n.func.id if isinstance(n.func, ast.Name) else n.func.attr if isinstance(n.func, ast.Attribute) else ''
 
-    def azonosito(p):
-        if isinstance(p, ast.Constant) and isinstance(p.value, str) and p.value in idk:
-            ki.add((p.lineno, p.value))
 
-    for n in ast.walk(fa):
-        if isinstance(n, ast.Compare):
-            for p in [n.left] + n.comparators:
-                azonosito(p)
-        elif isinstance(n, (ast.Set, ast.List, ast.Tuple)):
-            for p in n.elts:
-                azonosito(p)
-        elif isinstance(n, ast.Dict):
-            for p in n.keys:
-                azonosito(p)
-        elif isinstance(n, (ast.Assign, ast.AnnAssign)) and n.value is not None:
-            azonosito(n.value)
-        elif isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docstringek:
-            ki.update((n.lineno, m) for m in SQL_ID_RX.findall(n.value) if m in idk)
+def _literal(n):
+    return n.value if isinstance(n, ast.Constant) and isinstance(n.value, str) else None
+
+
+def azonosito_rx(idk):
+    """Cikkazonosító (kis- és nagybetűvel is) vagy a nagybetűs töve önálló szóként (`HAMART`, `HAMART-`)."""
+    tovek = sorted({i.rsplit('-', 1)[0] for i in idk})
+    return re.compile(r'(?i:(?<![A-Z0-9])(?:%s)(?![0-9]))|(?<![A-Z0-9])(?:%s)(?![A-Z0-9])'
+                      % ('|'.join(map(re.escape, sorted(idk))), '|'.join(map(re.escape, tovek))))
+
+
+def _gazdak(fa):
+    """A sor -> név függvény: a legkülső függvény, osztály vagy modulszintű értékadás neve, ezek híján `<modul>`."""
     tartomanyok = []
     for n in fa.body:
         cel = n.targets[0] if isinstance(n, ast.Assign) else getattr(n, 'target', None)
         nev = getattr(n, 'name', None) or (cel.id if isinstance(cel, ast.Name) else None)
         if nev:
-            tartomanyok.append((n.lineno, n.end_lineno, nev))
-
-    def gazda(sor):
-        return next((nev for tol, ig, nev in tartomanyok if tol <= sor <= ig), '<modul>')
-
-    return sorted((sor, i, gazda(sor)) for sor, i in ki)
+            tol = min([n.lineno] + [d.lineno for d in getattr(n, 'decorator_list', [])])
+            tartomanyok.append((tol, n.end_lineno, nev))
+    return lambda sor: next((nev for tol, ig, nev in tartomanyok if tol <= sor <= ig), '<modul>')
 
 
-def javito_hivasok(fa):
-    """{név: első sor}: javító nevű hívás és `javit…=` argumentum."""
-    ki = {}
-    for n in ast.walk(fa):
-        if isinstance(n, ast.Call):
-            f = n.func
-            nevek = [f.id if isinstance(f, ast.Name) else f.attr if isinstance(f, ast.Attribute) else '']
-            nevek += ['%s=' % k.arg for k in n.keywords if k.arg]
-            for fn in nevek:
-                if JAVITO_HIVAS_RX.search(fn):
-                    ki[fn] = min(ki.get(fn, n.lineno), n.lineno)
+def _azonosito_allandok(fa, idk):
+    """[(csomópont, [azonosítók])]: a cikkazonosítót hordozó szövegállandók, a docstringek nélkül."""
+    rx, docstringek, ki = azonosito_rx(idk), _docstringek(fa), []
+    for n in _bejar(fa):
+        if isinstance(n, ast.Constant) and isinstance(n.value, (str, bytes)) and id(n) not in docstringek:
+            talalt = rx.findall(n.value if isinstance(n.value, str) else n.value.decode('utf-8', 'replace'))
+            if talalt:
+                ki.append((n, talalt))
     return ki
 
 
-def megjelenitesi_modulok(root):
-    """A lapkód, az olvasó-szerver és az általuk importált `eszkozok/` modulok, a kizártak nélkül."""
+def cikkazonosito_feltetelek(forras, idk):
+    """[(sor, azonosító, név)]: a modul minden szövegállandója, amelyben cikkazonosító vagy annak töve áll, az írásmódtól
+    függetlenül (összehasonlítás, `match`, szótárkulcs és -index, argumentum, `split`, reguláris kifejezés, SQL).
+    A docstring és a megjegyzés nem számít. A név a kivétellista kulcsa (`_gazdak`)."""
+    if not idk:
+        return []
+    fa = _fa(forras)
+    gazda = _gazdak(fa)
+    return sorted({(n.lineno, i, gazda(n.lineno)) for n, talalt in _azonosito_allandok(fa, idk) for i in talalt})
+
+
+def _fuggvenynevek(fak):
+    """A javító nevű függvények és osztályok neve a megadott szintaxisfákban."""
+    return {n.name for fa in fak for n in _bejar(fa)
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and JAVITO_HIVAS_RX.search(n.name)}
+
+
+def javito_csomopontok(fa, fuggvenyek=frozenset(), modulok=frozenset()):
+    """{név: [csomópont]}: javító nevű hívás, `javit…=` argumentum, és a javító függvény hívás nélküli használata: import
+    (álnéven is, az eredeti nevén), továbbadás, értékül adás, `getattr`. A `fuggvenyek` az ismert javító függvények,
+    a `modulok` a javító nevű modulok neve; a javító nevű adatváltozó átadása nem lelet."""
+    sajat, helyi, hivasfej = set(), set(), set()
+    for n in _bejar(fa):
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            sajat.add(n.name)
+        elif isinstance(n, (ast.Import, ast.ImportFrom)):
+            sajat.update(a.asname or a.name for a in n.names)
+        elif isinstance(n, ast.arg):
+            helyi.add(n.arg)
+        elif isinstance(n, ast.Name) and not isinstance(n.ctx, ast.Load):
+            helyi.add(n.id)
+        elif isinstance(n, ast.Call):
+            hivasfej.add(id(n.func))
+    ki = {}
+
+    def lelet(nev, n):
+        if nev and JAVITO_HIVAS_RX.search(nev):
+            ki.setdefault(nev, []).append(n)
+
+    for n in _bejar(fa):
+        if isinstance(n, ast.Call):
+            lelet(_hivott(n), n)
+            for k in n.keywords:
+                lelet('%s=' % k.arg if k.arg else '', n)
+            if _hivott(n) in ('getattr', 'attrgetter', 'methodcaller'):
+                for p in n.args:
+                    lelet(_literal(p), n)
+        elif isinstance(n, ast.Import):
+            for a in n.names:
+                lelet(a.name.split('.')[-1], n)
+        elif isinstance(n, ast.ImportFrom):
+            for a in n.names:
+                if a.name in fuggvenyek or a.name in modulok:
+                    lelet(a.name, n)
+        elif isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load) and id(n) not in hivasfej:
+            if n.id in fuggvenyek and (n.id in sajat or n.id not in helyi):
+                lelet(n.id, n)
+        elif isinstance(n, ast.Attribute) and isinstance(n.ctx, ast.Load) and id(n) not in hivasfej:
+            if n.attr in fuggvenyek:
+                lelet(n.attr, n)
+    return ki
+
+
+def javito_hivasok(fa, fuggvenyek=frozenset(), modulok=frozenset()):
+    """{név: első sor} a `javito_csomopontok` leleteiből."""
+    return {nev: min(n.lineno for n in cs) for nev, cs in javito_csomopontok(fa, fuggvenyek, modulok).items()}
+
+
+# ---- a kivételek tartalma: az ujjlenyomat a forrásszövegből készül (nem `ast.dump`-ból), így Python-verziótól független
+def _ujjlenyomat(reszek):
+    return hashlib.sha256('\n'.join(' '.join(r.split()) for r in reszek).encode('utf-8')).hexdigest()[:12]
+
+
+def _utasitasok(forras, fa, csomopontok):
+    """A csomópontokat hordozó legszűkebb utasítások szövege, megjegyzés nélkül, a forrás sorrendjében."""
     import lap_hibaszam as LH
+    keresett, talalt = {id(n) for n in csomopontok}, {}
 
-    def kezdo(u):
-        return LH.lapkod_e(u) or (u.startswith('eszkozok/olvaso_szerver/') and u.endswith('.py') and not LH.TESZT_RX.search(u))
+    def bejar(n, utasitas):
+        if isinstance(n, ast.stmt):
+            utasitas = n
+        if id(n) in keresett and utasitas is not None:
+            talalt[id(utasitas)] = utasitas
+        for gy in ast.iter_child_nodes(n):
+            bejar(gy, utasitas)
 
-    return sorted(u for u in LH.import_lezart(root, kezdo) if u.endswith('.py') and not MEGJELENITES_KIZART_RX.match(u))
+    bejar(fa, None)
+    sorok = LH.kod_megjegyzes_nelkul(forras).split('\n')
+    return ['\n'.join(sorok[u.lineno - 1:u.end_lineno]) for u in sorted(talalt.values(), key=lambda u: (u.lineno, u.col_offset))]
+
+
+def feltetel_ujjlenyomat(forras, fa, idk, nev):
+    """A `nev` alatt álló, cikkazonosítót hordozó utasítások ujjlenyomata."""
+    gazda = _gazdak(fa)
+    return _ujjlenyomat(_utasitasok(forras, fa, [n for n, _t in _azonosito_allandok(fa, idk) if gazda(n.lineno) == nev]))
+
+
+def hivas_ujjlenyomat(ut, nev, forrasok, fuggvenyek, modulok):
+    """A hívó utasítások és a hívott függvény törzsének ujjlenyomata. `forrasok`: út -> (forrás, szintaxisfa). A
+    függvényt előbb a hívó modulban, aztán a kör többi moduljában keresi; paraméternek nincs törzse."""
+    forras, fa = forrasok[ut]
+    reszek = _utasitasok(forras, fa, javito_csomopontok(fa, fuggvenyek, modulok).get(nev, []))
+
+    def torzs(u):
+        f, a = forrasok[u]
+        return _utasitasok(f, a, [n for n in _bejar(a) if getattr(n, 'name', None) == nev
+                                  and isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))])
+
+    sajat = torzs(ut)
+    if not sajat and not any(isinstance(n, ast.arg) and n.arg == nev for n in _bejar(fa)):
+        sajat = [r for u in sorted(forrasok) for r in torzs(u)]
+    return _ujjlenyomat(reszek + sajat)
+
+
+def modul_hasznalat(kizart, fak):
+    """A kizárt modulból a kör többi moduljában használt nevek (`*`: csillagos import)."""
+    nev, ki = os.path.splitext(os.path.basename(kizart))[0], set()
+    for ut, fa in fak.items():
+        if ut == kizart:
+            continue
+        alnevek = set()
+        for n in _bejar(fa):
+            if isinstance(n, ast.Import):
+                alnevek |= {a.asname or a.name for a in n.names if a.name.split('.')[-1] == nev}
+            elif isinstance(n, ast.ImportFrom):
+                if (n.module or '').split('.')[-1] == nev:
+                    ki |= {a.name for a in n.names}
+                alnevek |= {a.asname or a.name for a in n.names if a.name == nev}
+        if not alnevek:
+            continue
+        for n in _bejar(fa):
+            if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id in alnevek:
+                ki.add(n.attr)
+            elif isinstance(n, ast.Call) and _hivott(n) == 'getattr' and len(n.args) > 1 and getattr(n.args[0], 'id', '') in alnevek:
+                ki.add(_literal(n.args[1]) or '*')
+    return ki
+
+
+def modul_ujjlenyomat(kizart, forras, fak):
+    """A kizárt modulból használt nevek és a függvényeik törzsének ujjlenyomata."""
+    nevek = modul_hasznalat(kizart, fak)
+    return _ujjlenyomat(sorted(nevek) + _utasitasok(forras, fak[kizart], [n for n in fak[kizart].body if getattr(n, 'name', None) in nevek]))
+
+
+def tabla_ujjlenyomat(root, ut, csak_fejlec=False):
+    """A kivételtábla ujjlenyomata: a teljes tartalom, vagy (növekvő naplónál) csak a fejléc."""
+    sorok = [x for x in _szoveg(root, ut).replace('\r\n', '\n').split('\n') if x and not x.startswith('#')]
+    return hashlib.sha256('\n'.join(sorok[:1] if csak_fejlec else sorok).encode('utf-8')).hexdigest()[:12]
+
+
+# ---- a vizsgált kör
+def _nevindex(fajlok):
+    """{fájlnév: [utak]}"""
+    ki = {}
+    for u in fajlok:
+        ki.setdefault(u.rsplit('/', 1)[-1], []).append(u)
+    return ki
+
+
+def _utvegek(index, veg):
+    return {u for u in index.get(veg.rsplit('/', 1)[-1], ()) if u == veg or u.endswith('/' + veg)}
+
+
+def _hivatkozott_fajlok(fa, index, kitok):
+    """A `kitok` végű szövegállandók `eszkozok/` alatti fájljai; az `os.path.join` megelőző literáljai szűkítik az utat."""
+    ki, kesz = set(), set()
+    for n in _bejar(fa):
+        if isinstance(n, ast.Call) and _hivott(n) in ('join', 'joinpath') and n.args and (_literal(n.args[-1]) or '').endswith(kitok):
+            reszek = []
+            for p in reversed(n.args):
+                if _literal(p) is None:
+                    break
+                reszek.insert(0, _literal(p))
+            talalat = _utvegek(index, '/'.join(reszek).replace('\\', '/').lstrip('./'))
+            if talalat:
+                ki |= talalat
+                kesz.add(id(n.args[-1]))
+    for n in _bejar(fa):
+        s = _literal(n)
+        if s and id(n) not in kesz and s.endswith(kitok) and not re.search(r'\s', s):
+            ki |= _utvegek(index, s.replace('\\', '/').lstrip('./'))
+    return ki
+
+
+def _betolto_nevek(fa):
+    """Azok a függvénynevek, amelyek törzse fájlútról vagy névről tölt be modult."""
+    if not any(isinstance(n, ast.Call) and _hivott(n) in UTROL_TOLTOK | NEVROL_TOLTOK for n in _bejar(fa)):
+        return set()
+    return {f.name for f in _bejar(fa) if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef))
+            and any(isinstance(n, ast.Call) and _hivott(n) in UTROL_TOLTOK | NEVROL_TOLTOK for n in ast.walk(f))}
+
+
+def dinamikus_modulok(root, ut, fa, index, betoltok):
+    """(a modulból fájlútról vagy névről betöltött `eszkozok/` modulok, van-e feloldatlan útról töltés). Ide tartozik a
+    `sys.path` bővítése után, almappából importált modul is."""
+    ki, utrol = set(), False
+    for n in _bejar(fa):
+        if isinstance(n, (ast.Import, ast.ImportFrom)) and not getattr(n, 'level', 0):
+            for m in ([a.name for a in n.names] if isinstance(n, ast.Import) else [n.module or '']):
+                elso = m.split('.')[0]
+                if elso and elso not in sys.stdlib_module_names and not any(
+                        os.path.exists(os.path.join(root, *(alap + '/' + elso + v).split('/')))
+                        for alap in ('eszkozok', os.path.dirname(ut), 'eszkozok/lapgen') for v in ('', '.py')):
+                    ki |= _utvegek(index, m.replace('.', '/') + '.py')
+        elif isinstance(n, ast.Call):
+            utrol |= _hivott(n) in UTROL_TOLTOK
+            if _hivott(n) in betoltok | NEVROL_TOLTOK:
+                for p in list(n.args) + [k.value for k in n.keywords]:
+                    if _literal(p):
+                        ki |= _utvegek(index, _literal(p).replace('.', '/') + '.py')
+    if utrol:
+        ki |= _hivatkozott_fajlok(fa, index, ('.py',))
+    return {u for u in ki if u != ut}, utrol and not ki
+
+
+def megjelenitesi_kor(root):
+    """({modul: szintaxisfa}, sablonok, feloldatlanok): a lapkód, az olvasó-szerver, az általuk importált vagy fájlútról betöltött
+    `eszkozok/` modulok (a `*_kapu.py` is); a nem Python megjelenítési fájlok; a feloldhatatlan betöltésű modulok."""
+    import lap_hibaszam as LH
+    minden = [u for u in fajlok_refnel(root, None, 'eszkozok/')
+              if not LH.TESZT_RX.search(u) and not re.search(r'/(?:__pycache__|\.venv|node_modules)/', u)
+              and not u.startswith(LH.MERO_MAPPA) and u != 'eszkozok/folt_kapu.py']
+    pyk, tobbi = [u for u in minden if u.endswith('.py')], [u for u in minden if u.endswith(SABLON_KIT)]
+    index = _nevindex(pyk)
+    fak, betoltok, nyitottak = {}, set(), {}
+    uj = {u for u in pyk if LH.lapkod_e(u) or u.startswith('eszkozok/olvaso_szerver/')}
+    while uj:
+        uj = {u for u in LH.import_lezart(root, uj.__contains__) if u.endswith('.py')} - set(fak)
+        regi_betoltok = set(betoltok)
+        for u in uj:
+            try:
+                fak[u] = ast.parse(_szoveg(root, u).lstrip('\ufeff'))
+            except (SyntaxError, ValueError):
+                fak[u] = ast.Module(body=[], type_ignores=[])     # a vizsgálat leletként jelzi
+            betoltok |= _betolto_nevek(fak[u])
+        # új betöltő függvénynél minden modul újra: a hívása más modulban is állhat
+        nezendo, uj = (set(fak) if betoltok != regi_betoltok else uj) - set(JAVITORETEG_KIVETEL['modul']), set()
+        for u in nezendo:
+            be, nyitottak[u] = dinamikus_modulok(root, u, fak[u], index, betoltok)
+            uj |= be - set(fak)
+    tobbi_index = _nevindex(tobbi)
+    sablonok = {u for u in tobbi if u.startswith(SABLON_MAPPAK)} | {u for u in minden if SABLON_KONFIG_RX.match(u)}
+    for u in fak:
+        sablonok |= _hivatkozott_fajlok(fak[u], tobbi_index, SABLON_KIT)
+    return fak, sorted(sablonok), sorted(u for u, nyitott in nyitottak.items() if nyitott)
+
+
+def megjelenitesi_modulok(root):
+    """A `megjelenitesi_kor` Python-moduljai."""
+    return sorted(megjelenitesi_kor(root)[0])
+
+
+def _sablon_kod(szoveg):
+    """A sablon szövege a sor elején kezdődő megjegyzések nélkül, a sorszámokat megtartva. A kód mögötti megjegyzés benne
+    marad (a tág oldal): egy szövegben álló `//` így nem takar el kódot."""
+    return re.sub(r'(?ms)^[ \t]*(?:/\*.*?\*/|<!--.*?-->|\{#.*?#\}|//[^\n]*)', lambda m: '\n' * m.group(0).count('\n'), szoveg)
+
+
+def sablon_leletek(szoveg, idk, tovek):
+    """[(sor, fajta, név, a sor szövege)]: cikkazonosító (`feltetel`), javítótábla vagy javító név (`hivas`) egy nem
+    Python megjelenítési fájlban."""
+    ki, rx = [], azonosito_rx(idk) if idk else None
+    for n, sor in enumerate(_sablon_kod(szoveg.replace('\r\n', '\n')).split('\n'), 1):
+        ki += [(n, 'feltetel', i, sor) for i in sorted(set(rx.findall(sor)) if rx else ())]
+        nevek = set(re.findall(r'\w*javit\w*', sor, re.I)) | {t for t in tovek if t.lower() in sor.lower()}
+        ki += [(n, 'hivas', x, sor) for x in sorted(nevek)]
+    return ki
 
 
 def javitoreteg_vizsgalat(root):
@@ -1037,7 +1316,12 @@ def javitoreteg_vizsgalat(root):
     leletek = []
     tablak = javitotablak(root)
     tovek = sorted({_tabla_to(t) for t in tablak} | {_tabla_to(t) for t in LELTAR_TABLAK if _javitotabla_e(t)})
-    megj = set(megjelenitesi_modulok(root))
+    fak, sablonok, feloldatlanok = megjelenitesi_kor(root)
+    megj = set(fak) - set(JAVITORETEG_KIVETEL['modul'])
+    leletek += [(u, 0, 'a fájlútról betöltött modul útja nem oldható fel: a kapu nem ítélhet zöldet') for u in feloldatlanok]
+    leletek += [(u, 0, 'a kivételtábla tartalma eltér a kivétellistán rögzítettől (ujjlenyomat: %s, a listán: %s)' % (uj, k[1]))
+                for u, k in sorted(JAVITORETEG_KIVETEL['tabla'].items()) if os.path.isfile(os.path.join(root, *u.split('/')))
+                for uj in [tabla_ujjlenyomat(root, u, u in CSAK_FEJLEC)] if uj != k[1]]
     kivetel_tovek = sorted({os.path.splitext(os.path.basename(u))[0]
                             for m in JAVITOTABLA_MAPPAK for u in fajlok_refnel(root, None, m)
                             if u.endswith('.tsv') and KIVETELNEV_RX.search(os.path.basename(u))
@@ -1047,17 +1331,41 @@ def javitoreteg_vizsgalat(root):
         idk = set(MOTIVUM_ID_RX.findall(_szoveg(root, MOTIVUMOK).replace('\r\n', '\n')))
     if not idk:
         leletek.append((MOTIVUMOK, 0, 'nincs motívum-azonosító: a cikkazonosítós feltétel nem kereshető'))
+    forrasok = {ut: (_szoveg(root, ut).lstrip('\ufeff'), fa) for ut, fa in fak.items()}
+    fuggvenyek = _fuggvenynevek(fak.values())
+    jmodulok = {n for n in (os.path.splitext(os.path.basename(u))[0] for u in fak) if JAVITO_HIVAS_RX.search(n)}
+    for ut, k in sorted(JAVITORETEG_KIVETEL['modul'].items()):
+        uj = modul_ujjlenyomat(ut, forrasok[ut][0], fak) if ut in fak else k[1]
+        if uj != k[1]:
+            leletek.append((ut, 0, 'a kizárt modulból a megjelenítési kör mást használ, mint amit a kivétellista rögzít: %s '
+                            '(ujjlenyomat: %s, a listán: %s)' % (', '.join(sorted(modul_hasznalat(ut, fak))), uj, k[1])))
+
+    def kivetel(fajta, ut, nev, ujj):
+        """Igaz, ha a név a listán áll és a tartalma a rögzített; eltérő tartalomnál lelet, és szintén igaz."""
+        k = JAVITORETEG_KIVETEL[fajta].get((ut, nev))
+        if k is None:
+            return False
+        uj = ujj()
+        if uj != k[1]:
+            leletek.append((ut, 0, 'a kivétel tartalma megváltozott: %s (%s; ujjlenyomat: %s, a listán: %s)' % (nev, fajta, uj, k[1])))
+        return True
+
+    for ut in sablonok:
+        for sor, fajta, nev, szoveg in sablon_leletek(_szoveg(root, ut), idk, tovek):
+            if not kivetel(fajta, ut, nev, lambda: _ujjlenyomat([szoveg])):
+                leletek.append((ut, sor, ('cikkazonosítós feltétel a lapgenben vagy az olvasóban: %s (sablon)' if fajta == 'feltetel'
+                                          else 'javítás a betöltés és megjelenítés között: javító név a sablonban: %s') % nev))
     olvasok = {}                                    # tő -> [modul:sor]
     for ut in sorted(u for u in fajlok_refnel(root, None, 'eszkozok/') if u.endswith('.py')):
         nev = os.path.basename(ut)
         if nev.startswith(('teszt_', 'test_')) or '/tesztek/' in ut or ut == 'eszkozok/folt_kapu.py':
             continue
-        forras = _szoveg(root, ut).lstrip('\ufeff')
+        forras = forrasok[ut][0] if ut in forrasok else _szoveg(root, ut).lstrip('\ufeff')
         try:
-            em = _emlitesek(forras, tovek)
-            feltetelek = cikkazonosito_feltetelek(forras, idk) if ut in megj else []
-            kivetel_em = _emlitesek(forras, kivetel_tovek) if ut in megj else {}
-            fa = ast.parse(forras)
+            fa = fak[ut] if ut in fak and fak[ut].body else ast.parse(forras)
+            em = _emlitesek(fa, tovek)
+            feltetelek = cikkazonosito_feltetelek(fa, idk) if ut in megj else []
+            kivetel_em = _emlitesek(fa, kivetel_tovek) if ut in megj else {}
         except (SyntaxError, ValueError):
             leletek.append((ut, 0, 'a modul nem elemezhető: a kapu nem ítélhet zöldet'))
             continue
@@ -1070,10 +1378,14 @@ def javitoreteg_vizsgalat(root):
                             'javítótáblát olvas vagy alkalmaz (%s)' % ', '.join('%s*, %d. sor' % x for x in sorted(em.items()))))
         for to, sor in sorted(kivetel_em.items()):
             leletek.append((ut, sor, 'a kivétellistán nem szereplő kivételtáblát olvas: %s' % to))
-        for sor, i, nev in feltetelek:
-            if (ut, nev) not in JAVITORETEG_KIVETEL['feltetel']:
-                leletek.append((ut, sor, 'cikkazonosítós feltétel a lapgenben vagy az olvasóban: %s (%s)' % (i, nev)))
-        hivasok = {fn: sor for fn, sor in javito_hivasok(fa).items() if (ut, fn) not in JAVITORETEG_KIVETEL['hivas']}
+        kivett = {nev for nev in sorted({x[2] for x in feltetelek})
+                  if kivetel('feltetel', ut, nev, lambda: feltetel_ujjlenyomat(forras, fa, idk, nev))}
+        for nev in sorted({x[2] for x in feltetelek} - kivett):       # nevenként egy lelet, minden azonosítóval
+            itt = [(sor, i) for sor, i, x in feltetelek if x == nev]
+            leletek.append((ut, itt[0][0], 'cikkazonosítós feltétel a lapgenben vagy az olvasóban: %s (%s)'
+                            % (', '.join(sorted({i for _s, i in itt})), nev)))
+        hivasok = {fn: sor for fn, sor in sorted(javito_hivasok(fa, fuggvenyek, jmodulok).items())
+                   if not kivetel('hivas', ut, fn, lambda: hivas_ujjlenyomat(ut, fn, forrasok, fuggvenyek, jmodulok))}
         if hivasok:
             leletek.append((ut, min(hivasok.values()), 'javítás a betöltés és megjelenítés között: javító hívás: %s'
                             % ', '.join(sorted(hivasok))))

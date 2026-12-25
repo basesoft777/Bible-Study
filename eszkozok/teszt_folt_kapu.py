@@ -10,10 +10,10 @@ logikája), és az E49 bekötése a `szabalyok.py`-ba. KI16-K: a `kesz`/`egyedi`
 mezőjének és a kódbeli értéknek a módosítása, a befagyasztott leltár (új tábla, új kódbeli szótár, KEZI-sor, levett tábla),
 a két kivételtábla (osztály, besorolta, hatókör, régi sor) és a jelentés első sora („Hibajavítás (ok)”, szakasz-első sor, foltszám, „0 találat”). Futtatás: python eszkozok/teszt_folt_kapu.py
 """
-import ast
 import contextlib
 import io
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -706,36 +706,176 @@ class Javitoreteg(unittest.TestCase):
                 self.assertEqual(rc, 1, ki)
                 self.assertIn('javító hívás', ki)
 
+    def rogzit(self, fajta, kulcs):
+        """A mostani tartalom ujjlenyomata a kivétellistán (a kapu által kiírt értékkel, ahogy a szerkesztője tenné)."""
+        lista = FK.JAVITORETEG_KIVETEL[fajta]
+        folt = mock.patch.dict(lista, {kulcs: ('próba', '?')})
+        folt.start()
+        self.addCleanup(folt.stop)
+        _rc, ki = self.fut()
+        m = re.search(r'ujjlenyomat: (\w+), a listán: \?', ki)
+        self.assertTrue(m, ki)
+        lista[kulcs] = ('próba', m.group(1))
+        rc, ki = self.fut()
+        self.assertEqual(rc, 0, ki)
+
+    def bukik(self, resz):
+        rc, ki = self.fut()
+        self.assertEqual(rc, 1, ki)
+        self.assertIn(resz, ki)
+        return ki
+
+    def test_cikkazonosito_minden_irasmodban_bukik(self):
+        ut = 'eszkozok/lapgen/bemenet/minta.py'
+        for kod in ("x = lap.startswith('HAMART-001')\n", "x = lap.startswith('HAMART')\n", "x = lap.startswith('HAMART-')\n",
+                    "match lap:\n    case 'HAMART-001':\n        x = 1\n", "x = D['HAMART-001']\n", "x = D.get('HAMART-001')\n",
+                    "x = f(lap, 'HAMART-001')\n", "x = f(lap, mit='HAMART-001')\n", "def f(lap, mit='HAMART-001'):\n    return mit\n",
+                    "x = lap in 'HAMART-001 TEREMT-001'.split()\n", "x = re.match(r'HAMART-001$', lap)\n",
+                    "x = re.match(r'HAMART-\\d+', lap)\n", "x = re.match(r'^(?:HAMART|TEREMT)-', lap)\n", "x = lap.lower() == 'hamart-001'\n",
+                    "x = f'HAMART-{n:03d}'\n", "x = '%s-001' % 'HAMART'\n", "x = lap.encode() == b'HAMART-001'\n",
+                    "def f():\n    \"\"\"Leírás.\"\"\"\n    return {'x': 'HAMART-001'}\n"):
+            with self.subTest(kod=kod):
+                self.ir(ut, kod)
+                self.assertIn('HIBA  %s:' % ut, self.bukik('cikkazonosítós feltétel'))
+
+    def test_docstring_megjegyzes_es_hasonlo_szo_nem_lelet(self):
+        self.ir('eszkozok/lapgen/bemenet/minta.py', '"""HAMART-001"""\n\n\ndef f():\n    """HAMART-001 lap."""\n    # HAMART-001\n'
+                "    return 'F123.HAMART3', 'hamart', 'HAMARTIA'\n")
+        rc, ki = self.fut()
+        self.assertEqual(rc, 0, ki)
+
+    def test_kapu_nevu_importalt_seged_is_bukik(self):
+        ut = 'eszkozok/csere_kapu.py'
+        self.ir('eszkozok/lapgen/bemenet/minta.py', 'import csere_kapu\n')
+        self.ir(ut, "T = 'adat/sece_javitas.tsv'\n")
+        self.assertIn('HIBA  %s:1' % ut, self.bukik('javítótáblát olvas'))
+        self.ir(ut, "x = lap == 'HAMART-001'\n")
+        self.assertIn('HIBA  %s:1' % ut, self.bukik('cikkazonosítós feltétel'))
+
+    def test_fajlutrol_betoltott_modul_is_bukik(self):
+        ut, hivo = 'eszkozok/almappa/seged.py', 'eszkozok/olvaso_szerver/minta.py'
+        self.ir(ut, "x = lap == 'HAMART-001'\n")
+        self.assertEqual(self.fut()[0], 0)                       # senki nem tölti be
+        betolto = "def tolt(nev):\n    return importlib.util.spec_from_file_location(nev, os.path.join(ESZK, 'almappa', nev + '.py'))\n"
+        for kod in ("s = importlib.util.spec_from_file_location('s', os.path.join(ESZK, 'almappa', 'seged.py'))\n",
+                    "UT = 'eszkozok/almappa/seged.py'\ns = importlib.util.spec_from_file_location('s', UT)\n",
+                    betolto + "s = tolt('seged')\n", "s = importlib.import_module('almappa.seged')\n",
+                    "sys.path.insert(0, os.path.join(ESZK, 'almappa'))\nimport seged\n"):
+            with self.subTest(kod=kod):
+                self.ir(hivo, kod)
+                self.assertIn('HIBA  %s:1' % ut, self.bukik('cikkazonosítós feltétel'))
+        self.ir(hivo, 's = importlib.util.spec_from_file_location(nev, ut)\n')
+        self.bukik('nem oldható fel')
+
+    def test_js_es_sablon_is_bukik(self):
+        for ut, kod in (('eszkozok/olvaso_szerver/statikus/uj.js', "if (lap === 'HAMART-001') { x(); }\n"),
+                        ('eszkozok/olvaso_szerver/sablonok/uj.html', "<p>a</p>\n{% if lap == 'HAMART-001' %}x{% endif %}\n"),
+                        ('eszkozok/olvaso_szerver/statikus/uj.css', '[data-lap="HAMART-001"] { color: red }\n'),
+                        ('eszkozok/lapgen/uj.j2', "{{ 'HAMART-001' }}\n"),
+                        ('eszkozok/olvaso_szerver/konfig/uj.tsv', 'lap\tcim\nHAMART-001\tx\n')):
+            with self.subTest(ut=ut):
+                self.ir(ut, kod)
+                self.assertIn('HIBA  %s:' % ut, self.bukik('cikkazonosítós feltétel'))
+                self.ir(ut, '')
+        ut = 'eszkozok/olvaso_szerver/statikus/uj.js'
+        self.ir(ut, 'x = szotarJavitas(szo);\n')
+        self.bukik('javító név a sablonban: szotarJavitas')
+        self.ir(ut, "/* HAMART-001\n   javitas */\n  // HAMART-001\nx();\n")
+        self.assertEqual(self.fut()[0], 0)
+
+    def test_hivatkozott_sablon_mas_mappaban_is_bukik(self):
+        self.ir('eszkozok/felulet/lap.html', "<b>HAMART-001</b>\n")
+        self.assertEqual(self.fut()[0], 0)
+        self.ir('eszkozok/lapgen/bemenet/minta.py', "S = os.path.join(ESZK, 'felulet', 'lap.html')\n")
+        self.assertIn('HIBA  eszkozok/felulet/lap.html:1', self.bukik('cikkazonosítós feltétel'))
+
+    def test_alneven_es_tovabbadva_is_bukik(self):
+        self.ir('eszkozok/seged.py', 'def szo_javit(x):\n    return x\n')
+        for kod in ('from seged import szo_javit as sj\nx = sj(1)\n', 'from seged import szo_javit\nx = list(map(szo_javit, y))\n',
+                    'import seged as S\nx = list(map(S.szo_javit, y))\n', 'import seged as S\nf = S.szo_javit\n',
+                    "import seged as S\nx = getattr(S, 'szo_javit')(1)\n", 'from seged import *\nx = [f(1) for f in (szo_javit,)]\n',
+                    'def helyi_javit(x):\n    return x\n\n\nx = list(map(helyi_javit, y))\n'):
+            with self.subTest(kod=kod):
+                self.ir('eszkozok/lapgen/bemenet/minta.py', kod)
+                self.assertIn('HIBA  eszkozok/lapgen/bemenet/minta.py:', self.bukik('javító hívás'))
+        # adat átadása nem lelet, akkor sem, ha a neve javítást mond
+        self.ir('eszkozok/lapgen/bemenet/minta.py', 'import seged\njavitott = 1\nx = f(javitott)\n')
+        rc, ki = self.fut()
+        self.assertEqual(rc, 0, ki)
+
     def test_listan_allo_hivas_atmegy_uj_nev_nem(self):
         ut = 'eszkozok/olvaso_szerver/szokartya_szoveg.py'
         self.ir(ut, 'x = geresh_javit(1)\n')
-        self.assertEqual(self.fut()[0], 0)
+        self.rogzit('hivas', (ut, 'geresh_javit'))
         self.ir(ut, 'x = geresh_javit(1)\ny = masik_javit(2)\n')
-        rc, ki = self.fut()
-        self.assertEqual(rc, 1, ki)
-        self.assertIn('masik_javit', ki)
+        ki = self.bukik('masik_javit')
         self.assertNotIn('geresh_javit', ki)
+
+    def test_listan_allo_hivas_mas_torzzsel_bukik(self):
+        ut = 'eszkozok/olvaso_szerver/szokartya_szoveg.py'
+        torzs = "def geresh_javit(x):\n    return x.replace('a', %s)\n"
+        self.ir('eszkozok/seged.py', torzs % "'b'")
+        self.ir(ut, 'from seged import geresh_javit\nx = geresh_javit(1)\n')
+        self.rogzit('hivas', (ut, 'geresh_javit'))
+        self.ir('eszkozok/seged.py', (torzs % "'b'").replace('):\n', '):   # megjegyzés\n'))
+        self.assertEqual(self.fut()[0], 0)                       # a megjegyzés nem tartalom
+        self.ir('eszkozok/seged.py', torzs % "SZAVAK[x]")
+        self.bukik('a kivétel tartalma megváltozott: geresh_javit')
 
     def test_listan_allo_feltetel_atmegy_uj_nev_nem(self):
         ut = 'eszkozok/lexikon_general.py'
         self.ir('eszkozok/lapgen/bemenet/minta.py', 'import lexikon_general\n')
         self.ir(ut, "UJ_LAPSZERKEZET = frozenset({'HAMART-001'})\n")
-        self.assertEqual(self.fut()[0], 0)
+        self.rogzit('feltetel', (ut, 'UJ_LAPSZERKEZET'))
         self.ir(ut, "UJ_LAPSZERKEZET = frozenset({'HAMART-001'})\nSAJAT = {('HAMART-001', 'Jel 22:3'): 'G2652'}\n")
-        rc, ki = self.fut()
-        self.assertEqual(rc, 1, ki)
+        ki = self.bukik('(SAJAT)')
         self.assertIn('HIBA  %s:2' % ut, ki)
-        self.assertIn('(SAJAT)', ki)
+        self.assertNotIn('UJ_LAPSZERKEZET', ki)
+
+    def test_listan_allo_feltetel_mas_tartalommal_bukik(self):
+        ut = 'eszkozok/lexikon_general.py'
+        self.ir(ut, "UJ_LAPSZERKEZET = frozenset({'HAMART-001'})\n")
+        self.rogzit('feltetel', (ut, 'UJ_LAPSZERKEZET'))
+        for kod in ("UJ_LAPSZERKEZET = frozenset({'HAMART-001', 'TEREMT-001'})\n",             # új cikk
+                    "UJ_LAPSZERKEZET = {('HAMART-001', 'Jel 22:3'): 'G2652'}\n",               # adatjavítás a régi azonosítóval
+                    "UJ_LAPSZERKEZET = frozenset({'HAMART-001'})\nUJ_LAPSZERKEZET = {'HAMART-001': 'x'}\n"):
+            with self.subTest(kod=kod):
+                self.ir(ut, kod)
+                self.bukik('a kivétel tartalma megváltozott: UJ_LAPSZERKEZET')
 
     def test_listan_kivuli_kiveteltabla_bukik(self):
-        self.ir('adat/kiejtes_kivetelek.tsv', 'a\nb\n')
+        ut = 'adat/kiejtes_kivetelek.tsv'
+        self.ir(ut, 'a\nb\n')
         self.ir('adat/uj_kivetelek.tsv', 'a\nb\n')
         self.ir('eszkozok/lapgen/bemenet/minta.py', "A = 'adat/kiejtes_kivetelek.tsv'\n")
-        self.assertEqual(self.fut()[0], 0)
+        self.rogzit('tabla', ut)
+        self.ir(ut, 'a\nb\nc\n')
+        self.bukik('a kivételtábla tartalma eltér')
+        self.ir(ut, 'a\nb\n')
         self.ir('eszkozok/lapgen/bemenet/minta.py', "A = 'adat/uj_kivetelek.tsv'\n")
-        rc, ki = self.fut()
-        self.assertEqual(rc, 1, ki)
-        self.assertIn('uj_kivetelek', ki)
+        self.bukik('uj_kivetelek')
+
+    def test_naplotablanak_csak_a_fejlece_rogzitett(self):
+        ut = 'adat/lap_javitasok.tsv'
+        self.ir(ut, 'datum\tlap\n1\t2\n')
+        self.rogzit('tabla', ut)
+        self.ir(ut, 'datum\tlap\n1\t2\n3\t4\n')
+        self.assertEqual(self.fut()[0], 0)
+        self.ir(ut, 'strong\tjavitott\n1\t2\n')
+        self.bukik('a kivételtábla tartalma eltér')
+
+    def test_kizart_modulbol_uj_nev_vagy_mas_torzs_bukik(self):
+        ut, hivo = 'eszkozok/ellenoriz.py', 'eszkozok/lapgen/bemenet/minta.py'
+        self.ir(ut, "LAPOK = ('HAMART-001',)\n\n\ndef olvas(x):\n    return x\n\n\ndef mas(x):\n    return x\n")
+        self.ir(hivo, 'import ellenoriz as E\nx = E.olvas(1)\n')
+        self.rogzit('modul', ut)
+        for kod in ('import ellenoriz as E\nx = E.olvas(E.mas(1))\n', 'import ellenoriz as E\nfrom ellenoriz import mas\nx = E.olvas(1)\n'):
+            with self.subTest(kod=kod):
+                self.ir(hivo, kod)
+                self.bukik('a kizárt modulból a megjelenítési kör mást használ')
+        self.ir(hivo, 'import ellenoriz as E\nx = E.olvas(1)\n')
+        self.ir(ut, 'def olvas(x):\n    return CSERE[x]\n')
+        self.bukik('a kizárt modulból a megjelenítési kör mást használ')
 
     def test_elszamolatlan_meres_bukik(self):
         import elszamolas as E
@@ -753,19 +893,25 @@ class JavitoretegKivetel(unittest.TestCase):
 
     def test_nincs_halott_bejegyzes(self):
         kivetel = FK.JAVITORETEG_KIVETEL
-        self.assertEqual(set(kivetel), {'tabla', 'feltetel', 'hivas'})
+        self.assertEqual(set(kivetel), {'modul', 'tabla', 'feltetel', 'hivas'})
         for fajta in kivetel.values():
-            self.assertTrue(all(fajta.values()))
+            for indok, ujj in fajta.values():
+                self.assertTrue(indok)
+                self.assertRegex(ujj, r'^[0-9a-f]{12}$')
         for ut in kivetel['tabla']:
             self.assertTrue(os.path.isfile(os.path.join(FK.ROOT, ut)), ut)
-        megj = set(FK.megjelenitesi_modulok(FK.ROOT))
+        fak, sablonok, _nyitott = FK.megjelenitesi_kor(FK.ROOT)
+        for ut in kivetel['modul']:
+            self.assertTrue(FK.modul_hasznalat(ut, fak), ut)
         idk = set(FK.MOTIVUM_ID_RX.findall(FK._szoveg(FK.ROOT, FK.MOTIVUMOK).replace('\r\n', '\n')))
         for ut, nev in kivetel['feltetel']:
-            self.assertIn(ut, megj)
-            self.assertIn(nev, {x[2] for x in FK.cikkazonosito_feltetelek(FK._szoveg(FK.ROOT, ut).lstrip('\ufeff'), idk)}, ut)
+            self.assertIn(nev, {x[2] for x in FK.cikkazonosito_feltetelek(fak[ut], idk)}, ut)
+        fuggvenyek = FK._fuggvenynevek(fak.values())
         for ut, fn in kivetel['hivas']:
-            self.assertIn(ut, megj)
-            self.assertIn(fn, FK.javito_hivasok(ast.parse(FK._szoveg(FK.ROOT, ut).lstrip('\ufeff'))), ut)
+            if ut in sablonok:
+                self.assertIn(fn, {x[2] for x in FK.sablon_leletek(FK._szoveg(FK.ROOT, ut), idk, [])}, ut)
+            else:
+                self.assertIn(fn, FK.javito_hivasok(fak[ut], fuggvenyek), ut)
 
     def test_a_tematikus_sajat_szo_lelet_marad(self):
         self.assertNotIn(('eszkozok/lexikon_general.py', 'TEMATIKUS_SAJAT_SZO'), FK.JAVITORETEG_KIVETEL['feltetel'])
