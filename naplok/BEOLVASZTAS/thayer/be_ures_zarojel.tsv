@@ -1,0 +1,15 @@
+# átvéve: claude/f241-takaritas-nyom naplok/F241_TAKARITAS_NYOM/joel_ures_zarojel.tsv (a héber versszám nélkül); a G2586 magyar alakja itt pótolva; bemenet a valtozaslista.py-hez
+# scope=a Jóel 2:28-32 hivatkozása utáni üres zárójel, 12 hely | forras=kapitányi döntés 2026-12-25; a nyers Thayer.lexicon mind a 12 helyen üres (teszt_beolvaszto test_zc14) | ts=2026-12-25
+strong	szakasz	angol_regi	magyar_regi
+G0129	sz7	Joe 2:31 ()	Jóel 2:31 ()
+G1399	sz2	Joe 2:29 ()	Jóel 2:29-ből ()
+G1400	sz2	Joe 2:29 ()	Jóel 2:29-ből ()
+G1401	sz2	Joe 2:29 ()	Jóel 2:29-ből ()
+G1510	sz9	Joe 2:28 ()	Jóel 2:28-ból ()
+G1510	sz9	Joe 2:32 ()	Jóel 2:32-ből ()
+G1565	sz10	Joe 2:29 ()	Jóel 2:29-ből ()
+G1941	sz7	Joe 2:32 ()	Jóel 2:32-ből ()
+G2016	sz2	Joe 2:31 ()	Jóel 2:31-ből ()
+G2250	sz7	Joe 2:31 ()	Jóel 2:31 ()
+G2586	sz2	Joe 2:30 ()	Jóel 2:30 nyomán ()
+G4982	sz4	Joe 2:32 ()	Jóel 2:32 ()

@@ -132,7 +132,7 @@ index b24e38268..ab14ccffb 100644
  
 +def van_hianyjel(szakaszok):
 +    """Igaz, ha a szócikk szakaszainak (`thayer_fa` sorai, a harmadik tag a magyar szöveg) valamelyikében hiányjel áll."""
-+    return any(HIANYJEL in (s[2] or '') for s in szakaszok if s)
++    return any(HIANYJEL in (s[2] or '').replace('(%s)' % HIANYJEL, '') for s in szakaszok if s)     # a „([…])” nem igehely
 +
 +
  def _tabla(b):
@@ -188,7 +188,7 @@ index cea30ce79..be41210e1 100644
 +        sz = lambda hu: (('', '-/1/-'), '1', hu, 'en', 'sz2')
 +        self.assertTrue(T.van_hianyjel([sz('Mt 1:1; […];'), None]))
 +        self.assertTrue(T.van_hianyjel([None, sz(None), sz('a, […];')]))
-+        self.assertFalse(T.van_hianyjel([None, sz(None), sz('[sic] [...] …')]))
++        self.assertFalse(T.van_hianyjel([None, sz(None), sz('[sic] [...] …'), sz('Jóel 2:32 ([…])')]))
 +
 +    def test_sablonsor_szo_szerint(self):
 +        gyoker = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
@@ -216,7 +216,7 @@ index 2718bb7a4..de12424b6 100644
      ki += Markup('<ol class="szk-jelentesek">%s</ol>') % test
      if egyeb_hu:
          ki += Markup('').join(Markup('<p class="szk-szoveg jsz">%s</p>') % escape(t) for t in egyeb_hu)
-+    if any(_TH_HIANYJEL in t for t in list(hu.values()) + egyeb_hu):   # 241 KI23.4: a szócikk végén egyszer
++    if any(_TH_HIANYJEL in t.replace('(%s)' % _TH_HIANYJEL, '') for t in list(hu.values()) + egyeb_hu):   # 241 KI23.4: a szócikk végén egyszer; a „([…])” nem igehely
 +        ki += Markup('<p class="szk-szoveg">%s</p>') % F('szk.hianyjel')
      return Markup('<div class="szk" data-nezet="olvaso">%s</div>') % ki
  
@@ -282,7 +282,7 @@ index 000000000..ac82c6750
 +        self.assertGreater(h.index(MONDAT), h.rindex('kettő'))
 +
 +    def test_jel_nelkul_nincs(self):
-+        self.assertNotIn(MONDAT, self.html('egy [sic] ... vége'))
++        self.assertNotIn(MONDAT, self.html('egy [sic] ... vége', 'Jóel 2:32 ([…])'))
 +
 +
 +if __name__ == '__main__':

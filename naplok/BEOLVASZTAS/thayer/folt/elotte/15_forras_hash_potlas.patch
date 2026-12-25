@@ -1,4 +1,4 @@
-From beedd5bf3ca29aa83c05b3620cb5dc3097319f46 Mon Sep 17 00:00:00 2001
+From 6f1d69757a29bf06a253c7a7a3cccafa0ec76f0e Mon Sep 17 00:00:00 2001
 From: Basesoft777 <basesoft@gmail.com>
 Date: Thu, 24 Dec 2026 22:22:09 +0100
 Subject: [PATCH] =?UTF-8?q?F241-KI23.4:=20a=20beolvaszt=C3=B3=20a=20Thayer?=
@@ -10,21 +10,22 @@ Content-Transfer-Encoding: 8bit
 
 Zárt lista (Strong, szakasz, régi és új hash); a pótló sort a lánc első felvétele írja a napló végére. A régi hash géppel
 áll elő a szóköz visszacseréléséből, visszavonásnál a régi hash áll vissza. Az egyéb zárt lista: G1944 „(3:13)” és kilenc szóköz.
+Üres zárójelbe írt „[…]” jel a Jóel 2:28–32 tizenkét helyén, a nyers lexikonból igazolva.
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 ---
- eszkozok/beolvaszto/README.md           |  3 +-
- eszkozok/beolvaszto/atemelt.py          |  2 +-
- eszkozok/beolvaszto/atemelt_thayer.py   | 85 +++++++++++++++++++++++--
- eszkozok/beolvaszto/beolvaszt.py        | 75 ++++++++++++++++++++--
- eszkozok/beolvaszto/teszt_beolvaszto.py | 70 +++++++++++++++++++-
- 5 files changed, 220 insertions(+), 15 deletions(-)
+ eszkozok/beolvaszto/README.md           |   5 +-
+ eszkozok/beolvaszto/atemelt.py          |   2 +-
+ eszkozok/beolvaszto/atemelt_thayer.py   | 138 ++++++++++++++++++++++--
+ eszkozok/beolvaszto/beolvaszt.py        |  78 ++++++++++++--
+ eszkozok/beolvaszto/teszt_beolvaszto.py | 110 ++++++++++++++++++-
+ 5 files changed, 311 insertions(+), 22 deletions(-)
 
 diff --git a/eszkozok/beolvaszto/README.md b/eszkozok/beolvaszto/README.md
-index 3f5df63e9..ac706296f 100644
+index 888f2d204..5e6b70684 100644
 --- a/eszkozok/beolvaszto/README.md
 +++ b/eszkozok/beolvaszto/README.md
-@@ -166,10 +166,11 @@ A minőségőr M5 próbája (`eszkozok/minoseg/minoseg.py`) a rögzített napló
+@@ -179,11 +179,12 @@ A minőségőr M5 próbája (`eszkozok/minoseg/minoseg.py`) a rögzített napló
  
  ### A Thayer-lánc átemelt sorai (F241-KI23.4)
  
@@ -33,12 +34,14 @@ index 3f5df63e9..ac706296f 100644
  
  - `zarojel`: az `uj` a `regi`-ből pontosan egy helyen, egyetlen zárójel törlésével, beírásával vagy cseréjével áll elő (szóköz nélkül mérve).
  - `szorend`, és az `egyeb` héber szórend- és „… szóra” sorai: csak a vak ítélettel elfogadott, nyitottan nem maradt sorok (`VAK_ELFOGADOTT`, a sorhoz kötött lenyomat). Forrása a `naplok/BEOLVASZTAS/thayer/vak/` ítélettáblája, nem a csereterv; a `test_zc11` újraszámolja. Az `egyeb` minden más sora az `EGYEB_ZART` listán áll (a szám melletti szóköz is).
+-- `kiesesjel`: a sor tanúja a címszó Thayer-szócikke, vagy olyan vers (`MACULA_GOROG`), amely a cellában áll, vagy tartalmazza a címszó Strong-számát. A szabály a címszót tartalmazó, de a hiány helyéhez nem tartozó verset nem zárja ki.
 +- **Pótló sor** (`ok` = `forras_hash_potlas`): csak az `atemelt_thayer.FORRAS_HASH_POTLAS` zárt listájának 14 fordítása (Strong, szakasz, régi és új hash). A 15 beszúrásból 14 elé szóköz került, a fordítás a szóköz nélküli szövegre készült. Feltétel: az új hash a szakasz mai SHA-1-e; a régi hash géppel előáll a kiinduló szakaszból és a szóköz nélküli beszúrásból; a szakasz magyar szóköz-cseréi (`beszuras_szokoz`, hat szakaszban kilenc) már élnek. **Beadási út:** csere-fájlban nem adható meg, a lánc első felvétele (`lenyomat --csere`, `beolvaszt`) a napló végére maga írja, és a lenyomat rájuk is szól. **Visszavonás:** ha a pótláskor élő bármelyik szakaszcsere visszavonódik, a régi hash áll vissza, vagyis a fordítás elavultnak látszik. Más elavult hash így nem frissíthető.
- - `kiesesjel`: a sor tanúja a címszó Thayer-szócikke, vagy olyan vers (`MACULA_GOROG`), amely a cellában áll, vagy tartalmazza a címszó Strong-számát. A szabály a címszót tartalmazó, de a hiány helyéhez nem tartozó verset nem zárja ki.
++- `kiesesjel`: a sor tanúja a címszó Thayer-szócikke, vagy olyan vers (`MACULA_GOROG`), amely a cellában áll, vagy tartalmazza a címszó Strong-számát. A szabály a címszót tartalmazó, de a hiány helyéhez nem tartozó verset nem zárja ki. `ures_zarojel` okkal a teljesen üres „()” is „([…])” lehet, de csak a Jóel 2:28–32 hivatkozása után, és csak ha a nyers `Thayer.lexicon` ugyanazon a helyén is üres a zárójel: ezt a kapu a nyers forrásból maga nézi meg (kapitányi döntés, 2026-12-25). A zárójel nem törölhető; más könyv és más lánc nem írhat így.
  
  Az első beírás menete (a lánc naplója előtte nem létezhet):
+ 
 diff --git a/eszkozok/beolvaszto/atemelt.py b/eszkozok/beolvaszto/atemelt.py
-index 520af401c..05946ed76 100644
+index 06991899a..5c69957e1 100644
 --- a/eszkozok/beolvaszto/atemelt.py
 +++ b/eszkozok/beolvaszto/atemelt.py
 @@ -85,7 +85,7 @@ CSERE_MEZOK = {(SZAKASZOK, 'szoveg'): None, (SZAKASZOK, 'jel'): None, (FORDITASO
@@ -51,10 +54,10 @@ index 520af401c..05946ed76 100644
  BDB_PROFIL = Profil(LANC, NAPLO, DONTES, TILTO, ENGEDELY, CSERE_MEZOK)
  THAYER_PROFIL = Profil(
 diff --git a/eszkozok/beolvaszto/atemelt_thayer.py b/eszkozok/beolvaszto/atemelt_thayer.py
-index 99f5a4ef8..39e06bb08 100644
+index 99f5a4ef8..962f6de3e 100644
 --- a/eszkozok/beolvaszto/atemelt_thayer.py
 +++ b/eszkozok/beolvaszto/atemelt_thayer.py
-@@ -13,14 +13,17 @@ osztály magában szigorú: ami a szabályán túl változtat, bukik; „magába
+@@ -13,17 +13,22 @@ osztály magában szigorú: ami a szabályán túl változtat, bukik; „magába
    szorend       egy összefüggő héber szósor ugyanazokkal a szavakkal, pontozással együtt, más sorrendben; minden más a helyén;
                  csak a `VAK_ELFOGADOTT` sora
    heber_betu    a `BETU_ZART` 15 sora
@@ -64,7 +67,9 @@ index 99f5a4ef8..39e06bb08 100644
    ketseges_nev  a `NEVEK` zárt táblája, csak a `NEV_HELYEK` 42 helyén; Platón művénél és a modern szótárcímnél ott sem
    beszuras      a `BESZURASOK` 15 helye, a szöveg lenyomatával
    kiesesjel     csak „[…]” (és szóköze) a „, ;” alakú üres helyre; a sor megnézett tanúja megvan: a címszó Thayer-szócikke,
-                 vagy olyan vers, amely a cellában áll vagy tartalmazza a címszó Strong-számát
+-                vagy olyan vers, amely a cellában áll vagy tartalmazza a címszó Strong-számát
++                vagy olyan vers, amely a cellában áll vagy tartalmazza a címszó Strong-számát. `ures_zarojel` okkal: „()” -> „([…])” egy
++                jóeli hivatkozás után, ha a nyers `Thayer.lexicon` ugyanazon a helyén is üres a zárójel (`_ures_zarojel`)
    sofista       a `SOFISTA` négy helye, az LSJ „Pl. Sph.” idézetével
 +
 +Pótló sora csak a `FORRAS_HASH_POTLAS` 14 fordításának van (`potlas_baj`).
@@ -73,18 +78,23 @@ index 99f5a4ef8..39e06bb08 100644
  import hashlib
  import os
  import re
-@@ -40,8 +43,8 @@ SZAKASZOK, FORDITASOK = 'adat/thayer_szakaszok.tsv', 'adat/forditasok.tsv'
++import sqlite3
+ import sys
+ 
+ if hasattr(sys.stdout, 'reconfigure'):
+@@ -40,8 +45,9 @@ SZAKASZOK, FORDITASOK = 'adat/thayer_szakaszok.tsv', 'adat/forditasok.tsv'
  # a csereterv `ok` mezője -> az egyetlen osztály, amelybe tartozhat
  OK_OSZTALY = {'heber_sorrend': 'szorend', 'arva_jel': 'arva_jel', 'b78:zarojel': 'zarojel', 'b78:heber_betu': 'heber_betu',
                'b78:egyeb': 'egyeb', 'ketseges_nev': 'ketseges_nev', 'beszuras': 'beszuras', 'jel': 'kiesesjel',
 -              'sofista': 'sofista'}
 -OSZTALYOK = tuple(sorted(OK_OSZTALY.values()))
-+              'sofista': 'sofista', 'beszuras_szokoz': 'egyeb'}
++              'sofista': 'sofista', 'beszuras_szokoz': 'egyeb',
++              'ures_zarojel': 'kiesesjel'}
 +OSZTALYOK = tuple(sorted(set(OK_OSZTALY.values())))
  # osztály -> a táblák, amelyeket írhat; ami itt nem áll, csak a magyar fordítást
  _TABLAK = {'beszuras': (SZAKASZOK,), 'kiesesjel': (SZAKASZOK, FORDITASOK)}
  
-@@ -93,14 +96,26 @@ EGYEB_ZART = {
+@@ -93,14 +99,26 @@ EGYEB_ZART = {
      ('G0012', 'sz2', '(Act. Thom.32ὁ τήν', '(Tamás cselekedetei 32: ὁ τήν'),
      ('G0012', 'sz2', 'B. D. American edition under the word )', 'B. D. amerikai kiadás, a címszónál)'),
      ('G0012', 'sz2', "Innen: 'a mélység' tengere:", 'Innen a tengerről mint „mélységről”:'),
@@ -113,7 +123,7 @@ index 99f5a4ef8..39e06bb08 100644
  
  # A `szorend` sorai, és az `egyeb` héber szórend- és „… szóra” sorai: csak amit a vak ítélet elfogadott (az új alak a jobb),
  # és nem maradt nyitott. Forrás az ítélettábla, nem a csereterv: naplok/BEOLVASZTAS/thayer/vak/{kulcs,kulcs_teljes,valasz_1..5}.tsv;
-@@ -179,11 +194,69 @@ BESZURASOK = {
+@@ -179,11 +197,69 @@ BESZURASOK = {
      ('G0846', '23'): '1ca0a46f18c05bdb526eddbae35e45fcdfc86ff9', ('G1100', '4'): 'bdd076bde9f45fa5b4f98a25be40ce858a95b71d',
      ('G1909', '49'): '37946269f999ce9263869d8dffffa2d4f6d92d36', ('G2675', '5'): 'eb2d3a6b1179a026d90c1e8b2ca6f33e242842c0',
      ('G3536', '2'): '70e3a68ee5e14556d2b475c332bdaba0e0eb19aa', ('G3563', '4'): '55e9a1ef8888c23dd484e4c6bae2f006fd36355c',
@@ -184,11 +194,92 @@ index 99f5a4ef8..39e06bb08 100644
  JEL = '[…]'
  _HEBER = re.compile('[\u05d0-\u05ea]')
  _CSAK_HEBER = re.compile('[\u0591-\u05c7\u05d0-\u05ea]+')
+@@ -265,6 +341,47 @@ def _beszuras(k, regi, uj, tanuk):
+     return None
+ 
+ 
++NYERS_LEXIKON = 'konkordancia/lexikonok_nyers/Thayer.lexicon'
++# a „()” -> „([…])” csere könyvei: a cella könyvneve -> a nyers lexikoné. Kapitányi döntés, 2026-12-25: csak a Jóel 2:28–32 helyei;
++# a többi üres zárójel név szerint nyitva (naplok/BEOLVASZTAS/thayer/ures_zarojel_nyitott.tsv).
++URES_KONYV = {'Joe': 'Joe', 'Jóel': 'Joe'}
++_URES_RX = re.compile(r'(Joe|Jóel) (2:(?:28|29|3[0-2]))((?:-[^\W\d_]+| nyomán)? )\(\)')
++_NYERS = {}
++
++
++def nyers_szocikk(gyoker, strong):
++    """A nyers `Thayer.lexicon` szócikke a formázó címkék nélkül; ami más „<” jel mögött áll, bent marad. None, ha nem olvasható."""
++    ut = os.path.join(gyoker, *NYERS_LEXIKON.split('/'))
++    if ut not in _NYERS:
++        _NYERS[ut] = {}
++        if os.path.isfile(ut):
++            kapcsolat = sqlite3.connect('file:%s?mode=ro' % ut.replace(os.sep, '/').replace('?', '%3f').replace('#', '%23'), uri=True)
++            try:
++                _NYERS[ut] = {'G%04d' % int(t[1:]): re.sub(r'</?[a-z][^<>]*>', '', d)
++                              for t, d in kapcsolat.execute('SELECT Topic, Definition FROM Lexicon') if re.fullmatch(r'G\d+', t)}
++            except sqlite3.DatabaseError:
++                pass
++            finally:
++                kapcsolat.close()
++    return _NYERS[ut].get(strong)
++
++
++def _ures_zarojel(k, regi, uj, tanuk, nyers):
++    """A teljesen üres „()” „([…])”-re írásának hibája, vagy None. `nyers`: a szócikk nyers szövege."""
++    m = _URES_RX.fullmatch(regi)
++    if not m or uj != regi[:-2] + '(' + JEL + ')':
++        return 'csak a „Jóel 2:28–32 ()” üres zárójelébe írhat „[…]” jelet, a zárójel és minden más megmarad'
++    hely = '%s %s' % (URES_KONYV[m[1]], m[2])
++    if nyers is None:
++        return 'a nyers lexikon szócikke nem olvasható'
++    zarojelek = re.findall(re.escape(hely) + r'(?!\d)\s*\(([^()]*)\)', nyers)
++    if not zarojelek or any(zarojelek):
++        return 'a nyers lexikonban a hely (%s) zárójele nem üres, vagy nincs meg' % hely
++    if not any(nev == 'THAYER' and tanu == k['strong'] and hely + ' ()' in idezet for nev, tanu, idezet in tanuk):
++        return 'nincs megnézett tanúja: a szócikk Thayer-szövege a „%s ()” hellyel' % hely
++    return None
++
++
+ def _kiesesjel(k, regi, uj, tanuk, cella, vers_strongok):
+     if uj.count(JEL) <= regi.count(JEL) or re.sub(r'\s', '', uj.replace(JEL, '')) != re.sub(r'\s', '', regi.replace(JEL, '')) \
+             or not ATEMELT.csak_jelet_ir(regi, uj):
+@@ -290,10 +407,10 @@ _SZABALYOK = {'arva_jel': _arva_jel, 'zarojel': _zarojel, 'szorend': _szorend, '
+               'ketseges_nev': _ketseges_nev, 'beszuras': _beszuras, 'kiesesjel': _kiesesjel, 'sofista': _sofista}
+ 
+ 
+-def tartalom_baj(osztaly, tabla, kulcs, ok, regi, uj, tanuk, cella='', vers_strongok=lambda hely: ()):
++def tartalom_baj(osztaly, tabla, kulcs, ok, regi, uj, tanuk, cella='', vers_strongok=lambda hely: (), nyers=lambda strong: None):
+     """Az osztály tartalmi szabályának hibája vagy None. `kulcs`: a kulcs mezői; `tanuk`: [(név, hely, idézet)], a sor
+     megtalált tételei. A `kiesesjel` vers-tanújához: `cella` a cella mai szövege, `vers_strongok(hely)` a vers
+-    Strong-számai."""
++    Strong-számai. Az `ures_zarojel` okhoz: `nyers(strong)` a nyers lexikon szócikke."""
+     if osztaly not in _SZABALYOK:
+         return 'ismeretlen osztály: %s' % osztaly[:40]
+     if OK_OSZTALY.get(ok) != osztaly:
+@@ -303,7 +420,8 @@ def tartalom_baj(osztaly, tabla, kulcs, ok, regi, uj, tanuk, cella='', vers_stro
+     if not re.fullmatch(r'G\d{4}', kulcs.get('strong', '')):
+         return 'a kulcsban nincs Strong-szám'
+     tobbi = (cella, vers_strongok) if osztaly == 'kiesesjel' else ()
+-    baj = _SZABALYOK[osztaly](kulcs, regi, uj, tanuk, *tobbi)
++    baj = _ures_zarojel(kulcs, regi, uj, tanuk, nyers(kulcs['strong'])) if ok == 'ures_zarojel' else \
++        _SZABALYOK[osztaly](kulcs, regi, uj, tanuk, *tobbi)
+     return baj and '`%s`: %s' % (osztaly, baj)
+ 
+ 
 diff --git a/eszkozok/beolvaszto/beolvaszt.py b/eszkozok/beolvaszto/beolvaszt.py
-index 3fbe7fc41..587217ec3 100644
+index f20b03158..f14dd9a8b 100644
 --- a/eszkozok/beolvaszto/beolvaszt.py
 +++ b/eszkozok/beolvaszto/beolvaszt.py
-@@ -1598,6 +1598,13 @@ class Allapot:
+@@ -1146,7 +1146,8 @@ def thayer_itelet(sor, jegyzek, gyoker):
+             return False, 'idezet_nincs_meg: %s %s' % (nev, hely)
+     baj = THAYER.tartalom_baj(osztaly, sor['tabla'], kulcs_bont(sor['kulcs']), sor['ok'], sor['regi'], sor['uj'],
+                               [(n, h, q) for n, h, _i, q in tetelek], r.mai_cella(sor),
+-                              lambda hely: jegyzek.vers_strongok('MACULA_GOROG', hely))
++                              lambda hely: jegyzek.vers_strongok('MACULA_GOROG', hely),
++                              lambda strong: THAYER.nyers_szocikk(gyoker, strong))
+     return (False, 'atemelt_osztaly: %s' % baj) if baj else (True, 'rendben')
+ 
+ 
+@@ -1718,6 +1719,13 @@ class Allapot:
                          cel = utana
                  if j in tortenet.get('potolt', ()):         # a kiinduló hash nem a szakaszé volt: nincs mire visszaállni
                      cel = hash_utan
@@ -202,7 +293,7 @@ index 3fbe7fc41..587217ec3 100644
                  if cel != hash_utan:
                      self.hash_kimaradt.append((tabla, i, j))
                  celok.append((j, cel))
-@@ -1653,6 +1660,8 @@ class Allapot:
+@@ -1819,6 +1827,8 @@ class Allapot:
          cella, baj = t.cella(i, s['mezo']), None
          if s['vonatkozik'] or not s['indok'].strip() or not _PROV_RX.match(s['proveniencia']):
              baj = 'a pótló sornak `indok` és `proveniencia` kell, `vonatkozik` nem lehet'
@@ -211,7 +302,7 @@ index 3fbe7fc41..587217ec3 100644
          elif s['ok'] == ATEMELT.METAADAT:
              szakasz = s['tabla'] in SZAKASZ_TABLAK
              baj = ATEMELT.metaadat_baj(s, cella, t.cella(i, 'szoveg') if szakasz else '')
-@@ -1676,6 +1685,33 @@ class Allapot:
+@@ -1842,6 +1852,33 @@ class Allapot:
          self._ir((s['tabla'], i, s['mezo']), s['uj'])
          self.szarm_index[s['azon']] = i
  
@@ -245,7 +336,7 @@ index 3fbe7fc41..587217ec3 100644
      def elavult_hashek(self):
          """A nem követett fordítássorok, amelyek hash-e a VÉGÁLLAPOTBAN sem a szakaszé (a javítóréteg beolvasztása után a
          régi, javított szövegre készült hash már egyezik: az nem hiba)."""
-@@ -1944,6 +1980,29 @@ def cserek_alkalmazasa(allapot, cserek, lanc, kezdo, jegyzek=None, kapu=True, ne
+@@ -2114,6 +2151,29 @@ def cserek_alkalmazasa(allapot, cserek, lanc, kezdo, jegyzek=None, kapu=True, ne
      return uj_sorok, elutasitott
  
  
@@ -275,7 +366,7 @@ index 3fbe7fc41..587217ec3 100644
  def _lep_fejjel(allapot, sor):
      """Az új sor és minden származtatottja alkalmazva: a hash-sorok és utánuk a `belso_fejek` pozíciókövetése."""
      ki = allapot.lep(sor)
-@@ -2399,14 +2458,18 @@ def lenyomat(gyoker, naplo_ut, uj_naplo=None):
+@@ -2575,14 +2635,18 @@ def lenyomat(gyoker, naplo_ut, uj_naplo=None):
          + (('-', '-') if e is None else (len(e), hashlib.sha1(e).hexdigest()))
  
  
@@ -298,7 +389,7 @@ index 3fbe7fc41..587217ec3 100644
              if rogz is None or rogz.hiba or rogz.sorok.get(s['azon']) != s:
                  raise Hiba('%s: `%s` sor csak a rögzített átemelt naplóban állhat%s'
                             % (s['azon'], s['ok'], ' (%s)' % rogz.hiba if rogz and rogz.hiba else ''))
-@@ -2647,7 +2710,7 @@ def ellenoriz_eredmeny(e, rogzitve=True):
+@@ -2839,7 +2903,7 @@ def ellenoriz_eredmeny(e, rogzitve=True):
              or e.fajlok.get(naplo_abs, (None, None))[1] != uj.bajtok:
          raise Hiba('a napló csak bővülhet')
      alap_ellenoriz(e.gyoker, uj.alap)
@@ -307,7 +398,7 @@ index 3fbe7fc41..587217ec3 100644
      ujak = {s['azon'] for s in e.uj_sorok if s['fajta'] == 'csere'}
      tiltok = []
      for profil in ATEMELT.PROFILOK if ujak else ():                     # visszavonásnál nem: az épp a hiba javítása
-@@ -2991,6 +3054,8 @@ def beolvaszt_keszit(gyoker, csere_ut, lanc, naplo_ut=None, alap=None, elutasito
+@@ -3187,6 +3251,8 @@ def beolvaszt_keszit(gyoker, csere_ut, lanc, naplo_ut=None, alap=None, elutasito
      uj_sorok, elutasitott = cserek_alkalmazasa(allapot, [r for r in cserek if r['_sor'] not in kiesett_sorok], lanc,
                                                len(naplo.sorok) + 1, jegyzek, kapu=True, nev=os.path.basename(csere_ut),
                                                beirt_alaki=beirt_alaki, ts=ts)
@@ -317,9 +408,18 @@ index 3fbe7fc41..587217ec3 100644
      e = _eredmeny_epit(gyoker, naplo_ut, naplo, allapot, uj_sorok, elutasitott, elutasitott_ut, munka)
      e.hash_nelkul = sum(not sor_hash(r) for r in cserek)
 diff --git a/eszkozok/beolvaszto/teszt_beolvaszto.py b/eszkozok/beolvaszto/teszt_beolvaszto.py
-index d3c63c8d8..07c88be5a 100644
+index 5178ed9b3..e1da6d506 100644
 --- a/eszkozok/beolvaszto/teszt_beolvaszto.py
 +++ b/eszkozok/beolvaszto/teszt_beolvaszto.py
+@@ -4542,7 +4542,7 @@ def test_zc4_thayer_osztalyok():
+         (False, 'kiesesjel', ', ;', ' […];', hu, (th,)), (False, 'kiesesjel', ', […];', ', ;', hu, (th,)),
+         (False, 'kiesesjel', 'x ;', 'x […];', hu, (th,)), (False, 'kiesesjel', ', ;', ', Mt 5:6 […];', hu, (th,)),
+         (False, 'beszuras', 'x', 'x y', en, ()), (False, 'sofista', *sof, hu, (lsj,)), (False, 'minden', '>', '', hu, ())]
+-    okok = {o: ok for ok, o in T.OK_OSZTALY.items()}
++    okok = {o: ok for ok, o in reversed(list(T.OK_OSZTALY.items()))}      # osztályonként az első ok
+     with _vak_sorok():
+         for jo, osztaly, regi, uj, tabla, tanuk in esetek:
+             baj = T.tartalom_baj(osztaly, tabla, {'strong': 'G0001', 'jelentes_szam': 'sz1', 'sorszam': '1'}, okok.get(osztaly, 'x'), regi, uj, tanuk)
 @@ -4558,7 +4558,7 @@ def test_zc4_thayer_osztalyok():
      for kk, par, tanuk in ((dict(k, jelentes_szam='sz5'), sof, (lsj,)), (k, (sof[0], sof[1] + 'x'), (lsj,)), (k, sof, ()),
                             (k, sof, (('LSJ', 'G1624', 'S. Ph. 222'),))):
@@ -338,8 +438,8 @@ index d3c63c8d8..07c88be5a 100644
      for strong, sz, regi, uj in negy:
          assert T.tartalom_baj('egyeb', B.FORDITASOK, {'strong': strong, 'jelentes_szam': sz}, 'b78:egyeb', regi, uj, ()) is None
  
-@@ -4728,6 +4728,72 @@ def test_zc12_thayer_kiesesjel_vers():
-     assert itelet('G3326', 'valami, ; más', 'Jel 7:9', 'Μετὰ') == (True, 'rendben')
+@@ -5212,6 +5212,110 @@ def test_zf6_teljes_tanu_a_visszavonas_es_a_csere_utan():
+             var(*beolvaszt(g, [_tart(' y', ' z')], '--ir', lanc=lanc))
  
  
 +@contextlib.contextmanager
@@ -406,6 +506,44 @@ index d3c63c8d8..07c88be5a 100644
 +                       (('G1100', '4', idegen, uj, uj, idegen, 1), 'nem a zárt listáé'), (('G1100', '4', regi, uj, idegen, regi, 1), 'mai SHA-1'),
 +                       (('G1100', '4', regi, uj, uj, None, 1), 'nem áll elő'), (('G1100', '4', regi, uj, uj, regi, 0), 'szóköze')):
 +        assert resz in (T.potlas_baj(*args) or ''), (args, resz)
++
++
++def test_zc14_thayer_ures_zarojel():
++    """Üres zárójelbe írt „[…]”: a kapu a nyers lexikonból igazolja; minden más bukik."""
++    import sqlite3
++    jel, hu, en, ok = '[\u2026]', B.FORDITASOK, 'adat/thayer_szakaszok.tsv', 'ures_zarojel'
++    th = (('THAYER', 'G1941', '(from Joe 2:32 ())'),)
++    ures, tele = (lambda s: 'x (from Joe 2:32 ()) y'), (lambda s: 'x (from Joe 2:32 (3:5)) y')
++
++    def baj(regi, uj, nyers=ures, tanuk=th, tabla=hu, k='G1941', ok_=ok, osztaly='kiesesjel'):
++        return T.tartalom_baj(osztaly, tabla, {'strong': k, 'jelentes_szam': 'sz7', 'sorszam': '7'}, ok_, regi, uj, tanuk, nyers=nyers)
++    assert baj('Joe 2:32 ()', 'Joe 2:32 (%s)' % jel, tabla=en) is None
++    for r in ('Jóel 2:32 ()', 'Jóel 2:32-ből ()', 'Jóel 2:32 nyomán ()'):
++        assert baj(r, r[:-1] + jel + ')') is None, r
++    r, u = 'Jóel 2:32 ()', 'Jóel 2:32 (%s)' % jel
++    for args, kw in ((('Jóel 2:32 (3:5)', 'Jóel 2:32 (%s)' % jel), {}), (('Jóel 2:32 (3)', u), {}),                # nem üres zárójel
++                     ((r, u), dict(nyers=tele)), ((r, u), dict(nyers=lambda s: 'x Joe 2:32 y')), ((r, u), dict(nyers=lambda s: None)),
++                     ((r, u), dict(nyers=lambda s: 'Joe 2:32 (<TOPIC:x>)')), ((r, u), dict(nyers=lambda s: 'Joe 2:32 () és Joe 2:32 (3:5)')),
++                     ((r, 'Jóel 2:32'), {}), ((r, 'Jóel 2:32 ' + jel), {}), ((r, 'Jóel 2:32 (3:5)'), {}),        # a zárójel törlése, pótlás
++                     ((r, u + ' x'), {}), (('Zsolt 2:32 ()', 'Zsolt 2:32 (%s)' % jel), {}), (('Jóel 2:27 ()', 'Jóel 2:27 (%s)' % jel), {}),
++                     ((r, u), dict(tanuk=())), ((r, u), dict(tanuk=(('THAYER', 'G0001', 'Joe 2:32 ()'),))),
++                     ((r, u), dict(ok_='jel')), ((r, u), dict(osztaly='zarojel'))):
++        assert baj(*args, **kw), (args, kw)
++    with _at_repo() as (g, ut):                                 # más lánc
++        s = dict(B.Naplo.olvas(ut).sorok[0], regi=r, uj=u, ok=ok, tanuk='ATEMELT::kiesesjel ;; THAYER::G1941::nem_dont::(from Joe 2:32 ())')
++        for lanc in (M.LANC, 'l1'):
++            assert not B.tanu_itelet(dict(s, lanc=lanc), B.Jegyzek.betolt(g), g)[0], lanc
++        os.makedirs(os.path.join(g, 'konkordancia', 'lexikonok_nyers'), exist_ok=True)
++        c = sqlite3.connect(os.path.join(g, *T.NYERS_LEXIKON.split('/')))
++        c.execute('CREATE TABLE Lexicon (Topic TEXT, Definition TEXT)')
++        c.execute('INSERT INTO Lexicon VALUES (?, ?)', ('G7', '<p>a <ref onclick="x">Joe 2:32</ref> () b (<TOPIC:y>)</p>'))
++        c.commit()
++        c.close()
++        assert T.nyers_szocikk(g, 'G0007') == 'a Joe 2:32 () b (<TOPIC:y>)' and T.nyers_szocikk(g, 'G0008') is None
++    # a valódi nyers forrás mind a 12 helyen üres
++    for strong, cv in (('G0129', '2:31'), ('G1399', '2:29'), ('G1400', '2:29'), ('G1401', '2:29'), ('G1510', '2:28'), ('G1510', '2:32'),
++                       ('G1565', '2:29'), ('G1941', '2:32'), ('G2016', '2:31'), ('G2250', '2:31'), ('G2586', '2:30'), ('G4982', '2:32')):
++        assert 'Joe %s ()' % cv in T.nyers_szocikk(GYOKER, strong), (strong, cv)
 +
 +
  def main(argv=None):

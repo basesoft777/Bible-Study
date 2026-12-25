@@ -114,6 +114,7 @@ HEBER_TANU = {
     ('G0133', '\u05d4\u05ea\u05d5\u05d3\u05d4'): 'TAHOT::3Móz 7:13::igazol::\u05ea\u05bc\u05d5\u05b9\u05d3\u05b8\u05d4 ;; MACULA_HEBER::3Móz 7:13::igazol::G0133',
     ('G5043', '\u05d4\u05e0\u05d1\u05d9\u05d0\u05d9\u05dd'): 'TAHOT::2Kir 2:3::igazol::\u05d4\u05b7 \u05e0\u05bc\u05b0\u05d1\u05b4\u05d9\u05d0\u05b4\u05a5\u05d9\u05dd',
     ('G3796', '\u05e2\u05e8\u05d1'): 'TAHOT::1Móz 24:11::igazol::H6153 ;; MACULA_HEBER::1Móz 24:11::igazol::H6153'}
+URES_OK = 'kapitányi döntés 2026-12-25: a nyers forrásban is üres zárójel, látható jellel; a kiesett szövegre nincs tanú'
 SZOKOZ_OK = 'kapitányi döntés 2026-12-24: a beszúrt szöveg elől a magyarban is hiányzik a szóköz'
 # (strong, szakasz, a cella mai szövege, az új): a 15 beszúrás magyar párjai, ahol a fordítás a tapadt angolból készült
 SZOKOZ_CSERE = (
@@ -124,7 +125,7 @@ SZOKOZ_CSERE = (
 # a beszúrt szöveg belsejében tapadó írások (a forrástábla alakja -> szóközzel); a TAPADT_ALAK (atemelt_thayer.py) párja
 BESZURAS_KOZ = {'G4404': (('πρωισκοτίας', 'πρωι σκοτίας'), ("πρωιβ'", "πρωι β'"), ('πρωιMat', 'πρωι Mat'), ('πρωιMar', 'πρωι Mar'), ('πρωιἕως', 'πρωι ἕως'))}
 MERES_UT = 'naplok/BEOLVASZTAS/thayer/regi_proba_meres.tsv'
-SORREND_VEGE = {'sofista': 1, 'beszuras_szokoz': 2}     # a lista végén állnak: a korábbi `azon`-ok nem csúsznak
+SORREND_VEGE = {'sofista': 1, 'beszuras_szokoz': 2, 'ures_zarojel': 3}     # a lista végén állnak: a korábbi `azon`-ok nem csúsznak
 HAMIS_VERSSZAM_NYITOTT = ('G2007', 'G2409')     # kapitányi döntés 8.: név szerint nyitva marad
 
 
@@ -1070,6 +1071,20 @@ class Epito:
             self.csere(c, F_TABLA, kulcs, 'forditas_hu', c['most'].find(regi), regi, uj, 'beszuras_szokoz',
                        'beszuras_szokoz %s#%s' % (strong, sz[2:]), tanuk=ATEMELT_JEL + 'egyeb', allapot='atemelt', ok=SZOKOZ_OK)
 
+    def ures_zarojel(self):
+        """A `be_ures_zarojel.tsv` 12 helye, magyar és angol: „()” -> „([…])” (`ures_zarojel`, `kiesesjel` osztály)."""
+        for r in tsv_olvas(os.path.join(ITT, 'be_ures_zarojel.tsv')):
+            strong, sz = r['strong'], r['szakasz']
+            tanu = 'THAYER::%s::nem_dont::%s' % (strong, r['angol_regi'])
+            assert self.jegyzek.idezet_megvan('THAYER', strong, r['angol_regi']), r
+            for nyelv, regi in (('hu', r['magyar_regi']), ('en', r['angol_regi'])):
+                kulcs, c = self.hu[strong, sz] if nyelv == 'hu' else self.en_cella(strong, sz)
+                tabla, mezo = (F_TABLA, 'forditas_hu') if nyelv == 'hu' else (SZ_TABLA, 'szoveg')
+                assert c['eredeti'].count(regi) == 1 and c['most'].count(regi) == 1, (nyelv, r)
+                self.csere(c, tabla, kulcs, mezo, c['most'].find(regi), regi, regi[:-1] + '[…])', 'ures_zarojel',
+                           'be_ures_zarojel', par='u%s%s' % (strong, regi.split(':')[1][:2]),
+                           tanuk=ATEMELT_JEL + 'kiesesjel ;; ' + tanu, allapot='atemelt', ok=URES_OK)
+
     def lsj_tanu(self, strong, lapszam):
         """Az LSJ saját tétele: a `strong` szócikke idézi a „Pl. Sph. <lapszám>” helyet (különben üres)."""
         idezet = 'Pl. Sph. %s' % lapszam.rstrip('ab')
@@ -1228,6 +1243,7 @@ class Epito:
         self.atemelt_dontes()
         self.sofista_atiras()
         self.szokoz_csere()
+        self.ures_zarojel()
         self.reszhalmaz_probaja()
         self.merj_heber()
         return self
@@ -1556,6 +1572,19 @@ def kimenetek(e):
         ('strong', 'szakasz', 'osztaly', 'regi', 'uj', 'ok', 'nyelv', 'allapot', 'azon'),
         sorted((o for o in lista if o['allapot'] not in IRT + ('helyettesitett',)),
                key=lambda o: (o['strong'], int(o['szakasz'][2:].split('~')[0]), o['nyelv'], o['azon'])))
+
+    ures = []
+    joel = {(r['strong'], r['szakasz'], r['angol_regi']) for r in tsv_olvas(os.path.join(ITT, 'be_ures_zarojel.tsv'))}
+    for i in e.sz.adat_sorok():
+        t, strong, sz = e.sz.cella(i, 'szoveg'), e.sz.cella(i, 'strong'), 'sz' + e.sz.cella(i, 'sorszam')
+        hu = e.hu[strong, sz][1]['eredeti'] if (strong, sz) in e.hu else ''
+        for k, mm in enumerate(re.finditer(r'\(\s*\)', t), 1):
+            if not any((strong, sz) == x[:2] and t[:mm.end()].endswith(x[2]) for x in joel):
+                ures.append(dict(strong=strong, szakasz=sz, sorszam=k, kornyezet=' '.join(t[max(0, mm.start() - 40):mm.end() + 20].split()),
+                                 magyarban=len(re.findall(r'\(\s*\)', hu))))
+    ki['ures_zarojel_nyitott.tsv'] = tsv_bajt(
+        '%d üres zárójel az angol szakaszokban, a 12 jóeli helyen kívül; név szerint nyitva a kiadás utánra (kapitányi döntés, 2026-12-25)'
+        % len(ures), 'adat/thayer_szakaszok.tsv, adat/forditasok.tsv', ('strong', 'szakasz', 'sorszam', 'kornyezet', 'magyarban'), ures)
 
     jm = collections.OrderedDict()
     for o in sorted((o for o in lista if o['nyelv'] == 'hu' and o['osztaly'] == 'jel' and o['allapot'] == 'atemelt'),

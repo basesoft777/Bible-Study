@@ -192,7 +192,7 @@ def test_potlas_es_glossza_allapot():
             assert (r['tabla'], r['kulcs'], r['regi']) not in irhato, r
     # a „[…]” sorok átemeltként állnak a tervben
     assert all(r['tanuk'].startswith('ATEMELT::kiesesjel') for r in V.tsv_olvas(os.path.join(ITT, 'irhato_csereterv.tsv'))
-               if r['ok'] == 'jel')
+               if r['ok'] in ('jel', 'ures_zarojel'))
     sof = [h for h in V.tsv_olvas(os.path.join(ITT, 'normalizalo_hamis.tsv')) if 'Pl. Sph' in h['fajta']]
     assert len(sof) == 4 and all('A szofista' in h['helyes'] for h in sof), sof
 
@@ -205,12 +205,12 @@ def test_atemelt_darabszamok():
     sorok = _lista()
     c = collections.Counter((r['tanuk'].split(' ;; ')[0], r['nyelv']) for r in sorok if r['allapot'] == 'atemelt')
     vart = {('szorend', 'hu'): 309, ('arva_jel', 'hu'): 342, ('zarojel', 'hu'): 101, ('heber_betu', 'hu'): 15,
-            ('egyeb', 'hu'): 43, ('ketseges_nev', 'hu'): 42, ('beszuras', 'en'): 15, ('kiesesjel', 'hu'): 89,
-            ('kiesesjel', 'en'): 87, ('sofista', 'hu'): 4}
+            ('egyeb', 'hu'): 43, ('ketseges_nev', 'hu'): 42, ('beszuras', 'en'): 15, ('kiesesjel', 'hu'): 101,
+            ('kiesesjel', 'en'): 99, ('sofista', 'hu'): 4}
     assert c == {('ATEMELT::' + k, n): v for (k, n), v in vart.items()}, c
     for r in sorok:
         if r['allapot'] == 'atemelt':
-            assert r['ok'] == V.MARADJANAK_OK or r['ok'].endswith(V.JEL_OK) or r['ok'] in (V.SOFISTA_OK, V.SZOKOZ_OK), r
+            assert r['ok'] == V.MARADJANAK_OK or r['ok'].endswith(V.JEL_OK) or r['ok'] in (V.SOFISTA_OK, V.SZOKOZ_OK, V.URES_OK), r
     # a 3 + 5 + 1 kizárt sor
     ny = _lista('nyitott_nev_szerint.tsv')
     vak = [r for r in ny if r['ok'].startswith('vak ítélet')]
@@ -234,8 +234,8 @@ def test_sofista():
     assert all(r['allapot'] == 'atemelt' and r['tanuk'].startswith('ATEMELT::sofista ;; LSJ::') for r in s), s
     # ötödik nincs: „A szofista” csak ez a négy csere hoz be; a számozás a sor végén, a korábbiak után
     assert sum(r['uj'].count('A szofista') - r['regi'].count('A szofista') > 0 for r in sorok) == 4
-    assert [r['azon'] for r in sorok[-13:-9]] == [r['azon'] for r in s]
-    assert [int(r['azon'][4:]) for r in s] == list(range(len(sorok) - 12, len(sorok) - 8))
+    assert [r['azon'] for r in sorok[-37:-33]] == [r['azon'] for r in s]
+    assert [int(r['azon'][4:]) for r in s] == list(range(len(sorok) - 36, len(sorok) - 32))
 
 
 def test_beszuras_szokoz():
@@ -277,7 +277,7 @@ def test_javitokor():
         ('G0445', 'Demosthenes', 'nyitott'), ('G2309', 'Diodorus', 'nyitott'), ('G2532', 'Lucian', 'nyitott'),
         ('G4893', 'Thucydides', 'nyitott')], latin
     assert not V._LATIN_MUCIM.search('Schol. ad ') and not V._LATIN_MUCIM.search('schol. ') and V._LATIN_MUCIM.search('Fritzsche, Quaest. ')
-    szokoz = sorok[-9:]
+    szokoz = sorok[-33:-24]
     assert {(r['regi'], r['uj']) for r in szokoz} == {x[2:] for x in V.SZOKOZ_CSERE}, szokoz
     assert all(r['regi'].count(' ') + 1 == r['uj'].count(' ') and r['regi'].replace(' ', '') == r['uj'].replace(' ', '') for r in szokoz)
     probas = [r for r in terv if r['ok'] in ('filemon', 'versszam', 'potlas')]
@@ -302,12 +302,23 @@ def test_javitokor():
     assert '3Móz 7:13::igazol' in betu['G0133'] and '1Móz 24:11::igazol' in betu['G3796'], betu
 
 
+def test_ures_zarojel():
+    sorok = _lista()[-24:]
+    assert {r['osztaly'] for r in sorok} == {'ures_zarojel'} and collections.Counter(r['nyelv'] for r in sorok) == {'hu': 12, 'en': 12}
+    for r in sorok:
+        assert r['allapot'] == 'atemelt' and r['regi'].endswith(' ()') and r['uj'] == r['regi'][:-1] + '[…])' and '3:' not in r['uj'], r
+    nyitott = _lista('ures_zarojel_nyitott.tsv')
+    assert len(nyitott) == 346, len(nyitott)
+    # a „kiesett egy igehely” mondat listája csak a `jel` osztályból készül
+    assert not {r['strong'] for r in _lista('jel_magyarazat.tsv')} & {'G0129', 'G1941', 'G2250'}
+
+
 def main(argv):
     hiba = 0
     nevek = [n for n in list(globals()) if n.startswith('test_')]
     for n in nevek:
         if n in ('test_valodi_lista', 'test_potlas_es_glossza_allapot', 'test_atemelt_darabszamok', 'test_sofista',
-                 'test_beszuras_szokoz', 'test_jel_magyarazat', 'test_javitokor') and '--gyors' in argv:
+                 'test_beszuras_szokoz', 'test_jel_magyarazat', 'test_javitokor', 'test_ures_zarojel') and '--gyors' in argv:
             continue
         try:
             globals()[n]()
