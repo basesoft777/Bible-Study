@@ -71,7 +71,7 @@ BEOLVASZT = 'eszkozok/beolvaszto/beolvaszt.py'
 # A szálak eltérő fájlneveit és menetét csak ez a tábla ismeri. `listak`: (fájl a mappában, a naplója lánca, fajta): `csere` a közös
 # beolvasztó TSV-je, `kiurites` ugyanez saját sornaplóval (tanú és régi próba nélkül), `sorlista` a `sornaplo.py` sorlistája.
 # `lepesek`: a próbamásolat felépítése sorban (`_lep`). `olvaso`: a szál összevetője; `{proba}`, `{elotte}` (az alap fája), `{alap}`,
-# `{ki}` helyettesítve; 'BDB' a beépített burkoló. `negy_szam`: a mérendő naplók lánca. `nyitott`: (fájl, fajta).
+# `{ki}` helyettesítve; 'BDB' a beépített burkoló. `negy_szam`: a mérendő naplók lánca, a lista mindegyike. `nyitott`: (fájl, fajta).
 LANCOK = {
     'tobbi': {
         'mappa': B + 'tobbi',
@@ -87,7 +87,7 @@ LANCOK = {
         'tesztek': [B + 'tobbi/teszt_*.py', 'eszkozok/teszt_karoli_kh_mek.py',
                     'eszkozok/teszt_versmegf_javitas.py', 'eszkozok/teszt_lsj_forras_javit.py'],
         'olvaso': [[B + 'tobbi/olvaso_osszevet.py', '--elotte', '{elotte}', '--utana', '{proba}', '--ki', '{ki}']],
-        'negy_szam': ['lsj', 'lsj_uritett'],
+        'negy_szam': ['lsj', 'lsj_uritett', 'lxx', 'lxx_hid', 'karoli_kh'],
         'nyitott': ('lsj_zaras.tsv', 'allapot'), 'negy_lap': 'nyitott_negy_lap.tsv',
         'jelentes': ['MERES.md', 'A_SZAL_JAVITAS.md'],
     },

@@ -491,6 +491,7 @@ class Egyseg(unittest.TestCase):
             with self.subTest(lanc):
                 self.assertTrue(all(l[m] for m in ('mappa', 'listak', 'lepesek', 'tablak', 'tesztek', 'olvaso', 'negy_szam', 'nyitott',
                                                    'negy_lap', 'jelentes')))
+                self.assertEqual(sorted(l['negy_szam']), sorted(x[1] for x in l['listak']))     # U9: egy lista sem maradhat mérés nélkül
 
 
 class Szuro(unittest.TestCase):
