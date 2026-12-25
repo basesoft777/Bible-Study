@@ -15,7 +15,7 @@ Nyers napló a VPS-en: `~/wt-ki23-4-javito.tmp/` (`zl_tiszta.log`, `zl_foltos.lo
 | 6. négy szám | az angol és az olvasó 139 helyén az angol szöveg változatlan névalakja vagy héber szava áll (az angolt nem magyarítjuk); a cikkben 47 hely nem mérhető be | várt; a magyar 3269/3269 |
 | 7. minőségőr | M2, M4, M5: a zárólista a rögzített alaphoz mér, és ebben a teljes BDB-lánc is benne van; az M5 3736 sora mind BDB (az ellenőr mérése). A Thayer része az e303e18a7 alaphoz mérve: M1, M2, M5 OK, M3 a 15 beszúrás miatt, M4-hez nincs `vak_thayer.tsv` | nem a listáé, ill. okkal; a jelentés 5. pontja |
 | 9. nincs nyitott kérdés | a tétel csak a `JELENTES.md` fájlt nézi, és a „Nyitott kérdés: nincs” sort keresi | a nyitott pontok a szál jelentésének 7. pontjában, mind a kiadás utánra |
-| 12. gyors kapu | F244: a gyűjtőág `naplok/F241_KI23_18_jelentes.md` fájljában kiosztott helyőrző áll (DT-F131z → DT445); E2–E39: az E16 és az E56 örökölt hibái | nem a listáé |
+| 12. gyors kapu | F244: a gyűjtőág `naplok/F241_KI23_18_jelentes.md` fájljában már kiosztott döntés-helyőrző áll (a végleges száma DT445); E2–E39: az E16 és az E56 örökölt hibái | nem a listáé |
 
 ## 2. Mi kell a zárólistának a `folt/elotte/` kezeléséhez
 A kódot nem javítottam. A `LANCOK['thayer']` két mezője változna, más nem:
