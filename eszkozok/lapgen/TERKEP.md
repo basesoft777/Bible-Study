@@ -134,7 +134,7 @@
 - **bemenet/szakirodalom** — a vitatott pontok lektorált szakirodalma (B40, `adat/vitatott_forrasok.tsv`).
   ny: VitatottForras, b40_vitatott_forrasok() · imp: bemenet/jegyzek
 - **bemenet/szavak** — a héber és a görög szöveg szavai a kiejtésükkel: egy kiejtés-szolgáltatás.
-  ny: Szo, b08_tahot(), b09_tagnt(), b12_kiejtes_tablak(), Parositas, parositas_konyvtara(), b54_karoli_parok(), b10_lemmak(), b10_heber_alsorok(), heber_pontozott(), b13_heber_gepi(), Kiejtes, gorog_alak_tovek(), gorog_gepi_atiras(), kiejtes(), latott_kulcsok(), potlas_helyek() · imp: bemenet/jegyzek, bemenet/szotari, konfig, szoveg
+  ny: Szo, b08_tahot(), b09_tagnt(), b12_kiejtes_tablak(), Parositas, parositas_konyvtara(), b54_karoli_parok(), b10_lemmak(), heber_alsorok(), heber_pontozott(), b13_heber_gepi(), Kiejtes, gorog_alak_tovek(), gorog_gepi_atiras(), kiejtes(), latott_kulcsok(), potlas_helyek() · imp: bemenet/jegyzek, bemenet/szotari, konfig, szoveg
 - **bemenet/szo_eredet** — a 4.8 pont (Nyelvi háttér) szó-eredet sorainak bemenete (F263, DT1040).
   ny: Forras, Hallgatas, Allitas, SzoEredet, norm_gorog(), norm_heber(), zarojel_szuro(), b79_szo_eredet(), egyesitett_kulcs() · imp: bemenet/gerinc, bemenet/jegyzek, szoveg
 - **bemenet/szotar_javitas** — B78: a szótári magyar szöveg javítótáblája és a nyersjel-kapu (218c 3. gyökér).

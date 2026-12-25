@@ -51,7 +51,7 @@ class CimszoGlossza(unittest.TestCase):
     def test_minden_motivum_sajat_szavan(self):
         """A teljes adaton: a motívum saját héber szavánál a jelentés alsora a kiírt címszóé, ha a motívum verseiben ez a
         szó legalább olyan gyakori, mint a fő soré."""
-        kulcsok = szavak_be.b10_heber_alsorok(self.b)
+        kulcsok = szavak_be.heber_alsorok(self.b)
         with open(kozos.GYOKER + '/adat/motivumok.tsv', encoding='utf-8') as t:
             idk = [s.split('\t')[0] for s in t if re.match(r'[A-Z]+-\d', s)]
         self.assertGreaterEqual(len(idk), 9)

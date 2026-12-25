@@ -225,7 +225,7 @@ def b10_lemmak(b):
     return b.egyszer('B10', betolt)
 
 
-def b10_heber_alsorok(b):
+def heber_alsorok(b):
     """B10 — a héber rövid szótár alsorainak címszava: {alsor (`H7451C`): a címszó összevetési kulcsai}. Egy Strong-szám
     alatt több szó is állhat (H7451: רַע melléknév és רָעָה főnév); a kulcs a B15 `entry_id` mezőjével azonos."""
     def betolt():
@@ -238,7 +238,7 @@ def b10_heber_alsorok(b):
                     continue
                 ki.setdefault(mezok[_ALSOR_OSZLOP].split()[0], _cimszo_kulcsok(mezok[_LEMMA_OSZLOP]))
         return ki
-    return b.egyszer('b10_heber_alsorok', betolt)
+    return b.egyszer('heber_alsorok', betolt)
 
 
 def _cimszo_kulcsok(lemma):
@@ -348,7 +348,7 @@ class Kiejtes:
         szo = self.szotari(strong, versek)
         if szo is None or not versek:
             return fo
-        cimszavak = b10_heber_alsorok(self._b)
+        cimszavak = heber_alsorok(self._b)
         kiirt, foe = _cimszo_kulcsok(szo.alak.ertek), cimszavak.get(fo, frozenset())
         if kiirt & foe:
             return fo
