@@ -7,6 +7,11 @@ A rétegek: nyers (a mai fájl), adatbázis (a `sqlite_epit` saját tábla-épí
 olvasó saját render-függvénye). Ítélet: `J` jó, `R` a régi érték látszik, `H` hiányzik vagy nem mérhető (bukás), `-` nem
 értelmezhető, okkal. A naplót a `naplo.py` olvassa, a napló `alap` commitjának tábláját a git adja.
 
+`lxx_hid`: a nyers réteg mércéje a beírás utáni nyers tábla. A fogyasztói rétegek (adatbázis, cikk, olvasó) a híd-táblát
+a `lxx_strong_javitas` rétegen át kapják, ezért ott a várt érték a beírás utáni táblából és a még beíratlan, élő
+javítótábla-tokenek hatásából számolódik (a `bridge_sorok` szabálya, itt külön számolva, nem a fogyasztó kimenetéből).
+A nyers táblától eltérést okozó nyitott tokeneket a kimenet név szerint kiírja.
+
 A lánc a naplója táblája szerint kerül ide (`illik`); minden más lánc a `naplo.py` ágán marad.
 
 A megjelenítő függvényeket a mérő külön folyamatban a `--gyoker` fájából importálja:
@@ -27,6 +32,7 @@ sys.stderr.reconfigure(encoding='utf-8')
 
 _ITT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _ITT)
+sys.path.append(os.path.dirname(_ITT))      # lxx_strong_javitas (a javítótábla szabálya)
 import naplo  # noqa: E402
 
 LXX_TABLA = 'konkordancia/Macula_heber_'
@@ -107,6 +113,7 @@ class Szamok:
     def __init__(self):
         self.szam = {n: [0, 0, collections.Counter()] for n, _c in RETEGEK}
         self.hibak = []
+        self.megjegyzesek = []
 
     def jegyez(self, reteg, azon, jegy, ok=''):
         sz = self.szam[reteg]
@@ -130,6 +137,9 @@ class Szamok:
                 rendben = False
                 sor += '; nem mért és nincs ok'
             ki.append(sor)
+        ki += self.megjegyzesek[:HIBA_SOR_MAX]
+        if len(self.megjegyzesek) > HIBA_SOR_MAX:
+            ki.append('… és még %d nyitott token' % (len(self.megjegyzesek) - HIBA_SOR_MAX))
         ki += self.hibak[:HIBA_SOR_MAX]
         if len(self.hibak) > HIBA_SOR_MAX:
             ki.append('… és még %d hiba' % (len(self.hibak) - HIBA_SOR_MAX))
@@ -262,28 +272,81 @@ def _alap_es_vart(olvaso, rel, elemek):
     return alap, +vart
 
 
+def nyitott_tokenek(gyoker):
+    """A mai fa még beíratlan, élő javítótábla-tokenjei: ([(xml_id, héber, nyers görög, javított görög)], a javítás utáni
+    (héber, görög) darabszámok minden Macula-tokenre)."""
+    import lxx_strong_javitas as LXJ
+    nyitott, teljes = [], collections.Counter()
+    try:
+        jt = LXJ.javitasok(gyoker)
+        for f in LXJ.macula_fajlok(os.path.join(gyoker, 'konkordancia')):
+            for r in LXJ.tsv(f)[1]:
+                h = (r.get('strong') or '').strip()
+                g, javitva = LXJ.javit(r.get('gorog_lxx', ''), r.get('gorog_strong', ''), jt)
+                if not h:
+                    continue
+                if g:
+                    teljes[(h, g)] += 1
+                if javitva:
+                    nyitott.append((r.get('xml_id', ''), h, LXJ.strong_g(r.get('gorog_strong')), g))
+    except (OSError, ValueError) as x:
+        raise Hiba('a javítótábla-réteg nem olvasható: %s' % x)
+    return nyitott, teljes
+
+
+def hid_fogyasztoi(tabla_sorok, nyitott, teljes):
+    """{(héber, görög): darab}: a híd-tábla sorai a nyitott tokenek hatásával (a `bridge_sorok` szabálya)."""
+    import lxx_strong_javitas as LXJ
+    delta = collections.Counter()
+    for _x, h, regi, uj in nyitott:
+        delta[(h, regi)] -= 1
+        if uj:
+            delta[(h, uj)] += 1
+    ki, latott = {}, set()
+    for h, g, c in tabla_sorok:
+        k = (h, LXJ.strong_g(g))
+        latott.add(k)
+        if int(c) + delta[k] > 0:
+            ki[k] = int(c) + delta[k]
+    for k, d in delta.items():
+        if k not in latott and d > 0 and teljes[k] >= LXJ.BRIDGE_KUSZOB:
+            ki[k] = teljes[k]
+    return ki
+
+
 def mer_hid(gyoker, sorok, olvaso, mero, sz):
     elemek = _sorok_valtozas(sorok)
     alap, vart = _alap_es_vart(olvaso, HID_TABLA, elemek)
     mai = collections.Counter(_tabla_sorok(_fajl(gyoker, HID_TABLA)))
-    vart_sorok = [s.split('\t') for s in vart.elements() if s.startswith('H')]
+    nyers_vart = [s.split('\t') for s in vart.elements() if s.startswith('H')]
+    nyitott, teljes = nyitott_tokenek(gyoker)
+    kell = hid_fogyasztoi(nyers_vart, nyitott, teljes)
+    volt = hid_fogyasztoi([s.split('\t') for s in alap.elements() if s.startswith('H')], nyitott, teljes)
+    vart_sorok = [(h, g, c) for (h, g), c in kell.items()]
     heberek = sorted({x.split('\t')[0] for _a, _m, r, u in elemek for x in (r, u) if x})
+    nyers_kell = {(h, g): int(c) for h, g, c in nyers_vart}
+    elter = {k for k in set(kell) | set(nyers_kell) if kell.get(k) != nyers_kell.get(k)}
+    for xml, h, g_regi, g_uj in sorted(nyitott):
+        if h in heberek and ((h, g_regi) in elter or (h, g_uj) in elter):
+            sz.megjegyzesek.append('nyitott token (a fogyasztói várt érték eltér a nyers táblától): %s %s %s -> %s'
+                                   % (xml, h, g_regi, g_uj or '(nincs görög)'))
     teny = mero(gyoker, {'lanc': 'lxx_hid', 'heberek': heberek})
     for azon, _muv, regi, uj in elemek:
         sorpar = (uj or regi).split('\t')
         heber, g = sorpar[0], sorpar[1]
         cim = '%s %s %s' % (azon, heber, g)
         sz.jegyez('nyers', cim, *nyers_itelet(mai, vart, regi, uj))
-        u = int(uj.split('\t')[2]) if uj else None
-        r = int(regi.split('\t')[2]) if regi else None
+        u, r = kell.get((heber, g)), volt.get((heber, g))
         db = teny['db'].get(heber, {})
         sz.jegyez('adatbazis', cim, *egy_ertek(db.get(g), u, r))
         gr = teny['grammatikai']
         kizart = () if heber in gr else set(gr)
-        sz.jegyez('cikk', cim, *lista_itelet(teny['cikk'].get(heber, {}), g, u, r,
-                                             g in hid_lista(vart_sorok, heber, teny['cikk_max'], kizart)))
-        sz.jegyez('olvaso', cim, *lista_itelet(teny['olvaso'].get(heber, {}), g, u, r,
-                                               g in hid_lista(vart_sorok, heber, OLVASO_HID_DB)))
+        for reteg, limit, ki in (('cikk', teny['cikk_max'], kizart), ('olvaso', OLVASO_HID_DB, ())):
+            lista = teny[reteg].get(heber, {})
+            if u is None and g not in lista:
+                sz.jegyez(reteg, cim, '-', 'a várt számítás szerint a pár nem áll')
+            else:
+                sz.jegyez(reteg, cim, *lista_itelet(lista, g, u, r, g in hid_lista(vart_sorok, heber, limit, ki)))
 
 
 def mer_kh(gyoker, sorok, olvaso, mero, sz):

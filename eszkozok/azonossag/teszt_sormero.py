@@ -27,6 +27,10 @@ MAC_ELOTTE = 'xml_id\tgorog_strong\no1\tG5459\no2\tG5459\n'
 MAC_UTANA = 'xml_id\tgorog_strong\no1\tG4404\no2\tG4404\n'
 HID_ELOTTE = 'hebrew_strong\tgreek_strong\tcount\nH1242\tG5459\t88\nH1242\tG4404\t47\n'
 HID_UTANA = 'hebrew_strong\tgreek_strong\tcount\nH1242\tG5459\t1\nH1242\tG4404\t134\n'
+JAV = 'adat/lxx_strong_javitas.tsv'
+JAV_FEJ = 'alak_norm\thibas_strong\thelyes_strong\tok\tindok\tproveniencia\n'
+NYITOTT = 'konkordancia/Macula_heber_Nyitott.tsv'
+NYITOTT_SOR = 'xml_id\tstrong\tgorog_lxx\tgorog_strong\nn1\tH1242\tπρωὶ\tG5459\n'
 KH_A, KH_B, KH_C = 'Gen.1.1\tJob.1.1\tJób 1,1', 'Gen.1.1\tJob.2.2\tJób 2,2', 'Gen.1.1\tJob.3.3\tJób 3,3'
 KH_ELOTTE = 'Igehely\tCel\tMagyar\n%s\n%s\n' % (KH_A, KH_B)
 KH_UTANA = 'Igehely\tCel\tMagyar\n%s\n%s\n' % (KH_A, KH_C)
@@ -37,7 +41,7 @@ class Alap(unittest.TestCase):
         self._d = tempfile.TemporaryDirectory()
         self.addCleanup(self._d.cleanup)
         self.g = self._d.name
-        for rel, sz in ((MAC, MAC_ELOTTE), (S.HID_TABLA, HID_ELOTTE), (S.KH_TABLA, KH_ELOTTE)):
+        for rel, sz in ((MAC, MAC_ELOTTE), (S.HID_TABLA, HID_ELOTTE), (S.KH_TABLA, KH_ELOTTE), (JAV, JAV_FEJ)):
             self.ir(rel, sz)
         for argv in (['init', '-q'], ['config', 'core.autocrlf', 'false'], ['add', '-A'],
                      ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '-m', 'alap']):
@@ -90,6 +94,13 @@ def lxx_mero(db='G4404', olvaso=('G4404',)):
 def hid_mero(c1=1, c2=134):
     def mero(_gy, feladat):
         lista = {'G5459': c1, 'G4404': c2}
+        return {'db': {'H1242': dict(lista)}, 'cikk': {'H1242': dict(lista)}, 'olvaso': {'H1242': dict(lista)},
+                'cikk_max': 3, 'grammatikai': []}
+    return mero
+
+
+def hid_mero_szo(lista):
+    def mero(_gy, _feladat):
         return {'db': {'H1242': dict(lista)}, 'cikk': {'H1242': dict(lista)}, 'olvaso': {'H1242': dict(lista)},
                 'cikk_max': 3, 'grammatikai': []}
     return mero
@@ -165,6 +176,50 @@ class Hid(Alap):
     def test_a_listan_kivuli_sor_kotojel_okkal_de_a_vart_hiany_bukik(self):
         self.assertEqual(S.lista_itelet({}, 'G1', 2, 1, False)[0], '-')
         self.assertEqual(S.lista_itelet({}, 'G1', 2, 1, True)[0], 'H')
+
+
+class HidNyitottToken(Alap):
+    """Egy még beíratlan javítótábla-token: a nyers tábla 1/134, a fogyasztó helyesen 135, G5459-sor nélkül."""
+
+    def setUp(self):
+        super().setUp()
+        hid_naplo(self)
+        self.ir(S.HID_TABLA, HID_UTANA)
+        self.ir(JAV, JAV_FEJ + 'πρωι\tG5459\tG4404\tx\tx\tmanual\n')
+        self.ir(NYITOTT, NYITOTT_SOR)
+
+    def meres(self, lista):
+        return S.negy_szam(self.g, 'lxx_hid', mero=hid_mero_szo(lista))
+
+    def test_a_nyitott_token_hatasa_vart_es_nev_szerint_all(self):
+        jo, ki = self.meres({'G4404': 135})
+        self.assertTrue(jo, ki)
+        self.assertEqual(ki[:2], ['nyers 2/2', 'adatbázis 2/2'])
+        self.assertIn('nyitott token (a fogyasztói várt érték eltér a nyers táblától): n1 H1242 G5459 -> G4404', ki)
+
+    def test_a_nyitott_token_javitasanak_hianya_bukik(self):
+        jo, ki = self.meres({'G5459': 1, 'G4404': 134})
+        self.assertFalse(jo)
+        self.assertIn('adatbázis 0/2', ki)
+
+    def test_nem_nyitott_tokenben_valo_elteres_bukik(self):
+        for db in (136, 134, 48):
+            jo, ki = self.meres({'G4404': db})
+            self.assertFalse(jo, db)
+            self.assertIn('adatbázis 1/2', ki)
+            self.assertIn('olvasó 0/1; `-` 1: a várt számítás szerint a pár nem áll (1)', ki)
+
+    def test_a_nyers_reteg_merceje_valtozatlan(self):
+        self.ir(S.HID_TABLA, HID_UTANA.replace('134', '135'))
+        jo, ki = self.meres({'G4404': 135})
+        self.assertFalse(jo)
+        self.assertEqual(ki[0], 'nyers 1/2')
+
+    def test_hianyzo_javitotabla_bukik(self):
+        os.remove(os.path.join(self.g, *JAV.split('/')))
+        jo, ki = self.meres({'G4404': 135})
+        self.assertFalse(jo)
+        self.assertIn('nem olvasható', ki[0])
 
 
 class Karoli(Alap):
