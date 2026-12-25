@@ -8,7 +8,7 @@
 
 ## Hol tart a KI23.5
 1. **Kész, pusholva (`83aec7205`):** az Opus-kör (`ELLENOR_KI23_5.md`) hét tétele; 9818 csere, `teszt_ki235.py`. A gazda az új 24 helyet egyenként elolvasta.
-2. **Vakfolt** (kapitányi döntés: két tanúval felvehető, külön commitban): 6433 hely esett ki szó nélkül; 118 új és 27 korábbi jelöltet két független Opus-olvasó mind elolvasott: 120 igazolt, a 14 rossz kontroll mind elutasítva; 28 összetapadt vagy kétes hely harmadik olvasóval: 24 igazolt, 3 pontosítva, 1 nyitott (H5162 sz4). Bizonyíték: `vak/*vakfolt*` (`0eb08802b`). A listába való felvétel a klónban készült, lásd „Fut”.
+2. **Vakfolt** (kapitányi döntés: két tanúval felvehető, külön commitban): 6433 hely esett ki szó nélkül; 118 új és 27 korábbi jelöltet két független Opus-olvasó mind elolvasott: 120 igazolt, a 14 rossz kontroll mind elutasítva; 28 összetapadt vagy kétes hely harmadik olvasóval: 24 igazolt, 3 pontosítva, 1 nyitott (H5162 sz4). Bizonyíték: `vak/*vakfolt*` (`0eb08802b`). A listába felvéve, lent.
 3. **A #1515 zárólistájának leletei, a KÉSZ feltétele** (`~/.pardes/zarolista_1515/C3.txt`, a 9772-es listán futott):
    - besorolatlan és romlott hely nem maradhat (28 + 36 a saját, 53 szócikk a beépített összevetésben; a H7451 az első, a HAMART-001 kulcsszava);
    - a `regi_proba` nem héber cserénél (ma 1812 sor): a mérés egy commitolt TSV-be kerül, és a mező arra mutat; a pontos alak: `~/.pardes/zarolista_1515/REGI_PROBA_ALAK.md`. A beolvasztóhoz ne nyúlj; a héber cseréknél marad a `gepi`. A nem mérhető sor névvel nyitott;
@@ -22,9 +22,12 @@
      5. H7451: a szórendcsere jó; az „אושׁ רע” (helyesen „אִישׁ רע”) a csere előtt is megvolt. Ilyen, nem általunk okozott betűhiba még 9 helyen (név szerint az összefoglalóban): betűcsere csak két tanúval, különben nyitva.
 4. A KÉSZ-ben áll: a végleges lista fájlja és commitja, a vakfolt számai a négy lapra név szerint, a fajtánkénti számok.
 
-## Fut (mindkettő fájlba ír)
-- **Vakfolt felvétele és teljes próba** (Sonnet-alágens): klón `~/.pardes/ki23_5/utod/k5`, állás `~/.pardes/ki23_5/utod/k5_allapot.md`, próbamappa `~/.pardes/ki23_5/utod/j5`. Ami ott kész és zöld, az ágra másolandó (`naplok/BEOLVASZTAS/bdb_igehely/`), külön commitban.
-- A zárólista leleteinek besorolása KÉSZ: `zaro/` (lent a teendői a 3. pontban).
+## A vakfolt felvétele KÉSZ (külön commit; Sonnet-kódoló, teljes próba az `e303e18a7` alapon)
+- **10 094 csere** = 9818 + 276 (134 tétel, angol és magyar); 4 régi sor helyett 4 javított (H1121 sz20, H5526 sz9: hamis tartomány). A próbán 0 elutasított, 139 beolvasztó-teszt, utómérés mindkét módban, visszajátszás és összevetés zöld (igazolatlan 0; 6 sor a `kieg_m1.tsv` szerint indokolt).
+- A 6433 kiesett hely: 144 javítva, 232 név szerint nyitva, 5 elvetve, 6052 javaslat nélkül (`igehely_kiesett.tsv`). A négy lapra bekerült: HAMART-001 7, ISTENTISZT-001 5, ANTROP-001 2, TEREMT-001 0; nyitott 3, 9, 2, 0 (`lap` oszlop).
+- Megnézendő: a `regi_itelet.tsv` két új kézi ítélete (H0352, H3701) és a K14 kísérő „Lev”-je; a `valtozas.py` feloldás-ellenőrzése a vakfolt cseréit nem vizsgálja (a generátor ellenőrzi).
+- Próbaklón, KI23.5 beírva: `~/.pardes/ki23_5/utod/j5/proba9/klon` (a `k5`-re támaszkodik, az nem törölhető). A 3. pont javításai után újrafuttatandó: `proba.py --megall-hu` → `szotar_folt.py` → `proba.py`; csak az az állapot a KI23.7 bemenete.
+- A `folt_ir.py` a mások által átírt `test_y4` sornál nem áll meg; az A lista foltjával nem próbált.
 
 ## KI23.7: mi kész, mi van hátra
 - **„[…]” jel:** vak minta lezárva (`bdb_jel/vak/MERES_kieses2.md`: valódi 112/112, a kontrollok ismétlése mind elutasítva). Lista: `kieses_csere.py`; a mostani `csere/kieses_*.tsv` a proba8-állapoté, a végső állapoton újrafut. Kapufolt: `folt/kieses_kapu.patch` (a `KIESES_LISTA_SHA1` a végső futás után a foltban átírandó). A hét jel nélküli cella név szerint nyitva, a négy lapra egy sem esik.

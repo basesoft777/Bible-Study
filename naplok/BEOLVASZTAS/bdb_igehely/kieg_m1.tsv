@@ -2,3 +2,4 @@
 fajl	kulcs	iro	indok	elveszett_vers
 adat/bdb_vers_jelentes.tsv	H4803	claude-sonnet-5-6	Ezsd 9:3: igehelycsere két tanúval („Ezra 9:3, + Ezra 9:20” → „Ezek 21:33, + Ezek 21:20”): a szakasz szerint ez az értelem „csak Ez 21”; az Ezsd 9:3 a szócikk másik jelentése (a haj kitépése)	Ezsd 9:3
 adat/bdb_vers_jelentes.tsv	H5262	claude-sonnet-5-6	4Móz 28:24: igehelycsere („28:21; 28:24; 28:27; 28:30” → „29:21; 29:24; 29:27; 29:30”): a Sefaria a sort a 29. fejezethez köti, a 28. fejezet itatóáldozatai a 28:7, 14, 31 alatt már előbb állnak	4Móz 28:24
+adat/bdb_vers_jelentes.tsv	H0352	claude-sonnet-5-6	4Móz 29:20: igehelycsere („29:19; 29:20” → „28:19; 28:20”): a mondat a páska áldozatát írja le, a Sefaria „passover 28:19, 20”; a 4Móz 29:20 אֵילִם szava a hetedik hónap ünnepéé (harmadik vak olvasó, K17)	4Móz 29:20

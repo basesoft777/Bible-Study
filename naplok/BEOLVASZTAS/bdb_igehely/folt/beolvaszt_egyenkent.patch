@@ -16,7 +16,7 @@ diff --git a/eszkozok/beolvaszto/beolvaszt.py b/eszkozok/beolvaszto/beolvaszt.py
  NAPLO_CIM = '# BEOLVASZTÁSI NAPLÓ'
  # Saját, visszavonható sornapló (nem a tanúkapun ment át): a fejlécben `fajta=sajat_sornaplo | orzo=<teszt útvonala>`. Az
  # utómérés nem a tanúkapuval méri, hanem az őrző tesztet követeli: létezik, be van kötve a `VEDELEM_UT` `TESZTEK` listájába,
-@@ -429,7 +437,8 @@
+@@ -433,7 +441,8 @@
          if r['nev'] == LSJ_TANU and r['csalad'] != LSJ_CSALAD:
              hiba('a %s családja `%s`' % (LSJ_TANU, LSJ_CSALAD))
          lsj = (r['nev'], r['tabla'], r['mezo'], r['kuszob']) == (LSJ_TANU, LSJ_TABLA, LSJ_MEZO, str(MERT_KUSZOB))
@@ -26,7 +26,7 @@ diff --git a/eszkozok/beolvaszto/beolvaszt.py b/eszkozok/beolvaszto/beolvaszt.py
              hiba('magában elég mért tanú csak a BDB tábláján lehet, és az LSJ-n a %s %d%%-os küszöbbel'
                   % (LSJ_TANU, MERT_KUSZOB))
          if r['kuszob'] != str(MERT_KUSZOB) and not (r['kuszob'] == '-' and r['magaban'] == 'igen'):
-@@ -444,12 +453,81 @@
+@@ -448,12 +457,81 @@
              hiba('az eredménytáblához kulcsoszlop és idézhető oszlop kell')
          r.update(fajta='gepi', tipus='-' if r['ut'] == '-' else 'tsv', kozos_csalad='-', mert=True)
          ki[r['nev']] = r
@@ -108,7 +108,7 @@ diff --git a/eszkozok/beolvaszto/beolvaszt.py b/eszkozok/beolvaszto/beolvaszt.py
  
  
  # A görög igekötők: közös tő csak az igekötőn TÚL számít (különben minden κατα-/προσ- szó rokonnak látszana).
-@@ -489,7 +567,7 @@
+@@ -493,7 +571,7 @@
          self.tanuk, self.gyoker = tanuk, gyoker
          self._index = {}
          self._lxx_jav = None
@@ -117,7 +117,7 @@ diff --git a/eszkozok/beolvaszto/beolvaszt.py b/eszkozok/beolvaszto/beolvaszt.py
          self.archivum_lista = None      # csak az `utomeres --archivum-nelkul` tölti ki: az archívum hash-listájának fájlnevei
          self.kihagyott = set()          # az ilyenkor vissza nem keresett (hely, idézet) párok
  
-@@ -600,11 +678,28 @@
+@@ -604,11 +682,28 @@
              return 'nem_jo'
          return 'jo' if all(s in self._lsj_vak for s, x in self._lsj.items() if x == modszer) else None
  
@@ -146,7 +146,7 @@ diff --git a/eszkozok/beolvaszto/beolvaszt.py b/eszkozok/beolvaszto/beolvaszt.py
          if t['magaban'] == 'igen' and set(hely.split('|')) != set(sor['kulcs'].split('|')):
              return 'mert_hatokor: %s magában elég, ezért a `hely` csak a javított sor kulcsa lehet: %s' % (nev, hely)
          hianyzik = [o for o in ('ut', 'szkript', 'meres_naplo')
-@@ -626,7 +721,8 @@
+@@ -630,7 +725,8 @@
              itelet = self.lsj_vak(strong)
          if itelet == 'nem_jo':
              return 'mert_vak: %s: a %s saját vak ítélete nem „jó”' % (nev, strong)
@@ -156,16 +156,16 @@ diff --git a/eszkozok/beolvaszto/beolvaszt.py b/eszkozok/beolvaszto/beolvaszt.py
              return 'mert_vak: %s: a vak minta %s/%s (legalább %d hely és %d%% kell)' % (
                  nev, t['vak_helyes'], t['vak_osszes'], MERT_VAK_MIN, MERT_KUSZOB)
          if itelet != 'jo' and t['kuszob'] != '-':
-@@ -1320,6 +1416,8 @@
-         self.szarm_index = {}       # származtatott sor azonosítója -> a táblája sorindexe
-         self.szel_bajok = {}        # átemelt csere azonosítója -> a széle számot vagy szót olvaszt össze vagy vág ketté
+@@ -1339,6 +1435,8 @@
          self._mintak = None
+         self._iteletek = None
+         self.fej_elozo = {}         # csere azonosítója -> (`belso_fejek` előtte, utána): a visszavonás ide áll vissza
 +        self.en_parok, self.hu_parok, self.par_kotes = collections.OrderedDict(), collections.OrderedDict(), {}
 +        self._par_szakaszok, self._par_jelek = None, {}
  
      def _alaki_mintak(self):
-         """{(szabály, tábla): {csoport}} az elfogadható méretű és arányú, mérési naplóval igazolt vak mintákból."""
-@@ -1538,6 +1636,7 @@
+         """{(szabály, tábla): {csoport}} a vak mintákból. Bármely hibás vagy bukó mintasor Hiba: a futás megáll."""
+@@ -1619,6 +1717,7 @@
          if cella is None:
              cella = self.cellak[ck] = Cella(len(szoveg))
          if sor['fajta'] == 'csere':
@@ -173,7 +173,7 @@ diff --git a/eszkozok/beolvaszto/beolvaszt.py b/eszkozok/beolvaszto/beolvaszt.py
              if not regi:
                  raise Hiba('%s: üres `regi`' % sor['azon'])
              if sor['azon'] in self.sorok:
-@@ -1691,6 +1790,107 @@
+@@ -1772,6 +1871,107 @@
          self._ir((FORDITASOK, d['_index'], 'forras_hash'), d['uj'])
          tabla, i, _mezo = self.cellakulcs(sor)
          self.tortenet[(sor['lanc'], tabla, i)].setdefault('potolt', set()).add(d['_index'])
@@ -281,7 +281,7 @@ diff --git a/eszkozok/beolvaszto/beolvaszt.py b/eszkozok/beolvaszto/beolvaszt.py
  
      def fej_lep(self, sor):
          """A `lep` után: bármely lánc `szoveg`-írását követő `belso_fejek` származtatott cellacseréje (még nem alkalmazva),
-@@ -2006,6 +2206,10 @@
+@@ -2097,6 +2297,10 @@
              if baj:
                  elutasitott.append((r, baj))
                  continue
@@ -292,7 +292,7 @@ diff --git a/eszkozok/beolvaszto/beolvaszt.py b/eszkozok/beolvaszto/beolvaszt.py
              sor = {o: r.get(o, '') for o in ('tabla', 'kulcs', 'mezo', 'regi', 'uj', 'ok', 'tanuk', 'indok',
                                               'proveniencia')}
              if (r.get('regi_proba') or '').strip() not in ('', '-'):    # a napló oszlopai nem változnak
-@@ -2770,6 +2974,9 @@
+@@ -2865,6 +3069,9 @@
              if any((x['_sor'], h) not in elotte for h in helyek):
                  cellae = [s['azon'] for s in e.uj_sorok if s['azon'] in ujak and _cellanev(s) == _cellanev(x)]
                  raise Hiba(_tilto_szoveg(x, azonok + (cellae or sorted(ujak))))
@@ -302,7 +302,7 @@ diff --git a/eszkozok/beolvaszto/beolvaszt.py b/eszkozok/beolvaszto/beolvaszt.py
      a.idegen = idegen_hatasok(e.gyoker, e.naplo_ut, uj.alap, nevek)     # a naplók frissen olvasva
      _lanc_kornyezet(a, e.gyoker, e.naplo_ut, elozo.sorok)
      for s in e.uj_sorok:
-@@ -3216,6 +3423,7 @@
+@@ -3366,6 +3573,7 @@
          alap_ellenoriz(gyoker, n.alap)
          allapot = _sajat_visszajatszas(gyoker, n)
          ki += _szel_hibak(allapot) + allapot.fej_bajok(Tablak(gyoker))
@@ -310,7 +310,7 @@ diff --git a/eszkozok/beolvaszto/beolvaszt.py b/eszkozok/beolvaszto/beolvaszt.py
      except Hiba as e:
          ki.append('%s: visszajátszás: %s' % (n.lanc, e))
          for profil in ATEMELT.PROFILOK:
-@@ -3271,7 +3479,9 @@
+@@ -3421,7 +3629,9 @@
      for x in getattr(allapot, 'allapotok', [allapot] if allapot else []):
          szel = _szel_hibak(x)
          szamok['tanu_bukott'] += len(szel)
@@ -321,7 +321,7 @@ diff --git a/eszkozok/beolvaszto/beolvaszt.py b/eszkozok/beolvaszto/beolvaszt.py
      for n in naplok:
          visszavontak = {s['vonatkozik'] for s in n.sorok if s['fajta'] == 'visszavonas'}
          for s in n.sorok:
-@@ -3510,6 +3720,12 @@
+@@ -3660,6 +3870,12 @@
              naplok, allapot, nevek = visszajatszas(gyoker, a.naplo)
              print('összevetett táblák: %s' % ', '.join(nevek))
              _kiir_tovabbi(allapot.tovabbi)

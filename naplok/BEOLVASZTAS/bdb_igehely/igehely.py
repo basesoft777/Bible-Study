@@ -5,17 +5,20 @@ nincs a versben, vagy a vers nem létezik. Tanúk: a Sefaria-BDB ugyanazon a pon
 héber vers. Szabály: `naplok/KOZVETETT_TANU_meres/JELENTES.md` 7. pont, „Igehely”.
   IG2  = két tanú: a Sefaria a ponton más helyet ír, a szó ott áll, a mait semmi nem igazolja
   IG44 = egy tanú: csak a kiírt héber szó és a címszó együtt áll egyetlen számcsere-helyen (D86: egyenként nézendő)
-Kimenet: igehely_osszes.tsv (minden nem „a mai jó” ítélet), igehely_meres.tsv. A csere végrehajthatóságát (az új szövegben csak
+Kimenet: igehely_osszes.tsv (minden nem „a mai jó” ítélet), igehely_meres.tsv; az `igehely_vak.py`-n át igehely_kiesett.tsv,
+vakfolt_jelolt.tsv, vakfolt_szamlalo.tsv (ami eddig szó nélkül esett ki, okkal; a számlálás zárását ellenőrzi). A csere végrehajthatóságát (az új szövegben csak
 a szándékolt hivatkozás változik) a `cserel` függvény a hivatkozás-felismerő újrafuttatásával ellenőrzi."""
 import collections
 import difflib
 import random
 import re
+import sys
 
 from kozos import (alias, betu, ir, itt, macula, mater, pv, sefaria, snum, st, strongok, szakaszok, tsv, versstrong, versszavak)
 from szorend import lap
 import bdb_sefaria_tanu as ST  # noqa: E402
 import bdb_szelet as B  # noqa: E402
+import igehely_vak  # noqa: E402
 
 C = collections.Counter
 MK, VS, VB = macula(), versstrong(), versszavak()
@@ -497,6 +500,8 @@ def futtat():
     van = {(r[0], r[7]): r[8] for r in ki if r[11] in CSOPORT.values()}
     J = [d for d in ig229.values() if d['beirhato'] == 'igen']
     print('    KI22.9 387-ből most írható csoportban, azonos új verssel:', sum(van.get((d['strong'], d['regi'])) == d['uj'] for d in J))
+    # a szó nélkül elhagyott helyek kimutatása, zárás-ellenőrzése és második illesztési köre
+    igehely_vak.kiir(sys.modules[__name__], ki)
     return ki
 
 

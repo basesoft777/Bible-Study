@@ -223,11 +223,17 @@ def readme():
 def teszt():
     s = olvas(T_UT)
     s = csere(s, 'def test_y4_valodi_mert_jegyzek():', P.TESZTEK + '\n\n' + UJ_TESZTEK)
-    s = csere(s, '''    """Az öt valódi sor: mérés nélkül elutasít, magában elég csak a BDB szakasztábláján; Thayer-sor nincs."""''',
-              '''    """A valódi sorok: magában elég csak a BDB szakasztábláján és annak `_HU` párján; Thayer-sor nincs."""''')
-    s = csere(s, '''        assert t['magaban'] == 'nem' or (t['tabla'], t['mezo']) == (BSZ_, 'szoveg'), nev''',
-              '''        assert t['magaban'] == 'nem' or (t['tabla'], t['mezo']) == (BSZ_, 'szoveg') \\
-            or nev.endswith('_HU') and (t['tabla'], t['mezo']) == (F_, 'forditas_hu'), nev''')
+    # a `test_y4` szövegét egy másik lista foltja már átírhatta: ami nem a régi alak, az változatlan marad (a teszt nem
+    # lazul; ha a `_HU` sorokat nem engedi, a tesztfutás bukik), és ez név szerint kiírva
+    for regi, uj in (('''    """Az öt valódi sor: mérés nélkül elutasít, magában elég csak a BDB szakasztábláján; Thayer-sor nincs."""''',
+                      '''    """A valódi sorok: magában elég csak a BDB szakasztábláján és annak `_HU` párján; Thayer-sor nincs."""'''),
+                     ('''        assert t['magaban'] == 'nem' or (t['tabla'], t['mezo']) == (BSZ_, 'szoveg'), nev''',
+                      '''        assert t['magaban'] == 'nem' or (t['tabla'], t['mezo']) == (BSZ_, 'szoveg') \\
+            or nev.endswith('_HU') and (t['tabla'], t['mezo']) == (F_, 'forditas_hu'), nev''')):
+        if s.count(regi) == 1:
+            s = s.replace(regi, uj)
+        else:
+            print('  FIGYELEM: a `test_y4` sora már nem a régi alak, változatlan marad: %s' % regi.strip()[:60])
     return s
 
 

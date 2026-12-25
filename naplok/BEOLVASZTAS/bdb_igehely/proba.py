@@ -114,7 +114,9 @@ def futtat():
         N = REL + '/naplo.tsv'
         with open(os.path.join(KLON, 'eszkozok/beolvaszto/teszt_beolvaszto.py'), encoding='utf-8') as g:
             tesztek = re.findall(r'^def (test_\w+)\(', g.read(), re.M)
-        with concurrent.futures.ThreadPoolExecutor(4) as nagy, concurrent.futures.ThreadPoolExecutor(5) as kis:
+        # egy közös sor: egyszerre legfeljebb 4 folyamat (a gép memóriája)
+        with concurrent.futures.ThreadPoolExecutor(4) as nagy:
+            kis = nagy
             F = [nagy.submit(fut, 'utomeres', *(B + ['utomeres', N])),
                  nagy.submit(fut, 'utomeres --archivum-nelkul', *(B + ['utomeres', N, '--archivum-nelkul'])),
                  nagy.submit(fut, 'visszajatszas', *(B + ['visszajatszas', N])),

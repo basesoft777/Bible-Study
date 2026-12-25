@@ -1,4 +1,4 @@
-# proveniencia: scope=a valtozas.tsv-ből a csere-listába nem került sorok | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv@17758efee2d1 | ts=2026-12-24
+# proveniencia: scope=a valtozas.tsv-ből a csere-listába nem került sorok | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv@8312fbc708e7 | ts=2026-12-24
 csoport	strong	sorszam	regi	uj	ok
 KISERO	H1931	13	13:13	Hosea 13:13	nincs visszakereshető Sefaria-idézet (nincs fájl)
 KISERO	H4758	5	1:13	Dan 1:13	nincs visszakereshető Sefaria-idézet (nincs fájl)

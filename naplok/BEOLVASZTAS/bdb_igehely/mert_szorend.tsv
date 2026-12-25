@@ -1,4 +1,4 @@
-# proveniencia: scope=a mért tanúk soronkénti eredménye | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv@17758efee2d1 | ts=2026-12-24
+# proveniencia: scope=a mért tanúk soronkénti eredménye | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv@8312fbc708e7 | ts=2026-12-24
 kulcs	strong	sorszam	regi	uj	sefaria_idezet	sefaria_fajl	vers	vers_idezet
 strong=H1697|sorszam=30	H1697	30	טובים דברים	דברים טובים	דברים טובים	9f6d4f23f101b8161cda166768ebaff5.json		
 szotar=BDB|strong=H1697|entry_id=H1697|jelentes_szam=teljes|mezo=forditas_hu	H1697	34	מ דבר ׳לא	לא דבר מ׳	לא דבר מ׳	9f6d4f23f101b8161cda166768ebaff5.json		
@@ -96,6 +96,12 @@ szotar=BDB|strong=H5750|entry_id=H5750|jelentes_szam=teljes|mezo=forditas_hu	H57
 szotar=BDB|strong=H5750|entry_id=H5750|jelentes_szam=teljes|mezo=forditas_hu	H5750	7	וגו ׳עוֺדָם	עוֺדָם וגו׳	עוֹדָם וגו׳	65e6b133ff0b9736879af5c029a7b48c.json		
 szotar=BDB|strong=H5750|entry_id=H5750|jelentes_szam=teljes|mezo=forditas_hu	H5750	7	י ואף ֗֗֗ ׳שׁנּיהם בעם חרה בין עודנו הבשׂר	הבשׂר עודנו בין שׁנּיהם ואף י׳ חרה בעם	הבשׂר עודנו בין שׁנּיהם … ואף י׳ חרה בעם	65e6b133ff0b9736879af5c029a7b48c.json		
 szotar=BDB|strong=H7704|entry_id=H7704|jelentes_szam=teljes|mezo=forditas_hu	H7704	4	שׂ ׳זִזִ	זִזִ שׂ׳			Zsolt 50:11	וְזִ֥יז שָׂ֝דַ֗י
+strong=H1121|sorszam=20	H1121	20	הַשֹּׁעֲרִים בְּנֵי	בְּנֵי הַשֹּׁעֲרִים	בְּנֵי הַשֹּׁעֲרִים	13d0508d78639f2ba72ad93b977f1bbf.json		
+szotar=BDB|strong=H1121|entry_id=H1121|jelentes_szam=teljes|mezo=forditas_hu	H1121	20	הַשֹּׁעֲרִים בְּנֵי	בְּנֵי הַשֹּׁעֲרִים	בְּנֵי הַשֹּׁעֲרִים	13d0508d78639f2ba72ad93b977f1bbf.json		
+szotar=BDB|strong=H1121|entry_id=H1121|jelentes_szam=teljes|mezo=forditas_hu	H1121	14	יִשׂ ׳בֵּית	בֵּית יִשׂ׳	בֵּית יִשׂ׳	13d0508d78639f2ba72ad93b977f1bbf.json		
+szotar=BDB|strong=H1121|entry_id=H1121|jelentes_szam=teljes|mezo=forditas_hu	H1121	14	קֹרַח בְּנֵי	בְּנֵי קֹרַח	בְּנֵי קֹרַח	13d0508d78639f2ba72ad93b977f1bbf.json		
+szotar=BDB|strong=H1121|entry_id=H1121|jelentes_szam=teljes|mezo=forditas_hu	H1121	14	ב ׳מַטֵּה ׳י	מַטֵּה ב׳ י׳	מַטֵּה ב׳ י׳	13d0508d78639f2ba72ad93b977f1bbf.json		
+szotar=BDB|strong=H1121|entry_id=H1121|jelentes_szam=teljes|mezo=forditas_hu	H1121	8	א ׳בְּנֵי	בְּנֵי א׳	בְּנֵי א׳	13d0508d78639f2ba72ad93b977f1bbf.json		
 szotar=BDB|strong=H0001|entry_id=H1|jelentes_szam=teljes|mezo=forditas_hu	H0001	5	׳ר א ׳בית	ר׳ בית א׳	ר׳ בית א׳	1936d2973a8470f29dccb47d27460a6e.json		
 strong=H0060|sorszam=2	H0060	2	מִשְׁתֶּה ׳בּ	בּ׳ מִשְׁתֶּה	בּ׳ מִשְׁתֶּה	ef52b87a90d15b2136611f22b83deb95.json		
 strong=H0060|sorszam=2	H0060	2	א ׳עשה	עשה א׳	עשה א׳	ef52b87a90d15b2136611f22b83deb95.json		
@@ -194,15 +200,9 @@ strong=H1101|sorszam=5	H1101	5	ב מצות ׳חלות ׳בשׁ סלת	סלת חל
 szotar=BDB|strong=H1101|entry_id=H1101|jelentes_szam=sz5|mezo=forditas_hu	H1101	5	ב חלות ׳סלת ׳בשׁ	סלת חלות ב׳ בשׁ׳	סלת חלות ב׳ בשׁ׳	2e16d36200502c87281bd5d4b8703969.json		
 szotar=BDB|strong=H1101|entry_id=H1101|jelentes_szam=sz5|mezo=forditas_hu	H1101	5	ב מצות ׳חלות ׳בשׁ סלת	סלת חלות מצות ב׳ בשׁ׳	סלת חלות מצות ב׳ בשׁ׳	2e16d36200502c87281bd5d4b8703969.json		
 szotar=BDB|strong=H1116|entry_id=H1116|jelentes_szam=teljes|mezo=forditas_hu	H1116	5	ארץ במתי על רכב	רכב על במתי ארץ	רכב על במתי ארץ	17045b61a16004d990cf13c04dc61f5b.json		
-szotar=BDB|strong=H1121|entry_id=H1121|jelentes_szam=teljes|mezo=forditas_hu	H1121	20	הַשֹּׁעֲרִים בְּנֵי	בְּנֵי הַשֹּׁעֲרִים	בְּנֵי הַשֹּׁעֲרִים	13d0508d78639f2ba72ad93b977f1bbf.json		
-szotar=BDB|strong=H1121|entry_id=H1121|jelentes_szam=teljes|mezo=forditas_hu	H1121	14	יִשׂ ׳בֵּית	בֵּית יִשׂ׳	בֵּית יִשׂ׳	13d0508d78639f2ba72ad93b977f1bbf.json		
-szotar=BDB|strong=H1121|entry_id=H1121|jelentes_szam=teljes|mezo=forditas_hu	H1121	14	קֹרַח בְּנֵי	בְּנֵי קֹרַח	בְּנֵי קֹרַח	13d0508d78639f2ba72ad93b977f1bbf.json		
-szotar=BDB|strong=H1121|entry_id=H1121|jelentes_szam=teljes|mezo=forditas_hu	H1121	14	ב ׳מַטֵּה ׳י	מַטֵּה ב׳ י׳	מַטֵּה ב׳ י׳	13d0508d78639f2ba72ad93b977f1bbf.json		
-szotar=BDB|strong=H1121|entry_id=H1121|jelentes_szam=teljes|mezo=forditas_hu	H1121	8	א ׳בְּנֵי	בְּנֵי א׳	בְּנֵי א׳	13d0508d78639f2ba72ad93b977f1bbf.json		
 strong=H1121|sorszam=14	H1121	14	יִשׂ ׳בֵּית	בֵּית יִשׂ׳	בֵּית יִשׂ׳	13d0508d78639f2ba72ad93b977f1bbf.json		
 strong=H1121|sorszam=14	H1121	14	קֹרַח בְּנֵי	בְּנֵי קֹרַח	בְּנֵי קֹרַח	13d0508d78639f2ba72ad93b977f1bbf.json		
 strong=H1121|sorszam=14	H1121	14	ב ׳מַטֵּה ׳י	מַטֵּה ב׳ י׳	מַטֵּה ב׳ י׳	13d0508d78639f2ba72ad93b977f1bbf.json		
-strong=H1121|sorszam=20	H1121	20	הַשֹּׁעֲרִים בְּנֵי	בְּנֵי הַשֹּׁעֲרִים	בְּנֵי הַשֹּׁעֲרִים	13d0508d78639f2ba72ad93b977f1bbf.json		
 strong=H1129|sorszam=14	H1129	14	עוֺלָם חָרְבוֺת בנה	בנה חָרְבוֺת עוֺלָם	בנה חָרְבוֹת עוֹלָם	00f0e99e810d70eb020422b185b29155.json		
 szotar=BDB|strong=H1129|entry_id=H1129|jelentes_szam=sz14|mezo=forditas_hu	H1129	14	עוֺלָם חָרְבוֺת בנה	בנה חָרְבוֺת עוֺלָם	בנה חָרְבוֹת עוֹלָם	00f0e99e810d70eb020422b185b29155.json		
 strong=H1197|sorszam=4	H1197	4	י ׳נִשְׁמַת	נִשְׁמַת י׳	נִשְׁמַת י׳	23f7174cf10cf83640d6660a5d702c52.json		

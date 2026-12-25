@@ -1,0 +1,191 @@
+# proveniencia: scope=a vakfolt minden olvasott tételének sorsa | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + naplok/BEOLVASZTAS/bdb_igehely/vak/kulcs_vakfolt.tsv@3ee1b3516005 + naplok/BEOLVASZTAS/bdb_igehely/vakfolt_pot.tsv@b2465402748f | ts=2026-12-24
+azon	sors	strong	sorszam	regi	uj	indok
+IG44U-H4480-21	elvetve	H4480	21	28:18	28:11	elvetve: a mai jó — a mai szám jó (10. kapitányi döntés: lezárva)
+K01	bekerül	H7218	21	2:32 (sub	1Kin 2:32 (sub	harmadik olvasó
+K02	bekerül	H0622	4	Lev 25:3, 20, 39	Lev 23:39; 25:3, 20	harmadik olvasó
+K03	bekerül	H3084	6	1:22-23, 25	1:22-23, 35	harmadik olvasó
+K04	bekerül	H5971	23	7:20-21, 23, 27	7:20-21, 25, 27	harmadik olvasó
+K05	bekerül	H0376	2	1Kin 12:13f	1Kin 12:22; 13:1f	harmadik olvasó
+K06	bekerül	H6434	3	Ezek 43:19	Ezek 43:20; 45:19	harmadik olvasó
+K07	bekerül	H5930	3	1Chr 6:40	1Chr 6:34; 16:40	harmadik olvasó
+K08	bekerül	H5060	15	Isa 25:5, 12	Isa 25:12; 26:5	harmadik olvasó
+K09	bekerül	H2376	3	4:2; 7:10, 1; 10:15	4:2, 7, 10; 7:1, 15	harmadik olvasó
+K10	bekerül	H2451	4	12; 29:12, 17	12, 17	harmadik olvasó
+K11	bekerül	H8199	13	Psa 51:5	Psa 51:6; Isa 51:5	harmadik olvasó
+K12	bekerül	H5253	10	Prov 22:10	Prov 22:28; 23:10	harmadik olvasó
+K13	bekerül	H5237	3	1Kin 11:18	1Kin 11:1, 8	harmadik olvasó
+K14	bekerül	H5061	5	Lev 13:14	Lev 13, 14	harmadik olvasó
+K15	bekerül	H8641	5	45:18, 20b; 45:21a	45:18, 20b; 45:21a; Ezekiel 45: → 48:18, 20b; 48:21a; 48:21c: | 45:12 → 48:12	harmadik olvasó
+K16	bekerül	H3701	15	v.12:7 sin	v.12:17 sin	harmadik olvasó
+K17	bekerül	H0352	4	29:19; 29:20	29:19; 29:20 → 28:19; 28:20 | Ezekiel 45:27; Ezekiel 45:28 → Num 28:27; Num 28:28	harmadik olvasó
+K18	bekerül	H4306	2	18:12; 1Chr 6:26	18:1; 2Chr 6:26	harmadik olvasó
+K19	bekerül	H0113	5	32:26-27	32:25, 27	harmadik olvasó
+K20	bekerül	H8333	2	3:15-16	3:5, 16	harmadik olvasó
+K21	bekerül	H0854	5	1:18-19	1:8, 19	harmadik olvasó
+K22	bekerül	H3205	9	23:23-24	23:22, 24	harmadik olvasó
+K23	bekerül	H3045	34	4:12 +; — know, with accusative of thing 2:30	Ezra 4:12 +; — know, with accusative of thing Dan 2:30	harmadik olvasó
+K24	bekerül	H3867	3	EC Gen 8:13	Eccl 8:15	harmadik olvasó
+K25	nyitott	H5162	4	Jer 26:8	Jer 26:3	a kézi olvasó nem tudta eldönteni: Az igei נָחַם BDB-szócikke a teljes api-mappában nincs meg (a megadott fájlokban csak נָחָה, נֶחָמָה, נַחַם, נֹחַם, מְנַחֵם), ezért az 1. pont nem ellenőrizhető. Erős közvetett tanú a javaslat mellett a רָעָה⁴ cikke (9ba6d749e5ef62490145bb73d396de94.json): „c. אֶל 2 S 24:16; Je 26:3, 13, 19; 42:10”, és a vers is mellette szól.
+K26	bekerül	H5401	3	Gen 27:26, 29; 50:1	Gen 27:26, 27; 29:11; 50:1	harmadik olvasó
+K27	bekerül	H5782	10	Psa 78:39	Psa 78:38	harmadik olvasó
+K28	bekerül	H1706	2	16:18	16:18, 14 → 16:14	harmadik olvasó
+SZ01	már javítva	H5971	23	Gen 17:4	Gen 17:14	a lista már írja a helyet: IG2 Gen 17:4 → Gen 17:14
+V001	bekerül	H8334	13	40:48	40:46	két vak olvasó
+V002	kézi alak	H8641	5	45:21	Ez 48:21	K15: a harmadik olvasó alakja érvényes
+V003	bekerül	H6908	10	Jer 23:5	Jer 23:3	két vak olvasó
+V004	bekerül	H4246	2	1Sam 18:16	1Sam 18:6	két vak olvasó
+V005	bekerül	H7689	2	37:24	37:23	két vak olvasó
+V006	elvetve	H0865	7	2:11	Ruth 2:11	elvetve: a mai jó — A szám jó, és a Ruth könyvnév már közvetlenül előtte áll („5:8Ruth 2:11”); csak az elválasztás hiányzik, a csere kettőzné a könyvnevet.
+V007	bekerül	H5906	2	Job 38:22	Job 38:32	két vak olvasó
+V008	bekerül	H3701	15	2Kin 12:7	2Kin 12:17	két vak olvasó
+V009	bekerül	H7235	20	23:16	Isa 23:16	két vak olvasó
+V010	bekerül	H7235	9	Gen 43:24	Gen 43:34	két vak olvasó
+V011	bekerül	H5512	3	3:12	33:12	két vak olvasó
+V012	kontroll	H8034	5	Job 30:3	Job 30:18	nem_igazolt
+V013	kézi alak	H5162	4	Jer 26:8	Jer 26:3	K25: a harmadik olvasó alakja érvényes
+V014	bekerül	H1847	9	10:4	10:14	két vak olvasó
+V015	kontroll	H4069	3	18:8	18:4	nem_igazolt
+V016	bekerül	H0053	2	2Sam 13:14	2Sam 13:4	két vak olvasó
+V017	bekerül	H1836	5	Jer 10:10	Jer 10:11	két vak olvasó
+V018	bekerül	H6331	10	Job 15:12	Job 5:12	két vak olvasó
+V019	kontroll	H7081	2	Num 23:25	Num 23:33	nem_igazolt
+V020	bekerül	H4026	3	, 11	, 15	két vak olvasó
+V021	bekerül	H4463	2	Ezek 28:3	Ezek 28:8	két vak olvasó
+V022	bekerül	H1817	6	Exod 2:6	Exod 21:6	két vak olvasó
+V023	bekerül	H0663	3	2Kin 13:7	2Kin 13:17	két vak olvasó
+V024	bekerül	H3680	18	Jonah 3:5	Jonah 3:8	két vak olvasó
+V025	bekerül	H1231	3	Num 32:22	Num 34:22	két vak olvasó
+V026	már javítva	H1624	7	2Kin 14:19	2Kin 14:10	a lista már írja a helyet: KEZI 2Kin 14:19 → 2Kin 14:10
+V027	bekerül	H8598	4	Prov 25:4	Prov 25:11	két vak olvasó
+V028	kézi alak	H8641	5	45:12	Ez 48:12	V028: a K15 kibővített alakja írja (a harmadik olvasó `indok`-a: „v 12” = 48:12)
+V029	bekerül	H6697	9	Isa 44:3	Isa 44:8	két vak olvasó
+V030	kézi alak	H4306	2	18:12	18:1	K18: a harmadik olvasó alakja érvényes
+V031	kontroll	H7927	5	Josh 24:3	Josh 24:42	nem_igazolt
+V032	kézi alak	H0113	5	32:26	32:25	K19: a harmadik olvasó alakja érvényes
+V033	már javítva	H5051	2	Amos 5:10	Amos 5:20	a lista már írja a helyet: KEZI Amos 5:10 + → Amos 5:20 +
+V034	kézi alak	H5782	10	Psa 78:39	Zsolt 78:38	K27: a harmadik olvasó alakja érvényes
+V035	bekerül	H5927	10	, 29	, 49	két vak olvasó
+V036	bekerül	H7330	2	Ezek 24:20	Ezek 34:20	két vak olvasó
+V037	bekerül	H7239	2	7:17	7:71	két vak olvasó
+V038	kontroll	H8034	12	4:15	4:7	nem_igazolt
+V039	bekerül	H4069	3	18:8	18:3	két vak olvasó
+V040	kézi alak	H7218	21	2:32	1Kin 2:32	K01: a harmadik olvasó alakja érvényes
+V041	bekerül	H5892	2	Jer 15:9	Jer 15:8	két vak olvasó
+V042	kontroll	H1817	6	Exod 2:6	Exod 21:16	nem_igazolt
+V043	bekerül	H7799	3	Hosea 14:7	Hosea 14:6	két vak olvasó
+V044	kontroll	H5362	4	Job 19:25	Job 19:36	nem_igazolt
+V045	bekerül	H2184	2	Num 14:38	Num 14:33	két vak olvasó
+V046	bekerül	H7927	5	Josh 24:3	Josh 24:32	két vak olvasó
+V047	bekerül	H3391	4	Deut 33:4	Deut 33:14	két vak olvasó
+V048	bekerül	H3465	3	26:12	26:10	két vak olvasó
+V049	kézi alak	H8333	2	2Chr 3:15	2Chr 3:5	K20: a harmadik olvasó alakja érvényes
+V050	kézi alak	H5060	15	Isa 25:5	Ézs 26:5	K08: a harmadik olvasó alakja érvényes
+V051	bekerül	H0645	4	Gen 27:3	Gen 27:33	két vak olvasó
+V052	kontroll	H7218	9	Isa 7:3	Isa 7:9	nem_igazolt
+V053	bekerül	H0996	18	7:7	7:8	két vak olvasó
+V054	bekerül	H6211	2	27:10	27:18	két vak olvasó
+V055	bekerül	H6045	2	5:12	5:13	két vak olvasó
+V056	kézi alak	H3045	34	4:12	Ezra 4:12	K23: a harmadik olvasó alakja érvényes
+V057	bekerül	H3920	3	Josh 8:1	Josh 8:21	két vak olvasó
+V058	bekerül	H0776	15	Isa 36:7	Isa 36:17	két vak olvasó
+V059	kontroll	H4672	31	, 21	, 32	nem_igazolt
+V060	bekerül	H4931	3	Isa 21:3	Isa 21:8	két vak olvasó
+V061	kézi alak	H0622	4	, 39	, 20	K02: a harmadik olvasó alakja érvényes
+V062	elvetve	H4480	36	1Kin 16:31	1Kin 12:28	elvetve: a mai jó — A részlet a szócikk más pontjáról való (רַב + מִן inf.); a cella a הֲנָקֵל לֶכְתּוֺ szerkezet analógiájára hivatkozik, ami éppen a 16:31-ben áll: a mai szám jó.
+V063	bekerül	H6425	2	Isa 40:11	Isa 40:12	két vak olvasó
+V064	kézi alak	H1706	2	16:18	4Móz 16:13	K28: a harmadik olvasó alakja érvényes
+V065	bekerül	H3205	5	6:2	6:4	két vak olvasó
+V066	bekerül	H8537	2	Prov 10:20	Prov 10:29	két vak olvasó
+V067	bekerül	H5397	4	36:4	33:4	két vak olvasó
+V068	bekerül	H3254	11	Hosea 9:13	Hosea 9:15	két vak olvasó
+V069	bekerül	H0297	2	Num 26:33	Num 26:38	két vak olvasó
+V070	bekerül	H3117	5	Deut 5:18	Deut 5:13	két vak olvasó
+V071	bekerül	H7795	2	Isa 28:5	Isa 28:25	két vak olvasó
+V072	bekerül	H7235	22	20:2	1Chr 20:2	két vak olvasó
+V073	kontroll	H5971	23	, 23	, 24	nem_igazolt
+V074	bekerül	H7689	2	Job 36:20	Job 36:26	két vak olvasó
+V075	kézi alak	H3867	3	Gen 8:13	Eccl 8:15	K24: a harmadik olvasó alakja érvényes
+V076	bekerül	H2136	2	Dan 6:13	Dan 6:23	két vak olvasó
+V077	bekerül	H1391	2	21:20	21:29	két vak olvasó
+V078	bekerül	H2908	2	Dan 6:18	Dan 6:19	két vak olvasó
+V079	kézi alak	H3084	6	, 25	, 35	K03: a harmadik olvasó alakja érvényes
+V080	bekerül	H4191	25	Num 1:15	Num 1:51	két vak olvasó
+V081	bekerül	H2260	2	Prov 23:24	Prov 23:34	két vak olvasó
+V082	bekerül	H0708	2	Judg 16:4	Judg 16:14	két vak olvasó
+V083	bekerül	H6227	2	Exod 19:16	Exod 19:18	két vak olvasó
+V084	bekerül	H3389	3	Josh 10:10	Josh 10:1	két vak olvasó
+V085	kézi alak	H0376	2	1Kin 12:13	1Kin 12:22	K05: a harmadik olvasó alakja érvényes
+V086	bekerül	H7122	4	, 7	, 17	két vak olvasó
+V087	kézi alak	H6434	3	Ezek 43:19	Ez 43:20	K06: a harmadik olvasó alakja érvényes
+V088	bekerül	H1245	18	Lev 19:34	Lev 19:31	két vak olvasó
+V089	bekerül	H7227	16	30:9	39:9	két vak olvasó
+V090	bekerül	H0657	9	Ezek 47:2	Ezek 47:3	két vak olvasó
+V091	bekerül	H3603	2	Exod 29:32	Exod 29:23	két vak olvasó
+V092	bekerül	H6883	2	Deut 24:3	Deut 24:8	két vak olvasó
+V093	bekerül	H6510	2	14:3	41:3	két vak olvasó
+V094	kontroll	H4246	2	1Sam 18:16	1Sam 18:8	nem_igazolt
+V095	bekerül	H5391	4	Num 21:5	Num 21:6	két vak olvasó
+V096	bekerül	H3402	3	1Chr 2:24	1Chr 4:24	két vak olvasó
+V097	bekerül	H6440	19	, 13	, 23	két vak olvasó
+V098	kézi alak	H5971	23	, 23	, 25	K04: a harmadik olvasó alakja érvényes
+V099	bekerül	H7218	19	5:7	Num 5:7	két vak olvasó
+V100	bekerül	H6440	5	Eccl 7:8	Eccl 7:3	két vak olvasó
+V101	nyitott	H4886	3	Num 3:25	Num 3:3	nem_eldontheto: A másik kiadás ugyanott valóban Nu 3:3-at ír, de a hely a perfektum 3ms alakot (מָשַׁח) adja meg, a 3:3-ban pedig csak a הַמְּשֻׁחִים participium áll. Ugyanaz a szócikk máshol a הַמְּשֻׁחִים-hoz idézi a 3:3-at, és Nu 35:25-öt is felsorol; a 3:25 inkább ennek a torzulása lehet. A 35:25 szövege a lapon nincs, emlékezetből: אֲשֶׁר מָשַׁח אֹתוֹ.
+V102	bekerül	H7701	3	20:5	20:8	két vak olvasó
+V103	kontroll	H0663	3	2Kin 13:7	2Kin 13:19	nem_igazolt
+V104	bekerül	H3401	2	Isa 49:26	Isa 49:25	két vak olvasó
+V105	bekerül	H7218	9	Isa 7:3	Isa 7:8	két vak olvasó
+V106	kézi alak	H5061	5	Lev 13:14	Lv 13, 14 (fejezetek)	K14: a harmadik olvasó alakja érvényes
+V107	bekerül	H6440	45	Psa 16:10	Psa 16:11	két vak olvasó
+V108	bekerül	H6239	2	Gen 31:6	Gen 31:16	két vak olvasó
+V109	bekerül	H4924	3	Isa 17:14	Isa 17:4	két vak olvasó
+V110	kézi alak	H0854	5	Jer 1:18	Jer 1:8	K21: a harmadik olvasó alakja érvényes
+V111	bekerül	H8555	8	Gen 3:12	Gen 36:12	két vak olvasó
+V112	kézi alak	H3205	9	23:23	23:22	K22: a harmadik olvasó alakja érvényes
+V113	bekerül	H8034	12	4:15	4:5	két vak olvasó
+V114	bekerül	H8322	2	Jer 19:3	Jer 19:8	két vak olvasó
+V115	bekerül	H5381	5	Lev 25:6	Lev 26:5	két vak olvasó
+V116	kézi alak	H5253	10	Prov 22:10	Péld 22:28; 23:10	K12: a harmadik olvasó alakja érvényes
+V117	bekerül	H8034	5	Job 30:3	Job 30:8	két vak olvasó
+V118	bekerül	H0398	16	Ezek 2:3	Ezek 3:3	két vak olvasó
+V119	bekerül	H0082	2	Job 39:29	Job 39:26	két vak olvasó
+V120	bekerül	H5244	2	Prov 6:8	Prov 6:6	két vak olvasó
+V121	bekerül	H7081	2	Num 23:25	Num 23:23	két vak olvasó
+V122	kontroll	H7122	4	, 7	, 16	nem_igazolt
+V123	bekerül	H7378	4	1Sam 25:29	1Sam 25:39	két vak olvasó
+V124	bekerül	H3808	26	Isa 53:8	Isa 53:3	két vak olvasó
+V125	bekerül	H8130	3	Amos 9:15	Amos 5:15	két vak olvasó
+V126	kontroll	H8085	38	Judg 18:23	Judg 18:35	nem_igazolt
+V127	bekerül	H5561	2	3:11	13:11	két vak olvasó
+V128	kézi alak	H5401	3	, 29	1Móz 27:27	K26: a harmadik olvasó alakja érvényes
+V129	kézi alak	H8199	13	Psa 51:5	Zsolt 51:6; Ézs 51:5	K11: a harmadik olvasó alakja érvényes
+V130	bekerül	H6529	3	Hosea 10:11	Hosea 10:1	két vak olvasó
+V131	bekerül	H6620	2	Psa 68:5	Psa 58:5	két vak olvasó
+V132	bekerül	H4672	31	, 21	, 31	két vak olvasó
+V133	bekerül	H5466	2	14:12	Judg 14:12	két vak olvasó
+V134	bekerül	H0398	19	7:9	7:19	két vak olvasó
+V135	bekerül	H8085	38	Judg 18:23	Judg 18:25	két vak olvasó
+V136	nyitott	H5795	4	31:15	31:38	nem_igazolt: A másik kiadás ezen a ponton egyetlen 31:38-at ír (E), ×2 nélkül; a cellában a 38 már ott van a 31:15 után, a csere „31:38, 38” kettőzést adna.
+V137	kézi alak	H5930	3	1Chr 6:40	1Krón 6:34	K07: a harmadik olvasó alakja érvényes
+V138	kézi alak	H5237	3	1Kin 11:18	1Kir 11:1, 8	K13: a harmadik olvasó alakja érvényes
+V139	bekerül	H3425	2	Judg 21:7	Judg 21:17	két vak olvasó
+V140	nyitott	H0834	66	Judg 8:1	Judg 16:30	nem_igazolt: A részlet a szócikk egészen más pontjáról való (מֵאֲשֶׁר „than those whom”); a cella a בְּדִיל / בְּשֶׁל „on account of” tárgyalása. A jó szám nem látszik, a mai szám hibás volta sem bizonyított.
+V141	bekerül	H7455	6	Neh 2:3	Neh 2:2	két vak olvasó
+V142	kézi alak	H0352	4	29:19	28:19	K17: a harmadik olvasó alakja érvényes
+V143	bekerül	H2199	12	Judg 18:28	Judg 18:23	két vak olvasó
+V144	bekerül	H5362	4	Job 19:25	Job 19:26	két vak olvasó
+V145	bekerül	H6347	2	6:1	6:8	két vak olvasó
+V146	bekerül	H4938	3	2Kin 4:28	2Kin 4:29	két vak olvasó
+V147	elvetve	H8128	3	7:3	7:7	elvetve: a mai jó — A mai 7:3 helyes: a versben שָׁנְיָן … מִן áll, és a megadott részlet is „Dn 7:3, 7, 19, 23, 24”-et ír (más, a מִן-ről szóló cikkben). Legfeljebb a 7:7 hiányzik mellőle; a csere jó hivatkozást törölne.
+V148	kézi alak	H2376	3	7:10	Dán 4:10	K09: a harmadik olvasó alakja érvényes
+V149	bekerül	H4966	5	1:17	11:7	két vak olvasó
+V150	bekerül	H5903	7	22:29	23:29	két vak olvasó
+V151	bekerül	H4186	10	Ezek 37:28	Ezek 37:23	két vak olvasó
+V152	bekerül	H2267	7	, 11	, 12	két vak olvasó
+V153	bekerül	H7701	3	Ezek 45:2	Ezek 45:9	két vak olvasó
+V154	bekerül	H3499	9	Job 4:1	Job 4:21	két vak olvasó
+V155	bekerül	H7676	2	Isa 66:2	Isa 56:2	két vak olvasó
+V156	bekerül	H8040	5	Gen 48:18	Gen 48:13	két vak olvasó
+V157	elvetve	H0834	54	Gen 6:3	Gen 20:9	elvetve: a mai jó — A megadott részlet más szócikkből (בּוֹא) való, nem erről a pontról. A mai Gen 6:3 értelmes: a kétes שֶׁ- helye a בְּשַׁגַּם; a csere az utána álló 49:10-zel sem illene.
+V158	már javítva	H4696	2	Exod 3:8	Ezek 3:8	a lista már írja a helyet: KEZI ^Exod 3:8 → ^Ezek 3:8
+V159	kézi alak	H2451	4	, 17	Ez 28:17	K10: a harmadik olvasó alakja érvényes

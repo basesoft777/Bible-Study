@@ -6,6 +6,7 @@
 A tételek az `ELLENOR_KI23_5.md` jelentés pontjai; minden tétel külön OK / BUKIK sort ad; bukásnál a kilépési kód 1."""
 import collections
 import os
+import re
 import sys
 import unicodedata
 
@@ -14,7 +15,7 @@ if hasattr(sys.stdout, 'reconfigure'):
 if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
-from kozos import ITT, atir, helyek, itt, kan_helyek, magyar, nfd, pv, st, szakaszok, tsv
+from kozos import ITT, SEF_MAPPA, atir, helyek, itt, kan_helyek, magyar, nfd, pv, st, szakaszok, tsv
 sys.path.insert(0, ITT)
 import csonk  # noqa: E402
 
@@ -169,15 +170,151 @@ def j_minosegor_ok():
     assert {('H4803', 'Ezsd 9:3'), ('H5262', '4Móz 28:24')} <= R, 'nincs naplózott ok (kieg_m1.tsv): %s' % R
 
 
+# ---------------------------------------------------------------- a vakfolt vak olvasása
+_HIV = re.compile(r'(?:(?<![A-Za-z\u00c0-\u024f])([1-5]?[A-Z\u00c0-\u0170][a-z\u00e0-\u0171]+)\.? )?(?<![\d:])(\d+)(?::(\d+))?(?!\d|st|nd|rd|th)')
+
+
+def parok(t, csak_konyv=False):
+    """A szöveg számai fejezet:vers párrá feloldva (a fejezet a megelőző „c:v”-ből öröklődik)."""
+    ki, fej = collections.Counter(), ''
+    for m in _HIV.finditer(t):
+        if m.group(3):
+            fej = m.group(2)
+            ki['%s:%s' % (fej, m.group(3))] += 1
+        else:
+            ki['%s:%s' % (fej, m.group(2))] += 1
+    return ki
+
+
+def _versek(t):
+    ki = collections.Counter()
+    for x, db in parok(t).items():
+        ki[x.split(':')[1]] += db
+    return ki
+
+
+def _valtozas(regi, uj):
+    """(a hivatkozások, amelyeket a javaslat hozzátesz; amelyeket elvesz; a beszúrt könyvnevek száma)"""
+    a, b = parok(regi), parok(uj)
+    konyv = sum(1 for m in _HIV.finditer(uj) if m.group(1)) - sum(1 for m in _HIV.finditer(regi) if m.group(1))
+    return b - a, a - b, max(0, konyv)
+
+
+def _sorsok():
+    """A vak olvasás tételei az olvasók válaszaiból (nem a `vakfolt_csere.tsv`-ből): [(azon, sors, strong, sorszám, régi, új)];
+    sors: kell | kontroll | nyitott | elvetve. A harmadik olvasó alakja váltja a két olvasóét (`vakfolt_itelet.tsv`)."""
+    kulcs = {d['azon']: d for d in itt('vak/kulcs_vakfolt.tsv')}
+    V = {d['azon']: d for d in itt('vak/valasz_vakfolt_1.tsv')}
+    V.update({d['azon']: d for d in itt('vak/valasz_vakfolt_2.tsv')})
+    J = {d['azon']: d for d in itt('vakfolt_itelet.tsv')}
+    KQ = {d['azon']: d for d in itt('vak/kerdes_vakfolt_kezi.tsv')}
+    assert kulcs and J and KQ, 'hiányzó olvasói tábla'
+    for a, d in kulcs.items():
+        sors = J[a]['sors']
+        if d['fajta'] == 'kontroll':
+            yield a, 'kontroll', d['strong'], d['sorszam'], d['regi'], d['uj']
+        elif sors == 'kézi alak':
+            continue
+        elif V[a]['itelet'] == 'igazolt':
+            assert sors in ('bekerül', 'már javítva'), '%s: igazolt, de %s' % (a, sors)
+            yield a, 'kell', d['strong'], d['sorszam'], d['regi'], d['uj']
+        else:
+            yield a, J[a]['sors'], d['strong'], d['sorszam'], d['regi'], d['uj']
+    for d in itt('vak/valasz_vakfolt_kezi.tsv'):
+        q = KQ[d['azon']]
+        sors = 'nyitott' if d['itelet'] == 'nem_eldontheto' else 'kell'
+        yield d['azon'], sors, q['strong'], q['szakasz'], q['regi'], q['uj'] if sors == 'nyitott' else d['pontos_uj']
+
+
+def k_vakfolt_igazolt_benne():
+    """Minden igazolt tétel a listában: az új hivatkozás a csere utáni szakaszban több, a régi kevesebb, angolul és magyarul."""
+    import igehely as IG
+    baj = []
+    for a, sors, s, n, regi, uj in _sorsok():
+        if sors != 'kell':
+            continue
+        hozza, elvesz, _ = _valtozas(regi, uj)
+        eredeti = szakaszok()[s][n]['szoveg']
+        veg = vegso(s, n)
+        # fejezet nélküli javaslatnál („, 11” → „, 15”) csak a versszám vethető össze (a fejezet a szakaszból öröklődik)
+        fejezetes = ':' in regi and ':' in uj          # „12; 29:12, 17” → „12, 17”: az új alakban nincs fejezet
+        kulcs = (lambda t: parok(t)) if fejezetes else (lambda t: _versek(t))
+        hozza, elvesz = (hozza, elvesz) if fejezetes else (_versek(uj) - _versek(regi), _versek(regi) - _versek(uj))
+        jo = not (hozza - kulcs(veg)) and all(kulcs(veg)[x] < kulcs(eredeti)[x] for x in elvesz)
+        # ha a javaslat kiírja a könyvet, a felismerő a csere utáni szakaszban azt a könyvet olvassa
+        for m in _HIV.finditer(uj):
+            if m.group(1) and m.group(3) and m.group(1) in csonk.KONYV and '%s:%s' % m.group(2, 3) in hozza:
+                k_ = csonk.KONYV[m.group(1)]
+                v = ({'Ám': 'Ámós', 'Sir': 'JSir'}.get(k_, k_), int(m.group(2)), int(m.group(3)))
+                jo = jo and v in {x[:3] for x in IG.verslista(s, {n: veg})}
+        # magyar pár: a szakasz `sz<n>` cellájában, ennek híján az összefüggő fordításban
+        m = [x for x in magyar().get(s, []) if x[1] == 'sz%s' % n] or \
+            [x for x in magyar().get(s, []) if x[1] == 'teljes' and not any(y[1].startswith('sz') for y in magyar()[s])]
+        if m:
+            jo = jo and (HU, m[0][0]) in VEGSO and not (hozza - kulcs(VEGSO[HU, m[0][0]]))
+        if not jo:
+            baj.append('%s %s/%s „%s”' % (a, s, n, regi))
+    assert not baj, '%d igazolt tétel nincs (teljesen) a listában: %s' % (len(baj), baj[:5])
+
+
+def l_vakfolt_elvetett_nincs_benne():
+    """Sem kontroll, sem elutasított (a mai jó), sem nyitott javaslat nincs a listában."""
+    baj, db = [], collections.Counter()
+    for a, sors, s, n, regi, uj in _sorsok():
+        if sors == 'kell':
+            continue
+        db[sors] += 1
+        hozza, elvesz, _ = _valtozas(regi, uj)
+        for r in sorai(s, n):
+            if r['tabla'] != EN:
+                continue
+            h, e, _k = _valtozas(r['regi'], r['uj'])
+            if hozza and elvesz and not (hozza - h) and not (elvesz - e):
+                baj.append('%s (%s) %s/%s „%s” → „%s”' % (a, sors, s, n, regi, uj))
+    assert db['kontroll'] == 14 and db['elvetve'] and db['nyitott'], db
+    assert not baj, '%d nem igazolt javaslat a listában: %s' % (len(baj), baj[:5])
+    ny = {(r['strong'], r['sorszam'], r['regi']) for r in NY}
+    el = [(d['strong'], d['sorszam'], d['regi']) for d in itt('vakfolt_itelet.tsv') if d['sors'] == 'elvetve']
+    assert ('H4480', '21', '28:18') in el and not set(el) & ny, 'elvetett hely nyitottként áll: %s' % (set(el) & ny)
+    hiany = [(d['strong'], d['sorszam'], d['regi']) for d in itt('vakfolt_jelolt.tsv')
+             if (d['strong'], d['sorszam'], d['regi']) not in ny]
+    hiany += [(d['strong'], d['sorszam'], d['regi']) for d in itt('igehely_kiesett.tsv') if d['ok'] == 'szamozasi_elteres'
+              and d['csereben_javitva'] != 'igen' and (d['strong'], d['sorszam'], d['regi']) not in ny]
+    assert not hiany, '%d nyitott jelölt nincs a nyitott.tsv-ben: %s' % (len(hiany), hiany[:5])
+
+
+def m_konyvnev_es_tartomany():
+    """Nincs kettőzött könyvnév, és nincs hamis tartomány: a csere után álló új „a-b” növekvő, és a Sefaria is tartományt vagy
+    szomszédos számokat ír."""
+    ket = re.compile(r'(?<![\w])([1-5]?[A-Z\u00c0-\u0170][a-z\u00e0-\u0171]+)\.? \1\.? ?(?=\d)')
+    tart = re.compile(r'(?<![\d:])(?:(\d+):)?(\d+)-(\d+)(?![\d:])')
+    baj = []
+    for ck, (eredeti, S) in C.items():
+        veg = VEGSO[ck]
+        if len(ket.findall(veg)) > len(ket.findall(eredeti)):
+            baj.append(('kettőzött könyvnév', ck[1], ket.findall(veg)))
+        uj_t = collections.Counter(m.groups()[1:] for m in tart.finditer(veg)) - collections.Counter(
+            m.groups()[1:] for m in tart.finditer(eredeti))
+        for a, b in uj_t:
+            fajlok = {f for x in S for f in re.findall(r'SEFARIA_BDB::([0-9a-f]+\.json)', x[3]['tanuk'])}
+            szov = ''
+            for f in fajlok:
+                with open(os.path.join(SEF_MAPPA, f), encoding='utf-8') as g:
+                    szov += re.sub('<[^>]*>', '', g.read())
+            if not (int(a) < int(b) and re.search(r'(?<!\d)%s\s?(?:[-–—]|\\u2013|,\s?)\s?%s(?!\d)' % (a, b), szov)):
+                baj.append(('tartomány', ck[1], '%s-%s' % (a, b)))
+    assert not baj, '%d: %s' % (len(baj), baj[:5])
+
+
 if __name__ == '__main__':
     bukott = 0
     for f in (a_konyvnev_csonk, b_nyitott, c_uj_cserek, d_magyar_par, e_tanuidezet, f_regi_proba, g_h3051, h_meres,
-              j_minosegor_ok):
+              j_minosegor_ok, k_vakfolt_igazolt_benne, l_vakfolt_elvetett_nincs_benne, m_konyvnev_es_tartomany):
         try:
             f()
             print('OK    %s' % f.__name__)
         except (AssertionError, KeyError, StopIteration, IndexError, OSError) as e:
             bukott += 1
             print('BUKIK %s: %s: %s' % (f.__name__, type(e).__name__, str(e)[:400]))
-    print('%d tétel, %d bukott | %s' % (9, bukott, MAPPA))
+    print('%d tétel, %d bukott | %s' % (12, bukott, MAPPA))
     sys.exit(1 if bukott else 0)

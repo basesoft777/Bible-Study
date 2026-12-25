@@ -618,6 +618,12 @@ def proba(d, ok, r, szoveg, poz):
             mezo = kezi_mezo(d, regi, 'nem_keresheto: nem héber szó változik; a szócikk szava a régi helyen is áll')
             if mezo and BO.regi_proba_baj(dict(r, regi_proba=mezo), JEGYZEK, szoveg, poz) is None:
                 return mezo, ''
+        if hiba == 'a gép nem azonosítja a régi helyet' and d.get('cel_versek'):
+            # a felismerő a hivatkozást nem olvassa („v.12:7”): a próba helye a kézi ítélet célverse
+            h = [x for x in d['cel_versek'].split('|') if x]
+            mezo = kezi_mezo(d, h, 'nem_keresheto: a felismerő ezt a hivatkozás-alakot nem olvassa')
+            if mezo and BO.regi_proba_baj(dict(r, regi_proba=mezo), JEGYZEK, szoveg, poz) is None:
+                return mezo, ''
         if hiba:
             return '', 'kézi ítélet kell: ' + hiba
         if regi == ['kisero'] or d['csoport'] == 'KISERO':

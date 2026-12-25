@@ -1,0 +1,31 @@
+# proveniencia: scope=zárás: vizsgált = talált + nyitott + jogos + kiesett | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/bdb_vers_jelentes.tsv@ccfcd3bdff38 + adat/forditasok.tsv@10107ce484ff | ts=2026-12-24
+# a könyv nélkül felismert és az újszövetségi hivatkozás nincs a vizsgáltak közt
+tetel	darab
+vizsgalt	15213
+talalt_hiba	1000
+nyitott	584
+jogos	7196
+kiesett	6433
+kiesett/alap/csak_oroklott_elteres	58
+kiesett/alap/egy_tanu_sefaria	32
+kiesett/alap/ellentmondo	17
+kiesett/alap/ket_tanu	113
+kiesett/alap/nem_egyertelmu	66
+kiesett/alap/nincs_horgony	601
+kiesett/alap/nincs_sefaria_szocikk	505
+kiesett/alap/sefaria_a_mait_irja	1138
+kiesett/alap/szamozasi_elteres	31
+kiesett/alap/szo_nem_merheto	3663
+kiesett/lapit/csak_oroklott_elteres	1
+kiesett/lapit/ket_tanu	6
+kiesett/lapit/nem_egyertelmu	1
+kiesett/lapit/nincs_horgony	1
+kiesett/lapit/sefaria_a_mait_irja	12
+kiesett/lapit/szo_nem_merheto	3
+kiesett/sigla/csak_oroklott_elteres	6
+kiesett/sigla/ket_tanu	2
+kiesett/sigla/nem_egyertelmu	8
+kiesett/sigla/nincs_horgony	31
+kiesett/sigla/nincs_sefaria_szocikk	24
+kiesett/sigla/sefaria_a_mait_irja	95
+kiesett/sigla/szo_nem_merheto	19
