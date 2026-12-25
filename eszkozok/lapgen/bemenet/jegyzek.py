@@ -131,6 +131,7 @@ class Bemenet:
         self._epitett = {}
         self._tar = {}
         self._kapu_hash = {}
+        self.takaritas = []     # a szótári idézetek írásjel-takarításának törlései (F241; `kartya.TakaritasTorles`)
         self._jegyzek = self._jegyzek_betolt()
 
     # --- jegyzék -------------------------------------------------------------

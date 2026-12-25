@@ -1,0 +1,1688 @@
+# GENERÁLT: naplok/F241_TAKARITAS_NYOM/meres.py — kézzel nem szerkesztendő
+# scope=minden magyar BDB- és Thayer-szakasz a javítótábla után | forras=adat/bdb_szakasz_hu.tsv, adat/forditasok.tsv, adat/szotar_hu_javitas.tsv, SEFARIA_BDB (repón kívül) | ts=2026-12-25
+szotar	strong	szakasz	ok	torlesek	torolt_jelek	tanu
+BDB	H0001	2	irasirany	1	,)	-
+BDB	H0001	5	irasirany	1	,)	-
+BDB	H0006	2	kieses	1	, ).	-
+BDB	H0020	2	irasirany	1	,);	-
+BDB	H0068	9	eldontetlen	1	,);	-
+BDB	H0097	3	kieses	1	. ()	-
+BDB	H0098	2	kieses	1	., ,	-
+BDB	H0103	4	kieses	1	, ,	-
+BDB	H0105	2	kieses	1	, ,	-
+BDB	H0105	3	kieses	1	; , ,	-
+BDB	H0113	8	irasirany	1	,); (	-
+BDB	H0116	2	kieses	2	,, | ., , ,	-
+BDB	H0129	3	kieses	1	(,	-
+BDB	H0133	3	kieses	1	, ),	-
+BDB	H0162	2	kieses	1	( )	-
+BDB	H0168	3	irasirany	1	,,	-
+BDB	H0174	4	irasirany	3	,); | ,); | ,).	-
+BDB	H0176	2	kieses	1	, , ),	-
+BDB	H0184	2	eldontetlen	1	,)	-
+BDB	H0188	2	kieses	1	. , )	-
+BDB	H0194	3	irasirany	1	,,	-
+BDB	H0219	5	eldontetlen	1	,)	-
+BDB	H0220	2	kieses	1	, ,	-
+BDB	H0226	2	kieses	1	, )	-
+BDB	H0238	3	irasirany	2	,) | ,);	-
+BDB	H0238	4	irasirany	1	,),	-
+BDB	H0239	3	irasirany	1	,).	-
+BDB	H0239	4	irasirany	1	,).	-
+BDB	H0251	3	irasirany	1	,);	-
+BDB	H0259	3	eldontetlen	1	,).	-
+BDB	H0259	11	irasirany	1	,)	-
+BDB	H0310	7	irasirany	1	,,	-
+BDB	H0329	5	irasirany	1	,)	-
+BDB	H0330	2	irasirany	1	,,	-
+BDB	H0335	2	kieses	1	(,	-
+BDB	H0352	2	irasirany	1	,)	-
+BDB	H0354	2	kieses	2	., , | . , ).	-
+BDB	H0363	2	irasirany	1	,);	-
+BDB	H0369	8	kieses	3	, , , | ,, | , ,	-
+BDB	H0374	5	irasirany	1	,)	-
+BDB	H0374	7	irasirany	1	,).	-
+BDB	H0392	2	irasirany	1	,).	-
+BDB	H0398	2	kieses	1	, )	-
+BDB	H0400	2	kieses	1	, ,	-
+BDB	H0406	2	eldontetlen	1	.,),	-
+BDB	H0413	2	irasirany	2	,), | ,,	-
+BDB	H0413	11	irasirany	1	,),	-
+BDB	H0414	5	kieses	1	()	-
+BDB	H0414	10	irasirany	1	,,	-
+BDB	H0419	2	eldontetlen	1	.,,	-
+BDB	H0421	2	kieses	1	, )	-
+BDB	H0424	2	irasirany	1	,)	-
+BDB	H0428	2	kieses	1	: , )	-
+BDB	H0430	2	eldontetlen	1	,)	-
+BDB	H0432	2	kieses	2	, , | , ,	-
+BDB	H0433	2	kieses	1	, ,	-
+BDB	H0437	2	irasirany	2	,); | ,);	-
+BDB	H0443	2	irasirany	1	,)	-
+BDB	H0445	2	irasirany	1	,,	-
+BDB	H0451	2	eldontetlen	1	,,	-
+BDB	H0457	4	eldontetlen	1	,)	-
+BDB	H0461	2	irasirany	1	,)	-
+BDB	H0478	2	irasirany	1	,)	-
+BDB	H0479	2	kieses	1	, ,	-
+BDB	H0494	2	irasirany	2	,, | ,,	-
+BDB	H0502	2	kieses	2	, , | , ,	-
+BDB	H0503	2	irasirany	1	,)	-
+BDB	H0517	2	kieses	1	,, )	-
+BDB	H0535	4	irasirany	2	,); | ,);	-
+BDB	H0541	4	irasirany	1	,),	-
+BDB	H0559	4	eldontetlen	1	,),	-
+BDB	H0559	9	irasirany	1	,).	-
+BDB	H0589	2	kieses	2	(, | , , )	-
+BDB	H0597	2	kieses	1	, )	-
+BDB	H0603	2	irasirany	1	,);	-
+BDB	H0631	2	kieses	1	, ,	-
+BDB	H0645	3	eldontetlen	1	,),	-
+BDB	H0652	3	eldontetlen	1	,,	-
+BDB	H0656	3	irasirany	2	,), | ,),	-
+BDB	H0657	9	kieses	1	, ,	-
+BDB	H0658	2	kieses	1	()	-
+BDB	H0665	2	irasirany	1	,),	-
+BDB	H0665	3	kieses	1	()	-
+BDB	H0681	4	irasirany	1	,):	-
+BDB	H0686	2	kieses	1	, ,	-
+BDB	H0697	2	eldontetlen	3	,), | ,); | ,);	-
+BDB	H0702	3	kieses	2	,, , | ,,	-
+BDB	H0702	13	irasirany	1	,,	-
+BDB	H0734	2	kieses	1	, )	-
+BDB	H0734	3	eldontetlen	1	;)	-
+BDB	H0748	2	kieses	1	, )	-
+BDB	H0750	2	eldontetlen	1	,,	-
+BDB	H0766	2	irasirany	1	,).	-
+BDB	H0772	3	irasirany	1	,,	-
+BDB	H0776	2	kieses	1	, )	-
+BDB	H0780	2	irasirany	1	,).	-
+BDB	H0784	2	kieses	2	, , | . , )	-
+BDB	H0802	2	kieses	1	,, ,	-
+BDB	H0802	7	kieses	1	, ,	-
+BDB	H0802	8	irasirany	1	,).	-
+BDB	H0803	2	irasirany	1	,)	-
+BDB	H0816	2	kieses	1	, , ,	-
+BDB	H0819	2	irasirany	1	,)	-
+BDB	H0819	6	irasirany	1	,)	-
+BDB	H0819	8	irasirany	1	,,	-
+BDB	H0825	2	irasirany	1	,).	-
+BDB	H0834	21	kieses	2	, , | , ,	-
+BDB	H0834	22	kieses	1	, ,	-
+BDB	H0834	26	irasirany	1	,,	-
+BDB	H0834	44	irasirany	1	,)	-
+BDB	H0834	66	irasirany	1	,,	-
+BDB	H0854	2	irasirany	1	,,	-
+BDB	H0854	12	eldontetlen	1	;)	-
+BDB	H0857	2	kieses	1	, )	-
+BDB	H0859	5	kieses	1	, , ,	-
+BDB	H0859	9	kieses	1	, ).	-
+BDB	H0860	2	kieses	1	, ,	-
+BDB	H0865	2	irasirany	1	,,	-
+BDB	H0865	4	kieses	2	,, | , , ,	-
+BDB	H0874	3	irasirany	1	,,	-
+BDB	H0875	2	kieses	1	,, ,	-
+BDB	H0905	3	kieses	1	(,	-
+BDB	H0913	4	irasirany	3	,); | ,); | ,).	-
+BDB	H0931	2	kieses	1	) , )	-
+BDB	H0932	3	kieses	2	, , | , ,	-
+BDB	H0935	7	irasirany	1	,);	-
+BDB	H0948	2	eldontetlen	1	,,	-
+BDB	H0953	5	irasirany	1	,);	-
+BDB	H0956	2	eldontetlen	1	,)	-
+BDB	H0974	3	irasirany	1	,);	-
+BDB	H0982	20	eldontetlen	1	,, (	-
+BDB	H0988	2	kieses	1	, )	-
+BDB	H0990	7	irasirany	1	,),	-
+BDB	H0992	2	kieses	1	, ,	-
+BDB	H0996	3	kieses	2	, , | ; ),	-
+BDB	H1000	2	kieses	1	, )	-
+BDB	H1004	2	irasirany	1	,,	-
+BDB	H1004	5	irasirany	2	,); | ,);	-
+BDB	H1004	21	irasirany	1	,,	-
+BDB	H1058	2	kieses	1	, ,	-
+BDB	H1065	2	irasirany	4	,), | ,), | ,), | ,);	-
+BDB	H1074	2	irasirany	1	,,	-
+BDB	H1086	2	kieses	1	, ,	-
+BDB	H1097	2	kieses	1	(,	-
+BDB	H1101	2	kieses	1	, )	-
+BDB	H1102	2	kieses	2	.,) | , )	-
+BDB	H1115	2	irasirany	1	,),	-
+BDB	H1115	8	irasirany	1	,,	-
+BDB	H1121	3	kieses	3	, , | ,) | ,)	-
+BDB	H1129	2	kieses	1	, ,	-
+BDB	H1157	6	eldontetlen	1	,):	-
+BDB	H1163	2	kieses	1	, )	-
+BDB	H1165	2	kieses	1	., ,	-
+BDB	H1167	12	irasirany	1	,)	-
+BDB	H1211	2	kieses	1	, )	-
+BDB	H1219	2	kieses	1	, ,	-
+BDB	H1241	2	irasirany	1	,, (	-
+BDB	H1254	2	kieses	1	, ,	-
+BDB	H1265	2	kieses	1	, ,	-
+BDB	H1270	2	kieses	1	, ,	-
+BDB	H1288	11	irasirany	1	,,	-
+BDB	H1300	2	kieses	1	, )	-
+BDB	H1305	11	irasirany	1	,).	-
+BDB	H1314	2	kieses	1	, ,	-
+BDB	H1330	2	kieses	1	, )	-
+BDB	H1350	2	irasirany	1	,)	-
+BDB	H1359	3	irasirany	1	,,	-
+BDB	H1360	5	kieses	1	, ,	-
+BDB	H1374	3	irasirany	1	,,	-
+BDB	H1384	2	kieses	1	, ,	-
+BDB	H1385	2	kieses	1	, ,	-
+BDB	H1405	3	irasirany	1	,,	-
+BDB	H1409	2	kieses	1	, )	-
+BDB	H1413	2	kieses	1	, ,	-
+BDB	H1434	3	eldontetlen	1	,).	-
+BDB	H1442	3	kieses	1	, ,	-
+BDB	H1444	2	irasirany	1	,,	-
+BDB	H1471	2	kieses	1	, ,	-
+BDB	H1474	2	irasirany	1	,)	-
+BDB	H1486	2	irasirany	1	,,	-
+BDB	H1501	2	irasirany	1	,)	-
+BDB	H1503	2	irasirany	1	,).	-
+BDB	H1504	2	kieses	1	, )	-
+BDB	H1505	2	eldontetlen	1	,)	-
+BDB	H1513	3	kieses	1	, ,	-
+BDB	H1516	2	eldontetlen	1	,),	-
+BDB	H1517	2	irasirany	1	,,	-
+BDB	H1539	2	kieses	1	, )	-
+BDB	H1551	4	kieses	1	, )	-
+BDB	H1572	2	irasirany	1	,,	-
+BDB	H1581	5	irasirany	5	,) | ,, | ,) | ,) | ,)	-
+BDB	H1588	2	irasirany	1	,,	-
+BDB	H1593	2	irasirany	1	,),	-
+BDB	H1595	6	irasirany	1	,,	-
+BDB	H1600	2	kieses	1	, )	-
+BDB	H1611	2	irasirany	1	,),	-
+BDB	H1612	2	kieses	2	,, , | ,),	-
+BDB	H1614	2	kieses	1	,, ,	-
+BDB	H1618	2	kieses	1	, ,	-
+BDB	H1625	2	irasirany	1	,)	-
+BDB	H1640	2	kieses	1	, ,	-
+BDB	H1642	3	kieses	1	, ,	-
+BDB	H1643	2	kieses	1	, )	-
+BDB	H1653	2	irasirany	1	,);	-
+BDB	H1658	2	irasirany	1	,),	-
+BDB	H1658	3	kieses	1	, , ).	-
+BDB	H1690	2	kieses	1	., ,	-
+BDB	H1692	2	kieses	1	, , )	-
+BDB	H1692	9	irasirany	3	,) | ,), | ,);	-
+BDB	H1706	2	kieses	2	, , , | ,).	-
+BDB	H1715	2	eldontetlen	1	,),	-
+BDB	H1727	2	irasirany	1	,)	-
+BDB	H1731	3	irasirany	2	,), | ,)	-
+BDB	H1738	2	kieses	1	, , ,	-
+BDB	H1744	3	irasirany	1	,).	-
+BDB	H1750	2	kieses	1	, ,	-
+BDB	H1755	2	kieses	1	, ,	-
+BDB	H1760	2	irasirany	1	,,	-
+BDB	H1766	2	kieses	1	, )	-
+BDB	H1767	4	irasirany	1	,,	-
+BDB	H1777	3	kieses	1	, ,	-
+BDB	H1796	3	irasirany	1	,).	-
+BDB	H1809	2	kieses	1	, ,	-
+BDB	H1811	2	kieses	1	, ,	-
+BDB	H1818	2	kieses	1	, , )	-
+BDB	H1818	6	irasirany	1	,,	-
+BDB	H1818	22	irasirany	1	,);	-
+BDB	H1819	2	irasirany	1	,,	-
+BDB	H1824	3	irasirany	1	,);	-
+BDB	H1832	2	irasirany	1	,)	-
+BDB	H1834	2	kieses	1	; )	-
+BDB	H1836	2	irasirany	1	,,	-
+BDB	H1846	2	kieses	1	, )	-
+BDB	H1850	4	kieses	1	, ).	-
+BDB	H1854	2	kieses	1	., )	-
+BDB	H1856	2	kieses	1	, )	-
+BDB	H1861	4	kieses	1	, , ,	-
+BDB	H1864	2	irasirany	1	,);	-
+BDB	H1875	5	eldontetlen	1	,)	-
+BDB	H1892	4	irasirany	1	,)	-
+BDB	H1918	2	irasirany	1	,);	-
+BDB	H1943	2	irasirany	1	,).	-
+BDB	H1947	2	irasirany	1	,,	-
+BDB	H1951	2	kieses	1	, ,	-
+BDB	H1961	7	irasirany	1	,,	-
+BDB	H1961	30	irasirany	1	,,	-
+BDB	H1963	2	kieses	1	, ,	-
+BDB	H1964	2	kieses	1	,, ,	-
+BDB	H1968	2	kieses	1	, )	-
+BDB	H1975	2	irasirany	1	,,	-
+BDB	H1980	2	kieses	1	, ,	-
+BDB	H1980	37	irasirany	1	,)	-
+BDB	H1980	53	irasirany	1	,);	-
+BDB	H1980	57	eldontetlen	1	;;	-
+BDB	H1980	70	irasirany	1	,);	-
+BDB	H1984	14	irasirany	1	,); (	-
+BDB	H1986	3	irasirany	1	,);	-
+BDB	H1994	3	kieses	3	, , | ,, | ,,	-
+BDB	H2008	2	kieses	1	, ,	-
+BDB	H2009	2	kieses	1	. , ,	-
+BDB	H2015	2	kieses	1	, ,	-
+BDB	H2022	7	irasirany	2	,, | ,);	-
+BDB	H2022	8	irasirany	1	,).	-
+BDB	H2022	9	irasirany	1	,),	-
+BDB	H2022	13	irasirany	1	,)	-
+BDB	H2037	2	irasirany	1	,,	-
+BDB	H2061	2	irasirany	1	,);	-
+BDB	H2063	8	kieses	1	, ,	-
+BDB	H2063	14	eldontetlen	2	,), | ,,	-
+BDB	H2063	19	eldontetlen	1	;)	-
+BDB	H2063	20	irasirany	1	,)	-
+BDB	H2063	26	irasirany	1	,):	-
+BDB	H2066	6	irasirany	1	,)	-
+BDB	H2070	2	kieses	1	, , );	-
+BDB	H2073	2	eldontetlen	1	,);	-
+BDB	H2074	2	irasirany	1	,);	-
+BDB	H2076	2	kieses	1	, ,	-
+BDB	H2087	4	irasirany	1	,),	-
+BDB	H2091	2	kieses	1	, ,	-
+BDB	H2091	4	irasirany	2	,) | ,)	-
+BDB	H2091	5	irasirany	1	,)	-
+BDB	H2100	2	kieses	1	,, ,	-
+BDB	H2102	2	kieses	1	()	-
+BDB	H2104	2	kieses	1	, ,	-
+BDB	H2118	2	kieses	1	, ,	-
+BDB	H2132	3	irasirany	2	,), | ,),	-
+BDB	H2135	2	kieses	1	, ,	-
+BDB	H2138	2	irasirany	1	,,	-
+BDB	H2142	2	kieses	1	, ,	-
+BDB	H2142	9	irasirany	1	,)	-
+BDB	H2146	7	irasirany	1	,);	-
+BDB	H2151	5	kieses	1	, ,	-
+BDB	H2152	4	eldontetlen	1	,).	-
+BDB	H2167	5	irasirany	1	,),	-
+BDB	H2180	2	irasirany	1	,)	-
+BDB	H2188	2	kieses	1	, )	-
+BDB	H2191	3	irasirany	1	,).	-
+BDB	H2205	8	irasirany	2	,); | ,);	-
+BDB	H2206	2	kieses	1	, )	-
+BDB	H2212	6	irasirany	1	,,	-
+BDB	H2232	22	irasirany	1	,).	-
+BDB	H2233	8	irasirany	1	,);	-
+BDB	H2233	10	irasirany	1	,);	-
+BDB	H2233	21	irasirany	1	,),	-
+BDB	H2241	3	irasirany	1	,,	-
+BDB	H2245	2	kieses	1	, ,	-
+BDB	H2254	2	kieses	1	, ,	-
+BDB	H2280	5	irasirany	1	,);	-
+BDB	H2280	9	irasirany	1	,),	-
+BDB	H2284	2	irasirany	1	,),	-
+BDB	H2287	2	irasirany	1	,);	-
+BDB	H2320	3	irasirany	1	,);	-
+BDB	H2336	5	irasirany	1	,),	-
+BDB	H2342	11	irasirany	1	,),	-
+BDB	H2344	2	kieses	1	, )	-
+BDB	H2351	2	irasirany	2	,, | ,,	-
+BDB	H2351	3	kieses	1	, ):	-
+BDB	H2368	2	irasirany	1	,);	-
+BDB	H2388	45	irasirany	1	,);	-
+BDB	H2397	4	irasirany	1	,).	-
+BDB	H2403	15	eldontetlen	1	,).	-
+BDB	H2406	4	irasirany	1	,,	-
+BDB	H2419	3	irasirany	1	,)	-
+BDB	H2428	12	irasirany	1	,);	-
+BDB	H2435	3	irasirany	1	,,	-
+BDB	H2461	2	kieses	1	, ,	-
+BDB	H2489	2	irasirany	1	,,	-
+BDB	H2489	3	irasirany	1	,);	-
+BDB	H2490	33	irasirany	1	,)	-
+BDB	H2500	2	kieses	1	, ,	-
+BDB	H2514	2	irasirany	1	,).	-
+BDB	H2526	4	irasirany	1	,,	-
+BDB	H2534	11	irasirany	1	,).	-
+BDB	H2540	4	irasirany	1	,,	-
+BDB	H2543	5	irasirany	1	,,	-
+BDB	H2560	2	kieses	1	, ,	-
+BDB	H2568	3	kieses	1	,, ,	-
+BDB	H2568	8	irasirany	1	,,	-
+BDB	H2606	2	irasirany	1	,,	-
+BDB	H2612	2	irasirany	1	,).	-
+BDB	H2616	2	kieses	1	, ,	-
+BDB	H2616	5	kieses	1	, ,	-
+BDB	H2625	2	irasirany	1	,);	-
+BDB	H2630	2	kieses	1	, , ,	-
+BDB	H2633	2	irasirany	1	,);	-
+BDB	H2637	2	kieses	1	, ,	-
+BDB	H2650	3	kieses	1	, ,	-
+BDB	H2651	2	irasirany	1	,,	-
+BDB	H2658	2	kieses	1	, ,	-
+BDB	H2682	4	irasirany	1	,),	-
+BDB	H2687	2	kieses	1	, )	-
+BDB	H2694	2	kieses	1	()	-
+BDB	H2700	2	irasirany	1	,,	-
+BDB	H2710	9	irasirany	1	,).	-
+BDB	H2717	9	irasirany	1	,),	-
+BDB	H2719	2	kieses	1	, ,	-
+BDB	H2723	4	irasirany	1	,);	-
+BDB	H2729	5	irasirany	2	,); | ,);	-
+BDB	H2735	4	irasirany	1	,, (	-
+BDB	H2748	3	irasirany	1	,),	-
+BDB	H2748	4	irasirany	1	,).	-
+BDB	H2775	2	irasirany	1	,)	-
+BDB	H2784	4	irasirany	1	,),	-
+BDB	H2790	5	irasirany	1	,);	-
+BDB	H2821	4	irasirany	1	,);	-
+BDB	H2850	4	irasirany	1	,).	-
+BDB	H2850	7	irasirany	1	,);	-
+BDB	H2856	6	eldontetlen	1	,),	-
+BDB	H2872	2	irasirany	1	,)	-
+BDB	H2873	4	irasirany	1	,),	-
+BDB	H2896	25	irasirany	1	,);	-
+BDB	H2905	3	irasirany	1	,);	-
+BDB	H2914	2	kieses	1	, )	-
+BDB	H2919	2	irasirany	1	,);	-
+BDB	H2933	3	kieses	1	), ,	-
+BDB	H2975	5	irasirany	1	,,	-
+BDB	H2990	2	irasirany	1	,).	-
+BDB	H2995	2	irasirany	1	,)	-
+BDB	H3013	4	irasirany	1	,)	-
+BDB	H3015	2	irasirany	1	,),	-
+BDB	H3018	4	irasirany	2	,); | ,,	-
+BDB	H3027	6	irasirany	1	,);	-
+BDB	H3034	3	kieses	1	, ,	-
+BDB	H3034	11	irasirany	1	,,	-
+BDB	H3045	19	irasirany	1	,);	-
+BDB	H3045	30	eldontetlen	1	,),	-
+BDB	H3049	2	irasirany	1	,)	-
+BDB	H3068	4	irasirany	1	,),	-
+BDB	H3068	21	irasirany	1	,,	-
+BDB	H3068	26	irasirany	1	,,	-
+BDB	H3075	2	irasirany	1	,)	-
+BDB	H3104	4	irasirany	1	,,	-
+BDB	H3117	2	kieses	1	, ,	-
+BDB	H3117	11	irasirany	1	,);	-
+BDB	H3123	2	kieses	1	, )	-
+BDB	H3134	2	eldontetlen	1	;)	-
+BDB	H3173	2	kieses	1	,, , ,	-
+BDB	H3191	2	eldontetlen	1	,)	-
+BDB	H3201	2	eldontetlen	1	,)	-
+BDB	H3205	2	irasirany	1	,,	-
+BDB	H3205	5	eldontetlen	1	,)	-
+BDB	H3218	3	irasirany	1	,,	-
+BDB	H3229	5	irasirany	1	,,	-
+BDB	H3243	2	kieses	1	, ,	-
+BDB	H3261	3	kieses	1	()	-
+BDB	H3266	2	kieses	1	, ),	-
+BDB	H3290	2	irasirany	1	,);	-
+BDB	H3304	2	irasirany	1	,),	-
+BDB	H3318	43	irasirany	1	,);	-
+BDB	H3325	4	kieses	1	, ,	-
+BDB	H3334	2	kieses	1	, );	-
+BDB	H3344	2	kieses	1	, ,	-
+BDB	H3365	2	kieses	1	, ,	-
+BDB	H3365	5	irasirany	1	,);	-
+BDB	H3366	5	irasirany	1	,).	-
+BDB	H3369	2	irasirany	1	,)	-
+BDB	H3381	12	irasirany	1	,,	-
+BDB	H3423	2	kieses	1	, ,	-
+BDB	H3426	4	kieses	3	,, | ,, | , , ,	-
+BDB	H3462	2	kieses	1	, ,	-
+BDB	H3462	5	irasirany	1	,).	-
+BDB	H3467	3	irasirany	1	,,	-
+BDB	H3467	5	irasirany	1	,),	-
+BDB	H3471	2	kieses	1	, )	-
+BDB	H3478	10	irasirany	1	,,	-
+BDB	H3527	2	irasirany	1	,,	-
+BDB	H3538	2	eldontetlen	1	;).	-
+BDB	H3548	2	kieses	1	,, ,	-
+BDB	H3556	2	kieses	2	, , , | ,)	-
+BDB	H3559	29	irasirany	1	,),	-
+BDB	H3566	2	eldontetlen	1	,)	-
+BDB	H3577	2	irasirany	1	,);	-
+BDB	H3588	5	kieses	1	, ,	-
+BDB	H3588	6	eldontetlen	1	,);	-
+BDB	H3588	20	eldontetlen	2	,) | ,)	-
+BDB	H3588	32	eldontetlen	2	,) | ,)	-
+BDB	H3590	2	kieses	1	, ,	-
+BDB	H3595	3	irasirany	1	,).	-
+BDB	H3598	2	irasirany	1	,);	-
+BDB	H3599	2	kieses	1	, ,	-
+BDB	H3605	18	eldontetlen	1	;)	-
+BDB	H3611	2	kieses	1	, ,	-
+BDB	H3615	9	irasirany	1	,),	-
+BDB	H3615	10	irasirany	4	,), | ,), | ,), | ,),	-
+BDB	H3615	18	irasirany	1	,)	-
+BDB	H3626	4	irasirany	1	,,	-
+BDB	H3637	6	irasirany	1	,);	-
+BDB	H3639	4	irasirany	1	,);	-
+BDB	H3645	5	kieses	1	, ,	-
+BDB	H3650	2	irasirany	1	,);	-
+BDB	H3651	6	irasirany	1	,,	-
+BDB	H3651	10	irasirany	1	,)	-
+BDB	H3651	17	irasirany	1	,,	-
+BDB	H3653	2	kieses	1	, )	-
+BDB	H3654	4	kieses	1	, ,	-
+BDB	H3658	2	irasirany	2	,), | ,,	-
+BDB	H3664	3	irasirany	1	,);	-
+BDB	H3709	6	irasirany	1	,). (	-
+BDB	H3717	2	irasirany	1	,,	-
+BDB	H3719	2	irasirany	1	,,	-
+BDB	H3722	8	kieses	1	(;	-
+BDB	H3722	10	irasirany	1	,).	-
+BDB	H3722	11	kieses	2	(, | (;	-
+BDB	H3724	3	kieses	2	(; | (;	-
+BDB	H3755	3	kieses	1	(,	-
+BDB	H3759	5	kieses	1	(,	-
+BDB	H3770	2	irasirany	1	,,	-
+BDB	H3774	2	irasirany	1	,);	-
+BDB	H3784	2	irasirany	1	,).	-
+BDB	H3787	2	kieses	1	, );	-
+BDB	H3801	2	irasirany	1	,),	-
+BDB	H3808	2	kieses	1	, ,	-
+BDB	H3811	2	kieses	1	, , );	-
+BDB	H3811	4	irasirany	1	,);	-
+BDB	H3828	2	irasirany	1	,);	-
+BDB	H3835	2	irasirany	1	,,	-
+BDB	H3835	4	irasirany	1	,).	-
+BDB	H3849	2	eldontetlen	1	;)	-
+BDB	H3852	3	irasirany	1	,)	-
+BDB	H3857	4	irasirany	1	,),	-
+BDB	H3864	3	irasirany	1	,),	-
+BDB	H3865	4	irasirany	1	,)	-
+BDB	H3869	2	irasirany	1	,)	-
+BDB	H3871	2	irasirany	1	,)	-
+BDB	H3888	2	kieses	1	, ,	-
+BDB	H3890	2	irasirany	1	,,	-
+BDB	H3899	2	kieses	1	, ,	-
+BDB	H3901	2	irasirany	1	,),	-
+BDB	H3906	2	irasirany	1	,)	-
+BDB	H3915	2	kieses	1	, ,	-
+BDB	H3915	5	irasirany	1	,,	-
+BDB	H3933	4	irasirany	1	,);	-
+BDB	H3947	15	eldontetlen	1	,,	-
+BDB	H3950	2	kieses	1	; ;	-
+BDB	H3956	2	irasirany	1	,, (	-
+BDB	H3956	5	irasirany	1	,);	-
+BDB	H3959	3	kieses	1	. , , ),	-
+BDB	H3971	6	kieses	1	, );	-
+BDB	H3976	2	irasirany	2	,), | ,)	-
+BDB	H3985	4	eldontetlen	1	;;	-
+BDB	H3988	10	irasirany	1	,,	-
+BDB	H3992	3	eldontetlen	1	,);	-
+BDB	H4002	4	irasirany	1	,).	-
+BDB	H4038	3	irasirany	1	,),	-
+BDB	H4043	2	kieses	2	, ) | ,)	-
+BDB	H4069	2	eldontetlen	1	;)	-
+BDB	H4100	6	eldontetlen	1	;),	-
+BDB	H4100	25	irasirany	1	,,	-
+BDB	H4103	4	irasirany	2	,); | ,)	-
+BDB	H4117	6	kieses	1	. , , .	-
+BDB	H4119	3	kieses	1	, );	-
+BDB	H4122	4	eldontetlen	1	,)	-
+BDB	H4131	7	irasirany	1	,,	-
+BDB	H4139	6	irasirany	1	,,	-
+BDB	H4167	2	kieses	1	, ,	-
+BDB	H4170	2	irasirany	1	,),	-
+BDB	H4173	2	kieses	2	, , | ,));	-
+BDB	H4175	2	irasirany	1	,)	-
+BDB	H4186	7	eldontetlen	1	),,	-
+BDB	H4191	2	irasirany	1	,,	-
+BDB	H4197	2	kieses	1	. , );	-
+BDB	H4208	2	irasirany	1	,,	-
+BDB	H4209	3	irasirany	1	,)	-
+BDB	H4210	2	kieses	1	; , ,	-
+BDB	H4217	7	irasirany	2	,), | ,); (	-
+BDB	H4252	2	kieses	1	), , ,	-
+BDB	H4264	6	eldontetlen	1	,);	-
+BDB	H4272	3	irasirany	1	,);	-
+BDB	H4277	2	irasirany	1	,).	-
+BDB	H4281	2	irasirany	1	,)	-
+BDB	H4294	6	irasirany	1	,)	-
+BDB	H4306	2	kieses	3	, ); | ,); | ,)	-
+BDB	H4325	3	irasirany	1	,,	-
+BDB	H4325	4	irasirany	1	,)	-
+BDB	H4341	4	irasirany	1	,),	-
+BDB	H4355	7	irasirany	1	,,	-
+BDB	H4397	11	irasirany	1	,).	-
+BDB	H4422	6	irasirany	1	,),	-
+BDB	H4422	14	irasirany	1	,).	-
+BDB	H4428	11	irasirany	3	,, | ,, | ,,	-
+BDB	H4448	2	kieses	1	.), ()	-
+BDB	H4454	2	irasirany	1	,);	-
+BDB	H4480	2	eldontetlen	1	,)	-
+BDB	H4480	3	irasirany	6	,, | ,, | ,, | ,, | ,, | ,,	-
+BDB	H4480	6	irasirany	1	,,	-
+BDB	H4480	12	irasirany	1	,,	-
+BDB	H4480	47	irasirany	1	,,	-
+BDB	H4481	20	irasirany	1	,,	-
+BDB	H4488	2	irasirany	1	,).	-
+BDB	H4493	2	irasirany	1	,).	-
+BDB	H4498	6	irasirany	1	,).	-
+BDB	H4501	6	eldontetlen	1	,),	-
+BDB	H4507	2	kieses	1	, ,	-
+BDB	H4508	2	irasirany	1	,);	-
+BDB	H4519	5	irasirany	1	,). (	-
+BDB	H4530	2	kieses	1	, ,	-
+BDB	H4551	4	irasirany	1	,).	-
+BDB	H4553	5	irasirany	1	,),	-
+BDB	H4576	3	kieses	1	. , ,	-
+BDB	H4578	3	kieses	1	,, ,	-
+BDB	H4608	4	irasirany	1	,,	-
+BDB	H4616	2	irasirany	1	,,	-
+BDB	H4616	5	irasirany	1	,)	-
+BDB	H4670	2	eldontetlen	1	;);	-
+BDB	H4672	22	irasirany	1	,,	-
+BDB	H4672	32	irasirany	1	,),	-
+BDB	H4676	4	irasirany	1	,),	-
+BDB	H4684	2	irasirany	1	,).	-
+BDB	H4686	6	kieses	1	, ,	-
+BDB	H4737	3	kieses	1	, ,	-
+BDB	H4739	3	irasirany	1	,,	-
+BDB	H4751	5	irasirany	1	,)	-
+BDB	H4789	2	kieses	1	, ,	-
+BDB	H4797	3	irasirany	1	,).	-
+BDB	H4806	2	irasirany	3	,); | ,, | ,)	-
+BDB	H4828	3	kieses	2	, , | ,, ,	-
+BDB	H4843	12	irasirany	1	,)	-
+BDB	H4853	5	irasirany	1	,)	-
+BDB	H4872	2	irasirany	1	,,	-
+BDB	H4881	3	kieses	1	, ,	-
+BDB	H4884	2	irasirany	1	,),	-
+BDB	H4904	7	irasirany	1	,).	-
+BDB	H4908	11	irasirany	1	,);	-
+BDB	H4931	5	irasirany	1	,),	-
+BDB	H4940	6	irasirany	1	,).	-
+BDB	H4948	2	eldontetlen	1	.;;	-
+BDB	H4952	2	irasirany	1	,).	-
+BDB	H4970	2	kieses	1	,, ),	-
+BDB	H4984	28	irasirany	1	,)	-
+BDB	H4994	8	eldontetlen	1	,)	-
+BDB	H4996	2	irasirany	1	,),	-
+BDB	H5001	3	eldontetlen	1	,).	-
+BDB	H5023	2	irasirany	1	,)	-
+BDB	H5028	2	irasirany	1	,,	-
+BDB	H5030	3	eldontetlen	1	,,	-
+BDB	H5045	4	irasirany	1	,,	-
+BDB	H5048	10	eldontetlen	1	,),	-
+BDB	H5051	2	irasirany	1	,),	-
+BDB	H5059	3	irasirany	1	,).	-
+BDB	H5060	15	irasirany	1	,);	-
+BDB	H5061	4	eldontetlen	1	,).	-
+BDB	H5080	14	irasirany	2	,) | ,),	-
+BDB	H5092	2	irasirany	1	,);	-
+BDB	H5094	3	irasirany	1	,).	-
+BDB	H5095	4	irasirany	1	,).	-
+BDB	H5102	5	irasirany	1	,,	-
+BDB	H5116	3	irasirany	1	,);	-
+BDB	H5117	5	irasirany	2	,), | ,);	-
+BDB	H5125	2	kieses	1	, ,	-
+BDB	H5128	10	irasirany	1	,)	-
+BDB	H5133	2	irasirany	1	,);	-
+BDB	H5158	3	irasirany	2	,); | ,),	-
+BDB	H5172	3	kieses	1	, ,	-
+BDB	H5174	2	irasirany	1	,,	-
+BDB	H5178	5	irasirany	1	,).	-
+BDB	H5219	2	irasirany	1	,,	-
+BDB	H5233	2	irasirany	1	,),	-
+BDB	H5243	3	irasirany	1	,);	-
+BDB	H5247	2	irasirany	1	,,	-
+BDB	H5265	13	irasirany	1	,),	-
+BDB	H5307	5	irasirany	1	,),	-
+BDB	H5317	2	irasirany	1	,);	-
+BDB	H5341	2	kieses	1	(,	-
+BDB	H5344	8	irasirany	1	,,	-
+BDB	H5347	2	kieses	1	,, , );	-
+BDB	H5348	2	irasirany	1	,)	-
+BDB	H5362	6	kieses	1	), );	-
+BDB	H5367	8	irasirany	1	,, (	-
+BDB	H5377	4	irasirany	1	,).	-
+BDB	H5389	2	irasirany	1	,,	-
+BDB	H5414	50	irasirany	1	,).	-
+BDB	H5414	66	irasirany	1	,,	-
+BDB	H5423	6	irasirany	1	,).	-
+BDB	H5425	8	irasirany	1	,).	-
+BDB	H5429	2	kieses	2	,, , , ( | ,,	-
+BDB	H5430	2	kieses	1	, , ,	-
+BDB	H5456	3	irasirany	1	,);	-
+BDB	H5456	5	kieses	1	, ,	-
+BDB	H5461	2	irasirany	1	,,	-
+BDB	H5466	2	irasirany	1	,,	-
+BDB	H5466	3	kieses	1	, ,	-
+BDB	H5473	2	kieses	1	; , ,	-
+BDB	H5483	2	eldontetlen	1	;;	-
+BDB	H5492	3	kieses	1	(),	-
+BDB	H5493	10	irasirany	1	,);	-
+BDB	H5500	3	kieses	1	(,	-
+BDB	H5518	8	irasirany	1	,).	-
+BDB	H5522	2	irasirany	1	,).	-
+BDB	H5526	15	eldontetlen	1	,);	-
+BDB	H5534	4	irasirany	1	,).	-
+BDB	H5556	2	irasirany	1	,).	-
+BDB	H5563	3	kieses	1	, ,	-
+BDB	H5594	3	irasirany	1	,)	-
+BDB	H5611	2	kieses	2	(, | , ,	-
+BDB	H5627	3	irasirany	1	,).	-
+BDB	H5695	2	irasirany	2	,, | ,),	-
+BDB	H5697	2	eldontetlen	1	,);	-
+BDB	H5704	2	irasirany	2	,), | ,,	-
+BDB	H5704	25	kieses	1	, ,	-
+BDB	H5725	2	irasirany	1	,,	-
+BDB	H5739	2	kieses	1	()	-
+BDB	H5748	2	irasirany	1	,),	-
+BDB	H5774	2	kieses	1	, ,	-
+BDB	H5781	2	kieses	1	, )	-
+BDB	H5782	2	kieses	1	; , ,	-
+BDB	H5782	3	irasirany	1	,),	-
+BDB	H5782	4	irasirany	1	,);	-
+BDB	H5791	4	irasirany	1	,)	-
+BDB	H5795	16	irasirany	1	,).	-
+BDB	H5811	2	irasirany	1	,,	-
+BDB	H5823	2	kieses	1	, ,	-
+BDB	H5828	3	irasirany	1	,),	-
+BDB	H5833	7	irasirany	1	,)	-
+BDB	H5844	5	eldontetlen	1	,,	-
+BDB	H5852	4	irasirany	1	,,	-
+BDB	H5852	10	kieses	1	, ,	-
+BDB	H5920	3	irasirany	1	,,	-
+BDB	H5920	4	irasirany	1	,),	-
+BDB	H5920	5	irasirany	1	,,	-
+BDB	H5920	13	irasirany	1	,,	-
+BDB	H5920	23	irasirany	2	,, | ,,	-
+BDB	H5920	39	irasirany	2	,); | ,,	-
+BDB	H5920	42	irasirany	1	,,	-
+BDB	H5920	45	irasirany	1	,,	-
+BDB	H5934	3	kieses	1	, ,	-
+BDB	H5942	2	irasirany	1	,).	-
+BDB	H5953	12	irasirany	1	,,	-
+BDB	H5957	2	irasirany	1	,);	-
+BDB	H5965	2	irasirany	1	,,	-
+BDB	H5967	2	irasirany	1	,);	-
+BDB	H5970	2	irasirany	1	,);	-
+BDB	H5970	3	irasirany	1	,);	-
+BDB	H5971	13	irasirany	1	,)	-
+BDB	H5971	24	irasirany	1	,);	-
+BDB	H5973	2	kieses	1	, ,	-
+BDB	H5975	13	irasirany	1	,,	-
+BDB	H5975	18	irasirany	1	,),	-
+BDB	H5990	2	irasirany	1	,,	-
+BDB	H6010	2	irasirany	2	,); | ,,	-
+BDB	H6017	3	kieses	1	, ,	-
+BDB	H6031	25	irasirany	1	,).	-
+BDB	H6076	3	irasirany	1	,,	-
+BDB	H6091	3	kieses	1	, , ,	-
+BDB	H6098	2	irasirany	2	,), | ,).	-
+BDB	H6099	3	irasirany	1	,)	-
+BDB	H6105	3	kieses	1	, ,	-
+BDB	H6166	2	kieses	1	();	-
+BDB	H6175	4	irasirany	1	,);	-
+BDB	H6186	2	kieses	1	, ,	-
+BDB	H6203	3	irasirany	1	,)	-
+BDB	H6212	2	irasirany	1	,);	-
+BDB	H6220	3	kieses	1	), ,	-
+BDB	H6229	2	irasirany	1	,,	-
+BDB	H6235	2	irasirany	1	,,	-
+BDB	H6240	35	irasirany	2	,, | ,,	-
+BDB	H6242	5	irasirany	1	,,	-
+BDB	H6245	4	irasirany	1	,);	-
+BDB	H6267	4	kieses	1	, ,	-
+BDB	H6280	2	kieses	1	, ,	-
+BDB	H6284	2	kieses	1	(, )	-
+BDB	H6285	2	kieses	1	, );	-
+BDB	H6291	3	kieses	1	(, )	-
+BDB	H6310	20	kieses	1	, ): (	-
+BDB	H6315	2	kieses	1	, );	-
+BDB	H6328	3	irasirany	1	,,	-
+BDB	H6341	4	irasirany	1	,):	-
+BDB	H6350	3	kieses	1	, ,	-
+BDB	H6367	2	irasirany	1	,)	-
+BDB	H6367	3	kieses	1	, ,	-
+BDB	H6398	2	eldontetlen	1	),,	-
+BDB	H6440	5	irasirany	1	,,	-
+BDB	H6440	68	eldontetlen	1	,),	-
+BDB	H6456	3	kieses	1	, ,	-
+BDB	H6463	2	eldontetlen	1	,);	-
+BDB	H6471	8	eldontetlen	1	,,	-
+BDB	H6485	4	irasirany	1	,),	-
+BDB	H6492	2	irasirany	1	,,	-
+BDB	H6510	2	eldontetlen	1	,,	-
+BDB	H6561	2	eldontetlen	1	;;	-
+BDB	H6571	2	irasirany	1	,),	-
+BDB	H6576	3	irasirany	1	,,	-
+BDB	H6581	3	eldontetlen	1	,,	-
+BDB	H6582	2	kieses	1	), , );	-
+BDB	H6584	2	kieses	1	, ,	-
+BDB	H6585	2	kieses	1	, );	-
+BDB	H6589	2	kieses	1	, ,	-
+BDB	H6620	2	kieses	1	, ,	-
+BDB	H6622	2	kieses	1	, ,	-
+BDB	H6628	3	kieses	1	, ,	-
+BDB	H6639	3	kieses	1	(),	-
+BDB	H6643	7	irasirany	1	,,	-
+BDB	H6658	4	kieses	1	, ,	-
+BDB	H6668	2	irasirany	1	,,	-
+BDB	H6672	3	irasirany	1	,);	-
+BDB	H6679	2	kieses	1	,, () ;	-
+BDB	H6680	2	kieses	1	, ,	-
+BDB	H6684	2	kieses	1	, );	-
+BDB	H6696	9	kieses	1	, ,	-
+BDB	H6697	7	irasirany	1	,,	-
+BDB	H6705	2	kieses	1	; , ,	-
+BDB	H6710	3	kieses	1	, ,	-
+BDB	H6726	2	irasirany	1	,,	-
+BDB	H6734	4	kieses	1	. ()	-
+BDB	H6735	3	kieses	1	, ).	-
+BDB	H6742	3	kieses	1	, ,	-
+BDB	H6745	2	irasirany	1	,).	-
+BDB	H6749	2	kieses	1	, ,	-
+BDB	H6759	3	irasirany	1	,,	-
+BDB	H6767	5	kieses	1	, );	-
+BDB	H6775	2	kieses	1	, ,	-
+BDB	H6798	2	irasirany	1	,,	-
+BDB	H6808	2	kieses	1	(, )	-
+BDB	H6814	2	irasirany	1	,,	-
+BDB	H6814	3	irasirany	1	,,	-
+BDB	H6815	3	kieses	1	, ,	-
+BDB	H6817	9	irasirany	1	, ).	SEFARIA_BDB::8ecd84b95a62e47d577640622f4555c8.json::sha256:a54a2e9a6b640503
+BDB	H6822	2	eldontetlen	1	;;	-
+BDB	H6843	3	kieses	1	,, ,	-
+BDB	H6848	3	kieses	1	, ,	-
+BDB	H6854	2	kieses	1	,, );	-
+BDB	H6866	2	eldontetlen	1	;;	-
+BDB	H6868	5	kieses	1	(,)	-
+BDB	H6877	2	irasirany	1	,);	-
+BDB	H6884	4	irasirany	1	,).	-
+BDB	H6884	9	irasirany	1	,).	-
+BDB	H6887	7	kieses	1	), ,	-
+BDB	H6903	4	kieses	2	,, | , ,	-
+BDB	H6912	2	kieses	1	, ,	-
+BDB	H6946	3	kieses	1	, ),	-
+BDB	H6949	2	kieses	1	, );	-
+BDB	H6963	29	irasirany	1	,).	-
+BDB	H6976	3	eldontetlen	1	,,	-
+BDB	H6979	2	irasirany	1	,)	-
+BDB	H6986	2	irasirany	1	,);	-
+BDB	H6991	2	irasirany	1	,);	-
+BDB	H7037	2	irasirany	1	,);	-
+BDB	H7037	3	irasirany	1	,).	-
+BDB	H7057	3	irasirany	1	,);	-
+BDB	H7069	2	kieses	1	(,)	-
+BDB	H7088	2	kieses	2	, , | , ,	-
+BDB	H7096	5	irasirany	1	,,	-
+BDB	H7097	9	irasirany	1	,).	-
+BDB	H7101	5	irasirany	1	,).	-
+BDB	H7114	4	irasirany	1	,,	-
+BDB	H7114	9	irasirany	1	,,	-
+BDB	H7121	15	irasirany	1	,)	-
+BDB	H7126	2	kieses	2	, , | ,,	-
+BDB	H7139	2	kieses	1	, ,	-
+BDB	H7140	5	irasirany	1	,,	-
+BDB	H7149	2	irasirany	1	,,	-
+BDB	H7159	2	kieses	1	, ,	-
+BDB	H7159	5	kieses	1	, ,	-
+BDB	H7189	5	irasirany	1	,,	-
+BDB	H7200	4	irasirany	1	,,	-
+BDB	H7200	7	irasirany	1	,);	-
+BDB	H7200	20	eldontetlen	1	,,	-
+BDB	H7218	2	kieses	1	), ,	-
+BDB	H7227	17	irasirany	1	,).	-
+BDB	H7231	2	irasirany	1	,,	-
+BDB	H7235	2	kieses	1	; , ,	-
+BDB	H7235	25	irasirany	1	,,	-
+BDB	H7301	2	kieses	1	, );	-
+BDB	H7301	3	irasirany	1	,);	-
+BDB	H7301	7	irasirany	1	,);	-
+BDB	H7304	2	kieses	1	), ,	-
+BDB	H7307	10	irasirany	1	,)	-
+BDB	H7307	40	irasirany	1	,):	-
+BDB	H7307	43	irasirany	1	,,	-
+BDB	H7307	47	irasirany	1	,).	-
+BDB	H7310	4	kieses	1	, ,	-
+BDB	H7311	36	irasirany	1	,).	-
+BDB	H7312	3	irasirany	1	,);	-
+BDB	H7323	6	eldontetlen	1	,),	-
+BDB	H7350	4	eldontetlen	1	.,),	-
+BDB	H7350	10	irasirany	1	,).	-
+BDB	H7351	6	irasirany	1	,),	-
+BDB	H7353	2	irasirany	1	,),	-
+BDB	H7354	4	kieses	2	, , | , ,	-
+BDB	H7368	2	irasirany	1	,,	-
+BDB	H7370	2	kieses	1	, , ,	-
+BDB	H7372	3	kieses	1	, ,	-
+BDB	H7401	2	kieses	1	), ,	-
+BDB	H7416	2	kieses	1	,, ,	-
+BDB	H7416	3	irasirany	1	,,	-
+BDB	H7416	4	irasirany	1	,);	-
+BDB	H7420	2	irasirany	1	,,	-
+BDB	H7431	4	irasirany	1	,)	-
+BDB	H7442	7	irasirany	1	,),	-
+BDB	H7442	10	irasirany	2	,), | ,),	-
+BDB	H7442	12	irasirany	1	,),	-
+BDB	H7451	9	irasirany	1	,)	-
+BDB	H7453	4	eldontetlen	1	,,	-
+BDB	H7457	2	irasirany	1	,),	-
+BDB	H7458	3	irasirany	1	,,	-
+BDB	H7462	2	kieses	1	, ,	-
+BDB	H7477	2	kieses	1	, ,	-
+BDB	H7481	3	irasirany	1	,)	-
+BDB	H7493	2	kieses	1	, , (	-
+BDB	H7528	2	kieses	2	, , | , ,	-
+BDB	H7540	4	irasirany	1	,,	-
+BDB	H7548	2	irasirany	1	,).	-
+BDB	H7556	2	kieses	1	, ,	-
+BDB	H7565	3	eldontetlen	1	,)	-
+BDB	H7569	4	kieses	1	, ,	-
+BDB	H7585	7	eldontetlen	1	,);	-
+BDB	H7592	4	eldontetlen	1	,)	-
+BDB	H7592	7	irasirany	1	,).	-
+BDB	H7604	5	irasirany	1	,)	-
+BDB	H7604	8	irasirany	1	,),	-
+BDB	H7613	6	irasirany	1	, ),	SEFARIA_BDB::78e2fdfc5a6c8711143c989c1360cb53.json::sha256:52ad33b6362c5481
+BDB	H7617	2	kieses	1	, )	-
+BDB	H7618	2	irasirany	1	,).	-
+BDB	H7623	5	kieses	1	, ,	-
+BDB	H7639	5	irasirany	1	,).	-
+BDB	H7646	2	kieses	1	, ,	-
+BDB	H7651	3	kieses	1	,, ,	-
+BDB	H7679	2	kieses	1	,, ,	-
+BDB	H7683	2	irasirany	1	,);	-
+BDB	H7714	3	kieses	3	,, | ), , | ,, ,	-
+BDB	H7716	2	kieses	1	, ,	-
+BDB	H7716	3	irasirany	3	,), | ,, | ,),	-
+BDB	H7725	2	kieses	2	,, | , );	-
+BDB	H7725	25	irasirany	1	,),	-
+BDB	H7725	49	irasirany	1	,),	-
+BDB	H7731	7	eldontetlen	1	,).	-
+BDB	H7737	10	irasirany	1	,);	-
+BDB	H7760	12	irasirany	1	,),	-
+BDB	H7760	18	irasirany	1	,,	-
+BDB	H7762	2	kieses	1	, ,	-
+BDB	H7779	2	irasirany	1	,,	-
+BDB	H7779	5	kieses	1	, ,	-
+BDB	H7783	5	irasirany	1	,,	-
+BDB	H7785	5	irasirany	1	,).	-
+BDB	H7791	2	kieses	1	, );	-
+BDB	H7794	2	irasirany	1	,,	-
+BDB	H7812	2	irasirany	1	,);	-
+BDB	H7812	14	eldontetlen	1	,,	-
+BDB	H7819	5	irasirany	1	,,	-
+BDB	H7826	2	irasirany	1	,);	-
+BDB	H7827	2	irasirany	1	,,	-
+BDB	H7836	3	irasirany	1	,),	-
+BDB	H7854	4	irasirany	1	,,	-
+BDB	H7860	2	irasirany	1	,);	-
+BDB	H7880	5	kieses	1	(,)	-
+BDB	H7887	3	irasirany	1	,,	-
+BDB	H7896	9	eldontetlen	1	,,	-
+BDB	H7901	7	irasirany	1	,).	-
+BDB	H7904	2	irasirany	1	,).	-
+BDB	H7947	2	kieses	1	, ,	-
+BDB	H7948	3	kieses	1	, ,	-
+BDB	H7950	2	irasirany	1	,);	-
+BDB	H7965	8	irasirany	1	,)	-
+BDB	H7970	2	irasirany	1	,):	-
+BDB	H7971	2	kieses	1	, ,	-
+BDB	H7980	2	irasirany	1	,);	-
+BDB	H7988	2	kieses	1	, );	-
+BDB	H7992	2	irasirany	1	,,	-
+BDB	H8034	2	kieses	2	,, | ), , ,	-
+BDB	H8034	7	irasirany	1	,,	-
+BDB	H8040	3	kieses	2	, , | , ,	-
+BDB	H8053	3	kieses	1	, ,	-
+BDB	H8055	4	irasirany	1	,,	-
+BDB	H8083	3	kieses	1	,, ,	-
+BDB	H8085	2	kieses	1	, ,	-
+BDB	H8085	22	irasirany	2	,, | ,,	-
+BDB	H8104	3	irasirany	1	,,	-
+BDB	H8104	13	irasirany	1	,,	-
+BDB	H8120	3	irasirany	1	,,	-
+BDB	H8121	16	irasirany	1	,).	-
+BDB	H8130	2	kieses	1	, ,	-
+BDB	H8130	11	irasirany	1	,,	-
+BDB	H8138	2	kieses	1	,, ,	-
+BDB	H8145	4	irasirany	1	,).	-
+BDB	H8147	2	irasirany	1	,,	-
+BDB	H8149	3	kieses	1	()	-
+BDB	H8150	2	kieses	1	, );	-
+BDB	H8162	4	irasirany	1	,,	-
+BDB	H8164	2	irasirany	1	,).	-
+BDB	H8175	9	kieses	1	, ,	-
+BDB	H8179	10	irasirany	1	,),	-
+BDB	H8184	2	irasirany	1	,,	-
+BDB	H8199	9	irasirany	1	,),	-
+BDB	H8206	2	irasirany	1	,).	-
+BDB	H8233	2	irasirany	1	,).	-
+BDB	H8247	2	kieses	1	, , ,	-
+BDB	H8251	2	irasirany	1	,,	-
+BDB	H8252	4	irasirany	1	,).	-
+BDB	H8254	10	irasirany	1	,);	-
+BDB	H8256	2	eldontetlen	1	,,	-
+BDB	H8266	8	kieses	1	,, , ,	-
+BDB	H8270	2	kieses	1	, ,	-
+BDB	H8295	2	kieses	2	), , | , ,	-
+BDB	H8302	2	irasirany	1	,),	-
+BDB	H8308	2	irasirany	1	,);	-
+BDB	H8312	3	kieses	1	, , ,	-
+BDB	H8317	5	irasirany	2	,), | ,),	-
+BDB	H8318	3	irasirany	2	,), | ,),	-
+BDB	H8322	2	irasirany	2	,), | ,),	-
+BDB	H8337	14	irasirany	1	,).	-
+BDB	H8349	2	irasirany	1	,)	-
+BDB	H8354	2	irasirany	1	,,	-
+BDB	H8367	2	irasirany	1	,,	-
+BDB	H8372	2	irasirany	1	,),	-
+BDB	H8379	2	irasirany	1	,),	-
+BDB	H8398	2	irasirany	1	,,	-
+BDB	H8400	2	irasirany	1	,,	-
+BDB	H8401	2	kieses	1	, ,	-
+BDB	H8407	3	irasirany	1	,,	-
+BDB	H8415	8	irasirany	1	,).	-
+BDB	H8416	5	irasirany	1	,,	-
+BDB	H8432	2	irasirany	3	,, | ,, | ,,	-
+BDB	H8478	2	eldontetlen	1	,,	-
+BDB	H8478	8	irasirany	1	,)	-
+BDB	H8492	2	irasirany	1	,,	-
+BDB	H8500	3	kieses	1	, ,	-
+BDB	H8504	4	irasirany	1	,)	-
+BDB	H8504	6	irasirany	1	,),	-
+BDB	H8505	2	irasirany	1	,);	-
+BDB	H8505	6	irasirany	1	,);	-
+BDB	H8532	2	irasirany	1	,);	-
+BDB	H8539	2	kieses	1	, );	-
+BDB	H8555	6	eldontetlen	1	,).	-
+BDB	H8572	2	irasirany	1	,).	-
+BDB	H8591	4	irasirany	1	,).	-
+BDB	H8605	4	eldontetlen	1	,);	-
+BDB	H8610	2	irasirany	2	,, | ,);	-
+BDB	H8633	2	kieses	1	, );	-
+BDB	H8638	2	irasirany	1	,,	-
+BDB	H8649	4	irasirany	1	,),	-
+BDB	H8655	3	irasirany	2	,), | ,);	-
+BDB	H9000	21	eldontetlen	1	,),	-
+BDB	H9003	2	irasirany	1	,,	-
+BDB	H9003	6	irasirany	1	,),	-
+BDB	H9003	26	irasirany	5	,), | ,), | ,), | ,), | ,),	-
+BDB	H9003	40	irasirany	1	,);	-
+BDB	H9003	42	irasirany	1	,)	-
+BDB	H9004	6	irasirany	2	,). | ,,	-
+BDB	H9005	22	eldontetlen	1	,)	-
+BDB	H9005	33	irasirany	1	,,	-
+BDB	H9005	45	irasirany	1	,,	-
+BDB	H9005	47	irasirany	1	,,	-
+BDB	H9005	56	eldontetlen	1	,)	-
+BDB	H9008	11	irasirany	1	,,	-
+BDB	H9009	2	kieses	1	, ,	-
+BDB	H9009	11	irasirany	1	,,	-
+BDB	H9009	13	irasirany	1	,,	-
+BDB	H9009	16	irasirany	1	,):	-
+Thayer	G0086	sz2	eldontetlen	1	,,	-
+Thayer	G1941	sz7	kieses	1	());	-
+Thayer	G5590	sz5	kieses	1	.; ;	-
+Thayer	G5590	sz6	kieses	1	); );	-
+Thayer	G4151	sz5	kieses	1	, ). (	-
+Thayer	G4151	sz6	kieses	1	.; ;	-
+Thayer	G4151	sz13	kieses	3	); ; | .; ; | ; ();	-
+Thayer	G2532	sz13	kieses	1	; ;	-
+Thayer	G2532	sz15	eldontetlen	1	;)	-
+Thayer	G2532	sz32	kieses	1	; ;	-
+Thayer	G0846	sz18	kieses	1	( )	-
+Thayer	G4771	sz2	kieses	1	; ;	-
+Thayer	G1161	sz3	kieses	1	); ;	-
+Thayer	G3739	sz3	kieses	2	; ; | ; ;	-
+Thayer	G3739	sz7	kieses	1	); ;	-
+Thayer	G3739	sz9	kieses	1	; ;	-
+Thayer	G3739	sz12	kieses	1	(),	-
+Thayer	G3739	sz22	kieses	1	; ;	-
+Thayer	G3739	sz24	kieses	1	; ;	-
+Thayer	G0170	sz2	kieses	1	( );	-
+Thayer	G1135	sz3	kieses	1	(); ;	-
+Thayer	G1097	sz7	kieses	1	(); ;	-
+Thayer	G1097	sz8	kieses	1	( )	-
+Thayer	G1097	sz10	kieses	1	();	-
+Thayer	G1097	sz12	kieses	1	();	-
+Thayer	G1210	sz3	kieses	4	. (); | ; ; | (); | ; ;	-
+Thayer	G0895	sz2	kieses	1	( ),	-
+Thayer	G1510	sz5	kieses	2	(; ); | ; ;	-
+Thayer	G1510	sz7	kieses	1	); ;	-
+Thayer	G1510	sz9	kieses	4	) (), | ()); ( | ()); | ()).	-
+Thayer	G1510	sz21	kieses	1	); ;	-
+Thayer	G1510	sz35	kieses	2	; ; | ); ;	-
+Thayer	G1510	sz62	kieses	2	(); ( | ; ;	-
+Thayer	G1510	sz95	kieses	1	); ;	-
+Thayer	G1519	sz36	kieses	1	; ();	-
+Thayer	G3778	sz6	kieses	3	(); | ; ; | ); ;	-
+Thayer	G3778	sz9	kieses	2	; ; | ); ;	-
+Thayer	G3778	sz14	kieses	1	); ;	-
+Thayer	G3778	sz20	kieses	2	; ; | ; ;	-
+Thayer	G3754	sz14	kieses	1	(); .	-
+Thayer	G3361	sz8	kieses	1	; ;	-
+Thayer	G3361	sz31	kieses	1	.); ;	-
+Thayer	G3361	sz37	kieses	1	); ;	-
+Thayer	G2192	sz15	kieses	1	; ;	-
+Thayer	G2962	sz5	kieses	2	); ; | .); ;	-
+Thayer	G1096	sz3	kieses	2	; ); ; | ); ;	-
+Thayer	G1096	sz7	kieses	3	); ; | ; ; ( | ; ); (). (	-
+Thayer	G1096	sz8	kieses	1	();	-
+Thayer	G0575	sz17	kieses	1	(); ;	-
+Thayer	G0575	sz21	kieses	1	( )	-
+Thayer	G0575	sz27	kieses	1	; ();	-
+Thayer	G2064	sz2	kieses	1	(); ); ; (	-
+Thayer	G2064	sz5	kieses	4	); ; | (); ; ( | () (( | ; ;	-
+Thayer	G2064	sz6	kieses	1	; ;	-
+Thayer	G5101	sz9	kieses	1	, );	-
+Thayer	G4160	sz5	kieses	2	() | ()	-
+Thayer	G4160	sz19	kieses	1	); ;	-
+Thayer	G4160	sz22	kieses	1	();	-
+Thayer	G0444	sz18	kieses	1	); ;	-
+Thayer	G5547	sz3	kieses	4	(); | ( () | () | ; ;	-
+Thayer	G5547	sz6	kieses	4	); ; | (); | ); ; ( | ); ;	-
+Thayer	G5100	sz8	kieses	1	); ;	-
+Thayer	G5100	sz9	kieses	1	)); ; (	-
+Thayer	G3767	sz4	kieses	2	;) | ; ;	-
+Thayer	G3767	sz9	kieses	3	; ; | ); ; | ; ;	-
+Thayer	G1722	sz40	kieses	1	); ;	-
+Thayer	G2316	sz5	kieses	1	); ;	-
+Thayer	G2316	sz6	kieses	1	); ;	-
+Thayer	G3956	sz6	kieses	1	); ;	-
+Thayer	G3956	sz10	kieses	2	; ; | ();	-
+Thayer	G3956	sz13	kieses	2	)); ; | ; ;	-
+Thayer	G1537	sz4	kieses	2	); ; | ); ;	-
+Thayer	G1537	sz7	kieses	1	, ); ;	-
+Thayer	G1909	sz6	kieses	1	); ;	-
+Thayer	G1909	sz24	kieses	2	); ; | ); ;	-
+Thayer	G1909	sz36	kieses	1	; ;	-
+Thayer	G2443	sz8	kieses	1	); ;	-
+Thayer	G2443	sz14	kieses	2	); ; | ); ;	-
+Thayer	G5613	sz4	kieses	1	; ;	-
+Thayer	G5613	sz9	kieses	1	); ;	-
+Thayer	G5613	sz12	kieses	2	() ( | ); ;	-
+Thayer	G5613	sz17	kieses	2	); ; | ); ;	-
+Thayer	G5613	sz20	kieses	1	; ;	-
+Thayer	G5613	sz21	kieses	1	)); ,(),	-
+Thayer	G3756	sz3	kieses	1	; (),	-
+Thayer	G3004	sz2	kieses	5	:() | ; ); | (); | ; ; ( | ; ));	-
+Thayer	G3004	sz12	kieses	2	(); | ; ;	-
+Thayer	G3004	sz29	kieses	1	); ;	-
+Thayer	G3004	sz39	kieses	2	); ; | ); ;	-
+Thayer	G3004	sz43	kieses	1	); ;	-
+Thayer	G1063	sz22	kieses	1	); ;	-
+Thayer	G3326	sz20	kieses	1	; ;	-
+Thayer	G0191	sz2	kieses	2	; ; (); | ; ; (	-
+Thayer	G0191	sz15	kieses	1	); ;	-
+Thayer	G3962	sz14	kieses	1	();	-
+Thayer	G3962	sz15	kieses	1	();	-
+Thayer	G1325	sz2	eldontetlen	1	.;)	-
+Thayer	G1492	sz5	kieses	2	; ; | ); ;	-
+Thayer	G1492	sz7	kieses	1	; ;	-
+Thayer	G1492	sz9	kieses	1	(); () (	-
+Thayer	G2250	sz6	kieses	2	; ; | ; ;	-
+Thayer	G2250	sz7	kieses	1	());	-
+Thayer	G3762	sz4	kieses	2	); ; | .; ;	-
+Thayer	G5207	sz4	kieses	1	(),	-
+Thayer	G1437	sz18	kieses	2	); ; | ); ;	-
+Thayer	G1438	sz5	kieses	1	); ;	-
+Thayer	G2228	sz6	kieses	1	.); ;	-
+Thayer	G0080	sz6	kieses	1	; ;	-
+Thayer	G1520	sz4	kieses	2	(); | ); ;	-
+Thayer	G1520	sz7	kieses	1	();	-
+Thayer	G1520	sz9	kieses	1	); ;	-
+Thayer	G1520	sz10	kieses	2	; ; | ();	-
+Thayer	G1520	sz12	kieses	1	; ;	-
+Thayer	G4012	sz10	kieses	1	; ;	-
+Thayer	G1125	sz8	kieses	2	); ; | ); ;	-
+Thayer	G3056	sz6	kieses	1	); ;	-
+Thayer	G3056	sz7	kieses	1	, );	-
+Thayer	G2531	sz3	kieses	1	); ;	-
+Thayer	G2531	sz4	kieses	1	); ;	-
+Thayer	G1565	sz10	kieses	1	());	-
+Thayer	G3772	sz7	kieses	1	; ;	-
+Thayer	G1831	sz4	kieses	2	); ; | ); ;	-
+Thayer	G1093	sz4	kieses	1	); ;	-
+Thayer	G4100	sz5	kieses	11	); ,(), | ,(); | (); . | ; ,(); ; (); | (); | ; ; | ; (); | ; ; (); | ,(); | ); ; | ; ;	-
+Thayer	G3173	sz7	kieses	1	();	-
+Thayer	G1525	sz3	kieses	2	; ; | ; ;	-
+Thayer	G3748	sz3	kieses	1	); ;	-
+Thayer	G1410	sz3	kieses	1	; ;	-
+Thayer	G1410	sz4	kieses	1	); ;	-
+Thayer	G2309	sz6	kieses	1	); ;	-
+Thayer	G2400	sz2	kieses	1	; ;	-
+Thayer	G2453	sz4	kieses	1	, , .	-
+Thayer	G3551	sz4	kieses	4	(); | ; ; | () ( | ();	-
+Thayer	G3551	sz6	kieses	1	; ());	-
+Thayer	G3844	sz6	kieses	1	();	-
+Thayer	G3844	sz9	kieses	1	();	-
+Thayer	G3844	sz11	kieses	1	();	-
+Thayer	G3844	sz16	kieses	1	); ;	-
+Thayer	G3844	sz19	kieses	1	; ;	-
+Thayer	G2193	sz6	kieses	2	; ; | ; ;	-
+Thayer	G2193	sz12	kieses	1	; ;	-
+Thayer	G2193	sz13	kieses	1	); ;	-
+Thayer	G2889	sz5	kieses	1	; ;	-
+Thayer	G2889	sz7	kieses	1	; ;	-
+Thayer	G2889	sz8	kieses	1	( );	-
+Thayer	G0032	sz4	kieses	1	; ;	-
+Thayer	G2147	sz4	kieses	2	(); ; | ();	-
+Thayer	G2147	sz5	kieses	2	(), (); | ; ;	-
+Thayer	G4198	sz3	kieses	2	; ; | ; ;	-
+Thayer	G3761	sz5	kieses	1	); ;	-
+Thayer	G3793	sz3	kieses	3	; ; | ; ; | ; ;	-
+Thayer	G1484	sz5	kieses	1	();	-
+Thayer	G1391	sz4	kieses	1	; (); (	-
+Thayer	G0863	sz10	kieses	1	; ;	-
+Thayer	G0863	sz15	kieses	1	; ;	-
+Thayer	G5037	sz7	kieses	2	); ; | ); ;	-
+Thayer	G2564	sz7	kieses	2	); ; | ); ;	-
+Thayer	G5119	sz4	kieses	1	; ;	-
+Thayer	G5119	sz5	kieses	1	); ;	-
+Thayer	G0932	sz10	kieses	1	(;	-
+Thayer	G3367	sz9	kieses	1	.)); ;	-
+Thayer	G5485	sz4	kieses	2	.; (); | ,();	-
+Thayer	G2476	sz8	kieses	1	.)); ;	-
+Thayer	G4074	sz2	kieses	3	()); | :(); | ,();	-
+Thayer	G4561	sz7	kieses	1	.); ;	-
+Thayer	G5228	sz7	kieses	1	; ;	-
+Thayer	G5228	sz8	kieses	1	()	-
+Thayer	G4862	sz8	kieses	1	); ;	-
+Thayer	G4862	sz25	kieses	1	(,	-
+Thayer	G4983	sz5	kieses	1	.; ;	-
+Thayer	G4152	sz7	kieses	1	); (); ;	-
+Thayer	G1453	sz4	kieses	2	; ; | )); ;	-
+Thayer	G2992	sz3	kieses	1	); ;	-
+Thayer	G3860	sz2	kieses	1	; )	-
+Thayer	G3860	sz4	kieses	1	; ());	-
+Thayer	G0025	sz2	kieses	1	; ;	-
+Thayer	G0302	sz11	kieses	2	); ; | (); ;	-
+Thayer	G3568	sz5	kieses	1	); ;	-
+Thayer	G3568	sz8	kieses	1	; ;	-
+Thayer	G3825	sz7	kieses	1	; ;	-
+Thayer	G0649	sz5	kieses	1	); ; (	-
+Thayer	G4982	sz4	kieses	2	(); | ,();	-
+Thayer	G0142	sz7	kieses	1	; ;	-
+Thayer	G0142	sz14	kieses	1	:();	-
+Thayer	G2198	sz2	kieses	1	(,	-
+Thayer	G2222	sz6	kieses	2	; (); | ); ;	-
+Thayer	G3752	sz3	kieses	1	); ;	-
+Thayer	G0450	sz12	kieses	1	; (,	-
+Thayer	G0165	sz6	kieses	1	; ;	-
+Thayer	G1401	sz2	kieses	1	());	-
+Thayer	G2919	sz6	kieses	1	)); ;	-
+Thayer	G0565	sz4	kieses	1	();	-
+Thayer	G0565	sz5	kieses	2	; ; | ); ;	-
+Thayer	G1411	sz3	kieses	1	)); ;	-
+Thayer	G1411	sz4	kieses	1	; ();	-
+Thayer	G4459	sz8	eldontetlen	1	;),	-
+Thayer	G5620	sz4	kieses	1	); ;	-
+Thayer	G5620	sz6	kieses	2	; (); | ; ;	-
+Thayer	G0749	sz5	kieses	1	; ;	-
+Thayer	G2212	sz6	kieses	1	)); ;	-
+Thayer	G3306	sz7	kieses	3	(); ; | ); ; | ();	-
+Thayer	G3441	sz6	kieses	1	; ;	-
+Thayer	G0026	sz4	eldontetlen	1	,,	-
+Thayer	G0935	sz2	kieses	2	); ; | (; (	-
+Thayer	G2597	sz5	kieses	2	(); | ; ; ();	-
+Thayer	G2597	sz6	kieses	1	); ;	-
+Thayer	G3195	sz2	kieses	1	); ;	-
+Thayer	G3195	sz3	kieses	1	); ;	-
+Thayer	G3195	sz6	kieses	1	; ;	-
+Thayer	G3870	sz5	kieses	1	(); ;	-
+Thayer	G0225	sz10	kieses	3	; (); ; | ; ; | ; (); ;	-
+Thayer	G0225	sz11	kieses	1	.); ; ();	-
+Thayer	G3753	sz3	kieses	2	); ; | ; ;	-
+Thayer	G4334	sz3	kieses	1	; ;	-
+Thayer	G3650	sz2	kieses	1	); ;	-
+Thayer	G5217	sz4	kieses	6	); ; | ; ; | ; ; | ; ; | ; ; | ; ;	-
+Thayer	G5610	sz5	kieses	2	; ; | ); ;	-
+Thayer	G5610	sz6	kieses	4	); ; | ; ; | ; ; | ); ;	-
+Thayer	G4137	sz7	kieses	1	.; ;	-
+Thayer	G3598	sz7	kieses	1	();	-
+Thayer	G2570	sz4	kieses	1	); ;	-
+Thayer	G3788	sz2	kieses	1	()	-
+Thayer	G0240	sz2	eldontetlen	1	,,	-
+Thayer	G0129	sz4	kieses	2	.); ; | ); ;	-
+Thayer	G0129	sz7	kieses	1	()),	-
+Thayer	G0129	sz9	kieses	2	(, | .;)	-
+Thayer	G0129	sz11	kieses	1	; ();	-
+Thayer	G1799	sz8	kieses	1	); ;	-
+Thayer	G5330	sz2	kieses	1	:(),	-
+Thayer	G5087	sz6	kieses	2	); ; | ); ;	-
+Thayer	G1080	sz3	kieses	1	; ;	-
+Thayer	G5043	sz4	kieses	1	();	-
+Thayer	G5117	sz4	kieses	1	.; ;	-
+Thayer	G5399	sz4	kieses	3	); ; | )); ; | ); ;	-
+Thayer	G3123	sz5	kieses	1	); ;	-
+Thayer	G3123	sz9	kieses	1	); ;	-
+Thayer	G4098	sz4	kieses	2	,(); ( | (;	-
+Thayer	G5083	sz3	kieses	1	; ();	-
+Thayer	G5083	sz5	kieses	1	); ;	-
+Thayer	G0630	sz8	kieses	1	); ;	-
+Thayer	G3777	sz7	kieses	1	)); ;	-
+Thayer	G0757	sz6	kieses	1	; ));	-
+Thayer	G0455	sz2	kieses	1	); (); .	-
+Thayer	G0190	sz3	kieses	1	();	-
+Thayer	G0190	sz4	kieses	1	); ; (	-
+Thayer	G5463	sz3	kieses	1	. ();	-
+Thayer	G2098	sz6	kieses	3	; ; | (); (, | (,	-
+Thayer	G4383	sz4	kieses	3	(); ( | ; (); | ; ;	-
+Thayer	G4592	sz6	kieses	1	:();	-
+Thayer	G0746	sz5	kieses	1	() ((	-
+Thayer	G0746	sz6	kieses	1	; ; (	-
+Thayer	G0011	sz2	kieses	1	, ),	-
+Thayer	G1392	sz9	kieses	1	();	-
+Thayer	G0071	sz4	kieses	1	); ;	-
+Thayer	G0071	sz5	kieses	1	); ;	-
+Thayer	G0071	sz7	kieses	1	,();	-
+Thayer	G3780	sz4	kieses	1	); ;	-
+Thayer	G4487	sz5	kieses	1	(); ;	-
+Thayer	G5457	sz4	kieses	1	, (), (	-
+Thayer	G1122	sz4	kieses	1	); ;	-
+Thayer	G1785	sz6	kieses	1	); ;	-
+Thayer	G1380	sz3	kieses	3	; ; | ( ) | ;). (	-
+Thayer	G1854	sz7	kieses	1	; ();	-
+Thayer	G2307	sz4	kieses	1	; ;	-
+Thayer	G3624	sz7	kieses	1	.)); ;	-
+Thayer	G4102	sz5	kieses	2	)); ; | ; (); ;	-
+Thayer	G4102	sz7	kieses	1	); ;	-
+Thayer	G2980	sz7	kieses	3	); ; | .); ; | ; ;	-
+Thayer	G5456	sz3	kieses	1	; ;	-
+Thayer	G5456	sz4	kieses	7	; )); | ); ; | .); ; | ); ; | ; ; | ; ; | ( )	-
+Thayer	G0907	sz8	kieses	3	,(); | ; ; | ); ;	-
+Thayer	G0991	sz13	kieses	3	; ); | ; (); | , ,	-
+Thayer	G5342	sz13	kieses	1	); ;	-
+Thayer	G2590	sz3	kieses	1	();	-
+Thayer	G5225	sz4	kieses	1	; ;	-
+Thayer	G5225	sz5	kieses	1	.; ; ();	-
+Thayer	G4352	sz3	kieses	2	; (); | ); ;	-
+Thayer	G2235	sz2	kieses	1	(); (	-
+Thayer	G3708	sz4	kieses	3	(); ; | () | ()	-
+Thayer	G3708	sz5	kieses	3	(); | ); ; | ()	-
+Thayer	G5602	sz5	kieses	1	; ;	-
+Thayer	G1056	sz2	kieses	1	()),	-
+Thayer	G2784	sz4	kieses	5	(); ; | (); | ); ; | ); ; | ); ;	-
+Thayer	G5108	sz5	kieses	1	); ;	-
+Thayer	G5346	sz2	kieses	1	); ;	-
+Thayer	G0518	sz3	kieses	5	; (); | )); ; | ; ); | ; ; | ; );	-
+Thayer	G1320	sz4	kieses	1	(); ;	-
+Thayer	G1320	sz7	kieses	1	();	-
+Thayer	G3319	sz6	kieses	2	); ; | ); );	-
+Thayer	G4374	sz3	kieses	1	; ;	-
+Thayer	G4717	sz6	kieses	2	,(), | ; ;	-
+Thayer	G2334	sz3	kieses	1	; ();	-
+Thayer	G3037	sz2	kieses	3	:(); | ; ; | ); ;	-
+Thayer	G3089	sz3	kieses	1	(); (	-
+Thayer	G4864	sz6	kieses	2	; (); | ; ;	-
+Thayer	G5154	sz2	kieses	1	); ;	-
+Thayer	G0891	sz8	kieses	1	; ; (	-
+Thayer	G1680	sz4	kieses	1	; ()	-
+Thayer	G3704	sz7	kieses	2	() ( | ); ;	-
+Thayer	G3704	sz8	kieses	1	); ;	-
+Thayer	G1921	sz7	kieses	1	; ;	-
+Thayer	G5618	sz4	kieses	1	; ;	-
+Thayer	G2078	sz3	kieses	1	();	-
+Thayer	G2094	sz2	kieses	2	)); ; | ();	-
+Thayer	G2556	sz4	kieses	2	)); ; | .); ; (	-
+Thayer	G3641	sz2	kieses	1	); ;	-
+Thayer	G1100	sz4	kieses	2	(); | ();	-
+Thayer	G1448	sz4	kieses	2	; (); | ; ;	-
+Thayer	G1905	sz3	kieses	1	; ;	-
+Thayer	G2090	sz2	kieses	1	); ; (	-
+Thayer	G3850	sz4	kieses	3	; (); | ,(), | .; (); ,();	-
+Thayer	G4991	sz3	kieses	2	. (); | :();	-
+Thayer	G5532	sz3	kieses	1	; );	-
+Thayer	G1715	sz6	kieses	2	(); | ; ;	-
+Thayer	G0686	sz3	kieses	1	; (,	-
+Thayer	G1994	sz9	kieses	1	.; ;	-
+Thayer	G2730	sz4	kieses	1	; ;	-
+Thayer	G2730	sz6	kieses	1	.; ;	-
+Thayer	G3985	sz8	kieses	1	; (),	-
+Thayer	G4119	sz3	kieses	1	)); ;	-
+Thayer	G5438	sz5	kieses	1	); ;	-
+Thayer	G5438	sz6	kieses	1	, ).	-
+Thayer	G3854	sz2	kieses	2	(); ; | ); ;	-
+Thayer	G4226	sz5	kieses	1	; ;	-
+Thayer	G2347	sz2	kieses	1	. (); );	-
+Thayer	G2385	sz3	kieses	1	(); ;	-
+Thayer	G2385	sz5	kieses	1	; ;	-
+Thayer	G2537	sz4	kieses	1	; (),	-
+Thayer	G4052	sz6	kieses	1	); ;	-
+Thayer	G4253	sz4	kieses	1	; ;	-
+Thayer	G4690	sz4	kieses	3	; (); | ; ; | ; ;	-
+Thayer	G4905	sz4	kieses	1	); ; (	-
+Thayer	G5092	sz3	kieses	1	); ;	-
+Thayer	G0308	sz4	eldontetlen	1	;)	-
+Thayer	G0987	sz2	kieses	1	; ;	-
+Thayer	G1074	sz7	kieses	1	); ;	-
+Thayer	G2296	sz2	kieses	2	; ; | ; ;	-
+Thayer	G3404	sz2	kieses	2	; ; | ();	-
+Thayer	G3958	sz3	kieses	1	; ();	-
+Thayer	G4624	sz3	kieses	1	();	-
+Thayer	G0514	sz5	kieses	1	); (); ;	-
+Thayer	G3768	sz4	kieses	1	; ;	-
+Thayer	G3842	sz2	kieses	4	); ; | ; (); | ,(); | ; (); ; (	-
+Thayer	G4341	sz3	kieses	1	; ;	-
+Thayer	G5565	sz5	kieses	4	); ; | ); ; | (; | ; );	-
+Thayer	G0770	sz2	kieses	1	.; ;	-
+Thayer	G2007	sz4	kieses	3	)); ; | )); ; | ; ;	-
+Thayer	G2038	sz2	kieses	1	; ();	-
+Thayer	G2038	sz8	kieses	1	( )	-
+Thayer	G2799	sz3	kieses	2	. (); | ; ;	-
+Thayer	G3618	sz3	kieses	1	; ;	-
+Thayer	G5281	sz4	kieses	1	. (); (); (); (	-
+Thayer	G5455	sz5	kieses	2	); ; | ();	-
+Thayer	G1228	sz2	kieses	3	( ), | ; ; | ); ;	-
+Thayer	G1014	sz3	kieses	2	; ; | , ); (	-
+Thayer	G3709	sz2	kieses	1	; ;	-
+Thayer	G5426	sz4	kieses	1	.; ;	-
+Thayer	G3483	sz2	kieses	1	(); ;	-
+Thayer	G3694	sz5	kieses	1	); ;	-
+Thayer	G4221	sz4	kieses	1	( ),	-
+Thayer	G3144	sz6	kieses	2	; ; | ; ; (	-
+Thayer	G4434	sz4	kieses	1	; ;	-
+Thayer	G1242	sz4	kieses	1	()).	-
+Thayer	G1832	sz3	kieses	1	; ;	-
+Thayer	G2501	sz7	kieses	2	; ; | (); .	-
+Thayer	G4128	sz4	kieses	3	); ); ; | (); ; ( | ); ;	-
+Thayer	G5376	sz4	kieses	1	();	-
+Thayer	G0975	sz2	kieses	1	; ;	-
+Thayer	G1107	sz3	kieses	1	); ;	-
+Thayer	G4133	sz3	kieses	1	; ;	-
+Thayer	G1322	sz3	kieses	1	. (); ;	-
+Thayer	G1893	sz4	kieses	1	); ;	-
+Thayer	G2390	sz2	kieses	1	().	-
+Thayer	G2409	sz3	kieses	1	), (); ,	-
+Thayer	G4395	sz2	kieses	2	. (); | ; );	-
+Thayer	G4893	sz4	kieses	1	; ;	-
+Thayer	G5443	sz4	kieses	2	. (); | ; ; ();	-
+Thayer	G3668	sz2	kieses	3	; ; | ); ; | ; ;	-
+Thayer	G5055	sz3	kieses	1	; ;	-
+Thayer	G2008	sz6	kieses	3	(); | ; ; | ; ;	-
+Thayer	G2378	sz3	kieses	1	:(); ();	-
+Thayer	G2480	sz8	kieses	1	; ();	-
+Thayer	G3403	sz2	kieses	1	; ();	-
+Thayer	G4453	sz2	kieses	2	(); | ; ;	-
+Thayer	G5384	sz5	kieses	1	; ;	-
+Thayer	G2749	sz3	kieses	1	.; ;	-
+Thayer	G4159	sz4	kieses	1	; ;	-
+Thayer	G4159	sz5	kieses	1	(); .	-
+Thayer	G4716	sz6	kieses	1	); ;	-
+Thayer	G0228	sz7	kieses	1	. ();	-
+Thayer	G0321	sz2	kieses	1	:();	-
+Thayer	G2396	sz3	kieses	1	(); (	-
+Thayer	G2753	sz2	kieses	1	; ;	-
+Thayer	G4016	sz4	kieses	1	; ;	-
+Thayer	G0093	sz7	kieses	1	();	-
+Thayer	G0537	sz2	kieses	1	; ;	-
+Thayer	G0772	sz5	kieses	1	; ;	-
+Thayer	G2641	sz5	kieses	1	(); ;	-
+Thayer	G0792	sz2	kieses	1	); ;	-
+Thayer	G2106	sz4	kieses	1	; ;	-
+Thayer	G2840	sz6	kieses	1	. ); ;	-
+Thayer	G3816	sz4	kieses	1	; () (	-
+Thayer	G4990	sz2	kieses	1	; ;	-
+Thayer	G0290	sz2	kieses	1	();	-
+Thayer	G1588	sz4	kieses	1	); ;	-
+Thayer	G2836	sz6	kieses	1	();	-
+Thayer	G0908	sz4	kieses	1	; ();	-
+Thayer	G1360	sz3	kieses	1	; ;	-
+Thayer	G1360	sz4	kieses	1	.; ;	-
+Thayer	G0203	sz4	kieses	1	; ;	-
+Thayer	G2268	sz2	kieses	1	)); ;	-
+Thayer	G4127	sz4	kieses	1	,();	-
+Thayer	G5057	sz4	kieses	2	.; ; | .; ();	-
+Thayer	G5312	sz2	kieses	1	; ;	-
+Thayer	G5616	sz4	kieses	1	); ;	-
+Thayer	G0345	sz2	kieses	2	; ; | ); ;	-
+Thayer	G1118	sz2	kieses	2	; (); ; | ; ();	-
+Thayer	G1883	sz7	kieses	2	,(); | ; ;	-
+Thayer	G1883	sz8	kieses	1	();	-
+Thayer	G3522	sz2	kieses	2	); ; | ,();	-
+Thayer	G4762	sz2	kieses	2	); ; | () (	-
+Thayer	G5088	sz2	kieses	1	)); ;	-
+Thayer	G5273	sz5	kieses	1	; ;	-
+Thayer	G0544	sz3	kieses	1	.); ;	-
+Thayer	G1199	sz2	kieses	1	();	-
+Thayer	G3625	sz6	kieses	1	); ;	-
+Thayer	G3666	sz4	kieses	1	)); ;	-
+Thayer	G1646	sz2	kieses	1	); ;	-
+Thayer	G3586	sz3	kieses	1	); ;	-
+Thayer	G3619	sz3	kieses	1	); ;	-
+Thayer	G4138	sz3	kieses	1	))); ;	-
+Thayer	G4138	sz4	kieses	1	; ();	-
+Thayer	G4139	sz4	kieses	1	; ();	-
+Thayer	G0988	sz4	kieses	1	); ;	-
+Thayer	G1198	sz2	kieses	1	; ;	-
+Thayer	G1299	sz2	kieses	1	(;	-
+Thayer	G1937	sz2	kieses	1	); ;	-
+Thayer	G2560	sz3	kieses	1	); ; (	-
+Thayer	G2718	sz2	kieses	1	; ;	-
+Thayer	G3570	sz3	kieses	1	() (	-
+Thayer	G3570	sz4	kieses	1	); ;	-
+Thayer	G0520	sz2	kieses	1	); ;	-
+Thayer	G1540	sz2	kieses	1	); ;	-
+Thayer	G3933	sz3	kieses	1	() (	-
+Thayer	G4697	sz2	kieses	2	.; ; | ; ;	-
+Thayer	G1110	sz2	kieses	1	; ;	-
+Thayer	G2806	sz2	kieses	1	; ();	-
+Thayer	G3798	sz4	kieses	1	; ;	-
+Thayer	G3855	sz2	kieses	1	( ),	-
+Thayer	G3855	sz9	kieses	1	.; ;	-
+Thayer	G4461	sz2	kieses	1	; ;	-
+Thayer	G5560	sz2	kieses	1	.; ;	-
+Thayer	G0303	sz4	kieses	1	; ); (	-
+Thayer	G2081	sz2	eldontetlen	1	;)	-
+Thayer	G2592	sz2	kieses	1	( ),	-
+Thayer	G2936	sz2	kieses	1	)); ;	-
+Thayer	G3088	sz2	kieses	1	); ;	-
+Thayer	G3113	sz2	kieses	1	); ;	-
+Thayer	G3811	sz7	kieses	1	,();	-
+Thayer	G4286	sz3	kieses	1	()),	-
+Thayer	G5461	sz7	kieses	1	(;	-
+Thayer	G1256	sz4	kieses	2	(); | .; ();	-
+Thayer	G1654	sz3	kieses	1	( )	-
+Thayer	G2165	sz2	kieses	1	(); );	-
+Thayer	G2586	sz2	kieses	1	().	-
+Thayer	G2602	sz4	kieses	1	); ;	-
+Thayer	G2199	sz2	kieses	1	; ;	-
+Thayer	G3554	sz2	kieses	2	(); | ; ;	-
+Thayer	G3705	sz2	kieses	1	); ;	-
+Thayer	G4097	sz2	kieses	1	();	-
+Thayer	G0406	sz2	kieses	1	; ;	-
+Thayer	G0618	sz4	kieses	1	); ;	-
+Thayer	G0963	sz3	kieses	1	); ;	-
+Thayer	G2549	sz4	kieses	1	)); ;	-
+Thayer	G2549	sz5	kieses	1	(); ;	-
+Thayer	G2609	sz2	kieses	1	; ;	-
+Thayer	G2768	sz4	kieses	1	; ;	-
+Thayer	G3996	sz3	kieses	1	(); ;	-
+Thayer	G4135	sz5	kieses	1	( )	-
+Thayer	G4165	sz4	kieses	1	(); ,	-
+Thayer	G4540	sz4	kieses	1	; ;	-
+Thayer	G4773	sz2	kieses	1	(); ;	-
+Thayer	G4970	sz2	eldontetlen	1	;),	-
+Thayer	G5177	sz7	kieses	1	; ;	-
+Thayer	G0315	sz2	kieses	1	); ;	-
+Thayer	G0654	sz4	kieses	1	(), (),	-
+Thayer	G1271	sz3	kieses	1	.; ;	-
+Thayer	G1304	sz2	kieses	1	.); ; (	-
+Thayer	G1782	sz2	kieses	1	; ;	-
+Thayer	G1807	sz2	kieses	1	); ;	-
+Thayer	G2348	sz2	kieses	1	); ;	-
+Thayer	G2445	sz2	kieses	1	( ).	-
+Thayer	G3495	sz2	kieses	1	), );	-
+Thayer	G3841	sz2	kieses	1	( )	-
+Thayer	G3843	sz4	kieses	1	; ;	-
+Thayer	G3925	sz7	kieses	1	( );	-
+Thayer	G0076	sz2	kieses	1	, ),	-
+Thayer	G1996	sz5	kieses	1	();	-
+Thayer	G2117	sz4	kieses	1	; ()).	-
+Thayer	G2805	sz2	kieses	1	; ();	-
+Thayer	G4236	sz2	kieses	2	); ; | ); ;	-
+Thayer	G4541	sz2	kieses	1	( ),	-
+Thayer	G4623	sz2	kieses	1	; ;	-
+Thayer	G5303	sz4	kieses	1	();	-
+Thayer	G0347	sz4	kieses	1	); ;	-
+Thayer	G1590	sz5	kieses	1	.; ;	-
+Thayer	G2572	sz2	eldontetlen	1	;)	-
+Thayer	G3135	sz2	kieses	1	:(); (	-
+Thayer	G3710	sz2	kieses	1	( )	-
+Thayer	G4779	sz2	kieses	1	); ;	-
+Thayer	G4876	sz2	kieses	1	); ;	-
+Thayer	G5034	sz2	kieses	1	; ();	-
+Thayer	G5270	sz2	kieses	1	();	-
+Thayer	G5480	sz3	kieses	1	( )	-
+Thayer	G0217	sz4	eldontetlen	1	;)	-
+Thayer	G1382	sz2	eldontetlen	1	;);	-
+Thayer	G2052	sz2	kieses	1	() (	-
+Thayer	G2066	sz2	kieses	1	; ;	-
+Thayer	G2303	sz2	kieses	1	; (); . (	-
+Thayer	G3418	sz5	kieses	1	; ; (	-
+Thayer	G4006	sz2	kieses	1	( ),	-
+Thayer	G0002	sz2	kieses	1	( )	-
+Thayer	G0256	sz2	eldontetlen	1	),,	-
+Thayer	G0946	sz4	kieses	1	(); ();	-
+Thayer	G1120	sz2	kieses	1	; ;	-
+Thayer	G1719	sz2	kieses	1	.); ;	-
+Thayer	G2882	sz2	kieses	1	( ).	-
+Thayer	G3770	sz3	kieses	1	; ;	-
+Thayer	G4013	sz6	kieses	2	( ) | ; ;	-
+Thayer	G4448	sz4	kieses	1	; ()).	-
+Thayer	G4841	sz2	kieses	1	( )	-
+Thayer	G4930	sz2	kieses	1	; ;	-
+Thayer	G0223	sz2	eldontetlen	1	),,	-
+Thayer	G1440	sz2	kieses	1	; ;	-
+Thayer	G2207	sz3	kieses	1	( )	-
+Thayer	G2421	sz2	kieses	1	.; ):	-
+Thayer	G2759	sz4	kieses	1	.; ;	-
+Thayer	G2993	sz2	kieses	1	. ( ).	-
+Thayer	G3110	sz2	kieses	1	; ;	-
+Thayer	G3795	sz2	kieses	1	( )	-
+Thayer	G3822	sz3	kieses	1	();	-
+Thayer	G4339	sz4	kieses	2	(); | ; (); (), ()),	-
+Thayer	G4456	sz2	kieses	1	( ),	-
+Thayer	G4797	sz2	kieses	2	() | ()	-
+Thayer	G5156	sz2	kieses	1	(); ,	-
+Thayer	G5328	sz2	kieses	1	; ;	-
+Thayer	G5389	sz2	kieses	1	( ),	-
+Thayer	G0001	sz3	kieses	1	(,	-
+Thayer	G0006	sz2	kieses	1	, ),	-
+Thayer	G0425	sz2	kieses	1	(); . (	-
+Thayer	G1011	sz6	kieses	1	.); ;	-
+Thayer	G1723	sz2	kieses	1	();	-
+Thayer	G2625	sz2	kieses	1	; ;	-
+Thayer	G2655	sz2	kieses	1	();	-
+Thayer	G2814	sz2	kieses	1	( ),	-
+Thayer	G3001	sz2	kieses	1	();	-
+Thayer	G3396	sz2	kieses	1	.; ;	-
+Thayer	G3639	sz2	eldontetlen	1	,)	-
+Thayer	G3888	sz2	kieses	1	(); ;	-
+Thayer	G4235	sz2	kieses	1	; ;	-
+Thayer	G4526	sz3	kieses	1	( ;	-
+Thayer	G5375	sz2	kieses	1	); ;	-
+Thayer	G0007	sz2	kieses	1	.), ),	-
+Thayer	G0138	sz2	eldontetlen	1	.;)	-
+Thayer	G0244	sz2	eldontetlen	1	.),,	-
+Thayer	G0294	sz2	kieses	1	; (); ;	-
+Thayer	G1634	sz2	kieses	1	( ),	-
+Thayer	G2059	sz4	kieses	2	() | , (); ;	-
+Thayer	G2392	sz2	kieses	2	( )), | ( ),	-
+Thayer	G2408	sz2	kieses	1	( ).	-
+Thayer	G2535	sz2	kieses	1	, ,	-
+Thayer	G3430	sz2	kieses	1	( ),	-
+Thayer	G4177	sz4	kieses	1	().	-
+Thayer	G4879	sz2	kieses	1	( )	-
+Thayer	G5063	sz2	kieses	1	(,	-
+Thayer	G5496	sz2	kieses	1	( ),	-
+Thayer	G0060	sz4	eldontetlen	1	;)	-
+Thayer	G0121	sz2	eldontetlen	1	)),, (	-
+Thayer	G0222	sz2	eldontetlen	1	,,	-
+Thayer	G0298	sz2	eldontetlen	1	;)	-
+Thayer	G0528	sz2	kieses	1	; ;	-
+Thayer	G0822	sz2	kieses	1	, )),	-
+Thayer	G0920	sz2	kieses	1	();	-
+Thayer	G1028	sz2	kieses	1	(,	-
+Thayer	G1315	sz2	kieses	1	( ),	-
+Thayer	G1403	sz2	kieses	1	. (); ;	-
+Thayer	G1456	sz2	kieses	1	( )	-
+Thayer	G1482	sz5	kieses	1	; ;	-
+Thayer	G1516	sz3	kieses	1	( ).	-
+Thayer	G1751	sz2	eldontetlen	1	;)	-
+Thayer	G1876	sz2	kieses	1	( ),	-
+Thayer	G1986	sz2	kieses	1	( )	-
+Thayer	G2072	sz2	kieses	1	( )	-
+Thayer	G2155	sz2	kieses	1	( ),	-
+Thayer	G2790	sz2	kieses	1	( )	-
+Thayer	G2874	sz2	kieses	1	; (). (	-
+Thayer	G3523	sz2	kieses	1	( ),	-
+Thayer	G3613	sz2	kieses	1	( )	-
+Thayer	G3630	sz2	kieses	1	( )	-
+Thayer	G3893	sz2	kieses	1	; (); ();	-
+Thayer	G4426	sz2	kieses	1	( ),	-
+Thayer	G4433	sz2	kieses	1	(;	-
+Thayer	G4608	sz2	kieses	1	(); ,	-
+Thayer	G4656	sz2	kieses	1	; ;	-
+Thayer	G4840	sz2	kieses	1	( ),	-
+Thayer	G4929	sz4	kieses	1	; ;	-
+Thayer	G5232	sz2	kieses	1	( ),	-
+Thayer	G5267	sz2	kieses	1	( ),	-
+Thayer	G5359	sz2	kieses	1	, ,	-
+Thayer	G5365	sz2	kieses	1	( )	-
+Thayer	G5558	sz2	kieses	1	, ,	-
+Thayer	G0008	sz2	kieses	1	, ),	-
+Thayer	G0098	sz2	eldontetlen	1	,,	-
+Thayer	G0099	sz2	eldontetlen	1	.),,	-
+Thayer	G0122	sz2	eldontetlen	1	),, (	-
+Thayer	G0140	sz2	kieses	1	( )	-
+Thayer	G0252	sz2	eldontetlen	1	,,	-
+Thayer	G0291	sz2	eldontetlen	1	),,	-
+Thayer	G0340	sz2	kieses	1	(),	-
+Thayer	G0366	sz2	kieses	1	( )	-
+Thayer	G0404	sz2	eldontetlen	1	.,)	-
+Thayer	G0434	sz2	kieses	1	( )	-
+Thayer	G0541	sz2	kieses	1	():	-
+Thayer	G0675	sz2	kieses	1	, ,	-
+Thayer	G0969	sz2	kieses	1	()).	-
+Thayer	G1031	sz2	kieses	1	( ))	-
+Thayer	G1032	sz3	kieses	1	( )	-
+Thayer	G1048	sz2	kieses	1	( )	-
+Thayer	G1091	sz2	kieses	1	();	-
+Thayer	G1455	sz2	kieses	1	(); .)	-
+Thayer	G1639	sz2	kieses	1	, ,	-
+Thayer	G1819	sz2	kieses	1	( ),	-
+Thayer	G2016	sz2	kieses	1	();	-
+Thayer	G2182	sz2	kieses	1	( )	-
+Thayer	G2947	sz2	kieses	1	(,	-
+Thayer	G3323	sz2	kieses	1	(); .	-
+Thayer	G3482	sz2	kieses	2	(); . | ()	-
+Thayer	G3831	sz4	kieses	1	(); ;	-
+Thayer	G4485	sz3	kieses	1	( ),	-
+Thayer	G4926	sz2	kieses	1	( )	-
+Thayer	G5116	sz2	kieses	1	();	-
+Thayer	G5433	sz2	kieses	1	( )	-
+Thayer	G5489	sz2	kieses	2	( ) | ( )	-
+Thayer	G0534	sz2	kieses	1	; ;	-
+Thayer	G0567	sz6	kieses	1	( )	-
+Thayer	G0567	sz7	kieses	1	); ;	-
+Thayer	G1399	sz2	kieses	1	());	-
+Thayer	G1400	sz2	kieses	1	());	-
+Thayer	G2251	sz2	kieses	1	.); ;	-
+Thayer	G2504	sz4	kieses	2	.); ; | ();	-
+Thayer	G2802	sz4	kieses	1	( )	-
+Thayer	G2909	sz2	kieses	1	); ;	-
+Thayer	G3588	sz18	kieses	2	, ), | .); ;	-
+Thayer	G3588	sz19	kieses	1	); ;	-
+Thayer	G3588	sz26	kieses	3	); ; | (), | , ,	-
+Thayer	G3588	sz30	kieses	1	; ;	-
+Thayer	G3588	sz34	eldontetlen	1	;);	-
+Thayer	G1223	sz9	kieses	1	; ;	-
+Thayer	G1223	sz15	kieses	2	); ; | ; ;	-
+Thayer	G1487	sz5	kieses	3	); ; | (); | ; ;	-
+Thayer	G1487	sz46	kieses	2	; ; | ()),	-
+Thayer	G4183	sz6	kieses	1	)); ;	-
+Thayer	G2983	sz4	kieses	1	; ;	-
+Thayer	G2983	sz16	kieses	1	();	-
+Thayer	G0611	sz6	kieses	2	(); | ), ,	-
+Thayer	G0611	sz8	kieses	1	; ;	-
+Thayer	G2264	sz6	kieses	1	.,(),	-
+Thayer	G1247	sz4	kieses	1	( )	-
+Thayer	G0846	sz5	kieses	1	; ;	-
+Thayer	G2398	sz4	kieses	1	; ;	-
+Thayer	G3004	sz35	kieses	1	(); ,	-
+Thayer	G3004	sz36	kieses	2	; ); | ();	-
+Thayer	G3686	sz10	kieses	1	; ;	-
+Thayer	G3767	sz3	kieses	1	, ,	-
+Thayer	G4314	sz5	kieses	2	)); ; | )); ;	-
+Thayer	G4314	sz15	eldontetlen	1	,),	-
+Thayer	G4396	sz8	kieses	1	); ;	-
+Thayer	G5259	sz6	kieses	1	; ;	-

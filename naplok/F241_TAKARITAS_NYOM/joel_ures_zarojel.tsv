@@ -1,0 +1,15 @@
+# scope=Thayer angol szakaszok, üres zárójel a Jóel 2:28-32 után | forras=adat/thayer_szakaszok.tsv, adat/forditasok.tsv, konkordancia/Karoli_versmegfeleltetes.tsv | ts=2026-12-25
+# állapot: átadva a B listának (claude/f241-ki23-4-szal); innen nem íródik be
+strong	szakasz	hely	heber_szam	angol_regi	magyar_regi
+G0129	sz7	Jóel 2:31	3:4	Joe 2:31 ()	Jóel 2:31 ()
+G1399	sz2	Jóel 2:29	3:2	Joe 2:29 ()	Jóel 2:29-ből ()
+G1400	sz2	Jóel 2:29	3:2	Joe 2:29 ()	Jóel 2:29-ből ()
+G1401	sz2	Jóel 2:29	3:2	Joe 2:29 ()	Jóel 2:29-ből ()
+G1510	sz9	Jóel 2:28	3:1	Joe 2:28 ()	Jóel 2:28-ból ()
+G1510	sz9	Jóel 2:32	3:5	Joe 2:32 ()	Jóel 2:32-ből ()
+G1565	sz10	Jóel 2:29	3:2	Joe 2:29 ()	Jóel 2:29-ből ()
+G1941	sz7	Jóel 2:32	3:5	Joe 2:32 ()	Jóel 2:32-ből ()
+G2016	sz2	Jóel 2:31	3:4	Joe 2:31 ()	Jóel 2:31-ből ()
+G2250	sz7	Jóel 2:31	3:4	Joe 2:31 ()	Jóel 2:31 ()
+G2586	sz2	Jóel 2:30	3:3	Joe 2:30 ()	Jóel 2:30 nyomán ()
+G4982	sz4	Jóel 2:32	3:5	Joe 2:32 ()	Jóel 2:32 ()

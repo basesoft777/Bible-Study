@@ -20,6 +20,9 @@ NAPLO_OSZLOPOK = ('b_id', 'utvonal', 'sha256')
 
 # A szövegdarabok forrásnyoma a lap mellett (`<ID>_nyom.tsv`, F266): a lap bájtjába nem számít.
 NYOM_FAJLNEV = '%s_nyom.tsv'
+# amit a szótári idézetek írásjel-takarítása törölt (F241); a lap szövegét nem érinti
+TAKARITAS_FAJLNEV = '%s_takaritas.tsv'
+TAKARITAS_OSZLOPOK = ('strong', 'szotar', 'szakasz', 'ok', 'torolt', 'maradt', 'elotte', 'utana')
 
 # A dátum környezeti változója (YYYY-MM-DD); nélküle a `ts=` a bemenetek hash-éből képződik (GK-29).
 DATUM_VALTOZO = 'PARDES_DATUM'
