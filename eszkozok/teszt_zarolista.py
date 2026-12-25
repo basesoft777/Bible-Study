@@ -377,10 +377,15 @@ class Egyseg(unittest.TestCase):
     def test_olvaso_ertekel(self):
         f = lambda *a: Z.olvaso_ertekel(*a)[0]  # noqa: E731
         self.assertEqual(f(0, 'vizsgált szócikk: 3\nromlott hely: 0'), Z.ATMENT)
-        self.assertEqual(f(0, 'x; romló hely: en 0, hu 0; besorolás nélkül: 0'), Z.ATMENT)
-        self.assertEqual(f(0, 'x; romló hely: en 0, hu 14; besorolás nélkül: 0'), Z.BUKOTT)
-        self.assertEqual(f(0, 'x; romló hely: en 0, hu 0; besorolás nélkül: 36'), Z.BUKOTT)
-        self.assertEqual(f(1, 'romlott hely: 0'), Z.BUKOTT)
+        self.assertEqual(f(0, 'vizsgált cella: 9\nx; romló hely: en 0, hu 0; besorolás nélkül: 0'), Z.ATMENT)
+        # U4: a mért darabszám kötelező, sor közben is, rétegenként is; két blokk nélküli fa nem mérés
+        self.assertEqual(f(0, 'megváltozott cella: 0\nromlott hely: 0'), Z.NEM_MERHETO)
+        self.assertEqual(f(0, 'lsj_olvaso           vizsgált    907, eltérő      9\nkh  vizsgált 5, eltérő 0\nromlott hely: 0'), Z.ATMENT)
+        self.assertEqual(f(0, 'lsj_olvaso           vizsgált    907, eltérő      9\nkh  vizsgált 0, eltérő 0\nromlott hely: 0'), Z.NEM_MERHETO)
+        self.assertEqual(f(0, '\n'.join(Z.bdb_itelet({'H1': None, 'H2': None}, {'H1': None, 'H2': None}, lambda *a: [])[0])), Z.NEM_MERHETO)
+        self.assertEqual(f(0, 'vizsgált cella: 9\nx; romló hely: en 0, hu 14; besorolás nélkül: 0'), Z.BUKOTT)
+        self.assertEqual(f(0, 'vizsgált cella: 9\nx; romló hely: en 0, hu 0; besorolás nélkül: 36'), Z.BUKOTT)
+        self.assertEqual(f(1, 'vizsgált hely: 5\nromlott hely: 0'), Z.BUKOTT)
         self.assertEqual(f(0, 'kész'), Z.NEM_MERHETO)
         self.assertEqual(f(0, 'vizsgált szócikk: 0\nromlott hely: 0'), Z.NEM_MERHETO)
 

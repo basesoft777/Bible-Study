@@ -681,9 +681,11 @@ def olvaso_ertekel(kod, ki):
         return NEM_MERHETO, 'nincs „romlott hely” szám: ' + utolso(ki), jelek
     n = sum(map(int, szamok))
     nyers = sum(int(x) for x in re.findall(r'besorolás nélkül: (\d+)', ki))
-    vizsgalt = re.findall(r'(?m)^vizsgált[^\d\n]*(\d+)', ki)
-    if vizsgalt and not any(int(x) for x in vizsgalt):
-        return NEM_MERHETO, '0 vizsgált hely', jelek
+    vizsgalt = [int(x) for x in re.findall(r'\bvizsgált\b[^\d\n]*(\d+)', ki)]
+    if not vizsgalt:
+        return NEM_MERHETO, 'az összevető nem írja ki, hány helyet vizsgált', jelek
+    if not all(vizsgalt):               # egy üres réteg is nem mért réteg
+        return NEM_MERHETO, '0 vizsgált hely%s' % (' (%d rétegből %d)' % (len(vizsgalt), vizsgalt.count(0)) if len(vizsgalt) > 1 else ''), jelek
     megj = 'romlott hely: %d%s%s' % (n, ', besorolatlan: %d' % nyers if nyers else '', ', kód %d' % kod if kod else '')
     return ATMENT if n == 0 and nyers == 0 and kod == 0 else BUKOTT, megj, jelek
 
@@ -767,9 +769,10 @@ def bdb_kinyer(gyoker, meres_mappa):
 
 def bdb_itelet(regi, uj, romlott):
     """(a kiírandó sorok, romlott hely, megjelenítési hiba) a két kinyerésből; `romlott`: (strong, regi, uj) -> okok."""
-    sorok, n, hiba, elter = [], 0, 0, 0
+    sorok, n, hiba, elter, ures = [], 0, 0, 0, 0
     for s in sorted(set(regi) | set(uj)):
         a, b = regi.get(s), uj.get(s)
+        ures += a is None and b is None         # egyik fán sincs blokkja: nem vizsgált szócikk
         kiv = [(nev, x['kivetel']) for nev, x in (('előtte', a), ('utána', b)) if x and 'kivetel' in x]
         if kiv:
             hiba += 1
@@ -780,7 +783,7 @@ def bdb_itelet(regi, uj, romlott):
         if okok:
             n += 1
             sorok.append('romlott: %s: %s' % (s, '; '.join(okok)))
-    return sorok + ['vizsgált szócikk: %d, eltérő: %d, megjelenítési hiba: %d' % (len(set(regi) | set(uj)), elter, hiba),
+    return sorok + ['vizsgált szócikk: %d, blokk nélkül: %d, eltérő: %d, megjelenítési hiba: %d' % (len(set(regi) | set(uj)) - ures, ures, elter, hiba),
                     'romlott hely: %d' % n], n, hiba
 
 
