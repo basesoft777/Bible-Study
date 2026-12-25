@@ -289,6 +289,8 @@ class Proba(unittest.TestCase):
         self.assertEqual(self.allapot(self.bukik('0. kivétellista', Z.BUKOTT, '--csak', '4.', kivetelek=nevek), 'teszt_sajat'), Z.ATMENT)
         ir(self.g, 'allapot/teszt')
         uj_alap = self.commit()
+        ir(self.g, 'x.txt', 'x')        # az alap nem lehet maga a mért commit
+        self.commit()
         kod, ki = self.futas(alap=uj_alap, kivetelek=nevek)
         self.assertEqual((kod, self.allapot(ki, 'teszt_sajat')), (0, Z.KIVETEL), ki)
         # ugyanaz a bukás a szálé, ha az alap zöld; és más hibajelre sem áll
@@ -297,6 +299,17 @@ class Proba(unittest.TestCase):
         self.assertIn('az alapon ÁTMENT', ki)
         mas = [n[:2] + (('FAIL: masik',),) + n[3:] for n in nevek]
         self.assertIn('az alapon pontosan ugyanez bukik', self.bukik('0. kivétellista', Z.BUKOTT, '--csak', '4.', alap=uj_alap, kivetelek=mas))
+
+    def test_torolt_teszt_es_elarvult_kivetel(self):
+        """U6: az eltűnt teszt és a nem létező tételre szóló kivétel nem maradhat hangtalan."""
+        self.git('rm', '-q', 'eszkozok/teszt_emlito.py')
+        self.commit()
+        ki = self.bukik('4. törölt tesztek', Z.BUKOTT, '--csak', '4.')
+        self.assertIn('az alap óta eltűnt teszt: eszkozok/teszt_emlito.py', ki)
+        self.git('reset', '-q', '--hard', 'HEAD~1')
+        arva = [('proba', '4. teszt: eszkozok/teszt_nincs.py', ('FAIL: x',), 'indok')]
+        self.assertIn('elárvult kivétel', self.bukik('0. kivétellista', Z.BUKOTT, '--kapu-nelkul', kivetelek=arva))
+        self.assertNotIn('elárvult', self.futas('--csak', '9.', kivetelek=arva)[1])
 
     def test_beirt_lista(self):
         """A beírás után a lista sorait a már commitolt naplóval veti össze."""

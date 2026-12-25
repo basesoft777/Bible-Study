@@ -159,6 +159,8 @@ KIVETELEK = (
       "[('—', 'sonnet'), ('—', 'sonnet'), ('—', 'so[95 chars]et')] != [('sz1', 'sonnet'), ('sz2', 'sonnet')]",),
      'a gyűjtőágon is bukik (naplok/F241_KI23_9_jelentes.md, „Tesztek, amelyek a gyűjtőágon is buknak”); a BDB fordítási sorait nézi, '
      'a Thayer-lista nem érinti'),
+    ('thayer', '4. törölt tesztek', ('az alap óta eltűnt teszt: eszkozok/lapgen/tesztek/teszt_thayer_normalizalo.py',),
+     'a 01. folt a kivezetett Thayer-normalizálóval együtt az archívumba viszi (naplok/BEOLVASZTAS/thayer/folt/01_normalizalo_ki.patch)'),
 )
 LAPOK = ('HAMART-001', 'ISTENTISZT-001', 'TEREMT-001', 'ANTROP-001')      # D98
 
@@ -652,6 +654,13 @@ def teszt_futas(gyoker, t):
     if '__main__' not in forras and re.search(r'(?m)^def test_', forras):
         return NEM_MERHETO, 'a tesztfüggvényeket semmi nem hívja', ()
     return ATMENT, 'szkript: %s' % utolso(ki)[:80], ()
+
+
+def tetel_torolt_teszt(k):
+    """Az alapon még meglévő, a végállapotból hiányzó (törölt, átnevezett, elvitt) tesztfájlok; megengedni csak név szerinti kivétel tudja."""
+    t = [f for f in git(k.proba, 'diff', '--name-only', '--no-renames', '--diff-filter=D', k.alap, 'HEAD').splitlines()
+         if os.path.basename(f).startswith('teszt_') and f.endswith('.py')]
+    return Tetel('4. törölt tesztek', BUKOTT if t else ATMENT, '', tuple('az alap óta eltűnt teszt: ' + f for f in t))
 
 
 def alap_teszt(k, t):
@@ -1459,12 +1468,17 @@ def tetel_kapu(k, nelkul, pr_cim):
 
 
 # ---------------------------------------------------------------- kivételek, összesítő
-def kivetelek_alkalmazasa(k, tetelek, kivetelek=None):
-    """A név szerint várt bukások; más hibajelre, az alapon nem bukó tesztre vagy zöld tételre a kivétel nem áll."""
+def kivetelek_alkalmazasa(k, tetelek, kivetelek=None, teljes=False):
+    """A név szerint várt bukások; más hibajelre, az alapon nem bukó tesztre vagy zöld tételre a kivétel nem áll. `teljes`: minden tétel
+    futott, tehát a nem létező tételre szóló (elárvult) kivétel is hiba."""
     ki = {t.nev: t for t in tetelek}
     baj = []
     for lanc, nev, jelek, indok in KIVETELEK if kivetelek is None else kivetelek:
-        if lanc != k.lanc or nev not in ki:
+        if lanc != k.lanc:
+            continue
+        if nev not in ki:
+            if teljes:
+                baj.append('%s: elárvult kivétel, ilyen tétel nem futott' % nev)
             continue
         t = ki[nev]
         if t.allapot != BUKOTT or set(t.jelek) != set(jelek):
@@ -1517,6 +1531,7 @@ def masolat_feladatok(k):
     valtozott = [f for f in git(k.proba, 'diff', '--name-only', k.alap, 'HEAD').splitlines() if os.path.isfile(ut(k.proba, f))]
     futok, hianyzo = tesztek(k.proba, k.leiras, valtozott)
     ki = [('3. utómérés, archívummal', tetel_utomeres, k, True), ('3. utómérés, --archivum-nelkul', tetel_utomeres, k, False)]
+    ki += [('4. törölt tesztek', tetel_torolt_teszt, k)]
     ki += [('4. teszt: ' + t, tetel_teszt, k, t) for t in futok]
     ki += [('4. teszt: ' + m, Tetel, '4. teszt: ' + m, NEM_MERHETO, 'a lánc leírásában áll, de nincs ilyen fájl ezen az ágon') for m in hianyzo]
     ki += [('5. olvasói összevetés: %s' % (o if o == 'BDB' else o[0]), tetel_olvaso, k, o, i) for i, o in enumerate(k.leiras['olvaso'])]
@@ -1549,7 +1564,7 @@ def futas(k, ref_adott=False, csak=(), kapu_nelkul=False, pr_cim=''):
             tetelek.append(Tetel('2. a próbamásolat a mérés alatt megváltozott', BUKOTT, '', tuple(utana.splitlines())))
     if kell('12. gyors kapu'):
         tetelek += biztosan('12. gyors kapu', tetel_kapu, k, kapu_nelkul, pr_cim)
-    tetelek = kivetelek_alkalmazasa(k, tetelek)
+    tetelek = kivetelek_alkalmazasa(k, tetelek, teljes=not csak and not k.hiba)
     if not csak:
         tetelek += hianyzo_tetelek(tetelek)
     return [t for t in tetelek if kell(t.nev) or t.nev[:2] in ('0.', '1.', '2.')]
