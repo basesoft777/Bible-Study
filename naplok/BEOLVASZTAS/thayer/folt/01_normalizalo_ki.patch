@@ -1,8 +1,8 @@
-From e0696182fa1b1d0466ee8a879fed8b65bdf9605e Mon Sep 17 00:00:00 2001
+From cb54c22e3e35484f23635d4ecdd142f4ac58d1b0 Mon Sep 17 00:00:00 2001
 From: proba <proba@localhost>
 Date: Thu, 24 Dec 2026 15:37:31 +0100
-Subject: [PATCH 01/13] =?UTF-8?q?F241-KI23.4:=20a=20lapgen=20Thayer-normal?=
- =?UTF-8?q?iz=C3=A1l=C3=B3j=C3=A1nak=20kivezet=C3=A9se?=
+Subject: [PATCH] =?UTF-8?q?F241-KI23.4:=20a=20lapgen=20Thayer-normaliz?=
+ =?UTF-8?q?=C3=A1l=C3=B3j=C3=A1nak=20kivezet=C3=A9se?=
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -145,7 +145,7 @@ index c7ef07064..e6e884e8f 100644
  _KONYV = ['konkordancia/Konyv_normalizalo_tabla.tsv', 'konkordancia/TAHOT_kivonat.tsv', 'konkordancia/BDB_strong_alias.tsv'] + _MAC_H
  _VJ = ['adat/thayer_vers_jelentes.tsv', 'konkordancia/TAGNT_kivonat.tsv']
 diff --git a/eszkozok/beolvaszto/README.md b/eszkozok/beolvaszto/README.md
-index 3f5df63e9..0d0882bbb 100644
+index 5e6b70684..362fb55a1 100644
 --- a/eszkozok/beolvaszto/README.md
 +++ b/eszkozok/beolvaszto/README.md
 @@ -13,7 +13,6 @@ python eszkozok/beolvaszto/beolvaszt.py visszajatszas NAPLO [NAPLO ...]
@@ -156,7 +156,7 @@ index 3f5df63e9..0d0882bbb 100644
  python eszkozok/beolvaszto/teszt_beolvaszto.py [TESZTNEV ...]
  python eszkozok/beolvaszto/teszt_beolvaszto.py --terv MAPPA [--gyoker MAPPA]
  ```
-@@ -125,18 +124,14 @@ A szerkesztő döntése (2026-12-22: „mehet igy”): a géppel újraszámolhat
+@@ -138,18 +137,14 @@ Ma mindkét tábla üres, ezért a szabály semmit nem enged be.
  
  A beolvasztó a cella akkori szövegéből maga számolja újra a szabályt, és csak a helyre és bájtra azonos cserét engedi be; a visszajátszás és az utómérés ugyanezt minden alaki naplósoron megismétli. Okkódok: `alaki_ismeretlen`, `alaki_hatokor`, `alaki_nem_szabaly`.
  
@@ -177,7 +177,7 @@ index 3f5df63e9..0d0882bbb 100644
  ## Átemelt osztály: a BDB-ág élő javításai (F241-KI23.9)
  
  A szerkesztő döntése (D76, 2026-12-23: „igen”, erre: „a már élő BDB-javítások maradjanak, ha a csoportjuk mintája legalább 98%-ban jó”; módosítja a D79: a „[…]” jelek visszakerülnek, két kivétellel). Az `atemelt.py` engedélyei egyetlen naplóra szólnak: a `bdb_pr` láncéra (`naplok/BEOLVASZTAS/bdb_pr/naplo.tsv`), annak rögzített elejére. A rögzítés az `atemelt_naplok.tsv` `bdb_pr` sora: `bajt` és `sha1` (a `lenyomat` parancs adja, LF sorvéggel). Kitöltetlen vagy eltérő hash-nél minden alábbi engedély elvész, és a sorok buknak. A rögzített rész után a napló bővülhet (visszavonás, két tanús csere), átemelt sorral nem.
-@@ -267,9 +262,3 @@ A láncok saját ágon dolgoznak, a gyűjtőágba `--no-ff` merge-dzsel mennek.
+@@ -281,9 +276,3 @@ A láncok saját ágon dolgoznak, a gyűjtőágba `--no-ff` merge-dzsel mennek.
  
  - A beolvasztott `bdb_forras_javitas.tsv` sor utána hibát ad (`eszkozok/bdb_jelolt/szakasz_bemenet.py:119–122`, „a hivatkozás-javítás nem alkalmazható”), ezért a javítótábla sora ugyanabban a láncban kerül ki.
  - A `bdb_szakasz_hu.tsv` újraépítendő (`python eszkozok/bdb_jelolt/hu_illeszt.py --ts <nap>`; `eszkozok/ellenoriz.py` 26. szabály, gátló).
@@ -188,10 +188,10 @@ index 3f5df63e9..0d0882bbb 100644
 -- A `thayer_proba.py` 2026-12-22-i mérése: a lap és az olvasó 1932 szakaszban tér el; ebből 16 nem jut a lapra (mind egy szócikk második vagy további `fej` szakasza, amelyet a `thayer_fa` kihagy; `cim` szakasz nincs köztük), a lapon ténylegesen 1916 tér el.
 -- A próba várt számai (17 220 / 1932 / 1916) a Thayer-lánc (KI23.4) előtti adatra érvényesek; a lánc után a `test_h` várt értékét át kell írni.
 diff --git a/eszkozok/beolvaszto/alaki_szabalyok.py b/eszkozok/beolvaszto/alaki_szabalyok.py
-index ed4172dd1..7eaa1951a 100644
+index a9ddcf3cb..5ddcee383 100644
 --- a/eszkozok/beolvaszto/alaki_szabalyok.py
 +++ b/eszkozok/beolvaszto/alaki_szabalyok.py
-@@ -28,8 +28,8 @@ NEM alaki, ezért két tanút kér, bár a lapgen normalizálója ma szabálybó
+@@ -34,8 +34,8 @@ NEM alaki, ezért két tanút kér, bár a lapgen normalizálója ma szabálybó
    az árva „>” törlése (K42): többször elveszett hivatkozás mellett áll, a hiány nyoma lehet;
    a héber futam megfordítása (T4): a szórend tartalmi állítás.
  
@@ -201,9 +201,9 @@ index ed4172dd1..7eaa1951a 100644
 +másolatai; a naplók utómérése ezután is újraszámolja a szabályt.
  Meglévő szabály nem módosítható, mert a rá hivatkozó naplósorok utómérése bukna: új viselkedés új szabálynévvel kerül be.
  """
- import re
+ import difflib
 diff --git a/eszkozok/beolvaszto/teszt_beolvaszto.py b/eszkozok/beolvaszto/teszt_beolvaszto.py
-index d3c63c8d8..3320d68d3 100644
+index e1da6d506..94b3e9e08 100644
 --- a/eszkozok/beolvaszto/teszt_beolvaszto.py
 +++ b/eszkozok/beolvaszto/teszt_beolvaszto.py
 @@ -584,32 +584,6 @@ def test_g_proba_nem_irhato():
@@ -623,7 +623,7 @@ index 9a0e448c0..ed2e7afb9 100644
          self.assertNotIn('G1909 sz41: futam פ על ברית כרת', ki)
          self.assertEqual(ki, [])
 diff --git a/naplok/BEOLVASZTAS/thayer/valtozaslista.py b/naplok/BEOLVASZTAS/thayer/valtozaslista.py
-index 49a7722bd..d4fb5cd18 100644
+index 82e9cb43d..7866e8170 100644
 --- a/naplok/BEOLVASZTAS/thayer/valtozaslista.py
 +++ b/naplok/BEOLVASZTAS/thayer/valtozaslista.py
 @@ -35,7 +35,8 @@ sys.dont_write_bytecode = True
@@ -650,5 +650,5 @@ index 52bb68131..30c806a4b 100644
  import beolvaszt as B  # noqa: E402
  import mer_modszer as M  # noqa: E402
 -- 
-2.55.0.windows.4
+2.43.0
 
