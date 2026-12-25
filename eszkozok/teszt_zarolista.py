@@ -153,7 +153,7 @@ class Proba(unittest.TestCase):
         self.git('push', '-q', 'origin', 'HEAD:refs/heads/' + self.AG)
         for rel, t in ((M + 'csere.tsv', '# alap=%s | ts=2026-12-24\n%s%s' % (self.alap, FEJ, sor())), (M + 'osszevet.py', OLVASO),
                        (M + 'nyitott.tsv', '# p\nstrong\tszakasz\tregi\tuj\tok\nG0001\tsz1\t\t\tnem dönthető\n'),
-                       (M + 'negy_lap.tsv', '# p\nlap\tstrong\tok\nHAMART-001\tG0001\tnem dönthető\n'),
+                       (M + 'negy_lap.tsv', '# p\nlap\tstrong\tszakasz\tok\nHAMART-001\tG0001\thu sz1\tnem dönthető\n'),
                        (M + 'JELENTES.md', 'Kész.\n\nNyitott kérdés: nincs\n'),
                        (M + 'folt/01.patch', '--- a/eszkozok/modul_x.py\n+++ b/eszkozok/modul_x.py\n@@ -1 +1 @@\n-A = 1\n+A = 2\n')):
             ir(self.g, rel, t)
@@ -260,8 +260,8 @@ class Proba(unittest.TestCase):
         self.egyutt([(('sefaria/a.json', None), 'utómérés, archívummal', N), ((M + 'osszevet.py', None), 'olvasói', N),
                      ((M + 'negy_lap.tsv', None), '8. a négy lap', N), ((M + 'JELENTES.md', None), '9. nincs nyitott', N),
                      (('eszkozok/teszt_sajat.py', ures), 'teszt_sajat.py', N)], '--kapu-nelkul')
-        self.egyutt([((M + 'negy_lap.tsv', '# p\nlap\tstrong\tok\nHAMART-001\tG0002\tx\n'), '8. a négy lap', R),
-                     ((M + 'JELENTES.md', 'Kész.\n'), '9. nincs nyitott', R), (('adat/masik.tsv', 'a\n2\n'), '0. tiszta fa', R)],
+        self.egyutt([((M + 'negy_lap.tsv', '# p\nlap\tstrong\tszakasz\tok\nHAMART-001\tG0001\tsz9\tx\n'), '8. a négy lap', R),
+                     ((M + 'JELENTES.md', 'Kész.\n'), '9. nincs nyitott', R), (('adat/masik.tsv', 'a\n2\n'), '0. tiszta fa', R)],        # U5: ugyanaz a szó más szakasza nem fedi a nyitott helyet
                     '--csak', '0.,8.,9.')
         self.egyutt([((M + 'JELENTES.md', 'Nyitott kérdés: nincs\n## Kérdés a szerkesztőnek\n'), '9. nincs nyitott', R)], '--csak', '9.')
 

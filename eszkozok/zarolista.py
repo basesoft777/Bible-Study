@@ -893,8 +893,8 @@ def tetel_negy_lap(k):
         nyitott = nyitott_sorok(k)
     except ValueError as e:
         return Tetel(nev, NEM_MERHETO, 'nincs olvasható névsor: %s: %s' % (fajl, e))
-    if not {'lap', 'strong', 'ok'} <= set(fej):
-        return Tetel(nev, NEM_MERHETO, '%s: a `lap`, `strong`, `ok` oszlop kell' % fajl)
+    if not {'lap', 'strong', 'szakasz', 'ok'} <= set(fej):
+        return Tetel(nev, NEM_MERHETO, '%s: a `lap`, `strong`, `szakasz`, `ok` oszlop kell' % fajl)
     baj = [] if elo else ['%s: nincs proveniencia-fejléc' % fajl]
     baj += ['%s %s. sor: hiányzó lap, szó vagy ok' % (fajl, r['_sor']) for r in sorok if not (r['lap'] and r['strong'] and r['ok'])]
     kod, ki = futtat(k.proba, [os.path.abspath(__file__), '--lapszavak', '--gyoker', k.proba])
@@ -905,9 +905,9 @@ def tetel_negy_lap(k):
     ures = [m for m in LAPOK if not any(m in v for v in szavak.values())]
     if ures:
         return Tetel(nev, NEM_MERHETO, 'a lapok szólistája nem készült el (%s): %s' % (', '.join(ures), utolso(ki)))
-    van = {r['strong'] for r in sorok}
+    van = {(r['strong'], re.sub(r'^(?:hu |en )?(?:sz)?', '', r['szakasz'])) for r in sorok}       # a hely szó és szakasz együtt („hu sz4” = 4)
     baj += ['%s sz%s (%s): nyitott hely a lap saját szaván, de nincs a %s névsorában' % (r['strong'], r['szakasz'], ', '.join(szavak[r['strong']]), fajl)
-            for r in nyitott if r['strong'] in szavak and r['strong'] not in van]
+            for r in nyitott if r['strong'] in szavak and (r['strong'], r['szakasz']) not in van]
     return Tetel(nev, BUKOTT if baj else ATMENT, 'név szerint: %d hely; a lapok saját szava: %d; nyitott sor összesen: %d'
                  % (len(sorok), len(szavak), len(nyitott)), tuple(dict.fromkeys(baj)))
 
