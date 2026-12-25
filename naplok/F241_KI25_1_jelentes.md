@@ -2,6 +2,8 @@
 
 **Mért lelet:** 12 helyen áll „a teljes szakaszban … hivatkozás” a két próbalapon (HAMART-001: 9, ISTENTISZT-001: 3); a teljes lapgen-tesztsor az egyesített fejen 1291 tesztből 1 bukást ad (Gk03, az alapon is bukik); a `push_elott.py --gyors` 4 bukott lépést jelez (E56 F1 várt; három lépés az F275 miatt). A PR addig nem olvasztható be, amíg az F275 sablontábla-osztálykapu piros.
 
+**Frissítés (2026-12-25, `a4f0805e0`):** az F275 három bukása megszűnt; a CI-ben csak az E56 F1 (elavult lapmérés) piros. A fenti sor a javítás előtti mérés. A teljes lapgen-tesztsor az új fejen nem futott. A DOI három sora (`naplok/KI25_1/csere_doi.tsv`) még nincs beírva, a közös beírásé. A példa nélküli N149-mondatról a szerkesztő dönt.
+
 `scope=claude/f241-ki25-1-generator bfa0330c6 | forras=eszkozok/lapgen/tesztek/futtat.py, eszkozok/push_elott.py --gyors, a VPS gépsorán át | ts=2026-12-25`
 
 ## Ami bekerült
@@ -30,7 +32,7 @@ A Gk03 (`test_a_mai_pillanatkepek_atmennek`, `[1, 7, 2] != [1, 8, 2]`) az alapon
 1. **E56 F1 (várt):** elavult lapmérés.
 2. **F275 (nem várt, a KI25.1 saját változása):** az N149 új kulcsa, az `s4.p14.modszer.pelda`, két új találatot ad: `SZAM_EGYEZTETES` és `SZAM_VALTOZAT`. Ugyanez a két lelet a meglévő `s4.p14.modszer` kulcson az `adat/sablon_osztalykapu_ismert.tsv`-ben „valódi” jelöléssel áll. Emiatt három lépés bukik (a kapu, a „csak fogyhat” kapu és a kapu tesztje), és a `sablon_osztalykapu.yml` CI-futás is piros lesz. Nem javítottam: a lista bővítése jóváhagyást kér, a kapu lazítása tiltott.
 
-**Kérdés az orkesztrátornak / a szerkesztőnek:** hogyan legyen zöld az F275?
+**Kérdés az orkesztrátornak / a szerkesztőnek:** hogyan legyen zöld az F275? **Lezárva (2026-12-25):** kapitányi döntés, a két kulcs egy lett (`a4f0805e0`); az F275 zöld, az ismert-lista nem változott.
 
 - (a) A szerkesztő jóváhagyja a két sor felvételét az ismert-listára az `s4.p14.modszer.pelda` kulcsra. A mondat a meglévőnek a példával bővített alakja, a hiba nem új. **Javaslat.**
 - (b) A példás tagmondat egy kulcson belüli paraméter lesz, így a meglévő ismert sorok fedik. A lapszöveg nem változik, de rögzített magyar szöveg kerül paraméterbe.
