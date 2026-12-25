@@ -208,7 +208,7 @@ class KaroliPontok(unittest.TestCase):
     def _m14(szavak, kulcsok):
         k = [types.SimpleNamespace(szavak=(i,), kulcsszavak=('k%d' % i,)) for i in range(kulcsok)]
         return types.SimpleNamespace(szavak_szama=szavak, kulcsok=k, rejtett=(1,), hamis_szam=0, mogott=(),
-                                     talalat=1, teves_szazalek=1, rejtett_szam=0)
+                                     talalat=1, teves_szazalek=1, rejtett_szam=0, rokon_pelda=False)
 
     def _bevezeto(self, m):
         with mock.patch.object(SK, '_idezett', lambda ny, szo: P(szo)), \
@@ -218,8 +218,8 @@ class KaroliPontok(unittest.TestCase):
     def test_nem_mindnek_van_kulcsszava(self):
         t = self._bevezeto(self._m14(15, 2))
         self.assertIn('Ilyen kulcsszava a motívum 15 szava közül 2 szónak van: ', t)
-        self.assertIn('A többi szónál nincs ilyen szótári alak (vagy a szó kevesebb mint 3 helyen áll), ezért azoknál a '
-                      'rejtett és a hamis párhuzam ezzel a módszerrel nem mérhető; a magyar szavaik a 4.10. pontban állnak.', t)
+        self.assertIn('A többi szónál egyetlen szótári alak sem éri el ezt az arányt (a rokon alakok itt külön '
+                      'számítanak), vagy a szó kevesebb mint 3 helyen áll, ezért azoknál a rejtett és a hamis párhuzam ezzel a módszerrel nem mérhető; a magyar szavaik a 4.10. pontban állnak.', t)
         self.assertNotIn('-nak', t)
 
     def test_egy_szonak_van_a_tobbi_kozul(self):

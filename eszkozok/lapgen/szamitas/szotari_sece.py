@@ -150,7 +150,7 @@ class _Szamolo:
         return ki
 
     def jelenteses(self, strong):
-        magyar = self.f.rovid.jelentes(strong).magyar   # a mondatban csak a magyar jelentés áll; hiánya nem jelölt
+        magyar = self.f.rovid.jelentes(strong, self.f.versek).magyar   # a mondatban csak a magyar jelentés áll; hiánya nem jelölt
         return JelentesesSzo(self.f.szo(strong), idezet(self.f.tablaban(magyar)) if magyar is not None else None)
 
     def tabla(self, strong):

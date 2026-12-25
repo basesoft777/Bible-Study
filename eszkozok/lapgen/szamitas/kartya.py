@@ -138,6 +138,7 @@ class Futam:
     glosszak: Tuple[TagoltGlossza, ...]
     hely_db: int
     vazlatok: Tuple[Vazlat, ...]
+    reszleges: bool = False   # N137: a kinyitott részben a `hely_db`-nél kevesebb hely látszik
 
 
 @dataclasses.dataclass(frozen=True)
@@ -274,7 +275,7 @@ def _app(b, e):
     vazlatok = tuple(Vazlat(_l(jel), darabok(b, t), None) if isinstance(t, KL.Jelolt) else Vazlat(_l(jel), (), _l(t))
                      for jel, t in oc.vazlatok)
     return AppElem(fajta, futam=Futam(tuple(_l(j) for j in oc.jelek), tuple(_g(g) for g in oc.glosszak), oc.hely_db,
-                                      vazlatok))
+                                      vazlatok, oc.reszleges))
 
 
 def thayer_forras(forditasok):
