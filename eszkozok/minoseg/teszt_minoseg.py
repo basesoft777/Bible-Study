@@ -6,6 +6,7 @@ Hívás: python eszkozok/minoseg/teszt_minoseg.py [--valodi]
 """
 import io
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -135,6 +136,21 @@ def maculai(*szavak):
                                                 for i, (v, w) in enumerate(szavak, 1))
 
 
+def parok(ki):
+    """A `rogzit` által kiírt pontos `--elfogad` értékek."""
+    return list(dict.fromkeys(re.findall(r'--elfogad "([^"]+=[^"]+)"', ki)))
+
+
+def elfogad(*ertekek, indok='ok'):
+    return [x for e in ertekek for x in ('--elfogad', e)] + ['--indok', indok]
+
+
+def rogzit_kiirtakkal(gy, indok):
+    """Első futás: a kiírt párok; második: ugyanazokkal. (párok, kód, kimenet)"""
+    p = parok(fut(gy, 'rogzit')[1])
+    return ([x.split('=')[0] for x in p],) + fut(gy, 'rogzit', *elfogad(*p, indok=indok))
+
+
 def alapfajl(gy):
     with io.open(os.path.join(gy, minoseg.ALAP_UT), encoding='utf-8') as f:
         return f.read()
@@ -147,11 +163,11 @@ def elfogadas(tmp):
     regi_th = fej + 'G0001\t1\tλόγος\nG0002\t1\tλόγος\n'
     uj_th = fej + 'G0001\t1\tλόγος ξξξ\nG0002\t1\tλόγος\n'
 
-    def proba(nev, mintas=('thayer',), masodik=None):
+    def proba(nev, mintas=('thayer',), masodik=None, thayer='thayer'):
         """A `thayer` lánc rontja a görög arányt; a `listak` lánc a BDB-t írja (vagy `masodik` a Thayer-táblát)."""
         gy = uj_repo(tmp, nev, {th: regi_th})
         valt(gy, th, uj_th if masodik is None else uj_th.replace('G0002\t1\tλόγος', 'G0002\t1\tλόγος.'))
-        naplo(gy, th + '\tG0001', lanc='thayer')
+        naplo(gy, th + '\tG0001', lanc=thayer)
         if masodik is None:
             csere(gy, BDB, 'szöveg', 'uj')
             naplo(gy, BDB + '\tH0001', lanc='listak')
@@ -160,16 +176,20 @@ def elfogadas(tmp):
         for lanc in mintas:
             fut(gy, 'minta', '--lanc', lanc)
             itel(gy, lanc=lanc)
+        commit(gy)
+        return gy
+
+    def commit(gy):
         git(gy, 'add', '.')
         git(gy, 'commit', '-qm', 'lancok')
-        return gy
 
     def megall(nev, gy, argv, *kell):
         elotte = alapfajl(gy)
         kod, ki = fut(gy, 'rogzit', *argv)
         var(nev, kod != 0 and alapfajl(gy) == elotte and all(k in ki for k in kell), '%d %s' % (kod, ki))
 
-    jo = ('--elfogad', 'thayer:M3', '--indok', '15 beszúrás')
+    m3 = 'thayer:M3=2/3'
+    jo = elfogad(m3, indok='15 beszúrás')
 
     gy = proba('e1')
     megall('E1 (a): az idegen lánc M4-bukása megmarad', gy, jo, 'listak:M4', 'nem rögzíthető')
@@ -177,26 +197,83 @@ def elfogadas(tmp):
     megall('E2 (b): a meg nem nevezett mérő (thayer:M4) megmarad', gy, jo, 'thayer:M4', 'nem rögzíthető')
 
     gy = proba('e3', mintas=('thayer', 'listak'))
-    megall('E3 (c): indok nélkül megáll', gy, ('--elfogad', 'thayer:M3'), '--indok')
-    megall('E3 (c): üres indokkal megáll', gy, ('--elfogad', 'thayer:M3', '--indok', '  '), '--indok')
+    megall('E3 (c): indok nélkül megáll', gy, ('--elfogad', m3), '--indok')
+    megall('E3 (c): üres indokkal megáll', gy, elfogad(m3, indok='  '), '--indok')
     megall('E3: a régi alak megáll, és kiírja a helyeset', gy, ('--elfogad', '15 beszúrás'), '--elfogad LÁNC:Mx', '--indok')
-    megall('E3: a régi alak `--indok` mellett sem megy', gy, ('--elfogad', 'minden', '--indok', 'x'), '--elfogad LÁNC:Mx')
+    megall('E3: a régi alak `--indok` mellett sem megy', gy, elfogad('minden'), '--elfogad LÁNC:Mx')
     megall('E3: `--indok` elfogadás nélkül megáll', gy, ('--indok', 'x'), '--elfogad')
-    megall('E3: nem bukó mérő megnevezése megáll', gy, jo + ('--elfogad', 'listak:M3'), 'listak:M3', 'nem bukik')
+    megall('E3: nem bukó mérő megnevezése megáll', gy, elfogad(m3, 'listak:M3=1/1'), 'listak:M3', 'nem bukik')
+    megall('V1: érték nélkül megáll, és kiírja a pontos parancsot', gy, elfogad('thayer:M3'), '--elfogad "thayer:M3=2/3"')
+    megall('V2: eltérő értéknél megáll', gy, elfogad('thayer:M3=1/3'), 'eltérő érték', '2/3', '1/3')
 
     kod, ki = fut(gy, 'rogzit', *jo)
     sorai = [s for s in alapfajl(gy).split('\n') if s.startswith('elfogadott_elteres')]
-    var('E4 (d): a jó hívás rögzít, csak a megnevezettet írja be; indok, nap, lánc, mérő visszakereshető',
+    var('E4 (d): a jó hívás rögzít, csak a megnevezettet írja be; indok, nap, lánc, mérő, érték visszakereshető',
         kod == 0 and len(sorai) == 1 and sorai[0].startswith('elfogadott_elteres thayer:M3\t') and '15 beszúrás' in sorai[0]
-        and 'görög (Thayer)' in sorai[0] and 'ts=20' in sorai[0], ki + repr(sorai))
+        and 'érték: 2/3' in sorai[0] and 'görög (Thayer)' in sorai[0] and 'ts=20' in sorai[0], ki + repr(sorai))
     kod, ki = fut(gy, 'rogzit')
     var('E4: a korábbi elfogadás az újrarögzítés után is az alapfájlban van',
         kod == 0 and sorai and sorai[0] in alapfajl(gy), ki + alapfajl(gy))
 
     gy = proba('e5', mintas=('thayer', 'listak'), masodik='listak')
     megall('E5: közös táblánál az egyik lánc megnevezése nem elég', gy, jo, 'listak:M3', 'nem rögzíthető')
-    kod, ki = fut(gy, 'rogzit', '--elfogad', 'thayer:M3', '--elfogad', 'listak:M3', '--indok', 'mindkettő')
+    kod, ki = fut(gy, 'rogzit', *elfogad(m3, 'listak:M3=2/3'))
     var('E5: mindkettő megnevezve rögzít', kod == 0, ki)
+
+    # elavult vak minta: a lánc a megítélt minta után még ír
+    gy = proba('m1', mintas=('thayer', 'listak'))
+    valt(gy, th, uj_th.replace('G0002\t1\tλόγος', 'G0002\t1\tλόγος.'))
+    naplo(gy, th + '\tG0001', th + '\tG0002', lanc='thayer')
+    commit(gy)
+    megall('M1: az elavult vak minta megnevezés nélkül nem megy át', gy, (), 'thayer:M4', 'nem a mai változásokra')
+    megall('M1: a `thayer:M3` mellett sem', gy, jo, 'thayer:M4', 'nem rögzíthető')
+
+    # érték: ugyanaz a parancs rosszabb adatra nem érvényes
+    gy = proba('m2', mintas=('listak',))
+    regiek = elfogad(*parok(fut(gy, 'rogzit')[1]))
+    valt(gy, th, uj_th.replace('G0002\t1\tλόγος', 'G0002\t1\tξξξ'))
+    naplo(gy, th + '\tG0001', th + '\tG0002', lanc='thayer')
+    commit(gy)
+    megall('V3: a korábban kiírt parancs a romlott adaton megáll', gy, regiek, 'eltérő érték', 'thayer:M3', 'thayer:M4')
+
+    # M2 táblánként
+    gy = uj_repo(tmp, 't1')
+    csere(gy, BDB, 'szöveg', 'uj')
+    csere(gy, 'adat/thayer_szakaszok.tsv', 'G0001\t1\t', 'G0001\t2\t')
+    commit(gy)
+    megall('T1: a táblát nem nevező `lancon_kivul:M2` megáll', gy, elfogad('lancon_kivul:M2'), 'lancon_kivul:M2:')
+    p = parok(fut(gy, 'rogzit')[1])
+    bdb = [x for x in p if x.startswith('lancon_kivul:M2:' + BDB + '=')]
+    var('T2: táblánként külön pár', len(p) == 2 and len(bdb) == 1, p)
+    megall('T3: az egyik tábla megnevezése a másikat nem fedi', gy, elfogad(*bdb),
+           'lancon_kivul:M2:adat/thayer_szakaszok.tsv', 'nem rögzíthető')
+    csere(gy, BDB, 'szöveg', 'más')
+    csere(gy, 'adat/thayer_szakaszok.tsv', 'G0001\t1\t', 'G0001\t2\t')
+    commit(gy)
+    megall('T4: ugyanannyi, de más változás: eltérő érték', gy, elfogad(*p), 'eltérő érték')
+
+    # a rögzítés megkerülő útjai
+    gy = proba('k1', mintas=('thayer', 'listak'))
+    megall('K1: `rogzit --naplo` megáll', gy, jo + ['--naplo', 'nincs'], '--naplo')
+    ir(gy, 'naplok/BEOLVASZTAS/uj/n.tsv', 'fajl\tkulcs\n%s\tH0002\n' % BDB)
+    megall('K2: nem commitolt napló mellett megáll', gy, jo, 'nem commitolt napló')
+    gy = proba('k3', mintas=('thayer', 'listak'))
+    os.remove(os.path.join(gy, minoseg.ALAP_UT))
+    kod, ki = fut(gy, 'rogzit')
+    var('K3: törölt alapfájlnál nem rögzít összevetés nélkül', kod != 0 and not os.path.exists(
+        os.path.join(gy, minoseg.ALAP_UT)), ki)
+
+    # szóközös láncnév
+    gy = proba('n1', mintas=('listak',), thayer='thayer 2')
+    nevek, kod, ki = rogzit_kiirtakkal(gy, 'ok')
+    var('N1: szóközös láncnév elfogadható', kod == 0 and 'thayer 2:M4' in nevek, '%s %s' % (nevek, ki))
+
+    # naplózott fejlécváltozás M1-bukása a napló láncáé
+    gy = uj_repo(tmp, 'f1')
+    valt(gy, BVT, ALAP[BVT].replace('karoli_vers', 'mas_oszlop'))
+    naplo(gy, BVT + '\t#fejlec')
+    commit(gy)
+    megall('F1: a `#fejlec` M1-bukása a naplózó láncé', gy, (), 'proba:M1')
 
 
 def egesz_szo(tmp):
@@ -323,8 +400,9 @@ def ellenori_leletek(tmp):
     git(gy, 'commit', '-qm', 'romlas')
     kod, ki = fut(gy, 'rogzit')
     var('L8: a rogzit megtagadja a romlott adatot (1)', kod == 1 and 'naplón kívüli' in ki, ki)
-    kod, ki = fut(gy, 'rogzit', '--elfogad', 'lancon_kivul:M2', '--indok', 'független javítás a mainen')
-    var('L8: megnevezve, indokkal rögzíthető', kod == 0 and 'független javítás a mainen' in ki, ki)
+    nevek, kod, ki = rogzit_kiirtakkal(gy, 'független javítás a mainen')
+    var('L8: megnevezve, indokkal rögzíthető', nevek == ['lancon_kivul:M2:' + BDB] and kod == 0
+        and 'független javítás a mainen' in ki, '%s %s' % (nevek, ki))
 
     # 9: fejlécváltozás és táblatörlés naplózható
     gy = uj_repo(tmp, 'l9', {'adat/bdb_forras_javitas.tsv': 'strong\tsorszam\nH0001\t1\n'})
@@ -342,7 +420,8 @@ def ellenori_leletek(tmp):
     naplo(gy, BDB + '\tH0001')
     git(gy, 'add', '.')
     git(gy, 'commit', '-qm', 'lanc')
-    fut(gy, 'rogzit', '--elfogad', 'proba:M4', '--indok', 'a lánc beolvadt')
+    nevek, kod, ki = rogzit_kiirtakkal(gy, 'a lánc beolvadt')
+    var('L10: a minta nélküli lánc megnevezve rögzíthető', nevek == ['proba:M4'] and kod == 0, '%s %s' % (nevek, ki))
     csere(gy, BDB, 'szöveg', 'megint')
     kod, ki = fut(gy, 'ellenoriz', '--lanc', 'proba')
     var('L10: az alap előtti napló nem érvényes', 'M2 bájtazonosság: HIBA' in ki, ki)
