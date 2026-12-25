@@ -1,0 +1,116 @@
+# scope=a listának a ֗֗֗ jelet elhagyó sorai | forras=/home/biblialex/.pardes/ki23_5/utod/k5/naplok/BEOLVASZTAS/bdb_igehely/csere/ki23_5.tsv + /home/biblialex/.pardes/ki23_5/utod/j5/proba9/klon/adat + PARDES_TANU_BDB + konkordancia/Macula_heber_*.tsv | ts=2026-12-25 | modell=claude-sonnet-5-6
+tabla	kulcs	elofordulas	regi	uj	sefaria_idezet	javasolt_uj
+adat/bdb_szakaszok.tsv	strong=H0413|sorszam=7	1/1	֗֗֗ אֶל הִנְנִי	הִנְנִי אֶל	הִנְנִי אֶל	KÉZI: a „…” helye az idézet szerint
+adat/bdb_szakaszok.tsv	strong=H1931|sorszam=25	1/1	֗֗֗ הֵם אֵלֶּה	אֵלֶּה הֵם	אֵלֶּה הֵם	KÉZI: a „…” helye az idézet szerint
+adat/bdb_szakaszok.tsv	strong=H1945|sorszam=2	1/1	הֹדֹה וְהוֺי אָדוֺן הוֺי ֗֗֗ אָחוֺת וְהוֺי אָחִי הוֺי	הוֺי אָחִי וְהוֺי אָחוֺת הוֺי אָדוֺן וְהוֺי הֹדֹה	הוֹי אָחִי וְהוֹי אָחוֹת … הוֹי אָדוֹן וְהוֹי הֹדֹה	הוֺי אָחִי וְהוֺי אָחוֺת ֗֗֗ הוֺי אָדוֺן וְהוֺי הֹדֹה
+adat/bdb_szakaszok.tsv	strong=H3588|sorszam=4	1/1	וְכִי ֗֗֗ כִּי	כִּי וְכִי	כִּי … וְכִי	כִּי ֗֗֗ וְכִי
+adat/bdb_szakaszok.tsv	strong=H4605|sorszam=11	1/1	וָמ ֗֗֗ ׳לְמִבֶּן	לְמִבֶּן וָמ׳	לְמִבֶּן … וָמ׳	לְמִבֶּן ֗֗֗ וָמ׳
+adat/bdb_szakaszok.tsv	strong=H4910|sorszam=4	1/1	וְעַד ֗֗֗ מִן מָשַׁל	מָשַׁל מִן וְעַד	מָשַׁל מִן … וְעַד	מָשַׁל מִן ֗֗֗ וְעַד
+adat/bdb_szakaszok.tsv	strong=H5750|sorszam=7	1/1	י ואף ֗֗֗ ׳שׁנּיהם בעם חרה בין עודנו הבשׂר	הבשׂר עודנו בין שׁנּיהם ואף י׳ חרה בעם	הבשׂר עודנו בין שׁנּיהם … ואף י׳ חרה בעם	הבשׂר עודנו בין שׁנּיהם ֗֗֗ ואף י׳ חרה בעם
+adat/bdb_szakaszok.tsv	strong=H7931|sorszam=10	1/1	עַד ֗֗֗ מִן	מִן עַד	מִן … עַד	מִן ֗֗֗ עַד
+adat/bdb_szakaszok.tsv	strong=H0369|sorszam=12	1/1	אִם ֗֗֗ דַּע מֵשִׁיב אֵינְךָ	אִם אֵינְךָ מֵשִׁיב דַּע	אִם אֵינְךָ מֵשִׁיב דַּע	KÉZI: a „…” helye az idézet szerint
+adat/bdb_szakaszok.tsv	strong=H0518|sorszam=7	1/1	עֲשִׂיתֶם ֗֗֗ אִם	אִם עֲשִׂיתֶם	אִם … עֲשִׂיתֶם	אִם ֗֗֗ עֲשִׂיתֶם
+adat/bdb_szakaszok.tsv	strong=H0518|sorszam=11	1/1	וְאִם ֗֗֗ הֲ	הֲ וְאִם	הֲ … וְאִם	הֲ ֗֗֗ וְאִם
+adat/bdb_szakaszok.tsv	strong=H0518|sorszam=11	1/2	אִם ֗֗֗ הֲ	הֲ אִם	הֲ … אִם	הֲ ֗֗֗ אִם
+adat/bdb_szakaszok.tsv	strong=H0518|sorszam=12	1/1	אִם ֗֗֗ הֲ	הֲ אִם	הֲ … אִם	הֲ ֗֗֗ אִם
+adat/bdb_szakaszok.tsv	strong=H0996|sorszam=6	1/1	לְ ֗֗֗ בֵּין	בֵּין לְ	בֵּין … לְ	בֵּין ֗֗֗ לְ
+adat/bdb_szakaszok.tsv	strong=H1571|sorszam=3	1/1	֗֗֗ הִגֵּה גַּם	גַּם הִגֵּה	גַּם הִגֵּה	KÉZI: a „…” helye az idézet szerint
+adat/bdb_szakaszok.tsv	strong=H1697|sorszam=34	1/1	דבר ֗֗֗ לא	לא דבר	לא … דבר	לא ֗֗֗ דבר
+adat/bdb_szakaszok.tsv	strong=H1931|sorszam=19	1/1	מַה־הִוא ֗֗֗ ארץ	ארץ מַה־הִוא	ארץ … מַה־הִוא	ארץ ֗֗֗ מַה־הִוא
+adat/bdb_szakaszok.tsv	strong=H1932|sorszam=3	1/1	֗֗֗ אִנוּן דִּי	דִּי אִנוּן	דִּי אִנּוּן	KÉZI: a „…” helye az idézet szerint
+adat/bdb_szakaszok.tsv	strong=H1932|sorszam=3	1/1	֗֗֗ הוּא דִּי	דִּי הוּא	דִּי הוּא	KÉZI: a „…” helye az idézet szerint
+adat/bdb_szakaszok.tsv	strong=H1932|sorszam=3	1/1	֗֗֗ הוּא אַנְתְּה	אַנְתְּה הוּא	אַנְתְּה הוּא	KÉZI: a „…” helye az idézet szerint
+adat/bdb_szakaszok.tsv	strong=H1961|sorszam=19	1/1	לְנָשִׁים דֹדֵיהֶן לַבְנֵי ֗֗֗ וְחָגְלָה מַחְלָה וַתִּהְיֶינָה	וַתִּהְיֶינָה מַחְלָה וְחָגְלָה לַבְנֵי דֹדֵיהֶן לְנָשִׁים	וַתִּהְיֶינָה מַחְלָה וְחָגְלָה … לַבְנֵי דֹדֵיהֶן לְנָשִׁים	וַתִּהְיֶינָה מַחְלָה וְחָגְלָה ֗֗֗ לַבְנֵי דֹדֵיהֶן לְנָשִׁים
+adat/bdb_szakaszok.tsv	strong=H1980|sorszam=21	1/1	וּבָכוֺ הָלוֺךְ ֗֗֗ וַיֵּלֶךְ	וַיֵּלֶךְ הָלוֺךְ וּבָכוֺ	וַיֵּלֶךְ … הָלוֹךְ וּבָכוֹ	וַיֵּלֶךְ ֗֗֗ הָלוֺךְ וּבָכוֺ
+adat/bdb_szakaszok.tsv	strong=H1992|sorszam=18	1/1	הֵם ֗֗֗ אֵלֶּה	אֵלֶּה הֵם	אֵלֶּה … הֵם	אֵלֶּה ֗֗֗ הֵם
+adat/bdb_szakaszok.tsv	strong=H2063|sorszam=15	1/1	֗֗֗ אשׁר זה	זה אשׁר		KÉZI: a „…” helye az idézet szerint
+adat/bdb_szakaszok.tsv	strong=H2896|sorszam=27	1/1	אִם ֗֗֗ הֲ ֗֗֗ מַה־טּוֺב	מַה־טּוֺב הֲ אִם	מַה־טּוֹב … הֲ … אִם	מַה־טּוֺב ֗֗֗ הֲ ֗֗֗ אִם
+adat/bdb_szakaszok.tsv	strong=H3588|sorszam=21	1/1	וְכִי ֗֗֗ כִּי	כִּי וְכִי	כִּי … וְכִי	כִּי ֗֗֗ וְכִי
+adat/bdb_szakaszok.tsv	strong=H3605|sorszam=17	1/1	לא ֗֗֗ מלך כל שׁאל	כל מלך לא שׁאל	כל מלך … לא שׁאל	כל מלך ֗֗֗ לא שׁאל
+adat/bdb_szakaszok.tsv	strong=H3651|sorszam=12	1/1	֗֗֗ כֵּן ֗֗֗ כְּכֹל	כְּכֹל כֵּן	כְּכֹל … כֵּן	כְּכֹל ֗֗֗ כֵּן
+adat/bdb_szakaszok.tsv	strong=H3651|sorszam=12	1/1	כֵּן ֗֗֗ כְּ	כְּ כֵּן	כְּ … כֵּן	כְּ ֗֗֗ כֵּן
+adat/bdb_szakaszok.tsv	strong=H3651|sorszam=15	1/1	֗֗֗ כאשׁר כן	כן כאשׁר	כן כאשׁר	KÉZI: a „…” helye az idézet szerint
+adat/bdb_szakaszok.tsv	strong=H3808|sorszam=5	1/1	֗֗֗ לנצח לא	לא לנצח	לא לנצח	KÉZI: a „…” helye az idézet szerint
+adat/bdb_szakaszok.tsv	strong=H3884|sorszam=4	1/1	אגור לולי ֗֗֗ אמרתי	אמרתי לולי אגור	אמרתי … לולי אגור	אמרתי ֗֗֗ לולי אגור
+adat/bdb_szakaszok.tsv	strong=H3884|sorszam=6	1/1	דִּי ֗֗֗ אִילּוּלֵי	אִילּוּלֵי דִּי	אִילּוּלֵי … דִּי	אִילּוּלֵי ֗֗֗ דִּי
+adat/bdb_szakaszok.tsv	strong=H3956|sorszam=5	1/1	לְדַבֵּר ׳ל תְּמַהֵר ֗֗֗	ל׳ תְּמַהֵר לְדַבֵּר	ל׳..תְּמַהֵר לְדַבֵּר	KÉZI: a „…” helye az idézet szerint
+adat/bdb_szakaszok.tsv	strong=H4481|sorszam=17	1/1	וְעַד ֗֗֗ מִן	מִן וְעַד	מִן … וְעַד	מִן ֗֗֗ וְעַד
+adat/bdb_szakaszok.tsv	strong=H4489|sorszam=2	1/1	מֹנִים עֲשֶׂרֶת ֗֗֗ הֶחֱלִיף	הֶחֱלִיף עֲשֶׂרֶת מֹנִים	הֶחֱלִיף … עֲשֶׂרֶת מֹנִים	הֶחֱלִיף ֗֗֗ עֲשֶׂרֶת מֹנִים
+adat/bdb_szakaszok.tsv	strong=H4592|sorszam=8	1/1	וגו תָּשׁוּבוּ וְאַתֶּם ֗֗֗ לָנוּ ׳ַהמְעַט	ַהמְעַט לָנוּ וְאַתֶּם תָּשׁוּבוּ וגו׳	הַֽמְעַט לָנוּ … וְאַתֶּם תָּשׁוּבוּ וגו׳	ַהמְעַט לָנוּ ֗֗֗ וְאַתֶּם תָּשׁוּבוּ וגו׳
+adat/bdb_szakaszok.tsv	strong=H4592|sorszam=8	1/1	הִשְׂתָּרֵר גַּם תִשְׂתָּרֵר כִּי ֗֗֗ הֶעֱלִיתָנוּ כִּי ַהמְעַט	ַהמְעַט כִּי הֶעֱלִיתָנוּ כִּי תִשְׂתָּרֵר גַּם הִשְׂתָּרֵר	הַֽמְעַט כִּי הֶעֱלִיתָנוּ … כִּי תִשְׂתָּרֵר גַּם הִשְׂתָּרֵר	ַהמְעַט כִּי הֶעֱלִיתָנוּ ֗֗֗ כִּי תִשְׂתָּרֵר גַּם הִשְׂתָּרֵר
+adat/bdb_szakaszok.tsv	strong=H4592|sorszam=8	1/1	כְּהֻנָּה גַּם וּבִקַּשְׁתֶּם ֗֗֗ הִבְדִּיל כִּי מִכֶּם ַהמְעַט	ַהמְעַט מִכֶּם כִּי הִבְדִּיל וּבִקַּשְׁתֶּם גַּם כְּהֻנָּה	הַֽמְעַט מִכֶּם כִּי הִבְדִּיל … וּבִקַּשְׁתֶּם גַּם כְּהֻנָּה	ַהמְעַט מִכֶּם כִּי הִבְדִּיל ֗֗֗ וּבִקַּשְׁתֶּם גַּם כְּהֻנָּה
+adat/bdb_szakaszok.tsv	strong=H5234|sorszam=11	1/1	לְקוֺל ֗֗֗ קוֺל הִכִּיר	הִכִּיר קוֺל לְקוֺל	הִכִּיר קוֹל … לְקוֹל	הִכִּיר קוֺל ֗֗֗ לְקוֺל
+adat/bdb_szakaszok.tsv	strong=H5414|sorszam=29	1/1	אֶל־הַמֶּלֶךְ ֗֗֗ אֶת־מִסְפַּר וַיִּתֵּן	וַיִּתֵּן אֶת־מִסְפַּר אֶל־הַמֶּלֶךְ	וַיִּתֵּן אֶת־מִסְפַּר … אֶל־הַמֶּלֶךְ	וַיִּתֵּן אֶת־מִסְפַּר ֗֗֗ אֶל־הַמֶּלֶךְ
+adat/bdb_szakaszok.tsv	strong=H5414|sorszam=30	1/1	׳נ לְי לְהֹדֹת ֗֗֗ ׳דָּוִד	נ׳ דָּוִד לְהֹדֹת לְי׳	נ׳ דָּוִד … לְהֹדֹת לְי׳	נ׳ דָּוִד ֗֗֗ לְהֹדֹת לְי׳
+adat/bdb_szakaszok.tsv	strong=H5704|sorszam=7	1/1	עַזָּה עַד ֗֗֗ מצידון	מצידון עַד עַזָּה	מצידון … עַד עַזָּה	מצידון ֗֗֗ עַד עַזָּה
+adat/bdb_szakaszok.tsv	strong=H5705|sorszam=8	1/1	וג שְׁלִטוּ דִּי עַד ֗֗֗ מְטוֺ ׳לָא	לָא מְטוֺ עַד דִּי שְׁלִטוּ וג׳	לָא מְטוֹ … עַד דִּי שְׁלִטוּ וג׳	לָא מְטוֺ ֗֗֗ עַד דִּי שְׁלִטוּ וג׳
+adat/bdb_szakaszok.tsv	strong=H5750|sorszam=8	1/1	עוֺד ֗֗֗ לא	לא עוֺד	לא … עוֹד	לא ֗֗֗ עוֺד
+adat/bdb_szakaszok.tsv	strong=H5826|sorszam=5	1/1	לְ ֗֗֗ בֵּין	בֵּין לְ	בֵּין … לְ	בֵּין ֗֗֗ לְ
+adat/bdb_szakaszok.tsv	strong=H5920|sorszam=12	1/1	֗֗֗֗ שֵׁם עַל	עַל שֵׁם	עַל שֵׁם	KÉZI: a „…” helye az idézet szerint
+adat/bdb_szakaszok.tsv	strong=H5920|sorszam=32	1/1	֗֗֗ יְמִין על	על יְמִין	על יְמִין	KÉZI: a „…” helye az idézet szerint
+adat/bdb_szakaszok.tsv	strong=H5920|sorszam=45	1/1	על ֗֗֗ אל ֗֗֗ אל	אל אל על	אל … אל … על	אל ֗֗֗ אל ֗֗֗ על
+adat/bdb_szakaszok.tsv	strong=H6154|sorszam=2	1/1	הָעֶרֶב ֗֗֗ וְאֵת	וְאֵת הָעֶרֶב	וְאֵת … הָעֶרֶב	וְאֵת ֗֗֗ הָעֶרֶב
+adat/bdb_szakaszok.tsv	strong=H7054|sorszam=2	1/1	֗֗֗ קֻמְךָ לְפָנַי	לְפָנַי קֻמְךָ	לְפָנַי קֻמְךָ	KÉZI: a „…” helye az idézet szerint
+adat/bdb_szakaszok.tsv	strong=H7453|sorszam=4	1/1	רֵעֵהוּ ֗֗֗ אִישׁ	אִישׁ רֵעֵהוּ		KÉZI: a „…” helye az idézet szerint
+adat/bdb_szakaszok.tsv	strong=H7896|sorszam=7	1/1	עַד ֗֗֗ מִן	מִן עַד	מִן … עַד	מִן ֗֗֗ עַד
+adat/bdb_szakaszok.tsv	strong=H8033|sorszam=6	1/1	שָׁם ֗֗֗ אֲשֶׁר	אֲשֶׁר שָׁם	אֲשֶׁר … שָׁם	אֲשֶׁר ֗֗֗ שָׁם
+adat/bdb_szakaszok.tsv	strong=H8033|sorszam=9	1/1	שָׁ֫מָּה ֗֗֗ אֲשֶׁר	אֲשֶׁר שָׁ֫מָּה	אֲשֶׁר … שָׁ֫מָּה	אֲשֶׁר ֗֗֗ שָׁ֫מָּה
+adat/bdb_szakaszok.tsv	strong=H8033|sorszam=13	1/1	מִשָּׁם ֗֗֗ אֲשֶׁר	אֲשֶׁר מִשָּׁם	אֲשֶׁר … מִשָּׁם	אֲשֶׁר ֗֗֗ מִשָּׁם
+adat/bdb_szakaszok.tsv	strong=H8068|sorszam=4	1/1	׳שׁ בְּצִפֹּרֶן ֗֗֗ כְּתוּבָה	כְּתוּבָה בְּצִפֹּרֶן שׁ׳	כְּתוּבָה … בְּצִפֹּרֶן שׁ׳	כְּתוּבָה ֗֗֗ בְּצִפֹּרֶן שׁ׳
+adat/forditasok.tsv	szotar=BDB|strong=H1697|entry_id=H1697|jelentes_szam=teljes|mezo=forditas_hu	1/1	דבר ֗֗֗ לא	לא דבר	לא … דבר	לא ֗֗֗ דבר
+adat/forditasok.tsv	szotar=BDB|strong=H0413|entry_id=H413|jelentes_szam=teljes|mezo=forditas_hu	1/1	֗֗֗ אֶל הִנְנִי	הִנְנִי אֶל	הִנְנִי אֶל	KÉZI: a „…” helye az idézet szerint
+adat/forditasok.tsv	szotar=BDB|strong=H5704|entry_id=H5704|jelentes_szam=teljes|mezo=forditas_hu	1/1	עַזָּה עַד ֗֗֗ מצידון	מצידון עַד עַזָּה	מצידון … עַד עַזָּה	מצידון ֗֗֗ עַד עַזָּה
+adat/forditasok.tsv	szotar=BDB|strong=H5750|entry_id=H5750|jelentes_szam=teljes|mezo=forditas_hu	1/1	עוֺד ֗֗֗ לא	לא עוֺד	לא … עוֹד	לא ֗֗֗ עוֺד
+adat/forditasok.tsv	szotar=BDB|strong=H5750|entry_id=H5750|jelentes_szam=teljes|mezo=forditas_hu	1/1	י ואף ֗֗֗ ׳שׁנּיהם בעם חרה בין עודנו הבשׂר	הבשׂר עודנו בין שׁנּיהם ואף י׳ חרה בעם	הבשׂר עודנו בין שׁנּיהם … ואף י׳ חרה בעם	הבשׂר עודנו בין שׁנּיהם ֗֗֗ ואף י׳ חרה בעם
+adat/forditasok.tsv	szotar=BDB|strong=H0996|entry_id=H996|jelentes_szam=teljes|mezo=forditas_hu	1/1	לְ ֗֗֗ בֵּין	בֵּין לְ	בֵּין … לְ	בֵּין ֗֗֗ לְ
+adat/forditasok.tsv	szotar=BDB|strong=H1931|entry_id=H1931|jelentes_szam=teljes|mezo=forditas_hu	1/1	֗֗֗ הֵם אֵלֶּה	אֵלֶּה הֵם	אֵלֶּה הֵם	KÉZI: a „…” helye az idézet szerint
+adat/forditasok.tsv	szotar=BDB|strong=H1931|entry_id=H1931|jelentes_szam=teljes|mezo=forditas_hu	1/1	מַה־הִוא ֗֗֗ ארץ	ארץ מַה־הִוא	ארץ … מַה־הִוא	ארץ ֗֗֗ מַה־הִוא
+adat/forditasok.tsv	szotar=BDB|strong=H1945|entry_id=H1945|jelentes_szam=sz2|mezo=forditas_hu	1/1	הֹדֹה וְהוֺי אָדוֺן הוֺי ֗֗֗ אָחוֺת וְהוֺי אָחִי הוֺי	הוֺי אָחִי וְהוֺי אָחוֺת הוֺי אָדוֺן וְהוֺי הֹדֹה	הוֹי אָחִי וְהוֹי אָחוֹת … הוֹי אָדוֹן וְהוֹי הֹדֹה	הוֺי אָחִי וְהוֺי אָחוֺת ֗֗֗ הוֺי אָדוֺן וְהוֺי הֹדֹה
+adat/forditasok.tsv	szotar=BDB|strong=H1961|entry_id=H1961|jelentes_szam=teljes|mezo=forditas_hu	1/1	לְנָשִׁים דֹדֵיהֶן לַבְנֵי ֗֗֗ וְחָגְלָה מַחְלָה וַתִּהְיֶינָה	וַתִּהְיֶינָה מַחְלָה וְחָגְלָה לַבְנֵי דֹדֵיהֶן לְנָשִׁים	וַתִּהְיֶינָה מַחְלָה וְחָגְלָה … לַבְנֵי דֹדֵיהֶן לְנָשִׁים	וַתִּהְיֶינָה מַחְלָה וְחָגְלָה ֗֗֗ לַבְנֵי דֹדֵיהֶן לְנָשִׁים
+adat/forditasok.tsv	szotar=BDB|strong=H2896|entry_id=H2896|jelentes_szam=teljes|mezo=forditas_hu	1/1	אִם ֗֗֗ הֲ ֗֗֗ מַה־טּוֺב	מַה־טּוֺב הֲ אִם	מַה־טּוֹב … הֲ … אִם	מַה־טּוֺב ֗֗֗ הֲ ֗֗֗ אִם
+adat/forditasok.tsv	szotar=BDB|strong=H3588|entry_id=H3588|jelentes_szam=sz4|mezo=forditas_hu	1/1	וְכִי ֗֗֗ כִּי	כִּי וְכִי	כִּי … וְכִי	כִּי ֗֗֗ וְכִי
+adat/forditasok.tsv	szotar=BDB|strong=H3651|entry_id=H3651|jelentes_szam=teljes|mezo=forditas_hu	1/1	֗֗֗ כאשׁר כן	כן כאשׁר	כן כאשׁר	KÉZI: a „…” helye az idézet szerint
+adat/forditasok.tsv	szotar=BDB|strong=H3651|entry_id=H3651|jelentes_szam=teljes|mezo=forditas_hu	1/1	֗֗֗ כֵּן ֗֗֗ כְּכֹל	כְּכֹל כֵּן	כְּכֹל … כֵּן	כְּכֹל ֗֗֗ כֵּן
+adat/forditasok.tsv	szotar=BDB|strong=H3651|entry_id=H3651|jelentes_szam=teljes|mezo=forditas_hu	1/1	כֵּן ֗֗֗ כְּ	כְּ כֵּן	כְּ … כֵּן	כְּ ֗֗֗ כֵּן
+adat/forditasok.tsv	szotar=BDB|strong=H4481|entry_id=H4481|jelentes_szam=teljes|mezo=forditas_hu	1/1	וְעַד ֗֗֗ מִן	מִן וְעַד	מִן … וְעַד	מִן ֗֗֗ וְעַד
+adat/forditasok.tsv	szotar=BDB|strong=H4605|entry_id=H4605|jelentes_szam=sz11|mezo=forditas_hu	1/1	וָמ ֗֗֗ ׳לְמִבֶּן	לְמִבֶּן וָמ׳	לְמִבֶּן … וָמ׳	לְמִבֶּן ֗֗֗ וָמ׳
+adat/forditasok.tsv	szotar=BDB|strong=H4910|entry_id=H4910|jelentes_szam=teljes|mezo=forditas_hu	1/1	וְעַד ֗֗֗ מִן מָשַׁל	מָשַׁל מִן וְעַד	מָשַׁל מִן … וְעַד	מָשַׁל מִן ֗֗֗ וְעַד
+adat/forditasok.tsv	szotar=BDB|strong=H5414|entry_id=H5414|jelentes_szam=teljes|mezo=forditas_hu	1/1	׳נ לְי לְהֹדֹת ֗֗֗ ׳דָּוִד	נ׳ דָּוִד לְהֹדֹת לְי׳	נ׳ דָּוִד … לְהֹדֹת לְי׳	נ׳ דָּוִד ֗֗֗ לְהֹדֹת לְי׳
+adat/forditasok.tsv	szotar=BDB|strong=H5414|entry_id=H5414|jelentes_szam=teljes|mezo=forditas_hu	1/1	אֶל־הַמֶּלֶךְ ֗֗֗ אֶת־מִסְפַּר וַיִּתֵּן	וַיִּתֵּן אֶת־מִסְפַּר אֶל־הַמֶּלֶךְ	וַיִּתֵּן אֶת־מִסְפַּר … אֶל־הַמֶּלֶךְ	וַיִּתֵּן אֶת־מִסְפַּר ֗֗֗ אֶל־הַמֶּלֶךְ
+adat/forditasok.tsv	szotar=BDB|strong=H7931|entry_id=H7931|jelentes_szam=teljes|mezo=forditas_hu	1/1	עַד ֗֗֗ מִן	מִן עַד	מִן … עַד	מִן ֗֗֗ עַד
+adat/forditasok.tsv	szotar=BDB|strong=H0369|entry_id=H369|jelentes_szam=teljes|mezo=forditas_hu	1/1	אִם ֗֗֗ דַּע מֵשִׁיב אֵינְךָ	אִם אֵינְךָ מֵשִׁיב דַּע	אִם אֵינְךָ מֵשִׁיב דַּע	KÉZI: a „…” helye az idézet szerint
+adat/forditasok.tsv	szotar=BDB|strong=H0518|entry_id=H518|jelentes_szam=teljes|mezo=forditas_hu	4/4	אִם ֗֗֗ הֲ	הֲ אִם	הֲ … אִם	הֲ ֗֗֗ אִם
+adat/forditasok.tsv	szotar=BDB|strong=H0518|entry_id=H518|jelentes_szam=teljes|mezo=forditas_hu	1/1	וְאִם ֗֗֗ הֲ	הֲ וְאִם	הֲ … וְאִם	הֲ ֗֗֗ וְאִם
+adat/forditasok.tsv	szotar=BDB|strong=H0518|entry_id=H518|jelentes_szam=teljes|mezo=forditas_hu	1/2	אִם ֗֗֗ הֲ	הֲ אִם	הֲ … אִם	הֲ ֗֗֗ אִם
+adat/forditasok.tsv	szotar=BDB|strong=H0518|entry_id=H518|jelentes_szam=teljes|mezo=forditas_hu	1/1	עֲשִׂיתֶם ֗֗֗ אִם	אִם עֲשִׂיתֶם	אִם … עֲשִׂיתֶם	אִם ֗֗֗ עֲשִׂיתֶם
+adat/forditasok.tsv	szotar=BDB|strong=H1571|entry_id=H1571|jelentes_szam=teljes|mezo=forditas_hu	1/1	֗֗֗ הִגֵּה גַּם	גַּם הִגֵּה	גַּם הִגֵּה	KÉZI: a „…” helye az idézet szerint
+adat/forditasok.tsv	szotar=BDB|strong=H1932|entry_id=H1932|jelentes_szam=sz3|mezo=forditas_hu	1/1	֗֗֗ אִנוּן דִּי	דִּי אִנוּן	דִּי אִנּוּן	KÉZI: a „…” helye az idézet szerint
+adat/forditasok.tsv	szotar=BDB|strong=H1932|entry_id=H1932|jelentes_szam=sz3|mezo=forditas_hu	1/1	֗֗֗ הוּא דִּי	דִּי הוּא	דִּי הוּא	KÉZI: a „…” helye az idézet szerint
+adat/forditasok.tsv	szotar=BDB|strong=H1932|entry_id=H1932|jelentes_szam=sz3|mezo=forditas_hu	1/1	֗֗֗ הוּא אַנְתְּה	אַנְתְּה הוּא	אַנְתְּה הוּא	KÉZI: a „…” helye az idézet szerint
+adat/forditasok.tsv	szotar=BDB|strong=H1980|entry_id=H1980|jelentes_szam=sz21|mezo=forditas_hu	1/1	וּבָכוֺ הָלוֺךְ ֗֗֗ וַיֵּלֶךְ	וַיֵּלֶךְ הָלוֺךְ וּבָכוֺ	וַיֵּלֶךְ … הָלוֹךְ וּבָכוֹ	וַיֵּלֶךְ ֗֗֗ הָלוֺךְ וּבָכוֺ
+adat/forditasok.tsv	szotar=BDB|strong=H1992|entry_id=H1992|jelentes_szam=teljes|mezo=forditas_hu	1/1	הֵם ֗֗֗ אֵלֶּה	אֵלֶּה הֵם	אֵלֶּה … הֵם	אֵלֶּה ֗֗֗ הֵם
+adat/forditasok.tsv	szotar=BDB|strong=H2063|entry_id=H2063|jelentes_szam=teljes|mezo=forditas_hu	1/1	֗֗֗ אשׁר זה	זה אשׁר		KÉZI: a „…” helye az idézet szerint
+adat/forditasok.tsv	szotar=BDB|strong=H3588|entry_id=H3588|jelentes_szam=sz21|mezo=forditas_hu	1/1	וְכִי ֗֗֗ כִּי	כִּי וְכִי	כִּי … וְכִי	כִּי ֗֗֗ וְכִי
+adat/forditasok.tsv	szotar=BDB|strong=H3605|entry_id=H3605|jelentes_szam=sz17|mezo=forditas_hu	1/1	לא ֗֗֗ מלך כל שׁאל	כל מלך לא שׁאל	כל מלך … לא שׁאל	כל מלך ֗֗֗ לא שׁאל
+adat/forditasok.tsv	szotar=BDB|strong=H3808|entry_id=H3808|jelentes_szam=sz5|mezo=forditas_hu	1/1	֗֗֗ לנצח לא	לא לנצח	לא לנצח	KÉZI: a „…” helye az idézet szerint
+adat/forditasok.tsv	szotar=BDB|strong=H3884|entry_id=H3884|jelentes_szam=sz4|mezo=forditas_hu	1/1	אגור לולי ֗֗֗ אמרתי	אמרתי לולי אגור	אמרתי … לולי אגור	אמרתי ֗֗֗ לולי אגור
+adat/forditasok.tsv	szotar=BDB|strong=H3884|entry_id=H3884|jelentes_szam=sz6|mezo=forditas_hu	1/1	דִּי ֗֗֗ אִילּוּלֵי	אִילּוּלֵי דִּי	אִילּוּלֵי … דִּי	אִילּוּלֵי ֗֗֗ דִּי
+adat/forditasok.tsv	szotar=BDB|strong=H3956|entry_id=H3956|jelentes_szam=teljes|mezo=forditas_hu	1/1	לְדַבֵּר ׳ל תְּמַהֵר ֗֗֗	ל׳ תְּמַהֵר לְדַבֵּר	ל׳..תְּמַהֵר לְדַבֵּר	KÉZI: a „…” helye az idézet szerint
+adat/forditasok.tsv	szotar=BDB|strong=H4489|entry_id=H4489|jelentes_szam=sz2|mezo=forditas_hu	1/1	מֹנִים עֲשֶׂרֶת ֗֗֗ הֶחֱלִיף	הֶחֱלִיף עֲשֶׂרֶת מֹנִים	הֶחֱלִיף … עֲשֶׂרֶת מֹנִים	הֶחֱלִיף ֗֗֗ עֲשֶׂרֶת מֹנִים
+adat/forditasok.tsv	szotar=BDB|strong=H4592|entry_id=H4592|jelentes_szam=teljes|mezo=forditas_hu	1/1	וגו תָּשׁוּבוּ וְאַתֶּם ֗֗֗ לָנוּ ׳ַהמְעַט	ַהמְעַט לָנוּ וְאַתֶּם תָּשׁוּבוּ וגו׳	הַֽמְעַט לָנוּ … וְאַתֶּם תָּשׁוּבוּ וגו׳	ַהמְעַט לָנוּ ֗֗֗ וְאַתֶּם תָּשׁוּבוּ וגו׳
+adat/forditasok.tsv	szotar=BDB|strong=H4592|entry_id=H4592|jelentes_szam=teljes|mezo=forditas_hu	1/1	הִשְׂתָּרֵר גַּם תִשְׂתָּרֵר כִּי ֗֗֗ הֶעֱלִיתָנוּ כִּי ַהמְעַט	ַהמְעַט כִּי הֶעֱלִיתָנוּ כִּי תִשְׂתָּרֵר גַּם הִשְׂתָּרֵר	הַֽמְעַט כִּי הֶעֱלִיתָנוּ … כִּי תִשְׂתָּרֵר גַּם הִשְׂתָּרֵר	ַהמְעַט כִּי הֶעֱלִיתָנוּ ֗֗֗ כִּי תִשְׂתָּרֵר גַּם הִשְׂתָּרֵר
+adat/forditasok.tsv	szotar=BDB|strong=H4592|entry_id=H4592|jelentes_szam=teljes|mezo=forditas_hu	1/1	כְּהֻנָּה גַּם וּבִקַּשְׁתֶּם ֗֗֗ הִבְדִּיל כִּי מִכֶּם ַהמְעַט	ַהמְעַט מִכֶּם כִּי הִבְדִּיל וּבִקַּשְׁתֶּם גַּם כְּהֻנָּה	הַֽמְעַט מִכֶּם כִּי הִבְדִּיל … וּבִקַּשְׁתֶּם גַּם כְּהֻנָּה	ַהמְעַט מִכֶּם כִּי הִבְדִּיל ֗֗֗ וּבִקַּשְׁתֶּם גַּם כְּהֻנָּה
+adat/forditasok.tsv	szotar=BDB|strong=H5234|entry_id=H5234|jelentes_szam=sz11|mezo=forditas_hu	1/1	לְקוֺל ֗֗֗ קוֺל הִכִּיר	הִכִּיר קוֺל לְקוֺל	הִכִּיר קוֹל … לְקוֹל	הִכִּיר קוֺל ֗֗֗ לְקוֺל
+adat/forditasok.tsv	szotar=BDB|strong=H5705|entry_id=H5705|jelentes_szam=sz8|mezo=forditas_hu	1/1	וג שְׁלִטוּ דִּי עַד ֗֗֗ מְטוֺ ׳לָא	לָא מְטוֺ עַד דִּי שְׁלִטוּ וג׳	לָא מְטוֹ … עַד דִּי שְׁלִטוּ וג׳	לָא מְטוֺ ֗֗֗ עַד דִּי שְׁלִטוּ וג׳
+adat/forditasok.tsv	szotar=BDB|strong=H5826|entry_id=H5826|jelentes_szam=teljes|mezo=forditas_hu	1/1	לְ ֗֗֗ בֵּין	בֵּין לְ	בֵּין … לְ	בֵּין ֗֗֗ לְ
+adat/forditasok.tsv	szotar=BDB|strong=H5920|entry_id=H5920|jelentes_szam=sz12|mezo=forditas_hu	1/1	֗֗֗֗ שֵׁם עַל	עַל שֵׁם	עַל שֵׁם	KÉZI: a „…” helye az idézet szerint
+adat/forditasok.tsv	szotar=BDB|strong=H5920|entry_id=H5920|jelentes_szam=sz32|mezo=forditas_hu	1/1	֗֗֗ יְמִין על	על יְמִין	על יְמִין	KÉZI: a „…” helye az idézet szerint
+adat/forditasok.tsv	szotar=BDB|strong=H5920|entry_id=H5920|jelentes_szam=sz45|mezo=forditas_hu	1/1	על ֗֗֗ אל ֗֗֗ אל	אל אל על	אל … אל … על	אל ֗֗֗ אל ֗֗֗ על
+adat/forditasok.tsv	szotar=BDB|strong=H6154|entry_id=H6154|jelentes_szam=sz2|mezo=forditas_hu	1/1	הָעֶרֶב ֗֗֗ וְאֵת	וְאֵת הָעֶרֶב	וְאֵת … הָעֶרֶב	וְאֵת ֗֗֗ הָעֶרֶב
+adat/forditasok.tsv	szotar=BDB|strong=H7054|entry_id=H7054|jelentes_szam=sz2|mezo=forditas_hu	1/1	֗֗֗ קֻמְךָ לְפָנַי	לְפָנַי קֻמְךָ	לְפָנַי קֻמְךָ	KÉZI: a „…” helye az idézet szerint
+adat/forditasok.tsv	szotar=BDB|strong=H7453|entry_id=H7453|jelentes_szam=teljes|mezo=forditas_hu	1/1	רֵעֵהוּ ֗֗֗ אִישׁ	אִישׁ רֵעֵהוּ		KÉZI: a „…” helye az idézet szerint
+adat/forditasok.tsv	szotar=BDB|strong=H7896|entry_id=H7896|jelentes_szam=sz7|mezo=forditas_hu	1/1	עַד ֗֗֗ מִן	מִן עַד	מִן … עַד	מִן ֗֗֗ עַד
+adat/forditasok.tsv	szotar=BDB|strong=H8033|entry_id=H8033|jelentes_szam=teljes|mezo=forditas_hu	1/1	מִשָּׁם ֗֗֗ אֲשֶׁר	אֲשֶׁר מִשָּׁם	אֲשֶׁר … מִשָּׁם	אֲשֶׁר ֗֗֗ מִשָּׁם
+adat/forditasok.tsv	szotar=BDB|strong=H8033|entry_id=H8033|jelentes_szam=teljes|mezo=forditas_hu	1/1	שָׁ֫מָּה ֗֗֗ אֲשֶׁר	אֲשֶׁר שָׁ֫מָּה	אֲשֶׁר … שָׁ֫מָּה	אֲשֶׁר ֗֗֗ שָׁ֫מָּה
+adat/forditasok.tsv	szotar=BDB|strong=H8033|entry_id=H8033|jelentes_szam=teljes|mezo=forditas_hu	1/1	שָׁם ֗֗֗ אֲשֶׁר	אֲשֶׁר שָׁם	אֲשֶׁר … שָׁם	אֲשֶׁר ֗֗֗ שָׁם
+adat/forditasok.tsv	szotar=BDB|strong=H8068|entry_id=H8068|jelentes_szam=sz4|mezo=forditas_hu	1/1	׳שׁ בְּצִפֹּרֶן ֗֗֗ כְּתוּבָה	כְּתוּבָה בְּצִפֹּרֶן שׁ׳	כְּתוּבָה … בְּצִפֹּרֶן שׁ׳	כְּתוּבָה ֗֗֗ בְּצִפֹּרֶן שׁ׳

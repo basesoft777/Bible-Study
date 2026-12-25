@@ -1,0 +1,686 @@
+# scope=a zárólista 10–11. szűrői a bővített listán | forras=/home/biblialex/.pardes/ki23_5/utod/k5/naplok/BEOLVASZTAS/bdb_igehely/csere/ki23_5.tsv + /home/biblialex/.pardes/ki23_5/utod/j5/proba9/klon/adat + PARDES_TANU_BDB + konkordancia/Macula_heber_*.tsv | ts=2026-12-25 | modell=claude-sonnet-5-6
+fajta	hely	szoveg	itelet	indok	javitas
+10. szűrő: hamis tartomány	-	-	atment	0 jelzés	
+10. szűrő: hamis „kiesett igehely” mondat	-	-	atment	0 jelzés	
+összetapadt	H1241/4 en	«בָקָר מִקְנֵה» → «מִקְנֵה בָקָר»	alriasztas	régi (a lista előtti) szóközhiány, csak átkerült a másik szóra; ELLENOR_1515_2 U11	nem kötelező: uj = «מִקְנֵה בָקָר » (hátul szóközzel); kulcs strong=H1241|sorszam=4, 1/1
+összetapadt	H3027/8 en	«רָ֫מָה יָדֵנוּ» → «יָדֵנוּ רָ֫מָה»	alriasztas	régi (a lista előtti) szóközhiány, csak átkerült a másik szóra; ELLENOR_1515_2 U11	nem kötelező: uj = «יָדֵנוּ רָ֫מָה » (hátul szóközzel); kulcs strong=H3027|sorszam=8, 1/1
+összetapadt	H4478/2 en	«אֶת־הַמָּן הֶאֱכִילְךָ» → «הֶאֱכִילְךָ אֶת־הַמָּן»	alriasztas	régi (a lista előtti) szóközhiány, csak átkerült a másik szóra; ELLENOR_1515_2 U11	nem kötelező: uj = « הֶאֱכִילְךָ אֶת־הַמָּן» (elöl szóközzel); kulcs strong=H4478|sorszam=2, 1/1
+összetapadt	H6810/3 en	«צעירה אחרת» → «אחרת צעירה»	alriasztas	régi (a lista előtti) szóközhiány, csak átkerült a másik szóra; ELLENOR_1515_2 U11	nem kötelező: uj = « אחרת צעירה» (elöl szóközzel); kulcs strong=H6810|sorszam=3, 1/1
+összetapadt	H7604/8 en	«׳הִשׁ כֹּ֑ל לוֺ מִבְּלִי» → «מִבְּלִי הִשׁ׳ לוֺ כֹּ֑ל»	alriasztas	régi (a lista előtti) szóközhiány, csak átkerült a másik szóra; ELLENOR_1515_2 U11	nem kötelező: uj = «מִבְּלִי הִשׁ׳ לוֺ כֹּ֑ל » (hátul szóközzel); kulcs strong=H7604|sorszam=8, 1/1
+összetapadt	H7626/5 en	«בַשּׁ ׳הִכָּה» → «הִכָּה בַשּׁ׳»	alriasztas	régi (a lista előtti) szóközhiány, csak átkerült a másik szóra; ELLENOR_1515_2 U11	nem kötelező: uj = « הִכָּה בַשּׁ׳» (elöl szóközzel); kulcs strong=H7626|sorszam=5, 1/1
+összetapadt	H1241/teljes hu	«בָקָר מִקְנֵה» → «מִקְנֵה בָקָר»	alriasztas	régi (a lista előtti) szóközhiány, csak átkerült a másik szóra; ELLENOR_1515_2 U11	nem kötelező: uj = «מִקְנֵה בָקָר » (hátul szóközzel); kulcs szotar=BDB|strong=H1241|entry_id=H1241|jelentes_szam=teljes|mezo=forditas_hu, 1/1
+összetapadt	H4478/2 hu	«אֶת־הַמָּן הֶאֱכִילְךָ» → «הֶאֱכִילְךָ אֶת־הַמָּן»	alriasztas	régi (a lista előtti) szóközhiány, csak átkerült a másik szóra; ELLENOR_1515_2 U11	nem kötelező: uj = « הֶאֱכִילְךָ אֶת־הַמָּן» (elöl szóközzel); kulcs szotar=BDB|strong=H4478|entry_id=H4478|jelentes_szam=sz2|mezo=forditas_hu, 1/1
+összetapadt	H6810/3 hu	«צעירה אחרת» → «אחרת צעירה»	alriasztas	régi (a lista előtti) szóközhiány, csak átkerült a másik szóra; ELLENOR_1515_2 U11	nem kötelező: uj = « אחרת צעירה» (elöl szóközzel); kulcs szotar=BDB|strong=H6810|entry_id=H6810|jelentes_szam=sz3|mezo=forditas_hu, 1/1
+összetapadt	H0251/7 en	0; אִישׁ ֗֗֗ אָחִיוGen 13:11 25t 	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H0413/6 en	rds such as אָמַרto say to Gen	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H0413/7 en	וַיָּקָם ק׳ אֶל־הֶבֶלand Cain rose 	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H1444/2 en	דֶרֶת compareגְּדֵרָה); of	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H1709/3 en	ften דְּגֵי הַיָּםGen 9:2 (P), P	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H1802/3 en	minine pluralוַתִּדְלֶנָה 	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H1961/10 en	הִי צְעָקָה גְדֹלָהEx 12:30 (J) 	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H2898/2 en	6; Jer 2:7; טוּבָםJob 21:16; — n	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H3027/2 en	[…]; Zinjirliיד DHM^Sendsc	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H3027/2 en	ses) absoluteיָדוֺת Gen 43	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H3027/7 en	 (followed byעל); הֵנִיעַ 	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H4421/2 en	:4 (both withעל), Joel 4:9	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H5046/9 en	s followed byלְ (sometimes	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H6087/4 en	; followed byכִּי that ye 	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H6806/2 en	30:29; suffixצַעֲדוֺ Jer 1	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H6810/2 en	g; — absoluteצָעִיר Gen 25	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H6822/3 en	man, absoluteצֹפֶה 2Sam 13	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H6908/9 en	.; Participleמְקַכֵּץ Nahu	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H6998/3 en	line singularקָטָ֑ף Ezek 1	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H7070/2 en	:18 +; suffixקְנֹתָם 25:36	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H7324/2 en	ct1singular הֲרִי֫קֹתִיLev 26:33; Mal	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H7650/4 en	line singularנִשְׁבַּע Gen 	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H7650/4 en	line singularיִשָּׁבַע Lev	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H7650/5 en	o followed byוַיּאֹמֶר 1Sa	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H7650/6 en	; followed byפֶּן = that n	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H7650/6 en	, followed byלֵאמֹר 1Sam 2	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H7651/9 en	(הַ)שֶּׁבַע שְׁנַתDeut 15:9; 2Kin	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H8478/18 en	Exod 21:23) גֶפְשׁlife for life, 	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H0213/7 en	rfect, & verbי׳ע.)	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H0376/2 en	ֵהוּ וְאִישׁ אֶת־קְרֹבוֺExod 32:27, אִי	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H0562/3 en	verse); of ׳יJob 23:12 (|| 	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H0644/3 en	ake, object לֶחֶםLev 26:26 (H) 	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H0990/7 en	:10; פְּרִי בֶטֶןused also of fa	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H1961/19 en	me, וַיְהִי לְנָחָשׁExod 4:3 and it	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H1980/21 en	ֺךְ וְטָפֹף תֵּלַכְנָהIsa 3:16 a goi	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H3282/7 en	read probablyאָמְרָם, Co T	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H3867/4 en	; followed byעִם Psa 83:9 	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H3867/7 en	line singularתַּלְוֶה Exod	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H3988/8 en	ְזָה; compareבזה מסס,	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H4135/3 en	line singularמָל Josh 5:4 	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H5066/8 en	ect jussive יַגֵּשׁJob 40:19; וַי	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H5158/3 en	; 47:9a (readהַנַּחַל, see	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H5315/38 en	In any case נפשׁis || לב, com	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H5699/2 en	Egyptian ¹garθa Bondi^38, 	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H5704/17 en	 (followed byאֵין), 1Kin 1	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H5892/15 en	 הַהֻלָּלה ׳הָעEzek 26:17, ׳הָ	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H6616/2 en	15; constructפְּתִיל Judg 	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H6791/2 en	rb?; — pluralצִנִּים Prov 	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H7050/2 en	tive); suffixקַלְעוֺ 17:40	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H7198/7 en	m 22:35 (readוְנִחֲתָה for	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H7198/7 en	חַת) בַּקּ ׳מָשַׁחdraw the bow 1K	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H7264/3 en	nine singularוַתִּרְגְּוִי	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H7307/23 en	 5:4; רוּחַ עִוְעִיםIsa 19:14; רוּ	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H7626/5 en	1:23 (compareמַקֵּל 1Sam 1	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H7937/3 en	ne singular וַיִּשְׁכָּ֑רGen 9:21, 3 ma	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H7937/3 en	 participle שְׁכֻרַתIsa 51:21 (Ges	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H0398/19 en	nine singularתֵּאכֻל 7:23;	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H0398/teljes hu	mű egyes számתֵּאכֻל 7:23;	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H1802/3 hu	ű többes számוַתִּדְלֶנָה 	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H3027/2 hu	]; Zendzsirliיד DHM^Sendsc	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H3027/2 hu	en) absolutusיָדוֺת 1Móz 4	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H3847/teljes hu	mű egyes számלָבֵשׁ Zsolt 9	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H3847/teljes hu	 valószínűlegוְלָֽבְשׁוּ Qr	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H3847/teljes hu	ű többes számתִּלְבַּשְׁןָ 	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H3847/teljes hu	mű egyes számלְבַשׁ 1Kir 22	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H5221/teljes hu	. többes számהֻכּוּ 1Sám 5	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H6030/teljes hu	a participiumעֹנֶה (abszol	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H6810/2 hu	tal; — önállóצָעִיר 1Móz 2	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H6908/teljes hu	; participiumמְקַכֵּץ Náh 	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H6998/3 hu	mű egyes számקָטָ֑ף Ez 17:	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H7235/teljes hu	mű egyes számרַבֶּה צְבָאֲ	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H7650/teljes hu	mű egyes számנִשְׁבַּע 1Móz	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H7650/teljes hu	mű egyes számיִשָּׁבַע 3Mó	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H7650/teljes hu	továbbá utánaוַיּאֹמֶר 1Sá	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H7650/teljes hu	r 40:9; utánaפֶּן = hogy n	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H7650/teljes hu	gadni), utánaלֵאמֹר 1Sám 2	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H7931/teljes hu	mű egyes számיִשְׁכֹּן 1Móz	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H8085/teljes hu	 mellékmondatוְהַיְהוּדִים	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H8478/teljes hu	2Móz 21:23) גֶפְשׁéletet életért, 2	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H0213/7 hu	um is, és igeי׳ע.)	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H1980/15 hu	ak 9:14 az ׳יról, és vihar(	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H2351/teljes hu	ּצָה לְאִישׁ זָרazaz nem házaso	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H3867/7 hu	mű egyes számתַּלְוֶה 2Móz	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H4135/3 hu	mű egyes számמָל Józs 5:4 	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H5699/2 hu	ptomiban ¹garθa Bondi^38, 	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H6616/2 hu	s constructusפְּתִיל Bír 1	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H6791/2 hu	— többes számצִנִּים Péld 	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H7050/2 hu	; suffixummalקַלְעוֺ 17:40	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H7264/3 hu	mű egyes számוַתִּרְגְּוִי	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+összetapadt	H7604/teljes hu	mű egyes számהִשְׁאִיר 2Móz	alriasztas_a_listara	a cella előtte is így állt: nem a lista írta (a forrás szóközhiánya, külön tétel lehet)	
+10. szűrő: elavult forras_hash	-	-	atment	0 jelzés	
+próba nélküli „hibas”	2084 sor	hibas::…::nem_keresheto	valodi (alaki)	l. regi_proba_meres.tsv; a kapu számváltásnál csak a nem_keresheto alakot fogadja, a szűrő viszont azt bukásnak veszi	
+kettőzött könyvnév	H3519/5 en	Job Job 19:9	alriasztas_a_listara	a lista előtt is kettőzött (forráshiba)	
+kettőzött könyvnév	H5650/6 en	Isaiah Isa 20:3	alriasztas_a_listara	a lista előtt is kettőzött (forráshiba)	
+kettőzött könyvnév	H6942/25 en	Job Job 1:5	alriasztas_a_listara	a lista előtt is kettőzött (forráshiba)	
+kettőzött könyvnév	H5030/3 en	Habakkuk Hab 1:1	alriasztas_a_listara	a lista előtt is kettőzött (forráshiba)	
+kettőzött könyvnév	H5650/teljes hu	Jób Jób 1:8	alriasztas_a_listara	a lista előtt is kettőzött (forráshiba)	
+kettőzött könyvnév	H7070/teljes hu	ct Én 4:14	alriasztas_a_listara	a lista előtt is kettőzött (forráshiba)	
+nyitott lista	H3781/2	gépi üzenet az ok helyén: a magyar pár nyitott: a magyar pár nem található	valodi	a magyar pár az angol ↔ magyar פ/מ eltérés miatt nem található: az ANGOL cellában וְכַילַמּוֺת, Zsolt 74:6 וְכֵילַפֹּת	en: «׳בְּכ יַהֲלֹמוּן וְכַילַמּוֺת» → «בְּכ׳ וְכַילַפּוֺת יַהֲלֹמוּן»; hu: «׳בְּכ יַהֲלֹמוּן וְכַילַפּוֺת» → «בְּכ׳ וְכַילַפּוֺת יַהֲלֹמוּן»
+nyitott lista	H4557/3	gépi üzenet az ok helyén: a magyar pár nyitott: a magyar pár nem található	valodi	a MAGYAR cellában הַמִּסְמָּר (מ/פ), ezért nem található a pár; 1Krón 27:24 הַמִּסְפָּר	hu: «וגו דִּבְרֵי בְּמִסְפַּר הַמִּסְמָּר עָלָה ׳לֹא» → «לֹא עָלָה הַמִּסְפָּר בְּמִסְפַּר דִּבְרֵי וגו׳»
+nyitott lista	H4671/7	döntés szerint nyitott, de nincs a listán	alriasztas	a nyitott listán H4671 sz2 alatt áll (a „7” az ELLENOR/KI23.7 számozása); az eszköz NYITOTT_KELL állandója	zarolista.py NYITOTT_KELL: H4671/2
+nyitott lista	H8382/5	döntés szerint nyitott, de nincs a listán	alriasztas	a nyitott listán H8382 sz4 alatt áll	zarolista.py NYITOTT_KELL: H8382/4
+nyitott lista	H6586/5	a régi alak nem áll a cellában: „׳מְּשִׁעִים” (a lista írta a szakaszt)	valodi	a nyitott sor még helytálló (פ/מ hiba), de a regi/uj elavult: a lista átrendezte	nyitott sor: regi «מְּשִׁעִים», uj «פְּשִׁעִים»
+nyitott lista	H6471/8	a régi alak nem áll a cellában: „חֲמִישִׁית ׳מ” (a lista írta a szakaszt)	valodi	a nyitott sor helytálló, a regi elavult	nyitott sor: regi «מ׳ חֲמִישִׁית», uj «פ׳ חֲמִישִׁית»
+nyitott lista	H0834/24	a régi alak nem áll a cellában: „Ruth 2:29” (a lista írta a szakaszt)	valodi	elavult nyitott sor: a lista (KEZI, két tanú) már átírta	törlendő a nyitott listáról
+nyitott lista	H5656/7	a régi alak nem áll a cellában: „31:4” (a lista írta a szakaszt)	valodi	elavult nyitott sor: a lista (KEZI, két tanú) már átírta	törlendő a nyitott listáról
+nyitott lista	H5656/7	a régi alak nem áll a cellában: „2 Chronicles 31:23” (a lista írta a szakaszt)	valodi	elavult nyitott sor: a lista (KEZI, két tanú) már átírta	törlendő a nyitott listáról
+nyitott lista	H5656/7	a régi alak nem áll a cellában: „2 Chronicles 31:35” (a lista írta a szakaszt)	valodi	elavult nyitott sor: a lista (KEZI, két tanú) már átírta	törlendő a nyitott listáról
+11. gyanúlista: latin műcím magyarítása	-	-	atment	0 jelzés	
+próbahely-gyanú	H1931 sorszam=25	֗֗֗ הֵם אֵלֶּה → אֵלֶּה הֵם | próbahely 5Móz 32:39	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 25 versen); a próba a tanúversben futott	
+próbahely-gyanú	H2896 sorszam=34	טוב לא → לא טוב | próbahely Péld 17:26	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 27 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3176 sorszam=4	לָהּ נִדַּח כִּי → כִּי נִדַּח לָהּ | próbahely Zsolt 119:49	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 4 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3615 sorszam=9	הַמֶּלֶךְ רוּחַ וַתֵּכֶל → וַתֵּכֶל רוּחַ הַמֶּלֶךְ | próbahely Ézs 1:28	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 26 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5104 sorszam=2	נ ׳אֲרַם → אֲרַם נ׳ | próbahely 4Móz 24:6	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 12 versen); a próba a tanúversben futott	
+próbahely-gyanú	H6677 sorszam=3	צַוּ ׳עֹל → עֹל צַוּ׳ | próbahely Bír 8:21	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 27 versen); a próba a tanúversben futott	
+próbahely-gyanú	H8267 sorszam=6	שׁ ׳רוּח → רוּח שׁ׳ | próbahely Zsolt 101:7	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 12 versen); a próba a tanúversben futott	
+próbahely-gyanú	H0176 sorszam=7	בְּמָעֻזִּי יַחֲזֵק אוֺ → אוֺ יַחֲזֵק בְּמָעֻזִּי | próbahely Péld 31:4	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H0214 sorszam=5	אוֺצָר בֵּית → בֵּית אוֺצָר | próbahely Neh 10:38	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H0219 sorszam=4	חַיִּים אוֺר → אוֺר חַיִּים | próbahely 1Móz 1:11	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H0286 sorszam=2	יְלוּד אֲחִי → אֲחִי יְלוּד | próbahely 2Sám 8:16	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H0310 sorszam=13	סָפַר אַחֲרֵי → אַחֲרֵי סָפַר | próbahely 1Krón 17:7	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 9 versen); a próba a tanúversben futott	
+próbahely-gyanú	H0369 sorszam=15	לו ואין → ואין לו | próbahely 2Móz 21:11	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 11 versen); a próba a tanúversben futott	
+próbahely-gyanú	H0369 sorszam=20	עֵינַיִם לוֺ אֵין כַּאֲשֶׁר → כַּאֲשֶׁר אֵין לוֺ עֵינַיִם | próbahely Ézs 40:29	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H0389 sorszam=9	כִּי אַךְ → אַךְ כִּי | próbahely 1Móz 7:23	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 18 versen); a próba a tanúversben futott	
+próbahely-gyanú	H0410 sorszam=5	הָאֱלֹהִים בְּנֵי → בְּנֵי הָאֱלֹהִים | próbahely Dán 11:36	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H0457 sorszam=3	אֱלִיל קֶסֶם → קֶסֶם אֱלִיל | próbahely 3Móz 19:4	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 3 versen); a próba a tanúversben futott	
+próbahely-gyanú	H0518 sorszam=10	אֶל שָׁמַע → שָׁמַע אֶל | próbahely 1Móz 38:17	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 14 versen); a próba a tanúversben futott	
+próbahely-gyanú	H0559 sorszam=8	לְעַם לוֺ להיות היום הֶאֱמִירְךָ ׳וי → וי׳ הֶאֱמִירְךָ היום להיות לוֺ לְעַם | próbahely Zsolt 94:4	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H0622 sorszam=13	שׁמשׁ בוא → בוא שׁמשׁ | próbahely 4Móz 10:25	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 5 versen); a próba a tanúversben futott	
+próbahely-gyanú	H0834 sorszam=9	וג אַדִּירֵי הֵמָּה בָּאָ֑רֶץ ׳אֲשֶׁר → אֲשֶׁר בָּאָ֑רֶץ הֵמָּה אַדִּירֵי וג׳ | próbahely Hós 14:4	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 31 versen); a próba a tanúversben futott	
+próbahely-gyanú	H0834 sorszam=18	ל ׳אֲשֶׁר → אֲשֶׁר ל׳ | próbahely 1Móz 14:23	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H0853 sorszam=3	הָאִישׁ אוֺתוֺ → אוֺתוֺ הָאִישׁ | próbahely 1Móz 1:1	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H0853 sorszam=3	הַיּוֺם בְּאוֺתוֺ → בְּאוֺתוֺ הַיּוֺם | próbahely 1Móz 1:1	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H0854 sorszam=3	רפאם את משכב לם יכן לא → לא יכן לם משכב את רפאם | próbahely 1Móz 6:13	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H0854 sorszam=7	פּ ׳אֶת־פְּנֵי → אֶת־פְּנֵי פּ׳ | próbahely 1Móz 9:9	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 3 versen); a próba a tanúversben futott	
+próbahely-gyanú	H0953 sorszam=4	מֵימֶיהָ בו֯ר כְּהָקִיר → כְּהָקִיר בו֯ר מֵימֶיהָ | próbahely 2Móz 21:33	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 4 versen); a próba a tanúversben futott	
+próbahely-gyanú	H0973 sorszam=3	׳בּ בִי נַפְשָׁם וְגַם בָּהֶם נַפְשִׁי וַתִּקְצַר → וַתִּקְצַר נַפְשִׁי בָּהֶם וְגַם נַפְשָׁם בּ׳ בִי | próbahely Péld 20:21	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H0996 sorszam=10	חָצִיר מַיִם כְּבֵין → כְּבֵין מַיִם חָצִיר | próbahely Ez 19:11	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1138 sorszam=5	בְּנֵי מִן → מִן בְּנֵי | próbahely Neh 10:15	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1234 sorszam=2	השחרת מבקע → מבקע השחרת | próbahely Zsolt 78:13	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H1288 sorszam=2	לעלמא שמו בריך → בריך שמו לעלמא | próbahely 2Krón 6:13	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H1356 sorszam=3	וְגֵבִים כְּרָמִים לָהֶם וַיִּתֵּן → וַיִּתֵּן לָהֶם כְּרָמִים וְגֵבִים | próbahely 1Kir 6:9	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 5 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1486 sorszam=5	עַל עָלָה → עָלָה עַל | próbahely 1Krón 24:5	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 3 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1568 sorszam=14	הַגִּלְבֹּעַ מֵהַר → מֵהַר הַגִּלְבֹּעַ | próbahely Józs 22:9	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 8 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1576 sorszam=3	לְ יֵעָשֶׂה → יֵעָשֶׂה לְ | próbahely Abd 1:15	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 3 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1638 sorszam=3	לְ כָּלָה → כָּלָה לְ | próbahely Sir 3:16	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1638 sorszam=3	׳ג לְ נַפְשִׁי → ג׳ נַפְשִׁי לְ | próbahely Sir 3:16	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1696 sorszam=13	לָךְ לַעֲשׂוֺת → לַעֲשׂוֺת לָךְ | próbahely 1Móz 17:3	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 33 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1696 sorszam=17	בְּ דבר → דבר בְּ | próbahely 4Móz 12:2	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H1696 sorszam=25	מִשְׁפָּטִים וַתְּדַבֵּר → וַתְּדַבֵּר מִשְׁפָּטִים | próbahely Én 8:8	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1748 sorszam=6	ד ׳אֶבֶן → אֶבֶן ד׳ | próbahely Ézs 47:5	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1767 sorszam=5	שׁוֺפָר בְּדֵי → בְּדֵי שׁוֺפָר | próbahely 3Móz 25:26	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 3 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1794 sorszam=4	יָשֹׁחַ וְדָכֶה → וְדָכֶה יָשֹׁחַ | próbahely Zsolt 38:9	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H1801 sorszam=3	יִדְלֹ֑גוּ דָּלֹג → דָּלֹג יִדְלֹ֑גוּ | próbahely Ézs 35:6	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1836 sorszam=2	זא הא → הא זא | próbahely Dán 2:18	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1931 sorszam=19	מֵאָבִינוּ אֱלֹהִים הִצִּיל אֲשֶׁר כָּל־הָעשֶׁר וּלְבָנֵינוּ לָנוּ כִּי → כִּי לָנוּ וּלְבָנֵינוּ כָּל־הָעשֶׁר אֲשֶׁר הִצִּיל אֱלֹהִים מֵאָבִינוּ | próbahely 1Móz 7:2	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 15 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1935 sorszam=6	עָלָיו מֵהוֺדְךָ וְנָתַתָּ → וְנָתַתָּ מֵהוֺדְךָ עָלָיו | próbahely Péld 5:9	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1954 sorszam=2	הַמְשֵׁל הַשְׁמֵד → הַשְׁמֵד הַמְשֵׁל | próbahely 4Móz 13:9	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H1964 sorszam=3	הַמֶּלֶךְ בֵּית → בֵּית הַמֶּלֶךְ | próbahely Ézs 6:1	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 14 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1964 sorszam=6	ב ׳חֲצַר ׳י → חֲצַר ב׳ י׳ | próbahely Ez 41:1	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 25 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1979 sorszam=6	לוֺ עוֺלָם הֲלִכוֺת → הֲלִכוֺת עוֺלָם לוֺ | próbahely Jób 6:19	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1980 sorszam=62	הַמִּדְבָּר וְהוֺלַכְּתִּיהָ → וְהוֺלַכְּתִּיהָ הַמִּדְבָּר | próbahely Hós 2:14	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 12 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1980 sorszam=67	דָּבָר יַגֵּיד ה֯כְּנָפַיִם בַּעַל → בַּעַל ה֯כְּנָפַיִם יַגֵּיד דָּבָר | próbahely Péld 16:29	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 3 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1992 sorszam=12	וגו ׳וַהֲמָה → וַהֲמָה וגו׳ | próbahely 1Móz 3:7	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 6 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1992 sorszam=21	וג חִטִּים סֹקְלָה הַבַּיִת שֹׁעֶרֶת ׳וְהִנֵּה → וְהִנֵּה שֹׁעֶרֶת הַבַּיִת סֹקְלָה חִטִּים וג׳ | próbahely 2Móz 30:4	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 4 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1992 sorszam=21	וג ׳וְהֵנָּה → וְהֵנָּה וג׳ | próbahely 2Móz 30:4	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 4 versen); a próba a tanúversben futott	
+próbahely-gyanú	H2015 sorszam=13	לְ בא → בא לְ | próbahely 3Móz 13:25	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 7 versen); a próba a tanúversben futott	
+próbahely-gyanú	H2026 sorszam=12	חֶרֶב בַּהֲרֹג → בַּהֲרֹג חֶרֶב | próbahely Ézs 27:7	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H2142 sorszam=28	זכר זכור → זכור זכר | próbahely 3Móz 26:42	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 7 versen); a próba a tanúversben futott	
+próbahely-gyanú	H2142 sorszam=31	וּרְאֵה הַבִּיטָ֯ → הַבִּיטָ֯ וּרְאֵה | próbahely Zsolt 20:4	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H2399 sorszam=7	חטאו על גבר → גבר על חטאו | próbahely Dán 4:24	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 10 versen); a próba a tanúversben futott	
+próbahely-gyanú	H2470 sorszam=6	חָלוּ֫ לֹא → לֹא חָלוּ֫ | próbahely Ámós 6:6	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 30 versen); a próba a tanúversben futott	
+próbahely-gyanú	H2502 sorszam=9	רַע גָּמַלְתִּי → גָּמַלְתִּי רַע | próbahely 4Móz 32:21	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 12 versen); a próba a tanúversben futott	
+próbahely-gyanú	H2603 sorszam=2	מסבררהם חן → חן מסבררהם | próbahely 1Móz 33:5	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H2605 sorszam=9	חָנָן כְּפַר → כְּפַר חָנָן | próbahely Jer 35:4	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H2664 sorszam=13	מ ׳חֵפֶשׂ → חֵפֶשׂ מ׳ | próbahely 2Krón 35:22	alriasztas	a „talált” hely mássalhangzó-egybeesés (rövidített idézet, pl. „מ׳ חֵפֶשׂ” → חֵפֶשׂ מְחֻפָּשׂ, Zsolt 64:7 az ÚJ sorrendet adja; „בֵּית שׁ׳” = Bét-Semes)	
+próbahely-gyanú	H2673 sorszam=5	יח ׳צואר עד → עד צואר יח׳ | próbahely Dán 11:4	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H2719 sorszam=14	הַגַּלָּבִים ׳ח תַּעַר חַדָּה → ח׳ חַדָּה תַּעַר הַגַּלָּבִים | próbahely 2Móz 20:25	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H2729 sorszam=4	יראו אִיִּים → אִיִּים יראו | próbahely 1Sám 14:15	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 3 versen); a próba a tanúversben futott	
+próbahely-gyanú	H2742 sorszam=7	וָחוּץ רְחוֺב → רְחוֺב וָחוּץ | próbahely Péld 8:10	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H2776 sorszam=2	שֶׁמֶשׁ בֵּית → בֵּית שֶׁמֶשׁ | próbahely Bír 8:13	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H2776 sorszam=3	הֲדַס הַר → הַר הֲדַס | próbahely Bír 8:13	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H2776 sorszam=3	חֶרֶס עִיר → עִיר חֶרֶס | próbahely Bír 8:13	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H3025 sorszam=2	אשמן יגר → יגר אשמן | próbahely 5Móz 28:60	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H3034 sorszam=3	יום כל מודן → מודן כל יום | próbahely Jer 50:14	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H3034 sorszam=3	ומודא עבד → עבד ומודא | próbahely Jer 50:14	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H3068 sorszam=16	יהוה אֲנִי → אֲנִי יהוה | próbahely 2Móz 6:2	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H3076 sorszam=2	בעליחן יחנבעל → יחנבעל בעליחן | próbahely Neh 12:13	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H3077 sorszam=3	לְאַחֲרֹן הַנָּגִיד → הַנָּגִיד לְאַחֲרֹן | próbahely 2Kir 11:4	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 12 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3117 sorszam=18	ההוא ביום → ביום ההוא | próbahely 1Móz 6:3	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3117 sorszam=43	ההוא ביום → ביום ההוא | próbahely Hós 9:5	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 35 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3162 sorszam=3	אחד לב → לב אחד | próbahely Jób 38:7	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3318 sorszam=14	יָָֽצְאָה וְהִיא → וְהִיא יָָֽצְאָה | próbahely 1Sám 17:35	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3359 sorszam=2	יָהּ יָ֫קֶם → יָ֫קֶם יָהּ | próbahely 1Krón 2:41	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H3409 sorszam=6	הַשַּׁעַר יֶרֶךְ → יֶרֶךְ הַשַּׁעַר | próbahely 2Móz 25:31	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 4 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3474 sorszam=10	יִשָּׁ֑רְתִּי לי פקודיך כל → כל פקודיך לי יִשָּׁ֑רְתִּי | próbahely 1Kir 6:35	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3510 sorszam=4	תֶּאֱבָ֑ל נַפְשׁוֺ → נַפְשׁוֺ תֶּאֱבָ֑ל | próbahely Péld 14:13	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3588 sorszam=11	אָמַרְתִּי כִּי → כִּי אָמַרְתִּי | próbahely 1Móz 6:1	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 36 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3588 sorszam=12	כִּי יַעַן → יַעַן כִּי | próbahely 1Móz 6:1	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H3599 sorszam=2	כיסה מן → מן כיסה | próbahely 5Móz 25:13	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3637 sorszam=9	מִדָּבָר מְכַלֵּא → מְכַלֵּא מִדָּבָר | próbahely Jer 6:15	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 10 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3644 sorszam=3	דְּ כְּמָא → כְּמָא דְּ | próbahely 1Móz 19:15	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3651 sorszam=13	לעשׂות עלינו כדבריך כן → כן כדבריך עלינו לעשׂות | próbahely 2Móz 7:6	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3808 sorszam=14	בנים לא וימת → וימת לא בנים | próbahely Jób 6:21	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 6 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3808 sorszam=23	יֵשׁ לֹא → לֹא יֵשׁ | próbahely 1Sám 2:16	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 21 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3819 sorszam=3	ר ׳לֹא → לֹא ר׳ | próbahely Hós 2:1	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H3884 sorszam=4	אגור לולי ֗֗֗ אמרתי → אמרתי לולי אגור | próbahely 2Kir 3:14	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3947 sorszam=20	לְקֻחִים הַצֵּל לַמָּוֶת → הַצֵּל לְקֻחִים לַמָּוֶת | próbahely 1Sám 2:16	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 10 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3967 sorszam=11	אמה ומאת אמה ואלף → ואלף אמה ומאת אמה | próbahely 4Móz 7:86	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 5 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3971 sorszam=9	מ ׳היה בְּ → היה מ׳ בְּ | próbahely 5Móz 32:5	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 4 versen); a próba a tanúversben futott	
+próbahely-gyanú	H4100 sorszam=2	הֵם מָה → מָה הֵם | próbahely 1Móz 4:10	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 9 versen); a próba a tanúversben futott	
+próbahely-gyanú	H4150 sorszam=5	שׁבת חדשׁ חג → חג חדשׁ שׁבת | próbahely Hós 2:11	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 28 versen); a próba a tanúversben futott	
+próbahely-gyanú	H4347 sorszam=4	שׁוֺט עוֺרֵר → עוֺרֵר שׁוֺט | próbahely 1Kir 22:35	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H4592 sorszam=3	מִמְּשֹׁחַ מְעַט וְיֶחְדְּלוּ → וְיֶחְדְּלוּ מְעַט מִמְּשֹׁחַ | próbahely 1Móz 18:4	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 25 versen); a próba a tanúversben futott	
+próbahely-gyanú	H4605 sorszam=7	לְ מִמַּעַל → מִמַּעַל לְ | próbahely 1Móz 22:9	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H4784 sorszam=5	בִי מָרוּ → מָרוּ בִי | próbahely Zsolt 106:33	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 18 versen); a próba a tanúversben futott	
+próbahely-gyanú	H4904 sorszam=5	מ ׳עַרְשׂת → עַרְשׂת מ׳ | próbahely Bír 21:11	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 6 versen); a próba a tanúversben futott	
+próbahely-gyanú	H4908 sorszam=10	י ׳חַצְרוֺת → חַצְרוֺת י׳ | próbahely Dán 4:18	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 5 versen); a próba a tanúversben futott	
+próbahely-gyanú	H4970 sorszam=4	אַעְתִּיר לְךָ לְמָתַי → לְמָתַי אַעְתִּיר לְךָ | próbahely 2Móz 10:7	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H4984 sorszam=28	וגו שְׂאֵת ׳לְיוֺם → לְיוֺם שְׂאֵת וגו׳ | próbahely Jer 51:9	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 6 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5048 sorszam=9	פני מכנגד → מכנגד פני | próbahely 1Móz 33:12	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 6 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5095 sorszam=6	מִסּ לָהֶם ׳וַיָּנִח → וַיָּנִח לָהֶם מִסּ׳ | próbahely 1Móz 47:17	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 3 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5201 sorszam=4	אַפּוֺ לָעַד וַיִּטֹּר → וַיִּטֹּר לָעַד אַפּוֺ | próbahely Én 1:6	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 4 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5301 sorszam=2	נפוח כור → כור נפוח | próbahely Jer 15:9	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H5310 sorszam=3	נֹפֵץ יַד כִּכְלוֺת → כִּכְלוֺת יַד נֹפֵץ | próbahely Zsolt 137:9	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 3 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5315 sorszam=38	נ ׳וּמֶתֶק רֵעֵהוּ מֵעֲצַת → וּמֶתֶק נ׳ מֵעֲצַת רֵעֵהוּ | próbahely Jób 41:21	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5324 sorszam=18	הַמַּצֵּבָה אֵלוֺן → אֵלוֺן הַמַּצֵּבָה | próbahely Dán 2:41	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5367 sorszam=2	ב נוקש → נוקש ב | próbahely Zsolt 9:17	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H5381 sorszam=3	יד ובהשגת → ובהשגת יד | próbahely 3Móz 25:6	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H5381 sorszam=3	ידך והשיגת → והשיגת ידך | próbahely 3Móz 25:6	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H5381 sorszam=4	מענה ישיג → ישיג מענה | próbahely 3Móz 25:6	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H5399 sorszam=3	לְמָחֳרָתָם ׳מֵהַנּ וְעַד־הָעֶרֶב → מֵהַנּ׳ וְעַד־הָעֶרֶב לְמָחֳרָתָם | próbahely Jób 7:4	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 9 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5414 sorszam=35	ב ׳שִׂים → שִׂים ב׳ | próbahely 1Sám 12:13	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 54 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5502 sorszam=3	לָ֑חֶם וְאֵין → וְאֵין לָ֑חֶם | próbahely Jer 46:15	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5502 sorszam=4	עָמַד לאֹ אַבִּירְךָ חָף נָס → נָס חָף אַבִּירְךָ לאֹ עָמַד | próbahely Jer 14:18	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5526 sorszam=4	סָךְ מִי → מִי סָךְ | próbahely 2Móz 40:3	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5526 sorszam=4	סָךְ וּמִי → וּמִי סָךְ | próbahely 2Móz 40:3	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5607 sorszam=2	בְּ הסית → הסית בְּ | próbahely Jób 20:22	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5607 sorszam=2	בְשׂ פֶּן־יְסִיתְךָ ׳כִּי־חֵמָה → כִּי־חֵמָה פֶּן־יְסִיתְךָ בְשׂ׳ | próbahely Jób 20:22	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5619 sorszam=8	חִטִּים מְסַקְּלָה → מְסַקְּלָה חִטִּים | próbahely Ézs 62:10	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5703 sorszam=3	עַד הוֺרַ֔י → הוֺרַ֔י עַד | próbahely Zsolt 21:7	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 3 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5704 sorszam=5	מֵרָחוק עַד → עַד מֵרָחוק | próbahely 2Móz 22:9	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 16 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5704 sorszam=7	עַזָּה עַד ֗֗֗ מצידון → מצידון עַד עַזָּה | próbahely 1Móz 19:4	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5704 sorszam=17	שִׁילֹה כִּי־יָבאֹ עַד → עַד כִּי־יָבאֹ שִׁילֹה | próbahely Józs 2:22	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 40 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5704 sorszam=23	אֶעֱבֹר עַד אָנֹכִי יַחד → יַחד אָנֹכִי עַד אֶעֱבֹר | próbahely Jób 1:18	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5704 sorszam=25	דְּלָא עַד → עַד דְּלָא | próbahely Ézs 47:7	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 5 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5704 sorszam=26	אֲשֶׁר עַל → עַל אֲשֶׁר | próbahely Józs 13:5	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 4 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5704 sorszam=26	י ֵבּרְכַנִי כֹּה ׳עַד אֲשֶׁר עַד → עַד אֲשֶׁר עַד כֹּה ֵבּרְכַנִי י׳ | próbahely Józs 13:5	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 4 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5705 sorszam=8	וג שְׁלִטוּ דִּי עַד ֗֗֗ מְטוֺ ׳לָא → לָא מְטוֺ עַד דִּי שְׁלִטוּ וג׳ | próbahely Ezsd 4:21	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 9 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5750 sorszam=11	שׁלשׁ ובעוד → ובעוד שׁלשׁ | próbahely 1Móz 48:15	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 20 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5750 sorszam=11	וגו עוד ׳ויהי → ויהי עוד וגו׳ | próbahely 1Móz 48:15	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 20 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5756 sorszam=3	בְּ לַחְסוֺת → לַחְסוֺת בְּ | próbahely Ézs 10:31	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5769 sorszam=4	ע ׳בהם → בהם ע׳ | próbahely Ézs 64:5	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 28 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5782 sorszam=7	יִתְעֹרָ֑ר עַל־נָקִי וְחָנֵף → וְחָנֵף עַל־נָקִי יִתְעֹרָ֑ר | próbahely Ézs 64:7	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 3 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5797 sorszam=14	פ ׳עַז → עַז פ׳ | próbahely Zsolt 8:3	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5869 sorszam=16	ע ׳אוֺר → אוֺר ע׳ | próbahely Zsolt 35:19	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H5920 sorszam=9	וּכְבֹדִי יִשְׁעִי על־אלהים → על־אלהים יִשְׁעִי וּכְבֹדִי | próbahely Zsolt 42:6	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 58 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5920 sorszam=17	רָצוֺן עַל → עַל רָצוֺן | próbahely Jób 10:7	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 16 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5920 sorszam=52	על סני → סני על | próbahely Ez 41:15	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 23 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5920 sorszam=52	על חביב → חביב על | próbahely Ez 41:15	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 23 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5971 sorszam=14	הָעָם בְּנֵי → בְּנֵי הָעָם | próbahely 2Kir 23:6	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H5973 sorszam=15	י ׳עם → עם י׳ | próbahely 1Móz 24:25	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 17 versen); a próba a tanúversben futott	
+próbahely-gyanú	H6119 sorszam=4	נוֺדָ֑עוּ לֹא עִקְּבוֺתֶיךָ → עִקְּבוֺתֶיךָ לֹא נוֺדָ֑עוּ | próbahely 1Móz 49:19	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 4 versen); a próba a tanúversben futott	
+próbahely-gyanú	H6172 sorszam=3	ע ׳בְּשַׂר → בְּשַׂר ע׳ | próbahely Hós 2:9	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 17 versen); a próba a tanúversben futott	
+próbahely-gyanú	H6186 sorszam=10	שׁ ׳הֲיֵעָרֵךְ לוֺ → הֲיֵעָרֵךְ שׁ׳ לוֺ | próbahely Ézs 40:18	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 5 versen); a próba a tanúversben futott	
+próbahely-gyanú	H6201 sorszam=2	ענן מערף → מערף ענן | próbahely 5Móz 33:28	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H6242 sorszam=5	אָ֑לֶף עֶשְׂרִים → עֶשְׂרִים אָ֑לֶף | próbahely 2Sám 3:20	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 5 versen); a próba a tanúversben futott	
+próbahely-gyanú	H6342 sorszam=2	על פחד → פחד על | próbahely Zsolt 119:161	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H6440 sorszam=62	קֳדָם מִן → מִן קֳדָם | próbahely 2Móz 14:19	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H6566 sorszam=6	נִפְרָשׂוֺת צאֹן → צאֹן נִפְרָשׂוֺת | próbahely Ézs 25:11	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H6793 sorszam=3	צפון רוח צינת → צינת רוח צפון | próbahely 1Sám 17:7	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H6873 sorszam=3	י ׳קוֺל כַּגִּבּוֺר יִצְרַח → קוֺל י׳ יִצְרַח כַּגִּבּוֺר | próbahely Ézs 42:13	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H6903 sorszam=6	זי זנה לקבל → לקבל זנה זי | próbahely Ezsd 6:13	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 5 versen); a próba a tanúversben futott	
+próbahely-gyanú	H6962 sorszam=4	קַיִט קֻרֵי → קֻרֵי קַיִט | próbahely Jób 8:14	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H7017 sorszam=3	ק ׳בְּנֵי → בְּנֵי ק׳ | próbahely 4Móz 24:21	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 3 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7050 sorszam=2	ק ׳בְּנֵי → בְּנֵי ק׳ | próbahely 2Móz 27:9	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 6 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7070 sorszam=4	י ׳עבד → עבד י׳ | próbahely Jer 6:20	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 9 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7126 sorszam=3	וקרב רחק דֿ → דֿ רחק וקרב | próbahely 1Móz 20:4	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H7152 sorszam=3	קְרִיּוֺת אִישׁ → אִישׁ קְרִיּוֺת | próbahely Jer 48:24	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7200 sorszam=49	אִתּוֺ כְּהִתְרָאוֺת → כְּהִתְרָאוֺת אִתּוֺ | próbahely 1Móz 41:28	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 6 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7200 sorszam=50	אִתּוֺ כְּהֵרָאוֺת → כְּהֵרָאוֺת אִתּוֺ | próbahely 1Móz 41:28	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H7218 sorszam=21	בְּראֹשׁ דֶּרֶךְ נָתַן → נָתַן דֶּרֶךְ בְּראֹשׁ | próbahely Abd 1:15	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 12 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7280 sorszam=7	קָרֵב הִרְגִּיעַ → הִרְגִּיעַ קָרֵב | próbahely 5Móz 28:65	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 7 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7280 sorszam=7	אַקְרִיב אַרְגִּיעַ → אַרְגִּיעַ אַקְרִיב | próbahely 5Móz 28:65	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 7 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7337 sorszam=5	רָֽחֲבוּ וְיָָֽסְפוּ → וְיָָֽסְפוּ רָֽחֲבוּ | próbahely Ézs 30:23	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7337 sorszam=5	נוֺסַף וְהָרֹחַב → וְהָרֹחַב נוֺסַף | próbahely Ézs 30:23	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7337 sorszam=5	וְנוֺסָפָה רָחְבָּהּ → רָחְבָּהּ וְנוֺסָפָה | próbahely Ézs 30:23	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7368 sorszam=6	מִן מְאֹד ׳הַר → הַר׳ מְאֹד מִן | próbahely Jer 27:10	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 8 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7376 sorszam=3	תְּרֻטַּשְׁנָה נְעָרוֺת → נְעָרוֺת תְּרֻטַּשְׁנָה | próbahely Hós 10:14	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7498 sorszam=3	ר ׳בֵּית → בֵּית ר׳ | próbahely 1Krón 8:37	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H7605 sorszam=2	ר ׳וַיַּשְׁאֵר לָנוּ → וַיַּשְׁאֵר ר׳ לָנוּ | próbahely Ezsd 7:20	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 23 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7667 sorszam=3	גִּבֹּרִים מִשִּׁנָּיו → מִשִּׁנָּיו גִּבֹּרִים | próbahely Sof 1:10	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 35 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7667 sorszam=3	יָם מִשְׁבְּרֵי → מִשְׁבְּרֵי יָם | próbahely Sof 1:10	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 35 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7703 sorszam=6	מִוְבְּחֹתָם יַעֲרֹף → יַעֲרֹף מִוְבְּחֹתָם | próbahely Hós 10:14	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 16 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7711 sorszam=2	הַקָּדִים שְׁדֻף → שְׁדֻף הַקָּדִים | próbahely Ámós 4:9	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7723 sorszam=4	שׁ ׳עשׂה → עשׂה שׁ׳ | próbahely Zsolt 119:37	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7751 sorszam=4	י ׳עֵינֵי → עֵינֵי י׳ | próbahely Jer 49:3	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 5 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7760 sorszam=22	׳שׂ בְּתֵבֵל לִבּוֺ → שׂ׳ לִבּוֺ בְּתֵבֵל | próbahely 1Kir 2:19	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 9 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7819 sorszam=10	הַשִּׁטִּים שַׁחַת → שַׁחַת הַשִּׁטִּים | próbahely Ézs 37:30	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7896 sorszam=7	ג ׳יִשְׁבֹּת → יִשְׁבֹּת ג׳ | próbahely 1Kir 11:34	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 4 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7896 sorszam=9	יחדל יָמַי → יָמַי יחדל | próbahely 2Móz 21:30	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 4 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7896 sorszam=9	חֶלְדִּי יְמֵי → יְמֵי חֶלְדִּי | próbahely 2Móz 21:30	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 4 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7918 sorszam=2	אֹזֶן שִׁכֵּךְ → שִׁכֵּךְ אֹזֶן | próbahely 1Móz 8:1	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H7937 sorszam=4	שׁ וְאַף ׳הַשְׁקֵה → הַשְׁקֵה וְאַף שׁ׳ | próbahely Jer 51:27	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 4 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7961 sorszam=4	עֲוִילִים יִשְׁלָיוּ → יִשְׁלָיוּ עֲוִילִים | próbahely 1Krón 4:40	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 5 versen); a próba a tanúversben futott	
+próbahely-gyanú	H8029 sorszam=2	שׁ ׳בְּנֵי → בְּנֵי שׁ׳ | próbahely 1Móz 50:22	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 5 versen); a próba a tanúversben futott	
+próbahely-gyanú	H8033 sorszam=4	׳בְּיִשְׂר קֶבֶר שָׁם מְקוֺם → מְקוֺם שָׁם קֶבֶר בְּיִשְׂר׳ | próbahely 5Móz 1:37	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 10 versen); a próba a tanúversben futott	
+próbahely-gyanú	H8034 sorszam=9	בִשׁ ׳קָרָנוּ → קָרָנוּ בִשׁ׳ | próbahely 2Móz 23:13	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 54 versen); a próba a tanúversben futott	
+próbahely-gyanú	H8034 sorszam=9	שׁ ׳קֹרְאֵי → קֹרְאֵי שׁ׳ | próbahely 2Móz 23:13	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 54 versen); a próba a tanúversben futott	
+próbahely-gyanú	H8121 sorszam=10	שׁ ׳בֵּית → בֵּית שׁ׳ | próbahely 2Sám 12:12	alriasztas	a „talált” hely mássalhangzó-egybeesés (rövidített idézet, pl. „מ׳ חֵפֶשׂ” → חֵפֶשׂ מְחֻפָּשׂ, Zsolt 64:7 az ÚJ sorrendet adja; „בֵּית שׁ׳” = Bét-Semes)	
+próbahely-gyanú	H8138 sorszam=5	פ ׳עֹז → עֹז פ׳ | próbahely 1Kir 14:2	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H8232 sorszam=2	ל שפר → שפר ל | próbahely Dán 3:32	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H8269 sorszam=16	הַמַּשָּׂא סַר → סַר הַמַּשָּׂא | próbahely Ezsd 8:24	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 9 versen); a próba a tanúversben futott	
+próbahely-gyanú	H8289 sorszam=4	לַשּׁ אֲפֵק ׳מֶלֶךְ → מֶלֶךְ אֲפֵק לַשּׁ׳ | próbahely 1Krón 5:16	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 6 versen); a próba a tanúversben futott	
+próbahely-gyanú	H8393 sorszam=4	תּ ׳עָשָׂה → עָשָׂה תּ׳ | próbahely Jób 31:12	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 16 versen); a próba a tanúversben futott	
+próbahely-gyanú	H8416 sorszam=5	תהלות ספר → ספר תהלות | próbahely 2Móz 15:11	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H8454 sorszam=3	הוֺדָ֑עתָּ ׳ות לָרֹב → ות׳ לָרֹב הוֺדָ֑עתָּ | próbahely Jób 5:12	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 7 versen); a próba a tanúversben futott	
+próbahely-gyanú	H8478 sorszam=29	׳מִתּ פ ׳יַד → מִתּ׳ יַד פ׳ | próbahely 2Móz 18:10	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H8641 sorszam=7	עֲרֵמוֺת וּשְׂדֵי → וּשְׂדֵי עֲרֵמוֺת | próbahely 2Móz 29:27	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 6 versen); a próba a tanúversben futott	
+próbahely-gyanú	H8641 sorszam=7	הַמָּוֶת שְׂדוֺת → שְׂדוֺת הַמָּוֶת | próbahely 2Móz 29:27	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 6 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7588 sorszam=3	׳מּ → ׳פּ | próbahely Ézs 5:14	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 16 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3176 strong=H3176	לָהּ נִדַּח כִּי → כִּי נִדַּח לָהּ | próbahely Zsolt 119:49	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 4 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5769 strong=H5769	ע ׳בהם → בהם ע׳ | próbahely Ézs 64:5	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 345 versen); a próba a tanúversben futott	
+próbahely-gyanú	H6677 strong=H6677	צַוּ ׳עֹל → עֹל צַוּ׳ | próbahely Bír 8:21	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 27 versen); a próba a tanúversben futott	
+próbahely-gyanú	H0219 strong=H0219	חַיִּים אוֺר → אוֺר חַיִּים | próbahely 1Móz 1:11	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H0286 strong=H0286	יְלוּד אֲחִי → אֲחִי יְלוּד | próbahely 2Sám 8:16	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H0410 strong=H0410	הָאֱלֹהִים בְּנֵי → בְּנֵי הָאֱלֹהִים | próbahely Dán 11:36	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H0457 strong=H0457	אֱלִיל קֶסֶם → קֶסֶם אֱלִיל | próbahely 3Móz 19:4	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 3 versen); a próba a tanúversben futott	
+próbahely-gyanú	H0834 strong=H0834	וג אַדִּירֵי הֵמָּה בָּאָ֑רֶץ ׳אֲשֶׁר → אֲשֶׁר בָּאָ֑רֶץ הֵמָּה אַדִּירֵי וג׳ | próbahely Hós 14:4	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 31 versen); a próba a tanúversben futott	
+próbahely-gyanú	H0834 strong=H0834	ל ׳אֲשֶׁר → אֲשֶׁר ל׳ | próbahely 1Móz 14:23	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H0973 strong=H0973	׳בּ בִי נַפְשָׁם וְגַם בָּהֶם נַפְשִׁי וַתִּקְצַר → וַתִּקְצַר נַפְשִׁי בָּהֶם וְגַם נַפְשָׁם בּ׳ בִי | próbahely Péld 20:21	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1138 strong=H1138	בְּנֵי מִן → מִן בְּנֵי | próbahely Neh 10:15	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1234 strong=H1234	השחרת מבקע → מבקע השחרת | próbahely Zsolt 78:13	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H1288 strong=H1288	לעלמא שמו בריך → בריך שמו לעלמא | próbahely 2Krón 6:13	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H1356 strong=H1356	וְגֵבִים כְּרָמִים לָהֶם וַיִּתֵּן → וַיִּתֵּן לָהֶם כְּרָמִים וְגֵבִים | próbahely 1Kir 6:9	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 5 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1568 strong=H1568	הַגִּלְבֹּעַ מֵהַר → מֵהַר הַגִּלְבֹּעַ | próbahely Józs 22:9	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 8 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1576 strong=H1576	לְ יֵעָשֶׂה → יֵעָשֶׂה לְ | próbahely Abd 1:15	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 3 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1638 strong=H1638	לְ כָּלָה → כָּלָה לְ | próbahely Sir 3:16	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1638 strong=H1638	׳ג לְ נַפְשִׁי → ג׳ נַפְשִׁי לְ | próbahely Sir 3:16	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1748 strong=H1748	ד ׳אֶבֶן → אֶבֶן ד׳ | próbahely Ézs 47:5	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1767 strong=H1767	שׁוֺפָר בְּדֵי → בְּדֵי שׁוֺפָר | próbahely 3Móz 25:26	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 4 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1794 strong=H1794	יָשֹׁחַ וְדָכֶה → וְדָכֶה יָשֹׁחַ | próbahely Zsolt 38:9	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H1801 strong=H1801	יִדְלֹ֑גוּ דָּלֹג → דָּלֹג יִדְלֹ֑גוּ | próbahely Ézs 35:6	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1935 strong=H1935	עָלָיו מֵהוֺדְךָ וְנָתַתָּ → וְנָתַתָּ מֵהוֺדְךָ עָלָיו | próbahely Péld 5:9	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1954 strong=H1954	הַמְשֵׁל הַשְׁמֵד → הַשְׁמֵד הַמְשֵׁל | próbahely 4Móz 13:9	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H1979 strong=H1979	לוֺ עוֺלָם הֲלִכוֺת → הֲלִכוֺת עוֺלָם לוֺ | próbahely Jób 6:19	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1980 strong=H1980	הַמִּדְבָּר וְהוֺלַכְּתִּיהָ → וְהוֺלַכְּתִּיהָ הַמִּדְבָּר | próbahely Hós 2:14	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 12 versen); a próba a tanúversben futott	
+próbahely-gyanú	H1980 strong=H1980	דָּבָר יַגֵּיד ה֯כְּנָפַיִם בַּעַל → בַּעַל ה֯כְּנָפַיִם יַגֵּיד דָּבָר | próbahely Péld 16:29	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 3 versen); a próba a tanúversben futott	
+próbahely-gyanú	H2399 strong=H2399	חטאו על גבר → גבר על חטאו | próbahely Dán 4:24	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 10 versen); a próba a tanúversben futott	
+próbahely-gyanú	H2470 strong=H2470	חָלוּ֫ לֹא → לֹא חָלוּ֫ | próbahely Ámós 6:6	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 30 versen); a próba a tanúversben futott	
+próbahely-gyanú	H2502 strong=H2502	רַע גָּמַלְתִּי → גָּמַלְתִּי רַע | próbahely 4Móz 32:21	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 12 versen); a próba a tanúversben futott	
+próbahely-gyanú	H2605 strong=H2605	חָנָן כְּפַר → כְּפַר חָנָן | próbahely Jer 35:4	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H2664 strong=H2664	מ ׳חֵפֶשׂ → חֵפֶשׂ מ׳ | próbahely 2Krón 35:22	alriasztas	a „talált” hely mássalhangzó-egybeesés (rövidített idézet, pl. „מ׳ חֵפֶשׂ” → חֵפֶשׂ מְחֻפָּשׂ, Zsolt 64:7 az ÚJ sorrendet adja; „בֵּית שׁ׳” = Bét-Semes)	
+próbahely-gyanú	H2673 strong=H2673	יח ׳צואר עד → עד צואר יח׳ | próbahely Dán 11:4	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H2729 strong=H2729	יראו אִיִּים → אִיִּים יראו | próbahely 1Sám 14:15	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 3 versen); a próba a tanúversben futott	
+próbahely-gyanú	H2742 strong=H2742	וָחוּץ רְחוֺב → רְחוֺב וָחוּץ | próbahely Péld 8:10	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H2776 strong=H2776	שֶׁמֶשׁ בֵּית → בֵּית שֶׁמֶשׁ | próbahely Bír 8:13	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H2776 strong=H2776	הֲדַס הַר → הַר הֲדַס | próbahely Bír 8:13	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H2776 strong=H2776	חֶרֶס עִיר → עִיר חֶרֶס | próbahely Bír 8:13	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H3025 strong=H3025	אשמן יגר → יגר אשמן | próbahely 5Móz 28:60	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H3068 strong=H3068	יהוה אֲנִי → אֲנִי יהוה | próbahely 2Móz 6:2	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H3076 strong=H3076	בעליחן יחנבעל → יחנבעל בעליחן | próbahely Neh 12:13	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H3077 strong=H3077	לְאַחֲרֹן הַנָּגִיד → הַנָּגִיד לְאַחֲרֹן | próbahely 2Kir 11:4	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 12 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3117 strong=H3117	ההוא ביום → ביום ההוא | próbahely 1Móz 6:3	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3117 strong=H3117	ההוא ביום → ביום ההוא | próbahely Hós 9:5	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 35 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3359 strong=H3359	יָהּ יָ֫קֶם → יָ֫קֶם יָהּ | próbahely 1Krón 2:41	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H3409 strong=H3409	הַשַּׁעַר יֶרֶךְ → יֶרֶךְ הַשַּׁעַר | próbahely 2Móz 25:31	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 4 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3474 strong=H3474	יִשָּׁ֑רְתִּי לי פקודיך כל → כל פקודיך לי יִשָּׁ֑רְתִּי | próbahely 1Kir 6:35	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3510 strong=H3510	תֶּאֱבָ֑ל נַפְשׁוֺ → נַפְשׁוֺ תֶּאֱבָ֑ל | próbahely Péld 14:13	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3588 strong=H3588	אָמַרְתִּי כִּי → כִּי אָמַרְתִּי | próbahely 1Móz 6:1	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 36 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3588 strong=H3588	כִּי יַעַן → יַעַן כִּי | próbahely 1Móz 6:1	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H3599 strong=H3599	כיסה מן → מן כיסה | próbahely 5Móz 25:13	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3637 strong=H3637	מִדָּבָר מְכַלֵּא → מְכַלֵּא מִדָּבָר | próbahely Jer 6:15	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 10 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3644 strong=H3644	דְּ כְּמָא → כְּמָא דְּ | próbahely 1Móz 19:15	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3808 strong=H3808	בנים לא וימת → וימת לא בנים | próbahely Jób 6:21	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 6 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3808 strong=H3808	יֵשׁ לֹא → לֹא יֵשׁ | próbahely 1Sám 2:16	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 21 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3819 strong=H3819	ר ׳לֹא → לֹא ר׳ | próbahely Hós 2:1	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H3884 strong=H3884	אגור לולי ֗֗֗ אמרתי → אמרתי לולי אגור | próbahely 2Kir 3:14	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3947 strong=H3947	לְקֻחִים הַצֵּל לַמָּוֶת → הַצֵּל לְקֻחִים לַמָּוֶת | próbahely 1Sám 2:16	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 10 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3967 strong=H3967	אמה ומאת אמה ואלף → ואלף אמה ומאת אמה | próbahely 4Móz 7:86	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 5 versen); a próba a tanúversben futott	
+próbahely-gyanú	H3971 strong=H3971	מ ׳היה בְּ → היה מ׳ בְּ | próbahely 5Móz 32:5	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 4 versen); a próba a tanúversben futott	
+próbahely-gyanú	H4347 strong=H4347	שׁוֺט עוֺרֵר → עוֺרֵר שׁוֺט | próbahely 1Kir 22:35	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H4605 strong=H4605	לְ מִמַּעַל → מִמַּעַל לְ | próbahely 1Móz 22:9	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H4784 strong=H4784	בִי מָרוּ → מָרוּ בִי | próbahely Zsolt 106:33	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 18 versen); a próba a tanúversben futott	
+próbahely-gyanú	H4904 strong=H4904	מ ׳עַרְשׂת → עַרְשׂת מ׳ | próbahely Bír 21:11	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 6 versen); a próba a tanúversben futott	
+próbahely-gyanú	H4970 strong=H4970	אַעְתִּיר לְךָ לְמָתַי → לְמָתַי אַעְתִּיר לְךָ | próbahely 2Móz 10:7	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H4984 strong=H4984	וגו שְׂאֵת ׳לְיוֺם → לְיוֺם שְׂאֵת וגו׳ | próbahely Jer 51:9	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 6 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5095 strong=H5095	מִסּ לָהֶם ׳וַיָּנִח → וַיָּנִח לָהֶם מִסּ׳ | próbahely 1Móz 47:17	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 3 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5201 strong=H5201	אַפּוֺ לָעַד וַיִּטֹּר → וַיִּטֹּר לָעַד אַפּוֺ | próbahely Én 1:6	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 4 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5301 strong=H5301	נפוח כור → כור נפוח | próbahely Jer 15:9	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5310 strong=H5310	נֹפֵץ יַד כִּכְלוֺת → כִּכְלוֺת יַד נֹפֵץ | próbahely Zsolt 137:9	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 3 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5315 strong=H5315	נ ׳וּמֶתֶק רֵעֵהוּ מֵעֲצַת → וּמֶתֶק נ׳ מֵעֲצַת רֵעֵהוּ | próbahely Jób 41:21	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5324 strong=H5324	הַמַּצֵּבָה אֵלוֺן → אֵלוֺן הַמַּצֵּבָה | próbahely Dán 2:41	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 3 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5367 strong=H5367	ב נוקש → נוקש ב | próbahely Zsolt 9:17	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5381 strong=H5381	יד ובהשגת → ובהשגת יד | próbahely 3Móz 25:6	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5381 strong=H5381	ידך והשיגת → והשיגת ידך | próbahely 3Móz 25:6	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5381 strong=H5381	מענה ישיג → ישיג מענה | próbahely 3Móz 25:6	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H5399 strong=H5399	לְמָחֳרָתָם ׳מֵהַנּ וְעַד־הָעֶרֶב → מֵהַנּ׳ וְעַד־הָעֶרֶב לְמָחֳרָתָם | próbahely Jób 7:4	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 9 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5502 strong=H5502	לָ֑חֶם וְאֵין → וְאֵין לָ֑חֶם | próbahely Jer 46:15	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5502 strong=H5502	עָמַד לאֹ אַבִּירְךָ חָף נָס → נָס חָף אַבִּירְךָ לאֹ עָמַד | próbahely Jer 14:18	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5526 strong=H5526	סָךְ מִי → מִי סָךְ | próbahely 2Móz 40:3	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5526 strong=H5526	סָךְ וּמִי → וּמִי סָךְ | próbahely 2Móz 40:3	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5607 strong=H5607	בְּ הסית → הסית בְּ | próbahely Jób 20:22	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5607 strong=H5607	בְשׂ פֶּן־יְסִיתְךָ ׳כִּי־חֵמָה → כִּי־חֵמָה פֶּן־יְסִיתְךָ בְשׂ׳ | próbahely Jób 20:22	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5619 strong=H5619	חִטִּים מְסַקְּלָה → מְסַקְּלָה חִטִּים | próbahely Ézs 62:10	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5703 strong=H5703	עַד הוֺרַ֔י → הוֺרַ֔י עַד | próbahely Zsolt 21:7	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 3 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5705 strong=H5705	וג שְׁלִטוּ דִּי עַד ֗֗֗ מְטוֺ ׳לָא → לָא מְטוֺ עַד דִּי שְׁלִטוּ וג׳ | próbahely Ezsd 4:21	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 9 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5756 strong=H5756	בְּ לַחְסוֺת → לַחְסוֺת בְּ | próbahely Ézs 10:31	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5782 strong=H5782	יִתְעֹרָ֑ר עַל־נָקִי וְחָנֵף → וְחָנֵף עַל־נָקִי יִתְעֹרָ֑ר | próbahely Ézs 64:7	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 67 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5797 strong=H5797	פ ׳עַז → עַז פ׳ | próbahely Zsolt 8:3	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5869 strong=H5869	ע ׳אוֺר → אוֺר ע׳ | próbahely Zsolt 35:19	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H5920 strong=H5920	וּכְבֹדִי יִשְׁעִי על־אלהים → על־אלהים יִשְׁעִי וּכְבֹדִי | próbahely Zsolt 42:6	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 58 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5920 strong=H5920	רָצוֺן עַל → עַל רָצוֺן | próbahely Jób 10:7	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 16 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5920 strong=H5920	על סני → סני על | próbahely Ez 41:15	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 23 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5920 strong=H5920	על חביב → חביב על | próbahely Ez 41:15	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 23 versen); a próba a tanúversben futott	
+próbahely-gyanú	H5971 strong=H5971	הָעָם בְּנֵי → בְּנֵי הָעָם | próbahely 2Kir 23:6	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H6119 strong=H6119	נוֺדָ֑עוּ לֹא עִקְּבוֺתֶיךָ → עִקְּבוֺתֶיךָ לֹא נוֺדָ֑עוּ | próbahely 1Móz 49:19	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 4 versen); a próba a tanúversben futott	
+próbahely-gyanú	H6172 strong=H6172	ע ׳בְּשַׂר → בְּשַׂר ע׳ | próbahely Hós 2:9	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 17 versen); a próba a tanúversben futott	
+próbahely-gyanú	H6201 strong=H6201	ענן מערף → מערף ענן | próbahely 5Móz 33:28	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H6242 strong=H6242	אָ֑לֶף עֶשְׂרִים → עֶשְׂרִים אָ֑לֶף | próbahely 2Sám 3:20	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 5 versen); a próba a tanúversben futott	
+próbahely-gyanú	H6342 strong=H6342	על פחד → פחד על | próbahely Zsolt 119:161	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H6793 strong=H6793	צפון רוח צינת → צינת רוח צפון | próbahely 1Sám 17:7	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H6873 strong=H6873	י ׳קוֺל כַּגִּבּוֺר יִצְרַח → קוֺל י׳ יִצְרַח כַּגִּבּוֺר | próbahely Ézs 42:13	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H6903 strong=H6903	זי זנה לקבל → לקבל זנה זי | próbahely Ezsd 6:13	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 5 versen); a próba a tanúversben futott	
+próbahely-gyanú	H6962 strong=H6962	קַיִט קֻרֵי → קֻרֵי קַיִט | próbahely Jób 8:14	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H7017 strong=H7017	ק ׳בְּנֵי → בְּנֵי ק׳ | próbahely 4Móz 24:21	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 3 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7050 strong=H7050	ק ׳בְּנֵי → בְּנֵי ק׳ | próbahely 2Móz 27:9	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 6 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7152 strong=H7152	קְרִיּוֺת אִישׁ → אִישׁ קְרִיּוֺת | próbahely Jer 48:24	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7200 strong=H7200	אִתּוֺ כְּהִתְרָאוֺת → כְּהִתְרָאוֺת אִתּוֺ | próbahely 1Móz 41:28	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 6 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7200 strong=H7200	אִתּוֺ כְּהֵרָאוֺת → כְּהֵרָאוֺת אִתּוֺ | próbahely 1Móz 41:28	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H7218 strong=H7218	בְּראֹשׁ דֶּרֶךְ נָתַן → נָתַן דֶּרֶךְ בְּראֹשׁ | próbahely Abd 1:15	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 12 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7280 strong=H7280	קָרֵב הִרְגִּיעַ → הִרְגִּיעַ קָרֵב | próbahely 5Móz 28:65	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 7 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7280 strong=H7280	אַקְרִיב אַרְגִּיעַ → אַרְגִּיעַ אַקְרִיב | próbahely 5Móz 28:65	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 7 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7337 strong=H7337	רָֽחֲבוּ וְיָָֽסְפוּ → וְיָָֽסְפוּ רָֽחֲבוּ | próbahely Ézs 30:23	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7337 strong=H7337	נוֺסַף וְהָרֹחַב → וְהָרֹחַב נוֺסַף | próbahely Ézs 30:23	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7337 strong=H7337	וְנוֺסָפָה רָחְבָּהּ → רָחְבָּהּ וְנוֺסָפָה | próbahely Ézs 30:23	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7368 strong=H7368	מִן מְאֹד ׳הַר → הַר׳ מְאֹד מִן | próbahely Jer 27:10	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 8 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7376 strong=H7376	תְּרֻטַּשְׁנָה נְעָרוֺת → נְעָרוֺת תְּרֻטַּשְׁנָה | próbahely Hós 10:14	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7498 strong=H7498	ר ׳בֵּית → בֵּית ר׳ | próbahely 1Krón 8:37	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H7605 strong=H7605	ר ׳וַיַּשְׁאֵר לָנוּ → וַיַּשְׁאֵר ר׳ לָנוּ | próbahely Ezsd 7:20	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 23 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7667 strong=H7667	גִּבֹּרִים מִשִּׁנָּיו → מִשִּׁנָּיו גִּבֹּרִים | próbahely Sof 1:10	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 35 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7667 strong=H7667	יָם מִשְׁבְּרֵי → מִשְׁבְּרֵי יָם | próbahely Sof 1:10	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 35 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7703 strong=H7703	מִוְבְּחֹתָם יַעֲרֹף → יַעֲרֹף מִוְבְּחֹתָם | próbahely Hós 10:14	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 16 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7711 strong=H7711	הַקָּדִים שְׁדֻף → שְׁדֻף הַקָּדִים | próbahely Ámós 4:9	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 2 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7723 strong=H7723	שׁ ׳עשׂה → עשׂה שׁ׳ | próbahely Zsolt 119:37	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7751 strong=H7751	י ׳עֵינֵי → עֵינֵי י׳ | próbahely Jer 49:3	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 5 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7896 strong=H7896	ג ׳יִשְׁבֹּת → יִשְׁבֹּת ג׳ | próbahely 1Kir 11:34	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 4 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7896 strong=H7896	יחדל יָמַי → יָמַי יחדל | próbahely 2Móz 21:30	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 4 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7896 strong=H7896	חֶלְדִּי יְמֵי → יְמֵי חֶלְדִּי | próbahely 2Móz 21:30	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 4 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7918 strong=H7918	אֹזֶן שִׁכֵּךְ → שִׁכֵּךְ אֹזֶן | próbahely 1Móz 8:1	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H7937 strong=H7937	שׁ וְאַף ׳הַשְׁקֵה → הַשְׁקֵה וְאַף שׁ׳ | próbahely Jer 51:27	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 4 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7961 strong=H7961	עֲוִילִים יִשְׁלָיוּ → יִשְׁלָיוּ עֲוִילִים | próbahely 1Krón 4:40	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 5 versen); a próba a tanúversben futott	
+próbahely-gyanú	H8029 strong=H8029	שׁ ׳בְּנֵי → בְּנֵי שׁ׳ | próbahely 1Móz 50:22	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 5 versen); a próba a tanúversben futott	
+próbahely-gyanú	H8138 strong=H8138	פ ׳עֹז → עֹז פ׳ | próbahely 1Kir 14:2	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H8232 strong=H8232	ל שפר → שפר ל | próbahely Dán 3:32	alriasztas	a cellában a felismerő nem lát hivatkozást; a próba a sor héber tanúversében futott (a kapu a tanúhelyeket maga is nézi)	
+próbahely-gyanú	H8289 strong=H8289	לַשּׁ אֲפֵק ׳מֶלֶךְ → מֶלֶךְ אֲפֵק לַשּׁ׳ | próbahely 1Krón 5:16	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 6 versen); a próba a tanúversben futott	
+próbahely-gyanú	H8393 strong=H8393	תּ ׳עָשָׂה → עָשָׂה תּ׳ | próbahely Jób 31:12	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 16 versen); a próba a tanúversben futott	
+próbahely-gyanú	H8416 strong=H8416	תהלות ספר → ספר תהלות | próbahely 2Móz 15:11	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 1 versen); a próba a tanúversben futott	
+próbahely-gyanú	H8454 strong=H8454	הוֺדָ֑עתָּ ׳ות לָרֹב → ות׳ לָרֹב הוֺדָ֑עתָּ | próbahely Jób 5:12	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 7 versen); a próba a tanúversben futott	
+próbahely-gyanú	H7588 strong=H7588	׳מּ → ׳פּ | próbahely Ézs 5:14	alriasztas	a régi alak a cella egyetlen hivatkozott versében sem áll (újramérve 16 versen); a próba a tanúversben futott	
+tanúidézet: egybetűs	H0157 6 (lista 86. sor)	4:3 → Psa 4:3 | Mi 3:2 ψ 4:3 | תֶּאֱהָב֣וּן	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H0408 3 (lista 109. sor)	Psa 83:1 → Psa 83:2 | Is 62:6 ψ 83:2 | אַל	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H0560 4 (lista 176. sor)	Ezra 5:8 → Ezra 5:3 | ל pers. Ezr 5:3 | אָמְרִ֣ין	alriasztas	egybetűs héber az idézetben (ל); héber vers-tanú: Ezsd 5:3	
+tanúidézet: egybetűs	H0776 4 (lista 198. sor)	Psa 46:2 → Psa 46:3 | 9:6 cf. ψ 46:3 | אָ֑רֶץ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H0959 3 (lista 218. sor)	51:9 → 51:19 | contrite heart ψ 51:19 | תִבְזֶֽה	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H0982 11 (lista 221. sor)	Isa 5:10 → Isa 50:10 | ψ 33:21 Is 50:10 | יִבְטַח֙	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H1197 4 (lista 262. sor)	Psa 18:8 → Psa 18:9 | be kindled ψ 18:9 | בָּעֲר֥וּ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H1361 9 (lista 283. sor)	Psa 103:5 → Psa 113:5 | 4, dwelling ψ 113:5 | הַֽמַּגְבִּיהִ֥י	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H1504 11 (lista 298. sor)	Psa 88:5 → Psa 88:6 | Yahweh’s hand ψ 88:6 | נִגְזָֽרוּ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H1760 4 (lista 326. sor)	Psa 35:6 → Psa 35:5 | 14:32, cf. ψ 35:5 | דּוֹחֶֽה	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H1875 10 (lista 347. sor)	28:9 → 1Chr 28:9 | ψ 105:4) 28:9 | דּוֹרֵ֣שׁ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H2256 4 (lista 434. sor)	16:5 → 16:6 | favoured life) ψ 16:6 | חֲבָלִ֣ים	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H2270 3 (lista 435. sor)	Psa 119:68 → Psa 119:63 | Pr 28:24 ψ 119:63 | חָבֵ֣ר	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H3027 7 (lista 525. sor)	10:12 → Psa 10:12 | to rescue ψ 10:12 | יָדֶ֑ךָ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H3045 15 (lista 542. sor)	31:7 → 31:8 | ψ 1:6; 31:8 | יָ֝דַ֗עְתָּ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H3322 3 (lista 592. sor)	Gen 30:28 → Gen 30:38 | ב loc. Gn 30:38 | וַיַּצֵּ֗ג	alriasztas	egybetűs héber az idézetben (ב); héber vers-tanú: 1Móz 30:38	
+tanúidézet: egybetűs	H3467 8 (lista 607. sor)	72:18 → 72:13 | ψ 36:7; 72:13 | יוֹשִֽׁיעַ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H3824 6 (lista 686. sor)	Psa 20:7 → Psa 20:5 | 13:14; 14:7 ψ 20:5 | כִלְבָבֶ֑ךָ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H3882 2 (lista 700. sor)	Psa 104:25 → Psa 104:26 | 40:25; whale ψ 104:26 | לִ֝וְיָתָ֗ן	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H3897 4 (lista 702. sor)	Isa 43:23 → Isa 49:23 | ψ 72:9 Is 49:23 | יְלַחֵ֑כוּ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H4325 20 (lista 776. sor)	Psa 22:16 → Psa 22:15 | 7:5, cf. ψ 22:15 | כַּמַּ֥יִם	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H4422 6 (lista 799. sor)	Prov 19:6 → Prov 19:5 | ψ 124:7 Pr 19:5 | יִמָּלֵֽט	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H5090 8 (lista 906. sor)	48:15 → Psa 48:15 | 23:2); 63:14; ψ 48:15 | יְנַהֲגֵ֣נוּ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H5158 2 (lista 930. sor)	34:5 → Num 34:5 | ה loc. Nu 34:5 | נַ֣חְלָה	alriasztas	egybetűs héber az idézetben (ה); héber vers-tanú: 4Móz 34:5	
+tanúidézet: egybetűs	H5315 29 (lista 951. sor)	Prov 25:14 → Prov 25:13 | ψ 19:8 Pr 25:13 | וְנֶ֖פֶשׁ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H5324 17 (lista 953. sor)	Prov 15:15 → Prov 15:25 | ψ 74:17; Pr 15:25 | וְ֝יַצֵּ֗ב	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H5355 3 (lista 965. sor)	Psa 94:2 → Psa 94:21 | 21:16; 24:4 ψ 94:21 | נָקִ֣י	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H5608 5 (lista 991. sor)	Isa 33:8 → Isa 33:18 | ψ 87:6 Is 33:18 | סֹפֵר֙	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H5848 7 (lista 1023. sor)	101:2 → 102:1 | ψ 61:3; 102:1 | יַעֲטֹ֑ף	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H6225 4 (lista 1072. sor)	Deut 20:19 → Deut 29:19 | ב against, Dt 29:19 | יֶעְשַׁ֨ן	alriasztas	egybetűs héber az idézetben (ב); héber vers-tanú: 5Móz 29:20	
+tanúidézet: egybetűs	H6310 6 (lista 1087. sor)	Eccl 10:3 → Eccl 10:13 | ψ 49:14 Ec 10:13b | פִ֖יהוּ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H6605 4 (lista 1119. sor)	37:14 → Psa 37:14 | Ez 21:33 ψ 37:14 | פָּֽתְח֣וּ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H6923 3 (lista 1169. sor)	18:9 → 18:19 | ψ 18:6, 19 | יְקַדְּמ֥וּנִי	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H7121 6 (lista 1191. sor)	3:5 → Psa 3:5 | Ho 7:7 ψ 3:5 | אֶקְרָ֑א	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H7122 4 (lista 1200. sor)	Psa 59:6 → Psa 59:5 | Is 21:14 ψ 59:5 | לִקְרָאתִ֣י	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H7233 2 (lista 1220. sor)	ct 5:10 → Song 5:10 | ψ 3:7 Ct 5:10 | מֵרְבָבָֽה	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H7495 10 (lista 1262. sor)	41:5 → Psa 41:5 | = me ψ 41:5 | רְפָאָ֥ה	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H7651 6 (lista 1286. sor)	Psa 119:64 → Psa 119:164 | 28 (H), ψ 119:164 | שֶׁ֣בַע	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H7832 10 (lista 1314. sor)	Psa 104:25 → Psa 104:26 | Jb 40:20 ψ 104:26 | לְשַֽׂחֶק	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H7843 10 (lista 1317. sor)	Prov 58:1 → Psa 58:1 | ψ-titles: †57:1; 58:1 | תַּשְׁחֵ֗ת	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H7843 10 (lista 1318. sor)	Prov 57:1 → Psa 57:1 | ψ-titles: †57:1 | תַּ֭שְׁחֵת	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H7941 2 (lista 1339. sor)	Isa 29:8 → Isa 29:9 | ψ 69:13): Is 29:9 | שֵׁכָֽר	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H7999 11 (lista 1344. sor)	35:12 → Psa 35:12 | 44:4 (J) ψ 35:12 | יְשַׁלְּמ֣וּנִי	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H8085 29 (lista 1359. sor)	Psa 22:23 → Psa 22:25 | K 22:19 ψ 22:25 | שָׁמֵֽעַ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H8199 13 (lista 4774. sor)	51:5 → 51:6; Isa 51:5 | judges); c. acc. 1 S 3:13 ψ 51:6 | בְשָׁפְטֶֽךָ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: más szó	H6306 4 (lista 4938. sor)	׳מּ → ׳פּ | פּ׳ | פּ׳	alriasztas	betűcsere ׳מּ → ׳פּ: az idézet maga a „פ׳” (פלוני) rövidítés, az uj geresze a betű előtt áll, ezért nem ismerte fel a szűrő	
+tanúidézet: más szó	H6572 3 (lista 4940. sor)	׳מּ → ׳פּ | פ׳ | פ׳	alriasztas	betűcsere ׳מּ → ׳פּ: az idézet maga a „פ׳” (פלוני) rövidítés, az uj geresze a betű előtt áll, ezért nem ismerte fel a szűrő	
+tanúidézet: más szó	H7588 3 (lista 4944. sor)	׳מּ → ׳פּ | פ׳ | פ׳	alriasztas	betűcsere ׳מּ → ׳פּ: az idézet maga a „פ׳” (פלוני) rövidítés, az uj geresze a betű előtt áll, ezért nem ismerte fel a szűrő	
+tanúidézet: egybetűs	H5401 3 (lista 4981. sor)	29 → 27; 29:11 | ss, usually c. לְ pers.: Gn 27:26, 27 | וַיִּשַּׁק	alriasztas	egybetűs héber az idézetben (ל); héber vers-tanú: 1Móz 27:27, 1Móz 29:11	
+tanúidézet: egybetűs	H7701 3 (lista 5037. sor)	45:2 → 45:9 | ד Am 3:10; Je 6:7; 20:8; Ez 45:9 | וָשֹׁד֙	alriasztas	egybetűs héber az idézetben (ד); héber vers-tanú: Ez 45:9	
+tanúidézet: egybetűs	H6620 2 (lista 5054. sor)	68:5 → 58:5 | n.m. ψ 58:5 | פֶ֥תֶן	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H0157 sz6 (lista 5297. sor)	4:3 → Zsolt 4:3 | Mi 3:2 ψ 4:3 | תֶּאֱהָב֣וּן	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H0408 teljes (lista 5336. sor)	83:1 → 83:2 | Is 62:6 ψ 83:2 | אַל	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H0560 teljes (lista 5391. sor)	5:8 → 5:3 | ל pers. Ezr 5:3 | אָמְרִ֣ין	alriasztas	egybetűs héber az idézetben (ל); héber vers-tanú: Ezsd 5:3	
+tanúidézet: egybetűs	H0776 teljes (lista 5421. sor)	46:2 → 46:3 | 9:6 cf. ψ 46:3 | אָ֑רֶץ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H0959 sz3 (lista 5449. sor)	51:9 → 51:19 | contrite heart ψ 51:19 | תִבְזֶֽה	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H0982 teljes (lista 5452. sor)	5:10 → 50:10 | ψ 33:21 Is 50:10 | יִבְטַח֙	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H1197 sz4 (lista 5491. sor)	18:8 → 18:9 | be kindled ψ 18:9 | בָּעֲר֥וּ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H1361 sz9 (lista 5515. sor)	103:5 → 113:5 | 4, dwelling ψ 113:5 | הַֽמַּגְבִּיהִ֥י	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H1504 sz11 (lista 5529. sor)	88:5 → 88:6 | Yahweh’s hand ψ 88:6 | נִגְזָֽרוּ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H1760 sz4 (lista 5553. sor)	35:6 → 35:5 | 14:32, cf. ψ 35:5 | דּוֹחֶֽה	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H1875 sz10 (lista 5580. sor)	28:9 → 1Krón 28:9 | ψ 105:4) 28:9 | דּוֹרֵ֣שׁ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H2256 teljes (lista 5697. sor)	16:5 → 16:6 | favoured life) ψ 16:6 | חֲבָלִ֣ים	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H2270 sz3 (lista 5699. sor)	119:68 → 119:63 | Pr 28:24 ψ 119:63 | חָבֵ֣ר	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H3027 sz7 (lista 5854. sor)	10:12 → Zsolt 10:12 | to rescue ψ 10:12 | יָדֶ֑ךָ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H3045 teljes (lista 5870. sor)	31:7 → 31:8 | ψ 1:6; 31:8 | יָ֝דַ֗עְתָּ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H3322 sz3 (lista 5943. sor)	30:28 → 30:38 | ב loc. Gn 30:38 | וַיַּצֵּ֗ג	alriasztas	egybetűs héber az idézetben (ב); héber vers-tanú: 1Móz 30:38	
+tanúidézet: egybetűs	H3467 teljes (lista 5988. sor)	72:18 → 72:13 | ψ 36:7; 72:13 | יוֹשִֽׁיעַ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H3824 teljes (lista 6155. sor)	20:7 → 20:5 | 13:14; 14:7 ψ 20:5 | כִלְבָבֶ֑ךָ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H3882 sz2 (lista 6165. sor)	104:25 → 104:26 | 40:25; whale ψ 104:26 | לִ֝וְיָתָ֗ן	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H3897 sz4 (lista 6167. sor)	43:23 → 49:23 | ψ 72:9 Is 49:23 | יְלַחֵ֑כוּ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H4325 teljes (lista 6287. sor)	22:16 → 22:15 | 7:5, cf. ψ 22:15 | כַּמַּ֥יִם	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H4422 teljes (lista 6315. sor)	19:6 → 19:5 | ψ 124:7 Pr 19:5 | יִמָּלֵֽט	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H5090 sz8 (lista 6469. sor)	48:15 → Zsolt 48:15 | 23:2); 63:14; ψ 48:15 | יְנַהֲגֵ֣נוּ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H5158 teljes (lista 6499. sor)	34:5 → 4Móz 34:5 | ה loc. Nu 34:5 | נַ֣חְלָה	alriasztas	egybetűs héber az idézetben (ה); héber vers-tanú: 4Móz 34:5	
+tanúidézet: egybetűs	H5315 sz29 (lista 6521. sor)	25:14 → 25:13 | ψ 19:8 Pr 25:13 | וְנֶ֖פֶשׁ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H5324 sz17 (lista 6523. sor)	15:15 → 15:25 | ψ 74:17; Pr 15:25 | וְ֝יַצֵּ֗ב	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H5355 sz3 (lista 6537. sor)	94:2 → 94:21 | 21:16; 24:4 ψ 94:21 | נָקִ֣י	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H5608 teljes (lista 6593. sor)	33:8 → 33:18 | ψ 87:6 Is 33:18 | סֹפֵר֙	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H5848 sz7 (lista 6636. sor)	101:2 → 102:1 | ψ 61:3; 102:1 | יַעֲטֹ֑ף	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H6225 sz4 (lista 6725. sor)	20:19 → 29:19 | ב against, Dt 29:19 | יֶעְשַׁ֨ן	alriasztas	egybetűs héber az idézetben (ב); héber vers-tanú: 5Móz 29:20	
+tanúidézet: egybetűs	H6310 teljes (lista 6752. sor)	10:3 → 10:13 | ψ 49:14 Ec 10:13b | פִ֖יהוּ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H6605 teljes (lista 6782. sor)	37:14 → Zsolt 37:14 | Ez 21:33 ψ 37:14 | פָּֽתְח֣וּ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H6923 sz3 (lista 6851. sor)	18:9 → 18:19 | ψ 18:6, 19 | יְקַדְּמ֥וּנִי	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H7121 teljes (lista 6892. sor)	3:5 → Zsolt 3:5 | Ho 7:7 ψ 3:5 | אֶקְרָ֑א	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H7122 sz4 (lista 6894. sor)	59:6 → 59:5 | Is 21:14 ψ 59:5 | לִקְרָאתִ֣י	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H7233 sz2 (lista 6917. sor)	ct 5:10 → Én 5:10 | ψ 3:7 Ct 5:10 | מֵרְבָבָֽה	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H7495 teljes (lista 6992. sor)	41:5 → Zsolt 41:5 | = me ψ 41:5 | רְפָאָ֥ה	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H7651 sz6 (lista 7021. sor)	119:64 → 119:164 | 28 (H), ψ 119:164 | שֶׁ֣בַע	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H7832 sz10 (lista 7056. sor)	104:25 → 104:26 | Jb 40:20 ψ 104:26 | לְשַֽׂחֶק	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H7941 sz2 (lista 7080. sor)	29:8 → 29:9 | ψ 69:13): Is 29:9 | שֵׁכָֽר	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H7999 teljes (lista 7085. sor)	35:12 → Zsolt 35:12 | 44:4 (J) ψ 35:12 | יְשַׁלְּמ֣וּנִי	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H8085 teljes (lista 7111. sor)	22:23 → 22:25 | K 22:19 ψ 22:25 | שָׁמֵֽעַ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: egybetűs	H8199 teljes (lista 9861. sor)	51:5 → 51:6; Ézs 51:5 | judges); c. acc. 1 S 3:13 ψ 51:6 | בְשָׁפְטֶֽךָ	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: más szó	H6306 sz4 (lista 10005. sor)	׳מּ → ׳פּ | פּ׳ | פּ׳	alriasztas	betűcsere ׳מּ → ׳פּ: az idézet maga a „פ׳” (פלוני) rövidítés, az uj geresze a betű előtt áll, ezért nem ismerte fel a szűrő	
+tanúidézet: más szó	H6572 sz3 (lista 10007. sor)	׳מּ → ׳פּ | פ׳ | פ׳	alriasztas	betűcsere ׳מּ → ׳פּ: az idézet maga a „פ׳” (פלוני) rövidítés, az uj geresze a betű előtt áll, ezért nem ismerte fel a szűrő	
+tanúidézet: más szó	H7588 sz3 (lista 10011. sor)	׳מּ → ׳פּ | פ׳ | פ׳	alriasztas	betűcsere ׳מּ → ׳פּ: az idézet maga a „פ׳” (פלוני) rövidítés, az uj geresze a betű előtt áll, ezért nem ismerte fel a szűrő	
+tanúidézet: egybetűs	H5401 sz3 (lista 10031. sor)	29 → 27; 29:11 | ss, usually c. לְ pers.: Gn 27:26, 27 | וַיִּשַּׁק	alriasztas	egybetűs héber az idézetben (ל); héber vers-tanú: 1Móz 27:27, 1Móz 29:11	
+tanúidézet: egybetűs	H7701 sz3 (lista 10072. sor)	45:2 → 45:9 | ד Am 3:10; Je 6:7; 20:8; Ez 45:9 | וָשֹׁד֙	alriasztas	egybetűs héber az idézetben (ד); héber vers-tanú: Ez 45:9	
+tanúidézet: egybetűs	H6620 sz2 (lista 10085. sor)	68:5 → 58:5 | n.m. ψ 58:5 | פֶ֥תֶן	alriasztas	az „egy betű” a ψ (Zsoltárok jele); az idézet hivatkozássort ad, nem héber szót	
+tanúidézet: nincs benne a szám	H1697 30 (lista 8. sor)	«good deeds12:12; 19:13» → «good deeds 2Chr 12:12; 19:3» | idézet „2 Ch 12:12”	alriasztas	19:3 → vers-tanú 2Krón 19:3 דְּבָרִ֥ים; Sefaria a sorban: „:18: דברים טובים good deeds 2 Ch 12:12; 19:3; דִּבְרֵי”	
+tanúidézet: nincs benne a szám	H5656 7 (lista 13. sor)	«31:4; 2 Chronicles 31:23; Num 4:31; Num 4:33; 2 Chronicles 31:35;» → «Num 4:4; Num 4:23; Num 4:31; Num 4:33; Num 4:35;» | idézet „מוֹעֵד v 4”	alriasztas	4:23 → vers-tanú 4Móz 4:23 עֲבֹדָ֖ה; Sefaria a sorban: „6:17; 2 Ch 31:2; c. בְּאֹהֶל מוֹעֵד v 4, 23, 31, 33,” | 4:35 → Sefaria a sorban: „31:2; c. בְּאֹהֶל מוֹעֵד v 4, 23, 31, 33, 35, 39, 43;”	
+tanúidézet: nincs benne a szám	H5262 3 (lista 15. sor)	«29:18; 28:21; 28:24; 28:27; 28:30; Numbers 29:33; Numbers 28:37» → «29:18; 29:21; 29:24; 29:27; 29:30; Numbers 29:33; Numbers 29:37» | idézet „14, 31; 29:18”	alriasztas	29:21 → vers-tanú 4Móz 29:21 וְנִסְכֵּיהֶ֡ם; Sefaria a sorban: „Nu 15:5, 7, 10, 24; 28:7, 14, 31; 29:18, 21, 24, 27,” | 29:24 → vers-tanú 4Móz 29:24 וְנִסְכֵּיהֶ֡ם; Sefaria a sorban: „ה Ex 29:40; Lv 23:13, 18; Nu 15:5, 7, 10, 24; 28:7, 14” | 29:27 → vers-tanú 4Móz 29:27 וְנִסְכֵּיהֶ֡ם; Sefaria a sorban: „, 7, 10, 24; 28:7, 14, 31; 29:18, 21, 24, 27, 30, 33,” | 29:30 → vers-tanú 4Móz 29:30 וְנִסְכֵּיהֶ֡ם; Sefaria a sorban: „10, 24; 28:7, 14, 31; 29:18, 21, 24, 27, 30, 33, 37,” | 29:37 → Sefaria a sorban: „28:7, 14, 31; 29:18, 21, 24, 27, 30, 33, 37, especial”	
+tanúidézet: nincs benne a szám	H0834 24 (lista 17. sor)	«2:22; Ruth 2:29» → «Eccl 7:22; Eccl 7:29» | idézet „2:22) v 22”	alriasztas	7:29 → vers-tanú Préd 7:29 אֲשֶׁ֨ר; Sefaria a sorban: „7:18 (with טוֹב: contrast Ru 2:22) v 22, 29; 8:12, 14”	
+tanúidézet: nincs benne a szám	H4803 7 (lista 18. sor)	«Ezra 9:3, + Ezra 9:20» → «Ezek 21:33, + Ezek 21:20» | idézet „Co), v 33”	alriasztas	21:20 → Sefaria a sorban: „eads מ׳ as Pu), v 16 (del. Co), v 33, + v 20 מְרֻטָה f”	
+tanúidézet: nincs benne a szám	H0269 4 (lista 21. sor)	«12; 5:12 (4» → «12; 5:1, 2 (4» | idézet „10, 12; 5:1”	alriasztas	5:2 → vers-tanú Én 5:2 אֲחֹתִ֤י; Sefaria a sorban: „, 2, 4 +, Ct”	
+tanúidézet: nincs benne a szám	H6440 5 (lista 25. sor)	«Exod 35:29-30, 35» → «Exod 34:29-30, 35» | idézet „פ׳ Ex 34:29”	alriasztas	34:30 → vers-tanú 2Móz 34:30 פָּנָ֑יו; Sefaria a sorban: „1; Dn 8:18; 10:9, 15 +; עוֹר פ׳ Ex 34:29, 30, 35; pale” | 34:35 → vers-tanú 2Móz 34:35 פְּנֵ֣י; Sefaria a sorban: „n 8:18; 10:9, 15 +; עוֹר פ׳ Ex 34:29, 30, 35; pale (fr”	
+tanúidézet: nincs benne a szám	H0352 4 (lista 1542. sor)	«Ezekiel 45:27; Ezekiel 45:28» → «Num 28:27; Num 28:28» | idézet „2, 14 cf. 29:2, 3; passover 28:19”	alriasztas	28:27 → vers-tanú 4Móz 28:27 אַ֣יִל; Sefaria a sorban: „cf. Ez 45:23, 24; day of firstfruits Nu 28:27, 28; in 7”	
+tanúidézet: nincs benne a szám	H0352 4 (lista 1543. sor)	«29:19; 29:20» → «28:19; 28:20» | idézet „2, 14 cf. 29:2, 3; passover 28:19”	alriasztas	28:20 → vers-tanú 4Móz 28:20 לָאַ֖יִל; Sefaria a sorban: „8:11, 12, 14 cf. 29:2, 3; passover 28:19, 20 cf. Ez 45”	
+tanúidézet: nincs benne a szám	H5930 3 (lista 4016. sor)	«6:40» → «6:34; 16:40» | idézet „0, 18, 25(×2), 30, 34; 1 Ch 6:34”	alriasztas	16:40 → vers-tanú 1Krón 16:40 עֹל֨וֹת; Sefaria a sorban: „4:7, 10, 18, 25(×2), 30, 34; 1 Ch 6:34; 16:40; 21:26, 2”	
+tanúidézet: nincs benne a szám	H6434 3 (lista 4178. sor)	«43:19» → «43:20; 45:19» | idézet „cf. Kit), Ex 27:2; 38:2; Ez 43:20”	alriasztas	45:19 → vers-tanú Ez 45:19 פִּנּ֥וֹת; Sefaria a sorban: „ָיו, cf. Kit), Ex 27:2; 38:2; Ez 43:20; 45:19; of house”	
+tanúidézet: nincs benne a szám	H5060 15 (lista 4965. sor)	«25:5, 12» → «25:12; 26:5» | idézet „), i.e. bring to ground, Is 25:12”	alriasztas	26:5 → vers-tanú Ézs 26:5 יַגִּיעֶ֖נָּה; Sefaria a sorban: „אָרֶץ), i.e. bring to ground, Is 25:12; 26:5, cf. La 2”	
+tanúidézet: nincs benne a szám	H5253 10 (lista 4967. sor)	«22:10» → «22:28; 23:10» | idézet „Dt 19:14, juss. תַּסֵּג Pr 22:28”	alriasztas	23:10 → vers-tanú Péld 23:10 תַּ֭סֵּג; Sefaria a sorban: „סִּיג Dt 19:14, juss. תַּסֵּג Pr 22:28; 23:10; 3 mpl. י”	
+tanúidézet: nincs benne a szám	H8641 5 (lista 4971. sor)	«45:12» → «48:12» | idézet „z 45:1; 48:8, 9, 20”	alriasztas	48:12 → vers-tanú Ez 48:12 מִתְּרוּמַ֥ת; Sefaria a sorban: „21a, 21c; ת׳ הָאָרְץ קֹדֶשׁ קָֽדָשִׁים v 12. 3. contr”	
+tanúidézet: nincs benne a szám	H8641 5 (lista 4972. sor)	«45:18, 20b; 45:21a; Ezekiel 45:» → «48:18, 20b; 48:21a; 48:21c:» | idézet „z 45:1; 48:8, 9, 20”	alriasztas	48:18 → vers-tanú Ez 48:18 תְּרוּמַ֣ת; Sefaria a sorban: „; called ת׳ הַקֹּדֶשׂ 45:6, 7(×2); 48:10, 18(×2), 20b,” | 48:21 → vers-tanú Ez 48:21 לִתְרֽוּמַת; Sefaria a sorban: „17; also Ez 20:40 Nu 15:19, 20(×2), 21. 1. contr”	
+tanúidézet: nincs benne a szám	H5401 3 (lista 4981. sor)	«29» → «27; 29:11» | idézet „ss, usually c. לְ pers.: Gn 27:26, 27”	alriasztas	29:11 → vers-tanú 1Móz 29:11 וַיִּשַּׁ֥ק; Sefaria a sorban: „iss, usually c. לְ pers.: Gn 27:26, 27; 29:11; 50:1 Ex”	
+tanúidézet: nincs benne a szám	H1697 teljes (lista 5082. sor)	«jó tettek12:12; 19:13» → «jó tettek 2Krón 12:12; 19:3» | idézet „2 Ch 12:12”	alriasztas	19:3 → vers-tanú 2Krón 19:3 דְּבָרִ֥ים; Sefaria a sorban: „:18: דברים טובים good deeds 2 Ch 12:12; 19:3; דִּבְרֵי”	
+tanúidézet: nincs benne a szám	H5656 teljes (lista 5101. sor)	«31:4; 2Krón 31:23; 4Móz 4:31; 4Móz 4:33; 2Krón 31:35;» → «4Móz 4:4; 4Móz 4:23; 4Móz 4:31; 4Móz 4:33; 4Móz 4:35;» | idézet „מוֹעֵד v 4”	alriasztas	4:23 → vers-tanú 4Móz 4:23 עֲבֹדָ֖ה; Sefaria a sorban: „6:17; 2 Ch 31:2; c. בְּאֹהֶל מוֹעֵד v 4, 23, 31, 33,” | 4:35 → Sefaria a sorban: „31:2; c. בְּאֹהֶל מוֹעֵד v 4, 23, 31, 33, 35, 39, 43;”	
+tanúidézet: nincs benne a szám	H5262 teljes (lista 5105. sor)	«29:18; 28:21; 28:24; 28:27; 28:30; 4Móz 29:33; 4Móz 28:37» → «29:18; 29:21; 29:24; 29:27; 29:30; 4Móz 29:33; 4Móz 29:37» | idézet „14, 31; 29:18”	alriasztas	29:21 → vers-tanú 4Móz 29:21 וְנִסְכֵּיהֶ֡ם; Sefaria a sorban: „Nu 15:5, 7, 10, 24; 28:7, 14, 31; 29:18, 21, 24, 27,” | 29:24 → vers-tanú 4Móz 29:24 וְנִסְכֵּיהֶ֡ם; Sefaria a sorban: „ה Ex 29:40; Lv 23:13, 18; Nu 15:5, 7, 10, 24; 28:7, 14” | 29:27 → vers-tanú 4Móz 29:27 וְנִסְכֵּיהֶ֡ם; Sefaria a sorban: „, 7, 10, 24; 28:7, 14, 31; 29:18, 21, 24, 27, 30, 33,” | 29:30 → vers-tanú 4Móz 29:30 וְנִסְכֵּיהֶ֡ם; Sefaria a sorban: „10, 24; 28:7, 14, 31; 29:18, 21, 24, 27, 30, 33, 37,” | 29:37 → Sefaria a sorban: „28:7, 14, 31; 29:18, 21, 24, 27, 30, 33, 37, especial”	
+tanúidézet: nincs benne a szám	H0834 sz24 (lista 5107. sor)	«2:22; Ruth 2:29» → «Préd 7:22; Préd 7:29» | idézet „2:22) v 22”	alriasztas	7:29 → vers-tanú Préd 7:29 אֲשֶׁ֨ר; Sefaria a sorban: „7:18 (with טוֹב: contrast Ru 2:22) v 22, 29; 8:12, 14”	
+tanúidézet: nincs benne a szám	H4803 sz7 (lista 5108. sor)	«Ezsd 9:3, + Ezsd 9:20» → «Ez 21:33, + Ez 21:20» | idézet „Co), v 33”	alriasztas	21:20 → Sefaria a sorban: „eads מ׳ as Pu), v 16 (del. Co), v 33, + v 20 מְרֻטָה f”	
+tanúidézet: nincs benne a szám	H0269 teljes (lista 5111. sor)	«12; 5:12 (4» → «12; 5:1, 2 (4» | idézet „10, 12; 5:1”	alriasztas	5:2 → vers-tanú Én 5:2 אֲחֹתִ֤י; Sefaria a sorban: „, 2, 4 +, Ct”	
+tanúidézet: nincs benne a szám	H6440 teljes (lista 5147. sor)	«2Móz 35:29-30, 35» → «2Móz 34:29-30, 35» | idézet „פ׳ Ex 34:29”	alriasztas	34:30 → vers-tanú 2Móz 34:30 פָּנָ֑יו; Sefaria a sorban: „1; Dn 8:18; 10:9, 15 +; עוֹר פ׳ Ex 34:29, 30, 35; pale” | 34:35 → vers-tanú 2Móz 34:35 פְּנֵ֣י; Sefaria a sorban: „n 8:18; 10:9, 15 +; עוֹר פ׳ Ex 34:29, 30, 35; pale (fr”	
+tanúidézet: nincs benne a szám	H0352 sz4 (lista 7302. sor)	«Ez 45:27; Ez 45:28» → «4Móz 28:27; 4Móz 28:28» | idézet „2, 14 cf. 29:2, 3; passover 28:19”	alriasztas	28:27 → vers-tanú 4Móz 28:27 אַ֣יִל; Sefaria a sorban: „cf. Ez 45:23, 24; day of firstfruits Nu 28:27, 28; in 7”	
+tanúidézet: nincs benne a szám	H0352 sz4 (lista 7303. sor)	«29:19; 29:20» → «28:19; 28:20» | idézet „2, 14 cf. 29:2, 3; passover 28:19”	alriasztas	28:20 → vers-tanú 4Móz 28:20 לָאַ֖יִל; Sefaria a sorban: „8:11, 12, 14 cf. 29:2, 3; passover 28:19, 20 cf. Ez 45”	
+tanúidézet: nincs benne a szám	H5060 teljes (lista 8887. sor)	«25:5, 12» → «25:12; 26:5» | idézet „), i.e. bring to ground, Is 25:12”	alriasztas	26:5 → vers-tanú Ézs 26:5 יַגִּיעֶ֖נָּה; Sefaria a sorban: „אָרֶץ), i.e. bring to ground, Is 25:12; 26:5, cf. La 2”	
+tanúidézet: nincs benne a szám	H5930 teljes (lista 9272. sor)	«6:40» → «6:34; 16:40» | idézet „0, 18, 25(×2), 30, 34; 1 Ch 6:34”	alriasztas	16:40 → vers-tanú 1Krón 16:40 עֹל֨וֹת; Sefaria a sorban: „4:7, 10, 18, 25(×2), 30, 34; 1 Ch 6:34; 16:40; 21:26, 2”	
+tanúidézet: nincs benne a szám	H6434 sz3 (lista 9390. sor)	«43:19» → «43:20; 45:19» | idézet „cf. Kit), Ex 27:2; 38:2; Ez 43:20”	alriasztas	45:19 → vers-tanú Ez 45:19 פִּנּ֥וֹת; Sefaria a sorban: „ָיו, cf. Kit), Ex 27:2; 38:2; Ez 43:20; 45:19; of house”	
+tanúidézet: nincs benne a szám	H8641 teljes (lista 9986. sor)	«45:12» → «48:12» | idézet „z 45:1; 48:8, 9, 20”	alriasztas	48:12 → vers-tanú Ez 48:12 מִתְּרוּמַ֥ת; Sefaria a sorban: „21a, 21c; ת׳ הָאָרְץ קֹדֶשׁ קָֽדָשִׁים v 12. 3. contr”	
+tanúidézet: nincs benne a szám	H8641 teljes (lista 9987. sor)	«45:18, 20b; 45:21a; Ezékiel 45:» → «48:18, 20b; 48:21a; 48:21c:» | idézet „z 45:1; 48:8, 9, 20”	alriasztas	48:18 → vers-tanú Ez 48:18 תְּרוּמַ֣ת; Sefaria a sorban: „; called ת׳ הַקֹּדֶשׂ 45:6, 7(×2); 48:10, 18(×2), 20b,” | 48:21 → vers-tanú Ez 48:21 לִתְרֽוּמַת; Sefaria a sorban: „17; also Ez 20:40 Nu 15:19, 20(×2), 21. 1. contr”	
+tanúidézet: nincs benne a szám	H5253 sz10 (lista 10027. sor)	«22:10» → «22:28; 23:10» | idézet „Dt 19:14, juss. תַּסֵּג Pr 22:28”	alriasztas	23:10 → vers-tanú Péld 23:10 תַּ֭סֵּג; Sefaria a sorban: „סִּיג Dt 19:14, juss. תַּסֵּג Pr 22:28; 23:10; 3 mpl. י”	
+tanúidézet: nincs benne a szám	H5401 sz3 (lista 10031. sor)	«29» → «27; 29:11» | idézet „ss, usually c. לְ pers.: Gn 27:26, 27”	alriasztas	29:11 → vers-tanú 1Móz 29:11 וַיִּשַּׁ֥ק; Sefaria a sorban: „iss, usually c. לְ pers.: Gn 27:26, 27; 29:11; 50:1 Ex”	
+kettőzött könyvnév	H0251/7 en	Ze Zech 7:10	rendben	javítva: a végállapot cellájában „Zech 7:10”	
+kettőzött könyvnév	H0549/3 en	ct Song 4:8	rendben	javítva: a végállapot cellájában „Song 4:8”	
+kettőzött könyvnév	H1129/6 en	1 k 1Kin 7:1	rendben	javítva: a végállapot cellájában „1Kin 7:1”	
+kettőzött könyvnév	H1931/25 en	EC Eccl 1:17	rendben	javítva: a végállapot cellájában „Eccl 1:17”	
+kettőzött könyvnév	H1945/2 en	je Jer 22:18	rendben	javítva: a végállapot cellájában „Jer 22:18”	
+kettőzött könyvnév	H3318/4 en	2 h 2Chr 26:20	rendben	javítva: a végállapot cellájában „2Chr 26:20”	
+kettőzött könyvnév	H3427/10 en	MI Micah 1:11	rendben	javítva: a végállapot cellájában „Micah 1:11”	
+kettőzött könyvnév	H4191/13 en	EC Eccl 7:17	rendben	javítva: a végállapot cellájában „Eccl 7:17”	
+kettőzött könyvnév	H6666/10 en	1k 1Kin 3:6	rendben	javítva: a végállapot cellájában „1Kin 3:6”	
+kettőzött könyvnév	H6912/5 en	Jer Jer 8:2	rendben	javítva: a végállapot cellájában „Jer 8:2”	
+kettőzött könyvnév	H7233/2 en	ct Song 5:10	rendben	javítva: a végállapot cellájában „Song 5:10”	
+kettőzött könyvnév	H0251/teljes hu	Ze Zak 7:10	rendben	javítva: a végállapot cellájában „Zak 7:10”	
+kettőzött könyvnév	H0549/3 hu	ct Én 4:8	rendben	javítva: a végállapot cellájában „Én 4:8”	
+kettőzött könyvnév	H1129/6 hu	1 k 1Kir 7:1	rendben	javítva: a végállapot cellájában „1Kir 7:1”	
+kettőzött könyvnév	H1931/teljes hu	EC Préd 1:17	rendben	javítva: a végállapot cellájában „Préd 1:17”	
+kettőzött könyvnév	H1945/2 hu	je Jer 22:18	rendben	javítva: a végállapot cellájában „Jer 22:18”	
+kettőzött könyvnév	H3318/teljes hu	2 h 2Krón 26:20	rendben	javítva: a végállapot cellájában „2Krón 26:20”	
+kettőzött könyvnév	H3427/teljes hu	MI Mik 1:11	rendben	javítva: a végállapot cellájában „Mik 1:11”	
+kettőzött könyvnév	H4191/teljes hu	EC Préd 7:17	rendben	javítva: a végállapot cellájában „Préd 7:17”	
+kettőzött könyvnév	H6666/teljes hu	1k 1Kir 3:6	rendben	javítva: a végállapot cellájában „1Kir 3:6”	
+kettőzött könyvnév	H6912/teljes hu	Jer Jer 8:2	rendben	javítva: a végállapot cellájában „Jer 8:2”	
+kettőzött könyvnév	H7233/2 hu	ct Én 5:10	rendben	javítva: a végállapot cellájában „Én 5:10”	
+nyitott (C3 109)	H0001/5	«לְמִשְׁפָּחוֺת אָב בֵּית» → «בֵּית אָב לְמִשְׁפָּחוֺת»	rendben	rendezett: a lista átírta («לְמִשְׁפָּחוֺת אָב בֵּית» → «בֵּית אָב לְמִשְׁפָּחוֺת»)	
+nyitott (C3 109)	H1696/25	«מִשְׁפָּטִים וַתְּדַבֵּר» → «וַתְּדַבֵּר מִשְׁפָּטִים»	rendben	rendezett: a lista átírta («מִשְׁפָּטִים וַתְּדַבֵּר» → «וַתְּדַבֵּר מִשְׁפָּטִים»)	
+nyitott (C3 109)	H1870/17	«וּמִשְׁפָּ֑ט ד ׳וְשָֽׁמְרוּ ׳י צְדָקָה לַעֲשׂוֺת» → «וְשָֽׁמְרוּ ד׳ י׳ לַעֲשׂוֺת צְדָקָה וּמִשְׁפָּ֑ט»	rendben	rendezett: a lista átírta («וּמִשְׁפָּ֑ט ד ׳וְשָֽׁמְרוּ ׳י צְדָקָה לַעֲשׂוֺת» → «וְשָֽׁמְרוּ ד׳ י׳ לַעֲשׂוֺת צְדָקָה וּמִשְׁפָּ֑ט»)	
+nyitott (C3 109)	H2490/8	«מִפְּשָׁעֵינוּ מֲחֹלָל» → «מֲחֹלָל מִפְּשָׁעֵינוּ»	rendben	rendezett: a lista átírta («מִפְּשָׁעֵינוּ מֲחֹלָל» → «מֲחֹלָל מִפְּשָׁעֵינוּ»)	
+nyitott (C3 109)	H2835/2	«עִזִּים מִשְׁפַּט בַּשְּׁפִי» → «בַּשְּׁפִי מִשְׁפַּט עִזִּים»	rendben	rendezett: a lista átírta («עִזִּים מִשְׁפַּט בַּשְּׁפִי» → «בַּשְּׁפִי מִשְׁפַּט עִזִּים»)	
+nyitott (C3 109)	H2856/6	«פִּשְׁעִי בִּצְרוֺר חָתוּם» → «חָתוּם בִּצְרוֺר פִּשְׁעִי»	rendben	rendezett: a lista átírta («פִּשְׁעִי בִּצְרוֺר חָתוּם» → «חָתוּם בִּצְרוֺר פִּשְׁעִי»)	
+nyitott (C3 109)	H3781/2	«׳בְּכ יַהֲלֹמוּן וְכַילַפּוֺת» → «בְּכ׳ וְכַילַפּוֺת יַהֲלֹמוּן»	valodi	nem rendezett: a mai nyitott listán más alakkal áll (l. a „gépi szöveg” sort)	
+nyitott (C3 109)	H4188/2	«הַמ ׳מִשְׁפַּחַת» → «מִשְׁפַּחַת הַמ׳»	rendben	rendezett: a lista átírta («הַמ ׳מִשְׁפַּחַת» → «מִשְׁפַּחַת הַמ׳»)	
+nyitott (C3 109)	H4194/4	«מ ׳מִשְׁפַּט» → «מִשְׁפַּט מ׳»	rendben	rendezett: a lista átírta («מ ׳מִשְׁפַּט» → «מִשְׁפַּט מ׳»)	
+nyitott (C3 109)	H4467/3	«צָפ֫וֺנָה מַמְלְכוֺת מִשְׁפְּחֹת» → «מִשְׁפְּחֹת מַמְלְכוֺת צָפ֫וֺנָה»	rendben	rendezett: a lista átírta («צָפ֫וֺנָה מַמְלְכוֺת מִשְׁפְּחֹת» → «מִשְׁפְּחֹת מַמְלְכוֺת צָפ֫וֺנָה»)	
+nyitott (C3 109)	H4605/13	«למ ׳כְנָפַיִם ֹפּרְשֵׂי» → «ֹפּרְשֵׂי כְנָפַיִם למ׳»	rendben	rendezett: a lista átírta («למ ׳כְנָפַיִם ֹפּרְשֵׂי» → «ֹפּרְשֵׂי כְנָפַיִם למ׳»)	
+nyitott (C3 109)	H5607/3	«לְחֵמָה מִשְׂפָּק» → «מִשְׂפָּק לְחֵמָה»	rendben	rendezett: a lista átírta («לְחֵמָה מִשְׂפָּק» → «מִשְׂפָּק לְחֵמָה»)	
+nyitott (C3 109)	H5920/34	«הַמִּשְׁפָּט עַל הַיּוֺשֵׁב» → «הַיּוֺשֵׁב עַל הַמִּשְׁפָּט»	rendben	rendezett: a lista átírta («הַמִּשְׁפָּט עַל הַיּוֺשֵׁב» → «הַיּוֺשֵׁב עַל הַמִּשְׁפָּט»)	
+nyitott (C3 109)	H5973/6	«עם בְּמִשְׁפָּט בּא» → «בּא בְּמִשְׁפָּט עם»	rendben	rendezett: a lista átírta («עם בְּמִשְׁפָּט בּא» → «בּא בְּמִשְׁפָּט עם»)	
+nyitott (C3 109)	H6428/2	«הִתְפַּלָּ֑שְׁתִּי עָפָר» → «עָפָר הִתְפַּלָּ֑שְׁתִּי»	rendben	rendezett: a lista átírta («הִתְפַּלָּ֑שְׁתִּי עָפָר» → «עָפָר הִתְפַּלָּ֑שְׁתִּי»)	
+nyitott (C3 109)	H6955/2	«׳ב ׳ק מִשְׁפְּחוֺת» → «מִשְׁפְּחוֺת ב׳ ק׳»	rendben	rendezett: a lista átírta («׳ב ׳ק מִשְׁפְּחוֺת» → «מִשְׁפְּחוֺת ב׳ ק׳»)	
+nyitott (C3 109)	H6957/4	«וְשַׂמְתִּ֫י לְקָ֔ו מִשְׁפָּט» → «וְשַׂמְתִּ֫י מִשְׁפָּט לְקָ֔ו»	rendben	rendezett: a lista átírta («וְשַׂמְתִּ֫י לְקָ֔ו מִשְׁפָּט» → «וְשַׂמְתִּ֫י מִשְׁפָּט לְקָ֔ו»)	
+nyitott (C3 109)	H7626/13	«׳שׁ וגו ׳מִשְׁפְּחוֺת» → «שׁ׳ מִשְׁפְּחוֺת וגו׳»	rendben	rendezett: a lista átírta («׳שׁ וגו ׳מִשְׁפְּחוֺת» → «שׁ׳ מִשְׁפְּחוֺת וגו׳»)	
+nyitott (C3 109)	H8197/2	«וְחֻפִּם שֻׁפִּים» → «שֻׁפִּים וְחֻפִּם»	rendben	rendezett: a lista átírta («וְחֻפִּם שֻׁפִּים» → «שֻׁפִּים וְחֻפִּם»)	
+nyitott (C3 109)	H8415/4	«ת ׳מִשְׁפָּטֶיךָ רַבָּה» → «מִשְׁפָּטֶיךָ ת׳ רַבָּה»	rendben	rendezett: a lista átírta («ת ׳מִשְׁפָּטֶיךָ רַבָּה» → «מִשְׁפָּטֶיךָ ת׳ רַבָּה»)	
+nyitott (C3 109)	H8435/3	«לתולדוֺתם בְּהִתְיִחֶשׂ לְמִשְׁפְּחֹתָיו וְאֶחָיו» → «וְאֶחָיו לְמִשְׁפְּחֹתָיו בְּהִתְיִחֶשׂ לתולדוֺתם»	rendben	rendezett: a lista átírta («לתולדוֺתם בְּהִתְיִחֶשׂ לְמִשְׁפְּחֹתָיו וְאֶחָיו» → «וְאֶחָיו לְמִשְׁפְּחֹתָיו בְּהִתְיִחֶשׂ לתולדוֺתם»)	
+nyitott (C3 109)	H0011/3	«Job 28:32» → «Job 28:22»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H0212/2	«Exod 1:16» → «Ezek 1:16»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H0739/4	«1Chr 11:26» → «1Chr 11:22»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H0995/21	«Isa 10:12» → «Isa 10:13»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H1245/13	«Psa 37:22» → «Psa 37:32»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H1396/4	«2Sam 1:24» → «2Sam 1:23»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H1419/9	«2Kin 5:12» → «2Kin 5:13»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H1431/10	«Ezek 9:6» → «Ezra 9:6»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H1474/2	«Josh 20:9» → «Josh 20:8»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H1486/3	«Joshua 16:11» → «Joshua 16:1»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H1696/15	«Neh 9:18» → «Neh 9:13»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H1818/8	«Psa 31:10» → «Psa 30:10»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H1961/21	«Gen 12:15» → «Gen 12:16»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H1961/3	«Deut 26:10» → «Deut 26:19»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H2645/5	«Psa 3:8» → «2Chr 3:5»	rendben	rendezett: a „Psa 3:8” nincs a cellában, „2Chr 3:5” a Sefaria szerint jó	
+nyitott (C3 109)	H3220/13	«Isa 11:5» → «Isa 11:15»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H3303/2	«Cant 4:17» → «Cant 4:7»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H3381/31	«Ezekiel 26:30» → «Ezekiel 26:20»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H3499/4	«3:12» → «13:12»	rendben	rendezett: a cellában „13:12” áll (a „3:12” csak részkarakterlánca); Sefaria „13:12 (both D)”	
+nyitott (C3 109)	H3782/4	«Jer 46:13» → «Jer 46:12»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H3988/5	«Exod 20:24» → «Ezek 20:24»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H4069/2	«Exod 18:19» → «Exod 18:14»	rendben	rendezett: a „Exod 18:19” nincs a cellában	
+nyitott (C3 109)	H4310/8	«Job 35:25» → «Job 38:25»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H4853/8	«9:36» → «Jer 23:36»	rendben	rendezett: a lista átírta («9:36» → «23:36»)	
+nyitott (C3 109)	H5186/8	«2Chr 1:14» → «2Chr 1:4»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H5493/7	«Exod 25:16» → «Exod 25:15»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H5640/7	«Gen 26:16» → «Gen 26:15»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H5916/3	«Josh 7:18» → «Josh 6:18»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H6544/4	«Ezek 32:25» → «Exod 32:25»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H6607/2	«1Kin 17:20» → «1Kin 17:10»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H6654/2	«Ezek 34:12» → «Ezek 34:21»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H6785/2	«Prov 31:12» → «Prov 31:13»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H6828/2	«Ezekiel 25:23» → «Prov 25:23»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H7339/2	«Song 3:3» → «Song 3:2»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H7797/3	«Isa 68:14» → «Isa 66:14»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H7901/15	«3:12» → «3:13»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H8152/2	«Gen 14:2» → «Gen 14:1»	rendben	rendezett: a cellában az új alak áll	
+nyitott (C3 109)	H8548/8	«Neh  10:35» → «Neh  10:34»	rendben	rendezett: a lista „Neh 10:35” → „Neh 10:34” (a nyitott sorban dupla szóköz állt)	

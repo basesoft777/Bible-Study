@@ -14,11 +14,17 @@
    - a `regi_proba` nem héber cserénél (ma 1812 sor): a mérés egy commitolt TSV-be kerül, és a mező arra mutat; a pontos alak: `~/.pardes/zarolista_1515/REGI_PROBA_ALAK.md`. A beolvasztóhoz ne nyúlj; a héber cseréknél marad a `gepi`. A nem mérhető sor névvel nyitott;
    - a szűrő leletei (`ELLENOR_1515_2.md` 4. pont, ugyanott). Álriasztás, nem kell vele foglalkozni: a 9 összetapadás (régi hiba) és a 86 egybetűs tanúidézet-gyanú. Valódi: a 22 kettőzött könyvnév (a `83aec7205` javította, a szűrővel újramérendő), a 109 nyitott sor (a `83aec7205` rendezte az árvákat, újramérendő), a 16 „nincs benne a szám” tanúidézet;
    - `JELENTES.md` 53. és 63. sora régi kérdéseket hordoz: újraírandó, „Nyitott kérdés: nincs” sorral, ha igaz.
+   - **A leletek besorolva** (`zaro/OSSZEFOGLALO.md`, Sonnet-alágens, a 10 094-es készülő listán; független ellenőrzés nem volt). A listába viendő, utána új próba:
+     1. **Kihagyásjel:** 57 angol + 57 magyar szórendcserénk elhagyja a „֗֗֗” jelet, ahol a Sefaria „…”-t ír (`zaro/kihagyasjel.tsv`; 30 sorban a jel helye kézi). Kapitányi kérdés, a válaszig nyitva; a gazda javaslata: a jel maradjon meg a Sefaria szerinti helyén.
+     2. `regi_proba`: `zaro/regi_proba_meres.py` és `.tsv` a lánc mappájába kerül, a `csere_ir.py` erre mutató mezőt írjon; 2092 sorból 2069 `hibas`, 23 `nem_merheto` (`zaro/regi_proba_nyitott.tsv`): névvel nyitott. Kivétel előtt a könyvnév-kísérőket a szomszéd cserével együtt nézd.
+     3. `nyitott.tsv`: 8 sor (H3781/2, H4557/3 valódi okkal; H0834/24, H5656/7 törlendő; H6586/5, H6471/8 régi/új frissítendő).
+     4. Fajtánkénti szám: beépített összevetés 56 szócikk = 43 jó változás + 13 kihagyásjel; saját összevető 46 hivatkozássor mind jó, 24 hébersor jó + 10 kihagyásjel; kettőzött könyvnév 0; tanúidézet 16 és próbahely 374 mind álriasztás.
+     5. H7451: a szórendcsere jó; az „אושׁ רע” (helyesen „אִישׁ רע”) a csere előtt is megvolt. Ilyen, nem általunk okozott betűhiba még 9 helyen (név szerint az összefoglalóban): betűcsere csak két tanúval, különben nyitva.
 4. A KÉSZ-ben áll: a végleges lista fájlja és commitja, a vakfolt számai a négy lapra név szerint, a fajtánkénti számok.
 
 ## Fut (mindkettő fájlba ír)
 - **Vakfolt felvétele és teljes próba** (Sonnet-alágens): klón `~/.pardes/ki23_5/utod/k5`, állás `~/.pardes/ki23_5/utod/k5_allapot.md`, próbamappa `~/.pardes/ki23_5/utod/j5`. Ami ott kész és zöld, az ágra másolandó (`naplok/BEOLVASZTAS/bdb_igehely/`), külön commitban.
-- **A zárólista leleteinek besorolása** (Sonnet-alágens): `~/.pardes/ki23_5/utod/zaro/OSSZEFOGLALO.md` és három tábla. A javítást a KI23.5 listájába ez után kell bevinni, majd új próba.
+- A zárólista leleteinek besorolása KÉSZ: `zaro/` (lent a teendői a 3. pontban).
 
 ## KI23.7: mi kész, mi van hátra
 - **„[…]” jel:** vak minta lezárva (`bdb_jel/vak/MERES_kieses2.md`: valódi 112/112, a kontrollok ismétlése mind elutasítva). Lista: `kieses_csere.py`; a mostani `csere/kieses_*.tsv` a proba8-állapoté, a végső állapoton újrafut. Kapufolt: `folt/kieses_kapu.patch` (a `KIESES_LISTA_SHA1` a végső futás után a foltban átírandó). A hét jel nélküli cella név szerint nyitva, a négy lapra egy sem esik.
