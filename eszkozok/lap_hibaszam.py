@@ -18,7 +18,8 @@ A kapu megbukik (a terv 5. pontja), ha
   F2 kézi a szám: a tábla száma nem egyezik a gép írta találatlistával (vagy a lapon újraszámolt számmal / sha256-tal);
   F3 nő a szám: bármely (ok, lap) száma nagyobb, mint az alapon; ha a mérő az alap óta változott, az alap lapjainak az új
      mérővel újramért számához mérünk (`--alap-ujramer`; nincs vagy hibás újramérés: BUKÁS), a mérés javulása nem romlás;
-  F4 kint maradt egy kész ok: a két kiadandó lapon (HAMART-001, ISTENTISZT-001) a kész ok találata nem 0, és kivétel
+  F4 kint maradt egy kész ok: a nulla-mérce négy lapján (D98: HAMART-001, ISTENTISZT-001, TEREMT-001, ANTROP-001) a kész
+     ok találata nem 0, és kivétel
      sem takarja (a kivétel nem nulla: a lap állapota KIVÉTEL, nem KÉSZ; 0-s számú pár kivétele felesleges, az is F4);
   F5 nincs indoka a kivételnek: a kivétel DT-száma nincs a döntések közt, és a szerkesztő „…” idézett mondata sem áll;
   F6 egy PR-ban a mérő és a javítás: ugyanaz a diff írja a mérőt és a lapbemenetet;
@@ -98,6 +99,8 @@ LISTA_OSZLOPOK = ('lap', 'sor', 'ok_id', 'idezet')
 ALAP_UJRA_OSZLOPOK = ('ok_id', 'lap', 'szam_regi_mero', 'szam_uj_mero')
 
 LAPOK_KIADANDO = ('HAMART-001', 'ISTENTISZT-001')
+# F241 D98: a nulla-mérce négy lapra szól (F4, a kivételtábla F7-e, F9, a --ki18-kapu); a kiadandó lapok köre ettől nem bővül.
+LAPOK_MERCE = LAPOK_KIADANDO + ('TEREMT-001', 'ANTROP-001')
 MOTIVUMOK = 'adat/motivumok.tsv'
 NEM_GENERALHATO = 'NEM_GENERALHATO.tsv'          # a lapok mappájában
 KIMARADT_OSZLOPOK = ('lap', 'ok')
@@ -370,8 +373,10 @@ def _importok(szoveg):
     return ki
 
 
-def import_lezart(root):
-    """Az `eszkozok/` alatti .py fájlok, amelyeket a lapkód (közvetlenül vagy áttételesen) importál, a lapkóddal együtt."""
+def import_lezart(root, kezdo_e=None):
+    """Az `eszkozok/` alatti .py fájlok, amelyeket a lapkód (közvetlenül vagy áttételesen) importál, a lapkóddal együtt.
+    `kezdo_e(út)`: más kezdőhalmaz (F241-KI26.1: a javítóréteg-kapu az olvasót is innen indítja); alap: `lapkod_e`."""
+    kezdo_e = kezdo_e or lapkod_e
     eszk = os.path.join(root, 'eszkozok')
     kezdo = []
     for d, _al, fs in os.walk(eszk):
@@ -379,7 +384,7 @@ def import_lezart(root):
             continue
         for f in fs:
             ut = _relut(root, os.path.join(d, f))
-            if lapkod_e(ut):
+            if kezdo_e(ut):
                 kezdo.append(ut)
     latott, sor = set(kezdo), list(kezdo)
     while sor:
@@ -719,9 +724,9 @@ def kivetel_ertelmez(szoveg, dt_ismert=None):
         if d['ok_id'] not in OKOK:
             hibak.append(('F7', n, 'ismeretlen ok: %r' % d['ok_id']))
             jo = False
-        if d['lap'] not in LAPOK_KIADANDO:
-            hibak.append(('F7', n, 'kivétel csak a kiadandó lapra (%s) állhat, nem %r: a többi lapon a szám nem nőhet, '
-                                   'kivétellel sem' % (', '.join(LAPOK_KIADANDO), d['lap'])))
+        if d['lap'] not in LAPOK_MERCE:
+            hibak.append(('F7', n, 'kivétel csak a nulla-mérce lapjaira (%s) állhat, nem %r: a többi lapon a szám nem nőhet, '
+                                   'kivétellel sem' % (', '.join(LAPOK_MERCE), d['lap'])))
             jo = False
         if not re.fullmatch(r'[1-9][0-9]*', d['db']):
             hibak.append(('F7', n, 'a `db` pozitív egész kell legyen (a kivétel nem nulla), nem %r' % d['db']))
@@ -1121,9 +1126,16 @@ def ellenoriz(root=None, alap='origin/main', fej='HEAD', valtozott=None, zart=No
             allapot[(o, l)] = 'KIVÉTEL'
         else:
             allapot[(o, l)] = 'NYITOTT'
-            if o in kesz and l in LAPOK_KIADANDO:
-                b('F4', TABLA, n, 'a kész ok (%s) a kiadandó %s lapon %d találatot mutat%s' % (
+            if o in kesz and l in LAPOK_MERCE:
+                b('F4', TABLA, n, 'a kész ok (%s) a nulla-mércés %s lapon %d találatot mutat%s' % (
                     o, l, szam, ', több, mint a kivétel (%s)' % k[1]['db'] if k else ', és nincs rá kivétel'))
+
+    # D98: a KI18 előtt a mérce minden lapja mért (a ki nem mért lap nem 0)
+    if ki18:
+        for l in LAPOK_MERCE:
+            if l not in mertek:
+                b('F4', TABLA, 0, 'a nulla-mércés %s lap nincs mérve (kimaradt vagy nincs a motívumok közt): a „nem tudom” '
+                                  'nem zöld' % l)
 
     # F8/F9 (KI16-K): a mérés hatóköre és a kivétel jelölése
     if ki18:
@@ -1438,7 +1450,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description='F241-KI16.4: a lapszintű hibaszám kapuja (E56).')
     mod = ap.add_mutually_exclusive_group(required=True)
     mod.add_argument('--kapu', action='store_true', help='a hét bukási feltétel (terv 5. pont)')
-    mod.add_argument('--ki18-kapu', action='store_true', help='a KI18 előfeltétele: a két kiadandó lapon mind a 14 ok 0 vagy igazolt, jelölt kivétel, teljes hatókörű méréssel')
+    mod.add_argument('--ki18-kapu', action='store_true', help='a KI18 előfeltétele: a nulla-mérce négy lapján mind a 14 ok 0 vagy igazolt, jelölt kivétel, teljes hatókörű méréssel')
     mod.add_argument('--meres', action='store_true', help='minden generálható lap mérése; írja a táblát, a találatlistát és a kimaradt-listát')
     mod.add_argument('--generalj', action='store_true', help='a HEAD minden motívumának lapja az --elonezet-gyoker mappába (lapgen, 3–4 GB)')
     mod.add_argument('--alap-ujramer', action='store_true', help='F3 mérőváltozásnál: az alap lapjainak újramérése a fej mérőjével')
