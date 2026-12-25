@@ -3,7 +3,7 @@
 **Csere oka:** a gazda kontextusa a 480 ezres megállásnál jár (a kapitány döntése). A korábbi átadó a git-előzményben (`2fb9d64d1`).
 - Ág: `claude/f241-ki23-5-szal`, munkafa `~/wt-f241-ki23-5-szal` (VPS). Alap: a gyűjtőág **rögzített** feje `e303e18a7`; további mozgó alapot ne kövess (kapitány). A három lista foltjainak egymásra illesztését (A → B → C) más végzi.
 - Brief: `~/.pardes/briefek/SZAL_C_utod_brief.md`, `SZAL_C_brief.md` („A lista szerződése”), `KI23_5_dontesek.md`, `KI23_7_dontesek.md`. A kapitány címe mindig a brief fejlécében.
-- Környezet: `PARDES_TANU_BDB=/home/biblialex/tanu_archivum/pardes_tanu/bdb/api`, `KI235_SCRATCH=<saját mappa a repón kívül>`, `KI235_TS=<nap>`, `KI235_ALAP=$HOME/.pardes/ki23_5/utod/j5/proba9/alap` (enélkül a `teszt_ki235.py` f tétele `FileNotFoundError`-ral bukik).
+- Környezet: `PARDES_TANU_BDB=/home/biblialex/tanu_archivum/pardes_tanu/bdb/api`, `KI235_SCRATCH=<saját mappa a repón kívül>`, `KI235_TS=<nap>`, `KI235_ALAP=$HOME/.pardes/ki23_5/utod/k5` (enélkül a `teszt_ki235.py` f tétele `FileNotFoundError`-ral bukik).
 - Éles táblába írás nincs, lapgenerálás nincs, merge nincs. Nehéz futás: `python3 eszkozok/gepsor.py futtat --leiras "…" -- …`. Lemez: 4 GB szabad hely alá ne menj.
 
 ## Hol tart a KI23.5
