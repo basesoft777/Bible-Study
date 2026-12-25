@@ -97,6 +97,7 @@ class Osszecsukott:
     glosszak: Tuple[object, ...]
     hely_db: int
     vazlatok: Tuple[Tuple[object, object], ...]     # (a jel nyers alakja, Jelolt vagy Kezi)
+    reszleges: bool = False         # a kinyitott részben a `hely_db`-nél kevesebb hely látszik (N137)
 
 
 @dataclasses.dataclass
@@ -125,6 +126,7 @@ class Kartya:
     # F241-KI16.6 F-TART: a tartományban idézett versek a tartománnyal és a pont nevével:
     # (vers, Tartomany, PontNev, a tartomány igehelye)
     tartomany_pontok: Tuple[Tuple[Igehely, object, PontNev, Igehely], ...] = ()
+    takaritas: Tuple[Tuple[str, object], ...] = ()     # (a szakasz jele, K.TakaritasTorles): amit az írásjel-takarítás törölt
 
 
 # --- segédek -------------------------------------------------------------------------------------------------
@@ -739,17 +741,26 @@ def _jelolt(k, strong, szoveg, szotar=SZOTAR_BDB, felulvizsgalat=False):
 # a sablontábla mondatának árnyékát építi. Az egyezést a `teszt_kartya.Arnyekmondat` veti össze a sablontáblával
 # (a kulcs a függvény docstringjében); ha a sablon mondata változik, a teszt bukik, a minták pozíciója nem csúszik
 # el némán.
-def _hely(n):
-    """Árnyék: `s4.p2.app.hiv`, `s4.p2.app.hiv.nincs`."""
-    return '%d hivatkozás' % n if n else 'hivatkozás nélkül'
+def _hely(n, reszleges=False):
+    """Árnyék: `s4.p2.app.hiv` (`.szakasz`), `s4.p2.app.hiv.nincs`."""
+    if not n:
+        return 'hivatkozás nélkül'
+    return ('a teljes szakaszban %d hivatkozás' if reszleges else '%d hivatkozás') % n
 
 
-def _summary_cim(jelek, glosszak, hely_db):
+def _lathato_hely(reszlet):
+    """A vázlatsorban látszó igehelyek száma (a jelölés címadata nélkül). `reszlet`: Jelolt vagy Keret (címke)."""
+    szoveg = reszlet.szoveg() if isinstance(reszlet, Jelolt) else reszlet.kesz
+    return len(K.hivatkozasok(re.sub(r'<[^>]*>', '', szoveg)))
+
+
+def _summary_cim(jelek, glosszak, hely_db, reszleges=False):
     """Árnyék: `s4.p2.app.summary.egy` (`.ures`), `s4.p2.app.summary.tobb` (`.tovabb`, `.ures`). `jelek`: a futam
     nyers jelei; `glosszak`: a meglévő meghatározások szövege."""
     if len(jelek) == 1:
         jel = gerinc_be.pontos_jel(jelek[0])
-        return ('%s — %s (%s)' % (jel, glosszak[0], _hely(hely_db))) if glosszak else '%s (%s)' % (jel, _hely(hely_db))
+        hely = _hely(hely_db, reszleges)
+        return ('%s — %s (%s)' % (jel, glosszak[0], hely)) if glosszak else '%s (%s)' % (jel, hely)
     return '%s – %s (%d szakasz)%s' % (gerinc_be.pontos_jel(jelek[0]), gerinc_be.pontos_jel(jelek[-1]), len(jelek),
                                        (': ' + ' · '.join(glosszak[:4]) + (' …' if len(glosszak) > 4 else ''))
                                        if glosszak else '')
@@ -782,7 +793,10 @@ def _fejcim_keretek(szam, arami, strong_kod, i, n, van_cimszo):
 
 def _futam_elem(k, strong, futam, szotar=SZOTAR_BDB):
     """Az összecsukott futam: a summary és a vázlatsorok; a bekezdés a régi keret-alakkal."""
-    cim = _summary_cim([x[0] for x in futam], [x[3] for x in futam if x[3]], futam[0][4] if len(futam) == 1 else 0)
+    hely_db = futam[0][4] if len(futam) == 1 else 0
+    # N137: a szám a teljes szakaszé; ha a kinyitott részben kevesebb hely látszik, a felirat ezt kimondja
+    reszleges = bool(hely_db) and _lathato_hely(futam[0][2]) < hely_db
+    cim = _summary_cim([x[0] for x in futam], [x[3] for x in futam if x[3]], hely_db, reszleges)
     darabok = [K.Keret('<details>\n<summary>%s</summary>\n\n' % cim)]
     vazlatok = []
     for n, (jel, kk, vazlat, _gl, _db, _ge, megjelenito) in enumerate(futam):
@@ -795,8 +809,7 @@ def _futam_elem(k, strong, futam, szotar=SZOTAR_BDB):
     jelek = tuple(k.g.jel(szotar, strong.kod, f[1], prozai=True) for f in (futam[:1] if len(futam) == 1
                                                                            else (futam[0], futam[-1])))
     gl_ertekek = tuple(f[5] for f in futam if f[5] is not None)
-    return AppElem('futam', K.Bekezdes(darabok), Osszecsukott(jelek, gl_ertekek, futam[0][4] if len(futam) == 1 else 0,
-                                                            tuple(vazlatok)))
+    return AppElem('futam', K.Bekezdes(darabok), Osszecsukott(jelek, gl_ertekek, hely_db, tuple(vazlatok), reszleges))
 
 
 def _szakasz_lista(k, strong, szakaszok, p, elnyelt, hiv_db, szotar=SZOTAR_BDB, elavult=frozenset()):
@@ -866,6 +879,15 @@ def _szakasz_lista(k, strong, szakaszok, p, elnyelt, hiv_db, szotar=SZOTAR_BDB, 
 def _massalhangzok(szo):
     """A héber szó mássalhangzói (NFD, a pontozás nélkül): a címszavak összevetéséhez."""
     return ''.join(c for c in unicodedata.normalize('NFD', szo or '') if 'א' <= c <= 'ת')
+
+
+def _torles_helye(elem, torles):
+    """(a szakasz jele, a törlés): a kibontott szakasznál az elem jele, a futamnál a vázlatsor kerete („- 2a — ”) adja."""
+    if elem.fajta == 'szakasz':
+        return elem.adat[0].ertek, torles
+    if elem.fajta == 'futam':
+        return elem.bek.darabok[torles.darab - 1].kesz[2:].split(' — ')[0], torles
+    return elem.fajta, torles
 
 
 def sajat_cimszo_kell(cimszo_nyers, arami, strong_cimszo):
@@ -938,9 +960,10 @@ def bdb_kartya(k, strong, kut_kulcsok, versek, cimszo, kut_versek=None):
         K.szakszavak(elem.bek)
         K.karoli_szamozas(elem.bek, terkep, k.karoli.halmaz(), k.b, strong)
         K.azonosito_kapu(elem.bek)
+    torlesek = []
     for elem in app:                         # a kész lap lépései: írásjel-takarítás, a BDB belső jelei
         elem.bek.kesz = True
-        K.takaritas(elem.bek)
+        torlesek.extend(_torles_helye(elem, t) for t in K.takaritas(elem.bek))
         K.belso_jelek_torlese(elem.bek)
     olvasoi, helyein, nem_idezett, tartomanyban, pont_nelkul, tart_pontok = _olvasoi(k, strong, fa, p, hiv_db)
     megj = []
@@ -952,7 +975,7 @@ def bdb_kartya(k, strong, kut_kulcsok, versek, cimszo, kut_versek=None):
             megj.append((k.igehely(vers), t, g.jel(SZOTAR_BDB, st, t.kulcs, prozai=True)))
     nem_idezett, nem_tart = tartomany_bontas(k, nem_idezett, versek)
     return Kartya(strong, SZOTAR_BDB, olvasoi, helyein, nem_idezett, tartomanyban, pont_nelkul, tuple(app),
-                  tuple(megj), nem_idezett_tartomanyban=nem_tart, tartomany_pontok=tart_pontok)
+                  tuple(megj), nem_idezett_tartomanyban=nem_tart, tartomany_pontok=tart_pontok, takaritas=tuple(torlesek))
 
 
 def thayer_kartya(k, strong, kut_kulcsok, versek):
@@ -978,16 +1001,17 @@ def thayer_kartya(k, strong, kut_kulcsok, versek):
     app.extend(_szakasz_lista(k, strong, sz['szakaszok'], p, {}, hiv_db, SZOTAR_THAYER, elavult))
     for elem in app:
         K.azonosito_kapu(elem.bek)
+    torlesek = []
     for elem in app:
         elem.bek.kesz = True
-        K.takaritas(elem.bek)
+        torlesek.extend(_torles_helye(elem, t) for t in K.takaritas(elem.bek))
         K.belso_jelek_torlese(elem.bek)
     olvasoi, helyein, nem_idezett, tartomanyban, pont_nelkul, tart_pontok = _olvasoi(k, strong, fa, p, hiv_db,
                                                                                       SZOTAR_THAYER)
     nem_idezett, nem_tart = tartomany_bontas(k, nem_idezett, versek)
     return Kartya(strong, SZOTAR_THAYER, olvasoi, helyein, nem_idezett, tartomanyban, pont_nelkul, tuple(app), (),
                   tuple(sorted(elavult, key=lambda x: int(x[2:]))), nem_idezett_tartomanyban=nem_tart,
-                  tartomany_pontok=tart_pontok)
+                  tartomany_pontok=tart_pontok, takaritas=tuple(torlesek))
 
 
 def kiejtes_menet(kartyak, latott, kiejto, bdb_jelek):

@@ -1,0 +1,7 @@
+# F241-KI25.1, N-F175f: a verzió-DOI cseréje az összesítő (concept) DOI-ra az adattáblákban. NEM beírva: a tábla írása a kapitányé.
+# A concept DOI forrása: eszkozok/nyilt_mag_export.py DOI_* (b8b7693a1, 2026-11-15) és NYITOTT_FELADATOK.md N-F175f.
+# A beírás után: python naplok/KI25_1/szamlalo.py (a „névtábla:” sor üres legyen); az új lapgen a DOI-t csak innen olvassa.
+tabla	kulcs	mezo	elofordulas	regi	uj	ok	tanuk	indok	proveniencia	cella_hash
+adat/olvasoi_nevtabla.tsv	tipus=kiadasi_adat|kulcs=nyilt_mag_doi	olvasoi_nev	1/1	10.5281/zenodo.24141612	10.5281/zenodo.24141611	VERZIO-DOI	manual	az idézési hely az összesítő (concept) DOI-t adja (N-F175f)	manual	8de99efb680566c19146bd46d1f7872a146417c5
+adat/olvasoi_nevtabla.tsv	tipus=kiadasi_adat|kulcs=karoli_strong_doi	olvasoi_nev	1/1	10.5281/zenodo.24141884	10.5281/zenodo.24141883	VERZIO-DOI	manual	az idézési hely az összesítő (concept) DOI-t adja (N-F175f)	manual	2a08323870c7e32245e9c0882564a308fdeab1da
+adat/licencek.tsv	dataset=karoli_modern	forras_hely	1/1	10.5281/zenodo.24141950	10.5281/zenodo.24141949	VERZIO-DOI	manual	az idézési hely az összesítő (concept) DOI-t adja (N-F175f)	manual	f2b62246bb319dbf9c1e5ceb9d667017d6376a03

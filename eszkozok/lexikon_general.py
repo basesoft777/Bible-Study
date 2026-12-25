@@ -680,14 +680,14 @@ SZERZO_NEV = 'Demeter Tamás'
 # új lapgen ugyanezt az olvasói névtáblából (`adat/olvasoi_nevtabla.tsv`, `kiadasi_adat`) veszi.
 LEXIKON_CIM_HU = 'Biblia-Lexikon'
 KANONIKUS_ALAP_URL = 'https://biblialex.org'
-# a nyílt adatmag concept DOI-ja (Zenodo); a felhasználó (2026-11-11): Zenodo-feltöltés „még nem volt” — a HAMART kiadása
-# után a felhasználó lépése, a kapott DOI ide kerül
-# a felhasználó (2026-11-11): „nyílt adatmag doi: 10.5281/zenodo.24141612” — egy Zenodo-piszkozat lefoglalt DOI-ja; a
-# rekord a HAMART kiadása után, ugyanezzel a DOI-val lesz közzétéve (addig a link nem oldódik fel: ez nem hiba)
-NYILT_MAG_DOI = '10.5281/zenodo.24141612'
-# a Károli–Strong párosítás lefoglalt DOI-ja (a felhasználó, 2026-11-11: „károli strong: 10.5281/zenodo.24141884”;
-# Zenodo-piszkozat, a közzététel később); a Kolofon forrástáblájának sorában hivatkozásként áll
-KAROLI_STRONG_DOI = '10.5281/zenodo.24141884'
+# az idézési DOI-k (N-F175f, F241-KI25.1): a nyílt adatmag és a Károli–Strong párosítás összesítő (concept) DOI-ja, a
+# csomagok közös helyéről (`nyilt_mag_export.DOI_*`); a felhasználó 2026-11-11-én a két Zenodo-piszkozat verzió-DOI-ját
+# adta meg, a concept DOI-k 2026-11-15 óta állnak a Károli-csomagokban. A lap a mindig a legfrissebb változatra mutató
+# concept DOI-t adja; a rekord a HAMART kiadása után lesz közzétéve (addig a link nem oldódik fel: ez nem hiba). A
+# Károli–Strong DOI a Kolofon forrástáblájának sorában hivatkozásként áll. Az új lapgen ugyanezt az olvasói névtáblából
+# veszi (`adat/olvasoi_nevtabla.tsv`, `kiadasi_adat`: `nyilt_mag_doi`, `karoli_strong_doi`).
+from nyilt_mag_export import DOI_KAROLI_STRONG as KAROLI_STRONG_DOI  # noqa: E402
+from nyilt_mag_export import DOI_MAG as NYILT_MAG_DOI  # noqa: E402
 KANONIKUS_URL_HIANY = 'a lap állandó webcíme az első nyilvános megjelenéskor kerül ide'
 NYILT_ADAT_MUTATO_UJ = 'A lap adatai (előfordulások, kizárt helyek) nyílt adatkészletként is megjelennek'
 DOI_HIANY = 'az adatkészlet DOI-ja az első Zenodo-közléskor kerül ide'

@@ -288,11 +288,24 @@ class Negativ(Alap):
     def test_cim_szerzo_doi_megvan(self):
         self.assertEqual([], bukasok(self.fajlok, 'HELYORZO'))
         for rel in ('OLVASSEL.md', 'README.md'):
-            for kell in (E.LEXIKON_CIM_HU if rel == 'OLVASSEL.md' else E.LEXIKON_CIM_EN, 'Demeter Tamás', '0009-0005-9254-9731', '10.5281/zenodo.24141612',
-                         '10.5281/zenodo.24141884', 'biblialex.org'):
+            for kell in (E.LEXIKON_CIM_HU if rel == 'OLVASSEL.md' else E.LEXIKON_CIM_EN, 'Demeter Tamás', '0009-0005-9254-9731', '10.5281/zenodo.24141611',
+                         '10.5281/zenodo.24141883', 'biblialex.org'):
                 self.assertIn(kell, self.fajlok[rel], (rel, kell))
-        self.assertIn('10.5281/zenodo.24141612', self.fajlok['KIADAS.txt'])
-        self.assertIn('10.5281/zenodo.24141612', self.fajlok['RELEASE.txt'])
+        self.assertIn('10.5281/zenodo.24141611', self.fajlok['KIADAS.txt'])
+        self.assertIn('10.5281/zenodo.24141611', self.fajlok['RELEASE.txt'])
+
+    def test_osszesito_doi_egy_helyrol(self):
+        """N-F175f (F241-KI25.1): a három csomag összesítő (concept) DOI-ja egy helyen áll; a lap „Hogyan idézd” sora, a
+        Kolofon és a két Károli-csomag ugyanazt adja, és a verzió-DOI egyik kimenetben sem áll."""
+        import karoli_modern_export as KM
+        import karoli_strong_export as KS
+        import lexikon_general as LG
+        self.assertEqual({E.DOI_MAG}, {LG.NYILT_MAG_DOI, KS.DOI_MAG, KM.DOI_MAG})
+        self.assertEqual({E.DOI_KAROLI_STRONG}, {LG.KAROLI_STRONG_DOI, KS.DOI, KM.DOI_KAROLI_STRONG})
+        self.assertEqual({E.DOI_KAROLI_MODERN}, {KS.DOI_MODERN, KM.DOI})
+        for rel, tartalom in self.fajlok.items():
+            for verzio in ('24141612', '24141884', '24141950'):
+                self.assertNotIn(verzio, tartalom if isinstance(tartalom, str) else '', rel)
 
     def test_termekreteg_kapcsolodas_oszlop(self):
         f = self.uj()
@@ -682,7 +695,7 @@ class EgysegesKeszlet(Alap):
     def test_citation_szerzo_orcid_doi(self):
         c = self.fajlok['CITATION.cff']
         for kell in ('family-names: "Demeter"', 'given-names: "Tamás"', 'orcid: "https://orcid.org/0009-0005-9254-9731"',
-                     'doi: "10.5281/zenodo.24141612"', '10.5281/zenodo.24141884', '10.5281/zenodo.24141950'):
+                     'doi: "10.5281/zenodo.24141611"', '10.5281/zenodo.24141883', '10.5281/zenodo.24141949'):
             self.assertIn(kell, c)
 
 

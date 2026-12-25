@@ -185,7 +185,8 @@ def _tartomany_pont(ny, nev):
 def _futam(iro, ny, oc, szo_fn):
     iro.sor(I.DETAILS_NYIT)
     if len(oc.jelek) == 1:
-        hiv = ny.s('s4.p2.app.hiv', n=oc.hely_db) if oc.hely_db else ny.s('s4.p2.app.hiv.nincs')
+        hiv = (ny.s('s4.p2.app.hiv.szakasz' if oc.reszleges else 's4.p2.app.hiv', n=oc.hely_db) if oc.hely_db
+               else ny.s('s4.p2.app.hiv.nincs'))
         cim = (ny.s('s4.p2.app.summary.egy', jel=oc.jelek[0], glossza=_gl(ny, oc.glosszak[0]), hiv=hiv)
                if oc.glosszak else ny.s('s4.p2.app.summary.egy.ures', jel=oc.jelek[0], hiv=hiv))
     elif not oc.glosszak:
