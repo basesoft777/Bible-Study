@@ -936,8 +936,8 @@ def tetel_negy_lap(k):
                  % (len(sorok), len(szavak), len(nyitott)), tuple(dict.fromkeys(baj)))
 
 
-KERDES_RX = re.compile(r'⛔|\bKÉRDÉS\b|^#+.*\b[Kk]érdés(ek)?\b|\bdöntendő\b|\bdöntést kér\b|\bdöntésre vár\b', re.M)
-NINCS_KERDES_RX = re.compile(r'(?im)^\W*nyitott kérdés\W*:\W*(0\b|nincs\b)')
+KERDES_RX = re.compile(r'⛔|\bKÉRDÉS\b|^#+.*\b[Kk]érdés(ek)?\b|\bdöntendő\b|\bdöntést kér\b|\bdöntésre vár\b|^\W*[Nn]yitott kérdés\W*:', re.M)
+NINCS_KERDES_RX = re.compile(r'(?im)^[^\w\n]*nyitott kérdés[^\w\n]*:[^\w\n]*(?:0|nincs)[^\w\n]*$')       # a sor csak ennyi
 
 
 def tetel_kerdes(k):

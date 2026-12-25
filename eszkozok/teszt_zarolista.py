@@ -419,6 +419,17 @@ class Egyseg(unittest.TestCase):
                     if ki == ismert:
                         self.assertEqual(jelek, ('ismert helyi: T.test_a', 'ismert helyi: T.test_b'))
 
+    def test_kerdes_kimondasa(self):
+        """U8: a „Nyitott kérdés: nincs” sor csak ennyi lehet."""
+        for sor_, jo in (('Nyitott kérdés: nincs', True), ('**Nyitott kérdés:** nincs.', True), ('- Nyitott kérdés: 0', True),
+                         ('Nyitott kérdés: nincs lezárva három pont', False), ('Nyitott kérdés: 0, de kettő vár', False), ('Nyitott kérdés: 3', False),
+                         ('Nyitott kérdés:\nnincs', False)):
+            with self.subTest(sor_), tempfile.TemporaryDirectory() as d:
+                ir(d, M + 'JELENTES.md', 'Kész.\n%s\n' % sor_)
+                k = Z.Kor(d, 'proba', LEIRAS, 'x', 'y', d)
+                k.proba = d
+                self.assertEqual(Z.tetel_kerdes(k).allapot, Z.ATMENT if jo else Z.BUKOTT)
+
     def test_nem_futo_teszt(self):
         """U7: a 0 kód és a kiírt szöveg magában nem bizonyíték."""
         fo = "if __name__ == '__main__':\n    "
