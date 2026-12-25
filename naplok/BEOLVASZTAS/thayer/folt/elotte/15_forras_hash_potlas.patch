@@ -16,13 +16,13 @@ Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 ---
  eszkozok/beolvaszto/README.md           |   5 +-
  eszkozok/beolvaszto/atemelt.py          |   2 +-
- eszkozok/beolvaszto/atemelt_thayer.py   | 138 ++++++++++++++++++++++--
- eszkozok/beolvaszto/beolvaszt.py        |  78 ++++++++++++--
- eszkozok/beolvaszto/teszt_beolvaszto.py | 110 ++++++++++++++++++-
- 5 files changed, 311 insertions(+), 22 deletions(-)
+ eszkozok/beolvaszto/atemelt_thayer.py   | 136 +++++++++++++++++++++++++++++---
+ eszkozok/beolvaszto/beolvaszt.py        |  78 ++++++++++++++++--
+ eszkozok/beolvaszto/teszt_beolvaszto.py | 110 +++++++++++++++++++++++++-
+ 5 files changed, 310 insertions(+), 21 deletions(-)
 
 diff --git a/eszkozok/beolvaszto/README.md b/eszkozok/beolvaszto/README.md
-index 888f2d204..5e6b70684 100644
+index 888f2d2045cbf875d43f11b559d4166a63d23eea..5e6b7068433d9a398e6a4607ad6dad9c909926d8 100644
 --- a/eszkozok/beolvaszto/README.md
 +++ b/eszkozok/beolvaszto/README.md
 @@ -179,11 +179,12 @@ A minőségőr M5 próbája (`eszkozok/minoseg/minoseg.py`) a rögzített napló
@@ -41,7 +41,7 @@ index 888f2d204..5e6b70684 100644
  Az első beírás menete (a lánc naplója előtte nem létezhet):
  
 diff --git a/eszkozok/beolvaszto/atemelt.py b/eszkozok/beolvaszto/atemelt.py
-index 06991899a..5c69957e1 100644
+index 06991899a2ae9214d5b1afa0ce93e0bcf629b0db..5c69957e1e9271e96fea10f665ff117114c90f2a 100644
 --- a/eszkozok/beolvaszto/atemelt.py
 +++ b/eszkozok/beolvaszto/atemelt.py
 @@ -85,7 +85,7 @@ CSERE_MEZOK = {(SZAKASZOK, 'szoveg'): None, (SZAKASZOK, 'jel'): None, (FORDITASO
@@ -54,7 +54,7 @@ index 06991899a..5c69957e1 100644
  BDB_PROFIL = Profil(LANC, NAPLO, DONTES, TILTO, ENGEDELY, CSERE_MEZOK)
  THAYER_PROFIL = Profil(
 diff --git a/eszkozok/beolvaszto/atemelt_thayer.py b/eszkozok/beolvaszto/atemelt_thayer.py
-index 99f5a4ef8..962f6de3e 100644
+index 7fd185ba99633ccdef1df0718864f885b18964c8..0136852c66b40c9dae681cf763d7935b943901be 100644
 --- a/eszkozok/beolvaszto/atemelt_thayer.py
 +++ b/eszkozok/beolvaszto/atemelt_thayer.py
 @@ -13,17 +13,22 @@ osztály magában szigorú: ami a szabályán túl változtat, bukik; „magába
@@ -94,7 +94,7 @@ index 99f5a4ef8..962f6de3e 100644
  # osztály -> a táblák, amelyeket írhat; ami itt nem áll, csak a magyar fordítást
  _TABLAK = {'beszuras': (SZAKASZOK,), 'kiesesjel': (SZAKASZOK, FORDITASOK)}
  
-@@ -93,14 +99,26 @@ EGYEB_ZART = {
+@@ -96,7 +102,7 @@ EGYEB_ZART = {
      ('G0012', 'sz2', '(Act. Thom.32ὁ τήν', '(Tamás cselekedetei 32: ὁ τήν'),
      ('G0012', 'sz2', 'B. D. American edition under the word )', 'B. D. amerikai kiadás, a címszónál)'),
      ('G0012', 'sz2', "Innen: 'a mélység' tengere:", 'Innen a tengerről mint „mélységről”:'),
@@ -103,11 +103,10 @@ index 99f5a4ef8..962f6de3e 100644
      ('G0647', 'sz4', 'a helyen, We egy ilyennek a másolata.', 'a helyen, közlik egy ilyennek a másolatát.'),
      ('G3857', 'sz2', 'Delitzsch, We lag das Paradies?', 'Delitzsch, Wo lag das Paradies?'),
      # szóköz a szám mellett
-     ('G4561', 'sz4', 'Sept.622γέροντα', 'Sept. 622 γέροντα'),
+@@ -104,10 +110,22 @@ EGYEB_ZART = {
      ('G4893', 'sz4', 'Thucydides8ἅπασιν', 'Thucydides 8 ἅπασιν'),
      ('G0804', 'sz3', 'Tdf.7ἀσφαλην', 'Tdf.7 ἀσφαλην'),
--    ('G1896', 'sz2', 'Tdf.7ἐφειδον', 'Tdf.7 ἐφειδον')}
-+    ('G1896', 'sz2', 'Tdf.7ἐφειδον', 'Tdf.7 ἐφειδον'),
+     ('G1896', 'sz2', 'Tdf.7ἐφειδον', 'Tdf.7 ἐφειδον'),
 +    # `beszuras_szokoz`: a beszúrt szöveg elől a magyarban is hiányzó szóköz (kapitányi döntés, 2026-12-24)
 +    ('G1100', 'sz4', 'τῷ νοιλαλεῖν', 'τῷ νοι λαλεῖν'),
 +    ('G2675', 'sz5', 'αὐτῷ νοικτλ.', 'αὐτῷ νοι κτλ.'),
@@ -117,13 +116,17 @@ index 99f5a4ef8..962f6de3e 100644
 +    ('G4404', 'sz2', '(πρωισκοτίας', '(πρωι σκοτίας'),
 +    ('G4404', 'sz2', "λίαν πρωιβ'.", "λίαν πρωι β'."),
 +    ('G4404', 'sz2', 'ἀπό πρωιἕως', 'ἀπό πρωι ἕως'),
-+    ('G4407', 'sz2', '(πρωιὁ', '(πρωι ὁ')}
++    ('G4407', 'sz2', '(πρωιὁ', '(πρωι ὁ'),
+     # közvetlen héber szórendcsere a mai cellából (kapitányi döntés, 2026-12-25; DT1204 végleges alakja): a vak ítélő a köztes,
+     # előtorzított alakot látta
+     ('G1188', 'sz2', 'יָשַׁב פְּ לִימִין', 'יָשַׁב לִימִין פְּ'),
+     ('G4750', 'sz3', 'אֶל־פֶּה פֶּה דִּבֶּר', 'פֶּה אֶל־פֶּה דִּבֶּר')}
 +# a hat szakasz (strong, sorszam) -> a magyar szóköz-cserék száma: a `forras_hash`-ük csak ezek után pótolható
 +MAGYAR_SZOKOZ = collections.Counter((x[0], x[1][2:]) for x in EGYEB_ZART if x[0] in ('G1100', 'G2675', 'G3536', 'G3563', 'G4404', 'G4407'))
  
  # A `szorend` sorai, és az `egyeb` héber szórend- és „… szóra” sorai: csak amit a vak ítélet elfogadott (az új alak a jobb),
  # és nem maradt nyitott. Forrás az ítélettábla, nem a csereterv: naplok/BEOLVASZTAS/thayer/vak/{kulcs,kulcs_teljes,valasz_1..5}.tsv;
-@@ -179,11 +197,69 @@ BESZURASOK = {
+@@ -186,11 +204,69 @@ BESZURASOK = {
      ('G0846', '23'): '1ca0a46f18c05bdb526eddbae35e45fcdfc86ff9', ('G1100', '4'): 'bdd076bde9f45fa5b4f98a25be40ce858a95b71d',
      ('G1909', '49'): '37946269f999ce9263869d8dffffa2d4f6d92d36', ('G2675', '5'): 'eb2d3a6b1179a026d90c1e8b2ca6f33e242842c0',
      ('G3536', '2'): '70e3a68ee5e14556d2b475c332bdaba0e0eb19aa', ('G3563', '4'): '55e9a1ef8888c23dd484e4c6bae2f006fd36355c',
@@ -194,7 +197,7 @@ index 99f5a4ef8..962f6de3e 100644
  JEL = '[…]'
  _HEBER = re.compile('[\u05d0-\u05ea]')
  _CSAK_HEBER = re.compile('[\u0591-\u05c7\u05d0-\u05ea]+')
-@@ -265,6 +341,47 @@ def _beszuras(k, regi, uj, tanuk):
+@@ -272,6 +348,47 @@ def _beszuras(k, regi, uj, tanuk):
      return None
  
  
@@ -242,7 +245,7 @@ index 99f5a4ef8..962f6de3e 100644
  def _kiesesjel(k, regi, uj, tanuk, cella, vers_strongok):
      if uj.count(JEL) <= regi.count(JEL) or re.sub(r'\s', '', uj.replace(JEL, '')) != re.sub(r'\s', '', regi.replace(JEL, '')) \
              or not ATEMELT.csak_jelet_ir(regi, uj):
-@@ -290,10 +407,10 @@ _SZABALYOK = {'arva_jel': _arva_jel, 'zarojel': _zarojel, 'szorend': _szorend, '
+@@ -297,10 +414,10 @@ _SZABALYOK = {'arva_jel': _arva_jel, 'zarojel': _zarojel, 'szorend': _szorend, '
                'ketseges_nev': _ketseges_nev, 'beszuras': _beszuras, 'kiesesjel': _kiesesjel, 'sofista': _sofista}
  
  
@@ -255,7 +258,7 @@ index 99f5a4ef8..962f6de3e 100644
      if osztaly not in _SZABALYOK:
          return 'ismeretlen osztály: %s' % osztaly[:40]
      if OK_OSZTALY.get(ok) != osztaly:
-@@ -303,7 +420,8 @@ def tartalom_baj(osztaly, tabla, kulcs, ok, regi, uj, tanuk, cella='', vers_stro
+@@ -310,7 +427,8 @@ def tartalom_baj(osztaly, tabla, kulcs, ok, regi, uj, tanuk, cella='', vers_stro
      if not re.fullmatch(r'G\d{4}', kulcs.get('strong', '')):
          return 'a kulcsban nincs Strong-szám'
      tobbi = (cella, vers_strongok) if osztaly == 'kiesesjel' else ()
@@ -266,7 +269,7 @@ index 99f5a4ef8..962f6de3e 100644
  
  
 diff --git a/eszkozok/beolvaszto/beolvaszt.py b/eszkozok/beolvaszto/beolvaszt.py
-index f20b03158..f14dd9a8b 100644
+index f20b03158ccf41da5dbba6760e74ef499a93b2b0..f14dd9a8b016b68a1fb02fc73e2672cd2070f22a 100644
 --- a/eszkozok/beolvaszto/beolvaszt.py
 +++ b/eszkozok/beolvaszto/beolvaszt.py
 @@ -1146,7 +1146,8 @@ def thayer_itelet(sor, jegyzek, gyoker):
@@ -408,10 +411,10 @@ index f20b03158..f14dd9a8b 100644
      e = _eredmeny_epit(gyoker, naplo_ut, naplo, allapot, uj_sorok, elutasitott, elutasitott_ut, munka)
      e.hash_nelkul = sum(not sor_hash(r) for r in cserek)
 diff --git a/eszkozok/beolvaszto/teszt_beolvaszto.py b/eszkozok/beolvaszto/teszt_beolvaszto.py
-index 5178ed9b3..e1da6d506 100644
+index df8c49eceb7196b793e6a2ef565efb626092f6ec..d07316d7ea1359defe4f83956d5ff391046ed483 100644
 --- a/eszkozok/beolvaszto/teszt_beolvaszto.py
 +++ b/eszkozok/beolvaszto/teszt_beolvaszto.py
-@@ -4542,7 +4542,7 @@ def test_zc4_thayer_osztalyok():
+@@ -4548,7 +4548,7 @@ def test_zc4_thayer_osztalyok():
          (False, 'kiesesjel', ', ;', ' […];', hu, (th,)), (False, 'kiesesjel', ', […];', ', ;', hu, (th,)),
          (False, 'kiesesjel', 'x ;', 'x […];', hu, (th,)), (False, 'kiesesjel', ', ;', ', Mt 5:6 […];', hu, (th,)),
          (False, 'beszuras', 'x', 'x y', en, ()), (False, 'sofista', *sof, hu, (lsj,)), (False, 'minden', '>', '', hu, ())]
@@ -420,25 +423,25 @@ index 5178ed9b3..e1da6d506 100644
      with _vak_sorok():
          for jo, osztaly, regi, uj, tabla, tanuk in esetek:
              baj = T.tartalom_baj(osztaly, tabla, {'strong': 'G0001', 'jelentes_szam': 'sz1', 'sorszam': '1'}, okok.get(osztaly, 'x'), regi, uj, tanuk)
-@@ -4558,7 +4558,7 @@ def test_zc4_thayer_osztalyok():
+@@ -4564,7 +4564,7 @@ def test_zc4_thayer_osztalyok():
      for kk, par, tanuk in ((dict(k, jelentes_szam='sz5'), sof, (lsj,)), (k, (sof[0], sof[1] + 'x'), (lsj,)), (k, sof, ()),
                             (k, sof, (('LSJ', 'G1624', 'S. Ph. 222'),))):
          assert T.tartalom_baj('sofista', hu, kk, 'sofista', *par, tanuk), (kk, par, tanuk)
--    assert len(T.SOFISTA) == 4 and len(T.BESZURASOK) == 15 and len(T.EGYEB_ZART) == 19 and len(T.BETU_ZART) == 15 and len(T.NEV_HELYEK) == 42
-+    assert len(T.SOFISTA) == 4 and len(T.BESZURASOK) == 15 and len(T.EGYEB_ZART) == 28 and len(T.BETU_ZART) == 15 and len(T.NEV_HELYEK) == 42
+-    assert len(T.SOFISTA) == 4 and len(T.BESZURASOK) == 15 and len(T.EGYEB_ZART) == 21 and len(T.BETU_ZART) == 15 and len(T.NEV_HELYEK) == 42
++    assert len(T.SOFISTA) == 4 and len(T.BESZURASOK) == 15 and len(T.EGYEB_ZART) == 30 and len(T.BETU_ZART) == 15 and len(T.NEV_HELYEK) == 42
      for (strong, sz, regi, uj), osztaly, ok in [(x, 'egyeb', 'b78:egyeb') for x in T.EGYEB_ZART] + [(x, 'heber_betu', 'b78:heber_betu')
                                                                                                     for x in T.BETU_ZART]:
          k = {'strong': strong, 'jelentes_szam': sz}
-@@ -4646,7 +4646,7 @@ def test_zc9_thayer_egyeb_szokoz():
+@@ -4652,7 +4652,7 @@ def test_zc9_thayer_egyeb_szokoz():
      for regi, uj in (('1Móz 9:4', '1 Móz 9:4'), ('2:12a', '2:12 a'), ('Sept.622γέροντα', 'Sept. 622 γέροντα')):
          assert T.tartalom_baj('egyeb', B.FORDITASOK, k, 'b78:egyeb', regi, uj, ()), (regi, uj)
      negy = [x for x in T.EGYEB_ZART if x[0] in ('G4561', 'G4893', 'G0804', 'G1896')]
--    assert len(negy) == 4 and len(T.EGYEB_ZART) == 19
-+    assert len(negy) == 4 and len(T.EGYEB_ZART) == 28
+-    assert len(negy) == 4 and len(T.EGYEB_ZART) == 21
++    assert len(negy) == 4 and len(T.EGYEB_ZART) == 30
      for strong, sz, regi, uj in negy:
          assert T.tartalom_baj('egyeb', B.FORDITASOK, {'strong': strong, 'jelentes_szam': sz}, 'b78:egyeb', regi, uj, ()) is None
  
-@@ -5212,6 +5212,110 @@ def test_zf6_teljes_tanu_a_visszavonas_es_a_csere_utan():
+@@ -5218,6 +5218,110 @@ def test_zf6_teljes_tanu_a_visszavonas_es_a_csere_utan():
              var(*beolvaszt(g, [_tart(' y', ' z')], '--ir', lanc=lanc))
  
  
@@ -550,5 +553,5 @@ index 5178ed9b3..e1da6d506 100644
      argv = sys.argv[1:] if argv is None else argv
      if argv[:1] == ['--terv']:
 -- 
-2.55.0.windows.4
+2.50.0
 

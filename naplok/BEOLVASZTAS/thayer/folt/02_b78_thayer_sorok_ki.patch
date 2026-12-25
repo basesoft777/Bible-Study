@@ -14,17 +14,17 @@ A lapgen-tesztek igazítva (nem futottak).
 
 Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
 ---
- adat/javitosor_ok.tsv                         |  45 --
- adat/szotar_hu_javitas.tsv                    | 708 ------------------
- eszkozok/azonossag/foproba.py                 |   3 +
- eszkozok/elszamolas/elszamolas.py             |  11 +-
- eszkozok/lapgen/bemenet/szotar_javitas.py     |   7 +-
- eszkozok/lapgen/tesztek/teszt_idezes.py       |   4 +-
- .../lapgen/tesztek/teszt_szotar_javitas.py    |   2 +
- 7 files changed, 20 insertions(+), 760 deletions(-)
+ adat/javitosor_ok.tsv                           |  45 --
+ adat/szotar_hu_javitas.tsv                      | 708 ------------------------
+ eszkozok/azonossag/foproba.py                   |   3 +
+ eszkozok/elszamolas/elszamolas.py               |  11 +-
+ eszkozok/lapgen/bemenet/szotar_javitas.py       |   7 +-
+ eszkozok/lapgen/tesztek/teszt_idezes.py         |   4 +-
+ eszkozok/lapgen/tesztek/teszt_szotar_javitas.py |   4 +
+ 7 files changed, 22 insertions(+), 760 deletions(-)
 
 diff --git a/adat/javitosor_ok.tsv b/adat/javitosor_ok.tsv
-index 1b0337325..383a26ab5 100644
+index 1b03373257fa3cb9c2a6676f26b72b69ac0d3f31..383a26ab5c503b67aa5a68204aa26df53eb218c8 100644
 --- a/adat/javitosor_ok.tsv
 +++ b/adat/javitosor_ok.tsv
 @@ -49,12 +49,6 @@ adat/szotar_hu_javitas.tsv	BDB|H8275|2|1Krón 5:2	BDB-KONYVFELOLDAS
@@ -40,7 +40,7 @@ index 1b0337325..383a26ab5 100644
  adat/szotar_hu_javitas.tsv	BDB|H8034|7|Jastr^s.see	BDB-ROVIDITES-NYERS
  eszkozok/szoto/hibrid.py:KIVETEL	elveszessek	KAROLI-SZOTARI-ALAK
  eszkozok/szoto/hibrid.py:KIVETEL	ragadománynyal	KAROLI-SZOTARI-ALAK
-@@ -63,48 +57,12 @@ adat/sece_homonim_alsor.tsv	G5351|H2254	SECE-HOMONIM-ALSOR
+@@ -63,48 +57,9 @@ adat/sece_homonim_alsor.tsv	G5351|H2254	SECE-HOMONIM-ALSOR
  adat/sece_homonim_alsor.tsv	G5356|H2256	SECE-HOMONIM-ALSOR
  adat/sece_homonim_alsor.tsv	G1311|H2717	SECE-HOMONIM-ALSOR
  adat/sece_homonim_alsor.tsv	G5590|H2416	SECE-HOMONIM-ALSOR
@@ -57,7 +57,7 @@ index 1b0337325..383a26ab5 100644
 -adat/szotar_hu_javitas.tsv	Thayer|G3326|sz11|גִּלְחַם	THAYER-FORRAS-OCR
 -adat/szotar_hu_javitas.tsv	Thayer|G4435|sz2|אֶנְרוף	THAYER-FORRAS-OCR
 -adat/szotar_hu_javitas.tsv	Thayer|G4614|sz2|חוהֵב	THAYER-FORRAS-OCR
- adat/szotar_hu_javitas.tsv	Thayer|G4750|sz3|אֶל־פֶּה פֶּה דִּבֶּר	THAYER-FORRAS-OCR
+-adat/szotar_hu_javitas.tsv	Thayer|G4750|sz3|אֶל־פֶּה פֶּה דִּבֶּר	THAYER-FORRAS-OCR
 -adat/szotar_hu_javitas.tsv	Thayer|G5043|sz4|הַגְּבִיאִים	THAYER-FORRAS-OCR
 -adat/szotar_hu_javitas.tsv	Thayer|G5567|sz4|נִנֵן	THAYER-FORRAS-OCR
 -adat/szotar_hu_javitas.tsv	Thayer|G3522|sz2|צוּן	THAYER-FORRAS-OCR
@@ -67,7 +67,7 @@ index 1b0337325..383a26ab5 100644
 -adat/szotar_hu_javitas.tsv	Thayer|G3796|sz3|עֶבֶר	THAYER-FORRAS-OCR
 -adat/szotar_hu_javitas.tsv	Thayer|G1909|sz41|פ עַל בְּרִית כָּרַת	THAYER-FORRAS-OCR
 -adat/szotar_hu_javitas.tsv	Thayer|G1911|sz4|פ אֶל יָד שָׁלַח	THAYER-FORRAS-OCR
- adat/szotar_hu_javitas.tsv	Thayer|G1188|sz2|יָשַׁב פְּ לִימִין	THAYER-FORRAS-OCR
+-adat/szotar_hu_javitas.tsv	Thayer|G1188|sz2|יָשַׁב פְּ לִימִין	THAYER-FORRAS-OCR
 -adat/szotar_hu_javitas.tsv	Thayer|G5351|sz2|Septuaginta a שִׁחֵת szóra	THAYER-SZORA
 -adat/szotar_hu_javitas.tsv	Thayer|G2889|sz4|Septuaginta a צָבָא szóra	THAYER-SZORA
 -adat/szotar_hu_javitas.tsv	Thayer|G1727|sz4|Septuaginta gyakran לִפנְיֵ és בְּעֵינֵי szóra	THAYER-SZORA
@@ -77,7 +77,7 @@ index 1b0337325..383a26ab5 100644
 -adat/szotar_hu_javitas.tsv	Thayer|G4650|sz2|Septuaginta a הֵפִיץ szóra	THAYER-SZORA
 -adat/szotar_hu_javitas.tsv	Thayer|G4693|sz2|Septuaginta a מְעָרָה szóra	THAYER-SZORA
 -adat/szotar_hu_javitas.tsv	Thayer|G4931|sz2|Septuaginta gyakran a כִּלָּה szóra	THAYER-SZORA
- adat/szotar_hu_javitas.tsv	Thayer|G1105|sz2|Septuaginta is a עָנָן szóra	THAYER-SZORA
+-adat/szotar_hu_javitas.tsv	Thayer|G1105|sz2|Septuaginta is a עָנָן szóra	THAYER-SZORA
 -adat/szotar_hu_javitas.tsv	Thayer|G3351|sz2|Septuaginta többször a הִגְלָה szóra	THAYER-SZORA
 -adat/szotar_hu_javitas.tsv	Thayer|G3388|sz2|Septuaginta a רֶחֶם szóra	THAYER-SZORA
 -adat/szotar_hu_javitas.tsv	Thayer|G2995|sz2|Septuaginta többször a גָּרון szóra	THAYER-SZORA
@@ -90,7 +90,7 @@ index 1b0337325..383a26ab5 100644
  adat/szotar_hu_javitas.tsv	BDB|H7760|7|40:4; Jób 40:40,	BDB-KONYVFELOLDAS
  adat/szotar_hu_javitas.tsv	BDB|H7502|5|1. a heverő déli oldala	pontcim
 diff --git a/adat/szotar_hu_javitas.tsv b/adat/szotar_hu_javitas.tsv
-index f83352e6b..505499b42 100644
+index f83352e6b00eac6d29576ddd8f968621adba8b10..505499b420357727452243426e0a60139a78f8c0 100644
 --- a/adat/szotar_hu_javitas.tsv
 +++ b/adat/szotar_hu_javitas.tsv
 @@ -1,18 +1,11 @@
@@ -775,7 +775,7 @@ index f83352e6b..505499b42 100644
  BDB	H0413	8	(עלׅ	(על)	F0.81	a „ׅ” (U+05C5) a záró zárójel digitalizálási hibás kódolása a „(héber betűk)” alakban (a nyitó párja a szóba ékelt „(”); a javítás a ׅ cseréje „)”-re	F0.81 C (az integrátor döntése, a szerkesztő: „nézd át, döntsd el”; 20-as kézi próba: 20/20 helyes, a ׅ a záró zárójel helyén áll)	manual | scope=F0.81 C héber „(Xׅ” → „(X)” | forras=eszkozok/nyersjel_zarojel_ellenor.py nélkül, gépi minta + 20-as kézi próba (naplok/F0.81_C_jelentes.md) | ts=2026-12-01
  BDB	H0640	3	(חגרׅ	(חגר)	F0.81	a „ׅ” (U+05C5) a záró zárójel digitalizálási hibás kódolása a „(héber betűk)” alakban (a nyitó párja a szóba ékelt „(”); a javítás a ׅ cseréje „)”-re	F0.81 C (az integrátor döntése, a szerkesztő: „nézd át, döntsd el”; 20-as kézi próba: 20/20 helyes, a ׅ a záró zárójel helyén áll)	manual | scope=F0.81 C héber „(Xׅ” → „(X)” | forras=eszkozok/nyersjel_zarojel_ellenor.py nélkül, gépi minta + 20-as kézi próba (naplok/F0.81_C_jelentes.md) | ts=2026-12-01
  BDB	H0688	4	(הוׅ	(הו)	F0.81	a „ׅ” (U+05C5) a záró zárójel digitalizálási hibás kódolása a „(héber betűk)” alakban (a nyitó párja a szóba ékelt „(”); a javítás a ׅ cseréje „)”-re	F0.81 C (az integrátor döntése, a szerkesztő: „nézd át, döntsd el”; 20-as kézi próba: 20/20 helyes, a ׅ a záró zárójel helyén áll)	manual | scope=F0.81 C héber „(Xׅ” → „(X)” | forras=eszkozok/nyersjel_zarojel_ellenor.py nélkül, gépi minta + 20-as kézi próba (naplok/F0.81_C_jelentes.md) | ts=2026-12-01
-@@ -893,56 +230,14 @@ BDB	H8275	2	1Krón 5:2	Eszt 5:2	F241-D19-BDBHIV	a BDB-forrás itt a(z) „1Chr 5
+@@ -893,56 +230,11 @@ BDB	H8275	2	1Krón 5:2	Eszt 5:2	F241-D19-BDBHIV	a BDB-forrás itt a(z) „1Chr 5
  BDB	H8539	3	2Móz 5:7	Préd 5:7	F241-D19-BDBHIV	a BDB-forrás itt a(z) „Exod 5:7” helyet idézi, ahol a TAHOT szerint a H8539 nem áll; az F46 könyvfeloldási naplója (424. pozíció, mas_konyv_ervenyes_fejezettel) a(z) „Eccl 5:7” helyet javasolja, és a TAHOT ott igazolja a szót: a könyvnév vagy a versszám feloldása hibás	F241 D19 (a gazda 8 mechanikus döntése, az integrátor a PR-ban hagyja jóvá)	manual | scope=F241 D19 BDB-hivatkozás | forras=naplok/BDB_KONYVFELOLDAS_csere.tsv × konkordancia/TAHOT_kivonat.tsv; eszkozok/bdb_jelolt/f46_hu_javit.py | ts=2026-12-10
  BDB	H8559	5	2Krón 3:9	1Krón 3:9	F241-D19-BDBHIV	a BDB-forrás itt a(z) „2Chr 3:9” helyet idézi, ahol a TAHOT szerint a H8559 nem áll; az F46 könyvfeloldási naplója (203. pozíció, mas_konyv_ervenyes_fejezettel) a(z) „1Chr 3:9” helyet javasolja, és a TAHOT ott igazolja a szót: a könyvnév vagy a versszám feloldása hibás	F241 D19 (a gazda 8 mechanikus döntése, az integrátor a PR-ban hagyja jóvá)	manual | scope=F241 D19 BDB-hivatkozás | forras=naplok/BDB_KONYVFELOLDAS_csere.tsv × konkordancia/TAHOT_kivonat.tsv; eszkozok/bdb_jelolt/f46_hu_javit.py | ts=2026-12-10
  BDB	H9005	43	Hab 41:47	1Móz 41:47	F241-D19-BDBHIV	a BDB-forrás itt a(z) „Hab 41:47” helyet idézi, ahol a TAHOT szerint a H9005 nem áll; az F46 könyvfeloldási naplója (33719. pozíció, fejezet_tullepes) a(z) „Gen 41:47” helyet javasolja, és a TAHOT ott igazolja a szót: a könyvnév vagy a versszám feloldása hibás	F241 D19 (a gazda 8 mechanikus döntése, az integrátor a PR-ban hagyja jóvá)	manual | scope=F241 D19 BDB-hivatkozás | forras=naplok/BDB_KONYVFELOLDAS_csere.tsv × konkordancia/TAHOT_kivonat.tsv; eszkozok/bdb_jelolt/f46_hu_javit.py | ts=2026-12-10
@@ -800,7 +800,7 @@ index f83352e6b..505499b42 100644
 -Thayer	G3326	sz11	גִּלְחַם	נִלְחַם	F241-T4	betű-OCR (גִּלְחַם→נִלְחַם, a Macula igazolja); a héber futam sorrendjét a normalizáló `heber_sorrend` lépése fordítja meg (T4), ezért a sor csak a betűcserét tartja (a korábbi sorrendfordító sor kivezetve)	DT1204 (az integrátor, a szerkesztő távollét-felhatalmazásával, 2026-12-13: „Vigyed tovább a feladatokat.”; a HAROM_OK_TERV (b) pontja)	manual | scope=F241 THAYER-FORRAS-OCR T4 (G3326 sz11) | forras=adat/forditasok.tsv G3326 sz11 × konkordancia/Macula_heber_*.tsv | ts=2026-12-14
 -Thayer	G4435	sz2	אֶנְרוף	אֶגְרֹף	F241-D20	ג→נ betűcsere és a Macula defektív írásmódja (2Móz 21:18; Ézs 58:4: אֶגְרֹף); a Macula igazolja: אגרף (nincs)	DT1151 (F241-K40; a szerkesztő, 2026-12-12: „K40 jóváhagyva, mehet a javítás”)	manual | scope=F241-D20 THAYER-FORRAS-OCR (G4435 sz2) | forras=adat/forditasok.tsv G4435 sz2 × konkordancia/Macula_heber_*.tsv | ts=2026-12-12
 -Thayer	G4614	sz2	חוהֵב	חורֵב	F241-D20	ר→ה betűcsere (Hóreb); a Macula igazolja: חורב (1 előfordulás; első: EXO 33:6!7)	DT1151 (F241-K40; a szerkesztő, 2026-12-12: „K40 jóváhagyva, mehet a javítás”)	manual | scope=F241-D20 THAYER-FORRAS-OCR (G4614 sz2) | forras=adat/forditasok.tsv G4614 sz2 × konkordancia/Macula_heber_*.tsv | ts=2026-12-12
- Thayer	G4750	sz3	אֶל־פֶּה פֶּה דִּבֶּר	דִּבֶּר אֶל־פֶּה פֶּה	F241-T5	a futam nem tiszta fordítása a forrásnak: a normalizáló `heber_sorrend` lépése a „דִּבֶּר פֶּה אֶל־פֶּה” alakot adná; a sor az elő-fordított alakot adja, hogy a lépés után a K40 szerint jóváhagyott „פֶּה אֶל־פֶּה דִּבֶּר” álljon (4Móz 12:8; a Macula a פה→דבר szomszédos párt ismeri, a דבר→פה párt nem)	DT1204 (az integrátor, a szerkesztő távollét-felhatalmazásával, 2026-12-13: „Vigyed tovább a feladatokat.”; a HAROM_OK_TERV (b) pontja)	manual | scope=F241 THAYER-FORRAS-OCR T5 (G4750 sz3) | forras=adat/forditasok.tsv G4750 sz3 × konkordancia/Macula_heber_*.tsv | ts=2026-12-14
+-Thayer	G4750	sz3	אֶל־פֶּה פֶּה דִּבֶּר	דִּבֶּר אֶל־פֶּה פֶּה	F241-T5	a futam nem tiszta fordítása a forrásnak: a normalizáló `heber_sorrend` lépése a „דִּבֶּר פֶּה אֶל־פֶּה” alakot adná; a sor az elő-fordított alakot adja, hogy a lépés után a K40 szerint jóváhagyott „פֶּה אֶל־פֶּה דִּבֶּר” álljon (4Móz 12:8; a Macula a פה→דבר szomszédos párt ismeri, a דבר→פה párt nem)	DT1204 (az integrátor, a szerkesztő távollét-felhatalmazásával, 2026-12-13: „Vigyed tovább a feladatokat.”; a HAROM_OK_TERV (b) pontja)	manual | scope=F241 THAYER-FORRAS-OCR T5 (G4750 sz3) | forras=adat/forditasok.tsv G4750 sz3 × konkordancia/Macula_heber_*.tsv | ts=2026-12-14
 -Thayer	G5043	sz4	הַגְּבִיאִים	הַנְּבִיאִים	F241-T4	betű-OCR (הַגְּבִיאִים→הַנְּבִיאִים, a Macula igazolja); a héber futam sorrendjét a normalizáló `heber_sorrend` lépése fordítja meg (T4), ezért a sor csak a betűcserét tartja (a korábbi sorrendfordító sor kivezetve)	DT1204 (az integrátor, a szerkesztő távollét-felhatalmazásával, 2026-12-13: „Vigyed tovább a feladatokat.”; a HAROM_OK_TERV (b) pontja)	manual | scope=F241 THAYER-FORRAS-OCR T4 (G5043 sz4) | forras=adat/forditasok.tsv G5043 sz4 × konkordancia/Macula_heber_*.tsv | ts=2026-12-14
 -Thayer	G5567	sz4	נִנֵן	נִגֵן	F241-D20	g→n betűcsere (LXX ψάλλω = נִגֵּן; a lap „זִמֵּר” párja); a Macula igazolja: נגן (4 előfordulás; első: EZK 33:32!8)	DT1151 (F241-K40; a szerkesztő, 2026-12-12: „K40 jóváhagyva, mehet a javítás”)	manual | scope=F241-D20 THAYER-FORRAS-OCR (G5567 sz4) | forras=adat/forditasok.tsv G5567 sz4 × konkordancia/Macula_heber_*.tsv | ts=2026-12-12
 -Thayer	G3522	sz2	צוּן	צוּם	F241-T3	ם→ן betűcsere (a böjtölést jelentő צוּם helyett, a nyers szövegben a végső mem nun lett); a Macula igazolja: צום (25 előfordulás; első xml_id: o270090030102)	DT1203 (az integrátor, a szerkesztő távollét-felhatalmazásával, 2026-12-13: „Vigyed tovább a feladatokat.”)	manual | scope=F241 THAYER-FORRAS-OCR (G3522 sz2) | forras=adat/forditasok.tsv G3522 sz2 × konkordancia/Macula_heber_*.tsv | ts=2026-12-14
@@ -810,7 +810,7 @@ index f83352e6b..505499b42 100644
 -Thayer	G3796	sz3	עֶבֶר	עֶרֶב	F241-T5	ב↔ר betűcsere (az „este” עֶרֶב helyett, a nyers szövegben a két betű felcserélődött); a futam sorrendjét a normalizáló fordítja: „עֵת עֶרֶב”, 1Móz 24:11 לְעֵת עֶרֶב; a Macula igazolja: ערב (a vers szövegében: o010240110091)	DT1204 (az integrátor, a szerkesztő távollét-felhatalmazásával, 2026-12-13: „Vigyed tovább a feladatokat.”; a HAROM_OK_TERV (b) pontja)	manual | scope=F241 THAYER-FORRAS-OCR T5 (G3796 sz3) | forras=adat/forditasok.tsv G3796 sz3 × konkordancia/Macula_heber_*.tsv | ts=2026-12-14
 -Thayer	G1909	sz41	פ עַל בְּרִית כָּרַת	כָּרַת בְּרִית עַל פ	F241-T5	a „...”-tal határos futam sorrendje megfordult (a Thayer-forrás vizuális, jobbról balra sorrendje, az angol szövegben is); a normalizáló a pontokkal határos futamot nem fordítja, ezért B78; a Macula a כרת→ברית szomszédos párt ismeri (3), a ברית→כרת párt nem; az „עַל פ” a Zsolt 82:6 (83:6) „עָלֶיךָ בְּרִית יִכְרֹתוּ” idiómája	DT1204 (az integrátor, a szerkesztő távollét-felhatalmazásával, 2026-12-13: „Vigyed tovább a feladatokat.”; a HAROM_OK_TERV (b) pontja)	manual | scope=F241 THAYER-FORRAS-OCR T5 (G1909 sz41) | forras=adat/forditasok.tsv G1909 sz41 × konkordancia/Macula_heber_*.tsv | ts=2026-12-14
 -Thayer	G1911	sz4	פ אֶל יָד שָׁלַח	שָׁלַח יָד אֶל פ	F241-T5	a „...”-tal határos futam sorrendje megfordult (a Thayer-forrás vizuális, jobbról balra sorrendje, az angol szövegben is); a normalizáló a pontokkal határos futamot nem fordítja, ezért B78; a Macula a שלח→יד szomszédos párt ismeri (3), a fordítottját nem (1Móz 22:12 שְׁלַח יָדְךָ אֶל)	DT1204 (az integrátor, a szerkesztő távollét-felhatalmazásával, 2026-12-13: „Vigyed tovább a feladatokat.”; a HAROM_OK_TERV (b) pontja)	manual | scope=F241 THAYER-FORRAS-OCR T5 (G1911 sz4) | forras=adat/forditasok.tsv G1911 sz4 × konkordancia/Macula_heber_*.tsv | ts=2026-12-14
- Thayer	G1188	sz2	יָשַׁב פְּ לִימִין	פְּ לִימִין יָשַׁב	F241-T5	a futam nem tiszta fordítása a forrásnak (a „פְּ” a középre került): a normalizáló `heber_sorrend` lépése a „לִימִין פְּ יָשַׁב” alakot adná; a sor az elő-fordított alakot adja, hogy a lépés után a „יָשַׁב לִימִין פְּ” álljon (1Kir 2:19 וַתֵּשֶׁב לִימִינוֹ; a Macula a ישב→לימין szomszédos párt ismeri)	DT1204 (az integrátor, a szerkesztő távollét-felhatalmazásával, 2026-12-13: „Vigyed tovább a feladatokat.”; a HAROM_OK_TERV (b) pontja)	manual | scope=F241 THAYER-FORRAS-OCR T5 (G1188 sz2) | forras=adat/forditasok.tsv G1188 sz2 × konkordancia/Macula_heber_*.tsv | ts=2026-12-14
+-Thayer	G1188	sz2	יָשַׁב פְּ לִימִין	פְּ לִימִין יָשַׁב	F241-T5	a futam nem tiszta fordítása a forrásnak (a „פְּ” a középre került): a normalizáló `heber_sorrend` lépése a „לִימִין פְּ יָשַׁב” alakot adná; a sor az elő-fordított alakot adja, hogy a lépés után a „יָשַׁב לִימִין פְּ” álljon (1Kir 2:19 וַתֵּשֶׁב לִימִינוֹ; a Macula a ישב→לימין szomszédos párt ismeri)	DT1204 (az integrátor, a szerkesztő távollét-felhatalmazásával, 2026-12-13: „Vigyed tovább a feladatokat.”; a HAROM_OK_TERV (b) pontja)	manual | scope=F241 THAYER-FORRAS-OCR T5 (G1188 sz2) | forras=adat/forditasok.tsv G1188 sz2 × konkordancia/Macula_heber_*.tsv | ts=2026-12-14
 -Thayer	G5351	sz2	Septuaginta a שִׁחֵת szóra	Septuaginta a שִׁחֵת fordítására használja	F241-D20	a „the Sept. for X” fordítása csonka: az ige hiányzik („a Septuaginta a X szóra”); a D19 G1941 sz2 sorának mintája	DT1152 (F241-K41)	manual | scope=F241-K41 THAYER-SZORA | forras=adat/thayer_szakaszok.tsv × adat/forditasok.tsv (ugyanaz a kulcs) | ts=2026-12-12
 -Thayer	G2889	sz4	Septuaginta a צָבָא szóra	Septuaginta a צָבָא fordítására használja	F241-D20	a „the Sept. for X” fordítása csonka: az ige hiányzik („a Septuaginta a X szóra”); a D19 G1941 sz2 sorának mintája	DT1152 (F241-K41)	manual | scope=F241-K41 THAYER-SZORA | forras=adat/thayer_szakaszok.tsv × adat/forditasok.tsv (ugyanaz a kulcs) | ts=2026-12-12
 -Thayer	G1727	sz4	Septuaginta gyakran לִפנְיֵ és בְּעֵינֵי szóra	Septuaginta gyakran לִפנְיֵ és בְּעֵינֵי fordítására használja	F241-D20	a „the Sept. for X” fordítása csonka: az ige hiányzik („a Septuaginta a X szóra”); a D19 G1941 sz2 sorának mintája	DT1152 (F241-K41)	manual | scope=F241-K41 THAYER-SZORA | forras=adat/thayer_szakaszok.tsv × adat/forditasok.tsv (ugyanaz a kulcs) | ts=2026-12-12
@@ -820,7 +820,7 @@ index f83352e6b..505499b42 100644
 -Thayer	G4650	sz2	Septuaginta a הֵפִיץ szóra	Septuaginta a הֵפִיץ fordítására használja	F241-D20	a „the Sept. for X” fordítása csonka: az ige hiányzik („a Septuaginta a X szóra”); a D19 G1941 sz2 sorának mintája	DT1152 (F241-K41)	manual | scope=F241-K41 THAYER-SZORA | forras=adat/thayer_szakaszok.tsv × adat/forditasok.tsv (ugyanaz a kulcs) | ts=2026-12-12
 -Thayer	G4693	sz2	Septuaginta a מְעָרָה szóra	Septuaginta a מְעָרָה fordítására használja	F241-D20	a „the Sept. for X” fordítása csonka: az ige hiányzik („a Septuaginta a X szóra”); a D19 G1941 sz2 sorának mintája	DT1152 (F241-K41)	manual | scope=F241-K41 THAYER-SZORA | forras=adat/thayer_szakaszok.tsv × adat/forditasok.tsv (ugyanaz a kulcs) | ts=2026-12-12
 -Thayer	G4931	sz2	Septuaginta gyakran a כִּלָּה szóra	Septuaginta gyakran a כִּלָּה fordítására használja	F241-D20	a „the Sept. for X” fordítása csonka: az ige hiányzik („a Septuaginta a X szóra”); a D19 G1941 sz2 sorának mintája	DT1152 (F241-K41)	manual | scope=F241-K41 THAYER-SZORA | forras=adat/thayer_szakaszok.tsv × adat/forditasok.tsv (ugyanaz a kulcs) | ts=2026-12-12
- Thayer	G1105	sz2	Septuaginta is a עָנָן szóra	Septuaginta is a עָנָן fordítására használja	F241-D20	a „the Sept. for X” fordítása csonka: az ige hiányzik („a Septuaginta a X szóra”); a D19 G1941 sz2 sorának mintája	DT1152 (F241-K41)	manual | scope=F241-K41 THAYER-SZORA | forras=adat/thayer_szakaszok.tsv × adat/forditasok.tsv (ugyanaz a kulcs) | ts=2026-12-12
+-Thayer	G1105	sz2	Septuaginta is a עָנָן szóra	Septuaginta is a עָנָן fordítására használja	F241-D20	a „the Sept. for X” fordítása csonka: az ige hiányzik („a Septuaginta a X szóra”); a D19 G1941 sz2 sorának mintája	DT1152 (F241-K41)	manual | scope=F241-K41 THAYER-SZORA | forras=adat/thayer_szakaszok.tsv × adat/forditasok.tsv (ugyanaz a kulcs) | ts=2026-12-12
 -Thayer	G3351	sz2	Septuaginta többször a הִגְלָה szóra	Septuaginta többször a הִגְלָה fordítására használja	F241-D20	a „the Sept. for X” fordítása csonka: az ige hiányzik („a Septuaginta a X szóra”); a D19 G1941 sz2 sorának mintája	DT1152 (F241-K41)	manual | scope=F241-K41 THAYER-SZORA | forras=adat/thayer_szakaszok.tsv × adat/forditasok.tsv (ugyanaz a kulcs) | ts=2026-12-12
 -Thayer	G3388	sz2	Septuaginta a רֶחֶם szóra	Septuaginta a רֶחֶם fordítására használja	F241-D20	a „the Sept. for X” fordítása csonka: az ige hiányzik („a Septuaginta a X szóra”); a D19 G1941 sz2 sorának mintája	DT1152 (F241-K41)	manual | scope=F241-K41 THAYER-SZORA | forras=adat/thayer_szakaszok.tsv × adat/forditasok.tsv (ugyanaz a kulcs) | ts=2026-12-12
 -Thayer	G2995	sz2	Septuaginta többször a גָּרון szóra	Septuaginta többször a גָּרון fordítására használja	F241-D20	a „the Sept. for X” fordítása csonka: az ige hiányzik („a Septuaginta a X szóra”); a D19 G1941 sz2 sorának mintája	DT1152 (F241-K41)	manual | scope=F241-K41 THAYER-SZORA | forras=adat/thayer_szakaszok.tsv × adat/forditasok.tsv (ugyanaz a kulcs) | ts=2026-12-12
@@ -833,7 +833,7 @@ index f83352e6b..505499b42 100644
  BDB	H7760	7	40:4; Jób 40:40,	40:4,	DT1202	a BDB „לְמוֺ 40:4; Job 40:40, upon (עַל) head” sora a „40:4”-et a „Job 40:40”-nel megkettőzi; a Jób 40-ben 32 vers van (Macula), a H7760 a 40:4-ben áll (JOB 40:4: שַׂמְתִּי Vqp1cs); a megkettőzött hivatkozás törölve, a „Job 40:40” után a „,” marad: törléses javítás (a kézi hivatkozáslista nem enged üres célt, ezért csak a magyar szövegben)	DT1202 (az integrátor döntése, a DT1165 mércéjének kiterjesztése; a H5462 a DT1166 szerint nyitott marad)	manual | scope=F241 BDB-KONYVFELOLDAS (H7760 40:4; Jób 40:40,) | forras=konkordancia/Macula_heber_*.tsv (JOB 40:4; szűrés: ref + strong) × konkordancia/Macula_heber_*.tsv versszámlálás | bizonyitek=megkettozott-hivatkozas+torles | ts=2026-12-14
  BDB	H7502	5	1. a heverő déli oldala	1. egyes szám, a heverőről	F241-D20-PONTCIM	az angol forrás „Perfect1south of couch”: a „Pf. 1 s.” „s.”-ét a rövidítésfeloldás „south”-nak oldotta fel (vö. a „Perfect3masculine singular” mintát); helyesen 1. egyes szám, a heverőről	integrátori döntés, 2026-12-14 (az angol forrással összevetve; local_8d008b55)	manual | scope=F241-D20 pontcim (név szerinti kivétel kiváltása, H7502) | forras=adat/bdb_szakasz_hu.tsv × a BDB angol szövege | ts=2026-12-14
 diff --git a/eszkozok/azonossag/foproba.py b/eszkozok/azonossag/foproba.py
-index a54d2cfa9..2ba4c0b8b 100644
+index a54d2cfa9589bd0bf775a695164baa2f6f049d11..69a339dde927c60f88a5d86dbbe96d14d09bf191 100644
 --- a/eszkozok/azonossag/foproba.py
 +++ b/eszkozok/azonossag/foproba.py
 @@ -90,6 +90,9 @@ def thayer(m, strongok):
@@ -847,7 +847,7 @@ index a54d2cfa9..2ba4c0b8b 100644
      for r in m.tabla(HU_JAVITAS):
          if r['szotar'] != 'Thayer' or (strongok and r['strong'] not in strongok):
 diff --git a/eszkozok/elszamolas/elszamolas.py b/eszkozok/elszamolas/elszamolas.py
-index 7b6fcbbfc..ebcf60b4d 100644
+index 7b6fcbbfc83ba302a3bedbf414b377d26612f4f7..ebcf60b4dd9422be19d1178e5958c0972ed3984f 100644
 --- a/eszkozok/elszamolas/elszamolas.py
 +++ b/eszkozok/elszamolas/elszamolas.py
 @@ -668,10 +668,12 @@ JAVITOTABLAK = {
@@ -878,7 +878,7 @@ index 7b6fcbbfc..ebcf60b4d 100644
      for rel, regi, uj, szuro, szakasz in JAVITOTABLAK.get(s.szotar, ()):
          k = ('javidx', rel, s.szotar)
 diff --git a/eszkozok/lapgen/bemenet/szotar_javitas.py b/eszkozok/lapgen/bemenet/szotar_javitas.py
-index 7bb08566e..867f0483a 100644
+index 7bb08566e153176b7b08cea5ddeeea862290da22..867f0483a1c0e6e18bf4279c5eb5c1b3f0fd509b 100644
 --- a/eszkozok/lapgen/bemenet/szotar_javitas.py
 +++ b/eszkozok/lapgen/bemenet/szotar_javitas.py
 @@ -1,7 +1,8 @@
@@ -903,7 +903,7 @@ index 7bb08566e..867f0483a 100644
  
  def nyersjel_hibak(szotar, strong, sorok, szocikk_szovegek):
 diff --git a/eszkozok/lapgen/tesztek/teszt_idezes.py b/eszkozok/lapgen/tesztek/teszt_idezes.py
-index dfb6de488..01c9f9919 100644
+index dfb6de488ab3df14f6273f73c271867d1f758738..01c9f991997ab7d7a57fd27aabd493bbedea4a39 100644
 --- a/eszkozok/lapgen/tesztek/teszt_idezes.py
 +++ b/eszkozok/lapgen/tesztek/teszt_idezes.py
 @@ -38,8 +38,8 @@ NEM_VIZSGALT = ('B73', 'B75')   # fájl nélküli, nem vizsgált forrás: a list
@@ -918,7 +918,7 @@ index dfb6de488..01c9f9919 100644
  
  def javitotabla_hibak(jegyzek, javito, unio=None, kapott=None):
 diff --git a/eszkozok/lapgen/tesztek/teszt_szotar_javitas.py b/eszkozok/lapgen/tesztek/teszt_szotar_javitas.py
-index 4f1e29689..801c26664 100644
+index 4f1e2968971b5efc66db29a9f376866e39b34107..95e1e2192ab06c515cd9e5cb4be69c3f2c0cdee8 100644
 --- a/eszkozok/lapgen/tesztek/teszt_szotar_javitas.py
 +++ b/eszkozok/lapgen/tesztek/teszt_szotar_javitas.py
 @@ -176,6 +176,10 @@ class ValosTabla(unittest.TestCase):
@@ -933,5 +933,5 @@ index 4f1e29689..801c26664 100644
          for kulcs in jav.kulcsok():
              with self.subTest(kulcs=kulcs):
 -- 
-2.55.0.windows.4
+2.50.0
 

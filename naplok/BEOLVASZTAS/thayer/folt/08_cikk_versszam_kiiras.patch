@@ -12,19 +12,18 @@ Content-Transfer-Encoding: 8bit
 
 Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
 ---
- adat/lapgen_bemenetek.tsv                     |   1 +
- eszkozok/lapgen/TERKEP.md                     |   8 +-
- eszkozok/lapgen/bemenet/gerinc.py             |   2 +
- eszkozok/lapgen/bemenet/thayer_versszam.py    | 173 ++++++++++++++++++
- .../lapgen/tesztek/teszt_thayer_versszam.py   | 119 ++++++++++++
- naplok/BEOLVASZTAS/thayer/cikk_nevsor.tsv     |   4 +
- 6 files changed, 304 insertions(+), 3 deletions(-)
+ adat/lapgen_bemenetek.tsv                        |   1 +
+ eszkozok/lapgen/bemenet/gerinc.py                |   2 +
+ eszkozok/lapgen/bemenet/thayer_versszam.py       | 173 +++++++++++++++++++++++
+ eszkozok/lapgen/tesztek/teszt_thayer_versszam.py | 119 ++++++++++++++++
+ naplok/BEOLVASZTAS/thayer/cikk_nevsor.tsv        |   4 +
+ 5 files changed, 299 insertions(+)
  create mode 100644 eszkozok/lapgen/bemenet/thayer_versszam.py
  create mode 100644 eszkozok/lapgen/tesztek/teszt_thayer_versszam.py
  create mode 100644 naplok/BEOLVASZTAS/thayer/cikk_nevsor.tsv
 
 diff --git a/adat/lapgen_bemenetek.tsv b/adat/lapgen_bemenetek.tsv
-index 19acc9afb..d4c9f672f 100644
+index 19acc9afb02a4d990acca15b6d77a89e2898c9a3..d4c9f672ff2479b142e53ee67c0e54a51f2813e0 100644
 --- a/adat/lapgen_bemenetek.tsv
 +++ b/adat/lapgen_bemenetek.tsv
 @@ -78,3 +78,4 @@ B81	adat/sece_homonim_alsor.tsv	forrásolt SECE G–H Strong-pár és B15 alsor-
@@ -32,48 +31,8 @@ index 19acc9afb..d4c9f672f 100644
  B83	adat/hibaokok.tsv	a generált és adathibák okai (SEMA 2.88): a regressziós mérce új sémájú engedélyeinek `ok_id`-kulcsa (a tábla gazdája az E49, `eszkozok/folt_kapu.py`)	igen	-	-	aktiv	projekt_adat	-	-	scope=manual | forras=F241 GK-01 rés (#1208; döntés 2026-12-13: a hibaok-tábla a lapgen hivatalos bemenetei közé) | ts=2026-12-14
  B84	eszkozok/olvaso_szerver/konfig/bdb_jelek.tsv	a BDB-szöveg jelmagyarázata (tudós-, kiadás- és szövegtanú-jelek feloldása): egy jelmagyarázat, két fogyasztó, az olvasó-szerver és a lapgen ugyanazt a fájlt olvassa; a lap 4.2 BDB-szövegében a jelek abbr-jelölést kapnak	igen	-	-	aktiv	projekt_adat	-	-	scope=manual | forras=F241-KI16 (a kapitány D7-döntése a szerkesztő felhatalmazásával, 2026-12-21); a jelmagyarázat kézi összeállítás, nem a BDB része | ts=2026-12-21
 +B85	adat/thayer_versszam_atvaltas.tsv	a Thayer magyar szövegének hivatkozásai a Károli számozásával (241 KI23.4): a 4.2 görög kártya szakaszszövegében a cikk_alak és a B minta mondatrészei	igen	-	-	aktiv	projekt_adat	-	-	scope=manual | forras=naplok/BEOLVASZTAS/thayer/JELENTES.md 6. pont (9., 13., 14.); adat/SEMA.md 2.NN | ts=2026-12-24
-diff --git a/eszkozok/lapgen/TERKEP.md b/eszkozok/lapgen/TERKEP.md
-index 3d000065e..f68c469e1 100644
---- a/eszkozok/lapgen/TERKEP.md
-+++ b/eszkozok/lapgen/TERKEP.md
-@@ -4,7 +4,7 @@
- 
- **Munkamegosztás** (DT1064 (3), DT1067; a szerkesztő, 2026-12-06: „Igen, írd be”): a generátor kódját a tervező gazda tervezi és ellenőrzi, a kódot az ő terve szerint olcsó alágens írja; más session vagy alágens a generátor kódjához csak a gazda tervlépése szerint nyúl (`adat/terv_lepesek.tsv`, `naplok/F241_IRANYITAS.md`), saját tervet nem kezd.
- 
--162 modul (ebből 63 teszt); 1190 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1158. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
-+164 modul (ebből 64 teszt); 1190 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1158. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
- 
- ## Lapszakaszok (szakaszok.py rendje, bekotes.py)
- 
-@@ -90,7 +90,7 @@
- - **bemenet/frissesseg** — a pillanatkép-bemenetek frissességi kapui.
-   ny: fejlec_hashek(), fejlec_ellenoriz(), fejlec_kapu(), lefedettseg_b36(), lefedettseg_b38() · imp: bemenet/jegyzek
- - **bemenet/gerinc** — a szótári gerinc: a szótárak tagolása, a szakaszcímkék és a szótárak saját példahelyei.
--  ny: pelda_mellekmondat_nelkul(), GerincHiba, utvonal_vag(), szakasz_jel(), ala_esik(), kulcs_ala_esik(), kutatoi_kulcs(), pontos_jel(), szotaras_jel(), hanyszor(), nevelo(), forras_javitott(), lapit(), szakasz_token_glossza(), fej_glossza_szocikk(), fej_alap_gyok(), FejRovid, BdbFej, Tartomany, Peldahely, ThayerPelda, Szocikk, Gerinc, b16_szakasz_cimkek(), b17_bdb_szakaszok(), b18_bdb_szakasz_hu(), VersJelentes, b19_bdb_vers_jelentes(), b20_thayer_szakaszok(), b21_thayer_vers_jelentes(), b22_bdb_teljes(), gerinc() · imp: bemenet/frissesseg, bemenet/jegyzek, bemenet/kartya, bemenet/kartya_lap, bemenet/konyvek, bemenet/nyelv, bemenet/szavak, bemenet/szotar_javitas
-+  ny: pelda_mellekmondat_nelkul(), GerincHiba, utvonal_vag(), szakasz_jel(), ala_esik(), kulcs_ala_esik(), kutatoi_kulcs(), pontos_jel(), szotaras_jel(), hanyszor(), nevelo(), forras_javitott(), lapit(), szakasz_token_glossza(), fej_glossza_szocikk(), fej_alap_gyok(), FejRovid, BdbFej, Tartomany, Peldahely, ThayerPelda, Szocikk, Gerinc, b16_szakasz_cimkek(), b17_bdb_szakaszok(), b18_bdb_szakasz_hu(), VersJelentes, b19_bdb_vers_jelentes(), b20_thayer_szakaszok(), b21_thayer_vers_jelentes(), b22_bdb_teljes(), gerinc() · imp: bemenet/frissesseg, bemenet/jegyzek, bemenet/kartya, bemenet/kartya_lap, bemenet/konyvek, bemenet/nyelv, bemenet/szavak, bemenet/szotar_javitas, bemenet/thayer_versszam
- - **bemenet/hatastortenet** — a „9. Hatástörténet” szakasz bemenetei (S7).
-   ny: OkoriSor, okori_sorok(), GorogLemma, tagnt_lemma(), TanuSor, b39_tanuk(), Valtozat, alak_tovek(), Valtozatok, b41_valtozatok(), b74_apparatus(), TargumLefedes, b64_targum(), b73_peshitta(), lxx_alapvonal(), lxx_tocsalad_tagok() · imp: bemenet/frissesseg, bemenet/jegyzek, bemenet/konyvek, bemenet/szavak, bemenet/szotari, ertekek, konfig, szoveg
- - **bemenet/hibaok** — a hibaok-tábla (B83): a generált és adathibák okai (SEMA 2.88).
-@@ -141,6 +141,8 @@
-   ny: SzotarHuJavitas, nyersjel_talalatok(), utalasjelek(), zarojel_hibak(), nyersjel_kapu(), nyersjel_hibak(), b78_szotar_hu_javitas() · imp: bemenet/jegyzek
- - **bemenet/szotari** — a „Szótári háttér” szakasz kisebb bemenetei.
-   ny: nyelv_kulcs(), Szerepek, b52_szerepek(), TwCikk, b29_tw(), b30_twot(), Domenek, b31_domenek(), LxxParok, b36_lxx_parok(), b35_lxx_szo_versszam(), lxx_lemmak(), nfc(), Sece, sece_javitas_ertelmez(), sece_itelet_ertelmez(), sece_homonim_itelet_ertelmez(), pontcim_itelet_ertelmez(), b82_sece_javitas(), b28_sece(), b81_sece_homonim_alsor(), b42_szarmazas(), lemma_strong_index() · imp: bemenet/frissesseg, bemenet/jegyzek, bemenet/szavak, szoveg
-+- **bemenet/thayer_versszam** — a Thayer magyar szövegének hivatkozásai a Károli számozásával (241 KI23.4).
-+  ny: atir(), alkalmaz()
- - **bemenet/ubs** — az UBS-szótárak igehelyszintű jelentései és a fordítások.
-   ny: Forditas, Forditasok, b14_forditasok(), UbsDntg, b32_ubs_dntg(), UbsDbh, b33_ubs_dbh(), Versmegfeleltetes, b34_versmegfeleltetes(), usz_versek() · imp: bemenet/konyvek, ertekek
- - **bemenet/vizsgalt** — a vizsgált helyek döntésnaplójának soronkénti szerkezete a „3. Kizárt és vizsgált helyek” táblájához (S9a).
-@@ -237,7 +239,7 @@
- 
- ## Tesztek (`eszkozok/lapgen/tesztek/`)
- 
--futtat, kozos, teszt_alaklista_glossza, teszt_bemenet, teszt_d23_karoli_egyhely, teszt_dontes, teszt_dontesi_ut, teszt_eleje, teszt_elofordulas, teszt_f269, teszt_f270, teszt_f270_a, teszt_f270_b, teszt_f270_c, teszt_f270_d, teszt_f270_e, teszt_f270_f, teszt_f278_a, teszt_f278_c1, teszt_f278_c2, teszt_f278_c3, teszt_f278_d, teszt_f280_g1, teszt_f280_g2, teszt_f285, teszt_f291, teszt_festek, teszt_futas, teszt_hibafajta, teszt_hibafajta_d20, teszt_idezes, teszt_ismetles, teszt_kapcsolatok, teszt_kapuk, teszt_kartya, teszt_kartya_k47, teszt_kereszthiv, teszt_kizart, teszt_kolofon, teszt_kozos_gyorsitotar, teszt_kriterium, teszt_lxx, teszt_motivum_id, teszt_munkaszo, teszt_nevelo, teszt_nyersjel_meres, teszt_nyom, teszt_olvasoi_indok, teszt_regresszio, teszt_resek, teszt_s9_hatastortenet, teszt_sablontabla, teszt_sece_javitas, teszt_szerkezet, teszt_szo_eredet_lap, teszt_szocikkek, teszt_szofaj_fej_glossza, teszt_szotar_javitas, teszt_szotar_javitas_utalasjel, teszt_szotari_karoli, teszt_szotari_nave, teszt_szoveg, teszt_vaz
-+futtat, kozos, teszt_alaklista_glossza, teszt_bemenet, teszt_d23_karoli_egyhely, teszt_dontes, teszt_dontesi_ut, teszt_eleje, teszt_elofordulas, teszt_f269, teszt_f270, teszt_f270_a, teszt_f270_b, teszt_f270_c, teszt_f270_d, teszt_f270_e, teszt_f270_f, teszt_f278_a, teszt_f278_c1, teszt_f278_c2, teszt_f278_c3, teszt_f278_d, teszt_f280_g1, teszt_f280_g2, teszt_f285, teszt_f291, teszt_festek, teszt_futas, teszt_hibafajta, teszt_hibafajta_d20, teszt_idezes, teszt_ismetles, teszt_kapcsolatok, teszt_kapuk, teszt_kartya, teszt_kartya_k47, teszt_kereszthiv, teszt_kizart, teszt_kolofon, teszt_kozos_gyorsitotar, teszt_kriterium, teszt_lxx, teszt_motivum_id, teszt_munkaszo, teszt_nevelo, teszt_nyersjel_meres, teszt_nyom, teszt_olvasoi_indok, teszt_regresszio, teszt_resek, teszt_s9_hatastortenet, teszt_sablontabla, teszt_sece_javitas, teszt_szerkezet, teszt_szo_eredet_lap, teszt_szocikkek, teszt_szofaj_fej_glossza, teszt_szotar_javitas, teszt_szotar_javitas_utalasjel, teszt_szotari_karoli, teszt_szotari_nave, teszt_szoveg, teszt_thayer_versszam, teszt_vaz
- 
- ## Fordított mutató: kulcscsoport → modul:függvény
- 
 diff --git a/eszkozok/lapgen/bemenet/gerinc.py b/eszkozok/lapgen/bemenet/gerinc.py
-index f350b704f..660945397 100644
+index f350b704fc5e4debcd56900f8d11404903521457..660945397692c5cd701b40ad5723ebe59c768ffd 100644
 --- a/eszkozok/lapgen/bemenet/gerinc.py
 +++ b/eszkozok/lapgen/bemenet/gerinc.py
 @@ -26,6 +26,7 @@ from lapgen.bemenet.konyvek import b63_konyvek
@@ -94,7 +53,7 @@ index f350b704f..660945397 100644
          self._nyersjel[('Thayer', strong_kod)] = nyersjel_hibak(
 diff --git a/eszkozok/lapgen/bemenet/thayer_versszam.py b/eszkozok/lapgen/bemenet/thayer_versszam.py
 new file mode 100644
-index 000000000..b24e38268
+index 0000000000000000000000000000000000000000..b24e382689304fa4cb87a8363c655f6a44780514
 --- /dev/null
 +++ b/eszkozok/lapgen/bemenet/thayer_versszam.py
 @@ -0,0 +1,173 @@
@@ -273,7 +232,7 @@ index 000000000..b24e38268
 +    return type(szoveg)(uj, szoveg.nyers) if hasattr(szoveg, 'nyers') else uj
 diff --git a/eszkozok/lapgen/tesztek/teszt_thayer_versszam.py b/eszkozok/lapgen/tesztek/teszt_thayer_versszam.py
 new file mode 100644
-index 000000000..cea30ce79
+index 0000000000000000000000000000000000000000..cea30ce797747fceeee938aab712989384329a84
 --- /dev/null
 +++ b/eszkozok/lapgen/tesztek/teszt_thayer_versszam.py
 @@ -0,0 +1,119 @@
@@ -398,7 +357,7 @@ index 000000000..cea30ce79
 +    unittest.main()
 diff --git a/naplok/BEOLVASZTAS/thayer/cikk_nevsor.tsv b/naplok/BEOLVASZTAS/thayer/cikk_nevsor.tsv
 new file mode 100644
-index 000000000..33ca62cc7
+index 0000000000000000000000000000000000000000..33ca62cc73181d3a1058e538436cd8c8e8ed7cb2
 --- /dev/null
 +++ b/naplok/BEOLVASZTAS/thayer/cikk_nevsor.tsv
 @@ -0,0 +1,4 @@
@@ -407,5 +366,5 @@ index 000000000..33ca62cc7
 +G1096	260	15	Zsolt 68:23	a cikk_alak nem írható ki (a pár másik tagja tartalmazza)
 +G1096	261	15	Zsolt 68:23	a cikk_alak nem írható ki (a pár másik tagja tartalmazza)
 -- 
-2.55.0.windows.4
+2.50.0
 

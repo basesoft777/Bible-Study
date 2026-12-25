@@ -11,27 +11,13 @@ Content-Transfer-Encoding: 8bit
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 ---
- eszkozok/lapgen/TERKEP.md                  |  2 +-
  eszkozok/lapgen/bemenet/thayer_versszam.py | 12 ++++++------
  eszkozok/lapgen/tesztek/teszt_idezes.py    |  2 +-
  eszkozok/lapgen/tesztek/teszt_kartya.py    | 13 +++++++------
- 4 files changed, 15 insertions(+), 14 deletions(-)
+ 3 files changed, 14 insertions(+), 13 deletions(-)
 
-diff --git a/eszkozok/lapgen/TERKEP.md b/eszkozok/lapgen/TERKEP.md
-index 0904ce0f0..20dca99af 100644
---- a/eszkozok/lapgen/TERKEP.md
-+++ b/eszkozok/lapgen/TERKEP.md
-@@ -142,7 +142,7 @@
- - **bemenet/szotari** — a „Szótári háttér” szakasz kisebb bemenetei.
-   ny: nyelv_kulcs(), Szerepek, b52_szerepek(), TwCikk, b29_tw(), b30_twot(), Domenek, b31_domenek(), LxxParok, b36_lxx_parok(), b35_lxx_szo_versszam(), lxx_lemmak(), nfc(), Sece, sece_javitas_ertelmez(), sece_itelet_ertelmez(), sece_homonim_itelet_ertelmez(), pontcim_itelet_ertelmez(), b82_sece_javitas(), b28_sece(), b81_sece_homonim_alsor(), b42_szarmazas(), lemma_strong_index() · imp: bemenet/frissesseg, bemenet/jegyzek, bemenet/szavak, szoveg
- - **bemenet/thayer_versszam** — a Thayer magyar szövegének hivatkozásai a Károli számozásával (241 KI23.4).
--  ny: atir(), van_hianyjel(), alkalmaz()
-+  ny: atir(), van_hianyjel(), b85_thayer_versszam(), alkalmaz()
- - **bemenet/ubs** — az UBS-szótárak igehelyszintű jelentései és a fordítások.
-   ny: Forditas, Forditasok, b14_forditasok(), UbsDntg, b32_ubs_dntg(), UbsDbh, b33_ubs_dbh(), Versmegfeleltetes, b34_versmegfeleltetes(), usz_versek() · imp: bemenet/konyvek, ertekek
- - **bemenet/vizsgalt** — a vizsgált helyek döntésnaplójának soronkénti szerkezete a „3. Kizárt és vizsgált helyek” táblájához (S9a).
 diff --git a/eszkozok/lapgen/bemenet/thayer_versszam.py b/eszkozok/lapgen/bemenet/thayer_versszam.py
-index edd45d054..96d81f1a5 100644
+index edd45d05443a4edb2f620f1c70d33e8977af2793..96d81f1a5fccc131a496f66f0586387f999828dc 100644
 --- a/eszkozok/lapgen/bemenet/thayer_versszam.py
 +++ b/eszkozok/lapgen/bemenet/thayer_versszam.py
 @@ -8,7 +8,6 @@ törlődik. Ami nem illeszthető egyértelműen, az érintetlen marad, és az `a
@@ -71,7 +57,7 @@ index edd45d054..96d81f1a5 100644
          return szoveg
      uj = atir(str(szoveg), sorok)[0]
 diff --git a/eszkozok/lapgen/tesztek/teszt_idezes.py b/eszkozok/lapgen/tesztek/teszt_idezes.py
-index 01c9f9919..a00fa05aa 100644
+index 01c9f991997ab7d7a57fd27aabd493bbedea4a39..a00fa05aa127c1434cecd9c535f8cc5037a21287 100644
 --- a/eszkozok/lapgen/tesztek/teszt_idezes.py
 +++ b/eszkozok/lapgen/tesztek/teszt_idezes.py
 @@ -33,7 +33,7 @@ if hasattr(sys.stderr, 'reconfigure'):
@@ -84,10 +70,10 @@ index 01c9f9919..a00fa05aa 100644
  KOLOFON_SAJAT = ('B48', 'B49', 'B50')   # a Kolofon saját metaadata (kiadás, lektor, közel-keleti határ; S8d)
  # Javítótábla (D36): nem önálló forrás, hanem egy listázott forrás javítása; a neve nem kerül az Irodalomba (az O113
 diff --git a/eszkozok/lapgen/tesztek/teszt_kartya.py b/eszkozok/lapgen/tesztek/teszt_kartya.py
-index 062d72c15..781b99c6f 100644
+index 27681e0b14d2d83cb609a63d1a66ddda21ffda91..4ccc9e5a6e38d9319b05bfd6b8bd105c983b5812 100644
 --- a/eszkozok/lapgen/tesztek/teszt_kartya.py
 +++ b/eszkozok/lapgen/tesztek/teszt_kartya.py
-@@ -657,20 +657,21 @@ class Thayer(unittest.TestCase):
+@@ -759,20 +759,21 @@ class Thayer(unittest.TestCase):
  
      def test_gk_n178_a_15_strong_a_javitott_forrasbol(self):
          """GK-N178: a `javitassal` illesztésű 15 Strong (a Thayer-javítótábla) minden szakaszának szövege a lapgen
@@ -116,5 +102,5 @@ index 062d72c15..781b99c6f 100644
      def test_hn12_nyers_angol_thayer_nincs_a_lapon(self):
          """HN-12 (N178): a motívum görög szavainak angol Thayer-szakaszai (a forrás szövege) a látható lapon nem
 -- 
-2.43.0
+2.50.0
 

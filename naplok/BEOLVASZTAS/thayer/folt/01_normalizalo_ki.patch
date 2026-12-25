@@ -14,21 +14,20 @@ A `test_h` és a `test_u3` (a normalizálót importálta) kikerül a beolvasztó
 
 Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
 ---
- .../teszt_thayer_normalizalo.py               | 10 ++-
- .../thayer_normalizalo}/thayer_normalizalo.py |  5 +-
- .../thayer_normalizalo}/thayer_proba.py       | 18 ++--
- eszkozok/adatmero/adatmero.py                 |  3 +-
- eszkozok/beolvaszto/README.md                 | 15 +---
- eszkozok/beolvaszto/alaki_szabalyok.py        |  4 +-
- eszkozok/beolvaszto/teszt_beolvaszto.py       | 57 -------------
- eszkozok/folt_szamlalo.py                     | 41 ++-------
- eszkozok/lapgen/TERKEP.md                     |  8 +-
- eszkozok/lapgen/bemenet/gerinc.py             |  5 +-
- eszkozok/szotari_glossza.py                   | 26 +-----
- eszkozok/teszt_folt_szamlalo.py               | 85 +++++--------------
- naplok/BEOLVASZTAS/thayer/valtozaslista.py    |  3 +-
- naplok/THAYER_DONTESEK/keszit.py              |  2 +-
- 14 files changed, 63 insertions(+), 219 deletions(-)
+ .../teszt_thayer_normalizalo.py                    | 10 ++-
+ .../thayer_normalizalo}/thayer_normalizalo.py      |  5 +-
+ .../thayer_normalizalo}/thayer_proba.py            | 18 +++--
+ eszkozok/adatmero/adatmero.py                      |  3 +-
+ eszkozok/beolvaszto/README.md                      | 13 +---
+ eszkozok/beolvaszto/alaki_szabalyok.py             |  4 +-
+ eszkozok/beolvaszto/teszt_beolvaszto.py            | 57 ---------------
+ eszkozok/folt_szamlalo.py                          | 44 ++---------
+ eszkozok/lapgen/bemenet/gerinc.py                  |  5 +-
+ eszkozok/szotari_glossza.py                        | 26 +------
+ eszkozok/teszt_folt_szamlalo.py                    | 85 ++++++----------------
+ naplok/BEOLVASZTAS/thayer/valtozaslista.py         |  3 +-
+ naplok/THAYER_DONTESEK/keszit.py                   |  2 +-
+ 13 files changed, 62 insertions(+), 213 deletions(-)
  rename {eszkozok/lapgen/tesztek => archivum/thayer_normalizalo}/teszt_thayer_normalizalo.py (98%)
  rename {eszkozok/lapgen/bemenet => archivum/thayer_normalizalo}/thayer_normalizalo.py (98%)
  rename {eszkozok/beolvaszto => archivum/thayer_normalizalo}/thayer_proba.py (95%)
@@ -37,7 +36,7 @@ diff --git a/eszkozok/lapgen/tesztek/teszt_thayer_normalizalo.py b/archivum/thay
 similarity index 98%
 rename from eszkozok/lapgen/tesztek/teszt_thayer_normalizalo.py
 rename to archivum/thayer_normalizalo/teszt_thayer_normalizalo.py
-index 6249d67a6..23c1cde92 100644
+index 6249d67a68e6b73759bf2f7a646969345af189a9..23c1cde922e57eeaf24fe4bcad9d50cf58f329a1 100644
 --- a/eszkozok/lapgen/tesztek/teszt_thayer_normalizalo.py
 +++ b/archivum/thayer_normalizalo/teszt_thayer_normalizalo.py
 @@ -1,4 +1,6 @@
@@ -72,7 +71,7 @@ diff --git a/eszkozok/lapgen/bemenet/thayer_normalizalo.py b/archivum/thayer_nor
 similarity index 98%
 rename from eszkozok/lapgen/bemenet/thayer_normalizalo.py
 rename to archivum/thayer_normalizalo/thayer_normalizalo.py
-index e28ccf22c..f367c8473 100644
+index e28ccf22cc3885ed1cde06c49940a8e3c8698764..f367c847381aaea1ca5529765949c5f25cb71620 100644
 --- a/eszkozok/lapgen/bemenet/thayer_normalizalo.py
 +++ b/archivum/thayer_normalizalo/thayer_normalizalo.py
 @@ -1,4 +1,7 @@
@@ -88,7 +87,7 @@ diff --git a/eszkozok/beolvaszto/thayer_proba.py b/archivum/thayer_normalizalo/t
 similarity index 95%
 rename from eszkozok/beolvaszto/thayer_proba.py
 rename to archivum/thayer_normalizalo/thayer_proba.py
-index a15af06bd..952e755ac 100644
+index a15af06bd4f5ffddc18190887aef9640af229cb6..952e755ac45a3568a3baac6f3fe5a9d51f274597 100644
 --- a/eszkozok/beolvaszto/thayer_proba.py
 +++ b/archivum/thayer_normalizalo/thayer_proba.py
 @@ -1,8 +1,11 @@
@@ -131,7 +130,7 @@ index a15af06bd..952e755ac 100644
  
  
 diff --git a/eszkozok/adatmero/adatmero.py b/eszkozok/adatmero/adatmero.py
-index c7ef07064..e6e884e8f 100644
+index c7ef0706401bbda96a91546bf922a3f37c10787a..e6e884e8f83d41689f55512225fc6a611058f928 100644
 --- a/eszkozok/adatmero/adatmero.py
 +++ b/eszkozok/adatmero/adatmero.py
 @@ -56,8 +56,7 @@ THAYER_MAPPA = os.path.join('naplok', 'THAYER_BELSO_meres')
@@ -145,7 +144,7 @@ index c7ef07064..e6e884e8f 100644
  _KONYV = ['konkordancia/Konyv_normalizalo_tabla.tsv', 'konkordancia/TAHOT_kivonat.tsv', 'konkordancia/BDB_strong_alias.tsv'] + _MAC_H
  _VJ = ['adat/thayer_vers_jelentes.tsv', 'konkordancia/TAGNT_kivonat.tsv']
 diff --git a/eszkozok/beolvaszto/README.md b/eszkozok/beolvaszto/README.md
-index 5e6b70684..362fb55a1 100644
+index 5e6b7068433d9a398e6a4607ad6dad9c909926d8..a25e92623a6aaaf6876306505734dbd193a0220e 100644
 --- a/eszkozok/beolvaszto/README.md
 +++ b/eszkozok/beolvaszto/README.md
 @@ -13,7 +13,6 @@ python eszkozok/beolvaszto/beolvaszt.py visszajatszas NAPLO [NAPLO ...]
@@ -177,10 +176,7 @@ index 5e6b70684..362fb55a1 100644
  ## Átemelt osztály: a BDB-ág élő javításai (F241-KI23.9)
  
  A szerkesztő döntése (D76, 2026-12-23: „igen”, erre: „a már élő BDB-javítások maradjanak, ha a csoportjuk mintája legalább 98%-ban jó”; módosítja a D79: a „[…]” jelek visszakerülnek, két kivétellel). Az `atemelt.py` engedélyei egyetlen naplóra szólnak: a `bdb_pr` láncéra (`naplok/BEOLVASZTAS/bdb_pr/naplo.tsv`), annak rögzített elejére. A rögzítés az `atemelt_naplok.tsv` `bdb_pr` sora: `bajt` és `sha1` (a `lenyomat` parancs adja, LF sorvéggel). Kitöltetlen vagy eltérő hash-nél minden alábbi engedély elvész, és a sorok buknak. A rögzített rész után a napló bővülhet (visszavonás, két tanús csere), átemelt sorral nem.
-@@ -281,9 +276,7 @@ A láncok saját ágon dolgoznak, a gyűjtőágba `--no-ff` merge-dzsel mennek.
- 
- - A beolvasztott `bdb_forras_javitas.tsv` sor utána hibát ad (`eszkozok/bdb_jelolt/szakasz_bemenet.py:119–122`, „a hivatkozás-javítás nem alkalmazható”), ezért a javítótábla sora ugyanabban a láncban kerül ki.
- - A `bdb_szakasz_hu.tsv` újraépítendő (`python eszkozok/bdb_jelolt/hu_illeszt.py --ts <nap>`; `eszkozok/ellenoriz.py` 26. szabály, gátló).
+@@ -284,6 +279,4 @@ A láncok saját ágon dolgoznak, a gyűjtőágba `--no-ff` merge-dzsel mennek.
  
  ## A Thayer-lánc teendői
  
@@ -189,7 +185,7 @@ index 5e6b70684..362fb55a1 100644
 -- A próba várt számai (17 220 / 1932 / 1916) a Thayer-lánc (KI23.4) előtti adatra érvényesek; a lánc után a `test_h` várt értékét át kell írni.
 +Rendezve a Thayer-láncban (F241-KI23.4): a javítások a forrásszövegbe olvadtak, a lapgen normalizálója és a `thayer_proba.py` az `archivum/thayer_normalizalo/` alatt áll.
 diff --git a/eszkozok/beolvaszto/alaki_szabalyok.py b/eszkozok/beolvaszto/alaki_szabalyok.py
-index a9ddcf3cb..5ddcee383 100644
+index a9ddcf3cb97c033ec8e50f10985ecad2272c8de1..5ddcee383d20bcd7728d922bfb41906a6e882329 100644
 --- a/eszkozok/beolvaszto/alaki_szabalyok.py
 +++ b/eszkozok/beolvaszto/alaki_szabalyok.py
 @@ -34,8 +34,8 @@ NEM alaki, ezért két tanút kér, bár a lapgen normalizálója ma szabálybó
@@ -204,7 +200,7 @@ index a9ddcf3cb..5ddcee383 100644
  """
  import difflib
 diff --git a/eszkozok/beolvaszto/teszt_beolvaszto.py b/eszkozok/beolvaszto/teszt_beolvaszto.py
-index e1da6d506..94b3e9e08 100644
+index d07316d7ea1359defe4f83956d5ff391046ed483..63a4259c20ac7e96743290432b5681b9b3a7dae8 100644
 --- a/eszkozok/beolvaszto/teszt_beolvaszto.py
 +++ b/eszkozok/beolvaszto/teszt_beolvaszto.py
 @@ -584,32 +584,6 @@ def test_g_proba_nem_irhato():
@@ -279,7 +275,7 @@ index e1da6d506..94b3e9e08 100644
      with ideiglenes_repo() as g:
          # BDB-szócikk alakú tartalom: a szótárszűrő átengedné, csak az út ellenőrzése állíthatja meg
 diff --git a/eszkozok/folt_szamlalo.py b/eszkozok/folt_szamlalo.py
-index 660fb137a..40f72ad9f 100644
+index f327e393e8c53d58f34f1b942ecb0c0bd18d5913..b1c8120a46c4fa2e4abaffc7993d2a6ab367abf2 100644
 --- a/eszkozok/folt_szamlalo.py
 +++ b/eszkozok/folt_szamlalo.py
 @@ -15,7 +15,7 @@ de a kiírásban külön sor jelzi (`kivétel (adat/hibaok_kivetel.tsv): <n>`; a
@@ -323,24 +319,25 @@ index 660fb137a..40f72ad9f 100644
  def thayer_hu(gy):
 -    """{(strong, 'sz<n>'): magyar szöveg a B78 cseréivel, majd a Thayer-normalizálóval} (a `forditasok.tsv` Thayer
 -    `sz<n>` sorai; a normalizáló a B78 UTÁN, mint a lapgen `thayer_fa`; `--nyers`-sel, ill. hiányzó modulnál nyers)."""
-+    """{(strong, 'sz<n>'): a `forditasok.tsv` Thayer `sz<n>` sorainak magyar szövege}. A Thayer javításai a forrásszövegbe
-+    olvadtak (F241-KI23.4); a javítótáblában maradt Thayer-sort a lap sem alkalmazza."""
 -    jav = b78(gy)
 -    norm = _normalizalo(gy)
++    """{(strong, 'sz<n>'): a `forditasok.tsv` Thayer `sz<n>` sorainak magyar szövege}. A Thayer javításai a forrásszövegbe
++    olvadtak (F241-KI23.4); a javítótáblában maradt Thayer-sort a lap sem alkalmazza."""
      sorok = tsv(os.path.join(gy, 'adat', 'forditasok.tsv'))
      fej = sorok[0]
      ki = {}
-@@ -122,7 +96,7 @@ def thayer_hu(gy):
+@@ -121,8 +94,8 @@ def thayer_hu(gy):
+         if r.get('szotar') != 'Thayer' or not re.match(r'^sz\d+$', r.get('jelentes_szam', '')):
              continue
          st = r['strong'] if re.match(r'^G\d{4}$', r['strong']) else 'G%04d' % int(r['strong'][1:])
 -        hu = javit(jav, ('Thayer', st, r['jelentes_szam']), r.get('forditas_hu') or '')
-+        hu = r.get('forditas_hu') or ''
 -        ki[(st, r['jelentes_szam'])] = str(norm(hu)) if norm and hu else hu
++        hu = r.get('forditas_hu') or ''
 +        ki[(st, r['jelentes_szam'])] = hu
      return ki
  
  
-@@ -334,7 +308,7 @@ def futam_alak(futam):
+@@ -334,7 +307,7 @@ def futam_alak(futam):
  
  def heber_nyers_sorrendu_futamok(hu, nyers):
      """A magyar szöveg ≥2 egységes héber futamai, amelyek betűre egyeznek a nyers angol szakasz egy futamával: a nyers
@@ -349,7 +346,7 @@ index 660fb137a..40f72ad9f 100644
      futam (az egységek sorrendje megfordítva is ugyanaz: `יום יום`) kimarad, mert a sorrend belőle nem dönthető el.
      Kimenet: a futam alakja (`futam_alak`), előfordulásonként."""
      nyers_alakok = {futam_alak(f) for f in heber_futamok(nyers) if len(f) >= 2}
-@@ -931,7 +905,6 @@ def main():
+@@ -937,7 +910,6 @@ def main():
      ap.add_argument('--gyoker', default=ITT)
      ap.add_argument('--peldak', type=int, default=0)
      ap.add_argument('--lista', action='store_true')
@@ -357,7 +354,7 @@ index 660fb137a..40f72ad9f 100644
      ap.add_argument('--teljes', action='store_true', help='KAROLI-SZOTARI-ALAK: a ragvizsgálat is a teljes táblán fut')
      a = ap.parse_args()
      if a.teljes and a.ok != 'KAROLI-SZOTARI-ALAK':
-@@ -940,8 +913,6 @@ def main():
+@@ -946,8 +918,6 @@ def main():
          for k, f in OKOK.items():
              print('%s\t%s' % (k, ' '.join(f.__doc__.split())))
          return 0
@@ -366,7 +363,7 @@ index 660fb137a..40f72ad9f 100644
      gy = os.path.abspath(a.gyoker)
      nyers = ok_karoli_szotari_alak(gy, teljes=True) if a.teljes else OKOK[a.ok](gy)
      talalat, kivett, elavult = kivetel_szetvalaszt(nyers, kivetelek(gy, a.ok))
-@@ -950,8 +921,6 @@ def main():
+@@ -956,8 +926,6 @@ def main():
      elavult = sorted(set(elavult) | set(elavult_b))
      for t in talalat[:a.peldak]:
          print('  ' + t)
@@ -375,48 +372,8 @@ index 660fb137a..40f72ad9f 100644
      # A kivételes és az elavult sor a záró szám ELŐTT áll: a `folt_kapu.py --futtat` az utolsó egész számot olvassa.
      print('kivétel (adat/hibaok_kivetel.tsv): %d' % len(kivett))
      print('besorolatlan kivétel (a fő értékben marad): %d' % len(besorolatlan))
-diff --git a/eszkozok/lapgen/TERKEP.md b/eszkozok/lapgen/TERKEP.md
-index cb31c0717..3d000065e 100644
---- a/eszkozok/lapgen/TERKEP.md
-+++ b/eszkozok/lapgen/TERKEP.md
-@@ -4,7 +4,7 @@
- 
- **Munkamegosztás** (DT1064 (3), DT1067; a szerkesztő, 2026-12-06: „Igen, írd be”): a generátor kódját a tervező gazda tervezi és ellenőrzi, a kódot az ő terve szerint olcsó alágens írja; más session vagy alágens a generátor kódjához csak a gazda tervlépése szerint nyúl (`adat/terv_lepesek.tsv`, `naplok/F241_IRANYITAS.md`), saját tervet nem kezd.
- 
--164 modul (ebből 64 teszt); 1190 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1158. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
-+162 modul (ebből 63 teszt); 1190 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1158. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
- 
- ## Lapszakaszok (szakaszok.py rendje, bekotes.py)
- 
-@@ -90,7 +90,7 @@
- - **bemenet/frissesseg** — a pillanatkép-bemenetek frissességi kapui.
-   ny: fejlec_hashek(), fejlec_ellenoriz(), fejlec_kapu(), lefedettseg_b36(), lefedettseg_b38() · imp: bemenet/jegyzek
- - **bemenet/gerinc** — a szótári gerinc: a szótárak tagolása, a szakaszcímkék és a szótárak saját példahelyei.
--  ny: pelda_mellekmondat_nelkul(), GerincHiba, utvonal_vag(), szakasz_jel(), ala_esik(), kulcs_ala_esik(), kutatoi_kulcs(), pontos_jel(), szotaras_jel(), hanyszor(), nevelo(), forras_javitott(), lapit(), szakasz_token_glossza(), fej_glossza_szocikk(), fej_alap_gyok(), FejRovid, BdbFej, Tartomany, Peldahely, ThayerPelda, Szocikk, Gerinc, b16_szakasz_cimkek(), b17_bdb_szakaszok(), b18_bdb_szakasz_hu(), VersJelentes, b19_bdb_vers_jelentes(), b20_thayer_szakaszok(), b21_thayer_vers_jelentes(), b22_bdb_teljes(), gerinc() · imp: bemenet/frissesseg, bemenet/jegyzek, bemenet/kartya, bemenet/kartya_lap, bemenet/konyvek, bemenet/nyelv, bemenet/szavak, bemenet/szotar_javitas, bemenet/thayer_normalizalo
-+  ny: pelda_mellekmondat_nelkul(), GerincHiba, utvonal_vag(), szakasz_jel(), ala_esik(), kulcs_ala_esik(), kutatoi_kulcs(), pontos_jel(), szotaras_jel(), hanyszor(), nevelo(), forras_javitott(), lapit(), szakasz_token_glossza(), fej_glossza_szocikk(), fej_alap_gyok(), FejRovid, BdbFej, Tartomany, Peldahely, ThayerPelda, Szocikk, Gerinc, b16_szakasz_cimkek(), b17_bdb_szakaszok(), b18_bdb_szakasz_hu(), VersJelentes, b19_bdb_vers_jelentes(), b20_thayer_szakaszok(), b21_thayer_vers_jelentes(), b22_bdb_teljes(), gerinc() · imp: bemenet/frissesseg, bemenet/jegyzek, bemenet/kartya, bemenet/kartya_lap, bemenet/konyvek, bemenet/nyelv, bemenet/szavak, bemenet/szotar_javitas
- - **bemenet/hatastortenet** — a „9. Hatástörténet” szakasz bemenetei (S7).
-   ny: OkoriSor, okori_sorok(), GorogLemma, tagnt_lemma(), TanuSor, b39_tanuk(), Valtozat, alak_tovek(), Valtozatok, b41_valtozatok(), b74_apparatus(), TargumLefedes, b64_targum(), b73_peshitta(), lxx_alapvonal(), lxx_tocsalad_tagok() · imp: bemenet/frissesseg, bemenet/jegyzek, bemenet/konyvek, bemenet/szavak, bemenet/szotari, ertekek, konfig, szoveg
- - **bemenet/hibaok** — a hibaok-tábla (B83): a generált és adathibák okai (SEMA 2.88).
-@@ -141,8 +141,6 @@
-   ny: SzotarHuJavitas, nyersjel_talalatok(), utalasjelek(), zarojel_hibak(), nyersjel_kapu(), nyersjel_hibak(), b78_szotar_hu_javitas() · imp: bemenet/jegyzek
- - **bemenet/szotari** — a „Szótári háttér” szakasz kisebb bemenetei.
-   ny: nyelv_kulcs(), Szerepek, b52_szerepek(), TwCikk, b29_tw(), b30_twot(), Domenek, b31_domenek(), LxxParok, b36_lxx_parok(), b35_lxx_szo_versszam(), lxx_lemmak(), nfc(), Sece, sece_javitas_ertelmez(), sece_itelet_ertelmez(), sece_homonim_itelet_ertelmez(), pontcim_itelet_ertelmez(), b82_sece_javitas(), b28_sece(), b81_sece_homonim_alsor(), b42_szarmazas(), lemma_strong_index() · imp: bemenet/frissesseg, bemenet/jegyzek, bemenet/szavak, szoveg
--- **bemenet/thayer_normalizalo** — a Thayer magyar szövegének determinisztikus normalizálója (DT1158 K46, DT1153 K39, DT1154 K42; a 2. változat: DT1159–DT1163).
--  ny: NormalizaltSzoveg, nyers_alak(), nevalak(), idezojel_parok(), ketes_jelek(), idezojel(), szetesett_jel(), heber_sorrend_szerkesztesek(), heber_sorrend(), szerkesztesek(), reszlet_normalizal(), normalizal()
- - **bemenet/ubs** — az UBS-szótárak igehelyszintű jelentései és a fordítások.
-   ny: Forditas, Forditasok, b14_forditasok(), UbsDntg, b32_ubs_dntg(), UbsDbh, b33_ubs_dbh(), Versmegfeleltetes, b34_versmegfeleltetes(), usz_versek() · imp: bemenet/konyvek, ertekek
- - **bemenet/vizsgalt** — a vizsgált helyek döntésnaplójának soronkénti szerkezete a „3. Kizárt és vizsgált helyek” táblájához (S9a).
-@@ -239,7 +237,7 @@
- 
- ## Tesztek (`eszkozok/lapgen/tesztek/`)
- 
--futtat, kozos, teszt_alaklista_glossza, teszt_bemenet, teszt_d23_karoli_egyhely, teszt_dontes, teszt_dontesi_ut, teszt_eleje, teszt_elofordulas, teszt_f269, teszt_f270, teszt_f270_a, teszt_f270_b, teszt_f270_c, teszt_f270_d, teszt_f270_e, teszt_f270_f, teszt_f278_a, teszt_f278_c1, teszt_f278_c2, teszt_f278_c3, teszt_f278_d, teszt_f280_g1, teszt_f280_g2, teszt_f285, teszt_f291, teszt_festek, teszt_futas, teszt_hibafajta, teszt_hibafajta_d20, teszt_idezes, teszt_ismetles, teszt_kapcsolatok, teszt_kapuk, teszt_kartya, teszt_kartya_k47, teszt_kereszthiv, teszt_kizart, teszt_kolofon, teszt_kozos_gyorsitotar, teszt_kriterium, teszt_lxx, teszt_motivum_id, teszt_munkaszo, teszt_nevelo, teszt_nyersjel_meres, teszt_nyom, teszt_olvasoi_indok, teszt_regresszio, teszt_resek, teszt_s9_hatastortenet, teszt_sablontabla, teszt_sece_javitas, teszt_szerkezet, teszt_szo_eredet_lap, teszt_szocikkek, teszt_szofaj_fej_glossza, teszt_szotar_javitas, teszt_szotar_javitas_utalasjel, teszt_szotari_karoli, teszt_szotari_nave, teszt_szoveg, teszt_thayer_normalizalo, teszt_vaz
-+futtat, kozos, teszt_alaklista_glossza, teszt_bemenet, teszt_d23_karoli_egyhely, teszt_dontes, teszt_dontesi_ut, teszt_eleje, teszt_elofordulas, teszt_f269, teszt_f270, teszt_f270_a, teszt_f270_b, teszt_f270_c, teszt_f270_d, teszt_f270_e, teszt_f270_f, teszt_f278_a, teszt_f278_c1, teszt_f278_c2, teszt_f278_c3, teszt_f278_d, teszt_f280_g1, teszt_f280_g2, teszt_f285, teszt_f291, teszt_festek, teszt_futas, teszt_hibafajta, teszt_hibafajta_d20, teszt_idezes, teszt_ismetles, teszt_kapcsolatok, teszt_kapuk, teszt_kartya, teszt_kartya_k47, teszt_kereszthiv, teszt_kizart, teszt_kolofon, teszt_kozos_gyorsitotar, teszt_kriterium, teszt_lxx, teszt_motivum_id, teszt_munkaszo, teszt_nevelo, teszt_nyersjel_meres, teszt_nyom, teszt_olvasoi_indok, teszt_regresszio, teszt_resek, teszt_s9_hatastortenet, teszt_sablontabla, teszt_sece_javitas, teszt_szerkezet, teszt_szo_eredet_lap, teszt_szocikkek, teszt_szofaj_fej_glossza, teszt_szotar_javitas, teszt_szotar_javitas_utalasjel, teszt_szotari_karoli, teszt_szotari_nave, teszt_szoveg, teszt_vaz
- 
- ## Fordított mutató: kulcscsoport → modul:függvény
- 
 diff --git a/eszkozok/lapgen/bemenet/gerinc.py b/eszkozok/lapgen/bemenet/gerinc.py
-index e58d77ddc..c37df97bf 100644
+index e58d77ddc53900e5c6f7d34c5de1f2865e8781b7..c37df97bf6ef96bb6b2f059c34c1d75203998495 100644
 --- a/eszkozok/lapgen/bemenet/gerinc.py
 +++ b/eszkozok/lapgen/bemenet/gerinc.py
 @@ -26,7 +26,6 @@ from lapgen.bemenet.konyvek import b63_konyvek
@@ -446,7 +403,7 @@ index e58d77ddc..c37df97bf 100644
                  elavult.add(kulcs)
              angol = ('%s %s' % (r.get('jel') or '', r.get('szoveg') or '')).strip()
 diff --git a/eszkozok/szotari_glossza.py b/eszkozok/szotari_glossza.py
-index 2f626b5d4..4fa0ac1a7 100644
+index 2f626b5d4ad65805d544773ca22c64d26573bb1b..4fa0ac1a71ce7dc30192ecd1dcde2ad9ff69f736 100644
 --- a/eszkozok/szotari_glossza.py
 +++ b/eszkozok/szotari_glossza.py
 @@ -320,24 +320,7 @@ def _thayer_cimke_tisztit(g):
@@ -498,7 +455,7 @@ index 2f626b5d4..4fa0ac1a7 100644
  
  # --- a BDB-glossza első tagmondata példaleírás (F270.B-3, HF-K4; az F269 HF01 szabálya a forrás ismeretében) -------
 diff --git a/eszkozok/teszt_folt_szamlalo.py b/eszkozok/teszt_folt_szamlalo.py
-index 9a0e448c0..ed2e7afb9 100644
+index 68b0f644f231eb5a68a8b35c4cf54b8a6ef88441..058214a775d655e29f1d37e7d45e818026cc5dd2 100644
 --- a/eszkozok/teszt_folt_szamlalo.py
 +++ b/eszkozok/teszt_folt_szamlalo.py
 @@ -4,13 +4,12 @@
@@ -540,7 +497,7 @@ index 9a0e448c0..ed2e7afb9 100644
          self.assertIsNotNone(FS.SZORA_RX.search(regi), regi)
  
      def test_csonka_elliptikus_alak_talalat(self):
-@@ -122,57 +115,23 @@ class NevalakTeszt(unittest.TestCase):
+@@ -134,57 +127,23 @@ class NevalakTeszt(unittest.TestCase):
              self.assertIsNone(FS.NEVALAK_RX.search(s), s)
  
  
@@ -613,7 +570,7 @@ index 9a0e448c0..ed2e7afb9 100644
  
  
  class KonyvfeloldasTeszt(unittest.TestCase):
-@@ -455,8 +414,8 @@ class OcrItteletTeszt(unittest.TestCase):
+@@ -467,8 +426,8 @@ class OcrItteletTeszt(unittest.TestCase):
                    'G0918 sz2: ismeretlen טלמי'):
              self.assertNotIn(k, ki)
          self.assertEqual([t for t in ki if ': ismeretlen ' in t], [])
@@ -625,7 +582,7 @@ index 9a0e448c0..ed2e7afb9 100644
          self.assertNotIn('G1909 sz41: futam פ על ברית כרת', ki)
          self.assertEqual(ki, [])
 diff --git a/naplok/BEOLVASZTAS/thayer/valtozaslista.py b/naplok/BEOLVASZTAS/thayer/valtozaslista.py
-index 82e9cb43d..7866e8170 100644
+index a7d2f23b4a47949111eaad249228988618fb75d2..c4f1aaf4ebb337f15df4ff48dd3068ede89cd0df 100644
 --- a/naplok/BEOLVASZTAS/thayer/valtozaslista.py
 +++ b/naplok/BEOLVASZTAS/thayer/valtozaslista.py
 @@ -35,7 +35,8 @@ sys.dont_write_bytecode = True
@@ -639,7 +596,7 @@ index 82e9cb43d..7866e8170 100644
  import alaki_szabalyok as A  # noqa: E402
  import beolvaszt as B  # noqa: E402
 diff --git a/naplok/THAYER_DONTESEK/keszit.py b/naplok/THAYER_DONTESEK/keszit.py
-index 52bb68131..30c806a4b 100644
+index 52bb681316f1b985e6f52e2c26bef5a6153fc041..30c806a4be97a42378e034981f3f08d6b8651610 100644
 --- a/naplok/THAYER_DONTESEK/keszit.py
 +++ b/naplok/THAYER_DONTESEK/keszit.py
 @@ -23,7 +23,7 @@ sys.dont_write_bytecode = True
@@ -652,5 +609,5 @@ index 52bb68131..30c806a4b 100644
  import beolvaszt as B  # noqa: E402
  import mer_modszer as M  # noqa: E402
 -- 
-2.43.0
+2.50.0
 
