@@ -41,8 +41,8 @@ import alaki_szabalyok as A  # noqa: E402
 import beolvaszt as B  # noqa: E402
 import thayer_proba as TP  # noqa: E402
 
-TS = '2026-12-24'            # a sorok ideje
-FEJ_TS = '2026-12-24'        # a fejlec ideje (uj alap)
+TS = '2026-12-25'            # a sorok ideje
+FEJ_TS = '2026-12-25'        # a fejlec ideje (uj alap)
 SZKRIPT = 'naplok/BEOLVASZTAS/thayer/valtozaslista.py'
 SZ_TABLA = 'adat/thayer_szakaszok.tsv'
 F_TABLA = B.FORDITASOK
@@ -123,6 +123,7 @@ SZOKOZ_CSERE = (
     ('G4404', 'sz2', "λίαν πρωιβ'.", "λίαν πρωι β'."), ('G4404', 'sz2', 'ἀπό πρωιἕως', 'ἀπό πρωι ἕως'), ('G4407', 'sz2', '(πρωιὁ', '(πρωι ὁ'))
 # a beszúrt szöveg belsejében tapadó írások (a forrástábla alakja -> szóközzel); a TAPADT_ALAK (atemelt_thayer.py) párja
 BESZURAS_KOZ = {'G4404': (('πρωισκοτίας', 'πρωι σκοτίας'), ("πρωιβ'", "πρωι β'"), ('πρωιMat', 'πρωι Mat'), ('πρωιMar', 'πρωι Mar'), ('πρωιἕως', 'πρωι ἕως'))}
+MERES_UT = 'naplok/BEOLVASZTAS/thayer/regi_proba_meres.tsv'
 SORREND_VEGE = {'sofista': 1, 'beszuras_szokoz': 2}     # a lista végén állnak: a korábbi `azon`-ok nem csúsznak
 HAMIS_VERSSZAM_NYITOTT = ('G2007', 'G2409')     # kapitányi döntés 8.: név szerint nyitva marad
 
@@ -650,15 +651,23 @@ class Epito:
         return kulcs, self.cella(SZ_TABLA, kulcs, 'szoveg', strong=strong, sz=sz)
 
     def proba_mert(self, regi_helyek, uj_helyek, strong):
-        """A régi alak lefuttatott próbája (`gepi_vers`): áll-e a címszó a régi versben (TAGNT, Macula). A beolvasztó kapuja újra
-        lefuttatja (folt/elotte/15)."""
+        """A régi alak lefuttatott próbája: áll-e a címszó a régi versben (TAGNT, Macula). -> (helyek, eredmény, mit mért, forrás);
+        a mérés a `regi_proba_meres.tsv`-be kerül, a csereterv arra hivatkozik (`proba_mezo`)."""
         regi_van = [h for h in regi_helyek if self.strong_van(h, strong)]
         uj_nincs = [h for h in uj_helyek if self.vers_tanu(h, strong) is None]
-        return ('%s::%s::gepi_vers: a %s a régi helyen %s, az új helyen (%s) %s | scope=%s | '
-                'forras=konkordancia/TAGNT_kivonat.tsv, konkordancia/Macula_gorog.tsv | ts=%s'
-                % ('nem_eldontheto' if regi_van or uj_nincs else 'hibas', '; '.join(regi_helyek), strong,
-                   'áll: ' + ', '.join(regi_van) if regi_van else '0-szor áll', ', '.join(uj_helyek),
-                   'nem mindkét tanúnál áll' if uj_nincs else 'mindkét tanúnál áll', ', '.join(regi_helyek + uj_helyek), TS))
+        return ('; '.join(regi_helyek), 'jo' if regi_van else 'nem_merheto' if uj_nincs else 'hibas',
+                'a %s a régi igehelyen (%s) %s, az újon (%s) %s' % (
+                    strong, ', '.join(regi_helyek), 'áll: ' + ', '.join(regi_van) if regi_van else 'sem a TAGNT, sem a Macula szerint nem áll',
+                    ', '.join(uj_helyek), 'nem mindkét tanúnál áll' if uj_nincs else 'mindkettő szerint áll'),
+                'konkordancia/TAGNT_kivonat.tsv, konkordancia/Macula_gorog.tsv')
+
+    def proba_mezo(self):
+        """A mért próbák (helyek, eredmény, …) a `regi_proba` mező alakjára: a mérési TSV sorára mutatnak. A sorkulcs az `azon`."""
+        for op in self.operaciok():
+            if isinstance(op['proba'], tuple):
+                op['mert'] = op['proba']
+                op['proba'] = '%s::%s::nem_keresheto: merve: %s#%s' % (
+                    {'jo': 'jo', 'hibas': 'hibas', 'nem_merheto': 'nem_eldontheto'}[op['mert'][1]], op['mert'][0], MERES_UT, op['azon'])
 
     def versszam(self):
         sorok = [r for r in self.be_versszam if r['nalunk_szo'] == 'nem' and r['csv_szo'] == 'igen']
@@ -891,9 +900,11 @@ class Epito:
                     op['tanuk'] = ' ;; '.join(tanuk or [])
                     ures = re.search(r',([^,;]*);', op['regi'])
                     assert ures and not ures[1].strip(), op['regi']
-                    op['proba'] = ('hibas::%s::gepi_ures: a régi alakban a „,” és a „;” közt 0 betű áll, a hivatkozás hiányzik '
-                                   '| scope=%s %s | forras=%s | ts=%s'
-                                   % (jelolt, op['strong'], op['szakasz'], op['tabla'], TS))
+                    op['proba'] = (jelolt, 'hibas', 'a régi alakban a „,” és a „;” közt 0 betű áll: a hivatkozás hiányzik; az újban ott áll (%s), '
+                                   'és a %s a versben mindkét tanú szerint áll' % (jelolt, op['strong']) if tanuk else
+                                   'a hivatkozás hiányzik, de a javasolt versben a címszó nem áll mindkét tanúnál', op['tabla'])
+                    if tanuk is None:
+                        op['proba'] = (jelolt, 'nem_merheto') + op['proba'][2:]
                     if tanuk is None:
                         op['allapot'], op['ok'] = 'nyitott', 'a szócikk szava nem áll mindkét tanúnál: %s' % jelolt
                 elif op['osztaly'] == 'jel' and op['regi']:
@@ -913,7 +924,7 @@ class Epito:
                     op['tanuk'] = self.tahot_tanu(op)
                 if op['allapot']:
                     continue
-                r = self.kapunak(self.sor(op, op['elotte'], op['p'], op['regi'], op['uj']))
+                r = self.sor(op, op['elotte'], op['p'], op['regi'], op['uj'])
                 jo, ok = B.tanu_itelet(r, self.jegyzek, GYOKER)
                 if jo:
                     baj = B.regi_proba_baj(r, self.jegyzek, op['elotte'], op['p']) \
@@ -932,15 +943,6 @@ class Epito:
                 if op['nyelv'] == 'en' and op['par'] in allas and op['allapot'] == 'irhato' \
                         and allas[op['par']]['allapot'] != 'irhato':
                     op['allapot'], op['ok'] = 'nyitott', 'a magyar pár nem írható (%s)' % allas[op['par']]['ok'][:120]
-
-    @staticmethod
-    def kapunak(r):
-        """A `gepi_vers` / `gepi_ures` próbát csak a 15. előfoltos beolvasztó ismeri; enélkül a kapu a régi alakot kapja (a próbát itt
-        a `proba_mert` már lefuttatta)."""
-        p = r.get('regi_proba', '').split('::')
-        if hasattr(B, 'GOROG_PROBAK') or len(p) != 3 or not p[2].startswith(('gepi_vers', 'gepi_ures')):
-            return r
-        return dict(r, regi_proba='%s::%s::nem_keresheto: %s' % tuple(p))
 
     def sor(self, op, szoveg, p, regi, uj):
         pozik = B.elofordulasok(szoveg, regi)
@@ -1028,7 +1030,7 @@ class Epito:
             while b < len(sorok) and (not sorok[b]['tanuk'].startswith(ATEMELT_JEL)) == kapu:
                 b += 1
             # az elavulás-őr (cella_hash) a teljes fájlra szól: a szakaszos hívásban ki, a teljesre `hash_proba` méri
-            u, e = B.cserek_alkalmazasa(allapot, [self.kapunak(r) for r in sorok[a:b]], 'proba', 1 + len(uj_sorok), self.jegyzek, kapu=kapu,
+            u, e = B.cserek_alkalmazasa(allapot, sorok[a:b], 'proba', 1 + len(uj_sorok), self.jegyzek, kapu=kapu,
                                         elavulas=False)
             uj_sorok += u
             elut += e
@@ -1218,6 +1220,7 @@ class Epito:
         self.versszam()
         self.filemon()
         self.allapotok()
+        self.proba_mezo()
         self.kapu()
         self.sofista_helyek()
         self.idezojel_glossza()
@@ -1451,6 +1454,12 @@ def kimenetek(e):
     ki['irhato_csereterv.tsv'] = tsv_bajt(kk + ', írható és átemelt sorok (beolvasztó-formátum, a sorrend kötött; '
                                           'az ATEMELT:: sorokat a kapu elutasítja, amíg a napló lenyomata nincs az atemelt_naplok.tsv-ben)', forras, osz, sorok)
 
+    ki['regi_proba_meres.tsv'] = tsv_bajt(
+        kk + ', a nem héber cserék régi alakjának mért próbája', 'TAGNT_kivonat.tsv, Macula_gorog.tsv, a cellák szövege',
+        ('sorkulcs', 'tabla', 'kulcs', 'mezo', 'regi', 'uj', 'mit_mert', 'eredmeny', 'proveniencia'),
+        [dict(sorkulcs=o['azon'], tabla=o['tabla'], kulcs=o['kulcs'], mezo=o['mezo'], regi=o['regi'], uj=o['uj'], mit_mert=o['mert'][2],
+              eredmeny=o['mert'][1], proveniencia='scope=%s %s | forras=%s | ts=%s' % (o['strong'], o['szakasz'], o['mert'][3], TS))
+         for o in lista if o.get('mert') and o['regi']])
     ki['normalizalo_hamis.tsv'] = tsv_bajt(kk + ', a mai lapon hibás névalak és idézőjel', 'normalizalo hamis helyek',
                                            ('kulcs', 'fajta', 'mai_lap', 'helyes'), e.hamis_lista)
 

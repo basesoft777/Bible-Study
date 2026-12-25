@@ -23,7 +23,7 @@ if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
 if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
-IRO, TS = 'claude-opus-5-6', '2026-12-24'
+IRO, TS = 'claude-opus-5-6', '2026-12-25'
 VJ, SZ, JAV = 'adat/thayer_vers_jelentes.tsv', 'adat/thayer_szakaszok.tsv', 'adat/szotar_hu_javitas.tsv'
 BESZ, ATV = 'adat/thayer_forras_javitas.tsv', 'adat/thayer_versszam_atvaltas.tsv'
 # az egyetlen ismert, szándékosan megszűnő igazolt hivatkozás
@@ -84,8 +84,8 @@ def main():
             elif ut == BESZ and len(regi) == len(uj) == 1:
                 x, y = oszlopok(rb, regi[0]), oszlopok(ub, uj[0])
                 if {k for k in y if x.get(k) != y[k]} <= {'allapot', 'indok', 'javitott_alak'} and y['allapot'] == 'beolvasztva' \
-                        and y['javitott_alak'].lstrip(' ') == x['javitott_alak'].lstrip(' ') and y['indok'].startswith(x['indok']):
-                    ok = 'a beszúrás (elöl szóközzel) beírva a szakaszba, a sor `beolvasztva` állapotot kap (03. folt)'
+                        and y['javitott_alak'].replace(' ', '') == x['javitott_alak'].replace(' ', '') and y['indok'].startswith(x['indok']):
+                    ok = 'a beszúrás (szóközzel) beírva a szakaszba, a sor `beolvasztva` állapotot kap (03. folt)'
             elif ut == VJ and len(regi) == len(uj) == 1:
                 x, y = oszlopok(rb, regi[0]), oszlopok(ub, uj[0])
                 r, valtozo = atv.get((y['strong'], y['sorszam'])), {k for k in y if x.get(k) != y[k]}

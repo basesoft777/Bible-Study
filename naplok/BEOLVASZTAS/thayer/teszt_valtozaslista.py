@@ -281,9 +281,18 @@ def test_javitokor():
     assert {(r['regi'], r['uj']) for r in szokoz} == {x[2:] for x in V.SZOKOZ_CSERE}, szokoz
     assert all(r['regi'].count(' ') + 1 == r['uj'].count(' ') and r['regi'].replace(' ', '') == r['uj'].replace(' ', '') for r in szokoz)
     probas = [r for r in terv if r['ok'] in ('filemon', 'versszam', 'potlas')]
-    assert len(probas) == 402 and all(r['regi_proba'].startswith('hibas::') and r['regi_proba'].split('::')[2].startswith('gepi_') and
-                                      '| forras=' in r['regi_proba'] and '| ts=' in r['regi_proba'] for r in probas), len(probas)
-    assert all('régi helyen 0-szor áll' in r['regi_proba'] and 'mindkét tanúnál áll' in r['regi_proba'] for r in probas if r['ok'] != 'potlas')
+    meres = collections.defaultdict(list)
+    for m in _lista('regi_proba_meres.tsv'):
+        meres[m['sorkulcs']].append(m)
+        assert m['eredmeny'] in ('hibas', 'jo', 'nem_merheto') and m['mit_mert'] and m['proveniencia'].startswith('scope='), m
+    assert len(probas) == 402
+    for r in probas:
+        x = r['regi_proba'].split('::')
+        ut, sorkulcs = x[2].split('nem_keresheto: merve: ')[1].split('#')
+        assert x[0] == 'hibas' and ut == V.MERES_UT and len(meres[sorkulcs]) == 1, r
+        m = meres[sorkulcs][0]
+        assert m['eredmeny'] == 'hibas' and all(m[o] == r[o] for o in ('tabla', 'kulcs', 'mezo', 'regi', 'uj')), (m, r)
+    assert not [r for r in terv if 'nem_keresheto' in r['regi_proba'] and 'merve: ' not in r['regi_proba']]
     sz = [r['tanuk'].split('::igazol::')[1] for r in terv if r['ok'] == 'heber_sorrend' and 'TAHOT::' in r['tanuk']]
     assert len(sz) >= 188 and all(x.count(' ') >= 2 for x in sz), (len(sz), [x for x in sz if x.count(' ') < 2])
     zarojel = [r for r in terv if r['ok'] == 'b78:zarojel']
