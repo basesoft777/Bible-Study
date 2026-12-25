@@ -5,9 +5,12 @@ típusos darab, a forrásjavítás csak az idézet betűit cseréli, és jelöl�
 """
 import ast
 import html
+import io
 import os
 import re
+import tempfile
 import unittest
+from unittest import mock
 
 import kozos  # noqa: F401  (a sys.path beállítása)
 from kozos import MINTALAPOK
@@ -434,6 +437,48 @@ class TakaritasNyoma(unittest.TestCase):
         self.assertEqual(tabla[1][:4], ['G1941', 'Thayer', '5.', K.TAKARITAS_KIESES])
         self.assertIn('2 törlés, ebből kiesésre utal 1, írásirány 0, eldöntetlen 0, csak szóköz 1, kódjel 0',
                       fo.takaritas_osszesites('X-001', sorok))
+
+
+class TakaritasBekotes(unittest.TestCase):
+    """F241 (#1522): a takarítás törlése a kártyától a `<ID>_takaritas.tsv`-ig eljut, a szakasza jelével. A lapból csak két
+    szócikk készül; minden bekezdés kap egy számozott próbatörlést, így a teszt a szótári adat mai hibáitól nem függ."""
+    SZAVAK = (('H8034', True), ('G1941', False))
+
+    def test_a_kartya_torlesei_a_mellekfajlba_kerulnek(self):
+        from lapgen.szakaszok import Szakaszrend
+        from lapgen.szamitas import szocikkek as SZ
+        from lapgen.szoveg import Strong
+        vart, takaritas = {}, K.takaritas
+
+        def probatorlessel(bek):
+            darab = next((i for i, d in enumerate(bek.darabok) if isinstance(d, Jelolt)), None)
+            if not darab:       # idézet vagy keret nélküli bekezdés: nincs hova tenni
+                return takaritas(bek)
+            jel = 'próba-%d' % len(vart)
+            vart[jel] = bek.darabok[darab - 1].kesz      # az idézet előtti keret: ebben áll a szakasz jele
+            return takaritas(bek) + (K.TakaritasTorles(0, darab, K.TAKARITAS_KIESES, jel, '', '', ''),)
+
+        def szamit(korny):
+            f = SZ.forrasok(korny.b, korny.motivum)
+            return [SZ._kartyak(f, (Strong(kod),), heber) for kod, heber in self.SZAVAK]
+
+        rend = Szakaszrend()
+        rend.bekot('dontesi_ut', szamit, lambda *_a: None)
+        with tempfile.TemporaryDirectory(prefix='lapgen_tak_') as ki, \
+                mock.patch.object(fo, 'szakaszrend', lambda: rend), mock.patch.object(K, 'takaritas', probatorlessel):
+            naplo = io.StringIO()
+            self.assertEqual(fo.futtat(kozos.GYOKER, 'ISTENTISZT-001', ki, datum='2026-11-13', ki=naplo), 0, naplo.getvalue())
+            with open(os.path.join(ki, konfig.CEL_NEV, konfig.TAKARITAS_FAJLNEV % 'ISTENTISZT-001'), encoding='utf-8') as f:
+                tabla = [s.split('\t') for s in f.read().split('\n')[:-1]]
+        self.assertEqual(tuple(tabla[0]), konfig.TAKARITAS_OSZLOPOK)
+        proba = {s[4]: s for s in tabla[1:] if s[4].startswith('próba-')}
+        self.assertGreater(len(vart), 10)
+        self.assertEqual(set(proba), set(vart))
+        self.assertEqual({(s[0], s[1]) for s in proba.values()}, {('H8034', 'BDB'), ('G1941', 'Thayer')})
+        szakaszok = [(jel, s[2]) for jel, s in proba.items() if s[2] not in ('fej', 'fejcim')]
+        self.assertGreater(len(szakaszok), 10)
+        for jel, szakasz in szakaszok:
+            self.assertIn(szakasz, vart[jel], jel)
 
 
 class KodbeliForrasjavitas(unittest.TestCase):
