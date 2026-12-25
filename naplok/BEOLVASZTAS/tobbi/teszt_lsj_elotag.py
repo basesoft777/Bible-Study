@@ -51,11 +51,16 @@ class KetTanu(unittest.TestCase):
     def test_tagnt_lemma_a_megnevezett_helyen(self):
         tagnt = {(r['Igehely'], r['Strong-szám'], unicodedata.normalize('NFC', r['Szótő']))
                  for r in sorok(os.path.join(ROOT, 'konkordancia', 'TAGNT_kivonat.tsv'))}
+        strongja = {r['strong']: r['tagnt_strong'] or r['strong'] for r in sorok(os.path.join(ITT, 'lsj_elotag.tsv'))}
         for s, (_h, _j, hely, lemma, _c) in EL.javitasok().items():
-            self.assertIn((hely, s, unicodedata.normalize('NFC', lemma)), tagnt, s)
+            self.assertIn((hely, strongja[s], unicodedata.normalize('NFC', lemma)), tagnt, s)
 
     def test_a_javitott_elotag_a_cimszo_es_a_lemma_elotagja(self):
         for s, (hibas, jo, _hely, lemma, cimszo) in EL.javitasok().items():
+            if EL.fajta(s) == 'szokoz':
+                self.assertEqual(jo.replace(' ', ''), hibas, '%s: a két alak csak szóközben tér el' % s)
+                self.assertIn(' ', jo, s)
+                continue
             elotag, utan = jo.split('-', 1)
             self.assertEqual(hibas.rsplit('-', 1)[1], utan, '%s: a kötőjel utáni rész változatlan' % s)
             self.assertTrue(alap(cimszo).startswith(alap(elotag)), (s, cimszo, elotag))

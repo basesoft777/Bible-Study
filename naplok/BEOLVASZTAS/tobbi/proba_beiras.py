@@ -10,8 +10,12 @@ listatábla bájtra a lista `alap=` commitjában álló legyen, a két javítót
 foltok EGYÜTT alkalmazhatók (egy bemenetben: az egymást átfedő foltok is kibuknak; alkalmazás mind vagy semmi). A
 kimenet determinisztikus (a futás idejét semmi nem írja be).
 
-Lépések: 1. foltok · 2. LSJ-csere (közös beolvasztó) · 3. LSJ-kiürítés (saját sornapló) · 4. `lsj_forras_javitas`
-`modul_hash` és a hibás Perseus-előtag javítása a javítótáblában (DT-F241kac) · 5. LXX-csere (közös beolvasztó) és a híd (saját sornapló) · 6. versmegfeleltetés javítótáblájának
+A foltok az 1. lépés: a `folt/a_tanuk.patch` nélkül a beolvasztó a 257 LSJ- és a 89 LXX-cserét (346) mind
+`tanu_ismeretlen` okkal utasítja el; az előfeltétel-ellenőrzés név szerint megköveteli.
+
+Lépések: 1. foltok · 2. LSJ-csere (közös beolvasztó) · 3. LSJ-kiürítés (saját sornapló) · 4. a módosuló javítósorok
+(`lsj_javitosor_valtozas.tsv`), a `lsj_forras_javitas` `modul_hash` és a hibás Perseus-alakok (előtag, szóköz) javítása
+a javítótáblában (KI23.3) · 5. LXX-csere (közös beolvasztó) és a híd (saját sornapló) · 6. versmegfeleltetés javítótáblájának
 kiürítése · 7. Károli-kereszthivatkozás (saját sornapló) · 8. utómérés és a két őr. A közös beolvasztón kívüli
 változásokat a lánc mappájának `kieg.tsv`-je (`fajl`, `kulcs`) sorolja fel a minőségőrnek.
 
@@ -22,6 +26,7 @@ TSV-olvasás split('\\t'), írás '\\t'.join (a csv modul nélkül).
 """
 import argparse
 import glob
+import hashlib
 import os
 import subprocess
 import sys
@@ -51,6 +56,8 @@ UJ_FAJLOK = ('naplok/BEOLVASZTAS/lsj/naplo.tsv', 'naplok/BEOLVASZTAS/lsj/kieg.ts
              'naplok/BEOLVASZTAS/karoli_kh/naplo.tsv', 'naplok/BEOLVASZTAS/karoli_kh/kieg.tsv')
 NAPLOK = ('lsj', 'lsj_uritett', 'lxx', 'lxx_hid', 'karoli_kh')
 VM_DB = 436
+VALTOZAS = T + '/lsj_javitosor_valtozas.tsv'
+KELL_FOLT = 'a_tanuk.patch'      # enélkül minden csere `tanu_ismeretlen`
 
 
 class Allj(Exception):
@@ -174,6 +181,33 @@ def lsj_strongok(g):
     return ki
 
 
+def javitosor_valtozas(g):
+    """A módosuló javítósorok a mai táblára illesztve: -> (a tábla sorai, {strong: (sorindex, új mezők)}). A mai sor
+    sha1-e a lista `regi_sor_hash` mezője kell legyen (sorvég nélkül), különben Allj."""
+    if not os.path.exists(ut(g, VALTOZAS)):
+        raise Allj('hiányzik: %s' % VALTOZAS)
+    adat = [s.rstrip('\r') for s in bajt(g, VALTOZAS).decode('utf-8').split('\n') if s and not s.startswith('#')]
+    fej = adat[0].split('\t')
+    sorok, index, _h = jav_sorok(g)
+    ki = {}
+    for s in adat[1:]:
+        m = dict(zip(fej, s.split('\t')))
+        strong = m['strong']
+        if strong not in index or \
+                hashlib.sha1(sorok[index[strong]].rstrip('\r').encode('utf-8')).hexdigest() != m['regi_sor_hash']:
+            raise Allj('%s: a javítótábla mai sora nem a lista `regi_sor_hash` sora' % strong)
+        ki[strong] = (index[strong], [m[o] for o in fej[:-1]])
+    return sorok, ki
+
+
+def valtozas_beir(g):
+    sorok, ki = javitosor_valtozas(g)
+    for i, mezok in ki.values():
+        sorok[i] = '\t'.join(mezok) + ('\r' if sorok[i].endswith('\r') else '')
+    ir_bajt(g, LSJ_JAV, '\n'.join(sorok).encode('utf-8'))
+    print('lsj_forras_javitas: %d sor cserélve: %s' % (len(ki), ' '.join(sorted(ki))))
+
+
 def elofeltetelek(g):
     baj = []
     for nev in LISTAK:
@@ -197,6 +231,10 @@ def elofeltetelek(g):
         elif sorok[index[strong]].split('\t')[h] != LJ.modul_hash(cellak[strong]):
             baj.append('%s: a javítósor `modul_hash` értéke nem a mai celláé' % strong)
     try:
+        javitosor_valtozas(g)
+    except Allj as e:
+        baj.append(str(e))
+    try:
         futtat(g, '%s/versmegf_zar.py' % T, '--ellenoriz')
     except Allj as e:
         baj.append(str(e))
@@ -204,6 +242,8 @@ def elofeltetelek(g):
     if len(adat) - 1 != VM_DB:
         baj.append('%s: %d adatsor a várt %d helyett' % (VM_JAV, len(adat) - 1, VM_DB))
     foltok = sorted(glob.glob(os.path.join(glob.escape(ut(g, T + '/folt')), '*.patch')))
+    if not os.path.exists(ut(g, '%s/folt/%s' % (T, KELL_FOLT))):
+        baj.append('hiányzó folt: %s/folt/%s (nélküle minden csere `tanu_ismeretlen`)' % (T, KELL_FOLT))
     if not foltok:
         baj.append('nincs folt: %s/folt/' % T)
     else:
@@ -216,7 +256,7 @@ def elofeltetelek(g):
 
 
 def kiurit(B, g, alap):
-    """A 652 kiürítés: cellánként visszavonható sor a közös naplóalakban (`fajta=sajat_sornaplo`)."""
+    """A kiürítések: cellánként visszavonható sor a közös naplóalakban (`fajta=sajat_sornaplo`)."""
     lanc = 'lsj_uritett'
     t = B.Tablak(g).tabla(LSJ)
     sorok = []
@@ -273,7 +313,7 @@ def kieg(M, g, lanc, rel, regi, uj, csak=None):
 
 
 def elotag_javitas(g, strongok):
-    """DT-F241kac: a javítótábla `szoveg` és `indoklas` mezőjében ugyanaz az előtag-javítás, ami a csere-listában
+    """KI23.3: a javítótábla `szoveg` és `indoklas` mezőjében ugyanaz az előtag- vagy szóköz-javítás, ami a csere-listában
     áll (különben a javítótábla a beírt cella helyére a hibás szöveget tenné vissza)."""
     import lsj_elotag as EL
     sorok, index, _h = jav_sorok(g)
@@ -285,7 +325,7 @@ def elotag_javitas(g, strongok):
         m[i], m[j] = EL.javit(strong, m[i]), EL.indoklas(strong, m[j])
         sorok[index[strong]] = '\t'.join(m)
     ir_bajt(g, LSJ_JAV, '\n'.join(sorok).encode('utf-8'))
-    print('lsj_forras_javitas: előtag javítva %d sorban: %s' % (len(erintett), ' '.join(erintett)))
+    print('lsj_forras_javitas: előtag vagy szóköz javítva %d sorban: %s' % (len(erintett), ' '.join(erintett)))
 
 
 def jav_cella_egyezes(g, strongok):
@@ -316,6 +356,7 @@ def beir(g, foltok):
     kiurit(B, g, git(g, 'rev-parse', 'HEAD').decode('ascii').strip())
 
     regi_jav = bajt(g, LSJ_JAV)
+    valtozas_beir(g)
     modul_hashek(LJ, g, csere_s + urit_s)
     elotag_javitas(g, csere_s)
     uj_jav = bajt(g, LSJ_JAV)

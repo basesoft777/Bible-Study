@@ -6,7 +6,7 @@
 
 Mindkét fát külön folyamat olvassa (`--kinyer MAPPA`), a saját `eszkozok/` moduljaival. Mért réteg (romlás = a megjelenített
 szöveg vagy lista változik, kivéve a név szerint kimondott várt változást):
-  lsj_olvaso    az olvasó LSJ-blokkja a 907 érintett Strongra (`azonossag/meres.py`, `blokkok._r_lsj`)
+  lsj_olvaso    az olvasó LSJ-blokkja a 903 érintett Strongra (`azonossag/meres.py`, `blokkok._r_lsj`)
   lsj_tabla     a `pardes.db` `lsj` táblája (`lsj_forras_javit.alkalmaz`), minden sor
   lsj_jelzes    a javítótábla típusa, jelzése és szövege (a lapgen szülő-jelzése)
   lsj_nyers     a nyers cellát olvasók: `szo_eredet.lsj_fej_zarojel`, `lexikon_general.lsj_csonk` (ismert változás)
@@ -28,6 +28,8 @@ Várt változás (minden más romlott hely):
     lapján; kisebb, de nem nulla számláló, új számláló, megváltozott mondat vagy más lap: romlott;
   * DT-F241kac: a Perseus-előtag javítása (`eszkozok/lsj_elotag.py`), pontosan a hibás -> javított alak cseréje az
     olvasó blokkjában, az `lsj` táblában és a javítótábla szövegében;
+  * KI23.3: a `lsj_javitosor_valtozas.tsv` Strongjai, pontosan a beadandó lista `uj` szövegével (a „nincs szócikk”
+    helyére a szócikk, G1735-nél egy betű) az olvasó blokkjában, az `lsj` táblában és a javítótáblában;
   * `lsj_nyers`: ismert változás (a nyers cella maga a javított szöveg).
 
 TSV-olvasás split('\\t') (a csv modul nélkül).
@@ -60,8 +62,22 @@ VART = {('lexikon_lsj', 'ISTENTISZT-001'):
 LAPTABLAK = ('elofordulasok', 'motivumok', 'lexikon_hivatkozasok')
 
 
+def _tsv(nev):
+    with open(os.path.join(ITT, nev), encoding='utf-8') as f:
+        adat = [x for x in f.read().split('\n') if x and not x.startswith('#')]
+    fej = adat[0].split('\t')
+    return [dict(zip(fej, x.split('\t'))) for x in adat[1:]]
+
+
+def valtozo_sorok():
+    """{strong: (tipus, jelzes, szoveg, a beadandó lista `uj` szövege)} a módosuló javítósorokra."""
+    uj = {r['kulcs'].partition('=')[2]: r['uj'] for r in _tsv('lsj_csere_irhato.tsv')}
+    return {r['strong']: (r['tipus'], r['jelzes'], r['szoveg'], uj.get(r['strong']))
+            for r in _tsv('lsj_javitosor_valtozas.tsv')}
+
+
 def strongok():
-    """A 907 érintett LSJ-Strong (255 csere, 652 kiürítés) a listákból (a kinyerő saját fájából független)."""
+    """A 903 érintett LSJ-Strong (257 csere, 646 kiürítés) a listákból (a kinyerő saját fájából független)."""
     ki = []
     for nev in ('lsj_csere_irhato.tsv', 'lsj_potszoveg_csere.tsv'):
         with open(os.path.join(ITT, nev), encoding='utf-8') as f:
@@ -85,7 +101,11 @@ def kinyer(g):
     ki = {}
 
     fa = meres.Fa(g)
-    ki['lsj_olvaso'] = {s: fa.olvaso('LSJ', s) for s in sys.stdin.read().split()}
+    be = json.loads(sys.stdin.read())
+    ki['lsj_olvaso'] = {s: fa.olvaso('LSJ', s) for s in be['strongok']}
+    import blokkok
+    # nem réteg: az olvasó blokkja a beadandó lista `uj` szövegével (a várt érték)
+    ki['lsj_olvaso_vart'] = {s: meres.szetvalaszt(blokkok._r_lsj(u, fa.kontext(s))) for s, u in be['vart'].items()}
     con = fa.con()
     ki['lsj_tabla'] = {r[0]: r[1] for r in con.execute('select strong, teljes_szocikk from lsj')}
     jav = LJ.betolt(os.path.join(g, LJ.TABLA))
@@ -151,7 +171,8 @@ def fut(g):
     with tempfile.TemporaryDirectory() as d:
         ut = os.path.join(d, 'k.json')
         r = subprocess.run([sys.executable, '-B', os.path.abspath(__file__), '--kinyer', g, '--ki', ut],
-                           input=' '.join(strongok()).encode(), env=dict(os.environ, PYTHONIOENCODING='utf-8'))
+                           input=json.dumps({'strongok': strongok(), 'vart': {s: v[3] for s, v in valtozo_sorok().items()
+                                                                             if v[3]}}).encode(), env=dict(os.environ, PYTHONIOENCODING='utf-8'))
         if r.returncode:
             sys.exit('HIBA: a kinyerés elbukott: %s' % g)
         with open(ut, encoding='utf-8') as f:
@@ -170,7 +191,7 @@ def elotag_csere(strong, ertek):
     return ertek
 
 
-def vart_valtozas(reteg, kulcs, regi, uj):
+def vart_valtozas(reteg, kulcs, regi, uj, valtozo=None, olvaso_vart=None):
     """Igaz, ha a `regi` -> `uj` eltérés a döntéssel megadott, várt változás (a modul docstringje)."""
     if (reteg, kulcs) in VART:
         return uj == VART[(reteg, kulcs)]
@@ -178,6 +199,15 @@ def vart_valtozas(reteg, kulcs, regi, uj):
         return bool(regi) and not uj                        # csak 0-ra esés; a hiányzó kulcs a 0
     if reteg == 'lexikon_kh_mondat':
         return kulcs in VART_KH_LAPOK and bool(regi) and not uj
+    if reteg in ELOTAG_RETEGEK and kulcs in (valtozo or {}):
+        tipus, jelzes, szoveg, lista = valtozo[kulcs]
+        if lista is None or (jelzes + ' ' if jelzes else '') + szoveg != lista or regi == uj:
+            return False
+        if reteg == 'lsj_tabla':
+            return uj == lista
+        if reteg == 'lsj_jelzes':
+            return uj == [tipus, jelzes, szoveg]
+        return uj == (olvaso_vart or {}).get(kulcs)
     if reteg in ELOTAG_RETEGEK and kulcs in EL.javitasok():
         javitott = elotag_csere(kulcs, regi)
         return javitott != regi and javitott == uj
@@ -197,12 +227,15 @@ def main(argv=None):
         return 0
     regi, uj = fut(os.path.abspath(a.elotte)), fut(os.path.abspath(a.utana))
     lapon = lap_strongok(a.utana)
+    regi.pop('lsj_olvaso_vart', None)
+    olvaso_vart = uj.pop('lsj_olvaso_vart', {})
+    valtozo = valtozo_sorok()
     romlott, sorok = 0, []
     for reteg in regi:
         x, y = regi[reteg], uj[reteg]
         elter = sorted(k for k in set(x) | set(y) if x.get(k) != y.get(k))
         ismert = reteg in ISMERT
-        vart = [] if ismert else [k for k in elter if vart_valtozas(reteg, k, x.get(k), y.get(k))]
+        vart = [] if ismert else [k for k in elter if vart_valtozas(reteg, k, x.get(k), y.get(k), valtozo, olvaso_vart)]
         rossz = [] if ismert else [k for k in elter if k not in set(vart)]
         romlott += len(rossz)
         print('%-20s vizsgált %6d, eltérő %6d%s' % (reteg, len(set(x) | set(y)), len(elter),

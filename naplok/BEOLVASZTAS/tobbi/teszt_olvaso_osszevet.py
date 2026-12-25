@@ -69,5 +69,34 @@ class Elotag(unittest.TestCase):
         self.assertEqual(egy('versmegf', 'G1920', 'x %s' % HIBAS, 'x %s' % JO), 1, 'más rétegben nem várt')
 
 
+class ModosuloSor(unittest.TestCase):
+    """KI23.3: a módosuló javítósor csak a beadandó lista `uj` szövegével várt változás."""
+
+    VALT = {'G1672': ('perseus_csere', '', 'Ἕλλην, a Greek', 'Ἕλλην, a Greek')}
+
+    def fut(self, regi, uj, reteg, kulcs='G1672'):
+        vart = {'G1672': {'h': 'Ἕλλην'}}
+        return O.vart_valtozas(reteg, kulcs, regi, uj, self.VALT, vart)
+
+    def test_a_lista_szovege_vart(self):
+        self.assertTrue(self.fut('', 'Ἕλλην, a Greek', 'lsj_tabla'))
+        self.assertTrue(self.fut(['nincs_szocikk', '', ''], ['perseus_csere', '', 'Ἕλλην, a Greek'], 'lsj_jelzes'))
+        self.assertTrue(self.fut({'h': 'nincs'}, {'h': 'Ἕλλην'}, 'lsj_olvaso'))
+
+    def test_mas_szoveg_vagy_mas_strong_romlott(self):
+        self.assertFalse(self.fut('', 'Ἕλλην, a Roman', 'lsj_tabla'))
+        self.assertFalse(self.fut(['nincs_szocikk', '', ''], ['perseus_csere', '', 'x'], 'lsj_jelzes'))
+        self.assertFalse(self.fut({'h': 'nincs'}, {'h': 'más'}, 'lsj_olvaso'))
+        self.assertFalse(self.fut('', 'Ἕλλην, a Greek', 'lsj_tabla', 'G0026'))
+        self.assertFalse(self.fut('', 'Ἕλλην, a Greek', 'versmegf'))
+
+    def test_a_valodi_listabol(self):
+        valtozo = O.valtozo_sorok()
+        self.assertEqual(set(valtozo), {'G1672', 'G1673', 'G1674', 'G1735', 'G2203'})
+        for s, (_t, jelzes, szoveg, lista) in valtozo.items():
+            self.assertEqual((jelzes + ' ' if jelzes else '') + szoveg, lista, s)
+            self.assertTrue(O.vart_valtozas('lsj_tabla', s, 'x', lista, valtozo), s)
+
+
 if __name__ == '__main__':
     unittest.main()

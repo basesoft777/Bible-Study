@@ -430,7 +430,7 @@ G0513	ἀξίνη	G:N-F	főnév	gepi_lemma_egyezes	a)ci/nh	eng1#n11013	1	1.0000
 G0514	ἄξιος	G:A	melléknév	gepi_lemma_egyezes	a)/cios	eng1#n11058	1	1.0000	0.0204	1.0000	0.0120	-	modul_csonkolt	modul_csonkolt	modul_csonkolt	1b37f194578f66f4ca9af0fded463a78b5484c12
 G0515	ἀξιόω	G:V	ige	gepi_lemma_egyezes	a)cio/w	eng1#n11072	1	1.0000	1.0000	1.0000	1.0000	-	teljes	teljes	teljes	e716d393aa2565da66838b427e2d43c8988a423e
 G0517	ἀόρατος	G:A	melléknév	gepi_lemma_egyezes	a)o/ratos	eng1#n11136	1	1.0000	1.0000	1.0000	1.0000	-	teljes	teljes	teljes	b3feefc0a0369cb3b5e486bd2dcaade1428309d1
-G0518	ἀπαγγέλλω	G:V	ige	gepi_lemma_egyezes	a)pagge/llw	eng1#n11175	1	1.0000	1.0000	0.9667	1.0000	-	teljes	teljes	modul_hosszabb	7bbf16083f61553eec1dbf8dd63ed5706eab9a3d
+G0518	ἀπαγγέλλω	G:V	ige	gepi_lemma_egyezes	a)pagge/llw	eng1#n11175	1	0.9877	0.9846	0.9667	1.0000	-	teljes	teljes	ketes	7bbf16083f61553eec1dbf8dd63ed5706eab9a3d
 G0520	ἀπάγω	G:V	ige	gepi_lemma_egyezes	a)pa/gw	eng1#n11206	1	1.0000	1.0000	1.0000	1.0000	-	teljes	teljes	teljes	05018e572e24dc0fe4a38b859d5c2a5861609f86
 G0521	ἀπαίδευτος	G:A	melléknév	gepi_lemma_egyezes	a)pai/deutos	eng1#n11229	1	1.0000	1.0000	1.0000	1.0000	-	teljes	teljes	teljes	a58e0bee3b94f81137c0dcd90eaa8d106de6c9cf
 G0522	ἀπαίρω	G:V	ige	gepi_lemma_egyezes	a)pai/rw	eng1#n11244	1	1.0000	1.0000	1.0000	1.0000	-	teljes	teljes	teljes	179e616c0f5bbefff3725e488e715e736cac8748

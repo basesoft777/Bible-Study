@@ -12,6 +12,7 @@ eszkozok/teszt_lsj_forras_javit.py -- F0.43: az `lsj_forras_javit.py` és az `ad
 import os
 import re
 import sys
+import unicodedata
 import unittest
 
 if hasattr(sys.stdout, 'reconfigure'):
@@ -161,7 +162,7 @@ class MaiTabla(unittest.TestCase):
             if r['modszer'] == 'gepi_lemma_egyezes':
                 db += 1
                 kulcsok = {L.kulcs_pontos(L.beta_unicode(k)) for k in r['perseus_kulcs'].split(';')}
-                self.assertEqual(kulcsok, {L.kulcs_pontos(lemma[s])}, s)
+                self.assertEqual(kulcsok, {L.kulcs_pontos(L.lemma_alakja(s, lemma[s]))}, s)
         self.assertGreater(db, 150)
 
     def test_kezi_kulcsok_megvannak(self):
@@ -286,6 +287,21 @@ class Kulcsok(unittest.TestCase):
     def test_szerkesztoi_zarojel_nem_lehelet(self):
         self.assertEqual(L.beta_unicode('w)/|kt(e)iron'), 'ᾤκτ(ε)ιρον')
         self.assertEqual(L.beta_unicode('ka\\(t) ta\\'), 'κὰ(τ) τὰ')
+
+    def test_lemma_alakja(self):
+        """KI23.3: a listán álló szónál a TBESG-lemma első tagja, másnál a lemma változatlanul; más alak megállít."""
+        nfc = lambda x: unicodedata.normalize('NFC', x)
+        self.assertEqual(nfc(L.lemma_alakja('G1672', 'Ἕλλην=Ἕλλην')), nfc('Ἕλλην'))
+        self.assertEqual(nfc(L.lemma_alakja('G2203', 'Ζεύς, Δίς')), nfc('Ζεύς'))
+        self.assertEqual(L.lemma_alakja('G0026', 'ἀγάπη'), 'ἀγάπη')
+        with self.assertRaises(L.JavitasHiba):
+            L.lemma_alakja('G2203', 'Δίς, Ζεύς')
+
+    def test_jeloletlen_beta_szamjel(self):
+        """KI23.3: a fejezetszám utáni jelöletlen beta-számjel (G1735); a római szám, a törtvonalas alak nem."""
+        self.assertEqual(L.tisztit(L.szocikk_szoveg('<biblScope>5.92</biblScope> </bibl></cit>.a/, 96')), '5.92.ά, 96')
+        for marad in ('1.ii/iii', '2.(iv/v', '3.a/nti', '4.i/ii', 'a/'):
+            self.assertEqual(L.szocikk_szoveg(marad), marad)
 
     def test_beta_unicode(self):
         self.assertEqual(L.beta_unicode('e)pikale/w'), 'ἐπικαλέω')

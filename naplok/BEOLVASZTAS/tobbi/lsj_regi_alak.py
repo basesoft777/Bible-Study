@@ -14,7 +14,7 @@ ITT = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ITT)
 import szaraz_proba as P  # noqa: E402
 from lsj_vak_minta import tabla, J, GY  # noqa: E402
 vak = {r['strong']: r for r in tabla('lsj_vak_itelet.tsv')}
-nyers = J.nyers_tabla(os.path.join(GY, J.NYERS)); jav = J.betolt(os.path.join(GY, J.TABLA))
+nyers = J.nyers_tabla(os.path.join(GY, J.NYERS)); jav = P.javitotabla(GY)      # a módosuló sorokkal
 ki = []
 for r in tabla('lsj_kiserolap.tsv'):
     s = r['strong']

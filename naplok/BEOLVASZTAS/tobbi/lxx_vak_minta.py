@@ -86,12 +86,15 @@ def csere():
     """`csere`: a beadandó lista (lxx_csere_irhato.tsv): az lxx_irhato.tsv sorai az lxx_csere.tsv-ből, LXX_OS + TAGNT tanúval."""
     jo = {r['xml_id'] for r in tabla('lxx_irhato.tsv')}
     sorok = [r for r in tabla('lxx_csere.tsv') if r['kulcs'].split('=')[1] in jo]
-    ver = {r['xml_id']: r['karoli'].split(';')[0] for r in tabla('lxx_kiserolap.tsv')}
+    kis = {r['xml_id']: r for r in tabla('lxx_kiserolap.tsv')}
+    ver = {x: r['karoli'].split(';')[0] for x, r in kis.items()}
+    import regi_proba as RP      # csak a `csere` lépéshez kell (LXX_OS-index)
     fej = list(sorok[0])
     for r in sorok:
         tagnt = [t for t in r['tanuk'].split(' ;; ') if t.startswith('TAGNT::')]
         assert tagnt and r['regi_proba'].startswith('hibas'), r['kulcs']
         # az LXX_OS `strong` cellája G nélkül áll (`4404`)
+        r['regi_proba'] = RP.lxx_mezo(kis[r['kulcs'].split('=')[1]])[1]      # soronként mérve
         r['tanuk'] = ' ;; '.join(['LXX_OS::%s::igazol::%s' % (ver[r['kulcs'].split('=')[1]], r['uj'].lstrip('G'))] + tagnt)
     alap = alap_commit(*sorted({r['tabla'] for r in sorok}))     # hiba esetén a lista nem változik
     szoveg = (

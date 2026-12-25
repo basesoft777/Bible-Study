@@ -8,6 +8,7 @@ Ideiglenes repóban fut, a foltok és a beírás lépései helyettesítve; a rep
     python naplok/BEOLVASZTAS/tobbi/teszt_proba_beiras.py
 """
 import contextlib
+import hashlib
 import io
 import os
 import re
@@ -94,6 +95,35 @@ class FelbeszakadtBeiras(unittest.TestCase):
         self.assertNotIn('git -C', err, 'nem ajánlhatja a kézi módosítás eldobását')
 
 
+class JavitosorValtozas(unittest.TestCase):
+    """A módosuló javítósor csak a lista `regi_sor_hash` sorára írható."""
+
+    def setUp(self):
+        self._d = tempfile.TemporaryDirectory()
+        self.addCleanup(self._d.cleanup)
+        self.g = self._d.name
+        self.ir(P.LSJ_JAV, '# megj\nstrong\ttipus\tmodul_hash\nG0001\tnincs_szocikk\ta\n')
+
+    ir = FelbeszakadtBeiras.ir
+
+    def lista(self, regi_sor):
+        h = hashlib.sha1(regi_sor.encode('utf-8')).hexdigest()
+        self.ir(P.VALTOZAS, 'strong\ttipus\tmodul_hash\tregi_sor_hash\nG0001\tperseus_csere\tb\t%s\n' % h)
+
+    def test_egyezo_sorra_ir(self):
+        self.lista('G0001\tnincs_szocikk\ta')
+        with contextlib.redirect_stdout(io.StringIO()):
+            P.valtozas_beir(self.g)
+        self.assertIn(b'G0001\tperseus_csere\tb\n', P.bajt(self.g, P.LSJ_JAV))
+
+    def test_elteresnel_megall(self):
+        self.lista('G0001\tnincs_szocikk\tmas')
+        elotte = P.bajt(self.g, P.LSJ_JAV)
+        with self.assertRaisesRegex(P.Allj, 'regi_sor_hash'):
+            P.valtozas_beir(self.g)
+        self.assertEqual(P.bajt(self.g, P.LSJ_JAV), elotte)
+
+
 class AtfedoFoltok(unittest.TestCase):
     """Két folt ugyanazt a sort írja: külön-külön mindkettő illik, együtt nem. A repó a vezérszkript előfeltételeinek
     a minimumát hordozza; a lista- és tartalomellenőrzések helyettesítve."""
@@ -139,6 +169,25 @@ class AtfedoFoltok(unittest.TestCase):
                 mock.patch.object(P, 'futtat', lambda g, *a: ''):
             with self.assertRaisesRegex(P.Allj, 'foltok nem alkalmazhatók'):
                 P.elofeltetelek(self.g)
+
+    def test_a_tanuk_folt_nev_szerint_kell(self):
+        def hiba():
+            hamis = mock.MagicMock()
+            hamis.modul_hash = lambda s: ''
+            with mock.patch.dict(sys.modules, {'lsj_forras_javit': hamis}), \
+                    mock.patch.object(P, 'fej_alap', lambda g, nev: ('HEAD', [])), \
+                    mock.patch.object(P, 'jav_sorok', lambda g: ([], {}, 0)), \
+                    mock.patch.object(P, 'lsj_cellak', lambda g: {}), \
+                    mock.patch.object(P, 'lsj_strongok', lambda g: ([], [])), \
+                    mock.patch.object(P, 'futtat', lambda g, *a: ''):
+                try:
+                    P.elofeltetelek(self.g)
+                except P.Allj as e:
+                    return str(e)
+            return ''
+        self.assertIn('hiányzó folt: %s/folt/%s' % (P.T, P.KELL_FOLT), hiba())
+        self.ir('%s/folt/%s' % (P.T, P.KELL_FOLT), '')
+        self.assertNotIn('hiányzó folt', hiba())
 
     def test_az_alkalmazas_mind_vagy_semmi(self):
         with mock.patch.object(P, 'moduljai', side_effect=AssertionError('a foltok után nem lett volna szabad menni')):

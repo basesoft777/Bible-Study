@@ -72,6 +72,8 @@ import lxx_strong_javitas as L  # noqa: E402
 import versmegf_javitas as V  # noqa: E402
 
 TS = '2026-12-23'
+TS_UJSOR = '2026-12-25'          # a módosuló javítótábla-sorok `proveniencia` dátuma
+VALTOZAS = 'lsj_javitosor_valtozas.tsv'
 KONK = os.path.join(GYOKER, 'konkordancia')
 CSERE_FEJ = list(B.CSERE_OSZLOPOK) + ['regi_proba', 'cella_hash']
 KUSZOBOK = (0.90, 0.95, 0.99)
@@ -299,6 +301,21 @@ def sablon(cella):
     return ''
 
 
+def ts_nelkul(sor):
+    """A javítótábla-sor mezői a `proveniencia` dátuma nélkül."""
+    return [re.sub(r'ts=\S+', 'ts=', sor[o]) if o == 'proveniencia' else sor[o] for o in J.FEJLEC]
+
+
+def javitotabla(gyoker=GYOKER, lista=None):
+    """A javítótábla a módosuló sorokkal (`lsj_javitosor_valtozas.tsv`) fedve: ez a beírás utáni állapot."""
+    tabla = J.betolt(os.path.join(gyoker, J.TABLA))
+    sorok = [x.split('\t') for x in olvas_sorok(lista or os.path.join(ITT, VALTOZAS)) if not x.startswith('# ')]
+    for r in sorok[1:]:
+        d = dict(zip(sorok[0], r))
+        tabla[d['strong']] = {o: d[o] for o in J.FEJLEC}
+    return tabla
+
+
 def lsj(perseus_mappa):
     if not perseus_mappa:
         raise SystemExit('HIBA: az lsj részhez --perseus MAPPA kell')
@@ -317,13 +334,26 @@ def lsj(perseus_mappa):
         laza.setdefault(J.kulcs_laza(e['key_uni']), []).append(e)
     per_azon = {azon(e): e for e in perseus}
 
+    # -- 0) a mai újraszámolás: ahol a friss sor eltér (a `ts=` nem számít), a listák a friss sorból készülnek --------
+    uj_sorok = J.keszit(perseus_mappa, '2026-11-24', GYOKER)
+    friss = {x[0]: dict(zip(J.FEJLEC, x)) for x in uj_sorok}
+    valtozo, hatalyos = [], dict(tabla)
+    for s in sorted(set(friss) & set(tabla)):
+        if ts_nelkul(friss[s]) == ts_nelkul(tabla[s]):
+            continue
+        sor = dict(friss[s], proveniencia=re.sub(r'ts=\S+', 'ts=' + TS_UJSOR, friss[s]['proveniencia']))
+        hatalyos[s] = sor
+        valtozo.append([sor[o] for o in J.FEJLEC] + [sha1('\t'.join(tabla[s][o] for o in J.FEJLEC))])
+    potlas = EL.potlasok()
+    print('lsj: módosuló javítósor %d: %s' % (len(valtozo), ' '.join(x[0] for x in valtozo)))
+
     # -- a) csere-lista --------------------------------------------------------------------------------------------
     mai = [[s, 'G%d' % int(s[1:]), t] for s, t in nyers.items()]
-    javitott = {r[0]: r[2] for r in J.alkalmaz(mai, 0, 2, tabla)[0]}
+    javitott = {r[0]: r[2] for r in J.alkalmaz(mai, 0, 2, hatalyos)[0]}
     csere, kisero, nincs = [], [], []
     statisztika = collections.Counter()
-    for s in sorted(tabla):
-        r, regi = tabla[s], nyers[s]
+    for s in sorted(hatalyos):
+        r, regi = hatalyos[s], nyers[s]
         if r['tipus'] == 'nincs_szocikk':
             nincs.append([s, r['osztaly'], r['modszer'], regi, sha1(regi), 'nyitott'])
             continue
@@ -337,6 +367,8 @@ def lsj(perseus_mappa):
             fej = fej.split(';;')[0].strip()
             assert len(fej) > 1, (s, a)
             tanuk.append('PERSEUS_XML::%s::igazol::%s' % (a, fej))
+        if s in potlas:
+            tanuk.append('TAGNT::%s::igazol::%s' % (potlas[s]['tagnt_hely'], potlas[s]['tagnt_idezet']))
         a_oszt = r['osztaly'].startswith('A')
         sab = sablon(regi)
         eltunik, szosor = B.valtozo_heber(regi, 0, regi, uj)
@@ -361,14 +393,12 @@ def lsj(perseus_mappa):
         statisztika[(r['osztaly'][0], sab or '-', allapot)] += 1
         kisero.append([s, r['tipus'], r['osztaly'], r['modszer'], kodok.get(s, ''), szofaj(kodok.get(s, '')),
                        r['perseus_kulcs'], r['perseus_azonosito'], len(azonok), sab or '-', allapot])
-    print('lsj: tábla %d sor: %s' % (len(tabla), dict(collections.Counter(r['tipus'] for r in tabla.values()))))
+    print('lsj: tábla %d sor: %s' % (len(tabla), dict(collections.Counter(r['tipus'] for r in hatalyos.values()))))
     print('lsj: csere %d, nincs_szocikk %d' % (len(csere), len(nincs)))
     print('lsj: régi próba (osztálybetű, sablon, eredmény): %s' % sorted(statisztika.items()))
     print('lsj: homográfok száma a csere-sorokban: %s' % sorted(collections.Counter(x[8] for x in kisero).items()))
 
     # -- b) reprodukálhatóság --------------------------------------------------------------------------------------
-    uj_sorok = J.keszit(perseus_mappa, '2026-11-24', GYOKER)
-    friss = {x[0]: dict(zip(J.FEJLEC, x)) for x in uj_sorok}
     elteres = []
     for s in sorted(set(friss) | set(tabla)):
         if s not in friss or s not in tabla:
@@ -447,9 +477,9 @@ def lsj(perseus_mappa):
         if r[0] in ('teljes_ep_anyag', 'modszer', 'szofaj'):
             print('  ' + ' | '.join(str(x) for x in r))
     mert_ir = []                                         # ugyanez a mérték az írandó sorokon (tájékozódásul)
-    for s in sorted(tabla):
-        if tabla[s]['tipus'] != 'nincs_szocikk':
-            mert_ir.append(merj(nyers[s], [per_azon[a] for a in tabla[s]['perseus_azonosito'].split(';')]))
+    for s in sorted(hatalyos):
+        if hatalyos[s]['tipus'] != 'nincs_szocikk':
+            mert_ir.append(merj(nyers[s], [per_azon[a] for a in hatalyos[s]['perseus_azonosito'].split(';')]))
     for t in KUSZOBOK:
         print('lsj: (írandó sorok, régi cella × új szócikk, t=%.2f) %s' % (
             t, sorted(collections.Counter(itelet(m, t) for m in mert_ir).items())))
@@ -466,7 +496,7 @@ def lsj(perseus_mappa):
     for x in kisero:
         s = x[0]
         perseus_l = [per_azon[a]['key_uni'] for a in x[7].split(';')]
-        for forras, lemmak in (('Strong_szotar', szotar.get(s, [])), ('TBESG', [lemma[s]] if lemma.get(s) else []),
+        for forras, lemmak in (('Strong_szotar', szotar.get(s, [])), ('TBESG', [J.lemma_alakja(s, lemma[s])] if lemma.get(s) else []),
                                ('Macula_gorog', sorted(macula.get(s, ())))):
             if not lemmak:
                 db[(forras, 'nincs_adat')] += 1
@@ -488,6 +518,8 @@ def lsj(perseus_mappa):
         Kimenet('lsj_kiserolap.tsv', scope + ' (a csere-sorok)', forr,
                 ['strong', 'tipus', 'osztaly', 'modszer', 'szofaj_kod', 'szofaj', 'perseus_kulcs', 'perseus_azonosito',
                  'homografok_szama', 'sablon', 'regi_proba_eredmeny'], kisero, ['strong']),
+        Kimenet(VALTOZAS, 'J.keszit × adat/lsj_forras_javitas.tsv, a módosuló sorok', forr,
+                list(J.FEJLEC) + ['regi_sor_hash'], valtozo, ['strong']),
         Kimenet('lsj_nincs_szocikk.tsv', scope + ' (tipus=nincs_szocikk)', 'adat/lsj_forras_javitas.tsv',
                 ['strong', 'osztaly', 'modszer', 'regi', 'cella_hash', 'allapot'], nincs, ['strong']),
         Kimenet('lsj_reprodukalas.tsv', 'J.keszit × adat/lsj_forras_javitas.tsv, eltérő cellák', forr,

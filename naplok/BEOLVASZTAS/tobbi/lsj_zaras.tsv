@@ -102,7 +102,7 @@ G0624	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: �
 G0625	nincs_szocikk	-	nyitott	a döntés nem erre az osztályra szól
 G0626	perseus_csere	gepi_lemma_egyezes	irhato	mért tanú; a régi cella pótszöveg
 G0631	perseus_csere	dontes_pontos	irhato	minden sora vakon megítélve, ez a sor jó (a szerkesztő, 2026-12-23: „Igen, elég”)
-G0633	perseus_csere	dontes_pontos	nem_hiba	a régi szöveg azonos az újjal
+G0633	perseus_csere	dontes_pontos	nyitott	az `ἀπονευρ-νίπτω` alak előtagja hibás (helyesen `ἀπο-νίπτω`); a sor nincs a cserelistán (a régi cella szövege azonos), ezért a javítótáblában ma is így látszik
 G0643	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G0647	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G0657	perseus_csere	gepi_lemma_egyezes	irhato	mért tanú; a régi cella pótszöveg
@@ -303,9 +303,9 @@ G1664	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: �
 G1665	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G1666	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G1671	perseus_csere	gepi_lemma_egyezes	irhato	mért tanú; a régi cella pótszöveg
-G1672	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
-G1673	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
-G1674	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
+G1672	perseus_csere	gepi_lemma_egyezes	irhato	mért tanú; a régi cella pótszöveg
+G1673	perseus_csere	gepi_lemma_egyezes	irhato	mért tanú; a régi cella pótszöveg
+G1674	perseus_csere	gepi_lemma_egyezes	irhato	mért tanú; a régi cella pótszöveg
 G1675	perseus_csere	gepi_lemma_egyezes	irhato	mért tanú; a régi cella pótszöveg
 G1676	nincs_szocikk	-	nyitott	a döntés nem erre az osztályra szól
 G1678	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
@@ -406,7 +406,7 @@ G2196	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: �
 G2197	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G2199	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G2202	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
-G2203	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
+G2203	perseus_csere	gepi_lemma_egyezes	irhato	mért tanú; a régi cella pótszöveg
 G2208	perseus_csere	gepi_lemma_egyezes	irhato	mért tanú; a régi cella pótszöveg
 G2211	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G2216	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
@@ -538,7 +538,7 @@ G2713	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: �
 G2714	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G2721	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G2728	perseus_csere	gepi_lemma_egyezes	irhato	mért tanú; a régi cella pótszöveg
-G2734	perseus_csere	gepi_lemma_egyezes	nyitott	a Perseus-szöveg előtagja hibás, két tanúval nem javítható (KI23.3)
+G2734	perseus_csere	gepi_lemma_egyezes	irhato	mért tanú; a régi cella pótszöveg
 G2747	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G2748	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G2761	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
@@ -573,7 +573,7 @@ G2947	perseus_csere	gepi_lemma_egyezes	irhato	mért tanú; a régi cella pótsz�
 G2956	nincs_szocikk	-	nyitott	a döntés nem erre az osztályra szól
 G2958	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G2959	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
-G2972	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
+G2972	nincs_szocikk	-	nyitott	van Perseus-szócikke (Κῶς, a sziget; eng11#n61401), de a TBESG-lemma ékezete (Κώς) eltér: a pontos kulcs nem találja, ékezet nélkül három szócikk adódik (Κῶς, κῶς A, κῶς B); a kézi kiválasztáshoz vak ítélet kell, az nincs
 G2973	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G2976	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G2982	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
@@ -679,7 +679,7 @@ G3488	nincs_szocikk	-	nyitott	a döntés nem erre az osztályra szól
 G3491	perseus_csere	dontes_pontos	irhato	minden sora vakon megítélve, ez a sor jó (a szerkesztő, 2026-12-23: „Igen, elég”)
 G3493	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G3497	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
-G3501	perseus_csere	dontes_pontos	irhato	minden sora vakon megítélve, ez a sor jó (a szerkesztő, 2026-12-23: „Igen, elég”)
+G3501	perseus_csere	dontes_pontos	nyitott	a régi cella a νέος és a νεώτερος Perseus-szócikkét is hordozza (mért: a régi szöveg 100%-a megvan a két szócikkben, eng14#n70364 + eng14#n70613); a csere a νεώτερος szócikkét elvenné, ezért a régi cella marad
 G3505	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G3508	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G3518	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
@@ -772,7 +772,7 @@ G4201	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: �
 G4207	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G4208	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G4211	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
-G4218	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
+G4218	nincs_szocikk	-	nyitott	a Perseus-LSJ a simuló ποτέ-t a πότε (G4219) szócikkében tárgyalja (eng17#n85971: „indef. ποτε … enclit. Particle”); önálló szócikke nincs, a szülőszócikk jelzéssel való beírása szerkesztői döntés és vak ítélet nélkül nem mehet
 G4220	perseus_csere	gepi_lemma_egyezes	irhato	mért tanú; a régi cella pótszöveg
 G4223	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G4227	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
@@ -929,7 +929,7 @@ G5035	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: �
 G5049	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G5060	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G5061	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
-G5071	perseus_csere	gepi_lemma_egyezes	irhato	mért tanú; a régi cella pótszöveg
+G5071	perseus_csere	gepi_lemma_egyezes	nyitott	a `τετρᾰκοσι-κάτιοι` alak előtagja hibás (helyesen `τετρᾰ-κάτιοι`), de csak egy tanú van rá, maga a szócikk: a dór alak a TAGNT-ban nincs
 G5072	perseus_csere	gepi_lemma_egyezes	irhato	mért tanú; a régi cella pótszöveg
 G5081	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G5082	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”

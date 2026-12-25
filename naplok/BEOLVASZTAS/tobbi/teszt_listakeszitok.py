@@ -57,6 +57,15 @@ class Listakeszitok(unittest.TestCase):
         self.g = self._d.name
         for ut in glob.glob(os.path.join(ROOT, 'eszkozok', '*.py')):
             self.masol(ut, 'eszkozok/' + os.path.basename(ut))
+        for ut in glob.glob(os.path.join(ROOT, 'eszkozok', 'beolvaszto', '*.py')):      # a `regi_proba` a sablonokat innen éri el
+            self.masol(ut, 'eszkozok/beolvaszto/' + os.path.basename(ut))
+        # a `regi_proba` LXX-méréséhez; nagy, ezért a próbarepóban nem követett
+        nagy = ['konkordancia/TAGNT_kivonat.tsv'] + ['konkordancia/LXX_OS/' + os.path.basename(x)
+                                                    for x in glob.glob(os.path.join(ROOT, 'konkordancia', 'LXX_OS', '*.tsv'))]
+        for rel in nagy:
+            self.masol(os.path.join(ROOT, *rel.split('/')), rel)
+        with open(self.ut('.gitignore'), 'w', encoding='utf-8') as f:
+            f.write(''.join(x + '\n' for x in nagy))
         for ut in glob.glob(os.path.join(ITT, '*.tsv')):
             self.masol(ut, '%s/%s' % (T, os.path.basename(ut)))
         for ut in glob.glob(os.path.join(SZKRIPTEK, '*.py')):

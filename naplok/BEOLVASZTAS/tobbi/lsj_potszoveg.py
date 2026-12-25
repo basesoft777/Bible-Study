@@ -14,7 +14,9 @@ from sornaplo import alap_commit  # noqa: E402
 # a megjelölt, de átnézés után helykitöltőnek bizonyult sor: G3801 (a kifejezés maga hat görög szó, utána csak „no Definition found”)
 ATNEZVE = {'G3801'}
 KEZI = {'G4555': 'jelentés is áll benne („sardine”)', 'G0095': 'LSJ-szerű utaló („see …”)', 'G0147': 'LSJ-szerű utaló, határozói alakkal („see … Adv.”)',
-        'G0274': 'LSJ-szerű utaló, határozói alakkal („see … Adv.”)'}
+        'G0274': 'LSJ-szerű utaló, határozói alakkal („see … Adv.”)',
+        'G2972': 'van Perseus-szócikke (Κῶς, a sziget; eng11#n61401), de a TBESG-lemma ékezete (Κώς) eltér: a pontos kulcs nem találja, ékezet nélkül három szócikk adódik (Κῶς, κῶς A, κῶς B); a kézi kiválasztáshoz vak ítélet kell, az nincs',
+        'G4218': 'a Perseus-LSJ a simuló ποτέ-t a πότε (G4219) szócikkében tárgyalja (eng17#n85971: „indef. ποτε … enclit. Particle”); önálló szócikke nincs, a szülőszócikk jelzéssel való beírása szerkesztői döntés és vak ítélet nélkül nem mehet'}
 SZAVAK = set('''this entry is a name title city people river land or tribe and not defined by lsj note there are some exceptions they will have
 definitions found no definition from the of same as base compound derivative derivation presumed adverb adveb frm to with and that see neuter feminine masculine
 plural singular genitive dative accusative case comparative superlative irregular continued diminutive prolonged form alternate contraction for intensive
@@ -41,7 +43,7 @@ def main():
             csere.append(('konkordancia/LSJ_teljes.tsv', 'Strong_padded=' + s, 'Teljes_szocikk', '1/1', t, '', 'lsj_potszoveg_torles', '-',
                           'a modul helykitöltő szövege, nem LSJ (%s); a szerkesztő, 2026-12-23: „Igen, törölhető”' % o,
                           'scope=lsj_nincs_szocikk A1–A4 | forras=lsj_potszoveg.py | ts=2026-12-23', '-', r['cella_hash']))
-    fejsor = '# GENERÁLT: naplok/BEOLVASZTAS/tobbi/lsj_potszoveg.py | scope=732 nincs_szocikk sor | forras=lsj_nincs_szocikk.tsv + manual átnézés (claude-opus-5-6) | alap=%s | ts=2026-12-23' % alap_commit('konkordancia/LSJ_teljes.tsv')
+    fejsor = '# GENERÁLT: naplok/BEOLVASZTAS/tobbi/lsj_potszoveg.py | scope=%d nincs_szocikk sor | forras=lsj_nincs_szocikk.tsv + manual átnézés (claude-opus-5-6) | alap=%s | ts=2026-12-23' % (len(ki), alap_commit('konkordancia/LSJ_teljes.tsv'))
     for nev, fej, sorok in (('lsj_potszoveg.tsv', 'strong osztaly allapot ok cella_hash regi', ki),
                             ('lsj_potszoveg_csere.tsv', 'tabla kulcs mezo elofordulas regi uj ok tanuk indok proveniencia regi_proba cella_hash', csere)):
         szoveg = fejsor + '\n' + '\n'.join('\t'.join(x) for x in [tuple(fej.split())] + sorok) + '\n'

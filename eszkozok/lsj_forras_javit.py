@@ -27,6 +27,9 @@ import unicodedata
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lsj_elotag as ELOTAG  # noqa: E402  (KI23.3: a hibás Perseus-alakok és a megadott lemma-alakok listái)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TABLA = os.path.join('adat', 'lsj_forras_javitas.tsv')
 NYERS = os.path.join('konkordancia', 'LSJ_teljes.tsv')
@@ -163,6 +166,8 @@ _TAG = re.compile(r'<[^>]+>')
 _WS = re.compile(r'\s+')
 _ENTRY = re.compile(r'<entryFree\b([^>]*)>(.*?)</entryFree>', re.S)
 _ATTR = re.compile(r'(\w+)="([^"]*)"')
+# a `lang="greek"` jelölés nélkül maradt Beta-számjel a fejezetszám után („5.92.a/” -> „5.92.ά”), KI23.3
+_SZAMJEL = re.compile(r'(\d\s*\.)([a-z]/)(?![^\W_]|/)')
 
 
 def szocikk_szoveg(nyers):
@@ -174,6 +179,7 @@ def szocikk_szoveg(nyers):
         return ' ' + beta_unicode(t.replace('<', '⟨').replace('>', '⟩')) + ' '
     t = _TAG.sub(' ', _GOROG_EL.sub(g, nyers))
     t = html.unescape(t).replace('[schwa]', 'ə').replace('^_', '˘¯')      # a forrás hangjelölései: schwa; rövid-hosszú jel
+    t = _SZAMJEL.sub(lambda m: m.group(1) + beta_unicode(m.group(2)), t)
     return _WS.sub(' ', unicodedata.normalize('NFC', t)).strip()
 
 
@@ -235,6 +241,18 @@ def tbesg_lemmak(tbesg_fajl):
     return ki
 
 
+def lemma_alakja(strong, lemma):
+    """A Perseus-kulcshoz használt lemma: a `lsj_szocikk_potlas.tsv` szavánál a megadott alak (a TBESG-lemma első
+    tagja, `=` vagy `,` mentén), másnál a TBESG-lemma változatlanul (KI23.3)."""
+    p = ELOTAG.potlasok().get(strong)
+    if p is None:
+        return lemma
+    elso = unicodedata.normalize('NFC', re.split('[=,]', lemma)[0].strip())
+    if elso != unicodedata.normalize('NFC', p['lemma']):
+        raise JavitasHiba('%s: a megadott alak (%s) nem a TBESG-lemma (%s) első tagja' % (strong, p['lemma'], lemma))
+    return p['lemma']
+
+
 def nyers_tabla(fajl=None):
     """{'G0002': teljes szócikk} a `LSJ_teljes.tsv`-ből."""
     ki = {}
@@ -273,7 +291,7 @@ def keszit(perseus_mappa, ts, gyoker=ROOT):
         per_kulcs.setdefault(e['key'], []).append(e)
     sorok = []
     for strong in sorted(osz):
-        lem = lemma.get(strong, '')
+        lem = lemma_alakja(strong, lemma.get(strong, ''))
         modszer, talalat = 'gepi_nincs_lemma_egyezes', []
         if strong in KEZI_KIZART:
             modszer = 'kezi_kizaras'

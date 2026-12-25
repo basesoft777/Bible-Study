@@ -1,5 +1,5 @@
 diff --git a/eszkozok/lsj_forras_javit.py b/eszkozok/lsj_forras_javit.py
-index e0f2f0389..24b4e0884 100644
+index 6f55bbd..4497be9 100644
 --- a/eszkozok/lsj_forras_javit.py
 +++ b/eszkozok/lsj_forras_javit.py
 @@ -1,14 +1,15 @@
@@ -21,17 +21,7 @@ index e0f2f0389..24b4e0884 100644
  lenyomata: ha a nyers sor megváltozik, az építés megáll (a döntést újra kell vizsgálni).
  
  Használat:
-@@ -27,6 +28,9 @@ import unicodedata
- sys.stdout.reconfigure(encoding='utf-8')
- sys.stderr.reconfigure(encoding='utf-8')
- 
-+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-+import lsj_elotag as ELOTAG  # noqa: E402  (DT-F241kac: a Perseus `suff` alakok hibás előtagja)
-+
- ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
- TABLA = os.path.join('adat', 'lsj_forras_javitas.tsv')
- NYERS = os.path.join('konkordancia', 'LSJ_teljes.tsv')
-@@ -294,12 +298,12 @@ def keszit(perseus_mappa, ts, gyoker=ROOT):
+@@ -312,12 +313,12 @@ def keszit(perseus_mappa, ts, gyoker=ROOT):
              talalat, modszer = [], 'gepi_csonka_szocikk'
          if talalat:
              talalat = sorted(talalat, key=lambda e: (e['file'], e['id']))
@@ -47,7 +37,7 @@ index e0f2f0389..24b4e0884 100644
                            'scope=Strong→TBESG-lemma→Perseus-kulcs | forras=PerseusDL/lexica@%s %s | ts=%s'
                            % (PERSEUS_COMMIT, ' '.join(e['file'] + '#' + e['id'] for e in talalat), ts)))
          else:
-@@ -359,14 +363,14 @@ def b_sorok(perseus, nyers, lemma, ts, gyoker=ROOT):
+@@ -377,14 +378,14 @@ def b_sorok(perseus, nyers, lemma, ts, gyoker=ROOT):
                  raise JavitasHiba('%s: nincs Perseus-szócikk a(z) %s kulccsal' % (strong, k))
              talalat += es
          talalat = sorted({(e['file'], e['id']): e for e in talalat}.values(), key=lambda e: (e['file'], e['id']))

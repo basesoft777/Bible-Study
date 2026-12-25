@@ -393,6 +393,29 @@ def atemelt_szorend(tmp):
     var('AT5: a tanúkapun bukó átemelt sor HIBA', 'M5 szórend: HIBA (1)' in ki, ki)
 
 
+def bemeneti_listak(tmp):
+    """A beolvasztó bemeneti listái nem naplók: csak a pontos útvonal marad ki, és név szerint kiírva."""
+    gy = uj_repo(tmp, 'bemenet')
+    sor = 'fajl\tkulcs\n%s\tH0001\n' % BDB
+    lista = 'naplok/BEOLVASZTAS/tobbi/lsj_csere.tsv'
+    ir(gy, lista, sor)
+    csere(gy, BDB, 'אבג דהו', 'אבג קרש')
+    ki = io.StringIO()
+    with redirect_stdout(ki):
+        n = minoseg.naplo_olvas(gy, [minoseg.NAPLO_DIR], 'HEAD')
+    var('bemeneti lista: kimarad és név szerint kiírva',
+        not n and 'kivétel: beolvasztó-bemeneti lista, nem napló, kimarad: ' + lista in ki.getvalue(), ki.getvalue())
+    kod, k = fut(gy, 'ellenoriz')
+    var('bemeneti lista: a csak itt álló változás továbbra is M2-hiba', kod == 1 and 'M2 bájtazonosság: HIBA' in k, k)
+    for masik in ('naplok/BEOLVASZTAS/tobbi/naplo.tsv', 'naplok/BEOLVASZTAS/lsj/lsj_csere.tsv'):
+        os.remove(os.path.join(gy, lista)) if os.path.exists(os.path.join(gy, lista)) else None
+        ir(gy, masik, sor)
+        with redirect_stdout(io.StringIO()):
+            n = minoseg.naplo_olvas(gy, [minoseg.NAPLO_DIR], 'HEAD')
+        var('bemeneti lista: %s továbbra is napló' % masik, len(n) >= 1, n)
+        os.remove(os.path.join(gy, masik))
+
+
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         gy = repo(tmp, 'a')
@@ -472,6 +495,7 @@ def main():
         ellenori_leletek(tmp)
         egesz_szo(tmp)
         atemelt_szorend(tmp)
+        bemeneti_listak(tmp)
 
     if '--valodi' in sys.argv[1:]:
         valodi = minoseg.REPO
