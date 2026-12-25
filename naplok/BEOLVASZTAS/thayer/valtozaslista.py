@@ -125,6 +125,13 @@ SZOKOZ_CSERE = (
 # a beszúrt szöveg belsejében tapadó írások (a forrástábla alakja -> szóközzel); a TAPADT_ALAK (atemelt_thayer.py) párja
 BESZURAS_KOZ = {'G4404': (('πρωισκοτίας', 'πρωι σκοτίας'), ("πρωιβ'", "πρωι β'"), ('πρωιMat', 'πρωι Mat'), ('πρωιMar', 'πρωι Mar'), ('πρωιἕως', 'πρωι ἕως'))}
 MERES_UT = 'naplok/BEOLVASZTAS/thayer/regi_proba_meres.tsv'
+# a 14 beszúrásnál a nyers lexikon „<” jele mögötti sima szöveget a konverzió és a beszúrás is eldobta: 19 hely, név szerint nyitva
+LEXIKON_HIANY_OK = 'a nyers lexikonban a „<” jel mögött még ez áll: „%s”; hiányzik az angolból és a magyarból is; új fordítás a kiadás utánra'
+# (strong, a megelőző szöveg vége, hányadik) -> miért félrevezető vagy csonka a hely enélkül
+LEXIKON_HIANY_JELZES = {
+    'G3536': 'FÉLREVEZETŐ: mintha Hérodotosz a „Νινευι Νινιος” szókapcsolatot írná',
+    'G0846': 'FÉLREVEZETŐ: a zárójel és a határ eltűnt, a kifejezés az 1Kor 12:4-hez látszik tartozni',
+    'G3563': 'FÉLREVEZETŐ: a νου, νώ korábbi alak, de a νοι mellett egyenrangúnak látszik'}
 SORREND_VEGE = {'sofista': 1, 'beszuras_szokoz': 2, 'ures_zarojel': 3}     # a lista végén állnak: a korábbi `azon`-ok nem csúsznak
 HAMIS_VERSSZAM_NYITOTT = ('G2007', 'G2409')     # kapitányi döntés 8.: név szerint nyitva marad
 
@@ -1460,6 +1467,19 @@ def glossza_sorok(e, osztalyok_I, ops_allapot):
     return ki
 
 
+def nyers_beszuras_szocikkek():
+    """[((strong, sorszám), a nyers Thayer.lexicon szócikke)] a 15 beszúrás szócikkeire."""
+    import sqlite3
+    ut = os.path.join(GYOKER, 'konkordancia', 'lexikonok_nyers', 'Thayer.lexicon').replace(os.sep, '/')
+    kapcsolat = sqlite3.connect('file:%s?mode=ro' % ut, uri=True)
+    try:
+        lex = {'G%04d' % int(t[1:]): d for t, d in kapcsolat.execute('SELECT Topic, Definition FROM Lexicon') if re.fullmatch(r'G\d+', t)}
+    finally:
+        kapcsolat.close()
+    return [((r['strong'], r['sorszam']), lex[r['strong']])
+            for r in tsv_olvas(os.path.join(GYOKER, 'adat', 'thayer_forras_javitas.tsv'))]
+
+
 def kimenetek(e):
     ops = e.operaciok()
     lista = []
@@ -1578,10 +1598,20 @@ def kimenetek(e):
                                       ('strong', 'jelentes_szam', 'mezo', 'allapot', 'mai_hash', 'regi_szakasz_sha1',
                                        'uj_szakasz_sha1', 'mai_hash_a_szakasz_sha1e', 'hatas'), hashsor)
 
+    lexikon = []
+    for (strong, sorszam), d in nyers_beszuras_szocikkek():
+        for mm in re.finditer(r'<(?![/a-zA-Z])([^<]*)', d):
+            elveszett = ' '.join(mm.group(1).split())
+            jelzes = LEXIKON_HIANY_JELZES.get(strong, 'CSONKA: „λίαν πρωι β\'. ii., o. 292)” értelmetlen'
+                                              if strong == 'G4404' and 'followed' in elveszett else '')
+            lexikon.append(dict(strong=strong, szakasz='sz' + sorszam, osztaly='lexikon_hiany', regi='', uj='', nyelv='hu+en',
+                                allapot='nyitott', azon='lex-%02d' % (len(lexikon) + 1),
+                                ok=(jelzes + '; ' if jelzes else '') + LEXIKON_HIANY_OK % (elveszett or '(csak szóköz)')))
+    assert len(lexikon) == 19, len(lexikon)
     ki['nyitott_nev_szerint.tsv'] = tsv_bajt(
         'minden nem írható és nem átemelt sor', 'valtozaslista.tsv',
         ('strong', 'szakasz', 'osztaly', 'regi', 'uj', 'ok', 'nyelv', 'allapot', 'azon'),
-        sorted((o for o in lista if o['allapot'] not in IRT + ('helyettesitett',)),
+        sorted([o for o in lista if o['allapot'] not in IRT + ('helyettesitett',)] + lexikon,
                key=lambda o: (o['strong'], int(o['szakasz'][2:].split('~')[0]), o['nyelv'], o['azon'])))
 
     ures = []

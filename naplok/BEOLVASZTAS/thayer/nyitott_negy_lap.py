@@ -1,7 +1,8 @@
 #!/usr/bin/env python
 """241 KI23.4, D98: a négy lap (HAMART-001, ISTENTISZT-001, TEREMT-001, ANTROP-001) görög szavaira eső nyitott Thayer-helyek
 névsora. A szólista a lapgenerátoré (gerinc és perem, `ellenoriz.lap_strongok` módszere), a helyek: `nyitott_nev_szerint.tsv`
-(szöveg), az `osz_szamozas_atvaltas.tsv` `nyitott` sorai, a két hamis versszám (G2007, G2409) és a cikkben ki nem írható helyek.
+(szöveg), az `osz_szamozas_atvaltas.tsv` `nyitott` sorai, a két hamis versszám (G2007, G2409), a cikkben ki nem írható helyek
+és az `ures_zarojel_nyitott.tsv` 346 üres zárójele.
 A `szint`: `szolista` (a lap saját szava) vagy `emlites` (a szám a kész lap más helyén áll).
 Kimenet: nyitott_negy_lap.tsv."""
 import collections
@@ -53,6 +54,8 @@ def main():
                for r in tabla('osz_szamozas_atvaltas.tsv') if r['teendo'] == 'nyitott']
     helyek += [(s, '', 'hamis_versszam', '-', 'kapitányi döntés 8.: nyitva marad', 'hu+en') for s in ('G2007', 'G2409')]
     helyek += [(s, sz, 'kiiras', h, ok, 'cikk') for s, sz, h, ok in KIIRAS]
+    helyek += [(r['strong'], r['szakasz'], 'ures_zarojel', r['kornyezet'], 'a nyers forrásban is üres zárójel; nyitva a kiadás utánra', 'hu+en')
+               for r in tabla('ures_zarojel_nyitott.tsv')]
     ki = [(szint, ';'.join(m for m in LAPOK if m in hol[h[0]])) + h
           for szint, hol in (('szolista', lapja), ('emlites', emlit)) for h in helyek
           if h[0] in hol and not (szint == 'emlites' and h[0] in lapja)]

@@ -6,6 +6,8 @@
 
 `scope=241 KI23.4, eldobható munkafa a VPS-en, alap: a gyűjtőág e303e18a7 feje | forras=naplok/BEOLVASZTAS/thayer/irhato_csereterv.tsv, folt/elotte/15, folt/01–14 | ts=2026-12-25`
 
+**A független különbségi ellenőrzés** (5ed90c368, három eltérés, a beírást egyik sem akadályozza) mindhárom tétele javítva: az indok és a 19 hely, a négy lap névsora, a `forras_hash_14.tsv` G4404-sora. A 3367 csere bájtra ugyanaz maradt.
+
 Gazda: claude-opus-5-6; a javítókört is ez a modell írta, alágens nélkül (az első foltok kódja: két claude-sonnet-5-6 alágens). Az ágon adattábla nem változott, valódi jegyzéksor nem készült.
 
 ## 1. A lista
@@ -17,7 +19,7 @@ Gazda: claude-opus-5-6; a javítókört is ez a modell írta, alágens nélkül 
 | utómérés; Sefaria-archívum nélkül | mindkettő `RENDBEN` |
 | szórendsor elfogadó vak ítélettel | 309-ből 309 |
 | „[…]” sor, amelynek görög tanúversében a címszó áll | 10-ből 10 |
-| név szerint nyitva | 75 (`nyitott_nev_szerint.tsv`), továbbá 346 üres zárójel (`ures_zarojel_nyitott.tsv`) |
+| név szerint nyitva | 94 (`nyitott_nev_szerint.tsv`: 75 csere és 19 hely, ahol a nyers lexikon szövege elveszett), továbbá 346 üres zárójel (`ures_zarojel_nyitott.tsv`) |
 
 ## 2. A független kör hét eltérése
 | Tétel | Állapot | Mi történt |
@@ -43,7 +45,7 @@ Sorrend: (1) `git am --keep-cr folt/elotte/15_*.patch`; (2) `python naplok/BEOLV
 | elotte/15 | a beolvasztó: `forras_hash`-pótlás zárt listából, az új zárt sorok, üres zárójelbe írt „[…]” |
 | 01 | a lapgen Thayer-normalizálója és a `thayer_proba.py` az archívumba |
 | 02 | a javítótábla 708 Thayer-sora kikerül |
-| 03 | a 15 beszúrás `beolvasztva` állapotot kap, a G4404 szóközeivel |
+| 03 | a 15 beszúrás `beolvasztva` állapotot kap, a G4404 szóközeivel; az indok 14 sornál megnevezi a hiányzó szöveget |
 | 04 | SEMA és jegyzékek |
 | 05–07, 11 | a versszámok külön táblája, a generátor és az újragenerált tábla: 609 sor változik |
 | 08 | a cikk a Károli-számot írja, mellette a Thayerét (463 szakasz) |
@@ -60,7 +62,7 @@ Sorrend: (1) `git am --keep-cr folt/elotte/15_*.patch`; (2) `python naplok/BEOLV
 `scope=17 220 magyar és 17 220 angol szakasz | forras=naplok/BEOLVASZTAS/thayer/osszevet_thayer.py | ts=2026-12-25`
 
 - Romlott hely: 0. Minden jelzett hely rögzített döntéshez kötött, soronként az okkal.
-- **A négy lap saját görög szavain nyitott hely: 0.** Az említett szavakon 7: G0091 sz9, G2038 sz7, G2007 (HAMART-001); G2250 sz5 (ISTENTISZT-001); G4160 sz20 (HAMART-001, ANTROP-001); G5207 sz9 és sz10 (ISTENTISZT-001, ANTROP-001).
+@@NEGYLAP@@
 
 ## 5. Négy szám, minőségőr, tesztek
 `scope=thayer lánc, a beírt és foltozott munkafa (VPS) | forras=teszt_azonossag.py --negy-szam thayer; minoseg.py ellenoriz --alap e303e18a7 --lanc thayer; az egyes tesztfájlok | ts=2026-12-25`
@@ -89,7 +91,7 @@ Sorrend: (1) `git am --keep-cr folt/elotte/15_*.patch`; (2) `python naplok/BEOLV
 
 ## 6. A push előtti kapu
 A diff alapja kétféle, `push_elott.py --lepes E2-E39`:
-- **A célág alapjával** (`--alap e303e18a7`): ez a push feltétele volt; az eredmény a zárólista naplójában áll (`naplok/F241_KI23_4_zarolista.md`).
+- **A célág alapjával** (`--alap e303e18a7`): ez a push feltétele volt; az eredmény a zárólista naplójában áll (`naplok/BEOLVASZTAS/thayer/ZAROLISTA.md`).
 - **Az origin/main alapjával:** két szabály bukik, mindkettő a gyűjtőág már meglévő diffjéből. Az én diffem a `naplok/BEOLVASZTAS/thayer/` és ez a jelentés.
 
 > E16: „a PR erinti az ellenorzot (eszkozok/ellenoriz.py, eszkozok/ellenorzes/szabalyok.py, eszkozok/ellenorzes/tesztek/test_szabalyok.py), de a cim nem "[ELLENŐRZŐ]" elotagu” — hozta: 0f45c235b, d1f8d62dd, c9c581022, f1a790cda. PR nincs, ezért cím sincs.
@@ -102,12 +104,13 @@ A diff alapja kétféle, `push_elott.py --lepes E2-E39`:
 
 Nem futott még: a teljes `push_elott.py`, a CI, a lapgenerálás (a próbalap-menet része), az olvasó tesztjei a beírt adatból épített adatbázison, `/code-review`, az új fejre szóló független kör.
 
-## 7. Nyitott kérdések
-1. **G2899 sz2 és G2882 sz2:** a kiesett elem ismert (szótári címszó, évszám), de a jóváhagyott mondat csak igehelyre szól. Kell-e hozzá másik mondat, vagy kerüljön a szövegbe a nyers lexikon adata? Szerkesztői döntés.
-2. **A 14 beszúrásnál a szóköz mögött is szöveg veszett el.** A nyers lexikon 19 helyén „<” jel után sima szöveg áll, és ezt a konverzió is, a beszúrás is elnyelte. Például G5567 sz4 egy teljes mondatnyi fordítása, G4407 sz2 „pertaining to the morning”, G3536 sz2 „which see), equivalent to”. A pótláshoz új magyar fordítás kell; ebben a körben nem nyúltam hozzá.
-3. **346 üres zárójel** a kiadás utánra (szerkesztői döntés).
+## 7. Nyitott, a kiadás utánra (kapitányi döntés, 2026-12-25)
+Eldöntendő kérdés a beíráshoz nincs; ezek név szerint állnak a nyitott listákon.
+1. **G2899 sz2 és G2882 sz2:** a kiesett elem ismert (szótári címszó, évszám), a jóváhagyott mondat viszont csak igehelyre szól.
+2. **A 14 beszúrásnál a nyers lexikon szövegéből is hiányzik.** A lexikon 19 helyén „<” jel után sima szöveg áll; a konverzió címkének vette és eldobta, a beszúrás ezért nem tartalmazza. Félrevezető: G3536 sz2, G0846 sz23, G3563 sz4; csonka: G4404 sz2. A pótláshoz új magyar fordítás kell.
+3. **346 üres zárójel;** közte két hely az ANTROP-001 saját szaván: G4151 sz13 és G4152 sz7. A kapu a jóeli helyeken túl nem bővül.
 
-**A zárólista gyanúi:** 44 sor átnézve, okkal (`zarolista_atnezett.tsv`; a gazda átnézése, nem független ellenőrzés). A négy lap saját szavaira egy sem esik. A szűrő talált egy valódi hibát is: a G1586 sz2 szórendtanúja (1Móz 48:22) más szó volt; a tanúkeresés azóta szóhatárra kötött, az új tanú 1Sám 10:24.
+**A zárólista gyanúi:** 44 sor átnézve, okkal (`zarolista_atnezett.tsv`; a gazda átnézése, nem független ellenőrzés). A négy lap saját szavaira egy gyanú sem esik. A szűrő talált egy valódi hibát is: a G1586 sz2 szórendtanúja (1Móz 48:22) más szó volt; a tanúkeresés azóta szóhatárra kötött, az új tanú 1Sám 10:24.
 
 ## 8. Amit a közös írónak tudnia kell
 - A naplónak és a foltoknak egy PR-ban kell bemenniük: a SEMA és az elszámolás a `thayer/naplo.tsv`-re hivatkozik.

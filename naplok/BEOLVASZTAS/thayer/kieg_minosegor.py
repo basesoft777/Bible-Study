@@ -84,7 +84,7 @@ def main():
             elif ut == BESZ and len(regi) == len(uj) == 1:
                 x, y = oszlopok(rb, regi[0]), oszlopok(ub, uj[0])
                 if {k for k in y if x.get(k) != y[k]} <= {'allapot', 'indok', 'javitott_alak'} and y['allapot'] == 'beolvasztva' \
-                        and y['javitott_alak'].replace(' ', '') == x['javitott_alak'].replace(' ', '') and y['indok'].startswith(x['indok']):
+                        and y['javitott_alak'].replace(' ', '') == x['javitott_alak'].replace(' ', '') and y['indok'].startswith(x['indok'].split(' = ')[0]):
                     ok = 'a beszúrás (szóközzel) beírva a szakaszba, a sor `beolvasztva` állapotot kap (03. folt)'
             elif ut == VJ and len(regi) == len(uj) == 1:
                 x, y = oszlopok(rb, regi[0]), oszlopok(ub, uj[0])
