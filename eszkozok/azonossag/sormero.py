@@ -417,9 +417,11 @@ def tenyek_hid(gy, feladat):
     import blokkok
     import bdb_adatblokk as B
     import lekerdezesek as q
-    e, S = _epito(gy, {'lxx_bridge'})
-    so = next(x for x in S.KONKORDANCIA_ALTALANOS if x[0] == 'lxx_bridge')
-    e._altalanos_betolt(so[0], so[1], so[2], so[3], so[4])
+    tablak = ('lxx_bridge', 'strong_szotar')      # a render-függvény a szótárból veszi a szótőt
+    e, S = _epito(gy, set(tablak))
+    for nev in tablak:
+        so = next(x for x in S.KONKORDANCIA_ALTALANOS if x[0] == nev)
+        e._altalanos_betolt(so[0], so[1], so[2], so[3], so[4])
     con = e.con
     db, cikk, olvaso = {}, {}, {}
     for h in feladat['heberek']:
