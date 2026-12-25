@@ -123,6 +123,8 @@ def ir(gyoker, rel, szoveg=''):
 
 
 class Proba(unittest.TestCase):
+    AG = Z.GYUJTO.partition('/')[2]
+
     def setUp(self):
         self._d = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
         self.addCleanup(self._d.cleanup)
@@ -145,7 +147,10 @@ class Proba(unittest.TestCase):
                        ('konkordancia/Konyv_normalizalo_tabla.tsv', 'STEPBible-rövidítés\tMagyar rövidítés\tForrás-alakok\nMat\tMt\t\n'),
                        ('konkordancia/Karoli_versmegfeleltetes.tsv', 'igehely_karoli\tigehely_mt\n')):
             ir(self.g, rel, t)
+        self.git('init', '-q', '--bare', os.path.join(self._d.name, 'tavoli'))
+        self.git('remote', 'add', 'origin', os.path.join(self._d.name, 'tavoli'))
         self.alap = self.commit()
+        self.git('push', '-q', 'origin', 'HEAD:refs/heads/' + self.AG)
         for rel, t in ((M + 'csere.tsv', '# alap=%s | ts=2026-12-24\n%s%s' % (self.alap, FEJ, sor())), (M + 'osszevet.py', OLVASO),
                        (M + 'nyitott.tsv', '# p\nstrong\tszakasz\tregi\tuj\tok\nG0001\tsz1\t\t\tnem dönthető\n'),
                        (M + 'negy_lap.tsv', '# p\nlap\tstrong\tok\nHAMART-001\tG0001\tnem dönthető\n'),
@@ -306,6 +311,47 @@ class Proba(unittest.TestCase):
         self.commit()
         self.assertIn('nincs a naplóban', self.bukik('2. próbamásolat', Z.BUKOTT, '--csak', '2.'))
 
+    def beir(self):
+        """A lista beírása és a folt commitolva, mint a beírási PR-ben."""
+        subprocess.run([sys.executable, 'eszkozok/beolvaszto/beolvaszt.py', 'beolvaszt', M + 'csere.tsv'], cwd=self.g, check=True, capture_output=True)
+        self.git('apply', M + 'folt/01.patch')
+        return self.commit()
+
+    def test_beolvasztott_lista_alapja(self):
+        """U1: a gyűjtőágba beolvadt beírást önmagával (vagy a beírást már tartalmazó alappal) nem veti össze."""
+        beirt = self.beir()
+        ir(self.g, 'x.txt', 'x')
+        self.commit()
+        self.git('push', '-q', 'origin', 'HEAD:refs/heads/' + self.AG)
+        for alap in ('HEAD', beirt):
+            kod, ki = self.futas(alap=alap)
+            self.assertEqual(kod, 2, ki)
+            self.assertIn('--alap', ki)
+            self.assertNotIn('ÖSSZESÍTŐ', ki)
+        kod, ki = self.futas('--csak', '0.')            # a valódi beírás előtti alappal mérhető
+        self.assertIn('már a gyűjtőágon van', ki)
+
+    def test_mozgo_gyujtoag(self):
+        """U2: a gyűjtőág friss (most lekért) fejéhez mér."""
+        szal = self.git('rev-parse', 'HEAD').strip()
+        for rel, t, vart in (('adat/proba_tabla.tsv', 'strong\tszoveg\nG0001\tmár más 1:1\n', 'a cella a gyűjtőágon már más'),
+                             ('eszkozok/beolvaszto/alaki_szabalyok.py', 'A = 1\n', 'a gyűjtőágon változott: eszkozok/beolvaszto/alaki'),
+                             ('adat/proba_tabla.tsv', 'strong\tszoveg\nG0001\trégi 1:1\nG0002\túj sor\n', None),
+                             ('eszkozok/beolvaszto/README.md', 'x\n', None)):
+            with self.subTest(rel, vart=vart):
+                self.git('checkout', '-q', '--detach', self.alap)
+                ir(self.g, rel, t)
+                self.commit()
+                self.git('push', '-qf', 'origin', 'HEAD:refs/heads/' + self.AG)
+                self.git('checkout', '-q', '--detach', szal)
+                self.git('update-ref', 'refs/remotes/' + Z.GYUJTO, self.alap)       # a helyi mutató elavult
+                kod, ki = self.futas('--csak', '0.')
+                self.assertEqual(self.allapot(ki, '0. a gyűjtőág friss feje'), Z.BUKOTT if vart else Z.ATMENT, ki)
+                if vart:
+                    self.assertIn(vart, ki)
+        self.git('remote', 'set-url', 'origin', os.path.join(self._d.name, 'nincs'))
+        self.bukik('0. a gyűjtőág friss feje', Z.NEM_MERHETO, '--csak', '0.')
+
     def test_teszt_kivalasztas(self):
         futok, hianyzo = Z.tesztek(self.g, LEIRAS, ['eszkozok/modul_x.py'])
         self.assertEqual(futok, ['eszkozok/' + t for t in ('teszt_emlito.py', 'teszt_modulos.py', 'teszt_sajat.py', 'teszt_szkript.py')])
@@ -337,6 +383,23 @@ class Egyseg(unittest.TestCase):
         self.assertEqual(f(1, 'romlott hely: 0'), Z.BUKOTT)
         self.assertEqual(f(0, 'kész'), Z.NEM_MERHETO)
         self.assertEqual(f(0, 'vizsgált szócikk: 0\nromlott hely: 0'), Z.NEM_MERHETO)
+
+    def test_olvaso_teszt_kimenete(self):
+        """U3: a `teszt_futtat.py` valódi kimenetalakja; az ismert helyi bukás és a csupa kihagyott teszt nem átmenés."""
+        t = 'eszkozok/olvaso_szerver/teszt_x.py'
+        fej = '[teszt_futtat] fut: teszt_x.py ...\n'
+        zold = fej + '[teszt_futtat] teszt_x.py: ZÖLD, 1.2 mp -- Ran 12 tests in 1.1s | OK%s\n'
+        ismert = fej + ('[teszt_futtat] ISMERT HELYI bukás (adat/ismert_helyi_bukasok.tsv): teszt_x.py -- T.test_a, T.test_b\n'
+                        '[teszt_futtat] teszt_x.py: ISMERT HELYI, 1.2 mp -- Ran 30 tests in 1.1s | FAILED (failures=2)\n')
+        with tempfile.TemporaryDirectory() as d:
+            ir(d, t, 'x')
+            for kod, ki, vart in ((0, zold % '', Z.ATMENT), (0, zold % ' (skipped=12)', Z.NEM_MERHETO), (0, zold % ' (skipped=3)', Z.ATMENT),
+                                  (0, ismert, Z.BUKOTT), (1, fej + '[teszt_futtat] teszt_x.py: HIBA (1), 1 mp -- Ran 3 tests in 1s | FAILED (failures=1)', Z.BUKOTT)):
+                with self.subTest(ki), mock.patch.object(Z, 'futtat', lambda *_a: (kod, ki)):
+                    a, _megj, jelek = Z.teszt_futas(d, t)
+                    self.assertEqual(a, vart)
+                    if ki == ismert:
+                        self.assertEqual(jelek, ('ismert helyi: T.test_a', 'ismert helyi: T.test_b'))
 
     def test_bdb_romlas(self):
         o = Z.osszevet_modul(Z.ROOT)
@@ -396,7 +459,7 @@ class Szuro(unittest.TestCase):
         self.addCleanup(d.cleanup)
         self.g = d.name
         # az „előtte” állapot git nélkül, a memóriából jön
-        self.enterContext(mock.patch.object(Z, 'commit_szoveg', lambda _g, _ref, rel: self.elotte[rel]))
+        self.enterContext(mock.patch.object(Z, 'commit_szoveg', lambda _g, ref, rel: self.commit_szoveg(ref, rel)))
         for rel, t in (
                 ('konkordancia/Konyv_normalizalo_tabla.tsv', 'STEPBible-rövidítés\tMagyar rövidítés\tTeljes magyar könyvnév\tForrás-alakok\n'
                  'Jer\tJer\tx\t\nSng\tÉn\tx\tCant, Songs\nLuk\tLuk\tx\t\nMic\tMik\tx\t\nEcc\tPréd\tx\t\n1Ki\t1Kir\tx\t1 Ki\n2Ch\t2Krón\tx\t\nMat\tMt\tx\t\n'),
@@ -405,6 +468,13 @@ class Szuro(unittest.TestCase):
                 ('konkordancia/Karoli_versmegfeleltetes.tsv', 'igehely_karoli\tigehely_mt\nJer 9:12\t9:11\n'),
                 ('konkordancia/LXX_OS/wisdom.tsv', 'igehely_lxx\tstrong\nWisdom of Solomon 3:12\t1944\nWisdom of Solomon 3:13\t2919\n')):
             ir(self.g, rel, t)
+
+    def commit_szoveg(self, ref, rel):
+        if ref == 'MERT':
+            if rel not in self.meresek:
+                raise ValueError('nem olvasható')
+            return self.meresek[rel]
+        return self.elotte[rel]
 
     def tablak(self, cellak, i):
         """`cellak`: {(strong, szakasz): (angol előtte, angol utána, magyar előtte, magyar utána[, a fordítás hash-e])}"""
@@ -434,7 +504,7 @@ class Szuro(unittest.TestCase):
                                            (c[2], c[3], Z.FORDITASOK, 'szotar=%s|strong=%s|entry_id=%s|jelentes_szam=sz%s|mezo=forditas_hu' % (sz, st, st, n), 'forditas_hu')):
                 if a != b:
                     sorok.append(dict(dict(tabla=rel, kulcs=kulcs, mezo=mezo, regi=a, uj=b, ok='x', tanuk='-', regi_proba='-', _sor='1'), **mezok))
-        v = Z.Vegallapot(self.g, 'HEAD', [('lista', sorok)])
+        v = Z.Vegallapot(self.g, 'HEAD', [('lista', sorok)], 'MERT', 'naplok/BEOLVASZTAS/proba')
         return tuple(map(len, f(v, list(nyitott), lanc)[:2]))
 
     def test_tartomany(self):
@@ -476,6 +546,24 @@ class Szuro(unittest.TestCase):
                             ('hibas::Préd 3:7::gepi', (0, 0)), ('nem_eldontheto::Préd 3:7::nem_keresheto: x::kezi: a | 2026-12-24 | b c d', (0, 0))):
             self.assertEqual(self.szur(Z.szuro_proba, c, regi_proba=proba), vart, proba)
         self.assertEqual(self.szur(Z.szuro_proba, {('H2450', '7'): ('Jer 9:11 x', 'Jer 9:11 y', 'x', 'x')}, regi_proba='hibas::Jer 9:12::gepi'), (0, 0))
+
+    def test_mert_proba(self):
+        """U13: a `nem_keresheto` csak a vizsgált commitban álló, a listasorral egyező mérési sorral elfogadott."""
+        c = {('H0251', '7'): ('Joel 7:10', 'Zech 7:10', 'x', 'x')}
+        ut_, fej = M + 'proba_meres.tsv', 'sorkulcs\ttabla\tkulcs\tmezo\tregi\tuj\tmit_mert\teredmeny\tproveniencia\n'
+        jo = ['m1', 'adat/bdb_szakaszok.tsv', 'strong=H0251|sorszam=7', 'szoveg', 'Joel 7:10', 'Zech 7:10', 'a szó a régi helyen nincs, az újon ott van', 'hibas', PROV]
+        alak = 'hibas::Jóel 7:10::nem_keresheto: merve: %s#%s'
+
+        def f(tabla, proba=alak % (ut_, 'm1')):
+            self.meresek = tabla if isinstance(tabla, dict) else {ut_: '# p\n' + fej + ''.join('\t'.join(s) + '\n' for s in tabla)}
+            return self.szur(Z.szuro_proba, c, regi_proba=proba)
+        self.assertEqual(f([jo]), (0, 0))
+        rossz = [f({}), f([]), f([jo, jo]), f([jo], alak % (ut_, 'm2')), f([jo], alak % ('naplok/BEOLVASZTAS/mas/proba_meres.tsv', 'm1')),
+                 f([jo], alak % (M + '../proba/proba_meres.tsv', 'm1')), f([jo], 'hibas::Jóel 7:10::nem_keresheto: nem héber szó változik'),
+                 f({ut_: ''})]
+        for i, ertek in ((1, 'adat/x.tsv'), (2, 'strong=H0251|sorszam=8'), (3, 'jel'), (4, 'Joel 7:11'), (5, 'Zech 7:11'), (6, ''), (7, 'jo'), (7, 'nem_merheto'), (8, '')):
+            rossz.append(f([jo[:i] + [ertek] + jo[i + 1:]]))
+        self.assertEqual(set(rossz), {(1, 0)}, rossz)
 
     def test_kettozott(self):
         for a, b in (('15:15Jer 8:2', '15:15Jer Jer 8:2'), ('ct 4:8', 'ct Song 4:8'), ('MI 1:11', 'MI Micah 1:11'), ('EC 1:17', 'EC Eccl 1:17'),

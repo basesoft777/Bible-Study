@@ -15,7 +15,7 @@
 A mérce a szálak közös szerződése („A lista szerződése”): a listát megnyitja, eldobható klónon (próbamásolat) a lánc
 lépéseivel (`LANCOK`) beírja, és a VÉGÁLLAPOTOT méri. A repó munkafájába semmi nem ír; a gyors kapu saját klónban, utoljára fut.
 
-Tételek: 0. tiszta fa, érintetlen `adat/` és `konkordancia/` · 1. csere-lista (alap-commit, `cella_hash`, tanú, `regi_proba`,
+Tételek: 0. tiszta fa, érintetlen `adat/` és `konkordancia/`; a gyűjtőág most lekért feje óta nem változott beolvasztó, szabály, cella · 1. csere-lista (alap-commit, `cella_hash`, tanú, `regi_proba`,
 proveniencia, elavulás) · 2. próbamásolat (foltok, beírás, 0 elutasított, minden beadott sor a naplóban) · 3. utómérés
 archívummal és nélküle · 4. tesztek · 5. olvasói összevetés, 0 romlott hely · 6. négy szám · 7. minőségőr · 8. a négy lap nyitott
 helyei név szerint (D98) · 9. nincs nyitott kérdés · 10. közös listaszűrő (a K5 hét tétele) · 11. gyanúlisták · 12. gyors kapu.
@@ -292,6 +292,37 @@ def tetel_fa(k, ref_adott, beirt):
         jelek += ['az ág írja a táblát: ' + s for s in
                   git(k.repo, 'diff', '--name-only', k.alap, k.ref, '--', 'adat', 'konkordancia').splitlines()]
     return Tetel(nev, BUKOTT if jelek else ATMENT, 'a beírás már az ágon van' if beirt and not jelek else '', tuple(jelek))
+
+
+def tetel_gyujto(k):
+    """A gyűjtőág friss fejéhez mér: a szál alapja óta változott beolvasztó, szabály, jegyzék vagy listázott cella mellett a szál
+    száma („0 elutasított”) a régi állapotra szól."""
+    nev = '0. a gyűjtőág friss feje'
+    ag = GYUJTO.partition('/')[2]
+    kod, _, hiba = git_kod(k.repo, 'fetch', '-q', 'origin', '+refs/heads/%s:refs/remotes/%s' % (ag, GYUJTO))
+    if kod:
+        return Tetel(nev, NEM_MERHETO, 'a gyűjtőág nem kérhető le: ' + hiba[:200])
+    fej = git(k.repo, 'rev-parse', GYUJTO).strip()
+    if git_kod(k.repo, 'merge-base', '--is-ancestor', k.ref, fej)[0] == 0:
+        return Tetel(nev, ATMENT, 'a mért commit már a gyűjtőágon van (%s)' % fej[:9])
+    kozos = git(k.repo, 'merge-base', fej, k.ref).strip()
+    valtozott = git(k.repo, 'diff', '--name-only', kozos, fej).splitlines()
+    jelek = ['a gyűjtőágon változott: ' + f for f in valtozott if f.startswith('eszkozok/beolvaszto/') and not f.endswith('.md')]
+    for fajl, _lanc, fajta in k.leiras['listak']:
+        sorok, tablak = tsv(ut(k.proba, k.rel(fajl)))[2], {}
+        for r in sorok:
+            if r['tabla'] not in valtozott:
+                continue
+            if fajta == 'sorlista':
+                jelek.append('%s: a gyűjtőágon változott a tábla: %s' % (fajl, r['tabla']))
+                continue
+            if r['tabla'] not in tablak:
+                tablak[r['tabla']] = TablaOlvaso(k.repo, r['tabla'], fej)
+            t = tablak[r['tabla']]
+            s = t.mind(**dict(x.split('=', 1) for x in r['kulcs'].split('|')))
+            if len(s) != 1 or hashlib.sha1(t.cella(s[0], r['mezo']).encode('utf-8')).hexdigest() != r['cella_hash']:
+                jelek.append('%s %s. sor: a cella a gyűjtőágon már más: %s' % (fajl, r['_sor'], r['kulcs']))
+    return Tetel(nev, BUKOTT if jelek else ATMENT, 'gyűjtőág: %s, közös ős: %s' % (fej[:9], kozos[:9]), tuple(dict.fromkeys(jelek)))
 
 
 # ---------------------------------------------------------------- 1. a csere-lista
@@ -605,11 +636,14 @@ def teszt_futas(gyoker, t):
             kod, ki = futtat(gyoker, argv)
     else:
         kod, ki = futtat(gyoker, argv)
+    ismert = re.findall(r'ISMERT HELYI bukás \([^)]*\): \S+ -- (.+)', ki)
+    if ismert:                          # a `teszt_futtat.py` kódja ilyenkor 0; itt csak a név szerinti `KIVETELEK` enged el bukást
+        return BUKOTT, 'ismert helyi bukás, kód %d' % kod, tuple(sorted('ismert helyi: ' + x.strip() for s in ismert for x in s.split(',')))
     if kod and not (kod == 5 and re.search(r'(?m)^NO TESTS RAN', ki)):       # a Python 3.12 óta az üres teszt kódja 5
         return BUKOTT, 'kód %d' % kod, bukasjelek(ki)
-    n = sum(int(x) for x in re.findall(r'(?m)^Ran (\d+) tests?\b', ki))
+    n = sum(int(x) for x in re.findall(r'\bRan (\d+) tests? in\b', ki))
     kihagyott = sum(int(x) for x in re.findall(r'\bskipped=(\d+)', ki))
-    if re.search(r'(?m)^Ran \d+ tests?\b', ki):
+    if re.search(r'\bRan \d+ tests? in\b', ki):
         if n - kihagyott < 1:
             return NEM_MERHETO, '%d teszt, ebből kihagyva %d: egy sem futott' % (n, kihagyott), ()
         return ATMENT, '%d teszt%s' % (n, ', KIHAGYVA %d' % kihagyott if kihagyott else ''), ()
@@ -954,8 +988,10 @@ class TablaOlvaso:
 class Vegallapot:
     """A próbamásolat végállapota a szűrőnek: a lista által írt cellák előtte és utána, és az angol–magyar párok."""
 
-    def __init__(self, gyoker, ref, listak):
-        """`listak`: [(a lista neve, [sor-dict])] a beolvasztó csere-alakjában."""
+    def __init__(self, gyoker, ref, listak, mert_ref=None, mappa=''):
+        """`listak`: [(a lista neve, [sor-dict])] a beolvasztó csere-alakjában; `ref`: az alap; `mert_ref`, `mappa`: a vizsgált commit és
+        a lánc mappája, ahonnan a `merve:` mérési táblák olvasandók."""
+        self.mert_ref, self.mappa, self._meresek = mert_ref, mappa, {}
         self.gy, self.ref, self._t, self._tanu, self._mt = gyoker, ref, {}, None, None
         self.sorok = [dict(r, _lista=nev) for nev, l in listak for r in l]
         self.cellak = {}                                        # (tábla, kulcs, mező) -> (előtte, utána)
@@ -1028,6 +1064,39 @@ class Vegallapot:
                     self._mt[kar] |= hivatkozasok(mt)
                     self._mt['%s %s' % (konyv, mt)] |= hivatkozasok(kar.rpartition(' ')[2])
         return hivatkozasok(hely) | self._mt.get(hely, set())
+
+    def meres_baja(self, r, kereses):
+        """A `nem_keresheto: merve: <tsv>#<sorkulcs>` hivatkozás hibája, vagy None: a tábla a vizsgált commitban áll, a sorkulcs egyszer
+        szerepel, a mért csere pontosan a listasoré, és az eredmény `hibas`."""
+        m = re.fullmatch(r'nem_keresheto: *merve: *(\S+\.tsv)#(.+)', kereses.strip())
+        if not m:
+            return 'nincs mérési táblára mutató hivatkozás (`merve: <tsv>#<sorkulcs>`)'
+        rel, kulcs = m.groups()
+        if not self.mert_ref or not self.mappa or '..' in rel.split('/') or not rel.startswith(self.mappa + '/'):
+            return 'a mérési tábla nem a lánc mappájában áll: ' + rel
+        if rel not in self._meresek:
+            d = collections.defaultdict(list)
+            try:
+                sorok = [s.rstrip('\r').split('\t') for s in commit_szoveg(self.gy, self.mert_ref, rel).split('\n') if s.strip() and not s.startswith('#')]
+                for s in sorok[1:]:
+                    d[dict(zip(sorok[0], s)).get('sorkulcs', '')].append(dict(zip(sorok[0], s)))
+            except (ValueError, IndexError):
+                d = None
+            self._meresek[rel] = d
+        if self._meresek[rel] is None:
+            return 'a mérési tábla nem áll a vizsgált commitban: ' + rel
+        t = self._meresek[rel].get(kulcs, [])
+        if len(t) != 1:
+            return 'a sorkulcs %d-szer áll a mérési táblában' % len(t)
+        t = t[0]
+        elter = [o for o in ('tabla', 'kulcs', 'mezo', 'regi', 'uj') if t.get(o) != r[o]]
+        if elter:
+            return 'a mért sor nem ez a csere, eltér: ' + ', '.join(elter)
+        if t.get('eredmeny') != 'hibas':
+            return 'a mérés eredménye nem `hibas`, hanem `%s`' % t.get('eredmeny', '')
+        if len(t.get('mit_mert', '').split()) < 3 or not re.match(r'scope=.*forras=.*ts=', t.get('proveniencia', '')):
+            return 'a mérési sorból hiányzik, mit mért, vagy a proveniencia'
+        return None
 
     def par(self, k):
         """(szótár, strong, szakasz, angol mai, magyar mai) egy szakaszcellához; None, ha nem szakasz."""
@@ -1191,8 +1260,8 @@ def szuro_hash(v, _nyitott, _lanc):
 
 
 def szuro_proba(v, _nyitott, _lanc):
-    """K5/5: a „hibás” ítélet mögött lefutott próba áll, és a héber alak próbája a cella végső hivatkozásán futott."""
-    biztos, gyanu, db = [], [], 0
+    """K5/5: a „hibás” ítélet mögött lefutott próba áll (nem héber cserénél a szál megnyitott mérési táblája, `Vegallapot.meres_baja`), és a héber alak próbája a cella végső hivatkozásán futott."""
+    biztos, gyanu, db, mert = [], [], 0, 0
     for r in v.sorok:
         x = r.get('regi_proba', '').split('::')
         if len(x) < 3:
@@ -1200,12 +1269,16 @@ def szuro_proba(v, _nyitott, _lanc):
         db += 1
         nev = '%s %s. sor, %s' % (r['_lista'], r['_sor'], hely_nev((r['tabla'], r['kulcs'], r['mezo'])))
         if x[0] == 'hibas' and x[2].startswith('nem_keresheto'):
-            biztos.append('%s: „hibas” ítélet lefutott próba nélkül (%s)' % (nev, x[2][:70]))
+            baj = v.meres_baja(r, x[2])
+            if baj:
+                biztos.append('%s: „hibas” ítélet lefutott próba nélkül (%s): %s' % (nev, x[2][:70], baj))
+            else:
+                mert += 1
         elif x[2] == 'gepi':
             helyek = set().union(*(v.szamai(h.strip()) for h in x[1].split(';')))
             if helyek and not helyek & hivatkozasok(v.cellak[r['tabla'], r['kulcs'], r['mezo']][1]):
                 gyanu.append('%s: a próba helye (%s) nem áll a cella végső szövegében' % (nev, x[1]))
-    return biztos, gyanu, 'megnézett próba: %d' % db
+    return biztos, gyanu, 'megnézett próba: %d, mérési táblával igazolt: %d' % (db, mert)
 
 
 KETTOZOTT_RX = re.compile(r'(?<![^\W\d_])((?:(?<![\d:])[1-5]\s?)?[^\W\d_]{1,8})\.?\s+((?:[1-5]\s?)?[A-ZÁÉÍÓÖŐÚÜŰ][^\W\d_]{0,11})\.?\s+\d{1,3}:\d{1,3}')
@@ -1363,7 +1436,7 @@ def szuro_tetelek(v, nyitott, lanc, atnezett=()):
 def tetel_szuro(k):
     listak = [(f, tsv(ut(k.proba, k.rel(f)))[2]) for f, _l, fajta in k.leiras['listak'] if fajta != 'sorlista']
     atnezett = tsv(ut(k.proba, k.rel(ATNEZETT)))[2] if os.path.exists(ut(k.proba, k.rel(ATNEZETT))) else []
-    return szuro_tetelek(Vegallapot(k.proba, k.alap, listak), nyitott_sorok(k), k.lanc, atnezett)
+    return szuro_tetelek(Vegallapot(k.proba, k.alap, listak, k.ref, k.leiras['mappa']), nyitott_sorok(k), k.lanc, atnezett)
 
 
 # ---------------------------------------------------------------- 12. kapu
@@ -1406,7 +1479,7 @@ def kivetelek_alkalmazasa(k, tetelek, kivetelek=None):
 
 
 # ezek nélkül nincs ÁTMENT, akkor sem, ha a futás hibából kihagyta őket (a név eleje)
-KOTELEZO = ('0. tiszta fa', '1. csere-lista', '2. próbamásolat', '3. utómérés, archívummal', '3. utómérés, --archivum-nelkul',
+KOTELEZO = ('0. tiszta fa', '0. a gyűjtőág friss feje', '1. csere-lista', '2. próbamásolat', '3. utómérés, archívummal', '3. utómérés, --archivum-nelkul',
             '4. teszt: ', '5. olvasói összevetés', '6. négy szám', '7. minőségőr', '8. a négy lap', '9. nincs nyitott kérdés',
             '10. szűrő: ', '11. gyanúlista: ', '12. gyors kapu')
 
@@ -1457,10 +1530,11 @@ def futas(k, ref_adott=False, csak=(), kapu_nelkul=False, pr_cim=''):
     beirt = all(git_kod(k.repo, 'cat-file', '-e', '%s:%s%s/naplo.tsv' % (k.ref, B, l))[0] == 0 for _f, l, _t in k.leiras['listak'])
     k.proba = klon(k.repo, k.ref, os.path.join(k.munka, 'proba'))
     tetelek = biztosan('0. tiszta fa, érintetlen táblák', tetel_fa, k, ref_adott, beirt)
+    tetelek += biztosan('0. a gyűjtőág friss feje', tetel_gyujto, k)
     tetelek += biztosan('1. csere-lista', tetel_lista, k, k.proba, beirt)
     tetelek += biztosan('2. próbamásolat, 0 elutasított sor', tetel_masolat, k, beirt)
     if k.hiba:
-        tetelek += [Tetel(n, NEM_MERHETO, k.hiba) for n in KOTELEZO[3:-1]]
+        tetelek += [Tetel(n, NEM_MERHETO, k.hiba) for n in KOTELEZO[4:-1]]
     else:
         elotte = git(k.proba, 'status', '--porcelain', '-uno')
         feladatok = [f for f in masolat_feladatok(k) if kell(f[0]) or f[0].startswith('6.') and kell('7.') or f[0].startswith('10.') and kell('11.')]
@@ -1526,6 +1600,11 @@ def main(argv=None):
     try:
         ref = git(repo, 'rev-parse', '--verify', (a.ref or 'HEAD') + '^{commit}').strip()
         alap = git(repo, 'rev-parse', '--verify', a.alap + '^{commit}').strip() if a.alap else git(repo, 'merge-base', GYUJTO, ref).strip()
+        if alap == ref:
+            raise Allj('az alap és a mért commit ugyanaz (%s): önmagával összevetve minden zöld lenne; add meg a beírás előtti commitot: --alap' % ref[:9])
+        benne = [l for _f, l, _t in leiras['listak'] if git_kod(repo, 'cat-file', '-e', '%s:%s%s/naplo.tsv' % (alap, B, l))[0] == 0]
+        if benne:
+            raise Allj('a beírás naplója már az alapban (%s) áll: %s; add meg a beírás előtti commitot: --alap' % (alap[:9], ', '.join(benne)))
         if a.munka and os.path.isdir(munka) and os.listdir(munka):
             raise Allj('a --munka mappa nem üres: %s' % munka)
         os.makedirs(munka, exist_ok=True)
