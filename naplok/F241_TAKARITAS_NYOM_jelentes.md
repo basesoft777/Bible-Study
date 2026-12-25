@@ -11,7 +11,7 @@ Gazda: claude-opus-5-6. Éles adattáblát nem írtam; a csere-sorok külön lis
 ## 1. A takarítás nyoma
 - A generálás a lap mellé `<ID>_takaritas.tsv` fájlt ír: szó, szótár, szakasz, ok, a törölt jel, ami maradt, és a környezet két oldalról. A futás kiírja a darabszámot okonként.
 - **Öt ok:** `kieses` (üres zárójel, magában álló vagy szóközzel elválasztott kettőzés), `irasirany` (héber szóra tapadó „,,”, „,)”, „;;”), `eldontetlen` (nem héber szóra tapadó jel), `szokoz`, `jel` (kódjel, kapcsos hasábjel).
-- **A lap szövege nem változik:** a HAMART-001 és az ISTENTISZT-001 lapja és melléklete az alappal bájtra azonos. A régi és az új takarítás 105 266 bekezdésen (minden cella, irányjellel és anélkül) betűre azonos; 1244 helyen mindkettő ugyanazzal a hibával áll meg.
+- **A lap szövege nem változik:** a HAMART-001 és az ISTENTISZT-001 lapja és melléklete az alappal bájtra azonos (hash-ek: 7. pont). A régi és az új takarítás 105 266 bekezdésen (minden cella, irányjellel és anélkül) betűre azonos; 1244 helyen mindkettő ugyanazzal a hibával áll meg.
 - **A két lapon** a nyom 2 kiesésre utaló törlést mutat (G1941 5. pont, H8034 fej), mindkettőt az ISTENTISZT-lapon; a HAMART-lapon egyet sem.
 - **A nyom hiánytalan:** a törlésekből mind az 1685 cella takarított szövege előáll.
 - **Az `irasirany` osztály igazolása** a `BDB.lexicon` helyes sorrendű szövegén: 667 törlésből 592 hely vethető össze, ebből 564 igazolt, 2 ellenpélda (H6798, H8638: ott a tanúban is üres hely áll), a többi géppel nem dőlt el.
@@ -110,4 +110,13 @@ Az olvasói kapu eredménye a próbabeírt és a változatlan lapon azonos (HAMA
 - **Bukik:** `teszt_bemenet` `test_a_mai_pillanatkepek_atmennek` (a várt 8 forrás helyett 7); a gyűjtőágon (33dca8599) ugyanígy bukik, nem ez az ág okozza
 - **A próbalapok** a VPS-en készültek; a változatlan adatú lap ott és helyben bájtra azonos. A `lapgen_gyors_proba.py` HAMART 4 és ISTENTISZT 3 találata az alapon is megvan.
 - **E2–E39:** egyetlen hiba az E56 F1 (elavult lapszintű mérés), várt.
+- **A két lap az alapon (`33dca8599`) és a javítókör kódján (`7b23e3797`), helyben, a gépsorban** (2026-12-25); a `7b23e3797` óta a generátor és az adat nem változott. A lap, a kizárás-melléklet, a forrásnyom és az olvasási napló mindkét motívumnál bájtra azonos. A sha256 az alapon és az új fejen is:
+
+| Lap | sha256 (alap = új fej) |
+|---|---|
+| `HAMART-001_TUDOMANYOS.md` | `6d5b256a6543b6de1dcb0648732de94e5a80140ea9fd58f6dc06de3612cd0864` |
+| `ISTENTISZT-001_TUDOMANYOS.md` | `c57f2172a98db3d729df3a5e9465edfca71beba7653be63c895b8ac5dab40e1c` |
+
+  Parancs mindkét munkafában, `PARDES_DATUM=2026-12-25` mellett, `python eszkozok/gepsor.py futtat --hatul --kizarolagos -- …` alatt: `python eszkozok/general.py --cel lexikon2 --id HAMART-001 --kimenet <repón kívüli mappa>`, majd ugyanez `--id ISTENTISZT-001`-gyel.
+- **A bekötés tesztje** (`teszt_kartya.TakaritasBekotes`, kb. 5 mp): zöld, és négy, egyenként bevitt hibánál bukik: a `szocikkek.py` gyűjtősora kivéve; a `fo.py` nem adja tovább a törléseket; a BDB-kártya nem adja át őket; a futam jele rossz.
 - **Nem futott:** a teljes lapgen-tesztsor, a teljes helyi kapu, a kiadási módú generálás, független ellenőrzés; a `teszt_bdb_strong_potlas.py` tiltott.
