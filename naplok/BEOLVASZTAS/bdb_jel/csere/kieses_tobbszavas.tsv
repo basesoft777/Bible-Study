@@ -1,4 +1,4 @@
-# proveniencia: scope=több kiesett szavas írt helyek | forras=kieses_csere.py | ts=2026-12-24
+# proveniencia: scope=több kiesett szavas írt helyek | forras=kieses_csere.py | ts=2026-12-25
 nyelv	kulcs	sefaria_szavak	uj_jel	meglevo_jel	regi	uj
 angol	strong=H0354|sorszam=2	وَعْلٌ وَعِلٌ	2	0	. , ). — ׳	. […], […]). — ׳
 angol	strong=H0518|sorszam=2	إِنْ مَا	2	0	 ( + ) [	 ( […] + […]) [
@@ -50,7 +50,6 @@ magyar	szotar=BDB|strong=H0354|entry_id=H354|jelentes_szam=sz2|mezo=forditas_hu	
 magyar	szotar=BDB|strong=H0518|entry_id=H518|jelentes_szam=teljes|mezo=forditas_hu	إِنْ مَا	2	0	 ( + ) [	 ( […] + […]) [
 magyar	szotar=BDB|strong=H0859|entry_id=H859|jelentes_szam=teljes|mezo=forditas_hu	ܐܰܢ̱ܬ݀ ܐܰܢ̱ܬ݀ܝ	2	0	, , , 	, […], […], 
 magyar	szotar=BDB|strong=H0905|entry_id=H905|jelentes_szam=teljes|mezo=forditas_hu	بِدٌّ بِدَّةٌ	2	0	 (, 	 ([…], […] 
-magyar	szotar=BDB|strong=H1097|entry_id=H1097|jelentes_szam=sz2|mezo=forditas_hu	بِلًى ܒܠܳܝ	2	0	 (, 	 ([…], […] 
 magyar	szotar=BDB|strong=H1706|entry_id=H1706|jelentes_szam=sz2|mezo=forditas_hu	ܕܒܰܫ ܕܶܒܫܳܐ	2	0	, , , 	, […], […], 
 magyar	szotar=BDB|strong=H2008|entry_id=H2008|jelentes_szam=sz2|mezo=forditas_hu	هُنَا هَنَّا هِنَّا	3	0	 , , 	 […], […], […] 
 magyar	szotar=BDB|strong=H2070|entry_id=H2070|jelentes_szam=sz2|mezo=forditas_hu	ܕܶܒܳܐ ܕܶܒܳܒܳܐ	2	0	, , ); — 	, […], […]); — 
@@ -58,10 +57,7 @@ magyar	szotar=BDB|strong=H2630|entry_id=H2630|jelentes_szam=sz2|mezo=forditas_hu
 magyar	szotar=BDB|strong=H3034|entry_id=H3034|jelentes_szam=teljes|mezo=forditas_hu	ܐܰܘܕܺܝ ܐܫܬܘܕܝ	2	0	, , 	, […], […] 
 magyar	szotar=BDB|strong=H3462|entry_id=H3462|jelentes_szam=sz2|mezo=forditas_hu	وَسَنٌ سِنَةٌ	2	0	, , 	, […], […] 
 magyar	szotar=BDB|strong=H3588|entry_id=H3588|jelentes_szam=sz5|mezo=forditas_hu	ܕ أَنْ	2	0	 , , 	 […], […], 
-magyar	szotar=BDB|strong=H3648|entry_id=H3648|jelentes_szam=sz6|mezo=forditas_hu	ܟܡܰܪ ܐܶܬܟܡܰܪ	2	0	; , 	; […], […] 
 magyar	szotar=BDB|strong=H4229|entry_id=H4229|jelentes_szam=sz12|mezo=forditas_hu	ܡܚܰܥ مخض	2	0	 = , 	 […] = […], 
-magyar	szotar=BDB|strong=H5168|entry_id=H5168|jelentes_szam=sz2|mezo=forditas_hu	نَحْنُ ንሕነ	2	0	 , 	 […], […] 
-magyar	szotar=BDB|strong=H5704|entry_id=H5704|jelentes_szam=teljes|mezo=forditas_hu	ܥܰܕ ܠܴܐ	1	0	, , 	, […], 
 magyar	szotar=BDB|strong=H5737|entry_id=H5737|jelentes_szam=sz4|mezo=forditas_hu	عَدَرَ مَعْدُور	2	0	) , 	) […], […] 
 magyar	szotar=BDB|strong=H5774|entry_id=H5774|jelentes_szam=sz2|mezo=forditas_hu	عيف عَافَ	2	0	, , 	, […], […] 
 magyar	szotar=BDB|strong=H6633|entry_id=H6633|jelentes_szam=sz2|mezo=forditas_hu	ፀብአ	1	1	 […] ( > ) 	 […] ( > […]) 
@@ -69,6 +65,5 @@ magyar	szotar=BDB|strong=H6658|entry_id=H6658|jelentes_szam=sz4|mezo=forditas_hu
 magyar	szotar=BDB|strong=H6705|entry_id=H6705|jelentes_szam=sz2|mezo=forditas_hu	صَحْصَحَانٌ صَحْصَحٌ	2	0	; , , 	; […], […], 
 magyar	szotar=BDB|strong=H7069|entry_id=H7069|jelentes_szam=teljes|mezo=forditas_hu	و ى	2	1	 […] (,) 	 […] ([…], […]) 
 magyar	szotar=BDB|strong=H7304|entry_id=H7304|jelentes_szam=sz2|mezo=forditas_hu	ܪܳܚ ܪܘܰܚ	2	0	), , 	), […], […] 
-magyar	szotar=BDB|strong=H7835|entry_id=H7835|jelentes_szam=sz2|mezo=forditas_hu	ܫܚܰܪ ܫܘܽܚܳܪܳܐ	2	0	 , 	 […], […] 
 magyar	szotar=BDB|strong=H8034|entry_id=H8034|jelentes_szam=teljes|mezo=forditas_hu	ܫܶܡ ܫܡܳܐ	2	0	), , , 	), […], […], 
 magyar	szotar=BDB|strong=H8247|entry_id=H8247|jelentes_szam=sz2|mezo=forditas_hu	ܫܶܓܕܳܐ ܫܶܓܕܬܳܐ	2	0	, , , 	, […], […], 

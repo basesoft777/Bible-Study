@@ -1,13 +1,15 @@
 """kieses_csere.py — a kieses_igazolt.tsv helyeiből a beolvasztó „[…]” cseréi (DT-F241kibdca; F241 KI23.7).
 
-  python kieses_csere.py --gyoker <állapot> [--ki <mappa>]
-      csere/kieses_jel.tsv (Csere-TSV), csere/kieses_egytanu.tsv (a kapu zárt listája), csere/kieses_nyitva.tsv
+  python kieses_csere.py --gyoker <állapot> [--ki <mappa>] [--alap <a repóban álló commit>]
+      csere/kieses_jel.tsv (Csere-TSV), csere/kieses_egytanu.tsv (a kapu zárt listája), csere/kieses_nyitva.tsv,
+      csere/kieses_proba_meres.tsv (a régi alak mérése, kieses_proba_meres.py; listára csak a `hibas` sor kerül)
 Sorrend bármelyik állapoton: jelek.py → kieses.py → kieses_csere.py. Az elavult `cella_hash`-ű sor nyitva marad.
 
 Egy hely = a cella két szomszédos (nem arab, szír, etióp) szava közti rész. Az angol helyet a Sefaria-BDB ugyanazon
 szavak közti szövege méri: minden ott álló, a cellában se szóval, se „[…]” jellel nem fedett arab/szír/etióp szakasz egy jel;
 ha a jelek helye vagy száma nem egyértelmű, a hely nyitva. A magyar hely az angol párja tervét kapja (azonos írásjelsor és
 azonos héber/szám szomszéd, mindkét cellában ugyanannyiszor)."""
+import datetime
 import argparse
 import collections
 import functools
@@ -21,6 +23,7 @@ import sys
 import unicodedata
 
 sys.dont_write_bytecode = True
+import kieses_proba_meres as PM  # noqa: E402
 from kozos import szotarak  # noqa: E402
 
 if hasattr(sys.stdout, 'reconfigure'):
@@ -40,7 +43,7 @@ ALTOKEN = re.compile(r'\[…\]|' + TOKEN.pattern + r'|\S')
 CIMKE = re.compile(r'<[^>]*>')
 FEJ = ['tabla', 'kulcs', 'mezo', 'elofordulas', 'regi', 'uj', 'ok', 'tanuk', 'indok', 'proveniencia', 'regi_proba', 'cella_hash']
 LISTA_FEJ = ['tabla', 'kulcs', 'elofordulas', 'cella_hash', 'sefaria_fajl']
-NAP = '2026-12-24'
+NAP = datetime.date.today().isoformat()
 
 
 @functools.lru_cache(None)
@@ -291,6 +294,7 @@ def fo():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--gyoker', required=True)
     p.add_argument('--ki', default=os.path.join(ITT, 'csere'))
+    p.add_argument('--alap', help='a fejléc alap-commitja (alapesetben a --gyoker HEAD-je)')
     a = p.parse_args()
     archivum()
     C = {}
@@ -403,7 +407,10 @@ def fo():
                 nyit(r, 'már jelölt: a meglévő „[…]” fedi', teendo_nelkul)
         else:
             cellankent[t, k].append((i, terv, sorok))
-    commit = subprocess.run(['git', '-C', a.gyoker, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+    commit = subprocess.run(['git', '-C', a.gyoker, 'rev-parse', '--verify', (a.alap or 'HEAD') + '^{commit}'],
+                            capture_output=True, text=True, check=True).stdout.strip()
+    mert_cellak, hashek = PM.cellak_beolvas(a.gyoker)
+    mertek = []
     cserek, lista, irt, tobbszavas = [], [], [], []
     for (t, k), v in sorted(cellankent.items()):
         eredeti = szoveg = C[t, k]
@@ -424,11 +431,21 @@ def fo():
             strong = re.search(r'strong=(H\d+)', k).group(1)
             prov = 'scope=%s %s | forras=kieses_csere.py + Sefaria-BDB %s | elofordulas=%s | cella_sha1=%s | ts=%s' % (
                 strong, NYELV[t], terv['fajl'], elof, h, NAP)
-            cellae.append(dict(zip(FEJ, [t, k, 'forditas_hu' if t == FO else 'szoveg', elof, regi, uj, 'hivatkozas',
+            jelolt = dict(zip(FEJ, [t, k, 'forditas_hu' if t == FO else 'szoveg', elof, regi, uj, 'hivatkozas',
                                          'SEFARIA_BDB::%s::igazol::%s' % (terv['fajl'], terv['idezet']),
                                          'kiesett %s szó helyén „[…]” (DT-F241kibdca)' % '/'.join(
                                              sorted({r['iras'] for r in sorok})), prov,
-                                         '-', h])))
+                                         '-', h]))
+            # a régi alak mérése a kaputól és a fenti tervtől függetlenül; a sorait a PM.sorok adja (egy sorra egy mérés)
+            m = PM.mer_sor(jelolt, szoveg, mert_cellak, hashek, NAP)
+            mertek.append(m)
+            if m['eredmeny'] != 'hibas':
+                for r in sorok:
+                    nyit(r, 'régi próba %s: %s' % (m['eredmeny'], m['mit_mert']),
+                         teendo_nelkul if m['eredmeny'] == 'jo' else nyitva)
+                continue
+            jelolt['regi_proba'] = PM.proba_mezo(jelolt, '%s %s %s' % (strong, NYELV[t], elof))
+            cellae.append(jelolt)
             lista.append((t, k, elof, h, terv['fajl']))
             szoveg = szoveg[:b] + uj + szoveg[e:]
             cel = cel[:b] + uj + cel[e:]
@@ -453,6 +470,7 @@ def fo():
         irt = [r for r in irt if (r['tabla'], r['kulcs']) != (t, k)]
         cserek = [c for c in cserek if (c['tabla'], c['kulcs']) != (t, k)]
         lista = [x for x in lista if x[:2] != (t, k)]
+        mertek = [m for m in mertek if (m['tabla'], m['kulcs']) != (t, k) or m['eredmeny'] != 'hibas']
         tobbszavas = [x for x in tobbszavas if (FO if x[0] == 'magyar' else EN, x[1]) != (t, k)]
     os.makedirs(a.ki, exist_ok=True)
 
@@ -463,7 +481,9 @@ def fo():
             f.write(''.join('\t'.join(str(x) for x in s) + '\n' for s in sorok))
         return ut
 
-    ir('kieses_jel.tsv', ['F241-KI23.7 kiesésjel-cserék; alap-commit: %s; lánc: kieses' % commit,
+    assert len({m['sorkulcs'] for m in mertek}) == len(mertek), 'ismétlődő sorkulcs'
+    PM.ir(os.path.join(a.ki, 'kieses_proba_meres.tsv'), mertek)
+    ir('kieses_jel.tsv', ['F241-KI23.7 kiesésjel-cserék; alap-commit: %s; lánc: ki23_7k' % commit,
                           'proveniencia: scope=kieses_igazolt.tsv írható helyei | forras=kieses_csere.py | ts=%s' % NAP],
        FEJ, [[c[o] for o in FEJ] for c in cserek])
     ut = ir('kieses_egytanu.tsv', ['A kapu zárt listája: itt egy tanú (Sefaria) elég a „[…]” jelhez (DT-F241kibdca)',
@@ -480,6 +500,7 @@ def fo():
         len(cserek), sum(c['uj'].count(J) - c['regi'].count(J) for c in cserek), sum(c['tabla'] == EN for c in cserek),
         sum(c['tabla'] == FO for c in cserek)))
     print('többszavas írt hely: %d' % len(tobbszavas))
+    print('régi próba: %s' % sorted(collections.Counter((NYELV[m['tabla']], m['eredmeny']) for m in mertek).items()))
     for cim, lst in (('írható', [(NYELV[r['tabla']], r['iras']) for r in irt]), ('nyitott', [(x[0], x[1]) for x in nyitva]),
                      ('teendő nélkül', [(x[0], x[1]) for x in teendo_nelkul])):
         print(cim, sorted(collections.Counter(lst).items()))
