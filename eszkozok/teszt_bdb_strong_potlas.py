@@ -2,6 +2,9 @@
 """Tesztek: eszkozok/bdb_strong_potlas.py (F57, K4)."""
 import sys
 import os
+import hashlib
+import shutil
+import tempfile
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -111,6 +114,21 @@ def teszt_nyelv_kulonvalik():
     assert b.parosit_mag(bdb, un, jel)[0][4] == 'nincs_par'
 
 
+# F72 (N51; BDB_teljes_unabridged_README.md, „Arámi beemelés (F72)”): 164 arámi alias-sor a
+# BDB_strong_alias.tsv-ben, 6 szöveges pótlás a fő tábla végén
+F72_MARKER = 'bdb_aram_beemeles.py'
+F72_POTLAS = ('H1753', 'H3367', 'H3848', 'H6433', 'H7560', 'H8065')
+
+
+def alias_sorai():
+    """Az alias-tábla két forrása külön: (az --alias saját sorai, az F72 beemelés sorai)."""
+    sorok = _tsv(b.ALIAS)
+    sajat = [r for r in sorok if b.ALIAS_MARKER in r[6]]
+    f72 = [r for r in sorok if F72_MARKER in r[6]]
+    assert len(sajat) + len(f72) == len(sorok)
+    return sajat, f72
+
+
 def teszt_tabla_potolt_sorok():
     """A jóváhagyott párok sorai a táblában vannak, kulcsok egyediek, a fej H####. alakú."""
     tabla = b.tabla_beolvas()
@@ -120,13 +138,50 @@ def teszt_tabla_potolt_sorok():
     with open(b.TABLA, encoding='utf-8', newline='') as f:
         kulcsok = [l.split('\t')[0] for l in f.read().split('\n')[1:] if l]
     assert len(kulcsok) == len(set(kulcsok))
-    assert len(kulcsok) == 8090 + 3
+    assert len(kulcsok) == 8090 + 3 + 6  # F57: +3; F72: +6 arámi szöveges pótlás
+    assert kulcsok[-6:] == list(F72_POTLAS)
+
+
+def _m2_masolaton(atalakit=None):
+    """Az --m2 ír: csak az éles tábla ideiglenes másolatán futhat. Visszaad: (előtte, utána) bájtok."""
+    eles = b.TABLA
+    with open(eles, 'rb') as f:
+        eles_elotte = hashlib.sha256(f.read()).hexdigest()
+    with tempfile.TemporaryDirectory() as mappa:
+        masolat = os.path.join(mappa, 'BDB_teljes_unabridged.tsv')
+        shutil.copyfile(eles, masolat)
+        b.TABLA = masolat
+        try:
+            with open(masolat, 'rb') as f:
+                elotte = f.read()
+            if atalakit:
+                elotte = atalakit(elotte)
+                with open(masolat, 'wb') as f:
+                    f.write(elotte)
+            b.m2()
+            with open(masolat, 'rb') as f:
+                utana = f.read()
+        finally:
+            b.TABLA = eles
+    with open(eles, 'rb') as f:
+        assert hashlib.sha256(f.read()).hexdigest() == eles_elotte, 'az éles tábla változott'
+    return elotte, utana
 
 
 def teszt_m2_ujrafuttatas_nem_ir():
-    elotte = open(b.TABLA, 'rb').read()
-    b.m2()
-    assert open(b.TABLA, 'rb').read() == elotte
+    elotte, utana = _m2_masolaton()
+    assert utana == elotte
+
+
+def teszt_m2_hianyzo_sor_a_vegere_a_tobbi_helyben():
+    """Hiányzó pótolt sor a tábla végére kerül, minden más sor a helyén marad."""
+    def torol(bajtok):
+        return b'\n'.join(l for l in bajtok.split(b'\n') if l.split(b'\t')[0] != b'H4123')
+
+    elotte, utana = _m2_masolaton(torol)
+    assert utana.startswith(elotte)
+    uj = utana[len(elotte):].split(b'\n')
+    assert len(uj) == 2 and uj[0].startswith(b'H4123\t') and uj[1] == b''
 
 
 def _tsv(utvonal):
@@ -135,7 +190,7 @@ def _tsv(utvonal):
 
 
 def teszt_alias():
-    sorok = _tsv(b.ALIAS)
+    sorok, f72 = alias_sorai()
     d = {r[0]: r for r in sorok}
     assert d['H0136'][1] == 'H0113' and d['H0136'][2] == 'BDB125'
     assert d['H0341'][1] == 'H0340'
@@ -148,13 +203,24 @@ def teszt_alias():
         assert htop[r[1].split(',')[0]][0] == r[2], r[0]
         assert float(r[5]) >= b.HASONLOSAG_KUSZOB
     assert len(sorok) == 296
+    # az F72 sorai arámi duplikátumok: a BDB-szócikkük eltér a héber testvérsorétól, a küszöb 0,8 (N51)
+    assert len(f72) == 164
+    for r in f72:
+        assert r[3] == 'aram' and r[0] not in tabla and r[1] in tabla and r[0] not in d, r[0]
+        assert r[6].startswith('scope=') and 'ts=' in r[6]
+        assert float(r[5]) >= 0.8, r[0]
 
 
 def teszt_aramai_nem_kerul_aliasba():
-    """H0399 (BDB9297, arámi) testvére a héber H0398: nem alias, hanem elvetett, nyelv=aram."""
-    alias = {r[0] for r in _tsv(b.ALIAS)}
+    """H0399 (BDB9297, arámi) testvére a héber H0398: az --alias elveti (nyelv=aram); az F72
+    (N51) a mérés alapján alias-sorként emelte be."""
+    sajat, f72 = alias_sorai()
+    alias = {r[0] for r in sajat}
     elv = {r[0]: r for r in _tsv(b.ELVETETT)}
     assert 'H0399' not in alias
+    f72_d = {r[0]: r for r in f72}
+    assert f72_d['H0399'][1:4] == ['H0398', 'BDB9297', 'aram']
+    assert all(elv[k][2] == 'aram' for k in f72_d)
     assert elv['H0399'][2] == 'aram' and elv['H0399'][1] == 'BDB9297'
     assert elv['H0399'][5] == 'nem_ebbol_a_szocikkbol'
     # minden másodlagos címke pontosan egy listán áll
@@ -162,15 +228,17 @@ def teszt_aramai_nem_kerul_aliasba():
     assert len(alias) + len(elv) == 529
     # az aliasban az arámi szócikkek csak olyanok, amelyeknek a testvérsora is ugyanabból a szócikkből való
     bdb, htop = b.bdb_beolvas()
-    for r in _tsv(b.ALIAS):
+    for r in sajat:
         if r[3] == 'aram':
             assert htop[r[1].split(',')[0]][0] == r[2]
 
 
 def teszt_szoveg_az_elejen_szabaly():
     """DT-F57f: H3292 -> H6130 alias (a testvérsor a saját szócikke után további szócikket is tartalmaz),
-    H3606 -> H6903 elvetett (a testvérsor más szócikk)."""
-    alias = {r[0]: r for r in _tsv(b.ALIAS)}
+    H3606 -> H6903 elvetett (a testvérsor más szócikk); az F72 a H3606-ot a H3605 sorára vette fel."""
+    sajat, f72 = alias_sorai()
+    alias = {r[0]: r for r in sajat}
+    assert {r[0]: r[1] for r in f72}['H3606'] == 'H3605'
     elv = {r[0]: r for r in _tsv(b.ELVETETT)}
     assert alias['H3292'][1] == 'H6130' and float(alias['H3292'][5]) >= 0.9
     assert 'H3606' not in alias
@@ -183,8 +251,9 @@ def teszt_szoveg_az_elejen_szabaly():
 
 
 def teszt_f57g_latin_szoveg_heber_szorend():
-    """DT-F57g: H3347 -> H4169 alias (a héber szórend-eltérés ellenére), H3606 -> H6903 elvetett."""
-    alias = {r[0]: r for r in _tsv(b.ALIAS)}
+    """DT-F57g: H3347 -> H4169 alias (a héber szórend-eltérés ellenére), H3606 -> H6903 elvetett
+    (az F72 a H3606-ot külön, a H3605 sorára vette fel)."""
+    alias = {r[0]: r for r in alias_sorai()[0]}
     elv = {r[0]: r for r in _tsv(b.ELVETETT)}
     assert alias['H3347'][1] == 'H4169' and float(alias['H3347'][5]) >= 0.9
     assert 'H3606' not in alias and elv['H3606'][5] == 'a_testversor_mas_szocikk'
