@@ -10,7 +10,7 @@ listatábla bájtra a lista `alap=` commitjában álló legyen, a két javítót
 foltok EGYÜTT alkalmazhatók (egy bemenetben: az egymást átfedő foltok is kibuknak; alkalmazás mind vagy semmi). A
 kimenet determinisztikus (a futás idejét semmi nem írja be).
 
-A foltok az 1. lépés: a `folt/a_tanuk.patch` nélkül a beolvasztó a 257 LSJ- és a 89 LXX-cserét (346) mind
+A foltok az 1. lépés: a `folt/a_tanuk.patch` nélkül a beolvasztó a 256 LSJ- és a 89 LXX-cserét (345) mind
 `tanu_ismeretlen` okkal utasítja el; az előfeltétel-ellenőrzés név szerint megköveteli.
 
 Lépések: 1. foltok · 2. LSJ-csere (közös beolvasztó) · 3. LSJ-kiürítés (saját sornapló) · 4. a módosuló javítósorok

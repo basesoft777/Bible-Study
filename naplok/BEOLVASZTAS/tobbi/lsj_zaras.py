@@ -15,7 +15,9 @@ ELLENTMOND = {'G0471', 'G0925', 'G1452', 'G2082', 'G2277', 'G3391', 'G4275', 'G4
               'G2046', 'G2442', 'G4483', 'G4833', 'G5315'}
 # a gazda ítélete (manual, KI23.3): névvel nyitott sor, a régi cella marad
 KEZI_NYITOTT = {'G3501': 'a régi cella a νέος és a νεώτερος Perseus-szócikkét is hordozza (mért: a régi szöveg 100%-a megvan a két '
-                        'szócikkben, eng14#n70364 + eng14#n70613); a csere a νεώτερος szócikkét elvenné, ezért a régi cella marad'}
+                        'szócikkben, eng14#n70364 + eng14#n70613); a csere a νεώτερος szócikkét elvenné, ezért a régi cella marad',
+                'G1857': 'a régi cella ugyanaz a szócikk (ἐξωτέρω), csak a modul torz címszava (ἐξωìτερος) áll előtte; a régi szöveg '
+                         'próbája nem hibás, ezért a régi cella marad'}
 regi = {r['strong']: r for r in tabla('lsj_regi_alak.tsv')}
 vak = {r['strong']: r for r in tabla('lsj_vak_itelet.tsv') if not r['csoport'].startswith('ep_')}
 ki = []

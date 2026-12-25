@@ -67,9 +67,10 @@ MERES_DIR = 'naplok/MINOSEG_meres'
 NAPLO_DIR = 'naplok/BEOLVASZTAS'
 # a beolvasztó tiltólistája (`atemelt.py` TILTO, TILTO_OSZLOPOK): elvetett cserék, nem napló
 TILTO_NEV, TILTO_FEJ = 'elutasitott_cserek.tsv', {'tabla', 'kulcs', 'mezo', 'regi', 'uj', 'ok', 'forras'}
-# a `tobbi` lánc beolvasztó-bemeneti listái: naplóalakúak, de nem naplók; csak a pontos, teljes relatív útvonal számít
+# a `tobbi` lánc beolvasztó-bemeneti listái és a régi alak mérési táblája: naplóalakúak, de nem naplók; csak a pontos, teljes relatív útvonal számít
 BEMENETI_LISTAK = frozenset('naplok/BEOLVASZTAS/tobbi/%s' % n for n in (
-    'lsj_csere.tsv', 'lsj_csere_irhato.tsv', 'lsj_potszoveg_csere.tsv', 'lxx_csere.tsv', 'lxx_csere_irhato.tsv'))
+    'lsj_csere.tsv', 'lsj_csere_irhato.tsv', 'lsj_potszoveg_csere.tsv', 'lxx_csere.tsv', 'lxx_csere_irhato.tsv',
+    'regi_proba_meres.tsv'))
 ADAT_DIROK = ('adat', 'konkordancia')
 MINTA_MERET = 150
 # Az `adat/` mért (szótári) táblái; a `konkordancia/` egésze mért.

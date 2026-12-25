@@ -30,6 +30,13 @@ class RegiProba(unittest.TestCase):
         azon, tarolt, szamol = self.sorok[0]
         self.assertEqual(RP.vizsgal([(azon, tarolt + ' x', szamol)])[0], [azon])
 
+    def test_a_meresi_tabla_a_listabol_all_elo(self):
+        with open(os.path.join(RP.GY, *RP.MERES.split('/')), encoding='utf-8', newline='') as f:
+            self.assertEqual(f.read(), RP.meres_szoveg())
+
+    def test_minden_kezi_itelet_hasznalt(self):
+        self.assertEqual(set(RP.iteletek()), {a for a, t, _ in self.sorok if '::kezi: ' in t})
+
     def test_hiba_nelkuli_sor_megall(self):
         szoveg = 'ἀβαρής, ές, without weight, light, Arist.'
         with self.assertRaises(RP.RegiProbaHiba) as h:

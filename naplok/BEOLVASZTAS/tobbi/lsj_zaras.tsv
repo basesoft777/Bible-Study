@@ -338,7 +338,7 @@ G1837	perseus_csere	gepi_lemma_egyezes	irhato	mért tanú; a régi cella pótsz�
 G1842	perseus_csere	kezi_lemma_valtozat	irhato	minden sora vakon megítélve, ez a sor jó (a szerkesztő, 2026-12-23: „Igen, elég”)
 G1843	perseus_csere	gepi_lemma_egyezes	irhato	mért tanú; a régi cella pótszöveg
 G1853	perseus_csere	gepi_lemma_egyezes	irhato	mért tanú; a régi cella pótszöveg
-G1857	perseus_szulo	dontes_szulo	irhato	minden sora vakon megítélve, ez a sor jó (a szerkesztő, 2026-12-23: „Igen, elég”)
+G1857	perseus_szulo	dontes_szulo	nyitott	a régi cella ugyanaz a szócikk (ἐξωτέρω), csak a modul torz címszava (ἐξωìτερος) áll előtte; a régi szöveg próbája nem hibás, ezért a régi cella marad
 G1865	perseus_csere	dontes_pontos	irhato	minden sora vakon megítélve, ez a sor jó (a szerkesztő, 2026-12-23: „Igen, elég”)
 G1866	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”
 G1876	nincs_szocikk	-	uritheto	csak helykitöltő; a szerkesztő, 2026-12-23: „Igen, törölhető”

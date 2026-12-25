@@ -2,22 +2,26 @@
 # -*- coding: utf-8 -*-
 """KI23.3: a `regi_proba` mező soronkénti, valódi mérése a beadandó LSJ- és LXX-cserékhez.
 
-    python naplok/BEOLVASZTAS/tobbi/regi_proba.py [--ellenoriz]
+    python naplok/BEOLVASZTAS/tobbi/regi_proba.py [--ir | --ellenoriz]
 
-A mező alakját a beolvasztó köti (`beolvaszt.proba_bont`): görög sornál a harmadik rész `nem_keresheto: <miért>`, a mérés
-a `<miért>` szövegében és a helyek mezőben áll.
+A mező alakja (kapitányi döntés, 2026-12-25; a beolvasztó görög sornál csak a `nem_keresheto` részt fogadja el):
+  gépi mérés:    hibas::<hely>::nem_keresheto: merve: naplok/BEOLVASZTAS/tobbi/regi_proba_meres.tsv#<sorkulcs>
+  kézi ítélet:   nem_eldontheto::<hely>::nem_keresheto: <a mérés>::kezi: <ki> | <dátum> | <miért>
+A mérési táblát (`sorkulcs tabla kulcs mezo regi uj mit_mert eredmeny proveniencia`) az `--ir` írja a két beadandó listából,
+csak a gépi mérésű sorokkal. A kézi ítéletek: `regi_proba_itelet.tsv`.
 
 LSJ (a régi cellából és az új szövegből számolva; a szülőszócikk-jelzés nem számít):
   (a) az egész cella modul-sablon (`szaraz_proba.sablon`): a sablon neve és a cella eleje;
   (b) a cella egy részében sablon- vagy Strong-mondat áll: az idézett részlet;
   (c) mindig: a fedettség két iránya (m: régi az újban, p: új a régiben; a görög váz és az angol szavak minimuma) és a régi
       cella első görög szava;
-  (d) ha a gép sem (a), sem (b) hibát nem mutat: a vak ítélő jele (`lsj_vak_itelet.tsv`, `lsj_regi_alak.tsv`), kimondva,
-      hogy nem gépi. Ha ez sincs, a futás névvel megáll.
+  (d) gépi `hibas`: (a), (b), vagy m és p is 0,5 alatt van (más szócikk; a `szaraz_proba.py` előre rögzített 5. szabálya).
+      Minden más sorhoz kézi ítélet kell; ha nincs, a futás névvel megáll.
 LXX: a token versében az LXX_OS hányszor adja az új és a régi Strongot, és a régi Strong ezen az alakon hányszor áll a
 TAGNT-ben. Csak akkor `hibas`, ha a régi 0 és az új legalább 1; különben megáll.
 
-`--ellenoriz`: a tárolt `lsj_csere_irhato.tsv` és `lxx_csere_irhato.tsv` mezőjét újraszámolja; eltérésnél 1-es kód.
+`--ellenoriz`: a tárolt `lsj_csere_irhato.tsv` és `lxx_csere_irhato.tsv` mezőjét és a mérési táblát újraszámolja;
+eltérésnél 1-es kód.
 Beírt fán a régi cella a lista `regi` mezőjéből jön. Csak olvas. TSV-olvasás split('\t').
 """
 import argparse
@@ -39,7 +43,9 @@ from lsj_vak_minta import tabla, J  # noqa: E402
 
 SABLONNEV = {'nev_helyorzo': 'a modul név-helyőrzője', 'no_definition': 'a modul „no Definition found” sablonja',
              'strong_mondat': 'Strong-mondat'}
-VAK = {'mas': 'más szó szócikke', 'vegyes': 'idegen szöveggel kevert'}
+MERES = 'naplok/BEOLVASZTAS/tobbi/regi_proba_meres.tsv'
+ITELET = 'regi_proba_itelet.tsv'
+MERES_FEJ = ('sorkulcs', 'tabla', 'kulcs', 'mezo', 'regi', 'uj', 'mit_mert', 'eredmeny', 'proveniencia')
 _JELZES = re.compile(r'^Az LSJ-ben önálló szócikke nincs; .*?tárgyalja\. ')
 _GOROG = re.compile('[\u0370-\u03ff\u1f00-\u1fff]')
 _CACHE = {}
@@ -66,11 +72,14 @@ def vag(s, n):
     return s
 
 
-def vak_adat():
-    if 'vak' not in _CACHE:
-        _CACHE['vak'] = ({r['strong']: r for r in tabla('lsj_vak_itelet.tsv') if r['masik_fajta'] == 'modul'},
-                         {r['strong']: r for r in tabla('lsj_regi_alak.tsv')})
-    return _CACHE['vak']
+def iteletek():
+    if 'itelet' not in _CACHE:
+        _CACHE['itelet'] = {r['strong']: r for r in tabla(ITELET)}
+    return _CACHE['itelet']
+
+
+def mert_mezo(helyek, sorkulcs):
+    return 'hibas::%s::nem_keresheto: merve: %s#%s' % (helyek, MERES, sorkulcs)
 
 
 def reszlet(regi):
@@ -82,14 +91,15 @@ def reszlet(regi):
     m = re.search(r'\bG\d{1,4}\b', regi)
     if not m:
         return None
-    eleje = max(regi.rfind('. ', 0, m.start()) + 2, m.start() - 80, 0)
+    pont = regi.rfind('. ', 0, m.start())
+    eleje = max(pont + 2 if pont >= 0 else 0, m.start() - 80)
     vege = regi.find('.', m.end())
     vege = len(regi) if vege < 0 else vege
     return 'strong_mondat', vag(regi[eleje:min(vege, m.end() + 60)], 140)
 
 
-def lsj_mezo(strong, regi, uj):
-    """(kategória, a `regi_proba` mező értéke)."""
+def lsj_meres(strong, regi, uj):
+    """(kategória, a mérés egy mondatban)."""
     a, b = P.Elemzett(regi), P.Elemzett(_JELZES.sub('', uj))
     m = min(P.gorog_fed(a, b), P.angol_fed(a, b))
     p = min(P.gorog_fed(b, a), P.angol_fed(b, a))
@@ -106,20 +116,23 @@ def lsj_mezo(strong, regi, uj):
     elso = next((w for w in regi.split() if _GOROG.search(w)), '').strip(',.;:()[]')
     reszek.append('a régi cella első görög szava: %s' % (elso or 'nincs'))
     if not sab and not res:
-        vak, ra = vak_adat()
-        v, r = vak.get(strong), ra.get(strong)
-        if v and v['masik_itelet'] in VAK:
-            kat = 'vak_' + v['masik_itelet']
-            reszek.append('nem gépi: a vak ítélő szerint a régi szöveg %s (claude-opus-5-6, 2026-12-23; lsj_vak_itelet.tsv)'
-                          % VAK[v['masik_itelet']])
-        elif r and r['eredmeny'] == 'regi_vegyes_gepi':
-            kat = 'vak_regi_vegyes_gepi'
-            reszek.append('a vak ítélő a régi elejét jónak látta, de az új teljes szövege benne van a régiben, és a régiben '
-                          'más is áll (lsj_regi_alak.tsv: regi_vegyes_gepi)')
-        else:
-            raise RegiProbaHiba('%s: a régi cellában sem gépi, sem vak ítélet szerinti hiba nincs' % strong)
-    return kat, 'hibas::Strong_padded=%s::nem_keresheto: %s' % (
-        strong, tiszta('görög szócikk, héber szó nem változik; mérés: ' + ', '.join(reszek)))
+        kat = 'mas_szocikk' if m < 0.5 and p < 0.5 else 'kezi'
+        if kat == 'mas_szocikk':
+            reszek.append('a két arány 0,5 alatt: a régi cella más szócikk szövege')
+    return kat, tiszta('a régi cella és az új Perseus-szócikk összevetése: ' + ', '.join(reszek))
+
+
+def lsj_mezo(strong, regi, uj):
+    """(kategória, a `regi_proba` mező értéke)."""
+    kat, mit = lsj_meres(strong, regi, uj)
+    hely = 'Strong_padded=' + strong
+    if kat != 'kezi':
+        return kat, mert_mezo(hely, 'lsj-' + strong)
+    k = iteletek().get(strong)
+    if k is None:
+        raise RegiProbaHiba('%s: a régi cellában gépi hiba nincs, és kézi ítélet sincs' % strong)
+    return kat, 'nem_eldontheto::%s::nem_keresheto: görög szócikk, héber szó nem változik; %s::kezi: %s | %s | %s' % (
+        hely, mit, k['ki'], k['datum'], tiszta(k['miert']))
 
 
 def lxx_indexek():
@@ -135,8 +148,8 @@ def lxx_indexek():
     return _CACHE['lxx']
 
 
-def lxx_mezo(r):
-    """(kategória, a `regi_proba` mező értéke) egy `lxx_kiserolap.tsv` sorra."""
+def lxx_meres(r):
+    """(kategória, a mérés egy mondatban, a megnézett helyek) egy `lxx_kiserolap.tsv` sorra."""
     ix, tagnt = lxx_indexek()
     helyek = [v for v in r['karoli'].split(';') if v]
     db = collections.Counter()
@@ -148,12 +161,36 @@ def lxx_mezo(r):
         raise RegiProbaHiba('%s: az LXX_OS a versben a régi %s Strongot %d-szor, az új %s Strongot %d-szor adja'
                             % (r['xml_id'], r['regi'], regi, r['uj'], uj))
     t = tagnt[(r['alak_norm'], r['regi'])]
-    return ('lxx_tagnt_regi_van' if t else 'lxx_tagnt_regi_nincs'), \
-        'hibas::%s::nem_keresheto: %s' % (
-            '; '.join(helyek), tiszta('görög Strong-szám cseréje, héber szó nem változik; mérés: az LXX_OS a token versében '
-                                      'ezen az alakon (%s) az új %s Strongot %d-szor, a régi %s Strongot %d-szor adja; a régi '
-                                      'Strong ezen az alakon a TAGNT-ben %d-szor áll'
-                                      % (r['alak_norm'], r['uj'], uj, r['regi'], regi, t)))
+    return ('lxx_tagnt_regi_van' if t else 'lxx_tagnt_regi_nincs',
+            tiszta('az LXX_OS a token versében ezen az alakon (%s) az új %s Strongot %d-szor, a régi %s Strongot %d-szor adja; '
+                   'a régi Strong ezen az alakon a TAGNT-ben %d-szor áll'
+                   % (r['alak_norm'], r['uj'], uj, r['regi'], regi, t)), '; '.join(helyek))
+
+
+def lxx_mezo(r):
+    """(kategória, a `regi_proba` mező értéke) egy `lxx_kiserolap.tsv` sorra."""
+    kat, _mit, helyek = lxx_meres(r)
+    return kat, mert_mezo(helyek, 'lxx-' + r['xml_id'])
+
+
+def meres_szoveg():
+    """A mérési tábla teljes szövege a két beadandó listából (a kézi ítéletű sorok nélkül)."""
+    ki = []
+    for r in tabla('lsj_csere_irhato.tsv'):
+        s = r['kulcs'].partition('=')[2]
+        kat, mit = lsj_meres(s, r['regi'], r['uj'])
+        if kat != 'kezi':
+            ki.append(('lsj-' + s, r, mit, 'scope=%s | forras=%s × lsj_perseus_eredmeny.tsv (regi_proba.py) | ts=2026-12-25'
+                       % (r['kulcs'], r['tabla'])))
+    kis = {r['xml_id']: r for r in tabla('lxx_kiserolap.tsv')}
+    for r in tabla('lxx_csere_irhato.tsv'):
+        x = r['kulcs'].partition('=')[2]
+        ki.append(('lxx-' + x, r, lxx_meres(kis[x])[1], 'scope=%s | forras=konkordancia/LXX_OS/*.tsv × '
+                   'konkordancia/TAGNT_kivonat.tsv (regi_proba.py) | ts=2026-12-25' % r['kulcs']))
+    sorok = [(k, r['tabla'], r['kulcs'], r['mezo'], r['regi'], r['uj'], mit, 'hibas', prov) for k, r, mit, prov in ki]
+    return ('# GENERÁLT: naplok/BEOLVASZTAS/tobbi/regi_proba.py --ir | scope=a beadandó LSJ- és LXX-cserék gépi mérésű sorai | '
+            'forras=lsj_csere_irhato.tsv + lxx_csere_irhato.tsv | ts=2026-12-25\n'
+            + '\n'.join('\t'.join(x) for x in [MERES_FEJ] + sorok) + '\n')
 
 
 def tarolt_sorok():
@@ -185,20 +222,31 @@ def vizsgal(sorok):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('--ellenoriz', action='store_true')
+    mod = ap.add_mutually_exclusive_group()
+    mod.add_argument('--ellenoriz', action='store_true')
+    mod.add_argument('--ir', action='store_true')
     a = ap.parse_args(argv)
     try:
         sorok = tarolt_sorok()
         elter, db = vizsgal(sorok)
+        felesleg = sorted(set(iteletek()) - {azon for azon, t, _ in sorok if '::kezi: ' in t})
+        meres = meres_szoveg()
     except RegiProbaHiba as e:
         print('HIBA: %s' % e, file=sys.stderr)
         return 1
     print('regi_proba: %d sor; kategóriák:' % len(sorok))
     for k, n in sorted(db.items()):
         print('  %4d %s' % (n, k))
+    ut = os.path.join(GY, *MERES.split('/'))
+    if a.ir:
+        with open(ut, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(meres)
     if a.ellenoriz:
-        print('eltérő mező: %d%s' % (len(elter), ': ' + ' '.join(elter[:20]) if elter else ''))
-        return 1 if elter else 0
+        with open(ut, encoding='utf-8', newline='') as f:
+            mas = f.read() != meres
+        print('eltérő mező: %d%s; a mérési tábla %s; fölösleges kézi ítélet: %s' % (
+            len(elter), ': ' + ' '.join(elter[:20]) if elter else '', 'ELTÉR' if mas else 'azonos', ' '.join(felesleg) or 'nincs'))
+        return 1 if elter or mas or felesleg else 0
     return 0
 
 

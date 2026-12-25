@@ -6,7 +6,7 @@
 
 Mindkét fát külön folyamat olvassa (`--kinyer MAPPA`), a saját `eszkozok/` moduljaival. Mért réteg (romlás = a megjelenített
 szöveg vagy lista változik, kivéve a név szerint kimondott várt változást):
-  lsj_olvaso    az olvasó LSJ-blokkja a 903 érintett Strongra (`azonossag/meres.py`, `blokkok._r_lsj`)
+  lsj_olvaso    az olvasó LSJ-blokkja a 902 érintett Strongra (`azonossag/meres.py`, `blokkok._r_lsj`)
   lsj_tabla     a `pardes.db` `lsj` táblája (`lsj_forras_javit.alkalmaz`), minden sor
   lsj_jelzes    a javítótábla típusa, jelzése és szövege (a lapgen szülő-jelzése)
   lsj_nyers     a nyers cellát olvasók: `szo_eredet.lsj_fej_zarojel`, `lexikon_general.lsj_csonk` (ismert változás)
@@ -77,7 +77,7 @@ def valtozo_sorok():
 
 
 def strongok():
-    """A 903 érintett LSJ-Strong (257 csere, 646 kiürítés) a listákból (a kinyerő saját fájából független)."""
+    """A 902 érintett LSJ-Strong (256 csere, 646 kiürítés) a listákból (a kinyerő saját fájából független)."""
     ki = []
     for nev in ('lsj_csere_irhato.tsv', 'lsj_potszoveg_csere.tsv'):
         with open(os.path.join(ITT, nev), encoding='utf-8') as f:
