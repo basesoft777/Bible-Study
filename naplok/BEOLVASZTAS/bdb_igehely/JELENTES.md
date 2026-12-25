@@ -116,9 +116,27 @@ Teljes névsor soronként: `lap_erintett.tsv` és `lap_nyitott.tsv`. Zárójelbe
 - piros: `teszt_bdb_zaras.py`, 6 tétel; ugyanez a 6 az alapon is bukik, az új sor–kapu bukások okonként az 1a. pontban.
 - A folt a beírás utáni állapot várt értékeit írja: beírás nélkül a `teszt_bont.py` 4 tétele bukik vele, ezért a beírással egy commitban megy be.
 
-**A foltok a gyűjtőág `df536849d` fején** is illenek, sorban, mind az öt.
+**A foltok a gyűjtőág `5e3e1f92e` fején** is illenek, sorban, mind az öt.
 
-**Zárólista:** az első teljes futás (`46d5fdce7`) egy saját hibát talált (E49: a H8415/9 igazított javítósora ok nélkül), ez javítva; a megismételt futás erre a commitra megy, a besorolás külön commitban kerül ide.
+**Zárólista, a javított eszközzel** (gyűjtőág `5e3e1f92e`, az eszköz változtatás nélkül, saját klónokkal; mért commit `1f97e4046`; az első futás a `46d5fdce7`-en tételenként ugyanezt adta): összesítő BUKOTT, 84 átment, 25 bukott, 4 gyanú. A foltok a gyűjtőág mai fején mind illenek, 0 elutasított sor, az utómérés mindkét módja RENDBEN, a szál összevetője 0 romlott hely.
+
+| bukott tétel | kié | ok |
+|---|---|---|
+| 17 tesztfájl: `teszt_adatmero`, `teszt_szakasz_bemenet`, `teszt_illesztes`, `teszt_olvaso_pilot`, `teszt_angol_javitott`, `teszt_bdb_vers_jelentes`, `teszt_olvaso_szerver`, `teszt_sebesseg`, `teszt_tervor`, `teszt_bdb_adatblokk`, `teszt_f212_cs3`, `teszt_futtat`, `teszt_general_ellenorzo`, `teszt_glossza_api_koteg`, `teszt_kesz_lap_hamart`, `teszt_lektor_kerdesek`, `thayer_jelolt/teszt_lanc` | örökölt | az eszköz szerint az alapon pontosan ugyanez bukik |
+| `teszt_bdb_zaras.py` | örökölt, a listáé 216 új sorral | 1a. pont: a javított magyart a javítatlan nyers forráshoz méri |
+| `teszt_elszamolas.py` | örökölt, a listáé 57 + 54 új sorral | az eszköz nem tudta bizonyítani (levágott lista); teljes listával mérve: 57 új mellékfájl nincs besorolva (40 a `bdb_igehely`, 17 a `bdb_jel` mappából), és 54 tárolt sor a törölt vagy igazított javítósorra mutat. Eltűnt hiba nincs. A beírás után a közös nyilvántartás frissítendő |
+| `thayer/teszt_valtozaslista.py` | örökölt | a Thayer-lista a `szotar_hu_javitas.tsv` sorait sorszámmal azonosítja; az alapon is elavult (a 294. sornál áll meg), a mi foltunk 40 sort töröl, ezért a 883.-nál áll meg |
+| hu_illeszt: csak a lista szakaszain változhat (33 307 jelzés) | az eszközé | minden szövegváltozás (3265 szakasz) betűre visszavezethető a lista cseréire; a többi csak a `ts=` napja, a szülőcella hash-e vagy az eltolás. Két ok: a `bdb_igehely` lépése `{ts}`-t ad `{hu_ts}` helyett, és a `teljes` cella cseréjét az eszköz nem köti a szakaszaihoz (80 szakasz) |
+| beépített BDB-összevetés (50 szócikk) | az eszközé | soronként azonos a korábbi futással, amelynek mind az 50 tételét egyenként megítéltük (`zaro/osszevet_itelet.tsv`): 37 jó változás, 13-ban a kihagyásjel hiánya volt a hiba, az azóta javítva; az eszköz a héber számozásra váltást és a kihagyásjelet romlásnak látja |
+| négy szám (216 sor) | örökölt és mérési korlát | a korábbi 217 sorból egy eltűnt (H8178), új nincs; okok: `pirosak/pirosak.tsv`, `pirosak_10098.tsv` |
+| minőségőr | örökölt, illetve az eszközé | M2 3 és M4 7 tétel az alapon is áll. M5 8413 kulcs: 7876 új szópár, ebből 7866 korábban soronként „jó” ítéletű, 7 alaphiba (`pirosak/minoseg_kulonbseg.tsv`), 3 már az alapon is állt (az őr cellánként legfeljebb három párt ír ki: H3383/2, H4210/2, H8064/7) |
+| gyors kapu, F244 | örökölt | a `naplok/F241_KI23_18_jelentes.md` két sora (`zaro/gyors_kapu.md`) |
+| gyors kapu, E16, E56 | örökölt, illetve a hívásé | E16: üres PR-cím; E56: a lapszintű mérés a beírás után újramérendő |
+| gyors kapu, E49 | a listáé volt, **javítva**, a `1f97e4046`-on már nincs meg | a H8415/9 igazított javítósora ok nélkül állt; a folt most a `szotari_jel` okhoz köti, és a törölt 40 javítósor árva kötését is kiveszi; a kapu függvényével újramérve 0 találat |
+
+Az E9 (a kérdőívek 20 sora) már 0. **Gyanúlisták:** 99 összetapadás, 351 próbahely, 6 kettőzött könyvnév, 32 tanúidézet: soronként azonosak a korábban átnézettekkel, új nincs.
+
+**Az A és a B listának:** a mi foltunk 40 sort töröl a `szotar_hu_javitas.tsv`-ből (a 848. sortól lefelé), ezért aki sorszámmal hivatkozik rá, annak a C lista előtt kell mérnie.
 
 **Kiadás utáni tételek:** (1) az `eredet` pótlása a beolvasztó javításával (`eredet_kovetendo` csak akkor ír, ha az oszlop az alapban még nincs meg); a már `javitott:` jelű 2459 átírt szakasz sem kap új osztályt, és a `szorend`, `igehely`, `betucsere` név hiányzik a `SEMA.md` `eredet`-listájából. (2) H6471 8. szakasz (4. pont).
 

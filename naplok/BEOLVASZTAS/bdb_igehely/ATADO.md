@@ -7,9 +7,10 @@
 - Éles táblába írás nincs, lapgenerálás nincs, merge nincs. Nehéz futás: `python3 eszkozok/gepsor.py futtat --leiras "…" -- …`. Lemez: 4 GB szabad hely alá ne menj.
 
 ## Hol tart a KI23.5 (2026-12-25, este; a harmadik gazda)
-**A kapitány címe: `local_7b063427-4874-440a-8be4-dee90bf95ba4`.** Döntések: `KI23_5_dontesek.md`, az utolsó szakasz a legfrissebb.
+**A kapitány címe: `local_647ca963-b830-4e8a-84c8-3b6ddc8dfc5c`.** Döntések: `KI23_5_dontesek.md`, az utolsó szakasz a legfrissebb.
 - **Kész:** a lista (10 062 csere; ítéletek: `JELENTES.md` 1a.), a tesztfolt, `kieg_m2.tsv`, E9, a H5462 döntéssora (`DT-F241kibdcd`), próbabeírás 0 elutasítottal. Nyitott kérdés nincs.
-- **Hátra:** a teljes zárólista besorolása (`JELENTES.md` 6.), „KÉSZ (241 KI23.5)”, a kapitány független ellenőre; utána a KI23.7. A `teszt_gerinc.patch` (KI23.7) a `tesztek_varthato.patch` után nem illik (`teszt_szotari_gerinc.py:1014`, H1802): a KI23.7 elején rendezendő.
+- **A KI23.5 kész:** a zárólista a `1f97e4046`-on futott, minden bukás besorolva (`JELENTES.md` 6.); a független Opus-ellenőrt a kapitány indítja. **Hátra:** az ellenőr leletei, majd a KI23.7 5–6. pontja a kapitány jelére (`~/wt-f241-ki23-7`). A `teszt_gerinc.patch` (KI23.7) a `tesztek_varthato.patch` után nem illik (`teszt_szotari_gerinc.py:1014`, H1802): a KI23.7 elején rendezendő.
+- A valódi beírás után közös teendő: az elszámolás nyilvántartása (57 mellékfájl, 54 tárolt sor), a lapszintű hibaszám újramérése (E56).
 - Az `eredet_lepes.py` most nem fut: kiadás utáni tétel a beolvasztó javításával.
 - Eszközök (`~/.pardes/ki23_5/gazda3/`): `fut.sh` (próba és tesztek; `proba.py --eredet` a lépéssel), `zaro.sh` (a gyűjtőág zárólista-eszköze változtatás nélkül, saját klónokkal, kb. 7 GB), `folt_szam.py` (a cseresorszámok átírása a tesztfoltban, ha a lista változik), `jelentes.py fut.txt lead.txt`. Környezet: `~/.pardes/ki23_5/utod2/env.sh`.
 - A `vak_minta.py` újrafuttatása felülírná a kérdőívek `> ` jeleit. A H6471 8. szakasza névvel nyitott, kiadás utánra.
