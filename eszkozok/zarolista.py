@@ -72,7 +72,7 @@ BEOLVASZT = 'eszkozok/beolvaszto/beolvaszt.py'
 # A szálak eltérő fájlneveit és menetét csak ez a tábla ismeri. `listak`: (fájl a mappában, a naplója lánca, fajta): `csere` a közös
 # beolvasztó TSV-je, `kiurites` ugyanez saját sornaplóval (tanú és régi próba nélkül), `sorlista` a `sornaplo.py` sorlistája.
 # `lepesek`: a próbamásolat felépítése sorban (`_lep`); a `folt_ha_van` hiányzó foltnál kimarad (a hibás folt ott is megállít), a
-# `sajat_folt` kötelező, de a láncot öröklő (`lanc`) lánc kihagyja, a `{hu_ts}` a `bdb_szakasz_hu.tsv` fejlécének `--ts` napja. `olvaso`: a szál összevetője; `{proba}`, `{elotte}` (az alap fája), `{alap}`,
+# `{hu_ts}` a `bdb_szakasz_hu.tsv` fejlécének `--ts` napja. `olvaso`: a szál összevetője; `{proba}`, `{elotte}` (az alap fája), `{alap}`,
 # `{ki}` helyettesítve; 'BDB' a beépített burkoló. `negy_szam`: a mérendő naplók lánca, a lista mindegyike. `nyitott`: (fájl, fajta).
 LANCOK = {
     'tobbi': {
@@ -114,7 +114,7 @@ LANCOK = {
         'listak': [('csere/ki23_5.tsv', 'bdb_igehely', 'csere')],
         'lepesek': [('kod', 'origin/claude/f241-ki23-18-bdb-kod'), ('folt', 'folt/tilto_lekerult.patch'),
                     ('folt', 'folt/mert_tanuk.patch'), ('folt', 'folt/beolvaszt_egyenkent.patch'),
-                    ('sajat_folt', 'folt/tesztek_varthato.patch'),     # a `bdb_jel` nem örökli: a `teszt_gerinc.patch` nem illene rá
+                    ('folt', 'folt/tesztek_varthato.patch'),     # a `bdb_jel` is örökli: a ráillő `teszt_gerinc.patch` a KI23.7 dolga
                     ('beolvaszt', 'csere/ki23_5.tsv', 'bdb_igehely'),
                     ('parancs', ['eszkozok/bdb_jelolt/hu_illeszt.py', '--ts', '{ts}']),
                     ('folt', 'folt/szotar_hu_javitas.patch'),
@@ -275,6 +275,7 @@ class Kor:
     def __init__(self, repo, lanc, leiras, ref, alap, munka):
         self.repo, self.lanc, self.leiras, self.ref, self.alap, self.munka = repo, lanc, leiras, ref, alap, munka
         self.proba, self.hiba, self.naplok = None, 'a próbamásolat nem készült el', []
+        self.gyujto_fej, self.hu_irt, self.hu_baj = None, set(), []
         self._elotte, self._zar, self.alap_tesztek = None, threading.Lock(), {}
 
     def rel(self, fajl):
@@ -302,6 +303,44 @@ def tetel_fa(k, ref_adott, beirt):
     return Tetel(nev, BUKOTT if jelek else ATMENT, 'a beírás már az ágon van' if beirt and not jelek else '', tuple(jelek))
 
 
+def folt_lepesek(leiras, fajtak=('kod', 'folt', 'folt_ha_van')):
+    """[(lépés, a lánc leírása)] a megadott fajtákra, az örökölt (`lanc`) lépésekkel a helyükön."""
+    for x in leiras['lepesek']:
+        if x[0] == 'lanc':
+            yield from folt_lepesek(LANCOK[x[1]], fajtak)
+        elif x[0] in fajtak:
+            yield x, leiras
+
+
+def tetel_mai_fej(k, beirt):
+    """A gyűjtőág MAI fejére a szál beolvasztva, majd a lánc kódága és foltjai sorban, beírás nélkül: a nem illő folt név szerint."""
+    nev = '0. a foltok a gyűjtőág mai fején'
+    if beirt:
+        return Tetel(nev, ATMENT, 'a beírás már az ágon van; a foltokat a 2. tétel nézi a fán')
+    if not k.gyujto_fej:
+        return Tetel(nev, NEM_MERHETO, 'a gyűjtőág mai feje nem ismert')
+    g = klon(k.repo, k.gyujto_fej, os.path.join(k.munka, 'mai_fej'))
+    jelek, db = [], 0
+    for ref in [k.ref] + [x[1] for x, _l in folt_lepesek(k.leiras, ('kod',))]:
+        kod, ki, hiba = git_kod(g, 'merge', '-q', '--no-edit', ref)
+        if kod:
+            utkozik = git(g, 'diff', '--name-only', '--diff-filter=U').split()
+            return Tetel(nev, BUKOTT, 'gyűjtőág: %s' % k.gyujto_fej[:9],
+                         ('nem olvasztható be: %s: %s' % (ref[:40], ', '.join(utkozik) or hiba[:200]),))
+    for lep, leiras in folt_lepesek(k.leiras, ('folt', 'folt_ha_van')):
+        foltok = sorted(glob.glob(ut(glob.escape(g), leiras['mappa'] + '/' + lep[1])))
+        if not foltok and lep[0] == 'folt':
+            jelek.append('nincs ilyen folt: %s/%s' % (leiras['mappa'], lep[1]))
+        for p in foltok:
+            db += 1
+            kod, _, hiba = git_kod(g, 'apply', '--whitespace=nowarn', p)
+            if kod:
+                jelek.append('nem illő folt: %s: %s' % (os.path.relpath(p, g).replace('\\', '/'), ' '.join(hiba.split())[:250]))
+            else:
+                ment(g, os.path.basename(p))
+    return Tetel(nev, BUKOTT if jelek else ATMENT, 'gyűjtőág: %s, folt: %d' % (k.gyujto_fej[:9], db), tuple(jelek))
+
+
 def tetel_gyujto(k):
     """A gyűjtőág friss fejéhez mér: a szál alapja óta változott beolvasztó, szabály, jegyzék vagy listázott cella mellett a szál
     száma („0 elutasított”) a régi állapotra szól."""
@@ -310,7 +349,7 @@ def tetel_gyujto(k):
     kod, _, hiba = git_kod(k.repo, 'fetch', '-q', 'origin', '+refs/heads/%s:refs/remotes/%s' % (ag, GYUJTO))
     if kod:
         return Tetel(nev, NEM_MERHETO, 'a gyűjtőág nem kérhető le: ' + hiba[:200])
-    fej = git(k.repo, 'rev-parse', GYUJTO).strip()
+    fej = k.gyujto_fej = git(k.repo, 'rev-parse', GYUJTO).strip()
     if git_kod(k.repo, 'merge-base', '--is-ancestor', k.ref, fej)[0] == 0:
         return Tetel(nev, ATMENT, 'a mért commit már a gyűjtőágon van (%s)' % fej[:9])
     kozos = git(k.repo, 'merge-base', fej, k.ref).strip()
@@ -409,6 +448,47 @@ def _lista_ts(k, leiras):
     raise Allj('a listák fejlécében nincs `ts=`')
 
 
+def _olvas(utvonal):
+    try:
+        with open(utvonal, encoding='utf-8-sig') as f:
+            return f.read()
+    except OSError:
+        return ''
+
+
+def _szo(strong):
+    return strong[:1] + strong[1:].lstrip('0')
+
+
+def irt_szakaszok(k, leiras):
+    """{(strong, szakasz)}: a lánc listái (az örököltekéi is) által ténylegesen írt BDB-szakaszok."""
+    ki = set()
+    for x in leiras['lepesek']:
+        if x[0] == 'lanc':
+            ki |= irt_szakaszok(k, LANCOK[x[1]])
+    for fajl, _lanc, fajta in leiras['listak']:
+        if fajta == 'sorlista':
+            continue
+        try:
+            sorok = tsv(ut(k.proba, leiras['mappa'] + '/' + fajl))[2]
+        except ValueError:
+            continue                    # a hiányzó listát az 1. tétel nevezi meg; itt a halmaz szűkebb, tehát szigorúbb
+        for r in sorok:
+            m = dict(p.split('=', 1) for p in r.get('kulcs', '').split('|') if '=' in p)
+            n = m.get('sorszam') or re.sub(r'^sz', '', m.get('jelentes_szam', ''))
+            if r.get('tabla') in (SZOTAR_SZAKASZ['BDB'], BDB_HU) or r.get('tabla') == FORDITASOK and m.get('szotar') == 'BDB':
+                ki.add((_szo(m.get('strong', '')), n))
+    return ki
+
+
+def hu_illeszt_baj(elotte, utana, irt):
+    """A `bdb_szakasz_hu.tsv` változott sorai, amelyek szakaszát a lista nem írja; csak a `#` fejléc térhet el szabadon."""
+    a, b = (collections.Counter(s for s in x.split('\n') if s and not (s.startswith('#') and '\t' not in s)) for x in (elotte, utana))
+    kulcsok = {tuple(s.split('\t')[:2]) for s in list(a - b) + list(b - a)}
+    return ['BDB %s sz%s: a hu_illeszt sora megváltozott, a csereterv ezt a szakaszt nem írja' % x
+            for x in sorted(kulcsok) if (_szo(x[0]), x[-1]) not in irt]
+
+
 def _hu_ts(k):
     try:
         with open(ut(k.proba, BDB_HU), encoding='utf-8-sig') as f:
@@ -425,17 +505,16 @@ def _lep(k, leiras, lep, naplo):
     g, fajta = k.proba, lep[0]
     if fajta == 'lanc':
         for x in LANCOK[lep[1]]['lepesek']:
-            if x[0] != 'sajat_folt':
-                _lep(k, LANCOK[lep[1]], x, naplo)
+            _lep(k, LANCOK[lep[1]], x, naplo)
         return
     if fajta == 'kod':
         kod, _, hiba = git_kod(g, 'merge', '-q', '--no-edit', lep[1])
         if kod:
             raise Allj('a kódág nem olvasztható be: %s %s' % (lep[1], hiba[:200]))
         naplo.append('kódág: %s@%s' % (lep[1], git(g, 'rev-parse', '--short', lep[1]).strip()))
-    elif fajta in ('folt', 'folt_ha_van', 'sajat_folt'):
+    elif fajta in ('folt', 'folt_ha_van'):
         foltok = sorted(glob.glob(ut(glob.escape(g), leiras['mappa'] + '/' + lep[1])))
-        if not foltok and fajta != 'folt_ha_van':
+        if not foltok and fajta == 'folt':
             raise Allj('nincs ilyen folt: %s/%s' % (leiras['mappa'], lep[1]))
         for p in foltok:
             kod, _, hiba = git_kod(g, 'apply', '--whitespace=nowarn', p)
@@ -472,7 +551,11 @@ def _lep(k, leiras, lep, naplo):
     elif fajta == 'parancs':
         argv = [x.format(proba=g, ts=_lista_ts(k, leiras) if '{ts}' in x else '', hu_ts=_hu_ts(k) if '{hu_ts}' in x else '')
                 for x in lep[1]]
+        hu = os.path.basename(argv[0]) == 'hu_illeszt.py'
+        elotte = _olvas(ut(g, BDB_HU)) if hu else ''
         kod, ki = futtat(g, argv)
+        if hu and not kod:
+            k.hu_baj += hu_illeszt_baj(elotte, _olvas(ut(g, BDB_HU)), k.hu_irt)
         for n, x in enumerate(re.findall(r'elutasított: (\d+)', ki)):
             k.elutasitott['%s #%d' % (os.path.basename(argv[0]), n + 1)] = int(x)
         if kod:
@@ -530,7 +613,8 @@ def lista_a_naploban(k):
 def tetel_masolat(k, beirt):
     """A próbamásolat felépítése; a `k.proba` csak sikernél használható (`k.hiba` üres)."""
     nev, megj = '2. próbamásolat, 0 elutasított sor', []
-    k.foltok, k.elutasitott = [], {}
+    k.foltok, k.elutasitott, k.hu_baj = [], {}, []
+    k.hu_irt = irt_szakaszok(k, k.leiras)
     try:
         if not beirt:
             for lep in k.leiras['lepesek']:
@@ -550,7 +634,7 @@ def tetel_masolat(k, beirt):
         baj += ['a folt nincs (vagy nem így van) a fán: %s' % p for p in sorted(minden)
                 if git_kod(k.proba, 'apply', '-R', '--check', '--whitespace=nowarn', next(
                     x for m in k.leiras['folt'] for x in glob.glob(ut(glob.escape(k.proba), k.rel(m))) if os.path.basename(x) == p))[0]]
-    sajat_foltos = any(x[0] in ('folt', 'folt_ha_van', 'sajat_folt') for x in k.leiras['lepesek'])
+    sajat_foltos = any(x[0] in ('folt', 'folt_ha_van') for x in k.leiras['lepesek'])
     if not beirt and sajat_foltos:
         baj += ['a folt nincs a lépések közt, nem próbált: %s' % p for p in sorted(minden - set(k.foltok))]
     megj.append('beadott sor: %d, elutasított: %d, folt: %d' % (db, sum(k.elutasitott.values()), len(minden)))
@@ -655,22 +739,32 @@ def nem_futo_teszt(forras):
 
 
 NINCS_HIBASOR = 'nem bizonyított: a kimenetből nem nyerhető ki hibasor'
+LEVAGOTT = 'nem bizonyított: a hibalista levágott'
+FEJLEC_RX = re.compile(r'^(?:\[[^\]]*\]\s*)?(?:BUKÁS|BUKOTT|BUKIK|HIBA|HIBÁK|FAIL|ERROR|ELTÉRÉS)\s*:$')
+LEVAGAS_RX = re.compile(r'(?:…|\.{3})\s*(?:és\s+)?(?:még|további)\s+\d+|\bés\s+(?:még|további)\s+\d+\b|,\s*pl\.\s*\[')
 HIBASOR_RX = re.compile(r'^(?:\[[^\]]*\]\s*)?(?:[-*]\s+)?`?(?:BUKÁS|BUKOTT|BUKIK|HIBA|FAIL|ERROR|ELTÉRÉS|NEM OK|ÁLLJ)\b'
                         r'|(?:^|[:\s])(?:HIBA|BUKÁS|BUKOTT|FAIL)$')
 KIVETEL_SOR_RX = re.compile(r'[A-Za-z_][A-Za-z0-9_.]*(?:Error|Exception|Exit|Allj)\b')
 
 
 def hibasorok(ki):
-    """A nem unittest alakú kimenet MINDEN hibasora; a kivétel sora a dobó forrássorral együtt (az üzenet nélküli `assert` ettől más)."""
-    sorok, jelek = ki.splitlines(), set()
+    """A nem unittest alakú kimenet MINDEN hibasora, az ismétlődés darabszámával; a puszta fejléc („HIBA:”) helyett az alatta álló
+    tételek, a kivétel sora a dobó forrássorral együtt (az üzenet nélküli `assert` ettől más)."""
+    sorok, jelek = ki.splitlines(), []
     for i, s in enumerate(sorok):
         t = s.strip()
-        if HIBASOR_RX.search(t):
-            jelek.add(t)
+        if FEJLEC_RX.match(t):
+            for x in sorok[i + 1:]:
+                if not (x.strip() and (x[:1].isspace() or x.startswith(('- ', '* ')))):
+                    break
+                if not HIBASOR_RX.search(x.strip()):      # az önmagában is hibasor alakút a külső kör veszi fel
+                    jelek.append('%s %s' % (t, x.strip()))
+        elif HIBASOR_RX.search(t):
+            jelek.append(t)
         elif s == s.lstrip() and KIVETEL_SOR_RX.match(t):
             hely = next((sorok[j + 1].strip() for j in range(i - 1, -1, -1) if sorok[j].startswith('  File "')), '')
             if hely or ':' in t:
-                jelek.add('%s | %s' % (t, hely) if hely else t)
+                jelek.append('%s | %s' % (t, hely) if hely else t)
     return tuple(sorted(jelek))
 
 
@@ -683,7 +777,12 @@ def bukasjelek(ki):
         if sorok and re.match(r'(FAIL|ERROR): ', sorok[0]):
             hiba = next((s for s in reversed(sorok[1:]) if re.match(r'[A-Za-z_.]*(Error|Exception|Exit)\b', s)), sorok[-1])
             jelek.append('%s: %s' % (sorok[0], hiba[:200]))
-    return tuple(sorted(jelek)) or hibasorok(ki) or (NINCS_HIBASOR,)
+    ki_jelek = tuple(sorted(jelek)) or hibasorok(ki) or (NINCS_HIBASOR,)
+    return ki_jelek + ((LEVAGOTT,) if LEVAGAS_RX.search(ki) else ())
+
+
+def nem_bizonyitott(jelek):
+    return NINCS_HIBASOR in jelek or LEVAGOTT in jelek
 
 
 def teszt_futas(gyoker, t):
@@ -733,10 +832,10 @@ def tetel_teszt(k, t):
     allapot, megj, jelek = teszt_futas(k.proba, t)
     if allapot == BUKOTT:
         a = alap_teszt(k, t)
-        if a is not None and a[0] == BUKOTT and NINCS_HIBASOR in jelek + a[2]:
+        if a is not None and a[0] == BUKOTT and nem_bizonyitott(jelek + a[2]):
             megj += '; az alappal való azonosság nem bizonyított'
         else:
-            megj += '; az alapon ' + ('nincs ilyen teszt' if a is None else 'pontosan ugyanez bukik' if a[0] == BUKOTT and set(a[2]) == set(jelek)
+            megj += '; az alapon ' + ('nincs ilyen teszt' if a is None else 'pontosan ugyanez bukik' if a[0] == BUKOTT and sorted(a[2]) == sorted(jelek)
                                       else 'más bukik' if a[0] == BUKOTT else a[0])
     return Tetel('4. teszt: ' + t, allapot, megj, jelek)
 
@@ -1552,12 +1651,12 @@ def kivetelek_alkalmazasa(k, tetelek, kivetelek=None, teljes=False):
                 baj.append('%s: elárvult kivétel, ilyen tétel nem futott' % nev)
             continue
         t = ki[nev]
-        if t.allapot != BUKOTT or set(t.jelek) != set(jelek):
+        if t.allapot != BUKOTT or sorted(t.jelek) != sorted(jelek):
             baj.append('%s: a kivétel nem illik a mai eredményre (%s)' % (nev, t.allapot))
             continue
         if nev.startswith('4. teszt: '):
             a = alap_teszt(k, nev[len('4. teszt: '):])
-            if a is None or a[0] != BUKOTT or set(a[2]) != set(jelek) or NINCS_HIBASOR in jelek:
+            if a is None or a[0] != BUKOTT or sorted(a[2]) != sorted(jelek) or nem_bizonyitott(jelek):
                 baj.append('%s: az alapon nem ugyanez bukik, a bukás a szálé' % nev)
                 continue
         ki[nev] = t._replace(allapot=KIVETEL, megj='várt bukás: ' + indok)
@@ -1567,7 +1666,7 @@ def kivetelek_alkalmazasa(k, tetelek, kivetelek=None, teljes=False):
 
 
 # ezek nélkül nincs ÁTMENT, akkor sem, ha a futás hibából kihagyta őket (a név eleje)
-KOTELEZO = ('0. tiszta fa', '0. a gyűjtőág friss feje', '1. csere-lista', '2. próbamásolat', '3. utómérés, archívummal', '3. utómérés, --archivum-nelkul',
+KOTELEZO = ('0. tiszta fa', '0. a gyűjtőág friss feje', '0. a foltok a gyűjtőág mai fején', '1. csere-lista', '2. próbamásolat', '3. utómérés, archívummal', '3. utómérés, --archivum-nelkul',
             '4. teszt: ', '5. olvasói összevetés', '6. négy szám', '7. minőségőr', '8. a négy lap', '9. nincs nyitott kérdés',
             '10. szűrő: ', '11. gyanúlista: ', '12. gyors kapu')
 
@@ -1620,10 +1719,15 @@ def futas(k, ref_adott=False, csak=(), kapu_nelkul=False, pr_cim=''):
     k.proba = klon(k.repo, k.ref, os.path.join(k.munka, 'proba'))
     tetelek = biztosan('0. tiszta fa, érintetlen táblák', tetel_fa, k, ref_adott, beirt)
     tetelek += biztosan('0. a gyűjtőág friss feje', tetel_gyujto, k)
+    tetelek += biztosan('0. a foltok a gyűjtőág mai fején', tetel_mai_fej, k, beirt)
     tetelek += biztosan('1. csere-lista', tetel_lista, k, k.proba, beirt)
     tetelek += biztosan('2. próbamásolat, 0 elutasított sor', tetel_masolat, k, beirt)
+    if any(x[0] == 'parancs' and x[1][0].endswith('hu_illeszt.py') for x, _l in folt_lepesek(k.leiras, ('parancs',))) and not beirt:
+        tetelek.append(Tetel('2. hu_illeszt: a BDB-tábla csak a lista szakaszain változhat', NEM_MERHETO, k.hiba) if k.hiba else
+                       Tetel('2. hu_illeszt: a BDB-tábla csak a lista szakaszain változhat', BUKOTT if k.hu_baj else ATMENT, '',
+                             tuple(k.hu_baj)))
     if k.hiba:
-        tetelek += [Tetel(n, NEM_MERHETO, k.hiba) for n in KOTELEZO[4:-1]]
+        tetelek += [Tetel(n, NEM_MERHETO, k.hiba) for n in KOTELEZO[5:-1]]
     else:
         elotte = git(k.proba, 'status', '--porcelain', '-uno')
         feladatok = [f for f in masolat_feladatok(k) if kell(f[0]) or f[0].startswith('6.') and kell('7.') or f[0].startswith('10.') and kell('11.')]
