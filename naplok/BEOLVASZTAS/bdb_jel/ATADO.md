@@ -1,9 +1,13 @@
 # F241 KI23.7 — átadó (2026-12-25, claude-opus-5-6)
 
-**A brief 1–4. pontja kész; az 5–6. a kapitány jelére vár (a KI23.5 KÉSZ-e után).** Minden lenti szám a régi, 10 094-es KI23.5-lista próbaállapotára szól; a végleges lista (10 098, `87c393060`) után újramérendő.
+**A brief 1–4. pontja kész; az 5–6. pontra a jel megjött (2026-12-25), de a KI23.5 listája közben újra megnyílt: a láncot csak az új listával beírt klónon szabad indítani.** Minden lenti szám a régi, 10 094-es lista próbaállapotára szól.
+**Teendők sorrendben:**
+1. A KI23.5 zárása előbb (`../bdb_igehely/ATADO.md` a `claude/f241-ki23-5-szal` ágon). Az itteni ág a 85135503d-t már behozta; az új fejet sima merge hozza.
+2. A teljes lánc az új próbaklónon (`~/.pardes/ki23_5/utod/j5/proba9/klon`): `ATV_HELY=/dev/shm/ki23_7_atv python3 eszkozok/gepsor.py futtat --leiras "KI23.7 végső" -- bash naplok/BEOLVASZTAS/bdb_jel/ujrafuttat.sh <klón> <üres mappa a repón kívül>`. Az `ATV_HELY` még nem próbált; 6 GB szabad lemez és 3,6 GB szabad memóriakötet kell hozzá. A klónt a lánc a futás elején másolja, addig más nem írhatja.
+3. Ellenőrizendő: a H6808 magyar sora a listán (293 sor várható), a H8034 két sora átmegy; H2398, H5930, H6045, H8539 átváltása rendben, a H3701 „v.12:17” nem.
+4. A `KIESES_LISTA_SHA1` a `folt/kieses_kapu.patch`-ben az új értékre; `lap_nevsor.py` a lánc végén; négy szám, minőségőr, zárólista; `JELENTES.md` „Nyitott kérdés: nincs” sorral; „KÉSZ (241 KI23.7)”.
 - Ág: `claude/f241-ki23-7-szal`, munkafa `~/wt-f241-ki23-7`. Brief: `~/.pardes/briefek/KI23_7_gazda_brief.md`; döntések: `KI23_7_dontesek.md`. Előzmény: `../bdb_igehely/ATADO.md`.
 - **A munkafában nem minden fájl áll a lemezen:** a nagy mappák (`konkordancia/`, `forditas/`, `adat/karoli_*` és mások) `skip-worktree` jelöléssel hiányoznak, a helyhiány miatt. A merge előtt: `git ls-files -v | grep '^S'` a lista; feloldás `git update-index --no-skip-worktree`, majd `git checkout -- <mappa>` (kb. 1,1 GB).
-- A közös próbaklónból (`~/.pardes/ki23_5/utod/j5/proba9/klon`) a kapitány szaváig olvasni sem szabad.
 
 ## Mi kész
 1. **X11, 543 kérdéses hely** (`MERES_x11.md`, `vak_x11.py`): angol 50/50, magyar 49/50 (98%), a valódi kétválasztós tételeken ugyanennyi; kontroll 18/18. Írható, a H8034 magyar cellájának 17. „׳י” helye névvel nyitva. Az 543-ból 1 volt maga is két elcsúszott jeles hely. Ha a végleges KI23.5 ezeket a cellákat változtatja: `vak_x11.py populacio`, és a megváltozott környezetű tételek újra.
