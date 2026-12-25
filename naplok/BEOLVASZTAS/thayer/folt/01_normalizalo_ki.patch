@@ -177,16 +177,17 @@ index 5e6b70684..362fb55a1 100644
  ## Átemelt osztály: a BDB-ág élő javításai (F241-KI23.9)
  
  A szerkesztő döntése (D76, 2026-12-23: „igen”, erre: „a már élő BDB-javítások maradjanak, ha a csoportjuk mintája legalább 98%-ban jó”; módosítja a D79: a „[…]” jelek visszakerülnek, két kivétellel). Az `atemelt.py` engedélyei egyetlen naplóra szólnak: a `bdb_pr` láncéra (`naplok/BEOLVASZTAS/bdb_pr/naplo.tsv`), annak rögzített elejére. A rögzítés az `atemelt_naplok.tsv` `bdb_pr` sora: `bajt` és `sha1` (a `lenyomat` parancs adja, LF sorvéggel). Kitöltetlen vagy eltérő hash-nél minden alábbi engedély elvész, és a sorok buknak. A rögzített rész után a napló bővülhet (visszavonás, két tanús csere), átemelt sorral nem.
-@@ -281,9 +276,3 @@ A láncok saját ágon dolgoznak, a gyűjtőágba `--no-ff` merge-dzsel mennek.
+@@ -281,9 +276,7 @@ A láncok saját ágon dolgoznak, a gyűjtőágba `--no-ff` merge-dzsel mennek.
  
  - A beolvasztott `bdb_forras_javitas.tsv` sor utána hibát ad (`eszkozok/bdb_jelolt/szakasz_bemenet.py:119–122`, „a hivatkozás-javítás nem alkalmazható”), ezért a javítótábla sora ugyanabban a láncban kerül ki.
  - A `bdb_szakasz_hu.tsv` újraépítendő (`python eszkozok/bdb_jelolt/hu_illeszt.py --ts <nap>`; `eszkozok/ellenoriz.py` 26. szabály, gátló).
--
--## A Thayer-lánc teendői
--
+ 
+ ## A Thayer-lánc teendői
+ 
 -- A beolvasztás a lapgennel együtt megy: a beolvasztott szövegre a B78 sorai már nem illenek (a lapgen megáll), és a `heber_sorrend` másodszor visszafordítaná a futamot.
 -- A `thayer_proba.py` 2026-12-22-i mérése: a lap és az olvasó 1932 szakaszban tér el; ebből 16 nem jut a lapra (mind egy szócikk második vagy további `fej` szakasza, amelyet a `thayer_fa` kihagy; `cim` szakasz nincs köztük), a lapon ténylegesen 1916 tér el.
 -- A próba várt számai (17 220 / 1932 / 1916) a Thayer-lánc (KI23.4) előtti adatra érvényesek; a lánc után a `test_h` várt értékét át kell írni.
++Rendezve a Thayer-láncban (F241-KI23.4): a javítások a forrásszövegbe olvadtak, a lapgen normalizálója és a `thayer_proba.py` az `archivum/thayer_normalizalo/` alatt áll.
 diff --git a/eszkozok/beolvaszto/alaki_szabalyok.py b/eszkozok/beolvaszto/alaki_szabalyok.py
 index a9ddcf3cb..5ddcee383 100644
 --- a/eszkozok/beolvaszto/alaki_szabalyok.py
