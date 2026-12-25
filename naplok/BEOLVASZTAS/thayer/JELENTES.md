@@ -156,8 +156,17 @@ Angol: 201 kapun át (128 Filemon, 13 versszám, 60 pótlás), 103 átemelt (15 
 
 ## 7. Nyitott tételek a beírás előtt (2026-12-25)
 
-- **ANTROP-001, három nyitott hely, név szerint** (nyitva a kiadás utánra): G4151 sz6 (a nyers lexikonból egy vessző hiányzik), G4151 sz13 és G4152 sz7 (üres zárójel, a nyers forrásban is üres).
+Nyitott kérdés: nincs
+
+Minden maradék név szerinti nyitott tétel:
+
+- **ANTROP-001, három hely** (kiadás utánra): G4151 sz6 (a nyers lexikonból egy vessző hiányzik), G4151 sz13 és G4152 sz7 (üres zárójel, a nyers forrásban is üres).
 - **HAMART-001, G2671 sz2:** az angol szakasz „Verfiuchung” elírása (`nyitott_nev_szerint.tsv`, `ang-01`).
-- **A beírt állapot tesztjei:** a 17. folttal a `teszt_adatmero.py` és a `teszt_elszamolas.py` az alappal azonos.
-- **A minőségőr új alapja nincs rögzítve:** az eszköz szűkítése kell (`naplok/F241_KI23_4_szal_jelentes.md`, 3/b 8. lépés).
-- **A teljes `push_elott.py` a beírt állapoton bukik:** új az E51 (számláló-mérések), az E5 (README címsor) és a `teszt_nyersjel_meres.py` (G2882 sz2, G2899 sz2 „,;”); a teljes táblázat a szál jelentésének 5. pontjában.
+- **G2882 sz2 és G2899 sz2, „,;”:** a beírás után a magyarban újra látszik (a mai lapot javító F0.70 sort a 02. folt kiveszi); `teszt_nyersjel_meres.py` ezért bukik.
+- **Öt számláló (E51):** újramérés egyszer, az utolsó lista után (szál jelentése, 3/b 8/b).
+- **A minőségőr új alapja:** a `rogzit` szűkítése külön PR (3/b 8. lépés).
+- **A 10. és a 16. folt** a gyűjtőág mai fején nem megy fel; újrakészítés a #1524 után.
+- **E56 és E16:** a lapok hibamérése a beírás után elavult; a PR-cím „[ELLENŐRZŐ]” előtagot kíván.
+- **Nyolc elszámolás-sor `nem_merheto`** (névsor a szál jelentésének 5. pontjában).
+
+A beírt állapot `teszt_adatmero.py` és `teszt_elszamolas.py` eredménye a 17. folttal azonos az alappal.

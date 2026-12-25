@@ -68,7 +68,7 @@ A beírás lépései a 3/b pontban állnak, a foltok tartalma itt.
 
 **Környezet:** Git Bash vagy Linux, a repó gyökerében, tiszta munkafán, a végleges gyűjtőfejből nyitott saját ágon. `T=naplok/BEOLVASZTAS/thayer`; `N=$T/naplo.tsv`. Tanúarchívum: `PARDES_TANU_BDB` (a VPS-en `~/tanu_archivum/pardes_tanu/bdb/api`). Gép: a nehéz futások a `python eszkozok/gepsor.py futtat --leiras "…" -- <parancs>` soron át. Commit-üzenet mindig UTF-8 fájlból: `git -c i18n.commitEncoding=UTF-8 commit -F <fájl>`.
 
-**0. Előfeltétel: a 10. folt újrakészítése, majd a foltok próbája írás előtt.** A 10. folt a gyűjtőág `8a9bc1233` fejére 3 helyen nem megy fel (`eszkozok/lapgen/TERKEP.md` 112. sor, `eszkozok/lapgen/bemenet/kartya_lap.py` 125. és 987. sor): újrakészítendő a végleges gyűjtőfejen, a `takaritas` és a `hianyjel` egymás mellett marad. Ma nem készült újra, mert a gyűjtőágra még két PR megy. A 16. folt a 10. után épül, ezért 10 nélkül az is bukik (a régi alapon ugyanígy). A próba a munkafához nem nyúl:
+**0. Előfeltétel: a 10. folt újrakészítése, majd a foltok próbája írás előtt.** A 10. folt a gyűjtőág `8a9bc1233` fejére 3 helyen nem megy fel (`eszkozok/lapgen/TERKEP.md` 112. sor, `eszkozok/lapgen/bemenet/kartya_lap.py` 125. és 987. sor): újrakészítendő a végleges gyűjtőfejen, a `takaritas` és a `hianyjel` egymás mellett marad. Ma nem készült újra, mert a gyűjtőágra még két PR megy. A 16. folt a 10. után épül, ezért 10 nélkül az is bukik (a régi alapon ugyanígy). A próba a munkafához nem nyúl: A gyűjtőág 2026-12-25-i fején (`df536849d`) a 10. és a 16. folt nem megy fel (kapitányi közlés); az újrakészítésük a #1524 sorsa után jön.
 
 ```
 export GIT_INDEX_FILE=$(mktemp -u); git read-tree HEAD
@@ -122,7 +122,17 @@ Elvárt, ha a BDB-táblákba csak a B lista óta nem került más írás (csak a
 
 **7. Minőségőr: mérés a régi alapon.** `python eszkozok/minoseg/minoseg.py ellenoriz --lanc thayer` (kilépési kód 1, ez várt). A csak B listával mért állapot a `23692f109` alaphoz: M1 OK; M2 HIBA (3: `adat/bdb_forras_jelolt.tsv`, `adat/szotar_hu_javitas.tsv`); M3 HIBA (1: görög 88,0299% -> 88,0255%); M4 HIBA (3: `bdb_pr`, `listak`, `thayer` vak mintája); M5 HIBA (3736, `adat/bdb_szakasz_hu.tsv`). A beírás nélküli `e303e18a7` fán M2, M5 és a `bdb_pr`, `listak` M4 ugyanígy bukik; a `thayer` része az `e303e18a7`-hez mérve (`--alap e303e18a7 --lanc thayer`): M1, M2, M5 OK, csak M3 és a `thayer` M4.
 
-**8. Megállás: a minőségőr eszközének szűkítése kell** (kapitányi döntés, 2026-12-25). Az új alapot a `rogzit --elfogad` írná, de az **minden** sérülést elfogad, a más láncok (`bdb_pr`, `listak`) hiányzó vak mintáját is, ezért nem futtatható. Szűkítő kapcsoló nincs. A módosítás helye: `eszkozok/minoseg/minoseg.py`, `rogzit()` (769. sortól): a `mind_meres(gy, regi, …, None)` hívás (776.) minden láncot mér, és a `--elfogad` (783., kapcsoló: 845.) a teljes mércelistát nyeli el; kell mellé, hogy mely mérce és mely lánc sérülése fogadható el (itt: `M3`, `thayer`), és minden más megállítson. A szűkítés után is marad a régi alaphoz (`23692f109`) örökölt M2, M5 és a `bdb_pr`, `listak` M4, amiről külön döntés kell. A minőségőr eszközét ez a kör nem írta át, az `adat`-oldali beírás ettől független.
+**8. Megállás: a minőségőr eszközének szűkítése kell** (kapitányi döntés, 2026-12-25). Az új alapot a `rogzit --elfogad` írná, de az **minden** sérülést elfogad, a más láncok (`bdb_pr`, `listak`) hiányzó vak mintáját is, ezért nem futtatható. Szűkítő kapcsoló nincs. A módosítás helye: `eszkozok/minoseg/minoseg.py`, `rogzit()` (769. sortól): a `mind_meres(gy, regi, …, None)` hívás (776.) minden láncot mér, és a `--elfogad` (783., kapcsoló: 845.) a teljes mércelistát nyeli el; kell mellé, hogy mely mérce és mely lánc sérülése fogadható el (itt: `M3`, `thayer`), és minden más megállítson. A szűkítés után is marad a régi alaphoz (`23692f109`) örökölt M2, M5 és a `bdb_pr`, `listak` M4, amiről külön döntés kell. A minőségőr eszközét ez a kör nem írta át, az `adat`-oldali beírás ettől független. A szűkítés külön kis PR-ban készül a gyűjtőágra (kapitányi döntés, 2026-12-25; más végzi).
+
+**8/b. Az öt számláló újramérése (E51), egyszer, az utolsó lista beírása után** (kapitányi döntés, 2026-12-25: most nem mérendő, mert a másik két lista is változtatja a számot). Az öt ok: `THAYER-FORRAS-OCR`, `THAYER-NEVALAK-ANGOL`, `THAYER-SZORA`, `THAYER-IDEZOJEL-ANGOL` (elavult mérés) és `THAYER-TSV-SZOVEGVESZTES` (még nincs mérése). Okonként a `szamlalo-ellenor` alágens mérőtáblát ír (`naplok/K54_meres/<OK>__<nap>.tsv`), majd:
+
+```
+python eszkozok/szamlalo_pontossag.py --futtat --ok <OK>                          # a számláló mai értéke
+python eszkozok/szamlalo_pontossag.py --meres naplok/K54_meres/<OK>__<nap>.tsv --sor <OK>   # az `adat/szamlalo_meresek.tsv` sorába illő mezők
+python eszkozok/szamlalo_pontossag.py --allapot                                   # mind az öt rendben
+```
+
+A mérőtáblának ugyanabban a PR-ban kell állnia (E51 diff-kapu). Addig az E51 bukása várt.
 
 **9. A beírt állapot kapui** (push előtt, mind):
 
@@ -174,17 +184,32 @@ A 17. folt előtt a beírt állapot 1 + 81 tétellel többet bukott; ezek oka é
 - **Elszámolás, 79 `javitoreteg`-eltérés:** elévült javítósor: a 02. folt a Thayer-sorokat a forrásszövegbe olvadtként kiveszi. **Mind a 79 visszavezetve** a csereterv sorára (`elszamolas_visszavezetes.tsv`: elszámolás-sor, `b78:<n>`, csereterv-sorszám; `f17_visszavezet.py`: a régi javítósor megfelel a tételnek, a hibás alak a beírás előtti cellában áll, a javított a beírtban). Visszavezethetetlen nincs. Egy sornál (G4337 sz6) a javított szakaszon belül egy idézőjel-csere is áll, ez a második csereterv-sora.
 - **A várt érték következményei** (csak a 79 sor és az összesítő): 8 sor `hianyzo/reszben`-ből `hianyzo/nem_merheto` lett (a „J” réteget eddig a kivett javítósor adta; a rétegek nincsenek újramérve); a `kimaradt_de_bent` 469-ről 401-re esett (68 `eldontetlen` sor javítása a forrásszövegben áll, de a mérőnek már nincs hozzá javítórétege). A teszt és a kapu nem változott.
 
+**A 8 `hianyzo/reszben` → `hianyzo/nem_merheto` sor** (`scope=sorok.tsv, a 17. folt | forras=a folt diffje és elszamolas_visszavezetes.tsv | ts=2026-12-25`). Mindnél ugyanaz az ok: az angol réteg „-” (magyar nyelvű javítás), a magyar, a cikk és az olvasó réteg „H” (a mérő kétesnek látja: a javított alak egy nyitó zárójellel rövidebb része a régi alaknak), a „J” réteget eddig egyedül a most kivett javítótábla-sor adta.
+
+| Elszámolás-sor | Strong | Javítás | Csereterv-sor |
+|---|---|---|---|
+| `glossza.tsv` L10 | G0018 | „(ή, (roko” → „ή, (roko” | 615 |
+| `glossza.tsv` L11 | G0020 | „(εως, ἡ (” → „εως, ἡ (” | 1788 |
+| `glossza.tsv` L12 | G0026 | „(ης, ἡ, t” → „ης, ἡ, t” | 575 |
+| `glossza.tsv` L16 | G0105 | „(οῦ, ὁ (m” → „οῦ, ὁ (m” | 1789 |
+| `glossza.tsv` L19 | G0219 | „(ας, ἡ (ἀ” → „ας, ἡ (ἀ” | 2531 |
+| `glossza.tsv` L20 | G0250 | „(ης, ἡ, (” → „ης, ἡ, (” | 2533 |
+| `glossza.tsv` L23 | G0351 | „(εως, ἡ, vizsgá” → „εως, ἡ, vizsgá” | 2540 |
+| `kotott_sorrend.tsv` L67 | G0240 | „(ου” → „ου” | 622 |
+
+**Ellenőrzés nélkül marad-e hely:** az adat nem, a megjelenés igen. A nyolc csere értékét a `thayer` napló utómérése (a push-kapu adatvédelmi tesztjei közt is) folyamatosan őrzi. Azt viszont, hogy a javított alak a cikkben és az olvasóban jól jelenik meg, **az elszámolás ennél a nyolc helynél többé nem igazolja** (`nem_merheto`; az újramérés csak a `bevitt` sorokat nézi), és más gépi kapu erre a nyolc helyre nincs.
+
 **A beírt állapoton lefutott még** (ugyanott, a gépsoron át): `teszt_beolvaszto.py` 136 teszt, 0 hiba; `forras_javit.py --ellenoriz`: azonos; `kapu_versszam.py --alap`: 609 változott `karoli_vers`, rendben.
 
-**A teljes `push_elott.py` a beírt állapoton, egyszer** (`scope=a beírt, 17 folttal foltozott klón (6db37a9a4), alap e303e18a7, PR nélkül | forras=eszkozok/push_elott.py, VPS ~/wt-ki23-4-kor4/log/push_elott.log; az alap-összevetés ugyanott, az alap/ klónban | ts=2026-12-25`): **5 bukott lépés, a kapu szerint a push ebben az állapotban nem mehet.** A beírás előtti fán az E2–E39 korábban 0 HIBA volt (5ed90c368).
+**A teljes `push_elott.py` a beírt állapoton, egyszer** (`scope=a beírt, 17 folttal foltozott klón (6db37a9a4), alap e303e18a7, PR nélkül | forras=eszkozok/push_elott.py, VPS ~/wt-ki23-4-kor4/log/push_elott.log; az alap-összevetés ugyanott, az alap/ klónban | ts=2026-12-25`): **5 bukott lépés, a kapu szerint a push ebben az állapotban nem mehet.** A beírás előtti fán az E2–E39 korábban 0 HIBA volt (5ed90c368). A táblázat az E5 javítása előtti futás; utána új próbabeírás (7317ad4f1: 3367 csere, 0 elutasított, utómérés RENDBEN, `numstat` 1 1) és célzott E2–E39: az E5 eltűnt, E16, E51 (5), E56 maradt; `teszt_nyersjel_meres` 2 „,;”.
 
 | Lépés | Bukás | Honnan |
 |---|---|---|
 | E2–E39, E51 (5) | `adat/szamlalo_meresek.tsv`: `THAYER-FORRAS-OCR` (mérés 1, ma 7), `THAYER-NEVALAK-ANGOL` (0, 13), `THAYER-SZORA` (0, 1), `THAYER-IDEZOJEL-ANGOL` (0, 41); `adat/hibaokok.tsv`: `THAYER-TSV-SZOVEGVESZTES` mérés nélkül | a beírás és a 13. folt; új számláló-mérés kell (adattábla, ez a kör nem írta) |
-| E2–E39, E5 (1) | `eszkozok/beolvaszto/README.md`: törölt címsor „A Thayer-lánc teendői” `TÖRLÉS-SZÁNDÉKOS:` jelölés nélkül | a 01. folt |
+| E2–E39, E5 (1) | `eszkozok/beolvaszto/README.md`: törölt címsor „A Thayer-lánc teendői” | **javítva** a 01. foltban: a címsor marad, alatta egy sor (7317ad4f1); az új próbabeíráson nem jelentkezik |
 | E2–E39, E56 (1) | `adat/lap_hibaszam.tsv`: elavult a lapok hibamérése | a beírás (lapbemenet változott); várt, a lapméréssel zárul |
 | E2–E39, E16 (1) | a diff érinti az ellenőrzőt, a PR-cím „[ELLENŐRZŐ]” előtagot kíván | PR-cím |
-| lapgen-tesztsor, 1272-ből 2 | `teszt_nyersjel_meres.py NyersjelMeres.test_gepi_tipusok_nullan`: 2 Thayer „,;” (G2882 sz2, G2899 sz2, a 7. pont nyitott tétele) | **új, a listáé** |
+| lapgen-tesztsor, 1272-ből 2 | `teszt_nyersjel_meres.py NyersjelMeres.test_gepi_tipusok_nullan`: 2 Thayer „,;” (G2882 sz2, G2899 sz2, a 7. pont nyitott tétele) | **új; nyitott tétel név szerint** (7. pont 1.) |
 | | `teszt_bemenet.py Gk03Pillanatkep.test_a_mai_pillanatkepek_atmennek` | az alapon ugyanígy |
 | olvasó-tesztek | `teszt_angol_javitott`, `teszt_olvaso_szerver`, `teszt_szokartya_egyseges`, `teszt_tervor`, `teszt_tetelmerce` | az alapon ugyanazok a bukott tesztnevek |
 | `teszt_akadaly_szemle.py` | `test_valodi_repo_latja_a_nagybetus_atadokat` | az alapon ugyanígy |
@@ -216,7 +241,7 @@ Nem futott még (a teljes `push_elott.py` azóta lefutott, 5. pont): a CI, a lap
 
 ## 7. Nyitott, a kiadás utánra (kapitányi döntés, 2026-12-25)
 Ezek név szerint állnak a nyitott listákon, a kiadás utánra. Külön áll, és a beírás PR-ja előtt rendezendő: a minőségőr eszközének szűkítése (3/b, 8. lépés) és az 5. pont kapu-táblázatának új bukásai.
-1. **G2899 sz2 és G2882 sz2:** a kiesett elem ismert (szótári címszó, évszám), a jóváhagyott mondat viszont csak igehelyre szól.
+1. **G2882 sz2 és G2899 sz2, „,;”** (magyar és angol). A kiesett elem ismert (G2882: évszám, 146 B.C.; G2899: szótári címszó, „Hem of Garment”), a jóváhagyott mondat viszont csak igehelyre szól, ezért a listában nincs cseréjük. A „,;” nem a mi cserénktől van: a konverzió hagyta a forrásban (az angol szakaszban is áll). **De a mai lap magyarul „;”-t mutat,** mert az `adat/szotar_hu_javitas.tsv` F0.70 sora (régi „, ;”, új „;”) a megjelenítéskor javítja, és ezt a sort a 02. folt a többi Thayer-sorral együtt kiveszi: a beírás után a két helyen a magyarban újra „, ;” látszik, és a `teszt_nyersjel_meres.py` ezért bukik. A kapitányi szabály szerint (más az ok) a sor nem kap cserét, név szerint nyitott; a csereterv változatlan.
 2. **A 14 beszúrásnál a nyers lexikon szövegéből is hiányzik.** A lexikon 19 helyén „<” jel után sima szöveg áll; a konverzió címkének vette és eldobta, a beszúrás ezért nem tartalmazza. Félrevezető: G3536 sz2, G0846 sz23, G3563 sz4; csonka: G4404 sz2. A pótláshoz új magyar fordítás kell.
 3. **346 üres zárójel;** közte két hely az ANTROP-001 saját szaván: G4151 sz13 és G4152 sz7. A kapu a jóeli helyeken túl nem bővül.
 
