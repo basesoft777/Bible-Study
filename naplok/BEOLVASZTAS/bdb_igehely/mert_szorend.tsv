@@ -1,4 +1,4 @@
-# proveniencia: scope=a mért tanúk soronkénti eredménye | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv@d9caf913a253 | ts=2026-12-25
+# proveniencia: scope=a mért tanúk soronkénti eredménye | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv@6d25a9a34c57 | ts=2026-12-25
 kulcs	strong	sorszam	regi	uj	sefaria_idezet	sefaria_fajl	vers	vers_idezet
 strong=H1697|sorszam=30	H1697	30	טובים דברים	דברים טובים	דברים טובים	9f6d4f23f101b8161cda166768ebaff5.json		
 szotar=BDB|strong=H1697|entry_id=H1697|jelentes_szam=teljes|mezo=forditas_hu	H1697	34	מ דבר ׳לא	לא דבר מ׳	לא דבר מ׳	9f6d4f23f101b8161cda166768ebaff5.json		
@@ -34,7 +34,6 @@ szotar=BDB|strong=H6440|entry_id=H6440|jelentes_szam=teljes|mezo=forditas_hu	H64
 szotar=BDB|strong=H6440|entry_id=H6440|jelentes_szam=teljes|mezo=forditas_hu	H6440	48	לְפָנַי עָֽלְתָה	עָֽלְתָה לְפָנַי	עָֽלְתָה לְפָנַי	577dcdf130f0b97decaf9e7ed74f8a6d.json		
 szotar=BDB|strong=H6440|entry_id=H6440|jelentes_szam=teljes|mezo=forditas_hu	H6440	47	לפני י הִקְרָה ׳כִּי	כִּי הִקְרָה י׳ לפני	כִּי הִקְרָה י׳ לפני	577dcdf130f0b97decaf9e7ed74f8a6d.json		
 szotar=BDB|strong=H6440|entry_id=H6440|jelentes_szam=teljes|mezo=forditas_hu	H6440	47	פ ׳לפני וַיַּצִּיגֵם	וַיַּצִּיגֵם לפני פ׳	וַיַּצִּיגֵם לפני פ׳	577dcdf130f0b97decaf9e7ed74f8a6d.json		
-szotar=BDB|strong=H6440|entry_id=H6440|jelentes_szam=teljes|mezo=forditas_hu	H6440	47	אַבְרָהָם לִפְנֵי עֹמֵד	עֹמֵד לִפְנֵי אַבְרָהָם	עֹמֵד לִפְנֵי אַבְרָהָם	577dcdf130f0b97decaf9e7ed74f8a6d.json		
 szotar=BDB|strong=H6440|entry_id=H6440|jelentes_szam=teljes|mezo=forditas_hu	H6440	46	בְּפָנֶיךָ אִישׁ יַעֲמֹד לֹא	לֹא יַעֲמֹד אִישׁ בְּפָנֶיךָ	לֹא יַעֲמֹד אִישׁ בְּפָנֶיךָ	577dcdf130f0b97decaf9e7ed74f8a6d.json		
 szotar=BDB|strong=H6440|entry_id=H6440|jelentes_szam=teljes|mezo=forditas_hu	H6440	46	פְּנֵי מֵאֵת	מֵאֵת פְּנֵי	מֵאֵת פְּנֵי	577dcdf130f0b97decaf9e7ed74f8a6d.json		
 szotar=BDB|strong=H6440|entry_id=H6440|jelentes_szam=teljes|mezo=forditas_hu	H6440	8	פ ׳נָתַן י ׳לִדְרוֺשׁ	נָתַן פ׳ לִדְרוֺשׁ י׳	נָתַן פ׳ לִדְרוֹשׁ י׳	577dcdf130f0b97decaf9e7ed74f8a6d.json		
@@ -836,7 +835,6 @@ strong=H5603|sorszam=4	H5603	4	חוֺל טְמֻנֵי שְׂפֻנֵי	שְׂפֻ
 szotar=BDB|strong=H5603|entry_id=H5603|jelentes_szam=sz4|mezo=forditas_hu	H5603	4	חוֺל טְמֻנֵי שְׂפֻנֵי	שְׂפֻנֵי טְמֻנֵי חוֺל	שְׂפֻנֵי טְמֻנֵי חוֹל	c589d52c9656c28978129302fe2f2a32.json		
 szotar=BDB|strong=H5647|entry_id=H5647|jelentes_szam=teljes|mezo=forditas_hu	H5647	19	לַעֲבָדִים הֶעֱבִיד	הֶעֱבִיד לַעֲבָדִים	הֶעֱבִיד לַעֲבָדִים	3223ac468651921cff8dd880b7ca63c0.json		
 szotar=BDB|strong=H5647|entry_id=H5647|jelentes_szam=teljes|mezo=forditas_hu	H5647	9	ומנחה זבח עבד	עבד זבח ומנחה	עבד זבח ומנחה	3223ac468651921cff8dd880b7ca63c0.json		
-szotar=BDB|strong=H5647|entry_id=H5647|jelentes_szam=teljes|mezo=forditas_hu	H5647	5	׳ע על עבדה	ע׳ עבדה על	ע׳ עבדה על	3223ac468651921cff8dd880b7ca63c0.json		
 szotar=BDB|strong=H5647|entry_id=H5647|jelentes_szam=teljes|mezo=forditas_hu	H5647	5	מַעֲשֵׂהוּ עשׂה	עשׂה מַעֲשֵׂהוּ	עשׂה מַעֲשֵׂהוּ	3223ac468651921cff8dd880b7ca63c0.json		
 szotar=BDB|strong=H5650|entry_id=H5650|jelentes_szam=teljes|mezo=forditas_hu	H5650	9	לע ׳לקח	לקח לע׳	לקח לע׳	844edc2500cb471c7038013084098ba4.json		
 szotar=BDB|strong=H5650|entry_id=H5650|jelentes_szam=teljes|mezo=forditas_hu	H5650	9	לעבד היה	היה לעבד	היה לעבד	844edc2500cb471c7038013084098ba4.json		
@@ -1671,8 +1669,6 @@ strong=H1525|sorszam=2	H1525	2	לֹא הַגּוֺי	הַגּוֺי לֹא	הַ�
 szotar=BDB|strong=H1525|entry_id=H1525|jelentes_szam=sz2|mezo=forditas_hu	H1525	2	לֹא הַגּוֺי	הַגּוֺי לֹא	הַגּוֹי לֹא	5a0e71e39f4ebda261b5d68ad4395827.json		
 strong=H1530|sorszam=11	H1530	11	חָתוּם מַעְיָן נָעוּל גַּל כַּלָּ֑ה אֲחוֺתִי נָעוּל גַּן	גַּן נָעוּל אֲחוֺתִי כַּלָּ֑ה גַּל נָעוּל מַעְיָן חָתוּם	גַּן נָעוּל אֲחוֹתִי כַּלָּ֑ה גַּל נָעוּל מַעְיָן חָתוּם	3497de7977020dc068ccafc4e33c4481.json		
 szotar=BDB|strong=H1530|entry_id=H1530|jelentes_szam=sz11|mezo=forditas_hu	H1530	11	חָתוּם מַעְיָן נָעוּל גַּל כַּלָּ֑ה אֲחוֺתִי נָעוּל גַּן	גַּן נָעוּל אֲחוֺתִי כַּלָּ֑ה גַּל נָעוּל מַעְיָן חָתוּם	גַּן נָעוּל אֲחוֹתִי כַּלָּ֑ה גַּל נָעוּל מַעְיָן חָתוּם	3497de7977020dc068ccafc4e33c4481.json		
-strong=H1540|sorszam=22	H1540	22	לעיני צִדְקָתוֺ גִּלָּה	גִּלָּה צִדְקָתוֺ לעיני	גִּלָּה צִדְקָתוֹ לעיני	03c1f10a66b055cf360ded73dc2e000b.json		
-szotar=BDB|strong=H1540|entry_id=H1540|jelentes_szam=teljes|mezo=forditas_hu	H1540	22	לעיני צִדְקָתוֺ גִּלָּה	גִּלָּה צִדְקָתוֺ לעיני	גִּלָּה צִדְקָתוֹ לעיני	03c1f10a66b055cf360ded73dc2e000b.json		
 strong=H1558|sorszam=2	H1558	2	דְּ בִּגְלַל מִן	מִן בִּגְלַל דְּ	מִן בִּגְלַל דְּ	5cb17e467cab4fffc1c3dfba63880e88.json		
 szotar=BDB|strong=H1558|entry_id=H1558|jelentes_szam=sz2|mezo=forditas_hu	H1558	2	דְּ בִּגְלַל מִן	מִן בִּגְלַל דְּ	מִן בִּגְלַל דְּ	5cb17e467cab4fffc1c3dfba63880e88.json		
 strong=H1568|sorszam=14	H1568	14	הַגִּלְבֹּעַ מֵהַר	מֵהַר הַגִּלְבֹּעַ	מֵהַר הַגִּלְבֹּעַ	757a12cfd22e85e8ccdb9680200a1188.json		
@@ -1835,8 +1831,6 @@ strong=H1892|sorszam=4	H1892	4	הַהֶבֶל אַחֲרֵי הָלַךְ	הָל
 szotar=BDB|strong=H1892|entry_id=H1892|jelentes_szam=teljes|mezo=forditas_hu	H1892	4	הַהֶבֶל אַחֲרֵי הָלַךְ	הָלַךְ אַחֲרֵי הַהֶבֶל	הָלַךְ אַחֲרֵי הַהֶבֶל	2ee6e9424f40bf0521f9b2afb7b6dc93.json		
 strong=H1897|sorszam=6	H1897	6	נֶהְגֶּה הָגוֺ	הָגוֺ נֶהְגֶּה	הָגוֹ נֶהְגֶּה	017b8ca199437e667bdcf8c62f683110.json		
 szotar=BDB|strong=H1897|entry_id=H1897|jelentes_szam=sz6|mezo=forditas_hu	H1897	6	נֶהְגֶּה הָגוֺ	הָגוֺ נֶהְגֶּה	הָגוֹ נֶהְגֶּה	017b8ca199437e667bdcf8c62f683110.json		
-strong=H1925|sorszam=2	H1925	2	ה מַעֲבִיר ׳נוֺגֵשׂ	נוֺגֵשׂ מַעֲבִיר ה׳	נוֹגֵשׂ מַעֲבִיר ה׳	ced1d04b28734ad8d04200b9aa2453e8.json		
-szotar=BDB|strong=H1925|entry_id=H1925|jelentes_szam=sz2|mezo=forditas_hu	H1925	2	ה מַעֲבִיר ׳נוֺגֵשׂ	נוֺגֵשׂ מַעֲבִיר ה׳	נוֹגֵשׂ מַעֲבִיר ה׳	ced1d04b28734ad8d04200b9aa2453e8.json		
 strong=H1929|sorszam=2	H1929	2	לַיּוֺם הָהּ	הָהּ לַיּוֺם	הָהּ לַיּוֹם	170bfcb1260314f760b3e8ed76979dbf.json		
 szotar=BDB|strong=H1929|entry_id=H1929|jelentes_szam=sz2|mezo=forditas_hu	H1929	2	לַיּוֺם הָהּ	הָהּ לַיּוֺם	הָהּ לַיּוֹם	170bfcb1260314f760b3e8ed76979dbf.json		
 strong=H1931|sorszam=4	H1931	4	הא צדק מלך	מלך צדק הא	מלך צדק הא	da18ec01475e2a7d5349fb72d36d041c.json		
@@ -2085,7 +2079,6 @@ szotar=BDB|strong=H2399|entry_id=H2399|jelentes_szam=sz6|mezo=forditas_hu	H2399	
 strong=H2399|sorszam=7	H2399	7	חטאו על גבר	גבר על חטאו	גבר על חטאו	8fa1c0f5ac0813a85968327620d02858.json		
 szotar=BDB|strong=H2399|entry_id=H2399|jelentes_szam=sz7|mezo=forditas_hu	H2399	7	חטאו על גבר	גבר על חטאו	גבר על חטאו	8fa1c0f5ac0813a85968327620d02858.json		
 strong=H2403|sorszam=5	H2403	5	ח ׳אחר הלך	הלך אחר ח׳	הלך אחר ח׳	d9ce07e80fc14733907cc26bb6ab74de.json		
-strong=H2403|sorszam=5	H2403	5	בח ׳דבק	דבק בח׳	דבק בח׳	d9ce07e80fc14733907cc26bb6ab74de.json		
 strong=H2403|sorszam=5	H2403	5	בח ׳הלך	הלך בח׳	הלך בח׳	d9ce07e80fc14733907cc26bb6ab74de.json		
 szotar=BDB|strong=H2403|entry_id=H2403|jelentes_szam=teljes|mezo=forditas_hu	H2403	16	ח ׳הקריב	הקריב ח׳	הקריב ח׳	d9ce07e80fc14733907cc26bb6ab74de.json		
 szotar=BDB|strong=H2403|entry_id=H2403|jelentes_szam=teljes|mezo=forditas_hu	H2403	12	׳ח צְפִירֵי	צְפִירֵי ח׳	צְפִירֵי ח׳	d9ce07e80fc14733907cc26bb6ab74de.json		
@@ -2102,7 +2095,6 @@ szotar=BDB|strong=H2403|entry_id=H2403|jelentes_szam=teljes|mezo=forditas_hu	H24
 szotar=BDB|strong=H2403|entry_id=H2403|jelentes_szam=teljes|mezo=forditas_hu	H2403	6	ח ׳הִתְוַדָּה	הִתְוַדָּה ח׳	הִתְוַדָּה ח׳	d9ce07e80fc14733907cc26bb6ab74de.json		
 szotar=BDB|strong=H2403|entry_id=H2403|jelentes_szam=teljes|mezo=forditas_hu	H2403	6	מן דאג	דאג מן	דאג מן	d9ce07e80fc14733907cc26bb6ab74de.json		
 szotar=BDB|strong=H2403|entry_id=H2403|jelentes_szam=teljes|mezo=forditas_hu	H2403	5	ח ׳אחר הלך	הלך אחר ח׳	הלך אחר ח׳	d9ce07e80fc14733907cc26bb6ab74de.json		
-szotar=BDB|strong=H2403|entry_id=H2403|jelentes_szam=teljes|mezo=forditas_hu	H2403	5	בח ׳דבק	דבק בח׳	דבק בח׳	d9ce07e80fc14733907cc26bb6ab74de.json		
 szotar=BDB|strong=H2403|entry_id=H2403|jelentes_szam=teljes|mezo=forditas_hu	H2403	5	בח ׳הלך	הלך בח׳	הלך בח׳	d9ce07e80fc14733907cc26bb6ab74de.json		
 strong=H2403|sorszam=6	H2403	6	ח ׳הִתְוַדָּה	הִתְוַדָּה ח׳	הִתְוַדָּה ח׳	d9ce07e80fc14733907cc26bb6ab74de.json		
 strong=H2403|sorszam=6	H2403	6	מן דאג	דאג מן	דאג מן	d9ce07e80fc14733907cc26bb6ab74de.json		
@@ -2247,8 +2239,6 @@ strong=H2671|sorszam=4	H2671	4	׳ח י ׳בָּרוּר	ח׳ בָּרוּר י׳
 szotar=BDB|strong=H2671|entry_id=H2671|jelentes_szam=sz4|mezo=forditas_hu	H2671	4	׳ח י ׳בָּרוּר	ח׳ בָּרוּר י׳	ח׳ בָּרוּר י׳	0ea68abea16bf9eca7ae02c80abe8980.json		
 strong=H2673|sorszam=5	H2673	5	יח ׳צואר עד	עד צואר יח׳	עד צואר יח׳	4e65d50385c1f486a894034b6b62ac6c.json		
 szotar=BDB|strong=H2673|entry_id=H2673|jelentes_szam=sz5|mezo=forditas_hu	H2673	5	יח ׳צואר עד	עד צואר יח׳	עד צואר יח׳	4e65d50385c1f486a894034b6b62ac6c.json		
-strong=H2673|sorszam=6	H2673	6	גוים לשׁני עוד יֵחָ֫צוּ ולא	ולא יֵחָ֫צוּ עוד לשׁני גוים	ולא יֵחָ֫צוּ עוד לשׁני גוים	4e65d50385c1f486a894034b6b62ac6c.json		
-szotar=BDB|strong=H2673|entry_id=H2673|jelentes_szam=sz6|mezo=forditas_hu	H2673	6	גוים לשׁני עוד יֵחָ֫צוּ ולא	ולא יֵחָ֫צוּ עוד לשׁני גוים	ולא יֵחָ֫צוּ עוד לשׁני גוים	4e65d50385c1f486a894034b6b62ac6c.json		
 strong=H2689|sorszam=6	H2689	6	בח ׳הריע	הריע בח׳	הריע בח׳	268349cecb34c764f45a73bb83d57b02.json		
 strong=H2689|sorszam=6	H2689	6	בח תרועה ׳תקע	תקע תרועה בח׳	תקע תרועה בח׳	268349cecb34c764f45a73bb83d57b02.json		
 szotar=BDB|strong=H2689|entry_id=H2689|jelentes_szam=sz6|mezo=forditas_hu	H2689	6	בח ׳הריע	הריע בח׳	הריע בח׳	268349cecb34c764f45a73bb83d57b02.json		
@@ -2436,8 +2426,6 @@ strong=H3027|sorszam=32	H3027	32	מִיַּד בִּקֵּשׁ	בִּקֵּשׁ מ
 szotar=BDB|strong=H3027|entry_id=H3027|jelentes_szam=sz32|mezo=forditas_hu	H3027	32	לָקַח מִיַּד רָצוֺן	לָקַח רָצוֺן מִיַּד	לָקַח רָצוֹן מִיַּד	2ee03d93b45f7a12048fb08b92bd2e13.json		
 szotar=BDB|strong=H3027|entry_id=H3027|jelentes_szam=sz32|mezo=forditas_hu	H3027	32	מִיַּד הִקְרִיב	הִקְרִיב מִיַּד	הִקְרִיב מִיַּד	2ee03d93b45f7a12048fb08b92bd2e13.json		
 szotar=BDB|strong=H3027|entry_id=H3027|jelentes_szam=sz32|mezo=forditas_hu	H3027	32	מִיַּד בִּקֵּשׁ	בִּקֵּשׁ מִיַּד	בִּקֵּשׁ מִיַּד	2ee03d93b45f7a12048fb08b92bd2e13.json		
-strong=H3032|sorszam=3	H3032	3	עַל גוֺרָל יַדוּ	יַדוּ גוֺרָל עַל	יַדּוּ גוֹרָל עַל	390d5a0b46cb6449956b6fc16ac2945f.json		
-szotar=BDB|strong=H3032|entry_id=H3032|jelentes_szam=sz3|mezo=forditas_hu	H3032	3	עַל גוֺרָל יַדוּ	יַדוּ גוֺרָל עַל	יַדּוּ גוֹרָל עַל	390d5a0b46cb6449956b6fc16ac2945f.json		
 strong=H3034|sorszam=3	H3034	3	יום כל מודן	מודן כל יום	מודן כל יום	0d2cf77fbb88c8641ea5712697fe8fdd.json		
 strong=H3034|sorszam=3	H3034	3	ומודא עבד	עבד ומודא	עבד ומודא	0d2cf77fbb88c8641ea5712697fe8fdd.json		
 strong=H3045|sorszam=9	H3045	9	לִשְׂמאֹלוֺ בֵין־יְמִינוֺ יָדְעוּ לֹא	לֹא יָדְעוּ בֵין־יְמִינוֺ לִשְׂמאֹלוֺ	לֹא יָדְֽעוּ בֵין־יְמִינוֹ לִשְׂמֹאלוֹ	0ca5f9026f8c1fed99b79c9d2dc5d7d7.json		
@@ -2641,8 +2629,6 @@ strong=H3519|sorszam=13	H3519	13	כ ׳שׂים לְ	שׂים כ׳ לְ	שׂים כ
 strong=H3519|sorszam=13	H3519	13	כ ׳נתן לְ	נתן כ׳ לְ	נתן כ׳ לְ	879910b0787d6377d115f8b5c6a6e304.json		
 strong=H3521|sorszam=3	H3521	3	גָּלִיל ארץ	ארץ גָּלִיל	ארץ גָּלִיל	b829073222466004e290007294aa2ed7.json		
 szotar=BDB|strong=H3521|entry_id=H3521|jelentes_szam=sz3|mezo=forditas_hu	H3521	3	גָּלִיל ארץ	ארץ גָּלִיל	ארץ גָּלִיל	b829073222466004e290007294aa2ed7.json		
-strong=H3527|sorszam=3	H3527	3	אכל יתן לְמַכְֶבִּיר	לְמַכְֶבִּיר יתן אכל	לְמַכְבִּיר יתן אכל	3f1aff8eca7cc3b67c430d182bcfa830.json		
-szotar=BDB|strong=H3527|entry_id=H3527|jelentes_szam=sz3|mezo=forditas_hu	H3527	3	אכל יתן לְמַכְֶבִּיר	לְמַכְֶבִּיר יתן אכל	לְמַכְבִּיר יתן אכל	3f1aff8eca7cc3b67c430d182bcfa830.json		
 strong=H3528|sorszam=2	H3528	2	הָיָה כְּבָר	כְּבָר הָיָה	כְּבָר הָיָה	4724981ae71d21f9f605b3e07ffe88e2.json		
 szotar=BDB|strong=H3528|entry_id=H3528|jelentes_szam=sz2|mezo=forditas_hu	H3528	2	הָיָה כְּבָר	כְּבָר הָיָה	כְּבָר הָיָה	4724981ae71d21f9f605b3e07ffe88e2.json		
 strong=H3532|sorszam=5	H3532	5	כ ׳גֵּז	גֵּז כ׳	גֵּז כ׳	c2cce7deeccefd9bd4d14872f7c48de1.json		
@@ -2735,8 +2721,6 @@ szotar=BDB|strong=H3612|entry_id=H3612|jelentes_szam=sz2|mezo=forditas_hu	H3612	
 strong=H3615|sorszam=7	H3615	7	עַל לָבוֺא	לָבוֺא עַל	לָבוֹא עַל	158397840bc062f6c9ea9af38ce14ed5.json		
 strong=H3615|sorszam=16	H3615	16	לְ הֵחֵל	הֵחֵל לְ	הֵחֵל לְ	158397840bc062f6c9ea9af38ce14ed5.json		
 strong=H3615|sorszam=22	H3615	22	תִּכְלָא חֵקְךָ בְּקֶרֶב	בְּקֶרֶב חֵקְךָ תִּכְלָא	בְּקֶרֶב חֵקְךָ תִּכְלָא	158397840bc062f6c9ea9af38ce14ed5.json		
-strong=H3617|sorszam=5	H3617	5	כ ׳עָשָׂה	עָשָׂה כ׳	עשׂה: כ׳	158397840bc062f6c9ea9af38ce14ed5.json		
-szotar=BDB|strong=H3617|entry_id=H3617|jelentes_szam=sz5|mezo=forditas_hu	H3617	5	כ ׳עָשָׂה	עָשָׂה כ׳	עשׂה: כ׳	158397840bc062f6c9ea9af38ce14ed5.json		
 strong=H3627|sorszam=5	H3627	5	חָמָם כְּלֵי	כְּלֵי חָמָם	כְּלֵי חָמָם	3f652db1ca027cbc0be2be4cd418bf78.json		
 szotar=BDB|strong=H3627|entry_id=H3627|jelentes_szam=teljes|mezo=forditas_hu	H3627	10	אֱלֹהִים ׳כ בֵית	כ׳ בֵית אֱלֹהִים	כ׳ בֵית אֱלֹהִים	3f652db1ca027cbc0be2be4cd418bf78.json		
 szotar=BDB|strong=H3627|entry_id=H3627|jelentes_szam=teljes|mezo=forditas_hu	H3627	5	חָמָם כְּלֵי	כְּלֵי חָמָם	כְּלֵי חָמָם	3f652db1ca027cbc0be2be4cd418bf78.json		
@@ -2755,8 +2739,6 @@ szotar=BDB|strong=H3639|entry_id=H3639|jelentes_szam=sz4|mezo=forditas_hu	H3639	
 szotar=BDB|strong=H3639|entry_id=H3639|jelentes_szam=sz4|mezo=forditas_hu	H3639	4	בַּכּ ׳הלך	הלך בַּכּ׳	הלך בַּכּ׳	7fc1de380de7c2242ef8879aac828736.json		
 strong=H3644|sorszam=3	H3644	3	דְּ כְּמָא	כְּמָא דְּ	כְּמָא דְּ	86b856fe71cb092c02f6b0655609c9c2.json		
 szotar=BDB|strong=H3644|entry_id=H3644|jelentes_szam=sz3|mezo=forditas_hu	H3644	3	דְּ כְּמָא	כְּמָא דְּ	כְּמָא דְּ	86b856fe71cb092c02f6b0655609c9c2.json		
-strong=H3644|sorszam=7	H3644	7	הַשַּׁחַר עָלָה כְּמוֺ	כְּמוֺ עָלָה הַשַּׁחַר	כְּמוֹ עָלָה הַשַּׁחַר	86b856fe71cb092c02f6b0655609c9c2.json		
-szotar=BDB|strong=H3644|entry_id=H3644|jelentes_szam=sz7|mezo=forditas_hu	H3644	7	הַשַּׁחַר עָלָה כְּמוֺ	כְּמוֺ עָלָה הַשַּׁחַר	כְּמוֹ עָלָה הַשַּׁחַר	86b856fe71cb092c02f6b0655609c9c2.json		
 strong=H3645|sorszam=2	H3645	2	כמש עשתר	עשתר כמש	עשתר כמש	2bfa346402e419538aeeafac5ec2e50e.json		
 szotar=BDB|strong=H3645|entry_id=H3645|jelentes_szam=sz2|mezo=forditas_hu	H3645	2	כמש עשתר	עשתר כמש	עשתר כמש	2bfa346402e419538aeeafac5ec2e50e.json		
 strong=H3647|sorszam=3	H3647	3	בְּאוֺצְרֹתָ֑י חָתוּם	חָתוּם בְּאוֺצְרֹתָ֑י	חָתוּם בְּאוֹצְרֹתָ֑י	68b36578da81243def4594f83b813aca.json		
@@ -2782,8 +2764,6 @@ szotar=BDB|strong=H3658|entry_id=H3658|jelentes_szam=sz2|mezo=forditas_hu	H3658	
 szotar=BDB|strong=H3658|entry_id=H3658|jelentes_szam=sz2|mezo=forditas_hu	H3658	2	בְּ נִבָּא	נִבָּא בְּ	נִבָּא בְּ	9374b800d704a0ba48503ff2fb711eae.json		
 szotar=BDB|strong=H3658|entry_id=H3658|jelentes_szam=sz2|mezo=forditas_hu	H3658	2	בְּ מַשְׁמִיעִים	מַשְׁמִיעִים בְּ	מַשְׁמִיעִים בְּ	9374b800d704a0ba48503ff2fb711eae.json		
 szotar=BDB|strong=H3658|entry_id=H3658|jelentes_szam=sz2|mezo=forditas_hu	H3658	2	בְּ מְשַׂחֵק	מְשַׂחֵק בְּ	מְשַׂחֵק בְּ	9374b800d704a0ba48503ff2fb711eae.json		
-strong=H3664|sorszam=4	H3664	4	אֶל־אַדְמָתָם וְכִנַּסְתִּים	וְכִנַּסְתִּים אֶל־אַדְמָתָם	וְכִנַּסְתִּים אֶל־אַדְמָתָם	fd315ab10efd8ddffe1486ce42a44f8e.json		
-szotar=BDB|strong=H3664|entry_id=H3664|jelentes_szam=sz4|mezo=forditas_hu	H3664	4	אֶל־אַדְמָתָם וְכִנַּסְתִּים	וְכִנַּסְתִּים אֶל־אַדְמָתָם	וְכִנַּסְתִּים אֶל־אַדְמָתָם	fd315ab10efd8ddffe1486ce42a44f8e.json		
 strong=H3671|sorszam=2	H3671	2	מראה בכנף אחז	אחז בכנף מראה	אחז בכנף מראה	47f222fc3f36aa621ac153129651da58.json		
 szotar=BDB|strong=H3671|entry_id=H3671|jelentes_szam=teljes|mezo=forditas_hu	H3671	2	מראה בכנף אחז	אחז בכנף מראה	אחז בכנף מראה	47f222fc3f36aa621ac153129651da58.json		
 strong=H3674|sorszam=2	H3674	2	כְּנָוֺתָו֯ שְׁאָר	שְׁאָר כְּנָוֺתָו֯			Ezsd 4:7	וּשְׁאָ֣ר כְּנָוֺתָ֔יו
@@ -2837,8 +2817,6 @@ strong=H3725|sorszam=2	H3725	2	הַכּ ׳הַטַּאת	הַטַּאת הַכּ
 szotar=BDB|strong=H3725|entry_id=H3725|jelentes_szam=sz2|mezo=forditas_hu	H3725	2	הַכּ ׳הַטַּאת	הַטַּאת הַכּ׳	הַטַּאת הַכּ׳	227212c76bcaa138e7ea918fcfd283b9.json		
 strong=H3734|sorszam=2	H3734	2	שֶׁמֶן בַּת	בַּת שֶׁמֶן	בַּת שֶׁמֶן	39916428b0fdb3a1f2e4de31d32d23e4.json		
 szotar=BDB|strong=H3734|entry_id=H3734|jelentes_szam=sz2|mezo=forditas_hu	H3734	2	שֶׁמֶן בַּת	בַּת שֶׁמֶן	בַּת שֶׁמֶן	39916428b0fdb3a1f2e4de31d32d23e4.json		
-strong=H3741|sorszam=2	H3741	2	והיתה רעים נות כֶרת	והיתה כֶרת נות רעים	והיתה כרת נות רעים	4898bcba48b1b18338e6c8133d13ba64.json		
-szotar=BDB|strong=H3741|entry_id=H3741|jelentes_szam=sz2|mezo=forditas_hu	H3741	2	והיתה רעים נות כֶרת	והיתה כֶרת נות רעים	והיתה כרת נות רעים	4898bcba48b1b18338e6c8133d13ba64.json		
 strong=H3759|sorszam=5	H3759	5	יַעַר מִדְבָּר	מִדְבָּר יַעַר	מִדְבָּר, יַעַר	cd228f0fc873c4cf47f7932b9d3e9324.json		
 szotar=BDB|strong=H3759|entry_id=H3759|jelentes_szam=sz5|mezo=forditas_hu	H3759	5	יַעַר מִדְבָּר	מִדְבָּר יַעַר	מִדְבָּר, יַעַר	cd228f0fc873c4cf47f7932b9d3e9324.json		
 strong=H3760|sorszam=3	H3760	3	הַשָּׁרוֺן הַלְּבָּנוֺן	הַלְּבָּנוֺן הַשָּׁרוֺן	הַלְּבָנוֹן, הַשָּׁרוֹן	cd228f0fc873c4cf47f7932b9d3e9324.json		
@@ -3418,10 +3396,8 @@ strong=H5060|sorszam=16	H5060	16	לְ עַד	עַד לְ	עַד לְ	0babcc8c6f0
 szotar=BDB|strong=H5060|entry_id=H5060|jelentes_szam=teljes|mezo=forditas_hu	H5060	16	לְ עַד	עַד לְ	עַד לְ	0babcc8c6f0c0e44bb0323d73ef46948.json		
 strong=H5066|sorszam=8	H5066	8	חֲבֵרָו נֹגֵשׂ	נֹגֵשׂ חֲבֵרָו	נֹגֵשׂ חֲבֵרָו	65e0380edb5d480db2017f4c6b18a76e.json		
 strong=H5071|sorszam=7	H5071	7	נ ׳נתן	נתן נ׳	נתן נ׳	0bcc8ea418d475b64377c352604abd2b.json		
-strong=H5071|sorszam=7	H5071	7	נ ׳עשׂה	עשׂה נ׳	עשׂה נ׳	0bcc8ea418d475b64377c352604abd2b.json		
 strong=H5071|sorszam=7	H5071	7	נ ׳הביא	הביא נ׳	הביא נ׳	0bcc8ea418d475b64377c352604abd2b.json		
 szotar=BDB|strong=H5071|entry_id=H5071|jelentes_szam=sz7|mezo=forditas_hu	H5071	7	נ ׳נתן	נתן נ׳	נתן נ׳	0bcc8ea418d475b64377c352604abd2b.json		
-szotar=BDB|strong=H5071|entry_id=H5071|jelentes_szam=sz7|mezo=forditas_hu	H5071	7	נ ׳עשׂה	עשׂה נ׳	עשׂה נ׳	0bcc8ea418d475b64377c352604abd2b.json		
 szotar=BDB|strong=H5071|entry_id=H5071|jelentes_szam=sz7|mezo=forditas_hu	H5071	7	נ ׳הביא	הביא נ׳	הביא נ׳	0bcc8ea418d475b64377c352604abd2b.json		
 strong=H5079|sorszam=3	H5079	3	בְּנִדָּתָהּ אִשָּׁה	אִשָּׁה בְּנִדָּתָהּ	אִשָּׁה בְּנִדָּתָהּ	2ff379204480bc0903c9b04c7380a86d.json		
 szotar=BDB|strong=H5079|entry_id=H5079|jelentes_szam=sz3|mezo=forditas_hu	H5079	3	בְּנִדָּתָהּ אִשָּׁה	אִשָּׁה בְּנִדָּתָהּ	אִשָּׁה בְּנִדָּתָהּ	2ff379204480bc0903c9b04c7380a86d.json		
@@ -3719,7 +3695,6 @@ strong=H5630|sorszam=2	H5630	2	הַסִּרְיֹנוֺת לִבְשׁוּ	לִב
 szotar=BDB|strong=H5630|entry_id=H5630|jelentes_szam=sz2|mezo=forditas_hu	H5630	2	הַסִּרְיֹנוֺת לִבְשׁוּ	לִבְשׁוּ הַסִּרְיֹנוֺת			Jer 46:4	לִבְשׁ֖וּ הַסִּרְיֹנֹֽת
 strong=H5638|sorszam=2	H5638	2	עָבָ֑ר הַסְּתָ֯ו	הַסְּתָ֯ו עָבָ֑ר			Én 2:11	הַסְּתָ֖יו עָבָ֑ר
 szotar=BDB|strong=H5638|entry_id=H5638|jelentes_szam=sz2|mezo=forditas_hu	H5638	2	עָבָ֑ר הַסְּתָ֯ו	הַסְּתָ֯ו עָבָ֑ר			Én 2:11	הַסְּתָ֖יו עָבָ֑ר
-strong=H5647|sorszam=5	H5647	5	׳ע על עבדה	ע׳ עבדה על	ע׳ עבדה על	3223ac468651921cff8dd880b7ca63c0.json		
 strong=H5647|sorszam=5	H5647	5	מַעֲשֵׂהוּ עשׂה	עשׂה מַעֲשֵׂהוּ	עשׂה מַעֲשֵׂהוּ	3223ac468651921cff8dd880b7ca63c0.json		
 strong=H5647|sorszam=9	H5647	9	ומנחה זבח עבד	עבד זבח ומנחה	עבד זבח ומנחה	3223ac468651921cff8dd880b7ca63c0.json		
 strong=H5647|sorszam=19	H5647	19	לַעֲבָדִים הֶעֱבִיד	הֶעֱבִיד לַעֲבָדִים	הֶעֱבִיד לַעֲבָדִים	3223ac468651921cff8dd880b7ca63c0.json		
@@ -4119,8 +4094,6 @@ strong=H6118|sorszam=5	H6118	5	ע ׳בְּקֹלִי שָׁמַעְתָּ אֲשׁ
 szotar=BDB|strong=H6118|entry_id=H6118|jelentes_szam=sz5|mezo=forditas_hu	H6118	5	ע ׳בְּקֹלִי שָׁמַעְתָּ אֲשֶׁר	ע׳ אֲשֶׁר שָׁמַעְתָּ בְּקֹלִי	ע׳ אֲשֶׁר שָׁמַעְתָּ בְּקֹלִי	2e686aeee78ea70fdf2ad869cb4cdca9.json		
 strong=H6118|sorszam=7	H6118	7	׳ע לְעוֺלָם	לְעוֺלָם ע׳	לְעוֹלָם ע׳	2e686aeee78ea70fdf2ad869cb4cdca9.json		
 szotar=BDB|strong=H6118|entry_id=H6118|jelentes_szam=sz7|mezo=forditas_hu	H6118	7	׳ע לְעוֺלָם	לְעוֺלָם ע׳	לְעוֹלָם ע׳	2e686aeee78ea70fdf2ad869cb4cdca9.json		
-strong=H6119|sorszam=3	H6119	3	אָחִיו בַּעֲקֵב אֹחֶזֶת וְיָדוֺ	וְיָדוֺ אֹחֶזֶת בַּעֲקֵב אָחִיו	וְיָדוֹ אֹחֶזֶת בַּעֲקֵב אָחִיו	2e686aeee78ea70fdf2ad869cb4cdca9.json		
-szotar=BDB|strong=H6119|entry_id=H6119|jelentes_szam=sz3|mezo=forditas_hu	H6119	3	אָחִיו בַּעֲקֵב אֹחֶזֶת וְיָדוֺ	וְיָדוֺ אֹחֶזֶת בַּעֲקֵב אָחִיו	וְיָדוֹ אֹחֶזֶת בַּעֲקֵב אָחִיו	2e686aeee78ea70fdf2ad869cb4cdca9.json		
 strong=H6119|sorszam=4	H6119	4	נוֺדָ֑עוּ לֹא עִקְּבוֺתֶיךָ	עִקְּבוֺתֶיךָ לֹא נוֺדָ֑עוּ	עִקְּבוֹתֶיךָ לֹא נוֹדָ֑עו	2e686aeee78ea70fdf2ad869cb4cdca9.json		
 szotar=BDB|strong=H6119|entry_id=H6119|jelentes_szam=sz4|mezo=forditas_hu	H6119	4	נוֺדָ֑עוּ לֹא עִקְּבוֺתֶיךָ	עִקְּבוֺתֶיךָ לֹא נוֺדָ֑עוּ	עִקְּבוֹתֶיךָ לֹא נוֹדָ֑עו	2e686aeee78ea70fdf2ad869cb4cdca9.json		
 strong=H6120|sorszam=2	H6120	2	יְסֻבֵּנִי עֲקֵבַי עֲוֺן	עֲוֺן עֲקֵבַי יְסֻבֵּנִי	עֲוֹן עֲקֵבַי יְסֻבֵנִי	2e686aeee78ea70fdf2ad869cb4cdca9.json		
@@ -4236,7 +4209,6 @@ strong=H6440|sorszam=46	H6440	46	בְּפָנֶיךָ אִישׁ יַעֲמֹד �
 strong=H6440|sorszam=46	H6440	46	פְּנֵי מֵאֵת	מֵאֵת פְּנֵי	מֵאֵת פְּנֵי	577dcdf130f0b97decaf9e7ed74f8a6d.json		
 strong=H6440|sorszam=47	H6440	47	לפני י הִקְרָה ׳כִּי	כִּי הִקְרָה י׳ לפני	כִּי הִקְרָה י׳ לפני	577dcdf130f0b97decaf9e7ed74f8a6d.json		
 strong=H6440|sorszam=47	H6440	47	פ ׳לפני וַיַּצִּיגֵם	וַיַּצִּיגֵם לפני פ׳	וַיַּצִּיגֵם לפני פ׳	577dcdf130f0b97decaf9e7ed74f8a6d.json		
-strong=H6440|sorszam=47	H6440	47	אַבְרָהָם לִפְנֵי עֹמֵד	עֹמֵד לִפְנֵי אַבְרָהָם	עֹמֵד לִפְנֵי אַבְרָהָם	577dcdf130f0b97decaf9e7ed74f8a6d.json		
 strong=H6440|sorszam=50	H6440	50	לִפְנֵי הִשְׁתַּחֲוָה	הִשְׁתַּחֲוָה לִפְנֵי	הִשְׁתַּחֲוָה לִפְנֵי	577dcdf130f0b97decaf9e7ed74f8a6d.json		
 strong=H6440|sorszam=50	H6440	50	ל ׳עָבַד	עָבַד ל׳	עָבַד ל׳	577dcdf130f0b97decaf9e7ed74f8a6d.json		
 strong=H6440|sorszam=52	H6440	52	לפני ויצא בא	בא ויצא לפני	בא ויצא לפני	577dcdf130f0b97decaf9e7ed74f8a6d.json		
@@ -4862,8 +4834,6 @@ strong=H8154|sorszam=3	H8154	3	וגו אוֺצַר ׳יִשְׁסֶה	יִשְׁס
 szotar=BDB|strong=H8154|entry_id=H8154|jelentes_szam=sz3|mezo=forditas_hu	H8154	3	וגו אוֺצַר ׳יִשְׁסֶה	יִשְׁסֶה אוֺצַר וגו׳	יִשְׁסֶה אוֹצַר וגו׳	8b79aa3e7652c815f1a109a84237723d.json		
 strong=H8173|sorszam=4	H8173	4	וּשְׁעוּ הִשְׁתָּעוּ	הִשְׁתָּעוּ וּשְׁעוּ	הִשְׁתָּעוּ וּשְׁעוּ	910a0cc5610f3caf3d36325b5c8133c4.json		
 szotar=BDB|strong=H8173|entry_id=H8173|jelentes_szam=sz4|mezo=forditas_hu	H8173	4	וּשְׁעוּ הִשְׁתָּעוּ	הִשְׁתָּעוּ וּשְׁעוּ	הִשְׁתָּעוּ וּשְׁעוּ	910a0cc5610f3caf3d36325b5c8133c4.json		
-strong=H8178|sorszam=2	H8178	2	עַל נָשַׁמּוּ	נָשַׁמּוּ עַל	נָשַׁמּוּ עַל	a420e6f713261e2e652167c54164b7dd.json		
-szotar=BDB|strong=H8178|entry_id=H8178|jelentes_szam=sz2|mezo=forditas_hu	H8178	2	עַל נָשַׁמּוּ	נָשַׁמּוּ עַל	נָשַׁמּוּ עַל	a420e6f713261e2e652167c54164b7dd.json		
 strong=H8179|sorszam=3	H8179	3	שׁ ׳עָבַר	עָבַר שׁ׳	עָבַר שׁ׳	1fa22fda052fb3a10b56cdcfffe9e615.json		
 szotar=BDB|strong=H8179|entry_id=H8179|jelentes_szam=teljes|mezo=forditas_hu	H8179	12	׳שׁ י בֵּית שַׁעַר ׳הַמִּזְבֵּחַ הַקַּדְמֹנִי	שׁ׳ הַמִּזְבֵּחַ שַׁעַר בֵּית י׳ הַקַּדְמֹנִי	שׁ׳ הַמִּזְבֵּחַ שַׁעַר בֵּית י׳ הַקַּדְמֹנִי	1fa22fda052fb3a10b56cdcfffe9e615.json		
 szotar=BDB|strong=H8179|entry_id=H8179|jelentes_szam=teljes|mezo=forditas_hu	H8179	7	שׁ ׳יָצָא	יָצָא שׁ׳	יָצָא שׁ׳	1fa22fda052fb3a10b56cdcfffe9e615.json		
@@ -4931,8 +4901,6 @@ strong=H8327|sorszam=3	H8327	3	בְּ תְּשָׁרֵשׁ	תְּשָׁרֵשׁ בְ
 szotar=BDB|strong=H8327|entry_id=H8327|jelentes_szam=sz3|mezo=forditas_hu	H8327	3	בְּ תְּשָׁרֵשׁ	תְּשָׁרֵשׁ בְּ	תְּשָׁרֵשׁ בְּ	6e577fe86ec8000b553763d47da0112a.json		
 strong=H8328|sorszam=5	H8328	5	הָרִים רָאשֵׁי	רָאשֵׁי הָרִים	רָאשֵׁי הָרִים	1d16cf7b3e59aa99a67dbda2e4c8a03a.json		
 szotar=BDB|strong=H8328|entry_id=H8328|jelentes_szam=sz5|mezo=forditas_hu	H8328	5	הָרִים רָאשֵׁי	רָאשֵׁי הָרִים	רָאשֵׁי הָרִים	1d16cf7b3e59aa99a67dbda2e4c8a03a.json		
-strong=H8334|sorszam=12	H8334	12	י בְּרִית ׳אֲרוֺן ׳שׁ לִפְנֵי	שׁ׳ לִפְנֵי אֲרוֺן בְּרִית י׳	שׁ׳ לִפְנֵי אֲרוֹן בְּרִית י׳	07c72f4fcb538202c47c0a776c9abe54.json		
-szotar=BDB|strong=H8334|entry_id=H8334|jelentes_szam=teljes|mezo=forditas_hu	H8334	12	י בְּרִית ׳אֲרוֺן ׳שׁ לִפְנֵי	שׁ׳ לִפְנֵי אֲרוֺן בְּרִית י׳	שׁ׳ לִפְנֵי אֲרוֹן בְּרִית י׳	07c72f4fcb538202c47c0a776c9abe54.json		
 strong=H8342|sorszam=2	H8342	2	שׂ ׳שֶׁמֶן	שֶׁמֶן שׂ׳	שֶׁמֶן שׂ׳	48c5691308a3cd1d2d17c9dc073e4a99.json		
 szotar=BDB|strong=H8342|entry_id=H8342|jelentes_szam=sz2|mezo=forditas_hu	H8342	2	שׂ ׳שֶׁמֶן	שֶׁמֶן שׂ׳	שֶׁמֶן שׂ׳	48c5691308a3cd1d2d17c9dc073e4a99.json		
 strong=H8354|sorszam=9	H8354	9	׳שׁ שַׁדַּי מֵחֲמַת	שׁ׳ מֵחֲמַת שַׁדַּי	שׁ׳ מֵחֲמַת שַׁדַּי	04a416a0511627ec0fbc7cce74085bb0.json		
@@ -5004,9 +4972,7 @@ szotar=BDB|strong=H8511|entry_id=H8511|jelentes_szam=sz3|mezo=forditas_hu	H8511	
 strong=H8537|sorszam=6	H8537	6	וְתֻמִּים אוּרִים	אוּרִים וְתֻמִּים	אוּרִים וְתֻמִּים	7fe9c7d0c849f3a0b30d6b37b0150bbe.json		
 szotar=BDB|strong=H8537|entry_id=H8537|jelentes_szam=sz6|mezo=forditas_hu	H8537	6	וְתֻמִּים אוּרִים	אוּרִים וְתֻמִּים	אוּרִים וְתֻמִּים	7fe9c7d0c849f3a0b30d6b37b0150bbe.json		
 strong=H8549|sorszam=6	H8549	6	ת ׳וַיַּתֵּר דרכו	וַיַּתֵּר ת׳ דרכו	וַיַּתֵּר ת׳ דרכו֯	fc79b3672c18462a0b08644e8129795f.json		
-szotar=BDB|strong=H8549|entry_id=H8549|jelentes_szam=teljes|mezo=forditas_hu	H8549	7	׳י ׳בְּת וּבֶאֱמֶת עִבְדוּ	עִבְדוּ י׳ בְּת׳ וּבֶאֱמֶת	עִבְדוּ י׳ בְּת׳ וּבֶאֱמֶת	fc79b3672c18462a0b08644e8129795f.json		
 szotar=BDB|strong=H8549|entry_id=H8549|jelentes_szam=teljes|mezo=forditas_hu	H8549	6	ת ׳וַיַּתֵּר דרכו	וַיַּתֵּר ת׳ דרכו	וַיַּתֵּר ת׳ דרכו֯	fc79b3672c18462a0b08644e8129795f.json		
-strong=H8549|sorszam=7	H8549	7	׳י ׳בְּת וּבֶאֱמֶת עִבְדוּ	עִבְדוּ י׳ בְּת׳ וּבֶאֱמֶת	עִבְדוּ י׳ בְּת׳ וּבֶאֱמֶת	fc79b3672c18462a0b08644e8129795f.json		
 strong=H8565|sorszam=2	H8565	2	ת ׳מְקוֺם	מְקוֺם ת׳	מְקוֹם ת׳	9da84774e4c3b4d52562f8296e77fb1f.json		
 strong=H8565|sorszam=2	H8565	2	לְ נָתַתִּי	נָתַתִּי לְ	נָתַתִּי לְ	9da84774e4c3b4d52562f8296e77fb1f.json		
 szotar=BDB|strong=H8565|entry_id=H8565|jelentes_szam=sz2|mezo=forditas_hu	H8565	2	ת ׳מְקוֺם	מְקוֺם ת׳	מְקוֹם ת׳	9da84774e4c3b4d52562f8296e77fb1f.json		
@@ -5026,10 +4992,8 @@ strong=H8641|sorszam=7	H8641	7	הַמָּוֶת שְׂדוֺת	שְׂדוֺת הַ
 szotar=BDB|strong=H8641|entry_id=H8641|jelentes_szam=teljes|mezo=forditas_hu	H8641	7	עֲרֵמוֺת וּשְׂדֵי	וּשְׂדֵי עֲרֵמוֺת	וּשְׂדֵי עֲרֵמוֹת	530062ef5943cf19fa17cf51f9f51687.json		
 szotar=BDB|strong=H8641|entry_id=H8641|jelentes_szam=teljes|mezo=forditas_hu	H8641	7	הַמָּוֶת שְׂדוֺת	שְׂדוֺת הַמָּוֶת	שְׂדוֹת הַמָּוֶת	530062ef5943cf19fa17cf51f9f51687.json		
 strong=H8668|sorszam=3	H8668	3	י ׳תְּשׁוּעַת	תְּשׁוּעַת י׳	תְּשׁוּעַת י׳	fd555666829bf7ea865f6f5eea71956d.json		
-strong=H8668|sorszam=3	H8668	3	ת יִשְׂרָאֵל ׳נוֺשַׁע עולמים	נוֺשַׁע יִשְׂרָאֵל ת׳ עולמים	נוֹשַׁע יִשְׂרָאֵל ת׳ עולמים	fd555666829bf7ea865f6f5eea71956d.json		
 strong=H8668|sorszam=3	H8668	3	ת ׳נָתַתָּ וגו ׳בְּיַד	נָתַתָּ ת׳ בְּיַד וגו׳	נָתַתָּ ת׳ בְּיַד וגו׳	fd555666829bf7ea865f6f5eea71956d.json		
 szotar=BDB|strong=H8668|entry_id=H8668|jelentes_szam=sz3|mezo=forditas_hu	H8668	3	י ׳תְּשׁוּעַת	תְּשׁוּעַת י׳	תְּשׁוּעַת י׳	fd555666829bf7ea865f6f5eea71956d.json		
-szotar=BDB|strong=H8668|entry_id=H8668|jelentes_szam=sz3|mezo=forditas_hu	H8668	3	ת יִשְׂרָאֵל ׳נוֺשַׁע עולמים	נוֺשַׁע יִשְׂרָאֵל ת׳ עולמים	נוֹשַׁע יִשְׂרָאֵל ת׳ עולמים	fd555666829bf7ea865f6f5eea71956d.json		
 szotar=BDB|strong=H8668|entry_id=H8668|jelentes_szam=sz3|mezo=forditas_hu	H8668	3	ת ׳נָתַתָּ וגו ׳בְּיַד	נָתַתָּ ת׳ בְּיַד וגו׳	נָתַתָּ ת׳ בְּיַד וגו׳	fd555666829bf7ea865f6f5eea71956d.json		
 strong=H8671|sorszam=3	H8671	3	הַתְּשׁיֵעִית הַשָּׁנָה	הַשָּׁנָה הַתְּשׁיֵעִית			3Móz 25:22	הַשָּׁנָ֣ה הַתְּשִׁיעִ֗ת
 szotar=BDB|strong=H8671|entry_id=H8671|jelentes_szam=sz3|mezo=forditas_hu	H8671	3	הַתְּשׁיֵעִית הַשָּׁנָה	הַשָּׁנָה הַתְּשׁיֵעִית			3Móz 25:22	הַשָּׁנָ֣ה הַתְּשִׁיעִ֗ת

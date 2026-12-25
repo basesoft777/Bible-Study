@@ -182,7 +182,7 @@ A szócikkben a hely utáni következő hivatkozás: Ézs 51:10: הֲל֤וֹא 
 
 ### O3027
 Szócikk: H2638 — חָסֵר | cha.sar- | melléknév
-Hely: …admen? 2Sam 3:29 in need of bread, so Prov 12:9; usually חֲסַר־לֵב lacking understanding, sense 6:32; 7:7; 9:4, 16; 10:13; 11:12; 12:11; 15:21; אָדָם ח׳־לֵב 17:18; 24:30; נָּגִיד ח׳ תְּבוּנוֺת 28:16;  ⟦ ? ⟧  Eccl 6:2 neither is he lacking for his soul in aught of (מן particle) all that he desireth.…
+> Hely: …admen? 2Sam 3:29 in need of bread, so Prov 12:9; usually חֲסַר־לֵב lacking understanding, sense 6:32; 7:7; 9:4, 16; 10:13; 11:12; 12:11; 15:21; אָדָם ח׳־לֵב 17:18; 24:30; נָּגִיד ח׳ תְּבוּנוֺת 28:16;  ⟦ ? ⟧  Eccl 6:2 neither is he lacking for his soul in aught of (מן particle) all that he desireth.…
 1) אֵינֶנּוּ חָסֵר לְנַפְשׁוֺ מִכֹּל וג׳
 2) וג׳ מִכֹּל לְנַפְשׁוֺ חָסֵר אֵינֶנּוּ
 A szócikkben a hely utáni következő hivatkozás: Préd 6:2: אִ֣ישׁ אֲשֶׁ֣ר יִתֶּן ל֣וֹ הָאֱלֹהִ֡ים עֹשֶׁר֩ וּנְכָסִ֨ים וְכָב֜וֹד וְֽאֵינֶ֨נּוּ חָסֵ֥ר לְנַפְשׁ֣וֹ מִכֹּ֣ל אֲשֶׁר יִתְאַוֶּ֗ה וְלֹֽא יַשְׁלִיטֶ֤נּוּ הָֽאֱלֹהִים֙ לֶאֱכֹ֣ל מִמֶּ֔נּוּ כִּ֛י אִ֥ישׁ נָכְרִ֖י יֹֽאכֲלֶ֑נּוּ זֶ֥ה הֶ֛בֶל וָחֳלִ֥י רָ֖ע הֽוּא
@@ -330,7 +330,7 @@ A szócikkben a hely utáni következő hivatkozás: Józs 15:63: וְאֶת ה�
 
 ### O3048
 Szócikk: H1992 — הֵ֫מָּה | Hem | személyes névmás
-Hely: …In a neuter sense (rare), Job 6:7 הֵמָּה כִּדְוֵי לַחמִי they (i.e. such sufferings as mine) are as loathsomeness in my meat, Jer 7:4  ⟦ ? ⟧  they (i.e. these buildings) are the temple of ׳י; and in the feminine, Leviticus 5:22 of all that a man doeth to sin בָּהֵנָּה therein, 1Chr 21:10 מֵהֵנָּה (||…
+> Hely: …In a neuter sense (rare), Job 6:7 הֵמָּה כִּדְוֵי לַחמִי they (i.e. such sufferings as mine) are as loathsomeness in my meat, Jer 7:4  ⟦ ? ⟧  they (i.e. these buildings) are the temple of ׳י; and in the feminine, Leviticus 5:22 of all that a man doeth to sin בָּהֵנָּה therein, 1Chr 21:10 מֵהֵנָּה (||…
 1) הֵמָּה י׳ הֵיכַל
 2) הֵיכַל י׳ הֵמָּה
 A szócikkben a hely utáni következő hivatkozás: 3Móz 5:22: אֽוֹ מָצָ֧א אֲבֵדָ֛ה וְכִ֥חֶשׁ בָּ֖הּ וְנִשְׁבַּ֣ע עַל שָׁ֑קֶר עַל אַחַ֗ת מִכֹּ֛ל אֲשֶׁר יַעֲשֶׂ֥ה הָאָדָ֖ם לַחֲטֹ֥א בָהֵֽנָּה

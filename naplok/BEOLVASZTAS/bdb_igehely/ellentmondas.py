@@ -3,7 +3,10 @@
 Kapitányi döntés (2026-12-25): „a sor kiesik, ha a cserében megnevezett versben ugyanazok a szavak állnak, más sorrendben. Ha a
 szavak a versben nem mind állnak ott, az nem ellentmondás, a sor marad.”
 
-  python naplok/BEOLVASZTAS/bdb_igehely/ellentmondas.py
+  python naplok/BEOLVASZTAS/bdb_igehely/ellentmondas.py [--ir]
+
+Az `ellentmondas.tsv` és a `kihagyas_tapadt.tsv` a 10 098 soros listán mért, BEFAGYASZTOTT bemenet (a `valtozas.py` az előbbit
+olvassa): `--ir` nélkül a futás csak mér és kiír, a két fájlt nem írja felül.
 
 A generátor az `itel(strong, regi, uj, versek)` függvényt hívhatja (`versek`: [(címke, MT-kulcs)]); a modul importkor nem ír.
 Kimenet: ellentmondas.tsv (csak az `ellentmond` sorok; a többi ítélet a fejlécben összesítve), kihagyas_tapadt.tsv.
@@ -30,6 +33,7 @@ import sys
 os.environ.setdefault('KI235_TS', '2026-12-25')
 from kozos import (REPO, betu, ir, itt, macula, pv, sefaria, strongok, szakaszok, magyar, tsv, G)  # noqa: E402
 import bdb_szelet as B  # noqa: E402
+from kihagyas import TAPADT_JEL as JEL, tapad  # noqa: E402
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -420,7 +424,7 @@ def merd():
     return ki, R
 
 
-def fo():
+def fo(irjon=False):
     ki, R = merd()
     SZ = lapszavak()
     c = collections.Counter()
@@ -439,11 +443,13 @@ def fo():
                           '; '.join('%s:%s' % x for x in sorted(SZ.get(s, {}).items())), 'igen' if e['szetszort'] else ''])
     sorok.sort(key=lambda x: (x[0], x[1], x[2], x[3]))
     ossz = collections.Counter((e['itelet'], f) for _r, e, f, _p in ki)
-    ir('ellentmondas.tsv', 'a KI23.5 szórendet változtató cseréi a megnevezett vers ellen (ellentmond sorok); vizsgált %d sor: %s; '
+    if irjon:
+        ir('ellentmondas.tsv', 'a KI23.5 szórendet változtató cseréi a megnevezett vers ellen (ellentmond sorok); vizsgált %d sor: %s; '
        'egyezik, de egy másik megnevezett vers ellentmond: %d; a mentő körrel egyezik: %d sor' % (
            len(ki), ', '.join('%s/%s %d' % (k + (n,)) for k, n in sorted(ossz.items())), c['vegyes'], c['mentett']),
-       ['naplok/BEOLVASZTAS/bdb_igehely/csere/ki23_5.tsv', 'adat/bdb_szakaszok.tsv', 'adat/forditasok.tsv'],
-       ['strong', 'szakasz', 'nyelv', 'fajlsor', 'regi', 'uj', 'vers', 'vers_forras', 'vers_szavai', 'itelet', 'osztaly', 'lap', 'szetszort'], sorok)
+           ['naplok/BEOLVASZTAS/bdb_igehely/csere/ki23_5.tsv', 'adat/bdb_szakaszok.tsv', 'adat/forditasok.tsv'],
+           ['strong', 'szakasz', 'nyelv', 'fajlsor', 'regi', 'uj', 'vers', 'vers_forras', 'vers_szavai', 'itelet', 'osztaly', 'lap',
+            'szetszort'], sorok)
     for k, n in sorted(c.items(), key=str):
         print('   ', k, n)
     # angol–magyar pár
@@ -455,26 +461,11 @@ def fo():
                                          if r['tabla'].endswith('forditasok.tsv') and not par])
     print('magyar pár nélküli ellentmondó angol sor:', sum(1 for r, e, _f, _p in ki if r['tabla'].endswith('szakaszok.tsv')
                                                           and e['itelet'] == 'ellentmond' and r['sor'] not in parsor))
-    tapadt(R)
+    tapadt(R, irjon)
 
 
 # ---------------------------------------------------------------- tapadt kihagyásjel
-JEL = re.compile('\u0597{2,}')
-
-
-def tapad(t):
-    """A nem önálló jelek: (egyezés, elöl tapad?, hátul tapad?). Tapad: héber jel (betű, pont) vagy ׳ áll mellette."""
-    ki = []
-    for m in JEL.finditer(t):
-        a = t[m.start() - 1] if m.start() else ' '
-        b = t[m.end()] if m.end() < len(t) else ' '
-        h = lambda x: '\u0591' <= x <= '\u05f4' and x != '\u05be'
-        if h(a) or h(b):
-            ki.append((m, h(a), h(b)))
-    return ki
-
-
-def tapadt(R):
+def tapadt(R, irjon=False):
     import kihagyas
     ki = []
     for r in R:
@@ -495,13 +486,14 @@ def tapadt(R):
         ki.append([s, sz, 'magyar' if 'forditasok' in r['tabla'] else 'angol', r['sor'], r['regi'], r['uj'],
                    '+'.join(('elöl' if a else '') + ('+' if a and b else '') + ('hátul' if b else '') for _m, a, b in T),
                    'igen' if tapad(r['regi']) else 'nem', szomsz, javasolt, fajl, idezet])
-    ir('kihagyas_tapadt.tsv', 'a csere-lista új alakjában nem önállóan álló kihagyásjelek (elöl/hátul: a jel mely oldalán tapad)',
-       ['naplok/BEOLVASZTAS/bdb_igehely/csere/ki23_5.tsv'],
-       ['strong', 'szakasz', 'nyelv', 'fajlsor', 'regi', 'uj', 'tapad', 'regi_is_tapadt', 'sefaria_szomszedok', 'javasolt_uj',
-        'sefaria_fajl', 'idezet'], ki)
+    if irjon:
+        ir('kihagyas_tapadt.tsv', 'a csere-lista új alakjában nem önállóan álló kihagyásjelek (elöl/hátul: a jel mely oldalán tapad)',
+           ['naplok/BEOLVASZTAS/bdb_igehely/csere/ki23_5.tsv'],
+           ['strong', 'szakasz', 'nyelv', 'fajlsor', 'regi', 'uj', 'tapad', 'regi_is_tapadt', 'sefaria_szomszedok', 'javasolt_uj',
+            'sefaria_fajl', 'idezet'], ki)
     for x in ki:
         print('   TAPADT', x[:10])
 
 
 if __name__ == '__main__':
-    fo()
+    fo('--ir' in sys.argv[1:])

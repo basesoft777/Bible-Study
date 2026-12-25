@@ -16,6 +16,7 @@ from kozos import (G, ITT, atir, betu, helyek, ir, itt, kan_helyek, macula, magy
 import kozos
 import csonk
 import kihagyas
+from ellentmondas import kulcs_adat
 import bdb_szelet as B  # noqa: E402
 from szorend import atomok, elemek, van, vizsgal
 
@@ -516,6 +517,7 @@ def futtat():
     assert not orokles_maradek(cellak)
     for _ck, d in kihagyas.javit(cellak):
         nyit_egyutt(cellak, d, nyitott, c, 'a kihagyásjel helye a Sefaria szövegéből nem dönthető el')
+    kizar(cellak, nyitott, c)
     baj = [(kk, x[1], x[2]) for kk, (_s, L) in cellak.items() for x in L if sorted(kihagyas.jelek(x[1])) != sorted(kihagyas.jelek(x[2]))]
     assert not baj, ('kihagyásjel vész el', baj[:5])
     for kk in [kk for kk, x in cellak.items() if not x[1]]:
@@ -865,6 +867,38 @@ def nyit_egyutt(cellak, d, nyitott, c, ok='a magyar könyvöröklés nem rendezh
     c[d['csoport'], 'nyitott', ok] += 1
     c[d['csoport'], 'írható', d['hu']] -= 1
     c[d['csoport'], 'írható', 'a KI23.9 végső listája is írja' if d['atf'] else 'a KI23.9 végső listáján kívül'] -= 1
+
+
+def kizar(cellak, nyitott, c):
+    """A végső (jeles) alakon: a befagyasztott `ellentmondas.tsv` sorai, a `kizart_kezi.tsv` `marad` sorai nélkül, a `kiesik`
+    soraival együtt kikerülnek (angol és magyar pár együtt, nyitottként). Minden bemeneti sor pontosan egy jelöltre illik."""
+    kezi = itt('kizart_kezi.tsv')
+    assert kezi and all(x['mod'] in ('marad', 'kiesik') for x in kezi), 'kizart_kezi.tsv: üres vagy ismeretlen `mod`'
+    E = [((kk[0].endswith('forditasok.tsv'),) + kulcs_adat(kk[1]), x[1], x[2], x[3]) for kk, (_s, L) in cellak.items() for x in L]
+    azon = lambda d: tuple(d[a] for a in ('csoport', 'strong', 'sorszam', 'k', 'regi', 'uj'))
+    ki, marad = {}, set()
+    for s in itt('ellentmondas.tsv'):
+        m = [n for n, x in enumerate(kezi) if x['mod'] == 'marad' and (x['strong'], x['regi'], x['uj']) == (s['strong'], s['regi'], s['uj'])]
+        t = {azon(d): d for hely, r, u, d in E if (hely, r, u) == ((s['nyelv'] == 'magyar', s['strong'], s['szakasz']), s['regi'], s['uj'])}
+        assert len(t) == 1 and len(m) <= 1, ('ellentmondas.tsv: a sor nem pontosan egy helyre illik', s['strong'], s['szakasz'], s['nyelv'], len(t))
+        if m:
+            marad.add(m[0])
+            continue
+        (a, d), = t.items()
+        ki[a] = (d, 'ellentmondó tanúvers: a megnevezett versben (%s) ugyanazok a szavak más sorrendben állnak' % s['vers'])
+    assert marad == {n for n, x in enumerate(kezi) if x['mod'] == 'marad'}, 'kizart_kezi.tsv: fel nem használt `marad` sor'
+    for x in kezi:
+        if x['mod'] == 'kiesik':
+            t = {azon(d): d for hely, _r, _u, d in E
+                 if (d['strong'], d['sorszam'], d['regi'], d['uj']) == (x['strong'], x['szakasz'], x['regi'], x['uj'])}
+            assert len(t) == 1, ('kizart_kezi.tsv: a `kiesik` sor nem pontosan egy helyre illik', x['strong'], x['szakasz'], len(t))
+            (a, d), = t.items()
+            assert a not in ki, ('kétszer kizárt hely', a)
+            ki[a] = (d, x['ok'])
+    for d, ok in ki.values():
+        nyit_egyutt(cellak, d, nyitott, c, ok)
+    assert not [a for a in ki for _kk, (_s, L) in cellak.items() for x in L if azon(x[3]) == a]
+    print('  kizárt jelölt: %d (ellentmondó tanúvers és kézi sor), marad: %d' % (len(ki), len(marad)))
 
 
 def hatas(cellak, ujak):

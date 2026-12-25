@@ -78,7 +78,7 @@ A szócikkben a hely utáni következő hivatkozás: 1Móz 26:33: וַיִּקְ
 
 ### O4012
 Szócikk: H3605 — כֹּל | kol- | főnév, hímnemű
-Hely: …e sense in which 'all' is to be taken being gathered from the context, Gen 9:3 נתתי לכם את כֹּל, 16:12 וְיַד כֹּל בּוֺ, 20:16 ונוכחת כֹּל ואת, 33:11 וכי ישׁ לי כֹל, Num 8:16 בכור כֹּל מבני ישׂראל, 11:6  ⟦ ? ⟧  nought of all things ! = there is nothing (so 2Sam 12:3; Prov 13:7, compare 2Kin 4:2), 13:2 כֹּ֖ל נשׂיא בהם (compare 2Sam 23:28; 1Chr 3:9: usually so הַכֹּל), D…
+> Hely: …e sense in which 'all' is to be taken being gathered from the context, Gen 9:3 נתתי לכם את כֹּל, 16:12 וְיַד כֹּל בּוֺ, 20:16 ונוכחת כֹּל ואת, 33:11 וכי ישׁ לי כֹל, Num 8:16 בכור כֹּל מבני ישׂראל, 11:6  ⟦ ? ⟧  nought of all things ! = there is nothing (so 2Sam 12:3; Prov 13:7, compare 2Kin 4:2), 13:2 כֹּ֖ל נשׂיא בהם (compare 2Sam 23:28; 1Chr 3:9: usually so הַכֹּל), D…
 1) אֵין כֹּל
 2) כֹּל אֵין
 A szócikkben a hely utáni következő hivatkozás: 2Sám 12:3: וְלָרָ֣שׁ אֵֽין כֹּ֗ל כִּי֩ אִם כִּבְשָׂ֨ה אַחַ֤ת קְטַנָּה֙ אֲשֶׁ֣ר קָנָ֔ה וַיְחַיֶּ֕הָ וַתִּגְדַּ֥ל עִמּ֛וֹ וְעִם בָּנָ֖יו יַחְדָּ֑ו מִפִּתּ֨וֹ תֹאכַ֜ל וּמִכֹּס֤וֹ תִשְׁתֶּה֙ וּבְחֵיק֣וֹ תִשְׁכָּ֔ב וַתְּהִי ל֖וֹ כְּבַֽת
@@ -268,7 +268,7 @@ A szócikkben a hely utáni következő hivatkozás: 2Kir 19:14: וַיִּקּ�
 
 ### O4039
 Szócikk: H3808 — לֹא | lo' | határozószó
-Hely: …e (which is negatived by בִּלְתִּי, q. v.), only once, in בְּלֹא (4a), and with לְ, in the sense of cannot, or must not; Judg 1:19 כי לא להורישׁ for it was not (possible) to dispossess, etc. Amos 6:10  ⟦ ? ⟧ , 1Chr 5:1; 15:2 (Dr^§ 202. 2); compare Aramaic לָא Dan 6:9; Ezra 6:8. On its use with the participle, see…
+> Hely: …e (which is negatived by בִּלְתִּי, q. v.), only once, in בְּלֹא (4a), and with לְ, in the sense of cannot, or must not; Judg 1:19 כי לא להורישׁ for it was not (possible) to dispossess, etc. Amos 6:10  ⟦ ? ⟧ , 1Chr 5:1; 15:2 (Dr^§ 202. 2); compare Aramaic לָא Dan 6:9; Ezra 6:8. On its use with the participle, see…
 1) לא להזכיר בשׁם י׳
 2) י׳ בשׁם להזכיר לא
 A szócikkben a hely utáni következő hivatkozás: 1Krón 5:1: וּבְנֵ֨י רְאוּבֵ֥ן בְּכֽוֹר יִשְׂרָאֵל֮ כִּ֣י ה֣וּא הַבְּכוֹר֒ וּֽבְחַלְּלוֹ֙ יְצוּעֵ֣י אָבִ֔יו נִתְּנָה֙ בְּכֹ֣רָת֔וֹ לִבְנֵ֥י יוֹסֵ֖ף בֶּן יִשְׂרָאֵ֑ל וְלֹ֥א לְהִתְיַחֵ֖שׂ לַבְּכֹרָֽה
@@ -409,7 +409,7 @@ Idézett vers: Jób 1:16: ע֣וֹד זֶ֣ה מְדַבֵּ֗ר וְזֶה֮ ב
 
 ### O4059
 Szócikk: H5048 — נֶ֫גֶד | neg.D | elöljárószó
-Hely: …ally, Psa 18:23 כי כל משׁפטיו לנגדי (|| לֹא אָסִיר מֶנִּי), with to set or place 16:8; 54:5 לא שׂמו אלהים לנגדם (compare 86:14,), 90:8; often in the phrase לְנֶגֶד עֵינֵי ֗֗֗, both literal, as Job 4:16  ⟦ ? ⟧ , Psa 5:6 לא יתיצבו הוללים לנ׳ עיניך (compare 101:7); and in a moral sense, 18:25 כְּבֹר ידי לנ׳ עיניו, 26:3 כי חסדך לנ׳ עיני i.e. is ever present to my mind, 3…
+> Hely: …ally, Psa 18:23 כי כל משׁפטיו לנגדי (|| לֹא אָסִיר מֶנִּי), with to set or place 16:8; 54:5 לא שׂמו אלהים לנגדם (compare 86:14,), 90:8; often in the phrase לְנֶגֶד עֵינֵי ֗֗֗, both literal, as Job 4:16  ⟦ ? ⟧ , Psa 5:6 לא יתיצבו הוללים לנ׳ עיניך (compare 101:7); and in a moral sense, 18:25 כְּבֹר ידי לנ׳ עיניו, 26:3 כי חסדך לנ׳ עיני i.e. is ever present to my mind, 3…
 1) לנ׳ עֵינָ֑י תְּמוּנָה
 2) תְּמוּנָה לנ׳ עֵינָ֑י
 A szócikkben a hely utáni következő hivatkozás: Zsolt 5:6: לֹֽא יִתְיַצְּב֣וּ הֽ֭וֹלְלִים לְנֶ֣גֶד עֵינֶ֑יךָ שָׂ֝נֵ֗אתָ כָּל פֹּ֥עֲלֵי אָֽוֶן
@@ -486,7 +486,7 @@ A szócikkben a hely utáni következő hivatkozás: 5Móz 3:17: וְהָֽעֲ�
 
 ### O4070
 Szócikk: H1980 — הָלַךְ | ho.Lekh | ige
-Hely: … good man 1Sam 8:3, 5; 2Chr 21:12, of David 11:17; 34:2, of David & Solomon 17:3. (2) in bad sense, (α) in (evil) ways with בְּ 2Kin 21:21; Ezek 16:47; 23:31; 2Chr 22:3; compare also (probably) 21:20  ⟦ ? ⟧  and he lived undesirably (compare ᵑ9 ᵐ5 Kmp Öttli); > others he departed (died) unregretted, so AV RV; (β) followed by accusative 2Kin 21:21; Jer 18:15 (׳ה נְת…
+> Hely: … good man 1Sam 8:3, 5; 2Chr 21:12, of David 11:17; 34:2, of David & Solomon 17:3. (2) in bad sense, (α) in (evil) ways with בְּ 2Kin 21:21; Ezek 16:47; 23:31; 2Chr 22:3; compare also (probably) 21:20  ⟦ ? ⟧  and he lived undesirably (compare ᵑ9 ᵐ5 Kmp Öttli); > others he departed (died) unregretted, so AV RV; (β) followed by accusative 2Kin 21:21; Jer 18:15 (׳ה נְת…
 1) בְּלאֹ וַיֵּלֶךְ חֶמְדָּה
 2) וַיֵּלֶךְ בְּלאֹ חֶמְדָּה
 A szócikkben a hely utáni következő hivatkozás: 2Kir 21:21: וַיֵּ֕לֶךְ בְּכָל הַדֶּ֖רֶךְ אֲשֶׁר הָלַ֣ךְ אָבִ֑יו וַֽיַּעֲבֹ֗ד אֶת הַגִּלֻּלִים֙ אֲשֶׁ֣ר עָבַ֣ד אָבִ֔יו וַיִּשְׁתַּ֖חוּ לָהֶֽם

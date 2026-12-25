@@ -1,0 +1,5 @@
+# proveniencia: scope=a csere-listából név szerint kizárt, illetve a befagyasztott ellentmondas.tsv ellenére maradó helyek (KI23.5) | forras=KI23_5_dontesek.md + ellentmondas.tsv | ts=2026-12-25
+# manual
+mod	strong	szakasz	regi	uj	ok	indok
+marad	H6440	48	י ׳לפני	לפני י׳	-	a vers „לְפָנַי” szava más szó, tehát a szavak nem mind állnak ott (kapitányi döntés, 2026-12-25)
+kiesik	H5057	6	1Chr 12:27	1Chr 12:28	csak számozáskülönbség: a héber 12:28 ugyanaz a vers, mint a Károli 12:27, a KI23.9 értéke áll	kapitányi döntés, 2026-12-25: a KI23.9 1Krón 12:27 értéke nem fordul vissza

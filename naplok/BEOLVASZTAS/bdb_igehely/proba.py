@@ -5,7 +5,7 @@
 Az alap (`ALAP_GYOKER`, alapból `$KI235_SCRATCH/proba9/alap`) a mi águnk HEAD-je + a KI23.18 kódága sima merge-dzsel, egy
 külön klónban. Lépések ennek friss másolatán (`…/proba9/klon`): a `tilto_lekerult`, `mert_tanuk`, `beolvaszt_egyenkent`,
 `tesztek_varthato` (a beírás utáni várt értékek; igazolás: `folt/tesztek_varthato_igazolas.tsv`) folt,
-`beolvaszt` (próba, majd `--ir`), `hu_illeszt.py`, a `szotar_hu_javitas` folt (előtte-utána a nem illő BDB-javítósorok száma),
+`beolvaszt` (próba, majd `--ir`), `eredet_lepes.py` (a `hu_illeszt` előtt: az a szakasztábla hash-ét rögzíti), `hu_illeszt.py`, a `szotar_hu_javitas` folt (előtte-utána a nem illő BDB-javítósorok száma),
 `bdb_vers_jelentes.py`; utána párhuzamosan az utómérés két módja, a `visszajatszas`, a `teszt_beolvaszto.py` minden tesztje
 (tesztenként külön folyamat) és az `osszevet_ki235.py`. `--megall-hu`: a `hu_illeszt.py` után megáll (a `szotar_folt.py`
 bemenete).
@@ -112,6 +112,8 @@ def futtat():
         for n, lista in enumerate(listak):
             ir_(fut('beolvaszt --ir %d' % (n + 1), *(B + ['beolvaszt', lista, '--lanc', 'bdb_igehely', '--elutasitott',
                                                           '%s.%d' % (elut, n + 1), '--ir'])))
+        if ir_(fut('eredet_lepes', sys.executable, '-B', REL + '/eredet_lepes.py', KLON, '--alap', fej, '--ir')):
+            raise SystemExit('MEGÁLLT: az eredet-lépés')
         ir_(fut('hu_illeszt', sys.executable, '-B', 'eszkozok/bdb_jelolt/hu_illeszt.py', '--ts', TS))
         folt_elott = nem_illo()
         if MEGALL_HU:

@@ -98,7 +98,7 @@ A szócikkben a hely utáni következő hivatkozás: Zsolt 148:14: וַיָּ֤�
 
 ### O2015
 Szócikk: H0802 — אִשָּׁה | 'i.Shah | főnév, nőnemű
-Hely: …With distributive & reciprocal sense,  ⟦ ? ⟧  each woman from her neighbour Exod 11:2 (E); compare Ruth 1:8-9, Jer 9:19; each one, of birds of prey Isa 34:15 compare 34:16 (strike out Bi Che); of cows (fig…
+> Hely: …With distributive & reciprocal sense,  ⟦ ? ⟧  each woman from her neighbour Exod 11:2 (E); compare Ruth 1:8-9, Jer 9:19; each one, of birds of prey Isa 34:15 compare 34:16 (strike out Bi Che); of cows (fig…
 1) רְעוּתָהּ א׳ מֵאֵת
 2) א׳ מֵאֵת רְעוּתָהּ
 A szócikkben a hely utáni következő hivatkozás: 2Móz 11:2: דַּבֶּר נָ֖א בְּאָזְנֵ֣י הָעָ֑ם וְיִשְׁאֲל֞וּ אִ֣ישׁ מֵאֵ֣ת רֵעֵ֗הוּ וְאִשָּׁה֙ מֵאֵ֣ת רְעוּתָ֔הּ כְּלֵי כֶ֖סֶף וּכְלֵ֥י זָהָֽב
@@ -462,7 +462,7 @@ A szócikkben a hely utáni következő hivatkozás: Ézs 28:18: וְכֻפַּ�
 
 ### O2067
 Szócikk: H1980 — הָלַךְ | ho.Lekh | ige
-Hely: …f arrow בָּרָק Job 20:25 drawn from a wound; of pestilence דֶּבֶר (personified) Psa 91:6 (בָּאֹפֶל), Hab 3:5 (לְפָנָיו); of fame שָׁמְעוֺ הוֺלֵךְ בְּכָל־הַמְּדִינוֺת Est 9:4; of the tongue (bad sense)  ⟦ ? ⟧  Psa 73:9 (compare Exod 9:23 above; || שַׁתּוּ בַשָׁמַיִם פִּיהֶם); of sound of trumpet 19:19 (Participle compare infra 4d); of letters אִגְּרוֺת Neh 6:17 (follow…
+> Hely: …f arrow בָּרָק Job 20:25 drawn from a wound; of pestilence דֶּבֶר (personified) Psa 91:6 (בָּאֹפֶל), Hab 3:5 (לְפָנָיו); of fame שָׁמְעוֺ הוֺלֵךְ בְּכָל־הַמְּדִינוֺת Est 9:4; of the tongue (bad sense)  ⟦ ? ⟧  Psa 73:9 (compare Exod 9:23 above; || שַׁתּוּ בַשָׁמַיִם פִּיהֶם); of sound of trumpet 19:19 (Participle compare infra 4d); of letters אִגְּרוֺת Neh 6:17 (follow…
 1) וּלְשׁוֺנָם תִּהֲלַךְ בָּאָרֶץ
 2) תִּהֲלַךְ בָּאָרֶץ וּלְשׁוֺנָם
 A szócikkben a hely utáni következő hivatkozás: Zsolt 73:9: שַׁתּ֣וּ בַשָּׁמַ֣יִם פִּיהֶ֑ם וּ֝לְשׁוֹנָ֗ם תִּֽהֲלַ֥ךְ בָּאָֽרֶץ

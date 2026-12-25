@@ -53,8 +53,22 @@ index 3c9556d..35e6bd3 100644
          for (strong, szakasz), lista in NY.cserek('magyar').items():
              szoveg = hu.get((strong, szakasz), hu.get((strong, 'sz' + szakasz)))
              self.assertIsNotNone(szoveg, '%s %s' % (strong, szakasz))
+diff --git a/eszkozok/folt_szamlalo.py b/eszkozok/folt_szamlalo.py
+index 660fb13..8f7b50c 100644
+--- a/eszkozok/folt_szamlalo.py
++++ b/eszkozok/folt_szamlalo.py
+@@ -219,7 +219,8 @@ def konyvfeloldas_szukit(fo, strong_szam, biz, alias):
+ # Név szerint nyitott tétel (nem hiba és nem nulla; DT1166): a hely nem eldönthető, ezért nincs javítás, de a számláló sem
+ # viseli. Kulcs: ahogy a számláló a találatot írja („<Strong> <forrás-alak>”). A kulcs elavul, ha a hivatkozás kikerül a
+ # magyar szövegből: akkor a nyitott sorban sem szerepel.
+-KONYVFELOLDAS_NYITOTT = {'H5462 Eccl 12:14': 'DT1166 (egyetlen H5462-token a Prédikátorban; a szócikk a 12:4-et máshol nem idézi)'}
++# A H5462 (Préd 12:14) két tanúval 12:4-re javítva, ezért a lista üres (DT-F241kibdcd, a DT1202 (2) pontja helyett).
++KONYVFELOLDAS_NYITOTT = {}
+ 
+ 
+ def konyvfeloldas_jeloltek(gy):
 diff --git a/eszkozok/teszt_bdb_egyreteg.py b/eszkozok/teszt_bdb_egyreteg.py
-index 197a613..587f2df 100644
+index 197a613..7ee9459 100644
 --- a/eszkozok/teszt_bdb_egyreteg.py
 +++ b/eszkozok/teszt_bdb_egyreteg.py
 @@ -179,8 +179,17 @@ class RegiMegjelenites(unittest.TestCase):
@@ -91,13 +105,12 @@ index 197a613..587f2df 100644
  
      def test_a_betujavitas_a_szovegben_all(self):
          rossz = []
-@@ -236,6 +251,13 @@ class EllenoriKor(unittest.TestCase):
+@@ -236,6 +251,12 @@ class EllenoriKor(unittest.TestCase):
      VERS_SZERINT = {('H3486', '2'), ('H3856', '6'), ('H4480', '9'), ('H4480', '14'), ('H4480', '39'), ('H4709', '6'),
                      ('H4839', '2'), ('H5384', '2'), ('H6307', '2'), ('H6631', '4')}
      BETU_IS = {'H4709', 'H6307'}                 # itt az igazolt betű is változik, a többinél csak a sorrend és a szóköz
 +    # F241-KI23.5: a lista sorai, amelyek helyét a ki23_5.tsv tovább javította: {(lista, kulcs): (új alak, eltűnt alak)}
 +    KI235 = {
-+        (OSSZEVETES_LISTA, 'strong=H5057|sorszam=6'): ('1Chr 12:28', '1Chr 12:27'),          # IG2K H5057: héber számozás
 +        (OSSZEVETES_LISTA, 'strong=H8193|sorszam=4'):                                        # SZ2 H8193: szórend
 +            ('קָרַץ שׂ׳ Prov 16:30', 'שׂ ׳קָרַץ'),
 +        (OSSZEVETES_LISTA, 'szotar=BDB|strong=H8193|entry_id=H8193|jelentes_szam=teljes|mezo=forditas_hu'):
@@ -105,7 +118,7 @@ index 197a613..587f2df 100644
      JAVITOTABLAS = {('H7230', '3', '3Móz 27:16', 'Ez 27:16'), ('H7243', '4', 'Ezsd 10:14', 'Ez 10:14'),
                      ('H8045', '6', '2Kir 14:16', '2Sám 14:16')}
  
-@@ -258,12 +280,21 @@ class EllenoriKor(unittest.TestCase):
+@@ -258,12 +279,21 @@ class EllenoriKor(unittest.TestCase):
          return self.hu[(k['strong'], k['jelentes_szam'])]
  
      def test_a_javitott_alak_all_a_rossz_nem(self):
@@ -129,7 +142,7 @@ index 197a613..587f2df 100644
      def test_vers_szerinti_lista_zart(self):
          lista = next(x for rel, _db, x in self.listak if rel == self.VERS_LISTA)
 diff --git a/eszkozok/teszt_bdb_nyitott_seged.py b/eszkozok/teszt_bdb_nyitott_seged.py
-index 9aed03c..ef4d632 100644
+index 9aed03c..b3d8530 100644
 --- a/eszkozok/teszt_bdb_nyitott_seged.py
 +++ b/eszkozok/teszt_bdb_nyitott_seged.py
 @@ -15,6 +15,90 @@ if hasattr(sys.stderr, 'reconfigure'):
@@ -141,83 +154,83 @@ index 9aed03c..ef4d632 100644
 +# A nem nyitott sor kikerül a nyitott listából (nincs rá mentesség); a nyitott a `mai_alak` helyén az új alakot viseli.
 +KI235 = (
 +    ('angol', 'H0220', '2', '(כלבֿהמה)',
-+     '(כל־בהמה)', '(כלבֿהמה)', False, '4952'),
++     '(כל־בהמה)', '(כלבֿהמה)', False, '4933'),
 +    ('angol', 'H4136', '9', 'אלמֿול וְאַליִֿרְעוּ, Josh 8:33',
-+     'אל־מול וְאַליִֿרְעוּ, Josh 8:33', 'אלמֿול', True, '3169'),
++     'אל־מול וְאַליִֿרְעוּ, Josh 8:33', 'אלמֿול', True, '3158'),
 +    ('angol', 'H8548', '8', 'Neh 10:35',
-+     'Neh 10:34', 'Neh 10:35', False, '1448'),
++     'Neh 10:34', 'Neh 10:35', False, '1447'),
 +    ('magyar', 'H1961', 'teljes', '20:25;',
-+     '20:26;', '20:25;', False, '5673'),
++     '20:26;', '20:25;', False, '5653'),
 +    ('magyar', 'H4428', 'teljes', '14:7',
-+     '1Móz 36:31', '1Móz 14:7', False, '6390'),
++     '1Móz 36:31', '1Móz 14:7', False, '6370'),
 +    ('magyar', 'H6083', 'teljes', '1:7;',
-+     'Sof 1:17;', 'Sof 1:7;', False, '6764'),
++     'Sof 1:17;', 'Sof 1:7;', False, '6742'),
 +    ('magyar', 'H4148', '4', 'חכמה ומ׳ Ez',
-+     'חכמה ומ׳ Péld 1:2', 'חכמה ומ׳ Ez', False, '6289'),
++     'חכמה ומ׳ Péld 1:2', 'חכמה ומ׳ Ez', False, '6269'),
 +    ('magyar', 'H4306', '2', '1Krón',
-+     '2Krón 6:26', '1Krón 6:26', False, '6312'),
++     '2Krón 6:26', '1Krón 6:26', False, '6292'),
 +    ('magyar', 'H6213', '33', '17:28;',
-+     '2Sám 17:23;', '2Sám 17:28;', False, '6778'),
++     '2Sám 17:23;', '2Sám 17:28;', False, '6756'),
 +    ('magyar', 'H6213', '38', '4:36',
-+     '4Móz 4:26', '4Móz 4:36', False, '6781'),
++     '4Móz 4:26', '4Móz 4:36', False, '6759'),
 +    ('magyar', 'H3117', '24', '29:10',
-+     '29:20 (E)', '29:10', False, '5951'),
++     '29:20 (E)', '29:10', False, '5931'),
 +    ('magyar', 'H3117', '45', '20:2',
-+     'לַיּ׳ 30:2', 'לַיּ׳ 20:2', False, '5953'),
++     'לַיּ׳ 30:2', 'לַיּ׳ 20:2', False, '5933'),
 +    ('magyar', 'H1004', '4', '1:7;',
-+     'Én 1:17;', 'Én 1:7;', False, '5522'),
++     'Én 1:17;', 'Én 1:7;', False, '5502'),
 +    ('magyar', 'H3027', '7', '21:9',
-+     '3Móz 21:19', '3Móz 21:9', False, '5911'),
++     '3Móz 21:19', '3Móz 21:9', False, '5891'),
 +    ('magyar', 'H3027', '28', '11:4;',
-+     '11:14;', '11:4;', False, '5916'),
++     '11:14;', '11:4;', False, '5896'),
 +    ('magyar', 'H1980', '8', '23:17;',
-+     '1Sám 23:27;', '1Sám 23:17;', False, '5693'),
++     '1Sám 23:27;', '1Sám 23:17;', False, '5673'),
 +    ('magyar', 'H1980', '17', '14:3',
-+     'Hós 14:7', 'Hós 14:3', False, '5695'),
++     'Hós 14:7', 'Hós 14:3', False, '5675'),
 +    ('magyar', 'H1980', '33', '29:8; קֹדֵר אֵלֵךְ',
-+     '29:3; קֹדֵר אֵלֵךְ', '29:8; קֹדֵר אֵלֵךְ', False, '5698'),
++     '29:3; קֹדֵר אֵלֵךְ', '29:8; קֹדֵר אֵלֵךְ', False, '5678'),
 +    ('magyar', 'H7725', '13', '15:9',
-+     'Jer 15:19', 'Jer 15:9', False, '7074'),
++     'Jer 15:19', 'Jer 15:9', False, '7052'),
 +    ('magyar', 'H2091', '8', '28:29',
-+     '1Krón 28; 29 (Dávid', '1Krón 28:29', False, '5230'),
++     '1Krón 28; 29 (Dávid', '1Krón 28:29', False, '5210'),
 +    ('magyar', 'H1320', '5', '1Kir',
-+     '2Kir 4:34', '1Kir 4:34', False, '5569'),
++     '2Kir 4:34', '1Kir 4:34', False, '5549'),
 +    ('magyar', 'H3789', '8', 'אֶתהָֿאָרֶץ Bír',
 +     'אֶת־הָאָרֶץ Józs', 'אֶתהָֿאָרֶץ', False, '6151, 6152'),
 +    ('magyar', 'H8337', '10', '29:27.',
-+     '2Krón 29:17.', '2Krón 29:27.', False, '7199'),
++     '2Krón 29:17.', '2Krón 29:27.', False, '7177'),
 +    ('magyar', 'H8415', '9', '2. 5. örvény (si vera lectio): הָאָרֶץ תְּהוֺמוֺת',
-+     '2. 5. örvény (si vera lectio): תְּהוֺמוֺת הָאָרֶץ', 'הָאָרֶץ תְּהוֺמוֺת', False, '9922'),
++     '2. 5. örvény (si vera lectio): תְּהוֺמוֺת הָאָרֶץ', 'הָאָרֶץ תְּהוֺמוֺת', False, '9886'),
 +    ('magyar', 'H2574', '2', '47:48',
-+     'Ez 47; 48 is:', 'Ez 47:48', False, '5233'),
++     'Ez 47; 48 is:', 'Ez 47:48', False, '5213'),
 +    ('magyar', 'H5518', '5', 'Ez',
-+     '2Móz 27:3', 'Ez 27:3', False, '6641'),
++     '2Móz 27:3', 'Ez 27:3', False, '6620'),
 +    ('magyar', 'H8213', '5', '16:9',
-+     'Péld 16:19', 'Péld 16:9', False, '7179'),
++     'Péld 16:19', 'Péld 16:9', False, '7157'),
 +    ('magyar', 'H5619', '5', 'Ez',
-+     '2Móz 19:13', 'Ez 19:13', False, '6653'),
++     '2Móz 19:13', 'Ez 19:13', False, '6632'),
 +    ('magyar', 'H0819', '3', '32:23;',
-+     '33:23;', '32:23;', False, '5486'),
++     '33:23;', '32:23;', False, '5466'),
 +    ('magyar', 'H4726', '5', 'Ez',
-+     'Zak 13:1', 'Ez 13:1', False, '6432'),
++     'Zak 13:1', 'Ez 13:1', False, '6412'),
 +    ('magyar', 'H5197', '7', '2Móz',
-+     'Ez 21:2', '2Móz 21:2', False, '6560'),
++     'Ez 21:2', '2Móz 21:2', False, '6539'),
 +    ('magyar', 'H5377', '5', '1:7 [BDB: Abd 3:7]; אַליַֿשִּׁאֲךָ',
-+     '1:7 [BDB: Abd 3:7]; אַל־יַשִּׁאֲךָ', 'אַליַֿשִּׁאֲךָ', False, '9033'),
++     '1:7 [BDB: Abd 3:7]; אַל־יַשִּׁאֲךָ', 'אַליַֿשִּׁאֲךָ', False, '9000'),
 +    ('magyar', 'H4803', '7', '9:20',
-+     'Ez 21:33, + Ez 21:20', 'Ezsd 9:20', False, '5109'),
++     'Ez 21:33, + Ez 21:20', 'Ezsd 9:20', False, '5090'),
 +    ('magyar', 'H6622', '2', '40:41',
-+     '1Móz 40; 41 (', '1Móz 40:41', False, '5235'),
++     '1Móz 40; 41 (', '1Móz 40:41', False, '5215'),
 +    ('magyar', 'H8539', '3', '2Móz',
-+     'Préd 5:7', '2Móz 5:7', False, '7244'),
++     'Préd 5:7', '2Móz 5:7', False, '7222'),
 +    ('magyar', 'H5456', '2', '44:46)',
-+     'Ézs 44; 46)', 'Ézs 44:46)', False, '5234'),
++     'Ézs 44; 46)', 'Ézs 44:46)', False, '5214'),
 +    ('magyar', 'H7689', '2', 'שַׂגִּיאכֹֿח 37:24.',
-+     'שַׂגִּיאכֹֿח 37:23.', '37:24', True, '10037'),
++     'שַׂגִּיאכֹֿח 37:23.', '37:24', True, '9999'),
 +    ('magyar', 'H0220', '2', '(כלבֿהמה)',
-+     '(כל־בהמה)', '(כלבֿהמה)', False, '10019'),
++     '(כל־בהמה)', '(כלבֿהמה)', False, '9981'),
 +    ('magyar', 'H8548', 'teljes', 'Neh 10:35',
-+     'Neh 10:34', 'Neh 10:35', False, '7248'),
++     'Neh 10:34', 'Neh 10:35', False, '7226'),
 +)
 +
  
@@ -251,7 +264,7 @@ index 9aed03c..ef4d632 100644
  
  
 diff --git a/eszkozok/teszt_folt_szamlalo.py b/eszkozok/teszt_folt_szamlalo.py
-index 9a0e448..e2e5220 100644
+index 9a0e448..3e01639 100644
 --- a/eszkozok/teszt_folt_szamlalo.py
 +++ b/eszkozok/teszt_folt_szamlalo.py
 @@ -278,6 +278,122 @@ class KonyvfeloldasSzukitAdatTeszt(unittest.TestCase):
@@ -261,117 +274,117 @@ index 9a0e448..e2e5220 100644
 +    # F241-KI23.5: a hibás hivatkozást a csere-lista (bdb_igehely/csere/ki23_5.tsv, a megjegyzésben a fájlsora) átírta,
 +    # ezért a hely kiesik: 20 a név szerint nyitott helyekből, 89 a besorolatlan kivételsorokból
 +    KI235_NYITOTT = {
-+        'H0490 Job 27:18',                       # ki23_5.tsv 5436
-+        'H0834 Ruth 2:29',                       # ki23_5.tsv 5108
-+        'H0834 Ruth 9:1',                        # ki23_5.tsv 5107
-+        'H1961 Hosea 2:33',                      # ki23_5.tsv 5682
-+        'H1984 Prov 12:18',                      # ki23_5.tsv 5702
-+        'H2091 1 Chronicles 28:29',              # ki23_5.tsv 5230
-+        'H2094 Eccl 12:2',                       # ki23_5.tsv 5229
-+        'H2549 Lev 5:6',                         # ki23_5.tsv 5806
-+        'H2574 Ezekiel 47:48',                   # ki23_5.tsv 5233
-+        'H3117 Haggai 1:18',                     # ki23_5.tsv 5949
-+        'H4803 Ezra 9:20',                       # ki23_5.tsv 5109
-+        'H5381 Lev 25:6',                        # ki23_5.tsv 6601
-+        'H5456 Isaiah 44:46',                    # ki23_5.tsv 5234
-+        'H5560 Exod 29:9',                       # ki23_5.tsv 6646
-+        'H6213 Ezekiel 12:35',                   # ki23_5.tsv 6780
-+        'H6213 Ezekiel 12:38',                   # ki23_5.tsv 6779
-+        'H6622 Genesis 40:41',                   # ki23_5.tsv 5235
-+        'H7617 1Sam 30:8',                       # ki23_5.tsv 7046
-+        'H7725 Hosea 3:15',                      # ki23_5.tsv 7075
-+        'H7794 Hosea 12:2',                      # ki23_5.tsv 7086
++        'H0490 Job 27:18',                       # ki23_5.tsv 5416
++        'H0834 Ruth 2:29',                       # ki23_5.tsv 5089
++        'H0834 Ruth 9:1',                        # ki23_5.tsv 5088
++        'H1961 Hosea 2:33',                      # ki23_5.tsv 5662
++        'H1984 Prov 12:18',                      # ki23_5.tsv 5682
++        'H2091 1 Chronicles 28:29',              # ki23_5.tsv 5210
++        'H2094 Eccl 12:2',                       # ki23_5.tsv 5209
++        'H2549 Lev 5:6',                         # ki23_5.tsv 5786
++        'H2574 Ezekiel 47:48',                   # ki23_5.tsv 5213
++        'H3117 Haggai 1:18',                     # ki23_5.tsv 5929
++        'H4803 Ezra 9:20',                       # ki23_5.tsv 5090
++        'H5381 Lev 25:6',                        # ki23_5.tsv 6580
++        'H5456 Isaiah 44:46',                    # ki23_5.tsv 5214
++        'H5560 Exod 29:9',                       # ki23_5.tsv 6625
++        'H6213 Ezekiel 12:35',                   # ki23_5.tsv 6758
++        'H6213 Ezekiel 12:38',                   # ki23_5.tsv 6757
++        'H6622 Genesis 40:41',                   # ki23_5.tsv 5215
++        'H7617 1Sam 30:8',                       # ki23_5.tsv 7024
++        'H7725 Hosea 3:15',                      # ki23_5.tsv 7053
++        'H7794 Hosea 12:2',                      # ki23_5.tsv 7064
 +    }
 +    KI235_KIVETT = {
-+        'H0251 Joel 7:10',                       # ki23_5.tsv 5368
-+        'H0352 Ezekiel 45:27',                   # ki23_5.tsv 7340
-+        'H0352 Ezekiel 45:28',                   # ki23_5.tsv 7340
-+        'H0398 Lev 28:17',                       # ki23_5.tsv 5391
-+        'H0539 Josh 25:16',                      # ki23_5.tsv 5441
-+        'H1004 Ezra 4:30',                       # ki23_5.tsv 5523
-+        'H1062 Genesis 23:34',                   # ki23_5.tsv 5530
-+        'H1116 1 Kings 13:38',                   # ki23_5.tsv 5535
-+        'H1245 Ezekiel 8:22',                    # ki23_5.tsv 5559
-+        'H1543 2 Chronicles 4:41',               # ki23_5.tsv 5591
-+        'H1818 Psalm 94:38',                     # ki23_5.tsv 5623
-+        'H1961 1Ki 23:25',                       # ki23_5.tsv 5677
-+        'H1984 Proverbs 31:38',                  # ki23_5.tsv 5699
-+        'H1988 Joshua 8:36',                     # ki23_5.tsv 5707
-+        'H1988 Joshua 8:38',                     # ki23_5.tsv 5706
-+        'H2319 Isaiah 4:15',                     # ki23_5.tsv 5765
-+        'H2346 Isaiah 20:10',                    # ki23_5.tsv 5774
-+        'H2346 Isaiah 20:11',                    # ki23_5.tsv 5773
-+        'H2428 1 Samuel 11:16',                  # ki23_5.tsv 5791
-+        'H2506 1 Kings 21:37',                   # ki23_5.tsv 5797
-+        'H2719 1 Samuel 7:51',                   # ki23_5.tsv 5830
-+        'H3027 Psalm 32:12',                     # ki23_5.tsv 5917
-+        'H3045 Ecclesiastes 11:19',              # ki23_5.tsv 5937
-+        'H3051 Ezra 5:28',                       # ki23_5.tsv 5073
-+        'H3117 Dan 40:4',                        # ki23_5.tsv 5950
-+        'H3318 Jer 58:8',                        # ki23_5.tsv 5999
-+        'H3372 1 Samuel 21:23',                  # ki23_5.tsv 6008
-+        'H3651 Psalm 1:8',                       # ki23_5.tsv 6118
-+        'H3808 2Sam 26:1',                       # ki23_5.tsv 6159
-+        'H3820 1 Samuel 24:25',                  # ki23_5.tsv 6175
-+        'H3836 Joel 1:35',                       # ki23_5.tsv 6218
-+        'H3898 Judges 1:52',                     # ki23_5.tsv 6227
-+        'H4100 Job 13:29',                       # ki23_5.tsv 6259
-+        'H4100 Judg 33:15',                      # ki23_5.tsv 6257
-+        'H4148 Ezekiel 8:23',                    # ki23_5.tsv 6283
-+        'H4325 Numbers 19:31',                   # ki23_5.tsv 6349
-+        'H4421 Judg 22:35',                      # ki23_5.tsv 6360
-+        'H4481 Daniel 6:30',                     # ki23_5.tsv 6394
-+        'H4570 Proverbs 5:26',                   # ki23_5.tsv 6399
-+        'H4616 Deuteronomy 6:28',                # ki23_5.tsv 6411
-+        'H4803 Ezra 9:16',                       # ki23_5.tsv 5110
-+        'H5038 Josh 82:9',                       # ki23_5.tsv 6501
-+        'H5046 Genesis 13:24',                   # ki23_5.tsv 6505
-+        'H5066 Isaiah 46:20',                    # ki23_5.tsv 6520
-+        'H5088 Leviticus 2:18',                  # ki23_5.tsv 6527
-+        'H5104 Isaiah 18:27',                    # ki23_5.tsv 6533
-+        'H5221 Deuteronomy 27:35',               # ki23_5.tsv 6566
-+        'H5262 Numbers 28:37',                   # ki23_5.tsv 5106
-+        'H5311 Isaiah 3:30',                     # ki23_5.tsv 6574
-+        'H5341 Psalm 60:20',                     # ki23_5.tsv 6589
-+        'H5369 2 Samuel 2:37',                   # ki23_5.tsv 6598
-+        'H5650 Jonah 14:25',                     # ki23_5.tsv 6664
-+        'H5656 2 Chronicles 31:23',              # ki23_5.tsv 5102
-+        'H5656 2 Chronicles 31:35',              # ki23_5.tsv 5102
-+        'H5704 Genesis 32:35',                   # ki23_5.tsv 5203
-+        'H5750 Isaiah 4:18',                     # ki23_5.tsv 5223
-+        'H5766 Psalm 125:16',                    # ki23_5.tsv 6676
-+        'H5769 Leviticus 10:31',                 # ki23_5.tsv 6684
-+        'H5769 Leviticus 10:34',                 # ki23_5.tsv 6683
-+        'H6113 2 Samuel 24:27',                  # ki23_5.tsv 6769
-+        'H6213 2 Kings 24:22',                   # ki23_5.tsv 6783
-+        'H6213 2 Kings 24:23',                   # ki23_5.tsv 6782
-+        'H6213 2 Kings 8:66',                    # ki23_5.tsv 6776
-+        'H6258 Genesis 20:23',                   # ki23_5.tsv 6799
-+        'H6437 Nah 47:3',                        # ki23_5.tsv 6820
-+        'H6440 Job 25:7',                        # ki23_5.tsv 5143
-+        'H6666 Isaiah 45:28',                    # ki23_5.tsv 6879
-+        'H6666 Job 37:28',                       # ki23_5.tsv 6883
-+        'H6923 Mic 17:3',                        # ki23_5.tsv 6909
-+        'H6925 Ezra 5:23',                       # ki23_5.tsv 6911
-+        'H6965 1 Samuel 24:42',                  # ki23_5.tsv 6927
-+        'H7138 2 Samuel 19:48',                  # ki23_5.tsv 6963
-+        'H7458 Genesis 47:56',                   # ki23_5.tsv 7020
-+        'H7458 Genesis 47:57',                   # ki23_5.tsv 7019
-+        'H7534 Exodus 11:34',                    # ki23_5.tsv 7032
-+        'H7650 2 Chronicles 5:15',               # ki23_5.tsv 7056
-+        'H7650 Amos 8:17',                       # ki23_5.tsv 7053
-+        'H7666 Genesis 42:56',                   # ki23_5.tsv 7065
-+        'H7725 Jeremiah 20:27',                  # ki23_5.tsv 7072
-+        'H7760 1 Kings 19:28',                   # ki23_5.tsv 7083
-+        'H7760 2 Kings 21:47',                   # ki23_5.tsv 7084
-+        'H7925 1 Samuel 19:26',                  # ki23_5.tsv 7108
-+        'H8110 Numbers 24:64',                   # ki23_5.tsv 7163
-+        'H8111 2 Kings 7:24',                    # ki23_5.tsv 7165
-+        'H8111 2 Kings 7:28',                    # ki23_5.tsv 7164
-+        'H8478 Exodus 22:37',                    # ki23_5.tsv 7221
-+        'H8478 Malachi 3:31',                    # ki23_5.tsv 7226
-+        'H8628 Jeremiah 3:37',                   # ki23_5.tsv 7259
-+        'H8668 Psalm 51:81',                     # ki23_5.tsv 7264
++        'H0251 Joel 7:10',                       # ki23_5.tsv 5348
++        'H0352 Ezekiel 45:27',                   # ki23_5.tsv 7318
++        'H0352 Ezekiel 45:28',                   # ki23_5.tsv 7318
++        'H0398 Lev 28:17',                       # ki23_5.tsv 5371
++        'H0539 Josh 25:16',                      # ki23_5.tsv 5421
++        'H1004 Ezra 4:30',                       # ki23_5.tsv 5503
++        'H1062 Genesis 23:34',                   # ki23_5.tsv 5510
++        'H1116 1 Kings 13:38',                   # ki23_5.tsv 5515
++        'H1245 Ezekiel 8:22',                    # ki23_5.tsv 5539
++        'H1543 2 Chronicles 4:41',               # ki23_5.tsv 5571
++        'H1818 Psalm 94:38',                     # ki23_5.tsv 5603
++        'H1961 1Ki 23:25',                       # ki23_5.tsv 5657
++        'H1984 Proverbs 31:38',                  # ki23_5.tsv 5679
++        'H1988 Joshua 8:36',                     # ki23_5.tsv 5687
++        'H1988 Joshua 8:38',                     # ki23_5.tsv 5686
++        'H2319 Isaiah 4:15',                     # ki23_5.tsv 5745
++        'H2346 Isaiah 20:10',                    # ki23_5.tsv 5754
++        'H2346 Isaiah 20:11',                    # ki23_5.tsv 5753
++        'H2428 1 Samuel 11:16',                  # ki23_5.tsv 5771
++        'H2506 1 Kings 21:37',                   # ki23_5.tsv 5777
++        'H2719 1 Samuel 7:51',                   # ki23_5.tsv 5810
++        'H3027 Psalm 32:12',                     # ki23_5.tsv 5897
++        'H3045 Ecclesiastes 11:19',              # ki23_5.tsv 5917
++        'H3051 Ezra 5:28',                       # ki23_5.tsv 5054
++        'H3117 Dan 40:4',                        # ki23_5.tsv 5930
++        'H3318 Jer 58:8',                        # ki23_5.tsv 5979
++        'H3372 1 Samuel 21:23',                  # ki23_5.tsv 5988
++        'H3651 Psalm 1:8',                       # ki23_5.tsv 6098
++        'H3808 2Sam 26:1',                       # ki23_5.tsv 6139
++        'H3820 1 Samuel 24:25',                  # ki23_5.tsv 6155
++        'H3836 Joel 1:35',                       # ki23_5.tsv 6198
++        'H3898 Judges 1:52',                     # ki23_5.tsv 6207
++        'H4100 Job 13:29',                       # ki23_5.tsv 6239
++        'H4100 Judg 33:15',                      # ki23_5.tsv 6237
++        'H4148 Ezekiel 8:23',                    # ki23_5.tsv 6263
++        'H4325 Numbers 19:31',                   # ki23_5.tsv 6329
++        'H4421 Judg 22:35',                      # ki23_5.tsv 6340
++        'H4481 Daniel 6:30',                     # ki23_5.tsv 6374
++        'H4570 Proverbs 5:26',                   # ki23_5.tsv 6379
++        'H4616 Deuteronomy 6:28',                # ki23_5.tsv 6391
++        'H4803 Ezra 9:16',                       # ki23_5.tsv 5091
++        'H5038 Josh 82:9',                       # ki23_5.tsv 6481
++        'H5046 Genesis 13:24',                   # ki23_5.tsv 6485
++        'H5066 Isaiah 46:20',                    # ki23_5.tsv 6499
++        'H5088 Leviticus 2:18',                  # ki23_5.tsv 6506
++        'H5104 Isaiah 18:27',                    # ki23_5.tsv 6512
++        'H5221 Deuteronomy 27:35',               # ki23_5.tsv 6545
++        'H5262 Numbers 28:37',                   # ki23_5.tsv 5087
++        'H5311 Isaiah 3:30',                     # ki23_5.tsv 6553
++        'H5341 Psalm 60:20',                     # ki23_5.tsv 6568
++        'H5369 2 Samuel 2:37',                   # ki23_5.tsv 6577
++        'H5650 Jonah 14:25',                     # ki23_5.tsv 6642
++        'H5656 2 Chronicles 31:23',              # ki23_5.tsv 5083
++        'H5656 2 Chronicles 31:35',              # ki23_5.tsv 5083
++        'H5704 Genesis 32:35',                   # ki23_5.tsv 5183
++        'H5750 Isaiah 4:18',                     # ki23_5.tsv 5203
++        'H5766 Psalm 125:16',                    # ki23_5.tsv 6654
++        'H5769 Leviticus 10:31',                 # ki23_5.tsv 6662
++        'H5769 Leviticus 10:34',                 # ki23_5.tsv 6661
++        'H6113 2 Samuel 24:27',                  # ki23_5.tsv 6747
++        'H6213 2 Kings 24:22',                   # ki23_5.tsv 6761
++        'H6213 2 Kings 24:23',                   # ki23_5.tsv 6760
++        'H6213 2 Kings 8:66',                    # ki23_5.tsv 6754
++        'H6258 Genesis 20:23',                   # ki23_5.tsv 6777
++        'H6437 Nah 47:3',                        # ki23_5.tsv 6798
++        'H6440 Job 25:7',                        # ki23_5.tsv 5123
++        'H6666 Isaiah 45:28',                    # ki23_5.tsv 6857
++        'H6666 Job 37:28',                       # ki23_5.tsv 6861
++        'H6923 Mic 17:3',                        # ki23_5.tsv 6887
++        'H6925 Ezra 5:23',                       # ki23_5.tsv 6889
++        'H6965 1 Samuel 24:42',                  # ki23_5.tsv 6905
++        'H7138 2 Samuel 19:48',                  # ki23_5.tsv 6941
++        'H7458 Genesis 47:56',                   # ki23_5.tsv 6998
++        'H7458 Genesis 47:57',                   # ki23_5.tsv 6997
++        'H7534 Exodus 11:34',                    # ki23_5.tsv 7010
++        'H7650 2 Chronicles 5:15',               # ki23_5.tsv 7034
++        'H7650 Amos 8:17',                       # ki23_5.tsv 7031
++        'H7666 Genesis 42:56',                   # ki23_5.tsv 7043
++        'H7725 Jeremiah 20:27',                  # ki23_5.tsv 7050
++        'H7760 1 Kings 19:28',                   # ki23_5.tsv 7061
++        'H7760 2 Kings 21:47',                   # ki23_5.tsv 7062
++        'H7925 1 Samuel 19:26',                  # ki23_5.tsv 7086
++        'H8110 Numbers 24:64',                   # ki23_5.tsv 7141
++        'H8111 2 Kings 7:24',                    # ki23_5.tsv 7143
++        'H8111 2 Kings 7:28',                    # ki23_5.tsv 7142
++        'H8478 Exodus 22:37',                    # ki23_5.tsv 7199
++        'H8478 Malachi 3:31',                    # ki23_5.tsv 7204
++        'H8628 Jeremiah 3:37',                   # ki23_5.tsv 7237
++        'H8668 Psalm 51:81',                     # ki23_5.tsv 7242
 +    }
 +
      def test_nulla_hiba_egy_nyitott(self):
@@ -394,7 +407,7 @@ index 9a0e448..e2e5220 100644
          for r in nyitott:       # mindegyik mögött soronkénti ítélet áll
              self.assertIn((r['strong'], r['szakasz'], r['hibas_alak'], r['javitott_alak'], r['ok']), itelet)
 -        self.assertEqual(FS.nyitott_bdb_konyvfeloldas(GYOKER), ['H5462 Eccl 12:14'])
-+        # F241-KI23.5 (ki23_5.tsv 6637, IG2 H5462: SEFARIA_BDB és MACULA_HEBER): a DT1166 óta nyitott „Préd 12:14” a
++        # F241-KI23.5 (ki23_5.tsv 6616, IG2 H5462: SEFARIA_BDB és MACULA_HEBER): a DT1166 óta nyitott „Préd 12:14” a
 +        # magyar szövegben „Préd 12:4”, ezért a kulcs elavult, a nyitott sorban nem szerepel (`KONYVFELOLDAS_NYITOTT`)
 +        self.assertEqual(FS.nyitott_bdb_konyvfeloldas(GYOKER), [])
 +        self.assertNotIn('H5462 Eccl 12:14', nyers)

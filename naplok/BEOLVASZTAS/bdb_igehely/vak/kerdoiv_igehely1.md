@@ -49,7 +49,7 @@ Hely: …ned by n.following: בְּעֵת צָהֳרָ֑יִם Jer 20:16, לְע
 
 ### I1008
 Szócikk: H3666 — כִּנְעָה | kin.'a.Te | főnév, nőnemű
-Hely: …[כִּנְעָה] noun feminine bundle, pack (compare Arabic […] sense of √, above); — suffix אִסְפִי מֵאֶרֶץ כִּנְעָתֵ֑ךְ  ⟦ ? ⟧  pack thy bundle (and take it) out of the land.…
+> Hely: …[כִּנְעָה] noun feminine bundle, pack (compare Arabic […] sense of √, above); — suffix אִסְפִי מֵאֶרֶץ כִּנְעָתֵ֑ךְ  ⟦ ? ⟧  pack thy bundle (and take it) out of the land.…
 1) Jer 10:17: אִסְפִּ֥י מֵאֶ֖רֶץ כִּנְעָתֵ֑ךְ יֹשֶׁ֖בֶת בַּמָּצֽוֹר
 2) Jer 10:7: מִ֣י לֹ֤א יִֽרָאֲךָ֙ מֶ֣לֶךְ הַגּוֹיִ֔ם כִּ֥י לְךָ֖ יָאָ֑תָה כִּ֣י בְכָל חַכְמֵ֧י הַגּוֹיִ֛ם וּבְכָל מַלְכוּתָ֖ם מֵאֵ֥ין כָּמֽוֹךָ
 
@@ -777,7 +777,7 @@ Hely: …tc.; 2 Chron 18:43 look toward the sea; especially in Ezek. of looking,
 
 ### I1112
 Szócikk: H2940 — טַ֫עַם | ta'.M | főnév, hímnemű
-Hely: …discretion, discernment, 1Sam 25:33; Prov 11:22 Job 12:20, so טוּב טַעַם וָדַעַת לַמְּדֵנִי Psa 119:66; מְשִׁיבֵי ט׳ Prov 26:16 those answering discretion, i.e. discreetly: טעם שׁנה change, disguise one's judgement, sense  ⟦ ? ⟧ ; Psa 34:1, of David feigning madness.…
+> Hely: …discretion, discernment, 1Sam 25:33; Prov 11:22 Job 12:20, so טוּב טַעַם וָדַעַת לַמְּדֵנִי Psa 119:66; מְשִׁיבֵי ט׳ Prov 26:16 those answering discretion, i.e. discreetly: טעם שׁנה change, disguise one's judgement, sense  ⟦ ? ⟧ ; Psa 34:1, of David feigning madness.…
 1) 1Sám 21:14: וַיְשַׁנּ֤וֹ אֶת טַעְמוֹ֙ בְּעֵ֣ינֵיהֶ֔ם וַיִּתְהֹלֵ֖ל בְּיָדָ֑ם וַיְתָיו֙ עַל דַּלְת֣וֹת הַשַּׁ֔עַר וַיּ֥וֹרֶד רִיר֖וֹ אֶל זְקָנֽוֹ
 2) 1Sám 21:13: וַיָּ֧שֶׂם דָּוִ֛ד אֶת הַדְּבָרִ֥ים הָאֵ֖לֶּה בִּלְבָב֑וֹ וַיִּרָ֣א מְאֹ֔ד מִפְּנֵ֖י אָכִ֥ישׁ מֶֽלֶךְ גַּֽת
 

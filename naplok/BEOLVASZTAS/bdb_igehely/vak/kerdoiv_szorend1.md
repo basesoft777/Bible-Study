@@ -203,7 +203,7 @@ Idézett vers: Ézs 7:9: וְרֹ֤אשׁ אֶפְרַ֨יִם֙ שֹׁמְר֔�
 
 ### S1030
 Szócikk: H8034 — שֵׁם | shem | főnév, hímnemű
-Hely: …:30); with negative בְּנֵי בְלִישֵֿׁ Job 30:3; (2) bad sense, רָ֑ע שֵׁם עָלָיהָ וְהוֺצִא Dan 22:14; compare Dan 22:19; Neh 6:13; = byword Ezek 23:10;  ⟦ ? ⟧  22:5.…
+> Hely: …:30); with negative בְּנֵי בְלִישֵֿׁ Job 30:3; (2) bad sense, רָ֑ע שֵׁם עָלָיהָ וְהוֺצִא Dan 22:14; compare Dan 22:19; Neh 6:13; = byword Ezek 23:10;  ⟦ ? ⟧  22:5.…
 1) טְמֵאַת הַשּׁ׳
 2) הַשּׁ׳ טְמֵאַת
 Idézett vers: Ez 22:5: הַקְּרֹב֛וֹת וְהָרְחֹק֥וֹת מִמֵּ֖ךְ יִתְקַלְּסוּ בָ֑ךְ טְמֵאַ֣ת הַשֵּׁ֔ם רַבַּ֖ת הַמְּהוּמָֽה
@@ -399,7 +399,7 @@ Idézett vers: 5Móz 4:9: רַ֡ק הִשָּׁ֣מֶר לְךָ֩ וּשְׁמ�
 
 ### S1058
 Szócikk: H1992 — הֵ֫מָּה | Hem | személyes névmás
-Hely: …In a neuter sense (rare), Job 6:7 הֵמָּה כִּדְוֵי לַחמִי they (i.e. such sufferings as mine) are as loathsomeness in my meat, Jer 7:4  ⟦ ? ⟧  they (i.e. these buildings) are the temple of ׳י; and in the feminine, Leviticus 5:22 of all that a man doeth…
+> Hely: …In a neuter sense (rare), Job 6:7 הֵמָּה כִּדְוֵי לַחמִי they (i.e. such sufferings as mine) are as loathsomeness in my meat, Jer 7:4  ⟦ ? ⟧  they (i.e. these buildings) are the temple of ׳י; and in the feminine, Leviticus 5:22 of all that a man doeth…
 1) הֵיכַל י׳ הֵמָּה
 2) הֵמָּה י׳ הֵיכַל
 Idézett vers: -

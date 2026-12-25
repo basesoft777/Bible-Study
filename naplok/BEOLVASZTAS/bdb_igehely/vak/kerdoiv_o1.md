@@ -239,7 +239,7 @@ A szócikkben a hely utáni következő hivatkozás: Hós 5:12: וַאֲנִ֥י
 
 ### O1035
 Szócikk: H7965 — שָׁלוֹם | sha.Lom | főnév, hímnemű
-Hely: …covt. of my peace, compare Num 25:12 (P), Ezek 34:25; 37:26, also Mal 2:5; ׳י ׳שׁ as name of altar Judg 6:24; ׳י subject שׁ ׳שׁם לְ Num 6:26 (P); בֵּרַךְ בשׁ׳ Psa 29:11; חפץ שׁ׳ 35:27; שׁ ׳עשׂה לְ Jer 33:9;  ⟦ ? ⟧  16:5 (|| חסד); דבּר שׁ׳ אֶל Psa 85:9; שׁ ׳נתן Hag 2:9; מחשׁבות שׁ׳ Jer 29:11; man subject שׁ ׳עשׂח ׳ל Isa 27:5 (twice in verse); בשׁ ׳הלן Mal 2:6. In this sense || אֶ…
+> Hely: …covt. of my peace, compare Num 25:12 (P), Ezek 34:25; 37:26, also Mal 2:5; ׳י ׳שׁ as name of altar Judg 6:24; ׳י subject שׁ ׳שׁם לְ Num 6:26 (P); בֵּרַךְ בשׁ׳ Psa 29:11; חפץ שׁ׳ 35:27; שׁ ׳עשׂה לְ Jer 33:9;  ⟦ ? ⟧  16:5 (|| חסד); דבּר שׁ׳ אֶל Psa 85:9; שׁ ׳נתן Hag 2:9; מחשׁבות שׁ׳ Jer 29:11; man subject שׁ ׳עשׂח ׳ל Isa 27:5 (twice in verse); בשׁ ׳הלן Mal 2:6. In this sense || אֶ…
 1) אָסַף שׁ׳ מֵאֵת
 2) שׁ׳ אָסַף מֵאֵת
 A szócikkben a hely utáni következő hivatkozás: Jer 16:5: כִּֽי כֹ֣ה אָמַ֣ר יְהוָ֗ה אַל תָּבוֹא֙ בֵּ֣ית מַרְזֵ֔חַ וְאַל תֵּלֵ֣ךְ לִסְפּ֔וֹד וְאַל תָּנֹ֖ד לָהֶ֑ם כִּֽי אָסַ֨פְתִּי אֶת שְׁלוֹמִ֜י מֵאֵ֨ת הָעָ֤ם הַזֶּה֙ נְאֻם יְהוָ֔ה אֶת הַחֶ֖סֶד וְאֶת הָֽרַחֲמִֽים

@@ -1,6 +1,6 @@
 ### T2001
 Szócikk: H8378 — תַּאֲוָה | ta.'a.vah- | főnév, nőnemű
-Hely: …e desire — absolute Gen 3:6 +; construct תַּאֲוַת Psa 10:3 + etc.; — desire, wish Prov 13:12, 19; 18:1; of physical appetite, longing for dainty food  ⟦ ? ⟧  Job 33:20; distinctly good sense Psa 10:17; 38:10; Prov 11:23; 19:22 (? compare below) Isa 26:8 (ת וּלְזִכְרְ…
+> Hely: …e desire — absolute Gen 3:6 +; construct תַּאֲוַת Psa 10:3 + etc.; — desire, wish Prov 13:12, 19; 18:1; of physical appetite, longing for dainty food  ⟦ ? ⟧  Job 33:20; distinctly good sense Psa 10:17; 38:10; Prov 11:23; 19:22 (? compare below) Isa 26:8 (ת וּלְזִכְרְ…
 1) מַאֲכַל ת׳
 2) ת׳ מַאֲכַל
 Idézett vers: Jób 33:20: וְזִֽהֲמַ֣תּוּ לָ֑חֶם חַיָּת֣וֹ וְ֝נַפְשׁ֗וֹ מַאֲכַ֥ל תַּאֲוָֽה
@@ -175,7 +175,7 @@ Idézett vers: Bír 3:19: וְה֣וּא שָׁ֗ב מִן הַפְּסִילִ�
 
 ### T2026
 Szócikk: H5048 — נֶ֫גֶד | neg.D | elöljárószó
-Hely: …מֶנִּי), with to set or place 16:8; 54:5 לא שׂמו אלהים לנגדם (compare 86:14,), 90:8; often in the phrase לְנֶגֶד עֵינֵי ֗֗֗, both literal, as Job 4:16  ⟦ ? ⟧ , Psa 5:6 לא יתיצבו הוללים לנ׳ עיניך (compare 101:7); and in a moral sense, 18:25 כְּבֹר ידי לנ׳ עיניו, 26:3 כ…
+> Hely: …מֶנִּי), with to set or place 16:8; 54:5 לא שׂמו אלהים לנגדם (compare 86:14,), 90:8; often in the phrase לְנֶגֶד עֵינֵי ֗֗֗, both literal, as Job 4:16  ⟦ ? ⟧ , Psa 5:6 לא יתיצבו הוללים לנ׳ עיניך (compare 101:7); and in a moral sense, 18:25 כְּבֹר ידי לנ׳ עיניו, 26:3 כ…
 1) לנ׳ עֵינָ֑י תְּמוּנָה
 2) תְּמוּנָה לנ׳ עֵינָ֑י
 Idézett vers: Zsolt 5:6: לֹֽא יִתְיַצְּב֣וּ הֽ֭וֹלְלִים לְנֶ֣גֶד עֵינֶ֑יךָ שָׂ֝נֵ֗אתָ כָּל פֹּ֥עֲלֵי אָֽוֶן

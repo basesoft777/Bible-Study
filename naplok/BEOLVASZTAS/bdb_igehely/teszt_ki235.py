@@ -20,6 +20,7 @@ kozos.beiras_elotti()
 from kozos import ITT, SEF_MAPPA, atir, helyek, itt, kan_helyek, magyar, nfd, pv, st, szakaszok, tsv
 sys.path.insert(0, ITT)
 import csonk  # noqa: E402
+import ellentmondas as EM  # noqa: E402
 import kihagyas  # noqa: E402
 
 MAPPA = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else ITT
@@ -401,9 +402,50 @@ def r_zart_igehely_par():
     assert len(S) == 54 and not baj, (len(S), baj[:5])
 
 
+def s_ellentmondo_csak_marad():
+    """A kész listán az `ellentmondas.merd()` csak a `kizart_kezi.tsv` `marad` sorain mond ellentmondást (kb. 40 s)."""
+    minta = EM.itel('H8178', 'עַל נָשַׁמּוּ', 'נָשַׁמּוּ עַל', [('Jób 18:20', EM.karbol('Jób 18:20'))])
+    assert minta and minta['itelet'] == 'ellentmond', 'a mérce nem jelez: %s' % minta
+    marad = {(x['strong'], x['regi'], x['uj']) for x in itt('kizart_kezi.tsv') if x['mod'] == 'marad'}
+    van = {(EM.kulcs_adat(r['kulcs'])[0], r['regi'], r['uj']) for r, e, _f, _p in EM.merd()[0] if e['itelet'] == 'ellentmond'}
+    assert van == marad, 'ellentmond, de nem `marad`: %s; `marad`, de nem ellentmond: %s' % (sorted(van - marad)[:4], sorted(marad - van))
+
+
+def t_nincs_tapadt_jel():
+    assert kihagyas.tapad('לִהְיוֺת\u0597\u0597\u0597 שׂרֵר') and not kihagyas.tapad('לִהְיוֺת \u0597\u0597\u0597 שׂרֵר'), 'a mérce nem jelez'
+    baj = [(r['kulcs'], r['uj']) for r in L if kihagyas.tapad(r['uj'])]
+    assert not baj, '%d tapadt kihagyásjel: %s' % (len(baj), baj[:4])
+
+
+def _kizart_baj(lista_, nyitott):
+    """A kizárt helyek, amelyek a listán állnak, vagy nincsenek névvel a nyitottak közt."""
+    kezi = itt('kizart_kezi.tsv')
+    marad = {(x['strong'], x['regi'], x['uj']) for x in kezi if x['mod'] == 'marad'}
+    K = [(x['strong'], x['szakasz'], x['nyelv'], x['regi'], x['uj'], 'ellentmondó tanúvers') for x in itt('ellentmondas.tsv')
+         if (x['strong'], x['regi'], x['uj']) not in marad]
+    for x in kezi:
+        if x['mod'] == 'kiesik':
+            K += [(x['strong'], x['szakasz'], 'angol', x['regi'], x['uj'], x['ok']),
+                  (x['strong'], x['szakasz'], 'magyar', x['regi'].split()[-1], x['uj'].split()[-1], x['ok'])]
+    van = {(r['tabla'] == HU,) + EM.kulcs_adat(r['kulcs']) + (r['regi'], r['uj']) for r in lista_}
+    ny = [(r['strong'], r['sorszam'], r['ok']) for r in nyitott]
+    baj = [('a listán', s, n, ny_) for s, n, ny_, r, u, _o in K if (ny_ == 'magyar', s, n, r, u) in van]
+    baj += [('nincs nyitottként', s, n) for s, n, ny_, _r, _u, ok in K
+            if ny_ == 'angol' and not any(a == s and b == n and o.startswith(ok) for a, b, o in ny)]
+    return baj
+
+
+def u_kizart_helyek():
+    minta = dict(tabla=EN, kulcs='strong=H5057|sorszam=6', regi='1Chr 12:27', uj='1Chr 12:28')
+    assert ('a listán', 'H5057', '6', 'angol') in _kizart_baj([minta], NY) and _kizart_baj([], []), 'a mérce nem jelez'
+    baj = _kizart_baj(L, NY)
+    assert not baj, '%d: %s' % (len(baj), baj[:5])
+
+
 TETELEK = (a_konyvnev_csonk, b_nyitott, c_uj_cserek, d_magyar_par, e_tanuidezet, f_regi_proba, g_h3051, h_meres, j_minosegor_ok,
            k_vakfolt_igazolt_benne, l_vakfolt_elvetett_nincs_benne, m_konyvnev_es_tartomany, n_kihagyasjel, o_regi_proba_merve,
-           p_nyitott_oka, q_betuhiba, r_zart_igehely_par)
+           p_nyitott_oka, q_betuhiba, r_zart_igehely_par,
+           s_ellentmondo_csak_marad, t_nincs_tapadt_jel, u_kizart_helyek)
 
 if __name__ == '__main__':
     bukott = 0
