@@ -154,6 +154,11 @@ KIVETELEK = (
      ('FAIL: test_ellenoriz (__main__.Betolto.test_ellenoriz): AssertionError: 17220 != 17219',),
      'a teszt rögzített szakaszszáma a gyűjtőágon is elavult (17 220 sor áll a táblában); a listától független, '
      'az ellenőr leletét l. a #1515 jelentésében (E7)'),
+    ('thayer', '4. teszt: eszkozok/bdb_jelolt/teszt_szakasz_bemenet.py',
+     ("FAIL: test_kezi_regi_sor_dt_f128f (__main__.EmelesSzakaszag.test_kezi_regi_sor_dt_f128f): AssertionError: Lists differ: "
+      "[('—', 'sonnet'), ('—', 'sonnet'), ('—', 'so[95 chars]et')] != [('sz1', 'sonnet'), ('sz2', 'sonnet')]",),
+     'a gyűjtőágon is bukik (naplok/F241_KI23_9_jelentes.md, „Tesztek, amelyek a gyűjtőágon is buknak”); a BDB fordítási sorait nézi, '
+     'a Thayer-lista nem érinti'),
 )
 LAPOK = ('HAMART-001', 'ISTENTISZT-001', 'TEREMT-001', 'ANTROP-001')      # D98
 
