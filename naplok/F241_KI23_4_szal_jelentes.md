@@ -57,7 +57,7 @@ Sorrend: (1) `git am --keep-cr folt/elotte/15_*.patch`; (2) `python naplok/BEOLV
 - **A jegyzéksor nem lehet foltban:** a lenyomat a napló fejlécében álló alap-commitot is tartalmazza, ezért csak a valódi alapon számolható ki. Ezt a `jegyzeksor.py` végzi.
 
 ## 4. Az olvasói összevetés és a négy lap
-`scope=17 220 magyar és 17 220 angol szakasz | forras=osszevet_thayer.py | ts=2026-12-25`
+`scope=17 220 magyar és 17 220 angol szakasz | forras=naplok/BEOLVASZTAS/thayer/osszevet_thayer.py | ts=2026-12-25`
 
 - Romlott hely: 0. Minden jelzett hely rögzített döntéshez kötött, soronként az okkal.
 - **A négy lap saját görög szavain nyitott hely: 0.** Az említett szavakon 7: G0091 sz9, G2038 sz7, G2007 (HAMART-001); G2250 sz5 (ISTENTISZT-001); G4160 sz20 (HAMART-001, ANTROP-001); G5207 sz9 és sz10 (ISTENTISZT-001, ANTROP-001).
@@ -89,7 +89,7 @@ Sorrend: (1) `git am --keep-cr folt/elotte/15_*.patch`; (2) `python naplok/BEOLV
 
 ## 6. A push előtti kapu
 A diff alapja kétféle, `push_elott.py --lepes E2-E39`:
-- **A célág alapjával** (`--alap e303e18a7`): @@CEL@@
+- **A célág alapjával** (`--alap e303e18a7`): ez a push feltétele volt; az eredmény a zárólista naplójában áll (`naplok/F241_KI23_4_zarolista.md`).
 - **Az origin/main alapjával:** két szabály bukik, mindkettő a gyűjtőág már meglévő diffjéből. Az én diffem a `naplok/BEOLVASZTAS/thayer/` és ez a jelentés.
 
 > E16: „a PR erinti az ellenorzot (eszkozok/ellenoriz.py, eszkozok/ellenorzes/szabalyok.py, eszkozok/ellenorzes/tesztek/test_szabalyok.py), de a cim nem "[ELLENŐRZŐ]" elotagu” — hozta: 0f45c235b, d1f8d62dd, c9c581022, f1a790cda. PR nincs, ezért cím sincs.
@@ -106,6 +106,8 @@ Nem futott még: a teljes `push_elott.py`, a CI, a lapgenerálás (a próbalap-m
 1. **G2899 sz2 és G2882 sz2:** a kiesett elem ismert (szótári címszó, évszám), de a jóváhagyott mondat csak igehelyre szól. Kell-e hozzá másik mondat, vagy kerüljön a szövegbe a nyers lexikon adata? Szerkesztői döntés.
 2. **A 14 beszúrásnál a szóköz mögött is szöveg veszett el.** A nyers lexikon 19 helyén „<” jel után sima szöveg áll, és ezt a konverzió is, a beszúrás is elnyelte. Például G5567 sz4 egy teljes mondatnyi fordítása, G4407 sz2 „pertaining to the morning”, G3536 sz2 „which see), equivalent to”. A pótláshoz új magyar fordítás kell; ebben a körben nem nyúltam hozzá.
 3. **346 üres zárójel** a kiadás utánra (szerkesztői döntés).
+
+**A zárólista gyanúi:** 44 sor átnézve, okkal (`zarolista_atnezett.tsv`; a gazda átnézése, nem független ellenőrzés). A négy lap saját szavaira egy sem esik. A szűrő talált egy valódi hibát is: a G1586 sz2 szórendtanúja (1Móz 48:22) más szó volt; a tanúkeresés azóta szóhatárra kötött, az új tanú 1Sám 10:24.
 
 ## 8. Amit a közös írónak tudnia kell
 - A naplónak és a foltoknak egy PR-ban kell bemenniük: a SEMA és az elszámolás a `thayer/naplo.tsv`-re hivatkozik.
