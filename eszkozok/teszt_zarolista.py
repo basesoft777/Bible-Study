@@ -594,6 +594,13 @@ class Szuro(unittest.TestCase):
         # a lista írta latin–görög és héber tapadás; a régebbi csak gyanú
         self.assertEqual(self.szur(Z.szuro_osszetapadt, {('G4404', '2'): ('ἅμα Mat 20:1', 'ἅμα πρωιMat 20:1', 'x', 'x')}), (1, 0))
         self.assertEqual(self.szur(Z.szuro_osszetapadt, {('H4478', '2'): ('accusative אֲ', 'accusativeהֶאֱכִילְךָ', 'x', 'x')}), (1, 0))
+        # U11: a már az alapon is tapadt hely a szórendcsere után is régi; de új helyen, másik szóhoz vagy másodszor tapadó szó a listáé
+        f = lambda a, b: self.szur(Z.szuro_osszetapadt, {('H1241', '4'): (a, b, 'x', 'x')})  # noqa: E731
+        self.assertEqual(f('14; בָקָר מִקְנֵהpossession of', '14; מִקְנֵה בָקָרpossession of'), (0, 1))
+        self.assertEqual(f('read probablyצעירה אחרת fo', 'read probablyאחרת צעירה fo'), (0, 1))
+        self.assertEqual(f('14; בָקָר מִקְנֵהpossession of', '14; מִקְנֵה possession בָקָרof'), (1, 0))
+        self.assertEqual(f('14; בָקָר מִקְנֵהpossession of', '14; possessionמִקְנֵה בָקָר of'), (1, 0))
+        self.assertEqual(f('מִקְנֵהGen 1:1; Gen 2:2', 'מִקְנֵהGen 1:1; בָקָרGen 2:2'), (1, 1))
         self.assertEqual(self.szur(Z.szuro_osszetapadt, {('G4102', '8'): ('πιστόςet a', 'πιστόςet b', 'x', 'x')}), (0, 1))
 
     def test_hash(self):

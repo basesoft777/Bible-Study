@@ -1239,7 +1239,11 @@ def szuro_osszetapadt(v, _nyitott, _lanc):
     görög–héber futam ne tapadjon latin betűhöz."""
     biztos, gyanu, latott = [], [], set()
     idegen = re.compile('[%s%s]' % (HB, GR))
-    tapad = re.compile('(?:[%s]+[%s]+|[%s]+[%s]+)(?=[%s])' % (HB, LA, GR, LA, LA) + '|[%s][%s%s]' % (LA, HB, GR))
+    # a tapadás helye a latin betűs szó és az iránya: ha a lista csak a másik írású szót cseréli, a hely régi
+    tapad = re.compile('(?<=[{i}])(?P<utan>[{l}]+)|(?P<elott>[{l}]+)(?=[{i}])'.format(i=HB + GR, l=LA))
+
+    def helyek(szoveg):
+        return [(m, (m.lastgroup, m[0])) for m in tapad.finditer(szoveg)]
     for k, (elott, utan) in v.cellak.items():
         p = v.par(k)
         if p and p[:3] not in latott:
@@ -1250,10 +1254,10 @@ def szuro_osszetapadt(v, _nyitott, _lanc):
                 a, b = a.strip('.,;:()[]<>'), b.strip('.,;:()[]<>')
                 if a and b and idegen.search(a[-1]) and idegen.search(b) and a + b in magyar and a + ' ' + b not in magyar and a + b not in angol:
                     biztos.append('%s/%s hu: „%s” az angolban külön: „%s %s”' % (p[1], p[2], a + b, a, b))
-        regi = collections.Counter(m[0] for m in tapad.finditer(elott))
-        for m in tapad.finditer(utan):
-            uj = regi[m[0]] < 1
-            regi[m[0]] -= 1
+        regi = collections.Counter(h for _m, h in helyek(elott))
+        for m, h in helyek(utan):
+            uj = regi[h] < 1
+            regi[h] -= 1
             resz = utan[max(0, m.start() - 12):m.end() + 12]
             (biztos if uj else gyanu).append('%s: „%s”: %s összetapadt írások' % (hely_nev(k), resz, 'a lista írta' if uj else 'már előtte is'))
     return biztos, gyanu, 'megnézett szakaszpár: %d' % len(latott)
