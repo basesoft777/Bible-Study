@@ -15,6 +15,8 @@ if hasattr(sys.stdout, 'reconfigure'):
 if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
+import kozos
+kozos.beiras_elotti()
 from kozos import ITT, SEF_MAPPA, atir, helyek, itt, kan_helyek, magyar, nfd, pv, st, szakaszok, tsv
 sys.path.insert(0, ITT)
 import csonk  # noqa: E402

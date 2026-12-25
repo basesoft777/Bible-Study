@@ -1,4 +1,4 @@
-**Mért: 10 098 csere a két tanús listában, 5 jelölt kimaradt okkal és 1 nem mérhetősége miatt; kihagyásjel egyetlen cserében sem vész el (114 érintett sor).**
+**Mért: 10 098 csere, a próbabeírásban 0 elutasított, a saját összevetőben 0 romlott és 0 besorolatlan hely; de a zárólista összesítője BUKOTT: öt közös tesztfájl várt értéke a beírással elavul, a négy szám 217 sora és a minőségőr piros.**
 
 # F241 KI23.5 — a BDB igehely-, szórend- és betűcseréinek listája (claude-opus-5-6, 2026-12-25)
 Alap: `e303e18a7` (a gyűjtőág rögzített feje). Adattáblát az ág nem ír; a lista `csere/ki23_5.tsv`, a nyitott helyek névsora `nyitott.tsv`.
@@ -19,6 +19,8 @@ A szórendcserék 114 sorban elhagyták volna a szótár kihagyásjelét („֗�
 - A korábbi 23 nem mérhető sorból 18 a mérés javítása után mérhető lett: az ismétlődő szövegű kísérő könyvnevet és a könyvet öröklő számot a végállapotban, a folytatás alakú magyar számot az angol párján mérjük, a két fejezetre bomló számot fejezetenként.
 - 3 sor géppel nem mérhető, de olvasó egyenként ítélte (H0352 4. szakasz, H3701 15. szakasz): a mezőben az olvasó, a nap és az indok áll.
 - A maradék 2 sor egy hely (angol és magyar): H8100/2 „Ammonitess 24:26”. A listából kikerült, név szerint nyitva.
+
+- **Zárt lista (a kapitány döntése, 2026-12-25):** a `BDB_VERS_IGEHELY_HU` tanú 54 magyar sora (43 a D86, 11 a D96 alapján) csak a zárt, egyenként átnézett lista „igazolt” soraként és az ugyanazt cserélő angol párjával írható; a kapu mindkettőt soronként ellenőrzi, a mért arány nem hordozza (`test_y3g_zart_igehely_par`, `r_zart_igehely_par`: 54 ellenőrzött sor).
 
 ## 4. Betűhibák és a nyitott lista
 - **A tíz korábbi betűhiba mind javítva, két tanúval** (Sefaria és vers): H7451 14. („אושׁ רע” → „אִישׁ רע”, 1Sám 30:22), H0113 3., H0413 14., H1288 8., H1980 21., H1984 23., H3068 21., H4672 5., H7965 6., H8138 7. szakasz.
@@ -76,9 +78,22 @@ Teljes névsor soronként: `lap_erintett.tsv` és `lap_nyitott.tsv`. Zárójelbe
   - nyitva: H7307 43. szakasz, „׳י על רוּחַ וַתְּהִי” → „וַתְּהִי רוּחַ י׳ על”: ítélet szerint nem igazolt: olvasó: jó; biztos: nem; a másik is jó: nem; Az ige áll elöl, a רוח י׳ birtokos szerkezet; a versekben (Bír 3:10; 11:29) az על a רוח előtt van, ezért az 1 csak összefoglaló alakként jó. (vak/itelet_olva
 
 ## 6. Próbabeírás és ellenőrzés
-A saját tesztek (`teszt_ki235.py` 16 tétel, `teszt_igehely.py`) zöldek. A teljes próbabeírás és a zárólista eredménye a következő commitban.
+**Próbabeírás** az `e303e18a7` alapon, a meglévő próbaklónon: 10 098 beadott sor, 0 elutasított; utómérés archívummal és nélküle, visszajátszás és összevetés zöld (igazolatlan 0, besorolás nélkül 0); a beolvasztó 140 tesztje mind átment.
+
+**Zárólista** (az eszköz feje `14ef7309d`, a gyűjtőág `1009be17e`; mért commit `718006871`; új klón nélkül: a próba a `j5/proba9/klon`-ban, az alap a munkafa azonos tábláival futott): összesítő BUKOTT; 72 tétel átment, 32 bukott, 4 gyanú.
+- **Átment:** tiszta fa, friss gyűjtőág, csere-lista (10 098 sor), 0 elutasított sor, utómérés archívummal és nélküle, `teszt_beolvaszto.py`, a négy lap névsora, nyitott kérdés, hamis tartomány, `forras_hash`, „hibas” próba biztos hiba nélkül (2087 mérési táblával igazolt).
+- **A beírás miatt bukik öt közös tesztfájl:** `bdb_jelolt/teszt_bont.py`, `teszt_bdb_egyreteg.py`, `teszt_folt_szamlalo.py`, `teszt_szotari_gerinc.py`, `teszt_bdb_zaras.py` (az utolsó az alapon is bukik, más tételekkel). A megnézett bukások a régi szöveget várják (például 1Krón 12:27 a mai 12:28, 2Móz 2:6 a mai 2:16 helyén). A várt értékek átírása folt, amely nincs kész; minden bukást nem néztem végig.
+- **Az alapon is pontosan így bukik** 19 tesztfájl, a listától függetlenül.
+- **A saját két teszt** (`teszt_ki235.py`, `teszt_igehely.py`) a beírt fán bukott, mert a beírás előtti cellákat a mai táblából olvasta; azóta a lista alap-commitjából olvassa. A javítás után a beírt fán is zöld mindkettő (17 és 12 teszt).
+- **Saját összevető:** romlott hely 0. A 44 „besorolatlan” az alapszkript köztes száma volt; a gépi besorolás után 0, a kimenet most ezt írja ki.
+- **Beépített összevetés:** 50 szócikk jelzett, mind a korábban egyenként megítélt 56 közül: 37 jó változás, 13-ban a kihagyásjel hiánya volt a romlás, ez javítva; az eszköz a jelet a héber alak összevetésekor nem látja, ezért ma is jelez.
+- **Négy szám:** angol 6075/6090, magyar 6076/6090, cikk 1053/1060; 217 piros kiírásból 18 olyan szócikké, amelyet a korábbi 198-as magyarázat (`pirosak/pirosak.tsv`) nem tartalmaz: H3051, H3701, H3789, H5051, H5401, H5782, H5930, H6045, H6883, H7122, H8539. Ezeket nem elemeztem.
+- **Minőségőr:** M2 3, M4 7, M5 8444 jelzés. A korábbi mérés szerint ezek a lista előtt is hibásak voltak, a számot most nem vetettem össze az alappal.
+- **Nyitott lista:** két jelzés, H4671/7 és H8382/5. A két hely a 2., illetve a 4. szakaszban áll, és ott névvel nyitva van; az eszköz rögzített száma téves.
+- **Gyanúlisták:** 99 összetapadás (mind a lista előtt is így állt), 351 próbahely, 6 kettőzött könyvnév (a lista előtt is), 32 tanúidézet; a korábbi átnézés ezeket a fajtákat álriasztásnak ítélte, soronként most nem néztem újra.
+- **Gyors kapu:** két bukott lépés (F244 helyőrző-átírás, E2–E39); az okukat nem kerestem meg.
 
 ## 7. Nem ellenőrzött
-- Az új sorokat (a 17 egyenként kijelölt kihagyásjel-hely, a 13 kézi csere, a 6 új kézi ítélet) csak a gazda nézte; független kör erre a változatra nem futott.
+- Az új sorokat (a 17 egyenként kijelölt kihagyásjel-hely, a 13 kézi csere, a 6 új kézi ítélet) és a mérőszkript új szabályait csak a gazda nézte; független Opus-kör erre a változatra nem futott.
 - Az összeillesztés az A és a B lista foltjaival nem próbált (más végzi). Lap nem készült.
 - A vak minták korlátai változatlanok: 50-ből 0 hiba kb. 6%-os felső határ.
