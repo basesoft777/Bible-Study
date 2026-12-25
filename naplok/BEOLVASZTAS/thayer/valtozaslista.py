@@ -1199,10 +1199,21 @@ class Epito:
         return ['%s %d:%d' % (h['konyv'], h['f'], h['v']) for h in hiv[:2] if abs(h['vkezd'] - op['p']) <= 120]
 
     def tahot_tanu(self, op):
-        helyek = self.idezett_osz(op)
-        hely = next((h for h in helyek if self.tahot_hol(op['uj'], h)), None) or self.tahot_hol(op['uj'])
-        if not hely:
+        """A teljes vers, amelyben az új sorrend szóról szóra, egész szavakkal áll: az idézett vers, különben az első ilyen. A
+        `tahot_hol` a szóhatárt nem köti („בחר ב” ott a „ב חרבי”-ra is illik), ezért a tanúhoz ez a szigorúbb minta kell."""
+        szavak = [w for w in (B._massalhangzok(x) for x in re.split('[ \u05be]', op['uj'])) if w]
+        if not szavak:
             return ''
+        rx = re.compile('(?<= )' + ' '.join(' ?'.join(map(re.escape, w)) for w in szavak) + '(?= )')
+        v = self.tahot()
+        for h in self.idezett_osz(op):
+            if h in v and rx.search(' %s ' % ' '.join(w for w, _a in v[h])):
+                return 'TAHOT::%s::igazol::%s' % (h, self._tahot_vers[h])
+        m = rx.search(self._tahot_nagy)
+        if not m:
+            return ''
+        veg = self._tahot_nagy.find('\n', m.end())
+        hely = self._tahot_nagy[m.end():veg if veg >= 0 else None].split('|', 1)[1]
         return 'TAHOT::%s::igazol::%s' % (hely, self._tahot_vers[hely])        # a teljes vers: a sorrend csak ebből látszik
 
     def merj_heber(self):
