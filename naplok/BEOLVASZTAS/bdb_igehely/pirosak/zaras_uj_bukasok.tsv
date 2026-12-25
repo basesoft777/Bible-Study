@@ -1,4 +1,4 @@
-# proveniencia: scope=teszt_bdb_zaras.py új sor–kapu bukásai, alap wt-f241-ki23-5-szal vs beírt próbafa proba9 (10 060-as lista) | forras=adat/forditasok.tsv + adat/bdb_szakaszok.tsv mindkét fán; csere/ki23_5.tsv@282a878bb (10 060); eszkozok/teszt_bdb_zaras.py kapui | ts=2026-12-25
+# proveniencia: scope=teszt_bdb_zaras.py új sor–kapu bukásai, alap wt-f241-ki23-5-szal vs beírt próbafa proba9 (a 10 060-as és a 10 062-es listán azonos) | forras=adat/forditasok.tsv + adat/bdb_szakaszok.tsv mindkét fán; csere/ki23_5.tsv@282a878bb (10 060); eszkozok/teszt_bdb_zaras.py kapui | ts=2026-12-25
 teszt	strong	jelentes_szam	kapu	hiba	ok_csoport	igazolas
 test_28_sorai_kapusor_es_normalizalo	H0430	teljes	11_konyvek	a forditasban tobb: 1Kir×1, 2Kir×1	11_konyvek / igehely	igazolt: a magyar elemváltozás azonos az angoléval (17 listasor); szakaszforrással eltűnik
 test_28_sorai_kapusor_es_normalizalo	H1121	teljes	11_konyvek	a forditasbol hianyzik: 2Krón×1; a forditasban tobb: 1Krón×1	11_konyvek / igehely	igazolt: a magyar elemváltozás azonos az angoléval (18 listasor); szakaszforrással eltűnik

@@ -8,15 +8,15 @@
 
 ## Hol tart a KI23.5 (2026-12-25, este; a harmadik gazda)
 **A kapitány címe: `local_7b063427-4874-440a-8be4-dee90bf95ba4`.** Döntések: `KI23_5_dontesek.md`, az utolsó szakasz a legfrissebb.
-- **Kész:** a két megnyitott pont a listában (10 060 csere; ítéletek soronként: `JELENTES.md` 1a.), a tesztfolt újramérve, `kieg_m2.tsv` (42 kulcs), E9 (20 sor), `eredet_lepes.py` a tesztjével, a H5462 döntéssora (`DT-F241kibdcd`), próbabeírás 0 elutasítottal.
-- **Két kérdés a kapitánynál:** L1, az eredet-lépés után a `visszajatszas` és az `utomeres` (CI-ban is) piros, nélküle a `teszt_bont.py` egy tétele; L2, a H7126/3 rafe-ját a Sefaria hozza, a `teszt_bdb_egyreteg.py` mégis piros.
-- **A válaszok után:** átvezetés, próba, zárólista a záró commiton, `JELENTES.md` 6., „KÉSZ (241 KI23.5)”.
-- Eszközök (`~/.pardes/ki23_5/gazda3/`): `fut.sh` (próba és tesztek; `proba.py --eredet` a lépéssel), `zaro.sh` és `zaro_fut.py` (zárólista új klón nélkül; a tesztfoltot és az eredet-lépést is a lépéssorba teszi, a lépést a döntés szerint kell hagyni vagy kivenni), `folt_szam.py` (a cseresorszámok átírása a tesztfoltban, ha a lista változik), `jelentes.py fut.txt lead.txt`. Környezet: `~/.pardes/ki23_5/utod2/env.sh`.
+- **Kész:** a lista (10 062 csere; ítéletek: `JELENTES.md` 1a.), a tesztfolt, `kieg_m2.tsv`, E9, a H5462 döntéssora (`DT-F241kibdcd`), próbabeírás 0 elutasítottal. Nyitott kérdés nincs.
+- **Hátra:** a teljes zárólista besorolása (`JELENTES.md` 6.), „KÉSZ (241 KI23.5)”, a kapitány független ellenőre; utána a KI23.7. A `teszt_gerinc.patch` (KI23.7) a `tesztek_varthato.patch` után nem illik (`teszt_szotari_gerinc.py:1014`, H1802): a KI23.7 elején rendezendő.
+- Az `eredet_lepes.py` most nem fut: kiadás utáni tétel a beolvasztó javításával.
+- Eszközök (`~/.pardes/ki23_5/gazda3/`): `fut.sh` (próba és tesztek; `proba.py --eredet` a lépéssel), `zaro.sh` (a gyűjtőág zárólista-eszköze változtatás nélkül, saját klónokkal, kb. 7 GB), `folt_szam.py` (a cseresorszámok átírása a tesztfoltban, ha a lista változik), `jelentes.py fut.txt lead.txt`. Környezet: `~/.pardes/ki23_5/utod2/env.sh`.
 - A `vak_minta.py` újrafuttatása felülírná a kérdőívek `> ` jeleit. A H6471 8. szakasza névvel nyitott, kiadás utánra.
 
 **Az alap hibái, amelyek a listától függetlenül maradnak:** H3701/15 („v.12:17” átváltatlan), H5782/10 („<Bible:Psa 78:38>” látszik), H4136/9 (fordított rend).
 
-**Próba:** `python3 proba.py <munkafa>` `KI235_SCRATCH=~/.pardes/ki23_5/utod/j5` mellett a meglévő klónt állítja vissza, újat nem készít; 4 GB alatt megáll. A klón most a 10 060-as lista beírt állapota, eredet-lépés nélkül.
+**Próba:** `python3 proba.py <munkafa>` `KI235_SCRATCH=~/.pardes/ki23_5/utod/j5` mellett a meglévő klónt állítja vissza, újat nem készít; 4 GB alatt megáll. A klón most a 10 062-es lista beírt állapota, eredet-lépés nélkül.
 
 ## KI23.7
 Érvényes átadó: `claude/f241-ki23-7-szal` ág, `naplok/BEOLVASZTAS/bdb_jel/ATADO.md`.
