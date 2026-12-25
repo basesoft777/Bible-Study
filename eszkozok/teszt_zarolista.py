@@ -430,6 +430,24 @@ class Egyseg(unittest.TestCase):
                 k.proba = d
                 self.assertEqual(Z.tetel_kerdes(k).allapot, Z.ATMENT if jo else Z.BUKOTT)
 
+    def test_sorlista_a_naploban(self):
+        """U10: a sorlistát soronként, azonosítóval és tartalommal keresi a naplóban, nem darabszámmal."""
+        l = [('kh-1', 'sor_torles', 'a.tsv', 'régi', ''), ('kh-2', 'sor_beszuras', 'a.tsv', '', 'új')]
+        n = [['proba-1', 'proba', 'csere', 'a.tsv', 'hely=1|sor_hash=x|lista_azon=kh-1', 'sor_torles', 'régi', '', ''],
+             ['proba-2', 'proba', 'csere', 'a.tsv', 'hely=2|sor_hash=x|lista_azon=kh-2', 'sor_beszuras', '', 'új', '']]
+        vissza = ['proba-3', 'proba', 'visszavonas', 'a.tsv', 'hely=2|sor_hash=x|lista_azon=kh-2', 'sor_torles', 'új', '', 'proba-2']
+
+        def hibak(naplo):
+            with tempfile.TemporaryDirectory() as d:
+                ir(d, M + 'sorok.tsv', '# x\nazon\tmuvelet\ttabla\tregi\tuj\n' + ''.join('\t'.join(x) + '\n' for x in l))
+                ir(d, M + 'naplo.tsv', '# x | lanc=proba\nazon\tlanc\tfajta\ttabla\tkulcs\tmezo\tregi\tuj\tvonatkozik\n' + ''.join('\t'.join(x) + '\n' for x in naplo))
+                k = Z.Kor(d, 'proba', dict(LEIRAS, listak=[('sorok.tsv', 'proba', 'sorlista')]), 'x', 'y', d)
+                k.proba = d
+                return Z.lista_a_naploban(k)[0]
+        self.assertEqual(hibak(n), [])
+        for rossz in ([n[0], n[1][:4] + ['hely=2|sor_hash=x|lista_azon=ZZZ'] + n[1][5:]], [n[0], n[1][:7] + ['más', '']], n[:1], n + [vissza], n + [n[0]]):
+            self.assertTrue(hibak(rossz), rossz)
+
     def test_nem_futo_teszt(self):
         """U7: a 0 kód és a kiírt szöveg magában nem bizonyíték."""
         fo = "if __name__ == '__main__':\n    "

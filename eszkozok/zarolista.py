@@ -488,12 +488,16 @@ def lista_a_naploban(k):
         except ValueError as e:
             baj.append('%s: %s' % (fajl, e))
             continue
-        if fajta == 'sorlista':
-            db += len(lista)
-            if len(sorok) < len(lista):
-                baj.append('%s: %d sor a naplóban, %d a listában' % (rel, len(sorok), len(lista)))
-            continue
         halott = {r['vonatkozik'] for r in sorok if r['fajta'] == 'visszavonas'}
+        if fajta == 'sorlista':         # a `sornaplo.py` a listasor azonosítóját a naplósor kulcsába írja (`…|lista_azon=…`)
+            db += len(lista)
+            van = collections.Counter((r['kulcs'].rpartition('lista_azon=')[2], r['tabla'], r['mezo'], r['regi'], r['uj']) for r in sorok
+                                      if r['fajta'] == 'csere' and r['azon'] not in halott)
+            baj += ['%s %s. sor nincs a naplóban: %s' % (fajl, r['_sor'], r['azon']) for r in lista
+                    if van[r['azon'], r['tabla'], r['muvelet'], r['regi'], r['uj']] != 1]
+            if sum(van.values()) != len(lista):
+                baj.append('%s: %d élő sor a naplóban, %d a listában' % (rel, sum(van.values()), len(lista)))
+            continue
         van = collections.Counter((r['tabla'], r['kulcs'], r['mezo'], r['regi'], r['uj']) for r in sorok
                                   if r['fajta'] == 'csere' and r['azon'] not in halott)
         for r in lista:
