@@ -436,8 +436,8 @@ def _kizart_baj(lista_, nyitott):
 
 
 def u_kizart_helyek():
-    minta = dict(tabla=EN, kulcs='strong=H5057|sorszam=6', regi='1Chr 12:27', uj='1Chr 12:28')
-    assert ('a listán', 'H5057', '6', 'angol') in _kizart_baj([minta], NY) and _kizart_baj([], []), 'a mérce nem jelez'
+    minta = dict(tabla=EN, kulcs='strong=H2403|sorszam=5', regi='בח ׳דבק', uj='דבק בח׳')
+    assert ('a listán', 'H2403', '5', 'angol') in _kizart_baj([minta], NY) and _kizart_baj([], []), 'a mérce nem jelez'
     baj = _kizart_baj(L, NY)
     assert not baj, '%d: %s' % (len(baj), baj[:5])
 

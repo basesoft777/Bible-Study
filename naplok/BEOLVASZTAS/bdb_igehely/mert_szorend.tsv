@@ -1,4 +1,4 @@
-# proveniencia: scope=a mért tanúk soronkénti eredménye | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv@6d25a9a34c57 | ts=2026-12-25
+# proveniencia: scope=a mért tanúk soronkénti eredménye | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv@b712622d57af | ts=2026-12-25
 kulcs	strong	sorszam	regi	uj	sefaria_idezet	sefaria_fajl	vers	vers_idezet
 strong=H1697|sorszam=30	H1697	30	טובים דברים	דברים טובים	דברים טובים	9f6d4f23f101b8161cda166768ebaff5.json		
 szotar=BDB|strong=H1697|entry_id=H1697|jelentes_szam=teljes|mezo=forditas_hu	H1697	34	מ דבר ׳לא	לא דבר מ׳	לא דבר מ׳	9f6d4f23f101b8161cda166768ebaff5.json		

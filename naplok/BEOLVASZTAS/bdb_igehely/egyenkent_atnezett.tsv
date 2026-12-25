@@ -1,4 +1,4 @@
-# proveniencia: scope=az 50 alatti vak mintát kiváltó, egyenként átnézett sorok (D86, D96, D95) | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv@6d25a9a34c57 | ts=2026-12-25
+# proveniencia: scope=az 50 alatti vak mintát kiváltó, egyenként átnézett sorok (D86, D96, D95) | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv@b712622d57af | ts=2026-12-25
 tabla	kulcs	mezo	regi	uj	itelet	dontes
 adat/bdb_szakaszok.tsv	strong=H3051|sorszam=16	szoveg	Ezra 7:4, 6	Dan 7:4, 6	igazolt	D86
 adat/forditasok.tsv	szotar=BDB|strong=H3051|entry_id=H3051|jelentes_szam=sz16|mezo=forditas_hu	forditas_hu	Ezsd 7:4, 6	Dán 7:4, 6	igazolt	D86
