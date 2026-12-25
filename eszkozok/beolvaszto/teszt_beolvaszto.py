@@ -4646,7 +4646,7 @@ def test_zc9_thayer_egyeb_szokoz():
     for regi, uj in (('1Móz 9:4', '1 Móz 9:4'), ('2:12a', '2:12 a'), ('Sept.622γέροντα', 'Sept. 622 γέροντα')):
         assert T.tartalom_baj('egyeb', B.FORDITASOK, k, 'b78:egyeb', regi, uj, ()), (regi, uj)
     negy = [x for x in T.EGYEB_ZART if x[0] in ('G4561', 'G4893', 'G0804', 'G1896')]
-    assert len(negy) == 4 and len(T.EGYEB_ZART) == 17
+    assert len(negy) == 4 and len(T.EGYEB_ZART) == 19
     for strong, sz, regi, uj in negy:
         assert T.tartalom_baj('egyeb', B.FORDITASOK, {'strong': strong, 'jelentes_szam': sz}, 'b78:egyeb', regi, uj, ()) is None
 

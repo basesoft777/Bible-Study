@@ -424,8 +424,8 @@ index 5178ed9b3..e1da6d506 100644
      for kk, par, tanuk in ((dict(k, jelentes_szam='sz5'), sof, (lsj,)), (k, (sof[0], sof[1] + 'x'), (lsj,)), (k, sof, ()),
                             (k, sof, (('LSJ', 'G1624', 'S. Ph. 222'),))):
          assert T.tartalom_baj('sofista', hu, kk, 'sofista', *par, tanuk), (kk, par, tanuk)
--    assert len(T.SOFISTA) == 4 and len(T.BESZURASOK) == 15 and len(T.EGYEB_ZART) == 17 and len(T.BETU_ZART) == 15 and len(T.NEV_HELYEK) == 42
-+    assert len(T.SOFISTA) == 4 and len(T.BESZURASOK) == 15 and len(T.EGYEB_ZART) == 26 and len(T.BETU_ZART) == 15 and len(T.NEV_HELYEK) == 42
+-    assert len(T.SOFISTA) == 4 and len(T.BESZURASOK) == 15 and len(T.EGYEB_ZART) == 19 and len(T.BETU_ZART) == 15 and len(T.NEV_HELYEK) == 42
++    assert len(T.SOFISTA) == 4 and len(T.BESZURASOK) == 15 and len(T.EGYEB_ZART) == 28 and len(T.BETU_ZART) == 15 and len(T.NEV_HELYEK) == 42
      for (strong, sz, regi, uj), osztaly, ok in [(x, 'egyeb', 'b78:egyeb') for x in T.EGYEB_ZART] + [(x, 'heber_betu', 'b78:heber_betu')
                                                                                                     for x in T.BETU_ZART]:
          k = {'strong': strong, 'jelentes_szam': sz}
@@ -433,8 +433,8 @@ index 5178ed9b3..e1da6d506 100644
      for regi, uj in (('1Móz 9:4', '1 Móz 9:4'), ('2:12a', '2:12 a'), ('Sept.622γέροντα', 'Sept. 622 γέροντα')):
          assert T.tartalom_baj('egyeb', B.FORDITASOK, k, 'b78:egyeb', regi, uj, ()), (regi, uj)
      negy = [x for x in T.EGYEB_ZART if x[0] in ('G4561', 'G4893', 'G0804', 'G1896')]
--    assert len(negy) == 4 and len(T.EGYEB_ZART) == 17
-+    assert len(negy) == 4 and len(T.EGYEB_ZART) == 26
+-    assert len(negy) == 4 and len(T.EGYEB_ZART) == 19
++    assert len(negy) == 4 and len(T.EGYEB_ZART) == 28
      for strong, sz, regi, uj in negy:
          assert T.tartalom_baj('egyeb', B.FORDITASOK, {'strong': strong, 'jelentes_szam': sz}, 'b78:egyeb', regi, uj, ()) is None
  
