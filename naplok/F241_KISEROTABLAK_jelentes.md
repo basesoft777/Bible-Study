@@ -148,8 +148,8 @@ A lenti „52 pár” hibás szám volt: a `bdb_pr` naplón 55 pár állt dönt�
 
 ### Nyitott
 
-- Két sornak nincs fedő döntése (a páruk fedett, ezért a kapu nem jelzi): `bdb_pr-35656` és `bdb_pr-39014`, hivatkozás-javítás egyedül TAHOT-tanúval; a kapitány dönt.
-- A D76 a rés–dálet, B78, hivatkozás és „[…]” csoportban csak az igazolt cserét hagyja meg. A döntéstérkép a napló `indok` mondata alapján rendeli a D76-ot; hogy az egytanús sor igazoltnak számít-e, nincs ellenőrizve.
+- Lezárva (a kapitány, 2026-12-25): a `bdb_pr-35656` és a `bdb_pr-39014` marad, a D62 1. pontja fedi (a BDB eldöntetlen igehelyén az idézett vers egyedül is elég tanú). A régi vers egyiknél sem létezik (3Móz 18:33, 23:47); a H7903 a 3Móz 18:23-ban áll, az állatra vonatkozó idézettel egyezően, a H6133 egyetlen helye a 3Móz 25:47. `scope=H7903, H6133 | forras=konkordancia/TAHOT_kivonat.tsv | ts=2026-12-25`
+- A D76 a rés–dálet, B78, hivatkozás és „[…]” csoportban csak az igazolt cserét hagyja meg. A döntéstérkép a napló `indok` mondata alapján rendeli a D76-ot; a BDB-igehelyek egytanús sorára a D62 1. pontja áll (egyértelmű vers, ellentmondó tanú nélkül); más hibafajtára ez nem terjed ki, ott soronként nincs ellenőrizve.
 - A pótlás és a térkép a `bdb_pr` saját alakú `azon_terkep.tsv`-jén továbbra sem tud hash-t ellenőrizni.
 - A `thayer_szakaszok` helyett a teljes szócikk a célhely, ezért ott a többször álló alak `nem_egyertelmu`.
 - Valódi KI23.3–KI23.5 beírási napló még nincs.
