@@ -69,7 +69,8 @@ A „Nem üres javítótáblák” alatti rész és a „Korlátok” érvényes
 4. **Leírások.** Az F4, az F7 üzenete, a 2.105, a 2.106 és az E56 sora a nulla-mérce négy lapját írja; a TEREMT-001 és az ANTROP-001 mércelap, nem kiadandó.
 5. **Állapot.** A KI26.1 nem kész: hét javítótábla nem üres, az üres táblák törlése és a sorrend-szabály helye hátravan.
 
-**A leletszám változása (93 → 103).** A gyűjtőág behozása +2 elszámolatlan mérés (64 → 66). A többi +8 új lelet, korábbi lelet nem tűnt el:
+**A leletszám változása (93 → 103).** A gyűjtőág behozása +2 elszámolatlan mérés (64 → 66). A többi +8 új lelet, korábbi lelet nem tűnt el. A CI-ben mindkét szám eggyel több (94 → 104): az `eszkozok/terkep_kjv_kulcs_felmeres.py` a CI Python 3.11-ével nem elemezhető, a helyi 3.14-gyel igen.
+
 | új lelet | mi az |
 |---|---|
 | `forditas_kapuk.py` (3) | eddig a neve miatt kimaradt: javítótáblát olvas, javítót hív, és a `naplok/` alól tölt be modult |

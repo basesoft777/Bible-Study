@@ -3602,11 +3602,11 @@ az alap `hibaokok.tsv`-jéből is kész (a kész állapot a kapun át nem vonhat
 repóban hiányzik az `eszkozok/lap_hibaszam.py`, HIBA; a változáslista nélküli hívásnál a kapu maga számolja a diffet; a `futtat.py` által megadott, de fel nem oldható diff-alap vagy -fej BUKÁS (F3: a növekedés nem mérhető), a régi helyi `origin/main`-re csak a hívó alap nélküli (CLI) használata esik vissza. **A lapok származása:** a lapok mappájában a `FEJ` fájl (a generálás 40 jegyű commitja) kötelező: a `--meres` megáll, ha hiányzik vagy nem a mért fej; az `--elonezet-gyoker` ellenőrzés F2-vel bukik, ha a `FEJ` nem a táblabeli fej, és nem is annak olyan őse, amelytől a mért fejig nincs lapbemenet- vagy mérőváltozás (BOM-tűrő). A `FEJ` nem hamisításbiztos (a CI nem generál lapot; a hamisítás elleni védelem a `kesz` sha256-os újraszámolása a kapitány gépén és a KI18 független újragenerálása), de a régi lap új fejhez rendelését megnehezíti. **Elfogadott maradék:** a tábla és a találatlista együtt, kézzel is módosítható; ezt a CI nem zárja ki, a `kesz` újraszámolása és a KI18 igen (külső bírálat #1354, 1. lelet). **Teszt:** `eszkozok/teszt_lap_hibaszam.py` (T1–T9 és a független ellenőr M1–M9 mutációi). A tábla
 `split('\t')`-bel olvasandó.
 
-### 2.106 `lap_hibaszam_kivetelek.tsv` — az E56 kivételei a nulla-mérce lapjain (F241-KI16.4, D53, 2026-12-21)
+### 2.106 `lap_hibaszam_kivetelek.tsv` — az E56 kivételei a kiadandó lapon (F241-KI16.4, D53, 2026-12-21)
 
 **Kézi** tábla, csak döntéssel. Egy sor azt mondja ki, hogy a nulla-mérce egyik lapján egy kész ok legfeljebb `db` találata
 maradhat. A nulla-mérce négy lapja (F241 D98): a két kiadandó lap (HAMART-001, ISTENTISZT-001) és a két mércelap (TEREMT-001,
-ANTROP-001); a mércelap ettől nem kiadandó. A kivétel nem nulla: a szám a 2.105-ben változatlanul áll, a pár állapota
+ANTROP-001); a mércelap ettől nem kiadandó (a címsor a D98 előtti). A kivétel nem nulla: a szám a 2.105-ben változatlanul áll, a pár állapota
 `KIVÉTEL`, nem `KÉSZ`; a kész állapot csak kivétel nélkül áll (a 0-s pár kivételsora F4). A többi mért
 lapra kivétel nem áll: ott a szám nem nőhet (F3), kivétellel sem. A fájl fejléccel, üresen is áll (a hiánya F7). Az első
 sorok `#` megjegyzések.
