@@ -930,7 +930,8 @@ class Utkozes(Exception):
 def egyesit(sajat, regi, uj):
     """Háromutas egyesítés sorlistákon (dict-ek, kulcs: strong + sorszam): (sorok, statisztika); ütközésnél `Utkozes`, semmit nem ad.
     `sajat`: a gondozott tábla sorai (`eredet` oszloppal), `regi` / `uj`: a régi és az új nyers bontás. A döntés a `szoveg`-en;
-    a duplikált kulcs, és a gondozott sor kézi `jel` / `utvonal` / `belso_fejek` mezőjének elvesztése ütközés (nem csendes veszteség)."""
+    a duplikált kulcs, a gondozott sor kézi `jel` / `utvonal` / `belso_fejek` mezőjének elvesztése, és a `folytatas` jelű sor
+    megváltozott forrásszövege ütközés (nem csendes veszteség)."""
     utk = []
 
     def kulcsolt(sorok, nev):
@@ -950,6 +951,10 @@ def egyesit(sajat, regi, uj):
                 if (a.get(f) or '') != (b.get(f) or '') and (c is None or (a.get(f) or '') != (c.get(f) or ''))]
     for k in list(u) + [k for k in s if k not in u]:
         a, b, c = s.get(k), r.get(k), u.get(k)
+        if a is not None and a.get('folytatas') and (b or {}).get('szoveg') != (c or {}).get('szoveg'):
+            # F241-KI23.21: a jel a sor szövegéből bizonyított; új forrásszövegre nem vihető át, és nem is veszhet el csendben
+            utk.append(k + ('a `folytatas` jelű sor (%s) forrásszövege változott: a jel újraítélendő' % a['folytatas'],))
+            continue
         if a is None:
             if b is None:                                       # új szakasz a forrásban
                 ki[k] = dict(c, eredet='nyers')

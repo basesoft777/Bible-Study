@@ -3237,6 +3237,7 @@ def gerinc_adat():
     bdb_sz = {}
     for r in be(BDB_SZAKASZOK_FAJL):
         bdb_sz.setdefault(r['strong'], []).append(r)
+    bdb_sz = {s: BT.rendez(sorok) for s, sorok in bdb_sz.items()}  # a `folytatas` jelű sor a szakasza útvonalán (F241-KI23.21)
     bdb_hu = {}
     for r in be(BDB_SZAKASZ_HU_FAJL):
         bdb_hu[(r['strong'], r['sorszam'])] = r

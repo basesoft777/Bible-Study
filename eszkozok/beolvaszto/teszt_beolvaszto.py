@@ -3645,6 +3645,91 @@ def test_za4_sema_engedely():
         var(*cli(g, 'visszajatszas', ut), 1)
 
 
+def _jeloszlop(g, ertekek=('', '', ''), nev='folytatas', elore=False):
+    """A tesztrepó szakasztáblája a naplón kívüli jeloszloppal (a végén, ill. `elore`: az `eredet` előtt)."""
+    x = [y.split('\t') for y in olvas(g, M.SZAKASZOK).decode('utf-8').split('\n')[:-1]]
+    for y, e in zip(x[2:], (nev,) + tuple(ertekek)):
+        y.insert(len(y) - 1 if elore else len(y), e)
+    _ir(g, M.SZAKASZOK, ['\t'.join(y) for y in x])
+
+
+def test_jeloszlop_a_naplon_kivul():
+    """A `folytatas` oszlop (F241-KI23.21) név szerint, utolsó oszlopként és kötött értékkel marad ki az összevetésből."""
+    with _at_repo() as (g, ut):
+        _jeloszlop(g, ('', 'utalas', 'zarojel'))
+        var(*cli(g, 'visszajatszas', ut))
+        t = olvas(g, M.SZAKASZOK).decode('utf-8')
+        for mi, mire, uzenet in (('\tutalas\n', '\tszemét\n', 'értéke nem megengedett'), ('\tutalas\n', '\tUtalas\n', 'értéke nem megengedett'),
+                                 ('\tutalas\n', '\n', 'mező áll'), ('alpha', 'ALPHA', 'nem egyezik')):
+            assert mi in t, mi
+            _ir(g, M.SZAKASZOK, t.replace(mi, mire, 1).split('\n')[:-1])
+            kod, ki = cli(g, 'visszajatszas', ut)
+            var(kod, ki, 1)
+            assert uzenet in ki, (mi, mire, ki)
+        # a visszavonás kiírása után az oszlop megvan, és a visszajátszás tiszta
+        _ir(g, M.SZAKASZOK, t.split('\n')[:-1])
+        azon = next(s['azon'] for s in B.Naplo.olvas(ut).sorok if s['fajta'] == 'csere')
+        var(*cli(g, 'visszavon', ut, azon, '--indok', 'teszt', '--ir'))
+        x = olvas(g, M.SZAKASZOK).decode('utf-8').split('\n')[2:-1]
+        assert [y.split('\t')[-1] for y in x] == ['folytatas', '', 'utalas', 'zarojel'], x
+        var(*cli(g, 'visszajatszas', ut))
+    for kw in (dict(nev='masik'), dict(nev='folytatas', elore=True), dict(nev='Folytatas')):      # ismeretlen vagy nem utolsó oszlop
+        with _at_repo() as (g, ut):
+            _jeloszlop(g, **kw)
+            var(*cli(g, 'visszajatszas', ut), 1)
+    with _at_repo() as (g, ut):                                 # az oszlop cserével nem írható
+        _jeloszlop(g, ('', 'utalas', ''))
+        r = cs('utalas', 'zarojel', tabla=M.SZAKASZOK, k=EN_K % 2, mezo='folytatas')
+        kod, ki = beolvaszt(g, [r])
+        assert kod == 2 and 'cserével nem írható' in ki, (kod, ki)
+
+
+def test_jeloszlop_az_alapban_is():
+    """Ha a lánc alapja már hordozza az oszlopot, a jel későbbi változása sem töri el a visszajátszást, a szemét igen."""
+    with ideiglenes_repo() as g:
+        _ir(g, M.SZAKASZOK, ['# a', '# b', _sor('strong', 'sorszam', 'jel', 'szoveg', 'folytatas'), _sor('H0001', '1', '', 'alpha', ''),
+                             _sor('H0001', '2', '', 'beta', 'utalas')])
+        commit(g)
+        vart = B.Tablak(g, B.git_olvaso(g, _git(g, 'rev-parse', 'HEAD')))
+        t = olvas(g, M.SZAKASZOK).decode('utf-8')
+        for uj, jo in ((t, True), (t.replace('utalas', 'zarojel'), True), (t.replace('\tutalas', '\t'), True), (t.replace('beta', 'BETA'), False),
+                       (t.replace('utalas', 'x'), False), (t.replace('\tfolytatas', '').replace('alpha\t', 'alpha').replace('\tutalas', ''), False)):
+            _ir(g, M.SZAKASZOK, uj.split('\n')[:-1])
+            try:
+                B.egyezik_vagy_hiba(vart, B.Tablak(g), {M.SZAKASZOK})
+                assert jo, uj
+            except B.Hiba:
+                assert not jo, uj
+
+
+def test_k1_az_utomeres_resze():
+    """A K1 kapu az `utomeres` kötelező része: bizonyíték nélküli jel és jelöletlen hamis határ is bukás."""
+    with _at_repo() as (g, ut):
+        _jeloszlop(g)
+        _at_mer(g, 0)
+        _jeloszlop_ertek(g, 2, 'utalas')
+        _at_mer(g, 1, 'K1 kapu (`folytatas`): 1 hiba', 'bizonyítéka ma nincs meg')
+        _jeloszlop_ertek(g, 2, '')
+        _at_mer(g, 0)
+    regi, EN_SZ[2] = EN_SZ[2], EN_SZ[2] + ' (see'
+    regi3, EN_SZ[3] = EN_SZ[3], '4); ' + EN_SZ[3]
+    try:
+        with _at_repo() as (g, ut):                            # jelöletlen hamis határ, oszloppal és anélkül is
+            t = olvas(g, M.SZAKASZOK).decode('utf-8').split('\n')[:-1]
+            _ir(g, M.SZAKASZOK, [t[0], t[1], t[2] + '\tjelolo'] + [x + '\tbekezdes' for x in t[3:]])
+            hibak = B.folytatas_hibak(g, {M.SZAKASZOK})
+            assert len(hibak) == 1 and 'jelöletlen hamis szakaszhatár (zarojel)' in hibak[0], hibak
+    finally:
+        EN_SZ[2], EN_SZ[3] = regi, regi3
+
+
+def _jeloszlop_ertek(g, sorszam, ertek):
+    x = olvas(g, M.SZAKASZOK).decode('utf-8').split('\n')[:-1]
+    i = 2 + sorszam
+    x[i] = '\t'.join(x[i].split('\t')[:-1] + [ertek])
+    _ir(g, M.SZAKASZOK, x)
+
+
 POTLOK = (_potlo(M.SZAKASZOK, EN_K % 3, 'belso_fejek', '%d|qal|x' % EN_SZ[3].index('qal'),
                  '%d|qal|x' % (EN_SZ[3].index('qal') + 2), M.METAADAT),
           _potlo(B.FORDITASOK, _hu_k(1), 'megjegyzes', '', 'beolvasztva', M.METAADAT),
