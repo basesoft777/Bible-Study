@@ -1,3 +1,5 @@
+*Másolat a kapitányi jegyzetmappából, 2026-12-26 (F241). A gyűjtőágon élő döntéshelyőrzők kötőjel nélkül, „DT/F…” alakban állnak, hogy a számkiosztás ne írja át őket; más nem változott.*
+
 ELTÉRÉS: 4 tétel
 
 Merge-akadály: egyik sem. Mind a négy a `figyelmeztet` módú javítóréteg-kaput vagy egy leírást érint; az 1–3. a `bukik` módra váltás előtt javítandó. A CI ettől függetlenül piros (E56 F1, újramérés kell).
@@ -19,7 +21,7 @@ A próbák saját, eldobható munkafán (`D:/Claude/Bible-Study/ellenor-1520-2`)
 | 1/4. maradék: a kivételtábla fejmegjegyzése | **ELTÉRÉS 4** | `adat/lap_hibaszam_kivetelek.tsv:1` | „a kiadandó lapon a kész ok találata…” ma már pontatlan. Enyhén félrevezető: a tábla kitöltője ezt látja először, a TEREMT-001-re és az ANTROP-001-re is felvehető a kivétel. Kapu nem akadályozza: az átírt szöveggel a `kivetel_ertelmez` hiba nélkül fut. A jelentés sem kaput nevez meg, csak azt, hogy adattáblát nem írt; a fájl a tervsor írható listáján nem áll |
 | 1/5. a PR állapota | javult | `naplok/F241_KI26_1_jelentes.md:3`, `:70` | a jelentés első sora és 5. pontja kimondja, hogy a KI26.1 nem kész |
 | 2. a 10 új kivétel | OK (a szám egyezik: 22 → 32) | `eszkozok/folt_kapu.py:876` | egyenként megnézve; valódi javítóréteget ma egyik sem enged át. `KAPUK`: szabályleírás szövege; `ARANY`: a szószám-mérce lapja; `javitasok` (2): dátummező a kolofonban; `forras_javitott`: a sajtóhiba-jegyzet feltétele; `nevelo_javit` (2): a/az szám előtt; `kh_javitott`: sorszámlálás; `kezi_identitas_javitas`: felirat kulcsa. A tizedik az `ellenoriz.py`: l. ELTÉRÉS 2 |
-| 2. a DT-F241kikf sor | OK, egy hiánnyal | `dontesek/uj/f241-ki26-1-kapuk.md:6` | technikai döntés (DT920), szerkesztői döntést kívánó pont nincs benne: motívum határát, ID-t, kiadást, adattörlést nem érint. A (4) pont nem mondja ki, hogy a kizárás hány leletet takar (ma 11) |
+| 2. a DT/F241kikf (gyűjtőági helyőrző) sor | OK, egy hiánnyal | `dontesek/uj/f241-ki26-1-kapuk.md:6` | technikai döntés (DT920), szerkesztői döntést kívánó pont nincs benne: motívum határát, ID-t, kiadást, adattörlést nem érint. A (4) pont nem mondja ki, hogy a kizárás hány leletet takar (ma 11) |
 | 3. a +2 | OK | `naplok/BEOLVASZTAS/dontes_terkep.tsv`, `naplok/BEOLVASZTAS/bdb_pr/kisero_terkep.tsv` | az elszámolatlan mérések (66) és a merge új fájljainak metszete pontosan ez a kettő |
 | 3. a +8 | OK | — | régi és új kód ugyanazon a fán: 29 → 37 lelet (+66 = 103). Nyolc új sor, eltűnt lelet nincs; a lista a jelentés táblázatával egyezik. Két meglévő sor bővült |
 | 3. „3 valószínű álriasztás” | OK | `eszkozok/bdb_konyvfeloldas_javit.py:37`, `eszkozok/bdb_rokon_kieses.py:50`, `eszkozok/lapgen/regresszio.py:83` | igaz. Az első kettő csak az `ellenoriz.py` 49. és 50. szabályán át kerül a körbe, a fájlíró águk le van zárva; a `regresszio.py` egy megszűnt tábla nevét tartja állandóban, és csak a hash-őr és az újraalapozó importálja. Egyik sem ír a lapra |

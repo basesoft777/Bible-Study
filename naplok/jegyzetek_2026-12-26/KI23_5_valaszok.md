@@ -1,3 +1,5 @@
+*Másolat a kapitányi jegyzetmappából, 2026-12-26 (F241). A gyűjtőágon élő döntéshelyőrzők kötőjel nélkül, „DT/F…” alakban állnak, hogy a számkiosztás ne írja át őket; más nem változott.*
+
 # KI23.5 — kapitányi döntések (local_8cd256ee, 2026-12-23, 21:35)
 Bemenet: claude/f241-ki23-5-elokeszites, 962c8445c (helyben), naplok/BEOLVASZTAS/bdb_igehely/JELENTES.md 6. A jelentést elolvastam; a szkripteket és a teljes diffet nem; ezt a beíró PR Opus-köre nézi.
 

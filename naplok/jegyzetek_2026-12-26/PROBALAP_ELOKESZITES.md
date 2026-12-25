@@ -1,3 +1,5 @@
+*Másolat a kapitányi jegyzetmappából, 2026-12-26 (F241). A gyűjtőágon élő döntéshelyőrzők kötőjel nélkül, „DT/F…” alakban állnak, hogy a számkiosztás ne írja át őket; más nem változott.*
+
 # Próbalap-menet előkészítése (F241) — A + C kész, a B helye áll (2026-12-25, claude-opus-5-6)
 
 **Mért lelet:** a HAMART-001 és az ISTENTISZT-001 próbalapja az A és a C listával elkészült; 0 elutasított sor, minden utómérés RENDBEN. A két lista a két lapon együtt 31 helyen változtat (19 és 12). A menet egészben kb. 24 perc tiszta gépidő; a sorban állás ennél hosszabb volt.
@@ -73,7 +75,7 @@ Az illesztés ismételhető: a két C-fejen ugyanaz a feloldás ment. Ha egy fej
 ## 5. Megakadások és nyitott pontok
 1. **Saját hibám, javítva:** az illesztő a `diff --git` fejléc nélküli `tilto_lekerult.patch`-et üresnek vette, és „változatlan”-ként átengedte; emiatt állt meg kétszer a C a H0220 tiltósorán. A lista ezen a ponton jó. Most minden üres vagy ismeretlen szerkezetű folt megállít.
 2. **Hely:** a szabad hely 3983 MB-ra csökkent (nem a menettől), a helyőr ekkor leállította a teszt lépést. **Nem futott a C beírása után:** `teszt_sornaplok` (az A beírása után zöld volt), `teszt_versmegf_javitas`, `teszt_szotar_kisero`. Pótlás, ha van 4,3 GB: `bash ~/probalap/maradek_teszt.sh`.
-3. **G1941 (ISTENTISZT-001):** a DT-F241kaa által elfogadott új LSJ-mondat a próbalapon nem jelenik meg. Az a régi generátor mondata; a mostani lapon listával és lista nélkül is ugyanaz a mondat áll, amely csak a καλέω szócikkét említi. Az olvasó feladatában név szerint szerepel.
+3. **G1941 (ISTENTISZT-001):** a DT/F241kaa (gyűjtőági helyőrző) által elfogadott új LSJ-mondat a próbalapon nem jelenik meg. Az a régi generátor mondata; a mostani lapon listával és lista nélkül is ugyanaz a mondat áll, amely csak a καλέω szócikkét említi. Az olvasó feladatában név szerint szerepel.
 4. **A C lista tartalma még változik:** 57 angol és 57 magyar szórendcsere elhagyja a kihagyásjelet (a C-gazda átadója szerint), a KI23.7 jelei nincsenek benne.
 5. **Nem futott és nincs ellenőrizve:** `visszajatszas`, minőségőr, négy szám, lapgen-tesztsor, teljes kapu; az illesztett foltok független ellenőrzése; a lapok tartalma (olvasást nem végeztem).
 
