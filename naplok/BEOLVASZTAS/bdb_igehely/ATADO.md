@@ -12,6 +12,7 @@
 **1. A lista két ponton nyílt meg (kapitányi döntés); más sora nem változhat:**
 - H6951 7. szakasz: a kihagyásjel a Sefaria szerinti helyére; ugyanez a minta a teljes listán géppel keresve. Mérés: `kihagyas_tapadt.tsv`.
 - Ellentmondó tanúvers: a sor kiesik és névvel nyitott, ha a megnevezett versben ugyanazok a szavak más sorrendben állnak. Mérés: `ellentmondas.py`, `ellentmondas.tsv`. **80-nál több hely, vagy a négy lap szava: megállás, kérdés a kapitánynak.**
+- **Mérve (2026-12-25), a lista még nincs átírva:** ellentmond 19 hely, 38 sor; ebből három a HAMART-001 szava (H2403/5 gerinc, H6440/47 és 48), ezért a kapitány válaszáig nem vehetők ki. Jóváhagyandó a `ellentmondas.py` mentő köre is (8 helyet tart meg, köztük a H8034/4-et). Tapadt kihagyásjel 4 hely, 8 sor (H1598/5, H3772/27, H6951/7, H7786/3): a javítás a `kihagyas.javit`-ban, a darabszám-ellenőrzés elé (tapadt jelnél a jelet le kell venni, és a `gepi_hely` helyezi el); még nem próbált.
 - Sorrend utána: generátor javítása → `valtozas.py` → `csere_ir.py` → `igehely.py` → `folt_ir.py`, `tilto_folt.py` → `teszt_ki235.py`, `teszt_igehely.py` → commit → próbabeírás. Az új darabszám az új kötött szám.
 
 **2. Az öt közös teszt foltja:** `folt/tesztek_varthato.patch`, soronkénti igazolás `folt/tesztek_varthato_igazolas.tsv` (193 tétel). A lista változása után újra kell mérni. Nyitott leletek:
