@@ -1,5 +1,5 @@
 # GENERÁLT: naplok/BEOLVASZTAS/thayer/valtozaslista.py — kézzel nem szerkesztendő
-# scope=cserénként és jelfajtánként; a végén összesítés | alap=77fdde26002fed5a9c56935f0d3c0e1a215db940 | forras=valtozaslista.tsv | ts=2026-12-24
+# scope=cserénként és jelfajtánként; a végén összesítés | alap=77fdde26002fed5a9c56935f0d3c0e1a215db940 | forras=valtozaslista.tsv | ts=2026-12-25
 azon	kulcs	nyelv	osztaly	allapot	jelfajta	db
 thj-00001	szotar=Thayer|strong=G0012|entry_id=G12|jelentes_szam=sz2|mezo=forditas_hu	hu	b78:egyeb	atemelt	vesszo	2
 thj-00001	szotar=Thayer|strong=G0012|entry_id=G12|jelentes_szam=sz2|mezo=forditas_hu	hu	b78:egyeb	atemelt	zarojel	1

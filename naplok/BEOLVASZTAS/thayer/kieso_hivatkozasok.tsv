@@ -1,5 +1,5 @@
 # GENERÁLT: naplok/BEOLVASZTAS/thayer/valtozaslista.py — kézzel nem szerkesztendő
-# scope=cellánként a hivatkozás-multihalmaz különbsége, a csere azonosítójával | alap=77fdde26002fed5a9c56935f0d3c0e1a215db940 | forras=valtozaslista.tsv + Konyv_normalizalo_tabla.tsv | ts=2026-12-24
+# scope=cellánként a hivatkozás-multihalmaz különbsége, a csere azonosítójával | alap=77fdde26002fed5a9c56935f0d3c0e1a215db940 | forras=valtozaslista.tsv + Konyv_normalizalo_tabla.tsv | ts=2026-12-25
 azon	kulcs	nyelv	osztaly	fajta	regi_hivatkozas	uj_hivatkozas
 thj-00012	szotar=Thayer|strong=G0018|entry_id=G18|jelentes_szam=sz11|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:14	Filem 1:14
 thj-00024	szotar=Thayer|strong=G0026|entry_id=G26|jelentes_szam=sz3|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:5	Filem 1:5
@@ -416,8 +416,8 @@ thj-03337	strong=G4404|sorszam=2	en	beszuras	uj		Mk 15:1
 thj-03337	strong=G4404|sorszam=2	en	beszuras	uj		Mk 16:2
 thj-03337	strong=G4404|sorszam=2	en	beszuras	uj		Mk 16:9
 thj-03337	strong=G4404|sorszam=2	en	beszuras	uj		Mk 1:35
-thj-03337	strong=G4404|sorszam=2	en	beszuras	uj		Mk 20:1
 thj-03337	strong=G4404|sorszam=2	en	beszuras	uj		Mt 16:3
+thj-03337	strong=G4404|sorszam=2	en	beszuras	uj		Mt 20:1
 thj-03337	strong=G4404|sorszam=2	en	beszuras	uj		Mt 21:18
 thj-03338	strong=G4405|sorszam=4	en	beszuras	uj		? 5:24
 thj-03338	strong=G4405|sorszam=4	en	beszuras	uj		Ján 18:28

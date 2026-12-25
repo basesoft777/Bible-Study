@@ -1,5 +1,5 @@
 # GENERÁLT: naplok/BEOLVASZTAS/thayer/valtozaslista.py — kézzel nem szerkesztendő
-# scope=minden nem írható és nem átemelt sor | alap=77fdde26002fed5a9c56935f0d3c0e1a215db940 | forras=valtozaslista.tsv | ts=2026-12-24
+# scope=minden nem írható és nem átemelt sor | alap=77fdde26002fed5a9c56935f0d3c0e1a215db940 | forras=valtozaslista.tsv | ts=2026-12-25
 strong	szakasz	osztaly	regi	uj	ok	nyelv	allapot	azon
 G0073	sz5	alaki:idezojel	'Minden akadály közepette erőlködjünk a legteljesebb mértékben, hogy elérjük a tökéletesség célját, amely Krisztus követői elé van tűzve'	„Minden akadály közepette erőlködjünk a legteljesebb mértékben, hogy elérjük a tökéletesség célját, amely Krisztus követői elé van tűzve”	kapitányi döntés 6.: név szerint kimarad, a glosszát változtatná	hu	nyitott	thj-00059
 G0091	sz9	alaki:idezojel	'the wrong which he hath done'	„the wrong which he hath done”	kapitányi döntés 6.: név szerint kimarad, a glosszát változtatná	hu	nyitott	thj-00075
@@ -39,9 +39,9 @@ G2414	sz4	alaki:idezojel	'a Jelenések írója'	„a Jelenések írója”	kapit
 G2476	sz6	heber_sorrend	נִצַּב עָמַד קוּם	קוּם עָמַד נִצַּב	vak ítélet: egyforma, nem az új alak a jobb	hu	nyitott	thj-01256
 G2532	sz17	alaki:nevalak	Lucian	Lukianosz	kapitányi döntés 2026-12-24: latin műcím része, a név a cím nyelvén marad	hu	nyitott	thj-01269
 G2882	sz2	jel			az angol rés nem rendelhető egyértelműen	en	nyitott	thj-03239
-G2882	sz2	jel	, ;	, […];	évszám esett ki, nem igehely (szövegkörnyezetből, értelmezés): „A […] helyen … igehely” mondat itt nem igaz; más mondat szerkesztői döntés (D84 2.)	hu	nyitott	thj-01425
-G2899	sz2	jel	, ;	, […];	szótári címszó esett ki, nem igehely (vak ítélet: 431., 421. sor): „A […] helyen … igehely” mondat itt nem igaz; más mondat szerkesztői döntés (D84 2.)	en	nyitott	thj-03240
-G2899	sz2	jel	, ;	, […];	szótári címszó esett ki, nem igehely (vak ítélet: 431., 421. sor): „A […] helyen … igehely” mondat itt nem igaz; más mondat szerkesztői döntés (D84 2.)	hu	nyitott	thj-01437
+G2882	sz2	jel	, ;	, […];	évszám esett ki, nem igehely (nyers lexikon: <DATE RANGE:146 B.C.>): az „igehely” mondat itt nem igaz; más mondat szerkesztői döntés (D84 2.)	hu	nyitott	thj-01425
+G2899	sz2	jel	, ;	, […];	szótári címszó esett ki, nem igehely (nyers lexikon: <TOPIC:Hem of Garment>; vak ítélet 421., 431. sor): az „igehely” mondat itt nem igaz; más mondat szerkesztői döntés (D84 2.)	en	nyitott	thj-03240
+G2899	sz2	jel	, ;	, […];	szótári címszó esett ki, nem igehely (nyers lexikon: <TOPIC:Hem of Garment>; vak ítélet 421., 431. sor): az „igehely” mondat itt nem igaz; más mondat szerkesztői döntés (D84 2.)	hu	nyitott	thj-01437
 G3056	sz17	heber_sorrend	בִּלְתִּי מִלְּבַד	מִלְּבַד בִּלְתִּי	vak ítélet: nem_eldontheto, nem az új alak a jobb	hu	nyitott	thj-01540
 G3986	sz5	alaki:idezojel	'kísértése'	„kísértése”	kapitányi döntés 6.: név szerint kimarad, a glosszát változtatná	hu	nyitott	thj-01985
 G4160	sz20	alaki:idezojel	'in the green tree,'	„in the green tree,”	kapitányi döntés 6.: név szerint kimarad, a glosszát változtatná	hu	nyitott	thj-02122
