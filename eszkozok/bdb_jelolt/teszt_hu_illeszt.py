@@ -386,8 +386,11 @@ class HatarkapuValos(unittest.TestCase):
         sorok = [dict(zip(hi.FEJLEC, r)) for r in hi.general('teszt')[0]]
         szak = hi.tabla_sorok(hi.TABLA)
         self.assertEqual(hi.hatar_hibak(szak, sorok), [])
-        self.assertEqual({h[:2] for h in hi.hatar_hibak(szak, sorok, frozenset())}, hi.HATAR_KIVETEL)
-        self.assertEqual({(s, n) for s, n, _ok in hi.HATAR_NYITOTT}, hi.HATAR_KIVETEL)
+        # a `folytatas` jelű sor (F241-KI23.21) nem nyit szakaszt: annak a kivétele fölösleges lehet, másé nem
+        jelolt = {(r['strong'], r['sorszam']) for r in szak if r.get('folytatas')}
+        for kell in ({h[:2] for h in hi.hatar_hibak(szak, sorok, frozenset())}, {(s, n) for s, n, _ok in hi.HATAR_NYITOTT}):
+            self.assertLessEqual(kell, hi.HATAR_KIVETEL)
+            self.assertLessEqual(hi.HATAR_KIVETEL - kell, jelolt)
 
 
 class Kapu(unittest.TestCase):

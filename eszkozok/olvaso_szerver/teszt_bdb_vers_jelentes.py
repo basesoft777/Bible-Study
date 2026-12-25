@@ -779,10 +779,13 @@ class TablaJavitasok(unittest.TestCase):
         # a gépi kapu: a javítások alkalmazásainak száma a teljes 2.30-on rögzített; ha a 2.30 újragenerálása megváltoztatja
         # (új szerkezeti hibaosztály vagy a hibaosztály eltűnése), a teszt megáll, és a szabályokat át kell nézni
         c = {}
-        for rows in V.tabla_betolt().values():
+        tabla = V.tabla_betolt()
+        # a `folytatas` jel beírása után (F241-KI23.21) három utalásbeli törzsnév (H6302/3, H6638/5, H6962/3: „< read | Qal …”) nem fej
+        beirva = 'folytatas' in next(iter(tabla.values()))[0]
+        for rows in tabla.values():
             for k, v in V.TablaPont(rows).javitott.items():
                 c[k] = c.get(k, 0) + v
-        self.assertEqual(c, {'egyes': 130, 'osszegzo': 76, 'torzsfej': 44, 'egyenlo': 4})
+        self.assertEqual(c, {'egyes': 130, 'osszegzo': 76, 'torzsfej': 41 if beirva else 44, 'egyenlo': 4})
 
     def test_proba_sorok_a_sefaria_tanuval_egyeznek(self):
         # a N-F197a 40 soros mintájából az a 16 sor, ahol a bíráló a Sefaria pontját találta helyesnek, és az ismétlődő hibaosztályok

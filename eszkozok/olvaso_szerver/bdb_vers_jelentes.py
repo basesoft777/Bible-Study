@@ -281,7 +281,8 @@ class TablaPont:
 
     def __init__(self, sorok, en_hossz=None):
         self.en_hossz = en_hossz               # F240 L5: az angol szócikk hossza (a várt táblapozícióhoz)
-        sorok = FOLY.utvonal_oroklo(sorok)     # a `folytatas` jelű sor a logikai szakasza útvonalán (F241-KI23.21)
+        if any(FOLY.folytatas_e(x) for x in sorok):
+            sorok = FOLY.utvonal_oroklo(sorok)     # a `folytatas` jelű sor a logikai szakasza útvonalán (F241-KI23.21)
         self.darabok, self.fejek = [], []      # (kezdet, a 2.30 sorának `sorszam`-a) ; (abszolút eltolás, útvonal, szakasz, rész)
         p, alcim, fo = 0, '', ''
         szoveg = []

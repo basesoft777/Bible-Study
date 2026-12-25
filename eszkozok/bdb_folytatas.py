@@ -6,7 +6,7 @@ változnak; a `folytatas` oszlop jelöli a folytatást, és minden megjelenítő
 
 - `folytatas_e(sor)`: a sor az előző folytatása-e (hiányzó oszlopnál nem);
 - `logikai_szakaszok(sorok)`: [[fő sor, folytatássor, …], …] a sorok rendjében, a teljes sorokkal;
-- `utvonal_oroklo(sorok)`: a sorok másolata, a folytatássor szakaszt adó mezői (`OROKOLT`) a fő soréi;
+- `utvonal_oroklo(sorok)`: a sorok másolata, a folytatássor szakaszt adó mezői (`OROKOLT`) az előző sor végének állapota;
 - `osszefuz(szovegek)`: a logikai szakasz szövege (egy szóköz, az üres kimarad).
 
 A jel értéke `zarojel` (az előző szöveg nyitva hagyott zárójelét a sor zárja) vagy `utalas` (a sor egy hivatkozás jelével nyit).
@@ -77,14 +77,19 @@ def logikai_szakaszok(sorok):
 
 
 def utvonal_oroklo(sorok):
-    """A sorok másolata sorszám szerint; a folytatássor `OROKOLT` mezői a logikai szakasza fő soráé, a `jelolo`-je `bekezdes`:
-    önálló szakaszt, alcímszót nem nyit. Jel nélküli táblán minden sor változatlan."""
+    """A sorok másolata sorszám szerint; a folytatássor `OROKOLT` mezői az előző sor végének állapota, a `jelolo`-je `bekezdes`:
+    önálló szakaszt, alcímszót nem nyit. Az előző sor vége: a saját útvonala, vagy ha a belsejében fej áll (`belso_fejek`), az
+    utolsó belső fejé (H7650/5–6: „1 subj man : a. … (compare | Hiph`il); …” az `1/a` pontot folytatja). Jel nélküli táblán
+    minden sor változatlan."""
     ki = []
-    for csoport in logikai_szakaszok(sorok):
-        fo = csoport[0]
-        ki.append(fo)
-        for r in csoport[1:]:
-            ki.append(dict(r, jelolo='bekezdes', **{m: fo[m] for m in OROKOLT if m in fo}))
+    for r in rendez(sorok):
+        if ki and folytatas_e(r):
+            p = ki[-1]
+            r = dict(r, jelolo='bekezdes', **{m: p[m] for m in OROKOLT if m in p})
+            belso = [x for x in (p.get('belso_fejek') or '').split(';') if x]
+            if belso and 'utvonal' in p:
+                r['utvonal'] = belso[-1].split('|', 2)[2]
+        ki.append(r)
     return ki
 
 
