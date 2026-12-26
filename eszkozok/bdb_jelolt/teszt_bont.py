@@ -346,6 +346,8 @@ class NaplozottJavitasok(unittest.TestCase):
                 ('H6588', '11', 'יִמַּמְּאוּ', 'יִפַּמְּאוּ')}       # ma יִטַּמְּאוּ, két tanúval (listak/ellenori_kor_tiltott.tsv)
     # F241-KI23.5: a naplózott alakot a csere-lista tovább javította: {sor: a mai alak, amelynek állnia kell}
     KI235_FELULIRT = {('H4803', '7', '9:33,', '9:3,'): 'Ezek 21:33, + Ezek 21:20'}     # ki23_5.tsv: Ezra 9:3 → Ezek 21:33
+    # F241-KI23.7: a hamis „[…]” jel visszavonva (bdb_jel/csere/h6307_visszavonas.md: bdb_pr-28193)
+    KI237_VISSZAVONT = {('H6307', '3', 'Arabic', 'Arabic […]'): 'of Arabic geography), see'}
 
     @classmethod
     def setUpClass(cls):
@@ -376,8 +378,8 @@ class NaplozottJavitasok(unittest.TestCase):
             lista = self.nyitott.get((s['strong'], s['sorszam']), [])
             if not any(alak in vaz(t) for t in NY.javitott_valtozatok(szoveg, lista)):
                 hianyzik.add((s['strong'], s['sorszam'], s['forras_alak'], s['javitott_alak']))
-        self.assertEqual(hianyzik, self.FELULIRT | set(self.KI235_FELULIRT))
-        for (strong, szakasz, _f, _j), mai in self.KI235_FELULIRT.items():
+        self.assertEqual(hianyzik, self.FELULIRT | set(self.KI235_FELULIRT) | set(self.KI237_VISSZAVONT))
+        for (strong, szakasz, _f, _j), mai in {**self.KI235_FELULIRT, **self.KI237_VISSZAVONT}.items():
             self.assertIn(mai, self.tab[(strong, szakasz)]['szoveg'], '%s sz%s' % (strong, szakasz))
 
     def test_a_ki235_altal_atirt_nyitott_helyek(self):
