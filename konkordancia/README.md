@@ -75,7 +75,7 @@ Generált tábla (`naplok/KAROLI_KK4_tabla_veglegesit.py`; kézzel nem szerkeszt
 
 - **F146 (DT-F146b):** a Jóel Károli 2:28–3:21 = MT 3:1–4:21 (26 sor) is `KEZI` kitöltött `igehely_mt`-vel, `forras=macula_mt_f146`; itt a Károli-szám **azonos** a KJV-számmal, csak az MT tér el (Károli = KJV ≠ MT). Az `igehely_mt` a TAHOT↔Macula-MT mérésből (`naplok/F146_mt_felmeres.tsv`), KJV-tanúval (`naplok/F146_joel_kjv_tanu.py`). A felmérésben még üresen álló, eltérő számozású sorokat (pl. Mal 4, Jób 41, Neh 4/10, 1Krón 6) a KI23.13 töltötte ki: 924 hibás vagy hiányzó MT-szám javítva, két tanúval (`naplok/F241_KI23_13_jelentes.md`).
 
-A javított sorok verziózott kézi bemenete a `Karoli_versmegfeleltetes_javitas.tsv` (372 sor: F117 346, F146 26; soronkénti proveniencia), az alkalmazó modul az `eszkozok/versmegf_javitas.py` (halmaz-őrrel). Ismert korlát: a KJV-oldalt a szöveg-összevetés csak a Strong-címkézett szavakból olvasta (`KJV_Strongs_teljes.tsv`); a versfélen, mondathatáron vagy fejezetváltón múló 28 ítélet a teljes KJV-szövegen újraellenőrizendő (N-F117c).
+A javított sorok (436: F117 346, F146 és F241.Z16 90) a táblában állnak; a korábbi kézi bemenet, a `Karoli_versmegfeleltetes_javitas.tsv` a KI23.3 óta üres (csak a fejléce és a megjegyzései maradtak), a sorokat a `naplok/BEOLVASZTAS/tobbi/versmegf_zar.tsv` sorhash-zára őrzi (`eszkozok/versmegf_javitas.py`, `naplo_or`). Ismert korlát: a KJV-oldalt a szöveg-összevetés csak a Strong-címkézett szavakból olvasta (`KJV_Strongs_teljes.tsv`); a versfélen, mondathatáron vagy fejezetváltón múló 28 ítélet a teljes KJV-szövegen újraellenőrizendő (N-F117c).
 
 ## Forrás
 

@@ -56,6 +56,28 @@ származtatott sor nem hely. A cellát a napló `alap` commitjából játssza vi
 - `python eszkozok/azonossag/foproba.py sece`: a teljes parancs főpróbája ideiglenes git-klónon.
 - A `forditasok` BDB-sora elfogadott hely (az olvasó teljes szövege innen jön; a cikk `-`).
 
+## Sorművelet-láncok (`sormero.py`, KI23.3)
+
+A `--negy-szam` a `lxx`, `lxx_hid` és `karoli_kh` láncot a naplója táblája alapján a `sormero.py`-nak adja; minden más lánc
+a `naplo.py` ágán marad (vegyes vagy más táblájú napló is, ott „nincs mérő” hibával). A négy szám helyén négy réteg áll, a
+„magyar/angol” szám itt nem értelmezhető. A nem értelmezhető réteg `-`, okkal; bármely `R` vagy `H`, hiányzó vagy üres
+napló és 0 vizsgált elem bukás.
+
+| Lánc | Elem | nyers | adatbázis | cikk | olvasó |
+|---|---|---|---|---|---|
+| `lxx` | a napló élő csere-sora (token) | a Macula-cella az új Strong | `token_macula` | `-`: a cikk nem olvassa a Macula-tokent | a vers LXX-nézete az új Strongot adja, a régit nem |
+| `lxx_hid` | a híd módosított sora | a sor az új | `lxx_bridge` | `bdb_adatblokk.szakasz_lxx` | a szó LXX-megfelelői |
+| `karoli_kh` | a beszúrt és törölt sor | a beszúrt megvan, a törölt nincs | a `kh` tábla | a lapgen B43 bemenete (render nélkül) | a vers kereszthivatkozás-listája |
+
+- Az adatbázis-réteget a `sqlite_epit` saját tábla-építői adják memória-adatbázison (csak a kért táblák), a `--gyoker` fáján
+  külön folyamatban.
+- A nem MEK-megerősített sort a fogyasztó sem a beírás előtt, sem utána nem kapja: ott `-` áll; a nyers réteg ezt is méri.
+  A törölt sor, amelynek kulcsát más sor (MEK) is adja, szintén `-`.
+- A várt tábla a napló `alap` commitjának tábláján visszajátszott naplóműveletekből áll (sorok darabszáma); a sorok
+  sorrendjét a mérő nem vizsgálja, azt a `sornaplo.py ellenoriz` méri.
+- A minőségőr a láncokra ugyanúgy lefut.
+- Teszt: `python eszkozok/azonossag/teszt_sormero.py` (ál-mérővel; a valódi rétegeket a teljes fán a négy szám méri).
+
 ## Mit nem mér, ismert korlátok
 
 - A kiadott lapot (`kiadott_lap` oszlop), a vers-nézetet, a keresést, a `BDB_teljes_unabridged` eltérését.
