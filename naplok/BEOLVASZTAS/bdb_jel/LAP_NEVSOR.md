@@ -1,8 +1,8 @@
 # KI23.7 — a négy lap szavaira eső nyitott BDB-helyek
 
-**Mért: 1025 egyszeri nem írható hely esik a négy lap szavaira (ebből 285 rövidítőjel; a gerinc-szavakon 131, ebből 76 rövidítőjel); a teljes BDB 3851 nyitott rövidítőjeléből. Ebből 285 rövidítőjelből 0 (gerincen 0) csak azért nyitott, mert a vak minta 50 sor alá esett.**
+**Mért: 1017 egyszeri nem írható hely esik a négy lap szavaira (ebből 285 rövidítőjel; a gerinc-szavakon 131, ebből 76 rövidítőjel); a teljes BDB 3859 nyitott rövidítőjeléből. Ebből 285 rövidítőjelből 0 (gerincen 0) csak azért nyitott, mert a vak minta 50 sor alá esett.**
 
-*Proveniencia: scope=a négy lap (HAMART-001, ISTENTISZT-001, TEREMT-001, ANTROP-001) szavaira eső nem írható KI23.7-helyek; állapot: /home/biblialex/.pardes/ki23_5/utod/j5/proba9/klon | forras=lap_nevsor.py + csere/rovidites_nyitva.tsv, jel_nyitott.tsv, kieses_nyitva.tsv, ki23_7_nyitva.tsv, atvaltas_nyitott.tsv, lap_nyitott.py szavak() (a listák ebben a futásban átfedő mappán újraszámolva); állapot adat/bdb_szakaszok.tsv@9d5ebc07651b, adat/forditasok.tsv@8471ea15f94e | ts=2026-12-25*
+*Proveniencia: scope=a négy lap (HAMART-001, ISTENTISZT-001, TEREMT-001, ANTROP-001) szavaira eső nem írható KI23.7-helyek; állapot: /home/biblialex/.pardes/ki23_7/veg3/fa | forras=lap_nevsor.py + csere/rovidites_nyitva.tsv, jel_nyitott.tsv, kieses_nyitva.tsv, ki23_7_nyitva.tsv, atvaltas_nyitott.tsv, lap_nyitott.py szavak(); állapot adat/bdb_szakaszok.tsv@14555804defa, adat/forditasok.tsv@a9b02a4e8854 | ts=2026-12-26*
 
 Generált (lap_nevsor.py), kézzel nem szerkeszthető. Egy sor = egy hely (szótárrész + előfordulás); a tételes lista: `lap_nevsor.tsv`. `gerinc` = a motívum előfordulás-tábláiban álló Strong, `lapon` = csak a generált lapon említett.
 
@@ -14,10 +14,10 @@ Generált (lap_nevsor.py), kézzel nem szerkeszthető. Egy sor = egy hely (szót
 | rövidítőjel, csak a vak minta pótlására vár | 0 (g 0) | 0 (g 0) | 0 (g 0) | 0 (g 0) | 0 | 0 |
 | I1/J1 (zárójel előtti szóköz, jelsorrend) | 3 (g 0) | 9 (g 2) | 0 (g 0) | 0 (g 0) | 12 | 0 |
 | kiesés/írásjel (X3, X6–X10) | 63 (g 4) | 270 (g 8) | 3 (g 3) | 17 (g 3) | 353 | 0 |
-| rafe és belső számláló (X4, X5) | 101 (g 14) | 234 (g 10) | 2 (g 2) | 29 (g 7) | 366 | 0 |
+| rafe és belső számláló (X4, X5) | 95 (g 14) | 234 (g 10) | 2 (g 2) | 29 (g 7) | 360 | 0 |
 | versszám-átváltás | 2 (g 0) | 1 (g 0) | 0 (g 0) | 2 (g 0) | 5 | 0 |
-| egyéb, név szerint | 2 (g 0) | 0 (g 0) | 2 (g 2) | 0 (g 0) | 4 | 0 |
-| **Összesen** | 274 (g 38) | 654 (g 60) | 10 (g 10) | 87 (g 23) | 1025 | 0 |
+| egyéb, név szerint | 0 (g 0) | 0 (g 0) | 2 (g 2) | 0 (g 0) | 2 | 0 |
+| **Összesen** | 266 (g 38) | 654 (g 60) | 10 (g 10) | 87 (g 23) | 1017 | 0 |
 
 (g N) = ebből gerinc-szón. Az „egyszer” oszlopban a gerinc az, ami bármelyik lapon gerinc.
 
@@ -34,39 +34,40 @@ Generált (lap_nevsor.py), kézzel nem szerkeszthető. Egy sor = egy hely (szót
 | X12 | 0 | 1 | 0 | 1 |
 | X2 | 15 | 18 | 0 | 7 |
 | X3 | 1 | 0 | 0 | 0 |
-| X4 | 146 | 169 | 0 | 22 |
+| X4 | 143 | 166 | 0 | 22 |
 | X5 | 0 | 51 | 0 | 11 |
 | X6 | 107 | 121 | 0 | 5 |
 | X7 | 20 | 25 | 0 | 4 |
 | X9 | 38 | 41 | 0 | 9 |
 | ki23_7_nyitva | 0 | 0 | 2 | 2 |
-| név szerint | 2 | 0 | 0 | 0 |
 | átváltás nyitott (nem friss) | 5 | 0 | 0 | 0 |
 
 X11 kérdéses (külön vak mintára vár; a lazább jelek.py-futásban írható): 0 hely.
 
 ## Megnevezett helyek
 
-- פַּדָּן H6307 sz3 — hamis „[…]” jel párja (ATADO): egyik lap szava sem
-- שָׂנֵא H8130 sz2 — korábbi etióp jele rossz helyen (ATADO): egyik lap szava sem
-- צָעָה H6808 sz2 — magyar cella nyitva (ATADO): egyik lap szava sem
-- נָסַע H5265 sz10 — nyitva (ATADO): egyik lap szava sem
+- שָׂנֵא H8130 sz2 — etióp jel helye: a Sefaria egyedül csak a D62-ben felsorolt sorokra elég, a jel áthelyezése nem ilyen; kapitányi döntés, 2026-12-25: egyik lap szava sem
+- נָסַע H5265 sz10 — szórend: a TAHOT sorrendje eltér, a D62 3. pontja szerint az ellentmondó tanú kizár; kapitányi döntés, 2026-12-25: egyik lap szava sem
+- צָעָה H6808 sz2 — a „compare also );” / „vö. is );” mögül kiesett arab szó (Sefaria: „cf. also صَغِىَ”): névvel nyitva; kapitányi döntés, 2026-12-25: egyik lap szava sem
+- פַּדָּן H6307 sz3 — magyar: hamis „[…]” jel („az arab […] földrajz”): a jel téves (dd1db877a), a törlés a mai kapun tanú nélkül nem írható; kiadás utánra: egyik lap szava sem
 - לִבֵּב H3823 hiv. 3 — Én 5:6 nem eldönthető: egyik lap szava sem
 - אָחוֹת H0269 hiv. 35 — OLVASAS_70 téves: egyik lap szava sem
-- גָּדַל H1431 hiv. 58 — OLVASAS_70 téves: egyik lap szava sem
-- יָדַע H3045 hiv. 107 — OLVASAS_70 téves: egyik lap szava sem
+- גָּדַל H1431 hiv. 58 — OLVASAS_70 téves volt; a KI23.5 javította a számot, átváltást kapott: egyik lap szava sem
+- יָדַע H3045 hiv. 107 — OLVASAS_70 téves volt; a KI23.5 javította a számot, átváltást kapott: egyik lap szava sem
 - מוֹץ H4671 hiv. 7 — OLVASAS_70 téves: egyik lap szava sem
-- פָּנֶה H6440 hiv. 26 — OLVASAS_70 téves: HAMART-001 (lapon); hivatkozás-sorszám 26; átváltásból kimarad; az állapotban javítva (mt_vers 2Móz 34:29)
-- פָּנֶה H6440 hiv. 27 — OLVASAS_70 téves: HAMART-001 (lapon); hivatkozás-sorszám 27; átváltásból kimarad; az állapotban javítva (mt_vers 2Móz 34:35)
-- שֵׁן H8127 hiv. 53 — OLVASAS_70 téves: egyik lap szava sem
+- פָּנֶה H6440 hiv. 26 — OLVASAS_70 téves volt; a KI23.5 javította a számot, átváltást kapott: HAMART-001 (lapon)
+- פָּנֶה H6440 hiv. 27 — OLVASAS_70 téves volt; a KI23.5 javította a számot, átváltást kapott: HAMART-001 (lapon)
+- שֵׁן H8127 hiv. 53 — OLVASAS_70 téves volt; a KI23.5 javította a számot, átváltást kapott: egyik lap szava sem
 - תָּאַם H8382 hiv. 5 — OLVASAS_70 téves: egyik lap szava sem
 
 ## Frissesség
 
-- rovidites_nyitva.tsv: alap 8d6ac090e, az állapot HEAD-je 8d6ac090e
+- jel_*.tsv: korábbi állapot listája (adat/bdb_szakaszok.tsv hash-e eltér; a lánc végén ez a várt: a listák az írás előtt készültek)
+- jel_*.tsv: korábbi állapot listája (adat/forditasok.tsv hash-e eltér; a lánc végén ez a várt: a listák az írás előtt készültek)
+- rovidites_nyitva.tsv: alap 381f9bd0e, az állapot HEAD-je f5c3f5596
 - a négy lap szavain a X3–X10 sorokból kimaradt, mert nem nyitott: {'írható „[…]”': 21}
 - atvaltas_nyitott.tsv: NEM FRISS (korábbi állapot táblahash-eivel; az átváltás nem futott újra)
-- kieses_nyitva.tsv: ebben a futásban a mai állapotra újraszámolva (a jelek beírása ELŐTT; a lánc a jelek utáni állapoton futtatja); a teljes BDB-ben 165 nyitott, 0 már jelölt.
+- kieses_nyitva.tsv: a --listak mappából; a teljes BDB-ben 163 nyitott, 0 már jelölt.
 
 ## HAMART-001
 
@@ -82,7 +83,7 @@ X11 kérdéses (külön vak mintára vár; a lazább jelek.py-futásban írható
 | רַע H7451 | sz9, teljes |  |  |  | 2 | 3 |  |  |
 | שָׁחַת H7843 | sz5, sz8, sz10, teljes | 4 |  |  |  | 6 |  |  |
 
-### HAMART-001 — Csak a lapon említett szavak: 236 hely
+### HAMART-001 — Csak a lapon említett szavak: 228 hely
 
 | Szó | szakaszok | rövidítőjel | rj. mintapótlás | I1/J1 | X3, X6–X10 | X4, X5 | átváltás | egyéb |
 |---|---|---|---|---|---|---|---|---|
@@ -104,8 +105,8 @@ X11 kérdéses (külön vak mintára vár; a lazább jelek.py-futásban írható
 | סִרְפָּד H5636 | sz2 |  |  |  | 2 |  |  |  |
 | עָלָה H5927 | sz5, sz7, sz22, sz45, sz46, sz51, teljes | 6 |  |  |  | 13 |  |  |
 | עֶ֫צֶב H6089 | sz4, sz6 | 6 |  |  |  | 2 |  |  |
-| פָּלַל H6419 | sz3, sz4, sz7, teljes | 6 |  |  |  | 8 |  |  |
-| פָּנֶה H6440 | sz5, sz7, sz8, sz14, sz15, sz17, sz43, sz48, sz50, sz53, sz54, sz59, sz60, sz62, sz68, sz72, teljes | 30 |  |  | 12 | 20 | 1 | 2 |
+| פָּלַל H6419 | sz3, sz4, sz7, teljes | 6 |  |  |  | 6 |  |  |
+| פָּנֶה H6440 | sz5, sz7, sz14, sz15, sz17, sz43, sz48, sz50, sz53, sz54, sz59, sz60, sz62, sz68, teljes | 30 |  |  | 12 | 16 | 1 |  |
 | קִמּוֹשׂ H7057 | sz3 |  |  |  | 2 |  |  |  |
 | קֵץ H7093 | sz2, teljes |  |  |  |  | 3 |  |  |
 | רִיק H7324 | sz2, sz6 |  |  |  | 3 |  |  |  |

@@ -1,4 +1,4 @@
-# proveniencia: scope=a négy lap (HAMART-001, ISTENTISZT-001, TEREMT-001, ANTROP-001) szavaira eső nem írható KI23.7-helyek; állapot: /home/biblialex/.pardes/ki23_5/utod/j5/proba9/klon | forras=lap_nevsor.py + csere/rovidites_nyitva.tsv, jel_nyitott.tsv, kieses_nyitva.tsv, ki23_7_nyitva.tsv, atvaltas_nyitott.tsv, lap_nyitott.py szavak() (a listák ebben a futásban átfedő mappán újraszámolva); állapot adat/bdb_szakaszok.tsv@9d5ebc07651b, adat/forditasok.tsv@8471ea15f94e | ts=2026-12-25
+# proveniencia: scope=a négy lap (HAMART-001, ISTENTISZT-001, TEREMT-001, ANTROP-001) szavaira eső nem írható KI23.7-helyek; állapot: /home/biblialex/.pardes/ki23_7/veg3/fa | forras=lap_nevsor.py + csere/rovidites_nyitva.tsv, jel_nyitott.tsv, kieses_nyitva.tsv, ki23_7_nyitva.tsv, atvaltas_nyitott.tsv, lap_nyitott.py szavak(); állapot adat/bdb_szakaszok.tsv@14555804defa, adat/forditasok.tsv@a9b02a4e8854 | ts=2026-12-26
 lap	szo_szerepe	strong	nyelv	szakasz	csoport	ok	regi	uj	kornyezet	x11_kerdeses
 HAMART-001	gerinc	H0056	angol	sz5	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	וַיַּאֲבֶלֿ	—	fect הֶאֱבַלְתִּי Ezek 31:15; Imperfect וַיַּאֲבֶלֿ Lam 2:8; — cause to mourn; Ez	nem
 HAMART-001	gerinc	H0056	magyar	sz5	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	וַיַּאֲבֶלֿ	—	ctum הֶאֱבַלְתִּי Ez 31:15; imperfectum וַיַּאֲבֶלֿ JSir 2:8; — gyászoltatni; Ez 	nem
@@ -34,7 +34,7 @@ HAMART-001	gerinc	H7843	angol	sz8	N1	N1: egybetűs rövidítés, mindkét szabá
 HAMART-001	gerinc	H7843	angol	sz8	N3	N3: két-három betűs rövidítés, csak az olvasó szabálya — nincs tanú	׳הַמּ	הַמּ׳	:7, רוּחַ מ׳ 51:1; singular collective (׳הַמּ Ges^§ 126l; the destroying ba	nem
 HAMART-001	gerinc	H7843	magyar	teljes	X5	X5: belső számláló („_79”); a lap egy részét ma törli	_151	—	H7843. shachath [שָׁחַת]_151 ige: tönkremenni (?), csak sz	nem
 HAMART-001	gerinc	H7843	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	כָּלבָֿשָׂר	—	 (a tárgyeset elmarad), Ez 5:16; 20:17, כָּלבָֿשָׂר 1Móz 6:17; 9:15 (P), várost, 	nem
-HAMART-001	gerinc	H7843	magyar	teljes	X5	X5: belső számláló („_79”); a lap egy részét ma törli	_103	—	JE), 5Móz 9:12, így ׳שׁ לוֺ 32:5. Hiph`il_103 perfectum 3. hímnemű egyes sz	nem
+HAMART-001	gerinc	H7843	magyar	teljes	X5	X5: belső számláló („_79”); a lap egy részét ma törli	_103	—	JE), 5Móz 9:12, így שׁ׳ לוֺ 32:5. Hiph`il_103 perfectum 3. hímnemű egyes sz	nem
 HAMART-001	gerinc	H7843	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אַלתַּֿשְׁחֵת	—	ַשׁ׳ Péld 28:24 (a 18:9-hez l. alább). — אַלתַּֿשְׁחֵת ne pusztítsd el (egy régi éne	nem
 HAMART-001	gerinc	H7843	angol	sz5	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	כָּלבָֿשָׂר	—	(accusative omitted), Ezek 5:16; 20:17, כָּלבָֿשָׂר Gen 6:17; 9:15 (P), city, for	nem
 HAMART-001	gerinc	H7843	angol	sz10	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אַלתַּֿשְׁחֵת	—	ִישׁ מַשׁ׳ Prov 28:24 (18:9 see infra). — אַלתַּֿשְׁחֵת destroy not (catchword of old	nem
@@ -42,8 +42,8 @@ HAMART-001	lapon	H0006	magyar	teljes	N3	N3: két-három betűs rövidítés, csa
 HAMART-001	lapon	H0006	magyar	teljes	X2	X2: a futamban álló egybetűs szó kapná (R3), vagy egyik szabály sem mozdítja	׳וָאֲאַבּ	—	 szám suffixummal וָאַבֶּדְךָ Ez 28:16 (׳וָאֲאַבּ helyett Ew^§ 72 c Ol^§ 79 a K	nem
 HAMART-001	lapon	H0006	angol	sz4	N3	N3: két-három betűs rövidítés, csak az olvasó szabálya — nincs tanú	׳דֶּרֶח	דֶּרֶח׳	לָנֶצַח א׳ Job 20:7; compare א רְשָׁעִים ׳דֶּרֶח Psa 1:6; followed by מֵעַל הָ	nem
 HAMART-001	lapon	H0006	angol	sz7	X2	X2: a futamban álló egybetűs szó kapná (R3), vagy egyik szabály sem mozdítja	׳וָאֲאַבּ	—	ular suffix וָאַבֶּדְךָ Ezek 28:16 (for ׳וָאֲאַבּ Ew^§ 72 c Ol^§ 79 a Kö I:338 	nem
-HAMART-001	lapon	H0006	magyar	teljes	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	, )	)	I אבד, asszír abâtu Dl^W 184 arámi אֲבַד, ). — Qal perfectum ׳א 4Móz 21:3	nem
-HAMART-001	lapon	H0006	magyar	teljes	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 )	)	 אבד, asszír abâtu Dl^W 184 arámi אֲבַד, ). — Qal perfectum ׳א 4Móz 21:3	nem
+HAMART-001	lapon	H0006	magyar	teljes	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	, )	)	I אבד, asszír abâtu Dl^W 184 arámi אֲבַד, ). — Qal perfectum א׳ 4Móz 21:3	nem
+HAMART-001	lapon	H0006	magyar	teljes	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 )	)	 אבד, asszír abâtu Dl^W 184 arámi אֲבַד, ). — Qal perfectum א׳ 4Móz 21:3	nem
 HAMART-001	lapon	H0006	angol	sz2	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	, )	)	ד, Assyrian abâtu Dl^W 184 Aramaic אֲבַד, ). —	nem
 HAMART-001	lapon	H0006	angol	sz2	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 )	)	, Assyrian abâtu Dl^W 184 Aramaic אֲבַד, ). —	nem
 HAMART-001	lapon	H0006	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	מִןֿ	—	7:26, vö. Jer 49:7; különösen א׳ מָנוֺס מִןֿ (azaz nem menekülhettek) Ámós	nem
@@ -65,20 +65,20 @@ HAMART-001	lapon	H1288	angol	sz11	X7	X7: dupla vessző (a szavak közti vessző 
 HAMART-001	lapon	H1288	magyar	sz11	X7	X7: dupla vessző (a szavak közti vessző elcsúszott, vagy szó esett ki)	,,	,	ób 1:5; suffixummal בֵּרֲכַּנִי בֵּרֲכוֺ,, stb., 1Móz 27:27 5-ször; בֵּר	nem
 HAMART-001	lapon	H1288	magyar	teljes	X5	X5: belső számláló („_79”); a lap egy részét ma törli	_329	—	H1288. barak [בָּרַךְ]_329 ige: térdelni, áldani (késői 	nem
 HAMART-001	lapon	H1288	magyar	teljes	X5	X5: belső számláló („_79”); a lap egy részét ma törli	_233	—	dást kérni magára (vö. Hithpa`el). Pi`el_233 perfectum בֵּרַךְ 1Móz 24:1 ö	nem
-HAMART-001	lapon	H1818	magyar	teljes	X7	X7: dupla vessző (a szavak közti vessző elcsúszott, vagy szó esett ki)	, ,	,	Nor^239 Zim^BP 72, 76; arámi דְּמָא דַּם, , ) — status absolutus ׳ד 37:22	nem
-HAMART-001	lapon	H1818	magyar	teljes	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 ,	,	or^239 Zim^BP 72, 76; arámi דְּמָא דַּם, , ) — status absolutus ׳ד 37:22	nem
-HAMART-001	lapon	H1818	magyar	teljes	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 )	)	^239 Zim^BP 72, 76; arámi דְּמָא דַּם, , ) — status absolutus ׳ד 37:22 ö	nem
+HAMART-001	lapon	H1818	magyar	teljes	X7	X7: dupla vessző (a szavak közti vessző elcsúszott, vagy szó esett ki)	, ,	,	Nor^239 Zim^BP 72, 76; arámi דְּמָא דַּם, , ) — status absolutus ד׳ 37:22	nem
+HAMART-001	lapon	H1818	magyar	teljes	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 ,	,	or^239 Zim^BP 72, 76; arámi דְּמָא דַּם, , ) — status absolutus ד׳ 37:22	nem
+HAMART-001	lapon	H1818	magyar	teljes	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 )	)	^239 Zim^BP 72, 76; arámi דְּמָא דַּם, , ) — status absolutus ד׳ 37:22 ö	nem
 HAMART-001	lapon	H1818	magyar	teljes	X7	X7: dupla vessző (a szavak közti vessző elcsúszott, vagy szó esett ki)	,,	,	 ritkábban a szenvedő נִשְׁפָּךְ שָׁפוּךְ,, stb. alanya 1Móz 9:6; 4Móz 35	nem
 HAMART-001	lapon	H1818	magyar	teljes	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	 25, 28; (l. אָשָׁם חַטָּאת, שֶׁלֶם, זֶבַח,); דַּם־חֲזִיר, disznóvér, pogá	nem
-HAMART-001	lapon	H1818	angol	sz2	X7	X7: dupla vessző (a szavak közti vessző elcsúszott, vagy szó esett ki)	, ,	,	r^239 Zim^BP 72, 76; Aramaic דְּמָא דַּם, , ) — absolute ׳ד 37:22 154t.; 	nem
-HAMART-001	lapon	H1818	angol	sz2	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 ,	,	^239 Zim^BP 72, 76; Aramaic דְּמָא דַּם, , ) — absolute ׳ד 37:22 154t.; 	nem
-HAMART-001	lapon	H1818	angol	sz2	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 )	)	39 Zim^BP 72, 76; Aramaic דְּמָא דַּם, , ) — absolute ׳ד 37:22 154t.; co	nem
+HAMART-001	lapon	H1818	angol	sz2	X7	X7: dupla vessző (a szavak közti vessző elcsúszott, vagy szó esett ki)	, ,	,	r^239 Zim^BP 72, 76; Aramaic דְּמָא דַּם, , ) — absolute ד׳ 37:22 154t.; 	nem
+HAMART-001	lapon	H1818	angol	sz2	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 ,	,	^239 Zim^BP 72, 76; Aramaic דְּמָא דַּם, , ) — absolute ד׳ 37:22 154t.; 	nem
+HAMART-001	lapon	H1818	angol	sz2	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 )	)	39 Zim^BP 72, 76; Aramaic דְּמָא דַּם, , ) — absolute ד׳ 37:22 154t.; co	nem
 HAMART-001	lapon	H1818	angol	sz6	X7	X7: dupla vessző (a szavak közti vessző elcsúszott, vagy szó esett ki)	,,	,	ten subject of passive נִשְׁפָּךְ שָׁפוּךְ,, etc. Gen 9:6; Num 35:33 (both	nem
 HAMART-001	lapon	H1818	angol	sz22	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	25, 28; (see אָשָׁם חַטָּאת, שֶׁלֶם, זֶבַח,); דַּם־חֲזִיר, swine's blood, 	nem
 HAMART-001	lapon	H1818	magyar	teljes	X5	X5: belső számláló („_79”); a lap egy részét ma törli	_360	—	H1818. dam דָּם_360 hímnemű főnév^1Móz 9:6 vér (k	nem
-HAMART-001	lapon	H1818	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	עַלֿ	—	 4:11, vö. Ez 3:18, 20; 33:8; ד ׳פָּקַד עַלֿ Hós 1:4; וְנִקֵּיתִי ד׳ Jóel 	nem
+HAMART-001	lapon	H1818	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	עַלֿ	—	 4:11, vö. Ez 3:18, 20; 33:8; ד׳ פָּקַד עַלֿ Hós 1:4; וְנִקֵּיתִי ד׳ Jóel 	nem
 HAMART-001	lapon	H1818	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלֿ	—	, 25 P); az oltár tövéhez öntik (שָׁפַךְ אֶלֿ) 2Móz 29:12; 3Móz 4:7, 18, 25	nem
-HAMART-001	lapon	H1818	angol	sz15	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	עַלֿ	—	 compare Ezek 3:18, 20; 33:8; ד ׳פָּקַד עַלֿ Hosea 1:4; וְנִקֵּיתִי ד׳ Joe	nem
+HAMART-001	lapon	H1818	angol	sz15	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	עַלֿ	—	 compare Ezek 3:18, 20; 33:8; ד׳ פָּקַד עַלֿ Hosea 1:4; וְנִקֵּיתִי ד׳ Joe	nem
 HAMART-001	lapon	H1818	angol	sz22	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלֿ	—	P); poured out at base of altar (שָׁפַךְ אֶלֿ) Exod 29:12; Lev 4:7, 18, 25,	nem
 HAMART-001	lapon	H2254	angol	sz2	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 )	)	e Assyrian na—balu, rope, snare (but — = )) —	nem
 HAMART-001	lapon	H2254	magyar	sz2	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 )	)	ö. asszír na—balu, kötél, csapda (de — = )) —	nem
@@ -110,7 +110,7 @@ HAMART-001	lapon	H4390	angol	sz2	X6	X6: szóköz más írásjel előtt (kiesett 
 HAMART-001	lapon	H4390	angol	sz3	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 )	)	6:1; (compare also below מָלֵא adjective ); —	nem
 HAMART-001	lapon	H4390	angol	sz10	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 ,	,	 Ezek 26:2 (but Co below מָלֵא adjective , so ᵑ7 ᵐ5) 27:25.	nem
 HAMART-001	lapon	H4390	magyar	teljes	X5	X5: belső számláló („_79”); a lap egy részét ma törli	_249	—	H4390. male vagy mala מָלֵא_249 ige: telve lenni, megtölteni 	nem
-HAMART-001	lapon	H4390	magyar	teljes	X5	X5: belső számláló („_79”); a lap egy részét ma törli	_99	—	3, 211 k. DHM^ZMG xxix.1875, 595); — Qal_99 perfectum ׳מ 2Móz 40:34 és má	nem
+HAMART-001	lapon	H4390	magyar	teljes	X5	X5: belső számláló („_79”); a lap egy részét ma törli	_99	—	3, 211 k. DHM^ZMG xxix.1875, 595); — Qal_99 perfectum מ׳ 2Móz 40:34 és má	nem
 HAMART-001	lapon	H4390	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	נִמְלָאֿ	—	ni olvasatot javasol. Niph`al perfectum נִמְלָאֿ Én 5:2; imperfectum יִמָּלֵא 	nem
 HAMART-001	lapon	H4390	magyar	teljes	X5	X5: belső számláló („_79”); a lap egy részét ma törli	_112	—	torlás beteljesedéséről Jób 15:32. Pi`el_112 perfectum מִלֵּא 2Móz 35:35 é	nem
 HAMART-001	lapon	H4390	angol	sz8	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	נִמְלָאֿ	—	 הַשּׁ ׳מִרְטוּ polish. Niph`al Perfect נִמְלָאֿ Song 5:2; Imperfect יִמָּלֵא 	nem
@@ -167,10 +167,8 @@ HAMART-001	lapon	H6419	magyar	teljes	X5	X5: belső számláló („_79”); a la
 HAMART-001	lapon	H6419	magyar	teljes	X5	X5: belső számláló („_79”); a lap egy részét ma törli	_80	—	lépett (a vétkes megölésével). Hithpa`el_80 perfectum 3. hímnemű egyes sz	nem
 HAMART-001	lapon	H6419	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	יִתְפַּלֶּלֿ	—	ectum יִתְפַּלֵּל Zsolt 32:6 és máshol; יִתְפַּלֶּלֿ 1Sám 2:25; 1. egyes szám אֶתְ	nem
 HAMART-001	lapon	H6419	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶליֿ	—	d 10:1; Dán 9:20; 2Krón 6:24; 7:1, 14, ׳אֶליֿ szóval 1Sám 1:26; 8:6; 2Kir 4	nem
-HAMART-001	lapon	H6419	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶליֿ	—	Ézs 38:2 2Krón 32:24, + 10-szer; ׳הִתְפ אֶליֿ ׳תפלה 2Sám 7:27; 1Kir 8:54; ע	nem
 HAMART-001	lapon	H6419	angol	sz4	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	יִתְפַּלֶּלֿ	—	etc.; Imperfect יִתְפַּלֵּל Psa 32:6 +; יִתְפַּלֶּלֿ 1Sam 2:25; 1singular אֶתְאֶתְ	nem
 HAMART-001	lapon	H6419	angol	sz7	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶליֿ	—	:1; Dan 9:20; 2Chr 6:24; 7:1, 14, with ׳אֶליֿ 1Sam 1:26; 8:6; 2Kin 4:33; 6:	nem
-HAMART-001	lapon	H6419	angol	sz7	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶליֿ	—	 = Isa 38:2 2Chr 32:24, + 10 t.; ׳הִתְפ אֶליֿ ׳תפלה 2Sam 7:27; 1Kin 8:54; ע	nem
 HAMART-001	lapon	H6440	magyar	teljes	N1	N1: egybetűs rövidítés, mindkét szabály szerint — nincs tanú	׳וְֿ	וְֿ׳	וּמֵאָחוֺר 2Sám 10:9 elöl és hátul = ׳פ ׳וְֿ 1Krón 19:10, továbbá Ez 2:10;	nem
 HAMART-001	lapon	H6440	magyar	teljes	N1	N1: egybetűs rövidítés, mindkét szabály szerint — nincs tanú	׳ע	ע׳	i előtt (nem egészen olyan erős, mint a ׳ע בִּפְנֵי, fent 3), 2Móz 9:11;	nem
 HAMART-001	lapon	H6440	magyar	teljes	N1	N1: egybetűs rövidítés, mindkét szabály szerint — nincs tanú	׳ל	ל׳	pit, az oltár stb. előtt, 2Móz 16:34 és ׳ל הָעֵדֻת, 30:6 és ׳ל הַפָּרֹכֶ	nem
@@ -214,31 +212,25 @@ HAMART-001	lapon	H6440	angol	sz53	X6	X6: szóköz más írásjel előtt (kiesett
 HAMART-001	lapon	H6440	angol	sz53	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	ommon): Exod 14:2 before Pi-hahiroth . . ., before Baal-zephon, Num 33:7	nem
 HAMART-001	lapon	H6440	angol	sz68	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	or which a thing is not done (Latin prae,), 1Kin 8:11; Job 37:19. (c) wi	nem
 HAMART-001	lapon	H6440	magyar	teljes	X5	X5: belső számláló („_79”); a lap egy részét ma törli	_2123	—	vagy paneh [פָּנֶה], többes szám פָּנִים_2123 hímnemű főnév^Péld 25:23 és (	nem
-HAMART-001	lapon	H6440	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶתפֿ	—	 פ׳ לִדְרוֺשׁ י׳ 2Krón 20:3; אֶל־אֲדֹנָי אֶתפֿ ׳נָתַן Dán 9:3; הַבָּנִים קְשׁ	nem
 HAMART-001	lapon	H6440	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	כְֿפִיר	—	ַרְיֵה továbbá 1Krón 12:8 (képletesen), כְֿפִיר׳פ Ez 41:19; פִּתְחֵי פ׳ Jób 4	nem
 HAMART-001	lapon	H6440	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	כִֿסֵּה	—	 1Móz 7:18; הַשָּׁמַיִם׳פ רְקִיעַ 1:20; כִֿסֵּה׳פ Jób 26:9, azaz Isten trónjá	nem
-HAMART-001	lapon	H6440	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	וְֿ	—	ּמֵאָחוֺר 2Sám 10:9 elöl és hátul = ׳פ ׳וְֿ 1Krón 19:10, továbbá Ez 2:10;	nem
+HAMART-001	lapon	H6440	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	וְֿ	—	ּמֵאָחוֺר 2Sám 10:9 elöl és hátul = פ׳ ׳וְֿ 1Krón 19:10, továbbá Ez 2:10;	nem
 HAMART-001	lapon	H6440	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶתפֿ	—	a. valakinek a jelenlétében, 1Sám 2:11 ׳אֶתפֿ עֵלִי 1Kir 12:6 aki ׳אֶתפֿ שְׁ	nem
 HAMART-001	lapon	H6440	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶתפֿ	—	, 1Sám 2:11 ׳אֶתפֿ עֵלִי 1Kir 12:6 aki ׳אֶתפֿ שְׁלֹמֹה állt (vö. לִפְנֵי 10:	nem
 HAMART-001	lapon	H6440	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	כָּלבָּֿשָׂר	—	ókörében vagy látókörébe, 1Móz 6:13 קֵץ כָּלבָּֿשָׂר בָּא לְפָנַי elém jutott, JSi	nem
 HAMART-001	lapon	H6440	magyar	teljes	X5	X5: belső számláló („_79”); a lap egy részét ma törli	_73	—	int a molyt (vö. lat. pro). 5 מִלִּפְנֵי_73: valami elől: — a. valakinek 	nem
 HAMART-001	lapon	H6440	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אַלתַּֿשְׁלִיכֵנִי	—	er 31:36; 33:18; Ézs 48:19: Zsolt 51:13 אַלתַּֿשְׁלִיכֵנִי מִלְּפָנְיךָ (vö. 8a); Jer 16	nem
-HAMART-001	lapon	H6440	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	עלפֿ	—	ל־פני תהום a mélység színén, 2Móz 16:14 עלפֿ ׳המדבר: gyakran a על־פני (כל)	nem
-HAMART-001	lapon	H6440	angol	sz8	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶתפֿ	—	ַן פ׳ לִדְרוֺשׁ י׳2Chr 20:3; אֶל־אֲדֹנָי אֶתפֿ ׳נָתַן Dan 9:3; הַבָּנִים קְשׁ	nem
-HAMART-001	lapon	H6440	angol	sz14	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	כְֿפִיר	—	׳פ אַרְיֵה also 1Chr 12:8 (figurative), כְֿפִיר׳פ Ezek 41:19; פִּתְחֵי פ׳ Job	nem
+HAMART-001	lapon	H6440	angol	sz14	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	כְֿפִיר	—	פ׳ אַרְיֵה also 1Chr 12:8 (figurative), כְֿפִיר׳פ Ezek 41:19; פִּתְחֵי פ׳ Job	nem
 HAMART-001	lapon	H6440	angol	sz15	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	כִֿסֵּה	—	ם Gen 7:18; הַשָּׁמַיִם׳פ רְקִיעַ 1:20; כִֿסֵּה׳פ Job 26:9 i.e. of God's thro	nem
-HAMART-001	lapon	H6440	angol	sz17	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	וְֿ	—	ָחוֺר 2Sam 10:9 before and behind = ׳פ ׳וְֿ 1Chr 19:10, also Ezek 2:10; 2	nem
+HAMART-001	lapon	H6440	angol	sz17	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	וְֿ	—	ָחוֺר 2Sam 10:9 before and behind = פ׳ ׳וְֿ 1Chr 19:10, also Ezek 2:10; 2	nem
 HAMART-001	lapon	H6440	angol	sz43	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶתפֿ	—	the presence of, 1Sam 2:11 ׳אֶתפֿ עֵלִי 1Kin 12:6 who stood ׳אֶ	nem
 HAMART-001	lapon	H6440	angol	sz43	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶתפֿ	—	 2:11 ׳אֶתפֿ עֵלִי 1Kin 12:6 who stood ׳אֶתפֿ שְׁלֹמֹה (compare לִפְנֵי 10:8	nem
 HAMART-001	lapon	H6440	angol	sz48	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	כָּלבָּֿשָׂר	—	the full (mental) view of, Gen 6:13 קֵץ כָּלבָּֿשָׂר בָּא לְפָנַי is come in befor	nem
 HAMART-001	lapon	H6440	angol	sz60	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אַלתַּֿשְׁלִיכֵנִי	—	 Jer 31:36; 33:18; Isa 48:19: Psa 51:13 אַלתַּֿשְׁלִיכֵנִי מִלְּפָנְיךָ (compare 8a); Je	nem
-HAMART-001	lapon	H6440	angol	sz72	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	עלפֿ	—	ם upon the face of the deep, Exod 16:14 עלפֿ ׳המדבר: often in the phrases 	nem
 HAMART-001	lapon	H6440	angol	sz48	átváltás nyitott (nem friss)	vers_feloldas=atkulcsolt_f85; MT Préd 2:26	Eccl 2:26	Préd 2:26		nem
-HAMART-001	lapon	H6440	angol	sz5	név szerint: OLVASAS_70 téves	hivatkozás-sorszám 26; átváltásból kimarad; az állapotban javítva (mt_vers 2Móz 34:29)	35:29	34:29		nem
-HAMART-001	lapon	H6440	angol	sz5	név szerint: OLVASAS_70 téves	hivatkozás-sorszám 27; átváltásból kimarad; az állapotban javítva (mt_vers 2Móz 34:35)	35:35	34:35		nem
 HAMART-001	lapon	H7057	angol	sz3	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	8; || חוֺהַ), Isa 34:13 (+ חוֺחַ סִירִים,); plural (with נ insert, Thes 	nem
 HAMART-001	lapon	H7057	magyar	sz3	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	8; || חוֺהַ), Ézs 34:13 (+ חוֺחַ סִירִים,); többes szám (נ betoldással, 	nem
-HAMART-001	lapon	H7093	magyar	teljes	X5	X5: belső számláló („_79”); a lap egy részét ma törli	_68	—	H7093. qets קֵץ_68 hímnemű főnév^Ez 7:6 vég — ׳ק	nem
+HAMART-001	lapon	H7093	magyar	teljes	X5	X5: belső számláló („_79”); a lap egy részét ma törli	_68	—	H7093. qets קֵץ_68 hímnemű főnév^Ez 7:6 vég — ק׳	nem
 HAMART-001	lapon	H7093	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	עֶתֿ	—	tus Ámós 8:2 +, constructus 1Móz 4:3 +, עֶתֿ Dán 8:17; suffixummal קִצּוֺ 	nem
 HAMART-001	lapon	H7093	angol	sz2	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	עֶתֿ	—	solute Amos 8:2 +, construct Gen 4:3 +, עֶתֿ Dan 8:17; suffix קִצּוֺ Isa 3	nem
 HAMART-001	lapon	H7324	angol	sz2	X3	X3: üres zárójel (kiesett szó helye lehet)	()	—	ph`il make empty, empty out (Arabic […] () pour out, forth, intransitive	nem
@@ -254,10 +246,10 @@ HAMART-001	lapon	H7703	angol	sz5	X4	X4: rafe (elveszett kötőjel nyoma lehet); 
 HAMART-001	lapon	H7703	magyar	sz5	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אַלתְּֿשַׁדֵּד	—	Pi`el imperfectum 2. hímnemű egyes szám אַלתְּֿשַׁדֵּד רִבְצוֺ Péld 24:15 ne támadd 	nem
 HAMART-001	lapon	H7845	angol	sz4	N3	N3: két-három betűs rövidítés, csak az olvasó szabálya — nincs tanú	׳יָרַד	יָרַד׳	a 51:14; עָבַר בֵשּׁ׳ Job 33:28; אֶלשֿׁ ׳יָרַד Psa 30:10; ׳מִשּׁ, with חשׁק I	nem
 HAMART-001	lapon	H7845	magyar	sz4	N3	N3: két-három betűs rövidítés, csak az olvasó szabálya — nincs tanú	׳יָרַד	יָרַד׳	s 51:14; עָבַר בֵשּׁ׳ Jób 33:28; אֶלשֿׁ ׳יָרַד Zsolt 30:10; ׳מִשּׁ, חשׁק-val 	nem
-HAMART-001	lapon	H7845	angol	sz4	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלשֿׁ	—	מוּת Isa 51:14; עָבַר בֵשּׁ׳ Job 33:28; אֶלשֿׁ ׳יָרַד Psa 30:10; ׳מִשּׁ, wit	nem
+HAMART-001	lapon	H7845	angol	sz4	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלשֿׁ	—	מוּת Isa 51:14; עָבַר בֵשּׁ׳ Job 33:28; אֶלשֿׁ ׳יָרַד Psa 30:10; מִשּׁ׳, wit	nem
 HAMART-001	lapon	H7845	angol	sz4	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	מִנִּיֿ	—	ק Isa 38:17 (poem), with חשׂח Job 33:18 (מִנִּיֿ); with העלה Jonah 2:7; with ה	nem
 HAMART-001	lapon	H7845	angol	sz4	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	מִנִּיֿ	—	 העלה Jonah 2:7; with הֵשִׁיב Job 33:30 (מִנִּיֿ); with נאל Psa 103:4; personi	nem
-HAMART-001	lapon	H7845	magyar	sz4	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלשֿׁ	—	מוּת Ézs 51:14; עָבַר בֵשּׁ׳ Jób 33:28; אֶלשֿׁ ׳יָרַד Zsolt 30:10; ׳מִשּׁ, ח	nem
+HAMART-001	lapon	H7845	magyar	sz4	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלשֿׁ	—	מוּת Ézs 51:14; עָבַר בֵשּׁ׳ Jób 33:28; אֶלשֿׁ ׳יָרַד Zsolt 30:10; מִשּׁ׳, ח	nem
 HAMART-001	lapon	H7845	magyar	sz4	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	מִנִּיֿ	—	s 38:17 (költemény), חשׂח-val Jób 33:18 (מִנִּיֿ); העלה-val Jón 2:7; הֵשִׁיב-va	nem
 HAMART-001	lapon	H7845	magyar	sz4	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	מִנִּיֿ	—	העלה-val Jón 2:7; הֵשִׁיב-val Jób 33:30 (מִנִּיֿ); נאל-val Zsolt 103:4; megsze	nem
 HAMART-001	lapon	H8045	magyar	teljes	X5	X5: belső számláló („_79”); a lap egy részét ma törli	_90	—	H8045. shamad [שָׁמַד]_90 ige Niph`al kiirtatik, elpusz	nem
@@ -291,7 +283,7 @@ ISTENTISZT-001	gerinc	H7121	angol	sz43	N3	N3: két-három betűs rövidítés, c
 ISTENTISZT-001	gerinc	H7121	magyar	teljes	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	n kihirdetést tenni (néha + לֵאמֹר אָמַר,) Bír 7:3; Jer 2:2 (בְּאָוְנֵי)	nem
 ISTENTISZT-001	gerinc	H7121	angol	sz15	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	e proclamation (sometimes + לֵאמֹר אָמַר,) Judg 7:3; Jer 2:2 (בְּאָוְנֵי	nem
 ISTENTISZT-001	gerinc	H7121	magyar	teljes	X5	X5: belső számláló („_79”); a lap egy részét ma törli	_724	—	H7121. qara I. קָרָא_724 ige: hívni, kihirdetni, olvas	nem
-ISTENTISZT-001	gerinc	H7121	magyar	teljes	X5	X5: belső számláló („_79”); a lap egy részét ma törli	_655	—	 nabateus ua., palmürai ua., קרה); — Qal_655 perfectum ׳ק 1Móz 11:9 és más	nem
+ISTENTISZT-001	gerinc	H7121	magyar	teljes	X5	X5: belső számláló („_79”); a lap egy részét ma törli	_655	—	 nabateus ua., palmürai ua., קרה); — Qal_655 perfectum ק׳ 1Móz 11:9 és más	nem
 ISTENTISZT-001	gerinc	H8034	magyar	teljes	N1	N1: egybetűs rövidítés, mindkét szabály szerint — nincs tanú	׳פ	פ׳	nyémet), vö. 33:17 (mindkettő J); ׳בְּשׁ ׳פ: mint valakinek a képviselője	nem
 ISTENTISZT-001	gerinc	H8034	magyar	teljes	N1	N1: egybetűs rövidítés, mindkét szabály szerint — nincs tanú	׳ק	ק׳	tárokban): — először (a Hexateuchban) a ׳ק ׳בְּשׁ ׳י kifejezésben 1Móz 4:	nem
 ISTENTISZT-001	gerinc	H8034	magyar	teljes	N3	N3: két-három betűs rövidítés, csak az olvasó szabálya — nincs tanú	׳תָּפַשׁ	תָּפַשׁ׳	kétszer)=5Móz 5:11 (a versben kétszer); ׳תָּפַשׁ ׳י Péld 30:9; נִקְרָא שְׁמִיעַ	nem
@@ -328,10 +320,10 @@ ISTENTISZT-001	gerinc	H8034	angol	sz8	X6	X6: szóköz más írásjel előtt (kie
 ISTENTISZT-001	gerinc	H8034	angol	sz9	X7	X7: dupla vessző (a szavak közti vessző elcsúszott, vagy szó esett ki)	,,	,	e, etc. (בֵּרַח הוֺדָה, הִןכִּיר, חִלֵּל,, etc.): אֲוַמֵּר לְשִׁמְךָ 2Sam	nem
 ISTENTISZT-001	gerinc	H8034	magyar	részlet	X5	X5: belső számláló („_79”); a lap egy részét ma törli	_864	—	H8034. shem I. שֵׁם (sém)_864, hímnemű főnév: név (√ ismere	nem
 ISTENTISZT-001	gerinc	H8034	magyar	teljes	X5	X5: belső számláló („_79”); a lap egy részét ma törli	_864	—	H8034. shem I. שֵׁם_864 hímnemű főnév^2Sám 7:9: név (	nem
-ISTENTISZT-001	gerinc	H8034	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	שֶׁםֿ	—	s constructus ׳שׁ 12:8 és máshol, ritkán שֶׁםֿ 1Sám 8:2 és máshol; suffixumm	nem
+ISTENTISZT-001	gerinc	H8034	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	שֶׁםֿ	—	s constructus שׁ׳ 12:8 és máshol, ritkán שֶׁםֿ 1Sám 8:2 és máshol; suffixumm	nem
 ISTENTISZT-001	gerinc	H8034	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	בְלִישֵֿׁ	—	 (van d. H. v.12:30); tagadással בְּנֵי בְלִישֵֿׁ Jób 30:8; (2) rossz értelembe	nem
 ISTENTISZT-001	gerinc	H8034	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	שְׁמִיעַלֿ	—	kétszer); ׳תָּפַשׁ ׳י Péld 30:9; נִקְרָא שְׁמִיעַלֿ stb. a tulajdonjog jeleként (	nem
-ISTENTISZT-001	gerinc	H8034	angol	sz2	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	שֶׁםֿ	—	 Gen 6:4 +; construct ׳שׁ 12:8 +, rarely שֶׁםֿ 1Sam 8:2 +; suffix שְׁמִי Exod	nem
+ISTENTISZT-001	gerinc	H8034	angol	sz2	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	שֶׁםֿ	—	 Gen 6:4 +; construct שׁ׳ 12:8 +, rarely שֶׁםֿ 1Sam 8:2 +; suffix שְׁמִי Exod	nem
 ISTENTISZT-001	gerinc	H8034	angol	sz5	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	בְלִישֵֿׁ	—	an d. H. v.12:30); with negative בְּנֵי בְלִישֵֿׁ Job 30:8; (2) bad sense, וְה	nem
 ISTENTISZT-001	gerinc	H8034	angol	sz8	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	שְׁמִיעַלֿ	—	n verse); ׳תָּפַשׁ ׳י Prov 30:9; נִקְרָא שְׁמִיעַלֿ, etc., in token of ownership 	nem
 ISTENTISZT-001	lapon	H0369	magyar	teljes	N1	N1: egybetűs rövidítés, mindkét szabály szerint — nincs tanú	׳ל	ל׳	3 stb. (Dr^§ 159). 5 infinitivusszal és ׳ל-vel: nem lehet . . . : azaz (	nem
@@ -426,15 +418,15 @@ ISTENTISZT-001	lapon	H0413	angol	sz7	N3	N3: két-három betűs rövidítés, csa
 ISTENTISZT-001	lapon	H0413	angol	sz13	N2	N2: a megelőző rövid szó rövidítőjele — nincs tanú	וג ׳	וג׳ 	ָבוֺא שָׁמָּה אִמְרִי־לִי וג׳; Num 33:54 וג ׳אֶלאֲֿשֶׁר; Prov 17:8 (compare 	nem
 ISTENTISZT-001	lapon	H0413	magyar	teljes	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	ti), költészetben אֱלֵי (vö. עֲדֵי עֲלֵי,), de csak Jóbnál ( Jób 3:22; J	nem
 ISTENTISZT-001	lapon	H0413	magyar	teljes	X7	X7: dupla vessző (a szavak közti vessző elcsúszott, vagy szó esett ki)	,,	,	19), suffixummal אֵלַיִךְ אֵלֶיךָ, אֵלַי,, stb. אֲלֵיכֶם אֵלֵינוּ, és (5	nem
-ISTENTISZT-001	lapon	H0413	magyar	teljes	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	felém fordul; י ׳עֵינֵי ׳אֶלפֿ ׳י szemei ... felé tekintenek Zsolt 34:16	nem
+ISTENTISZT-001	lapon	H0413	magyar	teljes	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	felém fordul; י׳ עֵינֵי ׳אֶלפֿ ׳י szemei ... felé tekintenek Zsolt 34:16	nem
 ISTENTISZT-001	lapon	H0413	magyar	teljes	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 ,	,	ָּ֑יִם szívünket a kezünkkel együtt (vö. , Qor 4:2; W^AG ii. § 51 c). 6 	nem
 ISTENTISZT-001	lapon	H0413	magyar	teljes	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	z 19:4; הַשְּׁמוּעָה אֶל a hír valamiről ... 1Sám 4:19. (Nem gyakori, ki	nem
 ISTENTISZT-001	lapon	H0413	magyar	teljes	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	laminek az oldalán (máshol יַד עַל לְיַד,), 1Kir 13:20 amint אֶל־הַשֻּׁל	nem
 ISTENTISZT-001	lapon	H0413	angol	sz2	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	h), in poetry אֱלֵי (compare עֲדֵי עֲלֵי,), but only in Job ( Job 3:22; 	nem
 ISTENTISZT-001	lapon	H0413	angol	sz2	X7	X7: dupla vessző (a szavak közti vessző elcsúszott, vagy szó esett ki)	,,	,	19), with suffix אֵלַיִךְ אֵלֶיךָ, אֵלַי,, etc. אֲלֵיכֶם אֵלֵינוּ, & (5 	nem
-ISTENTISZT-001	lapon	H0413	angol	sz6	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	עֵינֵי ׳אֶלפֿ the eyes of ׳י are towards . . . Psa 34:16 (compare 33:18)	nem
-ISTENTISZT-001	lapon	H0413	angol	sz6	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	ינֵי ׳אֶלפֿ the eyes of ׳י are towards . . . Psa 34:16 (compare 33:18). 	nem
-ISTENTISZT-001	lapon	H0413	angol	sz6	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	ֵי ׳אֶלפֿ the eyes of ׳י are towards . . . Psa 34:16 (compare 33:18). (b	nem
+ISTENTISZT-001	lapon	H0413	angol	sz6	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	עֵינֵי ׳אֶלפֿ the eyes of י׳ are towards . . . Psa 34:16 (compare 33:18)	nem
+ISTENTISZT-001	lapon	H0413	angol	sz6	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	ינֵי ׳אֶלפֿ the eyes of י׳ are towards . . . Psa 34:16 (compare 33:18). 	nem
+ISTENTISZT-001	lapon	H0413	angol	sz6	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	ֵי ׳אֶלפֿ the eyes of י׳ are towards . . . Psa 34:16 (compare 33:18). (b	nem
 ISTENTISZT-001	lapon	H0413	angol	sz8	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 ,	,	 hearts together with the hands (compare , Qor 4:2; W^AG ii. § 51 c).	nem
 ISTENTISZT-001	lapon	H0413	angol	sz9	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 :	:	 in regard to, concerning, on account of : thus הִתְאַבֵּל to mourn conc	nem
 ISTENTISZT-001	lapon	H0413	angol	sz9	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	; הַשְּׁמוּעָה אֶל the report regarding. . . 1Sam 4:19. (Not frequently,	nem
@@ -442,16 +434,16 @@ ISTENTISZT-001	lapon	H0413	angol	sz9	X6	X6: szóköz más írásjel előtt (kies
 ISTENTISZT-001	lapon	H0413	angol	sz11	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	 at the side of (elsewhere יַד עַל לְיַד,), 1Kin 13:20 as they were sitt	nem
 ISTENTISZT-001	lapon	H0413	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלֿ	—	i hosszúságig, stb. Átvitt értelemben a אֶלֿ(אֱלֵיֿ)גִּיל ujjongásig kifej	nem
 ISTENTISZT-001	lapon	H0413	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֱלֵיֿ	—	szúságig, stb. Átvitt értelemben a אֶלֿ(אֱלֵיֿ)גִּיל ujjongásig kifejezésben	nem
-ISTENTISZT-001	lapon	H0413	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלפֿ	—	arca, hogy nem felém fordul; י ׳עֵינֵי ׳אֶלפֿ ׳י szemei ... felé tekintenek	nem
+ISTENTISZT-001	lapon	H0413	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלפֿ	—	arca, hogy nem felém fordul; י׳ עֵינֵי ׳אֶלפֿ ׳י szemei ... felé tekintenek	nem
 ISTENTISZT-001	lapon	H0413	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶליֿ	—	áshol; Ézs 2:4; 3:8 nyelvük és tetteik ׳אֶליֿ 32:6 (לְדַבֵּר אֶל) Hós 7:15 	nem
 ISTENTISZT-001	lapon	H0413	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלאֲֿשֶׁר	—	 שָׁמָּה אִמְרִי־לִי וג׳; 4Móz 33:54 וג ׳אֶלאֲֿשֶׁר; Péld 17:8 (vö. 5Móz 16:6) he	nem
-ISTENTISZT-001	lapon	H0413	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶליִֿשְׂרָאֵל	—	פָּנָיו וִיִּפֹּל; 1Sám 13:13 י ׳הֵקִים אֶליִֿשְׂרָאֵל אֶת־מַמְלַכְתְּךָ; 14:34 (l. 	nem
+ISTENTISZT-001	lapon	H0413	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶליִֿשְׂרָאֵל	—	פָּנָיו וִיִּפֹּל; 1Sám 13:13 י׳ הֵקִים אֶליִֿשְׂרָאֵל אֶת־מַמְלַכְתְּךָ; 14:34 (l. 	nem
 ISTENTISZT-001	lapon	H0413	angol	sz4	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלֿ	—	 cubit, etc. And metaphor in the phrase אֶלֿ(אֱלֵיֿ)גִּיל unto exultation 	nem
 ISTENTISZT-001	lapon	H0413	angol	sz4	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֱלֵיֿ	—	t, etc. And metaphor in the phrase אֶלֿ(אֱלֵיֿ)גִּיל unto exultation Hosea 9	nem
-ISTENTISZT-001	lapon	H0413	angol	sz6	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלפֿ	—	n, that he is not toward me; י ׳עֵינֵי ׳אֶלפֿ the eyes of ׳י are towards . 	nem
+ISTENTISZT-001	lapon	H0413	angol	sz6	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלפֿ	—	n, that he is not toward me; י׳ עֵינֵי ׳אֶלפֿ the eyes of י׳ are towards . 	nem
 ISTENTISZT-001	lapon	H0413	angol	sz7	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶליֿ	—	a 2:4; 3:8 their tongue and doings are ׳אֶליֿ 32:6 (לְדַבֵּר אֶל) Hosea 7:1	nem
 ISTENTISZT-001	lapon	H0413	angol	sz13	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלאֲֿשֶׁר	—	א שָׁמָּה אִמְרִי־לִי וג׳; Num 33:54 וג ׳אֶלאֲֿשֶׁר; Prov 17:8 (compare Deut 16:6	nem
-ISTENTISZT-001	lapon	H0413	angol	sz14	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶליִֿשְׂרָאֵל	—	פָּנָיו וִיִּפֹּל; 1Sam 13:13 י ׳הֵקִים אֶליִֿשְׂרָאֵל אֶת־מַמְלַכְתְּךָ; 14:34 (see	nem
+ISTENTISZT-001	lapon	H0413	angol	sz14	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶליִֿשְׂרָאֵל	—	פָּנָיו וִיִּפֹּל; 1Sam 13:13 י׳ הֵקִים אֶליִֿשְׂרָאֵל אֶת־מַמְלַכְתְּךָ; 14:34 (see	nem
 ISTENTISZT-001	lapon	H0430	magyar	teljes	N1	N1: egybetűs rövidítés, mindkét szabály szerint — nincs tanú	׳א	א׳	 ׳י, אלתי ׳י, א ׳צבאות א, ׳יה א, ׳אל ׳י ׳א, צבאות ׳י, ׳א צבאות א, ׳יהוה 	nem
 ISTENTISZT-001	lapon	H0430	magyar	teljes	X11	X11: két rövidített szó, két elcsúszott jel (G2)	א, ׳	א׳, 	 A א ׳אדני צבאות, ׳י, אלתי ׳י, א ׳צבאות א, ׳יה א, ׳אל ׳י ׳א, צבאות ׳י, ׳א 	nem
 ISTENTISZT-001	lapon	H0430	magyar	teljes	X11	X11: két rövidített szó, két elcsúszott jel (G3)	׳הא	הא׳	6; 45:18; Zsolt 108:14; Dán 1:9, 17; ׳י ׳הא הקדוש 1Sám 6:20; ׳י ׳הא הגדול	nem
@@ -484,8 +476,8 @@ ISTENTISZT-001	lapon	H0559	angol	sz6	X4	X4: rafe (elveszett kötőjel nyoma lehe
 ISTENTISZT-001	lapon	H0559	angol	sz7	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלֿ	—	 told concerning Num 23:23; Ezek 13:12 (אֶלֿ); יֵאָמֵר לָכֶם = ye shall be	nem
 ISTENTISZT-001	lapon	H0935	magyar	teljes	X11	X11: két rövidített szó, két elcsúszott jel (G1)	׳בּ	בּ׳	rozott viszonyba lépésről, ׳בּ בִבְרִית ׳בּ, בְאָלָה (l. ברית אלה,); בּוֺ	nem
 ISTENTISZT-001	lapon	H0935	angol	sz7	X11	X11: két rövidített szó, két elcsúszott jel (G1)	׳בּ	בּ׳	g into specific relations, ׳בּ בִבְרִית ׳בּ, בְאָלָה (see ברית אלה,); בּו	nem
-ISTENTISZT-001	lapon	H0935	magyar	teljes	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	, ׳בּ בִבְרִית ׳בּ, בְאָלָה (l. ברית אלה,); בּוֺא בְדָמִים vérbűnbe esni	nem
-ISTENTISZT-001	lapon	H0935	angol	sz7	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	 ׳בּ בִבְרִית ׳בּ, בְאָלָה (see ברית אלה,); בּוֺא בְדָמִים come into blo	nem
+ISTENTISZT-001	lapon	H0935	magyar	teljes	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	, בּ׳ בִבְרִית ׳בּ, בְאָלָה (l. ברית אלה,); בּוֺא בְדָמִים vérbűnbe esni	nem
+ISTENTISZT-001	lapon	H0935	angol	sz7	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	 בּ׳ בִבְרִית ׳בּ, בְאָלָה (see ברית אלה,); בּוֺא בְדָמִים come into blo	nem
 ISTENTISZT-001	lapon	H0935	magyar	teljes	X5	X5: belső számláló („_79”); a lap egy részét ma törli	_2569	—	H935. bo בּוֺא_2569 ige: bemenni, jönni, bejönni,	nem
 ISTENTISZT-001	lapon	H0935	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלֿ	—	nádról) = átszúrni; ételről és italról (אֶלֿ követi) Dán 10:3, vö. 1Móz 41	nem
 ISTENTISZT-001	lapon	H0935	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	וצֿאם	—	nt: kimenni és bejönni (szabeus בהאם או וצֿאם Hal^152) Józs 6:1; 2Kir 11:8 	nem
@@ -570,7 +562,7 @@ ISTENTISZT-001	lapon	H1961	angol	sz12	X6	X6: szóköz más írásjel előtt (kie
 ISTENTISZT-001	lapon	H1961	angol	sz30	X7	X7: dupla vessző (a szavak közti vessző elcsúszott, vagy szó esett ki)	,,	,	 with, followed by אֶת, subject י אלהים׳,, Gen 21:20; 39:2, 21 but also 	nem
 ISTENTISZT-001	lapon	H1961	magyar	teljes	X5	X5: belső számláló („_79”); a lap egy részét ma törli	_3570	—	H1961. hayah הָיָה_3570 ige: megesni, bekövetkezni, v	nem
 ISTENTISZT-001	lapon	H1961	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	יֶשׁלֿוֺ	—	séges értelemben); י בִּרְכַּת ׳וַיְהִי יֶשׁלֿוֺ בְּכָל־שֲֶֿׁר 1Móz 39:5 (J) é	nem
-ISTENTISZT-001	lapon	H1961	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	שֲֶֿׁר	—	n); י בִּרְכַּת ׳וַיְהִי יֶשׁלֿוֺ בְּכָל־שֲֶֿׁר 1Móz 39:5 (J) és a ׳י áldása 	nem
+ISTENTISZT-001	lapon	H1961	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	שֲֶֿׁר	—	n); י בִּרְכַּת ׳וַיְהִי יֶשׁלֿוֺ בְּכָל־שֲֶֿׁר 1Móz 39:5 (J) és a י׳ áldása 	nem
 ISTENTISZT-001	lapon	H1961	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	לָהֶםחָקעֿוֺלָם	—	shol; = elrendeltetni, megállapíttatni, לָהֶםחָקעֿוֺלָם וְהָיָה 2Móz 30:21 (P) és örö	nem
 ISTENTISZT-001	lapon	H1961	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	בֶּןתִּֿשְׁעִים	—	ol; gyakran életkorról: וַיְהִי אַבְרָם בֶּןתִּֿשְׁעִים שָׁנָה וְתֵשַׁע שָׁנִים 1Móz 17:	nem
 ISTENTISZT-001	lapon	H1961	angol	sz11	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	יֶשׁלֿוֺ	—	in hostile sense); י בִּרְכַּת ׳וַיְהִי יֶשׁלֿוֺ בְּכָל־שֲֶֿׁר Gen 39:5 (J) an	nem
@@ -582,9 +574,9 @@ ISTENTISZT-001	lapon	H2142	angol	sz43	N3	N3: két-három betűs rövidítés, cs
 ISTENTISZT-001	lapon	H2142	angol	sz36	I1	a kapu ma nem fogadja: nincs hozzá alaki szabály (I1)	 )	)	d by אֲנִי + epexegetical clause with מה ).	nem
 ISTENTISZT-001	lapon	H2142	magyar	teljes	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	 77:12; 105:5; 143:5 (|| אֲשׂוֺחֵחַ הגיתי,) 1Krón 16:12; tagadva, Ézs 43:	nem
 ISTENTISZT-001	lapon	H2142	magyar	teljes	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 )	)	ִי + מה bevezette magyarázó mellékmondat ). 4 emlékezni a bűnökre, a bál	nem
-ISTENTISZT-001	lapon	H2142	magyar	teljes	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 )	)	7:4, ׳י tettei 77:12 (Kt, Qr Qal, l. ott ), igazsága 71:16, kegyelme, Éz	nem
+ISTENTISZT-001	lapon	H2142	magyar	teljes	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 )	)	7:4, י׳ tettei 77:12 (Kt, Qr Qal, l. ott ), igazsága 71:16, kegyelme, Éz	nem
 ISTENTISZT-001	lapon	H2142	angol	sz9	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	 77:12; 105:5; 143:5 (|| אֲשׂוֺחֵחַ הגיתי,) 1Chr 16:12; negatively, Isa 4	nem
-ISTENTISZT-001	lapon	H2142	angol	sz51	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 )	)	7:4, works of ׳י 77:12 (Kt, Qr Qal q. v. ), his righteousness 71:16, lov	nem
+ISTENTISZT-001	lapon	H2142	angol	sz51	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 )	)	7:4, works of י׳ 77:12 (Kt, Qr Qal q. v. ), his righteousness 71:16, lov	nem
 ISTENTISZT-001	lapon	H2142	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	ידֿכראל	—	jel, Vog^No. 62, szabeus tulajdonnévben ידֿכראל DHM^Epigr. Denkm. 43, de etió	nem
 ISTENTISZT-001	lapon	H2142	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	יִזְכָּרֿ	—	egyes szám יִזְכֹּר Hós 8:13 és máshol; יִזְכָּרֿ 2Sám 14:11; Péld 31:7; וַיִּז	nem
 ISTENTISZT-001	lapon	H2142	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶזְכָּרֿ	—	r); Ézs 43:25 (Zsolt 77:12 Qr l. lent), אֶזְכָּרֿ Jer 31:34, וָאֶזְכֹּר 2Móz 6:	nem
@@ -592,7 +584,7 @@ ISTENTISZT-001	lapon	H2142	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma 
 ISTENTISZT-001	lapon	H2142	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אלתֿשׁכח	—	kre, (1) hogy megbánja őket 5Móz 9:7 (+ אלתֿשׁכח, utána אתאֿשׁר bevezette mellé	nem
 ISTENTISZT-001	lapon	H2142	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אתאֿשׁר	—	egbánja őket 5Móz 9:7 (+ אלתֿשׁכח, utána אתאֿשׁר bevezette mellékmondat), másh	nem
 ISTENTISZT-001	lapon	H2142	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶליֿ	—	16 (utána לְ). d. emlékezetben maradni ׳אֶליֿ Zsolt 109:14 (|| אַל־תִּמָּ֑ח	nem
-ISTENTISZT-001	lapon	H2142	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלֿ	—	személy tárgyesete 1Móz 40:14 (E; utána אֶלֿ és a személy), ׳י, = segítség	nem
+ISTENTISZT-001	lapon	H2142	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלֿ	—	személy tárgyesete 1Móz 40:14 (E; utána אֶלֿ és a személy), י׳, = segítség	nem
 ISTENTISZT-001	lapon	H2142	angol	sz2	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	ידֿכראל	—	rial, Vog^No. 62, Sabean in proper name ידֿכראל DHM^Epigr. Denkm. 43, but Eth	nem
 ISTENTISZT-001	lapon	H2142	angol	sz3	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	יִזְכָּרֿ	—	sculine singular יִזְכֹּר Hosea 8:13 +; יִזְכָּרֿ 2Sam 14:11; Prov 31:7; וַיִּז	nem
 ISTENTISZT-001	lapon	H2142	angol	sz3	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶזְכָּרֿ	—	e); Isa 43:25 (Psa 77:12 Qr see infra), אֶזְכָּרֿ Jer 31:34, וָאֶזְכֹּר Exod 6:	nem
@@ -600,13 +592,13 @@ ISTENTISZT-001	lapon	H2142	angol	sz3	X4	X4: rafe (elveszett kötőjel nyoma lehe
 ISTENTISZT-001	lapon	H2142	angol	sz8	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אלתֿשׁכח	—	sins, (1) to repent of them Deut 9:7 (+ אלתֿשׁכח, followed by clause with אתאֿ	nem
 ISTENTISZT-001	lapon	H2142	angol	sz8	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אתאֿשׁר	—	9:7 (+ אלתֿשׁכח, followed by clause with אתאֿשׁר), elsewhere only Ezek., usual	nem
 ISTENTISZT-001	lapon	H2142	angol	sz43	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶליֿ	—	be remembered ׳אֶליֿ Psa 109:14 (|| אַל־תִּמָּ֑ח).	nem
-ISTENTISZT-001	lapon	H2142	angol	sz50	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלֿ	—	ive of person Gen 40:14 (E; followed by אֶלֿ person), ׳י, = call upon Isa 	nem
+ISTENTISZT-001	lapon	H2142	angol	sz50	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלֿ	—	ive of person Gen 40:14 (E; followed by אֶלֿ person), י׳, = call upon Isa 	nem
 ISTENTISZT-001	lapon	H2199	magyar	teljes	N3	N3: két-három betűs rövidítés, csak az olvasó szabálya — nincs tanú	׳אֶליֿ	אֶליֿ׳	7:13; 107:19; 142:6; Jóel 1:14; amelyet ׳אֶליֿ + בְּקוֺל גָּדוֺל követ Neh 9	nem
 ISTENTISZT-001	lapon	H2199	magyar	teljes	N3	N3: két-három betűs rövidítés, csak az olvasó szabálya — nincs tanú	׳ויז	ויז׳	וְּעוּ a || tagmondatban) 3 kihirdettet ׳ויז ויאמר Jón 3:7. 4 kiált valaki	nem
 ISTENTISZT-001	lapon	H2199	angol	sz6	N3	N3: két-három betűs rövidítés, csak az olvasó szabálya — nincs tanú	׳אֶליֿ	אֶליֿ׳	; 107:19; 142:6; Joel 1:14; followed by ׳אֶליֿ + בְּקוֺל גָּדוֺל Neh 9:4; + 	nem
 ISTENTISZT-001	lapon	H2199	angol	sz16	N3	N3: két-három betűs rövidítés, csak az olvasó szabálya — nincs tanú	׳ויז	ויז׳	have proclamation made ׳ויז ויאמר Jonah 3:7.	nem
 ISTENTISZT-001	lapon	H2199	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	זַעֲקְיֿ	—	tivus זְעַק Ez 21:17; nőnemű egyes szám זַעֲקְיֿ Ézs 14:31, vö. Jer 48:20 Kt; 	nem
-ISTENTISZT-001	lapon	H2199	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלֿ	—	, szükségben: a. Istenhez (׳י), amelyet אֶלֿ követ Bír 3:9, 15; 6:6-7, 10:	nem
+ISTENTISZT-001	lapon	H2199	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלֿ	—	, szükségben: a. Istenhez (י׳), amelyet אֶלֿ követ Bír 3:9, 15; 6:6-7, 10:	nem
 ISTENTISZT-001	lapon	H2199	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶליֿ	—	:13; 107:19; 142:6; Jóel 1:14; amelyet ׳אֶליֿ + בְּקוֺל גָּדוֺל követ Neh 9	nem
 ISTENTISZT-001	lapon	H2199	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלֿ	—	; Ézs 30:19. b. más istenekhez, amelyet אֶלֿ követ Bír 10:14; Jer 11:12; J	nem
 ISTENTISZT-001	lapon	H2199	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלֿ	—	11:12; Jón 1:5. c. a királyhoz, amelyet אֶלֿ követ 2Sám 19:29. d. abszolút	nem
@@ -614,7 +606,7 @@ ISTENTISZT-001	lapon	H2199	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma 
 ISTENTISZT-001	lapon	H2199	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	עַלֿ	—	z 21:17. e. valaki ellen kiált, amelyet עַלֿ követ Jób 31:38 ha földem ell	nem
 ISTENTISZT-001	lapon	H2199	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	הַזְעֶקֿ	—	-szor; יַזְעִיקוּ Jób 35:9; imperativus הַזְעֶקֿ 2Sám 20:4; infinitivus constr	nem
 ISTENTISZT-001	lapon	H2199	angol	sz3	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	זַעֲקְיֿ	—	ive זְעַק Ezek 21:17; feminine singular זַעֲקְיֿ Isa 14:31, compare Jer 48:20 	nem
-ISTENTISZT-001	lapon	H2199	angol	sz6	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלֿ	—	unto God (׳י), followed by אֶלֿ Judg 3:9, 15; 6:6-7, 10:10; 1	nem
+ISTENTISZT-001	lapon	H2199	angol	sz6	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלֿ	—	unto God (י׳), followed by אֶלֿ Judg 3:9, 15; 6:6-7, 10:10; 1	nem
 ISTENTISZT-001	lapon	H2199	angol	sz6	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶליֿ	—	 107:19; 142:6; Joel 1:14; followed by ׳אֶליֿ + בְּקוֺל גָּדוֺל Neh 9:4; + 	nem
 ISTENTISZT-001	lapon	H2199	angol	sz7	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלֿ	—	unto other gods, followed by אֶלֿ Judg 10:14; Jer 11:12; Jonah 	nem
 ISTENTISZT-001	lapon	H2199	angol	sz8	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלֿ	—	unto king, followed by אֶלֿ 2Sam 19:29.	nem
@@ -629,7 +621,7 @@ ISTENTISZT-001	lapon	H3068	angol	sz25	N3	N3: két-három betűs rövidítés, cs
 ISTENTISZT-001	lapon	H3068	magyar	sz25	N3	N3: két-három betűs rövidítés, csak az olvasó szabálya — nincs tanú	׳יו	יו׳	׳יו = ׳יְהוֺ	nem
 ISTENTISZT-001	lapon	H3068	magyar	teljes	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	יהוָֺה, (Qr מֵאדֹנָי לַאדֹנָי, בַּאדֹנָי,) nem az eredeti alakot adja. A	nem
 ISTENTISZT-001	lapon	H3068	magyar	teljes	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	portjában 39-szer használatos (l. אלהים) . Izráel Istenének neveként elő	nem
-ISTENTISZT-001	lapon	H3068	magyar	teljes	X7	X7: dupla vessző (a szavak közti vessző elcsúszott, vagy szó esett ki)	,,	,	t ׳י צְבָאוֺת י, ׳הַר stb., l. צָבָא הַר,, stb. Megjegyzés. — Bonk^ZAW 1	nem
+ISTENTISZT-001	lapon	H3068	magyar	teljes	X7	X7: dupla vessző (a szavak közti vessző elcsúszott, vagy szó esett ki)	,,	,	t י׳ צְבָאוֺת י, ׳הַר stb., l. צָבָא הַר,, stb. Megjegyzés. — Bonk^ZAW 1	nem
 ISTENTISZT-001	lapon	H3068	magyar	teljes	X7	X7: dupla vessző (a szavak közti vessző elcsúszott, vagy szó esett ki)	,,	,	יוֺאָשׁ, יוֺאֵל, יוֺאָחָז, יוֺאָח, יוֺאָב,, stb.	nem
 ISTENTISZT-001	lapon	H3068	angol	sz4	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	יהוָֺה, (Qr מֵאדֹנָי לַאדֹנָי, בַּאדֹנָי,), do not give the original for	nem
 ISTENTISZT-001	lapon	H3068	magyar	sz4	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	יהוָֺה, (Qr מֵאדֹנָי לַאדֹנָי, בַּאדֹנָי,), nem adják az eredeti alakot.	nem
@@ -637,8 +629,8 @@ ISTENTISZT-001	lapon	H3068	angol	sz6	X6	X6: szóköz más írásjel előtt (kies
 ISTENTISZT-001	lapon	H3068	angol	sz6	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	Psalm 42-83 it is used 39 t. (see אלהים) . It occurs as the name of Isra	nem
 ISTENTISZT-001	lapon	H3068	magyar	sz6	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 :	:	ztatta magát Mózesnek, és így magyarázza : אֶהְיֶה עִמָּ֑ךְ veled leszek	nem
 ISTENTISZT-001	lapon	H3068	magyar	sz6	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	 összesen 39-szer használatos (l. אלהים) . Előfordul Izráel Istenének ne	nem
-ISTENTISZT-001	lapon	H3068	angol	sz21	X7	X7: dupla vessző (a szavak közti vessző elcsúszott, vagy szó esett ki)	,,	,	 ׳י צְבָאוֺת י, ׳הַר etc., see צָבָא הַר,, etc.	nem
-ISTENTISZT-001	lapon	H3068	magyar	sz21	X7	X7: dupla vessző (a szavak közti vessző elcsúszott, vagy szó esett ki)	,,	,	t ׳י צְבָאוֺת י, ׳הַר stb., l. צָבָא הַר,, stb.	nem
+ISTENTISZT-001	lapon	H3068	angol	sz21	X7	X7: dupla vessző (a szavak közti vessző elcsúszott, vagy szó esett ki)	,,	,	 י׳ צְבָאוֺת י, ׳הַר etc., see צָבָא הַר,, etc.	nem
+ISTENTISZT-001	lapon	H3068	magyar	sz21	X7	X7: dupla vessző (a szavak közti vessző elcsúszott, vagy szó esett ki)	,,	,	t י׳ צְבָאוֺת י, ׳הַר stb., l. צָבָא הַר,, stb.	nem
 ISTENTISZT-001	lapon	H3068	angol	sz26	X7	X7: dupla vessző (a szavak közti vessző elcsúszott, vagy szó esett ki)	,,	,	יוֺאָשׁ, יוֺאֵל, יוֺאָחָז, יוֺאָח, יוֺאָב,, etc.	nem
 ISTENTISZT-001	lapon	H3068	magyar	sz26	X7	X7: dupla vessző (a szavak közti vessző elcsúszott, vagy szó esett ki)	,,	,	יוֺאָשׁ, יוֺאֵל, יוֺאָחָז, יוֺאָח, יוֺאָב,, stb.	nem
 ISTENTISZT-001	lapon	H3068	magyar	teljes	X5	X5: belső számláló („_79”); a lap egy részét ma törli	_305	—	ְהוָֺה ᵑ0^C518 (Qr אֲדֹנָי) vagy יֱהוִֺה_305 (Qr אֱלֹהִים) alak a יהוה אדנ	nem
@@ -685,12 +677,12 @@ ISTENTISZT-001	lapon	H3605	magyar	sz8	X6	X6: szóköz más írásjel előtt (kie
 ISTENTISZT-001	lapon	H3605	magyar	sz8	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	ָ כָּל־דָּבָר, Gal 2:16 οὐ δικαιωθήσεται . . . πᾶσα σάρξ, stb.) Rendszer	nem
 ISTENTISZT-001	lapon	H3605	magyar	sz8	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	כָּל־דָּבָר, Gal 2:16 οὐ δικαιωθήσεται . . . πᾶσα σάρξ, stb.) Rendszerin	nem
 ISTENTISZT-001	lapon	H3605	magyar	sz8	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	ּל־דָּבָר, Gal 2:16 οὐ δικαιωθήσεται . . . πᾶσα σάρξ, stb.) Rendszerint 	nem
-ISTENTISZT-001	lapon	H3605	angol	sz17	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	an 2:10 כל מלך לא שׁאל no king hath asked . . ., 2:35; 4:6; 6:5; 6:24; so	nem
-ISTENTISZT-001	lapon	H3605	angol	sz17	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	 2:10 כל מלך לא שׁאל no king hath asked . . ., 2:35; 4:6; 6:5; 6:24; so כ	nem
-ISTENTISZT-001	lapon	H3605	angol	sz17	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	:10 כל מלך לא שׁאל no king hath asked . . ., 2:35; 4:6; 6:5; 6:24; so כָּ	nem
-ISTENTISZT-001	lapon	H3605	magyar	sz17	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	0 כל מלך לא שׁאל egy király sem kérdezett . . ., 2:35; 4:6; 6:5; 6:24; íg	nem
-ISTENTISZT-001	lapon	H3605	magyar	sz17	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	כל מלך לא שׁאל egy király sem kérdezett . . ., 2:35; 4:6; 6:5; 6:24; így 	nem
-ISTENTISZT-001	lapon	H3605	magyar	sz17	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	 מלך לא שׁאל egy király sem kérdezett . . ., 2:35; 4:6; 6:5; 6:24; így כָ	nem
+ISTENTISZT-001	lapon	H3605	angol	sz17	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	:10 כל מלך ֗֗֗ לא שׁאל no king hath asked . . ., 2:35; 4:6; 6:5; 6:24; so	nem
+ISTENTISZT-001	lapon	H3605	angol	sz17	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	0 כל מלך ֗֗֗ לא שׁאל no king hath asked . . ., 2:35; 4:6; 6:5; 6:24; so כ	nem
+ISTENTISZT-001	lapon	H3605	angol	sz17	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	כל מלך ֗֗֗ לא שׁאל no king hath asked . . ., 2:35; 4:6; 6:5; 6:24; so כָּ	nem
+ISTENTISZT-001	lapon	H3605	magyar	sz17	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	 מלך ֗֗֗ לא שׁאל egy király sem kérdezett . . ., 2:35; 4:6; 6:5; 6:24; íg	nem
+ISTENTISZT-001	lapon	H3605	magyar	sz17	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	לך ֗֗֗ לא שׁאל egy király sem kérdezett . . ., 2:35; 4:6; 6:5; 6:24; így 	nem
+ISTENTISZT-001	lapon	H3605	magyar	sz17	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	 ֗֗֗ לא שׁאל egy király sem kérdezett . . ., 2:35; 4:6; 6:5; 6:24; így כָ	nem
 ISTENTISZT-001	lapon	H3605	angol	sz18	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	;)	)	a 5:7 שְׁלָמָא כֹלָּא all peace (K^§ 83 d;) compare in Hebrew כֻּלּוּ etc	nem
 ISTENTISZT-001	lapon	H3605	angol	sz18	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 :	:	in Hebrew כֻּלּוּ etc., after their noun : Biblical Hebrew 1d a). — For 	nem
 ISTENTISZT-001	lapon	H3605	magyar	sz18	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	;)	)	שְׁלָמָא כֹלָּא teljes békesség (K^§ 83 d;) vö. héberben כֻּלּוּ stb., fő	nem
@@ -747,14 +739,14 @@ ISTENTISZT-001	lapon	H3947	magyar	sz29	X4	X4: rafe (elveszett kötőjel nyoma le
 ISTENTISZT-001	lapon	H3947	angol	sz30	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	לְֻקָֿחָהֿ	—	 לֻקַּח Gen 3:23 +, 3 feminine singular לְֻקָֿחָהֿ 2:23, 2masculine singular לֻק	nem
 ISTENTISZT-001	lapon	H3947	magyar	sz30	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	לְֻקָֿחָהֿ	—	ֻקַּח 1Móz 3:23 +, 3. nőnemű egyes szám לְֻקָֿחָהֿ 2:23, 2. hímnemű egyes szám ל	nem
 ISTENTISZT-001	lapon	H4196	magyar	teljes	X5	X5: belső számláló („_79”); a lap egy részét ma törli	_401	—	H4196. mizbeach מִזְבֵּחַ_401 hímnemű főnév^Józs 22:10 oltá	nem
-ISTENTISZT-001	lapon	H4196	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	מדֿבח	—	vágás helye, áradat vájta árok, szabeus מדֿבח DHM^Epigr. Denkm. 24); ׳מ sta	nem
+ISTENTISZT-001	lapon	H4196	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	מדֿבח	—	vágás helye, áradat vájta árok, szabeus מדֿבח DHM^Epigr. Denkm. 24); מ׳ sta	nem
 ISTENTISZT-001	lapon	H4196	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	וַיַּצֶּבֿ	—	utána עַל־מְכוֺנֹתָו֯); שִׂים Jer 11:13; וַיַּצֶּבֿ 1Móz 33:20 (de vö. 1); 4Móz 2	nem
-ISTENTISZT-001	lapon	H4196	angol	sz2	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	מדֿבח	—	aughter, trench made by torrent, Sabean מדֿבח DHM^Epigr. Denkm. 24); ׳מ abs	nem
+ISTENTISZT-001	lapon	H4196	angol	sz2	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	מדֿבח	—	aughter, trench made by torrent, Sabean מדֿבח DHM^Epigr. Denkm. 24); מ׳ abs	nem
 ISTENTISZT-001	lapon	H4196	angol	sz16	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	וַיַּצֶּבֿ	—	ed by עַל־מְכוֺנֹתָו֯); שִׂים Jer 11:13; וַיַּצֶּבֿ Gen 33:20 (but compare	nem
 ISTENTISZT-001	lapon	H4672	magyar	teljes	N1	N1: egybetűs rövidítés, mindkét szabály szerint — nincs tanú	׳ח	ח׳	od (vö. fent I. חַיָּה Che^Comm.; a ידך ׳ח,, más értelmezéseit l. Ew Di 	nem
 ISTENTISZT-001	lapon	H4672	magyar	teljes	N3	N3: két-három betűs rövidítés, csak az olvasó szabálya — nincs tanú	׳חֵן	חֵן׳	:2, 10, 13; Eszt 5:8; 7:3; ׳מ פ לִפְנֵי ׳חֵן 8:5; שָׁלָוֺם כְּמוֺצֵאת בְעֵי	nem
-ISTENTISZT-001	lapon	H4672	angol	sz5	N3	N3: két-három betűs rövidítés, csak az olvasó szabálya — nincs tanú	׳חֵן	חֵן׳	2:2, 10, 13; Est 5:8; 7:3; ׳מ פ לִפְנֵי ׳חֵן 8:5; אָז הָיִתִי בְעֵינָיו כְ	nem
-ISTENTISZT-001	lapon	H4672	magyar	sz5	N3	N3: két-három betűs rövidítés, csak az olvasó szabálya — nincs tanú	׳חֵן	חֵן׳	:2, 10, 13; Eszt 5:8; 7:3; ׳מ פ לִפְנֵי ׳חֵן 8:5; אָז הָיִתִי בְעֵינָיו כְ	nem
+ISTENTISZT-001	lapon	H4672	angol	sz5	N3	N3: két-három betűs rövidítés, csak az olvasó szabálya — nincs tanú	׳חֵן	חֵן׳	2:2, 10, 13; Est 5:8; 7:3; ׳מ פ לִפְנֵי ׳חֵן 8:5; אָז הָיִיתִי בְעֵינָיו כ	nem
+ISTENTISZT-001	lapon	H4672	magyar	sz5	N3	N3: két-három betűs rövidítés, csak az olvasó szabálya — nincs tanú	׳חֵן	חֵן׳	:2, 10, 13; Eszt 5:8; 7:3; ׳מ פ לִפְנֵי ׳חֵן 8:5; אָז הָיִיתִי בְעֵינָיו כ	nem
 ISTENTISZT-001	lapon	H4672	angol	sz22	N1	N1: egybetűs rövidítés, mindkét szabály szerint — nincs tanú	׳ח	ח׳	Comm.; for other interpretations of ידך ׳ח,, see Ew Di Du Che^Hpt); וּמָ	nem
 ISTENTISZT-001	lapon	H4672	magyar	sz22	N1	N1: egybetűs rövidítés, mindkét szabály szerint — nincs tanú	׳ח	ח׳	át (vö. I. חַיָּה fent Che^Comm.; a ידך ׳ח,, más magyarázataira l. Ew Di	nem
 ISTENTISZT-001	lapon	H4672	magyar	teljes	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 :	:	tus מֹצְאוֺת Józs 2:23 stb.; — 1 találni : a. keresett dolgot, a dolog t	nem
@@ -800,10 +792,10 @@ ISTENTISZT-001	lapon	H6030	magyar	teljes	X6	X6: szóköz más írásjel előtt (
 ISTENTISZT-001	lapon	H6030	angol	sz10	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	 14 (P), 41:16; 42:22 (E), Josh 1:16 (D) .	nem
 ISTENTISZT-001	lapon	H6030	angol	sz12	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 :	:	occasion, speak in view of circumstances : 1Sam 9:17 (accusative of pers	nem
 ISTENTISZT-001	lapon	H6030	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלֿ	—	), 19:8 (E), Jób 4:1; 6:1 stb.; + אָמַר אֶלֿ 1Móz 27:39 összesen 16-szor; 	nem
-ISTENTISZT-001	lapon	H6030	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלֿ	—	int szüretkor Jer 25:30 (׳י az alany; + אֶלֿ a személyre), támadáskor 51:1	nem
+ISTENTISZT-001	lapon	H6030	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלֿ	—	int szüretkor Jer 25:30 (י׳ az alany; + אֶלֿ a személyre), támadáskor 51:1	nem
 ISTENTISZT-001	lapon	H6030	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	עַלֿ	—	 אֶלֿ a személyre), támadáskor 51:14 (+ עַלֿ a személyre); (חֲלוּשָׁה) קוֺל	nem
 ISTENTISZT-001	lapon	H6030	angol	sz10	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלֿ	—	), 19:8 (E), Job 4:1; 6:1 etc.; + אָמַר אֶלֿ Gen 27:39 16t.; + ׳א לְ 27:37	nem
-ISTENTISZT-001	lapon	H6030	angol	sz22	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלֿ	—	 as in vintage Jer 25:30 (׳י subject; + אֶלֿ person), in attack 51:14 (+ ע	nem
+ISTENTISZT-001	lapon	H6030	angol	sz22	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלֿ	—	 as in vintage Jer 25:30 (י׳ subject; + אֶלֿ person), in attack 51:14 (+ ע	nem
 ISTENTISZT-001	lapon	H6030	angol	sz22	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	עַלֿ	—	ect; + אֶלֿ person), in attack 51:14 (+ עַלֿ person); (חֲלוּשָׁה) קוֺל עֲנו	nem
 ISTENTISZT-001	lapon	H6213	magyar	teljes	N2	N2: a megelőző rövid szó rövidítőjele — nincs tanú	בּ ׳	בּ׳ 	:4 (hamis isteneken); jó értelemben, ׳ע בּ ׳חֲסָדִים Neh 13:14. (6) a ׳י-r	nem
 ISTENTISZT-001	lapon	H6213	magyar	teljes	N3	N3: két-három betűs rövidítés, csak az olvasó szabálya — nincs tanú	׳לי	לי׳	3Móz 9:22; Ez 45:17; 46:2 és máshol; és ׳לי: ׳י-nak 3Móz 17:9 és máshol; 	nem
@@ -849,7 +841,7 @@ ISTENTISZT-001	lapon	H7311	angol	sz2	X6	X6: szóköz más írásjel előtt (kies
 ISTENTISZT-001	lapon	H7311	angol	sz36	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	) I will raise myself (+ אֶנָּשֵׂא אָקוּם,).	nem
 ISTENTISZT-001	lapon	H7311	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	עַלֿ	—	olt 21:14; 46:11 (a versben kétszer), + עַלֿ(הַ)שָּׁמַיִם 57:6; Zsolt 57:1	nem
 ISTENTISZT-001	lapon	H7311	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶליֿ	—	ezet 2Móz 17:11 (E), 4Móz 20:11 (P), + ׳אֶליֿ (mindkettőben) 1Móz 14:22 vö.	nem
-ISTENTISZT-001	lapon	H7311	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶליֿ	—	:9 (így olvasandó, l. Qal 2 b); arcot, ׳אֶליֿ Ezsd 9:6; más kezét, alanya ׳	nem
+ISTENTISZT-001	lapon	H7311	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶליֿ	—	:9 (így olvasandó, l. Qal 2 b); arcot, ׳אֶליֿ Ezsd 9:6; más kezét, alanya י	nem
 ISTENTISZT-001	lapon	H7311	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	בֵּיתאֿ	—	ogról), 4Móz 18:28; 18:29 (mind P); ׳ת ׳בֵּיתאֿ Ezsd 8:25. b. a dolog tárgyes	nem
 ISTENTISZT-001	lapon	H7311	angol	sz9	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	עַלֿ	—	 Psalm 21:14; 46:11 (twice in verse), + עַלֿ(הַ)שָּׁמַיִם 57:6; Psalm 57:1	nem
 ISTENTISZT-001	lapon	H7311	angol	sz23	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶליֿ	—	 hand Exod 17:11 (E), Num 20:11 (P), + ׳אֶליֿ (in both) Gen 14:22 compare (	nem
@@ -934,8 +926,8 @@ TEREMT-001	gerinc	H8415	angol	sz5	N3	N3: két-három betűs rövidítés, csak a
 TEREMT-001	gerinc	H8415	magyar	teljes	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	וצאים 5Móz 8:7 ( + מַיִם נַחֲלֵי עֲיָנֹת,). — A Zsolt 42:8-hoz l. 2. 5. 	nem
 TEREMT-001	gerinc	H8415	angol	sz8	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	 ובהר Deut 8:7 ( + מַיִם נַחֲלֵי עֲיָנֹת,). — On Psa 42:8 see	nem
 TEREMT-001	gerinc	H8415	magyar	sz8	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	 ובהר 5Móz 8:7 ( + מַיִם נַחֲלֵי עֲיָנֹת,). — A Zsolt 42:8-hoz l.	nem
-TEREMT-001	gerinc	H8415	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלתֿ	—	agában Jób 41:24; átvitt értelemben ׳ת ׳אֶלתֿ קוֺרַא Zsolt 42:8 (|| גַּלִּי	nem
-TEREMT-001	gerinc	H8415	angol	sz5	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלתֿ	—	h 2:6; alonE Job 41:24; figurative, ׳ת ׳אֶלתֿ קוֺרַא Psa 42:8 (|| גַּלִּים 	nem
+TEREMT-001	gerinc	H8415	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלתֿ	—	agában Jób 41:24; átvitt értelemben ת׳ ׳אֶלתֿ קוֺרַא Zsolt 42:8 (|| גַּלִּי	nem
+TEREMT-001	gerinc	H8415	angol	sz5	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	אֶלתֿ	—	h 2:6; alonE Job 41:24; figurative, ת׳ ׳אֶלתֿ קוֺרַא Psa 42:8 (|| גַּלִּים 	nem
 TEREMT-001	gerinc	H8415	—	sz10	ki23_7_nyitva	átcsúszott utaló: a szerkesztő: „Maradjon elrejtve”				nem
 TEREMT-001	gerinc	H8415	—	sz11	ki23_7_nyitva	átcsúszott utaló: a szerkesztő: „Maradjon elrejtve”				nem
 ANTROP-001	gerinc	H2416	magyar	teljes	N1	N1: egybetűs rövidítés, mindkét szabály szerint — nincs tanú	׳חַ	חַ׳	6; 17:55; 2Sám 14:19; ׳י נַפְשְׁךָ וְחֵי ׳חַ amint Jahve él, és amint a le	nem
@@ -983,9 +975,9 @@ ANTROP-001	lapon	H3824	angol	sz15	N3	N3: két-három betűs rövidítés, csak a
 ANTROP-001	lapon	H3824	magyar	teljes	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 ,	,	let van (az ő) értelmükben Préd 9:3 (?); ,וַתִּגְנֹב לְבָבִי és elloptad	nem
 ANTROP-001	lapon	H3824	angol	sz8	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 ,	,	madness is in (their) mind Eccl 9:3 (?); ,וַתִּגְנֹב לְבָבִי and thou di	nem
 ANTROP-001	lapon	H3824	magyar	teljes	X5	X5: belső számláló („_79”); a lap egy részét ma törli	_251	—	H3824. lebab לֵבָב_251 hímnemű főnév^Zsolt 104:15 be	nem
-ANTROP-001	lapon	H3824	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	תָּסלֿ	—	ל יָשָׁר 2Kir 10:15 (a versben 3-szor); ׳תָּסלֿ a szív feddhetetlensége 1Móz 	nem
+ANTROP-001	lapon	H3824	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	תָּסלֿ	—	׳ יָשָׁר 2Kir 10:15 (a versben 3-szor); ׳תָּסלֿ a szív feddhetetlensége 1Móz 	nem
 ANTROP-001	lapon	H3824	magyar	teljes	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	בַּרלֿ	—	 12:39; 29:19; 2Krón 16:9; 19:9; 25:2; ׳בַּרלֿ tiszta szívű Zsolt 24:4; בָּר	nem
-ANTROP-001	lapon	H3824	angol	sz15	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	תָּסלֿ	—	; ׳ל יָשָׁר 2Kin 10:15 (3 t. in verse); ׳תָּסלֿ integrity of heart Gen 20:5-6	nem
+ANTROP-001	lapon	H3824	angol	sz15	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	תָּסלֿ	—	; ל׳ יָשָׁר 2Kin 10:15 (3 t. in verse); ׳תָּסלֿ integrity of heart Gen 20:5-6	nem
 ANTROP-001	lapon	H3824	angol	sz15	X4	X4: rafe (elveszett kötőjel nyoma lehet); a lap ma törli	בַּרלֿ	—	r 12:39; 29:19; 2Chr 16:9; 19:9; 25:2; ׳בַּרלֿ pure in heart Psa 24:4; בָּרֵ	nem
 ANTROP-001	lapon	H5397	angol	sz6	X11	X11: két rövidített szó, két elcsúszott jel (G1)	׳נ	נ׳	spirit of man, || י ׳נֵר ׳נ אָדָם רוּחַ, Prov 20:27 the s	nem
 ANTROP-001	lapon	H5397	magyar	sz6	X11	X11: két rövidített szó, két elcsúszott jel (G1)	׳נ	נ׳	4 az ember szelleme, || י ׳נֵר ׳נ אָדָם רוּחַ, Péld 20:27 az em	nem
@@ -1006,15 +998,15 @@ ANTROP-001	lapon	H7307	magyar	teljes	X11	X11: két rövidített szó, két elcs�
 ANTROP-001	lapon	H7307	angol	sz41	N1	N1: egybetűs rövidítés, mindkét szabály szerint — nincs tanú	׳א	א׳	other narrative) = ׳ר ׳י רָעָה 19:9; ׳ר ׳א 16:23 = רוּחַ הָרָעָה 16:23, 	nem
 ANTROP-001	lapon	H7307	angol	sz41	X11	X11: két rövidített szó, két elcsúszott jel (G1)	׳י	י׳	׳ א׳ רָעָה 18:10 (other narrative) = ׳ר ׳י רָעָה 19:9; ׳ר ׳א 16:23 = רוּ	nem
 ANTROP-001	lapon	H7307	angol	sz46	X11	X11: két rövidített szó, két elcsúszott jel (G1)	׳י	י׳	 Shekina: ׳ר קָדְשׁוֺ Isa 63:10-11, = ׳ר ׳י 63:14 (= מַלְאַךְ פָּנָיו 63:	nem
-ANTROP-001	lapon	H7307	magyar	teljes	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	geri szél (nyugati szél) 2Móz 10:19 (J); . ׳ר הַיּוֺם nappali szél, esti	nem
+ANTROP-001	lapon	H7307	magyar	teljes	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	geri szél (nyugati szél) 2Móz 10:19 (J); . ר׳ הַיּוֺם nappali szél, esti	nem
 ANTROP-001	lapon	H7307	magyar	teljes	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	 11:15 (olv. בְּעֹצֶם ר׳, l. עֹצֶם עֲיָם,) stb.; a szél megszemélyesítve	nem
 ANTROP-001	lapon	H7307	magyar	teljes	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	iatt vált hitelét vesztetté, l. נבא נביא,): a. mint a prófétálás eksztat	nem
-ANTROP-001	lapon	H7307	magyar	teljes	X7	X7: dupla vessző (a szavak közti vessző elcsúszott, vagy szó esett ki)	,,	,	 (1) a מְלָכִים מוֺשִׁיעִים-nak, שֹׁפְטִים,, az ősi Izráelben: ׳י על רוּחַ	nem
+ANTROP-001	lapon	H7307	magyar	teljes	X7	X7: dupla vessző (a szavak közti vessző elcsúszott, vagy szó esett ki)	,,	,	 (1) a מְלָכִים מוֺשִׁיעִים-nak, שֹׁפְטִים,, az ősi Izráelben: י׳ על רוּחַ	nem
 ANTROP-001	lapon	H7307	magyar	teljes	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	 gyöke; l. bibliai héber ua., רֵיחַ רוּח,).	nem
-ANTROP-001	lapon	H7307	angol	sz10	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	יָם sea wind (west wind) Exod 10:19 (J); . ׳ר הַיּוֺם day wind, evening 	nem
+ANTROP-001	lapon	H7307	angol	sz10	X6	X6: szóköz más írásjel előtt (kiesett szó helye vagy hármaspont lehet)	 .	.	יָם sea wind (west wind) Exod 10:19 (J); . ר׳ הַיּוֺם day wind, evening 	nem
 ANTROP-001	lapon	H7307	angol	sz11	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	11:15 (read בְּעֹצֶם ר׳, see עֹצֶם עֲיָם,), etc; wind personified: כַּנְ	nem
 ANTROP-001	lapon	H7307	angol	sz40	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	om abuse by false prophets, see נבא נביא,):	nem
-ANTROP-001	lapon	H7307	angol	sz43	X7	X7: dupla vessző (a szavak közti vessző elcsúszott, vagy szó esett ki)	,,	,	er: (1) to מְלָכִים מוֺשִׁיעִים, שֹׁפְטִים,, of ancient Israel: ׳י על רוּח	nem
+ANTROP-001	lapon	H7307	angol	sz43	X7	X7: dupla vessző (a szavak közti vessző elcsúszott, vagy szó esett ki)	,,	,	er: (1) to מְלָכִים מוֺשִׁיעִים, שֹׁפְטִים,, of ancient Israel: י׳ על רוּח	nem
 ANTROP-001	lapon	H7307	angol	sz47	X9	X9: írásjel a záró zárójel előtt (elcsúszott vessző vagy kiesett szó)	,)	)	ing; see Biblical Hebrew id., רֵיחַ רוּח,).	nem
 ANTROP-001	lapon	H7307	magyar	teljes	X5	X5: belső számláló („_79”); a lap egy részét ma törli	_378	—	H7307. ruach רוּחַ_378 nőnemű főnév^1Móz 41:8 (ritká	nem
 ANTROP-001	lapon	H7307	angol	sz15	átváltás nyitott (nem friss)	vers_feloldas=atkulcsolt_f85; MT Préd 2:26	, 26	Préd 2:26		nem

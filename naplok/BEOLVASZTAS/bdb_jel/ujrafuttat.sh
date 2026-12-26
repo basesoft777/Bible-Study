@@ -99,6 +99,8 @@ python "$W/elavult_b78.py" --gyoker "$FA" --ir; ment "$FA" "elavult B78-sorok"
 # a H6307 visszavonasa a KI23.18 kodag hash-koveteset keri
 grep -q HASH_VISSZA "$FA/$BEOLV" || { echo "HIBA: a masolatban nincs a KI23.18 kodag"; exit 2; }
 H6307_UTOMERES_NELKUL=1 bash "$W/h6307.sh" "$FA" | tee "$M/h6307.log"; ment "$FA" "H6307 visszavonas"
+# minden iras utan sajat commitban a szarmaztatott tablak: a kovetkezo lanc alap-commitja csak igy renderelheto (negy szam)
+illeszt h6307; ment "$FA" "H6307: szarmaztatott tablak"
 # a KI23.7 elotti allapot ket szovegtablaja (az X11 ezen is eldol)
 mkdir -p "$M/eredeti/adat"
 for t in bdb_szakaszok forditasok; do git -C "$FA" show "HEAD:adat/$t.tsv" > "$M/eredeti/adat/$t.tsv"; done
@@ -112,9 +114,8 @@ for par in "ki23_7 ki23_7_kivetelek.tsv" "ki23_7h h0423_szorend.tsv"; do
   [ "$(grep -vc '^#' "$W/csere/$2")" -gt 1 ] || { echo "$2: ures, kimarad"; continue; }
   beir "$W/csere/$2" "$1"
   ment "$FA" "$1"          # a kovetkezo lanc alapja csak commitolt naplo lehet
+  illeszt "$1"; ment "$FA" "$1: szarmaztatott tablak"
 done
-illeszt kivetelek
-ment "$FA" "kivetelek"
 megall 4
 
 lep 5. "roviditojelek: meres, lista"
@@ -132,9 +133,12 @@ folt "$FA" alaki_tablak
 folt "$FA" egyes_jel
 ment "$FA" "rovidites_jel mintak es iteletek"
 python "$W/jel_csere.py" --gyoker "$FA" --alap "$ALAP_COMMIT" | tee "$M/jel_csere.log"
+[ "$W" = "$FA/$REL" ] || cp "$W"/csere/rovidites_{jel,nyitva}.tsv "$FA/$REL/csere/"     # a lap_nevsor.py innen olvassa
 lep 5b. roviditojelek: beiras
 beir "$W/csere/rovidites_jel.tsv" ki23_7j
 illeszt jelek
+# a H0558/2 javitosoranak hibas es javitott alakja is hordozza az athelyezett jelet (kulonben a lapgen megall)
+folt "$FA" h0558_javitosor
 ment "$FA" "rovidites_jel beirva"
 
 lep 6. kiesesjelek: lista a jelek utani allapoton
