@@ -1,6 +1,6 @@
 # F241 — irányítás: a generátor gazdáinak szóló döntések és a gazdák nyitott kérdései
 
-**Integrátor:** local_45c2a5b0-df3d-4675-b1f0-9caa19fb62df (kapitány, átvette 2026-12-24 22:52; előd: local_10db0af6). A VPS-ről küldött üzenet a helyi integrátorhoz nem ér át: a kérdés a lenti táblán át megy (`F241-K<n>`, `var`).
+**Integrátor:** local_9f35317b-c7de-4dea-8221-9d84398935d4 (kapitány, átvette 2026-12-26 14:10; előd: local_647ca963). A VPS-ről küldött üzenet a helyi integrátorhoz nem ér át: a kérdés a lenti táblán át megy (`F241-K<n>`, `var`).
 
 *A koordináció közös magja (DT1063; a szerkesztő, 2026-12-06: „Igen, a közös mag”). Szabály: `MUNKAMENET.md` „Az integrátor munkarendje”, „Koordináció”. Ez a fájl váltja a repón kívüli döntésfájlt (`INTEGRATOR_DONTESEK_218c.md`) és annak VPS-re másolt példányát (`~/jegyzetek/`); a lezárt Z16-szakaszok nem kerültek át, a Z16 bent van (PR #1029, tervtábla 241 Z16 `kesz`).*
 
@@ -836,6 +836,7 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Érinti:** KI23.7.
 
 ### D98 — a kiadás előtti nulla-mérce négy lapra szól (a szerkesztő, 2026-12-24)
+- *Módosítja: D112 (két lap).*
 - **Döntés** (szó szerint, diktált szöveg: „Mivel a teremtenés Anthropon valójában már kevés hibát mértünk, ezért szerintem nem szűkíteni kellene, hanem kiterjeszteni a 4 lapra a mércét.”). A mérce a HAMART-001, az ISTENTISZT-001, a TEREMT-001 és az ANTROP-001 lapon 0 (vagy igazolt kivétel).
 - **Alap:** a 2026-12-22-i mérés: 35, 25, 5 és 1 találat; a TEREMT-001 és az ANTROP-001 találatai mind az L11 okból.
 - **Hatása:** a lapmérő kapu (`eszkozok/lap_hibaszam.py`) ma csak a két kiadandó lapon követel nullát; a kiterjesztése a KI26.1 dolga. A két lap kiadása változatlan; a TEREMT-001 és az ANTROP-001 kiadásáról a döntés nem szól.
@@ -929,3 +930,11 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **A menet része:** a közös szótári beírás előtt a listák próbamásolatán készült lapokat olvasni kell; az olvasás a B lista (KI23.4) új fejére vár.
 - **Tervtábla:** a KI23.3 sorában (az első közös beírás).
 - **Érinti:** KI23.3, KI23.4, KI23.5, KI23.7.
+
+### D112 — a kiadás előtti nulla-mérce két lapra szól (a szerkesztő, 2026-12-26)
+- **Döntés** (szó szerint: „Igen, két lapra”; a kapitány kérdése: „Szűkítsük a kiadás előtti nullahiba-mércét a két kiadandó lapra?”). A mérce a HAMART-001 és az ISTENTISZT-001 lapon 0 (vagy igazolt kivétel); a TEREMT-001 és az ANTROP-001 a saját cikktervében (239, 297) javul.
+- **Alap:** a szerkesztő kérdése a csúszásról; a tervtábla szerint 2026-12-23 és 12-26 között 4 KI-task zárult és 13 új jött (19 → 28 nyitott). A D98 mérése: a TEREMT-001-en 5, az ANTROP-001-en 1 találat volt, a két kiadandó lapon 35 és 25; a szűkítés haszna ezért főleg a kapubővítés (KI26.1) és a két lap visszakövetésének elmaradása.
+- **Listazárás (kapitányi döntés, DT920):** a három szótári lista a most futó ellenőrzés után csak hamis vagy a mainél rosszabb szöveg miatt változik; minden más lelet a kiadás utánra, név szerint.
+- **Hatása:** a lapmérő kapu (`eszkozok/lap_hibaszam.py`) mai két lapja marad, kódváltozás nincs.
+- **Érinti:** KI16.6, KI16.9, KI22.7, KI24.1, KI24.2, KI25.1, KI26.1, KI26.3; módosítja: D98.
+
