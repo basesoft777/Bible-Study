@@ -6,6 +6,7 @@
     python naplok/BEOLVASZTAS/foproba/foproba.py fejek    --munka MAPPA           a rögzített fejek, a kódcommitok, a listák ellenőrzése; nem ír
     python naplok/BEOLVASZTAS/foproba/foproba.py lepes L  --munka MAPPA [--meddig FÁZIS]   az L lépés következő fázisaitól folytatja
     python naplok/BEOLVASZTAS/foproba/foproba.py vissza   --munka MAPPA           a félbemaradt fázis nyomának visszavétele
+    python naplok/BEOLVASZTAS/foproba/foproba.py olvaso   --munka MAPPA --lapok LAPMAPPA   indítható-e az olvasás (OLVASAS.md 1. pont)
 
 Lépések: elo, a, b, c, jel, adatok, jeloles, proza. Fázisok lépésenként, kötött sorrendben:
   bemenet  tiszta fa, az ág neve, a fej = az utoljára rögzített fej, az előző lépés sha256-jegyzéke, a listák blobja = a rögzített fejé
@@ -157,6 +158,14 @@ class Futas:
             if uj:
                 f.write('lepes\tfazis\tfej\tmp\tido\n')
             f.write('%s\t%s\t%s\t%.0f\t%s\n' % (lepes, fazis, self.fej(), mp, time.strftime('%Y-%m-%dT%H:%M:%S')))
+
+    def csak_beallitas(self, fej):
+        """Igaz, ha a rögzített fej óta csak e mappa kézi fájljai (jóváhagyás, vezérszkript) változtak, commitolva; a gépi
+        jegyzék és eredmény nem."""
+        if self.git('merge-base', '--is-ancestor', fej, 'HEAD', hiba=False) is None:
+            return False
+        utak = [x for x in self.git('diff', '--name-only', '--no-renames', fej, 'HEAD').split('\n') if x]
+        return bool(utak) and all(x.startswith(REL + '/') and not x.startswith((REL + '/jegyzek/', REL + '/eredmeny/')) for x in utak)
 
     # ---------------------------------------------------------------- közös ellenőrzések
     def lista_blobok(self, lepes):
@@ -526,9 +535,9 @@ class Futas:
             rossz += ['%s: %s %s: %s' % (lanc, r['fajl'], r['kulcs'], r['megjegyzes']) for r in s if r['itelet'] == 'hiba']
         return hiany, rossz
 
-    def minoseg_rogzit(self):
+    def minoseg_rogzit(self, elfogadassal=True):
         """`rogzit` csak a jóváhagyott párokkal: minden mérce fut, és bármely meg nem nevezett bukás megállít."""
-        parok = [r for r in tsv(itt('elfogadas.tsv')) if r['lepes'] == self.lepes]
+        parok = [r for r in tsv(itt('elfogadas.tsv')) if r['lepes'] == self.lepes and elfogadassal]
         nincs = [r['par'] for r in parok if r['jovahagyta'] in ('', '-')]
         if nincs and not self.a.proba:
             raise Allj('a kapitány jóváhagyása hiányzik (elfogadas.tsv, `jovahagyta`): %s' % ', '.join(nincs))
@@ -541,7 +550,7 @@ class Futas:
 
     def minoseg(self):
         if self.lepes == 'elo':
-            self.minoseg_rogzit()           # a naplómappák utáni alap: a beírandó listák így nem számítanak naplónak
+            self.minoseg_rogzit(False)      # a naplómappák utáni alap: a beírandó listák így nem számítanak naplónak
             self.commit('F241-KI23.26: a minőségőr alapja a szálak naplómappái után, elfogadás nélkül')
             return 0
         if self.lepes == 'proza':
@@ -631,8 +640,7 @@ def lepes(f, l, meddig):
         raise Allj('az előző lépés (%s) nincs lezárva' % LEPESEK[i - 1])
     if any(LEPESEK.index(r['lepes']) > i for r in a):
         raise Allj('egy későbbi lépés már elindult')
-    if a and f.fej() != a[-1]['fej'] and not (l == 'proza' and 'bemenet' in kesz and 'iras' not in kesz) \
-            and not ('minta' in kesz and 'minoseg' not in kesz):
+    if a and f.fej() != a[-1]['fej'] and not f.csak_beallitas(a[-1]['fej']) and not (l == 'proza' and 'bemenet' in kesz and 'iras' not in kesz):
         raise Allj('a fa feje (%s) nem az utoljára rögzített (%s): a megállt fázis nyoma, `vissza` kell' % (f.fej()[:9], a[-1]['fej'][:9]))
     f.lepes = l
     for fz in FAZISOK:
@@ -683,12 +691,50 @@ def vissza(f):
     print('visszavéve: %s (%s / %s); a megállt állapot commitjai: %s' % (cel[:9], a[-1]['lepes'], a[-1]['fazis'], ment))
 
 
+LAPOK = ('HAMART-001', 'ISTENTISZT-001', 'TEREMT-001', 'ANTROP-001')
+# a lapgenerálás után csak mérési és naplófájl változhat; minden más a lapot elavulttá teszi
+MERES_UTAN = re.compile(r'^(naplok/(BEOLVASZTAS/foproba|KI16_meres|K54_meres)/|adat/(lap_hibaszam|szamlalo_meresek|hibaokok|hibaok_kivetel)\.tsv$)')
+
+
+def olvaso(f, mappa):
+    """D116: olvasó csak végleges lapon. Minden lépés lezárva, a rögzített fejek állnak, a lapok a mai fából készültek."""
+    fejek(f)
+    f.tiszta()
+    a = f.allapot()
+    hiany = [l for l in LEPESEK if not any(r['lepes'] == l and r['fazis'] == 'zaras' for r in a)]
+    if hiany:
+        raise Allj('nem végleges lap: nincs lezárva: %s' % ', '.join(hiany))
+    for l in LEPESEK:                   # minden fájl az utolsó, őt író lépés jegyzékével mérve
+        for r in tsv(itt('jegyzek/%s.tsv' % l)):
+            if not any(r['ut'] == x['ut'] for k in LEPESEK[LEPESEK.index(l) + 1:] for x in tsv(itt('jegyzek/%s.tsv' % k))):
+                van = os.path.join(GY, r['ut'])
+                if (sha256(van) if os.path.exists(van) else 'törölve') != r['sha256'] and not MERES_UTAN.match(r['ut']):
+                    raise Allj('a(z) %s lépés óta változott: %s' % (l, r['ut']))
+    with open(os.path.join(mappa, 'FEJ'), encoding='utf-8') as g:
+        lapfej = g.read().strip()
+    if f.git('merge-base', '--is-ancestor', lapfej, 'HEAD', hiba=False) is None:
+        raise Allj('a lapok feje (%s) nem a főpróba-ág commitja' % lapfej[:9])
+    if f.git('merge-base', '--is-ancestor', a[-1]['fej'], lapfej, hiba=False) is None:
+        raise Allj('a lapok az utolsó lezárt lépés (%s) előtt készültek: %s' % (a[-1]['fej'][:9], lapfej[:9]))
+    mas = [x for x in f.git('diff', '--name-only', '--no-renames', lapfej, 'HEAD').split('\n') if x and not MERES_UTAN.match(x)]
+    if mas:
+        raise Allj('a lapok generálása óta a fa változott: %s' % ', '.join(mas[:8]))
+    mert = {r['lap']: (r['lap_sha256'], r['fej']) for r in tsv(os.path.join(GY, 'adat/lap_hibaszam.tsv'))}
+    for l in LAPOK:
+        h = sha256(os.path.join(mappa, 'lexikon', l + '_TUDOMANYOS.md'))
+        if mert.get(l) != (h, lapfej):
+            raise Allj('a(z) %s lap nem az, amelynek a hibaszáma az adat/lap_hibaszam.tsv-ben áll' % l)
+        print('%-15s %s' % (l, h))
+    print('OLVASÁS INDÍTHATÓ: lapfej=%s, főpróba-fej=%s, ts=%s' % (lapfej[:9], f.fej()[:9], f.ts))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    p.add_argument('mod', choices=('allapot', 'fejek', 'lepes', 'vissza'))
+    p.add_argument('mod', choices=('allapot', 'fejek', 'lepes', 'vissza', 'olvaso'))
     p.add_argument('lepes', nargs='?', choices=LEPESEK)
     p.add_argument('--munka', required=True)
     p.add_argument('--meddig', choices=FAZISOK)
+    p.add_argument('--lapok', help='(olvaso) a lap_hibaszam.py --generalj mappája')
     p.add_argument('--modell', default='Claude Opus 5.6', help='a futtató tényleges modellje (a commitok Co-Authored-By sora)')
     p.add_argument('--iro', default='claude-opus-5-6', help='a beírás írója a vak mintában; az ítélő nem lehet azonos vele')
     p.add_argument('--proba', action='store_true', help='eldobható klón: push nincs, az ág neve szabad')
@@ -696,6 +742,8 @@ def main():
     a = p.parse_args()
     if (a.mod == 'lepes') != bool(a.lepes):
         p.error('a `lepes` módhoz kell a lépés neve, a többihez nem')
+    if (a.mod == 'olvaso') != bool(a.lapok):
+        p.error('az `olvaso` módhoz kell a --lapok')
     os.makedirs(os.path.abspath(a.munka), exist_ok=True)
     f = None
     try:
@@ -708,6 +756,8 @@ def main():
             fejek(f)
         elif a.mod == 'vissza':
             vissza(f)
+        elif a.mod == 'olvaso':
+            olvaso(f, os.path.abspath(a.lapok))
         else:
             return lepes(f, a.lepes, a.meddig)
     except Allj as e:
