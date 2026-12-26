@@ -352,13 +352,43 @@ def pr1355_hibak(sorok):
         if (regi and sha1(regi) != r['regi_sor_sha1']) or sha1(uj) != r['uj_sor_sha1']:
             h.append('sha1: %s %s' % (r['tabla'], r['kulcs']))
         # a beírás kulcsa a teljes régi sor: pontosan egyszer kell állnia, a sorszáma nem számít
-        if r['allapot'] in ('atviheto', 'szerkesztore_var') and mai[r['tabla']].count(regi) != 1:
+        if r['allapot'] == 'atviheto' and mai[r['tabla']].count(regi) != 1:
             h.append('a régi sor nem pontosan egyszer áll a gyűjtőágon: %s %s (%d)' % (
                 r['tabla'], r['kulcs'], mai[r['tabla']].count(regi)))
         if r['allapot'] == 'uj_sor' and uj in mai[r['tabla']]:
             h.append('az új sor már bent van: %s %s' % (r['tabla'], r['kulcs']))
-        if r['allapot'] not in ('atviheto', 'uj_sor', 'szerkesztore_var'):
+        if r['allapot'] not in ('atviheto', 'uj_sor'):
             h.append('nem átvihető: %s %s (%s)' % (r['tabla'], r['kulcs'], r['allapot']))
+    return h + ist_hibak(sorok)
+
+
+def ist_hibak(sorok):
+    """Az ISTENTISZT-001 összesítő sorainak versszáma a csere után: a blokklista különböző versei, a két mondatban és a
+    mérés jegyzőkönyvében is; a hat blokk együtt 470 vers."""
+    def utana(ut):
+        with open(os.path.join(GY, ut), encoding='utf-8') as f:
+            s = f.read().split('\n')
+        cs = {r['regi_sor'].replace('⇥', '\t'): r['uj_sor'].replace('⇥', '\t') for r in sorok if r['tabla'] == ut and r['regi_sor']}
+        return [cs.get(x, x).split('\t') for x in s]
+    h, versek = [], collections.defaultdict(set)
+    for c in utana('naplok/F123_teljesseg_ISTENTISZT-001_blokkok.tsv'):
+        if len(c) == 4 and c[0] != 'blokk':
+            versek[c[0]].add(c[1])
+    md = '\n'.join(x[0] for x in utana('naplok/F123_teljesseg_ISTENTISZT-001.md'))
+    kesz = set()
+    for c in utana('adat/jeloltek.tsv'):
+        m = re.search(r'ISTENTISZT-001_blokkok\.tsv \(blokk=(\w+)\)', c[2]) if len(c) > 4 and c[0] == 'ISTENTISZT-001' else None
+        if not m:
+            continue
+        b, n = m.group(1), len(versek[m.group(1)])
+        kesz.add(b)
+        if not re.search(r': %d vers, az első itt' % n, c[2]) or not c[4].startswith('Összesítő sor %d versre ' % n) or \
+                '| %s | %d |' % (b, n) not in md or c[1] not in versek[b]:
+            h.append('ISTENTISZT-001 versszám: %s (%s): a blokklistán %d vers' % (c[1], b, n))
+    # az `lxx_szenvedo_hely` 14 verse egyenként áll a döntésnaplóban, összesítő sora nincs
+    if kesz != set(versek) - {'lxx_szenvedo_hely'} or sum(map(len, versek.values())) != len(set().union(*versek.values())) or \
+            sum(map(len, versek.values())) != 470:
+        h.append('ISTENTISZT-001: a blokkok összege nem 470: %s' % {b: len(v) for b, v in versek.items()})
     return h
 
 
@@ -417,6 +447,10 @@ def proba(f, sorok):
                     [x for x in ellenoriz(f, sorok)[0] if 'címkéje változna' in x])):
         rossz += not h
         print('%s  %s (%d hiba)' % ('BUKIK, helyes' if h else 'ÁTMENT, HIBÁS PRÓBA', nev, len(h)))
+    pr = tabla('naplok/KI16_7_ELOKESZITES/pr1355_atvitel.tsv')
+    h = pr1355_hibak([r for r in pr if not r['tabla'].endswith('ISTENTISZT-001_blokkok.tsv')])
+    rossz += not h
+    print('%s  hiányzó átsorolás a blokklistán (%d hiba)' % ('BUKIK, helyes' if h else 'ÁTMENT, HIBÁS PRÓBA', len(h)))
     f.okok = mentett
     for nev, vart, ront in esetek:
         s = [dict(r) for r in sorok]

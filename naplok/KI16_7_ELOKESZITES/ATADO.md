@@ -1,6 +1,6 @@
 # KI16.7 — írás nélküli előkészítés (D83): átadó
 
-**Javítva, 2026-12-26 (D115, az egyetlen javítókör):** a beírás menete és a várt számok: `FOPROBA_BEIRAS.md`. A szótári cserelista: `csere/ki16_7.tsv` (készítő: `csere_keszit.py`). A #1355 sorai a teljes régi sor szerint íródnak (`beir_1355.py`); 5 sor a szerkesztőre vár.
+**Javítva, 2026-12-26 (D115, az egyetlen javítókör):** a beírás menete és a várt számok: `FOPROBA_BEIRAS.md`. A szótári cserelista: `csere/ki16_7.tsv` (készítő: `csere_keszit.py`). A #1355 sorai a teljes régi sor szerint íródnak (`beir_1355.py`); a szerkesztő M2-döntése után mind beírható (DT-F241kelod, keloe).
 
 **Mért lelet:** a Károli-háló 94 régi sorából 143 új sor lesz (89 a régi kulcson marad, 54 új kulcsú), 5 régi sor megszűnik. 138 sor új szövege kész, 1 sor szövege változatlan (Ján 7:49), 4 ALVIL-sor (8 vers) nyitva. Az ellenőrző: 0 hiba, 3 jelzés; a 19 bukó próba mind bukik. Az `adat/` nem változott.
 

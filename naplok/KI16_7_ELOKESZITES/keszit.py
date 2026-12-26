@@ -400,18 +400,54 @@ def arvak(ki, jel, o):
     return sorok
 
 
-# A szerkesztő döntésére váró sorok (az ellenőr M2 tétele, 2026-12-26): az ISTENTISZT-001 1Móz 41:52 összesítő sorának
-# feltétele és a rá épülő címke négy táblában. Így nem írhatók be; a döntés után a sor `allapot` mezője itt oldódik fel.
-SZERKESZTORE_VAR = {
-    ('jeloltek', 'ISTENTISZT-001 / 1Móz 41:52'),
-    ('elutasitasi_okok', '4 / ISTENTISZT-001 / ^összesítő sor.*nem a név segítségül hívásának szerkezetében'),
-    ('olvasoi_nevtabla', 'ok_cella / a hívás és a név egy versben, de nem a segítségül hívás szerkezetében / '
-                         'A hívás és a név egy versben, de nem a segítségül hívás szerkezetében'),
-    ('olvasoi_nevtabla', 'ok_leiras_cella / a hívás és a név egy versben, de nem a segítségül hívás szerkezetében / '
-                         'A kárá és a sém egy versben, de nem a név segítségül hívásának szerkezetében'),
-    ('nyilt_kodkonyv', 'kizarasok.tsv / kizaras_oka / a hívás és a név egy versben, de nem a segítségül hívás '
-                       'szerkezetében (összesítő sor)'),
-}
+# Az ISTENTISZT-001 1Móz 41:52 összesítő sorának feltétele a szerkesztő szövegével (2026-12-26: „Igen, mehet az új szöveg”;
+# DT-F241kelod, a DT-F241ksj módosítása), és a Zsolt 80:19 átsorolása a 2Móz 31:2 csoportjába (DT-F241keloe).
+M2_REGI = ('A motívumhoz az a vers tartozik, amelyben a név segítségül hívásának nyelvi szerkezete áll: a héberben a קָרָא (kárá) ige a '
+           'בְּשֵׁם (besém, »a nevén«) vonzattal, a görögben az ἐπικαλέω (epikaleó) ige az ὄνομα (onoma) szóval. A szerkezet többnyire '
+           'az Úr nevével áll; a Kármel-hegyi jelenetben (1Kir 18:25–26) Baál nevével, ellenpontként.')
+M2_UJ = ('A motívumhoz az a vers tartozik, amelyben a név segítségül hívásának nyelvi szerkezete áll, és a név helyén az Úr '
+         'megnevezése: a héberben a קָרָא (kárá) ige a בְּשֵׁם (besém, »a nevén«) vonzattal, a görögben az ἐπικαλέω (epikaleó) ige az '
+         'ὄνομα (onoma) szóval. Ahol a név helyén csak névmási rag áll („nevedet”), az a vers nem tartozik ide. Kimondott kivétel a '
+         'Kármel-hegyi jelenet (1Kir 18:25–26), ahol Baál neve áll, ellenpontként.')
+M2_HELY = 'Zsolt 80:19'
+IST_BLOKK = 'naplok/F123_teljesseg_ISTENTISZT-001_blokkok.tsv'
+IST_MD = 'naplok/F123_teljesseg_ISTENTISZT-001.md'
+
+
+def egyszer(s, *parok):
+    for a, b in parok:
+        assert s.count(a) == 1, (s.count(a), a)
+        s = s.replace(a, b)
+    return s
+
+
+def m2(sor):
+    """Az 1Móz 41:52 új sora: a szerkesztő feltétele, 21 → 20 vers."""
+    return egyszer(sor, (M2_REGI, M2_UJ), ('21 vers, az első itt', '20 vers, az első itt'), ('sor 21 versre', 'sor 20 versre'),
+                   ('DT-F241ksj (manual)', 'DT-F241ksj · DT-F241kelod · DT-F241keloe (manual)'))
+
+
+def m2_tobbi():
+    """A Zsolt 80:19 átsorolásának sorai: a 2Móz 31:2 összesítő sora (12 → 13 vers), a blokklista és a mérés jegyzőkönyve."""
+    ki = []
+    for ut, szerep, kulcs, mezok, kezdet, parok in (
+            ('adat/jeloltek.tsv', 'átsorolás (DT-F241keloe)', 'ISTENTISZT-001 / 2Móz 31:2', 'forras_kereses, indoklas, dontes_ref',
+             'ISTENTISZT-001\t2Móz 31:2\t', (('12 vers, az első itt', '13 vers, az első itt'), ('sor 12 versre', 'sor 13 versre'),
+                                             ('nelkul) · DT829', 'nelkul) · DT829 · DT-F241keloe'))),
+            (IST_BLOKK, 'átsorolás (DT-F241keloe)', 'kulon_kontextus / %s / strong' % M2_HELY, 'blokk',
+             'kulon_kontextus\t%s\tstrong\t' % M2_HELY, (('kulon_kontextus', 'besem_JHVH_nelkul'),)),
+            (IST_MD, 'átsorolás (DT-F241keloe)', '2. szakasz / besem_JHVH_nelkul', 'versszám', '| besem_JHVH_nelkul | ',
+             (('| 12 |', '| 13 |'), ('kizárása) |', 'kizárása); a %s kézi átsorolásával (DT-F241keloe) |' % M2_HELY))),
+            (IST_MD, 'átsorolás (DT-F241keloe)', '2. szakasz / kulon_kontextus', 'versszám', '| kulon_kontextus | ',
+             (('| 21 |', '| 20 |'), ('szerkezetben |', 'szerkezetben; a %s átsorolása után (DT-F241keloe) |' % M2_HELY)))):
+        with open(os.path.join(GY, ut), encoding='utf-8') as f:
+            ma = f.read().split('\n')
+        hely = [i for i, x in enumerate(ma, 1) if x.startswith(kezdet)]
+        assert len(hely) == 1 and ma.count(ma[hely[0] - 1]) == 1, (ut, kezdet, hely)
+        r = ma[hely[0] - 1]
+        u = egyszer(r, *parok)
+        ki.append([ut, szerep, kulcs, mezok, 'atviheto', str(hely[0]), sha1(r), r.replace('\t', '⇥'), u.replace('\t', '⇥'), sha1(u)])
+    return ki
 
 
 def pr1355(alap, ag):
@@ -421,7 +457,7 @@ def pr1355(alap, ag):
         return subprocess.run(['git', '-C', GY, 'show', '%s:%s' % (rev, ut)], check=True,
                               capture_output=True).stdout.decode('utf-8').split('\n')
     import difflib
-    ki, vart = [], set(SZERKESZTORE_VAR)
+    ki, m2_kesz = [], False
     for tabla, szerep in (('jeloltek', 'a feladat táblája'), ('elutasitasi_okok', 'a feladat táblája'),
                           ('lapgen_sablonok', 'a feladat táblája'),
                           ('olvasoi_nevtabla', 'függő tábla (DT-F241ksb)'), ('nyilt_kodkonyv', 'függő tábla (DT-F241ksb)')):
@@ -436,6 +472,8 @@ def pr1355(alap, ag):
                 r = a[i1 + n] if i1 + n < i2 else ''
                 u = b[j1 + n] if j1 + n < j2 else ''
                 hely = [str(k) for k, x in enumerate(ma, 1) if x == r] if r else []
+                if tabla == 'jeloltek' and u.startswith('ISTENTISZT-001\t1Móz 41:52\t'):
+                    u, m2_kesz = m2(u), True
                 if u and u in ma:
                     all_ = 'mar_bent'
                 elif not r:
@@ -444,19 +482,16 @@ def pr1355(alap, ag):
                     all_ = 'atviheto' if len(hely) == 1 else 'ELTER'
                 c = (u or r).split('\t')
                 kulcs = ' / '.join(c[:2]) if tabla == 'jeloltek' else ' / '.join(c[:3] if tabla != 'lapgen_sablonok' else c[:1])
-                if (tabla, kulcs) in SZERKESZTORE_VAR:
-                    vart.discard((tabla, kulcs))
-                    if all_ == 'atviheto':
-                        all_ = 'szerkesztore_var'
                 regi_m, uj_m = r.split('\t'), u.split('\t')
                 fej = next(x for x in b if x and not x.startswith('#')).split('\t')
                 valt = [fej[q] for q in range(len(fej)) if r and u and regi_m[q] != uj_m[q]]
                 ki.append([ut, szerep, kulcs, ', '.join(valt) or 'teljes sor', all_, ', '.join(hely), sha1(r) if r else '',
                            r.replace('\t', '⇥'), u.replace('\t', '⇥'), sha1(u)])
-    assert not vart, 'nincs meg a szerkesztőre váró sor: %s' % vart
+    assert m2_kesz, 'nincs meg az 1Móz 41:52 sora'
+    ki += m2_tobbi()
     ir('pr1355_atvitel.tsv', ['tabla', 'szerep', 'kulcs', 'valtozo_mezok', 'allapot', 'gyujtoag_sora', 'regi_sor_sha1',
                               'regi_sor', 'uj_sor', 'uj_sor_sha1'], ki,
-       'a sorokban a ⇥ a tabulátor | scope=#1355 három táblája és két függő táblája | forras=git %s → %s, a gyűjtőág '
+       'a sorokban a ⇥ a tabulátor | scope=#1355 három táblája és két függő táblája, és a Zsolt 80:19 átsorolása | forras=git %s → %s, a gyűjtőág '
        'munkafájljai | ts=%s' % (alap[:9], ag[:9], '2026-12-26; beírás: a teljes régi sor szerint (`beir_1355.py`), sorszám szerint soha'))
     return ki
 
