@@ -1,6 +1,6 @@
 # 241 KI23.4 — a Thayer-javítás előkészítése (2026-12-23)
 
-**Mért lelet (lezárás, 2026-12-26):** a végleges Thayer-lista 3414 csere (a korábbi 3371 sor bájtra azonos, 43 új), eldobható klónon 0 elutasított, az utómérés Sefaria-archívummal és nélküle `RENDBEN`, a kivett 723 javítósorból 0 hiányzik, az olvasói összevetés 0 romlott hely; az E2–E39 három ismert okból bukik (E16 PR-cím, E51 négy elavult számlálómérés, E56 lapmérés), a `teszt_thayer_api_koteg.py` a beírt adaton is csak az alap három esetén bukik (0.6).
+**Mért lelet (lezárás, 2026-12-26):** a végleges Thayer-lista 3414 csere (a korábbi 3371 sor bájtra azonos, 43 új), eldobható klónon 0 elutasított, az utómérés Sefaria-archívummal és nélküle `RENDBEN`, a kivett 723 javítósorból 0 hiányzik, az olvasói összevetés 0 romlott hely (a mai cikkhez mérve, nem a mai olvasóhoz: 0.6); az E2–E39 három ismert okból bukik (E16 PR-cím, E51 négy elavult számlálómérés, E56 lapmérés), a `teszt_thayer_api_koteg.py` a beírt adaton is csak az alap három esetén bukik (0.6).
 
 ## 0. A lezárás (2026-12-25/26; 0.1–0.5: claude-sonnet-5-6, 0.6: claude-opus-5-6)
 
@@ -16,11 +16,16 @@ A 0.1–0.5 a 3371 soros állapotot írja le; ahol a szám eltér, ez a pont az 
 - **G0105, G0219, G0250:** nincs visszaesés nélküli szabály, amely mindhármat rendezi: az „igehely után nincs meghatározás” 158 fej rövid jelentését érintené (köztük jókat), a „… jelentése:” csonk tágítása 5 másikat ront. Ezért címke a `szotar_szakasz_cimke.tsv`-ben (18. folt), a forrás szó szerinti részlete, tanúval: „sas”, „kakasszó”, „aloé”.
 - **Mellékhatás, név szerint:** az olvasó a fej címkéjét eddig csak akkor használta, ha a szabály nem talált semmit; a 18. folt a címkét előre veszi, mint a cikk. Ettől 10 másik fej rövid jelentése is a már jóváhagyott, a cikkben ma is álló címkére vált: G0012, G0862, G1312, G1944, G2626, G2671, G2692, G3061, G3077, G5351.
 - **Tesztminta:** a `teszt_thayer_api_koteg.py` G1944 mintája helyett G5408 („kicsi”, idézőjel nélkül, a lista nem érinti); a szabály nem változott.
-- **Próbabeírás:** 3414 csere, 0 elutasított, 2532 változott cella; utómérés archívummal és nélküle `RENDBEN`; visszajátszás egyezik (3727 naplósor); romlott hely 0; kivett javítósorból 0 hiányzik; mind a 18 folt felmegy; `ellenoriz.py` 0 sértés.
+- **Próbabeírás:** 3414 csere, 0 elutasított, 2532 változott cella; utómérés archívummal és nélküle `RENDBEN`; visszajátszás egyezik (3727 naplósor); romlott hely 0 (a mai cikkhez mérve, l. lent); kivett javítósorból 0 hiányzik; mind a 18 folt felmegy; `ellenoriz.py` 0 sértés.
 - **Négy szám:** angol 517/656, magyar 3316/3316, cikk (lap nélkül) 3238/3285, olvasó 3275/3414.
 - **Tesztek a beírt fán, az alaphoz mérve:** 21 fájl zöld, 7 bukik, és mind a 7 az alapon (`894f6db08`) ugyanazokkal az esetekkel: `teszt_thayer_api_koteg` (`test_modellnev_a_valaszbol`, `test_kapuz_rogzit_azonos_a_meglevo_sorokkal`, `test_rogzit_a_tobbi_sort_bajtra_megtartja`; a két új bukás megszűnt), `thayer_jelolt/teszt_lanc`, `lapgen/teszt_bemenet`, `teszt_adatmero` (14 eset), `teszt_elszamolas` (4 hibasor), `teszt_olvaso_szerver` (`test_1moz_1_25`: `tsk_darab`; `test_zsolt_22`: `bdb_magyar`), `teszt_szokartya_egyseges` (`test_leading_geres_nincs_a_mintan`, BDB). E2–E39: E16, E51 (ugyanaz a négy sor) és E56, mint a 0.4 pontban. Nem futott: a teljes lapgen-tesztsor, az archivált normalizáló tesztje, a minőségőr a teljes adaton
 - **Név szerint nyitva 48** (26 csere, 19 lexikonhely, 2 angol szórend, 1 angol elírás).
-- **Új lelet, nem nyitva:** a G0290 fej rövid jelentése a beírás után „Luk” lesz (a mai cikk szabálya is ezt adja); a G0018 és a G0026 az ellenőr jelentésében áll.
+- **A „romlott hely 0” a mai cikkhez mér, nem a mai olvasóhoz.** Ahol a cikk szabálya ma is rossz rövid jelentést adna, a mérés egyezést lát, pedig az olvasóban a rossz szöveg a beírással jelenne meg. Három ilyen fej címkét kapott a 18. foltban, a forrás szó szerinti részletét, tanúval:
+  - G0290 (ἀμπελών, „a vineyard”): „Luk” helyett „szőlő”. A szócikk a szőlőskertről szól, nem a gyümölcsről; a magyar szócikk szava is „szőlő”.
+  - G0027 (ἀγαπητός, „beloved, esteemed, dear, favorite”): „ezért ezzel a jelzővel nagyon gyakran illetik őket gyengéd…” helyett „szeretett”.
+  - G0016 (ἀγαθοποιΐα, „a course of right action, well-doing”): „ha itt L Tr széljegyzete szerint olvasunk” helyett „jócselekvés”.
+- **A három címke ellenőrzése:** az olvasó Thayer-kártyája mind az 5426 szócikkre, a 18. folt előző és mostani címketáblájával, a mai és a lista szerint szimulált magyar szövegen: mindkettőn pontosan ez a három szócikk változik. A 18 folt az index-próbán sorban felmegy. A cserelista és a szabálykód nem változott; a fenti próbabeírás és a tesztsor a három címke előtti, teljes futás nem ismétlődött. `scope=5426 Thayer-szócikk, 3099 magyar csere szimulálva | forras=eldobható klón, folt/18_fej_cimke.patch, irhato_csereterv.tsv | ts=2026-12-26`
+- **Ismert, a kiadás utánra:** a G0018 (latin idézet) és a G0026 (előfordulási mondat) rövid jelentése ugyanilyen; címkét most nem kapott.
 
 
 `scope=3371 soros lista, eldobható klón a VPS-en (~/wt-ki23-4-kor4/kor5), alap: a gyűjtőág 894f6db08 feje | forras=naplok/BEOLVASZTAS/thayer/irhato_csereterv.tsv (sha256 3b1e8b9a43f982bc81df1e76cb667b095bb344b4a0b0f247fdd4d4063c368968), folt/elotte/15, folt/01–17, a kor5 log mappája | ts=2026-12-26`

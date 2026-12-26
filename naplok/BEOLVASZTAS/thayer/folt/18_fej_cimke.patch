@@ -1,31 +1,34 @@
-From 8abc632a854ffaf418e525a0f2f38b75a843aad6 Mon Sep 17 00:00:00 2001
+From f86d1997c6e1abf8e48cae865eb1b43f9673be89 Mon Sep 17 00:00:00 2001
 From: proba <proba@localhost>
 Date: Sat, 26 Dec 2026 15:19:37 +0100
-Subject: [PATCH] =?UTF-8?q?F241-KI23.4:=20h=C3=A1rom=20Thayer-fej=20j?=
- =?UTF-8?q?=C3=B3v=C3=A1hagyott=20c=C3=ADmk=C3=A9je,=20=C3=A9s=20a=20fej-c?=
- =?UTF-8?q?=C3=ADmke=20els=C5=91bbs=C3=A9ge=20az=20olvas=C3=B3ban?=
+Subject: [PATCH] =?UTF-8?q?F241-KI23.4:=20hat=20Thayer-fej=20j=C3=B3v?=
+ =?UTF-8?q?=C3=A1hagyott=20c=C3=ADmk=C3=A9je,=20=C3=A9s=20a=20fej-c=C3=ADm?=
+ =?UTF-8?q?ke=20els=C5=91bbs=C3=A9ge=20az=20olvas=C3=B3ban?=
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-G0105, G0219, G0250: a szövegből kinyert rövid jelentés félrevezető volna; a címke a forrás szó szerinti részlete.
+G0105, G0219, G0250, G0290, G0027, G0016: a szövegből kinyert rövid jelentés félrevezető volna; a címke a forrás szó szerinti részlete.
 ---
- adat/szotar_szakasz_cimke.tsv                   |  3 +++
+ adat/szotar_szakasz_cimke.tsv                   |  6 ++++++
  eszkozok/olvaso_szerver/blokkok.py              |  3 ++-
  eszkozok/olvaso_szerver/teszt_olvaso_szerver.py | 11 +++++++++++
- 3 files changed, 16 insertions(+), 1 deletion(-)
+ 3 files changed, 19 insertions(+), 1 deletion(-)
 
 diff --git a/adat/szotar_szakasz_cimke.tsv b/adat/szotar_szakasz_cimke.tsv
-index bfe2b8530..1c0d31ced 100644
+index bfe2b8530..fc855bae7 100644
 --- a/adat/szotar_szakasz_cimke.tsv
 +++ b/adat/szotar_szakasz_cimke.tsv
-@@ -55,3 +55,6 @@ Thayer	G3061		fej		pestis	scope=manual | forras=F241-KI16 B0-9 (kapitányi dönt
+@@ -55,3 +55,9 @@ Thayer	G3061		fej		pestis	scope=manual | forras=F241-KI16 B0-9 (kapitányi dönt
  Thayer	G3077		fej		szomorúság, fájdalom, bánat	scope=manual | forras=F241-KI16 B0-9 (kapitányi döntés, D7, 2026-12-20; a forrás szó szerinti részlete; a Thayer-fejglossza görög címszó miatti átugrása, a lapon hamis glosszával) | ts=2026-12-20	a teljes B0-9 kódszabály után (KU6, MiniMax-gazda) kivehető, ha a szabály ugyanezt adja
  Thayer	G1312		fej		romlás, pusztulás	scope=manual | forras=F241-KI16 B0-9 (kapitányi döntés, D7, 2026-12-20; a forrás szó szerinti részlete; a Thayer-fejglossza görög címszó miatti átugrása, a lapon hamis glosszával) | ts=2026-12-20	a teljes B0-9 kódszabály után (KU6, MiniMax-gazda) kivehető, ha a szabály ugyanezt adja
  Thayer	G0862		fej		romlatlan, elmúlhatatlan	scope=manual | forras=F241-KI16 B0-9 (kapitányi döntés, D7, 2026-12-20; a forrás első meghatározásának két tagja összevonva („romlatlan, …, elmúlhatatlan”); a Thayer-fejglossza görög címszó miatti átugrása, a lapon hamis glosszával) | ts=2026-12-20	a teljes B0-9 kódszabály után (KU6, MiniMax-gazda) kivehető, ha a szabály ugyanezt adja
 +Thayer	G0105		fej		sas	scope=manual | forras=F241-KI23.4 (az adatúti rendezés kapitányi döntés, 2026-12-26; a címkét a végrehajtó, claude-opus-5-6 választotta, a forrás szó szerinti részlete; tanú: adat/forditasok.tsv G0105 sz2 „sas: Jel 4:7”, adat/thayer_szakaszok.tsv G0105 2 „an eagle: Rev 4:7”) | ts=2026-12-26	a kiválasztó szabály itt mellékes tagmondatot adna
 +Thayer	G0219		fej		kakasszó	scope=manual | forras=F241-KI23.4 (az adatúti rendezés kapitányi döntés, 2026-12-26; a címkét a végrehajtó, claude-opus-5-6 választotta, a forrás szó szerinti részlete; tanú: adat/forditasok.tsv G0219 sz2 „a kakas kukorékolása, kakasszó”, adat/thayer_szakaszok.tsv G0219 2 „the crowing of a cock, cock-crowing”) | ts=2026-12-26	a kiválasztó szabály itt mellékes tagmondatot adna
 +Thayer	G0250		fej		aloé	scope=manual | forras=F241-KI23.4 (az adatúti rendezés kapitányi döntés, 2026-12-26; a címkét a végrehajtó, claude-opus-5-6 választotta, a forrás szó szerinti részlete; tanú: adat/forditasok.tsv G0250 sz2 „az aloé, aloék: Ján 19:39”, adat/thayer_szakaszok.tsv G0250 2 „the aloe, aloes: Joh 19:39”) | ts=2026-12-26	a kiválasztó szabály itt mellékes tagmondatot adna
++Thayer	G0290		fej		szőlő	scope=manual | forras=F241-KI23.4 (a címke kapitányi döntés, 2026-12-26, a végrehajtó, claude-opus-5-6 a szócikkel összevetette; a forrás szó szerinti részlete; tanú: adat/forditasok.tsv G0290 sz2 „szőlő: Mt 20:1kk.”, adat/thayer_szakaszok.tsv G0290 2 „a vineyard: Mat 20:1ff”) | ts=2026-12-26	a kiválasztó szabály itt könyvnevet („Luk”) adna; a szőlő itt a szőlőskert (vineyard), nem a gyümölcs
++Thayer	G0027		fej		szeretett	scope=manual | forras=F241-KI23.4 (a címke kapitányi döntés, 2026-12-26, a végrehajtó, claude-opus-5-6 a szócikkel összevetette; a forrás szó szerinti részlete; tanú: adat/forditasok.tsv G0027 sz2 „szeretett, megbecsült, kedves, kedvenc”, adat/thayer_szakaszok.tsv G0027 2 „beloved, esteemed, dear, favorite”) | ts=2026-12-26	a kiválasztó szabály itt mellékes tagmondatot adna
++Thayer	G0016		fej		jócselekvés	scope=manual | forras=F241-KI23.4 (a címke kapitányi döntés, 2026-12-26, a végrehajtó, claude-opus-5-6 a szócikkel összevetette; a forrás szó szerinti részlete; tanú: adat/forditasok.tsv G0016 sz2 „a helyes cselekvés menete, jócselekvés”, adat/thayer_szakaszok.tsv G0016 2 „a course of right action, well-doing”) | ts=2026-12-26	a kiválasztó szabály itt mellékes tagmondatot adna
 diff --git a/eszkozok/olvaso_szerver/blokkok.py b/eszkozok/olvaso_szerver/blokkok.py
 index dfac7f3b9..ce5977341 100644
 --- a/eszkozok/olvaso_szerver/blokkok.py
