@@ -13,7 +13,9 @@ táblával való egyezést a teszt méri. A `cseresor` oszlop a helyet ténylege
 A H6307 a visszavont „[…]” jel (`csere/h6307_visszavonas.md`), a H3334 a `folt/cimke.patch` címkesora: ezek kézi sorok (`KEZI`)."""
 import argparse
 import hashlib
+import importlib.util
 import os
+import re
 import subprocess
 import sys
 
@@ -172,9 +174,49 @@ def egy(ered, mi):
     return ered[0]
 
 
+RAFE_JEL = '\u05bf'
+RAFE_RX = re.compile(r'\S*\u05bf\S*(?: \S+)?')      # a lista `mai_alak` oszlopának meghatározása (teszt_bdb_egyreteg.py)
+
+
+def alak_a_helyen(t, i):
+    """A rafe-hely alakja és kezdete: a meghatározás szerinti találat, amely az `i` helyen álló rafét fedi."""
+    return next(((m.group(0), m.start()) for m in RAFE_RX.finditer(t) if m.start() <= i < m.end()), None)
+
+
+def rafe_kovet(cella, sorok, i):
+    """A `cella` `i` helyén álló rafe a listasorok végrehajtása után. -> (új cella, új hely, [a hely szavait érintő sorok]); az új
+    hely None, ha egy listasor a rafét maqqéfre cserélte (a hely javítva)."""
+    erint = []
+    for r in sorok:
+        k, n = map(int, r['elofordulas'].split('/'))
+        h = helyek(cella, r['regi'])
+        if len(h) != n:
+            raise Allj('%s:%d: a régi alak %d-szer áll, nem %d-szer' % (r['_lista'], r['_sor'], len(h), n))
+        p, q = h[k - 1], h[k - 1] + len(r['regi'])
+        elotte = alak_a_helyen(cella, i)[0]
+        if p <= i < q:
+            db = r['uj'].count(RAFE_JEL)
+            if r['regi'].count(RAFE_JEL) != 1 or db > 1 or not db and '\u05be' not in r['uj']:
+                raise Allj('%s:%d: a rafe nem követhető' % (r['_lista'], r['_sor']))
+            if not db:
+                return None, None, erint + [r]
+            i = p + r['uj'].index(RAFE_JEL)
+        elif q <= i:
+            i += len(r['uj']) - len(r['regi'])
+        cella = cella[:p] + r['uj'] + cella[q:]
+        if alak_a_helyen(cella, i)[0] != elotte:
+            erint.append(r)
+    return cella, i, erint
+
+
 def rafe(fa):
-    """A `nyitott_rafe.tsv` sorai: a régi `mai_alak` a cellákban a jellista végrehajtása után. A magyar szakasztábla
-    (`…/szakasz_hu`) a `forditasok.tsv` szakasza vagy a „teljes” cella része: a csere szövege azonos."""
+    """A `nyitott_rafe.tsv` sorai a jellista végrehajtása után. A hely a rafe jele, azt követi; az új alak a lista saját
+    meghatározása (`RAFE_RX`) szerint a követett helyen áll. A magyar szakasztábla (`…/szakasz_hu`) sora a fordítás ugyanazon
+    helyéé. A `regi_megjelenites` az archivált szabály alakja az új `mai_alak`-ra."""
+    ut = os.path.join(fa.gy, 'archivum', 'bdb_egyreteg', 'bdb_rovidites.py')
+    spec = importlib.util.spec_from_file_location('arch_bdb_rovidites', ut)
+    arch = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(arch)
     ki = []
     for r in tsv(fa.fajl(RAFE)):
         nyelv, strong, cella, mai = r['nyelv'], r['strong'], r['cella'], r['mai_alak']
@@ -182,15 +224,25 @@ def rafe(fa):
         sz = sz[2:] if sz.startswith('sz') else sz
         if nyelv == 'magyar' and (nyelv, strong, sz) not in fa.cellak:
             sz = 'teljes'
-        jel, szoveg = fa.cellak[nyelv, strong, sz]
-        if mai not in szoveg:           # a `jel` és a `szoveg` határán álló alak: a jellista a `jel`-t nem írja
-            if mai in ' '.join(x for x in (jel, szoveg) if x):
+        szoveg = fa.cellak[nyelv, strong, sz][1]
+        sorok = fa.lista(nyelv, strong, sz)
+        ujak, erint, talalt = {}, [], False       # {új alak: {a találat kezdete}}
+        for i in [m.start() for m in re.finditer(RAFE_JEL, szoveg)]:
+            if (alak_a_helyen(szoveg, i) or ('',))[0] != mai:
                 continue
-            raise Allj('nyitott_rafe: %s %s %s: a mai alak nincs a cellában: %s' % (nyelv, strong, cella, mai))
-        ered = [x for x in fa.levezet(nyelv, strong, sz, mai) if x[1]]
-        if ered:
-            uj, er = egy(ered, 'rafe %s %s' % (strong, cella))
-            ki.append((nyelv, strong, cella, mai, uj, er, r['_sor']))
+            talalt = True
+            t, j, er = rafe_kovet(szoveg, sorok, i)
+            erint += [x for x in er if x not in erint]
+            if j is not None:
+                uj, kezd = alak_a_helyen(t, j)
+                if arch.maqqef_javit(uj) != uj:
+                    ujak.setdefault(uj, set()).add(kezd)
+        if not talalt:                  # a `jel` mezőben vagy annak határán álló hely: a jellista a `jel`-t nem írja
+            if sorok:
+                print('nem követett (a jel mező határán): %s %s %s: %s' % (nyelv, strong, cella, mai), file=sys.stderr)
+            continue
+        if list(ujak) != [mai]:
+            ki.append((nyelv, strong, cella, mai, [(u, arch.maqqef_javit(u), len(h)) for u, h in ujak.items()], erint, r['_sor']))
     return ki
 
 
@@ -225,9 +277,10 @@ def main(argv=None):
         uj, er = egy(fa.levezet('magyar', strong, 'teljes', regi), tetel)
         ki.append(('teszt_bdb_zaras.py: ' + eset, tetel, regi, uj, forras(er), er[0]['tanuk'], '; '.join(sorted({x['indok'] for x in er}))))
     rl = rafe(fa)
-    for nyelv, strong, cella, mai, uj, er, sor in rl:
+    for nyelv, strong, cella, mai, ujak, er, sor in rl:
+        uj = ' ¦ '.join(u for u, _r, _db in ujak) or '(a hely javítva, a nyitott listáról lekerül)'
         ki.append(('teszt_bdb_egyreteg.py: test_a_rafe_maqqef_a_szovegben_all', '%s %s %s: nyitott_rafe.tsv %d. sora' % (nyelv, strong, cella, sor),
-                   mai, uj, forras(er), er[0]['tanuk'], '; '.join(sorted({x['indok'] for x in er})) + ' | a rafe-hely nyitva marad'))
+                   mai, uj, forras(er), er[0]['tanuk'], '; '.join(sorted({x['indok'] for x in er})) + (' | a rafe-hely nyitva marad' if ujak else ' | a cseresor a rafét is maqqéfre írta')))
     h6307 = [t for (ny, st, sz), (_j, t) in fa.cellak.items() if (ny, st, sz) == ('angol', 'H6307', '3')]
     if len(h6307) != 1 or 'Arabic […]' in h6307[0] or 'of Arabic geography), see' not in h6307[0]:
         raise Allj('H6307 sz3: a visszavonás utáni szöveg nem a várt')
@@ -243,14 +296,13 @@ def main(argv=None):
         sys.stdout.write(szoveg)
     if a.rafe_ir:
         t = fa.fajl(RAFE).split('\n')
-        for nyelv, strong, cella, mai, uj, _er, sor in rl:
+        for nyelv, strong, cella, mai, ujak, _er, sor in rl:
             m = t[sor - 1].split('\t')
             if m[:4] != [nyelv, strong, cella, mai]:
                 raise Allj('nyitott_rafe %d. sora nem a várt' % sor)
-            m[3] = uj
-            t[sor - 1] = '\t'.join(m)
+            t[sor - 1] = '\n'.join('\t'.join([nyelv, strong, cella, u, regi, str(db)] + m[6:]) for u, regi, db in ujak) or None
         with open(os.path.join(a.gyoker, *RAFE.split('/')), 'w', encoding='utf-8', newline='') as f:
-            f.write('\n'.join(t))
+            f.write('\n'.join(x for x in t if x is not None))
     print('tétel: %d (nyitott csere %d, zárás %d, rafe %d, kézi %d)' % (len(ki), len(NYITOTT), len(ZARAS), len(rl), len(KEZI)), file=sys.stderr)
     return 0
 
