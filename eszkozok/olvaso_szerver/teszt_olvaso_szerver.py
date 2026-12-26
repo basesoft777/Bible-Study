@@ -1700,6 +1700,17 @@ class TestF187ThayerKartya(unittest.TestCase):
         self.assertIn('szotari_glossza.thayer_glossza(', forras)
         self.assertNotIn('def _th_glossza', forras)
 
+    def test_a_fej_jovahagyott_cimkeje_elsobb(self):
+        """F241-KI23.4: a szócikk elejének jóváhagyott címkéje megelőzi a szövegből kinyert meghatározást, mint a lapon."""
+        con = self._con()
+        con.execute("INSERT INTO szotar_szakasz_cimke VALUES ('Thayer', 'G1311', '', 'fej', '', 'próbacímke')")
+        self.assertNotIn('próbacímke', self._html())
+        eredeti, self._con = self._con, lambda: con
+        try:
+            self.assertIn('próbacímke', self._szoveg(self._html('Gal 3:13')))
+        finally:
+            self._con = eredeti
+
     def test_forditas_nelkuli_pont_jelolve(self):
         """F231 (#22): fordítás nélküli pontnál az angol eredeti áll a kártyában (nem külön blokkban, nem „fordításra vár”)."""
         h = self._html()

@@ -1048,10 +1048,11 @@ def tbesg(con, g):
 
 
 def thayer_javitas(szoveg, javitasok):
-    """A `thayer_forras_javitas` `javitva` soraival (`elotte`, `javitott_alak`) kiegészített szöveg (F215). A `Thayer_teljes.tsv` 15
+    """A `thayer_forras_javitas` `javitva` és `beolvasztva` soraival (`elotte`, `javitott_alak`) kiegészített szöveg (F215). A `Thayer_teljes.tsv` 15
     Strongban egy-egy összefüggő szövegrészt elveszít (F132, M1); a beszúrás helye az `elotte` (a sor szövegének a lyuk előtti 20
     karaktere), amely a teljes szócikkben pontosan egyszer áll: ha nem így van, hiba (néma elcsúszás helyett). Az alkalmazás
-    gépi azonossága a magyar ággal: `thayer_bemenet.javitott_szoveg` ugyanezt az `elotte` + `javitott_alak` párt használja."""
+    gépi azonossága a magyar ággal: a `javitva` sornál `thayer_bemenet.javitott_szoveg` ugyanezt az `elotte` + `javitott_alak` párt
+    használja, a `beolvasztva` sor szövege a szakasztáblában áll (F241-KI23.4)."""
     for elotte, alak in javitasok:
         if szoveg.count(elotte) != 1:
             raise ValueError('Thayer-javítás: az `elotte` (%r) %d helyen áll a szövegben, nem egyen' % (elotte, szoveg.count(elotte)))
@@ -1067,7 +1068,7 @@ def thayer(con, g):
     if not r:
         return None
     try:
-        jav = con.execute("SELECT elotte, javitott_alak FROM thayer_forras_javitas WHERE strong=? AND allapot='javitva' "
+        jav = con.execute("SELECT elotte, javitott_alak FROM thayer_forras_javitas WHERE strong=? AND allapot IN ('javitva','beolvasztva') "
                           "ORDER BY CAST(sorszam AS INTEGER), CAST(sor_poz AS INTEGER) DESC", (g,)).fetchall()
     except sqlite3.OperationalError:
         return r[0]

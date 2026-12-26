@@ -90,6 +90,9 @@ def thayer(m, strongok):
         mezok = x.split('\t')
         if mezok[0] == 'Thayer':
             index.setdefault((mezok[1], mezok[3]), i)
+    if not any(r['szotar'] == 'Thayer' and r['tetel'] not in ('F241-T5', 'F241-D20') for r in m.tabla(HU_JAVITAS)):
+        raise SystemExit('a B78 Thayer-sorai a forrásszövegbe olvadtak (napló: naplok/BEOLVASZTAS/thayer/naplo.tsv); '
+                         'a thayer ág nem fut')
     kesz = set()
     for r in m.tabla(HU_JAVITAS):
         if r['szotar'] != 'Thayer' or (strongok and r['strong'] not in strongok):

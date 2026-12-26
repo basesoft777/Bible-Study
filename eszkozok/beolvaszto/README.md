@@ -13,7 +13,6 @@ python eszkozok/beolvaszto/beolvaszt.py visszajatszas NAPLO [NAPLO ...]
 python eszkozok/beolvaszto/beolvaszt.py utomeres NAPLO [NAPLO ...]   # saját sornaplónál az őrző tesztet követeli (lent)
 python eszkozok/beolvaszto/beolvaszt.py hash FAJL.tsv [--ref REF] [--ki UT]
 python eszkozok/beolvaszto/beolvaszt.py lenyomat naplok/BEOLVASZTAS/bdb_pr/naplo.tsv   # a jegyzék hat mezője: a napló, a tiltó- és az engedélylista `bajt` és `sha1` értéke
-python eszkozok/beolvaszto/thayer_proba.py
 python eszkozok/beolvaszto/teszt_beolvaszto.py [TESZTNEV ...]
 python eszkozok/beolvaszto/teszt_beolvaszto.py --terv MAPPA [--gyoker MAPPA]
 ```
@@ -138,17 +137,13 @@ Ma mindkét tábla üres, ezért a szabály semmit nem enged be.
 
 A beolvasztó a cella akkori szövegéből maga számolja újra a szabályt, és csak a helyre és bájtra azonos cserét engedi be; a visszajátszás és az utómérés ugyanezt minden alaki naplósoron megismétli. Okkódok: `alaki_ismeretlen`, `alaki_hatokor`, `alaki_nem_szabaly`.
 
-Nem alaki, bár a lapgen ma szabályból végzi, ezért két tanút kér:
+Nem alaki, bár a lapgen egykori normalizálója szabályból végezte, ezért két tanút kér:
 
-- **Sophocles és Homer névalakja, és a „… to <név>”** (53 hely): az adatban a modern E. A. Sophocles és modern műcím is áll így (G4521 sz6, G3756 sz2, G2443 sz10 és sz15; G2316 sz3, G2588 sz6; G2309 sz8, G1967 sz2). A lapgen ezeket ma ókori szerzőre írja át: ott is hiba.
+- **Sophocles és Homer névalakja, és a „… to <név>”** (53 hely): az adatban a modern E. A. Sophocles és modern műcím is áll így (G4521 sz6, G3756 sz2, G2443 sz10 és sz15; G2316 sz3, G2588 sz6; G2309 sz8, G1967 sz2). A lapgen normalizálója ezeket ókori szerzőre írta át: hiba volt.
 - **Héber betűt tartalmazó idézőjelpár** (2 hely, G1007 sz2, G1048 sz2): a `'` az ayin átírásjele.
 - **Az árva „>” törlése**: a hiány nyoma lehet. **A héber futam megfordítása**: a szórend tartalmi.
 
 A meglévő szabály nem módosítható, ha már napló hivatkozik rá, mert az utómérése bukna; új viselkedés új szabálynévvel kerül be. Azonos alaki csere később is beadható (a már átírt helyre a szabály nem ad szerkesztést). Tartalmi sor nem vonható vissza, amíg a cellában utána írt alaki sor él.
-
-A Thayer mai 3866 cseréjéből 2443 alaki (idézőjel 1798 jel, névalak 637, zárójel-szóköz 8), 1423 tartalmi (B78 708, árva „>” 342, héber szórend 316, kétséges névalak 53, héber betűs idézőjelpár 4 jel). A mai adaton, a tartalmi sorok nélkül 1541 alaki csere menne be 1153 szakaszban (az idézőjelpár itt egy csere). Az `et_torles` ezen felül, külön mérve 403 csere 259 szakaszban (`scope=Thayer forditas_hu | forras=thayer_proba.py | ts=2026-12-22`); mind a 259 szakasz angol forrásában ugyanannyi `[ET]` áll.
-
-**A Thayer-lánc (KI23.4) előtt rendezendő:** az alaki cserék után 20 B78-sor `hibas_alak`-ja nem illeszkedik, és a lapgen ott megállna; az `et_torles` után további 403 (ezek ma ugyanazt a jelet törlik, tehát vele együtt kerülnek ki); 194 szakaszban megváltozna az olvasói glossza, mert a kiválasztó csak a „…” idézetet ismeri jelentésnek.
 
 ## Átemelt osztály: a BDB-ág élő javításai (F241-KI23.9)
 
@@ -284,6 +279,4 @@ A láncok saját ágon dolgoznak, a gyűjtőágba `--no-ff` merge-dzsel mennek. 
 
 ## A Thayer-lánc teendői
 
-- A beolvasztás a lapgennel együtt megy: a beolvasztott szövegre a B78 sorai már nem illenek (a lapgen megáll), és a `heber_sorrend` másodszor visszafordítaná a futamot.
-- A `thayer_proba.py` 2026-12-22-i mérése: a lap és az olvasó 1932 szakaszban tér el; ebből 16 nem jut a lapra (mind egy szócikk második vagy további `fej` szakasza, amelyet a `thayer_fa` kihagy; `cim` szakasz nincs köztük), a lapon ténylegesen 1916 tér el.
-- A próba várt számai (17 220 / 1932 / 1916) a Thayer-lánc (KI23.4) előtti adatra érvényesek; a lánc után a `test_h` várt értékét át kell írni.
+Rendezve a Thayer-láncban (F241-KI23.4): a javítások a forrásszövegbe olvadtak, a lapgen normalizálója és a `thayer_proba.py` az `archivum/thayer_normalizalo/` alatt áll.

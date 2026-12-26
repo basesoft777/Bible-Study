@@ -1,4 +1,7 @@
-"""lapgen.bemenet.thayer_normalizalo — a Thayer magyar szövegének determinisztikus normalizálója (DT1158 K46,
+"""ARCHÍV (F241-KI23.4, 2026-12-24): a lapgen nem használja; a csereivel a Thayer javításai a forrásszövegbe
+(`adat/forditasok.tsv`, `adat/thayer_szakaszok.tsv`) olvadtak.
+
+lapgen.bemenet.thayer_normalizalo — a Thayer magyar szövegének determinisztikus normalizálója (DT1158 K46,
 DT1153 K39, DT1154 K42; a 2. változat: DT1159–DT1163).
 
 A gerinc a Thayer-szakasz magyar szövegét (B14) a B78 javítósorai UTÁN ezen a függvényen vezeti át

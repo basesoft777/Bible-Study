@@ -86,7 +86,8 @@ def tabla_olvas(ut=None):
 
 
 def javitas_olvas(ut=None):
-    """-> {(Strong, sorszam): (sor_poz, javitott_alak, elotte)} a javítótábla `javitva` soraiból; {} ha nincs fájl."""
+    """-> {(Strong, sorszam): (sor_poz, javitott_alak, elotte)} a javítótábla `javitva` soraiból; {} ha nincs fájl. A
+    `beolvasztva` sor (F241-KI23.4) nincs benne: annak szövege már a szakasztáblában áll (`beolvasztva_olvas`)."""
     ut = os.path.abspath(ut or JAV_TABLA)
     kulcs_ = ('jav', ut)
     if kulcs_ not in _CACHE:
@@ -99,6 +100,26 @@ def javitas_olvas(ut=None):
                 r = dict(zip(fej, s.split('\t')))
                 if r['allapot'] == 'javitva':
                     d[(r['strong'], r['sorszam'])] = (int(r['sor_poz']), r['javitott_alak'], r['elotte'])
+        _CACHE[kulcs_] = d
+    return _CACHE[kulcs_]
+
+
+def beolvasztva_olvas(ut=None):
+    """-> {(Strong, sorszam): javitott_alak} a javítótábla `beolvasztva` soraiból (F241-KI23.4): a beszúrás a
+    `thayer_szakaszok.tsv` szövegében áll, a szakasznézet nem alkalmazhatja; a teljes (nyers) szócikk nézete és a
+    bontó határkeresése igen."""
+    ut = os.path.abspath(ut or JAV_TABLA)
+    kulcs_ = ('beo', ut)
+    if kulcs_ not in _CACHE:
+        d = {}
+        if os.path.exists(ut):
+            with open(ut, encoding='utf-8', newline='') as f:
+                sorok = [s for s in (x.rstrip('\r') for x in f.read().split('\n')) if s and not s.startswith('#')]
+            fej = sorok[0].split('\t')
+            for s in sorok[1:]:
+                r = dict(zip(fej, s.split('\t')))
+                if r['allapot'] == 'beolvasztva':
+                    d[(r['strong'], r['sorszam'])] = r['javitott_alak']
         _CACHE[kulcs_] = d
     return _CACHE[kulcs_]
 
@@ -123,8 +144,9 @@ def szakaszok(strong, tabla=None, javitas=None):
     if sorok is None:
         return None
     jav = javitas_olvas(javitas)
-    if sorok[0]['illesztes'] == 'javitassal' and not any((sp, r['sorszam']) in jav for r in sorok):
-        raise ValueError('%s: `javitassal` illesztés, de nincs `javitva` sora a javítótáblában' % sp)
+    ervenyes = set(jav) | set(beolvasztva_olvas(javitas))
+    if sorok[0]['illesztes'] == 'javitassal' and not any((sp, r['sorszam']) in ervenyes for r in sorok):
+        raise ValueError('%s: `javitassal` illesztés, de nincs `javitva` vagy `beolvasztva` sora a javítótáblában' % sp)
     ki = []
     for r in sorok:
         t = ' '.join(x for x in (r['jel'], javitott_szoveg(r, jav)) if x)

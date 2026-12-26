@@ -1,4 +1,6 @@
-"""A Thayer-normalizáló (`lapgen.bemenet.thayer_normalizalo`; DT1158 K46, DT1153 K39, DT1154 K42, 2. változat:
+"""ARCHÍV (F241-KI23.4, 2026-12-24): történeti; a lapgen `thayer_fa` már nem normalizál, a próbák nem futnak zölden.
+
+A Thayer-normalizáló (`thayer_normalizalo`; DT1158 K46, DT1153 K39, DT1154 K42, 2. változat:
 DT1159–DT1163, DT-F241tmb) próbái: a spec 6. szakaszának bemenet → kimenet táblája, a régi magyar névalakok
 (DT1160), az idempotencia, a B78 utáni kötött sorrend a `thayer_fa`-n, és a glossza-kinyerés (B út: a kiválasztás a
 nyers alakból, a megjelenés normalizált)."""
@@ -7,7 +9,9 @@ import pickle
 import sys
 import unittest
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+_ITT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, _ITT)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(_ITT)), 'eszkozok'))
 from lapgen.tesztek import kozos  # noqa: E402
 
 if hasattr(sys.stdout, 'reconfigure'):
@@ -16,7 +20,7 @@ if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
 import szotari_glossza  # noqa: E402
-from lapgen.bemenet import thayer_normalizalo as N  # noqa: E402
+import thayer_normalizalo as N  # noqa: E402
 
 # (bemenet, kimenet); a kimenet None: változatlan
 ESETEK = (
