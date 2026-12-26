@@ -27,6 +27,9 @@ import unicodedata
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lsj_elotag as ELOTAG  # noqa: E402  (KI23.3: a hibás Perseus-alakok listája; a `keszit` a beírás foltjával használja)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TABLA = os.path.join('adat', 'lsj_forras_javitas.tsv')
 NYERS = os.path.join('konkordancia', 'LSJ_teljes.tsv')
@@ -163,6 +166,8 @@ _TAG = re.compile(r'<[^>]+>')
 _WS = re.compile(r'\s+')
 _ENTRY = re.compile(r'<entryFree\b([^>]*)>(.*?)</entryFree>', re.S)
 _ATTR = re.compile(r'(\w+)="([^"]*)"')
+# a `lang="greek"` jelölés nélkül maradt Beta-számjel a fejezetszám után („5.92.a/” -> „5.92.ά”), KI23.3
+_SZAMJEL = re.compile(r'(\d\s*\.)([a-z]/)(?![^\W_]|/)')
 
 
 def szocikk_szoveg(nyers):
@@ -174,6 +179,7 @@ def szocikk_szoveg(nyers):
         return ' ' + beta_unicode(t.replace('<', '⟨').replace('>', '⟩')) + ' '
     t = _TAG.sub(' ', _GOROG_EL.sub(g, nyers))
     t = html.unescape(t).replace('[schwa]', 'ə').replace('^_', '˘¯')      # a forrás hangjelölései: schwa; rövid-hosszú jel
+    t = _SZAMJEL.sub(lambda m: m.group(1) + beta_unicode(m.group(2)), t)
     return _WS.sub(' ', unicodedata.normalize('NFC', t)).strip()
 
 

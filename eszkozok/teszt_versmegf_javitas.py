@@ -4,10 +4,15 @@ Két rész: (1) szintetikus táblán a felülírás, a pótlás, a rendezés, a 
 (2) a repó generált tábláján (a KK4 kimenetén) a javított sorok — egy pótolt fejezet, egy KEZI-pár, a Dán 3:31,
 egy D-eltolás, egy D′-szomszéd, egy változatlan sor és egy KEZI + igehely_mt sor, valamint a Jóel F146-sorai
 (DT398) — és az idempotencia; (3) F241 (KI23.13): a versszám-javítás értékei, láncpróbája, az üres sorok igazolása, az
-összevont versek listája, a napló-őr (pozitív és negatív), a csere-napló visszajátszása és visszavonása.
+összevont versek listája, a napló-őr (pozitív és negatív), a csere-napló visszajátszása és visszavonása; (4) KI23.3:
+a zár (üres javítótáblával is védi a 436 sort), a zár előállítója és a KK4 megállása a kanonikus célra. A tesztek a mai
+(436 soros) és a kiürített javítótáblával is zöldek.
 """
+import hashlib
 import os
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -25,6 +30,8 @@ VERSSZAM = os.path.join(V.ROOT, 'naplok', 'BEOLVASZTAS', 'versszam')
 sys.path.insert(0, VERSSZAM)
 sys.dont_write_bytecode = True
 import versszam_naplo as N  # noqa: E402
+sys.path.insert(0, os.path.join(V.ROOT, 'naplok', 'BEOLVASZTAS', 'tobbi'))
+import versmegf_zar as Z  # noqa: E402
 
 FEJ = '\t'.join(V.FEJ)
 
@@ -174,10 +181,18 @@ class GeneraltTabla(unittest.TestCase):
         self.assertEqual(self.sor('Hós 2:1'), ['2:2', '2:4', 'KEZI', V.FORRAS])
 
     def test_javitas_halmaz_teljes(self):
-        jav = V.betolt()
-        self.assertEqual(len(jav), 436)   # + 64: F241.Z16 (Jób 41, 4Móz 30, Hós 12)
-        self.assertEqual(sum(1 for v in jav.values() if v[3] == V.FORRAS), 346)
-        self.assertEqual(sum(1 for v in jav.values() if v[3] == V.FORRAS_F146), 90)
+        zar = V.zar_betolt()
+        self.assertEqual(len(zar), 436)   # + 64: F241.Z16 (Jób 41, 4Móz 30, Hós 12)
+        self.assertEqual(sum(1 for v in zar.values() if v[0] == V.FORRAS), 346)
+        self.assertEqual(sum(1 for v in zar.values() if v[0] == V.FORRAS_F146), 90)
+        elo = V._naplo_elo(V.NAPLO)
+        sorok = {k: '\t'.join(p) for k, p in self.t.items()}
+        for k, (forras, h) in zar.items():
+            if k not in elo:
+                self.assertEqual((self.t[k][4], V.sor_hash(sorok[k])), (forras, h), k)
+        jav = V.betolt()                  # a javítótábla vagy üres, vagy pontosan a zárolt 436
+        if jav:
+            self.assertEqual(sorted(jav), sorted(zar))
         for k, (kjv, mt, osz, forras, megj) in jav.items():
             self.assertEqual(self.t[k][1:6], [kjv, mt, osz, forras, megj], k)
 
@@ -370,6 +385,185 @@ class NaploOr(unittest.TestCase):
         except N.Hiba as e:
             self.skipTest('nincs meg az alap commit: %s' % e)
         self.assertIsNone(N.elteres(N.visszajatszas(alap, self.naplo), N.olvas(V.TABLA)))
+
+
+def ideiglenes(teszt, szoveg):
+    f = tempfile.NamedTemporaryFile('w', encoding='utf-8', suffix='.tsv', delete=False, newline='\n')
+    f.write(szoveg)
+    f.close()
+    teszt.addCleanup(os.unlink, f.name)
+    return f.name
+
+
+def olvas_bajt(ut):
+    with open(ut, 'rb') as f:
+        return f.read()
+
+
+class Zar(unittest.TestCase):
+    """KI23.3: a zár a javítótábla kiürülése után is védi a 436 javítósort (javitas={} = üres javítótábla)."""
+
+    KULCS = 'Hós 14:1'
+
+    @classmethod
+    def setUpClass(cls):
+        cls.sorok = tabla_sorok()
+        cls.zar_sorok = olvas_bajt(V.ZAR).decode('utf-8').split('\n')[:-1]
+
+    def _atir(self, mezok):
+        ki = []
+        for l in self.sorok:
+            p = l.split('\t')
+            if p[0] == self.KULCS:
+                for mezo, ertek in mezok.items():
+                    p[V.FEJ.index(mezo)] = ertek
+                l = '\t'.join(p)
+            ki.append(l)
+        self.assertNotEqual(ki, self.sorok)
+        return ki
+
+    def test_ures_javitotabla_betolt(self):
+        p = ideiglenes(self, '# teszt\n' + FEJ + '\tproveniencia\n')
+        self.assertEqual(V.betolt(p), {})
+
+    def test_ures_javitotabla_pozitiv(self):
+        V.naplo_or(self.sorok, javitas={})
+
+    def test_ures_javitotabla_torolt_sor(self):
+        with self.assertRaisesRegex(V.HalmazOrHiba, self.KULCS):
+            V.naplo_or([l for l in self.sorok if not l.startswith(self.KULCS + '\t')], javitas={})
+
+    def test_ures_javitotabla_atirt_mezo(self):
+        for mezo in V.FEJ[1:]:
+            with self.subTest(mezo=mezo), self.assertRaisesRegex(V.HalmazOrHiba, self.KULCS):
+                V.naplo_or(self._atir({mezo: 'x'}), javitas={})
+
+    def test_zar_hianyzik(self):
+        with self.assertRaisesRegex(V.HalmazOrHiba, 'hiányzik'):
+            V.naplo_or(self.sorok, javitas={}, zar=os.path.join(tempfile.gettempdir(), 'nincs_ilyen_versmegf_zar.tsv'))
+
+    def test_zar_ures_vagy_hibas(self):
+        jo = self.zar_sorok
+        fej, adat = jo[:3], jo[3:]
+        k, forras, h = adat[0].split('\t')
+        esetek = {
+            'üres': [],
+            'csak fejléc': fej,
+            'csonka (435 sor)': jo[:-1],
+            'rossz oszlopfej': fej[:2] + ['kulcs\tforras\tsor_hash'] + adat,
+            'nincs GENERÁLT': jo[1:],
+            'rossz hash': fej + ['\t'.join([k, forras, h[:-1]])] + adat[1:],
+            'két oszlop': fej + ['\t'.join([k, h])] + adat[1:],
+            'idegen forras': fej + ['\t'.join([k, 'manual', h])] + adat[1:],
+            'kettős kulcs': fej + adat[:-1] + adat[:1],
+            'belső üres sor': fej + [''] + adat,
+        }
+        for nev, sorok in esetek.items():
+            with self.subTest(nev):
+                p = ideiglenes(self, ''.join(s + '\n' for s in sorok))
+                with self.assertRaisesRegex(V.HalmazOrHiba, 'zárfájlja'):
+                    V.naplo_or(self.sorok, javitas={}, zar=p)
+
+    def test_elo_naplosor_atmegy(self):
+        # egy zárolt sort élő csere-naplósor ír (ideiglenes naplóban): ott a (b) pont véd, a zár-hash nem számít
+        _alap, naplo = N.naplo_bont(N.olvas(N.NAPLO))
+        regi = dict(zip(V.FEJ, next(l for l in self.sorok if l.startswith(self.KULCS + '\t')).split('\t')))
+        uj = {'igehely_mt': '14:2', 'forras': V.FORRAS_F241}
+        csere = '%s-%05d' % (N.LANC, len(naplo) + 1)
+        sorok = []
+        for i, (mezo, ertek) in enumerate(uj.items()):
+            s = dict(naplo[0], azon='%s-%05d' % (N.LANC, len(naplo) + 1 + i), kulcs='igehely_karoli=' + self.KULCS,
+                     mezo=mezo, regi=regi[mezo], uj=ertek, vonatkozik=csere if i else '',
+                     fajta='szarmaztatott' if i else 'csere')
+            sorok.append(s)
+        szoveg = N.olvas(N.NAPLO) + N.naplo_szoveg(None, sorok, fejlec=False)
+        elo = ideiglenes(self, szoveg)
+        V.naplo_or(self._atir(uj), path=elo, javitas={})
+        with self.assertRaisesRegex(V.HalmazOrHiba, self.KULCS):      # a napló értéke nem áll a táblában
+            V.naplo_or(self.sorok, path=elo, javitas={})
+        vissza = dict(sorok[0], azon='%s-%05d' % (N.LANC, len(naplo) + 3), fajta='visszavonas', vonatkozik=csere)
+        halott = ideiglenes(self, szoveg + N.naplo_szoveg(None, [vissza], fejlec=False))
+        V.naplo_or(self.sorok, path=halott, javitas={})                 # visszavonás után újra a zár véd
+        with self.assertRaisesRegex(V.HalmazOrHiba, self.KULCS):
+            V.naplo_or(self._atir(uj), path=halott, javitas={})
+
+    def test_ures_javitotabla_javit_bajtra(self):
+        with mock.patch.object(V, 'betolt', return_value={}), mock.patch.object(V, 'naplo_or', wraps=V.naplo_or) as n:
+            ki = V.javit(self.sorok, naplo=_csendes)
+        n.assert_called_once()
+        self.assertEqual(('\n'.join(ki) + '\n').encode('utf-8'), olvas_bajt(V.TABLA))
+
+    def _javitotabla(self):
+        """A zárolt 436 sorból visszaépített javítótábla (a valódi kiürítése után is használható)."""
+        t = tabla_dict()
+        return ideiglenes(self, FEJ + '\tproveniencia\n' + ''.join(
+            '\t'.join(t[k]) + '\tscope=teszt\n' for k in V.zar_betolt()))
+
+    def test_zar_eloallito_determinisztikus(self):
+        p = self._javitotabla()
+        self.assertEqual(Z.general(p).encode('utf-8'), olvas_bajt(V.ZAR))
+        self.assertFalse(Z.ir(javitas=p))
+        Z.ellenoriz()                                                  # a mai javítótáblával (üressel is)
+        Z.ellenoriz(javitas=ideiglenes(self, FEJ + '\tproveniencia\n'))
+
+    def test_zar_eloallito_megall(self):
+        ures = ideiglenes(self, FEJ + '\tproveniencia\n')
+        with self.assertRaisesRegex(Z.ZarHiba, 'üres'):
+            Z.general(ures)
+        mas = ideiglenes(self, 'más tartalom\n')
+        with self.assertRaisesRegex(Z.ZarHiba, 'nem írom felül'):
+            Z.ir(mas, javitas=self._javitotabla())
+        self.assertEqual(olvas_bajt(mas), 'más tartalom\n'.encode('utf-8'))
+        rontott = olvas_bajt(self._javitotabla()).decode('utf-8').replace('\t14:1\tMT\t', '\t14:2\tKEZI\t', 1)
+        with self.assertRaisesRegex(Z.ZarHiba, 'eltér a javítótáblától'):
+            Z.general(ideiglenes(self, rontott))
+
+
+class KK4Kanonikus(unittest.TestCase):
+    """KI23.3: a KK4-generátor a kanonikus táblát nem írhatja (ideiglenes fán, folyamatként futtatva)."""
+
+    UZENET = 'KK4: MEGÁLLT'
+
+    def setUp(self):
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        self.d = os.path.realpath(d.name)
+        for resz in (('naplok', 'KAROLI_KK4_tabla_veglegesit.py'), ('konkordancia', 'Karoli_versmegfeleltetes.tsv')):
+            os.makedirs(os.path.join(self.d, resz[0]))
+            shutil.copy(os.path.join(V.ROOT, *resz), os.path.join(self.d, *resz))
+        self.tabla = os.path.join(self.d, 'konkordancia', 'Karoli_versmegfeleltetes.tsv')
+
+    def _futtat(self, kimenet=None, cwd=None):
+        env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', PYTHONIOENCODING='utf-8')
+        env.pop('KK4_KIMENET', None)
+        if kimenet is not None:
+            env['KK4_KIMENET'] = kimenet
+        return subprocess.run([sys.executable, os.path.join(self.d, 'naplok', 'KAROLI_KK4_tabla_veglegesit.py')],
+                              cwd=cwd or self.d, env=env, capture_output=True, encoding='utf-8', timeout=60)
+
+    def test_kanonikus_cel_megall(self):
+        elott = hashlib.sha1(olvas_bajt(self.tabla)).hexdigest()
+        esetek = {'alapértelmezett': (None, None),
+                  'abszolút': (self.tabla, None),
+                  'kerülő út': ('../konkordancia/./Karoli_versmegfeleltetes.tsv', os.path.join(self.d, 'naplok'))}
+        link = os.path.join(self.d, 'link.tsv')
+        try:
+            os.symlink(self.tabla, link)
+            esetek['jelképes link'] = (link, None)
+        except OSError:
+            pass                                                       # jogosultság nélküli Windows
+        for nev, (kimenet, cwd) in esetek.items():
+            with self.subTest(nev):
+                r = self._futtat(kimenet, cwd)
+                self.assertNotEqual(r.returncode, 0)
+                self.assertIn(self.UZENET, r.stderr)
+                self.assertNotIn('Traceback', r.stderr)
+                self.assertEqual(hashlib.sha1(olvas_bajt(self.tabla)).hexdigest(), elott)
+
+    def test_mas_cel_nem_all_meg(self):
+        r = self._futtat(os.path.join(self.d, 'proba.tsv'))
+        self.assertNotIn(self.UZENET, r.stderr)
+        self.assertIn('KAROLI_KK1b', r.stderr)                          # a lánc elindult (itt nincs bemenete)
 
 
 class Lancproba(unittest.TestCase):

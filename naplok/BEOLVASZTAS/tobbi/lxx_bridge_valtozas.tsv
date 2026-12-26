@@ -1,0 +1,32 @@
+# GENERÁLT: naplok/BEOLVASZTAS/tobbi/szaraz_proba.py | scope=adat/kulso/lxx_bridge.tsv × L.bridge_sorok() | forras=adat/lxx_strong_javitas.tsv + konkordancia/Macula_heber_*.tsv | ts=2026-12-23
+muvelet	tabla	hebrew_strong	greek_strong	regi_count	uj_count	sor_hash	cella_hash
+modosul	adat/kulso/lxx_bridge.tsv	H0006	G0622	135	136	f319b09c224a1a6031360ed92d59ca8ff7dbcaac	40f7c01f4189510031adccd9c604a128adaf9b00
+modosul	adat/kulso/lxx_bridge.tsv	H0224	G1212	4	2	01f2a2ef5fb763b343d7b7d74ea820194753d234	1b6453892473a467d07372d45eb05abc2031647a
+modosul	adat/kulso/lxx_bridge.tsv	H0504	G1016	5	6	6f92ccca7bd70b02ec2d6c5984f20c7933d2676d	ac3478d69a3c81fa62e60f5c3696165a4e5e6ac4
+modosul	adat/kulso/lxx_bridge.tsv	H1241	G1016	81	95	ea418b2b2601496845994448157330e595255e74	1d513c0bcbe33b2e7440e5e14d0b22ef95c9d673
+eltunik	adat/kulso/lxx_bridge.tsv	H1241	G2353	15		312e9641f89489896f2664e1ba420b9a3c99712d	f1abd670358e036c31296e66b3b66c382ac00812
+eltunik	adat/kulso/lxx_bridge.tsv	H1241	G1003	14		8cce9619f9a8de8df8f2e5b834ca1a7c93b5e7b3	fa35e192121eabf3dabf9f5ea6abdbcbc107ac3b
+eltunik	adat/kulso/lxx_bridge.tsv	H1242	G5459	88		62da2f86ce22323dc9a71f029cc64d2bf7255909	b37f6ddcefad7e8657837d3177f9ef2462f98acf
+modosul	adat/kulso/lxx_bridge.tsv	H1242	G4404	47	135	32a195dd63791fb3412cfd778d6cbb866be88a40	827bfc458708f0b442009c9c9836f7e4b65557fb
+modosul	adat/kulso/lxx_bridge.tsv	H1245	G2212	144	147	f26dae1afa2a96e2fb607085a97d86d3124d62f0	7320828c9153b2a9848d6bc45d3544236b22fc48
+eltunik	adat/kulso/lxx_bridge.tsv	H1245	G2214	3		719417590fd14ed14d0eff7870872588f83b16f3	77de68daecd823babbb58edb1c8e14d7106e83bb
+eltunik	adat/kulso/lxx_bridge.tsv	H1498	G0725	3		68a3876ce279b51449b43c841570e41ed7e8ac89	77de68daecd823babbb58edb1c8e14d7106e83bb
+eltunik	adat/kulso/lxx_bridge.tsv	H2964	G0725	4		4db21309f0ab1b7d9544098f85d26be11be6cf9e	1b6453892473a467d07372d45eb05abc2031647a
+modosul	adat/kulso/lxx_bridge.tsv	H4522	G5411	7	11	32802e53396870c7d69b04e7ae1fe82ed715cde5	902ba3cda1883801594b6e1b452790cc53948fda
+eltunik	adat/kulso/lxx_bridge.tsv	H4522	G5410	4		2d955726b9a0b01612c7c7a414e61474cb6f60ff	1b6453892473a467d07372d45eb05abc2031647a
+modosul	adat/kulso/lxx_bridge.tsv	H5090	G0071	7	8	2605dd3dc4b6f39fa6efc9b28180de1bb3f8ae10	902ba3cda1883801594b6e1b452790cc53948fda
+modosul	adat/kulso/lxx_bridge.tsv	H6499	G3448	76	97	f005c17a42ab322cd9bebf5c002fe8c20c010fb1	d54ad009d179ae346683cfc3603979bc99339ef7
+eltunik	adat/kulso/lxx_bridge.tsv	H6499	G2353	21		14cdd00b4d61e103278aed9d308e16c9e2bb99d1	472b07b9fcf2c2451e8781e944bf5f77cd8457c8
+modosul	adat/kulso/lxx_bridge.tsv	H6510	G1016	9	18	abbfa50228b75c2d1ebac7275f39e666b2c29ecd	0ade7c2cf97f75d009975f4d720d1fa6c19f4897
+eltunik	adat/kulso/lxx_bridge.tsv	H6510	G1003	9		2c7c75f3e1edde85cb21c889c37e98844279a0ff	0ade7c2cf97f75d009975f4d720d1fa6c19f4897
+modosul	adat/kulso/lxx_bridge.tsv	H6605	G0455	73	77	ec235f02325031cae0eb58ccfcd79e3ac2db3bbe	35e995c107a71caeb833bb3b79f9f54781b33fa1
+eltunik	adat/kulso/lxx_bridge.tsv	H6605	G0457	4		121f1ca12e906d0b8a0edd1148191ce3c818eea1	1b6453892473a467d07372d45eb05abc2031647a
+modosul	adat/kulso/lxx_bridge.tsv	H7794	G3448	34	36	d33a52a5fb59fdc3f4794691a9779218b5600812	f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59
+modosul	adat/kulso/lxx_bridge.tsv	H7794	G1016	8	9	7e30782156afffc94e1ba7fdfe85aa271a8cf766	fe5dbbcea5ce7e2988b8c69bcfdfde8904aabc1f
+uj	adat/kulso/lxx_bridge.tsv	H0935	G0071		61	-	-
+uj	adat/kulso/lxx_bridge.tsv	H1241	G3448		19	-	-
+uj	adat/kulso/lxx_bridge.tsv	H1540	G0071		3	-	-
+uj	adat/kulso/lxx_bridge.tsv	H1980	G0071		12	-	-
+uj	adat/kulso/lxx_bridge.tsv	H3947	G0071		6	-	-
+uj	adat/kulso/lxx_bridge.tsv	H5414	G0071		3	-	-
+uj	adat/kulso/lxx_bridge.tsv	H5927	G0071		6	-	-

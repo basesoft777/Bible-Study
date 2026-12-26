@@ -1,0 +1,15 @@
+# GENERÁLT: naplok/BEOLVASZTAS/tobbi/szaraz_proba.py | scope=a nyers gorog_strong / lxx_bridge.tsv olvasói (kézzel összeállított lista, gépi sorszám) | forras=eszkozok/ + naplok/*.py | ts=2026-12-23
+fajl	sorok	mit_olvas	segeden_at	karoli_strong_lanc	megjegyzes
+eszkozok/f08/f08_bemenet.py	40;65;72	gorog_strong	nem	igen (F08)	naplót ír; a 44. kapu kivétellistáján
+eszkozok/macula_chi_xi_felmeres.py	181;218	gorog_strong	nem	nem	F115 felmérés; kivétellistán
+eszkozok/lxx_bridge_egyezes.py	22	lxx_bridge.tsv	nem	nem	F43 felmérés; kivétellistán
+eszkozok/olvaso_pilot/felmeres.py	527	lxx_bridge.tsv (count minimuma)	nem	nem	pilot-mérés; kivétellistán
+naplok/plusz_felmeres_2026-12-06/plusz_meres.py	149	gorog_strong	nem	nem	egyszeri mérés; a kapu nem nézi (eszkozok/ kívüli)
+eszkozok/f17/macula_futtat.py	103;115	forrás-XML greekstrong (a TSV írója)	nem	nem	a nyers oszlopot írja; újrafuttatása felülírná a beírt cserét
+eszkozok/fj2/macula.py	148	forrás-XML greekstrong, nem a TSV oszlopa	-	a TSV-t nem olvassa (fj2)	F06 naplót ír
+eszkozok/f08/f08_dontesek.py	44	a Maculát nem olvassa (forráscímke)	-	nem (F08, gorog_strong az LXX_OS-ből)	adat/lxx_dontesek.tsv előállítója
+eszkozok/sqlite_epit.py	1062;1151	gorog_strong, lxx_bridge.tsv	igen	nem	pardes.db: token_macula, lxx_bridge
+eszkozok/bdb_adatblokk.py	281	lxx_bridge.tsv	igen	nem	
+eszkozok/olvaso_pilot/adat.py	182;372	gorog_strong, lxx_bridge.tsv	igen	nem	
+eszkozok/beolvaszto/beolvaszt.py	712;765	gorog_strong (tanú)	igen	nem	a KI23.3 után a README szerint kikerül
+eszkozok/karoli_strong/, karoli_modern/, f3_4_*.py, merge_karoli_szofaj.py	-	76 fájlból 0 nevezi meg a Maculát vagy a hidat	-	nem (Karoli_Strong_*)	

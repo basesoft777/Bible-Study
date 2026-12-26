@@ -458,6 +458,60 @@ class JeloltSzabaly(unittest.TestCase):
 
 @unittest.skipUnless(os.path.exists(os.path.join(GYOKER, K.JAVITOTT)) and os.path.exists(os.path.join(GYOKER, K.MEK_TSV)),
                      'a javított tábla nincs a repóban')
+class NyersHunkarBemenet(unittest.TestCase):
+    """KI23.3: a kereszthivatkozás-tábla rövidítése (a kieső sorok törlése, a MEK-sorok beszúrása) után is a nyers HunKar-tábla a
+    bemenet; a rövidített táblából az ítéletek egy része (kiesik, jelolt) elveszne."""
+
+    def setUp(self):
+        import shutil
+        import tempfile
+        import karoli_kh_epseg as E
+        self.E = E
+        self.mappa = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.mappa)
+        for modul, nev in ((K, 'HUNKAR'), (E, 'KH')):
+            self.addCleanup(setattr, modul, nev, getattr(modul, nev))
+        nyers = K.hunkar_nyers()
+        self.nyers_db = len(nyers)
+        sorok, lattuk = [], set()
+        for m in nyers:
+            if (m[0], m[1]) not in lattuk and SZ.elfogad(m[0], m[1]):
+                lattuk.add((m[0], m[1]))
+                sorok.append(m[:3])
+        sorok += [[r['Igehely'], r['Kapcsolódó igehely'], r['Kapcsolódó igehely magyar megjelenítése']] for r in SZ.mek_sorok()]
+        self.rovid_db = len(sorok)
+        self.rovid = os.path.join(self.mappa, 'rovid.tsv')
+        K.tsv_ir(self.rovid, ['Igehely', 'Kapcsolódó igehely', 'Kapcsolódó igehely magyar megjelenítése'], sorok)
+
+    def test_osszevet_a_roviditett_tablan_bajtra_a_tarolt(self):
+        import argparse
+        import contextlib
+        import io
+        self.assertEqual((self.nyers_db, self.rovid_db), (32407, 23979))
+        # mindkét modul a rövidített táblát látja: a visszautalás-vizsgálat (karoli_kh_epseg.betolt) sem eshet vissza rá
+        K.HUNKAR = self.E.KH = self.rovid
+        self.assertEqual(len(K.hunkar_nyers()), self.nyers_db)
+        ki = os.path.join(self.mappa, 'ki.tsv')
+        with contextlib.redirect_stdout(io.StringIO()):
+            K.osszevet_main(argparse.Namespace(ki=ki, jelentes=None, ts='2026-11-09', nyers=False))
+        with open(ki, 'rb') as f, open(os.path.join(GYOKER, K.JAVITOTT), 'rb') as g:
+            uj, tarolt = f.read(), g.read().replace(b'\r\n', b'\n')
+        self.assertEqual(uj.count(b'\n'), tarolt.count(b'\n'))
+        self.assertTrue(uj == tarolt, 'az osszevet kimenete eltér a tárolt Karoli_KH_javitott.tsv-től')
+
+    def test_nyers_masolat_nelkul_megall(self):
+        """Ha a git-objektum nem érhető el (vagy más a tartalma), hiba jön; a rövidített tábla nem lesz csendes tartalék."""
+        K.HUNKAR = self.rovid
+        for nev, ertek in (('HUNKAR_BLOB', '0' * 40), ('HUNKAR_SHA256', '0' * 64)):
+            regi = getattr(K, nev)
+            setattr(K, nev, ertek)
+            try:
+                with self.assertRaises(K.NyersHiba):
+                    K.hunkar_nyers()
+            finally:
+                setattr(K, nev, regi)
+
+
 class RepoTablak(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -483,7 +537,7 @@ class RepoTablak(unittest.TestCase):
         kulcsok = collections.Counter((m[0], m[1]) for m in self.jav)
         self.assertEqual([k for k, v in kulcsok.items() if v > 1], [])
         forras = collections.Counter(
-            (m[0], m[1]) for m in K.tsv_sorok(K.HUNKAR) if len(m) > 1 and m[0])
+            (m[0], m[1]) for m in K.hunkar_nyers() if len(m) > 1 and m[0])
         self.assertEqual(sorted(k for k, v in forras.items() if v > 1),
                          [('1Co.12.11', '1Co.7.7'), ('1Co.7.4', '1Co.7.7'), ('1Ki.11.11', '1Ki.6.12'),
                           ('Jos.2.15', 'Act.9.2')])
@@ -725,7 +779,7 @@ class RepoTablak(unittest.TestCase):
     def _hunkar_szotar_sorok(self, forras):
         """A HunKar-forrástábla nyers sorai (duplikátumokkal) szótárként, mint ahogy a fogyasztók olvassák (F181.33)."""
         return [{'Igehely': f, 'Kapcsolódó igehely': c, 'Kapcsolódó igehely magyar megjelenítése': d}
-                for f, c, d in (m[:3] for m in K.tsv_sorok(K.HUNKAR) if len(m) > 2) if f == forras]
+                for f, c, d in (m[:3] for m in K.hunkar_nyers() if len(m) > 2) if f == forras]
 
     def test_egyedi_kulcs_szerint_a_fogyasztoknak(self):
         """F181.33 (DT-F181p): azonos (Igehely, Kapcsolódó igehely) kulcsú sor egyszer jut át a fogyasztóknak."""
