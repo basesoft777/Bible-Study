@@ -1,3 +1,4 @@
+# ARCHÍV (2026-12-26, F241-KI23.7): a KI23.5 tesztek_varthato.patch foltja kiváltotta; a láncban nem fut.
 diff --git a/eszkozok/teszt_szotari_gerinc.py b/eszkozok/teszt_szotari_gerinc.py
 index 09a9f4076..8716430a2 100644
 --- a/eszkozok/teszt_szotari_gerinc.py
