@@ -6,7 +6,10 @@
 - Környezet: `PARDES_TANU_BDB=/home/biblialex/tanu_archivum/pardes_tanu/bdb/api`, `KI235_SCRATCH=<saját mappa a repón kívül>`, `KI235_TS=<nap>`, `KI235_ALAP=<a munkafa>` (enélkül a `teszt_ki235.py` f tétele `FileNotFoundError`-ral bukik).
 - Éles táblába írás nincs, lapgenerálás nincs, merge nincs. Nehéz futás: `python3 eszkozok/gepsor.py futtat --leiras "…" -- …`. Lemez: 4 GB szabad hely alá ne menj.
 
-## Hol tart a KI23.5 (2026-12-25, este; a harmadik gazda)
+## A KI23.5 lezárva (2026-12-26)
+**A végleges lista 10 057 csere** (a fejlécsorral 10 058 sor); a H2282/5 és a H0817/6 kivéve, névvel nyitva (`JELENTES.md` 1b.). A próbabeírás a `894f6db08` alapon zöld. A beírt próbaklón (`utod/j5/proba9/klon`) ezt az állapotot tartja, ez a KI23.7 bemenete. Az alábbi szakasz a 10 062-es lista korábbi állapotáé; az `eredet`-lépés a közös beírásban nem fut.
+
+## Hol tartott a KI23.5 (2026-12-25, este; a harmadik gazda)
 **A kapitány címe: `local_647ca963-b830-4e8a-84c8-3b6ddc8dfc5c`.** Döntések: `KI23_5_dontesek.md`, az utolsó szakasz a legfrissebb.
 - **Kész:** a lista (10 062 csere; ítéletek: `JELENTES.md` 1a.), a tesztfolt, `kieg_m2.tsv`, E9, a H5462 döntéssora (`DT-F241kibdcd`), próbabeírás 0 elutasítottal. Nyitott kérdés nincs.
 - **A KI23.5 kész:** a zárólista a `1f97e4046`-on futott, minden bukás besorolva (`JELENTES.md` 6.); a független Opus-ellenőrt a kapitány indítja. **Hátra:** az ellenőr leletei, majd a KI23.7 5–6. pontja a kapitány jelére (`~/wt-f241-ki23-7`). A `teszt_gerinc.patch` (KI23.7) a `tesztek_varthato.patch` után nem illik (`teszt_szotari_gerinc.py:1014`, H1802): a KI23.7 elején rendezendő.

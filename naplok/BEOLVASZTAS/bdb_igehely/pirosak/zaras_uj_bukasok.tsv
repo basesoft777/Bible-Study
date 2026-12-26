@@ -1,4 +1,4 @@
-# proveniencia: scope=teszt_bdb_zaras.py új sor–kapu bukásai, alap wt-f241-ki23-5-szal vs beírt próbafa proba9 (a 10 060-as és a 10 062-es listán azonos) | forras=adat/forditasok.tsv + adat/bdb_szakaszok.tsv mindkét fán; csere/ki23_5.tsv@282a878bb (10 060); eszkozok/teszt_bdb_zaras.py kapui | ts=2026-12-25
+# proveniencia: scope=teszt_bdb_zaras.py új sor–kapu bukásai, alap wt-f241-ki23-5-szal vs beírt próbafa proba9 (a 10 060-as és a 10 062-es listán azonos) | forras=adat/forditasok.tsv + adat/bdb_szakaszok.tsv mindkét fán; csere/ki23_5.tsv@282a878bb (10 060); eszkozok/teszt_bdb_zaras.py kapui ; a végleges, 10 057-es listán újramérve (2026-12-26): a H2282 2 sora megszűnt | ts=2026-12-26
 teszt	strong	jelentes_szam	kapu	hiba	ok_csoport	igazolas
 test_28_sorai_kapusor_es_normalizalo	H0430	teljes	11_konyvek	a forditasban tobb: 1Kir×1, 2Kir×1	11_konyvek / igehely	igazolt: a magyar elemváltozás azonos az angoléval (17 listasor); szakaszforrással eltűnik
 test_28_sorai_kapusor_es_normalizalo	H1121	teljes	11_konyvek	a forditasbol hianyzik: 2Krón×1; a forditasban tobb: 1Krón×1	11_konyvek / igehely	igazolt: a magyar elemváltozás azonos az angoléval (18 listasor); szakaszforrással eltűnik
@@ -61,8 +61,6 @@ test_kapusor_atmegy_f38_soron	H2077	teljes	2_versszam	hianyzik: 11:5×1; tobblet
 test_kapusor_atmegy_f38_soron	H2114	teljes	2_versszam	hianyzik: 7:2×1; tobblet: 7:21×1	2_versszam / igehely	igazolt: a magyar elemváltozás azonos az angoléval (3 listasor); szakaszforrással eltűnik
 test_kapusor_atmegy_f38_soron	H2199	teljes	2_versszam	hianyzik: 18:28×1; tobblet: 18:23×1	2_versszam / igehely	igazolt: a magyar elemváltozás azonos az angoléval (1 listasor); szakaszforrással eltűnik
 test_kapusor_atmegy_f38_soron	H2256	teljes	2_versszam	hianyzik: 16:5×1; tobblet: 16:6×1	2_versszam / igehely	igazolt: a magyar elemváltozás azonos az angoléval (2 listasor); szakaszforrással eltűnik
-test_kapusor_atmegy_f38_soron	H2282	teljes	11_konyvek	a forditasbol hianyzik: Ezsd×1; a forditasban tobb: 2Krón×1	11_konyvek / igehely	igazolt: a magyar elemváltozás azonos az angoléval (1 listasor); szakaszforrással eltűnik
-test_kapusor_atmegy_f38_soron	H2282	teljes	2_versszam	hianyzik: 4:5×1; tobblet: 7:9×1	2_versszam / igehely	igazolt: a magyar elemváltozás azonos az angoléval (1 listasor); szakaszforrással eltűnik
 test_kapusor_atmegy_f38_soron	H2320	teljes	2_versszam	hianyzik: 26:22×1; tobblet: 26:62×1	2_versszam / igehely	igazolt: a magyar elemváltozás azonos az angoléval (3 listasor); szakaszforrással eltűnik
 test_kapusor_atmegy_f38_soron	H2346	teljes	2_versszam	hianyzik: 20:10×1, 20:11×1; tobblet: 22:11×1, 22:10×1	2_versszam / igehely	igazolt: a magyar elemváltozás azonos az angoléval (6 listasor); szakaszforrással eltűnik
 test_kapusor_atmegy_f38_soron	H2428	teljes	11_konyvek	a forditasbol hianyzik: 1Sám×1; a forditasban tobb: 2Sám×1	11_konyvek / igehely	igazolt: a magyar elemváltozás azonos az angoléval (7 listasor); szakaszforrással eltűnik

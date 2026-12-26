@@ -1,4 +1,4 @@
-**Mért: 10 062 csere, a próbabeírásban 0 elutasított; az utómérés mindkét módja, a visszajátszás és a beolvasztó 140 tesztje zöld; az öt közös teszt közül négy zöld, a `teszt_bdb_zaras.py` 216 új sor–kapu bukást ad, mert a javított magyart a javítatlan nyers forráshoz méri.**
+**Mért: 10 057 csere (a fejlécsorral 10 058 sor), a próbabeírásban a `894f6db08` alapon 0 elutasított; az utómérés mindkét módja, a visszajátszás és a beolvasztó 140 tesztje zöld; az öt közös teszt közül négy zöld, a `teszt_bdb_zaras.py` 214 új sor–kapu bukást ad, mert a javított magyart a javítatlan nyers forráshoz méri.**
 
 # F241 KI23.5 — a BDB igehely-, szórend- és betűcseréinek listája (claude-opus-5-6, 2026-12-25)
 Alap: `e303e18a7` (a gyűjtőág rögzített feje). Adattáblát az ág nem ír; a lista `csere/ki23_5.tsv`, a nyitott helyek névsora `nyitott.tsv`.
@@ -7,9 +7,21 @@ A korábbi, írás nélküli előkészítés jelentése (2026-12-23) a git-előz
 Nyitott kérdés: nincs
 
 ## 1. A lista
-- **10062 csere** (5050 angol, 5012 magyar): szórend 7868, igehely 2090, betű 57, kötés 47.
-- **356 hely név szerint nyitva**, okkal; ebből 232 a felismerő vakfoltjából való, 6 a listából kimaradt jelölt (`csere/kimaradt.tsv`).
+- **10057 csere** (5047 angol, 5010 magyar): szórend 7868, igehely 2085, betű 57, kötés 47.
+- **359 hely név szerint nyitva**, okkal; ebből 232 a felismerő vakfoltjából való, 6 a listából kimaradt jelölt (`csere/kimaradt.tsv`).
 - A két tanú szabálya: a Sefaria BDB-szövege és az idézett vers; egy tanú csak a mért csoportokban és a szerkesztő által név szerint engedett helyeken (D86, D95, D96).
+
+## 1b. A második független ellenőrzés után (2026-12-26)
+A lista 10 062 → 10 057: pontosan 5 sor esett ki (4 csere és 1 kísérősor), más sor egyik mezője sem változott.
+- **H2282/5** (Ezsd 4:5 → 2Krón 7:9, angol és magyar): kivéve, névvel nyitott; a Sefaria ezen a ponton „Ez 45”-öt ír, a javasolt hely hamis.
+- **H0817/6** (4Móz 5:1 → 3Móz 19:22, angol és magyar, és a „6:12” kísérősora): kivéve, névvel nyitott; az új alak kettőzés, mert a 3Móz 19:21-22 közvetlenül előtte áll.
+- **10 057 csere, a fejlécsorral 10 058 sor:** a kapitányi döntés „10 058” száma csak így egyezik; a 4 csere és az 1 kísérősor mind a listán állt (a régi 228., 229., 462., 5465., 5740. sor).
+- A sorok `ts=2026-12-25` dátuma a mérésüké: a nap szándékosan rögzített, hogy a többi sor bájtra azonos maradjon; az újraépítés 2026-12-26-i.
+- **H0587/3** marad: az új hely helyes, a tanúsítása hibás; a tanúmező javítása kiadás utáni tétel.
+- **A négy lap nyitott sorai a `lap_nyitott.tsv` szerint:** a motívum szavain, a KI23.7 jellistái nélkül HAMART-001 30, ISTENTISZT-001 25, TEREMT-001 4, ANTROP-001 17; az 5. pont összesítője csak a szavak szerinti bontás.
+- **`teszt_bdb_zaras.py`:** az új sor–kapu bukás a mérőé (a javított magyart a javítatlan angolhoz méri), nem a listáé, de nem is „örökölt”: név szerint a `pirosak/zaras_uj_bukasok.tsv`-ben állnak. A mérő javítása kiadás utáni tétel.
+- **A 98 régi `teljes` magyar sor** mind `elavult` állapotú, megjelenítő nem olvassa (kapitányi döntés, 2026-12-26, 6. pont).
+- Az `eredet`-lépés a közös beírásban nem fut.
 
 ## 1a. A két megnyitott pont és a döntések átvezetése (2026-12-25)
 A lista 10 098 → 10 062: 36 sor kiesett, 8 új alakja változott, új sor nincs, a többi sor minden mezője azonos.
@@ -44,7 +56,7 @@ A többi folt nem vesz ki javítósort; a `tilto_lekerult.patch` a tiltólistár
 A szórendcserék 122 sorban elhagyták vagy a szóba ragasztva vitték volna tovább a szótár kihagyásjelét („֗֗֗”, a Sefariában „…”). Mindben megmarad, a mai jellel, a Sefaria szerinti helyen: 88 sor géppel, 34 egyenként, indokkal (`kihagyas_kezi.tsv`, 17 angol hely a magyar párjával). Hely nélkül egy sem maradt. Négy helyen (H1598 5., H3772 27., H6951 7., H7786 3. szakasz, 8 sor) a jel a régi alakban is a szóba tapadt: levéve, a Sefaria szerinti helyre téve. További két helyen (H0413 14., H1980 21. szakasz) a jel a szavakba ragadt: ott a jelet is a szavak közé tettük. A `teszt_ki235.py` a teljes listán és cellánként is ellenőrzi, hogy jel nem vész el.
 
 ## 3. A régi alak próbája
-- A nem héber cserék régi alakját a `regi_proba_meres.py` méri: a szócikk szava a régi igehelyen nincs, az újon ott van. **2087 sor mért és hibás**, a mező a mérési tábla sorára mutat (`regi_proba_meres.tsv`).
+- A nem héber cserék régi alakját a `regi_proba_meres.py` méri: a szócikk szava a régi igehelyen nincs, az újon ott van. **2082 sor mért és hibás**, a mező a mérési tábla sorára mutat (`regi_proba_meres.tsv`).
 - A korábbi 23 nem mérhető sorból 18 a mérés javítása után mérhető lett: az ismétlődő szövegű kísérő könyvnevet és a könyvet öröklő számot a végállapotban, a folytatás alakú magyar számot az angol párján mérjük, a két fejezetre bomló számot fejezetenként.
 - 3 sor géppel nem mérhető, de olvasó egyenként ítélte (H0352 4. szakasz, H3701 15. szakasz): a mezőben az olvasó, a nap és az indok áll.
 - A maradék 2 sor egy hely (angol és magyar): H8100/2 „Ammonitess 24:26”. A listából kikerült, név szerint nyitva.
@@ -109,7 +121,9 @@ Teljes névsor soronként: `lap_erintett.tsv` és `lap_nyitott.tsv`. Zárójelbe
   - nyitva: H7307 43. szakasz, „׳י על רוּחַ וַתְּהִי” → „וַתְּהִי רוּחַ י׳ על”: ítélet szerint nem igazolt: olvasó: jó; biztos: nem; a másik is jó: nem; Az ige áll elöl, a רוח י׳ birtokos szerkezet; a versekben (Bír 3:10; 11:29) az על a רוח előtt van, ezért az 1 csak összefoglaló alakként jó. (vak/itelet_olva
 
 ## 6. Próbabeírás és ellenőrzés
-**Próbabeírás** az `e303e18a7` alapon, a meglévő próbaklónon: 10 062 beadott sor, 0 elutasított; utómérés archívummal és nélküle, visszajátszás és összevetés zöld (igazolatlan 0, besorolás nélkül 0); a beolvasztó 140 tesztje mind átment.
+**A végleges lista próbabeírása (2026-12-26)** a gyűjtőág `894f6db08` fején (a szál `a8c2d7d01` commitja sima merge-dzsel, helyi klónon): 10 057 beadott sor, 0 elutasított; utómérés archívummal és nélküle, visszajátszás és összevetés zöld; a beolvasztó 140 tesztje, a `teszt_bont.py`, `teszt_bdb_egyreteg.py`, `teszt_folt_szamlalo.py`, `teszt_szotari_gerinc.py`, `teszt_ki235.py`, `teszt_igehely.py`, `teszt_eredet_lepes.py` zöld; a `teszt_bdb_zaras.py` piros: az alapon 19835, a beírt fán 20049 sor–kapu bukás, 214 új (név szerint: `pirosak/zaras_uj_bukasok.tsv`), 0 megszűnt. A teljes zárólista a végleges listán nem futott újra (KI23.27).
+
+**A korábbi, 10 062-es lista próbabeírása** az `e303e18a7` alapon, a meglévő próbaklónon: 10 062 beadott sor, 0 elutasított; utómérés archívummal és nélküle, visszajátszás és összevetés zöld (igazolatlan 0, besorolás nélkül 0); a beolvasztó 140 tesztje mind átment.
 
 **Tesztek a beírt fán**, a `tesztek_varthato.patch` újramért változatával:
 - zöld: `teszt_bont.py` (73), `teszt_bdb_egyreteg.py` (27), `teszt_folt_szamlalo.py` (59), `teszt_szotari_gerinc.py` (103), a saját `teszt_ki235.py` (20 tétel), `teszt_igehely.py` (12), `teszt_eredet_lepes.py` (5);
