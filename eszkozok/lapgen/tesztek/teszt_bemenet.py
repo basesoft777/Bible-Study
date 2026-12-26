@@ -1,5 +1,6 @@
 """A bemeneti réteg tesztjei: jegyzék, fejléckapu, hiány, olvasási napló, névtábla (GK-23), sablontábla."""
 import os
+import sys
 import unittest
 
 import kozos
@@ -7,6 +8,11 @@ from kozos import JEGYZEK_FEJLEC, alap_minirepo, tsv
 from lapgen import bemenet
 from lapgen.bemenet.jegyzek import Bemenet, BemenetHiba
 from lapgen.szoveg import Kulcs, MotivumId, SablonHiba
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 
 
 class Nevtabla(unittest.TestCase):
