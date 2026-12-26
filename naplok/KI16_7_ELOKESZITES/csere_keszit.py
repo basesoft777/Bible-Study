@@ -5,7 +5,7 @@
     python naplok/KI16_7_ELOKESZITES/csere_keszit.py --gyoker <munkafa a B, a C és a KI23.7 listája UTÁN>
 
 A `--gyoker` tábláiból csak olvas: a régi alaknak a cellában pontosan egyszer kell állnia, a `cella_hash` ennek a
-cellának az ujjlenyomata. A régi alakot a naplok/KI16_meres/KI16_7_1355_besorolas.tsv sora adja (bájtra), az új alak a
+cellának az ujjlenyomata. A régi alakot a naplok/KI16_7_ELOKESZITES/KI16_7_1355_besorolas.tsv sora adja (bájtra), az új alak a
 besorolásé, kivéve ahol az ellenőr két tanúval mást igazolt (5., 6., 8., 16. sor).
 Csoportok (az indok eleje): „1355”: a #1355 14 héber helye; „D93”: Thayer G2671; „D94”: a H8034 megjegyzése;
 „ismert hely”: a két lap ismert, két tanúval igazolt helyei. TSV: split('\\t'); csv modul nincs."""
@@ -23,7 +23,7 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 ITT = os.path.dirname(os.path.abspath(__file__))
 GY = os.path.dirname(os.path.dirname(ITT))
-BESOROLAS = os.path.join(GY, 'naplok', 'KI16_meres', 'KI16_7_1355_besorolas.tsv')
+BESOROLAS = os.path.join(ITT, 'KI16_7_1355_besorolas.tsv')
 KI = os.path.join(ITT, 'csere', 'ki16_7.tsv')
 TS = '2026-12-26'
 FEJ = ['tabla', 'kulcs', 'mezo', 'elofordulas', 'regi', 'uj', 'ok', 'tanuk', 'indok', 'proveniencia', 'regi_proba',
