@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""A `felrak.py` öt esete ideiglenes repóban: pontos, háromutas, kulcsolt tábla, két beszúrás, valódi ütközés (F241-KI23.26).
+"""A `felrak.py` hét esete ideiglenes repóban: pontos, háromutas, kulcsolt tábla, két beszúrás, soros csere, valódi ütközés (F241-KI23.26).
 
     python naplok/BEOLVASZTAS/foproba/teszt_felrak.py"""
 import contextlib
@@ -97,6 +97,15 @@ class Felrak(unittest.TestCase):
     def test_ket_beszuras_a_tabla_soraihoz(self):
         self.assertEqual(self.ket_oldal(ALAP + 's12\tfolt\n', ALAP + 't\tmai1\nt\tmai2\n'), (0, ['kulcsolt']))
         self.assertEqual(self.olvas(TABLA), ALAP + 's12\tfolt\nt\tmai1\nt\tmai2\n')
+
+    def test_soros_csere_torolt_szomszedokkal(self):
+        torolt = ALAP.replace('s1\t1\n', '').replace('s3\t3\n', '').replace('s4\t4\n', '')
+        self.assertEqual(self.ket_oldal(ALAP.replace('s2\t2', 's2\tuj'), torolt), (0, ['kulcsolt']))
+        self.assertEqual(self.olvas(TABLA), torolt.replace('s2\t2', 's2\tuj'))
+
+    def test_soros_csere_torolt_sorra_utkozik(self):
+        self.assertEqual(self.ket_oldal(ALAP.replace('s2\t2', 's2\tuj'), ALAP.replace('s2\t2\n', '').replace('s3\t3\n', '')),
+                         (1, ['UTKOZIK']))
 
     def test_azonos_sor_ket_valtozata_utkozik(self):
         self.assertEqual(self.ket_oldal(ALAP.replace('s2\t2', 's2\tuj'), ALAP.replace('s2\t2', 's2\tmai')), (1, ['UTKOZIK']))

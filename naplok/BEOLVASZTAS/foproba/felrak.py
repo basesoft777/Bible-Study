@@ -126,6 +126,18 @@ def beszuras(elotte, mai, alap, folt):
         len(m), len(f), 'a folté' if elol else 'a mai fáé')
 
 
+def soros_csere(mai, alap, folt):
+    """A folt a részben csak sort sorra cserél, és a cserélt régi sor a mai fában pontosan egyszer, változatlanul áll: csak az a sor
+    változik; a mai fa törlései megmaradnak."""
+    a, f, m = (x.splitlines(True) for x in (alap, folt, mai))
+    parok = [(x, y) for x, y in zip(a, f) if x != y]
+    if len(a) != len(f) or not parok or any(m.count(x) != 1 or y in m for x, y in parok):
+        return None
+    for x, y in parok:
+        m[m.index(x)] = y
+    return b''.join(m), 'soros csere: a folt %d sora a mai fa változatlan sorára illik, a mai fa törlései maradnak' % len(parok)
+
+
 def fesul(mai, alap, uj):
     with tempfile.TemporaryDirectory() as t:
         for n, b in (('mai', mai), ('alap', alap), ('folt', uj)):
@@ -170,7 +182,7 @@ def main():
                     kulcsolt = []
                     if n and rel.endswith('.tsv'):          # soronként kulcsolt tábla: a két oldal más-más sort ír
                         def csere(m):
-                            sz = szabaly(rel, *m.groups()) or beszuras(x[:m.start()], *m.groups())
+                            sz = szabaly(rel, *m.groups()) or beszuras(x[:m.start()], *m.groups()) or soros_csere(*m.groups())
                             kulcsolt.append(sz[1] if sz else '')
                             return sz[0] if sz else m[0]
                         x2 = RX.sub(csere, x)
