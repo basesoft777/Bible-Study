@@ -11,6 +11,7 @@ cellában, és hogy kész-e. A döntést (elfogadott-e) a `DONTES` névsora adja
 import argparse
 import os
 import sys
+import unicodedata
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -18,8 +19,12 @@ if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 ITT = os.path.dirname(os.path.abspath(__file__))
 FEJ = ('azon', 'csoport', 'nyelv', 'tabla', 'kulcs', 'mezo', 'regi', 'uj', 'regi_db', 'uj_db', 'allapot', 'indok')
-# a #1355-ön kívüli sorok döntése: azon + nyelv -> (állapot, indok)
+# név szerinti döntések: azon + nyelv -> (állapot, indok)
 DONTES = {
+    ('k-20', 'angol'): ('nyitott', 'a C lista csak a rendet írja („עָשָׁה לוֺ”); a שׂ pontjának javítása (עָשָׂה) csak a KI24.2 listáján áll, vak ítélettel, elfogadás nélkül'),
+    ('k-20', 'magyar'): ('nyitott', 'a C lista csak a rendet írja („עָשָׁה לוֺ”); a שׂ pontjának javítása (עָשָׂה) csak a KI24.2 listáján áll, vak ítélettel, elfogadás nélkül'),
+    ('k-27', 'angol'): ('kimarad', 'a D94 szerint az angol cella nem változik'),
+    ('k-27', 'magyar'): ('kimarad', 'a D94 helyesbítő megjegyzését a KI16.7 listája írja'),
     ('v-01', 'angol'): ('kimarad', 'a C lista írja (ki23_5.tsv IG2 H7121: „Psa 3:5”, két tanúval); a „+” helyett „;” csak írásjel, nem elfogadott csere'),
     ('v-01', 'magyar'): ('kimarad', 'a C lista írja (ki23_5.tsv IG2 H7121: „Zsolt 3:5”, két tanúval); az „és máshol” előtti írásjel nem elfogadott csere'),
     ('v-02', 'angol'): ('kimarad', 'a KI23.9 már beírta'),
@@ -56,19 +61,19 @@ def main():
         if len(t) != 1:
             hiba.append('%s %s: a kulcs %d sorra illik' % (r['azon'], r['nyelv'], len(t)))
             continue
-        cella = t[0][r['mezo']]
-        rd, ud = cella.count(r['regi']), cella.count(r['uj'])
-        if r['csoport'] == '1355':
+        cella, regi, uj = (unicodedata.normalize('NFD', x) for x in (t[0][r['mezo']], r['regi'], r['uj']))
+        rd, ud = cella.count(regi), cella.count(uj)
+        if (r['azon'], r['nyelv']) in DONTES:
+            allapot, indok = DONTES[r['azon'], r['nyelv']]
+        elif r['csoport'] == '1355':
             allapot, indok = 'kimarad', 'a #1355-tel közös hely: a KI16.7 vagy a C listája írja'
             if rd and r['regi'] != r['uj'] and not ud:
                 allapot, indok = 'nyitott', 'a #1355-tel közös hely, de a régi alak a szótári beírások után is áll'
             elif not ud:
-                indok += '; a mai alak nem betű szerint ez az új alak'
+                indok += '; a mai alak nem betű szerint ez: köztes lépés volt, vagy a beírt lista alakja pontosabb'
         else:
-            if (r['azon'], r['nyelv']) not in DONTES:
-                hiba.append('%s %s: nincs döntés' % (r['azon'], r['nyelv']))
-                continue
-            allapot, indok = DONTES[r['azon'], r['nyelv']]
+            hiba.append('%s %s: nincs döntés' % (r['azon'], r['nyelv']))
+            continue
         ki.append([r['azon'], r['csoport'], r['nyelv'], r['tabla'], r['kulcs'], r['mezo'], r['regi'], r['uj'], str(rd), str(ud), allapot, indok])
     if hiba:
         sys.exit('ÁLLJ: ' + '; '.join(hiba))

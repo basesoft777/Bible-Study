@@ -93,6 +93,7 @@ okok)
   beir naplok/KI16_7_ELOKESZITES/csere/ki16_7.tsv ki16_7; ment "ki16_7"
   python naplok/KI16_7_ELOKESZITES/beir_1355.py --ir | tail -4
   kod kodsor
+  kod vart_okok
   hu okok; vj okok; ment "adat-okok";;
 jeloles)
   kod jeloles
@@ -100,6 +101,8 @@ jeloles)
   ment "olvasott lista"
   python eszkozok/bdb_jelolt/folytatas_jelolt.py ujraszamol --ts "$TS" --ir > "$M/naplo/ujraszamol.log" 2>&1 || { tail -20 "$M/naplo/ujraszamol.log"; exit 4; }
   tail -3 "$M/naplo/ujraszamol.log"
+  # a határ helyretétele a H7235 egy javítósorának szövegét a 23. szakaszból a 21.-be viszi: a kulcsa követi (különben a lapgen megáll)
+  adat jeloles_h7235 "$ITT/folt/h7235_javitosor.patch"
   python $B/bdb_jel/regi_hash.py --gyoker .
   python eszkozok/lapgen_terkep.py --ir > /dev/null; ment "jeloles"
   kod proza;;
