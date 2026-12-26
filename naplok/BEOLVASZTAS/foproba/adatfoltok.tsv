@@ -17,3 +17,4 @@ c	elotte	naplok/BEOLVASZTAS/bdb_igehely/folt/tesztek_varthato.patch	naplok/BEOLV
 c	utana	naplok/BEOLVASZTAS/bdb_igehely/folt/szotar_hu_javitas.patch	adat/szotar_hu_javitas.tsv adat/javitosor_ok.tsv
 jel	cimke	naplok/BEOLVASZTAS/bdb_jel/folt/cimke.patch	adat/bdb_jp_kezi.tsv adat/javitosor_ok.tsv adat/szotar_szakasz_cimke.tsv
 jel	jel_utan	naplok/BEOLVASZTAS/bdb_jel/folt/h0558_javitosor.patch	adat/szotar_hu_javitas.tsv
+jeloles	utana	naplok/BEOLVASZTAS/foproba/folt/h7235_javitosor.patch	adat/szotar_hu_javitas.tsv

@@ -6,7 +6,8 @@
 
 Ok: a B lista 708 sort kivesz az adat/szotar_hu_javitas.tsv-ből, ezért a C és a jel-lánc ugyanezt a táblát író foltja `git apply`-jal
 nem megy fel, pedig a sorai érintetlenek. Szabály: a folt minden törölt sora bájtra, pontosan egyszer álljon a táblában; az új sor
-a törölt sor helyére, tiszta hozzáadásnál a legközelebbi, a táblában pontosan egyszer álló környezeti sor után (vagy elé) kerül.
+a törölt sor helyére, tiszta hozzáadásnál a legközelebbi, a táblában pontosan egyszer álló környezeti sor után (vagy elé), a tábla végéhez fűzött sor a mai
+tábla végére kerül.
 Hiányzó vagy kettős törölt sor, már bent álló új sor, eltérő mezőszám vagy más fájltípus: megáll, és semmit nem ír. A folt
 környezetének hiányát soronként kiírja."""
 import argparse
@@ -71,9 +72,18 @@ def alkalmaz(tabla, tomblista, nev):
         biztos = [hely[x][0] if j != '+' and len(hely.get(x, ())) == 1 and x else None for j, x in tomb]
         megj += ['%s: a folt környezeti sora nincs a táblában: %s' % (nev, x[:80]) for (j, x), h in zip(tomb, biztos)
                  if j == ' ' and x and h is None]
+        # a tábla végéhez fűzött sorok (a tömb végén állnak, előttük környezet): a MAI tábla végére, nem a régi utolsó sor után
+        veg = len(tomb)
+        while veg and tomb[veg - 1][0] == '+':
+            veg -= 1
+        vegere = 0 < veg < len(tomb) and tomb[veg - 1][0] == ' ' and not any(j == '-' for j, _x in tomb)
+        utolso = max(i for i, x in enumerate(tabla) if x)
         for k, (j, x) in enumerate(tomb):
             if j == '-':
                 torolt.add(biztos[k])
+            elif vegere and k >= veg:
+                utana.setdefault(utolso, []).append(x)
+                uj_db += 1
             elif j == '+':
                 elotte = [h for h in biztos[:k] if h is not None]
                 utan = [h for h in biztos[k + 1:] if h is not None]

@@ -374,13 +374,17 @@ class Futas:
         self.fuz(J + '/csere/h0423_mert_szorend_sorok.tsv', N + '/bdb_igehely/mert_szorend.tsv', 2)
         for lista, lanc, db in (('ki23_7_kivetelek', 'ki23_7', 4), ('h0423_szorend', 'ki23_7h', 2),
                                 ('rovidites_jel', 'ki23_7j', 17424), ('kieses_jel', 'ki23_7k', 293)):
+            elott = self.fej()
             self.beolvaszt('%s/csere/%s.tsv' % (J, lista), lanc, db)
             self.commit('F241-KI23.7: %s: %d csere, 0 elutasított' % (lista, db))
             self.bdb_tablak(lanc)
             if lanc == 'ki23_7j':
                 self.adatfolt('jel_utan')
             self.commit_ha_van('F241-KI23.7: generált táblák a(z) %s után' % lanc)
-        self.kod('tesztfolt')       # a 12 elavult várt érték, a cseresorokból levezetve (D116)
+            if lanc == 'ki23_7j':       # a 12 elavult várt érték, a cseresorokból levezetve (D116): a rafe-lista (adat) és a tesztfolt (kód)
+                self.py('vart_levezet', REL + '/vart_levezet.py', '--elott', elott, '--rafe-ir')
+                self.commit('F241-KI23.7: a nyitott rafe-lista a jellista után')
+                self.kod('tesztfolt')
         self.py('regi_hash', J + '/regi_hash.py', '--gyoker', '.')
         self.kieg_ir('atvaltas', kezdet, '--tabla', 'adat/bdb_vers_jelentes.tsv', '--tabla', 'adat/szotar_szakasz_cimke.tsv',
                      '--tabla', 'adat/bdb_jp_kezi.tsv', '--tabla', 'adat/szotar_hu_javitas.tsv', '--elveszett', J + '/atvaltas_tabla.tsv',
@@ -405,6 +409,7 @@ class Futas:
         self.kod('elotte')          # egyetlen tesztfolt: az új mondat várt szövege
         self.bdb_tablak('adatok')
         self.commit_ha_van('F241-KI16.7: a generált szótári táblák az adat-okok után')
+        self.kod('utana')           # két várt érték, amelyet a szótári lista avultat el
 
     def iras_jeloles(self):
         self.kod('elotte')
@@ -420,9 +425,13 @@ class Futas:
         ki = self.py('ujraszamol', 'eszkozok/bdb_jelolt/folytatas_jelolt.py', 'ujraszamol', '--ts', self.ts, '--ir')
         self.var(ki, r'jelölt sor beírva: %s\b' % self.b['jelolt_sor'], 'a beírt jelek')
         self.var(ki, r'K1, K2, határkapu, öt szakasz: RENDBEN', 'a jelölés kapui')
+        if self.b['h7235'] in ('', '-') and not self.a.proba:
+            raise Allj('a H7235 javítósorának foltja (kulcs 23 -> 21) a kapitány jóváhagyására vár: beallitas.tsv, `h7235`')
+        self.adatfolt('utana')      # nélküle a javítósor elárvul, és a lapgen a H7235-öt hordozó lapon megáll
         self.py('regi_hash', N + '/bdb_jel/regi_hash.py', '--gyoker', '.')
         self.py('jeloles_ellenoriz', REL + '/jeloles_ellenoriz.py', '--alap', kezdet)
         self.kieg_ir('jeloles', kezdet, '--tabla', 'adat/bdb_szakasz_hu.tsv', '--tabla', 'adat/bdb_vers_jelentes.tsv',
+                     '--tabla', 'adat/szotar_hu_javitas.tsv',
                      '--fejlec', 'adat/bdb_szakaszok.tsv',
                      '--indok', 'KI23.21: a hamis szakaszhatár jele (folytatas) és a vele újragenerált határ, út, jelentéspont')
         self.commit('F241-KI23.21: a hamis BDB-szakaszhatárok jele: %s sor; a négy generált tábla' % self.b['jelolt_sor'])

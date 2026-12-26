@@ -21,3 +21,10 @@ elo	naplok	733a5fcb7	F241-KI23.26: az A vezérszkriptje a már felrakott foltsor
 elo	naplok	75e64f179	F241-KI23.26: a száraz előkészítés eszközei: illesztő, száraz futás, újrabélyegző, levezető, a KI24.2 maradéka
 jel	tesztfolt	a721d3c9c	F241-KI23.26: a KI23.7 után elavult 12 várt érték tesztfoltja, a cseresorokból levezetve
 elo	naplok	fe7147a75	F241-KI23.26: a 12 várt érték levezetése a cserelistából, soronkénti bizonyítékkal
+elo	naplok	d0083df30	F241-KI23.26: az illesztő harmadik szabálya (soros csere, H0558) teszttel; a várt értékek lépése a száraz futásban
+jel	tesztfolt	009593331	F241-KI23.26: a KI23.7 várt értékeinek tesztfoltja: a visszavont H6307-jel a naplózott javítások közt is
+adatok	utana	68ff11189	F241-KI23.26: az adat-okok (KI16.7) után elavuló két várt érték: a Jób 14:23 és az 1Kir 19:26 javítva
+elo	naplok	926fd3a30	F241-KI23.26: a főpróba foltsora: nyolc feloldás, a várt értékek bizonyítéka, a KI24.2 maradéka, lépésenkénti lenyomat
+elo	naplok	87adcb3b0	F241-KI23.26: az átvételi sorrend próbája a foltsor jelentésében
+elo	naplok	c268bbaf7	F241-KI23.26: az adat-okok (KI16.7) naplómappája a végleges b282db156 fejre (a 4af5f7465 helyett)
+elo	naplok	4df0aad64	F241-KI23.26: az adat-mérő (ki16_szamlalo/adat.py és tesztje) vissza a main változatára (E56 F6)
