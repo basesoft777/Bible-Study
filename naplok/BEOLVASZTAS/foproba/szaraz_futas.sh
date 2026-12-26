@@ -75,11 +75,15 @@ jel2)
   ment "H6307"; hu h6307; vj h6307; ment "H6307 tablak"
   tail -n +2 $B/bdb_jel/csere/h0423_mert_szorend_sorok.tsv >> $B/bdb_igehely/mert_szorend.tsv
   beir $B/bdb_jel/csere/ki23_7_kivetelek.tsv ki23_7; ment "ki23_7"
-  beir $B/bdb_jel/csere/h0423_szorend.tsv ki23_7h; ment "ki23_7h"; hu ki23_7h; vj ki23_7h; ment "ki23_7h tablak";;
+  beir $B/bdb_jel/csere/h0423_szorend.tsv ki23_7h; ment "ki23_7h"; hu ki23_7h; vj ki23_7h; ment "ki23_7h tablak"
+  git rev-parse HEAD > "$M/jellista_elott";;
 jel3)
   beir $B/bdb_jel/csere/rovidites_jel.tsv ki23_7j; hu jelek
   adat jel3_h0558 $B/bdb_jel/folt/h0558_javitosor.patch
-  vj jelek; ment "rovidites_jel";;
+  vj jelek; ment "rovidites_jel"
+  # a jellista után elavult várt értékek: a rafe-lista (adat) és a tesztfolt (kód)
+  python "$ITT/vart_levezet.py" --elott "$(cat "$M/jellista_elott")" --rafe-ir > "$M/naplo/vart.log"; ment "nyitott_rafe"
+  kod vart;;
 jel4)
   beir $B/bdb_jel/csere/kieses_jel.tsv ki23_7k; hu kieses; vj kieses; ment "kieses_jel";;
 okok)
