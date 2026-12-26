@@ -50,7 +50,7 @@ class FelbeszakadtBeiras(unittest.TestCase):
     def fut(self, beir):
         """A `main` az előfeltételek és a lépések helyettesítésével. -> (kilépési kód vagy a kivétel neve, stderr)."""
         err = io.StringIO()
-        with mock.patch.object(P, 'elofeltetelek', lambda g: []), mock.patch.object(P, 'beir', beir), \
+        with mock.patch.object(P, 'elofeltetelek', lambda g, fent: []), mock.patch.object(P, 'beir', beir), \
                 mock.patch.object(P, 'ellenoriz', lambda g: None), contextlib.redirect_stderr(err), \
                 contextlib.redirect_stdout(io.StringIO()):
             try:
@@ -93,6 +93,28 @@ class FelbeszakadtBeiras(unittest.TestCase):
         self.assertEqual((kod, hivas), (1, []), err)
         self.assertIn('csak tiszta', err)
         self.assertNotIn('git -C', err, 'nem ajánlhatja a kézi módosítás eldobását')
+
+
+class FoltokFent(unittest.TestCase):
+    """`--foltok-fent` (F241-KI23.26): folt nem alkalmazódik, de a két kötelező tanúsor hiánya megállít."""
+
+    def test_a_ket_tanusor_a_faban(self):
+        with tempfile.TemporaryDirectory() as g:
+            for nev, sorok in (('mert_tanuk.tsv', 'nev\tcsalad\nPERSEUS_XML\tperseus\n'), ('tanuk.tsv', 'nev\tcsalad\n')):
+                P.ir_bajt(g, 'eszkozok/beolvaszto/' + nev, sorok.encode('utf-8'))
+            self.assertEqual(P.tanusorok_hianya_a_faban(g), ['LXX_OS'])
+            P.ir_bajt(g, 'eszkozok/beolvaszto/tanuk.tsv', 'nev\tcsalad\nLXX_OS\tlxx\n'.encode('utf-8'))
+            self.assertEqual(P.tanusorok_hianya_a_faban(g), [])
+
+    def test_a_kapcsolo_atmegy(self):
+        kapott = []
+
+        def elof(g, fent):
+            kapott.append(fent)
+            return []
+        with mock.patch.object(P, 'elofeltetelek', elof), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual([P.main([]), P.main(['--foltok-fent'])], [0, 0])
+        self.assertEqual(kapott, [False, True])
 
 
 class JavitosorValtozas(unittest.TestCase):

@@ -4,6 +4,8 @@
 
     python naplok/BEOLVASZTAS/tobbi/proba_beiras.py [--gyoker MAPPA]          csak az előfeltételek (nem ír)
     python naplok/BEOLVASZTAS/tobbi/proba_beiras.py [--gyoker MAPPA] --ir     beírás + gépi ellenőrzés
+    … --foltok-fent     a foltok már a fában állnak (a főpróba foltsora, F241-KI23.26): az 1. lépés kimarad, de a két kötelező
+                        tanúsornak a beolvasztó két tanútáblájában kell állnia
 
 Minden bemenet a `--gyoker` fájából jön, a listák és a `folt/*.patch` is. Eltérő alapnál semmi nem íródik: minden
 listatábla bájtra a lista `alap=` commitjában álló legyen, a két javítótábla a mai állapotban, a naplóhelyek üresek, a
@@ -69,6 +71,13 @@ def folt_tanusorok_hianya(adat):
     """A foltból hiányzó, kötelező tanúsorok nevei (hozzáadott sor: `+NÉV<TAB>…`); üres foltnál mind."""
     hozzaadott = [s[1:].split(b'\t')[0] for s in adat.split(b'\n') if s.startswith(b'+') and b'\t' in s]
     return [n for n in KELL_TANUK if n.encode('ascii') not in hozzaadott]
+
+
+def tanusorok_hianya_a_faban(g):
+    """`--foltok-fent`: a kötelező tanúsorok közül a `mert_tanuk.tsv`-ben és a `tanuk.tsv`-ben sem álló nevek."""
+    van = {s.split('\t')[0] for nev in ('mert_tanuk.tsv', 'tanuk.tsv')
+           for s in bajt(g, 'eszkozok/beolvaszto/' + nev).decode('utf-8').split('\n') if '\t' in s}
+    return [n for n in KELL_TANUK if n not in van]
 
 
 def ut(g, rel):
@@ -215,7 +224,7 @@ def valtozas_beir(g):
     print('lsj_forras_javitas: %d sor cserélve: %s' % (len(ki), ' '.join(sorted(ki))))
 
 
-def elofeltetelek(g):
+def elofeltetelek(g, foltok_fent=False):
     baj = []
     for nev in LISTAK:
         alap, tablak = fej_alap(g, nev)
@@ -248,14 +257,20 @@ def elofeltetelek(g):
     adat = [s for s in bajt(g, VM_JAV).decode('utf-8').split('\n') if s and not s.startswith('#')]
     if len(adat) - 1 != VM_DB:
         baj.append('%s: %d adatsor a várt %d helyett' % (VM_JAV, len(adat) - 1, VM_DB))
-    foltok = sorted(glob.glob(os.path.join(glob.escape(ut(g, T + '/folt')), '*.patch')))
-    if not os.path.exists(ut(g, '%s/folt/%s' % (T, KELL_FOLT))):
+    foltok = [] if foltok_fent else sorted(glob.glob(os.path.join(glob.escape(ut(g, T + '/folt')), '*.patch')))
+    if foltok_fent:
+        hiany = tanusorok_hianya_a_faban(g)
+        if hiany:
+            baj.append('--foltok-fent: a beolvasztó tanútábláiban nem áll: %s' % ', '.join(hiany))
+    elif not os.path.exists(ut(g, '%s/folt/%s' % (T, KELL_FOLT))):
         baj.append('hiányzó folt: %s/folt/%s (nélküle minden csere `tanu_ismeretlen`)' % (T, KELL_FOLT))
     else:
         hiany = folt_tanusorok_hianya(bajt(g, '%s/folt/%s' % (T, KELL_FOLT)))
         if hiany:
             baj.append('a %s/folt/%s nem adja hozzá a tanúsort: %s' % (T, KELL_FOLT, ', '.join(hiany)))
-    if not foltok:
+    if foltok_fent:
+        pass
+    elif not foltok:
         baj.append('nincs folt: %s/folt/' % T)
     else:
         r = foltok_git(g, foltok, '--check')
@@ -356,10 +371,11 @@ def jav_cella_egyezes(g, strongok):
 
 
 def beir(g, foltok):
-    r = foltok_git(g, foltok)
-    if r.returncode:
-        raise Allj('a foltok nem alkalmazhatók: %s' % r.stderr.decode('utf-8', 'replace').strip())
-    print('foltok: %s' % ', '.join(os.path.basename(p) for p in foltok))
+    if foltok:
+        r = foltok_git(g, foltok)
+        if r.returncode:
+            raise Allj('a foltok nem alkalmazhatók: %s' % r.stderr.decode('utf-8', 'replace').strip())
+    print('foltok: %s' % (', '.join(os.path.basename(p) for p in foltok) or 'már a fában (--foltok-fent)'))
     B, LJ, M = moduljai(g)
     beolvaszt(g, 'lsj_csere_irhato.tsv', 'lsj')
     csere_s, urit_s = lsj_strongok(g)
@@ -436,11 +452,12 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--gyoker', default=ROOT)
     ap.add_argument('--ir', action='store_true', help='beírás (nélküle csak az előfeltételek)')
+    ap.add_argument('--foltok-fent', action='store_true', help='a foltok már a fában állnak; az alkalmazásuk kimarad')
     a = ap.parse_args(argv)
     g = os.path.abspath(a.gyoker)
     irasban = False
     try:
-        foltok = elofeltetelek(g)
+        foltok = elofeltetelek(g, a.foltok_fent)
         print('előfeltételek rendben (%d folt)' % len(foltok))
         if not a.ir:
             print('próba: semmi nem íródott (--ir)')
