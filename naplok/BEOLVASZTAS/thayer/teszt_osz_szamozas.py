@@ -13,6 +13,10 @@ import osz_szamozas as O  # noqa: E402
 
 
 def main():
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'naplo.tsv')):
+        print('a versszámok már be vannak írva (naplo.tsv): a mérés bemenete, a beírás előtti tábla nincs meg; a beírt állapotot a '
+              '`kapu_versszam.py --alap` és a `versszam_tabla.py --ellenoriz` méri. A teszt kimarad.')
+        return 0
     kim, ki = O.kimenetek()                                  # beolvassa a modulokat is
     s = {(r[0], r[2]): dict(zip(O.FEJ, r)) for r in ki}
     M = O.Modell()

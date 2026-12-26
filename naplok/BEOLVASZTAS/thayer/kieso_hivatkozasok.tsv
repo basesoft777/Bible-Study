@@ -1,5 +1,5 @@
 # GENERÁLT: naplok/BEOLVASZTAS/thayer/valtozaslista.py — kézzel nem szerkesztendő
-# scope=cellánként a hivatkozás-multihalmaz különbsége, a csere azonosítójával | forras=valtozaslista.tsv + Konyv_normalizalo_tabla.tsv | ts=2026-12-23
+# scope=cellánként a hivatkozás-multihalmaz különbsége, a csere azonosítójával | alap=77fdde26002fed5a9c56935f0d3c0e1a215db940 | forras=valtozaslista.tsv + Konyv_normalizalo_tabla.tsv | ts=2026-12-25
 azon	kulcs	nyelv	osztaly	fajta	regi_hivatkozas	uj_hivatkozas
 thj-00012	szotar=Thayer|strong=G0018|entry_id=G18|jelentes_szam=sz11|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:14	Filem 1:14
 thj-00024	szotar=Thayer|strong=G0026|entry_id=G26|jelentes_szam=sz3|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:5	Filem 1:5
@@ -73,7 +73,6 @@ thj-00920	szotar=Thayer|strong=G1889|entry_id=G1889|jelentes_szam=sz2|mezo=fordi
 thj-00933	szotar=Thayer|strong=G1909|entry_id=G1909|jelentes_szam=sz16|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:4	Filem 1:4
 thj-00935	szotar=Thayer|strong=G1909|entry_id=G1909|jelentes_szam=sz24|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:7	Filem 1:7
 thj-00950	szotar=Thayer|strong=G1922|entry_id=G1922|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:6	Filem 1:6
-thj-00960	szotar=Thayer|strong=G1944|entry_id=G1944|jelentes_szam=sz2|mezo=forditas_hu	hu	b78:egyeb	kieso	Gal 3:13	
 thj-00982	szotar=Thayer|strong=G2004|entry_id=G2004|jelentes_szam=sz2|mezo=forditas_hu	hu	filemon	megvaltozott	Fil 1:8	Filem 1:8
 thj-00983	szotar=Thayer|strong=G2007|entry_id=G2007|jelentes_szam=sz4|mezo=forditas_hu	hu	potlas	uj		Ján 9:15
 thj-00997	szotar=Thayer|strong=G2048|entry_id=G2048|jelentes_szam=sz3|mezo=forditas_hu	hu	potlas	uj		Luk 9:12
@@ -417,8 +416,8 @@ thj-03337	strong=G4404|sorszam=2	en	beszuras	uj		Mk 15:1
 thj-03337	strong=G4404|sorszam=2	en	beszuras	uj		Mk 16:2
 thj-03337	strong=G4404|sorszam=2	en	beszuras	uj		Mk 16:9
 thj-03337	strong=G4404|sorszam=2	en	beszuras	uj		Mk 1:35
-thj-03337	strong=G4404|sorszam=2	en	beszuras	uj		Mk 20:1
 thj-03337	strong=G4404|sorszam=2	en	beszuras	uj		Mt 16:3
+thj-03337	strong=G4404|sorszam=2	en	beszuras	uj		Mt 20:1
 thj-03337	strong=G4404|sorszam=2	en	beszuras	uj		Mt 21:18
 thj-03338	strong=G4405|sorszam=4	en	beszuras	uj		? 5:24
 thj-03338	strong=G4405|sorszam=4	en	beszuras	uj		Ján 18:28
