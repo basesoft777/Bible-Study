@@ -1,0 +1,153 @@
+# GENERÁLT: naplok/BEOLVASZTAS/tobbi/lsj_kotojel.py | scope=lsj_csere_irhato.tsv kötőjeles alakjai | forras=PerseusDL/lexica@1c34cdf756c63cf37db61bd366d733431dbd7aa0 | ts=2026-12-25
+strong	alak	eredmeny	azonosito	indok
+G0111	ἀθέμ-ιστος	cimszo	eng1#n1933	
+G0138	ἀν-αιλῆθαι	atnezett		az αἱρέω tárgyalt igealakja
+G0170	ἀκαιρ-έω	cimszo	eng1#n2844	
+G0211	ἀλάβα-στρος	cimszo	eng1#n3814	
+G0234	ἀλίσγ-ημα	cimszo	eng1#n4272	
+G0253	ἄλῡπ-ος	cimszo	eng1#n4715	
+G0293	ἀμφίβληστρ-ον	cimszo	eng1#n5727	
+G0319	ἀναγνωρ-ίζω	cimszo	eng1#n6360	
+G0346	ἀνακεφαλαι-όομαι	cimszo	eng1#n6695	
+G0365	ἀνανε-όομαι	cimszo	eng1#n7056	
+G0392	ἀνα-τάττω	atnezett		attikai alak (-ττ-); a címszó -σσ- alakkal áll a Perseusban
+G0416	ἀνεμ-ίζομαι	cimszo	eng1#n8226	
+G0455	ἀνοίγ-νῡμι	cimszo	eng1#n9146	
+G0475	ἀντιδια-τίθημι	cimszo	eng1#n9889	
+G0499	ἀντίτῠπ-ος	cimszo	eng1#n10631	
+G0512	ἀνωφελ-ής	cimszo	eng1#n10979	
+G0573	δι-πλόος	cimszo	eng4#n27393	
+G0626	ἀπολογ-έομαι	cimszo	eng1#n13108	
+G0631	ἀπομά-ττω	atnezett		attikai alak (-ττ-); a címszó -σσ- alakkal áll a Perseusban; az előtag a javítólistán két tanúval igazolt (lsj_elotag.tsv)
+G0657	ἀποτά-ττω	atnezett		attikai alak (-ττ-); a címszó -σσ- alakkal áll a Perseusban; az előtag a javítólistán két tanúval igazolt (lsj_elotag.tsv)
+G0664	ἀπότομ-ος	cimszo	eng1#n14086	
+G0722	ἀροτρ-ιάω	cimszo	eng1#n15367	
+G0838	αὔξ-ησις	cimszo	eng1#n17483	
+G0857	ἀφειδ-ία	cimszo	eng1#n18186	
+G0930	βᾰσᾰν-ίστρια	atnezett		a βασανιστής nőnemű alakja
+G0930	βᾰσᾰν-ιστής	cimszo	eng2#n19533	
+G0948	βδελύ-ττομαι	atnezett		attikai alak (-ττ-); a címszó -σσ- alakkal áll a Perseusban; az előtag a javítólistán két tanúval igazolt (lsj_elotag.tsv)
+G0957	βελτ-ίων	cimszo	eng2#n19789	
+G0992	βλητ-έον	cimszo	eng2#n20122	
+G0998	βοη-δρόμος	cimszo	eng2#n20210	
+G0998	βοηθ-όος	cimszo	eng2#n20221	
+G1097	ἀνα-γνώοντι	atnezett		a γιγνώσκω szócikkében idézett igealak
+G1127	γρηγορ-έω	cimszo	eng3#n22831	
+G1143	δάκν-ω	cimszo	eng4#n23283	
+G1226	διαβεβαι-όομαι	atnezett		a διαβεβαιόω szócikkében álló mediális alak
+G1226	διαβεβαι-όω	cimszo	eng4#n24538	
+G1230	δια-γίνομαι	atnezett		későbbi γίν-/γῑν- alak; a címszó γιγν- alakkal áll a Perseusban
+G1231	δια-γῑνώσκω	atnezett		későbbi γίν-/γῑν- alak; a címszó γιγν- alakkal áll a Perseusban
+G1279	διαπορ-εύω	cimszo	eng4#n25609	
+G1288	δια-σπάω	cimszo	eng4#n25882	
+G1315	διαχειρ-ίζω	cimszo	eng4#n26289	
+G1316	διαχωρ-ίζω	cimszo	eng4#n26329	
+G1323	δί̆δραχμ-ος	cimszo	eng4#n26419	
+G1429	δωδεκά-φῡλος	cimszo	eng4#n29756	
+G1432	δωρ-εά	cimszo	eng4#n29787	
+G1432	δωρ-εή	atnezett		a δωρεά ión alakja
+G1433	δωρ-έω	cimszo	eng4#n29791	
+G1494	εἰδωλό-θῠτος	cimszo	eng5#n30881	
+G1495	εἰδωλο-λατρία	cimszo	eng5#n30883	
+G1592	ἐκμυκτηρ-ίζω	cimszo	eng5#n32490	
+G1595	ἑκούσι-ος	cimszo	eng5#n32544	
+G1607	ἐκπορ-εύω	cimszo	eng5#n32725	
+G1675	Ἑλλην-ιστής	cimszo	eng5#n33826	
+G1735	ἐν-δέκομαι	cimszo	eng5#n35138	
+G1736	ἐνδημ-έω	cimszo	eng5#n35171	
+G1773	ἔννῠχ-ος	cimszo	eng5#n35889	
+G1797	ἐνυπνι-άζω	cimszo	eng5#n36400	
+G1805	ἐξᾰγορ-άξω	cimszo	eng5#n36494	
+G1809	ἐξαιτ-έω	cimszo	eng5#n36581	
+G1837	ἐξηχ-έω	cimszo	eng5#n37349	
+G1842	ἐξολεθρ-εύω	cimszo	eng5#n37518	
+G1843	ἐξομολογ-έομαι	cimszo	eng5#n37541	
+G1853	ἔξυπν-ος	cimszo	eng5#n37712	
+G1879	ἐπανα-παύω	cimszo	eng5#n38110	
+G1881	ἐπαν-ίστημι	cimszo	eng5#n38215	
+G1888	αὐτό-φωρος	cimszo	eng1#n18013	
+G1902	ἐπεν-δύω	cimszo	eng5#n38638	
+G1920	ἐπι-γίνομαι	atnezett		későbbi γίν-/γῑν- alak; a címszó γιγν- alakkal áll a Perseusban; az előtag a javítólistán két tanúval igazolt (lsj_elotag.tsv)
+G1921	ἐπι-γῑνώσκω	atnezett		későbbi γίν-/γῑν- alak; a címszó γιγν- alakkal áll a Perseusban; az előtag a javítólistán két tanúval igazolt (lsj_elotag.tsv)
+G1925	ἐπιδείκ-νῡμι	cimszo	eng5#n39125	
+G1986	ἐπι-σπάω	cimszo	eng5#n40925	
+G2016	ἐπιφαν-ής	cimszo	eng5#n41485	
+G2060	Ἑρμ-ᾶν	cimszo	eng5#n42595	
+G2097	εὐαγγελ-ίζομαι	cimszo	eng5#n43314	
+G2159	εὔτον-ος	cimszo	eng5#n45313	
+G2208	ζηλ-ωτής	cimszo	eng7#n46225	
+G2238	ἡδύ-οσμος	cimszo	eng8#n46697	
+G2274	ἡσσ-άομαι	cimszo	eng8#n47614	
+G2292	θαρσ-έω	cimszo	eng9#n47897	
+G2369	θῡμι-ᾱτήριον	cimszo	eng9#n49381	
+G2402	ἱδρ-ώς	cimszo	eng10#n49938	
+G2406	ἱερά̄τ-ευμα	cimszo	eng10#n49991	
+G2435	ἱλᾰσ-τήριος	cimszo	eng10#n50352	
+G2607	κατα-γῑνώσκω	atnezett		későbbi γίν-/γῑν- alak; a címszó γιγν- alakkal áll a Perseusban; az előtag a javítólistán két tanúval igazolt (lsj_elotag.tsv)
+G2695	κατα-σφάττω	atnezett		attikai alak; a címszó κατασφάζω; az előtag a javítólistán két tanúval igazolt (lsj_elotag.tsv)
+G2734	κατοπτρ-ίζω	cimszo	eng11#n56078	
+G2774	κεφάλαι-ος	cimszo	eng11#n56978	
+G2831	κλῠδων-ίζω	cimszo	eng11#n58020	
+G3041	λίμν-η	cimszo	eng12#n63314	
+G3081	λῡσῐτελ-έω	cimszo	eng12#n64224	
+G3102	μᾰθήτ-ρια	cimszo	eng13#n64526	
+G3317	μεσο-νύκτιον	atnezett		a μεσονύκτιος semlegesnemű alakja
+G3317	μεσο-νύκτιος	cimszo	eng13#n66470	
+G3320	μεσό-τοιχος	cimszo	eng13#n66509	
+G3338	μεταμέλ-ομαι	cimszo	eng13#n66797	
+G3359	μέτωπ-ον	cimszo	eng13#n67278	
+G3359	μέτωπ-ος	atnezett		a μέτωπον hímnemű mellékalakja
+G3539	νο-έω	cimszo	eng14#n70910	
+G3587	ξῠρ-έω	cimszo	eng15#n71820	
+G3743	ὅσι-ος	cimszo	eng16#n75526	
+G3778	τα-υ-τα	cimszo	eng22#n102608	
+G3829	παν-δοχεῖον	cimszo	eng17#n77332	
+G3829	πανδο-χεύς	atnezett		a πανδοκεύς későbbi alakja (TAGNT Luk 10:35); az előtag a javítólistán két tanúval igazolt (lsj_elotag.tsv)
+G3830	παν-δοκεύς	cimszo	eng17#n77318	
+G3854	παρα-γίνομαι	atnezett		későbbi γίν-/γῑν- alak; a címszó γιγν- alakkal áll a Perseusban
+G3883	παραλλ-ᾰγή	cimszo	eng17#n78337	
+G3884	παραλογ-ίζομαι	cimszo	eng17#n78357	
+G3998	πενιχρ-ός	cimszo	eng17#n80612	
+G4046	περιποι-έω	cimszo	eng17#n81963	
+G4072	δι-έπτατο	cimszo	eng4#n26636	
+G4072	κατ-έπτατο	atnezett		a πέτομαι igekötős aoristosa
+G4072	προσ-έπτατο	atnezett		a πέτομαι igekötős aoristosa
+G4072	ἀν-επτάμαν	atnezett		a πέτομαι igekötős aoristosa
+G4072	ἐκ-πτόμενος	atnezett		a πέτομαι igekötős participiuma
+G4106	πλά̆ν-η	cimszo	eng17#n83468	
+G4132	πλήμῡρ-α	cimszo	eng17#n83812	
+G4139	πλησί-ος	cimszo	eng17#n83854	
+G4198	πορ-εύω	cimszo	eng17#n85734	
+G4255	προαιρ-έω	cimszo	eng17#n86458	
+G4266	προ-γίνομαι	atnezett		későbbi γίν-/γῑν- alak; a címszó γιγν- alakkal áll a Perseusban; az előtag a javítólistán két tanúval igazolt (lsj_elotag.tsv)
+G4267	προ-γῑνώσκω	atnezett		későbbi γίν-/γῑν- alak; a címszó γιγν- alakkal áll a Perseusban; az előtag a javítólistán két tanúval igazolt (lsj_elotag.tsv)
+G4279	προεπ-αγγέλλω	cimszo	eng17#n87358	
+G4287	προθεσμ-ία	cimszo	eng17#n87513	
+G4292	προκαλ-έω	cimszo	eng17#n87626	
+G4313	προπορ-εύω	cimszo	eng17#n88368	
+G4364	προσποι-έω	cimszo	eng17#n89982	
+G4400	προχειρ-ίζω	cimszo	eng17#n90745	
+G4411	πρωτο-κλῐσία	cimszo	eng17#n90982	
+G4500	ῥοιζ-ηδά	cimszo	eng20#n92657	
+G4500	ῥοιζ-ηδόν	atnezett		a szócikkben álló mellékalak (also ῥοιζηδόν)
+G4515	Ῥωμᾰ-ϊστί	cimszo	eng20#n92924	
+G4697	σπλαγχν-ίζω	cimszo	eng21#n95957	
+G4754	στρατ-εύω	cimszo	eng21#n97108	
+G4767	στῠγ-ητός	cimszo	eng21#n97362	
+G4778	συγκᾰκ-ουχέομαι	cimszo	eng21#n97590	
+G4784	συγκατα-τίθημι	cimszo	eng21#n97724	
+G4785	συγκατα-ψηφίζομαι	cimszo	eng21#n97738	
+G4829	συμμερ-ίζω	cimszo	eng21#n98380	
+G4832	σύμμορφ-ος	cimszo	eng21#n98467	
+G4874	συνανα-μείγνῡμι	cimszo	eng21#n99243	
+G4910	συνευωχ-έομαι	cimszo	eng21#n100475	
+G5072	τετρά̆-μηνος	cimszo	eng22#n103443	
+G5150	τρί̆μην-ος	cimszo	eng22#n105043	
+G5152	τρί-στεγος	cimszo	eng22#n105278	
+G5379	φῐλονῑκ-ία	cimszo	eng24#n111340	
+G5380	φῐλόνῑκ-ος	cimszo	eng24#n111341	
+G5433	φρυ-άσσομαι	cimszo	eng24#n112402	
+G5433	φρυ-άττομαι	atnezett		attikai alak (-ττ-); a címszó -σσ- alakkal áll a Perseusban
+G5474	χαλκο-λίβᾰνος	cimszo	eng25#n113136	
+G5493	χειμά-ρρους	atnezett		a χειμάρροος összevont alakja; az előtag a javítólistán két tanúval igazolt (lsj_elotag.tsv)
+G5498	χειρόγρᾰφ-ος	cimszo	eng25#n113618	
