@@ -89,7 +89,7 @@ Ok: a megnevezett hely odavezeti az olvasót, és nem derül ki, hogy olvasóké
 | H7121/15 | takarítási hely: „אָמַר, לֵאמֹר” | D110 |
 | H7121/20 | „1Kir 1:9, 26” az „1Kir 19:26” helyén | D110; adat-okok |
 | G1941/7 | „(Jóel 2:32-ből ([…]))” és a szócikk végi mondat: igaz-e így; valószínűleg versszám esett ki | D110 |
-| G1941, LSJ-mondat | „Ez a szócikk az LSJ-szótár anyagát nem dolgozza fel; … καλέω”: a táblában ma saját szócikk áll; félrevezető-e | DT-F241kaa |
+| G1941, LSJ-mondat | „Ez a szócikk az LSJ-szótár anyagát nem dolgozza fel; … καλέω”: a táblában ma saját szócikk áll; félrevezető-e | kapitányi döntés (KI23.3, 2026-12-24) |
 | H0430 | a rövidítőjelek helye szemmel (a gépi mérő itt „romlott”-at jelzett, a tábla jó); négy névvel nyitott igehely | KI23.7, 5. pont |
 | H9003/44 | „Ézs 9:20”: nem hamis (összevont vers) | 1. ellenőr |
 | H6030/10 | „י׳ + a személy tárgyesete”: helyesen ע׳; névvel nyitott | 1. ellenőr, 2. tétel |

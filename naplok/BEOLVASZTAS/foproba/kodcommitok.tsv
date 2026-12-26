@@ -29,4 +29,4 @@ elo	naplok	87adcb3b0	F241-KI23.26: az átvételi sorrend próbája a foltsor jel
 elo	naplok	c268bbaf7	F241-KI23.26: az adat-okok (KI16.7) naplómappája a végleges b282db156 fejre (a 4af5f7465 helyett)
 elo	naplok	4df0aad64	F241-KI23.26: az adat-mérő (ki16_szamlalo/adat.py és tesztje) vissza a main változatára (E56 F6)
 elo	naplok	cdf8fd7c4	F241-KI23.26: a lapmérő kapu nulla-mércéje vissza két lapra (D112): kód, teszt, séma, az E56 leírása
-elo	naplok	8477a4d84	F241-KI23.26: a foltsor kiegészítésének öt döntése helyőrzővel (DT-F241fpa–fpe)
+elo	naplok	8477a4d84	F241-KI23.26: a foltsor kiegészítésének öt döntése helyőrzővel
