@@ -1,5 +1,74 @@
 # 241 KI23.4 — a Thayer-javítás előkészítése (2026-12-23)
 
+**Mért lelet (lezárás, 2026-12-26):** a végleges Thayer-lista 3414 csere (a korábbi 3371 sor bájtra azonos, 43 új), eldobható klónon 0 elutasított, az utómérés Sefaria-archívummal és nélküle `RENDBEN`, a kivett 723 javítósorból 0 hiányzik, az olvasói összevetés 0 romlott hely (a mai cikkhez mérve, nem a mai olvasóhoz: 0.6); az E2–E39 három ismert okból bukik (E16 PR-cím, E51 négy elavult számlálómérés, E56 lapmérés), a `teszt_thayer_api_koteg.py` a beírt adaton is csak az alap három esetén bukik (0.6).
+
+## 0. A lezárás (2026-12-25/26; 0.1–0.5: claude-sonnet-5-6, 0.6: claude-opus-5-6)
+
+### 0.6 A zárókör (2026-12-26): két látható visszaesés javítva
+
+`scope=3414 soros lista, eldobható klónok (helyi és ~/wt-ki23-4-zaro), alap: 894f6db08; rövid jelentés: mind a 17 220 magyar szakasz | forras=irhato_csereterv.tsv (sha256 a96db0569373d204f72fd85dca88b0610f40e134337060eafbb619f5b4eaf73e), a klónok log mappája | ts=2026-12-26`
+
+A 0.1–0.5 a 3371 soros állapotot írja le; ahol a szám eltér, ez a pont az érvényes.
+
+- **Idézőjel.** A kiválasztó a „…” jelet határnak és tartalék-jelentésnek vette, a '…' jelet nem. Most a mondatba ágyazott rövid „…” (legfeljebb négy szó, vagy „amely…” kezdet) egyik sem; a meghatározást közlő idézet (tartaléknál legalább 12 szó) maradt. A 43 nyitott idézőjelcsere (34 szakasz) ezért beírható: 3371 → 3414, régi sor nem tűnt el, a sorrend megmaradt.
+- **A teljes szótáron:** a mai szövegen 0 rövid jelentés változik. A beírt szövegen a mai cikkhez képest 1 tér el: a G5076 sz5 egy szóval korábban vágódik a hosszabb „Sztrabón” miatt (korábban is ismert). A jelalakbeli eltérés 18 helyett 0.
+- **Az ellenőr 45 párjából kettő nem idézőjel:** G1007 sz2 és G1048 sz2 az ayin átírásjele, a mai cikk téves cseréje (`normalizalo_hamis.tsv`); ezek továbbra is '…' alakban állnak. A `THAYER-IDEZOJEL-ANGOL` számláló beírt értéke 41 helyett 2 (13. folt).
+- **G0105, G0219, G0250:** nincs visszaesés nélküli szabály, amely mindhármat rendezi: az „igehely után nincs meghatározás” 158 fej rövid jelentését érintené (köztük jókat), a „… jelentése:” csonk tágítása 5 másikat ront. Ezért címke a `szotar_szakasz_cimke.tsv`-ben (18. folt), a forrás szó szerinti részlete, tanúval: „sas”, „kakasszó”, „aloé”.
+- **Mellékhatás, név szerint:** az olvasó a fej címkéjét eddig csak akkor használta, ha a szabály nem talált semmit; a 18. folt a címkét előre veszi, mint a cikk. Ettől 10 másik fej rövid jelentése is a már jóváhagyott, a cikkben ma is álló címkére vált: G0012, G0862, G1312, G1944, G2626, G2671, G2692, G3061, G3077, G5351.
+- **Tesztminta:** a `teszt_thayer_api_koteg.py` G1944 mintája helyett G5408 („kicsi”, idézőjel nélkül, a lista nem érinti); a szabály nem változott.
+- **Próbabeírás:** 3414 csere, 0 elutasított, 2532 változott cella; utómérés archívummal és nélküle `RENDBEN`; visszajátszás egyezik (3727 naplósor); romlott hely 0 (a mai cikkhez mérve, l. lent); kivett javítósorból 0 hiányzik; mind a 18 folt felmegy; `ellenoriz.py` 0 sértés.
+- **Négy szám:** angol 517/656, magyar 3316/3316, cikk (lap nélkül) 3238/3285, olvasó 3275/3414.
+- **Tesztek a beírt fán, az alaphoz mérve:** 21 fájl zöld, 7 bukik, és mind a 7 az alapon (`894f6db08`) ugyanazokkal az esetekkel: `teszt_thayer_api_koteg` (`test_modellnev_a_valaszbol`, `test_kapuz_rogzit_azonos_a_meglevo_sorokkal`, `test_rogzit_a_tobbi_sort_bajtra_megtartja`; a két új bukás megszűnt), `thayer_jelolt/teszt_lanc`, `lapgen/teszt_bemenet`, `teszt_adatmero` (14 eset), `teszt_elszamolas` (4 hibasor), `teszt_olvaso_szerver` (`test_1moz_1_25`: `tsk_darab`; `test_zsolt_22`: `bdb_magyar`), `teszt_szokartya_egyseges` (`test_leading_geres_nincs_a_mintan`, BDB). E2–E39: E16, E51 (ugyanaz a négy sor) és E56, mint a 0.4 pontban. Nem futott: a teljes lapgen-tesztsor, az archivált normalizáló tesztje, a minőségőr a teljes adaton
+- **Név szerint nyitva 48** (26 csere, 19 lexikonhely, 2 angol szórend, 1 angol elírás).
+- **A „romlott hely 0” a mai cikkhez mér, nem a mai olvasóhoz.** Ahol a cikk szabálya ma is rossz rövid jelentést adna, a mérés egyezést lát, pedig az olvasóban a rossz szöveg a beírással jelenne meg. Három ilyen fej címkét kapott a 18. foltban, a forrás szó szerinti részletét, tanúval:
+  - G0290 (ἀμπελών, „a vineyard”): „Luk” helyett „szőlő”. A szócikk a szőlőskertről szól, nem a gyümölcsről; a magyar szócikk szava is „szőlő”.
+  - G0027 (ἀγαπητός, „beloved, esteemed, dear, favorite”): „ezért ezzel a jelzővel nagyon gyakran illetik őket gyengéd…” helyett „szeretett”.
+  - G0016 (ἀγαθοποιΐα, „a course of right action, well-doing”): „ha itt L Tr széljegyzete szerint olvasunk” helyett „jócselekvés”.
+- **A három címke ellenőrzése:** az olvasó Thayer-kártyája mind az 5426 szócikkre, a 18. folt előző és mostani címketáblájával, a mai és a lista szerint szimulált magyar szövegen: mindkettőn pontosan ez a három szócikk változik. A 18 folt az index-próbán sorban felmegy. A cserelista és a szabálykód nem változott; a fenti próbabeírás és a tesztsor a három címke előtti, teljes futás nem ismétlődött. `scope=5426 Thayer-szócikk, 3099 magyar csere szimulálva | forras=eldobható klón, folt/18_fej_cimke.patch, irhato_csereterv.tsv | ts=2026-12-26`
+- **Ismert, a kiadás utánra:** a G0018 (latin idézet) és a G0026 (előfordulási mondat) rövid jelentése ugyanilyen; címkét most nem kapott.
+
+
+`scope=3371 soros lista, eldobható klón a VPS-en (~/wt-ki23-4-kor4/kor5), alap: a gyűjtőág 894f6db08 feje | forras=naplok/BEOLVASZTAS/thayer/irhato_csereterv.tsv (sha256 3b1e8b9a43f982bc81df1e76cb667b095bb344b4a0b0f247fdd4d4063c368968), folt/elotte/15, folt/01–17, a kor5 log mappája | ts=2026-12-26`
+
+Alap: a szerkesztő, 2026-12-25: „Mind a 4”, „Holnap 10 kor már indulhat több párhuzamos”; a döntés a kapitányé. Adattábla az ágon nem változott.
+
+### 0.1 A lista
+- **Két közvetlen csere** a mai cellából (`KOZVETLEN_CSERE` a `valtozaslista.py`-ban), tanúval és `cella_hash`-sel: G1188 sz2 „יָשַׁב פְּ לִימִין” → „יָשַׁב לִימִין פְּ” (TAHOT, 1Kir 2:19: „וַתֵּשֶׁב לִימִינוֹ”), G4750 sz3 „אֶל־פֶּה פֶּה דִּבֶּר” → „פֶּה אֶל־פֶּה דִּבֶּר” (TAHOT, 4Móz 12:8: „פֶּה אֶל־פֶּה אֲדַבֶּר”). Ok: a vak ítélő a normalizáló előtorzított köztes alakját kapta. A köztes és a ráépülő sor `helyettesitett`; az `elutasitott_cserek.tsv` két sora már csak a köztes alakot tiltja. A két sor az `EGYEB_ZART` listára került (19 → 21; a 15. folttal 30).
+- **G1105 sz2:** a mai szöveg marad; a `THAYER-SZORA` számláló név szerinti kivétele (`SZORA_KIVETEL`), a minta nem lazult.
+- **Az angol cella** (G1188 sz2, G4750 sz3) hasonló szórendje: két `angol_szorend` sor a nyitott listán, csere nincs.
+- Darabszám: 3371, ebből átemelt 1075, származtatott 313, változott cella 2505. Név szerint nyitva 91 (`nyitott_nev_szerint.tsv`: 69 csere, 19 lexikonhely, 2 angol szórend, 1 angol elírás).
+
+### 0.2 A foltok a 894f6db08 fejen
+A 10. és a 16. folt újrakészült; a 01., 08., 10. és 16. foltból a `TERKEP.md` rész kimaradt (a lépések közt `python eszkozok/lapgen_terkep.py --ir`, commit). Ezen túl: a 15. folt az `EGYEB_ZART` miatt, a 02. folt mind a 708 Thayer-javítósort kiveszi (a három korábban bent hagyottat is) és a `teszt_szotar_javitas.py` várt listája üres, a 13. folt számlálói (`THAYER-FORRAS-OCR` 4, `THAYER-SZORA` 0, `kesz`), a 14. folt számlálótesztje (hat nyitott hely helyett négy). A teljes sorrendben mind felmegy.
+
+### 0.3 Próbabeírás
+- 3371 csere, 0 elutasított; utómérés archívummal és nélküle `RENDBEN`; `hu_illeszt.py` `numstat` 1 1; `kapu_versszam.py` rendben; `forras_javit.py --ellenoriz` rendben; `ellenoriz.py` 0 sértés.
+- Kivett javítósorok: 723 (708 + 15), megvan 570, átírva 152, döntés 1 (G1105 sz2), hiányzik 0. A három hely név szerint: G1188 sz2 és G4750 sz3 „átírva” (közvetlen csere), G1105 sz2 „döntés”. Bent maradt Thayer-javítósor: 0.
+- Négy szám: angol 517/656, magyar 3273/3273, cikk (lap nélkül) 3195/3242, olvasó 3232/3371.
+- Olvasói összevetés: romlott hely 0.
+- Minőségőr, a Thayer része a 894f6db08-hoz: M1, M2, M5 OK; M3 (arány, a 15 beszúrás) és M4 (nincs `vak_thayer.tsv`) sérül, mint a korábbi körben.
+
+### 0.4 E2–E39
+Bukik: E16 (a PR-cím „[ELLENŐRZŐ]” előtagot kíván), E51 négy sora (`THAYER-FORRAS-OCR`, `THAYER-NEVALAK-ANGOL`, `THAYER-IDEZOJEL-ANGOL` elavult mérés, `THAYER-TSV-SZOVEGVESZTES` mérés nélkül; az utolsó lista után egyszer mérendő), E56 (lapmérés elavult). Az alaphoz mérve ezek a beírás következményei; a korábbi E5 és a `THAYER-SZORA` E51-sora megszűnt.
+
+### 0.5 Tesztek
+- **Zöld a beírt fán:** `teszt_beolvaszto` (136 teszt, 0 hiba), `teszt_folt_szamlalo`, `teszt_szotar_javitas`, `teszt_idezes`, `teszt_kartya`, `teszt_szerkezet`, `teszt_nyersjel_meres`, `teszt_hibaok_szamlalo`, `teszt_minoseg`, `teszt_folt_kapu`, `teszt_ellenoriz_13`, `bdb_jelolt` és `thayer_jelolt` tesztek (a `teszt_lanc` kivételével), `teszt_thayer_versszam`, `teszt_thayer_hianyjel`, `teszt_thayer_hivatkozas`, `teszt_kivett_javitosorok`.
+- **Bukik, az alapon ugyanígy:** `teszt_adatmero` (14 bukás, név szerint azonos), `teszt_elszamolas` (4 hibasor azonos), `thayer_jelolt/teszt_lanc`, `lapgen/teszt_bemenet`, `teszt_thayer_api_koteg` közös 2 bukása és 1 hibája.
+- **Bukik, az alapon nem:** `teszt_thayer_api_koteg.py` `test_visszabontas_es_kapuk_strongonkent` és `test_b_javito_visszabontas_es_kapuzas_strongonkent`: a valódi G1944 sz2 cellából épített hamis válasz a jóváhagyott „(Bölcs 3:12 (3:13); 14:8;” alakkal kevesebb könyvnevet tartalmaz, mint a forrás, a `11_konyvek` kapu `javitando`-t ad. Ez nem a két új csere következménye (a G1944 sor a 3369-es listán is benne volt), de a korábbi körben ez a teszt nem futott. Nincs javítva: a teszt igazítása vagy a sor a kapitányé.
+
+**A bukó esetek névsora** (`scope=beírt fán és az alapon | forras=VPS ~/wt-ki23-4-kor4/kor5/log | ts=2026-12-26`):
+- `teszt_thayer_api_koteg`, az alapon is: `test_modellnev_a_valaszbol` (hiba), `test_kapuz_rogzit_azonos_a_meglevo_sorokkal`, `test_rogzit_a_tobbi_sort_bajtra_megtartja`; csak a beírt fán: `test_visszabontas_es_kapuk_strongonkent`, `test_b_javito_visszabontas_es_kapuzas_strongonkent`.
+- `thayer_jelolt/teszt_lanc`: `test_ellenoriz`. `lapgen/teszt_bemenet`: `test_a_mai_pillanatkepek_atmennek`.
+- `teszt_adatmero` (14, a naplóban mind kétszer): „BDB-VERSHIV: elavult cella_hash → ELAVULT, 3-as kilépés, nincs ÉRTÉK (rc 3)”; „BDB-VERSHIV: mind a 2 kézi nem_hiba sor a mérésben”; „BDB-VERSHIV: ÉRTÉK = hiba + szabály-jelöltek”; „BDB-VERSHIV: árva nem_hiba sor → ELAVULT”; „L12-BETUCSERE: elavult cella_hash → ELAVULT, 3-as kilépés, nincs ÉRTÉK (rc 3)”; „L12-BETUCSERE: mind a 15 kézi nem_hiba sor a mérésben”; „L12-BETUCSERE: ÉRTÉK = hiba + szabály-jelöltek”; „L12-BETUCSERE: árva nem_hiba sor → ELAVULT”; „L12: Zsolt 118:12 `בְּאֵשׁ` a szabály találata”; „L12: a H0374 `אושׁ` nem_hiba”; „VERSHIV: a három ismert hely egyszer számít”; „a hibaokok.tsv minden oka a regiszterben: ['BDB-IRASJEL-MARADEK', 'VERSSZAM-MT-HIANY']”; „bemenet változott: pontcim hiba egyezik az élő régi számlálóval”; „ellenpróba L12: mind a 16 hely a mérésben”.
+- `teszt_elszamolas` (4): „teljesség: 66 hiba” (besorolatlan új jelöltfájlok), „visszaellenőrzés: 1789 eltérés” (`adat/sece_betucsere_itelet.tsv` sorai), `t1_d62` és `t6_azonos`: KeyError `('adat/sece_betucsere_itelet.tsv', 'L6 G0236|שְׁנָא')`.
+- Archivált `teszt_thayer_normalizalo`: `test_b78_utan_heber_sorrend`, `test_glossza_futam_nelkuli` (hiba); `test_b78_utan_normalizal`, `test_fej_glossza_es_csak_alak`, `test_fej_glossza_valtozas_kapu`, `test_glossza_nem_valtozik` (G0091 sz9, G4594 sz2, G5611 sz2, G5009 sz4, G4151 sz5).
+- E2–E39: E16 (`eszkozok/ellenoriz.py` a diffben, PR-cím), E51 (`THAYER-FORRAS-OCR`, `THAYER-NEVALAK-ANGOL`, `THAYER-IDEZOJEL-ANGOL`, `THAYER-TSV-SZOVEGVESZTES`), E56 (`adat/lap_hibaszam.tsv` F1).
+
+**Kapitányi döntés (2026-12-26):** a listán csak hamis vagy a mainál rosszabb szöveg miatt legyen változás; minden más lelet név szerint nyitott, kiadás utánra. A fenti bukások ennek megfelelően nincsenek javítva.
+
+- Az archivált `archivum/thayer_normalizalo/teszt_thayer_normalizalo.py` a beírt fán bukik (a 01. folt teszi archívumba, nem futtatandó).
+- **A beírás előtti listán:** `valtozaslista.py --ellenoriz` 0; `teszt_osz_szamozas`, `lista_feltetelek` zöld.
+
 **Mért lelet:** a 344 szóegyezéses zsoltárátváltásból 339 helyes és 5 eltér (1,5%): 3 javítva, 2 nyitva; a versszám-listán 589 átváltás írható be, 11 sor marad nyitva (34 volt).
 
 **A szövegcserék lelete:** a szerkesztő négy döntése után 3037 magyar és 304 angol csere írható be, 68 marad név szerint nyitva; a beírás után 295 szakasz tér el a mai cikktől, ebből 46-ban azért, mert egy mai javítás kimarad, a többi szándékos javítás.
@@ -153,3 +222,22 @@ Angol: 201 kapun át (128 Filemon, 13 versszám, 60 pótlás), 103 átemelt (15 
 14. **B minta, a kapitány (D84 3. alapján):** ahol a Károli-szám már ott áll, a hely egyszer íródik ki, a Károli-szám elöl, pl. „2Móz 39:13 (Septuaginta-számozás: 36:20)”; a Thayer második zárójeles száma a cikkben nem ismétlődik, a szótár szövege nem változik. Az új ítéletek után is 26 hely: 25 tisztán összevonható (a teljes mondatrész a `mondatresz_uj` oszlopban), 1 név szerint nyitva: G3886:9 (a „27:43” nem önálló sor a táblában).
 
 **A gazda technikai döntése:** ahol a zárójeles második szám nem a célversre visz (G1577, G2298, G4679, G5428), az első szám a mérvadó, a második nem kap linket.
+
+## 7. Nyitott tételek a beírás előtt (2026-12-25)
+
+Nyitott kérdés: nincs
+
+Minden maradék név szerinti nyitott tétel:
+
+- **ANTROP-001, három hely** (kiadás utánra): G4151 sz6 (a nyers lexikonból egy vessző hiányzik), G4151 sz13 és G4152 sz7 (üres zárójel, a nyers forrásban is üres).
+- **HAMART-001, G2671 sz2:** az angol szakasz „Verfiuchung” elírása (`nyitott_nev_szerint.tsv`, `ang-01`).
+- **G2882 sz2 és G2899 sz2:** a kiesett elem (146 B.C.; „Hem of Garment”) mindkét nyelvben hiányzik, az angolban a „, ;” marad; a magyar a mai javítást átvette (3369 csere).
+- **G1105 sz2, G1188 sz2, G4750 sz3:** lezárva a 0. pontban (két közvetlen csere; a G1105 a mai szöveggel marad).
+- **E51:** a teljes `push_elott.py` és az E2–E39 a beírt állapoton emiatt bukik (számláló-mérések); az E5 és a `teszt_nyersjel_meres.py` javítva.
+- **Öt számláló (E51):** újramérés egyszer, az utolsó lista után (szál jelentése, 3/b 8/b).
+- **A minőségőr új alapja:** a `rogzit` szűkítése külön PR (3/b 8. lépés).
+- **A 10. és a 16. folt** újrakészült a 894f6db08 fejre (0.2).
+- **E56 és E16:** a lapok hibamérése a beírás után elavult; a PR-cím „[ELLENŐRZŐ]” előtagot kíván.
+- **Nyolc elszámolás-sor `nem_merheto`** (névsor a szál jelentésének 5. pontjában).
+
+A beírt állapot `teszt_adatmero.py` és `teszt_elszamolas.py` eredménye a 17. folttal azonos az alappal.
