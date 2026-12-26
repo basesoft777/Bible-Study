@@ -925,10 +925,10 @@ index 4f1e2968971b5efc66db29a9f376866e39b34107..95e1e2192ab06c515cd9e5cb4be69c3f
          self.assertEqual(tuple(sorok[0]), SJ.OSZLOPOK)
          forras = _forras_sorok()
          tabla = [tuple(s) for s in sorok[1:] if s and s != ['']]
-+        # a Thayer javításai a forrásszövegbe valók (F241-KI23.4); három sort a vak ítélet elutasított, ezek bent maradtak
-+        # (nem alkalmazódnak), más Thayer-sor nem lehet
++        # a Thayer javításai a forrásszövegbe valók (F241-KI23.4): a két közvetlen csere a cellába ment, a G1105 sz2 a mai
++        # szövegen marad (vak ítélet), tehát Thayer-javítósor nem lehet
 +        self.assertEqual(sorted((s[1], s[2]) for s in tabla if s[0] == 'Thayer'),
-+                         [('G1105', 'sz2'), ('G1188', 'sz2'), ('G4750', 'sz3')])
++                         [])
          jav = SJ.b78_szotar_hu_javitas(_B(tabla))
          for kulcs in jav.kulcsok():
              with self.subTest(kulcs=kulcs):
