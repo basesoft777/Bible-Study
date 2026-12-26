@@ -133,6 +133,7 @@ class Versmegfeleltetes:
 
     def __init__(self, konyvek, sorok):
         self._konyvek, self._sorok = konyvek, sorok
+        self._eltolasok = None
 
     def mt_vers(self, vers):
         """(masszoréta vers vagy None, ok): None mellett az ok mondja meg, miért nincs biztos megfelelő."""
@@ -147,6 +148,16 @@ class Versmegfeleltetes:
         if osztaly == _OSZTALY_AZONOS:
             return vers, None
         return None, DbhOk.SZAMOZAS_ELTERES
+
+    def eltolasok(self):
+        """{(könyv, fejezet, vers) a maszoréta szerint: (fejezet, vers) a Károliban} a tábla kitöltött, eltérő számú soraiból."""
+        if self._eltolasok is None:
+            self._eltolasok = {}
+            for vers, (mt, _osztaly) in self._sorok.items():
+                konyv, cv = vers.rsplit(' ', 1)
+                if mt and mt != cv and _MT_VERS_RX.match(mt):
+                    self._eltolasok[(konyv,) + tuple(mt.split(':'))] = tuple(cv.split(':'))
+        return self._eltolasok
 
 
 def b34_versmegfeleltetes(b):

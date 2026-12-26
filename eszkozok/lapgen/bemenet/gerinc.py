@@ -19,7 +19,7 @@ import bdb_tagolas
 import szotari_glossza
 from thayer_jelolt import thayer_bemenet
 
-from lapgen.bemenet import frissesseg
+from lapgen.bemenet import frissesseg, ubs
 from lapgen.bemenet.jegyzek import BemenetHiba
 from lapgen.bemenet.kartya import idezo_pontok, ketes_pont
 from lapgen.bemenet.konyvek import b63_konyvek
@@ -613,16 +613,26 @@ class Gerinc:
         return self._bdb_vj.feloldott.get(strong_kod, [])
 
     def karoli_terkep(self, strong_kod):
-        """{(könyv, fejezet, vers) az MT szerint: (fejezet, vers) a Károliban} a Strong átkulcsolt példahely-soraiból."""
-        ki = {}
+        """{(könyv, fejezet, vers) az MT szerint: (fejezet, vers) a Károliban} a Strong átkulcsolt példahely-soraiból; amit ezek nem
+        fednek, azt a teljes verstábla adja (B34; F241-KI23.7, D80), a `KaroliTerkep.tartalek` kulcsaival. Ahol a Strong saját sora az
+        azonos számot mondja ki (a lovak: Neh 7:68), a tartalék nem írja felül."""
+        ki, azonos = KaroliTerkep(), set()
         for sorok in self._bdb_vj.values():
             for r in sorok:
-                if r['strong'] != strong_kod or not (r.get('vers_feloldas') or '').startswith('atkulcsolt'):
+                if r['strong'] != strong_kod:
+                    continue
+                if r.get('mt_vers') and r['mt_vers'] == r.get('karoli_vers'):
+                    azonos.add(_VERS_RX.match(r['mt_vers']).groups())
+                if not (r.get('vers_feloldas') or '').startswith('atkulcsolt'):
                     continue
                 m1 = _VERS_RX.match(r.get('mt_vers') or '')
                 m2 = _VERS_RX.match(r.get('karoli_vers') or '')
                 if m1 and m2 and m1.group(1) == m2.group(1) and m1.groups() != m2.groups():
                     ki[(m1.group(1), m1.group(2), m1.group(3))] = (m2.group(2), m2.group(3))
+        for kulcs, cel in ubs.b34_versmegfeleltetes(self._b).eltolasok().items():
+            if kulcs not in ki and kulcs not in azonos:
+                ki[kulcs] = cel
+                ki.tartalek.add(kulcs)
         return ki
 
     def _thayer_szakaszok(self):
@@ -746,6 +756,14 @@ def b18_bdb_szakasz_hu(b):
     frissesseg.fejlec_kapu(b, 'B18')
     return {(r['strong'], r['sorszam']): r
             for r in _sorok(b, 'B18', ('strong', 'sorszam', 'kategoria', 'szoveg_hu'))}
+
+
+class KaroliTerkep(dict):
+    """Az MT → Károli számtérkép; `tartalek`: a teljes verstáblából (nem a Strong saját soraiból) jött kulcsok."""
+
+    def __init__(self, *a):
+        super().__init__(*a)
+        self.tartalek = set()
 
 
 class VersJelentes(dict):

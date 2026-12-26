@@ -4414,7 +4414,7 @@ def gerinc_blokk(adat, szotar, strong, motivum_sorai, ctx=None):
             # F182 (F32): a kutatói rétegben (az apparátusban) a BDB magyar szövegének hivatkozásai Károli-számozással, az
             # eredeti (héber) szám jelölésével; az olvasói réteg „A motívum helyein” sora eleve Károli-vers
             # (itt a `bek[2:]` még csak a kutatói tartalom; az olvasói réteg lent, külön épül)
-            terkep = bdb_karoli_terkep(adat, strong)
+            terkep = bdb_karoli_terkep(adat, strong, teljes=True)
             kv = karoli_versek()
             bek[2:] = [karoli_szamozas(b, terkep, kv) for b in bek[2:]]
     napl['elnyelt'] = ['%s → %s' % (' '.join(k), ' '.join(v)) for k, v in sorted(elnyelt.items())]
@@ -4487,22 +4487,68 @@ BDB_ROVIDITES_ALTALANOS = BR.ALTALANOS
 # `atkulcsolt*`, `mt_vers` ≠ `karoli_vers`); a forrás szövege nem változik. A könyv és a fejezet a folytatólagos hivatkozásra
 # öröklődik („5Móz 29:11, 13” — a 13 is 5Móz 29).
 KAROLI_SZAM_JEL = ' (héber számozás: %s)'
-_HIV_TOK = re.compile(r'(?P<k>(?<![\w])(?:[1-5])?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{1,6})\s(?P<c>\d{1,3}):(?P<v>\d{1,3})(?![\d:])'
-                      r'|(?<![\w:.])(?P<c2>\d{1,3}):(?P<v2>\d{1,3})(?![\d:])'
-                      r'|(?<=, )(?P<v3>\d{1,3})(?![\d:])')
+# F241-KI23.7 (D80): a szám után álló kettőspont („Hós 2:25: …”) nem zárja ki a hivatkozást, csak a „:szám” folytatás; a könyvneves
+# alakban a fejezet után egy fölös szóköz állhat („Náh 2 :14”). A „JSir” (Siralmak) könyvnév: nélküle a száma az előző könyvé lenne
+# („Zak 9:9; JSir 2:13”). A vessző utáni nyelvtani személy („2Sám 19:20, 1. egyes szám”) nem vers.
+_HIV_TOK = re.compile(r'(?P<k>(?<![\w])(?:JSir|(?:[1-5])?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{1,6}))\s(?P<c>\d{1,3})\s?:(?P<v>\d{1,3})(?!\d|:\d)'
+                      r'|(?<![\w:.])(?P<c2>\d{1,3}):(?P<v2>\d{1,3})(?!\d|:\d)'
+                      r'|(?<=, )(?P<v3>\d{1,3})(?!\d|:\d)(?!\.? (?:egyes|többes|kettes|hímnemű|nőnemű|közös) )')
+# a már átváltott szám („Préd 5:1 (héber számozás: 4:17)”) és a zárójeles eredetije: újra nem váltható
+_ATVALTOTT_UTAN = re.compile(r'\s*\(héber számozás:')
+_ATVALTOTT_ELOTT = re.compile(r'\(héber számozás:\s*$')
+# más bibliakiadás száma („van d. H. 12:36”, „Baer 32:15”): a teljes verstábla nem írhatja át
+_MAS_KONYV_ELOTT = re.compile(r'(?:[A-ZÁÉÍÓÖŐÚÜŰ][\w.]*|\^)\s*$')      # „Ecclus 12:8”, „Hal 3:1”: nem az előző könyv száma
+_MAS_KIADAS_ELOTT = re.compile(r'(?:\b[Vv](?:an|\.) ?d\. ?H|\b(?:Baer|Bear|Gi|Ginsb|Ginsburg))[\s.,;]*(?:v\.)?\s*$')
 
 
-def bdb_karoli_terkep(adat, strong):
-    """{(könyv, fejezet, vers) az MT szerint: (fejezet, vers) a Károliban} a Strong 2.29-soraiból (csak az átkulcsolt sorok)."""
-    ki = {}
+def atvaltott(szoveg, m):
+    """Igaz, ha a hivatkozás már a Károli-számozás kimenete (a szám vagy a zárójeles héber eredetije)."""
+    return bool(_ATVALTOTT_UTAN.match(szoveg, m.end()) or _ATVALTOTT_ELOTT.search(szoveg[max(0, m.start() - 20):m.start()]))
+
+
+def nem_tartalek(szoveg, m, elozo):
+    """Igaz, ha a számot a teljes verstábla nem válthatja át: más bibliakiadásé, vagy könyvnév nélkül áll egy más mű neve után; a
+    vesszős folytatás (`elozo`: az előző hivatkozás ítélete) örökli."""
+    if m.group('k'):
+        return False
+    if m.group('v3'):
+        return elozo
+    elotte = szoveg[max(0, m.start() - 40):m.start()]
+    return bool(_MAS_KIADAS_ELOTT.search(elotte) or _MAS_KONYV_ELOTT.search(elotte))
+
+
+class KaroliTerkep(dict):
+    """Az MT → Károli számtérkép; `tartalek`: a teljes verstáblából (nem a Strong saját soraiból) jött kulcsok."""
+
+    def __init__(self, *a):
+        super().__init__(*a)
+        self.tartalek = set()
+
+
+def bdb_karoli_terkep(adat, strong, teljes=False):
+    """{(könyv, fejezet, vers) az MT szerint: (fejezet, vers) a Károliban} a Strong 2.29-soraiból (csak az átkulcsolt sorok);
+    `teljes`: a többi eltolt vers a versmegfeleltetésből (`tartalek`), kivéve, ahol a Strong saját sora azonos számot mond."""
+    ki, azonos = KaroliTerkep(), set()
     for sorok in adat['bdb_vj'].values():
         for r in sorok:
-            if r['strong'] != strong or not (r.get('vers_feloldas') or '').startswith('atkulcsolt'):
+            if r['strong'] != strong:
+                continue
+            if r.get('mt_vers') and r['mt_vers'] == r.get('karoli_vers'):
+                azonos.add(re.match(r'^(.+) (\d+):(\d+)$', r['mt_vers']).groups())
+            if not (r.get('vers_feloldas') or '').startswith('atkulcsolt'):
                 continue
             m1 = re.match(r'^(.+) (\d+):(\d+)$', r.get('mt_vers') or '')
             m2 = re.match(r'^(.+) (\d+):(\d+)$', r.get('karoli_vers') or '')
             if m1 and m2 and m1.group(1) == m2.group(1) and m1.groups() != m2.groups():
                 ki[(m1.group(1), m1.group(2), m1.group(3))] = (m2.group(2), m2.group(3))
+    for r in L.read_tsv_skip_comments(VERSMEGFELELTETES_TSV) if teljes else ():
+        konyv, cv = r['igehely_karoli'].rsplit(' ', 1)
+        mt = r['igehely_mt'].strip()
+        if re.match(r'^\d+:\d+$', mt) and mt != cv:
+            kulcs = (konyv,) + tuple(mt.split(':'))
+            if kulcs not in ki and kulcs not in azonos:
+                ki[kulcs] = tuple(cv.split(':'))
+                ki.tartalek.add(kulcs)
     return ki
 
 
@@ -4527,7 +4573,10 @@ def szotari_hivatkozasok(szoveg):
                 continue
             vers = m.group('v3')
         elozo_veg = m.end()
-        ki.append((m, konyv, fej, vers))
+        # F241-KI23.7: a szótár szövegében a „Sir” a Sirák fia (Ecclus.), nem a Siralmak (azt a forrás „Lam”, a fordítás „JSir”
+        # alakban írja): a száma és a folytatása nem vizsgált hivatkozás (sem átváltás, sem „nincs ilyen vers” jel)
+        if konyv != 'Sir':
+            ki.append((m, konyv, fej, vers))
     return ki
 
 
@@ -4555,8 +4604,16 @@ def karoli_szamozas(szoveg, terkep, versek=None):
     if not terkep and not versek:
         return szoveg
     ki, poz = [], 0
+    tiltott, kiirt = False, None        # `kiirt`: a lapon utoljára kiírt fejezet (a folytatás vers-száma ahhoz tartozna)
     for m, konyv, fej, vers in szotari_hivatkozasok(szoveg):
+        tiltott = nem_tartalek(szoveg, m, tiltott)
+        if not m.group('v3'):
+            kiirt = fej
+        if atvaltott(szoveg, m):
+            continue
         cel = (terkep or {}).get((konyv, fej, vers))
+        if cel and tiltott and (konyv, fej, vers) in getattr(terkep, 'tartalek', ()):
+            cel = None
         if not cel:
             if (versek and konyv in versek['konyvek'] and '%s %s:%s' % (konyv, fej, vers) not in versek['versek']):
                 ki.append(szoveg[poz:m.end()] + NINCS_KAROLI_JEL)
@@ -4565,10 +4622,11 @@ def karoli_szamozas(szoveg, terkep, versek=None):
         eredeti = '%s:%s' % (fej, vers)
         if m.group('k'):
             uj = '%s %s:%s' % (konyv, cel[0], cel[1])
-        elif m.group('c2') or cel[0] != fej:
+        elif m.group('c2') or cel[0] != kiirt:
             uj = '%s:%s' % cel
         else:
             uj = cel[1]
+        kiirt = cel[0]
         ki.append(szoveg[poz:m.start()] + uj + KAROLI_SZAM_JEL % eredeti)
         poz = m.end()
     return ''.join(ki) + szoveg[poz:]
