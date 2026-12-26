@@ -111,6 +111,11 @@ SAJAT_SORNAPLO = 'sajat_sornaplo'
 SAJAT_SORNAPLOK = (
     ('versszam', 'konkordancia/Karoli_versmegfeleltetes.tsv', 'eszkozok/teszt_versmegf_javitas.py',
      'naplok/BEOLVASZTAS/versszam/naplo.tsv'),
+    ('lsj_uritett', 'konkordancia/LSJ_teljes.tsv', 'eszkozok/teszt_sornaplok.py',
+     'naplok/BEOLVASZTAS/lsj_uritett/naplo.tsv'),
+    ('karoli_kh', 'konkordancia/Karoli_kereszthivatkozasok.tsv', 'eszkozok/teszt_sornaplok.py',
+     'naplok/BEOLVASZTAS/karoli_kh/naplo.tsv'),
+    ('lxx_hid', 'adat/kulso/lxx_bridge.tsv', 'eszkozok/teszt_sornaplok.py', 'naplok/BEOLVASZTAS/lxx_hid/naplo.tsv'),
 )
 VEDELEM_UT = 'eszkozok/adatvedelem_tesztek.py'
 ELUT_CIM = '# ELUTASÍTOTT CSERÉK'

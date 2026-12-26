@@ -16,6 +16,7 @@ sys.path.insert(0, _ITT)
 import allapot  # noqa: E402
 import itelet  # noqa: E402
 import naplo  # noqa: E402
+import sormero  # noqa: E402
 
 REPO = allapot.REPO
 ALAP_ALLAPOT = 'c666ad894'
@@ -168,8 +169,11 @@ def negy_szam(lanc, elobb=None, gyoker=REPO, mero_fn=None, minoseg=None, olvaso_
         if r.returncode:
             print('--elobb HIBA (%d)' % r.returncode)
             rendben = False
-    jo, sorok = naplo.negy_szam(gyoker, lanc, mero_fn or (lambda f: mero(gyoker, f)), olvaso_gyar, fajlok,
-                               alap_mero_gyar)
+    if sormero.illik(gyoker, lanc, fajlok):      # sorművelet-láncok (lxx, lxx_hid, karoli_kh): saját rétegek
+        jo, sorok = sormero.negy_szam(gyoker, lanc, olvaso_gyar=olvaso_gyar, fajlok=fajlok)
+    else:
+        jo, sorok = naplo.negy_szam(gyoker, lanc, mero_fn or (lambda f: mero(gyoker, f)), olvaso_gyar, fajlok,
+                                   alap_mero_gyar)
     for x in sorok:
         print(x)
     m_jo, uzenet = (minoseg or (lambda l: minosegor(l, gyoker)))(lanc)
