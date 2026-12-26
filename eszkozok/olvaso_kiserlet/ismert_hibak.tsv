@@ -1,0 +1,25 @@
+# F281: a Jónás 1 kísérleti lapján álló ismert hibák; az adattáblákat a kísérlet nem javítja. A felület a címkét pontosan a `latszik` szövegre teszi.
+# igehely: `*` = a szó rövid jelentése mindenhol hibás. mezo: rovid (rövid jelentés) | pont (a versnél álló szótári pont; `latszik` az eleje) | szocikk (a magyar BDB-kártya egy pontja) | nincs (nincs szócikk kötve)
+strong	igehely	mezo	latszik	helyes	indok	forras	talalta
+H0591	*	rovid	flotta	hajó	a „flotta” a H0590 szó jelentése	BDB582: „of individual meaning a ship”; TBESH: „ship”; Károli: „hajó”	F268, 2026-12-08
+H2088	*	nincs			a szóhoz nincs BDB-szócikk kötve	adat/bdb_szakaszok.tsv: nincs H2088 sor	F268, 2026-12-08
+H0335	*	rovid	hová (kérdő)	hol; melyik; a Jón 1:8-ban: honnan	a szó nem irányt kérdez	BDB360: „where?”; a verset idéző BDB-pont: „honnan?”	mintaolvasás, 2026-12-24
+H0370	*	rovid	hová (kérdő)	honnan	a szó csak az eredetet kérdő összetételben áll	BDB366: „only in the compound … whence?”; Károli: „honnan”	mintaolvasás, 2026-12-24
+H1486	*	rovid	kiosztott	sors, sorsvetés; osztályrész	az angol „allotted” félrefordítása	BDB1744: „lot”; TBESH: „lot … portion”; Károli: „sorsot”, „sors”	mintaolvasás, 2026-12-24
+H6245	*	rovid	csillogni	gondolni (valakire)	a hasonló alakú másik szó jelentése	BDB6470: „think … Jonah 1:6”; adat/glosszak_heber_hu.tsv H6245B: „gondolkodni”; Károli: „gondol”	mintaolvasás, 2026-12-24
+H0776	Jón 1:8	rovid	föld: talaj	ország, haza	itt nem a talajról van szó	a magyar BDB 2. pontja: „ország”; Károli: „hazád”	mintaolvasás, 2026-12-24
+H2803	Jón 1:4	rovid	kigondolni: számolni	már-már, kis híján	a hajóról szól: majdnem összetört	a verset idéző BDB-pont: „a hajó éppen szét akart (szándékozott) törni”; Károli: „már-már”	mintaolvasás, 2026-12-24
+H2654	Jón 1:14	rovid	gyönyörködni	akarni, tetszeni	a vers mondata: „a mint akartad”	Károli: „akartad”	mintaolvasás, 2026-12-24
+H2654	Jón 1:14	pont	a. gyönyörködik, kedvét leli	akarni, tetszeni	a versben szereplő értelem kimaradt a pontból	Károli: „akartad”	mintaolvasás, 2026-12-24
+H0376	Jón 1:7	rovid	férfi	ki-ki, egymásnak	a szó itt osztó értelmű	Károli: „Egymásnak”	mintaolvasás, 2026-12-24
+H0376	Jón 1:5	rovid	férfi	ki-ki	a szó itt osztó értelmű	Károli: „kiki”	3. javítókör, 2026-12-26
+H5088	Jón 1:16	pont	5 || עוֺלָה	fogadalom, az áldozat mellett említve	a pont csak igehelyeket sorol, magyar jelentés nélkül	adat/glosszak_heber_hu.tsv H5088: „fogadalom”; Károli: „fogadásokat”	mintaolvasás, 2026-12-24
+H5680	Jón 1:9	pont	b. 1Móz 40:15	héber (a nép neve)	a pont csak igehelyeket és egy másik vers szövegkritikáját adja	adat/glosszak_heber_hu.tsv H5680: „héber”; Károli: „Héber”	mintaolvasás, 2026-12-24
+H7227	Jón 1:6	rovid	sok	főnök, mester	itt a hajósok elöljárója	a magyar BDB a verset idézi: „a matrózok főnöke, azaz kapitány”; adat/glosszak_heber_hu.tsv H7227B: „főnök”; Károli: „mester”	3. ellenőrzés, 2026-12-24
+H7307	Jón 1:4	rovid	szellem	szél	itt a tengeri szélről van szó	BDB 2. pont: „szél”; Károli: „szelet”	3. ellenőrzés, 2026-12-24
+H7451	Jón 1:2	rovid	nyomorúság: kár	gonoszság	itt erkölcsi rossz; az 1:7-ben és az 1:8-ban a mostani jelentés jó	TBESH H7451C: „evil (ethical)”; Károli: „gonoszságuk”	3. ellenőrzés, 2026-12-24
+H2904	*	rovid	elvetni	hajítani, vetni	az „elvetni” elutasítást vagy magvetést is jelent	BDB: „hajít, vet”; TBESH: „to hurl, cast”	3. ellenőrzés, 2026-12-24
+G2495	*	rovid	János	Jónás	az angol rövid jelentés („John”) másik névé	Thayer: „Jonah, the O. T. prophet”; a magyar Thayer: „Jónás, az Ószövetség prófétája”	3. ellenőrzés, 2026-12-24
+G2819	*	rovid	lót	sors, sorsvetés; osztályrész	az angol „lot” átírva, magyarul értelmetlen	TBESG: „a lot … that which is cast or drawn”; a magyar Thayer: „sors”	3. ellenőrzés, 2026-12-24
+G4098	*	rovid	összeomlani	esni	a sorsról áll: „Jónásra esék”	TBESG: „to fall”; a magyar Thayer: „esni”; Károli: „esék”	3. ellenőrzés, 2026-12-24
+H9004	*	szocikk	R. n	ismételve (כְּ … כְּ): két dolog teljes megfelelését fejezi ki	a 2. pont helyén egy másik mondat utolsó szavai állnak	BDB3870, 2. pont: „repeated … to signify the completeness of the correspondency between two objects”	3. ellenőrzés, 2026-12-24
