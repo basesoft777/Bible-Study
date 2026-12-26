@@ -10,6 +10,7 @@ Az adatok a #60 pilot (`eszkozok/olvaso_pilot/db_meres.py`: `db_vers`, `db_szo`,
 vannak átírva; a D2-egyezést a `teszt_olvaso_szerver.py` méri.
 """
 import contextlib
+import os
 import re
 import sqlite3
 import threading
@@ -47,6 +48,47 @@ def tisztit_tbesg(jel):
 
 def _helyorzok(n):
     return ','.join('?' * n)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# átcsúszott utaló (F241-D97: „Maradjon elrejtve”)
+# ---------------------------------------------------------------------------------------------------------------------
+# A lap és az olvasó EGY adatból rejt: az `adat/szotar_hu_javitas.tsv` (B78, SEMA 2.77) üres `javitott_alak`-ú BDB-sora egy teljes
+# szakaszt jelöl (a következő szócikk átcsúszott utalója). Az olvasó ezt a szakaszt angolul és magyarul sem adja; a tábla szövege nem
+# változik. Az „üres javítás = teljes szakasz” feltételt a `teszt_atcsuszott.py` ellenőrzi az adaton.
+ATCSUSZOTT_TSV = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'adat',
+                              'szotar_hu_javitas.tsv')
+_ATCSUSZOTT = []
+
+
+def _atcsuszott():
+    """{(strong, sorszám szövegként): a szakasz magyar szövege a javítótáblából}; folyamatonként egyszer olvasva."""
+    if not _ATCSUSZOTT:
+        with open(ATCSUSZOTT_TSV, encoding='utf-8') as f:
+            sorok = [x.rstrip('\r\n').split('\t') for x in f if not x.startswith('#')]
+        sorok = [dict(zip(sorok[0], x)) for x in sorok[1:]]
+        _ATCSUSZOTT.append({(r['strong'], r['kulcs']): r['hibas_alak'] for r in sorok
+                            if r['szotar'] == 'BDB' and not r['javitott_alak'].strip()})
+    return _ATCSUSZOTT[0]
+
+
+def atcsuszott_szakaszok():
+    """{(strong, sorszám szövegként)} az elrejtendő BDB-szakaszok."""
+    return frozenset(_atcsuszott())
+
+
+def atcsuszott_nelkul(strong, szoveg):
+    """A szakaszokból összefűzött magyar szöveg az elrejtett szakaszok nélkül (a TSV-ből készült D2-mérce összevetéséhez)."""
+    for (st, _n), farok in sorted(_atcsuszott().items(), key=lambda x: -int(x[0][1])):
+        if st == strong and szoveg:
+            szoveg = szoveg.replace(' ' + farok, '')
+    return szoveg
+
+
+def _lathato(sorok):
+    """A szakasztábla sorai (dict, `strong` és `sorszam` mezővel) az elrejtettek nélkül."""
+    rejtett = atcsuszott_szakaszok()
+    return [r for r in sorok if (r['strong'], str(r['sorszam'])) not in rejtett]
 
 
 def _in(con, sql_elo, sql_uto, lista, elo_param=(), uto_param=(), csomag=400):
@@ -795,7 +837,7 @@ def _szakasz_szovegek(con, strongok):
     except sqlite3.OperationalError as e:
         raise RuntimeError('a gondozott `bdb_szakaszok` tábla nem olvasható (%s): az adatbázist újra kell építeni '
                            '(eszkozok/sqlite_epit.py); a nyers BDB-szöveg nem adható helyette' % e) from e
-    sorok = [dict(zip(oszl, sor)) for sor in sorok]
+    sorok = _lathato([dict(zip(oszl, sor)) for sor in sorok])
     helyek = {}
     szamos = sorted({r['strong'] for r in sorok if r.get('gyakorisag')})
     if szamos and con.execute("SELECT 1 FROM sqlite_master WHERE name='bdb'").fetchone():
@@ -830,7 +872,7 @@ def bdb_szakasz_sorok(con, s):
     """F33 (F182): a BDB-szócikk szakasztáblájának sorai (`adat/bdb_szakaszok.tsv`, SEMA 2.30) — a tagolás egyetlen forrása
     (`bdb_tagolas`). None, ha a tábla hiányzik (régebbi adatbázis)."""
     try:
-        return _sorok_dict(con.execute('SELECT * FROM bdb_szakaszok WHERE strong=?', (s,)))
+        return _lathato(_sorok_dict(con.execute('SELECT * FROM bdb_szakaszok WHERE strong=?', (s,))))
     except sqlite3.OperationalError:
         return None
 
@@ -841,7 +883,7 @@ def bdb_szakasz_hu_sorok(con, s):
         sorok = _sorok_dict(con.execute('SELECT * FROM bdb_szakasz_hu WHERE strong=?', (s,)))
     except sqlite3.OperationalError:
         return None
-    return {r['sorszam']: r for r in sorok}
+    return {r['sorszam']: r for r in _lathato(sorok)}
 
 
 def bdb_vers_jelentes(con, s):
@@ -909,7 +951,8 @@ def _bdb_magyar_sorok(con, s):
     else:
         forras = con.execute("SELECT jelentes_szam, mezo, forditas_hu, allapot, modell, datum FROM forditasok WHERE szotar='BDB' AND strong=? "
                              "ORDER BY rowid", (s,))
-    sorok = [dict(zip(nevek, r)) for r in forras]
+    rejtett = {'sz%s' % n for st, n in atcsuszott_szakaszok() if st == s}
+    sorok = [r for r in (dict(zip(nevek, r)) for r in forras) if r['jelentes_szam'] not in rejtett]
     return _osszefuzo()(sorok)
 
 

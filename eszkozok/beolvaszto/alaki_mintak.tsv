@@ -4,3 +4,11 @@
 # Sor nélkül a csoport nem írható be; bármely hibás vagy bukó sor az egész futást megállítja. A G0 helye nem csoportmintával,
 # hanem soronkénti ítélettel megy be (`alaki_iteletek.tsv`). A fájl csak bővül: a rá hivatkozó naplósorok utómérése újraszámol.
 szabaly	tabla	csoport	helyes	osszes	meres_naplo
+rovidites_jel	adat/bdb_szakaszok.tsv	G1	98	99	naplok/BEOLVASZTAS/bdb_jel/MERES.md
+rovidites_jel	adat/forditasok.tsv	G1	108	108	naplok/BEOLVASZTAS/bdb_jel/MERES.md
+rovidites_jel	adat/bdb_szakaszok.tsv	G2	54	54	naplok/BEOLVASZTAS/bdb_jel/MERES.md
+rovidites_jel	adat/forditasok.tsv	G2	51	51	naplok/BEOLVASZTAS/bdb_jel/MERES.md
+rovidites_jel	adat/bdb_szakaszok.tsv	G3	53	53	naplok/BEOLVASZTAS/bdb_jel/MERES.md
+rovidites_jel	adat/forditasok.tsv	G3	54	54	naplok/BEOLVASZTAS/bdb_jel/MERES.md
+rovidites_jel	adat/bdb_szakaszok.tsv	JAHVE	127	127	naplok/BEOLVASZTAS/bdb_jel/MERES.md
+rovidites_jel	adat/forditasok.tsv	JAHVE	132	133	naplok/BEOLVASZTAS/bdb_jel/MERES.md

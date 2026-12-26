@@ -137,11 +137,9 @@ JELENTESPONT_KEZI = {
     ('H7585', 2807): ('', '', '-/2/b', 'DictBDB H7585: „… Ezek 31:15-16, 17; 32:21, 27 b. righteous shall not be aban-doned, ׳לשׁ '
                                        'Psa 16:10 (|| שַׁחַת q. v. …)” — a „b.” a sor közepén, félkövér nélkül, „27” után áll (a '
                                        'sorbelső fej szabálya írásjelet vár), a hely a 2.b-ben'),
-    # F182 (2. fázis, 6. tétel; DT-F182f): a HAMART-001 lapján álló kétes pont (`ketes:jp_tanu_elter`), a forrással igazolva
-    ('H7451', 3531): ('', '', '-/10/c', 'DictBDB H7451 (BDB8032, 10. erkölcsileg rossz): „c. of thoughts, יֵצֶר Gen 6:5; 8:21 (J), '
-                                        'הָרָע הַלֵּב Jer 3:17 …” — a hely a 10.c-ben; a szeletelő mint tanú más pontot adott, '
-                                        'a forrás szövege a táblát igazolja'),
 }
+# A forrással kézzel igazolt jelentéspont (F241-KI23.7): adat, nem kód (adat/bdb_jp_kezi.tsv, SEMA 2.29.2).
+JP_KEZI_TABLA = os.path.join(REPO, 'adat', 'bdb_jp_kezi.tsv')
 HB_SZO = re.compile(r'[\u0590-\u05ff\ufb1d-\ufb4f][\u0590-\u05ff\ufb1d-\ufb4f\u05be]*')
 
 
@@ -233,7 +231,8 @@ def _zarojel_folytatas(elozo, szoveg):
 _HIVATKOZAS = re.compile(r'\d+:\d+|(?:Gen|Exod|Lev|Num|Deut|Josh|Judg|Ruth|[12]Sam|[12]Kin|[12]Chr|Ezra|Neh|Est|Job|Psa|Prov|Eccl|Song|Isa|Jer|Lam|Ezek|Dan|Hosea|Joel|Amos|Obad|Jonah|Mic|Nah|Hab|Zeph|Hag|Zech|Mal)\s+\d')
 
 
-_EGYES_JEL = re.compile(r'(?<=[\s,;א-ת])(1)\.?\s+(?=[a-z֐-׿])')
+# a szó előre összetett שׁ/שׂ-sel is kezdődhet (F241-KI23.7: a „׳שׁ” → „שׁ׳” csere után a H8206 1. jelentése a fejbe esett volna)
+_EGYES_JEL = re.compile(r'(?<=[\s,;א-ת])(1)\.?\s+(?=[a-z֐-׿\ufb1d-\ufb4f])')
 
 
 def osszegzo_sorok(sorok):
@@ -688,6 +687,9 @@ def general(ts, strongok=None, sefaria_tanu=None):
     tabla = tabla_betolt()
     sorok = []
     hasznalt_kulcs = set()
+    jp_kezi = dict(JELENTESPONT_KEZI)
+    for d in tsv_sorok(JP_KEZI_TABLA):
+        jp_kezi[(d['strong'], int(d['poz']))] = (d['szakasz'], d['resz'], d['utvonal'], d['indok'])
     lovak, nyitott_szam = collections.Counter(), collections.Counter()
     for strong in sorted(strongok if strongok is not None else en):
         szoveg = en[strong]
@@ -724,7 +726,7 @@ def general(ts, strongok=None, sefaria_tanu=None):
                 ketes.append('jp_hatar')
             elif getattr(tp, 'tavol', False):
                 ketes.append('jp_tavol')
-            kezi = JELENTESPONT_KEZI.get((strong, h['poz']))
+            kezi = jp_kezi.get((strong, h['poz']))
             hasznalt_kulcs.add((strong, h['poz']))
             if kezi:
                 szak, resz, ut = kezi[:3]
@@ -821,7 +823,7 @@ def general(ts, strongok=None, sefaria_tanu=None):
             sorok.append([strong, ','.join(bdb_id.get(strong, [])), str(n), str(h['poz']), h['nyers'], kmod, mt, kar, vmod,
                           szak, resz, ut, ok, '1' if szurt else '0', cs[3].rsplit('/', 1)[1] if cs else '', cs[5] if cs else '', prov,
                           ('ketes:' + ketes[0]) if ketes else 'biztos', szakasz_sorszam])
-    hianyzo = sorted((set(FORRAS_HIBA) | set(JELENTESPONT_KEZI)) - hasznalt_kulcs)
+    hianyzo = sorted((set(FORRAS_HIBA) | set(jp_kezi)) - hasznalt_kulcs)
     if strongok is None and hianyzo:
         raise SystemExit('HIBA: kézi (Strong, poz) kulcs sor nélkül (a TSV-szöveg pozíciója elcsúszott?): %s' % hianyzo)
     if strongok is None and dict(lovak) != KAROLI_SZAMU_HELY:
