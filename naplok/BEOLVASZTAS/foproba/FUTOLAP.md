@@ -87,6 +87,9 @@ IDO_TABLA
 | `jegyzek/`, `eredmeny/` | a menet írja |
 
 ## 6. Nyitott
-NYITOTT_PONTOK
+1. **Az adat-okok feje nem végleges.** A rögzített `4af5f7465` után a szerkesztő eldöntötte az 1Móz 41:52 és a másik négy összesítő sor szövegét; az ág feje `3f98e38b6`, és még változik. A végleges fejjel együtt cserélendő: `bemenetek.tsv` (`adatok`), `beallitas.tsv` (`pr1355`: a `beir_1355.py` várt záró sora), a foltsor-ágon a naplómappa commitja, a `kodcommitok.tsv` új sora. Addig a `lepes adatok` a listák összevetésénél megáll vagy a régi listát írja.
+2. **Hiányzó tesztfolt a prózához.** A 18 mondat után a `teszt_resek.py` `test_a_kezi_forrassor_helyen_olvasoi_forrassor` esete bukik, mert a forrássorok változnak; a foltsor-ágon nincs rá folt. Az adatból mért új értékek: Miért fontos `(B03, B07, B55, B08)`; Értelmezés `(B08, B07, naplok/F123_teljesseg_HAMART-001_blokkok.tsv)`, `(B08)`; Módszertan négy sor: `(B08, B09, B07, B55, B19, B21, naplok/F123_teljesseg_HAMART-001.tsv, B03, naplok/F123_teljesseg_HAMART-001_blokkok.tsv, B04)`, `(B04)`, `(B09)`, `(B08, B07)`; a két naplófájl nem jegyzékbeli, ezért a `jegyzekbeli` állítás is szűkítendő. A `proza` lépés mérése enélkül megáll.
+3. **Független ellenőr** erre a mappára nem futott. A két új beíró (`beir_karoli_halo.py`, `beir_proza.py`) és a `sorfolt.py` ad új írási utat; ezeket kell nézni.
+4. A foltsor-ág minden új commitja után a `kodcommitok.tsv` és a `bemenetek.tsv` `foltsor` sora igazítandó; ezt a `fejek` mód név szerint kéri.
 
 *Proveniencia: scope=a hét beírás | forras=a szálak rögzített fejeinek futtatási leírásai; az eldobható klón naplói | ts=2026-12-26*
