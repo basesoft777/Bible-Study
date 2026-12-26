@@ -1,0 +1,322 @@
+# proveniencia: scope=a teljes egyenkénti olvasás ítélete a kulccsal összevetve | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + naplok/BEOLVASZTAS/bdb_igehely/vak/kulcs3.tsv@6885beb20a21 | ts=2026-12-24
+csoport	strong	sorszam	regi	uj	itelet	indok	azon
+SZSH	H2461	3	מְלָכִים וְשֹׁד תִּינָ֑קִי	וְשֹׁד מְלָכִים תִּינָ֑קִי	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ézs 60:16: וְשֹׁד מְלָכִים תִּינָקִי.	O1001
+SZSH	H5628	5	הַמּ ׳עַל־צִדֵּי סָרוּחַ יִהְיֶה	יִהְיֶה סָרוּחַ עַל־צִדֵּי הַמּ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Móz 26:13: יִהְיֶה סָרוּחַ עַל צִדֵּי הַמִּשְׁכָּן.	O1002
+SZSH	H5612	12	וְיִשׁ ׳יְהוּדָה ׳ס מַלְכֵי	ס׳ מַלְכֵי יְהוּדָה וְיִשׁ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Krón 25:26 és 28:26: סֵפֶר מַלְכֵי יְהוּדָה וְיִשְׂרָאֵל.	O1003
+SZSH	H2377	3	מיהוה ח ׳מצא	מצא ח׳ מיהוה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; JSir 2:9: לֹא מָצְאוּ חָזוֹן מֵיהוָה.	O1004
+SZSH	H4970	4	אַעְתִּיר לְךָ לְמָתַי	לְמָתַי אַעְתִּיר לְךָ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Móz 8:5: לְמָתַי אַעְתִּיר לְךָ; a kérdőszó áll elöl.	O1005
+SZSH	H6955	2	׳ב ׳ק מִשְׁפְּחוֺת	מִשְׁפְּחוֺת ב׳ ק׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Józs 21:20: מִשְׁפְּחוֹת בְּנֵי קְהָת, birtokos szerkezet.	O1006
+SZSH	H4132	3	׳מ לֹא־יִתֵּן לַצַּדִּיק	לֹא־יִתֵּן מ׳ לַצַּדִּיק	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 55:23: לֹא יִתֵּן לְעוֹלָם מוֹט לַצַּדִּיק, a לעולם kihagyásával.	O1007
+SZSH	H8104	13	דְּרָכַי ׳שׁ	שׁ׳ דְּרָכַי	nyitva	olvasó: ellene; biztos: nem; a másik is jó: igen; Péld 8:32: דְּרָכַי יִשְׁמֹרוּ, versrend; a szótári ige + tárgy sorrend is lehetséges volna.	O1008
+SZSH	H4818	2	הַכְּרוּבִים ׳הַמּ	הַמּ׳ הַכְּרוּבִים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Krón 28:18: הַמֶּרְכָּבָה הַכְּרֻבִים.	O1009
+SZSH	H4100	27	י יום ׳לכם זה למה	למה זה לכם יום י׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ámós 5:18: לָמָּה זֶּה לָכֶם יוֹם יְהוָה.	O1010
+SZSH	H1832	2	ד ׳מְקוֺר וְעֵינִי	וְעֵינִי מְקוֺר ד׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jer 8:23: וְעֵינִי מְקוֹר דִּמְעָה; a birtokos szerkezet is ezt kívánja.	O1011
+SZSH	H3372	10	׳וגו מֵיהוה יִירְאוּ	יִירְאוּ מֵיהוה וגו׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 33:8: יִירְאוּ מֵיהוָה, a וגו׳ a végén áll.	O1012
+SZSH	H2102	7	וגו ׳שָֽׁמְעוּ וְלֹא	וְלֹא שָֽׁמְעוּ וגו׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Neh 9:29: הֵזִידוּ וְלֹא שָׁמְעוּ; a hivatkozás könyvneve a lapon hibás, a וגו׳ a végén áll.	O1013
+SZSH	H4310	8	וּכְלָבִיא יְקִימֶנּוּ מִי	וּכְלָבִיא מִי יְקִימֶנּוּ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 49:9: וּכְלָבִיא מִי יְקִימֶנּוּ.	O1014
+SZSH	H6118	5	ע ׳בְּקֹלִי שָׁמַעְתָּ אֲשֶׁר	ע׳ אֲשֶׁר שָׁמַעְתָּ בְּקֹלִי	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 22:18: עֵקֶב אֲשֶׁר שָׁמַעְתָּ בְּקֹלִי.	O1016
+SZSH	H4310	8	מי שׁניהם ופיד יודע	ופיד שׁניהם מי יודע	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Péld 24:22: וּפִיד שְׁנֵיהֶם מִי יוֹדֵעַ; a cikk épp a hátravetett מי-t szemlélteti.	O1017
+SZSH	H5315	31	׳בג שׁער כמו	כמו שׁער בג׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Péld 23:7: כְּמוֹ שָׁעַר בְּנַפְשׁוֹ.	O1018
+SZSH	H3824	22	ל ׳על דבּר	דבּר על ל׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Krón 32:6: וַיְדַבֵּר עַל לְבָבָם.	O1019
+SZSH	H5920	47	עָלֶיךָ כִּי עֵינֵינוּ	כִּי עָלֶיךָ עֵינֵינוּ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Krón 20:12: כִּי עָלֶיךָ עֵינֵינוּ.	O1020
+SZSH	H5203	6	וגו ׳לְבָנַי לְנַשֵּׁק נְטַשְׁתַּנִי וְלֹא	וְלֹא נְטַשְׁתַּנִי לְנַשֵּׁק לְבָנַי וגו׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 31:28: וְלֹא נְטַשְׁתַּנִי לְנַשֵּׁק לְבָנַי.	O1021
+SZSH	H5410	7	לֹא דֶּרֶךְ סְלוּלָה נְתִיבָהּ֯	דֶּרֶךְ לֹא סְלוּלָה נְתִיבָהּ֯	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jer 18:15: דֶּרֶךְ לֹא סְלוּלָה; a נְתִיבָהּ már a Péld 12:28 utalásához tartozik.	O1022
+SZSH	H2949	2	׳ט עֹלֲלֵי	עֹלֲלֵי ט׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; JSir 2:20: עֹלֲלֵי טִפֻּחִים, birtokos szerkezet.	O1024
+SZ160	H7931	10	פני על	על פני	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 16:12: עַל פְּנֵי; az elöljáró áll elöl.	O1025
+SZ7	H6666	7	משׁפט וצ׳ עשׂה	עשׂה משׁפט וצ׳	nyitva	olvasó: jó; biztos: nem; a másik is jó: igen; Szótári ige + tárgy sorrend, Jer 9:23 is עֹשֶׂה elöl; a Zsolt 99:4 viszont hátul hozza az igét.	O1026
+SZSH	H8454	4	ת ׳ידיהם תעשׂינה ולא	ולא תעשׂינה ידיהם ת׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jób 5:12: וְלֹא תַעֲשֶׂינָה יְדֵיהֶם תּוּשִׁיָּה.	O1027
+SZSH	H3632	6	לי ׳כָּלִיל אלהיך שׁללהּ ואת־כל את־העיר באשׁ ושׂרפת	ושׂרפת באשׁ את־העיר ואת־כל שׁללהּ כָּלִיל לי׳ אלהיך	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 5Móz 13:17: וְשָׂרַפְתָּ בָאֵשׁ אֶת הָעִיר וְאֶת כָּל שְׁלָלָהּ כָּלִיל לַיהוָה אֱלֹהֶיךָ.	O1028
+SZSH	H8074	17	׳מִשׁ וָאֵשֵׁב	וָאֵשֵׁב מִשׁ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ez 3:15: וָאֵשֵׁב ... מַשְׁמִים, kihagyással idézve.	O1029
+SZSH	H0113	8	׳י א אֲני כִּי ׳יָדַע	יָדַע כִּי אֲני א׳ י׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ez 13:9: וִידַעְתֶּם כִּי אֲנִי אֲדֹנָי יְהוִה.	O1030
+SZ160	H8217	6	רוּחַ שְׁפַל	שְׁפַל רוּחַ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ézs 57:15: וּשְׁפַל רוּחַ, birtokos szerkezet.	O1031
+SZSH	H4100	12	ומה־יכלתי ככם עשׂות	ומה־יכלתי עשׂות ככם	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Bír 8:3: וּמַה יָּכֹלְתִּי עֲשׂוֹת כָּכֶם.	O1032
+SZSH	H4310	8	מי אם יודע	מי יודע אם	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Eszt 4:14: וּמִי יוֹדֵעַ אִם.	O1033
+SZ160	H7538	2	יְהוּדָה בֵּית	בֵּית יְהוּדָה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Hós 5:12: לְבֵית יְהוּדָה, birtokos szerkezet.	O1034
+SZSH	H7965	9	שׁ אָסַף ׳מֵאֵת	אָסַף שׁ׳ מֵאֵת	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jer 16:5: אָסַפְתִּי אֶת שְׁלוֹמִי מֵאֵת.	O1035
+SZSH	H3808	5	וג אֹתִי כִּי מָאָסוּ ׳אֹתְךָ לֹא כִּי	כִּי לֹא אֹתְךָ מָאָסוּ כִּי אֹתִי וג׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Sám 8:7: כִּי לֹא אֹתְךָ מָאָסוּ כִּי אֹתִי.	O1036
+SZSH	H5315	27	׳נ ׳ב חשׁקה	חשׁקה נ׳ ב׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 34:8: חָשְׁקָה נַפְשׁוֹ בְּבִתְּכֶם.	O1037
+SZ160	H6817	10	שָׁאוּל אַחֲרֵי	אַחֲרֵי שָׁאוּל	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Sám 13:4: אַחֲרֵי שָׁאוּל; az elöljáró áll elöl.	O1038
+SZ160	H5927	49	ספר על	על ספר	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Krón 20:34: עַל סֵפֶר; az elöljáró áll elöl.	O1039
+SZSH	H2851	2	חַיִּים ח ׳נָתַן בארץ	נָתַן ח׳ בארץ חַיִּים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ez 32:23: נָתְנוּ חִתִּית בְּאֶרֶץ חַיִּים.	O1040
+SZ160	H2008	4	הֵנָּה עַד	עַד הֵנָּה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 15:16: עַד הֵנָּה.	O1041
+SZSH	H4310	8	לפני יעמד מי קֹרָתוֺ	לפני קֹרָתוֺ מי יעמד	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 147:17: לִפְנֵי קָרָתוֹ מִי יַעֲמֹד.	O1042
+SZ160	H0068	4	יְקָרוֺת אֲבָנִים	אֲבָנִים יְקָרוֺת	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Kir 5:31: אֲבָנִים יְקָרוֹת, a jelző a főnév után áll.	O1043
+SZSH	H1875	13	י ׳דּוֺרֵשׁ כָּל־לְבָבוֺת	כָּל־לְבָבוֺת דּוֺרֵשׁ י׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Krón 28:9: כָל לְבָבוֹת דּוֹרֵשׁ יְהוָה; az angol fordítás is ezt a rendet követi.	O1044
+SZSH	H8300	3	׳שׂ לְ יִהְיֶה לֹא	לֹא יִהְיֶה שׂ׳ לְ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Abd 18: וְלֹא יִהְיֶה שָׂרִיד לְבֵית עֵשָׂו.	O1045
+SZSH	H1870	3	׳ד ׳י פַּנּוּ בַּמִּדְבָּר	בַּמִּדְבָּר פַּנּוּ ד׳ י׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ézs 40:3 (a lapon 40:8 elírás): בַּמִּדְבָּר פַּנּוּ דֶּרֶךְ יְהוָה.	O1046
+SZSH	H5193	4	נַעֲמָנִים ׳נ נִטְעֵי	נ׳ נִטְעֵי נַעֲמָנִים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ézs 17:10: תִּטְּעִי נִטְעֵי נַעֲמָנִים.	O1047
+SZSH	H3976	2	צֶדֶק בְּמ ׳יִשְׁקְלֵנִי	יִשְׁקְלֵנִי בְּמ׳ צֶדֶק	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jób 31:6: יִשְׁקְלֵנִי בְמֹאזְנֵי צֶדֶק.	O1049
+SZ160	H3117	49	טוֺב יוֺם	יוֺם טוֺב	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Eszt 8:17: יוֹם טוֹב, a jelző a főnév után áll.	O1050
+SZSH	H6697	9	א ׳מִבַּלְעֲדֵי צוּר מִי	מִי צוּר מִבַּלְעֲדֵי א׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Sám 22:32: וּמִי צוּר מִבַּלְעֲדֵי אֱלֹהֵינוּ.	O1051
+SZ160	H1419	9	יהוה יום	יום יהוה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jóel 2:11: יוֹם יְהוָה, birtokos szerkezet.	O1052
+SZSH	H4522	4	עֹבֵד לְמַס שׁ ׳וַיַּעֲלֵם	וַיַּעֲלֵם שׁ׳ לְמַס עֹבֵד	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Kir 9:21: וַיַּעֲלֵם שְׁלֹמֹה לְמַס עֹבֵד.	O1053
+SZSH	H2719	8	׳בח הרג	הרג בח׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Józs 10:11: הָרְגוּ ... בֶּחָרֶב; a cikkben is הכה בח׳ a párhuzamos alak.	O1054
+SZSH	H3947	20	לְקֻחִים הַצֵּל לַמָּוֶת	הַצֵּל לְקֻחִים לַמָּוֶת	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Péld 24:11: הַצֵּל לְקֻחִים לַמָּוֶת.	O1055
+SZSH	H8478	32	לָרָקִיעַ מִתּ אֲשֶׁר ׳הַמַּיִם	הַמַּיִם אֲשֶׁר מִתּ׳ לָרָקִיעַ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 1:7: הַמַּיִם אֲשֶׁר מִתַּחַת לָרָקִיעַ.	O1056
+SZSH	H3182	2	מֵעַל תַחֲלֹץ נַעַלְךָ רַגְּלֶ֑ךָ	נַעַלְךָ תַחֲלֹץ מֵעַל רַגְּלֶ֑ךָ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ézs 20:2: וְנַעַלְךָ תַחֲלֹץ מֵעַל רַגְלֶיךָ.	O1057
+SZSH	H8334	12	י בְּרִית ׳אֲרוֺן ׳שׁ לִפְנֵי	שׁ׳ לִפְנֵי אֲרוֺן בְּרִית י׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Krón 16:37: לְשָׁרֵת לִפְנֵי הָאָרוֹן és אֲרוֹן בְּרִית יְהוָה; az 1-es nyelvtanilag sem áll meg.	O1058
+SZSH	H4279	6	׳י הַזֶּה הַדָּבָר יַעֲשֶׂה מָחָר	מָחָר יַעֲשֶׂה י׳ הַדָּבָר הַזֶּה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Móz 9:5: מָחָר יַעֲשֶׂה יְהוָה הַדָּבָר הַזֶּה.	O1059
+SZSH	H4310	2	מִי לְךָ הִגִּיד	מִי הִגִּיד לְךָ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 3:11: מִי הִגִּיד לְךָ.	O1060
+SZSH	H3651	15	י כן יהי ׳אמרתם כאשׁר אתּכם	יהי כן י׳ אתּכם כאשׁר אמרתם	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ámós 5:14: וִיהִי כֵן יְהוָה ... אִתְּכֶם כַּאֲשֶׁר אֲמַרְתֶּם.	O1061
+SZSH	H0926	8	עַל־פִּיךָ ׳אַל־תְּב	אַל־תְּב׳ עַל־פִּיךָ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Préd 5:1 (más számozásban 5:2): אַל תְּבַהֵל עַל פִּיךָ; a tiltószó áll elöl.	O1062
+SZSH	H2233	12	שׁ ׳את־אִשָּׁה ׳ז שׁכב	שׁכב את־אִשָּׁה שׁ׳ ז׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 3Móz 19:20: יִשְׁכַּב אֶת אִשָּׁה שִׁכְבַת זֶרַע.	O1063
+SZSH	H6118	7	׳ע לְעוֺלָם	לְעוֺלָם ע׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 119:112: לְעוֹלָם עֵקֶב.	O1064
+SZ160	H6588	9	על עבר	עבר על	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Péld 19:11: עֲבֹר עַל פָּשַׁע; az ige után áll az elöljáró.	O1065
+SZSH	H5704	26	י ֵבּרְכַנִי כֹּה ׳עַד אֲשֶׁר עַד	עַד אֲשֶׁר עַד כֹּה ֵבּרְכַנִי י׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Józs 17:14: עַד אֲשֶׁר עַד כֹּה בֵּרְכַנִי יְהוָה.	O1066
+SZSH	H4591	7	וגו ׳לָתֵת הַשָּׁ֑קֶל מִמַּחֲצִית יַמְעִיט לֹא וְהַדַּל יַרְבֶּה לֹא הֶעָשִׁיר	הֶעָשִׁיר לֹא יַרְבֶּה וְהַדַּל לֹא יַמְעִיט מִמַּחֲצִית הַשָּׁ֑קֶל לָתֵת וגו׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Móz 30:15: הֶעָשִׁיר לֹא יַרְבֶּה וְהַדַּל לֹא יַמְעִיט.	O1067
+SZSH	H5175	5	נ דֶּרֶךְ צוּר ׳עֲלֵי	דֶּרֶךְ נ׳ עֲלֵי צוּר	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Péld 30:19: דֶּרֶךְ נָחָשׁ עֲלֵי צוּר.	O1068
+SZSH	H6601	4	לְיֶפֶת א ׳יַפְתְּ	יַפְתְּ א׳ לְיֶפֶת	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 9:27: יַפְתְּ אֱלֹהִים לְיֶפֶת.	O1069
+SZSH	H6258	19	וגו ׳שׁלחתי עתה כי	כי עתה שׁלחתי וגו׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Móz 9:15: כִּי עַתָּה שָׁלַחְתִּי.	O1070
+SZSH	H5057	3	׳לְנ בְּאֶחָיו הֶעֱמִיד	הֶעֱמִיד לְנ׳ בְּאֶחָיו	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Krón 11:22: וַיַּעֲמֵד ... לְנָגִיד בְּאֶחָיו.	O1071
+SZSH	H8478	11	ת הַפִּסְגָּה ׳אַשְׁדֹּת	ת׳ אַשְׁדֹּת הַפִּסְגָּה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 5Móz 3:17: תַּחַת אַשְׁדֹּת הַפִּסְגָּה.	O1072
+SZSH	H3519	13	תהלתוֺ כ ׳שׂים	שׂים כ׳ תהלתוֺ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 66:2: שִׂימוּ כָבוֹד תְּהִלָּתוֹ.	O1074
+SZSH	H2600	6	בְּרֵעֶ֑ךָ ח עֵד ׳אֲל־תְּהִי	אֲל־תְּהִי עֵד ח׳ בְּרֵעֶ֑ךָ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Péld 24:28: אַל תְּהִי עֵד חִנָּם בְּרֵעֶךָ.	O1076
+SZ160	H1697	34	דבר כל	כל דבר	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 4Móz 31:23: כָּל דָּבָר, birtokos szerkezet.	O1077
+SZSH	H3027	32	לָקַח מִיַּד רָצוֺן	לָקַח רָצוֺן מִיַּד	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Mal 2:13: וְלָקַחַת רָצוֹן מִיֶּדְכֶם.	O1078
+SZSH	H5920	70	וגו כִּסֵּא מֵעַל ׳כִּסְאוֺ נָתַן	נָתַן כִּסְאוֺ מֵעַל כִּסֵּא וגו׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Kir 25:28: וַיִּתֵּן אֶת כִּסְאוֹ מֵעַל כִּסֵּא הַמְּלָכִים.	O1079
+SZ160	H7992	3	שְׁלִישִׁי יוֺם	יוֺם שְׁלִישִׁי	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 1:13: יוֹם שְׁלִישִׁי, a számnév a főnév után áll.	O1080
+SZSH	H7965	5	׳שׁ רשׁעים ראה	ראה שׁ׳ רשׁעים	nyitva	olvasó: jó; biztos: nem; a másik is jó: igen; Szótári ige + tárgy sorrend (ראה szótári alakban); a Zsolt 73:3 viszont שְׁלוֹם רְשָׁעִים אֶרְאֶה, az ige hátul.	O1081
+SZSH	H3741	2	והיתה רעים נות כֶרת	והיתה כֶרת נות רעים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Wellhausen javítása a Sof 2:6-hoz a görög szerint: Kereth pásztorok legelője lesz; נות רעים birtokos szerkezet.	O1082
+SZSH	H2706	20	׳ומ ׳ח ומצות	ח׳ ומצות ומ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 5Móz 26:17: חֻקָּיו וּמִצְוֺתָיו וּמִשְׁפָּטָיו; a cikk épp a sorrendet szemlélteti.	O1083
+SZSH	H5973	12	הא אֲרוֺן עִם ׳שָׁם וַיָּ֫מָת	וַיָּ֫מָת שָׁם עִם אֲרוֺן הא׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Sám 6:7: וַיָּמָת שָׁם עִם אֲרוֹן הָאֱלֹהִים.	O1084
+SZSH	H8432	2	בַּתּ ׳אֹתָם וַיְבַתֵּר	וַיְבַתֵּר אֹתָם בַּתּ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 15:10: וַיְבַתֵּר אֹתָם בַּתָּוֶךְ.	O1085
+SZSH	H6957	4	וְשַׂמְתִּ֫י לְקָ֔ו מִשְׁפָּט	וְשַׂמְתִּ֫י מִשְׁפָּט לְקָ֔ו	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ézs 28:17 (a lapon a következő hivatkozás 28:27): וְשַׂמְתִּי מִשְׁפָּט לְקָו.	O1086
+SZSH	H7291	12	אֶת־נִרְדָּ֑ף יְבַקֵּשׁ ׳א	א׳ יְבַקֵּשׁ אֶת־נִרְדָּ֑ף	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Préd 3:15: וְהָאֱלֹהִים יְבַקֵּשׁ אֶת נִרְדָּף.	O1087
+SZ160	H2009	3	הוּא הִנֵּה	הִנֵּה הוּא	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 20:16: הִנֵּה הוּא.	O1088
+SZSH	H3027	9	יָדוֺ תַּגִּיעַ תוֺרִים לִשְׁתֵּי	תַּגִּיעַ יָדוֺ לִשְׁתֵּי תוֺרִים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 3Móz 5:11: תשיג ידו לשתי תרים; az ige + alany + לשתי תורים rend a jó, a לשתי nem állhat a főnév után.	O2001
+SZSH	H7368	6	מִן מְאֹד ׳הַר	הַר׳ מְאֹד מִן	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Józs 3:16: הרחק מאד מאדם; a מן a sor végén áll.	O2002
+SZSH	H5920	12	המשׁפטים על האלה	על המשׁפטים האלה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 4Móz 35:24: על המשפטים האלה; az elöljáró elöl, a mutató névmás hátul.	O2003
+SZSH	H2403	12	׳ח צְפִירֵי	צְפִירֵי ח׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ezsd 8:35: צפירי חטאת; birtokos szerkezet, a צפירי áll elöl.	O2004
+SZSH	H7307	37	לֵב נָכוֺן רוּחַ	לֵב רוּחַ נָכוֺן	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 51:12: ורוח נכון; a לב az „also =” magyarázó szava, utána a רוח נכון idézet.	O2005
+SZSH	H5158	5	מִצְרַיִם ׳נ	נ׳ מִצְרַיִם	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 4Móz 34:5: נחלה מצרים; birtokos szerkezet, a נחל áll elöl.	O2006
+SZSH	H4131	6	עֲלֵיהֶם וימיטו גֶּחָלִים	וימיטו עֲלֵיהֶם גֶּחָלִים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 140:11: ימוטו עליהם גחלים; az ige áll elöl.	O2007
+SZSH	H6541	4	׳פ שֶׁסַע	שֶׁסַע פ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 5Móz 14:6 és 3Móz 11:3: שסע (שתי) פרסות; a שסע a birtokos szerkezet első tagja.	O2008
+SZSH	H2403	5	ח ׳אחר הלך	הלך אחר ח׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Kir 13:2: וילך אחר חטאת; ige + elöljáró + főnév.	O2009
+SZSH	H2719	14	הַגַּלָּבִים ׳ח תַּעַר חַדָּה	ח׳ חַדָּה תַּעַר הַגַּלָּבִים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ez 5:1: חרב חדה תער הגלבים.	O2010
+SZSH	H1942	5	לְשׁוֺנְךָ ׳ה תַּחֲשֹׁב	ה׳ תַּחֲשֹׁב לְשׁוֺנְךָ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 52:4: הוות תחשב לשונך.	O2011
+SZSH	H3808	5	וג עוֺד ׳יֵאָמֵר יַעֲקֹב לֹא	לֹא יַעֲקֹב יֵאָמֵר עוֺד וג׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 32:29 (a táblában 32:28): לא יעקב יאמר עוד; a לא közvetlenül a tagadott szó előtt áll.	O2012
+SZSH	H2706	20	׳ח ומצות ׳מ ותורות	מ׳ ותורות ח׳ ומצות	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Neh 9:13: משפטים … ותורות … חקים ומצות; a szócikk épp az eltérő sorrendet idézi.	O2013
+SZSH	H7138	9	י קְרֹבוֺ ׳עַם	י׳ עַם קְרֹבוֺ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 148:14: עם קרבו; a י׳ a „near to” tárgya, utána az idézet.	O2014
+SZSH	H0802	6	רְעוּתָהּ ׳א מֵאֵת	א׳ מֵאֵת רְעוּתָהּ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Móz 11:2: ואשה מאת רעותה.	O2015
+SZSH	H1870	3	הַשַּׁעַר אוּלָם ׳ד	ד׳ אוּלָם הַשַּׁעַר	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ez 44:3: מדרך אלם השער; hármas birtokos szerkezet.	O2016
+SZSH	H0314	4	׳הָאַ הַיוֺם	הַיוֺם הָאַ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Neh 8:18: היום האחרון; a jelző a főnév után áll.	O2017
+SZSH	H3519	13	׳כ מלכותך אמר	אמר כ׳ מלכותך	nyitva	olvasó: jó; biztos: nem; a másik is jó: igen; Zsolt 145:11 rendje כבוד מלכותך יאמרו, de az alapalakú אמר a szótári ige + tárgy rendre vall.	O2018
+SZSH	H5057	5	י ׳בבית נָגִיד פָקִיד וְהוּא	וְהוּא פָקִיד נָגִיד בבית י׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jer 20:1: והוא פקיד נגיד בבית יהוה.	O2019
+SZSH	H5048	14	מנ ארצה ׳דמי י ׳פני אל־יפֹל	אל־יפֹל דמי ארצה מנ׳ פני י׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Sám 26:20: אל יפל דמי ארצה מנגד פני יהוה.	O2020
+SZSH	H8267	5	׳שׁ טפל	טפל שׁ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jób 13:4: טפלי שקר; Zsolt 119:69: טפלו עלי שקר; ige + tárgy.	O2021
+SZSH	H7965	8	׳בשׁ שׁלּח	שׁלּח בשׁ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 26:29: ונשלחך בשלום; ige + elöljárós bővítmény.	O2022
+SZSH	H3045	5	אני כי וידע יהוה	וידע כי אני יהוה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Móz 10:2: וידעתם כי אני יהוה.	O2023
+SZSH	H4310	8	י מי בקולו אשׁמע ׳אשׁר	מי י׳ אשׁר אשׁמע בקולו	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Móz 5:2: מי יהוה אשר אשמע בקלו.	O2024
+SZSH	H3557	7	׳יְכַל מַחֲלֵ֑הוּ אִישׁ רוּחַ	רוּחַ אִישׁ יְכַל׳ מַחֲלֵ֑הוּ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Péld 18:14: רוח איש יכלכל מחלהו.	O2025
+SZSH	H8432	2	הַסְּנֶה ׳מִתּ	מִתּ׳ הַסְּנֶה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Móz 3:2: מתוך הסנה; az elöljárós szó áll elöl.	O2026
+SZSH	H2708	8	וח ׳ועדות מצות	מצות ועדות וח׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Kir 23:3: מצותיו ואת עדותיו ואת חקתיו.	O2027
+SZ160	H1121	14	יִשְׂרָאֵל בְּנֵי	בְּנֵי יִשְׂרָאֵל	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 42:5: בני ישראל; birtokos szerkezet.	O2028
+SZSH	H6536	6	׳הַפ מַפְרִיסֵי	מַפְרִיסֵי הַפ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 5Móz 14:7: ממפריסי הפרסה; birtokos szerkezet.	O2029
+SZSH	H5844	4	מִצְרֵיִם ׳וְע אֶת־אֶרֶץ	וְע׳ אֶת־אֶרֶץ מִצְרֵיִם	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jer 43:12: ועטה את ארץ מצרים.	O2030
+SZSH	H4100	27	יומת למה עשׂה מה	למה יומת מה עשׂה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Sám 20:32: למה יומת מה עשה.	O2031
+SZ160	H7919	8	חָכָם לֵב	לֵב חָכָם	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Péld 16:23: לב חכם ישכיל פיהו.	O2032
+SZ160	H6485	25	שָׁם אֲשֶׁר	אֲשֶׁר שָׁם	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Sám 29:4: אשר הפקדתו שם; az אשר elöl, a שם utána.	O2033
+SZSH	H4478	3	יָָֽדְעוּ לֹא כִּי הוּא מָן אֶל־אָחִיו אִישׁ וַיּאֹמְרוּ מַה־הוּא	וַיּאֹמְרוּ אִישׁ אֶל־אָחִיו מָן הוּא כִּי לֹא יָָֽדְעוּ מַה־הוּא	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Móz 16:15: ויאמרו איש אל אחיו מן הוא כי לא ידעו מה הוא.	O2034
+SZSH	H7725	65	פ ׳אֶת־שְׁבוּת הֵשִׁיב	הֵשִׁיב אֶת־שְׁבוּת פ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jer 32:44: אשיב את שבותם; ige + את + tárgy, a פ׳ a birtokos a végén.	O2036
+SZSH	H1486	3	׳בְּג הִתְנַחֲלוּ	הִתְנַחֲלוּ בְּג׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 4Móz 33:54: והתנחלתם … בגורל; 34:13: תתנחלו אתה בגורל.	O2037
+SZSH	H2158	2	לוֺ נָרִיעָה בִּזְמִרוֺת ׳י	י׳ בִּזְמִרוֺת נָרִיעָה לוֺ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 95:2: בזמרות נריע לו; a י׳ az angol „in praise of” tárgya.	O2038
+SZSH	H4771	2	׳מ לִנַפְשְׁכֶם וּמִצְאוּ	וּמִצְאוּ מ׳ לִנַפְשְׁכֶם	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jer 6:16: ומצאו מרגוע לנפשכם.	O2039
+SZSH	H3772	27	וּבְהֵמָה אָ֗֗֗דָם ׳הכ מִן	הכ׳ מִן אָ֗֗֗דָם וּבְהֵמָה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ez 14:13: והכרתי ממנה אדם ובהמה.	O2040
+SZSH	H6697	3	אוֺפִיר בְּצ ׳שִׁית נְחָלִים	שִׁית בְּצ׳ נְחָלִים אוֺפִיר	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jób 22:24: ושית … ובצור נחלים אופיר.	O2041
+SZSH	H5750	7	וגו ׳אֲקַבֵּץ עוֺד	עוֺד אֲקַבֵּץ וגו׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ézs 56:8: עוד אקבץ עליו; a וגו׳ a végén áll.	O2042
+SZSH	H5973	21	וגו לִבְנוֺת דוד ׳לבב עם ויהי	ויהי עם לבב דוד לִבְנוֺת וגו׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Kir 8:17: ויהי עם לבב דוד אבי לבנות.	O2043
+SZ160	H7651	12	מֵאוֺת שְׁבַע	שְׁבַע מֵאוֺת	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Bír 8:26: ושבע מאות; a szorzó áll a מאות előtt.	O2044
+SZSH	H1475	2	׳ג יִפּ֑וֺל בּוֺ חֹפֵר	חֹפֵר ג׳ בּוֺ יִפּ֑וֺל	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Préd 10:8: חפר גומץ בו יפול; az angol fordítás is ezt a rendet követi.	O2045
+SZSH	H4100	18	מַה־יָּבִין וְאָדָם דַּרְכּוֺ	וְאָדָם מַה־יָּבִין דַּרְכּוֺ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Péld 20:24: ואדם מה יבין דרכו.	O2046
+SZSH	H2398	7	ח ׳אשׁר חֵטְא	חֵטְא אשׁר ח׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 5Móz 19:15: בכל חטא אשר יחטא.	O2047
+SZ160	H3368	4	יְקָרוֺת אֲבָנִים	אֲבָנִים יְקָרוֺת	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Kir 5:31: אבנים יקרות; a jelző a főnév után áll.	O2048
+SZSH	H3627	10	אֱלֹהִים ׳כ בֵית	כ׳ בֵית אֱלֹהִים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Krón 28:24: כלי בית האלהים.	O2049
+SZSH	H4809	4	׳ק מְרִיבוֺת מֵי	מֵי מְרִיבוֺת ק׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ez 47:19: מי מריבות קדש.	O2050
+SZSH	H8478	12	ת וָאָוֶן עָמָל ׳לְשֹׁנוֺ	ת׳ לְשֹׁנוֺ עָמָל וָאָוֶן	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 10:7: תחת לשונו עמל ואון.	O2051
+SZSH	H6440	59	הכהנים מל הזאת התורה מִשְׁנֵה לו ׳וכתב	וכתב לו מִשְׁנֵה התורה הזאת מל׳ הכהנים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 5Móz 17:18: וכתב לו את משנה התורה הזאת … מלפני הכהנים.	O2052
+SZSH	H6440	47	פ ׳לפני וַיַּצִּיגֵם	וַיַּצִּיגֵם לפני פ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 47:2: ויצגם לפני פרעה.	O2053
+SZSH	H5414	42	נ ׳לֹא עֶבֶד שְׁלֹמֹה יִשׂ ׳וּמִבְּנֵי	וּמִבְּנֵי יִשׂ׳ לֹא נ׳ שְׁלֹמֹה עֶבֶד	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Kir 9:22: ומבני ישראל לא נתן שלמה עבד.	O2054
+SZ160	H7458	3	עַל חזק	חזק עַל	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 47:20: חזק עלהם הרעב; ige + elöljáró.	O2055
+SZSH	H3966	5	וייראו מאד האנשׁים	וייראו האנשׁים מאד	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 20:8: וייראו האנשים מאד; a szócikk épp az elválasztott מאד példájaként idézi.	O2056
+SZSH	H0319	6	בְּדוֺר שְׁמָם יִמַּח אַחֵר	בְּדוֺר אַחֵר יִמַּח שְׁמָם	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 109:13: בדור אחר ימח שמם.	O2057
+SZSH	H1486	11	גּ ׳יַדּוּ אֶל־עַמִּי	אֶל־עַמִּי יַדּוּ גּ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jóel 4:3 (a táblában 3:3): ואל עמי ידו גורל.	O2058
+SZ160	H6215	2	עֵשָׂו בְּנֵי	בְּנֵי עֵשָׂו	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 5Móz 2:4: בני עשו; birtokos szerkezet.	O2059
+SZSH	H6621	2	יבוא לפתע פתאם אשׁר שִׁבְרָהּ	אשׁר פתאם לפתע יבוא שִׁבְרָהּ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ézs 30:13: אשר פתאם לפתע יבוא שברה.	O2060
+SZSH	H8083	5	לְ שָׁנִים ׳בִּשׁ	בִּשׁ׳ שָׁנִים לְ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Krón 34:3: ובשמונה שנים למלכו.	O2061
+SZSH	H4521	2	׳לַכּ הַתּוֺרָה מְנָאוֺת	מְנָאוֺת הַתּוֺרָה לַכּ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Neh 12:44: מנאות התורה לכהנים.	O2062
+SZSH	H5750	7	י ואף ֗֗֗ ׳שׁנּיהם בעם חרה בין עודנו הבשׂר	הבשׂר עודנו בין שׁנּיהם ואף י׳ חרה בעם	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 4Móz 11:33: הבשר עודנו בין שניהם … ואף יהוה חרה בעם.	O2064
+SZSH	H5920	69	׳י עַמּוֺ מֵעַל יַבְדִּילַנִי	יַבְדִּילַנִי י׳ מֵעַל עַמּוֺ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ézs 56:3 (nem 56:6): הבדל יבדילני יהוה מעל עמו.	O2065
+SZSH	H3588	14	וג יִהְיֶה כִּי דֶּבֶר בָאָרֶץ ׳כִּי־יִהְיֶה רָעָב	רָעָב כִּי יִהְיֶה בָאָרֶץ דֶּבֶר כִּי־יִהְיֶה וג׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Kir 8:37: רעב כי יהיה בארץ דבר כי יהיה; az alany a כי előtt áll.	O2066
+SZSH	H0596	3	י ׳בְּאָזְנֵי מִתְאֹנְנִים	מִתְאֹנְנִים בְּאָזְנֵי י׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 4Móz 11:1: כמתאננים רע באזני יהוה.	O2069
+SZSH	H4310	8	אנכי מי חיי ומי	מי אנכי ומי חיי	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Sám 18:18: מי אנכי ומי חיי.	O2070
+SZSH	H8269	18	׳הָא רָאשֵׁי	רָאשֵׁי הָא׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Krón 24:31: וראשי האבות; birtokos szerkezet.	O2071
+SZ160	H0410	7	ברית אל	אל ברית	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Bír 9:46: בית אל ברית; az angol El Berith is ezt mutatja.	O2072
+SZSH	H2708	8	ועדות וח ׳ותורה	ותורה וח׳ ועדות	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jer 44:23: ובתרתו ובחקתיו ובעדותיו.	O2073
+SZSH	H6440	47	לפני י הִקְרָה ׳כִּי	כִּי הִקְרָה י׳ לפני	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 27:20: כי הקרה יהוה אלהיך לפני.	O2074
+SZSH	H1035	2	יְהוּדָה ׳בּ לֶ֫חֶם	בּ׳ לֶ֫חֶם יְהוּדָה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Bír 17:7: מבית לחם יהודה.	O2075
+SZ7	H1144	3	יְהוּדָה וּב׳ בֵּית	בֵּית יְהוּדָה וּב׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Kir 12:23: בית יהודה ובנימין.	O2077
+SZSH	H4100	27	למה מצרים יאמרו	למה יאמרו מצרים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Móz 32:12: למה יאמרו מצרים.	O2078
+SZSH	H5107	4	יְנ וְתִירוֺשׁ ׳בַּחוּרִים בְּתֻלוֺת דָּגָן	דָּגָן בַּחוּרִים וְתִירוֺשׁ יְנ׳ בְּתֻלוֺת	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zak 9:17: דגן בחורים ותירוש ינובב בתלות.	O2079
+SZSH	H5973	21	פ לְבַב עם ׳היה לבבי עם כָאשׁר	כָאשׁר עם לבבי היה עם לְבַב פ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Józs 14:7: כאשר עם לבבי; utána a היה עם לבב פ׳ általános fordulat következik.	O2080
+SZSH	H7725	39	שְׁבוּת ׳שׁ	שׁ׳ שְׁבוּת	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; A שוב שבות fordulat: 5Móz 30:3 ושב … את שבותך; ige + tárgy.	O2081
+SZSH	H2719	4	יָרֵך עַל ׳ח ׳הח	ח׳ הח׳ עַל יָרֵך	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 45:4: חגור חרבך על ירך.	O2082
+SZSH	H0215	10	תָּאִיר אָדָם חָכְמַת פָּנָיו	חָכְמַת אָדָם תָּאִיר פָּנָיו	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Préd 8:1: חכמת אדם תאיר פניו.	O2083
+SZSH	H4524	3	׳יְרוּשׁ מְסִבֵּי	מְסִבֵּי יְרוּשׁ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Kir 23:5: ומסבי ירושלם; birtokos szerkezet.	O2084
+SZSH	H5872	2	מְצָדֹת גֶּ֑דִי עֵין	מְצָדֹת עֵין גֶּ֑דִי	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Sám 24:1 (az angol számozás szerint 23:29): במצדות עין גדי.	O2085
+SZSH	H4605	13	למ ׳כְנָפַיִם ֹפּרְשֵׂי	ֹפּרְשֵׂי כְנָפַיִם למ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Móz 25:20: פרשי כנפים למעלה.	O2087
+SZSH	H5676	6	׳ע ׳מֵע ׳לַיַּר מַעֲרָ֑בָה	מֵע׳ לַיַּר׳ מַעֲרָ֑בָה ע׳	nyitva	olvasó: jó; biztos: nem; a másik is jó: igen; 1Krón 26:30: מעבר לירדן מערבה; a versben nem szereplő ע׳ valószínűleg a „seems = side” alanya, ezért a végén áll.	O2088
+SZSH	H2673	5	יח ׳צואר עד	עד צואר יח׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ézs 30:28 szórendje: עד צואר יחצה.	O3001
+SZSH	H8033	4	׳בְּיִשְׂר קֶבֶר שָׁם מְקוֺם	מְקוֺם שָׁם קֶבֶר בְּיִשְׂר׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ez 39:11 szórendje: מקום שם קבר בישראל.	O3002
+SZ160	H4196	20	עַל עָמַד	עָמַד עַל	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ige + elöljáró; 1Kir 13:1: עמד על המזבח.	O3003
+SZSH	H3559	8	הָאֱלֹהִים ׳נ מֵעִם הַדָּבָר	נ׳ הַדָּבָר מֵעִם הָאֱלֹהִים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 41:32: נכון הדבר מעם האלהים.	O3005
+SZSH	H2416	4	נ ׳וְחֵי חַיֶּךָ	חַיֶּךָ וְחֵי נ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Sám 11:11: חייך וחי נפשך.	O3006
+SZ160	H7004	4	זרה אשׁ	אשׁ זרה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 3Móz 10:1: אש זרה; a jelző a főnév után áll.	O3008
+SZSH	H4310	9	בָחוּר וּמִי אֶפְקֹד אֵלָיהָ	וּמִי בָחוּר אֵלָיהָ אֶפְקֹד	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jer 49:19: ומי בחור אליה אפקד.	O3009
+SZ160	H3117	20	רַבִּים יָמִים	יָמִים רַבִּים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Kir 3:11: ימים רבים; a jelző a főnév után áll.	O3010
+SZSH	H2022	5	׳א לְשִׁבְתּוֺ חָמַד הָהָר	הָהָר חָמַד א׳ לְשִׁבְתּוֺ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 68:17: ההר חמד אלהים לשבתו.	O3011
+SZSH	H5920	59	לֹא עַל עָשָׂה חָמָס	עַל לֹא חָמָס עָשָׂה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ézs 53:9: על לא חמס עשה.	O3012
+SZSH	H5358	18	בְּ ׳נַפְשִׁי תִתְנַקֵּם לֹא	לֹא תִתְנַקֵּם נַפְשִׁי בְּ׳	nyitva	olvasó: jó; biztos: nem; a másik is jó: nem; Jer 5:9: לא תתנקם נפשי; a tagadószó az ige előtt áll, a versben elöl álló ב itt vonzatjelölésként a végére kerülhetett.	O3013
+SZSH	H4229	12	וגו ׳עַל־כֶּתֶף וּמָחָה	וּמָחָה עַל־כֶּתֶף וגו׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 4Móz 34:11: ומחה על כתף, a וגו׳ csak a végén állhat.	O3014
+SZ160	H4941	19	משׁפט מה	מה משׁפט	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Bír 13:12: מה יהיה משפט הנער; a kérdőszó áll elöl.	O3015
+SZSH	H5315	17	מן הַהִוא הנ ׳נכרתה	נכרתה הנ׳ הַהִוא מן	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 17:14: ונכרתה הנפש ההוא מעמיה.	O3016
+SZ160	H6555	6	י ׳בֵּית	בֵּית י׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Birtokos szerkezet: בית י׳; 2Krón 24:7: פרצו את בית האלהים.	O3020
+SZSH	H5920	45	על נֵס הרימו העמים	הרימו נֵס על העמים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ézs 62:10: הרימו נס על העמים.	O3021
+SZSH	H1697	21	ד על ׳שׁמואל	על ד׳ שׁמואל	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Krón 29:29: על דברי שמואל.	O3022
+SZSH	H4522	4	שׁ וַיַּעֲלֵם ׳לְמַס	וַיַּעֲלֵם שׁ׳ לְמַס	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Krón 8:8: ויעלם שלמה למס.	O3023
+SZSH	H7218	5	שְׁמָנִים ׳ר גֵּיא	ר׳ גֵּיא שְׁמָנִים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ézs 28:1: ראש גיא שמנים.	O3024
+SZSH	H3426	6	׳במצ שׁבר ישׁ כי	כי ישׁ שׁבר במצ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 42:1: כי יש שבר במצרים.	O3025
+SZSH	H8415	4	כְּהַרְרֵי צִדְקָֽתְךָ אֵל	צִדְקָֽתְךָ כְּהַרְרֵי אֵל	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 36:7: צדקתך כהררי אל.	O3026
+SZSH	H2638	2	וג מִכֹּל ׳לְנַפְשׁוֺ חָסֵר אֵינֶנּוּ	אֵינֶנּוּ חָסֵר לְנַפְשׁוֺ מִכֹּל וג׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Préd 6:2: ואיננו חסר לנפשו מכל, a וג׳ a végén áll.	O3027
+SZSH	H4791	3	צִיּוֺן ׳מ	מ׳ צִיּוֺן	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jer 31:12: במרום ציון.	O3028
+SZSH	H8085	18	י ׳בְּקוֺל ׳שׁ	שׁ׳ בְּקוֺל י׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ige + vonzat, birtokos szerkezet: שמע בקול י׳; vö. 5Móz 4:30.	O3029
+SZSH	H5019	2	׳מ ׳ב נְבֻכַדְנֶאצַּר	נְבֻכַדְנֶאצַּר מ׳ ב׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Kir 24:1: נבכדנאצר מלך בבל.	O3030
+SZ160	H3045	13	ידע לֹא	לֹא ידע	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 35:8: לא ידע; a tagadószó az ige előtt áll.	O3031
+SZSH	H4143	2	י בית ׳מוּסַד עַד־הַיּוֺם	עַד־הַיּוֺם מוּסַד בית י׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Krón 8:16: עד היום מוסד בית יהוה.	O3032
+SZSH	H2781	3	׳ח על נשׂא	נשׂא ח׳ על	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Szótári ige + tárgy + elöljáró: נשא חרפה על; Zsolt 69:8-ban is az ige előzi meg a tárgyat.	O3033
+SZ160	H4886	5	ישׂראל על	על ישׂראל	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Sám 15:1: על ישראל; az elöljáró elöl áll.	O3036
+SZSH	H4310	9	זהב למי התפרקו	למי זהב התפרקו	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Móz 32:24: למי זהב התפרקו.	O3037
+SZSH	H5828	4	׳ע י ׳מִצָּרָיו	י׳ ע׳ מִצָּרָיו	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 5Móz 33:7: עזר מצריו egybetartozik; a י׳ az „especially of” kiegészítője, ezért elöl áll.	O3038
+SZSH	H0254	3	מְבֹעָ֑רֶת ׳הַא לְפָנָיו	הַא׳ לְפָנָיו מְבֹעָ֑רֶת	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jer 36:22: האח לפניו מבערת.	O3039
+SZSH	H0973	3	׳בּ בִי נַפְשָׁם וְגַם בָּהֶם נַפְשִׁי וַתִּקְצַר	וַתִּקְצַר נַפְשִׁי בָּהֶם וְגַם נַפְשָׁם בּ׳ בִי	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zak 11:8: ותקצר נפשי בהם וגם נפשם בחלה בי.	O3040
+SZ160	H0312	2	אַחֵר אֵל	אֵל אַחֵר	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Móz 34:14: לאל אחר; a jelző a főnév után áll.	O3041
+SZSH	H4605	11	׳וָמ חֲגֹרָה חֹגֵר מִכֹּל	מִכֹּל חֹגֵר חֲגֹרָה וָמ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Kir 3:21: מכל חגר חגרה ומעלה.	O3042
+SZSH	H7554	3	׳הַא רֹקַע	רֹקַע הַא׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ézs 44:24: רקע הארץ.	O3043
+SZSH	H7126	26	י ׳לִפְנֵי ׳לי	לי׳ לִפְנֵי י׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; A לפני után kell az istennév: לי׳, לפני י׳; vö. 3Móz 3:7 לפני יהוה.	O3044
+SZSH	H1101	5	ב מצות ׳חלות ׳בשׁ סלת	סלת חלות מצות ב׳ בשׁ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 3Móz 2:4: סלת חלות מצת בלולת בשמן.	O3045
+SZSH	H4605	17	׳מ תְּכַלֶּנָּה אֶל־אַמָּה	אֶל־אַמָּה תְּכַלֶּנָּה מ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 6:16: אל אמה תכלנה מלמעלה.	O3046
+SZ160	H1144	3	יהודה בני	בני יהודה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Józs 15:63: בני יהודה; birtokos szerkezet.	O3047
+SZSH	H1992	19	הֵמָּה י ׳הֵיכַל	הֵיכַל י׳ הֵמָּה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jer 7:4: היכל יהוה המה.	O3048
+SZSH	H3820	13	אחריּ לב נטה	אחריּ נטה לב	nyitva	olvasó: egyik sem; biztos: igen; a másik is jó: nem; A helyes sorrend נטה לב אחרי volna; Bír 9:3: ויט לבם אחרי אבימלך, az elöljáró nem állhat elöl.	O3049
+SZSH	H5057	3	נ ׳לִהְיוֺת על אֹתוֺ צִוָּה	צִוָּה אֹתוֺ לִהְיוֺת נ׳ על	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Kir 1:35: ואתו צויתי להיות נגיד על; a szótári alakban az ige kerül előre, a többi a versé.	O3050
+SZSH	H2377	5	מנביא ח ׳בקשׁ	בקשׁ ח׳ מנביא	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ez 7:26: ובקשו חזון מנביא.	O3051
+SZSH	H6310	11	׳פ עַל פָּצָה	פָּצָה פ׳ עַל	nyitva	olvasó: jó; biztos: nem; a másik is jó: nem; Szótári ige + tárgy + elöljáró; Zsolt 22:14-ben (פצו עלי פיהם) az על a tárgy előtt áll, de az ige ott is elöl van.	O3052
+SZSH	H5399	3	לְמָחֳרָתָם ׳מֵהַנּ וְעַד־הָעֶרֶב	מֵהַנּ׳ וְעַד־הָעֶרֶב לְמָחֳרָתָם	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Sám 30:17: מהנשף ועד הערב למחרתם.	O3054
+SZSH	H0413	13	וג אִמְרִי־לִי ׳שָׁמָּה נָבוֺא אֲשֶׁר אֶל־כָּל־הַמָּקוֺם	אֶל־כָּל־הַמָּקוֺם אֲשֶׁר נָבוֺא שָׁמָּה אִמְרִי־לִי וג׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 20:13: אל כל המקום אשר נבוא שמה אמרי לי, a וג׳ a végén áll.	O3056
+SZSH	H8478	17	אִישׁ שְׁבוּ תַּחְתָּיו	שְׁבוּ אִישׁ תַּחְתָּיו	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Móz 16:29: שבו איש תחתיו.	O3057
+SZ160	H7230	3	שָׁנִים רֹב	רֹב שָׁנִים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jób 32:7: ורב שנים; birtokos szerkezet.	O3058
+SZSH	H2821	5	תָּֽאֳרָם ׳ח מִשְּׁחוֺר	ח׳ מִשְּׁחוֺר תָּֽאֳרָם	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Siral 4:8: חשך משחור תארם.	O3059
+SZ160	H6619	2	מִסְכְּנוֺת עָרֵי	עָרֵי מִסְכְּנוֺת	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Móz 1:11: ערי מסכנות; birtokos szerkezet.	O3060
+SZ160	H1992	18	הֵם ֗֗֗ אֵלֶּה	אֵלֶּה הֵם	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 25:16 és 3Móz 23:2: אלה הם.	O3061
+SZSH	H0430	9	׳א א לכמוש ׳צדנים מואב לעשתרת	לעשתרת א׳ צדנים לכמוש א׳ מואב	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Kir 11:33: לעשתרת אלהי צדנין לכמוש אלהי מואב.	O3062
+SZ160	H7344	2	עִיר רְחֹבֹת	רְחֹבֹת עִיר	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 10:11: רחבת עיר.	O3063
+SZSH	H3863	7	י ׳חפץ לו לקח לא להמיתנו	לו חפץ י׳ להמיתנו לא לקח	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Bír 13:23: לו חפץ יהוה להמיתנו לא לקח.	O3064
+SZSH	H0811	3	׳א עֲנָבִים הִבְשִׁילוּ	הִבְשִׁילוּ א׳ עֲנָבִים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 40:10: הבשילו אשכלתיה ענבים.	O3065
+SZSH	H7218	13	הָעַדָה ׳ר אֲבוֺת	ר׳ אֲבוֺת הָעַדָה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 4Móz 31:26: ראשי אבות העדה.	O3066
+SZSH	H3245	11	וגו לִבְנוֺת שְׁלֹמֹה ׳הוּסַד וְאֵלֶּה	וְאֵלֶּה הוּסַד שְׁלֹמֹה לִבְנוֺת וגו׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Krón 3:3: ואלה הוסד שלמה לבנות, a וגו׳ a végén áll.	O3067
+SZSH	H4136	11	להם ובאת בכאים ממול	ובאת להם ממול בכאים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Sám 5:23: ובאת להם ממול בכאים.	O3068
+SZ160	H3068	20	יהוה אָנֹכִי	אָנֹכִי יהוה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Móz 20:2: אנכי יהוה.	O3069
+SZSH	H4148	4	׳מ קנה	קנה מ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Szótári ige + tárgy: קנה מוסר; Péld 23:23-ban is a קנה áll előbb.	O3070
+SZSH	H2244	10	יִתְחַ ׳מים כאבן	כאבן מים יִתְחַ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jób 38:30: כאבן מים יתחבאו.	O3071
+SZSH	H8454	3	הוֺדָ֑עתָּ ׳ות לָרֹב	ות׳ לָרֹב הוֺדָ֑עתָּ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jób 26:3: ותושיה לרב הודעת.	O3072
+SZ160	H7227	5	רֵבִּים יָמִים	יָמִים רֵבִּים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 21:34: ימים רבים; a jelző a főnév után áll.	O3073
+SZSH	H4100	27	לָםָ אלנם יסגרינם	לָםָ יסגרינם אלנם	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; A föníciai felirat szórendje ige + alany (יסגרנם אלנם), és a latin fordítás (ne tradant eos dii) is ezt követi.	O3074
+SZ160	H7126	26	זָרָה אֵשׁ	אֵשׁ זָרָה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 3Móz 10:1: אש זרה; a jelző a főnév után áll.	O3075
+SZ160	H4060	4	מִדָּה אִישׁ	אִישׁ מִדָּה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Krón 11:23: איש מדה; birtokos szerkezet.	O3076
+SZSH	H1653	2	וְג ׳מָטָ֑ר עֻזּוֺ מִטְרוֺת גֶּשֶׁם	גֶּשֶׁם מָטָ֑ר וְג׳ מִטְרוֺת עֻזּוֺ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jób 37:6: וגשם מטר וגשם מטרות עזו.	O3078
+SZSH	H1832	2	בְּנאֹדֶ֑ךָ ד ׳שִׂימָה	שִׂימָה ד׳ בְּנאֹדֶ֑ךָ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 56:9: שימה דמעתי בנאדך.	O3080
+SZSH	H3605	17	לא ֗֗֗ מלך כל שׁאל	כל מלך לא שׁאל	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Dán 2:10: כל מלך … לא שאל, kihagyással idézve.	O3081
+SZSH	H3972	2	מ מַשֵּׁאת ׳בְרֵעֲךָ כִּי־תַשֶּׁה	כִּי־תַשֶּׁה בְרֵעֲךָ מַשֵּׁאת מ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 5Móz 24:10: כי תשה ברעך משאת מאומה.	O3082
+SZSH	H5920	5	נָשָׂא שְׂפָתַיִם עַל	נָשָׂא עַל שְׂפָתַיִם	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 16:4: אשא … על שפתי; az elöljáró a főnév előtt áll.	O3083
+SZSH	H6258	18	ע עד באתם לא הנחלה ׳אל	לא באתם עד ע׳ אל הנחלה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 5Móz 12:9: לא באתם עד עתה … אל הנחלה, kihagyással idézve.	O3084
+SZ160	H8056	3	לֵב טוֺב	טוֺב לֵב	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Eszt 5:9: שמח וטוב לב.	O3085
+SZSH	H6921	5	הַיָּם ׳פ ׳ק	פ׳ ק׳ הַיָּם	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ez 48:1: פאת קדים הים.	O3086
+SZSH	H3651	10	כן כי החנֻטים ימי ימלאו	כי כן ימלאו ימי החנֻטים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 50:3: כי כן ימלאו ימי החנטים.	O3087
+SZ160	H7121	43	חָדָשׁ שֵׁם	שֵׁם חָדָשׁ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ézs 62:2: שֵׁם חָדָשׁ, a jelző a főnév után áll.	O4001
+SZSH	H6751	3	׳יְר שַׁעֲרֵי צָֽלְלוּ	צָֽלְלוּ שַׁעֲרֵי יְר׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Neh 13:19: צללו שערי ירושלם, az ige áll elöl.	O4002
+SZSH	H4960	5	׳מ עָשָׂה	עָשָׂה מ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ige + tárgy: עשׂה משׁתה (1Móz 19:3 ויעשׂ להם משׁתה), a „make a feast” szótári alakja.	O4003
+SZSH	H0559	8	לְעַם לוֺ להיות היום הֶאֱמִירְךָ ׳וי	וי׳ הֶאֱמִירְךָ היום להיות לוֺ לְעַם	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 5Móz 26:18: ויהוה האמירך היום להיות לו לעם.	O4004
+SZSH	H7356	8	׳פ ׳לר לִפְנֵי נתן	נתן פ׳ לר׳ לִפְנֵי	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Kir 8:50: ונתתם לרחמים לפני, tehát נתן פ׳ לר׳ לפני; a לפני a sor végén vonzatra vár.	O4005
+SZ160	H0784	6	זָרָה אֵשׁ	אֵשׁ זָרָה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 3Móz 10:1: אשׁ זרה, a jelző a főnév után áll.	O4006
+SZSH	H0060	2	מִשְׁתֶּה ׳בּ	בּ׳ מִשְׁתֶּה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Préd 7:2: בית משׁתה, birtokos szerkezet; párhuzama a 7:4 ב׳ שׂמחה.	O4007
+SZSH	H8034	11	וגו מִבָּנִים ׳טוֺב וָשֵׁם יָד	יָד וָשֵׁם טוֺב מִבָּנִים וגו׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ézs 56:5: יד ושׁם טוב מבנים ומבנות; a וגו׳ a végén áll.	O4009
+SZSH	H7757	2	׳בְּשׁ טֻמְאָתָהּ	טֻמְאָתָהּ בְּשׁ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Siral 1:9: טמאתה בשׁוליה (a táblában Sir 1:9; a lap „JSir” jelölése hibás feloldás).	O4010
+SZ160	H3605	12	כֹּל אֵין	אֵין כֹּל	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 4Móz 11:6: אין כל.	O4012
+SZSH	H4310	9	׳וג יָשֹׁב וְחָרֵד יָרֵא מִי	מִי יָרֵא וְחָרֵד יָשֹׁב וג׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Bír 7:3: מי ירא וחרד ישׁב ויצפר.	O4013
+SZSH	H1961	7	וגו ׳לָכְתּוֺ הֲנָקֵל	הֲנָקֵל לָכְתּוֺ וגו׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Kir 16:31: ויהי הנקל לכתו; a וגו׳ a végén áll.	O4014
+SZSH	H7280	9	וַיִמָּאֵס עוֺרִי רָגַע	עוֺרִי רָגַע וַיִמָּאֵס	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jób 7:5: עורי רגע וימאס.	O4016
+SZSH	H4087	2	׳מ במי	במי מ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ézs 25:10: במו (ketív במי) מדמנה, az elöljáró áll elöl.	O4017
+SZSH	H7534	10	וג ׳ללכת דרכם בניך ישׁמרו אִם רִק	רִק אִם ישׁמרו בניך דרכם ללכת וג׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Kir 8:25: רק אם ישׁמרו בניך את דרכם ללכת.	O4018
+SZSH	H4672	5	כְּשַׁחֲרֵנוּ נִמְצָאֵהוּ כֵן	כְּשַׁחֲרֵנוּ כֵן נִמְצָאֵהוּ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Hós 6:3 javított olvasata a כשׁחר נכון מוצאו betűit követi: כשׁחרנו כן נמצאהו.	O4019
+SZSH	H7167	4	ק ׳קְרָעִים עָשָׁר שְׁנֵים שַׂלְמָה	ק׳ שַׂלְמָה שְׁנֵים עָשָׁר קְרָעִים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Kir 11:30: ויקרעה שׁנים עשׂר קרעים; ige + tárgy + a darabok száma, a számnév a főnév előtt.	O4020
+SZSH	H5550	2	עַל־הָעִיר ס ׳שָׁפַךְ	שָׁפַךְ ס׳ עַל־הָעִיר	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ige + tárgy + על: 2Kir 19:32 ישׁפך עליה סללה, a szótári alak שׁפך ס׳ על העיר.	O4021
+SZSH	H3808	18	וג דוד ׳זה הלוא	הלוא זה דוד וג׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Sám 21:12 (a TAHOT-kivonatban 21:11; párhuzama a 29:3): הלוא זה דוד; a וג׳ a végén áll.	O4022
+SZ160	H0369	10	עוֺד אֵין	אֵין עוֺד	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 5Móz 4:39: אין עוד.	O4023
+SZ160	H3117	25	רַבִּים יָמִים	יָמִים רַבִּים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 21:34: ימים רבים.	O4024
+SZSH	H5039	3	בְּיִשְׂרָאֵל נ ׳עָשָׂה	עָשָׂה נ׳ בְּיִשְׂרָאֵל	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Józs 7:15: עשׂה נבלה בישׂראל.	O4026
+SZSH	H6999	3	שָׁמָּה קִטְּרוּ ׳הַבּ אֲשֶׁר	הַבּ׳ אֲשֶׁר קִטְּרוּ שָׁמָּה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Kir 23:8: הבמות אשׁר קטרו שׁמה.	O4027
+SZSH	H3966	5	בְצָרוֺת עֶזְרָה מְאֹד נִמְצָא	עֶזְרָה בְצָרוֺת נִמְצָא מְאֹד	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 46:2: עזרה בצרות נמצא מאד.	O4028
+SZSH	H8549	7	׳י ׳בְּת וּבֶאֱמֶת עִבְדוּ	עִבְדוּ י׳ בְּת׳ וּבֶאֱמֶת	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Józs 24:14: ועבדו אתו בתמים ובאמת, az ige áll elöl.	O4029
+SZSH	H8269	14	׳ר וּפָרָשָׁיו שָׂרֵי	שָׂרֵי ר׳ וּפָרָשָׁיו	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Kir 9:22: ושׂרי רכבו ופרשׁיו, birtokos szerkezet.	O4030
+SZSH	H4100	18	תִּצְעַק מַה אֵלַי	מַה תִּצְעַק אֵלַי	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Móz 14:15: מה תצעק אלי.	O4031
+SZSH	H8083	10	׳שׁ ׳ע לְ בִּשְׁנַת	בִּשְׁנַת שׁ׳ ע׳ לְ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Kir 15:1: ובשׁנת שׁמנה עשׂרה ל.	O4032
+SZ160	H3651	10	כֵּן אִם	אִם כֵּן	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 25:22: אם כן.	O4033
+SZSH	H7592	7	׳פ ׳שׁ אֶת־פִּי	שׁ׳ אֶת־פִּי פ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 24:57: ונשׁאלה את פיה; a פ׳ a birtokos helyén áll.	O4034
+SZSH	H2583	4	לַעֲרוֺב הַיּ ׳רָפָה	רָפָה הַיּ׳ לַעֲרוֺב	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Bír 19:9: רפה היום לערב.	O4035
+SZSH	H6566	5	לְמָסָךְ ׳פ עָנָן ׳י	י׳ פ׳ עָנָן לְמָסָךְ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 105:39: פרשׂ ענן למסך; az „of” után az alany, י׳ áll.	O4036
+SZ160	H3220	15	יָם גְּבוּל	גְּבוּל יָם	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 4Móz 34:6: גבול ים, birtokos szerkezet.	O4037
+SZ160	H5927	8	יהוה בית	בית יהוה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Kir 19:14: ויעל בית יהוה.	O4038
+SZSH	H3808	4	י בשׁם ׳להזכיר לא	לא להזכיר בשׁם י׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ám 6:10: לא להזכיר בשׁם יהוה.	O4039
+SZSH	H3607	5	מֵתֶ֑ךָ מִקְּבֹר מִמְּךָ ׳כ אֶת־קִבְרוֺ	כ׳ אֶת־קִבְרוֺ מִמְּךָ מִקְּבֹר מֵתֶ֑ךָ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 23:6: ממך מקבר מתך a vers vége, a tárgy (את קברו) előtte áll.	O4040
+SZSH	H0241	6	א לְ ׳קַשֻּׁבוֺת	א׳ קַשֻּׁבוֺת לְ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Krón 6:40: ואזניך קשׁבות לתפלת.	O4041
+SZSH	H7440	5	׳ר פָּצַח	פָּצַח ר׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ézs 14:7: פצחו רנה, ige + tárgy.	O4042
+SZSH	H8432	2	׳בת מצרים יוצא אני	אני יוצא בת׳ מצרים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Móz 11:4: אני יוצא בתוך מצרים.	O4044
+SZSH	H5927	19	מִן־הָאָרֶץ ע ׳אֵד	אֵד ע׳ מִן־הָאָרֶץ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 2:6: ואד יעלה מן הארץ.	O4045
+SZSH	H6310	11	פִּיפִיּוֺת ׳ח	ח׳ פִּיפִיּוֺת	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 149:6: וחרב פיפיות, birtokos szerkezet.	O4046
+SZSH	H0113	10	׳י ׳צ א ׳נְאֻם	נְאֻם א׳ י׳ צ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ézs 3:15: נאם אדני יהוה צבאות.	O4047
+SZSH	H1004	5	הָאָסוּר ׳בּ	בּ׳ הָאָסוּר	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jer 37:15: בית האסור.	O4048
+SZ160	H3867	7	מַלְוֶה אִישׁ	אִישׁ מַלְוֶה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Péld 22:7: לאישׁ מלוה.	O4049
+SZSH	H7218	21	׳בְּר גְּמֻלְךָ יָשׁוּב	יָשׁוּב גְּמֻלְךָ בְּר׳	nyitva	olvasó: egyik sem; biztos: igen; a másik is jó: nem; Abd 1:15: גמלך ישׁוב בראשׁך, tehát גְּמֻלְךָ יָשׁוּב בְּר׳ a jó sorrend; a két megadott alak egyike sem ez.	O4050
+SZSH	H0369	12	אִם ֗֗֗ דַּע מֵשִׁיב אֵינְךָ	אִם אֵינְךָ מֵשִׁיב דַּע	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 20:7: ואם אינך משׁיב דע.	O4052
+SZ160	H0001	5	אָבִי בֵּית	בֵּית אָבִי	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 38:11: בית אביך, birtokos szerkezet.	O4053
+SZSH	H5612	12	דָּוִיד ׳ס לַמֶּלֶךְ הַיָּמִים דִּבְרֵי	ס׳ דִּבְרֵי הַיָּמִים לַמֶּלֶךְ דָּוִיד	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Krón 27:24: דברי הימים למלך דויד, előtte a ס׳ birtokos szerkezetben.	O4054
+SZSH	H4591	7	אסף הממעיט חמרים עשׂרה	הממעיט אסף עשׂרה חמרים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 4Móz 11:32: הממעיט אסף עשׂרה חמרים.	O4055
+SZSH	H5766	4	׳בע ידים שׁלח	שׁלח בע׳ ידים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 125:3: ישׁלחו הצדיקים בעולתה ידיהם, az ige elöl, a tárgy a végén.	O4056
+SZSH	H6440	48	׳ל ׳י אָרוּר	אָרוּר ל׳ י׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Józs 6:26: ארור לפני יהוה.	O4057
+SZ160	H1197	6	אלהים אשׁ	אשׁ אלהים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jób 1:16: אשׁ אלהים, birtokos szerkezet.	O4058
+SZSH	H5048	10	׳לנ עֵינָ֑י תְּמוּנָה	תְּמוּנָה לנ׳ עֵינָ֑י	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jób 4:16: תמונה לנגד עיני.	O4059
+SZSH	H1818	8	׳ד ׳נ נֶפֶשׁ לְהַכּוֺת	לְהַכּוֺת נֶפֶשׁ ד׳ נ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 5Móz 27:25: להכות נפשׁ דם נקי.	O4060
+SZSH	H7592	8	הָא ׳בִּדְבַר ׳שׁ	שׁ׳ בִּדְבַר הָא׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Sám 16:23: ישׁאל אישׁ בדבר האלהים.	O4061
+SZSH	H7307	43	׳י על רוּחַ וַתְּהִי	וַתְּהִי רוּחַ י׳ על	nyitva	olvasó: jó; biztos: nem; a másik is jó: nem; Az ige áll elöl, a רוח י׳ birtokos szerkezet; a versekben (Bír 3:10; 11:29) az על a רוח előtt van, ezért az 1 csak összefoglaló alakként jó.	O4062
+SZSH	H1059	2	בּ הַרְבֵּה ׳העם בכו	בכו העם הַרְבֵּה בּ׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ezsd 10:1: בכו העם הרבה בכה.	O4063
+SZSH	H1058	4	וַיִּב ׳הַקּוֺל נָשָׂא	נָשָׂא הַקּוֺל וַיִּב׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 21:16: ותשׂא את קלה ותבך, előbb a hang felemelése, utána a sírás.	O4064
+SZSH	H3027	8	בְּיָָֽדְךָ וּגְבוּרָה כֹּחַ	בְּיָָֽדְךָ כֹּחַ וּגְבוּרָה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Krón 29:12: ובידך כח וגבורה.	O4065
+SZSH	H3863	11	יהי לו כדברך	לו יהי כדברך	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 30:34: לו יהי כדברך.	O4066
+SZSH	H4310	8	וג ׳זאת יעץ מי	מי יעץ זאת וג׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Ézs 23:8: מי יעץ זאת; a וג׳ a végén áll.	O4067
+SZSH	H1931	14	הוּא וְיוֺסֵף הַשַּׁלִּיט	וְיוֺסֵף הוּא הַשַּׁלִּיט	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 42:6: ויוסף הוא השׁליט.	O4068
+SZSH	H0794	2	הַפִּסְגָּה א ׳תַּחַת	תַּחַת א׳ הַפִּסְגָּה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 5Móz 3:17: תחת אשׁדת הפסגה.	O4069
+SZSH	H1980	36	בְּלאֹ וַיֵּלֶךְ חֶמְדָּה	וַיֵּלֶךְ בְּלאֹ חֶמְדָּה	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Krón 21:20: וילך בלא חמדה.	O4070
+SZSH	H5920	30	נקרא על שׁם	נקרא שׁם על	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 2Sám 12:28: ונקרא שׁמי עליה, tehát נקרא שׁם על.	O4071
+SZ160	H0310	6	אַחַר עַד	עַד אַחַר	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Neh 13:19: עד אחר השׁבת.	O4072
+SZSH	H2201	3	וגו ׳סְדֹם זַעֲקַת	זַעֲקַת סְדֹם וגו׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 18:20: זעקת סדם ועמרה; a וגו׳ a végén áll.	O4073
+SZSH	H3651	8	בא לא אלמגים עצי כן	לא בא כן עצי אלמגים	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Kir 10:12: לא בא כן עצי אלמגים.	O4075
+SZSH	H4100	8	מה יבכו כי לעם	מה לעם כי יבכו	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Sám 11:5: מה לעם כי יבכו.	O4076
+SZSH	H6694	3	׳וגו בְלַחַץ צָֽעֲקוּ	צָֽעֲקוּ בְלַחַץ וגו׳	nyitva	olvasó: jó; biztos: nem; a másik is jó: nem; Ézs 26:16 javítási javaslata: a צקון helyén צעקו, a לחשׁ helyén בלחץ áll, a וגו׳ a végén; versszöveg nem igazolja, mert konjektúra.	O4077
+SZSH	H4136	9	וַיִּסֹב אַחֵר אֶל־מוּל מֵאֶצְלוֺ	וַיִּסֹב מֵאֶצְלוֺ אֶל־מוּל אַחֵר	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Sám 17:30: ויסב מאצלו אל מול אחר.	O4078
+SZSH	H3651	10	י לך נתן כן ׳לא ואתה	ואתה לא כן נתן לך י׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 5Móz 18:14: ואתה לא כן נתן לך יהוה.	O4079
+SZ160	H1121	19	רֶשֶׁף בְּנֵי	בְּנֵי רֶשֶׁף	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Jób 5:7: ובני רשׁף, birtokos szerkezet.	O4081
+SZ160	H7847	3	אִישׁ תַּחַת	תַּחַת אִישׁ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 4Móz 5:19: תחת אישׁך, az elöljáró a főnév előtt áll.	O4082
+SZ160	H5971	4	אֶחָד עַם	עַם אֶחָד	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 1Móz 11:6: עם אחד.	O4083
+SZSH	H3990	2	׳מ וג ׳בֵּינֵיכֶם וַיָּשֶׂם	וַיָּשֶׂם מ׳ בֵּינֵיכֶם וג׳	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Józs 24:7: וישׂם מאפל ביניכם ובין המצרים.	O4084
+SZSH	H1935	4	שִׁמְךָ מָה־אַדִּיר בְּכָל־הָאָ֑רֶץ	מָה־אַדִּיר שִׁמְךָ בְּכָל־הָאָ֑רֶץ	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 8:2: מה אדיר שׁמך בכל הארץ.	O4085
+SZSH	H8478	15	ת ׳שַׁתָּה כֹּל רַגְלָיו	כֹּל שַׁתָּה ת׳ רַגְלָיו	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; Zsolt 8:7: כל שׁתה תחת רגליו.	O4086
+SZSH	H1980	37	קֶ֑רִי עִמִּי וַהֲלְכְתֶּם ׳י	י׳ וַהֲלְכְתֶּם עִמִּי קֶ֑רִי	igazolt	olvasó: jó; biztos: igen; a másik is jó: nem; 3Móz 26:23: והלכתם עמי קרי; a י׳ az angol „with” után, az idézet előtt áll.	O4087

@@ -1,0 +1,39 @@
+# proveniencia: scope=a vakfolt gépen nem levezethető helyei (kihagyás, mas_uj kibővített alakja, magyar pár, szomszédhiba, idézet) | forras=manual | ts=2026-12-24
+# manual; `resz`: * (kihagyás) | elvetve | r1,r2 (a mas_uj részei) | szomszed | hu[:régi szeg] | idezet | vers (regi: tanúversek |-vel, uj: további célversek)
+azon	resz	strong	sorszam	hanyadik	regi	uj	sefaria_fajl	sef_idezet	indok
+K15	r1	H8641	5	1	45:18, 20b; 45:21a; Ezekiel 45:	48:18, 20b; 48:21a; 48:21c:			a kibővített alak a harmadik olvasó `indok`-a szerint; két részre bontva (V002 helyét is írja)
+K15	r2	H8641	5	1	45:12	48:12			a harmadik olvasó: „v 12” = 48:12 (V028 cseréje)
+K15	hu:45:18, 20b; 45:21a; Ezekiel 45:				45:18, 20b; 45:21a; Ezékiel 45:	48:18, 20b; 48:21a; 48:21c:			magyar pár
+K15	hu:45:12				45:12	48:12			magyar pár
+K15	vers				Ez 48:18|Ez 48:20|Ez 48:21|Ez 48:12				תְּרוּמַ֣ת תְּרוּמָ֗ה
+K17	r1	H0352	4	1	29:19; 29:20	28:19; 28:20			a kibővített alak a harmadik olvasó `indok`-a szerint; két részre bontva
+K17	r2	H0352	4	1	Ezekiel 45:27; Ezekiel 45:28	Num 28:27; Num 28:28			a kibővített alak a harmadik olvasó `indok`-a szerint; két részre bontva
+K17	hu:29:19; 29:20				29:19; 29:20	28:19; 28:20			magyar pár
+K17	hu:Ezekiel 45:27; Ezekiel 45:28				Ez 45:27; Ez 45:28	4Móz 28:27; 4Móz 28:28			magyar pár
+K17	vers				4Móz 28:19|4Móz 28:20|4Móz 28:27|4Móz 28:28				אַ֣יִל אֵילִ֣ם
+K28	r1	H1706	2	1	16:18, 14	16:14			a harmadik olvasó `mas_uj`-a: a Sefaria itt csak a 16:14-et írja
+K28	vers				4Móz 16:14				דְבַשׁ
+K09	r1	H2376	3	1	4:2; 7:10, 1	4:2, 7, 10; 7:1			a 10:15 → 7:15 cserét a lista már írja (IG2): csak a sor eleje
+K09	hu:4:2; 7:10, 1				4:2; 7:10, 1	4:2, 7, 10; 7:1			magyar pár
+K09	vers				Dán 4:2|Dán 4:7|Dán 4:10|Dán 7:1				חֶזְוֵ֥י
+K18	r1	H4306	2	1	18:12	18:1			az 1Chr 6:26 → 2Chr 6:26 cserét a lista már írja (IG2)
+K18	vers				1Kir 18:1				מָטָ֖ר
+K16	vers				2Kir 12:17				כֶּ֤סֶף
+K14	r1	H5061	5	1	Lev 13:14	Lev 13, 14			fejezet-hivatkozás
+K14	r2	H5061	5	1	13:5-6	Lev 13:5-6			kísérő könyvnév: a fejezet-hivatkozás után a felismerő nem örökli a Leviticust
+K14	hu:Lev 13:14				3Móz 13:14	3Móz 13, 14			magyar pár
+K14	hu:13:5-6				13:5-6	3Móz 13:5-6			magyar kísérő
+K14	vers				3Móz 13:5|3Móz 14:3				נֶגַע נֶֽגַע
+SZ01	szomszed	H5971	23	1	Gen 17:4	Gen 17:14		Gn 17:14	a Sefaria „מֵעַמֶּיהָ Gn 17:14 (severed from living kinsmen)”; a versben מֵֽעַמֶּ֔יהָ; a 17:4-ben nincs
+V006	elvetve								a szám jó, a Ruth könyvnév közvetlenül előtte áll
+V062	elvetve								a mai 1Kin 16:31 a cella szerkezetének helye
+V147	elvetve								a mai 7:3 jó
+V157	elvetve								a mai Gen 6:3 értelmes
+IG44U-H4480-21	elvetve_hely	H4480	21	1	28:18	28:11			a mai szám jó (10. kapitányi döntés: lezárva)
+K02	r1	H0622	4	1	Lev 25:3, 20, 39	Lev 23:39; 25:3, 20			a harmadik olvasó teljes alakja egy cserében
+K10	r1	H2451	4	1	12; 29:12, 17	12, 17			a harmadik olvasó teljes alakja egy cserében
+K19	r1	H0113	5	1	32:26-27	32:25, 27			a harmadik olvasó teljes alakja egy cserében
+K20	r1	H8333	2	1	3:15-16	3:5, 16			a harmadik olvasó teljes alakja egy cserében
+K21	r1	H0854	5	1	1:18-19	1:8, 19			a harmadik olvasó teljes alakja egy cserében
+K22	r1	H3205	9	1	23:23-24	23:22, 24			a harmadik olvasó teljes alakja egy cserében
+V028	*								a K15 kibővített alakja írja (a harmadik olvasó `indok`-a: „v 12” = 48:12)

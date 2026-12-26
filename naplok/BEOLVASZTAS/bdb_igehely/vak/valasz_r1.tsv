@@ -1,0 +1,52 @@
+azon	valasz	biztos	masik_is_jo	indok
+R1001	2	igen	nem	Jer 2:31 szórendje: הֲמִדְבָּר הָיִיתִי לְיִשְׂרָאֵל.
+R1002	1	igen	nem	Ezsd 7:23 szórendje: יִתְעֲבֵד אַדְרַזְדָּא, az ige áll elöl.
+R1003	1	igen	nem	2Krón 35:24: רֶכֶב הַמִּשְׁנֶה, birtokos szerkezet.
+R1004	1	igen	nem	Ézs 44:5: וּבְשֵׁם יִשְׂרָאֵל יְכַנֶּה, az ige a végén.
+R1005	2	igen	nem	Náh 1:2: בַּעַל חֵמָה; a sor előtti בַּ a בַּעַל eleje.
+R1006	2	igen	nem	1Kir 6:15: צַלְעוֹת בְּרוֹשִׁים, birtokos szerkezet.
+R1007	1	nem	igen	2Sám 14:14 וְחָשַׁב מַחֲשָׁבוֹת és a szótári ige + tárgy rend; a címszó előrevetése is elképzelhető.
+R1008	2	igen	nem	Józs 8:31: סֵפֶר תּוֹרַת מֹשֶׁה, birtokos lánc.
+R1009	1	igen	nem	2Móz 21:22: אִשָּׁה הָרָה, a jelző a főnév után áll.
+R1010	2	igen	nem	2Móz 27:9: פְאַת נֶגֶב תֵּימָנָה.
+R1011	1	igen	nem	4Móz 6:25: יָאֵר יְהוָה פָּנָיו אֵלֶיךָ.
+R1012	2	igen	nem	Ezsd 2:42: בְּנֵי הַשֹּׁעֲרִים, birtokos szerkezet.
+R1013	2	igen	nem	Ez 17:7: עֲרֻגוֹת מַטָּעָהּ, birtokos szerkezet.
+R1014	2	igen	nem	2Kir 23:18: וַיְמַלְּטוּ עַצְמֹתָיו, az ige áll elöl.
+R1015	1	igen	nem	Jer 20:2: שַׁעַר בִּנְיָמִן הָעֶלְיוֹן.
+R1016	2	igen	nem	Jer 8:8: עֵט שֶׁקֶר סֹפְרִים.
+R1017	1	igen	nem	Ézs 21:13: בַּיַּעַר בַּעְרַב תָּלִינוּ.
+R1018	2	igen	nem	Ézs 16:10: לֹא יְרֻנָּן, a tagadószó az ige előtt áll.
+R1019	2	igen	nem	Préd 1:5: וְאֶל מְקוֹמוֹ שׁוֹאֵף.
+R1020	1	igen	nem	2Kir 18:32 és Ézs 36:17: אֶרֶץ לֶחֶם, birtokos szerkezet.
+R1021	1	igen	nem	Józs 11:20: מֵאֵת יְהוָה הָיְתָה; az elöljáró az isten-név előtt áll.
+R1022	1	nem	igen	Szótári ige + tárgy + határozó rend; Ez 24:17 szórendje (וּנְעָלֶיךָ תָּשִׂים בְּרַגְלֶיךָ) viszont a másikat is megengedi.
+R1023	1	igen	nem	Hag 2:17: וּבַיֵּרָקוֹן וּבַבָּרָד, a kötőszavas tag a második.
+R1024	1	igen	nem	Ezsd 2:43: בְּנֵי צִיחָא, birtokos szerkezet.
+R1025	2	igen	nem	2Móz 30:25: רֹקַח מִרְקַחַת.
+R1026	2	igen	nem	Zsolt 2:9: שֵׁבֶט בַּרְזֶל, birtokos szerkezet.
+R1027	1	igen	nem	Zsolt 73:17: מִקְדְּשֵׁי אֵל, birtokos szerkezet.
+R1028	2	igen	nem	Zsolt 149:8: כַּבְלֵי בַרְזֶל, birtokos szerkezet.
+R1029	2	igen	nem	2Kir 19:16: פְּקַח יְהוָה עֵינֶיךָ, ige + tárgy.
+R1030	2	igen	nem	Préd 12:10: דִּבְרֵי אֱמֶת, birtokos szerkezet.
+R1031	1	igen	nem	2Móz 26:36: מַעֲשֵׂה רֹקֵם, birtokos szerkezet.
+R1032	2	igen	nem	1Sám 3:7: וְטֶרֶם יִגָּלֶה אֵלָיו דְּבַר יְהוָה.
+R1033	2	igen	nem	3Móz 17:4 és 4Móz 16:9: מִשְׁכַּן יְהוָה.
+R1034	2	igen	nem	1Móz 31:54: לֶאֱכָל לָחֶם és וַיֹּאכְלוּ לֶחֶם, ige + tárgy.
+R1035	2	igen	nem	Neh 8:10: חֶדְוַת יְהוָה, birtokos szerkezet.
+R1036	1	igen	nem	Ez 21:3: לַהֶבֶת שַׁלְהֶבֶת.
+R1037	1	igen	nem	5Móz 3:17: יָם הָעֲרָבָה, birtokos szerkezet.
+R1038	2	igen	nem	Zsolt 73:10: וּמֵי מָלֵא יִמָּצוּ לָמוֹ.
+R1039	1	igen	nem	5Móz 33:12: חֹפֵף עָלָיו כָּל הַיּוֹם; a megelőző עָלָיו az előző tagmondaté.
+R1040	2	igen	nem	1Móz 24:12: עֲשֵׂה חֶסֶד עִם, a tárgy az elöljáró előtt áll.
+R1041	1	igen	nem	Jer 27:16: כְלֵי בֵית יְהוָה, birtokos lánc.
+R1042	1	igen	nem	Péld 20:6: אִישׁ אֱמוּנִים, birtokos szerkezet.
+R1043	2	igen	nem	3Móz 10:1: אֵשׁ זָרָה, a jelző a főnév után áll.
+R1044	2	igen	nem	Dán 2:9: עַד דִּי, összetett arám kötőszó.
+R1045	1	igen	nem	Zsolt 9:14: שַׁעֲרֵי מָוֶת, birtokos szerkezet.
+R1046	2	igen	nem	Péld 20:17: לֶחֶם שָׁקֶר, birtokos szerkezet.
+R1047	1	igen	nem	Dán 2:31: חָזֵה הֲוַיְתָ, a participium áll elöl.
+R1048	2	igen	nem	Ez 37:1: יַד יְהוָה, birtokos szerkezet.
+R1049	1	igen	nem	Jób 9:12 és 11:10: מִי יְשִׁיבֶנּוּ, a kérdőszó áll elöl.
+R1050	1	igen	nem	Préd 2:26: טוֹב לְפָנָיו és לְטוֹב לִפְנֵי הָאֱלֹהִים.
+R1051	1	igen	nem	Zak 8:7: מֵאֶרֶץ מִזְרָח, birtokos szerkezet.
