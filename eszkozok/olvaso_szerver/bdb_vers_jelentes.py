@@ -6,7 +6,7 @@ csomópontjai szerint), okkóddal. A szabályok a DT-F99a döntése szerint (fel
   (1) a nem bibliai mű és a `^`-hoz tapadt kommentár-hely okkóddal kiszűrve (`szurt=1`, Károli-vers nélkül); a közeli sigla és a többértelmű
       könyvalak a táblában marad, `bizonytalan` jelöléssel (okkód); a nemi tanú („noun masculine^Gen 1:27”) bibliai hivatkozás;
   (2) MT → Károli: a Macula `karoli` oszlopa (konkordancia/Macula_heber_*.tsv), az F85-ben elvetett régiókban (naplok/F85_macula_elvetve.tsv)
-      az azonos kulcs; a Károli-versmegfeleltetés MT-osztályú soraival ellenőrizve, ellentmondásnál `atkulcsolt_bizonytalan`;
+      az azonos kulcs; a Károli-versmegfeleltetés (D80) a mérvadó: ahol mást mond, az ő verse áll (`*_verstabla`, `verstabla_szerint`);
   (3) a Károliban vagy az MT-ben nem létező vers a táblában marad, üres Károli-verssel és okkóddal, kitöltés nélkül;
   (4) egyfejezetes könyv fejezetszám nélkül („Obad 8”) az 1. fejezetre oldódik.
 
@@ -94,6 +94,18 @@ FORRAS_HIBA = {
 # `nyers` mezője a forrás alakja marad, a könyv/fejezet/vers a táblából, okkód `forras_javitas` (`tabla_hivatkozas_javit`).
 # A FORRAS_HIBA (fent) a hibát csak rögzíti, ez javít.
 JAVITOTT_OSZTALY = 'hivatkozas_kezi'
+# F241-KI23.7 (D80, a szerkesztő, 2026-12-23): az MT → Károli számot a versmegfeleltetés dönti el (`verstabla_szerint`), a Macula
+# `karoli` oszlopa csak ott, ahol a tábla hallgat. Öt név szerinti kivétel: a BDB itt a lovak és öszvérek versét idézi (Neh 7:68, az
+# Ezsd 2:66 párja), amely a maszoréta szövegben nincs meg, ezért a szám már a Károlié (naplok/BEOLVASZTAS/versszam/jeloletlen_31.tsv,
+# `nem_javitando`). Kulcs: (Strong, mt_vers); érték: a táblában álló példahelyek száma (H6505 kétszer).
+KAROLI_SZAMU_HELY = {('H0705', 'Neh 7:68'): 1, ('H5483', 'Neh 7:68'): 1, ('H6505', 'Neh 7:68'): 2, ('H7651', 'Neh 7:68'): 1,
+                 # a BDB itt az angol számot írja: „compare Eccl 5:1 (followed by אֶל)” = az Isten házához menni, MT 4:17, Károli 5:1
+                 # (TAHOT: H1980 a Károli 5:1-ben áll, az 5:2-ben nem; vak olvasó, naplok/BEOLVASZTAS/bdb_jel/vak/)
+                 ('H1980', 'Préd 5:1'): 1}
+# Név szerint nyitott szám (a 70 sor olvasása, naplok/BEOLVASZTAS/bdb_jel/OLVASAS_70_JELENTES.md): a szótár száma hibás vagy
+# tartalmilag nem eldönthető, ezért a sor nem kap átváltást, amíg a forrás nincs javítva. H0269: a javítás a szakaszszövegben
+# megvan, de ez a sor a javítatlan szócikkszövegből jön. Kulcs és érték, mint fent.
+NYITOTT_SZAM = {('H0269', 'Én 5:12'): 1, ('H3823', 'Én 5:6'): 1, ('H4671', 'Hós 13:8'): 1, ('H8382', 'Én 5:2'): 1}
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -559,13 +571,15 @@ def betolt():
     for d in tsv_sorok(OSHL_INDEX):
         if d['strong'] != '—' and d['bdb_id'] != '—' and d['bdb_id'] not in bdb_id[d['strong']]:
             bdb_id[d['strong']].append(d['bdb_id'])
-    vm_karoli, vm_mt = set(), {}
+    vm_karoli, vm_mt = set(), VersTabla()
     for d in tsv_sorok(KAROLI):
         vm_karoli.add(d['Igehely'])
     for d in tsv_sorok(VERSMEGF):
         if d['igehely_mt']:
             k = d['igehely_karoli'].rsplit(' ', 1)[0]
             vm_mt['%s %s' % (k, d['igehely_mt'])] = d['igehely_karoli']
+        elif 'NYITOTT' not in d['megjegyzes']:
+            vm_mt.azonos.add(d['igehely_karoli'])
     elvetett = set()
     for d in tsv_sorok(F85_ELVETVE):
         elvetett.add((d['konyv'], int(d['fejezet'])))
@@ -586,6 +600,30 @@ def betolt():
 # A Károli-szöveg (Karoli_1908.tsv) és a versmegfeleltetés a Siralmakat „Sir”-nek írja, a könyvalak-tábla (LEK) „JSir”-nek: a Károli-vers
 # a Karoli_1908 kulcsa (link a szerverre), az MT-vers a LEK alakja.
 KAROLI_KONYV = {'JSir': 'Sir'}
+
+
+class VersTabla(dict):
+    """{MT-vers: Károli-vers} a versmegfeleltetés kitöltött soraiból; `azonos`: az üres `igehely_mt`-jű, vagyis azonos számú versek
+    (a nyitott sor — Neh 7:68 — nélkül)."""
+
+    def __init__(self):
+        super().__init__()
+        self.azonos = set()
+
+
+def verstabla_szerint(vm_mt, vm_karoli, mt, kar, vmod, kieg):
+    """(karoli_vers, vers_feloldas, okkod_kieg) a versmegfeleltetés szerint, ha az mást mond, mint a `kar`; egyezésnél és ahol a tábla
+    hallgat (pl. a két MT-verset fedő Károli-vers második fele), a bemenet változatlan."""
+    if vmod == 'nem_letezo_vers':
+        return kar, vmod, kieg
+    konyv, cv = mt.rsplit(' ', 1)
+    kulcs = '%s %s' % (KAROLI_KONYV.get(konyv, konyv), cv)
+    cel = vm_mt.get(kulcs) or (kulcs if kulcs in vm_mt.azonos else '')
+    if not cel or cel == kar or cel not in vm_karoli:
+        return kar, vmod, kieg
+    kieg = ','.join(x for x in kieg.split(',') if x and x not in ('nincs_karoli', 'karoli_vers_nem_letezik', 'tobb_karoli_vers',
+                                                                  'karoli_tahot'))
+    return cel, 'azonos_verstabla' if cel == kulcs else 'atkulcsolt_verstabla', kieg
 
 
 def mt_karoli(K, versek, mt2k, vm_karoli, vm_mt, elvetett, konyv, c, v):
@@ -650,6 +688,7 @@ def general(ts, strongok=None, sefaria_tanu=None):
     tabla = tabla_betolt()
     sorok = []
     hasznalt_kulcs = set()
+    lovak, nyitott_szam = collections.Counter(), collections.Counter()
     for strong in sorted(strongok if strongok is not None else en):
         szoveg = en[strong]
         r = B.szeletel(szoveg, lem.get(strong, ''))
@@ -752,6 +791,12 @@ def general(ts, strongok=None, sefaria_tanu=None):
                         if azon in vm_karoli and n_st in tahot.get(azon, ()):
                             kar, vmod = azon, 'azonos_tahot'
                             kieg = ','.join(['karoli_tahot'] + [x for x in kieg.split(',') if x and x not in ('nincs_karoli', 'karoli_vers_nem_letezik')])
+                    if (strong, mt) in KAROLI_SZAMU_HELY:
+                        lovak[(strong, mt)] += 1
+                    elif (strong, mt) in NYITOTT_SZAM:
+                        nyitott_szam[(strong, mt)] += 1
+                    else:
+                        kar, vmod, kieg = verstabla_szerint(vm_mt, vm_karoli, mt, kar, vmod, kieg)
                     if kieg:
                         ok = ok + ',' + kieg if ok else kieg
                 else:
@@ -779,6 +824,10 @@ def general(ts, strongok=None, sefaria_tanu=None):
     hianyzo = sorted((set(FORRAS_HIBA) | set(JELENTESPONT_KEZI)) - hasznalt_kulcs)
     if strongok is None and hianyzo:
         raise SystemExit('HIBA: kézi (Strong, poz) kulcs sor nélkül (a TSV-szöveg pozíciója elcsúszott?): %s' % hianyzo)
+    if strongok is None and dict(lovak) != KAROLI_SZAMU_HELY:
+        raise SystemExit('HIBA: a KAROLI_SZAMU_HELY példahelyei nem a várt számban állnak a táblában: %s' % dict(lovak))
+    if strongok is None and dict(nyitott_szam) != NYITOTT_SZAM:
+        raise SystemExit('HIBA: a NYITOTT_SZAM sorai nem a várt számban állnak a táblában: %s' % dict(nyitott_szam))
     return sorok, modhash
 
 

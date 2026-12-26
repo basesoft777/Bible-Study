@@ -749,6 +749,18 @@ class AtvettTetelek(unittest.TestCase):
         self.assertEqual(szoveg.count(jel), 1)
 
 
+class SirNemSiralmak(unittest.TestCase):
+    """F241-KI23.7: a szótár szövegének „Sir”-je a Sirák fia; a Siralmak „Lam” / „JSir”."""
+
+    def test_sirak_hivatkozas_es_folytatasa_nem_siralmak(self):
+        import lexikon_general
+        from lapgen.bemenet import kartya
+        szoveg = 'Ecclus. שחיתה Sir 30:11: romlottan; (így Sir 42:3; 43:2, 5).'
+        for f in (kartya.szotari_hivatkozasok, lexikon_general.szotari_hivatkozasok):
+            self.assertEqual([x[1:] for x in f(szoveg)], [])
+            self.assertEqual([x[1] for x in f('Zak 9:9; JSir 2:13; Sirach Sir 3:18')], ['Zak', 'JSir'])
+
+
 class Thayer(unittest.TestCase):
     """GK-N178 és HN-12 (S9c): a Thayer-kártya szakaszai a javított forrásból; nyers angol Thayer nem kerül a lapra."""
 

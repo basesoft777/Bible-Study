@@ -640,7 +640,9 @@ class CsoportOszlop(unittest.TestCase):
     # F0.81 B6: a Sefaria-csere a TSV-szöveg karakterpozícióit tolja (a `poz` oszlop 38 151 sorban; más oszlop nem változott): új érték
     # F241-D20 (D20-KONYVFELOLDAS): a 14 kézi hivatkozás-javítás (H0215, H1369, H1389, H2530, H3032, H3603, H3808, H4103, H4480, H5193, H5352, H5591, H6605, H7043) a tábla verseit és az okkódot változtatja: új érték
     # F241 (DT-F241kf): a 6 kézi hivatkozás-javítás (H3063, H4480, H5186, H5930, H7725, H8319) a tábla verseit és az okkódot változtatja: új érték
-    REGI_OSZLOPOK_SHA256 = '2f0ff6ffd7b8813ae63c91e7d376f8ccb4e1d891754a95ee11b7556930fba4a6'
+    # F241-KI23.7: az átváltás új értéke. A régi érték a folt előtti alapon is elavult volt (a teszt ott is bukott); a
+    # `test_karoli_f85_es_tahot` hibája ettől független és megmarad.
+    REGI_OSZLOPOK_SHA256 = '88fd0d07f40a86fd1886e58481c12060990c9b47f1d4d114498c1df831c77c85'
 
     @classmethod
     def setUpClass(cls):
