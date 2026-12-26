@@ -104,6 +104,9 @@ def profil(lanc):
 # A napló fejlécében kért engedély csak az itt név szerint álló oszlopra és fejsorra szólhat.
 UJ_OSZLOPOK = {SZAKASZOK: ('eredet',)}
 FEJSOROK = (SZAKASZOK,)
+# Naplón kívüli jeloszlop (F241-KI23.21, kapitányi döntés, 2026-12-24): tábla -> (oszlop, a megengedett értékek). Az összevetés
+# név szerint és csak ezt hagyja ki, csak a tábla utolsó oszlopaként; a tartalmát a K1 kapu méri (`bdb_folytatas.tabla_hibak`).
+JELOSZLOP = {SZAKASZOK: ('folytatas', ('', 'zarojel', 'utalas'))}
 # A `szarmaztatott` sor pótló okai: kiváltó csere nélküli sorok, amelyeket a motor nem számol, csak ellenőriz.
 METAADAT, HASH_POTLAS = 'metaadat', 'forras_hash_potlas'
 POTLO_OKOK = (METAADAT, HASH_POTLAS)
