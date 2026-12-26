@@ -1,5 +1,7 @@
 # KI16.8 — írás nélküli előkészítés (D83): átadó
 
+**Frissítés, 2026-12-26:** a 894f6db08 fejen újramérve; a 16 mondat és az N218 hat sora jóváhagyva (D106), a „szerkesztőre vár” jelölésük elavult. A mai állapot: `naplok/KI16_meres/KI16_8_frissites_2026-12-26.md`.
+
 **Mért lelet:** a két cikk 360 mondatából 9 hamis (7 új, 2 a #1349-ben már jóváhagyott), 21 vitatott, 3 nem eldönthető, 309 igaz, 18 olvasat, nem ténybeli. A #1349 a saját típusából egyet kihagyott: a Módszertan 577 verse ma 575, ugyanaz a commit (745ea3908) csökkentette, mint az 573-at 571-re.
 
 scope=motivumok/HAMART-001.md, motivumok/ISTENTISZT-001.md, adat/elofordulasok.tsv (kapcsolodas; 49 + 20 sor) | forras=a gyűjtőág 43711bf17 feje, `meres.py`, `keszit.py` | modell=claude-opus-5-6 | ts=2026-12-24
