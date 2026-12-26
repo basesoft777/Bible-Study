@@ -1,4 +1,7 @@
-# proveniencia: scope=a csere-listából név szerint kizárt, illetve a befagyasztott ellentmondas.tsv ellenére maradó helyek (KI23.5) | forras=KI23_5_dontesek.md + ellentmondas.tsv | ts=2026-12-25
+# proveniencia: scope=a csere-listából név szerint kizárt, illetve a befagyasztott ellentmondas.tsv ellenére maradó helyek (KI23.5) | forras=KI23_5_dontesek.md + ellentmondas.tsv | ts=2026-12-26
 # manual
 mod	strong	szakasz	regi	uj	ok	indok
 marad	H6440	48	י ׳לפני	לפני י׳	-	a vers „לְפָנַי” szava más szó, tehát a szavak nem mind állnak ott (kapitányi döntés, 2026-12-25)
+kiesik	H2282	5	Ezra 4:5	2Chr 7:9	a javasolt hely hamis: a Sefaria „Ez 45”-öt ír	a két tanú közül a Sefaria nem a 2Krón 7:9-et igazolja ezen a ponton (2. független ellenőrzés; kapitányi döntés, 2026-12-26, 1. pont)
+kiesik	H0817	6	Num 5:1	Lev 19:22	az új alak kettőzés: a 3Móz 19:21-22 közvetlenül előtte áll	2. független ellenőrzés; kapitányi döntés, 2026-12-26, 2. pont
+kiesik	H0817	6	6:12	Num 6:12	kísérősor: a fő csere (Num 5:1 → Lev 19:22) kiesett	a könyvnév kiírása csak a fő cserével együtt kell (kapitányi döntés, 2026-12-26, 2. pont)

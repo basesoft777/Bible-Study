@@ -1,4 +1,4 @@
-# proveniencia: scope=a mért tanúk soronkénti eredménye | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv@b712622d57af | ts=2026-12-25
+# proveniencia: scope=a mért tanúk soronkénti eredménye | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv@092820d151cc | ts=2026-12-25
 kulcs	strong	sorszam	regi	uj	sefaria_idezet	sefaria_fajl	vers	vers_idezet
 szotar=BDB|strong=H5012|entry_id=H5012|jelentes_szam=teljes|mezo=forditas_hu	H5012	6	וֶאַמַדְתָּ	וֶאַמַרְתָּ	וְאָמַרְתָּ	7401e11964f17f24bf379f9a87c233e5.json		
 strong=H5844|sorszam=4	H5844	4	׳חָרְמָּה	׳חָרְפָּה	חֶרְפָּה	5479c5da79cc3da103e2a082baa8ac43.json		

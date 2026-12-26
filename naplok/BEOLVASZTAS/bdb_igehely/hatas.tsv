@@ -440,10 +440,6 @@ cella_hash	adat/bdb_szakaszok.tsv	strong=H0802|sorszam=3	63d37d20f5cd172a7decc42
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H0802|sorszam=3	5Móz 7:2	5Móz 17:2
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H0802|sorszam=3	5Móz 7:5	5Móz 17:5
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H0802|entry_id=H802|jelentes_szam=teljes|mezo=forditas_hu	399e6fe005f1545042fa41fa0935c5873ce2a0cf	4bfdd0bd7ccddb0ea92f1cc3d122aba919e4c7a0
-cella_hash	adat/bdb_szakaszok.tsv	strong=H0817|sorszam=6	91dd8376231536bb1a8b4645913f2e081d84d1df	f34ec1f5ff8190889cc5b806ada15f5fe8fcadaf
-forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H0817|sorszam=6	57b5690a42cb9d48169c68120d6f53afcde2f2c5	a szakasz új szövegéből
-kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H0817|sorszam=6	4Móz 5:1	3Móz 19:22
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H0817|entry_id=H817|jelentes_szam=sz6|mezo=forditas_hu	f7689eab5da96ac96ed5d8384672fca7a0f52f9b	0981b25a15304eb4aae2af77b98515e4dcd60fb1
 cella_hash	adat/bdb_szakaszok.tsv	strong=H0819|sorszam=3	31256eb243521f0649f63a3d2d81855ab6a3612e	b9d18a936ae3cb1df7f3c0149f614d50932779f5
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H0819|sorszam=3	c31291011d9f621f2ae88a5e4b5036bc66f82325	a szakasz új szövegéből
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H0819|sorszam=3	2Krón 32:23	2Krón 33:23
@@ -951,9 +947,6 @@ cella_hash	adat/bdb_szakaszok.tsv	strong=H2270|sorszam=3	bf03d2e2cb5890fcd4e2110
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H2270|sorszam=3	bf03d2e2cb5890fcd4e21106a181590875f8e338	a szakasz új szövegéből
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H2270|sorszam=3	Zsolt 119:68	Zsolt 119:63
 cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H2270|entry_id=H2270|jelentes_szam=sz3|mezo=forditas_hu	59b22497e8a1265164956956dc2984e016befbbc	1da64ca534df847c411be44b374f604bcfb39ebc
-cella_hash	adat/bdb_szakaszok.tsv	strong=H2282|sorszam=5	b0efb25b0ededf4d06a2e224a84b3d18008cc59b	0fa40d5c27084e11ba15b95987a461782b11494f
-kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H2282|sorszam=5	Ezsd 4:5	2Krón 7:9
-cella_hash	adat/forditasok.tsv	szotar=BDB|strong=H2282|entry_id=H2282|jelentes_szam=teljes|mezo=forditas_hu	707a11b6d49f8422a17e96830f2d91bd7d205ee8	52c8f9cec108341382d530b301cfe9bda342dcd9
 cella_hash	adat/bdb_szakaszok.tsv	strong=H2286|sorszam=3	627eccaacb467bf17bf908dd1084f3b42a1b75df	b9029ace8afbff920ec70ad1996dbe5ff5da8acd
 forditasok.forras_hash	adat/bdb_szakaszok.tsv	strong=H2286|sorszam=3	627eccaacb467bf17bf908dd1084f3b42a1b75df	a szakasz új szövegéből
 kieső → új hivatkozás (szakaszon belüli feloldás)	adat/bdb_szakaszok.tsv	strong=H2286|sorszam=3	Ezsd 2:47	Ezsd 2:45
