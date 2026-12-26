@@ -99,6 +99,37 @@ KI235 = (
      'Neh 10:34', 'Neh 10:35', False, '7223'),
 )
 
+# F241-KI23.7, a C utáni állapoton: a jellista (`bdb_jel/csere/rovidites_jel.tsv`) 11 nyitott helyen csak a rövidítőjelet tette a szó
+# végére (a hely nyitva marad), a H6307 hamis „[…]” jele visszavonva (nem nyitott). Az új alak a cseresorokból levezetve, soronként
+# igazolva: naplok/BEOLVASZTAS/foproba/VART_ERTEKEK.tsv. Az oszlopok a KI235-éi; az utolsó: lista és fájlsor.
+KI237 = (
+    ('angol', 'H3963', '2', 'וְל ׳חֹמֶרשְֿׂעֹרִים',
+     'וְל׳ חֹמֶרשְֿׂעֹרִים', 'וְל ׳חֹמֶרשְֿׂעֹרִים', True, 'rovidites_jel.tsv 3067'),
+    ('magyar', 'H3963', '2', 'וְל ׳חֹמֶרשְֿׂעֹרִים',
+     'וְל׳ חֹמֶרשְֿׂעֹרִים', 'וְל ׳חֹמֶרשְֿׂעֹרִים', True, 'rovidites_jel.tsv 17221'),
+    ('angol', 'H6133', '2', '׳ע גֵּר מִשְׁמַּחַת Leviticus 25:47',
+     'ע׳ גֵּר מִשְׁמַּחַת Leviticus 25:47', '׳ע גֵּר מִשְׁמַּחַת Leviticus 25:47', True, 'rovidites_jel.tsv 5332'),
+    ('angol', 'H6285', '5', 'פ ׳קֵדְמָה',
+     'פ׳ קֵדְמָה', 'פ ׳קֵדְמָה', True, 'rovidites_jel.tsv 5500'),
+    ('magyar', 'H6285', 'teljes', 'פ ׳קֵדְמָה',
+     'פ׳ קֵדְמָה', 'פ ׳קֵדְמָה', True, 'rovidites_jel.tsv 11446'),
+    ('angol', 'H8089', '2', '׳וְשׁ בְּכָלהַֿמְּדִינוֺת הוֺלֵךְ',
+     'וְשׁ׳ בְּכָלהַֿמְּדִינוֺת הוֺלֵךְ', '׳וְשׁ בְּכָלהַֿמְּדִינוֺת הוֺלֵךְ', True, 'rovidites_jel.tsv 7565'),
+    ('magyar', 'H8089', '2', '׳וְשׁ בְּכָלהַֿמְּדִינוֺת הוֺלֵךְ',
+     'וְשׁ׳ בְּכָלהַֿמְּדִינוֺת הוֺלֵךְ', '׳וְשׁ בְּכָלהַֿמְּדִינוֺת הוֺלֵךְ', True, 'rovidites_jel.tsv 16498'),
+    ('angol', 'H8611', '2', 'וְת ׳לְפָנִים',
+     'וְת׳ לְפָנִים', 'וְת ׳לְפָנִים', True, 'rovidites_jel.tsv 8119'),
+    ('magyar', 'H8611', '2', 'וְת ׳לְפָנִים',
+     'וְת׳ לְפָנִים', 'וְת ׳לְפָנִים', True, 'rovidites_jel.tsv 17376'),
+    ('magyar', 'H3372', 'teljes', '׳י (אלהיםׅ מלפני',
+     'י׳ (אלהיםׅ מלפני', '׳י (אלהיםׅ מלפני', True, 'rovidites_jel.tsv 9806'),
+    ('magyar', 'H8312', '3', '(׳שׂ), , ;',
+     '(שׂ׳), , ;', '(׳שׂ), , ;', True, 'rovidites_jel.tsv 17001'),
+    ('angol', 'H6307', '3', 'Arabic […]',
+     'of Arabic geography), see', 'Arabic […]', False, 'h6307_visszavonas.md: bdb_pr-28193'),
+)
+ATIRT = KI235 + KI237
+
 
 def cserek(nyelv):
     """{(strong, szakasz): [sor-dict]} a nyitott listából; `nyelv`: „angol” | „magyar”."""
@@ -106,9 +137,9 @@ def cserek(nyelv):
         s = [x.rstrip('\r') for x in f.read().split('\n') if x and not x.startswith('#')]
     fej = s[0].split('\t')
     ki = collections.defaultdict(list)
-    atirt = {(x[0], x[1], x[2], x[3]): x for x in KI235}
-    if len(atirt) != len(KI235):
-        raise AssertionError('KI235: ismételt sor')
+    atirt = {(x[0], x[1], x[2], x[3]): x for x in ATIRT}
+    if len(atirt) != len(ATIRT):
+        raise AssertionError('KI235, KI237: ismételt sor')
     talalt = set()
     for x in s[1:]:
         d = dict(zip(fej, x.split('\t')))
@@ -123,7 +154,7 @@ def cserek(nyelv):
         ki[(d['strong'], d['szakasz'])].append(d)
     elavult = sorted(k for k in atirt if k[0] == nyelv and k not in talalt)
     if elavult:
-        raise AssertionError('KI235: nincs ilyen sor a nyitott listában: %r' % elavult)
+        raise AssertionError('KI235, KI237: nincs ilyen sor a nyitott listában: %r' % elavult)
     return ki
 
 

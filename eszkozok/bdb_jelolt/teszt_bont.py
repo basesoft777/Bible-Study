@@ -382,13 +382,13 @@ class NaplozottJavitasok(unittest.TestCase):
 
     def test_a_ki235_altal_atirt_nyitott_helyek(self):
         hu = self._magyar()
-        for nyelv, strong, szakasz, _mai, uj, eltunt, _nyitott, sor in NY.KI235:
+        for nyelv, strong, szakasz, _mai, uj, eltunt, _nyitott, sor in NY.ATIRT:
             if nyelv == 'angol':
                 r = self.tab[(strong, szakasz)]
                 szoveg = ' '.join(y for y in (r['jel'], r['szoveg']) if y)
             else:
                 szoveg = hu.get((strong, szakasz), hu.get((strong, 'sz' + szakasz)))
-            hol = '%s %s %s (ki23_5.tsv %s)' % (nyelv, strong, szakasz, sor)
+            hol = '%s %s %s (cseresor: %s)' % (nyelv, strong, szakasz, sor)
             self.assertIn(uj, szoveg, hol)
             # számra végződő eltűnt alak hosszabb számban nem számít
             self.assertNotRegex(szoveg, re.escape(eltunt) + (r'(?!\d)' if eltunt[-1].isdigit() else ''), hol)

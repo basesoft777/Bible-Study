@@ -324,7 +324,8 @@ class EllenoriKor(unittest.TestCase):
 
     def test_h8611_a_nyers_szorend_all(self):
         for t in (self.en[('H8611', '2')], self.hu[('H8611', 'sz2')]):
-            self.assertIn(nfd('וְת ׳לְפָנִים'), nfd(t))
+            # F241-KI23.7: a szórend a nyersé, a jel a szó végén (rovidites_jel.tsv; naplok/BEOLVASZTAS/foproba/VART_ERTEKEK.tsv)
+            self.assertIn(nfd('וְת׳ לְפָנִים'), nfd(t))
             self.assertNotIn(nfd('לְפָנִים וְת׳'), nfd(t))
 
 
