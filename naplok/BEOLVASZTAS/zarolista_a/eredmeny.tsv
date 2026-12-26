@@ -1,0 +1,78 @@
+tetel	allapot	ok	commit
+0. tiszta fa, érintetlen táblák	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+0. a gyűjtőág friss feje	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+0. a foltok a gyűjtőág mai fején	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+1. csere-lista	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+2. próbamásolat, 0 elutasított sor	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+3. utómérés, archívummal	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+3. utómérés, --archivum-nelkul	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. törölt tesztek	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/azonossag/teszt_azonossag.py	bukott	a kimenetből nem nyerhető ki hibasor; az alappal való azonosság nem bizonyított	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/azonossag/teszt_azonossag_egyseg.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/azonossag/teszt_sormero.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/beolvaszto/teszt_beolvaszto.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/elszamolas/teszt_elszamolas.py	bukott	KeyError a sece_betucsere_itelet.tsv-n (t1_d62, t6_azonos), teljesség 72 hiba, visszaellenőrzés 1791 eltérés; levágott lista, az alappal való azonosság nem bizonyított	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/karoli_strong/teszt_forras_kjv_ellenorzes.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/lapgen/tesztek/teszt_f278_c2.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/lapgen/tesztek/teszt_f285.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/lapgen/tesztek/teszt_kereszthiv.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/lapgen/tesztek/teszt_kolofon.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/lapgen/tesztek/teszt_szerkezet.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/lapgen/tesztek/teszt_szocikkek.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/lapgen/tesztek/teszt_vaz.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/minoseg/teszt_minoseg.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/olvaso_pilot/teszt_olvaso_pilot.py	bukott	azonosság nem bizonyított: a zarolista.py szerint az alapon ugyanez bukik, de a hibaüzenet levágott, a teljes halmaz nincs összevetve	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/olvaso_szerver/teszt_olvaso_alak_kapu.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/olvaso_szerver/teszt_olvaso_javitocsomag.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/olvaso_szerver/teszt_olvaso_szerver.py	alap_bukas	az alapon ugyanez bukik (zarolista.py): 2 FAIL (test_1moz_1_25, test_zsolt_22), azonos hibaüzenet	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/olvaso_szerver/teszt_sebesseg.py	alap_bukas	az alapon ugyanez bukik (zarolista.py): ismert helyi TestSebesseg.test_idokorlat_es_lekerdezesszam	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/olvaso_szerver/teszt_tervor.py	alap_bukas	az alapon ugyanez bukik (zarolista.py): 1 FAIL, hiányzó index ix_bdb_szakaszok_0	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/teszt_adatvedelem_tesztek.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/teszt_bdb_egyreteg.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/teszt_ellenoriz_13.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/teszt_f212_cs3.py	bukott	azonosság nem bizonyított: a zarolista.py szerint az alapon ugyanez bukik, de a hibaüzenet levágott, a teljes halmaz nincs összevetve	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/teszt_folt_kapu.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/teszt_futtat.py	bukott	az alapon más bukik (zarolista.py); a próbán: ismert helyi TestSebesseg.test_idokorlat_es_lekerdezesszam, kód 1	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/teszt_glossza_lexikon_forditas.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/teszt_gyokerok_kapuk.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/teszt_hibaok_szamlalo.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/teszt_karoli_kh_gyanus.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/teszt_karoli_kh_mek.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/teszt_kesz_lap_hamart.py	bukott	azonosság nem bizonyított: a zarolista.py szerint az alapon ugyanez bukik, de a hibaüzenet levágott, a teljes halmaz nincs összevetve	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/teszt_ki_sece_betucsere.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/teszt_lsj_forras_javit.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/teszt_sornaplok.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/teszt_sqlite_epit.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/teszt_szo_eredet.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/teszt_tanulmany_kinyer.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: eszkozok/teszt_versmegf_javitas.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: naplok/BEOLVASZTAS/tobbi/teszt_listakeszitok.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: naplok/BEOLVASZTAS/tobbi/teszt_lsj_elotag.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: naplok/BEOLVASZTAS/tobbi/teszt_lsj_kotojel.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: naplok/BEOLVASZTAS/tobbi/teszt_olvaso_osszevet.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: naplok/BEOLVASZTAS/tobbi/teszt_proba_beiras.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: naplok/BEOLVASZTAS/tobbi/teszt_regi_proba.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+4. teszt: naplok/BEOLVASZTAS/tobbi/teszt_sornaplo.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+5. olvasói összevetés: naplok/BEOLVASZTAS/tobbi/olvaso_osszevet.py	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+6. négy szám: lsj	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+6. négy szám: lsj_uritett	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+6. négy szám: lxx	bukott	nincs mérő: naplóhiba: lxx-00001: nincs mérő ehhez: tábla 'konkordancia/Macula_heber_Birak.tsv', mező 'gorog_strong'; az alapon nem mért	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+6. négy szám: lxx_hid	bukott	nincs mérő: naplóhiba: lxx_hid-00001: nincs mérő ehhez: tábla 'adat/kulso/lxx_bridge.tsv', mező 'sor_modositas'; az alapon nem mért	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+6. négy szám: karoli_kh	bukott	nincs mérő: naplóhiba: karoli_kh-00001: nincs mérő ehhez: tábla 'konkordancia/Karoli_kereszthivatkozasok.tsv', mező 'sor_torles'; az alapon nem mért	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+7. minőségőr: lsj	bukott	M2 bájtazonosság: HIBA (4); M4 vak minta: HIBA (8); M5 szórend: HIBA (3736); az alapon nem mért, a teljes hibalista nincs meg	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+7. minőségőr: lsj_uritett	bukott	M2 bájtazonosság: HIBA (4); M4 vak minta: HIBA (8); M5 szórend: HIBA (3736); az alapon nem mért, a teljes hibalista nincs meg	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+7. minőségőr: lxx	bukott	M2 bájtazonosság: HIBA (4); M4 vak minta: HIBA (8); M5 szórend: HIBA (3736); az alapon nem mért, a teljes hibalista nincs meg	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+7. minőségőr: lxx_hid	bukott	M2 bájtazonosság: HIBA (4); M4 vak minta: HIBA (8); M5 szórend: HIBA (3736); az alapon nem mért, a teljes hibalista nincs meg	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+7. minőségőr: karoli_kh	bukott	M2 bájtazonosság: HIBA (4); M4 vak minta: HIBA (8); M5 szórend: HIBA (3736); az alapon nem mért, a teljes hibalista nincs meg	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+8. a négy lap nyitott helyei (D98)	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+9. nincs nyitott kérdés	bukott	a lista jelentése kérdésjelölést tartalmaz és nem mondja ki: „Nyitott kérdés: nincs”; az alapon nem mért	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+10. szűrő: hamis tartomány	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+10. szűrő: hamis „kiesett igehely” mondat	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+10. szűrő: összetapadt szavak	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+10. szűrő: elavult forras_hash	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+10. szűrő: próba nélküli „hibas”	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+10. szűrő: kettőzött könyvnév	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+10. szűrő: a nyitott lista valódisága	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+11. gyanúlista: tanúidézet	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+11. gyanúlista: latin műcím magyarítása	atment	-	cb1f5a418b0a0e147f6faea7808a60aa9962764a
+12. gyors kapu	bukott	gyors kapu: F244 helyőrző-átírás és E2-E39 bukik; az alapon nem mért, a teljes hibalista nincs meg	cb1f5a418b0a0e147f6faea7808a60aa9962764a

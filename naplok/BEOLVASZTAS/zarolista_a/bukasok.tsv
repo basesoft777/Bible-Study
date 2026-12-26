@@ -1,0 +1,45 @@
+tetel	fa	sorszam	azonosito	teljes
+4. teszt: eszkozok/azonossag/teszt_azonossag.py	proba	1	nem bizonyított: a kimenetből nem nyerhető ki hibasor	nem
+4. teszt: eszkozok/elszamolas/teszt_elszamolas.py	proba	1	HIBA: t1_d62: KeyError: ('adat/sece_betucsere_itelet.tsv', 'L6 G0236|שְׁנָא')	nem
+4. teszt: eszkozok/elszamolas/teszt_elszamolas.py	proba	2	HIBA: t6_azonos: KeyError: ('adat/sece_betucsere_itelet.tsv', 'L6 G0236|שְׁנָא')	nem
+4. teszt: eszkozok/elszamolas/teszt_elszamolas.py	proba	3	HIBA: teljesség: 72 hiba, pl. ['nincs besorolva (új jelölt fájl): naplok/BDB_ANGOL_IGEHELY_MARADEK_2026-12-22.tsv', 'nincs besorolva (új jelölt fájl): naplok/BDB_MAQQEF_MARADEK_2026-12-22.tsv', 'nincs besorolva (új jelölt fájl): naplok/BEOLVASZTAS/bdb_pr/atolvasas.tsv']	nem
+4. teszt: eszkozok/elszamolas/teszt_elszamolas.py	proba	4	HIBA: visszaellenőrzés: 1791 eltérés, pl. ['nincs tárolt sor: adat/sece_betucsere_itelet.tsv L10 G0450|אָזַר', 'nincs tárolt sor: adat/sece_betucsere_itelet.tsv L100 G2372|נַחַת', 'nincs tárolt sor: adat/sece_betucsere_itelet.tsv L101 G2372|פֶּה', 'nincs tárolt sor: adat/sece_betucsere_itelet.tsv L102 G2400|הָלָא', 'nincs tárolt sor: adat/sece_betucsere_itelet.tsv L103 G2425|הֹון']	nem
+4. teszt: eszkozok/elszamolas/teszt_elszamolas.py	proba	5	nem bizonyított: a hibalista levágott	nem
+4. teszt: eszkozok/olvaso_pilot/teszt_olvaso_pilot.py	proba	1	FAIL: test_ertekazonos_a_prototipussal (__main__.TestRegresszioProto.test_ertekazonos_a_prototipussal): AssertionError: Lists differ: ["/versek[0]/karoli_kh[4]: 'Csel 14,15' !=[476 chars],2'"] != []	nem
+4. teszt: eszkozok/olvaso_pilot/teszt_olvaso_pilot.py	proba	2	FAIL: test_lemma_argumentum_pontosan_8_lapot_modosit (__main__.TestRegresszioProto.test_lemma_argumentum_pontosan_8_lapot_modosit): AssertionError: Items in the first set but not the second:	nem
+4. teszt: eszkozok/olvaso_pilot/teszt_olvaso_pilot.py	proba	3	FAIL: test_versmegfeleltetes_tabla_ellentmondas_jelezve (__main__.Bovites.test_versmegfeleltetes_tabla_ellentmondas_jelezve): AssertionError: False is not true	igen
+4. teszt: eszkozok/olvaso_pilot/teszt_olvaso_pilot.py	proba	4	FAIL: test_versszam_eltereskor_jelzes (__main__.Zsolt22.test_versszam_eltereskor_jelzes): AssertionError: '22:31' != ''	igen
+4. teszt: eszkozok/olvaso_pilot/teszt_olvaso_pilot.py	proba	5	FAIL: test_versszam_tablak_ellentmondasa (__main__.Zsolt22.test_versszam_tablak_ellentmondasa): AssertionError: Tuples differ: ('22:1', '22:1') != ('22:2', '22:1')	igen
+4. teszt: eszkozok/olvaso_szerver/teszt_olvaso_szerver.py	proba	1	FAIL: test_1moz_1_25 (__main__.TestD2PilotEgyezes.test_1moz_1_25): AssertionError: 'vers:tsk_darab' != 'gorog_szo:usz_elofordulas'	igen
+4. teszt: eszkozok/olvaso_szerver/teszt_olvaso_szerver.py	proba	2	FAIL: test_zsolt_22 (__main__.TestD2PilotEgyezes.test_zsolt_22): AssertionError: 'heber_szo:bdb_magyar' != 'gorog_szo:usz_elofordulas'	igen
+4. teszt: eszkozok/olvaso_szerver/teszt_sebesseg.py	proba	1	ismert helyi: TestSebesseg.test_idokorlat_es_lekerdezesszam	igen
+4. teszt: eszkozok/olvaso_szerver/teszt_tervor.py	proba	1	FAIL: test_sema_egyezik_az_adatbazissal (__main__.TestTervor.test_sema_egyezik_az_adatbazissal): AssertionError: Lists differ: [('hiány', 'index', 'ix_bdb_szakaszok_0')] != []	igen
+4. teszt: eszkozok/teszt_f212_cs3.py	proba	1	FAIL: test_a_repo_hetet_fagyaszt (__main__.Befagyasztas.test_a_repo_hetet_fagyaszt): AssertionError: Items in the first set but not the second:	nem
+4. teszt: eszkozok/teszt_futtat.py	proba	1	ismert helyi: TestSebesseg.test_idokorlat_es_lekerdezesszam	nem
+4. teszt: eszkozok/teszt_kesz_lap_hamart.py	proba	1	FAIL: test_egyszerusitett_kolofon_az_adatbol (__main__.Lap.test_egyszerusitett_kolofon_az_adatbol): AssertionError: '**A motívum.** A bűn következménye az 1Mózes 3–9. fejezetében nem marad az elkövetőnél: a kígyótól és az első emberpártól Kainon és Lámeken át az özönvíz egész nemzedékéig terjed, a s	nem
+4. teszt: eszkozok/teszt_kesz_lap_hamart.py	proba	2	FAIL: test_idezes_egy_helyen_helyorzo_nelkul (__main__.Lap.test_idezes_egy_helyen_helyorzo_nelkul): AssertionError: '**Hogyan idézd.** Demeter Tamás: *Biblia-Lexikon*' not found in '<!-- GENERÁLT: general.py --cel lexikon | rések: motivumok/HAMART-001.md -->\n\n# 📖 HAMART-001 — A bűn következményein	nem
+4. teszt: eszkozok/teszt_kesz_lap_hamart.py	proba	3	FAIL: test_kolofon_datum (__main__.GyorsKor.test_kolofon_datum): AssertionError: Regex didn't match: '\\| Szerkesztői átnézés és javítás \\|[^\\n|]*\\(2026\\.11\\.11–13\\) \\|' not found in '<!-- GENERÁLT: general.py --cel lexikon | rések: motivumok/HAMART-001.md -	nem
+6. négy szám: lxx	proba	1	naplóhiba: lxx-00001: nincs mérő ehhez: tábla 'konkordancia/Macula_heber_Birak.tsv', mező 'gorog_strong'	nem
+6. négy szám: lxx_hid	proba	1	naplóhiba: lxx_hid-00001: nincs mérő ehhez: tábla 'adat/kulso/lxx_bridge.tsv', mező 'sor_modositas'	nem
+6. négy szám: karoli_kh	proba	1	naplóhiba: karoli_kh-00001: nincs mérő ehhez: tábla 'konkordancia/Karoli_kereszthivatkozasok.tsv', mező 'sor_torles'	nem
+7. minőségőr: lsj	proba	1	M2 bájtazonosság: HIBA (4)	nem
+7. minőségőr: lsj	proba	2	M4 vak minta: HIBA (8)	nem
+7. minőségőr: lsj	proba	3	M5 szórend: HIBA (3736)	nem
+7. minőségőr: lsj_uritett	proba	1	M2 bájtazonosság: HIBA (4)	nem
+7. minőségőr: lsj_uritett	proba	2	M4 vak minta: HIBA (8)	nem
+7. minőségőr: lsj_uritett	proba	3	M5 szórend: HIBA (3736)	nem
+7. minőségőr: lxx	proba	1	M2 bájtazonosság: HIBA (4)	nem
+7. minőségőr: lxx	proba	2	M4 vak minta: HIBA (8)	nem
+7. minőségőr: lxx	proba	3	M5 szórend: HIBA (3736)	nem
+7. minőségőr: lxx_hid	proba	1	M2 bájtazonosság: HIBA (4)	nem
+7. minőségőr: lxx_hid	proba	2	M4 vak minta: HIBA (8)	nem
+7. minőségőr: lxx_hid	proba	3	M5 szórend: HIBA (3736)	nem
+7. minőségőr: karoli_kh	proba	1	M2 bájtazonosság: HIBA (4)	nem
+7. minőségőr: karoli_kh	proba	2	M4 vak minta: HIBA (8)	nem
+7. minőségőr: karoli_kh	proba	3	M5 szórend: HIBA (3736)	nem
+9. nincs nyitott kérdés	proba	1	A_SZAL_JAVITAS.md:53: **Nyitott kérdés: nincs (`lxx_hid` lezárva).** Kapitányi döntés: (a) — a mérő a fogyasztói rétegekben (adatbázis, cikk, olvasó) a beírás utáni nyers táblából és	nem
+9. nincs nyitott kérdés	proba	2	A_SZAL_JAVITAS.md:117: **Nyitott kérdés:** nincs (a negyedik kör eldöntötte: a három sor névvel nyitott).	nem
+9. nincs nyitott kérdés	proba	3	egyik jelentés sem mondja ki: „Nyitott kérdés: nincs”	nem
+12. gyors kapu	proba	1	HIBA     F244 helyőrző-átírás (helyorzo_atiras.py --ir) [13 mp] (kilépési kód: 1)	nem
+12. gyors kapu	proba	2	HIBA     E2-E39 (futtat.py) [124 mp] (kilépési kód: 1)	nem
+12. gyors kapu	proba	3	HIBA: 2 bukott lépés: F244 helyőrző-átírás (helyorzo_atiras.py --ir); E2-E39 (futtat.py)	nem

@@ -1,0 +1,202 @@
+INDUL 2026-12-26T14:01:58+01:00 szabad:   34G
+zárólista: lánc=tobbi | ref=cb1f5a418 | alap=e303e18a7
+... 0. tiszta fa, érintetlen táblák: ÁTMENT
+... 0. a gyűjtőág friss feje: ÁTMENT
+... 0. a foltok a gyűjtőág mai fején: ÁTMENT
+... 1. csere-lista: ÁTMENT
+... 2. próbamásolat, 0 elutasított sor: ÁTMENT
+... 4. törölt tesztek: ÁTMENT
+... 3. utómérés, --archivum-nelkul: ÁTMENT
+... 4. teszt: eszkozok/azonossag/teszt_azonossag_egyseg.py: ÁTMENT
+... 3. utómérés, archívummal: ÁTMENT
+... 4. teszt: eszkozok/azonossag/teszt_sormero.py: ÁTMENT
+... 4. teszt: eszkozok/azonossag/teszt_azonossag.py: BUKOTT
+... 4. teszt: eszkozok/karoli_strong/teszt_forras_kjv_ellenorzes.py: ÁTMENT
+... 4. teszt: eszkozok/lapgen/tesztek/teszt_f278_c2.py: ÁTMENT
+... 4. teszt: eszkozok/lapgen/tesztek/teszt_f285.py: ÁTMENT
+... 4. teszt: eszkozok/lapgen/tesztek/teszt_kereszthiv.py: ÁTMENT
+... 4. teszt: eszkozok/beolvaszto/teszt_beolvaszto.py: ÁTMENT
+... 4. teszt: eszkozok/lapgen/tesztek/teszt_kolofon.py: ÁTMENT
+... 4. teszt: eszkozok/lapgen/tesztek/teszt_szerkezet.py: ÁTMENT
+... 4. teszt: eszkozok/elszamolas/teszt_elszamolas.py: BUKOTT
+... 4. teszt: eszkozok/minoseg/teszt_minoseg.py: ÁTMENT
+... 4. teszt: eszkozok/lapgen/tesztek/teszt_szocikkek.py: ÁTMENT
+... 4. teszt: eszkozok/olvaso_szerver/teszt_olvaso_alak_kapu.py: ÁTMENT
+... 4. teszt: eszkozok/olvaso_szerver/teszt_olvaso_javitocsomag.py: ÁTMENT
+... 4. teszt: eszkozok/lapgen/tesztek/teszt_vaz.py: ÁTMENT
+... 4. teszt: eszkozok/olvaso_pilot/teszt_olvaso_pilot.py: BUKOTT
+... 4. teszt: eszkozok/olvaso_szerver/teszt_olvaso_szerver.py: BUKOTT
+... 4. teszt: eszkozok/teszt_adatvedelem_tesztek.py: ÁTMENT
+... 4. teszt: eszkozok/teszt_bdb_egyreteg.py: ÁTMENT
+... 4. teszt: eszkozok/teszt_ellenoriz_13.py: ÁTMENT
+... 4. teszt: eszkozok/teszt_f212_cs3.py: BUKOTT
+... 4. teszt: eszkozok/teszt_folt_kapu.py: ÁTMENT
+... 4. teszt: eszkozok/olvaso_szerver/teszt_sebesseg.py: BUKOTT
+... 4. teszt: eszkozok/teszt_glossza_lexikon_forditas.py: ÁTMENT
+... 4. teszt: eszkozok/olvaso_szerver/teszt_tervor.py: BUKOTT
+... 4. teszt: eszkozok/teszt_gyokerok_kapuk.py: ÁTMENT
+... 4. teszt: eszkozok/teszt_hibaok_szamlalo.py: ÁTMENT
+... 4. teszt: eszkozok/teszt_karoli_kh_gyanus.py: ÁTMENT
+... 4. teszt: eszkozok/teszt_kesz_lap_hamart.py: BUKOTT
+... 4. teszt: eszkozok/teszt_karoli_kh_mek.py: ÁTMENT
+... 4. teszt: eszkozok/teszt_lsj_forras_javit.py: ÁTMENT
+... 4. teszt: eszkozok/teszt_sornaplok.py: ÁTMENT
+... 4. teszt: eszkozok/teszt_ki_sece_betucsere.py: ÁTMENT
+... 4. teszt: eszkozok/teszt_szo_eredet.py: ÁTMENT
+... 4. teszt: eszkozok/teszt_tanulmany_kinyer.py: ÁTMENT
+... 4. teszt: eszkozok/teszt_versmegf_javitas.py: ÁTMENT
+... 4. teszt: naplok/BEOLVASZTAS/tobbi/teszt_listakeszitok.py: ÁTMENT
+... 4. teszt: naplok/BEOLVASZTAS/tobbi/teszt_lsj_elotag.py: ÁTMENT
+... 4. teszt: naplok/BEOLVASZTAS/tobbi/teszt_lsj_kotojel.py: ÁTMENT
+... 4. teszt: naplok/BEOLVASZTAS/tobbi/teszt_olvaso_osszevet.py: ÁTMENT
+... 4. teszt: naplok/BEOLVASZTAS/tobbi/teszt_proba_beiras.py: ÁTMENT
+... 4. teszt: naplok/BEOLVASZTAS/tobbi/teszt_regi_proba.py: ÁTMENT
+... 4. teszt: naplok/BEOLVASZTAS/tobbi/teszt_sornaplo.py: ÁTMENT
+... 5. olvasói összevetés: naplok/BEOLVASZTAS/tobbi/olvaso_osszevet.py: ÁTMENT
+... 6. négy szám: lsj: ÁTMENT
+... 7. minőségőr: lsj: BUKOTT
+... 4. teszt: eszkozok/teszt_sqlite_epit.py: ÁTMENT
+... 6. négy szám: lsj_uritett: ÁTMENT
+... 7. minőségőr: lsj_uritett: BUKOTT
+... 6. négy szám: lxx: BUKOTT
+... 7. minőségőr: lxx: BUKOTT
+... 6. négy szám: lxx_hid: BUKOTT
+... 7. minőségőr: lxx_hid: BUKOTT
+... 8. a négy lap nyitott helyei (D98): ÁTMENT
+... 9. nincs nyitott kérdés: BUKOTT
+... 10. szűrő: hamis tartomány: ÁTMENT
+... 10. szűrő: hamis „kiesett igehely” mondat: ÁTMENT
+... 10. szűrő: összetapadt szavak: ÁTMENT
+... 10. szűrő: elavult forras_hash: ÁTMENT
+... 10. szűrő: próba nélküli „hibas”: ÁTMENT
+... 10. szűrő: kettőzött könyvnév: ÁTMENT
+... 10. szűrő: a nyitott lista valódisága: ÁTMENT
+... 11. gyanúlista: tanúidézet: ÁTMENT
+... 11. gyanúlista: latin műcím magyarítása: ÁTMENT
+... 6. négy szám: karoli_kh: BUKOTT
+... 7. minőségőr: karoli_kh: BUKOTT
+... 4. teszt: eszkozok/teszt_futtat.py: BUKOTT
+... 12. gyors kapu: BUKOTT
+ÁTMENT      0. tiszta fa, érintetlen táblák
+ÁTMENT      0. a gyűjtőág friss feje | gyűjtőág: 894f6db08, közös ős: e303e18a7
+ÁTMENT      0. a foltok a gyűjtőág mai fején | gyűjtőág: 894f6db08, folt: 0
+ÁTMENT      1. csere-lista | lsj_csere_irhato.tsv: 249 sor; lsj_potszoveg_csere.tsv: 641 sor; lxx_csere_irhato.tsv: 89 sor; hid_sorlista.tsv: 2 sor; kh_sorlista.tsv: 13732 sor
+ÁTMENT      2. próbamásolat, 0 elutasított sor | beadott sor: 14713, elutasított: 0, folt: 10
+ÁTMENT      3. utómérés, archívummal | 5 napló; RENDBEN
+ÁTMENT      3. utómérés, --archivum-nelkul | 5 napló; RENDBEN
+ÁTMENT      4. törölt tesztek
+BUKOTT      4. teszt: eszkozok/azonossag/teszt_azonossag.py | kód 1; utolsó sor: futásidő: 66 s; az alappal való azonosság nem bizonyított
+              - nem bizonyított: a kimenetből nem nyerhető ki hibasor
+ÁTMENT      4. teszt: eszkozok/azonossag/teszt_azonossag_egyseg.py | 79 teszt, KIHAGYVA 4
+ÁTMENT      4. teszt: eszkozok/azonossag/teszt_sormero.py | 21 teszt
+ÁTMENT      4. teszt: eszkozok/beolvaszto/teszt_beolvaszto.py | szkript: 136 teszt, 0 hiba
+BUKOTT      4. teszt: eszkozok/elszamolas/teszt_elszamolas.py | kód 1; az alappal való azonosság nem bizonyított
+              - HIBA: t1_d62: KeyError: ('adat/sece_betucsere_itelet.tsv', 'L6 G0236|שְׁנָא')
+              - HIBA: t6_azonos: KeyError: ('adat/sece_betucsere_itelet.tsv', 'L6 G0236|שְׁנָא')
+              - HIBA: teljesség: 72 hiba, pl. ['nincs besorolva (új jelölt fájl): naplok/BDB_ANGOL_IGEHELY_MARADEK_2026-12-22.tsv', 'nincs besorolva (új jelölt fájl): naplok/BDB_MAQQEF_MARADEK_2026-12-22.tsv', 'nincs besorolva (új jelölt fájl): naplok/BEOLVASZTAS/bdb_pr/atolvasas.tsv']
+              - HIBA: visszaellenőrzés: 1791 eltérés, pl. ['nincs tárolt sor: adat/sece_betucsere_itelet.tsv L10 G0450|אָזַר', 'nincs tárolt sor: adat/sece_betucsere_itelet.tsv L100 G2372|נַחַת', 'nincs tárolt sor: adat/sece_betucsere_itelet.tsv L101 G2372|פֶּה', 'nincs tárolt sor: adat/sece_betucsere_itelet.tsv L102 G2400|הָלָא', 'nincs tárolt sor: adat/sece_betucsere_itelet.tsv L103 G2425|הֹון']
+              - nem bizonyított: a hibalista levágott
+ÁTMENT      4. teszt: eszkozok/karoli_strong/teszt_forras_kjv_ellenorzes.py | 18 teszt
+ÁTMENT      4. teszt: eszkozok/lapgen/tesztek/teszt_f278_c2.py | 6 teszt
+ÁTMENT      4. teszt: eszkozok/lapgen/tesztek/teszt_f285.py | 16 teszt
+ÁTMENT      4. teszt: eszkozok/lapgen/tesztek/teszt_kereszthiv.py | 49 teszt
+ÁTMENT      4. teszt: eszkozok/lapgen/tesztek/teszt_kolofon.py | 36 teszt
+ÁTMENT      4. teszt: eszkozok/lapgen/tesztek/teszt_szerkezet.py | 14 teszt
+ÁTMENT      4. teszt: eszkozok/lapgen/tesztek/teszt_szocikkek.py | 45 teszt
+ÁTMENT      4. teszt: eszkozok/lapgen/tesztek/teszt_vaz.py | 4 teszt, KIHAGYVA 2
+ÁTMENT      4. teszt: eszkozok/minoseg/teszt_minoseg.py | szkript: OK   AT5: a tanúkapun bukó átemelt sor HIBA
+BUKOTT      4. teszt: eszkozok/olvaso_pilot/teszt_olvaso_pilot.py | kód 1; az alapon pontosan ugyanez bukik
+              - FAIL: test_ertekazonos_a_prototipussal (__main__.TestRegresszioProto.test_ertekazonos_a_prototipussal): AssertionError: Lists differ: ["/versek[0]/karoli_kh[4]: 'Csel 14,15' !=[476 chars],2'"] != []
+              - FAIL: test_lemma_argumentum_pontosan_8_lapot_modosit (__main__.TestRegresszioProto.test_lemma_argumentum_pontosan_8_lapot_modosit): AssertionError: Items in the first set but not the second:
+              - FAIL: test_versmegfeleltetes_tabla_ellentmondas_jelezve (__main__.Bovites.test_versmegfeleltetes_tabla_ellentmondas_jelezve): AssertionError: False is not true
+              - FAIL: test_versszam_eltereskor_jelzes (__main__.Zsolt22.test_versszam_eltereskor_jelzes): AssertionError: '22:31' != ''
+              - FAIL: test_versszam_tablak_ellentmondasa (__main__.Zsolt22.test_versszam_tablak_ellentmondasa): AssertionError: Tuples differ: ('22:1', '22:1') != ('22:2', '22:1')
+ÁTMENT      4. teszt: eszkozok/olvaso_szerver/teszt_olvaso_alak_kapu.py | 12 teszt
+ÁTMENT      4. teszt: eszkozok/olvaso_szerver/teszt_olvaso_javitocsomag.py | 34 teszt
+BUKOTT      4. teszt: eszkozok/olvaso_szerver/teszt_olvaso_szerver.py | kód 1; az alapon pontosan ugyanez bukik
+              - FAIL: test_1moz_1_25 (__main__.TestD2PilotEgyezes.test_1moz_1_25): AssertionError: 'vers:tsk_darab' != 'gorog_szo:usz_elofordulas'
+              - FAIL: test_zsolt_22 (__main__.TestD2PilotEgyezes.test_zsolt_22): AssertionError: 'heber_szo:bdb_magyar' != 'gorog_szo:usz_elofordulas'
+BUKOTT      4. teszt: eszkozok/olvaso_szerver/teszt_sebesseg.py | ismert helyi bukás, kód 0; az alapon pontosan ugyanez bukik
+              - ismert helyi: TestSebesseg.test_idokorlat_es_lekerdezesszam
+BUKOTT      4. teszt: eszkozok/olvaso_szerver/teszt_tervor.py | kód 1; az alapon pontosan ugyanez bukik
+              - FAIL: test_sema_egyezik_az_adatbazissal (__main__.TestTervor.test_sema_egyezik_az_adatbazissal): AssertionError: Lists differ: [('hiány', 'index', 'ix_bdb_szakaszok_0')] != []
+ÁTMENT      4. teszt: eszkozok/teszt_adatvedelem_tesztek.py | 5 teszt
+ÁTMENT      4. teszt: eszkozok/teszt_bdb_egyreteg.py | 27 teszt
+ÁTMENT      4. teszt: eszkozok/teszt_ellenoriz_13.py | 76 teszt
+BUKOTT      4. teszt: eszkozok/teszt_f212_cs3.py | kód 1; az alapon pontosan ugyanez bukik
+              - FAIL: test_a_repo_hetet_fagyaszt (__main__.Befagyasztas.test_a_repo_hetet_fagyaszt): AssertionError: Items in the first set but not the second:
+ÁTMENT      4. teszt: eszkozok/teszt_folt_kapu.py | 60 teszt
+BUKOTT      4. teszt: eszkozok/teszt_futtat.py | ismert helyi bukás, kód 1; az alapon más bukik
+              - ismert helyi: TestSebesseg.test_idokorlat_es_lekerdezesszam
+ÁTMENT      4. teszt: eszkozok/teszt_glossza_lexikon_forditas.py | 22 teszt
+ÁTMENT      4. teszt: eszkozok/teszt_gyokerok_kapuk.py | 43 teszt
+ÁTMENT      4. teszt: eszkozok/teszt_hibaok_szamlalo.py | 65 teszt
+ÁTMENT      4. teszt: eszkozok/teszt_karoli_kh_gyanus.py | 3 teszt
+ÁTMENT      4. teszt: eszkozok/teszt_karoli_kh_mek.py | 67 teszt
+BUKOTT      4. teszt: eszkozok/teszt_kesz_lap_hamart.py | kód 1; az alapon pontosan ugyanez bukik
+              - FAIL: test_egyszerusitett_kolofon_az_adatbol (__main__.Lap.test_egyszerusitett_kolofon_az_adatbol): AssertionError: '**A motívum.** A bűn következménye az 1Mózes 3–9. fejezetében nem marad az elkövetőnél: a kígyótól és az első emberpártól Kainon és Lámeken át az özönvíz egész nemzedékéig terjed, a s
+              - FAIL: test_idezes_egy_helyen_helyorzo_nelkul (__main__.Lap.test_idezes_egy_helyen_helyorzo_nelkul): AssertionError: '**Hogyan idézd.** Demeter Tamás: *Biblia-Lexikon*' not found in '<!-- GENERÁLT: general.py --cel lexikon | rések: motivumok/HAMART-001.md -->\n\n# 📖 HAMART-001 — A bűn következményein
+              - FAIL: test_kolofon_datum (__main__.GyorsKor.test_kolofon_datum): AssertionError: Regex didn't match: '\\| Szerkesztői átnézés és javítás \\|[^\\n|]*\\(2026\\.11\\.11–13\\) \\|' not found in '<!-- GENERÁLT: general.py --cel lexikon | rések: motivumok/HAMART-001.md -
+ÁTMENT      4. teszt: eszkozok/teszt_ki_sece_betucsere.py | 19 teszt
+ÁTMENT      4. teszt: eszkozok/teszt_lsj_forras_javit.py | 28 teszt
+ÁTMENT      4. teszt: eszkozok/teszt_sornaplok.py | 10 teszt
+ÁTMENT      4. teszt: eszkozok/teszt_sqlite_epit.py | 80 teszt
+ÁTMENT      4. teszt: eszkozok/teszt_szo_eredet.py | 20 teszt
+ÁTMENT      4. teszt: eszkozok/teszt_tanulmany_kinyer.py | 29 teszt
+ÁTMENT      4. teszt: eszkozok/teszt_versmegf_javitas.py | 55 teszt
+ÁTMENT      4. teszt: naplok/BEOLVASZTAS/tobbi/teszt_listakeszitok.py | 2 teszt
+ÁTMENT      4. teszt: naplok/BEOLVASZTAS/tobbi/teszt_lsj_elotag.py | 7 teszt
+ÁTMENT      4. teszt: naplok/BEOLVASZTAS/tobbi/teszt_lsj_kotojel.py | 4 teszt
+ÁTMENT      4. teszt: naplok/BEOLVASZTAS/tobbi/teszt_olvaso_osszevet.py | 8 teszt
+ÁTMENT      4. teszt: naplok/BEOLVASZTAS/tobbi/teszt_proba_beiras.py | 9 teszt
+ÁTMENT      4. teszt: naplok/BEOLVASZTAS/tobbi/teszt_regi_proba.py | 6 teszt
+ÁTMENT      4. teszt: naplok/BEOLVASZTAS/tobbi/teszt_sornaplo.py | 11 teszt
+ÁTMENT      5. olvasói összevetés: naplok/BEOLVASZTAS/tobbi/olvaso_osszevet.py | romlott hely: 0
+ÁTMENT      6. négy szám: lsj | angol 249/249; magyar 0/0; `-` 249: a LSJ-nak nincs magyar rétege (249); cikk (lap nélkül mérve) 0/0; `-` 249: az LSJ nincs a cikkben (249); olvasó 249/249
+ÁTMENT      6. négy szám: lsj_uritett | angol 641/641; magyar 0/0; `-` 641: a LSJ-nak nincs magyar rétege (641); cikk (lap nélkül mérve) 0/0; `-` 641: az LSJ nincs a cikkben (641); olvasó 0/0; `-` 641: az olvasó erre a szóra nem ad blokkot (641)
+BUKOTT      6. négy szám: lxx
+              - naplóhiba: lxx-00001: nincs mérő ehhez: tábla 'konkordancia/Macula_heber_Birak.tsv', mező 'gorog_strong'
+BUKOTT      6. négy szám: lxx_hid
+              - naplóhiba: lxx_hid-00001: nincs mérő ehhez: tábla 'adat/kulso/lxx_bridge.tsv', mező 'sor_modositas'
+BUKOTT      6. négy szám: karoli_kh
+              - naplóhiba: karoli_kh-00001: nincs mérő ehhez: tábla 'konkordancia/Karoli_kereszthivatkozasok.tsv', mező 'sor_torles'
+BUKOTT      7. minőségőr: lsj | M2 bájtazonosság: HIBA (4); M4 vak minta: HIBA (8); M5 szórend: HIBA (3736)
+              - M2 bájtazonosság: HIBA (4)
+              - M4 vak minta: HIBA (8)
+              - M5 szórend: HIBA (3736)
+BUKOTT      7. minőségőr: lsj_uritett | M2 bájtazonosság: HIBA (4); M4 vak minta: HIBA (8); M5 szórend: HIBA (3736)
+              - M2 bájtazonosság: HIBA (4)
+              - M4 vak minta: HIBA (8)
+              - M5 szórend: HIBA (3736)
+BUKOTT      7. minőségőr: lxx | M2 bájtazonosság: HIBA (4); M4 vak minta: HIBA (8); M5 szórend: HIBA (3736)
+              - M2 bájtazonosság: HIBA (4)
+              - M4 vak minta: HIBA (8)
+              - M5 szórend: HIBA (3736)
+BUKOTT      7. minőségőr: lxx_hid | M2 bájtazonosság: HIBA (4); M4 vak minta: HIBA (8); M5 szórend: HIBA (3736)
+              - M2 bájtazonosság: HIBA (4)
+              - M4 vak minta: HIBA (8)
+              - M5 szórend: HIBA (3736)
+BUKOTT      7. minőségőr: karoli_kh | M2 bájtazonosság: HIBA (4); M4 vak minta: HIBA (8); M5 szórend: HIBA (3736)
+              - M2 bájtazonosság: HIBA (4)
+              - M4 vak minta: HIBA (8)
+              - M5 szórend: HIBA (3736)
+ÁTMENT      8. a négy lap nyitott helyei (D98) | név szerint: 90 hely; a lapok saját szava: 27; nyitott sor összesen: 122
+BUKOTT      9. nincs nyitott kérdés
+              - A_SZAL_JAVITAS.md:53: **Nyitott kérdés: nincs (`lxx_hid` lezárva).** Kapitányi döntés: (a) — a mérő a fogyasztói rétegekben (adatbázis, cikk, olvasó) a beírás utáni nyers táblából és
+              - A_SZAL_JAVITAS.md:117: **Nyitott kérdés:** nincs (a negyedik kör eldöntötte: a három sor névvel nyitott).
+              - egyik jelentés sem mondja ki: „Nyitott kérdés: nincs”
+ÁTMENT      10. szűrő: hamis tartomány | új tartomány: 0; biztos hiba: 0, gyanú: 0, átnézve: 0
+ÁTMENT      10. szűrő: hamis „kiesett igehely” mondat | a lánc nem ír igehely-mondatot; új „[…]” jelű cella: 0; biztos hiba: 0, gyanú: 0, átnézve: 0
+ÁTMENT      10. szűrő: összetapadt szavak | megnézett szakaszpár: 0; biztos hiba: 0, gyanú: 0, átnézve: 0
+ÁTMENT      10. szűrő: elavult forras_hash | a lista nem ír szakaszt; biztos hiba: 0, gyanú: 0, átnézve: 0
+ÁTMENT      10. szűrő: próba nélküli „hibas” | megnézett próba: 338, mérési táblával igazolt: 323; biztos hiba: 0, gyanú: 0, átnézve: 0
+ÁTMENT      10. szűrő: kettőzött könyvnév | megnézett cella: 979; biztos hiba: 0, gyanú: 0, átnézve: 0
+ÁTMENT      10. szűrő: a nyitott lista valódisága | nyitott sor: 122; biztos hiba: 0, gyanú: 0, átnézve: 0
+ÁTMENT      11. gyanúlista: tanúidézet | megnézett tanús sor: 338; biztos hiba: 0, gyanú: 0, átnézve: 0
+ÁTMENT      11. gyanúlista: latin műcím magyarítása | megnézett névcsere: 0; biztos hiba: 0, gyanú: 0, átnézve: 0
+BUKOTT      12. gyors kapu | kód 1
+              - HIBA     F244 helyőrző-átírás (helyorzo_atiras.py --ir) [13 mp] (kilépési kód: 1)
+              - HIBA     E2-E39 (futtat.py) [124 mp] (kilépési kód: 1)
+              - HIBA: 2 bukott lépés: F244 helyőrző-átírás (helyorzo_atiras.py --ir); E2-E39 (futtat.py)
+ÖSSZESÍTŐ: BUKOTT | BUKOTT: 19, ÁTMENT: 58
+VEGE 2026-12-26T15:29:00+01:00 rc=1 szabad:   33G
