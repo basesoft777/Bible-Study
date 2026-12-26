@@ -15,4 +15,4 @@ Kivétel a `BDB_VERS_IGEHELY_HU`: nem a mért arány az alapja, hanem az F241-D8
 Ahol a `kuszob` „-” (idézett vers), a gép a teljes és a hibafajta arányát nem küszöbli, csak a vak mintát.
 
 - `BDB_VERS_IGEHELY`: A vak 42/42 csak az IG44 csoporté; az IG44U saját mintája 15/17 volt, a két rossz helyet kihagytuk, a többit az F241-D96 engedi.
-- `SEFARIA_BDB_SZOREND`: A vak 50/50 az SZS javasolt rendű mintájáé; az erre hivatkozó 254 SZSH-sorok saját mintái 48/50 és 49/50 voltak, ezek a sorok mind egyenkénti `igazolt` ítélettel írhatók.
+- `SEFARIA_BDB_SZOREND`: A vak 50/50 az SZS javasolt rendű mintájáé; az erre hivatkozó 251 SZSH-sorok saját mintái 48/50 és 49/50 voltak, ezek a sorok mind egyenkénti `igazolt` ítélettel írhatók.

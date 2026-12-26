@@ -203,7 +203,7 @@ Idézett vers: Jer 25:15: כִּ֣י כֹה֩ אָמַ֨ר יְהוָ֜ה אֱל
 
 ### S3030
 Szócikk: H2617 — חֶ֫סֶד | chas.de. | főnév, hímnemű
-Hely: …׳עשׂה Psa 109:16; in this sense usually with other attributes (see also below II.2); || אמת Hosea 4:1; Isa 16:5; ׳ח ואמת Prov 3:3; 14:22; 16:6; 20:28;  ⟦ ? ⟧  Gen 24:49; 47:29; Josh 2:14 (J; RV gives thse under 1); || צדקה Hosea 10:12; צדקה וח׳ Prov 21:21; || משׁפט Mic…
+> Hely: …׳עשׂה Psa 109:16; in this sense usually with other attributes (see also below II.2); || אמת Hosea 4:1; Isa 16:5; ׳ח ואמת Prov 3:3; 14:22; 16:6; 20:28;  ⟦ ? ⟧  Gen 24:49; 47:29; Josh 2:14 (J; RV gives thse under 1); || צדקה Hosea 10:12; צדקה וח׳ Prov 21:21; || משׁפט Mic…
 1) עשׂה ח׳ ואמת
 2) ח׳ עשׂה ואמת
 Idézett vers: 1Móz 24:49: וְ֠עַתָּה אִם יֶשְׁכֶ֨ם עֹשִׂ֜ים חֶ֧סֶד וֶֽאֱמֶ֛ת אֶת אֲדֹנִ֖י הַגִּ֣ידוּ לִ֑י וְאִם לֹ֕א הַגִּ֣ידוּ לִ֔י וְאֶפְנֶ֥ה עַל יָמִ֖ין א֥וֹ עַל שְׂמֹֽאל
@@ -616,7 +616,7 @@ Idézett vers: 2Móz 3:1: וּמֹשֶׁ֗ה הָיָ֥ה רֹעֶ֛ה אֶת צ
 
 ### S3089
 Szócikk: H3245 — יָסַד | hi.va.se.Da | ige
-Hely: …stablish the Chaldaean (as his instrument) להוכיח for correction Hab 1:12 (|| שִׁים), his commandments Psa 119:152; in weakened sense (si vera lectio)  ⟦ ? ⟧  Isa 23:13 appoint a city for desert-creatures (on meaning in context, see Di); appoint, fix Ezra 7:9 emended …
+> Hely: …stablish the Chaldaean (as his instrument) להוכיח for correction Hab 1:12 (|| שִׁים), his commandments Psa 119:152; in weakened sense (si vera lectio)  ⟦ ? ⟧  Isa 23:13 appoint a city for desert-creatures (on meaning in context, see Di); appoint, fix Ezra 7:9 emended …
 1) יָסַד לְצִיִּים
 2) לְצִיִּים יָסַד
 Idézett vers: Ézs 23:13: הֵ֣ן אֶ֣רֶץ כַּשְׂדִּ֗ים זֶ֤ה הָעָם֙ לֹ֣א הָיָ֔ה אַשּׁ֖וּר יְסָדָ֣הּ לְצִיִּ֑ים הֵקִ֣ימוּ בַחוּנָ֗יו עֹרְרוּ֙ אַרְמְנוֹתֶ֔יהָ שָׂמָ֖הּ לְמַפֵּלָֽה

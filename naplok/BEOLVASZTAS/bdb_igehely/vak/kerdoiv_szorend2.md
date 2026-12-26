@@ -126,7 +126,7 @@ Idézett vers: Mal 3:15: וְעַתָּ֕ה אֲנַ֖חְנוּ מְאַשּׁ�
 
 ### S2019
 Szócikk: H3915 — לַ֫יְלָה | Lai.lah | főnév, hímnemű
-Hely: …כַּלַיִל צִלֵּךְ Isa 16:8 simile of shadow of Zion as protection; more often in gloomy sense, of avenging calamity without divine guidance or comfort  ⟦ ? ⟧  Micah 3:6; personal distress Job 35:10; judgment perhaps also 36:20 (Ew De Di Da; night of death Bu; 'unintel…
+> Hely: …כַּלַיִל צִלֵּךְ Isa 16:8 simile of shadow of Zion as protection; more often in gloomy sense, of avenging calamity without divine guidance or comfort  ⟦ ? ⟧  Micah 3:6; personal distress Job 35:10; judgment perhaps also 36:20 (Ew De Di Da; night of death Bu; 'unintel…
 1) לַיְלָה מֵחָזוֺן
 2) מֵחָזוֺן לַיְלָה
 Idézett vers: Mik 3:6: לָכֵ֞ן לַ֤יְלָה לָכֶם֙ מֵֽחָז֔וֹן וְחָשְׁכָ֥ה לָכֶ֖ם מִקְּסֹ֑ם וּבָ֤אָה הַשֶּׁ֨מֶשׁ֙ עַל הַנְּבִיאִ֔ים וְקָדַ֥ר עֲלֵיהֶ֖ם הַיּֽוֹם
@@ -553,7 +553,7 @@ Idézett vers: Ez 27:6: אַלּוֹנִים֙ מִבָּ֔שָׁן עָשׂ֖ו
 
 ### S2080
 Szócikk: H2940 — טַ֫עַם | ta'.M | főnév, hímnemű
-Hely: …t, 1Sam 25:33; Prov 11:22 Job 12:20, so טוּב טַעַם וָדַעַת לַמְּדֵנִי Psa 119:66; מְשִׁיבֵי ט׳ Prov 26:16 those answering discretion, i.e. discreetly:  ⟦ ? ⟧  change, disguise one's judgement, sense 1Sam 21:13; Psa 34:1, of David feigning madness.…
+> Hely: …t, 1Sam 25:33; Prov 11:22 Job 12:20, so טוּב טַעַם וָדַעַת לַמְּדֵנִי Psa 119:66; מְשִׁיבֵי ט׳ Prov 26:16 those answering discretion, i.e. discreetly:  ⟦ ? ⟧  change, disguise one's judgement, sense 1Sam 21:13; Psa 34:1, of David feigning madness.…
 1) טעם שׁנה
 2) שׁנה טעם
 Idézett vers: 1Sám 21:13: וַיָּ֧שֶׂם דָּוִ֛ד אֶת הַדְּבָרִ֥ים הָאֵ֖לֶּה בִּלְבָב֑וֹ וַיִּרָ֣א מְאֹ֔ד מִפְּנֵ֖י אָכִ֥ישׁ מֶֽלֶךְ גַּֽת

@@ -1,4 +1,4 @@
-# proveniencia: scope=a valtozas.tsv-ből a csere-listába nem került sorok | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv@d9caf913a253 | ts=2026-12-25
+# proveniencia: scope=a valtozas.tsv-ből a csere-listába nem került sorok | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv@092820d151cc | ts=2026-12-25
 csoport	strong	sorszam	regi	uj	ok
 KEZI	H8100	2	Ammonitess 24:26	Ammonitess 2Chr 24:26	a régi alak próbája nem mérhető: a felismerő nem lát összevethető régi/új hivatkozást: régi -; új -
 KISERO	H1931	13	13:13	Hosea 13:13	nincs visszakereshető Sefaria-idézet (nincs fájl)

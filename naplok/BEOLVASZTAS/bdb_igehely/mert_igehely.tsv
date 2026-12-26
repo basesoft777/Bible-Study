@@ -1,4 +1,4 @@
-# proveniencia: scope=a mért tanúk soronkénti eredménye | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv@d9caf913a253 | ts=2026-12-25
+# proveniencia: scope=a mért tanúk soronkénti eredménye | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv@092820d151cc | ts=2026-12-25
 kulcs	strong	sorszam	regi	uj	sefaria_idezet	sefaria_fajl	vers	vers_idezet
 strong=H3051|sorszam=16	H3051	16	Ezra 7:4, 6	Dan 7:4, 6			Dán 7:4	יְהִ֥יב
 szotar=BDB|strong=H3051|entry_id=H3051|jelentes_szam=sz16|mezo=forditas_hu	H3051	16	Ezra 7:4, 6	Dan 7:4, 6			Dán 7:4	יְהִ֥יב

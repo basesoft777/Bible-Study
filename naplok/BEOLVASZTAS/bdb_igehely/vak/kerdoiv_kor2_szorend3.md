@@ -322,7 +322,7 @@ Idézett vers: Jób 7:5: לָ֘בַ֤שׁ בְּשָׂרִ֣י רִ֭מָּה ו
 
 ### T3047
 Szócikk: H8034 — שֵׁם | shem | főnév, hímnemű
-Hely: …ְשֵׁי הַשֵּׁם Gen 6:4 (J), Num 16:2 (J), אַנְשֵׁי שֵׁמוֺת 1Chr 5:24; 12:31 (van d. H. v.12:30); with negative בְּנֵי בְלִישֵֿׁ Job 30:3; (2) bad sense,  ⟦ ? ⟧  Dan 22:14; compare Dan 22:19; Neh 6:13; = byword Ezek 23:10; ׳הַשּׁ טְמֵאַת 22:5.…
+> Hely: …ְשֵׁי הַשֵּׁם Gen 6:4 (J), Num 16:2 (J), אַנְשֵׁי שֵׁמוֺת 1Chr 5:24; 12:31 (van d. H. v.12:30); with negative בְּנֵי בְלִישֵֿׁ Job 30:3; (2) bad sense,  ⟦ ? ⟧  Dan 22:14; compare Dan 22:19; Neh 6:13; = byword Ezek 23:10; ׳הַשּׁ טְמֵאַת 22:5.…
 1) רָ֑ע שֵׁם עָלָיהָ וְהוֺצִא
 2) וְהוֺצִא עָלָיהָ שֵׁם רָ֑ע
 Idézett vers: Dán 22:14: (ilyen vers nincs)

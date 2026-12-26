@@ -5,6 +5,8 @@ alakjában, a Sefaria szerinti helyén. A `javit` a cserék `uj` mezőjét egés
 változatlanok. A hely géppel: az új szósor a szócikk Sefaria-szövegében, közte és közvetlenül utána ugyanannyi „…”, mint a régi
 alakban a jel, és csak egyféle elrendezés; különben a `kihagyas_kezi.tsv` soronkénti, indokolt helye dönt. Ha a kézi hely a
 gépivel ellenkezik, a futás megáll. Hely nélkül a csere kikerül (nyitott).
+Tapadt jel (héber betűhöz, ponthoz vagy ׳ elé tapad az új alakban; `tapad`): a jelet le kell venni, és a gépi hely teszi
+vissza önállóan; hely nélkül a csere kikerül.
 Kimenet: `kihagyas_hely.tsv` (minden kiegészített hely, a bizonyító idézettel)."""
 import re
 import sys
@@ -21,8 +23,23 @@ _ONALLO = re.compile('(?:\u0597{2,}|…|\\.{2,})$')
 _TOK = re.compile('(?P<w>[\u0591-\u05bd\u05bf-\u05f4]+)|(?P<e>…|\\.{2,})|(?P<x>[^\\s\u05be]+)')
 
 
+TAPADT_JEL = re.compile('\u0597{2,}')
+
+
 def jelek(t):
     return JEL.findall(t)
+
+
+def tapad(t):
+    """A nem önálló jelek: (egyezés, elöl tapad?, hátul tapad?). Tapad: héber jel (betű, pont) vagy ׳ áll mellette."""
+    ki = []
+    for m in TAPADT_JEL.finditer(t):
+        a = t[m.start() - 1] if m.start() else ' '
+        b = t[m.end()] if m.end() < len(t) else ' '
+        h = lambda x: '\u0591' <= x <= '\u05f4' and x != '\u05be'
+        if h(a) or h(b):
+            ki.append((m, h(a), h(b)))
+    return ki
 
 
 def _szavak(uj):
@@ -95,6 +112,19 @@ def javit(cellak):
     for ck, (_szoveg, L) in cellak.items():
         for i, (p, r, u, d) in enumerate(L):
             a, b = jelek(r), jelek(u)
+            if tapad(u):
+                assert a and len(a) == len(b), ('tapadt jel: a jelek száma eltér', ck, r, u)
+                tiszta = ' '.join(TAPADT_JEL.sub('', u).split())
+                g = gepi_hely(d['strong'], tiszta, len(a))
+                if not g:
+                    nincs.append((ck, d))
+                    continue
+                uj = beszur(tiszta, g[0], a)
+                assert jelek(uj) == a and not tapad(uj), ('a jel tapadt marad', ck, uj)
+                L[i] = (p, r, uj, d)
+                ki.append([ck[0], ck[1], d['strong'], d['sorszam'], r, uj, 'gépi', g[1], g[2],
+                           'a tapadt jel levéve, a Sefaria „…” helyére önállóan'])
+                continue
             if len(a) == len(b):
                 continue
             k = (d['strong'], d['sorszam'], d['regi'], d['uj'])

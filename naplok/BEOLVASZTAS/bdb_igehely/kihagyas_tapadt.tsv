@@ -1,0 +1,10 @@
+# proveniencia: scope=a csere-lista új alakjában nem önállóan álló kihagyásjelek (elöl/hátul: a jel mely oldalán tapad) | forras=naplok/BEOLVASZTAS/bdb_igehely/csere/ki23_5.tsv@2ab88d9401a3 | ts=2026-12-25
+strong	szakasz	nyelv	fajlsor	regi	uj	tapad	regi_is_tapadt	sefaria_szomszedok	javasolt_uj	sefaria_fajl	idezet
+H1598	5	angol	1961	גָּ֗֗֗נוֺן יגן	יגן גָּ֗֗֗נוֺן	elöl+hátul	igen	יגן … גָּנוֺן	יגן ֗֗֗ גָּנוֺן	d1d47023c031026f118e5ab48c94ac6a.json	יגן … גָּנוֹן
+H3772	27	angol	2979	וּבְהֵמָה אָ֗֗֗דָם ׳הכ מִן	הכ׳ מִן אָ֗֗֗דָם וּבְהֵמָה	elöl+hátul	igen	מִן … אָדָם	הכ׳ מִן ֗֗֗ אָדָם וּבְהֵמָה	6d557451c910393e1d32da46dde7ec89.json	הכ׳ מִן … אָדָם וּבְהֵמָה
+H6951	7	angol	4324	ק֗֗֗ ׳וַיֵּאָֽסְפו מְאֹד לרב	וַיֵּאָֽסְפו ק֗֗֗׳ לרב מְאֹד	elöl+hátul	igen	וַיֵּאָֽסְפו … ק׳	וַיֵּאָֽסְפו ֗֗֗ ק׳ לרב מְאֹד	034b774e970cb09991a078c73491da20.json	וַיֵּאָֽסְפוּ … ק׳ לרב מְאֹד
+H7786	3	angol	4630	שׂרֵר לִהְיוֺת֗֗֗	לִהְיוֺת֗֗֗ שׂרֵר	elöl	igen	לִהְיוֺת … שׂרֵר	לִהְיוֺת ֗֗֗ שׂרֵר	664d59b2f8760e4f3aba2bd4d3dd42d7.json	לִהְיוֹת … שֹׂרֵר
+H1598	5	magyar	7686	גָּ֗֗֗נוֺן יגן	יגן גָּ֗֗֗נוֺן	elöl+hátul	igen	יגן … גָּנוֺן	יגן ֗֗֗ גָּנוֺן	d1d47023c031026f118e5ab48c94ac6a.json	יגן … גָּנוֹן
+H3772	27	magyar	8482	וּבְהֵמָה אָ֗֗֗דָם ׳הכ מִן	הכ׳ מִן אָ֗֗֗דָם וּבְהֵמָה	elöl+hátul	igen	מִן … אָדָם	הכ׳ מִן ֗֗֗ אָדָם וּבְהֵמָה	6d557451c910393e1d32da46dde7ec89.json	הכ׳ מִן … אָדָם וּבְהֵמָה
+H6951	teljes	magyar	9508	ק֗֗֗ ׳וַיֵּאָֽסְפו מְאֹד לרב	וַיֵּאָֽסְפו ק֗֗֗׳ לרב מְאֹד	elöl+hátul	igen	וַיֵּאָֽסְפו … ק׳	וַיֵּאָֽסְפו ֗֗֗ ק׳ לרב מְאֹד	034b774e970cb09991a078c73491da20.json	וַיֵּאָֽסְפוּ … ק׳ לרב מְאֹד
+H7786	3	magyar	9757	שׂרֵר לִהְיוֺת֗֗֗	לִהְיוֺת֗֗֗ שׂרֵר	elöl	igen	לִהְיוֺת … שׂרֵר	לִהְיוֺת ֗֗֗ שׂרֵר	664d59b2f8760e4f3aba2bd4d3dd42d7.json	לִהְיוֹת … שֹׂרֵר

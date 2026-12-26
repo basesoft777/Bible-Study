@@ -1,19 +1,19 @@
 # proveniencia: scope=csoportonkénti számok | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff + adat/bdb_vers_jelentes.tsv@ccfcd3bdff38 + adat/bdb_forras_jelolt.tsv@94fe9346c1dd | ts=2026-12-25
 csoport	leiras	irhato	ebbol_ki239_listan	magyar_par	magyar_mar_jo	nincs_magyar	nyitott	kezi_fedi	kihagyva
-SZSH	szórend, csak a Sefaria, harmadik rend	254	0	254	0	0	11	0	0
+SZSH	szórend, csak a Sefaria, harmadik rend	251	0	251	0	0	14	0	0
 SZ160	szórend, a kiesett 160 két tanús sora	54	0	54	0	0	0	0	0
 SZ7	szórend, már javított, de ellentmondó (egyenként olvasva)	1	0	1	0	0	1	0	0
 KOT	összetapadt kötés, két tanú	47	2	0	0	47	8	0	5
 SZ2	szórend, két tanú	1351	9	1351	0	0	10	0	0
-SZS	szórend, csak a Sefaria	2101	8	2101	0	0	17	4	0
+SZS	szórend, csak a Sefaria	2086	7	2086	0	0	32	4	0
 SZV	szórend, csak az idézett vers	127	0	127	0	0	2	8	0
-IG2	igehely, két tanú	723	4	696	27	0	1	13	0
+IG2	igehely, két tanú	721	4	694	27	0	3	13	0
 IG2H	igehely, két tanú, a kiírt héber szóval	10	0	10	0	0	0	1	0
 IG2SZ	igehely, két tanú, szomszédos vers	79	0	79	0	0	0	2	0
 IG2K	igehely, két tanú, a két szám héber–Károli számpár	17	2	17	0	0	0	0	0
 IG44	igehely, egy tanú (D86)	42	0	42	0	0	0	0	0
 IG44U	igehely, egy tanú, a D86 listáján kívül	12	0	12	0	0	2	0	0
-KISERO	kísérő könyvnév (öröklés megőrzése)	16	0	0	0	16	0	0	0
+KISERO	kísérő könyvnév (öröklés megőrzése)	15	0	0	0	15	1	0	0
 BT2	betűcsere, két tanú	4	0	4	0	0	0	1	0
 BTS	betűcsere, csak a Sefaria	13	0	13	0	0	1	0	0
 BTV	betűcsere, csak az idézett vers	1	0	1	0	0	0	0	0
