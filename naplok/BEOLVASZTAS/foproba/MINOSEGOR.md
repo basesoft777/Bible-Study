@@ -69,15 +69,18 @@ Eldobható klónon, a beírt állapoton mérve; az érték a futás napjától f
 | `a` | `lancon_kivul:M2:konkordancia/Karoli_kereszthivatkozasok.tsv=13730-693ea8f2` | négy kettőzött sor törlése; a kulcsképzés kettős sort nem tud soronként naplózni; a KI23.3-ban a kapitány elfogadta |
 | `b` | `thayer:M3=84221/95678` | görög arány 88,0299% → 88,0255%: a 15 beszúrás 90 szavából 75 ismert alak |
 | `c` | `bdb_igehely:M5=5890-865e7376` | szórendsorok, amelyekre a Macula egy versen belül nem ad szomszédpárt; a tanú a Sefaria-BDB és az idézett vers; a Macula ellen szóló 179 pár egyenként átnézve, mind jó |
-JEL_PAROK
+| `jel` | `ki23_7:M5=3-b1143e29` | H3334/4, a két tanús kivételcsere három táblában |
+| `jel` | `ki23_7j:M5=18-04bc359e` | a jel új helye miatt a mérő más szópárt lát; szórend nem változik: a 17 424 csere egyike sem változtat betűsort (mind megmérve). Nyolc szó, 2–3 táblában: H3053, H5704, H6083, H6419, H6605, H6677, H7218, és a H3334 (a kivételcsere) |
+| `jel` | `ki23_7k:M5=2-e712ba57` | a jellista két helye (H5704/5, H6605/3) a „[…]” jel mellett; betűsort a 293 csere sem változtat |
+VEG_PAROK
 
 Ami nem elfogadással, hanem naplósorral záródik: a B hat fej-címkéje, az átváltás 233 sorából a más lánc által nem fedettek, a kézi szakaszcím, a jelölés újragenerált sorai (`kieg_ir.py`). A szkript csak a megnevezett táblában ír naplósort, és más naplózatlan változásnál megáll.
 
 ## 5. Idő
-Egy `rogzit` az `elo` és az `a` lépésben 190–250 mp, 1,7 GB memória. A C után hosszabb, mert a rögzített átemelt naplót minden méréskor visszajátssza a későbbi láncokkal együtt: C_JEL_IDO. Az `alap.tsv` 0,4 MB lesz, mert az elfogadott bukások szövegét is őrzi.
+Egy `rogzit` az `elo` és az `a` lépésben 190–250 mp, 1,7 GB memória. A C után hosszabb, mert a rögzített átemelt naplót minden méréskor visszajátssza a későbbi láncokkal együtt: a C lépés végén kb. 10, a jel-lépésén kb. 21 perc (két mérés egyszerre). Az `alap.tsv` 0,4 MB lesz, mert az elfogadott bukások szövegét is őrzi.
 
 ## 6. Mérve eldobható klónon
-- A 2. pont parancsa a `99f624faf` klónján: 0-s kód, 241 mp; értékek nélkül vagy más értékkel 1-es kód, az alapfájl nem változott.
+- A 2. pont parancsa a `99f624faf` klónján: 0-s kód, 241 mp; pár nélkül, ill. nem bukó pár megnevezésével 1-es kód, az alapfájl nem változott.
 - A naplómappák utáni második `rogzit` elfogadás nélkül: 0-s kód, 218 mp.
 - Az A lépés végigvitele: minta nélkül megállt (10-es kód, „150 / 150 sor vár ítéletre”); próbaítélettel, egyetlen elfogadott párral a `rogzit` 0-s kódú, 239 mp. A próbaítélet nem ítélet: az éles menetben friss Opus adja.
 - A `minta_mind.py` hat A-mintája bájtra azonos a láncanként sorsoltakkal; 173 mp a 358 helyett.
