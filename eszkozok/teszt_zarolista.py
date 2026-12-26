@@ -9,6 +9,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import types
 import unittest
 from unittest import mock
 
@@ -629,6 +630,48 @@ class Egyseg(unittest.TestCase):
                 self.assertTrue(all(l[m] for m in ('mappa', 'listak', 'lepesek', 'tablak', 'tesztek', 'olvaso', 'negy_szam', 'nyitott',
                                                    'negy_lap', 'jelentes')))
                 self.assertEqual(sorted(l['negy_szam']), sorted(x[1] for x in l['listak']))     # U9: egy lista sem maradhat mérés nélkül
+
+
+class NegyBelso(unittest.TestCase):
+    """A `negy_belso` mérőválasztása: a próbamásolat `sormero`-ja, ha illik, különben a `naplo` (F241-KI23.23)."""
+
+    def fut(self, illik=None, jo=True):
+        naplo = mock.Mock()
+        naplo.negy_szam.return_value = (True, ['napló: 1/1'])
+        t = types.SimpleNamespace(naplo=naplo, mero=None, alap_mero=None,
+                                  minosegor=lambda lanc, gy: (True, 'MINŐSÉGŐR: OK'))
+        if illik is not None:
+            t.sormero = mock.Mock()
+            t.sormero.illik.return_value = illik
+            t.sormero.negy_szam.return_value = (jo, ['sor: 2/2'] + ([] if jo else ['sor p-1: R']))
+        ki = io.StringIO()
+        with mock.patch.dict(sys.modules, {'teszt_azonossag': t}), mock.patch.object(sys, 'path', list(sys.path)), \
+                contextlib.redirect_stdout(ki):
+            self.assertEqual(Z.negy_belso('gy', 'lxx'), 0)
+        return t, Z.negy_ertekel(0, ki.getvalue())[0]
+
+    def test_sormero_illik(self):
+        t, negy = self.fut(illik=True)
+        self.assertEqual(negy, (Z.ATMENT, 'sor: 2/2', ()))
+        t.sormero.illik.assert_called_once_with('gy', 'lxx')
+        t.sormero.negy_szam.assert_called_once_with('gy', 'lxx')
+        t.naplo.negy_szam.assert_not_called()
+
+    def test_sormero_nem_illik(self):
+        t, negy = self.fut(illik=False)
+        self.assertEqual(negy, (Z.ATMENT, 'napló: 1/1', ()))
+        t.sormero.negy_szam.assert_not_called()
+        t.naplo.negy_szam.assert_called_once()
+
+    def test_nincs_sormero(self):
+        t, negy = self.fut()
+        self.assertEqual(negy, (Z.ATMENT, 'napló: 1/1', ()))
+        t.naplo.negy_szam.assert_called_once()
+
+    def test_sormero_hibas_eredmeny(self):
+        t, negy = self.fut(illik=True, jo=False)
+        self.assertEqual(negy, (Z.BUKOTT, 'sor: 2/2', ('sor p-1: R',)))
+        t.naplo.negy_szam.assert_not_called()
 
 
 class Lancjavitas(unittest.TestCase):

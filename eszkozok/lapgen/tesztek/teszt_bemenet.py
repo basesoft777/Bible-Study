@@ -1,5 +1,6 @@
 """A bemeneti réteg tesztjei: jegyzék, fejléckapu, hiány, olvasási napló, névtábla (GK-23), sablontábla."""
 import os
+import sys
 import unittest
 
 import kozos
@@ -7,6 +8,11 @@ from kozos import JEGYZEK_FEJLEC, alap_minirepo, tsv
 from lapgen import bemenet
 from lapgen.bemenet.jegyzek import Bemenet, BemenetHiba
 from lapgen.szoveg import Kulcs, MotivumId, SablonHiba
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 
 
 class Nevtabla(unittest.TestCase):
@@ -218,8 +224,8 @@ class Gk03Pillanatkep(unittest.TestCase):
         cls.b = Bemenet(kozos.GYOKER)
 
     def test_a_mai_pillanatkepek_atmennek(self):
-        """A mai táblák fejlécében minden jegyzékbeli forrás hash-e egyezik (B18 1, B19 8, B21 2 forrásfájl)."""
-        self.assertEqual([len(self.F.fejlec_kapu(self.b, x)) for x in ('B18', 'B19', 'B21')], [1, 8, 2])
+        """A mai táblák fejlécében minden jegyzékbeli forrás hash-e egyezik (B18 1, B19 7, B21 2 forrásfájl)."""
+        self.assertEqual([len(self.F.fejlec_kapu(self.b, x)) for x in ('B18', 'B19', 'B21')], [1, 7, 2])
 
     def test_elavult_fejlec_bukas(self):
         """Elavított másolat: egy forrás hash-e más, a fejléc hiányzik, vagy nem nevezi meg a forrást: BemenetHiba."""
