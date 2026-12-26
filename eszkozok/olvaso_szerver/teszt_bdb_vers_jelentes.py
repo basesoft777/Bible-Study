@@ -6,6 +6,7 @@ Futtatás: python eszkozok/teszt_futtat.py --fajl teszt_bdb_vers_jelentes (vagy 
 import os
 import sys
 import unittest
+from unittest import mock
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -622,6 +623,23 @@ class CsoportAranyminta(unittest.TestCase):
         self.assertGreaterEqual(egyezik, 184 - self.SZERKEZETI_HIANY_MAX)
         self.assertLessEqual(hiany_sz, self.SZERKEZETI_HIANY_MAX)
         self.assertLessEqual(hamis_sz, self.SZERKEZETI_HAMIS_MAX)
+
+
+class KaroliSzamuHely(unittest.TestCase):
+    """F241-KI23.26: a név szerinti hely (`KAROLI_SZAMU_HELY`) a BDB számát tartja, akkor is, ha a Macula más verset ad."""
+
+    def test_h2555_a_karolival_egyezo_szam_marad(self):
+        self.assertEqual(V.KAROLI_SZAMU_HELY[('H2555', '1Krón 12:17')], 1)
+        i = {k: n for n, k in enumerate(V.FEJ)}
+        mezok = ('mt_vers', 'karoli_vers', 'vers_feloldas', 'okkod')
+
+        def kimenet():
+            sorok, _ = V.general('2026-12-26', ['H2555'])
+            return [tuple(x[i[k]] for k in mezok) for x in sorok if x[i['nyers']] == '1Chr 12:17']
+        self.assertEqual(kimenet(), [('1Krón 12:17', '1Krón 12:17', 'azonos_tahot', 'karoli_tahot')])
+        with mock.patch.dict(V.KAROLI_SZAMU_HELY):      # ellenpróba: a kivétel nélkül a verstábla átváltja
+            del V.KAROLI_SZAMU_HELY[('H2555', '1Krón 12:17')]
+            self.assertEqual([x[:2] for x in kimenet()], [('1Krón 12:17', '1Krón 12:16')])
 
 
 class CsoportOszlop(unittest.TestCase):
