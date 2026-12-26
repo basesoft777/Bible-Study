@@ -311,6 +311,8 @@ class Futas:
         self.kod('utana')
         self.adatfolt('utana')
         self.kieg('B', T + '/kieg_m1.tsv', T + '/kieg_m2.tsv', T + '/kieg_m3.tsv')
+        self.kieg_ir('thayer', kezdet, '--tabla', 'adat/szotar_szakasz_cimke.tsv',
+                     '--indok', 'KI23.4: a 18. folt hat fej-címkéje (JELENTES.md 0.6), a forrás szó szerinti részlete')
         self.terkep()
         self.commit('F241-KI23.4: a Thayer-foltok adatrésze: javítótábla, versszámtábla, versenkénti tábla, jegyzékek')
         self.jel('b_kezdet', kezdet)

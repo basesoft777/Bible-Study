@@ -9,3 +9,5 @@ elo	listak:M5	276-c2726cbf	örökölt (KI23.9): a bdb_pr:M5 része, ugyanazok a 
 elo	sece:M4	212-4108cde6	örökölt (KI23.2, KI23.11): a megítélt minta (150 jó, 0 hiba) régebbi a mai soroknál, mert a KI23.11 később írt	-
 elo	versszam:M4	975-63f5a638	örökölt (KI23.13): a megítélt minta régebbi a mai soroknál, mert a KI23.9 később írt	-
 elo	versszam:M5	13-b948a3af	örökölt: a bdb_pr:M5 része, a versszám-lánc szakaszain	-
+a	lancon_kivul:M2:konkordancia/Karoli_kereszthivatkozasok.tsv	13730-693ea8f2	a kereszthivatkozás-tábla négy kettőzött sorának törlése: a kulcsképzés kettős sort nem tud soronként naplózni; a kapitány a KI23.3-ban elfogadta (A_SZAL_JAVITAS.md, (c))	-
+b	thayer:M3	84221/95678	a 15 beszúrás 90 görög szavából 75 ismert alak; nélkülük az arány pontosan a régi (KI23.4, 5. pont)	-
