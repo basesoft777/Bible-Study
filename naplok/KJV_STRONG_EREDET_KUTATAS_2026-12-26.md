@@ -53,7 +53,7 @@ Továbbra sincs igazolt. A GitHub- és webkeresés új jelöltjeinél (crizin/bi
 - **`adat/licencek.tsv`:** az állapot maradjon `tisztazatlan`, a megjegyzés kapja meg a 2. pont idézeteit.
 - **Fizetős kiadás előtt** egy írásos megerősítés a CrossWire-től: (a) az „any purpose” kiterjed-e a zárt, fizetős használatra; (b) mi az ószövetségi fájl eredete és jogállása.
 - **DT126** (a fájl a nyilvános repóban): nyitott.
-- **A kutatás utáni döntés** (2026-12-26): az angol fő szöveg a KJV, a CrossWire-réteg az ingyenes olvasóban megjelenhet (DT-F271a).
+- **A kutatás utáni döntés** (2026-12-26): az angol fő szöveg a KJV, a CrossWire-réteg az ingyenes olvasóban megjelenhet (DT1263).
 
 ## 7. Átadás
 
