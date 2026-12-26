@@ -34,8 +34,8 @@ NEM alaki, ezért két tanút kér, bár a lapgen normalizálója ma szabálybó
   az árva „>” törlése (K42): többször elveszett hivatkozás mellett áll, a hiány nyoma lehet;
   a héber futam megfordítása (T4): a szórend tartalmi állítás.
 
-A szabályok a `lapgen/bemenet/thayer_normalizalo.py` szűkített másolatai: az a modul a Thayer-lánccal (KI23.4) megszűnik, a naplók
-utómérése viszont ezután is újraszámolja a szabályt. Amíg mindkettő él, a teszt a teljes Thayer-adaton egyezteti őket (alaki szerkesztés csak az lehet, amit a lapgen is ad).
+A szabályok a lapgen egykori Thayer-normalizálójának (`archivum/thayer_normalizalo/`, a Thayer-lánccal, KI23.4, megszűnt) szűkített
+másolatai; a naplók utómérése ezután is újraszámolja a szabályt.
 Meglévő szabály nem módosítható, mert a rá hivatkozó naplósorok utómérése bukna: új viselkedés új szabálynévvel kerül be.
 """
 import difflib

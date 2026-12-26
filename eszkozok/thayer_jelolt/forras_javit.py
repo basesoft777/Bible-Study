@@ -16,6 +16,8 @@ Egy sor = egy lyuk (`hiba = tsv_szovegvesztes`). Feltétel (`allapot = javitva`)
   3. a beszúrással a Strong illesztése `egyezik` (`bont.illeszt_javitassal`), a beszúrás egy sor belsejébe esik, és a javított
      sor szövege (szóközök nélkül, `jel`-lel) = a lexikonbekezdés sima szövege (szóközök nélkül).
 Ha bármelyik nem teljesül: `jelolt_marad` (nincs javítás, a sor indoka a hibát mondja; a bontó `reszleges`-t ír).
+A `BEOLVASZTOTT` kulcsú lyuk szövege a `thayer_szakaszok.tsv`-be olvadt (F241-KI23.4): a sor `beolvasztva`, a
+`javitott_alak` a szakaszba írt szóközös alak (napló: naplok/BEOLVASZTAS/thayer/naplo.tsv); a szakasznézet nem szúrja be.
 
   python eszkozok/thayer_jelolt/forras_javit.py [--ts NAP] [--ellenoriz]
 TSV: split('\\t') / '\\t'.join, csv modul nélkül.
@@ -55,6 +57,28 @@ def kod_hash():
 
 def nows(s):
     return WS.sub('', s)
+
+
+# a szakasztáblába beolvasztott lyukak (F241-KI23.4): (Strong, sorszám)
+BEOLVASZTOTT = frozenset((
+    ('G0260', '4'), ('G0575', '13'), ('G0846', '23'), ('G1100', '4'), ('G1909', '49'), ('G2675', '5'), ('G3536', '2'),
+    ('G3563', '4'), ('G4151', '6'), ('G4404', '2'), ('G4405', '4'), ('G4406', '4'), ('G4407', '2'), ('G5132', '5'),
+    ('G5567', '4')))
+
+
+# a beszúrás belsejében összetapadt írások (a nyers lexikon az „<” jelnél szöveget veszít): (Strong, sorszám) -> (tapadt, szóközös)
+BELSO_SZOKOZ = {('G4404', '2'): (('πρωισκοτίας', 'πρωι σκοτίας'), ("πρωιβ'", "πρωι β'"), ('πρωιMat', 'πρωι Mat'),
+                                 ('πρωιMar', 'πρωι Mar'), ('πρωιἕως', 'πρωι ἕως'))}
+
+
+def elnyelt_szoveg(d):
+    """Az indok toldata: a lexikon „<” jele mögötti sima szöveget a címkeszűrő (és a TSV-konverzió) címkének veszi és eldobja, ezért az a
+    beszúrásból is hiányzik."""
+    elnyelt = [' '.join(x.split()) for x in re.findall(r'<(?![/a-zA-Z])([^<]*)', d)]
+    if not elnyelt:
+        return ''
+    return '; a szűrő a „<” jel mögötti sima szöveget is eldobja, ezért itt hiányzik (%d hely): %s' % (
+        len(elnyelt), ', '.join('„%s”' % x if x else '(csak szóköz)' for x in elnyelt))
 
 
 def lyuk(sp, topic, d, tsv_szoveg, ts):
@@ -98,8 +122,8 @@ def lyuk(sp, topic, d, tsv_szoveg, ts):
             'elotte': sor[max(0, p - KORNYEZET):p], 'javitott_alak': al, 'utana': sor[p:p + KORNYEZET], 'hossz': str(len(nows(al))),
             'allapot': 'javitva',
             'indok': 'a TSV a lexikon %s#%d bekezdéséből %d karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással '
-                     'a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege'
-                     % (topic, k + 1, len(nows(al))),
+                     'a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkeszűrt szövege'
+                     % (topic, k + 1, len(nows(al))) + elnyelt_szoveg(d),
             'proveniencia': prov}
 
 
@@ -114,6 +138,15 @@ def general(ts):
         if kat != 'reszleges':
             continue
         r = lyuk(sp, topic, d, tsv[sp], ts)
+        if r['allapot'] == 'javitva' and (sp, r['sorszam']) in BEOLVASZTOTT:
+            alak = r['javitott_alak']
+            r['javitott_alak'] = alak if alak.startswith(' ') else ' ' + alak
+            for tapadt, jo in BELSO_SZOKOZ.get((sp, r['sorszam']), ()):
+                if r['javitott_alak'].count(tapadt) != 1:
+                    raise ValueError('%s#%s: a tapadt alak nem egyszer áll: %s' % (sp, r['sorszam'], tapadt))
+                r['javitott_alak'] = r['javitott_alak'].replace(tapadt, jo)
+            r['allapot'] = 'beolvasztva'
+            r['indok'] += '; a szöveg a thayer_szakaszok.tsv-be olvadt (F241-KI23.4)'
         for m in FEJLEC:
             if '\t' in r[m] or '\n' in r[m]:
                 raise ValueError('tab/sortörés: %s %s' % (sp, m))
@@ -138,8 +171,8 @@ def main():
     a = ap.parse_args()
     ts = a.ts or (bont.fajl_ts(KI_UT) if a.ellenoriz and os.path.exists(KI_UT) else None) or datetime.date.today().isoformat()
     sorok = general(ts)
-    jav = [r for r in sorok if r['allapot'] == 'javitva']
-    print('lyuk: %d; javitva: %d (%d karakter szóközök nélkül); jelolt_marad: %d'
+    jav = [r for r in sorok if r['allapot'] in ('javitva', 'beolvasztva')]
+    print('lyuk: %d; javitva/beolvasztva: %d (%d karakter szóközök nélkül); jelolt_marad: %d'
           % (len(sorok), len(jav), sum(int(r['hossz']) for r in jav), len(sorok) - len(jav)))
     for r in sorok:
         print('  %s #%s %s %s' % (r['strong'], r['sorszam'], r['allapot'], r['hossz'] or r['indok']))

@@ -845,7 +845,7 @@ sor forrásszövegét a szakasztáblából veszi (a `forras_hash` fenti alapja).
 
 **Thayer `sz<n>` sorok (F132, F145; DT353).** A Thayer a #132 óta szakaszonként is fordul (`eszkozok/thayer_jelolt/forditas.py`, prompt
 `forditas/prompt_v5_1.md`); az `sz<n>` sor `forras_hash`-e a `thayer_bemenet.szakaszok()[i].hash`: a 2.34 sor `jel` + `szoveg`-e egy szóközzel, a 2.38 `javitva`
-beszúrásaival. A 13. szabály (`ellenoriz.py`) a `szotar = Thayer`, `sz<n>` sor forrásszövegét ebből veszi (az `entry_id` a Strong eredeti alakja, `G86`), és a
+beszúrásaival (a `beolvasztva` sor szövege már a sorban áll, F241-KI23.4). A 13. szabály (`ellenoriz.py`) a `szotar = Thayer`, `sz<n>` sor forrásszövegét ebből veszi (az `entry_id` a Strong eredeti alakja, `G86`), és a
 nem `elavult` `sz<n>` sorok lefedettségét a BDB-vel azonos módon ellenőrzi. A CI **E19** (`szabalyok.py`) a `lexikon_hivatkozasok.tsv` `jelentes_szam = teljes`
 sorát fedettnek veszi, ha a Strongnak (szótár + strong + entry_id) a szótár összes szakaszát lefedő, nem `elavult` (`opus` / `sonnet` / `kezi`) `sz<n>` sorai vannak
 (a szakaszkészlet a 13. szabályéval azonos forrásból, a 2.30 / 2.34 táblából); részleges lefedettség nem fed.
@@ -1517,8 +1517,10 @@ másik a `cel_id`/`cel_igehely` egyik eleme.
 
 ### 2.34 `thayer_szakaszok.tsv` — a Thayer jelölt szövegrétege, szakaszonként (F132, FELADATOK #132, DT327–b)
 
-**Generált** (`python eszkozok/thayer_jelolt/bont.py --ts <nap>`; kézzel nem szerkeszthető; azonos bemenettel és `--ts`-sel bájtra
-azonos, a `--ellenoriz` és az `eszkozok/thayer_jelolt/teszt_bont.py` ellenőrzi). Forrás (DT327 (b), felhasználó, 2026-10-25):
+**Generált, majd javítva** (`python eszkozok/thayer_jelolt/bont.py --ts <nap>`; kézzel nem szerkeszthető). F241-KI23.4 óta a
+`szoveg` mezőbe a közös beolvasztón jóváhagyott javítások (és a 2.38 beszúrásai) is bekerültek (napló:
+`naplok/BEOLVASZTAS/thayer/naplo.tsv`), ezért a tábla nem egyezik a bontó kimenetével: a `--ellenoriz` eltérést jelez, a bontó
+beolvasztott táblát nem ír felül; a nyers egyezés próbái (`eszkozok/thayer_jelolt/teszt_bont.py`) a bontó kimenetén mérnek. Forrás (DT327 (b), felhasználó, 2026-10-25):
 **a szerkezet** (bekezdéshatár, fej, útvonal) a `konkordancia/lexikonok_nyers/Thayer.lexicon`-ból (`Lexicon(Topic, Definition)`, HTML;
 a formázási réteg licence nem tisztázott, ezért innen csak szerkezet és azonosító jön, szöveg nem); **a szöveg** a
 `konkordancia/Thayer_teljes.tsv` `Teljes_szocikk`-jéből, illesztéssel (a szakasz szövege a TSV-szöveg szelete). Egy sor = a szócikk egy
@@ -1539,8 +1541,8 @@ lehet közvetlenül study-sor (CLAUDE.md 2. szabály).
 | `sorszam` | a szakasz sorszáma a szócikkben (1-től; az 1. a cím). Az F186 óta a bekezdésen belüli fej új szakaszt nyit, ezért az érintett szócikkekben a későbbi szakaszok sorszáma eltolódott (a tételes lista: `naplok/F186_jelentes.md` 9.5) |
 | `utvonal` | `<felső>/<szám>/<betű>`, a hiányzó szint `-` (pl. `-/1/-`, `II/1/a`, `A.I/2/-`); a felső szint a nagybetűs fej (`A.`, sima szöveg, csak a sorban következő betű) és a római fej (`<span class="lexheading">I.</span>`) ponttal; különleges: `cim` (a `<b>G… — …</b>` címsor; újabb címsor a fejállapotot törli), `fej` (a cím után, az első fej előtti bekezdés). Fej nélküli szakasz az előző útvonalát örökli |
 | `jel` | a szakasz elején álló fej a forrás alakjában (`1.`, `a.`, `I.`, `A.`, a bekezdésen belüli fejnél `a:` is); üres, ha nincs. **Bekezdés eleji fej** (`bont.fej_felismer`): a félkövér szám/betű, a római `lexheading`, a sorban következő nagybetű; nem fej a félkövér jelölő, amelyet „)”, „,”, „;”, „]”, kettőzött betű („bb.”) vagy „at the end)”, „above)”, „below)” követ — a forrás kereszthivatkozás közepén tört bekezdést (F186 K2, K2b; G4151 „**b.** bb.;”, G1909 „**c.**)):”, G1519 „**d.** at the end):”). F203 (N126): betűjelölőnél nem fej továbbá, ha (K2c) szám vagy felsorolt utalás („and d.”) követi, vagy az utána álló első 80 nem címke karakterben, a kettőspont előtt, a bekezdésben nem nyitott „)” áll („**d.** Br. an d. Gal., p. 194ff):”, „**b.** (aa.)),”); és (K2d) ha az első fej előtti bekezdés vége felé nyílt kerek zárójel még nyitva van, és a következő három bekezdés egyikében lezárul (zárójeles etimológia, G0536 „(from ἀπάρχομαι: **a.** … **b.** …)”). Számjelölőre a K2c (3) és a K2d nem vonatkozik (`bont.hamis_fej`). **Bekezdésen belüli fej** (F186 K1, `bont.belso_fejek`; az F132 M1 feltevése, hogy ilyen nincs, csak a félkövér fejre igaz): a kisbetű (`a.`, `a:`, `i.:`) vagy a szám (`2.`) a bekezdés belsejében, ha a sorrendben várt következő jelölő (betű: az aktuális utáni — i után k is, a Thayer a „j”-t kihagyja (K1c) — vagy `a`; szám: az aktuális utáni vagy `1`), és nem hivatkozás vagy rövidítés: betűnél utána nem áll szám, egybetűs (kis- vagy nagybetűs) rövidítés („a. d.”, „i. e.”, „d. N. T.”), „below/above/at the end”, „)”, „,”, „;”, és nem a bekezdés vége; előtte nem számjegy, „§”, „(”; az előző szó nem rövidítés vagy utalás („cf.”, „see”, „p.”, „an”, római szám …; a „Rec.” F203 óta nem kizáró, K1d); nem felsorolt utalás („1 a. and c.”); és nincs nyitott zárójelen belül (K1b: a „,” és a „to” előzmény a második kör óta nem kizáró, „applied to a. the O. T. prophets”); számnál előtte mondatzáró írásjel és szóköz, utána szóköz és szó áll, de nem római szám, és a szám előtti szó nem egybetűs rövidítés („c. 1.”, „N. 1.”). Mérés: `naplok/F186_jelentes.md` |
-| `szoveg` | a bekezdés szövege a `jel` után, a `Thayer_teljes.tsv` szövegéből (a szóközök összevonva, tab nélkül); `sikertelen` illesztésnél üres (explicit hiány). **Nyers:** a `thayer_forras_javitas.tsv` (2.38) beszúrásai nem kerülnek bele; a javított szöveg nézet (`thayer_bemenet.szakaszok`) |
-| `illesztes` | a Strong illesztési kategóriája: `egyezik` (a bekezdések szóközök nélküli szövege sorban, hézag és maradék nélkül kiadja a TSV szövegét) \| `javitassal` (így van, de csak a 2.38 `javitva` sorainak beszúrásával: a határok pontosak, a `szoveg` nyers; DT333 (2)) \| `reszleges` (nem így: a határok a difflib egyező blokkjain át vetülnek a TSV-szövegre; a szöveg közelítő) \| `sikertelen` (a TSV-ben nincs ilyen Strong) |
+| `szoveg` | a bekezdés szövege a `jel` után, a `Thayer_teljes.tsv` szövegéből (a szóközök összevonva, tab nélkül); `sikertelen` illesztésnél üres (explicit hiány). A 2.38 `beolvasztva` beszúrásai és a KI23.4 javításai benne állnak; a `javitva` beszúrás nézet (`thayer_bemenet.szakaszok`) |
+| `illesztes` | a Strong illesztési kategóriája: `egyezik` (a bekezdések szóközök nélküli szövege sorban, hézag és maradék nélkül kiadja a TSV szövegét) \| `javitassal` (így van, de csak a 2.38 `javitva`/`beolvasztva` sorainak beszúrásával: a határok pontosak; DT333 (2)) \| `reszleges` (nem így: a határok a difflib egyező blokkjain át vetülnek a TSV-szövegre; a szöveg közelítő) \| `sikertelen` (a TSV-ben nincs ilyen Strong) |
 | `forras` | `Thayer.lexicon:<Topic>#<sorszam>` (a szerkezet helye; a `#` után a szakasz sorszáma) |
 | `forras_hash` | a szakasz nyers HTML-jének SHA-256-ja, 16 jegy (az elavulás jele) |
 | `proveniencia` | `scope=<Strong> \| forras=thayer_jelolt/bont.py (fejléc) \| ts=<nap>`; a bemenetek és a kód hash-e a `# forras:` fejlécsorban (a 2.29 mintája) |
@@ -1656,8 +1658,10 @@ KIRALY-001 G0813 → G0540): a gerincszavakban előforduló jelölt 90 (az `educ
 **Generált** (`python eszkozok/thayer_jelolt/forras_javit.py --ts <nap>`; kézzel nem szerkeszthető; `--ellenoriz`; teszt:
 `eszkozok/thayer_jelolt/teszt_bont.py`, `Javitas`). A DT327 (b) szerint a Thayer-szakasz szövege a `Thayer_teljes.tsv`-ből jön; ahol a
 TSV a `Thayer.lexicon`-hoz képest egy összefüggő szövegrészt elveszít (a TSV-konverzió hibája), a hiányzó szöveg ebben a táblában áll,
-**a nyers fájlok és a szakasztábla (2.34) `szoveg` mezőjének érintése nélkül**. A bontó a táblát csak a szakaszhatárokhoz olvassa (az
-illesztés `javitassal`); a javított szöveg **nézet**: `eszkozok/thayer_jelolt/thayer_bemenet.szakaszok` (a fordítás bemenete, a
+**a nyers fájlok érintése nélkül**. A 15 sor F241-KI23.4 óta `beolvasztva`: a beszúrás a 2.34 `szoveg` mezőjében áll, a
+szakasznézet (`thayer_bemenet.szakaszok`) és a lapgen B20 nem szúrja be újra; a teljes (nyers) szócikk nézete
+(`olvaso_szerver/lekerdezesek.thayer`) és a bontó határkeresése a `javitva` és a `beolvasztva` sort is használja. A bontó (az
+illesztés `javitassal`); a `javitva` sorral javított szöveg **nézet**: `eszkozok/thayer_jelolt/thayer_bemenet.szakaszok` (a fordítás bemenete, a
 `forras_hash` alapja, a sigla-gyűjtés szövege). A hiányzó szöveg forrása a lexikon bekezdésének címkék nélküli szövege (`bont.sima`):
 sima szöveg, szerkezeti jelölés nélkül. Első két sor `# GENERÁLT` / `# forras` (a két bemenet és a kód hash-e), a harmadik a fejléc.
 Olvasás `split('\t')`. Egy sor = egy lyuk.
@@ -1669,13 +1673,13 @@ Olvasás `split('\t')`. Egy sor = egy lyuk.
 | `tsv_poz` | a beszúrás helye a `Thayer_teljes.tsv` `Teljes_szocikk` mezőjében (karakterindex: a lyuk előtti utolsó nem-szóköz karakter után) |
 | `sor_poz` | a beszúrás helye a 2.34 sorának `szoveg` mezőjében (karakterindex) — a nézet ezt használja |
 | `elotte`, `utana` | a sor `szoveg`-ének legfeljebb 20 karaktere a beszúrás előtt és után (igazolás: a nézet eltérésnél ValueError-ral megáll) |
-| `javitott_alak` | a beszúrt szöveg: a lexikonbekezdés sima szövege a lyuk előtti utolsó nem-szóköz karakter utántól a lyuk utolsó karakteréig |
+| `javitott_alak` | a beszúrt szöveg: a lexikonbekezdés sima szövege a lyuk előtti utolsó nem-szóköz karakter utántól a lyuk utolsó karakteréig; `beolvasztva` sorban a 2.34-be írt, szóközös alak (14 sorban elöl szóközzel) |
 | `hossz` | a beszúrt szöveg hossza szóközök nélkül |
-| `allapot` | `javitva` (mindhárom gépi feltétel teljesül: a lexikon és a TSV eltérése egyetlen törlés egyetlen bekezdés belsejében; a beszúrással a Strong illesztése `egyezik`; a javított sor szóközök nélkül = a lexikonbekezdés szövege) \| `jelolt_marad` (nem teljesül: nincs javítás, a bontó `reszleges`-t ír) |
+| `allapot` | `javitva` (mindhárom gépi feltétel teljesül: a lexikon és a TSV eltérése egyetlen törlés egyetlen bekezdés belsejében; a beszúrással a Strong illesztése `egyezik`; a javított sor szóközök nélkül = a lexikonbekezdés szövege) \| `beolvasztva` (a `javitva` sor, amelynek szövege a 2.34 `szoveg` mezőjébe került; a generátor `BEOLVASZTOTT` kulcsai) \| `jelolt_marad` (nem teljesül: nincs javítás, a bontó `reszleges`-t ír) |
 | `indok` | a döntés oka, magyarul |
 | `proveniencia` | `scope=<Strong> \| forras=thayer_jelolt/forras_javit.py (fejléc) \| ts=<nap>` |
 
-Kulcs: `strong` + `sorszam`. Állapot (F132.11, 2026-10-25): 15 sor, mind `javitva` (G0260, G0575, G0846, G1100, G1909, G2675, G3536,
+Kulcs: `strong` + `sorszam`. Állapot (F241-KI23.4): 15 sor, mind `beolvasztva` (F132.11, 2026-10-25: `javitva`) (G0260, G0575, G0846, G1100, G1909, G2675, G3536,
 G3563, G4151, G4404, G4405, G4406, G4407, G5132, G5567), 2 715 karakter szóközök nélkül; `jelolt_marad` 0. A `Thayer_teljes.tsv`
 változatlan.
 
@@ -2793,11 +2797,11 @@ vagy nem növekvő darabszámon, az üres `ok` / `dontes_ref` / `proveniencia` m
 
 Kézi tábla. A 4.2 szótári kártya magyar szövege (és a belőle vett glosszák, a 2.1 tábla Jelentés-cellája is) a BDB
 szakaszfordításából (`bdb_szakasz_hu.tsv`, B18) és a Thayer szakaszfordításából (`forditasok.tsv` `sz<n>` sorai, B14)
-jön. A forrás egyes helyein a digitalizálás vagy a fordítás nyers maradéka áll (feloldatlan rövidítés, „[ET]”, „,;”,
+jön. A Thayer 708 sora F241-KI23.4-ben a forrásszövegbe olvadt (`naplok/BEOLVASZTAS/thayer/naplo.tsv`): a tábla ma csak
+BDB-sorokat tart, a gerinc a B78-at csak a BDB-re alkalmazza. A forrás egyes helyein a digitalizálás vagy a fordítás nyers maradéka áll (feloldatlan rövidítés, „[ET]”, „,;”,
 betű+szám+görög tapadás, nyitva maradt zárójel, a következő szócikk átcsúszott utalója). A forrástáblák nem íródnak át
 (DT28); a javítás ennek a táblának a pontos egyezésű cseréje, amelyet a lapgenerátor a szöveg betöltésekor
-kötelezően alkalmaz (`eszkozok/lapgen/bemenet/szotar_javitas.py`, B78; a gerinc `kartya_fa` és `thayer_fa`
-függvénye), a `Jegyzek.forrasszoveg` határa előtt. A javított szöveg a forrás szövegeként idéződik tovább.
+kötelezően alkalmaz (`eszkozok/lapgen/bemenet/szotar_javitas.py`, B78; a gerinc `kartya_fa` függvénye), a `Jegyzek.forrasszoveg` határa előtt. A javított szöveg a forrás szövegeként idéződik tovább.
 
 | Oszlop | Tartalom |
 |---|---|
@@ -3694,6 +3698,27 @@ változatlan. `indulhat <szál> <task> --keret <mai heti %> [--ut] [--szabad-gb]
 `tetel`, `allapot`, `ok`, `commit`; `allapot`: `atment` / `alap_bukas` / `bukott`); kilépés 0, ha van adatsor, nincs `bukott`,
 minden `alap_bukas` sor `ok`-a nem üres és nem `-`, a `tetel` nem ismétlődik, és minden sor `commit`-ja ugyanaz a 40 hexes, a
 repóban létező hash; különben 1, okonként egy sorral. **Teszt:** `eszkozok/teszt_terv_taskok.py`, `eszkozok/teszt_terv_futtat.py`.
+
+### 2.NN `thayer_versszam_atvaltas.tsv` — a Thayer versszám-átváltásai (241 KI23.4, 2026-12-24)
+
+**Generált** (`python naplok/BEOLVASZTAS/thayer/versszam_tabla.py`, `--ellenoriz`; kézzel nem szerkeszthető). A futásidejű
+fogyasztók (a `vers_jelentes.py` és a lapgen) csak ezt a táblát olvassák, a `naplok/` alól semmit. Az első két sor
+`# GENERÁLT: …` és `# forras: …`, a harmadik a fejléc. Olvasás `split('\t')`. Licenc: projekt_adat.
+
+| Oszlop | Jelentés |
+|---|---|
+| `strong`, `sorszam` | a `thayer_vers_jelentes.tsv` kulcsa (2.35) |
+| `szakasz` | a hivatkozást tartalmazó szakasz (`thayer_szakaszok.tsv` `sorszam`) |
+| `fajta` | `szamozas` (csak a Károli-vers változik), `nincs_link` (a `karoli_vers` üres), `hamis_vers` (igazoltan hamis „:1” versszám), `hamis_filemon` (a Filemon-átkulcsolás téves eredménye); a két utóbbinál a `konyv`, `fejezet`, `vers` is javul |
+| `thayer_szam` | a mai `konyv fejezet:vers` a táblában; a `vers_jelentes.py` eltérésnél megáll |
+| `thayer_uj` | a javított szám (`hamis_vers`, `hamis_filemon`), különben üres |
+| `karoli_vers` | a beírandó Károli-vers; `nincs_link`: üres |
+| `cikk_alak` | a cikkben kiírandó alak („Zsolt 34:13 (Septuaginta-számozás: 33:13)”); a `hamis_*` sornál üres |
+| `mondatresz_ma`, `mondatresz_uj` | a B minta 25 helye: a cikkben a teljes mondatrész cserélődik; a `mondatresz_ma` a `>` jel törlése előtti alak |
+| `proveniencia` | `scope=<Strong>:<sorszám> \| forras=… \| ts=…` |
+
+**Kulcs:** `strong` + `sorszam`. Nincs benne a `nyitott` és a `valtozatlan` sor. **Teszt:**
+`eszkozok/thayer_jelolt/teszt_vers_jelentes.py`, `eszkozok/lapgen/tesztek/teszt_thayer_versszam.py`.
 
 ## 3. Integritási szabályok
 

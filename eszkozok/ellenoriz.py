@@ -929,7 +929,7 @@ def _szakasz_bemenet():
 
 
 # F145 (DT-F142d): a Thayer `sz<sorszam>` soranak forrasszovege az adat/thayer_szakaszok.tsv szakasza az
-# adat/thayer_forras_javitas.tsv `javitva` sorainak beszurasaval -- a fordito bemenete (eszkozok/thayer_jelolt/thayer_bemenet.py,
+# adat/thayer_forras_javitas.tsv `javitva` sorainak beszurasaval (a `beolvasztva` sor szovege mar a szakaszban all) -- a fordito bemenete (eszkozok/thayer_jelolt/thayer_bemenet.py,
 # a `forditas.py rogzit` altal hasznalt szoveg, ugyanazzal a hash-szamitassal), az adat_dir tablaibol.
 def _thayer_bemenet():
     import importlib.util

@@ -285,7 +285,7 @@ def proba():
     # 5. az olvasó Thayer-beszúrásai (angol), 6. a lapgen Thayer-szakasz-beszúrása
     th_en = {r['Strong_padded']: r['Teljes_szocikk'] for r in tsv('konkordancia/Thayer_teljes.tsv')}
     jav = tsv('adat/thayer_forras_javitas.tsv')
-    jav = [r for r in jav if r['allapot'] == 'javitva']
+    jav = [r for r in jav if r['allapot'] in ('javitva', 'beolvasztva')]
     jo = 0
     for st, sorok in csoportosit(jav).items():
         sz = th_en.get(st, '')
@@ -307,6 +307,11 @@ def proba():
             pass
     add('thayer_bemenet.javitott_szoveg', TB.javitott_szoveg, 'hangos', 'szakasz', len(jav_t), jo,
         'lapgen (B20); a várt a javítótábla `javitva` sorainak száma')
+    beo = TB.beolvasztva_olvas(os.path.join(GYOKER, 'adat', 'thayer_forras_javitas.tsv'))
+    add('thayer_bemenet.beolvasztva_olvas', TB.beolvasztva_olvas, 'hangos', 'szakasz', len(beo),
+        sum(r['szoveg'].count(beo[r['strong'], r['sorszam']].strip()) == 1 for r in th_sz
+            if (r['strong'], r['sorszam']) in beo),
+        'a beolvasztott beszúrás pontosan egyszer áll a szakaszban')
 
     # 7. a magyar BDB-szöveg szakaszra bontása
     keresett_h, talalt_h = set(), set()

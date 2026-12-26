@@ -1,8 +1,11 @@
 #!/usr/bin/env python
-"""Thayer száraz próba (F241-KI23.1): a lapgen olvasási útja (B78 javítósorok, majd normalizáló) a közös motorral,
+"""ARCHÍV (F241-KI23.4, 2026-12-24): a beírás előtti adatra mért száraz próba; csak a naplók (`naplok/BEOLVASZTAS/thayer/`,
+`naplok/THAYER_DONTESEK/`) importálják.
+
+Thayer száraz próba (F241-KI23.1): a lapgen olvasási útja (B78 javítósorok, majd normalizáló) a közös motorral,
 soronkénti csereként, próbamódban. Fájlt nem ír.
 
-  python eszkozok/beolvaszto/thayer_proba.py [--gyoker MAPPA]
+  python archivum/thayer_normalizalo/thayer_proba.py [--gyoker MAPPA]
 
 Mér: hány szakaszban tér el a lap szövege az olvasóétól (a nyers cellától), ebből hány nem jut a lapra; hányban egyezik a beolvasztott szöveg
 bájtra a lapéval; a többi változatlan-e; a próbanapló visszajátszása ugyanazt adja-e; a visszavonások az eredetit
@@ -19,9 +22,11 @@ if hasattr(sys.stdout, 'reconfigure'):
 if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
-ITT = os.path.dirname(os.path.abspath(__file__))
-if ITT not in sys.path:
-    sys.path.insert(0, ITT)
+_SAJAT = os.path.dirname(os.path.abspath(__file__))
+ITT = os.path.join(os.path.dirname(os.path.dirname(_SAJAT)), 'eszkozok', 'beolvaszto')
+for _p in (ITT, _SAJAT):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 import alaki_szabalyok as A  # noqa: E402
 import beolvaszt as B  # noqa: E402
 
@@ -33,7 +38,8 @@ def _lapgen(gyoker):
     ut = os.path.join(gyoker, 'eszkozok')
     if ut not in sys.path:
         sys.path.insert(0, ut)
-    from lapgen.bemenet import szotar_javitas, thayer_normalizalo
+    from lapgen.bemenet import szotar_javitas
+    import thayer_normalizalo
     return szotar_javitas, thayer_normalizalo
 
 

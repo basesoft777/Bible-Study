@@ -759,20 +759,21 @@ class Thayer(unittest.TestCase):
 
     def test_gk_n178_a_15_strong_a_javitott_forrasbol(self):
         """GK-N178: a `javitassal` illesztésű 15 Strong (a Thayer-javítótábla) minden szakaszának szövege a lapgen
-        bemenetében a közös `thayer_bemenet.szakaszok` javított szövege; legalább egy sorban a javítás látszik."""
+        bemenetében a közös `thayer_bemenet.szakaszok` javított szövege, és a beszúrás benne áll (a szakasztáblába
+        olvadt, F241-KI23.4; a futásidő nem szúr be)."""
         from thayer_jelolt import thayer_bemenet
         from lapgen.bemenet import gerinc
         szakaszok = gerinc.b20_thayer_szakaszok(self.b)
-        javitott = sorted({st for st, _sz in thayer_bemenet.javitas_olvas()})
+        self.assertEqual(thayer_bemenet.javitas_olvas(), {})
+        beolvadt = thayer_bemenet.beolvasztva_olvas()
+        javitott = sorted({st for st, _sz in beolvadt})
         self.assertEqual(len(javitott), 15)
-        elter = 0
         for st in javitott:
             vart = [x['szoveg'] for x in thayer_bemenet.szakaszok(st)]
             kapott = [' '.join(x for x in (r['jel'], r['szoveg']) if x) for r in szakaszok[st]]
             self.assertEqual(kapott, vart, st)
-            nyers = thayer_bemenet.tabla_olvas()[st]
-            elter += sum(1 for r, k in zip(nyers, szakaszok[st]) if r['szoveg'] != k['szoveg'])
-        self.assertGreater(elter, 0)
+            for sz in (sz for s, sz in beolvadt if s == st):
+                self.assertIn(beolvadt[st, sz], kapott[int(sz) - 1], '%s#%s' % (st, sz))
 
     def test_hn12_nyers_angol_thayer_nincs_a_lapon(self):
         """HN-12 (N178): a motívum görög szavainak angol Thayer-szakaszai (a forrás szövege) a látható lapon nem

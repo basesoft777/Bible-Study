@@ -504,17 +504,22 @@ def sor_szoveg(jel, s):
     return tisztit(jel_levag(jel, s.strip()))
 
 
-def javitas_beolvas(ut=JAV_UT):
-    """-> {Strong: [(tsv_poz, alak, sorszam, sor_poz)]} a javítótábla `javitva` soraiból (SEMA 2.38); {} ha a fájl nincs."""
-    ki = {}
+def javitas_sorok(ut=JAV_UT):
+    """A javítótábla (SEMA 2.38) sorai szótárként; [] ha a fájl nincs."""
     if not ut or not os.path.exists(ut):
-        return ki
+        return []
     with open(ut, encoding='utf-8', newline='') as f:
-        sorok = [x for x in f.read().split('\n') if x and not x.startswith('#')]
+        sorok = [x.rstrip('\r') for x in f.read().split('\n') if x.rstrip('\r') and not x.startswith('#')]
     fej = sorok[0].split('\t')
-    for x in sorok[1:]:
-        r = dict(zip(fej, x.split('\t')))
-        if r['allapot'] == 'javitva':
+    return [dict(zip(fej, x.split('\t'))) for x in sorok[1:]]
+
+
+def javitas_beolvas(ut=JAV_UT):
+    """-> {Strong: [(tsv_poz, alak, sorszam, sor_poz)]} a javítótábla `javitva` és `beolvasztva` soraiból (SEMA 2.38); {} ha
+    a fájl nincs. A határkeresés mindkettőt használja: a nyers TSV-ben a beszúrás mindkét állapotnál hiányzik."""
+    ki = {}
+    for r in javitas_sorok(ut):
+        if r['allapot'] in ('javitva', 'beolvasztva'):
             ki.setdefault(r['strong'], []).append((int(r['tsv_poz']), r['javitott_alak'], int(r['sorszam']), int(r['sor_poz'])))
     return ki
 
@@ -663,6 +668,11 @@ def main():
             return 1
         print('azonos: %s' % KI_UT)
         return 0
+    # F241-KI23.4: a szakasztáblába beolvasztott javításokat az újragenerálás felülírná
+    if any(r['allapot'] == 'beolvasztva' for r in javitas_sorok(JAV_UT)):
+        print('NEM írva: %s beolvasztott javításokat tartalmaz (adat/thayer_forras_javitas.tsv `beolvasztva`); az '
+              'újragenerálás felülírná őket' % KI_UT)
+        return 1
     with open(KI_UT, 'w', encoding='utf-8', newline='\n') as f:
         f.write(szoveg)
     print('írva: %s' % KI_UT)
