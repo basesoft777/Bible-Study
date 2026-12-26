@@ -468,10 +468,10 @@ class T4KeszOk(Alap):
         self.assertEqual(buk, [])
         self.assertEqual(allapot[('KI-ATLAG', 'HAMART-001')], 'KÉSZ')
 
-    def test_bukik_kesz_ok_a_teremt_lapon(self):
-        self.r.mer(ALAP_HIBAK)   # F-TART csak a TEREMT-001-en: D98, a nulla-mérce négy lapra szól
+    def test_zold_kesz_ok_csak_nem_kiadando_lapon(self):
+        self.r.mer(ALAP_HIBAK)   # F-TART csak a TEREMT-001-en: a 4. feltétel a két kiadandó lapra szól (D112)
         buk, _ = self.r.kapu(zart=['F-TART'])
-        self.assertEqual([(x[0], 'TEREMT-001' in x[3]) for x in buk], [('F4', True)])
+        self.assertEqual(buk, [])
 
     def test_zold_kesz_ok_a_merce_lapjain_kivul(self):
         self.r.ir(LH.MOTIVUMOK, motivumok_tsv(NEGY + UJ_OT[:1]))
@@ -649,7 +649,7 @@ class T8ZoldUt(Alap):
         self.r.ir('adat/be.tsv', 'id\tertek\n1\tjavitva\n')
         self.r.ir(LH.HIBAOKOK, hibaok_teljes())
         self.r.commit('javítás')
-        hibak = {'HAMART-001': ('KI-ATLAG',), 'ISTENTISZT-001': (), 'TEREMT-001': (), 'ANTROP-001': ()}   # D98
+        hibak = {'HAMART-001': ('KI-ATLAG',), 'ISTENTISZT-001': (), 'TEREMT-001': ('F-TART',), 'ANTROP-001': ('K-INDOK',)}   # D112
         self.r.mer(hibak)
         self.r.ir(LH.KIVETELEK, '\t'.join(LH.KIVETEL_OSZLOPOK) + '\n'
                   + kivetel_sor('KI-ATLAG', 'HAMART-001', 1, dontes='DT-F241kikapu', idezet='„ez a hely a lapon marad”') + '\n')
@@ -699,18 +699,18 @@ class T8ZoldUt(Alap):
 
 
 class T12NullaMerce(Alap):
-    """F241-KI26.1 (D98): a nulla-mérce négy lapja; a kiadandó lapok köre változatlan."""
+    """F241-KI26.1, D112: a nulla-mérce a két kiadandó lap; a TEREMT-001 és az ANTROP-001 mért, de nem mércelap."""
 
     def test_lapkorok(self):
         self.assertEqual(LH.LAPOK_KIADANDO, ('HAMART-001', 'ISTENTISZT-001'))
-        self.assertEqual(LH.LAPOK_MERCE, NEGY)
+        self.assertEqual(LH.LAPOK_MERCE, LH.LAPOK_KIADANDO)
 
-    def test_ki18_bukik_a_teremt_es_antrop_kesz_okan(self):
+    def test_ki18_csak_a_ket_kiadando_lap_kesz_okan_bukik(self):
         self.r.ir(LH.HIBAOKOK, hibaok_teljes())
         self.r.commit('teljes hatókör')
-        self.r.mer({'TEREMT-001': ('L11-SORREND',), 'ANTROP-001': ('L11-SORREND',)})
+        self.r.mer({l: ('L11-SORREND',) for l in NEGY})
         buk, _ = self.r.kapu(ki18=True)
-        self.assertEqual(sorted((x[0], l) for x in buk for l in NEGY if l in x[3]), [('F4', 'ANTROP-001'), ('F4', 'TEREMT-001')])
+        self.assertEqual(sorted((x[0], l) for x in buk for l in NEGY if l in x[3]), [('F4', 'HAMART-001'), ('F4', 'ISTENTISZT-001')])
 
     def test_ki18_zold_nulla_merce(self):
         self.r.ir(LH.HIBAOKOK, hibaok_teljes())
@@ -721,29 +721,25 @@ class T12NullaMerce(Alap):
     def test_ki18_bukik_a_nem_mert_merce_lapon(self):
         self.r.ir(LH.HIBAOKOK, hibaok_teljes())
         self.r.commit('teljes hatókör')
+        with self.assertRaises(ValueError):                                  # a két kiadandó lapot már a mérés sem hagyja ki
+            self.r.mer({}, kimaradt={'ISTENTISZT-001': 'most nem generálható'})
         self.r.mer({}, kimaradt={'ANTROP-001': 'most nem generálható'})
-        buk, _ = self.r.kapu(ki18=True)
-        self.assertEqual([(x[0], 'ANTROP-001' in x[3]) for x in buk], [('F4', True)])
+        self.assertEqual(self.r.kapu(ki18=True)[0], [])                      # nem mércelap: a hiánya nem F4
+        regi = LH.LAPOK_MERCE
+        self.addCleanup(setattr, LH, 'LAPOK_MERCE', regi)
+        LH.LAPOK_MERCE = regi + ('ANTROP-001',)                              # a feltétel maga él: mérce lapja mérés nélkül F4
+        self.assertEqual([(x[0], 'ANTROP-001' in x[3]) for x in self.r.kapu(ki18=True)[0]], [('F4', True)])
 
-    def test_igazolt_kivetel_a_teremt_lapon(self):
+    def test_kivetel_a_teremt_lapra_nem_allhat(self):
         self.r.mer(ALAP_HIBAK)
         self.r.ir(LH.KIVETELEK, '\t'.join(LH.KIVETEL_OSZLOPOK) + '\n' + kivetel_sor('F-TART', 'TEREMT-001', 2) + '\n')
         self.r.commit('kivétel a TEREMT-re')
-        buk, allapot = self.r.kapu(zart=['F-TART'], elonezet=self.r.lapok)
-        self.assertEqual(buk, [])
-        self.assertEqual(allapot[('F-TART', 'TEREMT-001')], 'KIVÉTEL')
-
-    def test_f9_jeloletlen_kivetel_a_teremt_lapon(self):
-        self.r.mer(ALAP_HIBAK)
-        self.r.ir(LH.KIVETELEK, '\t'.join(LH.KIVETEL_OSZLOPOK) + '\n'
-                  + kivetel_sor('F-TART', 'TEREMT-001', 2, jeloles='nincs ilyen jelölés') + '\n')
-        self.r.commit('jelöletlen kivétel')
-        self.assertEqual(feltetelek(self.r.kapu(zart=['F-TART'], elonezet=self.r.lapok)[0]), ['F9'])
+        self.assertEqual(feltetelek(self.r.kapu(zart=['F-TART'], elonezet=self.r.lapok)[0]), ['F7'])
 
     def test_f7_uzenete_mercelapot_mond_nem_kiadandot(self):
         _kiv, hibak = LH.kivetel_ertelmez('\t'.join(LH.KIVETEL_OSZLOPOK) + '\n' + kivetel_sor('F-TART', 'MENNY-001', 1) + '\n')
         uzenet = ' '.join(h[2] for h in hibak if h[0] == 'F7')
-        self.assertIn('a nulla-mérce lapjaira (%s)' % ', '.join(NEGY), uzenet)
+        self.assertIn('a nulla-mérce lapjaira (HAMART-001, ISTENTISZT-001)', uzenet)
         self.assertNotIn('kiadandó', uzenet)
 
 
@@ -768,7 +764,7 @@ class T9NemNoEsKivetel(Alap):
         self.r.ir(LH.KIVETELEK, '\t'.join(LH.KIVETEL_OSZLOPOK) + '\n' + kivetel_sor('F-TART', 'TEREMT-001', 3) + '\n')
         self.r.commit('kivétel a TEREMT-re')
         buk, _ = self.r.kapu()
-        self.assertEqual(feltetelek(buk), ['F3'])     # D98: a TEREMT-001 kivétele sémailag áll, a növekedést nem engedi
+        self.assertEqual(feltetelek(buk), ['F3', 'F7'])
 
     def test_kivetel_nem_nulla(self):
         self.r.mer(ALAP_HIBAK)
