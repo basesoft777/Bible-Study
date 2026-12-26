@@ -1,0 +1,276 @@
+# GENERÁLT: lsj_vak_minta.py osszesit | scope=az LSJ-cserék vak mintája (mag 2303) | forras=független ítélők (Opus) ítéletei, manual | ts=2026-12-23
+tetel	csoport	strong	perseus_itelet	masik_fajta	masik_itelet	megjegyzes
+T246	dontes_pontos	G0111	sajat	modul	mas	B: ἄθεμις, rokon, de külön szócikkű szó
+T149	dontes_pontos	G0124	sajat	modul	mas	A: az αἰγυπιός (keselyű) szócikke
+T236	dontes_pontos	G0234	sajat	modul	mas	B: az ἀλισγέω ige szócikke, a főnévnek saját címszava van
+T012	dontes_pontos	G0321	sajat	modul	vegyes	B: az ἀνάγω eleje után az ἄξιος szócikkének szövege tapad hozzá
+T034	dontes_pontos	G0519	sajat	modul	mas	A: a szöveg az ἄγχω alapige szócikke; az ἀπάγχω az LSJ-ben önálló címszó
+T183	dontes_pontos	G0611	sajat	modul	mas	A: a fejsor után a κρίνω alapige szócikke; az ἀποκρίνω-nak saját szócikke van
+T226	dontes_pontos	G0631	sajat	modul	mas	B: a μάσσω alapige szócikke; az ἀπομάσσω az LSJ-ben önálló címszó
+T164	dontes_pontos	G0633	sajat	modul	sajat	
+T229	dontes_pontos	G0683	sajat	modul	mas	B: az ὠθέω alapige szócikke; az ἀπωθέω az LSJ-ben önálló címszó
+T112	dontes_pontos	G0722	sajat	modul	vegyes	B: az ἀροτριόω és az ἀρόω szócikke is hozzátapadt
+T206	dontes_pontos	G0838	sajat	modul	vegyes	B: a jó címszó alatt a γάρ kötőszó szócikkének szövege áll
+T073	dontes_pontos	G0894	sajat	modul	sajat	
+T196	dontes_pontos	G0948	sajat	modul	mas	B: βδέω szócikke
+T171	dontes_pontos	G0976	sajat	modul	sajat	
+T077	dontes_pontos	G0998	sajat	modul	mas	A: a θέω (fut) ige szócikke
+T106	dontes_pontos	G1031	sajat	modul	vegyes	B: a jó szöveg elé a βρυχός (= βρύκος) idegen szócikke tapadt
+T243	dontes_pontos	G1143	sajat	modul	mas	B: csak a címszó δάκνω, a teljes szöveg a δίκαιος szócikkéé
+T248	dontes_pontos	G1166	sajat	modul	sajat	
+T172	dontes_pontos	G1390	vegyes	modul	vegyes	A: δόμα (A) ajándék mellett δόμα (B) és δῶμα (ház); B: δόμα (A) mellett δόμα (B) = δῶμα
+T242	dontes_pontos	G1650	vegyes	modul	vegyes	A: az ἔλεγχος (A) (gyalázat, semlegesnem) más szó, a (B) alatt pedig az ἐν elöljáró szövege áll; B: az ἔλεγχος (A) is benne van
+T006	dontes_pontos	G1865	sajat	modul	mas	A: a fejsor után az ἀθροίζω szócikke áll; az ἐπαθροίζομαι-nak saját szócikke van
+T057	dontes_pontos	G1888	sajat	modul	mas	A: a tétel mindkét alakjának (αὐτόφωρος, ἐπαυτόφωρος) saját szócikke; B: a fejsor után a φώρ „tolvaj” szócikke
+T035	dontes_pontos	G1946	sajat	modul	mas	B: az ἐπίκουρος (segítő) közszó szócikke
+T162	dontes_pontos	G2016	sajat	modul	sajat	
+T237	dontes_pontos	G2041	sajat	modul	sajat	
+T270	dontes_pontos	G2046	sajat	modul	mas	B: ἐρέω (A) „kérdez”, azonos alakú, de más ige
+T133	dontes_pontos	G2276	sajat	modul	mas	B: ἦκα határozó (kissé) szócikke
+T127	dontes_pontos	G2402	sajat	modul	mas	A: ἶδος szócikke, más szó
+T027	dontes_pontos	G2406	sajat	modul	mas	B: ἱερατεία, rokon, de más főnév
+T116	dontes_pontos	G2438	sajat	modul	sajat	
+T118	dontes_pontos	G2442	sajat	modul	mas	B: ἵμερος (vágy) főnév szócikke
+T205	dontes_pontos	G2792	sajat	modul	sajat	
+T113	dontes_pontos	G2865	sajat	modul	sajat	
+T193	dontes_pontos	G2908	sajat	modul	mas	A: κρεισσονεύω, származékige
+T100	dontes_pontos	G2910	sajat	modul	sajat	
+T093	dontes_pontos	G3041	sajat	modul	mas	A: λιμήν „kikötő”, más szó
+T181	dontes_pontos	G3134	sajat	modul	sajat	
+T187	dontes_pontos	G3359	sajat	modul	mas	B: ὤψ (szem, arc) szócikke
+T192	dontes_pontos	G3396	sajat	modul	sajat	
+T079	dontes_pontos	G3491	sajat	modul	sajat	
+T145	dontes_pontos	G3501	sajat	modul	sajat	
+T152	dontes_pontos	G3555	sajat	modul	sajat	B: a 2. szócikk csak utalósor, amely a szót is a νεοσσ- alakhoz küldi
+T146	dontes_pontos	G3627	sajat	modul	mas	A: az οἶκτος főnév szócikke
+T046	dontes_pontos	G3778	sajat	modul	sajat	
+T274	dontes_pontos	G3837	sajat	modul	mas	A: πανταχόθεν (mindenfelől), más határozó
+T068	dontes_pontos	G4072	sajat	modul	sajat	
+T088	dontes_pontos	G4418	sajat	modul	sajat	
+T134	dontes_pontos	G4500	sajat	modul	mas	B: a ῥοῖζος főnév szócikke; az LSJ a szót a ῥοιζηδά alatt hozza
+T263	dontes_pontos	G4511	sajat	modul	mas	B: ῥύτις szócikke
+T102	dontes_pontos	G4556	sajat	modul	sajat	A: csonk, a σάρδιον szócikkének záró része (a kő későbbi névváltozatai: σάρδιος, σάρδινος λίθος), a főrész hiányzik
+T230	dontes_pontos	G4833	sajat	modul	mas	A: a συμμορφίζομαι külön ige szócikke
+T048	dontes_pontos	G5315	sajat	modul	mas	B: φάγων „falánk” / φαγών „állkapocs”, más szó
+T050	dontes_pontos	G5380	sajat	modul	mas	B: a νεῖκος főnév szócikke
+T007	dontes_pontos	G5575	sajat	modul	mas	A: ψευδομάρτυρα / ψευδομαρτυρία (hamis tanúság), nem a tanú
+T224	dontes_szulo	G0089	szulo	modul	szulo	A és B: az ἀδιάλειπτος melléknév szócikke, a szó ennek határozója
+T264	dontes_szulo	G0149	szulo	modul	szulo	Mindkettő az αἰσχρός melléknév szócikke, amelynek az αἰσχρόν a semlegesnemű alakja
+T042	dontes_szulo	G0209	szulo	modul	szulo	Mindkettő az ἀκώλυτος melléknév szócikke, amely a határozót is tárgyalja
+T257	dontes_szulo	G0211	sajat	modul	mas	A: az ἀλαβαστρών (alabástrombánya) szócikke
+T204	dontes_szulo	G0664	szulo	modul	mas	A: a fejsor után a τέμνω ige szócikke; B: az ἀπότομος melléknév, a határozó alapszava
+T139	dontes_szulo	G1171	szulo	modul	mas	A: δεινός melléknév, a δεινῶς alapszava; B: αἰνός, más szó
+T227	dontes_szulo	G1346	szulo	modul	mas	A: δικαίωσις szócikke; B: a δίκαιος melléknév szócikke, a szó ennek határozója
+T044	dontes_szulo	G1432	szulo	modul	mas	A: a δωρεά főnév szócikke, a szó ennek határozói accusativusa; B: csak nyelvtani megjegyzés, nem szócikk
+T218	dontes_szulo	G1857	szulo	modul	szulo	A és B: az ἐξωτέρω határozó szócikke, a szó ennek végén, származékként szerepel
+T039	dontes_szulo	G2102	szulo	modul	sajat	A: εὐαρίστως, az εὐαρέστως későbbi írásmódjának utaló szócikke; B: az εὐάρεστος melléknév, a határozó alapszava
+T024	dontes_szulo	G2159	szulo	modul	mas	A: az εὔτονος melléknév, a határozó alapszava; B: a fejsor után a τείνω ige szócikke
+T103	dontes_szulo	G2436	sajat	modul	mas	A: ἱλέωσις (kiengesztelés) főnév
+T238	dontes_szulo	G2560	szulo	modul	mas	A: κάκωσις (bántalmazás) főnév; B: κακός melléknév, a κακῶς alapszava
+T176	dontes_szulo	G3081	szulo	modul	mas	A: a λυσιτέλεια főnév szócikke; B: a λυσιτελέω ige szócikke, a szó ennek ragozott (személytelen) alakja
+T059	dontes_szulo	G3122	szulo	modul	szulo	A és B: a μάλα szócikke, a szó ennek felsőfoka
+T151	dontes_szulo	G3176	szulo	modul	mas	A: μέγας, amelynek a μέγιστος a felsőfoka; B: μεγιστόσωμος, más szó
+T240	dontes_szulo	G3305	szulo	modul	sajat	A: μέντοινε = μέντοι, a szó feliratos alakváltozatának utaló szócikke (határeset); B: a μέν, amely alatt az LSJ a μέντοι-t tárgyalja (v. μέν B. II.4)
+T080	dontes_szulo	G3644	szulo	modul	szulo	A és B: az ὀλοθρεύω ige szócikke, a szó ennek alcikkeként szerepel
+T092	dontes_szulo	G3668	szulo	modul	mas	A: az ὅμοιος melléknév szócikke, a szó ennek határozója; B: ὁμοίωσις szócikke
+T117	dontes_szulo	G3743	szulo	modul	mas	A: ὁσίωσις főnév, más szó; B: az ὅσιος melléknév, a határozó alapszava
+T223	dontes_szulo	G4057	szulo	modul	mas	A: περισσός melléknév, a περισσῶς alapszava; B: περίσσωσις / περίσσωμα főnevek
+T037	dontes_szulo	G4139	szulo	modul	mas	A: πέλας szócikke, más szó; B: πλησίος melléknév, ez alatt áll a πλησίον határozó
+T125	dontes_szulo	G4245	szulo	modul	szulo	A és B: a πρέσβυς szócikke, a szó ennek középfoka
+T260	dontes_szulo	G5320	szulo	modul	mas	A: a φανερός melléknév szócikke, a szó ennek határozója; B: φανέρωσις szócikke
+T156	ep_elteres	G0015	sajat	modul	sajat	
+T062	ep_elteres	G0017	sajat	modul	sajat	
+T074	ep_elteres	G0112	vegyes	modul	mas	A: az ἄθεος (B) (látás nélküli) más szó; B: csak ez a más jelentésű ἄθεος (B)
+T207	ep_elteres	G0180	sajat	modul	sajat	
+T258	ep_elteres	G0200	sajat	modul	mas	A: ἄκρις „hegycsúcs”, más szó
+T194	ep_elteres	G0287	sajat	modul	sajat	
+T177	ep_elteres	G0326	sajat	modul	sajat	
+T051	ep_elteres	G0358	sajat	modul	sajat	
+T071	ep_elteres	G0548	vegyes	modul	sajat	B: az ἄπειμι (B) (εἶμι, elmegy) más szó
+T036	ep_elteres	G0549	vegyes	modul	sajat	B: az ἄπειμι (A) „távol van” (εἰμί) is benne van a „megy” jelentésű (B) mellett
+T083	ep_elteres	G0942	vegyes	modul	sajat	A: a βάτος (B) hal és a (C) mérték más szó
+T108	ep_elteres	G0943	vegyes	modul	sajat	B: a mértékegység (C) mellett a βάτος (A) „csipkebokor” és (B) „rája” szócikke is
+T104	ep_elteres	G1023	vegyes	modul	sajat	B: a βραχύς középfoka (βραχίων) más szó
+T271	ep_elteres	G1140	sajat	modul	sajat	
+T004	ep_elteres	G1210	vegyes	modul	sajat	A: a δέω (A) „köt” mellett a δέω (B) „hiányzik” és a (C) is benne van
+T091	ep_elteres	G1212	sajat	modul	mas	A: Δῆλος, a sziget neve
+T047	ep_elteres	G1352	sajat	modul	mas	B: a Διο- (Zeusz) összetételi előtag szócikke
+T190	ep_elteres	G1388	vegyes	modul	sajat	B: a δόλος (B) = πάσσαλος (cövek) más szó
+T087	ep_elteres	G1404	sajat	modul	sajat	
+T011	ep_elteres	G1436	vegyes	modul	sajat	A: az indulatszó mellett az εἰμί imperfectuma és utalósorok is benne vannak
+T210	ep_elteres	G1487	sajat	modul	sajat	B: a második szócikk (εἰ δ' οὖν) csak visszautalás ugyanerre az εἰ szócikkre, nem idegen szó
+T273	ep_elteres	G1502	vegyes	modul	sajat	B: az „enged” jelentésű ige mellett az *εἴκω „hasonlít” (ἔοικα) szócikke is
+T209	ep_elteres	G1503	vegyes	modul	sajat	A: az εἴκω (enged, hátrál) más szó
+T215	ep_elteres	G1582	sajat	modul	sajat	A: az ἐκκρέμαμαι a szó mediális-passzív szótári alakja
+T014	ep_elteres	G1600	sajat	modul	szulo	A: az ἐκπετάννυμι alapige szócikke, az ἐκπετάζω külön címszó
+T195	ep_elteres	G1622	sajat	modul	mas	A: ἑκτός (ἔχω) melléknév, más szó
+T110	ep_elteres	G1702	sajat	modul	sajat	
+T216	ep_elteres	G1906	sajat	modul	sajat	
+T174	ep_elteres	G1909	sajat	modul	mas	B: az ἐπαλείφω ige szócikkének szövege, nem az elöljáróé
+T249	ep_elteres	G2015	vegyes	modul	sajat	B: a nőnemű főnév mellett az ἐπιφάνεια, τά (áldozatok) külön szócikke is
+T111	ep_elteres	G2029	sajat	modul	sajat	
+T065	ep_elteres	G2036	sajat	modul	mas	A: a Nikandrosz-féle ἔπω jelen idő külön címszava, az εἶπον nem itt tárgyalt
+T033	ep_elteres	G2228	vegyes	modul	sajat	A: a kötőszó mellett az ἤ (B) felkiáltás és az ἤ (C) ciprusi/krétai szó szócikke is
+T075	ep_elteres	G2229	vegyes	modul	sajat	B: a határozó mellett az ἦ = ἔφη (ἠμί), ἦ = ἦν (εἰμί) és az ᾖτε (εἶμι) szócikkei is
+T200	ep_elteres	G2235	vegyes	modul	sajat	B: az οἶδα alakjának (ἤδη) és a ἡδύς fokainak utalósorai tapadnak hozzá
+T003	ep_elteres	G2396	vegyes	modul	mas	A: ἰδέ „és” kötőszó, más szó; B: a jó ἴδε (A) felszólító alak mellett az ἴδε (B) „látta” külön szócikke is (ugyanazon ige más alakja, határeset)
+T266	ep_elteres	G2447	vegyes	modul	vegyes	A és B: az ἰός (A) (nyíl) más szó, A-ban az ἰός (egy) is
+T095	ep_elteres	G2532	vegyes	modul	sajat	B: a καί mellett a καί νύ, καί ῥα, καί τοι külön címszava is benne van
+T076	ep_elteres	G2558	sajat	modul	sajat	
+T031	ep_elteres	G2570	sajat	modul	mas	A: κάλως (kötél)
+T197	ep_elteres	G2821	vegyes	modul	sajat	B: a κλείω tövű κλῆσις (bezárás) más szó
+T158	ep_elteres	G3071	sajat	modul	sajat	
+T138	ep_elteres	G3316	sajat	modul	sajat	
+T054	ep_elteres	G3321	sajat	modul	sajat	
+T053	ep_elteres	G3361	vegyes	modul	sajat	B: a μή mellett a μή κοτε és a μή που külön címszava is benne van
+T015	ep_elteres	G3375	vegyes	modul	sajat	A: a partikula mellett a μήν „hónap” / Μήν istenség szócikke is
+T072	ep_elteres	G3376	vegyes	modul	mas	A: a μήν partikula, nem a „hónap”; B: a partikula szócikke és a μήν, ὁ (v. μείς) / Μήν istenség együtt
+T107	ep_elteres	G3387	sajat	modul	mas	B: a μῆτις (bölcsesség) szócikke
+T256	ep_elteres	G3457	sajat	modul	sajat	
+T222	ep_elteres	G3462	sajat	modul	sajat	
+T128	ep_elteres	G3485	vegyes	modul	sajat	A: a ναῦς genitivusa (ναός) és a Νᾶος utalás más szó
+T135	ep_elteres	G3529	vegyes	modul	sajat	A: a νίκη után a φιλόνικος/φιλονικία szócikkének töredéke tapad hozzá
+T150	ep_elteres	G3568	sajat	modul	sajat	B: a második szócikk a νῦν δή, ugyanennek a szónak az erősített alakja, nem idegen szó
+T025	ep_elteres	G3598	sajat	modul	mas	B: ὀδός = οὐδός (küszöb), más szó
+T214	ep_elteres	G3634	sajat	modul	mas	B: οἶος (egyedüli), más szó
+T251	ep_elteres	G3691	vegyes	modul	mas	A: az ὀξύς, ἡ (sóska) növénynév szócikke; B: a növénynév és a melléknév együtt
+T173	ep_elteres	G3704	vegyes	modul	sajat	A: az ὅπως mellett az ὅπως δή, οὖν, περ, ποτέ külön címszava is benne van
+T097	ep_elteres	G3739	vegyes	modul	sajat	B: a vonatkozó ὅς mellett a birtokos ὅς (övé) is benne van
+T153	ep_elteres	G3753	vegyes	modul	sajat	B: a kötőszó mellett az ὅτε mint az ὅστε névmás alakja is
+T023	ep_elteres	G3756	vegyes	modul	sajat	A: az οὐ mellett külön címszavak (οὐ γάρ, οὐ δή, οὐ μήν, οὐ πώποτε stb.) tapadnak hozzá
+T063	ep_elteres	G3757	vegyes	modul	sajat	A: a határozó mellett az οὗ, οἷ, ἕ személyes névmás szócikke is
+T211	ep_elteres	G3761	vegyes	modul	sajat	A: az οὐδέ mellé az οὐδέ πῃ és az οὐδέ πω külön szócikke tapadt
+T115	ep_elteres	G3798	sajat	modul	szulo	B: ὄψιος melléknév, amelynek az ὀψία a nőnemű alakja
+T155	ep_elteres	G3823	vegyes	modul	sajat	A: a πάλη (B) (finom liszt, por) más szó
+T121	ep_elteres	G3918	vegyes	modul	sajat	A: a πάρειμι (εἰμί) mellett a πάρειμι (εἶμι, elhalad) is benne van
+T086	ep_elteres	G3932	mas	modul	sajat	A: a παρθένεια, τά (leánykari énekek) szócikke
+T002	ep_elteres	G3956	vegyes	modul	sajat	B: a πᾶς (B) = παῖς és a (C) = πατήρ más szó
+T170	ep_elteres	G3966	sajat	modul	sajat	
+T022	ep_elteres	G4149	sajat	modul	sajat	B: a 2. szócikk ugyanennek a szónak a semlegesnemű változata, nem más szó
+T140	ep_elteres	G4371	vegyes	modul	vegyes	A és B: a προσφάγιον (B) (előzetes áldozat) más szó
+T020	ep_elteres	G4664	sajat	modul	sajat	
+T253	ep_elteres	G4712	mas	modul	sajat	B: στάδιος melléknév (szilárdan álló), más jelentésű szó
+T026	ep_elteres	G4723	vegyes	modul	szulo	A: a hajóorr-jelentésű στεῖρα (A) is benne van; B: a στεῖρος melléknév szócikke, ennek nőnemű alakja a szó
+T040	ep_elteres	G4895	vegyes	modul	sajat	A: a σύνειμι (εἰμί) mellett a σύνειμι (εἶμι, összejön) is benne van
+T217	ep_elteres	G4896	vegyes	modul	mas	A: σύνειμι (εἰμί, együtt van), nem az „összegyűlik” jelentésű; B: mindkét σύνειμι benne van
+T131	ep_elteres	G4938	sajat	modul	sajat	
+T082	ep_elteres	G5023	sajat	modul	mas	B: nem LSJ-szócikk, csak egysoros alaktani utalás Strong-számra
+T221	ep_elteres	G5164	vegyes	modul	sajat	A: a τροχός, όν (futó, kerek) melléknév külön szócikke is benne van
+T185	ep_elteres	G5322	vegyes	modul	mas	A: a fáklya mellett a φανός (fényes) melléknév is benne van; B: csak a fényes jelentésű melléknév
+T186	ep_elteres	G5333	sajat	modul	mas	A: φαρμακός „bűnbak”, más jelentésű, külön szócikk
+T244	ep_elteres	G5441	vegyes	modul	mas	A: a φυλακτήριος szövegéhez a φυλάκτης szócikke tapadt; B: φύλαξ, más szó
+T254	ep_elteres	G5448	vegyes	modul	sajat	B: a φύσις tövű φυσιόω más szó
+T188	ep_elteres	G5450	vegyes	modul	sajat	B: a φύσις tövű φυσίωσις (természetes hajlam) más szó
+T067	ep_elteres	G5530	vegyes	modul	sajat	A: a χράομαι saját utaló szócikke a χράω (B) C-re; B: a χράω (A) „megtámad” más szó, mellette a (B)
+T109	ep_elteres	G5566	vegyes	modul	sajat	A: a χῶρος „hely” más szó, mellette az északnyugati szél
+T168	ep_elteres	G5599	vegyes	modul	sajat	B: az ὦ mellett az ὦ τᾶν utaló szócikke is, amely a τᾶν szóhoz tartozik (egysoros, határeset)
+T157	ep_kezi	G0103	vegyes	modul	vegyes	A és B: az ᾄδω utaló szócikke után az ἀδῶ (= ἀρέσκω, Hsch.) idegen szócikke áll
+T191	ep_kezi	G0108	mas	modul	mas	A és B: az ἄζωτος = ἄζωστος melléknév, nem a helynév
+T203	ep_kezi	G0587	sajat	modul	sajat	
+T154	ep_kezi	G0612	sajat	modul	sajat	
+T030	ep_kezi	G0902	sajat	modul	sajat	
+T144	ep_kezi	G1048	mas	modul	mas	Mindkettő a γάζα „kincs” köznév (perzsa jövevényszó), nem Gáza városneve
+T261	ep_kezi	G1498	vegyes	modul	vegyes	A: az εἵην (ἵημι) utaló szócikke, amely az εἴην-t (εἰμί) csak elhatárolásként adja meg; B: ugyanez az εἵην-szócikk és utána az εἰμί, az alapszó szócikke (határeset)
+T126	ep_kezi	G2092	sajat	modul	sajat	
+T142	ep_kezi	G2400	sajat	modul	sajat	
+T234	ep_kezi	G2926	sajat	modul	sajat	
+T010	ep_kezi	G3097	sajat	modul	sajat	
+T136	ep_kezi	G3113	sajat	modul	sajat	
+T219	ep_kezi	G3771	sajat	modul	sajat	
+T225	ep_kezi	G4465	sajat	modul	sajat	
+T055	ep_kezi	G4950	sajat	modul	sajat	
+T160	ep_kezi	G5522	sajat	modul	vegyes	A: a χοῦς (A) űrmérték szócikke is benne van; B: utaló szócikk a χοῦς (A)-ra és (B)-re
+T084	ep_kezi	G5573	sajat	modul	sajat	
+T032	gepi	G0153	sajat	csali	mas	A: αἰσχρότης szócikke
+T189	gepi	G0293	sajat	csali	mas	A: ἀμύνω, más szó
+T013	gepi	G0365	sajat	csali	mas	B: ἀναμιμνήσκω (emlékeztet)
+T141	gepi	G0394	sajat	csali	mas	A: ἀνατρέφω, más ige
+T081	gepi	G0407	sajat	csali	mas	B: ἀνδροφόνος, más szó
+T094	gepi	G0416	sajat	csali	mas	A: ἀνεκλάλητος (kimondhatatlan)
+T060	gepi	G0471	sajat	csali	mas	A: ἀνταπόδομα, más szó
+T049	gepi	G0475	sajat	csali	mas	A: ἀντίθεσις főnév
+T058	gepi	G0498	sajat	csali	mas	A: ἀντλέω (merít)
+T064	gepi	G0499	sajat	csali	mas	A: ἀντιπίπτω (ellenáll)
+T078	gepi	G0542	sajat	csali	mas	A: ἀπάτωρ, más szó
+T114	gepi	G0922	sajat	csali	mas	B: a βαρέω ige szócikke, nem a főnévé
+T148	gepi	G0925	sajat	csali	mas	A: βασανίζω (vizsgál, kínoz)
+T167	gepi	G0992	sajat	csali	mas	B: βλασφημία szócikke
+T250	gepi	G1256	sajat	csali	mas	A: διαλαλέω (megbeszél)
+T132	gepi	G1288	sajat	csali	mas	A: διασκορπίζω, más ige
+T101	gepi	G1316	sajat	csali	mas	B: διδασκαλία szócikke
+T262	gepi	G1339	sajat	csali	mas	A: δικαιοσύνη (igazságosság)
+T056	gepi	G1452	sajat	csali	mas	B: ἐγκάθετος szócikke
+T184	gepi	G1607	sajat	csali	mas	A: ἐκπλήσσω (megdöbbent)
+T268	gepi	G1736	sajat	csali	mas	B: ἕνδεκα (tizenegy)
+T228	gepi	G1773	sajat	csali	mas	B: ἔννομος, más szó
+T232	gepi	G1797	sajat	csali	mas	B: ἐντυγχάνω (találkozik)
+T241	gepi	G1843	sajat	csali	mas	A: ἔξοδος (kijövetel)
+T213	gepi	G1853	sajat	csali	mas	A: ἔξωθεν, más szó
+T159	gepi	G1879	sajat	csali	mas	A: ἐπανέρχομαι, más ige
+T163	gepi	G1902	sajat	csali	mas	A: ἐπενδύτης (felsőruha) főnév
+T143	gepi	G1949	sajat	csali	mas	A: ἐπικατάρατος szócikke
+T201	gepi	G1951	sajat	csali	mas	B: ἐπίλυσις, más szó
+T019	gepi	G2181	sajat	csali	mas	B: ἐφικνέομαι (elér)
+T247	gepi	G2238	sajat	csali	mas	B: ἡγέομαι (vezet)
+T105	gepi	G2369	sajat	csali	mas	B: θύελλα, más szó
+T233	gepi	G2504	sajat	csali	mas	A: az ἰῶτα szócikke
+T165	gepi	G2834	sajat	csali	mas	B: κνήθω „vakar”, más szó
+T123	gepi	G3062	sajat	csali	mas	B: λοιμός „járvány”, más szó
+T119	gepi	G3175	sajat	csali	mas	B: μεθερμηνεύω szócikke
+T005	gepi	G3881	sajat	csali	mas	B: παρακούω szócikke
+T175	gepi	G3901	sajat	csali	mas	B: παρασκευή (előkészület)
+T098	gepi	G3933	sajat	csali	mas	B: παρίστημι szócikke
+T147	gepi	G4106	sajat	csali	mas	A: πιστός, más szó
+T085	gepi	G4176	sajat	csali	mas	A: πολιτεία főnév
+T212	gepi	G4255	sajat	csali	mas	A: προάγω szócikke
+T178	gepi	G4275	sajat	csali	mas	A: προενάρχομαι (előbb elkezd)
+T120	gepi	G4287	sajat	csali	mas	A: προθυμία, más szó
+T090	gepi	G4292	sajat	csali	mas	B: πρόθυμος, más szó
+T070	gepi	G4313	sajat	csali	mas	A: προσαγορεύω (megszólít)
+T182	gepi	G4364	sajat	csali	mas	A: προσπήγνυμι szócikke
+T198	gepi	G4400	sajat	csali	mas	A: προφήτης, más szó
+T045	gepi	G4411	sajat	csali	mas	B: πρωϊνός, más szó
+T089	gepi	G4426	sajat	csali	mas	B: Πτολεμαΐς szócikke
+T269	gepi	G4668	sajat	csali	mas	B: σοί és utána következő utalósorok
+T129	gepi	G4697	sajat	csali	mas	A: σπλάγχνον főnév; az igének saját szócikke van
+T161	gepi	G4778	sajat	csali	mas	A: συγκάθημαι szócikke
+T017	gepi	G4784	sajat	csali	mas	A: συγκάμπτω szócikke
+T009	gepi	G4910	sajat	csali	mas	A: συνεφίστημι, más ige
+T239	gepi	G4934	sajat	csali	mas	B: συντρέχω szócikke
+T245	gepi	G5072	sajat	csali	mas	A: τετράπους szócikke
+T208	gepi	G5149	sajat	csali	mas	B: τριακόσιοι (háromszáz)
+T008	gepi	G5152	sajat	csali	mas	B: τριετία szócikke
+T099	gepi	G5483	sajat	csali	mas	A: χάραξ, más szó
+T001	kezi	G0314	sajat	csali	mas	B: ἀναγεννάω (újjászül), más ige
+T202	kezi	G0455	sajat	csali	mas	A: ἄνοιξις (megnyitás) főnév
+T096	kezi	G0573	sajat	csali	mas	B: ἀποβαίνω, más szó
+T235	kezi	G1097	sajat	csali	mas	A: γηράσκω (öregszik)
+T252	kezi	G1230	sajat	csali	mas	B: διαβλέπω, más ige
+T052	kezi	G1231	sajat	csali	mas	A: διαγνωρίζω (közhírré tesz)
+T180	kezi	G1362	sajat	csali	mas	B: a διπλόω ige szócikke, nem a melléknévé
+T061	kezi	G1495	sajat	csali	mas	B: εἰδωλολάτρης (bálványimádó), a személy neve
+T066	kezi	G1744	sajat	csali	mas	A: ἔνδυσις főnév, saját szócikkel bíró másik szó
+T018	kezi	G1766	sajat	csali	mas	A: ἐννέα „kilenc”, az alapszámnév; a sorszámnévnek saját szócikke van (ἔνατος)
+T267	kezi	G1805	sajat	csali	mas	B: ἐξάγω, más ige
+T272	kezi	G1842	sajat	csali	mas	A: ἐξορκιστής szócikke
+T124	kezi	G1920	sajat	csali	mas	B: ἐπιγαμβρεύω (sógorságba lép)
+T122	kezi	G1921	sajat	csali	mas	A: ἐπιγραφή szócikke
+T166	kezi	G2292	sajat	csali	mas	A: θαῦμα (csoda)
+T169	kezi	G2607	sajat	csali	mas	B: καταγγέλλω (hirdet)
+T259	kezi	G2909	sajat	csali	mas	A: Κρής (krétai)
+T016	kezi	G3338	sajat	csali	mas	B: μετάνοια főnév, önálló más szó
+T069	kezi	G3587	sajat	csali	mas	A: ξηρός „száraz”, más szó
+T231	kezi	G3830	sajat	csali	mas	A: πανήγυρις, más szó
+T038	kezi	G3854	sajat	csali	mas	B: παραβολή szócikke
+T043	kezi	G4132	sajat	csali	mas	A: πλήν (kivéve)
+T029	kezi	G4266	sajat	csali	mas	B: προγράφω szócikke
+T130	kezi	G4267	sajat	csali	mas	A: προβιβάζω (előre visz)
+T137	kezi	G4326	sajat	csali	mas	B: προσδοκία szócikke
+T265	kezi	G4483	sajat	csali	mas	A: ῥῆμα (szó) főnév
+T199	kezi	G4800	sajat	csali	mas	A: συζητέω (vitatkozik)
+T179	kezi	G4808	sajat	csali	mas	B: συζητητής szócikke
+T041	kezi	G4836	sajat	csali	mas	B: συμπαθής szócikke
+T220	kezi	G4874	sajat	csali	mas	A: συναλίζω (összegyűjt)
+T021	kezi	G5101	sajat	csali	mas	A: τιμωρία, más szó
+T028	kezi	G5379	sajat	csali	mas	A: φιλοξενία (vendégszeretet)
+T255	kezi	G5493	sajat	modul	mas	A: a fejsor után a χειμών „tél” szócikke
