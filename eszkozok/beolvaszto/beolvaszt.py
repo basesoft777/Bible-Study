@@ -54,6 +54,9 @@ if ITT not in sys.path:
 import alaki_szabalyok as ALAKI  # noqa: E402
 import atemelt as ATEMELT  # noqa: E402
 import atemelt_thayer as THAYER  # noqa: E402
+if os.path.dirname(ITT) not in sys.path:
+    sys.path.append(os.path.dirname(ITT))
+import bdb_folytatas as FOLYTATAS  # noqa: E402
 
 GYOKER = os.path.dirname(os.path.dirname(ITT))
 JEGYZEK_UT = 'eszkozok/beolvaszto/tanuk.tsv'
@@ -343,9 +346,53 @@ def elso_elteres(vart, kapott):
     return 'a sorok száma eltér'
 
 
+def jeloszlop_nezet(vart, kapott, nevek):
+    """A `kapott` a naplón kívüli jeloszlop (`ATEMELT.JELOSZLOP`) nélkül, ha a `vart`-ban még nincs; ha van, a cellái a `vart`
+    értékét kapják (a jel változását napló nem hordozza). Hiba, ha az oszlop nem az utolsó, vagy az értéke nem megengedett."""
+    erintett = {rel for rel in set(nevek) & set(ATEMELT.JELOSZLOP) if ATEMELT.JELOSZLOP[rel][0] in kapott.tabla(rel).oszlop}
+    if not erintett:
+        return kapott
+
+    def olvas(rel):
+        k = kapott.tabla(rel)
+        if rel not in erintett:
+            return k.bajtok()
+        nev, ertekek = ATEMELT.JELOSZLOP[rel]
+        if k.fej[-1] != nev or k.fej.count(nev) != 1:
+            raise Hiba('%s: a `%s` csak a tábla utolsó oszlopa lehet' % (rel, nev))
+        v, sorok = vart.tabla(rel), list(k.sorok)
+        megvan = nev in v.oszlop
+        for i in [k.fej_i] + list(k.adat_sorok()):
+            m = k._cellak(i)
+            if len(m) != len(k.fej):
+                raise Hiba('%s: a(z) %d. sorban %d mező áll (%d kell)' % (rel, i + 1, len(m), len(k.fej)))
+            if i != k.fej_i and m[-1] not in ertekek:
+                raise Hiba('%s: a(z) %d. sor `%s` értéke nem megengedett: %r (lehet: üres, %s)'
+                           % (rel, i + 1, nev, m[-1], ', '.join(x for x in ertekek if x)))
+            if not megvan:
+                m = m[:-1]
+            elif v.fej_i < i < len(v.sorok) and v.sorok[i].rstrip('\r'):
+                m[-1] = v.cella(i, nev)
+            sorok[i] = '\t'.join(m) + ('\r' if sorok[i].endswith('\r') else '')
+        return '\n'.join(sorok).encode('utf-8')
+    return Tablak(kapott.gyoker, olvas)
+
+
+def folytatas_hibak(gyoker, nevek):
+    """A K1 kapu (`eszkozok/bdb_folytatas.py`) hibái a munkafa szakasztábláján: az utómérés kötelező része."""
+    ki = []
+    for rel in sorted(set(nevek) & set(ATEMELT.JELOSZLOP)):
+        t = Tablak(gyoker).tabla(rel)
+        sorok = [dict(zip(t.fej, t._cellak(i))) for i in t.adat_sorok()]
+        ki += ['K1 %s: %s' % (rel, x) for x in FOLYTATAS.tabla_hibak(sorok, FOLYTATAS.lista_olvas(gyoker))]
+    return ki
+
+
 def sema_nezet(vart, kapott, nevek):
     """A `kapott` táblái a `vart` sémájában: csak a rögzített átemelt napló fejlécében kért, név szerint engedett új oszlop
-    marad ki, és csak az engedett tábla eleji `#` sorok (azonos darabszámmal) nem számítanak. Engedély nélkül a `kapott`."""
+    marad ki, és csak az engedett tábla eleji `#` sorok (azonos darabszámmal) nem számítanak. Engedély nélkül a `kapott`.
+    A naplón kívüli jeloszlop engedélytől függetlenül, előbb marad ki (`jeloszlop_nezet`)."""
+    kapott = jeloszlop_nezet(vart, kapott, nevek)
     r = rogzitett(kapott.gyoker) if set(nevek) & set(ATEMELT.UJ_OSZLOPOK) else None
     if r is None or r.hiba or not (r.uj_oszlopok or r.fejsorok):
         return kapott
@@ -1935,6 +1982,8 @@ def csere_ellenoriz(r, nev):
     if not _PROV_RX.match(r['proveniencia']):
         raise Hiba('%s: a `proveniencia` `manual` vagy `scope=…` legyen' % hely)
     tabla_csalad(r['tabla'], r['kulcs'])
+    if r['mezo'] == ATEMELT.JELOSZLOP.get(r['tabla'], (None,))[0]:
+        raise Hiba('%s: a `%s` naplón kívüli jeloszlop, cserével nem írható' % (hely, r['mezo']))
     kulcs_bont(r['kulcs'])
     try:
         sor_hash(r)
@@ -3417,7 +3466,10 @@ def utomeres(gyoker, naplo_utak, archivum_nelkul=False):
     szamok['tiltott'] = len(tiltott)
     engedely = engedely_hibak(gyoker, jegyzek)
     szamok['engedely'] = len(engedely)
-    hibak = tiltott + engedely + hibak              # elöl: a kimenet a tiltó- és az engedélylista minden hibáját kiírja
+    folytatas = folytatas_hibak(gyoker, set(nevek).union(*(n.tablak() for n in naplok)))
+    szamok['folytatas'] = len(folytatas)
+    # elöl: a kimenet a tiltó- és az engedélylista meg a K1 kapu minden hibáját kiírja
+    hibak = tiltott + engedely + folytatas + hibak
     for x in getattr(allapot, 'allapotok', [allapot] if allapot else []):
         szel = _szel_hibak(x)
         szamok['tanu_bukott'] += len(szel)
@@ -3687,7 +3739,9 @@ def main(argv=None):
                 ', '.join(r.fejsorok) or '-'))
         if szamok['tiltott']:
             print('tiltólista-kapu: %d hiba' % szamok['tiltott'])
-        for h in hibak[:szamok['tiltott'] + szamok['engedely'] + 50]:
+        if szamok['folytatas']:
+            print('K1 kapu (`folytatas`): %d hiba' % szamok['folytatas'])
+        for h in hibak[:szamok['tiltott'] + szamok['engedely'] + szamok['folytatas'] + 50]:
             print('HIBA', h)
         kihagyva = szamok['kihagyott_idezet']
         if kihagyva:

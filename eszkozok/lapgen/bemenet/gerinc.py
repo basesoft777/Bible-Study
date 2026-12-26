@@ -15,6 +15,7 @@ a szakasz jele a szakasz kulcsából itt képződik (`Gerinc.jel`), a példahely
 """
 import re
 
+import bdb_folytatas
 import bdb_tagolas
 import szotari_glossza
 from thayer_jelolt import thayer_bemenet
@@ -739,7 +740,8 @@ def b17_bdb_szakaszok(b):
     szakaszok = {}
     for r in _sorok(b, 'B17', ('strong', 'bdb_id', 'sorszam', 'utvonal', 'jel', 'szoveg'), szakasz_ut):
         szakaszok.setdefault(r['strong'], []).append(r)
-    return szakaszok
+    # a `folytatas` jelű sor a logikai szakasza útvonalát örökli (F241-KI23.21)
+    return {s: bdb_folytatas.utvonal_oroklo(sorok) for s, sorok in szakaszok.items()}
 
 
 def b18_bdb_szakasz_hu(b):

@@ -385,6 +385,20 @@ class Egyesit(unittest.TestCase):
             ki, _stat = bont.egyesit(sajat, regi, [self._s(1, 'a uj', **{mezo: 'kezi'})])
             self.assertEqual(ki[0][mezo], 'kezi')
 
+    def test_folytatas_jelu_sor_valtozott_forrasa_utkozes(self):
+        for jel, utk in (('utalas', True), ('zarojel', True), ('', False)):
+            sajat = [self._s(1, 'a', eredet='nyers', folytatas=jel)]
+            for uj in ([self._s(1, 'a uj')], []):
+                if utk:
+                    with self.assertRaises(bont.Utkozes) as h:
+                        bont.egyesit(sajat, [self._s(1, 'a')], uj)
+                    self.assertIn('folytatas', h.exception.lista[0][2])
+                else:
+                    bont.egyesit(sajat, [self._s(1, 'a')], uj)
+            # változatlan forrásnál a jel marad, a gondozott szöveg javítása mellett is
+            sajat[0]['szoveg'] = 'a javitott'
+            self.assertEqual(bont.egyesit(sajat, [self._s(1, 'a')], [self._s(1, 'a')])[0][0]['folytatas'], jel)
+
     def test_duplikalt_kulcs_hangos(self):
         jo, ketto = [self._s(1, 'a', eredet='nyers')], [self._s(1, 'a', eredet='nyers'), self._s(1, 'b', eredet='nyers')]
         for sajat, regi, uj in ((ketto, jo, jo), (jo, ketto, jo), (jo, jo, ketto)):

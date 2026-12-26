@@ -753,8 +753,12 @@ class TablaJavitasok(unittest.TestCase):
         # „i.e. Niph`al …”, „(c. Niph`al Imperfect)”, zárójeles mondat folytatása: nem törzsfej
         self.assertEqual(V.torzs_fejek('is תישׁבנה, i.e. Niph`al תִּוָּשַׁבְנָה (compare 36:10)'), [])
         self.assertEqual(V.torzs_fejek('Infinitive absolute כָּשׁוֺל Isa 40:30 (c. Niph`al Imperfect); Participle'), [])
-        self.assertTrue(V._zarojel_folytatas('x (compare Hithpa. y', 'Qal Imperfect above) 2Kin 24:15'))
-        self.assertFalse(V._zarojel_folytatas('Perfect Lam 1:12 my pain.', 'Hithpa. Perfect'))
+        for oszlop in ({}, {'folytatas': ''}):         # az oszlop beírása előtt a régi, utána a közös szabály: ugyanaz az ítélet
+            for elozo, szoveg, vart in (('x (compare Hithpa. y', 'Qal Imperfect above) 2Kin 24:15', True),
+                                        ('Perfect Lam 1:12 my pain.', 'Hithpa. Perfect', False)):
+                sor = dict(oszlop, szoveg=szoveg, jel='', jelolo='bekezdes')
+                self.assertEqual(V._folytatas(sor, elozo, elozo), vart, (oszlop, szoveg))
+        self.assertTrue(V._folytatas({'folytatas': 'utalas', 'szoveg': 'x', 'jel': '', 'jelolo': 'bekezdes'}, 'a.', 'a.'))
 
     def test_egyes_jelentes_a_fej_soraban(self):
         # (4) „שׁוּנִי 1. proper name … Num 26:15 … 2. adjective” — az 1. jelentést a 2.30 nem bontotta ki
@@ -775,10 +779,13 @@ class TablaJavitasok(unittest.TestCase):
         # a gépi kapu: a javítások alkalmazásainak száma a teljes 2.30-on rögzített; ha a 2.30 újragenerálása megváltoztatja
         # (új szerkezeti hibaosztály vagy a hibaosztály eltűnése), a teszt megáll, és a szabályokat át kell nézni
         c = {}
-        for rows in V.tabla_betolt().values():
+        tabla = V.tabla_betolt()
+        # a `folytatas` jel beírása után (F241-KI23.21) három utalásbeli törzsnév (H6302/3, H6638/5, H6962/3: „< read | Qal …”) nem fej
+        beirva = 'folytatas' in next(iter(tabla.values()))[0]
+        for rows in tabla.values():
             for k, v in V.TablaPont(rows).javitott.items():
                 c[k] = c.get(k, 0) + v
-        self.assertEqual(c, {'egyes': 130, 'osszegzo': 76, 'torzsfej': 44, 'egyenlo': 4})
+        self.assertEqual(c, {'egyes': 130, 'osszegzo': 76, 'torzsfej': 41 if beirva else 44, 'egyenlo': 4})
 
     def test_proba_sorok_a_sefaria_tanuval_egyeznek(self):
         # a N-F197a 40 soros mintájából az a 16 sor, ahol a bíráló a Sefaria pontját találta helyesnek, és az ismétlődő hibaosztályok

@@ -1,0 +1,33 @@
+# proveniencia: scope=a két tanú szerint ellentmondó 28 sor és 2 vegyes sor | forras=a PR #1525 független ellenőrzése (Claude Opus 5.6), 2. és 3. kérdés | ts=2026-12-25 | kézzel írt, nem generált
+# A szerkesztő 2026-12-25-én jóváhagyta a 28 ellentmondó sor jelölését (a kapitány továbbításában). Kérdés: „Mehet a #1524 beolvasztása, a rövidebb mondat, a 28 BDB-szakasz jelölése és az utódom indítása?” A válasza szó szerint: „Mind a 4”. Ez a F241-D62 3. pontja alóli kivétel, csak ennek a listának a 28 `folytatas` sorára; a lista zárt (darabszám és lenyomat: `folytatas_jelolt.py`).
+strong	sorszam	itelet	szoveg_hash	indok
+H2403	13	folytatas	a7039056edbdf463	„On Hosea 4:8 see ¦ **1** above In H, Lev 23:19 …”: a szám a „see” tárgya; a Sefaria: „v. **1** supr. In H”
+H0905	11	folytatas	e079d210ef97f606	„(i.e. like; compare בְּ ¦ III. 3. end) part shall it be”: a zárójelet zárja
+H1004	5	folytatas	fbeaf20772427c2d	„Amos 7:13 compare below ¦ 2 below; …”: a hivatkozás száma
+H2320	7	folytatas	8f18cc1c4ecef649	„(P; compare יום, and Isa 66:23 above ¦ 1); …”: a zárójelet zárja (a tábla nyers forrásból vett szövege alapján)
+H2878	5	folytatas	dccf16ae055ab255	„(= I. טֶבַח ¦ 1): …”: a zárójelet zárja
+H3027	32	folytatas	e3d85e5f89570ab1	„compare ¦ i. below); of animals …”: a hivatkozás betűje, utána zárójel
+H3082	5	folytatas	6180669a9fb9d0e8	„compare יְהוֺנָתָן ¦ 3)”: a sor csak ennyi
+H3117	32	folytatas	84cf03a104d2f9bb	„(compare Judg 19:2 above ¦ b.); …”: a zárójelet zárja
+H3459	3	folytatas	53997d0a4d213fd7	„of a people of ׳יִשׁ ¦ 1; — singular with article”: a név sorszáma
+H3581	15	folytatas	4b7fefcc6e4ac02e	„(Hosea 7:9 see ¦ 1. c above); = wealth”: a zárójelet zárja
+H3808	8	folytatas	cc5a50d038a390c5	„(see אשׁר ¦ 2 b) Deut 20:20”: a zárójelet zárja (a tábla nyers forrásból vett szövege alapján)
+H4100	12	folytatas	ea2bf6194a2a5581	„(compare הֲ b, מִי ¦ f c): (a) …”: a zárójelet zárja (a tábla nyers forrásból vett szövege alapján)
+H4100	16	folytatas	c0d57c6c266e1bd2	„(compare מִי אֲשֶׁר, מִי ¦ g. end): Eccl 1:9”: a zárójelet zárja (a tábla nyers forrásból vett szövege alapján)
+H4196	17	folytatas	a66519adb21767ea	„(but compare ¦ 1); Num 23:4 …”: a zárójelet zárja
+H4541	6	folytatas	d3fa7993bb5bad52	„(= ¦ 1 נֶסֶךְ; see, however, below II.)”: a zárójelben folytatódik
+H4900	8	folytatas	4bc4104a44b6adf7	„(most under ¦ 2 drawing with, i.e. wielding)”: a zárójelben folytatódik
+H5315	34	folytatas	fbbea3b8140a71ad	„[…], see ¦ 6); …”: a zárójelet zárja
+H5973	13	folytatas	1f8f1d5c3fb580f5	„(compare אֵת ¦ 2). By a person …”: a zárójelet zárja; utána új mondat, azonos pontban
+H6213	7	folytatas	78cf083954018e34	„(see יסף ¦ Hiph`il 1.). (3) do something for one”: egy (1)–(7) felsorolás közepe
+H6403	11	folytatas	5824bad9dc81d105	„(compare ¦ Pi`el1. ).”: a sor csak ennyi
+H7126	13	folytatas	232d7ad4c614b025	„Isa 41:1 (compare ¦ a. Mal 3:5); + Imperative”: a zárójelet zárja
+H7198	9	folytatas	d3b167fb6b522b20	„(compare Psa 37:15, ¦ b. above) …”: a zárójelet zárja
+H7378	8	folytatas	3b87e52317d130bf	„but on רִיב אֶל see ¦ 4); = plead”: a hivatkozás száma, utána zárójel
+H7452	4	folytatas	0f32ba2bcd61bd4c	„(but see √ ¦ 6 ). — II. III. רֵעַ see רעה”: az eleje folytatás; a vége más szócikkre utal
+H7673	15	folytatas	1cc85a10738ee382	„read הִשְׁבַּתּוֺ [ ¦ 3] …”: a szögletes zárójelet zárja
+H7881	4	folytatas	268884eed6255318	„compare שִׁיחַ ¦ 1 De and others meditation …)”: a zárójelben folytatódik
+H7901	12	folytatas	9630a051c8bee845	„(of woman, see ¦ 3 below; both opposed to קוּם)”: a zárójelben folytatódik
+H8393	4	folytatas	75799eeb7c9d2faa	„compare בְּ ¦ I. 2. b; … strike out בְּ)”: a zárójelben folytatódik
+H7533	9	uj_fej	1964ef089c7e16a3	az eleje folytatás („see ¦ Qal.”), de ugyanabban a félkövér jelben új Pi`el-fej is áll („Pi`el crush in pieces:”)
+H7725	48	uj_fej	97f51e5169946190	az eleje folytatás („see ¦ Qal 3 b.”), de ugyanabban a félkövér jelben új „b.” fej is áll („b. put back:”)

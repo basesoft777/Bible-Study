@@ -121,7 +121,8 @@ class Tabla(unittest.TestCase):
             cls.st.setdefault(s['strong'], []).append(s)
 
     def test_fejlec(self):
-        self.assertEqual(self.fej, bont.GONDOZOTT_FEJ)
+        # a `folytatas` (F241-KI23.21) a beírásig hiányzik; utána csak az utolsó oszlop lehet
+        self.assertIn(self.fej, (bont.GONDOZOTT_FEJ, bont.GONDOZOTT_FEJ + ['folytatas']))
 
     def test_minden_json_strong(self):
         self.assertEqual(len(self.st), 8090)

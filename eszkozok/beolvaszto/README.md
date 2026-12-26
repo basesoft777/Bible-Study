@@ -169,6 +169,8 @@ A gép a csere tartalmát is nézi. **Megtartott változás**, bármelyik megtar
 
 **Séma.** A napló fejlécének `uj_oszlop=adat/bdb_szakaszok.tsv:eredet | fejsor=adat/bdb_szakaszok.tsv` kérésére az összevetés kihagyja az `eredet` oszlopot és a tábla eleji `#` sorokat (a számuk nem változhat). Más oszlop vagy tábla kérése hiba; az `utomeres` a kihagyottat kiírja. Az `eredet` ezért nem naplózott, de a beolvasztó írja: minden új csere `ok` osztályait felveszi a szakasz `eredet` mezőjébe (`nyers` → `javitott:<osztály>`); a korábbi hiányt az `eredet NAPLO [--ir]` parancs pótolja. Visszavonáskor az `eredet` nem változik (korlát).
 
+**Naplón kívüli jeloszlop.** A `adat/bdb_szakaszok.tsv` `folytatas` oszlopát (F241-KI23.21) az összevetés engedélykérés nélkül, név szerint hagyja ki (`atemelt.JELOSZLOP`). Csak a tábla utolsó oszlopa lehet, értéke üres, `zarojel` vagy `utalas`; más érték, más hely és minden ismeretlen új oszlop hiba. Cserével nem írható. A jel változását napló nem hordozza; a tartalmát a K1 kapu méri (`eszkozok/bdb_folytatas.py`), amely az `utomeres` kötelező része.
+
 **Pótló sorok** (`fajta` = `szarmaztatott`, `pozicio` = 0, `vonatkozik` üres, `regi` a teljes mai cella, üres is lehet, `indok` kötelező):
 
 - `ok` = `metaadat`: csak a `bdb_szakaszok.tsv` `belso_fejek` (csak a pozíciók változhatnak, és mindegyik a jelére mutasson a javított szövegben) és a `forditasok.tsv` BDB-sorainak `megjegyzes` mezője (csak bővülhet, „<régi>; <új>”).
