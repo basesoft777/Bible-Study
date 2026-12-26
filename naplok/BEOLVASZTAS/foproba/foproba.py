@@ -36,7 +36,7 @@ import tempfile
 import time
 
 if hasattr(sys.stdout, 'reconfigure'):
-    sys.stdout.reconfigure(encoding='utf-8')
+    sys.stdout.reconfigure(encoding='utf-8', line_buffering=True)
 if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 sys.dont_write_bytecode = True
@@ -228,12 +228,18 @@ class Futas:
             ut = illesztett if os.path.exists(illesztett) else os.path.join(GY, r['folt'])
             if not os.path.exists(ut):
                 raise Allj('nincs ilyen folt: ' + r['folt'])
-            for mod in (['--check'], []):
-                self.git('apply', '--whitespace=nowarn', *mod, *['--include=' + x for x in r['fajlok'].split(' ')], ut)
-            for x in r['fajlok'].split(' '):
+            fajlok = r['fajlok'].split(' ')
+            argv = ['--whitespace=nowarn'] + ['--include=' + x for x in fajlok] + [ut]
+            if self.git('apply', '--check', *argv, hiba=False) is not None:
+                self.git('apply', *argv)
+                mod = ''
+            else:       # a környezetét korábbi lánc írta: teljes sorok szerint (sorfolt.py), ugyanazzal az eredménnyel
+                print('    ' + self.py('sorfolt_' + os.path.basename(ut), REL + '/sorfolt.py', ut, *fajlok, '--ir').strip().replace('\n', '\n    '))
+                mod = ' (soronként)'
+            for x in fajlok:
                 if self.git('status', '--porcelain', '--', x).strip() == '':
                     raise Allj('%s: a folt nem írta: %s' % (r['folt'], x))
-            print('  adatfolt: %s%s -> %s' % (os.path.basename(r['folt']), ' (illesztett)' if ut == illesztett else '', r['fajlok']))
+            print('  adatfolt: %s%s%s -> %s' % (os.path.basename(r['folt']), ' (illesztett)' if ut == illesztett else '', mod, r['fajlok']))
             n += 1
         if not n:
             raise Allj('adatfoltok.tsv: nincs sor: %s / %s' % (self.lepes, mikor))
@@ -646,10 +652,15 @@ def lepes(f, l, meddig):
     for fz in FAZISOK:
         if fz in kesz:
             continue
+        if f.a.csak_iras and fz in ('meres', 'minta', 'minoseg') and l != 'elo':
+            print('== %s / %s  KIHAGYVA (--csak-iras)' % (l, fz))
+            continue
         print('== %s / %s  %s' % (l, fz, time.strftime('%H:%M:%S')), flush=True)
         if fz in ('iras', 'meres', 'minoseg') and not os.environ.get('PARDES_SOR_TARTVA') and not f.a.sor_nelkul:
             raise Allj('nehéz fázis: a gépsoron át indítsd (FUTOLAP.md 3. pont)')
         t = time.time()
+        with open(os.path.join(f.m, 'fazis_kezdet'), 'w') as g:
+            g.write(f.fej())
         if fz != 'bemenet' and not (l == 'proza' and fz == 'iras') and fz != 'minoseg':
             f.tiszta()
         if fz == 'iras' and l == 'proza':
@@ -678,6 +689,15 @@ def vissza(f):
     if not a:
         raise Allj('nincs rögzített fázis')
     cel = a[-1]['fej']
+    ut = os.path.join(f.m, 'fazis_kezdet')      # a megállt fázis induló feje: a közben commitolt jóváhagyás megmarad
+    if os.path.exists(ut):
+        with open(ut) as g:
+            kezdet = g.read().strip()
+        if f.fej() != kezdet and f.git('merge-base', '--is-ancestor', cel, kezdet, hiba=False) is not None \
+                and f.git('merge-base', '--is-ancestor', kezdet, 'HEAD', hiba=False) is not None:
+            cel = kezdet
+        elif f.fej() == kezdet:
+            cel = kezdet
     if f.git('merge-base', '--is-ancestor', cel, 'HEAD', hiba=False) is None:
         raise Allj('a rögzített fej nem őse a mai fejnek: kézi vizsgálat kell')
     tav = f.git('rev-parse', '--verify', 'origin/' + f.b['ag'], hiba=False)
@@ -738,10 +758,13 @@ def main():
     p.add_argument('--modell', default='Claude Opus 5.6', help='a futtató tényleges modellje (a commitok Co-Authored-By sora)')
     p.add_argument('--iro', default='claude-opus-5-6', help='a beírás írója a vak mintában; az ítélő nem lehet azonos vele')
     p.add_argument('--proba', action='store_true', help='eldobható klón: push nincs, az ág neve szabad')
+    p.add_argument('--csak-iras', action='store_true', help='csak --proba mellett: a mérés, a minta és a minőségőr kimarad')
     p.add_argument('--sor-nelkul', action='store_true', help='a gépsor-ellenőrzés kikapcsolása (csak saját eldobható próbán)')
     a = p.parse_args()
     if (a.mod == 'lepes') != bool(a.lepes):
         p.error('a `lepes` módhoz kell a lépés neve, a többihez nem')
+    if a.csak_iras and not a.proba:
+        p.error('a --csak-iras csak eldobható klónon (--proba) adható')
     if (a.mod == 'olvaso') != bool(a.lapok):
         p.error('az `olvaso` módhoz kell a --lapok')
     os.makedirs(os.path.abspath(a.munka), exist_ok=True)
