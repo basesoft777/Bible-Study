@@ -4,6 +4,6 @@ ts	2026-12-27	a rögzített dátum (KI23.3, 2. lépés)
 ag	claude/f241-foproba	a főpróba ága; a futólap-ág fejéről nyílik (99f624faf + ez a mappa)
 tanu_bdb	~/tanu_archivum/pardes_tanu/bdb/api	a Sefaria-archívum (PARDES_TANU_BDB); nélküle a minőségőr M5-száma is más (3768 a 3736 helyett)
 jelolt_sor	710	a jelölt sorok várt száma a végállapoton (ELLENOR_FOPROBA_2, 3. tétel)
-pr1355	12/3/5	a #1355: csere / új sor / a szerkesztőre vár; a 133. sor döntése után 15/5/0 alakban igazítandó (keszit.py után)
+pr1355	csere: 12, új sor: 3, szerkesztőre vár: 5, hiba: 0	a beir_1355.py várt záró sora, szó szerint; a 4af5f7465 fejé. Az adat-okok végleges fejével együtt cserélendő (a 3f98e38b6-on: „csere: 21, új sor: 3, hiba: 0”)
 zart_hash	naplok/BEOLVASZTAS/foproba/olvasott_frissit.py	HÍVÁSI PONT: a 11 zárt sor hash-számolója; a foltsor-ág gazdája írja, az átvétele a kodcommitok.tsv-ben (elo)
 zart_hash_arg	--alap 99f624faf --ir	a hash-számoló kapcsolói

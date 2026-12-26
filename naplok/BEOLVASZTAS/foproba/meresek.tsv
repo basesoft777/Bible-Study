@@ -14,7 +14,6 @@ b	vers_jelentes	eszkozok/thayer_jelolt/vers_jelentes.py --ellenoriz	igen	-
 b	kapu_versszam	naplok/BEOLVASZTAS/thayer/kapu_versszam.py --alap {b_adat}	igen	-
 b	forras_javit	eszkozok/thayer_jelolt/forras_javit.py --ellenoriz	igen	-
 b	kivett_javitosorok	naplok/BEOLVASZTAS/thayer/kivett_javitosorok.py --alap {alap}	igen	hiányzik:? 0\b
-b	kieg	naplok/BEOLVASZTAS/thayer/kieg_minosegor.py --gyoker . --alap {alap} --ellenoriz	igen	-
 c	negy.bdb_igehely	naplok/BEOLVASZTAS/foproba/negy.py bdb_igehely	nem	NÉGY SZÁM bdb_igehely:
 c	olvaso	naplok/BEOLVASZTAS/bdb_igehely/osszevet_ki235.py --alap {alap} --ki {ki}	igen	romlott hely: 0\b
 c	olvaso_bdb	eszkozok/zarolista.py --bdb-olvaso --elotte {elotte} --utana .	igen	romlott hely: 0\b

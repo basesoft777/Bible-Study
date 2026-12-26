@@ -35,7 +35,7 @@ python eszkozok/gepsor.py futtat --fej-kotes-nelkul --leiras "F241 foproba: <L>"
 | Fázis | Mit csinál | Mikor áll meg |
 |---|---|---|
 | `bemenet` | a fa tiszta; a fej az utoljára rögzített; az előző lépés sha256-jegyzéke egyezik; a listák bájtra a rögzített fejekéi | bármely eltérés |
-| `iras` | kód-commit(ok); próba, majd beírás; várt csereszám, **0 elutasított**; adat-és-napló commit; adatfoltok, újragenerált táblák, tábla-commit | elutasított sor, más szám, nem illő folt, nem várt fájl |
+| `iras` | kód-commit(ok); beírás (egyetlen elutasított sornál sem ír semmit); várt csereszám, **0 elutasított**; adat-és-napló commit; adatfoltok, újragenerált táblák, tábla-commit | elutasított sor, más szám, nem illő folt, nem várt fájl |
 | `meres` | naplónként külön folyamat, legfeljebb négy egyszerre: utómérés két módban, visszajátszás; láncanként a négy szám; olvasói összevetés; a szál saját ellenőrzői | bármi, ami nem a várt (`meresek.tsv`) |
 | `minta` | vak minta láncanként, commit | meglévő, régi minta |
 | `minoseg` | ítélet nélkül **10-es kóddal kilép**; ítélet után `rogzit` a jóváhagyott párokkal, új alap | „hiba” ítélet; meg nem nevezett bukás |

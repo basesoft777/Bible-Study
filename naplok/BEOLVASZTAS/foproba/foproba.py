@@ -246,17 +246,20 @@ class Futas:
             raise Allj('adatfoltok.tsv: nincs sor: %s / %s' % (self.lepes, mikor))
 
     def beolvaszt(self, lista, lanc, csere, cella=None, alap=None):
-        """Próba, majd beírás a közös beolvasztóval; várt csereszám és 0 elutasított sor."""
-        elut = os.path.join(self.m, 'elutasitott_%s.tsv' % lanc)
+        """Beírás a közös beolvasztóval; várt csereszám és 0 elutasított sor. `--elutasitott` nélkül a beolvasztó egyetlen elutasított
+        sornál sem ír semmit, ezért külön próba nem kell; a névsort megálláskor egy próba adja."""
         if os.path.exists(os.path.join(GY, N, lanc, 'naplo.tsv')):
             raise Allj('a(z) %s lánc naplója már létezik' % lanc)
         alap = alap or self.fej()
         self.git('cat-file', '-e', alap + '^{commit}')
         m = r'(?s)csere: %d,.*?változott cella: %s,.*?elutasított: 0\b' % (csere, cella or r'\d+')
-        for mod in ([], ['--ir']):
-            ki = self.py('beolvaszt_%s%s' % (lanc, '_ir' if mod else '_proba'), BEOLV, 'beolvaszt', lista, '--lanc', lanc,
-                         '--alap', alap, '--elutasitott', elut, *mod)
-            self.var(ki, m, '%s %s' % (lanc, 'beírás' if mod else 'próba'))
+        argv = [BEOLV, 'beolvaszt', lista, '--lanc', lanc, '--alap', alap]
+        kod, ki, mp = self.py('beolvaszt_' + lanc, *argv, '--ir', ki=True)
+        if kod:
+            elut = os.path.join(self.m, 'elutasitott_%s.tsv' % lanc)
+            self.py('beolvaszt_%s_elutasitott' % lanc, *argv, '--elutasitott', elut, ki=True)
+            raise Allj('%s: a beírás megállt, semmi nem íródott; az elutasított sorok: %s\n%s' % (lanc, elut, ki[-1500:]))
+        self.var(ki, m, '%s beírás (%.0f mp)' % (lanc, mp))
 
     def bdb_tablak(self, nev):
         self.py('hu_illeszt_' + nev, 'eszkozok/bdb_jelolt/hu_illeszt.py', '--ts', self.ts)
@@ -365,6 +368,7 @@ class Futas:
             if lanc == 'ki23_7j':
                 self.adatfolt('jel_utan')
             self.commit_ha_van('F241-KI23.7: generált táblák a(z) %s után' % lanc)
+        self.kod('tesztfolt')       # a 12 elavult várt érték, a cseresorokból levezetve (D116)
         self.py('regi_hash', J + '/regi_hash.py', '--gyoker', '.')
         self.kieg_ir('atvaltas', kezdet, '--tabla', 'adat/bdb_vers_jelentes.tsv', '--tabla', 'adat/szotar_szakasz_cimke.tsv',
                      '--tabla', 'adat/szotar_hu_javitas.tsv', '--elveszett', J + '/atvaltas_tabla.tsv',
@@ -383,7 +387,7 @@ class Futas:
         ki = self.py('karoli_halo', REL + '/beir_karoli_halo.py', '--ir')
         self.var(ki, r'jeloltek: csere 89, új 54, törölt 5; okok: 2; árva: 74; blokk: csere 504, törölt 23; hiba: 0', 'a Károli-háló')
         ki = self.py('beir_1355', K + '/beir_1355.py', '--ir')
-        self.var(ki, r'csere: %s, új sor: %s, szerkesztőre vár: %s, hiba: 0' % tuple(self.b['pr1355'].split('/')), 'a #1355 sorai')
+        self.var(ki, '(?m)^' + re.escape(self.b['pr1355']) + '$', 'a #1355 sorai')
         self.commit('F241-KI16.7: a kizárási indokok: a Károli-háló 89 + 54 sora és a #1355 átvitele')
         self.kod('elotte')          # egyetlen tesztfolt: az új mondat várt szövege
         self.bdb_tablak('adatok')

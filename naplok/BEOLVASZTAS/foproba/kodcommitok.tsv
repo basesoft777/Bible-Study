@@ -18,3 +18,6 @@ elo	naplok	0d4f8e3b0	F241-KI23.26: a próza (KI16.8, f8d33a9df) naplómappája
 adatok	elotte	72a520e5a	F241-KI23.26: két kapitányi kódsor teszttel: a D94 megjegyzés számai és a H2555 1Krón 12:17 helye
 elo	naplok	dfb38b497	F241-KI23.26: az A szál jelentésében a „Nyitott kérdés: nincs” két sora magában áll
 elo	naplok	733a5fcb7	F241-KI23.26: az A vezérszkriptje a már felrakott foltsoron is fut (--foltok-fent), teszttel
+elo	naplok	75e64f179	F241-KI23.26: a száraz előkészítés eszközei: illesztő, száraz futás, újrabélyegző, levezető, a KI24.2 maradéka
+jel	tesztfolt	a721d3c9c	F241-KI23.26: a KI23.7 után elavult 12 várt érték tesztfoltja, a cseresorokból levezetve
+elo	naplok	fe7147a75	F241-KI23.26: a 12 várt érték levezetése a cserelistából, soronkénti bizonyítékkal
