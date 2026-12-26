@@ -121,7 +121,7 @@ STDLIB_NEVEK = frozenset(getattr(sys, 'stdlib_module_names', ())) | frozenset(sy
 NEM_LAPBEMENET = frozenset((
     'lap_hibaszam.tsv', 'lap_hibaszam_kivetelek.tsv', 'hibaokok.tsv', 'hibaok_kivetel.tsv', 'szamlalo_meresek.tsv',
     'kapu_modok.tsv', 'javitosor_ok.tsv', 'terv_lepesek.tsv', 'terv_taskok.tsv', 'terv_bemenetek.tsv', 'auditok.tsv',
-    'szerep_szerzodesek.tsv',
+    'szerep_szerzodesek.tsv', 'terv_inditas.tsv',
 ))
 LAPKOD_FAJLOK = ('eszkozok/lexikon_general.py', 'eszkozok/nevelo.py', 'eszkozok/sqlite_epit.py')
 LAPKOD_MAPPA = 'eszkozok/lapgen/'

@@ -1,6 +1,6 @@
 # F241 — irányítás: a generátor gazdáinak szóló döntések és a gazdák nyitott kérdései
 
-**Integrátor:** local_9b379ab5-6e5f-408c-8897-e27b18d60e32 (indult 2026-12-10 07:47; előd: local_4ac5f7b6). A VPS-ről küldött üzenet a helyi integrátorhoz nem ér át: a kérdés a lenti táblán át megy (`F241-K<n>`, `var`).
+**Integrátor:** local_9f35317b-c7de-4dea-8221-9d84398935d4 (kapitány, átvette 2026-12-26 14:10; előd: local_647ca963). A VPS-ről küldött üzenet a helyi integrátorhoz nem ér át: a kérdés a lenti táblán át megy (`F241-K<n>`, `var`).
 
 *A koordináció közös magja (DT1063; a szerkesztő, 2026-12-06: „Igen, a közös mag”). Szabály: `MUNKAMENET.md` „Az integrátor munkarendje”, „Koordináció”. Ez a fájl váltja a repón kívüli döntésfájlt (`INTEGRATOR_DONTESEK_218c.md`) és annak VPS-re másolt példányát (`~/jegyzetek/`); a lezárt Z16-szakaszok nem kerültek át, a Z16 bent van (PR #1029, tervtábla 241 Z16 `kesz`).*
 
@@ -506,7 +506,7 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Sorrend, állandó szabály:** előbb az adat, a próza utána („ezért kellene először az adatott javitani, mert változik és hibás lesz a próza”; „mert mindig igaz lesz”). Átolvasandó lap egyszer, a teljes adatváltozás után („De ne generáljuk újra és újra ellenúrizendő lapokat, mig az adatváltozás végig nem megy”). A #1349 ezért nem olvad be.
 - **Tanú:** szkennelt szövegből nem javítunk („Ettől nem javulás várható hanem rosszabb adatminőség”). Adatba csak két független tanúval igazolt csere írható, az egyik szerkesztett adat; láncanként minőségőr. (Pontosítva: D59, D62.) (Módosítja: D76.)
 - **A tervhez tartozó döntések** („ezek elfogadva”): az első Workflow-próba a KI22.3 (a szűkítés után kb. 4,3 USD listaáron, előfizetésből; a futást taskonként a szerkesztő hagyja jóvá); a pótolhatatlan kieső szó hiánya látszik, a szövege mintával a szerkesztőé; a mű saját, bizonyított tévedését jelöljük; a versszámozás a kiadás után; fizetős külső visszakövetés most nincs.
-- **Merge-út:** közös gyűjtőág („ha nincs jobb”; a tervező mérése szerint nincs), a mainre két nagy PR.
+- **Merge-út:** közös gyűjtőág („ha nincs jobb”; a tervező mérése szerint nincs), a mainre két nagy PR. (Módosítja: D100: egy PR.)
 - **Ütemezés:** „közben az ütemező kapjon eslőbséget”: a KU12.6, KU12.7 és KU14.1 a kiadás elé kerül; a tervsorok a KU14.1 új oszlopa után mennek a tasktáblába, a végrehajtás akkor indul.
 - **Indítás (a szerkesztő, 2026-12-22):** „Ha a feltételek készek , induljon a feladat.” A terv taskjai külön sorrend-kérdés nélkül indulnak, amint a `fugg` mezőjük kész. Külön szava kell továbbra is: Workflow taskonként (KI22.3, KI24.1, KU17.1), C5, motívumhatár, új ID, végleges törlés, külső közlés, pénz.
 - **Nincs külön mért próba (a szerkesztő, 2026-12-22: „nincs mért próba.”):** a KI22.3 rendes feladat, a futás mérése a zárásához tartozik.
@@ -721,7 +721,7 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Biztos:** „Itt a »romlás« a görög ἀπώλεια (apóleia) fordítása.”
 - **Bizonytalan:** „A Károliban itt is »romlás« áll, de a versben nincs ott sem a φθείρω (ftheiró), sem a φθορά (fthora).” (mindig a motívumnak az adott magyar szó alatt keresett héber vagy görög szava, névvel). A záró „ezért a vers nem tartozik a motívumhoz” elmarad.
 - **Feltétel:** a bizonytalan mondat csak akkor írható be, ha a megnevezett szavak egyike sem áll a versben; a 12 vers, ahol a gépi jel szerint a motívum szava mégis ott áll (`naplok/INDOK_ITELET/KAROLI_HALO.md`), a KI16.7-ben egyenként nézendő. Többverses sorra a minta többes számú alakja, beírás előtt tíz soros mintaívvel a szerkesztő elé.
-- **Érinti:** KI16.7 (a leírásában a „KI22.18 mondatmintája” helyett a D77 mintája), D73.
+- **Érinti:** KI16.7 (a leírásában a „KI22.18 mondatmintája” helyett a D77 mintája), D73. (Kiegészíti: D102.)
 
 ### D78 — a Thayer hiányos helyei és hamis versszámai (a szerkesztő, 2026-12-23)
 - **Döntés** (szó szerint: „Igen, jelöljük a Thayer hiányos helyeit”): a kiesett igehelyű, nem pótolható helyek (mérve legalább 85) „[…]” jelet kapnak, egyszeri magyarázattal.
@@ -836,6 +836,7 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Érinti:** KI23.7.
 
 ### D98 — a kiadás előtti nulla-mérce négy lapra szól (a szerkesztő, 2026-12-24)
+- *Módosítja: D112 (két lap).*
 - **Döntés** (szó szerint, diktált szöveg: „Mivel a teremtenés Anthropon valójában már kevés hibát mértünk, ezért szerintem nem szűkíteni kellene, hanem kiterjeszteni a 4 lapra a mércét.”). A mérce a HAMART-001, az ISTENTISZT-001, a TEREMT-001 és az ANTROP-001 lapon 0 (vagy igazolt kivétel).
 - **Alap:** a 2026-12-22-i mérés: 35, 25, 5 és 1 találat; a TEREMT-001 és az ANTROP-001 találatai mind az L11 okból.
 - **Hatása:** a lapmérő kapu (`eszkozok/lap_hibaszam.py`) ma csak a két kiadandó lapon követel nullát; a kiterjesztése a KI26.1 dolga. A két lap kiadása változatlan; a TEREMT-001 és az ANTROP-001 kiadásáról a döntés nem szól.
@@ -845,3 +846,112 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Döntés:** a szűkítésre (csak a lexikonlapok, a mai olvasó nélkül), szó szerint: „szerintem ezt nem akartuk, mivel eleve az megjelenitő az olvasó server.  Nem az md.”; az előkészítés előrehozására: „Majd ha sorra kerül”.
 - **Hatása:** a közös megjelenítő az olvasóra is szól, és a saját sorában jön; a kérdést nem tesszük fel újra.
 - **Érinti:** KI23.6.
+
+### D100 — az adat és a generátor egyetlen közös lépésben megy a mainre (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint: „Mehet az adat és a generátor egyetlen közös lépésben, jóváhagyom.”). A kérdés: az adat (KI24.3) és a generátor–próza (KI26.4) egy main-merge-ben menjen két külön helyett.
+- **Hatása:** felülírja a D56 „Merge-út” pontjának azt a részét, hogy a mainre két nagy PR megy. Az adat és a generátor hatása a gyűjtőágon, két külön commiton generálva válik szét, hogy hiba esetén látszódjon, melyik okozta; a mainre egy PR, egy teljes kapu. A main-merge és a lapkiadás többi feltétele (CI, független ellenőr, C5) változatlan.
+- **Előkészítés (kapitányi döntés, DT920):** a KI16.7 kérdéscsomagja, a KI22.7 generátor- és prózatételeinek besorolása és a KI26.1 kapukódja a D83 mintájára most indul; adatot egyik sem ír, a táblatörlés és az adatírás a saját sorában marad.
+- **Érinti:** KI24.3, KI26.4, KI16.7, KI22.7, KI26.1, D56.
+
+### D101 — a régi olvasó hibáival nem foglalkozunk (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint: „Régi olvasó hibáival egyáltalán nem foglalkozunk, az újra lesz írva.”). Előzmény: a #281 gazdája a mai olvasó „Héber szöveg” blokkjában rossz szópárosítást talált (`_heber_csempek`, Jónásban 9 vers).
+- **Hatása:** a régi olvasó hibáját nem mérjük és nem javítjuk; a #281 a saját kivonatában, teszttel javítja a párosítást, az újraírás ezt viszi tovább. A KI23.6 hatókörét (D99) ez a döntés nem érinti.
+- **Érinti:** #281, az olvasó újraírása.
+
+### D102 — a Károli-háló többverses mondatai (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint: „Mind mehet, a Mt 7:16 megjegyzése maradjon”, erre: „Mehet a tíz új mondat, és maradjon a Mt 7:16 megjegyzése?”). A D77 mintájának többes számú alakja a HAMART-001 és a TEREMT-001 3. szakaszának csoportos kizárásaira; az ALVIL-001 öt sorára is ez a minta szól.
+- **Biztos:** „Ezekben a versekben a »romlás« a héber מְחִתָּה (mechittá) fordítása.” Ugyanígy: »átok« – קְלָלָה (kelálá), קָבַב (kávav), אָלָה (álá); »tövis« – חוֹחַ (chóach); »mély« – תַּרְדֵּמָה (tardémá); »mélység« – תַּחְתִּי (tachtí).
+- **Bizonytalan:** „A Károliban ezekben a versekben is »erőszak« áll, de egyikben sincs ott a חָמָס (chámász).” Ugyanígy a »romlás« csoportja (58 vers; שָׁחַת sáchat, φθείρω ftheiró, φθορά fthora) és a »mélység« csoportja (5 vers; תְּהוֹם tehóm, ἄβυσσος abüsszosz).
+- **Mt 7:16:** „Ezekben a versekben a »tövis« a görög ἄκανθα (akantha) fordítása. A Mt 7:16-ban a bogáncs szava is áll, de a vers nem utal vissza a láncra.”
+- **Ténybeli eltérés a jóváhagyott alaktól:** a תַּחְתִּי (tachtí) öt versében (Ez 26:20; 31:14; 31:16; 32:18; 32:24) csak »mélység« áll, ezért a felkínált mondatból az „illetve »mély«” kimaradt.
+- **Mellékhatás:** ahol egy csoportban több szó áll, a sor szétválik. A motívumok határa nem változik.
+- **Érinti:** KI16.7, D77.
+
+### D103 — a két Fable-átnézés gyorsító javaslatai a menet részei (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint: „Ezekről a javaslatokról volt szó, építs be a folyamatokba.”; a taskrendszer átnézésének és a 40 órás becslés ellenőrzésének tételes állására).
+- **Gépi zárólista:** minden szótári lista a független ellenőr előtt egy paranccsal fut végig: utómérés, a lánc saját tesztjei, olvasói összevetés, gyors kapu (KI23.20). Bukó zárólistával ellenőr nem indul.
+- **Kisebb darabok:** a KI23.3–KI23.7 listája (KI23.16–KI23.19) és beírása külön sor; gazdacsere csak e határokon.
+- **Előkészítés előre:** a KI16.7, a KI22.7 és a KI26.1 első lépése adatírás nélkül fut (D83, D100).
+- **SQL-előellenőrzés:** a közös beírás előtt a listák átfedése, elavult és ellentmondó sorai, utána a tábla = lista egyezés ideiglenes SQLite-ban mérve; a beírást a beolvasztó végzi.
+- **Egy zárógenerálás:** a KI26.4, a KI26.3 és a KI18.1 ugyanazt a generált lapot használja, ha a lapok sha-ja egyezik; eltérésnél új generálás kell.
+- **Gépkiosztás:** a 241 nehéz futása (gyors és teljes kapu, négy szám) a VPS-en megy; a helyi gépen egyszerre legfeljebb egy.
+- **Mérőpont:** a KI23.4 zárásakor kimérjük az LSJ- és a Thayer-lánc session-óráját és ellenőri köreinek számát, és a szerkesztő elé visszük. Automatikus következménye nincs, a hatókör nem szűkül magától.
+- **Kapitányi átadó:** a repóban, önállóan, legfeljebb egy oldalon; nem kiadási téma külön sessionben fut.
+- **Nem része:** a láncok lezárási szabálya (elvetve; a szerkesztő, 2026-12-24: „Nem fogadom el itt sem a lezárási szabályt, mivel ez időben nem oldja meg a problémát”), és a KI23.6 előrehozása (D99).
+- **Érinti:** KI16.7, KI22.7, KI23.3–KI23.7, KI23.16–KI23.20, KI26.1, KI26.3, KI26.4, KI18.1, D83, D99, D100.
+
+### D104 — a BDB kiesett arab, szír és etióp szavainak helye „[…]” jelet kap (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint: „Igen, minta után”, erre: „Bekerülhet a „[…]” jel a kiesett szavak helyére egyetlen forrás alapján, a minta után?”). 678 hely; a kiesést egyetlen tanú, a Sefaria BDB-szövege igazolja. Csak jel kerül be, a szót nem írjuk vissza.
+- **Feltétel:** nyelvenként legalább 50 soros vak minta, legalább 98%; amelyik nyelv nem éri el, név szerint nyitva marad. Név szerinti kivétel a D56 és a D62 két tanús szabálya alól.
+- **Érinti:** KI23.5, D56, D62, D92.
+
+### D105 — a szótári adatbázis: négy kísérőtábla most, az L1 az eladás előkészítésekor (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint: „Igen, készüljön el a négy táblázat”; „Rendben, az első lépcső várjon az eladás előkészítéséig”; „De ezek szerint a teljes SQL-es feldolgozás nem éri meg, de ezeket az ötleteket érdemes átvenni.”). Alap: `naplok/SQL_SZOTARKEZELES_TERV_2026-12-24.md` (Fable-terv).
+- **Most:** a terv 0. szakaszának négy kísérőtáblája (`azon_terkep`, `koteg`, `dontes_terkep`, `nyitott_egyseges`) a mostani kör része.
+- **Később:** az L1 (verziózott szótármodul, változásjegyzék, nyitott helyek listája) az első szótár eladásának előkészítésekor indul.
+- **Nincs betervezve:** az L2–L4 (SQL-es javítás, a próba is).
+- **A közös beírásnál:** a beadott lista pontos változata ugyanabban a commitban.
+
+### D106 — a KI16.8 16 mondata és a két lapmondat jóváhagyva (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint: „Elfogadom a javitasokat”, erre a kérdésre: „Mehet a két cikk 16 mondata és a két lapmondat?”).
+- **KI16.8:** mind a 16 javasolt mondat (`naplok/KI16_8_ELOKESZITES/javasolt_mondatok.tsv`, a `claude/f241-ki16-8-elokeszites` ágon) jóváhagyva; beírás a KI16.8-ban, a legutolsó adatírás után.
+- **N137:** „1.a — ember ellen (a teljes szakaszban 5 hivatkozás)”
+- **N149:** „A többi szónál egyetlen szótári alak sem éri el ezt az arányt (a rokon alakok, például az »erőszak« és az »erőszakosság«, itt külön számítanak), vagy a szó kevesebb mint 3 helyen áll, ezért…” (a mondat folytatása változatlan).
+- **N218, a hat „Forrás:” sor** (a kérdés: „Megjelenhet a két cikkben a hat teljesebb »Forrás:« sor?”; a szerkesztő, 2026-12-24, szó szerint: „Igen, megjelenhet a hat teljesebb forrássor”): a hat sor (`naplok/KI16_8_ELOKESZITES/n218.tsv`, a `claude/f241-ki16-8-elokeszites` ágon) jóváhagyva; beírás a KI16.8-ban, a legutolsó adatírás után.
+- **NEM volt a kérdésben, nyitott marad:** a 4.H2 „a teljes szócikk magyar fordítása olvasható” mondata.
+- **Érinti:** KI16.8, KI25.1.
+
+### D107 — a szakaszoló és a magyar szakasz megjelenítése a mostani kör része (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint, diktált: „ebbe a körbe javuljam meg mindkét probléma szakaszolót is. Most javítsuk, mert hát ha rejtett hibát előhoz.”).
+- **A mostani kör része:** (1) a kísérleti olvasófelület (#1516) megjelenítési hibája: üres magyar szakasznál ne az angol jelenjen meg, ha a magyar a cikkben máshol megvan; (2) a BDB szakaszolásának hibája, adathibaként.
+- **Tervsor:** KI23.21, ág `claude/f241-ki23-21-szakaszolo`.
+- **Kapitányi végrehajtás (a D109 szerint igazítva):** a jelölés a KI23.5 és a KI23.7 után íródik be, mert a tábla minden sorát érinti, és a zárójel-bizonyítékot a végleges szövegen kell újraszámolni. A 86 elcsúszott sor (47 szó) javítása mehet. A hamis angol szakaszok sorait a kiadás előtt nem vonjuk össze és nem számozzuk át, ezért a kétváltozatos hatásmérés tárgytalan. A tervtáblában a KI22.7 és a KI24.1 a KI23.21-re is vár (közös írt fájlok).
+- **A számok forrása:** a KI23.21 alágensének első jelentése (`KI23_21_ELSO_JELENTES.md`, a repón kívül, a `local_a296cdc6` session jegyzetmappájában); független ellenőrzés még nem volt.
+- **Érinti:** KI23.5, KI23.7, KI23.21, #1516.
+
+### D108 — az ideiglenes mappák helye (a szerkesztő, 2026-12-24)
+- **Döntés**, időrendben, szó szerint: „állítsd át tartósan a D-re az ideiglenes mappákat”; 21:40 körül: „Használjuk a C-t is, de valahogy szabályozottabban.” és „Elfogadom az egyes pontnak a javaslatait.”; 22:30 körül (a kapitány közvetítésével): „Rakjuk vissza a C-re a teljes tempet.”
+- **Eredmény** (a korábbiakat felülírja): a `CLAUDE_CODE_TMPDIR` `C:/Users/bases/.pardes/claude-tmp`; a tesztek kis ideiglenes fájlja `C:/Users/bases/.pardes/tmp` (kód: ág `claude/f241-ideiglenes-hely`); klón és munkafa a D: meghajtón marad; ha a C: szabad helye 8 GB alá megy, vissza a D: meghajtóra.
+
+### D109 — a hamis szakaszhatárok most jelölést kapnak, az összevonás a kiadás után (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint: „Mehet most a jelölés, az összevonás a kiadás után”). Alap: `naplok/F241_KI23_21_FABLE_TERV_2026-12-24.md` (Fable-terv).
+- **Most:** a BDB hamis szakaszhatárainál a tábla jelöli, melyik sor az előző folytatása, és minden megjelenítő egy közös szabállyal fűzi össze (KI23.21).
+- **A kiadás után:** a sorok tényleges összevonása (tervsor: KU25).
+- **Nyitott marad a kiadásnál:** a nem egyértelmű sorok név szerint (a terv becslése szerint kb. 250–560).
+- **Érinti:** KI23.21, KU25, D107.
+
+### D110 — a rejtett hibák kiadás előtti része javítandó (a szerkesztő, 2026-12-24)
+- **Döntés** (szó szerint: „mehet ez a javítás is a kiadás előtt.”).
+- **A kiadás előtti rész** (a Fable „rejtett hibák” jelentéséből, `FABLE_REJTETT_HIBAK_2026-12-24.md`, a `local_a296cdc6` session jegyzetmappájában, a repón kívül): a HAMART-001 és az ISTENTISZT-001 hat helye, a takarítás nyoma, 11 BDB-példahely, két sor átnézése; ág: `claude/f241-takaritas-nyom`.
+- **A kiadás után:** a jelentés többi lelete.
+
+### D111 — próbalap-olvasás a közös szótári beírás előtt (a szerkesztő, 2026-12-24)
+- *A beírás menetét módosítja: D114 (egyetlen főpróba; az olvasás a KI23.26 sorában).*
+- **Döntés** (a szerkesztő kérdése, szó szerint: „Nem kellene egy probalap olvasás? Ne legyen kesőbb nagyobb meglepetés”; a kapitány javaslatára a válasza, szó szerint: „Igen”).
+- **A menet része:** a közös szótári beírás előtt a listák próbamásolatán készült lapokat olvasni kell; az olvasás a B lista (KI23.4) új fejére vár.
+- **Tervtábla:** a KI23.3 sorában (az első közös beírás).
+- **Érinti:** KI23.3, KI23.4, KI23.5, KI23.7.
+
+### D112 — a kiadás előtti nulla-mérce két lapra szól (a szerkesztő, 2026-12-26)
+- **Döntés** (szó szerint: „Igen, két lapra”; a kapitány kérdése: „Szűkítsük a kiadás előtti nullahiba-mércét a két kiadandó lapra?”). A mérce a HAMART-001 és az ISTENTISZT-001 lapon 0 (vagy igazolt kivétel); a TEREMT-001 és az ANTROP-001 a saját cikktervében (239, 297) javul.
+- **Alap:** a szerkesztő kérdése a csúszásról; a tervtábla szerint 2026-12-23 és 12-26 között 4 KI-task zárult és 13 új jött (19 → 28 nyitott). A D98 mérése: a TEREMT-001-en 5, az ANTROP-001-en 1 találat volt, a két kiadandó lapon 35 és 25; a szűkítés haszna ezért főleg a kapubővítés (KI26.1) és a két lap visszakövetésének elmaradása.
+- **Listazárás (kapitányi döntés, DT920):** a három szótári lista a most futó ellenőrzés után csak hamis vagy a mainél rosszabb szöveg miatt változik; minden más lelet a kiadás utánra, név szerint.
+- **Hatása:** a lapmérő kapu (`eszkozok/lap_hibaszam.py`) mai két lapja marad, kódváltozás nincs.
+- **Érinti:** KI16.6, KI16.9, KI22.7, KI24.1, KI24.2, KI25.1, KI26.1, KI26.3; módosítja: D98.
+
+### D113 — a TEREMT-001 és az ANTROP-001 is bekerül a főpróbába, csak mérésre (a szerkesztő, 2026-12-26)
+- **Döntés** (szó szerint: „Igen, mérésre”; a kapitány kérdése: „Bekerüljön a másik két lap a főpróbába, csak mérésre?”). Előzmény, a szerkesztő: „lehet akkor kellene a plusz 2 lap”.
+- **Hatása:** a két lap a főpróbán elkészül és mérve lesz, olvasó nem kapja. Ami a szótári javítások miatt romlik rajtuk, a beírás előtt javítandó; a korábbi hibájuk (5 és 1, a D98 mérése) nem feltétel. A nulla-mérce továbbra is két lapra szól (D112).
+- **Érinti:** KI23.26, D112.
+
+### D114 — egyetlen teljes főpróba a közös szótári beírás helyett (kapitányi döntés, DT920, 2026-12-26)
+- **Döntés:** a három szótári lista, a versszám- és jeljavítás és a szakaszhatár-jelölés egyetlen saját ágon (`claude/f241-foproba`), rögzített dátummal íródik be, A → B → C → KI23.7 → KI23.21 sorrendben. A két olvasó ezt az állapotot olvassa (D111). Ha minden kapun átment, és a leletlista a szerkesztőnél lezárt, ez az ág megy PR-ként a gyűjtőágra, újabb beírás nélkül.
+- **Alap:** Fable-bírálat a beírás tervéről (`FABLE_KRITIKA_BEIRAS_2026-12-26.md`, a `local_a296cdc6` session jegyzetmappájában, a repón kívül): a zárólisták egy-egy listát, a próbalap hármat mért volna, az öt lépés együttes állapota először élesben állt volna elő.
+- **Módosítja a beírás menetét, a D111 érvényben marad:** a külön próbalap és a listánkénti éles beírás helyére lép.
+- **Gépi alap:** a main a KI23.22 előtt a gyűjtőágba kerül; a KI23.22 kimenete tesztenként a bukó esetek névsora. Alap-bukás csak az, ahol a lista utáni névsor nem bővebb; a többlet `bukott`, amíg a kapitány név szerint nem dönt.
+- **KI23.7:** a listái a végleges C utáni állapotból készülnek és commitolva vannak a zárólista (KI23.27) előtt; a beíráskor lista nem készül. Helyigénye 10 GB.
+- **Lépésenként:** külön commit a kódnak, az adatnak és naplónak, a generált tábláknak; push és sha256-jegyzék. A kézi foltfeloldást független ellenőr nézi; a minőségőr elfogadó parancsát a kapitány hagyja jóvá; egy A-sor visszavonását a C után eldobható klónon próbáljuk ki.
+- **Egyszer, a KI23.21 után:** az E51 és az E56 újramérése.
+- **Nyitott, a KI23.27 futása előtt eldöntendő:** a KI23.7 mai lánca a kivételeket és a H0423-at az átváltás előtt írja, a D80 szerint az átváltás az első.
+- **Érinti:** KI23.3, KI23.4, KI23.5, KI23.7, KI23.21–KI23.27, KI22.7, KI24.1, D80, D110, D111.
+
