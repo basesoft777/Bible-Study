@@ -5,7 +5,7 @@
 `scope=a gyűjtőág 99f624faf és a hét rögzített fej | forras=felrak.py, szaraz_futas.sh eldobható VPS-klónon, KODSOR.tsv | ts=2026-12-26` · Éles adattábla az ágon nem változott; cseresor nem módosult.
 
 ## 1. A kódsor
-Az ág commitjai a beírás sorrendjében. A főpróba lépésenként veszi át őket (`git cherry-pick`), ugyanebben a sorrendben: egy lépés kódja az előző lépés adata UTÁN kerül be. Gépi alakja: `KODSOR.tsv`.
+Az ág commitjai a beírás sorrendjében. A főpróba lépésenként veszi át őket (`git cherry-pick`), ugyanebben a sorrendben: egy lépés kódja az előző lépés adata UTÁN kerül be. Gépi alakja: `KODSOR.tsv`. Az átvételi sorrend (a … próza) külön, tiszta klónon végigpróbálva: ütközés 0, a végeredmény az ág fejével azonos.
 
 | Lépés | Commit | Tartalom |
 |---|---|---|
