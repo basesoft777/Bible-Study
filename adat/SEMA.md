@@ -1734,6 +1734,12 @@ entry_id szerint rendezve állnak; a szkript írás előtt összeveti a meglév�
 **Gyorsítótár (K7):** azonos (`glossza_en`, szófaj) párra egyszer fordul a modell; az eredmény a pár minden sorába kerül. **Elakadók:** a kapun kétszer elbukó sor nem kerül a táblába, hanem a `naplok/GLOSSZA_FORDITAS_elakad.tsv`-be. **Licenc:** a TBESH CC BY 4.0, a fordítás származtatott mű, a `fo` kiválasztása a TAHOT-ot is használja; az `sqlite_epit.py` `ADAT_LICENC`-bejegyzése (`glosszak_heber_hu: ['TBESH', 'TAHOT', 'projekt_adat']`) bekerült (DT346 K8, F140.138), így a tábla a TBESH (CC BY 4.0) forrásjelölésével töltődik a `pardes.db`-be.
 
 
+### 2.29.2 `bdb_jp_kezi.tsv` — kézzel igazolt jelentéspont (F241-KI23.7)
+
+Kulcs: `strong` + `poz` (a hivatkozás helye a BDB-szócikkben). Mezők: `szakasz`, `resz`, `utvonal` (a jelentéspont), `indok`
+(a forrás idézetével), `proveniencia`. A `bdb_vers_jelentes.py` olvassa: a sor `jp_kezi` okkódot kap, a bizonyossága `biztos`.
+Ha egy kulcs nem talál sort a táblában, a generátor megáll.
+
 ### 2.40 `szotar_szakasz_cimke.tsv` — szótári szakaszcímkék és a kutatói jelentésszám leképezése (F131, FELADATOK #131, DT372–d)
 
 **Kézi** (`manual` proveniencia; író: `naplok/F131_cimke_ir.py`, amely írás előtt összeveti a meglévő sorokat, és

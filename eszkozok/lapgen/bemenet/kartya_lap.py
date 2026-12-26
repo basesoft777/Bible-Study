@@ -381,13 +381,8 @@ def _fv(sz, elem):
 # `lapgen/tesztek/teszt_alaklista_glossza.py` `PontcimKivetelSzabalyok`) vagy a forrásfordítás javítása (`adat/szotar_hu_javitas.tsv`,
 # F241-D20-PONTCIM: H6340, H6626, H7502, H7649) váltotta ki (28 kulcs / 20 Strong → 1).
 # Kulcs: (bdb_id, utvonal); érték: a kimenet. Okhoz kötés: adat/javitosor_ok.tsv (folt-kapu, E49).
-_PONTCIM_REGI_KIMENET_KIVETEL = {
-    # H3334: a BDB a יָצַר alakjait a צָרַר I. szócikk B. részében tárgyalja (fej: „I. צָרַר ige köt, felköt, korlátozott, szűk,
-    # szűkös, szorongatott”); az összevont Qal-egység az A. („köt vagy felköt”, sz4) és a B. („szűkös, szorongatott, szorult
-    # helyzetben van”, sz7) rész Qal-szakaszát fogja össze, és szerkezeti szabály nem dönti el, melyik a Strongé; a Strong a B.
-    # jelentésé (integrátori döntés, 2026-12-14)
-    ('BDB7254', 'Qal/-/-'): 'szűkös, szorongatott, szorult helyzetben van',
-}
+# Üres: az egyetlen eset (H3334, BDB7254 Qal/-/-) címe adat (`adat/szotar_szakasz_cimke.tsv`; F241-KI23.7).
+_PONTCIM_REGI_KIMENET_KIVETEL = {}
 
 # Ugyanez a kibontott szakasz címére (`_kibontott_cim`); ma üres.
 _PONTCIM_REGI_CIM_KIVETEL = {}
