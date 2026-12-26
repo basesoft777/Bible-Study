@@ -509,7 +509,8 @@ class Futas:
                     baj.append(nev)
         self.elotte_torol()
         os.makedirs(itt('eredmeny'), exist_ok=True)
-        with open(itt('eredmeny/%s.tsv' % l), 'w', encoding='utf-8', newline='\n') as f:
+        # a megállt mérés eredménye csak a munkamappába kerül: a fa tiszta marad, az újrahívás újramér
+        with open(os.path.join(self.m, 'bukott_%s.tsv' % l) if baj else itt('eredmeny/%s.tsv' % l), 'w', encoding='utf-8', newline='\n') as f:
             f.write('# F241 főpróba, %s lépés | scope=a lépés láncai | forras=foproba.py meres, mért fej: %s | ts=%s\n' % (l, self.fej(), self.ts))
             f.write('meres\tallapot\teredmeny\tmp\n' + ''.join('\t'.join(s) + '\n' for s in sorted(sorok)))
         if baj:
