@@ -1014,12 +1014,20 @@ class KetreteguBdbKartya(unittest.TestCase):
                          ['a BDB nyomtatott igehelye hibás'])
 
     def test_bizonytalan_okkod_valodi_adat(self):
-        # a táblában a H1802 2Móz 2:6 sora `forras_hiba` okkódú (Qal): a 4.2-ben gyenge szinten áll
+        # a táblában a H5591 Jón 1:4 sora `forras_hiba` okkódú: a 4.2-ben gyenge szinten áll
         a = LG.gerinc_adat()
-        szov = '\n\n'.join(LG.gerinc_blokk(a, 'BDB', 'H1802', [elo('2Móz 2:6', '', strong='H1802', entry='')],
-                                             {'bdb_kartya': True, 'fl': {}})[0])
-        sor = next(s for s in szov.split('\n\n') if s.startswith('**A motívum helyein:**'))
-        self.assertRegex(sor, r'2Móz 2:6 → Qal[^·]*\*\(vonatkozhat; a hivatkozás bizonytalan: a BDB nyomtatott igehelye hibás\)\*')
+
+        def sor(strong, hely):
+            szov = '\n\n'.join(LG.gerinc_blokk(a, 'BDB', strong, [elo(hely, '', strong=strong, entry='')],
+                                                 {'bdb_kartya': True, 'fl': {}})[0])
+            return next(s for s in szov.split('\n\n') if s.startswith('**A motívum helyein:**'))
+
+        self.assertRegex(sor('H5591', 'Jón 1:4'),
+                         r'Jón 1:4 → [^·]*\*\(vonatkozhat; a hivatkozás bizonytalan: a BDB nyomtatott igehelye hibás\)\*')
+        # F241-KI23.5 (ki23_5.tsv IG2 H1802 sz3): a BDB „2:6”-ja 2Móz 2:16; a 2:6 nincs idézve, a 2:16 erős
+        self.assertEqual(sor('H1802', '2Móz 2:6'),
+                         '**A motívum helyein:** a szótár egyiket sem idézi. A szótár ezt a helyet nem idézi: 2Móz 2:6.')
+        self.assertEqual(sor('H1802', '2Móz 2:16'), '**A motívum helyein:** 2Móz 2:16 → Qal — merít.')
 
     def test_h7843_valodi_adat(self):
         # ELLENOR_F104 1.: a H7843 Hiph'il magyar bontása az „1 singular”-t pontnak vette (a szövegben 1 hely maradt); a
