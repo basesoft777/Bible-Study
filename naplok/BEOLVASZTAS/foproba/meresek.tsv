@@ -6,6 +6,7 @@ a	negy.lxx	naplok/BEOLVASZTAS/foproba/negy.py lxx	igen	NÉGY SZÁM lxx: OK;.*89/
 a	negy.lxx_hid	naplok/BEOLVASZTAS/foproba/negy.py lxx_hid	igen	NÉGY SZÁM lxx_hid: OK;.*2/2
 a	negy.karoli_kh	naplok/BEOLVASZTAS/foproba/negy.py karoli_kh	igen	NÉGY SZÁM karoli_kh: OK;.*13732/13732
 a	olvaso	naplok/BEOLVASZTAS/tobbi/olvaso_osszevet.py --elotte {elotte} --utana . --ki {ki}	igen	romlott hely: 0\b
+a	sornaplo_vissza	naplok/BEOLVASZTAS/tobbi/teszt_sornaplo.py	igen	-
 b	negy.thayer	naplok/BEOLVASZTAS/foproba/negy.py thayer	nem	angol 517/656.*3316/3316.*3238/3285.*3275/3414
 b	olvaso	naplok/BEOLVASZTAS/thayer/osszevet_thayer.py --alap {alap} --ki {ki} --gyoker .	igen	romlott hely: 0\b
 b	versszam_tabla	naplok/BEOLVASZTAS/thayer/versszam_tabla.py --ellenoriz	igen	-
@@ -25,6 +26,7 @@ jel	olvaso_bdb	eszkozok/zarolista.py --bdb-olvaso --elotte {elotte} --utana .	ig
 adatok	negy.ki16_7	naplok/BEOLVASZTAS/foproba/negy.py ki16_7	nem	NÉGY SZÁM ki16_7:
 adatok	olvaso_bdb	eszkozok/zarolista.py --bdb-olvaso --elotte {elotte} --utana .	igen	romlott hely: 0\b
 jeloles	olvaso_bdb	eszkozok/zarolista.py --bdb-olvaso --elotte {elotte} --utana .	igen	romlott hely: 0\b
+jeloles	sornaplo_vissza	naplok/BEOLVASZTAS/tobbi/teszt_sornaplo.py	igen	-
 jeloles	folytatas_teszt	eszkozok/teszt_bdb_folytatas.py	igen	-
 jeloles	vers_jelentes_teszt	-m unittest discover -s eszkozok/olvaso_szerver -p teszt_bdb_vers_jelentes.py -k test_regi_oszlopok_bajtra_azonosak	igen	OK
 proza	resek_teszt	eszkozok/lapgen/tesztek/teszt_resek.py	igen	-

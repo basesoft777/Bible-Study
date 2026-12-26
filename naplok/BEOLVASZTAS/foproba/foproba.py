@@ -50,7 +50,8 @@ FAZISOK = ('bemenet', 'iras', 'meres', 'minta', 'minoseg', 'zaras')
 LEPESEK = ('elo', 'a', 'b', 'c', 'jel', 'adatok', 'jeloles', 'proza')
 ALAPLAP = '99f624faf'
 VAR = 10
-KIVEVE = ()         # a mérés neve, ha egy naplófajta azt nem ismeri (l. FUTOLAP.md)
+# a két sorművelet-naplót a közös beolvasztó nem játssza vissza; az oda-vissza próbájuk a `tobbi/teszt_sornaplo.py` (meresek.tsv)
+KIVEVE = ('visszajatszas.lxx_hid', 'visszajatszas.karoli_kh')
 
 
 class Allj(Exception):
@@ -527,7 +528,9 @@ class Futas:
             ut = 'naplok/MINOSEG_meres/vak_%s.tsv' % lanc
             if os.path.exists(os.path.join(GY, ut)):
                 raise Allj('már van minta: %s (elavult mintát törölj, commitold, és sorsolj újra)' % ut)
-            print('  ' + self.py('minta_' + lanc, 'eszkozok/minoseg/minoseg.py', 'minta', '--lanc', lanc, '--iro', self.a.iro).strip().split('\n')[-1])
+        with concurrent.futures.ThreadPoolExecutor(3) as p:         # láncanként külön fájl, 1,7 GB
+            for ki in p.map(lambda x: self.py('minta_' + x, 'eszkozok/minoseg/minoseg.py', 'minta', '--lanc', x, '--iro', self.a.iro), self.lancok()):
+                print('  ' + ki.strip().split('\n')[-1])
         if self.lancok():
             self.commit('F241-KI23.26: a(z) %s lépés vak mintái, ítélet nélkül' % self.lepes)
 
@@ -656,7 +659,7 @@ def lepes(f, l, meddig):
             print('== %s / %s  KIHAGYVA (--csak-iras)' % (l, fz))
             continue
         print('== %s / %s  %s' % (l, fz, time.strftime('%H:%M:%S')), flush=True)
-        if fz in ('iras', 'meres', 'minoseg') and not os.environ.get('PARDES_SOR_TARTVA') and not f.a.sor_nelkul:
+        if fz in ('iras', 'meres', 'minta', 'minoseg') and not os.environ.get('PARDES_SOR_TARTVA') and not f.a.sor_nelkul:
             raise Allj('nehéz fázis: a gépsoron át indítsd (FUTOLAP.md 3. pont)')
         t = time.time()
         with open(os.path.join(f.m, 'fazis_kezdet'), 'w') as g:
