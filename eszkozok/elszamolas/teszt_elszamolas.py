@@ -535,7 +535,42 @@ def k2_jelentes(jegy, prof, sorok, tarolt):
     all_(k == list(range(1, len(k) + 1)), 'jelentés: a kérdések számozása: %s' % k)
 
 
-TETELEK = (hianyzo_tabla, t1_d62, t2_szakasz, t3_bdb_mutato, t4_mar_kezelt, t6_azonos, t7_jelolt,    # az 5. a `rontasok`
+def lsj_beiras_utan(jegy, prof, sorok, tarolt):
+    """KI23.3: a beírt LSJ-cellának a régi (`ma`) alakja a `lsj` / `lsj_uritett` naplóból jön; nem illő naplónál hiba."""
+    d = tempfile.mkdtemp(prefix='elszamolas_lsj_')
+    try:
+        def cellak(g1, g2):
+            ir(os.path.join(d, 'konkordancia', 'LSJ_teljes.tsv'),
+               [['Strong_padded', 'Teljes_szocikk'], ['G0001', g1], ['G0002', g2]])
+
+        def naplo(lanc, strong, regi, uj):
+            ut = os.path.join(d, 'naplok', 'BEOLVASZTAS', lanc, 'naplo.tsv')
+            sor = dict(azon=lanc + '-00001', lanc=lanc, fajta='csere', tabla='konkordancia/LSJ_teljes.tsv',
+                       kulcs='Strong_padded=' + strong, mezo='Teljes_szocikk', pozicio='0', regi=regi, uj=uj, ok='t',
+                       tanuk='-', indok='t', proveniencia='manual', vonatkozik='')
+            oszlopok = E.beolvasztasi_naplo.NAPLO_OSZLOPOK
+            ir(ut, [['# BEOLVASZTÁSI NAPLÓ | lanc=%s | alap=%s' % (lanc, 'a' * 40)], list(oszlopok),
+                    [sor[o] for o in oszlopok]])
+        ir(os.path.join(d, 'adat', 'lsj_forras_javitas.tsv'),
+           [['strong', 'jelzes', 'szoveg'], ['G0001', '', 'uj jelentes helyes'], ['G0002', '', 'x']])
+        cellak('uj jelentes helyes', '')
+        all_(E.Kornyezet(d).lsj('G0001') == ('', ''), 'lsj napló nélkül: a beírt cellának nincs régi alakja')
+        naplo('lsj', 'G0001', 'uj jelentes hibas', 'uj jelentes helyes')
+        naplo('lsj_uritett', 'G0002', 'potszoveg', '')
+        ctx = E.Kornyezet(d)
+        all_(ctx.lsj('G0001') == ('hibas', 'helyes'), 'lsj beírás után: %s' % (ctx.lsj('G0001'),))
+        all_(ctx.lsj('G0002')[0] == 'potszoveg', 'lsj kiürítés után: %s' % (ctx.lsj('G0002'),))
+        cellak('kezzel atirt', '')
+        try:
+            E.Kornyezet(d).lsj('G0001')
+            all_(False, 'lsj: a cellára nem illő napló nem hiba')
+        except ValueError:
+            pass
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+TETELEK = (lsj_beiras_utan, hianyzo_tabla, t1_d62, t2_szakasz, t3_bdb_mutato, t4_mar_kezelt, t6_azonos, t7_jelolt,    # az 5. a `rontasok`
            k2_nyitott, k2_nem_letezo, k2_felulir, k2_jelentes,
            t8_regi_hely, t9_megszunt_jelentes)
 

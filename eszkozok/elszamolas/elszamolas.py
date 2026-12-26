@@ -22,11 +22,14 @@ REPO = os.path.dirname(os.path.dirname(ITT))
 sys.path.insert(0, os.path.join(REPO, 'eszkozok', 'azonossag'))
 import elemzo  # noqa: E402
 import itelet  # noqa: E402
+import naplo as beolvasztasi_naplo  # noqa: E402
 sys.path.append(os.path.join(REPO, 'eszkozok'))      # a végére: az azonosság-modulokat ne árnyékolja
 # Név szerint megszűnt segédtábla: tábla -> az utódok útvonalai. Egy helyen áll, a folt-kapuban.
 from folt_kapu import MEGSZUNT_TABLAK  # noqa: E402
 
 KI_MAPPA = 'naplok/ELSZAMOLAS_meres'
+# a LSJ-cellákat író láncok: a beírt cella régi (`ma`) alakja a naplójukból jön
+LSJ_NAPLO_LANCOK = ('lsj', 'lsj_uritett')
 RETEGEK = itelet.RETEGEK
 
 OSZTALYOK = ('bevitt', 'hianyzo', 'kimaradt')
@@ -267,6 +270,23 @@ class Kornyezet:
             self._m['sece'] = d
         return self._m['sece'].get((strong, elemzo.normalizal(ma)))
 
+    def _lsj_beiras_elott(self, nyers):
+        """A KI23.3 beírása után a nyers cella már a javított: a `ma` alakot adó, beírás előtti cellát a két lánc
+        naplójának visszaforgatásával állítja elő (`nyers`: {Strong: cella}, helyben). Napló nélkül nem változtat; a
+        cellára nem illő naplósor hiba (a régi alak nem találgatható)."""
+        for lanc in LSJ_NAPLO_LANCOK:
+            ut = self.ut('naplok/BEOLVASZTAS/%s/naplo.tsv' % lanc)
+            if not os.path.isfile(ut):
+                continue
+            for r in reversed(beolvasztasi_naplo.naplo_olvas(ut, lanc)[1]):
+                if (r['tabla'], r['mezo']) != ('konkordancia/LSJ_teljes.tsv', 'Teljes_szocikk'):
+                    continue
+                st = beolvasztasi_naplo.kulcs_bont(r['kulcs']).get('Strong_padded')
+                p, c = int(r['pozicio']), nyers.get(st)
+                if c is None or c[p:p + len(r['uj'])] != r['uj'] or (lanc == 'lsj_uritett' and c != r['uj']):
+                    raise ValueError('%s: a naplósor nem illik a mai LSJ-cellára: %s (%s)' % (r['azon'], st, self.gy))
+                nyers[st] = c[:p] + r['regi'] + c[p + len(r['uj']):]
+
     def lsj(self, strong):
         """(ma, helyes) töredék az LSJ javítósorából: a régi és az új szöveg első eltérő szavai."""
         if 'lsj' not in self._m:
@@ -275,6 +295,7 @@ class Kornyezet:
             nyers = {}
             for _n, m in sorok:
                 nyers.setdefault(m[i], m[s])
+            self._lsj_beiras_elott(nyers)
             self._m['lsj'] = (nyers, {r['strong']: r for r in self.tabla('adat/lsj_forras_javitas.tsv')})
         nyers, jav = self._m['lsj']
         r, regi = jav.get(strong), nyers.get(strong)

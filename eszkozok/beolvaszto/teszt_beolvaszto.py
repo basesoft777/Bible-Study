@@ -2691,12 +2691,14 @@ def test_s1_sajat_sornaplo():
 
 
 def test_y4_valodi_mert_jegyzek():
-    """Az öt valódi sor: mérés nélkül elutasít, magában elég csak a BDB szakasztábláján; Thayer-sor nincs."""
+    """A valódi sorok: mérés nélkül elutasít, magában elég csak a BDB szakasztábláján és (D71) a `PERSEUS_XML` az LSJ-n;
+    Thayer-sor nincs."""
     j = B.Jegyzek.betolt(GYOKER)
     mert = {n: t for n, t in j.tanuk.items() if t.get('mert')}
     assert {'BDB_VERS_SZOREND', 'BDB_VERS_IGEHELY', 'BDB_VERS_BETU', 'SEFARIA_BDB_SZOREND', 'SEFARIA_BDB_BETU'} <= set(mert)
     for nev, t in mert.items():
-        assert t['magaban'] == 'nem' or (t['tabla'], t['mezo']) == (BSZ_, 'szoveg'), nev
+        assert t['magaban'] == 'nem' or (t['tabla'], t['mezo']) == (BSZ_, 'szoveg') or \
+            (nev, t['tabla'], t['mezo']) == (B.LSJ_TANU, B.LSJ_TABLA, B.LSJ_MEZO), nev
         assert 'thayer' not in t['tabla'] and (t['kuszob'] == '-') == nev.startswith('BDB_VERS_'), nev
         if t['fajta_osszes'] == '-':
             s = cs('a', 'b', tabla=t['tabla'], k=BSZ_K, mezo=t['mezo'],
