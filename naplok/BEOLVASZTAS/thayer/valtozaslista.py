@@ -35,7 +35,8 @@ sys.dont_write_bytecode = True
 ITT = os.path.dirname(os.path.abspath(__file__))
 GYOKER = os.path.dirname(os.path.dirname(os.path.dirname(ITT)))
 sys.path[:0] = [ITT, os.path.join(GYOKER, 'naplok', 'THAYER_DONTESEK'), os.path.join(GYOKER, 'eszkozok'),
-                os.path.join(GYOKER, 'eszkozok', 'beolvaszto')]
+                os.path.join(GYOKER, 'eszkozok', 'beolvaszto'),
+                os.path.join(GYOKER, 'archivum', 'thayer_normalizalo')]
 
 import alaki_szabalyok as A  # noqa: E402
 import beolvaszt as B  # noqa: E402

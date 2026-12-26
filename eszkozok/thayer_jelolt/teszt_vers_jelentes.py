@@ -35,8 +35,16 @@ def olvas(ut):
 _C = {}
 
 
+def alap(prov):
+    """A proveniencia a versszám-átváltás jele nélkül (241 KI23.4)."""
+    for jel in V.ATVALT_JEL.values():
+        prov = prov.replace(', %s)' % jel, ')')
+    return prov
+
+
 def folytatas(r):
-    return '(fejléc, folytatas)' in r['proveniencia'] or '(fejléc, folytatas, filemon_atkulcs)' in r['proveniencia']
+    p = alap(r['proveniencia'])
+    return '(fejléc, folytatas)' in p or '(fejléc, folytatas, filemon_atkulcs)' in p
 
 
 def szoveg_ref(r):
@@ -83,7 +91,7 @@ class Tabla(unittest.TestCase):
         g = [(r['konyv'], r['fejezet'], r['vers']) for r in a['sorok'] if r['strong'] == 'G3685']
         self.assertIn(('Filem', '1', '20'), g)
         self.assertNotIn(('Fil', '1', '20'), g)
-        self.assertEqual(sum(1 for r in a['sorok'] if r['konyv'] == 'Filem'), 134)
+        self.assertEqual(sum(1 for r in a['sorok'] if r['konyv'] == 'Filem'), 133)   # 134 - 1 hamis (G1487, 241 KI23.4)
         for r in a['sorok']:
             if r['konyv'] == 'Filem':
                 self.assertIn('filemon_atkulcs', r['proveniencia'])
@@ -145,7 +153,10 @@ class Tabla(unittest.TestCase):
         ures = 0
         for r in adat()['sorok']:
             self.assertIn(r['konyv'], kv)
-            if r['karoli_vers']:
+            if 'atvaltas)' in r['proveniencia'] or 'nincs_link)' in r['proveniencia']:
+                # 241 KI23.4: az átváltott helyen a konyv/fejezet/vers a Thayer száma, a karoli_vers a tábláé (vagy üres)
+                self.assertTrue(not r['karoli_vers'] or r['karoli_vers'] in kk, r)
+            elif r['karoli_vers']:
                 self.assertIn(r['karoli_vers'], kk)
                 self.assertEqual(r['karoli_vers'],
                                  '%s %s:%s' % (V.KAROLI_KONYV.get(r['konyv'], r['konyv']), r['fejezet'], r['vers']))
@@ -187,7 +198,7 @@ class Tabla(unittest.TestCase):
 
     def test_proveniencia(self):
         for r in adat()['sorok']:
-            self.assertIn(r['proveniencia'].split(' | ')[:2],
+            self.assertIn(alap(r['proveniencia']).split(' | ')[:2],
                           (['scope=%s' % r['strong'], 'forras=thayer_jelolt/vers_jelentes.py (fejléc)'],
                            ['scope=%s' % r['strong'], 'forras=thayer_jelolt/vers_jelentes.py (fejléc, folytatas)'],
                            # F0.81 A1: Filemon-átkulcsolás és jelöletlen Júdás-szöveg
@@ -223,6 +234,8 @@ NEM_JAVITOTT_SOR = {'U014'}
 # F07 A10 (b): G1473 — az egyedüli `I.` az angol „I” glossza, nem romai fej (bont.py angol_en_glossza): a seed-201 T127 (Luk 1:43)
 # útvonala `I/2/-` helyett `-/2/-`; a kézi aranyminta-tábla érintetlen, a mai elvárás itt áll
 ARANY_FELULIR = {'T127': '-/2/-'}
+# 241 KI23.4: a V051 (G2190) aranysora a hamis „Luk 1:1”-et rögzítette; az igazolt vers Luk 1:71 (a csereterv versszám-sora)
+ARANY_HELY_FELULIR = {'V051': 'Luk 1:71'}
 
 
 def arany():
@@ -282,7 +295,7 @@ class Aranyminta(unittest.TestCase):
         rossz = []
         for r in arany():
             s = self.sor(r)
-            if '%s %s:%s' % (s['konyv'], s['fejezet'], s['vers']) != r['arany_konyv_vers']:
+            if '%s %s:%s' % (s['konyv'], s['fejezet'], s['vers']) != ARANY_HELY_FELULIR.get(r['azon'], r['arany_konyv_vers']):
                 rossz.append((r['azon'], 'könyv/vers'))
             if r['osztaly'] not in NEM_JAVITOTT and r['azon'] not in NEM_JAVITOTT_SOR and jp(s['utvonal']) != ARANY_FELULIR.get(r['azon'], r['arany_utvonal']):
                 rossz.append((r['azon'], s['utvonal'], r['arany_utvonal']))
@@ -312,6 +325,58 @@ class Aranyminta(unittest.TestCase):
         for r in arany():
             s = self.sor(r)
             self.assertEqual(a['szak'][(s['strong'], s['szakasz'])]['utvonal'], s['utvonal'], r['azon'])
+
+
+class Atvaltas(unittest.TestCase):
+    """241 KI23.4: a versszám-átváltás táblájának alkalmazása (`vers_jelentes.atvalt`)."""
+
+    PROV = 'scope=G0001 | forras=thayer_jelolt/vers_jelentes.py (fejléc%s) | ts=x'
+    KK = {'Zsolt 34:13', 'Mk 4:15', 'Fil 1:18'}
+
+    def sor(self, n, konyv, f, v, kar, jel=''):
+        return ['G0001', n, '2', konyv, f, v, kar, '-', self.PROV % jel]
+
+    def tabla(self, n, fajta, szam, uj='', kar='', szakasz='2'):
+        return {('G0001', n): {'fajta': fajta, 'szakasz': szakasz, 'thayer_szam': szam, 'thayer_uj': uj,
+                               'karoli_vers': kar}}
+
+    def test_szamozas_csak_a_karoli_verset_irja(self):
+        s = [self.sor('1', 'Zsolt', '33', '13', 'Zsolt 33:13')]
+        V.atvalt(s, self.tabla('1', 'szamozas', 'Zsolt 33:13', kar='Zsolt 34:13'), self.KK)
+        self.assertEqual(s[0][3:7], ['Zsolt', '33', '13', 'Zsolt 34:13'])
+        self.assertIn('(fejléc, atvaltas)', s[0][8])
+
+    def test_nincs_link_ures(self):
+        s = [self.sor('1', 'Dán', '4', '2', 'Dán 4:2')]
+        V.atvalt(s, self.tabla('1', 'nincs_link', 'Dán 4:2'), self.KK)
+        self.assertEqual(s[0][6], '')
+        self.assertIn('(fejléc, nincs_link)', s[0][8])
+
+    def test_hamis_vers_es_filemon(self):
+        s = [self.sor('1', 'Mk', '4', '1', 'Mk 4:1'), self.sor('2', 'Filem', '1', '18', 'Filem 1:18', ', filemon_atkulcs')]
+        t = self.tabla('1', 'hamis_vers', 'Mk 4:1', 'Mk 4:15', 'Mk 4:15')
+        t.update(self.tabla('2', 'hamis_filemon', 'Filem 1:18', 'Fil 1:18', 'Fil 1:18'))
+        V.atvalt(s, t, self.KK)
+        self.assertEqual(s[0][3:7], ['Mk', '4', '15', 'Mk 4:15'])
+        self.assertIn('(fejléc, hamis_vers_javitva)', s[0][8])
+        self.assertEqual(s[1][3:7], ['Fil', '1', '18', 'Fil 1:18'])
+        self.assertIn('(fejléc, hamis_filemon_javitva)', s[1][8])
+
+    def test_elteres_es_fel_nem_hasznalt_sor_megall(self):
+        sorok = [self.sor('1', 'Zsolt', '33', '13', 'Zsolt 33:13')]
+        for t in (self.tabla('1', 'szamozas', 'Zsolt 33:14', kar='Zsolt 34:13'),
+                  self.tabla('1', 'szamozas', 'Zsolt 33:13', kar='Zsolt 34:13', szakasz='3'),
+                  self.tabla('1', 'szamozas', 'Zsolt 33:13', kar='Zsolt 999:1'),
+                  self.tabla('9', 'szamozas', 'Zsolt 33:13', kar='Zsolt 34:13')):
+            with self.assertRaises(ValueError):
+                V.atvalt([list(x) for x in sorok], t, self.KK)
+
+    def test_tabla_minden_sora_a_kimenetben(self):
+        t = V.atvaltas_tabla()
+        ki = {(r['strong'], r['sorszam']): r for r in adat()['sorok']}
+        for k, d in t.items():
+            self.assertEqual(ki[k]['karoli_vers'], d['karoli_vers'], k)
+            self.assertIn(', %s)' % V.ATVALT_JEL[d['fajta']], ki[k]['proveniencia'], k)
 
 
 class Determinizmus(unittest.TestCase):

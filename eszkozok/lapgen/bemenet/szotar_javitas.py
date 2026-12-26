@@ -1,7 +1,8 @@
 """lapgen.bemenet.szotar_javitas — B78: a szótári magyar szöveg javítótáblája és a nyersjel-kapu (218c 3. gyökér).
 
 A 4.2 szótári kártya (és a belőle vett glosszák) magyar szövege két táblából jön: a BDB-szakaszok fordítása (B18,
-`adat/bdb_szakasz_hu.tsv`) és a Thayer-szakaszok fordítása (B14, `adat/forditasok.tsv` `sz<n>` sorai). A forrás egyes
+`adat/bdb_szakasz_hu.tsv`) és a Thayer-szakaszok fordítása (B14, `adat/forditasok.tsv` `sz<n>` sorai). A Thayer
+javításai a forrásszövegbe olvadtak (F241-KI23.4), a gerinc a B78-at csak a BDB-re alkalmazza. A forrás egyes
 helyein a digitalizálás vagy a fordítás nyers maradéka áll (feloldatlan rövidítés, „[ET]”, „,;”, betű+szám+görög
 tapadás, nyitva maradt zárójel, a következő szócikk átcsúszott utalója). A forrástáblák nem íródnak át (DT28): a
 javítás egy kézi tábla (`adat/szotar_hu_javitas.tsv`, SEMA 2.77) pontos egyezéssel illesztett cseréje, amelyet a
@@ -138,8 +139,8 @@ def nyersjel_kapu(szotar, strong, sorok, szocikk_szovegek):
         raise BemenetHiba(KAPU_UZENET + '\n  ' + '\n  '.join(hibak))
 
 
-KAPU_UZENET = ('B78: a szótári szövegben nyers jel áll (kiadott lapra nem kerülhet; a javítás helye a B78 '
-               'javítótábla, SEMA 2.77):')
+KAPU_UZENET = ('B78: a szótári szövegben nyers jel áll (kiadott lapra nem kerülhet; a javítás helye a BDB-nél a B78 '
+               'javítótábla, SEMA 2.77, a Thayernél maga a forrásszöveg):')
 
 
 def nyersjel_hibak(szotar, strong, sorok, szocikk_szovegek):

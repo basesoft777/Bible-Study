@@ -2374,8 +2374,9 @@ THAYER_MERT_PONTOSSAG = 'Mért pontosság (%s, %s): %s%% (95%%-os konfidencia-in
     _szazalek(100.0 * THAYER_PONTOSSAG['talalt'] / THAYER_PONTOSSAG['minta']),
     _szazalek(THAYER_PONTOSSAG['ci_also']), _szazalek(THAYER_PONTOSSAG['ci_felso']))
 _TH_SZ = re.compile(r'^sz(\d+)$')
+_TH_HIANYJEL = '[…]'   # a beolvasztott Thayer-szövegben egy kiesett igehely jele (241 KI23.4)
 _TH_REF = re.compile(r'(?:(?<![\w])(?:[1-3]\s?)?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{1,5}\.?\s)?(?<![\d:])(\d{1,3}):(\d{1,3})(?:\s*[-–]\s*\d{1,3})?')
-_TH_FOLYT = re.compile(r'\s*,\s*(\d{1,3})(?![\d:])(?:\s*[-–]\s*\d{1,3})?')
+_TH_FOLYT = re.compile(r'\s*,\s*(\d{1,3})(?![\d:]|\s?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{0,6}\.?\s?\d)(?:\s*[-–]\s*\d{1,3})?')
 
 
 def _th_jel(utvonal, jel):
@@ -2453,7 +2454,8 @@ def _r_magyar_gorog(d, K):
         szov_hu = [hu[n] for n in sorok if n in hu]
         szov_en = [d['en'].get(n, '') for n in sorok if d['en'].get(n)]
         if ut == 'fej':
-            gl = next((g for g in (szotari_glossza.thayer_fej_glossza(s) for s in szov_hu) if g), '')
+            # a jóváhagyott fej-címke elsőbbsége, mint a lapon (`gerinc.thayer_tagolatlan`)
+            gl = cimke.get(ut, '') or next((g for g in (szotari_glossza.thayer_fej_glossza(s) for s in szov_hu) if g), '')
         else:
             gl = next((g for g in (szotari_glossza.thayer_glossza(jel, cimke.get(ut, ''), s) for s in (szov_hu or [''])) if g), '')
             if not gl and szov_hu:
@@ -2511,6 +2513,8 @@ def _r_magyar_gorog(d, K):
     ki += Markup('<ol class="szk-jelentesek">%s</ol>') % test
     if egyeb_hu:
         ki += Markup('').join(Markup('<p class="szk-szoveg jsz">%s</p>') % escape(t) for t in egyeb_hu)
+    if any(_TH_HIANYJEL in t.replace('(%s)' % _TH_HIANYJEL, '') for t in list(hu.values()) + egyeb_hu):   # 241 KI23.4: a szócikk végén egyszer; a „([…])” nem igehely
+        ki += Markup('<p class="szk-szoveg">%s</p>') % F('szk.hianyjel')
     return Markup('<div class="szk" data-nezet="olvaso">%s</div>') % ki
 
 

@@ -336,24 +336,7 @@ def _thayer_cimke_tisztit(g):
 _THAYER_JELOLO_ELEJE_RX = re.compile(r'(?i)(?:%s)\b' % _THAYER_JELOLO_SZO)
 
 
-def _nyers(hu):
-    """A Thayer-szöveg normalizálás előtti alakja (DT1159, DT-F241tmb): a lapgen normalizálója
-    (`lapgen.bemenet.thayer_normalizalo.NormalizaltSzoveg`) `nyers` mezőben hordozza; más szövegnél maga a szöveg."""
-    return getattr(hu, 'nyers', hu)
-
-
-def _normalizalt(hu, g):
-    """A nyersből kinyert glossza a normalizált szöveg alakjában (a kiválasztás nem változik, csak a normalizáló saját
-    cseréi látszanak); nem normalizált szövegnél változatlan."""
-    return hu.reszlet(g) if g and hasattr(hu, 'reszlet') else g
-
-
 def thayer_fej_glossza(hu):
-    """A normalizált Thayer-szövegnél a kiválasztás a nyers alakból történik (`_nyers`, `_normalizalt`). """
-    return _normalizalt(hu, _thayer_fej_glossza(_nyers(hu)))
-
-
-def _thayer_fej_glossza(hu):
     """A Thayer-szócikk fejének magyar meghatározása: a zárójelek nélküli szöveg „:” és „;” határolta első olyan része, amelyben
     nincs görög vagy héber betű, igehely és nyelvtani/forrásmegjegyzés („átkozott, utálatos, … Isten átka alatt álló”). None,
     ha a fej csak alakot és forrást közöl."""
@@ -428,13 +411,6 @@ def _thayer_fej_glossza(hu):
 
 
 def thayer_glossza(jel, cimke, hu):
-    """A normalizált Thayer-szövegnél a kiválasztás a nyers alakból történik (`_nyers`, `_normalizalt`); a jóváhagyott
-    címke változatlan."""
-    g = _thayer_glossza(jel, cimke, _nyers(hu))
-    return g if cimke else _normalizalt(hu, g)
-
-
-def _thayer_glossza(jel, cimke, hu):
     """A Thayer-szakasz olvasói meghatározása: a jóváhagyott címke, ennek híján a magyar szöveg első tagmondata (mint a
     BDB-nél), a görög szó előtt elvágva."""
     g = _idezet_vissza(olvasoi_glossza(jel, cimke, _idezet_rejt(hu)))
@@ -473,7 +449,7 @@ def _idezett_jelentes(hu):
 
 def thayer_csak_alak(hu):
     """A meghatározás nélküli Thayer-szakasz kimondott ténye (F187, T5): párhuzamot vagy alakot közöl."""
-    return 'a szótár csak párhuzamot közöl' if _KLASSZIKUS.search(_nyers(hu) or '') else 'a szótár csak alakot közöl'
+    return 'a szótár csak párhuzamot közöl' if _KLASSZIKUS.search(hu or '') else 'a szótár csak alakot közöl'
 
 
 # --- a BDB-glossza első tagmondata példaleírás (F270.B-3, HF-K4; az F269 HF01 szabálya a forrás ismeretében) -------

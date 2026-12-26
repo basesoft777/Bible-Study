@@ -251,6 +251,9 @@ def kartya(iro, ny, kartya, szo, szo_iras, allapot_fn):
         iro.ures()
     for elem in kartya.apparatus:
         _app_elem(iro, ny, elem, kartya, szo_fn)
+    if kartya.hianyjel:   # 241 KI23.4: a Thayer-szócikk végén egyszer
+        iro.sor(ny.s('s4.p2.app.hianyjel'))
+        iro.ures()
     if kartya.megjegyzes:
         reszek = tuple(ny.s('s4.p2.app.tartomany', vers=m.vers, jel=m.jel, kezdo=m.kezdo, veg=m.veg, nyers=m.nyers,
                             folytatas=m.folytatas) for m in kartya.megjegyzes)

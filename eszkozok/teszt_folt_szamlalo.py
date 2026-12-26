@@ -4,13 +4,12 @@
 
 Mindegyik szűkítésre van (a) álpozitív eset, amely a szűkítés nélkül találatot adna, és (b) valódi eset, amely továbbra is
 találat. Szintetikus bemenet: a függvények belső mintáit és segédeit hívja, nem a teljes adaton fut.
-- SZORA (B-jegyzet 1.): `SZORA_RX`; valódi eset a D19-ben javított G1941 sz2 régi hibás alakja (az `adat/szotar_hu_javitas.tsv`
-  sorából), álpozitív az ige-t tartalmazó teljes mondat.
+- SZORA (B-jegyzet 1.): `SZORA_RX`; valódi eset a D19-ben javított G1941 sz2 régi hibás alakja, álpozitív az ige-t tartalmazó teljes mondat.
 - OCR (B-jegyzet 2.): maqaf-szóhatár (`_heber_tokenek`), szomszédos pár (`heber_forditott_parok`), egyszeres előtag
   (`heber_ismeretlen`); valódi: G2288 sz3 `יוּמָת מות`, G1286 `הִפְחִיר`.
 - NEVALAK (A-jegyzet): `NEVALAK_RX`; valódi: Diodorus, klasszikus Sophocles-hely.
 - KONYVFELOLDAS (D-jegyzet 2.): `konyvfeloldas_kihagy`; valódi: nem létező hivatkozás.
-- NORMALIZÁLÓ-BEKÖTÉS: a `thayer_hu` a B78 után normalizál, `--nyers` nem; hiányzó modulnál jelzősor (csonk-normalizálóval).
+- THAYER-OLVASÁS: a `thayer_hu` a forrás szövegét adja (nincs futásidejű normalizálás).
 
 Futtatás: python eszkozok/teszt_folt_szamlalo.py
 """
@@ -30,19 +29,13 @@ import folt_szamlalo as FS  # noqa: E402
 GYOKER = os.path.dirname(ESZKOZOK)
 
 
-def _g1941_sz2_regi():
-    """A B78 javítótábla G1941 sz2 sorának `hibas_alak` mezője (a D19 előtti, csonka szöveg)."""
-    with open(os.path.join(GYOKER, 'adat', 'szotar_hu_javitas.tsv'), encoding='utf-8') as f:
-        for s in f:
-            m = s.rstrip('\n').split('\t')
-            if len(m) > 3 and m[0] == 'Thayer' and m[1] == 'G1941' and m[2] == 'sz2':
-                return m[3]
-    raise AssertionError('a G1941 sz2 javítósor hiányzik')
+# a D19 előtti, csonka G1941 sz2 szöveg (a javítás a Thayer-forrásba olvadt, F241-KI23.4)
+G1941_SZ2_REGI = 'a Septuaginta nagyon gyakran a קָרָא szóra;'
 
 
 class SzoraTeszt(unittest.TestCase):
     def test_regi_g1941_alak_tovabbra_is_talalat(self):
-        regi = _g1941_sz2_regi()
+        regi = G1941_SZ2_REGI
         self.assertIsNotNone(FS.SZORA_RX.search(regi), regi)
 
     def test_csonka_elliptikus_alak_talalat(self):
@@ -134,57 +127,23 @@ class NevalakTeszt(unittest.TestCase):
             self.assertIsNone(FS.NEVALAK_RX.search(s), s)
 
 
-class NormalizaloBekotesTeszt(unittest.TestCase):
-    """A Thayer-normalizáló bekötése: a `thayer_hu` a B78 UTÁN normalizál, a `--nyers` nem; hiányzó modulnál jelzősor."""
+class ThayerOlvasasTeszt(unittest.TestCase):
+    """A `thayer_hu` a forrás szövegét adja, a B78 meglévő soraival (a Thayer javításai a forrásba olvadtak)."""
 
-    def setUp(self):
-        import tempfile
-        self.tmp = tempfile.mkdtemp()
-        os.makedirs(os.path.join(self.tmp, 'adat'))
-        with open(os.path.join(self.tmp, 'adat', 'forditasok.tsv'), 'w', encoding='utf-8') as f:
-            f.write('szotar\tstrong\tjelentes_szam\tforditas_hu\n')
-            f.write('Thayer\tG0001\tsz1\tHIBAS alak\n')
-        with open(os.path.join(self.tmp, 'adat', 'szotar_hu_javitas.tsv'), 'w', encoding='utf-8') as f:
-            f.write('szotar\tstrong\tkulcs\thibas_alak\tjavitott_alak\n')
-            f.write('Thayer\tG0001\tsz1\tHIBAS\tJAVITOTT\n')
-        self.lattott = []
-        self.regi = (FS.NYERS, FS._normalizalo)
-        FS.NYERS = False
-
-        def csonk(gy):
-            if FS.NYERS:
-                return None
-            def normalizal(t):
-                self.lattott.append(t)
-                return t.replace('JAVITOTT', 'NORMALIZALT')
-            return normalizal
-        FS._normalizalo = csonk
-
-    def tearDown(self):
+    def test_forrasszoveg_valtozatlan(self):
         import shutil
-        FS.NYERS, FS._normalizalo = self.regi
-        shutil.rmtree(self.tmp, ignore_errors=True)
-
-    def test_b78_utan_normalizal(self):
-        ki = FS.thayer_hu(self.tmp)
-        self.assertEqual(ki[('G0001', 'sz1')], 'NORMALIZALT alak')
-        self.assertEqual(self.lattott, ['JAVITOTT alak'])   # a normalizáló a B78 UTÁNI szöveget kapta
-
-    def test_nyers_nem_normalizal(self):
-        FS.NYERS = True
-        ki = FS.thayer_hu(self.tmp)
-        self.assertEqual(ki[('G0001', 'sz1')], 'JAVITOTT alak')
-        self.assertEqual(self.lattott, [])
-
-    def test_hianyzo_modul_jelzosor_es_nyers_meres(self):
-        import subprocess
-        FS._normalizalo = self.regi[1]
-        ki = subprocess.run([sys.executable, os.path.join(ESZKOZOK, 'folt_szamlalo.py'), '--ok', 'THAYER-NEVALAK-ANGOL',
-                             '--gyoker', self.tmp], capture_output=True, text=True, encoding='utf-8').stdout.split('\n')
-        jel = 'normalizáló: nincs (eszkozok/lapgen/bemenet/thayer_normalizalo.py hiányzik) — nyers mérés'
-        self.assertIn(jel, ki)
-        self.assertEqual([s for s in ki if s.strip()][-1], '0')
-        self.assertTrue(ki.index(jel) < ki.index('THAYER-NEVALAK-ANGOL: 0'))
+        import tempfile
+        d = tempfile.mkdtemp()
+        try:
+            os.makedirs(os.path.join(d, 'adat'))
+            with open(os.path.join(d, 'adat', 'forditasok.tsv'), 'w', encoding='utf-8') as f:
+                f.write('szotar\tstrong\tjelentes_szam\tforditas_hu\n')
+                f.write('Thayer\tG0001\tsz1\tAeschylus \'x\' alak\n')
+            with open(os.path.join(d, 'adat', 'szotar_hu_javitas.tsv'), 'w', encoding='utf-8') as f:
+                f.write('szotar\tstrong\tkulcs\thibas_alak\tjavitott_alak\n')
+            self.assertEqual(FS.thayer_hu(d)[('G0001', 'sz1')], "Aeschylus 'x' alak")
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
 
 
 class KonyvfeloldasTeszt(unittest.TestCase):
@@ -467,11 +426,12 @@ class OcrItteletTeszt(unittest.TestCase):
                   'G0918 sz2: ismeretlen טלמי'):
             self.assertNotIn(k, ki)
         self.assertEqual([t for t in ki if ': ismeretlen ' in t], [])
-        # T4: a normalizáló `heber_sorrend` lépése megfordítja a nyers sorrendű futamot (G2476 sz6), a B78 a pontokkal határosat
-        # (G1909 sz41); a `futam` részmérés ezért már egyiket sem látja, az ítélettábla pedig a T4 utáni Macula-egyezéseket
-        self.assertNotIn('G2476 sz6: futam נצב עמד קום', ki)
+        # T4: a forrásszövegben a héber futam sorrendje javított (G1909 sz41; a Thayer-csere, F241-KI23.4), ezért a `futam`
+        # részmérés nem látja, az ítélettábla pedig a T4 utáni Macula-egyezéseket. Négy hely név szerint nyitott, mert a vak
+        # ítélet az új sorrendet nem tartotta jobbnak (naplok/BEOLVASZTAS/thayer/nyitott_nev_szerint.tsv).
         self.assertNotIn('G1909 sz41: futam פ על ברית כרת', ki)
-        self.assertEqual(ki, [])
+        self.assertEqual(sorted(t.split(':')[0] for t in ki), ['G2476 sz6', 'G3056 sz17', 'G4723 sz2',
+                                                               'G5579 sz2'])
         self.assertEqual(FS.thayer_ocr_itelet(GYOKER)['G1909|sz44|משל על'], ('nem_hiba', 'normalizalt_sorrend'))
         self.assertEqual(FS.nyitott_thayer_forras_ocr(GYOKER), ['G3474 sz2: ismeretlen מורום'])
 

@@ -26,7 +26,7 @@ from lapgen.bemenet.konyvek import b63_konyvek
 from lapgen.bemenet.nyelv import cimke_cellaalakok
 from lapgen.bemenet.szavak import b08_tahot
 from lapgen.bemenet.szotar_javitas import b78_szotar_hu_javitas, nyersjel_hibak
-from lapgen.bemenet.thayer_normalizalo import normalizal as thayer_normalizal
+from lapgen.bemenet import thayer_versszam
 
 SZOTAR_BDB = 'BDB'
 SZOTAR_THAYER = 'Thayer'
@@ -637,7 +637,6 @@ class Gerinc:
         írja, a fordítás-állapot ELAVULT tételt kap (kiadási módban BUKÁS). A régi generátor az elavult sort üresnek
         vette."""
         szakaszok, elavult = [], set()
-        jav = b78_szotar_hu_javitas(self._b)
         for r in sorted(self._thayer_szakaszok().get(strong_kod, []), key=lambda x: int(x['sorszam'])):
             if r['utvonal'] == _UT_CIM:
                 continue
@@ -645,10 +644,10 @@ class Gerinc:
             f = (forditasok.nyers('Thayer', strong_kod, strong_kod, kulcs, 'forditas_hu')
                  or forditasok.nyers('Thayer', strong_kod, strong_kod[0] + str(int(strong_kod[1:])), kulcs,
                                      'forditas_hu'))
-            hu = jav.javit('Thayer', strong_kod, kulcs, f[0]) if f and f[0] else None
-            hu = thayer_normalizal(hu)   # K39/K42/K46: a B78 UTÁN (a B78 a nyers szövegre illeszkedik)
+            hu = f[0] if f and f[0] else None   # a javítások a forrásszövegben állnak (F241-KI23.4)
             if hu and f[1] == 'elavult':
                 elavult.add(kulcs)
+            hu = thayer_versszam.alkalmaz(self._b, strong_kod, r['sorszam'], hu)   # 241 KI23.4: Károli-számozás
             angol = ('%s %s' % (r.get('jel') or '', r.get('szoveg') or '')).strip()
             szakaszok.append((('', r['utvonal']), szakasz_jel(r['utvonal']), hu, angol, kulcs))
         self._nyersjel[('Thayer', strong_kod)] = nyersjel_hibak(
@@ -783,17 +782,21 @@ def b19_bdb_vers_jelentes(b):
 def b20_thayer_szakaszok(b):
     """B20 — a Thayer-szócikkek szakaszai Strong-számonként (a szakasztábla rendjében; a magyar szöveg a
     fordítástáblából jön, B14). A szakasz angol szövege a javított forrásé (GK-N178, N178): a `javitassal` illesztésű
-    sorba a javítótábla (a B20 második útvonala) beszúrja a hiányzó szöveget, a közös `thayer_bemenet` útján (ugyanaz a
-    javítás, mint a fordításé). A `javitassal` szócikk javítás nélkül, illetve a nem illeszkedő javítás BemenetHiba."""
+    sorba a javítótábla (a B20 második útvonala) `javitva` sora beszúrja a hiányzó szöveget, a közös `thayer_bemenet`
+    útján (ugyanaz a javítás, mint a fordításé); a `beolvasztva` sor szövege már a szakaszban áll, nem szúrja be
+    (F241-KI23.4). A `javitassal` szócikk `javitva` / `beolvasztva` sor nélkül, illetve a nem illeszkedő javítás
+    BemenetHiba."""
     szakasz_ut, javitas_ut = b._utvonalak('B20')
 
     def betolt():
         jav = thayer_bemenet.javitas_olvas(b._teljes_utvonal(javitas_ut))
+        beo = thayer_bemenet.beolvasztva_olvas(b._teljes_utvonal(javitas_ut))
         ki = {}
         sorok = _sorok(b, 'B20', ('strong', 'sorszam', 'utvonal', 'jel', 'szoveg', 'illesztes'), szakasz_ut)
-        javitott = {st for st, _sorszam in jav}
+        javitott = {st for st, _sorszam in list(jav) + list(beo)}
         for st in {r['strong'] for r in sorok if r['illesztes'] == 'javitassal'} - javitott:
-            raise BemenetHiba('B20: %s: `javitassal` illesztés, de nincs `javitva` sora a javítótáblában' % st)
+            raise BemenetHiba('B20: %s: `javitassal` illesztés, de nincs `javitva` vagy `beolvasztva` sora a '
+                              'javítótáblában' % st)
         for r in sorok:
             try:
                 szoveg = thayer_bemenet.javitott_szoveg(r, jav)

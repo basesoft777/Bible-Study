@@ -584,32 +584,6 @@ def test_g_proba_nem_irhato():
         assert kod != 0 and pillanat(g) == elotte
 
 
-def test_h_thayer_proba():
-    import thayer_proba
-    m, okok = thayer_proba.meres(GYOKER)
-    szamok = (m['szakasz'], m['elter'], m['egyezik'], m['tobbi'], m['tobbi_valtozatlan'])
-    assert szamok == (17220, 1932, 1932, 15288, 15288), szamok
-    lapon = (m['elter_cim'], m['elter_tovabbi_fej'], m['elter_lapon'])
-    assert lapon == (0, 16, 1916), lapon
-    assert (m['lapra'], m['lapra_egyezik']) == (11533, 11533), (m['lapra'], m['lapra_egyezik'])
-    assert (m['elavult'], m['elavult_elter']) == (49, 7), (m['elavult'], m['elavult_elter'])
-    assert m['visszajatszas_egyezik'] and m['visszavonas_eredeti'] and m['visszavont_szakasz'] >= 200
-    assert m['kapu_atment'] == 0 and okok == {'tanu_nelkul': m['csere']}, okok
-    sorok, kapu = thayer_proba.alaki_meres(GYOKER)
-    assert sorok == {'alaki: idezojel': 1798, 'alaki: nevalak': 637, 'alaki: zarojel_szokoz': 8,
-                     'tartalmi: idézőjelpár héber betűvel': 4,
-                     'tartalmi: kétséges névalak (Sophocles, Homer, „to <név>”)': 53,
-                     'tartalmi: B78 kézi javítósor': 708, 'tartalmi: héber szórend': 316,
-                     'tartalmi: árva „>” törlése': 342} and sum(sorok.values()) == m['csere'], sorok
-    assert (kapu['javasolt'], kapu['bement'], kapu['elutasitva']) == (1541, 1541, 0), kapu
-    assert (kapu['szakasz'], kapu['b78_nem_illik_utana'], kapu['glossza_valtozna']) == (1153, 20, 194), kapu
-    assert kapu['visszajatszas_egyezik'] and kapu['visszavonas_eredeti'], kapu
-    _s, et = thayer_proba.alaki_meres(GYOKER, ('et_torles',))
-    assert (et['javasolt'], et['bement'], et['elutasitva'], et['szakasz']) == (403, 403, 0, 259), et
-    assert (et['b78_nem_illik_utana'], et['glossza_valtozna']) == (403, 0), et
-    assert et['visszajatszas_egyezik'] and et['visszavonas_eredeti'], et
-
-
 def test_i_valodi_jegyzek():
     j = B.Jegyzek.betolt(GYOKER)
     for nev, t in j.tanuk.items():
@@ -1093,37 +1067,6 @@ def test_u5_alaki_es_tartalmi_egy_cellaban():
             B.visszajatssz(allapot, [sor])
         else:
             _hiba_varhato(lambda: B.visszajatssz(allapot, [sor]), 'alaki szabály eredménye')
-
-
-def test_u3_szabalyok_a_lapgennel_egyeznek():
-    """A teljes Thayer-adaton a szabályok ugyanazt adják, mint a lapgen normalizálója; betűt és számot csak a névalak
-    cserél."""
-    ut = os.path.join(GYOKER, 'eszkozok')
-    if ut not in sys.path:
-        sys.path.insert(0, ut)
-    from lapgen.bemenet import thayer_normalizalo as tn
-    f = B.Tablak(GYOKER).tabla(B.FORDITASOK)
-    db = collections.Counter()
-    for i in f.adat_sorok():
-        if f.cella(i, 'szotar') != 'Thayer' or f.cella(i, 'mezo') != 'forditas_hu':
-            continue
-        t = f.cella(i, 'forditas_hu')
-        for nev, lapgen in (('nevalak', tn.nevalak), ('idezojel', tn.idezojel),
-                            ('zarojel_szokoz', lambda x: tn._ZAROJEL_SZOKOZ_RX.sub(r'(\1)', x))):
-            uj, kell = t, lapgen(t)
-            for s, e, x in reversed(A.szerkesztesek(nev, t)):
-                uj = uj[:s] + x + uj[e:]
-                db[nev] += 1
-            if uj != kell:                      # csak a név szerint kizárt, kétséges helyeken
-                kizart = re.search(r'Sophocles|Homer| to (?:Xenophon|Aristotle)', t) if nev == 'nevalak' else \
-                    A._HEBER.search(t) if nev == 'idezojel' else None
-                assert kizart, (nev, i)
-                db['kizart ' + nev] += 1
-            if nev != 'nevalak':
-                assert [c for c in uj if c.isalnum()] == [c for c in t if c.isalnum()], (nev, i)
-    assert db['nevalak'] > 600 and db['idezojel'] > 800 and db['zarojel_szokoz'], db
-    # az elavult és a `teljes` sorok is benne vannak (a próba 53 helye csak az élő szakaszoké)
-    assert db['kizart nevalak'] == 54 and db['kizart idezojel'] == 2, db
 
 
 def test_n_mappa_ut():
@@ -3377,7 +3320,7 @@ def test_za1_rogzitett_naplo():
             f.write(b)
         _at_mer(g, 0)
     t = B.Tablak(GYOKER).tabla(M.JEGYZEK_UT)                    # a valódi jegyzék olvasható
-    assert [t.cella(i, 'lanc') for i in t.adat_sorok()] == [M.LANC]
+    assert [t.cella(i, 'lanc') for i in t.adat_sorok()] == [M.LANC, 'thayer']
     B.rogzitett(GYOKER)
 
 

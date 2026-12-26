@@ -689,10 +689,13 @@ JAVITOTABLAK = {
     'BDB': (('adat/szotar_hu_javitas.tsv', 'hibas_alak', 'javitott_alak', ('szotar', 'BDB'), ('kulcs', 'adat/bdb_szakasz_hu.tsv')),
             ('adat/bdb_forras_javitas.tsv', 'forras_alak', 'javitott_alak', ('allapot', 'javitva'), _NYERS),
             ('adat/bdb_igehely_javitas.tsv', 'forras_hivatkozas', 'javitott_hivatkozas', ('allapot', 'javitva'), None)),
-    'Thayer': (('adat/szotar_hu_javitas.tsv', 'hibas_alak', 'javitott_alak', ('szotar', 'Thayer'), None),
-               ('adat/thayer_forras_javitas.tsv', 'elotte', 'javitott_alak', ('allapot', 'javitva'), None)),
+    # a Thayer javítórétegei a forrásszövegbe olvadtak (F241-KI23.4): l. `OLVADT_RETEG`
+    'Thayer': (),
     'SECE': (('adat/sece_javitas.tsv', 'forras_alak', 'javitott_alak', None, None),),
 }
+# Javítóréteg, amely már nincs: a javításai a forrásszövegben állnak; a mérés ezt kiírja, nem néma nulla
+OLVADT_RETEG = {'Thayer': ('adat/szotar_hu_javitas.tsv és adat/thayer_forras_javitas.tsv',
+                           'naplok/BEOLVASZTAS/thayer/naplo.tsv')}
 _HEBER = re.compile('[\u05d0-\u05ea]')
 
 
@@ -835,6 +838,11 @@ def javitoreteg(s, ctx):
         return 'lsj_forras_javitas' if s.strong in ctx._m['lsj_jav'] else ''
     if not s.ma:
         return ''
+    if s.szotar in OLVADT_RETEG and ('olvadt', s.szotar) not in ctx._m:
+        rel, napl = OLVADT_RETEG[s.szotar]
+        print('JELZÉS: a %s %s sorai a forrásszövegbe olvadtak (napló: %s); ebből a rétegből nincs találat'
+              % (rel, s.szotar, napl), file=sys.stderr)
+        ctx._m[('olvadt', s.szotar)] = True
     megengedett = {}
     for rel, regi, uj, szuro, szakasz in JAVITOTABLAK.get(s.szotar, ()):
         k = ('javidx', rel, s.szotar)

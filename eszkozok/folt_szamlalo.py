@@ -15,7 +15,7 @@ de a kiírásban külön sor jelzi (`kivétel (adat/hibaok_kivetel.tsv): <n>`; a
 `elavult kivétel: <n>`), mindkettő a záró szám előtt. A kivétel nem nulla: az ok `allapot`-a nem `kesz`, amíg van kivétel.
 
 Használat:
-    python eszkozok/folt_szamlalo.py --ok BDB-KONYVFELOLDAS [--gyoker DIR] [--peldak N] [--nyers]
+    python eszkozok/folt_szamlalo.py --ok BDB-KONYVFELOLDAS [--gyoker DIR] [--peldak N]
     python eszkozok/folt_szamlalo.py --lista
 
 Mit nem mér: a minta az ok jellegzetes alakját keresi; a számláló nem bizonyítja, hogy a forma minden előfordulása
@@ -83,36 +83,9 @@ def bdb_hu(gy):
     return {(s[i_st], s[i_sz]): javit(jav, ('BDB', s[i_st], s[i_sz]), s[i_hu]) for s in sorok[1:] if len(s) > i_hu}
 
 
-# A Thayer-normalizáló (K39/K42/K46) a MÉRT fa kódjából jön (`<gyoker>/eszkozok/lapgen/bemenet/thayer_normalizalo.py`),
-# ugyanazzal a `normalizal` függvénnyel és ugyanott, mint a lapgenerátor `thayer_fa`-ja: a B78 UTÁN. `NYERS` (--nyers):
-# normalizálás nélkül mér. A `NORMALIZALO_ALLAPOT` a mérés jelzősora (a main írja ki a záró szám előtt).
-NYERS = False
-NORMALIZALO_ALLAPOT = None
-NORMALIZALO_UT = os.path.join('eszkozok', 'lapgen', 'bemenet', 'thayer_normalizalo.py')
-
-
-def _normalizalo(gy):
-    """A mért fa `normalizal` függvénye, vagy None (--nyers, ill. a modul hiányzik); az állapotsort beállítja."""
-    global NORMALIZALO_ALLAPOT
-    if NYERS:
-        NORMALIZALO_ALLAPOT = 'normalizáló: kikapcsolva (--nyers) — nyers mérés'
-        return None
-    ut = os.path.join(gy, NORMALIZALO_UT)
-    if not os.path.isfile(ut):
-        NORMALIZALO_ALLAPOT = 'normalizáló: nincs (%s hiányzik) — nyers mérés' % NORMALIZALO_UT.replace(os.sep, '/')
-        return None
-    spec = importlib.util.spec_from_file_location('thayer_normalizalo_gy', ut)
-    m = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m)
-    NORMALIZALO_ALLAPOT = 'normalizáló: %s' % NORMALIZALO_UT.replace(os.sep, '/')
-    return m.normalizal
-
-
 def thayer_hu(gy):
-    """{(strong, 'sz<n>'): magyar szöveg a B78 cseréivel, majd a Thayer-normalizálóval} (a `forditasok.tsv` Thayer
-    `sz<n>` sorai; a normalizáló a B78 UTÁN, mint a lapgen `thayer_fa`; `--nyers`-sel, ill. hiányzó modulnál nyers)."""
-    jav = b78(gy)
-    norm = _normalizalo(gy)
+    """{(strong, 'sz<n>'): a `forditasok.tsv` Thayer `sz<n>` sorainak magyar szövege}. A Thayer javításai a forrásszövegbe
+    olvadtak (F241-KI23.4); a javítótáblában maradt Thayer-sort a lap sem alkalmazza."""
     sorok = tsv(os.path.join(gy, 'adat', 'forditasok.tsv'))
     fej = sorok[0]
     ki = {}
@@ -121,8 +94,8 @@ def thayer_hu(gy):
         if r.get('szotar') != 'Thayer' or not re.match(r'^sz\d+$', r.get('jelentes_szam', '')):
             continue
         st = r['strong'] if re.match(r'^G\d{4}$', r['strong']) else 'G%04d' % int(r['strong'][1:])
-        hu = javit(jav, ('Thayer', st, r['jelentes_szam']), r.get('forditas_hu') or '')
-        ki[(st, r['jelentes_szam'])] = str(norm(hu)) if norm and hu else hu
+        hu = r.get('forditas_hu') or ''
+        ki[(st, r['jelentes_szam'])] = hu
     return ki
 
 
@@ -334,7 +307,7 @@ def futam_alak(futam):
 
 def heber_nyers_sorrendu_futamok(hu, nyers):
     """A magyar szöveg ≥2 egységes héber futamai, amelyek betűre egyeznek a nyers angol szakasz egy futamával: a nyers
-    forrás vizuális (fordított) sorrendje a magyarban megmaradt (a B78 és a normalizáló nem fordította meg). A palindrom
+    forrás vizuális (fordított) sorrendje a magyarban megmaradt (a javítás nem fordította meg). A palindrom
     futam (az egységek sorrendje megfordítva is ugyanaz: `יום יום`) kimarad, mert a sorrend belőle nem dönthető el.
     Kimenet: a futam alakja (`futam_alak`), előfordulásonként."""
     nyers_alakok = {futam_alak(f) for f in heber_futamok(nyers) if len(f) >= 2}
@@ -532,6 +505,27 @@ def ok_thayer_idezojel_angol(gy):
     """Az angol forrás egyszeres idézőjele a Thayer magyar szövegében („'a mélység'”), a magyar „…” helyett."""
     rx = re.compile(r"(?<![\w’'])'[^'\n]{2,60}'(?![\w])")
     return ['%s %s: %s' % (k[0], k[1], m.group(0)) for k, hu in thayer_hu(gy).items() for m in rx.finditer(hu)]
+
+
+def ok_thayer_tsv_szovegvesztes(gy):
+    """A `Thayer_teljes.tsv` konverziójában kiesett szöveg (`adat/thayer_forras_javitas.tsv`, SEMA 2.38), amely a szakasztábla
+    szövegében sem áll ott (szóközök nélkül mérve)."""
+    def ures(x):
+        return re.sub(r'\s', '', x)
+    sorok = tsv(os.path.join(gy, 'adat', 'thayer_forras_javitas.tsv'))
+    szakasz = {}
+    for r in tsv(os.path.join(gy, 'adat', 'thayer_szakaszok.tsv'))[1:]:
+        szakasz[r[0], r[1]] = r
+    fej = tsv(os.path.join(gy, 'adat', 'thayer_szakaszok.tsv'))[0]
+    j = fej.index('szoveg')
+    ki = []
+    for r in sorok[1:]:
+        d = dict(zip(sorok[0], r))
+        if d['allapot'] not in ('javitva', 'beolvasztva'):
+            continue
+        if ures(d['elotte'] + d['javitott_alak']) not in ures(szakasz[d['strong'], d['sorszam']][j]):
+            ki.append('%s sz%s: %s' % (d['strong'], d['sorszam'], d['javitott_alak'][:40]))
+    return ki
 
 
 def ok_bdb_rovidites_nyers(gy):
@@ -885,6 +879,7 @@ OKOK = collections.OrderedDict([
     ('THAYER-ZAROJEL-SZETES', ok_thayer_zarojel_szetes),
     ('THAYER-SZORA', ok_thayer_szora),
     ('THAYER-IDEZOJEL-ANGOL', ok_thayer_idezojel_angol),
+    ('THAYER-TSV-SZOVEGVESZTES', ok_thayer_tsv_szovegvesztes),
     ('BDB-ROVIDITES-NYERS', ok_bdb_rovidites_nyers),
     ('BDB-ZAROJEL', ok_bdb_zarojel),
     ('SECE-HEBER-BETUCSERE', ok_sece_heber_betucsere),
@@ -937,7 +932,6 @@ def main():
     ap.add_argument('--gyoker', default=ITT)
     ap.add_argument('--peldak', type=int, default=0)
     ap.add_argument('--lista', action='store_true')
-    ap.add_argument('--nyers', action='store_true', help='a Thayer-szöveget normalizálás nélkül méri')
     ap.add_argument('--teljes', action='store_true', help='KAROLI-SZOTARI-ALAK: a ragvizsgálat is a teljes táblán fut')
     a = ap.parse_args()
     if a.teljes and a.ok != 'KAROLI-SZOTARI-ALAK':
@@ -946,8 +940,6 @@ def main():
         for k, f in OKOK.items():
             print('%s\t%s' % (k, ' '.join(f.__doc__.split())))
         return 0
-    global NYERS
-    NYERS = a.nyers
     gy = os.path.abspath(a.gyoker)
     nyers = ok_karoli_szotari_alak(gy, teljes=True) if a.teljes else OKOK[a.ok](gy)
     talalat, kivett, elavult = kivetel_szetvalaszt(nyers, kivetelek(gy, a.ok))
@@ -956,8 +948,6 @@ def main():
     elavult = sorted(set(elavult) | set(elavult_b))
     for t in talalat[:a.peldak]:
         print('  ' + t)
-    if NORMALIZALO_ALLAPOT:
-        print(NORMALIZALO_ALLAPOT)
     # A kivételes és az elavult sor a záró szám ELŐTT áll: a `folt_kapu.py --futtat` az utolsó egész számot olvassa.
     print('kivétel (adat/hibaok_kivetel.tsv): %d' % len(kivett))
     print('besorolatlan kivétel (a fő értékben marad): %d' % len(besorolatlan))

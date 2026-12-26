@@ -56,8 +56,7 @@ THAYER_MAPPA = os.path.join('naplok', 'THAYER_BELSO_meres')
 
 # --- a bemenetek (a referencia.tsv ujjlenyomatához) -------------------------------------------------------------
 _BDB_HU = ['adat/bdb_szakasz_hu.tsv', 'adat/szotar_hu_javitas.tsv', 'adat/hibaok_kivetel.tsv']
-_TH_HU = ['adat/forditasok.tsv', 'adat/szotar_hu_javitas.tsv', 'eszkozok/lapgen/bemenet/thayer_normalizalo.py',
-          'adat/hibaok_kivetel.tsv']
+_TH_HU = ['adat/forditasok.tsv', 'adat/szotar_hu_javitas.tsv', 'adat/hibaok_kivetel.tsv']
 _MAC_H = ['konkordancia/Macula_heber_*.tsv']
 _KONYV = ['konkordancia/Konyv_normalizalo_tabla.tsv', 'konkordancia/TAHOT_kivonat.tsv', 'konkordancia/BDB_strong_alias.tsv'] + _MAC_H
 _VJ = ['adat/thayer_vers_jelentes.tsv', 'konkordancia/TAGNT_kivonat.tsv']
@@ -82,6 +81,7 @@ BEMENETEK = {
     'THAYER-FORRAS-OCR': _TH_HU + _THSZ + _MAC_H + ['adat/thayer_ocr_itelet.tsv'],
     'THAYER-NEVALAK-ANGOL': _TH_HU, 'THAYER-ZAROJEL-SZETES': _TH_HU, 'THAYER-SZORA': _TH_HU,
     'THAYER-IDEZOJEL-ANGOL': _TH_HU,
+    'THAYER-TSV-SZOVEGVESZTES': ['adat/thayer_forras_javitas.tsv', 'adat/thayer_szakaszok.tsv'],
     'BDB-ROVIDITES-NYERS': _BDB_HU, 'BDB-ZAROJEL': _BDB_HU,
     'SECE-HEBER-BETUCSERE': ['konkordancia/SECE_G_teljes.tsv', 'adat/sece_javitas.tsv', 'adat/sece_betucsere_itelet.tsv',
                              'adat/lxx_strong_javitas.tsv', 'konkordancia/Macula_gorog.tsv'] + _MAC_H,
@@ -127,7 +127,7 @@ BEMENETEK = {
 
 # --- az okok ------------------------------------------------------------------------------------------------------
 FOLT_OKOK = ('BDB-KONYVFELOLDAS', 'THAYER-FORRAS-OCR', 'THAYER-NEVALAK-ANGOL', 'THAYER-ZAROJEL-SZETES', 'THAYER-SZORA',
-             'THAYER-IDEZOJEL-ANGOL', 'BDB-ROVIDITES-NYERS', 'BDB-ZAROJEL', 'SECE-HEBER-BETUCSERE',
+             'THAYER-IDEZOJEL-ANGOL', 'THAYER-TSV-SZOVEGVESZTES', 'BDB-ROVIDITES-NYERS', 'BDB-ZAROJEL', 'SECE-HEBER-BETUCSERE',
              'KAROLI-SZOTARI-ALAK', 'BDB-HIVATKOZAS-STRONG-NINCS')
 for _ok in FOLT_OKOK:      # a kivétellista minden folt-ok bemenete
     BEMENETEK[_ok] = BEMENETEK[_ok] + [x for x in ('adat/hibaok_kivetel.tsv',) if x not in BEMENETEK[_ok]]
@@ -375,7 +375,6 @@ class Meres:
         self.SK = importlib.import_module('szerep_kizart')
         t, F, H = self.tar, self.F, self.H
         ut = lambda u: tarmod.norm_ut(u)
-        t.csere(F, 'NYERS', False)
         # a tiszta, soronkénti segédek gyorsítótárazva (a szabály ugyanaz, csak egyszer fut alakonként)
         for modul, nevek in ((F, ('nfc', 'massalhangzo')), (H, ('heber_lemma',))):
             for nev in nevek:
@@ -385,7 +384,7 @@ class Meres:
                     'thayer_ocr_jeloltek', 'konyvfeloldas_jeloltek', 'sece_betucsere_jeloltek',
                     'bdb_hivatkozas_strong_nincs'):
             t.memoizal(F, nev, ut)
-        t.memoizal(F, 'thayer_hu', lambda gy: (ut(gy), F.NYERS))
+        t.memoizal(F, 'thayer_hu', ut)
         t.memoizal(H, 'tsv_sorok', ut)
         for nev in ('pontcim_jeloltek', 'pontcim_jelolheto', 'sece_homonim_jeloltek'):
             t.memoizal(H, nev, lambda: None)

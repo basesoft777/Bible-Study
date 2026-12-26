@@ -8,6 +8,9 @@ Szabály: a `thayer_vers_jelentes.tsv`-ben csak az `osz_szamozas_atvaltas.tsv` `
 mezőben, pontosan a listán álló versre (`nincs_link`: üresre); a `thayer_szakaszok.tsv` `szoveg`-e és a `forditasok.tsv`
 Thayer-sorainak `forditas_hu`-ja és `forras_hash`-e bájtra azonos; a második futás 0 változás. Fejezetszabály nincs: a lista
 soronkénti kulccsal (`strong:sorszam`) dolgozik, és a kulcs mai értékét is megköveteli.
+
+Beírás után (`--alap`) a beíró átkulcsolás két további változását is elfogadja: a proveniencia jelét a listán álló sorokon, és a
+`hamis_vers` / `hamis_filemon` soroknál (`adat/thayer_versszam_atvaltas.tsv`) a `konyv`, `fejezet`, `vers`, `karoli_vers` új értékét.
 """
 import os
 import re
@@ -79,17 +82,42 @@ def beir(tabla, L):
     return (fej, ki), n
 
 
-def tabla_hibak(elott, utan, L):
+def hamis_sorok():
+    """{strong:sorszam: sor-dict} a javított versszámokra (241 KI23.4)."""
+    fej, sorok = olvas('adat/thayer_versszam_atvaltas.tsv')
+    ki = [dict(zip(fej, r)) for r in sorok]
+    return {d['strong'] + ':' + d['sorszam']: d for d in ki if d['fajta'].startswith('hamis_')}
+
+
+def proveniencia_jo(elott, utan, listan):
+    """Változatlan, vagy (listán álló soron) csak az átváltás jele került be; a hamis Filemonnál a `filemon_atkulcs` kikerül."""
+    if elott == utan:
+        return True
+    jel = re.search(r', (atvaltas|nincs_link|hamis_vers_javitva|hamis_filemon_javitva)\) \| ts=', utan)
+    return bool(listan and jel) and utan.replace(', ' + jel.group(1) + ')', ')') in (
+        elott, elott.replace(', filemon_atkulcs', ''))
+
+
+def tabla_hibak(elott, utan, L, hamis=()):
     if elott[0] != utan[0] or len(elott[1]) != len(utan[1]):
         return ['a fejléc vagy a sorszám változott']
     fej = elott[0]
     kv, st, so = fej.index('karoli_vers'), fej.index('strong'), fej.index('sorszam')
     terv, h = {r['sorkulcs']: r for r in L}, []
+    hamis = dict(hamis)
+    ky, pr = fej.index('konyv'), fej.index('proveniencia')
     for a, b in zip(elott[1], utan[1]):
         k = a[st] + ':' + a[so]
         r = terv.get(k)
         c = cel(r) if r else None
-        if a[:kv] + a[kv + 1:] != b[:kv] + b[kv + 1:]:
+        d = hamis.get(k)
+        if d:
+            konyv, fv = d['thayer_uj'].rsplit(' ', 1)
+            a = a[:ky] + [konyv] + fv.split(':') + a[ky + 3:]
+            c = d['karoli_vers']
+        if not proveniencia_jo(a[pr], b[pr], c is not None):
+            h.append('%s: a proveniencia más módon változott' % k)
+        if a[:kv] + a[kv + 1:pr] + a[pr + 1:] != b[:kv] + b[kv + 1:pr] + b[pr + 1:]:
             h.append('%s: a karoli_vers-en kívüli mező változott' % k)
         elif b[kv] != (a[kv] if c is None else c):
             h.append('%s: %r -> %r, a lista szerint %r' % (k, a[kv], b[kv], a[kv] if c is None else c))
@@ -157,7 +185,7 @@ def main():
     vj, sz, fo = olvas(VJ, commit), olvas(SZ, commit), olvas(FO, commit)
     if commit:
         utan = olvas(VJ)
-        hibak += tabla_hibak(vj, utan, L) + szoveg_hibak(sz, olvas(SZ), fo, olvas(FO))
+        hibak += tabla_hibak(vj, utan, L, hamis_sorok()) + szoveg_hibak(sz, olvas(SZ), fo, olvas(FO))
         print('változott karoli_vers: %d' % sum(a != b for a, b in zip(vj[1], utan[1])))
     else:
         assert vj[0][:2] == ['strong', 'sorszam']

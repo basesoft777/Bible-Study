@@ -69,7 +69,7 @@ class TestAngolAdatbazis(unittest.TestCase):
         cls.con.close()
 
     def test_thayer_mind_a_15_beszuras(self):
-        sorok = self.con.execute("SELECT strong, javitott_alak FROM thayer_forras_javitas WHERE allapot='javitva'").fetchall()
+        sorok = self.con.execute("SELECT strong, javitott_alak FROM thayer_forras_javitas WHERE allapot IN ('javitva','beolvasztva')").fetchall()
         self.assertEqual(len(sorok), 15)
         for strong, alak in sorok:
             nyers = self.con.execute('SELECT teljes_szocikk FROM thayer WHERE strong=?', (strong,)).fetchone()[0]
@@ -77,18 +77,19 @@ class TestAngolAdatbazis(unittest.TestCase):
             self.assertIn(alak, q.thayer(self.con, strong), '%s: a beszúrás nem látszik' % strong)
 
     def test_thayer_egyezik_a_magyar_ag_bemenetevel(self):
-        """A javított sorok szövege (a `thayer_bemenet.szakaszok`, amelyből a magyar fordítás készül) a javított angol szócikkben áll."""
+        """A beolvasztott beszúrás (amely a magyar ág bemenetében, a szakasztáblában áll) a javított angol szócikkben is áll. A
+        szakaszok többi javítása (F241-KI23.4) a teljes, nyers szócikkben nincs benne, ezért a teljes szöveg nem vethető össze."""
         import thayer_bemenet
         n = 0
-        for (strong, sorszam) in thayer_bemenet.javitas_olvas():
+        for (strong, sorszam), alak in thayer_bemenet.beolvasztva_olvas().items():
             sor = next(x for x in thayer_bemenet.szakaszok(strong) if x['sorszam'] == int(sorszam))
-            szoveg = sor['szoveg'][len(sor['jel']):] if sor['jel'] and sor['szoveg'].startswith(sor['jel']) else sor['szoveg']
-            self.assertIn(_nows(szoveg), _nows(q.thayer(self.con, strong)), '%s#%s' % (strong, sorszam))
+            self.assertIn(_nows(alak), _nows(sor['szoveg']), '%s#%s' % (strong, sorszam))
+            self.assertIn(_nows(alak), _nows(q.thayer(self.con, strong)), '%s#%s' % (strong, sorszam))
             n += 1
         self.assertEqual(n, 15)
 
     def test_nem_javitott_thayer_valtozatlan(self):
-        javitott = {r[0] for r in self.con.execute("SELECT strong FROM thayer_forras_javitas WHERE allapot='javitva'")}
+        javitott = {r[0] for r in self.con.execute("SELECT strong FROM thayer_forras_javitas WHERE allapot IN ('javitva','beolvasztva')")}
         for (strong, nyers) in self.con.execute('SELECT strong, teljes_szocikk FROM thayer LIMIT 400').fetchall():
             if strong not in javitott:
                 self.assertEqual(q.thayer(self.con, strong), nyers)

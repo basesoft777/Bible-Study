@@ -21,6 +21,7 @@ import szotari_glossza
 
 from lapgen.bemenet import gerinc as gerinc_be
 from lapgen.bemenet import kartya as K
+from lapgen.bemenet import thayer_versszam
 from lapgen.bemenet.jelolt import Jelolt, JeloltHiba
 from lapgen.szoveg import Igehely, Strong
 
@@ -127,6 +128,7 @@ class Kartya:
     # (vers, Tartomany, PontNev, a tartomány igehelye)
     tartomany_pontok: Tuple[Tuple[Igehely, object, PontNev, Igehely], ...] = ()
     takaritas: Tuple[Tuple[str, object], ...] = ()     # (a szakasz jele, K.TakaritasTorles): amit az írásjel-takarítás törölt
+    hianyjel: bool = False                  # a Thayer szócikk magyar szövegében „[…]” áll (241 KI23.4)
 
 
 # --- segédek -------------------------------------------------------------------------------------------------
@@ -1011,7 +1013,7 @@ def thayer_kartya(k, strong, kut_kulcsok, versek):
     nem_idezett, nem_tart = tartomany_bontas(k, nem_idezett, versek)
     return Kartya(strong, SZOTAR_THAYER, olvasoi, helyein, nem_idezett, tartomanyban, pont_nelkul, tuple(app), (),
                   tuple(sorted(elavult, key=lambda x: int(x[2:]))), nem_idezett_tartomanyban=nem_tart,
-                  tartomany_pontok=tart_pontok, takaritas=tuple(torlesek))
+                  tartomany_pontok=tart_pontok, takaritas=tuple(torlesek), hianyjel=thayer_versszam.van_hianyjel([fej] + sz['szakaszok']))
 
 
 def kiejtes_menet(kartyak, latott, kiejto, bdb_jelek):
