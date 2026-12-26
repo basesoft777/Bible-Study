@@ -732,21 +732,20 @@ class AtvettTetelek(unittest.TestCase):
         F241 D19: a BDB-hivatkozás javítósorai (F241-D19-BDBHIV) 6 esetet feloldanak (1Sám 3:26 → Ézs 3:26, 1Sám
         26:29 → 1Sám 26:19, Péld 57–59:1 → Zsolt 57–59:1); a jellel 2 marad (Jób 14:23, Jer 12:18).
         F241-BDB (#1283): a Jer 12:18 kétkezes javítósorral Jer 12:13 lett (`adat/szotar_hu_javitas.tsv`, H6975 sz3);
-        a jellel 1 marad (Jób 14:23), a Jer 12:18 nem áll a lapon."""
+        a jellel 1 marad (Jób 14:23), a Jer 12:18 nem áll a lapon.
+        F241-KI16.7 (ki16_7.tsv, H2403 sz5): a Jób 14:23 (a Jób 14 a Károliban 22 versből áll) a „Jób 13:23 (a versben kétszer)”
+        elírása volt, javítva; a lapon jellel álló hely nem marad, ezért a jelet egy szerkesztett mondat méri."""
         import re
         szoveg = self.lap['HAMART-001']
         jel = '*(a Károli-fordításban nincs ilyen vers'   # s4.p2.jel.nincs_karoli
         minta = lambda vers: r'(?<![\w:])%s(?![\d])' % re.escape(vers)   # noqa: E731
-        self.assertEqual(re.findall(minta('Jer 12:18'), szoveg), [])
-        for vers in ('Jób 14:23',):
-            helyek = [m.end() for m in re.finditer(minta(vers), szoveg)]
-            self.assertTrue(helyek, vers)
-            for h in helyek:
-                self.assertTrue(szoveg[h:h + len(jel) + 1].lstrip().startswith(jel), vers)
-            self.assertNotIn('[%s]' % vers, szoveg)
-        for vers in ('1Sám 3:26', '1Sám 26:29', 'Péld 57:1', 'Péld 58:1', 'Péld 59:1'):
+        for vers in ('Jer 12:18', 'Jób 14:23', '1Sám 3:26', '1Sám 26:29', 'Péld 57:1', 'Péld 58:1', 'Péld 59:1'):
             self.assertIsNone(re.search(minta(vers), szoveg), vers)
-        self.assertEqual(szoveg.count(jel), 1)
+        self.assertRegex(szoveg, r'Jób 13:23 \(a versben kétszer\)')
+        self.assertEqual(szoveg.count(jel), 0)
+        bek = K.Bekezdes([_jelolt('Jób 14:22; Jób 14:23')])
+        K.karoli_szamozas(bek, {}, ({'Jób 14:22'}, {'Jób'}), None, 'H2403')
+        self.assertEqual([x.fajta for x in bek.jeloltek()[0].jelolesek()], [JelFajta.NINCS_KAROLI])
 
 
 class SirNemSiralmak(unittest.TestCase):
