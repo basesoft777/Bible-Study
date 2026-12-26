@@ -86,7 +86,8 @@ IST_FELTETEL = ('A motívumhoz az a vers tartozik, amelyben a név segítségül
                 'megnevezése: a héberben a קָרָא (kárá) ige a בְּשֵׁם (besém, »a nevén«) vonzattal, a görögben az ἐπικαλέω (epikaleó) '
                 'ige az ὄνομα (onoma) szóval. Ahol a név helyén csak névmási rag áll („nevedet”), az a vers nem tartozik ide. '
                 'Kimondott kivétel a Kármel-hegyi jelenet (1Kir 18:25–26), ahol Baál neve áll, ellenpontként.')
-TAHOT = collections.defaultdict(list)       # vers → a tokenek sorrendben (a `Forras` tölti)
+IST_LEIRAS = 'a név után névmási rag, névmás vagy más név áll, vagy egyik sem'      # az 5. minta megjegyzése (DT-F241keloh)
+TOKENEK = collections.defaultdict(list)     # vers → a TAHOT, ill. a TAGNT tokenjei sorrendben (a `Forras` tölti)
 
 
 def sha1(s):
@@ -111,8 +112,7 @@ class Forras:
         self.tok, self.lemma = collections.defaultdict(set), collections.defaultdict(set)
         for ut in ('konkordancia/TAHOT_kivonat.tsv', 'konkordancia/TAGNT_kivonat.tsv'):
             for r in tabla(ut):
-                if 'TAHOT' in ut:
-                    TAHOT[r['Igehely']].append(r)
+                TOKENEK[r['Igehely']].append((r['Strong-szám'], r['Rövid jelentés']))
                 self.tok[r['Igehely']].add(r['Strong-szám'])
                 self.lemma[r['Strong-szám']].add(betuk(r['Szótő']))
         self.valt = collections.defaultdict(set)
@@ -369,7 +369,7 @@ def pr1355_hibak(sorok):
             h.append('az új sor már bent van: %s %s' % (r['tabla'], r['kulcs']))
         if r['allapot'] not in ('atviheto', 'uj_sor'):
             h.append('nem átvihető: %s %s (%s)' % (r['tabla'], r['kulcs'], r['allapot']))
-    return h + ist_hibak(sorok) + ist_feltetel_hibak(sorok)
+    return h + ist_hibak(sorok) + ist_feltetel_hibak(sorok) + ist_leiras_hibak(sorok)
 
 
 def csere_utan(sorok, ut):
@@ -383,7 +383,7 @@ def csere_utan(sorok, ut):
 def besem_utan(vers):
     """Mi áll a TAHOT-ban a versben a קָרָא (H7121) mellett álló בְּשֵׁם (H9003 + H8034) után: `rag`, `nev`, `egyik_sem`, `Jahve`; üres,
     ha a szerkezet nincs a versben. A két szó távolsága legfeljebb 8 token (a mérés ablaka)."""
-    t = [(r['Strong-szám'], r['Rövid jelentés']) for r in TAHOT[vers]]
+    t = TOKENEK[vers]
     ki = set()
     for i, (st, _) in enumerate(t):
         if st == 'H8034' and i and t[i - 1][0] == 'H9003' and any(x[0] == 'H7121' for x in t[max(0, i - 8):i + 9]):
@@ -391,6 +391,32 @@ def besem_utan(vers):
             ki.add('Jahve' if kov[0] == 'H3068' else 'rag' if 'H9020' <= kov[0] <= 'H9030' else
                    'nev' if kov[1][:1].isupper() else 'egyik_sem')
     return ki
+
+
+def ist_leiras_hibak(sorok):
+    """A „nem az Úr neve áll a név után” ok leírása (az 5. minta megjegyzése, a lapon a névtábla cellakezdő alakja) a címke minden
+    sorára igaz: a csoportra (`ist_feltetel_hibak`) és az egyenkénti sorokra (101. minta) a TAHOT, ill. a TAGNT szerint."""
+    h, cimke = [], 'nem az Úr neve áll a név után'
+    okok = [c for c in csere_utan(sorok, 'adat/elutasitasi_okok.tsv') if len(c) > 4 and c[1] in ('*', 'ISTENTISZT-001')]
+    megj = [c[4] for c in okok if c[0] == '5' and c[1] == 'ISTENTISZT-001']
+    alak = [c[2] for c in csere_utan(sorok, 'adat/olvasoi_nevtabla.tsv') if c[:2] == ['ok_leiras_cella', cimke]]
+    if megj != [IST_LEIRAS] or alak != ['A' + IST_LEIRAS[1:]]:
+        h.append('ISTENTISZT-001: az ok leírása eltér: %s | %s' % (megj, alak))
+    egyen, csoport = [], []
+    for c in csere_utan(sorok, 'adat/jeloltek.tsv'):
+        if len(c) > 4 and c[0] == 'ISTENTISZT-001' and c[3] == 'elutasítva':
+            o = next((x for x in sorted(okok, key=lambda x: int(x[0])) if re.search(x[2], c[4], re.I)), None)
+            if o and o[3].replace(' (összesítő sor)', '') == cimke:
+                (csoport if '(blokk=' in c[2] else egyen).append(c[1])
+    for v in egyen:
+        t = TOKENEK[v]
+        gorog = any(t[i][0] == 'G3686' and any(x[0] in ('G4771', 'G3778') for x in t[i + 1:i + 3]) for i in range(len(t)))
+        b = besem_utan(v)
+        if not gorog and not (b and b <= {'rag', 'nev'}):
+            h.append('ISTENTISZT-001: az ok leírása nem igaz: %s (%s)' % (v, ', '.join(sorted(b)) or 'nincs szerkezet'))
+    if csoport != ['2Móz 31:2'] or len(egyen) != 13:
+        h.append('ISTENTISZT-001: az ok nem 1 csoportos és 13 egyenkénti soré: %s, %d' % (csoport, len(egyen)))
+    return h
 
 
 def ist_feltetel_hibak(sorok):
@@ -540,6 +566,7 @@ def proba(f, sorok):
             ('átírt első mondat (1Móz 1:5)', 'az első mondat eltér', elront('1Móz 1:5', 'meghívás', 'hívogatás')),
             ('bővítetlen indok (2Móz 31:2)', 'az első mondat eltér', elront('2Móz 31:2', ', vagy sem rag, sem név nem áll.', '.')),
             ('az elutasítási ok változna (2Móz 31:2)', 'az elutasítási ok változna', elront('2Móz 31:2', 'nem az Úr neve', 'más név')),
+            ('bővítetlen ok-leírás a névtáblában', 'az ok leírása eltér', nelkul('ok_leiras_cella / nem az Úr neve')),
             ('oda nem illő vers a csoportban (1Móz 12:8)', '2Móz 31:2 indoka nem igaz',
              [dict(r, uj_sor=r['uj_sor'].replace('Zsolt 80:19', '1Móz 12:8')) if r['kulcs'].startswith('kulon_kontextus / Zsolt') else r
               for r in pr])):

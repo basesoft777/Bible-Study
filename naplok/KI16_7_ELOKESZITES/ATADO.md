@@ -1,8 +1,8 @@
 # KI16.7 — írás nélküli előkészítés (D83): átadó
 
-**Javítva, 2026-12-26 (D115, az egyetlen javítókör):** a beírás menete és a várt számok: `FOPROBA_BEIRAS.md`. A szótári cserelista: `csere/ki16_7.tsv` (készítő: `csere_keszit.py`). A #1355 sorai a teljes régi sor szerint íródnak (`beir_1355.py`); a szerkesztő M2-döntése után mind beírható (DT-F241kelod–kelog).
+**Javítva, 2026-12-26 (D115, az egyetlen javítókör):** a beírás menete és a várt számok: `FOPROBA_BEIRAS.md`. A szótári cserelista: `csere/ki16_7.tsv` (készítő: `csere_keszit.py`). A #1355 sorai a teljes régi sor szerint íródnak (`beir_1355.py`); a szerkesztő M2-döntése után mind beírható (DT-F241kelod–keloh).
 
-**Mért lelet:** a Károli-háló 94 régi sorából 143 új sor lesz (89 a régi kulcson marad, 54 új kulcsú), 5 régi sor megszűnik. 138 sor új szövege kész, 1 sor szövege változatlan (Ján 7:49), 4 ALVIL-sor (8 vers) nyitva. Az ellenőrző: 0 hiba, 3 jelzés; a 27 bukó próba mind bukik. Az `adat/` nem változott.
+**Mért lelet:** a Károli-háló 94 régi sorából 143 új sor lesz (89 a régi kulcson marad, 54 új kulcsú), 5 régi sor megszűnik. 138 sor új szövege kész, 1 sor szövege változatlan (Ján 7:49), 4 ALVIL-sor (8 vers) nyitva. Az ellenőrző: 0 hiba, 3 jelzés; a 28 bukó próba mind bukik. Az `adat/` nem változott.
 
 scope=a Károli-háló 94 összesítő sora (HAMART-001, TEREMT-001, ALVIL-001) | forras=naplok/INDOK_ITELET/karoli_sorlista.jsonl, adat/jeloltek.tsv (gyűjtőág, 43711bf17), TAHOT/TAGNT_kivonat, Karoli_1908 | ts=2026-12-24
 
@@ -27,7 +27,7 @@ Bármelyik kimarad, a lap hibás címkét kap, vagy a lapgenerálás megáll.
 | 4 | a három blokklista (`naplok/F123_teljesseg_HAMART-001_blokkok.tsv`, `…ALVIL-001_blokkok.tsv`, `naplok/F239_U1_TEREMT-001_teljesseg_blokkok.tsv`) | 504 kulcscsere, 23 sor törlése | `blokk_csere.tsv` |
 
 - **Sorrend:** előbb `python naplok/KI16_7_ELOKESZITES/ellenoriz.py` a gyűjtőág akkori fején. A régi sorok sha1-ét méri; ha hibát ad, a `keszit.py` futtatandó újra. A sorszámok maiak: egy menetben, egyszerre kell alkalmazni, törlésnél hátulról előre.
-- **Az új sor mezői:** `igehely` = `uj_igehely`, `forras_kereses` = `uj_forras_kereses`, `indoklas` = `uj_indoklas`, `karoli_szo` = `uj_karoli_szo`; a többi mező a régi sorból. A `dontes_ref` végére a D77, a D102 és a megfelelő DT-F241 jel kerül.
+- **Az új sor mezői:** `igehely` = `uj_igehely`, `forras_kereses` = `uj_forras_kereses`, `indoklas` = `uj_indoklas`, `karoli_szo` = `uj_karoli_szo`; a többi mező a régi sorból. A `dontes_ref` végére a D77, a D102 és a megfelelő helyőrzős döntés jele kerül.
 - **Beírás után az `ellenoriz.py` szükségszerűen hibát ad** (a régi szöveg már nincs ott); a beírást a tábla és a lista egyezésével kell mérni.
 - **Amit még nézni kell:** a `naplok/INDOK_ITELET/karoli_halo.py`, a `teszt_ellenoriz_36.py`, a `teszt_ellenoriz_37_38.py` és a `teszt_szerkezet.py` a blokklistákat olvassa; a hatást nem mértem.
 - **Az ALVIL-001 két egyverses nyitott sora** (Ján 11:31, Mk 7:26) a mai, többes számú szöveggel megállítaná az ALVIL-lap generálását (F283-kapu). Ha az ALVIL most nem készül, az öt ALVIL-sor (730–734) beírása a blokklistájával együtt kihagyható.

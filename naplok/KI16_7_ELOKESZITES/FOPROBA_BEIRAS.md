@@ -1,6 +1,6 @@
 # KI16.7 — futólap a főpróba beírásához (2026-12-26)
 
-**Mért lelet:** a szótári cserelista 47 cseréje (22 cella) a próbán hiánytalanul beíródott: elutasított 0, nem talált 0. A #1355 20 sora mind beírható, és velük 9 további sor (az ISTENTISZT-001 négy összesítő sora és 5 átsorolási sor). Az `ellenoriz.py` a 99f624faf-on 0 hibát ad. **A D94 megjegyzése a lapon hamis számot adna, ha a kód nem változik (lent, 1. pont).**
+**Mért lelet:** a szótári cserelista 47 cseréje (22 cella) a próbán hiánytalanul beíródott: elutasított 0, nem talált 0. A #1355 20 sora mind beírható, és velük 11 további sor (az ISTENTISZT-001 négy összesítő sora, 2 ok-leírás és 5 átsorolási sor). Az `ellenoriz.py` a 99f624faf-on 0 hibát ad. **A D94 megjegyzése a lapon hamis számot adna, ha a kód nem változik (lent, 1. pont).**
 
 *scope=naplok/KI16_7_ELOKESZITES/ listái | forras=eldobható klón: 99f624faf + B b72d64789, C 381f9bd0e, KI23.7 142d2655b listái (31 194 csere, szövegcserével); `beolvaszt.py` éles menete a klónon | modell=claude-opus-5-6 | ts=2026-12-26*
 
@@ -10,15 +10,14 @@
 
 ## Parancsok, sorrendben
 1. **Fájlok átvitele:**
-   `git checkout origin/claude/f241-ki16-7-elokeszites -- naplok/KI16_7_ELOKESZITES naplok/KI16_meres/KI16_7_1355_besorolas.tsv dontesek/uj/f241-ki16-7-elokeszites.md`
-   `git checkout origin/claude/f241-ki16-7-adat -- dontesek/uj/f241-ki16-7-adat.md` (DT-F241ksa–ksj; a ksj-t a DT-F241kelod módosítja)
-   A `naplok/KI16_meres/` alatti fájl változására a lapszintű hibaszám kapuja (E56) újramérést kér; a zárómérésnél ez úgyis fut.
+   `git checkout origin/claude/f241-ki16-7-elokeszites -- naplok/KI16_7_ELOKESZITES dontesek/uj/f241-ki16-7-elokeszites.md dontesek/uj/f241-ki16-7-adat.md`
+   A `dontesek/uj/f241-ki16-7-adat.md` (DT-F241ksa–ksj; a ksj-t a DT-F241kelod módosítja) ezen az ágon már bent van, bájtra a `claude/f241-ki16-7-adat` ág 8efb1a9b5 fejéről; onnan külön nem kell.
 2. **A lista friss-e:** `python naplok/KI16_7_ELOKESZITES/csere_keszit.py --gyoker .`, majd `git diff --exit-code naplok/KI16_7_ELOKESZITES/csere/`. Várt: „csere: 47 | 36 + 2 + 1 + 8 | cella: 22”, eltérés nincs. Ha egy régi alak nem pontosan egyszer áll, a szkript név szerint megáll.
 3. **Szótári próba:** `python eszkozok/beolvaszto/beolvaszt.py beolvaszt naplok/KI16_7_ELOKESZITES/csere/ki16_7.tsv --lanc ki16_7` (kb. 1 perc). Várt: csere 47, változott cella 22, elutasított 0.
 4. **Szótári beírás:** ugyanez `--ir` kapcsolóval; commit a naplóval (`naplok/BEOLVASZTAS/ki16_7/naplo.tsv`) együtt.
 5. **Kizárások, ellenőrzés írás előtt:** `python naplok/KI16_7_ELOKESZITES/ellenoriz.py`. Várt: hiba 0, jelzés 3. Beírás után szükségszerűen hibát ad.
 6. **A Károli-háló** (`csere.tsv`, `okok_csere.tsv`, `blokk_csere.tsv`, `arva_olvasoi_indoklasok.tsv`) egy commitban, az `ATADO.md` táblája szerint. Kész beíró szkript nincs. A sorszámok a 99f624faf-ra jók: **a 7. pont előtt** írandó, mert az új sort szúr az `elutasitasi_okok.tsv`-be. Várt: 89 csere, 54 új, 5 törölt sor; 2 minta; 504 blokk-csere és 23 törlés; 74 árva sor törlése.
-7. **A #1355 sorai:** `python naplok/KI16_7_ELOKESZITES/beir_1355.py`, majd `--ir`. A teljes régi sor szerint illeszt, sorszám szerint soha. Várt: csere 26, új sor 3, hiba 0.
+7. **A #1355 sorai:** `python naplok/KI16_7_ELOKESZITES/beir_1355.py`, majd `--ir`. A teljes régi sor szerint illeszt, sorszám szerint soha. Várt: csere 28, új sor 3, hiba 0.
 8. **Teszt várt szövege:** `eszkozok/lapgen/tesztek/teszt_f280_g1.py` 278. sora: `git diff 6050369ec 8efb1a9b5 -- eszkozok/lapgen/tesztek/teszt_f280_g1.py | git apply`.
 
 ## Utána újragenerálandó
@@ -41,6 +40,7 @@ A szerkesztő, 2026-12-26: „Igen, mehet az új szöveg” (DT-F241kelod). A 13
 | `adat/jeloltek.tsv`, 1Móz 41:52 (két helyen a sorban) | 21 vers | 19 vers |
 | `adat/jeloltek.tsv`, 2Móz 31:2 (két helyen a sorban) | 12 vers | 14 vers |
 | `adat/jeloltek.tsv`, 2Móz 31:2, az első mondat vége | „hanem névmási rag vagy más név.” | „hanem névmási rag vagy más név, vagy sem rag, sem név nem áll.” |
+| `adat/elutasitasi_okok.tsv` 5. minta, `adat/olvasoi_nevtabla.tsv` `ok_leiras_cella` (DT-F241keloh) | „A besém után névmási rag vagy más név áll” | „A név után névmási rag, névmás vagy más név áll, vagy egyik sem” |
 | `naplok/F123_teljesseg_ISTENTISZT-001_blokkok.tsv`, Zsolt 80:19 (1 sor), Ézs 40:26 (2 sor) | kulon_kontextus | besem_JHVH_nelkul |
 | `naplok/F123_teljesseg_ISTENTISZT-001.md`, 2. szakasz táblája | 12; 21 | 14; 19 |
 
@@ -50,5 +50,5 @@ A hat blokk együtt 470 vers marad. Az `ellenoriz.py` méri ezt, a feltétel bá
 1. **H8034, a D94 megjegyzése.** Az adatba a szerkesztő szövege kerül. A KI23.7 héber–Károli átváltása (D80) viszont a megjegyzés számait is átírja, és a lapon ez állna: „1Móz 32:8 (héber számozás: 32:9) [helyesen 32:27 (héber számozás: 32:28); a héber számozásban 32:28 (héber számozás: 32:29)]”. Ez hamis. Javaslat: az `atvaltott()` függvény (`eszkozok/lexikon_general.py` és `eszkozok/lapgen/bemenet/kartya.py`, a KI23.7 foltja után) a `[helyesen …]` zárójelben álló számot is hagyja békén: `or re.search(r'\[helyesen [^\]]*$', szoveg[max(0, m.start() - 60):m.start()])`. A `lexikon_general.py` függvényén próbálva: „1Móz 32:8 (héber számozás: 32:9) [helyesen 32:28; a héber számozásban 32:29]”. **E nélkül a D94 cseréje ne kerüljön lapra.**
 2. **H2555, 1Krón 12:17.** Mindkét cella ma is 12:17, ezért csere nincs. A BDB itt a Károlival egyező számot írja (a Sefaria is 12:17; a חָמָס a TAHOT-ban és a „gonoszság” a Károliban a 12:17-ben áll), az átváltás mégis 12:16-ot tesz a lapra. Javaslat: egy sor a KI23.7 kivételtáblájába (`bdb_vers_jelentes.py`, `KAROLI_SZAMU_HELY`): `('H2555', '1Krón 12:17'): 1`. Ugyanezt kérte a KI24.2 előkészítése is; a próbája itt nem futott.
 3. **H0127, רֶמֶס → רֶמֶשׂ (22. sor):** a listán van, a DT-F241ksc döntése szerint. A Sefaria BDB-szövege is רֶמֶס-t ír, tehát a szótár saját alakja lehet; tanúként `nem_dont` jelöléssel áll a sorban.
-4. **ISTENTISZT-001, az elutasítási ok leírása** (`adat/elutasitasi_okok.tsv` 5. minta, `adat/olvasoi_nevtabla.tsv` `ok_leiras_cella`): „A besém után névmási rag vagy más név áll”. Ez az ok-tábla cellájaként a lapra kerül, és a csoport öt versére nem igaz (1Krón 6:65, 4Móz 32:38, Józs 21:9, Eszt 2:14, Ézs 40:26); a négy régi versre eddig sem volt az. A listán nincs, mert a döntés csak a 2Móz 31:2 sorára szólt. Kapitányi döntés kell: a leírás ugyanígy bővüljön-e. Az Ézs 40:26 maga lezárva: átkerült (DT-F241kelog).
+4. **Lezárva: az ISTENTISZT-001 ok-leírása** a listán van (DT-F241keloh).
 5. **H8034 sz9, Ámós 4:13:** csak a betű javul (צְבָאוֺת); a futam széthullott rendje és zárójele marad.

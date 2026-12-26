@@ -413,6 +413,8 @@ M2_UJ = ('A motívumhoz az a vers tartozik, amelyben a név segítségül hívá
 # a másik négy összesítő sor mai feltétele (adat/jeloltek.tsv)
 NEGY_REGI = ('A motívumhoz az a vers tartozik, amelyben a hívás az Úr nevére irányul: a héberben a קָרָא (kárá) után a בְּשֵׁם (besém) és '
              'az Úr neve, a יְהוָה (Jahve) áll, a görögben az ἐπικαλέω (epikaleó) mellett az ὄνομα (onoma) és az Úr megnevezése.')
+# az elutasítási ok leírása (5. minta; a névtábla cellakezdő alakja csak a kezdőbetűben térhet el; DT-F241keloh)
+LEIRAS_REGI, LEIRAS_UJ = ' besém után névmási rag vagy más név áll', ' név után névmási rag, névmás vagy más név áll, vagy egyik sem'
 ATSOROLT = (('Zsolt 80:19', 'strong', 'DT-F241keloe'), ('Ézs 40:26', 'strong', 'DT-F241kelog'), ('Ézs 40:26', 'szotar', 'DT-F241kelog'))
 IST_BLOKK = 'naplok/F123_teljesseg_ISTENTISZT-001_blokkok.tsv'
 IST_MD = 'naplok/F123_teljesseg_ISTENTISZT-001.md'
@@ -446,6 +448,11 @@ def m2_tobbi():
              ((NEGY_REGI, M2_UJ), ('12 vers, az első itt', '14 vers, az első itt'), ('sor 12 versre', 'sor 14 versre'),
               ('hanem névmási rag vagy más név. ', 'hanem névmási rag vagy más név, vagy sem rag, sem név nem áll. '),
               ('nelkul) · DT829\n', 'nelkul) · DT829 · DT-F241keloe · DT-F241kelof · DT-F241kelog\n'))),
+            ('adat/elutasitasi_okok.tsv', 'ok-leírás (DT-F241keloh)', '5 / ISTENTISZT-001 / ^összesítő sor.*nem az Úr neve', 'megjegyzes, proveniencia',
+             '5\tISTENTISZT-001\t', (('\ta' + LEIRAS_REGI + '\t', '\ta' + LEIRAS_UJ + '\t'), (' | ts=2026-11-04\n',
+              '; F241-KI16.7: a megjegyzés bővítése, DT-F241keloh (a kapitány, 2026-12-26) | ts=2026-11-04\n'))),
+            ('adat/olvasoi_nevtabla.tsv', 'ok-leírás (DT-F241keloh)', 'ok_leiras_cella / nem az Úr neve áll a név után', 'olvasoi_nev',
+             'ok_leiras_cella\tnem az Úr neve áll a név után\t', (('\tA' + LEIRAS_REGI + '\t', '\tA' + LEIRAS_UJ + '\t'),)),
             *((IST_BLOKK, 'átsorolás (%s)' % dt, 'kulon_kontextus / %s / %s' % (hely, halo), 'blokk',
                'kulon_kontextus\t%s\t%s\t' % (hely, halo), (('kulon_kontextus', 'besem_JHVH_nelkul'),)) for hely, halo, dt in ATSOROLT),
             (IST_MD, atsorol, '2. szakasz / besem_JHVH_nelkul', 'versszám', '| besem_JHVH_nelkul | ',
@@ -503,7 +510,7 @@ def pr1355(alap, ag):
     ki += m2_tobbi()
     ir('pr1355_atvitel.tsv', ['tabla', 'szerep', 'kulcs', 'valtozo_mezok', 'allapot', 'gyujtoag_sora', 'regi_sor_sha1',
                               'regi_sor', 'uj_sor', 'uj_sor_sha1'], ki,
-       'a sorokban a ⇥ a tabulátor | scope=#1355 három táblája és két függő táblája, az ISTENTISZT-001 összesítő sorainak feltétele és két átsorolás | forras=git %s → %s, a gyűjtőág '
+       'a sorokban a ⇥ a tabulátor | scope=#1355 három táblája és két függő táblája, az ISTENTISZT-001 összesítő sorainak feltétele, egy ok leírása és két átsorolás | forras=git %s → %s, a gyűjtőág '
        'munkafájljai | ts=%s' % (alap[:9], ag[:9], '2026-12-26; beírás: a teljes régi sor szerint (`beir_1355.py`), sorszám szerint soha'))
     return ki
 

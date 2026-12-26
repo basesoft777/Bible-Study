@@ -6,7 +6,7 @@
 
 scope=a #1355 (6050369ec..8efb1a9b5) adat/ adatsorai | forras=gyűjtőág 894f6db08; A=claude/f241-ki23-3-szal cb1f5a418, B=claude/f241-ki23-4-szal bcd4d4146, C=claude/f241-ki23-5-szal cae4241b7; konkordancia/TAHOT_kivonat.tsv | modell=claude-sonnet-5-6 | ts=2026-12-26
 
-Soronkénti tábla: `naplok/KI16_meres/KI16_7_1355_besorolas.tsv`. Az előző előkészítés (`naplok/KI16_7_ELOKESZITES/`) változatlanul érvényes a Károli-hálóra; a 20 tartalmi sor átvitelét (`pr1355_atvitel.tsv`) a 894f6db08 fejen újra ellenőriztem: a 17 régi sor bájtra egyezik, a 3 új sor nincs a gyűjtőágon.
+Soronkénti tábla: `naplok/KI16_7_ELOKESZITES/KI16_7_1355_besorolas.tsv`. Az előző előkészítés (`naplok/KI16_7_ELOKESZITES/`) változatlanul érvényes a Károli-hálóra; a 20 tartalmi sor átvitelét (`pr1355_atvitel.tsv`) a 894f6db08 fejen újra ellenőriztem: a 17 régi sor bájtra egyezik, a 3 új sor nincs a gyűjtőágon.
 
 | Csoport | a | b | c | d | e |
 |---|---|---|---|---|---|
