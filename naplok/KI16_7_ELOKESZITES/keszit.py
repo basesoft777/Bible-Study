@@ -400,13 +400,28 @@ def arvak(ki, jel, o):
     return sorok
 
 
+# A szerkesztő döntésére váró sorok (az ellenőr M2 tétele, 2026-12-26): az ISTENTISZT-001 1Móz 41:52 összesítő sorának
+# feltétele és a rá épülő címke négy táblában. Így nem írhatók be; a döntés után a sor `allapot` mezője itt oldódik fel.
+SZERKESZTORE_VAR = {
+    ('jeloltek', 'ISTENTISZT-001 / 1Móz 41:52'),
+    ('elutasitasi_okok', '4 / ISTENTISZT-001 / ^összesítő sor.*nem a név segítségül hívásának szerkezetében'),
+    ('olvasoi_nevtabla', 'ok_cella / a hívás és a név egy versben, de nem a segítségül hívás szerkezetében / '
+                         'A hívás és a név egy versben, de nem a segítségül hívás szerkezetében'),
+    ('olvasoi_nevtabla', 'ok_leiras_cella / a hívás és a név egy versben, de nem a segítségül hívás szerkezetében / '
+                         'A kárá és a sém egy versben, de nem a név segítségül hívásának szerkezetében'),
+    ('nyilt_kodkonyv', 'kizarasok.tsv / kizaras_oka / a hívás és a név egy versben, de nem a segítségül hívás '
+                       'szerkezetében (összesítő sor)'),
+}
+
+
 def pr1355(alap, ag):
-    """A #1355 átviendő sorai: régi (közös ős) → új (a PR ága), a gyűjtőág mai értékéhez mérve."""
+    """A #1355 átviendő sorai: régi (közös ős) → új (a PR ága), a gyűjtőág mai értékéhez mérve. A beírás kulcsa a teljes régi
+    sor (`regi_sor`); a `gyujtoag_sora` csak tájékoztató, a tábla bővülésével elavul."""
     def git_sorok(rev, ut):
         return subprocess.run(['git', '-C', GY, 'show', '%s:%s' % (rev, ut)], check=True,
                               capture_output=True).stdout.decode('utf-8').split('\n')
     import difflib
-    ki = []
+    ki, vart = [], set(SZERKESZTORE_VAR)
     for tabla, szerep in (('jeloltek', 'a feladat táblája'), ('elutasitasi_okok', 'a feladat táblája'),
                           ('lapgen_sablonok', 'a feladat táblája'),
                           ('olvasoi_nevtabla', 'függő tábla (DT-F241ksb)'), ('nyilt_kodkonyv', 'függő tábla (DT-F241ksb)')):
@@ -429,15 +444,20 @@ def pr1355(alap, ag):
                     all_ = 'atviheto' if len(hely) == 1 else 'ELTER'
                 c = (u or r).split('\t')
                 kulcs = ' / '.join(c[:2]) if tabla == 'jeloltek' else ' / '.join(c[:3] if tabla != 'lapgen_sablonok' else c[:1])
+                if (tabla, kulcs) in SZERKESZTORE_VAR:
+                    vart.discard((tabla, kulcs))
+                    if all_ == 'atviheto':
+                        all_ = 'szerkesztore_var'
                 regi_m, uj_m = r.split('\t'), u.split('\t')
                 fej = next(x for x in b if x and not x.startswith('#')).split('\t')
                 valt = [fej[q] for q in range(len(fej)) if r and u and regi_m[q] != uj_m[q]]
                 ki.append([ut, szerep, kulcs, ', '.join(valt) or 'teljes sor', all_, ', '.join(hely), sha1(r) if r else '',
                            r.replace('\t', '⇥'), u.replace('\t', '⇥'), sha1(u)])
+    assert not vart, 'nincs meg a szerkesztőre váró sor: %s' % vart
     ir('pr1355_atvitel.tsv', ['tabla', 'szerep', 'kulcs', 'valtozo_mezok', 'allapot', 'gyujtoag_sora', 'regi_sor_sha1',
                               'regi_sor', 'uj_sor', 'uj_sor_sha1'], ki,
        'a sorokban a ⇥ a tabulátor | scope=#1355 három táblája és két függő táblája | forras=git %s → %s, a gyűjtőág '
-       'munkafájljai | ts=%s' % (alap[:9], ag[:9], TS))
+       'munkafájljai | ts=%s' % (alap[:9], ag[:9], '2026-12-26; beírás: a teljes régi sor szerint (`beir_1355.py`), sorszám szerint soha'))
     return ki
 
 

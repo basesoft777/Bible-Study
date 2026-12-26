@@ -1,5 +1,7 @@
 # F241-KI16.7: a #1355 adatsorai a gyűjtőág és a három lista mellett (frissítés, írás nélkül)
 
+**Javítva, 2026-12-26 (D115):** a „döntést kérő helyek” közül a H6975 sz3 és a H8034 sz8 két tanúval eldőlt, a 32:9 → 32:29 csere kimarad (D94). Az írandó szöveg: `naplok/KI16_7_ELOKESZITES/csere/ki16_7.tsv`; a menet: `naplok/KI16_7_ELOKESZITES/FOPROBA_BEIRAS.md`.
+
 **Mért lelet:** a #1355 150 adatsorából 1 már kész a gyűjtőágon (a), 14-et az A/B/C lista elvégez (b), 44 még kell (c), 90 tárgytalan (d), 1 ellentmond (e).
 
 scope=a #1355 (6050369ec..8efb1a9b5) adat/ adatsorai | forras=gyűjtőág 894f6db08; A=claude/f241-ki23-3-szal cb1f5a418, B=claude/f241-ki23-4-szal bcd4d4146, C=claude/f241-ki23-5-szal cae4241b7; konkordancia/TAHOT_kivonat.tsv | modell=claude-sonnet-5-6 | ts=2026-12-26

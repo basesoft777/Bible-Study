@@ -351,11 +351,13 @@ def pr1355_hibak(sorok):
         regi, uj = r['regi_sor'].replace('⇥', '\t'), r['uj_sor'].replace('⇥', '\t')
         if (regi and sha1(regi) != r['regi_sor_sha1']) or sha1(uj) != r['uj_sor_sha1']:
             h.append('sha1: %s %s' % (r['tabla'], r['kulcs']))
-        if r['allapot'] == 'atviheto' and (mai[r['tabla']][int(r['gyujtoag_sora']) - 1] != regi):
-            h.append('a gyűjtőág sora eltér: %s %s' % (r['tabla'], r['kulcs']))
+        # a beírás kulcsa a teljes régi sor: pontosan egyszer kell állnia, a sorszáma nem számít
+        if r['allapot'] in ('atviheto', 'szerkesztore_var') and mai[r['tabla']].count(regi) != 1:
+            h.append('a régi sor nem pontosan egyszer áll a gyűjtőágon: %s %s (%d)' % (
+                r['tabla'], r['kulcs'], mai[r['tabla']].count(regi)))
         if r['allapot'] == 'uj_sor' and uj in mai[r['tabla']]:
             h.append('az új sor már bent van: %s %s' % (r['tabla'], r['kulcs']))
-        if r['allapot'] not in ('atviheto', 'uj_sor'):
+        if r['allapot'] not in ('atviheto', 'uj_sor', 'szerkesztore_var'):
             h.append('nem átvihető: %s %s (%s)' % (r['tabla'], r['kulcs'], r['allapot']))
     return h
 
