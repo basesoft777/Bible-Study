@@ -1,0 +1,67 @@
+From 8abc632a854ffaf418e525a0f2f38b75a843aad6 Mon Sep 17 00:00:00 2001
+From: proba <proba@localhost>
+Date: Sat, 26 Dec 2026 15:19:37 +0100
+Subject: [PATCH] =?UTF-8?q?F241-KI23.4:=20h=C3=A1rom=20Thayer-fej=20j?=
+ =?UTF-8?q?=C3=B3v=C3=A1hagyott=20c=C3=ADmk=C3=A9je,=20=C3=A9s=20a=20fej-c?=
+ =?UTF-8?q?=C3=ADmke=20els=C5=91bbs=C3=A9ge=20az=20olvas=C3=B3ban?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+G0105, G0219, G0250: a szövegből kinyert rövid jelentés félrevezető volna; a címke a forrás szó szerinti részlete.
+---
+ adat/szotar_szakasz_cimke.tsv                   |  3 +++
+ eszkozok/olvaso_szerver/blokkok.py              |  3 ++-
+ eszkozok/olvaso_szerver/teszt_olvaso_szerver.py | 11 +++++++++++
+ 3 files changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/adat/szotar_szakasz_cimke.tsv b/adat/szotar_szakasz_cimke.tsv
+index bfe2b8530..1c0d31ced 100644
+--- a/adat/szotar_szakasz_cimke.tsv
++++ b/adat/szotar_szakasz_cimke.tsv
+@@ -55,3 +55,6 @@ Thayer	G3061		fej		pestis	scope=manual | forras=F241-KI16 B0-9 (kapitányi dönt
+ Thayer	G3077		fej		szomorúság, fájdalom, bánat	scope=manual | forras=F241-KI16 B0-9 (kapitányi döntés, D7, 2026-12-20; a forrás szó szerinti részlete; a Thayer-fejglossza görög címszó miatti átugrása, a lapon hamis glosszával) | ts=2026-12-20	a teljes B0-9 kódszabály után (KU6, MiniMax-gazda) kivehető, ha a szabály ugyanezt adja
+ Thayer	G1312		fej		romlás, pusztulás	scope=manual | forras=F241-KI16 B0-9 (kapitányi döntés, D7, 2026-12-20; a forrás szó szerinti részlete; a Thayer-fejglossza görög címszó miatti átugrása, a lapon hamis glosszával) | ts=2026-12-20	a teljes B0-9 kódszabály után (KU6, MiniMax-gazda) kivehető, ha a szabály ugyanezt adja
+ Thayer	G0862		fej		romlatlan, elmúlhatatlan	scope=manual | forras=F241-KI16 B0-9 (kapitányi döntés, D7, 2026-12-20; a forrás első meghatározásának két tagja összevonva („romlatlan, …, elmúlhatatlan”); a Thayer-fejglossza görög címszó miatti átugrása, a lapon hamis glosszával) | ts=2026-12-20	a teljes B0-9 kódszabály után (KU6, MiniMax-gazda) kivehető, ha a szabály ugyanezt adja
++Thayer	G0105		fej		sas	scope=manual | forras=F241-KI23.4 (az adatúti rendezés kapitányi döntés, 2026-12-26; a címkét a végrehajtó, claude-opus-5-6 választotta, a forrás szó szerinti részlete; tanú: adat/forditasok.tsv G0105 sz2 „sas: Jel 4:7”, adat/thayer_szakaszok.tsv G0105 2 „an eagle: Rev 4:7”) | ts=2026-12-26	a kiválasztó szabály itt mellékes tagmondatot adna
++Thayer	G0219		fej		kakasszó	scope=manual | forras=F241-KI23.4 (az adatúti rendezés kapitányi döntés, 2026-12-26; a címkét a végrehajtó, claude-opus-5-6 választotta, a forrás szó szerinti részlete; tanú: adat/forditasok.tsv G0219 sz2 „a kakas kukorékolása, kakasszó”, adat/thayer_szakaszok.tsv G0219 2 „the crowing of a cock, cock-crowing”) | ts=2026-12-26	a kiválasztó szabály itt mellékes tagmondatot adna
++Thayer	G0250		fej		aloé	scope=manual | forras=F241-KI23.4 (az adatúti rendezés kapitányi döntés, 2026-12-26; a címkét a végrehajtó, claude-opus-5-6 választotta, a forrás szó szerinti részlete; tanú: adat/forditasok.tsv G0250 sz2 „az aloé, aloék: Ján 19:39”, adat/thayer_szakaszok.tsv G0250 2 „the aloe, aloes: Joh 19:39”) | ts=2026-12-26	a kiválasztó szabály itt mellékes tagmondatot adna
+diff --git a/eszkozok/olvaso_szerver/blokkok.py b/eszkozok/olvaso_szerver/blokkok.py
+index dfac7f3b9..ce5977341 100644
+--- a/eszkozok/olvaso_szerver/blokkok.py
++++ b/eszkozok/olvaso_szerver/blokkok.py
+@@ -2454,7 +2454,8 @@ def _r_magyar_gorog(d, K):
+         szov_hu = [hu[n] for n in sorok if n in hu]
+         szov_en = [d['en'].get(n, '') for n in sorok if d['en'].get(n)]
+         if ut == 'fej':
+-            gl = next((g for g in (szotari_glossza.thayer_fej_glossza(s) for s in szov_hu) if g), '')
++            # a jóváhagyott fej-címke elsőbbsége, mint a lapon (`gerinc.thayer_tagolatlan`)
++            gl = cimke.get(ut, '') or next((g for g in (szotari_glossza.thayer_fej_glossza(s) for s in szov_hu) if g), '')
+         else:
+             gl = next((g for g in (szotari_glossza.thayer_glossza(jel, cimke.get(ut, ''), s) for s in (szov_hu or [''])) if g), '')
+             if not gl and szov_hu:
+diff --git a/eszkozok/olvaso_szerver/teszt_olvaso_szerver.py b/eszkozok/olvaso_szerver/teszt_olvaso_szerver.py
+index a20677fac..7c912bb55 100644
+--- a/eszkozok/olvaso_szerver/teszt_olvaso_szerver.py
++++ b/eszkozok/olvaso_szerver/teszt_olvaso_szerver.py
+@@ -1700,6 +1700,17 @@ class TestF187ThayerKartya(unittest.TestCase):
+         self.assertIn('szotari_glossza.thayer_glossza(', forras)
+         self.assertNotIn('def _th_glossza', forras)
+ 
++    def test_a_fej_jovahagyott_cimkeje_elsobb(self):
++        """F241-KI23.4: a szócikk elejének jóváhagyott címkéje megelőzi a szövegből kinyert meghatározást, mint a lapon."""
++        con = self._con()
++        con.execute("INSERT INTO szotar_szakasz_cimke VALUES ('Thayer', 'G1311', '', 'fej', '', 'próbacímke')")
++        self.assertNotIn('próbacímke', self._html())
++        eredeti, self._con = self._con, lambda: con
++        try:
++            self.assertIn('próbacímke', self._szoveg(self._html('Gal 3:13')))
++        finally:
++            self._con = eredeti
++
+     def test_forditas_nelkuli_pont_jelolve(self):
+         """F231 (#22): fordítás nélküli pontnál az angol eredeti áll a kártyában (nem külön blokkban, nem „fordításra vár”)."""
+         h = self._html()
+-- 
+2.55.0.windows.4
+
