@@ -50,7 +50,9 @@ A kézi bemeneti listákból kikerült a kivett sorok kivétele (`lsj_kotojel_ki
 
 A próba a `lxx_hid` mérőjében egy hibát hozott ki (az olvasó renderelője a `strong_szotar` táblát is kéri); javítva, a `lxx_hid` újrafutott. Teszt: `teszt_sormero.py` 16/16 (be nem írt sor, visszaállt régi érték, hiányzó napló, 0 vizsgált elem).
 
-**Nyitott kérdés: nincs (`lxx_hid` lezárva).** Kapitányi döntés: (a) — a mérő a fogyasztói rétegekben (adatbázis, cikk, olvasó) a beírás utáni nyers táblából és a még beíratlan, élő `lxx_strong_javitas`-tokenek hatásából számolja a várt értéket (a `bridge_sorok` szabálya, külön számolva); a nyers réteg mércéje nem változott, az eltérést okozó tokent a kimenet név szerint kiírja (`o020360030212`, H1242 G5459 → G4404). Mérés: nyers 2/2, adatbázis 2/2, cikk 1/1, olvasó 1/1 (cikk és olvasó `-` 1: a G5459-pár a várt számítás szerint nem áll). A lánc kilépési kódja továbbra is 1 a minőségőr SÉRÜL miatt. `teszt_sormero.py` 21/21 (új bukó ellenpéldák: a nyitott token javítása hiányzik; nem nyitott tokenben eltérés; hiányzó javítótábla). `scope=az ág 4d0dce39b fejének eldobható klónja, lxx_hid | forras=proba_beiras.py --ir, teszt_azonossag.py --negy-szam lxx_hid (gépsor, hátsó hely) | ts=2026-12-25` · modell: claude-sonnet-5-6. A fenti lelet-sor és a táblázat `lxx_hid` sora a döntés előtti állapot.
+Nyitott kérdés: nincs
+
+Az `lxx_hid` lezárva. Kapitányi döntés: (a) — a mérő a fogyasztói rétegekben (adatbázis, cikk, olvasó) a beírás utáni nyers táblából és a még beíratlan, élő `lxx_strong_javitas`-tokenek hatásából számolja a várt értéket (a `bridge_sorok` szabálya, külön számolva); a nyers réteg mércéje nem változott, az eltérést okozó tokent a kimenet név szerint kiírja (`o020360030212`, H1242 G5459 → G4404). Mérés: nyers 2/2, adatbázis 2/2, cikk 1/1, olvasó 1/1 (cikk és olvasó `-` 1: a G5459-pár a várt számítás szerint nem áll). A lánc kilépési kódja továbbra is 1 a minőségőr SÉRÜL miatt. `teszt_sormero.py` 21/21 (új bukó ellenpéldák: a nyitott token javítása hiányzik; nem nyitott tokenben eltérés; hiányzó javítótábla). `scope=az ág 4d0dce39b fejének eldobható klónja, lxx_hid | forras=proba_beiras.py --ir, teszt_azonossag.py --negy-szam lxx_hid (gépsor, hátsó hely) | ts=2026-12-25` · modell: claude-sonnet-5-6. A fenti lelet-sor és a táblázat `lxx_hid` sora a döntés előtti állapot.
 
 ## Ami nem futott
 
@@ -114,7 +116,9 @@ A `folt/a_tanuk.patch` nélkül a beolvasztó mind a 341 cserét elutasítja (`t
 - Az új listára független ellenőr és új vak minta nem volt.
 - A 16 kézi ítélet és a 33 kötőjeles kivétel egy modell (claude-opus-5-6) ítélete.
 
-**Nyitott kérdés:** nincs (a negyedik kör eldöntötte: a három sor névvel nyitott).
+Nyitott kérdés: nincs
+
+A negyedik kör eldöntötte: a három sor névvel nyitott.
 
 A szerkesztőre tartozhat, de a listát nem tartja vissza: a D71 kiterjesztése a négy szóra (292 → 296); addig névvel nyitottak.
 
