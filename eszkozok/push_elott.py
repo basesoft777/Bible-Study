@@ -82,10 +82,8 @@ import argparse
 import contextlib
 import os
 import re
-import shutil
 import subprocess
 import sys
-import tempfile
 import time
 
 if hasattr(sys.stdout, 'reconfigure'):
@@ -94,6 +92,8 @@ if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'eszkozok'))
+import ideiglenes_hely  # noqa: E402
 WORKFLOW = os.path.join(ROOT, '.github', 'workflows', 'ellenorzes.yml')
 # F276: a sablontábla osztálykapujának külön workflow-ja (F275); a `--ci-egyezes` ezt is egyezteti a lépéslistával
 OSZTALYKAPU_WORKFLOW = os.path.join(ROOT, '.github', 'workflows', 'sablon_osztalykapu.yml')
@@ -160,6 +160,7 @@ STATIKUS_TESZTEK = [
     'eszkozok/tesztek/test_keret_meres.py',
     'eszkozok/teszt_workflow_szetosztas.py',
     'eszkozok/teszt_lap_hibaszam.py',
+    'eszkozok/teszt_ideiglenes_hely.py',
     'eszkozok/teszt_adatvedelem_tesztek.py',
     'eszkozok/adatvedelem_tesztek.py',
 ]
@@ -548,6 +549,7 @@ LAP_SABLON_TABLA = 'adat/lapgen_sablonok.tsv'
 SABLON_SZOVEG_OSZLOP = 'mondat'
 # a zöld jegyzés kulcsa a lapgen-tesztsorhoz (nem kihagyható lépés-azonosító: csak a részleges mód használja, F276)
 F251_KULCS = 'F251'
+NAGY_KULCS = 'nagy_elem'   # F241: a kapu könyvtárában nagy elemet hagyó utolsó futás feje (`nagy_adossag`)
 _IMPORT_SOR = re.compile(r'^\s*(?:from\s+([\w.]+)\s+import\b|import\s+([\w., ]+))', re.MULTILINE)
 
 
@@ -958,7 +960,7 @@ def zold_beolvas(ut):
         return {}
     if not isinstance(adat, dict) or adat.get('verzio') != ZOLD_VERZIO or not isinstance(adat.get('lepesek'), dict):
         return {}
-    return {k: v for k, v in adat['lepesek'].items() if (k in LEPES_AZON or k == F251_KULCS) and isinstance(v, str)}
+    return {k: v for k, v in adat['lepesek'].items() if (k in LEPES_AZON or k in (F251_KULCS, NAGY_KULCS)) and isinstance(v, str)}
 
 
 def zold_ment(ut, jegyzes):
@@ -1143,15 +1145,57 @@ TMP_KONYVTAR = None   # a lépések ideiglenes könyvtára (a main() állítja b
 
 
 def ideiglenes_konyvtar():
-    """Ideiglenes könyvtár a repóval azonos meghajtón. Windowson a szabály-tesztek (test_szabalyok.py) a repó gyökeréhez
-    képest relatív útvonalat képeznek az ideiglenes fájlokból, és ez más meghajtón ValueError-ral bukik (pl. a worktree
-    E:-n, a %TEMP% C:-n). Ilyenkor a meghajtó gyökerében készül a könyvtár."""
-    alap = None
-    if os.name == 'nt':
-        if os.path.splitdrive(tempfile.gettempdir())[0].lower() != os.path.splitdrive(ROOT)[0].lower():
-            alap = os.path.splitdrive(ROOT)[0] + os.sep + 'push_elott_tmp'
-            os.makedirs(alap, exist_ok=True)
-    return tempfile.mkdtemp(prefix='push_elott_', dir=alap)
+    """A futás saját, jelölt ideiglenes könyvtára; a helyet az `eszkozok/ideiglenes_hely.py` dönti el (a szabály és a mérés ott)."""
+    return ideiglenes_hely.sajat_konyvtar(ideiglenes_hely.kis_hely())
+
+
+def nagy_ideiglenes(tmp, mappak=None):
+    """A C:-s ideiglenes mappák nagy elemei (repóklón, munkafa): (a saját futásé: HIBA-sorok, a más folyamatéi: FIGYELEM-sorok)."""
+    sajat, mas = [], []
+    if os.name != 'nt':
+        return sajat, mas
+    for mappa in mappak or ideiglenes_hely.MAPPAK:
+        if not os.path.isdir(mappa):
+            continue
+        sajat_nev = None
+        try:
+            elemek = dict(ideiglenes_hely.felmer_tarazva(mappa))
+        except OSError as exc:
+            print('FIGYELEM ideiglenes hely: %s nem listázható, a nagy elemek nem ellenőrizhetők (%s).' % (mappa, exc))
+            elemek = {}
+        if os.path.normcase(os.path.dirname(os.path.abspath(tmp))) == os.path.normcase(os.path.abspath(mappa)):
+            sajat_nev = os.path.basename(tmp)
+            try:
+                elemek[sajat_nev] = ideiglenes_hely.elem_adat(tmp)[0]   # a sajátot frissen mérjük
+            except OSError as exc:
+                print('FIGYELEM ideiglenes hely: a futás könyvtárát egy lépés törölte (%s).' % exc)
+        for nev, meret in ideiglenes_hely.nagy_elemek(elemek):
+            (sajat if nev == sajat_nev else mas).append(ideiglenes_hely.nagy_uzenet(mappa, nev, meret))
+    return sajat, mas
+
+
+def nagy_ellenorzes(fut, lepes_eredmeny, tmp, mappak=None):
+    """A nagy elemek kiírása a zöld jegyzés ELŐTT; igaz, ha a saját futás könyvtára nagy. Ez HIBA, és a futás egyik lépése sem lehet
+    zöld (nem tudni, melyik hagyta ott)."""
+    sajat, mas = nagy_ideiglenes(tmp, mappak)
+    for u in sajat:
+        print('HIBA     ideiglenes hely: %s' % u)
+        fut.hibas.append(('ideiglenes hely', 1))
+    if sajat:
+        for l in lepes_eredmeny:
+            lepes_eredmeny[l] = False
+    for u in mas:
+        print('FIGYELEM ideiglenes hely (más folyamaté): %s' % u)
+    return bool(sajat)
+
+
+def nagy_adossag(zold, futo, indokok):
+    """Ha egy korábbi futás nagy elemet hagyott (NAGY_KULCS a jegyzésben), a részleges módban is minden lépés fut: a zöld jegyzés hiánya
+    nem elég, mert a diff által nem érintett lépést a részleges mód az ág alapján kihagyná."""
+    if NAGY_KULCS not in zold:
+        return futo, indokok
+    ok = 'a(z) %s fejen a kapu könyvtárában nagy elem maradt: minden lépés fut' % zold[NAGY_KULCS][:8]
+    return set(LEPES_AZON), {l: indokok.get(l, ok) for l in LEPES_AZON}
 
 
 class Futas:
@@ -1327,7 +1371,22 @@ def zold_jegyez(zold, lepes_eredmeny, fej, ma_fej_git):
     return True
 
 
+GENERALT_KEP = None   # F217: a munkapéldány generált fájljainak eredeti állapota (a `_kapu_futas` tölti)
+
+
 def kapu(args):
+    """A kapu futása; a generált fájlok a futás végén, hibával megszakadt futásnál is visszaállnak (F217)."""
+    global GENERALT_KEP
+    GENERALT_KEP = None
+    try:
+        return _kapu_futas(args)
+    finally:
+        if GENERALT_KEP is not None:
+            import generalt_nezetek
+            generalt_nezetek.visszaallit(GENERALT_KEP, ROOT)
+
+
+def _kapu_futas(args):
 
     rc, fej, _ = git('rev-parse', 'HEAD')
     if rc != 0:
@@ -1392,6 +1451,7 @@ def kapu(args):
 
     fut = Futas(args.lepes)
     global TMP_KONYVTAR
+    ideiglenes_hely.takarit()
     tmp = TMP_KONYVTAR = ideiglenes_konyvtar()
 
     # F223: mely kihagyható lépések futnak (teljes mód: mind)
@@ -1409,6 +1469,7 @@ def kapu(args):
             ', '.join(os.path.basename(t) for t in STATIKUS_TESZTEK if t in teszt_szuro) or '-'))
     if args.reszleges:
         futo, indokok = lepesek_futtatasa(zold, fej, alap=ag_alap if not args.alap else None)
+        futo, indokok = nagy_adossag(zold, futo, indokok)
         if futo:
             print('push_elott: részleges mód, futó lépések: %s' % ', '.join(l for l in LEPES_AZON if l in futo))
             for l in LEPES_AZON:
@@ -1444,7 +1505,8 @@ def kapu(args):
     # futnak. A munkapéldány generált fájljai a futás végén visszaállnak (a PR nem commitol generált nézetet).
     sys.path.insert(0, os.path.join(ROOT, 'eszkozok'))
     import generalt_nezetek
-    generalt_kep = generalt_nezetek.pillanatkep(ROOT)
+    global GENERALT_KEP
+    GENERALT_KEP = generalt_nezetek.pillanatkep(ROOT)
     _, modositott, _ = git('diff', '--name-only', '--diff-filter=M', alap, fej)
     modositott_fajl = os.path.join(tmp, 'pr_modositott.txt')
     with open(modositott_fajl, 'w', encoding='utf-8') as f:
@@ -1603,6 +1665,16 @@ def kapu(args):
     elif args.reszleges and lapgen_teszt_kell(fajlok, alap=alap, fej=fej):
         print('KIHAGYVA F251 lapgen-tesztsor (részleges mód: az utolsó zöld tesztsor óta a lapot érintő fájl nem változott)')
 
+    if nagy_ellenorzes(fut, lepes_eredmeny, tmp):
+        zold[NAGY_KULCS] = fej
+        if zold_ut:   # minden módban, nem tiszta fán is: ez csak szigorít
+            try:
+                zold_ment(zold_ut, zold)
+            except OSError as exc:
+                print('FIGYELEM: a zöld jegyzés nem menthető (%s): %s' % (zold_ut, exc))
+    elif futo == set(LEPES_AZON):
+        zold.pop(NAGY_KULCS, None)   # csak az alábbi feltételekkel mentődik (tiszta fa, nem --lepes, nem --gyors)
+
     # F223: a zöld jegyzés frissítése (csak tiszta fán, nem `--lepes` futás után): a rendben lefutott lépés a mostani fejen
     # zöld, a bukott lépés jegyzése törlődik, a kihagyotté marad
     if zold_ut and not args.lepes and not args.gyors and not nem_commitolt:
@@ -1612,8 +1684,10 @@ def kapu(args):
         except OSError as exc:
             print('FIGYELEM: a zöld jegyzés nem menthető (%s): %s' % (zold_ut, exc))
 
-    generalt_nezetek.visszaallit(generalt_kep, ROOT)   # F217: a munkapéldány generált fájljai az eredeti állapotra
-    shutil.rmtree(tmp, ignore_errors=True)
+    try:
+        ideiglenes_hely.torol_sajat(tmp)
+    except (OSError, ValueError) as exc:
+        print('FIGYELEM ideiglenes hely: a futás könyvtára nem törölhető teljesen: %s (%s)' % (tmp, exc))
     print()
     if fut.hibas:
         print('HIBA: %d bukott lépés: %s' % (len(fut.hibas), '; '.join(n for n, _ in fut.hibas)))

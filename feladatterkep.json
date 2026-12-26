@@ -7,8 +7,8 @@
    "eszkozok/feladatterkep_kartyak.tsv"
   ],
   "belyeg": {
-   "datum": "2026-12-24",
-   "commit": "dc8d4848b"
+   "datum": "2026-12-26",
+   "commit": "c12beef07"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -6901,6 +6901,16 @@
      "🟢"
     ],
     "sor": 1192
+   },
+   {
+    "id": "DT1263",
+    "feladat": "Az angol fő szöveg: KJV, a mostani magyar móddal (F271 folytatása; 2026-12-26)",
+    "kerdes": "Melyik angol fordítás váltsa a Károlit az angol lexikoncikkekben és az olvasóban, és megjelenhet-e a CrossWire Strong-rétege? A mostani magyar mód: a cikkben az idézett vers sima szöveg, a motívum szava a táblázatban Strong-számmal áll, az ⓘ az olvasó szólapjára visz (`lexikon/HAMART-001_TUDOMANYOS.md`); minden szó az olvasóban kattintható, ingyen (DT1073).",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1193
    }
   ],
   "javasolt": [],

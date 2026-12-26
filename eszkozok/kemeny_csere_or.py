@@ -188,20 +188,26 @@ def szerep(atirat):
     return None
 
 
+def _szoveg(c):
+    """A szöveg maga, vagy tartalomblokk-lista `text` blokkjai összefűzve; más alakra None."""
+    if isinstance(c, list):
+        c = '\n'.join(b['text'] for b in c
+                      if isinstance(b, dict) and b.get('type') == 'text' and isinstance(b.get('text'), str)) or None
+    return c if isinstance(c, str) else None
+
+
 def _bejovo(d):
     """(egy átirat-sor bejövő, nem eszközválasz szövege vagy None, az `origin` mező szótára)."""
     if d.get('type') == 'attachment':
         m = d.get('attachment') or {}
         p = m.get('prompt') if m.get('type') == 'queued_command' else None
         o = m.get('origin')
-        return (p if isinstance(p, str) else None), o if isinstance(o, dict) else {}
+        return _szoveg(p), o if isinstance(o, dict) else {}
     if d.get('type') != 'user' or d.get('isSidechain'):
         return None, {}
     c = (d.get('message') or {}).get('content')
-    if isinstance(c, list):
-        c = '\n'.join(b.get('text') or '' for b in c if isinstance(b, dict) and b.get('type') == 'text') or None
     o = d.get('origin')
-    return (c if isinstance(c, str) else None), o if isinstance(o, dict) else {}
+    return _szoveg(c), o if isinstance(o, dict) else {}
 
 
 def sajat_id():

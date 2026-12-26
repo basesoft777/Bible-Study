@@ -670,3 +670,5 @@ jobs:
         run: python eszkozok/teszt_ki_sece_betucsere.py
       - name: F241-KI16.4 lap-hibaszam kapu (E56) teszt
         run: python eszkozok/teszt_lap_hibaszam.py
+      - name: F241 ideiglenes hely teszt
+        run: python eszkozok/teszt_ideiglenes_hely.py
