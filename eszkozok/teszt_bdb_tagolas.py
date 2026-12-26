@@ -11,6 +11,7 @@ Futtatás: python -m unittest eszkozok.teszt_bdb_tagolas  (a repó gyökeréből
 - a kártya fán kívüli pontja nem kap kitalált nevet (`lexikon_general.fan_kivuli_pontok`).
 """
 import os
+import re
 import sys
 import unittest
 
@@ -181,6 +182,68 @@ class ValodiAdat(unittest.TestCase):
                             olvaso_db.update('%s/%s' % (jp, al['jel']) for al in j['al'])
             self.assertEqual(kartya - {'fej'}, olvaso_db, s)
             self.assertTrue(olvaso <= olvaso_db)
+
+
+class MagyarKartya(unittest.TestCase):
+    """K3 kapu (F241-KI23.21): a magyar kártyán nem áll olyan angol szöveg, amely a magyar cellában nincs, és a `folytatas` jelű
+    sor nem önálló szakasz. (A magyar cellában megtartott szakirodalmi rövidítéssor nem ez a hiba.)"""
+
+    @staticmethod
+    def _otosok(t):
+        w = [x.lower() for x in re.findall(r'[^\W\d_]{2,}', t) if re.match('[a-zA-Z]', x)]
+        return {tuple(w[i:i + 5]) for i in range(len(w) - 4)}
+
+    def _angol(self, sorok, hu):
+        """A megjelenített szövegek (olvasó-fa a fejekkel, és kártya) angol ötösei a magyar cellák ötösein kívül."""
+        szovegek = []
+        a = BT.szeletelo_alak(sorok, hu, 'hu', lambda t: szovegek.append(t) or {}, lambda t: 0)
+        for x in [a] + a['szakaszok'] if a else []:
+            for t in x['torzsek']:
+                for j in t['jelentesek']:
+                    szovegek += [j['szoveg']] + [al['szoveg'] for al in j['al']]
+        for sz in BT.szocikkek(sorok, hu, lambda u: u)[0]:
+            szovegek += [k[2] or '' for k in ([sz['fej']] if sz['fej'] else []) + sz['szakaszok']]
+        en = set().union(*(self._otosok(r['szoveg']) for r in sorok))
+        return set().union(*(self._otosok(t) for t in szovegek)) & en - set().union(*(self._otosok(h['szoveg_hu']) for h in hu.values()))
+
+    def _minta(self, jel):
+        sorok = [_sor(1, 'cim', szoveg='H0000. x'), _sor(2, 'fej', szoveg='רַע adjective', jelolo='fej'),
+                 _sor(3, '-/1/-', '1', 'evil deeds of men (compare the other word'),
+                 _sor(4, '-/3/-', '', '4) and this is the English continuation text', jelolo='bekezdes')]
+        hu = {'3': {'szoveg_hu': '1 gonosz tettek (vö. a másik szó 4) és ez a folytatás', 'kategoria': 'illeszkedik'},
+              '4': {'szoveg_hu': '', 'kategoria': 'jelolo_nelkul'}}
+        return [dict(r, folytatas=jel if r['sorszam'] == '4' else '') for r in sorok], hu
+
+    def test_folytatas_nem_onallo_szakasz(self):
+        sorok, hu = self._minta('zarojel')
+        a = BT.szeletelo_alak(sorok, hu, 'hu', lambda t: {}, _ref)
+        self.assertEqual([j['jel'] for t in a['torzsek'] for j in t['jelentesek']], ['1'])
+        fa, elnyelt = BT.szocikkek(sorok, hu, lambda u: u)
+        self.assertEqual([(k[0][1], k[2]) for k in fa[0]['szakaszok']], [('-/1/-', '1 gonosz tettek (vö. a másik szó 4) és ez a folytatás')])
+        self.assertEqual(elnyelt, {})
+        self.assertIn('4) and this is', fa[0]['szakaszok'][0][3])
+        self.assertEqual(self._angol(sorok, hu), set())
+        # negatív: jel nélkül a rossz útvonalú sor önálló szakaszként jelenik meg
+        sorok, hu = self._minta('')
+        self.assertEqual(len(BT.szocikkek(sorok, hu, lambda u: u)[0][0]['szakaszok']), 2)
+
+    def test_angol_a_magyar_helyen_bukik(self):
+        sorok, hu = self._minta('')
+        self.assertEqual(self._angol(sorok, hu), set())             # az üres magyar cella üres marad, nem angol
+        hu['4']['kategoria'] = 'elakad'                             # negatív: az angol tartalék látszik
+        self.assertIn(('and', 'this', 'is', 'the', 'english'), self._angol(sorok, hu))
+
+    def test_minden_bdb_szo(self):
+        sz, hu = {}, {}
+        for r in tsv('adat/bdb_szakaszok.tsv'):
+            sz.setdefault(r['strong'], []).append(r)
+        for r in tsv('adat/bdb_szakasz_hu.tsv'):
+            hu.setdefault(r['strong'], {})[r['sorszam']] = r
+        talalt = {s for s, sorok in sz.items() if hu.get(s) and self._angol(sorok, hu[s])}
+        # Várt eltérés a beírásig: a H9004 tíz `elakad` sorának a határa a magyar tábla újragenerálásával áll helyre (F241-KI23.21,
+        # naplok/F241_KI23_21/hatar_lista.tsv). A `folytatas` oszloppal együtt a kivétel is megszűnik.
+        beirva = 'folytatas' in next(iter(sz.values()))[0]
+        self.assertEqual(talalt - (set() if beirva else {'H9004'}), set())
 
 
 class KartyaFanKivul(unittest.TestCase):
