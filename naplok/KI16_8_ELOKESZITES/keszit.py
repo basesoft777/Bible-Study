@@ -34,15 +34,17 @@ LISTAK = {'KI23.5': ['naplok/BEOLVASZTAS/bdb_igehely/csere/ki23_5.tsv'],
 HS = 'G1311 G1944 G2671 G5351 G5356 H0056 H0127 H0423 H0779 H2403 H2555 H6093 H6975 H7451 H7843'.split()
 # a megjelenített alakra (a lap táblájára, számára) hivatkozó mondatok: a KI23.6 közös megjelenítője érinti
 MEGJELENITES = {'HM035', 'IM032', 'IM042', 'IM095'}
-APPROVED = 'jóváhagyva (#1349, DT-F241kpa)'
+APPROVED = 'jóváhagyva (D115 7. pont, a szerkesztő, 2026-12-26: „Elfogadom a 7 javaslatot”)'
 VAR = 'szerkesztői jóváhagyásra vár'
 KARMEL = ('Az 1Kir 18:24-et a más isten nevének segítségül hívására szóló felszólításért idézi („hívjátok segítségül a ti '
           'istenteknek nevét”), nem Illés ugyanott álló mondatáért, amelyben az Úr nevét hívja. A szótár tagolása így ugyanott '
-          'húzza meg a határt, mint a motívum: a név után álló szónál (az Úr neve vagy egy másik isten neve). A különbség az, '
-          'hogy a motívum a Baál nevével álló 1Kir 18:25-26-ot ellenpontként, kimondott kivételként benne tartja.')
+          'húzza meg a határt, mint a motívum: a név után álló szónál (az Úr neve vagy egy másik isten neve). Az egyik '
+          'különbség az, hogy a motívum a Baál nevével álló 1Kir 18:25-26-ot ellenpontként, kimondott kivételként benne tartja; a '
+          'másik az, hogy a névmási raggal álló helyeket („nevedet”) nem veszi fel.')
 # azonosító -> (régi rész | None = az egész mondat, új rész, állapot)
 JAVASLAT = {
-    'HM117': ('az az 573, illetve', 'az az 571, illetve', APPROVED),
+    'HM117': ('az az 573, illetve 71 vers, amelyben csak ezek állnak, csoportosan kizárva szerepel',
+              'csoportosan kizárva 571, illetve 71 olyan vers szerepel, amelyben csak ezek állnak', APPROVED),
     'IM027': (None, KARMEL, APPROVED),
     'HM110': ('577-ben', '575-ben', VAR),
     'HM072': (None, 'Ezékielnél az erőszak szava mellett a megtelés igéje három tárggyal áll: a föld, amelyet Júda háza betölt '

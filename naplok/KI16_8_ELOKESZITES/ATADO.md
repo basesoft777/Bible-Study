@@ -1,5 +1,7 @@
 # KI16.8 — írás nélküli előkészítés (D83): átadó
 
+**Javítva, 2026-12-26 (D115, az egyetlen javítókör):** a HM117 és az IM027 az elfogadott alakkal áll a `javasolt_mondatok.tsv`-ben, a `pr1349.tsv` 1. és 4. sorában és a `keszit.py`-ban; a HAMART 99. sorának forrássora felveszi az Ez 28:16-ot (`pr1349.tsv` 9. sora). Az 1. és a 4. sor ugyanaz a hely, mint a HM117 és az IM027: egyszer írandó. Próba eldobható másolaton (99f624faf + a szótári listák): 18 mondat javítva, hamis 0, ítélet nélküli 0, újraolvasandó 37; a Károli-háló és az újragenerált szótári táblák után az ellenőr 43-at mért.
+
 **Frissítés, 2026-12-26:** a 894f6db08 fejen újramérve; a 16 mondat és az N218 hat sora jóváhagyva (D106), a „szerkesztőre vár” jelölésük elavult. A mai állapot: `naplok/KI16_8_ELOKESZITES/KI16_8_frissites_2026-12-26.md`.
 
 **Mért lelet:** a két cikk 360 mondatából 9 hamis (7 új, 2 a #1349-ben már jóváhagyott), 21 vitatott, 3 nem eldönthető, 309 igaz, 18 olvasat, nem ténybeli. A #1349 a saját típusából egyet kihagyott: a Módszertan 577 verse ma 575, ugyanaz a commit (745ea3908) csökkentette, mint az 573-at 571-re.
