@@ -761,6 +761,49 @@ class SirNemSiralmak(unittest.TestCase):
             self.assertEqual([x[1] for x in f('Zak 9:9; JSir 2:13; Sirach Sir 3:18')], ['Zak', 'JSir'])
 
 
+class HelyesbitoMegjegyzes(unittest.TestCase):
+    """F241-KI23.26 (D94, H8034): a „[helyesen 32:28; a héber számozásban 32:29]” számai nem váltódnak át; a megjegyzés előtti és
+    utáni hivatkozás igen, és más alakú szögletes zárójel száma is. Mindkét út: a lapgen kártyája és a `lexikon_general`."""
+
+    TERKEP = {('1Móz', '32', str(v)): ('32', str(v - 1)) for v in range(2, 34)}
+    VERSEK = frozenset('1Móz 32:%d' % v for v in range(1, 33))
+    MEGJ = '[helyesen 32:28; a héber számozásban 32:29]'
+
+    def _lapgen(self, szoveg):
+        class B:
+            def forrasszoveg(self, b_id, mezo, ertek, hely):
+                return ertek
+        bek = K.Bekezdes([_jelolt(szoveg)])
+        K.karoli_szamozas(bek, self.TERKEP, (self.VERSEK, {'1Móz'}), B(), 'H8034')
+        return bek
+
+    def _utak(self, szoveg):
+        """-> {út: a kiírt szöveg}; a lapgen jelölése a `lexikon_general` alakjára írva."""
+        import lexikon_general as LG
+        return {'lapgen': re.sub('<[^>]+>', '', self._lapgen(szoveg).szoveg()),
+                'lexikon_general': re.sub('<[^>]+>', '', LG.karoli_szamozas(
+                    szoveg, self.TERKEP, {'versek': self.VERSEK, 'konyvek': {'1Móz'}}))}
+
+    def test_a_megjegyzes_szamai_maradnak(self):
+        for ut, ki in self._utak('שִׁמְךָ 1Móz 32:9 %s és máshol; 32:30' % self.MEGJ).items():
+            self.assertEqual(ki, 'שִׁמְךָ 1Móz 32:8 (héber számozás: 32:9) %s és máshol; 32:29 (héber számozás: 32:30)' % self.MEGJ, ut)
+
+    def test_a_lapgen_ket_jelolest_ad(self):
+        j = self._lapgen('1Móz 32:9 %s; 32:30' % self.MEGJ).jeloltek()[0]
+        self.assertEqual([x.adat for x in j.jelolesek() if x.fajta is JelFajta.KAROLI],
+                         [KaroliSzam('1Móz', 32, 8, 32, 9), KaroliSzam(None, 32, 29, 32, 30)])
+
+    def test_mas_alaku_zarojel_szama_atvaltodik(self):
+        for zarojel in ('[helyesen 32:28]', '[32:28; a héber számozásban 32:29]', '[helyesen 32:28; a héber számozásban 32:29',
+                        '[vö. 32:28] [helyesen: 32:29]'):
+            for ut, ki in self._utak('1Móz 32:9 ' + zarojel).items():
+                self.assertIn('32:27 (héber számozás: 32:28)', ki, (ut, zarojel))
+
+    def test_a_megjegyzes_utani_szam_atvaltodik(self):
+        for ut, ki in self._utak('1Móz 32:9 %s 32:28' % self.MEGJ).items():
+            self.assertTrue(ki.endswith(self.MEGJ + ' 32:27 (héber számozás: 32:28)'), (ut, ki))
+
+
 class Thayer(unittest.TestCase):
     """GK-N178 és HN-12 (S9c): a Thayer-kártya szakaszai a javított forrásból; nyers angol Thayer nem kerül a lapra."""
 
