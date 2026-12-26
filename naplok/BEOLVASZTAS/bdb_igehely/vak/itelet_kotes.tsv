@@ -1,0 +1,87 @@
+# proveniencia: scope=a két tanús kötéshelyek egyenkénti ítélete (nem vak, a gazda) | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 | ts=2026-12-24
+csoport	strong	sorszam	regi	uj	itelet	indok	azon
+KOT	H0220	2	כלבֿהמה	כל־בהמה	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	angol
+KOT	H0220	2/szakasz_hu	כלבֿהמה	כל־בהמה	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H0220	sz2/forditas_hu	כלבֿהמה	כל־בהמה	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H0834	19	אֶתאֲֿשֶׁרלֿוֺ	אֶת־אֲשֶׁר־לוֺ	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	angol
+KOT	H0834	19	מִכָּלאֲֿשֶׁרלְֿךָ	מִכָּל־אֲשֶׁר־לְךָ	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	angol
+KOT	H0834	19/szakasz_hu	אֶתאֲֿשֶׁרלֿוֺ	אֶת־אֲשֶׁר־לוֺ	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H0834	19/szakasz_hu	מִכָּלאֲֿשֶׁרלְֿךָ	מִכָּל־אֲשֶׁר־לְךָ	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H0834	sz19/forditas_hu	אֶתאֲֿשֶׁרלֿוֺ	אֶת־אֲשֶׁר־לוֺ	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H0834	sz19/forditas_hu	מִכָּלאֲֿשֶׁרלְֿךָ	מִכָּל־אֲשֶׁר־לְךָ	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H0834	teljes/forditas_hu	אֶתאֲֿשֶׁרלֿוֺ	אֶת־אֲשֶׁר־לוֺ	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H0834	teljes/forditas_hu	מִכָּלאֲֿשֶׁרלְֿךָ	מִכָּל־אֲשֶׁר־לְךָ	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H1768	teljes/forditas_hu	כָּלקֳֿבֵל	כָּל־קֳבֵל	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H1878	4	יְדַשְּׁנֶהֶֿסּלָה	יְדַשְּׁנֶהֶ־סּלָה	nyitva	a szóhatár jó, de a mai pontozás elcsúszott (יְדַשְּׁנֶהֶ): a csere torz alakot írna	angol
+KOT	H1878	4/szakasz_hu	יְדַשְּׁנֶהֶֿסּלָה	יְדַשְּׁנֶהֶ־סּלָה	nyitva	a szóhatár jó, de a mai pontozás elcsúszott (יְדַשְּׁנֶהֶ): a csere torz alakot írna	magyar
+KOT	H1878	sz4/forditas_hu	יְדַשְּׁנֶהֶֿסּלָה	יְדַשְּׁנֶהֶ־סּלָה	nyitva	a szóhatár jó, de a mai pontozás elcsúszott (יְדַשְּׁנֶהֶ): a csere torz alakot írna	magyar
+KOT	H1961	30	וְהָיָההַכֹּהֵןבֶּןאַֿהֲרֹן	וְהָיָה הַכֹּהֵן בֶּן־אַהֲרֹן	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	angol
+KOT	H1961	30/szakasz_hu	וְהָיָההַכֹּהֵןבֶּןאַֿהֲרֹן	וְהָיָה הַכֹּהֵן בֶּן־אַהֲרֹן	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H1961	teljes/forditas_hu	וְהָיָההַכֹּהֵןבֶּןאַֿהֲרֹן	וְהָיָה הַכֹּהֵן בֶּן־אַהֲרֹן	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H1980	15	לֶךְלְֿךָאֶל	לֶךְ־לְךָ אֶל	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	angol
+KOT	H1980	15/szakasz_hu	לֶךְלְֿךָאֶל	לֶךְ־לְךָ אֶל	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H1980	sz15/forditas_hu	לֶךְלְֿךָאֶל	לֶךְ־לְךָ אֶל	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H1980	teljes/forditas_hu	לֶךְלְֿךָאֶל	לֶךְ־לְךָ אֶל	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H2022	2	הוֺרֵיעָֿד	הוֺרֵי עָד	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	angol
+KOT	H2022	2/szakasz_hu	הוֺרֵיעָֿד	הוֺרֵי עָד	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H2022	teljes/forditas_hu	הוֺרֵיעָֿד	הוֺרֵי עָד	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H2266	15	שֶׁח׳לָֿהּ	שֶׁח׳־לָהּ	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	angol
+KOT	H2266	15/szakasz_hu	שֶׁח׳לָֿהּ	שֶׁח׳־לָהּ	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H2266	sz15/forditas_hu	שֶׁח׳לָֿהּ	שֶׁח׳־לָהּ	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H2561	2	וְדַםעֵֿנָבתִּשְׁתֶּהחָֿ֑מֶר	וְדַם־עֵנָב תִּשְׁתֶּה־חָ֑מֶר	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	angol
+KOT	H2561	2/szakasz_hu	וְדַםעֵֿנָבתִּשְׁתֶּהחָֿ֑מֶר	וְדַם־עֵנָב תִּשְׁתֶּה־חָ֑מֶר	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H2561	sz2/forditas_hu	וְדַםעֵֿנָבתִּשְׁתֶּהחָֿ֑מֶר	וְדַם־עֵנָב תִּשְׁתֶּה־חָ֑מֶר	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H3014	3	מִן־הַמְֿסִלָּה	מִן־הַמְסִלָּה	nyitva	a rafe a Sefariában is a מ-en áll: a mai alak jó	angol
+KOT	H3014	3	מִן־הַמְֿסִלָּה	מִן־הַמְסִלָּה	nyitva	a rafe a Sefariában is a מ-en áll: a mai alak jó	angol
+KOT	H3014	3/szakasz_hu	מִן־הַמְֿסִלָּה	מִן־הַמְסִלָּה	nyitva	a rafe a Sefariában is a מ-en áll: a mai alak jó	magyar
+KOT	H3014	3/szakasz_hu	מִן־הַמְֿסִלָּה	מִן־הַמְסִלָּה	nyitva	a rafe a Sefariában is a מ-en áll: a mai alak jó	magyar
+KOT	H3014	sz3/forditas_hu	מִן־הַמְֿסִלָּה	מִן־הַמְסִלָּה	nyitva	a rafe a Sefariában is a מ-en áll: a mai alak jó	magyar
+KOT	H3014	sz3/forditas_hu	מִן־הַמְֿסִלָּה	מִן־הַמְסִלָּה	nyitva	a rafe a Sefariában is a מ-en áll: a mai alak jó	magyar
+KOT	H3018	4	כלאֿשׁרלֿוֺ	כל־אשׁר־לוֺ	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	angol
+KOT	H3018	4/szakasz_hu	כלאֿשׁרלֿוֺ	כל־אשׁר־לוֺ	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H3018	sz4/forditas_hu	כלאֿשׁרלֿוֺ	כל־אשׁר־לוֺ	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H3254	9	כלאֿשׁרהֿיה	כל־אשׁר־היה	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	angol
+KOT	H3254	9/szakasz_hu	כלאֿשׁרהֿיה	כל־אשׁר־היה	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H3254	sz9/forditas_hu	כלאֿשׁרהֿיה	כל־אשׁר־היה	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H3254	teljes/forditas_hu	כלאֿשׁרהֿיה	כל־אשׁר־היה	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H3423	15	וַיֹּרֶשׁאֶתהָֿהָר	וַיֹּרֶשׁ אֶת־הָהָר	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	angol
+KOT	H3423	15/szakasz_hu	וַיֹּרֶשׁאֶתהָֿהָר	וַיֹּרֶשׁ אֶת־הָהָר	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H3423	sz15/forditas_hu	וַיֹּרֶשׁאֶתהָֿהָר	וַיֹּרֶשׁ אֶת־הָהָר	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H3426	7	אםיֿשׁךנֿא	אם־ישׁך־נא	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	angol
+KOT	H3426	7/szakasz_hu	אםיֿשׁךנֿא	אם־ישׁך־נא	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H3426	teljes/forditas_hu	אםיֿשׁךנֿא	אם־ישׁך־נא	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H3605	6	אֶלכָּֿלאֲֿשֶׁר	אֶל־כָּל־אֲשֶׁר	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	angol
+KOT	H3605	6/szakasz_hu	אֶלכָּֿלאֲֿשֶׁר	אֶל־כָּל־אֲשֶׁר	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H3605	sz6/forditas_hu	אֶלכָּֿלאֲֿשֶׁר	אֶל־כָּל־אֲשֶׁר	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H3605	teljes/forditas_hu	אֶלכָּֿלאֲֿשֶׁר	אֶל־כָּל־אֲשֶׁר	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H3789	sz8/forditas_hu	אֶתהָֿאָרֶץ	אֶת־הָאָרֶץ	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H4136	9	אלמֿול	אל־מול	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	angol
+KOT	H4210	2	למנצחל֗֗֗בניקֿרח	למנצח ל֗֗֗בני־קרח	nyitva	a kihagyásjel (֗֗֗) rossz helyen áll, a teljes helyes alak nem igazolt	angol
+KOT	H4210	2/szakasz_hu	למנצחל֗֗֗בניקֿרח	למנצח ל֗֗֗בני־קרח	nyitva	a kihagyásjel (֗֗֗) rossz helyen áll, a teljes helyes alak nem igazolt	magyar
+KOT	H4210	teljes/forditas_hu	למנצחל֗֗֗בניקֿרח	למנצח ל֗֗֗בני־קרח	nyitva	a kihagyásjel (֗֗֗) rossz helyen áll, a teljes helyes alak nem igazolt	magyar
+KOT	H4427	3	בְּכֹלאֲשֶׁרתְּֿאַוֶּה	בְּכֹל אֲשֶׁר־תְּאַוֶּה	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	angol
+KOT	H4427	3/szakasz_hu	בְּכֹלאֲשֶׁרתְּֿאַוֶּה	בְּכֹל אֲשֶׁר־תְּאַוֶּה	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H4427	teljes/forditas_hu	בְּכֹלאֲשֶׁרתְּֿאַוֶּה	בְּכֹל אֲשֶׁר־תְּאַוֶּה	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H5144	4	אֶתבְּֿנֵייִֿשׂ׳	אֶת־בְּנֵי־יִשׂ׳	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	angol
+KOT	H5144	4/szakasz_hu	אֶתבְּֿנֵייִֿשׂ׳	אֶת־בְּנֵי־יִשׂ׳	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H5144	sz4/forditas_hu	אֶתבְּֿנֵייִֿשׂ׳	אֶת־בְּנֵי־יִשׂ׳	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H5377	sz5/forditas_hu	אַליַֿשִּׁאֲךָ	אַל־יַשִּׁאֲךָ	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H5378	6	וְלֹאנָֿשׁוּבִֿי	וְלֹא־נָשׁוּ־בִי	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	angol
+KOT	H5378	6	לֹאנָֿשִׁיתִי	לֹא־נָשִׁיתִי	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	angol
+KOT	H5378	6/szakasz_hu	וְלֹאנָֿשׁוּבִֿי	וְלֹא־נָשׁוּ־בִי	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H5378	6/szakasz_hu	לֹאנָֿשִׁיתִי	לֹא־נָשִׁיתִי	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H5378	sz6/forditas_hu	וְלֹאנָֿשׁוּבִֿי	וְלֹא־נָשׁוּ־בִי	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H5378	sz6/forditas_hu	לֹאנָֿשִׁיתִי	לֹא־נָשִׁיתִי	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H6440	71	פֶּרֶץעַלפְּֿנֵיפֶֿרֶץ	פֶּרֶץ עַל־פְּנֵי־פֶרֶץ	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	angol
+KOT	H6440	71/szakasz_hu	פֶּרֶץעַלפְּֿנֵיפֶֿרֶץ	פֶּרֶץ עַל־פְּנֵי־פֶרֶץ	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H6440	teljes/forditas_hu	פֶּרֶץעַלפְּֿנֵיפֶֿרֶץ	פֶּרֶץ עַל־פְּנֵי־פֶרֶץ	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H6903	12	׳כָּלקֳֿבֵל	׳כָּל־קֳבֵל	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	angol
+KOT	H6903	12/szakasz_hu	׳כָּלקֳֿבֵל	׳כָּל־קֳבֵל	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H6903	sz12/forditas_hu	׳כָּלקֳֿבֵל	׳כָּל־קֳבֵל	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H7186	6	עַםקְֿשֵׁהעֹֿרֶף	עַם־קְשֵׁה־עֹרֶף	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	angol
+KOT	H7186	6/szakasz_hu	עַםקְֿשֵׁהעֹֿרֶף	עַם־קְשֵׁה־עֹרֶף	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H7186	sz6/forditas_hu	עַםקְֿשֵׁהעֹֿרֶף	עַם־קְשֵׁה־עֹרֶף	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H7737	4	פֶּןתִּֿשְׁוֶהלֿוֺ	פֶּן־תִּשְׁוֶה־לוֺ	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	angol
+KOT	H7980	5	אַלתַּֿשְׁלֶטבִּֿי	אַל־תַּשְׁלֶט־בִּי	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	angol
+KOT	H7980	5/szakasz_hu	אַלתַּֿשְׁלֶטבִּֿי	אַל־תַּשְׁלֶט־בִּי	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
+KOT	H7980	sz5/forditas_hu	אַלתַּֿשְׁלֶטבִּֿי	אַל־תַּשְׁלֶט־בִּי	igazolt	egyenként megnézve: a Sefaria és a vers szóhatára azonos, a betűsor változatlan	magyar
