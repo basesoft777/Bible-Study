@@ -1,0 +1,11 @@
+# A minőségőr elfogadandó párjai lépésenként, a mért értékkel (MINOSEGOR.md). `jovahagyta`: a kapitány neve és napja; „-” mellett az éles menet megáll. Más értéknél a minőségőr maga áll meg
+lepes	par	ertek	indok	jovahagyta
+elo	bdb_pr:M4	90197-fbfdf940	örökölt (KI23.9, #1456): a rögzített átemelt BDB-napló; vak mintái a naplok/BEOLVASZTAS/bdb_pr/vak alatt állnak, a minőségőr mintafájlja (2105 sor) nem készült	-
+elo	bdb_pr:M5	3736-01e38b64	örökölt (KI23.9): a gyűjtőág BDB-szórendje a Macula szomszédpárjain kívül; a beírandó listák egyik sort sem írták	-
+elo	lancon_kivul:M2:adat/bdb_forras_jelolt.tsv	22455-af543cc8	örökölt (KI23.9): új jelölttábla, a naplója nem naplóalakú	-
+elo	lancon_kivul:M2:adat/szotar_hu_javitas.tsv	861-344bb727	örökölt (KI23.9): a beolvasztott javítósorok kivétele a javítótáblából, naplósor nélkül	-
+elo	listak:M4	1112-7022d235	örökölt (KI23.9): a bdb_pr segédlistái; saját mintájuk (317 sor) nincs	-
+elo	listak:M5	276-c2726cbf	örökölt (KI23.9): a bdb_pr:M5 része, ugyanazok a sorok a segédlista láncán is	-
+elo	sece:M4	212-4108cde6	örökölt (KI23.2, KI23.11): a megítélt minta (150 jó, 0 hiba) régebbi a mai soroknál, mert a KI23.11 később írt	-
+elo	versszam:M4	975-63f5a638	örökölt (KI23.13): a megítélt minta régebbi a mai soroknál, mert a KI23.9 később írt	-
+elo	versszam:M5	13-b948a3af	örökölt: a bdb_pr:M5 része, a versszám-lánc szakaszain	-

@@ -1,0 +1,20 @@
+# A foltsor-ág (claude/f241-foproba-elokeszites) minden commitja a lépéséhez sorolva; a lépés cherry-pickkel, ebben a sorrendben veszi át. A teljességet a `foproba.py fejek` méri
+lepes	mikor	commit	targy
+elo	naplok	c73ef5cd6	F241-KI23.26: az A szál (cb1f5a418) naplómappája: listák, foltok, jelentések
+a	elotte	3e1dfb34b	F241-KI23.26: az A szál kódja és tesztje: az ág közvetlen kódja és a tíz folt, adat nélkül
+elo	naplok	0096ca590	F241-KI23.26: a B szál (b72d64789) naplómappája: listák, foltok, jelentések
+b	elotte	51af3cc50	F241-KI23.26: a B szál kódja a beírás előtt: az ág közvetlen kódja és a 15. előfolt, adat nélkül
+b	utana	67cc6e6d2	F241-KI23.26: a B szál kódja a beírás után: a 01–18. folt kód- és tesztrésze, adat nélkül
+elo	naplok	b35af43ee	F241-KI23.26: a C szál (381f9bd0e) naplómappája: lista, foltok, jelentés
+c	elotte	68d88491b	F241-KI23.26: a C szál kódja és tesztje: három folt kódrésze, két kézi feloldás, adat nélkül
+elo	naplok	8796b2d26	F241-KI23.26: a KI23.7 szál (142d2655b) naplómappája: négy lista, foltok, jelentés
+jel	atvaltas	d0066aeed	F241-KI23.26: a KI23.7 kódja 1.: a héber versszám-átváltás foltja (D80), adat nélkül
+jel	utana	ddb269c6d	F241-KI23.26: a KI23.7 kódja 2.: címke-, olvasó-, jel- és kiesésfoltok a tesztjükkel, adat nélkül
+elo	naplok	2b8a8cf02	F241-KI23.26: az adat-okok (KI16.7, 4af5f7465) naplómappája és döntéssorai
+elo	naplok	40e89413b	F241-KI23.26: a jelölés (KI23.21, 7b2d6000a) naplómappái és döntéssorai
+adatok	elotte	66a094634	F241-KI23.26: az adat-okok (KI16.7) egyetlen tesztfoltja: az ÚSZ-ONOMA mondat várt szövege
+jeloles	elotte	3858e1fce	F241-KI23.26: a jelölés (KI23.21) kódja és tesztje, adat nélkül
+elo	naplok	0d4f8e3b0	F241-KI23.26: a próza (KI16.8, f8d33a9df) naplómappája
+adatok	elotte	72a520e5a	F241-KI23.26: két kapitányi kódsor teszttel: a D94 megjegyzés számai és a H2555 1Krón 12:17 helye
+elo	naplok	dfb38b497	F241-KI23.26: az A szál jelentésében a „Nyitott kérdés: nincs” két sora magában áll
+elo	naplok	733a5fcb7	F241-KI23.26: az A vezérszkriptje a már felrakott foltsoron is fut (--foltok-fent), teszttel

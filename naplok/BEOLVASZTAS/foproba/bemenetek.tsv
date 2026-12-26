@@ -1,0 +1,11 @@
+# A rögzített bemenetek (D116, a javítókör új fejeivel). A fej csak a D115 szerinti egyetlen javítással változhat.
+szal	ag	fej	mit
+gyujto	claude/f241-egyadat-gyujto	99f624faf	a befagyasztott gyűjtőág
+A	claude/f241-ki23-3-szal	cb1f5a418	LSJ, LXX, versmegfeleltetés, kereszthivatkozás
+B	claude/f241-ki23-4-szal	b72d64789	Thayer
+C	claude/f241-ki23-5-szal	381f9bd0e	BDB-igehely, szórend, betű
+jel	claude/f241-ki23-7-szal	142d2655b	versszámok és jelek
+jeloles	claude/f241-ki23-21-jeloles	7b2d6000a	a hamis szakaszhatárok jele
+adatok	claude/f241-ki16-7-elokeszites	4af5f7465	adat-okok
+proza	claude/f241-ki16-8-elokeszites	f8d33a9df	próza
+foltsor	claude/f241-foproba-elokeszites	733a5fcb7	a hét lépés kódja egymásra illesztve, adat nélkül
