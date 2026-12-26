@@ -926,6 +926,7 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **A kiadás után:** a jelentés többi lelete.
 
 ### D111 — próbalap-olvasás a közös szótári beírás előtt (a szerkesztő, 2026-12-24)
+- *A beírás menetét módosítja: D114 (egyetlen főpróba; az olvasás a KI23.26 sorában).*
 - **Döntés** (a szerkesztő kérdése, szó szerint: „Nem kellene egy probalap olvasás? Ne legyen kesőbb nagyobb meglepetés”; a kapitány javaslatára a válasza, szó szerint: „Igen”).
 - **A menet része:** a közös szótári beírás előtt a listák próbamásolatán készült lapokat olvasni kell; az olvasás a B lista (KI23.4) új fejére vár.
 - **Tervtábla:** a KI23.3 sorában (az első közös beírás).
@@ -937,4 +938,20 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Listazárás (kapitányi döntés, DT920):** a három szótári lista a most futó ellenőrzés után csak hamis vagy a mainél rosszabb szöveg miatt változik; minden más lelet a kiadás utánra, név szerint.
 - **Hatása:** a lapmérő kapu (`eszkozok/lap_hibaszam.py`) mai két lapja marad, kódváltozás nincs.
 - **Érinti:** KI16.6, KI16.9, KI22.7, KI24.1, KI24.2, KI25.1, KI26.1, KI26.3; módosítja: D98.
+
+### D113 — a TEREMT-001 és az ANTROP-001 is bekerül a főpróbába, csak mérésre (a szerkesztő, 2026-12-26)
+- **Döntés** (szó szerint: „Igen, mérésre”; a kapitány kérdése: „Bekerüljön a másik két lap a főpróbába, csak mérésre?”). Előzmény, a szerkesztő: „lehet akkor kellene a plusz 2 lap”.
+- **Hatása:** a két lap a főpróbán elkészül és mérve lesz, olvasó nem kapja. Ami a szótári javítások miatt romlik rajtuk, a beírás előtt javítandó; a korábbi hibájuk (5 és 1, a D98 mérése) nem feltétel. A nulla-mérce továbbra is két lapra szól (D112).
+- **Érinti:** KI23.26, D112.
+
+### D114 — egyetlen teljes főpróba a közös szótári beírás helyett (kapitányi döntés, DT920, 2026-12-26)
+- **Döntés:** a három szótári lista, a versszám- és jeljavítás és a szakaszhatár-jelölés egyetlen saját ágon (`claude/f241-foproba`), rögzített dátummal íródik be, A → B → C → KI23.7 → KI23.21 sorrendben. A két olvasó ezt az állapotot olvassa (D111). Ha minden kapun átment, és a leletlista a szerkesztőnél lezárt, ez az ág megy PR-ként a gyűjtőágra, újabb beírás nélkül.
+- **Alap:** Fable-bírálat a beírás tervéről (`FABLE_KRITIKA_BEIRAS_2026-12-26.md`, a `local_a296cdc6` session jegyzetmappájában, a repón kívül): a zárólisták egy-egy listát, a próbalap hármat mért volna, az öt lépés együttes állapota először élesben állt volna elő.
+- **Módosítja a beírás menetét, a D111 érvényben marad:** a külön próbalap és a listánkénti éles beírás helyére lép.
+- **Gépi alap:** a main a KI23.22 előtt a gyűjtőágba kerül; a KI23.22 kimenete tesztenként a bukó esetek névsora. Alap-bukás csak az, ahol a lista utáni névsor nem bővebb; a többlet `bukott`, amíg a kapitány név szerint nem dönt.
+- **KI23.7:** a listái a végleges C utáni állapotból készülnek és commitolva vannak a zárólista (KI23.27) előtt; a beíráskor lista nem készül. Helyigénye 10 GB.
+- **Lépésenként:** külön commit a kódnak, az adatnak és naplónak, a generált tábláknak; push és sha256-jegyzék. A kézi foltfeloldást független ellenőr nézi; a minőségőr elfogadó parancsát a kapitány hagyja jóvá; egy A-sor visszavonását a C után eldobható klónon próbáljuk ki.
+- **Egyszer, a KI23.21 után:** az E51 és az E56 újramérése.
+- **Nyitott, a KI23.27 futása előtt eldöntendő:** a KI23.7 mai lánca a kivételeket és a H0423-at az átváltás előtt írja, a D80 szerint az átváltás az első.
+- **Érinti:** KI23.3, KI23.4, KI23.5, KI23.7, KI23.21–KI23.27, KI22.7, KI24.1, D80, D110, D111.
 
