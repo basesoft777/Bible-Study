@@ -444,7 +444,7 @@ index 2f626b5d4ad65805d544773ca22c64d26573bb1b..4fa0ac1a71ce7dc30192ecd1dcde2ad9
 -def _thayer_glossza(jel, cimke, hu):
      """A Thayer-szakasz olvasói meghatározása: a jóváhagyott címke, ennek híján a magyar szöveg első tagmondata (mint a
      BDB-nél), a görög szó előtt elvágva."""
-     g = olvasoi_glossza(jel, cimke, hu)
+     g = _idezet_vissza(olvasoi_glossza(jel, cimke, _idezet_rejt(hu)))
 @@ -451,7 +427,7 @@ def _idezett_jelentes(hu):
  
  def thayer_csak_alak(hu):

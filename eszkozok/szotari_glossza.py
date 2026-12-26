@@ -302,6 +302,22 @@ _THAYER_CIMKE_CSONK_RX = re.compile(r'(?i)^\S+\s+jelentése$')
 _THAYER_NYELVTANI_TAG_RX = re.compile(r'(?i)(?:%s)' % _THAYER_NYELVTANI_ELOTAG)
 
 
+# F241-KI23.4: a „…” és a '…' ugyanaz a jel a kiválasztásban. A meghatározást közlő idézet („a kórust saját költségén ellátni; …”)
+# határ és tartalék, mint eddig; a mondatba ágyazott idézet (legfeljebb négyszavas, tagolatlan: „belső kamra”; vagy vonatkozó
+# névmással nyíló: „amelyek felragyognak …”) úgy viselkedik, mint a '…' alakja: nem vágja el a meghatározást.
+_BEAGYAZOTT_IDEZET_RX = re.compile(r'„((?:[^\s„”»«,;:!()]+(?: [^\s„”»«,;:!()]+){0,3},?)|amely[^„”»«;:!()]*)”')
+_REJTETT_NYITO, _REJTETT_ZARO = '\x02', '\x03'
+
+
+def _idezet_rejt(hu):
+    """A beágyazott „…” pár jelei helyén semleges, egykarakteres jel áll (a vágás- és hosszszabály nem látja)."""
+    return _BEAGYAZOTT_IDEZET_RX.sub(_REJTETT_NYITO + r'\1' + _REJTETT_ZARO, hu) if hu else hu
+
+
+def _idezet_vissza(g):
+    return g.replace(_REJTETT_NYITO, '„').replace(_REJTETT_ZARO, '”') if g else g
+
+
 def _thayer_cimke_tisztit(g):
     """A fej-glossza darabjáról a nyelvtani és jelölő-előtag (és „közép alak” utótag) levétele; None, ha a maradék üres, jelölő
     vagy csak nyelvtani/forrásjelölő (nem meghatározás)."""
@@ -342,6 +358,7 @@ def _thayer_fej_glossza(hu):
     nincs görög vagy héber betű, igehely és nyelvtani/forrásmegjegyzés („átkozott, utálatos, … Isten átka alatt álló”). None,
     ha a fej csak alakot és forrást közöl."""
     tartalek = None
+    hu = _idezet_rejt(hu)
     szoveg = _zarojel_nelkul(hu)
     # a lezáratlan zárójel mindent levág a végéig: a „tulajdonképpen X (” alakú utolsó darab ilyenkor csonk (a
     # meghatározás a zárójelben kezdődik, X csak a nyitó szó)
@@ -406,8 +423,8 @@ def _thayer_fej_glossza(hu):
         if tartalek is not None and (og.endswith('…') or _THAYER_D7A_RX.match(e)
                                      or len(g.split()) > _THAYER_D7C_LEPES_SZO):
             continue
-        return g
-    return tartalek
+        return _idezet_vissza(g)
+    return _idezet_vissza(tartalek)
 
 
 def thayer_glossza(jel, cimke, hu):
@@ -420,7 +437,7 @@ def thayer_glossza(jel, cimke, hu):
 def _thayer_glossza(jel, cimke, hu):
     """A Thayer-szakasz olvasói meghatározása: a jóváhagyott címke, ennek híján a magyar szöveg első tagmondata (mint a
     BDB-nél), a görög szó előtt elvágva."""
-    g = olvasoi_glossza(jel, cimke, hu)
+    g = _idezet_vissza(olvasoi_glossza(jel, cimke, _idezet_rejt(hu)))
     if g and not cimke:
         m = _GOROG_BETU_RX.search(g)
         if m:
@@ -432,16 +449,21 @@ def _thayer_glossza(jel, cimke, hu):
 
 
 _IDEZET_RX = re.compile('„([^„”]{3,400})”')
+# a tartalék csak meghatározást közlő idézet: a rövid kifejezés („az öröm fia”) és a szakasz belsejében álló, nagybetűvel kezdődő
+# teljes mondat nem az (a meglévő 12 hely legrövidebbje 12 szó, a kizárt kifejezések leghosszabbja 10)
+_IDEZET_MIN_SZO = 12
 _MAGYAR_SZO_RX = re.compile(r'[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]{2,}')
 
 
 def _idezett_jelentes(hu):
     """A görög kifejezéssel nyíló Thayer-szakasz tartaléka: az első „…” idézet, amelyben nincs görög vagy héber betű és
-    legalább két magyar szó áll; a meglévő vágás- és hosszszabály (`olvasoi_glossza`) szerint. None, ha nincs ilyen
-    (a tisztán alakot közlő szakasz marad „csak alak”)."""
+    legalább tizenkét szó áll, és nem a szakasz belsejében idézett teljes mondat; a meglévő vágás- és hosszszabály
+    (`olvasoi_glossza`) szerint. None, ha nincs ilyen (a tisztán alakot közlő szakasz marad „csak alak”)."""
     for m in _IDEZET_RX.finditer(hu or ''):
         t = m.group(1)
         if _GOROG_BETU_RX.search(t) or re.search('[\u0590-\ufb4f]', t) or len(_MAGYAR_SZO_RX.findall(t)) < 2:
+            continue
+        if len(t.split()) < _IDEZET_MIN_SZO or (t[0].isupper() and re.search(r'[^\W\d_]{2}', hu[:m.start()])):
             continue
         g = olvasoi_glossza('', '', t)
         if g and re.search(r'[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]{3}', g):   # a 2 betűs maradék („az”, „én”) még nem meghatározás

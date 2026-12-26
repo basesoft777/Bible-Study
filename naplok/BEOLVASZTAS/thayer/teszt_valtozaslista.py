@@ -179,13 +179,15 @@ def test_potlas_es_glossza_allapot():
         assert all((r['osztaly'], r['allapot']) == ('jel', 'atemelt') and r['uj'].count(', […];') == 1
                    and r['ok'].endswith(V.JEL_OK) for r in hat), hat
     idez = [r for r in sorok if r['ok'] == V.GLOSSZA_OK]
-    assert len(idez) == 43 and {(r['osztaly'], r['allapot']) for r in idez} == {('alaki:idezojel', 'nyitott')}
+    # a rövid jelentés kiválasztója a „…” és a '…' jelet egyformán kezeli: idézőjelcsere nem marad nyitva
+    assert not idez, [r['azon'] for r in idez]
+    assert {r['allapot'] for r in sorok if r['osztaly'] == 'alaki:idezojel'} == {'irhato'}
     assert not any(r['ok'] == 'glosszaváltozás' for r in sorok)
     ossz = {r['meroszam']: r for r in V.tsv_olvas(os.path.join(ITT, 'osszesito.tsv'))}
     for st in V.HAMIS_VERSSZAM_NYITOTT:
         sor = [r for k, r in ossz.items() if k.startswith('versszám %s:' % st)]
         assert len(sor) == 1 and sor[0]['mert'] == 'nyitott' and sor[0]['ok'], (st, sor)
-    for nev in ('I', 'II, a 43 nélkül'):
+    for nev in ('I', 'II'):
         assert 'glossza szóváltozás a mai laptól (%s)' % nev in ossz
     irhato = {(r['tabla'], r['kulcs'], r['regi']) for r in V.tsv_olvas(os.path.join(ITT, 'irhato_csereterv.tsv'))}
     for r in sorok:

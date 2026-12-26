@@ -1852,7 +1852,7 @@ def osszesito(e, lista, mh):
     s('glossza: eltérő szakasz (a listában)', '', len(e.glossza))
     s('idézőjel: glosszaváltozás miatt `nyitott` cella', '', len(e.glossza_szavas),
       '%d csere' % sum(1 for o in lista if o['ok'] == GLOSSZA_OK))
-    for nev, mezo in (('I', 'vegleges_I'), ('II, a 43 nélkül', None)):
+    for nev, mezo in (('I', 'vegleges_I'), ('II', None)):
         parok = e.glossza_minden(mezo)
         szo = sum(1 for g, mai in parok if szavak(g) != szavak(mai))
         s('glossza szóváltozás a mai laptól (%s)' % nev, '', szo, 'az idézőjel alakja nem számít')

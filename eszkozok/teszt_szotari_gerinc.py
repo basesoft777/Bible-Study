@@ -1172,6 +1172,23 @@ class F187KartyaJavitasok(unittest.TestCase):
         self.assertEqual(LG.thayer_csak_alak('Platón és Hérodotosz használja'), 'a szótár csak párhuzamot közöl')
         self.assertEqual(LG.thayer_csak_alak('Pf. 3 sing.'), 'a szótár csak alakot közöl')
 
+    def test_thayer_beagyazott_idezojel(self):
+        # F241-KI23.4: a mondatba ágyazott rövid „…” ugyanúgy nem vágja el a meghatározást, mint a '…'
+        for szoveg, vart in (
+                ("2. kamra, különösen %sbelső kamra%s: Mt 6:6", 'kamra, különösen „belső kamra”'),
+                ("d. betegségtől %sdown%s lévő, betegen fekvő személyre vonatkozóan: Mt 8:15",
+                 'betegségtől „down” lévő, betegen fekvő személyre vonatkozóan'),
+                ("ὁ, %saz öröm fia%s: ApCsel 1:1", None)):                     # rövid kifejezés a görög után: nem meghatározás
+            self.assertEqual(LG.thayer_glossza('2', '', szoveg % ('„', '”')), vart)
+            self.assertEqual((LG.thayer_glossza('2', '', szoveg % ("'", "'")) or '').replace("'", ''),
+                             (vart or '').replace('„', '').replace('”', ''))
+        self.assertEqual(LG.thayer_fej_glossza('χρυσίου, τό; aranypénz, „arany”: 1Pét 1:18'), 'aranypénz, „arany”')
+        # a meghatározást közlő idézet határ és tartalék marad; a szakasz belsejében idézett teljes mondat nem jelentés
+        self.assertEqual(LG.thayer_glossza('6', '', '6. „az istentelen sokaság; az Istentől elidegenedett emberek egész tömege”'),
+                         'az istentelen sokaság')
+        self.assertIsNone(LG.thayer_glossza('', '', 'ὁ λόγος jelentése ἔργον, „Nektek jut az a kiváltság, hogy az embereknek '
+                                                    'átadjátok az élethez szükséges hatásokat mind”: Mt 5:13'))
+
     def test_thayer_fej_glossza(self):
         self.assertEqual(LG.thayer_fej_glossza('ἐπικατάρατον (ἐπικαταράομαι x), csak bibliai és egyházi használatban: átkozott, '
                                                'utálatos: Ján 7:49'), 'átkozott, utálatos')
