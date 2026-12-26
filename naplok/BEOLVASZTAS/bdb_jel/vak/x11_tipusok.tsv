@@ -1,0 +1,10 @@
+# proveniencia: scope=a populáció a másik alak típusa szerint | forras=vak_x11.py minta (mag=2381) + x11_populacio.tsv@b6d7767dabde | ts=2026-12-25
+nyelv	alt_tipus	populacio	itelt	huzhato
+angol	megelozo	7	0	7
+angol	kovetkezo	69	3	66
+angol	jel_helye	70	1	69
+angol	nem_kepezheto	0	0	0
+magyar	megelozo	9	0	9
+magyar	kovetkezo	198	5	193
+magyar	jel_helye	190	2	188
+magyar	nem_kepezheto	0	0	0

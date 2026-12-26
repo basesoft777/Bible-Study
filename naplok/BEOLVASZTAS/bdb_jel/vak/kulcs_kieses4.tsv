@@ -1,0 +1,8 @@
+# proveniencia: scope=az öt elfogadott kontroll ismétlése széles részlettel, mag 202612242 (3. lap), 202612243 (4. lap); olvasónak nem adható | forras=csere/kieses_jel.tsv + vak/kulcs_kieses2.tsv | ts=2026-12-24
+azon	fajta	tabla	kulcs	elofordulas	regi	uj
+N01	valodi	adat/bdb_szakaszok.tsv	strong=H7304|sorszam=2	1/1	), , 	), […], […] 
+N02	valodi	adat/bdb_szakaszok.tsv	strong=H7069|sorszam=2	1/1	 […] (,) 	 […] ([…], […]) 
+N03	valodi	adat/bdb_szakaszok.tsv	strong=H2933|sorszam=3	1/1	), , 	), […], 
+N04	valodi	adat/forditasok.tsv	szotar=BDB|strong=H1097|entry_id=H1097|jelentes_szam=sz2|mezo=forditas_hu	1/1	 (, 	 ([…], […] 
+N05	valodi	adat/bdb_szakaszok.tsv	strong=H8034|sorszam=2	1/1	), , , 	), […], […], 
+N06	kontroll	adat/bdb_szakaszok.tsv	strong=H8130|sorszam=2	1/1	, , 	, […], 

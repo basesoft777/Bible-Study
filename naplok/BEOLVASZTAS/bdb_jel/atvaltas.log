@@ -1,0 +1,32 @@
+elotte: szócikk: 8090, biztos hiba: 29, kétértelmű: 225
+átváltott szám a független elemző szerint: jó 8201, eltérő 28, ismeretlen könyvű 12
+utana: szócikk: 8090, biztos hiba: 5, kétértelmű: 47
+átváltott szám a független elemző szerint: jó 8409, eltérő 0, ismeretlen könyvű 15
+táblasor: 233 (A: a verstábla eltérő számot ad: 171; B: a verstábla azonos számot ad: 62)
+  a szó a TAHOT szerint (régi vers / új vers): {('A', 'nem', 'igen'): 143, ('B', 'nem', 'nem'): 42, ('B', 'nem', 'igen'): 18, ('A', 'igen', 'igen'): 15, ('A', 'igen', 'nem'): 2, ('B', 'igen', 'igen'): 2, ('A', 'nem', 'nem'): 11}
+  motívum helyére eső sor: 0
+biztos hiba: 29 → 5; kétértelmű: 225 → 47; más kiadás száma: 121 → 121
+hiányjel a cikkekben: 659 → 215, ebből Károli-páros helyen: 20 → 0
+változó szám a cikkekben: 680 ({'új átváltás': 188, 'más Károli-szám': 5, 'hiányjel eltűnt': 441, 'téves hiányjel helyett Károli-szám': 17, 'átváltás elmaradt': 23, 'a folytatás fejezetszámmal': 5, 'új hiányjel': 1}), 429 szócikkben
+a verstábla szerint nem dönthető táblasor (összevont vers második fele): 58, ebből Károli-vers nélkül: 3
+MÉRCE: teljesül
+sértés nélkül: a mérce teljesül
+rendben: régi `nincs_karoli` sor visszatéve (a verstábla mást mond: ['H0430', 'a.dl.ad', '210', 'Préd 4:17'] → —, a verstábla: Préd 5:1)
+rendben: lovas hely átírva (lovas hely változott: ['H5483', 'o.as.ae,o.as.af', '85', '2165', 'Neh 7:68', 'kiirt', 'Neh 7:68', 'Neh 7:68'])
+rendben: már átváltott szám a táblában újra eltolva (a verstábla mást mond: ['H1167', 'b.ci.ab', '23', 'Préd 5:12'] → Préd 5:14, a verstábla: Préd 5:13)
+rendben: a tábla más mezője (`nyers`) átírva (tiltott mező változott: ['H1167', 'b.ci.ab', '23', '745', '5:12'] ['nyers', 'karoli_vers', 'vers_feloldas', 'okkod'])
+rendben: a cikk szövege a számon kívül változik (a cikk szövege a számokon kívül is változott: H7451)
+rendben: a jó kód a(z) „kettőspontos alak” esetet kezeli (Hós 2:22 (héber számozás: 2:25): x)
+rendben: régi felismerő: kettőspontos alak (Hós 2:25: x)
+rendben: a jó kód a(z) „szóközös alak” esetet kezeli (Náh 2:13 (héber számozás: 2:14); x)
+rendben: régi felismerő: szóközös alak (Náh 2 :14; x)
+rendben: a jó kód a(z) „a Siralmak száma az előző könyvé” esetet kezeli (Zak 9:9; JSir 2:13; x)
+rendben: régi felismerő: a Siralmak száma az előző könyvé (Zak 9:9; JSir 2:9 (héber számozás: 2:13); x)
+rendben: a jó kód a(z) „nyelvtani személy versnek véve” esetet kezeli (2Sám 19:20, 1. egyes szám)
+rendben: régi felismerő: nyelvtani személy versnek véve (2Sám 19:20, 18:33 (héber számozás: 19:1). egyes szám)
+rendben: a jó kód a(z) „folytatás más fejezetből” esetet kezeli (Préd 9:21 (héber számozás: 10:1), 10:7 (héber számozás: 10:10))
+rendben: a jó kód a(z) „más kiadás száma” esetet kezeli (1Krón 12:4 (van d. H. 12:5))
+rendben: átváltott szöveg újra átváltva: változatlan (Préd 5:2 (héber számozás: 5:1); 5:3 (héber számozás: 5:2), 2 (héber számozás: 5:1))
+rendben: az őr nélkül a kétszeres átváltás elromlana (Préd 5:3 (héber számozás: 5:2) (héber számozás: 5:2 (héber számozás: 5:1)); 5:3 )
+rendben: a lapgen és a lexikon_general felismerője azonos (minta)
+próbasértés: mind rendben
