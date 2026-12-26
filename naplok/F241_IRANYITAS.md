@@ -955,3 +955,28 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Nyitott, a KI23.27 futása előtt eldöntendő:** a KI23.7 mai lánca a kivételeket és a H0423-at az átváltás előtt írja, a D80 szerint az átváltás az első.
 - **Érinti:** KI23.3, KI23.4, KI23.5, KI23.7, KI23.21–KI23.27, KI22.7, KI24.1, D80, D110, D111.
 
+### D115 — a kiadásig vezető rövid út, hét pontban (a szerkesztő, 2026-12-26)
+- **Döntés** (szó szerint: „Elfogadom a 7 javaslatot”; a kapitány hétpontos listájára, a Fable felmérése után):
+  1. A main befésülése a gyűjtőágba (#1532) az ismert okú piros CI-vel is bemegy.
+  2. A listánkénti külön záróellenőrzés elmarad (KI23.23–KI23.25, KI23.27); a főpróba méri ugyanezt a végállapoton.
+  3. Megállási szabály: lépésenként egy független ellenőrzés és egy javítás; a szerkesztő elé csak hamis vagy félrevezető szöveg kerül, a TEREMT-001 és az ANTROP-001 lapon is; minden más név szerint a kiadás utánra.
+  4. A két lapon maradó, nem hamis hiba név szerinti kivétel; a nulla-mérce (D112) ennyiben lazul.
+  5. A közös megjelenítő modul (KI23.6), az új kapuk és a táblatörlés (KI26.1) a kiadás után: KU27.
+  6. A bukó tesztek névsorának egyszeri futtatása engedélyezve, a főpróba végén, az induló és a végállapoton.
+  7. Két mondat elfogadott alakja. HAMART-001: „csoportosan kizárva 571, illetve 71 olyan vers szerepel, amelyben csak ezek állnak”. ISTENTISZT-001: „Az egyik különbség az, hogy a motívum a Baál nevével álló 1Kir 18:25-26-ot ellenpontként, kimondott kivételként benne tartja; a másik az, hogy a névmási raggal álló helyeket („nevedet”) nem veszi fel.”
+- **Alap:** a Fable felmérése (`HATRALEVO_UT_FABLE_2026-12-26.md`, a `local_a296cdc6` session jegyzetmappájában, a repón kívül): 28 nyitott tervsor a kiadásig; 33 ellenőri jelentésből 32 eltéréssel zárt, a 14 újraellenőrzésből egy sem lett tiszta.
+- **A menet:** (1) a bemenetek lezárása, (2) száraz előkészítés, (3) főpróba hét beírással (A, B, C, versszám és jelek, adat-okok, jelölés, próza), (4) zárómérés egyszer, (5) az egyetlen olvasás és a maradéklista, (6) egy javítás a szerkesztő döntései szerint, (7) egy PR a mainre, (8) végleges generálás, (9) kiadás a szerkesztő szavára.
+- **Módosítja:** D98, D99 (a modul ideje), D103, D112, D113 (a romlásból csak a hamis szöveg), D114 (sorrend, a névsor helye).
+- **Érinti:** KI16.6–KI16.8, KI22.7, KI23.3–KI23.7, KI23.16, KI23.17, KI23.21–KI23.27, KI24.1–KI24.3, KI25.1, KI26.1, KI26.4, KU27.
+
+### D116 — a főpróba technikai feltételei (kapitányi döntés, DT920, 2026-12-26)
+- **Rögzített bemenetek:** a gyűjtőág `99f624faf` (a #1532 és a #1533 után befagyasztva), A `cb1f5a418`, B `b72d64789`, C `381f9bd0e`, versszám és jelek `142d2655b`, jelölés `7b2d6000a`, adat-okok `e945032ed`, próza `b9c56d2e7`. A fej csak a D115 szerinti egyetlen javítással változhat.
+- **Olvasó csak végleges lapon:** a próbalap fejeit az indítás előtt össze kell vetni a rögzített fejekkel; eltérésnél olvasó nem indul. Oka: 2026-12-26-án az olvasás nem végleges lapon indult, és le kellett állítani.
+- **Az olvasás:** laponként egy Opus- és egy külső olvasó, egymás leletei nélkül, egyszer; a külső leletet Opus igazolja (a szerkesztő, 2026-12-26: „Külső modell be kellene az olvasás”).
+- **A 12 elavult várt érték** (KI23.7): soronként, az adathoz mérve igazolt tesztfolt készül, nem kivétel.
+- **A jelölés nyolc zárt sora:** az új szöveg-hash a C lista és a jellista naplózott cseréjével is bekerülhet, a sor ítéletének újraolvasása után.
+- **Érinti:** KI23.7, KI23.21, KI23.26.
+
+### D117 — a tervező modell a Fable; a szótárjavítás terve elfogadva, indulás nélkül (a szerkesztő, 2026-12-26)
+- **Döntés** (szó szerint): „Fable a Tervező modell”; a kiadás utáni szótárjavítás tervére: „Csak elfogadom a tervét meg nem indul”.
+- **Hatása:** nagyobb átfogó tervet a Fable ír. A szótárjavítás egyik lépése sem indul a szerkesztő külön szaváig.
