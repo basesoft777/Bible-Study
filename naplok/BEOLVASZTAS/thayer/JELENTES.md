@@ -29,8 +29,19 @@ Bukik: E16 (a PR-cím „[ELLENŐRZŐ]” előtagot kíván), E51 négy sora (`T
 
 ### 0.5 Tesztek
 - **Zöld a beírt fán:** `teszt_beolvaszto` (136 teszt, 0 hiba), `teszt_folt_szamlalo`, `teszt_szotar_javitas`, `teszt_idezes`, `teszt_kartya`, `teszt_szerkezet`, `teszt_nyersjel_meres`, `teszt_hibaok_szamlalo`, `teszt_minoseg`, `teszt_folt_kapu`, `teszt_ellenoriz_13`, `bdb_jelolt` és `thayer_jelolt` tesztek (a `teszt_lanc` kivételével), `teszt_thayer_versszam`, `teszt_thayer_hianyjel`, `teszt_thayer_hivatkozas`, `teszt_kivett_javitosorok`.
-- **Bukik, az alapon ugyanígy:** `teszt_adatmero` (a 28 bukássor azonos), `teszt_elszamolas` (az 5 hibasor azonos), `thayer_jelolt/teszt_lanc`, `lapgen/teszt_bemenet`, `teszt_thayer_api_koteg` közös 2 bukása és 1 hibája.
+- **Bukik, az alapon ugyanígy:** `teszt_adatmero` (14 bukás, név szerint azonos), `teszt_elszamolas` (4 hibasor azonos), `thayer_jelolt/teszt_lanc`, `lapgen/teszt_bemenet`, `teszt_thayer_api_koteg` közös 2 bukása és 1 hibája.
 - **Bukik, az alapon nem:** `teszt_thayer_api_koteg.py` `test_visszabontas_es_kapuk_strongonkent` és `test_b_javito_visszabontas_es_kapuzas_strongonkent`: a valódi G1944 sz2 cellából épített hamis válasz a jóváhagyott „(Bölcs 3:12 (3:13); 14:8;” alakkal kevesebb könyvnevet tartalmaz, mint a forrás, a `11_konyvek` kapu `javitando`-t ad. Ez nem a két új csere következménye (a G1944 sor a 3369-es listán is benne volt), de a korábbi körben ez a teszt nem futott. Nincs javítva: a teszt igazítása vagy a sor a kapitányé.
+
+**A bukó esetek névsora** (`scope=beírt fán és az alapon | forras=VPS ~/wt-ki23-4-kor4/kor5/log | ts=2026-12-26`):
+- `teszt_thayer_api_koteg`, az alapon is: `test_modellnev_a_valaszbol` (hiba), `test_kapuz_rogzit_azonos_a_meglevo_sorokkal`, `test_rogzit_a_tobbi_sort_bajtra_megtartja`; csak a beírt fán: `test_visszabontas_es_kapuk_strongonkent`, `test_b_javito_visszabontas_es_kapuzas_strongonkent`.
+- `thayer_jelolt/teszt_lanc`: `test_ellenoriz`. `lapgen/teszt_bemenet`: `test_a_mai_pillanatkepek_atmennek`.
+- `teszt_adatmero` (14, a naplóban mind kétszer): „BDB-VERSHIV: elavult cella_hash → ELAVULT, 3-as kilépés, nincs ÉRTÉK (rc 3)”; „BDB-VERSHIV: mind a 2 kézi nem_hiba sor a mérésben”; „BDB-VERSHIV: ÉRTÉK = hiba + szabály-jelöltek”; „BDB-VERSHIV: árva nem_hiba sor → ELAVULT”; „L12-BETUCSERE: elavult cella_hash → ELAVULT, 3-as kilépés, nincs ÉRTÉK (rc 3)”; „L12-BETUCSERE: mind a 15 kézi nem_hiba sor a mérésben”; „L12-BETUCSERE: ÉRTÉK = hiba + szabály-jelöltek”; „L12-BETUCSERE: árva nem_hiba sor → ELAVULT”; „L12: Zsolt 118:12 `בְּאֵשׁ` a szabály találata”; „L12: a H0374 `אושׁ` nem_hiba”; „VERSHIV: a három ismert hely egyszer számít”; „a hibaokok.tsv minden oka a regiszterben: ['BDB-IRASJEL-MARADEK', 'VERSSZAM-MT-HIANY']”; „bemenet változott: pontcim hiba egyezik az élő régi számlálóval”; „ellenpróba L12: mind a 16 hely a mérésben”.
+- `teszt_elszamolas` (4): „teljesség: 66 hiba” (besorolatlan új jelöltfájlok), „visszaellenőrzés: 1789 eltérés” (`adat/sece_betucsere_itelet.tsv` sorai), `t1_d62` és `t6_azonos`: KeyError `('adat/sece_betucsere_itelet.tsv', 'L6 G0236|שְׁנָא')`.
+- Archivált `teszt_thayer_normalizalo`: `test_b78_utan_heber_sorrend`, `test_glossza_futam_nelkuli` (hiba); `test_b78_utan_normalizal`, `test_fej_glossza_es_csak_alak`, `test_fej_glossza_valtozas_kapu`, `test_glossza_nem_valtozik` (G0091 sz9, G4594 sz2, G5611 sz2, G5009 sz4, G4151 sz5).
+- E2–E39: E16 (`eszkozok/ellenoriz.py` a diffben, PR-cím), E51 (`THAYER-FORRAS-OCR`, `THAYER-NEVALAK-ANGOL`, `THAYER-IDEZOJEL-ANGOL`, `THAYER-TSV-SZOVEGVESZTES`), E56 (`adat/lap_hibaszam.tsv` F1).
+
+**Kapitányi döntés (2026-12-26):** a listán csak hamis vagy a mainál rosszabb szöveg miatt legyen változás; minden más lelet név szerint nyitott, kiadás utánra. A fenti bukások ennek megfelelően nincsenek javítva.
+
 - Az archivált `archivum/thayer_normalizalo/teszt_thayer_normalizalo.py` a beírt fán bukik (a 01. folt teszi archívumba, nem futtatandó).
 - **A beírás előtti listán:** `valtozaslista.py --ellenoriz` 0; `teszt_osz_szamozas`, `lista_feltetelek` zöld.
 
