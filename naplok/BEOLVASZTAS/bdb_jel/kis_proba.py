@@ -6,7 +6,8 @@ Két külön repó, párhuzamosan (a konkordancia mindkettőben link a bemenetre
        hash-sel rögzíti, a mért tanúk listái a teljes tábla kulcsaira szólnak, szűkített táblán nem fut;
   r4 = 4. lépés: a BDB-táblák és a BDB szócikktábla 55 szócikkre szűkítve; a listái a teljes futás listáival vetődnek össze.
 `--lepes 3` a 2. lépés nélkül futtatja az r3-at (a 2. lépés visszavonása kb. 20 perc).
-A lépések szövege az `ujrafuttat.sh`-ból van kivágva (ami ott változik, itt is az fut). Eltérés a valódi futástól: a `hely`
+A lépések száma itt a régi (2026-12-26 előtti) sorrendé: 2 = elavult sorok, 3 = kivételek, 4 = átváltás; az `ujrafuttat.sh`-ban az
+átváltás ma a 2., és a sorrend próbája a `MEGALL=4 ujrafuttat.sh` (ez a szkript az új sorrenddel nem futott). A lépések szövege az `ujrafuttat.sh`-ból van kivágva (ami ott változik, itt is az fut). Eltérés a valódi futástól: a `hely`
 (szabad-hely őr) üres, az `atv` másolat megmarad az összevetéshez. Utómérés és visszajátszás nem fut."""
 import argparse
 import hashlib
@@ -214,8 +215,8 @@ def meghajto(r, nev, lepesek):
 
 
 def l3(sh):
-    l2 = blokk(sh, 'lep 2.', 'lep 3.')
-    harom = blokk(sh, 'lep 3.', 'lep 4.')
+    l2 = blokk(sh, 'lep 3.', 'lep 4.')
+    harom = blokk(sh, 'lep 4.', 'lep 5.')
     ciklus = harom[harom.index('\nfor par in') + 1:harom.index('\ndone\n') + 6]
     # `if` feltételében a `set -e` nem hatna: a 2. lépés ezért külön alhéjban fut, a kódja utána olvasva
     ketto = ('PROBA_ALAP=$(git -C "$FA" rev-parse HEAD)\nKEZD=$SECONDS\nset +e\n(\nset -e\n' + l2 + ')\nKOD=$?\nset -e\n'
@@ -237,7 +238,7 @@ def l3(sh):
 
 
 def l4(sh):
-    negy = blokk(sh, 'lep 4.', 'lep 5.').replace('rm -rf "${M:?}/atv"\n', '')
+    negy = blokk(sh, 'lep 2.', 'lep 3.').replace('rm -rf "${ATV:?}"\n', '')
     return 'KEZD=$SECONDS\n' + negy + 'cat "$M/atvaltas.log"\necho "4. LEPES: RENDBEN ($((SECONDS-KEZD)) s)"\n'
 
 
@@ -278,7 +279,7 @@ def foltok_teljes():
     """A négy folt egymás után, írás nélkül a bemeneten: az érintett fájlok másolatán."""
     cel = os.path.join(D, 'foltok')
     os.makedirs(cel)
-    for nev in ('atvaltas', 'cimke', 'teszt_gerinc', 'olvaso_elrejt'):
+    for nev in ('atvaltas', 'cimke', 'olvaso_elrejt'):
         ut = os.path.join(W, 'folt', nev + '.patch')
         with open(ut, encoding='utf-8') as f:
             fajlok = re.findall(r'(?m)^diff --git a/(\S+) ', f.read())

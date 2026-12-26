@@ -1,10 +1,15 @@
 #!/bin/bash
 # ujrafuttat.sh — a KI23.7 teljes lánca a KI23.5-tel beírt állapotból egy paranccsal, próbamásolaton:
-#   kivételek és H0423 → átváltás → rövidítőjelek listája ÉS beírása (lánc: ki23_7j) → „[…]” lista (jelek.py → kieses.py →
+#   héber versszám-átváltás (az ELSŐ írás, külön commit és napló; D80, D114) → elavult B78-sorok, a H6307 visszavonása →
+#   kivételek és H0423 → rövidítőjelek listája ÉS beírása (lánc: ki23_7j) → „[…]” lista (jelek.py → kieses.py →
 #   kieses_csere.py, a KIESES_LISTA_SHA1 frissítésével) ÉS beírása (lánc: ki23_7k) → utómérés mindkét módban,
 #   visszajátszás és tesztek párhuzamosan (legfeljebb 4 folyamat).
+# Az átváltás commitjában a bdb_szakaszok, a bdb_szakasz_hu, a forditasok és a versmegfeleltetés hash-e változatlan: a 2. lépés
+#   ezt a bemenethez méri, és eltérésnél megáll.
 # Használat: bash ujrafuttat.sh <próbamásolat (git): KI23.5 beírva + KI23.18 kódág> <üres munkamappa a repón kívül>
-# Becsült idő: 60–90 perc (egyben még nem futott végig). Szabad hely induláskor: legalább 10 GB (a 4. lépés 8 GB-ot kér);
+#   ALAP_COMMIT=<commit>: a listák fejlécébe írt alap, ha a próbamásolat HEAD-je csak helyi commit.
+#   MEGALL=<n>: az n. lépés után megáll (a sorrend próbája: MEGALL=4).
+# Becsült idő: 60–90 perc. Szabad hely induláskor: legalább 10 GB (a 2. lépés 8 GB-ot kér);
 #   ATV_HELY=<mappa másik köteten> mellett 6 GB elég.
 # Nehéz futás: a gépsoron át (python3 eszkozok/gepsor.py futtat --leiras "…" -- bash …/ujrafuttat.sh …).
 # A bemenetet nem írja. A listák ebbe a mappába (bdb_jel/) íródnak; az eredmény-állapot a <munkamappa>/fa (a bemenet
@@ -19,6 +24,7 @@ REL=naplok/BEOLVASZTAS/bdb_jel
 BEOLV=eszkozok/beolvaszto/beolvaszt.py
 ment() { git -C "$1" add -A && { git -C "$1" diff --cached --quiet || git -C "$1" commit -q -m "F241-KI23.7: helyi proba - $2"; }; }
 lep() { echo "=== $* ($(date +%T), szabad: $(df -h --output=avail "$M" | tail -1 | tr -d ' '))"; }
+megall() { [ "${MEGALL:-}" != "$1" ] || { lep "MEGALLT a(z) $1. lepes utan (MEGALL)"; exit 0; }; }
 hely() { # legalább 4 GB + a kért GB szabad hely
   local szabad; szabad=$(df -BG --output=avail "$M" | tail -1 | tr -dc '0-9')
   [ "$szabad" -ge $((4 + $1)) ] || { echo "HIBA: kevés a szabad hely: ${szabad} GB (kell: 4 + $1)"; exit 3; }
@@ -41,7 +47,7 @@ beir() { # <csere-fájl> <lánc>: beírás; egyetlen elutasított sor is megáll
 }
 
 # a csere-listak fejlecenek alap-commitja a repoban allo commit legyen (a masolat HEAD-je helyi commit, a szuro nem latna)
-ALAP_COMMIT=$(git -C "$BE" rev-parse HEAD)
+ALAP_COMMIT=${ALAP_COMMIT:-$(git -C "$BE" rev-parse HEAD)}; git -C "$BE" cat-file -e "$ALAP_COMMIT^{commit}"
 
 lep 1. munkamasolat
 hely 2
@@ -58,28 +64,9 @@ done
 TS=$(date +%F)
 NAPLOK=(naplok/BEOLVASZTAS/bdb_pr/naplo.tsv naplok/BEOLVASZTAS/bdb_igehely/naplo.tsv)
 
-lep 2. elavult B78-sorok, H6307 visszavonas
-python "$W/elavult_b78.py" --gyoker "$FA" --ir; ment "$FA" "elavult B78-sorok"
-# a H6307 visszavonasa a KI23.18 kodag hash-koveteset keri
-grep -q HASH_VISSZA "$FA/$BEOLV" || { echo "HIBA: a masolatban nincs a KI23.18 kodag"; exit 2; }
-H6307_UTOMERES_NELKUL=1 bash "$W/h6307.sh" "$FA" | tee "$M/h6307.log"; ment "$FA" "H6307 visszavonas"
-# a KI23.7 elotti allapot ket szovegtablaja (az X11 ezen is eldol)
-mkdir -p "$M/eredeti/adat"
-for t in bdb_szakaszok forditasok; do git -C "$FA" show "HEAD:adat/$t.tsv" > "$M/eredeti/adat/$t.tsv"; done
-
-lep 3. kivetelek es H0423
-python "$W/h0423_csere.py" --gyoker "$FA" --mert-ir --alap "$ALAP_COMMIT"
-python "$W/kivetel_csere.py" --gyoker "$FA" --alap "$ALAP_COMMIT"
-for par in "ki23_7 ki23_7_kivetelek.tsv" "ki23_7h h0423_szorend.tsv"; do
-  set -- $par
-  [ "$(grep -vc '^#' "$W/csere/$2")" -gt 1 ] || { echo "$2: ures, kimarad"; continue; }
-  beir "$W/csere/$2" "$1"
-  ment "$FA" "$1"          # a kovetkezo lanc alapja csak commitolt naplo lehet
-done
-illeszt kivetelek
-ment "$FA" "kivetelek"
-
-lep 4. atvaltas
+lep 2. "atvaltas (az elso iras; D80)"
+VALTOZATLAN=(adat/bdb_szakaszok.tsv adat/bdb_szakasz_hu.tsv adat/forditasok.tsv konkordancia/Karoli_versmegfeleltetes.tsv)
+(cd "$FA" && sha256sum "${VALTOZATLAN[@]}") > "$M/atvaltas_elotte.sha256"
 # az atvaltas ket teljes masolata (kb. 3,3 GB) az ATV_HELY mappaba is mehet (pl. /dev/shm alatti sajat mappa), ha a lemezen nincs hozza hely
 ATV=${ATV_HELY:-$M}/atv
 if [ -n "${ATV_HELY:-}" ]; then
@@ -92,11 +79,45 @@ fi
 python "$W/atvaltas.py" --repo "$FA" --masolat "$ATV" > "$M/atvaltas.log"
 grep -E 'táblasor:|MÉRCE|biztos hiba: [0-9]+ →|próbasértés' "$M/atvaltas.log" || true
 rm -rf "${ATV:?}"
-for p in atvaltas cimke teszt_gerinc olvaso_elrejt; do folt "$FA" "$p"; done
+folt "$FA" atvaltas
 (cd "$FA" && python eszkozok/olvaso_szerver/bdb_vers_jelentes.py --ts "$TS" > "$M/vj_atvaltas.log")
-ment "$FA" "atvaltas es foltok"
+# a naplo: a valtozo tablasorok es cikkszamok tetelesen, az atvaltas commitjaban
+mkdir -p "$FA/$REL"
+[ "$W" = "$FA/$REL" ] || cp "$W"/atvaltas_{tabla,cikk,nyitott}.tsv "$W/ketertelmu_maradek.tsv" "$FA/$REL/"
+cp "$M/atvaltas.log" "$FA/$REL/atvaltas.log"
+(cd "$FA" && sha256sum -c --quiet "$M/atvaltas_elotte.sha256") || { echo "HIBA: az atvaltas szoveget vagy verstablat irt"; exit 5; }
+ment "$FA" "atvaltas (D80)"
+git -C "$FA" show --stat --format='%h %s' HEAD | tee "$M/atvaltas_commit.log"
+if git -C "$FA" diff --name-only HEAD~1 HEAD -- "${VALTOZATLAN[@]}" | grep .; then echo "HIBA: tiltott tabla az atvaltas commitjaban"; exit 5; fi
+for p in cimke olvaso_elrejt; do folt "$FA" "$p"; done
+(cd "$FA" && python eszkozok/olvaso_szerver/bdb_vers_jelentes.py --ts "$TS" > "$M/vj_cimke.log")
+ment "$FA" "cimke es olvaso_elrejt folt"
+megall 2
 
-lep 5. roviditojelek: meres, lista
+lep 3. elavult B78-sorok, H6307 visszavonas
+python "$W/elavult_b78.py" --gyoker "$FA" --ir; ment "$FA" "elavult B78-sorok"
+# a H6307 visszavonasa a KI23.18 kodag hash-koveteset keri
+grep -q HASH_VISSZA "$FA/$BEOLV" || { echo "HIBA: a masolatban nincs a KI23.18 kodag"; exit 2; }
+H6307_UTOMERES_NELKUL=1 bash "$W/h6307.sh" "$FA" | tee "$M/h6307.log"; ment "$FA" "H6307 visszavonas"
+# a KI23.7 elotti allapot ket szovegtablaja (az X11 ezen is eldol)
+mkdir -p "$M/eredeti/adat"
+for t in bdb_szakaszok forditasok; do git -C "$FA" show "HEAD:adat/$t.tsv" > "$M/eredeti/adat/$t.tsv"; done
+megall 3
+
+lep 4. kivetelek es H0423
+python "$W/h0423_csere.py" --gyoker "$FA" --mert-ir --alap "$ALAP_COMMIT"
+python "$W/kivetel_csere.py" --gyoker "$FA" --alap "$ALAP_COMMIT"
+for par in "ki23_7 ki23_7_kivetelek.tsv" "ki23_7h h0423_szorend.tsv"; do
+  set -- $par
+  [ "$(grep -vc '^#' "$W/csere/$2")" -gt 1 ] || { echo "$2: ures, kimarad"; continue; }
+  beir "$W/csere/$2" "$1"
+  ment "$FA" "$1"          # a kovetkezo lanc alapja csak commitolt naplo lehet
+done
+illeszt kivetelek
+ment "$FA" "kivetelek"
+megall 4
+
+lep 5. "roviditojelek: meres, lista"
 python "$W/vak_ertek2.py" | tail -12
 [ -f "$W/vak/eredmeny_jel4.tsv" ] || python "$W/vak_meres.py" --ertekel
 python "$W/jelek.py" --gyoker "$FA" --eredeti "$M/eredeti"

@@ -212,7 +212,11 @@ def gyujt(a, w):
     add('H3823', 'angol', szak('H3823', '3'), 'név szerint: H3823', 'Én 5:6 nem eldönthető (OLVASAS_70); hivatkozás-sorszám 3', '5:6')
     for s, n, rossz, jo in TEVES:
         mt = V[s, n]['mt_vers']
-        allapot = 'az állapotban javítva (mt_vers %s)' % mt if mt.endswith(' ' + jo) else 'az állapotban ma is %s (helyes: %s)' % (mt, jo)
+        if mt.endswith(' ' + jo):       # a KI23.5 javította a számot: a sor átváltást kapott, nem nyitott
+            if not V[s, n]['karoli_vers']:
+                raise SystemExit('HIBA: javított szám átváltás nélkül: %s %s' % (s, n))
+            continue
+        allapot = 'az állapotban ma is %s (helyes: %s)' % (mt, jo)
         add(s, 'angol', szak(s, n), 'név szerint: OLVASAS_70 téves', 'hivatkozás-sorszám %s; átváltásból kimarad; %s' % (n, allapot),
             rossz, jo)
     return ki, megj, kz
@@ -243,6 +247,7 @@ def fo():
     SZ = JC.lap_szavak(a.gyoker)
     a.szavak = SZ
     helyek, megj, kz = gyujt(a, w)
+    mind = [h for h in helyek if h['csoport'] == 'név szerint: OLVASAS_70 téves']
     helyek = [h for h in helyek if h['strong'] in SZ]
     for i, h in enumerate(helyek):
         h['id'] = i
@@ -295,6 +300,8 @@ def fo():
     for s, sz, mi in NEVES + nyitvan + [('H3823', 'hiv. 3', 'Én 5:6 nem eldönthető')] + [(s, 'hiv. ' + n, 'OLVASAS_70 téves') for s, n, _r, _j in TEVES]:
         lapok = ', '.join('%s (%s)' % x for x in sorted(SZ.get(s, {}).items())) or 'egyik lap szava sem'
         extra = [h['ok'] for h in helyek if h['strong'] == s and h['csoport'] == 'név szerint: OLVASAS_70 téves' and 'sorszám %s;' % sz[5:] in h['ok']]
+        if mi == 'OLVASAS_70 téves' and all(s != x['strong'] or 'sorszám %s;' % sz[5:] not in x['ok'] for x in mind):
+            mi = 'OLVASAS_70 téves volt; a KI23.5 javította a számot, átváltást kapott'
         md.append('- %s %s — %s: %s%s' % (nev(s), sz, mi, lapok, '; ' + extra[0] if extra else ''))
     md += ['', '## Frissesség', ''] + ['- ' + m for m in megj] + [
         '- kieses_nyitva.tsv: %s; a teljes BDB-ben %d nyitott, %d már jelölt.' % (
