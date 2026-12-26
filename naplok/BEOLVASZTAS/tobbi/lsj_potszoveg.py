@@ -1,0 +1,56 @@
+"""KI23.3 — a szerkesztő döntése (2026-12-23: „Igen, törölhető”, a 656 A1–A4 helykitöltő sorra) szerinti kiürítési lista: lsj_potszoveg.tsv.
+
+A 656 régi szöveg átnézése: a szó görög alakja(i) után csak a modul mondata állhat (név-helyőrző, „no Definition found”, Strong-féle
+származtatás vagy nyelvtani megjegyzés). Amelyikben ezen túl jelentés, idézet, forráshely vagy LSJ-utaló áll, nyitva marad:
+  * gép: maradék latin szó a MONDAT mintán kívül, vagy a megjegyzés után görög alak;
+  * a gazda átnézése (manual): KEZI.
+A kiürítés a cella szövegét törli, a Strong-sor marad. A `lsj_potszoveg_csere.tsv` a közös beolvasztó oszlopaival áll (üres `uj`).
+"""
+import collections, os, re, sys, unicodedata
+sys.stdout.reconfigure(encoding='utf-8'); sys.stderr.reconfigure(encoding='utf-8')
+ITT = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ITT)
+from lsj_vak_minta import tabla  # noqa: E402
+# a megjelölt, de átnézés után helykitöltőnek bizonyult sor: G3801 (a kifejezés maga hat görög szó, utána csak „no Definition found”)
+ATNEZVE = {'G3801'}
+KEZI = {'G4555': 'jelentés is áll benne („sardine”)', 'G0095': 'LSJ-szerű utaló („see …”)', 'G0147': 'LSJ-szerű utaló, határozói alakkal („see … Adv.”)',
+        'G0274': 'LSJ-szerű utaló, határozói alakkal („see … Adv.”)'}
+SZAVAK = set('''this entry is a name title city people river land or tribe and not defined by lsj note there are some exceptions they will have
+definitions found no definition from the of same as base compound derivative derivation presumed adverb adveb frm to with and that see neuter feminine masculine
+plural singular genitive dative accusative case comparative superlative irregular continued diminutive prolonged form alternate contraction for intensive
+negative particle first frist second third person parson present past future tense indicative imperative infinitive participle active middle voice reflexive used
+impersonally in at stage provincial noun adjective article without properly concrete respectively compare latter part being implied another
+perhaps through apparently an its it'''.split())
+
+
+def main():
+    ki, csere = [], []
+    for r in tabla('lsj_nincs_szocikk.tsv'):
+        s, o, t = r['strong'], r['osztaly'], r['regi']
+        if not re.match('A[1-4]_', o):
+            ki.append((s, o, 'nyitott', 'a döntés nem erre az osztályra szól', r['cella_hash'], t)); continue
+        test = re.sub(r'\bG\d+\b', ' ', t)
+        latin = [w for w in re.findall(r'[A-Za-z]+', unicodedata.normalize('NFD', test)) if w.lower() not in SZAVAK and w not in ('i', 'I')]
+        fej = re.match(r'[^A-Za-z]*', t).group(0)
+        vege = re.findall(r'[Ͱ-Ͽἀ-῿]{2,}', t[len(fej):]) if re.search('[A-Za-z]{2}', t) else []
+        szo = re.findall(r'[Ͱ-Ͽἀ-῿̀-ͯ]+', fej)
+        gond = KEZI.get(s) or ('ismeretlen szó: %s' % ' '.join(latin) if latin else '') or ('görög alak a megjegyzés után: %s' % ' '.join(vege) if vege else '') \
+            or ('sok görög alak: %s' % fej.strip() if len(szo) > 6 and s not in ATNEZVE else '')
+        ki.append((s, o, 'nyitott' if gond else 'uritheto', gond or 'csak helykitöltő', r['cella_hash'], t))
+        if not gond:
+            csere.append(('konkordancia/LSJ_teljes.tsv', 'Strong_padded=' + s, 'Teljes_szocikk', '1/1', t, '', 'lsj_potszoveg_torles', '-',
+                          'a modul helykitöltő szövege, nem LSJ (%s); a szerkesztő, 2026-12-23: „Igen, törölhető”' % o,
+                          'scope=lsj_nincs_szocikk A1–A4 | forras=lsj_potszoveg.py | ts=2026-12-23', '-', r['cella_hash']))
+    fejsor = '# GENERÁLT: naplok/BEOLVASZTAS/tobbi/lsj_potszoveg.py | scope=732 nincs_szocikk sor | forras=lsj_nincs_szocikk.tsv + manual átnézés (claude-opus-5-6) | ts=2026-12-23'
+    for nev, fej, sorok in (('lsj_potszoveg.tsv', 'strong osztaly allapot ok cella_hash regi', ki),
+                            ('lsj_potszoveg_csere.tsv', 'tabla kulcs mezo elofordulas regi uj ok tanuk indok proveniencia regi_proba cella_hash', csere)):
+        with open(os.path.join(ITT, nev), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(fejsor + '\n' + '\n'.join('\t'.join(x) for x in [tuple(fej.split())] + sorok) + '\n')
+    for k, n in sorted(collections.Counter((x[1], x[2]) for x in ki).items()):
+        print(n, *k)
+    for x in ki:
+        if x[2] == 'nyitott' and x[1][:2] in ('A1', 'A2', 'A3', 'A4'):
+            print(x[0], x[1][:2], x[3], '|', x[5][:200])
+
+
+if __name__ == '__main__':
+    main()

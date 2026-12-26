@@ -1,0 +1,61 @@
+# GENERÁLT: naplok/BEOLVASZTAS/tobbi/szaraz_proba.py | scope=lsj_meres.tsv összegzése | forras=PerseusDL/lexica@1c34cdf756c63cf37db61bd366d733431dbd7aa0 (27 XML) | ts=2026-12-23
+csoport_tipus	csoport	kuszob	irando_db	ep_sorok	nincs_talalat	csonka	nevezo	teljes	modul_csonkolt	modul_hosszabb	tobblet_homograf	mas_szocikk	ketes	teljes_arany	ugyanaz_arany	teljes_szazalek	ugyanaz_szazalek
+teljes_ep_anyag	gépi módszer (pontos kulcs)	0.90	292	4429	30	1	4398	4189	38	95	43	19	14	4189/4398	4322/4398	95.2	98.3
+teljes_ep_anyag	gépi módszer (pontos kulcs)	0.95	292	4429	30	1	4398	4124	54	134	43	19	24	4124/4398	4312/4398	93.8	98.0
+teljes_ep_anyag	gépi módszer (pontos kulcs)	0.99	292	4429	30	1	4398	3904	63	295	40	19	77	3904/4398	4262/4398	88.8	96.9
+modszer	gepi_lemma_egyezes	0.90	181	4429	30	1	4398	4189	38	95	43	19	14	4189/4398	4322/4398	95.2	98.3
+modszer	gepi_lemma_egyezes	0.95	181	4429	30	1	4398	4124	54	134	43	19	24	4124/4398	4312/4398	93.8	98.0
+modszer	gepi_lemma_egyezes	0.99	181	4429	30	1	4398	3904	63	295	40	19	77	3904/4398	4262/4398	88.8	96.9
+modszer	kezi_lemma_valtozat	0.90	33	69	0	0	69	61	0	7	1	0	0	61/69	68/69	88.4	98.6
+modszer	kezi_lemma_valtozat	0.95	33	69	0	0	69	59	0	8	1	0	1	59/69	67/69	85.5	97.1
+modszer	kezi_lemma_valtozat	0.99	33	69	0	0	69	53	0	14	1	0	1	53/69	67/69	76.8	97.1
+szofaj	egyéb	0.90	6	162	1	0	161	124	12	6	12	7	0	124/161	142/161	77.0	88.2
+szofaj	egyéb	0.95	6	162	1	0	161	122	13	7	12	7	0	122/161	142/161	75.8	88.2
+szofaj	egyéb	0.99	6	162	1	0	161	118	14	10	11	7	1	118/161	142/161	73.3	88.2
+szofaj	főnév	0.90	58	1735	12	0	1723	1652	8	37	15	7	4	1652/1723	1697/1723	95.9	98.5
+szofaj	főnév	0.95	58	1735	12	0	1723	1620	11	59	15	7	11	1620/1723	1690/1723	94.0	98.1
+szofaj	főnév	0.99	58	1735	12	0	1723	1521	17	128	15	7	35	1521/1723	1666/1723	88.3	96.7
+szofaj	határozó	0.90	22	115	2	0	113	100	0	9	4	0	0	100/113	109/113	88.5	96.5
+szofaj	határozó	0.95	22	115	2	0	113	100	0	9	4	0	0	100/113	109/113	88.5	96.5
+szofaj	határozó	0.99	22	115	2	0	113	96	0	12	4	0	1	96/113	108/113	85.0	95.6
+szofaj	ige	0.90	156	1669	7	0	1662	1603	13	30	9	2	5	1603/1662	1646/1662	96.5	99.0
+szofaj	ige	0.95	156	1669	7	0	1662	1585	19	39	9	2	8	1585/1662	1643/1662	95.4	98.9
+szofaj	ige	0.99	156	1669	7	0	1662	1506	23	101	7	2	23	1506/1662	1630/1662	90.6	98.1
+szofaj	melléknév	0.90	40	685	6	1	678	650	5	13	3	3	4	650/678	668/678	95.9	98.5
+szofaj	melléknév	0.95	40	685	6	1	678	638	11	19	3	3	4	638/678	668/678	94.1	98.5
+szofaj	melléknév	0.99	40	685	6	1	678	604	9	43	3	3	16	604/678	656/678	89.1	96.8
+szofaj	tulajdonnév	0.90	10	63	2	0	61	60	0	0	0	0	1	60/61	60/61	98.4	98.4
+szofaj	tulajdonnév	0.95	10	63	2	0	61	59	0	1	0	0	1	59/61	60/61	96.7	98.4
+szofaj	tulajdonnév	0.99	10	63	2	0	61	59	0	1	0	0	1	59/61	60/61	96.7	98.4
+modszer×szofaj	gepi_lemma_egyezes / egyéb	0.90	3	162	1	0	161	124	12	6	12	7	0	124/161	142/161	77.0	88.2
+modszer×szofaj	gepi_lemma_egyezes / egyéb	0.95	3	162	1	0	161	122	13	7	12	7	0	122/161	142/161	75.8	88.2
+modszer×szofaj	gepi_lemma_egyezes / egyéb	0.99	3	162	1	0	161	118	14	10	11	7	1	118/161	142/161	73.3	88.2
+modszer×szofaj	gepi_lemma_egyezes / főnév	0.90	29	1735	12	0	1723	1652	8	37	15	7	4	1652/1723	1697/1723	95.9	98.5
+modszer×szofaj	gepi_lemma_egyezes / főnév	0.95	29	1735	12	0	1723	1620	11	59	15	7	11	1620/1723	1690/1723	94.0	98.1
+modszer×szofaj	gepi_lemma_egyezes / főnév	0.99	29	1735	12	0	1723	1521	17	128	15	7	35	1521/1723	1666/1723	88.3	96.7
+modszer×szofaj	gepi_lemma_egyezes / határozó	0.90	5	115	2	0	113	100	0	9	4	0	0	100/113	109/113	88.5	96.5
+modszer×szofaj	gepi_lemma_egyezes / határozó	0.95	5	115	2	0	113	100	0	9	4	0	0	100/113	109/113	88.5	96.5
+modszer×szofaj	gepi_lemma_egyezes / határozó	0.99	5	115	2	0	113	96	0	12	4	0	1	96/113	108/113	85.0	95.6
+modszer×szofaj	gepi_lemma_egyezes / ige	0.90	111	1669	7	0	1662	1603	13	30	9	2	5	1603/1662	1646/1662	96.5	99.0
+modszer×szofaj	gepi_lemma_egyezes / ige	0.95	111	1669	7	0	1662	1585	19	39	9	2	8	1585/1662	1643/1662	95.4	98.9
+modszer×szofaj	gepi_lemma_egyezes / ige	0.99	111	1669	7	0	1662	1506	23	101	7	2	23	1506/1662	1630/1662	90.6	98.1
+modszer×szofaj	gepi_lemma_egyezes / melléknév	0.90	24	685	6	1	678	650	5	13	3	3	4	650/678	668/678	95.9	98.5
+modszer×szofaj	gepi_lemma_egyezes / melléknév	0.95	24	685	6	1	678	638	11	19	3	3	4	638/678	668/678	94.1	98.5
+modszer×szofaj	gepi_lemma_egyezes / melléknév	0.99	24	685	6	1	678	604	9	43	3	3	16	604/678	656/678	89.1	96.8
+modszer×szofaj	gepi_lemma_egyezes / tulajdonnév	0.90	9	63	2	0	61	60	0	0	0	0	1	60/61	60/61	98.4	98.4
+modszer×szofaj	gepi_lemma_egyezes / tulajdonnév	0.95	9	63	2	0	61	59	0	1	0	0	1	59/61	60/61	96.7	98.4
+modszer×szofaj	gepi_lemma_egyezes / tulajdonnév	0.99	9	63	2	0	61	59	0	1	0	0	1	59/61	60/61	96.7	98.4
+modszer×szofaj	kezi_lemma_valtozat / egyéb	0.90	1	3	0	0	3	2	0	1	0	0	0	2/3	3/3	66.7	100.0
+modszer×szofaj	kezi_lemma_valtozat / egyéb	0.95	1	3	0	0	3	2	0	1	0	0	0	2/3	3/3	66.7	100.0
+modszer×szofaj	kezi_lemma_valtozat / egyéb	0.99	1	3	0	0	3	2	0	1	0	0	0	2/3	3/3	66.7	100.0
+modszer×szofaj	kezi_lemma_valtozat / főnév	0.90	6	22	0	0	22	19	0	3	0	0	0	19/22	22/22	86.4	100.0
+modszer×szofaj	kezi_lemma_valtozat / főnév	0.95	6	22	0	0	22	17	0	4	0	0	1	17/22	21/22	77.3	95.5
+modszer×szofaj	kezi_lemma_valtozat / főnév	0.99	6	22	0	0	22	14	0	7	0	0	1	14/22	21/22	63.6	95.5
+modszer×szofaj	kezi_lemma_valtozat / ige	0.90	22	6	0	0	6	5	0	1	0	0	0	5/6	6/6	83.3	100.0
+modszer×szofaj	kezi_lemma_valtozat / ige	0.95	22	6	0	0	6	5	0	1	0	0	0	5/6	6/6	83.3	100.0
+modszer×szofaj	kezi_lemma_valtozat / ige	0.99	22	6	0	0	6	4	0	2	0	0	0	4/6	6/6	66.7	100.0
+modszer×szofaj	kezi_lemma_valtozat / melléknév	0.90	4	13	0	0	13	13	0	0	0	0	0	13/13	13/13	100.0	100.0
+modszer×szofaj	kezi_lemma_valtozat / melléknév	0.95	4	13	0	0	13	13	0	0	0	0	0	13/13	13/13	100.0	100.0
+modszer×szofaj	kezi_lemma_valtozat / melléknév	0.99	4	13	0	0	13	12	0	1	0	0	0	12/13	13/13	92.3	100.0
+modszer	dontes_pontos (gépi megfelelő nincs, nem mérhető)	-	54	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+modszer	dontes_szulo (gépi megfelelő nincs, nem mérhető)	-	24	-	-	-	-	-	-	-	-	-	-	-	-	-	-
