@@ -96,13 +96,16 @@ FORRAS_HIBA = {
 # A FORRAS_HIBA (fent) a hibát csak rögzíti, ez javít.
 JAVITOTT_OSZTALY = 'hivatkozas_kezi'
 # F241-KI23.7 (D80, a szerkesztő, 2026-12-23): az MT → Károli számot a versmegfeleltetés dönti el (`verstabla_szerint`), a Macula
-# `karoli` oszlopa csak ott, ahol a tábla hallgat. Öt név szerinti kivétel: a BDB itt a lovak és öszvérek versét idézi (Neh 7:68, az
+# `karoli` oszlopa csak ott, ahol a tábla hallgat. Név szerinti kivételek: a BDB itt a lovak és öszvérek versét idézi (Neh 7:68, az
 # Ezsd 2:66 párja), amely a maszoréta szövegben nincs meg, ezért a szám már a Károlié (naplok/BEOLVASZTAS/versszam/jeloletlen_31.tsv,
 # `nem_javitando`). Kulcs: (Strong, mt_vers); érték: a táblában álló példahelyek száma (H6505 kétszer).
 KAROLI_SZAMU_HELY = {('H0705', 'Neh 7:68'): 1, ('H5483', 'Neh 7:68'): 1, ('H6505', 'Neh 7:68'): 2, ('H7651', 'Neh 7:68'): 1,
                  # a BDB itt az angol számot írja: „compare Eccl 5:1 (followed by אֶל)” = az Isten házához menni, MT 4:17, Károli 5:1
                  # (TAHOT: H1980 a Károli 5:1-ben áll, az 5:2-ben nem; vak olvasó, naplok/BEOLVASZTAS/bdb_jel/vak/)
-                 ('H1980', 'Préd 5:1'): 1}
+                 ('H1980', 'Préd 5:1'): 1,
+                 # F241-KI23.26: a BDB itt is a Károlival egyező számot írja (a Sefaria is 12:17); a חָמָס a TAHOT-ban, a „gonoszság” a
+                 # Károliban a 12:17-ben áll (naplok/KI16_7_ELOKESZITES/FOPROBA_BEIRAS.md, „Nyitva” 2.)
+                 ('H2555', '1Krón 12:17'): 1}
 # Név szerint nyitott szám (a 70 sor olvasása, naplok/BEOLVASZTAS/bdb_jel/OLVASAS_70_JELENTES.md): a szótár száma hibás vagy
 # tartalmilag nem eldönthető, ezért a sor nem kap átváltást, amíg a forrás nincs javítva. H0269: a javítás a szakaszszövegben
 # megvan, de ez a sor a javítatlan szócikkszövegből jön. Kulcs és érték, mint fent.
@@ -806,6 +809,11 @@ def general(ts, strongok=None, sefaria_tanu=None):
                             kieg = ','.join(['karoli_tahot'] + [x for x in kieg.split(',') if x and x not in ('nincs_karoli', 'karoli_vers_nem_letezik')])
                     if (strong, mt) in KAROLI_SZAMU_HELY:
                         lovak[(strong, mt)] += 1
+                        azon = '%s %d:%d' % (KAROLI_KONYV.get(h['konyv'], h['konyv']), h['c'], h['v'])
+                        if kar != azon:         # a Macula `karoli` oszlopa itt is átváltana (H2555: 12:16): a BDB száma a Károlié
+                            if azon not in vm_karoli or n_st not in tahot.get(azon, ()):
+                                raise SystemExit('HIBA: KAROLI_SZAMU_HELY: %s %s: a TAHOT a Károli-versben nem hordozza a szót' % (strong, mt))
+                            kar, vmod, kieg = azon, 'azonos_tahot', 'karoli_tahot'
                     elif (strong, mt) in NYITOTT_SZAM:
                         nyitott_szam[(strong, mt)] += 1
                     else:

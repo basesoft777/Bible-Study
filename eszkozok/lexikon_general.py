@@ -4497,14 +4497,21 @@ _HIV_TOK = re.compile(r'(?P<k>(?<![\w])(?:JSir|(?:[1-5])?[A-ZÁÉÍÓÖŐÚÜŰ]
 # a már átváltott szám („Préd 5:1 (héber számozás: 4:17)”) és a zárójeles eredetije: újra nem váltható
 _ATVALTOTT_UTAN = re.compile(r'\s*\(héber számozás:')
 _ATVALTOTT_ELOTT = re.compile(r'\(héber számozás:\s*$')
+# F241-KI23.26 (D94): a szerkesztői helyesbítő megjegyzés („[helyesen 32:28; a héber számozásban 32:29]”) maga mondja ki a Károli- és a
+# héber számot; csak ez a teljes, zárt alak védett, más szögletes zárójel száma átváltódik
+_HELYESBITO = re.compile(r'\[helyesen \d{1,3}:\d{1,3}; a héber számozásban \d{1,3}:\d{1,3}\]')
 # más bibliakiadás száma („van d. H. 12:36”, „Baer 32:15”): a teljes verstábla nem írhatja át
 _MAS_KONYV_ELOTT = re.compile(r'(?:[A-ZÁÉÍÓÖŐÚÜŰ][\w.]*|\^)\s*$')      # „Ecclus 12:8”, „Hal 3:1”: nem az előző könyv száma
 _MAS_KIADAS_ELOTT = re.compile(r'(?:\b[Vv](?:an|\.) ?d\. ?H|\b(?:Baer|Bear|Gi|Ginsb|Ginsburg))[\s.,;]*(?:v\.)?\s*$')
 
 
 def atvaltott(szoveg, m):
-    """Igaz, ha a hivatkozás már a Károli-számozás kimenete (a szám vagy a zárójeles héber eredetije)."""
-    return bool(_ATVALTOTT_UTAN.match(szoveg, m.end()) or _ATVALTOTT_ELOTT.search(szoveg[max(0, m.start() - 20):m.start()]))
+    """Igaz, ha a hivatkozás már a Károli-számozás kimenete (a szám vagy a zárójeles héber eredetije), vagy a helyesbítő megjegyzés
+    (`_HELYESBITO`) száma."""
+    if _ATVALTOTT_UTAN.match(szoveg, m.end()) or _ATVALTOTT_ELOTT.search(szoveg[max(0, m.start() - 20):m.start()]):
+        return True
+    h = _HELYESBITO.match(szoveg, max(szoveg.rfind('[', 0, m.start()), 0))
+    return bool(h and m.end() < h.end())
 
 
 def nem_tartalek(szoveg, m, elozo):
