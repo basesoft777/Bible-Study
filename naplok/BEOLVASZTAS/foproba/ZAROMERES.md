@@ -23,7 +23,7 @@ A gépsor három helyet ad; két **kizárólagos** futás egymás után megy, ak
 | 5 | lapgenerálás, induló és végállapot | **kizárólagos**, kettő | 6–8 | két lap 106 mp; a mind a kilenc motívum nincs mérve |
 | 6 | eltéréslisták | sor nélkül | bármi | másodpercek (próbalap) |
 | 7 | E51-számlálók, E56-hibaszám, PROZA-TENY kézzel | rendes; az 5. után | 3, 4 | nincs mérve |
-| 8 | visszavonási próba | rendes | 3–5 | l. 8. pont |
+| 8 | visszavonási próba | rendes | 3–5 | a két visszavonás 25 mp (az A után); a 13 napló utómérése l. a futólap `jeloles` sorát |
 | 9 | a vak minták összesítése | sor nélkül | bármi | – |
 
 Javasolt rend: 2 → (3 → 4a → 4b → 5a → 5b egymás után, `--hatul` nélkül) és mellette 8, 9; az 5b után 6, 7; végül a 7. mérési commitja után csak a gyors E2–E39 (10. pont), nem újabb teljes kapu.
@@ -119,7 +119,9 @@ git diff --stat                                                    # pontosan 2 
 ls -d naplok/BEOLVASZTAS/*/naplo.tsv | xargs -P 4 -I{} sh -c "$PY eszkozok/beolvaszto/beolvaszt.py utomeres {} > $KI/vissza_\$(echo {} | tr / _).log 2>&1; echo \$? {}"
 rm -rf $KI/vissza
 ```
-**Kész, ha** mindkét visszavonás elutasítás nélkül fut, a `git diff` csak a két naplót és a két táblát (`adat/lxx_strong_javitas.tsv` vagy a Macula-tábla, `konkordancia/LSJ_teljes.tsv`) érinti, és minden napló utómérése RENDBEN. Az LSJ-sornál a `adat/lsj_forras_javitas.tsv` `modul_hash`-ét is vissza kellene állítani (A-szál, `A_SZAL_PROBA.md`): a `lsj_forras_javit.py --ellenoriz` ezért itt hibát ad; ez a próbában várt.
+**Kész, ha** mindkét visszavonás elutasítás nélkül fut, a `git diff` csak a két naplót és a két táblát (`konkordancia/Macula_heber_Birak.tsv`, `konkordancia/LSJ_teljes.tsv`) érinti, és minden napló utómérése RENDBEN. Az LSJ-sornál a `adat/lsj_forras_javitas.tsv` `modul_hash`-ét is vissza kellene állítani (A-szál, `A_SZAL_PROBA.md`): a `lsj_forras_javit.py --ellenoriz` ezért itt a G0111-re hibát ad; ez a próbában várt.
+
+**Kipróbálva** az A lépés után, eldobható klónon (2026-12-26): mindkét visszavonás 0 elutasított, 17 és 8 mp; pontosan a fenti négy fájl változott; a két napló utómérése RENDBEN. A többi hat beírás utáni állapoton ez még nem futott.
 
 ## 9. Vak minta láncanként
 A minták a beírás lépéseiben készülnek és kapnak ítéletet, mert a minőségőr ítélet nélkül nem rögzít új alapot (`MINOSEGOR.md` 3. pont). Itt csak az összesítés fut:

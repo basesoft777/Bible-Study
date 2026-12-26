@@ -1,5 +1,6 @@
 # A foltok adatrésze: ezt a foltsor-ág szándékosan nem tartalmazza. `mikor`: a lépésen belüli hely; a `folt` mellett az illesztett változat (adatfolt/<lépés>_<név>) az elsőbb.
 lepes	mikor	folt	fajlok
+elo	naplok	naplok/BEOLVASZTAS/bdb_igehely/folt/tilto_lekerult.patch	naplok/BEOLVASZTAS/bdb_pr/listak/tilto_lekerult.tsv
 b	utana	naplok/BEOLVASZTAS/thayer/folt/02_b78_thayer_sorok_ki.patch	adat/javitosor_ok.tsv adat/szotar_hu_javitas.tsv
 b	utana	naplok/BEOLVASZTAS/thayer/folt/03_beszurasok_beolvasztva.patch	adat/thayer_forras_javitas.tsv
 b	utana	naplok/BEOLVASZTAS/thayer/folt/04_sema_jegyzekek.patch	adat/datasetek.tsv adat/lapgen_bemenetek.tsv
@@ -11,7 +12,7 @@ b	utana	naplok/BEOLVASZTAS/thayer/folt/11_vers_jelentes_fejlec.patch	adat/thayer
 b	utana	naplok/BEOLVASZTAS/thayer/folt/13_hibaokok.patch	adat/hibaokok.tsv adat/javitosor_ok.tsv
 b	utana	naplok/BEOLVASZTAS/thayer/folt/17_merotablak_beirt_adaton.patch	naplok/ADATMERO_meres/osszesito.tsv naplok/ELSZAMOLAS_meres/osszesito.tsv naplok/ELSZAMOLAS_meres/sorok.tsv
 b	utana	naplok/BEOLVASZTAS/thayer/folt/18_fej_cimke.patch	adat/szotar_szakasz_cimke.tsv
-c	elotte	naplok/BEOLVASZTAS/bdb_igehely/folt/tilto_lekerult.patch	naplok/BEOLVASZTAS/bdb_pr/elutasitott_cserek.tsv naplok/BEOLVASZTAS/bdb_pr/listak/tilto_lekerult.tsv eszkozok/beolvaszto/atemelt_naplok.tsv
+c	elotte	naplok/BEOLVASZTAS/bdb_igehely/folt/tilto_lekerult.patch	naplok/BEOLVASZTAS/bdb_pr/elutasitott_cserek.tsv eszkozok/beolvaszto/atemelt_naplok.tsv
 c	elotte	naplok/BEOLVASZTAS/bdb_igehely/folt/tesztek_varthato.patch	naplok/BEOLVASZTAS/bdb_pr/nyitott_rafe.tsv
 c	utana	naplok/BEOLVASZTAS/bdb_igehely/folt/szotar_hu_javitas.patch	adat/szotar_hu_javitas.tsv adat/javitosor_ok.tsv
 jel	cimke	naplok/BEOLVASZTAS/bdb_jel/folt/cimke.patch	adat/bdb_jp_kezi.tsv adat/javitosor_ok.tsv adat/szotar_szakasz_cimke.tsv

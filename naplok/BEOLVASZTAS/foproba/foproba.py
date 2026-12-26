@@ -284,6 +284,7 @@ class Futas:
         self.kod('naplok')
         for x in ('thayer', 'bdb_igehely'):
             self.git('rm', '-q', '--', *[u for u in self.git('ls-files', '%s/%s/kieg_m*.tsv' % (N, x)).split('\n') if u])
+        self.adatfolt('naplok')     # tájékoztató lista; a C lépésben külön láncnak látszana, és második mintát kérne ugyanazokra a sorokra
         self.commit('F241-KI23.26: a kiegészítő naplók a saját lépésükkel jönnek vissza (a minőségőr csak új sort vesz figyelembe)')
 
     def iras_a(self):
@@ -354,7 +355,12 @@ class Futas:
         self.terkep()
         self.commit('F241-KI23.7: a kézi szakaszcímek adatban; a versenkénti tábla')
         self.var(self.py('elavult_b78', J + '/elavult_b78.py', '--gyoker', '.'), r'elavult: 0 sor', 'elavult B78-sor: 0')
-        self.fut('h6307', ['bash', J + '/h6307.sh', '.'], env={'H6307_UTOMERES_NELKUL': '1', 'PATH': os.path.dirname(sys.executable) + os.pathsep + os.environ['PATH']})
+        # a h6307.sh sora és indoka, a külön próbája nélkül: a `visszavon` vagy hiánytalanul ír, vagy semmit (a próba még egyszer 7–13 perc)
+        with open(os.path.join(GY, J, 'h6307.sh'), encoding='utf-8') as f:
+            sh = f.read()
+        azon, indok = re.search(r'AZON=(\S+)', sh)[1], re.search(r'(?m)^INDOK="(.*)"$', sh)[1]
+        ki = self.py('h6307', BEOLV, 'visszavon', N + '/bdb_pr/naplo.tsv', azon, '--indok', indok, '--ir')
+        self.var(ki, r'visszavonás: 1,', 'a H6307 visszavonása')
         self.commit('F241-KI23.7: a H6307 hamis „[…]” jelének visszavonása')
         self.bdb_tablak('h6307')
         self.commit_ha_van('F241-KI23.7: generált táblák a H6307 után')
@@ -497,10 +503,12 @@ class Futas:
                              b_adat=self.jel('b_adat') if '{b_adat}' in x else '') for x in r['parancs'].split(' ')]
             os.makedirs(os.path.join(self.m, 'ki_' + r['nev']), exist_ok=True)
             F.append((r['nev'], ['-B'] + argv, r['kotelezo'] == 'igen', r['vart_minta']))
+        # a C összevetője a beírás előtti fa beolvasztóját is betölti (bdb_igehely/csere_ir.py)
+        kornyezet = {'KI235_ALAP': elotte, 'KI235_SCRATCH': os.path.join(self.m, 'ki235'), 'KI235_TS': self.ts} if elotte and l == 'c' else {}
         elfogadva = {(r['lepes'], r['nev'], r['eredmeny']): r for r in tsv(itt('elteres_elfogadva.tsv'))}
         sorok, baj = [], []
         with concurrent.futures.ThreadPoolExecutor(4) as p:
-            jov = {p.submit(self.py, nev, *argv[1:], ki=True): (nev, kot, minta) for nev, argv, kot, minta in F}
+            jov = {p.submit(self.py, nev, *argv[1:], ki=True, env=kornyezet): (nev, kot, minta) for nev, argv, kot, minta in F}
             for j in concurrent.futures.as_completed(jov):
                 (nev, kot, minta), (kod, ki, mp) = jov[j], j.result()
                 m = re.search(minta, ki) if minta != '-' else None
