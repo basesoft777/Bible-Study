@@ -58,9 +58,34 @@ def hivatkozasok(szoveg):
 
 
 # --- a Károli-számozás hivatkozásai (a régi `szotari_hivatkozasok`) -----------------------------------------------------
-_HIV_TOK = re.compile(r'(?P<k>(?<![\w])(?:[1-5])?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{1,6})\s(?P<c>\d{1,3}):(?P<v>\d{1,3})(?![\d:])'
-                      r'|(?<![\w:.])(?P<c2>\d{1,3}):(?P<v2>\d{1,3})(?![\d:])'
-                      r'|(?<=, )(?P<v3>\d{1,3})(?![\d:])')
+# F241-KI23.7 (D80): a szám után álló kettőspont („Hós 2:25: …”) nem zárja ki a hivatkozást, csak a „:szám” folytatás; a könyvneves
+# alakban a fejezet után egy fölös szóköz állhat („Náh 2 :14”). A „JSir” (Siralmak) könyvnév: nélküle a száma az előző könyvé lenne
+# („Zak 9:9; JSir 2:13”). A vessző utáni nyelvtani személy („2Sám 19:20, 1. egyes szám”) nem vers.
+_HIV_TOK = re.compile(r'(?P<k>(?<![\w])(?:JSir|(?:[1-5])?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{1,6}))\s(?P<c>\d{1,3})\s?:(?P<v>\d{1,3})(?!\d|:\d)'
+                      r'|(?<![\w:.])(?P<c2>\d{1,3}):(?P<v2>\d{1,3})(?!\d|:\d)'
+                      r'|(?<=, )(?P<v3>\d{1,3})(?!\d|:\d)(?!\.? (?:egyes|többes|kettes|hímnemű|nőnemű|közös) )')
+# a már átváltott szám („Préd 5:1 (héber számozás: 4:17)”) és a zárójeles eredetije: újra nem váltható
+_ATVALTOTT_UTAN = re.compile(r'\s*\(héber számozás:')
+_ATVALTOTT_ELOTT = re.compile(r'\(héber számozás:\s*$')
+# más bibliakiadás száma („van d. H. 12:36”, „Baer 32:15”): a teljes verstábla nem írhatja át
+_MAS_KONYV_ELOTT = re.compile(r'(?:[A-ZÁÉÍÓÖŐÚÜŰ][\w.]*|\^)\s*$')      # „Ecclus 12:8”, „Hal 3:1”: nem az előző könyv száma
+_MAS_KIADAS_ELOTT = re.compile(r'(?:\b[Vv](?:an|\.) ?d\. ?H|\b(?:Baer|Bear|Gi|Ginsb|Ginsburg))[\s.,;]*(?:v\.)?\s*$')
+
+
+def atvaltott(szoveg, m):
+    """Igaz, ha a hivatkozás már a Károli-számozás kimenete (a szám vagy a zárójeles héber eredetije)."""
+    return bool(_ATVALTOTT_UTAN.match(szoveg, m.end()) or _ATVALTOTT_ELOTT.search(szoveg[max(0, m.start() - 20):m.start()]))
+
+
+def nem_tartalek(szoveg, m, elozo):
+    """Igaz, ha a számot a teljes verstábla nem válthatja át: más bibliakiadásé, vagy könyvnév nélkül áll egy más mű neve után; a
+    vesszős folytatás (`elozo`: az előző hivatkozás ítélete) örökli."""
+    if m.group('k'):
+        return False
+    if m.group('v3'):
+        return elozo
+    elotte = szoveg[max(0, m.start() - 40):m.start()]
+    return bool(_MAS_KIADAS_ELOTT.search(elotte) or _MAS_KONYV_ELOTT.search(elotte))
 
 
 def szotari_hivatkozasok(szoveg):
@@ -80,7 +105,10 @@ def szotari_hivatkozasok(szoveg):
                 continue
             vers = m.group('v3')
         elozo_veg = m.end()
-        ki.append((m, konyv, fej, vers))
+        # F241-KI23.7: a szótár szövegében a „Sir” a Sirák fia (Ecclus.), nem a Siralmak (azt a forrás „Lam”, a fordítás „JSir”
+        # alakban írja): a száma és a folytatása nem vizsgált hivatkozás (sem átváltás, sem „nincs ilyen vers” jel)
+        if konyv != 'Sir':
+            ki.append((m, konyv, fej, vers))
     return ki
 
 
@@ -498,8 +526,17 @@ def karoli_szamozas(bek, terkep, karoli, b, strong):
     if not terkep and not versek:
         return
     muveletek = []
-    for m, konyv, fej, vers in szotari_hivatkozasok(bek.szoveg()):
+    szoveg = bek.szoveg()
+    tiltott, kiirt = False, None        # `kiirt`: a lapon utoljára kiírt fejezet (a folytatás vers-száma ahhoz tartozna)
+    for m, konyv, fej, vers in szotari_hivatkozasok(szoveg):
+        tiltott = nem_tartalek(szoveg, m, tiltott)
+        if not m.group('v3'):
+            kiirt = fej
+        if atvaltott(szoveg, m):
+            continue
         cel = (terkep or {}).get((konyv, fej, vers))
+        if cel and tiltott and (konyv, fej, vers) in getattr(terkep, 'tartalek', ()):
+            cel = None
         if not cel:
             if versek and konyv in konyvek and '%s %s:%s' % (konyv, fej, vers) not in versek:
                 muveletek.append((m.end(), m.end(), None, None, None))
@@ -508,12 +545,13 @@ def karoli_szamozas(bek, terkep, karoli, b, strong):
         if m.group('k'):
             uj = '%s %s:%s' % (konyv, cel[0], cel[1])
             adat = (konyv, _egesz(cel[0]), _egesz(cel[1]))
-        elif m.group('c2') or cel[0] != fej:
+        elif m.group('c2') or cel[0] != kiirt:
             uj = '%s:%s' % cel
             adat = (None, _egesz(cel[0]), _egesz(cel[1]))
         else:
             uj = cel[1]
             adat = (None, None, _egesz(cel[1]))
+        kiirt = cel[0]
         muveletek.append((m.start(), m.end(), uj, eredeti, adat + (_egesz(fej), _egesz(vers))))
     for kezd, veg, uj, eredeti, adat in sorted(muveletek, key=lambda x: x[0], reverse=True):
         if uj is None:
