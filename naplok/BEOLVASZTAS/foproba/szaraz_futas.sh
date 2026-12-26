@@ -91,7 +91,17 @@ okok)
   python naplok/KI16_7_ELOKESZITES/csere_keszit.py --gyoker . | tail -3
   git diff --exit-code --stat naplok/KI16_7_ELOKESZITES/csere/
   beir naplok/KI16_7_ELOKESZITES/csere/ki16_7.tsv ki16_7; ment "ki16_7"
-  python naplok/KI16_7_ELOKESZITES/beir_1355.py --ir | tail -4
+  # a Károli-háló négy listája; a beíró a futólap ágáról jön. Előtte a listák ellenőrzése (beírás után szükségszerűen hibát ad) és
+  # a pontos darabszám: a beíró a csonka listát magától nem veszi észre
+  python naplok/KI16_7_ELOKESZITES/ellenoriz.py | tail -1
+  [ -f $B/foproba/beir_karoli_halo.py ] || { echo "HIBA: nincs beir_karoli_halo.py (claude/f241-foproba-futolap)"; exit 4; }
+  python $B/foproba/beir_karoli_halo.py | tee "$M/naplo/karoli_proba.log"
+  grep -qx 'jeloltek: csere 89, új 54, törölt 5; okok: 2; árva: 74; blokk: csere 504, törölt 23; hiba: 0' "$M/naplo/karoli_proba.log" \
+    || { echo "HIBA: Károli-háló: nem a várt darabszám"; exit 4; }
+  python $B/foproba/beir_karoli_halo.py --ir | tail -1; ment "Karoli-halo"
+  python naplok/KI16_7_ELOKESZITES/beir_1355.py --ir > "$M/naplo/beir_1355.log" || { tail -20 "$M/naplo/beir_1355.log"; exit 4; }
+  grep -x 'csere: 28, új sor: 3, hiba: 0' "$M/naplo/beir_1355.log" || { echo "HIBA: beir_1355: nem a várt darabszám"; exit 4; }
+  ment "beir_1355"
   kod kodsor
   kod vart_okok
   hu okok; vj okok; ment "adat-okok";;
@@ -105,7 +115,9 @@ jeloles)
   adat jeloles_h7235 "$ITT/folt/h7235_javitosor.patch"
   python $B/bdb_jel/regi_hash.py --gyoker .
   python eszkozok/lapgen_terkep.py --ir > /dev/null; ment "jeloles"
-  kod proza;;
+  kod proza
+  # az E56 két feltétele a main felé: az adat-mérő a main változata (F6), a nulla-mérce két lapra szól (D112)
+  kod kapuk;;
 *) echo "HIBA: ismeretlen lépés: $LEPES"; exit 2;;
 esac
 git log --oneline -1; lep "$LEPES KESZ"

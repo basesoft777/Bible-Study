@@ -6,8 +6,8 @@
     python …/allapot.py --lepes <lépés> --commit REF --ir                                        a sorok felvétele a VART_ALLAPOT.tsv-be
 
 A lenyomat a tábla `#` kezdetű sorai és a `ts=ÉÉÉÉ-HH-NN` dátumok nélkül készül (sha1): ugyanaz a lista más napon is ugyanazt adja.
-Összevetésnél eltérő tábla: kilépési kód 1. A `jeloltek.tsv` és az `elutasitasi_okok.tsv` nincs a listán: a Károli-háló beírása (KI16.7,
-FOPROBA_BEIRAS.md 6. pont) a száraz futásban nem volt benne."""
+Összevetésnél eltérő tábla: kilépési kód 1. A Károli-háló és a #1355 kilenc táblája (KI16.7) az `okok` lépésig a gyűjtőágé
+(99f624faf): egyik korábbi lépés sem írja."""
 import argparse
 import hashlib
 import os
@@ -25,7 +25,10 @@ TABLAK = ('konkordancia/LSJ_teljes.tsv', 'adat/lsj_forras_javitas.tsv', 'adat/ku
           'konkordancia/Karoli_versmegfeleltetes.tsv', 'konkordancia/Karoli_versmegfeleltetes_javitas.tsv', 'adat/forditasok.tsv',
           'adat/thayer_szakaszok.tsv', 'adat/thayer_vers_jelentes.tsv', 'adat/bdb_szakaszok.tsv', 'adat/bdb_szakasz_hu.tsv',
           'adat/bdb_vers_jelentes.tsv', 'adat/szotar_hu_javitas.tsv', 'adat/javitosor_ok.tsv', 'adat/szotar_szakasz_cimke.tsv',
-          'adat/lapgen_sablonok.tsv', 'naplok/BEOLVASZTAS/bdb_pr/nyitott_rafe.tsv')
+          'adat/lapgen_sablonok.tsv', 'naplok/BEOLVASZTAS/bdb_pr/nyitott_rafe.tsv',
+          'adat/jeloltek.tsv', 'adat/elutasitasi_okok.tsv', 'adat/olvasoi_indoklasok.tsv', 'adat/olvasoi_nevtabla.tsv',
+          'adat/nyilt_kodkonyv.tsv', 'naplok/F123_teljesseg_HAMART-001_blokkok.tsv', 'naplok/F123_teljesseg_ALVIL-001_blokkok.tsv',
+          'naplok/F239_U1_TEREMT-001_teljesseg_blokkok.tsv', 'naplok/F123_teljesseg_ISTENTISZT-001_blokkok.tsv')
 
 
 def meres(gy, commit):
