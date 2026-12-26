@@ -12,6 +12,7 @@ a cellában megvan; (3) a lista (`rovidites_jel.tsv`, a C listája és a „[…
 táblával való egyezést a teszt méri. A `cseresor` oszlop a helyet ténylegesen érintő listasorok fájlsora.
 A H6307 a visszavont „[…]” jel (`csere/h6307_visszavonas.md`), a H3334 a `folt/cimke.patch` címkesora: ezek kézi sorok (`KEZI`)."""
 import argparse
+import functools
 import hashlib
 import importlib.util
 import os
@@ -55,6 +56,10 @@ KEZI = (
      'kódbeli kivétel (_PONTCIM_REGI_KIMENET_KIVETEL): szűkös, szorongatott, szorult helyzetben van',
      'ugyanaz a cím az adat/szotar_szakasz_cimke.tsv sorából; a kódbeli tábla üres',
      'bdb_jel/folt/cimke.patch: BDB, H3334, BDB7254, Qal/-/-', '-', 'integrátori döntés 2026-12-14, a kivétel adatba került (F241-KI23.7)'),
+    ('teszt_folt_szamlalo.py: test_nulla_hiba_egy_nyitott', 'KI167_KIVETT: H2403 „Job 14:23”, H7121 „1 Kings 19:26”',
+     '111 (200 − 89) besorolatlan kivétel', '109 (200 − 89 − 2)',
+     'KI16_7_ELOKESZITES/csere/ki16_7.tsv: H2403/5 [Job 13:23; Job 14:23; → Job 13:23 (twice in verse);], H7121/20 [1 Kings 19:26 → 1 Kings 1:9, 26]', '-',
+     'NEM a KI23.7, hanem az adat-okok (KI16.7) listája után avul el: a két nem létező hivatkozás javítva, ezért a kivételük tárgytalan'),
 )
 FEJ = ('teszt', 'tetel', 'regi_vart', 'uj_vart', 'cseresor', 'tanuk', 'indok')
 
@@ -109,11 +114,12 @@ def vegrehajt(cella, sorok, kezd, veg):
 class Fa:
     def __init__(self, gy, elott):
         self.gy, self.elott = gy, elott
-        self.sorok = []
+        self.sorok = {}         # {strong: [listasor, …]} a két lista sorrendjében
         for lista in (LISTA, KIESES):
             for r in tsv(self.fajl(lista)):
                 r['_lista'] = lista.rsplit('/', 1)[1]
-                self.sorok.append(r)
+                r['_kulcs'] = dict(x.split('=', 1) for x in r['kulcs'].split('|'))
+                self.sorok.setdefault(r['_kulcs']['strong'], []).append(r)
         self.cellak = {}
         for rel, mezo in ((SZ, 'szoveg'), (FO, 'forditas_hu')):
             for r in tsv(self.regi(rel)):
@@ -134,10 +140,8 @@ class Fa:
 
     def lista(self, nyelv, strong, szakasz):
         ki = []
-        for r in self.sorok:
-            k = dict(x.split('=', 1) for x in r['kulcs'].split('|'))
-            if k['strong'] != strong:
-                continue
+        for r in self.sorok.get(strong, ()):
+            k = r['_kulcs']
             if nyelv == 'angol' and r['tabla'] == SZ and k['sorszam'] == szakasz and r['mezo'] == 'szoveg':
                 ki.append(r)
             elif nyelv == 'magyar' and r['tabla'] == FO and k['jelentes_szam'] in (szakasz, 'sz' + szakasz):
@@ -178,9 +182,14 @@ RAFE_JEL = '\u05bf'
 RAFE_RX = re.compile(r'\S*\u05bf\S*(?: \S+)?')      # a lista `mai_alak` oszlopának meghatározása (teszt_bdb_egyreteg.py)
 
 
+@functools.lru_cache(maxsize=600)
+def rafe_helyek(t):
+    return [(m.start(), m.end(), m.group(0)) for m in RAFE_RX.finditer(t)]
+
+
 def alak_a_helyen(t, i):
     """A rafe-hely alakja és kezdete: a meghatározás szerinti találat, amely az `i` helyen álló rafét fedi."""
-    return next(((m.group(0), m.start()) for m in RAFE_RX.finditer(t) if m.start() <= i < m.end()), None)
+    return next(((a, k) for k, v, a in rafe_helyek(t) if k <= i < v), None)
 
 
 def rafe_kovet(cella, sorok, i):
@@ -209,6 +218,33 @@ def rafe_kovet(cella, sorok, i):
     return cella, i, erint
 
 
+def rafe_uj(fa, arch):
+    """Ahol a jel átkerül a rafét hordozó szó végére („׳הַמְֿ” → „הַמְֿ׳”), az archivált szabály az új alakra már illik, a régire nem
+    illett: ez új tétel a nyitott rafe-helyek listáján (a szöveg nyitott hibája régi, csak most látszik). A listasorokból számolva."""
+    ki, szakasz = [], {}
+    for (nyelv, strong, sz), (_jel, szoveg) in sorted(fa.cellak.items()):       # az angol előbb: a „teljes” cella szakaszát ez adja
+        sorok = fa.lista(nyelv, strong, sz) if RAFE_JEL in szoveg else []
+        for i in [m.start() for m in re.finditer(RAFE_JEL, szoveg)] if sorok else []:
+            regi = alak_a_helyen(szoveg, i)[0]
+            if arch.maqqef_javit(regi) != regi:
+                continue                            # a listán vagy a nyitott cserék közt már áll
+            t, j, er = rafe_kovet(szoveg, sorok, i)
+            uj = alak_a_helyen(t, j)[0] if j is not None else ''
+            if not uj or arch.maqqef_javit(uj) == uj:
+                continue
+            if nyelv == 'angol':
+                if strong in szakasz:
+                    raise Allj('rafe_uj: %s: két angol szakasz' % strong)
+                szakasz[strong] = sz
+                cellak = [sz]
+            else:
+                if strong not in szakasz or sz not in ('teljes', szakasz[strong]):
+                    raise Allj('rafe_uj: %s %s: nincs angol párja' % (strong, sz))
+                cellak = [szakasz[strong] + '/szakasz_hu', ('teljes' if sz == 'teljes' else 'sz' + sz) + '/forditas_hu']
+            ki += [(nyelv, strong, c, regi, [(uj, arch.maqqef_javit(uj), 1)], er, None) for c in cellak]
+    return ki
+
+
 def rafe(fa):
     """A `nyitott_rafe.tsv` sorai a jellista végrehajtása után. A hely a rafe jele, azt követi; az új alak a lista saját
     meghatározása (`RAFE_RX`) szerint a követett helyen áll. A magyar szakasztábla (`…/szakasz_hu`) sora a fordítás ugyanazon
@@ -218,7 +254,7 @@ def rafe(fa):
     arch = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(arch)
     ki = []
-    for r in tsv(fa.fajl(RAFE)):
+    for r in tsv(fa.regi(RAFE)):
         nyelv, strong, cella, mai = r['nyelv'], r['strong'], r['cella'], r['mai_alak']
         sz = cella.split('/')[0]
         sz = sz[2:] if sz.startswith('sz') else sz
@@ -243,7 +279,7 @@ def rafe(fa):
             continue
         if list(ujak) != [mai]:
             ki.append((nyelv, strong, cella, mai, [(u, arch.maqqef_javit(u), len(h)) for u, h in ujak.items()], erint, r['_sor']))
-    return ki
+    return ki + rafe_uj(fa, arch)
 
 
 def main(argv=None):
@@ -279,8 +315,8 @@ def main(argv=None):
     rl = rafe(fa)
     for nyelv, strong, cella, mai, ujak, er, sor in rl:
         uj = ' ¦ '.join(u for u, _r, _db in ujak) or '(a hely javítva, a nyitott listáról lekerül)'
-        ki.append(('teszt_bdb_egyreteg.py: test_a_rafe_maqqef_a_szovegben_all', '%s %s %s: nyitott_rafe.tsv %d. sora' % (nyelv, strong, cella, sor),
-                   mai, uj, forras(er), er[0]['tanuk'], '; '.join(sorted({x['indok'] for x in er})) + (' | a rafe-hely nyitva marad' if ujak else ' | a cseresor a rafét is maqqéfre írta')))
+        ki.append(('teszt_bdb_egyreteg.py: test_a_rafe_maqqef_a_szovegben_all', '%s %s %s: nyitott_rafe.tsv %s' % (nyelv, strong, cella, '%d. sora' % sor if sor else 'új sora'),
+                   mai if sor else mai + ' (nem állt a listán: az archivált szabály a régi jelhelyen nem illett rá)', uj, forras(er), er[0]['tanuk'], '; '.join(sorted({x['indok'] for x in er})) + (' | a rafe-hely nyitva marad' if ujak else ' | a cseresor a rafét is maqqéfre írta')))
     h6307 = [t for (ny, st, sz), (_j, t) in fa.cellak.items() if (ny, st, sz) == ('angol', 'H6307', '3')]
     if len(h6307) != 1 or 'Arabic […]' in h6307[0] or 'of Arabic geography), see' not in h6307[0]:
         raise Allj('H6307 sz3: a visszavonás utáni szöveg nem a várt')
@@ -288,21 +324,36 @@ def main(argv=None):
     szoveg = '\n'.join('\t'.join(x) for x in [FEJ] + ki) + '\n'
     if a.ki:
         with open(a.ki, 'w', encoding='utf-8', newline='\n') as f:
-            f.write('# A KI23.7 után elavult várt értékek | GENERÁLT: naplok/BEOLVASZTAS/foproba/vart_levezet.py; az utolsó két tétel kézi '
+            f.write('# A KI23.7 után elavult várt értékek | GENERÁLT: naplok/BEOLVASZTAS/foproba/vart_levezet.py; az utolsó három tétel kézi '
                     '(KEZI)\n# proveniencia: scope=a jellista előtti cella, a cseresorok végrehajtásával | forras=%s@%s + %s@%s | ts=2026-12-26\n'
                     % (LISTA, hashlib.sha1(fa.fajl(LISTA).encode('utf-8')).hexdigest()[:12], KIESES,
                        hashlib.sha1(fa.fajl(KIESES).encode('utf-8')).hexdigest()[:12]) + szoveg)
     else:
         sys.stdout.write(szoveg)
     if a.rafe_ir:
-        t = fa.fajl(RAFE).split('\n')
+        t = fa.regi(RAFE)
+        if t != fa.fajl(RAFE):
+            raise Allj('a nyitott_rafe.tsv az --elott commit óta változott (már át van írva?)')
+        t = t.split('\n')
+        while t and not t[-1]:
+            t.pop()
         for nyelv, strong, cella, mai, ujak, _er, sor in rl:
+            if sor is None:
+                for u, regi, db in ujak:            # a tétel kulcsa az első négy mező: álló tételnél a darabszám nő
+                    fej = '\t'.join([nyelv, strong, cella, u]) + '\t'
+                    allo = [n for n, x in enumerate(t) if x and x.startswith(fej)]
+                    if allo:
+                        db += int(t[allo[0]].split('\t')[5])
+                        t[allo[0]] = fej + regi + '\t' + str(db)
+                    else:
+                        t.append(fej + regi + '\t' + str(db))
+                continue
             m = t[sor - 1].split('\t')
             if m[:4] != [nyelv, strong, cella, mai]:
                 raise Allj('nyitott_rafe %d. sora nem a várt' % sor)
             t[sor - 1] = '\n'.join('\t'.join([nyelv, strong, cella, u, regi, str(db)] + m[6:]) for u, regi, db in ujak) or None
         with open(os.path.join(a.gyoker, *RAFE.split('/')), 'w', encoding='utf-8', newline='') as f:
-            f.write('\n'.join(x for x in t if x is not None))
+            f.write('\n'.join(x for x in t if x is not None) + '\n')
     print('tétel: %d (nyitott csere %d, zárás %d, rafe %d, kézi %d)' % (len(ki), len(NYITOTT), len(ZARAS), len(rl), len(KEZI)), file=sys.stderr)
     return 0
 
