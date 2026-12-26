@@ -365,6 +365,10 @@ class KonyvfeloldasNyitottTeszt(unittest.TestCase):
         'H8668 Psalm 51:81',                     # ki23_5.tsv 7239
     }
 
+    # F241-KI16.7 (ki16_7.tsv, a két lap ismert helyei): két nem létező hivatkozás javítva, a kivételük tárgytalan
+    KI167_KIVETT = {'H2403 Job 14:23',               # Job 13:23; Job 14:23; → Job 13:23 (twice in verse);
+                    'H7121 1 Kings 19:26'}           # 1 Kings 19:26 → 1 Kings 1:9, 26
+
     def test_nulla_hiba_egy_nyitott(self):
         # KI16-K: a 198 besorolatlan kivételsor nem nulláz, a 201 találat a fő értékben marad; más hiba nincs
         # KI23.9: 200 régi (a H1004 kijavítva) és 74 név szerint nyitott hely a fő értékben: ott a kivett javítósor volt téves
@@ -379,10 +383,11 @@ class KonyvfeloldasNyitottTeszt(unittest.TestCase):
         kulcsok = {r['kulcs'] for r in nyitott}
         self.assertLessEqual(self.KI235_NYITOTT, kulcsok)
         self.assertEqual((len(self.KI235_NYITOTT), len(self.KI235_KIVETT)), (20, 89))
-        self.assertEqual((self.KI235_NYITOTT | self.KI235_KIVETT) & set(nyers), set())
-        self.assertLessEqual(self.KI235_KIVETT, FS.kivetelek(GYOKER, 'BDB-KONYVFELOLDAS', igazolt=False))
+        self.assertEqual((self.KI235_NYITOTT | self.KI235_KIVETT | self.KI167_KIVETT) & set(nyers), set())
+        self.assertEqual(self.KI235_KIVETT & self.KI167_KIVETT, set())
+        self.assertLessEqual(self.KI235_KIVETT | self.KI167_KIVETT, FS.kivetelek(GYOKER, 'BDB-KONYVFELOLDAS', igazolt=False))
         self.assertEqual((sorted(fo), len(kivett), len(nyitott)),
-                         (sorted(r['kulcs'] for r in nyitott if r['kulcs'] not in self.KI235_NYITOTT), 200 - 89, 74))
+                         (sorted(r['kulcs'] for r in nyitott if r['kulcs'] not in self.KI235_NYITOTT), 200 - 89 - 2, 74))
         itelet = {(r['strong'], r['kulcs'], r['hibas_alak'], r['javitott_alak'], r['ok']) for r in lista('javitotabla_besorolas.tsv')
                   if r['osztaly'] == 'nyitott'}
         for r in nyitott:       # mindegyik mögött soronkénti ítélet áll
