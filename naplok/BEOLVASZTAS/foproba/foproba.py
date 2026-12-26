@@ -383,7 +383,7 @@ class Futas:
         self.kod('tesztfolt')       # a 12 elavult várt érték, a cseresorokból levezetve (D116)
         self.py('regi_hash', J + '/regi_hash.py', '--gyoker', '.')
         self.kieg_ir('atvaltas', kezdet, '--tabla', 'adat/bdb_vers_jelentes.tsv', '--tabla', 'adat/szotar_szakasz_cimke.tsv',
-                     '--tabla', 'adat/szotar_hu_javitas.tsv', '--elveszett', J + '/atvaltas_tabla.tsv',
+                     '--tabla', 'adat/bdb_jp_kezi.tsv', '--tabla', 'adat/szotar_hu_javitas.tsv', '--elveszett', J + '/atvaltas_tabla.tsv',
                      '--indok', 'KI23.7: a héber versszám átváltása (D80; atvaltas_tabla.tsv), a kézi szakaszcím (cimke.patch) vagy a H0558 javítósora')
         self.commit('F241-KI23.7: a régi oszlopok új ellenőrző összege és a minőségőr kiegészítő naplója')
 
