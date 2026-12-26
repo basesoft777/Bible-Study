@@ -4504,7 +4504,13 @@ def test_zc7_thayer_tiltott_hely():
     t = {'regi': 'a b', 'uj': '*'}                              # a `bdb_pr` listáján a „*” közönséges szöveg
     assert M.tilto_el(t, 'x a b y', 'x b a y') == [] and M.tilto_el(dict(t, _barmely=True), 'x a b y', 'x b a y') == [2]
     valodi = [x.split('\t') for x in olvas(GYOKER, TP.tilto).decode('utf-8').replace('\r', '').split('\n')[2:-1]]
-    assert len(valodi) == 10 and all(m[4] == '*' for m in valodi)
+    # 10 sor; a G1188 sz2 és a G4750 sz3 csak a köztes alakot tiltja, a végleges alakot közvetlen csere írja (2026-12-25)
+    assert len(valodi) == 10
+    nevezett = {x[1].split('|')[1] for x in valodi if x[4] != '*'}
+    assert nevezett == {'strong=G1188', 'strong=G4750'}, nevezett
+    for strong, sz, regi, uj in (x for x in T.EGYEB_ZART if x[0] in ('G1188', 'G4750')):
+        sorai = [x for x in valodi if 'strong=%s|' % strong in x[1] and x[2] == 'forditas_hu' and x[4] != '*']
+        assert len(sorai) == 1 and sorai[0][3] == regi and sorai[0][4] != uj, (strong, sorai)
 
 
 def test_zc4_thayer_osztalyok():
@@ -4544,7 +4550,7 @@ def test_zc4_thayer_osztalyok():
         (False, 'kiesesjel', ', ;', ' […];', hu, (th,)), (False, 'kiesesjel', ', […];', ', ;', hu, (th,)),
         (False, 'kiesesjel', 'x ;', 'x […];', hu, (th,)), (False, 'kiesesjel', ', ;', ', Mt 5:6 […];', hu, (th,)),
         (False, 'beszuras', 'x', 'x y', en, ()), (False, 'sofista', *sof, hu, (lsj,)), (False, 'minden', '>', '', hu, ())]
-    okok = {o: ok for ok, o in T.OK_OSZTALY.items()}
+    okok = {o: ok for ok, o in reversed(list(T.OK_OSZTALY.items()))}      # osztályonként az első ok
     with _vak_sorok():
         for jo, osztaly, regi, uj, tabla, tanuk in esetek:
             baj = T.tartalom_baj(osztaly, tabla, {'strong': 'G0001', 'jelentes_szam': 'sz1', 'sorszam': '1'}, okok.get(osztaly, 'x'), regi, uj, tanuk)
@@ -4560,7 +4566,7 @@ def test_zc4_thayer_osztalyok():
     for kk, par, tanuk in ((dict(k, jelentes_szam='sz5'), sof, (lsj,)), (k, (sof[0], sof[1] + 'x'), (lsj,)), (k, sof, ()),
                            (k, sof, (('LSJ', 'G1624', 'S. Ph. 222'),))):
         assert T.tartalom_baj('sofista', hu, kk, 'sofista', *par, tanuk), (kk, par, tanuk)
-    assert len(T.SOFISTA) == 4 and len(T.BESZURASOK) == 15 and len(T.EGYEB_ZART) == 17 and len(T.BETU_ZART) == 15 and len(T.NEV_HELYEK) == 42
+    assert len(T.SOFISTA) == 4 and len(T.BESZURASOK) == 15 and len(T.EGYEB_ZART) == 30 and len(T.BETU_ZART) == 15 and len(T.NEV_HELYEK) == 42
     for (strong, sz, regi, uj), osztaly, ok in [(x, 'egyeb', 'b78:egyeb') for x in T.EGYEB_ZART] + [(x, 'heber_betu', 'b78:heber_betu')
                                                                                                    for x in T.BETU_ZART]:
         k = {'strong': strong, 'jelentes_szam': sz}
@@ -4648,7 +4654,7 @@ def test_zc9_thayer_egyeb_szokoz():
     for regi, uj in (('1Móz 9:4', '1 Móz 9:4'), ('2:12a', '2:12 a'), ('Sept.622γέροντα', 'Sept. 622 γέροντα')):
         assert T.tartalom_baj('egyeb', B.FORDITASOK, k, 'b78:egyeb', regi, uj, ()), (regi, uj)
     negy = [x for x in T.EGYEB_ZART if x[0] in ('G4561', 'G4893', 'G0804', 'G1896')]
-    assert len(negy) == 4 and len(T.EGYEB_ZART) == 17
+    assert len(negy) == 4 and len(T.EGYEB_ZART) == 30
     for strong, sz, regi, uj in negy:
         assert T.tartalom_baj('egyeb', B.FORDITASOK, {'strong': strong, 'jelentes_szam': sz}, 'b78:egyeb', regi, uj, ()) is None
 
@@ -4696,7 +4702,7 @@ def _vak_elfogadott():
                 k = kulcsok[v['sorszam']]
                 if v['jobb'] == {'A': 'B', 'B': 'A'}[k['melyik_a_regi']]:
                     jo.add(k['azon'])
-    sorok = [r for r in olvas_tsv('valtozaslista.tsv') if r['azon'] in jo and r['allapot'] != 'nyitott'
+    sorok = [r for r in olvas_tsv('valtozaslista.tsv') if r['azon'] in jo and r['allapot'] not in ('nyitott', 'helyettesitett')
              and (r['osztaly'] == 'heber_sorrend' or r['osztaly'] == 'b78:egyeb'
                   and (T._SZORA.fullmatch(r['regi']) or T._atrendezes(r['regi'], r['uj'])))]
     lista = set()
@@ -5212,6 +5218,110 @@ def test_zf6_teljes_tanu_a_visszavonas_es_a_csere_utan():
             kod, ki = beolvaszt(g, [_tart(' y', ' \u05d5' + _ALEF + ' y')], '--ir', lanc=lanc)
             assert kod == 2 and 'tanúja' in ki and 'l1-00001' in ki, (lanc, kod, ki)
             var(*beolvaszt(g, [_tart(' y', ' z')], '--ir', lanc=lanc))
+
+
+@contextlib.contextmanager
+def _potlas_repo(regi_hash=None, lista=None):
+    """Mesterséges beszúrás: a fordítás a tapadt („firstdicta”) szövegre készült, a beírt alak szóközös. -> (g, ut, sorok, régi, új hash)."""
+    koz = TH_EN.replace('first', 'first dicta')
+    regi, uj = _h('', TH_EN.replace('first', 'firstdicta')), _h('', koz)
+    mentett = T.BESZURASOK, T.FORRAS_HASH_POTLAS, T.MAGYAR_SZOKOZ, T.EGYEB_ZART
+    T.BESZURASOK = {('G0001', '1'): hashlib.sha1(b'first\tfirst dicta').hexdigest()}
+    T.FORRAS_HASH_POTLAS = {('G0001', '1'): lista or (regi, uj)}
+    T.MAGYAR_SZOKOZ, T.EGYEB_ZART = {('G0001', '1'): 1}, T.EGYEB_ZART | {('G0001', 'sz1', 'alfa', 'al fa')}
+    try:
+        with _th_repo() as (g, ut):
+            _ir(g, B.FORDITASOK, [x.replace(_h('', TH_EN), regi_hash or regi) for x in olvas(g, B.FORDITASOK).decode('utf-8').split('\n')[:-1]])
+            commit(g)
+            sorok = [_th_sor('alfa', 'al fa', 'beszuras_szokoz', 'ATEMELT::egyeb'),
+                     _th_sor('first', 'first dicta', 'beszuras', 'ATEMELT::beszuras', 'adat/thayer_szakaszok.tsv', 'szoveg', 'strong=G0001|sorszam=1')]
+            yield g, ut, sorok, regi, uj
+    finally:
+        T.BESZURASOK, T.FORRAS_HASH_POTLAS, T.MAGYAR_SZOKOZ, T.EGYEB_ZART = mentett
+
+
+def test_zc13_thayer_forras_hash_potlas():
+    """A pótló sort a lánc első felvétele írja, zárt listából; idegen régi hash, 15. sor és utólagos sor bukik; visszavonásnál a régi áll vissza."""
+    hash_ = lambda g: cella(g, B.FORDITASOK, kulcs('G0001', 'sz1'), 'forras_hash')
+    with _potlas_repo() as (g, ut, sorok, regi, uj):
+        assert 'szóköze még hiányzik' in _th_terv(g, ut, sorok[1:], 2)[1]
+        mezok, _ki = _th_terv(g, ut, sorok)
+        _th_jegyzek(g, *mezok)
+        var(*_th_beir(g, sorok))
+        assert hash_(g) == uj
+        n = B.Naplo.olvas(ut)
+        potlo = [s for s in n.sorok if s['ok'] == M.HASH_POTLAS]
+        assert len(potlo) == 1 and potlo[0] is n.sorok[-1] and (potlo[0]['regi'], potlo[0]['uj']) == (regi, uj), potlo
+        _at_mer(g, 0, ut=ut)
+        commit(g)
+        a = B._sajat_visszajatszas(g, n)
+        for p, resz in ((dict(potlo[0], kulcs=kulcs('G0001', 'sz2')), 'nem a zárt lista'), (potlo[0], 'nem a cella mai értéke'),
+                        (dict(potlo[0], ok=M.METAADAT), 'csak Thayer-fordítás'), (dict(potlo[0], mezo='megjegyzes'), 'csak Thayer-fordítás')):
+            try:
+                a.potlo_lep(p)
+                raise AssertionError('a pótló sor átment: %s' % resz)
+            except B.Hiba as e:
+                assert resz in str(e), (resz, e)
+        eredeti = B.fajl_bajtok(ut)                             # utólag írt pótló sor
+        with open(ut, 'wb') as f:
+            f.write(n.bovitve([dict(potlo[0], azon=B.azonosito(TP.lanc, len(n.sorok) + 1))]).bajtok)
+        _at_mer(g, 1, 'csak a rögzített átemelt naplóban', ut=ut)
+        with open(ut, 'wb') as f:
+            f.write(eredeti)
+        var(*cli(g, 'visszavon', ut, next(s['azon'] for s in n.sorok if s['ok'] == 'beszuras'), '--indok', 'teszt', '--ir'))
+        assert hash_(g) == regi                                 # a magyar a beszúrt szöveget hordozza: elavultnak kell látszania
+        _at_mer(g, 0, ut=ut)
+    idegen = 'f' * 40
+    with _potlas_repo(regi_hash=idegen) as (g, ut, sorok, _r, uj):          # más, valóban elavult hash a zárt lista helyén
+        assert 'nem a cella mai értéke' in _th_terv(g, ut, sorok, 2)[1]
+    with _potlas_repo(regi_hash=idegen, lista=(idegen, _h('', TH_EN.replace('first', 'first dicta')))) as (g, ut, sorok, _r, uj):
+        assert 'visszacserélésével nem áll elő' in _th_terv(g, ut, sorok, 2)[1]
+    lista = T.FORRAS_HASH_POTLAS
+    assert len(lista) == 14 and set(lista) == set(T.BESZURASOK) - {('G5132', '5')} and set(T.MAGYAR_SZOKOZ) < set(lista) and sorted(T.MAGYAR_SZOKOZ.values()) == [1, 1, 1, 1, 1, 4]
+    regi, uj = lista['G1100', '4']
+    assert T.potlas_baj('G1100', '4', regi, uj, uj, regi, 1) is None
+    for args, resz in ((('G3778', '4', regi, uj, uj, regi, 1), 'nem a zárt lista'), (('G5132', '5', regi, uj, uj, regi, 1), 'nem a zárt lista'),
+                       (('G1100', '4', idegen, uj, uj, idegen, 1), 'nem a zárt listáé'), (('G1100', '4', regi, uj, idegen, regi, 1), 'mai SHA-1'),
+                       (('G1100', '4', regi, uj, uj, None, 1), 'nem áll elő'), (('G1100', '4', regi, uj, uj, regi, 0), 'szóköze')):
+        assert resz in (T.potlas_baj(*args) or ''), (args, resz)
+
+
+def test_zc14_thayer_ures_zarojel():
+    """Üres zárójelbe írt „[…]”: a kapu a nyers lexikonból igazolja; minden más bukik."""
+    import sqlite3
+    jel, hu, en, ok = '[\u2026]', B.FORDITASOK, 'adat/thayer_szakaszok.tsv', 'ures_zarojel'
+    th = (('THAYER', 'G1941', '(from Joe 2:32 ())'),)
+    ures, tele = (lambda s: 'x (from Joe 2:32 ()) y'), (lambda s: 'x (from Joe 2:32 (3:5)) y')
+
+    def baj(regi, uj, nyers=ures, tanuk=th, tabla=hu, k='G1941', ok_=ok, osztaly='kiesesjel'):
+        return T.tartalom_baj(osztaly, tabla, {'strong': k, 'jelentes_szam': 'sz7', 'sorszam': '7'}, ok_, regi, uj, tanuk, nyers=nyers)
+    assert baj('Joe 2:32 ()', 'Joe 2:32 (%s)' % jel, tabla=en) is None
+    for r in ('Jóel 2:32 ()', 'Jóel 2:32-ből ()', 'Jóel 2:32 nyomán ()'):
+        assert baj(r, r[:-1] + jel + ')') is None, r
+    r, u = 'Jóel 2:32 ()', 'Jóel 2:32 (%s)' % jel
+    for args, kw in ((('Jóel 2:32 (3:5)', 'Jóel 2:32 (%s)' % jel), {}), (('Jóel 2:32 (3)', u), {}),                # nem üres zárójel
+                     ((r, u), dict(nyers=tele)), ((r, u), dict(nyers=lambda s: 'x Joe 2:32 y')), ((r, u), dict(nyers=lambda s: None)),
+                     ((r, u), dict(nyers=lambda s: 'Joe 2:32 (<TOPIC:x>)')), ((r, u), dict(nyers=lambda s: 'Joe 2:32 () és Joe 2:32 (3:5)')),
+                     ((r, 'Jóel 2:32'), {}), ((r, 'Jóel 2:32 ' + jel), {}), ((r, 'Jóel 2:32 (3:5)'), {}),        # a zárójel törlése, pótlás
+                     ((r, u + ' x'), {}), (('Zsolt 2:32 ()', 'Zsolt 2:32 (%s)' % jel), {}), (('Jóel 2:27 ()', 'Jóel 2:27 (%s)' % jel), {}),
+                     ((r, u), dict(tanuk=())), ((r, u), dict(tanuk=(('THAYER', 'G0001', 'Joe 2:32 ()'),))),
+                     ((r, u), dict(ok_='jel')), ((r, u), dict(osztaly='zarojel'))):
+        assert baj(*args, **kw), (args, kw)
+    with _at_repo() as (g, ut):                                 # más lánc
+        s = dict(B.Naplo.olvas(ut).sorok[0], regi=r, uj=u, ok=ok, tanuk='ATEMELT::kiesesjel ;; THAYER::G1941::nem_dont::(from Joe 2:32 ())')
+        for lanc in (M.LANC, 'l1'):
+            assert not B.tanu_itelet(dict(s, lanc=lanc), B.Jegyzek.betolt(g), g)[0], lanc
+        os.makedirs(os.path.join(g, 'konkordancia', 'lexikonok_nyers'), exist_ok=True)
+        c = sqlite3.connect(os.path.join(g, *T.NYERS_LEXIKON.split('/')))
+        c.execute('CREATE TABLE Lexicon (Topic TEXT, Definition TEXT)')
+        c.execute('INSERT INTO Lexicon VALUES (?, ?)', ('G7', '<p>a <ref onclick="x">Joe 2:32</ref> () b (<TOPIC:y>)</p>'))
+        c.commit()
+        c.close()
+        assert T.nyers_szocikk(g, 'G0007') == 'a Joe 2:32 () b (<TOPIC:y>)' and T.nyers_szocikk(g, 'G0008') is None
+    # a valódi nyers forrás mind a 12 helyen üres
+    for strong, cv in (('G0129', '2:31'), ('G1399', '2:29'), ('G1400', '2:29'), ('G1401', '2:29'), ('G1510', '2:28'), ('G1510', '2:32'),
+                       ('G1565', '2:29'), ('G1941', '2:32'), ('G2016', '2:31'), ('G2250', '2:31'), ('G2586', '2:30'), ('G4982', '2:32')):
+        assert 'Joe %s ()' % cv in T.nyers_szocikk(GYOKER, strong), (strong, cv)
 
 
 def main(argv=None):

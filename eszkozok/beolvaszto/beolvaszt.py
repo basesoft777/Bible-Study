@@ -1151,7 +1151,8 @@ def thayer_itelet(sor, jegyzek, gyoker):
             return False, 'idezet_nincs_meg: %s %s' % (nev, hely)
     baj = THAYER.tartalom_baj(osztaly, sor['tabla'], kulcs_bont(sor['kulcs']), sor['ok'], sor['regi'], sor['uj'],
                               [(n, h, q) for n, h, _i, q in tetelek], r.mai_cella(sor),
-                              lambda hely: jegyzek.vers_strongok('MACULA_GOROG', hely))
+                              lambda hely: jegyzek.vers_strongok('MACULA_GOROG', hely),
+                              lambda strong: THAYER.nyers_szocikk(gyoker, strong))
     return (False, 'atemelt_osztaly: %s' % baj) if baj else (True, 'rendben')
 
 
@@ -1723,6 +1724,13 @@ class Allapot:
                         cel = utana
                 if j in tortenet.get('potolt', ()):         # a kiinduló hash nem a szakaszé volt: nincs mire visszaállni
                     cel = hash_utan
+                if j in tortenet.get('potolt_par', ()):     # Thayer: a pótolt hash addig igaz, amíg az akkori cserék mind élnek
+                    (regi_hash, cel), elok = tortenet['potolt_par'][j]
+                    if elok & self.visszavont:
+                        cel = regi_hash
+                    for elotte, utana in lancolat:
+                        if cel == elotte:
+                            cel = utana
                 if cel != hash_utan:
                     self.hash_kimaradt.append((tabla, i, j))
                 celok.append((j, cel))
@@ -1824,6 +1832,8 @@ class Allapot:
         cella, baj = t.cella(i, s['mezo']), None
         if s['vonatkozik'] or not s['indok'].strip() or not _PROV_RX.match(s['proveniencia']):
             baj = 'a pótló sornak `indok` és `proveniencia` kell, `vonatkozik` nem lehet'
+        elif s['lanc'] == ATEMELT.THAYER_PROFIL.lanc:
+            baj = self._thayer_potlas(s, i, cella)
         elif s['ok'] == ATEMELT.METAADAT:
             szakasz = s['tabla'] in SZAKASZ_TABLAK
             baj = ATEMELT.metaadat_baj(s, cella, t.cella(i, 'szoveg') if szakasz else '')
@@ -1846,6 +1856,33 @@ class Allapot:
             raise Hiba('%s: %s' % (s['azon'], baj))
         self._ir((s['tabla'], i, s['mezo']), s['uj'])
         self.szarm_index[s['azon']] = i
+
+    def _thayer_potlas(self, s, i, cella):
+        """A `thayer` lánc pótló sorának hibája, vagy None: csak a `THAYER.FORRAS_HASH_POTLAS` 14 fordításának `forras_hash`-e."""
+        k = kulcs_bont(s['kulcs'])
+        sz = re.fullmatch('sz([0-9]+)', k.get('jelentes_szam', ''))
+        if (s['ok'], s['tabla'], s['mezo'], k.get('szotar')) != (ATEMELT.HASH_POTLAS, FORDITASOK, 'forras_hash', 'Thayer') or not sz:
+            return 'a thayer lánc pótló sora csak Thayer-fordítás `forras_hash`-ére szólhat'
+        tabla, strong = THAYER.SZAKASZOK, k.get('strong')
+        if (strong, sz[1]) not in THAYER.FORRAS_HASH_POTLAS:
+            return 'nem a zárt lista 14 fordításának egyike: %s sz%s' % (strong, sz[1])
+        j = self.tablak.tabla(tabla).keres('strong=%s|sorszam=%s' % (strong, sz[1]))
+        tortenet = self.tortenet.get((s['lanc'], tabla, j))
+        if tortenet is None or i not in tortenet['hash']:
+            return 'a szakaszt ez a lánc előtte nem írta'
+        if s['pozicio'] != '0' or s['regi'] != cella:
+            return 'a `regi` nem a cella mai értéke'
+        elok = [x for x in tortenet['sorok'] if x['fajta'] == 'csere' and x['azon'] not in self.visszavont]
+        tapadt = THAYER.tapadt_szoveg(tortenet['alap']['szoveg'], [(x['regi'], x['uj']) for x in elok if x['ok'] == 'beszuras'],
+                                      THAYER.TAPADT_ALAK.get((strong, sz[1]), ()))
+        if tapadt is not None:
+            tapadt = hashlib.sha1(' '.join(x for x in (tortenet['alap']['jel'], tapadt) if x).encode('utf-8')).hexdigest()
+        szokoz = sum(ck == (FORDITASOK, i, 'forditas_hu') and x['ok'] == 'beszuras_szokoz' and azon not in self.visszavont
+                     for azon, (x, ck, _kivett) in self.sorok.items())
+        baj = THAYER.potlas_baj(strong, sz[1], s['regi'], s['uj'], self._szakasz_hash(tabla, j), tapadt, szokoz)
+        if not baj:
+            tortenet.setdefault('potolt_par', {})[i] = ((s['regi'], s['uj']), frozenset(x['azon'] for x in elok))
+        return baj
 
     def elavult_hashek(self):
         """A nem követett fordítássorok, amelyek hash-e a VÉGÁLLAPOTBAN sem a szakaszé (a javítóréteg beolvasztása után a
@@ -2117,6 +2154,29 @@ def cserek_alkalmazasa(allapot, cserek, lanc, kezdo, jegyzek=None, kapu=True, ne
         for d in szarm:
             uj_sorok.append(_szarmaztatott_sor(azonosito(lanc, kezdo + len(uj_sorok)), lanc, d, ts))
     return uj_sorok, elutasitott
+
+
+def hash_potlasok(allapot, kezdo, ts):
+    """A `thayer` lánc első felvételének végén a zárt lista pótló sorai (`THAYER.FORRAS_HASH_POTLAS`), alkalmazva. Ez a beadási útjuk:
+    a csere-fájlban nem állhatnak, a gép állítja elő őket, és a napló lenyomata rájuk is szól. Amelyik szakaszt a lánc beszúrása nem
+    írta, ahhoz sor nem készül; ha írta, de a feltétel nem áll, az Hiba."""
+    lanc, tabla, ki = ATEMELT.THAYER_PROFIL.lanc, THAYER.SZAKASZOK, []
+    for (strong, sorszam), (regi, uj) in sorted(THAYER.FORRAS_HASH_POTLAS.items()):
+        irt = [t for (x, y, j), t in allapot.tortenet.items() if (x, y) == (lanc, tabla)
+               and (allapot.tablak.tabla(tabla).cella(j, 'strong'), allapot.tablak.tabla(tabla).cella(j, 'sorszam')) == (strong, sorszam)]
+        if not irt or not any(x['ok'] == 'beszuras' for x in irt[0]['sorok']):
+            continue
+        f = allapot.tablak.tabla(FORDITASOK)
+        for i in irt[0]['hash']:
+            kulcs = '|'.join('%s=%s' % (o, f.cella(i, o)) for o in ('szotar', 'strong', 'entry_id', 'jelentes_szam', 'mezo'))
+            s = dict(azon=azonosito(lanc, kezdo + len(ki)), lanc=lanc, fajta='szarmaztatott', tabla=FORDITASOK, kulcs=kulcs,
+                     mezo='forras_hash', pozicio='0', regi=regi, uj=uj, ok=ATEMELT.HASH_POTLAS, tanuk='', vonatkozik='',
+                     indok='a fordítás a beszúrás szóköz nélküli alakjából készült, tartalma az új szövegre igaz (zárt lista, 14 fordítás)',
+                     proveniencia='scope=%s | forras=eszkozok/beolvaszto/atemelt_thayer.py FORRAS_HASH_POTLAS (SHA-1) | ts=%s'
+                     % (kulcs.replace('|', ' '), ts or _most()))
+            allapot.potlo_lep(s)
+            ki.append(s)
+    return ki
 
 
 def _lep_fejjel(allapot, sor):
@@ -2580,14 +2640,18 @@ def lenyomat(gyoker, naplo_ut, uj_naplo=None):
         + (('-', '-') if e is None else (len(e), hashlib.sha1(e).hexdigest()))
 
 
-def visszajatssz(allapot, sorok):
+def visszajatssz(allapot, sorok, felvett=None):
     """A naplósorok lejátszása; a származtatott sorok újraszámolva, pontos egyezéssel. Eltérésnél Hiba. A pótló sorokat
-    (`metaadat`, `forras_hash_potlas`) a motor csak ellenőrzi: a rögzített átemelt napló saját sorai lehetnek."""
-    i, rogz = 0, None
+    (`metaadat`, `forras_hash_potlas`) a motor csak ellenőrzi: a rögzített átemelt napló saját sorai lehetnek. `felvett`: a
+    `thayer` lánc első, még ki nem írt naplójának rögzített lenyomata."""
+    i, rogz_lanc = 0, {}
     while i < len(sorok):
         s = sorok[i]
         if s['fajta'] == 'szarmaztatott' and s['ok'] in ATEMELT.POTLO_OKOK:
-            rogz = rogz or rogzitett(allapot.tablak.gyoker)
+            profil = ATEMELT.profil(s['lanc'])
+            if profil.lanc not in rogz_lanc:
+                rogz_lanc[profil.lanc] = felvett or rogzitett(allapot.tablak.gyoker, profil)
+            rogz = rogz_lanc[profil.lanc]
             if rogz is None or rogz.hiba or rogz.sorok.get(s['azon']) != s:
                 raise Hiba('%s: `%s` sor csak a rögzített átemelt naplóban állhat%s'
                            % (s['azon'], s['ok'], ' (%s)' % rogz.hiba if rogz and rogz.hiba else ''))
@@ -2844,7 +2908,7 @@ def ellenoriz_eredmeny(e, rogzitve=True):
             or e.fajlok.get(naplo_abs, (None, None))[1] != uj.bajtok:
         raise Hiba('a napló csak bővülhet')
     alap_ellenoriz(e.gyoker, uj.alap)
-    a = visszajatssz(Allapot(Tablak(e.gyoker, git_olvaso(e.gyoker, uj.alap))), uj.sorok)
+    a = visszajatssz(Allapot(Tablak(e.gyoker, git_olvaso(e.gyoker, uj.alap))), uj.sorok, getattr(jegyzek, 'atemelt_thayer', None))
     ujak = {s['azon'] for s in e.uj_sorok if s['fajta'] == 'csere'}
     tiltok = []
     for profil in ATEMELT.PROFILOK if ujak else ():                     # visszavonásnál nem: az épp a hiba javítása
@@ -3192,6 +3256,8 @@ def beolvaszt_keszit(gyoker, csere_ut, lanc, naplo_ut=None, alap=None, elutasito
     uj_sorok, elutasitott = cserek_alkalmazasa(allapot, [r for r in cserek if r['_sor'] not in kiesett_sorok], lanc,
                                               len(naplo.sorok) + 1, jegyzek, kapu=True, nev=os.path.basename(csere_ut),
                                               beirt_alaki=beirt_alaki, ts=ts)
+    if lanc == ATEMELT.THAYER_PROFIL.lanc and not naplo.sorok:
+        uj_sorok += hash_potlasok(allapot, len(uj_sorok) + 1, ts)
     elutasitott = sorted(kiesett + elutasitott, key=lambda x: x[0]['_sor'])
     e = _eredmeny_epit(gyoker, naplo_ut, naplo, allapot, uj_sorok, elutasitott, elutasitott_ut, munka)
     e.hash_nelkul = sum(not sor_hash(r) for r in cserek)
