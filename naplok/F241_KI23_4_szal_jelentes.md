@@ -1,5 +1,7 @@
 # F241 KI23.4 — a Thayer-lista próbamásolaton (B szál, 2. pont)
 
+> **Az érvényes lista 3414 csere, 2532 változott cella** (2026-12-26): `naplok/BEOLVASZTAS/thayer/JELENTES.md` 0. pont. Az alábbi 3369-es számok a 2026-12-25-i mérésé; a 3/b menet várt sora már az új.
+
 **Hibajavítás (ok):** 3369; folt (kézi sor/kivétel): 16
 
 **Mért lelet:** a 3369 csere (sha256 `ad9d1562631b02f1fc1bddaf3e05170ffed2e80ae5d989aff63cb3016b720881`) elutasítás nélkül beíródik (a beírt állapoton a 17. folttal a `teszt_adatmero.py` és a `teszt_elszamolas.py` pontosan az alap hibáit hozza; a minőségőr új alapja nem rögzíthető, amíg az eszköz nincs szűkítve; a teljes `push_elott.py` a beírt állapoton 5 lépésen bukik, ebből új az E51; az E5 és a `teszt_nyersjel_meres.py` azóta javítva), a kivett 720 javítósorból 0 hiányzik, az utómérés `RENDBEN`, az olvasó szövegében 0 romlott hely van. A „0 elutasított” feltétele: a beírás előtt fent van a `folt/elotte/15`, és a leendő napló lenyomata bekerült az `atemelt_naplok.tsv`-be. Nélkülük mind az 1071 átemelt sor elbukik (`atemelt_nincs_rogzitve`).
@@ -95,7 +97,7 @@ python eszkozok/beolvaszto/beolvaszt.py beolvaszt $T/irhato_csereterv.tsv --lanc
 python eszkozok/beolvaszto/beolvaszt.py beolvaszt $T/irhato_csereterv.tsv --lanc thayer --alap $A --ir
 ```
 
-Elvárt: kilépési kód 0; `csere: 3369, visszavonás: 0, származtatott: 313, változott cella: 2505, elutasított: 0`.
+Elvárt: kilépési kód 0; `csere: 3414, visszavonás: 0, származtatott: 313, változott cella: 2532, elutasított: 0`.
 
 **4. Utómérés és commit.**
 
@@ -104,7 +106,7 @@ python eszkozok/beolvaszto/beolvaszt.py utomeres $N                        # REN
 python eszkozok/beolvaszto/beolvaszt.py utomeres $N --archivum-nelkul      # RENDBEN
 git status --short                                                         # pontosan a négy fájl
 git add adat/forditasok.tsv adat/thayer_szakaszok.tsv eszkozok/beolvaszto/atemelt_naplok.tsv $N
-git -c i18n.commitEncoding=UTF-8 commit -F <üzenet: „F241-KI23.4: a Thayer-lista beírása, 3369 csere, 0 elutasított”>
+git -c i18n.commitEncoding=UTF-8 commit -F <üzenet: „F241-KI23.4: a Thayer-lista beírása, 3414 csere, 0 elutasított”>
 ```
 
 **5. A többi folt** (mind commit; a 17. az elszámolás és az adatmérő tábláit igazítja: ha az A lista ezeket módosította, a 0. lépés próbája megáll, és a foltot az `f17_*.py` szkriptekkel újra elő kell állítani): `git am --keep-cr $T/folt/[01]*.patch`. Ha megáll: `git am --abort`, és jelentés a kapitánynak; a 3–4. lépés commitja helyben marad, push nem megy.
@@ -190,14 +192,14 @@ A 17. folt előtt a beírt állapot 1 + 81 tétellel többet bukott; ezek oka é
 
 | Elszámolás-sor | Strong | Javítás | Csereterv-sor |
 |---|---|---|---|
-| `glossza.tsv` L10 | G0018 | „(ή, (roko” → „ή, (roko” | 615 |
-| `glossza.tsv` L11 | G0020 | „(εως, ἡ (” → „εως, ἡ (” | 1789 |
-| `glossza.tsv` L12 | G0026 | „(ης, ἡ, t” → „ης, ἡ, t” | 575 |
-| `glossza.tsv` L16 | G0105 | „(οῦ, ὁ (m” → „οῦ, ὁ (m” | 1790 |
-| `glossza.tsv` L19 | G0219 | „(ας, ἡ (ἀ” → „ας, ἡ (ἀ” | 2533 |
-| `glossza.tsv` L20 | G0250 | „(ης, ἡ, (” → „ης, ἡ, (” | 2535 |
-| `glossza.tsv` L23 | G0351 | „(εως, ἡ, vizsgá” → „εως, ἡ, vizsgá” | 2542 |
-| `kotott_sorrend.tsv` L67 | G0240 | „(ου” → „ου” | 622 |
+| `glossza.tsv` L10 | G0018 | „(ή, (roko” → „ή, (roko” | 636 |
+| `glossza.tsv` L11 | G0020 | „(εως, ἡ (” → „εως, ἡ (” | 1827 |
+| `glossza.tsv` L12 | G0026 | „(ης, ἡ, t” → „ης, ἡ, t” | 596 |
+| `glossza.tsv` L16 | G0105 | „(οῦ, ὁ (m” → „οῦ, ὁ (m” | 1828 |
+| `glossza.tsv` L19 | G0219 | „(ας, ἡ (ἀ” → „ας, ἡ (ἀ” | 2574 |
+| `glossza.tsv` L20 | G0250 | „(ης, ἡ, (” → „ης, ἡ, (” | 2576 |
+| `glossza.tsv` L23 | G0351 | „(εως, ἡ, vizsgá” → „εως, ἡ, vizsgá” | 2583 |
+| `kotott_sorrend.tsv` L67 | G0240 | „(ου” → „ου” | 643 |
 
 **Ellenőrzés nélkül marad-e hely:** az adat nem, a megjelenés igen. A nyolc csere értékét a `thayer` napló utómérése (a push-kapu adatvédelmi tesztjei közt is) folyamatosan őrzi. Azt viszont, hogy a javított alak a cikkben és az olvasóban jól jelenik meg, **az elszámolás ennél a nyolc helynél többé nem igazolja** (`nem_merheto`; az újramérés csak a `bevitt` sorokat nézi), és más gépi kapu erre a nyolc helyre nincs.
 

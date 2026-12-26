@@ -1,6 +1,6 @@
 # KI23.4 — átadó a beíró gazdának (2026-12-23, claude-opus-5-6)
 
-**Lezárás (2026-12-26, claude-sonnet-5-6), ez az érvényes állás:** ág `claude/f241-ki23-4-szal`, a gyűjtőág `894f6db08` fejével; a lista 3371 csere, a próbabeírás 0 elutasított. Beírás: `JELENTES.md` 0. pontja és a szál jelentésének 3/b menete, ezekkel a módosításokkal: a 3. lépés várt sora `csere: 3371, visszavonás: 0, származtatott: 313, változott cella: 2505, elutasított: 0`; az 5. lépés után `python eszkozok/lapgen_terkep.py --ir` és commit; a 9. lépésben a `kivett_javitosorok.py` `döntés 1 / hiányzik 0`. A lenti, 2026-12-23-i szöveg az előkészítés idejéé.
+**Lezárás (2026-12-26, claude-opus-5-6), ez az érvényes állás:** ág `claude/f241-ki23-4-szal`, a gyűjtőág `894f6db08` fejével; a lista 3414 csere, a próbabeírás 0 elutasított. Beírás: `JELENTES.md` 0. pontja és a szál jelentésének 3/b menete, ezekkel a módosításokkal: a 3. lépés várt sora `csere: 3414, visszavonás: 0, származtatott: 313, változott cella: 2532, elutasított: 0`; az 5. lépés után `python eszkozok/lapgen_terkep.py --ir` és commit; a 9. lépésben a `kivett_javitosorok.py` `döntés 1 / hiányzik 0`. A lenti, 2026-12-23-i szöveg az előkészítés idejéé.
 
 **Állás:** az előkészítés kész, a döntések átvezetve, adattábla nem változott. Ág: `claude/f241-ki23-4-thayer-elokeszites` (a gyűjtőág `140f5d1f2` fejével), draft PR a gyűjtőágra: #1468. Beírás a kapitány jelzésére, a KI23.3 beolvadása után. Döntések: `JELENTES.md` 6. pont. A versszám-lista is javítva (lent).
 

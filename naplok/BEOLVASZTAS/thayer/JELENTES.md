@@ -1,8 +1,27 @@
 # 241 KI23.4 — a Thayer-javítás előkészítése (2026-12-23)
 
-**Mért lelet (lezárás, 2026-12-26):** a végleges Thayer-lista 3371 csere (a korábbi 3369 sor bájtra azonos, 2 új), eldobható klónon 0 elutasított, az utómérés Sefaria-archívummal és nélküle `RENDBEN`, a kivett 723 javítósorból 0 hiányzik, az olvasói összevetés 0 romlott hely; az E2–E39 három ismert okból bukik (E16 PR-cím, E51 négy elavult számlálómérés, E56 lapmérés), és a `teszt_thayer_api_koteg.py` két tesztje a beírt adaton bukik, az alapon nem (lent, 0.5).
+**Mért lelet (lezárás, 2026-12-26):** a végleges Thayer-lista 3414 csere (a korábbi 3371 sor bájtra azonos, 43 új), eldobható klónon 0 elutasított, az utómérés Sefaria-archívummal és nélküle `RENDBEN`, a kivett 723 javítósorból 0 hiányzik, az olvasói összevetés 0 romlott hely; az E2–E39 három ismert okból bukik (E16 PR-cím, E51 négy elavult számlálómérés, E56 lapmérés), a `teszt_thayer_api_koteg.py` a beírt adaton is csak az alap három esetén bukik (0.6).
 
-## 0. A lezárás (2026-12-25/26, claude-sonnet-5-6)
+## 0. A lezárás (2026-12-25/26; 0.1–0.5: claude-sonnet-5-6, 0.6: claude-opus-5-6)
+
+### 0.6 A zárókör (2026-12-26): két látható visszaesés javítva
+
+`scope=3414 soros lista, eldobható klónok (helyi és ~/wt-ki23-4-zaro), alap: 894f6db08; rövid jelentés: mind a 17 220 magyar szakasz | forras=irhato_csereterv.tsv (sha256 a96db0569373d204f72fd85dca88b0610f40e134337060eafbb619f5b4eaf73e), a klónok log mappája | ts=2026-12-26`
+
+A 0.1–0.5 a 3371 soros állapotot írja le; ahol a szám eltér, ez a pont az érvényes.
+
+- **Idézőjel.** A kiválasztó a „…” jelet határnak és tartalék-jelentésnek vette, a '…' jelet nem. Most a mondatba ágyazott rövid „…” (legfeljebb négy szó, vagy „amely…” kezdet) egyik sem; a meghatározást közlő idézet (tartaléknál legalább 12 szó) maradt. A 43 nyitott idézőjelcsere (34 szakasz) ezért beírható: 3371 → 3414, régi sor nem tűnt el, a sorrend megmaradt.
+- **A teljes szótáron:** a mai szövegen 0 rövid jelentés változik. A beírt szövegen a mai cikkhez képest 1 tér el: a G5076 sz5 egy szóval korábban vágódik a hosszabb „Sztrabón” miatt (korábban is ismert). A jelalakbeli eltérés 18 helyett 0.
+- **Az ellenőr 45 párjából kettő nem idézőjel:** G1007 sz2 és G1048 sz2 az ayin átírásjele, a mai cikk téves cseréje (`normalizalo_hamis.tsv`); ezek továbbra is '…' alakban állnak. A `THAYER-IDEZOJEL-ANGOL` számláló beírt értéke 41 helyett 2 (13. folt).
+- **G0105, G0219, G0250:** nincs visszaesés nélküli szabály, amely mindhármat rendezi: az „igehely után nincs meghatározás” 158 fej rövid jelentését érintené (köztük jókat), a „… jelentése:” csonk tágítása 5 másikat ront. Ezért címke a `szotar_szakasz_cimke.tsv`-ben (18. folt), a forrás szó szerinti részlete, tanúval: „sas”, „kakasszó”, „aloé”.
+- **Mellékhatás, név szerint:** az olvasó a fej címkéjét eddig csak akkor használta, ha a szabály nem talált semmit; a 18. folt a címkét előre veszi, mint a cikk. Ettől 10 másik fej rövid jelentése is a már jóváhagyott, a cikkben ma is álló címkére vált: G0012, G0862, G1312, G1944, G2626, G2671, G2692, G3061, G3077, G5351.
+- **Tesztminta:** a `teszt_thayer_api_koteg.py` G1944 mintája helyett G5408 („kicsi”, idézőjel nélkül, a lista nem érinti); a szabály nem változott.
+- **Próbabeírás:** 3414 csere, 0 elutasított, 2532 változott cella; utómérés archívummal és nélküle `RENDBEN`; visszajátszás egyezik (3727 naplósor); romlott hely 0; kivett javítósorból 0 hiányzik; mind a 18 folt felmegy; `ellenoriz.py` 0 sértés.
+- **Négy szám:** angol 517/656, magyar 3316/3316, cikk (lap nélkül) 3238/3285, olvasó 3275/3414.
+- **Tesztek a beírt fán, az alaphoz mérve:** 21 fájl zöld, 7 bukik, és mind a 7 az alapon (`894f6db08`) ugyanazokkal az esetekkel: `teszt_thayer_api_koteg` (`test_modellnev_a_valaszbol`, `test_kapuz_rogzit_azonos_a_meglevo_sorokkal`, `test_rogzit_a_tobbi_sort_bajtra_megtartja`; a két új bukás megszűnt), `thayer_jelolt/teszt_lanc`, `lapgen/teszt_bemenet`, `teszt_adatmero` (14 eset), `teszt_elszamolas` (4 hibasor), `teszt_olvaso_szerver` (`test_1moz_1_25`: `tsk_darab`; `test_zsolt_22`: `bdb_magyar`), `teszt_szokartya_egyseges` (`test_leading_geres_nincs_a_mintan`, BDB). E2–E39: E16, E51 (ugyanaz a négy sor) és E56, mint a 0.4 pontban. Nem futott: a teljes lapgen-tesztsor, az archivált normalizáló tesztje, a minőségőr a teljes adaton
+- **Név szerint nyitva 48** (26 csere, 19 lexikonhely, 2 angol szórend, 1 angol elírás).
+- **Új lelet, nem nyitva:** a G0290 fej rövid jelentése a beírás után „Luk” lesz (a mai cikk szabálya is ezt adja); a G0018 és a G0026 az ellenőr jelentésében áll.
+
 
 `scope=3371 soros lista, eldobható klón a VPS-en (~/wt-ki23-4-kor4/kor5), alap: a gyűjtőág 894f6db08 feje | forras=naplok/BEOLVASZTAS/thayer/irhato_csereterv.tsv (sha256 3b1e8b9a43f982bc81df1e76cb667b095bb344b4a0b0f247fdd4d4063c368968), folt/elotte/15, folt/01–17, a kor5 log mappája | ts=2026-12-26`
 
