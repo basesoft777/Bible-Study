@@ -85,7 +85,7 @@ CSERE_MEZOK = {(SZAKASZOK, 'szoveg'): None, (SZAKASZOK, 'jel'): None, (FORDITASO
 
 BARMELY = '*'        # a `thayer` tiltólistájának `uj` mezője: a `regi` bármely átírása tiltott
 # Láncprofil: minden engedély a saját láncának rögzített naplójára szól. A fenti állandók a `bdb_pr` láncéi; a `thayer` láncnak
-# nincs engedélylistája, pótló sora és új oszlopa, a tartalmi szabályai: `atemelt_thayer.py`.
+# nincs engedélylistája és új oszlopa, pótló sora csak 14 `forras_hash`-hez van; a tartalmi szabályai: `atemelt_thayer.py`.
 Profil = collections.namedtuple('Profil', 'lanc naplo dontes tilto engedely csere_mezok')
 BDB_PROFIL = Profil(LANC, NAPLO, DONTES, TILTO, ENGEDELY, CSERE_MEZOK)
 THAYER_PROFIL = Profil(

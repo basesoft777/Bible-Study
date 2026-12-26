@@ -13,17 +13,22 @@ osztály magában szigorú: ami a szabályán túl változtat, bukik; „magába
   szorend       egy összefüggő héber szósor ugyanazokkal a szavakkal, pontozással együtt, más sorrendben; minden más a helyén;
                 csak a `VAK_ELFOGADOTT` sora
   heber_betu    a `BETU_ZART` 15 sora
-  egyeb         az `EGYEB_ZART` sora; vagy mondatcsonk („… szóra” -> „… fordítására használja”), ill. héber szórend, és akkor
+  egyeb         az `EGYEB_ZART` sora (benne a `beszuras_szokoz` kilenc sora); vagy mondatcsonk („… szóra” -> „… fordítására használja”), ill. héber szórend, és akkor
                 a `VAK_ELFOGADOTT` sora
   ketseges_nev  a `NEVEK` zárt táblája, csak a `NEV_HELYEK` 42 helyén; Platón művénél és a modern szótárcímnél ott sem
   beszuras      a `BESZURASOK` 15 helye, a szöveg lenyomatával
   kiesesjel     csak „[…]” (és szóköze) a „, ;” alakú üres helyre; a sor megnézett tanúja megvan: a címszó Thayer-szócikke,
-                vagy olyan vers, amely a cellában áll vagy tartalmazza a címszó Strong-számát
+                vagy olyan vers, amely a cellában áll vagy tartalmazza a címszó Strong-számát. `ures_zarojel` okkal: „()” -> „([…])” egy
+                jóeli hivatkozás után, ha a nyers `Thayer.lexicon` ugyanazon a helyén is üres a zárójel (`_ures_zarojel`)
   sofista       a `SOFISTA` négy helye, az LSJ „Pl. Sph.” idézetével
+
+Pótló sora csak a `FORRAS_HASH_POTLAS` 14 fordításának van (`potlas_baj`).
 """
+import collections
 import hashlib
 import os
 import re
+import sqlite3
 import sys
 
 if hasattr(sys.stdout, 'reconfigure'):
@@ -40,8 +45,9 @@ SZAKASZOK, FORDITASOK = 'adat/thayer_szakaszok.tsv', 'adat/forditasok.tsv'
 # a csereterv `ok` mezője -> az egyetlen osztály, amelybe tartozhat
 OK_OSZTALY = {'heber_sorrend': 'szorend', 'arva_jel': 'arva_jel', 'b78:zarojel': 'zarojel', 'b78:heber_betu': 'heber_betu',
               'b78:egyeb': 'egyeb', 'ketseges_nev': 'ketseges_nev', 'beszuras': 'beszuras', 'jel': 'kiesesjel',
-              'sofista': 'sofista'}
-OSZTALYOK = tuple(sorted(OK_OSZTALY.values()))
+              'sofista': 'sofista', 'beszuras_szokoz': 'egyeb',
+              'ures_zarojel': 'kiesesjel'}
+OSZTALYOK = tuple(sorted(set(OK_OSZTALY.values())))
 # osztály -> a táblák, amelyeket írhat; ami itt nem áll, csak a magyar fordítást
 _TABLAK = {'beszuras': (SZAKASZOK,), 'kiesesjel': (SZAKASZOK, FORDITASOK)}
 
@@ -82,6 +88,9 @@ NEV_HELYEK = frozenset(tuple(x.split(':')) for x in '''
     '''.split())
 # egyedi mondatjavítások, egyenként vak ítélettel (naplok/BEOLVASZTAS/thayer/vak/); bővíteni csak új ítélettel
 EGYEB_ZART = {
+    # a ma élő F0.70 javítósor átvétele (kapitányi döntés, 2026-12-25)
+    ('G2882', 'sz2', ', ;', ';'),
+    ('G2899', 'sz2', ', ;', ';'),
     ('G2671', 'sz2', 'Verfiuchung,Verwünschung', 'Verfluchung, Verwünschung'),
     ('G2671', 'sz2', 'a Septuaginta főként כְּלָלָה megfelelője', 'a Septuaginta főként a קְלָלָה megfelelője'),
     ('G5356', 'sz2', 'Aeschylus és Hérodotosz óta', 'Aiszkhülosz és Hérodotosz óta'),
@@ -93,14 +102,30 @@ EGYEB_ZART = {
     ('G0012', 'sz2', '(Act. Thom.32ὁ τήν', '(Tamás cselekedetei 32: ὁ τήν'),
     ('G0012', 'sz2', 'B. D. American edition under the word )', 'B. D. amerikai kiadás, a címszónál)'),
     ('G0012', 'sz2', "Innen: 'a mélység' tengere:", 'Innen a tengerről mint „mélységről”:'),
-    ('G1944', 'sz2', '(Bölcs 3:12 ( Bölcs 3:13 ); Bölcs 14:8>;', '(Bölcs 3:12–13; 14:8;'),
+    ('G1944', 'sz2', '(Bölcs 3:12 ( Bölcs 3:13 ); Bölcs 14:8>;', '(Bölcs 3:12 (3:13); 14:8;'),
     ('G0647', 'sz4', 'a helyen, We egy ilyennek a másolata.', 'a helyen, közlik egy ilyennek a másolatát.'),
     ('G3857', 'sz2', 'Delitzsch, We lag das Paradies?', 'Delitzsch, Wo lag das Paradies?'),
     # szóköz a szám mellett
     ('G4561', 'sz4', 'Sept.622γέροντα', 'Sept. 622 γέροντα'),
     ('G4893', 'sz4', 'Thucydides8ἅπασιν', 'Thucydides 8 ἅπασιν'),
     ('G0804', 'sz3', 'Tdf.7ἀσφαλην', 'Tdf.7 ἀσφαλην'),
-    ('G1896', 'sz2', 'Tdf.7ἐφειδον', 'Tdf.7 ἐφειδον')}
+    ('G1896', 'sz2', 'Tdf.7ἐφειδον', 'Tdf.7 ἐφειδον'),
+    # `beszuras_szokoz`: a beszúrt szöveg elől a magyarban is hiányzó szóköz (kapitányi döntés, 2026-12-24)
+    ('G1100', 'sz4', 'τῷ νοιλαλεῖν', 'τῷ νοι λαλεῖν'),
+    ('G2675', 'sz5', 'αὐτῷ νοικτλ.', 'αὐτῷ νοι κτλ.'),
+    ('G3536', 'sz2', '(ΝινευιΝινιος', '(Νινευι Νινιος'),
+    ('G3563', 'sz4', 'eset νοινου,', 'eset νοι νου,'),
+    ('G4404', 'sz2', '(WH πρωιπρώ', '(WH πρωι πρώ'),
+    ('G4404', 'sz2', '(πρωισκοτίας', '(πρωι σκοτίας'),
+    ('G4404', 'sz2', "λίαν πρωιβ'.", "λίαν πρωι β'."),
+    ('G4404', 'sz2', 'ἀπό πρωιἕως', 'ἀπό πρωι ἕως'),
+    ('G4407', 'sz2', '(πρωιὁ', '(πρωι ὁ'),
+    # közvetlen héber szórendcsere a mai cellából (kapitányi döntés, 2026-12-25; DT1204 végleges alakja): a vak ítélő a köztes,
+    # előtorzított alakot látta
+    ('G1188', 'sz2', 'יָשַׁב פְּ לִימִין', 'יָשַׁב לִימִין פְּ'),
+    ('G4750', 'sz3', 'אֶל־פֶּה פֶּה דִּבֶּר', 'פֶּה אֶל־פֶּה דִּבֶּר')}
+# a hat szakasz (strong, sorszam) -> a magyar szóköz-cserék száma: a `forras_hash`-ük csak ezek után pótolható
+MAGYAR_SZOKOZ = collections.Counter((x[0], x[1][2:]) for x in EGYEB_ZART if x[0] in ('G1100', 'G2675', 'G3536', 'G3563', 'G4404', 'G4407'))
 
 # A `szorend` sorai, és az `egyeb` héber szórend- és „… szóra” sorai: csak amit a vak ítélet elfogadott (az új alak a jobb),
 # és nem maradt nyitott. Forrás az ítélettábla, nem a csereterv: naplok/BEOLVASZTAS/thayer/vak/{kulcs,kulcs_teljes,valasz_1..5}.tsv;
@@ -179,10 +204,68 @@ BESZURASOK = {
     ('G0846', '23'): '1ca0a46f18c05bdb526eddbae35e45fcdfc86ff9', ('G1100', '4'): 'bdd076bde9f45fa5b4f98a25be40ce858a95b71d',
     ('G1909', '49'): '37946269f999ce9263869d8dffffa2d4f6d92d36', ('G2675', '5'): 'eb2d3a6b1179a026d90c1e8b2ca6f33e242842c0',
     ('G3536', '2'): '70e3a68ee5e14556d2b475c332bdaba0e0eb19aa', ('G3563', '4'): '55e9a1ef8888c23dd484e4c6bae2f006fd36355c',
-    ('G4151', '6'): 'bc8da4dbf33f478f66c26973677a1c0270783e38', ('G4404', '2'): 'c4711c888c481e0283b60f623ab2f4ef60f8b2f2',
+    ('G4151', '6'): 'bc8da4dbf33f478f66c26973677a1c0270783e38', ('G4404', '2'): 'c6e83a87b1dc6748a5c3e92bd356253ae3224edd',
     ('G4405', '4'): '3ecd9ad6f68941cc5122ccda0f140b39b0f064ff', ('G4406', '4'): 'f5e504085944cf8ebbc960192fc180d7ef7894ef',
     ('G4407', '2'): '0be96abfa8097529ed8041c7f3d06c99f7badcf0', ('G5132', '5'): 'c58d706915fb676554108c4b574a323d08952f40',
     ('G5567', '4'): '6f8cd93f3691b4451e5392e0470e0fb10994ae13'}
+
+# A `forras_hash_potlas` zárt listája: (strong, sorszam) -> (régi, új hash). A 15 beszúrásból 14 szóközt kapott a szöveg elé, a
+# fordítás viszont a szóköz nélküli (tapadt) szövegre készült; tartalma igaz az új szövegre (független ellenőr, 2026-12-24, mind a
+# 14). Bővíteni csak elolvasott fordítással: a többi elavult hash valódi elavulás lehet.
+FORRAS_HASH_POTLAS = {
+    ('G0260', '4'): ('d3af419000432b1ecc4e279a3b9585d875fceca7', 'd7f5ccd4e1fc83b5c63ea3403a0d082c1d7f58dd'),
+    ('G0575', '13'): ('e5d6110c4a5b12d2162a532f01e31c5bc6a47e85', 'd81941372268679b15b1997fc5fb3a224c057b23'),
+    ('G0846', '23'): ('e98fa4fdd6ff7b38a800c2bdba6af2e3df0dd69a', '256cdaae06a3c1559df3648148c6e26ac56acfe0'),
+    ('G1100', '4'): ('16d1c08eb3cc9a1b899c829882a11d059412b274', '68b973310347ad7d80d7c1ce07ff2dfa305a0fe1'),
+    ('G1909', '49'): ('454c2247c5589305f7119eb1e7d369155b80e529', '2480fc5adc27a9922621aaa0e3e8cda153b94aca'),
+    ('G2675', '5'): ('e137d2b6d5f5574eb389c5eb0f6e889d5e048f09', '3760c1d07beb144481eb4fe3eeb441578ecffe82'),
+    ('G3536', '2'): ('839d82ec5494cef2cec3a015a6b65fb29c83a9b0', 'b87a2fad12d87d9b007218cd8d716277c7c77867'),
+    ('G3563', '4'): ('2d71df151146fe5682c14d9920dc67da592a88e2', 'b8091b945b3862a48d818978b1dd5145742e0854'),
+    ('G4151', '6'): ('d521d454593a1fabd3d923c99cf6381c99c5560b', '974873a55f74b49a2d0ff19ccd2d07c4ec11caa6'),
+    ('G4404', '2'): ('e448c82bfc04c8a0228d2c0176a87afdf5fb29fe', '60c302ece72ebb4f11403c2a8488778a252ff99d'),
+    ('G4405', '4'): ('c22abff0ba4793d3d6fcfe0a2f963f3fb519db69', '6068642b82c79f258f7c78d76338e615d15e506b'),
+    ('G4406', '4'): ('8dfe102d8953079d85854606e3043fc3898c8753', 'cf786fa387eb11c8de6a2db2a88469a4de24e299'),
+    ('G4407', '2'): ('4626383522bf63c5b113a9167bb6e8de7c8e6e22', 'bbc22636e794accf2d8dea1277afc47e194db2ba'),
+    ('G5567', '4'): ('4e1c6bd2c6e67fc3b0c8dd141109c44c8bdae240', 'af90251400d83324d90d78225a15c3c224e760f9'),
+}
+
+
+# a beszúrás belsejében is tapadó írások: (strong, sorszam) -> ((tapadt, szóközös), …)
+TAPADT_ALAK = {('G4404', '2'): (('πρωισκοτίας', 'πρωι σκοτίας'), ("πρωιβ'", "πρωι β'"), ('πρωιMat', 'πρωι Mat'), ('πρωιMar', 'πρωι Mar'), ('πρωιἕως', 'πρωι ἕως'))}
+
+
+def tapadt_szoveg(alap, beszurasok, tapadas=()):
+    """A fordítás forrása: a szakasz kiinduló szövege és csak a beszúrás, szóköz nélkül. None, ha nem áll elő. `beszurasok`: a szakasz
+    élő `beszuras` cseréi [(regi, uj)]; `tapadas`: a szakasz `TAPADT_ALAK` párjai."""
+    if len(beszurasok) != 1:
+        return None
+    regi, uj = beszurasok[0]
+    if alap.count(regi) != 1 or not uj.startswith(regi + ' '):
+        return None
+    alak = uj[len(regi) + 1:]
+    for tapadt, jo in tapadas:
+        if alak.count(jo) != 1:
+            return None
+        alak = alak.replace(jo, tapadt)
+    return alap.replace(regi, regi + alak)
+
+
+def potlas_baj(strong, sorszam, regi, uj, mai_hash, tapadt_hash, magyar_szokoz):
+    """A Thayer-fordítás `forras_hash_potlas` sorának hibája, vagy None. `mai_hash`: a szakasz mai SHA-1-e; `tapadt_hash`: a
+    `tapadt_szoveg` szerinti; `magyar_szokoz`: a magyar pár élő szóköz-cseréinek száma."""
+    par = FORRAS_HASH_POTLAS.get((strong, sorszam))
+    if par is None:
+        return 'nem a zárt lista 14 fordításának egyike'
+    if (regi, uj) != par:
+        return 'a régi vagy az új hash nem a zárt listáé'
+    if mai_hash != uj:
+        return 'az új hash nem a szakasz mai SHA-1-e'
+    if tapadt_hash != regi:
+        return 'a régi hash a szóköz visszacserélésével nem áll elő'
+    if magyar_szokoz != MAGYAR_SZOKOZ.get((strong, sorszam), 0):
+        return 'a magyar szövegben a beszúrás szóköze még hiányzik'
+    return None
+
 
 JEL = '[…]'
 _HEBER = re.compile('[\u05d0-\u05ea]')
@@ -265,6 +348,47 @@ def _beszuras(k, regi, uj, tanuk):
     return None
 
 
+NYERS_LEXIKON = 'konkordancia/lexikonok_nyers/Thayer.lexicon'
+# a „()” -> „([…])” csere könyvei: a cella könyvneve -> a nyers lexikoné. Kapitányi döntés, 2026-12-25: csak a Jóel 2:28–32 helyei;
+# a többi üres zárójel név szerint nyitva (naplok/BEOLVASZTAS/thayer/ures_zarojel_nyitott.tsv).
+URES_KONYV = {'Joe': 'Joe', 'Jóel': 'Joe'}
+_URES_RX = re.compile(r'(Joe|Jóel) (2:(?:28|29|3[0-2]))((?:-[^\W\d_]+| nyomán)? )\(\)')
+_NYERS = {}
+
+
+def nyers_szocikk(gyoker, strong):
+    """A nyers `Thayer.lexicon` szócikke a formázó címkék nélkül; ami más „<” jel mögött áll, bent marad. None, ha nem olvasható."""
+    ut = os.path.join(gyoker, *NYERS_LEXIKON.split('/'))
+    if ut not in _NYERS:
+        _NYERS[ut] = {}
+        if os.path.isfile(ut):
+            kapcsolat = sqlite3.connect('file:%s?mode=ro' % ut.replace(os.sep, '/').replace('?', '%3f').replace('#', '%23'), uri=True)
+            try:
+                _NYERS[ut] = {'G%04d' % int(t[1:]): re.sub(r'</?[a-z][^<>]*>', '', d)
+                              for t, d in kapcsolat.execute('SELECT Topic, Definition FROM Lexicon') if re.fullmatch(r'G\d+', t)}
+            except sqlite3.DatabaseError:
+                pass
+            finally:
+                kapcsolat.close()
+    return _NYERS[ut].get(strong)
+
+
+def _ures_zarojel(k, regi, uj, tanuk, nyers):
+    """A teljesen üres „()” „([…])”-re írásának hibája, vagy None. `nyers`: a szócikk nyers szövege."""
+    m = _URES_RX.fullmatch(regi)
+    if not m or uj != regi[:-2] + '(' + JEL + ')':
+        return 'csak a „Jóel 2:28–32 ()” üres zárójelébe írhat „[…]” jelet, a zárójel és minden más megmarad'
+    hely = '%s %s' % (URES_KONYV[m[1]], m[2])
+    if nyers is None:
+        return 'a nyers lexikon szócikke nem olvasható'
+    zarojelek = re.findall(re.escape(hely) + r'(?!\d)\s*\(([^()]*)\)', nyers)
+    if not zarojelek or any(zarojelek):
+        return 'a nyers lexikonban a hely (%s) zárójele nem üres, vagy nincs meg' % hely
+    if not any(nev == 'THAYER' and tanu == k['strong'] and hely + ' ()' in idezet for nev, tanu, idezet in tanuk):
+        return 'nincs megnézett tanúja: a szócikk Thayer-szövege a „%s ()” hellyel' % hely
+    return None
+
+
 def _kiesesjel(k, regi, uj, tanuk, cella, vers_strongok):
     if uj.count(JEL) <= regi.count(JEL) or re.sub(r'\s', '', uj.replace(JEL, '')) != re.sub(r'\s', '', regi.replace(JEL, '')) \
             or not ATEMELT.csak_jelet_ir(regi, uj):
@@ -290,10 +414,10 @@ _SZABALYOK = {'arva_jel': _arva_jel, 'zarojel': _zarojel, 'szorend': _szorend, '
               'ketseges_nev': _ketseges_nev, 'beszuras': _beszuras, 'kiesesjel': _kiesesjel, 'sofista': _sofista}
 
 
-def tartalom_baj(osztaly, tabla, kulcs, ok, regi, uj, tanuk, cella='', vers_strongok=lambda hely: ()):
+def tartalom_baj(osztaly, tabla, kulcs, ok, regi, uj, tanuk, cella='', vers_strongok=lambda hely: (), nyers=lambda strong: None):
     """Az osztály tartalmi szabályának hibája vagy None. `kulcs`: a kulcs mezői; `tanuk`: [(név, hely, idézet)], a sor
     megtalált tételei. A `kiesesjel` vers-tanújához: `cella` a cella mai szövege, `vers_strongok(hely)` a vers
-    Strong-számai."""
+    Strong-számai. Az `ures_zarojel` okhoz: `nyers(strong)` a nyers lexikon szócikke."""
     if osztaly not in _SZABALYOK:
         return 'ismeretlen osztály: %s' % osztaly[:40]
     if OK_OSZTALY.get(ok) != osztaly:
@@ -303,7 +427,8 @@ def tartalom_baj(osztaly, tabla, kulcs, ok, regi, uj, tanuk, cella='', vers_stro
     if not re.fullmatch(r'G\d{4}', kulcs.get('strong', '')):
         return 'a kulcsban nincs Strong-szám'
     tobbi = (cella, vers_strongok) if osztaly == 'kiesesjel' else ()
-    baj = _SZABALYOK[osztaly](kulcs, regi, uj, tanuk, *tobbi)
+    baj = _ures_zarojel(kulcs, regi, uj, tanuk, nyers(kulcs['strong'])) if ok == 'ures_zarojel' else \
+        _SZABALYOK[osztaly](kulcs, regi, uj, tanuk, *tobbi)
     return baj and '`%s`: %s' % (osztaly, baj)
 
 

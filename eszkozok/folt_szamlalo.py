@@ -511,6 +511,11 @@ def ok_thayer_zarojel_szetes(gy):
 SZORA_RX = re.compile(r'(Septuaginta|LXX)(?![^.;)]*(?:használ|adja|visszaad))[^.;]{0,80}? szóra[;,.]')
 
 
+# Név szerinti kivétel (kapitányi döntés, 2026-12-25): a vak ítélet a régi alakot tartotta jobbnak, és a mondat folytatása is
+# „szóra” („… és a עֲרָפֶל szóra”). A minta nem lazul.
+SZORA_KIVETEL = {('G1105', 'sz2'): 'vak ítélet: a „Septuaginta is a עָנָן szóra” jobb, mint a „fordítására használja”'}
+
+
 def ok_thayer_szora(gy):
     """Jelöltminta: Thayer Septuaginta-megfelelésben „for” → „szóra”, ige nélkül (a D19-ben javított G1941 sz2
     szerkezete). Nem számít a teljes mondat, amelyben ige áll (`SZORA_RX`, B-jegyzet 1.).
@@ -519,7 +524,8 @@ def ok_thayer_szora(gy):
     mondatszerkezet szerint kell ellenőrizni.
     """
     rx = SZORA_RX
-    return ['%s %s: %s' % (k[0], k[1], m.group(0)[-40:]) for k, hu in thayer_hu(gy).items() for m in rx.finditer(hu)]
+    return ['%s %s: %s' % (k[0], k[1], m.group(0)[-40:]) for k, hu in thayer_hu(gy).items() for m in rx.finditer(hu)
+            if k not in SZORA_KIVETEL]
 
 
 def ok_thayer_idezojel_angol(gy):
