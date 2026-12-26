@@ -1,4 +1,4 @@
-# proveniencia: scope=kieses_igazolt.tsv nem írt sorai | forras=kieses_csere.py | alap=8d6ac090e6f89f12a02f98129520e83c75c51026 | ts=2026-12-25
+# proveniencia: scope=kieses_igazolt.tsv nem írt sorai | forras=kieses_csere.py | alap=381f9bd0ed737e5357fd5f78556c2fb06d1675e3 | ts=2026-12-26
 nyelv	iras	strong	tabla	kulcs	elofordulas	regi	hianyzo_szo	allapot	ok
 angol	arab	H1830	adat/bdb_szakaszok.tsv	strong=H1830|sorszam=2	1	 ;	دَمَعَ دَمِعَ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
 angol	arab	H1975	adat/bdb_szakaszok.tsv	strong=H1975|sorszam=2	2	 ,	اَلْ	nyitva	a cella írásjelei nem illeszkednek a Sefariára
@@ -77,9 +77,7 @@ magyar	arab	H5584	adat/forditasok.tsv	szotar=BDB|strong=H5584|entry_id=H5584|jel
 magyar	arab	H5739	adat/forditasok.tsv	szotar=BDB|strong=H5739|entry_id=H5739|jelentes_szam=sz2|mezo=forditas_hu	1	()	غدر	nyitva	nincs azonos írásjelsorú és szomszédú angol pár
 magyar	arab	H5774	adat/forditasok.tsv	szotar=BDB|strong=H5774|entry_id=H5774|jelentes_szam=sz2|mezo=forditas_hu	2	 ,	عيف عَافَ	nyitva	nincs azonos írásjelsorú és szomszédú angol pár
 magyar	arab	H5804	adat/forditasok.tsv	szotar=BDB|strong=H5804|entry_id=H5804|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	غَزَّة	nyitva	régi próba nem_merheto: a cellában „varos mai” és „ghazze razze” között nincs idegen írású szó és „[…]” sem; a Sefaria-találatok eltérő ítéletet adnak
-magyar	arab	H6808	adat/forditasok.tsv	szotar=BDB|strong=H6808|entry_id=H6808|jelentes_szam=sz2|mezo=forditas_hu	1	 )	صَغَا و ى	nyitva	nyitva az átadó szerint
-magyar	arab	H6808	adat/forditasok.tsv	szotar=BDB|strong=H6808|entry_id=H6808|jelentes_szam=sz2|mezo=forditas_hu	1	(, )	صَغَا و ى	nyitva	nyitva az átadó szerint
-magyar	arab	H6808	adat/forditasok.tsv	szotar=BDB|strong=H6808|entry_id=H6808|jelentes_szam=sz2|mezo=forditas_hu	2	 )	صَغَا و ى	nyitva	nyitva az átadó szerint
+magyar	arab	H6808	adat/forditasok.tsv	szotar=BDB|strong=H6808|entry_id=H6808|jelentes_szam=sz2|mezo=forditas_hu	2	 )	صَغَا و ى	nyitva	a vak mintában hibásnak ítélt valódi sor (K1002: nem)
 magyar	arab	H7264	adat/forditasok.tsv	szotar=BDB|strong=H7264|entry_id=H7264|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	رجز	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
 magyar	arab	H7462	adat/forditasok.tsv	szotar=BDB|strong=H7462|entry_id=H7462|jelentes_szam=teljes|mezo=forditas_hu	2	 ,	أُرْعُوَّةٌ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára
 magyar	arab	H7493	adat/forditasok.tsv	szotar=BDB|strong=H7493|entry_id=H7493|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	رَعِشَ رَعَشَ	nyitva	az angol pár nyitva: a cella írásjelei nem illeszkednek a Sefariára

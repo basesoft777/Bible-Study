@@ -1,10 +1,10 @@
-# proveniencia: scope=adat/bdb_szakaszok.tsv, a kitöltött belso_fejek mezők | forras=belso_fejek.py + adat/bdb_szakaszok.tsv@14ccba6526d4 | ts=2026-12-24
+# proveniencia: scope=adat/bdb_szakaszok.tsv, a kitöltött belso_fejek mezők | forras=belso_fejek.py + adat/bdb_szakaszok.tsv@dfeb12717520 | ts=2026-12-26
 kulcs	fejek	belso_fejek	a_jelere_mutat	a_jel_egyszer_all	jel_valtozas	eltolodas	cella_hash	belso_fejek_hash
 strong=H0530|sorszam=3	2	102|2.|-/2/-;176|3.|-/3/-	igen	igen	0	0	5d5dbab88701e197671e46841817af7210f0772c	6798ed55bf279f4bcbe28dbb67e4377b6fd110c6
 strong=H0530|sorszam=4	1	529|b.|-/3/b	igen	igen	1	0	41f1d432a83114a35e2d2d81b3a8b5002aebdc9c	0a943991042793cb04234ff45978ef2f7d46980f
 strong=H0539|sorszam=8	2	321|Niph`al|Niph'al/-/-;551|1.|Niph'al/1/-	igen	igen	2	0	42ce0aab66bb660caaec42c983d2b9875a8e655a	b2c97f646cb5e87c5e941569fd3946599f4f0575
 strong=H0539|sorszam=10	3	347|4.|Niph'al/4/-;503|5.|Niph'al/5/-;1031|Hiph`il|Hiph'il/-/-	igen	igen	0	0	11ed68cd487605993216f28f646d86a0d6246cc7	264f2b0a5e51668ecbf8a5ffcdac8d4f8d395292
-strong=H0549|sorszam=3	1	175|2.|-/2/-	igen	igen	0	0	f485224a05d53bc6c903b790f3927bafb1f3bd19	7c3201ee65e7fe818028c3de769c0fd461b64334
+strong=H0549|sorszam=3	1	175|2.|-/2/-	igen	igen	0	0	02183c5e26157b52535f9e836734a790d9dc4af6	7c3201ee65e7fe818028c3de769c0fd461b64334
 strong=H0559|sorszam=2	2	369|Qal|Qal/-/-;1324|1Say|Qal/1/-	igen	igen	5	0	7d398545e8f4cc58b0a7cc3f92623f8d8c97001d	fd6436f91d76fab6cd6c4c2b885aa00c8ead357a
 strong=H0713|sorszam=5	1	39|c.|-/1/c	igen	igen	0	0	185df18bc93b195a8336f226af55f8d78b90a312	92d71633d67cf285f0dea2b9f1b3abee37d60823
 strong=H0977|sorszam=19	1	167|Niph`al|Niph'al/-/-	igen	igen	0	0	15eecb54d0fd984190bca07daf6af80bdfb764ca	dde944864848883c4b2bea0ee3b20a03b1b3776e
@@ -17,7 +17,7 @@ strong=H2232|sorszam=24	1	133|2.|Hiph'il/2/-	igen	nem	0	0	8f6f5ff6efbe2f5baeeaa8
 strong=H2351|sorszam=5	2	314|c.|-/1/c;415|d.|-/1/d	igen	igen	0	0	f4a5c8087ac5b74f09d6d916791091a45cba84b1	760cc95c564c6519c941a04b8efadcf2b25b575a
 strong=H2351|sorszam=6	2	618|e.|-/1/e;676|f.|-/1/f	igen	nem	0	0	0fe623cdfe60d2fa6f23d4cba14abbdfe8d0f850	a59001d76c90d2216ca0a6266da757a757917d80
 strong=H2498|sorszam=6	1	172|3.|Qal/3/-	igen	igen	0	0	87aae3bc5ae94b5b4c1311619a0f39797bd9b74f	8e50a4aaa4005001ac454dac6228ca31781d45ab
-strong=H3051|sorszam=16	1	232|Hithpe`el|Hithpe'el/-/-	igen	igen	0	0	e596fbfac00dd4fafdbd9162c6d60bef3ea38ef1	ae65532270575e86236d60f47c45bc73c03ab70f
+strong=H3051|sorszam=16	1	235|Hithpe`el|Hithpe'el/-/-	igen	igen	0	0	b19f951a8b239d0172f8e020a121323bc61db9e4	74ef29260177bcdfb9f558fea31cd6c04d3dbaa4
 strong=H3452|sorszam=3	1	421|b.|-/-/b	igen	igen	1	0	644b50759d723409733c2c8209922d1e7d6ce213	82f8bea2b0ec3f1b44899ee69014c595610efb10
 strong=H3607|sorszam=5	1	200|3.|Qal/3/-	igen	igen	2	0	95dbeda6291c7d8c883032916141257a06f4ba1f	769442ed21c557f544a83b4ae5213129030a02b9
 strong=H3669|sorszam=5	1	13|a.|-/2/a	igen	igen	0	0	dc3daac4f9c60da2a81fdf1f56e09bd0491f8b7a	7546aab003fccea0a739145fe9352efc01355a02

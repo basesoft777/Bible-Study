@@ -1,4 +1,4 @@
-# proveniencia: scope=a teljes BDB, 8090 szócikk | forras=osszevet.py + adat/bdb_vers_jelentes.tsv@44c02de096bf, adat/bdb_szakaszok.tsv@14ccba6526d4, adat/bdb_szakasz_hu.tsv@d1e5b1888e49, adat/forditasok.tsv@44dc0f16174e, konkordancia/Karoli_versmegfeleltetes.tsv@f6f93dbc8232 | ts=2026-12-24
+# proveniencia: scope=a teljes BDB, 8090 szócikk | forras=osszevet.py + adat/bdb_vers_jelentes.tsv@0129e4679c8e, adat/bdb_szakaszok.tsv@8ada515d0081, adat/bdb_szakasz_hu.tsv@1e509b77cb29, adat/forditasok.tsv@65893c40c63e, konkordancia/Karoli_versmegfeleltetes.tsv@f6f93dbc8232 | ts=2026-12-26
 strong	szam	karoli_par	tahot_a_szamon	tahot_a_paron	kornyezet
 H0446	1Krón 6:19	6:34	nem	nem	7:18). d. egy kéhátita 1Krón 6:27 (héber számozás: 6:12) = אֱלִיאֵל v.6:19 vö. אֱלִיהוּ‎ 1Sám 1:1. e. egy gádita 1Krón 1
 H0447	1Krón 6:12	6:27	nem	nem	a kóhátiták egy vezére 1Krón 6:34 (héber számozás: 6:19) = אֱלִיאָב v.6:12 vö. אֱלִיהוּ‎ 1Sám 1:1. nőnemű egy lévita 2Kr
@@ -28,7 +28,7 @@ H3100	1Krón 6:13	6:28	nem	igen	zülötte 1Sám 8:2, 1Krón 6:33 (héber számoz
 H3162	1Krón 12:38	12:37	nem	nem	ok az egységért, azaz szívem kész lesz eggyé válni a tietekkel (vö. v.12:38 לב אחד). 2 másutt mindig tárgyesetben határo
 H3318	2Kir 12:12	12:11	igen	igen	ir 12:12 (héber számozás: 12:13) (abszolút használatban, vö. Hiphil v.12:12); a nyílnak az íjból való gyors kirepülésérő
 H3643	2Sám 19:41	19:40	nem	igen	7 (héber számozás: 19:38); 19:38 (héber számozás: 19:39) = כִּמְהָן v.19:41; ᵐ5 mindenütt Ξιμααμ, ᵐ5^L Αχιμααμ. 2 itt: h
-H3701	2Kir 12:7	12:6	igen	nem	; Zak 13:9; Péld 2:4; 17:3; 27:21; Mal 3:3 (a versben kétszer); Zsolt 12:7; 66:10; Ézs 48:10; הָגוֺ סִיגים מִכּ׳ Péld 25
+H3701	2Kir 12:17	12:16	nem	igen	רוֺ‎ 3Móz 25:50 eladásának ára; ׳כ אָשָׁם‎ 2Kir 12:16 (héber számozás: 12:17) vétekpénz, ׳כ חַטָּאוֺת v.12:17 bűnpénz, ׳כ
 H4378	2Kir 12:8	12:7	nem	igen	ir 12:5 (héber számozás: 12:6); többes szám suffixummal מַכָּרֵיכֶם v.12:8. II. נכר (a követk. √-je, lehetséges, hogy = 
 H4694	2Krón 14:10	14:11	nem	nem	héber számozás: 14:5) megerősített városok, így (הַ)מְצוּרוֺת עָרַי v.14:10; 2Krón 11:23; 12:4; 21:3.
 H4762	1Krón 12:35	12:34	nem	nem	donnév, hímnemű a nemzetségtáblázatban) 1Krón 2:42; 4:21. — vö. 2Makk 12:35 (Μαρισα), 1Makk 5:66 (olv. Μαρισα a Σαμαρια 

@@ -128,6 +128,8 @@ python "$W/jel_csere.py" --gyoker "$FA" --tablak --alap "$ALAP_COMMIT"
 # a kapu a meresi naplot es (G0-nal) a kovetett fajlt a masolatban keresi
 if [ "$W" != "$FA/$REL" ]; then mkdir -p "$FA/$REL"; cp -a "$W/." "$FA/$REL/"; fi
 folt "$FA" alaki_tablak
+# a „1. ׳שׁ” → „1. שׁ׳” csere utan is felismert 1. jelentes (H8206; teszt: test_javitasok_szama_a_teljes_tablan)
+folt "$FA" egyes_jel
 ment "$FA" "rovidites_jel mintak es iteletek"
 python "$W/jel_csere.py" --gyoker "$FA" --alap "$ALAP_COMMIT" | tee "$M/jel_csere.log"
 lep 5b. roviditojelek: beiras

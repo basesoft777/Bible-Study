@@ -11,7 +11,7 @@ index f20b03158..bc7faefc8 100644
 +# DT-F241kibdca: a kiesett arab, szír vagy etióp szó helyére „[…]” egyetlen tanúval (Sefaria) csak a zárt lista sorain mehet be.
 +# A listát a `naplok/BEOLVASZTAS/bdb_jel/kieses_csere.py` írja (a lenyomatát kiírja); eltérő tartalom megállítja a futást.
 +KIESES_LISTA_UT = 'naplok/BEOLVASZTAS/bdb_jel/csere/kieses_egytanu.tsv'
-+KIESES_LISTA_SHA1 = 'f60f32d28f2c606275be3754233e52d6d9051cbb'
++KIESES_LISTA_SHA1 = 'bf32e1ede21d96cad98275491c211d2295cf6ca4'
 +KIESES_OSZLOPOK = ('tabla', 'kulcs', 'elofordulas', 'cella_hash', 'sefaria_fajl')
 +KIESES_MEZOK = (('adat/bdb_szakaszok.tsv', 'szoveg'), ('adat/forditasok.tsv', 'forditas_hu'))
 +_KIESES_HELY_RX = re.compile(r'elofordulas=(\d+/\d+) \| cella_sha1=([0-9a-f]{40})')

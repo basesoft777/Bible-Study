@@ -1,0 +1,82 @@
+diff --git a/eszkozok/beolvaszto/alaki_mintak.tsv b/eszkozok/beolvaszto/alaki_mintak.tsv
+--- a/eszkozok/beolvaszto/alaki_mintak.tsv
++++ b/eszkozok/beolvaszto/alaki_mintak.tsv
+@@ -4,3 +4,11 @@
+ # Sor nélkül a csoport nem írható be; bármely hibás vagy bukó sor az egész futást megállítja. A G0 helye nem csoportmintával,
+ # hanem soronkénti ítélettel megy be (`alaki_iteletek.tsv`). A fájl csak bővül: a rá hivatkozó naplósorok utómérése újraszámol.
+ szabaly	tabla	csoport	helyes	osszes	meres_naplo
++rovidites_jel	adat/bdb_szakaszok.tsv	G1	98	99	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++rovidites_jel	adat/forditasok.tsv	G1	108	108	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++rovidites_jel	adat/bdb_szakaszok.tsv	G2	54	54	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++rovidites_jel	adat/forditasok.tsv	G2	51	51	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++rovidites_jel	adat/bdb_szakaszok.tsv	G3	53	53	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++rovidites_jel	adat/forditasok.tsv	G3	54	54	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++rovidites_jel	adat/bdb_szakaszok.tsv	JAHVE	127	127	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++rovidites_jel	adat/forditasok.tsv	JAHVE	132	133	naplok/BEOLVASZTAS/bdb_jel/MERES.md
+diff --git a/eszkozok/beolvaszto/alaki_iteletek.tsv b/eszkozok/beolvaszto/alaki_iteletek.tsv
+--- a/eszkozok/beolvaszto/alaki_iteletek.tsv
++++ b/eszkozok/beolvaszto/alaki_iteletek.tsv
+@@ -2,3 +2,63 @@
+ # pontosan egy egyező sora van (tabla, kulcs, mezo, elofordulas, regi, uj), `itelet` = igazolt, és a `naplo` (a naplok/ alatti,
+ # git által követett fájl) létezik és tartalmazza a sort (a hét mező tabbal elválasztva, egy sorban). Az `elofordulas` a csere-soré (k/n). Csak bővül.
+ tabla	kulcs	mezo	elofordulas	regi	uj	itelet	naplo
++adat/bdb_szakaszok.tsv	strong=H1105|sorszam=4	szoveg	1/1	אתבֿ ׳	את־ב׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/bdb_szakaszok.tsv	strong=H1242|sorszam=8	szoveg	1/1	עַדבּֿ ׳	עַד־בּ׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/bdb_szakaszok.tsv	strong=H2574|sorszam=2	szoveg	1/1	וְאֶתחֿ ׳	וְאֶת־ח׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/bdb_szakaszok.tsv	strong=H2719|sorszam=8	szoveg	1/1	לפיחֿ ׳	לפי־ח׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/bdb_szakaszok.tsv	strong=H2719|sorszam=8	szoveg	2/2	לפיחֿ ׳	לפי־ח׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/bdb_szakaszok.tsv	strong=H2719|sorszam=8	szoveg	3/3	לפיחֿ ׳	לפי־ח׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/bdb_szakaszok.tsv	strong=H3027|sorszam=8	szoveg	1/1	יַדיֿ ׳	יַד־י׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/bdb_szakaszok.tsv	strong=H3053|sorszam=2	szoveg	1/1	עַליֿ ׳	עַל־י׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/bdb_szakaszok.tsv	strong=H3588|sorszam=22	szoveg	1/1	עליֿ ׳	על־י׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/bdb_szakaszok.tsv	strong=H3678|sorszam=7	szoveg	1/1	אֶתכֿ ׳	אֶת־כ׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/bdb_szakaszok.tsv	strong=H3678|sorszam=7	szoveg	1/2	עלכֿ ׳	על־כ׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/bdb_szakaszok.tsv	strong=H3966|sorszam=6	szoveg	1/1	עַדמֿ ׳	עַד־מ׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/bdb_szakaszok.tsv	strong=H5216|sorszam=3	szoveg	1/1	הֱיוֺתנֿ ׳	הֱיוֺת־נ׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/bdb_szakaszok.tsv	strong=H5704|sorszam=6	szoveg	1/1	אֶליֿ ׳	אֶל־י׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/bdb_szakaszok.tsv	strong=H6083|sorszam=17	szoveg	1/1	עַלעֿ ׳	עַל־ע׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/bdb_szakaszok.tsv	strong=H6419|sorszam=7	szoveg	1/1	אֶליֿ ׳	אֶל־י׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/bdb_szakaszok.tsv	strong=H6440|sorszam=8	szoveg	1/1	אֶתפֿ ׳	אֶת־פ׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/bdb_szakaszok.tsv	strong=H6440|sorszam=72	szoveg	1/1	עלפֿ ׳	על־פ׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/bdb_szakaszok.tsv	strong=H6605|sorszam=4	szoveg	1/1	לאֹפֿ ׳	לאֹ־פ׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/bdb_szakaszok.tsv	strong=H6677|sorszam=3	szoveg	1/1	עַלצֿ ׳	עַל־צ׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/bdb_szakaszok.tsv	strong=H6817|sorszam=12	szoveg	1/1	אֶליֿ ׳	אֶל־י׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/bdb_szakaszok.tsv	strong=H7218|sorszam=19	szoveg	1/1	אֶתרֿ ׳	אֶת־ר׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/bdb_szakaszok.tsv	strong=H7272|sorszam=11	szoveg	1/1	אֶתרֿ ׳	אֶת־ר׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/bdb_szakaszok.tsv	strong=H7272|sorszam=11	szoveg	2/2	אֶתרֿ ׳	אֶת־ר׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/bdb_szakaszok.tsv	strong=H7725|sorszam=24	szoveg	1/1	אַףיֿ ׳	אַף־י׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/bdb_szakaszok.tsv	strong=H7725|sorszam=55	szoveg	1/1	אֶליֿ ׳	אֶל־י׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/bdb_szakaszok.tsv	strong=H8605|sorszam=7	szoveg	1/1	אֶלתֿ ׳	אֶל־ת׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H3678|entry_id=H3678|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	אֶתכֿ ׳	אֶת־כ׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H3678|entry_id=H3678|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/2	עלכֿ ׳	על־כ׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H3588|entry_id=H3588|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	עליֿ ׳	על־י׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H6440|entry_id=H6440|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	אֶתפֿ ׳	אֶת־פ׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H6440|entry_id=H6440|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	עלפֿ ׳	על־פ׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H3027|entry_id=H3027|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	יַדיֿ ׳	יַד־י׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H5704|entry_id=H5704|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	אֶליֿ ׳	אֶל־י׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H7725|entry_id=H7725|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	אַףיֿ ׳	אַף־י׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H7725|entry_id=H7725|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	אֶליֿ ׳	אֶל־י׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H7218|entry_id=H7218|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	אֶתרֿ ׳	אֶת־ר׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H2719|entry_id=H2719|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	לפיחֿ ׳	לפי־ח׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H2719|entry_id=H2719|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2/2	לפיחֿ ׳	לפי־ח׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H2719|entry_id=H2719|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	3/3	לפיחֿ ׳	לפי־ח׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H3966|entry_id=H3966|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	עַדמֿ ׳	עַד־מ׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H7272|entry_id=H7272|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	אֶתרֿ ׳	אֶת־ר׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H7272|entry_id=H7272|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2/2	אֶתרֿ ׳	אֶת־ר׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H1242|entry_id=H1242|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	עַדבּֿ ׳	עַד־בּ׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H6605|entry_id=H6605|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	לאֹפֿ ׳	לאֹ־פ׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H6083|entry_id=H6083|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	עַלעֿ ׳	עַל־ע׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H6419|entry_id=H6419|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	אֶליֿ ׳	אֶל־י׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H8605|entry_id=H8605|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	אֶלתֿ ׳	אֶל־ת׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H6817|entry_id=H6817|jelentes_szam=sz12|mezo=forditas_hu	forditas_hu	1/1	אֶליֿ ׳	אֶל־י׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H5216|entry_id=H5216|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	הֱיוֺתנֿ ׳	הֱיוֺת־נ׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H6677|entry_id=H6677|jelentes_szam=sz3|mezo=forditas_hu	forditas_hu	1/1	עַלצֿ ׳	עַל־צ׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H3588|entry_id=H3588|jelentes_szam=sz22|mezo=forditas_hu	forditas_hu	1/1	עליֿ ׳	על־י׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H3027|entry_id=H3027|jelentes_szam=sz8|mezo=forditas_hu	forditas_hu	1/1	יַדיֿ ׳	יַד־י׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H7725|entry_id=H7725|jelentes_szam=sz24|mezo=forditas_hu	forditas_hu	1/1	אַףיֿ ׳	אַף־י׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H7725|entry_id=H7725|jelentes_szam=sz55|mezo=forditas_hu	forditas_hu	1/1	אֶליֿ ׳	אֶל־י׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H7218|entry_id=H7218|jelentes_szam=sz19|mezo=forditas_hu	forditas_hu	1/1	אֶתרֿ ׳	אֶת־ר׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H1242|entry_id=H1242|jelentes_szam=sz8|mezo=forditas_hu	forditas_hu	1/1	עַדבּֿ ׳	עַד־בּ׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H2574|entry_id=H2574|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	וְאֶתחֿ ׳	וְאֶת־ח׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H1105|entry_id=H1105|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	1/1	אתבֿ ׳	את־ב׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
++adat/forditasok.tsv	szotar=BDB|strong=H3053|entry_id=H3053|jelentes_szam=sz2|mezo=forditas_hu	forditas_hu	1/1	עַליֿ ׳	עַל־י׳ 	igazolt	naplok/BEOLVASZTAS/bdb_jel/MERES.md
