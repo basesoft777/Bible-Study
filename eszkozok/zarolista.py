@@ -991,7 +991,11 @@ def negy_belso(gyoker, lanc):
     """Belső mód a próbamásolat saját eszközeivel: a négy szám és a minőségőr külön ítélettel (a `--negy-szam` egy kódot ad)."""
     sys.path.insert(0, ut(gyoker, 'eszkozok/azonossag'))
     import teszt_azonossag as T
-    jo, sorok = T.naplo.negy_szam(gyoker, lanc, lambda f: T.mero(gyoker, f), None, None, T.alap_mero)
+    sm = getattr(T, 'sormero', None)      # a gyűjtőágon még nincs sormero.py
+    if sm and sm.illik(gyoker, lanc):     # sorművelet-láncok (lxx, lxx_hid, karoli_kh), mint a `teszt_azonossag.negy_szam`-ban
+        jo, sorok = sm.negy_szam(gyoker, lanc)
+    else:
+        jo, sorok = T.naplo.negy_szam(gyoker, lanc, lambda f: T.mero(gyoker, f), None, None, T.alap_mero)
     print('\n'.join(sorok))
     print('NÉGY SZÁM: %s' % ('OK' if jo else 'SÉRÜL'), flush=True)
     m_jo, uzenet = T.minosegor(lanc, gyoker)
