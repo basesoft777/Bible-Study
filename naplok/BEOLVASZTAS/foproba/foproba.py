@@ -268,6 +268,12 @@ class Futas:
     def terkep(self):
         self.py('terkep', 'eszkozok/lapgen_terkep.py', '--ir')
 
+    def atvesz(self, commit, ut):
+        """Egy fájl átvétele egy rögzített commitból, ha a fában még nincs."""
+        if not os.path.exists(os.path.join(GY, ut)):
+            self.git('checkout', commit, '--', ut)
+            print('  átvéve: %s %s' % (commit, ut))
+
     def kieg(self, szal, *utak):
         """A szál minőségőr-kiegészítő naplói: a tartalmuk csak az adattal együtt, új sorként számít (FUTOLAP 2. pont)."""
         fej = next(r['fej'] for r in tsv(itt('bemenetek.tsv')) if r['szal'] == szal)
@@ -394,6 +400,7 @@ class Futas:
         self.var(ki, r'jeloltek: csere 89, új 54, törölt 5; okok: 2; árva: 74; blokk: csere 504, törölt 23; hiba: 0', 'a Károli-háló')
         ki = self.py('beir_1355', K + '/beir_1355.py', '--ir')
         self.var(ki, '(?m)^' + re.escape(self.b['pr1355']) + '$', 'a #1355 sorai')
+        self.atvesz('8efb1a9b5', 'dontesek/uj/f241-ki16-7-adat.md')            # DT-F241ksa–ksj (#1355)
         self.commit('F241-KI16.7: a kizárási indokok: a Károli-háló 89 + 54 sora és a #1355 átvitele')
         self.kod('elotte')          # egyetlen tesztfolt: az új mondat várt szövege
         self.bdb_tablak('adatok')
@@ -426,6 +433,7 @@ class Futas:
         self.git('checkout', '--', P)
         ki = self.py('beir_proza', REL + '/beir_proza.py', '--ir', '--ts', self.ts)
         self.var(ki, r'mondat: 18, forrássor: 15, új bekezdés: 3, névtábla: 3, hiba: 0', 'a próza cseréi')
+        self.atvesz('6df296884', 'dontesek/uj/f241-ki16-8-proza.md')           # DT-F241kpa (#1349)
         self.commit('F241-KI16.8: a jóváhagyott 18 mondat, a forrássorok és a két napló-bekezdés a két cikkben')
         # az újraolvasott állítások: az ítélő (Opus, a próza gazdája) az azonosítókat a foproba/proza_elfogad.txt-be írja
         kod, ki, _ = self.py('zaras_allapot', P + '/zaras.py', *(['--elfogad', itt('proza_elfogad.txt')] if os.path.exists(itt('proza_elfogad.txt')) else []), ki=True)

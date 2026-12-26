@@ -14,8 +14,8 @@ b	vers_jelentes	eszkozok/thayer_jelolt/vers_jelentes.py --ellenoriz	igen	-
 b	kapu_versszam	naplok/BEOLVASZTAS/thayer/kapu_versszam.py --alap {b_adat}	igen	-
 b	forras_javit	eszkozok/thayer_jelolt/forras_javit.py --ellenoriz	igen	-
 b	kivett_javitosorok	naplok/BEOLVASZTAS/thayer/kivett_javitosorok.py --alap {alap}	igen	hiányzik:? 0\b
-c	negy.bdb_igehely	naplok/BEOLVASZTAS/foproba/negy.py bdb_igehely	nem	NÉGY SZÁM bdb_igehely:
-c	olvaso	naplok/BEOLVASZTAS/bdb_igehely/osszevet_ki235.py --alap {alap} --ki {ki}	igen	romlott hely: 0\b
+c	negy.bdb_igehely	naplok/BEOLVASZTAS/foproba/negy.py bdb_igehely	nem	angol 6052/6067.*magyar 6053/6067.*1050/1057.*8674/8854
+c	olvaso	naplok/BEOLVASZTAS/bdb_igehely/osszevet_ki235.py --alap {alap} --ki {ki}	igen	romló hely: en 0, hu 0\); besorolás nélkül: 0
 c	olvaso_bdb	naplok/BEOLVASZTAS/foproba/olvaso_bdb.py c --elotte {elotte}	igen	új: 0; megjelenítési hiba: 0
 jel	negy.ki23_7	naplok/BEOLVASZTAS/foproba/negy.py ki23_7	igen	NÉGY SZÁM ki23_7: OK;.*2/2
 jel	negy.ki23_7h	naplok/BEOLVASZTAS/foproba/negy.py ki23_7h	nem	1/1.*1/1.*0/0.*0/1

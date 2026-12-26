@@ -47,7 +47,22 @@ python eszkozok/gepsor.py futtat --fej-kotes-nelkul --leiras "F241 foproba: <L>"
 - **Bukásnál** a következő lépés nem indítható. Kódhiba: vissza, egy javítás, újrafutás; második megállásnál a szerkesztő dönt. Hibás listasor: név szerint kimarad; hash-t átírni tilos.
 
 ## 4. A lépések
-LEPES_TABLA
+| Lépés | Bemenet (rögzített fej) | Beírás | Várt csereszám (elutasított: 0) | Utómérés, visszajátszás | Négy szám, a várt eredmény | Olvasói összevetés |
+|---|---|---|---|---|---|---|
+| `elo` | gyűjtőág `99f624faf`; foltsor-ág | adat nincs; két minőségőr-alap | – | – | – | – |
+| `a` | `cb1f5a418`, hat lista | `tobbi/proba_beiras.py --foltok-fent --ir` | LSJ 249, kiürítés 641, LXX 89, híd 2, kereszthivatkozás 13 732, versmegfeleltetés 436 törölt sor | 5 napló; a két sorműveleté `teszt_sornaplo.py` | 249/249; 641/641; 89/89; 2/2; 13 732/13 732 | romlott hely 0 |
+| `b` | `b72d64789`, 3414 sor | jegyzéksor; `beolvaszt.py --lanc thayer`; 11 adatfolt | 3414 csere, 2532 cella | `thayer` | 517/656; 3316/3316; 3238/3285; 3275/3414 | romlott hely 0 |
+| `c` | `381f9bd0e`, 10 057 sor | tiltólista; `--lanc bdb_igehely`; `hu_illeszt.py`; javítósorok; `bdb_vers_jelentes.py` | 10 057 csere, 7810 cella | `bdb_igehely`, `bdb_pr` | 6052/6067; 6053/6067; 1050/1057; 8674/8854 | saját: 0; beépített: 50 ismert jelzés, új 0 |
+| `jel` | `142d2655b`, négy lista | átváltás; címketábla; H6307; `ki23_7`, `ki23_7h`, `ki23_7j`, `ki23_7k`; `regi_hash.py` | 233 táblasor; 4 + 2 + 17 424 + 293 csere | 6 napló | 2/2 mind; 1/1 és 0/1; 8149/8190, 9178/9234, 12 668/13 345; 174/174, 119/119, 131/133 | JEL_OLV |
+| `adatok` | `4af5f7465` (**nem végleges**, 6. pont) | `--lanc ki16_7`; `beir_karoli_halo.py`; `beir_1355.py` | 47 csere, 22 cella; Károli-háló 89 + 54 − 5 sor; #1355: `beallitas.tsv` | `ki16_7` és a közös cellát író naplók | ADAT_NEGY | ADAT_OLV |
+| `jeloles` | `7b2d6000a` | `olvasott_frissit.py`; `folytatas_jelolt.py ujraszamol`; `regi_hash.py` | 710 jel; K1, K2, határkapu, öt szakasz rendben | **mind a 13 napló** | – | JELOLES_OLV |
+| `proza` | `f8d33a9df` | `beir_proza.py`; újraolvasás; `zaras.py --ir` | 18 mondat, 15 forrássor, 3 bekezdés, 3 névtáblasor | – | – | `teszt_resek.py` |
+
+**Mért idők** (VPS, eldobható klón, más futások mellett; másodperc):
+
+| Lépés | Beírás | Mérés | Minta | Rögzítés | Vak minta, sor |
+|---|---|---|---|---|---|
+IDO_TABLA
 
 ### Ami az egyes lépésekben más
 - **`elo`:** a minőségőr örökölt alapja, majd a szálak naplómappái és egy második alap, elfogadás nélkül (`MINOSEGOR.md` 3.). Adatot nem ír.
