@@ -49,25 +49,35 @@ python eszkozok/minoseg/minoseg.py rogzit \
 **Jóváhagyás módja:** az `elfogadas.tsv` `jovahagyta` mezője (név, nap) a kilenc `elo` sorban, commitolva. „-” mellett az éles menet megáll.
 
 ## 3. Lépésenként
-**A lépésenkénti hívás minta nélkül megáll** (kódból: `itelet_hibak`; mérve a 6. pontban). Hiányzó, üres vagy részben megítélt mintánál az `ellenoriz` és a `rogzit` is 1-es kódú. Ezért a futólap minden szótári lépés után mintát kér, és a következő lépés csak a rögzítés után indul:
+**A lépésenkénti hívás minta nélkül megáll** (mérve a 6. pontban). Hiányzó, üres vagy részben megítélt mintánál az `ellenoriz` és a `rogzit` is 1-es kódú. Ezért a futólap minden szótári lépés után mintát kér, és a következő lépés csak a rögzítés után indul:
 
-1. `minta --lanc <lánc> --iro claude-opus-5-6` a lépés minden láncára (`lancok.tsv`, `minta` oszlop), commit;
+1. vak minta a lépés minden láncára (`lancok.tsv`, `minta` oszlop), commit; a `minta_mind.py` egy méréssel sorsolja mindet, bájtra ugyanazt adja, mint láncanként a `minoseg.py minta --lanc <lánc> --iro claude-opus-5-6`;
 2. független ítélet: friss Opus, nem az író; csak az `itelet` (`jo` vagy `hiba`), az `itelo` és a `megjegyzes` mezőt tölti;
 3. `rogzit`, csak a lépés saját, jóváhagyott párjával. A `rogzit` minden mércét lemér, ezért külön `ellenoriz` nem kell.
 
 „hiba” ítéletnél a sor visszavonva, név szerint nyitva, a minta törölve és újra sorsolva; a lista nem készül újra (D115 3.).
 
 **Két buktató, a vezérszkriptben kezelve:**
-- A szálak naplómappáiban a beírandó listáknak is van `tabla` és `kulcs` oszlopa, ezért a minőségőr naplónak, külön láncnak (`tobbi`, `csere`) olvassa őket: új mintát kérne, és a be nem írt sort is naplózottnak venné. Megoldás: a naplómappák átvétele **után**, a beírás előtt egy második `rogzit` fut, elfogadás nélkül; az alapban már álló sor nem számít.
+- A szálak naplómappáiban a beírandó listáknak is van `tabla` és `kulcs` oszlopa, ezért a minőségőr naplónak, külön láncnak (pl. `csere`) olvassa őket: új mintát kérne, és a be nem írt sort is naplózottnak venné (az A foltja csak a `tobbi` mappát veszi ki). Megoldás: a naplómappák átvétele **után**, a beírás előtt egy második `rogzit` fut, elfogadás nélkül; az alapban már álló sor nem számít.
 - Ugyanez a szabály a B és a C kiegészítő naplóit (`kieg_m*.tsv`) is hatástalanná tenné. Ezért az `elo` lépés kiveszi őket, és a saját lépésük adja vissza, az adattal együtt.
 
 ## 4. Előre látható saját párok
-Az értékük csak a lépés végén ismert; az elfogadás a mért értékkel, a kapitány jóváhagyásával kerül az `elfogadas.tsv`-be.
+Eldobható klónon, a beírt állapoton mérve; az érték a futás napjától független (a `ts=` dátumot a minőségőr semlegesíti). Ha az éles futás mást mér, a `rogzit` megáll, és új jóváhagyás kell. Mindegyik az `elfogadas.tsv`-ben áll.
 
-SAJAT_PAROK
+| Lépés | Pár = érték | Ok |
+|---|---|---|
+| `a` | `lancon_kivul:M2:konkordancia/Karoli_kereszthivatkozasok.tsv=13730-693ea8f2` | négy kettőzött sor törlése; a kulcsképzés kettős sort nem tud soronként naplózni; a KI23.3-ban a kapitány elfogadta |
+| `b` | `thayer:M3=84221/95678` | görög arány 88,0299% → 88,0255%: a 15 beszúrás 90 szavából 75 ismert alak |
+| `c` | `bdb_igehely:M5=5890-865e7376` | szórendsorok, amelyekre a Macula egy versen belül nem ad szomszédpárt; a tanú a Sefaria-BDB és az idézett vers; a Macula ellen szóló 179 pár egyenként átnézve, mind jó |
+JEL_PAROK
+
+Ami nem elfogadással, hanem naplósorral záródik: a B hat fej-címkéje, az átváltás 233 sorából a más lánc által nem fedettek, a kézi szakaszcím, a jelölés újragenerált sorai (`kieg_ir.py`). A szkript csak a megnevezett táblában ír naplósort, és más naplózatlan változásnál megáll.
 
 ## 5. Idő
-Egy `rogzit` a VPS-en 190–250 mp, 1,7 GB memória (a `jelentes.md` 30–45 mp-e a kis alapé volt). Az `alap.tsv` 0,4 MB lesz, mert az elfogadott bukások szövegét is őrzi.
+Egy `rogzit` az `elo` és az `a` lépésben 190–250 mp, 1,7 GB memória. A C után hosszabb, mert a rögzített átemelt naplót minden méréskor visszajátssza a későbbi láncokkal együtt: C_JEL_IDO. Az `alap.tsv` 0,4 MB lesz, mert az elfogadott bukások szövegét is őrzi.
 
 ## 6. Mérve eldobható klónon
-MERVE_KLONON
+- A 2. pont parancsa a `99f624faf` klónján: 0-s kód, 241 mp; értékek nélkül vagy más értékkel 1-es kód, az alapfájl nem változott.
+- A naplómappák utáni második `rogzit` elfogadás nélkül: 0-s kód, 218 mp.
+- Az A lépés végigvitele: minta nélkül megállt (10-es kód, „150 / 150 sor vár ítéletre”); próbaítélettel, egyetlen elfogadott párral a `rogzit` 0-s kódú, 239 mp. A próbaítélet nem ítélet: az éles menetben friss Opus adja.
+- A `minta_mind.py` hat A-mintája bájtra azonos a láncanként sorsoltakkal; 173 mp a 358 helyett.

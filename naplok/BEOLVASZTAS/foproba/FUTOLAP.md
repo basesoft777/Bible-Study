@@ -10,8 +10,7 @@ PROBA_ALLAPOT
 | a foltsor-ág (`claude/f241-foproba-elokeszites`) kész, egy ellenőr átnézte; a fejét a `bemenetek.tsv`, minden commitját a `kodcommitok.tsv` sorolja | `foproba.py fejek`: „besorolatlan 0” |
 | a kilenc örökölt minőségőr-pár jóváhagyva | `elfogadas.tsv`, `jovahagyta` (`MINOSEGOR.md` 2.) |
 | a dátum rögzítve: **2026-12-27** | `beallitas.tsv`, `ts`; ez az egyetlen hely, a menet közben nem írható át |
-| a 133. sor (ISTENTISZT-001, 1Móz 41:52 feltétele) eldöntve, vagy a `pr1355` értéke marad `12/3/5` | `beallitas.tsv`; a szerkesztőnél |
-| a zárt sorok hash-számolója megvan | `beallitas.tsv`, `zart_hash`: a hívási pont |
+| a zárt sorok hash-számolója (`olvasott_frissit.py`) és a H7235 foltja a foltsor-ágról átvéve | `beallitas.tsv`: `zart_hash` (a hívási pont), `h7235` (jóváhagyva) |
 | szabad hely legalább 7 GB; Sefaria-archívum a helyén | a `bemenet` fázis méri |
 
 ## 2. Az ág és a munkafa
@@ -54,8 +53,8 @@ python eszkozok/gepsor.py futtat --fej-kotes-nelkul --leiras "F241 foproba: <L>"
 | `b` | `b72d64789`, 3414 sor | jegyzéksor; `beolvaszt.py --lanc thayer`; 11 adatfolt | 3414 csere, 2532 cella | `thayer` | 517/656; 3316/3316; 3238/3285; 3275/3414 | romlott hely 0 |
 | `c` | `381f9bd0e`, 10 057 sor | tiltólista; `--lanc bdb_igehely`; `hu_illeszt.py`; javítósorok; `bdb_vers_jelentes.py` | 10 057 csere, 7810 cella | `bdb_igehely`, `bdb_pr` | 6052/6067; 6053/6067; 1050/1057; 8674/8854 | saját: 0; beépített: 50 ismert jelzés, új 0 |
 | `jel` | `142d2655b`, négy lista | átváltás; címketábla; H6307; `ki23_7`, `ki23_7h`, `ki23_7j`, `ki23_7k`; `regi_hash.py` | 233 táblasor; 4 + 2 + 17 424 + 293 csere | 6 napló | 2/2 mind; 1/1 és 0/1; 8149/8190, 9178/9234, 12 668/13 345; 174/174, 119/119, 131/133 | JEL_OLV |
-| `adatok` | `4af5f7465` (**nem végleges**, 6. pont) | `--lanc ki16_7`; `beir_karoli_halo.py`; `beir_1355.py` | 47 csere, 22 cella; Károli-háló 89 + 54 − 5 sor; #1355: `beallitas.tsv` | `ki16_7` és a közös cellát író naplók | ADAT_NEGY | ADAT_OLV |
-| `jeloles` | `7b2d6000a` | `olvasott_frissit.py`; `folytatas_jelolt.py ujraszamol`; `regi_hash.py` | 710 jel; K1, K2, határkapu, öt szakasz rendben | **mind a 13 napló** | – | JELOLES_OLV |
+| `adatok` | `b282db156` | `--lanc ki16_7`; `beir_karoli_halo.py`; `beir_1355.py` | 47 csere, 22 cella; Károli-háló 89 + 54 − 5 sor; #1355: 28 csere, 3 új sor | `ki16_7` és a közös cellát író naplók | ADAT_NEGY | ADAT_OLV |
+| `jeloles` | `7b2d6000a` | `olvasott_frissit.py`; `folytatas_jelolt.py ujraszamol`; H7235-folt; `regi_hash.py` | 710 jel; K1, K2, határkapu, öt szakasz rendben | **mind a 13 napló** | – | JELOLES_OLV |
 | `proza` | `f8d33a9df` | `beir_proza.py`; újraolvasás; `zaras.py --ir` | 18 mondat, 15 forrássor, 3 bekezdés, 3 névtáblasor | – | – | `teszt_resek.py` |
 
 **Mért idők** (VPS, eldobható klón, más futások mellett; másodperc):
@@ -69,10 +68,10 @@ IDO_TABLA
 - **`a`:** a beírás az A-szál saját vezérszkriptje, `--foltok-fent` kapcsolóval.
 - **`b`:** a 01–18. folt adatrésze a beírás után. A `hu_illeszt.py` itt nem fut: a `forditasok.tsv`-t a C is írja, ott fut először.
 - **`c`:** a tiltólista levétele a beírás előtt. A magyar javítósorok foltja a B után `git apply`-jal nem megy fel (a B kivette a környezetét); a szkript ilyenkor teljes sorok szerint illeszti (`sorfolt.py`), és kiírja.
-- **`jel`:** hat al-lépés, külön commitokkal: átváltás; címketábla; a H6307 visszavonása; majd a négy lista, mindegyik után újragenerált táblák. Az átváltás nem írhat szöveget; a 233 sorát az `atvaltas_ellenoriz.py` a tételes listához méri. Lista nem készül.
+- **`jel`:** hat al-lépés, külön commitokkal: átváltás; címketábla; a H6307 visszavonása; majd a négy lista, mindegyik után újragenerált táblák; a jellista után a rafe-lista (`vart_levezet.py`) és a várt értékek tesztfoltja. Az átváltás nem írhat szöveget; a 233 sorát az `atvaltas_ellenoriz.py` a tételes listához méri. Lista nem készül.
 - **`adatok`:** előbb a szótári lista (47), aztán a kizárások. Az `ellenoriz.py`-nak a beírás előtt kell futnia; utána szükségszerűen hibát ad.
 - **`jeloles`:** a 11 zárt sor hash-ének újraszámolása (**hívási pont**), a jelölés, a `regi_hash.py`, és annak mérése, hogy csak a megengedett oszlopok változtak. **Itt fut a teljes utómérés**, mind a 13 naplón, párhuzamosan.
-- **`proza`:** a 18 mondat beírása után a szkript megáll, és kiírja az újraolvasandó állításokat (a 3. ellenőr szerint 43). Az ítélő az adattal összeveti őket; az igazak azonosítója a `proza_elfogad.txt`-be kerül. Hamis állításnál megállás. Ugyanaz a hívás ezután írja meg az `adat/proza_forras.tsv`-t.
+- **`proza`:** a 18 mondat beírása után a szkript megáll, és kiírja az újraolvasandó állításokat (a próbán 49; a 3. ellenőr a jelölés nélkül 43-at mért). Az ítélő az adattal összeveti őket; az igazak azonosítója a `proza_elfogad.txt`-be kerül. Hamis állításnál megállás. Ugyanaz a hívás ezután írja meg az `adat/proza_forras.tsv`-t.
 
 ## 5. Fájlok
 | Fájl | Mi |
@@ -87,9 +86,9 @@ IDO_TABLA
 | `jegyzek/`, `eredmeny/` | a menet írja |
 
 ## 6. Nyitott
-1. **Az adat-okok feje nem végleges.** A rögzített `4af5f7465` után a szerkesztő eldöntötte az 1Móz 41:52 és a másik négy összesítő sor szövegét; az ág feje `3f98e38b6`, és még változik. A végleges fejjel együtt cserélendő: `bemenetek.tsv` (`adatok`), `beallitas.tsv` (`pr1355`: a `beir_1355.py` várt záró sora), a foltsor-ágon a naplómappa commitja, a `kodcommitok.tsv` új sora. Addig a `lepes adatok` a listák összevetésénél megáll vagy a régi listát írja.
+1. **A foltsor-ág még mozog.** A `bemenetek.tsv` a `8477a4d84`-et rögzíti (a VPS-munkafán áll; a távoli ágon ennél régebbi, `87adcb3b0` van). Minden új commitja után a `kodcommitok.tsv` és a `foltsor` sora igazítandó; a `fejek` mód név szerint kéri. A `lap_hibaszam.py` és a séma változása (F6, D112) az `elo` lépésbe van sorolva. Ha nyolcadik beírás is lesz, a vezérszkriptben új lépés kell, a `jeloles` elé, ha szótári szöveget ír.
 2. **Hiányzó tesztfolt a prózához.** A 18 mondat után a `teszt_resek.py` `test_a_kezi_forrassor_helyen_olvasoi_forrassor` esete bukik, mert a forrássorok változnak; a foltsor-ágon nincs rá folt. Az adatból mért új értékek: Miért fontos `(B03, B07, B55, B08)`; Értelmezés `(B08, B07, naplok/F123_teljesseg_HAMART-001_blokkok.tsv)`, `(B08)`; Módszertan négy sor: `(B08, B09, B07, B55, B19, B21, naplok/F123_teljesseg_HAMART-001.tsv, B03, naplok/F123_teljesseg_HAMART-001_blokkok.tsv, B04)`, `(B04)`, `(B09)`, `(B08, B07)`; a két naplófájl nem jegyzékbeli, ezért a `jegyzekbeli` állítás is szűkítendő. A `proza` lépés mérése enélkül megáll.
 3. **Független ellenőr** erre a mappára nem futott. A két új beíró (`beir_karoli_halo.py`, `beir_proza.py`) és a `sorfolt.py` ad új írási utat; ezeket kell nézni.
-4. A foltsor-ág minden új commitja után a `kodcommitok.tsv` és a `bemenetek.tsv` `foltsor` sora igazítandó; ezt a `fejek` mód név szerint kéri.
+4. **A végleges alak egyben nem futott végig.** Minden lépés írási fázisa lefutott eldobható klónon, de menet közben a szkript négy ponton javult (l. fent); a végleges adat-okok-lista (`b282db156`) és a jelölés H7235-foltja csak külön próbálva.
 
 *Proveniencia: scope=a hét beírás | forras=a szálak rögzített fejeinek futtatási leírásai; az eldobható klón naplói | ts=2026-12-26*

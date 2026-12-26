@@ -556,13 +556,9 @@ class Futas:
         return [x for r in tsv(itt('lancok.tsv')) if r['lepes'] == self.lepes and r['minta'] != '-' for x in r['minta'].split(' ')]
 
     def minta(self):
-        for lanc in self.lancok():
-            ut = 'naplok/MINOSEG_meres/vak_%s.tsv' % lanc
-            if os.path.exists(os.path.join(GY, ut)):
-                raise Allj('már van minta: %s (elavult mintát törölj, commitold, és sorsolj újra)' % ut)
-        with concurrent.futures.ThreadPoolExecutor(3) as p:         # láncanként külön fájl, 1,7 GB
-            for ki in p.map(lambda x: self.py('minta_' + x, 'eszkozok/minoseg/minoseg.py', 'minta', '--lanc', x, '--iro', self.a.iro), self.lancok()):
-                print('  ' + ki.strip().split('\n')[-1])
+        if self.lancok():       # az összes lánc egy méréssel; meglévő mintánál megáll (elavult mintát törölj, commitold, és sorsolj újra)
+            ki = self.py('minta', REL + '/minta_mind.py', '--iro', self.a.iro, *self.lancok())
+            print('\n'.join('  ' + x for x in ki.split('\n') if x.startswith('vak minta: ')))
         if self.lancok():
             self.commit('F241-KI23.26: a(z) %s lépés vak mintái, ítélet nélkül' % self.lepes)
 
