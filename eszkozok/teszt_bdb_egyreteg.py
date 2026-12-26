@@ -179,8 +179,17 @@ class RegiMegjelenites(unittest.TestCase):
                  if (ny, st, n) not in cellak and self._atirna(ny, st, t)]
         self.assertEqual(rossz, [])
 
+    # F241-KI23.5 (ki23_5.tsv SZ2 H3967 sz4, SZS H5920 sz45): a tanúval megerősített rendben a régi szórendpár még
+    # illeszkedne, ezért a hely név szerint, a teljes szókapcsolathoz kötve áll: {cella: (mai szókapcsolat, a pár találata)}
+    KI235_REND = {
+        **{k: ('כְּלֵי כֶסֶף מֵאָה לְכִּכָּרִים', 'כֶסֶף מֵאָה') for k in (
+            ('angol', 'H3967', '4'), ('magyar', 'H3967', 'sz4/forditas_hu'), ('magyar', 'H3967', '4/szakasz_hu'))},
+        **{k: ('אל ֗֗֗ אל ֗֗֗ על', 'אל ֗֗֗ על') for k in (
+            ('angol', 'H5920', '45'), ('magyar', 'H5920', 'sz45/forditas_hu'), ('magyar', 'H5920', '45/szakasz_hu'))}}
+
     def test_a_sorrend_parok_a_szovegben_allnak(self):
         rossz = []
+        igazolt = []
         for ny, st, n, t in self.cellak:
             parok = self.parok['heber_sorrend'].get(st, [])
             for i, e, _cel in self.A._sorrend_menet(t, parok):
@@ -188,8 +197,14 @@ class RegiMegjelenites(unittest.TestCase):
                 kesz = any(k < e and i < k + len(c) for _r, c in parok
                            for k in [m.start() for m in re.finditer('(?=%s)' % re.escape(c), t)])
                 if not kesz and not self._nyitott_helyen(ny, st, t, i, e):
-                    rossz.append((ny, st, n, t[i:e]))
+                    mondat, talalat = self.KI235_REND.get((ny, st, n), (None, None))
+                    k = t.find(mondat) if mondat else -1
+                    if t[i:e] == talalat and t.count(mondat) == 1 and k <= i and e <= k + len(mondat):
+                        igazolt.append((ny, st, n))
+                    else:
+                        rossz.append((ny, st, n, t[i:e]))
         self.assertEqual(rossz, [])
+        self.assertEqual(sorted(igazolt), sorted(self.KI235_REND), 'elavult KI235_REND tétel')
 
     def test_a_betujavitas_a_szovegben_all(self):
         rossz = []
@@ -236,6 +251,13 @@ class EllenoriKor(unittest.TestCase):
     VERS_SZERINT = {('H3486', '2'), ('H3856', '6'), ('H4480', '9'), ('H4480', '14'), ('H4480', '39'), ('H4709', '6'),
                     ('H4839', '2'), ('H5384', '2'), ('H6307', '2'), ('H6631', '4')}
     BETU_IS = {'H4709', 'H6307'}                 # itt az igazolt betű is változik, a többinél csak a sorrend és a szóköz
+    # F241-KI23.5: a lista sorai, amelyek helyét a ki23_5.tsv tovább javította: {(lista, kulcs): (új alak, eltűnt alak)}
+    KI235 = {
+        (OSSZEVETES_LISTA, 'strong=H5057|sorszam=6'): ('1Chr 12:28', '1Chr 12:27'),          # IG2K H5057: héber számozás
+        (OSSZEVETES_LISTA, 'strong=H8193|sorszam=4'):                                        # SZ2 H8193: szórend
+            ('קָרַץ שׂ׳ Prov 16:30', 'שׂ ׳קָרַץ'),
+        (OSSZEVETES_LISTA, 'szotar=BDB|strong=H8193|entry_id=H8193|jelentes_szam=teljes|mezo=forditas_hu'):
+            ('קָרַץ שׂ׳ Péld 16:30', 'שׂ ׳קָרַץ')}
     JAVITOTABLAS = {('H7230', '3', '3Móz 27:16', 'Ez 27:16'), ('H7243', '4', 'Ezsd 10:14', 'Ez 10:14'),
                     ('H8045', '6', '2Kir 14:16', '2Sám 14:16')}
 
@@ -258,12 +280,21 @@ class EllenoriKor(unittest.TestCase):
         return self.hu[(k['strong'], k['jelentes_szam'])]
 
     def test_a_javitott_alak_all_a_rossz_nem(self):
+        felhasznalt = set()
         for rel, db, lista in self.listak:
             self.assertEqual(len(lista), db, rel)
             for r in lista:
                 t = nfd(self._cella(r))
-                self.assertIn(nfd(r['uj']), t, r['kulcs'])
+                if (rel, r['kulcs']) in self.KI235:
+                    uj, eltunt = self.KI235[(rel, r['kulcs'])]
+                    felhasznalt.add((rel, r['kulcs']))
+                    self.assertNotIn(nfd(r['uj']), t, 'elavult KI235 tétel: ' + r['kulcs'])
+                    self.assertIn(nfd(uj), t, r['kulcs'])
+                    self.assertNotIn(nfd(eltunt), t, r['kulcs'])
+                else:
+                    self.assertIn(nfd(r['uj']), t, r['kulcs'])
                 self.assertNotIn(nfd(r['regi']), t, r['kulcs'])
+        self.assertEqual(felhasznalt, set(self.KI235))
 
     def test_vers_szerinti_lista_zart(self):
         lista = next(x for rel, _db, x in self.listak if rel == self.VERS_LISTA)

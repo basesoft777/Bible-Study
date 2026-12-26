@@ -15,6 +15,90 @@ if hasattr(sys.stderr, 'reconfigure'):
 NYITOTT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                        'naplok', 'BEOLVASZTAS', 'bdb_pr', 'nyitott_cserek.tsv')
 
+# F241-KI23.5: a nyitott lista (befagyott napló) azon sorai, amelyek helyét a `bdb_igehely/csere/ki23_5.tsv` átírta.
+# (nyelv, strong, szakasz, a lista mai_alak-ja, az új alak a cellában, az eltűnt alak, még nyitott-e, a csere fájlsora)
+# A nem nyitott sor kikerül a nyitott listából (nincs rá mentesség); a nyitott a `mai_alak` helyén az új alakot viseli.
+KI235 = (
+    ('angol', 'H0220', '2', '(כלבֿהמה)',
+     '(כל־בהמה)', '(כלבֿהמה)', False, '4931'),
+    ('angol', 'H4136', '9', 'אלמֿול וְאַליִֿרְעוּ, Josh 8:33',
+     'אל־מול וְאַליִֿרְעוּ, Josh 8:33', 'אלמֿול', True, '3156'),
+    ('angol', 'H8548', '8', 'Neh 10:35',
+     'Neh 10:34', 'Neh 10:35', False, '1445'),
+    ('magyar', 'H1961', 'teljes', '20:25;',
+     '20:26;', '20:25;', False, '5650'),
+    ('magyar', 'H4428', 'teljes', '14:7',
+     '1Móz 36:31', '1Móz 14:7', False, '6366'),
+    ('magyar', 'H6083', 'teljes', '1:7;',
+     'Sof 1:17;', 'Sof 1:7;', False, '6739'),
+    ('magyar', 'H4148', '4', 'חכמה ומ׳ Ez',
+     'חכמה ומ׳ Péld 1:2', 'חכמה ומ׳ Ez', False, '6265'),
+    ('magyar', 'H4306', '2', '1Krón',
+     '2Krón 6:26', '1Krón 6:26', False, '6288'),
+    ('magyar', 'H6213', '33', '17:28;',
+     '2Sám 17:23;', '2Sám 17:28;', False, '6753'),
+    ('magyar', 'H6213', '38', '4:36',
+     '4Móz 4:26', '4Móz 4:36', False, '6756'),
+    ('magyar', 'H3117', '24', '29:10',
+     '29:20 (E)', '29:10', False, '5927'),
+    ('magyar', 'H3117', '45', '20:2',
+     'לַיּ׳ 30:2', 'לַיּ׳ 20:2', False, '5929'),
+    ('magyar', 'H1004', '4', '1:7;',
+     'Én 1:17;', 'Én 1:7;', False, '5499'),
+    ('magyar', 'H3027', '7', '21:9',
+     '3Móz 21:19', '3Móz 21:9', False, '5887'),
+    ('magyar', 'H3027', '28', '11:4;',
+     '11:14;', '11:4;', False, '5892'),
+    ('magyar', 'H1980', '8', '23:17;',
+     '1Sám 23:27;', '1Sám 23:17;', False, '5670'),
+    ('magyar', 'H1980', '17', '14:3',
+     'Hós 14:7', 'Hós 14:3', False, '5672'),
+    ('magyar', 'H1980', '33', '29:8; קֹדֵר אֵלֵךְ',
+     '29:3; קֹדֵר אֵלֵךְ', '29:8; קֹדֵר אֵלֵךְ', False, '5675'),
+    ('magyar', 'H7725', '13', '15:9',
+     'Jer 15:19', 'Jer 15:9', False, '7049'),
+    ('magyar', 'H2091', '8', '28:29',
+     '1Krón 28; 29 (Dávid', '1Krón 28:29', False, '5208'),
+    ('magyar', 'H1320', '5', '1Kir',
+     '2Kir 4:34', '1Kir 4:34', False, '5546'),
+    ('magyar', 'H3789', '8', 'אֶתהָֿאָרֶץ Bír',
+     'אֶת־הָאָרֶץ Józs', 'אֶתהָֿאָרֶץ', False, '6151, 6152'),
+    ('magyar', 'H8337', '10', '29:27.',
+     '2Krón 29:17.', '2Krón 29:27.', False, '7174'),
+    ('magyar', 'H8415', '9', '2. 5. örvény (si vera lectio): הָאָרֶץ תְּהוֺמוֺת',
+     '2. 5. örvény (si vera lectio): תְּהוֺמוֺת הָאָרֶץ', 'הָאָרֶץ תְּהוֺמוֺת', False, '9883'),
+    ('magyar', 'H2574', '2', '47:48',
+     'Ez 47; 48 is:', 'Ez 47:48', False, '5211'),
+    ('magyar', 'H5518', '5', 'Ez',
+     '2Móz 27:3', 'Ez 27:3', False, '6617'),
+    ('magyar', 'H8213', '5', '16:9',
+     'Péld 16:19', 'Péld 16:9', False, '7154'),
+    ('magyar', 'H5619', '5', 'Ez',
+     '2Móz 19:13', 'Ez 19:13', False, '6629'),
+    ('magyar', 'H0819', '3', '32:23;',
+     '33:23;', '32:23;', False, '5463'),
+    ('magyar', 'H4726', '5', 'Ez',
+     'Zak 13:1', 'Ez 13:1', False, '6408'),
+    ('magyar', 'H5197', '7', '2Móz',
+     'Ez 21:2', '2Móz 21:2', False, '6536'),
+    ('magyar', 'H5377', '5', '1:7 [BDB: Abd 3:7]; אַליַֿשִּׁאֲךָ',
+     '1:7 [BDB: Abd 3:7]; אַל־יַשִּׁאֲךָ', 'אַליַֿשִּׁאֲךָ', False, '8997'),
+    ('magyar', 'H4803', '7', '9:20',
+     'Ez 21:33, + Ez 21:20', 'Ezsd 9:20', False, '5088'),
+    ('magyar', 'H6622', '2', '40:41',
+     '1Móz 40; 41 (', '1Móz 40:41', False, '5213'),
+    ('magyar', 'H8539', '3', '2Móz',
+     'Préd 5:7', '2Móz 5:7', False, '7219'),
+    ('magyar', 'H5456', '2', '44:46)',
+     'Ézs 44; 46)', 'Ézs 44:46)', False, '5212'),
+    ('magyar', 'H7689', '2', 'שַׂגִּיאכֹֿח 37:24.',
+     'שַׂגִּיאכֹֿח 37:23.', '37:24', True, '9996'),
+    ('magyar', 'H0220', '2', '(כלבֿהמה)',
+     '(כל־בהמה)', '(כלבֿהמה)', False, '9978'),
+    ('magyar', 'H8548', 'teljes', 'Neh 10:35',
+     'Neh 10:34', 'Neh 10:35', False, '7223'),
+)
+
 
 def cserek(nyelv):
     """{(strong, szakasz): [sor-dict]} a nyitott listából; `nyelv`: „angol” | „magyar”."""
@@ -22,10 +106,24 @@ def cserek(nyelv):
         s = [x.rstrip('\r') for x in f.read().split('\n') if x and not x.startswith('#')]
     fej = s[0].split('\t')
     ki = collections.defaultdict(list)
+    atirt = {(x[0], x[1], x[2], x[3]): x for x in KI235}
+    if len(atirt) != len(KI235):
+        raise AssertionError('KI235: ismételt sor')
+    talalt = set()
     for x in s[1:]:
         d = dict(zip(fej, x.split('\t')))
-        if d['nyelv'] == nyelv:
-            ki[(d['strong'], d['szakasz'])].append(d)
+        if d['nyelv'] != nyelv:
+            continue
+        k = (nyelv, d['strong'], d['szakasz'], d['mai_alak'])
+        if k in atirt:
+            talalt.add(k)
+            if not atirt[k][6]:
+                continue
+            d['mai_alak'] = atirt[k][4]
+        ki[(d['strong'], d['szakasz'])].append(d)
+    elavult = sorted(k for k in atirt if k[0] == nyelv and k not in talalt)
+    if elavult:
+        raise AssertionError('KI235: nincs ilyen sor a nyitott listában: %r' % elavult)
     return ki
 
 

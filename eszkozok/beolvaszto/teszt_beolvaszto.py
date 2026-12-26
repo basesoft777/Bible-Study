@@ -2633,15 +2633,218 @@ def test_s1_sajat_sornaplo():
             assert kod == 1 and 'az őrző teszttel' not in ki, (fejlec, ki)
 
 
+def test_y3f_magyar_par_kapu():
+    """A `_HU` tanú csak elfogadott, élő angol párral: azonos Strong, szakasz, változás és hely; bukó próbák."""
+    alap = dict(MAGABAN, nev='M1', csalad='m1')
+    par = dict(alap, nev='M1_HU', tabla=F_, mezo='forditas_hu')
+    en_t = 'see Gen 1:2; and Gen 1:2; end'
+    hu_t = 'lásd 1Móz 1:2; és 1Móz 1:2; vége'
+    bdb_k = lambda sz, js='sz1': 'szotar=BDB|strong=H0001|entry_id=H1|jelentes_szam=%s|mezo=forditas_hu' % js
+    en_k = 'strong=H0001|sorszam=%s'
+    with ideiglenes_repo() as g:
+        _ir(g, BSZ_, [_sor('strong', 'sorszam', 'jel', 'szoveg'), _sor('H0001', '1', '', en_t), _sor('H0001', '2', '', en_t)])
+        _ir(g, F_, [_sor('szotar', 'strong', 'entry_id', 'jelentes_szam', 'mezo', 'forras_hash', 'forditas_hu'),
+                    _sor('BDB', 'H0001', 'H1', 'sz1', 'forditas_hu', '-', hu_t),
+                    _sor('BDB', 'H0001', 'H1', 'sz2', 'forditas_hu', '-', hu_t),
+                    _sor('BDB', 'H0001', 'H1', 'teljes', 'forditas_hu', '-', hu_t + ' || ' + hu_t)])
+        _mert_repo(g, alap, par)
+        _ir(g, 'naplok/M/eredmeny.tsv', [_sor('kulcs', 'alak')] + [_sor(x, '1:3') for x in (
+            en_k % 1, en_k % 2, bdb_k(1), bdb_k(1, 'sz2'), bdb_k(1, 'teljes'))])
+        _git(g, 'add', '-A')
+        _git(g, 'commit', '-q', '-m', 'alap')
+
+        def en(sz=1, hely=1, uj='1:3', tanu='M1'):
+            return dict(cs('1:2', uj, '%d/2' % hely, '%s@99.1::%s::igazol::1:3' % (tanu, en_k % sz), BSZ_, en_k % sz, 'szoveg'),
+                        indok='teszt angol')
+
+        def hu(k=None, hely=1, jel=None, n=2, uj='1:3'):
+            k = k or bdb_k(1)
+            indok = 'teszt magyar' + (' | par=%s#%d/2#%s' % (jel[0], jel[1], B.par_hash('1:2', '1:3')) if jel else '')
+            return dict(cs('1:2', uj, '%d/%d' % (hely, n), 'M1_HU@99.1::%s::igazol::1:3' % k, F_, k, 'forditas_hu'),
+                        indok=indok)
+
+        def futtat(*sorok):
+            _regi_listara(g, sorok)
+            a = B.Allapot(B.Tablak(g))
+            el = B.cserek_alkalmazasa(a, [dict(x, _sor=i) for i, x in enumerate(sorok, 2)], 'proba', 1,
+                                      B.Jegyzek.betolt(g))[1]
+            return a, [ok for _r, ok in el]
+
+        def bukik(resz, *sorok):
+            el = futtat(*sorok)[1]
+            assert el and el[-1].startswith('mert_par') and resz in el[-1], el
+
+        jo = hu(jel=(en_k % 1, 1))
+        a, el = futtat(en(), jo)
+        assert not el and not a.par_bajok(), el
+        a, el = futtat(en(2), hu(bdb_k(1, 'teljes'), 3, (en_k % 2, 1), 4))      # `teljes`: a pár szakasza
+        assert not el and not a.par_bajok(), el
+        bukik('pontosan egy `par=', en(), hu())                                 # pár nélküli magyar sor
+        bukik('nincs ilyen elfogadott', jo)                                     # nincs angol csere
+        bukik('eltérő hely', en(), hu(hely=2, jel=(en_k % 1, 1)))               # eltérő hely
+        bukik('eltérő szakasz', en(), hu(bdb_k(1, 'sz2'), jel=(en_k % 1, 1)))   # eltérő szakasz
+        bukik('eltérő hely', en(2), hu(bdb_k(1, 'teljes'), 1, (en_k % 2, 1), 4))    # `teljes`: másik szakasz helye
+        bukik('eltérő héber/hivatkozás-változás', en(), hu(jel=(en_k % 1, 1), uj='1:4'))
+        el = futtat(en(tanu='NINCS'), jo)[1]                                    # elutasított angol pár
+        assert len(el) == 2 and el[0].startswith('tanu_ismeretlen') and 'nincs ilyen elfogadott' in el[1], el
+        a, el = futtat(en(), jo)                                                # egy angol sor egyszer pár
+        assert 'egy másik soré' in a.par_vizsgal(dict(jo, lanc='proba'), hu_t, hu_t.index('1:2'))
+        # Thayer-cella: a `_HU` tanú ott nem számít
+        ok = B.tanu_itelet(hu(kulcs('G0001', 'sz1'), jel=(en_k % 1, 1)), B.Jegyzek.betolt(g), g)
+        assert not ok[0] and ok[1].startswith('mert_hatokor'), ok
+        a, el = futtat(en(), jo)                                                # elbukó angol pár (utómérés)
+        assert list(a.par_bajok(lambda s: False).values())[0].startswith('mert_par: az angol pár')
+
+        # beadás, majd a visszavont angol pár: az utómérés és a visszajátszás is jelzi a magyart
+        var = cli(g, 'beolvaszt', csere_fajl(g, [en(), jo]), '--lanc', 'proba', '--ir')
+        assert var[0] == 0, var
+        n = os.path.join(g, 'naplok', 'BEOLVASZTAS', 'proba', 'naplo.tsv')
+        for parancs in ('utomeres', 'visszajatszas'):
+            var = cli(g, parancs, n)
+            assert var[0] == 0, var
+        var = cli(g, 'visszavon', n, B.Naplo.olvas(n).sorok[0]['azon'], '--indok', 'teszt', '--ir')
+        assert var[0] == 0, var
+        for parancs in ('utomeres', 'visszajatszas'):
+            var = cli(g, parancs, n)
+            assert var[0] == 1 and 'vissza van vonva' in var[1], var
+
+
+
+def test_y3d_egyenkent_atnezett():
+    """Az 50 alatti vak mintát csak a zárt, lenyomatolt lista `igazolt` sora váltja ki, csak a felsorolt tanúknál."""
+    nev = 'BDB_VERS_IGEHELY'
+    alap = dict(MAGABAN, nev=nev, csalad='heber_szoveg', kuszob='-', vak_helyes='42', vak_osszes='42')
+    sor = (BSZ_, BSZ_K, 'szoveg', 'father', 'FATHER', 'igazolt')
+    eredeti = B.EGYENKENT_DB, B.EGYENKENT_SHA1
+    with ideiglenes_repo() as g:
+        def mert(sor_):
+            _mert_repo(g, sor_, naplo='mérés: 990/1000; 595/600; 42/42; 40/42')
+        mert(alap)
+        tanu = '%s@99.1::%s::igazol::section' % (nev, BSZ_K)
+
+        def lista(sorok, kot=True):
+            _ir(g, B.EGYENKENT_UT, [_sor(*B.EGYENKENT_OSZLOPOK)] + [_sor(*(s + ('D',))) for s in sorok])
+            if kot:
+                kanon = sorted(_sor(*s) for s in sorok)
+                B.EGYENKENT_DB = len(kanon)
+                B.EGYENKENT_SHA1 = hashlib.sha1(chr(10).join(kanon).encode('utf-8')).hexdigest()
+        try:
+            assert _okkod(g, tanu) == 'mert_vak'                            # lista nélkül
+            lista([sor])
+            assert _itelet(g, tanu) == (True, 'rendben'), _itelet(g, tanu)
+            for t in (dict(uj='FATHERS'), dict(regi='fathe'), dict(mezo='jel')):     # listán kívüli sor
+                assert _okkod(g, tanu, **t) in ('mert_vak', 'mert_hatokor'), t
+            assert _okkod(g, tanu, uj='FATHERS') == 'mert_vak'
+            lista([sor, (BSZ_, BSZ_K, 'szoveg', 'father', 'FATHERS', 'igazolt')], kot=False)     # módosított lista
+            _hiba_varhato(lambda: _itelet(g, tanu), 'eltér a jóváhagyottól')
+            lista([sor[:5] + ('nyitva',)])
+            assert _okkod(g, tanu) == 'mert_vak'                            # „nyitva” ítéletű sor
+            lista([sor])
+            mert(dict(alap, nev='M1', csalad='m1'))                # a lista más tanút nem ment fel
+            assert _okkod(g, tanu.replace(nev, 'M1')) == 'mert_vak'
+            mert(dict(alap, vak_helyes='40'))                      # a 98%-ot nem váltja ki
+            assert _okkod(g, tanu) == 'mert_vak'
+        finally:
+            B.EGYENKENT_DB, B.EGYENKENT_SHA1 = eredeti
+
+
+def test_y3e_magyar_mert_par():
+    """A `_HU` sor a BDB magyar cellájára: csak azonos mérésű alapsor párjaként, csak BDB-kulcson."""
+    alap = dict(MAGABAN, nev='M1')
+    par = dict(MAGABAN, nev='M1_HU', tabla=F_, mezo='forditas_hu')
+    with ideiglenes_repo() as g:
+        def itelet(k):
+            _ir(g, 'naplok/M/eredmeny.tsv', [_sor('kulcs', 'alak'), _sor(k, 'section')])
+            r = cs('a', 'b', k=k, tanuk='M1_HU@99.1::%s::igazol::section' % k)
+            return B.tanu_itelet(r, B.Jegyzek.betolt(g), g)
+        _mert_repo(g, alap, par)
+        assert itelet(kulcs('H0001', 'sz1', 'BDB')) == (True, 'rendben'), itelet(kulcs('H0001', 'sz1', 'BDB'))
+        assert B.okkod(itelet(kulcs('G0001', 'sz1'))[1]) == 'mert_hatokor'      # Thayer-cella
+        for sorok in ([par], [alap, dict(par, fajta_helyes='594')]):
+            _mert_repo(g, *sorok)
+            _hiba_varhato(lambda: B.Jegyzek.betolt(g), 'magyar mért sor')
+        _mert_repo(g, alap, dict(par, nev='M1_EN'))
+        _hiba_varhato(lambda: B.Jegyzek.betolt(g), 'magában elég mért tanú csak a BDB')
+
+
+def test_y3g_zart_igehely_par():
+    """A `BDB_VERS_IGEHELY_HU` csak a zárt lista `igazolt` során ÉS ugyanazt cserélő, elfogadott angol párral; a mérése nem elég."""
+    nev = 'BDB_VERS_IGEHELY'
+    alap = dict(MAGABAN, nev=nev, csalad='heber_szoveg', kuszob='-', hibafajta='igehely')
+    par = dict(alap, nev=nev + '_HU', tabla=F_, mezo='forditas_hu', magaban_eleg='D86 és D96: zárt lista | 2026-12-24 | „Igen”')
+    en_k, hu_k = 'strong=H0001|sorszam=1', 'szotar=BDB|strong=H0001|entry_id=H1|jelentes_szam=sz1|mezo=forditas_hu'
+    eredeti = B.EGYENKENT_DB, B.EGYENKENT_SHA1
+    with ideiglenes_repo() as g:
+        _ir(g, BSZ_, [_sor('strong', 'sorszam', 'jel', 'szoveg'), _sor('H0001', '1', '', 'see Gen 1:2; end')])
+        _ir(g, F_, [_sor('szotar', 'strong', 'entry_id', 'jelentes_szam', 'mezo', 'forras_hash', 'forditas_hu'),
+                    _sor('BDB', 'H0001', 'H1', 'sz1', 'forditas_hu', '-', 'lásd 1Móz 1:2; vége')])
+
+        def meres(**kw):
+            _mert_repo(g, dict(alap, **kw), dict(par, **kw), naplo='mérés: 990/1000; 595/600; 42/42; 60/60')
+            _ir(g, 'naplok/M/eredmeny.tsv', [_sor('kulcs', 'alak'), _sor(en_k, '1:3'), _sor(hu_k, '1:3')])
+
+        def lista(*sorok):
+            _ir(g, B.EGYENKENT_UT, [_sor(*B.EGYENKENT_OSZLOPOK)] + [_sor(*(s + ('D86',))) for s in sorok])
+            kanon = sorted(_sor(*s) for s in sorok)
+            B.EGYENKENT_DB = len(kanon)
+            B.EGYENKENT_SHA1 = hashlib.sha1(chr(10).join(kanon).encode('utf-8')).hexdigest()
+
+        def en(uj='1:3'):
+            return dict(cs('1:2', uj, '1/1', '%s@99.1::%s::igazol::1:3' % (nev, en_k), BSZ_, en_k, 'szoveg'), ok='igehely',
+                        indok='teszt angol')
+
+        def hu(par_uj='1:3', jel=True):
+            indok = 'teszt' + (' | par=%s#1/1#%s' % (en_k, B.par_hash('1:2', par_uj)) if jel else '')
+            return dict(cs('1:2', '1:3', '1/1', '%s_HU@99.1::%s::igazol::1:3' % (nev, hu_k), F_, hu_k, 'forditas_hu'),
+                        ok='igehely', indok=indok)
+
+        def okok(*sorok):
+            _regi_listara(g, sorok)
+            return [ok for _r, ok in B.cserek_alkalmazasa(B.Allapot(B.Tablak(g)), [dict(x, _sor=i) for i, x in enumerate(sorok, 2)],
+                                                          'proba', 1, B.Jegyzek.betolt(g))[1]]
+        E = lambda uj='1:3', itelet='igazolt': (BSZ_, en_k, 'szoveg', '1:2', uj, itelet)
+        H = lambda itelet='igazolt': (F_, hu_k, 'forditas_hu', '1:2', '1:3', itelet)
+        try:
+            meres(vak_helyes='42', vak_osszes='42')
+            _git(g, 'add', '-A')
+            _git(g, 'commit', '-q', '-m', 'alap')
+            lista(E(), H())
+            assert okok(en(), hu()) == [], okok(en(), hu())
+            el = okok(hu())                                                 # nincs angol pár
+            assert len(el) == 1 and el[0].startswith('mert_par'), el
+            el = okok(en(), hu(jel=False))                                  # az angol pár nincs megnevezve
+            assert len(el) == 1 and el[0].startswith('mert_par'), el
+            lista(E('1:4'), H())                                            # az angol pár más cserét tesz
+            el = okok(en('1:4'), hu('1:4'))
+            assert len(el) == 1 and 'eltérő héber/hivatkozás-változás' in el[0], el
+            for sorok in ((E(),), (E(), H('nyitva'))):                      # nincs az átnézettek közt; nem „igazolt”
+                lista(*sorok)
+                el = okok(en(), hu())
+                assert len(el) == 1 and el[0].startswith('mert_zart'), el
+            lista(E())
+            meres(vak_helyes='60', vak_osszes='60')                         # a mérés egymagában nem elég
+            el = okok(en(), hu())
+            assert len(el) == 1 and el[0].startswith('mert_zart'), el
+        finally:
+            B.EGYENKENT_DB, B.EGYENKENT_SHA1 = eredeti
+
+
 def test_y4_valodi_mert_jegyzek():
-    """A valódi sorok: mérés nélkül elutasít, magában elég csak a BDB szakasztábláján és (D71) a `PERSEUS_XML` az LSJ-n;
-    Thayer-sor nincs."""
+    """A valódi sorok: mérés nélkül elutasít, magában elég csak a BDB szakasztábláján, (D71) a `PERSEUS_XML` az LSJ-n, és (D62; a
+    gazda 2. döntése, 2026-12-24) a szakasztábla öt sorának felsorolt `_HU` párja a magyar cellán; Thayer-sor nincs."""
+    magyar = ('BDB_VERS_SZOREND_HU', 'BDB_VERS_IGEHELY_HU', 'BDB_VERS_BETU_HU', 'SEFARIA_BDB_SZOREND_HU', 'SEFARIA_BDB_BETU_HU')
+
+    def engedett(nev, tabla, mezo):
+        return (tabla, mezo) == (BSZ_, 'szoveg') or (nev, tabla, mezo) == (B.LSJ_TANU, B.LSJ_TABLA, B.LSJ_MEZO) or \
+            nev in magyar and (tabla, mezo) == (F_, 'forditas_hu')
+    ellenpeldak = [('ISMERETLEN_HU', F_, 'forditas_hu'), (B.LSJ_TANU, 'konkordancia/SECE_G_teljes.tsv', B.LSJ_MEZO),
+                   (B.LSJ_TANU, F_, 'forditas_hu')] + [(n, F_, 'szoveg') for n in magyar] + [(n, B.LSJ_TABLA, B.LSJ_MEZO) for n in magyar]
+    assert not [x for x in ellenpeldak if engedett(*x)]
     j = B.Jegyzek.betolt(GYOKER)
     mert = {n: t for n, t in j.tanuk.items() if t.get('mert')}
     assert {'BDB_VERS_SZOREND', 'BDB_VERS_IGEHELY', 'BDB_VERS_BETU', 'SEFARIA_BDB_SZOREND', 'SEFARIA_BDB_BETU'} <= set(mert)
     for nev, t in mert.items():
-        assert t['magaban'] == 'nem' or (t['tabla'], t['mezo']) == (BSZ_, 'szoveg') or \
-            (nev, t['tabla'], t['mezo']) == (B.LSJ_TANU, B.LSJ_TABLA, B.LSJ_MEZO), nev
+        assert t['magaban'] == 'nem' or engedett(nev, t['tabla'], t['mezo']), nev
         assert 'thayer' not in t['tabla'] and (t['kuszob'] == '-') == nev.startswith('BDB_VERS_'), nev
         if t['fajta_osszes'] == '-':
             s = cs('a', 'b', tabla=t['tabla'], k=BSZ_K, mezo=t['mezo'],
